@@ -1,12 +1,10 @@
 ---
 title: "深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘"
-description: "失败案例复盘：围绕「MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r05", "清单与模板库", "深化", "r05-独立深化", "wifi-provision", "topic/wifi"]
+description: "失败案例复盘：围绕「MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d18-checklists-templates/r05-003-checklist-mqtt-tls.md"
 sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘
+# MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘
 
-「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-deepen-003）。 本页按 失败案例复盘 组织：验收命令为 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`，通过标准为「24 h 在线」，核验日期 2026-12-16；算例口径 种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）。
+「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-deepen-003）。本页按失败案例复盘组织：验收命令为 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`，通过标准为「24 h 在线」，核验日期 2026-12-16；算例口径种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）。
 
 ## 工程锚点表：深化：MQTT/TLS 联网验收清单——…（D18-deepen-003）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wi-Fi STA/AP 配网与断连 · 记录 D18-deepen-003 |
-| 主题焦点 | 失败案例复盘：围绕「MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D18-deepen-003 |
+| 主题焦点 | 失败案例复盘：围绕「MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D18-deepen-003 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D18-deepen-003 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D18-deepen-003 |
 | 主验证命令 | `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` · 记录 D18-deepen-003 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D18-deepen-003）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D18-deepen-003）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D18-deepen-003）
-- **事实 9：** MQTT 3.1.1/5 over TLS 连接、重连、QoS、遗嘱与证书验收清单：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D18-deepen-003）
+- **事实 9：** MQTT 3.1.1/5 over TLS 连接、重连、QoS、遗嘱与证书验收清单：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D18-deepen-003）
 - **事实 10：** 种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）（D18-deepen-003）
 
 ## 问题背景与适用边界：深化：MQTT/TLS 联网验收清单——…（D18-deepen-003）
 
-围绕「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」（记录 D18-deepen-003），工程对象是 Wi-Fi STA/AP 配网与断连，本轮用 失败案例复盘 把现象、证据与验收拆成可复跑步骤，种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）。（记录 S8493-7597/1） 执行顺序采用单变量：先记录基线 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S8493-7597/2）
+围绕「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」（记录 D18-deepen-003），工程对象是 Wi-Fi STA/AP 配网与断连，本轮用失败案例复盘把现象、证据与验收拆成可复跑步骤，种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）。（记录 S8493-7597/1） 执行顺序采用单变量：先记录基线 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S8493-7597/2）
 
-具体到 D18-deepen-003：日志样例：I (1567) wifi:state: assoc -> run (0x0)。 现场核对项（D18-deepen-003）：keepalive 过短且无 PINGREQ，同时保留 S8493-7597 的原始输出。 复核 D18-deepen-003 时逐字确认：准备 Mosquitto + 自签 CA 测试环境（S8493-7597）。
+具体到 D18-deepen-003：日志样例：I (1567) wifi:state: assoc -> run (0x0)。现场核对项（D18-deepen-003）：keepalive 过短且无 PINGREQ，同时保留 S8493-7597 的原始输出。复核 D18-deepen-003 时逐字确认：准备 Mosquitto + 自签 CA 测试环境（S8493-7597）。
 
-面向 Wi-Fi STA/AP 配网与断连 的交叉验证：按清单执行正常/错误/弱网用例，与 S8493-7597 对应的日志/抓包时间窗一并归档（D18-deepen-003）。 面向 Wi-Fi STA/AP 配网与断连，覆盖 CONNECT/CONNACK、订阅恢复、QoS0/1/2、遗嘱、keepalive、断网重连、证书/时间/ACL 错误。（D18-deepen-003）；若偏差超阈值，按 D18-deepen-003 的步骤回退（S8493-7597）。 示例值核对行（D18-deepen-003 / S8493-7597）：101 B、CRC16=0x351D、-63 dBm、退避 8 s、token 413/453、费用 USD 0.000668（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。
+面向 Wi-Fi STA/AP 配网与断连的交叉验证：按清单执行正常/错误/弱网用例，与 S8493-7597 对应的日志/抓包时间窗一并归档（D18-deepen-003）。面向 Wi-Fi STA/AP 配网与断连，覆盖 CONNECT/CONNACK、订阅恢复、QoS0/1/2、遗嘱、keepalive、断网重连、证书/时间/ACL 错误。（D18-deepen-003）；若偏差超阈值，按 D18-deepen-003 的步骤回退（S8493-7597）。示例值核对行（D18-deepen-003 / S8493-7597）：101 B、CRC16=0x351D、-63 dBm、退避 8 s、token 413/453、费用 USD 0.000668（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。（记录 S8493-7597/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S8493-7597/4）
 
-在 D18-deepen-003 的核查（编号 S8493-7597）中，验收指标：24 h 在线、断网 30 s 内重连、QoS1 重复只处理一次。（D18-deepen-003）。 结合 失败案例复盘，ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D18-deepen-003）；若与预期不符，按 S8493-7597 回到原始证据定位（D18-deepen-003）。 复核清单第 D18-deepen-003 项：2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D18-deepen-003）（编号 S8493-7597）。 示例值核对行（D18-deepen-003 / S8493-7597）：101 B、CRC16=0x351D、-63 dBm、退避 8 s、token 413/453、费用 USD 0.000668（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。
+在 D18-deepen-003 的核查（编号 S8493-7597）中，验收指标：24 h 在线、断网 30 s 内重连、QoS1 重复只处理一次。（D18-deepen-003）。结合失败案例复盘，ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D18-deepen-003）；若与预期不符，按 S8493-7597 回到原始证据定位（D18-deepen-003）。复核清单第 D18-deepen-003 项：2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D18-deepen-003）（编号 S8493-7597）。示例值核对行（D18-deepen-003 / S8493-7597）：101 B、CRC16=0x351D、-63 dBm、退避 8 s、token 413/453、费用 USD 0.000668（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。
 
-「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」（D18-deepen-003）不假设读者记住手册细节，先把 Wi-Fi STA/AP 配网与断连 的寄存器/协议字段与 失败案例复盘 的观测点放到同一证据目录。（记录 S8493-7597/5） 本页 S8493-7597 复算样例：0x351D（CRC16）、101 B 载荷、-63 dBm、8 s、413/453 token、USD 0.000668，记录于 D18-deepen-003。 遗留项须写清影响范围、临时绕过方式与到期复查日；D18-deepen-003 记录不得只留结论。（记录 S8493-7597/6）
+「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」（D18-deepen-003）不假设读者记住手册细节，先把 Wi-Fi STA/AP 配网与断连的寄存器/协议字段与失败案例复盘的观测点放到同一证据目录。（记录 S8493-7597/5） 本页 S8493-7597 复算样例：0x351D（CRC16）、101 B 载荷、-63 dBm、8 s、413/453 token、USD 0.000668，记录于 D18-deepen-003。遗留项须写清影响范围、临时绕过方式与到期复查日；D18-deepen-003 记录不得只留结论。（记录 S8493-7597/6）
 
-把以下内容写入 D18-deepen-003 的复现记录：MQTT 3.1.1/5 over TLS 连接、重连、QoS、遗嘱与证书验收清单：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D18-deepen-003）（S8493-7597）。 把上述事实落到 Wi-Fi STA/AP 配网与断连 场景：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE，最终以 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 输出复核（D18-deepen-003 / S8493-7597）（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。 具体到 D18-deepen-003：认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认）。
+把以下内容写入 D18-deepen-003 的复现记录：MQTT 3.1.1/5 over TLS 连接、重连、QoS、遗嘱与证书验收清单：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D18-deepen-003）（S8493-7597）。把上述事实落到 Wi-Fi STA/AP 配网与断连场景：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE，最终以 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 输出复核（D18-deepen-003 / S8493-7597）（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。具体到 D18-deepen-003：认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认）。
 
 ## 方法要点（8 条）（D18-deepen-003）
 
-1. **范围与完成定义。** 「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法 失败案例复盘，禁止把示例值当实测，任何范围外优化另立任务。 记录 D18-deepen-003：对象 Wi-Fi STA/AP 配网与断连，方法 失败案例复盘，验收命令 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`。
-2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本、章节与本地 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 checklist-mqtt-tls-failure-postmortem，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668） 仅用于说明计算口径。 核验口径 D18-deepen-003：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D18-deepen-003：先执行 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D18-deepen-003）：24 h 在线；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D18-deepen-003）：关闭证书校验；次级风险 keepalive 过短且无 PINGREQ。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D18-deepen-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D18-deepen-003）：下次重跑 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法失败案例复盘，禁止把示例值当实测，任何范围外优化另立任务。记录 D18-deepen-003：对象 Wi-Fi STA/AP 配网与断连，方法失败案例复盘，验收命令 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`。
+2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本、章节与本地 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 checklist-mqtt-tls-failure-postmortem，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668） 仅用于说明计算口径。核验口径 D18-deepen-003：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D18-deepen-003：先执行 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D18-deepen-003）：24 h 在线；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D18-deepen-003）：关闭证书校验；次级风险 keepalive 过短且无 PINGREQ。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D18-deepen-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D18-deepen-003）：下次重跑 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D18-deepen-003）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 失败案例复盘 的路径改写后执行，输出与版本需保存到证据目录（记录 D18-deepen-003）（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与失败案例复盘的路径改写后执行，输出与版本需保存到证据目录（记录 D18-deepen-003）（补充：见「深化：MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘」）。
 
 ```bash
 mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D18-deepen-003）
 
-- **误区 1：** 把「关闭证书校验」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-deepen-003）。 纠正：keepalive 过短且无 PINGREQ（记录 D18-deepen-003）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D18-deepen-003）。 纠正：重连后未重新订阅（记录 D18-deepen-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 keepalive 过短且无 PINGREQ，必须保留失败输出与 diff（D18-deepen-003）。 纠正：QoS1 未幂等（记录 D18-deepen-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668） 仅作口径说明，上板需仪器与环境记录（D18-deepen-003）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D18-deepen-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-deepen-003）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D18-deepen-003）。
+- **误区 1：** 把「关闭证书校验」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-deepen-003）。纠正：keepalive 过短且无 PINGREQ（记录 D18-deepen-003）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D18-deepen-003）。纠正：重连后未重新订阅（记录 D18-deepen-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 keepalive 过短且无 PINGREQ，必须保留失败输出与 diff（D18-deepen-003）。纠正：QoS1 未幂等（记录 D18-deepen-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8493 示例：帧长 101 B、CRC16=0x351D、RSSI -63 dBm、退避 8 s、输入约 413 token/输出约 453 token（示例单价折算 USD 0.000668） 仅作口径说明，上板需仪器与环境记录（D18-deepen-003）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D18-deepen-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-deepen-003）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D18-deepen-003）。
 
 ## 放行检查（D18-deepen-003）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D18-deepen-003）
 - [ ] 日志无 reason 201/202 连续刷屏（D18-deepen-003）
 - [ ] 已保存 `mosquitto_sub -h broker -p 8883 --cafile ca.crt -q 1 -v -d` 的原始输出、退出码与版本/日期（2026-12-16）（D18-deepen-003）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D18-deepen-003）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D18-deepen-003）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D18-deepen-003）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D18-deepen-003）
 
 ## 延伸阅读（D18-deepen-003）
 
-- R05 基础页：[r05-003-checklist-mqtt-tls.md](r05-003-checklist-mqtt-tls.md)
+- 基础页：[r05-003-checklist-mqtt-tls.md](r05-003-checklist-mqtt-tls.md)
 - 同模块关联：[r05-deepen-008-checklist-log-redaction-capture-perm.md](r05-deepen-008-checklist-log-redaction-capture-perm.md)
 - 跨模块阅读 D01：[r05-001-tool-01-egress-offline.md](../d01-overview-tools/r05-001-tool-01-egress-offline.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D18-deepen-003）
 
-以下来源用于「深化：MQTT/TLS 联网验收清单——面向Wi-Fi…」R05 口径核对（记录 D18-deepen-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：MQTT/TLS 联网验收清单——面向Wi-Fi…」 口径核对（记录 D18-deepen-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-003）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-003）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-003）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-003）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-003）
+
+---
+
+**上一篇**：[串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具](./r05-deepen-002-checklist-ble-connect-cross-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：抓包与证据归档清单（CoAP/Thread）——弱网与并发压测](./r05-deepen-004-checklist-packet-capture-weaknet-stress.md)

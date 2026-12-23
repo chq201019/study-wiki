@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：数值溢出与单位——R06 失败案例、复现验证与清单"
-description: "数值溢出与单位：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "numeric", "deepen"]
+title: "深化：AI 辅助代码审查：数值溢出与单位—— 失败案例、复现验证与清单"
+description: "数值溢出与单位：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "numeric"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-023-numeric-overflow.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "git diff 文档 · https://git-scm.com/docs/git-diff · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：数值溢出与单位——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：数值溢出与单位—— 失败案例、复现验证与清单
 
-跟踪 bmhs30：频率 206 kHz、偏移 0xF28C、电压 2.6 V、时钟 9 MHz、总线 PWM、接口 DMA。 记录 bmhs30：接口 CAN；功率 160 mW；电压 2.5 V；重试 6 轮；校验 0x0484；样本 23 条；主题 数值溢出与单位。 样例 bmhs30：阈值 84 %、校验 0xE760、电压 3.0 V、样本 75 条。
+跟踪 bmhs30：频率 206 kHz、偏移 0xF28C、电压 2.6 V、时钟 9 MHz、总线 PWM、接口 DMA。记录 bmhs30：接口 CAN；功率 160 mW；电压 2.5 V；重试 6 轮；校验 0x0484；样本 23 条；主题数值溢出与单位。样例 bmhs30：阈值 84 %、校验 0xE760、电压 3.0 V、样本 75 条。
 
 ## 适用范围与核验口径（fdifjq）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 bmhs30：步长 37 KB、频率 589 kHz、超时 503 ms、接口 ADC、电压 2.2 V、重试 8 轮。 记录 bmhs30：阈值 94 %；超时 129 ms；样本 22 组；电流 442 mA；功率 417 mW；重试 5 轮。 配置 bmhs30：掩码 0xB6AD；接口 SPI；超时 581 ms；阈值 76 %；时钟 165 MHz。
+验收 bmhs30：步长 37 KB、频率 589 kHz、超时 503 ms、接口 ADC、电压 2.2 V、重试 8 轮。记录 bmhs30：阈值 94 %；超时 129 ms；样本 22 组；电流 442 mA；功率 417 mW；重试 5 轮。配置 bmhs30：掩码 0xB6AD；接口 SPI；超时 581 ms；阈值 76 %；时钟 165 MHz。
 
 ## 核心要点（8 条）（fdifjq）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-023） |
 | `git diff --unified=0 -- src/ \| head -86` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-023） |
 
-基线 bmhs30：阈值 59 %；样本 65 份；偏移 0x45E7；超时 57 ms；总线 DMA。 口径 bmhs30：阈值 88 %；电流 157 mA；掩码 0xB7E3；重试 8 轮；功率 50 mW；电压 2.7 V。 配置 bmhs30：步长 51 B；接口 SPI；重试 4 轮；样本 69 组。
+基线 bmhs30：阈值 59 %；样本 65 份；偏移 0x45E7；超时 57 ms；总线 DMA。口径 bmhs30：阈值 88 %；电流 157 mA；掩码 0xB7E3；重试 8 轮；功率 50 mW；电压 2.7 V。配置 bmhs30：步长 51 B；接口 SPI；重试 4 轮；样本 69 组。
 
 ```python
 # 主题：数值溢出与单位（D07-deepen-023）
@@ -141,27 +139,31 @@ def test_review_numeric_overflow(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D091 / 120 MHz / 155 ms / 3.2 V / 72% / 209 KB / R06-D07 / E0672 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D091 / 120 MHz / 155 ms / 3.2 V / 72% / 209 KB / E0672 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fdifjq）
 
-配置 bmhs30：阈值 61 %；电流 612 mA；总线 UART；电压 3.3 V。 口径 bmhs30：电流 230 mA；校验 0xE760；超时 191 ms；功率 699 mW；接口 DMA。 核对 bmhs30：电流 57 mA；功率 626 mW；阈值 61 %；电压 2.3 V；命令 git diff --unified=0。
+配置 bmhs30：阈值 61 %；电流 612 mA；总线 UART；电压 3.3 V。口径 bmhs30：电流 230 mA；校验 0xE760；超时 191 ms；功率 699 mW；接口 DMA。核对 bmhs30：电流 57 mA；功率 626 mW；阈值 61 %；电压 2.3 V；命令 git diff --unified=0。
 
-对照 bmhs30：总线 CAN；步长 11 KB；接口 PWM；重试 8 轮。 记录 bmhs30：频率 446 kHz；电压 2.0 V；样本 113 份；掩码 0x8261；校验 0x0484；功率 133 mW。 记录 bmhs30：步长 15 B；接口 DMA；样本 13 份；偏移 0xAECA；电压 3.2 V；电流 21 mA。
+对照 bmhs30：总线 CAN；步长 11 KB；接口 PWM；重试 8 轮。记录 bmhs30：频率 446 kHz；电压 2.0 V；样本 113 份；掩码 0x8261；校验 0x0484；功率 133 mW。记录 bmhs30：步长 15 B；接口 DMA；样本 13 份；偏移 0xAECA；电压 3.2 V；电流 21 mA。
 
-口径 bmhs30：温度 67 °C，总线 CAN，电流 720 mA，步长 57 B。 对照 bmhs30：偏移 0x8DBC；接口 GPIO；温度 57 °C；总线 CAN。 核对 bmhs30：偏移 0x8DBC，步长 64 KB，超时 504 ms，总线 CAN。 口径 bmhs30：总线 PWM；偏移 0xF28C；温度 87 °C；功率 326 mW；样本 48 份。 对照 bmhs30：超时 470 ms；温度 41 °C；样本 80 组；掩码 0x8261。
+口径 bmhs30：温度 67 °C，总线 CAN，电流 720 mA，步长 57 B。对照 bmhs30：偏移 0x8DBC；接口 GPIO；温度 57 °C；总线 CAN。核对 bmhs30：偏移 0x8DBC，步长 64 KB，超时 504 ms，总线 CAN。口径 bmhs30：总线 PWM；偏移 0xF28C；温度 87 °C；功率 326 mW；样本 48 份。对照 bmhs30：超时 470 ms；温度 41 °C；样本 80 组；掩码 0x8261。
 
 ## 关联阅读（fdifjq）
 
-- R06 基础页：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
-- 同模块 R06 关联页（D07-new-011）：[r06-011-api-compat.md](r06-011-api-compat.md)
+- 基础页：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
+- 同模块关联页（D07-new-011）：[r06-011-api-compat.md](r06-011-api-compat.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fdifjq）
 
-记录 bmhs30：偏移 0x8DBC；功率 251 mW；电流 514 mA；频率 54 kHz；时钟 117 MHz；步长 42 KB。 对照 bmhs30：时钟 140 MHz、频率 789 kHz、阈值 60 %、校验 0x7612、接口 GPIO。 归档 bmhs30：阈值 61 %；电流 378 mA；掩码 0xB7E3；样本 34 组；频率 173 kHz；步长 13 B。 记录 bmhs30：电流 256 mA，时钟 174 MHz，偏移 0x45E7，步长 47 KB，校验 0x0484。 提醒 bmhs30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数值溢出与单位」记录不符以官方最新页面为准。 核对 bmhs30：记录 D07-deepen-023 的主题为「数值溢出与单位」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+记录 bmhs30：偏移 0x8DBC；功率 251 mW；电流 514 mA；频率 54 kHz；时钟 117 MHz；步长 42 KB。对照 bmhs30：时钟 140 MHz、频率 789 kHz、阈值 60 %、校验 0x7612、接口 GPIO。归档 bmhs30：阈值 61 %；电流 378 mA；掩码 0xB7E3；样本 34 组；频率 173 kHz；步长 13 B。记录 bmhs30：电流 256 mA，时钟 174 MHz，偏移 0x45E7，步长 47 KB，校验 0x0484。提醒 bmhs30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数值溢出与单位」记录不符以官方最新页面为准。核对 bmhs30：记录 D07-deepen-023 的主题为「数值溢出与单位」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：日志脱敏—— 失败案例、复现验证与清单](./r06-deepen-022-log-redaction.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：diff 阅读与审查清单的从概览到高风险的 diff 阅读顺序](./r07-001-diff-reading-diff-overview-order.md)

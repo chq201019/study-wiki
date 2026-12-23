@@ -1,9 +1,8 @@
 ---
-title: "Neovim AI：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Neovim AI 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "neovim-ai"]
+title: "Neovim AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Neovim AI 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Neovim AI：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Neovim AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-示例 woxy15：偏移 0xB4D3，电压 2.6 V，时钟 223 MHz，接口 DMA。 跟踪 woxy15：时钟 85 MHz；电流 882 mA；超时 468 ms；温度 63 °C；功率 217 mW；总线 I2C；主题 Neovim AI 的非交互配置、权限沙箱与测试门禁。 复核 woxy15：掩码 0x25B9；电压 1.8 V；温度 82 °C；电流 442 mA；校验 0xD8DE；接口 I2C。
+示例 woxy15：偏移 0xB4D3，电压 2.6 V，时钟 223 MHz，接口 DMA。跟踪 woxy15：时钟 85 MHz；电流 882 mA；超时 468 ms；温度 63 °C；功率 217 mW；总线 I2C；主题 Neovim AI 的非交互配置、权限沙箱与测试门禁。复核 woxy15：掩码 0x25B9；电压 1.8 V；温度 82 °C；电流 442 mA；校验 0xD8DE；接口 I2C。
 
 ## 适用范围与核验口径（ffpoud）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 woxy15：校验 0x99E1、时钟 36 MHz、频率 386 kHz、接口 DMA、超时 477 ms、电流 222 mA。 复核 woxy15：电压 2.7 V，时钟 72 MHz，步长 17 KB，重试 1 次。 样例 woxy15：电流 119 mA，重试 7 轮，步长 2 KB，样本 104 份。
+验收 woxy15：校验 0x99E1、时钟 36 MHz、频率 386 kHz、接口 DMA、超时 477 ms、电流 222 mA。复核 woxy15：电压 2.7 V，时钟 72 MHz，步长 17 KB，重试 1 次。样例 woxy15：电流 119 mA，重试 7 轮，步长 2 KB，样本 104 份。
 
 ## 核心要点（8 条）（ffpoud）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（SPI / 82 ms / 核验日期：2026-12-17）（D04-new-018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（SPI / 82 ms / 核验日期：2026-12-17）（D04-new-018）
 2. 非交互调用可用于 CI 与批量修复：`nvim run --non-interactive --timeout 150`，需设置最大轮数与超时避免失控（DMA / 89 ms / 核验日期：2026-12-17）（D04-new-018）
 3. 配置文件位置为 init.lua，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 96 ms / 核验日期：2026-12-17）（D04-new-018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 103 ms / 核验日期：2026-12-17）（D04-new-018）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-018） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-018） |
 
-配置 woxy15：频率 577 kHz、校验 0xAA14、电流 274 mA、时钟 188 MHz。 样例 woxy15：总线 DMA，掩码 0x32FD，频率 333 kHz，时钟 164 MHz，接口 DMA，步长 46 KB。 口径 woxy15：阈值 69 %、温度 33 °C、频率 589 kHz、超时 205 ms。
+配置 woxy15：频率 577 kHz、校验 0xAA14、电流 274 mA、时钟 188 MHz。样例 woxy15：总线 DMA，掩码 0x32FD，频率 333 kHz，时钟 164 MHz，接口 DMA，步长 46 KB。口径 woxy15：阈值 69 %、温度 33 °C、频率 589 kHz、超时 205 ms。
 
 ```lua
 -- Neovim AI 配置（D04-new-018）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080FA / 80 MHz / 260 ms / 3.1 V / 86% / 314 KB / R06-D04 / E0616 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080FA / 80 MHz / 260 ms / 3.1 V / 86% / 314 KB / E0616 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ffpoud）
 
-归档 woxy15：掩码 0x25B9；总线 GPIO；电压 2.9 V；电流 463 mA；接口 DMA。 配置 woxy15：功率 820 mW，温度 64 °C，校验 0x71EB，总线 I2C，偏移 0xDFCF。 口径 woxy15：频率 119 kHz，超时 53 ms，接口 PWM，样本 116 组，电压 2.3 V；命令 nvim --version。
+归档 woxy15：掩码 0x25B9；总线 GPIO；电压 2.9 V；电流 463 mA；接口 DMA。配置 woxy15：功率 820 mW，温度 64 °C，校验 0x71EB，总线 I2C，偏移 0xDFCF。口径 woxy15：频率 119 kHz，超时 53 ms，接口 PWM，样本 116 组，电压 2.3 V；命令 nvim --version。
 
-基线 woxy15：电压 2.5 V；样本 113 条；掩码 0xC41D；阈值 74 %；步长 36 KB。 样例 woxy15：温度 56 °C，频率 593 kHz，总线 I2C，接口 GPIO。 复核 woxy15：时钟 102 MHz、功率 495 mW、阈值 81 %、总线 CAN、掩码 0xC566。
+基线 woxy15：电压 2.5 V；样本 113 条；掩码 0xC41D；阈值 74 %；步长 36 KB。样例 woxy15：温度 56 °C，频率 593 kHz，总线 I2C，接口 GPIO。复核 woxy15：时钟 102 MHz、功率 495 mW、阈值 81 %、总线 CAN、掩码 0xC566。
 
-归档 woxy15：温度 22 °C；偏移 0xC4ED；校验 0x71EB；掩码 0x419B。 基线 woxy15：步长 49 B，电流 271 mA，功率 372 mW，重试 2 次，偏移 0xDFCF，总线 UART。 样例 woxy15：电流 32 mA；频率 775 kHz；时钟 191 MHz；接口 SPI。 验收 woxy15：超时 301 ms，功率 763 mW，阈值 78 %，校验 0x2B3A，掩码 0xC566。 核对 woxy15：功率 595 mW，接口 CAN，总线 UART，电流 431 mA，偏移 0xDFCF，温度 79 °C。
+归档 woxy15：温度 22 °C；偏移 0xC4ED；校验 0x71EB；掩码 0x419B。基线 woxy15：步长 49 B，电流 271 mA，功率 372 mW，重试 2 次，偏移 0xDFCF，总线 UART。样例 woxy15：电流 32 mA；频率 775 kHz；时钟 191 MHz；接口 SPI。验收 woxy15：超时 301 ms，功率 763 mW，阈值 78 %，校验 0x2B3A，掩码 0xC566。核对 woxy15：功率 595 mW，接口 CAN，总线 UART，电流 431 mA，偏移 0xDFCF，温度 79 °C。
 
 ## 关联阅读（ffpoud）
 
-- R06 配套深化页：[r06-deepen-018-neovim-ai.md](r06-deepen-018-neovim-ai.md)
-- 同模块 R06 关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
+- 配套深化页：[r06-deepen-018-neovim-ai.md](r06-deepen-018-neovim-ai.md)
+- 同模块关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 hed08：样本 42 条，阈值 78%，超时 327 ms，校验 0x090A，DMA 总线 47 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 hed08：样本 19 条，阈值 70%，超时 260 ms，校验 0x046A，CAN 总线 170 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 hed08：样本 56 条，阈值 70%，超时 381 ms，校验 0x0FB9，I2C 总线 42 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 hed08：样本 29 条，阈值 87%，超时 467 ms，校验 0x03D9，UART 总线 122 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 hed08：样本 42 条，阈值 78%，超时 327 ms，校验 0x090A，DMA 总线 47 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 hed08：样本 19 条，阈值 70%，超时 260 ms，校验 0x046A，CAN 总线 170 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 hed08：样本 56 条，阈值 70%，超时 381 ms，校验 0x0FB9，I2C 总线 42 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 hed08：样本 29 条，阈值 87%，超时 467 ms，校验 0x03D9，UART 总线 122 MHz，主题 Neovim AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ffpoud）
 
-基线 woxy15：样本 36 条；重试 3 次；频率 725 kHz；时钟 195 MHz。 复核 woxy15：掩码 0x25B9，总线 SPI，时钟 144 MHz，电流 554 mA。 对照 woxy15：样本 91 条；阈值 76 %；时钟 169 MHz；超时 545 ms；重试 3 次；校验 0x0DCB。 对照 woxy15：阈值 81 %；校验 0xAA14；时钟 229 MHz；电流 551 mA；功率 315 mW。 提醒 woxy15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 woxy15：记录 D04-new-018 的主题为「Neovim AI 的非交互配置、权限沙箱与测试门禁」，命令 nvim --version 的退出码与原始输出需一并归档。
+基线 woxy15：样本 36 条；重试 3 次；频率 725 kHz；时钟 195 MHz。复核 woxy15：掩码 0x25B9，总线 SPI，时钟 144 MHz，电流 554 mA。对照 woxy15：样本 91 条；阈值 76 %；时钟 169 MHz；超时 545 ms；重试 3 次；校验 0x0DCB。对照 woxy15：阈值 81 %；校验 0xAA14；时钟 229 MHz；电流 551 mA；功率 315 mW。提醒 woxy15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 woxy15：记录 D04-new-018 的主题为「Neovim AI 的非交互配置、权限沙箱与测试门禁」，命令 nvim --version 的退出码与原始输出需一并归档。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Zed：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Emacs AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-019-emacs-ai.md)

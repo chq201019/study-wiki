@@ -1,6 +1,6 @@
 ---
-title: "ATtiny 工具链命令速查表：编码器 A/B 相输入（命令与验证）（ATtiny25/45/85 · R04-003）"
-description: "ATtiny 工具链命令速查表：编码器 A/B 相输入（命令与验证）；适用 ATtiny25/45/85 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ATtiny 工具链命令速查表：编码器 A/B 相输入（命令与验证）（ATtiny25/45/85）"
+description: "ATtiny 工具链命令速查表：编码器 A/B 相输入（命令与验证）；适用 ATtiny25/45/85 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
@@ -8,12 +8,10 @@ tags:
   - "series/attiny"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "attiny"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny25/45/85 / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -24,9 +22,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 工具链命令速查表：编码器 A/B 相输入（命令与验证）（ATtiny25/45/85 · R04-003）
+# ATtiny 工具链命令速查表：编码器 A/B 相输入（命令与验证）（ATtiny25/45/85）
 
-> **适用型号/版本**：ATtiny（代表：ATtiny25/45/85）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-003 ｜ **本页**：R04-003-attiny-toolchain-motor
+> **适用型号/版本**：ATtiny（代表：ATtiny25/45/85）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,20 +32,20 @@ sources:
 - 芯片/内核：8-bit AVR（经典 tinyAVR 与 tinyAVR 0/1/2 系列）
 - 存储与 SDK：ATtiny85：8 KB Flash/512 B SRAM/512 B EEPROM；ATtiny1616：16 KB Flash/2 KB SRAM/256 B EEPROM；ATtiny3216：32 KB Flash/2 KB SRAM；avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）
 - 文档版本：Microchip ATtiny25/45/85 Datasheet DS40001770 / ATtiny1616/3216 Datasheet DS40001999
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电机/执行器：ATtiny 电机/执行器驱动：定时器 PWM + 三极管/MOSFET/H 桥（L298N/TB6612/DRV8833）
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电机/执行器：ATtiny 电机/执行器驱动：定时器 PWM + 三极管/MOSFET/H 桥（L298N/TB6612/DRV8833）
 - 表型/平台组：工具链命令（avr / attiny）
 - 核验日期：2026-12-16
-- 本篇编号：R04-003-attiny-toolchain-motor
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜编码器 A/B 相输入（命令与测试）**：ATtiny（适用 ATtiny25/45/85）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本表聚焦「编码器 A/B 相输入（命令与测试）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-003-attiny-toolchain-motor。
+1. **主题定位与适用范围｜编码器 A/B 相输入（命令与测试）**：ATtiny（适用 ATtiny25/45/85）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本表聚焦「编码器 A/B 相输入（命令与测试）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **编码器 A/B 相输入（命令与复验）｜工具链与版本基线**：ATtiny 运用 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）；8-bit AVR（经典 tinyAVR 与 tinyAVR 0/1/2 系列），ATtiny85：8 KB Flash/512 B SRAM/512 B EEPROM；ATtiny1616：16 KB Flash/2 KB SRAM/256 B EEPROM；ATtiny3216：32 KB Flash/2 KB SRAM。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **编码器 A/B 相输入（命令与测试）｜安装与版本查验**：avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i；arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **编码器 A/B 相输入（命令与测试）｜目标/外设设置**：评审与测试时重点看 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 相应的 电机/执行器 外设启用、引脚与时钟设置；PORTB、TCCR0A 在菜单/设备树/初始化代码中查明。
+4. **编码器 A/B 相输入（命令与测试）｜目标/外设设置**：评审与测试时重点看 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 相应的电机/执行器外设启用、引脚与时钟设置；PORTB、TCCR0A 在菜单/设备树/初始化代码中查明。
 5. **编码器 A/B 相输入（命令与测试）｜构建与烧录命令**：avr-objdump -d firmware.elf | grep -A12 __vector_1；avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **编码器 A/B 相输入（命令与复验）｜调试与寄存器查看**：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；用调试器 halt 后读 PORTB 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **编码器 A/B 相输入（命令与复验）｜波形与日志复验**：GPIO 驱动能力有限，务必外置驱动；用示波器/万用表/逻辑分析仪查验 方向/使能 GPIO（H 桥 IN1/IN2/EN） 与 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
+7. **编码器 A/B 相输入（命令与复验）｜波形与日志复验**：GPIO 驱动能力有限，务必外置驱动；用示波器/万用表/逻辑分析仪查验方向/使能 GPIO（H 桥 IN1/IN2/EN） 与编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **编码器 A/B 相输入（命令与测试）｜日志与错误定位**：H 桥/三极管发烫（无续流二极管/死区或电流超限）；MCU 复位（电机启动电流拉低 5V 或共地不良）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **编码器 A/B 相输入（命令与测试）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i；PWM/定时输出：arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616；电源/低功耗：avr-objdump -d firmware.elf | grep -A12 __vector_1；电池/充电管理：avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c；切换外设时查明引脚复用、时钟与电源域无冲突。
 10. **编码器 A/B 相输入（命令与测试）｜批量复现与回归**：把 avr-objdump -d firmware.elf | grep -A12 __vector_1 与设定版本写入脚本/CI，保存 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 输出；每次升级 SDK/换板重跑并对比结果。
@@ -58,16 +56,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（编码器 A/B 相输入（命令与验证）） | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-003 焦点: 方向/使能 GPIO（H 桥 IN1/IN2/EN）；版本 2026-12-16 核验 |
-| 目标配置/编译（编码器 A/B 相输入（命令与验证）） | `arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-003 焦点: 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT）；版本 2026-12-16 核验 |
-| 烧录/下载（编码器 A/B 相输入（命令与验证）） | `avr-objdump -d firmware.elf / grep -A12 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-003 焦点: 限位/急停输入（上拉 + 去抖）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（编码器 A/B 相输入（命令与验证）） | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-003 焦点: ADC 电流采样引脚（如 A0）；版本 2026-12-16 核验 |
-| 波形/日志验证（编码器 A/B 相输入（命令与验证）） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-003 焦点: VCC/5V/GND（逻辑与电机电源共地）；版本 2026-12-16 核验 |
+| 版本/环境检查（编码器 A/B 相输入（命令与验证）） | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: 方向/使能 GPIO（H 桥 IN1/IN2/EN）；版本 2026-12-16 核验 |
+| 目标配置/编译（编码器 A/B 相输入（命令与验证）） | `arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT）；版本 2026-12-16 核验 |
+| 烧录/下载（编码器 A/B 相输入（命令与验证）） | `avr-objdump -d firmware.elf / grep -A12 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: 限位/急停输入（上拉 + 去抖）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（编码器 A/B 相输入（命令与验证）） | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ADC 电流采样引脚（如 A0）；版本 2026-12-16 核验 |
+| 波形/日志验证（编码器 A/B 相输入（命令与验证）） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: VCC/5V/GND（逻辑与电机电源共地）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-003 · ATtiny · 电机/执行器 工具链 | 核验日期 2026-12-16
+#  · ATtiny · 电机/执行器 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）
 # 主题: 编码器 A/B 相输入（命令与验证） | 适用: ATtiny25/45/85
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
@@ -76,85 +74,85 @@ avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=attiny85 firmware.elf
-echo 'verify R04-003 motor attiny done'
+echo 'verify  motor attiny done'
 ```
 
 ## 使用与核验建议
 
-处理 ATtiny（ATtiny25/45/85）的「编码器 A/B 相输入（命令与测试）」时，把 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 作为入口、avr-objdump -d firmware.elf / grep -A12 __vector_1 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-003-attiny-toolchain-motor）。
+处理 ATtiny（ATtiny25/45/85）的「编码器 A/B 相输入（命令与测试）」时，把 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 作为入口、avr-objdump -d firmware.elf / grep -A12 __vector_1 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- H 桥/三极管发烫（无续流二极管/死区或电流超限）（本篇 R04-003-attiny-toolchain-motor 观察项）。
-- MCU 复位（电机启动电流拉低 5V 或共地不良）（本页 R04-003-attiny-toolchain-motor 观察项）。
-- 编码器丢步（无上拉/抖动/中断未清）（本篇 R04-003-attiny-toolchain-motor 观察项）。
-- 电气边界：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V），焦点 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 的驱动能力/上下拉/耐压按本页数据手册复核，实板异常先断开负载量测。（本页 R04-003-attiny-toolchain-motor）
-- 版本边界：R04-003-attiny-toolchain-motor 以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- H 桥/三极管发烫（无续流二极管/死区或电流超限）（本篇观察项）。
+- MCU 复位（电机启动电流拉低 5V 或共地不良）（本页观察项）。
+- 编码器丢步（无上拉/抖动/中断未清）（本篇观察项）。
+- 电气边界：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V），焦点 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 的驱动能力/上下拉/耐压按本页数据手册复核，实板异常先断开负载量测。（本页）
+- 版本边界：以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-003-attiny-toolchain-motor 迁移前先比对「编码器 A/B 相输入（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 与 avr-objdump -d firmware.elf | grep -A12 __vector_1），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「编码器 A/B 相输入（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 与 avr-objdump -d firmware.elf | grep -A12 __vector_1），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-003）
+## 模拟/功率实作任务单
 
 - 任务 A（ATtiny25/45/85）：围绕「编码器 A/B 相输入（命令与测试）」在 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i 上搭建最小测试，记录 `arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616` 的输出，并复核 `OCR1A` 的读回值。
-- 任务 B：以 avr-objdump -d firmware.elf / grep -A12 __vector_1 作交叉排查，对照 `OCR1B` 与 `PWM 输出引脚（Timer0/Timer1/Timer2 相应 OCnx，按板卡引脚图）` 排查波形、电平与状态标志，记录 R04-003 实测数据。
+- 任务 B：以 avr-objdump -d firmware.elf / grep -A12 __vector_1 作交叉排查，对照 `OCR1B` 与 `PWM 输出引脚（Timer0/Timer1/Timer2 相应 OCnx，按板卡引脚图）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「H 桥/三极管发烫（无续流二极管/死区或电流超限）」边界场景，按本篇定位步骤排查并用 `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ATtiny25/45/85｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-003｜本篇 R04-003-attiny-toolchain-motor｜核验人/日期：______。
+- 验收记录：型号 ATtiny25/45/85｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-003 复核命令单 | ATtiny | ATtiny25/45/85
+#  复核命令单 | ATtiny | ATtiny25/45/85
 # 主题: 编码器 A/B 相输入（命令与验证） | 域: 电机/执行器 | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 avr-size --format=avr --mcu=attiny85 firmware.elf
 avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
-echo 'verify R04-003 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PWM 输出引脚（Timer0/Timer1/Timer2 对应 OCnx，按板卡引脚图）；编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） | avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i / avr-objdump -d firmware.elf / grep -A12 __vector_1 复用与电平/量程核对 | R04-003-P200 |
-| 寄存器与标志 | TCCR0A / OCR0A | 示例配置值 0x15；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | R04-003-R642 |
-| 时序/功率参数（示例） | PWM 示例 650 Hz；占空比 65%；采样周期 31 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-003-T370 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2825 mV；MCU 复位（电机启动电流拉低 5V 或共地不良） | 断电检查接线与极性后重试并记录波形 | R04-003-E467 |
-| 复核命令与证据 | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | ATtiny25/45/85；保留日志/波形/寄存器读回 | R04-003-C096 |
+| 本页引脚组合 | PWM 输出引脚（Timer0/Timer1/Timer2 对应 OCnx，按板卡引脚图）；编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） | avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i / avr-objdump -d firmware.elf / grep -A12 __vector_1 复用与电平/量程核对 | |
+| 寄存器与标志 | TCCR0A / OCR0A | 示例配置值 0x15；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | |
+| 时序/功率参数（示例） | PWM 示例 650 Hz；占空比 65%；采样周期 31 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2825 mV；MCU 复位（电机启动电流拉低 5V 或共地不良） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | ATtiny25/45/85；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：PWM 输出引脚（Timer0/Timer1/Timer2 相应 OCnx，按板卡引脚图） → TCCR0A → MCU 复位（电机启动电流拉低 5V 或共地不良） → `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-003-attiny-motor-6578；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-003-attiny-toolchain-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） | OCR0A | digitalWrite() | MCU 复位（电机启动电流拉低 5V 或共地不良） | R04-003-attiny-toolchain-motor-S1-3513 |
-| 快照 2（电机/执行器） | 限位/急停输入（上拉 + 去抖） | OCR0B | digitalRead() | 编码器丢步（无上拉/抖动/中断未清） | R04-003-attiny-toolchain-motor-S2-1526 |
-| 快照 3（电机/执行器） | ADC 电流采样引脚（如 A0） | TCCR1A | attachInterrupt() | Timer0 PWM 影响 delay()/millis() 定时 | R04-003-attiny-toolchain-motor-S3-8640 |
-| 快照 4（电机/执行器） | VCC/5V/GND（逻辑与电机电源共地） | TCCR1B | analogRead() | GPIO 直接驱动电机/继电器导致过流损坏 | R04-003-attiny-toolchain-motor-S4-5085 |
-| 快照 5（电机/执行器） | PWM 输出引脚（Timer0/Timer1/Timer2 对应 OCnx，按板卡引脚图） | OCR1A | millis() | 电机不转（H 桥使能/方向错或 PWM 占空比为 0） | R04-003-attiny-toolchain-motor-S5-9692 |
-| 快照 6（电机/执行器） | 方向/使能 GPIO（H 桥 IN1/IN2/EN） | OCR1B | delayMicroseconds() | H 桥/三极管发烫（无续流二极管/死区或电流超限） | R04-003-attiny-toolchain-motor-S6-5583 |
-| 快照 7（电机/执行器） | 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） | DDRB | analogWrite() | MCU 复位（电机启动电流拉低 5V 或共地不良） | R04-003-attiny-toolchain-motor-S7-4734 |
-| 快照 8（电机/执行器） | 限位/急停输入（上拉 + 去抖） | PORTB | digitalWrite() | 编码器丢步（无上拉/抖动/中断未清） | R04-003-attiny-toolchain-motor-S8-6250 |
-| 快照 9（电机/执行器） | ADC 电流采样引脚（如 A0） | TCCR0A | digitalRead() | Timer0 PWM 影响 delay()/millis() 定时 | R04-003-attiny-toolchain-motor-S9-0757 |
-| 快照 10（电机/执行器） | VCC/5V/GND（逻辑与电机电源共地） | TCCR0B | attachInterrupt() | GPIO 直接驱动电机/继电器导致过流损坏 | R04-003-attiny-toolchain-motor-S10-9823 |
+| 快照 1（电机/执行器） | 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） | OCR0A | digitalWrite | MCU 复位（电机启动电流拉低 5V 或共地不良） | |
+| 快照 2（电机/执行器） | 限位/急停输入（上拉 + 去抖） | OCR0B | digitalRead | 编码器丢步（无上拉/抖动/中断未清） | |
+| 快照 3（电机/执行器） | ADC 电流采样引脚（如 A0） | TCCR1A | attachInterrupt | Timer0 PWM 影响 delay/millis 定时 | |
+| 快照 4（电机/执行器） | VCC/5V/GND（逻辑与电机电源共地） | TCCR1B | analogRead | GPIO 直接驱动电机/继电器导致过流损坏 | |
+| 快照 5（电机/执行器） | PWM 输出引脚（Timer0/Timer1/Timer2 对应 OCnx，按板卡引脚图） | OCR1A | millis | 电机不转（H 桥使能/方向错或 PWM 占空比为 0） | |
+| 快照 6（电机/执行器） | 方向/使能 GPIO（H 桥 IN1/IN2/EN） | OCR1B | delayMicroseconds | H 桥/三极管发烫（无续流二极管/死区或电流超限） | |
+| 快照 7（电机/执行器） | 编码器 A/B 输入（外部中断 INT0/INT1 或 PCINT） | DDRB | analogWrite | MCU 复位（电机启动电流拉低 5V 或共地不良） | |
+| 快照 8（电机/执行器） | 限位/急停输入（上拉 + 去抖） | PORTB | digitalWrite | 编码器丢步（无上拉/抖动/中断未清） | |
+| 快照 9（电机/执行器） | ADC 电流采样引脚（如 A0） | TCCR0A | digitalRead | Timer0 PWM 影响 delay/millis 定时 | |
+| 快照 10（电机/执行器） | VCC/5V/GND（逻辑与电机电源共地） | TCCR0B | attachInterrupt | GPIO 直接驱动电机/继电器导致过流损坏 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 15612Hz DUTY 13% I 2703mA 0x38` | 电机 PWM/占空比/电流记录模板 | R04-003-V696 |
-| V2 | `PWM 1138Hz DUTY 58% I 1407mA 0x67` | 电机 PWM/占空比/电流记录模板 | R04-003-V891 |
-| V3 | `PWM 15103Hz DUTY 42% I 1485mA 0x29` | 电机 PWM/占空比/电流记录模板 | R04-003-V290 |
-| V4 | `PWM 5607Hz DUTY 50% I 825mA 0x57` | 电机 PWM/占空比/电流记录模板 | R04-003-V147 |
-| V5 | `PWM 3785Hz DUTY 30% I 623mA 0x85` | 电机 PWM/占空比/电流记录模板 | R04-003-V085 |
-| V6 | `PWM 10725Hz DUTY 8% I 1868mA 0x48` | 电机 PWM/占空比/电流记录模板 | R04-003-V281 |
-| V7 | `PWM 6623Hz DUTY 33% I 2210mA 0xCD` | 电机 PWM/占空比/电流记录模板 | R04-003-V342 |
-| V8 | `PWM 4368Hz DUTY 15% I 1232mA 0x1D` | 电机 PWM/占空比/电流记录模板 | R04-003-V004 |
-| V9 | `PWM 13710Hz DUTY 17% I 1398mA 0x94` | 电机 PWM/占空比/电流记录模板 | R04-003-V812 |
-| V10 | `PWM 1532Hz DUTY 53% I 2477mA 0x6F` | 电机 PWM/占空比/电流记录模板 | R04-003-V287 |
+| V1 | `PWM 15612Hz DUTY 13% I 2703mA 0x38` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 1138Hz DUTY 58% I 1407mA 0x67` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 15103Hz DUTY 42% I 1485mA 0x29` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 5607Hz DUTY 50% I 825mA 0x57` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 3785Hz DUTY 30% I 623mA 0x85` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 10725Hz DUTY 8% I 1868mA 0x48` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 6623Hz DUTY 33% I 2210mA 0xCD` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 4368Hz DUTY 15% I 1232mA 0x1D` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 13710Hz DUTY 17% I 1398mA 0x94` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 1532Hz DUTY 53% I 2477mA 0x6F` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-003 done'
 - megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列）
 - Microchip ATtiny Silicon Errata（2026-12 核验）
 
-- 口径说明（R04-003-attiny-toolchain-motor）：适用 ATtiny25/45/85，主题「编码器 A/B 相输入（命令与测试）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ATtiny25/45/85，主题「编码器 A/B 相输入（命令与测试）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-004（同系列同表型）](./r04-attiny-toolchain-004.md)
-- [上一轮同类速查表 R03](./r03-attiny-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r04-attiny-toolchain-004.md)
+- [上一轮同类速查表](./r03-attiny-toolchain-003.md)
+
+---
+
+**上一篇**：[ATtiny 工具链命令速查表：步进电机脉冲与方向（命令与验证）（ATtiny84A](./r04-attiny-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 工具链命令速查表：电机电流采样（命令与验证）（ATtiny1616（tinyAVR](./r04-attiny-toolchain-004.md)

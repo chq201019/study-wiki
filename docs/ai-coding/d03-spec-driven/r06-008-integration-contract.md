@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：集成测试 的接口契约"
-description: "集成测试 · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "integration", "contract"]
+title: "规格驱动：集成测试的接口契约"
+description: "集成测试 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：集成测试 的接口契约
+# 规格驱动：集成测试的接口契约
 
-归档 ximt34：重试 3 次、掩码 0x141C、样本 102 条、温度 15 °C。 跟踪 ximt34：温度 66 °C、样本 67 组、时钟 8 MHz、偏移 0x35E3、超时 142 ms；主题 集成测试 · 接口契约。 复核 ximt34：温度 74 °C；掩码 0x141C；时钟 176 MHz；功率 755 mW；偏移 0x8F46。
+归档 ximt34：重试 3 次、掩码 0x141C、样本 102 条、温度 15 °C。跟踪 ximt34：温度 66 °C、样本 67 组、时钟 8 MHz、偏移 0x35E3、超时 142 ms；主题集成测试 · 接口契约。复核 ximt34：温度 74 °C；掩码 0x141C；时钟 176 MHz；功率 755 mW；偏移 0x8F46。
 
 ## 适用范围与核验口径（ywvtvp）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ximt34：功率 549 mW；电流 478 mA；样本 50 条；时钟 110 MHz。 核对 ximt34：偏移 0xED02，阈值 58 %，校验 0x8E15，超时 550 ms，重试 4 次。 基线 ximt34：频率 484 kHz，温度 30 °C，样本 25 条，时钟 236 MHz，校验 0xB36A。
+配置 ximt34：功率 549 mW；电流 478 mA；样本 50 条；时钟 110 MHz。核对 ximt34：偏移 0xED02，阈值 58 %，校验 0x8E15，超时 550 ms，重试 4 次。基线 ximt34：频率 484 kHz，温度 30 °C，样本 25 条，时钟 236 MHz，校验 0xB36A。
 
 ## 核心要点（8 条）（ywvtvp）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-008） |
 | `pytest -q -k integration_contract --junitxml=reports/integration-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-008） |
 
-跟踪 ximt34：样本 63 组、功率 736 mW、超时 305 ms、频率 60 kHz、偏移 0x8F46。 归档 ximt34：总线 SPI；接口 GPIO；电压 2.7 V；步长 60 KB；样本 113 组。 对照 ximt34：接口 SPI，偏移 0x33B2，频率 122 kHz，样本 24 条，步长 27 KB。
+跟踪 ximt34：样本 63 组、功率 736 mW、超时 305 ms、频率 60 kHz、偏移 0x8F46。归档 ximt34：总线 SPI；接口 GPIO；电压 2.7 V；步长 60 KB；样本 113 组。对照 ximt34：接口 SPI，偏移 0x33B2，频率 122 kHz，样本 24 条，步长 27 KB。
 
 ```yaml
 # openapi.yaml（D03-new-008）
@@ -142,27 +141,31 @@ def test_acceptance_integration_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007036 / 72 MHz / 64 ms / 3.4 V / 80% / 118 KB / R06-D03 / E0855 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007036 / 72 MHz / 64 ms / 3.4 V / 80% / 118 KB / E0855 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ywvtvp）
 
-基线 ximt34：功率 295 mW，偏移 0x33B2，时钟 9 MHz，校验 0xA3D1。 口径 ximt34：偏移 0xED02，步长 52 KB，校验 0x8E15，电压 1.8 V，重试 3 轮，功率 115 mW。 配置 ximt34：样本 58 条，总线 I2C，阈值 79 %，功率 589 mW，偏移 0x8F46；命令 pytest --collect-only -q。
+基线 ximt34：功率 295 mW，偏移 0x33B2，时钟 9 MHz，校验 0xA3D1。口径 ximt34：偏移 0xED02，步长 52 KB，校验 0x8E15，电压 1.8 V，重试 3 轮，功率 115 mW。配置 ximt34：样本 58 条，总线 I2C，阈值 79 %，功率 589 mW，偏移 0x8F46；命令 pytest --collect-only -q。
 
-样例 ximt34：频率 131 kHz，步长 47 KB，电压 2.3 V，电流 507 mA，功率 658 mW。 跟踪 ximt34：偏移 0xED02；阈值 61 %；步长 14 B；重试 1 轮。 核对 ximt34：掩码 0x0A55，电流 611 mA，接口 CAN，功率 692 mW。
+样例 ximt34：频率 131 kHz，步长 47 KB，电压 2.3 V，电流 507 mA，功率 658 mW。跟踪 ximt34：偏移 0xED02；阈值 61 %；步长 14 B；重试 1 轮。核对 ximt34：掩码 0x0A55，电流 611 mA，接口 CAN，功率 692 mW。
 
-跟踪 ximt34：样本 39 条；总线 UART；电压 2.2 V；步长 33 KB。 基线 ximt34：时钟 40 MHz，温度 86 °C，掩码 0x5CB8，样本 95 条。 记录 ximt34：时钟 29 MHz，偏移 0x33B2，电压 3.3 V，接口 SPI，步长 51 KB，校验 0x8B48。 示例 ximt34：超时 335 ms、频率 332 kHz、温度 55 °C、总线 DMA、偏移 0x8F46、电流 165 mA。 记录 ximt34：功率 841 mW；样本 55 组；阈值 79 %；电压 2.4 V；时钟 128 MHz。
+跟踪 ximt34：样本 39 条；总线 UART；电压 2.2 V；步长 33 KB。基线 ximt34：时钟 40 MHz，温度 86 °C，掩码 0x5CB8，样本 95 条。记录 ximt34：时钟 29 MHz，偏移 0x33B2，电压 3.3 V，接口 SPI，步长 51 KB，校验 0x8B48。示例 ximt34：超时 335 ms、频率 332 kHz、温度 55 °C、总线 DMA、偏移 0x8F46、电流 165 mA。记录 ximt34：功率 841 mW；样本 55 组；阈值 79 %；电压 2.4 V；时钟 128 MHz。
 
 ## 关联阅读（ywvtvp）
 
-- R06 配套深化页：[r06-deepen-008-integration-contract.md](r06-deepen-008-integration-contract.md)
-- 同模块 R06 关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
+- 配套深化页：[r06-deepen-008-integration-contract.md](r06-deepen-008-integration-contract.md)
+- 同模块关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ywvtvp）
 
-验收 ximt34：样本 40 条，电压 3.1 V，功率 330 mW，步长 42 KB，频率 499 kHz。 示例 ximt34：超时 99 ms，重试 2 轮，校验 0x8E15，频率 250 kHz。 示例 ximt34：功率 400 mW、重试 4 次、校验 0x8E15、接口 I2C。 基线 ximt34：校验 0x776C，重试 6 轮，电压 3.4 V，阈值 65 %。 提醒 ximt34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 接口契约」记录不符以官方最新页面为准。 核对 ximt34：记录 D03-new-008 的主题为「集成测试 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+验收 ximt34：样本 40 条，电压 3.1 V，功率 330 mW，步长 42 KB，频率 499 kHz。示例 ximt34：超时 99 ms，重试 2 轮，校验 0x8E15，频率 250 kHz。示例 ximt34：功率 400 mW、重试 4 次、校验 0x8E15、接口 I2C。基线 ximt34：校验 0x776C，重试 6 轮，电压 3.4 V，阈值 65 %。提醒 ximt34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 接口契约」记录不符以官方最新页面为准。核对 ximt34：记录 D03-new-008 的主题为「集成测试 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的ADR 决策记录](./r06-007-integration-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的Given-When-Then 验收](./r06-009-integration-gherkin.md)

@@ -1,15 +1,13 @@
 ---
-title: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：EEPROM（Arduino UNO / Nano / Mega / Pro Micro · R01-002）"
-description: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：EEPROM；适用 Arduino UNO / Nano / Mega / Pro Micro 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：EEPROM（Arduino UNO / Nano / Mega / Pro Micro）"
+description: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：EEPROM；适用 Arduino UNO / Nano / Mega / Pro Micro 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / Arduino UNO / Nano / Mega / Pro Micro / avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x"
@@ -20,9 +18,9 @@ sources:
   - "AVR 工具链/熔丝/ISP Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 外设/寄存器速查表：EEPROM（Arduino UNO / Nano / Mega / Pro Micro · R01-002）
+# AVR 工具链/熔丝/ISP 外设/寄存器速查表：EEPROM（Arduino UNO / Nano / Mega / Pro Micro）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：Arduino UNO / Nano / Mega / Pro Micro）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：Arduino UNO / Nano / Mega / Pro Micro）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,11 +39,11 @@ sources:
 4. **GPIO 端口**：关键寄存器/接口 DDRx / PORTx / PINx（x=B/C/D 等）；配置与用法：写 1 到 DDRx 设输出，PORTx 设电平；写 1 到 PINx 翻转输出；读 PINx 读引脚；易错/边界：读-改-写指令对 PINx 影响特殊；外部 5V 逻辑；驱动大电流负载需外扩器件。
 5. **模拟比较器 / 基准** 寄存器组：ACSR / DIDR1；使用要点：比较 AIN0/AIN1；可触发定时器输入捕获/中断；ACIC 配置；限制条件：输入共模范围；迟滞/噪声；可关闭比较器省电；初始化前先确认外设时钟/引脚复用与复位值。
 6. **外部中断 / PCINT** — 配置入口 EICRA / EIMSK / EIFR；PCICR / PCMSK0/1/2；ISR(INT0_vect)/PCINTx_vect；INT0/INT1 支持上升/下降/任意边沿；PCINT 按端口分组，需在 ISR 中判断引脚；边界条件：PCINT 共用向量；中断服务简短；未清标志会重复进中断；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-7. **跨平台寄存器抽象**：关键寄存器/接口 各平台 GPIO/PWM/ADC/TIMER/UART 寄存器命名/基址不同；建议用 HAL/SDK 抽象；配置与用法：对照外设寄存器需同时记录基址、位域、时钟使能、复用选择、复位状态；易错/边界：直接照搬寄存器地址/位定义是移植失败主因；先查目标 TRM/Reference Manual 并做最小点灯验证。
+7. **跨平台寄存器抽象**：关键寄存器/接口各平台 GPIO/PWM/ADC/TIMER/UART 寄存器命名/基址不同；建议用 HAL/SDK 抽象；配置与用法：对照外设寄存器需同时记录基址、位域、时钟使能、复用选择、复位状态；易错/边界：直接照搬寄存器地址/位定义是移植失败主因；先查目标 TRM/Reference Manual 并做最小点灯验证。
 8. **跨平台低功耗** 寄存器组：ESP32 RTC/deep-sleep；STM32 Sleep/Stop/Standby；RP2040 dormant；nRF System OFF；AVR power-down；MSP430 LPM；Linux suspend；使用要点：低功耗模式可关闭的时钟/内存域不同；唤醒源与恢复时间不同；限制条件：外设漏电（上拉/未用引脚/稳压器）常比 MCU 本身耗电大；必须实测 µA 级电流；初始化前先确认外设时钟/引脚复用与复位值。
 9. **调试与编程接口** — 配置入口 ISP（SPI）/ JTAG（大容量 AVR）/ debugWIRE（部分）/ UPDI（megaAVR 0）；ISP 6-pin；JTAG 4 线；debugWIRE 单线共用 RESET；UPDI 单线；边界条件：接口互斥/引脚复用；安全熔丝可能禁用某种接口；调试器与目标电压匹配；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-10. **模拟外设/内部资源**：关键寄存器/接口 内部 1.1V 参考 / 温度传感器 / 振荡器校准；配置与用法：ADC 参考可选 AVCC/AREF/内部 1.1V；内部 RC 校准量与频率匹配；易错/边界：内部参考/RC 精度有限；高温/电压变化影响；正式产品用外部晶振。
-11. **睡眠模式** 寄存器组：SMCR（SE/SM2–0）；sleep_mode()/sleep_cpu()；使用要点：Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；限制条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；初始化前先确认外设时钟/引脚复用与复位值。
+10. **模拟外设/内部资源**：关键寄存器/接口内部 1.1V 参考 / 温度传感器 / 振荡器校准；配置与用法：ADC 参考可选 AVCC/AREF/内部 1.1V；内部 RC 校准量与频率匹配；易错/边界：内部参考/RC 精度有限；高温/电压变化影响；正式产品用外部晶振。
+11. **睡眠模式** 寄存器组：SMCR（SE/SM2–0）；sleep_mode/sleep_cpu；使用要点：Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；限制条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；初始化前先确认外设时钟/引脚复用与复位值。
 12. **USI（ATtiny 等）** — 配置入口 USISR / USICR / USIDR；3 线 USI 可模拟 SPI/I2C；需软件状态机；边界条件：非标准 SPI/I2C 外设；时钟/数据/锁存配置复杂；ATtiny 无独立 TWI/SPI；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
 ## 对照表
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-avr-toolchain-periph-007](./r01-avr-toolchain-periph-007.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 外设/寄存器速查表：SPI（ATmega328P / ATmega](./r01-avr-toolchain-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 外设/寄存器速查表：调试与编程接口（ATmega328P / AT](./r01-avr-toolchain-periph-003.md)

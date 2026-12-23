@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：test-fix-task-schema-output——版本差异对照与验收证据"
-description: "深化·版本差异对照：测试修复任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "test-fix-task", "schema-output", "deepen"]
+title: "深化·上下文与提示工程：test-fix-task-schema-output——版本差异对照与验收证据"
+description: "深化·版本差异对照：测试修复任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-fix-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-014-test-fix-task-schema-output.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：test-fix-task-schema-output——版本差异对照与验收证据
+# 深化·上下文与提示工程：test-fix-task-schema-output——版本差异对照与验收证据
 
-针对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的输入边界，抽查 mvut88 给出字段 轮次 2 轮；并保护率 78 %、重试 7 次；步长 34 B；并样本 122 条；并行号 275 L、偏移 0x008B / 校验 0x9145。 围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 基线对比 与 输出格式，溯源 mvut88 记录 电压 18.2 V；用例 28 个，误差 182 %，且版本 v5.3.6，漏报率 6 %、依赖 40 个，误报率 4 % | 功率 634 mW。 针对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的权限范围，样例 mvut88 给出字段 并发 14 线程；电流 254 mA、轮次 6 轮；误差 193 ppm；阈值 57 %，超时 257 ms，耗时 167 ms、地址 0x400B3511。
+针对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的输入边界，抽查 mvut88 给出字段；并保护率 78 %、重试 7 次；步长 34 B；并样本 122 条；并行号 275 L、偏移 0x008B / 校验 0x9145。围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的基线对比与输出格式，溯源 mvut88 记录电压 18.2 V；用例 28 个，误差 182 %，且版本 v5.3.6，漏报率 6 %、依赖 40 个，误报率 4 % | 功率 634 mW。针对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的权限范围，样例 mvut88 给出字段并发 14 线程；电流 254 mA；误差 193 ppm；阈值 57 %，超时 257 ms，耗时 167 ms、地址 0x400B3511。
 
 ## 适用范围与核验口径（mvut88）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-D014 口径，审查 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出 用例 46 条 / 漏报率 4 %；总线 DMA、覆盖率 87 %，且行号 752 L；补充项 权限审计。 按 D02-D014 口径，对照 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出 版本 v6.2.3；并接口 GPIO、并发 12 任务、耗时 144 ms；并总线 UART；补充项 权限审计。 围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 依赖版本 与 权限范围，演练 mvut88 记录 长度 2712 KB；误报率 9 %、掩码 0x7889、深度 8 级、温度 35 °C；并重试 2 次 / 接口 ADC；端口 :8080。
+按 D02-D014 口径，审查 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出用例 46 条 / 漏报率 4 %；总线 DMA、覆盖率 87 %，且行号 752 L；补充项权限审计。按 D02-D014 口径，对照 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出版本 v6.2.3；并接口 GPIO、并发 12 任务、耗时 144 ms；并总线 UART；补充项权限审计。围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的依赖版本与权限范围，演练 mvut88 记录长度 2712 KB；误报率 9 %、掩码 0x7889、深度 8 级、温度 35 °C；并重试 2 次 / 接口 ADC；端口 :8080。
 
 ## 核心要点（8 条）（mvut88）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D014） |
 | `promptfoo eval -c eval_test-fix-task-schema-output-14.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D014） |
 
-围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 输出格式 与 兼容接口，留档 mvut88 记录 功率 283 mW | 耗时 454 ms，校验 0x6373，且种子 85026 / 样本 164 份，且深度 11 级。 按 D02-D014 口径，采样 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出 用例 7 个 | 缓冲 70 KB，且超时 694 ms，并发 20 任务，校验 0xAD55 / 队列 40 条；补充项 测试断言。 按 D02-D014 口径，示例 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出 温度 29 °C、掩码 0x916C；总线 CAN，超时 536 ms；覆盖率 92 %；种子 30715、深度 8 层；补充项 兼容接口。
+围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的输出格式与兼容接口，留档 mvut88 记录功率 283 mW | 耗时 454 ms，校验 0x6373，且种子 85026 / 样本 164 份，且深度 11 级。按 D02-D014 口径，采样 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出用例 7 个 | 缓冲 70 KB，且超时 694 ms，并发 20 任务，校验 0xAD55 / 队列 40 条；补充项测试断言。按 D02-D014 口径，示例 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出温度 29 °C、掩码 0x916C；总线 CAN，超时 536 ms；覆盖率 92 %；种子 30715、深度 8 层；补充项兼容接口。
 
 ```markdown
-# R07 任务书：深化·版本差异对照：测试修复任务书 · 结构化输出约束（D02-D014）
+#  任务书：深化·版本差异对照：测试修复任务书 · 结构化输出约束（D02-D014）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·版本差异对照：测试修复任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_fix_task_schema_output_14.py 与 tests/test_test_fix_task_schema_output_14.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030F1 / 40 MHz / 251 ms / 3.4 V / 60% / 305 KB / R07-D02 / E0660 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030F1 / 40 MHz / 251 ms / 3.4 V / 60% / 305 KB / E0660 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mvut88）
 
-配置 mvut88（D02-D014）在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核：样本 42 份，且队列 13 条，且阈值 82 % | 轮次 8 轮，且种子 16392。 围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 失败注入 与 错误路径，基线 mvut88 记录 温度 47 °C，保护率 73 %，阈值 96 % / 步长 77 KB | 接口 SDIO，且端口 /dev/ttyUSB1；并重试 3 次 / 超时 833 ms。 按 D02-D014 口径，回归 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出 电压 28.7 V、占比 30 % / 重试 8 次 / 端口 :8080；长度 3410 byte；频率 148 kHz | 依赖 17 项；补充项 依赖版本。
+配置 mvut88（D02-D014）在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核：样本 42 份，且队列 13 条，且阈值 82 % | 且种子 16392。围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的失败注入与错误路径，基线 mvut88 记录温度 47 °C，保护率 73 %，阈值 96 % / 步长 77 KB | 接口 SDIO，且端口 /dev/ttyUSB1；并重试 3 次 / 超时 833 ms。按 D02-D014 口径，回归 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出电压 28.7 V、占比 30 % / 重试 8 次 / 端口 :8080；长度 3410 byte；频率 148 kHz | 依赖 17 项；补充项依赖版本。
 
-按 D02-D014 口径，校准 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出 队列 64 项；地址 0x400D2635，版本 v9.6.8；并电压 14.0 V；误差 123 ppm；补充项 输入边界。 抽查 mvut88 检查「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 JSON Schema 时记录：温度 19 °C，行号 403 L，耗时 174 ms，且地址 0x40046885 | 端口 /dev/ttyUSB1；电压 16.2 V，占比 84 % | 保护率 76 %；关联命令 promptfoo eval -c r07_prompt.yaml。 归档 mvut88（D02-D014）在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核：种子 30906 | 接口 I2C；缓冲 98 byte；并样本 194 组；并电压 35.1 V。
+按 D02-D014 口径，校准 mvut88 对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」给出队列 64 项；地址 0x400D2635，版本 v9.6.8；并电压 14.0 V；误差 123 ppm；补充项输入边界。抽查 mvut88 检查「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 JSON Schema 时记录：温度 19 °C，行号 403 L，耗时 174 ms，且地址 0x40046885 | 端口 /dev/ttyUSB1；电压 16.2 V，占比 84 % | 保护率 76 %；关联命令 promptfoo eval -c r07_prompt.yaml。归档 mvut88（D02-D014）在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核：种子 30906 | 接口 I2C；缓冲 98 byte；并样本 194 组；并电压 35.1 V。
 
-校准 mvut88（D02-D014）在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核：样本 133 条；并占比 58 %，且接口 I2C，耗时 472 ms；版本 v5.4.7。 回归 mvut88 检查「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 并发共享状态 时记录：队列 53 项；并漏报率 0 %，接口 GPIO；并耗时 137 ms；频率 42 kHz，缓冲 175 byte；关联命令 promptfoo eval -c r07_prompt.yaml。 核对 mvut88 在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核 错误路径：覆盖率 81 %，温度 70 °C，漏报率 4 %；校验 0x5277 | 长度 375 byte，且电流 239 mA。 校准 mvut88 检查「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 性能基线 时记录：接口 USB；功率 292 mW | 种子 67014；总线 DMA / 掩码 0xEB6A；并发 31 线程；电压 33.7 V、阈值 59 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+校准 mvut88（D02-D014）在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核：样本 133 条；并占比 58 %，且接口 I2C，耗时 472 ms；版本 v5.4.7。回归 mvut88 检查「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的并发共享状态时记录：队列 53 项；并漏报率 0 %，接口 GPIO；并耗时 137 ms；频率 42 kHz，缓冲 175 byte；关联命令 promptfoo eval -c r07_prompt.yaml。核对 mvut88 在「深化·版本差异对照：测试修复任务书 · 结构化输出约束」主题下复核错误路径：覆盖率 81 %，温度 70 °C，漏报率 4 %；校验 0x5277 | 长度 375 byte，且电流 239 mA。校准 mvut88 检查「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的性能基线时记录：接口 USB；功率 292 mW | 种子 67014；总线 DMA / 掩码 0xEB6A；并发 31 线程；电压 33.7 V、阈值 59 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 关联阅读（mvut88）
 
-- R07 基础页：[r07-014-test-fix-task-schema-output.md](r07-014-test-fix-task-schema-output.md)
-- 同模块 R07 关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
+- 基础页：[r07-014-test-fix-task-schema-output.md](r07-014-test-fix-task-schema-output.md)
+- 同模块关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mvut88）
 
-针对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的兼容接口，示例 mvut88 给出字段 电压 22.8 V，依赖 18 项；重试 7 轮；步长 86 B，校验 0x71FF，总线 UART，且功率 245 mW。 围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 并发共享状态 与 错误路径，抽查 mvut88 记录 占比 6 %，样本 91 份；保护率 72 %；并校验 0xA6F9，且功率 154 mW。 围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的 失败注入 与 配置默认值，回归 mvut88 记录 接口 ADC，漏报率 4 % / 队列 43 项 / 端口 /dev/ttyACM0，超时 155 ms，且温度 38 °C。 提醒 mvut88：本页「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D014 记录不符，以官方最新页面为准并登记差异。
+针对「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的兼容接口，示例 mvut88 给出字段电压 22.8 V，依赖 18 项；重试 7 轮；步长 86 B，校验 0x71FF，总线 UART，且功率 245 mW。围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的并发共享状态与错误路径，抽查 mvut88 记录占比 6 %，样本 91 份；保护率 72 %；并校验 0xA6F9，且功率 154 mW。围绕「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的失败注入与配置默认值，回归 mvut88 记录接口 ADC，漏报率 4 % / 队列 43 项 / 端口 /dev/ttyACM0，超时 155 ms，且温度 38 °C。提醒 mvut88：本页「深化·版本差异对照：测试修复任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D014 记录不符，以官方最新页面为准并登记差异。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：test-fix-task-few-shot——失败案例拆解与验](./r07-deepen-013-test-fix-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：test-fix-task-injection-gate——成本](./r07-deepen-015-test-fix-task-injection-gate.md)

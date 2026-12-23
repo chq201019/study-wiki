@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令（Arduino Uno R3 · R03-001）"
-description: "ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令（Arduino Uno R3）"
+description: "ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega328p"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Uno R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令（Arduino Uno R3 · R03-001）
+# ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令（Arduino Uno R3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 固件烧录与回环测试命令） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: D13（PB5/SCK/板载 LED）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 固件烧录与回环测试命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: SPI 移位寄存器 74HC595（D13/D11/D12）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 固件烧录与回环测试命令） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 固件烧录与回环测试命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: D11（PB3/OC2A/MOSI/PWM）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 固件烧录与回环测试命令） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: D12（PB4/MISO）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 固件烧录与回环测试命令） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D13（PB5/SCK/板载 LED）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 固件烧录与回环测试命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: SPI 移位寄存器 74HC595（D13/D11/D12）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 固件烧录与回环测试命令） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 固件烧录与回环测试命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D11（PB3/OC2A/MOSI/PWM）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 固件烧录与回环测试命令） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D12（PB4/MISO）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-001 · ATmega328P · CAN 工具链 | 核验日期 2026-12-16
+#  · ATmega328P · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
@@ -73,12 +71,12 @@ avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
-echo 'verify R03-001 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Uno R3 的「CAN 固件烧录与回环测试命令」查验清单复核 arduino-cli compile --fqbn arduino:avr:uno 与 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c，防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Uno R3 的「CAN 固件烧录与回环测试命令」查验清单复核 arduino-cli compile --fqbn arduino:avr:uno 与 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c，防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-001 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 固件烧录与回环测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（Arduino Uno R3）：围绕「CAN 固件烧录与回环测试命令」在 arduino-cli compile --fqbn arduino:avr:uno 上搭建最小复验，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并查验 `CANINTF` 的读回值。
-- 任务 B：以 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 作交叉查验，对照 `CANCTRL` 与 `D13（PB5/SCK/板载 LED）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 作交叉查验，对照 `CANCTRL` 与 `D13（PB5/SCK/板载 LED）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「INT 引脚未接或未开外部中断导致丢帧」边界场景，按本页定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ATmega328P | Arduino Uno R3
+#  复核命令单 | ATmega328P | Arduino Uno R3
 # 主题: CAN 固件烧录与回环测试命令 | 总线: CAN | 焦点: arduino-cli compile --fqbn arduino:avr:uno
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；D12（PB4/MISO） | arduino-cli compile --fqbn arduino:avr:uno / avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 复用与电平核对 | R03-001-P763 |
-| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x5A；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-001-R669 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T056 |
-| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 24 ms；清标志后重试并记录波形 | R03-001-E092 |
-| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Uno R3；保留日志/抓包/寄存器读回 | R03-001-C838 |
+| 本页引脚组合 | SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；D12（PB4/MISO） | arduino-cli compile --fqbn arduino:avr:uno / avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 复用与电平核对 | |
+| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x5A；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 24 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Uno R3；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 → CANINTF → SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 → `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-atmega328p-can-9989；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x4A7 DLC=7 BD 42 01 82 D4` | CAN 2.0B 收发抓包比对 | R03-001-V069 |
-| V2 | `ID 0x511 DLC=4 FD B0 4B D2 F8` | CAN 2.0B 收发抓包比对 | R03-001-V146 |
-| V3 | `ID 0x558 DLC=2 45 71 AC D1 4E` | CAN 2.0B 收发抓包比对 | R03-001-V315 |
-| V4 | `ID 0x7C5 DLC=3 6A 87 B8 55 31` | CAN 2.0B 收发抓包比对 | R03-001-V806 |
-| V5 | `ID 0x33E DLC=1 05 43 D3 E6 78` | CAN 2.0B 收发抓包比对 | R03-001-V037 |
-| V6 | `ID 0x717 DLC=4 F8 F7 20 E6 78` | CAN 2.0B 收发抓包比对 | R03-001-V928 |
-| V7 | `ID 0x57A DLC=2 CA DE E1 AA DB` | CAN 2.0B 收发抓包比对 | R03-001-V679 |
-| V8 | `ID 0x220 DLC=5 75 9F 2C 27 72` | CAN 2.0B 收发抓包比对 | R03-001-V811 |
+| V1 | `ID 0x4A7 DLC=7 BD 42 01 82 D4` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x511 DLC=4 FD B0 4B D2 F8` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x558 DLC=2 45 71 AC D1 4E` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x7C5 DLC=3 6A 87 B8 55 31` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x33E DLC=1 05 43 D3 E6 78` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x717 DLC=4 F8 F7 20 E6 78` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x57A DLC=2 CA DE E1 AA DB` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x220 DLC=5 75 9F 2C 27 72` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5A; SPEED=100000; BITRATE=125k; SAMPLE=75; TIMEOUT_MS=24
-echo 'R03-001 can atmega328p 600457'
+echo ' can atmega328p 600457'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 can atmega328p 600457'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-atmega328p-toolchain-002.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-toolchain-002.md)
+- [上一轮同类速查表](./r02-atmega328p-toolchain-001.md)
+
+---
+
+**上一篇**：[ATmega328P 移植/验证速查表：从 ESP32-S3 迁到 ATmega328P——CA](./r03-atmega328p-porting-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令（Arduino Nano](./r03-atmega328p-toolchain-002.md)

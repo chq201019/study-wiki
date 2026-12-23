@@ -1,12 +1,10 @@
 ---
 title: "深化：Cline 的测试门禁、失败回退与许可核验"
-description: "Cline 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "cline", "deepen"]
+description: "Cline 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cline"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-007-cline.md"
 fact_card: true
 official_page: "https://docs.cline.bot/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Cline 的测试门禁、失败回退与许可核验
+# Cline 的测试门禁、失败回退与许可核验
 
-基线 siij16：掩码 0x6F66，温度 41 °C，时钟 127 MHz，总线 SPI。 核对 siij16：步长 62 KB；掩码 0x0F98；总线 CAN；时钟 68 MHz；主题 Cline 的测试门禁、失败回退与许可核验。 示例 siij16：掩码 0x6F66；总线 DMA；时钟 102 MHz；偏移 0xD555。
+基线 siij16：掩码 0x6F66，温度 41 °C，时钟 127 MHz，总线 SPI。核对 siij16：步长 62 KB；掩码 0x0F98；总线 CAN；时钟 68 MHz；主题 Cline 的测试门禁、失败回退与许可核验。示例 siij16：掩码 0x6F66；总线 DMA；时钟 102 MHz；偏移 0xD555。
 
 ## 适用范围与核验口径（jxdkcb）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.cline.bot/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 siij16：电流 324 mA；频率 334 kHz；时钟 203 MHz；接口 CAN。 示例 siij16：校验 0x80EA；样本 65 组；重试 3 轮；电压 3.1 V；频率 759 kHz；步长 18 B。 复核 siij16：超时 61 ms、功率 600 mW、偏移 0xCFB3、电流 597 mA、掩码 0x9D70、步长 55 B。
+示例 siij16：电流 324 mA；频率 334 kHz；时钟 203 MHz；接口 CAN。示例 siij16：校验 0x80EA；样本 65 组；重试 3 轮；电压 3.1 V；频率 759 kHz；步长 18 B。复核 siij16：超时 61 ms、功率 600 mW、偏移 0xCFB3、电流 597 mA、掩码 0x9D70、步长 55 B。
 
 ## 核心要点（8 条）（jxdkcb）
 
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-007） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-007） |
 
-核对 siij16：功率 840 mW；校验 0x7D6D；温度 35 °C；频率 18 kHz；时钟 209 MHz。 归档 siij16：步长 41 KB，掩码 0x0F98，校验 0x5270，样本 117 条，重试 8 轮。 基线 siij16：样本 98 组；电流 524 mA；接口 SPI；频率 654 kHz。
+核对 siij16：功率 840 mW；校验 0x7D6D；温度 35 °C；频率 18 kHz；时钟 209 MHz。归档 siij16：步长 41 KB，掩码 0x0F98，校验 0x5270，样本 117 条，重试 8 轮。基线 siij16：样本 98 组；电流 524 mA；接口 SPI；频率 654 kHz。
 
 ```markdown
 # Cline 规则文件（D01-deepen-007）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060E1 / 64 MHz / 235 ms / 3.3 V / 60% / 289 KB / R06-D01 / E0625 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060E1 / 64 MHz / 235 ms / 3.3 V / 60% / 289 KB / E0625 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jxdkcb）
 
-配置 siij16：电压 2.4 V、温度 39 °C、总线 PWM、超时 80 ms、步长 35 KB、样本 67 条。 样例 siij16：电流 455 mA、功率 692 mW、频率 496 kHz、超时 333 ms。 口径 siij16：超时 435 ms、阈值 73 %、电压 2.0 V、步长 59 B；命令 cline --version。
+配置 siij16：电压 2.4 V、温度 39 °C、总线 PWM、超时 80 ms、步长 35 KB、样本 67 条。样例 siij16：电流 455 mA、功率 692 mW、频率 496 kHz、超时 333 ms。口径 siij16：超时 435 ms、阈值 73 %、电压 2.0 V、步长 59 B；命令 cline --version。
 
-复核 siij16：接口 GPIO、温度 57 °C、超时 261 ms、电流 485 mA。 基线 siij16：掩码 0x6F66；电流 99 mA；时钟 187 MHz；步长 25 B；校验 0xE094。 归档 siij16：阈值 88 %、时钟 14 MHz、重试 5 轮、掩码 0x209A、频率 657 kHz、电流 443 mA。
+复核 siij16：接口 GPIO、温度 57 °C、超时 261 ms、电流 485 mA。基线 siij16：掩码 0x6F66；电流 99 mA；时钟 187 MHz；步长 25 B；校验 0xE094。归档 siij16：阈值 88 %、时钟 14 MHz、重试 5 轮、掩码 0x209A、频率 657 kHz、电流 443 mA。
 
-配置 siij16：电压 2.8 V、阈值 76 %、重试 8 轮、电流 70 mA、超时 171 ms。 口径 siij16：总线 ADC、接口 DMA、校验 0x5270、掩码 0x209A、时钟 236 MHz。 基线 siij16：接口 CAN，温度 68 °C，偏移 0xCFB3，频率 119 kHz。 样例 siij16：重试 6 轮；超时 237 ms；偏移 0xCFB3；电压 3.0 V；频率 349 kHz；接口 CAN。 归档 siij16：功率 77 mW，频率 708 kHz，偏移 0xCFB3，温度 48 °C，掩码 0x9D70。
+配置 siij16：电压 2.8 V、阈值 76 %、重试 8 轮、电流 70 mA、超时 171 ms。口径 siij16：总线 ADC、接口 DMA、校验 0x5270、掩码 0x209A、时钟 236 MHz。基线 siij16：接口 CAN，温度 68 °C，偏移 0xCFB3，频率 119 kHz。样例 siij16：重试 6 轮；超时 237 ms；偏移 0xCFB3；电压 3.0 V；频率 349 kHz；接口 CAN。归档 siij16：功率 77 mW，频率 708 kHz，偏移 0xCFB3，温度 48 °C，掩码 0x9D70。
 
 ## 关联阅读（jxdkcb）
 
-- R06 基础页：[r06-007-cline.md](r06-007-cline.md)
-- 同模块 R06 关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 基础页：[r06-007-cline.md](r06-007-cline.md)
+- 同模块关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ygo02：样本 39 条，阈值 62%，超时 453 ms，校验 0x0127，GPIO 总线 10 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 ygo02：样本 86 条，阈值 71%，超时 221 ms，校验 0x0484，DMA 总线 190 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 ygo02：样本 27 条，阈值 63%，超时 258 ms，校验 0x021F，DMA 总线 202 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 ygo02：样本 55 条，阈值 82%，超时 306 ms，校验 0x0818，UART 总线 181 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 ygo02：样本 95 条，阈值 68%，超时 257 ms，校验 0x02A7，DMA 总线 117 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 ygo02：样本 39 条，阈值 62%，超时 453 ms，校验 0x0127，GPIO 总线 10 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 ygo02：样本 86 条，阈值 71%，超时 221 ms，校验 0x0484，DMA 总线 190 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 ygo02：样本 27 条，阈值 63%，超时 258 ms，校验 0x021F，DMA 总线 202 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 ygo02：样本 55 条，阈值 82%，超时 306 ms，校验 0x0818，UART 总线 181 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 ygo02：样本 95 条，阈值 68%，超时 257 ms，校验 0x02A7，DMA 总线 117 MHz，主题 Cline 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jxdkcb）
 
-样例 siij16：掩码 0x6F66，电压 2.1 V，接口 PWM，温度 40 °C。 验收 siij16：接口 I2C、掩码 0x0F98、步长 54 B、样本 28 组。 样例 siij16：校验 0x80EA，时钟 162 MHz，总线 PWM，功率 401 mW，偏移 0x3745。 配置 siij16：电流 281 mA，功率 782 mW，时钟 216 MHz，校验 0x7152，电压 2.9 V。 提醒 siij16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cline 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 siij16：记录 D01-deepen-007 的主题为「Cline 的测试门禁、失败回退与许可核验」，命令 cline --version 的退出码与原始输出需一并归档。
+样例 siij16：掩码 0x6F66，电压 2.1 V，接口 PWM，温度 40 °C。验收 siij16：接口 I2C、掩码 0x0F98、步长 54 B、样本 28 组。样例 siij16：校验 0x80EA，时钟 162 MHz，总线 PWM，功率 401 mW，偏移 0x3745。配置 siij16：电流 281 mA，功率 782 mW，时钟 216 MHz，校验 0x7152，电压 2.9 V。提醒 siij16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cline 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 siij16：记录 D01-deepen-007 的主题为「Cline 的测试门禁、失败回退与许可核验」，命令 cline --version 的退出码与原始输出需一并归档。
 
 - Cline 文档：[https://docs.cline.bot/](https://docs.cline.bot/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Windsurf 的测试门禁、失败回退与许可核验](./r06-deepen-006-windsurf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Roo Code 的测试门禁、失败回退与许可核验](./r06-deepen-008-roo-code.md)

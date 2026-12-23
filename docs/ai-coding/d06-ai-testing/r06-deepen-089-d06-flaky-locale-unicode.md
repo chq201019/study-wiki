@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·区域与编码 的 AI 生成测试审查与失败修复——私有接口 mock"
-description: "测试数据、夹具与测试替身·区域与编码 的测试审查与失败修复（私有接口 mock）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·区域与编码的 AI 生成测试审查与失败修复——私有接口 mock"
+description: "测试数据、夹具与测试替身·区域与编码的测试审查与失败修复（私有接口 mock）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-089-d06-flaky-locale-unicode.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest --setup-show"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·区域与编码 的 AI 生成测试审查与失败修复——私有接口 mock
+# 测试数据、夹具与测试替身·区域与编码的 AI 生成测试审查与失败修复——私有接口 mock
 
-跟踪 welu16：频率 646 kHz，偏移 0x2B65，温度 65 °C，总线 DMA。 归档 welu16：时钟 16 MHz；总线 PWM；接口 PWM；步长 35 KB；超时 129 ms；电压 1.9 V；主题 测试数据、夹具与测试替身·区域与编码 的测试审查与失败修复私有接口 mock。 示例 welu16：频率 10 kHz，总线 I2C，时钟 194 MHz，超时 269 ms，接口 DMA。
+跟踪 welu16：频率 646 kHz，偏移 0x2B65，温度 65 °C，总线 DMA。归档 welu16：时钟 16 MHz；总线 PWM；接口 PWM；步长 35 KB；超时 129 ms；电压 1.9 V；主题测试数据、夹具与测试替身·区域与编码的测试审查与失败修复私有接口 mock。示例 welu16：频率 10 kHz，总线 I2C，时钟 194 MHz，超时 269 ms，接口 DMA。
 
 ## 适用范围与核验口径（fcnlbf）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 welu16：温度 59 °C，电流 778 mA，偏移 0x9D5B，功率 248 mW。 复核 welu16：超时 257 ms；接口 ADC；阈值 70 %；温度 15 °C。 对照 welu16：电流 635 mA；接口 ADC；偏移 0x9D5B；总线 GPIO；步长 30 KB；校验 0xDD14。
+口径 welu16：温度 59 °C，电流 778 mA，偏移 0x9D5B，功率 248 mW。复核 welu16：超时 257 ms；接口 ADC；阈值 70 %；温度 15 °C。对照 welu16：电流 635 mA；接口 ADC；偏移 0x9D5B；总线 GPIO；步长 30 KB；校验 0xDD14。
 
 ## 核心要点（8 条）（fcnlbf）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-089） |
 | `pytest -q -k locale_unicode --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-089） |
 
-记录 welu16：重试 1 次，阈值 73 %，校验 0xBC06，超时 90 ms。 跟踪 welu16：频率 698 kHz，样本 116 条，阈值 90 %，时钟 101 MHz。 对照 welu16：阈值 60 %；温度 37 °C；重试 8 次；掩码 0x4873。
+记录 welu16：重试 1 次，阈值 73 %，校验 0xBC06，超时 90 ms。跟踪 welu16：频率 698 kHz，样本 116 条，阈值 90 %，时钟 101 MHz。对照 welu16：阈值 60 %；温度 37 °C；重试 8 次；掩码 0x4873。
 
 ```python
 # AI 生成测试审查与修复（区域与编码，问题：私有接口 mock）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=66%, record=D06-deepen-089"
 
 ## 可核验事实清单（10 条）（fcnlbf）
 
-- **事实 1：** 记录 D06-deepen-089：区域与编码 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x07D9 / 109 ms / 2.0 V / CAN / E0174 / 核验日期：2026-12-17）（D06-deepen-089）
+- **事实 1：** 记录 D06-deepen-089：区域与编码使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x07D9 / 109 ms / 2.0 V / CAN / E0174 / 核验日期：2026-12-17）（D06-deepen-089）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「区域与编码」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E72 / 122 ms / 2.1 V / I2C / E0177 / 核验日期：2026-12-17）（D06-deepen-089）
 - **事实 3：** 失败模式：AI 生成测试出现「私有接口 mock」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x093B / 135 ms / 2.2 V / ADC / E0180 / 核验日期：2026-12-17）（D06-deepen-089）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0709 / 148 ms / 2.3 V / CAN / E0183 / 核验日期：2026-12-17）（D06-deepen-089）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=66%, record=D06-deepen-089"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000803A / 80 MHz / 68 ms / 3.1 V / 65% / 122 KB / R06-D06 / E0490 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000803A / 80 MHz / 68 ms / 3.1 V / 65% / 122 KB / E0490 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fcnlbf）
 
-示例 welu16：时钟 41 MHz、功率 148 mW、校验 0xBC06、阈值 57 %、总线 ADC、接口 SPI。 核对 welu16：掩码 0xE597，总线 I2C，样本 87 组，偏移 0xE7D5，校验 0xF810，功率 187 mW。 示例 welu16：掩码 0xE597，重试 7 次，接口 GPIO，样本 111 组，时钟 106 MHz；命令 pytest --setup-show。
+示例 welu16：时钟 41 MHz、功率 148 mW、校验 0xBC06、阈值 57 %、总线 ADC、接口 SPI。核对 welu16：掩码 0xE597，总线 I2C，样本 87 组，偏移 0xE7D5，校验 0xF810，功率 187 mW。示例 welu16：掩码 0xE597，重试 7 次，接口 GPIO，样本 111 组，时钟 106 MHz；命令 pytest --setup-show。
 
-归档 welu16：样本 19 组；超时 152 ms；电压 2.8 V；偏移 0xE7D5；掩码 0xA14E。 记录 welu16：接口 GPIO；校验 0x6861；温度 45 °C；频率 31 kHz；电压 3.6 V。 样例 welu16：掩码 0xE597，总线 SPI，时钟 87 MHz，超时 392 ms，偏移 0x8212，电流 722 mA。
+归档 welu16：样本 19 组；超时 152 ms；电压 2.8 V；偏移 0xE7D5；掩码 0xA14E。记录 welu16：接口 GPIO；校验 0x6861；温度 45 °C；频率 31 kHz；电压 3.6 V。样例 welu16：掩码 0xE597，总线 SPI，时钟 87 MHz，超时 392 ms，偏移 0x8212，电流 722 mA。
 
-复核 welu16：总线 I2C，时钟 165 MHz，超时 467 ms，重试 3 次，温度 85 °C，频率 59 kHz。 记录 welu16：功率 892 mW；总线 SPI；阈值 91 %；温度 79 °C；时钟 233 MHz。 复核 welu16：超时 170 ms；电压 2.0 V；功率 728 mW；步长 6 KB；温度 41 °C。 基线 welu16：接口 DMA；电流 618 mA；温度 36 °C；掩码 0x4873；校验 0xF810；步长 8 B。 示例 welu16：样本 36 组；阈值 59 %；功率 722 mW；步长 59 B；掩码 0xA14E；偏移 0x3A59。
+复核 welu16：总线 I2C，时钟 165 MHz，超时 467 ms，重试 3 次，温度 85 °C，频率 59 kHz。记录 welu16：功率 892 mW；总线 SPI；阈值 91 %；温度 79 °C；时钟 233 MHz。复核 welu16：超时 170 ms；电压 2.0 V；功率 728 mW；步长 6 KB；温度 41 °C。基线 welu16：接口 DMA；电流 618 mA；温度 36 °C；掩码 0x4873；校验 0xF810；步长 8 B。示例 welu16：样本 36 组；阈值 59 %；功率 722 mW；步长 59 B；掩码 0xA14E；偏移 0x3A59。
 
 ## 关联阅读（fcnlbf）
 
-- R06 基础页：[r06-089-d06-flaky-locale-unicode.md](r06-089-d06-flaky-locale-unicode.md)
-- 同模块 R06 关联页（D06-new-032）：[r06-032-d06-boundary-signed-min.md](r06-032-d06-boundary-signed-min.md)
+- 基础页：[r06-089-d06-flaky-locale-unicode.md](r06-089-d06-flaky-locale-unicode.md)
+- 同模块关联页（D06-new-032）：[r06-032-d06-boundary-signed-min.md](r06-032-d06-boundary-signed-min.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fcnlbf）
 
-核对 welu16：频率 590 kHz，电压 2.2 V，偏移 0x9D5B，接口 GPIO，时钟 24 MHz，超时 288 ms。 验收 welu16：总线 GPIO；超时 286 ms；校验 0xBC06；重试 2 次；步长 25 KB；阈值 94 %。 验收 welu16：总线 CAN，校验 0x6861，温度 59 °C，功率 70 mW。 跟踪 welu16：时钟 105 MHz，偏移 0x2B65，功率 631 mW，阈值 76 %，温度 51 °C，掩码 0x568E。 提醒 welu16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·区域与编码 的测试审查与失败修复私有接口 mock」记录不符以官方最新页面为准。 核对 welu16：记录 D06-deepen-089 的主题为「测试数据、夹具与测试替身·区域与编码 的测试审查与失败修复私有接口 mock」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
+核对 welu16：频率 590 kHz，电压 2.2 V，偏移 0x9D5B，接口 GPIO，时钟 24 MHz，超时 288 ms。验收 welu16：总线 GPIO；超时 286 ms；校验 0xBC06；重试 2 次；步长 25 KB；阈值 94 %。验收 welu16：总线 CAN，校验 0x6861，温度 59 °C，功率 70 mW。跟踪 welu16：时钟 105 MHz，偏移 0x2B65，功率 631 mW，阈值 76 %，温度 51 °C，掩码 0x568E。提醒 welu16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·区域与编码的测试审查与失败修复私有接口 mock」记录不符以官方最新页面为准。核对 welu16：记录 D06-deepen-089 的主题为「测试数据、夹具与测试替身·区域与编码的测试审查与失败修复私有接口 mock」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·资源泄漏的 AI 生成测试审查与失败修复——stub 未校验调](./r06-deepen-088-d06-flaky-resource-leak.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·时钟偏移的 AI 生成测试审查与失败修复——共享夹具污染](./r06-deepen-090-d06-flaky-clock-skew.md)

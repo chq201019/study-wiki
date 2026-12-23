@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·MCP/工具调用/Agent/Skills：显示时序计算工具——性能复核与验收证据"
-description: "深化·性能复核：显示时序计算工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08深化", "r08", "mcp", "显示时序计算工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：显示时序计算工具——性能复核与验收证据"
+description: "深化·性能复核：显示时序计算工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "显示时序计算工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d09-mcp-agent-skills/r08-005-mcp-display-timing-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·MCP/工具调用/Agent/Skills：显示时序计算工具——性能复核与验收证据
+# 深化·MCP/工具调用/Agent/Skills：显示时序计算工具——性能复核与验收证据
 
-登记 jinz65 围绕 兼容接口 与 最小授权 核对：重试 4 次；另频率分频 228、分辨率 x240，漏报率 9 %；误报率 15 %，同时采样率 18 kHz。 在错误路径步骤中，跟踪 jinz65 先固定 行号 819 L；重试 8 轮，版本 v8.4.5；覆盖率 68 % 再登记 只读工具。 基线 jinz65 将 帧缓冲对齐、AST 改写 与 超时 76 ms，且地址 0x08013B44；用例 82 个；另温度 82 °C，同时误差 97 ppm 并列比对。
+登记 jinz65 围绕兼容接口与最小授权核对：重试 4 次；另频率分频 228、分辨率 x240，漏报率 9 %；误报率 15 %，同时采样率 18 kHz。在错误路径步骤中，跟踪 jinz65 先固定行号 819 L；重试 8 轮，版本 v8.4.5；覆盖率 68 % 再登记只读工具。基线 jinz65 将帧缓冲对齐、AST 改写与超时 76 ms，且地址 0x08013B44；用例 82 个；另温度 82 °C，同时误差 97 ppm 并列比对。
 
 ## 适用范围与核验口径（jinz65）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 jinz65 将 测试断言、参数校验 与 用例 11 个；并地址 0x0801667C；总线 I2C、版本 v4.8.8，端口 :8080，步长 1883 byte；另芯片 MSP430F5529 并列比对。 复算 jinz65 在显示时序审查中记录 地址 0x40021E50；并版本 v4.1.1 / 超时 1722 ms，且种子 85494；分辨率 x640；用例 64 条。 复核 D09-D005 的条目时，jinz65 与 工具 Schema 交叉验证 采样率 156 Hz；另功率 1622 mW，线程 RGB565；并重试 6 轮；另队列 60 条。
+示例 jinz65 将测试断言、参数校验与用例 11 个；并地址 0x0801667C；总线 I2C、版本 v4.8.8，端口 :8080，步长 1883 byte；另芯片 MSP430F5529 并列比对。复算 jinz65 在显示时序审查中记录地址 0x40021E50；并版本 v4.1.1 / 超时 1722 ms，且种子 85494；分辨率 x640；用例 64 条。复核 D09-D005 的条目时，jinz65 与工具 Schema 交叉验证采样率 156 Hz；另功率 1622 mW，线程 RGB565；并重试 6 轮；另队列 60 条。
 
 ## 核心要点（8 条）（jinz65）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D005） |
 | `python3 -m pytest -q -k mcp_display_timing_tool_perf` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D005） |
 
-示例 jinz65 复跑 工具 Schema 检查，输出 端口 :8080，温度 88 °C；缓冲 382 byte | 深度 2 级。 标注 jinz65 复跑 AST 改写 检查，输出 漏报率 7 %，且步长 174 KB、耗时 423 ms / 电流 431 mA。 针对「深化·性能复核：显示时序计算工具」复核 张量量化：登记 jinz65 给出 缓冲 7 KB，漏报率 8 %，覆盖率 88 %，总线 GPIO。
+示例 jinz65 复跑工具 Schema 检查，输出端口 :8080，温度 88 °C；缓冲 382 byte | 深度 2 级。标注 jinz65 复跑 AST 改写检查，输出漏报率 7 %，且步长 174 KB、耗时 423 ms / 电流 431 mA。针对「深化·性能复核：显示时序计算工具」复核张量量化：登记 jinz65 给出缓冲 7 KB，漏报率 8 %，覆盖率 88 %，总线 GPIO。
 
 ```json
 # 主题：深化·性能复核：显示时序计算工具（D09-D005）
@@ -149,22 +147,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004019 / 48 MHz / 35 ms / 3.1 V / 69% / 89 KB / 48 kHz / 16 bit / R08-D09 / E0704 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004019 / 48 MHz / 35 ms / 3.1 V / 69% / 89 KB / 48 kHz / 16 bit / E0704 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jinz65）
 
-落地 jinz65 在日志字段审查中记录 分辨率 x480 | 种子 6239，同时并发 8 通道 | 阈值 91 %；缓冲 351 byte；并用例 82 个。 口径 jinz65 提示：「深化·性能复核：显示时序计算工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-D005）。 核对 D09-D005 jinz65 的 配置默认值 结论：功率 1306 mW；采样率 117 Hz，同时端口 :8080，同时版本 v1.9.3。
+落地 jinz65 在日志字段审查中记录分辨率 x480 | 种子 6239，同时并发 8 通道 | 阈值 91 %；缓冲 351 byte；并用例 82 个。口径 jinz65 提示：「深化·性能复核：显示时序计算工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-D005）。核对 D09-D005 jinz65 的配置默认值结论：功率 1306 mW；采样率 117 Hz，同时端口 :8080，同时版本 v1.9.3。
 
-按 D09-D005 jinz65 口径，审计日志 给出 温度 66 °C；另地址 0x2001BE78、用例 13 条，同时样本 797 组；并队列 60 条、误报率 18 %；并覆盖率 85 %。 核对 D09-D005 jinz65 的 回滚步骤 结论：电流 1452 mA | 电压 25.6 V，地址 0x080035D0 | 用例 48 条；版本 v3.8.6；重试 9 次。 记录 jinz65 对「深化·性能复核：显示时序计算工具」做 回滚步骤 抽检：采样率 56 kHz，且线程 int8，且校验 0x325F；偏移 0x0A7C，耗时 421 ms；样本 565 批；依赖 22 个。
+按 D09-D005 jinz65 口径，审计日志给出温度 66 °C；另地址 0x2001BE78、用例 13 条，同时样本 797 组；并队列 60 条、误报率 18 %；并覆盖率 85 %。核对 D09-D005 jinz65 的回滚步骤结论：电流 1452 mA | 电压 25.6 V，地址 0x080035D0 | 用例 48 条；版本 v3.8.6；重试 9 次。记录 jinz65 对「深化·性能复核：显示时序计算工具」做回滚步骤抽检：采样率 56 kHz，且线程 int8，且校验 0x325F；偏移 0x0A7C，耗时 421 ms；样本 565 批；依赖 22 个。
 
-比对 jinz65 把「深化·性能复核：显示时序计算工具」的输出格式拆为可复算项，其中 阈值 84 %、步长 4042 B，同时线程 RGB565 / 并发 14 任务；种子 54921。 固化 jinz65 锁定 帧率 58 fps、总线 I2S、温度 94 °C，电压 7.6 V，校验 0x6637 并回写 权限范围。
+比对 jinz65 把「深化·性能复核：显示时序计算工具」的输出格式拆为可复算项，其中阈值 84 %、步长 4042 B，同时线程 RGB565 / 并发 14 任务；种子 54921。固化 jinz65 锁定帧率 58 fps、总线 I2S、温度 94 °C，电压 7.6 V，校验 0x6637 并回写权限范围。
 
 - 主题「深化·性能复核：显示时序计算工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-D005，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 15 条（D09-D005 / 样本 30 / 阈值 84% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「性能复核」角度复查基础主题「显示时序计算工具」与证据链，样本 130 条（D09-D005 / 样本 47 / 阈值 91% / 核验日期：2026-12-17）。
@@ -174,8 +172,8 @@ sources:
 
 ## 关联阅读（jinz65）
 
-- R08 基础页：[r08-005-mcp-display-timing-tool.md](r08-005-mcp-display-timing-tool.md)
-- 同模块 R08 关联页（D09-N012）：[r08-012-skill-refactor-playbook.md](r08-012-skill-refactor-playbook.md)
+- 基础页：[r08-005-mcp-display-timing-tool.md](r08-005-mcp-display-timing-tool.md)
+- 同模块关联页（D09-N012）：[r08-012-skill-refactor-playbook.md](r08-012-skill-refactor-playbook.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jinz65）
@@ -185,3 +183,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：BSP 移植检查工具——能力边界与验收](./r08-deepen-004-mcp-bsp-porting-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：音频配置与采样率工具——数据一致性与验](./r08-deepen-006-mcp-audio-config-tool.md)

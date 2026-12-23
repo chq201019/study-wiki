@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-005）"
-description: "跨平台外设/寄存器对照 移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-005）
+# 跨平台外设/寄存器对照移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **安全/量产配置与回归归档** — nRF52 侧：nRF52：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x；STM32F4 侧：STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；从 nRF52 迁到 STM32F4 时执行并验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
 5. **外设寄存器模型**：源（nRF52）源外设示例：GPIO（OUT / OUTSET / OUTCLR / IN / DIR / DIRSET / DIRCLR / PIN_CNF[n] / LATCH）；UARTE（EasyDMA）（ENABLE / PSEL.RXD/TXD/CTS/RTS / BAUDRATE / RXD.PTR/MAXCNT / TXD.PTR/MAXCNT / EVENTS_RXDRDY）；目标（STM32F4）目标外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；迁移动作/验收：用目标 HAL/LL 或 SDK 重建外设初始化；核对寄存器名/位域/时钟使能/复位值差异，不直接复制寄存器操作。
 6. **量产与恢复路径** — nRF52 侧：源平台：nRF52；STM32F4 侧：目标平台：STM32F4；从 nRF52 迁到 STM32F4 时执行并验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
-7. **GPIO 与外设 API**：源（nRF52）nRF5 SDK：nRF5 SDK: nrf_gpio_cfg_output(pin); nrf_gpio_pin_set/clear/toggle(pin)；目标（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+7. **GPIO 与外设 API**：源（nRF52）nRF5 SDK：nRF5 SDK: nrf_gpio_cfg_output(pin); nrf_gpio_pin_set/clear/toggle(pin)；目标（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 8. **存储与配置迁移** — nRF52 侧：nRF52：nRF52840：1 MB Flash / 256 KB RAM；nRF52832：512 KB / 64 KB；STM32F4 侧：STM32F4：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；从 nRF52 迁到 STM32F4 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 9. **低功耗与唤醒**：源（nRF52）nRF52：1.7–5.5V 供电（USB 5V 经稳压）；GPIO 3.3V 逻辑非 5V 容忍，按 SDK 低功耗模式配置；目标（STM32F4）STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍，按 SDK 低功耗模式配置；迁移动作/验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
 10. **引脚/排针映射** — nRF52 侧：源 nRF52 代表引脚：P0.00、P0.01、P0.02；STM32F4 侧：目标 STM32F4 代表引脚：PA0、PA1、PA2；从 nRF52 迁到 STM32F4 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual Rev 19 复核。
@@ -76,13 +74,13 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 
 ## 使用与核验建议
 
-本页聚焦 跨平台外设/寄存器对照 的「从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦跨平台外设/寄存器对照的「从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：**启动配置与下载**：源（nRF52）nRF52 启动/调试：RESET/P0.18、SWDIO/SWCLK；目标（STM32F4）STM32F4 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；迁移动作/验收：迁移 BOOT/strapping/BOOTSEL/B。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 nRF52 迁到 STM32F4）
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-peripheral-porting-001](./r01-cross-peripheral-porting-001.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器](./r01-cross-peripheral-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（](./r01-cross-peripheral-porting-006.md)

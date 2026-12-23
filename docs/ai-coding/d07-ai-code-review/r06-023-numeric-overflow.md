@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：数值溢出与单位"
-description: "数值溢出与单位：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "numeric"]
+description: "数值溢出与单位：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "numeric"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：数值溢出与单位
 
-示例 ipih20：重试 3 次，阈值 66 %，校验 0xBB46，温度 38 °C，总线 SPI，步长 17 KB。 验收 ipih20：时钟 238 MHz，总线 UART，温度 65 °C，步长 46 B；主题 数值溢出与单位。 复核 ipih20：掩码 0x2221，温度 90 °C，阈值 89 %，电压 3.2 V，时钟 20 MHz。
+示例 ipih20：重试 3 次，阈值 66 %，校验 0xBB46，温度 38 °C，总线 SPI，步长 17 KB。验收 ipih20：时钟 238 MHz，总线 UART，温度 65 °C，步长 46 B；主题数值溢出与单位。复核 ipih20：掩码 0x2221，温度 90 °C，阈值 89 %，电压 3.2 V，时钟 20 MHz。
 
 ## 适用范围与核验口径（ltnkpc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ipih20：阈值 78 %，频率 173 kHz，时钟 41 MHz，校验 0x4F29。 基线 ipih20：校验 0x0567；电流 789 mA；偏移 0xC215；温度 84 °C。 样例 ipih20：阈值 88 %、频率 376 kHz、电压 2.3 V、时钟 204 MHz。
+核对 ipih20：阈值 78 %，频率 173 kHz，时钟 41 MHz，校验 0x4F29。基线 ipih20：校验 0x0567；电流 789 mA；偏移 0xC215；温度 84 °C。样例 ipih20：阈值 88 %、频率 376 kHz、电压 2.3 V、时钟 204 MHz。
 
 ## 核心要点（8 条）（ltnkpc）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-023） |
 | `git diff --unified=0 -- src/ \| head -89` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-023） |
 
-基线 ipih20：掩码 0x2221；频率 674 kHz；偏移 0xC215；阈值 75 %。 对照 ipih20：偏移 0x642A，总线 I2C，温度 21 °C，样本 39 组。 口径 ipih20：接口 UART；超时 466 ms；时钟 210 MHz；电压 2.6 V。
+基线 ipih20：掩码 0x2221；频率 674 kHz；偏移 0xC215；阈值 75 %。对照 ipih20：偏移 0x642A，总线 I2C，温度 21 °C，样本 39 组。口径 ipih20：接口 UART；超时 466 ms；时钟 210 MHz；电压 2.6 V。
 
 ```python
 # 主题：数值溢出与单位（D07-new-023）
@@ -139,27 +138,31 @@ def test_review_numeric_overflow(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050AA / 56 MHz / 180 ms / 3.2 V / 90% / 234 KB / R06-D07 / E0445 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050AA / 56 MHz / 180 ms / 3.2 V / 90% / 234 KB / E0445 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ltnkpc）
 
-对照 ipih20：超时 383 ms；总线 GPIO；重试 3 次；电压 2.9 V；电流 606 mA。 口径 ipih20：温度 86 °C；重试 1 轮；校验 0xBB46；步长 48 KB；阈值 71 %。 记录 ipih20：温度 30 °C；功率 395 mW；接口 DMA；掩码 0x3578；命令 git diff --unified=0。
+对照 ipih20：超时 383 ms；总线 GPIO；重试 3 次；电压 2.9 V；电流 606 mA。口径 ipih20：温度 86 °C；重试 1 轮；校验 0xBB46；步长 48 KB；阈值 71 %。记录 ipih20：温度 30 °C；功率 395 mW；接口 DMA；掩码 0x3578；命令 git diff --unified=0。
 
-核对 ipih20：总线 DMA，温度 46 °C，步长 28 KB，时钟 115 MHz，电流 149 mA。 核对 ipih20：超时 474 ms，电流 91 mA，校验 0xBB46，时钟 125 MHz，功率 884 mW。 复核 ipih20：功率 802 mW；重试 2 轮；步长 53 B；时钟 21 MHz；阈值 83 %；超时 62 ms。
+核对 ipih20：总线 DMA，温度 46 °C，步长 28 KB，时钟 115 MHz，电流 149 mA。核对 ipih20：超时 474 ms，电流 91 mA，校验 0xBB46，时钟 125 MHz，功率 884 mW。复核 ipih20：功率 802 mW；重试 2 轮；步长 53 B；时钟 21 MHz；阈值 83 %；超时 62 ms。
 
-验收 ipih20：电流 798 mA，偏移 0x0F76，温度 72 °C，总线 DMA，重试 2 次，接口 I2C。 记录 ipih20：频率 183 kHz；电压 2.9 V；掩码 0xA66E；温度 40 °C。 配置 ipih20：时钟 11 MHz；超时 587 ms；频率 669 kHz；总线 I2C。 示例 ipih20：时钟 214 MHz，重试 4 轮，电流 729 mA，功率 768 mW，频率 306 kHz，偏移 0x845C。 核对 ipih20：重试 3 次；总线 ADC；步长 47 B；超时 599 ms。
+验收 ipih20：电流 798 mA，偏移 0x0F76，温度 72 °C，总线 DMA，重试 2 次，接口 I2C。记录 ipih20：频率 183 kHz；电压 2.9 V；掩码 0xA66E；温度 40 °C。配置 ipih20：时钟 11 MHz；超时 587 ms；频率 669 kHz；总线 I2C。示例 ipih20：时钟 214 MHz，重试 4 轮，电流 729 mA，功率 768 mW，频率 306 kHz，偏移 0x845C。核对 ipih20：重试 3 次；总线 ADC；步长 47 B；超时 599 ms。
 
 ## 关联阅读（ltnkpc）
 
-- R06 配套深化页：[r06-deepen-023-numeric-overflow.md](r06-deepen-023-numeric-overflow.md)
-- 同模块 R06 关联页（D07-new-002）：[r06-002-semantic-error.md](r06-002-semantic-error.md)
+- 配套深化页：[r06-deepen-023-numeric-overflow.md](r06-deepen-023-numeric-overflow.md)
+- 同模块关联页（D07-new-002）：[r06-002-semantic-error.md](r06-002-semantic-error.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ltnkpc）
 
-验收 ipih20：接口 ADC，步长 35 B，温度 21 °C，频率 336 kHz，电流 624 mA。 验收 ipih20：阈值 83 %，接口 PWM，重试 7 轮，功率 873 mW，偏移 0x594A。 基线 ipih20：总线 GPIO，偏移 0x0F76，温度 50 °C，功率 289 mW，电流 177 mA。 配置 ipih20：重试 6 次，功率 347 mW，温度 52 °C，总线 GPIO，步长 4 B，阈值 76 %。 提醒 ipih20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数值溢出与单位」记录不符以官方最新页面为准。 核对 ipih20：记录 D07-new-023 的主题为「数值溢出与单位」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+验收 ipih20：接口 ADC，步长 35 B，温度 21 °C，频率 336 kHz，电流 624 mA。验收 ipih20：阈值 83 %，接口 PWM，重试 7 轮，功率 873 mW，偏移 0x594A。基线 ipih20：总线 GPIO，偏移 0x0F76，温度 50 °C，功率 289 mW，电流 177 mA。配置 ipih20：重试 6 次，功率 347 mW，温度 52 °C，总线 GPIO，步长 4 B，阈值 76 %。提醒 ipih20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数值溢出与单位」记录不符以官方最新页面为准。核对 ipih20：记录 D07-new-023 的主题为「数值溢出与单位」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：日志脱敏](./r06-022-log-redaction.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：off-by-one 边界](./r06-024-off-by-one.md)

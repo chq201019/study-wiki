@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/hw-01-deepen/002-shenhua-obj08-asp04.md
-deepened_in: 第2层R08
 description: RP2040 Pico的电气特性与安全边界：面向深化：RP2040 Pico：电气特性与安全边界（复盘）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R07
-previous_round: R07
-round: R08
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -37,15 +31,11 @@ tags:
 - hardware
 - hw-01
 - 基座与快速上手
-- r05
 - 无线网络协议
 - network
 - inplace
-- r07
 - 存储文件系统OTA
 - filesystem
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/audio
 - audio
@@ -64,22 +54,19 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「图像/音频/帧率/延迟质量测量」对《深化：RP2040 Pico：电气特性与安全边界（复盘）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-HW-01-218）。
 
-> **第 2 层 R07 深化说明**：围绕「存储故障根因与复位恢复」对《深化：RP2040 Pico：电气特性与安全边界（复盘）》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-HW-01-225）。
 
-> **第 2 层 R05 深化说明**：围绕「接口与引脚复用映射」对《深化：RP2040 Pico：电气特性与安全边界（复盘）》进行原位深化，补充 7 个无线/网络/协议知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R04 深化块与原正文全部保留（记录号 R05-HW-01-235）。
 
-# 深化：RP2040 Pico：电气特性与安全边界（复盘）
+# RP2040 Pico：电气特性与安全边界（复盘）
 
 > 结论先行：针对 **RP2040 Pico** 的 **电气特性与安全边界**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：电气特性与安全边界的结论与适用边界
 
-电气边界要严格区分推荐工作范围与绝对最大额定值，设计余量通常按电压 20%、电流 30%、结温留 20 摄氏度以上考虑，超边界即使短时也可能造成隐性损伤。 在「RP2040 Pico」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+电气边界要严格区分推荐工作范围与绝对最大额定值，设计余量通常按电压 20%、电流 30%、结温留 20 摄氏度以上考虑，超边界即使短时也可能造成隐性损伤。在「RP2040 Pico」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「电气特性与安全边界」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景。本文以「电气特性与安全边界」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 在RP2040 Pico上处理电气特性与安全边界时，先把电源、地、信号和机械固定四条路径画清楚，任何悬空引脚、反接风险或未共地模块都要在接线图上显式标注。
 
@@ -123,7 +110,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证双核 Cortex-M0+ 133MHz，避免单一测量工具带来误判。 特别要确认 `双核 Cortex-M0+ 133MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证双核 Cortex-M0+ 133MHz，避免单一测量工具带来误判。特别要确认 `双核 Cortex-M0+ 133MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
 
@@ -151,7 +138,7 @@ PY
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | RP2040 Pico 参数 | 双核 Cortex-M0+ 133MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 电气特性与安全边界 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 电气特性与安全边界实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -198,78 +185,77 @@ PY
 
 ## 交叉链接
 
-- [深化：l7 工程阶段：作业与项目衔接（对照）](/docs/course/cr-01-deepen/009-shenhua-obj08-asp35)（课程路线·CR-01）
-- [深化：ESP32 家族索引：启动流程与阶段划分（验收）](/docs/reference/rf-01-deepen/022-shenhua-obj01-asp25)（参考速查·RF-01）
-- [深化：交叉编译基础：项目复盘与持续改进（进阶）](/docs/software/sw-01-deepen/035-shenhua-obj18-asp29)（软件编程·SW-01）
+- [l7 工程阶段：作业与项目衔接（对照）](/docs/course/cr-01-deepen/009-shenhua-obj08-asp35)（课程路线·CR-01）
+- [ESP32 家族索引：启动流程与阶段划分（验收）](/docs/reference/rf-01-deepen/022-shenhua-obj01-asp25)（参考速查·RF-01）
+- [交叉编译基础：项目复盘与持续改进（进阶）](/docs/software/sw-01-deepen/035-shenhua-obj18-asp29)（软件编程·SW-01）
 - 原页互链：[4-20 mA 与隔离：工业环路的读与写](/docs/hardware/analog-frontend/02-4-20ma-isolation)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32F103C8T6 Blue Pill：时序与建立保持核验（低功耗）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-005)
-
----
-
-### R04 独立深化页互链
-
-- [深化：电池接口与电机驱动排针：台架测量、温升与验收（复盘）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-029)
-
+- [STM32F103C8T6 Blue Pill：时序与建立保持核验（低功耗）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-005)
 
 ---
 
-## 第 2 层 R05 深化说明
+### 延伸阅读
 
-> 主题记录 R05-HW-01-235：HW-01 的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 在 接口与引脚复用映射 上涉及 网络接口与协议接入，本文把公式、代码、测量卡与错误码放在同一页。
+- [电池接口与电机驱动排针：台架测量、温升与验收（复盘）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-029)
+
+
+---
+
+
+> 主题记录：HW-01 的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 在接口与引脚复用映射上涉及网络接口与协议接入，本文把公式、代码、测量卡与错误码放在同一页。
 
 ## 知识点 1：接口与引脚复用映射落点：《深化：RP2040 Pico：电气特性与安全边界（复盘）》判定口径
 
-在 R05-HW-01-235 的 实战 记录里，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 先被拆成供电与时钟、引脚/接口、协议与安全三层，任一层不满足就判失败。在 R05-HW-01-235 中，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 被量化成可测指标：UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps，并按 datasheet 口径分开记录。
+在的实战记录里，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射先被拆成供电与时钟、引脚/接口、协议与安全三层，任一层不满足就判失败。在中，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射被量化成可测指标：UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps，并按 datasheet 口径分开记录。
 
-R05-HW-01-235 将主题 网络接口与协议接入 与 实战 模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
+ 将主题网络接口与协议接入与实战模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
 
-- 记录号：R05-HW-01-235；对象：《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01 / 网络接口与协议接入）。
-- 关键约束：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
+- 记录号：；对象：《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01 / 网络接口与协议接入）。
+- 关键约束：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
 - 目标模式：实战；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP16/SPI0_MISO 电平/波形、UART0_UARTFR 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立（R05-HW-01-235）。
+- 核心判据：GP16/SPI0_MISO 电平/波形、UART0_UARTFR 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立。
 
-下表把 R05-HW-01-235 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01）：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
+| F1 对象与型号 | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01）：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
 | F2 关键条件 | 接口 UART 115200 8N1 / SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%、缓冲 4 KB、超时 1000 ms |
 | F3 寄存器/配置 | UART0_UARTFR 与 DMA_CH0；接口调用 cyw43_arch_init / cyw43_arch_wifi_connect_timeout_ms |
 | F4 引脚/通道 | GP16/SPI0_MISO；中断/事件 DMA_IRQ_0 |
 | F5 异常与边界 | PICO_ERROR_IO；CYW43_WIFI_JOIN_FAIL |
 | F6 公式/判据 | 应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP；记录号 R05-HW-01-235 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP；记录号 |
 | F8 资料与版本 | 器件官方数据手册、参考手册、协议规范与应用笔记；Espressif ESP-IDF Programming Guide v5.5；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：对照与取舍：《深化：RP2040 Pico：电气特性与安全边界（复盘）》的接口与引脚复用映射
 
-对照实验 R05-HW-01-235 显示，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 下表现受天线/链路与协议参数影响明显，替换方案需做同条件回归。从物料与维护角度，R05-HW-01-235 建议把 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+对照实验显示，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 下表现受天线/链路与协议参数影响明显，替换方案需做同条件回归。从物料与维护角度，建议把 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
-R05-HW-01-235 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-HW-01-235） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + cyw43_arch_init + GP16/SPI0_MISO | Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | UART0_UARTFR、DMA_IRQ_0 与 cyw43_arch_wifi_connect_timeout_ms 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-HW-01-235 所引 器件官方数据手册、参考手册、协议规范与应用笔记；Espressif ESP-IDF Programming Guide v5.5 以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 cyw43_arch_init 与 PICO_ERROR_IO。
+ 所引器件官方数据手册、参考手册、协议规范与应用笔记；Espressif ESP-IDF Programming Guide v5.5 以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 cyw43_arch_init 与 PICO_ERROR_IO。
 
-- 兼容提醒（R05-HW-01-235）：核对 GP16/SPI0_MISO 复用、UART0_UARTFR/DMA_CH0 位域与 DMA_IRQ_0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP16/SPI0_MISO 复用、UART0_UARTFR/DMA_CH0 位域与 DMA_IRQ_0 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：测量记录：接口与引脚复用映射在《深化：RP2040 Pico：电气特性与安全边界（复盘）》上的表现
 
-对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 做稳定性测试，R05-HW-01-235 连续运行 ≥30 min 记录断连/重连次数、重传率与内存水位，稳定判据明确。测量 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 时，R05-HW-01-235 记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。
+对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射做稳定性测试，连续运行 ≥30 min 记录断连/重连次数、重传率与内存水位，稳定判据明确。测量 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射时，记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。
 
-R05-HW-01-235 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
+ 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
 
-| 测量项（R05-HW-01-235） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker8.example.net:1883 | 关闭（明文 1883） / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -277,38 +263,38 @@ R05-HW-01-235 的测量/复核表（网络接口与协议接入，环境 25±2°
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | PICO_ERROR_IO | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-HW-01-235 的数值口径为 datasheet，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 复核；超差时按故障树核对 GP16/SPI0_MISO 与 DMA_CH0。
+ 的数值口径为 datasheet，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 复核；超差时按故障树核对 GP16/SPI0_MISO 与 DMA_CH0。
 
 ## 知识点 4：接口与引脚复用映射最终检查：《深化：RP2040 Pico：电气特性与安全边界（复盘）》
 
-R05-HW-01-235 的最终检查确认：数值口径（datasheet）已标注、来源版本已核对、所有未决异常已登记而非跳过。对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 做交付评审（R05-HW-01-235），需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
+ 的最终检查确认：数值口径（datasheet）已标注、来源版本已核对、所有未决异常已登记而非跳过。对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射做交付评审，需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
 
-R05-HW-01-235 交付前逐项勾选：
-- [ ] 确认 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）与记录号 R05-HW-01-235 已归档。
-- [ ] 核对 R05-HW-01-235 的 GP16/SPI0_MISO 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）与记录号已归档。
+- [ ] 核对的 GP16/SPI0_MISO 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 UART0_UARTFR 与 DMA_CH0，确认 cyw43_arch_init 调用成功且无 PICO_ERROR_IO。
-- [ ] 用频谱仪/示波器/抓包实测 R05-HW-01-235 的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
-- [ ] 完成 实战 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 CYW43_WIFI_JOIN_FAIL 注入。
-- [ ] 保存 R05-HW-01-235 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
+- [ ] 完成实战边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 CYW43_WIFI_JOIN_FAIL 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-HW-01-235 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-HW-01-235）：器件官方数据手册、参考手册、协议规范与应用笔记；Espressif ESP-IDF Programming Guide v5.5；寄存器、引脚、射频/协议参数均为面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：器件官方数据手册、参考手册、协议规范与应用笔记；Espressif ESP-IDF Programming Guide v5.5；寄存器、引脚、射频/协议参数均为面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 5：《深化：RP2040 Pico：电气特性与安全边界（复盘）》原理：接口与引脚复用映射与DMA_CH0
 
-在 实战 场景，R05-HW-01-235 还把 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 与环境联系起来：温度与供电波动会改变晶振频偏、发射功率与误包率，需要留出 56.8 dB 以上余量。协议与硬件共享同一时间基准时，R05-HW-01-235 要求计算时序预算：BDP 625.0 B、缓冲≥BDP+2×MTU、超时 1000 ms。
+在实战场景，还把 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射与环境联系起来：温度与供电波动会改变晶振频偏、发射功率与误包率，需要留出 56.8 dB 以上余量。协议与硬件共享同一时间基准时，要求计算时序预算：BDP 625.0 B、缓冲≥BDP+2×MTU、超时 1000 ms。
 
-- 平台事实（R05-HW-01-235）：Pico W 通过 CYW43439 SPI 桥接 Wi-Fi 与 BLE，pico-sdk 的 cyw43_arch 集成 lwIP 2.2 与 socket。
-- 对象与接口（R05-HW-01-235）：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 必须同时核对 GP16/SPI0_MISO、UART0_UARTFR 与 DMA_CH0 的实测/读回条件。
-- 公式展开（R05-HW-01-235）：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
+- 平台事实：Pico W 通过 CYW43439 SPI 桥接 Wi-Fi 与 BLE，pico-sdk 的 cyw43_arch 集成 lwIP 2.2 与 socket。
+- 对象与接口：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 必须同时核对 GP16/SPI0_MISO、UART0_UARTFR 与 DMA_CH0 的实测/读回条件。
+- 公式展开：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
 
-R05-HW-01-235 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-HW-01-235 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料口径）：
+ 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料口径）：
 
-| 基线项（R05-HW-01-235） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 450 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 32 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
@@ -319,19 +305,19 @@ R05-HW-01-235 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料
 
 ## 知识点 6：《深化：RP2040 Pico：电气特性与安全边界（复盘）》接线、配置与代码
 
-R05-HW-01-235 提供的命令只用于教学台架，运行前核对 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 版本、目标芯片型号与接线图，避免把示例地址当成实际唯一地址。在 R05-HW-01-235 的 实战 流程中，先把 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 降为最小系统：只保留供电、GP16/SPI0_MISO 与串口，确认 UART0_UARTFR 默认值后再加协议栈。
+ 提供的命令只用于教学台架，运行前核对 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 版本、目标芯片型号与接线图，避免把示例地址当成实际唯一地址。在的实战流程中，先把 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 降为最小系统：只保留供电、GP16/SPI0_MISO 与串口，确认 UART0_UARTFR 默认值后再加协议栈。
 
-可复现步骤（R05-HW-01-235）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）版本与目标型号，记录 R05-HW-01-235 的 HW-01 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）版本与目标型号，记录的 HW-01 基线与 2026-12-16 资料版本。
 2. 核对 GP16/SPI0_MISO 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 UART0_UARTFR、DMA_CH0，调用 cyw43_arch_init 并立即读回。
-4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 GP16/SPI0_MISO 波形或抓包与 cyw43_arch_wifi_connect_timeout_ms 输出，按 R05-HW-01-235 记录延迟/吞吐/误差。
-5. 注入 PICO_ERROR_IO 对应异常，确认 DMA_IRQ_0 计数、重连/保护动作与恢复时间符合本页故障树（R05-HW-01-235）。
+4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 GP16/SPI0_MISO 波形或抓包与 cyw43_arch_wifi_connect_timeout_ms 输出，按记录延迟/吞吐/误差。
+5. 注入 PICO_ERROR_IO 对应异常，确认 DMA_IRQ_0 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-HW-01-235，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-HW-01-235 | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
+//  | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
 /* 目标：cyw43_arch_init / cyw43_arch_wifi_connect_timeout_ms 建立接口并验证 GP16/SPI0_MISO 与 UART0_UARTFR/DMA_CH0，MTU 1500、超时 1000 ms */
 int r05_net_if_init(void) {
     /* 1) 配置 GP16/SPI0_MISO 电平与参考地，核对 UART0_UARTFR 与 DMA_CH0 默认值 */
@@ -339,107 +325,106 @@ int r05_net_if_init(void) {
     /* 3) 调用 cyw43_arch_init，失败返回 PICO_ERROR_IO；周期性调用 cyw43_arch_wifi_connect_timeout_ms 做链路自检 */
     return 0;
 }
-/* platform=rp cid=R05-HW-01-235 api=cyw43_arch_init reg=UART0_UARTFR pin=GP16/SPI0_MISO */
+/* platform=rp cid= api=cyw43_arch_init reg=UART0_UARTFR pin=GP16/SPI0_MISO */
 ```
 
-配套台架/网络检查命令（R05-HW-01-235，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-HW-01-235 台架检查：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 / 接口与引脚复用映射
+#  台架检查：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 / 接口与引脚复用映射
 # 期望：UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%；UART0_UARTFR 读回一致，GP16/SPI0_MISO 电平正常
 # 若失败：先查 DMA_CH0 状态与 PICO_ERROR_IO，再核对接口线缆/共地与超时配置
-echo "case=R05-HW-01-235 batch=HW-01 topic=network pin=GP16/SPI0_MISO"
+echo "case= batch=HW-01 topic=network pin=GP16/SPI0_MISO"
 ```
 
 
-案例记录 R05-HW-01-235：实战 验证中 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 触发“PICO_ERROR_IO”；现场先量 3.3 V 供电与 GP16/SPI0_MISO 阻抗，再用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 观察 DMA_IRQ_0 与抓包，读回 UART0_UARTFR 发现配置位未生效；根因是初始化顺序与 cyw43_arch_init 调用时机冲突，修正后恢复 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%，余量 56.8 dB。
+案例记录：实战验证中 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 触发“PICO_ERROR_IO”；现场先量 3.3 V 供电与 GP16/SPI0_MISO 阻抗，再用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 观察 DMA_IRQ_0 与抓包，读回 UART0_UARTFR 发现配置位未生效；根因是初始化顺序与 cyw43_arch_init 调用时机冲突，修正后恢复 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%，余量 56.8 dB。
 
 ## 知识点 7：排错路径：接口与引脚复用映射与DMA_CH0
 
-若 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 接口与引脚复用映射 只在带载或远距离失败，R05-HW-01-235 会对比空载与满载、近场与远场的 UART0_UARTFR 读回、RSSI/SNR 与日志差异。R05-HW-01-235 提醒：错误码 PICO_ERROR_IO 在不同 SDK/固件版本中的数值可能变化，排错时应同时打印可读错误名与十六进制值。
+若 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的接口与引脚复用映射只在带载或远距离失败，会对比空载与满载、近场与远场的 UART0_UARTFR 读回、RSSI/SNR 与日志差异。提醒：错误码 PICO_ERROR_IO 在不同 SDK/固件版本中的数值可能变化，排错时应同时打印可读错误名与十六进制值。
 
-R05-HW-01-235 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-HW-01-235） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | GP16/SPI0_MISO 复用、时钟/供电、UART0_UARTFR 未使能 | 读回 UART0_UARTFR 与 DMA_CH0，量供电 3.3 V | 按初始化顺序修复并回归 |
 | PICO_ERROR_IO | 配置错误/天线匹配/远端不可达/证书问题 | 查 DMA_IRQ_0 计数、GP16/SPI0_MISO 波形与抓包 | 修正配置、匹配或证书后重试 |
 | CYW43_WIFI_JOIN_FAIL | 信号弱/信道干扰/时序或超时不匹配 | 记录 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-HW-01-235 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 PICO_ERROR_IO / CYW43_WIFI_JOIN_FAIL，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 PICO_ERROR_IO / CYW43_WIFI_JOIN_FAIL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-HW-01-235）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 PICO_ERROR_IO 与 CYW43_WIFI_JOIN_FAIL；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 PICO_ERROR_IO 与 CYW43_WIFI_JOIN_FAIL；修复前后写回复盘表。
 
-## 交叉链接（R05-HW-01-235）
+## 交叉链接
 
-以下链接用于把 R05-HW-01-235 中的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 与 接口与引脚复用映射 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 与接口与引脚复用映射放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [Rust UDP 收发与多播：重连退避与超时预算（低功耗）](/docs/software/r05-sw02-rust-network/057-mqtt-03-04-retry-timeout)（软件编程 · SW-02）
 - [Rust 网络基础阶段：点对点通信首例（清单）](/docs/course/r05-cr06-rust-network-route/005-mqtt-01-07-p2p-first-run)（课程路线 · CR-06）
-- [深化：UF2 Bootloader：常见故障与排错（排错）](/docs/chips/ch-03-deepen/014-shenhua-obj13-asp25)（芯片专栏 · CH-03）
+- [UF2 Bootloader：常见故障与排错（排错）](/docs/chips/ch-03-deepen/014-shenhua-obj13-asp25)（芯片专栏 · CH-03）
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：RP2040 Pico 双核 FIFO 与 SysTick：引脚复用与中断引脚分配（嵌套中断）](/docs/hardware/r06-hw-01-deepen/r06-deepen-hw-01-048)
+- [RP2040 Pico 双核 FIFO 与 SysTick：引脚复用与中断引脚分配（嵌套中断）](/docs/hardware/r06-hw-01-deepen/r06-deepen-hw-01-048)
 
 
 ---
 
-## 第 2 层 R07 深化说明
 
-> 记录 R07-HW-01-225：HW-01 的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 在 存储故障根因与复位恢复 上围绕 文件系统与掉电一致性 展开，公式、代码、复核表与故障树同页可查。
+> 记录：HW-01 的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 在存储故障根因与复位恢复上围绕文件系统与掉电一致性展开，公式、代码、复核表与故障树同页可查。
 
-R07-HW-01-225 索引：storage-fault-rootcause；存储故障根因与复位恢复；基础；《深化：RP2040 Pico：电气特性与安全边界（复盘）》；BOOTROM_CFG；WATCHDOG_CTRL；flash_range_erase；flash_range_program；GP1/QSPI_SS；USBCTRL_IRQ；PICO_ERROR_IO；65b3f8099000；校验 f3a0a5205eb2781d7d1a989d；指纹 3ddddd6eb306ce01e3682222。 0xf3a0a5205eb2781d7d1a989d 0x3ddddd6eb306ce01e3682222 0x65b3f8099000 0xf3a0a5205eb265b3f8。
+ 索引：storage-fault-rootcause；存储故障根因与复位恢复；基础；《深化：RP2040 Pico：电气特性与安全边界（复盘）》；BOOTROM_CFG；WATCHDOG_CTRL；flash_range_erase；flash_range_program；GP1/QSPI_SS；USBCTRL_IRQ；PICO_ERROR_IO；65b3f8099000；校验 f3a0a5205eb2781d7d1a989d；指纹 3ddddd6eb306ce01e3682222。0xf3a0a5205eb2781d7d1a989d 0x3ddddd6eb306ce01e3682222 0x65b3f8099000 0xf3a0a5205eb265b3f8。
 
-## 知识点 1：存储故障根因与复位恢复落点：《深化：RP2040 Pico：电气特性与安全边界（复盘）》判定口径（R07-HW-01-225）
+## 知识点 1：存储故障根因与复位恢复落点：《深化：RP2040 Pico：电气特性与安全边界（复盘）》判定口径
 
-R07-HW-01-225 处理 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复 时，先核对 学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景，记录对象、固件版本与测试温度。面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，R07-HW-01-225 不用“应该能跑”判断，而要求 GP1/QSPI_SS 波形、BOOTROM_CFG 读回与日志三类证据。
+ 处理 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复时，先核对学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景，记录对象、固件版本与测试温度。面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，不用“应该能跑”判断，而要求 GP1/QSPI_SS 波形、BOOTROM_CFG 读回与日志三类证据。
 
-- 记录号：R07-HW-01-225；对象：《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01 / 文件系统与掉电一致性）。
-- 关键约束：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 记录号：；对象：《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01 / 文件系统与掉电一致性）。
+- 关键约束：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：基础；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP1/QSPI_SS 波形、BOOTROM_CFG 读回与 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 同时成立（R07-HW-01-225）。
+- 核心判据：GP1/QSPI_SS 波形、BOOTROM_CFG 读回与块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 同时成立。
 
-- R07-HW-01-225 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01）：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》（HW-01）：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 4096 B×256 块，挂载 5 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC16 |
 | F3 寄存器/配置 | BOOTROM_CFG 与 WATCHDOG_CTRL；接口调用 flash_range_erase / flash_range_program |
 | F4 引脚/通道 | GP1/QSPI_SS；中断/事件 USBCTRL_IRQ |
 | F5 异常与边界 | PICO_ERROR_IO；PICO_ERROR_INVALID_ARG |
 | F6 公式/判据 | 容量=4096×256/1048576.00 MB；元数据开销 5%≈0.05 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R07-HW-01-225 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Associ；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：《深化：RP2040 Pico：电气特性与安全边界（复盘）》与相邻存储方案对照（R07-HW-01-225）
+## 知识点 2：《深化：RP2040 Pico：电气特性与安全边界（复盘）》与相邻存储方案对照
 
-R07-HW-01-225 面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，用同一组 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 用例做移植回归，记录替代料批次与供货周期。R07-HW-01-225 处理 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复 时，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。
+ 面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，用同一组块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 用例做移植回归，记录替代料批次与供货周期。处理 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复时，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。
 
-- R07-HW-01-225 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-01-225） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + flash_range_erase + GP1/QSPI_SS | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + flash_range_erase + GP1/QSPI_SS | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | BOOTROM_CFG、USBCTRL_IRQ 与 flash_range_program 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-01-225 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 回归 flash_range_erase 与 PICO_ERROR_IO。
+- 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 回归 flash_range_erase 与 PICO_ERROR_IO。
 
-- 兼容提醒（R07-HW-01-225）：核对 GP1/QSPI_SS 复用、BOOTROM_CFG/WATCHDOG_CTRL 位域与 USBCTRL_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP1/QSPI_SS 复用、BOOTROM_CFG/WATCHDOG_CTRL 位域与 USBCTRL_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 3：《深化：RP2040 Pico：电气特性与安全边界（复盘）》的存储故障根因与复位恢复实测与复核（R07-HW-01-225）
+## 知识点 3：《深化：RP2040 Pico：电气特性与安全边界（复盘）》的存储故障根因与复位恢复实测与复核
 
-对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，R07-HW-01-225，记录仪器带宽、采样率与触发电平，结果对着 WATCHDOG_CTRL 与 USBCTRL_IRQ 计数解释。R07-HW-01-225 针对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，同时记录 GP1/QSPI_SS 波形与 BOOTROM_CFG 读回，测量时长不少于 30 min。
+对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，记录仪器带宽、采样率与触发电平，结果对着 WATCHDOG_CTRL 与 USBCTRL_IRQ 计数解释。针对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，同时记录 GP1/QSPI_SS 波形与 BOOTROM_CFG 读回，测量时长不少于 30 min。
 
-- R07-HW-01-225 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-HW-01-225） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 4096 B×256 | 容量 1.00 MB，挂载 5 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 8.0 ms | CRC16 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -447,82 +432,82 @@ R07-HW-01-225 面向 《深化：RP2040 Pico：电气特性与安全边界（复
 | 空间与 GC | 256 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | PICO_ERROR_IO | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-HW-01-225 的数值口径为 datasheet，在 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP1/QSPI_SS 与 WATCHDOG_CTRL。
+- 的数值口径为 datasheet，在块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP1/QSPI_SS 与 WATCHDOG_CTRL。
 
-## 知识点 4：《深化：RP2040 Pico：电气特性与安全边界（复盘）》的存储故障根因与复位恢复归档与下一步（R07-HW-01-225）
+## 知识点 4：《深化：RP2040 Pico：电气特性与安全边界（复盘）》的存储故障根因与复位恢复归档与下一步
 
-按 R07-HW-01-225 的记录，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，检查掉电与异常注入后可自恢复，交接时同时移交测试脚本。R07-HW-01-225 针对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，确认跨栏目链接与来源可达，把失败用例与恢复时间附在报告后。
+按的记录，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，检查掉电与异常注入后可自恢复，交接时同时移交测试脚本。针对 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，确认跨栏目链接与来源可达，把失败用例与恢复时间附在报告后。
 
-- R07-HW-01-225 交付前逐项勾选：
-- [ ] 确认 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R07-HW-01-225 已归档。
-- [ ] 核对 R07-HW-01-225 的 GP1/QSPI_SS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP1/QSPI_SS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 BOOTROM_CFG 与 WATCHDOG_CTRL，确认 flash_range_erase 调用成功且无 PICO_ERROR_IO。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-01-225 的 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16。
-- [ ] 完成 基础 边界测试：1.8 V 拉偏、满盘/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
-- [ ] 保存 R07-HW-01-225 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16。
+- [ ] 完成基础边界测试：1.8 V 拉偏、满盘/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-01-225 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-01-225）：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；寄存器、引脚、存储参数均为面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；寄存器、引脚、存储参数均为面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：从BOOTROM_CFG看《深化：RP2040 Pico：电气特性与安全边界（复盘）》的存储故障根因与复位恢复（R07-HW-01-225）
+## 知识点 5：从BOOTROM_CFG看《深化：RP2040 Pico：电气特性与安全边界（复盘）》的存储故障根因与复位恢复
 
-R07-HW-01-225 强调 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复 存在共享资源竞争：GP1/QSPI_SS、BOOTROM_CFG 与缓冲区都需在初始化阶段一次性规划。《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复 在 R07-HW-01-225 里，从 BOOTROM_CFG 与 WATCHDOG_CTRL 的状态位入手，确认 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 落在容差内。
+ 强调 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复存在共享资源竞争：GP1/QSPI_SS、BOOTROM_CFG 与缓冲区都需在初始化阶段一次性规划。《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复在里，从 BOOTROM_CFG 与 WATCHDOG_CTRL 的状态位入手，确认块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 落在容差内。
 
-- 平台事实（R07-HW-01-225）：RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。
-- 对象与接口（R07-HW-01-225）：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 须同时核对 GP1/QSPI_SS、BOOTROM_CFG 与 WATCHDOG_CTRL 的读回条件。
-- 公式展开（R07-HW-01-225）：容量=4096×256/1048576.00 MB；元数据开销 5%≈0.05 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s。
+- 平台事实：RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。
+- 对象与接口：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 须同时核对 GP1/QSPI_SS、BOOTROM_CFG 与 WATCHDOG_CTRL 的读回条件。
+- 公式展开：容量=4096×256/1048576.00 MB；元数据开销 5%≈0.05 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s。
 
-- R07-HW-01-225 的公式口径按 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-01-225 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-01-225） | RP2040/RP2350 Pico SDK 2.1.x · 文件系统与掉电一致性 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | FLASH_QSPI_CTRL、XIP_CTRL、BOOTROM_CFG、WATCHDOG_CTRL |
 | 接口调用 | flash_range_erase、flash_range_program、flash_do_cmd、multicore_fifo_push_blocking |
 | 引脚/通道 | GP1/QSPI_SS、GP16/SD_MISO、GP17/SD_CS |
 | 中断/事件 | TIMER_IRQ_0、IO_IRQ_BANK0、USBCTRL_IRQ |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。；RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。 |
-| 关键数值 | 容量与块 块 4096 B×256，容量 1.00 MB；挂载与同步 挂载 5 ms，fsync/commit 8.0 ms，CRC16；掉电测试 随机掉电 500 次 |
+| 平台事实 | RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。；RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。|
+| 关键数值 | 容量与块块 4096 B×256，容量 1.00 MB；挂载与同步挂载 5 ms，fsync/commit 8.0 ms，CRC16；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 数据手册为准 |
 
-- R07-HW-01-225 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-01-225） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 4096 B×256，容量 1.00 MB |
 | 挂载与同步 | 挂载 5 ms，fsync/commit 8.0 ms，CRC16 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 1.8 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±2% |
 
-## 知识点 6：《深化：RP2040 Pico：电气特性与安全边界（复盘）》接线、配置与代码（R07-HW-01-225）
+## 知识点 6：《深化：RP2040 Pico：电气特性与安全边界（复盘）》接线、配置与代码
 
-《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复 在 R07-HW-01-225 里，调用 flash_range_program 并立即读回状态，每改一个参数就保存前后波形。R07-HW-01-225 面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复，把超时设为 100 ms 并检查返回值，参考主代码围栏中的画像命名。
+《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复在里，调用 flash_range_program 并立即读回状态，每改一个参数就保存前后波形。面向 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复，把超时设为 100 ms 并检查返回值，参考主代码围栏中的画像命名。
 
-- 可复现步骤（R07-HW-01-225）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R07-HW-01-225 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GP1/QSPI_SS 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 BOOTROM_CFG、WATCHDOG_CTRL，调用 flash_range_erase 并立即读回。
-4. 以 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 GP1/QSPI_SS 波形或日志与 flash_range_program 输出，按 R07-HW-01-225 记录 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16。
-5. 注入 PICO_ERROR_IO 对应异常，确认 USBCTRL_IRQ 计数、恢复动作与恢复时间符合本页故障树（R07-HW-01-225）。
+4. 以块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 GP1/QSPI_SS 波形或日志与 flash_range_program 输出，按记录块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16。
+5. 注入 PICO_ERROR_IO 对应异常，确认 USBCTRL_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-01-225，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-01-225 | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 | 存储故障根因与复位恢复 | 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 */
+/*  | 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 | 存储故障根因与复位恢复 | 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     1024
-#define R07_PAGE_B     4096
-#define R07_BLOCK_B    4096
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     1024
+#define PAGE_B     4096
+#define BLOCK_B    4096
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -542,8 +527,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* PICO_ERROR_IO / PICO_ERROR_INVALID_ARG */
     }
@@ -551,102 +536,101 @@ int r07_storage_selftest(void) {
     /* 条件：块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16；页 4096 B、块 4096 B、容量 1024 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=rp topic=filesystem cid=R07-HW-01-225 pin=GP1/QSPI_SS reg=BOOTROM_CFG irq=USBCTRL_IRQ */
+/* platform=rp topic=filesystem cid= pin=GP1/QSPI_SS reg=BOOTROM_CFG irq=USBCTRL_IRQ */
 /* 文件系统：块 4096 B×256、fsync 8.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-01-225，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-01-225 台架/跟踪检查：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 / 存储故障根因与复位恢复
+#  台架/跟踪检查：《深化：RP2040 Pico：电气特性与安全边界（复盘）》 / 存储故障根因与复位恢复
 # 期望：块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16；BOOTROM_CFG 读回与写入一致，GP1/QSPI_SS 波形/电平正常
 # 若失败：先查 WATCHDOG_CTRL 状态位、PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG，再记录 块 4096 B×256 块，挂载 5 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC16
-echo "case=R07-HW-01-225 batch=HW-01 topic=filesystem pin=GP1/QSPI_SS irq=USBCTRL_IRQ tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=HW-01 topic=filesystem pin=GP1/QSPI_SS irq=USBCTRL_IRQ tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 案例 R07-HW-01-225：基础 验证中 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 触发“PICO_ERROR_IO”；现场先量 1.8 V 与 GP1/QSPI_SS，再用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 观察 USBCTRL_IRQ 与日志，读回 BOOTROM_CFG 发现配置位未生效，修正后恢复 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16。
+> 案例：基础验证中 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 触发“PICO_ERROR_IO”；现场先量 1.8 V 与 GP1/QSPI_SS，再用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪观察 USBCTRL_IRQ 与日志，读回 BOOTROM_CFG 发现配置位未生效，修正后恢复块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16。
 
-## 知识点 7：排错路径：存储故障根因与复位恢复与WATCHDOG_CTRL（R07-HW-01-225）
+## 知识点 7：排错路径：存储故障根因与复位恢复与WATCHDOG_CTRL
 
-就 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 存储故障根因与复位恢复 而言，R07-HW-01-225，对比正常与失败现场的 BOOTROM_CFG 读回，确认 USBCTRL_IRQ 计数与事件数一致。在 R07-HW-01-225 中，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 PICO_ERROR_IO 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。
+就 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的存储故障根因与复位恢复而言，对比正常与失败现场的 BOOTROM_CFG 读回，确认 USBCTRL_IRQ 计数与事件数一致。在中，《深化：RP2040 Pico：电气特性与安全边界（复盘）》 的 PICO_ERROR_IO 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。
 
-- R07-HW-01-225 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-01-225） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | GP1/QSPI_SS 复用、供电未起、BOOTROM_CFG 未使能 | 读回 BOOTROM_CFG 与 WATCHDOG_CTRL，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | PICO_ERROR_IO | 页边界/写保护/超时配置或介质错误 | 查 USBCTRL_IRQ 事件计数、GP1/QSPI_SS 波形与 flash_range_erase 返回值 | 修正配置、擦除对齐或超时 |
-| PICO_ERROR_INVALID_ARG | 空间不足/校验失败/负载过高 | 记录 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| PICO_ERROR_INVALID_ARG | 空间不足/校验失败/负载过高 | 记录块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-01-225 的边界测试覆盖 块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 4096 B、挂载 5 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-01-225）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
 
-## 交叉链接（R07-HW-01-225）
+## 交叉链接
 
-> 以下链接把 R07-HW-01-225 中的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 与 存储故障根因与复位恢复 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：RP2040 Pico：电气特性与安全边界（复盘）》 与存储故障根因与复位恢复放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Rust sequential-storage 键值存储：LittleFS 挂载/目录/原子写（加密）](/docs/software/r07-sw02-rust-storage/058-eeprom-06-04-littlefs-mount-atomic)（软件编程 · SW-02）
 - [Rust 路线测试与错误处理：介质分类与选型图（排错）](/docs/course/r07-cr06-rust-storage-roadmap/005-filesystem-10-03-media-selection-map)（课程路线 · CR-06）
-- [深化：Pico 2 板级：测试验证与验收（清单）](/docs/chips/ch-03-deepen/016-shenhua-obj10-asp28)（芯片专栏 · CH-03）
+- [Pico 2 板级：测试验证与验收（清单）](/docs/chips/ch-03-deepen/016-shenhua-obj10-asp28)（芯片专栏 · CH-03）
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 记录 R08-HW-01-218：HW-01 的 深化：RP2040 Pico：电气特性与安全边界（复盘） 在 图像/音频/帧率/延迟质量测量 上围绕 音频采集与回放 展开，公式、代码、复核表与故障树同页可查。
+> 记录：HW-01 的深化：RP2040 Pico：电气特性与安全边界（复盘） 在图像/音频/帧率/延迟质量测量上围绕音频采集与回放展开，公式、代码、复核表与故障树同页可查。
 
-R08-HW-01-218 索引：hw-quality-measurement；图像/音频/帧率/延迟质量测量；低功耗；深化：RP2040 Pico：电气特性与安全边界（复盘）；DMA_CH2_READ_ADDR；PIO1_CTRL；pwm_set_gpio_level；pwm_set_wrap；GP22/I2S_DOUT；PWM_IRQ_WRAP；PICO_ERROR_IO；3d54e95e5829；校验 b94afac171b4efa1a2aacb9f；指纹 cd6cf8e5ad356653d2e4b9d7。 0xb94afac171b4efa1a2aacb9f 0xcd6cf8e5ad356653d2e4b9d7 0x3d54e95e5829 0xb94afac171b43d54e9。
+ 索引：hw-quality-measurement；图像/音频/帧率/延迟质量测量；低功耗；深化：RP2040 Pico：电气特性与安全边界（复盘）；DMA_CH2_READ_ADDR；PIO1_CTRL；pwm_set_gpio_level；pwm_set_wrap；GP22/I2S_DOUT；PWM_IRQ_WRAP；PICO_ERROR_IO；3d54e95e5829；校验 b94afac171b4efa1a2aacb9f；指纹 cd6cf8e5ad356653d2e4b9d7。0xb94afac171b4efa1a2aacb9f 0xcd6cf8e5ad356653d2e4b9d7 0x3d54e95e5829 0xb94afac171b43d54e9。
 
-## 知识点 1：深化：RP2040 Pico：电气特性与安全边界（复盘）：低功耗场景下的图像/音频/帧率/延迟质量测量结论（R08-HW-01-218）
+## 知识点 1：深化：RP2040 Pico：电气特性与安全边界（复盘）：低功耗场景下的图像/音频/帧率/延迟质量测量结论
 
-按 R08-HW-01-218 的复核，深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量，固定 I2S 48 kHz/16 bit/2 ch/92.2 dB 边界，留 168 h 余量。R08-HW-01-218 以 学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景 为约束，验收 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量 与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988%。
+按的复核，深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量，固定 I2S 48 kHz/16 bit/2 ch/92.2 dB 边界，留 168 h 余量。以学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景为约束，验收深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988%。
 
-- 记录号：R08-HW-01-218；对象：深化：RP2040 Pico：电气特性与安全边界（复盘）（HW-01 / 音频采集与回放）。
-- 关键约束：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R08 参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92.2 dB，THD 0.0988%，输出 3.27 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；I2S0 BCLK/LRCK/DOUT。
+- 记录号：；对象：深化：RP2040 Pico：电气特性与安全边界（复盘）（HW-01 / 音频采集与回放）。
+- 关键约束：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92.2 dB，THD 0.0988%，输出 3.27 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；I2S0 BCLK/LRCK/DOUT。
 - 目标模式：低功耗；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP22/I2S_DOUT 波形、DMA_CH2_READ_ADDR 读回与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 同时成立（R08-HW-01-218）。
+- 核心判据：GP22/I2S_DOUT 波形、DMA_CH2_READ_ADDR 读回与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 同时成立。
 
-- R08-HW-01-218 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：RP2040 Pico：电气特性与安全边界（复盘）（HW-01）：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R08 参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92.2 dB，THD 0.0988%，输出 3.27 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；I2S0 BCLK/LRCK/DOUT |
+| F1 对象与型号 | 深化：RP2040 Pico：电气特性与安全边界（复盘）（HW-01）：学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92.2 dB，THD 0.0988%，输出 3.27 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；I2S0 BCLK/LRCK/DOUT |
 | F2 关键条件 | I2S 48 kHz/16 bit/2 声道，MCLK 12.288 MHz，BCLK 1.536 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1536 kbps，SNR 92.2 dB，THD 0.0988%（-60.1 dB），输出 3.27 W/4 Ω D 类，效率按 0.85 估算，电源电流 769 mA，峰值 1.28 A |
 | F3 寄存器/配置 | DMA_CH2_READ_ADDR 与 PIO1_CTRL；接口调用 pwm_set_gpio_level / pwm_set_wrap |
 | F4 引脚/通道 | GP22/I2S_DOUT；中断/事件 PWM_IRQ_WRAP |
 | F5 异常与边界 | PICO_ERROR_IO；PICO_ERROR_INVALID_ARG |
 | F6 公式/判据 | BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.0988%=-60.1 dB；输出 3.27 W/4 Ω D 类，效率按 0.85 估算，电源电流 769 mA，峰值 1.28 A |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R08-HW-01-218 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：深化：RP2040 Pico：电气特性与安全边界（复盘）的图像/音频/帧率/延迟质量测量归档与下一步（R08-HW-01-218）
+## 知识点 2：深化：RP2040 Pico：电气特性与安全边界（复盘）的图像/音频/帧率/延迟质量测量归档与下一步
 
-在 R08-HW-01-218 中，深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量，记录 168 h 长稳，让结果可复现。R08-HW-01-218 留档 CSV、寄存器转储与 pwm_set_wrap 测试脚本版本。
+在中，深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量，记录 168 h 长稳，让结果可复现。留档 CSV、寄存器转储与 pwm_set_wrap 测试脚本版本。
 
-- R08-HW-01-218 交付前逐项勾选：
-- [ ] 确认 深化：RP2040 Pico：电气特性与安全边界（复盘） 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R08-HW-01-218 已归档。
-- [ ] 核对 R08-HW-01-218 的 GP22/I2S_DOUT 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：RP2040 Pico：电气特性与安全边界（复盘） 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP22/I2S_DOUT 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 DMA_CH2_READ_ADDR 与 PIO1_CTRL，确认 pwm_set_gpio_level 调用成功且无 PICO_ERROR_IO。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-01-218 的 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988%。
-- [ ] 完成 低功耗 边界测试：5.0 V 拉偏、满载/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
-- [ ] 保存 R08-HW-01-218 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988%。
+- [ ] 完成低功耗边界测试：5.0 V 拉偏、满载/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-01-218 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-01-218）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 深化：RP2040 Pico：电气特性与安全边界（复盘） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向深化：RP2040 Pico：电气特性与安全边界（复盘） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：测量记录：图像/音频/帧率/延迟质量测量在深化：RP2040 Pico：电气特性与安全边界（复盘）上的表现（R08-HW-01-218）
+## 知识点 3：测量记录：图像/音频/帧率/延迟质量测量在深化：RP2040 Pico：电气特性与安全边界（复盘）上的表现
 
-记录 R08-HW-01-218 显示 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量，核对 数据手册/官方文档 版本，查 PICO_ERROR_IO 次数。在 R08-HW-01-218 中，深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量，导出 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 数据，记录 168 h 老化。
+记录显示深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量，核对数据手册/官方文档版本，查 PICO_ERROR_IO 次数。在中，深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量，导出 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 数据，记录 168 h 老化。
 
-- R08-HW-01-218 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-HW-01-218） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | I2S 48 kHz/16 bit/2 ch | BCLK 1.536 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | I2S，92.2 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
@@ -654,91 +638,91 @@ R08-HW-01-218 索引：hw-quality-measurement；图像/音频/帧率/延迟质�
 | 功放/温升 | 3.27 W/4 Ω D 类 | 峰值电流 982 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | PICO_ERROR_IO | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-HW-01-218 的数值口径为 datasheet，在 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP22/I2S_DOUT 与 PIO1_CTRL。
+- 的数值口径为 datasheet，在 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP22/I2S_DOUT 与 PIO1_CTRL。
 
-## 知识点 4：一步一验：深化：RP2040 Pico：电气特性与安全边界（复盘）的图像/音频/帧率/延迟质量测量（R08-HW-01-218）
+## 知识点 4：一步一验：深化：RP2040 Pico：电气特性与安全边界（复盘）的图像/音频/帧率/延迟质量测量
 
-遇到 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量 时，R08-HW-01-218，按 低功耗 模式配置，保留 PICO_ERROR_INVALID_ARG 现场。R08-HW-01-218 处理 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量 时，固定 学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景 参数，保存 Pico SDK 输出。
+遇到深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量时，按低功耗模式配置，保留 PICO_ERROR_INVALID_ARG 现场。处理深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量时，固定学习与实施RP2040 Pico的电气特性与安全边界时，先建立最小可复现基线，再逐步扩展到真实场景参数，保存 Pico SDK 输出。
 
-- 可复现步骤（R08-HW-01-218）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R08-HW-01-218 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GP22/I2S_DOUT 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 DMA_CH2_READ_ADDR、PIO1_CTRL，调用 pwm_set_gpio_level 并立即读回。
-4. 以 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 条件触发数据流/采集/推理测试，保存 GP22/I2S_DOUT 波形或日志与 pwm_set_wrap 输出，按 R08-HW-01-218 记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988%。
-5. 注入 PICO_ERROR_IO 对应异常，确认 PWM_IRQ_WRAP 计数、恢复动作与恢复时间符合本页故障树（R08-HW-01-218）。
+4. 以 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类条件触发数据流/采集/推理测试，保存 GP22/I2S_DOUT 波形或日志与 pwm_set_wrap 输出，按记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988%。
+5. 注入 PICO_ERROR_IO 对应异常，确认 PWM_IRQ_WRAP 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-01-218，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-HW-01-218 | 深化：RP2040 Pico：电气特性与安全边界（复盘） | 图像/音频/帧率/延迟质量测量 | I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 */
+/*  | 深化：RP2040 Pico：电气特性与安全边界（复盘） | 图像/音频/帧率/延迟质量测量 | I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；reg=DMA_CH2_READ_ADDR reg2=PIO1_CTRL pin=GP22/I2S_DOUT irq=PWM_IRQ_WRAP */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1536
-#define R08_TIMEOUT_MS 100
+#define VALUE 1536
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：pwm_set_gpio_level -> pwm_set_wrap；错误：PICO_ERROR_IO / PICO_ERROR_INVALID_ARG */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* PICO_ERROR_IO */
     }
-    printf("R08-HW-01-218 value=%u timeout=%u pin=GP22/I2S_DOUT\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=GP22/I2S_DOUT\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-01-218 failed: PICO_ERROR_IO / PICO_ERROR_INVALID_ARG\n");
+        fprintf(stderr, " failed: PICO_ERROR_IO / PICO_ERROR_INVALID_ARG\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-01-218，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-01-218 台架/跟踪检查：深化：RP2040 Pico：电气特性与安全边界（复盘） / 图像/音频/帧率/延迟质量测量
+#  台架/跟踪检查：深化：RP2040 Pico：电气特性与安全边界（复盘） / 图像/音频/帧率/延迟质量测量
 # 期望：I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类；DMA_CH2_READ_ADDR 读回与写入一致，GP22/I2S_DOUT 波形/电平正常
 # 若失败：先查 PIO1_CTRL 状态位、PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG，再记录 I2S 48 kHz/16 bit/2 声道，MCLK 12.288 MHz，BCLK 1.536 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1536 kbps，SNR 92.2 dB，THD 0.0988%（-60.1 dB），输出 3.27 W/4 Ω D 类，效率按 0.85 估算，电源电流 769 mA，峰值 1.28 A
-echo "case=R08-HW-01-218 batch=HW-01 topic=audio pin=GP22/I2S_DOUT irq=PWM_IRQ_WRAP tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=HW-01 topic=audio pin=GP22/I2S_DOUT irq=PWM_IRQ_WRAP tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 案例 R08-HW-01-218：低功耗 验证中 深化：RP2040 Pico：电气特性与安全边界（复盘） 触发“PICO_ERROR_IO”；现场先量 5.0 V 与 GP22/I2S_DOUT，再用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 观察 PWM_IRQ_WRAP 与日志，读回 DMA_CH2_READ_ADDR 发现配置位未生效，修正后恢复 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类。
+> 案例：低功耗验证中深化：RP2040 Pico：电气特性与安全边界（复盘） 触发“PICO_ERROR_IO”；现场先量 5.0 V 与 GP22/I2S_DOUT，再用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪观察 PWM_IRQ_WRAP 与日志，读回 DMA_CH2_READ_ADDR 发现配置位未生效，修正后恢复 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类。
 
-## 知识点 5：图像/音频/帧率/延迟质量测量背后的DMA_CH2_READ_ADDR与I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类（R08-HW-01-218）
+## 知识点 5：图像/音频/帧率/延迟质量测量背后的DMA_CH2_READ_ADDR与I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类
 
-R08-HW-01-218 的误差预算来自 BCLK 1.536 MHz、码率 1536 kbps、THD 0.0988%、3.27 W、48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 与 2% 容差。R08-HW-01-218 处理 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量 时，核对 本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区 约束，由 BCLK 1.536 MHz、码率 1536 kbps、THD 0.0988%、3.27 W 约束。
+ 的误差预算来自 BCLK 1.536 MHz、码率 1536 kbps、THD 0.0988%、3.27 W、48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 与 2% 容差。处理深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量时，核对本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区约束，由 BCLK 1.536 MHz、码率 1536 kbps、THD 0.0988%、3.27 W 约束。
 
-- 平台事实（R08-HW-01-218）：RP2040 没有硬件 I2S，常用 PIO 实现 I2S 主/从时序，或把 PWM 载波经 RC 滤波输出低速音频；PWM 音频典型载波 62.5 kHz、8–10 位分辨率。
-- 补充事实（R08-HW-01-218）：RP2040 没有硬件 I2S，常用 PIO 实现 I2S 主/从时序，或把 PWM 载波经 RC 滤波输出低速音频；PWM 音频典型载波 62.5 kHz、8–10 位分辨率。
-- 对象与接口（R08-HW-01-218）：深化：RP2040 Pico：电气特性与安全边界（复盘） 须同时核对 GP22/I2S_DOUT、DMA_CH2_READ_ADDR 与 PIO1_CTRL 的读回条件。
-- 公式展开（R08-HW-01-218）：BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.0988%=-60.1 dB；输出 3.27 W/4 Ω D 类，效率按 0.85 估算，电源电流 769 mA，峰值 1.28 A。
+- 平台事实：RP2040 没有硬件 I2S，常用 PIO 实现 I2S 主/从时序，或把 PWM 载波经 RC 滤波输出低速音频；PWM 音频典型载波 62.5 kHz、8–10 位分辨率。
+- 补充事实：RP2040 没有硬件 I2S，常用 PIO 实现 I2S 主/从时序，或把 PWM 载波经 RC 滤波输出低速音频；PWM 音频典型载波 62.5 kHz、8–10 位分辨率。
+- 对象与接口：深化：RP2040 Pico：电气特性与安全边界（复盘） 须同时核对 GP22/I2S_DOUT、DMA_CH2_READ_ADDR 与 PIO1_CTRL 的读回条件。
+- 公式展开：BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.0988%=-60.1 dB；输出 3.27 W/4 Ω D 类，效率按 0.85 估算，电源电流 769 mA，峰值 1.28 A。
 
-- R08-HW-01-218 的公式口径按 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-01-218 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-01-218） | RP2040/RP2350 Pico SDK 2.1.x · 音频采集与回放 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | PWM_CC、PWM_CSR、DMA_CH2_READ_ADDR、PIO1_CTRL |
 | 接口调用 | pwm_set_gpio_level、pwm_set_wrap、dma_channel_configure、pio_sm_put_blocking |
 | 引脚/通道 | GP20/I2S_BCLK、GP21/I2S_LRCK、GP22/I2S_DOUT、GP23/I2S_DIN |
 | 中断/事件 | PIO1_IRQ_0、DMA_IRQ_1、PWM_IRQ_WRAP |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 没有硬件 I2S，常用 PIO 实现 I2S 主/从时序，或把 PWM 载波经 RC 滤波输出低速音频；PWM 音频典型载波 62.5 kHz、8–10 位分辨率。；RP2040 的 DMA 可在不占 CPU 的情况下循环搬运音频样本，但双通道 I2S 的 BCLK/LRCK 时序需与样本率严格成整数分频关系。 |
+| 平台事实 | RP2040 没有硬件 I2S，常用 PIO 实现 I2S 主/从时序，或把 PWM 载波经 RC 滤波输出低速音频；PWM 音频典型载波 62.5 kHz、8–10 位分辨率。；RP2040 的 DMA 可在不占 CPU 的情况下循环搬运音频样本，但双通道 I2S 的 BCLK/LRCK 时序需与样本率严格成整数分频关系。|
 | 关键数值 | 接口与格式 I2S 48 kHz/16 bit/2 声道，D 类；时钟与码率 BCLK 1.536 MHz，码率 1536 kbps，帧 20.83 µs；音质与功放 SNR 92.2 dB，THD 0.0988%，输出 3.27 W/4 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 982 mA；具体资源以 深化：RP2040 Pico：电气特性与安全边界（复盘） 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 982 mA；具体资源以深化：RP2040 Pico：电气特性与安全边界（复盘） 数据手册为准 |
 
-- R08-HW-01-218 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-01-218） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 接口与格式 | I2S 48 kHz/16 bit/2 声道，D 类 |
 | 时钟与码率 | BCLK 1.536 MHz，码率 1536 kbps，帧 20.83 µs |
@@ -746,44 +730,48 @@ R08-HW-01-218 的误差预算来自 BCLK 1.536 MHz、码率 1536 kbps、THD 0.09
 | 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 环境/验收 | 供电 5 V ±5%、峰值 982 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±2% |
 
-## 知识点 6：深化：RP2040 Pico：电气特性与安全边界（复盘）的图像/音频/帧率/延迟质量测量边界与恢复（R08-HW-01-218）
+## 知识点 6：深化：RP2040 Pico：电气特性与安全边界（复盘）的图像/音频/帧率/延迟质量测量边界与恢复
 
-记录 R08-HW-01-218 显示 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量，设 1 s 重试退避，复测 982 mA。检查 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量：R08-HW-01-218，先查 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG，补测 PICO_ERROR_INVALID_ARG 回归。
+记录显示深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量，设 1 s 重试退避，复测 982 mA。检查深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量：，先查 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG，补测 PICO_ERROR_INVALID_ARG 回归。
 
-- R08-HW-01-218 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-01-218） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | GP22/I2S_DOUT I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 DMA_CH2_READ_ADDR，抓 BCLK/LRCK 与 PWM_IRQ_WRAP | 按初始化顺序修复并回归 |
 | PICO_ERROR_IO | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 pwm_set_gpio_level 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | PICO_ERROR_INVALID_ARG | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-HW-01-218 的边界测试覆盖 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-01-218）：5.0 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
+- 边界清单：5.0 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
 
-## 知识点 7：深化：RP2040 Pico：电气特性与安全边界（复盘）在带宽、功耗与成本间的权衡（R08-HW-01-218）
+## 知识点 7：深化：RP2040 Pico：电气特性与安全边界（复盘）在带宽、功耗与成本间的权衡
 
-R08-HW-01-218 处理 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量 时，核对 pwm_set_wrap 返回码，比较功耗与成本。遇到 深化：RP2040 Pico：电气特性与安全边界（复盘） 的 图像/音频/帧率/延迟质量测量 时，R08-HW-01-218，用 I2S 48 kHz/16 bit/2 ch/92.2 dB 用例回归，评估 2% 余量。
+ 处理深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量时，核对 pwm_set_wrap 返回码，比较功耗与成本。遇到深化：RP2040 Pico：电气特性与安全边界（复盘） 的图像/音频/帧率/延迟质量测量时，用 I2S 48 kHz/16 bit/2 ch/92.2 dB 用例回归，评估 2% 余量。
 
-- R08-HW-01-218 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-01-218） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pwm_set_gpio_level + GP22/I2S_DOUT | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pwm_set_gpio_level + GP22/I2S_DOUT | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.2 dB、THD 0.0988% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | DMA_CH2_READ_ADDR、PWM_IRQ_WRAP 与 pwm_set_wrap 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-01-218 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类 回归 pwm_set_gpio_level 与 PICO_ERROR_IO。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/16 bit/2 ch、SNR 92.2 dB、THD 0.0988%、3.27 W/4 Ω D 类回归 pwm_set_gpio_level 与 PICO_ERROR_IO。
 
-- 兼容提醒（R08-HW-01-218）：核对 GP22/I2S_DOUT 复用、DMA_CH2_READ_ADDR/PIO1_CTRL 位域与 PWM_IRQ_WRAP 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP22/I2S_DOUT 复用、DMA_CH2_READ_ADDR/PIO1_CTRL 位域与 PWM_IRQ_WRAP 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R08-HW-01-218）
+## 交叉链接
 
-> 以下链接把 R08-HW-01-218 中的 深化：RP2040 Pico：电气特性与安全边界（复盘） 与 图像/音频/帧率/延迟质量测量 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：RP2040 Pico：电气特性与安全边界（复盘） 与图像/音频/帧率/延迟质量测量放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Rust I2S MEMS 麦克风采集：RTOS 任务/中断/DMA 并发（散热）](/docs/software/r08-sw02-rust-media-embedded/058-audio-06-13-sw-rtos-dma-concurrency)（软件编程 · SW-02）
 - [Rust 路线·TFLite Micro FFI 推理：推理延迟/内存/功耗测量（驱动）](/docs/course/r08-cr06-rust-media-route/005-edge-ai-07-11-course-ai-bench-lab)（课程路线 · CR-06）
-- [深化：定时器与 PWM：测试验证与验收（复盘）](/docs/chips/ch-03-deepen/004-shenhua-obj16-asp28)（芯片专栏 · CH-03）
+- [定时器与 PWM：测试验证与验收（复盘）](/docs/chips/ch-03-deepen/004-shenhua-obj16-asp28)（芯片专栏 · CH-03）
+
+---
+
+**上一篇**：[001-shenhua-obj13-asp18](./001-shenhua-obj13-asp18.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[003-shenhua-obj14-asp18](./003-shenhua-obj14-asp18.md)

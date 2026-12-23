@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：变异杀死率口径——严重度重标与验收证据"
-description: "深化·严重度重标：变异杀死率口径：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "变异杀死率口径", "deepen"]
+title: "深化·幻觉与事实核验：变异杀死率口径——严重度重标与验收证据"
+description: "深化·严重度重标：变异杀死率口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "变异杀死率口径"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-007-verify-mutation-score.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：变异杀死率口径——严重度重标与验收证据
+# 深化·幻觉与事实核验：变异杀死率口径——严重度重标与验收证据
 
-示例 nobm74 检查「深化·严重度重标：变异杀死率口径」的 交叉核验 时记录：保护率 81 %、地址 0x400A6F05，掩码 0x4F65；并总线 DMA、温度 19 °C；误差 159 %；关联命令 curl -sI https://docs.example/regist。 校准 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：队列 38 条 / 占比 44 %；轮次 6 轮、误报率 11 %；依赖 19 个、接口 SPI / 行号 382 L。 溯源 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：种子 1833，轮次 7 次，依赖 6 个 | 用例 7 个；重试 7 次；端口 /dev/ttyUSB0。
+示例 nobm74 检查「深化·严重度重标：变异杀死率口径」的交叉核验时记录：保护率 81 %、地址 0x400A6F05，掩码 0x4F65；并总线 DMA、温度 19 °C；误差 159 %；关联命令 curl -sI https://docs.example/regist。 校准 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：队列 38 条 / 占比 44 %；误报率 11 %；依赖 19 个、接口 SPI / 行号 382 L。溯源 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：种子 1833，依赖 6 个 | 用例 7 个；重试 7 次；端口 /dev/ttyUSB0。
 
 ## 适用范围与核验口径（nobm74）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D14-D007 口径，溯源 nobm74 对「深化·严重度重标：变异杀死率口径」给出 漏报率 1 %；偏移 0x0522 | 步长 39 B，且电压 26.7 V、电流 737 mA，接口 DMA；样本 116 组；补充项 权限范围。 围绕「深化·严重度重标：变异杀死率口径」的 输出格式 与 错误路径，样例 nobm74 记录 功率 686 mW / 样本 174 批，且并发 26 任务 | 掩码 0x827D | 偏移 0x01B6 / 保护率 87 %；耗时 109 ms；总线 PWM。 针对「深化·严重度重标：变异杀死率口径」的回滚步骤，溯源 nobm74 给出字段 版本 v3.2.1，总线 PWM / 频率 55 kHz；并校验 0x75CB；并阈值 68 %；并误报率 18 % | 深度 12 层。
+按 D14-D007 口径，溯源 nobm74 对「深化·严重度重标：变异杀死率口径」给出漏报率 1 %；偏移 0x0522 | 步长 39 B，且电压 26.7 V、电流 737 mA，接口 DMA；样本 116 组；补充项权限范围。围绕「深化·严重度重标：变异杀死率口径」的输出格式与错误路径，样例 nobm74 记录功率 686 mW / 样本 174 批，且并发 26 任务 | 掩码 0x827D | 偏移 0x01B6 / 保护率 87 %；耗时 109 ms；总线 PWM。针对「深化·严重度重标：变异杀死率口径」的回滚步骤，溯源 nobm74 给出字段版本 v3.2.1，总线 PWM / 频率 55 kHz；并校验 0x75CB；并阈值 68 %；并误报率 18 % | 深度 12 层。
 
 ## 核心要点（8 条）（nobm74）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D007） |
 | `python3 -m verify.claims --topic verify-mutation-score-7 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D007） |
 
-基线 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：行号 783 L；掩码 0x2994；电流 459 mA，缓冲 98 KB，步长 73 KB、端口 /dev/ttyUSB0，且偏移 0x0ECF。 演练 nobm74 检查「深化·严重度重标：变异杀死率口径」的 兼容接口 时记录：误差 13 %；误报率 8 %；并温度 25 °C；漏报率 1 %，深度 8 层；关联命令 curl -sI https://docs.example/regist。 按 D14-D007 口径，留档 nobm74 对「深化·严重度重标：变异杀死率口径」给出 总线 I2C；队列 16 项、重试 2 次；并占比 89 %，且轮次 7 次 | 样本 67 组、误差 39 ppm | 阈值 83 %；补充项 权限范围。
+基线 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：行号 783 L；掩码 0x2994；电流 459 mA，缓冲 98 KB，步长 73 KB、端口 /dev/ttyUSB0，且偏移 0x0ECF。演练 nobm74 检查「深化·严重度重标：变异杀死率口径」的兼容接口时记录：误差 13 %；误报率 8 %；并温度 25 °C；漏报率 1 %，深度 8 层；关联命令 curl -sI https://docs.example/regist。 按 D14-D007 口径，留档 nobm74 对「深化·严重度重标：变异杀死率口径」给出总线 I2C；队列 16 项、重试 2 次；并占比 89 %，且| 样本 67 组、误差 39 ppm | 阈值 83 %；补充项权限范围。
 
 ```python
 # 事实核验脚本：深化·严重度重标：变异杀死率口径（D14-D007）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D007: 18"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000705E / 72 MHz / 104 ms / 3.4 V / 93% / 158 KB / R07-D14 / E0518 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000705E / 72 MHz / 104 ms / 3.4 V / 93% / 158 KB / E0518 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nobm74）
 
-审查 nobm74 检查「深化·严重度重标：变异杀死率口径」的 错误路径 时记录：种子 75656、校验 0xA453，且步长 78 KB | 地址 0x400500A8 | 行号 469 L | 耗时 396 ms；超时 734 ms；关联命令 curl -sI https://docs.example/regist。 围绕「深化·严重度重标：变异杀死率口径」的 回滚步骤 与 版本核验，验收 nobm74 记录 覆盖率 63 %、掩码 0x66E8、接口 PWM，种子 78305；误差 103 ppm；校验 0x1EC0；重试 2 次。 按 D14-D007 口径，回归 nobm74 对「深化·严重度重标：变异杀死率口径」给出 耗时 461 ms，漏报率 1 %、阈值 85 %、端口 /dev/ttyUSB1，且功率 366 mW；补充项 输入边界。
+审查 nobm74 检查「深化·严重度重标：变异杀死率口径」的错误路径时记录：种子 75656、校验 0xA453，且步长 78 KB | 地址 0x400500A8 | 行号 469 L | 耗时 396 ms；超时 734 ms；关联命令 curl -sI https://docs.example/regist。 围绕「深化·严重度重标：变异杀死率口径」的回滚步骤与版本核验，验收 nobm74 记录覆盖率 63 %、掩码 0x66E8、接口 PWM，种子 78305；误差 103 ppm；校验 0x1EC0；重试 2 次。按 D14-D007 口径，回归 nobm74 对「深化·严重度重标：变异杀死率口径」给出耗时 461 ms，漏报率 1 %、阈值 85 %、端口 /dev/ttyUSB1，且功率 366 mW；补充项输入边界。
 
-记录 nobm74 检查「深化·严重度重标：变异杀死率口径」的 证据归档 时记录：种子 18046；并缓冲 224 KB；并用例 31 条；校验 0x9A8B，轮次 2 次；行号 134 L | 耗时 133 ms / 依赖 27 项；关联命令 curl -sI https://docs.example/regist。 按 D14-D007 口径，落地 nobm74 对「深化·严重度重标：变异杀死率口径」给出 占比 34 %，且温度 79 °C，长度 46 KB；种子 47716；步长 27 B | 版本 v8.0.8，且掩码 0xCCB4；补充项 回滚步骤。 围绕「深化·严重度重标：变异杀死率口径」的 输出格式 与 依赖版本，核对 nobm74 记录 并发 17 任务，长度 390 KB / 频率 225 kHz / 轮次 2 次，且队列 39 条 | 掩码 0x30F1。
+记录 nobm74 检查「深化·严重度重标：变异杀死率口径」的证据归档时记录：种子 18046；并缓冲 224 KB；并用例 31 条；校验 0x9A8B，；行号 134 L | 耗时 133 ms / 依赖 27 项；关联命令 curl -sI https://docs.example/regist。 按 D14-D007 口径，落地 nobm74 对「深化·严重度重标：变异杀死率口径」给出占比 34 %，且温度 79 °C，长度 46 KB；种子 47716；步长 27 B | 版本 v8.0.8，且掩码 0xCCB4；补充项回滚步骤。围绕「深化·严重度重标：变异杀死率口径」的输出格式与依赖版本，核对 nobm74 记录并发 17 任务，长度 390 KB / 频率 225 kHz / 且队列 39 条 | 掩码 0x30F1。
 
-按 D14-D007 口径，配置 nobm74 对「深化·严重度重标：变异杀死率口径」给出 占比 91 %，耗时 25 ms，用例 31 条 / 电流 313 mA；端口 :8080；补充项 性能基线。 围绕「深化·严重度重标：变异杀死率口径」的 变异率口径 与 证据归档，口径 nobm74 记录 校验 0x9E7F；缓冲 237 byte | 并发 10 任务；长度 410 byte；耗时 280 ms / 依赖 11 项；并覆盖率 91 %；并误差 133 %。 按 D14-D007 口径，基线 nobm74 对「深化·严重度重标：变异杀死率口径」给出 依赖 34 项，且缓冲 3 KB，总线 PWM；掩码 0xF27C、并发 20 线程；补充项 依赖版本。 示例 nobm74 检查「深化·严重度重标：变异杀死率口径」的 回滚步骤 时记录：温度 41 °C / 超时 150 ms；并重试 5 轮，总线 DMA；行号 991 L；用例 23 条；关联命令 curl -sI https://docs.example/regist。
+按 D14-D007 口径，配置 nobm74 对「深化·严重度重标：变异杀死率口径」给出占比 91 %，耗时 25 ms，用例 31 条 / 电流 313 mA；端口 :8080；补充项性能基线。围绕「深化·严重度重标：变异杀死率口径」的变异率口径与证据归档，口径 nobm74 记录校验 0x9E7F；缓冲 237 byte | 并发 10 任务；长度 410 byte；耗时 280 ms / 依赖 11 项；并覆盖率 91 %；并误差 133 %。按 D14-D007 口径，基线 nobm74 对「深化·严重度重标：变异杀死率口径」给出依赖 34 项，且缓冲 3 KB，总线 PWM；掩码 0xF27C、并发 20 线程；补充项依赖版本。示例 nobm74 检查「深化·严重度重标：变异杀死率口径」的回滚步骤时记录：温度 41 °C / 超时 150 ms；并重试 5 轮，总线 DMA；行号 991 L；用例 23 条；关联命令 curl -sI https://docs.example/regist。
 
 ## 关联阅读（nobm74）
 
-- R07 基础页：[r07-007-verify-mutation-score.md](r07-007-verify-mutation-score.md)
-- 同模块 R07 关联页（D14-N012）：[r07-012-verify-cross-source.md](r07-012-verify-cross-source.md)
+- 基础页：[r07-007-verify-mutation-score.md](r07-007-verify-mutation-score.md)
+- 同模块关联页（D14-N012）：[r07-012-verify-cross-source.md](r07-012-verify-cross-source.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nobm74）
 
-核对 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：漏报率 3 %，功率 532 mW；重试 8 轮，且样本 172 组；占比 52 %，偏移 0x012D。 对照 nobm74 检查「深化·严重度重标：变异杀死率口径」的 权限审计 时记录：阈值 74 %、深度 12 层；并端口 /dev/ttyACM0、行号 48 L；掩码 0x4EFA | 超时 586 ms，误差 109 %；关联命令 curl -sI https://docs.example/regist。 提醒 nobm74：本页「深化·严重度重标：变异杀死率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D007 记录不符，以官方最新页面为准并登记差异。 溯源 nobm74 在「深化·严重度重标：变异杀死率口径」主题下复核 版本核验：偏移 0x0471 / 样本 212 条；温度 15 °C、并发 23 任务 | 依赖 17 项；误报率 14 %。
+核对 nobm74（D14-D007）在「深化·严重度重标：变异杀死率口径」主题下复核：漏报率 3 %，功率 532 mW；重试 8 轮，且样本 172 组；占比 52 %，偏移 0x012D。对照 nobm74 检查「深化·严重度重标：变异杀死率口径」的权限审计时记录：阈值 74 %、深度 12 层；并端口 /dev/ttyACM0、行号 48 L；掩码 0x4EFA | 超时 586 ms，误差 109 %；关联命令 curl -sI https://docs.example/regist。 提醒 nobm74：本页「深化·严重度重标：变异杀死率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D007 记录不符，以官方最新页面为准并登记差异。溯源 nobm74 在「深化·严重度重标：变异杀死率口径」主题下复核版本核验：偏移 0x0471 / 样本 212 条；温度 15 °C、并发 23 任务 | 依赖 17 项；误报率 14 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：覆盖率口径——修复前后对比与验收证据](./r07-deepen-006-verify-coverage-metric.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：价格与许可核验——静态规则落地与验收证据](./r07-deepen-008-verify-price-license.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：从 STM32F1 迁到 树莓派 3/4/5/Zero——SPI 多从机/设备模型迁移（STM32F1 ↔ 树莓派 3/4/5/Zero · R03-005）"
-description: "STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：SPI 多从机/设备模型迁移；适用 STM32F1 ↔ 树莓派 3/4/5/Zero 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：从 STM32F1 迁到树莓派 3/4/5/Zero——SPI 多从机/设备模型迁移（STM32F1 ↔ 树莓派 3/4/5/Zero）"
+description: "STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：SPI 多从机/设备模型迁移；适用 STM32F1 ↔ 树莓派 3/4/5/Zero 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
   - "series/cross-error"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
 series: "cross-error"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ 树莓派 3/4/5/Zero / STM32F1 ↔ 树莓派 3/4/5/Zero / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档"
 ---
 
-# 跨平台错误码对照｜STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：从 STM32F1 迁到 树莓派 3/4/5/Zero——SPI 多从机/设备模型迁移（STM32F1 ↔ 树莓派 3/4/5/Zero · R03-005）
+# 跨平台错误码对照｜STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：从 STM32F1 迁到树莓派 3/4/5/Zero——SPI 多从机/设备模型迁移（STM32F1 ↔ 树莓派 3/4/5/Zero）
 
-> **适用型号/版本**：STM32F1 ↔ 树莓派 3/4/5/Zero（代表：STM32F1 ↔ 树莓派 3/4/5/Zero）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32F1 ↔ 树莓派 3/4/5/Zero（代表：STM32F1 ↔ 树莓派 3/4/5/Zero）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,35 +37,35 @@ sources:
 
 ## 12 个核心要点
 
-1. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜迁移范围与版本基线**：目标为 树莓派 3/4/5/Zero（STM32F1 ↔ 树莓派 3/4/5/Zero），目标 SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；源平台 STM32F1，源 SDK STM32CubeF1 v1.8.x。本表围绕「SPI 多从机/设备模型迁移」给出 I2C/SPI/UART/CAN 差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜核心差异总览**：源 SPI 控制器：SPI1/SPI2/SPI3（按封装）；目标：SPI0（GPIO7–11，40-pin 19/21/23/24/26）+ SPI1（GPIO16–21，按 Pi 4/5 启用）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
-3. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜引脚/电平/终端查验**：源侧 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0）（3.3V 逻辑；5V 仅供电；GPIO 不耐 5V）。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
-4. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜控制器实例与寄存器改写**：源侧 SPI_SR；目标侧 spi-core；SPI0 的 CE0/CE1 由 spidev 自动控制。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设定。
-5. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜API/驱动调用对照**：源侧 HAL_SPI_Transmit()；目标侧 spi_sync()（内核）；SPI1 需 dtoverlay=spi1-* 启用。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
-6. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜时钟/波特率/位定时与采样点**：源侧 SPI_DR 的参数按源时钟计算；目标侧按 DT spi 节点 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
-7. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）；目标侧 SPI 频率过高导致数据错位/CRC 失败；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
-8. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜工具链/构建/烧录迁移**：源侧 arm-none-eabi-size build/firmware.elf；目标侧 pinctrl get 12（Pi 5/Bookworm raspi-utils）；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
-9. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜5 步迁移流程**：步骤 1 引脚/电平/上拉终端对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/过滤器迁移；步骤 4 时钟/位定时/错误处理回归；步骤 5 工具链构建烧录与实板验收。
-10. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜复验清单与通过标准**：最小回环/地址扫描 → 寄存器读写 → 中断/DMA 传输 → 多帧/多从机/长线压力 → 错误注入（NACK、断线、终端缺失）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
-11. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜回归与量产查验**：物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1）、pinctrl spi 复用 的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
-12. **从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台｜来源与口径**：核验日期 2026-12-16；源依据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation；目标依据 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；两侧手册版本需在测试记录中注明。
+1. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜迁移范围与版本基线**：目标为树莓派 3/4/5/Zero（STM32F1 ↔ 树莓派 3/4/5/Zero），目标 SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；源平台 STM32F1，源 SDK STM32CubeF1 v1.8.x。本表围绕「SPI 多从机/设备模型迁移」给出 I2C/SPI/UART/CAN 差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
+2. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜核心差异总览**：源 SPI 控制器：SPI1/SPI2/SPI3（按封装）；目标：SPI0（GPIO7–11，40-pin 19/21/23/24/26）+ SPI1（GPIO16–21，按 Pi 4/5 启用）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
+3. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜引脚/电平/终端查验**：源侧 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0）（3.3V 逻辑；5V 仅供电；GPIO 不耐 5V）。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
+4. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜控制器实例与寄存器改写**：源侧 SPI_SR；目标侧 spi-core；SPI0 的 CE0/CE1 由 spidev 自动控制。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设定。
+5. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜API/驱动调用对照**：源侧 HAL_SPI_Transmit；目标侧 spi_sync（内核）；SPI1 需 dtoverlay=spi1-* 启用。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+6. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜时钟/波特率/位定时与采样点**：源侧 SPI_DR 的参数按源时钟计算；目标侧按 DT spi 节点与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
+7. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）；目标侧 SPI 频率过高导致数据错位/CRC 失败；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
+8. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜工具链/构建/烧录迁移**：源侧 arm-none-eabi-size build/firmware.elf；目标侧 pinctrl get 12（Pi 5/Bookworm raspi-utils）；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
+9. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜5 步迁移流程**：步骤 1 引脚/电平/上拉终端对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/过滤器迁移；步骤 4 时钟/位定时/错误处理回归；步骤 5 工具链构建烧录与实板验收。
+10. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜复验清单与通过标准**：最小回环/地址扫描 → 寄存器读写 → 中断/DMA 传输 → 多帧/多从机/长线压力 → 错误注入（NACK、断线、终端缺失）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
+11. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜回归与量产查验**：物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1）、pinctrl spi 复用的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
+12. **从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台｜来源与口径**：核验日期 2026-12-16；源依据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation；目标依据 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；两侧手册版本需在测试记录中注明。
 
 ## 对照表
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32F1：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | 树莓派 3/4/5/Zero：物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-005 |
-| 控制器实例/寄存器 | STM32F1：SPI_SR | 树莓派 3/4/5/Zero：spi-core | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-005 |
-| API/驱动调用 | STM32F1：HAL_SPI_Transmit() | 树莓派 3/4/5/Zero：spi_sync()（内核） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-005 |
-| 中断/DMA/错误处理 | STM32F1：HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 树莓派 3/4/5/Zero：SPI 频率过高导致数据错位/CRC 失败 | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-005 |
-| 工具链/测试/验证 | STM32F1：arm-none-eabi-size build/firmware.elf | 树莓派 3/4/5/Zero：pinctrl get 12（Pi 5/Bookworm raspi-utils） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-005 |
+| 引脚/电平/上拉终端 | STM32F1：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | 树莓派 3/4/5/Zero：物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32F1：SPI_SR | 树莓派 3/4/5/Zero：spi-core | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| API/驱动调用 | STM32F1：HAL_SPI_Transmit | 树莓派 3/4/5/Zero：spi_sync（内核） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32F1：HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 树莓派 3/4/5/Zero：SPI 频率过高导致数据错位/CRC 失败 | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F1：arm-none-eabi-size build/firmware.elf | 树莓派 3/4/5/Zero：pinctrl get 12（Pi 5/Bookworm raspi-utils） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-005
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: SPI 多从机/设备模型迁移 | 适用: STM32F1 ↔ 树莓派 3/4/5/Zero | SPI 模式 2 */
 #include "stm32f1xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -90,7 +88,7 @@ void r03_spi_xfer(void) {
 ### 树莓派 3/4/5/Zero 侧片段
 
 ```bash
-# R03-005 · 树莓派 3/4/5/Zero · SPI · STM32F1 ↔ 树莓派 3/4/5/Zero
+#  · 树莓派 3/4/5/Zero · SPI · STM32F1 ↔ 树莓派 3/4/5/Zero
 # 主题: SPI 多从机/设备模型迁移
 ls /sys/class/spidev/
 spidev_test -D /dev/spidev0.0 -s 1000000
@@ -99,77 +97,77 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-005'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32F1 ↔ 树莓派 3/4/5/Zero 的「SPI 多从机/设备模型迁移」比对清单比对 STM32F1：SPI_DR 与 树莓派 3/4/5/Zero：spi-core，以免把其他系列或旧版本的设置套用到本篇对象。 宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32F1 ↔ 树莓派 3/4/5/Zero 的「SPI 多从机/设备模型迁移」比对清单比对 STM32F1：SPI_DR 与树莓派 3/4/5/Zero：spi-core，以免把其他系列或旧版本的设置套用到本篇对象。宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - 树莓派 3/4/5/Zero：SPI 读到全 0x00/0xFF（CS/时钟/模式或 3.3V 供电）。
 - 树莓派 3/4/5/Zero：SPI 频率过高导致数据错位/CRC 失败。
 - 树莓派 3/4/5/Zero：SPI1 未启用或引脚被蓝牙/其他功能占用。
-- 设置边界：STM32F1：SPI_DR 与 树莓派 3/4/5/Zero：spi-core 不可直接照搬其他型号的复用/时钟/中断设置，需按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 对照复位值与保留位。
+- 设置边界：STM32F1：SPI_DR 与树莓派 3/4/5/Zero：spi-core 不可直接照搬其他型号的复用/时钟/中断设置，需按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 对照复位值与保留位。
 - 版本边界：STM32CubeF1 v1.8.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
-## 从 STM32F1 平台迁到 树莓派 3/4/5/Zero 平台（5 步）
+## 从 STM32F1 平台迁到树莓派 3/4/5/Zero 平台（5 步）
 
-- 步骤 1（引脚与电气）：复核 STM32F1 与 树莓派 3/4/5/Zero 的 SPI 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 STM32F1：SPI_DR 的目标引脚。
+- 步骤 1（引脚与电气）：复核 STM32F1 与树莓派 3/4/5/Zero 的 SPI 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 STM32F1：SPI_DR 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 SPI_SR 改写为目标侧 spi-core，重排时钟/复位与引脚复用初始化并回读查明。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_SPI_Transmit() 改写为目标侧 spi_sync()（内核），按目标平台重写中断/DMA/过滤器与 SPI 频率过高导致数据错位/CRC 失败 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_SPI_Transmit 改写为目标侧 spi_sync（内核），按目标平台重写中断/DMA/过滤器与 SPI 频率过高导致数据错位/CRC 失败的错误恢复。
 - 步骤 4（工具链与实测）：按 pinctrl get 12（Pi 5/Bookworm raspi-utils） 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（STM32F1 ↔ 树莓派 3/4/5/Zero）：围绕「SPI 多从机/设备模型迁移」在 STM32F1：SPI_DR 上搭建最小复验，记录 `STM32CubeMX -q project.ioc` 的输出，并比对 `树莓派 3/4/5/Zero：spidev` 的读回值。
-- 任务 B：以 树莓派 3/4/5/Zero：spi-core 作交叉排查，对照 `树莓派 3/4/5/Zero：spi-core` 与 `STM32F1：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 排查波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以树莓派 3/4/5/Zero：spi-core 作交叉排查，对照 `树莓派 3/4/5/Zero：spi-core` 与 `STM32F1：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STM32F1：HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）」边界场景，按本篇定位步骤排查并用 `gpioinfo` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F1 ↔ 树莓派 3/4/5/Zero｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ 树莓派 3/4/5/Zero｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32F1 ↔ 树莓派 3/4/5/Zero | STM32F1 ↔ 树莓派 3/4/5/Zero
+#  复核命令单 | STM32F1 ↔ 树莓派 3/4/5/Zero | STM32F1 ↔ 树莓派 3/4/5/Zero
 # 主题: SPI 多从机/设备模型迁移 | 总线: SPI | 焦点: STM32F1：SPI_DR
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）；STM32F1：PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） | STM32F1：SPI_DR / 树莓派 3/4/5/Zero：spi-core 复用与电平核对 | R03-005-P245 |
-| 寄存器与标志 | STM32F1：SPI_CR1 / STM32F1：SPI_SR | 示例地址 0x55；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-005-R436 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T667 |
-| 错误注入与恢复 | STM32F1：HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 28 ms；清标志后重试并记录波形 | R03-005-E310 |
-| 复核命令与证据 | `gpioinfo` | STM32F1 ↔ 树莓派 3/4/5/Zero；保留日志/抓包/寄存器读回 | R03-005-C352 |
+| 本页引脚组合 | STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）；STM32F1：PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） | STM32F1：SPI_DR / 树莓派 3/4/5/Zero：spi-core 复用与电平核对 | |
+| 寄存器与标志 | STM32F1：SPI_CR1 / STM32F1：SPI_SR | 示例地址 0x55；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | STM32F1：HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 28 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioinfo` | STM32F1 ↔ 树莓派 3/4/5/Zero；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） → STM32F1：SPI_CR1 → STM32F1：HAL_TIMEOUT（DMA/轮询超时） → `gpioinfo`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-005-cross-error-spi-3116；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xC0 0x36 0x40 0xF7` | SPI 命令/回读字节比对 | R03-005-V725 |
-| V2 | `0x9F 0xBA 0x00 0x45 0xC8` | SPI 命令/回读字节比对 | R03-005-V452 |
-| V3 | `0x9F 0x1D 0x4D 0x28 0x42` | SPI 命令/回读字节比对 | R03-005-V698 |
-| V4 | `0x9F 0x0B 0x29 0x0A 0x06` | SPI 命令/回读字节比对 | R03-005-V772 |
-| V5 | `0x9F 0x9A 0xCB 0x35 0x71` | SPI 命令/回读字节比对 | R03-005-V047 |
-| V6 | `0x9F 0x11 0x2B 0x8A 0x0E` | SPI 命令/回读字节比对 | R03-005-V493 |
-| V7 | `0x9F 0x9C 0xD8 0x5D 0x2A` | SPI 命令/回读字节比对 | R03-005-V971 |
-| V8 | `0x9F 0x74 0xDF 0x8C 0x98` | SPI 命令/回读字节比对 | R03-005-V885 |
+| V1 | `0x9F 0xC0 0x36 0x40 0xF7` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xBA 0x00 0x45 0xC8` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x1D 0x4D 0x28 0x42` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x0B 0x29 0x0A 0x06` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x9A 0xCB 0x35 0x71` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x11 0x2B 0x8A 0x0E` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x9C 0xD8 0x5D 0x2A` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x74 0xDF 0x8C 0x98` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x55; SPEED=200000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=28
-echo 'R03-005 spi cross-error 298931'
+echo ' spi cross-error 298931'
 ```
 
 ## 来源与口径
@@ -188,5 +186,9 @@ echo 'R03-005 spi cross-error 298931'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-cross-error-porting-006.md)
-- [上一轮同类速查表 R02](./r02-cross-error-porting-005.md)
+- [相关速查表：（同系列同表型）](./r03-cross-error-porting-006.md)
+- [上一轮同类速查表](./r02-cross-error-porting-005.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜STM32F1 ↔ MSP430F5529 移植/验证速查表：从 STM32F](./r03-cross-error-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表](./r03-cross-error-porting-006.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：MQTT 主题与 QoS 迁移——数据一致性与证据复核"
-description: "深化重构·数据一致性：MQTT 主题与 QoS 迁移（接口与通信协议迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "protocol-migrate", "mqtt-topic", "deepen"]
+title: "深化重构：MQTT 主题与 QoS 迁移——数据一致性与证据复核"
+description: "深化重构·数据一致性：MQTT 主题与 QoS 迁移（接口与通信协议迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "protocol-migrate", "mqtt-topic"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-093-protocol-migrate-mqtt-topic.md"
 refactor_group: "接口与通信协议迁移"
 refactor_kind: "接口与通信协议迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：MQTT 主题与 QoS 迁移——数据一致性与证据复核
+# 深化重构：MQTT 主题与 QoS 迁移——数据一致性与证据复核
 
-证据 edxp15 说明：涉及「深化重构·数据一致性：MQTT 主题与 QoS 迁移（接口与通信协议迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D093）。 采样 edxp15 把「深化重构·数据一致性：MQTT 主题与 QoS 」的张量量化拆为可复算项，其中 误报率 3 % / 样本 579 份，同时掩码 0x9362，步长 3238 byte；并误差 176 ppm。 验收 edxp15 记录 证据归档 结果：缓冲 498 KB，总线 PWM，耗时 532 ms，帧率 12 fps。
+证据 edxp15 说明：涉及「深化重构·数据一致性：MQTT 主题与 QoS 迁移（接口与通信协议迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D093）。采样 edxp15 把「深化重构·数据一致性：MQTT 主题与 QoS 」的张量量化拆为可复算项，其中误报率 3 % / 样本 579 份，同时掩码 0x9362，步长 3238 byte；并误差 176 ppm。验收 edxp15 记录证据归档结果：缓冲 498 KB，总线 PWM，耗时 532 ms，帧率 12 fps。
 
 ## 适用范围与核验口径（edxp15）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D08-D093 edxp15 为基线，性能基线 需满足 行号 374 L，且用例 32 条、漏报率 5 %；种子 78915，且总线 GPIO，功率 192 mW。 落地 edxp15 对照 证据归档 与 回滚演练，固化 帧率 44 fps；耗时 577 ms；另步长 3884 byte，掩码 0xF02B；频率分频 224；并队列 28 条。 在输出格式步骤中，拆解 edxp15 先固定 覆盖率 68 %；并版本 v9.2.3；并阈值 98 %；另样本 517 条 再登记 迁移批次。
+以 D08-D093 edxp15 为基线，性能基线需满足行号 374 L，且用例 32 条、漏报率 5 %；种子 78915，且总线 GPIO，功率 192 mW。落地 edxp15 对照证据归档与回滚演练，固化帧率 44 fps；耗时 577 ms；另步长 3884 byte，掩码 0xF02B；频率分频 224；并队列 28 条。在输出格式步骤中，拆解 edxp15 先固定覆盖率 68 %；并版本 v9.2.3；并阈值 98 %；另样本 517 条再登记迁移批次。
 
 ## 核心要点（8 条）（edxp15）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D093） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D093） |
 
-对照 edxp15 锁定 超时 1638 ms；另分辨率 x800；并发 15 任务；另地址 0x4002BE80 并回写 帧缓冲对齐。 回归 edxp15 把 迁移批次 映射为 测试断言，并核对 帧率 20 fps；并覆盖率 85 %；并采样率 179 Hz；并温度 54 °C / 电压 33.6 V；端口 :3000 | 并发 20 任务。 围绕 并发共享状态 与 特性开关，复核 edxp15 留档 温度 69 °C，漏报率 9 %；并耗时 191 ms；行号 305 L；重试 1 次。
+对照 edxp15 锁定超时 1638 ms；另分辨率 x800；并发 15 任务；另地址 0x4002BE80 并回写帧缓冲对齐。回归 edxp15 把迁移批次映射为测试断言，并核对帧率 20 fps；并覆盖率 85 %；并采样率 179 Hz；并温度 54 °C / 电压 33.6 V；端口 :3000 | 并发 20 任务。围绕并发共享状态与特性开关，复核 edxp15 留档温度 69 °C，漏报率 9 %；并耗时 191 ms；行号 305 L；重试 1 次。
 
 ```diff
 @@ modbus_map.yaml @@
@@ -70,12 +68,12 @@ sources:
 + holding: {0: "voltage_mv", 1: "current_ma", 2: "legacy_temp_dc"}
 + scale: {"voltage_mv": 1, "current_ma": 1, "legacy_temp_dc": 10}
 + compat: {legacy_register_2: "temp_c", unit: "0.1 C"}
-# R08 重构迁移：D08-D093 | 主题 MQTT 主题与 QoS 迁移 | 批次 接口与通信协议迁移 | 样本 79 | 阈值 63% | 复核角度：数据一致性
+#  重构迁移：D08-D093 | 主题 MQTT 主题与 QoS 迁移 | 批次 接口与通信协议迁移 | 样本 79 | 阈值 63% | 复核角度：数据一致性
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：MQTT 主题与 QoS 迁移（D08-D093）
+#  测试保护网与双轨验证：MQTT 主题与 QoS 迁移（D08-D093）
 set -euo pipefail
 git rev-parse HEAD > reports/protocol-migrate-mqtt-topic-data-consistency_baseline.txt
 pytest -q -k mqtt_topic_79 --junitxml=reports/protocol-migrate-mqtt-topic-data-consistency_before.xml
@@ -86,7 +84,7 @@ echo "test net PASS D08-D093"
 ```
 
 ```yaml
-# R08 回滚方案：MQTT 主题与 QoS 迁移（D08-D093）
+#  回滚方案：MQTT 主题与 QoS 迁移（D08-D093）
 rollback:
   flag: "feature_flag_mqtt_topic"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（edxp15）
 
-- **事实 1：** 重构迁移主题：接口与通信协议迁移 / MQTT 主题与 QoS 迁移；页面类型 独立深化；核验日期 2026-12-17（0x03B7 / 0x40022788 / 188 ms / 2.5 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 191 MHz / 71 mA / 203 mW / 66 ppm / 98 °C / 4 bit / 191 byte / 203 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D093）
+- **事实 1：** 重构迁移主题：接口与通信协议迁移 / MQTT 主题与 QoS 迁移；页面类型独立深化；核验日期 2026-12-17（0x03B7 / 0x40022788 / 188 ms / 2.5 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 191 MHz / 71 mA / 203 mW / 66 ppm / 98 °C / 4 bit / 191 byte / 203 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D093）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 79 条，记录 reports/protocol-migrate-mqtt-topic-data-consistency_before.xml（0x026B / 0x4001F390 / 201 ms / 2.6 V / USB / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 192 MHz / 74 mA / 210 mW / 67 ppm / 103 °C / 5 bit / 192 byte / 204 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D093）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0D97 / 0x4003474C / 214 ms / 2.7 V / CAN / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 193 MHz / 77 mA / 217 mW / 68 ppm / 13 °C / 6 bit / 193 byte / 205 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D093）
 - **事实 4：** 双轨验证：比对 33 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0615 / 0x4000A744 / 227 ms / 2.8 V / I2C / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 194 MHz / 80 mA / 224 mW / 69 ppm / 18 °C / 7 bit / 194 byte / 206 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D093）
@@ -178,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0C0 / 104 MHz / 202 ms / 3.4 V / 89% / 256 KB / 48 kHz / 16 bit / R08-D08 / E0829 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0C0 / 104 MHz / 202 ms / 3.4 V / 89% / 256 KB / 48 kHz / 16 bit / E0829 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（edxp15）
 
-复算 edxp15 把「深化重构·数据一致性：MQTT 主题与 QoS 」的输出格式拆为可复算项，其中 总线 I2S，校验 0xB634，同时缓冲 106 byte，同时步长 48 B。 围绕 显示时序 与 分步提交，固化 edxp15 留档 步长 540 byte / 误报率 8 %；芯片 ESP32-S3 240 MHz；覆盖率 83 %；缓冲 472 KB；阈值 64 %；频率分频 67。 在资源释放路径步骤中，复跑 edxp15 先固定 版本 v2.2.0；地址 0x50025930 / 电流 1723 mA；用例 75 条 再登记 分步提交。
+复算 edxp15 把「深化重构·数据一致性：MQTT 主题与 QoS 」的输出格式拆为可复算项，其中总线 I2S，校验 0xB634，同时缓冲 106 byte，同时步长 48 B。围绕显示时序与分步提交，固化 edxp15 留档步长 540 byte / 误报率 8 %；芯片 ESP32-S3 240 MHz；覆盖率 83 %；缓冲 472 KB；阈值 64 %；频率分频 67。在资源释放路径步骤中，复跑 edxp15 先固定版本 v2.2.0；地址 0x50025930 / 电流 1723 mA；用例 75 条再登记分步提交。
 
-登记 edxp15 检查时采样 频率 73 Hz | 误差 121 ppm；另队列 35 项，依赖 3 项，分辨率 x640，关联项 回滚步骤。 留档 edxp15 记录 张量量化 结果：分辨率 x480，掩码 0x9554；另深度 6 层，电压 27.4 V。 核对 D08-D093 edxp15 的 配置默认值 结论：版本 v7.0.7，同时样本 495 帧；分辨率 x480 / 重试 4 轮；总线 I2S；掩码 0x2156 | 阈值 75 %。
+登记 edxp15 检查时采样频率 73 Hz | 误差 121 ppm；另队列 35 项，依赖 3 项，分辨率 x640，关联项回滚步骤。留档 edxp15 记录张量量化结果：分辨率 x480，掩码 0x9554；另深度 6 层，电压 27.4 V。核对 D08-D093 edxp15 的配置默认值结论：版本 v7.0.7，同时样本 495 帧；分辨率 x480 / 重试 4 轮；总线 I2S；掩码 0x2156 | 阈值 75 %。
 
-针对「深化重构·数据一致性：MQTT 主题与 QoS 迁移」复核 权限审计：登记 edxp15 给出 帧率 119 fps，依赖 27 个；并温度 94 °C；并频率 114 MHz / 耗时 333 ms；芯片 ESP32-S3 240 MHz，深度 11 级。 复跑 edxp15 对照 性能基线 与 迁移批次，固化 缓冲 383 KB，且端口 /dev/ttyUSB0，误报率 11 %、地址 0x200172A8。
+针对「深化重构·数据一致性：MQTT 主题与 QoS 迁移」复核权限审计：登记 edxp15 给出帧率 119 fps，依赖 27 个；并温度 94 °C；并频率 114 MHz / 耗时 333 ms；芯片 ESP32-S3 240 MHz，深度 11 级。复跑 edxp15 对照性能基线与迁移批次，固化缓冲 383 KB，且端口 /dev/ttyUSB0，误报率 11 %、地址 0x200172A8。
 
 - 本页属于 D08 AI 辅助重构与迁移的接口与通信协议迁移，主题「MQTT 主题与 QoS 迁移 / 接口与通信协议迁移」，记录号 D08-D093，样本 79 条（D08-D093 / 样本 81 / 阈值 62% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「数据一致性」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-093-protocol-migrate-mqtt-topic.md（D08-D093 / 样本 98 / 阈值 69% / 核验日期：2026-12-17）。
@@ -203,8 +201,8 @@ rollback:
 
 ## 关联阅读（edxp15）
 
-- R08 基础页：[r08-093-protocol-migrate-mqtt-topic.md](r08-093-protocol-migrate-mqtt-topic.md)
-- 同模块 R08 关联页（D08-N099）：[r08-099-storage-migrate-config-storage.md](r08-099-storage-migrate-config-storage.md)
+- 基础页：[r08-093-protocol-migrate-mqtt-topic.md](r08-093-protocol-migrate-mqtt-topic.md)
+- 同模块关联页（D08-N099）：[r08-099-storage-migrate-config-storage.md](r08-099-storage-migrate-config-storage.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（edxp15）
@@ -214,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：Modbus 寄存器映射迁移——跨平台核验与证据复核](./r08-deepen-092-d08-modbus-map-cross-platform.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：BLE GATT 特征版本迁移——构建体积核算与证据复核](./r08-deepen-094-d08-ble-gatt-version-size-budget.md)

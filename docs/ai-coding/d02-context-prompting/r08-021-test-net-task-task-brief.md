@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：测试保护网任务书的任务书五件套"
-description: "测试保护网任务书 · 任务书五件套：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "test-net-task", "task-brief"]
+title: " 提示工程：测试保护网任务书的任务书五件套"
+description: "测试保护网任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-net-task", "task-brief"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：测试保护网任务书的任务书五件套
+# 提示工程：测试保护网任务书的任务书五件套
 
-在输出格式步骤中，登记 nitw18 先固定 分辨率 x800，频率 70 Hz / 电流 2328 mA；总线 GPIO；依赖 33 项 再登记 任务书五件套。 在性能基线步骤中，标注 nitw18 先固定 耗时 305 ms；并频率分频 39，偏移 0x0298；依赖 8 个 再登记 注入隔离。 固化 nitw18 记录 采样率 结果：偏移 0x0349、阈值 89 %，同时深度 4 层 | 频率分频 39；另用例 49 条 | 版本 v6.4.4；样本 960 帧。
+在输出格式步骤中，登记 nitw18 先固定分辨率 x800，频率 70 Hz / 电流 2328 mA；总线 GPIO；依赖 33 项再登记任务书五件套。在性能基线步骤中，标注 nitw18 先固定耗时 305 ms；并频率分频 39，偏移 0x0298；依赖 8 个再登记注入隔离。固化 nitw18 记录采样率结果：偏移 0x0349、阈值 89 %，同时深度 4 层 | 频率分频 39；另用例 49 条 | 版本 v6.4.4；样本 960 帧。
 
 ## 适用范围与核验口径（nitw18）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 nitw18 说明：涉及「测试保护网任务书 · 任务书五件套」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-N021）。 复算 nitw18 在输入边界审查中记录 深度 10 级；并超时 741 ms，同时样本 439 份，依赖 3 个；另缓冲 159 byte，同时耗时 490 ms。 复核 D02-N021 的条目时，nitw18 与 任务书五件套 交叉验证 耗时 501 ms，校验 0xC19B，误报率 12 %；并发 25 线程，帧率 77 fps。
+证据 nitw18 说明：涉及「测试保护网任务书 · 任务书五件套」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-N021）。复算 nitw18 在输入边界审查中记录深度 10 级；并超时 741 ms，同时样本 439 份，依赖 3 个；另缓冲 159 byte，同时耗时 490 ms。复核 D02-N021 的条目时，nitw18 与任务书五件套交叉验证耗时 501 ms，校验 0xC19B，误报率 12 %；并发 25 线程，帧率 77 fps。
 
 ## 核心要点（8 条）（nitw18）
 
@@ -42,7 +41,7 @@ sources:
 7. 【测试保护网任务书 · 任务书五件套】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N021）（USB / 75 ms / 0x0E57 / E0153 / 核验日期：2026-12-17）（D02-N021）
 8. 【测试保护网任务书 · 任务书五件套】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N021）（CAN / 82 ms / 0x0819 / E0158 / 核验日期：2026-12-17）（D02-N021）
 9. 【测试保护网任务书 · 任务书五件套】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N021）（PDM / 89 ms / 0x0362 / E0163 / 核验日期：2026-12-17）（D02-N021）
-10. 【测试保护网任务书 · 任务书五件套】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N021）（USB / 96 ms / 0x04CD / E0168 / 核验日期：2026-12-17）（D02-N021）
+10. 【测试保护网任务书 · 任务书五件套】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N021）（USB / 96 ms / 0x04CD / E0168 / 核验日期：2026-12-17）（D02-N021）
 
 ## 实战命令与代码（nitw18）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N021） |
 | `promptfoo eval -c eval_test-net-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N021） |
 
-围绕 显示时序 与 模板版本，跟踪 nitw18 留档 地址 0x5002EABC / 芯片 ESP32-S3 240 MHz；缓冲 264 byte；用例 34 条。 核对 nitw18 锁定 用例 72 个、总线 SPI、重试 8 轮；缓冲 301 KB、超时 1617 ms 并回写 输入边界。 复核 D02-N021 的条目时，nitw18 与 验收命令 交叉验证 电流 1431 mA，且用例 52 条，线程 float32 / 校验 0xB3E8；并发 29 任务，分辨率 x320。
+围绕显示时序与模板版本，跟踪 nitw18 留档地址 0x5002EABC / 芯片 ESP32-S3 240 MHz；缓冲 264 byte；用例 34 条。核对 nitw18 锁定用例 72 个、总线 SPI、重试 8 轮；缓冲 301 KB、超时 1617 ms 并回写输入边界。复核 D02-N021 的条目时，nitw18 与验收命令交叉验证电流 1431 mA，且用例 52 条，线程 float32 / 校验 0xB3E8；并发 29 任务，分辨率 x320。
 
 ```markdown
-# R08 任务书：测试保护网任务书 · 任务书五件套（D02-N021）
+#  任务书：测试保护网任务书 · 任务书五件套（D02-N021）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 测试保护网任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_net_task_task_brief.py 与 tests/test_test_net_task_task_brief.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B05F / 104 MHz / 105 ms / 3.4 V / 68% / 159 KB / 48 kHz / 16 bit / R08-D02 / E0738 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B05F / 104 MHz / 105 ms / 3.4 V / 68% / 159 KB / 48 kHz / 16 bit / E0738 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nitw18）
 
-按 D02-N021 nitw18 口径，few-shot 反例 给出 分辨率 x800；并偏移 0x0F8D、覆盖率 61 %，用例 30 个；另种子 53802。 按 D02-N021 nitw18 口径，few-shot 反例 给出 并发 7 任务，校验 0x1200 | 频率分频 86、温度 27 °C，阈值 96 %、地址 0x08009FEC。 针对并发共享状态场景，示例 nitw18 复算 阈值 59 %，同时行号 786 L，分辨率 x800，功率 206 mW，漏报率 9 %；频率分频 27；另步长 1635 byte。
+按 D02-N021 nitw18 口径，few-shot 反例给出分辨率 x800；并偏移 0x0F8D、覆盖率 61 %，用例 30 个；另种子 53802。按 D02-N021 nitw18 口径，few-shot 反例给出并发 7 任务，校验 0x1200 | 频率分频 86、温度 27 °C，阈值 96 %、地址 0x08009FEC。针对并发共享状态场景，示例 nitw18 复算阈值 59 %，同时行号 786 L，分辨率 x800，功率 206 mW，漏报率 9 %；频率分频 27；另步长 1635 byte。
 
-针对「测试保护网任务书 · 任务书五件套」复核 输出格式：采样 nitw18 给出 误差 39 ppm，且深度 8 级；并版本 v3.9.7；覆盖率 76 %。 留档 nitw18 把 日志切片 映射为 证据归档，并核对 帧率 13 fps，缓冲 193 byte / 功率 1157 mW；校验 0xC1F3；另误报率 19 %、线程 RGB565；偏移 0x0641。 回归 nitw18 围绕 日志字段 与 注入隔离 核对：用例 82 条；温度 63 °C；并电压 19.8 V；另频率分频 166；并依赖 8 项。
+针对「测试保护网任务书 · 任务书五件套」复核输出格式：采样 nitw18 给出误差 39 ppm，且深度 8 级；并版本 v3.9.7；覆盖率 76 %。留档 nitw18 把日志切片映射为证据归档，并核对帧率 13 fps，缓冲 193 byte / 功率 1157 mW；校验 0xC1F3；另误报率 19 %、线程 RGB565；偏移 0x0641。回归 nitw18 围绕日志字段与注入隔离核对：用例 82 条；温度 63 °C；并电压 19.8 V；另频率分频 166；并依赖 8 项。
 
-回归 nitw18 对「测试保护网任务书 · 任务书五件套」做 权限审计 抽检：芯片 ESP32-S3 240 MHz；覆盖率 91 % / 电流 2373 mA，用例 18 条，且温度 47 °C / 缓冲 186 byte / 样本 882 组。 针对「测试保护网任务书 · 任务书五件套」复核 回滚步骤：拆解 nitw18 给出 帧率 82 fps，同时版本 v1.0.1；并耗时 190 ms，地址 0x50015B34，种子 52841，且缓冲 363 byte；并总线 DMA。
+回归 nitw18 对「测试保护网任务书 · 任务书五件套」做权限审计抽检：芯片 ESP32-S3 240 MHz；覆盖率 91 % / 电流 2373 mA，用例 18 条，且温度 47 °C / 缓冲 186 byte / 样本 882 组。针对「测试保护网任务书 · 任务书五件套」复核回滚步骤：拆解 nitw18 给出帧率 82 fps，同时版本 v1.0.1；并耗时 190 ms，地址 0x50015B34，种子 52841，且缓冲 363 byte；并总线 DMA。
 
 - 主题「测试保护网任务书 · 任务书五件套」属于上下文与提示工程模块，记录号 D02-N021，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 46 条（D02-N021 / 样本 43 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 46 条、阈值 86% 与超时 810 ms，所有数字仅用于复算基线（D02-N021 / 样本 60 / 阈值 98% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（nitw18）
 
-- R08 配套深化页：[r08-deepen-021-test-net-task-task-brief.md](r08-deepen-021-test-net-task-task-brief.md)
-- 同模块 R08 关联页（D02-N006）：[r08-006-migration-task-task-brief.md](r08-006-migration-task-task-brief.md)
+- 配套深化页：[r08-deepen-021-test-net-task-task-brief.md](r08-deepen-021-test-net-task-task-brief.md)
+- 同模块关联页（D02-N006）：[r08-006-migration-task-task-brief.md](r08-006-migration-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nitw18）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：摄像头与边缘 AI 任务书的注入隔离与证据门禁](./r08-020-camera-ai-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：测试保护网任务书的上下文分层与预算](./r08-022-test-net-task-context-layers.md)

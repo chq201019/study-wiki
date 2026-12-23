@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-04
-deepened_from: hardware/esp-idf-peripherals.mdx
-deepened_in: 第2层R07
 description: GPIO / I2C / SPI / UART / ADC / PWM / NVS 在 ESP-IDF 下的标准写法，含易错点
-previous_deepened_in: 第2层R03
-previous_round: R03
-round: R07
 sidebar_position: 100
 sources:
 - 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
@@ -22,17 +16,12 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
 - Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-04
 - 基座与快速上手
-- round/r03
-- r03
 - 通信总线
 - bus
 - spi
-- round/r07
-- r07
 - 存储文件系统OTA
 - topic/filesystem
 - filesystem
@@ -44,11 +33,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R07 深化说明**：围绕「存储故障根因与复位恢复」对《ESP-IDF 常用外设代码手册》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-HW-04-237）。
 
-> **第 2 层 R03 深化说明**：围绕「供电与功耗预算」对《ESP-IDF 常用外设代码手册》进行原位深化，补充 7 个通信总线（I2C/SPI/UART/CAN）知识点、实测卡、排错表与验收清单，R01/R02 深化块与原正文全部保留。
 
-> **第 2 层 R01 深化说明**：围绕「供电设计与去耦」对《ESP-IDF 常用外设代码手册》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # ESP-IDF 常用外设代码手册
 
@@ -62,7 +48,7 @@ verified_at: '2026-12-17'
 | 入口 | `setup()` / `loop()` | `app_main()`，跑完就返回，必须自己维持 |
 | 延时 | `delay(ms)` 阻塞 | `vTaskDelay(pdMS_TO_TICKS(ms))` 让出 CPU |
 | 引脚 | `pinMode/digitalWrite` | `gpio_config()` 一次配好，再 `gpio_set_level()` |
-| 串口 | `Serial.print` | `ESP_LOGI` 宏 或 `uart_write_bytes()` |
+| 串口 | `Serial.print` | `ESP_LOGI` 宏或 `uart_write_bytes()` |
 | 错误 | 返回值少查 | 几乎每个 API 返回 `esp_err_t`，**必须查** |
 
 最常见的错误：在 `app_main` 里写个死循环不 `vTaskDelay`，看门狗会在 5 秒后重启板子。
@@ -314,16 +300,15 @@ while (1) {
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《ESP-IDF 常用外设代码手册》** 的 **供电设计与去耦**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「传感器与测量入门」（HW-04，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「传感器与测量入门」（HW-04，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：供电设计与去耦的结论与适用边界
 
-供电设计要画出从输入到负载的电源树，逐级核对压差、效率、纹波和上电时序；每个数字电源引脚附近放置 100nF 去耦电容，大电流回路尽量缩小面积。 在「《ESP-IDF 常用外设代码手册》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+供电设计要画出从输入到负载的电源树，逐级核对压差、效率、纹波和上电时序；每个数字电源引脚附近放置 100nF 去耦电容，大电流回路尽量缩小面积。在「《ESP-IDF 常用外设代码手册》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理《ESP-IDF 常用外设代码手册》的供电设计与去耦问题，最忌讳的是只背结论不看适用条件。 本文以「供电设计与去耦」为主线，结合 HW-04 的主题「传感器与测量入门」给出可复现步骤、参数对照表和常见误区。
+工程上处理《ESP-IDF 常用外设代码手册》的供电设计与去耦问题，最忌讳的是只背结论不看适用条件。本文以「供电设计与去耦」为主线，结合 HW-04 的主题「传感器与测量入门」给出可复现步骤、参数对照表和常见误区。
 
 PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且回路面积最小，晶振、射频和复位等敏感信号远离电机、继电器和开关电源节点。
 
@@ -331,7 +316,7 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 供电设计要画出从输入到负载的电源树，逐级核对压差、效率、纹波和上电时序；每个数字电源引脚附近放置 100nF 去耦电容，大电流回路尽量缩小面积。
 
-从《ESP-IDF 常用外设代码手册》的规格来看，关键事实包括：这份手册补的是「知道 API 名字但不确定正确用法」的空档；每节给可直接编译的最小片段， 以及踩过的坑；全部基于 ESP IDF v5.5 / v6.1，两个版本 API 兼容。这些参数在「供电设计与去耦」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《ESP-IDF 常用外设代码手册》的规格来看，关键事实包括：这份手册补的是「知道 API 名字但不确定正确用法」的空档；每节给可直接编译的最小片段，以及踩过的坑；全部基于 ESP IDF v5.5 / v6.1，两个版本 API 兼容。这些参数在「供电设计与去耦」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -340,7 +325,7 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
 | 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 这份手册补的是「知道 API 名字但不确定正确用法」的空档 | 查手册并记录版本与页码 |
-| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 每节给可直接编译的最小片段， 以及踩过的坑 | 查手册并与最小系统/工程配置比对 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 每节给可直接编译的最小片段，以及踩过的坑 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 供电设计与去耦相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | HW-04 主题：上电·接线·通信·调试基座 | 对照清单复核与归档 |
 
@@ -367,7 +352,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证这份手册补的是「知道 API 名字但不确定正确用法」的空档，避免单一测量工具带来误判。 特别要确认 `这份手册补的是「知道 API 名字但不确定正确用法」的空档` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证这份手册补的是「知道 API 名字但不确定正确用法」的空档，避免单一测量工具带来误判。特别要确认 `这份手册补的是「知道 API 名字但不确定正确用法」的空档` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 涉及 3.3V 与 5V 混合系统时，逐脚核对器件是否 5V 容忍，开漏输出需要上拉到目标电压域，电平转换芯片要确认方向、速率与上电高阻状态。
 
@@ -394,8 +379,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《ESP-IDF 常用外设代码手册》 参数 | 这份手册补的是「知道 API 名字但不确定正确用法」的空档 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 供电设计与去耦 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《ESP-IDF 常用外设代码手册》 参数 | 这份手册补的是「知道 API 名字但不确定正确用法」的空档在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 供电设计与去耦实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -442,122 +427,121 @@ PY
 
 ## 交叉链接
 
-- [深化：结构体与位域：硬件交互与驱动接口（实战）](/docs/software/sw-01-deepen/041-shenhua-obj04-asp26)（软件编程·SW-01）
+- [结构体与位域：硬件交互与驱动接口（实战）](/docs/software/sw-01-deepen/041-shenhua-obj04-asp26)（软件编程·SW-01）
 - [STM32L4 系列：性能基准与算力（复盘）](/docs/chips/r01-ch01-stm32/073-obj13-asp22)（芯片专栏·CH-01）
 - [west 工程创建：进阶路线与下一步（进阶）](/docs/quickstart/r01-qs05-nrf-probe-rs/035-obj02-asp18)（快速上手·QS-05）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：NTC 热敏电阻：调试方法与排错（清单）](/docs/hardware/hw-04-deepen/003-shenhua-obj14-asp13)
-- [深化：逻辑分析仪：核心原理与工作机制（进阶）](/docs/hardware/hw-04-deepen/035-shenhua-obj03-asp02)
-
----
-
-### R02 独立深化页互链
-
-- [深化：示波器测复位时序：上拉下拉与开漏电平（低功耗）](/docs/hardware/r02-hw-10-deepen/r02-deepen-hw-10-010)
-
+- [NTC 热敏电阻：调试方法与排错（清单）](/docs/hardware/hw-04-deepen/003-shenhua-obj14-asp13)
+- [逻辑分析仪：核心原理与工作机制（进阶）](/docs/hardware/hw-04-deepen/035-shenhua-obj03-asp02)
 
 ---
 
-## 第 2 层 R03 深化说明
+### 延伸阅读
 
-> 结论先行：本文面向 **《ESP-IDF 常用外设代码手册》** 的 **供电与功耗预算**，以 R03-HW-04-251 为可复现案例，给出 ESP-IDF 与 ESP32 系列 下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
-> 主题归属：硬件开发 · HW-04「UART 硬件基础：电平转换、RS485 与流控」，专题 通信总线I2C/SPI/UART/CAN，模式：进阶，编号 R03-HW-04-251。
+- [示波器测复位时序：上拉下拉与开漏电平（低功耗）](/docs/hardware/r02-hw-10-deepen/r02-deepen-hw-10-010)
+
+
+---
+
+
+> 结论先行：本文面向 **《ESP-IDF 常用外设代码手册》** 的 **供电与功耗预算**，给出 ESP-IDF 与 ESP32 系列下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
+> 主题归属：硬件开发 · HW-04「UART 硬件基础：电平转换、RS485 与流控」，专题通信总线I2C/SPI/UART/CAN，模式：进阶，编号。
 
 ## 知识点 1：《ESP-IDF 常用外设代码手册》 · 供电与功耗预算：结论与边界
 
-《ESP-IDF 常用外设代码手册》的供电与功耗预算常被误认为单纯软件问题，R03-HW-04-251 却要求同步检查 GPIO10–GPIO13 电平、SPI_CMD 状态位与 spi_device_transmit 返回码三类证据。围绕《ESP-IDF 常用外设代码手册》开展供电与功耗预算时，R03-HW-04-251 采用 ESP-IDF 与 ESP32 系列 平台、5.0 V 供电与 GPIO10–GPIO13 引脚，速率 5000 kHz、负载 400 pF，所有结论绑定这组条件。R03-HW-04-251 关注的不是孤立现象，而是 《ESP-IDF 常用外设代码手册》 在供电与功耗预算上从寻址、传输到错误恢复的闭环，尤其记录插拔、断线与从机忙时的表现。
+《ESP-IDF 常用外设代码手册》的供电与功耗预算常被误认为单纯软件问题，却要求同步检查 GPIO10–GPIO13 电平、SPI_CMD 状态位与 spi_device_transmit 返回码三类证据。围绕《ESP-IDF 常用外设代码手册》开展供电与功耗预算时，采用 ESP-IDF 与 ESP32 系列平台、5.0 V 供电与 GPIO10–GPIO13 引脚，速率 5000 kHz、负载 400 pF，所有结论绑定这组条件。关注的不是孤立现象，而是 《ESP-IDF 常用外设代码手册》 在供电与功耗预算上从寻址、传输到错误恢复的闭环，尤其记录插拔、断线与从机忙时的表现。
 
-对象「《ESP-IDF 常用外设代码手册》」在 R03-HW-04-251 中的关键约束为：这份手册补的是「知道 API 名字但不确定正确用法」的空档，每节给可直接编译的最小片段， 以及踩过的坑。围绕供电与功耗预算的进阶记录统一使用编号 R03-HW-04-251，便于与 HW-04 同批次页面交叉核对。
+对象「《ESP-IDF 常用外设代码手册》」在中的关键约束为：这份手册补的是「知道 API 名字但不确定正确用法」的空档，每节给可直接编译的最小片段，以及踩过的坑。围绕供电与功耗预算的进阶记录统一使用编号，便于与 HW-04 同批次页面交叉核对。
 
-- 适用对象：《ESP-IDF 常用外设代码手册》（HW-04，通信总线I2C/SPI/UART/CAN，记录 R03-HW-04-251）。
-- 目标主题：供电与功耗预算，模式：进阶，总线侧重：SPI，记录 R03-HW-04-251。
-- 验收判据：GPIO10–GPIO13 波形与协议帧正确、SPI2_INTR 计数可复现、速率 5000 kHz 下抖动不超过 140 ns（R03-HW-04-251）。
+- 适用对象：《ESP-IDF 常用外设代码手册》（HW-04，通信总线I2C/SPI/UART/CAN，记录）。
+- 目标主题：供电与功耗预算，模式：进阶，总线侧重：SPI，记录。
+- 验收判据：GPIO10–GPIO13 波形与协议帧正确、SPI2_INTR 计数可复现、速率 5000 kHz 下抖动不超过 140 ns。
 
 ## 知识点 2：《ESP-IDF 常用外设代码手册》的边界条件与恢复
 
 当《ESP-IDF 常用外设代码手册》的供电与功耗预算表现异常，按“供电 5.0 V → 共地 → 引脚复用 → 上拉/终端 → 地址/模式 → 错误标志”六层排查，不要直接更换芯片。当《ESP-IDF 常用外设代码手册》的供电与功耗预算在低功耗唤醒后失效，检查 SPI_CMD 是否在休眠中丢失、引脚保持是否配置，以及唤醒后 GPIO10–GPIO13 电平是否已稳定。
 
-下面给出《ESP-IDF 常用外设代码手册》在供电与功耗预算上的高频故障对照表，表中数值与编号 R03-HW-04-251 绑定，便于在日志中检索：
+下面给出《ESP-IDF 常用外设代码手册》在供电与功耗预算上的高频故障对照表，表中数值与编号绑定，便于在日志中检索：
 
 | 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
-| SPI 传输长度超限 | 时钟门控、GPIO10–GPIO13 复用或 SPI_CMD 配置 | 读回 SPI_CMD，量 5.0 V 与共地 | 修正初始化顺序并回归 R03-HW-04-251 |
+| SPI 传输长度超限 | 时钟门控、GPIO10–GPIO13 复用或 SPI_CMD 配置 | 读回 SPI_CMD，量 5.0 V 与共地 | 修正初始化顺序并回归 |
 | SPI 传输长度超限 | 标志未清、SPI2_INTR 屏蔽或地址/模式错 | 逻辑分析仪抓帧并计中断次数 | 缩短 ISR、按序清挂起位 |
 | 位宽漂移或偶发错帧 | 时钟源、波特率分频或高优先级抢占 | 对照 5000 kHz / 921600 理论值 | 固定时钟源、测最大抖动 |
 | 功耗高于 810 µA | 未用引脚悬空、上拉或收发器漏电 | 逐脚断开并设模拟输入测电流 | 关闭无用外设与上拉，复测唤醒 |
 
-边界条件方面，R03-HW-04-251 至少覆盖 5.0 V 的 ±10%、总线电容 400 pF、连续错误帧与重复上电，每次只改变一个变量，并把 SPI 传输长度超限 的处理结果写回 HW-04 复盘记录。
+边界条件方面，至少覆盖 5.0 V 的 ±10%、总线电容 400 pF、连续错误帧与重复上电，每次只改变一个变量，并把 SPI 传输长度超限的处理结果写回 HW-04 复盘记录。
 
 ## 知识点 3：示波器与逻辑分析仪下的 《ESP-IDF 常用外设代码手册》
 
-本条 R03-HW-04-251 的进阶测量顺序是：先空载测 GPIO10–GPIO13 电平，再带载测 5.0 V 跌落与 3300 Ω 上拉压降，最后确认 spi_device_transmit 实际返回码。在 R03-HW-04-251 的台架上，《ESP-IDF 常用外设代码手册》的供电与功耗预算通过逻辑分析仪与电流探头交叉验证，排除探头接地环路与阈值设置造成的假象。
+本条的进阶测量顺序是：先空载测 GPIO10–GPIO13 电平，再带载测 5.0 V 跌落与 3300 Ω 上拉压降，最后确认 spi_device_transmit 实际返回码。在的台架上，《ESP-IDF 常用外设代码手册》的供电与功耗预算通过逻辑分析仪与电流探头交叉验证，排除探头接地环路与阈值设置造成的假象。
 
-下表为 R03-HW-04-251 的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
+下表为的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
 
 | 记录项 | 设定/期望 | 实测/读回示例 | 判定 |
 | --- | --- | --- | --- |
-| 速率/位宽 R03-HW-04-251 | 5000 kHz / 921600 bit/s（位宽约 1085 ns） | 偏差 1% 以内 | 同时看采样点与逻辑分析仪阈值 |
+| 速率/位宽 | 5000 kHz / 921600 bit/s（位宽约 1085 ns） | 偏差 1% 以内 | 同时看采样点与逻辑分析仪阈值 |
 | 上拉/终端 | 3300 Ω 上拉 / 100 Ω 终端 | 断电实测接近标称值 | 核对总线电容 400 pF |
 | 响应/抖动 | ≤ 140 ns（示例上限） | 140 ns（SPI2_INTR 标记） | 连续 100 帧统计 |
-| 帧错误/NACK 率 | 0 次（示例目标） | 1 次/1000 帧 | 核对 SPI 传输长度超限 日志 |
+| 帧错误/NACK 率 | 0 次（示例目标） | 1 次/1000 帧 | 核对 SPI 传输长度超限日志 |
 | 休眠/静态电流 | 预算 810 µA | 810 µA | 核对收发器与上拉漏电 |
 
-判定 R03-HW-04-251 时把《ESP-IDF 常用外设代码手册》的供电与功耗预算拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 GPIO10–GPIO13 波形正常但 SPI2_INTR 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 SPI_W0。
+判定时把《ESP-IDF 常用外设代码手册》的供电与功耗预算拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 GPIO10–GPIO13 波形正常但 SPI2_INTR 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 SPI_W0。
 
-案例记录 R03-HW-04-251：在某次进阶验证中，《ESP-IDF 常用外设代码手册》出现“SPI 传输长度超限”。现场先测量 5.0 V 供电与 GPIO10–GPIO13 对地阻抗，按 R03-HW-04-251 流程再用逻辑分析仪确认《ESP-IDF 常用外设代码手册》的 SPI2_INTR 是否有边沿或错误帧，随后读回 SPI_CMD 发现目标位未生效，原因是初始化顺序与 spi_device_transmit 的调用时机冲突。修正 R03-HW-04-251 后速率恢复到 5000 kHz、波特率 921600 bit/s，抖动降至 140 ns，休眠电流回到 810 µA。
+案例记录：在某次进阶验证中，《ESP-IDF 常用外设代码手册》出现“SPI 传输长度超限”。现场先测量 5.0 V 供电与 GPIO10–GPIO13 对地阻抗，按流程再用逻辑分析仪确认《ESP-IDF 常用外设代码手册》的 SPI2_INTR 是否有边沿或错误帧，随后读回 SPI_CMD 发现目标位未生效，原因是初始化顺序与 spi_device_transmit 的调用时机冲突。修正后速率恢复到 5000 kHz、波特率 921600 bit/s，抖动降至 140 ns，休眠电流回到 810 µA。
 
-## 知识点 4：交付前检查：供电与功耗预算 的证据链
+## 知识点 4：交付前检查：供电与功耗预算的证据链
 
-交付《ESP-IDF 常用外设代码手册》的供电与功耗预算之前，逐项确认 R03-HW-04-251 的引脚、时钟、寄存器、错误码与测量记录均可由第二人复现。归档《ESP-IDF 常用外设代码手册》的供电与功耗预算时，保留源码版本、SPI_CMD 初始化快照、示波器截图与测试脚本，确保持续集成可重复执行。
+交付《ESP-IDF 常用外设代码手册》的供电与功耗预算之前，逐项确认的引脚、时钟、寄存器、错误码与测量记录均可由第二人复现。归档《ESP-IDF 常用外设代码手册》的供电与功耗预算时，保留源码版本、SPI_CMD 初始化快照、示波器截图与测试脚本，确保持续集成可重复执行。
 
-R03-HW-04-251 交付前逐项勾选：
-- [ ] 确认 《ESP-IDF 常用外设代码手册》 的型号/修订版、ESP-IDF 与 ESP32 系列 版本与 R03-HW-04-251 基线已记录。
-- [ ] 核对 R03-HW-04-251 的 GPIO10–GPIO13 复用、上下拉/终端、电平与 5.0 V 供电，未用引脚处理完毕。
-- [ ] 读回 SPI_CMD 与 SPI_W0，确认 R03-HW-04-251 的 spi_device_transmit 调用成功且无 SPI 传输长度超限。
-- [ ] 示波器/逻辑分析仪实测 R03-HW-04-251 的 5000 kHz/921600 时序与 3300 Ω 上拉或 100 Ω 终端，保存《ESP-IDF 常用外设代码手册》的原始截图。
-- [ ] 验证《ESP-IDF 常用外设代码手册》的 SPI2_INTR 触发次数、边界输入与 SPI 传输长度超限 恢复路径（R03-HW-04-251）。
-- [ ] 记录 R03-HW-04-251 的休眠电流 810 µA、唤醒延迟 2 µs 与《ESP-IDF 常用外设代码手册》的看门狗复位行为。
-- [ ] 完成《ESP-IDF 常用外设代码手册》的供电与功耗预算回归与跨平台对照，归档 R03-HW-04-251 的代码、日志、资料版本与回滚方案。
+ 交付前逐项勾选：
+- [ ] 确认 《ESP-IDF 常用外设代码手册》 的型号/修订版、ESP-IDF 与 ESP32 系列版本与基线已记录。
+- [ ] 核对的 GPIO10–GPIO13 复用、上下拉/终端、电平与 5.0 V 供电，未用引脚处理完毕。
+- [ ] 读回 SPI_CMD 与 SPI_W0，确认的 spi_device_transmit 调用成功且无 SPI 传输长度超限。
+- [ ] 示波器/逻辑分析仪实测的 5000 kHz/921600 时序与 3300 Ω 上拉或 100 Ω 终端，保存《ESP-IDF 常用外设代码手册》的原始截图。
+- [ ] 验证《ESP-IDF 常用外设代码手册》的 SPI2_INTR 触发次数、边界输入与 SPI 传输长度超限恢复路径。
+- [ ] 记录的休眠电流 810 µA、唤醒延迟 2 µs 与《ESP-IDF 常用外设代码手册》的看门狗复位行为。
+- [ ] 完成《ESP-IDF 常用外设代码手册》的供电与功耗预算回归与跨平台对照，归档的代码、日志、资料版本与回滚方案。
 
-资料与版本口径（R03-HW-04-251，《ESP-IDF 常用外设代码手册》）：HW-04 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 ESP-IDF 与 ESP32 系列 的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
+资料与版本口径（《ESP-IDF 常用外设代码手册》）：HW-04 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 ESP-IDF 与 ESP32 系列的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
 
-## 知识点 5：机制拆解：供电与功耗预算 如何作用于 《ESP-IDF 常用外设代码手册》
+## 知识点 5：机制拆解：供电与功耗预算如何作用于 《ESP-IDF 常用外设代码手册》
 
-若把《ESP-IDF 常用外设代码手册》的供电与功耗预算移植到另一颗芯片，先对比 SPI_CMD、spi_device_transmit 与中断控制器差异，再决定用 HAL、寄存器还是兼容层实现。在 ESP-IDF 与 ESP32 系列 上配置《ESP-IDF 常用外设代码手册》的供电与功耗预算，通常先通过 spi_device_transmit 完成初始化，再读回 SPI_CMD 确认时钟、位定时与引脚复用已生效。结合平台资料与 R03-HW-04-251 的检查项，ESP32 的 I2C/SPI/UART 信号大多可经 GPIO 矩阵映射到任意引脚，但 strapping、仅输入与 Flash/PSRAM 专用引脚不能随意占用，因此检查《ESP-IDF 常用外设代码手册》的供电与功耗预算时必须把 SPI_CMD 读回值与外部 GPIO10–GPIO13 波形放在同一时间轴核对。
+若把《ESP-IDF 常用外设代码手册》的供电与功耗预算移植到另一颗芯片，先对比 SPI_CMD、spi_device_transmit 与中断控制器差异，再决定用 HAL、寄存器还是兼容层实现。在 ESP-IDF 与 ESP32 系列上配置《ESP-IDF 常用外设代码手册》的供电与功耗预算，通常先通过 spi_device_transmit 完成初始化，再读回 SPI_CMD 确认时钟、位定时与引脚复用已生效。结合平台资料与的检查项，ESP32 的 I2C/SPI/UART 信号大多可经 GPIO 矩阵映射到任意引脚，但 strapping、仅输入与 Flash/PSRAM 专用引脚不能随意占用，因此检查《ESP-IDF 常用外设代码手册》的供电与功耗预算时必须把 SPI_CMD 读回值与外部 GPIO10–GPIO13 波形放在同一时间轴核对。
 
-寄存器与接口速查（R03-HW-04-251）：SPI_CMD、SPI_W0 负责配置与状态，spi_device_transmit 与 spi_bus_initialize 用于初始化或收发刷新。本页 R03-HW-04-251 针对《ESP-IDF 常用外设代码手册》的供电与功耗预算示例速率 5000 kHz、波特率 921600 bit/s、上拉 3300 Ω 与终端 100 Ω，理论值与实测值需分别记录。
+寄存器与接口速查：SPI_CMD、SPI_W0 负责配置与状态，spi_device_transmit 与 spi_bus_initialize 用于初始化或收发刷新。本页针对《ESP-IDF 常用外设代码手册》的供电与功耗预算示例速率 5000 kHz、波特率 921600 bit/s、上拉 3300 Ω 与终端 100 Ω，理论值与实测值需分别记录。
 
-在信号链路上，R03-HW-04-251 所示《ESP-IDF 常用外设代码手册》的供电与功耗预算先由 GPIO10–GPIO13 完成电平转换或复用选择，再由 SPI_CMD 采样或移位，最终触发 SPI2_INTR 或置状态标志。若《ESP-IDF 常用外设代码手册》的供电与功耗预算在进阶场景遇到长线或高阻节点，应在 GPIO10–GPIO13 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
+在信号链路上，所示《ESP-IDF 常用外设代码手册》的供电与功耗预算先由 GPIO10–GPIO13 完成电平转换或复用选择，再由 SPI_CMD 采样或移位，最终触发 SPI2_INTR 或置状态标志。若《ESP-IDF 常用外设代码手册》的供电与功耗预算在进阶场景遇到长线或高阻节点，应在 GPIO10–GPIO13 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
 
 ## 知识点 6：《ESP-IDF 常用外设代码手册》的跨平台对照与版本差异
 
-比较《ESP-IDF 常用外设代码手册》的供电与功耗预算的两种配置时，把 5000 kHz、终端 100 Ω 与 140 ns 抖动列表对照，结论应来自实测而非典型值。从量产角度，《ESP-IDF 常用外设代码手册》的供电与功耗预算的 SPI 传输长度超限 与 SPI 传输长度超限 应纳入产测脚本，配合 GPIO10–GPIO13 回环与 SPI2_INTR 计数判定，避免不良品流入下一工位。
+比较《ESP-IDF 常用外设代码手册》的供电与功耗预算的两种配置时，把 5000 kHz、终端 100 Ω 与 140 ns 抖动列表对照，结论应来自实测而非典型值。从量产角度，《ESP-IDF 常用外设代码手册》的供电与功耗预算的 SPI 传输长度超限与 SPI 传输长度超限应纳入产测脚本，配合 GPIO10–GPIO13 回环与 SPI2_INTR 计数判定，避免不良品流入下一工位。
 
-跨平台与版本对照（以 R03-HW-04-251 为准）：
+跨平台与版本对照（以为准）：
 
 | 对照维度 | 本页方案 | 备选/相邻平台做法 | 取舍结论 |
 | --- | --- | --- | --- |
 | 触发与收发 | SPI_CMD + SPI2_INTR | 软件轮询或另一平台 spi_device_transmit | 实时性优先硬件外设 |
 | 速率与精度 | 目标 5000 kHz / 921600 bit/s，抖动 140 ns | 软件模拟或低速兼容档 | 抖动敏感时改用硬件外设 |
 | 功耗 | 休眠 810 µA，唤醒 2 µs | 常开时钟或高频轮询 | 按占空比核算平均电流 |
-| 移植成本 | ESP-IDF 与 ESP32 系列 的 spi_device_transmit | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
+| 移植成本 | ESP-IDF 与 ESP32 系列的 spi_device_transmit | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
 
-升级 SDK、切换芯片修订版或更换 GPIO10–GPIO13 后，重新执行 R03-HW-04-251 的同一组 5000 kHz/921600 用例，若 《ESP-IDF 常用外设代码手册》 的 供电与功耗预算 涉及低功耗唤醒，还需复测 2 µs 唤醒延迟与静态电流。
+升级 SDK、切换芯片修订版或更换 GPIO10–GPIO13 后，重新执行的同一组 5000 kHz/921600 用例，若 《ESP-IDF 常用外设代码手册》 的供电与功耗预算涉及低功耗唤醒，还需复测 2 µs 唤醒延迟与静态电流。
 
 ## 知识点 7：《ESP-IDF 常用外设代码手册》的接线、配置与代码
 
-面向《ESP-IDF 常用外设代码手册》的供电与功耗预算，按以下 进阶 步骤执行（编号 R03-HW-04-251，顺序可按板卡调整，但不得跳过读回与波形验证）：
-1. 确认 ESP-IDF 与 ESP32 系列 工具链版本与目标芯片型号，记录 R03-HW-04-251 的 HW-04 基线，先做 GPIO10–GPIO13 最小扫描或回环验证。
-2. 用示波器或逻辑分析仪观察《ESP-IDF 常用外设代码手册》的 GPIO10–GPIO13，以 SPI2_INTR 翻转测试脚为标记，记录 R03-HW-04-251 的延迟 2 µs 与抖动 140 ns。
-3. 核对 R03-HW-04-251 对应 SPI_CMD 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
-4. 向《ESP-IDF 常用外设代码手册》的供电与功耗预算注入 SPI 传输长度超限 对应异常（断线、地址错误、从机忙或标志未清），确认 R03-HW-04-251 的错误码与恢复路径符合预期。
+面向《ESP-IDF 常用外设代码手册》的供电与功耗预算，按以下进阶步骤执行（编号，顺序可按板卡调整，但不得跳过读回与波形验证）：
+1. 确认 ESP-IDF 与 ESP32 系列工具链版本与目标芯片型号，记录的 HW-04 基线，先做 GPIO10–GPIO13 最小扫描或回环验证。
+2. 用示波器或逻辑分析仪观察《ESP-IDF 常用外设代码手册》的 GPIO10–GPIO13，以 SPI2_INTR 翻转测试脚为标记，记录的延迟 2 µs 与抖动 140 ns。
+3. 核对对应 SPI_CMD 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
+4. 向《ESP-IDF 常用外设代码手册》的供电与功耗预算注入 SPI 传输长度超限对应异常（断线、地址错误、从机忙或标志未清），确认的错误码与恢复路径符合预期。
 
-代码示例（编号 R03-HW-04-251，平台 ESP-IDF 与 ESP32 系列，对象 《ESP-IDF 常用外设代码手册》）：
+代码示例（编号，平台 ESP-IDF 与 ESP32 系列，对象 《ESP-IDF 常用外设代码手册》）：
 
 ```c
-// R03-HW-04-251 | 《ESP-IDF 常用外设代码手册》 | 供电与功耗预算 | GPIO10–GPIO13
+//  | 《ESP-IDF 常用外设代码手册》 | 供电与功耗预算 | GPIO10–GPIO13
 spi_bus_config_t buscfg = { .mosi_io_num = 11, .miso_io_num = 13,
                             .sclk_io_num = 12, .quadwp_io_num = -1, .quadhd_io_num = -1,
                             .max_transfer_sz = 4096 };
@@ -570,18 +554,18 @@ spi_transaction_t t = { .length = 24, .tx_buffer = tx, .rx_buffer = rx };
 ESP_ERROR_CHECK(spi_device_transmit(dev, &t));
 ```
 
-配套检查命令（编号 R03-HW-04-251，对象 《ESP-IDF 常用外设代码手册》，输出仅作教学示例，需按实物复核）：
+配套检查命令（编号，对象 《ESP-IDF 常用外设代码手册》，输出仅作教学示例，需按实物复核）：
 
 ```bash
-# R03-HW-04-251 对照检查：《ESP-IDF 常用外设代码手册》 / 供电与功耗预算
+#  对照检查：《ESP-IDF 常用外设代码手册》 / 供电与功耗预算
 # 期望：GPIO10–GPIO13 以 5000 kHz 或 921600 bit/s 通信，SPI2_INTR 正常触发，SPI_CMD 读回与写入一致
 # 若失败：先查 SPI_W0 状态位、上拉 3300 ohm/终端 100 ohm、共地与 SPI 传输长度超限
-echo "case=R03-HW-04-251 bus=spi vdd=5.0V load=400pF addr=0x6B"
+echo "case= bus=spi vdd=5.0V load=400pF addr=0x6B"
 ```
 
 ## 交叉链接
 
-以下链接用于把 R03-HW-04-251 中的《ESP-IDF 常用外设代码手册》与供电与功耗预算放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
+以下链接用于把中的《ESP-IDF 常用外设代码手册》与供电与功耗预算放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
 
 - [CSV 日志与回放工具：时序模拟与位定时计算（复盘）](/docs/software/r03-sw09-host-gui-pipeline/026-sw-09-05-07)（软件编程 · SW-09）
 - [硬件设计自检清单：常见卡点与突破方法（进阶）](/docs/course/r03-cr10-bus-cert-interview/062-cr-10-06-07)（课程路线 · CR-10）
@@ -589,94 +573,93 @@ echo "case=R03-HW-04-251 bus=spi vdd=5.0V load=400pF addr=0x6B"
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：ADC 输入保护与钳位：台架测量、温升与验收（验收）](/docs/hardware/r04-hw-04-deepen/r04-deepen-hw-04-025)
-
----
-
-### R05 独立深化页互链
-
-- [深化：Thread 边界路由器硬件：网络变压器与隔离耐压（认证）](/docs/hardware/r05-hw-04-deepen/r05-deepen-hw-04-010)
+- [ADC 输入保护与钳位：台架测量、温升与验收（验收）](/docs/hardware/r04-hw-04-deepen/r04-deepen-hw-04-025)
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32 双核绑定与 IPC：中断控制器与中断分配（清单）](/docs/hardware/r06-hw-04-deepen/r06-deepen-hw-04-007)
+- [Thread 边界路由器硬件：网络变压器与隔离耐压（认证）](/docs/hardware/r05-hw-04-deepen/r05-deepen-hw-04-010)
+
+---
+
+### 延伸阅读
+
+- [ESP32 双核绑定与 IPC：中断控制器与中断分配（清单）](/docs/hardware/r06-hw-04-deepen/r06-deepen-hw-04-007)
 
 
 ---
 
-## 第 2 层 R07 深化说明
 
-> 范围声明：R07-HW-04-237 只覆盖 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，寄存器、引脚与存储参数按 ESP-IDF v5.5 与 ESP32 系列 文档 2026-12-17 口径列出。
+> 范围声明：只覆盖 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，寄存器、引脚与存储参数按 ESP-IDF v5.5 与 ESP32 系列文档 2026-12-17 口径列出。
 
-R07-HW-04-237 索引：storage-fault-rootcause；存储故障根因与复位恢复；长稳；《ESP-IDF 常用外设代码手册》；OTA_DATA_SECTOR；PARTITION_TABLE_OFFSET；esp_flash_read；esp_ota_begin；GPIO0/BOOT；SDIO_IRQn；ESP_ERR_FLASH_OP_TIMEOUT；923cec337ce6；校验 b1ca5bf2402c73fe995851e3；指纹 21c077514891e55f82a85c39。 0xb1ca5bf2402c73fe995851e3 0x21c077514891e55f82a85c39 0x923cec337ce6 0xb1ca5bf2402c923cec。
+ 索引：storage-fault-rootcause；存储故障根因与复位恢复；长稳；《ESP-IDF 常用外设代码手册》；OTA_DATA_SECTOR；PARTITION_TABLE_OFFSET；esp_flash_read；esp_ota_begin；GPIO0/BOOT；SDIO_IRQn；ESP_ERR_FLASH_OP_TIMEOUT；923cec337ce6；校验 b1ca5bf2402c73fe995851e3；指纹 21c077514891e55f82a85c39。0xb1ca5bf2402c73fe995851e3 0x21c077514891e55f82a85c39 0x923cec337ce6 0xb1ca5bf2402c923cec。
 
-## 知识点 1：《ESP-IDF 常用外设代码手册》 · 存储故障根因与复位恢复：长稳结论与边界（R07-HW-04-237）
+## 知识点 1：《ESP-IDF 常用外设代码手册》 · 存储故障根因与复位恢复：长稳结论与边界
 
-在 R07-HW-04-237 中，《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，以 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 作为验收边界，未满足边界时不得进入下一阶段。对 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，R07-HW-04-237，把判据落到 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32，所有读数保存原始 CSV 与截图。
+在中，《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，以块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 作为验收边界，未满足边界时不得进入下一阶段。对 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，把判据落到块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32，所有读数保存原始 CSV 与截图。
 
-- 记录号：R07-HW-04-237；对象：《ESP-IDF 常用外设代码手册》（HW-04 / 文件系统与掉电一致性）。
-- 关键约束：这份手册补的是「知道 API 名字但不确定正确用法」的空档；每节给可直接编译的最小片段， 以及踩过的坑；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 记录号：；对象：《ESP-IDF 常用外设代码手册》（HW-04 / 文件系统与掉电一致性）。
+- 关键约束：这份手册补的是「知道 API 名字但不确定正确用法」的空档；每节给可直接编译的最小片段，以及踩过的坑；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：长稳；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO0/BOOT 波形、OTA_DATA_SECTOR 读回与 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 同时成立（R07-HW-04-237）。
+- 核心判据：GPIO0/BOOT 波形、OTA_DATA_SECTOR 读回与块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 同时成立。
 
-- R07-HW-04-237 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《ESP-IDF 常用外设代码手册》（HW-04）：这份手册补的是「知道 API 名字但不确定正确用法」的空档；每节给可直接编译的最小片段， 以及踩过的坑；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《ESP-IDF 常用外设代码手册》（HW-04）：这份手册补的是「知道 API 名字但不确定正确用法」的空档；每节给可直接编译的最小片段，以及踩过的坑；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 512 B×128 块，挂载 5 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32 |
 | F3 寄存器/配置 | OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET；接口调用 esp_flash_read / esp_ota_begin |
 | F4 引脚/通道 | GPIO0/BOOT；中断/事件 SDIO_IRQn |
 | F5 异常与边界 | ESP_ERR_FLASH_OP_TIMEOUT；ESP_ERR_NVS_NOT_ENOUGH_SPACE |
 | F6 公式/判据 | 容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R07-HW-04-237 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；ST；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：存储故障根因与复位恢复最终检查：《ESP-IDF 常用外设代码手册》（R07-HW-04-237）
+## 知识点 2：存储故障根因与复位恢复最终检查：《ESP-IDF 常用外设代码手册》
 
-R07-HW-04-237 处理 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复 时，检查掉电与异常注入后可自恢复，所有未解释日志在签核前清零。在 R07-HW-04-237 的 sign-off 清单里，任何未解释的 ESP_ERR_NVS_NOT_ENOUGH_SPACE 日志、未关闭的警告或临时跳线都不得进入下一阶段。
+ 处理 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复时，检查掉电与异常注入后可自恢复，所有未解释日志在签核前清零。在的 sign-off 清单里，任何未解释的 ESP_ERR_NVS_NOT_ENOUGH_SPACE 日志、未关闭的警告或临时跳线都不得进入下一阶段。
 
-- R07-HW-04-237 交付前逐项勾选：
-- [ ] 确认 《ESP-IDF 常用外设代码手册》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R07-HW-04-237 已归档。
-- [ ] 核对 R07-HW-04-237 的 GPIO0/BOOT 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《ESP-IDF 常用外设代码手册》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO0/BOOT 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET，确认 esp_flash_read 调用成功且无 ESP_ERR_FLASH_OP_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-04-237 的 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32。
-- [ ] 完成 长稳 边界测试：3.3 V 拉偏、满盘/断电与异常注入、ESP_ERR_NVS_NOT_ENOUGH_SPACE 注入。
-- [ ] 保存 R07-HW-04-237 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32。
+- [ ] 完成长稳边界测试：3.3 V 拉偏、满盘/断电与异常注入、ESP_ERR_NVS_NOT_ENOUGH_SPACE 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-04-237 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-04-237）：SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；寄存器、引脚、存储参数均为面向 《ESP-IDF 常用外设代码手册》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；寄存器、引脚、存储参数均为面向 《ESP-IDF 常用外设代码手册》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：《ESP-IDF 常用外设代码手册》跨平台对照与选型（R07-HW-04-237）
+## 知识点 3：《ESP-IDF 常用外设代码手册》跨平台对照与选型
 
-R07-HW-04-237 面向 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，对比硬件接口与软件模拟的吞吐差异，把差异写入迁移检查表。就 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复 而言，R07-HW-04-237，保留直接块设备回退路径以便定位，最终以台架数据而非文档标称值决策。
+ 面向 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，对比硬件接口与软件模拟的吞吐差异，把差异写入迁移检查表。就 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复而言，保留直接块设备回退路径以便定位，最终以台架数据而非文档标称值决策。
 
-- R07-HW-04-237 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-04-237） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_flash_read + GPIO0/BOOT | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 验证 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_flash_read + GPIO0/BOOT | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪验证块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | OTA_DATA_SECTOR、SDIO_IRQn 与 esp_ota_begin 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-04-237 所引 SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 回归 esp_flash_read 与 ESP_ERR_FLASH_OP_TIMEOUT。
+- 所引 SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 回归 esp_flash_read 与 ESP_ERR_FLASH_OP_TIMEOUT。
 
-- 兼容提醒（R07-HW-04-237）：核对 GPIO0/BOOT 复用、OTA_DATA_SECTOR/PARTITION_TABLE_OFFSET 位域与 SDIO_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO0/BOOT 复用、OTA_DATA_SECTOR/PARTITION_TABLE_OFFSET 位域与 SDIO_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 4：《ESP-IDF 常用外设代码手册》的存储故障根因与复位恢复实测与复核（R07-HW-04-237）
+## 知识点 4：《ESP-IDF 常用外设代码手册》的存储故障根因与复位恢复实测与复核
 
-就 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复 而言，R07-HW-04-237，对 《ESP-IDF 常用外设代码手册》 做空载与带载 A/B 对照，与基线表逐项核对后再签字。对 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，R07-HW-04-237，同时记录 GPIO0/BOOT 波形与 OTA_DATA_SECTOR 读回，确保第二个人能按记录复现。
+就 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复而言，对 《ESP-IDF 常用外设代码手册》 做空载与带载 A/B 对照，与基线表逐项核对后再签字。对 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，同时记录 GPIO0/BOOT 波形与 OTA_DATA_SECTOR 读回，确保第二个人能按记录复现。
 
-- R07-HW-04-237 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-HW-04-237） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 512 B×128 | 容量 0.06 MB，挂载 5 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 3.0 ms | CRC32 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -684,31 +667,31 @@ R07-HW-04-237 面向 《ESP-IDF 常用外设代码手册》 的 存储故障根�
 | 空间与 GC | 128 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | ESP_ERR_FLASH_OP_TIMEOUT | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-HW-04-237 的数值口径为 datasheet，在 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO0/BOOT 与 PARTITION_TABLE_OFFSET。
+- 的数值口径为 datasheet，在块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO0/BOOT 与 PARTITION_TABLE_OFFSET。
 
-## 知识点 5：《ESP-IDF 常用外设代码手册》接线、配置与代码（R07-HW-04-237）
+## 知识点 5：《ESP-IDF 常用外设代码手册》接线、配置与代码
 
-R07-HW-04-237 处理 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复 时，按 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 写入 OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET，确保重试与回退逻辑可复现。《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复 在 R07-HW-04-237 里，检查 GPIO0/BOOT 复用与 3.3 V 供电后接入介质，过程中不得跳过读回校验。
+ 处理 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复时，按块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 写入 OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET，确保重试与回退逻辑可复现。《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复在里，检查 GPIO0/BOOT 复用与 3.3 V 供电后接入介质，过程中不得跳过读回校验。
 
-- 可复现步骤（R07-HW-04-237）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R07-HW-04-237 的 HW-04 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 HW-04 基线与 2026-12-17 资料版本。
 2. 核对 GPIO0/BOOT 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 OTA_DATA_SECTOR、PARTITION_TABLE_OFFSET，调用 esp_flash_read 并立即读回。
-4. 以 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 GPIO0/BOOT 波形或日志与 esp_ota_begin 输出，按 R07-HW-04-237 记录 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32。
-5. 注入 ESP_ERR_FLASH_OP_TIMEOUT 对应异常，确认 SDIO_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-HW-04-237）。
+4. 以块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 GPIO0/BOOT 波形或日志与 esp_ota_begin 输出，按记录块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32。
+5. 注入 ESP_ERR_FLASH_OP_TIMEOUT 对应异常，确认 SDIO_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-04-237，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-04-237 | 《ESP-IDF 常用外设代码手册》 | 存储故障根因与复位恢复 | 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 */
+/*  | 《ESP-IDF 常用外设代码手册》 | 存储故障根因与复位恢复 | 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列；工具链：ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     64
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     64
+#define PAGE_B     512
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -728,8 +711,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* ESP_ERR_FLASH_OP_TIMEOUT / ESP_ERR_NVS_NOT_ENOUGH_SPACE */
     }
@@ -737,76 +720,76 @@ int r07_storage_selftest(void) {
     /* 条件：块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32；页 512 B、块 512 B、容量 64 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=esp topic=filesystem cid=R07-HW-04-237 pin=GPIO0/BOOT reg=OTA_DATA_SECTOR irq=SDIO_IRQn */
+/* platform=esp topic=filesystem cid= pin=GPIO0/BOOT reg=OTA_DATA_SECTOR irq=SDIO_IRQn */
 /* 文件系统：块 512 B×128、fsync 3.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-04-237，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-04-237 台架/跟踪检查：《ESP-IDF 常用外设代码手册》 / 存储故障根因与复位恢复
+#  台架/跟踪检查：《ESP-IDF 常用外设代码手册》 / 存储故障根因与复位恢复
 # 期望：块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32；OTA_DATA_SECTOR 读回与写入一致，GPIO0/BOOT 波形/电平正常
 # 若失败：先查 PARTITION_TABLE_OFFSET 状态位、ESP_ERR_FLASH_OP_TIMEOUT 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE，再记录 块 512 B×128 块，挂载 5 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32
-echo "case=R07-HW-04-237 batch=HW-04 topic=filesystem pin=GPIO0/BOOT irq=SDIO_IRQn tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=HW-04 topic=filesystem pin=GPIO0/BOOT irq=SDIO_IRQn tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 调试 R07-HW-04-237：《ESP-IDF 常用外设代码手册》 在 长稳 模式出现 ESP_ERR_NVS_NOT_ENOUGH_SPACE；核对供电、时钟与 GPIO0/BOOT 电平，读回 OTA_DATA_SECTOR/PARTITION_TABLE_OFFSET 发现 esp_flash_read 配置与预期不符，改为 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 后通过。
+> 调试：《ESP-IDF 常用外设代码手册》 在长稳模式出现 ESP_ERR_NVS_NOT_ENOUGH_SPACE；核对供电、时钟与 GPIO0/BOOT 电平，读回 OTA_DATA_SECTOR/PARTITION_TABLE_OFFSET 发现 esp_flash_read 配置与预期不符，改为块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 后通过。
 
-## 知识点 6：公式与事实：《ESP-IDF 常用外设代码手册》的存储故障根因与复位恢复（R07-HW-04-237）
+## 知识点 6：公式与事实：《ESP-IDF 常用外设代码手册》的存储故障根因与复位恢复
 
-R07-HW-04-237 针对 《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，从 OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET 的状态位入手，必要时回退到最小读写验证。按 R07-HW-04-237 的记录，《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，把 每节给可直接编译的最小片段， 以及踩过的坑 映射到块设备接口，必要时回退到最小读写验证。
+ 针对 《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，从 OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET 的状态位入手，必要时回退到最小读写验证。按的记录，《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，把每节给可直接编译的最小片段，以及踩过的坑映射到块设备接口，必要时回退到最小读写验证。
 
-- 平台事实（R07-HW-04-237）：ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。
-- 对象与接口（R07-HW-04-237）：《ESP-IDF 常用外设代码手册》 须同时核对 GPIO0/BOOT、OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET 的读回条件。
-- 公式展开（R07-HW-04-237）：容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
+- 平台事实：ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。
+- 对象与接口：《ESP-IDF 常用外设代码手册》 须同时核对 GPIO0/BOOT、OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET 的读回条件。
+- 公式展开：容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
 
-- R07-HW-04-237 的公式口径按 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-04-237 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-04-237） | ESP-IDF v5.5 与 ESP32 系列 · 文件系统与掉电一致性 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | SPI_MEM_CTRL_REG、PARTITION_TABLE_OFFSET、NVS_FLASH_ERASE_REG、OTA_DATA_SECTOR |
 | 接口调用 | esp_flash_read、esp_ota_begin、nvs_set_str、esp_vfs_fat_sdmmc_mount |
 | 引脚/通道 | GPIO6/SPICS0、GPIO38/SD_CLK、GPIO0/BOOT |
 | 中断/事件 | SPI_FLASH_CACHE_IRQ、SDIO_IRQn、RTC_IRQn |
 | 错误/边界 | ESP_ERR_FLASH_OP_TIMEOUT、ESP_ERR_OTA_VALIDATE_FAILED、ESP_ERR_NVS_NOT_ENOUGH_SPACE |
-| 平台事实 | ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。；ESP-IDF 5.5 esp_ota_write 分块写入，esp_ota_end 校验镜像，未调用确认接口时 3 次复位回滚旧分区。 |
-| 关键数值 | 容量与块 块 512 B×128，容量 0.06 MB；挂载与同步 挂载 5 ms，fsync/commit 3.0 ms，CRC32；掉电测试 随机掉电 500 次 |
+| 平台事实 | ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。；ESP-IDF 5.5 esp_ota_write 分块写入，esp_ota_end 校验镜像，未调用确认接口时 3 次复位回滚旧分区。|
+| 关键数值 | 容量与块块 512 B×128，容量 0.06 MB；挂载与同步挂载 5 ms，fsync/commit 3.0 ms，CRC32；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 《ESP-IDF 常用外设代码手册》 数据手册为准 |
 
-- R07-HW-04-237 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-04-237） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 512 B×128，容量 0.06 MB |
 | 挂载与同步 | 挂载 5 ms，fsync/commit 3.0 ms，CRC32 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 200 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±0.5% |
 
-## 知识点 7：《ESP-IDF 常用外设代码手册》故障树与存储故障根因与复位恢复错误码（R07-HW-04-237）
+## 知识点 7：《ESP-IDF 常用外设代码手册》故障树与存储故障根因与复位恢复错误码
 
-按 R07-HW-04-237 的记录，《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，用 esp_flash_read 返回值与日志时间戳对齐，确认 SDIO_IRQn 计数与事件数一致。在 R07-HW-04-237 中，《ESP-IDF 常用外设代码手册》 的 存储故障根因与复位恢复，对比正常与失败现场的 OTA_DATA_SECTOR 读回，修复后追加一条回归测试。
+按的记录，《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，用 esp_flash_read 返回值与日志时间戳对齐，确认 SDIO_IRQn 计数与事件数一致。在中，《ESP-IDF 常用外设代码手册》 的存储故障根因与复位恢复，对比正常与失败现场的 OTA_DATA_SECTOR 读回，修复后追加一条回归测试。
 
-- R07-HW-04-237 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-04-237） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | GPIO0/BOOT 复用、供电未起、OTA_DATA_SECTOR 未使能 | 读回 OTA_DATA_SECTOR 与 PARTITION_TABLE_OFFSET，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_FLASH_OP_TIMEOUT | 页边界/写保护/超时配置或介质错误 | 查 SDIO_IRQn 事件计数、GPIO0/BOOT 波形与 esp_flash_read 返回值 | 修正配置、擦除对齐或超时 |
-| ESP_ERR_NVS_NOT_ENOUGH_SPACE | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| ESP_ERR_NVS_NOT_ENOUGH_SPACE | 空间不足/校验失败/负载过高 | 记录块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-04-237 的边界测试覆盖 块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 ESP_ERR_FLASH_OP_TIMEOUT / ESP_ERR_NVS_NOT_ENOUGH_SPACE，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 512 B、挂载 5 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 ESP_ERR_FLASH_OP_TIMEOUT / ESP_ERR_NVS_NOT_ENOUGH_SPACE，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-04-237）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ESP_ERR_FLASH_OP_TIMEOUT 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ESP_ERR_FLASH_OP_TIMEOUT 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE；修复前后写回复盘表。
 
-## 交叉链接（R07-HW-04-237）
+## 交叉链接
 
-> 以下链接把 R07-HW-04-237 中的 《ESP-IDF 常用外设代码手册》 与 存储故障根因与复位恢复 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《ESP-IDF 常用外设代码手册》 与存储故障根因与复位恢复放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [RTOS 日志存储与轮转：CRC/ECC/校验和与数据恢复（验收）](/docs/software/r07-sw08-rtos-network-storage/118-filesystem-04-10-crc-ecc-recovery)（软件编程 · SW-08）
 - [故障 9 eMMC 高速不稳定：产线烧录与测试实验（校验）](/docs/course/r07-cr09-project-fault-troubleshooting/089-sdcard-12-12-production-flash-lab)（课程路线 · CR-09）
@@ -814,6 +797,6 @@ R07-HW-04-237 针对 《ESP-IDF 常用外设代码手册》 的 存储故障根�
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP-IDF 常用外设代码手册：故障根因与复位恢复（量化）](/docs/hardware/r08-hw-04-deepen/r08-deepen-hw-04-016)
+- [ESP-IDF 常用外设代码手册：故障根因与复位恢复（量化）](/docs/hardware/r08-hw-04-deepen/r08-deepen-hw-04-016)

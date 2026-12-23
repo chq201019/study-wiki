@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-004）"
-description: "跨平台外设/寄存器对照 移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-004）
+# 跨平台外设/寄存器对照移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -82,7 +80,7 @@ idf.py save-defconfig && idf.py menuconfig
 
 - 易错点：**低功耗与唤醒**：源（RP2040）RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V，按 SDK 低功耗模式配置；目标（ESP32-S3）ESP32-S3：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；USB D-/D+ 为 GPIO19/GPIO20，。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 RP2040 迁到 ESP32-S3）
 
@@ -109,3 +107,7 @@ idf.py save-defconfig && idf.py menuconfig
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-peripheral-porting-008](./r01-cross-peripheral-porting-008.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I](./r01-cross-peripheral-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM](./r01-cross-peripheral-porting-005.md)

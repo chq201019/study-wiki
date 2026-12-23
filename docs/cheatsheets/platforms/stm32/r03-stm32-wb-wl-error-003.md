@@ -1,18 +1,16 @@
 ---
-title: "STM32WB/WL 错误码速查表：I2C 时钟拉伸超时与恢复失败（Nucleo-WB55RG · R03-003）"
-description: "STM32WB/WL 错误码速查表：I2C 时钟拉伸超时与恢复失败；适用 Nucleo-WB55RG 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32WB/WL 错误码速查表：I2C 时钟拉伸超时与恢复失败（Nucleo-WB55RG）"
+description: "STM32WB/WL 错误码速查表：I2C 时钟拉伸超时与恢复失败；适用 Nucleo-WB55RG 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-wb-wl"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-wb-wl"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32WB/WL / Nucleo-WB55RG / STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32WB/WL 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验）"
 ---
 
-# STM32WB/WL 错误码速查表：I2C 时钟拉伸超时与恢复失败（Nucleo-WB55RG · R03-003）
+# STM32WB/WL 错误码速查表：I2C 时钟拉伸超时与恢复失败（Nucleo-WB55RG）
 
-> **适用型号/版本**：STM32WB/WL（代表：Nucleo-WB55RG）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STM32WB/WL（代表：Nucleo-WB55RG）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 时钟拉伸超时与恢复失败｜典型错误与触发条件**：HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）；HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **I2C 时钟拉伸超时与恢复失败｜状态与寄存器定位**：写代码前先锁定 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 与 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 的状态/错误标志；I2C_ISR、I2C_ICR 需回读；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）。
 5. **I2C 时钟拉伸超时与恢复失败｜电气与接线排查**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；发送地址左移 1 位（7-bit）。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C 时钟拉伸超时与恢复失败｜时钟/波特率/位定时比对**：I2C_RXDR 与 HAL_I2C_Slave_Seq_Receive_IT() 相应的时钟源/分频/采样点按数据手册重算；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） 常由时钟误差、预分频或晶振负载电容引起。
+6. **I2C 时钟拉伸超时与恢复失败｜时钟/波特率/位定时比对**：I2C_RXDR 与 HAL_I2C_Slave_Seq_Receive_IT 相应的时钟源/分频/采样点按数据手册重算；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C 时钟拉伸超时与恢复失败｜中断/DMA/标志清除边界**：HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C 时钟拉伸超时与恢复失败｜四类总线错误交叉区分**：同页还需区分 SPI：HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）；UART：HAL_UART_ERROR_ORE 未清导致 HAL_UART_ErrorCallback 反复触发；CAN：外置 MCP2515 SPI 读回 0xFF/0x00（SPI 时钟、CS、供电或 8 MHz 晶振）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 时钟拉伸超时与恢复失败｜定位命令与日志**：openocd -f interface/stlink.cfg -f target/stm32wbx.cfg；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32WB/WL HAL · STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） · R03-003
+/* STM32Cube STM32WB/WL HAL · STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） · 
  * 主题: I2C 时钟拉伸超时与恢复失败 | 适用: Nucleo-WB55RG | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32wbxx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32WB/WL（Nucleo-WB55RG）的「I2C 时钟拉伸超时与恢复失败」场景，先锁定焦点资源 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 与 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32WB/WL（Nucleo-WB55RG）的「I2C 时钟拉伸超时与恢复失败」场景，先锁定焦点资源 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 与 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_i2c_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 时钟拉伸超时与恢复失败」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（Nucleo-WB55RG）：围绕「I2C 时钟拉伸超时与恢复失败」在 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 的输出，并复核 `I2C_ISR` 的读回值。
-- 任务 B：以 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 作交叉查验，对照 `I2C_ICR` 与 `PA9 SCL / PA10 SDA（I2C3 按 AF 表）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 作交叉查验，对照 `I2C_ICR` 与 `PA9 SCL / PA10 SDA（I2C3 按 AF 表）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）」边界场景，按本页定位步骤排查并用 `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Nucleo-WB55RG｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 Nucleo-WB55RG｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STM32WB/WL | Nucleo-WB55RG
+#  复核命令单 | STM32WB/WL | Nucleo-WB55RG
 # 主题: I2C 时钟拉伸超时与恢复失败 | 总线: I2C | 焦点: HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32wbx.cfg
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA9 SCL / PA10 SDA（I2C3 按 AF 表）；I2C OLED（PB6/PB7） | HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） / HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 复用与电平核对 | R03-003-P008 |
-| 寄存器与标志 | I2C_ISR / I2C_RXDR | 示例地址 0x29；按 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 读回 | R03-003-R452 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T443 |
-| 错误注入与恢复 | HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） | 轮询超时 45 ms；清标志后重试并记录波形 | R03-003-E268 |
-| 复核命令与证据 | `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000` | Nucleo-WB55RG；保留日志/抓包/寄存器读回 | R03-003-C210 |
+| 本页引脚组合 | PA9 SCL / PA10 SDA（I2C3 按 AF 表）；I2C OLED（PB6/PB7） | HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） / HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 复用与电平核对 | |
+| 寄存器与标志 | I2C_ISR / I2C_RXDR | 示例地址 0x29；按 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） | 轮询超时 45 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000` | Nucleo-WB55RG；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：PA9 SCL / PA10 SDA（I2C3 按 AF 表） → I2C_ISR → HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） → `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-stm32-wb-wl-i2c-4940；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x57 0x73 0x08 0xC7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V863 |
-| V2 | `[S] 0x58 0xA7 0x4B 0x63 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V214 |
-| V3 | `[S] 0x15 0x97 0x74 0xBA [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V097 |
-| V4 | `[S] 0x26 0x80 0x4C 0xD3 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V366 |
-| V5 | `[S] 0x4D 0x56 0x4F 0x11 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V605 |
-| V6 | `[S] 0x4E 0xBB 0xEE 0x6D [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V631 |
-| V7 | `[S] 0x3F 0x9B 0x3A 0xE0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V774 |
-| V8 | `[S] 0x38 0x02 0x0E 0xED [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V987 |
+| V1 | `[S] 0x57 0x73 0x08 0xC7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x58 0xA7 0x4B 0x63 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x15 0x97 0x74 0xBA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x26 0x80 0x4C 0xD3 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x4D 0x56 0x4F 0x11 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x4E 0xBB 0xEE 0x6D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x3F 0x9B 0x3A 0xE0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x38 0x02 0x0E 0xED [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x29; SPEED=200000; BITRATE=375k; SAMPLE=84; TIMEOUT_MS=45
-echo 'R03-003 i2c stm32-wb-wl 989723'
+echo ' i2c stm32-wb-wl 989723'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-003 i2c stm32-wb-wl 989723'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-stm32-wb-wl-error-004.md)
-- [上一轮同类速查表 R02](./r02-stm32-wb-wl-error-003.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-wb-wl-error-004.md)
+- [上一轮同类速查表](./r02-stm32-wb-wl-error-003.md)
+
+---
+
+**上一篇**：[STM32WB/WL 错误码速查表：I2C 总线忙/SCL 被拉低超时（STM32WB55CGU](./r03-stm32-wb-wl-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB/WL 错误码速查表：I2C FIFO 溢出/接收丢失（STM32WL55JCI6](./r03-stm32-wb-wl-error-004.md)

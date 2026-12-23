@@ -1,9 +1,8 @@
 ---
-title: "JetBrains AI Assistant：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "jetbrains-ai"]
+title: "JetBrains AI Assistant：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# JetBrains AI Assistant：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# JetBrains AI Assistant：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-核对 skwy91：阈值 66 %；时钟 147 MHz；频率 548 kHz；校验 0xBEDA；偏移 0x58A7。 复核 skwy91：步长 44 KB；接口 GPIO；总线 GPIO；偏移 0x136E；掩码 0x9182；校验 0x7DEB；主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁。 跟踪 skwy91：样本 119 份；电压 2.9 V；重试 4 次；温度 28 °C。
+核对 skwy91：阈值 66 %；时钟 147 MHz；频率 548 kHz；校验 0xBEDA；偏移 0x58A7。复核 skwy91：步长 44 KB；接口 GPIO；总线 GPIO；偏移 0x136E；掩码 0x9182；校验 0x7DEB；主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁。跟踪 skwy91：样本 119 份；电压 2.9 V；重试 4 次；温度 28 °C。
 
 ## 适用范围与核验口径（zkvpmi）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 skwy91：接口 GPIO，步长 17 KB，超时 382 ms，偏移 0x136E，频率 395 kHz，总线 CAN。 归档 skwy91：步长 63 KB；阈值 64 %；重试 6 次；样本 37 条。 样例 skwy91：电流 300 mA；电压 2.8 V；样本 57 条；掩码 0x47F9。
+示例 skwy91：接口 GPIO，步长 17 KB，超时 382 ms，偏移 0x136E，频率 395 kHz，总线 CAN。归档 skwy91：步长 63 KB；阈值 64 %；重试 6 次；样本 37 条。样例 skwy91：电流 300 mA；电压 2.8 V；样本 57 条；掩码 0x47F9。
 
 ## 核心要点（8 条）（zkvpmi）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开 pytest、git diff 与必要读取路径（I2C / 65 ms / 核验日期：2026-12-17）（D04-new-016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 72 ms / 核验日期：2026-12-17）（D04-new-016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（PWM / 79 ms / 核验日期：2026-12-17）（D04-new-016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 86 ms / 核验日期：2026-12-17）（D04-new-016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 86 ms / 核验日期：2026-12-17）（D04-new-016）
 7. 自动化测试任务将输入上下文控制在 44000 tokens 内，输出保留 20% 余量并记录费用口径（I2C / 93 ms / 核验日期：2026-12-17）（D04-new-016）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 100 ms / 核验日期：2026-12-17）（D04-new-016）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-016） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-016） |
 
-样例 skwy91：掩码 0x4896，功率 122 mW，样本 92 条，温度 65 °C。 记录 skwy91：步长 53 KB、总线 SPI、温度 67 °C、偏移 0x136E、接口 CAN、频率 16 kHz。 复核 skwy91：阈值 89 %；样本 106 份；时钟 31 MHz；校验 0xBEDA。
+样例 skwy91：掩码 0x4896，功率 122 mW，样本 92 条，温度 65 °C。记录 skwy91：步长 53 KB、总线 SPI、温度 67 °C、偏移 0x136E、接口 CAN、频率 16 kHz。复核 skwy91：阈值 89 %；样本 106 份；时钟 31 MHz；校验 0xBEDA。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D04-new-016）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0A0 / 128 MHz / 170 ms / 3.3 V / 76% / 224 KB / R06-D04 / E0711 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0A0 / 128 MHz / 170 ms / 3.3 V / 76% / 224 KB / E0711 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zkvpmi）
 
-归档 skwy91：接口 GPIO；重试 3 轮；电流 252 mA；掩码 0x47F9；时钟 53 MHz；频率 788 kHz。 归档 skwy91：总线 I2C、时钟 151 MHz、样本 106 份、阈值 80 %。 复核 skwy91：电流 69 mA、阈值 60 %、掩码 0x7E41、总线 ADC、温度 49 °C；命令 junie --version。
+归档 skwy91：接口 GPIO；重试 3 轮；电流 252 mA；掩码 0x47F9；时钟 53 MHz；频率 788 kHz。归档 skwy91：总线 I2C、时钟 151 MHz、样本 106 份、阈值 80 %。复核 skwy91：电流 69 mA、阈值 60 %、掩码 0x7E41、总线 ADC、温度 49 °C；命令 junie --version。
 
-示例 skwy91：时钟 89 MHz，频率 541 kHz，步长 31 B，重试 2 次，超时 82 ms，校验 0x7DEB。 验收 skwy91：校验 0xDF19；频率 69 kHz；电流 558 mA；阈值 56 %；掩码 0x9182。 记录 skwy91：校验 0xDF19，阈值 70 %，电流 729 mA，步长 25 B，偏移 0x58A7。
+示例 skwy91：时钟 89 MHz，频率 541 kHz，步长 31 B，重试 2 次，超时 82 ms，校验 0x7DEB。验收 skwy91：校验 0xDF19；频率 69 kHz；电流 558 mA；阈值 56 %；掩码 0x9182。记录 skwy91：校验 0xDF19，阈值 70 %，电流 729 mA，步长 25 B，偏移 0x58A7。
 
-基线 skwy91：样本 115 组、频率 385 kHz、电压 1.8 V、总线 GPIO。 对照 skwy91：功率 703 mW；重试 4 轮；阈值 56 %；总线 SPI；时钟 163 MHz。 基线 skwy91：温度 60 °C；电压 2.3 V；功率 239 mW；掩码 0x47F9。 复核 skwy91：重试 7 轮，接口 ADC，步长 36 KB，频率 378 kHz。 对照 skwy91：频率 538 kHz，时钟 189 MHz，重试 2 次，步长 29 B。
+基线 skwy91：样本 115 组、频率 385 kHz、电压 1.8 V、总线 GPIO。对照 skwy91：功率 703 mW；重试 4 轮；阈值 56 %；总线 SPI；时钟 163 MHz。基线 skwy91：温度 60 °C；电压 2.3 V；功率 239 mW；掩码 0x47F9。复核 skwy91：重试 7 轮，接口 ADC，步长 36 KB，频率 378 kHz。对照 skwy91：频率 538 kHz，时钟 189 MHz，重试 2 次，步长 29 B。
 
 ## 关联阅读（zkvpmi）
 
-- R06 配套深化页：[r06-deepen-016-jetbrains-ai.md](r06-deepen-016-jetbrains-ai.md)
-- 同模块 R06 关联页（D04-new-011）：[r06-011-continue.md](r06-011-continue.md)
+- 配套深化页：[r06-deepen-016-jetbrains-ai.md](r06-deepen-016-jetbrains-ai.md)
+- 同模块关联页（D04-new-011）：[r06-011-continue.md](r06-011-continue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xir84：样本 59 条，阈值 68%，超时 449 ms，校验 0x0D1F，GPIO 总线 138 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。 记录 xir84：样本 26 条，阈值 91%，超时 466 ms，校验 0x05CF，I2C 总线 41 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。 记录 xir84：样本 91 条，阈值 80%，超时 137 ms，校验 0x0D73，SPI 总线 184 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。 记录 xir84：样本 52 条，阈值 64%，超时 479 ms，校验 0x0D74，GPIO 总线 94 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。
+记录 xir84：样本 59 条，阈值 68%，超时 449 ms，校验 0x0D1F，GPIO 总线 138 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。记录 xir84：样本 26 条，阈值 91%，超时 466 ms，校验 0x05CF，I2C 总线 41 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。记录 xir84：样本 91 条，阈值 80%，超时 137 ms，校验 0x0D73，SPI 总线 184 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。记录 xir84：样本 52 条，阈值 64%，超时 479 ms，校验 0x0D74，GPIO 总线 94 MHz，主题 JetBrains AI Assistant 的非交互配置、权限沙箱与测，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zkvpmi）
 
-归档 skwy91：样本 23 份；校验 0x5F52；重试 7 次；步长 20 B；总线 CAN；接口 DMA。 核对 skwy91：超时 457 ms；步长 43 KB；偏移 0x238C；样本 45 份；频率 204 kHz；电流 146 mA。 验收 skwy91：功率 409 mW；电压 3.4 V；超时 180 ms；步长 8 B；频率 291 kHz。 核对 skwy91：校验 0xDF19、温度 91 °C、阈值 77 %、步长 4 KB、掩码 0x9182。 提醒 skwy91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 skwy91：记录 D04-new-016 的主题为「JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁」，命令 junie --version 的退出码与原始输出需一并归档。
+归档 skwy91：样本 23 份；校验 0x5F52；重试 7 次；步长 20 B；总线 CAN；接口 DMA。核对 skwy91：超时 457 ms；步长 43 KB；偏移 0x238C；样本 45 份；频率 204 kHz；电流 146 mA。验收 skwy91：功率 409 mW；电压 3.4 V；超时 180 ms；步长 8 B；频率 291 kHz。核对 skwy91：校验 0xDF19、温度 91 °C、阈值 77 %、步长 4 KB、掩码 0x9182。提醒 skwy91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 skwy91：记录 D04-new-016 的主题为「JetBrains AI Assistant 的非交互配置、权限沙箱与测试门禁」，命令 junie --version 的退出码与原始输出需一并归档。
 
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[OpenHands：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Zed：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-017-zed.md)

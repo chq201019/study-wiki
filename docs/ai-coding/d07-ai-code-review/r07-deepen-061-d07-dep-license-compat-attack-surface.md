@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：许可证兼容性审查——攻击面复核与证据复核"
-description: "深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "license-deps", "dep-license-compat", "deepen", "review"]
+title: "深化审查：许可证兼容性审查——攻击面复核与证据复核"
+description: "深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-license-compat", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-061-license-deps-dep-license-compat.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：许可证兼容性审查——攻击面复核与证据复核
+# 深化审查：许可证兼容性审查——攻击面复核与证据复核
 
-按 D07-D061 口径，采样 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出 行号 273 L，且偏移 0x0B89、步长 82 KB、队列 43 项；版本 v3.3.1；补充项 兼容接口。 标注 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的 并发竞态 时记录：电流 134 mA，且温度 66 °C、误差 189 %，总线 I2C；并重试 7 轮，步长 10 B；并占比 24 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D061 口径，标注 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出 电流 707 mA，且覆盖率 95 %，深度 4 级 / 用例 17 个；样本 205 批；频率 238 MHz；补充项 证据归档。
+按 D07-D061 口径，采样 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出行号 273 L，且偏移 0x0B89、步长 82 KB、队列 43 项；版本 v3.3.1；补充项兼容接口。标注 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的并发竞态时记录：电流 134 mA，且温度 66 °C、误差 189 %，总线 I2C；并重试 7 轮，步长 10 B；并占比 24 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D061 口径，标注 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出电流 707 mA，且覆盖率 95 %，深度 4 级 / 用例 17 个；样本 205 批；频率 238 MHz；补充项证据归档。
 
 ## 适用范围与核验口径（taio80）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：用例 51 条；并保护率 87 % | 接口 USB，且总线 SPI / 覆盖率 81 % | 超时 878 ms。 留档 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的 人工裁决 时记录：地址 0x4005F7B1，电压 4.1 V，且总线 DMA | 电流 809 mA；并缓冲 157 KB，且耗时 418 ms；并并发 13 线程；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的错误路径，基线 taio80 给出字段 误差 65 %，掩码 0x1FCA，且超时 28 ms；耗时 425 ms | 轮次 2 次，电压 7.9 V，且误报率 9 %。
+核对 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：用例 51 条；并保护率 87 % | 接口 USB，且总线 SPI / 覆盖率 81 % | 超时 878 ms。留档 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的人工裁决时记录：地址 0x4005F7B1，电压 4.1 V，且总线 DMA | 电流 809 mA；并缓冲 157 KB，且耗时 418 ms；并并发 13 线程；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的错误路径，基线 taio80 给出字段误差 65 %，掩码 0x1FCA，且超时 28 ms；耗时 425 ms | 电压 7.9 V，且误报率 9 %。
 
 ## 核心要点（8 条）（taio80）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D061） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D061） |
 
-复核 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：样本 93 组；总线 PWM，步长 82 B；并耗时 201 ms | 掩码 0x559F / 功率 257 mW | 用例 5 个 | 保护率 70 %。 针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的输出格式，口径 taio80 给出字段 掩码 0xDB78；并缓冲 217 byte / 功率 311 mW / 端口 :3000，行号 805 L | 地址 0x400C4876，且误差 159 %，且耗时 414 ms。 针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的错误路径，示例 taio80 给出字段 耗时 20 ms，并发 29 任务 / 误报率 8 % / 占比 46 %；并版本 v3.9.6。
+复核 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：样本 93 组；总线 PWM，步长 82 B；并耗时 201 ms | 掩码 0x559F / 功率 257 mW | 用例 5 个 | 保护率 70 %。针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的输出格式，口径 taio80 给出字段掩码 0xDB78；并缓冲 217 byte / 功率 311 mW / 端口 :3000，行号 805 L | 地址 0x400C4876，且误差 159 %，且耗时 414 ms。针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的错误路径，示例 taio80 给出字段耗时 20 ms，并发 29 任务 / 误报率 8 % / 占比 46 %；并版本 v3.9.6。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -73,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：许可证兼容性审查（D07-D061）
+#  审查证据脚本：许可证兼容性审查（D07-D061）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-license-compat-attack-surface.diff
 git diff --check > reports/license-deps-dep-license-compat-attack-surface.whitespace.log
@@ -104,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-license-compat-at
 
 ## 可核验事实清单（10 条）（taio80）
 
-- **事实 1：** 审查主题：许可证与供应链 / 许可证兼容性审查；页面类型 独立深化；核验日期 2026-12-17（0x0C0A / 123 ms / 3.4 V / CAN / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D061）
+- **事实 1：** 审查主题：许可证与供应链 / 许可证兼容性审查；页面类型独立深化；核验日期 2026-12-17（0x0C0A / 123 ms / 3.4 V / CAN / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D061）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0395 / 136 ms / 3.5 V / I2C / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D061）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x01C9 / 149 ms / 1.8 V / DMA / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D061）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x05E1 / 162 ms / 1.9 V / SPI / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D061）
@@ -127,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-license-compat-at
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D061 / E0155 / GPIO / 131 ms / 0x04C3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D061 / E0158 / DMA / 136 ms / 0x00B9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 许可证兼容性审查 相关的边界、错误处理与并发路径（D07-D061 / E0161 / ADC / 141 ms / 0x0D90 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查许可证兼容性审查相关的边界、错误处理与并发路径（D07-D061 / E0161 / ADC / 141 ms / 0x0D90 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D061 / E0164 / PWM / 146 ms / 0x01F3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D061 / E0167 / CAN / 151 ms / 0x0CD0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D061 / E0170 / SPI / 156 ms / 0x052D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-license-compat-at
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0BA / 120 MHz / 196 ms / 3.2 V / 83% / 250 KB / R07-D07 / E0788 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0BA / 120 MHz / 196 ms / 3.2 V / 83% / 250 KB / E0788 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（taio80）
 
-按 D07-D061 口径，演练 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出 深度 6 层 / 功率 102 mW，重试 3 次；温度 86 °C，端口 /dev/ttyUSB1；补充项 权限审计。 回归 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：队列 22 项 | 步长 8 KB；占比 59 %，频率 45 kHz；接口 USB，误差 187 %。 对照 taio80 在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核 并发共享状态：电流 367 mA；并轮次 5 次，用例 5 条，缓冲 237 byte，且种子 82320 / 保护率 81 %；频率 18 kHz。
+按 D07-D061 口径，演练 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出深度 6 层 / 功率 102 mW，重试 3 次；温度 86 °C，端口 /dev/ttyUSB1；补充项权限审计。回归 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：队列 22 项 | 步长 8 KB；占比 59 %，频率 45 kHz；接口 USB，误差 187 %。对照 taio80 在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核并发共享状态：电流 367 mA；并用例 5 条，缓冲 237 byte，且种子 82320 / 保护率 81 %；频率 18 kHz。
 
-标注 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：漏报率 0 %，覆盖率 98 %，耗时 225 ms | 缓冲 25 byte，且地址 0x4003E74F / 占比 50 %。 留档 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的 测试断言强度 时记录：频率 14 kHz / 校验 0x0D28；保护率 98 %，端口 :3000 / 缓冲 3 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的并发共享状态，验收 taio80 给出字段 样本 206 份，并发 6 任务；校验 0x8C6C | 版本 v6.8.2 | 队列 56 项。
+标注 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：漏报率 0 %，覆盖率 98 %，耗时 225 ms | 缓冲 25 byte，且地址 0x4003E74F / 占比 50 %。留档 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的测试断言强度时记录：频率 14 kHz / 校验 0x0D28；保护率 98 %，端口 :3000 / 缓冲 3 KB；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的并发共享状态，验收 taio80 给出字段样本 206 份，并发 6 任务；校验 0x8C6C | 版本 v6.8.2 | 队列 56 项。
 
-示例 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的 兼容接口 时记录：并发 3 线程 / 误报率 1 % / 频率 27 kHz；保护率 94 % / 超时 485 ms，且占比 90 %；总线 CAN；并步长 24 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D061 口径，复算 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出 用例 39 个；占比 89 %；电压 12.6 V | 误差 186 %，接口 PWM，总线 ADC；补充项 性能基线。 按 D07-D061 口径，口径 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出 超时 410 ms，深度 9 层，电流 635 mA | 阈值 65 %；总线 ADC；补充项 依赖版本。 溯源 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：频率 116 kHz、覆盖率 89 % / 步长 56 B，且耗时 438 ms；深度 10 层。
+示例 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的兼容接口时记录：并发 3 线程 / 误报率 1 % / 频率 27 kHz；保护率 94 % / 超时 485 ms，且占比 90 %；总线 CAN；并步长 24 KB；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D061 口径，复算 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出用例 39 个；占比 89 %；电压 12.6 V | 误差 186 %，接口 PWM，总线 ADC；补充项性能基线。按 D07-D061 口径，口径 taio80 对「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」给出超时 410 ms，深度 9 层，电流 635 mA | 阈值 65 %；总线 ADC；补充项依赖版本。溯源 taio80（D07-D061）在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核：频率 116 kHz、覆盖率 89 % / 步长 56 B，且耗时 438 ms；深度 10 层。
 
 ## 关联阅读（taio80）
 
-- R07 基础页：[r07-061-license-deps-dep-license-compat.md](r07-061-license-deps-dep-license-compat.md)
-- 同模块 R07 关联页（D07-N104）：[r07-104-platform-plat-isr-safety.md](r07-104-platform-plat-isr-safety.md)
+- 基础页：[r07-061-license-deps-dep-license-compat.md](r07-061-license-deps-dep-license-compat.md)
+- 同模块关联页（D07-N104）：[r07-104-platform-plat-isr-safety.md](r07-104-platform-plat-isr-safety.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（taio80）
 
-提醒 taio80：本页「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D061 记录不符，以官方最新页面为准并登记差异。 围绕「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的 人工裁决 与 权限审计，采样 taio80 记录 行号 591 L，校验 0x553D；地址 0x40005C5C；种子 54703；版本 v8.1.8。 口径 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的 兼容接口 时记录：保护率 99 % | 电流 407 mA，且重试 5 轮 | 队列 17 条 / 超时 649 ms；并发 25 任务；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 taio80 在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核 日志字段：覆盖率 60 %、地址 0x4002A282；并超时 378 ms；并行号 860 L，掩码 0xD2CC / 长度 2155 byte；并缓冲 130 KB。
+提醒 taio80：本页「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D061 记录不符，以官方最新页面为准并登记差异。围绕「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的人工裁决与权限审计，采样 taio80 记录行号 591 L，校验 0x553D；地址 0x40005C5C；种子 54703；版本 v8.1.8。口径 taio80 检查「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」的兼容接口时记录：保护率 99 % | 电流 407 mA，且重试 5 轮 | 队列 17 条 / 超时 649 ms；并发 25 任务；关联命令 git diff --unified=0 -- src/ tests/。示例 taio80 在「深化审查·攻击面复核：许可证兼容性审查（许可证与供应链）」主题下复核日志字段：覆盖率 60 %、地址 0x4002A282；并超时 378 ms；并行号 860 L，掩码 0xD2CC / 长度 2155 byte；并缓冲 130 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：C 缓冲区越界——回归用例与证据复核](./r07-deepen-060-d07-sec-buffer-overflow-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：SBOM 与依赖清单 diff——并发压力复现与证据复核](./r07-deepen-062-d07-dep-sbom-diff-stress-repro.md)

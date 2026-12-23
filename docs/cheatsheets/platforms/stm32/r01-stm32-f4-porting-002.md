@@ -1,15 +1,13 @@
 ---
-title: "STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F411CEU6 (BlackPill) · R01-002）"
-description: "STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32F411CEU6 (BlackPill) 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F411CEU6 (BlackPill)）"
+description: "STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32F411CEU6 (BlackPill) 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F411CEU6 (BlackPill) / STM32CubeF4 v1.28.0 / HAL v1.28.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F411CEU6 (BlackPill) · R01-002）
+# STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F411CEU6 (BlackPill)）
 
-> **适用型号/版本**：STM32F4（代表型号：STM32F411CEU6 (BlackPill)）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F4（代表型号：STM32F411CEU6 (BlackPill)）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（RP2040）Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码。
+1. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（RP2040）Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码。
 2. **启动配置与下载** — STM32F4 侧：STM32F4 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；RP2040 侧：RP2040 启动/调试：BOOTSEL、SWDIO/SWCLK（调试排针）；从 STM32F4 迁到 RP2040 时执行并验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 3. **DMA、缓存与内存**：源（STM32F4）STM32F4 内存/存储：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；目标（RP2040）RP2040 内存/存储：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash；迁移动作/验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
 4. **电气与逻辑电平** — STM32F4 侧：STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；RP2040 侧：RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V；从 STM32F4 迁到 RP2040 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
@@ -52,7 +50,7 @@ sources:
 
 | 迁移项 | 源平台：STM32F4 | 目标平台：RP2040 | 迁移动作/验收 |
 | --- | --- | --- | --- |
-| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1) | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码 |
+| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1) | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码 |
 | 启动配置与下载 | STM32F4 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK | RP2040 启动/调试：BOOTSEL、SWDIO/SWCLK（调试排针） | 迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式 |
 | DMA、缓存与内存 | STM32F4 内存/存储：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） | RP2040 内存/存储：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash | 核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量 |
 | 电气与逻辑电平 | STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍 | RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V | 列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地 |
@@ -80,7 +78,7 @@ cmake --build build -j
 
 ## 易错点与边界条件
 
-- 易错点：**GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（RP2040）Pico SDK：Pico SDK: 。
+- 易错点：**GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（RP2040）Pico SDK：Pico SDK:。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32F4 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-f4-porting-004](./r01-stm32-f4-porting-004.md)
+
+---
+
+**上一篇**：[STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射](./r01-stm32-f4-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：UART/I2C/SP](./r01-stm32-f4-porting-003.md)

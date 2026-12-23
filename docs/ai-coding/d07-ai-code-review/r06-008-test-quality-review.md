@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：测试断言质量"
-description: "测试断言质量：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "test"]
+description: "测试断言质量：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：测试断言质量
 
-验收 mztl26：超时 453 ms；步长 16 KB；偏移 0x52F0；接口 ADC。 对照 mztl26：阈值 66 %；电压 2.8 V；校验 0xA339；电流 509 mA；样本 61 份；主题 测试断言质量。 基线 mztl26：阈值 87 %、总线 GPIO、时钟 191 MHz、频率 152 kHz。
+验收 mztl26：超时 453 ms；步长 16 KB；偏移 0x52F0；接口 ADC。对照 mztl26：阈值 66 %；电压 2.8 V；校验 0xA339；电流 509 mA；样本 61 份；主题测试断言质量。基线 mztl26：阈值 87 %、总线 GPIO、时钟 191 MHz、频率 152 kHz。
 
 ## 适用范围与核验口径（tvikjt）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 mztl26：校验 0x9784，样本 33 份，接口 GPIO，温度 77 °C，电压 2.4 V。 样例 mztl26：步长 35 B，温度 88 °C，功率 565 mW，掩码 0x15C0，时钟 66 MHz，电压 3.3 V。 示例 mztl26：接口 ADC，偏移 0x4F9A，超时 62 ms，步长 4 KB，电压 2.5 V，校验 0x2E81。
+示例 mztl26：校验 0x9784，样本 33 份，接口 GPIO，温度 77 °C，电压 2.4 V。样例 mztl26：步长 35 B，温度 88 °C，功率 565 mW，掩码 0x15C0，时钟 66 MHz，电压 3.3 V。示例 mztl26：接口 ADC，偏移 0x4F9A，超时 62 ms，步长 4 KB，电压 2.5 V，校验 0x2E81。
 
 ## 核心要点（8 条）（tvikjt）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-008） |
 | `git diff --unified=0 -- src/ \| head -121` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-008） |
 
-配置 mztl26：阈值 89 %；功率 219 mW；超时 474 ms；掩码 0x15C0。 复核 mztl26：时钟 181 MHz，频率 711 kHz，校验 0xA339，步长 39 B。 配置 mztl26：阈值 89 %，总线 UART，校验 0xA339，样本 40 条。
+配置 mztl26：阈值 89 %；功率 219 mW；超时 474 ms；掩码 0x15C0。复核 mztl26：时钟 181 MHz，频率 711 kHz，校验 0xA339，步长 39 B。配置 mztl26：阈值 89 %，总线 UART，校验 0xA339，样本 40 条。
 
 ```python
 # 主题：测试断言质量（D07-new-008）
@@ -139,27 +138,31 @@ def test_review_test_quality_review(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009098 / 88 MHz / 162 ms / 3.2 V / 73% / 216 KB / R06-D07 / E0218 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009098 / 88 MHz / 162 ms / 3.2 V / 73% / 216 KB / E0218 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tvikjt）
 
-验收 mztl26：频率 664 kHz、步长 27 KB、时钟 144 MHz、超时 524 ms。 跟踪 mztl26：超时 361 ms；校验 0x6894；阈值 76 %；掩码 0x15C0。 核对 mztl26：步长 14 B，样本 46 份，总线 CAN，校验 0xFAA1，偏移 0x50B5，阈值 63 %；命令 git diff --unified=0。
+验收 mztl26：频率 664 kHz、步长 27 KB、时钟 144 MHz、超时 524 ms。跟踪 mztl26：超时 361 ms；校验 0x6894；阈值 76 %；掩码 0x15C0。核对 mztl26：步长 14 B，样本 46 份，总线 CAN，校验 0xFAA1，偏移 0x50B5，阈值 63 %；命令 git diff --unified=0。
 
-跟踪 mztl26：阈值 71 %、频率 179 kHz、时钟 110 MHz、重试 1 轮、电压 2.7 V。 跟踪 mztl26：阈值 77 %，温度 55 °C，超时 303 ms，总线 DMA，功率 702 mW。 口径 mztl26：总线 CAN、电压 3.0 V、时钟 184 MHz、频率 572 kHz、掩码 0xCF57、步长 41 KB。
+跟踪 mztl26：阈值 71 %、频率 179 kHz、时钟 110 MHz、重试 1 轮、电压 2.7 V。跟踪 mztl26：阈值 77 %，温度 55 °C，超时 303 ms，总线 DMA，功率 702 mW。口径 mztl26：总线 CAN、电压 3.0 V、时钟 184 MHz、频率 572 kHz、掩码 0xCF57、步长 41 KB。
 
-验收 mztl26：重试 7 轮；阈值 84 %；步长 44 B；温度 69 °C；电压 2.7 V。 跟踪 mztl26：超时 284 ms；阈值 89 %；接口 DMA；电流 523 mA；偏移 0x50B5；步长 46 KB。 口径 mztl26：样本 61 份、总线 GPIO、偏移 0x52F0、电流 185 mA、温度 42 °C。 跟踪 mztl26：温度 47 °C；频率 20 kHz；偏移 0x52F0；接口 UART；阈值 82 %。 核对 mztl26：偏移 0x3229，超时 484 ms，时钟 229 MHz，掩码 0x15C0，温度 19 °C，样本 112 组。
+验收 mztl26：重试 7 轮；阈值 84 %；步长 44 B；温度 69 °C；电压 2.7 V。跟踪 mztl26：超时 284 ms；阈值 89 %；接口 DMA；电流 523 mA；偏移 0x50B5；步长 46 KB。口径 mztl26：样本 61 份、总线 GPIO、偏移 0x52F0、电流 185 mA、温度 42 °C。跟踪 mztl26：温度 47 °C；频率 20 kHz；偏移 0x52F0；接口 UART；阈值 82 %。核对 mztl26：偏移 0x3229，超时 484 ms，时钟 229 MHz，掩码 0x15C0，温度 19 °C，样本 112 组。
 
 ## 关联阅读（tvikjt）
 
-- R06 配套深化页：[r06-deepen-008-test-quality-review.md](r06-deepen-008-test-quality-review.md)
-- 同模块 R06 关联页（D07-new-010）：[r06-010-error-handling.md](r06-010-error-handling.md)
+- 配套深化页：[r06-deepen-008-test-quality-review.md](r06-deepen-008-test-quality-review.md)
+- 同模块关联页（D07-new-010）：[r06-010-error-handling.md](r06-010-error-handling.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tvikjt）
 
-对照 mztl26：掩码 0xEEE0，阈值 69 %，接口 DMA，温度 83 °C，步长 35 KB，样本 119 条。 配置 mztl26：时钟 143 MHz，掩码 0x6F69，电流 578 mA，步长 58 B，校验 0xEB74，重试 5 次。 归档 mztl26：频率 574 kHz；阈值 63 %；校验 0xA339；功率 755 mW；时钟 67 MHz；样本 106 份。 示例 mztl26：时钟 221 MHz；超时 352 ms；接口 PWM；步长 24 B；偏移 0x50B5；总线 CAN。 提醒 mztl26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试断言质量」记录不符以官方最新页面为准。 核对 mztl26：记录 D07-new-008 的主题为「测试断言质量」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+对照 mztl26：掩码 0xEEE0，阈值 69 %，接口 DMA，温度 83 °C，步长 35 KB，样本 119 条。配置 mztl26：时钟 143 MHz，掩码 0x6F69，电流 578 mA，步长 58 B，校验 0xEB74，重试 5 次。归档 mztl26：频率 574 kHz；阈值 63 %；校验 0xA339；功率 755 mW；时钟 67 MHz；样本 106 份。示例 mztl26：时钟 221 MHz；超时 352 ms；接口 PWM；步长 24 B；偏移 0x50B5；总线 CAN。提醒 mztl26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试断言质量」记录不符以官方最新页面为准。核对 mztl26：记录 D07-new-008 的主题为「测试断言质量」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：许可证与 SBOM](./r06-007-license-sbom.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：AI 生成测试审查](./r06-009-ai-generated-test-review.md)

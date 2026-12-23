@@ -1,12 +1,10 @@
 ---
 title: "深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1 清 0）"
-description: "深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1 清 0）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "w1c-flag"]
+description: "深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1 清 0）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "w1c-flag"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-012-d17-contract-schema.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1 清 0）
 
-复核 pudz47：步长 6 B；接口 I2C；频率 21 kHz；时钟 227 MHz。 跟踪 pudz47：接口 UART；校验 0x0FBF；电压 2.3 V；阈值 89 %；总线 GPIO；超时 70 ms；主题 深化实测：W1C 中断标志清除语义主机模型嵌入式测试 / 寄存器写 1 清 0。 验收 pudz47：步长 22 B，校验 0x0FBF，超时 147 ms，电流 55 mA。
+复核 pudz47：步长 6 B；接口 I2C；频率 21 kHz；时钟 227 MHz。跟踪 pudz47：接口 UART；校验 0x0FBF；电压 2.3 V；阈值 89 %；总线 GPIO；超时 70 ms；主题深化实测：W1C 中断标志清除语义主机模型嵌入式测试 / 寄存器写 1 清 0。验收 pudz47：步长 22 B，校验 0x0FBF，超时 147 ms，电流 55 mA。
 
 ## 适用范围与核验口径（jvuzpe）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 pudz47：功率 737 mW，总线 UART，时钟 124 MHz，校验 0x88C0，电压 3.2 V，温度 37 °C。 复核 pudz47：温度 62 °C，样本 115 份，超时 379 ms，电压 2.5 V，掩码 0x3BF5。 归档 pudz47：频率 716 kHz；电流 896 mA；超时 279 ms；样本 90 份；温度 45 °C。
+样例 pudz47：功率 737 mW，总线 UART，时钟 124 MHz，校验 0x88C0，电压 3.2 V，温度 37 °C。复核 pudz47：温度 62 °C，样本 115 份，超时 379 ms，电压 2.5 V，掩码 0x3BF5。归档 pudz47：频率 716 kHz；电流 896 mA；超时 279 ms；样本 90 份；温度 45 °C。
 
 ## 核心要点（8 条）（jvuzpe）
 
 1. 【w1c-flag】进入目录 /tmp/opencode/ai_r06_cases/w1c-flag，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（CAN / 25 ms / 核验日期：2026-12-17）（D17-deepen-012）
-2. 缺陷与修复：首版用 reg | flags 或 reg & flags 清标志，前者不清、后者误清未触发位。 修复做法：写 1 清 0（W1C）语义为 reg & ~flags，仅清除指定已置位标志，保留其余位。（CAN / 32 ms / 核验日期：2026-12-17）（D17-deepen-012）
+2. 缺陷与修复：首版用 reg | flags 或 reg & flags 清标志，前者不清、后者误清未触发位。修复做法：写 1 清 0（W1C）语义为 reg & ~flags，仅清除指定已置位标志，保留其余位。（CAN / 32 ms / 核验日期：2026-12-17）（D17-deepen-012）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（DMA / 39 ms / 核验日期：2026-12-17）（D17-deepen-012）
 4. diff 统计：+2/-1 行，hunks=1，源码 3 行、测试 18 行（PWM / 46 ms / 核验日期：2026-12-17）（D17-deepen-012）
 5. 耗时（本机墙钟）：修复前 40.33 ms、修复后 40.37 ms，合计 80.70 ms，复跑结果与记录一致（I2C / 53 ms / 核验日期：2026-12-17）（D17-deepen-012）
 6. 费用口径：输入估算 193 token、输出估算 67 token，按示例单价折算 USD 0.000139；估算非实际账单（UART / 60 ms / 核验日期：2026-12-17）（D17-deepen-012）
-7. 环境：w1c-flag · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · Node ；记录 seed=127，测试元数据 ｛"target": "clear_w1c(reg, flags)", "semantics": "W1C", "example": "0xFF & ~0x01 = 0xFE"｝（ADC / 67 ms / 核验日期：2026-12-17）（D17-deepen-012）
+7. 环境：w1c-flag · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · Node；记录 seed=127，测试元数据 ｛"target": "clear_w1c(reg, flags)", "semantics": "W1C", "example": "0xFF & ~0x01 = 0xFE"｝（ADC / 67 ms / 核验日期：2026-12-17）（D17-deepen-012）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（SPI / 74 ms / 核验日期：2026-12-17）（D17-deepen-012）
 
 ## 实战命令与代码（jvuzpe）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-012） |
 | `cd /tmp/opencode/ai_r06_cases/w1c-flag && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-012） |
 
-样例 pudz47：掩码 0x1351；电压 3.3 V；偏移 0xDA5A；校验 0x88C0；样本 73 组；重试 7 轮。 配置 pudz47：总线 PWM，功率 667 mW，接口 ADC，电流 562 mA，偏移 0x460A，温度 35 °C。 归档 pudz47：温度 52 °C，步长 12 KB，阈值 66 %，样本 28 份，时钟 169 MHz。
+样例 pudz47：掩码 0x1351；电压 3.3 V；偏移 0xDA5A；校验 0x88C0；样本 73 组；重试 7 轮。配置 pudz47：总线 PWM，功率 667 mW，接口 ADC，电流 562 mA，偏移 0x460A，温度 35 °C。归档 pudz47：温度 52 °C，步长 12 KB，阈值 66 %，样本 28 份，时钟 169 MHz。
 
 ```bash
 #!/usr/bin/env bash
@@ -167,31 +165,35 @@ def t_preserve_partial(): assert impl.clear_w1c(0xB7, 0x03) == 0xB4
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000704B / 72 MHz / 85 ms / 3.4 V / 69% / 139 KB / R06-D17 / E0949 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000704B / 72 MHz / 85 ms / 3.4 V / 69% / 139 KB / E0949 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jvuzpe）
 
-口径 pudz47：温度 47 °C，阈值 76 %，样本 38 份，步长 12 B，频率 603 kHz。 记录 pudz47：重试 6 轮，校验 0x0FBF，功率 91 mW，温度 40 °C，样本 44 条。 样例 pudz47：电流 600 mA、步长 14 KB、样本 101 条、接口 I2C、时钟 148 MHz、频率 482 kHz；命令 python3 test_impl.py。
+口径 pudz47：温度 47 °C，阈值 76 %，样本 38 份，步长 12 B，频率 603 kHz。记录 pudz47：重试 6 轮，校验 0x0FBF，功率 91 mW，温度 40 °C，样本 44 条。样例 pudz47：电流 600 mA、步长 14 KB、样本 101 条、接口 I2C、时钟 148 MHz、频率 482 kHz；命令 python3 test_impl.py。
 
-样例 pudz47：电压 2.4 V，偏移 0x4096，超时 48 ms，功率 362 mW。 核对 pudz47：电流 319 mA；总线 UART；样本 35 份；功率 265 mW；掩码 0x3BF5；接口 I2C。 配置 pudz47：总线 SPI；偏移 0x4096；温度 52 °C；超时 72 ms；步长 48 B；功率 138 mW。
+样例 pudz47：电压 2.4 V，偏移 0x4096，超时 48 ms，功率 362 mW。核对 pudz47：电流 319 mA；总线 UART；样本 35 份；功率 265 mW；掩码 0x3BF5；接口 I2C。配置 pudz47：总线 SPI；偏移 0x4096；温度 52 °C；超时 72 ms；步长 48 B；功率 138 mW。
 
-验收 pudz47：掩码 0x1351；时钟 208 MHz；阈值 83 %；频率 449 kHz；温度 57 °C。 样例 pudz47：校验 0xDF16，掩码 0x0715，超时 592 ms，时钟 11 MHz，阈值 74 %。 对照 pudz47：阈值 62 %，电压 2.6 V，总线 I2C，掩码 0x6397，偏移 0x460A，频率 765 kHz。 复核 pudz47：超时 449 ms，电压 3.0 V，掩码 0xE6BE，阈值 58 %。 样例 pudz47：重试 7 次；总线 PWM；步长 61 KB；电流 842 mA；掩码 0x3BF5；频率 283 kHz。
+验收 pudz47：掩码 0x1351；时钟 208 MHz；阈值 83 %；频率 449 kHz；温度 57 °C。样例 pudz47：校验 0xDF16，掩码 0x0715，超时 592 ms，时钟 11 MHz，阈值 74 %。对照 pudz47：阈值 62 %，电压 2.6 V，总线 I2C，掩码 0x6397，偏移 0x460A，频率 765 kHz。复核 pudz47：超时 449 ms，电压 3.0 V，掩码 0xE6BE，阈值 58 %。样例 pudz47：重试 7 次；总线 PWM；步长 61 KB；电流 842 mA；掩码 0x3BF5；频率 283 kHz。
 
 ## 关联阅读（jvuzpe）
 
-- R06 基础页：[r06-012-d17-contract-schema.md](r06-012-d17-contract-schema.md)
-- 同模块 R06 关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
+- 基础页：[r06-012-d17-contract-schema.md](r06-012-d17-contract-schema.md)
+- 同模块关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ewu99：样本 47 条，阈值 76%，超时 56 ms，校验 0x01C7，ADC 总线 41 MHz，主题 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。 记录 ewu99：样本 35 条，阈值 64%，超时 278 ms，校验 0x05BE，SPI 总线 115 MHz，主题 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。 记录 ewu99：样本 63 条，阈值 71%，超时 212 ms，校验 0x0584，ADC 总线 234 MHz，主题 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。 记录 ewu99：样本 90 条，阈值 94%，超时 347 ms，校验 0x0D86，UART 总线 209 MHz，主题 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。 记录 ewu99：样本 75 条，阈值 90%，超时 341 ms，校验 0x0057，PWM 总线 220 MHz，主题 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。 记录 ewu99：样本 33 条，阈值 73%，超时 175 ms，校验 0x0089，ADC 总线 219 MHz，主题 深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。
+记录 ewu99：样本 47 条，阈值 76%，超时 56 ms，校验 0x01C7，ADC 总线 41 MHz，主题深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。记录 ewu99：样本 35 条，阈值 64%，超时 278 ms，校验 0x05BE，SPI 总线 115 MHz，主题深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。记录 ewu99：样本 63 条，阈值 71%，超时 212 ms，校验 0x0584，ADC 总线 234 MHz，主题深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。记录 ewu99：样本 90 条，阈值 94%，超时 347 ms，校验 0x0D86，UART 总线 209 MHz，主题深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。记录 ewu99：样本 75 条，阈值 90%，超时 341 ms，校验 0x0057，PWM 总线 220 MHz，主题深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。记录 ewu99：样本 33 条，阈值 73%，超时 175 ms，校验 0x0089，ADC 总线 219 MHz，主题深化实测：W1C 中断标志清除语义主机模型（嵌入式测试 / 寄存器写 1，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jvuzpe）
 
-口径 pudz47：阈值 79 %、电压 3.1 V、步长 9 KB、频率 591 kHz、掩码 0x3BF5。 验收 pudz47：频率 544 kHz、超时 78 ms、样本 12 份、电流 250 mA、偏移 0x460A。 复核 pudz47：温度 80 °C；功率 518 mW；阈值 93 %；超时 388 ms；总线 I2C。 归档 pudz47：重试 5 次；时钟 123 MHz；频率 379 kHz；样本 25 份；电压 3.4 V；电流 48 mA。 提醒 pudz47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：W1C 中断标志清除语义主机模型嵌入式测试 / 寄存器写 1 清 0」记录不符以官方最新页面为准。 核对 pudz47：记录 D17-deepen-012 的主题为「深化实测：W1C 中断标志清除语义主机模型嵌入式测试 / 寄存器写 1 清 0」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+口径 pudz47：阈值 79 %、电压 3.1 V、步长 9 KB、频率 591 kHz、掩码 0x3BF5。验收 pudz47：频率 544 kHz、超时 78 ms、样本 12 份、电流 250 mA、偏移 0x460A。复核 pudz47：温度 80 °C；功率 518 mW；阈值 93 %；超时 388 ms；总线 I2C。归档 pudz47：重试 5 次；时钟 123 MHz；频率 379 kHz；样本 25 份；电压 3.4 V；电流 48 mA。提醒 pudz47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：W1C 中断标志清除语义主机模型嵌入式测试 / 寄存器写 1 清 0」记录不符以官方最新页面为准。核对 pudz47：记录 D17-deepen-012 的主题为「深化实测：W1C 中断标志清除语义主机模型嵌入式测试 / 寄存器写 1 清 0」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-011-d17-rtos-priority](./r06-deepen-011-d17-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-013-d17-dma-align](./r06-deepen-013-d17-dma-align.md)

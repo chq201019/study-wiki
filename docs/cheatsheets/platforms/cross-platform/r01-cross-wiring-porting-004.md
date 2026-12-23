@@ -1,15 +1,13 @@
 ---
-title: "跨平台模块接线 移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 · R01-004）"
-description: "跨平台模块接线 移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 与 各平台 SDK I2C/SPI/UART/ADC API。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台模块接线移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）"
+description: "跨平台模块接线移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派与各平台 SDK I2C/SPI/UART/ADC API。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台模块接线 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 / 各平台 SDK I2C/SPI/UART/ADC API"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台模块接线 移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 · R01-004）
+# 跨平台模块接线移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）
 
-> **适用型号/版本**：跨平台模块接线（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）｜ **SDK/工具链**：各平台 SDK I2C/SPI/UART/ADC API ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台模块接线（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）｜ **SDK/工具链**：各平台 SDK I2C/SPI/UART/ADC API ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ idf.py save-defconfig && idf.py menuconfig
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 跨平台模块接线「从 RP2040 迁到 ESP32-S3：中断与定时器」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立跨平台模块接线「从 RP2040 迁到 ESP32-S3：中断与定时器」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：**GPIO 上电默认态与输出驱动**：源（RP2040）RP2040 上电默认：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V；输出能力见数据手册；目标（ESP32-S3）ESP32-S3 上电默认：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；USB D-/D+ 为。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台模块接线 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台模块接线对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 RP2040 迁到 ESP32-S3）
 
@@ -109,3 +107,7 @@ idf.py save-defconfig && idf.py menuconfig
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-wiring-porting-002](./r01-cross-wiring-porting-002.md)
+
+---
+
+**上一篇**：[跨平台模块接线移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/S](./r01-cross-wiring-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设](./r01-cross-wiring-porting-005.md)

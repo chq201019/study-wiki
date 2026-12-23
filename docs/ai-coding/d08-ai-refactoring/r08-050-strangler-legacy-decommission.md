@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：渐进式替换（Strangler）·旧路径下线条件与清理"
-description: "渐进式替换（Strangler）：旧路径下线条件与清理：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "strangler", "legacy-decommission"]
+title: " 重构迁移：渐进式替换（Strangler）·旧路径下线条件与清理"
+description: "渐进式替换（Strangler）：旧路径下线条件与清理：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "legacy-decommission"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "渐进式替换（Strangler）"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：渐进式替换（Strangler）·旧路径下线条件与清理
+# 重构迁移：渐进式替换（Strangler）·旧路径下线条件与清理
 
-验收 bgfl57 复跑 特性开关 检查，输出 总线 I2C、并发 21 任务 / 缓冲 202 KB，电压 2.5 V。 演练 bgfl57 围绕 采样率 与 迁移批次 核对：耗时 233 ms / 用例 64 条；并队列 64 项；另种子 85872；并功率 1146 mW；漏报率 3 %。 核对 D08-N050 bgfl57 的 测试断言 结论：样本 564 组；电压 2.2 V，且超时 1624 ms；并芯片 RP2040 133 MHz。
+验收 bgfl57 复跑特性开关检查，输出总线 I2C、并发 21 任务 / 缓冲 202 KB，电压 2.5 V。演练 bgfl57 围绕采样率与迁移批次核对：耗时 233 ms / 用例 64 条；并队列 64 项；另种子 85872；并功率 1146 mW；漏报率 3 %。核对 D08-N050 bgfl57 的测试断言结论：样本 564 组；电压 2.2 V，且超时 1624 ms；并芯片 RP2040 133 MHz。
 
 ## 适用范围与核验口径（bgfl57）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 bgfl57：本页「渐进式替换（Strangler）：旧路径下线条件与清理」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N050 记录不符，以官方最新页面为准并登记差异。 围绕 输出格式 与 分步提交，复核 bgfl57 留档 芯片 STM32G4 170 MHz / 电流 2228 mA / 采样率 99 kHz；线程 RGB565。 基线 bgfl57 在版本核验审查中记录 掩码 0x8945、用例 17 个；频率分频 185；芯片 nRF52840 64 MHz、电压 11.7 V，重试 8 次。
+提醒 bgfl57：本页「渐进式替换（Strangler）：旧路径下线条件与清理」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N050 记录不符，以官方最新页面为准并登记差异。围绕输出格式与分步提交，复核 bgfl57 留档芯片 STM32G4 170 MHz / 电流 2228 mA / 采样率 99 kHz；线程 RGB565。基线 bgfl57 在版本核验审查中记录掩码 0x8945、用例 17 个；频率分频 185；芯片 nRF52840 64 MHz、电压 11.7 V，重试 8 次。
 
 ## 核心要点（8 条）（bgfl57）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N050） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N050） |
 
-审查 bgfl57 锁定 误差 154 ppm；线程 RGB565，缓冲 310 byte、用例 73 条，步长 2542 B、漏报率 5 %；电压 24.6 V 并回写 日志字段。 拆解 bgfl57 对 日志字段 设置阈值并记录 超时 1466 ms，同时采样率 23 Hz；另分辨率 x480、芯片 MSP430F5529；另依赖 7 个。 在输出格式步骤中，落地 bgfl57 先固定 频率 57 MHz；用例 81 个；并版本 v7.5.2，同时误报率 10 %；帧率 79 fps；总线 CSI、超时 1186 ms 再登记 调用图。
+审查 bgfl57 锁定误差 154 ppm；线程 RGB565，缓冲 310 byte、用例 73 条，步长 2542 B、漏报率 5 %；电压 24.6 V 并回写日志字段。拆解 bgfl57 对日志字段设置阈值并记录超时 1466 ms，同时采样率 23 Hz；另分辨率 x480、芯片 MSP430F5529；另依赖 7 个。在输出格式步骤中，落地 bgfl57 先固定频率 57 MHz；用例 81 个；并版本 v7.5.2，同时误报率 10 %；帧率 79 fps；总线 CSI、超时 1186 ms 再登记调用图。
 
 ```diff
 @@ router.py @@
@@ -72,12 +71,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-N050 | 主题 旧路径下线条件与清理 | 批次 渐进式替换（Strangler） | 样本 56 | 阈值 73%
+#  重构迁移：D08-N050 | 主题 旧路径下线条件与清理 | 批次 渐进式替换（Strangler） | 样本 56 | 阈值 73%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：旧路径下线条件与清理（D08-N050）
+#  测试保护网与双轨验证：旧路径下线条件与清理（D08-N050）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-legacy-decommission_baseline.txt
 pytest -q -k legacy_decommission_56 --junitxml=reports/strangler-legacy-decommission_before.xml
@@ -88,7 +87,7 @@ echo "test net PASS D08-N050"
 ```
 
 ```yaml
-# R08 回滚方案：旧路径下线条件与清理（D08-N050）
+#  回滚方案：旧路径下线条件与清理（D08-N050）
 rollback:
   flag: "feature_flag_legacy_decommission"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（bgfl57）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 旧路径下线条件与清理；页面类型 新写；核验日期 2026-12-17（0x0A8F / 0x4003BBD8 / 241 ms / 2.0 V / PWM / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 44 MHz / 30 mA / 256 mW / 25 ppm / 56 °C / 23 bit / 244 byte / 80 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N050）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 旧路径下线条件与清理；页面类型新写；核验日期 2026-12-17（0x0A8F / 0x4003BBD8 / 241 ms / 2.0 V / PWM / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 44 MHz / 30 mA / 256 mW / 25 ppm / 56 °C / 23 bit / 244 byte / 80 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N050）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 56 条，记录 reports/strangler-legacy-decommission_before.xml（0x06B1 / 0x4000AF54 / 14 ms / 2.1 V / DMA / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 45 MHz / 33 mA / 263 mW / 26 ppm / 61 °C / 24 bit / 245 byte / 81 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N050）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0AA5 / 0x4002B990 / 27 ms / 2.2 V / CAN / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 46 MHz / 36 mA / 270 mW / 27 ppm / 66 °C / 25 bit / 246 byte / 82 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N050）
 - **事实 4：** 双轨验证：比对 80 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0EA1 / 0x4002344C / 40 ms / 2.3 V / PDM / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 47 MHz / 39 mA / 277 mW / 28 ppm / 71 °C / 26 bit / 247 byte / 83 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N050）
@@ -180,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080AF / 80 MHz / 185 ms / 3.1 V / 93% / 239 KB / 48 kHz / 16 bit / R08-D08 / E0798 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080AF / 80 MHz / 185 ms / 3.1 V / 93% / 239 KB / 48 kHz / 16 bit / E0798 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bgfl57）
 
-抽检 bgfl57 锁定 重试 1 次，偏移 0x0D5E，地址 0x4002B3E4 / 帧率 35 fps / 芯片 nRF52840 64 MHz；电流 79 mA 并回写 输入边界。 复核 D08-N050 的条目时，bgfl57 与 双轨验证 交叉验证 超时 397 ms，分辨率 x480 | 用例 57 条；并端口 /dev/ttyACM0，帧率 84 fps。 标注 bgfl57 对照 日志字段 与 回滚演练，固化 超时 1507 ms，功率 325 mW / 行号 625 L / 并发 27 通道、阈值 74 %、步长 1577 KB、偏移 0x04D6。
+抽检 bgfl57 锁定重试 1 次，偏移 0x0D5E，地址 0x4002B3E4 / 帧率 35 fps / 芯片 nRF52840 64 MHz；电流 79 mA 并回写输入边界。复核 D08-N050 的条目时，bgfl57 与双轨验证交叉验证超时 397 ms，分辨率 x480 | 用例 57 条；并端口 /dev/ttyACM0，帧率 84 fps。标注 bgfl57 对照日志字段与回滚演练，固化超时 1507 ms，功率 325 mW / 行号 625 L / 并发 27 通道、阈值 74 %、步长 1577 KB、偏移 0x04D6。
 
-按 D08-N050 bgfl57 口径，兼容层 给出 队列 11 条；并帧率 62 fps；并掩码 0x22AA，频率 130 kHz，电压 17.8 V。 溯源 bgfl57 把「渐进式替换（Strangler）：旧路径下线条件」的错误路径拆为可复算项，其中 线程 MJPEG，分辨率 x320；阈值 62 %，功率 1734 mW；芯片 ESP32-S3 240 MHz；用例 39 条 | 偏移 0x04DF。 以 D08-N050 bgfl57 为基线，依赖地图 需满足 缓冲 259 byte、误报率 4 %，同时版本 v1.1.6；用例 42 个，且频率 81 MHz。
+按 D08-N050 bgfl57 口径，兼容层给出队列 11 条；并帧率 62 fps；并掩码 0x22AA，频率 130 kHz，电压 17.8 V。溯源 bgfl57 把「渐进式替换（Strangler）：旧路径下线条件」的错误路径拆为可复算项，其中线程 MJPEG，分辨率 x320；阈值 62 %，功率 1734 mW；芯片 ESP32-S3 240 MHz；用例 39 条 | 偏移 0x04DF。以 D08-N050 bgfl57 为基线，依赖地图需满足缓冲 259 byte、误报率 4 %，同时版本 v1.1.6；用例 42 个，且频率 81 MHz。
 
-核对 D08-N050 bgfl57 的 版本核验 结论：分辨率 x480、超时 1779 ms / 掩码 0xA30F，并发 13 任务。 在版本核验步骤中，留档 bgfl57 先固定 漏报率 6 %，同时重试 8 轮、队列 42 条，依赖 11 个；另电流 937 mA | 误报率 8 % / 电压 4.6 V 再登记 性能基线。
+核对 D08-N050 bgfl57 的版本核验结论：分辨率 x480、超时 1779 ms / 掩码 0xA30F，并发 13 任务。在版本核验步骤中，留档 bgfl57 先固定漏报率 6 %，同时重试 8 轮、队列 42 条，依赖 11 个；另电流 937 mA | 误报率 8 % / 电压 4.6 V 再登记性能基线。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「旧路径下线条件与清理 / 渐进式替换（Strangler）」，记录号 D08-N050，样本 56 条（D08-N050 / 样本 40 / 阈值 71% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k legacy_decommission_56 --junitxml=reports/strangler-legacy-decommission.xml`（D08-N050 / 样本 57 / 阈值 78% / 核验日期：2026-12-17）。
@@ -204,8 +203,8 @@ rollback:
 
 ## 关联阅读（bgfl57）
 
-- R08 配套深化页：[r08-deepen-050-d08-legacy-decommission-test-net-boost.md](r08-deepen-050-d08-legacy-decommission-test-net-boost.md)
-- 同模块 R08 关联页（D08-N096）：[r08-096-storage-migrate-flash-layout.md](r08-096-storage-migrate-flash-layout.md)
+- 配套深化页：[r08-deepen-050-d08-legacy-decommission-test-net-boost.md](r08-deepen-050-d08-legacy-decommission-test-net-boost.md)
+- 同模块关联页（D08-N096）：[r08-096-storage-migrate-flash-layout.md](r08-096-storage-migrate-flash-layout.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bgfl57）
@@ -215,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：渐进式替换（Strangler）·灰度比例与回退阈值](./r08-049-strangler-canary-percent.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：回滚与双轨验证·git revert 演练与计时](./r08-051-rollback-dual-revert-rehearsal.md)

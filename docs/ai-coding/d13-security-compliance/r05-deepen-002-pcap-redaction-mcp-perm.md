@@ -1,12 +1,10 @@
 ---
 title: "深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发"
-description: "MCP 工具权限与数据外发：围绕「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」补充 LoRa/LoRaWAN 入网与距离排错 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r05", "安全、隐私与合规许可", "深化", "r05-独立深化", "lorawan", "topic/lorawan"]
+description: "MCP 工具权限与数据外发：围绕「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」补充 LoRa/LoRaWAN 入网与距离排错场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d13-security-compliance/r05-002-pcap-redaction.md"
 sources:
   - "Semtech SX1276 产品页 · https://www.semtech.com/products/wireless-rf/lora-connect/sx1276 · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发
+# LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发
 
-「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D13-deepen-002）。 本页按 MCP 工具权限与数据外发 组织：验收命令为 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，通过标准为「脱敏副本 0 命中敏感模式」，核验日期 2026-12-16；算例口径 种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。
+「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D13-deepen-002）。本页按 MCP 工具权限与数据外发组织：验收命令为 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，通过标准为「脱敏副本 0 命中敏感模式」，核验日期 2026-12-16；算例口径种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。
 
 ## 场景锚点与输入事实：深化：LoRa/LoRaWAN…（D13-deepen-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LoRa/LoRaWAN 入网与距离排错 · 记录 D13-deepen-002 |
-| 主题焦点 | MCP 工具权限与数据外发：围绕「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」补充 LoRa/LoRaWAN 入网与距离排错 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D13-deepen-002 |
+| 主题焦点 | MCP 工具权限与数据外发：围绕「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」补充 LoRa/LoRaWAN 入网与距离排错场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D13-deepen-002 |
 | 关键参数/锚点 | EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… · 记录 D13-deepen-002 |
 | 寄存器/环境/约束 | SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）… · 记录 D13-deepen-002 |
 | 主验证命令 | `tshark -r in.pcap -Y 'mqtt.msgtype == 1 \|\| http.authorization'…` · 记录 D13-deepen-002 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D13-deepen-002）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D13-deepen-002）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D13-deepen-002）
-- **事实 9：** 抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D13-deepen-002）
+- **事实 9：** 抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D13-deepen-002）
 - **事实 10：** 种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）（D13-deepen-002）
 
 ## 适用场景与风险边界：深化：LoRa/LoRaWAN…（D13-deepen-002）
 
-页面 D13-deepen-002 以 LoRa/LoRaWAN 入网与距离排错 为中心，不做范围外改动；主线 MCP 工具权限与数据外发，种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。（记录 S3351-6075/1） 每条结论都对应 Semtech SX1276 产品页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D13-deepen-002）。（记录 S3351-6075/2）
+页面 D13-deepen-002 以 LoRa/LoRaWAN 入网与距离排错为中心，不做范围外改动；主线 MCP 工具权限与数据外发，种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。（记录 S3351-6075/1） 每条结论都对应 Semtech SX1276 产品页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D13-deepen-002）。（记录 S3351-6075/2）
 
-复核清单第 D13-deepen-002 项：典型故障现象：上报距离只有 200 m（编号 S3351-6075）。 围绕 D13-deepen-002，日志样例：I (1200) lorawan: JoinRequest DevEUI=... DevNonce=0x1A2B；该条对应记录编号 S3351-6075。 把以下内容写入 D13-deepen-002 的复现记录：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)（S3351-6075）。
+复核清单第 D13-deepen-002 项：典型故障现象：上报距离只有 200 m（编号 S3351-6075）。围绕 D13-deepen-002，日志样例：I (1200) lorawan: JoinRequest DevEUI=... DevNonce=0x1A2B；该条对应记录编号 S3351-6075。把以下内容写入 D13-deepen-002 的复现记录：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)（S3351-6075）。
 
-在 LoRa/LoRaWAN 入网与距离排错 任务里，直接把含凭据 pcap 发群/工单，随后用 D13-deepen-002/S3351-6075 的记录对照预期。 结合 LoRa/LoRaWAN 入网与距离排错 的现场条件，脱敏副本 0 命中敏感模式；在 D13-deepen-002 中以 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 复验并登记 S3351-6075。 示例值核对行（D13-deepen-002 / S3351-6075）：119 B、CRC16=0xEBE7、-91 dBm、退避 2 s、token 871/591、费用 USD 0.000971。
+在 LoRa/LoRaWAN 入网与距离排错任务里，直接把含凭据 pcap 发群/工单，随后用 D13-deepen-002/S3351-6075 的记录对照预期。结合 LoRa/LoRaWAN 入网与距离排错的现场条件，脱敏副本 0 命中敏感模式；在 D13-deepen-002 中以 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 复验并登记 S3351-6075。示例值核对行（D13-deepen-002 / S3351-6075）：119 B、CRC16=0xEBE7、-91 dBm、退避 2 s、token 871/591、费用 USD 0.000971。
 
-团队复用时把本页的检查清单和模板放入 LoRa/LoRaWAN 入网与距离排错 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。（记录 S3351-6075/3） 最终交付包含：证据包、命令记录、种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971） 的预算说明、风险清单与验收签字。（记录 S3351-6075/4）
+团队复用时把本页的检查清单和模板放入 LoRa/LoRaWAN 入网与距离排错的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。（记录 S3351-6075/3） 最终交付包含：证据包、命令记录、种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971） 的预算说明、风险清单与验收签字。（记录 S3351-6075/4）
 
-记录 D13-deepen-002 的关键前提：pcap 可能在 EAPOL/HTTP Basic/MQTT CONNECT/CoAP 中包含凭据或设备标识。（D13-deepen-002）；对应 S3351-6075 的证据文件（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。 面向 LoRa/LoRaWAN 入网与距离排错，原文件加密存储、限期保存，访问需审批并记录。（D13-deepen-002）；若偏差超阈值，按 D13-deepen-002 的步骤回退（S3351-6075）。 工作底稿里应保留这一条：LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D13-deepen-002）（D13-deepen-002 / S3351-6075）。 对 D13-deepen-002 的预算口径（S3351-6075）：输入 871 token、输出 591 token、折算 USD 0.000971；伴随 0xEBE7/119 B/-91 dBm/2 s 的复算参数。
+记录 D13-deepen-002 的关键前提：pcap 可能在 EAPOL/HTTP Basic/MQTT CONNECT/CoAP 中包含凭据或设备标识。（D13-deepen-002）；对应 S3351-6075 的证据文件（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。面向 LoRa/LoRaWAN 入网与距离排错，原文件加密存储、限期保存，访问需审批并记录。（D13-deepen-002）；若偏差超阈值，按 D13-deepen-002 的步骤回退（S3351-6075）。工作底稿里应保留这一条：LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D13-deepen-002）（D13-deepen-002 / S3351-6075）。对 D13-deepen-002 的预算口径（S3351-6075）：输入 871 token、输出 591 token、折算 USD 0.000971；伴随 0xEBE7/119 B/-91 dBm/2 s 的复算参数。
 
-D13-deepen-002 把「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」当作可验证工程：对象 LoRa/LoRaWAN 入网与距离排错，方法 MCP 工具权限与数据外发，预算口径 种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。（记录 S3351-6075/5） 编号 S3351-6075（D13-deepen-002）的算例条件：CRC16=0xEBE7，帧长 119 B，信号 -91 dBm，重试退避 2 s，预算 871+591 token（USD 0.000971）。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LoRa/LoRaWAN 入网与距离排错 故障先读本页清单避免重复踩坑（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。（记录 S3351-6075/6）
+D13-deepen-002 把「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」当作可验证工程：对象 LoRa/LoRaWAN 入网与距离排错，方法 MCP 工具权限与数据外发，预算口径种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。（记录 S3351-6075/5） 编号 S3351-6075（D13-deepen-002）的算例条件：CRC16=0xEBE7，帧长 119 B，信号 -91 dBm，重试退避 2 s，预算 871+591 token（USD 0.000971）。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LoRa/LoRaWAN 入网与距离排错故障先读本页清单避免重复踩坑（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。（记录 S3351-6075/6）
 
-记录 D13-deepen-002 的关键前提：SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D13-deepen-002）；对应 S3351-6075 的证据文件（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。 针对 MCP 工具权限与数据外发 的落地：抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D13-deepen-002）；把 D13-deepen-002 的判定结果写入 S3351-6075。 复核 D13-deepen-002 时逐字确认：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8 symbol；发射功率典型 14 dBm（按地区规范）（S3351-6075）。
+记录 D13-deepen-002 的关键前提：SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D13-deepen-002）；对应 S3351-6075 的证据文件（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。针对 MCP 工具权限与数据外发的落地：抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D13-deepen-002）；把 D13-deepen-002 的判定结果写入 S3351-6075。复核 D13-deepen-002 时逐字确认：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8 symbol；发射功率典型 14 dBm（按地区规范）（S3351-6075）。
 
 ## 关键结论与口径（8 条）（D13-deepen-002）
 
-1. **范围与完成定义。** 处理「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」时先固定完成定义：以 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 复跑并满足「脱敏副本 0 命中敏感模式」，改动范围限定在 LoRa/LoRaWAN 入网与距离排错，不顺手修改无关模块。 记录 D13-deepen-002：对象 LoRa/LoRaWAN 入网与距离排错，方法 MCP 工具权限与数据外发，验收命令 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。 本页输入标识 pcap-redaction-mcp-perm，来源锚点 Semtech SX1276 产品页，算例/预算 种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971） 仅用于说明计算口径。 核验口径 D13-deepen-002：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D13-deepen-002：先执行 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 脱敏副本 0 命中敏感模式 与异常路径；保留 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D13-deepen-002）：脱敏副本 0 命中敏感模式；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D13-deepen-002）：直接把含凭据 pcap 发群/工单；次级风险 脱敏只改文件名。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D13-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D13-deepen-002）：下次重跑 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」时先固定完成定义：以 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 复跑并满足「脱敏副本 0 命中敏感模式」，改动范围限定在 LoRa/LoRaWAN 入网与距离排错，不顺手修改无关模块。记录 D13-deepen-002：对象 LoRa/LoRaWAN 入网与距离排错，方法 MCP 工具权限与数据外发，验收命令 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。本页输入标识 pcap-redaction-mcp-perm，来源锚点 Semtech SX1276 产品页，算例/预算种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971） 仅用于说明计算口径。核验口径 D13-deepen-002：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D13-deepen-002：先执行 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖脱敏副本 0 命中敏感模式与异常路径；保留 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D13-deepen-002）：脱敏副本 0 命中敏感模式；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D13-deepen-002）：直接把含凭据 pcap 发群/工单；次级风险脱敏只改文件名。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D13-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D13-deepen-002）：下次重跑 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D13-deepen-002）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 MCP 工具权限与数据外发 的路径改写后执行，输出与版本需保存到证据目录（记录 D13-deepen-002）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与 MCP 工具权限与数据外发的路径改写后执行，输出与版本需保存到证据目录（记录 D13-deepen-002）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存——MCP 工具权限与数据外发」）。
 
 ```bash
 tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization' -V | head -40
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D13-deepen-002）
 
-- **误区 1：** 把「直接把含凭据 pcap 发群/工单」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D13-deepen-002）。 纠正：脱敏只改文件名（记录 D13-deepen-002）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D13-deepen-002）。 纠正：未设置保留期限（记录 D13-deepen-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 脱敏只改文件名，必须保留失败输出与 diff（D13-deepen-002）。 纠正：BLE 配对 LTK 外泄（记录 D13-deepen-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971） 仅作口径说明，上板需仪器与环境记录（D13-deepen-002）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D13-deepen-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D13-deepen-002）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D13-deepen-002）。
+- **误区 1：** 把「直接把含凭据 pcap 发群/工单」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D13-deepen-002）。纠正：脱敏只改文件名（记录 D13-deepen-002）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D13-deepen-002）。纠正：未设置保留期限（记录 D13-deepen-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖脱敏只改文件名，必须保留失败输出与 diff（D13-deepen-002）。纠正：BLE 配对 LTK 外泄（记录 D13-deepen-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3351 示例：帧长 119 B、CRC16=0xEBE7、RSSI -91 dBm、退避 2 s、输入约 871 token/输出约 591 token（示例单价折算 USD 0.000971） 仅作口径说明，上板需仪器与环境记录（D13-deepen-002）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D13-deepen-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D13-deepen-002）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D13-deepen-002）。
 
 ## 验收核对表（D13-deepen-002）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D13-deepen-002）
 - [ ] 连续 100 帧上报丢包 <2%（D13-deepen-002）
 - [ ] 已保存 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 的原始输出、退出码与版本/日期（2026-12-16…（D13-deepen-002）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D13-deepen-002）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D13-deepen-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D13-deepen-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D13-deepen-002）
 
 ## 相关页面（D13-deepen-002）
 
-- R05 基础页：[r05-002-pcap-redaction.md](r05-002-pcap-redaction.md)
+- 基础页：[r05-002-pcap-redaction.md](r05-002-pcap-redaction.md)
 - 同模块关联：[r05-deepen-011-capture-compliance-handoff.md](r05-deepen-011-capture-compliance-handoff.md)
 - 跨模块阅读 D16：[r05-001-team-network-debug-spec.md](../d16-team-governance/r05-001-team-network-debug-spec.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D13-deepen-002）
 
-以下来源用于「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与…」R05 口径核对（记录 D13-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与…」 口径核对（记录 D13-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-deepen-002）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-deepen-002）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-deepen-002）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-deepen-002）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-deepen-002）
+
+---
+
+**上一篇**：[密钥泄露应急分诊：BLE GATT 实战——抓包/串口命令审批与沙箱](./r05-deepen-001-secret-leak-triage-capture-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[固件/原理图外发控制——面向以太网 PHY的操作与验收——模型路由、上下文窗口与长日志](./r05-deepen-003-firmware-egress-control-routing-context.md)

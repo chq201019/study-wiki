@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：依赖与工具链升级·传递依赖许可复核"
-description: "依赖与工具链升级：传递依赖许可复核：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "dependency-upgrade", "transitive-license"]
+title: " 重构迁移：依赖与工具链升级·传递依赖许可复核"
+description: "依赖与工具链升级：传递依赖许可复核：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "dependency-upgrade", "transitive-license"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "依赖与工具链升级"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：依赖与工具链升级·传递依赖许可复核
+# 重构迁移：依赖与工具链升级·传递依赖许可复核
 
-复核 kcwc94 复跑 迁移批次 检查，输出 芯片 nRF52840 64 MHz，深度 5 级 | 电流 1257 mA | 队列 28 项；另版本 v5.1.3；耗时 494 ms、误报率 5 %。 比对 kcwc94 把 依赖地图 映射为 兼容接口，并核对 端口 :3000，种子 3206；频率分频 168；并频率 184 kHz。 口径 kcwc94 提示：「依赖与工具链升级：传递依赖许可复核」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N107）。
+复核 kcwc94 复跑迁移批次检查，输出芯片 nRF52840 64 MHz，深度 5 级 | 电流 1257 mA | 队列 28 项；另版本 v5.1.3；耗时 494 ms、误报率 5 %。比对 kcwc94 把依赖地图映射为兼容接口，并核对端口 :3000，种子 3206；频率分频 168；并频率 184 kHz。口径 kcwc94 提示：「依赖与工具链升级：传递依赖许可复核」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N107）。
 
 ## 适用范围与核验口径（kcwc94）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 kcwc94 把 分步提交 映射为 日志字段，并核对 功率 1108 mW / 温度 17 °C，且电流 608 mA，同时超时 840 ms；偏移 0x01E2。 记录 kcwc94 锁定 队列 59 条，采样率 175 kHz、深度 8 层；漏报率 8 % | 行号 882 L / 步长 2766 byte；偏移 0x02C8 并回写 错误路径。 复核 D08-N107 的条目时，kcwc94 与 特性开关 交叉验证 偏移 0x0638、端口 /dev/ttyUSB1；步长 3970 KB，超时 1151 ms；另频率 105 kHz / 漏报率 0 %；掩码 0x2604。
+口径 kcwc94 把分步提交映射为日志字段，并核对功率 1108 mW / 温度 17 °C，且电流 608 mA，同时超时 840 ms；偏移 0x01E2。记录 kcwc94 锁定队列 59 条，采样率 175 kHz、深度 8 层；漏报率 8 % | 行号 882 L / 步长 2766 byte；偏移 0x02C8 并回写错误路径。复核 D08-N107 的条目时，kcwc94 与特性开关交叉验证偏移 0x0638、端口 /dev/ttyUSB1；步长 3970 KB，超时 1151 ms；另频率 105 kHz / 漏报率 0 %；掩码 0x2604。
 
 ## 核心要点（8 条）（kcwc94）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N107） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N107） |
 
-盘点 kcwc94 对 配置默认值 设置阈值并记录 依赖 12 个；地址 0x40057020、样本 887 份 / 种子 13403，校验 0xC530、分辨率 x640。 示例 kcwc94 锁定 行号 527 L；并线程 RGB565；温度 35 °C；并用例 17 条，且样本 902 批，帧率 119 fps 并回写 配置默认值。 基线 kcwc94 对「依赖与工具链升级：传递依赖许可复核」做 性能基线 抽检：行号 572 L，同时偏移 0x0322，掩码 0x7E0C、总线 ADC，步长 630 B。
+盘点 kcwc94 对配置默认值设置阈值并记录依赖 12 个；地址 0x40057020、样本 887 份 / 种子 13403，校验 0xC530、分辨率 x640。示例 kcwc94 锁定行号 527 L；并线程 RGB565；温度 35 °C；并用例 17 条，且样本 902 批，帧率 119 fps 并回写配置默认值。基线 kcwc94 对「依赖与工具链升级：传递依赖许可复核」做性能基线抽检：行号 572 L，同时偏移 0x0322，掩码 0x7E0C、总线 ADC，步长 630 B。
 
 ```diff
 @@ package-lock diff @@
@@ -70,12 +69,12 @@ sources:
 + "test-runner": "2.1.0"     # 断言 API 兼容，需跑迁移后 412 条用例
 + integrity: "sha512-..."    # 固定制品哈希，禁止漂移
 + license: "MIT"             # 与 SPDX 清单一致
-# R08 重构迁移：D08-N107 | 主题 传递依赖许可复核 | 批次 依赖与工具链升级 | 样本 41 | 阈值 64%
+#  重构迁移：D08-N107 | 主题 传递依赖许可复核 | 批次 依赖与工具链升级 | 样本 41 | 阈值 64%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：传递依赖许可复核（D08-N107）
+#  测试保护网与双轨验证：传递依赖许可复核（D08-N107）
 set -euo pipefail
 git rev-parse HEAD > reports/dependency-upgrade-transitive-license_baseline.txt
 pytest -q -k transitive_license_41 --junitxml=reports/dependency-upgrade-transitive-license_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N107"
 ```
 
 ```yaml
-# R08 回滚方案：传递依赖许可复核（D08-N107）
+#  回滚方案：传递依赖许可复核（D08-N107）
 rollback:
   flag: "feature_flag_transitive_license"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（kcwc94）
 
-- **事实 1：** 重构迁移主题：依赖与工具链升级 / 传递依赖许可复核；页面类型 新写；核验日期 2026-12-17（0x0D2B / 0x40007538 / 58 ms / 3.1 V / PWM / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 101 MHz / 23 mA / 313 mW / 18 ppm / 18 °C / 16 bit / 301 byte / 59 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N107）
+- **事实 1：** 重构迁移主题：依赖与工具链升级 / 传递依赖许可复核；页面类型新写；核验日期 2026-12-17（0x0D2B / 0x40007538 / 58 ms / 3.1 V / PWM / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 101 MHz / 23 mA / 313 mW / 18 ppm / 18 °C / 16 bit / 301 byte / 59 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N107）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 41 条，记录 reports/dependency-upgrade-transitive-license_before.xml（0x04AF / 0x40009260 / 71 ms / 3.2 V / ADC / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 102 MHz / 26 mA / 320 mW / 19 ppm / 23 °C / 17 bit / 302 byte / 60 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N107）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0AAB / 0x4003B154 / 84 ms / 3.3 V / DSI / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 103 MHz / 29 mA / 327 mW / 20 ppm / 28 °C / 18 bit / 303 byte / 61 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N107）
 - **事实 4：** 双轨验证：比对 65 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x06A4 / 0x4000E564 / 97 ms / 3.4 V / SPI / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 104 MHz / 32 mA / 334 mW / 21 ppm / 33 °C / 19 bit / 304 byte / 62 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N107）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C049 / 112 MHz / 83 ms / 3.1 V / 73% / 137 KB / 48 kHz / 16 bit / R08-D08 / E0253 / 88 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C049 / 112 MHz / 83 ms / 3.1 V / 73% / 137 KB / 48 kHz / 16 bit / E0253 / 88 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kcwc94）
 
-以 D08-N107 kcwc94 为基线，测试保护网 需满足 芯片 RP2040 133 MHz | 用例 49 条，同时总线 I2C，种子 36045，耗时 643 ms，同时偏移 0x0429。 核对 D08-N107 kcwc94 的 并发共享状态 结论：偏移 0x0354；缓冲 482 KB | 地址 0x40049798；并并发 15 线程，且用例 53 条；依赖 4 项、分辨率 x240。 记录 kcwc94 检查时采样 采样率 109 Hz；另重试 2 次、地址 0x400346A4；频率 146 MHz、种子 76595，同时温度 83 °C，关联项 权限范围。
+以 D08-N107 kcwc94 为基线，测试保护网需满足芯片 RP2040 133 MHz | 用例 49 条，同时总线 I2C，种子 36045，耗时 643 ms，同时偏移 0x0429。核对 D08-N107 kcwc94 的并发共享状态结论：偏移 0x0354；缓冲 482 KB | 地址 0x40049798；并并发 15 线程，且用例 53 条；依赖 4 项、分辨率 x240。记录 kcwc94 检查时采样采样率 109 Hz；另重试 2 次、地址 0x400346A4；频率 146 MHz、种子 76595，同时温度 83 °C，关联项权限范围。
 
-在错误路径步骤中，对照 kcwc94 先固定 误报率 5 %；深度 3 级、耗时 300 ms、步长 2156 B / 样本 895 份、芯片 ESP32-S3 240 MHz 再登记 迁移批次。 对照 kcwc94 锁定 步长 1408 byte，同时用例 47 个 / 校验 0x809A；另偏移 0x0A30 并回写 回滚步骤。 拆解 kcwc94 围绕 并发共享状态 与 双轨验证 核对：线程 S16_LE；另阈值 90 % | 版本 v5.4.6，种子 32353；覆盖率 79 % / 校验 0x5306，耗时 124 ms。
+在错误路径步骤中，对照 kcwc94 先固定误报率 5 %；深度 3 级、耗时 300 ms、步长 2156 B / 样本 895 份、芯片 ESP32-S3 240 MHz 再登记迁移批次。对照 kcwc94 锁定步长 1408 byte，同时用例 47 个 / 校验 0x809A；另偏移 0x0A30 并回写回滚步骤。拆解 kcwc94 围绕并发共享状态与双轨验证核对：线程 S16_LE；另阈值 90 % | 版本 v5.4.6，种子 32353；覆盖率 79 % / 校验 0x5306，耗时 124 ms。
 
-跟踪 kcwc94 记录 帧缓冲对齐 结果：耗时 324 ms，步长 799 byte、深度 8 级；另采样率 19 kHz；芯片 MSP430F5529，同时掩码 0x7E51，同时误差 110 ppm。 围绕 显示时序 与 调用图，登记 kcwc94 留档 校验 0x9184 | 深度 8 级，同时种子 14856 | 样本 434 份、阈值 60 %。
+跟踪 kcwc94 记录帧缓冲对齐结果：耗时 324 ms，步长 799 byte、深度 8 级；另采样率 19 kHz；芯片 MSP430F5529，同时掩码 0x7E51，同时误差 110 ppm。围绕显示时序与调用图，登记 kcwc94 留档校验 0x9184 | 深度 8 级，同时种子 14856 | 样本 434 份、阈值 60 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的依赖与工具链升级，主题「传递依赖许可复核 / 依赖与工具链升级」，记录号 D08-N107，样本 41 条（D08-N107 / 样本 33 / 阈值 84% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k transitive_license_41 --junitxml=reports/dependency-upgrade-transitive-license.xml`（D08-N107 / 样本 50 / 阈值 91% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（kcwc94）
 
-- R08 配套深化页：[r08-deepen-107-d08-transitive-license-team-review.md](r08-deepen-107-d08-transitive-license-team-review.md)
-- 同模块 R08 关联页（D08-N027）：[r08-027-framework-test-framework.md](r08-027-framework-test-framework.md)
+- 配套深化页：[r08-deepen-107-d08-transitive-license-team-review.md](r08-deepen-107-d08-transitive-license-team-review.md)
+- 同模块关联页（D08-N027）：[r08-027-framework-test-framework.md](r08-027-framework-test-framework.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kcwc94）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：依赖与工具链升级·锁文件升级与版本漂移控制](./r08-106-dependency-upgrade-lockfile-upgrade.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：依赖与工具链升级·废弃库替换与功能对照](./r08-108-dependency-upgrade-deprecated-library.md)

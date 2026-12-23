@@ -1,15 +1,13 @@
 ---
-title: "ATtiny 外设/寄存器速查表：跨平台低功耗（ATtiny84 · R01-002）"
-description: "ATtiny 外设/寄存器速查表：跨平台低功耗；适用 ATtiny84 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATtiny 外设/寄存器速查表：跨平台低功耗（ATtiny84）"
+description: "ATtiny 外设/寄存器速查表：跨平台低功耗；适用 ATtiny84 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny84 / Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x"
@@ -20,9 +18,9 @@ sources:
   - "ATtiny Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATtiny 外设/寄存器速查表：跨平台低功耗（ATtiny84 · R01-002）
+# ATtiny 外设/寄存器速查表：跨平台低功耗（ATtiny84）
 
-> **适用型号/版本**：ATtiny（代表型号：ATtiny84）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATtiny（代表型号：ATtiny84）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,7 +37,7 @@ sources:
 2. **TWI（I2C）** 寄存器组：TWBR / TWSR / TWAR / TWDR / TWCR；状态码 0x08/0x18/0x40/0x20 等；使用要点：硬件 TWI 主机/从机；100k/400k；START/STOP/ACK 由 TWCR 控制；状态机处理；限制条件：需外部上拉；总线挂死恢复；状态码判断不完整导致死循环；初始化前先确认外设时钟/引脚复用与复位值。
 3. **ADC** — 配置入口 ADMUX / ADCSRA / ADCSRB / ADCH / ADCL / DIDR0；10-bit SAR；通道选择 REFS0/1 与 MUX；预分频 2–128；首次转换需 25 ADC 周期；边界条件：ADC 时钟建议 50–200kHz；AVCC 去耦；高阻信号源需足够采样时间；DIDR 关闭数字输入；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **跨平台 DMA/搬运**：关键寄存器/接口 ESP32 GDMA / STM32 DMA+DMAMUX / RP2040 DMA / nRF EasyDMA / AVR 无 DMA；配置与用法：没有 DMA 的平台用中断/轮询或缓冲；有 DMA 的平台注意缓存一致性与通道映射；易错/边界：软硬件迁移时不能假设有 DMA；用中断/缓冲区实现等价功能并测吞吐。
-5. **睡眠模式** 寄存器组：SMCR（SE/SM2–0）；sleep_mode()/sleep_cpu()；使用要点：Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；限制条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；初始化前先确认外设时钟/引脚复用与复位值。
+5. **睡眠模式** 寄存器组：SMCR（SE/SM2–0）；sleep_mode/sleep_cpu；使用要点：Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；限制条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；初始化前先确认外设时钟/引脚复用与复位值。
 6. **GPIO 端口** — 配置入口 DDRx / PORTx / PINx（x=B/C/D 等）；写 1 到 DDRx 设输出，PORTx 设电平；写 1 到 PINx 翻转输出；读 PINx 读引脚；边界条件：读-改-写指令对 PINx 影响特殊；外部 5V 逻辑；驱动大电流负载需外扩器件；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **调试与编程接口**：关键寄存器/接口 ISP（SPI）/ JTAG（大容量 AVR）/ debugWIRE（部分）/ UPDI（megaAVR 0）；配置与用法：ISP 6-pin；JTAG 4 线；debugWIRE 单线共用 RESET；UPDI 单线；易错/边界：接口互斥/引脚复用；安全熔丝可能禁用某种接口；调试器与目标电压匹配。
 8. **Flash / Bootloader / SPM** 寄存器组：SPMCSR / Boot 区 / 中断向量表；使用要点：Bootloader 位于 Boot 区；应用通过串口/ISP 更新；可选 BOD 复位向量；限制条件：SELFPRGEN 写 Flash；Boot 大小 fuse 配置；中断向量表重定位（IVSEL）；初始化前先确认外设时钟/引脚复用与复位值。
@@ -56,13 +54,13 @@ sources:
 | TWI（I2C） | TWBR / TWSR / TWAR / TWDR / TWCR；状态码 0x08/0x18/0x40/0x20 等 | 硬件 TWI 主机/从机；100k/400k；START/STOP/ACK 由 TWCR 控制；状态机处理 | 需外部上拉；总线挂死恢复；状态码判断不完整导致死循环 |
 | ADC | ADMUX / ADCSRA / ADCSRB / ADCH / ADCL / DIDR0 | 10-bit SAR；通道选择 REFS0/1 与 MUX；预分频 2–128；首次转换需 25 ADC 周期 | ADC 时钟建议 50–200kHz；AVCC 去耦；高阻信号源需足够采样时间；DIDR 关闭数字输入 |
 | 跨平台 DMA/搬运 | ESP32 GDMA / STM32 DMA+DMAMUX / RP2040 DMA / nRF EasyDMA / AVR 无 DMA | 没有 DMA 的平台用中断/轮询或缓冲；有 DMA 的平台注意缓存一致性与通道映射 | 软硬件迁移时不能假设有 DMA；用中断/缓冲区实现等价功能并测吞吐 |
-| 睡眠模式 | SMCR（SE/SM2–0）；sleep_mode()/sleep_cpu() | Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒 | 进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟 |
+| 睡眠模式 | SMCR（SE/SM2–0）；sleep_mode/sleep_cpu | Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒 | 进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟 |
 | GPIO 端口 | DDRx / PORTx / PINx（x=B/C/D 等） | 写 1 到 DDRx 设输出，PORTx 设电平；写 1 到 PINx 翻转输出；读 PINx 读引脚 | 读-改-写指令对 PINx 影响特殊；外部 5V 逻辑；驱动大电流负载需外扩器件 |
 
 ## 命令 / 代码片段
 
 ```c
-/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-attiny-periph-008](./r01-attiny-periph-008.md)
+
+---
+
+**上一篇**：[ATtiny 外设/寄存器速查表：调试与编程接口（ATtiny85）](./r01-attiny-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 外设/寄存器速查表：调试与编程接口（ATtiny2313）](./r01-attiny-periph-003.md)

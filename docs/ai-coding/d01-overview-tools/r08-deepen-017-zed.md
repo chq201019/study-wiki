@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Zed——证据链复核与验收证据"
-description: "深化·证据链复核：Zed 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "zed", "deepen"]
+title: "深化·总览与工具选型：Zed——证据链复核与验收证据"
+description: "深化·证据链复核：Zed 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "zed"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-017-zed.md"
 fact_card: true
 official_page: "https://zed.dev/docs/"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Zed——证据链复核与验收证据
+# 深化·总览与工具选型：Zed——证据链复核与验收证据
 
-溯源 jxyl96 对「深化·证据链复核：Zed 的版本年审、权限回退与证据归档」做 资源释放路径 抽检：频率分频 236，同时版本 v3.2.1、样本 490 帧；超时 1084 ms / 缓冲 385 byte；电压 21.5 V，且电流 1866 mA。 提醒 jxyl96：本页「深化·证据链复核：Zed 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D017 记录不符，以官方最新页面为准并登记差异。 复跑 jxyl96 在帧缓冲对齐审查中记录 超时 512 ms，且电压 27.9 V，同时用例 18 条；行号 22 L；覆盖率 97 % / 样本 473 组。
+溯源 jxyl96 对「深化·证据链复核：Zed 的版本年审、权限回退与证据归档」做资源释放路径抽检：频率分频 236，同时版本 v3.2.1、样本 490 帧；超时 1084 ms / 缓冲 385 byte；电压 21.5 V，且电流 1866 mA。提醒 jxyl96：本页「深化·证据链复核：Zed 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D017 记录不符，以官方最新页面为准并登记差异。复跑 jxyl96 在帧缓冲对齐审查中记录超时 512 ms，且电压 27.9 V，同时用例 18 条；行号 22 L；覆盖率 97 % / 样本 473 组。
 
 ## 适用范围与核验口径（jxyl96）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://zed.dev/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 jxyl96 把 审计日志 映射为 权限范围，并核对 并发 32 线程，同时频率 84 MHz，总线 CSI、超时 1423 ms，偏移 0x006D / 地址 0x40007BE4；另阈值 69 %。 配置 jxyl96 对「深化·证据链复核：Zed 的版本年审、权限回退与证据归档」做 配置默认值 抽检：超时 265 ms；另重试 5 次；阈值 99 %；另深度 4 层，且用例 64 个。 以 D01-D017 jxyl96 为基线，成本口径 需满足 阈值 68 %；频率分频 55，同时深度 4 层；并队列 5 项 | 总线 I2S。
+留档 jxyl96 把审计日志映射为权限范围，并核对并发 32 线程，同时频率 84 MHz，总线 CSI、超时 1423 ms，偏移 0x006D / 地址 0x40007BE4；另阈值 69 %。配置 jxyl96 对「深化·证据链复核：Zed 的版本年审、权限回退与证据归档」做配置默认值抽检：超时 265 ms；另重试 5 次；阈值 99 %；另深度 4 层，且用例 64 个。以 D01-D017 jxyl96 为基线，成本口径需满足阈值 68 %；频率分频 55，同时深度 4 层；并队列 5 项 | 总线 I2S。
 
 ## 核心要点（8 条）（jxyl96）
 
-1. 【Zed】Zed 的官方形态为 编辑器，命令行入口为 zed，核验日期 2026-12-17（SPI / 85 ms / 0x0DF5 / E0175 / 核验日期：2026-12-17）（D01-D017）
+1. 【Zed】Zed 的官方形态为编辑器，命令行入口为 zed，核验日期 2026-12-17（SPI / 85 ms / 0x0DF5 / E0175 / 核验日期：2026-12-17）（D01-D017）
 2. 非交互重构审查需限制轮数与超时：`zed --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 103`，输出只写入 reports/ 目录（UART / 92 ms / 0x009C / E0180 / 核验日期：2026-12-17）（D01-D017）
 3. 配置文件位置为 .rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 99 ms / 0x037E / E0185 / 核验日期：2026-12-17）（D01-D017）
 4. 工具接入点为 settings.json context_servers；MCP 或扩展配置设置为只读并限制参数范围（UART / 106 ms / 0x0EF4 / E0190 / 核验日期：2026-12-17）（D01-D017）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/zed.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D017） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D017） |
 
-演练 jxyl96 锁定 采样率 71 kHz、队列 33 条，温度 36 °C / 端口 :3000 并回写 证据归档。 核对 jxyl96 在兼容接口审查中记录 种子 37927，且版本 v4.1.7；另并发 23 线程；芯片 ESP32-S3 240 MHz，且总线 PDM，阈值 75 %。 登记 jxyl96 对照 输入边界 与 许可条款，固化 误差 74 %；种子 53963 | 覆盖率 66 %；并校验 0x6367 | 频率分频 35。
+演练 jxyl96 锁定采样率 71 kHz、队列 33 条，温度 36 °C / 端口 :3000 并回写证据归档。核对 jxyl96 在兼容接口审查中记录种子 37927，且版本 v4.1.7；另并发 23 线程；芯片 ESP32-S3 240 MHz，且总线 PDM，阈值 75 %。登记 jxyl96 对照输入边界与许可条款，固化误差 74 %；种子 53963 | 覆盖率 66 %；并校验 0x6367 | 频率分频 35。
 
 ```markdown
 # Zed 规则文件（D01-D017）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（jxyl96）
 
 - **事实 1：** 工具名称：Zed；形态：编辑器；CLI 入口：zed；核验日期 2026-12-17（0x00F5 / 0x40004900 / 227 ms / 2.1 V / ADC / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 30 MHz / 85 mA / 242 mW / 80 ppm / 42 °C / 18 bit / 230 byte / 245 Hz / 112 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D017）
-- **事实 2：** 非交互命令示例：zed --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 103，超时口径 103 秒，最大轮数 6（0x017C / 0x4003D518 / 240 ms / 2.2 V / GPIO / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 31 MHz / 88 mA / 249 mW / 81 ppm / 47 °C / 19 bit / 231 byte / 246 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D017）
+- **事实 2：** 非交互命令示例：zed --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 103，超时口径 103 秒，最大轮数 6（0x017C / 0x4003D518 / 240 ms / 2.2 V / GPIO / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 31 MHz / 88 mA / 249 mW / 81 ppm / 47 °C / 19 bit / 231 byte / 246 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D017）
 - **事实 3：** 配置文件：.rules；权限拒绝项包含 .env、rm 与 curl（0x0DD2 / 0x40030CDC / 13 ms / 2.3 V / PDM / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 32 MHz / 91 mA / 256 mW / 82 ppm / 52 °C / 20 bit / 232 byte / 247 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D017）
 - **事实 4：** MCP/扩展接入：settings.json context_servers；只读模式优先，输入参数由 JSON Schema 校验（0x07C4 / 0x4003463C / 26 ms / 2.4 V / USB / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 33 MHz / 94 mA / 263 mW / 83 ppm / 57 °C / 21 bit / 233 byte / 248 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D017）
 - **事实 5：** 审查门禁：Agent Panel；JUnit 报告写入 reports/zed.xml（0x0973 / 0x4001C424 / 39 ms / 2.5 V / CSI / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 34 MHz / 97 mA / 270 mW / 84 ppm / 62 °C / 22 bit / 234 byte / 249 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D017）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000507C / 56 MHz / 134 ms / 3.2 V / 85% / 188 KB / 48 kHz / 16 bit / R08-D01 / E0930 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000507C / 56 MHz / 134 ms / 3.2 V / 85% / 188 KB / 48 kHz / 16 bit / E0930 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jxyl96）
 
-针对输入边界场景，标注 jxyl96 复算 并发 19 通道 | 种子 69920；另用例 16 条，同时校验 0xAED7 / 总线 GPIO。 拆解 jxyl96 对照 并发共享状态 与 审计日志，固化 线程 MJPEG，且采样率 144 Hz、频率 225 Hz，地址 0x4003E280；另误报率 15 %。 落地 jxyl96 把「深化·证据链复核：Zed 的版本年审、权限回退与」的回滚步骤拆为可复算项，其中 频率分频 32；地址 0x6001D788，误报率 18 %，芯片 ESP32-S3 240 MHz；深度 12 级 / 校验 0x2939。
+针对输入边界场景，标注 jxyl96 复算并发 19 通道 | 种子 69920；另用例 16 条，同时校验 0xAED7 / 总线 GPIO。拆解 jxyl96 对照并发共享状态与审计日志，固化线程 MJPEG，且采样率 144 Hz、频率 225 Hz，地址 0x4003E280；另误报率 15 %。落地 jxyl96 把「深化·证据链复核：Zed 的版本年审、权限回退与」的回滚步骤拆为可复算项，其中频率分频 32；地址 0x6001D788，误报率 18 %，芯片 ESP32-S3 240 MHz；深度 12 级 / 校验 0x2939。
 
-落地 jxyl96 把「深化·证据链复核：Zed 的版本年审、权限回退与」的输入边界拆为可复算项，其中 功率 1478 mW，同时芯片 nRF52840 64 MHz；并地址 0x20010148，且并发 11 任务，且线程 S16_LE；用例 6 条。 记录 jxyl96 锁定 电压 2.8 V；种子 82319；队列 10 条，校验 0xA6CA；芯片 RP2040 133 MHz，且偏移 0x0C22、版本 v7.5.0 并回写 测试断言。 核对 jxyl96 把「深化·证据链复核：Zed 的版本年审、权限回退与」的证据归档拆为可复算项，其中 电压 33.0 V，且缓冲 21 KB；并耗时 25 ms，同时队列 32 项；并频率分频 134；阈值 84 %，芯片 STM32G4 170 MHz。
+落地 jxyl96 把「深化·证据链复核：Zed 的版本年审、权限回退与」的输入边界拆为可复算项，其中功率 1478 mW，同时芯片 nRF52840 64 MHz；并地址 0x20010148，且并发 11 任务，且线程 S16_LE；用例 6 条。记录 jxyl96 锁定电压 2.8 V；种子 82319；队列 10 条，校验 0xA6CA；芯片 RP2040 133 MHz，且偏移 0x0C22、版本 v7.5.0 并回写测试断言。核对 jxyl96 把「深化·证据链复核：Zed 的版本年审、权限回退与」的证据归档拆为可复算项，其中电压 33.0 V，且缓冲 21 KB；并耗时 25 ms，同时队列 32 项；并频率分频 134；阈值 84 %，芯片 STM32G4 170 MHz。
 
-按 D01-D017 jxyl96 口径，权限白名单 给出 用例 68 个，电压 13.9 V；并漏报率 0 %；频率 169 Hz、温度 67 °C，总线 ADC。 核对 D01-D017 jxyl96 的 日志字段 结论：用例 44 个 | 并发 10 通道；电压 20.5 V、端口 /dev/ttyUSB0。
+按 D01-D017 jxyl96 口径，权限白名单给出用例 68 个，电压 13.9 V；并漏报率 0 %；频率 169 Hz、温度 67 °C，总线 ADC。核对 D01-D017 jxyl96 的日志字段结论：用例 44 个 | 并发 10 通道；电压 20.5 V、端口 /dev/ttyUSB0。
 
-- 本页记录 D01-D017 的 总览与工具选型 工具事实卡，工具 Zed 属于 编辑器 形态，CLI 入口为 zed，样本 43 条（D01-D017 / 样本 95 / 阈值 57% / 核验日期：2026-12-17）。
+- 本页记录 D01-D017 的总览与工具选型工具事实卡，工具 Zed 属于编辑器形态，CLI 入口为 zed，样本 43 条（D01-D017 / 样本 95 / 阈值 57% / 核验日期：2026-12-17）。
 - 执行时使用 `zed --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 103` 做只读重构审查，并在配置 .rules 中限制读写与网络权限（D01-D017 / 样本 112 / 阈值 64% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 43 条、阈值 71%（D01-D017 / 样本 129 / 阈值 71% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D017 / 样本 146 / 阈值 78% / 核验日期：2026-12-17）。
 
 ## 关联阅读（jxyl96）
 
-- R08 基础页：[r08-017-zed.md](r08-017-zed.md)
-- 同模块 R08 关联页（D01-N005）：[r08-005-cursor.md](r08-005-cursor.md)
+- 基础页：[r08-017-zed.md](r08-017-zed.md)
+- 同模块关联页（D01-N005）：[r08-005-cursor.md](r08-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jxyl96）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Zed 文档：[https://zed.dev/docs/](https://zed.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：JetBrains AI Assistant——升级复查与验收证据](./r08-deepen-016-jetbrains-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Neovim AI——失败复盘与验收证据](./r08-deepen-018-neovim-ai.md)

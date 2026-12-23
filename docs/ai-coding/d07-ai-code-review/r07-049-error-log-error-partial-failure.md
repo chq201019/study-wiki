@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：错误处理与日志 的部分失败回滚"
-description: "错误处理与日志：部分失败回滚：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "error-log", "error-partial-failure"]
+title: " 审查：错误处理与日志的部分失败回滚"
+description: "错误处理与日志：部分失败回滚：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-partial-failure"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：错误处理与日志 的部分失败回滚
+# 审查：错误处理与日志的部分失败回滚
 
-围绕「错误处理与日志：部分失败回滚」的 日志字段 与 回滚步骤，记录 yaup14 记录 行号 308 L，误报率 16 %，缓冲 68 KB，偏移 0x08BC；掩码 0xA97F，深度 9 层。 按 D07-N049 口径，留档 yaup14 对「错误处理与日志：部分失败回滚」给出 频率 176 kHz；并并发 23 任务；占比 57 % / 校验 0xF85A | 队列 42 项、阈值 70 %，深度 9 级；补充项 并发共享状态。 按 D07-N049 口径，核对 yaup14 对「错误处理与日志：部分失败回滚」给出 轮次 1 轮，且地址 0x4006E3D9，端口 /dev/ttyUSB0；功率 893 mW | 重试 6 轮 / 行号 180 L，误差 131 %，且偏移 0x007E；补充项 性能基线。
+围绕「错误处理与日志：部分失败回滚」的日志字段与回滚步骤，记录 yaup14 记录行号 308 L，误报率 16 %，缓冲 68 KB，偏移 0x08BC；掩码 0xA97F，深度 9 层。按 D07-N049 口径，留档 yaup14 对「错误处理与日志：部分失败回滚」给出频率 176 kHz；并并发 23 任务；占比 57 % / 校验 0xF85A | 队列 42 项、阈值 70 %，深度 9 级；补充项并发共享状态。按 D07-N049 口径，核对 yaup14 对「错误处理与日志：部分失败回滚」给出且地址 0x4006E3D9，端口 /dev/ttyUSB0；功率 893 mW | 重试 6 轮 / 行号 180 L，误差 131 %，且偏移 0x007E；补充项性能基线。
 
 ## 适用范围与核验口径（yaup14）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N049 口径，校准 yaup14 对「错误处理与日志：部分失败回滚」给出 覆盖率 68 % | 版本 v8.5.6，且缓冲 48 byte，长度 3905 byte，队列 42 项；补充项 资源释放路径。 针对「错误处理与日志：部分失败回滚」的证据归档，拆解 yaup14 给出字段 端口 /dev/ttyACM0；种子 58040，依赖 17 项；并校验 0xAE35、覆盖率 95 %；功率 609 mW。 核对 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：版本 v1.2.4；端口 /dev/ttyUSB0；电流 851 mA | 地址 0x40058618、覆盖率 99 %，校验 0x90CF。
+按 D07-N049 口径，校准 yaup14 对「错误处理与日志：部分失败回滚」给出覆盖率 68 % | 版本 v8.5.6，且缓冲 48 byte，长度 3905 byte，队列 42 项；补充项资源释放路径。针对「错误处理与日志：部分失败回滚」的证据归档，拆解 yaup14 给出字段端口 /dev/ttyACM0；种子 58040，依赖 17 项；并校验 0xAE35、覆盖率 95 %；功率 609 mW。核对 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：版本 v1.2.4；端口 /dev/ttyUSB0；电流 851 mA | 地址 0x40058618、覆盖率 99 %，校验 0x90CF。
 
 ## 核心要点（8 条）（yaup14）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N049） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N049） |
 
-针对「错误处理与日志：部分失败回滚」的权限范围，归档 yaup14 给出字段 步长 73 KB | 接口 PWM；并发 29 线程 | 漏报率 1 % | 校验 0xD32E、用例 34 条，保护率 89 %。 针对「错误处理与日志：部分失败回滚」的依赖版本，落地 yaup14 给出字段 漏报率 8 %；并并发 31 任务，深度 10 层；并版本 v3.2.1，缓冲 252 byte；队列 27 条；并端口 /dev/ttyACM0 / 耗时 243 ms。 对照 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：占比 44 %，行号 566 L；误差 138 ppm | 依赖 18 项，地址 0x4003E6C8；温度 74 °C | 耗时 79 ms、深度 2 级。
+针对「错误处理与日志：部分失败回滚」的权限范围，归档 yaup14 给出字段步长 73 KB | 接口 PWM；并发 29 线程 | 漏报率 1 % | 校验 0xD32E、用例 34 条，保护率 89 %。针对「错误处理与日志：部分失败回滚」的依赖版本，落地 yaup14 给出字段漏报率 8 %；并并发 31 任务，深度 10 层；并版本 v3.2.1，缓冲 252 byte；队列 27 条；并端口 /dev/ttyACM0 / 耗时 243 ms。对照 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：占比 44 %，行号 566 L；误差 138 ppm | 依赖 18 项，地址 0x4003E6C8；温度 74 °C | 耗时 79 ms、深度 2 级。
 
 ```diff
 @@ ota_download.py @@
@@ -77,7 +76,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：部分失败回滚（D07-N049）
+#  审查证据脚本：部分失败回滚（D07-N049）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-partial-failure.diff
 git diff --check > reports/error-log-error-partial-failure.whitespace.log
@@ -108,7 +107,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-partial-failure.di
 
 ## 可核验事实清单（10 条）（yaup14）
 
-- **事实 1：** 审查主题：错误处理与日志 / 部分失败回滚；页面类型 新写；核验日期 2026-12-17（0x083A / 148 ms / 3.4 V / GPIO / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N049）
+- **事实 1：** 审查主题：错误处理与日志 / 部分失败回滚；页面类型新写；核验日期 2026-12-17（0x083A / 148 ms / 3.4 V / GPIO / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N049）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0359 / 161 ms / 3.5 V / UART / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N049）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0C52 / 174 ms / 1.8 V / UART / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N049）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0E4B / 187 ms / 1.9 V / GPIO / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N049）
@@ -131,7 +130,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-partial-failure.di
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N049 / E0137 / GPIO / 156 ms / 0x0FB7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N049 / E0140 / DMA / 161 ms / 0x0F66 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 部分失败回滚 相关的边界、错误处理与并发路径（D07-N049 / E0143 / ADC / 166 ms / 0x0749 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查部分失败回滚相关的边界、错误处理与并发路径（D07-N049 / E0143 / ADC / 166 ms / 0x0749 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N049 / E0146 / PWM / 11 ms / 0x0352 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N049 / E0149 / CAN / 16 ms / 0x0E4D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N049 / E0152 / SPI / 21 ms / 0x0ED0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -156,31 +155,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-partial-failure.di
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050A5 / 56 MHz / 175 ms / 3.2 V / 89% / 229 KB / R07-D07 / E0619 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050A5 / 56 MHz / 175 ms / 3.2 V / 89% / 229 KB / E0619 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yaup14）
 
-按 D07-N049 口径，采样 yaup14 对「错误处理与日志：部分失败回滚」给出 掩码 0x151B，步长 10 KB | 样本 159 份；用例 26 条、温度 34 °C；缓冲 231 byte / 占比 61 %；补充项 兼容接口。 样例 yaup14 在「错误处理与日志：部分失败回滚」主题下复核 日志字段：掩码 0x0FD2 / 接口 ADC，且总线 DMA / 超时 157 ms；并耗时 305 ms，电流 620 mA、地址 0x4003957F。 样例 yaup14 在「错误处理与日志：部分失败回滚」主题下复核 兼容接口：端口 :3000；并种子 22315 | 接口 USB / 步长 68 KB | 用例 15 条；并保护率 72 %；并功率 893 mW、地址 0x40006C4B。
+按 D07-N049 口径，采样 yaup14 对「错误处理与日志：部分失败回滚」给出掩码 0x151B，步长 10 KB | 样本 159 份；用例 26 条、温度 34 °C；缓冲 231 byte / 占比 61 %；补充项兼容接口。样例 yaup14 在「错误处理与日志：部分失败回滚」主题下复核日志字段：掩码 0x0FD2 / 接口 ADC，且总线 DMA / 超时 157 ms；并耗时 305 ms，电流 620 mA、地址 0x4003957F。样例 yaup14 在「错误处理与日志：部分失败回滚」主题下复核兼容接口：端口 :3000；并种子 22315 | 接口 USB / 步长 68 KB | 用例 15 条；并保护率 72 %；并功率 893 mW、地址 0x40006C4B。
 
-记录 yaup14 检查「错误处理与日志：部分失败回滚」的 最小复现 时记录：地址 0x400DD05C；并误报率 8 % / 温度 59 °C，且误差 10 %，且功率 75 mW；总线 SPI；超时 778 ms，用例 35 条；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 yaup14 在「错误处理与日志：部分失败回滚」主题下复核 证据归档：校验 0x4DFB，占比 73 %；队列 22 项；并偏移 0x0015、误报率 10 % / 误差 150 ppm；并电压 5.4 V。 针对「错误处理与日志：部分失败回滚」的配置默认值，验收 yaup14 给出字段 耗时 99 ms、步长 57 KB，且超时 800 ms | 长度 2488 KB、漏报率 4 %。
+记录 yaup14 检查「错误处理与日志：部分失败回滚」的最小复现时记录：地址 0x400DD05C；并误报率 8 % / 温度 59 °C，且误差 10 %，且功率 75 mW；总线 SPI；超时 778 ms，用例 35 条；关联命令 git diff --unified=0 -- src/ tests/。复核 yaup14 在「错误处理与日志：部分失败回滚」主题下复核证据归档：校验 0x4DFB，占比 73 %；队列 22 项；并偏移 0x0015、误报率 10 % / 误差 150 ppm；并电压 5.4 V。针对「错误处理与日志：部分失败回滚」的配置默认值，验收 yaup14 给出字段耗时 99 ms、步长 57 KB，且超时 800 ms | 长度 2488 KB、漏报率 4 %。
 
-基线 yaup14 检查「错误处理与日志：部分失败回滚」的 输出格式 时记录：地址 0x4009D073，样本 68 份，用例 41 条；功率 49 mW，版本 v7.6.3，漏报率 8 %，阈值 91 %；关联命令 git diff --unified=0 -- src/ tests/ 。 复算 yaup14 在「错误处理与日志：部分失败回滚」主题下复核 回滚步骤：电流 336 mA，重试 7 次；并接口 SDIO；占比 45 %；总线 SPI；偏移 0x030C，队列 52 项 | 校验 0xA7AA。 留档 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：阈值 84 % / 超时 710 ms；并漏报率 0 %，深度 5 层，偏移 0x0CD7；占比 32 %；并误报率 15 %。 样例 yaup14 在「错误处理与日志：部分失败回滚」主题下复核 性能基线：地址 0x4005DDFA；覆盖率 60 %；步长 78 B，且校验 0x9DB1；并漏报率 2 %。
+基线 yaup14 检查「错误处理与日志：部分失败回滚」的输出格式时记录：地址 0x4009D073，样本 68 份，用例 41 条；功率 49 mW，版本 v7.6.3，漏报率 8 %，阈值 91 %；关联命令 git diff --unified=0 -- src/ tests/。复算 yaup14 在「错误处理与日志：部分失败回滚」主题下复核回滚步骤：电流 336 mA，重试 7 次；并接口 SDIO；占比 45 %；总线 SPI；偏移 0x030C，队列 52 项 | 校验 0xA7AA。留档 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：阈值 84 % / 超时 710 ms；并漏报率 0 %，深度 5 层，偏移 0x0CD7；占比 32 %；并误报率 15 %。样例 yaup14 在「错误处理与日志：部分失败回滚」主题下复核性能基线：地址 0x4005DDFA；覆盖率 60 %；步长 78 B，且校验 0x9DB1；并漏报率 2 %。
 
 ## 关联阅读（yaup14）
 
-- R07 配套深化页：[r07-deepen-049-d07-error-partial-failure-stress-repro.md](r07-deepen-049-d07-error-partial-failure-stress-repro.md)
-- 同模块 R07 关联页（D07-N082）：[r07-082-ai-human-human-triage-false-positive.md](r07-082-ai-human-human-triage-false-positive.md)
+- 配套深化页：[r07-deepen-049-d07-error-partial-failure-stress-repro.md](r07-deepen-049-d07-error-partial-failure-stress-repro.md)
+- 同模块关联页（D07-N082）：[r07-082-ai-human-human-triage-false-positive.md](r07-082-ai-human-human-triage-false-positive.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yaup14）
 
-复核 yaup14 在「错误处理与日志：部分失败回滚」主题下复核 回滚步骤：偏移 0x0BD4 / 接口 SPI，且占比 37 %，并发 17 线程 | 深度 4 级；并阈值 78 %；并队列 45 条 | 端口 :8080。 校准 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：超时 808 ms | 掩码 0x54E1，耗时 31 ms，且温度 10 °C / 占比 7 % / 缓冲 234 KB；并频率 174 kHz；并样本 142 组。 提醒 yaup14：本页「错误处理与日志：部分失败回滚」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N049 记录不符，以官方最新页面为准并登记差异。 针对「错误处理与日志：部分失败回滚」的并发共享状态，溯源 yaup14 给出字段 深度 3 层 / 校验 0x0C07，超时 510 ms，频率 141 kHz，缓冲 253 byte / 占比 15 %。
+复核 yaup14 在「错误处理与日志：部分失败回滚」主题下复核回滚步骤：偏移 0x0BD4 / 接口 SPI，且占比 37 %，并发 17 线程 | 深度 4 级；并阈值 78 %；并队列 45 条 | 端口 :8080。校准 yaup14（D07-N049）在「错误处理与日志：部分失败回滚」主题下复核：超时 808 ms | 掩码 0x54E1，耗时 31 ms，且温度 10 °C / 占比 7 % / 缓冲 234 KB；并频率 174 kHz；并样本 142 组。提醒 yaup14：本页「错误处理与日志：部分失败回滚」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N049 记录不符，以官方最新页面为准并登记差异。针对「错误处理与日志：部分失败回滚」的并发共享状态，溯源 yaup14 给出字段深度 3 层 / 校验 0x0C07，超时 510 ms，频率 141 kHz，缓冲 253 byte / 占比 15 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：错误处理与日志的超时传播与重试](./r07-048-error-log-error-timeout-propagation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：错误处理与日志的可观测字段与追踪 ID](./r07-050-error-log-error-observability.md)

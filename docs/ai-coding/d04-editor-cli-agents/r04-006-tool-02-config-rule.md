@@ -1,9 +1,8 @@
 ---
 title: "OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地"
-description: "围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件、配置优先级与生效范围）：真实版本配置、命令、权限边界、沙箱、失败回退与可复现验证，服务 Buck/LDO 电源树与纹波 任务（第2层 R04，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r04", "编辑器与 CLI 代理实战", "新写", "工具事实卡", "buck-power"]
+description: "围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件、配置优先级与生效范围）：真实版本配置、命令、权限边界、沙箱、失败回退与可复现验证，服务 Buck/LDO 电源树与纹波任务（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "buck-power"]
 category: AI 辅助开发
-round: R04
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地
 
-这是一页可以照着执行的「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」记录：先看事实锚点与边界，再运行示例，最后用检查清单逐项签字。 本页记录 D04-new-006：验收命令 `git diff --check && idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…」，核验日期 2026-12-16。
+这是一页可以照着执行的「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」记录：先看事实锚点与边界，再运行示例，最后用检查清单逐项签字。本页记录 D04-new-006：验收命令 `git diff --check && idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…」，核验日期 2026-12-16。
 
 ## 本页事实锚点：OpenAI Codex CLI…（D04-new-006）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | OpenAI Codex CLI（终端编码代理 · OpenAI） · 记录 D04-new-006 |
-| 主题焦点 | 围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件、配置优先级与生效范围）：真实版本配置、命令、权限边界、沙箱、失败回退与可复现验证，服务 Buck/LDO 电源树与纹波 任务 · 记录 D04-new-006 |
+| 主题焦点 | 围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件、配置优先级与生效范围）：真实版本配置、命令、权限边界、沙箱、失败回退与可复现验证，服务 Buck/LDO 电源树与纹波任务 · 记录 D04-new-006 |
 | 关键参数/锚点 | 版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex --ask-for-approval on-request；/model 切换模型…；计费口径：随 ChatGPT… · 记录 D04-new-006 |
 | 寄存器/事实/环境 | 许可：开源 Rust 实现（Apache-2.0，仓库 LICENSE 为准），官方签名二进制与 npm 包分发…；权限：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱；可配置…；上下文：上下文受所选 GPT/Codex 模型窗口限制；会话自动压缩长历史，… · 记录 D04-new-006 |
 | 主验证命令 | `git diff --check && idf.py set-target esp32s3 && idf.py build` · 记录 D04-new-006 |
@@ -47,22 +46,22 @@ sources:
 
 围绕「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」，下面给出可直接复制的示例、参数表、反例与验收口径，核心焦点是「围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件…」。
 
-本页 tool-02-config-rule 强调证据层级：编译通过不等于测试通过，主机模型通过也不等于上板通过；涉及 围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 的寄存器、时序或电气参数必须回到 Codex CLI 文档 核对并标注验证方式（D04-new-006）。
+本页 tool-02-config-rule 强调证据层级：编译通过不等于测试通过，主机模型通过也不等于上板通过；涉及围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 的寄存器、时序或电气参数必须回到 Codex CLI 文档核对并标注验证方式（D04-new-006）。
 
-记录 D04-new-006 的复核提示：把 Codex CLI 文档 的章节号、本地命令输出与失败样本放进同一证据目录；涉及 围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 的判断写清输入、预期、实测和差异，便于另一位工程师复现 tool-02-config-rule。
+记录 D04-new-006 的复核提示：把 Codex CLI 文档的章节号、本地命令输出与失败样本放进同一证据目录；涉及围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 的判断写清输入、预期、实测和差异，便于另一位工程师复现 tool-02-config-rule。
 
 ## 核心操作要点（D04-new-006）
 
-1. **范围与完成定义。** 「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」的第一项约束是写清目标与禁止项：只围绕 围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 交付可复查改动，任何范围外优化另开任务并留存基线。 记录 D04-new-006 的对象为 OpenAI Codex CLI（终端编码代理 · OpenAI），范围为 OpenAI Codex CLI 的配置与规则文件实战与 Buck/LDO 电源树与纹波…。
-2. **输入证据与上下文。** 整理「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」输入时区分常驻规则、任务输入与按需证据三层：常驻层放 许可：开源 Rust 实现（Apache-2.0，仓库 LICENSE 为准），官方签名二进制与 npm 包分发…；权限：approval 模式含 suggest…，按需层只给与 版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex… 相关的片段，旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图 全部排除。 本页输入标识 tool-02-config-rule，来源锚点 Codex CLI 文档，禁止噪声 旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
-3. **事实参数与口径。** 事实层先锁定版本前提（2026-12 当前稳定 CLI；核验日期：2026-12-16），再引用 许可：开源 Rust 实现（Apache-2.0，仓库 LICENSE 为准），官方签名二进制与 npm 包分发…；权限：approval 模式含 suggest… 与 版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex…；旧文章与当前官方文档冲突时以当前官方文档和可复现实验为准（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。 核验口径 D04-new-006：参数 版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex…；手册依据 2026-12 当前稳定 CLI；核验日期：2026-12-16。
-4. **执行步骤与复现。** 执行按小步推进：先运行 `codex --version` 记录基线，再实施与 围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 相关的最小改动，每步运行 `git diff --check && idf.py set-target esp32s3…` 并保存退出码、输出摘要与耗时。 步骤记录 D04-new-006：基线命令 codex --version，验证命令 git diff --check && idf.py set-target esp32s3…。
-5. **验证方法与通过标准。** 「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」的通过标准不是“能跑”，而是 逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱… 可重复复现；涉及硬件时明确区分主机模型验证与上板验证，不得混写。 通过标准（D04-new-006）：逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…；证据形态 官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
-6. **失败模式与纠偏。** 反例排查从 登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API…… 开始：若只保留成功日志、删测试或关闭警告换取“变绿”，立即恢复现场并回到 Codex CLI 文档 核对版本（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。 反例记录（D04-new-006）：approval 模式含 suggest/auto-edit/full-auto 语义……；次级风险 登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API……（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
-7. **权限数据与成本边界。** 执行前确认工具权限档位、沙箱范围与可写目录；不确定的命令先只读或干跑，再决定是否放行，并保存审批记录（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。 边界记录（D04-new-006）：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API…；固件镜像…；成本口径 计费口径：随 ChatGPT 付费档提供额度（Plus 约 20 美元/月、Pro…；按任务记录调用量…（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
-8. **归档复查与迁移。** 交付后写清「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」的适用边界、围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 的遗留项与下次复查日期，把有效做法回写团队模板与检查清单。 复查安排（D04-new-006）：下次重跑 git diff --check && idf.py set-target esp32s3… 并更新 2026-12 当前稳定 CLI；核验日期：2026-12-16（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
+1. **范围与完成定义。** 「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」的第一项约束是写清目标与禁止项：只围绕围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 交付可复查改动，任何范围外优化另开任务并留存基线。记录 D04-new-006 的对象为 OpenAI Codex CLI（终端编码代理 · OpenAI），范围为 OpenAI Codex CLI 的配置与规则文件实战与 Buck/LDO 电源树与纹波…。
+2. **输入证据与上下文。** 整理「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」输入时区分常驻规则、任务输入与按需证据三层：常驻层放许可：开源 Rust 实现（Apache-2.0，仓库 LICENSE 为准），官方签名二进制与 npm 包分发…；权限：approval 模式含 suggest…，按需层只给与版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex… 相关的片段，旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图全部排除。本页输入标识 tool-02-config-rule，来源锚点 Codex CLI 文档，禁止噪声旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
+3. **事实参数与口径。** 事实层先锁定版本前提（2026-12 当前稳定 CLI；核验日期：2026-12-16），再引用许可：开源 Rust 实现（Apache-2.0，仓库 LICENSE 为准），官方签名二进制与 npm 包分发…；权限：approval 模式含 suggest… 与版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex…；旧文章与当前官方文档冲突时以当前官方文档和可复现实验为准（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。核验口径 D04-new-006：参数版本：2026-12 当前稳定 CLI；命令：codex --version；codex "修复失败测试"；codex…；手册依据 2026-12 当前稳定 CLI；核验日期：2026-12-16。
+4. **执行步骤与复现。** 执行按小步推进：先运行 `codex --version` 记录基线，再实施与围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 相关的最小改动，每步运行 `git diff --check && idf.py set-target esp32s3…` 并保存退出码、输出摘要与耗时。步骤记录 D04-new-006：基线命令 codex --version，验证命令 git diff --check && idf.py set-target esp32s3…。
+5. **验证方法与通过标准。** 「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」的通过标准不是“能跑”，而是逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱… 可重复复现；涉及硬件时明确区分主机模型验证与上板验证，不得混写。通过标准（D04-new-006）：逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…；证据形态官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
+6. **失败模式与纠偏。** 反例排查从登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API…… 开始：若只保留成功日志、删测试或关闭警告换取“变绿”，立即恢复现场并回到 Codex CLI 文档核对版本（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。反例记录（D04-new-006）：approval 模式含 suggest/auto-edit/full-auto 语义……；次级风险登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API……（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
+7. **权限数据与成本边界。** 执行前确认工具权限档位、沙箱范围与可写目录；不确定的命令先只读或干跑，再决定是否放行，并保存审批记录（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。边界记录（D04-new-006）：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API…；固件镜像…；成本口径计费口径：随 ChatGPT 付费档提供额度（Plus 约 20 美元/月、Pro…；按任务记录调用量…（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
+8. **归档复查与迁移。** 交付后写清「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」的适用边界、围绕 OpenAI Codex CLI 的配置与规则文件实战（安装、项目规则文件… 的遗留项与下次复查日期，把有效做法回写团队模板与检查清单。复查安排（D04-new-006）：下次重跑 git diff --check && idf.py set-target esp32s3… 并更新 2026-12 当前稳定 CLI；核验日期：2026-12-16（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）。
 
-### 配置与规则文件实战 实操示例：OpenAI Codex CLI（D04-new-006）
+### 配置与规则文件实战实操示例：OpenAI Codex CLI（D04-new-006）
 
 ```bash
 # 记录 D04-new-006｜工具：OpenAI Codex CLI｜适用版本：2026-12 当前稳定 CLI
@@ -97,14 +96,14 @@ git diff --check && idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r0
 | 检查维度 | 「OpenAI Codex CLI 配置与规则文件实战…」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D04-new-006） |
-| 事实来源 | 是否标注 Codex CLI 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D04-new-006） |
+| 事实来源 | 是否标注 Codex CLI 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D04-new-006） |
 | 执行复现 | `git diff --check && idf.py set-target esp32s3…` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D04-new-006） |
 | 风险样例 | 是否覆盖 approval 模式含 suggest/auto-edit… | 反例、日志或测试用例 | 记录 D04-new-006 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D04-new-006 |
 
 ## 易错点对照（D04-new-006）
 
-1. **误区（D04-new-006）：** 在「OpenAI Codex CLI 配置与规则文件实战：Buck…」中把「围绕 OpenAI Codex CLI 的配置与规则文件实战（安装…」当口号，没有写成可执行验收标准（D04-new-006）；**纠正：** 改写为运行 `git diff --check && idf.py set-target esp32s3 &&…` 并通过 逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制…，留档输出与未覆盖边界。
+1. **误区（D04-new-006）：** 在「OpenAI Codex CLI 配置与规则文件实战：Buck…」中把「围绕 OpenAI Codex CLI 的配置与规则文件实战（安装…」当口号，没有写成可执行验收标准（D04-new-006）；**纠正：** 改写为运行 `git diff --check && idf.py set-target esp32s3 &&…` 并通过逐项核对 OpenAI Codex CLI 的价格档位、许可、数据条款、上下文限制…，留档输出与未覆盖边界。
 2. **误区（D04-new-006）：** 处理「OpenAI Codex CLI 配置与规则文件实战：Buck…」时忽略 approval 模式含 suggest/auto-edit… 的触发条件，只按顺利路径测试（D04-new-006）；**纠正：** 为 D04-new-006 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区（D04-new-006）：** 撰写「OpenAI Codex CLI 配置与规则文件实战：Buck…」时引用未标版本的二手资料或模型自造参数，替代 Codex CLI 文档（D04-new-006）；**纠正：** 回到 D04-new-006 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对。
 4. **误区（D04-new-006）：** 推进「OpenAI Codex CLI 配置与规则文件实战：Buck…」时放任范围扩张、密钥进入上下文或无关文件被改写（D04-new-006）；**纠正：** 对 D04-new-006 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
@@ -113,18 +112,17 @@ git diff --check && idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r0
 ## 交付前自查（D04-new-006）
 
 - [ ] 已写明「OpenAI Codex CLI 配置与规则文件实战：Buck…」的范围、禁止项与完成定义（D04-new-006）
-- [ ] 已核对 Codex CLI 文档 的版本/章节并记录核验日期 2026-12-16（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
-- [ ] 已确认关键参数 版本：2026-12 当前稳定 CLI；命令：codex --version… 与 OpenAI Codex CLI（终端编码代理 ·… 实际版本一致（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
+- [ ] 已核对 Codex CLI 文档的版本/章节并记录核验日期 2026-12-16（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
+- [ ] 已确认关键参数版本：2026-12 当前稳定 CLI；命令：codex --version… 与 OpenAI Codex CLI（终端编码代理 ·… 实际版本一致（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - [ ] 已运行 `git diff --check && idf.py set-target esp32s3 &&…` 并保存输出、退出码或波形/日志证据（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - [ ] 已为 approval 模式含 suggest/auto-edit… 准备失败注入或反例检查（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
-- [ ] 已将本页与相关 R04 页面互链并在团队模板/记录中归档（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
+- [ ] 已将本页与相关页面互链并在团队模板/记录中归档（D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 
 ## 关联页面（D04-new-006）
 
-- R04 配套深化页：[r04-deepen-006-tool-02-config-rule-config-conflict.md](r04-deepen-006-tool-02-config-rule-config-conflict.md)
-- R04 原位补强原页：[r01-deepen-001-file.md](r01-deepen-001-file.md)
+- 配套深化页：[r04-deepen-006-tool-02-config-rule-config-conflict.md](r04-deepen-006-tool-02-config-rule-config-conflict.md)
 - 同模块关联：[r04-054-tool-11-hooks-gates.md](r04-054-tool-11-hooks-gates.md)（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - 跨模块阅读 D07：[r04-001-diff-review-checklist.md](../d07-ai-code-review/r04-001-diff-review-checklist.md)（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - 专栏入口：[index.mdx](../index.mdx)（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
@@ -137,3 +135,7 @@ git diff --check && idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r0
 - OpenAI 定价：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - Model Context Protocol 规范：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
 - Claude Code 文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-006）（补充：见「OpenAI Codex CLI 配置与规则文件实战：Buck 电源树项目落地」）
+
+---
+
+**上一篇**：[Claude Code 团队策略成本与退出实战拆分与验收：电量计均衡案例](./r04-005-tool-01-team-cost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[权限审批与沙箱实战手册：OpenAI Codex CLI × 锂电池充电与保护](./r04-007-tool-02-permission-sandbox.md)

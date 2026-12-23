@@ -1,12 +1,10 @@
 ---
 title: "深化：嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的 AI 生成测试审查与失败修复——报告未归档"
-description: "嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复（报告未归档）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+description: "嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复（报告未归档）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-100-d06-data-deterministic-id.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的 AI 生成测试审查与失败修复——报告未归档
+# 嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的 AI 生成测试审查与失败修复——报告未归档
 
-样例 dzua02：步长 64 B、功率 768 mW、总线 DMA、重试 4 次。 示例 dzua02：总线 GPIO，重试 4 轮，温度 42 °C，样本 112 组；主题 嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复报告。 归档 dzua02：阈值 88 %，温度 84 °C，重试 3 次，频率 611 kHz。
+样例 dzua02：步长 64 B、功率 768 mW、总线 DMA、重试 4 次。示例 dzua02：总线 GPIO，重试 4 轮，温度 42 °C，样本 112 组；主题嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复报告。归档 dzua02：阈值 88 %，温度 84 °C，重试 3 次，频率 611 kHz。
 
 ## 适用范围与核验口径（mkypxe）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 dzua02：接口 I2C、功率 304 mW、步长 39 KB、校验 0x3FCB、电流 273 mA。 基线 dzua02：电压 3.6 V，校验 0xC037，偏移 0x0E4A，接口 CAN。 核对 dzua02：重试 7 次；接口 PWM；功率 359 mW；阈值 59 %；偏移 0x7673；电压 2.3 V。
+跟踪 dzua02：接口 I2C、功率 304 mW、步长 39 KB、校验 0x3FCB、电流 273 mA。基线 dzua02：电压 3.6 V，校验 0xC037，偏移 0x0E4A，接口 CAN。核对 dzua02：重试 7 次；接口 PWM；功率 359 mW；阈值 59 %；偏移 0x7673；电压 2.3 V。
 
 ## 核心要点（8 条）（mkypxe）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-100） |
 | `pytest -q -k deterministic_id --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-100） |
 
-配置 dzua02：阈值 76 %，总线 SPI，偏移 0x0E4A，功率 691 mW，电流 293 mA。 样例 dzua02：总线 CAN；校验 0xC037；掩码 0x9A37；频率 799 kHz；重试 8 轮。 验收 dzua02：阈值 79 %；电压 2.4 V；时钟 16 MHz；重试 1 次；频率 728 kHz；偏移 0xD3B4。
+配置 dzua02：阈值 76 %，总线 SPI，偏移 0x0E4A，功率 691 mW，电流 293 mA。样例 dzua02：总线 CAN；校验 0xC037；掩码 0x9A37；频率 799 kHz；重试 8 轮。验收 dzua02：阈值 79 %；电压 2.4 V；时钟 16 MHz；重试 1 次；频率 728 kHz；偏移 0xD3B4。
 
 ```python
 # AI 生成测试审查与修复（确定性 ID，问题：报告未归档）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-100"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005097 / 56 MHz / 161 ms / 3.2 V / 93% / 215 KB / R06-D06 / E0833 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005097 / 56 MHz / 161 ms / 3.2 V / 93% / 215 KB / E0833 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mkypxe）
 
-样例 dzua02：总线 PWM，频率 131 kHz，偏移 0x0E4A，重试 6 次，接口 CAN，步长 64 KB。 示例 dzua02：时钟 176 MHz，重试 5 次，校验 0x5A2B，电流 590 mA，阈值 74 %。 验收 dzua02：电流 368 mA，掩码 0x7119，电压 2.9 V，时钟 237 MHz；命令 ceedling test:all。
+样例 dzua02：总线 PWM，频率 131 kHz，偏移 0x0E4A，重试 6 次，接口 CAN，步长 64 KB。示例 dzua02：时钟 176 MHz，重试 5 次，校验 0x5A2B，电流 590 mA，阈值 74 %。验收 dzua02：电流 368 mA，掩码 0x7119，电压 2.9 V，时钟 237 MHz；命令 ceedling test:all。
 
-对照 dzua02：电流 60 mA，电压 2.4 V，温度 33 °C，超时 544 ms。 对照 dzua02：电流 405 mA；频率 306 kHz；总线 CAN；功率 309 mW；掩码 0xB765。 配置 dzua02：总线 SPI；掩码 0x7119；重试 4 次；电压 3.4 V；超时 371 ms。
+对照 dzua02：电流 60 mA，电压 2.4 V，温度 33 °C，超时 544 ms。对照 dzua02：电流 405 mA；频率 306 kHz；总线 CAN；功率 309 mW；掩码 0xB765。配置 dzua02：总线 SPI；掩码 0x7119；重试 4 次；电压 3.4 V；超时 371 ms。
 
-配置 dzua02：偏移 0xDE17；样本 72 份；温度 58 °C；步长 49 B；掩码 0xB765；重试 6 次。 口径 dzua02：电压 3.4 V，重试 1 轮，校验 0x5A2B，掩码 0x283F，偏移 0x7673，超时 62 ms。 样例 dzua02：阈值 92 %；校验 0xC037；偏移 0x0E4A；频率 436 kHz。 复核 dzua02：偏移 0xDE17、总线 DMA、重试 3 轮、步长 36 KB。 配置 dzua02：掩码 0x4292；温度 77 °C；电压 2.1 V；样本 20 份。
+配置 dzua02：偏移 0xDE17；样本 72 份；温度 58 °C；步长 49 B；掩码 0xB765；重试 6 次。口径 dzua02：电压 3.4 V，重试 1 轮，校验 0x5A2B，掩码 0x283F，偏移 0x7673，超时 62 ms。样例 dzua02：阈值 92 %；校验 0xC037；偏移 0x0E4A；频率 436 kHz。复核 dzua02：偏移 0xDE17、总线 DMA、重试 3 轮、步长 36 KB。配置 dzua02：掩码 0x4292；温度 77 °C；电压 2.1 V；样本 20 份。
 
 ## 关联阅读（mkypxe）
 
-- R06 基础页：[r06-100-d06-data-deterministic-id.md](r06-100-d06-data-deterministic-id.md)
-- 同模块 R06 关联页（D06-new-074）：[r06-074-d06-coverage-data-flow.md](r06-074-d06-coverage-data-flow.md)
+- 基础页：[r06-100-d06-data-deterministic-id.md](r06-100-d06-data-deterministic-id.md)
+- 同模块关联页（D06-new-074）：[r06-074-d06-coverage-data-flow.md](r06-074-d06-coverage-data-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mkypxe）
 
-口径 dzua02：偏移 0xDE17；阈值 74 %；校验 0x5A2B；温度 78 °C；时钟 187 MHz。 口径 dzua02：温度 62 °C，超时 501 ms，频率 182 kHz，重试 7 次，电流 315 mA，总线 PWM。 记录 dzua02：功率 495 mW，接口 UART，校验 0x5A2B，电流 317 mA，样本 13 份，频率 500 kHz。 口径 dzua02：超时 227 ms；功率 642 mW；电压 1.9 V；重试 8 次；步长 30 B。 提醒 dzua02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复」记录不符以官方最新页面为准。 核对 dzua02：记录 D06-deepen-100 的主题为「嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+口径 dzua02：偏移 0xDE17；阈值 74 %；校验 0x5A2B；温度 78 °C；时钟 187 MHz。口径 dzua02：温度 62 °C，超时 501 ms，频率 182 kHz，重试 7 次，电流 315 mA，总线 PWM。记录 dzua02：功率 495 mW，接口 UART，校验 0x5A2B，电流 317 mA，样本 13 份，频率 500 kHz。口径 dzua02：超时 227 ms；功率 642 mW；电压 1.9 V；重试 8 次；步长 30 B。提醒 dzua02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复」记录不符以官方最新页面为准。核对 dzua02：记录 D06-deepen-100 的主题为「嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的测试审查与失败修复」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·临时工作区的 AI 生成测试审查与失败修复](./r06-deepen-099-d06-data-tmp-workspace.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的环形缓冲区](./r07-001-unit-ring-buffer.md)

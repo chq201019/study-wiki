@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：配置与数据迁移——R06 失败案例、复现验证与清单"
-description: "配置与数据迁移：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "config", "deepen"]
+title: "深化：AI 辅助重构与迁移：配置与数据迁移—— 失败案例、复现验证与清单"
+description: "配置与数据迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "config"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-009-config-migration.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：配置与数据迁移——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：配置与数据迁移—— 失败案例、复现验证与清单
 
-对照 skpk53：频率 673 kHz；总线 GPIO；样本 34 条；电流 293 mA；超时 251 ms。 示例 skpk53：步长 33 KB，电流 730 mA，偏移 0xF579，时钟 150 MHz，频率 798 kHz，阈值 89 %；主题 配置与数据迁移。 记录 skpk53：阈值 55 %，总线 GPIO，重试 3 次，校验 0x76F3。
+对照 skpk53：频率 673 kHz；总线 GPIO；样本 34 条；电流 293 mA；超时 251 ms。示例 skpk53：步长 33 KB，电流 730 mA，偏移 0xF579，时钟 150 MHz，频率 798 kHz，阈值 89 %；主题配置与数据迁移。记录 skpk53：阈值 55 %，总线 GPIO，重试 3 次，校验 0x76F3。
 
 ## 适用范围与核验口径（dbdgnr）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 skpk53：掩码 0xFAC3；频率 595 kHz；阈值 80 %；时钟 119 MHz。 记录 skpk53：温度 50 °C；电流 265 mA；功率 893 mW；时钟 57 MHz；偏移 0x47A6；校验 0x5A30。 记录 skpk53：校验 0x3505；样本 61 份；超时 360 ms；偏移 0x14A5；电压 2.4 V。
+记录 skpk53：掩码 0xFAC3；频率 595 kHz；阈值 80 %；时钟 119 MHz。记录 skpk53：温度 50 °C；电流 265 mA；功率 893 mW；时钟 57 MHz；偏移 0x47A6；校验 0x5A30。记录 skpk53：校验 0x3505；样本 61 份；超时 360 ms；偏移 0x14A5；电压 2.4 V。
 
 ## 核心要点（8 条）（dbdgnr）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-009） |
 | `pytest -q tests/test_config_migration.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-009） |
 
-归档 skpk53：频率 556 kHz，校验 0x77C4，总线 SPI，偏移 0x14A5，步长 40 KB，样本 87 组。 配置 skpk53：步长 24 B；接口 DMA；功率 341 mW；温度 48 °C；电压 3.3 V。 口径 skpk53：电流 46 mA，总线 CAN，频率 534 kHz，掩码 0x90A5，超时 98 ms。
+归档 skpk53：频率 556 kHz，校验 0x77C4，总线 SPI，偏移 0x14A5，步长 40 KB，样本 87 组。配置 skpk53：步长 24 B；接口 DMA；功率 341 mW；温度 48 °C；电压 3.3 V。口径 skpk53：电流 46 mA，总线 CAN，频率 534 kHz，掩码 0x90A5，超时 98 ms。
 
 ```bash
 # 主题：配置与数据迁移（D08-deepen-009）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 69% / 116 KB / R06-D08 / E0599 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 69% / 116 KB / E0599 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dbdgnr）
 
-样例 skpk53：接口 ADC；偏移 0x94A2；校验 0xE7FE；总线 CAN；样本 73 份。 口径 skpk53：频率 557 kHz，电流 52 mA，校验 0xE7FE，样本 115 份。 记录 skpk53：电流 201 mA；接口 I2C；重试 8 轮；总线 CAN；命令 pytest -q。
+样例 skpk53：接口 ADC；偏移 0x94A2；校验 0xE7FE；总线 CAN；样本 73 份。口径 skpk53：频率 557 kHz，电流 52 mA，校验 0xE7FE，样本 115 份。记录 skpk53：电流 201 mA；接口 I2C；重试 8 轮；总线 CAN；命令 pytest -q。
 
-复核 skpk53：阈值 68 %，偏移 0x94A2，样本 97 份，接口 UART，总线 CAN。 配置 skpk53：时钟 232 MHz、校验 0x77C4、超时 170 ms、接口 ADC、电压 2.2 V。 样例 skpk53：功率 455 mW；总线 ADC；阈值 82 %；温度 64 °C；电流 209 mA；样本 92 条。
+复核 skpk53：阈值 68 %，偏移 0x94A2，样本 97 份，接口 UART，总线 CAN。配置 skpk53：时钟 232 MHz、校验 0x77C4、超时 170 ms、接口 ADC、电压 2.2 V。样例 skpk53：功率 455 mW；总线 ADC；阈值 82 %；温度 64 °C；电流 209 mA；样本 92 条。
 
-归档 skpk53：电压 2.4 V，重试 7 次，掩码 0xCEC9，接口 I2C，频率 313 kHz，总线 I2C。 对照 skpk53：接口 GPIO；步长 19 KB；样本 91 组；校验 0x76F3；总线 UART；功率 690 mW。 示例 skpk53：重试 6 次；偏移 0x94A2；步长 44 B；时钟 66 MHz；总线 PWM；样本 89 组。 跟踪 skpk53：接口 SPI、总线 DMA、频率 173 kHz、超时 85 ms、功率 645 mW。 验收 skpk53：阈值 87 %；接口 UART；偏移 0xF579；电压 2.0 V；功率 481 mW；超时 152 ms。
+归档 skpk53：电压 2.4 V，重试 7 次，掩码 0xCEC9，接口 I2C，频率 313 kHz，总线 I2C。对照 skpk53：接口 GPIO；步长 19 KB；样本 91 组；校验 0x76F3；总线 UART；功率 690 mW。示例 skpk53：重试 6 次；偏移 0x94A2；步长 44 B；时钟 66 MHz；总线 PWM；样本 89 组。跟踪 skpk53：接口 SPI、总线 DMA、频率 173 kHz、超时 85 ms、功率 645 mW。验收 skpk53：阈值 87 %；接口 UART；偏移 0xF579；电压 2.0 V；功率 481 mW；超时 152 ms。
 
 ## 关联阅读（dbdgnr）
 
-- R06 基础页：[r06-009-config-migration.md](r06-009-config-migration.md)
-- 同模块 R06 关联页（D08-new-005）：[r06-005-c-to-rust.md](r06-005-c-to-rust.md)
+- 基础页：[r06-009-config-migration.md](r06-009-config-migration.md)
+- 同模块关联页（D08-new-005）：[r06-005-c-to-rust.md](r06-005-c-to-rust.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dbdgnr）
 
-验收 skpk53：阈值 69 %；校验 0x77C4；总线 I2C；时钟 176 MHz。 验收 skpk53：步长 13 B；超时 292 ms；时钟 59 MHz；温度 40 °C；偏移 0x47A6。 基线 skpk53：阈值 93 %；功率 458 mW；重试 5 次；偏移 0x14A5；接口 SPI。 示例 skpk53：电压 3.1 V；校验 0x77C4；步长 19 KB；接口 I2C。 提醒 skpk53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「配置与数据迁移」记录不符以官方最新页面为准。 核对 skpk53：记录 D08-deepen-009 的主题为「配置与数据迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
+验收 skpk53：阈值 69 %；校验 0x77C4；总线 I2C；时钟 176 MHz。验收 skpk53：步长 13 B；超时 292 ms；时钟 59 MHz；温度 40 °C；偏移 0x47A6。基线 skpk53：阈值 93 %；功率 458 mW；重试 5 次；偏移 0x14A5；接口 SPI。示例 skpk53：电压 3.1 V；校验 0x77C4；步长 19 KB；接口 I2C。提醒 skpk53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「配置与数据迁移」记录不符以官方最新页面为准。核对 skpk53：记录 D08-deepen-009 的主题为「配置与数据迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：死代码与重复逻辑清理—— 失败案例、复现验证与清单](./r06-deepen-008-dead-code-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：重构前依赖清点](./r07-001-big-refactor-inventory.md)

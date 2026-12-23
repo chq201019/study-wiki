@@ -1,18 +1,16 @@
 ---
-title: "nRF54 模块接线速查表：SPI 长线/背板与时钟完整性（nRF54H20 DK · R03-003）"
-description: "nRF54 模块接线速查表：SPI 长线/背板与时钟完整性；适用 nRF54H20 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF54 模块接线速查表：SPI 长线/背板与时钟完整性（nRF54H20 DK）"
+description: "nRF54 模块接线速查表：SPI 长线/背板与时钟完整性；适用 nRF54H20 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
   - "series/nrf54"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
 series: "nrf54"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54H20 DK / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 模块接线速查表：SPI 长线/背板与时钟完整性（nRF54H20 DK · R03-003）
+# nRF54 模块接线速查表：SPI 长线/背板与时钟完整性（nRF54H20 DK）
 
-> **适用型号/版本**：nRF54（代表：nRF54H20 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：nRF54（代表：nRF54H20 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,16 +38,16 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜SPI 长线/背板与时钟完整性**：nRF54（适用 nRF54H20 DK）以 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 为工具链，本篇聚焦「SPI 长线/背板与时钟完整性」（SPI）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **SPI 模块与平台匹配**：nRF54（nRF54H20 DK）接「SPI 长线/背板与时钟完整性」模块前，先核实模块供电/逻辑电平与 1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 一致；SPIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree；信号线以 WS2812 灯带（PWM 驱动/SPI） 与 SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 为候选。
-3. **SPI 长线/背板与时钟完整性｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 SPIM SCK/MOSI/MISO/CS 引脚 与 WS2812 灯带（PWM 驱动/SPI） 的电流/上拉/终端约束，防止大电流模块共用细地线。
+2. **SPI 模块与平台匹配**：nRF54（nRF54H20 DK）接「SPI 长线/背板与时钟完整性」模块前，先核实模块供电/逻辑电平与 1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 一致；SPIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree；信号线以 WS2812 灯带（PWM 驱动/SPI） 与 SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图为候选。
+3. **SPI 长线/背板与时钟完整性｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 SPIM SCK/MOSI/MISO/CS 引脚与 WS2812 灯带（PWM 驱动/SPI） 的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **SPI 长线/背板与时钟完整性｜信号线与上拉/终端**：SPIM SCK/MOSI/MISO/CS 引脚；WS2812 灯带（PWM 驱动/SPI）；EasyDMA 缓冲需按 PS 对齐，I2C 外部 4.7k 上拉，低功耗前关闭外设时钟。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **SPI 长线/背板与时钟完整性｜电平转换与保护**：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI 长线/背板与时钟完整性｜四类总线接线交叉排查**：同页还需排查 I2C：I2C OLED（TWIM，按 DK 引脚）；UART：UARTE TX/RX 按 nrf54l15dk 原理图；CAN：SPI TFT（SPIM，按 DK 引脚）；防止同一排针/跳帽并且占用或电平冲突。
 7. **SPI 长线/背板与时钟完整性｜典型模块接线示例**：WS2812 灯带（PWM 驱动/SPI）、I2C OLED（TWIM，按 DK 引脚）、SPI TFT（SPIM，按 DK 引脚）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
-8. **SPI 长线/背板与时钟完整性｜驱动设定与软件配合**：nrfx_spim_xfer() 与 SPIM_PSEL.MOSI 配合设定引脚方向/开漏/上下拉/波特率/模式；NRF_ERROR_INVALID_STATE（SPIM 未初始化） 出现时先断线量电平，再查寄存器与日志。
+8. **SPI 长线/背板与时钟完整性｜驱动设定与软件配合**：nrfx_spim_xfer 与 SPIM_PSEL.MOSI 配合设定引脚方向/开漏/上下拉/波特率/模式；NRF_ERROR_INVALID_STATE（SPIM 未初始化） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI 长线/背板与时钟完整性｜时钟/终端/走线约束**：nRF54 运用新一代 GPIO/DPPIC/GPIOTE 架构，TWIM/SPIM/UARTE 实例、PSEL 与中断需按 nRF54 PS 与 Devicetree 设定；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI 长线/背板与时钟完整性｜多模块冲突规划**：并运用 超声波 HC-SR04（GPIO + 分压） 与 低功耗唤醒按键（GRTC/GPIO 唤醒） 时列出各自占用引脚/地址/片选/总线实例；复核 SPIM_PSEL.MISO 冲突并分配独立 CS/中断/电源使能。
-11. **SPI 长线/背板与时钟完整性｜测量、抓包与复用复核**：用 west build -t menuconfig 核实设置，用示波器/逻辑分析仪看 SPIM SCK/MOSI/MISO/CS 引脚 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
+10. **SPI 长线/背板与时钟完整性｜多模块冲突规划**：并运用超声波 HC-SR04（GPIO + 分压） 与低功耗唤醒按键（GRTC/GPIO 唤醒） 时列出各自占用引脚/地址/片选/总线实例；复核 SPIM_PSEL.MISO 冲突并分配独立 CS/中断/电源使能。
+11. **SPI 长线/背板与时钟完整性｜测量、抓包与复用复核**：用 west build -t menuconfig 核实设置，用示波器/逻辑分析仪看 SPIM SCK/MOSI/MISO/CS 引脚波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI 长线/背板与时钟完整性｜来源与核验边界**：核验日期 2026-12-16；根据 Nordic nRF54H20 Product Specification（多核/外设域） 与 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · R03-003
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · 
  * 主题: SPI 长线/背板与时钟完整性 | 适用: nRF54H20 DK | SPIM + EasyDMA */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -82,7 +80,7 @@ void r03_spim_xfer(void) {
 
 ## 使用与核验建议
 
-处理 nRF54（nRF54H20 DK）的「SPI 长线/背板与时钟完整性」时，把 WS2812 灯带（PWM 驱动/SPI） 作为入口、SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF54（nRF54H20 DK）的「SPI 长线/背板与时钟完整性」时，把 WS2812 灯带（PWM 驱动/SPI） 作为入口、SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_spim_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI 长线/背板与时钟完整性」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（nRF54H20 DK）：围绕「SPI 长线/背板与时钟完整性」在 WS2812 灯带（PWM 驱动/SPI） 上搭建最小测试，记录 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 的输出，并比对 `SPIM_ENABLE` 的读回值。
-- 任务 B：以 SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 作交叉查验，对照 `SPIM_PSEL.SCK` 与 `WS2812 灯带（PWM 驱动/SPI）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图作交叉查验，对照 `SPIM_PSEL.SCK` 与 `WS2812 灯带（PWM 驱动/SPI）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_BUSY（SPIM 传输未结束）」边界场景，按本篇定位步骤排查并用 `west --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF54H20 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 nRF54H20 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | nRF54 | nRF54H20 DK
+#  复核命令单 | nRF54 | nRF54H20 DK
 # 主题: SPI 长线/背板与时钟完整性 | 总线: SPI | 焦点: WS2812 灯带（PWM 驱动/SPI）
 west flash --runner nrfjprog
 nrfutil device list
 nrfjprog --ids
 west build -t menuconfig
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（PWM 驱动/SPI）；SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 | WS2812 灯带（PWM 驱动/SPI） / SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 复用与电平核对 | R03-003-P096 |
-| 寄存器与标志 | SPIM_FREQUENCY / SPIM_RXD.PTR | 示例地址 0x57；按 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 读回 | R03-003-R170 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T972 |
-| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（SPIM 未初始化） | 轮询超时 45 ms；清标志后重试并记录波形 | R03-003-E257 |
-| 复核命令与证据 | `west --version` | nRF54H20 DK；保留日志/抓包/寄存器读回 | R03-003-C135 |
+| 本页引脚组合 | WS2812 灯带（PWM 驱动/SPI）；SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 | WS2812 灯带（PWM 驱动/SPI） / SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图复用与电平核对 | |
+| 寄存器与标志 | SPIM_FREQUENCY / SPIM_RXD.PTR | 示例地址 0x57；按 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（SPIM 未初始化） | 轮询超时 45 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west --version` | nRF54H20 DK；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：WS2812 灯带（PWM 驱动/SPI） → SPIM_FREQUENCY → NRF_ERROR_INVALID_STATE（SPIM 未初始化） → `west --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-nrf54-spi-7624；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xA4 0x10 0x59 0x9D` | SPI 命令/回读字节比对 | R03-003-V668 |
-| V2 | `0x9F 0x2C 0x7B 0xFB 0xB6` | SPI 命令/回读字节比对 | R03-003-V300 |
-| V3 | `0x9F 0x26 0x5D 0xD7 0xF3` | SPI 命令/回读字节比对 | R03-003-V221 |
-| V4 | `0x9F 0xB5 0x1C 0x33 0x87` | SPI 命令/回读字节比对 | R03-003-V962 |
-| V5 | `0x9F 0x2D 0x44 0x9A 0xA2` | SPI 命令/回读字节比对 | R03-003-V322 |
-| V6 | `0x9F 0x70 0x47 0x6D 0x5B` | SPI 命令/回读字节比对 | R03-003-V103 |
-| V7 | `0x9F 0x9B 0x5E 0x4D 0x3B` | SPI 命令/回读字节比对 | R03-003-V649 |
-| V8 | `0x9F 0x4E 0xD0 0xEE 0x4B` | SPI 命令/回读字节比对 | R03-003-V675 |
+| V1 | `0x9F 0xA4 0x10 0x59 0x9D` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2C 0x7B 0xFB 0xB6` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x26 0x5D 0xD7 0xF3` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xB5 0x1C 0x33 0x87` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x2D 0x44 0x9A 0xA2` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x70 0x47 0x6D 0x5B` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x9B 0x5E 0x4D 0x3B` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x4E 0xD0 0xEE 0x4B` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x57; SPEED=300000; BITRATE=375k; SAMPLE=75; TIMEOUT_MS=45
-echo 'R03-003 spi nrf54 110076'
+echo ' spi nrf54 110076'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-003 spi nrf54 110076'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-nrf54-wiring-004.md)
-- [上一轮同类速查表 R02](./r02-nrf54-wiring-003.md)
+- [相关速查表：（同系列同表型）](./r03-nrf54-wiring-004.md)
+- [上一轮同类速查表](./r02-nrf54-wiring-003.md)
+
+---
+
+**上一篇**：[nRF54 模块接线速查表：SPI 逻辑分析仪与示波器接线（nRF54L15（QFN/USB）](./r03-nrf54-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 模块接线速查表：SPI 移位寄存器/数码管扩展接线（nRF54L10](./r03-nrf54-wiring-004.md)

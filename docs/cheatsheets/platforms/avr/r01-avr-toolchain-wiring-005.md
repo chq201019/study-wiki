@@ -1,15 +1,13 @@
 ---
-title: "AVR 工具链/熔丝/ISP 模块接线速查表：WS2812B 灯带（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-005）"
-description: "AVR 工具链/熔丝/ISP 模块接线速查表：WS2812B 灯带；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 模块接线速查表：WS2812B 灯带（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）"
+description: "AVR 工具链/熔丝/ISP 模块接线速查表：WS2812B 灯带；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 / avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x"
@@ -20,9 +18,9 @@ sources:
   - "AVR 工具链/熔丝/ISP 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 模块接线速查表：WS2812B 灯带（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-005）
+# AVR 工具链/熔丝/ISP 模块接线速查表：WS2812B 灯带（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **MPU6050（3.3V 模块）**：推荐接线 VCC→3.3V（或模块 5V 输入），GND→GND，SDA→A4 (PC4)，SCL→A5 (PC5)；电气要求：5V MCU 接 3.3V 逻辑模块需电平转换；模块若板载 LDO 可 VCC 5V 但上拉可能 3.3V/5V；施工提示：先确认模块原理图；MPU6050 内置稳压多数模块可 5V 供电但 I2C 电平看板子。
 8. **ESP8266 ESP-01（AT）** 接线：VCC→3.3V（≥300mA），GND→GND，TX/RX 经电平转换，EN→3.3V；电平/上拉/供电约束：3.3V 供电与逻辑；AVR 5V TX 必须分压到 3.3V；电流峰值大；注意：供电不足会重启/乱码；AT 波特率 115200；可用 ESP-01 模块自带电平转换底板；上电前用万用表核对 VCC-GND 不短路。
 9. **NRF24L01+** — VCC→3.3V（必须 3.3V，不可 5V），GND→GND，CE→GPIO，CSN→D10 (PB2)，SCK→D13 (PB5)，MOSI→D11 (PB3)，MISO→D12 (PB4)；边界条件：3.3V 供电与逻辑；AVR 5V SPI 信号需分压到 3.3V（或选带电平转换底板）；易错点：5V 直接接 VCC 烧模块；VCC 加 10uF+100nF；SPI 分压电阻/MOSFET；首次接线先只接电源与地，确认无发热再接入信号线。
-10. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→5V/3.3V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机大电流；L298N 5V 逻辑兼容 AVR；施工提示：PWM 频率与 Timer 冲突（Servo/analogWrite）；电源去耦与保护。
+10. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→5V/3.3V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机大电流；L298N 5V 逻辑兼容 AVR；施工提示：PWM 频率与 Timer 冲突（Servo/analogWrite）；电源去耦与保护。
 11. **DS18B20** 接线：VCC→5V（或 3.3V），GND→GND，DQ→GPIO + 4.7kΩ 上拉；电平/上拉/供电约束：5V 供电与 AVR 兼容；1-Wire 上拉到 5V；注意：寄生供电需强上拉；多传感器地址；长线降速/屏蔽；上电前用万用表核对 VCC-GND 不短路。
 12. **BME280/BMP280（3.3V）** — VCC→3.3V，GND→GND，SDA→A4 (PC4)，SCL→A5 (PC5)；边界条件：3.3V 传感器 I2C 电平 3.3V；UNO 5V 主控需双向电平转换（BSS138/TXS0108）；易错点：很多模块板载 LDO（VCC 5V 可）但逻辑电平仍 3.3V；先测 SDA 上拉电压；首次接线先只接电源与地，确认无发热再接入信号线。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-avr-toolchain-wiring-001](./r01-avr-toolchain-wiring-001.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 模块接线速查表：旋转编码器/按键（Arduino UNO / Na](./r01-avr-toolchain-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 API 对照速查表：低功耗进入与唤醒 API（Arduino Leonar](./r02-atmega32u4-api-001.md)

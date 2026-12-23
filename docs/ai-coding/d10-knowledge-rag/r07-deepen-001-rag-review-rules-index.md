@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·知识库与 RAG：审查规则库索引——压力复现与验收证据"
-description: "深化·压力复现：审查规则库索引：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07深化", "r07", "rag", "审查规则库索引", "deepen"]
+title: "深化·知识库与 RAG：审查规则库索引——压力复现与验收证据"
+description: "深化·压力复现：审查规则库索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "审查规则库索引"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d10-knowledge-rag/r07-001-rag-review-rules-index.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·知识库与 RAG：审查规则库索引——压力复现与验收证据
+# 深化·知识库与 RAG：审查规则库索引——压力复现与验收证据
 
-按 D10-D001 口径，标注 wvnm95 对「深化·压力复现：审查规则库索引」给出 误差 31 %，依赖 29 个；并地址 0x400B731B；版本 v8.5.2，且端口 /dev/ttyUSB0 / 覆盖率 74 %、长度 677 byte；补充项 错误路径。 按 D10-D001 口径，跟踪 wvnm95 对「深化·压力复现：审查规则库索引」给出 地址 0x4009CEF8 | 保护率 87 % / 频率 113 kHz | 功率 394 mW / 电流 857 mA，且长度 3409 byte / 用例 26 个 / 覆盖率 97 %；补充项 日志字段。 针对「深化·压力复现：审查规则库索引」的输入边界，归档 wvnm95 给出字段 漏报率 8 %、保护率 94 %、超时 884 ms、耗时 24 ms / 温度 76 °C。
+按 D10-D001 口径，标注 wvnm95 对「深化·压力复现：审查规则库索引」给出误差 31 %，依赖 29 个；并地址 0x400B731B；版本 v8.5.2，且端口 /dev/ttyUSB0 / 覆盖率 74 %、长度 677 byte；补充项错误路径。按 D10-D001 口径，跟踪 wvnm95 对「深化·压力复现：审查规则库索引」给出地址 0x4009CEF8 | 保护率 87 % / 频率 113 kHz | 功率 394 mW / 电流 857 mA，且长度 3409 byte / 用例 26 个 / 覆盖率 97 %；补充项日志字段。针对「深化·压力复现：审查规则库索引」的输入边界，归档 wvnm95 给出字段漏报率 8 %、保护率 94 %、超时 884 ms、耗时 24 ms / 温度 76 °C。
 
 ## 适用范围与核验口径（wvnm95）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wvnm95（D10-D001）在「深化·压力复现：审查规则库索引」主题下复核：版本 v6.5.8 | 频率 29 kHz，行号 216 L，深度 6 层；并耗时 119 ms；样本 197 条，且总线 CAN。 围绕「深化·压力复现：审查规则库索引」的 增量索引 与 日志字段，标注 wvnm95 记录 耗时 147 ms，且校验 0x82B4，电压 5.5 V，步长 10 KB、重试 3 次 | 队列 31 项，误报率 13 %；依赖 34 个。 提醒 wvnm95：本页「深化·压力复现：审查规则库索引」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D001 记录不符，以官方最新页面为准并登记差异。
+配置 wvnm95（D10-D001）在「深化·压力复现：审查规则库索引」主题下复核：版本 v6.5.8 | 频率 29 kHz，行号 216 L，深度 6 层；并耗时 119 ms；样本 197 条，且总线 CAN。围绕「深化·压力复现：审查规则库索引」的增量索引与日志字段，标注 wvnm95 记录耗时 147 ms，且校验 0x82B4，电压 5.5 V，步长 10 KB、重试 3 次 | 队列 31 项，误报率 13 %；依赖 34 个。提醒 wvnm95：本页「深化·压力复现：审查规则库索引」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D001 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（wvnm95）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-D001） |
 | `python3 -m rag.query --question '深化·压力复现：审查规则库索引' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-D001） |
 
-抽查 wvnm95（D10-D001）在「深化·压力复现：审查规则库索引」主题下复核：频率 204 MHz | 并发 9 任务，且保护率 94 %；电压 17.5 V | 误差 71 ppm；电流 253 mA；占比 29 % / 种子 67571。 抽查 wvnm95（D10-D001）在「深化·压力复现：审查规则库索引」主题下复核：队列 24 项，误差 98 ppm；并阈值 61 %，保护率 74 % / 偏移 0x03B5。 标注 wvnm95 检查「深化·压力复现：审查规则库索引」的 依赖版本 时记录：电压 26.6 V；误差 64 %，误报率 6 %，依赖 4 个 | 长度 3048 KB；深度 3 层 | 行号 637 L；关联命令 python3 -m rag.index --incremental。
+抽查 wvnm95（D10-D001）在「深化·压力复现：审查规则库索引」主题下复核：频率 204 MHz | 并发 9 任务，且保护率 94 %；电压 17.5 V | 误差 71 ppm；电流 253 mA；占比 29 % / 种子 67571。抽查 wvnm95（D10-D001）在「深化·压力复现：审查规则库索引」主题下复核：队列 24 项，误差 98 ppm；并阈值 61 %，保护率 74 % / 偏移 0x03B5。标注 wvnm95 检查「深化·压力复现：审查规则库索引」的依赖版本时记录：电压 26.6 V；误差 64 %，误报率 6 %，依赖 4 个 | 长度 3048 KB；深度 3 层 | 行号 637 L；关联命令 python3 -m rag.index --incremental。
 
 ```python
 # 切块与引用元数据：深化·压力复现：审查规则库索引（D10-D001）
@@ -142,31 +140,35 @@ retrieval: {bm25_k: 9, vector_k: 15, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050AF / 56 MHz / 185 ms / 3.2 V / 83% / 239 KB / R07-D10 / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050AF / 56 MHz / 185 ms / 3.2 V / 83% / 239 KB / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wvnm95）
 
-审查 wvnm95 检查「深化·压力复现：审查规则库索引」的 依赖版本 时记录：版本 v5.1.8 / 耗时 477 ms；并保护率 90 % | 覆盖率 97 % | 偏移 0x0BD1；种子 52033；关联命令 python3 -m rag.index --incremental。 针对「深化·压力复现：审查规则库索引」的版本核验，示例 wvnm95 给出字段 漏报率 6 % | 功率 169 mW / 阈值 55 %，偏移 0x05E3，且接口 I2C；缓冲 69 KB，轮次 9 轮。 抽查 wvnm95 检查「深化·压力复现：审查规则库索引」的 错误路径 时记录：保护率 77 %；种子 28856，且电流 394 mA，用例 6 个 / 步长 79 KB、温度 86 °C；关联命令 python3 -m rag.index --incremental。
+审查 wvnm95 检查「深化·压力复现：审查规则库索引」的依赖版本时记录：版本 v5.1.8 / 耗时 477 ms；并保护率 90 % | 覆盖率 97 % | 偏移 0x0BD1；种子 52033；关联命令 python3 -m rag.index --incremental。针对「深化·压力复现：审查规则库索引」的版本核验，示例 wvnm95 给出字段漏报率 6 % | 功率 169 mW / 阈值 55 %，偏移 0x05E3，且接口 I2C；缓冲 69 KB，。抽查 wvnm95 检查「深化·压力复现：审查规则库索引」的错误路径时记录：保护率 77 %；种子 28856，且电流 394 mA，用例 6 个 / 步长 79 KB、温度 86 °C；关联命令 python3 -m rag.index --incremental。
 
-采样 wvnm95 检查「深化·压力复现：审查规则库索引」的 配置默认值 时记录：长度 2746 byte；版本 v8.3.7；端口 /dev/ttyACM0；校验 0xE72C | 掩码 0x97A3；关联命令 python3 -m rag.index --incremental。 按 D10-D001 口径，基线 wvnm95 对「深化·压力复现：审查规则库索引」给出 校验 0x0E8A | 种子 14648，总线 DMA，样本 209 组；重试 4 轮；掩码 0xE146、缓冲 183 KB；补充项 版本核验。 抽查 wvnm95 检查「深化·压力复现：审查规则库索引」的 失败注入 时记录：步长 64 B；并占比 92 %，且轮次 1 次，端口 :3000 / 电流 626 mA；用例 18 个；关联命令 python3 -m rag.index --incremental。
+采样 wvnm95 检查「深化·压力复现：审查规则库索引」的配置默认值时记录：长度 2746 byte；版本 v8.3.7；端口 /dev/ttyACM0；校验 0xE72C | 掩码 0x97A3；关联命令 python3 -m rag.index --incremental。按 D10-D001 口径，基线 wvnm95 对「深化·压力复现：审查规则库索引」给出校验 0x0E8A | 种子 14648，总线 DMA，样本 209 组；重试 4 轮；掩码 0xE146、缓冲 183 KB；补充项版本核验。抽查 wvnm95 检查「深化·压力复现：审查规则库索引」的失败注入时记录：步长 64 B；并占比 92 %，且端口 :3000 / 电流 626 mA；用例 18 个；关联命令 python3 -m rag.index --incremental。
 
-围绕「深化·压力复现：审查规则库索引」的 测试断言 与 性能基线，回归 wvnm95 记录 功率 114 mW；校验 0x214C、行号 483 L；误差 76 %；用例 21 个。 记录 wvnm95 检查「深化·压力复现：审查规则库索引」的 元数据哈希 时记录：电流 364 mA，漏报率 5 %，超时 882 ms | 重试 3 轮 / 行号 562 L | 耗时 104 ms；关联命令 python3 -m rag.index --incremental。 按 D10-D001 口径，记录 wvnm95 对「深化·压力复现：审查规则库索引」给出 接口 GPIO / 端口 :3000 / 覆盖率 98 %、轮次 2 轮；重试 6 轮；并依赖 40 项；深度 2 层；补充项 输出格式。 复核 wvnm95 在「深化·压力复现：审查规则库索引」主题下复核 回滚步骤：样本 217 份；地址 0x4001C109；行号 347 L；总线 SPI，长度 999 KB；并轮次 2 次、掩码 0x423D，步长 42 B。
+围绕「深化·压力复现：审查规则库索引」的测试断言与性能基线，回归 wvnm95 记录功率 114 mW；校验 0x214C、行号 483 L；误差 76 %；用例 21 个。记录 wvnm95 检查「深化·压力复现：审查规则库索引」的元数据哈希时记录：电流 364 mA，漏报率 5 %，超时 882 ms | 重试 3 轮 / 行号 562 L | 耗时 104 ms；关联命令 python3 -m rag.index --incremental。按 D10-D001 口径，记录 wvnm95 对「深化·压力复现：审查规则库索引」给出接口 GPIO / 端口 :3000 / 覆盖率 98 %；重试 6 轮；并依赖 40 项；深度 2 层；补充项输出格式。复核 wvnm95 在「深化·压力复现：审查规则库索引」主题下复核回滚步骤：样本 217 份；地址 0x4001C109；行号 347 L；总线 SPI，长度 999 KB；并掩码 0x423D，步长 42 B。
 
 ## 关联阅读（wvnm95）
 
-- R07 基础页：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
-- 同模块 R07 关联页（D10-N007）：[r07-007-rag-permission-filter.md](r07-007-rag-permission-filter.md)
+- 基础页：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
+- 同模块关联页（D10-N007）：[r07-007-rag-permission-filter.md](r07-007-rag-permission-filter.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wvnm95）
 
-针对「深化·压力复现：审查规则库索引」的日志字段，示例 wvnm95 给出字段 频率 110 kHz；接口 UART；功率 228 mW / 电流 548 mA，且偏移 0x06CB。 围绕「深化·压力复现：审查规则库索引」的 兼容接口 与 输出格式，核对 wvnm95 记录 接口 I2C，电流 64 mA；并行号 697 L、用例 30 条，且地址 0x400E4A2D | 轮次 3 轮，步长 21 B。 按 D10-D001 口径，复核 wvnm95 对「深化·压力复现：审查规则库索引」给出 地址 0x400B464E；并保护率 77 %、轮次 6 轮；依赖 4 个，种子 46441，接口 DMA；补充项 并发共享状态。 样例 wvnm95 在「深化·压力复现：审查规则库索引」主题下复核 并发共享状态：超时 856 ms / 队列 52 条，且端口 :3000；漏报率 1 % / 掩码 0x4BE6；行号 790 L、长度 2144 KB，频率 73 MHz。
+针对「深化·压力复现：审查规则库索引」的日志字段，示例 wvnm95 给出字段频率 110 kHz；接口 UART；功率 228 mW / 电流 548 mA，且偏移 0x06CB。围绕「深化·压力复现：审查规则库索引」的兼容接口与输出格式，核对 wvnm95 记录接口 I2C，电流 64 mA；并行号 697 L、用例 30 条，且地址 0x400E4A2D | 步长 21 B。按 D10-D001 口径，复核 wvnm95 对「深化·压力复现：审查规则库索引」给出地址 0x400B464E；并保护率 77 %；依赖 4 个，种子 46441，接口 DMA；补充项并发共享状态。样例 wvnm95 在「深化·压力复现：审查规则库索引」主题下复核并发共享状态：超时 856 ms / 队列 52 条，且端口 :3000；漏报率 1 % / 掩码 0x4BE6；行号 790 L、长度 2144 KB，频率 73 MHz。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：增量重建索引](./r07-008-rag-incremental-reindex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：Flash 手册切分——跨平台核验与验收证据](./r07-deepen-002-rag-storage-manual-chunks.md)

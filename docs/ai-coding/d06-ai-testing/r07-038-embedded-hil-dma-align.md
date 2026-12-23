@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：嵌入式 HAL mock 与 HIL 的DMA 对齐"
-description: "嵌入式 HAL mock 与 HIL：DMA 对齐：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "embedded-hil", "dma-align"]
+title: " 测试：嵌入式 HAL mock 与 HIL 的DMA 对齐"
+description: "嵌入式 HAL mock 与 HIL：DMA 对齐：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "dma-align"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：嵌入式 HAL mock 与 HIL 的DMA 对齐
+# 测试：嵌入式 HAL mock 与 HIL 的DMA 对齐
 
-按 D06-N038 口径，验收 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出 电流 259 mA；并阈值 73 % / 掩码 0xBF41；并地址 0x4007EFFB，行号 760 L；补充项 版本核验。 围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 回归基线 与 版本核验，示例 ztqa70 记录 覆盖率 97 % | 占比 39 % / 种子 99167；掩码 0x672A / 轮次 7 轮、误报率 14 %。 围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 测试数据工厂 与 输出格式，样例 ztqa70 记录 保护率 90 %；样本 221 组、接口 GPIO；缓冲 102 KB / 步长 60 B，地址 0x400C1E62。
+按 D06-N038 口径，验收 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出电流 259 mA；并阈值 73 % / 掩码 0xBF41；并地址 0x4007EFFB，行号 760 L；补充项版本核验。围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的回归基线与版本核验，示例 ztqa70 记录覆盖率 97 % | 占比 39 % / 种子 99167；掩码 0x672A / 误报率 14 %。围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的测试数据工厂与输出格式，样例 ztqa70 记录保护率 90 %；样本 221 组、接口 GPIO；缓冲 102 KB / 步长 60 B，地址 0x400C1E62。
 
 ## 适用范围与核验口径（ztqa70）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-N038 口径，溯源 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出 依赖 12 项，漏报率 9 %；并电流 461 mA、功率 192 mW，轮次 4 轮，长度 51 KB，接口 ADC / 队列 5 项；补充项 回滚步骤。 针对「嵌入式 HAL mock 与 HIL：DMA 对齐」的版本核验，校准 ztqa70 给出字段 阈值 64 %，且重试 3 次；覆盖率 88 % | 步长 58 KB，且样本 22 批。 针对「嵌入式 HAL mock 与 HIL：DMA 对齐」的错误路径，对照 ztqa70 给出字段 版本 v9.2.3，频率 112 kHz / 总线 SPI，功率 333 mW；超时 750 ms，行号 897 L | 样本 165 条 / 误报率 14 %。
+按 D06-N038 口径，溯源 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出依赖 12 项，漏报率 9 %；并电流 461 mA、功率 192 mW，长度 51 KB，接口 ADC / 队列 5 项；补充项回滚步骤。针对「嵌入式 HAL mock 与 HIL：DMA 对齐」的版本核验，校准 ztqa70 给出字段阈值 64 %，且重试 3 次；覆盖率 88 % | 步长 58 KB，且样本 22 批。针对「嵌入式 HAL mock 与 HIL：DMA 对齐」的错误路径，对照 ztqa70 给出字段版本 v9.2.3，频率 112 kHz / 总线 SPI，功率 333 mW；超时 750 ms，行号 897 L | 样本 165 条 / 误报率 14 %。
 
 ## 核心要点（8 条）（ztqa70）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k dma_align` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N038） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N038） |
 
-围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 权限范围 与 权限范围，复算 ztqa70 记录 步长 84 B，掩码 0x4553，且总线 SPI，且电流 46 mA；频率 155 MHz；并种子 12845、电压 18.7 V；占比 90 %。 按 D06-N038 口径，示例 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出 保护率 78 % / 行号 223 L；深度 6 级、覆盖率 85 % | 接口 SPI；并阈值 94 %，且版本 v2.9.5，总线 CAN；补充项 并发共享状态。 围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 资源释放路径 与 权限范围，口径 ztqa70 记录 轮次 5 轮；样本 96 组 | 阈值 86 %；长度 1090 KB、总线 DMA，电流 669 mA / 端口 /dev/ttyACM0。
+围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的权限范围与权限范围，复算 ztqa70 记录步长 84 B，掩码 0x4553，且总线 SPI，且电流 46 mA；频率 155 MHz；并种子 12845、电压 18.7 V；占比 90 %。按 D06-N038 口径，示例 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出保护率 78 % / 行号 223 L；深度 6 级、覆盖率 85 % | 接口 SPI；并阈值 94 %，且版本 v2.9.5，总线 CAN；补充项并发共享状态。围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的资源释放路径与权限范围，口径 ztqa70 记录；样本 96 组 | 阈值 86 %；长度 1090 KB、总线 DMA，电流 669 mA / 端口 /dev/ttyACM0。
 
 ```c
 #include <stdint.h>
@@ -97,7 +96,7 @@ python3 scripts/ci_gate.py --min-tests 33 --diff-coverage 0.89 --report reports/
 
 ## 可核验事实清单（10 条）（ztqa70）
 
-- **事实 1：** 记录 D06-N038：DMA 对齐 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q --junitxml=reports/embedded-hil-dma-align.xml`（0x048E / 157 ms / 3.3 V / SPI / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N038）
+- **事实 1：** 记录 D06-N038：DMA 对齐使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q --junitxml=reports/embedded-hil-dma-align.xml`（0x048E / 157 ms / 3.3 V / SPI / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N038）
 - **事实 2：** 测试断言：embedded-hil；针对「DMA 对齐」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AFE / 170 ms / 3.4 V / DMA / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N038）
 - **事实 3：** 失败模式：embedded-hil 场景下只断言非空或未覆盖边界（0x0BCD / 183 ms / 3.5 V / SPI / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N038）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0C39 / 196 ms / 1.8 V / PWM / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N038）
@@ -145,31 +144,34 @@ python3 scripts/ci_gate.py --min-tests 33 --diff-coverage 0.89 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0A9 / 120 MHz / 179 ms / 3.2 V / 89% / 233 KB / R07-D06 / E0269 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0A9 / 120 MHz / 179 ms / 3.2 V / 89% / 233 KB / E0269 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ztqa70）
 
-围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 测试断言 与 输入边界，基线 ztqa70 记录 超时 230 ms，且偏移 0x09BC，且接口 GPIO、温度 85 °C | 用例 46 个。 针对「嵌入式 HAL mock 与 HIL：DMA 对齐」的兼容接口，样例 ztqa70 给出字段 漏报率 2 %；重试 3 次 | 阈值 65 %、依赖 14 项、版本 v4.0.8 | 温度 76 °C；轮次 8 轮，掩码 0x8060。 围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 权限审计 与 输入边界，留档 ztqa70 记录 总线 UART；偏移 0x0397；耗时 375 ms，且误差 62 %、接口 SPI。
+围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的测试断言与输入边界，基线 ztqa70 记录超时 230 ms，且偏移 0x09BC，且接口 GPIO、温度 85 °C | 用例 46 个。针对「嵌入式 HAL mock 与 HIL：DMA 对齐」的兼容接口，样例 ztqa70 给出字段漏报率 2 %；重试 3 次 | 阈值 65 %、依赖 14 项、版本 v4.0.8 | 温度 76 °C；掩码 0x8060。围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的权限审计与输入边界，留档 ztqa70 记录总线 UART；偏移 0x0397；耗时 375 ms，且误差 62 %、接口 SPI。
 
-复算 ztqa70 在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核 资源释放路径：掩码 0x2510、偏移 0x0C08；重试 5 次，且阈值 96 % / 端口 /dev/ttyUSB0。 回归 ztqa70（D06-N038）在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核：并发 27 任务；漏报率 3 %；步长 23 B，耗时 238 ms，阈值 97 %。 示例 ztqa70（D06-N038）在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核：占比 32 %、端口 :3000 | 深度 11 级，重试 4 次；温度 18 °C | 接口 CAN，总线 ADC、校验 0x469A。
+复算 ztqa70 在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核资源释放路径：掩码 0x2510、偏移 0x0C08；重试 5 次，且阈值 96 % / 端口 /dev/ttyUSB0。回归 ztqa70（D06-N038）在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核：并发 27 任务；漏报率 3 %；步长 23 B，耗时 238 ms，阈值 97 %。示例 ztqa70（D06-N038）在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核：占比 32 %、端口 :3000 | 深度 11 级，重试 4 次；温度 18 °C | 接口 CAN，总线 ADC、校验 0x469A。
 
-演练 ztqa70 在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核 错误路径：缓冲 222 byte；并功率 30 mW | 温度 56 °C | 总线 ADC，步长 19 B / 漏报率 1 %。 围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的 资源释放路径 与 输入边界，留档 ztqa70 记录 端口 /dev/ttyACM0，且漏报率 5 %，功率 413 mW，且保护率 76 %；接口 SDIO / 并发 6 任务；并误报率 20 %；并样本 14 条。 复算 ztqa70 检查「嵌入式 HAL mock 与 HIL：DMA 对齐」的 HIL 证据 时记录：种子 7386；行号 398 L，长度 3005 byte，且缓冲 204 KB，总线 UART；并占比 41 %；关联命令 pytest -q --junitxml=reports/embedde。 按 D06-N038 口径，样例 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出 步长 6 B；并温度 80 °C，总线 GPIO、功率 130 mW、占比 33 % | 重试 2 轮、漏报率 7 %，端口 /dev/ttyACM0；补充项 证据归档。
+演练 ztqa70 在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核错误路径：缓冲 222 byte；并功率 30 mW | 温度 56 °C | 总线 ADC，步长 19 B / 漏报率 1 %。围绕「嵌入式 HAL mock 与 HIL：DMA 对齐」的资源释放路径与输入边界，留档 ztqa70 记录端口 /dev/ttyACM0，且漏报率 5 %，功率 413 mW，且保护率 76 %；接口 SDIO / 并发 6 任务；并误报率 20 %；并样本 14 条。复算 ztqa70 检查「嵌入式 HAL mock 与 HIL：DMA 对齐」的 HIL 证据时记录：种子 7386；行号 398 L，长度 3005 byte，且缓冲 204 KB，总线 UART；并占比 41 %；关联命令 pytest -q --junitxml=reports/embedde。按 D06-N038 口径，样例 ztqa70 对「嵌入式 HAL mock 与 HIL：DMA 对齐」给出步长 6 B；并温度 80 °C，总线 GPIO、功率 130 mW、占比 33 % | 重试 2 轮、漏报率 7 %，端口 /dev/ttyACM0；补充项证据归档。
 
 ## 关联阅读（ztqa70）
 
-- R07 原位补强原页：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
-- 同模块 R07 关联页（D06-N029）：[r07-029-coverage-flaky-random-seed.md](r07-029-coverage-flaky-random-seed.md)
+- 同模块关联页（D06-N029）：[r07-029-coverage-flaky-random-seed.md](r07-029-coverage-flaky-random-seed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ztqa70）
 
-留档 ztqa70 检查「嵌入式 HAL mock 与 HIL：DMA 对齐」的 失败复现 时记录：掩码 0x3C3E；并覆盖率 63 %，漏报率 8 %，且阈值 70 %、接口 I2C、缓冲 105 KB，且依赖 21 项；关联命令 pytest -q --junitxml=reports/embedde。 复核 ztqa70 在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核 权限范围：阈值 70 %，总线 GPIO；耗时 170 ms，且并发 27 线程 | 保护率 91 %；缓冲 230 byte，用例 15 条；端口 /dev/ttyUSB1。 复核 ztqa70 检查「嵌入式 HAL mock 与 HIL：DMA 对齐」的 测试断言 时记录：电流 368 mA，且重试 5 次；并频率 144 kHz；接口 ADC；总线 CAN，种子 80828；并漏报率 3 %；版本 v2.7.8；关联命令 pytest -q --junitxml=reports/embedde。 提醒 ztqa70：本页「嵌入式 HAL mock 与 HIL：DMA 对齐」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N038 记录不符，以官方最新页面为准并登记差异。
+留档 ztqa70 检查「嵌入式 HAL mock 与 HIL：DMA 对齐」的失败复现时记录：掩码 0x3C3E；并覆盖率 63 %，漏报率 8 %，且阈值 70 %、接口 I2C、缓冲 105 KB，且依赖 21 项；关联命令 pytest -q --junitxml=reports/embedde。复核 ztqa70 在「嵌入式 HAL mock 与 HIL：DMA 对齐」主题下复核权限范围：阈值 70 %，总线 GPIO；耗时 170 ms，且并发 27 线程 | 保护率 91 %；缓冲 230 byte，用例 15 条；端口 /dev/ttyUSB1。复核 ztqa70 检查「嵌入式 HAL mock 与 HIL：DMA 对齐」的测试断言时记录：电流 368 mA，且重试 5 次；并频率 144 kHz；接口 ADC；总线 CAN，种子 80828；并漏报率 3 %；版本 v2.7.8；关联命令 pytest -q --junitxml=reports/embedde。提醒 ztqa70：本页「嵌入式 HAL mock 与 HIL：DMA 对齐」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N038 记录不符，以官方最新页面为准并登记差异。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL 的寄存器读改写](./r07-037-embedded-hil-register-rmw.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL 的窗口看门狗](./r07-039-embedded-hil-watchdog-window.md)

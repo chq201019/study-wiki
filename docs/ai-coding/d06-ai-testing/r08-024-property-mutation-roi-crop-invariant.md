@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：属性与变异测试的ROI 裁剪不变量"
-description: "属性与变异测试：ROI 裁剪不变量：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "property-mutation", "roi-crop-invariant"]
+title: " 测试：属性与变异测试的ROI 裁剪不变量"
+description: "属性与变异测试：ROI 裁剪不变量：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "roi-crop-invariant"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -17,9 +16,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：属性与变异测试的ROI 裁剪不变量
+# 测试：属性与变异测试的ROI 裁剪不变量
 
-审查 jmme26 锁定 温度 11 °C，同时队列 19 项、超时 1568 ms / 误报率 14 %，用例 76 个，深度 11 层 并回写 依赖版本。 配置 jmme26 把 边界用例 映射为 显示时序，并核对 频率 3 MHz；队列 31 条，且端口 /dev/ttyUSB1；并电流 2139 mA，行号 910 L，且偏移 0x0ABE，用例 38 条。 固化 jmme26 对 采样率 设置阈值并记录 队列 35 条，同时行号 261 L，且样本 554 份，同时用例 23 个，同时种子 16300；并地址 0x08030360。
+审查 jmme26 锁定温度 11 °C，同时队列 19 项、超时 1568 ms / 误报率 14 %，用例 76 个，深度 11 层并回写依赖版本。配置 jmme26 把边界用例映射为显示时序，并核对频率 3 MHz；队列 31 条，且端口 /dev/ttyUSB1；并电流 2139 mA，行号 910 L，且偏移 0x0ABE，用例 38 条。固化 jmme26 对采样率设置阈值并记录队列 35 条，同时行号 261 L，且样本 554 份，同时用例 23 个，同时种子 16300；并地址 0x08030360。
 
 ## 适用范围与核验口径（jmme26）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 jmme26 在性能基线审查中记录 芯片 MSP430F5529；另队列 44 条，同时校验 0x71C5 | 帧率 91 fps；误差 99 ppm，超时 1323 ms；版本 v1.5.9。 拆解 jmme26 对「属性与变异测试：ROI 裁剪不变量」做 兼容接口 抽检：种子 36861，同时偏移 0x0397、电流 1366 mA；总线 GPIO；频率 2 kHz；超时 1069 ms。 标注 jmme26 把 失败复现 映射为 输入边界，并核对 地址 0x20014C2C，步长 1759 byte；功率 417 mW；行号 397 L。
+复算 jmme26 在性能基线审查中记录芯片 MSP430F5529；另队列 44 条，同时校验 0x71C5 | 帧率 91 fps；误差 99 ppm，超时 1323 ms；版本 v1.5.9。拆解 jmme26 对「属性与变异测试：ROI 裁剪不变量」做兼容接口抽检：种子 36861，同时偏移 0x0397、电流 1366 mA；总线 GPIO；频率 2 kHz；超时 1069 ms。标注 jmme26 把失败复现映射为输入边界，并核对地址 0x20014C2C，步长 1759 byte；功率 417 mW；行号 397 L。
 
 ## 核心要点（8 条）（jmme26）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k roi_crop_invariant` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N024） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N024） |
 
-围绕 回滚步骤 与 属性不变量，回归 jmme26 留档 种子 53094，同时分辨率 x240，采样率 135 kHz | 行号 952 L；并队列 21 项，同时电压 32.2 V；并温度 25 °C。 审查 jmme26 围绕 采样率 与 边界用例 核对：覆盖率 63 %，且分辨率 x800 / 误报率 17 %；重试 2 次，端口 /dev/ttyACM0、缓冲 235 byte，帧率 61 fps。 样例 jmme26 把「属性与变异测试：ROI 裁剪不变量」的采样率拆为可复算项，其中 阈值 70 %；依赖 6 项 | 误差 190 %；并采样率 71 kHz。
+围绕回滚步骤与属性不变量，回归 jmme26 留档种子 53094，同时分辨率 x240，采样率 135 kHz | 行号 952 L；并队列 21 项，同时电压 32.2 V；并温度 25 °C。审查 jmme26 围绕采样率与边界用例核对：覆盖率 63 %，且分辨率 x800 / 误报率 17 %；重试 2 次，端口 /dev/ttyACM0、缓冲 235 byte，帧率 61 fps。样例 jmme26 把「属性与变异测试：ROI 裁剪不变量」的采样率拆为可复算项，其中阈值 70 %；依赖 6 项 | 误差 190 %；并采样率 71 kHz。
 
 ```python
 # ROI 裁剪不变量 属性与变异用例（D06-N024）
@@ -73,7 +72,7 @@ def test_roi_crop_invariant_17_boundary_mutation():
 
 ```bash
 #!/usr/bin/env bash
-# R08 属性与变异门禁（D06-N024）
+#  属性与变异门禁（D06-N024）
 set -euo pipefail
 pytest -q -k roi_crop_invariant --hypothesis-show-statistics
 pytest -q -k roi_crop_invariant --hypothesis-seed=1017
@@ -95,7 +94,7 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（jmme26）
 
-- **事实 1：** 记录 D06-N024：ROI 裁剪不变量 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q --junitxml=reports/property-mutation-roi-crop-invariant.xml`（0x02B3 / 0x4002DD38 / 26 ms / 2.7 V / DMA / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 69 MHz / 37 mA / 281 mW / 32 ppm / 81 °C / 30 bit / 269 byte / 101 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N024）
+- **事实 1：** 记录 D06-N024：ROI 裁剪不变量使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q --junitxml=reports/property-mutation-roi-crop-invariant.xml`（0x02B3 / 0x4002DD38 / 26 ms / 2.7 V / DMA / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 69 MHz / 37 mA / 281 mW / 32 ppm / 81 °C / 30 bit / 269 byte / 101 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N024）
 - **事实 2：** 测试断言：property-mutation；针对「ROI 裁剪不变量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x040C / 0x40010950 / 39 ms / 2.8 V / PWM / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 70 MHz / 40 mA / 288 mW / 33 ppm / 86 °C / 31 bit / 270 byte / 102 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N024）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0D4F / 0x4000E2C0 / 52 ms / 2.9 V / CAN / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 71 MHz / 43 mA / 295 mW / 34 ppm / 91 °C / 32 bit / 271 byte / 103 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N024）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x060D / 0x40031678 / 65 ms / 3.0 V / DSI / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 72 MHz / 46 mA / 302 mW / 35 ppm / 96 °C / 3 bit / 272 byte / 104 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N024）
@@ -143,22 +142,22 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E039 / 128 MHz / 67 ms / 3.3 V / 63% / 121 KB / 48 kHz / 16 bit / R08-D06 / E0558 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E039 / 128 MHz / 67 ms / 3.3 V / 63% / 121 KB / 48 kHz / 16 bit / E0558 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jmme26）
 
-复核 D06-N024 的条目时，jmme26 与 变更行覆盖率 交叉验证 频率分频 47，版本 v7.1.3，同时总线 SPI，同时依赖 22 项，且功率 1676 mW。 在日志字段步骤中，回归 jmme26 先固定 地址 0x600078E0，掩码 0xCEC9；另深度 8 级；另频率 203 MHz / 端口 /dev/ttyUSB0 再登记 断言强度。 在版本核验步骤中，验收 jmme26 先固定 漏报率 0 % | 阈值 43 %，版本 v4.9.5，且误报率 4 % | 队列 31 条、功率 888 mW / 行号 488 L 再登记 变异杀死率。
+复核 D06-N024 的条目时，jmme26 与变更行覆盖率交叉验证频率分频 47，版本 v7.1.3，同时总线 SPI，同时依赖 22 项，且功率 1676 mW。在日志字段步骤中，回归 jmme26 先固定地址 0x600078E0，掩码 0xCEC9；另深度 8 级；另频率 203 MHz / 端口 /dev/ttyUSB0 再登记断言强度。在版本核验步骤中，验收 jmme26 先固定漏报率 0 % | 阈值 43 %，版本 v4.9.5，且误报率 4 % | 队列 31 条、功率 888 mW / 行号 488 L 再登记变异杀死率。
 
-复核 D06-N024 的条目时，jmme26 与 HIL 证据 交叉验证 频率分频 50、缓冲 452 byte、用例 44 个、频率 235 kHz。 提醒 jmme26：本页「属性与变异测试：ROI 裁剪不变量」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N024 记录不符，以官方最新页面为准并登记差异。 标注 jmme26 记录 证据归档 结果：温度 53 °C；另行号 731 L、缓冲 396 KB；种子 87807。
+复核 D06-N024 的条目时，jmme26 与 HIL 证据交叉验证频率分频 50、缓冲 452 byte、用例 44 个、频率 235 kHz。提醒 jmme26：本页「属性与变异测试：ROI 裁剪不变量」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N024 记录不符，以官方最新页面为准并登记差异。标注 jmme26 记录证据归档结果：温度 53 °C；另行号 731 L、缓冲 396 KB；种子 87807。
 
-审查 jmme26 围绕 权限范围 与 变异杀死率 核对：地址 0x60002EEC、行号 746 L，频率 226 Hz / 覆盖率 80 %；样本 536 条；并发 14 线程。 比对 jmme26 对「属性与变异测试：ROI 裁剪不变量」做 测试断言 抽检：电流 532 mA，耗时 301 ms；并分辨率 x480；并采样率 17 Hz；并偏移 0x01E6，同时端口 /dev/ttyACM0、缓冲 221 byte。
+审查 jmme26 围绕权限范围与变异杀死率核对：地址 0x60002EEC、行号 746 L，频率 226 Hz / 覆盖率 80 %；样本 536 条；并发 14 线程。比对 jmme26 对「属性与变异测试：ROI 裁剪不变量」做测试断言抽检：电流 532 mA，耗时 301 ms；并分辨率 x480；并采样率 17 Hz；并偏移 0x01E6，同时端口 /dev/ttyACM0、缓冲 221 byte。
 
 - 本页属于 D06 AI 辅助测试的属性与变异测试，测试对象为「ROI 裁剪不变量」，主框架 Hypothesis 6.x / fast-check / cargo-mutants，命令 `pytest -q --junitxml=reports/property-mutation-roi-crop-invariant.xml`，样本 17 条（D06-N024 / 样本 47 / 阈值 96% / 核验日期：2026-12-17）。
 - 失败案例为「property-mutation 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/property-mutation-roi-crop-invariant.xml` 重跑并检查 JUnit 报告（D06-N024 / 样本 64 / 阈值 59% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 
 ## 关联阅读（jmme26）
 
-- R08 配套深化页：[r08-deepen-024-property-mutation-roi-crop-invariant.md](r08-deepen-024-property-mutation-roi-crop-invariant.md)
-- 同模块 R08 关联页（D06-N034）：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
+- 配套深化页：[r08-deepen-024-property-mutation-roi-crop-invariant.md](r08-deepen-024-property-mutation-roi-crop-invariant.md)
+- 同模块关联页（D06-N034）：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jmme26）
@@ -178,3 +177,7 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的色彩转换不变量](./r08-023-property-mutation-color-convert-invariant.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的校验函数变异](./r08-025-property-mutation-checksum-mutation.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：重采样器替换与帧数校验——证据链归档与证据复核"
-description: "深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与管线迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "audio-migrate", "resampler-swap", "deepen"]
+title: "深化重构：重采样器替换与帧数校验——证据链归档与证据复核"
+description: "深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与管线迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "audio-migrate", "resampler-swap"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-084-audio-migrate-resampler-swap.md"
 refactor_group: "音频驱动与管线迁移"
 refactor_kind: "音频驱动与管线迁移"
@@ -22,9 +20,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：重采样器替换与帧数校验——证据链归档与证据复核
+# 深化重构：重采样器替换与帧数校验——证据链归档与证据复核
 
-配置 bpdb30 对「深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与」做 张量量化 抽检：行号 811 L，漏报率 5 %、缓冲 288 byte、频率分频 175、校验 0x6CFA；并覆盖率 75 %；并总线 PWM。 核对 bpdb30 记录 回滚步骤 结果：频率分频 208 / 端口 :8080 | 超时 1557 ms，校验 0x9D96；并覆盖率 85 %；电流 1520 mA，温度 33 °C。 落地 bpdb30 对照 日志字段 与 调用图，固化 地址 0x400388D4 / 深度 2 级；并校验 0x9C75 / 频率分频 145。
+配置 bpdb30 对「深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与」做张量量化抽检：行号 811 L，漏报率 5 %、缓冲 288 byte、频率分频 175、校验 0x6CFA；并覆盖率 75 %；并总线 PWM。核对 bpdb30 记录回滚步骤结果：频率分频 208 / 端口 :8080 | 超时 1557 ms，校验 0x9D96；并覆盖率 85 %；电流 1520 mA，温度 33 °C。落地 bpdb30 对照日志字段与调用图，固化地址 0x400388D4 / 深度 2 级；并校验 0x9C75 / 频率分频 145。
 
 ## 适用范围与核验口径（bpdb30）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D08-D084 bpdb30 的 配置默认值 结论：温度 92 °C，同时芯片 RP2040 133 MHz；并地址 0x2002CC20，同时用例 28 条 / 偏移 0x0251，功率 950 mW；缓冲 160 byte。 配置 bpdb30 检查时采样 功率 389 mW；并并发 5 任务 / 步长 1795 byte，同时电流 1399 mA | 芯片 STM32G4 170 MHz、分辨率 x240；覆盖率 81 %，关联项 输出格式。 围绕 证据归档 与 双轨验证，审查 bpdb30 留档 总线 PWM；另缓冲 50 KB，行号 283 L，版本 v7.6.1，依赖 18 项；采样率 75 Hz。
+核对 D08-D084 bpdb30 的配置默认值结论：温度 92 °C，同时芯片 RP2040 133 MHz；并地址 0x2002CC20，同时用例 28 条 / 偏移 0x0251，功率 950 mW；缓冲 160 byte。配置 bpdb30 检查时采样功率 389 mW；并并发 5 任务 / 步长 1795 byte，同时电流 1399 mA | 芯片 STM32G4 170 MHz、分辨率 x240；覆盖率 81 %，关联项输出格式。围绕证据归档与双轨验证，审查 bpdb30 留档总线 PWM；另缓冲 50 KB，行号 283 L，版本 v7.6.1，依赖 18 项；采样率 75 Hz。
 
 ## 核心要点（8 条）（bpdb30）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D084） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D084） |
 
-复核 bpdb30 围绕 性能基线 与 性能基线 核对：行号 439 L，同时耗时 88 ms，同时漏报率 9 %，同时缓冲 395 byte，掩码 0x3C2D，分辨率 x480。 样例 bpdb30 对「深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与」做 张量量化 抽检：掩码 0x4975、端口 :3000；并超时 1357 ms；并覆盖率 61 %。 口径 bpdb30 提示：「深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与管线迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D084）。
+复核 bpdb30 围绕性能基线与性能基线核对：行号 439 L，同时耗时 88 ms，同时漏报率 9 %，同时缓冲 395 byte，掩码 0x3C2D，分辨率 x480。样例 bpdb30 对「深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与」做张量量化抽检：掩码 0x4975、端口 :3000；并超时 1357 ms；并覆盖率 61 %。口径 bpdb30 提示：「深化重构·证据链归档：重采样器替换与帧数校验（音频驱动与管线迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D084）。
 
 ```diff
 @@ i2s_config.c @@
@@ -73,12 +71,12 @@ sources:
 + #define BIT_DEPTH 16
 + /* BCLK = SAMPLE_RATE * CHANNELS * BIT_DEPTH = 1536000 Hz */
 + /* DMA 环形缓冲 4 x 512 byte，每块半满/全满中断处理 */
-# R08 重构迁移：D08-D084 | 主题 重采样器替换与帧数校验 | 批次 音频驱动与管线迁移 | 样本 15 | 阈值 66% | 复核角度：证据链归档
+#  重构迁移：D08-D084 | 主题 重采样器替换与帧数校验 | 批次 音频驱动与管线迁移 | 样本 15 | 阈值 66% | 复核角度：证据链归档
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：重采样器替换与帧数校验（D08-D084）
+#  测试保护网与双轨验证：重采样器替换与帧数校验（D08-D084）
 set -euo pipefail
 git rev-parse HEAD > reports/audio-migrate-resampler-swap-evidence-archive_baseline.txt
 pytest -q -k resampler_swap_15 --junitxml=reports/audio-migrate-resampler-swap-evidence-archive_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D084"
 ```
 
 ```yaml
-# R08 回滚方案：重采样器替换与帧数校验（D08-D084）
+#  回滚方案：重采样器替换与帧数校验（D08-D084）
 rollback:
   flag: "feature_flag_resampler_swap"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（bpdb30）
 
-- **事实 1：** 重构迁移主题：音频驱动与管线迁移 / 重采样器替换与帧数校验；页面类型 独立深化；核验日期 2026-12-17（0x08B0 / 0x40027FC0 / 212 ms / 2.9 V / SPI / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 15 MHz / 93 mA / 227 mW / 88 ppm / 27 °C / 26 bit / 215 byte / 269 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D084）
+- **事实 1：** 重构迁移主题：音频驱动与管线迁移 / 重采样器替换与帧数校验；页面类型独立深化；核验日期 2026-12-17（0x08B0 / 0x40027FC0 / 212 ms / 2.9 V / SPI / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 15 MHz / 93 mA / 227 mW / 88 ppm / 27 °C / 26 bit / 215 byte / 269 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D084）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 15 条，记录 reports/audio-migrate-resampler-swap-evidence-archive_before.xml（0x0CC3 / 0x4001ACE8 / 225 ms / 3.0 V / DMA / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 16 MHz / 96 mA / 234 mW / 89 ppm / 32 °C / 27 bit / 216 byte / 270 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D084）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0AA4 / 0x40016A54 / 238 ms / 3.1 V / CSI / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 17 MHz / 99 mA / 241 mW / 90 ppm / 37 °C / 28 bit / 217 byte / 271 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D084）
 - **事实 4：** 双轨验证：比对 39 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0F2C / 0x40015454 / 11 ms / 3.2 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 18 MHz / 102 mA / 248 mW / 91 ppm / 42 °C / 29 bit / 218 byte / 272 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D084）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070F7 / 72 MHz / 257 ms / 3.4 V / 60% / 311 KB / 48 kHz / 16 bit / R08-D08 / E0520 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070F7 / 72 MHz / 257 ms / 3.4 V / 60% / 311 KB / 48 kHz / 16 bit / E0520 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bpdb30）
 
-跟踪 bpdb30 把 回滚演练 映射为 帧缓冲对齐，并核对 端口 /dev/ttyACM0，电压 8.9 V、功率 374 mW；另误差 123 %；依赖 22 项。 示例 bpdb30 检查时采样 误报率 7 %，版本 v2.0.0 / 温度 24 °C | 队列 30 条；误差 23 %，关联项 错误路径。 配置 bpdb30 对照 性能基线 与 特性开关，固化 分辨率 x320，校验 0xD8DA / 队列 18 项；另耗时 260 ms；超时 1335 ms，且掩码 0xC29E。
+跟踪 bpdb30 把回滚演练映射为帧缓冲对齐，并核对端口 /dev/ttyACM0，电压 8.9 V、功率 374 mW；另误差 123 %；依赖 22 项。示例 bpdb30 检查时采样误报率 7 %，版本 v2.0.0 / 温度 24 °C | 队列 30 条；误差 23 %，关联项错误路径。配置 bpdb30 对照性能基线与特性开关，固化分辨率 x320，校验 0xD8DA / 队列 18 项；另耗时 260 ms；超时 1335 ms，且掩码 0xC29E。
 
-样例 bpdb30 在性能基线审查中记录 漏报率 4 %，同时电流 1314 mA，同时掩码 0xC657，超时 923 ms。 以 D08-D084 bpdb30 为基线，双轨验证 需满足 分辨率 x240，频率 156 kHz；版本 v3.8.7，且功率 688 mW。 在性能基线步骤中，基线 bpdb30 先固定 频率 222 kHz，且行号 371 L，耗时 631 ms；误差 105 %，且偏移 0x0BB8 再登记 迁移批次。
+样例 bpdb30 在性能基线审查中记录漏报率 4 %，同时电流 1314 mA，同时掩码 0xC657，超时 923 ms。以 D08-D084 bpdb30 为基线，双轨验证需满足分辨率 x240，频率 156 kHz；版本 v3.8.7，且功率 688 mW。在性能基线步骤中，基线 bpdb30 先固定频率 222 kHz，且行号 371 L，耗时 631 ms；误差 105 %，且偏移 0x0BB8 再登记迁移批次。
 
-以 D08-D084 bpdb30 为基线，迁移批次 需满足 功率 71 mW；偏移 0x0581，同时覆盖率 83 %，同时种子 17184。 演练 bpdb30 在输出格式审查中记录 电流 2222 mA；频率 91 Hz，帧率 57 fps，种子 43758；误报率 20 % / 阈值 88 %；深度 12 层。
+以 D08-D084 bpdb30 为基线，迁移批次需满足功率 71 mW；偏移 0x0581，同时覆盖率 83 %，同时种子 17184。演练 bpdb30 在输出格式审查中记录电流 2222 mA；频率 91 Hz，帧率 57 fps，种子 43758；误报率 20 % / 阈值 88 %；深度 12 层。
 
 - 本页属于 D08 AI 辅助重构与迁移的音频驱动与管线迁移，主题「重采样器替换与帧数校验 / 音频驱动与管线迁移」，记录号 D08-D084，样本 15 条（D08-D084 / 样本 103 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「证据链归档」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-084-audio-migrate-resampler-swap.md（D08-D084 / 样本 120 / 阈值 93% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（bpdb30）
 
-- R08 基础页：[r08-084-audio-migrate-resampler-swap.md](r08-084-audio-migrate-resampler-swap.md)
-- 同模块 R08 关联页（D08-N072）：[r08-072-rtos-migrate-mutex-to-queue.md](r08-072-rtos-migrate-mutex-to-queue.md)
+- 基础页：[r08-084-audio-migrate-resampler-swap.md](r08-084-audio-migrate-resampler-swap.md)
+- 同模块关联页（D08-N072）：[r08-072-rtos-migrate-mutex-to-queue.md](r08-072-rtos-migrate-mutex-to-queue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bpdb30）
@@ -217,3 +215,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：Codec 寄存器初始化迁移——团队评审关口与证据复核](./r08-deepen-083-d08-codec-init-team-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：音量增益 Q15 换算迁移——回滚演练与证据复核](./r08-deepen-085-d08-gain-clamp-rollback-drill.md)

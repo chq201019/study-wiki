@@ -1,15 +1,13 @@
 ---
-title: "STC15 工具链命令速查表：工程目录规范（STC15W408AS · R01-005）"
-description: "STC15 工具链命令速查表：工程目录规范；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 工具链命令速查表：工程目录规范（STC15W408AS）"
+description: "STC15 工具链命令速查表：工程目录规范；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W408AS / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC15 工具链命令速查表：工程目录规范（STC15W408AS · R01-005）
+# STC15 工具链命令速查表：工程目录规范（STC15W408AS）
 
-> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -53,7 +51,7 @@ sources:
 | 任务 | 命令 | 适用版本 | 备注/边界 |
 | --- | --- | --- | --- |
 | 工程目录规范 | src/ inc/ build/ releases/ docs/ Makefile | 通用 | Keil 工程/头文件/输出分离；build 产物不入库；记录器件/选项/工具版本 |
-| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
+| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
 | 查看代码/RAM 使用 | grep -i "Program Size\\|DATA\\|XDATA\\|CODE" build_log.txt | Keil C51 / SDCC | 8051 内部 RAM 很小（128/256B），DATA 溢出把大变量改 xdata/code |
 | stcgal 下载 | stcgal -P stc89 -p /dev/ttyUSB0 main.hex | stcgal 1.6 | Linux 命令行；型号协议 -P stc89/stc15/stc8；STC8H 等新型号确认支持 |
 | Keil 头文件配置 | 在工程中包含 STC8H.H / STC15.H / REG51.H 对应头文件 | Keil C51 v9.61 | 头文件/器件不匹配会导致 SFR 未定义或地址错误；查具体型号手册 |
@@ -107,3 +105,7 @@ stcgal -P stc89 -p /dev/ttyUSB0 main.hex
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc15-toolchain-006](./r01-stc15-toolchain-006.md)
+
+---
+
+**上一篇**：[STC15 工具链命令速查表：SDCC 编译选项（STC15W204S）](./r01-stc15-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 工具链命令速查表：STC-ISP 下载（STC15F2K60S2](./r01-stc15-toolchain-006.md)

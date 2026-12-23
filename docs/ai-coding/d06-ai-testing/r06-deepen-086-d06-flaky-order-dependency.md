@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·执行顺序依赖 的 AI 生成测试审查与失败修复——全局单例残留"
-description: "测试数据、夹具与测试替身·执行顺序依赖 的测试审查与失败修复（全局单例残留）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·执行顺序依赖的 AI 生成测试审查与失败修复——全局单例残留"
+description: "测试数据、夹具与测试替身·执行顺序依赖的测试审查与失败修复（全局单例残留）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-086-d06-flaky-order-dependency.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·执行顺序依赖 的 AI 生成测试审查与失败修复——全局单例残留
+# 测试数据、夹具与测试替身·执行顺序依赖的 AI 生成测试审查与失败修复——全局单例残留
 
-跟踪 nnnc96：样本 17 份、功率 184 mW、温度 56 °C、超时 599 ms。 样例 nnnc96：温度 87 °C；校验 0xF466；总线 ADC；超时 499 ms；电压 3.6 V；功率 778 mW；主题 测试数据、夹具与测试替身·执行顺序依赖 的测试审查与失败修复全局单例残留。 对照 nnnc96：温度 74 °C；校验 0xF466；样本 51 组；电流 280 mA；阈值 65 %；超时 244 ms。
+跟踪 nnnc96：样本 17 份、功率 184 mW、温度 56 °C、超时 599 ms。样例 nnnc96：温度 87 °C；校验 0xF466；总线 ADC；超时 499 ms；电压 3.6 V；功率 778 mW；主题测试数据、夹具与测试替身·执行顺序依赖的测试审查与失败修复全局单例残留。对照 nnnc96：温度 74 °C；校验 0xF466；样本 51 组；电流 280 mA；阈值 65 %；超时 244 ms。
 
 ## 适用范围与核验口径（kcnshc）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 nnnc96：掩码 0x2B85、总线 SPI、样本 107 组、电流 327 mA。 口径 nnnc96：时钟 175 MHz；偏移 0x5F0F；电压 3.3 V；步长 6 B；重试 2 轮；电流 535 mA。 归档 nnnc96：阈值 90 %、功率 678 mW、频率 366 kHz、超时 507 ms。
+复核 nnnc96：掩码 0x2B85、总线 SPI、样本 107 组、电流 327 mA。口径 nnnc96：时钟 175 MHz；偏移 0x5F0F；电压 3.3 V；步长 6 B；重试 2 轮；电流 535 mA。归档 nnnc96：阈值 90 %、功率 678 mW、频率 366 kHz、超时 507 ms。
 
 ## 核心要点（8 条）（kcnshc）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-086） |
 | `pytest -q -k order_dependency --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-086） |
 
-核对 nnnc96：样本 18 组；掩码 0x14AD；电流 529 mA；功率 393 mW；步长 29 B；超时 408 ms。 基线 nnnc96：样本 85 份；阈值 79 %；总线 I2C；步长 26 KB；时钟 22 MHz；偏移 0x211B。 归档 nnnc96：偏移 0x05E2、样本 25 份、校验 0x024A、总线 SPI、电流 357 mA。
+核对 nnnc96：样本 18 组；掩码 0x14AD；电流 529 mA；功率 393 mW；步长 29 B；超时 408 ms。基线 nnnc96：样本 85 份；阈值 79 %；总线 I2C；步长 26 KB；时钟 22 MHz；偏移 0x211B。归档 nnnc96：偏移 0x05E2、样本 25 份、校验 0x024A、总线 SPI、电流 357 mA。
 
 ```python
 # AI 生成测试审查与修复（执行顺序依赖，问题：全局单例残留）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-086"
 
 ## 可核验事实清单（10 条）（kcnshc）
 
-- **事实 1：** 记录 D06-deepen-086：执行顺序依赖 使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x0EA4 / 87 ms / 2.4 V / CAN / E0142 / 核验日期：2026-12-17）（D06-deepen-086）
+- **事实 1：** 记录 D06-deepen-086：执行顺序依赖使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x0EA4 / 87 ms / 2.4 V / CAN / E0142 / 核验日期：2026-12-17）（D06-deepen-086）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「执行顺序依赖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D62 / 100 ms / 2.5 V / GPIO / E0145 / 核验日期：2026-12-17）（D06-deepen-086）
 - **事实 3：** 失败模式：AI 生成测试出现「全局单例残留」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x09C8 / 113 ms / 2.6 V / I2C / E0148 / 核验日期：2026-12-17）（D06-deepen-086）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0C22 / 126 ms / 2.7 V / I2C / E0151 / 核验日期：2026-12-17）（D06-deepen-086）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-086"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009046 / 88 MHz / 80 ms / 3.2 V / 67% / 134 KB / R06-D06 / E0457 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009046 / 88 MHz / 80 ms / 3.2 V / 67% / 134 KB / E0457 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kcnshc）
 
-跟踪 nnnc96：温度 63 °C；电流 601 mA；阈值 68 %；样本 113 组。 核对 nnnc96：频率 473 kHz、步长 28 B、温度 32 °C、功率 404 mW、阈值 69 %。 跟踪 nnnc96：偏移 0x05E2，掩码 0x14AD，温度 93 °C，校验 0xC35B，重试 4 次；命令 ceedling test:all。
+跟踪 nnnc96：温度 63 °C；电流 601 mA；阈值 68 %；样本 113 组。核对 nnnc96：频率 473 kHz、步长 28 B、温度 32 °C、功率 404 mW、阈值 69 %。跟踪 nnnc96：偏移 0x05E2，掩码 0x14AD，温度 93 °C，校验 0xC35B，重试 4 次；命令 ceedling test:all。
 
-样例 nnnc96：步长 45 B，频率 393 kHz，阈值 88 %，温度 81 °C，电压 2.6 V。 记录 nnnc96：电流 808 mA；频率 709 kHz；温度 83 °C；超时 244 ms；掩码 0x224F。 样例 nnnc96：校验 0x4D3C，电流 750 mA，样本 24 条，接口 ADC，步长 64 B。
+样例 nnnc96：步长 45 B，频率 393 kHz，阈值 88 %，温度 81 °C，电压 2.6 V。记录 nnnc96：电流 808 mA；频率 709 kHz；温度 83 °C；超时 244 ms；掩码 0x224F。样例 nnnc96：校验 0x4D3C，电流 750 mA，样本 24 条，接口 ADC，步长 64 B。
 
-口径 nnnc96：温度 73 °C，接口 PWM，重试 5 轮，电流 373 mA。 复核 nnnc96：功率 711 mW，样本 114 份，阈值 95 %，重试 5 轮。 对照 nnnc96：电压 2.2 V，总线 PWM，电流 416 mA，功率 772 mW。 复核 nnnc96：超时 68 ms，频率 243 kHz，步长 40 B，阈值 68 %。 示例 nnnc96：电流 372 mA，超时 532 ms，校验 0x024A，偏移 0xEF9E，频率 769 kHz，电压 1.9 V。
+口径 nnnc96：温度 73 °C，接口 PWM，重试 5 轮，电流 373 mA。复核 nnnc96：功率 711 mW，样本 114 份，阈值 95 %，重试 5 轮。对照 nnnc96：电压 2.2 V，总线 PWM，电流 416 mA，功率 772 mW。复核 nnnc96：超时 68 ms，频率 243 kHz，步长 40 B，阈值 68 %。示例 nnnc96：电流 372 mA，超时 532 ms，校验 0x024A，偏移 0xEF9E，频率 769 kHz，电压 1.9 V。
 
 ## 关联阅读（kcnshc）
 
-- R06 基础页：[r06-086-d06-flaky-order-dependency.md](r06-086-d06-flaky-order-dependency.md)
-- 同模块 R06 关联页（D06-new-087）：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
+- 基础页：[r06-086-d06-flaky-order-dependency.md](r06-086-d06-flaky-order-dependency.md)
+- 同模块关联页（D06-new-087）：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kcnshc）
 
-核对 nnnc96：总线 PWM，频率 752 kHz，阈值 59 %，功率 239 mW，时钟 19 MHz，偏移 0x211B。 示例 nnnc96：偏移 0x05E2，电流 586 mA，步长 45 KB，重试 6 次。 配置 nnnc96：电压 2.6 V，阈值 85 %，偏移 0x6BFB，时钟 140 MHz，总线 I2C。 验收 nnnc96：时钟 206 MHz；电流 478 mA；电压 2.6 V；步长 27 B。 提醒 nnnc96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·执行顺序依赖 的测试审查与失败修复全局单例残留」记录不符以官方最新页面为准。 核对 nnnc96：记录 D06-deepen-086 的主题为「测试数据、夹具与测试替身·执行顺序依赖 的测试审查与失败修复全局单例残留」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+核对 nnnc96：总线 PWM，频率 752 kHz，阈值 59 %，功率 239 mW，时钟 19 MHz，偏移 0x211B。示例 nnnc96：偏移 0x05E2，电流 586 mA，步长 45 KB，重试 6 次。配置 nnnc96：电压 2.6 V，阈值 85 %，偏移 0x6BFB，时钟 140 MHz，总线 I2C。验收 nnnc96：时钟 206 MHz；电流 478 mA；电压 2.6 V；步长 27 B。提醒 nnnc96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·执行顺序依赖的测试审查与失败修复全局单例残留」记录不符以官方最新页面为准。核对 nnnc96：记录 D06-deepen-086 的主题为「测试数据、夹具与测试替身·执行顺序依赖的测试审查与失败修复全局单例残留」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·网络竞态的 AI 生成测试审查与失败修复——工厂不确定](./r06-deepen-085-d06-flaky-network-race.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·异步定时器的 AI 生成测试审查与失败修复——假时钟未恢复](./r06-deepen-087-d06-flaky-async-timer.md)

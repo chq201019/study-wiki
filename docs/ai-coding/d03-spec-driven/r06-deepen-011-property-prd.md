@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：属性与变异测试 的PRD 与验收标准——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "property", "prd", "deepen"]
+title: "深化：规格驱动：属性与变异测试的PRD 与验收标准—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-011-property-prd.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：属性与变异测试 的PRD 与验收标准——R06 失败案例、复现验证与清单
+# 规格驱动：属性与变异测试的PRD 与验收标准—— 失败案例、复现验证与清单
 
-基线 gzks55：频率 412 kHz，偏移 0x7FB5，校验 0xC53A，电流 468 mA，温度 19 °C，样本 19 份。 验收 gzks55：校验 0x9B06；接口 PWM；样本 83 份；时钟 213 MHz；主题 属性与变异测试 · PRD 与验收标准。 归档 gzks55：接口 UART、校验 0x361A、掩码 0x51CC、温度 40 °C。
+基线 gzks55：频率 412 kHz，偏移 0x7FB5，校验 0xC53A，电流 468 mA，温度 19 °C，样本 19 份。验收 gzks55：校验 0x9B06；接口 PWM；样本 83 份；时钟 213 MHz；主题属性与变异测试 · PRD 与验收标准。归档 gzks55：接口 UART、校验 0x361A、掩码 0x51CC、温度 40 °C。
 
 ## 适用范围与核验口径（yawqtb）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 gzks55：掩码 0xBDF3，接口 UART，阈值 81 %，样本 57 份，功率 421 mW，校验 0x53B8。 配置 gzks55：总线 DMA、掩码 0x68A8、温度 92 °C、校验 0x1DB7、时钟 112 MHz、电压 2.7 V。 核对 gzks55：时钟 207 MHz；校验 0x361A；掩码 0x51CC；电流 190 mA；重试 4 次；样本 62 组。
+基线 gzks55：掩码 0xBDF3，接口 UART，阈值 81 %，样本 57 份，功率 421 mW，校验 0x53B8。配置 gzks55：总线 DMA、掩码 0x68A8、温度 92 °C、校验 0x1DB7、时钟 112 MHz、电压 2.7 V。核对 gzks55：时钟 207 MHz；校验 0x361A；掩码 0x51CC；电流 190 mA；重试 4 次；样本 62 组。
 
 ## 核心要点（8 条）（yawqtb）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-011） |
 | `pytest -q -k property_prd --junitxml=reports/property-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-011） |
 
-跟踪 gzks55：接口 I2C，总线 ADC，电流 554 mA，掩码 0x1CA1。 归档 gzks55：偏移 0x578F；功率 294 mW；阈值 78 %；步长 50 KB；时钟 222 MHz。 样例 gzks55：电压 2.1 V、时钟 220 MHz、温度 36 °C、偏移 0x1727、总线 CAN。
+跟踪 gzks55：接口 I2C，总线 ADC，电流 554 mA，掩码 0x1CA1。归档 gzks55：偏移 0x578F；功率 294 mW；阈值 78 %；步长 50 KB；时钟 222 MHz。样例 gzks55：电压 2.1 V、时钟 220 MHz、温度 36 °C、偏移 0x1727、总线 CAN。
 
 ```markdown
 # 测试计划：属性与变异测试 · PRD 与验收标准（D03-deepen-011）
@@ -141,27 +139,31 @@ def test_acceptance_property_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C01C / 112 MHz / 38 ms / 3.1 V / 62% / 92 KB / R06-D03 / E0942 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C01C / 112 MHz / 38 ms / 3.1 V / 62% / 92 KB / E0942 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yawqtb）
 
-示例 gzks55：总线 GPIO、温度 30 °C、电压 2.4 V、超时 177 ms、掩码 0x1850、重试 4 轮。 基线 gzks55：阈值 61 %；校验 0x361A；样本 36 条；频率 465 kHz。 对照 gzks55：偏移 0x578F，接口 SPI，电压 2.2 V，掩码 0x1CA1，频率 406 kHz；命令 pytest --collect-only -q。
+示例 gzks55：总线 GPIO、温度 30 °C、电压 2.4 V、超时 177 ms、掩码 0x1850、重试 4 轮。基线 gzks55：阈值 61 %；校验 0x361A；样本 36 条；频率 465 kHz。对照 gzks55：偏移 0x578F，接口 SPI，电压 2.2 V，掩码 0x1CA1，频率 406 kHz；命令 pytest --collect-only -q。
 
-口径 gzks55：总线 PWM，校验 0x361A，样本 84 份，步长 43 KB，时钟 166 MHz。 核对 gzks55：样本 47 份；时钟 161 MHz；阈值 88 %；温度 21 °C；偏移 0x4C01。 口径 gzks55：校验 0x9B06；电流 492 mA；频率 511 kHz；偏移 0x1727。
+口径 gzks55：总线 PWM，校验 0x361A，样本 84 份，步长 43 KB，时钟 166 MHz。核对 gzks55：样本 47 份；时钟 161 MHz；阈值 88 %；温度 21 °C；偏移 0x4C01。口径 gzks55：校验 0x9B06；电流 492 mA；频率 511 kHz；偏移 0x1727。
 
-复核 gzks55：时钟 93 MHz；功率 146 mW；温度 43 °C；总线 ADC。 口径 gzks55：阈值 62 %、时钟 155 MHz、温度 19 °C、电流 190 mA、重试 8 次、步长 53 B。 复核 gzks55：功率 317 mW；样本 62 条；步长 20 B；时钟 153 MHz。 示例 gzks55：接口 DMA；校验 0x361A；电流 106 mA；温度 17 °C；超时 472 ms。 复核 gzks55：温度 76 °C、重试 2 次、偏移 0x8989、掩码 0x1CA1、电压 2.9 V。
+复核 gzks55：时钟 93 MHz；功率 146 mW；温度 43 °C；总线 ADC。口径 gzks55：阈值 62 %、时钟 155 MHz、温度 19 °C、电流 190 mA、重试 8 次、步长 53 B。复核 gzks55：功率 317 mW；样本 62 条；步长 20 B；时钟 153 MHz。示例 gzks55：接口 DMA；校验 0x361A；电流 106 mA；温度 17 °C；超时 472 ms。复核 gzks55：温度 76 °C、重试 2 次、偏移 0x8989、掩码 0x1CA1、电压 2.9 V。
 
 ## 关联阅读（yawqtb）
 
-- R06 基础页：[r06-011-property-prd.md](r06-011-property-prd.md)
-- 同模块 R06 关联页（D03-new-001）：[r06-001-unit-prd.md](r06-001-unit-prd.md)
+- 基础页：[r06-011-property-prd.md](r06-011-property-prd.md)
+- 同模块关联页（D03-new-001）：[r06-001-unit-prd.md](r06-001-unit-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yawqtb）
 
-复核 gzks55：电流 850 mA，偏移 0x7FB5，掩码 0x51CC，步长 20 B，阈值 71 %，超时 577 ms。 记录 gzks55：温度 32 °C；样本 20 组；重试 1 轮；接口 I2C；偏移 0x4C01。 记录 gzks55：步长 17 B、校验 0x361A、时钟 144 MHz、总线 UART。 归档 gzks55：阈值 75 %、电压 3.4 V、电流 710 mA、接口 UART、重试 3 轮、超时 583 ms。 提醒 gzks55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · PRD 与验收标准」记录不符以官方最新页面为准。 核对 gzks55：记录 D03-deepen-011 的主题为「属性与变异测试 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+复核 gzks55：电流 850 mA，偏移 0x7FB5，掩码 0x51CC，步长 20 B，阈值 71 %，超时 577 ms。记录 gzks55：温度 32 °C；样本 20 组；重试 1 轮；接口 I2C；偏移 0x4C01。记录 gzks55：步长 17 B、校验 0x361A、时钟 144 MHz、总线 UART。归档 gzks55：阈值 75 %、电压 3.4 V、电流 710 mA、接口 UART、重试 3 轮、超时 583 ms。提醒 gzks55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · PRD 与验收标准」记录不符以官方最新页面为准。核对 gzks55：记录 D03-deepen-011 的主题为「属性与变异测试 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的测试计划与追踪—— 失败案例、复现验证与清单](./r06-deepen-010-integration-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-012-property-adr.md)

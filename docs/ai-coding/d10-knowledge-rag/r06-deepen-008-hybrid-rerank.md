@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：混合检索与重排——R06 失败案例、复现验证与清单"
-description: "混合检索与重排：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "hybrid", "deepen"]
+title: "深化：知识库与 RAG：混合检索与重排—— 失败案例、复现验证与清单"
+description: "混合检索与重排：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "hybrid"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-008-hybrid-rerank.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：混合检索与重排——R06 失败案例、复现验证与清单
+# 知识库与 RAG：混合检索与重排—— 失败案例、复现验证与清单
 
-配置 pwuo16：偏移 0x8C4A；功率 856 mW；阈值 60 %；重试 6 轮；样本 117 条。 对照 pwuo16：校验 0x8CED；电流 129 mA；接口 I2C；功率 528 mW；主题 混合检索与重排。 归档 pwuo16：电流 423 mA、电压 3.2 V、重试 5 轮、阈值 78 %、总线 ADC、功率 405 mW。
+配置 pwuo16：偏移 0x8C4A；功率 856 mW；阈值 60 %；重试 6 轮；样本 117 条。对照 pwuo16：校验 0x8CED；电流 129 mA；接口 I2C；功率 528 mW；主题混合检索与重排。归档 pwuo16：电流 423 mA、电压 3.2 V、重试 5 轮、阈值 78 %、总线 ADC、功率 405 mW。
 
 ## 适用范围与核验口径（zhewlq）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 pwuo16：超时 505 ms，频率 792 kHz，时钟 118 MHz，功率 115 mW，接口 GPIO，步长 23 B。 对照 pwuo16：阈值 62 %；电压 3.5 V；步长 50 B；时钟 191 MHz；功率 86 mW。 核对 pwuo16：电压 2.5 V；频率 621 kHz；功率 58 mW；校验 0xD93A。
+跟踪 pwuo16：超时 505 ms，频率 792 kHz，时钟 118 MHz，功率 115 mW，接口 GPIO，步长 23 B。对照 pwuo16：阈值 62 %；电压 3.5 V；步长 50 B；时钟 191 MHz；功率 86 mW。核对 pwuo16：电压 2.5 V；频率 621 kHz；功率 58 mW；校验 0xD93A。
 
 ## 核心要点（8 条）（zhewlq）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-008） |
 | `python3 -m rag.query --question '混合检索与重排' --top-k 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-008） |
 
-口径 pwuo16：电压 2.5 V；频率 243 kHz；电流 669 mA；接口 ADC；总线 UART；功率 498 mW。 对照 pwuo16：重试 3 次、温度 63 °C、功率 283 mW、偏移 0xF520。 跟踪 pwuo16：样本 96 组；频率 149 kHz；温度 73 °C；校验 0xD93A；电压 3.6 V；电流 35 mA。
+口径 pwuo16：电压 2.5 V；频率 243 kHz；电流 669 mA；接口 ADC；总线 UART；功率 498 mW。对照 pwuo16：重试 3 次、温度 63 °C、功率 283 mW、偏移 0xF520。跟踪 pwuo16：样本 96 组；频率 149 kHz；温度 73 °C；校验 0xD93A；电压 3.6 V；电流 35 mA。
 
 ```python
 # 主题：混合检索与重排（D10-deepen-008）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 13, vector_k: 11, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000109D / 24 MHz / 167 ms / 3.2 V / 69% / 221 KB / R06-D10 / E0914 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000109D / 24 MHz / 167 ms / 3.2 V / 69% / 221 KB / E0914 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zhewlq）
 
-记录 pwuo16：总线 PWM，掩码 0xA3CE，重试 8 次，校验 0xD93A。 核对 pwuo16：电流 102 mA；时钟 192 MHz；超时 403 ms；接口 PWM；阈值 55 %；掩码 0x62CA。 配置 pwuo16：接口 DMA，温度 29 °C，总线 DMA，频率 286 kHz，电压 2.8 V，时钟 38 MHz；命令 python3 -m rag.index --incremental。
+记录 pwuo16：总线 PWM，掩码 0xA3CE，重试 8 次，校验 0xD93A。核对 pwuo16：电流 102 mA；时钟 192 MHz；超时 403 ms；接口 PWM；阈值 55 %；掩码 0x62CA。配置 pwuo16：接口 DMA，温度 29 °C，总线 DMA，频率 286 kHz，电压 2.8 V，时钟 38 MHz；命令 python3 -m rag.index --incremental。
 
-验收 pwuo16：超时 147 ms，时钟 223 MHz，掩码 0x35EA，校验 0xD93A。 基线 pwuo16：电流 563 mA；步长 36 B；接口 PWM；偏移 0xF520。 归档 pwuo16：温度 65 °C、校验 0xDFF2、功率 589 mW、阈值 67 %、总线 UART。
+验收 pwuo16：超时 147 ms，时钟 223 MHz，掩码 0x35EA，校验 0xD93A。基线 pwuo16：电流 563 mA；步长 36 B；接口 PWM；偏移 0xF520。归档 pwuo16：温度 65 °C、校验 0xDFF2、功率 589 mW、阈值 67 %、总线 UART。
 
-跟踪 pwuo16：电流 409 mA；样本 40 组；阈值 59 %；超时 168 ms；步长 33 KB。 核对 pwuo16：电流 422 mA，电压 3.0 V，超时 257 ms，接口 UART，掩码 0xB664。 口径 pwuo16：接口 I2C，偏移 0x5FF2，温度 74 °C，超时 186 ms，功率 581 mW。 验收 pwuo16：重试 5 轮，温度 59 °C，功率 875 mW，步长 61 KB，阈值 73 %，电压 3.4 V。 基线 pwuo16：电流 780 mA、超时 43 ms、掩码 0x35EA、电压 2.3 V、温度 38 °C、校验 0x391C。
+跟踪 pwuo16：电流 409 mA；样本 40 组；阈值 59 %；超时 168 ms；步长 33 KB。核对 pwuo16：电流 422 mA，电压 3.0 V，超时 257 ms，接口 UART，掩码 0xB664。口径 pwuo16：接口 I2C，偏移 0x5FF2，温度 74 °C，超时 186 ms，功率 581 mW。验收 pwuo16：重试 5 轮，温度 59 °C，功率 875 mW，步长 61 KB，阈值 73 %，电压 3.4 V。基线 pwuo16：电流 780 mA、超时 43 ms、掩码 0x35EA、电压 2.3 V、温度 38 °C、校验 0x391C。
 
 ## 关联阅读（zhewlq）
 
-- R06 基础页：[r06-008-hybrid-rerank.md](r06-008-hybrid-rerank.md)
-- 同模块 R06 关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
+- 基础页：[r06-008-hybrid-rerank.md](r06-008-hybrid-rerank.md)
+- 同模块关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zhewlq）
 
-口径 pwuo16：功率 344 mW，掩码 0xA3CE，总线 UART，温度 18 °C，频率 748 kHz，时钟 63 MHz。 跟踪 pwuo16：接口 UART，偏移 0x5FF2，电压 2.0 V，校验 0xD93A。 验收 pwuo16：总线 ADC、重试 4 次、阈值 57 %、温度 79 °C、掩码 0xB664、步长 43 KB。 复核 pwuo16：阈值 85 %、温度 65 °C、掩码 0x35EA、偏移 0xF520。 提醒 pwuo16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「混合检索与重排」记录不符以官方最新页面为准。 核对 pwuo16：记录 D10-deepen-008 的主题为「混合检索与重排」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+口径 pwuo16：功率 344 mW，掩码 0xA3CE，总线 UART，温度 18 °C，频率 748 kHz，时钟 63 MHz。跟踪 pwuo16：接口 UART，偏移 0x5FF2，电压 2.0 V，校验 0xD93A。验收 pwuo16：总线 ADC、重试 4 次、阈值 57 %、温度 79 °C、掩码 0xB664、步长 43 KB。复核 pwuo16：阈值 85 %、温度 65 °C、掩码 0x35EA、偏移 0xF520。提醒 pwuo16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「混合检索与重排」记录不符以官方最新页面为准。核对 pwuo16：记录 D10-deepen-008 的主题为「混合检索与重排」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：Embedding 模型选型—— 失败案例、复现验证与清单](./r06-deepen-007-embedding-selection.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：审查规则库索引](./r07-001-rag-review-rules-index.md)

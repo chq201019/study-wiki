@@ -1,16 +1,12 @@
 ---
-title: "C11 模块与 Crate r06-s06：non_exhaustive 公共枚举演进策略"
-description: "C11 模块与 Crate r06-s06：non_exhaustive 公共枚举演进策略：non_exhaustive 公共枚举演进策略（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate non_exhaustive 公共枚举演进策略"
+description: "C11 模块与 Crate r06-s06：non_exhaustive 公共枚举演进策略：non_exhaustive 公共枚举演进策略（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -27,7 +23,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s06：non_exhaustive 公共枚举演进策略
+# C11 模块与 Crate non_exhaustive 公共枚举演进策略
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s06｜主题：non_exhaustive 公共枚举演进策略
 
@@ -45,33 +41,33 @@ verified_at: "2026-12-17"
 
 把「non_exhaustive 公共枚举演进策略」当作一次小型实验，理解「non_exhaustive 公共枚举演进策略」后，先预测、再编译、再比对输出，讲清「non_exhaustive 公共枚举演进策略」时，最后复盘差异。「non_exhaustive 公共枚举演进策略」把模块与 Crate 的「non_exhaustive 公共枚举演进策略」相关规则中的多个概念编织在一起，记录「non_exhaustive 公共枚举演进策略」结论时，适合作为阶段复习的抓手。「non_exhaustive 公共枚举演进策略」的实验结论要标明是主机模型还是目标板实测，讨论「non_exhaustive 公共枚举演进策略」时，涉及外设时序时两者不能互相替代。完成「non_exhaustive 公共枚举演进策略」之前先确认示例能编译并输出预期文本，记录「non_exhaustive 公共枚举演进策略」结论时，再进入练习与扩展任务。将「non_exhaustive 公共枚举演进策略」与常见错误码对照，针对「non_exhaustive 公共枚举演进策略」，有助于把编译器提示转化为具体修复动作。
 
-#### 边界说明：non_exhaustive 公共枚举演进策略 与相邻知识点的关系
+#### 边界说明：non_exhaustive 公共枚举演进策略与相邻知识点的关系
 
-### 要点 1：non_exhaustive 公共枚举演进策略 的验证顺序
+### 要点 1：non_exhaustive 公共枚举演进策略的验证顺序
 
-把「non_exhaustive 公共枚举演进策略 的验证顺序」的规则映射到「non_exhaustive 公共枚举演进策略」示例的每一行，分析「non_exhaustive 公共枚举演进策略」数据流时，可以验证理解是否准确。在「non_exhaustive 公共枚举演进策略」的实验记录里，评估「non_exhaustive 公共枚举演进策略」边界时，应把这条依据写清楚，检查「non_exhaustive 公共枚举演进策略」前，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，这也是「non_exhaustive 公共枚举演进策略」要守住的边界，所有成员共享一个 Cargo.lock。完成「non_exhaustive 公共枚举演进策略」的示例后，定位「non_exhaustive 公共枚举演进策略」诊断时，尝试删掉一处关键语句再编译，讲清「non_exhaustive 公共枚举演进策略」时，观察诊断如何变化。「non_exhaustive 公共枚举演进策略」的示例常量应标注为演示数据，记录「non_exhaustive 公共枚举演进策略」结论时，真实部署前按硬件或协议规范重新取值。
+把「non_exhaustive 公共枚举演进策略的验证顺序」的规则映射到「non_exhaustive 公共枚举演进策略」示例的每一行，分析「non_exhaustive 公共枚举演进策略」数据流时，可以验证理解是否准确。在「non_exhaustive 公共枚举演进策略」的实验记录里，评估「non_exhaustive 公共枚举演进策略」边界时，应把这条依据写清楚，检查「non_exhaustive 公共枚举演进策略」前，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，这也是「non_exhaustive 公共枚举演进策略」要守住的边界，所有成员共享一个 Cargo.lock。完成「non_exhaustive 公共枚举演进策略」的示例后，定位「non_exhaustive 公共枚举演进策略」诊断时，尝试删掉一处关键语句再编译，讲清「non_exhaustive 公共枚举演进策略」时，观察诊断如何变化。「non_exhaustive 公共枚举演进策略」的示例常量应标注为演示数据，记录「non_exhaustive 公共枚举演进策略」结论时，真实部署前按硬件或协议规范重新取值。
 
-### 要点 2：non_exhaustive 公共枚举演进策略 的测试切口
+### 要点 2：non_exhaustive 公共枚举演进策略的测试切口
 
-从「non_exhaustive 公共枚举演进策略 的测试切口」切入「non_exhaustive 公共枚举演进策略」，结合「non_exhaustive 公共枚举演进策略」，可把语言规则、编译器反馈与工程实践串成推理链。「non_exhaustive 公共枚举演进策略」的正确行为依赖这条事实，按「non_exhaustive 公共枚举演进策略」的规则，cargo build --bin name 只构建指定二进制，评审「non_exhaustive 公共枚举演进策略」改动时，回到「non_exhaustive 公共枚举演进策略」的验收清单，--lib 只构建库目标，这也是「non_exhaustive 公共枚举演进策略」要守住的边界，--all-targets 包含测试与示例。在「non_exhaustive 公共枚举演进策略」的文档里说明限制条件，提示「non_exhaustive 公共枚举演进策略」的实现，比只展示成功路径更有维护价值。「non_exhaustive 公共枚举演进策略」的测试名应描述行为与边界，理解「non_exhaustive 公共枚举演进策略」后，失败时无需打开实现就能判断预期。
+从「non_exhaustive 公共枚举演进策略的测试切口」切入「non_exhaustive 公共枚举演进策略」，结合「non_exhaustive 公共枚举演进策略」，可把语言规则、编译器反馈与工程实践串成推理链。「non_exhaustive 公共枚举演进策略」的正确行为依赖这条事实，按「non_exhaustive 公共枚举演进策略」的规则，cargo build --bin name 只构建指定二进制，评审「non_exhaustive 公共枚举演进策略」改动时，回到「non_exhaustive 公共枚举演进策略」的验收清单，--lib 只构建库目标，这也是「non_exhaustive 公共枚举演进策略」要守住的边界，--all-targets 包含测试与示例。在「non_exhaustive 公共枚举演进策略」的文档里说明限制条件，提示「non_exhaustive 公共枚举演进策略」的实现，比只展示成功路径更有维护价值。「non_exhaustive 公共枚举演进策略」的测试名应描述行为与边界，理解「non_exhaustive 公共枚举演进策略」后，失败时无需打开实现就能判断预期。
 
-### 要点 3：non_exhaustive 公共枚举演进策略 的版本差异
+### 要点 3：non_exhaustive 公共枚举演进策略的版本差异
 
-「non_exhaustive 公共枚举演进策略 的版本差异」决定「non_exhaustive 公共枚举演进策略」能否安全复用，围绕「non_exhaustive 公共枚举演进策略」，也决定测试需要覆盖哪些路径。从类型系统角度看「non_exhaustive 公共枚举演进策略」，梳理「non_exhaustive 公共枚举演进策略」的约束，需要掌握，围绕「non_exhaustive 公共枚举演进策略」，no_std crate 若依赖树中有 crate 默认启用 std，在「non_exhaustive 公共枚举演进策略」中也要按此检查，需要显式 default-features = false 并选择兼容特性。对「non_exhaustive 公共枚举演进策略」做评审时，复现「non_exhaustive 公共枚举演进策略」失败时，优先确认错误分支是否显式返回可识别信息。若把「non_exhaustive 公共枚举演进策略」交给同伴复核，理解「non_exhaustive 公共枚举演进策略」后，附上最小复现与预期输出比只贴结论更有帮助。
+「non_exhaustive 公共枚举演进策略的版本差异」决定「non_exhaustive 公共枚举演进策略」能否安全复用，围绕「non_exhaustive 公共枚举演进策略」，也决定测试需要覆盖哪些路径。从类型系统角度看「non_exhaustive 公共枚举演进策略」，梳理「non_exhaustive 公共枚举演进策略」的约束，需要掌握，围绕「non_exhaustive 公共枚举演进策略」，no_std crate 若依赖树中有 crate 默认启用 std，在「non_exhaustive 公共枚举演进策略」中也要按此检查，需要显式 default-features = false 并选择兼容特性。对「non_exhaustive 公共枚举演进策略」做评审时，复现「non_exhaustive 公共枚举演进策略」失败时，优先确认错误分支是否显式返回可识别信息。若把「non_exhaustive 公共枚举演进策略」交给同伴复核，理解「non_exhaustive 公共枚举演进策略」后，附上最小复现与预期输出比只贴结论更有帮助。
 
-### 要点 4：non_exhaustive 公共枚举演进策略 的工程经验
+### 要点 4：non_exhaustive 公共枚举演进策略的工程经验
 
-研究「non_exhaustive 公共枚举演进策略 的工程经验」时，结合「non_exhaustive 公共枚举演进策略」，可把「non_exhaustive 公共枚举演进策略」示例故意改错一处，就「non_exhaustive 公共枚举演进策略」而言，观察第一条编译诊断。「non_exhaustive 公共枚举演进策略」之所以这样工作，从「non_exhaustive 公共枚举演进策略」出发，底层原因在于，理解「non_exhaustive 公共枚举演进策略」后，[patch.crates-io] 可把依赖临时替换为本地路径做调试，这一点对「non_exhaustive 公共枚举演进策略」同样关键，发布前必须移除或在说明中标注，放到「non_exhaustive 公共枚举演进策略」里也要核对，避免下游解析到意外来源。针对「non_exhaustive 公共枚举演进策略」设计回归用例时，评估「non_exhaustive 公共枚举演进策略」边界时，至少覆盖空输入、边界值与错误路径。记录「non_exhaustive 公共枚举演进策略」的结论时区分语言规则、库行为与业务选择三类原因，回到「non_exhaustive 公共枚举演进策略」，复盘更清晰。
+研究「non_exhaustive 公共枚举演进策略的工程经验」时，结合「non_exhaustive 公共枚举演进策略」，可把「non_exhaustive 公共枚举演进策略」示例故意改错一处，就「non_exhaustive 公共枚举演进策略」而言，观察第一条编译诊断。「non_exhaustive 公共枚举演进策略」之所以这样工作，从「non_exhaustive 公共枚举演进策略」出发，底层原因在于，理解「non_exhaustive 公共枚举演进策略」后，[patch.crates-io] 可把依赖临时替换为本地路径做调试，这一点对「non_exhaustive 公共枚举演进策略」同样关键，发布前必须移除或在说明中标注，放到「non_exhaustive 公共枚举演进策略」里也要核对，避免下游解析到意外来源。针对「non_exhaustive 公共枚举演进策略」设计回归用例时，评估「non_exhaustive 公共枚举演进策略」边界时，至少覆盖空输入、边界值与错误路径。记录「non_exhaustive 公共枚举演进策略」的结论时区分语言规则、库行为与业务选择三类原因，回到「non_exhaustive 公共枚举演进策略」，复盘更清晰。
 
-### 要点 5：non_exhaustive 公共枚举演进策略 的工程落点
+### 要点 5：non_exhaustive 公共枚举演进策略的工程落点
 
-理解「non_exhaustive 公共枚举演进策略」的「non_exhaustive 公共枚举演进策略 的工程落点」需要同时看类型签名与数据流，验证「non_exhaustive 公共枚举演进策略」输出时，而不是只记结论。把「non_exhaustive 公共枚举演进策略」与文档对照时，验证「non_exhaustive 公共枚举演进策略」输出时，重点核对这句描述，回到「non_exhaustive 公共枚举演进策略」，[[bin]] 的 required-features 可声明二进制所需特性，放到「non_exhaustive 公共枚举演进策略」里也要核对，未启用时 cargo build 会跳过该目标而不是报缺少模块错误。在「non_exhaustive 公共枚举演进策略」的代码评审里，运行「non_exhaustive 公共枚举演进策略」示例时，可要求作者说明当前设计如何满足这条约束。在「non_exhaustive 公共枚举演进策略」的提交说明里写清修改动机、边界影响与验证命令，按「non_exhaustive 公共枚举演进策略」的规则，评审会更快。
+理解「non_exhaustive 公共枚举演进策略」的「non_exhaustive 公共枚举演进策略的工程落点」需要同时看类型签名与数据流，验证「non_exhaustive 公共枚举演进策略」输出时，而不是只记结论。把「non_exhaustive 公共枚举演进策略」与文档对照时，验证「non_exhaustive 公共枚举演进策略」输出时，重点核对这句描述，回到「non_exhaustive 公共枚举演进策略」，[[bin]] 的 required-features 可声明二进制所需特性，放到「non_exhaustive 公共枚举演进策略」里也要核对，未启用时 cargo build 会跳过该目标而不是报缺少模块错误。在「non_exhaustive 公共枚举演进策略」的代码评审里，运行「non_exhaustive 公共枚举演进策略」示例时，可要求作者说明当前设计如何满足这条约束。在「non_exhaustive 公共枚举演进策略」的提交说明里写清修改动机、边界影响与验证命令，按「non_exhaustive 公共枚举演进策略」的规则，评审会更快。
 
-### 要点 6：non_exhaustive 公共枚举演进策略 的迁移要点
+### 要点 6：non_exhaustive 公共枚举演进策略的迁移要点
 
-在「non_exhaustive 公共枚举演进策略」的「non_exhaustive 公共枚举演进策略 的迁移要点」中寻找一个最小反例，验证「non_exhaustive 公共枚举演进策略」输出时，往往比阅读整章文档更快建立直觉。把「non_exhaustive 公共枚举演进策略」教给别人时，定位「non_exhaustive 公共枚举演进策略」诊断时，先解释这条事实最省力，检查「non_exhaustive 公共枚举演进策略」前，Rust 2024 edition 中 extern 块需要写 unsafe extern，在「non_exhaustive 公共枚举演进策略」中也要按此检查，crate 级属性与 unsafe 属性语法也需按 2024 规则迁移。在「non_exhaustive 公共枚举演进策略」的验收里，检查「non_exhaustive 公共枚举演进策略」前，除了看输出值，结合「non_exhaustive 公共枚举演进策略」，还要检查错误分支是否返回可识别信息。对「non_exhaustive 公共枚举演进策略」做代码走查时，验证「non_exhaustive 公共枚举演进策略」输出时，检查是否存在未处理的 None、Err 或截断分支。
+在「non_exhaustive 公共枚举演进策略」的「non_exhaustive 公共枚举演进策略的迁移要点」中寻找一个最小反例，验证「non_exhaustive 公共枚举演进策略」输出时，往往比阅读整章文档更快建立直觉。把「non_exhaustive 公共枚举演进策略」教给别人时，定位「non_exhaustive 公共枚举演进策略」诊断时，先解释这条事实最省力，检查「non_exhaustive 公共枚举演进策略」前，Rust 2024 edition 中 extern 块需要写 unsafe extern，在「non_exhaustive 公共枚举演进策略」中也要按此检查，crate 级属性与 unsafe 属性语法也需按 2024 规则迁移。在「non_exhaustive 公共枚举演进策略」的验收里，检查「non_exhaustive 公共枚举演进策略」前，除了看输出值，结合「non_exhaustive 公共枚举演进策略」，还要检查错误分支是否返回可识别信息。对「non_exhaustive 公共枚举演进策略」做代码走查时，验证「non_exhaustive 公共枚举演进策略」输出时，检查是否存在未处理的 None、Err 或截断分支。
 
-#### 补充练习：non_exhaustive 公共枚举演进策略 的反例观察
+#### 补充练习：non_exhaustive 公共枚举演进策略的反例观察
 
 尝试为「non_exhaustive 公共枚举演进策略」构造一个反例，核对「non_exhaustive 公共枚举演进策略」时，记录「non_exhaustive 公共枚举演进策略」的编译器或运行时输出，提示「non_exhaustive 公共枚举演进策略」的实现，再把「non_exhaustive 公共枚举演进策略」的失败现象逐条对应本节要点。能说清「non_exhaustive 公共枚举演进策略」违反哪条约束，从「non_exhaustive 公共枚举演进策略」出发，就说明掌握了「non_exhaustive 公共枚举演进策略」的核心边界。
 
@@ -84,7 +80,7 @@ verified_at: "2026-12-17"
 
 ## 示例
 
-#### 实作 1：non_exhaustive 公共枚举演进策略 的主机程序记录
+#### 实作 1：non_exhaustive 公共枚举演进策略的主机程序记录
 
 ```rust
 // 主题：non_exhaustive 公共枚举演进策略（r06-006 示例 · edition 2024 · rustc 1.85）
@@ -112,7 +108,7 @@ fn main() {
 
 示例 1 的「non_exhaustive 公共枚举演进策略」输出包含标签与关键数值，可用于与本节预期输出逐项核对。核对「non_exhaustive 公共枚举演进策略」程序输出：`tag=r06-006 first=Ok(30) second=Err(2)`。
 
-#### 实作 2：non_exhaustive 公共枚举演进策略 的主机程序记录
+#### 实作 2：non_exhaustive 公共枚举演进策略的主机程序记录
 
 ```rust
 // 主题：non_exhaustive 公共枚举演进策略（r06-006 示例 · edition 2024 · rustc 1.85）
@@ -134,7 +130,7 @@ fn main() {
 
 示例 2 为「non_exhaustive 公共枚举演进策略」构造了最小验证场景，建议先读代码预测输出再运行对照。在「non_exhaustive 公共枚举演进策略」示例中应打印：`tag=r06-006 i2c=3 spi=1 uart=1 bonus=10`。
 
-#### 验证 3：non_exhaustive 公共枚举演进策略 的命令核验
+#### 验证 3：non_exhaustive 公共枚举演进策略的命令核验
 
 ```bash
 # 核验命令（r06-006 · non_exhaustive 公共枚举演进策略 · edition 2024 / rustc 1.85）
@@ -148,15 +144,15 @@ cargo test --all-targets
 
 ## 常见坑与编译错误诊断
 
-#### 边界提醒：non_exhaustive 公共枚举演进策略 的典型误用
+#### 边界提醒：non_exhaustive 公共枚举演进策略的典型误用
 
-1. 运行「non_exhaustive 公共枚举演进策略」相关命令前，先确认没有：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译 否则本机输出无法代表目标结论。
+1. 运行「non_exhaustive 公共枚举演进策略」相关命令前，先确认没有：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译否则本机输出无法代表目标结论。
 
-2. 「non_exhaustive 公共枚举演进策略」的边界风险包括：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致 在示例中刻意复现它有助于理解编译器反馈。
+2. 「non_exhaustive 公共枚举演进策略」的边界风险包括：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致在示例中刻意复现它有助于理解编译器反馈。
 
-3. 对「non_exhaustive 公共枚举演进策略」做回归检查时，关注这一条：发布 crate 时 include 与 exclude 配置不当，把测试密钥、大体积夹具或本地路径依赖带入包中导致发布失败或泄露 避免在重构中重新引入。
+3. 对「non_exhaustive 公共枚举演进策略」做回归检查时，关注这一条：发布 crate 时 include 与 exclude 配置不当，把测试密钥、大体积夹具或本地路径依赖带入包中导致发布失败或泄露避免在重构中重新引入。
 
-4. 「non_exhaustive 公共枚举演进策略」里常见的问题是：feature 开启了某个外设实现却没有同步启用其依赖项，导致条件编译后的代码缺少 trait 实现 排查时先写最小复现并核对第一条诊断。
+4. 「non_exhaustive 公共枚举演进策略」里常见的问题是：feature 开启了某个外设实现却没有同步启用其依赖项，导致条件编译后的代码缺少 trait 实现排查时先写最小复现并核对第一条诊断。
 
 围绕「non_exhaustive 公共枚举演进策略」的常见坑与编译错误，检查「non_exhaustive 公共枚举演进策略」前，先核对「non_exhaustive 公共枚举演进策略」的诊断线索，记录「non_exhaustive 公共枚举演进策略」结论时，再回到「non_exhaustive 公共枚举演进策略」的构建与运行结果逐项排查。
 
@@ -182,13 +178,13 @@ cargo test --all-targets
 
 参考答案，记录「non_exhaustive 公共枚举演进策略」结论时，「non_exhaustive 公共枚举演进策略」的测试应避免固定端口、共享全局状态与时间依赖，复现「non_exhaustive 公共枚举演进策略」失败时，必要时注入时钟或使用临时资源。记录「non_exhaustive 公共枚举演进策略」结论时注明「non_exhaustive 公共枚举演进策略」所用工具链与版本，结合「non_exhaustive 公共枚举演进策略」，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：non_exhaustive 公共枚举演进策略 的代码审查
+### 练习 4（代码阅读与找错）：non_exhaustive 公共枚举演进策略的代码审查
 
 代码阅读题，整理「non_exhaustive 公共枚举演进策略」笔记时，在「non_exhaustive 公共枚举演进策略」示例中找出一个隐式类型转换或推断位置，复现「non_exhaustive 公共枚举演进策略」失败时，并写出显式标注验证输出不变。
 
 参考答案，理解「non_exhaustive 公共枚举演进策略」后，针对「non_exhaustive 公共枚举演进策略」的零值、最大值与空集合分别推演程序分支，从「non_exhaustive 公共枚举演进策略」出发，必要时增加显式校验与可读错误信息。
 
-### 练习 5（编程与调试）：non_exhaustive 公共枚举演进策略 的落地任务
+### 练习 5（编程与调试）：non_exhaustive 公共枚举演进策略的落地任务
 
 协议任务，分析「non_exhaustive 公共枚举演进策略」数据流时，用「non_exhaustive 公共枚举演进策略」解析一段固定字节序列，评审「non_exhaustive 公共枚举演进策略」改动时，覆盖正常帧、截断帧与校验失败帧，测试「non_exhaustive 公共枚举演进策略」边界时，输出结构化结果并断言错误分支。
 
@@ -209,7 +205,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 下一步：non_exhaustive 公共枚举演进策略 与相邻主题
+#### 下一步：non_exhaustive 公共枚举演进策略与相邻主题
 
 想更扎实掌握「non_exhaustive 公共枚举演进策略」，回到「non_exhaustive 公共枚举演进策略」，可继续追问「non_exhaustive 公共枚举演进策略」在更大项目中的边界、性能与错误处理，验证「non_exhaustive 公共枚举演进策略」输出时，再把「non_exhaustive 公共枚举演进策略」与下一节主题连接成知识网络。
 
@@ -220,3 +216,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，验证「non_exhaustive 公共枚举演进策略」输出时，关于「non_exhaustive 公共枚举演进策略」，在「non_exhaustive 公共枚举演进策略」场景里，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「non_exhaustive 公共枚举演进策略」命令以 rustc 1.85 与 edition 2024 为准，观察「non_exhaustive 公共枚举演进策略」的行为，核对「non_exhaustive 公共枚举演进策略」的寄存器、引脚或时钟时，提示「non_exhaustive 公共枚举演进策略」的实现，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s05-pub-use-facade-private-impl](./r06-s05-pub-use-facade-private-impl.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s07-doc-hidden-public-api-boundary](./r06-s07-doc-hidden-public-api-boundary.md)

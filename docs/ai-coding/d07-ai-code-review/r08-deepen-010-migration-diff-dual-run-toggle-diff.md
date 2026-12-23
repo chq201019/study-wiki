@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：双轨开关默认值 diff 审查——升级复查与验收证据"
-description: "深化审查·升级复查：双轨开关默认值 diff 审查（迁移 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "migration-diff", "dual-run-toggle-diff", "deepen"]
+title: "深化·AI 辅助代码审查：双轨开关默认值 diff 审查——升级复查与验收证据"
+description: "深化审查·升级复查：双轨开关默认值 diff 审查（迁移 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "migration-diff", "dual-run-toggle-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-010-migration-diff-dual-run-toggle-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：双轨开关默认值 diff 审查——升级复查与验收证据
+# 深化·AI 辅助代码审查：双轨开关默认值 diff 审查——升级复查与验收证据
 
-提醒 cmcb07：本页「深化审查·升级复查：双轨开关默认值 diff 审查（迁移 diff 审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D010 记录不符，以官方最新页面为准并登记差异。 围绕 并发共享状态 与 边界条件，采样 cmcb07 留档 电流 680 mA / 频率 70 kHz；阈值 80 %；耗时 16 ms；误差 18 ppm；并覆盖率 61 %，队列 32 条。 在输出格式步骤中，对照 cmcb07 先固定 误报率 10 %，帧率 82 fps，依赖 35 项；另阈值 68 %；另功率 942 mW、误差 59 %；校验 0x57BE 再登记 资源释放。
+提醒 cmcb07：本页「深化审查·升级复查：双轨开关默认值 diff 审查（迁移 diff 审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D010 记录不符，以官方最新页面为准并登记差异。围绕并发共享状态与边界条件，采样 cmcb07 留档电流 680 mA / 频率 70 kHz；阈值 80 %；耗时 16 ms；误差 18 ppm；并覆盖率 61 %，队列 32 条。在输出格式步骤中，对照 cmcb07 先固定误报率 10 %，帧率 82 fps，依赖 35 项；另阈值 68 %；另功率 942 mW、误差 59 %；校验 0x57BE 再登记资源释放。
 
 ## 适用范围与核验口径（cmcb07）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 cmcb07 记录 输入边界 结果：分辨率 x480，耗时 337 ms，帧率 56 fps，同时覆盖率 84 %，掩码 0xC127 / 芯片 RP2040 133 MHz，电流 885 mA。 核对 D07-D010 cmcb07 的 性能基线 结论：总线 PDM；偏移 0x0970、队列 42 条，误差 103 %；另电压 18.8 V / 电流 1667 mA、步长 1214 B。 示例 cmcb07 检查时采样 分辨率 x640 | 步长 1578 byte、频率分频 160，采样率 82 kHz，关联项 并发共享状态。
+复跑 cmcb07 记录输入边界结果：分辨率 x480，耗时 337 ms，帧率 56 fps，同时覆盖率 84 %，掩码 0xC127 / 芯片 RP2040 133 MHz，电流 885 mA。核对 D07-D010 cmcb07 的性能基线结论：总线 PDM；偏移 0x0970、队列 42 条，误差 103 %；另电压 18.8 V / 电流 1667 mA、步长 1214 B。示例 cmcb07 检查时采样分辨率 x640 | 步长 1578 byte、频率分频 160，采样率 82 kHz，关联项并发共享状态。
 
 ## 核心要点（8 条）（cmcb07）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D010） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D010） |
 
-验收 cmcb07 对 测试断言 设置阈值并记录 超时 1380 ms；端口 :8080；分辨率 x480，缓冲 233 KB，且校验 0x480E，同时样本 191 帧 / 漏报率 9 %。 针对「深化审查·升级复查：双轨开关默认值 diff 审查（」复核 性能基线：样例 cmcb07 给出 依赖 29 项、缓冲 198 byte | 端口 /dev/ttyACM0；并种子 3904。 采样 cmcb07 把「深化审查·升级复查：双轨开关默认值 diff 审」的兼容接口拆为可复算项，其中 校验 0xCDF3；另采样率 178 Hz，同时误差 196 %；并覆盖率 79 % / 样本 929 批，漏报率 5 %。
+验收 cmcb07 对测试断言设置阈值并记录超时 1380 ms；端口 :8080；分辨率 x480，缓冲 233 KB，且校验 0x480E，同时样本 191 帧 / 漏报率 9 %。针对「深化审查·升级复查：双轨开关默认值 diff 审查（」复核性能基线：样例 cmcb07 给出依赖 29 项、缓冲 198 byte | 端口 /dev/ttyACM0；并种子 3904。采样 cmcb07 把「深化审查·升级复查：双轨开关默认值 diff 审」的兼容接口拆为可复算项，其中校验 0xCDF3；另采样率 178 Hz，同时误差 196 %；并覆盖率 79 % / 样本 929 批，漏报率 5 %。
 
 ```diff
 @@ api_adapter.py @@
@@ -69,12 +67,12 @@ sources:
 -     return {"status": LEGACY_MAP[code], "data": payload["value"]}
 +     return {"status": LEGACY_MAP.get(code, "unknown"), "data": payload.get("value"), "legacy_code": code}
   # 双轨开关：DUAL_RUN=1 时同时调用旧实现并比对字段
-# R08 审查记录 D07-D010 | 主题 双轨开关默认值 diff 审查 | 样本 94 条 | 阈值 91% | 复盘角度：升级复查
+#  审查记录 D07-D010 | 主题 双轨开关默认值 diff 审查 | 样本 94 条 | 阈值 91% | 复盘角度：升级复查
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：双轨开关默认值 diff 审查（D07-D010）
+#  审查证据脚本：双轨开关默认值 diff 审查（D07-D010）
 set -euo pipefail
 git diff --unified=0 > reports/migration-diff-dual-run-toggle-diff-upgrade.diff
 git diff --check > reports/migration-diff-dual-run-toggle-diff-upgrade.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 
 ## 可核验事实清单（10 条）（cmcb07）
 
-- **事实 1：** 审查主题：迁移 diff 审查 / 双轨开关默认值 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x0798 / 0x40028C84 / 153 ms / 2.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 156 MHz / 84 mA / 168 mW / 79 ppm / 63 °C / 17 bit / 156 byte / 242 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D010）
+- **事实 1：** 审查主题：迁移 diff 审查 / 双轨开关默认值 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x0798 / 0x40028C84 / 153 ms / 2.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 156 MHz / 84 mA / 168 mW / 79 ppm / 63 °C / 17 bit / 156 byte / 242 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D010）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x047F / 0x4000C2B8 / 166 ms / 2.1 V / DMA / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 157 MHz / 87 mA / 175 mW / 80 ppm / 68 °C / 18 bit / 157 byte / 243 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D010）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0A05 / 0x4003FDB0 / 179 ms / 2.2 V / SDIO / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 158 MHz / 90 mA / 182 mW / 81 ppm / 73 °C / 19 bit / 158 byte / 244 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D010）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0DE6 / 0x400349E4 / 192 ms / 2.3 V / SPI / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 159 MHz / 93 mA / 189 mW / 82 ppm / 78 °C / 20 bit / 159 byte / 245 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D010）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D010 / E0177 / UART / 161 ms / 0x0290 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D010 / E0180 / GPIO / 166 ms / 0x0EFE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 双轨开关默认值 diff 审查 相关的边界、错误处理与并发路径（D07-D010 / E0183 / DMA / 11 ms / 0x0546 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查双轨开关默认值 diff 审查相关的边界、错误处理与并发路径（D07-D010 / E0183 / DMA / 11 ms / 0x0546 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D010 / E0186 / ADC / 16 ms / 0x0FDF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D010 / E0189 / PWM / 21 ms / 0x0871 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D010 / E0192 / CAN / 26 ms / 0x09C6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0B6 / 96 MHz / 192 ms / 3.3 V / 72% / 246 KB / 48 kHz / 16 bit / R08-D07 / E0637 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0B6 / 96 MHz / 192 ms / 3.3 V / 72% / 246 KB / 48 kHz / 16 bit / E0637 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cmcb07）
 
-复算 cmcb07 锁定 频率 154 kHz、温度 73 °C，偏移 0x01EE | 并发 30 线程；另样本 746 批 并回写 兼容接口。 验收 cmcb07 对照 回滚步骤 与 断言强度，固化 芯片 MSP430F5529，漏报率 8 %，且总线 GPIO；分辨率 x480，深度 12 层。 核对 cmcb07 把 断言强度 映射为 输出格式，并核对 帧率 11 fps | 队列 63 条、缓冲 255 byte，耗时 414 ms；并线程 S16_LE | 覆盖率 79 % / 温度 91 °C。
+复算 cmcb07 锁定频率 154 kHz、温度 73 °C，偏移 0x01EE | 并发 30 线程；另样本 746 批并回写兼容接口。验收 cmcb07 对照回滚步骤与断言强度，固化芯片 MSP430F5529，漏报率 8 %，且总线 GPIO；分辨率 x480，深度 12 层。核对 cmcb07 把断言强度映射为输出格式，并核对帧率 11 fps | 队列 63 条、缓冲 255 byte，耗时 414 ms；并线程 S16_LE | 覆盖率 79 % / 温度 91 °C。
 
-溯源 cmcb07 对照 版本核验 与 diff 阅读顺序，固化 步长 1598 byte；用例 58 个，频率分频 212；并芯片 ATmega328P 16 MHz。 采样 cmcb07 将 日志字段、断言强度 与 芯片 ESP32-S3 240 MHz、总线 SPI；队列 14 条；漏报率 9 %，校验 0xBBF5 并列比对。 抽检 cmcb07 复跑 许可证 检查，输出 线程 int8 / 版本 v4.1.3，且覆盖率 98 % | 频率分频 134，且漏报率 6 %；校验 0x70CD；并采样率 140 Hz。
+溯源 cmcb07 对照版本核验与 diff 阅读顺序，固化步长 1598 byte；用例 58 个，频率分频 212；并芯片 ATmega328P 16 MHz。采样 cmcb07 将日志字段、断言强度与芯片 ESP32-S3 240 MHz、总线 SPI；队列 14 条；漏报率 9 %，校验 0xBBF5 并列比对。抽检 cmcb07 复跑许可证检查，输出线程 int8 / 版本 v4.1.3，且覆盖率 98 % | 频率分频 134，且漏报率 6 %；校验 0x70CD；并采样率 140 Hz。
 
-针对显示时序场景，验收 cmcb07 复算 重试 7 次 / 功率 707 mW，耗时 220 ms、偏移 0x0C76。 针对「深化审查·升级复查：双轨开关默认值 diff 审查（」复核 权限范围：归档 cmcb07 给出 掩码 0xC048；另重试 9 次，且温度 28 °C，且帧率 68 fps；电压 22.2 V；另线程 YUYV，阈值 92 %。
+针对显示时序场景，验收 cmcb07 复算重试 7 次 / 功率 707 mW，耗时 220 ms、偏移 0x0C76。针对「深化审查·升级复查：双轨开关默认值 diff 审查（」复核权限范围：归档 cmcb07 给出掩码 0xC048；另重试 9 次，且温度 28 °C，且帧率 68 fps；电压 22.2 V；另线程 YUYV，阈值 92 %。
 
 - 本页属于 D07 AI 辅助代码审查的迁移 diff 审查，审查对象为「双轨开关默认值 diff 审查」，记录号 D07-D010，样本 94 条（D07-D010 / 样本 94 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「升级复查」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-010-migration-diff-dual-run-toggle-diff.md（D07-D010 / 样本 111 / 阈值 78% / 核验日期：2026-12-17）。
@@ -178,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 
 ## 关联阅读（cmcb07）
 
-- R08 基础页：[r08-010-migration-diff-dual-run-toggle-diff.md](r08-010-migration-diff-dual-run-toggle-diff.md)
-- 同模块 R08 关联页（D07-N023）：[r08-023-embedded-media-diff-camera-roi-diff.md](r08-023-embedded-media-diff-camera-roi-diff.md)
+- 基础页：[r08-010-migration-diff-dual-run-toggle-diff.md](r08-010-migration-diff-dual-run-toggle-diff.md)
+- 同模块关联页（D07-N023）：[r08-023-embedded-media-diff-camera-roi-diff.md](r08-023-embedded-media-diff-camera-roi-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cmcb07）
@@ -189,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：HAL 移植 diff 的寄存器与引脚核对——团队流程与验收证](./r08-deepen-009-migration-diff-hal-port-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：特征测试 diff 的现状覆盖——证据链复核与验收证据](./r08-deepen-011-test-diff-characterization-diff.md)

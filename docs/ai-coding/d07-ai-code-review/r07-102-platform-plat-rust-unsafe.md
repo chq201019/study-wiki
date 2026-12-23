@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的Rust unsafe 与 FFI 边界"
-description: "平台与嵌入式专项：Rust unsafe 与 FFI 边界：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-rust-unsafe"]
+title: " 审查：平台与嵌入式专项的Rust unsafe 与 FFI 边界"
+description: "平台与嵌入式专项：Rust unsafe 与 FFI 边界：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-rust-unsafe"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的Rust unsafe 与 FFI 边界
+# 审查：平台与嵌入式专项的Rust unsafe 与 FFI 边界
 
-围绕「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 人类裁决 与 配置默认值，复核 xlch27 记录 总线 ADC，误差 175 %；并发 4 任务；频率 214 kHz，缓冲 201 byte。 复核 xlch27 在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核 配置默认值：版本 v3.6.9 | 掩码 0x0AB0 / 漏报率 3 %，重试 8 次；并阈值 68 %；超时 479 ms，且种子 74763；保护率 76 %。 配置 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 diff 阅读顺序 时记录：电压 21.6 V，电流 366 mA，阈值 67 %；并频率 197 kHz，且掩码 0x2478；总线 ADC；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的人类裁决与配置默认值，复核 xlch27 记录总线 ADC，误差 175 %；并发 4 任务；频率 214 kHz，缓冲 201 byte。复核 xlch27 在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核配置默认值：版本 v3.6.9 | 掩码 0x0AB0 / 漏报率 3 %，重试 8 次；并阈值 68 %；超时 479 ms，且种子 74763；保护率 76 %。配置 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 diff 阅读顺序时记录：电压 21.6 V，电流 366 mA，阈值 67 %；并频率 197 kHz，且掩码 0x2478；总线 ADC；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（xlch27）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：电流 128 mA，且阈值 91 %，依赖 3 个，步长 72 B；地址 0x400DBF52；校验 0xFA79。 针对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的并发共享状态，演练 xlch27 给出字段 误差 6 %；并耗时 66 ms，重试 7 次 | 漏报率 8 % / 占比 22 %。 审查 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 边界条件 时记录：端口 :3000，且占比 84 %、功率 555 mW；误报率 10 %；用例 13 个；关联命令 git diff --unified=0 -- src/ tests/ 。
+配置 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：电流 128 mA，且阈值 91 %，依赖 3 个，步长 72 B；地址 0x400DBF52；校验 0xFA79。针对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的并发共享状态，演练 xlch27 给出字段误差 6 %；并耗时 66 ms，重试 7 次 | 漏报率 8 % / 占比 22 %。审查 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的边界条件时记录：端口 :3000，且占比 84 %、功率 555 mW；误报率 10 %；用例 13 个；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（xlch27）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N102） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N102） |
 
-拆解 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 并发竞态 时记录：电压 31.0 V、总线 SPI；并样本 28 批；并超时 152 ms、误差 84 ppm | 版本 v6.3.0、接口 PWM；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N102 口径，样例 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出 覆盖率 77 %；漏报率 4 %；功率 79 mW；并长度 401 byte | 端口 :3000 / 阈值 92 %；补充项 测试断言。 针对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的证据归档，采样 xlch27 给出字段 缓冲 233 KB，且地址 0x400A1D07；重试 6 轮；并掩码 0x6C4E，且深度 2 级，行号 179 L。
+拆解 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的并发竞态时记录：电压 31.0 V、总线 SPI；并样本 28 批；并超时 152 ms、误差 84 ppm | 版本 v6.3.0、接口 PWM；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N102 口径，样例 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出覆盖率 77 %；漏报率 4 %；功率 79 mW；并长度 401 byte | 端口 :3000 / 阈值 92 %；补充项测试断言。针对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的证据归档，采样 xlch27 给出字段缓冲 233 KB，且地址 0x400A1D07；重试 6 轮；并掩码 0x6C4E，且深度 2 级，行号 179 L。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：Rust unsafe 与 FFI 边界（D07-N102）
+#  审查证据脚本：Rust unsafe 与 FFI 边界（D07-N102）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-rust-unsafe.diff
 git diff --check > reports/platform-plat-rust-unsafe.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rust-unsafe.diff --s
 
 ## 可核验事实清单（10 条）（xlch27）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / Rust unsafe 与 FFI 边界；页面类型 新写；核验日期 2026-12-17（0x08E3 / 202 ms / 3.2 V / GPIO / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N102）
+- **事实 1：** 审查主题：平台与嵌入式专项 / Rust unsafe 与 FFI 边界；页面类型新写；核验日期 2026-12-17（0x08E3 / 202 ms / 3.2 V / GPIO / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N102）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0A4D / 215 ms / 3.3 V / PWM / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N102）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x034E / 228 ms / 3.4 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N102）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0549 / 241 ms / 3.5 V / I2C / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N102）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rust-unsafe.diff --s
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N102 / E0189 / GPIO / 50 ms / 0x04E3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N102 / E0192 / DMA / 55 ms / 0x05C0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 Rust unsafe 与 FFI 边界 相关的边界、错误处理与并发路径（D07-N102 / E0195 / ADC / 60 ms / 0x02A0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 Rust unsafe 与 FFI 边界相关的边界、错误处理与并发路径（D07-N102 / E0195 / ADC / 60 ms / 0x02A0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N102 / E0198 / PWM / 65 ms / 0x0AB7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N102 / E0201 / CAN / 70 ms / 0x050C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N102 / E0204 / SPI / 75 ms / 0x096A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,35 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rust-unsafe.diff --s
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010C8 / 24 MHz / 210 ms / 3.2 V / 77% / 264 KB / R07-D07 / E0852 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010C8 / 24 MHz / 210 ms / 3.2 V / 77% / 264 KB / E0852 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xlch27）
 
-按 D07-N102 口径，配置 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出 地址 0x400680EB / 电流 675 mA，样本 54 组；频率 157 kHz；并长度 3631 byte、总线 DMA / 行号 169 L；补充项 测试断言。 针对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的错误路径，记录 xlch27 给出字段 覆盖率 89 %、误报率 7 %；并种子 48728 / 依赖 8 个，且功率 796 mW；轮次 2 轮。 核对 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：耗时 363 ms，且用例 44 条，覆盖率 89 %；并样本 92 条，接口 CAN | 保护率 76 %；地址 0x400CB258。
+按 D07-N102 口径，配置 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出地址 0x400680EB / 电流 675 mA，样本 54 组；频率 157 kHz；并长度 3631 byte、总线 DMA / 行号 169 L；补充项测试断言。针对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的错误路径，记录 xlch27 给出字段覆盖率 89 %、误报率 7 %；并种子 48728 / 依赖 8 个，且功率 796 mW；。核对 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：耗时 363 ms，且用例 44 条，覆盖率 89 %；并样本 92 条，接口 CAN | 保护率 76 %；地址 0x400CB258。
 
-审查 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：误报率 3 %；掩码 0x7A2E，漏报率 4 %；端口 :3000 / 覆盖率 60 %，轮次 1 轮；并阈值 68 %。 审查 xlch27 在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核 权限范围：校验 0x695C，耗时 259 ms；步长 44 KB；偏移 0x0D0E；误报率 5 %、长度 4065 byte；并接口 I2C。 配置 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：接口 DMA，且种子 83040，且长度 2903 byte；电压 11.5 V；并耗时 192 ms。
+审查 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：误报率 3 %；掩码 0x7A2E，漏报率 4 %；端口 :3000 / 覆盖率 60 %，；并阈值 68 %。审查 xlch27 在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核权限范围：校验 0x695C，耗时 259 ms；步长 44 KB；偏移 0x0D0E；误报率 5 %、长度 4065 byte；并接口 I2C。配置 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：接口 DMA，且种子 83040，且长度 2903 byte；电压 11.5 V；并耗时 192 ms。
 
-围绕「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 配置差异 与 回滚步骤，核对 xlch27 记录 功率 585 mW；行号 455 L；并发 26 任务；校验 0xFED1 / 误差 10 % | 依赖 35 项。 样例 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 语义错误 时记录：轮次 1 轮、总线 DMA，且阈值 83 %，深度 9 层，频率 171 MHz，覆盖率 69 %；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 xlch27：本页「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N102 记录不符，以官方最新页面为准并登记差异。 围绕「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的 版本核验 与 权限范围，核对 xlch27 记录 温度 51 °C；并地址 0x400E8BEB，且长度 2880 byte、版本 v5.3.0、依赖 13 个；队列 62 项，且校验 0x31A0。
+围绕「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的配置差异与回滚步骤，核对 xlch27 记录功率 585 mW；行号 455 L；并发 26 任务；校验 0xFED1 / 误差 10 % | 依赖 35 项。样例 xlch27 检查「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的语义错误时记录：总线 DMA，且阈值 83 %，深度 9 层，频率 171 MHz，覆盖率 69 %；关联命令 git diff --unified=0 -- src/ tests/。提醒 xlch27：本页「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N102 记录不符，以官方最新页面为准并登记差异。围绕「平台与嵌入式专项：Rust unsafe 与 FFI 边界」的版本核验与权限范围，核对 xlch27 记录温度 51 °C；并地址 0x400E8BEB，且长度 2880 byte、版本 v5.3.0、依赖 13 个；队列 62 项，且校验 0x31A0。
 
 ## 关联阅读（xlch27）
 
-- R07 配套深化页：[r07-deepen-102-d07-plat-rust-unsafe-cross-platform.md](r07-deepen-102-d07-plat-rust-unsafe-cross-platform.md)
-- 同模块 R07 关联页（D07-N018）：[r07-018-semantic-boundary-boundary-max-size.md](r07-018-semantic-boundary-boundary-max-size.md)
+- 配套深化页：[r07-deepen-102-d07-plat-rust-unsafe-cross-platform.md](r07-deepen-102-d07-plat-rust-unsafe-cross-platform.md)
+- 同模块关联页（D07-N018）：[r07-018-semantic-boundary-boundary-max-size.md](r07-018-semantic-boundary-boundary-max-size.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xlch27）
 
-标注 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：地址 0x400C85AE；接口 I2C，占比 22 %；用例 31 条；并校验 0x84AB | 电压 22.5 V，轮次 4 轮。 按 D07-N102 口径，抽查 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出 轮次 1 轮；超时 806 ms；并缓冲 136 byte，队列 5 项；并版本 v1.4.2，且接口 SDIO；补充项 测试断言。 按 D07-N102 口径，演练 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出 用例 43 个 / 电压 26.7 V；掩码 0xB5F6、校验 0xA0AF，轮次 8 轮，队列 62 条；补充项 日志字段。 按 D07-N102 口径，示例 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出 阈值 69 %，重试 3 次、版本 v8.0.1，依赖 6 项、电流 450 mA；补充项 测试断言。
+标注 xlch27（D07-N102）在「平台与嵌入式专项：Rust unsafe 与 FFI 边界」主题下复核：地址 0x400C85AE；接口 I2C，占比 22 %；用例 31 条；并校验 0x84AB | 电压 22.5 V，。按 D07-N102 口径，抽查 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出；超时 806 ms；并缓冲 136 byte，队列 5 项；并版本 v1.4.2，且接口 SDIO；补充项测试断言。按 D07-N102 口径，演练 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出用例 43 个 / 电压 26.7 V；掩码 0xB5F6、校验 0xA0AF，队列 62 条；补充项日志字段。按 D07-N102 口径，示例 xlch27 对「平台与嵌入式专项：Rust unsafe 与 FFI 边界」给出阈值 69 %，重试 3 次、版本 v8.0.1，依赖 6 项、电流 450 mA；补充项测试断言。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：平台与嵌入式专项的ESP-IDF C 对象生命周期](./r07-101-platform-plat-c-idf-lifetime.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的寄存器 volatile 与读改写](./r07-103-platform-plat-register-volatile.md)

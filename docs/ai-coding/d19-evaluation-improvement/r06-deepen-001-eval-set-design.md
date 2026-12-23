@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：评测任务集设计——R06 失败案例、复现验证与清单"
-description: "评测任务集设计：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "eval", "deepen"]
+title: "深化：评测与持续改进：评测任务集设计—— 失败案例、复现验证与清单"
+description: "评测任务集设计：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-001-eval-set-design.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SWE-bench 基准 · https://www.swebench.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：评测任务集设计——R06 失败案例、复现验证与清单
+# 评测与持续改进：评测任务集设计—— 失败案例、复现验证与清单
 
-对照 arai19：频率 232 kHz；电压 1.8 V；步长 17 B；重试 2 轮；偏移 0xA20E。 核对 arai19：功率 685 mW、样本 80 份、掩码 0x9E37、偏移 0xB751、电流 204 mA、阈值 61 %；主题 评测任务集设计。 对照 arai19：校验 0x2827；样本 82 条；时钟 42 MHz；功率 330 mW；重试 5 轮。
+对照 arai19：频率 232 kHz；电压 1.8 V；步长 17 B；重试 2 轮；偏移 0xA20E。核对 arai19：功率 685 mW、样本 80 份、掩码 0x9E37、偏移 0xB751、电流 204 mA、阈值 61 %；主题评测任务集设计。对照 arai19：校验 0x2827；样本 82 条；时钟 42 MHz；功率 330 mW；重试 5 轮。
 
 ## 适用范围与核验口径（jsarfp）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 arai19：电压 2.0 V；功率 289 mW；步长 9 KB；掩码 0x3D53；电流 457 mA。 核对 arai19：样本 117 组，步长 12 KB，接口 I2C，阈值 87 %。 样例 arai19：温度 94 °C；阈值 69 %；电压 2.4 V；超时 382 ms。
+样例 arai19：电压 2.0 V；功率 289 mW；步长 9 KB；掩码 0x3D53；电流 457 mA。核对 arai19：样本 117 组，步长 12 KB，接口 I2C，阈值 87 %。样例 arai19：温度 94 °C；阈值 69 %；电压 2.4 V；超时 382 ms。
 
 ## 核心要点（8 条）（jsarfp）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-001） |
 | `promptfoo eval -c eval_eval-set-design.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-001） |
 
-基线 arai19：掩码 0x39BA；接口 UART；样本 31 组；偏移 0xB751。 口径 arai19：总线 SPI，步长 15 B，偏移 0x0B2E，校验 0x77FF，频率 683 kHz。 配置 arai19：步长 61 B；阈值 64 %；总线 CAN；校验 0x77FF；接口 DMA。
+基线 arai19：掩码 0x39BA；接口 UART；样本 31 组；偏移 0xB751。口径 arai19：总线 SPI，步长 15 B，偏移 0x0B2E，校验 0x77FF，频率 683 kHz。配置 arai19：步长 61 B；阈值 64 %；总线 CAN；校验 0x77FF；接口 DMA。
 
 ```yaml
 # 评测配置：评测任务集设计（D19-deepen-001）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020D7 / 32 MHz / 225 ms / 3.3 V / 63% / 279 KB / R06-D19 / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020D7 / 32 MHz / 225 ms / 3.3 V / 63% / 279 KB / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jsarfp）
 
-配置 arai19：步长 33 KB；总线 PWM；电压 3.2 V；接口 SPI。 口径 arai19：功率 305 mW；电压 2.2 V；掩码 0x9E37；接口 SPI；阈值 76 %；偏移 0x1BC9。 归档 arai19：总线 GPIO；电压 3.1 V；电流 227 mA；阈值 64 %；命令 promptfoo eval -c eval.yaml。
+配置 arai19：步长 33 KB；总线 PWM；电压 3.2 V；接口 SPI。口径 arai19：功率 305 mW；电压 2.2 V；掩码 0x9E37；接口 SPI；阈值 76 %；偏移 0x1BC9。归档 arai19：总线 GPIO；电压 3.1 V；电流 227 mA；阈值 64 %；命令 promptfoo eval -c eval.yaml。
 
-归档 arai19：接口 UART，时钟 149 MHz，步长 39 KB，电压 2.9 V，总线 I2C，电流 344 mA。 示例 arai19：电流 897 mA；接口 SPI；总线 DMA；偏移 0xB751；电压 3.1 V；掩码 0x5E5F。 示例 arai19：电流 176 mA；温度 82 °C；功率 652 mW；掩码 0x3D53；总线 UART。
+归档 arai19：接口 UART，时钟 149 MHz，步长 39 KB，电压 2.9 V，总线 I2C，电流 344 mA。示例 arai19：电流 897 mA；接口 SPI；总线 DMA；偏移 0xB751；电压 3.1 V；掩码 0x5E5F。示例 arai19：电流 176 mA；温度 82 °C；功率 652 mW；掩码 0x3D53；总线 UART。
 
-配置 arai19：步长 53 KB；总线 CAN；样本 36 条；接口 I2C。 复核 arai19：样本 66 条，校验 0xEE67，偏移 0x0B2E，超时 87 ms，掩码 0xBD30。 对照 arai19：掩码 0x39BA；时钟 97 MHz；重试 2 次；校验 0x77FF；接口 CAN；功率 758 mW。 归档 arai19：超时 174 ms，接口 I2C，阈值 80 %，掩码 0x3D53，重试 6 次。 样例 arai19：电压 3.3 V，重试 3 轮，超时 426 ms，偏移 0xB751，校验 0x24A6。
+配置 arai19：步长 53 KB；总线 CAN；样本 36 条；接口 I2C。复核 arai19：样本 66 条，校验 0xEE67，偏移 0x0B2E，超时 87 ms，掩码 0xBD30。对照 arai19：掩码 0x39BA；时钟 97 MHz；重试 2 次；校验 0x77FF；接口 CAN；功率 758 mW。归档 arai19：超时 174 ms，接口 I2C，阈值 80 %，掩码 0x3D53，重试 6 次。样例 arai19：电压 3.3 V，重试 3 轮，超时 426 ms，偏移 0xB751，校验 0x24A6。
 
 ## 关联阅读（jsarfp）
 
-- R06 基础页：[r06-001-eval-set-design.md](r06-001-eval-set-design.md)
-- 同模块 R06 关联页（D19-new-005）：[r06-005-coverage-eval.md](r06-005-coverage-eval.md)
+- 基础页：[r06-001-eval-set-design.md](r06-001-eval-set-design.md)
+- 同模块关联页（D19-new-005）：[r06-005-coverage-eval.md](r06-005-coverage-eval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jsarfp）
 
-样例 arai19：电流 584 mA，频率 608 kHz，接口 I2C，偏移 0xB751，掩码 0xBD30，总线 GPIO。 口径 arai19：接口 SPI；样本 29 组；电压 2.1 V；步长 39 KB；电流 331 mA；校验 0x4FC9。 复核 arai19：温度 82 °C；接口 SPI；超时 306 ms；频率 144 kHz。 记录 arai19：步长 25 B，重试 2 轮，偏移 0x0B2E，超时 364 ms，电压 3.1 V，总线 DMA。 提醒 arai19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「评测任务集设计」记录不符以官方最新页面为准。 核对 arai19：记录 D19-deepen-001 的主题为「评测任务集设计」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+样例 arai19：电流 584 mA，频率 608 kHz，接口 I2C，偏移 0xB751，掩码 0xBD30，总线 GPIO。口径 arai19：接口 SPI；样本 29 组；电压 2.1 V；步长 39 KB；电流 331 mA；校验 0x4FC9。复核 arai19：温度 82 °C；接口 SPI；超时 306 ms；频率 144 kHz。记录 arai19：步长 25 B，重试 2 轮，偏移 0x0B2E，超时 364 ms，电压 3.1 V，总线 DMA。提醒 arai19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「评测任务集设计」记录不符以官方最新页面为准。核对 arai19：记录 D19-deepen-001 的主题为「评测任务集设计」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SWE-bench 基准：[https://www.swebench.com/](https://www.swebench.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：升级后再评测](./r06-010-upgrade-reeval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：测试 Agent 基准—— 失败案例、复现验证与清单](./r06-deepen-002-test-agent-benchmark.md)

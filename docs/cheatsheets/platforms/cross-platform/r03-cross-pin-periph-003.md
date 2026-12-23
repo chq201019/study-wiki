@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32-S3 ↔ MSP430F5529 · R03-003）"
-description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：I2C 从机地址过滤与双地址配置；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32-S3 ↔ MSP430F5529）"
+description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：I2C 从机地址过滤与双地址配置；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-pin"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-pin"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ MSP430F5529 / ESP32-S3 ↔ MSP430F5529 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32-S3 ↔ MSP430F5529 · R03-003）
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32-S3 ↔ MSP430F5529）
 
-> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 从机地址过滤与双地址设定｜控制与命令寄存器**：MSP430F5529：UCB0TXBUF、MSP430F5529：UCB0RXBUF；先查验 ESP32-S3：I2C_SCL_LOW_PERIOD_REG 的启停位、模式位与时钟使能；ESP32-S3：开漏总线需外部上拉（常用 4.7k，400 kHz 可减小）。
 4. **I2C 从机地址过滤与双地址设置｜状态与错误标志**：ESP32-S3：I2C_SCL_LOW_PERIOD_REG、ESP32-S3：I2C_SDA_HIGH_PERIOD_REG；ESP32-S3：ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **I2C 从机地址过滤与双地址设置｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device；ESP32-S3：GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 与 ESP32-S3：GPIO47/GPIO48（按模组与封装复核） 的复用编号要在初始化前锁定。
-6. **I2C 从机地址过滤与双地址设定｜中断/DMA/过滤器设定**：ESP32-S3：I2C_CTR_REG、ESP32-S3：I2C_STATUS_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32-S3：i2c_new_master_bus() 与 ESP32-S3：i2c_master_bus_add_device() 配合使用时注意缓冲生命周期与错误回调。
+6. **I2C 从机地址过滤与双地址设定｜中断/DMA/过滤器设定**：ESP32-S3：I2C_CTR_REG、ESP32-S3：I2C_STATUS_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32-S3：i2c_new_master_bus 与 ESP32-S3：i2c_master_bus_add_device 配合使用时注意缓冲生命周期与错误回调。
 7. **I2C 从机地址过滤与双地址设定｜四类总线寄存器交叉查验**：同页还需查验 SPI：MSP430F5529：UCA0BRW；UART：MSP430F5529：UCA0MCTLW；CAN：MSP430F5529：CNF3；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 从机地址过滤与双地址设置｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 ESP32-S3：I2C_SCL_LOW_PERIOD_REG 与 ESP32-S3：I2C_CTR_REG 核实写入生效。
 9. **I2C 从机地址过滤与双地址设定｜寄存器读回与排错**：用调试器或 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c 读回关键寄存器；ESP32-S3：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 是「I2C 从机地址过滤与双地址设定」高发故障；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
@@ -59,15 +57,15 @@ sources:
 | MSP430F5529：UCB0TXBUF | 控制/使能寄存器（I2C 从机地址过滤与双地址配置） | SCL/SDA 复用 PxSEL0/PxSEL1 并外部上拉 | 先时钟/复位再配置；查 MSP430F5529：UCB0RXBUF 与 ESP32-S3：ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） |
 | MSP430F5529：UCB0RXBUF | 状态/错误标志（I2C 从机地址过滤与双地址配置） | ESP32-S3：开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 先时钟/复位再配置；查 ESP32-S3：I2C_SCL_LOW_PERIOD_REG 与 ESP32-S3：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） |
 | ESP32-S3：I2C_SCL_LOW_PERIOD_REG | 数据/FIFO 寄存器（I2C 从机地址过滤与双地址配置） | ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 先时钟/复位再配置；查 ESP32-S3：I2C_SDA_HIGH_PERIOD_REG 与 ESP32-S3：ESP_FAIL（从机 NACK 设备地址或寄存器） |
-| ESP32-S3：I2C_SDA_HIGH_PERIOD_REG | 时钟/引脚复用配置（I2C 从机地址过滤与双地址配置） | 先 i2c_master_probe() 扫地址再传数据 | 先时钟/复位再配置；查 ESP32-S3：I2C_CTR_REG 与 ESP32-S3：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
-| ESP32-S3：I2C_CTR_REG | 中断/DMA/过滤器（I2C 从机地址过滤与双地址配置） | MSP430F5529：eUSCI_B 配为 I2C 需先置 CTLW0.SWRST 复位，再配 CTLW0 模式/时钟源，设置 I2CSA 从机地址与 CTLW1，最后清 SWRST | 先时钟/复位再配置；查 ESP32-S3：I2C_STATUS_REG 与 ESP32-S3：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 |
+| ESP32-S3：I2C_SDA_HIGH_PERIOD_REG | 时钟/引脚复用配置（I2C 从机地址过滤与双地址配置） | 先 i2c_master_probe 扫地址再传数据 | 先时钟/复位再配置；查 ESP32-S3：I2C_CTR_REG 与 ESP32-S3：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
+| ESP32-S3：I2C_CTR_REG | 中断/DMA/过滤器（I2C 从机地址过滤与双地址配置） | MSP430F5529：eUSCI_B 配为 I2C 需先置 CTLW0.SWRST 复位，再配 CTLW0 模式/时钟源，设置 I2CSA 从机地址与 CTLW1，最后清 SWRST | 先时钟/复位再配置；查 ESP32-S3：I2C_STATUS_REG 与 ESP32-S3：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 |
 
 ## 命令 / 代码片段
 
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-003
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: I2C 从机地址过滤与双地址配置 | 适用: ESP32-S3 ↔ MSP430F5529 | SDA=GPIO8 SCL=GPIO9
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -99,7 +97,7 @@ void r03_i2c_probe(void) {
 ### MSP430F5529 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · R03-003
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · 
  * 主题: I2C 从机地址过滤与双地址配置 | 适用: ESP32-S3 ↔ MSP430F5529 | eUSCI_B0 I2C（按 DS 选中 SDA/SCL 引脚） */
 #include <msp430.h>
 void r03_i2c_start(void) {
@@ -116,7 +114,7 @@ void r03_i2c_start(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「I2C 从机地址过滤与双地址设定」场景，先锁定焦点资源 ESP32-S3：I2C_SCL_LOW_PERIOD_REG 与 ESP32-S3：I2C_CTR_REG，再用对照表规划引脚/电平/寄存器/命令。 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「I2C 从机地址过滤与双地址设定」场景，先锁定焦点资源 ESP32-S3：I2C_SCL_LOW_PERIOD_REG 与 ESP32-S3：I2C_CTR_REG，再用对照表规划引脚/电平/寄存器/命令。本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -130,54 +128,54 @@ void r03_i2c_start(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；迁移前先比对本篇「I2C 从机地址过滤与双地址设定」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ MSP430F5529）：围绕「I2C 从机地址过滤与双地址设定」在 ESP32-S3：I2C_SCL_LOW_PERIOD_REG 上搭建最小测试，记录 `idf.py set-target esp32s3` 的输出，并查验 `ESP32-S3：I2C_FIFO_CONF_REG` 的读回值。
-- 任务 B：以 ESP32-S3：I2C_CTR_REG 作交叉排查，对照 `MSP430F5529：UCB0CTLW0` 与 `MSP430F5529：P3.5/P3.4 或 P4 端口映射可选（按 DS/LaunchPad）` 排查波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 ESP32-S3：I2C_CTR_REG 作交叉排查，对照 `MSP430F5529：UCB0CTLW0` 与 `MSP430F5529：P3.5/P3.4 或 P4 端口映射可选（按 DS/LaunchPad）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MSP430F5529：eUSCI_B 中断/状态标志未清导致总线忙」边界场景，按本页定位步骤排查并用 `idf.py -p /dev/ttyACM0 flash monitor` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
+#  复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
 # 主题: I2C 从机地址过滤与双地址配置 | 总线: I2C | 焦点: ESP32-S3：I2C_SCL_LOW_PERIOD_REG
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
 xtensa-esp32s3-elf-gdb build/app.elf
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；MSP430F5529：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板） | ESP32-S3：I2C_SCL_LOW_PERIOD_REG / ESP32-S3：I2C_CTR_REG 复用与电平核对 | R03-003-P051 |
-| 寄存器与标志 | ESP32-S3：I2C_FIFO_CONF_REG / MSP430F5529：UCB0CTLW1 | 示例地址 0x6E；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-003-R914 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T554 |
-| 错误注入与恢复 | MSP430F5529：SDA 被拉低总线死锁（发 9 个 SCL 恢复） | 轮询超时 10 ms；清标志后重试并记录波形 | R03-003-E279 |
-| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32-S3 ↔ MSP430F5529；保留日志/抓包/寄存器读回 | R03-003-C954 |
+| 本页引脚组合 | MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；MSP430F5529：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板） | ESP32-S3：I2C_SCL_LOW_PERIOD_REG / ESP32-S3：I2C_CTR_REG 复用与电平核对 | |
+| 寄存器与标志 | ESP32-S3：I2C_FIFO_CONF_REG / MSP430F5529：UCB0CTLW1 | 示例地址 0x6E；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MSP430F5529：SDA 被拉低总线死锁（发 9 个 SCL 恢复） | 轮询超时 10 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32-S3 ↔ MSP430F5529；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射） → ESP32-S3：I2C_FIFO_CONF_REG → MSP430F5529：SDA 被拉低总线死锁（发 9 个 SCL 恢复） → `idf.py -p /dev/ttyACM0 flash monitor`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-cross-pin-i2c-2017；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x3E 0xF7 0xA1 0x21 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V605 |
-| V2 | `[S] 0x11 0xFB 0x7B 0x26 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V704 |
-| V3 | `[S] 0x14 0x57 0xDA 0x4E [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V889 |
-| V4 | `[S] 0x4E 0xC9 0xFF 0xEA [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V384 |
-| V5 | `[S] 0x1A 0xC1 0x3A 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V622 |
-| V6 | `[S] 0x51 0x52 0x79 0xE2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V547 |
-| V7 | `[S] 0x64 0x0C 0xD0 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V590 |
-| V8 | `[S] 0x60 0xFA 0x80 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V034 |
+| V1 | `[S] 0x3E 0xF7 0xA1 0x21 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x11 0xFB 0x7B 0x26 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x14 0x57 0xDA 0x4E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x4E 0xC9 0xFF 0xEA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1A 0xC1 0x3A 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x51 0x52 0x79 0xE2 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x64 0x0C 0xD0 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x60 0xFA 0x80 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6E; SPEED=300000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=10
-echo 'R03-003 i2c cross-pin 743502'
+echo ' i2c cross-pin 743502'
 ```
 
 ## 来源与口径
@@ -196,5 +194,9 @@ echo 'R03-003 i2c cross-pin 743502'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-cross-pin-periph-004.md)
-- [上一轮同类速查表 R02](./r02-cross-pin-periph-003.md)
+- [相关速查表：（同系列同表型）](./r03-cross-pin-periph-004.md)
+- [上一轮同类速查表](./r02-cross-pin-periph-003.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速](./r03-cross-pin-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ 树莓派 3/4/5/Zero 外设/寄存器速查表：S](./r03-cross-pin-periph-004.md)

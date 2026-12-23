@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 引脚映射速查表：GPIO45 / GPIO46（ESP32-S3-Zero · R01-004）"
-description: "ESP32-S3 引脚映射速查表：GPIO45 / GPIO46；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 引脚映射速查表：GPIO45 / GPIO46（ESP32-S3-Zero）"
+description: "ESP32-S3 引脚映射速查表：GPIO45 / GPIO46；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-Zero / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-S3 引脚映射速查表：GPIO45 / GPIO46（ESP32-S3-Zero · R01-004）
+# ESP32-S3 引脚映射速查表：GPIO45 / GPIO46（ESP32-S3-Zero）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **GPIO16** 支持 ADC2_CH5 / U0CTS / XTAL_32K_N；边界条件：与 GPIO15 配对晶振；不接晶振时可作 GPIO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **GPIO1**：复用/功能为 ADC1_CH0 / TOUCH1 / RTC_GPIO；电气与使用约束：ADC1 通道 0；模拟输入 0–VDD33（约 3.3V），可边 Wi-Fi 边采样。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **GPIO0**（RTC_GPIO / strapping (BOOT) / ADC1_CH0）：上电拉低进入下载模式；外部 10k 上拉，板载 BOOT 按键拉低；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **EN / 3V3 / 5V / GND** 支持 复位与电源；边界条件：EN 10k 上拉 + 1uF 到地；3.3V 逻辑，外设总电流注意板载 LDO 余量；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **EN / 3V3 / 5V / GND** 支持复位与电源；边界条件：EN 10k 上拉 + 1uF 到地；3.3V 逻辑，外设总电流注意板载 LDO 余量；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-s3-pinout-018](./r01-esp32-s3-pinout-018.md)
+
+---
+
+**上一篇**：[ESP32-S3 引脚映射速查表：GPIO0（ESP32-S3-DevKitM-1 ·](./r01-esp32-s3-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 引脚映射速查表：GPIO38–GPIO42（ESP32-S3-WROOM-1](./r01-esp32-s3-pinout-005.md)

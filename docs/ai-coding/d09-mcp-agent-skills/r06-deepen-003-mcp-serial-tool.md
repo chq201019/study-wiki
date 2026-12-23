@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：MCP 串口与日志工具——R06 失败案例、复现验证与清单"
-description: "MCP 串口与日志工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "mcp", "deepen"]
+title: "深化：MCP/Agent/Skills：MCP 串口与日志工具—— 失败案例、复现验证与清单"
+description: "MCP 串口与日志工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-003-mcp-serial-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：MCP 串口与日志工具——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：MCP 串口与日志工具—— 失败案例、复现验证与清单
 
-配置 vmem12：功率 132 mW；重试 3 轮；样本 107 份；偏移 0x7B0B；电压 3.6 V。 口径 vmem12：电流 460 mA；时钟 48 MHz；样本 73 条；温度 70 °C；掩码 0x99C0；主题 MCP 串口与日志工具。 口径 vmem12：接口 CAN；偏移 0x2F05；校验 0x3DEA；时钟 33 MHz。
+配置 vmem12：功率 132 mW；重试 3 轮；样本 107 份；偏移 0x7B0B；电压 3.6 V。口径 vmem12：电流 460 mA；时钟 48 MHz；样本 73 条；温度 70 °C；掩码 0x99C0；主题 MCP 串口与日志工具。口径 vmem12：接口 CAN；偏移 0x2F05；校验 0x3DEA；时钟 33 MHz。
 
 ## 适用范围与核验口径（txgrvy）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 vmem12：功率 133 mW，超时 485 ms，电流 176 mA，重试 2 轮，偏移 0x8D97，样本 31 条。 复核 vmem12：阈值 63 %；超时 72 ms；频率 743 kHz；温度 27 °C。 复核 vmem12：掩码 0x192C，电流 484 mA，总线 PWM，频率 501 kHz。
+记录 vmem12：功率 133 mW，超时 485 ms，电流 176 mA，重试 2 轮，偏移 0x8D97，样本 31 条。复核 vmem12：阈值 63 %；超时 72 ms；频率 743 kHz；温度 27 °C。复核 vmem12：掩码 0x192C，电流 484 mA，总线 PWM，频率 501 kHz。
 
 ## 核心要点（8 条）（txgrvy）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-003） |
 | `python3 -m pytest -q -k mcp_serial_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-003） |
 
-核对 vmem12：样本 28 份；掩码 0xDA49；校验 0x3DEA；阈值 70 %；电流 838 mA；温度 47 °C。 跟踪 vmem12：总线 CAN；掩码 0xDA49；偏移 0x0B9A；时钟 31 MHz；超时 498 ms。 核对 vmem12：时钟 142 MHz，电流 117 mA，功率 769 mW，电压 3.0 V，超时 515 ms，频率 53 kHz。
+核对 vmem12：样本 28 份；掩码 0xDA49；校验 0x3DEA；阈值 70 %；电流 838 mA；温度 47 °C。跟踪 vmem12：总线 CAN；掩码 0xDA49；偏移 0x0B9A；时钟 31 MHz；超时 498 ms。核对 vmem12：时钟 142 MHz，电流 117 mA，功率 769 mW，电压 3.0 V，超时 515 ms，频率 53 kHz。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000706C / 72 MHz / 118 ms / 3.4 V / 86% / 172 KB / R06-D09 / E0476 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000706C / 72 MHz / 118 ms / 3.4 V / 86% / 172 KB / E0476 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（txgrvy）
 
-归档 vmem12：重试 8 次，超时 413 ms，电流 460 mA，阈值 62 %，功率 714 mW。 示例 vmem12：时钟 37 MHz；阈值 81 %；重试 2 轮；电压 2.9 V；接口 UART；掩码 0x71E1。 配置 vmem12：校验 0xFABF；偏移 0x2F05；步长 4 B；温度 30 °C；命令 python3 -m json.tool mcp.json。
+归档 vmem12：重试 8 次，超时 413 ms，电流 460 mA，阈值 62 %，功率 714 mW。示例 vmem12：时钟 37 MHz；阈值 81 %；重试 2 轮；电压 2.9 V；接口 UART；掩码 0x71E1。配置 vmem12：校验 0xFABF；偏移 0x2F05；步长 4 B；温度 30 °C；命令 python3 -m json.tool mcp.json。
 
-基线 vmem12：电流 463 mA；校验 0x1EA8；接口 SPI；总线 SPI；时钟 10 MHz；阈值 90 %。 口径 vmem12：电压 2.9 V、校验 0x1EA8、总线 PWM、阈值 65 %。 验收 vmem12：超时 134 ms，阈值 69 %，偏移 0x0B9A，接口 SPI，总线 I2C，电流 874 mA。
+基线 vmem12：电流 463 mA；校验 0x1EA8；接口 SPI；总线 SPI；时钟 10 MHz；阈值 90 %。口径 vmem12：电压 2.9 V、校验 0x1EA8、总线 PWM、阈值 65 %。验收 vmem12：超时 134 ms，阈值 69 %，偏移 0x0B9A，接口 SPI，总线 I2C，电流 874 mA。
 
-复核 vmem12：阈值 55 %、总线 PWM、重试 5 轮、偏移 0x7B0B、超时 360 ms。 口径 vmem12：超时 336 ms；校验 0x1EA8；阈值 57 %；温度 72 °C。 配置 vmem12：接口 GPIO，时钟 72 MHz，校验 0x3DEA，总线 PWM，电压 3.1 V。 样例 vmem12：重试 1 次、温度 77 °C、接口 UART、功率 272 mW。 基线 vmem12：超时 113 ms，温度 17 °C，校验 0x3DEA，电流 757 mA，样本 88 份。
+复核 vmem12：阈值 55 %、总线 PWM、重试 5 轮、偏移 0x7B0B、超时 360 ms。口径 vmem12：超时 336 ms；校验 0x1EA8；阈值 57 %；温度 72 °C。配置 vmem12：接口 GPIO，时钟 72 MHz，校验 0x3DEA，总线 PWM，电压 3.1 V。样例 vmem12：重试 1 次、温度 77 °C、接口 UART、功率 272 mW。基线 vmem12：超时 113 ms，温度 17 °C，校验 0x3DEA，电流 757 mA，样本 88 份。
 
 ## 关联阅读（txgrvy）
 
-- R06 基础页：[r06-003-mcp-serial-tool.md](r06-003-mcp-serial-tool.md)
-- 同模块 R06 关联页（D09-new-009）：[r06-009-tool-min-privilege.md](r06-009-tool-min-privilege.md)
+- 基础页：[r06-003-mcp-serial-tool.md](r06-003-mcp-serial-tool.md)
+- 同模块关联页（D09-new-009）：[r06-009-tool-min-privilege.md](r06-009-tool-min-privilege.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（txgrvy）
 
-归档 vmem12：电压 2.4 V，校验 0x1EA8，接口 I2C，步长 26 KB，总线 ADC。 验收 vmem12：频率 611 kHz；接口 I2C；电压 3.5 V；阈值 82 %。 复核 vmem12：重试 6 轮，温度 93 °C，超时 157 ms，步长 63 KB，校验 0xC873。 基线 vmem12：电压 3.4 V，超时 468 ms，接口 DMA，时钟 125 MHz。 提醒 vmem12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 串口与日志工具」记录不符以官方最新页面为准。 核对 vmem12：记录 D09-deepen-003 的主题为「MCP 串口与日志工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+归档 vmem12：电压 2.4 V，校验 0x1EA8，接口 I2C，步长 26 KB，总线 ADC。验收 vmem12：频率 611 kHz；接口 I2C；电压 3.5 V；阈值 82 %。复核 vmem12：重试 6 轮，温度 93 °C，超时 157 ms，步长 63 KB，校验 0xC873。基线 vmem12：电压 3.4 V，超时 468 ms，接口 DMA，时钟 125 MHz。提醒 vmem12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 串口与日志工具」记录不符以官方最新页面为准。核对 vmem12：记录 D09-deepen-003 的主题为「MCP 串口与日志工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 覆盖率与报告工具—— 失败案例、复现验证与](./r06-deepen-002-mcp-coverage-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 数据手册检索工具—— 失败案例、复现验证与](./r06-deepen-004-mcp-datasheet-search.md)

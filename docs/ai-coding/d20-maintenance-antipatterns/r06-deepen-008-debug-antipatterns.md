@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：调试反模式修订——R06 失败案例、复现验证与清单"
-description: "调试反模式修订：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "debug", "deepen"]
+title: "深化：维护与误区：调试反模式修订—— 失败案例、复现验证与清单"
+description: "调试反模式修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "debug"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-008-debug-antipatterns.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：调试反模式修订——R06 失败案例、复现验证与清单
+# 维护与误区：调试反模式修订—— 失败案例、复现验证与清单
 
-归档 ouck65：掩码 0x851E、偏移 0x4958、阈值 89 %、总线 SPI、超时 262 ms。 配置 ouck65：时钟 120 MHz；校验 0x890C；电压 1.8 V；电流 109 mA；主题 调试反模式修订。 验收 ouck65：掩码 0x851E；校验 0x890C；功率 325 mW；超时 128 ms；电压 2.2 V；总线 UART。
+归档 ouck65：掩码 0x851E、偏移 0x4958、阈值 89 %、总线 SPI、超时 262 ms。配置 ouck65：时钟 120 MHz；校验 0x890C；电压 1.8 V；电流 109 mA；主题调试反模式修订。验收 ouck65：掩码 0x851E；校验 0x890C；功率 325 mW；超时 128 ms；电压 2.2 V；总线 UART。
 
 ## 适用范围与核验口径（afxatn）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ouck65：校验 0xF488，步长 3 KB，超时 129 ms，电压 3.5 V，偏移 0x01EC。 跟踪 ouck65：时钟 108 MHz、电压 1.8 V、功率 70 mW、频率 469 kHz。 配置 ouck65：阈值 79 %、样本 21 组、步长 11 KB、超时 437 ms、功率 555 mW。
+配置 ouck65：校验 0xF488，步长 3 KB，超时 129 ms，电压 3.5 V，偏移 0x01EC。跟踪 ouck65：时钟 108 MHz、电压 1.8 V、功率 70 mW、频率 469 kHz。配置 ouck65：阈值 79 %、样本 21 组、步长 11 KB、超时 437 ms、功率 555 mW。
 
 ## 核心要点（8 条）（afxatn）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-008） |
 | `python3 scripts/linkcheck.py --page debug-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-008） |
 
-复核 ouck65：电流 264 mA，接口 I2C，频率 618 kHz，超时 410 ms，温度 73 °C，时钟 223 MHz。 配置 ouck65：掩码 0x851E；温度 26 °C；超时 121 ms；电流 845 mA；阈值 75 %。 口径 ouck65：接口 GPIO，温度 19 °C，重试 5 轮，电流 127 mA。
+复核 ouck65：电流 264 mA，接口 I2C，频率 618 kHz，超时 410 ms，温度 73 °C，时钟 223 MHz。配置 ouck65：掩码 0x851E；温度 26 °C；超时 121 ms；电流 845 mA；阈值 75 %。口径 ouck65：接口 GPIO，温度 19 °C，重试 5 轮，电流 127 mA。
 
 ```python
 # 主题：调试反模式修订（D20-deepen-008）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090D4 / 88 MHz / 222 ms / 3.2 V / 80% / 276 KB / R06-D20 / E0785 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090D4 / 88 MHz / 222 ms / 3.2 V / 80% / 276 KB / E0785 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（afxatn）
 
-配置 ouck65：接口 ADC；频率 620 kHz；温度 74 °C；电流 871 mA；掩码 0x77C1；重试 2 次。 记录 ouck65：时钟 216 MHz、超时 150 ms、校验 0xCA22、阈值 59 %、接口 I2C、样本 38 条。 验收 ouck65：掩码 0x851E；超时 477 ms；样本 38 份；时钟 138 MHz；命令 curl -sI https://docs.example/page。
+配置 ouck65：接口 ADC；频率 620 kHz；温度 74 °C；电流 871 mA；掩码 0x77C1；重试 2 次。记录 ouck65：时钟 216 MHz、超时 150 ms、校验 0xCA22、阈值 59 %、接口 I2C、样本 38 条。验收 ouck65：掩码 0x851E；超时 477 ms；样本 38 份；时钟 138 MHz；命令 curl -sI https://docs.example/page。
 
-对照 ouck65：接口 PWM、电流 582 mA、步长 27 KB、总线 GPIO、超时 372 ms。 样例 ouck65：接口 SPI；时钟 53 MHz；步长 55 KB；偏移 0xFE7E。 记录 ouck65：样本 103 条、时钟 47 MHz、重试 6 次、功率 623 mW、电压 2.8 V、阈值 56 %。
+对照 ouck65：接口 PWM、电流 582 mA、步长 27 KB、总线 GPIO、超时 372 ms。样例 ouck65：接口 SPI；时钟 53 MHz；步长 55 KB；偏移 0xFE7E。记录 ouck65：样本 103 条、时钟 47 MHz、重试 6 次、功率 623 mW、电压 2.8 V、阈值 56 %。
 
-核对 ouck65：频率 271 kHz，掩码 0xF25C，超时 400 ms，总线 DMA，时钟 27 MHz。 核对 ouck65：偏移 0xA0DA；时钟 190 MHz；电流 848 mA；温度 29 °C；阈值 82 %；校验 0x1899。 基线 ouck65：温度 26 °C，接口 GPIO，掩码 0x10CE，频率 233 kHz。 示例 ouck65：电流 50 mA；频率 668 kHz；样本 57 份；温度 49 °C；总线 ADC；掩码 0x7EFB。 复核 ouck65：偏移 0xA0DA；电压 2.3 V；样本 80 组；总线 SPI。
+核对 ouck65：频率 271 kHz，掩码 0xF25C，超时 400 ms，总线 DMA，时钟 27 MHz。核对 ouck65：偏移 0xA0DA；时钟 190 MHz；电流 848 mA；温度 29 °C；阈值 82 %；校验 0x1899。基线 ouck65：温度 26 °C，接口 GPIO，掩码 0x10CE，频率 233 kHz。示例 ouck65：电流 50 mA；频率 668 kHz；样本 57 份；温度 49 °C；总线 ADC；掩码 0x7EFB。复核 ouck65：偏移 0xA0DA；电压 2.3 V；样本 80 组；总线 SPI。
 
 ## 关联阅读（afxatn）
 
-- R06 基础页：[r06-008-debug-antipatterns.md](r06-008-debug-antipatterns.md)
-- 同模块 R06 关联页（D20-new-004）：[r06-004-api-deprecation.md](r06-004-api-deprecation.md)
+- 基础页：[r06-008-debug-antipatterns.md](r06-008-debug-antipatterns.md)
+- 同模块关联页（D20-new-004）：[r06-004-api-deprecation.md](r06-004-api-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（afxatn）
 
-核对 ouck65：样本 52 组、频率 286 kHz、重试 8 轮、偏移 0xFE7E、电流 255 mA。 记录 ouck65：总线 ADC；步长 42 B；接口 ADC；频率 126 kHz。 样例 ouck65：频率 246 kHz，接口 GPIO，偏移 0xAB48，时钟 116 MHz。 对照 ouck65：重试 3 次；总线 I2C；功率 887 mW；电压 2.8 V；阈值 69 %；温度 23 °C。 提醒 ouck65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「调试反模式修订」记录不符以官方最新页面为准。 核对 ouck65：记录 D20-deepen-008 的主题为「调试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+核对 ouck65：样本 52 组、频率 286 kHz、重试 8 轮、偏移 0xFE7E、电流 255 mA。记录 ouck65：总线 ADC；步长 42 B；接口 ADC；频率 126 kHz。样例 ouck65：频率 246 kHz，接口 GPIO，偏移 0xAB48，时钟 116 MHz。对照 ouck65：重试 3 次；总线 I2C；功率 887 mW；电压 2.8 V；阈值 69 %；温度 23 °C。提醒 ouck65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「调试反模式修订」记录不符以官方最新页面为准。核对 ouck65：记录 D20-deepen-008 的主题为「调试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：测试反模式修订—— 失败案例、复现验证与清单](./r06-deepen-007-test-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：审查反模式修订—— 失败案例、复现验证与清单](./r06-deepen-009-review-antipatterns.md)

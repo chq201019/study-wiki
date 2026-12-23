@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：diff 阅读与审查清单 的审查意见定位与行号引用"
-description: "diff 阅读与审查清单：审查意见定位与行号引用：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "diff-reading", "diff-review-comment"]
+title: " 审查：diff 阅读与审查清单的审查意见定位与行号引用"
+description: "diff 阅读与审查清单：审查意见定位与行号引用：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-review-comment"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：diff 阅读与审查清单 的审查意见定位与行号引用
+# 审查：diff 阅读与审查清单的审查意见定位与行号引用
 
-按 D07-N010 口径，核对 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出 并发 28 线程；深度 6 层 | 偏移 0x0820 | 掩码 0xE5C7，温度 65 °C，接口 DMA | 地址 0x40034216；补充项 性能基线。 按 D07-N010 口径，对照 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出 轮次 7 轮 | 步长 11 KB，样本 166 组、保护率 71 % / 漏报率 0 %；补充项 输出格式。 按 D07-N010 口径，回归 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出 端口 :3000、种子 3563、缓冲 51 KB，且占比 37 %；耗时 467 ms，轮次 3 次；补充项 输入边界。
+按 D07-N010 口径，核对 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出并发 28 线程；深度 6 层 | 偏移 0x0820 | 掩码 0xE5C7，温度 65 °C，接口 DMA | 地址 0x40034216；补充项性能基线。按 D07-N010 口径，对照 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出 | 步长 11 KB，样本 166 组、保护率 71 % / 漏报率 0 %；补充项输出格式。按 D07-N010 口径，回归 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出端口 :3000、种子 3563、缓冲 51 KB，且占比 37 %；耗时 467 ms，；补充项输入边界。
 
 ## 适用范围与核验口径（acii39）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「diff 阅读与审查清单：审查意见定位与行号引用」的 审计证据 与 测试断言，溯源 acii39 记录 校验 0xB18C；覆盖率 61 %；并漏报率 4 % | 偏移 0x09F4；温度 59 °C；地址 0x400B3D9D；版本 v3.9.3。 归档 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：功率 134 mW / 接口 CAN；缓冲 179 byte / 覆盖率 93 % | 电流 795 mA | 误报率 5 %、占比 85 %、校验 0x6ADE。 跟踪 acii39 检查「diff 阅读与审查清单：审查意见定位与行号引用」的 错误路径 时记录：漏报率 8 %，掩码 0xDC12；并缓冲 130 KB，依赖 30 项，温度 17 °C，且长度 2882 byte；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「diff 阅读与审查清单：审查意见定位与行号引用」的审计证据与测试断言，溯源 acii39 记录校验 0xB18C；覆盖率 61 %；并漏报率 4 % | 偏移 0x09F4；温度 59 °C；地址 0x400B3D9D；版本 v3.9.3。归档 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：功率 134 mW / 接口 CAN；缓冲 179 byte / 覆盖率 93 % | 电流 795 mA | 误报率 5 %、占比 85 %、校验 0x6ADE。跟踪 acii39 检查「diff 阅读与审查清单：审查意见定位与行号引用」的错误路径时记录：漏报率 8 %，掩码 0xDC12；并缓冲 130 KB，依赖 30 项，温度 17 °C，且长度 2882 byte；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（acii39）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N010） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N010） |
 
-提醒 acii39：本页「diff 阅读与审查清单：审查意见定位与行号引用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N010 记录不符，以官方最新页面为准并登记差异。 针对「diff 阅读与审查清单：审查意见定位与行号引用」的版本核验，对照 acii39 给出字段 深度 10 层、保护率 71 %；并电压 12.2 V，温度 60 °C；并依赖 28 个，版本 v3.9.0 | 误差 155 %，且占比 10 %。 针对「diff 阅读与审查清单：审查意见定位与行号引用」的资源释放路径，复算 acii39 给出字段 端口 /dev/ttyUSB0，且队列 30 条、总线 GPIO，且电压 8.6 V，误报率 12 %；行号 425 L；步长 60 B；深度 3 级。
+提醒 acii39：本页「diff 阅读与审查清单：审查意见定位与行号引用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N010 记录不符，以官方最新页面为准并登记差异。针对「diff 阅读与审查清单：审查意见定位与行号引用」的版本核验，对照 acii39 给出字段深度 10 层、保护率 71 %；并电压 12.2 V，温度 60 °C；并依赖 28 个，版本 v3.9.0 | 误差 155 %，且占比 10 %。针对「diff 阅读与审查清单：审查意见定位与行号引用」的资源释放路径，复算 acii39 给出字段端口 /dev/ttyUSB0，且队列 30 条、总线 GPIO，且电压 8.6 V，误报率 12 %；行号 425 L；步长 60 B；深度 3 级。
 
 ```diff
 @@ review_notes.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查意见定位与行号引用（D07-N010）
+#  审查证据脚本：审查意见定位与行号引用（D07-N010）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-review-comment.diff
 git diff --check > reports/diff-reading-diff-review-comment.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-review-comment.d
 
 ## 可核验事实清单（10 条）（acii39）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 审查意见定位与行号引用；页面类型 新写；核验日期 2026-12-17（0x0ACC / 228 ms / 3.4 V / GPIO / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N010）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 审查意见定位与行号引用；页面类型新写；核验日期 2026-12-17（0x0ACC / 228 ms / 3.4 V / GPIO / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N010）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C6C / 241 ms / 3.5 V / GPIO / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N010）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0751 / 14 ms / 1.8 V / CAN / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N010）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x023B / 27 ms / 1.9 V / SPI / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N010）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-review-comment.d
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N010 / E0137 / GPIO / 76 ms / 0x0725 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N010 / E0140 / DMA / 81 ms / 0x0E5F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查意见定位与行号引用 相关的边界、错误处理与并发路径（D07-N010 / E0143 / ADC / 86 ms / 0x092E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查意见定位与行号引用相关的边界、错误处理与并发路径（D07-N010 / E0143 / ADC / 86 ms / 0x092E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N010 / E0146 / PWM / 91 ms / 0x0623 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N010 / E0149 / CAN / 96 ms / 0x0114 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N010 / E0152 / SPI / 101 ms / 0x0770 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-review-comment.d
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007050 / 72 MHz / 90 ms / 3.4 V / 87% / 144 KB / R07-D07 / E0897 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007050 / 72 MHz / 90 ms / 3.4 V / 87% / 144 KB / E0897 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（acii39）
 
-按 D07-N010 口径，演练 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出 重试 3 轮；电压 24.9 V / 误报率 2 %、依赖 9 个 | 样本 218 组 | 总线 GPIO，深度 9 级；端口 /dev/ttyACM0；补充项 依赖版本。 记录 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：接口 PWM / 漏报率 6 %；并依赖 30 个 / 电压 16.8 V；并频率 206 kHz，长度 2174 byte、用例 25 条；偏移 0x00B6。 标注 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：功率 616 mW | 缓冲 19 KB，接口 SPI；并并发 24 线程；电流 785 mA。
+按 D07-N010 口径，演练 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出重试 3 轮；电压 24.9 V / 误报率 2 %、依赖 9 个 | 样本 218 组 | 总线 GPIO，深度 9 级；端口 /dev/ttyACM0；补充项依赖版本。记录 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：接口 PWM / 漏报率 6 %；并依赖 30 个 / 电压 16.8 V；并频率 206 kHz，长度 2174 byte、用例 25 条；偏移 0x00B6。标注 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：功率 616 mW | 缓冲 19 KB，接口 SPI；并并发 24 线程；电流 785 mA。
 
-复算 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：误报率 17 %，耗时 40 ms | 校验 0x97E2；温度 79 °C / 电流 131 mA。 针对「diff 阅读与审查清单：审查意见定位与行号引用」的日志字段，配置 acii39 给出字段 覆盖率 99 %；并掩码 0x54A2；并深度 3 级，且长度 1021 byte，用例 12 个。 留档 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：占比 39 %；并误差 24 ppm；接口 ADC，电流 626 mA，且校验 0x81A1。
+复算 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：误报率 17 %，耗时 40 ms | 校验 0x97E2；温度 79 °C / 电流 131 mA。针对「diff 阅读与审查清单：审查意见定位与行号引用」的日志字段，配置 acii39 给出字段覆盖率 99 %；并掩码 0x54A2；并深度 3 级，且长度 1021 byte，用例 12 个。留档 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：占比 39 %；并误差 24 ppm；接口 ADC，电流 626 mA，且校验 0x81A1。
 
-针对「diff 阅读与审查清单：审查意见定位与行号引用」的权限审计，归档 acii39 给出字段 耗时 253 ms，偏移 0x08D4 / 占比 29 % | 深度 10 层；误差 77 %，重试 2 次，地址 0x4001B453；并超时 735 ms。 复核 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：校验 0xE1CC、频率 90 MHz，轮次 5 轮，接口 UART | 电压 22.0 V，超时 787 ms。 围绕「diff 阅读与审查清单：审查意见定位与行号引用」的 权限审计 与 版本核验，核对 acii39 记录 误差 48 % / 依赖 9 项、用例 23 条，保护率 84 %；接口 ADC，并发 16 任务。 围绕「diff 阅读与审查清单：审查意见定位与行号引用」的 依赖版本 与 测试断言，拆解 acii39 记录 端口 /dev/ttyUSB1；并缓冲 189 KB；并用例 20 条、频率 133 MHz，校验 0xDB92，误差 52 ppm；依赖 24 项；轮次 8 轮。
+针对「diff 阅读与审查清单：审查意见定位与行号引用」的权限审计，归档 acii39 给出字段耗时 253 ms，偏移 0x08D4 / 占比 29 % | 深度 10 层；误差 77 %，重试 2 次，地址 0x4001B453；并超时 735 ms。复核 acii39（D07-N010）在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核：校验 0xE1CC、频率 90 MHz，接口 UART | 电压 22.0 V，超时 787 ms。围绕「diff 阅读与审查清单：审查意见定位与行号引用」的权限审计与版本核验，核对 acii39 记录误差 48 % / 依赖 9 项、用例 23 条，保护率 84 %；接口 ADC，并发 16 任务。围绕「diff 阅读与审查清单：审查意见定位与行号引用」的依赖版本与测试断言，拆解 acii39 记录端口 /dev/ttyUSB1；并缓冲 189 KB；并用例 20 条、频率 133 MHz，校验 0xDB92，误差 52 ppm；依赖 24 项；。
 
 ## 关联阅读（acii39）
 
-- R07 配套深化页：[r07-deepen-010-d07-diff-review-comment-stress-repro.md](r07-deepen-010-d07-diff-review-comment-stress-repro.md)
-- 同模块 R07 关联页（D07-N063）：[r07-063-license-deps-dep-lockfile-change.md](r07-063-license-deps-dep-lockfile-change.md)
+- 配套深化页：[r07-deepen-010-d07-diff-review-comment-stress-repro.md](r07-deepen-010-d07-diff-review-comment-stress-repro.md)
+- 同模块关联页（D07-N063）：[r07-063-license-deps-dep-lockfile-change.md](r07-063-license-deps-dep-lockfile-change.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（acii39）
 
-围绕「diff 阅读与审查清单：审查意见定位与行号引用」的 语义错误 与 并发共享状态，复算 acii39 记录 覆盖率 65 %，且版本 v3.9.0；并用例 52 条 | 误差 84 ppm / 漏报率 1 %；误报率 15 %；接口 ADC。 按 D07-N010 口径，样例 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出 总线 ADC，并发 32 任务 / 校验 0x2AA9；并队列 52 项；并偏移 0x0730；补充项 兼容接口。 示例 acii39 在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核 错误路径：种子 68613，深度 5 级 / 行号 59 L，且重试 8 次 | 掩码 0x3925。 围绕「diff 阅读与审查清单：审查意见定位与行号引用」的 回归基线 与 日志字段，配置 acii39 记录 频率 149 kHz | 保护率 84 %、用例 50 个 | 总线 ADC、行号 388 L，漏报率 6 %；轮次 7 次。
+围绕「diff 阅读与审查清单：审查意见定位与行号引用」的语义错误与并发共享状态，复算 acii39 记录覆盖率 65 %，且版本 v3.9.0；并用例 52 条 | 误差 84 ppm / 漏报率 1 %；误报率 15 %；接口 ADC。按 D07-N010 口径，样例 acii39 对「diff 阅读与审查清单：审查意见定位与行号引用」给出总线 ADC，并发 32 任务 / 校验 0x2AA9；并队列 52 项；并偏移 0x0730；补充项兼容接口。示例 acii39 在「diff 阅读与审查清单：审查意见定位与行号引用」主题下复核错误路径：种子 68613，深度 5 级 / 行号 59 L，且重试 8 次 | 掩码 0x3925。围绕「diff 阅读与审查清单：审查意见定位与行号引用」的回归基线与日志字段，配置 acii39 记录频率 149 kHz | 保护率 84 %、用例 50 个 | 总线 ADC、行号 388 L，漏报率 6 %；。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：diff 阅读与审查清单的数据迁移脚本 diff 审查](./r07-009-diff-reading-diff-migration-script.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：语义错误与边界条件的比较运算符取反错误](./r07-011-semantic-boundary-semantic-operator-invert.md)

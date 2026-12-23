@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART DMA/中断吞吐测试命令（ESP32-C2-DevKitM-1 · R03-006）"
-description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART DMA/中断吞吐测试命令；适用 ESP32-C2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART DMA/中断吞吐测试命令（ESP32-C2-DevKitM-1）"
+description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART DMA/中断吞吐测试命令；适用 ESP32-C2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-others"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C2-DevKitM-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART DMA/中断吞吐测试命令（ESP32-C2-DevKitM-1 · R03-006）
+# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART DMA/中断吞吐测试命令（ESP32-C2-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART DMA/中断吞吐测试命令） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-006 焦点: UART0 TX/RX（默认下载日志）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART DMA/中断吞吐测试命令） | `esptool.py --chip esp32c5 chip_id` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-006 焦点: WS2812 灯带（RMT TX）；版本 2026-12-16 核验 |
-| 烧录/下载（UART DMA/中断吞吐测试命令） | `idf.py --version` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-006 焦点: UART0 默认下载/日志 TX/RX（按型号 DS）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART DMA/中断吞吐测试命令） | `idf.py set-target esp32c2` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-006 焦点: UART1/其他实例按型号 target 支持表；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART DMA/中断吞吐测试命令） | `idf.py set-target esp32c5` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-006 焦点: UART0 TX/RX（默认下载日志）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART DMA/中断吞吐测试命令） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: UART0 TX/RX（默认下载日志）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART DMA/中断吞吐测试命令） | `esptool.py --chip esp32c5 chip_id` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: WS2812 灯带（RMT TX）；版本 2026-12-16 核验 |
+| 烧录/下载（UART DMA/中断吞吐测试命令） | `idf.py --version` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: UART0 默认下载/日志 TX/RX（按型号 DS）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART DMA/中断吞吐测试命令） | `idf.py set-target esp32c2` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: UART1/其他实例按型号 target 支持表；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART DMA/中断吞吐测试命令） | `idf.py set-target esp32c5` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: UART0 TX/RX（默认下载日志）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · ESP32-C2/C5/C61/H2/P4 · UART 工具链 | 核验日期 2026-12-16
+#  · ESP32-C2/C5/C61/H2/P4 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c5 chip_id
@@ -73,12 +71,12 @@ esptool.py --chip esp32h2 read_mac
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32c2
-echo 'verify R03-006 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C2-DevKitM-1 的「UART DMA/中断吞吐测试命令」比对清单比对 idf.py -p /dev/ttyACM0 flash monitor 与 idf.py --version，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C2-DevKitM-1 的「UART DMA/中断吞吐测试命令」比对清单比对 idf.py -p /dev/ttyACM0 flash monitor 与 idf.py --version，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-006 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「UART DMA/中断吞吐测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ESP32-C2-DevKitM-1）：围绕「UART DMA/中断吞吐测试命令」在 idf.py -p /dev/ttyACM0 flash monitor 上搭建最小测试，记录 `esptool.py --chip esp32c5 chip_id` 的输出，并复核 `UART_STATUS_REG` 的读回值。
-- 任务 B：以 idf.py --version 作交叉比对，对照 `UART_FIFO_REG` 与 `WS2812 灯带（RMT TX）` 比对波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 idf.py --version 作交叉比对，对照 `UART_FIFO_REG` 与 `WS2812 灯带（RMT TX）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32c2` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-C2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C2-DevKitM-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C2-DevKitM-1
 # 主题: UART DMA/中断吞吐测试命令 | 总线: UART | 焦点: idf.py -p /dev/ttyACM0 flash monitor
 idf.py set-target esp32h2
 idf.py set-target esp32p4
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（RMT TX）；UART1/其他实例按型号 target 支持表 | idf.py -p /dev/ttyACM0 flash monitor / idf.py --version 复用与电平核对 | R03-006-P476 |
-| 寄存器与标志 | UART_INT_RAW_REG / UART_CONF1_REG | 示例地址 0x11；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-006-R698 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T975 |
-| 错误注入与恢复 | ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 24 ms；清标志后重试并记录波形 | R03-006-E517 |
-| 复核命令与证据 | `idf.py set-target esp32c2` | ESP32-C2-DevKitM-1；保留日志/抓包/寄存器读回 | R03-006-C186 |
+| 本页引脚组合 | WS2812 灯带（RMT TX）；UART1/其他实例按型号 target 支持表 | idf.py -p /dev/ttyACM0 flash monitor / idf.py --version 复用与电平核对 | |
+| 寄存器与标志 | UART_INT_RAW_REG / UART_CONF1_REG | 示例地址 0x11；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 24 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32c2` | ESP32-C2-DevKitM-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：WS2812 灯带（RMT TX） → UART_INT_RAW_REG → ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） → `idf.py set-target esp32c2`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-esp32-others-uart-7071；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x00 0xB5 0xD8 0xB3 41` | UART 回显/帧解析比对 | R03-006-V216 |
-| V2 | `3F 0D 0A 0x8A 0x26 0xDA 0xE4 41` | UART 回显/帧解析比对 | R03-006-V200 |
-| V3 | `3F 0D 0A 0xAD 0xD6 0x86 0x4A 41` | UART 回显/帧解析比对 | R03-006-V396 |
-| V4 | `3F 0D 0A 0xF9 0x84 0x37 0x16 41` | UART 回显/帧解析比对 | R03-006-V904 |
-| V5 | `3F 0D 0A 0x2A 0xE8 0x32 0x8C 41` | UART 回显/帧解析比对 | R03-006-V273 |
-| V6 | `3F 0D 0A 0x44 0x0E 0x58 0x1B 41` | UART 回显/帧解析比对 | R03-006-V103 |
-| V7 | `3F 0D 0A 0x91 0x79 0x09 0x87 41` | UART 回显/帧解析比对 | R03-006-V582 |
-| V8 | `3F 0D 0A 0xB3 0x16 0xEE 0xB3 41` | UART 回显/帧解析比对 | R03-006-V009 |
+| V1 | `3F 0D 0A 0x00 0xB5 0xD8 0xB3 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x8A 0x26 0xDA 0xE4 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xAD 0xD6 0x86 0x4A 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xF9 0x84 0x37 0x16 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x2A 0xE8 0x32 0x8C 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x44 0x0E 0x58 0x1B 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x91 0x79 0x09 0x87 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xB3 0x16 0xEE 0xB3 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x11; SPEED=200000; BITRATE=500k; SAMPLE=78; TIMEOUT_MS=24
-echo 'R03-006 uart esp32-others 987575'
+echo ' uart esp32-others 987575'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-006 uart esp32-others 987575'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-esp32-others-toolchain-007.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-toolchain-007.md)
+- [上一轮同类速查表](./r02-esp32-others-toolchain-006.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART RS485 方向切换测试](./r03-esp32-others-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 工具链命令速查表：UART 固件烧录与自动下载命令（](./r03-esp32-others-toolchain-007.md)

@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：单元测试失败定位 的假设迭代与二分定位"
-description: "单元测试失败定位 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "unit-fail", "hypothesis-bisect"]
+title: "AI 辅助调试：单元测试失败定位的假设迭代与二分定位"
+description: "单元测试失败定位 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：单元测试失败定位 的假设迭代与二分定位
+# AI 辅助调试：单元测试失败定位的假设迭代与二分定位
 
-对照 affi96：时钟 85 MHz、掩码 0xFD5A、阈值 62 %、频率 257 kHz、超时 339 ms、功率 194 mW。 跟踪 affi96：时钟 20 MHz，掩码 0xFD5A，频率 514 kHz，电压 2.3 V，超时 90 ms，样本 81 条；主题 单元测试失败定位 · 假设迭代与二分定位。 配置 affi96：频率 422 kHz，阈值 78 %，掩码 0x9109，温度 90 °C，功率 157 mW，时钟 231 MHz。
+对照 affi96：时钟 85 MHz、掩码 0xFD5A、阈值 62 %、频率 257 kHz、超时 339 ms、功率 194 mW。跟踪 affi96：时钟 20 MHz，掩码 0xFD5A，频率 514 kHz，电压 2.3 V，超时 90 ms，样本 81 条；主题单元测试失败定位 · 假设迭代与二分定位。配置 affi96：频率 422 kHz，阈值 78 %，掩码 0x9109，温度 90 °C，功率 157 mW，时钟 231 MHz。
 
 ## 适用范围与核验口径（nbizdf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 affi96：时钟 52 MHz，功率 108 mW，偏移 0x82D6，样本 14 条，掩码 0x008D。 配置 affi96：重试 6 轮；阈值 64 %；温度 95 °C；偏移 0xD583。 复核 affi96：校验 0x58BF；样本 26 份；超时 520 ms；偏移 0xD583；步长 44 B。
+基线 affi96：时钟 52 MHz，功率 108 mW，偏移 0x82D6，样本 14 条，掩码 0x008D。配置 affi96：重试 6 轮；阈值 64 %；温度 95 °C；偏移 0xD583。复核 affi96：校验 0x58BF；样本 26 份；超时 520 ms；偏移 0xD583；步长 44 B。
 
 ## 核心要点（8 条）（nbizdf）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-002） |
 | `pytest -q -k unit_fail_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-002） |
 
-复核 affi96：电压 1.9 V；阈值 65 %；样本 37 份；掩码 0x4F51；电流 395 mA；频率 200 kHz。 归档 affi96：功率 502 mW、时钟 75 MHz、接口 I2C、样本 38 组、频率 258 kHz。 归档 affi96：阈值 83 %，接口 CAN，步长 31 B，偏移 0xD583。
+复核 affi96：电压 1.9 V；阈值 65 %；样本 37 份；掩码 0x4F51；电流 395 mA；频率 200 kHz。归档 affi96：功率 502 mW、时钟 75 MHz、接口 I2C、样本 38 组、频率 258 kHz。归档 affi96：阈值 83 %，接口 CAN，步长 31 B，偏移 0xD583。
 
 ```python
 # 主题：单元测试失败定位 · 假设迭代与二分定位（D05-new-002）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0EF / 112 MHz / 249 ms / 3.1 V / 89% / 303 KB / R06-D05 / E0689 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0EF / 112 MHz / 249 ms / 3.1 V / 89% / 303 KB / E0689 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nbizdf）
 
-口径 affi96：时钟 221 MHz；阈值 88 %；频率 283 kHz；偏移 0xD583；步长 55 KB。 对照 affi96：偏移 0x03EB，电压 3.5 V，时钟 67 MHz，样本 57 组。 样例 affi96：电流 341 mA、温度 32 °C、接口 SPI、掩码 0x4F51、偏移 0x7F3B；命令 pytest -q -x --tb=short。
+口径 affi96：时钟 221 MHz；阈值 88 %；频率 283 kHz；偏移 0xD583；步长 55 KB。对照 affi96：偏移 0x03EB，电压 3.5 V，时钟 67 MHz，样本 57 组。样例 affi96：电流 341 mA、温度 32 °C、接口 SPI、掩码 0x4F51、偏移 0x7F3B；命令 pytest -q -x --tb=short。
 
-核对 affi96：电流 658 mA；重试 5 次；偏移 0x82D6；超时 245 ms；校验 0x6652。 归档 affi96：总线 DMA；重试 2 轮；频率 768 kHz；校验 0x3703；阈值 83 %；功率 153 mW。 跟踪 affi96：电压 1.8 V；阈值 58 %；功率 822 mW；样本 28 组。
+核对 affi96：电流 658 mA；重试 5 次；偏移 0x82D6；超时 245 ms；校验 0x6652。归档 affi96：总线 DMA；重试 2 轮；频率 768 kHz；校验 0x3703；阈值 83 %；功率 153 mW。跟踪 affi96：电压 1.8 V；阈值 58 %；功率 822 mW；样本 28 组。
 
-验收 affi96：温度 30 °C；超时 46 ms；偏移 0x82D6；接口 PWM。 记录 affi96：阈值 90 %；偏移 0x20A0；步长 28 B；样本 92 组；掩码 0x008D。 示例 affi96：掩码 0x8B02，总线 SPI，超时 297 ms，校验 0x3703，接口 PWM。 核对 affi96：样本 100 份；功率 655 mW；步长 31 KB；偏移 0xD583；校验 0x6652。 核对 affi96：校验 0x58BF；频率 24 kHz；步长 33 KB；电流 290 mA。
+验收 affi96：温度 30 °C；超时 46 ms；偏移 0x82D6；接口 PWM。记录 affi96：阈值 90 %；偏移 0x20A0；步长 28 B；样本 92 组；掩码 0x008D。示例 affi96：掩码 0x8B02，总线 SPI，超时 297 ms，校验 0x3703，接口 PWM。核对 affi96：样本 100 份；功率 655 mW；步长 31 KB；偏移 0xD583；校验 0x6652。核对 affi96：校验 0x58BF；频率 24 kHz；步长 33 KB；电流 290 mA。
 
 ## 关联阅读（nbizdf）
 
-- R06 配套深化页：[r06-deepen-002-unit-fail-hypothesis-bisect.md](r06-deepen-002-unit-fail-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-018）：[r06-018-flaky-repro-context-pack.md](r06-018-flaky-repro-context-pack.md)
+- 配套深化页：[r06-deepen-002-unit-fail-hypothesis-bisect.md](r06-deepen-002-unit-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-new-018）：[r06-018-flaky-repro-context-pack.md](r06-018-flaky-repro-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nbizdf）
 
-记录 affi96：电流 808 mA、重试 7 轮、步长 33 KB、阈值 79 %、总线 SPI。 记录 affi96：电流 498 mA；温度 31 °C；阈值 92 %；功率 250 mW；重试 5 次；偏移 0xA536。 归档 affi96：步长 35 KB、电流 87 mA、掩码 0x9109、电压 3.5 V、重试 2 次。 基线 affi96：电压 3.1 V，时钟 184 MHz，校验 0x5FFB，步长 13 B。 提醒 affi96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 affi96：记录 D05-new-002 的主题为「单元测试失败定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+记录 affi96：电流 808 mA、重试 7 轮、步长 33 KB、阈值 79 %、总线 SPI。记录 affi96：电流 498 mA；温度 31 °C；阈值 92 %；功率 250 mW；重试 5 次；偏移 0xA536。归档 affi96：步长 35 KB、电流 87 mA、掩码 0x9109、电压 3.5 V、重试 2 次。基线 affi96：电压 3.1 V，时钟 184 MHz，校验 0x5FFB，步长 13 B。提醒 affi96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 affi96：记录 D05-new-002 的主题为「单元测试失败定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：单元测试失败定位的最小复现已观测证据](./r06-001-unit-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证](./r06-003-unit-fail-context-pack.md)

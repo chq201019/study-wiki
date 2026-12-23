@@ -1,18 +1,16 @@
 ---
-title: "STM32U0/U5 移植/验证速查表：从 STM32F2 迁到 STM32U0/U5——引脚复用与启动约束迁移（STM32F2 → STM32U0/U5 · R02-001）"
-description: "STM32U0/U5 移植/验证速查表：引脚复用与启动约束迁移；适用 STM32F2 → STM32U0/U5 与 STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32U0/U5 移植/验证速查表：从 STM32F2 迁到 STM32U0/U5——引脚复用与启动约束迁移（STM32F2 → STM32U0/U5）"
+description: "STM32U0/U5 移植/验证速查表：引脚复用与启动约束迁移；适用 STM32F2 → STM32U0/U5 与 STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
   - "series/stm32-u0-u5"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
 series: "stm32-u0-u5"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32U0/U5 / STM32F2 → STM32U0/U5 / STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32U0/U5 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验）"
 ---
 
-# STM32U0/U5 移植/验证速查表：从 STM32F2 迁到 STM32U0/U5——引脚复用与启动约束迁移（STM32F2 → STM32U0/U5 · R02-001）
+# STM32U0/U5 移植/验证速查表：从 STM32F2 迁到 STM32U0/U5——引脚复用与启动约束迁移（STM32F2 → STM32U0/U5）
 
-> **适用型号/版本**：STM32U0/U5（代表：STM32F2 → STM32U0/U5）｜ **SDK/工具链**：STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32U0/U5（代表：STM32F2 → STM32U0/U5）｜ **SDK/工具链**：STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **迁移范围与版本基线（从 STM32F2 平台迁到 STM32U0/U5 平台）**：目标为 STM32U0/U5（STM32F2 → STM32U0/U5），目标 SDK 为 STM32CubeU0 v1.2.x；源平台为 STM32F2（STM32CubeF2 v1.9.x）。本表围绕「引脚复用与启动约束迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **从 STM32F2 平台迁到 STM32U0/U5 平台｜核心差异总览**：源 GPIO 模型 GPIOA_BSRR；目标 GPIO 模型 GPIOA_BSRR；源中断：Cortex-M3 NVIC：16 级优先级（4 bit），支持嵌套；目标中断：U5：Cortex-M33 NVIC 16 级优先级 + TrustZone（NVIC->ITNS）。重点标记不能直接映射的引脚、寄存器与 API。
 3. **从 STM32F2 平台迁到 STM32U0/U5 平台 / 引脚/封装/电气复核**：源引脚条件 NRST/BOOT0/SWD 引脚，电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 SWD/JTAG 引脚，电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）。先建立引脚对照表并复核启动/调试/复用/驱动能力，必要时加电平转换。
-4. **GPIO 初始化改写 · 从 STM32F2 平台迁到 STM32U0/U5 平台**：把源侧 HAL_RCC_OscConfig() 改写为目标侧 HAL_RCC_OscConfig()，并且按 GPIOA_BSRR 设定方向/上下拉/复用；目标侧 EXTI 端口选择按各自 RM 的 EXTI 章节设定
+4. **GPIO 初始化改写 · 从 STM32F2 平台迁到 STM32U0/U5 平台**：把源侧 HAL_RCC_OscConfig 改写为目标侧 HAL_RCC_OscConfig，并且按 GPIOA_BSRR 设定方向/上下拉/复用；目标侧 EXTI 端口选择按各自 RM 的 EXTI 章节设定
 5. **中断与回调改写（从 STM32F2 平台迁到 STM32U0/U5 平台）**：源使用 EXTI4，目标使用 EXTI4；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项复核。
 6. **从 STM32F2 平台迁到 STM32U0/U5 平台｜定时器/PWM/时钟改写**：源定时器 TIM1/TIM8（高级 16-bit）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（部分型号）；目标定时器 U5：TIM1/TIM8（高级）、TIM2/TIM3/TIM4/TIM5（32-bit 部分）、TIM6/TIM7（基本）、TIM15/16/17、LPTIM1/2/3/4；将源寄存器 TIM1_PSC 与目标 TIM1_PSC 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
 7. **从 STM32F2 平台迁到 STM32U0/U5 平台 / 低功耗/看门狗改写**：源低功耗 Sleep / Stop / Standby；目标低功耗 U5：Sleep / Stop 0/1/2/3 / Standby / Shutdown，支持 SRAM 保持与多种唤醒源（EXTI/RTC/LPTIM/COMP）；重写唤醒源、时钟门控与状态保存，比对看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_BSRR | GPIOA_BSRR | 按 引脚复用与启动约束迁移 改写并回归复验；R02-001 目标 STM32U0/U5 |
-| 中断与回调 | EXTI4 | EXTI4 | 按 引脚复用与启动约束迁移 改写并回归复验；R02-001 目标 STM32U0/U5 |
-| 定时器/PWM | TIM1_PSC | TIM1_PSC | 按 引脚复用与启动约束迁移 改写并回归测试；R02-001 目标 STM32U0/U5 |
-| 低功耗/唤醒 | RCC_CSR | PWR_CR1 | 按 引脚复用与启动约束迁移 改写并回归复验；R02-001 目标 STM32U0/U5 |
-| 工具链/烧录 | arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler | arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler | 按 引脚复用与启动约束迁移 改写并回归测试；R02-001 目标 STM32U0/U5 |
+| GPIO 引脚/复用 | GPIOA_BSRR | GPIOA_BSRR | 按引脚复用与启动约束迁移改写并回归复验；目标 STM32U0/U5 |
+| 中断与回调 | EXTI4 | EXTI4 | 按引脚复用与启动约束迁移改写并回归复验；目标 STM32U0/U5 |
+| 定时器/PWM | TIM1_PSC | TIM1_PSC | 按引脚复用与启动约束迁移改写并回归测试；目标 STM32U0/U5 |
+| 低功耗/唤醒 | RCC_CSR | PWR_CR1 | 按引脚复用与启动约束迁移改写并回归复验；目标 STM32U0/U5 |
+| 工具链/烧录 | arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler | arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler | 按引脚复用与启动约束迁移改写并回归测试；目标 STM32U0/U5 |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32U0/U5 HAL · STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） · STM32F2 → STM32U0/U5 · R02-001
+/* STM32Cube STM32U0/U5 HAL · STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） · STM32F2 → STM32U0/U5 · 
  * 主题: 引脚复用与启动约束迁移 | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） */
 #include "stm32u5xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32U0/U5（STM32F2 → STM32U0/U5）的「引脚复用与启动约束迁移」时，把 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 作为入口、PA13/PA14（SWD） 作为交叉排查项，按对照表与代码片段做最小测试。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32U0/U5（STM32F2 → STM32U0/U5）的「引脚复用与启动约束迁移」时，把 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 作为入口、PA13/PA14（SWD） 作为交叉排查项，按对照表与代码片段做最小测试。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,26 +91,26 @@ void r02_gpio_init(void) {
 ## 从 STM32F2 平台迁到 STM32U0/U5 平台（5 步）
 
 - 步骤 1（引脚与电气）：查验 STM32F2 与 STM32U0/U5 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_BSRR / HAL_RCC_OscConfig() 改为目标侧 GPIOA_BSRR / HAL_RCC_OscConfig()，并复验上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_BSRR / HAL_RCC_OscConfig 改为目标侧 GPIOA_BSRR / HAL_RCC_OscConfig，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI4 到 EXTI4、TIM1_PSC 到 TIM1_PSC，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 PWR_CR1 设置低功耗与唤醒，按 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler 构建/烧录/调试，比对看门狗与复位行为。
-- 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ST STM32U083xx Reference Manual（RM0505）与 STM32U5 系列 Reference Manual（RM0456）/ 相应数据手册 版本、实测频率/电流与遗留差异。
+- 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ST STM32U083xx Reference Manual（RM0505）与 STM32U5 系列 Reference Manual（RM0456）/ 相应数据手册版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32F2 → STM32U0/U5）：围绕「引脚复用与启动约束迁移」在 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并复核 `GPIOA_IDR/ODR` 的读回值。
-- 任务 B：以 PA13/PA14（SWD） 作交叉查验，对照 `LPTIM2_CR` 与 `EXTI0` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 PA13/PA14（SWD） 作交叉查验，对照 `LPTIM2_CR` 与 `EXTI0` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LPTIM 不计数（LSE/LSI/MSI 未就绪）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F2 → STM32U0/U5｜SDK STM32CubeU0 v1.2.x｜文档 ST STM32U083xx Reference Manual（RM0505）与 STM32U5 系列 Reference Manual（RM0456）/ 相应数据手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F2 → STM32U0/U5｜SDK STM32CubeU0 v1.2.x｜文档 ST STM32U083xx Reference Manual（RM0505）与 STM32U5 系列 Reference Manual（RM0456）/ 相应数据手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32U0/U5 | STM32F2 → STM32U0/U5
+#  复核命令单 | STM32U0/U5 | STM32F2 → STM32U0/U5
 # 主题: 引脚复用与启动约束迁移 | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32u5x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-u0-u5-porting-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-u0-u5-porting-002.md)
+
+---
+
+**上一篇**：[STM32U0/U5 引脚映射速查表：ADC/模拟输入与参考电压（STM32U545CET6](./r02-stm32-u0-u5-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32U0/U5 移植/验证速查表：从 STM32WB/WL 迁到 STM32U0/U5—](./r02-stm32-u0-u5-porting-002.md)

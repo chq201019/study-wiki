@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：并发竞态"
-description: "并发竞态：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "concurrency"]
+description: "并发竞态：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "concurrency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：并发竞态
 
-配置 ssub79：阈值 67 %，掩码 0x857E，频率 123 kHz，接口 PWM，电流 346 mA，步长 29 B。 对照 ssub79：样本 88 份；接口 GPIO；时钟 78 MHz；电压 2.4 V；掩码 0xC79C；阈值 84 %；主题 并发竞态。 对照 ssub79：掩码 0xF292；阈值 78 %；步长 9 KB；样本 78 组；校验 0xDAC3。
+配置 ssub79：阈值 67 %，掩码 0x857E，频率 123 kHz，接口 PWM，电流 346 mA，步长 29 B。对照 ssub79：样本 88 份；接口 GPIO；时钟 78 MHz；电压 2.4 V；掩码 0xC79C；阈值 84 %；主题并发竞态。对照 ssub79：掩码 0xF292；阈值 78 %；步长 9 KB；样本 78 组；校验 0xDAC3。
 
 ## 适用范围与核验口径（nkeqyx）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 ssub79：时钟 16 MHz，阈值 63 %，步长 41 KB，样本 29 条，超时 411 ms。 基线 ssub79：步长 40 KB，频率 503 kHz，电压 3.1 V，超时 383 ms。 示例 ssub79：时钟 11 MHz，步长 24 B，阈值 55 %，温度 54 °C，掩码 0xC79C。
+归档 ssub79：时钟 16 MHz，阈值 63 %，步长 41 KB，样本 29 条，超时 411 ms。基线 ssub79：步长 40 KB，频率 503 kHz，电压 3.1 V，超时 383 ms。示例 ssub79：时钟 11 MHz，步长 24 B，阈值 55 %，温度 54 °C，掩码 0xC79C。
 
 ## 核心要点（8 条）（nkeqyx）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-005） |
 | `git diff --unified=0 -- src/ \| head -125` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-005） |
 
-核对 ssub79：电压 3.4 V，频率 282 kHz，电流 105 mA，时钟 111 MHz，重试 8 次，掩码 0x9E27。 记录 ssub79：电流 551 mA；电压 2.7 V；偏移 0xEFEB；掩码 0x94CB。 复核 ssub79：功率 457 mW，时钟 185 MHz，电压 3.6 V，电流 425 mA，接口 CAN。
+核对 ssub79：电压 3.4 V，频率 282 kHz，电流 105 mA，时钟 111 MHz，重试 8 次，掩码 0x9E27。记录 ssub79：电流 551 mA；电压 2.7 V；偏移 0xEFEB；掩码 0x94CB。复核 ssub79：功率 457 mW，时钟 185 MHz，电压 3.6 V，电流 425 mA，接口 CAN。
 
 ```python
 # 主题：并发竞态（D07-new-005）
@@ -139,27 +138,31 @@ def test_review_concurrency_race(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090CC / 88 MHz / 214 ms / 3.2 V / 65% / 268 KB / R06-D07 / E0525 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090CC / 88 MHz / 214 ms / 3.2 V / 65% / 268 KB / E0525 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nkeqyx）
 
-验收 ssub79：阈值 76 %，掩码 0x857E，重试 6 轮，超时 383 ms，时钟 42 MHz。 归档 ssub79：阈值 63 %，偏移 0x2156，功率 343 mW，校验 0x8FE5。 验收 ssub79：步长 63 KB；电压 2.7 V；频率 292 kHz；时钟 215 MHz；命令 git diff --unified=0。
+验收 ssub79：阈值 76 %，掩码 0x857E，重试 6 轮，超时 383 ms，时钟 42 MHz。归档 ssub79：阈值 63 %，偏移 0x2156，功率 343 mW，校验 0x8FE5。验收 ssub79：步长 63 KB；电压 2.7 V；频率 292 kHz；时钟 215 MHz；命令 git diff --unified=0。
 
-跟踪 ssub79：频率 704 kHz；校验 0x8BC0；总线 PWM；样本 63 份。 基线 ssub79：电流 116 mA，总线 ADC，掩码 0x7F99，阈值 63 %，电压 2.8 V。 口径 ssub79：电流 410 mA；频率 359 kHz；电压 3.4 V；偏移 0xEF7A；掩码 0xC79C。
+跟踪 ssub79：频率 704 kHz；校验 0x8BC0；总线 PWM；样本 63 份。基线 ssub79：电流 116 mA，总线 ADC，掩码 0x7F99，阈值 63 %，电压 2.8 V。口径 ssub79：电流 410 mA；频率 359 kHz；电压 3.4 V；偏移 0xEF7A；掩码 0xC79C。
 
-配置 ssub79：偏移 0x889A；样本 62 条；温度 58 °C；电压 3.2 V；阈值 87 %。 配置 ssub79：超时 225 ms，功率 864 mW，校验 0xD6CF，偏移 0xEF7A。 样例 ssub79：校验 0xC5D9；总线 DMA；样本 15 条；接口 UART；电压 2.2 V；时钟 131 MHz。 记录 ssub79：电压 2.3 V；时钟 31 MHz；步长 17 B；电流 870 mA；接口 PWM；重试 7 轮。 口径 ssub79：样本 25 份、温度 81 °C、步长 5 KB、超时 552 ms。
+配置 ssub79：偏移 0x889A；样本 62 条；温度 58 °C；电压 3.2 V；阈值 87 %。配置 ssub79：超时 225 ms，功率 864 mW，校验 0xD6CF，偏移 0xEF7A。样例 ssub79：校验 0xC5D9；总线 DMA；样本 15 条；接口 UART；电压 2.2 V；时钟 131 MHz。记录 ssub79：电压 2.3 V；时钟 31 MHz；步长 17 B；电流 870 mA；接口 PWM；重试 7 轮。口径 ssub79：样本 25 份、温度 81 °C、步长 5 KB、超时 552 ms。
 
 ## 关联阅读（nkeqyx）
 
-- R06 配套深化页：[r06-deepen-005-concurrency-race.md](r06-deepen-005-concurrency-race.md)
-- 同模块 R06 关联页（D07-new-007）：[r06-007-license-sbom.md](r06-007-license-sbom.md)
+- 配套深化页：[r06-deepen-005-concurrency-race.md](r06-deepen-005-concurrency-race.md)
+- 同模块关联页（D07-new-007）：[r06-007-license-sbom.md](r06-007-license-sbom.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nkeqyx）
 
-口径 ssub79：温度 21 °C；样本 106 份；偏移 0xEFEB；时钟 19 MHz；总线 PWM。 记录 ssub79：掩码 0xF292；重试 1 次；总线 I2C；电流 666 mA。 基线 ssub79：校验 0xC5D9；样本 87 组；功率 659 mW；阈值 59 %。 配置 ssub79：步长 56 KB，功率 100 mW，阈值 94 %，掩码 0x94CB，电压 1.8 V。 提醒 ssub79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发竞态」记录不符以官方最新页面为准。 核对 ssub79：记录 D07-new-005 的主题为「并发竞态」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 ssub79：温度 21 °C；样本 106 份；偏移 0xEFEB；时钟 19 MHz；总线 PWM。记录 ssub79：掩码 0xF292；重试 1 次；总线 I2C；电流 666 mA。基线 ssub79：校验 0xC5D9；样本 87 组；功率 659 mW；阈值 59 %。配置 ssub79：步长 56 KB，功率 100 mW，阈值 94 %，掩码 0x94CB，电压 1.8 V。提醒 ssub79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发竞态」记录不符以官方最新页面为准。核对 ssub79：记录 D07-new-005 的主题为「并发竞态」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-004-security-review](./r06-004-security-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：句柄与内存泄漏](./r06-006-leak-handle.md)

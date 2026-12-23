@@ -1,12 +1,10 @@
 ---
 title: "深化：Cursor 的测试门禁、失败回退与许可核验"
-description: "Cursor 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "cursor", "deepen"]
+description: "Cursor 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cursor"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-005-cursor.md"
 fact_card: true
 official_page: "https://docs.cursor.com/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Cursor 的测试门禁、失败回退与许可核验
+# Cursor 的测试门禁、失败回退与许可核验
 
-验收 bacf13：功率 754 mW，样本 17 组，接口 I2C，时钟 63 MHz，校验 0x52A0，偏移 0xE372。 复核 bacf13：步长 26 KB，总线 GPIO，超时 572 ms，重试 2 轮，样本 24 组，电压 2.2 V；主题 Cursor 的测试门禁、失败回退与许可核验。 基线 bacf13：功率 429 mW、接口 GPIO、频率 637 kHz、步长 36 B。
+验收 bacf13：功率 754 mW，样本 17 组，接口 I2C，时钟 63 MHz，校验 0x52A0，偏移 0xE372。复核 bacf13：步长 26 KB，总线 GPIO，超时 572 ms，重试 2 轮，样本 24 组，电压 2.2 V；主题 Cursor 的测试门禁、失败回退与许可核验。基线 bacf13：功率 429 mW、接口 GPIO、频率 637 kHz、步长 36 B。
 
 ## 适用范围与核验口径（jnoero）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 bacf13：掩码 0x4A3F、步长 26 B、时钟 70 MHz、频率 458 kHz、阈值 92 %、超时 96 ms。 验收 bacf13：电压 3.2 V，超时 145 ms，接口 ADC，时钟 152 MHz。 核对 bacf13：电压 2.8 V；重试 8 次；阈值 72 %；步长 46 B；时钟 182 MHz；功率 307 mW。
+验收 bacf13：掩码 0x4A3F、步长 26 B、时钟 70 MHz、频率 458 kHz、阈值 92 %、超时 96 ms。验收 bacf13：电压 3.2 V，超时 145 ms，接口 ADC，时钟 152 MHz。核对 bacf13：电压 2.8 V；重试 8 次；阈值 72 %；步长 46 B；时钟 182 MHz；功率 307 mW。
 
 ## 核心要点（8 条）（jnoero）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 50 ms / 核验日期：2026-12-17）（D01-deepen-005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（ADC / 57 ms / 核验日期：2026-12-17）（D01-deepen-005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（DMA / 64 ms / 核验日期：2026-12-17）（D01-deepen-005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 71 ms / 核验日期：2026-12-17）（D01-deepen-005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 71 ms / 核验日期：2026-12-17）（D01-deepen-005）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 78 ms / 核验日期：2026-12-17）（D01-deepen-005）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（PWM / 85 ms / 核验日期：2026-12-17）（D01-deepen-005）
 
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-005） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-005） |
 
-记录 bacf13：功率 321 mW、步长 10 KB、校验 0xEE63、电压 3.6 V、偏移 0x864F。 记录 bacf13：电流 93 mA、接口 PWM、偏移 0xFC22、校验 0x9864、重试 3 轮。 复核 bacf13：掩码 0x4A3F；接口 CAN；频率 304 kHz；功率 201 mW。
+记录 bacf13：功率 321 mW、步长 10 KB、校验 0xEE63、电压 3.6 V、偏移 0x864F。记录 bacf13：电流 93 mA、接口 PWM、偏移 0xFC22、校验 0x9864、重试 3 轮。复核 bacf13：掩码 0x4A3F；接口 CAN；频率 304 kHz；功率 201 mW。
 
 ```markdown
 # Cursor 规则文件（D01-deepen-005）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007054 / 72 MHz / 94 ms / 3.4 V / 69% / 148 KB / R06-D01 / E0249 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007054 / 72 MHz / 94 ms / 3.4 V / 69% / 148 KB / E0249 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jnoero）
 
-复核 bacf13：掩码 0x4A3F，步长 11 B，超时 316 ms，总线 GPIO，电流 897 mA。 对照 bacf13：掩码 0x4A3F；时钟 80 MHz；总线 GPIO；校验 0x9864；接口 DMA。 记录 bacf13：电压 1.9 V，时钟 111 MHz，功率 319 mW，电流 849 mA；命令 cursor --version。
+复核 bacf13：掩码 0x4A3F，步长 11 B，超时 316 ms，总线 GPIO，电流 897 mA。对照 bacf13：掩码 0x4A3F；时钟 80 MHz；总线 GPIO；校验 0x9864；接口 DMA。记录 bacf13：电压 1.9 V，时钟 111 MHz，功率 319 mW，电流 849 mA；命令 cursor --version。
 
-跟踪 bacf13：校验 0x5A9A；接口 DMA；超时 308 ms；电流 383 mA；样本 17 份；温度 74 °C。 复核 bacf13：温度 69 °C，频率 278 kHz，总线 SPI，样本 99 份。 口径 bacf13：电压 2.2 V；偏移 0xF9C4；功率 610 mW；接口 I2C；时钟 186 MHz。
+跟踪 bacf13：校验 0x5A9A；接口 DMA；超时 308 ms；电流 383 mA；样本 17 份；温度 74 °C。复核 bacf13：温度 69 °C，频率 278 kHz，总线 SPI，样本 99 份。口径 bacf13：电压 2.2 V；偏移 0xF9C4；功率 610 mW；接口 I2C；时钟 186 MHz。
 
-记录 bacf13：电压 3.5 V、校验 0x48BC、频率 44 kHz、功率 782 mW、掩码 0x7601。 示例 bacf13：阈值 66 %；时钟 209 MHz；校验 0xEE63；步长 63 B；接口 I2C；样本 32 份。 对照 bacf13：步长 22 KB，功率 731 mW，时钟 132 MHz，接口 SPI，总线 DMA。 示例 bacf13：功率 711 mW；偏移 0xF9C4；掩码 0xA5C0；频率 591 kHz。 口径 bacf13：总线 UART；样本 90 份；温度 19 °C；超时 244 ms。
+记录 bacf13：电压 3.5 V、校验 0x48BC、频率 44 kHz、功率 782 mW、掩码 0x7601。示例 bacf13：阈值 66 %；时钟 209 MHz；校验 0xEE63；步长 63 B；接口 I2C；样本 32 份。对照 bacf13：步长 22 KB，功率 731 mW，时钟 132 MHz，接口 SPI，总线 DMA。示例 bacf13：功率 711 mW；偏移 0xF9C4；掩码 0xA5C0；频率 591 kHz。口径 bacf13：总线 UART；样本 90 份；温度 19 °C；超时 244 ms。
 
 ## 关联阅读（jnoero）
 
-- R06 基础页：[r06-005-cursor.md](r06-005-cursor.md)
-- 同模块 R06 关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
+- 基础页：[r06-005-cursor.md](r06-005-cursor.md)
+- 同模块关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 usk84：样本 33 条，阈值 90%，超时 211 ms，校验 0x0655，UART 总线 47 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 usk84：样本 89 条，阈值 86%，超时 166 ms，校验 0x07D0，DMA 总线 113 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 usk84：样本 57 条，阈值 84%，超时 387 ms，校验 0x00AF，ADC 总线 95 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 usk84：样本 96 条，阈值 64%，超时 164 ms，校验 0x0579，UART 总线 226 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 usk84：样本 58 条，阈值 92%，超时 440 ms，校验 0x07E3，PWM 总线 126 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 usk84：样本 33 条，阈值 90%，超时 211 ms，校验 0x0655，UART 总线 47 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 usk84：样本 89 条，阈值 86%，超时 166 ms，校验 0x07D0，DMA 总线 113 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 usk84：样本 57 条，阈值 84%，超时 387 ms，校验 0x00AF，ADC 总线 95 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 usk84：样本 96 条，阈值 64%，超时 164 ms，校验 0x0579，UART 总线 226 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 usk84：样本 58 条，阈值 92%，超时 440 ms，校验 0x07E3，PWM 总线 126 MHz，主题 Cursor 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jnoero）
 
-记录 bacf13：电压 2.8 V，接口 UART，步长 32 KB，重试 2 次，偏移 0x864F。 跟踪 bacf13：阈值 91 %、校验 0x48BC、接口 GPIO、超时 540 ms。 核对 bacf13：样本 59 组；时钟 11 MHz；接口 GPIO；温度 88 °C；总线 SPI；重试 1 轮。 对照 bacf13：步长 5 B、时钟 99 MHz、电压 2.5 V、功率 835 mW。 提醒 bacf13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cursor 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 bacf13：记录 D01-deepen-005 的主题为「Cursor 的测试门禁、失败回退与许可核验」，命令 cursor --version 的退出码与原始输出需一并归档。
+记录 bacf13：电压 2.8 V，接口 UART，步长 32 KB，重试 2 次，偏移 0x864F。跟踪 bacf13：阈值 91 %、校验 0x48BC、接口 GPIO、超时 540 ms。核对 bacf13：样本 59 组；时钟 11 MHz；接口 GPIO；温度 88 °C；总线 SPI；重试 1 轮。对照 bacf13：步长 5 B、时钟 99 MHz、电压 2.5 V、功率 835 mW。提醒 bacf13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cursor 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 bacf13：记录 D01-deepen-005 的主题为「Cursor 的测试门禁、失败回退与许可核验」，命令 cursor --version 的退出码与原始输出需一并归档。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[GitHub Copilot CLI 的测试门禁、失败回退与许可核验](./r06-deepen-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Windsurf 的测试门禁、失败回退与许可核验](./r06-deepen-006-windsurf.md)

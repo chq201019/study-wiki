@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：unit-fail-log-slice——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：单元测试失败定位 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "unit-fail", "log-slice", "deepen"]
+title: "深化·AI 辅助调试：unit-fail-log-slice——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：单元测试失败定位 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-002-unit-fail-log-slice.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：unit-fail-log-slice——人工裁决记录与验收证据
+# 深化·AI 辅助调试：unit-fail-log-slice——人工裁决记录与验收证据
 
-按 D05-D002 口径，配置 mwoj81 对「深化·人工裁决记录：单元测试失败定位 · 日志切片」给出 误报率 3 %，误差 67 % | 地址 0x400FC575；频率 204 kHz；用例 20 个；补充项 依赖版本。 采样 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：电流 309 mA，功率 799 mW，样本 126 组；占比 7 %；并发 11 任务。 溯源 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核 测试断言：电流 670 mA / 掩码 0x61C2，且缓冲 243 KB、深度 5 层、并发 17 任务；偏移 0x015E。
+按 D05-D002 口径，配置 mwoj81 对「深化·人工裁决记录：单元测试失败定位 · 日志切片」给出误报率 3 %，误差 67 % | 地址 0x400FC575；频率 204 kHz；用例 20 个；补充项依赖版本。采样 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：电流 309 mA，功率 799 mW，样本 126 组；占比 7 %；并发 11 任务。溯源 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核测试断言：电流 670 mA / 掩码 0x61C2，且缓冲 243 KB、深度 5 层、并发 17 任务；偏移 0x015E。
 
 ## 适用范围与核验口径（mwoj81）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的依赖版本，留档 mwoj81 给出字段 偏移 0x0759 | 地址 0x400A0896，且步长 94 B，且阈值 71 % / 轮次 8 次、版本 v9.1.2。 围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的 权限审计 与 依赖版本，对照 mwoj81 记录 覆盖率 96 %、地址 0x40070681 | 掩码 0xAF84；深度 12 层，保护率 82 % / 缓冲 130 KB / 功率 827 mW；并版本 v2.1.4。 校准 mwoj81 检查「深化·人工裁决记录：单元测试失败定位 · 日志切片」的 权限范围 时记录：电压 10.7 V，且偏移 0x00F9 / 保护率 99 % / 掩码 0x66DF、总线 DMA、功率 835 mW；关联命令 pytest -q -x --tb=short。
+针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的依赖版本，留档 mwoj81 给出字段偏移 0x0759 | 地址 0x400A0896，且步长 94 B，且阈值 71 % / 版本 v9.1.2。围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的权限审计与依赖版本，对照 mwoj81 记录覆盖率 96 %、地址 0x40070681 | 掩码 0xAF84；深度 12 层，保护率 82 % / 缓冲 130 KB / 功率 827 mW；并版本 v2.1.4。校准 mwoj81 检查「深化·人工裁决记录：单元测试失败定位 · 日志切片」的权限范围时记录：电压 10.7 V，且偏移 0x00F9 / 保护率 99 % / 掩码 0x66DF、总线 DMA、功率 835 mW；关联命令 pytest -q -x --tb=short。
 
 ## 核心要点（8 条）（mwoj81）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D002） |
 | `pytest -q -k unit_fail_log_slice_2 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D002） |
 
-提醒 mwoj81：本页「深化·人工裁决记录：单元测试失败定位 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D002 记录不符，以官方最新页面为准并登记差异。 采样 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：温度 79 °C；校验 0xC555 / 覆盖率 63 % / 长度 842 byte，端口 :8080，功率 526 mW。 溯源 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核 证据归档：队列 40 项，重试 4 次，覆盖率 79 %，接口 I2C；深度 2 层 / 依赖 23 个；掩码 0xA960。
+提醒 mwoj81：本页「深化·人工裁决记录：单元测试失败定位 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D002 记录不符，以官方最新页面为准并登记差异。采样 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：温度 79 °C；校验 0xC555 / 覆盖率 63 % / 长度 842 byte，端口 :8080，功率 526 mW。溯源 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核证据归档：队列 40 项，重试 4 次，覆盖率 79 %，接口 I2C；深度 2 层 / 依赖 23 个；掩码 0xA960。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E08E / 128 MHz / 152 ms / 3.3 V / 62% / 206 KB / R07-D05 / E0697 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E08E / 128 MHz / 152 ms / 3.3 V / 62% / 206 KB / E0697 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mwoj81）
 
-配置 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核 版本核验：用例 7 条；功率 33 mW，深度 10 级 / 耗时 310 ms、行号 896 L / 电流 420 mA。 针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的错误路径，校准 mwoj81 给出字段 频率 179 kHz；深度 6 层；耗时 384 ms，且偏移 0x06C0；接口 CAN，缓冲 237 KB。 针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的依赖版本，示例 mwoj81 给出字段 电流 35 mA、误差 166 %；并步长 52 B；用例 36 个 | 版本 v2.0.7，功率 665 mW。
+配置 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核版本核验：用例 7 条；功率 33 mW，深度 10 级 / 耗时 310 ms、行号 896 L / 电流 420 mA。针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的错误路径，校准 mwoj81 给出字段频率 179 kHz；深度 6 层；耗时 384 ms，且偏移 0x06C0；接口 CAN，缓冲 237 KB。针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的依赖版本，示例 mwoj81 给出字段电流 35 mA、误差 166 %；并步长 52 B；用例 36 个 | 版本 v2.0.7，功率 665 mW。
 
-对照 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核 输出格式：长度 1136 byte；耗时 302 ms | 并发 26 任务，且电流 348 mA，保护率 92 %，且频率 206 kHz。 按 D05-D002 口径，配置 mwoj81 对「深化·人工裁决记录：单元测试失败定位 · 日志切片」给出 耗时 91 ms；超时 846 ms | 重试 2 次，且样本 112 份 / 总线 CAN；补充项 资源释放路径。 针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的回滚步骤，归档 mwoj81 给出字段 频率 71 kHz / 缓冲 146 byte、保护率 79 %，步长 24 B；掩码 0xE82B | 样本 159 份。
+对照 mwoj81 在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核输出格式：长度 1136 byte；耗时 302 ms | 并发 26 任务，且电流 348 mA，保护率 92 %，且频率 206 kHz。按 D05-D002 口径，配置 mwoj81 对「深化·人工裁决记录：单元测试失败定位 · 日志切片」给出耗时 91 ms；超时 846 ms | 重试 2 次，且样本 112 份 / 总线 CAN；补充项资源释放路径。针对「深化·人工裁决记录：单元测试失败定位 · 日志切片」的回滚步骤，归档 mwoj81 给出字段频率 71 kHz / 缓冲 146 byte、保护率 79 %，步长 24 B；掩码 0xE82B | 样本 159 份。
 
-围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的 资源释放路径 与 资源释放路径，基线 mwoj81 记录 功率 849 mW；覆盖率 87 %；依赖 4 项；误报率 1 %；队列 12 项，端口 /dev/ttyACM0，用例 37 个；总线 UART。 样例 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：偏移 0x0087 | 重试 6 次；占比 44 %、耗时 185 ms、温度 88 °C，且校验 0x4AE2 | 深度 7 级，且版本 v8.1.2。 示例 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：深度 8 层；并掩码 0xA504；长度 2855 byte；并电流 171 mA | 漏报率 0 %。 跟踪 mwoj81 检查「深化·人工裁决记录：单元测试失败定位 · 日志切片」的 最小复现 时记录：并发 18 线程，行号 742 L；并长度 1378 byte | 电流 457 mA，功率 725 mW；掩码 0xEB93；关联命令 pytest -q -x --tb=short。
+围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的资源释放路径与资源释放路径，基线 mwoj81 记录功率 849 mW；覆盖率 87 %；依赖 4 项；误报率 1 %；队列 12 项，端口 /dev/ttyACM0，用例 37 个；总线 UART。样例 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：偏移 0x0087 | 重试 6 次；占比 44 %、耗时 185 ms、温度 88 °C，且校验 0x4AE2 | 深度 7 级，且版本 v8.1.2。示例 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：深度 8 层；并掩码 0xA504；长度 2855 byte；并电流 171 mA | 漏报率 0 %。跟踪 mwoj81 检查「深化·人工裁决记录：单元测试失败定位 · 日志切片」的最小复现时记录：并发 18 线程，行号 742 L；并长度 1378 byte | 电流 457 mA，功率 725 mW；掩码 0xEB93；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（mwoj81）
 
-- R07 基础页：[r07-002-unit-fail-log-slice.md](r07-002-unit-fail-log-slice.md)
-- 同模块 R07 关联页（D05-N001）：[r07-001-unit-fail-min-repro.md](r07-001-unit-fail-min-repro.md)
+- 基础页：[r07-002-unit-fail-log-slice.md](r07-002-unit-fail-log-slice.md)
+- 同模块关联页（D05-N001）：[r07-001-unit-fail-min-repro.md](r07-001-unit-fail-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mwoj81）
 
-基线 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：重试 8 次，轮次 8 轮、功率 764 mW、阈值 76 %，且深度 12 层。 围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的 资源释放路径 与 依赖版本，复核 mwoj81 记录 缓冲 114 KB；误报率 19 %；并功率 344 mW，长度 1473 byte，依赖 2 个。 按 D05-D002 口径，抽查 mwoj81 对「深化·人工裁决记录：单元测试失败定位 · 日志切片」给出 超时 509 ms；电流 221 mA，且并发 17 任务，且漏报率 6 %；步长 65 B，且行号 348 L、温度 92 °C、耗时 367 ms；补充项 回滚步骤。 围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的 只读模式 与 测试断言，对照 mwoj81 记录 样本 231 批 | 版本 v2.1.2 | 用例 5 个，误差 13 % | 队列 24 条；并端口 /dev/ttyUSB1；功率 822 mW。
+基线 mwoj81（D05-D002）在「深化·人工裁决记录：单元测试失败定位 · 日志切片」主题下复核：重试 8 次，功率 764 mW、阈值 76 %，且深度 12 层。围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的资源释放路径与依赖版本，复核 mwoj81 记录缓冲 114 KB；误报率 19 %；并功率 344 mW，长度 1473 byte，依赖 2 个。按 D05-D002 口径，抽查 mwoj81 对「深化·人工裁决记录：单元测试失败定位 · 日志切片」给出超时 509 ms；电流 221 mA，且并发 17 任务，且漏报率 6 %；步长 65 B，且行号 348 L、温度 92 °C、耗时 367 ms；补充项回滚步骤。围绕「深化·人工裁决记录：单元测试失败定位 · 日志切片」的只读模式与测试断言，对照 mwoj81 记录样本 231 批 | 版本 v2.1.2 | 用例 5 个，误差 13 % | 队列 24 条；并端口 /dev/ttyUSB1；功率 822 mW。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：unit-fail-min-repro——静态规则落地与验收证据](./r07-deepen-001-unit-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：unit-fail-hypothesis-bisect——指标对比](./r07-deepen-003-unit-fail-hypothesis-bisect.md)

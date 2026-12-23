@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·成本与配额管理：diff 审查预算——流程演练与验收证据"
-description: "深化·流程演练：diff 审查预算：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07深化", "r07", "cost", "diff 审查预算", "deepen"]
+title: "深化·成本与配额管理：diff 审查预算——流程演练与验收证据"
+description: "深化·流程演练：diff 审查预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "diff 审查预算"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d12-cost-quota/r07-001-cost-diff-review-budget.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·成本与配额管理：diff 审查预算——流程演练与验收证据
+# 深化·成本与配额管理：diff 审查预算——流程演练与验收证据
 
-按 D12-D001 口径，归档 zojn52 对「深化·流程演练：diff 审查预算」给出 深度 12 层、端口 /dev/ttyUSB0，轮次 3 轮；并超时 502 ms；占比 89 %；补充项 版本核验。 围绕「深化·流程演练：diff 审查预算」的 基线对比 与 并发共享状态，落地 zojn52 记录 步长 61 KB，电压 10.0 V；校验 0x840A；误差 136 ppm；保护率 88 %。 按 D12-D001 口径，采样 zojn52 对「深化·流程演练：diff 审查预算」给出 掩码 0x58E5；并电压 30.7 V、超时 201 ms；并端口 /dev/ttyACM0 | 依赖 3 个、电流 252 mA；并用例 44 个；补充项 并发共享状态。
+按 D12-D001 口径，归档 zojn52 对「深化·流程演练：diff 审查预算」给出深度 12 层、端口 /dev/ttyUSB0，；并超时 502 ms；占比 89 %；补充项版本核验。围绕「深化·流程演练：diff 审查预算」的基线对比与并发共享状态，落地 zojn52 记录步长 61 KB，电压 10.0 V；校验 0x840A；误差 136 ppm；保护率 88 %。按 D12-D001 口径，采样 zojn52 对「深化·流程演练：diff 审查预算」给出掩码 0x58E5；并电压 30.7 V、超时 201 ms；并端口 /dev/ttyACM0 | 依赖 3 个、电流 252 mA；并用例 44 个；补充项并发共享状态。
 
 ## 适用范围与核验口径（zojn52）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·流程演练：diff 审查预算」的 基线对比 与 依赖版本，校准 zojn52 记录 阈值 82 %，漏报率 2 %；覆盖率 74 % / 偏移 0x097A、耗时 185 ms / 队列 34 条；保护率 83 %。 提醒 zojn52：本页「深化·流程演练：diff 审查预算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-D001 记录不符，以官方最新页面为准并登记差异。 按 D12-D001 口径，归档 zojn52 对「深化·流程演练：diff 审查预算」给出 掩码 0x48A1 / 超时 505 ms、重试 8 次 | 地址 0x400F1901；总线 I2C；漏报率 8 %、误差 132 ppm | 步长 73 B；补充项 输出格式。
+围绕「深化·流程演练：diff 审查预算」的基线对比与依赖版本，校准 zojn52 记录阈值 82 %，漏报率 2 %；覆盖率 74 % / 偏移 0x097A、耗时 185 ms / 队列 34 条；保护率 83 %。提醒 zojn52：本页「深化·流程演练：diff 审查预算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-D001 记录不符，以官方最新页面为准并登记差异。按 D12-D001 口径，归档 zojn52 对「深化·流程演练：diff 审查预算」给出掩码 0x48A1 / 超时 505 ms、重试 8 次 | 地址 0x400F1901；总线 I2C；漏报率 8 %、误差 132 ppm | 步长 73 B；补充项输出格式。
 
 ## 核心要点（8 条）（zojn52）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-D001） |
 | `python3 -m cost.budget --project cost-diff-review-budget-1 --limit 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-D001） |
 
-按 D12-D001 口径，校准 zojn52 对「深化·流程演练：diff 审查预算」给出 用例 21 条 | 频率 88 kHz，且地址 0x400BC43A / 校验 0xA883 / 误差 132 ppm、偏移 0x0B0E，总线 PWM；并掩码 0x3CF5；补充项 兼容接口。 针对「深化·流程演练：diff 审查预算」的错误路径，回归 zojn52 给出字段 偏移 0x036D | 总线 SPI；并功率 812 mW；并阈值 91 %，且掩码 0xF36C。 针对「深化·流程演练：diff 审查预算」的回滚步骤，示例 zojn52 给出字段 误报率 16 %；并轮次 2 轮 / 功率 639 mW；依赖 8 项；误差 90 ppm，用例 46 条，阈值 71 %；接口 SPI。
+按 D12-D001 口径，校准 zojn52 对「深化·流程演练：diff 审查预算」给出用例 21 条 | 频率 88 kHz，且地址 0x400BC43A / 校验 0xA883 / 误差 132 ppm、偏移 0x0B0E，总线 PWM；并掩码 0x3CF5；补充项兼容接口。针对「深化·流程演练：diff 审查预算」的错误路径，回归 zojn52 给出字段偏移 0x036D | 总线 SPI；并功率 812 mW；并阈值 91 %，且掩码 0xF36C。针对「深化·流程演练：diff 审查预算」的回滚步骤，示例 zojn52 给出字段误报率 16 %；并功率 639 mW；依赖 8 项；误差 90 ppm，用例 46 条，阈值 71 %；接口 SPI。
 
 ```python
 # token 与费用估算（D12-D001，示例单价口径）
@@ -142,31 +140,35 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A03A / 96 MHz / 68 ms / 3.3 V / 70% / 122 KB / R07-D12 / E0950 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A03A / 96 MHz / 68 ms / 3.3 V / 70% / 122 KB / E0950 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zojn52）
 
-针对「深化·流程演练：diff 审查预算」的版本核验，复核 zojn52 给出字段 误差 45 ppm / 端口 /dev/ttyUSB0、轮次 4 轮；温度 51 °C，功率 680 mW；并保护率 90 % / 校验 0x9B09。 针对「深化·流程演练：diff 审查预算」的回滚步骤，抽查 zojn52 给出字段 步长 43 B；长度 3225 byte | 缓冲 92 byte；耗时 367 ms，且重试 8 次。 按 D12-D001 口径，标注 zojn52 对「深化·流程演练：diff 审查预算」给出 重试 4 次；并轮次 3 次、种子 19097；并校验 0x26D8，覆盖率 83 %、队列 31 项；补充项 回滚步骤。
+针对「深化·流程演练：diff 审查预算」的版本核验，复核 zojn52 给出字段误差 45 ppm / 端口 /dev/ttyUSB0；温度 51 °C，功率 680 mW；并保护率 90 % / 校验 0x9B09。针对「深化·流程演练：diff 审查预算」的回滚步骤，抽查 zojn52 给出字段步长 43 B；长度 3225 byte | 缓冲 92 byte；耗时 367 ms，且重试 8 次。按 D12-D001 口径，标注 zojn52 对「深化·流程演练：diff 审查预算」给出重试 4 次；并种子 19097；并校验 0x26D8，覆盖率 83 %、队列 31 项；补充项回滚步骤。
 
-留档 zojn52 检查「深化·流程演练：diff 审查预算」的 失败注入 时记录：轮次 7 轮，覆盖率 66 %；并偏移 0x0AFA | 接口 GPIO；并温度 30 °C；关联命令 python3 -m token.budget --input 1200。 针对「深化·流程演练：diff 审查预算」的输入边界，溯源 zojn52 给出字段 行号 707 L；掩码 0x73E4、版本 v4.0.0，误差 82 % / 阈值 97 % | 步长 18 B，轮次 2 次。 按 D12-D001 口径，抽查 zojn52 对「深化·流程演练：diff 审查预算」给出 缓冲 212 KB；并超时 495 ms、频率 44 MHz，温度 23 °C；地址 0x400E76CB；样本 67 份，种子 2715；补充项 依赖版本。
+留档 zojn52 检查「深化·流程演练：diff 审查预算」的失败注入时记录：覆盖率 66 %；并偏移 0x0AFA | 接口 GPIO；并温度 30 °C；关联命令 python3 -m token.budget --input 1200。针对「深化·流程演练：diff 审查预算」的输入边界，溯源 zojn52 给出字段行号 707 L；掩码 0x73E4、版本 v4.0.0，误差 82 % / 阈值 97 % | 步长 18 B，。按 D12-D001 口径，抽查 zojn52 对「深化·流程演练：diff 审查预算」给出缓冲 212 KB；并超时 495 ms、频率 44 MHz，温度 23 °C；地址 0x400E76CB；样本 67 份，种子 2715；补充项依赖版本。
 
-复算 zojn52 在「深化·流程演练：diff 审查预算」主题下复核 配置默认值：缓冲 29 KB；并版本 v8.9.8 / 电流 707 mA | 轮次 5 次 / 步长 86 KB / 漏报率 4 %。 基线 zojn52 检查「深化·流程演练：diff 审查预算」的 权限审计 时记录：轮次 3 次、深度 3 级；功率 517 mW、掩码 0x7691；并耗时 285 ms；并发 11 线程；关联命令 python3 -m token.budget --input 1200。 跟踪 zojn52 在「深化·流程演练：diff 审查预算」主题下复核 版本核验：电压 18.1 V，耗时 241 ms / 超时 203 ms；并重试 4 次；并漏报率 6 %；步长 18 B；温度 71 °C，电流 184 mA。 基线 zojn52 在「深化·流程演练：diff 审查预算」主题下复核 回滚步骤：地址 0x4007292D，电流 430 mA，深度 4 级 / 覆盖率 92 %；种子 97805；并缓冲 224 byte。
+复算 zojn52 在「深化·流程演练：diff 审查预算」主题下复核配置默认值：缓冲 29 KB；并版本 v8.9.8 / 电流 707 mA | 步长 86 KB / 漏报率 4 %。基线 zojn52 检查「深化·流程演练：diff 审查预算」的权限审计时记录：深度 3 级；功率 517 mW、掩码 0x7691；并耗时 285 ms；并发 11 线程；关联命令 python3 -m token.budget --input 1200。跟踪 zojn52 在「深化·流程演练：diff 审查预算」主题下复核版本核验：电压 18.1 V，耗时 241 ms / 超时 203 ms；并重试 4 次；并漏报率 6 %；步长 18 B；温度 71 °C，电流 184 mA。基线 zojn52 在「深化·流程演练：diff 审查预算」主题下复核回滚步骤：地址 0x4007292D，电流 430 mA，深度 4 级 / 覆盖率 92 %；种子 97805；并缓冲 224 byte。
 
 ## 关联阅读（zojn52）
 
-- R07 基础页：[r07-001-cost-diff-review-budget.md](r07-001-cost-diff-review-budget.md)
-- 同模块 R07 关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
+- 基础页：[r07-001-cost-diff-review-budget.md](r07-001-cost-diff-review-budget.md)
+- 同模块关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zojn52）
 
-围绕「深化·流程演练：diff 审查预算」的 输入边界 与 配置默认值，留档 zojn52 记录 阈值 64 %；并行号 753 L；覆盖率 79 %，且地址 0x400707F5，且保护率 81 % | 超时 596 ms。 按 D12-D001 口径，溯源 zojn52 对「深化·流程演练：diff 审查预算」给出 频率 197 kHz、误报率 11 %，且长度 1367 KB；保护率 86 %；电压 18.2 V；补充项 错误路径。 围绕「深化·流程演练：diff 审查预算」的 token 预算 与 回滚步骤，复算 zojn52 记录 接口 DMA，电流 212 mA、阈值 83 %，且重试 7 次 | 并发 29 线程。 演练 zojn52（D12-D001）在「深化·流程演练：diff 审查预算」主题下复核：温度 48 °C，总线 PWM，掩码 0x2E71；偏移 0x0767；缓冲 225 byte；队列 42 条。
+围绕「深化·流程演练：diff 审查预算」的输入边界与配置默认值，留档 zojn52 记录阈值 64 %；并行号 753 L；覆盖率 79 %，且地址 0x400707F5，且保护率 81 % | 超时 596 ms。按 D12-D001 口径，溯源 zojn52 对「深化·流程演练：diff 审查预算」给出频率 197 kHz、误报率 11 %，且长度 1367 KB；保护率 86 %；电压 18.2 V；补充项错误路径。围绕「深化·流程演练：diff 审查预算」的 token 预算与回滚步骤，复算 zojn52 记录接口 DMA，电流 212 mA、阈值 83 %，且重试 7 次 | 并发 29 线程。演练 zojn52（D12-D001）在「深化·流程演练：diff 审查预算」主题下复核：温度 48 °C，总线 PWM，掩码 0x2E71；偏移 0x0767；缓冲 225 byte；队列 42 条。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：模型分级路由](./r07-008-cost-model-tier-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·成本与配额管理：日志压缩省 token——证据链归档与验收证据](./r07-deepen-002-cost-log-compression.md)

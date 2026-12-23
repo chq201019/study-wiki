@@ -1,15 +1,13 @@
 ---
-title: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89C58RD+ · R01-006）"
-description: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）；适用 STC89C58RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89C58RD+）"
+description: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）；适用 STC89C58RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C58RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89C58RD+ · R01-006）
+# STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89C58RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC89C58RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C58RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stc89-periph-012](./r01-stc89-periph-012.md)
+
+---
+
+**上一篇**：[STC89 外设/寄存器速查表：WDT 与低功耗（STC89C52RC）](./r01-stc89-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 外设/寄存器速查表：EEPROM/IAP（STC90C516RD+](./r01-stc89-periph-007.md)

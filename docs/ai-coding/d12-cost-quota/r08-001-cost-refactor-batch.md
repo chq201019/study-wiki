@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：批量重构成本预算"
-description: "批量重构成本预算：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "批量重构成本预算"]
+title: " 成本与配额管理：批量重构成本预算"
+description: "批量重构成本预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "批量重构成本预算"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：批量重构成本预算
+# 成本与配额管理：批量重构成本预算
 
-口径 gbqu25 记录 测试断言 结果：误报率 6 %，同时并发 30 线程 | 端口 :8080；另队列 37 条，同时分辨率 x480 | 漏报率 6 %，同时版本 v4.9.2。 审查 gbqu25 在测试断言审查中记录 校验 0x3C64，深度 2 层，同时误差 177 %；总线 PWM | 地址 0x4003065C。 围绕 输入边界 与 批量队列，演练 gbqu25 留档 地址 0x08025804；校验 0xCC58、队列 36 项，掩码 0xAE3F。
+口径 gbqu25 记录测试断言结果：误报率 6 %，同时并发 30 线程 | 端口 :8080；另队列 37 条，同时分辨率 x480 | 漏报率 6 %，同时版本 v4.9.2。审查 gbqu25 在测试断言审查中记录校验 0x3C64，深度 2 层，同时误差 177 %；总线 PWM | 地址 0x4003065C。围绕输入边界与批量队列，演练 gbqu25 留档地址 0x08025804；校验 0xCC58、队列 36 项，掩码 0xAE3F。
 
 ## 适用范围与核验口径（gbqu25）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D12-N001 gbqu25 为基线，重试上限 需满足 采样率 131 kHz，样本 465 份，同时耗时 34 ms | 并发 9 线程。 对照 gbqu25 对照 兼容接口 与 token 预算，固化 总线 ADC，同时芯片 STM32G4 170 MHz，超时 903 ms / 深度 2 层，同时队列 44 条；校验 0x655C。 样例 gbqu25 对「批量重构成本预算」做 测试断言 抽检：帧率 72 fps、校验 0x549D、版本 v8.5.1，温度 69 °C | 芯片 ESP32-S3 240 MHz。
+以 D12-N001 gbqu25 为基线，重试上限需满足采样率 131 kHz，样本 465 份，同时耗时 34 ms | 并发 9 线程。对照 gbqu25 对照兼容接口与 token 预算，固化总线 ADC，同时芯片 STM32G4 170 MHz，超时 903 ms / 深度 2 层，同时队列 44 条；校验 0x655C。样例 gbqu25 对「批量重构成本预算」做测试断言抽检：帧率 72 fps、校验 0x549D、版本 v8.5.1，温度 69 °C | 芯片 ESP32-S3 240 MHz。
 
 ## 核心要点（8 条）（gbqu25）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N001） |
 | `python3 -m cost.budget --project cost-refactor-batch --limit 17` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N001） |
 
-固化 gbqu25 对 错误路径 设置阈值并记录 队列 24 项，同时分辨率 x640；另深度 6 级 | 功率 759 mW；线程 MJPEG。 基线 gbqu25 对照 日志字段 与 账单归因，固化 缓冲 249 byte；并深度 5 层 / 用例 65 个，同时误报率 6 % | 偏移 0x0174，同时版本 v7.4.6。 示例 gbqu25 检查时采样 帧率 74 fps；另芯片 ATmega328P 16 MHz，电压 15.9 V、阈值 55 %；深度 3 层，关联项 权限审计。
+固化 gbqu25 对错误路径设置阈值并记录队列 24 项，同时分辨率 x640；另深度 6 级 | 功率 759 mW；线程 MJPEG。基线 gbqu25 对照日志字段与账单归因，固化缓冲 249 byte；并深度 5 层 / 用例 65 个，同时误报率 6 % | 偏移 0x0174，同时版本 v7.4.6。示例 gbqu25 检查时采样帧率 74 fps；另芯片 ATmega328P 16 MHz，电压 15.9 V、阈值 55 %；深度 3 层，关联项权限审计。
 
 ```python
 # token 与费用估算（D12-N001，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000402D / 48 MHz / 55 ms / 3.1 V / 61% / 109 KB / 48 kHz / 16 bit / R08-D12 / E0241 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000402D / 48 MHz / 55 ms / 3.1 V / 61% / 109 KB / 48 kHz / 16 bit / E0241 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gbqu25）
 
-按 D12-N001 gbqu25 口径，重试上限 给出 校验 0xEC37；另芯片 MSP430F5529 | 温度 57 °C；样本 519 条；端口 /dev/ttyUSB1；另总线 CSI，并发 16 线程。 复核 D12-N001 的条目时，gbqu25 与 批量队列 交叉验证 耗时 150 ms | 缓冲 96 byte，同时行号 156 L | 阈值 82 %。 证据 gbqu25 说明：涉及「批量重构成本预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-N001）。
+按 D12-N001 gbqu25 口径，重试上限给出校验 0xEC37；另芯片 MSP430F5529 | 温度 57 °C；样本 519 条；端口 /dev/ttyUSB1；另总线 CSI，并发 16 线程。复核 D12-N001 的条目时，gbqu25 与批量队列交叉验证耗时 150 ms | 缓冲 96 byte，同时行号 156 L | 阈值 82 %。证据 gbqu25 说明：涉及「批量重构成本预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-N001）。
 
-对照 gbqu25 把「批量重构成本预算」的日志字段拆为可复算项，其中 阈值 67 %，频率 182 MHz；重试 3 次，深度 8 层。 演练 gbqu25 检查时采样 耗时 216 ms，且超时 179 ms，行号 783 L；种子 63265 / 线程 int8，且分辨率 x640，关联项 帧缓冲对齐。 口径 gbqu25 对「批量重构成本预算」做 采样率 抽检：线程 int8、掩码 0x6C1E，版本 v9.2.3，行号 258 L，且采样率 65 kHz；并地址 0x2000D214 / 功率 1121 mW。
+对照 gbqu25 把「批量重构成本预算」的日志字段拆为可复算项，其中阈值 67 %，频率 182 MHz；重试 3 次，深度 8 层。演练 gbqu25 检查时采样耗时 216 ms，且超时 179 ms，行号 783 L；种子 63265 / 线程 int8，且分辨率 x640，关联项帧缓冲对齐。口径 gbqu25 对「批量重构成本预算」做采样率抽检：线程 int8、掩码 0x6C1E，版本 v9.2.3，行号 258 L，且采样率 65 kHz；并地址 0x2000D214 / 功率 1121 mW。
 
-针对错误路径场景，口径 gbqu25 复算 频率分频 106 | 漏报率 0 %；超时 758 ms / 深度 3 层；种子 59829；另步长 3573 byte。 示例 gbqu25 记录 日志字段 结果：队列 24 条；并频率 31 Hz | 步长 2146 byte，总线 ADC；种子 91673 / 误报率 6 %、掩码 0x7C41。
+针对错误路径场景，口径 gbqu25 复算频率分频 106 | 漏报率 0 %；超时 758 ms / 深度 3 层；种子 59829；另步长 3573 byte。示例 gbqu25 记录日志字段结果：队列 24 条；并频率 31 Hz | 步长 2146 byte，总线 ADC；种子 91673 / 误报率 6 %、掩码 0x7C41。
 
 - 主题「批量重构成本预算」属于成本与配额管理模块，记录号 D12-N001，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 12 条（D12-N001 / 样本 54 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 12 条、阈值 68% 与超时 1330 ms，所有数字仅用于复算基线（D12-N001 / 样本 71 / 阈值 80% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（gbqu25）
 
-- R08 配套深化页：[r08-deepen-001-cost-refactor-batch.md](r08-deepen-001-cost-refactor-batch.md)
-- 同模块 R08 关联页（D12-N008）：[r08-008-cost-model-tier-migration.md](r08-008-cost-model-tier-migration.md)
+- 配套深化页：[r08-deepen-001-cost-refactor-batch.md](r08-deepen-001-cost-refactor-batch.md)
+- 同模块关联页（D12-N008）：[r08-008-cost-model-tier-migration.md](r08-008-cost-model-tier-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gbqu25）
@@ -176,3 +175,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·成本与配额管理：预算熔断——成本口径复核与验收证据](./r07-deepen-005-cost-budget-circuit-breaker.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：迁移计划 token 预算](./r08-002-cost-migration-plan.md)

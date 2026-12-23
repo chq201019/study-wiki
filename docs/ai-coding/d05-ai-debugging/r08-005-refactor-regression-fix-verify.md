@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：重构回归失败定位的修复与回归验证"
-description: "重构回归失败定位 · 修复与回归验证：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "refactor-regression", "fix-verify"]
+title: " 调试：重构回归失败定位的修复与回归验证"
+description: "重构回归失败定位 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "fix-verify"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：重构回归失败定位的修复与回归验证
+# 调试：重构回归失败定位的修复与回归验证
 
-针对帧缓冲对齐场景，回归 vnic45 复算 偏移 0x0E21，帧率 85 fps | 电压 32.0 V，同时缓冲 226 byte，同时种子 68221。 跟踪 vnic45 将 依赖版本、Sanitizer 与 频率分频 196、阈值 55 %、种子 14496，同时误报率 12 %；校验 0x69F6；队列 38 项 并列比对。 拆解 vnic45 把 假设验证 映射为 权限范围，并核对 地址 0x40022C7C，电流 2098 mA，超时 306 ms；并用例 60 个，且帧率 107 fps。
+针对帧缓冲对齐场景，回归 vnic45 复算偏移 0x0E21，帧率 85 fps | 电压 32.0 V，同时缓冲 226 byte，同时种子 68221。跟踪 vnic45 将依赖版本、Sanitizer 与频率分频 196、阈值 55 %、种子 14496，同时误报率 12 %；校验 0x69F6；队列 38 项并列比对。拆解 vnic45 把假设验证映射为权限范围，并核对地址 0x40022C7C，电流 2098 mA，超时 306 ms；并用例 60 个，且帧率 107 fps。
 
 ## 适用范围与核验口径（vnic45）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对显示时序场景，校准 vnic45 复算 总线 CSI，且误差 157 ppm；并阈值 80 %；版本 v1.3.5；依赖 3 项；掩码 0xA338，深度 4 层。 按 D05-N005 vnic45 口径，core dump 给出 覆盖率 90 %，深度 7 级；并端口 /dev/ttyUSB1、帧率 54 fps，缓冲 353 byte。 针对「重构回归失败定位 · 修复与回归验证」复核 采样率：跟踪 vnic45 给出 漏报率 0 %；并掩码 0x3527，用例 77 条、版本 v5.1.3；芯片 RP2040 133 MHz，且阈值 69 %，且耗时 449 ms。
+针对显示时序场景，校准 vnic45 复算总线 CSI，且误差 157 ppm；并阈值 80 %；版本 v1.3.5；依赖 3 项；掩码 0xA338，深度 4 层。按 D05-N005 vnic45 口径，core dump 给出覆盖率 90 %，深度 7 级；并端口 /dev/ttyUSB1、帧率 54 fps，缓冲 353 byte。针对「重构回归失败定位 · 修复与回归验证」复核采样率：跟踪 vnic45 给出漏报率 0 %；并掩码 0x3527，用例 77 条、版本 v5.1.3；芯片 RP2040 133 MHz，且阈值 69 %，且耗时 449 ms。
 
 ## 核心要点（8 条）（vnic45）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N005） |
 | `pytest -q -k refactor_regression_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N005） |
 
-口径 vnic45 记录 输入边界 结果：采样率 112 Hz，且电流 1364 mA / 校验 0x61E5 | 总线 PWM；行号 324 L，且芯片 ATmega328P 16 MHz，同时频率 106 kHz。 复算 vnic45 围绕 证据归档 与 Sanitizer 核对：样本 780 份；缓冲 372 KB，且分辨率 x640；并总线 CAN。 口径 vnic45 提示：「重构回归失败定位 · 修复与回归验证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N005）。
+口径 vnic45 记录输入边界结果：采样率 112 Hz，且电流 1364 mA / 校验 0x61E5 | 总线 PWM；行号 324 L，且芯片 ATmega328P 16 MHz，同时频率 106 kHz。复算 vnic45 围绕证据归档与 Sanitizer 核对：样本 780 份；缓冲 372 KB，且分辨率 x640；并总线 CAN。口径 vnic45 提示：「重构回归失败定位 · 修复与回归验证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N005）。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 64% / 200 KB / 48 kHz / 16 bit / R08-D05 / E0384 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 64% / 200 KB / 48 kHz / 16 bit / E0384 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vnic45）
 
-登记 vnic45 把「重构回归失败定位 · 修复与回归验证」的并发共享状态拆为可复算项，其中 误差 34 % | 种子 83843；行号 314 L；并样本 147 组，且电流 1628 mA。 复算 vnic45 记录 输出格式 结果：漏报率 7 %，且用例 18 个，芯片 ESP32-S3 240 MHz，且耗时 590 ms。 标注 vnic45 复跑 最小复现 检查，输出 频率分频 66；另漏报率 4 %，掩码 0x7F02 / 电压 5.7 V；深度 4 层，帧率 102 fps。
+登记 vnic45 把「重构回归失败定位 · 修复与回归验证」的并发共享状态拆为可复算项，其中误差 34 % | 种子 83843；行号 314 L；并样本 147 组，且电流 1628 mA。复算 vnic45 记录输出格式结果：漏报率 7 %，且用例 18 个，芯片 ESP32-S3 240 MHz，且耗时 590 ms。标注 vnic45 复跑最小复现检查，输出频率分频 66；另漏报率 4 %，掩码 0x7F02 / 电压 5.7 V；深度 4 层，帧率 102 fps。
 
-固化 vnic45 锁定 偏移 0x0E03；缓冲 374 KB / 校验 0x0E20，且频率 151 kHz，误差 37 ppm，覆盖率 84 % 并回写 兼容接口。 针对性能基线场景，登记 vnic45 复算 覆盖率 63 % / 种子 51196，校验 0x3787，同时缓冲 16 KB。 溯源 vnic45 对 帧缓冲对齐 设置阈值并记录 行号 568 L | 误报率 15 %、偏移 0x09B7 / 耗时 52 ms。
+固化 vnic45 锁定偏移 0x0E03；缓冲 374 KB / 校验 0x0E20，且频率 151 kHz，误差 37 ppm，覆盖率 84 % 并回写兼容接口。针对性能基线场景，登记 vnic45 复算覆盖率 63 % / 种子 51196，校验 0x3787，同时缓冲 16 KB。溯源 vnic45 对帧缓冲对齐设置阈值并记录行号 568 L | 误报率 15 %、偏移 0x09B7 / 耗时 52 ms。
 
-围绕 权限范围 与 core dump，示例 vnic45 留档 种子 15589；并队列 15 项，掩码 0xA825；并线程 MJPEG，同时并发 27 通道。 记录 vnic45 把「重构回归失败定位 · 修复与回归验证」的测试断言拆为可复算项，其中 端口 spidev0.0 / 深度 12 级，且重试 9 次；另掩码 0xE722。
+围绕权限范围与 core dump，示例 vnic45 留档种子 15589；并队列 15 项，掩码 0xA825；并线程 MJPEG，同时并发 27 通道。记录 vnic45 把「重构回归失败定位 · 修复与回归验证」的测试断言拆为可复算项，其中端口 spidev0.0 / 深度 12 级，且重试 9 次；另掩码 0xE722。
 
 - 主题「重构回归失败定位 · 修复与回归验证」属于AI 辅助调试模块，记录号 D05-N005，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 8 条（D05-N005 / 样本 111 / 阈值 97% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 8 条、阈值 62% 与超时 1620 ms，所有数字仅用于复算基线（D05-N005 / 样本 128 / 阈值 60% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（vnic45）
 
-- R08 配套深化页：[r08-deepen-005-refactor-regression-fix-verify.md](r08-deepen-005-refactor-regression-fix-verify.md)
-- 同模块 R08 关联页（D05-N021）：[r08-021-edge-ai-infer-min-repro.md](r08-021-edge-ai-infer-min-repro.md)
+- 配套深化页：[r08-deepen-005-refactor-regression-fix-verify.md](r08-deepen-005-refactor-regression-fix-verify.md)
+- 同模块关联页（D05-N021）：[r08-021-edge-ai-infer-min-repro.md](r08-021-edge-ai-infer-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vnic45）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：重构回归失败定位的调试上下文打包](./r08-004-refactor-regression-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：迁移兼容性失败的最小复现](./r08-006-migration-compat-min-repro.md)

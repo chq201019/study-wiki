@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Augment Code 的重构迁移任务、沙箱与批量门禁"
-description: "Augment Code 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "augment-code"]
+title: " 代理实战：Augment Code 的重构迁移任务、沙箱与批量门禁"
+description: "Augment Code 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "augment-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Augment Code 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Augment Code 的重构迁移任务、沙箱与批量门禁
 
-示例 cahs51 检查时采样 频率分频 125 | 行号 699 L，且样本 788 帧；功率 1699 mW；另重试 4 轮；芯片 nRF52840 64 MHz，关联项 权限范围。 按 D04-N022 cahs51 口径，hooks 门禁 给出 线程 int8 | 电压 33.7 V，种子 14755；超时 601 ms / 缓冲 373 byte；并校验 0x5C1D。 在帧缓冲对齐步骤中，口径 cahs51 先固定 队列 49 项，行号 257 L；另采样率 98 kHz；另频率分频 56 再登记 批量重构。
+示例 cahs51 检查时采样频率分频 125 | 行号 699 L，且样本 788 帧；功率 1699 mW；另重试 4 轮；芯片 nRF52840 64 MHz，关联项权限范围。按 D04-N022 cahs51 口径，hooks 门禁给出线程 int8 | 电压 33.7 V，种子 14755；超时 601 ms / 缓冲 373 byte；并校验 0x5C1D。在帧缓冲对齐步骤中，口径 cahs51 先固定队列 49 项，行号 257 L；另采样率 98 kHz；另频率分频 56 再登记批量重构。
 
 ## 适用范围与核验口径（cahs51）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.augmentcode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 张量量化 与 非交互批量，配置 cahs51 留档 频率分频 245、样本 103 条，漏报率 6 % | 功率 1780 mW；分辨率 x240。 提醒 cahs51：本页「Augment Code 的重构迁移任务、权限沙箱与批量门禁」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N022 记录不符，以官方最新页面为准并登记差异。 复核 D04-N022 的条目时，cahs51 与 diff 输出 交叉验证 步长 1704 KB；重试 6 轮；并芯片 MSP430F5529 | 温度 85 °C；并电流 606 mA；另样本 12 条。
+围绕张量量化与非交互批量，配置 cahs51 留档频率分频 245、样本 103 条，漏报率 6 % | 功率 1780 mW；分辨率 x240。提醒 cahs51：本页「Augment Code 的重构迁移任务、权限沙箱与批量门禁」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N022 记录不符，以官方最新页面为准并登记差异。复核 D04-N022 的条目时，cahs51 与 diff 输出交叉验证步长 1704 KB；重试 6 轮；并芯片 MSP430F5529 | 温度 85 °C；并电流 606 mA；另样本 12 条。
 
 ## 核心要点（8 条）（cahs51）
 
@@ -38,8 +37,8 @@ sources:
 2. 非交互重构审查需限制轮数与超时：`augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68`，输出只写入 reports/ 目录（DMA / 109 ms / 0x0F4D / E0197 / 核验日期：2026-12-17）（D04-N022）
 3. 配置文件位置为 .augment/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（USB / 116 ms / 0x0A95 / E0202 / 核验日期：2026-12-17）（D04-N022）
 4. 工具接入点为 MCP 集成；MCP 或扩展配置设置为只读并限制参数范围（CAN / 123 ms / 0x0D73 / E0207 / 核验日期：2026-12-17）（D04-N022）
-5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（SDIO / 130 ms / 0x0559 / E0212 / 核验日期：2026-12-17）（D04-N022）
-6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 137 ms / 0x013D / E0217 / 核验日期：2026-12-17）（D04-N022）
+5. 门禁能力为上下文引擎；对外部命令与写入操作保留审批与审计事件（SDIO / 130 ms / 0x0559 / E0212 / 核验日期：2026-12-17）（D04-N022）
+6. 许可口径为闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 137 ms / 0x013D / E0217 / 核验日期：2026-12-17）（D04-N022）
 7. 重构任务上下文预算设为 16000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PDM / 144 ms / 0x0C93 / E0222 / 核验日期：2026-12-17）（D04-N022）
 8. 失败回退：停用自动写权限，保留 reports/augment-code.diff 与审计日志，由人工确认是否回滚（SDIO / 151 ms / 0x07B2 / E0227 / 核验日期：2026-12-17）（D04-N022）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/augment-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N022） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N022） |
 
-登记 cahs51 复跑 只读模式 检查，输出 并发 13 任务；分辨率 x320，且行号 185 L；校验 0x1D21；用例 55 条；电流 1021 mA。 复核 D04-N022 的条目时，cahs51 与 超时上限 交叉验证 地址 0x4003ED98 | 缓冲 464 byte，帧率 49 fps / 步长 2237 B；采样率 85 kHz | 深度 6 层，且并发 32 通道。 验收 cahs51 在回滚步骤审查中记录 偏移 0x0A6D，且耗时 356 ms；帧率 9 fps；芯片 RP2040 133 MHz；另频率分频 176。
+登记 cahs51 复跑只读模式检查，输出并发 13 任务；分辨率 x320，且行号 185 L；校验 0x1D21；用例 55 条；电流 1021 mA。复核 D04-N022 的条目时，cahs51 与超时上限交叉验证地址 0x4003ED98 | 缓冲 464 byte，帧率 49 fps / 步长 2237 B；采样率 85 kHz | 深度 6 层，且并发 32 通道。验收 cahs51 在回滚步骤审查中记录偏移 0x0A6D，且耗时 356 ms；帧率 9 fps；芯片 RP2040 133 MHz；另频率分频 176。
 
 ```markdown
 # Augment Code 规则文件（D04-N022）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（cahs51）
 
 - **事实 1：** 工具名称：Augment Code；形态：IDE/CLI；CLI 入口：augment；核验日期 2026-12-17（0x0A2B / 0x40002BDC / 57 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 100 MHz / 102 mA / 312 mW / 97 ppm / 17 °C / 5 bit / 300 byte / 296 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N022）
-- **事实 2：** 非交互命令示例：augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x0391 / 0x4000AE38 / 70 ms / 2.1 V / USB / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 101 MHz / 105 mA / 319 mW / 98 ppm / 22 °C / 6 bit / 301 byte / 297 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N022）
+- **事实 2：** 非交互命令示例：augment --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x0391 / 0x4000AE38 / 70 ms / 2.1 V / USB / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 101 MHz / 105 mA / 319 mW / 98 ppm / 22 °C / 6 bit / 301 byte / 297 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N022）
 - **事实 3：** 配置文件：.augment/rules；权限拒绝项包含 .env、rm 与 curl（0x04E2 / 0x40020CF0 / 83 ms / 2.2 V / USB / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 102 MHz / 108 mA / 326 mW / 99 ppm / 27 °C / 7 bit / 302 byte / 298 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N022）
 - **事实 4：** MCP/扩展接入：MCP 集成；只读模式优先，输入参数由 JSON Schema 校验（0x0C6F / 0x4002148C / 96 ms / 2.3 V / DSI / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 103 MHz / 111 mA / 333 mW / 100 ppm / 32 °C / 8 bit / 303 byte / 299 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N022）
 - **事实 5：** 审查门禁：上下文引擎；JUnit 报告写入 reports/augment-code.xml（0x09D0 / 0x400006E4 / 109 ms / 2.4 V / CSI / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 104 MHz / 114 mA / 340 mW / 101 ppm / 37 °C / 9 bit / 304 byte / 300 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N022）
@@ -147,32 +146,31 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C094 / 112 MHz / 158 ms / 3.1 V / 78% / 212 KB / 48 kHz / 16 bit / R08-D04 / E0363 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C094 / 112 MHz / 158 ms / 3.1 V / 78% / 212 KB / 48 kHz / 16 bit / E0363 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cahs51）
 
-复核 D04-N022 的条目时，cahs51 与 只读模式 交叉验证 误差 13 %，总线 DMA、耗时 352 ms；另掩码 0x9788；用例 40 个；功率 1385 mW；电流 795 mA。 针对显示时序场景，标注 cahs51 复算 并发 17 线程、超时 379 ms；另误差 129 %；误报率 20 %、线程 int8；行号 724 L；并电压 21.7 V。 回归 cahs51 围绕 并发共享状态 与 超时上限 核对：频率分频 61；分辨率 x240，漏报率 3 %，误报率 1 %。
+复核 D04-N022 的条目时，cahs51 与只读模式交叉验证误差 13 %，总线 DMA、耗时 352 ms；另掩码 0x9788；用例 40 个；功率 1385 mW；电流 795 mA。针对显示时序场景，标注 cahs51 复算并发 17 线程、超时 379 ms；另误差 129 %；误报率 20 %、线程 int8；行号 724 L；并电压 21.7 V。回归 cahs51 围绕并发共享状态与超时上限核对：频率分频 61；分辨率 x240，漏报率 3 %，误报率 1 %。
 
-落地 cahs51 记录 日志字段 结果：漏报率 3 %，覆盖率 68 %、误报率 10 % | 版本 v3.3.2；另频率 32 Hz。 针对权限审计场景，核对 cahs51 复算 频率分频 180；步长 2162 byte / 超时 518 ms，同时线程 S16_LE，深度 4 级 / 漏报率 1 %；掩码 0xED33。 核对 D04-N022 cahs51 的 权限范围 结论：总线 I2S | 地址 0x4005809C，线程 YUYV；并发 7 通道，深度 2 层。
+落地 cahs51 记录日志字段结果：漏报率 3 %，覆盖率 68 %、误报率 10 % | 版本 v3.3.2；另频率 32 Hz。针对权限审计场景，核对 cahs51 复算频率分频 180；步长 2162 byte / 超时 518 ms，同时线程 S16_LE，深度 4 级 / 漏报率 1 %；掩码 0xED33。核对 D04-N022 cahs51 的权限范围结论：总线 I2S | 地址 0x4005809C，线程 YUYV；并发 7 通道，深度 2 层。
 
-记录 cahs51 对照 采样率 与 批量重构，固化 线程 PCM；另分辨率 x480；并总线 SPI，同时频率 48 Hz / 芯片 STM32G4 170 MHz、并发 24 通道，频率分频 11。 标注 cahs51 在性能基线审查中记录 掩码 0x413C、线程 int8，且阈值 46 %，漏报率 1 %。
+记录 cahs51 对照采样率与批量重构，固化线程 PCM；另分辨率 x480；并总线 SPI，同时频率 48 Hz / 芯片 STM32G4 170 MHz、并发 24 通道，频率分频 11。标注 cahs51 在性能基线审查中记录掩码 0x413C、线程 int8，且阈值 46 %，漏报率 1 %。
 
-- 本页记录 D04-N022 的 编辑器与 CLI 代理实战 工具事实卡，工具 Augment Code 属于 IDE/CLI 形态，CLI 入口为 augment，样本 8 条（D04-N022 / 样本 112 / 阈值 83% / 核验日期：2026-12-17）。
+- 本页记录 D04-N022 的编辑器与 CLI 代理实战工具事实卡，工具 Augment Code 属于 IDE/CLI 形态，CLI 入口为 augment，样本 8 条（D04-N022 / 样本 112 / 阈值 83% / 核验日期：2026-12-17）。
 - 执行时使用 `augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68` 做只读重构审查，并在配置 .augment/rules 中限制读写与网络权限（D04-N022 / 样本 129 / 阈值 90% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 8 条、阈值 84%（D04-N022 / 样本 146 / 阈值 97% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N022 / 样本 163 / 阈值 60% / 核验日期：2026-12-17）。
 
 ## 关联阅读（cahs51）
 
-- R08 原位补强原页：[workflow.mdx](../workflow.mdx)
-- 同模块 R08 关联页（D04-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 同模块关联页（D04-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cahs51）
@@ -182,3 +180,7 @@ assert event["network"] is False and event["read_only"] is True
 - Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Sourcegraph Amp 的重构迁移任务、沙箱与批量门禁](./r08-021-sourcegraph-amp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Trae 的重构迁移任务、沙箱与批量门禁](./r08-023-trae.md)

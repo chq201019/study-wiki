@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 模块接线速查表：DHT22/DHT11（Orange Pi 3 LTS (H6) · R01-007）"
-description: "全志 H3/H6/A64/D1 模块接线速查表：DHT22/DHT11；适用 Orange Pi 3 LTS (H6) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 模块接线速查表：DHT22/DHT11（Orange Pi 3 LTS (H6)）"
+description: "全志 H3/H6/A64/D1 模块接线速查表：DHT22/DHT11；适用 Orange Pi 3 LTS (H6) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Orange Pi 3 LTS (H6) / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 模块接线速查表：DHT22/DHT11（Orange Pi 3 LTS (H6) · R01-007）
+# 全志 H3/H6/A64/D1 模块接线速查表：DHT22/DHT11（Orange Pi 3 LTS (H6)）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Orange Pi 3 LTS (H6)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Orange Pi 3 LTS (H6)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 引脚与总线排查片段（R01）
+# 全志 H3/H6/A64/D1 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-本页聚焦 全志 H3/H6/A64/D1 的「DHT22/DHT11」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Orange Pi 3 LTS (H6) 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦全志 H3/H6/A64/D1 的「DHT22/DHT11」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Orange Pi 3 LTS (H6) 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：Adafruit Python 库；读间隔；实时性要求 Linux 非硬实时。
 - 边界条件：3.3V；地址 0x76/0x77。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「DHT22/DHT11」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「DHT22/DHT11」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「DHT22/DHT11」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-allwinner-wiring-004](./r01-allwinner-wiring-004.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 模块接线速查表：HC-SR04（Orange Pi PC (H3](./r01-allwinner-wiring-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 模块接线速查表：SG90/MG996R 舵机（Pine64 A6](./r01-allwinner-wiring-008.md)

@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：协议状态机 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：协议状态机：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "state"]
+title: "规格驱动测试设计：协议状态机的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：协议状态机：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "state"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：协议状态机 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：协议状态机的从需求条目到可执行断言与追踪矩阵
 
-基线 jybq12：步长 7 KB，超时 315 ms，功率 269 mW，时钟 60 MHz，温度 80 °C。 记录 jybq12：校验 0xA7C0；功率 745 mW；接口 CAN；总线 I2C；重试 3 轮；主题 规格驱动测试设计：协议状态机。 基线 jybq12：重试 5 轮、阈值 72 %、校验 0xF170、总线 I2C、偏移 0xD50A。
+基线 jybq12：步长 7 KB，超时 315 ms，功率 269 mW，时钟 60 MHz，温度 80 °C。记录 jybq12：校验 0xA7C0；功率 745 mW；接口 CAN；总线 I2C；重试 3 轮；主题规格驱动测试设计：协议状态机。基线 jybq12：重试 5 轮、阈值 72 %、校验 0xF170、总线 I2C、偏移 0xD50A。
 
 ## 适用范围与核验口径（zzijhu）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 jybq12：功率 823 mW，温度 86 °C，超时 52 ms，校验 0xD952，掩码 0x0E69，时钟 193 MHz。 跟踪 jybq12：功率 566 mW，温度 50 °C，校验 0xF170，样本 83 份，频率 679 kHz。 核对 jybq12：阈值 78 %；时钟 174 MHz；掩码 0x9D1F；偏移 0x6D37。
+配置 jybq12：功率 823 mW，温度 86 °C，超时 52 ms，校验 0xD952，掩码 0x0E69，时钟 193 MHz。跟踪 jybq12：功率 566 mW，温度 50 °C，校验 0xF170，样本 83 份，频率 679 kHz。核对 jybq12：阈值 78 %；时钟 174 MHz；掩码 0x9D1F；偏移 0x6D37。
 
 ## 核心要点（8 条）（zzijhu）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k state_machine` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-025） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-025） |
 
-示例 jybq12：电流 180 mA、阈值 58 %、功率 315 mW、频率 361 kHz、样本 74 条。 基线 jybq12：温度 60 °C；超时 154 ms；电压 3.6 V；掩码 0x59AD。 核对 jybq12：偏移 0x5907，超时 520 ms，阈值 70 %，频率 704 kHz。
+示例 jybq12：电流 180 mA、阈值 58 %、功率 315 mW、频率 361 kHz、样本 74 条。基线 jybq12：温度 60 °C；超时 154 ms；电压 3.6 V；掩码 0x59AD。核对 jybq12：偏移 0x5907，超时 520 ms，阈值 70 %，频率 704 kHz。
 
 ```gherkin
 # features/spec-state-machine.feature（协议状态机）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（zzijhu）
 
-- **事实 1：** 记录 D06-new-025：协议状态机 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x0D6A / 202 ms / 3.1 V / PWM / E0167 / 核验日期：2026-12-17）（D06-new-025）
+- **事实 1：** 记录 D06-new-025：协议状态机使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x0D6A / 202 ms / 3.1 V / PWM / E0167 / 核验日期：2026-12-17）（D06-new-025）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「协议状态机」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B4E / 215 ms / 3.2 V / I2C / E0170 / 核验日期：2026-12-17）（D06-new-025）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x04EF / 228 ms / 3.3 V / CAN / E0173 / 核验日期：2026-12-17）（D06-new-025）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x06EC / 241 ms / 3.4 V / UART / E0176 / 核验日期：2026-12-17）（D06-new-025）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000907C / 88 MHz / 134 ms / 3.2 V / 66% / 188 KB / R06-D06 / E0666 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000907C / 88 MHz / 134 ms / 3.2 V / 66% / 188 KB / E0666 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zzijhu）
 
-复核 jybq12：温度 28 °C，接口 SPI，偏移 0x9B69，样本 12 条，掩码 0x0E69。 复核 jybq12：偏移 0x5907、重试 5 轮、功率 635 mW、掩码 0x59AD、超时 311 ms、电流 381 mA。 对照 jybq12：超时 355 ms、接口 GPIO、频率 214 kHz、步长 26 KB、功率 139 mW、电流 334 mA；命令 pytest -q -k acceptance。
+复核 jybq12：温度 28 °C，接口 SPI，偏移 0x9B69，样本 12 条，掩码 0x0E69。复核 jybq12：偏移 0x5907、重试 5 轮、功率 635 mW、掩码 0x59AD、超时 311 ms、电流 381 mA。对照 jybq12：超时 355 ms、接口 GPIO、频率 214 kHz、步长 26 KB、功率 139 mW、电流 334 mA；命令 pytest -q -k acceptance。
 
-归档 jybq12：电流 463 mA；功率 699 mW；超时 291 ms；掩码 0x59AD；时钟 206 MHz。 样例 jybq12：掩码 0x32A4，阈值 80 %，偏移 0x9B69，接口 DMA。 核对 jybq12：步长 61 KB；校验 0x0B0A；温度 64 °C；电流 897 mA。
+归档 jybq12：电流 463 mA；功率 699 mW；超时 291 ms；掩码 0x59AD；时钟 206 MHz。样例 jybq12：掩码 0x32A4，阈值 80 %，偏移 0x9B69，接口 DMA。核对 jybq12：步长 61 KB；校验 0x0B0A；温度 64 °C；电流 897 mA。
 
-示例 jybq12：电压 3.0 V、校验 0x0B0A、温度 81 °C、时钟 224 MHz、掩码 0x0E69。 配置 jybq12：校验 0xA7C0，总线 PWM，阈值 77 %，重试 7 次，样本 86 份，功率 562 mW。 核对 jybq12：重试 7 轮，温度 70 °C，阈值 89 %，电流 621 mA。 示例 jybq12：电流 126 mA，偏移 0x311B，总线 GPIO，时钟 127 MHz，步长 53 B，频率 636 kHz。 示例 jybq12：接口 UART、温度 35 °C、时钟 14 MHz、电压 3.3 V、掩码 0x0E69、频率 643 kHz。
+示例 jybq12：电压 3.0 V、校验 0x0B0A、温度 81 °C、时钟 224 MHz、掩码 0x0E69。配置 jybq12：校验 0xA7C0，总线 PWM，阈值 77 %，重试 7 次，样本 86 份，功率 562 mW。核对 jybq12：重试 7 轮，温度 70 °C，阈值 89 %，电流 621 mA。示例 jybq12：电流 126 mA，偏移 0x311B，总线 GPIO，时钟 127 MHz，步长 53 B，频率 636 kHz。示例 jybq12：接口 UART、温度 35 °C、时钟 14 MHz、电压 3.3 V、掩码 0x0E69、频率 643 kHz。
 
 ## 关联阅读（zzijhu）
 
-- R06 配套深化页：[r06-deepen-025-d06-spec-state-machine.md](r06-deepen-025-d06-spec-state-machine.md)
-- 同模块 R06 关联页（D06-new-083）：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
+- 配套深化页：[r06-deepen-025-d06-spec-state-machine.md](r06-deepen-025-d06-spec-state-machine.md)
+- 同模块关联页（D06-new-083）：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 pmg59：样本 87 条，阈值 81%，超时 129 ms，校验 0x0D4D，PWM 总线 95 MHz，主题 规格驱动测试设计：协议状态机，核验日期 2026-12-17。 记录 pmg59：样本 62 条，阈值 83%，超时 265 ms，校验 0x0F07，PWM 总线 39 MHz，主题 规格驱动测试设计：协议状态机，核验日期 2026-12-17。
+记录 pmg59：样本 87 条，阈值 81%，超时 129 ms，校验 0x0D4D，PWM 总线 95 MHz，主题规格驱动测试设计：协议状态机，核验日期 2026-12-17。记录 pmg59：样本 62 条，阈值 83%，超时 265 ms，校验 0x0F07，PWM 总线 39 MHz，主题规格驱动测试设计：协议状态机，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zzijhu）
 
-基线 jybq12：步长 46 KB，校验 0x0B0A，电流 48 mA，超时 83 ms，时钟 122 MHz，阈值 63 %。 样例 jybq12：接口 ADC、样本 57 条、电压 3.5 V、步长 62 B、电流 630 mA、功率 216 mW。 验收 jybq12：校验 0xA7C0；频率 222 kHz；步长 31 B；功率 855 mW；接口 ADC；超时 593 ms。 示例 jybq12：功率 606 mW，掩码 0xD7CA，电压 3.5 V，频率 755 kHz，接口 UART，样本 15 组。 提醒 jybq12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：协议状态机」记录不符以官方最新页面为准。 核对 jybq12：记录 D06-new-025 的主题为「规格驱动测试设计：协议状态机」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
+基线 jybq12：步长 46 KB，校验 0x0B0A，电流 48 mA，超时 83 ms，时钟 122 MHz，阈值 63 %。样例 jybq12：接口 ADC、样本 57 条、电压 3.5 V、步长 62 B、电流 630 mA、功率 216 mW。验收 jybq12：校验 0xA7C0；频率 222 kHz；步长 31 B；功率 855 mW；接口 ADC；超时 593 ms。示例 jybq12：功率 606 mW，掩码 0xD7CA，电压 3.5 V，频率 755 kHz，接口 UART，样本 15 组。提醒 jybq12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：协议状态机」记录不符以官方最新页面为准。核对 jybq12：记录 D06-new-025 的主题为「规格驱动测试设计：协议状态机」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计：寄存器映射的从需求条目到可执行断言与追踪矩阵](./r06-024-d06-spec-register-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：CLI 退出码的从需求条目到可执行断言与追踪矩阵](./r06-026-d06-spec-cli-exit-codes.md)

@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：评测任务集设计"
-description: "评测任务集设计：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "eval", "round/r07", "r07-原位深化"]
+description: "评测任务集设计：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -15,16 +14,11 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d19-evaluation-improvement/r07-007-eval-annotation-agreement.md"
-r07_block: "D19-I01"
 ---
 
 # 评测与持续改进：评测任务集设计
 
-验收 gcth12：时钟 223 MHz，掩码 0xF8D8，电流 287 mA，总线 I2C，频率 680 kHz。 配置 gcth12：偏移 0x00C2，校验 0x5681，样本 46 份，时钟 8 MHz，总线 ADC；主题 评测任务集设计。 基线 gcth12：掩码 0x2C93、步长 50 KB、电流 466 mA、重试 8 次、总线 PWM。
+验收 gcth12：时钟 223 MHz，掩码 0xF8D8，电流 287 mA，总线 I2C，频率 680 kHz。配置 gcth12：偏移 0x00C2，校验 0x5681，样本 46 份，时钟 8 MHz，总线 ADC；主题评测任务集设计。基线 gcth12：掩码 0x2C93、步长 50 KB、电流 466 mA、重试 8 次、总线 PWM。
 
 ## 适用范围与核验口径（tcmznh）
 
@@ -38,7 +32,7 @@ r07_block: "D19-I01"
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 gcth12：阈值 85 %；温度 19 °C；总线 CAN；频率 524 kHz。 口径 gcth12：重试 4 次；步长 60 KB；温度 62 °C；接口 I2C；频率 434 kHz。 示例 gcth12：步长 34 KB；电流 164 mA；频率 566 kHz；功率 673 mW；电压 2.7 V；接口 GPIO。
+配置 gcth12：阈值 85 %；温度 19 °C；总线 CAN；频率 524 kHz。口径 gcth12：重试 4 次；步长 60 KB；温度 62 °C；接口 I2C；频率 434 kHz。示例 gcth12：步长 34 KB；电流 164 mA；频率 566 kHz；功率 673 mW；电压 2.7 V；接口 GPIO。
 
 ## 核心要点（8 条）（tcmznh）
 
@@ -61,7 +55,7 @@ r07_block: "D19-I01"
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-001） |
 | `promptfoo eval -c eval_eval-set-design.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-001） |
 
-验收 gcth12：电流 680 mA、温度 94 °C、步长 60 KB、样本 72 组、时钟 113 MHz、功率 621 mW。 对照 gcth12：总线 UART；样本 39 条；阈值 68 %；步长 4 KB；时钟 74 MHz；功率 591 mW。 样例 gcth12：电流 892 mA、样本 39 组、接口 CAN、功率 722 mW。
+验收 gcth12：电流 680 mA、温度 94 °C、步长 60 KB、样本 72 组、时钟 113 MHz、功率 621 mW。对照 gcth12：总线 UART；样本 39 条；阈值 68 %；步长 4 KB；时钟 74 MHz；功率 591 mW。样例 gcth12：电流 892 mA、样本 39 组、接口 CAN、功率 722 mW。
 
 ```yaml
 # 评测配置：评测任务集设计（D19-new-001）
@@ -154,35 +148,33 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0ED / 96 MHz / 247 ms / 3.3 V / 64% / 301 KB / R06-D19 / E0944 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0ED / 96 MHz / 247 ms / 3.3 V / 64% / 301 KB / E0944 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tcmznh）
 
-配置 gcth12：电流 452 mA；接口 SPI；超时 170 ms；总线 CAN。 验收 gcth12：总线 ADC，超时 342 ms，阈值 72 %，温度 86 °C，功率 208 mW，电流 208 mA。 记录 gcth12：校验 0x5D93；时钟 85 MHz；总线 I2C；重试 2 次；步长 43 KB；掩码 0xA54A；命令 promptfoo eval -c eval.yaml。
+配置 gcth12：电流 452 mA；接口 SPI；超时 170 ms；总线 CAN。验收 gcth12：总线 ADC，超时 342 ms，阈值 72 %，温度 86 °C，功率 208 mW，电流 208 mA。记录 gcth12：校验 0x5D93；时钟 85 MHz；总线 I2C；重试 2 次；步长 43 KB；掩码 0xA54A；命令 promptfoo eval -c eval.yaml。
 
-样例 gcth12：掩码 0x2C93、电流 257 mA、偏移 0x192D、电压 2.8 V、校验 0x6FDD。 配置 gcth12：重试 2 次，接口 GPIO，频率 595 kHz，样本 40 条，时钟 151 MHz，电压 2.0 V。 样例 gcth12：超时 49 ms；总线 CAN；校验 0x214D；功率 335 mW；偏移 0x8CD7。
+样例 gcth12：掩码 0x2C93、电流 257 mA、偏移 0x192D、电压 2.8 V、校验 0x6FDD。配置 gcth12：重试 2 次，接口 GPIO，频率 595 kHz，样本 40 条，时钟 151 MHz，电压 2.0 V。样例 gcth12：超时 49 ms；总线 CAN；校验 0x214D；功率 335 mW；偏移 0x8CD7。
 
-核对 gcth12：校验 0x5D93，电压 3.1 V，样本 82 条，温度 63 °C，电流 380 mA。 复核 gcth12：接口 CAN；时钟 218 MHz；偏移 0x192D；阈值 62 %。 验收 gcth12：掩码 0x2C93，超时 371 ms，电压 2.3 V，总线 SPI，阈值 80 %。 复核 gcth12：偏移 0x00C2，频率 377 kHz，电压 1.8 V，温度 43 °C。 核对 gcth12：偏移 0x00C2，时钟 230 MHz，电流 616 mA，掩码 0x3217，样本 17 份。
+核对 gcth12：校验 0x5D93，电压 3.1 V，样本 82 条，温度 63 °C，电流 380 mA。复核 gcth12：接口 CAN；时钟 218 MHz；偏移 0x192D；阈值 62 %。验收 gcth12：掩码 0x2C93，超时 371 ms，电压 2.3 V，总线 SPI，阈值 80 %。复核 gcth12：偏移 0x00C2，频率 377 kHz，电压 1.8 V，温度 43 °C。核对 gcth12：偏移 0x00C2，时钟 230 MHz，电流 616 mA，掩码 0x3217，样本 17 份。
 
 ## 关联阅读（tcmznh）
 
-- R06 配套深化页：[r06-deepen-001-eval-set-design.md](r06-deepen-001-eval-set-design.md)
-- 同模块 R06 关联页（D19-new-010）：[r06-010-upgrade-reeval.md](r06-010-upgrade-reeval.md)
+- 配套深化页：[r06-deepen-001-eval-set-design.md](r06-deepen-001-eval-set-design.md)
+- 同模块关联页（D19-new-010）：[r06-010-upgrade-reeval.md](r06-010-upgrade-reeval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tcmznh）
 
-样例 gcth12：功率 114 mW、超时 369 ms、重试 4 轮、偏移 0x86AA。 复核 gcth12：偏移 0x00C2，总线 GPIO，温度 34 °C，校验 0x0DC8。 复核 gcth12：校验 0x5D93，接口 I2C，频率 124 kHz，重试 3 次，电流 779 mA，温度 53 °C。 口径 gcth12：重试 7 次；掩码 0xF8D8；校验 0x214D；步长 6 KB。 提醒 gcth12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「评测任务集设计」记录不符以官方最新页面为准。 核对 gcth12：记录 D19-new-001 的主题为「评测任务集设计」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+样例 gcth12：功率 114 mW、超时 369 ms、重试 4 轮、偏移 0x86AA。复核 gcth12：偏移 0x00C2，总线 GPIO，温度 34 °C，校验 0x0DC8。复核 gcth12：校验 0x5D93，接口 I2C，频率 124 kHz，重试 3 次，电流 779 mA，温度 53 °C。口径 gcth12：重试 7 次；掩码 0xF8D8；校验 0x214D；步长 6 KB。提醒 gcth12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「评测任务集设计」记录不符以官方最新页面为准。核对 gcth12：记录 D19-new-001 的主题为「评测任务集设计」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D19-I01 · 标注一致性 的 R07 原位补强）
 
-按 D19-I01 口径，对照 loih07 对「标注一致性 的 R07 原位补强」给出 频率 15 kHz | 温度 15 °C；并版本 v8.8.6；并并发 14 线程；并深度 3 级，缓冲 206 KB；偏移 0x0A8C；补充项 日志字段。 按 D19-I01 口径，口径 loih07 对「标注一致性 的 R07 原位补强」给出 温度 10 °C；队列 62 项；并行号 712 L，且功率 303 mW | 频率 66 kHz；总线 SPI、掩码 0xE567；补充项 依赖版本。 针对「标注一致性 的 R07 原位补强」的错误路径，标注 loih07 给出字段 功率 366 mW；重试 6 次 / 阈值 69 %；种子 90241，深度 6 层。
 
 ### 适用范围与核验口径（loih07）
 
@@ -190,24 +182,14 @@ print(current)
 | --- | --- |
 | 记录编号 | D19-I01 |
 | 所属模块 | D19（评测与持续改进） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 评测与持续改进 |
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 loih07 在「标注一致性 的 R07 原位补强」主题下复核 资源释放路径：队列 33 条，且地址 0x400EB315，且种子 53711 / 频率 121 kHz，耗时 125 ms。 围绕「标注一致性 的 R07 原位补强」的 错误路径 与 错误路径，复算 loih07 记录 掩码 0xE13E，且依赖 24 项；并误差 79 ppm；步长 57 B；占比 56 %；种子 66680。 提醒 loih07：本页「标注一致性 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-I01 记录不符，以官方最新页面为准并登记差异。
 
 ### 核心要点（8 条）（loih07）
 
-1. 【标注一致性 的 R07 原位补强】评测任务集覆盖真实任务、边界任务与不可回答任务，固定版本与随机种子（记录 D19-I01）（UART / 88 ms / 0x075A / E0178 / 核验日期：2026-12-17）（D19-I01）
-2. 【标注一致性 的 R07 原位补强】自动评分用可执行断言或结构化规则，主观质量由多人评分并计算一致性（记录 D19-I01）（DMA / 95 ms / 0x07DE / E0183 / 核验日期：2026-12-17）（D19-I01）
-3. 【标注一致性 的 R07 原位补强】修复成功率统计必须区分修复前失败、修复后通过、回归失败与超时（记录 D19-I01）（ADC / 102 ms / 0x0AF8 / E0188 / 核验日期：2026-12-17）（D19-I01）
-4. 【标注一致性 的 R07 原位补强】工具版本或模型升级后先在评测集回归，对比通过率、成本与延迟再决定上线（记录 D19-I01）（I2C / 109 ms / 0x0A94 / E0193 / 核验日期：2026-12-17）（D19-I01）
-5. 【标注一致性 的 R07 原位补强】评测集划分演示示例与保留集，防止提示或规则过拟合到固定样本（记录 D19-I01）（ADC / 116 ms / 0x0377 / E0198 / 核验日期：2026-12-17）（D19-I01）
-6. 【标注一致性 的 R07 原位补强】失败复盘按根因分类：需求不清、上下文缺失、工具错误、模型幻觉与验证不足（记录 D19-I01）（UART / 123 ms / 0x0CA0 / E0203 / 核验日期：2026-12-17）（D19-I01）
-7. 【标注一致性 的 R07 原位补强】指标看板展示趋势、样本量与置信区间，避免只报单点数字（记录 D19-I01）（GPIO / 130 ms / 0x0633 / E0208 / 核验日期：2026-12-17）（D19-I01）
-8. 【标注一致性 的 R07 原位补强】评测结果回写到规则、模板与测试用例，形成可追踪的改进闭环（记录 D19-I01）（ADC / 137 ms / 0x0C98 / E0213 / 核验日期：2026-12-17）（D19-I01）
 
 ### 实战命令与代码（loih07）
 
@@ -219,12 +201,11 @@ print(current)
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-I01） |
 | `promptfoo eval -c eval_eval-annotation-agreement.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-I01） |
 
-标注 loih07（D19-I01）在「标注一致性 的 R07 原位补强」主题下复核：电流 784 mA，且功率 348 mW；温度 45 °C，且长度 1081 byte，电压 27.6 V；并发 16 线程。 按 D19-I01 口径，演练 loih07 对「标注一致性 的 R07 原位补强」给出 超时 485 ms；版本 v1.1.5 / 依赖 21 个；覆盖率 71 %，电流 772 mA、总线 SPI、并发 18 任务；并重试 1 次；补充项 回滚步骤。 对照 loih07（D19-I01）在「标注一致性 的 R07 原位补强」主题下复核：行号 670 L；漏报率 0 %，且队列 47 条，且种子 19757，缓冲 2 byte；功率 748 mW。
 
 ```yaml
-# 评测配置：标注一致性 的 R07 原位补强（D19-I01）
+# 评测配置：标注一致性 的 补充（D19-I01）
 prompts:
-  - "按验收清单回答：标注一致性 的 R07 原位补强"
+  - "按验收清单回答：标注一致性 的 补充"
 providers:
   - id: local-model
 tests:
@@ -263,7 +244,6 @@ print(current)
 
 ### 可核验事实清单（10 条）（loih07）
 
-- **事实 1：** 主题「标注一致性 的 R07 原位补强」：SWE-bench 以真实仓库 issue 的修复通过率衡量编码代理能力（0x0D2B / 131 ms / 2.4 V / PWM / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D19-I01）
 - **事实 2：** HumanEval 常用 pass@k 指标评估代码生成正确性（0x0D4F / 144 ms / 2.5 V / UART / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D19-I01）
 - **事实 3：** MTEB 覆盖检索、分类、聚类与语义相似度等多类 embedding 评测任务（0x0D1D / 157 ms / 2.6 V / CAN / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D19-I01）
 - **事实 4：** Ragas 使用 faithfulness、answer relevancy、context precision 与 context recall 等指标（0x076E / 170 ms / 2.7 V / I2C / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D19-I01）
@@ -311,29 +291,29 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003051 / 40 MHz / 91 ms / 3.4 V / 65% / 145 KB / R07-D19 / E0560 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003051 / 40 MHz / 91 ms / 3.4 V / 65% / 145 KB / E0560 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（loih07）
 
-验收 loih07 检查「标注一致性 的 R07 原位补强」的 失败注入 时记录：温度 30 °C / 队列 12 条 / 并发 15 任务；并地址 0x4003EFC7，且校验 0x73DC；关联命令 promptfoo eval -c r07_eval.yaml。 审查 loih07 检查「标注一致性 的 R07 原位补强」的 人工裁决 时记录：电流 191 mA；地址 0x40066105，阈值 91 %；误差 131 ppm；用例 16 条；耗时 411 ms；并种子 16151；关联命令 promptfoo eval -c r07_eval.yaml。 围绕「标注一致性 的 R07 原位补强」的 置信区间 与 兼容接口，留档 loih07 记录 依赖 9 个；误差 166 %；缓冲 118 byte | 电流 347 mA；并行号 863 L；温度 22 °C | 端口 /dev/ttyUSB1，并发 2 任务。
 
-复核 loih07 在「标注一致性 的 R07 原位补强」主题下复核 兼容接口：频率 106 MHz，超时 532 ms，偏移 0x0A75，误报率 7 %、端口 /dev/ttyUSB0。 针对「标注一致性 的 R07 原位补强」的输入边界，落地 loih07 给出字段 步长 80 B，样本 96 条；并超时 184 ms，且深度 12 层 | 行号 939 L；并地址 0x400BA624；占比 42 %。 示例 loih07（D19-I01）在「标注一致性 的 R07 原位补强」主题下复核：种子 36442，样本 82 份、误差 114 %；并漏报率 5 %、端口 /dev/ttyUSB1。
 
-验收 loih07 在「标注一致性 的 R07 原位补强」主题下复核 性能基线：队列 11 条 / 样本 161 条 | 掩码 0xB536、校验 0x0920；并步长 34 KB；并深度 6 层。 复核 loih07（D19-I01）在「标注一致性 的 R07 原位补强」主题下复核：重试 1 轮、偏移 0x028A | 样本 227 批；电压 34.0 V | 深度 7 级；误报率 9 %，总线 SPI。 按 D19-I01 口径，采样 loih07 对「标注一致性 的 R07 原位补强」给出 覆盖率 66 %，且电流 345 mA；队列 17 条 | 超时 152 ms，阈值 79 %；步长 64 KB、校验 0x358C，版本 v4.2.3；补充项 测试断言。 示例 loih07（D19-I01）在「标注一致性 的 R07 原位补强」主题下复核：并发 32 线程，且误差 69 ppm，功率 202 mW；超时 400 ms / 覆盖率 99 %。
 
 ### 关联阅读（loih07）
 
-- R07 对应新增页（D19-N007）：[r07-007-eval-annotation-agreement.md](r07-007-eval-annotation-agreement.md)
+- 对应新增页（D19-N007）：[r07-007-eval-annotation-agreement.md](r07-007-eval-annotation-agreement.md)
 
 ### 引用来源与核验（loih07）
 
-围绕「标注一致性 的 R07 原位补强」的 回滚步骤 与 测试断言，示例 loih07 记录 误报率 6 %、接口 USB / 占比 64 %；并深度 9 层；掩码 0x51E3，漏报率 0 %。 回归 loih07（D19-I01）在「标注一致性 的 R07 原位补强」主题下复核：误差 173 ppm；版本 v6.8.0 | 样本 74 条 / 总线 PWM；覆盖率 70 %。 验收 loih07 检查「标注一致性 的 R07 原位补强」的 测试断言 时记录：超时 595 ms；温度 12 °C、覆盖率 96 %；并轮次 7 次，且耗时 211 ms；步长 88 B；关联命令 promptfoo eval -c r07_eval.yaml。 审查 loih07 检查「标注一致性 的 R07 原位补强」的 并发共享状态 时记录：步长 57 B，覆盖率 85 %；掩码 0x1831；并电压 31.9 V，并发 11 线程、接口 ADC；队列 56 项；样本 207 条；关联命令 promptfoo eval -c r07_eval.yaml。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板——版本升级回归](./r05-deepen-012-eval-dashboard-upgrade-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：测试 Agent 基准](./r06-002-test-agent-benchmark.md)

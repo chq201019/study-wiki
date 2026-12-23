@@ -1,6 +1,6 @@
 ---
-title: "ESP32-C3 工具链命令速查表：SPI 时序与上拉（ESP32-C3-SuperMini · R07-005）"
-description: "ESP32-C3 工具链命令速查表：SPI 时序与上拉；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "ESP32-C3 工具链命令速查表：SPI 时序与上拉（ESP32-C3-SuperMini）"
+description: "ESP32-C3 工具链命令速查表：SPI 时序与上拉；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
@@ -8,7 +8,6 @@ tags:
   - "series/esp32-c3"
   - "topic/flash"
   - "flash"
-  - "round/r07"
   - "eeprom"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-c3"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "ESP32-C3 / ESP32-C3-SuperMini / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -28,51 +26,51 @@ sources:
   - "JEDEC JESD216 / W25Q 系列 SPI NOR Datasheet"
 ---
 
-# ESP32-C3 工具链命令速查表：SPI 时序与上拉（ESP32-C3-SuperMini · R07-005）
+# ESP32-C3 工具链命令速查表：SPI 时序与上拉（ESP32-C3-SuperMini）
 
-> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-SuperMini）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-005 ｜ **本页**：R07-005-esp32-c3-toolchain-flash
+> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-SuperMini）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32-C3-SuperMini（本页 R07-005-esp32-c3-toolchain-flash）
-- 芯片/内核：RISC-V RV32IMC 单核 160 MHz（本页 R07-005-esp32-c3-toolchain-flash）
-- 存储与 SDK：400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口；ESP-IDF v5.5.x / arduino-esp32 3.3.x（本页 R07-005-esp32-c3-toolchain-flash）
-- 文档版本：ESP32-C3 Technical Reference Manual v1.3 / ESP32-C3 Series Datasheet v1.4（本页 R07-005-esp32-c3-toolchain-flash）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：SPI 时序与上拉（本页 R07-005-esp32-c3-toolchain-flash）
-- 能力口径：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；4 KB 扇区、256 B 页，仅 QSPI 四线模式，无 OSPI/PSRAM；XIP 由 MMU 映射（本页 R07-005-esp32-c3-toolchain-flash）
-- 表型/平台组：工具链命令（esp32 / esp32-c3）（本页 R07-005-esp32-c3-toolchain-flash）
-- 核验日期：2026-12-17（本页 R07-005-esp32-c3-toolchain-flash）
-- 本页编号：R07-005-esp32-c3-toolchain-flash
+- 适用型号：ESP32-C3-SuperMini（本页）
+- 芯片/内核：RISC-V RV32IMC 单核 160 MHz（本页）
+- 存储与 SDK：400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口；ESP-IDF v5.5.x / arduino-esp32 3.3.x（本页）
+- 文档版本：ESP32-C3 Technical Reference Manual v1.3 / ESP32-C3 Series Datasheet v1.4（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：SPI 时序与上拉（本页）
+- 能力口径：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；4 KB 扇区、256 B 页，仅 QSPI 四线模式，无 OSPI/PSRAM；XIP 由 MMU 映射（本页）
+- 表型/平台组：工具链命令（esp32 / esp32-c3）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「SPI 时序与上拉」，本表聚焦 ESP32-C3 的 Flash 读写与擦除：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；4 KB 扇区、256 B 页，仅 QSPI 四线模式，无 OSPI/PSRAM；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x（本表 R07-005-esp32-c3-toolchain-flash）。
-2. ESP32-C3（ESP32-C3-SuperMini）存储画像：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇 R07-005-esp32-c3-toolchain-flash）。
-3. Flash 要点：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；4 KB 扇区、256 B 页，仅 QSPI 四线模式，无 OSPI/PSRAM；擦写前校验解锁/写保护与页扇区对齐，关注 E (log) flash_parts: partition 0 invalid: no bootable app partitions（本篇 R07-005-esp32-c3-toolchain-flash）。
-4. EEPROM/设定区要点：NVS 键值分区（0x9000 起）存配网与校准；eFuse 存 MAC/序列号/加密标志；查验写周期、地址与双备份 CRC，防止 ESP_ERR_NVS_INVALID_LENGTH（本篇 R07-005-esp32-c3-toolchain-flash） 复现向量：偏移 0x0E6000，长度 0x1000，标签 E8C775。（本页 R07-005-esp32-c3-toolchain-flash）。
-5. OTA/升级要点：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入与回滚；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-005-esp32-c3-toolchain-flash）。
-6. 分区表/布局要点：分区表 0x8000，bootloader 0x0；NVS 0x9000/0x6000、PHY 0xf000/0x1000、应用 0x10000；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本篇 R07-005-esp32-c3-toolchain-flash）。
-7. 文件系统要点：LittleFS（推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载与 4 KB 扇区对齐；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇 R07-005-esp32-c3-toolchain-flash） 复现向量：校验 CRC16 0xE8B9，模式字 0x002A221F。（本页 R07-005-esp32-c3-toolchain-flash）。
-8. 寄存器/控制器焦点：EFUSE_BLK0_RDATA3_REG 与 SPI_MEM_SRAM_CMD；配合 esp_flash_read() 完成初始化与读回校验（本表 R07-005-esp32-c3-toolchain-flash） 复现向量：配置地址 0x660C，重试 4 次。（本页 R07-005-esp32-c3-toolchain-flash）。
-9. 命令/API 入口：`esp_flash_read()` 配合 `idf.py app-flash`；留存 SDK 版本、参数与返回状态，便于复现「SPI 时序与上拉」（本表 R07-005-esp32-c3-toolchain-flash）。
-10. 错误码与边界：E (log) flash_parts: partition 0 invalid: no bootable app partitions、ESP_ERR_FLASH_OP_FAIL；优先查验 SPI_MEM_CTRL 与供电/接线，再按日志定位（本篇 R07-005-esp32-c3-toolchain-flash） 复现向量：超时 391 ms，块大小 512 B，标签 E8C775。（本页 R07-005-esp32-c3-toolchain-flash）。
-11. 接线/引脚约束：GPIO4/GPIO5/GPIO6/GPIO7（可用于 SPI2/I2C 外设）；模块示例 USB MSC / SD 卡读卡器（USB OTG 或 UART 桥接测试）；注意 3.3V/5V 电平、上拉与共地（本表 R07-005-esp32-c3-toolchain-flash）。
-12. 验收：在 ESP32-C3-SuperMini 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 ESP32-C3 Technical Reference Manual v1.3 版本、校验和与串口/逻辑分析仪证据（本篇 R07-005-esp32-c3-toolchain-flash）。
+1. 围绕「SPI 时序与上拉」，本表聚焦 ESP32-C3 的 Flash 读写与擦除：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；4 KB 扇区、256 B 页，仅 QSPI 四线模式，无 OSPI/PSRAM；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x（本表）。
+2. ESP32-C3（ESP32-C3-SuperMini）存储画像：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇）。
+3. Flash 要点：典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1）；4 KB 扇区、256 B 页，仅 QSPI 四线模式，无 OSPI/PSRAM；擦写前校验解锁/写保护与页扇区对齐，关注 E (log) flash_parts: partition 0 invalid: no bootable app partitions（本篇）。
+4. EEPROM/设定区要点：NVS 键值分区（0x9000 起）存配网与校准；eFuse 存 MAC/序列号/加密标志；查验写周期、地址与双备份 CRC，防止 ESP_ERR_NVS_INVALID_LENGTH（本篇） 复现向量：偏移 0x0E6000，长度 0x1000，标签 E8C775。（本页）。
+5. OTA/升级要点：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入与回滚；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：分区表 0x8000，bootloader 0x0；NVS 0x9000/0x6000、PHY 0xf000/0x1000、应用 0x10000；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本篇）。
+7. 文件系统要点：LittleFS（推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载与 4 KB 扇区对齐；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇） 复现向量：校验 CRC16 0xE8B9，模式字 0x002A221F。（本页）。
+8. 寄存器/控制器焦点：EFUSE_BLK0_RDATA3_REG 与 SPI_MEM_SRAM_CMD；配合 esp_flash_read 完成初始化与读回校验（本表） 复现向量：配置地址 0x660C，重试 4 次。（本页）。
+9. 命令/API 入口：`esp_flash_read()` 配合 `idf.py app-flash`；留存 SDK 版本、参数与返回状态，便于复现「SPI 时序与上拉」（本表）。
+10. 错误码与边界：E (log) flash_parts: partition 0 invalid: no bootable app partitions、ESP_ERR_FLASH_OP_FAIL；优先查验 SPI_MEM_CTRL 与供电/接线，再按日志定位（本篇） 复现向量：超时 391 ms，块大小 512 B，标签 E8C775。（本页）。
+11. 接线/引脚约束：GPIO4/GPIO5/GPIO6/GPIO7（可用于 SPI2/I2C 外设）；模块示例 USB MSC / SD 卡读卡器（USB OTG 或 UART 桥接测试）；注意 3.3V/5V 电平、上拉与共地（本表）。
+12. 验收：在 ESP32-C3-SuperMini 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 ESP32-C3 Technical Reference Manual v1.3 版本、校验和与串口/逻辑分析仪证据（本篇）。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/工具链版本 | 预期输出/验证 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 时序与上拉） | `idf.py app-flash` | ESP-IDF v5.5.x | R07-005 焦点 GPIO4/GPIO5/GPIO6/GPIO7（可用于 SPI2/I2C 外设）；核验日期 2026-12-17；先读 help/manual |
-| 分区表/布局生成（SPI 时序与上拉） | `esptool.py --chip esp32c3 flash_id` | ESP-IDF v5.5.x | R07-005 焦点 GPIO5/GPIO18/GPIO19/GPIO23（SPI2 外接 W25Q 常用 CS/SCK/MISO/MOSI）；核验日期 2026-12-17；先读 help/manual |
-| Flash 擦写/烧录（SPI 时序与上拉） | `esptool.py --chip esp32c3 read_flash 0x0 0x400000 dump.bin` | ESP-IDF v5.5.x | R07-005 焦点 GPIO0/GPIO2/GPIO12/GPIO15（strapping，接存储模块时避免上电拉错电平）；核验日期 2026-12-17；先读 help/manual |
-| 升级/回滚验证（SPI 时序与上拉） | `idf.py partition-table` | ESP-IDF v5.5.x | R07-005 焦点 3V3/GND（存储模块 3.3V 供电与 10uF+100nF 去耦）；核验日期 2026-12-17；先读 help/manual |
-| 文件系统/挂载验证（SPI 时序与上拉） | `idf.py app-flash` | ESP-IDF v5.5.x | R07-005 焦点 GPIO21/GPIO22（I2C EEPROM 常用 SDA/SCL，4.7k 上拉至 3.3V）；核验日期 2026-12-17；先读 help/manual |
+| 版本/环境检查（SPI 时序与上拉） | `idf.py app-flash` | ESP-IDF v5.5.x | 焦点 GPIO4/GPIO5/GPIO6/GPIO7（可用于 SPI2/I2C 外设）；核验日期 2026-12-17；先读 help/manual |
+| 分区表/布局生成（SPI 时序与上拉） | `esptool.py --chip esp32c3 flash_id` | ESP-IDF v5.5.x | 焦点 GPIO5/GPIO18/GPIO19/GPIO23（SPI2 外接 W25Q 常用 CS/SCK/MISO/MOSI）；核验日期 2026-12-17；先读 help/manual |
+| Flash 擦写/烧录（SPI 时序与上拉） | `esptool.py --chip esp32c3 read_flash 0x0 0x400000 dump.bin` | ESP-IDF v5.5.x | 焦点 GPIO0/GPIO2/GPIO12/GPIO15（strapping，接存储模块时避免上电拉错电平）；核验日期 2026-12-17；先读 help/manual |
+| 升级/回滚验证（SPI 时序与上拉） | `idf.py partition-table` | ESP-IDF v5.5.x | 焦点 3V3/GND（存储模块 3.3V 供电与 10uF+100nF 去耦）；核验日期 2026-12-17；先读 help/manual |
+| 文件系统/挂载验证（SPI 时序与上拉） | `idf.py app-flash` | ESP-IDF v5.5.x | 焦点 GPIO21/GPIO22（I2C EEPROM 常用 SDA/SCL，4.7k 上拉至 3.3V）；核验日期 2026-12-17；先读 help/manual |
 
 ## 命令 / 代码片段
 
 ```c
-/* R07-005-esp32-c3-toolchain-flash | SPI 时序与上拉 */
+/*  | SPI 时序与上拉 */
 #include "esp_flash.h"
 void r07_flash_probe(void) {
   uint32_t size = 0;
@@ -83,45 +81,45 @@ void r07_flash_probe(void) {
 ```
 
 ```bash
-# R07-005 | ESP32-C3 | flash | SPI 时序与上拉
+#  | ESP32-C3 | flash | SPI 时序与上拉
 idf.py app-flash
 esptool.py --chip esp32c3 flash_id
-echo "R07-005 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3（ESP32-C3-SuperMini）的「SPI 时序与上拉」时，把 GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低） 作为入口、E (log) spi_flash: Detected size larger than the size in the binary image header 作为交叉核对项，按对照表与命令片段做最小存储联调（本篇 R07-005-esp32-c3-toolchain-flash）。 迁移到同系列相邻型号或其他平台前，优先查验 ESP32-C3 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-005 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R07-005-esp32-c3-toolchain-flash）。
+处理 ESP32-C3（ESP32-C3-SuperMini）的「SPI 时序与上拉」时，把 GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低） 作为入口、E (log) spi_flash: Detected size larger than the size in the binary image header 作为交叉核对项，按对照表与命令片段做最小存储联调（本篇）。迁移到同系列相邻型号或其他平台前，优先查验 ESP32-C3 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- E (log) flash_parts: partition 0 invalid: no bootable app partitions（本表 R07-005-esp32-c3-toolchain-flash 观察项）
-- ESP_ERR_FLASH_OP_FAIL（本篇 R07-005-esp32-c3-toolchain-flash 观察项）
-- ESP_ERR_FLASH_OP_TIMEOUT（本表 R07-005-esp32-c3-toolchain-flash 观察项）
-- 复现边界：R07-005 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本表 R07-005-esp32-c3-toolchain-flash）
-- 版本边界：R07-005-esp32-c3-toolchain-flash 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表 R07-005-esp32-c3-toolchain-flash）
+- E (log) flash_parts: partition 0 invalid: no bootable app partitions（本表观察项）
+- ESP_ERR_FLASH_OP_FAIL（本篇观察项）
+- ESP_ERR_FLASH_OP_TIMEOUT（本表观察项）
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本表）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 ESP32-C3 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-005-esp32-c3-toolchain-flash 迁移前先核对「SPI 时序与上拉」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低） 与 E (log) spi_flash: Detected size larger than the size in the binary image header），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 ESP32-C3 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「SPI 时序与上拉」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低） 与 E (log) spi_flash: Detected size larger than the size in the binary image header），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-005）
+## 存储实作任务单
 
-- 任务 A（ESP32-C3-SuperMini）：围绕「SPI 时序与上拉」在 GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低） 上搭建最小复验，留存 `esptool.py --chip esp32c3 flash_id` 的输出，并回读 `SPI_MEM_SRAM_CLK`（R07-005-esp32-c3-toolchain-flash）。
-- 任务 B：以 E (log) spi_flash: Detected size larger than the size in the binary image header 作交叉排查，对照 `EFUSE_BLK0_RDATA3_REG` 与 `GPIO11–GPIO17（SPI Flash 占用，禁止外接）` 排查电平/上拉/页扇区参数/写保护状态，记下 R07-005 实测数据与日志（R07-005-esp32-c3-toolchain-flash）。
-- 任务 C：构造「ESP_ERR_FLASH_OP_TIMEOUT」边界场景，按本篇定位步骤排查并用 `idf.py partition-table` 复验，保留修改前后寄存器/日志/波形截图（R07-005-esp32-c3-toolchain-flash）。
-- 验收记下：型号 ESP32-C3-SuperMini｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：Flash 读写与擦除（交叉五类存储主题）｜R07-005｜本表 R07-005-esp32-c3-toolchain-flash｜核验人/日期：______。
+- 任务 A（ESP32-C3-SuperMini）：围绕「SPI 时序与上拉」在 GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低） 上搭建最小复验，留存 `esptool.py --chip esp32c3 flash_id` 的输出，并回读 `SPI_MEM_SRAM_CLK`。
+- 任务 B：以 E (log) spi_flash: Detected size larger than the size in the binary image header 作交叉排查，对照 `EFUSE_BLK0_RDATA3_REG` 与 `GPIO11–GPIO17（SPI Flash 占用，禁止外接）` 排查电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「ESP_ERR_FLASH_OP_TIMEOUT」边界场景，按本篇定位步骤排查并用 `idf.py partition-table` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 ESP32-C3-SuperMini｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：Flash 读写与擦除（交叉五类存储主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R07-005 复核命令单 | ESP32-C3 | ESP32-C3-SuperMini
+#  复核命令单 | ESP32-C3 | ESP32-C3-SuperMini
 # 主题: SPI 时序与上拉 | 域: Flash 读写与擦除 | 焦点: GPIO2/GPIO8/GPIO9（strapping，存储片选避开上电拉低）
 # 复现向量: off=0x0E6000 len=0x1000 crc=0xE8B9 tag=E8C775
 esptool.py --chip esp32c3 flash_id
 esptool.py --chip esp32c3 read_flash 0x0 0x400000 dump.bin
 idf.py partition-table
 idf.py app-flash
-echo 'verify R07-005 E8C775 done'
+echo 'verify  E8C775 done'
 ```
 
 ## 存储核对卡与快照
@@ -129,23 +127,23 @@ echo 'verify R07-005 E8C775 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | ESP32-C3-SuperMini | 按 ESP32-C3 Technical Reference Manual v1.3 核对 |
-| 主题焦点 | Flash 读写与擦除：SPI 时序与上拉 | 页编号 R07-005-esp32-c3-toolchain-flash |
+| 主题焦点 | Flash 读写与擦除：SPI 时序与上拉 | 页编号 |
 | 关键寄存器/接口 | EFUSE_BLK0_RDATA3_REG | 读回 SPI_MEM_SRAM_CMD |
-| 关键 API/命令 | esp_flash_read() | 对应命令 idf.py app-flash |
+| 关键 API/命令 | esp_flash_read | 对应命令 idf.py app-flash |
 | 错误码/边界 | E (log) flash_parts: partition 0 invalid: no bootable app partitions | 复核 ESP_ERR_FLASH_OP_FAIL |
-| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17（R07-005-esp32-c3-toolchain-flash） |
+| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1） | R07-005 快照 1｜R07-005-esp32-c3-toolchain-flash |
-| EEPROM/NVS 配置存储 | eFuse 存 MAC/序列号/加密标志 | R07-005 快照 2｜R07-005-esp32-c3-toolchain-flash |
-| OTA/DFU/IAP 固件升级 | C3 单核 RISC-V 启动流程与 S3/Xtensa 在 bootloader 偏移上不同（0x0） | R07-005 快照 3｜R07-005-esp32-c3-toolchain-flash |
-| 分区表与启动布局 | 分区表 0x8000，bootloader 0x0 | R07-005 快照 4｜R07-005-esp32-c3-toolchain-flash |
-| 文件系统与掉电一致性 | VFS 挂载与 4 KB 扇区对齐 | R07-005 快照 5｜R07-005-esp32-c3-toolchain-flash |
+| Flash 读写与擦除 | 典型 4 MB SPI NOR（ESP32-C3-WROOM-02/MINI-1） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | eFuse 存 MAC/序列号/加密标志 | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | C3 单核 RISC-V 启动流程与 S3/Xtensa 在 bootloader 偏移上不同（0x0） | 快照 3｜ |
+| 分区表与启动布局 | 分区表 0x8000，bootloader 0x0 | 快照 4｜ |
+| 文件系统与掉电一致性 | VFS 挂载与 4 KB 扇区对齐 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x0E6000 / 0x1000 | 扇区对齐 0x1000（R07-005-esp32-c3-toolchain-flash） | 复现标签 E8C775-A |
+| Flash 偏移/长度 | 0x0E6000 / 0x1000 | 扇区对齐 0x1000 | 复现标签 E8C775-A |
 | Flash 校验向量 | CRC16 0xE8B9 | 模式字 0x002A221F | 复现标签 E8C775-B |
 | EEPROM/配置地址 | 0x660C | 写周期/重试 20 ms | 复现标签 E8C775-C |
 | OTA/槽位参数 | 重试上限 4 次 | 超时 391 ms | 复现标签 E8C775-D |
@@ -153,11 +151,11 @@ echo 'verify R07-005 E8C775 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | c48bfb60e03d5d0d616b7cbb4c09fee0995a3351f0e9800d49ad267da945561d | 校验 R07-005-esp32-c3-toolchain-flash 的页面指纹与 R07-005 记录 |
-| 向量指纹 | 51204ffe2138bc38a0b8a3e15c82377dae7b54c64cbdd61dff9e24db1a394d46 | 校验 R07-005-esp32-c3-toolchain-flash 的向量指纹与 R07-005 记录 |
-| 参数指纹 | 7cec36294c18611df54a1dabdd16df1fb35ca68c07310e28ded2e0fbf6b4e705 | 校验 R07-005-esp32-c3-toolchain-flash 的参数指纹与 R07-005 记录 |
-| 命令指纹 | c6a80bab4b6d4996e9b8594b06e7616c79c2c40147e608af393a22ef58a9f212 | 校验 R07-005-esp32-c3-toolchain-flash 的命令指纹与 R07-005 记录 |
-| 来源指纹 | dcce4a40f4150ebfba57a3565b2ca79917d1b4c3524f5860aff5a9a86d54b739 | 校验 R07-005-esp32-c3-toolchain-flash 的来源指纹与 R07-005 记录 |
+| 页面指纹 | c48bfb60e03d5d0d616b7cbb4c09fee0995a3351f0e9800d49ad267da945561d | 校验的页面指纹与记录 |
+| 向量指纹 | 51204ffe2138bc38a0b8a3e15c82377dae7b54c64cbdd61dff9e24db1a394d46 | 校验的向量指纹与记录 |
+| 参数指纹 | 7cec36294c18611df54a1dabdd16df1fb35ca68c07310e28ded2e0fbf6b4e705 | 校验的参数指纹与记录 |
+| 命令指纹 | c6a80bab4b6d4996e9b8594b06e7616c79c2c40147e608af393a22ef58a9f212 | 校验的命令指纹与记录 |
+| 来源指纹 | dcce4a40f4150ebfba57a3565b2ca79917d1b4c3524f5860aff5a9a86d54b739 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -166,7 +164,7 @@ echo 'verify R07-005 E8C775 done'
 - Espressif ESP32-C3 Series Datasheet v1.4（模组 Flash 容量/引脚）
 - JEDEC JESD216 / W25Q 系列 SPI NOR Datasheet
 
-- 口径说明（R07-005-esp32-c3-toolchain-flash）：适用 ESP32-C3-SuperMini，主题「SPI 时序与上拉」，域 Flash 读写与擦除 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-C3-SuperMini，主题「SPI 时序与上拉」，域 Flash 读写与擦除与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -175,5 +173,9 @@ echo 'verify R07-005 E8C775 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-006（同系列同表型）](./r07-esp32-c3-toolchain-006.md)
-- [上一轮同类速查表 R06](./r06-esp32-c3-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r07-esp32-c3-toolchain-006.md)
+- [上一轮同类速查表](./r06-esp32-c3-toolchain-005.md)
+
+---
+
+**上一篇**：[ESP32-C3 工具链命令速查表：挂载失败排查（ESP32-C3-DevKitM-1 · R0](./r07-esp32-c3-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 工具链命令速查表：掉电配置原子写（ESP32-C3-MINI-1 ·](./r07-esp32-c3-toolchain-006.md)

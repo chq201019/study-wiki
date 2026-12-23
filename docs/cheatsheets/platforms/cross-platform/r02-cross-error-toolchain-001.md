@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32-C3 ↔ STM32G4 工具链命令速查表：CMake/Kconfig 配置（ESP32-C3 ↔ STM32G4 · R02-001）"
-description: "ESP32-C3 ↔ STM32G4 工具链命令速查表：CMake/Kconfig 配置；适用 ESP32-C3 ↔ STM32G4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32-C3 ↔ STM32G4 工具链命令速查表：CMake/Kconfig 配置（ESP32-C3 ↔ STM32G4）"
+description: "ESP32-C3 ↔ STM32G4 工具链命令速查表：CMake/Kconfig 配置；适用 ESP32-C3 ↔ STM32G4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-error"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ STM32G4 / ESP32-C3 ↔ STM32G4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeG4 v1.6.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台错误码对照｜ESP32-C3 ↔ STM32G4 工具链命令速查表：CMake/Kconfig 配置（ESP32-C3 ↔ STM32G4 · R02-001）
+# 跨平台错误码对照｜ESP32-C3 ↔ STM32G4 工具链命令速查表：CMake/Kconfig 配置（ESP32-C3 ↔ STM32G4）
 
-> **适用型号/版本**：ESP32-C3 ↔ STM32G4（代表：ESP32-C3 ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-C3 ↔ STM32G4（代表：ESP32-C3 ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,50 +44,50 @@ sources:
 6. **CMake/Kconfig 设定｜调试器与 GDB/寄存器查看**：riscv32-esp-elf-gdb build/app.elf；需查看 idf.py size 或 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **CMake/Kconfig 设定 / GPIO/定时器观测命令**：idf.py -p /dev/ttyACM0 flash monitor；结合调试命令测试 idf.py size 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **日志、串口与错误定位 · CMake/Kconfig 设定**：idf.py build；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
-9. **固件校验、熔丝/选项与回读（CMake/Kconfig 设置）**：设置前排查 esptool.py --chip esp32c3 read_mac 的校验/回读选项；模拟引脚未设 analog mode 导致 OPAMP/ADC 异常 典型于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
+9. **固件校验、熔丝/选项与回读（CMake/Kconfig 设置）**：设置前排查 esptool.py --chip esp32c3 read_mac 的校验/回读选项；模拟引脚未设 analog mode 导致 OPAMP/ADC 异常典型于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **CMake/Kconfig 设定｜低功耗与功耗测量命令**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设定需按 TRM 设置；STM32G4：Sleep / Stop / Standby；Stop 模式保持 SRAM 与寄存器，EXTI/RTC/LPTIM1 唤醒；G4 含多个 Stop 设定位（PWR_CR1 的 LPMS/FPDS/DBP 等），进入前先关闭 ADC/OPAMP 以降低电流；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 idf.py build 或外接电流表测试各模式电流与唤醒周期。
-11. **CMake/Kconfig 设置 / 迁移与复现构建**：本篇为跨平台对照，涉及 ESP32-C3 与 STM32G4 两侧； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **CMake/Kconfig 设置 / 迁移与复现构建**：本篇为跨平台对照，涉及 ESP32-C3 与 STM32G4 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · CMake/Kconfig 设定**：核验日期 2026-12-16；基于 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 ST RM0440 STM32G4x1/x3/x4 Reference Manual（GPIO/EXTI/NVIC/TIM/HRTIM/RCC/PWR）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（CMake/Kconfig 设置） | `idf.py --version` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x | R02-001 焦点: idf.py size；接线按板级原理图 |
-| 构建/编译（CMake/Kconfig 设定） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x（按本表版本） | R02-001 焦点: idf.py size；接线按板级原理图 |
-| 烧录/下载（CMake/Kconfig 设定） | `idf.py build` | ESP-IDF v5.5.x（按本篇版本） | R02-001 焦点: idf.py size；接线按板级原理图 |
-| 调试/寄存器查看（CMake/Kconfig 设置） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本篇版本） | R02-001 焦点: idf.py size；接线按板级原理图 |
-| 日志/产物核验（CMake/Kconfig 设定） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本篇版本） | R02-001 焦点: idf.py size；接线按板级原理图 |
+| 版本/环境核对（CMake/Kconfig 设置） | `idf.py --version` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x | 焦点: idf.py size；接线按板级原理图 |
+| 构建/编译（CMake/Kconfig 设定） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x（按本表版本） | 焦点: idf.py size；接线按板级原理图 |
+| 烧录/下载（CMake/Kconfig 设定） | `idf.py build` | ESP-IDF v5.5.x（按本篇版本） | 焦点: idf.py size；接线按板级原理图 |
+| 调试/寄存器查看（CMake/Kconfig 设置） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本篇版本） | 焦点: idf.py size；接线按板级原理图 |
+| 日志/产物核验（CMake/Kconfig 设定） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本篇版本） | 焦点: idf.py size；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# ESP32-C3 · 工具链命令 · CMake/Kconfig 配置（R02-001）
+# ESP32-C3 · 工具链命令 · CMake/Kconfig 配置（）
 # 适用: ESP32-C3 ↔ STM32G4 | SDK: ESP-IDF v5.5.x / arduino-esp32 3.3.x | 核验: 2026-12-16
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
 idf.py --version
 idf.py set-target esp32c3
-echo 'R02-001 | CMake/Kconfig 配置 | idf.py size'
+echo ' | CMake/Kconfig 配置 | idf.py size'
 ```
 
 ### STM32G4 侧片段
 
 ```bash
-# STM32G4 · 工具链命令 · CMake/Kconfig 配置（R02-001）
+# STM32G4 · 工具链命令 · CMake/Kconfig 配置（）
 # 适用: ESP32-C3 ↔ STM32G4 | SDK: STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x | 核验: 2026-12-16
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'R02-001 | CMake/Kconfig 配置 | idf.py size'
+echo ' | CMake/Kconfig 配置 | idf.py size'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ STM32G4（ESP32-C3 ↔ STM32G4）的「CMake/Kconfig 设置」时，把 idf.py size 作为入口、cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作为交叉排查项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-C3 与 STM32G4 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ STM32G4（ESP32-C3 ↔ STM32G4）的「CMake/Kconfig 设置」时，把 idf.py size 作为入口、cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作为交叉排查项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-C3 与 STM32G4 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -103,21 +101,21 @@ echo 'R02-001 | CMake/Kconfig 配置 | idf.py size'
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 STM32G4 两侧；迁移前先比对本篇「CMake/Kconfig 设置」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ STM32G4）：围绕「CMake/Kconfig 设定」在 idf.py size 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并比对 `nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作交叉复核，对照 `TIM1_CCMR1` 与 `TWDT 任务看门狗` 复核周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作交叉复核，对照 `TIM1_CCMR1` 与 `TWDT 任务看门狗` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) ledc: ledc_set_duty: channel not configured」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-C3 ↔ STM32G4 | ESP32-C3 ↔ STM32G4
+#  复核命令单 | ESP32-C3 ↔ STM32G4 | ESP32-C3 ↔ STM32G4
 # 主题: CMake/Kconfig 配置 | 焦点: idf.py size
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -136,4 +134,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-error-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-toolchain-002.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表](./r02-cross-error-porting-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-C3 ↔ STM32L4/L4+ 工具链命令速查表：OpenOCD](./r02-cross-error-toolchain-002.md)

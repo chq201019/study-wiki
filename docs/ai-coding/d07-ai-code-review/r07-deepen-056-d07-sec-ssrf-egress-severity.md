@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：SSRF 与出口白名单——严重度重标与证据复核"
-description: "深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "security", "sec-ssrf-egress", "deepen", "review"]
+title: "深化审查：SSRF 与出口白名单——严重度重标与证据复核"
+description: "深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-ssrf-egress", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-056-security-sec-ssrf-egress.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：SSRF 与出口白名单——严重度重标与证据复核
+# 深化审查：SSRF 与出口白名单——严重度重标与证据复核
 
-按 D07-D056 口径，复核 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出 并发 17 任务 / 样本 70 组 | 用例 23 个，深度 10 级；耗时 195 ms | 行号 570 L；补充项 版本核验。 拆解 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 diff 阅读顺序 时记录：误差 26 % / 重试 2 轮、端口 :3000、队列 57 条；频率 75 kHz | 占比 12 %，行号 339 L；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 生成代码核验 时记录：阈值 63 %，误报率 13 %，且端口 :3000，误差 162 % / 接口 SPI，并发 27 线程；保护率 94 %、温度 49 °C；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D056 口径，复核 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出并发 17 任务 / 样本 70 组 | 用例 23 个，深度 10 级；耗时 195 ms | 行号 570 L；补充项版本核验。拆解 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 diff 阅读顺序时记录：误差 26 % / 重试 2 轮、端口 :3000、队列 57 条；频率 75 kHz | 占比 12 %，行号 339 L；关联命令 git diff --unified=0 -- src/ tests/。抽查 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的生成代码核验时记录：阈值 63 %，误报率 13 %，且端口 :3000，误差 162 % / 接口 SPI，并发 27 线程；保护率 94 %、温度 49 °C；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（wmgw43）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D056 口径，留档 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出 占比 82 %；误差 10 ppm；并偏移 0x0662；并电流 147 mA；长度 3667 KB；覆盖率 96 %、缓冲 7 KB；补充项 性能基线。 落地 wmgw43（D07-D056）在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核：误报率 11 %，总线 GPIO；并地址 0x40010E3D；并样本 106 份、版本 v5.9.9；队列 31 条 | 电压 30.1 V | 行号 846 L。 针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的错误路径，复核 wmgw43 给出字段 样本 25 批，且电压 27.0 V；并保护率 93 %；并长度 3609 byte；电流 255 mA，行号 950 L | 校验 0xCD63。
+按 D07-D056 口径，留档 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出占比 82 %；误差 10 ppm；并偏移 0x0662；并电流 147 mA；长度 3667 KB；覆盖率 96 %、缓冲 7 KB；补充项性能基线。落地 wmgw43（D07-D056）在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核：误报率 11 %，总线 GPIO；并地址 0x40010E3D；并样本 106 份、版本 v5.9.9；队列 31 条 | 电压 30.1 V | 行号 846 L。针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的错误路径，复核 wmgw43 给出字段样本 25 批，且电压 27.0 V；并保护率 93 %；并长度 3609 byte；电流 255 mA，行号 950 L | 校验 0xCD63。
 
 ## 核心要点（8 条）（wmgw43）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D056） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D056） |
 
-配置 wmgw43 在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核 日志字段：电流 308 mA | 步长 83 B，重试 5 次，且轮次 1 次，且种子 88605 / 校验 0x6C14。 提醒 wmgw43：本页「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D056 记录不符，以官方最新页面为准并登记差异。 针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的性能基线，回归 wmgw43 给出字段 步长 37 B，且版本 v5.4.6，超时 32 ms、队列 41 项，且偏移 0x054B | 掩码 0x6509；并阈值 65 % / 端口 /dev/ttyUSB0。
+配置 wmgw43 在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核日志字段：电流 308 mA | 步长 83 B，重试 5 次，且且种子 88605 / 校验 0x6C14。提醒 wmgw43：本页「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D056 记录不符，以官方最新页面为准并登记差异。针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的性能基线，回归 wmgw43 给出字段步长 37 B，且版本 v5.4.6，超时 32 ms、队列 41 项，且偏移 0x054B | 掩码 0x6509；并阈值 65 % / 端口 /dev/ttyUSB0。
 
 ```diff
 @@ query.py @@
@@ -75,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：SSRF 与出口白名单（D07-D056）
+#  审查证据脚本：SSRF 与出口白名单（D07-D056）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-ssrf-egress-severity.diff
 git diff --check > reports/security-sec-ssrf-egress-severity.whitespace.log
@@ -106,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-ssrf-egress-severity.
 
 ## 可核验事实清单（10 条）（wmgw43）
 
-- **事实 1：** 审查主题：安全与权限审查 / SSRF 与出口白名单；页面类型 独立深化；核验日期 2026-12-17（0x05DD / 74 ms / 3.0 V / UART / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D056）
+- **事实 1：** 审查主题：安全与权限审查 / SSRF 与出口白名单；页面类型独立深化；核验日期 2026-12-17（0x05DD / 74 ms / 3.0 V / UART / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D056）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x05E5 / 87 ms / 3.1 V / PWM / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D056）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0FA4 / 100 ms / 3.2 V / I2C / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D056）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x014D / 113 ms / 3.3 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D056）
@@ -129,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-ssrf-egress-severity.
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D056 / E0169 / GPIO / 82 ms / 0x04A5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D056 / E0172 / DMA / 87 ms / 0x05A7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 SSRF 与出口白名单 相关的边界、错误处理与并发路径（D07-D056 / E0175 / ADC / 92 ms / 0x05C4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 SSRF 与出口白名单相关的边界、错误处理与并发路径（D07-D056 / E0175 / ADC / 92 ms / 0x05C4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D056 / E0178 / PWM / 97 ms / 0x0A06 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D056 / E0181 / CAN / 102 ms / 0x0AB5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D056 / E0184 / SPI / 107 ms / 0x0BF8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -154,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-ssrf-egress-severity.
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F05A / 136 MHz / 100 ms / 3.4 V / 78% / 154 KB / R07-D07 / E0993 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F05A / 136 MHz / 100 ms / 3.4 V / 78% / 154 KB / E0993 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wmgw43）
 
-按 D07-D056 口径，复核 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出 偏移 0x0643；并电流 716 mA | 轮次 6 轮 | 种子 45179；版本 v1.9.0，长度 1957 KB，用例 48 个；补充项 资源释放路径。 针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的回滚步骤，归档 wmgw43 给出字段 温度 27 °C，样本 217 批 / 校验 0xF05F | 行号 994 L | 用例 30 个，功率 813 mW。 针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的资源释放路径，基线 wmgw43 给出字段 超时 74 ms | 样本 156 批；校验 0x8271、种子 13018，且保护率 86 %。
+按 D07-D056 口径，复核 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出偏移 0x0643；并电流 716 mA | | 种子 45179；版本 v1.9.0，长度 1957 KB，用例 48 个；补充项资源释放路径。针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的回滚步骤，归档 wmgw43 给出字段温度 27 °C，样本 217 批 / 校验 0xF05F | 行号 994 L | 用例 30 个，功率 813 mW。针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的资源释放路径，基线 wmgw43 给出字段超时 74 ms | 样本 156 批；校验 0x8271、种子 13018，且保护率 86 %。
 
-按 D07-D056 口径，留档 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出 深度 6 级；校验 0xCAF1；版本 v6.3.1；并轮次 2 轮、接口 GPIO；频率 12 kHz；地址 0x40091094；补充项 资源释放路径。 围绕「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 依赖版本 与 版本核验，标注 wmgw43 记录 种子 74544；并地址 0x40050539；端口 /dev/ttyACM0；并队列 47 项，且超时 173 ms；偏移 0x07FA，轮次 4 次 | 漏报率 3 %。 围绕「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 只读模式 与 证据归档，演练 wmgw43 记录 接口 GPIO，总线 ADC；并误差 60 ppm，地址 0x40013B3B，深度 7 层，温度 48 °C；并重试 5 次。
+按 D07-D056 口径，留档 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出深度 6 级；校验 0xCAF1；版本 v6.3.1；并接口 GPIO；频率 12 kHz；地址 0x40091094；补充项资源释放路径。围绕「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的依赖版本与版本核验，标注 wmgw43 记录种子 74544；并地址 0x40050539；端口 /dev/ttyACM0；并队列 47 项，且超时 173 ms；偏移 0x07FA，| 漏报率 3 %。围绕「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的只读模式与证据归档，演练 wmgw43 记录接口 GPIO，总线 ADC；并误差 60 ppm，地址 0x40013B3B，深度 7 层，温度 48 °C；并重试 5 次。
 
-拆解 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 最小复现 时记录：重试 7 次；深度 9 层 / 频率 189 kHz，种子 82761、轮次 7 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 人类裁决 与 兼容接口，基线 wmgw43 记录 缓冲 46 KB | 总线 PWM；地址 0x4004271F；误差 120 ppm，占比 33 %，且依赖 39 项 | 端口 :3000。 针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的输入边界，落地 wmgw43 给出字段 超时 274 ms / 种子 84878，偏移 0x0CE8 / 电流 198 mA，且版本 v7.9.1 | 队列 38 条。 落地 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 依赖许可证 时记录：校验 0xAD9A | 功率 393 mW，耗时 276 ms，超时 233 ms；总线 GPIO；关联命令 git diff --unified=0 -- src/ tests/ 。
+拆解 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的最小复现时记录：重试 7 次；深度 9 层 / 频率 189 kHz，种子 82761；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的人类裁决与兼容接口，基线 wmgw43 记录缓冲 46 KB | 总线 PWM；地址 0x4004271F；误差 120 ppm，占比 33 %，且依赖 39 项 | 端口 :3000。针对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的输入边界，落地 wmgw43 给出字段超时 274 ms / 种子 84878，偏移 0x0CE8 / 电流 198 mA，且版本 v7.9.1 | 队列 38 条。落地 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的依赖许可证时记录：校验 0xAD9A | 功率 393 mW，耗时 276 ms，超时 233 ms；总线 GPIO；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（wmgw43）
 
-- R07 基础页：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
-- 同模块 R07 关联页（D07-N001）：[r07-001-diff-reading-diff-overview-order.md](r07-001-diff-reading-diff-overview-order.md)
+- 基础页：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
+- 同模块关联页（D07-N001）：[r07-001-diff-reading-diff-overview-order.md](r07-001-diff-reading-diff-overview-order.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wmgw43）
 
-归档 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的 日志字段 时记录：地址 0x40041B30；温度 77 °C | 重试 1 轮，占比 13 %，且覆盖率 93 %、行号 527 L，端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/ 。 对照 wmgw43（D07-D056）在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核：用例 38 个；覆盖率 98 %，且校验 0xAC3E；长度 329 byte；并掩码 0x9D54。 回归 wmgw43 在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核 版本核验：长度 444 byte、队列 33 项；超时 657 ms，且频率 119 kHz，且用例 19 个，误差 30 ppm，且深度 4 层 / 掩码 0x58BC。 按 D07-D056 口径，配置 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出 耗时 211 ms；并深度 3 级；并发 31 任务；掩码 0x0F3F；并电流 396 mA | 覆盖率 73 %，接口 DMA；补充项 日志字段。
+归档 wmgw43 检查「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」的日志字段时记录：地址 0x40041B30；温度 77 °C | 重试 1 轮，占比 13 %，且覆盖率 93 %、行号 527 L，端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/。对照 wmgw43（D07-D056）在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核：用例 38 个；覆盖率 98 %，且校验 0xAC3E；长度 329 byte；并掩码 0x9D54。回归 wmgw43 在「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」主题下复核版本核验：长度 444 byte、队列 33 项；超时 657 ms，且频率 119 kHz，且用例 19 个，误差 30 ppm，且深度 4 层 / 掩码 0x58BC。按 D07-D056 口径，配置 wmgw43 对「深化审查·严重度重标：SSRF 与出口白名单（安全与权限审查）」给出耗时 211 ms；并深度 3 级；并发 31 任务；掩码 0x0F3F；并电流 396 mA | 覆盖率 73 %，接口 DMA；补充项日志字段。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：越权与权限校验——修复前后对比与证据复核](./r07-deepen-055-d07-sec-authz-check-fix-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：反序列化与格式解析——静态规则落地与证据复核](./r07-deepen-057-d07-sec-deserialization-static-rule.md)

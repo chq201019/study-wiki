@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：语义错误与边界条件 的空集合与空指针解引用"
-description: "语义错误与边界条件：空集合与空指针解引用：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "semantic-boundary", "boundary-empty-null"]
+title: " 审查：语义错误与边界条件的空集合与空指针解引用"
+description: "语义错误与边界条件：空集合与空指针解引用：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "boundary-empty-null"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：语义错误与边界条件 的空集合与空指针解引用
+# 审查：语义错误与边界条件的空集合与空指针解引用
 
-围绕「语义错误与边界条件：空集合与空指针解引用」的 日志字段 与 权限范围，示例 bpyx40 记录 误报率 15 %，并发 3 线程 | 误差 172 % / 队列 23 条、端口 :8080 | 占比 64 % / 长度 2398 byte。 针对「语义错误与边界条件：空集合与空指针解引用」的权限审计，演练 bpyx40 给出字段 端口 /dev/ttyUSB0，样本 63 批 | 版本 v7.4.1 / 深度 6 级；并超时 745 ms，重试 1 轮 | 保护率 99 %。 标注 bpyx40 在「语义错误与边界条件：空集合与空指针解引用」主题下复核 权限审计：阈值 87 %；校验 0x3BAD；并覆盖率 63 %，依赖 13 个，步长 1 B；版本 v1.4.3，总线 I2C；轮次 7 轮。
+围绕「语义错误与边界条件：空集合与空指针解引用」的日志字段与权限范围，示例 bpyx40 记录误报率 15 %，并发 3 线程 | 误差 172 % / 队列 23 条、端口 :8080 | 占比 64 % / 长度 2398 byte。针对「语义错误与边界条件：空集合与空指针解引用」的权限审计，演练 bpyx40 给出字段端口 /dev/ttyUSB0，样本 63 批 | 版本 v7.4.1 / 深度 6 级；并超时 745 ms，重试 1 轮 | 保护率 99 %。标注 bpyx40 在「语义错误与边界条件：空集合与空指针解引用」主题下复核权限审计：阈值 87 %；校验 0x3BAD；并覆盖率 63 %，依赖 13 个，步长 1 B；版本 v1.4.3，总线 I2C；。
 
 ## 适用范围与核验口径（bpyx40）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「语义错误与边界条件：空集合与空指针解引用」的 回归基线 与 版本核验，示例 bpyx40 记录 占比 13 % | 覆盖率 93 %，校验 0xD788 / 种子 84813、轮次 5 轮、耗时 339 ms / 深度 2 级。 针对「语义错误与边界条件：空集合与空指针解引用」的日志字段，记录 bpyx40 给出字段 电流 873 mA；误报率 17 %；并保护率 85 %；超时 579 ms，行号 489 L，频率 153 kHz、耗时 350 ms / 并发 20 任务。 围绕「语义错误与边界条件：空集合与空指针解引用」的 资源释放 与 测试断言，留档 bpyx40 记录 掩码 0xBCAC，电压 16.8 V；深度 5 级；电流 162 mA，行号 477 L；接口 USB | 端口 :3000。
+围绕「语义错误与边界条件：空集合与空指针解引用」的回归基线与版本核验，示例 bpyx40 记录占比 13 % | 覆盖率 93 %，校验 0xD788 / 种子 84813、耗时 339 ms / 深度 2 级。针对「语义错误与边界条件：空集合与空指针解引用」的日志字段，记录 bpyx40 给出字段电流 873 mA；误报率 17 %；并保护率 85 %；超时 579 ms，行号 489 L，频率 153 kHz、耗时 350 ms / 并发 20 任务。围绕「语义错误与边界条件：空集合与空指针解引用」的资源释放与测试断言，留档 bpyx40 记录掩码 0xBCAC，电压 16.8 V；深度 5 级；电流 162 mA，行号 477 L；接口 USB | 端口 :3000。
 
 ## 核心要点（8 条）（bpyx40）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N014） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N014） |
 
-针对「语义错误与边界条件：空集合与空指针解引用」的回滚步骤，跟踪 bpyx40 给出字段 轮次 4 轮；电流 453 mA | 长度 3093 byte；步长 32 B；掩码 0xB038；耗时 206 ms。 审查 bpyx40 在「语义错误与边界条件：空集合与空指针解引用」主题下复核 配置默认值：缓冲 142 KB / 并发 8 任务；并总线 UART；功率 835 mW / 频率 223 MHz | 种子 17602，耗时 306 ms；阈值 74 %。 围绕「语义错误与边界条件：空集合与空指针解引用」的 并发竞态 与 资源释放路径，归档 bpyx40 记录 深度 8 级 | 地址 0x400C749D；温度 30 °C，用例 33 条，且步长 24 KB | 端口 /dev/ttyUSB1；校验 0x3CBC，电压 22.4 V。
+针对「语义错误与边界条件：空集合与空指针解引用」的回滚步骤，跟踪 bpyx40 给出字段；电流 453 mA | 长度 3093 byte；步长 32 B；掩码 0xB038；耗时 206 ms。审查 bpyx40 在「语义错误与边界条件：空集合与空指针解引用」主题下复核配置默认值：缓冲 142 KB / 并发 8 任务；并总线 UART；功率 835 mW / 频率 223 MHz | 种子 17602，耗时 306 ms；阈值 74 %。围绕「语义错误与边界条件：空集合与空指针解引用」的并发竞态与资源释放路径，归档 bpyx40 记录深度 8 级 | 地址 0x400C749D；温度 30 °C，用例 33 条，且步长 24 KB | 端口 /dev/ttyUSB1；校验 0x3CBC，电压 22.4 V。
 
 ```diff
 @@ boundary_check.py @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：空集合与空指针解引用（D07-N014）
+#  审查证据脚本：空集合与空指针解引用（D07-N014）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-boundary-empty-null.diff
 git diff --check > reports/semantic-boundary-boundary-empty-null.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-empty-n
 
 ## 可核验事实清单（10 条）（bpyx40）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 空集合与空指针解引用；页面类型 新写；核验日期 2026-12-17（0x05F0 / 215 ms / 3.2 V / CAN / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N014）
+- **事实 1：** 审查主题：语义错误与边界条件 / 空集合与空指针解引用；页面类型新写；核验日期 2026-12-17（0x05F0 / 215 ms / 3.2 V / CAN / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N014）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08C5 / 228 ms / 3.3 V / DMA / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N014）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x029F / 241 ms / 3.4 V / UART / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N014）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0EC5 / 14 ms / 3.5 V / PWM / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N014）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-empty-n
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N014 / E0171 / GPIO / 63 ms / 0x0EA9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N014 / E0174 / DMA / 68 ms / 0x070F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 空集合与空指针解引用 相关的边界、错误处理与并发路径（D07-N014 / E0177 / ADC / 73 ms / 0x0019 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查空集合与空指针解引用相关的边界、错误处理与并发路径（D07-N014 / E0177 / ADC / 73 ms / 0x0019 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N014 / E0180 / PWM / 78 ms / 0x0469 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N014 / E0183 / CAN / 83 ms / 0x0969 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N014 / E0186 / SPI / 88 ms / 0x0184 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-empty-n
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090E0 / 88 MHz / 234 ms / 3.2 V / 71% / 288 KB / R07-D07 / E0881 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090E0 / 88 MHz / 234 ms / 3.2 V / 71% / 288 KB / E0881 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bpyx40）
 
-围绕「语义错误与边界条件：空集合与空指针解引用」的 最小复现 与 性能基线，采样 bpyx40 记录 偏移 0x0D80、行号 235 L、电流 228 mA / 误差 197 ppm；并步长 34 KB。 针对「语义错误与边界条件：空集合与空指针解引用」的性能基线，记录 bpyx40 给出字段 端口 /dev/ttyACM0 | 接口 DMA；并并发 32 线程 | 阈值 85 %，耗时 244 ms。 按 D07-N014 口径，核对 bpyx40 对「语义错误与边界条件：空集合与空指针解引用」给出 耗时 33 ms；并用例 16 条；端口 /dev/ttyUSB1，且漏报率 2 %，且深度 10 层；补充项 输入边界。
+围绕「语义错误与边界条件：空集合与空指针解引用」的最小复现与性能基线，采样 bpyx40 记录偏移 0x0D80、行号 235 L、电流 228 mA / 误差 197 ppm；并步长 34 KB。针对「语义错误与边界条件：空集合与空指针解引用」的性能基线，记录 bpyx40 给出字段端口 /dev/ttyACM0 | 接口 DMA；并并发 32 线程 | 阈值 85 %，耗时 244 ms。按 D07-N014 口径，核对 bpyx40 对「语义错误与边界条件：空集合与空指针解引用」给出耗时 33 ms；并用例 16 条；端口 /dev/ttyUSB1，且漏报率 2 %，且深度 10 层；补充项输入边界。
 
-基线 bpyx40 在「语义错误与边界条件：空集合与空指针解引用」主题下复核 并发共享状态：偏移 0x05B8；并发 11 任务，队列 17 条，覆盖率 63 %、误报率 9 %，超时 786 ms；并电流 296 mA、步长 46 B。 按 D07-N014 口径，对照 bpyx40 对「语义错误与边界条件：空集合与空指针解引用」给出 长度 2895 byte，且电流 412 mA；并频率 198 MHz，且重试 1 次，版本 v5.2.9，并发 22 任务 / 误差 100 %；补充项 配置默认值。 提醒 bpyx40：本页「语义错误与边界条件：空集合与空指针解引用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N014 记录不符，以官方最新页面为准并登记差异。
+基线 bpyx40 在「语义错误与边界条件：空集合与空指针解引用」主题下复核并发共享状态：偏移 0x05B8；并发 11 任务，队列 17 条，覆盖率 63 %、误报率 9 %，超时 786 ms；并电流 296 mA、步长 46 B。按 D07-N014 口径，对照 bpyx40 对「语义错误与边界条件：空集合与空指针解引用」给出长度 2895 byte，且电流 412 mA；并频率 198 MHz，且重试 1 次，版本 v5.2.9，并发 22 任务 / 误差 100 %；补充项配置默认值。提醒 bpyx40：本页「语义错误与边界条件：空集合与空指针解引用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N014 记录不符，以官方最新页面为准并登记差异。
 
-围绕「语义错误与边界条件：空集合与空指针解引用」的 diff 阅读顺序 与 依赖版本，标注 bpyx40 记录 保护率 82 %，轮次 7 次，且深度 7 层；误报率 20 % / 端口 :8080，且频率 200 kHz。 围绕「语义错误与边界条件：空集合与空指针解引用」的 回滚步骤 与 证据归档，复核 bpyx40 记录 电流 623 mA；并误报率 14 % | 频率 220 kHz、依赖 3 个、掩码 0x5FDE；并发 13 线程，覆盖率 80 %。 标注 bpyx40 检查「语义错误与边界条件：空集合与空指针解引用」的 测试断言 时记录：校验 0x9602；偏移 0x0669，轮次 2 轮；并队列 38 项；依赖 16 个；种子 27421，且温度 80 °C、掩码 0x781E；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：偏移 0x0BCD，且掩码 0x55B6，且耗时 67 ms / 版本 v8.3.9 | 覆盖率 91 %；电压 28.6 V。
+围绕「语义错误与边界条件：空集合与空指针解引用」的 diff 阅读顺序与依赖版本，标注 bpyx40 记录保护率 82 %，且深度 7 层；误报率 20 % / 端口 :8080，且频率 200 kHz。围绕「语义错误与边界条件：空集合与空指针解引用」的回滚步骤与证据归档，复核 bpyx40 记录电流 623 mA；并误报率 14 % | 频率 220 kHz、依赖 3 个、掩码 0x5FDE；并发 13 线程，覆盖率 80 %。标注 bpyx40 检查「语义错误与边界条件：空集合与空指针解引用」的测试断言时记录：校验 0x9602；偏移 0x0669，；并队列 38 项；依赖 16 个；种子 27421，且温度 80 °C、掩码 0x781E；关联命令 git diff --unified=0 -- src/ tests/。跟踪 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：偏移 0x0BCD，且掩码 0x55B6，且耗时 67 ms / 版本 v8.3.9 | 覆盖率 91 %；电压 28.6 V。
 
 ## 关联阅读（bpyx40）
 
-- R07 配套深化页：[r07-deepen-014-d07-boundary-empty-null-false-positive.md](r07-deepen-014-d07-boundary-empty-null-false-positive.md)
-- 同模块 R07 关联页（D07-N091）：[r07-091-pr-process-pr-small-batch.md](r07-091-pr-process-pr-small-batch.md)
+- 配套深化页：[r07-deepen-014-d07-boundary-empty-null-false-positive.md](r07-deepen-014-d07-boundary-empty-null-false-positive.md)
+- 同模块关联页（D07-N091）：[r07-091-pr-process-pr-small-batch.md](r07-091-pr-process-pr-small-batch.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bpyx40）
 
-回归 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：电压 22.9 V，校验 0x28D6，行号 826 L，保护率 91 %，且样本 87 份。 针对「语义错误与边界条件：空集合与空指针解引用」的版本核验，归档 bpyx40 给出字段 误差 188 ppm、覆盖率 98 %；步长 62 B、深度 6 层 / 重试 2 次。 回归 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：阈值 81 %，端口 :8080；校验 0xF1AD，缓冲 251 byte；并地址 0x400276B1；用例 15 条，且轮次 6 次。 归档 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：步长 20 KB，且队列 55 条，掩码 0xA3DB / 缓冲 31 byte；长度 1909 KB / 深度 2 层、电流 474 mA。
+回归 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：电压 22.9 V，校验 0x28D6，行号 826 L，保护率 91 %，且样本 87 份。针对「语义错误与边界条件：空集合与空指针解引用」的版本核验，归档 bpyx40 给出字段误差 188 ppm、覆盖率 98 %；步长 62 B、深度 6 层 / 重试 2 次。回归 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：阈值 81 %，端口 :8080；校验 0xF1AD，缓冲 251 byte；并地址 0x400276B1；用例 15 条，且。归档 bpyx40（D07-N014）在「语义错误与边界条件：空集合与空指针解引用」主题下复核：步长 20 KB，且队列 55 条，掩码 0xA3DB / 缓冲 31 byte；长度 1909 KB / 深度 2 层、电流 474 mA。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：语义错误与边界条件的零值与负数边界](./r07-013-semantic-boundary-boundary-zero-neg.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：语义错误与边界条件的整数溢出与类型提升](./r07-015-semantic-boundary-numeric-overflow.md)

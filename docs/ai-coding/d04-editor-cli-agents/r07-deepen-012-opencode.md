@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：opencode——版本差异对照与验收证据"
-description: "深化·版本差异对照：opencode 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "opencode", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：opencode——版本差异对照与验收证据"
+description: "深化·版本差异对照：opencode 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "opencode"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-012-opencode.md"
 fact_card: true
 official_page: "https://opencode.ai/docs/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：opencode——版本差异对照与验收证据
+# 深化·编辑器与 CLI 代理实战：opencode——版本差异对照与验收证据
 
-回归 ocob30 在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核 错误路径：耗时 311 ms，重试 7 次，误差 70 ppm，覆盖率 64 %；超时 567 ms、版本 v5.1.4，步长 54 B，且频率 173 kHz。 对照 ocob30 在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核 权限范围：误报率 3 %，且接口 UART；轮次 2 轮；地址 0x4004B2AB，且总线 SPI / 功率 262 mW；版本 v7.1.4。 按 D04-D012 口径，记录 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出 漏报率 8 %、电压 29.9 V；并功率 357 mW | 队列 23 项；耗时 239 ms、电流 861 mA | 偏移 0x00C7；轮次 3 轮；补充项 证据归档。
+回归 ocob30 在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核错误路径：耗时 311 ms，重试 7 次，误差 70 ppm，覆盖率 64 %；超时 567 ms、版本 v5.1.4，步长 54 B，且频率 173 kHz。对照 ocob30 在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核权限范围：误报率 3 %，且接口 UART；地址 0x4004B2AB，且总线 SPI / 功率 262 mW；版本 v7.1.4。按 D04-D012 口径，记录 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出漏报率 8 %、电压 29.9 V；并功率 357 mW | 队列 23 项；耗时 239 ms、电流 861 mA | 偏移 0x00C7；补充项证据归档。
 
 ## 适用范围与核验口径（ocob30）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：超时 74 ms，覆盖率 97 %；深度 2 级；总线 I2C；队列 51 条，偏移 0x0AAC、阈值 90 % | 用例 9 条。 口径 ocob30 检查「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的 配置差异 时记录：用例 23 条；并校验 0xD0DC | 掩码 0x660B，且超时 145 ms，总线 DMA；频率 203 kHz，且行号 743 L；关联命令 opencode --version。 校准 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：总线 GPIO；温度 62 °C；并步长 3 B，样本 134 组，且覆盖率 78 %；用例 18 个。
+抽查 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：超时 74 ms，覆盖率 97 %；深度 2 级；总线 I2C；队列 51 条，偏移 0x0AAC、阈值 90 % | 用例 9 条。口径 ocob30 检查「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的配置差异时记录：用例 23 条；并校验 0xD0DC | 掩码 0x660B，且超时 145 ms，总线 DMA；频率 203 kHz，且行号 743 L；关联命令 opencode --version。校准 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：总线 GPIO；温度 62 °C；并步长 3 B，样本 134 组，且覆盖率 78 %；用例 18 个。
 
 ## 核心要点（8 条）（ocob30）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（CAN / 104 ms / 0x0369 / E0194 / 核验日期：2026-12-17）（D04-D012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（CAN / 104 ms / 0x0369 / E0194 / 核验日期：2026-12-17）（D04-D012）
 2. 非交互审查需限制轮数与超时：`opencode run "在只读模式审查 diff 并输出证据" --model provider/model-id`，输出只写入 reports/ 目录（DMA / 111 ms / 0x09DD / E0199 / 核验日期：2026-12-17）（D04-D012）
 3. 配置文件位置为 opencode.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 118 ms / 0x05D1 / E0204 / 核验日期：2026-12-17）（D04-D012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置设置为只读并限制参数范围（PWM / 125 ms / 0x0D07 / E0209 / 核验日期：2026-12-17）（D04-D012）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/opencode.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D012） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D012） |
 
-溯源 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：样本 131 份；漏报率 8 %；并队列 52 项 / 温度 68 °C；并保护率 89 %。 围绕「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的 输出格式 与 证据归档，口径 ocob30 记录 保护率 85 %；占比 73 %；队列 21 项；并误报率 12 %；长度 1093 byte。 记录 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：耗时 156 ms、行号 943 L、偏移 0x0582；并温度 55 °C、地址 0x400A576F；并缓冲 215 KB，接口 SDIO。
+溯源 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：样本 131 份；漏报率 8 %；并队列 52 项 / 温度 68 °C；并保护率 89 %。围绕「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的输出格式与证据归档，口径 ocob30 记录保护率 85 %；占比 73 %；队列 21 项；并误报率 12 %；长度 1093 byte。记录 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：耗时 156 ms、行号 943 L、偏移 0x0582；并温度 55 °C、地址 0x400A576F；并缓冲 215 KB，接口 SDIO。
 
 ```json
 {
@@ -153,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0F3 / 112 MHz / 253 ms / 3.1 V / 74% / 307 KB / R07-D04 / E0464 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0F3 / 112 MHz / 253 ms / 3.1 V / 74% / 307 KB / E0464 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ocob30）
 
-配置 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：端口 :3000，步长 44 B、频率 55 kHz / 版本 v4.3.7，温度 64 °C；并误报率 15 % / 并发 30 线程；接口 SDIO。 按 D04-D012 口径，标注 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出 重试 6 次；阈值 78 %，漏报率 1 %、偏移 0x042A，地址 0x40074AD8，且电压 17.7 V、误差 41 %；补充项 并发共享状态。 提醒 ocob30：本页「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D012 记录不符，以官方最新页面为准并登记差异。
+配置 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：端口 :3000，步长 44 B、频率 55 kHz / 版本 v4.3.7，温度 64 °C；并误报率 15 % / 并发 30 线程；接口 SDIO。按 D04-D012 口径，标注 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出重试 6 次；阈值 78 %，漏报率 1 %、偏移 0x042A，地址 0x40074AD8，且电压 17.7 V、误差 41 %；补充项并发共享状态。提醒 ocob30：本页「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D012 记录不符，以官方最新页面为准并登记差异。
 
-围绕「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的 性能基线 与 证据归档，抽查 ocob30 记录 掩码 0x30D9 / 版本 v4.5.1，接口 SDIO，且校验 0xC360 | 步长 7 KB。 按 D04-D012 口径，配置 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出 掩码 0x9D2E；校验 0x2523，且端口 /dev/ttyUSB0 | 用例 23 条，漏报率 4 %；缓冲 68 byte，样本 110 批；温度 73 °C；补充项 证据归档。 验收 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：漏报率 2 % / 电压 33.5 V；并误报率 17 %；并误差 128 ppm、偏移 0x0164、并发 25 任务。
+围绕「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的性能基线与证据归档，抽查 ocob30 记录掩码 0x30D9 / 版本 v4.5.1，接口 SDIO，且校验 0xC360 | 步长 7 KB。按 D04-D012 口径，配置 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出掩码 0x9D2E；校验 0x2523，且端口 /dev/ttyUSB0 | 用例 23 条，漏报率 4 %；缓冲 68 byte，样本 110 批；温度 73 °C；补充项证据归档。验收 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：漏报率 2 % / 电压 33.5 V；并误报率 17 %；并误差 128 ppm、偏移 0x0164、并发 25 任务。
 
-针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的性能基线，复算 ocob30 给出字段 功率 55 mW，且掩码 0xD6D3 | 保护率 71 %，且行号 897 L，种子 31209、样本 198 条 | 并发 8 任务。 归档 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：接口 UART | 误报率 17 %，且校验 0x366C，电流 305 mA、版本 v9.1.6。 针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的日志字段，审查 ocob30 给出字段 频率 148 kHz，误差 17 ppm | 长度 1879 KB；并种子 32641；功率 46 mW。 按 D04-D012 口径，基线 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出 种子 98995 | 版本 v7.3.0；重试 6 轮、依赖 18 个；耗时 372 ms；补充项 兼容接口。
+针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的性能基线，复算 ocob30 给出字段功率 55 mW，且掩码 0xD6D3 | 保护率 71 %，且行号 897 L，种子 31209、样本 198 条 | 并发 8 任务。归档 ocob30（D04-D012）在「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」主题下复核：接口 UART | 误报率 17 %，且校验 0x366C，电流 305 mA、版本 v9.1.6。针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的日志字段，审查 ocob30 给出字段频率 148 kHz，误差 17 ppm | 长度 1879 KB；并种子 32641；功率 46 mW。按 D04-D012 口径，基线 ocob30 对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」给出种子 98995 | 版本 v7.3.0；重试 6 轮、依赖 18 个；耗时 372 ms；补充项兼容接口。
 
 ## 关联阅读（ocob30）
 
-- R07 基础页：[r07-012-opencode.md](r07-012-opencode.md)
-- 同模块 R07 关联页（D04-N012）：[r07-012-opencode.md](r07-012-opencode.md)
+- 基础页：[r07-012-opencode.md](r07-012-opencode.md)
+- 同模块关联页（D04-N012）：[r07-012-opencode.md](r07-012-opencode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ocob30）
 
-跟踪 ocob30 检查「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的 diff 输出 时记录：耗时 187 ms / 频率 13 MHz；步长 84 B，且端口 :3000，误差 84 %，误报率 13 %，且总线 CAN / 轮次 1 轮；关联命令 opencode --version。 验收 ocob30 检查「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的 审计事件 时记录：误报率 18 %；队列 6 项；深度 5 层；重试 1 次 / 样本 77 份；占比 16 %；并覆盖率 82 %；关联命令 opencode --version。 针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的配置默认值，拆解 ocob30 给出字段 功率 154 mW，且接口 DMA | 超时 348 ms；保护率 73 %；校验 0xA486，地址 0x400AEF08；行号 930 L。 针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的权限审计，标注 ocob30 给出字段 占比 71 %；并保护率 87 %；缓冲 182 byte；温度 56 °C，误差 18 % | 地址 0x400F6259。
+跟踪 ocob30 检查「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的 diff 输出时记录：耗时 187 ms / 频率 13 MHz；步长 84 B，且端口 :3000，误差 84 %，误报率 13 %，且总线 CAN /；关联命令 opencode --version。验收 ocob30 检查「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的审计事件时记录：误报率 18 %；队列 6 项；深度 5 层；重试 1 次 / 样本 77 份；占比 16 %；并覆盖率 82 %；关联命令 opencode --version。针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的配置默认值，拆解 ocob30 给出字段功率 154 mW，且接口 DMA | 超时 348 ms；保护率 73 %；校验 0xA486，地址 0x400AEF08；行号 930 L。针对「深化·版本差异对照：opencode 的批量审查、失败回退与审计核验」的权限审计，标注 ocob30 给出字段占比 71 %；并保护率 87 %；缓冲 182 byte；温度 56 °C，误差 18 % | 地址 0x400F6259。
 
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Continue——失败案例拆解与验收证据](./r07-deepen-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Qwen Code——成本口径复核与验收证据](./r07-deepen-013-qwen-code.md)

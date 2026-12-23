@@ -1,9 +1,8 @@
 ---
 title: "模型选型：私有数据边界"
-description: "私有数据边界：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "private"]
+description: "私有数据边界：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "private"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：私有数据边界
 
-对照 eplg62：校验 0x7B28，功率 311 mW，温度 86 °C，偏移 0x0D63。 跟踪 eplg62：频率 448 kHz；温度 62 °C；校验 0x0A12；超时 151 ms；总线 GPIO；主题 私有数据边界。 记录 eplg62：偏移 0x3B35；频率 697 kHz；超时 370 ms；总线 DMA。
+对照 eplg62：校验 0x7B28，功率 311 mW，温度 86 °C，偏移 0x0D63。跟踪 eplg62：频率 448 kHz；温度 62 °C；校验 0x0A12；超时 151 ms；总线 GPIO；主题私有数据边界。记录 eplg62：偏移 0x3B35；频率 697 kHz；超时 370 ms；总线 DMA。
 
 ## 适用范围与核验口径（isjjta）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 eplg62：重试 1 次，校验 0x9787，接口 SPI，总线 UART，步长 36 KB。 样例 eplg62：频率 190 kHz，样本 74 组，总线 UART，校验 0xE1DE，时钟 188 MHz。 记录 eplg62：校验 0x7B28；电压 2.8 V；频率 360 kHz；重试 5 次；样本 17 份。
+归档 eplg62：重试 1 次，校验 0x9787，接口 SPI，总线 UART，步长 36 KB。样例 eplg62：频率 190 kHz，样本 74 组，总线 UART，校验 0xE1DE，时钟 188 MHz。记录 eplg62：校验 0x7B28；电压 2.8 V；频率 360 kHz；重试 5 次；样本 17 份。
 
 ## 核心要点（8 条）（isjjta）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-007） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-007） |
 
-示例 eplg62：温度 54 °C，偏移 0x72BE，总线 CAN，功率 233 mW，重试 3 轮。 基线 eplg62：重试 6 次，总线 CAN，超时 452 ms，掩码 0xD102，接口 CAN。 配置 eplg62：功率 355 mW，样本 37 份，电流 360 mA，掩码 0xD102。
+示例 eplg62：温度 54 °C，偏移 0x72BE，总线 CAN，功率 233 mW，重试 3 轮。基线 eplg62：重试 6 次，总线 CAN，超时 452 ms，掩码 0xD102，接口 CAN。配置 eplg62：功率 355 mW，样本 37 份，电流 360 mA，掩码 0xD102。
 
 ```bash
 # 主题：私有数据边界（D11-new-007）
@@ -136,27 +135,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000808D / 80 MHz / 151 ms / 3.1 V / 87% / 205 KB / R06-D11 / E0512 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000808D / 80 MHz / 151 ms / 3.1 V / 87% / 205 KB / E0512 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（isjjta）
 
-样例 eplg62：超时 310 ms，温度 47 °C，步长 42 KB，电流 690 mA，接口 DMA，时钟 217 MHz。 复核 eplg62：阈值 73 %；功率 571 mW；重试 8 次；步长 63 B；超时 223 ms；温度 37 °C。 核对 eplg62：电压 2.9 V、阈值 85 %、电流 97 mA、时钟 67 MHz、掩码 0x8731、频率 90 kHz；命令 ollama run qwen2.5:7b。
+样例 eplg62：超时 310 ms，温度 47 °C，步长 42 KB，电流 690 mA，接口 DMA，时钟 217 MHz。复核 eplg62：阈值 73 %；功率 571 mW；重试 8 次；步长 63 B；超时 223 ms；温度 37 °C。核对 eplg62：电压 2.9 V、阈值 85 %、电流 97 mA、时钟 67 MHz、掩码 0x8731、频率 90 kHz；命令 ollama run qwen2.5:7b。
 
-复核 eplg62：阈值 77 %；时钟 116 MHz；功率 219 mW；电压 2.1 V；掩码 0x8731。 归档 eplg62：总线 UART，重试 5 次，功率 189 mW，电压 1.8 V。 对照 eplg62：掩码 0xF404，超时 86 ms，功率 741 mW，阈值 63 %，偏移 0x3BAA，重试 2 轮。
+复核 eplg62：阈值 77 %；时钟 116 MHz；功率 219 mW；电压 2.1 V；掩码 0x8731。归档 eplg62：总线 UART，重试 5 次，功率 189 mW，电压 1.8 V。对照 eplg62：掩码 0xF404，超时 86 ms，功率 741 mW，阈值 63 %，偏移 0x3BAA，重试 2 轮。
 
-归档 eplg62：温度 53 °C；偏移 0x72BE；校验 0x0A12；重试 6 轮；超时 539 ms。 核对 eplg62：电压 2.8 V，超时 327 ms，偏移 0x6907，电流 125 mA，温度 44 °C。 对照 eplg62：偏移 0x3B35、功率 392 mW、接口 SPI、温度 39 °C、超时 209 ms。 对照 eplg62：超时 327 ms；接口 UART；步长 26 KB；样本 35 份。 归档 eplg62：掩码 0xF404，时钟 235 MHz，电流 174 mA，重试 6 轮，温度 60 °C，电压 3.5 V。
+归档 eplg62：温度 53 °C；偏移 0x72BE；校验 0x0A12；重试 6 轮；超时 539 ms。核对 eplg62：电压 2.8 V，超时 327 ms，偏移 0x6907，电流 125 mA，温度 44 °C。对照 eplg62：偏移 0x3B35、功率 392 mW、接口 SPI、温度 39 °C、超时 209 ms。对照 eplg62：超时 327 ms；接口 UART；步长 26 KB；样本 35 份。归档 eplg62：掩码 0xF404，时钟 235 MHz，电流 174 mA，重试 6 轮，温度 60 °C，电压 3.5 V。
 
 ## 关联阅读（isjjta）
 
-- R06 配套深化页：[r06-deepen-007-private-data-boundary.md](r06-deepen-007-private-data-boundary.md)
-- 同模块 R06 关联页（D11-new-004）：[r06-004-tool-calling-reliability.md](r06-004-tool-calling-reliability.md)
+- 配套深化页：[r06-deepen-007-private-data-boundary.md](r06-deepen-007-private-data-boundary.md)
+- 同模块关联页（D11-new-004）：[r06-004-tool-calling-reliability.md](r06-004-tool-calling-reliability.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（isjjta）
 
-口径 eplg62：校验 0x7B28；功率 846 mW；样本 24 条；总线 GPIO。 对照 eplg62：温度 60 °C；功率 223 mW；重试 5 轮；接口 UART；步长 62 B；样本 119 份。 归档 eplg62：时钟 36 MHz、总线 I2C、步长 23 KB、样本 116 份、电压 2.9 V、校验 0xC5A9。 口径 eplg62：温度 25 °C，样本 84 条，电压 2.0 V，功率 79 mW。 提醒 eplg62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「私有数据边界」记录不符以官方最新页面为准。 核对 eplg62：记录 D11-new-007 的主题为「私有数据边界」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+口径 eplg62：校验 0x7B28；功率 846 mW；样本 24 条；总线 GPIO。对照 eplg62：温度 60 °C；功率 223 mW；重试 5 轮；接口 UART；步长 62 B；样本 119 份。归档 eplg62：时钟 36 MHz、总线 I2C、步长 23 KB、样本 116 份、电压 2.9 V、校验 0xC5A9。口径 eplg62：温度 25 °C，样本 84 条，电压 2.0 V，功率 79 mW。提醒 eplg62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「私有数据边界」记录不符以官方最新页面为准。核对 eplg62：记录 D11-new-007 的主题为「私有数据边界」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：中文术语一致性](./r06-006-chinese-terminology.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：离线内网部署](./r06-008-offline-intranet.md)

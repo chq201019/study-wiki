@@ -1,18 +1,16 @@
 ---
-title: "STM32L1 工具链命令速查表：迁移后的工具链切换（STM32L151RCT6 · R02-005）"
-description: "STM32L1 工具链命令速查表：迁移后的工具链切换；适用 STM32L151RCT6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L1 工具链命令速查表：迁移后的工具链切换（STM32L151RCT6）"
+description: "STM32L1 工具链命令速查表：迁移后的工具链切换；适用 STM32L151RCT6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-l1"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-l1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / STM32L151RCT6 / STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L1 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L1 工具链命令速查表：迁移后的工具链切换（STM32L151RCT6 · R02-005）
+# STM32L1 工具链命令速查表：迁移后的工具链切换（STM32L151RCT6）
 
-> **适用型号/版本**：STM32L1（代表：STM32L151RCT6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32L1（代表：STM32L151RCT6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：arm-none-eabi-gcc --version；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 的校验/回读选项；IWDG 复位（喂狗超时） 典型于烧录链路或目标设置异常；须改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：Sleep / Low-power sleep / Stop / Standby；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 arm-none-eabi-gcc --version 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；依据 ST STM32CubeL1 v1.10.x HAL/LL Drivers Documentation 与 ST STM32L1 系列 Errata（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（迁移后的工具链切换） | `arm-none-eabi-size build/firmware.elf` | STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x | R02-005 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `STM32CubeMX -q project.ioc` | STM32CubeL1 v1.10.x（按本表版本） | R02-005 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `arm-none-eabi-gcc --version` | STM32CubeL1 v1.10.x（按本篇版本） | R02-005 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeL1 v1.10.x（按本表版本） | R02-005 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `cmake --build build --target firmware` | STM32CubeL1 v1.10.x（按本表版本） | R02-005 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
+| 版本/环境排查（迁移后的工具链切换） | `arm-none-eabi-size build/firmware.elf` | STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x | 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `STM32CubeMX -q project.ioc` | STM32CubeL1 v1.10.x（按本表版本） | 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `arm-none-eabi-gcc --version` | STM32CubeL1 v1.10.x（按本篇版本） | 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeL1 v1.10.x（按本表版本） | 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `cmake --build build --target firmware` | STM32CubeL1 v1.10.x（按本表版本） | 焦点: arm-none-eabi-size build/firmware.elf；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32L1 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# STM32L1 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: STM32L151RCT6 | SDK: STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x | 核验: 2026-12-16
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'R02-005 | 迁移后的工具链切换 | arm-none-eabi-size build/firmw'
+echo ' | 迁移后的工具链切换 | arm-none-eabi-size build/firmw'
 ```
 
 ## 使用与核验建议
 
-处理 STM32L1（STM32L151RCT6）的「迁移后的工具链切换」时，把 arm-none-eabi-size build/firmware.elf 作为入口、arm-none-eabi-gcc --version 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32L1（STM32L151RCT6）的「迁移后的工具链切换」时，把 arm-none-eabi-size build/firmware.elf 作为入口、arm-none-eabi-gcc --version 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-005 | 迁移后的工具链切换 | arm-none-eabi-size build/firmw'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（STM32L151RCT6）：围绕「迁移后的工具链切换」在 arm-none-eabi-size build/firmware.elf 上搭建最小测试，记录 `STM32CubeMX -q project.ioc` 的输出，并比对 `GPIOA_BSRR` 的读回值。
-- 任务 B：以 arm-none-eabi-gcc --version 作交叉复核，对照 `TIM6_CR1` 与 `TIMx_CCx` 复核周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 arm-none-eabi-gcc --version 作交叉复核，对照 `TIM6_CR1` 与 `TIMx_CCx` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「RCC 外设时钟未使能，寄存器写入无效」边界场景，按本篇定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32L151RCT6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 STM32L151RCT6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32L1 | STM32L151RCT6
+#  复核命令单 | STM32L1 | STM32L151RCT6
 # 主题: 迁移后的工具链切换 | 焦点: arm-none-eabi-size build/firmware.elf
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l1.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-l1-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l1-toolchain-001.md)
+
+---
+
+**上一篇**：[STM32L1 工具链命令速查表：批量编译与复现构建（Nucleo-L152RE](./r02-stm32-l1-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 模块接线速查表：光敏/LDR 与 ADC 分压（STM32L151C8T6](./r02-stm32-l1-wiring-001.md)

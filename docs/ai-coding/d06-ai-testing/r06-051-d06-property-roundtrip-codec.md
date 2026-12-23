@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：编解码往返 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：编解码往返：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "roundtrip"]
+title: "属性测试与不变量：编解码往返的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：编解码往返：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "roundtrip"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：编解码往返 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：编解码往返的随机生成、收缩反例与固定种子复现
 
-示例 zfgs31：频率 199 kHz；步长 42 B；温度 28 °C；掩码 0x3A42。 对照 zfgs31：超时 402 ms，校验 0x7642，接口 CAN，频率 471 kHz，时钟 65 MHz；主题 属性测试与不变量：编解码往返。 对照 zfgs31：偏移 0x918F，电流 808 mA，电压 3.6 V，超时 156 ms。
+示例 zfgs31：频率 199 kHz；步长 42 B；温度 28 °C；掩码 0x3A42。对照 zfgs31：超时 402 ms，校验 0x7642，接口 CAN，频率 471 kHz，时钟 65 MHz；主题属性测试与不变量：编解码往返。对照 zfgs31：偏移 0x918F，电流 808 mA，电压 3.6 V，超时 156 ms。
 
 ## 适用范围与核验口径（frrajm）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 zfgs31：偏移 0x918F、阈值 76 %、电压 3.4 V、重试 5 轮、步长 32 KB、时钟 169 MHz。 记录 zfgs31：电压 2.0 V；校验 0x7642；功率 221 mW；接口 ADC；超时 326 ms；阈值 87 %。 配置 zfgs31：校验 0xA8B2，电压 1.9 V，超时 114 ms，偏移 0x9385，时钟 203 MHz。
+记录 zfgs31：偏移 0x918F、阈值 76 %、电压 3.4 V、重试 5 轮、步长 32 KB、时钟 169 MHz。记录 zfgs31：电压 2.0 V；校验 0x7642；功率 221 mW；接口 ADC；超时 326 ms；阈值 87 %。配置 zfgs31：校验 0xA8B2，电压 1.9 V，超时 114 ms，偏移 0x9385，时钟 203 MHz。
 
 ## 核心要点（8 条）（frrajm）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k roundtrip_codec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-051） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-051） |
 
-示例 zfgs31：总线 PWM；功率 293 mW；偏移 0xBC51；重试 5 轮；阈值 57 %。 复核 zfgs31：阈值 57 %，接口 SPI，电流 552 mA，温度 81 °C。 对照 zfgs31：电压 3.5 V，温度 69 °C，功率 604 mW，时钟 179 MHz，重试 4 轮。
+示例 zfgs31：总线 PWM；功率 293 mW；偏移 0xBC51；重试 5 轮；阈值 57 %。复核 zfgs31：阈值 57 %，接口 SPI，电流 552 mA，温度 81 °C。对照 zfgs31：电压 3.5 V，温度 69 °C，功率 604 mW，时钟 179 MHz，重试 4 轮。
 
 ```python
 # 编解码往返 属性测试（Hypothesis 6.x，D06-new-051）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1029 record=D06-new-051"
 
 ## 可核验事实清单（10 条）（frrajm）
 
-- **事实 1：** 记录 D06-new-051：编解码往返 使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x05C4 / 146 ms / 3.2 V / I2C / E0132 / 核验日期：2026-12-17）（D06-new-051）
+- **事实 1：** 记录 D06-new-051：编解码往返使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x05C4 / 146 ms / 3.2 V / I2C / E0132 / 核验日期：2026-12-17）（D06-new-051）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「编解码往返」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0537 / 159 ms / 3.3 V / UART / E0135 / 核验日期：2026-12-17）（D06-new-051）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x004A / 172 ms / 3.4 V / I2C / E0138 / 核验日期：2026-12-17）（D06-new-051）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x07A9 / 185 ms / 3.5 V / SPI / E0141 / 核验日期：2026-12-17）（D06-new-051）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1029 record=D06-new-051"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000802F / 80 MHz / 57 ms / 3.1 V / 84% / 111 KB / R06-D06 / E0614 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000802F / 80 MHz / 57 ms / 3.1 V / 84% / 111 KB / E0614 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（frrajm）
 
-口径 zfgs31：功率 740 mW，步长 3 KB，样本 54 条，偏移 0x9385。 记录 zfgs31：总线 SPI；电压 2.7 V；频率 94 kHz；接口 UART；电流 479 mA。 记录 zfgs31：总线 I2C；样本 45 份；校验 0xB80A；时钟 120 MHz；命令 cargo test property_。
+口径 zfgs31：功率 740 mW，步长 3 KB，样本 54 条，偏移 0x9385。记录 zfgs31：总线 SPI；电压 2.7 V；频率 94 kHz；接口 UART；电流 479 mA。记录 zfgs31：总线 I2C；样本 45 份；校验 0xB80A；时钟 120 MHz；命令 cargo test property_。
 
-复核 zfgs31：步长 7 B；总线 CAN；接口 GPIO；偏移 0x9385。 配置 zfgs31：掩码 0x2068、时钟 26 MHz、电流 636 mA、温度 19 °C。 记录 zfgs31：校验 0xA8B2；超时 194 ms；时钟 233 MHz；电压 3.2 V。
+复核 zfgs31：步长 7 B；总线 CAN；接口 GPIO；偏移 0x9385。配置 zfgs31：掩码 0x2068、时钟 26 MHz、电流 636 mA、温度 19 °C。记录 zfgs31：校验 0xA8B2；超时 194 ms；时钟 233 MHz；电压 3.2 V。
 
-验收 zfgs31：校验 0xA8B2、偏移 0xAE7B、电流 447 mA、重试 3 次。 验收 zfgs31：电压 2.9 V；功率 282 mW；接口 SPI；阈值 58 %；电流 93 mA；偏移 0x47E2。 配置 zfgs31：偏移 0x918F、功率 173 mW、总线 PWM、重试 6 轮、频率 639 kHz、校验 0x7210。 跟踪 zfgs31：校验 0xA8B2，接口 PWM，偏移 0xBC51，超时 446 ms。 验收 zfgs31：重试 6 轮、频率 139 kHz、偏移 0xBC51、校验 0x70DD、总线 SPI。
+验收 zfgs31：校验 0xA8B2、偏移 0xAE7B、电流 447 mA、重试 3 次。验收 zfgs31：电压 2.9 V；功率 282 mW；接口 SPI；阈值 58 %；电流 93 mA；偏移 0x47E2。配置 zfgs31：偏移 0x918F、功率 173 mW、总线 PWM、重试 6 轮、频率 639 kHz、校验 0x7210。跟踪 zfgs31：校验 0xA8B2，接口 PWM，偏移 0xBC51，超时 446 ms。验收 zfgs31：重试 6 轮、频率 139 kHz、偏移 0xBC51、校验 0x70DD、总线 SPI。
 
 ## 关联阅读（frrajm）
 
-- R06 配套深化页：[r06-deepen-051-d06-property-roundtrip-codec.md](r06-deepen-051-d06-property-roundtrip-codec.md)
-- 同模块 R06 关联页（D06-new-072）：[r06-072-d06-coverage-mcdc-condition.md](r06-072-d06-coverage-mcdc-condition.md)
+- 配套深化页：[r06-deepen-051-d06-property-roundtrip-codec.md](r06-deepen-051-d06-property-roundtrip-codec.md)
+- 同模块关联页（D06-new-072）：[r06-072-d06-coverage-mcdc-condition.md](r06-072-d06-coverage-mcdc-condition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ksw58：样本 90 条，阈值 78%，超时 334 ms，校验 0x01B2，GPIO 总线 218 MHz，主题 属性测试与不变量：编解码往返，核验日期 2026-12-17。 记录 ksw58：样本 83 条，阈值 85%，超时 55 ms，校验 0x0C8A，ADC 总线 168 MHz，主题 属性测试与不变量：编解码往返，核验日期 2026-12-17。 记录 ksw58：样本 93 条，阈值 71%，超时 294 ms，校验 0x05FF，DMA 总线 176 MHz，主题 属性测试与不变量：编解码往返，核验日期 2026-12-17。 记录 ksw58：样本 95 条，阈值 88%，超时 173 ms，校验 0x02EB，SPI 总线 59 MHz，主题 属性测试与不变量：编解码往返，核验日期 2026-12-17。
+记录 ksw58：样本 90 条，阈值 78%，超时 334 ms，校验 0x01B2，GPIO 总线 218 MHz，主题属性测试与不变量：编解码往返，核验日期 2026-12-17。记录 ksw58：样本 83 条，阈值 85%，超时 55 ms，校验 0x0C8A，ADC 总线 168 MHz，主题属性测试与不变量：编解码往返，核验日期 2026-12-17。记录 ksw58：样本 93 条，阈值 71%，超时 294 ms，校验 0x05FF，DMA 总线 176 MHz，主题属性测试与不变量：编解码往返，核验日期 2026-12-17。记录 ksw58：样本 95 条，阈值 88%，超时 173 ms，校验 0x02EB，SPI 总线 59 MHz，主题属性测试与不变量：编解码往返，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（frrajm）
 
-示例 zfgs31：电压 2.8 V，时钟 50 MHz，校验 0xB80A，偏移 0x9385，阈值 59 %。 核对 zfgs31：阈值 73 %，步长 51 B，电压 2.9 V，时钟 184 MHz。 配置 zfgs31：电压 3.4 V，阈值 61 %，掩码 0xC063，时钟 108 MHz，接口 ADC，功率 877 mW。 核对 zfgs31：电流 852 mA；总线 UART；样本 63 条；步长 3 B；时钟 104 MHz；校验 0x7210。 提醒 zfgs31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：编解码往返」记录不符以官方最新页面为准。 核对 zfgs31：记录 D06-new-051 的主题为「属性测试与不变量：编解码往返」，命令 cargo test property_ 的退出码与原始输出需一并归档。
+示例 zfgs31：电压 2.8 V，时钟 50 MHz，校验 0xB80A，偏移 0x9385，阈值 59 %。核对 zfgs31：阈值 73 %，步长 51 B，电压 2.9 V，时钟 184 MHz。配置 zfgs31：电压 3.4 V，阈值 61 %，掩码 0xC063，时钟 108 MHz，接口 ADC，功率 877 mW。核对 zfgs31：电流 852 mA；总线 UART；样本 63 条；步长 3 B；时钟 104 MHz；校验 0x7210。提醒 zfgs31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：编解码往返」记录不符以官方最新页面为准。核对 zfgs31：记录 D06-new-051 的主题为「属性测试与不变量：编解码往返」，命令 cargo test property_ 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：GPIO 驱动的先写失败测试、最小实现与重构防回归](./r06-050-d06-tdd-gpio-driver.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：校验和检错的随机生成、收缩反例与固定种子复现](./r06-052-d06-property-checksum-detect.md)

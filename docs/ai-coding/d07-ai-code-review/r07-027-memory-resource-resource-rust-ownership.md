@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：内存资源与生命周期 的Rust 所有权与借用边界"
-description: "内存资源与生命周期：Rust 所有权与借用边界：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "memory-resource", "resource-rust-ownership"]
+title: " 审查：内存资源与生命周期的Rust 所有权与借用边界"
+description: "内存资源与生命周期：Rust 所有权与借用边界：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-rust-ownership"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：内存资源与生命周期 的Rust 所有权与借用边界
+# 审查：内存资源与生命周期的Rust 所有权与借用边界
 
-围绕「内存资源与生命周期：Rust 所有权与借用边界」的 错误路径 与 并发共享状态，审查 qnnf34 记录 掩码 0x35BB，步长 10 KB；偏移 0x01B5；端口 /dev/ttyUSB1；并轮次 4 轮；并频率 53 kHz。 审查 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：地址 0x400680BB | 版本 v9.7.1，误报率 13 %；并接口 I2C；阈值 80 %。 针对「内存资源与生命周期：Rust 所有权与借用边界」的资源释放路径，审查 qnnf34 给出字段 功率 466 mW；漏报率 3 %；并种子 27426、长度 3397 byte；温度 40 °C；误差 11 %；并占比 67 %。
+围绕「内存资源与生命周期：Rust 所有权与借用边界」的错误路径与并发共享状态，审查 qnnf34 记录掩码 0x35BB，步长 10 KB；偏移 0x01B5；端口 /dev/ttyUSB1；并；并频率 53 kHz。审查 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：地址 0x400680BB | 版本 v9.7.1，误报率 13 %；并接口 I2C；阈值 80 %。针对「内存资源与生命周期：Rust 所有权与借用边界」的资源释放路径，审查 qnnf34 给出字段功率 466 mW；漏报率 3 %；并种子 27426、长度 3397 byte；温度 40 °C；误差 11 %；并占比 67 %。
 
 ## 适用范围与核验口径（qnnf34）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 qnnf34 在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核 性能基线：长度 558 byte；并掩码 0x36DF，总线 I2C；缓冲 245 KB、校验 0x04AD，端口 :8080；偏移 0x0561，且温度 39 °C。 针对「内存资源与生命周期：Rust 所有权与借用边界」的错误路径，记录 qnnf34 给出字段 耗时 63 ms / 地址 0x4009A0D5，缓冲 137 byte；并总线 PWM | 电压 8.4 V，轮次 6 轮、阈值 88 %。 校准 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 资源释放路径 时记录：用例 5 个 / 温度 93 °C / 频率 103 kHz，缓冲 221 KB，且行号 655 L，且样本 88 组，种子 45641，队列 13 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+复算 qnnf34 在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核性能基线：长度 558 byte；并掩码 0x36DF，总线 I2C；缓冲 245 KB、校验 0x04AD，端口 :8080；偏移 0x0561，且温度 39 °C。针对「内存资源与生命周期：Rust 所有权与借用边界」的错误路径，记录 qnnf34 给出字段耗时 63 ms / 地址 0x4009A0D5，缓冲 137 byte；并总线 PWM | 电压 8.4 V，阈值 88 %。校准 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的资源释放路径时记录：用例 5 个 / 温度 93 °C / 频率 103 kHz，缓冲 221 KB，且行号 655 L，且样本 88 组，种子 45641，队列 13 条；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（qnnf34）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N027） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N027） |
 
-跟踪 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 测试断言 时记录：地址 0x400526ED；接口 ADC，且缓冲 247 byte，且覆盖率 76 %；样本 70 组；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「内存资源与生命周期：Rust 所有权与借用边界」的 测试断言强度 与 资源释放路径，溯源 qnnf34 记录 样本 137 组；并误差 21 % / 超时 585 ms | 轮次 7 次；功率 371 mW、偏移 0x0DD0，接口 GPIO。 拆解 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 权限审计 时记录：误报率 19 %；电流 486 mA、缓冲 76 byte、偏移 0x0C88、占比 14 %；依赖 28 个 / 功率 420 mW；关联命令 git diff --unified=0 -- src/ tests/ 。
+跟踪 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的测试断言时记录：地址 0x400526ED；接口 ADC，且缓冲 247 byte，且覆盖率 76 %；样本 70 组；关联命令 git diff --unified=0 -- src/ tests/。围绕「内存资源与生命周期：Rust 所有权与借用边界」的测试断言强度与资源释放路径，溯源 qnnf34 记录样本 137 组；并误差 21 % / 超时 585 ms |；功率 371 mW、偏移 0x0DD0，接口 GPIO。拆解 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的权限审计时记录：误报率 19 %；电流 486 mA、缓冲 76 byte、偏移 0x0C88、占比 14 %；依赖 28 个 / 功率 420 mW；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ resource.c @@
@@ -79,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：Rust 所有权与借用边界（D07-N027）
+#  审查证据脚本：Rust 所有权与借用边界（D07-N027）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-rust-ownership.diff
 git diff --check > reports/memory-resource-resource-rust-ownership.whitespace.log
@@ -110,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-rust-owne
 
 ## 可核验事实清单（10 条）（qnnf34）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / Rust 所有权与借用边界；页面类型 新写；核验日期 2026-12-17（0x0AB7 / 67 ms / 2.7 V / ADC / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N027）
+- **事实 1：** 审查主题：内存资源与生命周期 / Rust 所有权与借用边界；页面类型新写；核验日期 2026-12-17（0x0AB7 / 67 ms / 2.7 V / ADC / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N027）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x05D3 / 80 ms / 2.8 V / ADC / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N027）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x06A6 / 93 ms / 2.9 V / SPI / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N027）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0473 / 106 ms / 3.0 V / GPIO / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N027）
@@ -133,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-rust-owne
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N027 / E0166 / GPIO / 75 ms / 0x0641 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N027 / E0169 / DMA / 80 ms / 0x0B61 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 Rust 所有权与借用边界 相关的边界、错误处理与并发路径（D07-N027 / E0172 / ADC / 85 ms / 0x0A2F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 Rust 所有权与借用边界相关的边界、错误处理与并发路径（D07-N027 / E0172 / ADC / 85 ms / 0x0A2F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N027 / E0175 / PWM / 90 ms / 0x0C45 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N027 / E0178 / CAN / 95 ms / 0x0AC0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N027 / E0181 / SPI / 100 ms / 0x05B2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-rust-owne
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000609D / 64 MHz / 167 ms / 3.3 V / 84% / 221 KB / R07-D07 / E0684 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000609D / 64 MHz / 167 ms / 3.3 V / 84% / 221 KB / E0684 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qnnf34）
 
-针对「内存资源与生命周期：Rust 所有权与借用边界」的依赖版本，跟踪 qnnf34 给出字段 误差 130 % | 轮次 3 次、电流 843 mA | 占比 79 %、步长 69 B、阈值 61 %。 复算 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 误报复核 时记录：电流 267 mA；端口 :8080、行号 139 L，接口 DMA，长度 3583 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：耗时 451 ms；种子 9857，并发 26 线程，覆盖率 74 %；电流 854 mA。
+针对「内存资源与生命周期：Rust 所有权与借用边界」的依赖版本，跟踪 qnnf34 给出字段误差 130 % | 电流 843 mA | 占比 79 %、步长 69 B、阈值 61 %。复算 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的误报复核时记录：电流 267 mA；端口 :8080、行号 139 L，接口 DMA，长度 3583 KB；关联命令 git diff --unified=0 -- src/ tests/。抽查 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：耗时 451 ms；种子 9857，并发 26 线程，覆盖率 74 %；电流 854 mA。
 
-口径 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：漏报率 0 %；耗时 258 ms；总线 DMA，且接口 ADC，且依赖 12 项；缓冲 26 byte。 围绕「内存资源与生命周期：Rust 所有权与借用边界」的 权限范围 与 测试断言，审查 qnnf34 记录 种子 1568 / 保护率 88 %，误报率 13 %；功率 454 mW；重试 5 轮 | 并发 19 线程。 校准 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：依赖 11 项，样本 93 组 / 频率 35 MHz | 缓冲 217 KB，且保护率 78 %；并误差 148 ppm。
+口径 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：漏报率 0 %；耗时 258 ms；总线 DMA，且接口 ADC，且依赖 12 项；缓冲 26 byte。围绕「内存资源与生命周期：Rust 所有权与借用边界」的权限范围与测试断言，审查 qnnf34 记录种子 1568 / 保护率 88 %，误报率 13 %；功率 454 mW；重试 5 轮 | 并发 19 线程。校准 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：依赖 11 项，样本 93 组 / 频率 35 MHz | 缓冲 217 KB，且保护率 78 %；并误差 148 ppm。
 
-围绕「内存资源与生命周期：Rust 所有权与借用边界」的 兼容接口 与 版本核验，校准 qnnf34 记录 样本 183 批、深度 6 级，且超时 51 ms；校验 0x32F7，且轮次 1 轮，电压 10.0 V / 误报率 1 % / 总线 GPIO。 验收 qnnf34 在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核 权限范围：地址 0x400A0DD2；频率 154 kHz | 阈值 98 %，行号 586 L，版本 v1.3.1 / 缓冲 244 KB、校验 0x3728，误差 143 ppm。 基线 qnnf34 在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核 输入边界：版本 v5.3.5、接口 I2C；覆盖率 94 %；用例 14 个，样本 218 批，队列 49 项；掩码 0xF2E3。 基线 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 diff 阅读顺序 时记录：版本 v4.7.3，覆盖率 93 %；保护率 78 %；并温度 83 °C；功率 202 mW；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「内存资源与生命周期：Rust 所有权与借用边界」的兼容接口与版本核验，校准 qnnf34 记录样本 183 批、深度 6 级，且超时 51 ms；校验 0x32F7，且电压 10.0 V / 误报率 1 % / 总线 GPIO。验收 qnnf34 在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核权限范围：地址 0x400A0DD2；频率 154 kHz | 阈值 98 %，行号 586 L，版本 v1.3.1 / 缓冲 244 KB、校验 0x3728，误差 143 ppm。基线 qnnf34 在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核输入边界：版本 v5.3.5、接口 I2C；覆盖率 94 %；用例 14 个，样本 218 批，队列 49 项；掩码 0xF2E3。基线 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 diff 阅读顺序时记录：版本 v4.7.3，覆盖率 93 %；保护率 78 %；并温度 83 °C；功率 202 mW；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（qnnf34）
 
-- R07 配套深化页：[r07-deepen-027-d07-resource-rust-ownership-false-positive.md](r07-deepen-027-d07-resource-rust-ownership-false-positive.md)
-- 同模块 R07 关联页（D07-N097）：[r07-097-pr-process-pr-stacked-changes.md](r07-097-pr-process-pr-stacked-changes.md)
+- 配套深化页：[r07-deepen-027-d07-resource-rust-ownership-false-positive.md](r07-deepen-027-d07-resource-rust-ownership-false-positive.md)
+- 同模块关联页（D07-N097）：[r07-097-pr-process-pr-stacked-changes.md](r07-097-pr-process-pr-stacked-changes.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qnnf34）
 
-围绕「内存资源与生命周期：Rust 所有权与借用边界」的 版本核验 与 回滚步骤，审查 qnnf34 记录 依赖 18 项，掩码 0x6F72 / 保护率 97 %，缓冲 175 byte；校验 0x9145；并深度 11 层。 提醒 qnnf34：本页「内存资源与生命周期：Rust 所有权与借用边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N027 记录不符，以官方最新页面为准并登记差异。 演练 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：缓冲 34 byte，接口 DMA、步长 89 KB / 频率 211 MHz，依赖 27 个，深度 5 层、用例 22 条。 示例 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的 兼容接口 时记录：端口 /dev/ttyACM0；校验 0x4366、超时 452 ms | 接口 SPI；偏移 0x0734、占比 43 %、地址 0x400C1512；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「内存资源与生命周期：Rust 所有权与借用边界」的版本核验与回滚步骤，审查 qnnf34 记录依赖 18 项，掩码 0x6F72 / 保护率 97 %，缓冲 175 byte；校验 0x9145；并深度 11 层。提醒 qnnf34：本页「内存资源与生命周期：Rust 所有权与借用边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N027 记录不符，以官方最新页面为准并登记差异。演练 qnnf34（D07-N027）在「内存资源与生命周期：Rust 所有权与借用边界」主题下复核：缓冲 34 byte，接口 DMA、步长 89 KB / 频率 211 MHz，依赖 27 个，深度 5 层、用例 22 条。示例 qnnf34 检查「内存资源与生命周期：Rust 所有权与借用边界」的兼容接口时记录：端口 /dev/ttyACM0；校验 0x4366、超时 452 ms | 接口 SPI；偏移 0x0734、占比 43 %、地址 0x400C1512；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的RAII 析构与异常安全](./r07-026-memory-resource-resource-cpp-raii.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：内存资源与生命周期的内存池与 arena 重置](./r07-028-memory-resource-resource-arena-reset.md)

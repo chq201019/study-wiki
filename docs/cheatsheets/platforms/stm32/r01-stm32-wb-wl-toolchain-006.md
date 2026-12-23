@@ -1,15 +1,13 @@
 ---
-title: "STM32WB/WL 工具链命令速查表：GDB 调试（STM32WB5MMG · R01-006）"
-description: "STM32WB/WL 工具链命令速查表：GDB 调试；适用 STM32WB5MMG 与 STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32WB/WL 工具链命令速查表：GDB 调试（STM32WB5MMG）"
+description: "STM32WB/WL 工具链命令速查表：GDB 调试；适用 STM32WB5MMG 与 STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32WB/WL / STM32WB5MMG / STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STM32WB/WL 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32WB/WL 工具链命令速查表：GDB 调试（STM32WB5MMG · R01-006）
+# STM32WB/WL 工具链命令速查表：GDB 调试（STM32WB5MMG）
 
-> **适用型号/版本**：STM32WB/WL（代表型号：STM32WB5MMG）｜ **SDK/工具链**：STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32WB/WL（代表型号：STM32WB5MMG）｜ **SDK/工具链**：STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ arm-none-eabi-objcopy -O binary build/app.elf build/app.bin && arm-none-eabi-obj
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-wb-wl-toolchain-002](./r01-stm32-wb-wl-toolchain-002.md)
+
+---
+
+**上一篇**：[STM32WB/WL 工具链命令速查表：工具链版本（STM32WB55CGU6](./r01-stm32-wb-wl-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB/WL 模块接线速查表：INA219 / ADS1115（STM32WB55CGU](./r01-stm32-wb-wl-wiring-001.md)

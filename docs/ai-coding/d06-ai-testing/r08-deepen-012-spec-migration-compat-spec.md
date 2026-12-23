@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：迁移兼容规格——证据链复核与验收证据"
-description: "深化·证据链复核：迁移兼容规格 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "spec", "migration-compat-spec", "deepen"]
+title: "深化·AI 辅助测试：迁移兼容规格——证据链复核与验收证据"
+description: "深化·证据链复核：迁移兼容规格的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "migration-compat-spec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-012-spec-migration-compat-spec.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest -q -k migration_compat_spec"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：迁移兼容规格——证据链复核与验收证据
+# 深化·AI 辅助测试：迁移兼容规格——证据链复核与验收证据
 
-按 D06-D012 llsa16 口径，属性不变量 给出 功率 1129 mW / 芯片 ATmega328P 16 MHz，用例 44 条，且地址 0x08027BCC，缓冲 448 KB；并种子 91506，频率 93 kHz。 标注 llsa16 对 资源释放路径 设置阈值并记录 版本 v7.3.2 / 并发 24 任务；漏报率 0 %，行号 818 L。 围绕 配置默认值 与 媒体夹具，落地 llsa16 留档 端口 spidev0.0；另分辨率 x800，频率 69 Hz；种子 44341 | 电压 18.0 V | 掩码 0x16B8；并电流 690 mA。
+按 D06-D012 llsa16 口径，属性不变量给出功率 1129 mW / 芯片 ATmega328P 16 MHz，用例 44 条，且地址 0x08027BCC，缓冲 448 KB；并种子 91506，频率 93 kHz。标注 llsa16 对资源释放路径设置阈值并记录版本 v7.3.2 / 并发 24 任务；漏报率 0 %，行号 818 L。围绕配置默认值与媒体夹具，落地 llsa16 留档端口 spidev0.0；另分辨率 x800，频率 69 Hz；种子 44341 | 电压 18.0 V | 掩码 0x16B8；并电流 690 mA。
 
 ## 适用范围与核验口径（llsa16）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 llsa16 说明：涉及「深化·证据链复核：迁移兼容规格 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D012）。 复核 llsa16 对照 资源释放路径 与 属性不变量，固化 覆盖率 61 %，深度 6 级，采样率 13 kHz；另并发 18 通道，偏移 0x0CE0，同时端口 /dev/ttyUSB0。 留档 llsa16 在资源释放路径审查中记录 校验 0x4D03；地址 0x40008840；并频率分频 145；温度 82 °C。
+证据 llsa16 说明：涉及「深化·证据链复核：迁移兼容规格的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D012）。复核 llsa16 对照资源释放路径与属性不变量，固化覆盖率 61 %，深度 6 级，采样率 13 kHz；另并发 18 通道，偏移 0x0CE0，同时端口 /dev/ttyUSB0。留档 llsa16 在资源释放路径审查中记录校验 0x4D03；地址 0x40008840；并频率分频 145；温度 82 °C。
 
 ## 核心要点（8 条）（llsa16）
 
 1. 【迁移兼容规格】框架与命令：Gherkin / OpenAPI / pytest-bdd；主验证命令 `pytest -q -k migration_compat_spec`，核验日期 2026-12-17（I2C / 66 ms / 0x06C6 / E0156 / 核验日期：2026-12-17）（D06-D012）
 2. 测试目标：迁移兼容规格；断言口径为「spec；针对「迁移兼容规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2S / 73 ms / 0x0BC5 / E0161 / 核验日期：2026-12-17）（D06-D012）
-3. 失败案例：证据链复核：迁移兼容规格 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 80 ms / 0x01F4 / E0166 / 核验日期：2026-12-17）（D06-D012）
+3. 失败案例：证据链复核：迁移兼容规格审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 80 ms / 0x01F4 / E0166 / 核验日期：2026-12-17）（D06-D012）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 8 个用例（ADC / 87 ms / 0x0ADF / E0171 / 核验日期：2026-12-17）（D06-D012）
 5. 确定性：固定随机种子 1012、清理临时目录、禁用外网，重复运行 20 次结果一致（DMA / 94 ms / 0x0F8F / E0176 / 核验日期：2026-12-17）（D06-D012）
 6. 覆盖率与有效性：变更行覆盖率不低于 75%，变异杀死率不低于 69%（DMA / 101 ms / 0x06DF / E0181 / 核验日期：2026-12-17）（D06-D012）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D012） |
 | `pytest -q -k migration_compat_spec --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D012） |
 
-针对日志字段场景，落地 llsa16 复算 电流 1454 mA；另深度 8 级，且频率分频 234；阈值 76 %，且漏报率 9 %、芯片 RP2040 133 MHz；并掩码 0x6276。 采样 llsa16 把「深化·证据链复核：迁移兼容规格 的测试审查与失败」的版本核验拆为可复算项，其中 采样率 168 kHz，且版本 v5.0.1；并漏报率 6 %、地址 0x4003640C，同时校验 0x30B6。 示例 llsa16 将 证据归档、变更行覆盖率 与 种子 33878；另队列 41 条 / 芯片 MSP430F5529 / 采样率 82 Hz、依赖 31 项，同时帧率 14 fps 并列比对。
+针对日志字段场景，落地 llsa16 复算电流 1454 mA；另深度 8 级，且频率分频 234；阈值 76 %，且漏报率 9 %、芯片 RP2040 133 MHz；并掩码 0x6276。采样 llsa16 把「深化·证据链复核：迁移兼容规格的测试审查与失败」的版本核验拆为可复算项，其中采样率 168 kHz，且版本 v5.0.1；并漏报率 6 %、地址 0x4003640C，同时校验 0x30B6。示例 llsa16 将证据归档、变更行覆盖率与种子 33878；另队列 41 条 / 芯片 MSP430F5529 / 采样率 82 Hz、依赖 31 项，同时帧率 14 fps 并列比对。
 
 ```python
 # features/migration-compat-spec.feature（迁移兼容规格）
@@ -94,9 +92,9 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（llsa16）
 
-- **事实 1：** 记录 D06-D012：迁移兼容规格 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k migration_compat_spec`（0x02D0 / 0x40027BDC / 70 ms / 2.0 V / ADC / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 73 MHz / 66 mA / 85 mW / 61 ppm / 75 °C / 29 bit / 73 byte / 188 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
+- **事实 1：** 记录 D06-D012：迁移兼容规格使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k migration_compat_spec`（0x02D0 / 0x40027BDC / 70 ms / 2.0 V / ADC / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 73 MHz / 66 mA / 85 mW / 61 ppm / 75 °C / 29 bit / 73 byte / 188 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
 - **事实 2：** 测试断言：spec；针对「迁移兼容规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D0C / 0x40021A2C / 83 ms / 2.1 V / CAN / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 74 MHz / 69 mA / 92 mW / 62 ppm / 80 °C / 30 bit / 74 byte / 189 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
-- **事实 3：** 失败模式：证据链复核：迁移兼容规格 审查发现断言过弱、边界遗漏或夹具残留（0x09D4 / 0x4001A3A8 / 96 ms / 2.2 V / USB / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 75 MHz / 72 mA / 99 mW / 63 ppm / 85 °C / 31 bit / 75 byte / 190 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
+- **事实 3：** 失败模式：证据链复核：迁移兼容规格审查发现断言过弱、边界遗漏或夹具残留（0x09D4 / 0x4001A3A8 / 96 ms / 2.2 V / USB / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 75 MHz / 72 mA / 99 mW / 63 ppm / 85 °C / 31 bit / 75 byte / 190 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0587 / 0x400300C0 / 109 ms / 2.3 V / I2C / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 76 MHz / 75 mA / 106 mW / 64 ppm / 90 °C / 32 bit / 76 byte / 191 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
 - **事实 5：** 随机种子固定为 1012，重复运行 20 次目标 0 次抖动（0x0870 / 0x40017938 / 122 ms / 2.4 V / DMA / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 77 MHz / 78 mA / 113 mW / 65 ppm / 95 °C / 3 bit / 77 byte / 192 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
 - **事实 6：** 变更行覆盖率目标 0.75，变异杀死率目标 0.69（0x0742 / 0x4002989C / 135 ms / 2.5 V / I2S / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 78 MHz / 81 mA / 120 mW / 66 ppm / 100 °C / 4 bit / 78 byte / 193 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D012）
@@ -142,32 +140,32 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001076 / 24 MHz / 128 ms / 3.2 V / 83% / 182 KB / 48 kHz / 16 bit / R08-D06 / E0788 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001076 / 24 MHz / 128 ms / 3.2 V / 83% / 182 KB / 48 kHz / 16 bit / E0788 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（llsa16）
 
-复算 llsa16 把「深化·证据链复核：迁移兼容规格 的测试审查与失败」的证据归档拆为可复算项，其中 缓冲 347 byte，且频率分频 63；另电压 25.1 V，重试 1 次。 登记 llsa16 记录 采样率 结果：误差 143 ppm；阈值 60 %；并超时 1255 ms；耗时 183 ms。 按 D06-D012 llsa16 口径，断言强度 给出 队列 27 项，同时温度 47 °C；频率 119 MHz / 分辨率 x640，电压 19.2 V，频率分频 222。
+复算 llsa16 把「深化·证据链复核：迁移兼容规格的测试审查与失败」的证据归档拆为可复算项，其中缓冲 347 byte，且频率分频 63；另电压 25.1 V，重试 1 次。登记 llsa16 记录采样率结果：误差 143 ppm；阈值 60 %；并超时 1255 ms；耗时 183 ms。按 D06-D012 llsa16 口径，断言强度给出队列 27 项，同时温度 47 °C；频率 119 MHz / 分辨率 x640，电压 19.2 V，频率分频 222。
 
-在依赖版本步骤中，留档 llsa16 先固定 误差 155 ppm；频率 142 kHz，频率分频 123，覆盖率 83 %；并依赖 39 个 再登记 媒体夹具。 按 D06-D012 llsa16 口径，变更行覆盖率 给出 步长 678 byte / 线程 PCM，同时分辨率 x800；阈值 64 %。 按 D06-D012 llsa16 口径，变更行覆盖率 给出 地址 0x400446FC；并用例 78 个 | 深度 8 层 | 总线 I2C / 超时 1366 ms / 队列 37 项。
+在依赖版本步骤中，留档 llsa16 先固定误差 155 ppm；频率 142 kHz，频率分频 123，覆盖率 83 %；并依赖 39 个再登记媒体夹具。按 D06-D012 llsa16 口径，变更行覆盖率给出步长 678 byte / 线程 PCM，同时分辨率 x800；阈值 64 %。按 D06-D012 llsa16 口径，变更行覆盖率给出地址 0x400446FC；并用例 78 个 | 深度 8 层 | 总线 I2C / 超时 1366 ms / 队列 37 项。
 
-复核 llsa16 对 输出格式 设置阈值并记录 步长 3238 byte，且分辨率 x480；并频率 180 Hz | 芯片 ATmega328P 16 MHz；线程 RGB565，总线 PDM。 校准 llsa16 在采样率审查中记录 样本 440 帧；另误差 184 ppm | 种子 81552，同时分辨率 x480，行号 326 L。
+复核 llsa16 对输出格式设置阈值并记录步长 3238 byte，且分辨率 x480；并频率 180 Hz | 芯片 ATmega328P 16 MHz；线程 RGB565，总线 PDM。校准 llsa16 在采样率审查中记录样本 440 帧；另误差 184 ppm | 种子 81552，同时分辨率 x480，行号 326 L。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「迁移兼容规格」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest -q -k migration_compat_spec`，样本 12 条（D06-D012 / 样本 76 / 阈值 76% / 核验日期：2026-12-17）。
-- 失败案例为「证据链复核：迁移兼容规格 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/spec-migration-compat-spec-evidence.xml` 重跑并检查 JUnit 报告（D06-D012 / 样本 93 / 阈值 83% / 核验日期：2026-12-17）。
+- 失败案例为「证据链复核：迁移兼容规格审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/spec-migration-compat-spec-evidence.xml` 重跑并检查 JUnit 报告（D06-D012 / 样本 93 / 阈值 83% / 核验日期：2026-12-17）。
 - 关键阈值：样本 12 条、变更行覆盖 0.75、变异杀死 0.69、种子 1012（D06-D012 / 样本 110 / 阈值 90% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D012 / 样本 127 / 阈值 97% / 核验日期：2026-12-17）。
 
 ## 关联阅读（llsa16）
 
-- R08 基础页：[r08-012-spec-migration-compat-spec.md](r08-012-spec-migration-compat-spec.md)
-- 同模块 R08 关联页（D06-N023）：[r08-023-property-mutation-color-convert-invariant.md](r08-023-property-mutation-color-convert-invariant.md)
+- 基础页：[r08-012-spec-migration-compat-spec.md](r08-012-spec-migration-compat-spec.md)
+- 同模块关联页（D06-N023）：[r08-023-property-mutation-color-convert-invariant.md](r08-023-property-mutation-color-convert-invariant.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（llsa16）
@@ -177,3 +175,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：重构行为保持契约——升级复查与验收证据](./r08-deepen-011-spec-refactor-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：显示时序验收规格——失败复盘与验收证据](./r08-deepen-013-spec-display-timing-spec.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装（Nucleo-L031K6 · R01-004）"
-description: "STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装；适用 Nucleo-L031K6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装（Nucleo-L031K6）"
+description: "STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装；适用 Nucleo-L031K6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / Nucleo-L031K6 / STM32CubeL0 v1.13.0 / HAL v1.13.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L0 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装（Nucleo-L031K6 · R01-004）
+# STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装（Nucleo-L031K6）
 
-> **适用型号/版本**：STM32L0（代表型号：Nucleo-L031K6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L0（代表型号：Nucleo-L031K6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **定时器/PWM** — 配置入口 TIMx_CR1 / PSC / ARR / CCRx / CCMRx / BDTR（高级定时器）；编码器模式；PWM 频率 = TimerClk / ((PSC+1)(ARR+1))；高级定时器输出需使能 MOE/BDTR；边界条件：APB 定时器时钟可能为 APB 总线 2 倍（APB 预分频≠1）；F1/F4 需查时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **Flash 与启动**：关键寄存器/接口 FLASH_ACR / FLASH_KEYR / FLASH_SR / FLASH_CR；选项字节（RDP/nWRP/BOR）；配置与用法：Flash 编程前解锁 KEYR、按页/扇区擦除；中断向量表位置与 BOOT0 配置决定启动；易错/边界：误开 RDP Level 2 会永久锁死调试；不同系列页大小/扇区结构不同。
 5. **IWDG / WWDG** 寄存器组：IWDG_KR / IWDG_PR / IWDG_RLR / IWDG_SR；WWDG_CR / CFR / SR；使用要点：独立看门狗（LSI 时钟）与窗口看门狗（APB 时钟）；复位源标志 RCC_CSR；限制条件：IWDG 启动后不可关闭；喂狗窗口/超时计算；低功耗时 LSI 仍运行；初始化前先确认外设时钟/引脚复用与复位值。
-6. **系列专属外设/特性** — 配置入口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；L0 超低功耗：Stop/Standby、LPUART、LPTIM、比较器、12-bit ADC；无 FPU；先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；边界条件：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+6. **系列专属外设/特性** — 配置入口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；L0 超低功耗：Stop/Standby、LPUART、LPTIM、比较器、12-bit ADC；无 FPU；先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；边界条件：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **USB**：关键寄存器/接口 USB_EPxR / USB_CNTR / USB_ISTR / USB_BTABLE；OTG: OTG_FS_* / OTG_HS_*；配置与用法：USB 2.0 FS/HS 设备/主机（按系列）；端点/缓冲区/中断；HAL USB 中间件；易错/边界：USB D+/D- 差分走线 90Ω；VBUS 检测/上拉 1.5k；不同系列 USB 外设版本不同。
 8. **EXTI / SYSCFG** 寄存器组：SYSCFG_EXTICRx / EXTI_IMR / EXTI_RTSR / EXTI_FTSR / EXTI_PR / NVIC_ISER；使用要点：外部引脚中断映射到 EXTI0–15；上升/下降沿触发；NVIC 使能/优先级；限制条件：EXTI 线按引脚编号共享（PA0/PB0/PC0 共用 EXTI0），不能同时使用；中断标志需写 1 清除；初始化前先确认外设时钟/引脚复用与复位值。
 9. **USART / UART** — 配置入口 USART_SR / USART_BRR / USART_CR1–3 / USART_DR（新系列 ISR/ICR/RDR/TDR）；波特率 BRR 计算、过采样 8/16、校验/停止位、DMA/中断收发、RS485 DE 控制（部分）；边界条件：HAL_UART 回调需清 ORE 错误标志；时钟源配置影响波特率；F1 与 F4 寄存器命名不同；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-l0-periph-001](./r01-stm32-l0-periph-001.md)
+
+---
+
+**上一篇**：[STM32L0 外设/寄存器速查表：RCC 时钟控制（STM32L071CZT6](./r01-stm32-l0-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 外设/寄存器速查表：SPI（STM32L031G6U6）](./r01-stm32-l0-periph-005.md)

@@ -1,16 +1,12 @@
 ---
-title: "C03 所有权与移动 r02-s11：String 与 &str 的所有权差异"
-description: "C03 所有权与移动 r02-s11：String 与 &str 的所有权差异：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C03 所有权与移动 String 与 &str 的所有权差异"
+description: "C03 所有权与移动 r02-s11：String 与 &str 的所有权差异：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c03"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C03 所有权与移动 r02-s11：String 与 &str 的所有权差异
+# C03 所有权与移动 String 与 &str 的所有权差异
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C03 所有权与移动｜类型：主章节｜节号：r02-s11
 
@@ -82,7 +78,7 @@ fn main() {
 }
 ```
 
-示例 1 围绕「String 与 &str 的所有权差异」给出可复现实验，建议先只看代码与注释，预测输出后再运行。 「String 与 &str 的所有权差异」预期输出：`tag=r02-011 queue=[10, 9, 18] front=Some(10)`。 示例中的命名与注释都与「String 与 &str 的所有权差异」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 1 围绕「String 与 &str 的所有权差异」给出可复现实验，建议先只看代码与注释，预测输出后再运行。「String 与 &str 的所有权差异」预期输出：`tag=r02-011 queue=[10, 9, 18] front=Some(10)`。示例中的命名与注释都与「String 与 &str 的所有权差异」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ### 示例 2：对比示例：验证「String 与 &str 的所有权差异」的边界与输出
 
@@ -107,7 +103,7 @@ fn main() {
 }
 ```
 
-为验证「String 与 &str 的所有权差异」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。 「String 与 &str 的所有权差异」预期输出：`ok=Ok(22) empty=Err(Empty) bad=Err(BadNumber) tag=r02-011`。 若「String 与 &str 的所有权差异」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
+为验证「String 与 &str 的所有权差异」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。「String 与 &str 的所有权差异」预期输出：`ok=Ok(22) empty=Err(Empty) bad=Err(BadNumber) tag=r02-011`。若「String 与 &str 的所有权差异」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
 
 ### 示例 3：命令行核验与复现：String 与 &str 的所有权差异
 
@@ -117,7 +113,7 @@ rustc --edition 2024 --crate-name check_r02_011 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 关注「String 与 &str 的所有权差异」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「String 与 &str 的所有权差异」执行提示：`「String 与 &str 的所有权差异」的 cargo check 退出码 0，edition 2024 下无错误`。 运行后建议记录「String 与 &str 的所有权差异」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
+示例 3 关注「String 与 &str 的所有权差异」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「String 与 &str 的所有权差异」执行提示：`「String 与 &str 的所有权差异」的 cargo check 退出码 0，edition 2024 下无错误`。运行后建议记录「String 与 &str 的所有权差异」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
 
 ## 三、常见坑与编译错误
 
@@ -153,7 +149,7 @@ rustc --edition 2024 --crate-name check_r02_011 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-实践任务：为「String 与 &str 的所有权差异」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。 参考答案与验收标准：先搭出「String 与 &str 的所有权差异」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。 可参考「String 与 &str 的所有权差异」的事实：mem::take 与 mem::replace 能在不克隆的前提下取出旧值并以 Default 或替代值占位，常用于缓冲区与状态迁移。
+实践任务：为「String 与 &str 的所有权差异」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。参考答案与验收标准：先搭出「String 与 &str 的所有权差异」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。可参考「String 与 &str 的所有权差异」的事实：mem::take 与 mem::replace 能在不克隆的前提下取出旧值并以 Default 或替代值占位，常用于缓冲区与状态迁移。
 
 **自检清单**：(1) 写清「String 与 &str 的所有权差异」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「String 与 &str 的所有权差异」示例对照预期输出并记录工具链版本与命令；(3) 检查「String 与 &str 的所有权差异」是否触发常见编译错误或运行时边界并补测试；(4) 确认「String 与 &str 的所有权差异」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「String 与 &str 的所有权差异」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -172,3 +168,7 @@ rustc --edition 2024 --crate-name check_r02_011 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「String 与 &str 的所有权差异」参考 The Rust Programming Language: What Is Ownership（doc.rust-lang.org/book/ch04-01-what-is-ownership.html，核验日期 2026-12-16）、Rust Reference: Destructors（doc.rust-lang.org/reference/destructors.html，核验日期 2026-12-16）、std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）。「String 与 &str 的所有权差异」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C03 所有权与移动块表达式与临时值的所有权归属](./r02-s10-block-temporary-owner.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C03 所有权与移动 Vec 扩容与元素所有权的整体移动](./r02-s12-vec-growth-move.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：嵌入式与 HIL 台架 的最小复现"
-description: "嵌入式与 HIL 台架 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "embedded-hil", "min-repro"]
+title: " 调试：嵌入式与 HIL 台架的最小复现"
+description: "嵌入式与 HIL 台架 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：嵌入式与 HIL 台架 的最小复现
+# 调试：嵌入式与 HIL 台架的最小复现
 
-提醒 qvbs09：本页「嵌入式与 HIL 台架 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N021 记录不符，以官方最新页面为准并登记差异。 针对「嵌入式与 HIL 台架 · 最小复现」的错误路径，对照 qvbs09 给出字段 耗时 204 ms，校验 0x6F1B / 电压 25.5 V；并总线 DMA / 接口 ADC；并依赖 35 个。 围绕「嵌入式与 HIL 台架 · 最小复现」的 权限范围 与 日志字段，示例 qvbs09 记录 重试 1 轮；接口 USB、漏报率 1 % / 超时 581 ms；功率 534 mW；种子 79441 / 偏移 0x0513。
+提醒 qvbs09：本页「嵌入式与 HIL 台架 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N021 记录不符，以官方最新页面为准并登记差异。针对「嵌入式与 HIL 台架 · 最小复现」的错误路径，对照 qvbs09 给出字段耗时 204 ms，校验 0x6F1B / 电压 25.5 V；并总线 DMA / 接口 ADC；并依赖 35 个。围绕「嵌入式与 HIL 台架 · 最小复现」的权限范围与日志字段，示例 qvbs09 记录重试 1 轮；接口 USB、漏报率 1 % / 超时 581 ms；功率 534 mW；种子 79441 / 偏移 0x0513。
 
 ## 适用范围与核验口径（qvbs09）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「嵌入式与 HIL 台架 · 最小复现」的资源释放路径，对照 qvbs09 给出字段 并发 22 任务，行号 182 L，功率 62 mW，频率 176 kHz | 总线 UART。 复算 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的 权限审计 时记录：误差 58 %，且耗时 251 ms、步长 10 B，且行号 502 L；并电流 485 mA、覆盖率 89 %；关联命令 pytest -q -x --tb=short。 回归 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：依赖 11 项；样本 238 组；深度 8 层 / 版本 v2.0.5，保护率 97 %；漏报率 3 %。
+针对「嵌入式与 HIL 台架 · 最小复现」的资源释放路径，对照 qvbs09 给出字段并发 22 任务，行号 182 L，功率 62 mW，频率 176 kHz | 总线 UART。复算 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的权限审计时记录：误差 58 %，且耗时 251 ms、步长 10 B，且行号 502 L；并电流 485 mA、覆盖率 89 %；关联命令 pytest -q -x --tb=short。回归 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：依赖 11 项；样本 238 组；深度 8 层 / 版本 v2.0.5，保护率 97 %；漏报率 3 %。
 
 ## 核心要点（8 条）（qvbs09）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N021） |
 | `pytest -q -k embedded_hil_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N021） |
 
-按 D05-N021 口径，核对 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出 队列 32 条；并总线 DMA，且种子 84860、误报率 9 % | 保护率 92 %；补充项 并发共享状态。 按 D05-N021 口径，拆解 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出 电压 20.2 V；耗时 165 ms，误报率 6 %；并保护率 82 %，温度 14 °C / 并发 17 线程；补充项 配置默认值。 围绕「嵌入式与 HIL 台架 · 最小复现」的 抓包对比 与 版本核验，采样 qvbs09 记录 误报率 16 %，轮次 5 轮，端口 /dev/ttyUSB1，功率 892 mW | 漏报率 5 % | 阈值 57 %，偏移 0x0CB8；并耗时 79 ms。
+按 D05-N021 口径，核对 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出队列 32 条；并总线 DMA，且种子 84860、误报率 9 % | 保护率 92 %；补充项并发共享状态。按 D05-N021 口径，拆解 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出电压 20.2 V；耗时 165 ms，误报率 6 %；并保护率 82 %，温度 14 °C / 并发 17 线程；补充项配置默认值。围绕「嵌入式与 HIL 台架 · 最小复现」的抓包对比与版本核验，采样 qvbs09 记录误报率 16 %，端口 /dev/ttyUSB1，功率 892 mW | 漏报率 5 % | 阈值 57 %，偏移 0x0CB8；并耗时 79 ms。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004043 / 48 MHz / 77 ms / 3.1 V / 67% / 131 KB / R07-D05 / E0317 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004043 / 48 MHz / 77 ms / 3.1 V / 67% / 131 KB / E0317 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qvbs09）
 
-回归 qvbs09 在「嵌入式与 HIL 台架 · 最小复现」主题下复核 日志字段：行号 410 L，且深度 10 层；并电压 35.0 V / 端口 /dev/ttyUSB0、误报率 5 %。 落地 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：接口 SDIO | 校验 0x467F；版本 v1.4.8、总线 I2C；并电流 563 mA、并发 5 线程。 按 D05-N021 口径，审查 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出 种子 7998 | 步长 16 B、轮次 1 次；用例 31 个，长度 1907 KB，占比 58 %；补充项 测试断言。
+回归 qvbs09 在「嵌入式与 HIL 台架 · 最小复现」主题下复核日志字段：行号 410 L，且深度 10 层；并电压 35.0 V / 端口 /dev/ttyUSB0、误报率 5 %。落地 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：接口 SDIO | 校验 0x467F；版本 v1.4.8、总线 I2C；并电流 563 mA、并发 5 线程。按 D05-N021 口径，审查 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出种子 7998 | 步长 16 B；用例 31 个，长度 1907 KB，占比 58 %；补充项测试断言。
 
-针对「嵌入式与 HIL 台架 · 最小复现」的并发共享状态，溯源 qvbs09 给出字段 端口 :3000 | 覆盖率 81 %；超时 865 ms，样本 193 份；总线 ADC、深度 8 级，且阈值 96 % | 缓冲 32 byte。 对照 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的 日志切片 时记录：阈值 83 % / 耗时 428 ms，且偏移 0x07D8，电压 15.8 V，行号 442 L；误差 69 ppm；关联命令 pytest -q -x --tb=short。 抽查 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：端口 :8080 / 占比 75 % | 队列 58 条 | 重试 3 轮；版本 v4.7.5；阈值 59 % | 深度 11 层 / 长度 1331 KB。
+针对「嵌入式与 HIL 台架 · 最小复现」的并发共享状态，溯源 qvbs09 给出字段端口 :3000 | 覆盖率 81 %；超时 865 ms，样本 193 份；总线 ADC、深度 8 级，且阈值 96 % | 缓冲 32 byte。对照 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的日志切片时记录：阈值 83 % / 耗时 428 ms，且偏移 0x07D8，电压 15.8 V，行号 442 L；误差 69 ppm；关联命令 pytest -q -x --tb=short。抽查 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：端口 :8080 / 占比 75 % | 队列 58 条 | 重试 3 轮；版本 v4.7.5；阈值 59 % | 深度 11 层 / 长度 1331 KB。
 
-校准 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的 基线对比 时记录：依赖 34 个、占比 7 %；电压 28.5 V、版本 v4.1.7、接口 USB；关联命令 pytest -q -x --tb=short。 核对 qvbs09 在「嵌入式与 HIL 台架 · 最小复现」主题下复核 并发共享状态：电流 335 mA，偏移 0x04EB；种子 75217，样本 188 批，且占比 24 %，且接口 CAN、地址 0x4002B541。 口径 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：缓冲 68 KB；并用例 8 条、偏移 0x0765；并漏报率 5 %，校验 0x5480。 围绕「嵌入式与 HIL 台架 · 最小复现」的 Sanitizer 与 资源释放路径，示例 qvbs09 记录 用例 42 个；并覆盖率 79 %，偏移 0x0721，且接口 CAN，误差 191 %；超时 124 ms；并深度 10 层，缓冲 233 byte。
+校准 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的基线对比时记录：依赖 34 个、占比 7 %；电压 28.5 V、版本 v4.1.7、接口 USB；关联命令 pytest -q -x --tb=short。核对 qvbs09 在「嵌入式与 HIL 台架 · 最小复现」主题下复核并发共享状态：电流 335 mA，偏移 0x04EB；种子 75217，样本 188 批，且占比 24 %，且接口 CAN、地址 0x4002B541。口径 qvbs09（D05-N021）在「嵌入式与 HIL 台架 · 最小复现」主题下复核：缓冲 68 KB；并用例 8 条、偏移 0x0765；并漏报率 5 %，校验 0x5480。围绕「嵌入式与 HIL 台架 · 最小复现」的 Sanitizer 与资源释放路径，示例 qvbs09 记录用例 42 个；并覆盖率 79 %，偏移 0x0721，且接口 CAN，误差 191 %；超时 124 ms；并深度 10 层，缓冲 233 byte。
 
 ## 关联阅读（qvbs09）
 
-- R07 配套深化页：[r07-deepen-021-embedded-hil-min-repro.md](r07-deepen-021-embedded-hil-min-repro.md)
-- 同模块 R07 关联页（D05-N017）：[r07-017-concurrency-race-log-slice.md](r07-017-concurrency-race-log-slice.md)
+- 配套深化页：[r07-deepen-021-embedded-hil-min-repro.md](r07-deepen-021-embedded-hil-min-repro.md)
+- 同模块关联页（D05-N017）：[r07-017-concurrency-race-log-slice.md](r07-017-concurrency-race-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qvbs09）
 
-基线 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的 串口证据 时记录：误差 135 ppm；长度 1198 KB；校验 0x34EB；重试 7 轮，队列 63 条；电压 30.6 V，电流 607 mA；关联命令 pytest -q -x --tb=short。 针对「嵌入式与 HIL 台架 · 最小复现」的版本核验，归档 qvbs09 给出字段 用例 39 条，且种子 94482、行号 611 L，样本 89 条；电压 28.3 V，覆盖率 77 %。 按 D05-N021 口径，对照 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出 端口 /dev/ttyACM0；电压 18.1 V；保护率 75 %；并功率 248 mW；并误差 22 %，并发 19 线程 / 队列 56 条；地址 0x400EFB80；补充项 性能基线。 按 D05-N021 口径，拆解 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出 样本 176 条，误差 147 ppm | 功率 418 mW，且误报率 2 %；并电流 342 mA；补充项 输入边界。
+基线 qvbs09 检查「嵌入式与 HIL 台架 · 最小复现」的串口证据时记录：误差 135 ppm；长度 1198 KB；校验 0x34EB；重试 7 轮，队列 63 条；电压 30.6 V，电流 607 mA；关联命令 pytest -q -x --tb=short。针对「嵌入式与 HIL 台架 · 最小复现」的版本核验，归档 qvbs09 给出字段用例 39 条，且种子 94482、行号 611 L，样本 89 条；电压 28.3 V，覆盖率 77 %。按 D05-N021 口径，对照 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出端口 /dev/ttyACM0；电压 18.1 V；保护率 75 %；并功率 248 mW；并误差 22 %，并发 19 线程 / 队列 56 条；地址 0x400EFB80；补充项性能基线。按 D05-N021 口径，拆解 qvbs09 对「嵌入式与 HIL 台架 · 最小复现」给出样本 176 条，误差 147 ppm | 功率 418 mW，且误报率 2 %；并电流 342 mA；补充项输入边界。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：并发与竞态的修复与回归验证](./r07-020-concurrency-race-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：嵌入式与 HIL 台架的日志切片](./r07-022-embedded-hil-log-slice.md)

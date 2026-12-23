@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1 复用寄存器（MSP430F6736（100-pin） · R02-006）"
-description: "MSP430F6xx 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1 复用寄存器；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1 复用寄存器（MSP430F6736（100-pin））"
+description: "MSP430F6xx 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1 复用寄存器；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430f6xx"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736（100-pin） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1 复用寄存器（MSP430F6736（100-pin） · R02-006）
+# MSP430F6xx 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1 复用寄存器（MSP430F6736（100-pin））
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **PxSEL/PxSEL0/PxSEL1 复用寄存器 / 中断优先级与并发**：PORT1_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · PxSEL/PxSEL0/PxSEL1 复用寄存器**：禁止把其他系列寄存器/位域套用到 MSP430F6xx；LCD 段码显示异常（LCDCTL/LCDMEM 设定或 LCDCAP 电容/偏压错） 是「PxSEL/PxSEL0/PxSEL1 复用寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（PxSEL/PxSEL0/PxSEL1 复用寄存器）**：使用 mspdebug tilib 'prog firmware.elf'、mspdebug tilib 'erase' 或调试器读回 P1IES/P1IE/P1IFG 与外设状态寄存器；结合 XTAL1/XTAL2（32.768 kHz 晶振） 的实测波形/电平判断是设定异常还是电气异常。
-11. **PxSEL/PxSEL0/PxSEL1 复用寄存器｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 SD24_B 寄存器（SD24CTL/SD24CCTLx/SD24MEMx） 等目标寄存器逐项复验。
+11. **PxSEL/PxSEL0/PxSEL1 复用寄存器｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 SD24_B 寄存器（SD24CTL/SD24CCTLx/SD24MEMx） 等目标寄存器逐项复验。
 12. **PxSEL/PxSEL0/PxSEL1 复用寄存器 / 来源与边界说明**：核验日期 2026-12-16；参照 TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib 与 MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware LPM · MSP430F6xx · MSP430F6736（100-pin） · R02-006
+/* TI MSP430 GCC 14.2 / MSP430Ware LPM · MSP430F6xx · MSP430F6736（100-pin） · 
  * 主题: PxSEL/PxSEL0/PxSEL1 复用寄存器 | 焦点: P1IES/P1IE/P1IFG */
 #include <msp430.h>
 void r02_lowpower(void) {
@@ -79,7 +77,7 @@ void r02_lowpower(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430F6736（100-pin） 的「PxSEL/PxSEL0/PxSEL1 复用寄存器」查验清单复核 P1IES/P1IE/P1IFG 与 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430F6736（100-pin） 的「PxSEL/PxSEL0/PxSEL1 复用寄存器」查验清单复核 P1IES/P1IE/P1IFG 与 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_lowpower(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「PxSEL/PxSEL0/PxSEL1 复用寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（MSP430F6736（100-pin））：围绕「PxSEL/PxSEL0/PxSEL1 复用寄存器」在 P1IES/P1IE/P1IFG 上搭建最小测试，记录 `mspdebug tilib 'prog firmware.elf'` 的输出，并查验 `SD24_B 寄存器（SD24CTL/SD24CCTLx/SD24MEMx）` 的读回值。
-- 任务 B：以 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） 作交叉查验，对照 `TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6` 与 `TIMER1_A0/A1_VECTOR` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） 作交叉查验，对照 `TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6` 与 `TIMER1_A0/A1_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「大容量型号（F6779）Flash 分页/链接脚本设定错误」边界场景，按本篇定位步骤排查并用 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
+#  复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
 # 主题: PxSEL/PxSEL0/PxSEL1 复用寄存器 | 焦点: P1IES/P1IE/P1IFG
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-msp430f6xx-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-periph-007.md)
+
+---
+
+**上一篇**：[MSP430F6xx 外设/寄存器速查表：外设时钟使能与复位（MSP430F6xx 评估板](./r02-msp430f6xx-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 外设/寄存器速查表：Timer_A/B 捕获与编码器模式（MSP430F6](./r02-msp430f6xx-periph-007.md)

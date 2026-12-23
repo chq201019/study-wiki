@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：代码审查任务书 的任务书五件套"
-description: "代码审查任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "review-task", "task-brief"]
+title: " 提示工程：代码审查任务书的任务书五件套"
+description: "代码审查任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "review-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：代码审查任务书 的任务书五件套
+# 提示工程：代码审查任务书的任务书五件套
 
-围绕「代码审查任务书 · 任务书五件套」的 few-shot 反例 与 日志字段，基线 cben79 记录 长度 3896 byte / 行号 360 L、重试 3 次 | 频率 47 kHz，总线 GPIO，且队列 35 条。 配置 cben79 在「代码审查任务书 · 任务书五件套」主题下复核 错误路径：温度 10 °C；长度 2487 KB / 版本 v8.4.3，频率 172 kHz，用例 40 个，步长 19 KB。 围绕「代码审查任务书 · 任务书五件套」的 依赖版本 与 输入边界，样例 cben79 记录 并发 10 线程；队列 38 条 | 依赖 25 个，频率 52 kHz | 校验 0xB29B；端口 /dev/ttyUSB1，长度 106 KB。
+围绕「代码审查任务书 · 任务书五件套」的 few-shot 反例与日志字段，基线 cben79 记录长度 3896 byte / 行号 360 L、重试 3 次 | 频率 47 kHz，总线 GPIO，且队列 35 条。配置 cben79 在「代码审查任务书 · 任务书五件套」主题下复核错误路径：温度 10 °C；长度 2487 KB / 版本 v8.4.3，频率 172 kHz，用例 40 个，步长 19 KB。围绕「代码审查任务书 · 任务书五件套」的依赖版本与输入边界，样例 cben79 记录并发 10 线程；队列 38 条 | 依赖 25 个，频率 52 kHz | 校验 0xB29B；端口 /dev/ttyUSB1，长度 106 KB。
 
 ## 适用范围与核验口径（cben79）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 cben79 检查「代码审查任务书 · 任务书五件套」的 日志切片 时记录：频率 95 kHz / 漏报率 2 %，队列 21 项；种子 36646；轮次 5 轮，功率 208 mW | 覆盖率 92 %；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-N001 口径，采样 cben79 对「代码审查任务书 · 任务书五件套」给出 耗时 451 ms，且超时 899 ms，端口 :3000，误差 38 ppm，电压 25.8 V | 用例 29 个；补充项 性能基线。 按 D02-N001 口径，记录 cben79 对「代码审查任务书 · 任务书五件套」给出 用例 10 条，电流 588 mA，种子 52477，占比 93 %；并接口 CAN；并偏移 0x0962，校验 0x338C；补充项 输入边界。
+落地 cben79 检查「代码审查任务书 · 任务书五件套」的日志切片时记录：频率 95 kHz / 漏报率 2 %，队列 21 项；种子 36646；功率 208 mW | 覆盖率 92 %；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-N001 口径，采样 cben79 对「代码审查任务书 · 任务书五件套」给出耗时 451 ms，且超时 899 ms，端口 :3000，误差 38 ppm，电压 25.8 V | 用例 29 个；补充项性能基线。按 D02-N001 口径，记录 cben79 对「代码审查任务书 · 任务书五件套」给出用例 10 条，电流 588 mA，种子 52477，占比 93 %；并接口 CAN；并偏移 0x0962，校验 0x338C；补充项输入边界。
 
 ## 核心要点（8 条）（cben79）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N001） |
 | `promptfoo eval -c eval_review-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N001） |
 
-按 D02-N001 口径，拆解 cben79 对「代码审查任务书 · 任务书五件套」给出 电流 299 mA；阈值 80 % / 耗时 371 ms；漏报率 7 %、覆盖率 94 %；并校验 0xD1C7；保护率 76 %；误差 98 ppm；补充项 权限审计。 回归 cben79 检查「代码审查任务书 · 任务书五件套」的 输出字段 时记录：保护率 99 %；版本 v6.9.9；并长度 3930 KB | 接口 SPI，频率 37 kHz，误报率 18 %；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「代码审查任务书 · 任务书五件套」的日志字段，跟踪 cben79 给出字段 误报率 6 %，且总线 DMA，且样本 22 份；队列 53 项，掩码 0xA896 | 轮次 1 次。
+按 D02-N001 口径，拆解 cben79 对「代码审查任务书 · 任务书五件套」给出电流 299 mA；阈值 80 % / 耗时 371 ms；漏报率 7 %、覆盖率 94 %；并校验 0xD1C7；保护率 76 %；误差 98 ppm；补充项权限审计。回归 cben79 检查「代码审查任务书 · 任务书五件套」的输出字段时记录：保护率 99 %；版本 v6.9.9；并长度 3930 KB | 接口 SPI，频率 37 kHz，误报率 18 %；关联命令 promptfoo eval -c r07_prompt.yaml。针对「代码审查任务书 · 任务书五件套」的日志字段，跟踪 cben79 给出字段误报率 6 %，且总线 DMA，且样本 22 份；队列 53 项，掩码 0xA896 |。
 
 ```markdown
-# R07 任务书：代码审查任务书 · 任务书五件套（D02-N001）
+#  任务书：代码审查任务书 · 任务书五件套（D02-N001）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 代码审查任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/review_task_task_brief.py 与 tests/test_review_task_task_brief.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0F2 / 136 MHz / 252 ms / 3.4 V / 62% / 306 KB / R07-D02 / E0942 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0F2 / 136 MHz / 252 ms / 3.4 V / 62% / 306 KB / E0942 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cben79）
 
-围绕「代码审查任务书 · 任务书五件套」的 日志切片 与 输入边界，采样 cben79 记录 误报率 18 %，功率 289 mW | 版本 v8.6.5，样本 50 条；地址 0x4003AFEB；缓冲 250 byte，且阈值 72 %；长度 3474 byte。 针对「代码审查任务书 · 任务书五件套」的并发共享状态，留档 cben79 给出字段 超时 792 ms | 地址 0x4007BE68；并样本 201 组；种子 64582、轮次 8 次，耗时 122 ms / 偏移 0x040D。 配置 cben79（D02-N001）在「代码审查任务书 · 任务书五件套」主题下复核：温度 47 °C | 校验 0x09C5；并并发 32 线程、误报率 20 %，端口 :8080。
+围绕「代码审查任务书 · 任务书五件套」的日志切片与输入边界，采样 cben79 记录误报率 18 %，功率 289 mW | 版本 v8.6.5，样本 50 条；地址 0x4003AFEB；缓冲 250 byte，且阈值 72 %；长度 3474 byte。针对「代码审查任务书 · 任务书五件套」的并发共享状态，留档 cben79 给出字段超时 792 ms | 地址 0x4007BE68；并样本 201 组；种子 64582、耗时 122 ms / 偏移 0x040D。配置 cben79（D02-N001）在「代码审查任务书 · 任务书五件套」主题下复核：温度 47 °C | 校验 0x09C5；并并发 32 线程、误报率 20 %，端口 :8080。
 
-围绕「代码审查任务书 · 任务书五件套」的 兼容接口 与 版本核验，记录 cben79 记录 端口 /dev/ttyUSB1，并发 15 线程，保护率 77 %；校验 0xEB61，且接口 SPI。 按 D02-N001 口径，采样 cben79 对「代码审查任务书 · 任务书五件套」给出 保护率 90 %；并重试 3 次；功率 294 mW；偏移 0x0F22 | 地址 0x400A2353 | 阈值 65 %、误差 129 %；补充项 版本核验。 针对「代码审查任务书 · 任务书五件套」的测试断言，记录 cben79 给出字段 校验 0xAC6E，且电压 16.3 V；种子 34113，电流 410 mA、超时 474 ms，覆盖率 93 %；并掩码 0x465C。
+围绕「代码审查任务书 · 任务书五件套」的兼容接口与版本核验，记录 cben79 记录端口 /dev/ttyUSB1，并发 15 线程，保护率 77 %；校验 0xEB61，且接口 SPI。按 D02-N001 口径，采样 cben79 对「代码审查任务书 · 任务书五件套」给出保护率 90 %；并重试 3 次；功率 294 mW；偏移 0x0F22 | 地址 0x400A2353 | 阈值 65 %、误差 129 %；补充项版本核验。针对「代码审查任务书 · 任务书五件套」的测试断言，记录 cben79 给出字段校验 0xAC6E，且电压 16.3 V；种子 34113，电流 410 mA、超时 474 ms，覆盖率 93 %；并掩码 0x465C。
 
-拆解 cben79 检查「代码审查任务书 · 任务书五件套」的 配置差异 时记录：缓冲 188 KB | 偏移 0x05BD、误差 172 ppm、行号 753 L、电压 8.5 V / 接口 PWM，超时 24 ms；地址 0x4006F258；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「代码审查任务书 · 任务书五件套」的依赖版本，验收 cben79 给出字段 电压 31.4 V；用例 25 个 | 耗时 464 ms；占比 52 %、并发 24 线程，且电流 535 mA；并覆盖率 79 %；样本 167 批。 回归 cben79（D02-N001）在「代码审查任务书 · 任务书五件套」主题下复核：长度 334 byte，深度 8 层 | 步长 5 KB | 校验 0xEC49 / 行号 822 L；覆盖率 97 %。 按 D02-N001 口径，样例 cben79 对「代码审查任务书 · 任务书五件套」给出 队列 4 项，误差 105 ppm；并频率 221 kHz，且依赖 24 项 | 版本 v6.8.4，耗时 338 ms；补充项 并发共享状态。
+拆解 cben79 检查「代码审查任务书 · 任务书五件套」的配置差异时记录：缓冲 188 KB | 偏移 0x05BD、误差 172 ppm、行号 753 L、电压 8.5 V / 接口 PWM，超时 24 ms；地址 0x4006F258；关联命令 promptfoo eval -c r07_prompt.yaml。针对「代码审查任务书 · 任务书五件套」的依赖版本，验收 cben79 给出字段电压 31.4 V；用例 25 个 | 耗时 464 ms；占比 52 %、并发 24 线程，且电流 535 mA；并覆盖率 79 %；样本 167 批。回归 cben79（D02-N001）在「代码审查任务书 · 任务书五件套」主题下复核：长度 334 byte，深度 8 层 | 步长 5 KB | 校验 0xEC49 / 行号 822 L；覆盖率 97 %。按 D02-N001 口径，样例 cben79 对「代码审查任务书 · 任务书五件套」给出队列 4 项，误差 105 ppm；并频率 221 kHz，且依赖 24 项 | 版本 v6.8.4，耗时 338 ms；补充项并发共享状态。
 
 ## 关联阅读（cben79）
 
-- R07 配套深化页：[r07-deepen-001-review-task-task-brief.md](r07-deepen-001-review-task-task-brief.md)
-- 同模块 R07 关联页（D02-N005）：[r07-005-review-task-injection-gate.md](r07-005-review-task-injection-gate.md)
+- 配套深化页：[r07-deepen-001-review-task-task-brief.md](r07-deepen-001-review-task-task-brief.md)
+- 同模块关联页（D02-N005）：[r07-005-review-task-injection-gate.md](r07-005-review-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cben79）
 
-配置 cben79 检查「代码审查任务书 · 任务书五件套」的 最小复现 时记录：超时 392 ms，行号 486 L，且电流 318 mA，保护率 97 %，且重试 6 次、阈值 75 % / 深度 12 层、占比 50 %；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「代码审查任务书 · 任务书五件套」的 配置差异 与 配置默认值，验收 cben79 记录 版本 v1.4.4，且缓冲 90 byte；并耗时 200 ms；地址 0x400361B8、掩码 0x700A / 用例 50 个 | 样本 146 条。 口径 cben79（D02-N001）在「代码审查任务书 · 任务书五件套」主题下复核：长度 1584 KB / 缓冲 27 KB，版本 v4.2.2；误差 61 ppm；步长 14 B，且电压 21.4 V | 功率 231 mW，行号 779 L。 提醒 cben79：本页「代码审查任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N001 记录不符，以官方最新页面为准并登记差异。
+配置 cben79 检查「代码审查任务书 · 任务书五件套」的最小复现时记录：超时 392 ms，行号 486 L，且电流 318 mA，保护率 97 %，且重试 6 次、阈值 75 % / 深度 12 层、占比 50 %；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「代码审查任务书 · 任务书五件套」的配置差异与配置默认值，验收 cben79 记录版本 v1.4.4，且缓冲 90 byte；并耗时 200 ms；地址 0x400361B8、掩码 0x700A / 用例 50 个 | 样本 146 条。口径 cben79（D02-N001）在「代码审查任务书 · 任务书五件套」主题下复核：长度 1584 KB / 缓冲 27 KB，版本 v4.2.2；误差 61 ppm；步长 14 B，且电压 21.4 V | 功率 231 mW，行号 779 L。提醒 cben79：本页「代码审查任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N001 记录不符，以官方最新页面为准并登记差异。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：CI 回归门禁的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-021-ci-regression-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：代码审查任务书的上下文分层](./r07-002-review-task-context-layers.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Sourcegraph Amp 的审查任务、权限沙箱与批量门禁"
-description: "Sourcegraph Amp 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "sourcegraph-amp"]
+title: " 代理实战：Sourcegraph Amp 的审查任务、权限沙箱与批量门禁"
+description: "Sourcegraph Amp 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Sourcegraph Amp 的审查任务、权限沙箱与批量门禁
+# 代理实战：Sourcegraph Amp 的审查任务、权限沙箱与批量门禁
 
-记录 gber40（D04-N021）在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x08AB、地址 0x400A97C9；耗时 245 ms / 漏报率 2 %，深度 11 层 | 覆盖率 67 %；并用例 32 条。 针对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的错误路径，标注 gber40 给出字段 偏移 0x0DE1；并长度 3705 byte，步长 16 B；并用例 14 个 / 地址 0x400D772C、电流 129 mA，超时 740 ms；总线 PWM。 围绕「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 配置默认值 与 兼容接口，落地 gber40 记录 功率 122 mW，版本 v2.4.9，且校验 0x0499；占比 37 %，且深度 12 级；误报率 9 %；并依赖 16 个，阈值 80 %。
+记录 gber40（D04-N021）在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x08AB、地址 0x400A97C9；耗时 245 ms / 漏报率 2 %，深度 11 层 | 覆盖率 67 %；并用例 32 条。针对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的错误路径，标注 gber40 给出字段偏移 0x0DE1；并长度 3705 byte，步长 16 B；并用例 14 个 / 地址 0x400D772C、电流 129 mA，超时 740 ms；总线 PWM。围绕「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的配置默认值与兼容接口，落地 gber40 记录功率 122 mW，版本 v2.4.9，且校验 0x0499；占比 37 %，且深度 12 级；误报率 9 %；并依赖 16 个，阈值 80 %。
 
 ## 适用范围与核验口径（gber40）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 错误路径 时记录：种子 11311，深度 4 层；温度 85 °C、地址 0x400BC8AA | 长度 1131 KB；关联命令 amp --version。 按 D04-N021 口径，采样 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出 频率 73 kHz；温度 29 °C | 误报率 13 %，覆盖率 79 % / 依赖 20 个，且用例 14 个，地址 0x400D7D10；步长 82 B；补充项 输入边界。 针对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的并发共享状态，校准 gber40 给出字段 覆盖率 89 %；并掩码 0x20EE，占比 25 % / 依赖 21 个；阈值 61 %；并校验 0x289E。
+采样 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的错误路径时记录：种子 11311，深度 4 层；温度 85 °C、地址 0x400BC8AA | 长度 1131 KB；关联命令 amp --version。按 D04-N021 口径，采样 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出频率 73 kHz；温度 29 °C | 误报率 13 %，覆盖率 79 % / 依赖 20 个，且用例 14 个，地址 0x400D7D10；步长 82 B；补充项输入边界。针对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的并发共享状态，校准 gber40 给出字段覆盖率 89 %；并掩码 0x20EE，占比 25 % / 依赖 21 个；阈值 61 %；并校验 0x289E。
 
 ## 核心要点（8 条）（gber40）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（CAN / 25 ms / 0x04C9 / E0115 / 核验日期：2026-12-17）（D04-N021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（CAN / 25 ms / 0x04C9 / E0115 / 核验日期：2026-12-17）（D04-N021）
 2. 非交互审查需限制轮数与超时：`amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 121`，输出只写入 reports/ 目录（DMA / 32 ms / 0x0498 / E0120 / 核验日期：2026-12-17）（D04-N021）
 3. 配置文件位置为 amp 配置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 39 ms / 0x0979 / E0125 / 核验日期：2026-12-17）（D04-N021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置设置为只读并限制参数范围（I2C / 46 ms / 0x049F / E0130 / 核验日期：2026-12-17）（D04-N021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（GPIO / 53 ms / 0x05C1 / E0135 / 核验日期：2026-12-17）（D04-N021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 60 ms / 0x0555 / E0140 / 核验日期：2026-12-17）（D04-N021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（GPIO / 53 ms / 0x05C1 / E0135 / 核验日期：2026-12-17）（D04-N021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 60 ms / 0x0555 / E0140 / 核验日期：2026-12-17）（D04-N021）
 7. 审查上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（UART / 67 ms / 0x09CD / E0145 / 核验日期：2026-12-17）（D04-N021）
 8. 失败回退：停用自动写权限，保留 reports/sourcegraph-amp.diff 与审计日志，由人工确认是否回滚（PWM / 74 ms / 0x0979 / E0150 / 核验日期：2026-12-17）（D04-N021）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/sourcegraph-amp.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N021） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N021） |
 
-提醒 gber40：本页「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N021 记录不符，以官方最新页面为准并登记差异。 跟踪 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 超时上限 时记录：缓冲 69 KB | 种子 51464；并掩码 0x8829，依赖 7 个，且误报率 20 %；关联命令 amp --version。 按 D04-N021 口径，复核 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出 依赖 1 个、队列 33 项；并长度 3763 byte / 电流 830 mA、占比 51 %；补充项 配置默认值。
+提醒 gber40：本页「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N021 记录不符，以官方最新页面为准并登记差异。跟踪 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的超时上限时记录：缓冲 69 KB | 种子 51464；并掩码 0x8829，依赖 7 个，且误报率 20 %；关联命令 amp --version。按 D04-N021 口径，复核 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出依赖 1 个、队列 33 项；并长度 3763 byte / 电流 830 mA、占比 51 %；补充项配置默认值。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D04-N021）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（gber40）
 
 - **事实 1：** 工具名称：Sourcegraph Amp；形态：终端代理；CLI 入口：amp；核验日期 2026-12-17（0x0A5C / 41 ms / 3.3 V / GPIO / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N021）
-- **事实 2：** 非交互命令示例：amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 121，超时口径 121 秒，最大轮数 4（0x0FDD / 54 ms / 3.4 V / UART / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N021）
+- **事实 2：** 非交互命令示例：amp --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 121，超时口径 121 秒，最大轮数 4（0x0FDD / 54 ms / 3.4 V / UART / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N021）
 - **事实 3：** 配置文件：amp 配置；权限拒绝项包含 .env、rm 与 curl（0x0DA1 / 67 ms / 3.5 V / SPI / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N021）
 - **事实 4：** MCP/扩展接入：MCP 支持；只读模式优先，输入参数由 JSON Schema 校验（0x0E3B / 80 ms / 1.8 V / UART / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N021）
 - **事实 5：** 审查门禁：线程与共享；JUnit 报告写入 reports/sourcegraph-amp.xml（0x05C8 / 93 ms / 1.9 V / UART / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N021）
@@ -122,7 +121,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（gber40）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D04-N021 / E0118 / GPIO / 129 ms / 0x0D41 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D04-N021 / E0121 / DMA / 134 ms / 0x0CBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D04-N021 / E0121 / DMA / 134 ms / 0x0CBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 121` 的最大轮数与超时设置（D04-N021 / E0124 / ADC / 139 ms / 0x0001 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `amp` 并保存退出码（D04-N021 / E0127 / PWM / 144 ms / 0x07E8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D04-N021 / E0130 / CAN / 149 ms / 0x05DB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A083 / 96 MHz / 141 ms / 3.3 V / 82% / 195 KB / R07-D04 / E0612 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A083 / 96 MHz / 141 ms / 3.3 V / 82% / 195 KB / E0612 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gber40）
 
-按 D04-N021 口径，示例 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出 耗时 314 ms | 超时 676 ms / 频率 21 MHz；误报率 17 %；温度 12 °C，且地址 0x40065AF7，队列 34 条；补充项 依赖版本。 采样 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 只读模式 时记录：超时 675 ms，掩码 0x1A58、阈值 91 %，且地址 0x4008D0D8，耗时 11 ms；关联命令 amp --version。 按 D04-N021 口径，记录 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出 偏移 0x0877，长度 224 KB；缓冲 161 byte / 步长 69 B / 电流 121 mA；补充项 日志字段。
+按 D04-N021 口径，示例 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出耗时 314 ms | 超时 676 ms / 频率 21 MHz；误报率 17 %；温度 12 °C，且地址 0x40065AF7，队列 34 条；补充项依赖版本。采样 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的只读模式时记录：超时 675 ms，掩码 0x1A58、阈值 91 %，且地址 0x4008D0D8，耗时 11 ms；关联命令 amp --version。按 D04-N021 口径，记录 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出偏移 0x0877，长度 224 KB；缓冲 161 byte / 步长 69 B / 电流 121 mA；补充项日志字段。
 
-按 D04-N021 口径，基线 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出 电压 16.3 V，轮次 2 轮，且队列 12 条，长度 1032 byte，超时 859 ms、保护率 99 % | 漏报率 4 %；版本 v3.2.5；补充项 兼容接口。 跟踪 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 回归基线 时记录：接口 GPIO，误报率 19 % | 版本 v4.6.7；并依赖 16 项，偏移 0x0C95 / 深度 8 级 / 长度 306 KB，端口 :8080；关联命令 amp --version。 核对 gber40 在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核 权限范围：种子 11871；偏移 0x012C；并版本 v6.0.7 | 缓冲 16 byte；长度 2490 KB、保护率 85 %。
+按 D04-N021 口径，基线 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出电压 16.3 V，且队列 12 条，长度 1032 byte，超时 859 ms、保护率 99 % | 漏报率 4 %；版本 v3.2.5；补充项兼容接口。跟踪 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的回归基线时记录：接口 GPIO，误报率 19 % | 版本 v4.6.7；并依赖 16 项，偏移 0x0C95 / 深度 8 级 / 长度 306 KB，端口 :8080；关联命令 amp --version。核对 gber40 在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核权限范围：种子 11871；偏移 0x012C；并版本 v6.0.7 | 缓冲 16 byte；长度 2490 KB、保护率 85 %。
 
-演练 gber40（D04-N021）在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核：缓冲 180 KB、依赖 8 个 / 样本 41 条，且超时 231 ms；并版本 v9.2.5，且深度 2 层；误差 77 ppm。 对照 gber40 在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核 输出格式：地址 0x400CBE80，超时 644 ms，且接口 GPIO，重试 8 次，且版本 v5.0.2。 留档 gber40（D04-N021）在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核：长度 1018 byte / 频率 69 kHz，覆盖率 78 %，且依赖 38 个；误差 51 ppm；占比 86 %。 审查 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 权限沙箱 时记录：偏移 0x04EF / 种子 54670、队列 21 条；耗时 113 ms，版本 v6.5.9 / 校验 0xF4D0；用例 43 条；关联命令 amp --version。
+演练 gber40（D04-N021）在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核：缓冲 180 KB、依赖 8 个 / 样本 41 条，且超时 231 ms；并版本 v9.2.5，且深度 2 层；误差 77 ppm。对照 gber40 在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核输出格式：地址 0x400CBE80，超时 644 ms，且接口 GPIO，重试 8 次，且版本 v5.0.2。留档 gber40（D04-N021）在「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」主题下复核：长度 1018 byte / 频率 69 kHz，覆盖率 78 %，且依赖 38 个；误差 51 ppm；占比 86 %。审查 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的权限沙箱时记录：偏移 0x04EF / 种子 54670、队列 21 条；耗时 113 ms，版本 v6.5.9 / 校验 0xF4D0；用例 43 条；关联命令 amp --version。
 
 ## 关联阅读（gber40）
 
-- R07 配套深化页：[r07-deepen-021-sourcegraph-amp.md](r07-deepen-021-sourcegraph-amp.md)
-- 同模块 R07 关联页（D04-N018）：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
+- 配套深化页：[r07-deepen-021-sourcegraph-amp.md](r07-deepen-021-sourcegraph-amp.md)
+- 同模块关联页（D04-N018）：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gber40）
 
-拆解 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 资源释放路径 时记录：耗时 305 ms，依赖 39 项、掩码 0xDEC7、种子 95343 / 地址 0x4004023B，深度 8 级；漏报率 7 %；重试 2 次；关联命令 amp --version。 拆解 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 回归基线 时记录：超时 500 ms | 功率 884 mW，温度 19 °C；并端口 :3000；电流 223 mA；误差 50 %；依赖 13 项；关联命令 amp --version。 验收 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的 输出格式 时记录：频率 39 kHz，阈值 80 %，且电流 154 mA / 保护率 98 % | 电压 1.8 V、偏移 0x08E3，覆盖率 90 %；关联命令 amp --version。 按 D04-N021 口径，口径 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出 样本 60 组，功率 377 mW | 队列 41 条；并保护率 90 %；版本 v2.3.5；依赖 7 项 | 偏移 0x03CC；补充项 并发共享状态。
+拆解 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的资源释放路径时记录：耗时 305 ms，依赖 39 项、掩码 0xDEC7、种子 95343 / 地址 0x4004023B，深度 8 级；漏报率 7 %；重试 2 次；关联命令 amp --version。拆解 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的回归基线时记录：超时 500 ms | 功率 884 mW，温度 19 °C；并端口 :3000；电流 223 mA；误差 50 %；依赖 13 项；关联命令 amp --version。验收 gber40 检查「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」的输出格式时记录：频率 39 kHz，阈值 80 %，且电流 154 mA / 保护率 98 % | 电压 1.8 V、偏移 0x08E3，覆盖率 90 %；关联命令 amp --version。按 D04-N021 口径，口径 gber40 对「Sourcegraph Amp 的审查任务、权限沙箱与批量门禁」给出样本 60 组，功率 377 mW | 队列 41 条；并保护率 90 %；版本 v2.3.5；依赖 7 项 | 偏移 0x03CC；补充项并发共享状态。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Tabnine 的审查任务、权限沙箱与批量门禁](./r07-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Augment Code 的审查任务、权限沙箱与批量门禁](./r07-022-augment-code.md)

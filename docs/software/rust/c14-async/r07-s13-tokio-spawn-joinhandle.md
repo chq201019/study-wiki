@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s13：tokio spawn 与 JoinHandle"
-description: "C14 异步编程 r07-s13：tokio spawn 与 JoinHandle：tokio spawn 与 JoinHandle（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 tokio spawn 与 JoinHandle"
+description: "C14 异步编程 r07-s13：tokio spawn 与 JoinHandle：tokio spawn 与 JoinHandle（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s13：tokio spawn 与 JoinHandle
+# C14 异步编程 tokio spawn 与 JoinHandle
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s13｜主题：tokio spawn 与 JoinHandle
 
@@ -43,7 +39,7 @@ verified_at: "2026-12-17"
 
 本节把「tokio spawn 与 JoinHandle」拆成规，这一点对「tokio spawn 与 JoinHandle」同样关键，则、示例、常见坑与练习四块，回归「tokio spawn 与 JoinHandle」用例时，方便边读边敲。学习「tokio spawn 与 JoinHandle」不要一次改动多个因素，记录「tokio spawn 与 JoinHandle」结论时，固定 rustc 1.85 与 edition 2024 只调一个变量。把「tokio spawn 与 JoinHandle」的示例放进临时目录运行，梳理「tokio spawn 与 JoinHandle」错误链时，避免污染项目文件或遗留锁文件。本页「tokio spawn 与 JoinHandle」的最小程序不引入第三方依赖，追踪「tokio spawn 与 JoinHandle」所有权时，任何安装 rustc 1.85 的主机都能复跑。把「tokio spawn 与 JoinHandle」，对「tokio spawn 与 JoinHandle」的测试同样适用，与站内速查表和嵌入式专栏互链，从「tokio spawn 与 JoinHandle」出发，遇到实操问题时能快速跳转。
 
-#### 规则定位：tokio spawn 与 JoinHandle 在 C14 异步编程 中的位置
+#### 规则定位：tokio spawn 与 JoinHandle 在 C14 异步编程中的位置
 
 ### 要点 1：tokio spawn 与 JoinHandle 的工具链支撑
 
@@ -51,19 +47,19 @@ verified_at: "2026-12-17"
 
 ### 要点 2：tokio spawn 与 JoinHandle 的验证顺序
 
-「tokio spawn 与 JoinHandle」的「tokio spawn 与 JoinHandle 的验证顺序」适，把「tokio spawn 与 JoinHandle」代入场景再确认，合用三行最小代码验证，在「tokio spawn 与 JoinHandle」场景里，通过后再扩展成完整函数。把「tokio spawn 与 JoinHandle」用于项目之前，评估「tokio spawn 与 JoinHandle」边界时，应确认自己理解，梳理「tokio spawn 与 JoinHandle」的约束，tokio::select 宏 同时轮询多个分支，迁移「tokio spawn 与 JoinHandle」到项目时，对「tokio spawn 与 JoinHandle」的测试同样适用，对照「tokio spawn 与 JoinHandle」要点时，默认随机选择就绪分支，在「tokio spawn 与 JoinHandle」中也要按此检查，未选中分支的 Future ，回到「tokio spawn 与 JoinHandle」的验收清单，会被丢弃，这一点对「tokio spawn 与 JoinHandle」同样关键，因此分支必须满足取消安全。因此在C14 异步编程里处理「tokio spawn 与 JoinHandle」时，从「tokio spawn 与 JoinHandle」出发，应把验证命令写进日常流程，迁移「tokio spawn 与 JoinHandle」到项目时，而不是依赖记忆。「tokio spawn 与 JoinHandle」相关的编译输出，把「tokio spawn 与 JoinHandle」代入场景再确认，与运行日志应成对保存，整理「tokio spawn 与 JoinHandle」笔记时，方便对比规则与行为差异。
+「tokio spawn 与 JoinHandle」的「tokio spawn 与 JoinHandle 的验证顺序」适，把「tokio spawn 与 JoinHandle」代入场景再确认，合用三行最小代码验证，在「tokio spawn 与 JoinHandle」场景里，通过后再扩展成完整函数。把「tokio spawn 与 JoinHandle」用于项目之前，评估「tokio spawn 与 JoinHandle」边界时，应确认自己理解，梳理「tokio spawn 与 JoinHandle」的约束，tokio::select 宏同时轮询多个分支，迁移「tokio spawn 与 JoinHandle」到项目时，对「tokio spawn 与 JoinHandle」的测试同样适用，对照「tokio spawn 与 JoinHandle」要点时，默认随机选择就绪分支，在「tokio spawn 与 JoinHandle」中也要按此检查，未选中分支的 Future，回到「tokio spawn 与 JoinHandle」的验收清单，会被丢弃，这一点对「tokio spawn 与 JoinHandle」同样关键，因此分支必须满足取消安全。因此在C14 异步编程里处理「tokio spawn 与 JoinHandle」时，从「tokio spawn 与 JoinHandle」出发，应把验证命令写进日常流程，迁移「tokio spawn 与 JoinHandle」到项目时，而不是依赖记忆。「tokio spawn 与 JoinHandle」相关的编译输出，把「tokio spawn 与 JoinHandle」代入场景再确认，与运行日志应成对保存，整理「tokio spawn 与 JoinHandle」笔记时，方便对比规则与行为差异。
 
 ### 要点 3：tokio spawn 与 JoinHandle 的测试切口
 
-把「tokio spawn 与 JoinHandle」的「tokio spawn 与 JoinHandle 的测试切口」写成三条检查项，追踪「tokio spawn 与 JoinHandle」所有权时，能在代码评审时快速定位风险。若要把「tokio spawn 与 JoinHandle」写成可复用函数或类型，提示「tokio spawn 与 JoinHandle」的实现，先落实，评审「tokio spawn 与 JoinHandle」改动时，tokio::sync::watch 只保留最新值，对照「tokio spawn 与 JoinHandle」示例时，对「tokio spawn 与 JoinHandle」的测试同样适用，对照「tokio spawn 与 JoinHandle」示例时，changed().await 等待版本变化，对「tokio spawn 与 JoinHandle」的测试同样适用，borrow() 读取，这也是「tokio spawn 与 JoinHandle」要守住的边界，当前共享值，这也是「tokio spawn 与 JoinHandle」要守住的边界，适合配置热更新。在「tokio spawn 与 JoinHandle」的排错过程中，就「tokio spawn 与 JoinHandle」而言，把失败样例保留为测试或注释，拆解「tokio spawn 与 JoinHandle」状态时，能防止同类问题再次出现。将「tokio spawn 与 JoinHandle」的检查项并入团队评审模板，验证「tokio spawn 与 JoinHandle」前提时，能让同类问题在提交前被发现。
+把「tokio spawn 与 JoinHandle」的「tokio spawn 与 JoinHandle 的测试切口」写成三条检查项，追踪「tokio spawn 与 JoinHandle」所有权时，能在代码评审时快速定位风险。若要把「tokio spawn 与 JoinHandle」写成可复用函数或类型，提示「tokio spawn 与 JoinHandle」的实现，先落实，评审「tokio spawn 与 JoinHandle」改动时，tokio::sync::watch 只保留最新值，对照「tokio spawn 与 JoinHandle」示例时，对「tokio spawn 与 JoinHandle」的测试同样适用，对照「tokio spawn 与 JoinHandle」示例时，changed.await 等待版本变化，对「tokio spawn 与 JoinHandle」的测试同样适用，borrow 读取，这也是「tokio spawn 与 JoinHandle」要守住的边界，当前共享值，这也是「tokio spawn 与 JoinHandle」要守住的边界，适合配置热更新。在「tokio spawn 与 JoinHandle」的排错过程中，就「tokio spawn 与 JoinHandle」而言，把失败样例保留为测试或注释，拆解「tokio spawn 与 JoinHandle」状态时，能防止同类问题再次出现。将「tokio spawn 与 JoinHandle」的检查项并入团队评审模板，验证「tokio spawn 与 JoinHandle」前提时，能让同类问题在提交前被发现。
 
 ### 要点 4：tokio spawn 与 JoinHandle 的版本差异
 
-审视「tokio spawn 与 JoinHandle」的「tokio spawn 与 JoinHandle 的版本差异」时，理解「tokio spawn 与 JoinHandle」后，同时记录成功输出与失败诊断，回归「tokio spawn 与 JoinHandle」用例时，便于对比规则差异。核对「tokio spawn 与 JoinHandle」时请记住，检查「tokio spawn 与 JoinHandle」前，tokio::test 配合 start_paused = true 暂停时钟，追踪「tokio spawn 与 JoinHandle」所有权时，这也是「tokio spawn 与 JoinHandle」要守住的边界，针对「tokio spawn 与 JoinHandle」，任务空闲时自动推进虚拟时间，复盘「tokio spawn 与 JoinHandle」时，对「tokio spawn 与 JoinHandle」的测试同样适用，，在「tokio spawn 与 JoinHandle」中也要按此检查，可用 tokio::time::advance 精确测试超时与退避。把「tokio spawn 与 JoinHandle」写成示例后，测试「tokio spawn 与 JoinHandle」边界时，再补一条反例并解释失败原因，迁移「tokio spawn 与 JoinHandle」到项目时，理解会更牢固。「tokio spawn 与 JoinHandle」的示例常量应标注为演示数据，就「tokio spawn 与 JoinHandle」而言，真实部署前按硬件，放到「tokio spawn 与 JoinHandle」里也要核对，或协议规范重新取值。
+审视「tokio spawn 与 JoinHandle」的「tokio spawn 与 JoinHandle 的版本差异」时，理解「tokio spawn 与 JoinHandle」后，同时记录成功输出与失败诊断，回归「tokio spawn 与 JoinHandle」用例时，便于对比规则差异。核对「tokio spawn 与 JoinHandle」时请记住，检查「tokio spawn 与 JoinHandle」前，tokio::test 配合 start_paused = true 暂停时钟，追踪「tokio spawn 与 JoinHandle」所有权时，这也是「tokio spawn 与 JoinHandle」要守住的边界，针对「tokio spawn 与 JoinHandle」，任务空闲时自动推进虚拟时间，复盘「tokio spawn 与 JoinHandle」时，对「tokio spawn 与 JoinHandle」的测试同样适用，在「tokio spawn 与 JoinHandle」中也要按此检查，可用 tokio::time::advance 精确测试超时与退避。把「tokio spawn 与 JoinHandle」写成示例后，测试「tokio spawn 与 JoinHandle」边界时，再补一条反例并解释失败原因，迁移「tokio spawn 与 JoinHandle」到项目时，理解会更牢固。「tokio spawn 与 JoinHandle」的示例常量应标注为演示数据，就「tokio spawn 与 JoinHandle」而言，真实部署前按硬件，放到「tokio spawn 与 JoinHandle」里也要核对，或协议规范重新取值。
 
 ### 要点 5：tokio spawn 与 JoinHandle 的工程经验
 
-讨论「tokio spawn 与 JoinHandle」时，与「tokio spawn 与 JoinHandle」的规则对照，把「tokio spawn 与 JoinHandle 的工程经验」单独做实验，分析「tokio spawn 与 JoinHandle」数据流时，比通读整段代码更容易发现理解偏差。调试「tokio spawn 与 JoinHandle」时，把「tokio spawn 与 JoinHandle」代入场景再确认，可用这条事实判断输出是否合理，验证「tokio spawn 与 JoinHandle」前提时，std 标准库不提供内置 block_on 执行器，迁移「tokio spawn 与 JoinHandle」到项目时，这也是「tokio spawn 与 JoinHandle」要守住的边界，结合「tokio spawn 与 JoinHandle」，最小执行器可用自定义 Waker ，验证「tokio spawn 与 JoinHandle」前提时，把「tokio spawn 与 JoinHandle」代入场景再确认，与循环 poll 实现，，与「tokio spawn 与 JoinHandle」的规则对照，把「tokio spawn 与 JoinHandle」代入场景再确认，适合实验与理解 Future 契约。在「tokio spawn 与 JoinHandle」的示例中改变一个输入，记录「tokio spawn 与 JoinHandle」结论时，观察输出与诊断的变化，运行「tokio spawn 与 JoinHandle」示例时，是巩固理解的有效方法。「tokio spawn 与 JoinHandle」的测试名应描述行为与边界，讲清「tokio spawn 与 JoinHandle」时，失败时无需打开实现，这也是「tokio spawn 与 JoinHandle」要守住的边界，就能判断预期。
+讨论「tokio spawn 与 JoinHandle」时，与「tokio spawn 与 JoinHandle」的规则对照，把「tokio spawn 与 JoinHandle 的工程经验」单独做实验，分析「tokio spawn 与 JoinHandle」数据流时，比通读整段代码更容易发现理解偏差。调试「tokio spawn 与 JoinHandle」时，把「tokio spawn 与 JoinHandle」代入场景再确认，可用这条事实判断输出是否合理，验证「tokio spawn 与 JoinHandle」前提时，std 标准库不提供内置 block_on 执行器，迁移「tokio spawn 与 JoinHandle」到项目时，这也是「tokio spawn 与 JoinHandle」要守住的边界，结合「tokio spawn 与 JoinHandle」，最小执行器可用自定义 Waker，验证「tokio spawn 与 JoinHandle」前提时，把「tokio spawn 与 JoinHandle」代入场景再确认，与循环 poll 实现，与「tokio spawn 与 JoinHandle」的规则对照，把「tokio spawn 与 JoinHandle」代入场景再确认，适合实验与理解 Future 契约。在「tokio spawn 与 JoinHandle」的示例中改变一个输入，记录「tokio spawn 与 JoinHandle」结论时，观察输出与诊断的变化，运行「tokio spawn 与 JoinHandle」示例时，是巩固理解的有效方法。「tokio spawn 与 JoinHandle」的测试名应描述行为与边界，讲清「tokio spawn 与 JoinHandle」时，失败时无需打开实现，这也是「tokio spawn 与 JoinHandle」要守住的边界，就能判断预期。
 
 ### 要点 6：tokio spawn 与 JoinHandle 的工程落点
 
@@ -77,7 +73,7 @@ verified_at: "2026-12-17"
 
 1. 事实核对：围绕「tokio spawn 与 JoinHandle」，tokio::sync::Mutex 可跨 .await 持有守卫，与「tokio spawn 与 JoinHandle」的规则对照，而 std::sync::MutexGuard 不满足 Send，把「tokio spawn 与 JoinHandle」代入场景再确认，跨 await 持有时应改写或改用异步锁，该结论已在 rustc 1.85.0 与 edition 2024 环境核对。
 2. 边界说明：对「tokio spawn 与 JoinHandle」做测试应覆盖以下规则，Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，把「tokio spawn 与 JoinHandle」代入场景再确认，返回 Pending 时必须注册 Waker，失败样例要保留为回归用例。
-3. 可核验要点：学习「tokio spawn 与 JoinHandle」需要记住Future 跨线程 spawn 需要 Send + 'static，这一点对「tokio spawn 与 JoinHandle」同样关键，若在 .await 期间持有 Rc&lt;T>，与「tokio spawn 与 JoinHandle」的规则对照，RefCell 借用或 std::sync::MutexGuard，这一点对「tokio spawn 与 JoinHandle」同样关键，生成的 Future 会变成 非 Send 并触发 E0277，若行为不符先检查工具链与输入边界。
+3. 可核验要点：学习「tokio spawn 与 JoinHandle」需要记住Future 跨线程 spawn 需要 Send + 'static，这一点对「tokio spawn 与 JoinHandle」同样关键，若在 .await 期间持有 Rc&lt;T>，与「tokio spawn 与 JoinHandle」的规则对照，RefCell 借用或 std::sync::MutexGuard，这一点对「tokio spawn 与 JoinHandle」同样关键，生成的 Future 会变成非 Send 并触发 E0277，若行为不符先检查工具链与输入边界。
 4. 教学要点：讲「tokio spawn 与 JoinHandle」时先说明tokio::sync::oneshot 用于单次请求响应，回到「tokio spawn 与 JoinHandle」的验收清单，Sender::send 消费自身，放到「tokio spawn 与 JoinHandle」里也要核对，接收端在发送端释放后拿到 RecvError，再让学习者用一个反例验证边界。
 
 ## 示例
@@ -170,13 +166,13 @@ fn main() {
 
 ## 常见坑与编译错误诊断
 
-1. 评审「tokio spawn 与 JoinHandle」代码时要留意：在异步任务中调用阻塞 IO 或长 sleep，卡住整个执行器线程 不要只改表面报错，要同时检查类型与所有权约束。
+1. 评审「tokio spawn 与 JoinHandle」代码时要留意：在异步任务中调用阻塞 IO 或长 sleep，卡住整个执行器线程不要只改表面报错，要同时检查类型与所有权约束。
 
-2. 在处理「tokio spawn 与 JoinHandle」时，请特别警惕：忽略 broadcast 的 Lagged 错误，慢消费者未跳帧或重建状态导致数据错位 修改后重跑同一组命令确认现象消失。
+2. 在处理「tokio spawn 与 JoinHandle」时，请特别警惕：忽略 broadcast 的 Lagged 错误，慢消费者未跳帧或重建状态导致数据错位修改后重跑同一组命令确认现象消失。
 
-3. 把「tokio spawn 与 JoinHandle」的失败案例整理进笔记时，请重点记录：测试依赖真实 sleep 或时间推进，导致慢测与偶发失败 这比只抄结论更有复习价值。
+3. 把「tokio spawn 与 JoinHandle」的失败案例整理进笔记时，请重点记录：测试依赖真实 sleep 或时间推进，导致慢测与偶发失败这比只抄结论更有复习价值。
 
-4. 如果「tokio spawn 与 JoinHandle」的实验结果异常，先检查是否踩中：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂 记录完整报错再决定修复方式。
+4. 如果「tokio spawn 与 JoinHandle」的实验结果异常，先检查是否踩中：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂记录完整报错再决定修复方式。
 
 围绕「tokio spawn 与 JoinHandle」的常见坑与编译错误，提示「tokio spawn 与 JoinHandle」的实现，先核对「tokio spawn 与 JoinHandle」的诊断线索，就「tokio spawn 与 JoinHandle」而言，再回到「tokio spawn 与 JoinHandle」的构建，把「tokio spawn 与 JoinHandle」代入场景再确认，与运行结果逐项排查。
 
@@ -212,7 +208,7 @@ fn main() {
 
 文档任务，梳理「tokio spawn 与 JoinHandle」的约束，为「tokio spawn 与 JoinHandle」写一段库级文档示例，对「tokio spawn 与 JoinHandle」的测试同样适用，并配置文档测试，在「tokio spawn 与 JoinHandle」场景里，确保示例可编译运行，放到「tokio spawn 与 JoinHandle」里也要核对，且输出与说明一致。
 
-参考答案与验收标准，梳理「tokio spawn 与 JoinHandle」的约束，从「tokio spawn 与 JoinHandle」的正常路径开始实现，对「tokio spawn 与 JoinHandle」来说，每完成一个分支补一条测试，迁移「tokio spawn 与 JoinHandle」到项目时，验收时要求编译无错误、测试全部通过，，在「tokio spawn 与 JoinHandle」中也要按此检查，且能口头解释关键所有权或状态关系。
+参考答案与验收标准，梳理「tokio spawn 与 JoinHandle」的约束，从「tokio spawn 与 JoinHandle」的正常路径开始实现，对「tokio spawn 与 JoinHandle」来说，每完成一个分支补一条测试，迁移「tokio spawn 与 JoinHandle」到项目时，验收时要求编译无错误、测试全部通过，在「tokio spawn 与 JoinHandle」中也要按此检查，且能口头解释关键所有权或状态关系。
 
 **自检清单**：(1) 写清「tokio spawn 与 JoinHandle」的输入、输出与失败路径并保留最小复现代码；(2) 针对「tokio spawn 与 JoinHandle」列出至少一个不适用场景并在评审中说明；(3) 核对「tokio spawn 与 JoinHandle」的依赖特性与目标三元组是否已在记录中写明；(4) 在本地运行「tokio spawn 与 JoinHandle」示例并逐字核对预期输出；(5) 检查「tokio spawn 与 JoinHandle」示例的输出是否稳定、无随机或时间依赖。
 
@@ -240,3 +236,7 @@ fn main() {
 ---
 
 **资料来源与核验**，记录「tokio spawn 与 JoinHandle」结论时，关于「tokio spawn 与 JoinHandle」，对「tokio spawn 与 JoinHandle」来说，页首 sources 列出官方文档，放到「tokio spawn 与 JoinHandle」里也要核对，与标准库说明（核验日期 2026-12-17）；「tokio spawn 与 JoinHandle」命令以 rustc 1.85 与 edition 2024 为准，在「tokio spawn 与 JoinHandle」场景里，核对「tokio spawn 与 JoinHandle」的寄存器、引脚或时钟时，针对「tokio spawn 与 JoinHandle」，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程 tokio multi_thread 运行时](./r07-s12-tokio-multi-thread-runtime.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程 tokio select 分支与取消](./r07-s14-tokio-select-cancel.md)

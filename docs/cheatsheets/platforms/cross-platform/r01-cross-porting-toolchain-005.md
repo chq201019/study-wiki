@@ -1,15 +1,13 @@
 ---
-title: "跨平台移植指南+验证清单 工具链命令速查表：串口监控（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-005）"
-description: "跨平台移植指南+验证清单 工具链命令速查表：串口监控；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 与 源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单工具链命令速查表：串口监控（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）"
+description: "跨平台移植指南+验证清单工具链命令速查表：串口监控；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号与源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台移植指南+验证清单 / ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 / 源/目标平台官方 SDK 与工具链 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台移植指南+验证清单 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台移植指南+验证清单 工具链命令速查表：串口监控（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-005）
+# 跨平台移植指南+验证清单工具链命令速查表：串口监控（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）
 
-> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ clang-tidy/clang-format/cppcheck / cargo clippy / python ruff / shellcheck
 
 ## 使用与核验建议
 
-本表用于 跨平台移植指南+验证清单 的「串口监控」核对：先确认供电/共地与 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于跨平台移植指南+验证清单的「串口监控」核对：先确认供电/共地与 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：TX/RX 交叉+GND；3.3V TTL；console 占用。
 - 边界条件：日志级别/缓冲/中断安全；生产裁剪/脱敏。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台移植指南+验证清单 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台移植指南+验证清单对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ clang-tidy/clang-format/cppcheck / cargo clippy / python ruff / shellcheck
 - 源平台与目标平台官方 Datasheet / Reference Manual / SDK Docs（2026-12 核验）
 - 各平台 Migration Guide / Porting Guide（ESP-IDF / STM32 AN / Zephyr / pico-sdk）
 - 各平台 Errata 与官方 Hardware Design Guide
-- 跨平台移植指南+验证清单 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台移植指南+验证清单官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ clang-tidy/clang-format/cppcheck / cargo clippy / python ruff / shellcheck
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-porting-toolchain-007](./r01-cross-porting-toolchain-007.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单工具链命令速查表：功耗测量（ESP32 ↔ STM32 / RP204](./r01-cross-porting-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单工具链命令速查表：云台/OTA 发布（ESP32 ↔ STM32 /](./r01-cross-porting-toolchain-006.md)

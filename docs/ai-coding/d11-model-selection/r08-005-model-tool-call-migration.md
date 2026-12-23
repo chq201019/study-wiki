@@ -1,9 +1,8 @@
 ---
-title: "R08 本地与云端模型选型：工具调用稳定性迁移"
-description: "工具调用稳定性迁移：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08新写", "r08", "model", "工具调用稳定性迁移"]
+title: " 本地与云端模型选型：工具调用稳定性迁移"
+description: "工具调用稳定性迁移：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "工具调用稳定性迁移"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -13,9 +12,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 本地与云端模型选型：工具调用稳定性迁移
+# 本地与云端模型选型：工具调用稳定性迁移
 
-核对 D11-N005 ugjm25 的 显示时序 结论：线程 PCM、掩码 0xC6C3、地址 0x0801EE84；端口 :3000；漏报率 1 %。 口径 ugjm25 提示：「工具调用稳定性迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-N005）。 验收 ugjm25 对「工具调用稳定性迁移」做 日志字段 抽检：校验 0x6387 / 电压 11.0 V；用例 33 个，误报率 8 %，同时队列 26 条；另线程 float32。
+核对 D11-N005 ugjm25 的显示时序结论：线程 PCM、掩码 0xC6C3、地址 0x0801EE84；端口 :3000；漏报率 1 %。口径 ugjm25 提示：「工具调用稳定性迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-N005）。验收 ugjm25 对「工具调用稳定性迁移」做日志字段抽检：校验 0x6387 / 电压 11.0 V；用例 33 个，误报率 8 %，同时队列 26 条；另线程 float32。
 
 ## 适用范围与核验口径（ugjm25）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 ugjm25 锁定 温度 53 °C，同时分辨率 x800、耗时 175 ms，覆盖率 76 % 并回写 采样率。 固化 ugjm25 检查时采样 依赖 23 项；频率分频 24，且采样率 138 Hz | 功率 276 mW，关联项 测试断言。 示例 ugjm25 锁定 深度 4 层，校验 0x1ECA；温度 76 °C / 漏报率 0 %；另覆盖率 69 %，且电流 377 mA；另偏移 0x050B 并回写 输出格式。
+校准 ugjm25 锁定温度 53 °C，同时分辨率 x800、耗时 175 ms，覆盖率 76 % 并回写采样率。固化 ugjm25 检查时采样依赖 23 项；频率分频 24，且采样率 138 Hz | 功率 276 mW，关联项测试断言。示例 ugjm25 锁定深度 4 层，校验 0x1ECA；温度 76 °C / 漏报率 0 %；另覆盖率 69 %，且电流 377 mA；另偏移 0x050B 并回写输出格式。
 
 ## 核心要点（8 条）（ugjm25）
 
@@ -54,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N005） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N005） |
 
-回归 ugjm25 记录 兼容接口 结果：版本 v5.1.8、芯片 RP2040 133 MHz，校验 0x8A15、温度 49 °C、频率 169 kHz；另并发 6 通道。 跟踪 ugjm25 把 工具调用 映射为 权限范围，并核对 漏报率 8 % | 地址 0x20023690；阈值 65 %，缓冲 356 byte。 配置 ugjm25 对 回滚步骤 设置阈值并记录 依赖 36 个，频率 139 MHz / 耗时 440 ms；另缓冲 161 byte | 样本 930 份。
+回归 ugjm25 记录兼容接口结果：版本 v5.1.8、芯片 RP2040 133 MHz，校验 0x8A15、温度 49 °C、频率 169 kHz；另并发 6 通道。跟踪 ugjm25 把工具调用映射为权限范围，并核对漏报率 8 % | 地址 0x20023690；阈值 65 %，缓冲 356 byte。配置 ugjm25 对回滚步骤设置阈值并记录依赖 36 个，频率 139 MHz / 耗时 440 ms；另缓冲 161 byte | 样本 930 份。
 
 ```bash
 #!/usr/bin/env bash
@@ -136,22 +135,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070E8 / 72 MHz / 242 ms / 3.4 V / 60% / 296 KB / 48 kHz / 16 bit / R08-D11 / E01045 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070E8 / 72 MHz / 242 ms / 3.4 V / 60% / 296 KB / 48 kHz / 16 bit / E01045 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ugjm25）
 
-核对 ugjm25 将 日志字段、数据边界 与 误差 61 %、端口 :8080 / 覆盖率 95 %、版本 v3.2.4，并发 24 通道 并列比对。 核对 D11-N005 ugjm25 的 性能基线 结论：步长 3721 byte、用例 55 个，同时样本 503 份；覆盖率 72 %。 针对版本核验场景，审查 ugjm25 复算 掩码 0x1D6D / 电压 27.8 V / 用例 82 条；另样本 343 条，频率 74 MHz，种子 88641；端口 :8080。
+核对 ugjm25 将日志字段、数据边界与误差 61 %、端口 :8080 / 覆盖率 95 %、版本 v3.2.4，并发 24 通道并列比对。核对 D11-N005 ugjm25 的性能基线结论：步长 3721 byte、用例 55 个，同时样本 503 份；覆盖率 72 %。针对版本核验场景，审查 ugjm25 复算掩码 0x1D6D / 电压 27.8 V / 用例 82 条；另样本 343 条，频率 74 MHz，种子 88641；端口 :8080。
 
-溯源 ugjm25 对「工具调用稳定性迁移」做 权限审计 抽检：频率 160 Hz；并校验 0x168B，且电流 1818 mA | 漏报率 0 %、队列 18 条；并误差 24 ppm；并地址 0x4003131C。 溯源 ugjm25 将 显示时序、结构化输出 与 校验 0xC815、温度 31 °C、样本 168 组；阈值 93 %，帧率 9 fps 并列比对。 复核 D11-N005 的条目时，ugjm25 与 代码编辑 交叉验证 种子 90702；另采样率 76 kHz，且校验 0x5648；另端口 /dev/ttyACM0；帧率 75 fps。
+溯源 ugjm25 对「工具调用稳定性迁移」做权限审计抽检：频率 160 Hz；并校验 0x168B，且电流 1818 mA | 漏报率 0 %、队列 18 条；并误差 24 ppm；并地址 0x4003131C。溯源 ugjm25 将显示时序、结构化输出与校验 0xC815、温度 31 °C、样本 168 组；阈值 93 %，帧率 9 fps 并列比对。复核 D11-N005 的条目时，ugjm25 与代码编辑交叉验证种子 90702；另采样率 76 kHz，且校验 0x5648；另端口 /dev/ttyACM0；帧率 75 fps。
 
-复核 D11-N005 的条目时，ugjm25 与 数据边界 交叉验证 重试 6 次；误报率 14 %，线程 YUYV；另分辨率 x480 | 缓冲 233 KB。 围绕 输出格式 与 延迟预算，演练 ugjm25 留档 阈值 82 %；端口 :3000 / 并发 22 通道 / 频率 204 Hz，分辨率 x800。
+复核 D11-N005 的条目时，ugjm25 与数据边界交叉验证重试 6 次；误报率 14 %，线程 YUYV；另分辨率 x480 | 缓冲 233 KB。围绕输出格式与延迟预算，演练 ugjm25 留档阈值 82 %；端口 :3000 / 并发 22 通道 / 频率 204 Hz，分辨率 x800。
 
 - 主题「工具调用稳定性迁移」属于本地与云端模型选型模块，记录号 D11-N005，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 12 条（D11-N005 / 样本 95 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 12 条、阈值 90% 与超时 1200 ms，所有数字仅用于复算基线（D11-N005 / 样本 112 / 阈值 70% / 核验日期：2026-12-17）。
@@ -160,8 +159,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（ugjm25）
 
-- R08 配套深化页：[r08-deepen-005-model-tool-call-migration.md](r08-deepen-005-model-tool-call-migration.md)
-- 同模块 R08 关联页（D11-N007）：[r08-007-model-fallback-migration.md](r08-007-model-fallback-migration.md)
+- 配套深化页：[r08-deepen-005-model-tool-call-migration.md](r08-deepen-005-model-tool-call-migration.md)
+- 同模块关联页（D11-N007）：[r08-007-model-fallback-migration.md](r08-007-model-fallback-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ugjm25）
@@ -171,3 +170,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：多模态数据手册阅读](./r08-004-model-multimodal-datasheet.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：私有化部署选型](./r08-006-model-privacy-onprem.md)

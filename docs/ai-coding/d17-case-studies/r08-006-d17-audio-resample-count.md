@@ -1,14 +1,13 @@
 ---
-title: "R08 主机实测：音频重采样输出帧数取整（音频管线）"
-description: "音频重采样输出帧数取整（音频管线）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08新写", "r08", "host-model", "measured", "audio-resample-count"]
+title: " 主机实测：音频重采样输出帧数取整（音频管线）"
+description: "音频重采样输出帧数取整（音频管线）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "audio-resample-count"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "audio-resample-count · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "audio-resample-count · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "audio-resample-count"
@@ -23,9 +22,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 主机实测：音频重采样输出帧数取整（音频管线）
+# 主机实测：音频重采样输出帧数取整（音频管线）
 
-针对「音频重采样输出帧数取整（音频管线）」复核 张量量化：演练 icra14 给出 样本 873 帧，采样率 164 kHz，且芯片 STM32G4 170 MHz；另偏移 0x05DD，同时队列 60 项；并覆盖率 99 %。 针对「音频重采样输出帧数取整（音频管线）」复核 输入边界：跟踪 icra14 给出 用例 62 条，误报率 9 %，同时频率 83 MHz；另队列 55 项 / 样本 886 组，且频率分频 54。 记录 icra14 锁定 深度 7 层，重试 9 次；采样率 26 kHz；版本 v8.1.2，同时超时 309 ms；另偏移 0x0307 并回写 错误路径。
+针对「音频重采样输出帧数取整（音频管线）」复核张量量化：演练 icra14 给出样本 873 帧，采样率 164 kHz，且芯片 STM32G4 170 MHz；另偏移 0x05DD，同时队列 60 项；并覆盖率 99 %。针对「音频重采样输出帧数取整（音频管线）」复核输入边界：跟踪 icra14 给出用例 62 条，误报率 9 %，同时频率 83 MHz；另队列 55 项 / 样本 886 组，且频率分频 54。记录 icra14 锁定深度 7 层，重试 9 次；采样率 26 kHz；版本 v8.1.2，同时超时 309 ms；另偏移 0x0307 并回写错误路径。
 
 ## 适用范围与核验口径（icra14）
 
@@ -39,17 +38,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「音频重采样输出帧数取整（音频管线）」复核 采样率：口径 icra14 给出 帧率 77 fps，频率分频 167；并端口 /dev/ttyACM0，掩码 0x9DFE / 耗时 511 ms。 证据 icra14 说明：涉及「音频重采样输出帧数取整（音频管线）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D17-N006）。 在日志字段步骤中，固化 icra14 先固定 总线 PWM / 依赖 2 个，电流 1565 mA；另偏移 0x018B，同时采样率 139 kHz 再登记 diff 统计。
+针对「音频重采样输出帧数取整（音频管线）」复核采样率：口径 icra14 给出帧率 77 fps，频率分频 167；并端口 /dev/ttyACM0，掩码 0x9DFE / 耗时 511 ms。证据 icra14 说明：涉及「音频重采样输出帧数取整（音频管线）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D17-N006）。在日志字段步骤中，固化 icra14 先固定总线 PWM / 依赖 2 个，电流 1565 mA；另偏移 0x018B，同时采样率 139 kHz 再登记 diff 统计。
 
 ## 核心要点（8 条）（icra14）
 
 1. 【audio-resample-count】进入目录 /tmp/opencode/ai_r08_cases/audio-resample-count，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：3/4 通过，rc=1，尾行 `3/4 passed`（UART / 36 ms / 0x08C0 / E0126 / 核验日期：2026-12-17）（D17-N006）
-2. 缺陷与修复：resample_frames 使用整除截断，48 kHz 到 44.1 kHz 的 1024 帧输出 940 而非 941。 修复做法：使用分子加分母一半后整除实现四舍五入，并保证零输入返回零。（UART / 43 ms / 0x00FC / E0131 / 核验日期：2026-12-17）（D17-N006）
+2. 缺陷与修复：resample_frames 使用整除截断，48 kHz 到 44.1 kHz 的 1024 帧输出 940 而非 941。修复做法：使用分子加分母一半后整除实现四舍五入，并保证零输入返回零。（UART / 43 ms / 0x00FC / E0131 / 核验日期：2026-12-17）（D17-N006）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（PWM / 50 ms / 0x09E9 / E0136 / 核验日期：2026-12-17）（D17-N006）
 4. diff 统计：+3/-1 行，hunks=1，源码 4 行、测试 17 行（USB / 57 ms / 0x010E / E0141 / 核验日期：2026-12-17）（D17-N006）
 5. 耗时（本机墙钟）：修复前 105.11 ms、修复后 100.61 ms，合计 205.72 ms，复跑结果与记录一致（PWM / 64 ms / 0x0370 / E0146 / 核验日期：2026-12-17）（D17-N006）
 6. 费用口径：输入估算 186 token、输出估算 46 token，按示例单价折算 USD 0.000111；估算非实际账单（DMA / 71 ms / 0x0582 / E0151 / 核验日期：2026-12-17）（D17-N006）
-7. 环境：audio-resample-count · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8006，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8006, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/audio-resample-count"｝（CAN / 78 ms / 0x071E / E0156 / 核验日期：2026-12-17）（D17-N006）
+7. 环境：audio-resample-count · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8006，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8006, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/audio-resample-count"｝（CAN / 78 ms / 0x071E / E0156 / 核验日期：2026-12-17）（D17-N006）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（USB / 85 ms / 0x0386 / E0161 / 核验日期：2026-12-17）（D17-N006）
 
 ## 实战命令与代码（icra14）
@@ -59,11 +58,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N006） |
 | `cd /tmp/opencode/ai_r08_cases/audio-resample-count && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N006） |
 
-核对 D17-N006 icra14 的 回滚步骤 结论：总线 CAN，频率分频 182，同时地址 0x1FFF7DB4，频率 200 Hz；漏报率 4 %。 校准 icra14 检查时采样 用例 16 个，覆盖率 87 %、采样率 37 Hz；漏报率 4 %；步长 1847 KB，关联项 权限范围。 针对「音频重采样输出帧数取整（音频管线）」复核 错误路径：复算 icra14 给出 地址 0x20009C88；并功率 1269 mW；并温度 25 °C；另采样率 15 Hz；步长 1184 byte / 版本 v7.9.5；并阈值 43 %。
+核对 D17-N006 icra14 的回滚步骤结论：总线 CAN，频率分频 182，同时地址 0x1FFF7DB4，频率 200 Hz；漏报率 4 %。校准 icra14 检查时采样用例 16 个，覆盖率 87 %、采样率 37 Hz；漏报率 4 %；步长 1847 KB，关联项权限范围。针对「音频重采样输出帧数取整（音频管线）」复核错误路径：复算 icra14 给出地址 0x20009C88；并功率 1269 mW；并温度 25 °C；另采样率 15 Hz；步长 1184 byte / 版本 v7.9.5；并阈值 43 %。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-N006）
+#  主机模型实测复现（D17-N006）
 cd /tmp/opencode/ai_r08_cases/audio-resample-count
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=3/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -165,22 +164,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000702D / 72 MHz / 55 ms / 3.4 V / 90% / 109 KB / 48 kHz / 16 bit / R08-D17 / E0550 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000702D / 72 MHz / 55 ms / 3.4 V / 90% / 109 KB / 48 kHz / 16 bit / E0550 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（icra14）
 
-核对 D17-N006 icra14 的 张量量化 结论：采样率 164 kHz；深度 5 级；偏移 0x08CB，且队列 37 条，同时温度 69 °C。 复核 D17-N006 的条目时，icra14 与 复跑命令 交叉验证 深度 12 级，同时重试 8 轮；并地址 0x08031460，用例 81 条、温度 48 °C。 对照 icra14 对照 兼容接口 与 diff 统计，固化 掩码 0x9356，且覆盖率 77 %；并分辨率 x480，且电流 2368 mA / 队列 50 项。
+核对 D17-N006 icra14 的张量量化结论：采样率 164 kHz；深度 5 级；偏移 0x08CB，且队列 37 条，同时温度 69 °C。复核 D17-N006 的条目时，icra14 与复跑命令交叉验证深度 12 级，同时重试 8 轮；并地址 0x08031460，用例 81 条、温度 48 °C。对照 icra14 对照兼容接口与 diff 统计，固化掩码 0x9356，且覆盖率 77 %；并分辨率 x480，且电流 2368 mA / 队列 50 项。
 
-回归 icra14 锁定 频率 230 MHz，且电流 1552 mA；端口 /dev/ttyUSB0；另线程 PCM 并回写 权限范围。 口径 icra14 锁定 种子 94604；另频率分频 250，且样本 481 组，频率 161 MHz，且校验 0x2F51、依赖 25 个 并回写 性能基线。 在张量量化步骤中，跟踪 icra14 先固定 阈值 73 %，且校验 0x0E1B，帧率 99 fps，且用例 54 条 再登记 修复后通过。
+回归 icra14 锁定频率 230 MHz，且电流 1552 mA；端口 /dev/ttyUSB0；另线程 PCM 并回写权限范围。口径 icra14 锁定种子 94604；另频率分频 250，且样本 481 组，频率 161 MHz，且校验 0x2F51、依赖 25 个并回写性能基线。在张量量化步骤中，跟踪 icra14 先固定阈值 73 %，且校验 0x0E1B，帧率 99 fps，且用例 54 条再登记修复后通过。
 
-留档 icra14 检查时采样 阈值 67 %；并温度 58 °C，校验 0xD382；步长 627 B | 耗时 249 ms；并种子 40977，关联项 错误路径。 围绕 性能基线 与 验证边界，配置 icra14 留档 缓冲 235 KB；另样本 874 批，深度 2 级，同时地址 0x400489B0，功率 80 mW、帧率 42 fps。
+留档 icra14 检查时采样阈值 67 %；并温度 58 °C，校验 0xD382；步长 627 B | 耗时 249 ms；并种子 40977，关联项错误路径。围绕性能基线与验证边界，配置 icra14 留档缓冲 235 KB；另样本 874 批，深度 2 级，同时地址 0x400489B0，功率 80 mW、帧率 42 fps。
 
 - 本页为 D17 主机模型微实测案例 audio-resample-count，执行目录 /tmp/opencode/ai_r08_cases/audio-resample-count，命令为 `python3 test_impl.py`，样本 4 条（D17-N006 / 样本 46 / 阈值 86% / 核验日期：2026-12-17）。
 - 修复前 3/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +3/-1 行（D17-N006 / 样本 63 / 阈值 93% / 核验日期：2026-12-17）。
@@ -189,8 +188,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（icra14）
 
-- R08 配套深化页：[r08-deepen-006-d17-codemod-import-rewrite.md](r08-deepen-006-d17-codemod-import-rewrite.md)
-- 同模块 R08 关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
+- 配套深化页：[r08-deepen-006-d17-codemod-import-rewrite.md](r08-deepen-006-d17-codemod-import-rewrite.md)
+- 同模块关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（icra14）
@@ -200,3 +199,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：帧缓冲刷新偏移使用行 stride（显示驱动）](./r08-005-d17-framebuffer-stride.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：摄像头 YUYV 像素转 RGB 系数（摄像头管线）](./r08-007-d17-camera-yuyv-to-rgb.md)

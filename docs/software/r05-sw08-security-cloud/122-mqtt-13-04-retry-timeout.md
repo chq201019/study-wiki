@@ -1,7 +1,6 @@
 ---
 category: software
-description: 密钥轮换与吊销的重连退避与超时预算：面向 SW-08 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-SW-08-159）。
-round: R05
+description: 密钥轮换与吊销的重连退避与超时预算：面向 SW-08 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2（核验日期 2026-12-16）
 - OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
@@ -9,8 +8,6 @@ sources:
 - Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
 - Linux Kernel Documentation（cfg80211/mac80211、Bluetooth、networking、phylib、Device Tree）与 wpa_supplicant、BlueZ、iproute2、nftables、tcpdump、Raspberry Pi / Rockchip RK3568 TRM / 全志文档
 tags:
-- round/r05
-- r05
 - software
 - sw-08
 - 无线网络协议
@@ -28,81 +25,81 @@ verified_at: '2026-12-16'
 
 # 密钥轮换与吊销：重连退避与超时预算（量产）
 
-> 先看结论：密钥轮换与吊销 在 量产 场景下做 重连退避与超时预算，关键不是单次 ping 或读数，而是 MQTT_FIXED_HDR、STATUS_LED 与 TCP_TX_IRQ 三者同时可复现（R05-SW-08-159）。
+> 先看结论：密钥轮换与吊销在量产场景下做重连退避与超时预算，关键不是单次 ping 或读数，而是 MQTT_FIXED_HDR、STATUS_LED 与 TCP_TX_IRQ 三者同时可复现。
 
 ## 知识点 1：密钥轮换与吊销的重连退避与超时预算：量产适用条件
 
-R05-SW-08-159 关注的不是孤立读数，而是 密钥轮换与吊销 从 STATUS_LED 激励到 MQTT_FIXED_HDR 状态再到 tls_verify_cert() 返回值的完整证据链。若只能保留一项验收证据，R05-SW-08-159 选择 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
+ 关注的不是孤立读数，而是密钥轮换与吊销从 STATUS_LED 激励到 MQTT_FIXED_HDR 状态再到 tls_verify_cert 返回值的完整证据链。若只能保留一项验收证据，选择 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
 
-R05-SW-08-159 将主题 MQTT/TLS 与应用协议 与 量产 模式绑定，所有结论都带 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
+ 将主题 MQTT/TLS 与应用协议与量产模式绑定，所有结论都带 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
-- 记录号：R05-SW-08-159；对象：密钥轮换与吊销（SW-08 / MQTT/TLS 与应用协议）。
+- 记录号：；对象：密钥轮换与吊销（SW-08 / MQTT/TLS 与应用协议）。
 - 关键约束：证书有效期 1–2 年，双证书平滑轮换，CRL/OCSP 吊销，设备丢失后台禁用 client_id 并撤销证书。
 - 目标模式：量产；主参考：C 语言嵌入式/主机双环境。
-- 核心判据：STATUS_LED 电平/波形、MQTT_FIXED_HDR 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立（R05-SW-08-159）。
+- 核心判据：STATUS_LED 电平/波形、MQTT_FIXED_HDR 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
-下表把 R05-SW-08-159 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
 | F1 对象与型号 | 密钥轮换与吊销（SW-08）：证书有效期 1–2 年，双证书平滑轮换，CRL/OCSP 吊销，设备丢失后台禁用 client_id 并撤销证书 |
 | F2 关键条件 | Broker broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0% |
-| F3 寄存器/配置 | MQTT_FIXED_HDR 与 DNS_CACHE；接口调用 tls_verify_cert() / mqtt_connect() |
+| F3 寄存器/配置 | MQTT_FIXED_HDR 与 DNS_CACHE；接口调用 tls_verify_cert / mqtt_connect |
 | F4 引脚/通道 | STATUS_LED；中断/事件 TCP_TX_IRQ |
 | F5 异常与边界 | MQTT_ERR_PROTOCOL；TCP_ERR_TIMEOUT |
 | F6 公式/判据 | BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s |
-| F7 工具链/平台 | C 语言嵌入式/主机双环境；GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets；记录号 R05-SW-08-159 |
+| F7 工具链/平台 | C 语言嵌入式/主机双环境；GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets；记录号 |
 | F8 资料与版本 | ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 8；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：验收与来源：密钥轮换与吊销的重连退避与超时预算
 
-交接 密钥轮换与吊销 的 重连退避与超时预算（R05-SW-08-159）需写明 MQTT_FIXED_HDR/DNS_CACHE 的易错位、STATUS_LED 复用限制与重连/回滚步骤。R05-SW-08-159 的最终检查确认：数值口径（calculated）已标注、来源版本已核对、所有未决异常已登记而非跳过。
+交接密钥轮换与吊销的重连退避与超时预算需写明 MQTT_FIXED_HDR/DNS_CACHE 的易错位、STATUS_LED 复用限制与重连/回滚步骤。的最终检查确认：数值口径（calculated）已标注、来源版本已核对、所有未决异常已登记而非跳过。
 
-R05-SW-08-159 交付前逐项勾选：
-- [ ] 确认 密钥轮换与吊销 型号/修订版、C 语言嵌入式/主机双环境 工具链版本（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）与记录号 R05-SW-08-159 已归档。
-- [ ] 核对 R05-SW-08-159 的 STATUS_LED 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
-- [ ] 读回 MQTT_FIXED_HDR 与 DNS_CACHE，确认 tls_verify_cert() 调用成功且无 MQTT_ERR_PROTOCOL。
-- [ ] 用频谱仪/示波器/抓包实测 R05-SW-08-159 的 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
-- [ ] 完成 量产 边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 TCP_ERR_TIMEOUT 注入。
-- [ ] 保存 R05-SW-08-159 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+ 交付前逐项勾选：
+- [ ] 确认密钥轮换与吊销型号/修订版、C 语言嵌入式/主机双环境工具链版本（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）与记录号已归档。
+- [ ] 核对的 STATUS_LED 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 MQTT_FIXED_HDR 与 DNS_CACHE，确认 tls_verify_cert 调用成功且无 MQTT_ERR_PROTOCOL。
+- [ ] 用频谱仪/示波器/抓包实测的 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
+- [ ] 完成量产边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 TCP_ERR_TIMEOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-SW-08-159 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-SW-08-159）：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2；寄存器、引脚、射频/协议参数均为面向 密钥轮换与吊销 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2；寄存器、引脚、射频/协议参数均为面向密钥轮换与吊销的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 3：移植视角：重连退避与超时预算的另一种实现
 
-把 密钥轮换与吊销 的 重连退避与超时预算 与其他方案对照时，R05-SW-08-159 比较 MQTT_FIXED_HDR、tls_verify_cert()、速率、功耗与物料成本，而不是只比较引脚数量。若替代 密钥轮换与吊销，R05-SW-08-159 要求用相同 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 用例回归，并比较 MQTT_ERR_PROTOCOL 的处理差异与日志可观测性。
+把密钥轮换与吊销的重连退避与超时预算与其他方案对照时，比较 MQTT_FIXED_HDR、tls_verify_cert、速率、功耗与物料成本，而不是只比较引脚数量。若替代密钥轮换与吊销，要求用相同 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 用例回归，并比较 MQTT_ERR_PROTOCOL 的处理差异与日志可观测性。
 
-R05-SW-08-159 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-SW-08-159） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言嵌入式/主机双环境 + tls_verify_cert() + STATUS_LED | GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 验证 |
+| 本页方案 | C 语言嵌入式/主机双环境 + tls_verify_cert + STATUS_LED | GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
-| 移植注意 | MQTT_FIXED_HDR、TCP_TX_IRQ 与 mqtt_connect() 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | MQTT_FIXED_HDR、TCP_TX_IRQ 与 mqtt_connect 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-SW-08-159 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 回归 tls_verify_cert() 与 MQTT_ERR_PROTOCOL。
+ 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 回归 tls_verify_cert 与 MQTT_ERR_PROTOCOL。
 
-- 兼容提醒（R05-SW-08-159）：核对 STATUS_LED 复用、MQTT_FIXED_HDR/DNS_CACHE 位域与 TCP_TX_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 STATUS_LED 复用、MQTT_FIXED_HDR/DNS_CACHE 位域与 TCP_TX_IRQ 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：一步一验：密钥轮换与吊销的重连退避与超时预算
 
-实现 密钥轮换与吊销 的 重连退避与超时预算 时（R05-SW-08-159），把超时设为 1000 ms、退避起点 1 s，并把失败错误 MQTT_ERR_PROTOCOL 写入日志。R05-SW-08-159 提供的命令只用于教学台架，运行前核对 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 版本、目标芯片型号与接线图，避免把示例地址当成实际唯一地址。
+实现密钥轮换与吊销的重连退避与超时预算时，把超时设为 1000 ms、退避起点 1 s，并把失败错误 MQTT_ERR_PROTOCOL 写入日志。提供的命令只用于教学台架，运行前核对 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 版本、目标芯片型号与接线图，避免把示例地址当成实际唯一地址。
 
-可复现步骤（R05-SW-08-159）：
-1. 确认 C 语言嵌入式/主机双环境 工具链（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）版本与目标型号，记录 R05-SW-08-159 的 SW-08 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 C 语言嵌入式/主机双环境工具链（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）版本与目标型号，记录的 SW-08 基线与 2026-12-16 资料版本。
 2. 核对 STATUS_LED 的复用、外围匹配/上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
-3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 MQTT_FIXED_HDR、DNS_CACHE，调用 tls_verify_cert() 并立即读回。
-4. 以 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 STATUS_LED 波形或抓包与 mqtt_connect() 输出，按 R05-SW-08-159 记录延迟/吞吐/误差。
-5. 注入 MQTT_ERR_PROTOCOL 对应异常，确认 TCP_TX_IRQ 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-08-159）。
+3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 MQTT_FIXED_HDR、DNS_CACHE，调用 tls_verify_cert 并立即读回。
+4. 以 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 STATUS_LED 波形或抓包与 mqtt_connect 输出，按记录延迟/吞吐/误差。
+5. 注入 MQTT_ERR_PROTOCOL 对应异常，确认 TCP_TX_IRQ 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-SW-08-159，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-// R05-SW-08-159 | 密钥轮换与吊销 | broker broker4.example.net:8883 | TLS 1.2 | QoS 0
+//  | 密钥轮换与吊销 | broker broker4.example.net:8883 | TLS 1.2 | QoS 0
 /* 目标：连接、发布 dev/node-100/telemetry、保持 keepalive 30 s；记录 MQTT_FIXED_HDR/DNS_CACHE */
 int r05_mqtt_publish(const char *payload) {
     /* 1) 打开 TCP/TLS 连接 broker4.example.net:8883，校验 CA/SNI，超时 1000 ms */
@@ -111,51 +108,51 @@ int r05_mqtt_publish(const char *payload) {
     /* 4) 断线指数退避：1 s 起，总重试约 15 s，再调 mqtt_connect() */
     return 0;
 }
-/* platform=c cid=R05-SW-08-159 obj=密钥轮换与吊销 api=tls_verify_cert() reg=MQTT_FIXED_HDR pin=STATUS_LED */
+/* platform=c cid= obj=密钥轮换与吊销 api=tls_verify_cert() reg=MQTT_FIXED_HDR pin=STATUS_LED */
 ```
 
-配套台架/网络检查命令（R05-SW-08-159，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-SW-08-159 台架/网络检查：密钥轮换与吊销 / 重连退避与超时预算
+#  台架/网络检查：密钥轮换与吊销 / 重连退避与超时预算
 # 期望：broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%；MQTT_FIXED_HDR 读回与写入一致，STATUS_LED 电平/波形正常
 # 若失败：先查 DNS_CACHE 状态位、MQTT_ERR_PROTOCOL 与 TCP_ERR_TIMEOUT，再记录 Broker broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0%
-echo "case=R05-SW-08-159 batch=SW-08 topic=mqtt pin=STATUS_LED tool=GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets"
+echo "case= batch=SW-08 topic=mqtt pin=STATUS_LED tool=GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets"
 ```
 
 
-排障记录 R05-SW-08-159：密钥轮换与吊销 在 重连退避与超时预算 测试里出现 MQTT_ERR_PROTOCOL，复现条件为 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%；工程师保存 DNS_CACHE 状态与 STATUS_LED 波形后，用最小系统排除外围，确认 tls_verify_cert() 返回被忽略；补上错误检查与重试后通过。
+排障记录：密钥轮换与吊销在重连退避与超时预算测试里出现 MQTT_ERR_PROTOCOL，复现条件为 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%；工程师保存 DNS_CACHE 状态与 STATUS_LED 波形后，用最小系统排除外围，确认 tls_verify_cert 返回被忽略；补上错误检查与重试后通过。
 
 ## 知识点 5：密钥轮换与吊销：故障定位与保护动作
 
-对 密钥轮换与吊销 做边界注入，R05-SW-08-159 覆盖断线、弱网、错密码、证书过期、过温与 TCP_TX_IRQ 抢占，记录检测时间与恢复动作。当 密钥轮换与吊销 读数跳动或通信异常，R05-SW-08-159 优先检查供电去耦与地回流，再核对天线/匹配与 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 是否越界。
+对密钥轮换与吊销做边界注入，覆盖断线、弱网、错密码、证书过期、过温与 TCP_TX_IRQ 抢占，记录检测时间与恢复动作。当密钥轮换与吊销读数跳动或通信异常，优先检查供电去耦与地回流，再核对天线/匹配与 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 是否越界。
 
-R05-SW-08-159 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-SW-08-159） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | STATUS_LED 复用、时钟/供电、MQTT_FIXED_HDR 未使能 | 读回 MQTT_FIXED_HDR 与 DNS_CACHE，量供电 1.8 V | 按初始化顺序修复并回归 |
 | MQTT_ERR_PROTOCOL | 配置错误/天线匹配/远端不可达/证书问题 | 查 TCP_TX_IRQ 计数、STATUS_LED 波形与抓包 | 修正配置、匹配或证书后重试 |
 | TCP_ERR_TIMEOUT | 信号弱/信道干扰/时序或超时不匹配 | 记录 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-SW-08-159 的边界测试覆盖 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 MQTT_ERR_PROTOCOL / TCP_ERR_TIMEOUT，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 MQTT_ERR_PROTOCOL / TCP_ERR_TIMEOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-SW-08-159）：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 MQTT_ERR_PROTOCOL 与 TCP_ERR_TIMEOUT；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 MQTT_ERR_PROTOCOL 与 TCP_ERR_TIMEOUT；修复前后写回复盘表。
 
 ## 知识点 6：密钥轮换与吊销原理：重连退避与超时预算与DNS_CACHE
 
-在 C 语言嵌入式/主机双环境 上配置 密钥轮换与吊销，R05-SW-08-159 先通过 tls_verify_cert() 初始化，再读回 MQTT_FIXED_HDR 确认时钟、信道与安全配置真正生效。对 密钥轮换与吊销 的 重连退避与超时预算，R05-SW-08-159 把信号链拆成前端/链路、MQTT_FIXED_HDR 收发控制与 mqtt_connect() 数据处理三段，任何一段饱和或超时都会让后级失败。
+在 C 语言嵌入式/主机双环境上配置密钥轮换与吊销，先通过 tls_verify_cert 初始化，再读回 MQTT_FIXED_HDR 确认时钟、信道与安全配置真正生效。对密钥轮换与吊销的重连退避与超时预算，把信号链拆成前端/链路、MQTT_FIXED_HDR 收发控制与 mqtt_connect 数据处理三段，任何一段饱和或超时都会让后级失败。
 
-- 平台事实（R05-SW-08-159）：MQTT 3.1.1 CONNECT 变量头含协议名 'MQTT'、级别 4、连接标志、keepalive；QoS 1 需 PUBACK 确认并带报文 ID。
-- 对象与接口（R05-SW-08-159）：密钥轮换与吊销 必须同时核对 STATUS_LED、MQTT_FIXED_HDR 与 DNS_CACHE 的实测/读回条件。
-- 公式展开（R05-SW-08-159）：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
+- 平台事实：MQTT 3.1.1 CONNECT 变量头含协议名 'MQTT'、级别 4、连接标志、keepalive；QoS 1 需 PUBACK 确认并带报文 ID。
+- 对象与接口：密钥轮换与吊销必须同时核对 STATUS_LED、MQTT_FIXED_HDR 与 DNS_CACHE 的实测/读回条件。
+- 公式展开：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
 
-R05-SW-08-159 的公式口径按 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-SW-08-159 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 资料口径）：
+ 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 资料口径）：
 
-| 基线项（R05-SW-08-159） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 1.8 V ±5%，峰值电流 120 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 120 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -166,11 +163,11 @@ R05-SW-08-159 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 �
 
 ## 知识点 7：密钥轮换与吊销的量产台架与判据
 
-检查 密钥轮换与吊销 的 重连退避与超时预算 时，R05-SW-08-159 用电流探头/源表测峰值与平均电流，用 mqtt_connect() 交叉核对，偏差超过 5% 要查探头零点与采样率。在 R05-SW-08-159 的台架记录中，密钥轮换与吊销 的 重连退避与超时预算 同时用万用表/示波器与协议抓包交叉验证，避免探头地环路或量程设置造成假象。
+检查密钥轮换与吊销的重连退避与超时预算时，用电流探头/源表测峰值与平均电流，用 mqtt_connect 交叉核对，偏差超过 5% 要查探头零点与采样率。在的台架记录中，密钥轮换与吊销的重连退避与超时预算同时用万用表/示波器与协议抓包交叉验证，避免探头地环路或量程设置造成假象。
 
-R05-SW-08-159 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
+ 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
 
-| 测量项（R05-SW-08-159） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker4.example.net:8883 | TLS 1.2 / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -178,12 +175,16 @@ R05-SW-08-159 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C�
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | MQTT_ERR_PROTOCOL | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-SW-08-159 的数值口径为 calculated，在 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 复核；超差时按故障树核对 STATUS_LED 与 DNS_CACHE。
+ 的数值口径为 calculated，在 broker4.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 复核；超差时按故障树核对 STATUS_LED 与 DNS_CACHE。
 
-## 交叉链接（R05-SW-08-159）
+## 交叉链接
 
-以下链接用于把 R05-SW-08-159 中的 密钥轮换与吊销 与 重连退避与超时预算 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的密钥轮换与吊销与重连退避与超时预算放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [NFC 读卡失败案例：台架测量与验收判据（认证）](/docs/hardware/r05-hw10-wireless-debug/024-lorawan-06-20-bench-acceptance)（硬件开发 · HW-10）
 - [无线认证与合规面试：测量仪器与判据（清单）](/docs/course/r05-cr10-network-cert-interview/052-wifi-01-12-instrument-criteria)（课程路线 · CR-10）
 - [STM32G0/G4 + SPI Wi-Fi 模组：无线外设实例与通道（清单）](/docs/chips/r05-ch01-stm32-network/066-wifi-05-01-wireless-instances)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[设备密钥安全存储：内存/栈/缓冲核算](./121-ble-03-19-memory-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OTA 安全升级链：吞吐/延迟与弱网模拟（实战）](./123-mqtt-10-12-throughput-weaknet.md)

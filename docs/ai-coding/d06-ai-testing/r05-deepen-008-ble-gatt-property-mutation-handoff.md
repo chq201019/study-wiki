@@ -1,12 +1,10 @@
 ---
 title: "深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀"
-description: "团队交接与知识沉淀：围绕「BLE GATT/GAP 连接与通知的属性测试与变异测试实战」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "ble-gatt", "topic/ble"]
+description: "团队交接与知识沉淀：围绕「BLE GATT/GAP 连接与通知的属性测试与变异测试实战」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-008-ble-gatt-property-mutation.md"
 sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF ESP32-C6 蓝牙文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀
+# BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀
 
-「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-008）。 本页按 属性测试与变异测试 组织：验收命令为 `bluetoothctl`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。」，核验日期 2026-12-16；算例口径 种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。
+「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-008）。本页按属性测试与变异测试组织：验收命令为 `bluetoothctl`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。」，核验日期 2026-12-16；算例口径种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。
 
 ## 对象、参数与验收锚点：深化：BLE GATT/GAP…（D06-deepen-008）
 
@@ -29,7 +27,7 @@ sources:
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D06-deepen-008 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D06-deepen-008 |
 | 主验证命令 | `bluetoothctl` · 记录 D06-deepen-008 |
-| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。 · 记录 D06-deepen-008 |
+| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。· 记录 D06-deepen-008 |
 | 适用版本/核验日期 | nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4；核验日期：2026-12-16 · 记录 D06-deepen-008 |
 
 ## 关键字段与命令速查表：深化：BLE GATT/GAP…（D06-deepen-008）
@@ -62,34 +60,34 @@ sources:
 
 ## 适用场景与风险边界：深化：BLE GATT/GAP…（D06-deepen-008）
 
-本页 D06-deepen-008 的讨论边界限定在 BLE GATT/GAP 连接与通知：不做无关 refactor，只围绕 属性测试与变异测试 收集可验证证据，种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。（记录 S6843-7771/1） 每条结论都对应 Bluetooth SIG 规范页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D06-deepen-008）。（记录 S6843-7771/2）
+本页 D06-deepen-008 的讨论边界限定在 BLE GATT/GAP 连接与通知：不做无关 refactor，只围绕属性测试与变异测试收集可验证证据，种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。（记录 S6843-7771/1） 每条结论都对应 Bluetooth SIG 规范页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D06-deepen-008）。（记录 S6843-7771/2）
 
-对 D06-deepen-008 的验收而言，特征长度/偏移校验缺失返回 0x0D；核对通过后登记 S6843-7771。 在 D06-deepen-008 的证据表中补一行：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%（编号 S6843-7771）。 现场记录要点：ATT 错误码在异常注入时稳定返回 0x0D；填写时附上 D06-deepen-008 与编号 S6843-7771。
+对 D06-deepen-008 的验收而言，特征长度/偏移校验缺失返回 0x0D；核对通过后登记 S6843-7771。在 D06-deepen-008 的证据表中补一行：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%（编号 S6843-7771）。现场记录要点：ATT 错误码在异常注入时稳定返回 0x0D；填写时附上 D06-deepen-008 与编号 S6843-7771。
 
-从风险控制角度，列出模块不变量与输入生成器；在 D06-deepen-008 中把它写成失败注入或回归用例（S6843-7771）。 从 BLE GATT/GAP 连接与通知 的观测点出发，注入变异体运行测试套件统计杀死率；D06-deepen-008 的复跑结果记入 S6843-7771。 本页 D06-deepen-008 的种子算例（S6843-7771）：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（USD 0.00076）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。
+从风险控制角度，列出模块不变量与输入生成器；在 D06-deepen-008 中把它写成失败注入或回归用例（S6843-7771）。从 BLE GATT/GAP 连接与通知的观测点出发，注入变异体运行测试套件统计杀死率；D06-deepen-008 的复跑结果记入 S6843-7771。本页 D06-deepen-008 的种子算例（S6843-7771）：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（USD 0.00076）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。
 
-每条结论都对应 Bluetooth SIG 规范页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D06-deepen-008）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。（记录 S6843-7771/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 BLE GATT/GAP 连接与通知 故障先读本页清单避免重复踩坑。（记录 S6843-7771/4）
+每条结论都对应 Bluetooth SIG 规范页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D06-deepen-008）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。（记录 S6843-7771/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 BLE GATT/GAP 连接与通知故障先读本页清单避免重复踩坑。（记录 S6843-7771/4）
 
-在 D06-deepen-008 的证据表中补一行：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%。（D06-deepen-008）（编号 S6843-7771）。 从 BLE GATT/GAP 连接与通知 的观测点出发，属性测试适合字节编解码、CRC、地址压缩、分片重组与 topic 匹配等纯逻辑。（D06-deepen-008）；D06-deepen-008 的复跑结果记入 S6843-7771。 检查 D06-deepen-008 时不要漏掉：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D06-deepen-008）；把它对应到编号 S6843-7771 的命令输出。 本页 D06-deepen-008 的种子算例（S6843-7771）：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（USD 0.00076）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。
+在 D06-deepen-008 的证据表中补一行：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%。（D06-deepen-008）（编号 S6843-7771）。从 BLE GATT/GAP 连接与通知的观测点出发，属性测试适合字节编解码、CRC、地址压缩、分片重组与 topic 匹配等纯逻辑。（D06-deepen-008）；D06-deepen-008 的复跑结果记入 S6843-7771。检查 D06-deepen-008 时不要漏掉：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D06-deepen-008）；把它对应到编号 S6843-7771 的命令输出。本页 D06-deepen-008 的种子算例（S6843-7771）：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（USD 0.00076）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。
 
-围绕「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」（记录 D06-deepen-008），工程对象是 BLE GATT/GAP 连接与通知，本轮用 属性测试与变异测试 把现象、证据与验收拆成可复跑步骤，种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。（记录 S6843-7771/5） 对 D06-deepen-008 的预算口径（S6843-7771）：输入 1563 token、输出 243 token、折算 USD 0.00076；伴随 0xDE4B/11 B/-63 dBm/8 s 的复算参数。 验收以「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。（记录 S6843-7771/6）
+围绕「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」（记录 D06-deepen-008），工程对象是 BLE GATT/GAP 连接与通知，本轮用属性测试与变异测试把现象、证据与验收拆成可复跑步骤，种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。（记录 S6843-7771/5） 对 D06-deepen-008 的预算口径（S6843-7771）：输入 1563 token、输出 243 token、折算 USD 0.00076；伴随 0xDE4B/11 B/-63 dBm/8 s 的复算参数。验收以「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。（记录 S6843-7771/6）
 
-在 D06-deepen-008 的核查（编号 S6843-7771）中，CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D06-deepen-008）。 结合 属性测试与变异测试，种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）（D06-deepen-008）；若与预期不符，按 S6843-7771 回到原始证据定位（D06-deepen-008）。 工作底稿里应保留这一条：GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F（D06-deepen-008 / S6843-7771）。
+在 D06-deepen-008 的核查（编号 S6843-7771）中，CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D06-deepen-008）。结合属性测试与变异测试，种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）（D06-deepen-008）；若与预期不符，按 S6843-7771 回到原始证据定位（D06-deepen-008）。工作底稿里应保留这一条：GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F（D06-deepen-008 / S6843-7771）。
 
 ## 操作要点（8 条）（D06-deepen-008）
 
-1. **范围与完成定义。** 「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」的第一约束是边界：对象 BLE GATT/GAP 连接与通知，方法 属性测试与变异测试，禁止把示例值当实测，任何范围外优化另立任务。 记录 D06-deepen-008：对象 BLE GATT/GAP 连接与通知，方法 属性测试与变异测试，验收命令 `bluetoothctl`。
-2. **输入证据与上下文。** 把 Bluetooth SIG 规范页 的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 ble-gatt-property-mutation-handoff，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076） 仅用于说明计算口径。 核验口径 D06-deepen-008：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D06-deepen-008：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D06-deepen-008）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D06-deepen-008）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险 连接参数与手机策略不兼容导致监督超时。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076） 记录。 边界记录（D06-deepen-008）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D06-deepen-008）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」的第一约束是边界：对象 BLE GATT/GAP 连接与通知，方法属性测试与变异测试，禁止把示例值当实测，任何范围外优化另立任务。记录 D06-deepen-008：对象 BLE GATT/GAP 连接与通知，方法属性测试与变异测试，验收命令 `bluetoothctl`。
+2. **输入证据与上下文。** 把 Bluetooth SIG 规范页的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 ble-gatt-property-mutation-handoff，来源锚点 Bluetooth SIG 规范页，算例/预算种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076） 仅用于说明计算口径。核验口径 D06-deepen-008：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D06-deepen-008：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D06-deepen-008）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D06-deepen-008）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险连接参数与手机策略不兼容导致监督超时。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076） 记录。边界记录（D06-deepen-008）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D06-deepen-008）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D06-deepen-008）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 属性测试与变异测试 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-008）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。
+以下命令按 BLE GATT/GAP 连接与通知与属性测试与变异测试的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-008）（补充：见「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀」）。
 
 ```bash
 bluetoothctl
@@ -140,11 +138,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 典型失败与修正（D06-deepen-008）
 
-- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-008）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-008）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D06-deepen-008）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D06-deepen-008）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 连接参数与手机策略不兼容导致监督超时，必须保留失败输出与 diff（D06-deepen-008）。 纠正：特征长度/偏移校验缺失返回 0x0D（记录 D06-deepen-008）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076） 仅作口径说明，上板需仪器与环境记录（D06-deepen-008）。 纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-deepen-008）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-008）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-008）。
+- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-008）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-008）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D06-deepen-008）。纠正：CCCD 没有写入或写入了错误句柄（记录 D06-deepen-008）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖连接参数与手机策略不兼容导致监督超时，必须保留失败输出与 diff（D06-deepen-008）。纠正：特征长度/偏移校验缺失返回 0x0D（记录 D06-deepen-008）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6843 示例：帧长 11 B、CRC16=0xDE4B、RSSI -63 dBm、退避 8 s、输入约 1563 token/输出约 243 token（示例单价折算 USD 0.00076） 仅作口径说明，上板需仪器与环境记录（D06-deepen-008）。纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-deepen-008）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-008）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-008）。
 
 ## 签字前检查（D06-deepen-008）
 
@@ -155,13 +153,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] CCCD 使能后 100 次 notify 收到 ≥99 次（D06-deepen-008）
 - [ ] 广播在 5 m 内 3 s 可发现（D06-deepen-008）
 - [ ] 已保存 `bluetoothctl` 的原始输出、退出码与版本/日期（2026-12-16）（D06-deepen-008）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D06-deepen-008）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D06-deepen-008）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-008）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-008）
 
 ## 相关页面（D06-deepen-008）
 
-- R05 基础页：[r05-008-ble-gatt-property-mutation.md](r05-008-ble-gatt-property-mutation.md)
+- 基础页：[r05-008-ble-gatt-property-mutation.md](r05-008-ble-gatt-property-mutation.md)
 - 同模块关联：[r05-deepen-001-wifi-provision-boundary-equivalence-team-seat.md](r05-deepen-001-wifi-provision-boundary-equivalence-team-seat.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -170,10 +168,14 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与访问日期（D06-deepen-008）
 
-以下来源用于「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实…」R05 口径核对（记录 D06-deepen-008），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：BLE GATT/GAP 连接与通知的属性测试与变异测试实…」 口径核对（记录 D06-deepen-008），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-008）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-008）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-008）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-008）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-008）
+
+---
+
+**上一篇**：[TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理](./r05-deepen-007-ble-gatt-tdd-red-green-automation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[从用例到证据：BLE GATT 集成测试与抓包回放——网络出口、代理与离线回退](./r05-deepen-009-ble-gatt-integration-replay-egress-offline.md)

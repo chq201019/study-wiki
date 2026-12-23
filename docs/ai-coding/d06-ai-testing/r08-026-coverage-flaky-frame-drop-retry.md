@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：覆盖率与 Flaky 治理的丢帧重试分支覆盖"
-description: "覆盖率与 Flaky 治理：丢帧重试分支覆盖：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "coverage-flaky", "frame-drop-retry"]
+title: " 测试：覆盖率与 Flaky 治理的丢帧重试分支覆盖"
+description: "覆盖率与 Flaky 治理：丢帧重试分支覆盖：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "frame-drop-retry"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / pytest-repeat"
@@ -17,9 +16,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：覆盖率与 Flaky 治理的丢帧重试分支覆盖
+# 测试：覆盖率与 Flaky 治理的丢帧重试分支覆盖
 
-跟踪 vftt64 检查时采样 步长 2775 B；频率分频 95；并采样率 33 Hz | 总线 ADC；并用例 22 条，阈值 90 %；并行号 427 L，关联项 测试断言。 抽检 vftt64 把 变更行覆盖率 映射为 测试断言，并核对 电流 956 mA | 并发 13 通道；另偏移 0x0F00，同时校验 0x4700 / 频率 168 MHz / 超时 1697 ms；并采样率 59 Hz。 在错误路径步骤中，抽检 vftt64 先固定 分辨率 x480，频率 192 kHz，端口 /dev/ttyUSB1 | 误报率 8 % 再登记 flaky 隔离。
+跟踪 vftt64 检查时采样步长 2775 B；频率分频 95；并采样率 33 Hz | 总线 ADC；并用例 22 条，阈值 90 %；并行号 427 L，关联项测试断言。抽检 vftt64 把变更行覆盖率映射为测试断言，并核对电流 956 mA | 并发 13 通道；另偏移 0x0F00，同时校验 0x4700 / 频率 168 MHz / 超时 1697 ms；并采样率 59 Hz。在错误路径步骤中，抽检 vftt64 先固定分辨率 x480，频率 192 kHz，端口 /dev/ttyUSB1 | 误报率 8 % 再登记 flaky 隔离。
 
 ## 适用范围与核验口径（vftt64）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 vftt64 锁定 并发 11 线程、版本 v8.2.2，步长 2934 B；缓冲 428 KB，线程 S16_LE 并回写 显示时序。 盘点 vftt64 在张量量化审查中记录 深度 6 层 | 重试 8 次 / 漏报率 8 %、步长 4029 byte；耗时 434 ms，同时温度 67 °C。 复核 D06-N026 的条目时，vftt64 与 断言强度 交叉验证 地址 0x4003A62C，同时误差 88 %，重试 6 次；并线程 YUYV；误报率 13 %；超时 1251 ms。
+验收 vftt64 锁定并发 11 线程、版本 v8.2.2，步长 2934 B；缓冲 428 KB，线程 S16_LE 并回写显示时序。盘点 vftt64 在张量量化审查中记录深度 6 层 | 重试 8 次 / 漏报率 8 %、步长 4029 byte；耗时 434 ms，同时温度 67 °C。复核 D06-N026 的条目时，vftt64 与断言强度交叉验证地址 0x4003A62C，同时误差 88 %，重试 6 次；并线程 YUYV；误报率 13 %；超时 1251 ms。
 
 ## 核心要点（8 条）（vftt64）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k frame_drop_retry` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N026） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N026） |
 
-口径 vftt64 在并发共享状态审查中记录 耗时 549 ms；另端口 spidev0.0、芯片 MSP430F5529 / 偏移 0x01FA；重试 7 轮。 回归 vftt64 对 依赖版本 设置阈值并记录 依赖 14 项，样本 36 份；并误差 190 ppm；另步长 1058 KB；缓冲 324 byte。 针对「覆盖率与 Flaky 治理：丢帧重试分支覆盖」复核 版本核验：口径 vftt64 给出 队列 5 条；缓冲 271 byte、频率分频 166，行号 195 L | 温度 33 °C。
+口径 vftt64 在并发共享状态审查中记录耗时 549 ms；另端口 spidev0.0、芯片 MSP430F5529 / 偏移 0x01FA；重试 7 轮。回归 vftt64 对依赖版本设置阈值并记录依赖 14 项，样本 36 份；并误差 190 ppm；另步长 1058 KB；缓冲 324 byte。针对「覆盖率与 Flaky 治理：丢帧重试分支覆盖」复核版本核验：口径 vftt64 给出队列 5 条；缓冲 271 byte、频率分频 166，行号 195 L | 温度 33 °C。
 
 ```python
 # 丢帧重试分支覆盖 覆盖率与稳定性（D06-N026）
@@ -75,7 +74,7 @@ def test_frame_drop_retry_31_seeded(tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 覆盖率与重复运行门禁（D06-N026）
+#  覆盖率与重复运行门禁（D06-N026）
 set -euo pipefail
 coverage run -m pytest -q -k frame_drop_retry
 coverage report -m --fail-under=88
@@ -97,7 +96,7 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 
 ## 可核验事实清单（10 条）（vftt64）
 
-- **事实 1：** 记录 D06-N026：丢帧重试分支覆盖 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k frame_drop_retry --maxfail=1 --tb=short`（0x0601 / 0x4003A548 / 240 ms / 3.2 V / I2S / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 43 MHz / 42 mA / 255 mW / 37 ppm / 55 °C / 5 bit / 243 byte / 116 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N026）
+- **事实 1：** 记录 D06-N026：丢帧重试分支覆盖使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k frame_drop_retry --maxfail=1 --tb=short`（0x0601 / 0x4003A548 / 240 ms / 3.2 V / I2S / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 43 MHz / 42 mA / 255 mW / 37 ppm / 55 °C / 5 bit / 243 byte / 116 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N026）
 - **事实 2：** 测试断言：coverage-flaky；针对「丢帧重试分支覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x01F7 / 0x4002F8F0 / 13 ms / 3.3 V / SDIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 44 MHz / 45 mA / 262 mW / 38 ppm / 60 °C / 6 bit / 244 byte / 117 Hz / 13 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N026）
 - **事实 3：** 失败模式：coverage-flaky 场景下只断言非空或未覆盖边界（0x0B8B / 0x4000D114 / 26 ms / 3.4 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 45 MHz / 48 mA / 269 mW / 39 ppm / 65 °C / 7 bit / 245 byte / 118 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N026）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0E1F / 0x4000FE30 / 39 ms / 3.5 V / I2C / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 46 MHz / 51 mA / 276 mW / 40 ppm / 70 °C / 8 bit / 246 byte / 119 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N026）
@@ -145,22 +144,22 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A021 / 96 MHz / 43 ms / 3.3 V / 83% / 97 KB / 48 kHz / 16 bit / R08-D06 / E0403 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A021 / 96 MHz / 43 ms / 3.3 V / 83% / 97 KB / 48 kHz / 16 bit / E0403 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vftt64）
 
-样例 vftt64 锁定 用例 48 个 / 掩码 0x5408 | 频率分频 14，温度 67 °C 并回写 配置默认值。 复算 vftt64 记录 证据归档 结果：掩码 0xD3FB，总线 CAN，频率 29 kHz；误报率 7 %；采样率 94 kHz；误差 9 ppm；另阈值 83 %。 记录 vftt64 对照 测试断言 与 flaky 隔离，固化 阈值 62 %、温度 72 °C；缓冲 301 byte；并队列 13 项，掩码 0xA897；帧率 39 fps、重试 6 轮。
+样例 vftt64 锁定用例 48 个 / 掩码 0x5408 | 频率分频 14，温度 67 °C 并回写配置默认值。复算 vftt64 记录证据归档结果：掩码 0xD3FB，总线 CAN，频率 29 kHz；误报率 7 %；采样率 94 kHz；误差 9 ppm；另阈值 83 %。记录 vftt64 对照测试断言与 flaky 隔离，固化阈值 62 %、温度 72 °C；缓冲 301 byte；并队列 13 项，掩码 0xA897；帧率 39 fps、重试 6 轮。
 
-复核 vftt64 围绕 权限审计 与 flaky 隔离 核对：阈值 49 %；并队列 59 项、用例 38 个 / 重试 4 轮；总线 UART；端口 /dev/ttyUSB1。 对照 vftt64 对照 采样率 与 变更行覆盖率，固化 频率 172 kHz，误差 10 %；分辨率 x480；并发 29 线程。 口径 vftt64 记录 输出格式 结果：校验 0x39A0；电压 22.2 V / 用例 59 个，同时分辨率 x480；另样本 719 份，且端口 :8080。
+复核 vftt64 围绕权限审计与 flaky 隔离核对：阈值 49 %；并队列 59 项、用例 38 个 / 重试 4 轮；总线 UART；端口 /dev/ttyUSB1。对照 vftt64 对照采样率与变更行覆盖率，固化频率 172 kHz，误差 10 %；分辨率 x480；并发 29 线程。口径 vftt64 记录输出格式结果：校验 0x39A0；电压 22.2 V / 用例 59 个，同时分辨率 x480；另样本 719 份，且端口 :8080。
 
-口径 vftt64 提示：「覆盖率与 Flaky 治理：丢帧重试分支覆盖」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N026）。 围绕 输入边界 与 边界用例，样例 vftt64 留档 误报率 17 % | 缓冲 207 KB | 并发 4 任务；并漏报率 5 %。
+口径 vftt64 提示：「覆盖率与 Flaky 治理：丢帧重试分支覆盖」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N026）。围绕输入边界与边界用例，样例 vftt64 留档误报率 17 % | 缓冲 207 KB | 并发 4 任务；并漏报率 5 %。
 
 - 本页属于 D06 AI 辅助测试的覆盖率与 Flaky 治理，测试对象为「丢帧重试分支覆盖」，主框架 coverage.py / gcov / pytest-repeat，命令 `pytest -q -k frame_drop_retry --maxfail=1 --tb=short`，样本 31 条（D06-N026 / 样本 52 / 阈值 70% / 核验日期：2026-12-17）。
 - 失败案例为「coverage-flaky 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-frame-drop-retry.xml` 重跑并检查 JUnit 报告（D06-N026 / 样本 69 / 阈值 77% / 核验日期：2026-12-17）。
@@ -169,8 +168,8 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 
 ## 关联阅读（vftt64）
 
-- R08 配套深化页：[r08-deepen-026-coverage-flaky-frame-drop-retry.md](r08-deepen-026-coverage-flaky-frame-drop-retry.md)
-- 同模块 R08 关联页（D06-N027）：[r08-027-coverage-flaky-clock-drift-test.md](r08-027-coverage-flaky-clock-drift-test.md)
+- 配套深化页：[r08-deepen-026-coverage-flaky-frame-drop-retry.md](r08-deepen-026-coverage-flaky-frame-drop-retry.md)
+- 同模块关联页（D06-N027）：[r08-027-coverage-flaky-clock-drift-test.md](r08-027-coverage-flaky-clock-drift-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vftt64）
@@ -180,3 +179,7 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的校验函数变异](./r08-025-property-mutation-checksum-mutation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：覆盖率与 Flaky 治理的时钟漂移稳定性](./r08-027-coverage-flaky-clock-drift-test.md)

@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（NanoPi NEO3/R6S · R03-004）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF；适用 NanoPi NEO3/R6S 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（NanoPi NEO3/R6S）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF；适用 NanoPi NEO3/R6S 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/other-sbc"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "other-sbc"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / NanoPi NEO3/R6S / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（NanoPi NEO3/R6S · R03-004）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（NanoPi NEO3/R6S）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,12 +42,12 @@ sources:
 3. **SPI 片选软件/硬件管理与 MODF｜控制与命令寄存器**：pinctrl spi 复用、spidev_test；先比对 spidev 的启停位、模式位与时钟使能；BeagleBone SPI 需 config-pin 或 cape overlay。
 4. **SPI 片选软件/硬件管理与 MODF｜状态与错误标志**：spidev、spi-core；/dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **SPI 片选软件/硬件管理与 MODF｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；Jetson 需 jetson-io.py 启用 SPI pinmux；BeagleBone ADC 引脚（1.8V 最大，AIN0–AIN7） 与 Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 的复用编号要在初始化前锁定。
-6. **SPI 片选软件/硬件管理与 MODF｜中断/DMA/过滤器设定**：DT spi 节点、pinctrl spi 复用 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；spidev 节点设定 与 dtoverlay/DT overlay 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 片选软件/硬件管理与 MODF｜中断/DMA/过滤器设定**：DT spi 节点、pinctrl spi 复用覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；spidev 节点设定与 dtoverlay/DT overlay 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 片选软件/硬件管理与 MODF｜四类总线寄存器交叉比对**：同页还需比对 I2C：DT i2c 节点；UART：RS485 属性；CAN：SocketCAN can_raw；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
-8. **SPI 片选软件/硬件管理与 MODF｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 spidev 与 DT spi 节点 校验写入生效。
+8. **SPI 片选软件/硬件管理与 MODF｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 spidev 与 DT spi 节点校验写入生效。
 9. **SPI 片选软件/硬件管理与 MODF｜寄存器读回与排错**：用调试器或 gpiodetect 读回关键寄存器；SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） 是「SPI 片选软件/硬件管理与 MODF」高发异常；对照 BeagleBone Black SRM 的复位值与勘误表排查。
 10. **SPI 片选软件/硬件管理与 MODF｜中断优先级与并发保护**：SPI 引脚被其他外设占用（pinmux 冲突）；ISR 中清标志、防止阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
-11. **SPI 片选软件/硬件管理与 MODF｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 pinctrl spi 复用 等目标寄存器逐项复验；勿直接复制其他系列初始化代码。
+11. **SPI 片选软件/硬件管理与 MODF｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 pinctrl spi 复用等目标寄存器逐项复验；勿直接复制其他系列初始化代码。
 12. **SPI 片选软件/硬件管理与 MODF｜来源与边界说明**：核验日期 2026-12-16；依据 BeagleBone Black（TI AM335x）System Reference Manual 与 P8/P9 Pinout 与 NVIDIA Jetson Orin Nano/Nano Developer Guide（40-pin GPIO、jetson-io、Jetson.GPIO）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -59,13 +57,13 @@ sources:
 | pinctrl spi 复用 | 控制/使能寄存器（SPI 片选软件/硬件管理与 MODF） | BeagleBone SPI 需 config-pin 或 cape overlay | 先时钟/复位再配置；查 spidev_test 与 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） |
 | spidev_test | 状态/错误标志（SPI 片选软件/硬件管理与 MODF） | Jetson 需 jetson-io.py 启用 SPI pinmux | 先时钟/复位再配置；查 spidev 与 SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） |
 | spidev | 数据/FIFO 寄存器（SPI 片选软件/硬件管理与 MODF） | OrangePi/NanoPi/LicheeRV 按 DT 启用 spidev 与 pinctrl | 先时钟/复位再配置；查 spi-core 与 SPI 引脚被其他外设占用（pinmux 冲突） |
-| spi-core | 时钟/引脚复用配置（SPI 片选软件/硬件管理与 MODF） | 3.3V 电平，注意板级复用冲突 | 先时钟/复位再配置；查 DT spi 节点 与 SPI 时钟过高或走线过长导致 CRC/数据错 |
-| DT spi 节点 | 中断/DMA/过滤器（SPI 片选软件/硬件管理与 MODF） | BeagleBone SPI 需 config-pin 或 cape overlay | 先时钟/复位再配置；查 pinctrl spi 复用 与 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） |
+| spi-core | 时钟/引脚复用配置（SPI 片选软件/硬件管理与 MODF） | 3.3V 电平，注意板级复用冲突 | 先时钟/复位再配置；查 DT spi 节点与 SPI 时钟过高或走线过长导致 CRC/数据错 |
+| DT spi 节点 | 中断/DMA/过滤器（SPI 片选软件/硬件管理与 MODF） | BeagleBone SPI 需 config-pin 或 cape overlay | 先时钟/复位再配置；查 pinctrl spi 复用与 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · SPI · NanoPi NEO3/R6S
+#  · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · SPI · NanoPi NEO3/R6S
 # 主题: SPI 片选软件/硬件管理与 MODF
 ls /sys/class/spidev/
 spidev_test -D /dev/spidev0.0 -s 1000000
@@ -74,12 +72,12 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-004'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-本页面向 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（NanoPi NEO3/R6S）的「SPI 片选软件/硬件管理与 MODF」场景，先锁定焦点资源 spidev 与 DT spi 节点，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（NanoPi NEO3/R6S）的「SPI 片选软件/硬件管理与 MODF」场景，先锁定焦点资源 spidev 与 DT spi 节点，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ echo 'verify R03-004'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 片选软件/硬件管理与 MODF」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（NanoPi NEO3/R6S）：围绕「SPI 片选软件/硬件管理与 MODF」在 spidev 上搭建最小复验，记录 `gpioinfo` 的输出，并复核 `spidev` 的读回值。
-- 任务 B：以 DT spi 节点 作交叉比对，对照 `spi-core` 与 `BeagleBone P9 排针 SPI0/SPI1（按 SRM 与 config-pin）` 比对波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 DT spi 节点作交叉比对，对照 `spi-core` 与 `BeagleBone P9 排针 SPI0/SPI1（按 SRM 与 config-pin）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 引脚被其他外设占用（pinmux 冲突）」边界场景，按本篇定位步骤排查并用 `gpioset -c gpiochip0 17=1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 NanoPi NEO3/R6S｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 NanoPi NEO3/R6S｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NanoPi NEO3/R6S
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NanoPi NEO3/R6S
 # 主题: SPI 片选软件/硬件管理与 MODF | 总线: SPI | 焦点: spidev
 config-pin -q P9.12（BeagleBone）
 config-pin P9.12 gpio（BeagleBone）
 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
 gpiodetect
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C/SPI 排针复用引脚；BeagleBone P9 排针 SPI0/SPI1（按 SRM 与 config-pin） | spidev / DT spi 节点 复用与电平核对 | R03-004-P074 |
-| 寄存器与标志 | spidev_test / spi-core | 示例地址 0x20；按 BeagleBone Black SRM 读回 | R03-004-R576 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T306 |
-| 错误注入与恢复 | SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） | 轮询超时 18 ms；清标志后重试并记录波形 | R03-004-E762 |
-| 复核命令与证据 | `gpioset -c gpiochip0 17=1` | NanoPi NEO3/R6S；保留日志/抓包/寄存器读回 | R03-004-C408 |
+| 本页引脚组合 | I2C/SPI 排针复用引脚；BeagleBone P9 排针 SPI0/SPI1（按 SRM 与 config-pin） | spidev / DT spi 节点复用与电平核对 | |
+| 寄存器与标志 | spidev_test / spi-core | 示例地址 0x20；按 BeagleBone Black SRM 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） | 轮询超时 18 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioset -c gpiochip0 17=1` | NanoPi NEO3/R6S；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：I2C/SPI 排针复用引脚 → spidev_test → SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） → `gpioset -c gpiochip0 17=1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-other-sbc-spi-4062；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x86 0x94 0xAB 0x65` | SPI 命令/回读字节比对 | R03-004-V371 |
-| V2 | `0x9F 0x57 0x5F 0x10 0x18` | SPI 命令/回读字节比对 | R03-004-V667 |
-| V3 | `0x9F 0xAF 0xD2 0x7C 0x57` | SPI 命令/回读字节比对 | R03-004-V664 |
-| V4 | `0x9F 0x3A 0x47 0xFB 0x14` | SPI 命令/回读字节比对 | R03-004-V434 |
-| V5 | `0x9F 0x3B 0x00 0x2B 0x0B` | SPI 命令/回读字节比对 | R03-004-V235 |
-| V6 | `0x9F 0x4D 0x34 0x26 0x21` | SPI 命令/回读字节比对 | R03-004-V758 |
-| V7 | `0x9F 0xA0 0xAF 0x80 0x71` | SPI 命令/回读字节比对 | R03-004-V811 |
-| V8 | `0x9F 0x03 0x54 0xA3 0x0A` | SPI 命令/回读字节比对 | R03-004-V945 |
+| V1 | `0x9F 0x86 0x94 0xAB 0x65` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x57 0x5F 0x10 0x18` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xAF 0xD2 0x7C 0x57` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x3A 0x47 0xFB 0x14` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x3B 0x00 0x2B 0x0B` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x4D 0x34 0x26 0x21` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xA0 0xAF 0x80 0x71` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x03 0x54 0xA3 0x0A` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x20; SPEED=100000; BITRATE=250k; SAMPLE=81; TIMEOUT_MS=18
-echo 'R03-004 spi other-sbc 930519'
+echo ' spi other-sbc 930519'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-004 spi other-sbc 930519'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-other-sbc-periph-005.md)
-- [上一轮同类速查表 R02](./r02-other-sbc-periph-004.md)
+- [相关速查表：（同系列同表型）](./r03-other-sbc-periph-005.md)
+- [上一轮同类速查表](./r02-other-sbc-periph-004.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存](./r03-other-sbc-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存](./r03-other-sbc-periph-005.md)

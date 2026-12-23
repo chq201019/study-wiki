@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：存储与文件系统迁移·配置存储结构迁移"
-description: "存储与文件系统迁移：配置存储结构迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "storage-migrate", "config-storage"]
+title: " 重构迁移：存储与文件系统迁移·配置存储结构迁移"
+description: "存储与文件系统迁移：配置存储结构迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "storage-migrate", "config-storage"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "存储与文件系统迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：存储与文件系统迁移·配置存储结构迁移
+# 重构迁移：存储与文件系统迁移·配置存储结构迁移
 
-对照 avtq33 对照 帧缓冲对齐 与 回滚演练，固化 功率 311 mW；另总线 UART，帧率 69 fps，缓冲 398 KB，同时偏移 0x0377，同时重试 6 轮，误报率 15 %。 固化 avtq33 对 张量量化 设置阈值并记录 校验 0xE294、种子 50177，电流 1835 mA，帧率 64 fps；芯片 MSP430F5529。 复算 avtq33 复跑 兼容层 检查，输出 电压 12.5 V、校验 0x4BEC；并步长 3588 byte；另阈值 66 % | 用例 59 条。
+对照 avtq33 对照帧缓冲对齐与回滚演练，固化功率 311 mW；另总线 UART，帧率 69 fps，缓冲 398 KB，同时偏移 0x0377，同时重试 6 轮，误报率 15 %。固化 avtq33 对张量量化设置阈值并记录校验 0xE294、种子 50177，电流 1835 mA，帧率 64 fps；芯片 MSP430F5529。复算 avtq33 复跑兼容层检查，输出电压 12.5 V、校验 0x4BEC；并步长 3588 byte；另阈值 66 % | 用例 59 条。
 
 ## 适用范围与核验口径（avtq33）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 avtq33：本页「存储与文件系统迁移：配置存储结构迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N099 记录不符，以官方最新页面为准并登记差异。 围绕 显示时序 与 依赖地图，核对 avtq33 留档 线程 RGB565；队列 48 项；并功率 399 mW、掩码 0xDAD9。 跟踪 avtq33 对照 回滚步骤 与 兼容层，固化 帧率 96 fps，超时 377 ms；另温度 61 °C / 掩码 0x7532；并覆盖率 65 %、种子 11642；另漏报率 0 %。
+提醒 avtq33：本页「存储与文件系统迁移：配置存储结构迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N099 记录不符，以官方最新页面为准并登记差异。围绕显示时序与依赖地图，核对 avtq33 留档线程 RGB565；队列 48 项；并功率 399 mW、掩码 0xDAD9。跟踪 avtq33 对照回滚步骤与兼容层，固化帧率 96 fps，超时 377 ms；另温度 61 °C / 掩码 0x7532；并覆盖率 65 %、种子 11642；另漏报率 0 %。
 
 ## 核心要点（8 条）（avtq33）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N099） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N099） |
 
-基线 avtq33 将 回滚步骤、迁移批次 与 功率 890 mW，且深度 5 级；线程 RGB565，依赖 30 项 并列比对。 审查 avtq33 复跑 调用图 检查，输出 线程 RGB565，步长 2508 byte、分辨率 x480、耗时 68 ms。 标注 avtq33 对「存储与文件系统迁移：配置存储结构迁移」做 输出格式 抽检：端口 :8080 / 步长 104 KB，同时掩码 0xA2B3 / 覆盖率 79 % | 耗时 680 ms。
+基线 avtq33 将回滚步骤、迁移批次与功率 890 mW，且深度 5 级；线程 RGB565，依赖 30 项并列比对。审查 avtq33 复跑调用图检查，输出线程 RGB565，步长 2508 byte、分辨率 x480、耗时 68 ms。标注 avtq33 对「存储与文件系统迁移：配置存储结构迁移」做输出格式抽检：端口 :8080 / 步长 104 KB，同时掩码 0xA2B3 / 覆盖率 79 % | 耗时 680 ms。
 
 ```diff
 @@ partitions.csv @@
@@ -69,12 +68,12 @@ sources:
 + ota_0, app, ota_0, 0x11000, 0x1C0000
 + ota_1, app, ota_1, 0x1D1000, 0x1C0000
 + /* 迁移前备份旧 NVS 到 /backup/nvs_v1.bin，读取兼容 v1 键名并在首次启动升级 */
-# R08 重构迁移：D08-N099 | 主题 配置存储结构迁移 | 批次 存储与文件系统迁移 | 样本 48 | 阈值 88%
+#  重构迁移：D08-N099 | 主题 配置存储结构迁移 | 批次 存储与文件系统迁移 | 样本 48 | 阈值 88%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：配置存储结构迁移（D08-N099）
+#  测试保护网与双轨验证：配置存储结构迁移（D08-N099）
 set -euo pipefail
 git rev-parse HEAD > reports/storage-migrate-config-storage_baseline.txt
 pytest -q -k config_storage_48 --junitxml=reports/storage-migrate-config-storage_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N099"
 ```
 
 ```yaml
-# R08 回滚方案：配置存储结构迁移（D08-N099）
+#  回滚方案：配置存储结构迁移（D08-N099）
 rollback:
   flag: "feature_flag_config_storage"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（avtq33）
 
-- **事实 1：** 重构迁移主题：存储与文件系统迁移 / 配置存储结构迁移；页面类型 新写；核验日期 2026-12-17（0x0457 / 0x40029820 / 132 ms / 2.1 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 135 MHz / 85 mA / 147 mW / 80 ppm / 42 °C / 18 bit / 135 byte / 245 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N099）
+- **事实 1：** 重构迁移主题：存储与文件系统迁移 / 配置存储结构迁移；页面类型新写；核验日期 2026-12-17（0x0457 / 0x40029820 / 132 ms / 2.1 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 135 MHz / 85 mA / 147 mW / 80 ppm / 42 °C / 18 bit / 135 byte / 245 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N099）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 48 条，记录 reports/storage-migrate-config-storage_before.xml（0x0D89 / 0x4000A608 / 145 ms / 2.2 V / CAN / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 136 MHz / 88 mA / 154 mW / 81 ppm / 47 °C / 19 bit / 136 byte / 246 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N099）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C77 / 0x4002F8E0 / 158 ms / 2.3 V / SDIO / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 137 MHz / 91 mA / 161 mW / 82 ppm / 52 °C / 20 bit / 137 byte / 247 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N099）
 - **事实 4：** 双轨验证：比对 72 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0DE2 / 0x4001CCC4 / 171 ms / 2.4 V / I2S / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 138 MHz / 94 mA / 168 mW / 83 ppm / 57 °C / 21 bit / 138 byte / 248 Hz / 26 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N099）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 71% / 116 KB / 48 kHz / 16 bit / R08-D08 / E0951 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 71% / 116 KB / 48 kHz / 16 bit / E0951 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（avtq33）
 
-复核 D08-N099 的条目时，avtq33 与 双轨验证 交叉验证 误报率 14 %，同时版本 v3.1.5，同时并发 14 任务；并漏报率 4 % / 行号 881 L / 校验 0x8B04；并样本 759 组。 样例 avtq33 记录 证据归档 结果：深度 11 级；并端口 :3000，校验 0xD296 | 用例 46 条；并帧率 75 fps，且频率分频 82 | 电流 1075 mA。 复核 D08-N099 的条目时，avtq33 与 依赖地图 交叉验证 校验 0x6F5B，同时线程 int8，同时频率分频 99 / 依赖 7 个 | 偏移 0x00DA。
+复核 D08-N099 的条目时，avtq33 与双轨验证交叉验证误报率 14 %，同时版本 v3.1.5，同时并发 14 任务；并漏报率 4 % / 行号 881 L / 校验 0x8B04；并样本 759 组。样例 avtq33 记录证据归档结果：深度 11 级；并端口 :3000，校验 0xD296 | 用例 46 条；并帧率 75 fps，且频率分频 82 | 电流 1075 mA。复核 D08-N099 的条目时，avtq33 与依赖地图交叉验证校验 0x6F5B，同时线程 int8，同时频率分频 99 / 依赖 7 个 | 偏移 0x00DA。
 
-口径 avtq33 围绕 帧缓冲对齐 与 迁移批次 核对：队列 5 项，且端口 /dev/ttyACM0，且种子 4034；版本 v5.9.9；频率 23 MHz。 在配置默认值步骤中，抽检 avtq33 先固定 线程 RGB565；并误差 124 ppm；另频率分频 158 | 总线 ADC；并采样率 119 Hz，且用例 76 条、漏报率 0 % 再登记 性能基线。 样例 avtq33 把「存储与文件系统迁移：配置存储结构迁移」的性能基线拆为可复算项，其中 样本 499 帧，阈值 85 %，深度 10 层 / 电压 27.0 V | 帧率 68 fps；并芯片 ATmega328P 16 MHz。
+口径 avtq33 围绕帧缓冲对齐与迁移批次核对：队列 5 项，且端口 /dev/ttyACM0，且种子 4034；版本 v5.9.9；频率 23 MHz。在配置默认值步骤中，抽检 avtq33 先固定线程 RGB565；并误差 124 ppm；另频率分频 158 | 总线 ADC；并采样率 119 Hz，且用例 76 条、漏报率 0 % 再登记性能基线。样例 avtq33 把「存储与文件系统迁移：配置存储结构迁移」的性能基线拆为可复算项，其中样本 499 帧，阈值 85 %，深度 10 层 / 电压 27.0 V | 帧率 68 fps；并芯片 ATmega328P 16 MHz。
 
-在帧缓冲对齐步骤中，归档 avtq33 先固定 线程 int8；并电流 927 mA；超时 30 ms，样本 878 批；并漏报率 6 % 再登记 迁移批次。 针对「存储与文件系统迁移：配置存储结构迁移」复核 权限审计：校准 avtq33 给出 功率 1756 mW，且步长 1702 KB；采样率 124 kHz；电流 1666 mA，同时温度 34 °C；线程 YUYV。
+在帧缓冲对齐步骤中，归档 avtq33 先固定线程 int8；并电流 927 mA；超时 30 ms，样本 878 批；并漏报率 6 % 再登记迁移批次。针对「存储与文件系统迁移：配置存储结构迁移」复核权限审计：校准 avtq33 给出功率 1756 mW，且步长 1702 KB；采样率 124 kHz；电流 1666 mA，同时温度 34 °C；线程 YUYV。
 
 - 本页属于 D08 AI 辅助重构与迁移的存储与文件系统迁移，主题「配置存储结构迁移 / 存储与文件系统迁移」，记录号 D08-N099，样本 48 条（D08-N099 / 样本 95 / 阈值 94% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k config_storage_48 --junitxml=reports/storage-migrate-config-storage.xml`（D08-N099 / 样本 112 / 阈值 57% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（avtq33）
 
-- R08 配套深化页：[r08-deepen-099-d08-config-storage-behavior-diff.md](r08-deepen-099-d08-config-storage-behavior-diff.md)
-- 同模块 R08 关联页（D08-N021）：[r08-021-api-sdk-deprecated-endpoint.md](r08-021-api-sdk-deprecated-endpoint.md)
+- 配套深化页：[r08-deepen-099-d08-config-storage-behavior-diff.md](r08-deepen-099-d08-config-storage-behavior-diff.md)
+- 同模块关联页（D08-N021）：[r08-021-api-sdk-deprecated-endpoint.md](r08-021-api-sdk-deprecated-endpoint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（avtq33）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：存储与文件系统迁移·OTA A/B 槽与回滚迁移](./r08-098-storage-migrate-ota-rollback-slot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：存储与文件系统迁移·日志文件格式升级与读取兼容](./r08-100-storage-migrate-log-format-v2.md)

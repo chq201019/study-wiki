@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·任务调度器 的 AI 生成测试审查与失败修复——一次改太多"
-description: "TDD 红绿重构工作流·任务调度器 的测试审查与失败修复（一次改太多）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·任务调度器的 AI 生成测试审查与失败修复——一次改太多"
+description: "TDD 红绿重构工作流·任务调度器的测试审查与失败修复（一次改太多）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-043-d06-tdd-scheduler.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "git diff --stat"
@@ -20,9 +18,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·任务调度器 的 AI 生成测试审查与失败修复——一次改太多
+# TDD 红绿重构工作流·任务调度器的 AI 生成测试审查与失败修复——一次改太多
 
-核对 hrde02：接口 PWM，超时 259 ms，校验 0xB647，阈值 57 %，总线 ADC。 跟踪 hrde02：电流 479 mA；总线 CAN；重试 7 次；偏移 0xB832；主题 TDD 红绿重构工作流·任务调度器 的测试审查与失败修复一次改太多。 配置 hrde02：步长 56 KB；偏移 0xB637；样本 45 组；校验 0xAE6B；电流 826 mA；重试 5 轮。
+核对 hrde02：接口 PWM，超时 259 ms，校验 0xB647，阈值 57 %，总线 ADC。跟踪 hrde02：电流 479 mA；总线 CAN；重试 7 次；偏移 0xB832；主题 TDD 红绿重构工作流·任务调度器的测试审查与失败修复一次改太多。配置 hrde02：步长 56 KB；偏移 0xB637；样本 45 组；校验 0xAE6B；电流 826 mA；重试 5 轮。
 
 ## 适用范围与核验口径（mdzfeb）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 hrde02：功率 632 mW；电压 2.4 V；电流 60 mA；接口 CAN；总线 DMA。 口径 hrde02：电压 2.7 V，频率 521 kHz，校验 0xB647，超时 166 ms。 归档 hrde02：阈值 69 %、样本 51 组、总线 I2C、接口 SPI、偏移 0xCD13、重试 8 次。
+口径 hrde02：功率 632 mW；电压 2.4 V；电流 60 mA；接口 CAN；总线 DMA。口径 hrde02：电压 2.7 V，频率 521 kHz，校验 0xB647，超时 166 ms。归档 hrde02：阈值 69 %、样本 51 组、总线 I2C、接口 SPI、偏移 0xCD13、重试 8 次。
 
 ## 核心要点（8 条）（mdzfeb）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-043） |
 | `pytest -q -k scheduler --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-043） |
 
-跟踪 hrde02：功率 566 mW；电压 3.4 V；样本 93 条；掩码 0x4D3A；重试 7 次。 复核 hrde02：电压 3.3 V，偏移 0xB637，超时 463 ms，校验 0xAE6B，阈值 68 %，电流 130 mA。 口径 hrde02：步长 13 KB，时钟 220 MHz，阈值 78 %，功率 681 mW，总线 PWM。
+跟踪 hrde02：功率 566 mW；电压 3.4 V；样本 93 条；掩码 0x4D3A；重试 7 次。复核 hrde02：电压 3.3 V，偏移 0xB637，超时 463 ms，校验 0xAE6B，阈值 68 %，电流 130 mA。口径 hrde02：步长 13 KB，时钟 220 MHz，阈值 78 %，功率 681 mW，总线 PWM。
 
 ```python
 # AI 生成测试审查与修复（任务调度器，问题：一次改太多）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-043"
 
 ## 可核验事实清单（10 条）（mdzfeb）
 
-- **事实 1：** 记录 D06-deepen-043：任务调度器 使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x0AF5 / 70 ms / 2.6 V / CAN / E0126 / 核验日期：2026-12-17）（D06-deepen-043）
+- **事实 1：** 记录 D06-deepen-043：任务调度器使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x0AF5 / 70 ms / 2.6 V / CAN / E0126 / 核验日期：2026-12-17）（D06-deepen-043）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「任务调度器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x078F / 83 ms / 2.7 V / PWM / E0129 / 核验日期：2026-12-17）（D06-deepen-043）
 - **事实 3：** 失败模式：AI 生成测试出现「一次改太多」：先写实现再补测试，测试从未在缺陷版本上失败过（0x0A7F / 96 ms / 2.8 V / GPIO / E0132 / 核验日期：2026-12-17）（D06-deepen-043）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0FC7 / 109 ms / 2.9 V / UART / E0135 / 核验日期：2026-12-17）（D06-deepen-043）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-043"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050F3 / 56 MHz / 253 ms / 3.2 V / 84% / 307 KB / R06-D06 / E0964 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050F3 / 56 MHz / 253 ms / 3.2 V / 84% / 307 KB / E0964 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mdzfeb）
 
-配置 hrde02：掩码 0xDA2B；温度 19 °C；时钟 233 MHz；偏移 0xB832。 记录 hrde02：校验 0x4D6B、总线 ADC、阈值 61 %、样本 89 条。 样例 hrde02：时钟 168 MHz，偏移 0xB637，阈值 58 %，掩码 0x4D3A；命令 git diff --stat。
+配置 hrde02：掩码 0xDA2B；温度 19 °C；时钟 233 MHz；偏移 0xB832。记录 hrde02：校验 0x4D6B、总线 ADC、阈值 61 %、样本 89 条。样例 hrde02：时钟 168 MHz，偏移 0xB637，阈值 58 %，掩码 0x4D3A；命令 git diff --stat。
 
-跟踪 hrde02：接口 ADC；时钟 46 MHz；重试 2 轮；温度 57 °C；频率 750 kHz；电流 70 mA。 示例 hrde02：功率 243 mW，阈值 80 %，频率 73 kHz，样本 99 条。 口径 hrde02：接口 ADC；超时 569 ms；样本 54 条；频率 793 kHz；时钟 64 MHz；功率 497 mW。
+跟踪 hrde02：接口 ADC；时钟 46 MHz；重试 2 轮；温度 57 °C；频率 750 kHz；电流 70 mA。示例 hrde02：功率 243 mW，阈值 80 %，频率 73 kHz，样本 99 条。口径 hrde02：接口 ADC；超时 569 ms；样本 54 条；频率 793 kHz；时钟 64 MHz；功率 497 mW。
 
-记录 hrde02：偏移 0xC676；时钟 174 MHz；掩码 0x4015；电压 2.2 V；温度 79 °C。 口径 hrde02：偏移 0xC676；总线 PWM；功率 512 mW；样本 83 条；校验 0xBAE7；重试 6 轮。 口径 hrde02：重试 6 次；功率 883 mW；电压 3.2 V；频率 517 kHz；时钟 239 MHz。 复核 hrde02：偏移 0xC676；掩码 0xB69C；电压 1.9 V；重试 3 轮；步长 16 KB；电流 314 mA。 对照 hrde02：样本 75 条；总线 DMA；重试 2 次；温度 51 °C；超时 426 ms；掩码 0xD3F3。
+记录 hrde02：偏移 0xC676；时钟 174 MHz；掩码 0x4015；电压 2.2 V；温度 79 °C。口径 hrde02：偏移 0xC676；总线 PWM；功率 512 mW；样本 83 条；校验 0xBAE7；重试 6 轮。口径 hrde02：重试 6 次；功率 883 mW；电压 3.2 V；频率 517 kHz；时钟 239 MHz。复核 hrde02：偏移 0xC676；掩码 0xB69C；电压 1.9 V；重试 3 轮；步长 16 KB；电流 314 mA。对照 hrde02：样本 75 条；总线 DMA；重试 2 次；温度 51 °C；超时 426 ms；掩码 0xD3F3。
 
 ## 关联阅读（mdzfeb）
 
-- R06 基础页：[r06-043-d06-tdd-scheduler.md](r06-043-d06-tdd-scheduler.md)
-- 同模块 R06 关联页（D06-new-110）：[r06-110-d06-embedded-ci-junit-gate.md](r06-110-d06-embedded-ci-junit-gate.md)
+- 基础页：[r06-043-d06-tdd-scheduler.md](r06-043-d06-tdd-scheduler.md)
+- 同模块关联页（D06-new-110）：[r06-110-d06-embedded-ci-junit-gate.md](r06-110-d06-embedded-ci-junit-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mdzfeb）
 
-配置 hrde02：电流 899 mA，阈值 70 %，样本 96 条，步长 26 KB。 核对 hrde02：阈值 60 %；步长 18 KB；接口 SPI；频率 65 kHz。 配置 hrde02：偏移 0xC676；电流 135 mA；掩码 0x4015；功率 471 mW。 验收 hrde02：重试 3 轮；步长 55 KB；频率 798 kHz；时钟 8 MHz；超时 238 ms。 提醒 hrde02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·任务调度器 的测试审查与失败修复一次改太多」记录不符以官方最新页面为准。 核对 hrde02：记录 D06-deepen-043 的主题为「TDD 红绿重构工作流·任务调度器 的测试审查与失败修复一次改太多」，命令 git diff --stat 的退出码与原始输出需一并归档。
+配置 hrde02：电流 899 mA，阈值 70 %，样本 96 条，步长 26 KB。核对 hrde02：阈值 60 %；步长 18 KB；接口 SPI；频率 65 kHz。配置 hrde02：偏移 0xC676；电流 135 mA；掩码 0x4015；功率 471 mW。验收 hrde02：重试 3 轮；步长 55 KB；频率 798 kHz；时钟 8 MHz；超时 238 ms。提醒 hrde02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·任务调度器的测试审查与失败修复一次改太多」记录不符以官方最新页面为准。核对 hrde02：记录 D06-deepen-043 的主题为「TDD 红绿重构工作流·任务调度器的测试审查与失败修复一次改太多」，命令 git diff --stat 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·连接状态机的 AI 生成测试审查与失败修复——红未确认](./r06-deepen-042-d06-tdd-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·固定块分配器的 AI 生成测试审查与失败修复——重构无保护](./r06-deepen-044-d06-tdd-pool-allocator.md)

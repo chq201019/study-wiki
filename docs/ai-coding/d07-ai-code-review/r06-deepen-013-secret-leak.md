@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：密钥与日志泄露——R06 失败案例、复现验证与清单"
-description: "密钥与日志泄露：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "secret", "deepen"]
+title: "深化：AI 辅助代码审查：密钥与日志泄露—— 失败案例、复现验证与清单"
+description: "密钥与日志泄露：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "secret"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-013-secret-leak.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：密钥与日志泄露——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：密钥与日志泄露—— 失败案例、复现验证与清单
 
-口径 udpf56：重试 6 次；时钟 129 MHz；偏移 0xF1E0；功率 850 mW；阈值 88 %；频率 146 kHz。 核对 udpf56：超时 144 ms；掩码 0xA7AF；校验 0x0EE8；电压 1.9 V；温度 24 °C；主题 密钥与日志泄露。 样例 udpf56：总线 I2C；偏移 0x5A23；重试 4 次；电压 3.5 V。
+口径 udpf56：重试 6 次；时钟 129 MHz；偏移 0xF1E0；功率 850 mW；阈值 88 %；频率 146 kHz。核对 udpf56：超时 144 ms；掩码 0xA7AF；校验 0x0EE8；电压 1.9 V；温度 24 °C；主题密钥与日志泄露。样例 udpf56：总线 I2C；偏移 0x5A23；重试 4 次；电压 3.5 V。
 
 ## 适用范围与核验口径（ybgdgf）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 udpf56：功率 742 mW，样本 37 组，电流 303 mA，超时 201 ms，电压 3.5 V，掩码 0x85DF。 跟踪 udpf56：阈值 85 %，时钟 170 MHz，校验 0x0EE8，接口 ADC，总线 ADC，重试 1 次。 配置 udpf56：超时 504 ms，时钟 190 MHz，电流 457 mA，总线 DMA。
+跟踪 udpf56：功率 742 mW，样本 37 组，电流 303 mA，超时 201 ms，电压 3.5 V，掩码 0x85DF。跟踪 udpf56：阈值 85 %，时钟 170 MHz，校验 0x0EE8，接口 ADC，总线 ADC，重试 1 次。配置 udpf56：超时 504 ms，时钟 190 MHz，电流 457 mA，总线 DMA。
 
 ## 核心要点（8 条）（ybgdgf）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-013） |
 | `git diff --unified=0 -- src/ \| head -126` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-013） |
 
-配置 udpf56：校验 0xC03E，电压 3.6 V，频率 559 kHz，接口 I2C，总线 PWM。 对照 udpf56：电流 193 mA、功率 349 mW、超时 447 ms、频率 441 kHz。 基线 udpf56：功率 595 mW，温度 40 °C，样本 108 组，重试 5 轮。
+配置 udpf56：校验 0xC03E，电压 3.6 V，频率 559 kHz，接口 I2C，总线 PWM。对照 udpf56：电流 193 mA、功率 349 mW、超时 447 ms、频率 441 kHz。基线 udpf56：功率 595 mW，温度 40 °C，样本 108 组，重试 5 轮。
 
 ```python
 # 主题：密钥与日志泄露（D07-deepen-013）
@@ -141,27 +139,31 @@ def test_review_secret_leak(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0A7 / 128 MHz / 177 ms / 3.3 V / 87% / 231 KB / R06-D07 / E0512 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0A7 / 128 MHz / 177 ms / 3.3 V / 87% / 231 KB / E0512 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ybgdgf）
 
-归档 udpf56：掩码 0xBE8B，样本 96 条，电压 3.0 V，重试 2 轮。 归档 udpf56：重试 4 轮，偏移 0x5A23，校验 0x0EE8，电压 3.5 V，频率 656 kHz，接口 I2C。 基线 udpf56：接口 DMA；样本 22 条；校验 0x0EE8；电压 3.1 V；重试 3 轮；频率 106 kHz；命令 git diff --unified=0。
+归档 udpf56：掩码 0xBE8B，样本 96 条，电压 3.0 V，重试 2 轮。归档 udpf56：重试 4 轮，偏移 0x5A23，校验 0x0EE8，电压 3.5 V，频率 656 kHz，接口 I2C。基线 udpf56：接口 DMA；样本 22 条；校验 0x0EE8；电压 3.1 V；重试 3 轮；频率 106 kHz；命令 git diff --unified=0。
 
-验收 udpf56：阈值 89 %；样本 105 条；时钟 63 MHz；掩码 0x967C。 复核 udpf56：电压 2.1 V，频率 623 kHz，阈值 70 %，样本 95 份，校验 0xA1EF。 示例 udpf56：温度 33 °C；步长 53 KB；超时 581 ms；阈值 86 %。
+验收 udpf56：阈值 89 %；样本 105 条；时钟 63 MHz；掩码 0x967C。复核 udpf56：电压 2.1 V，频率 623 kHz，阈值 70 %，样本 95 份，校验 0xA1EF。示例 udpf56：温度 33 °C；步长 53 KB；超时 581 ms；阈值 86 %。
 
-样例 udpf56：掩码 0xBE8B；重试 1 轮；电压 3.4 V；功率 442 mW；频率 380 kHz；校验 0xAB8F。 记录 udpf56：时钟 112 MHz、阈值 83 %、功率 261 mW、样本 54 份。 示例 udpf56：频率 712 kHz；时钟 116 MHz；电压 2.6 V；偏移 0xE40C；功率 615 mW。 口径 udpf56：总线 PWM，校验 0x3437，频率 60 kHz，功率 654 mW。 基线 udpf56：重试 7 轮，超时 339 ms，接口 SPI，电流 434 mA。
+样例 udpf56：掩码 0xBE8B；重试 1 轮；电压 3.4 V；功率 442 mW；频率 380 kHz；校验 0xAB8F。记录 udpf56：时钟 112 MHz、阈值 83 %、功率 261 mW、样本 54 份。示例 udpf56：频率 712 kHz；时钟 116 MHz；电压 2.6 V；偏移 0xE40C；功率 615 mW。口径 udpf56：总线 PWM，校验 0x3437，频率 60 kHz，功率 654 mW。基线 udpf56：重试 7 轮，超时 339 ms，接口 SPI，电流 434 mA。
 
 ## 关联阅读（ybgdgf）
 
-- R06 基础页：[r06-013-secret-leak.md](r06-013-secret-leak.md)
-- 同模块 R06 关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
+- 基础页：[r06-013-secret-leak.md](r06-013-secret-leak.md)
+- 同模块关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ybgdgf）
 
-记录 udpf56：电压 3.6 V；温度 37 °C；阈值 91 %；掩码 0x967C；重试 4 次；超时 464 ms。 复核 udpf56：超时 349 ms、样本 99 份、频率 258 kHz、掩码 0x967C、重试 1 轮。 核对 udpf56：掩码 0xBE8B，接口 I2C，校验 0x0EE8，频率 682 kHz，电压 3.4 V，时钟 188 MHz。 口径 udpf56：接口 PWM，温度 28 °C，电压 2.1 V，步长 60 B，时钟 126 MHz。 提醒 udpf56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥与日志泄露」记录不符以官方最新页面为准。 核对 udpf56：记录 D07-deepen-013 的主题为「密钥与日志泄露」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+记录 udpf56：电压 3.6 V；温度 37 °C；阈值 91 %；掩码 0x967C；重试 4 次；超时 464 ms。复核 udpf56：超时 349 ms、样本 99 份、频率 258 kHz、掩码 0x967C、重试 1 轮。核对 udpf56：掩码 0xBE8B，接口 I2C，校验 0x0EE8，频率 682 kHz，电压 3.4 V，时钟 188 MHz。口径 udpf56：接口 PWM，温度 28 °C，电压 2.1 V，步长 60 B，时钟 126 MHz。提醒 udpf56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥与日志泄露」记录不符以官方最新页面为准。核对 udpf56：记录 D07-deepen-013 的主题为「密钥与日志泄露」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：仓库提示注入—— 失败案例、复现验证与清单](./r06-deepen-012-prompt-injection-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：依赖混淆与供应链—— 失败案例、复现验证与清单](./r06-deepen-014-dependency-confusion.md)

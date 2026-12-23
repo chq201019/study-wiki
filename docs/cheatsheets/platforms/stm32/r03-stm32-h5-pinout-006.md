@@ -1,18 +1,16 @@
 ---
-title: "STM32H5 引脚映射速查表：SPI 串联电阻与电平转换引脚（STM32H563ZIT6 · R03-006）"
-description: "STM32H5 引脚映射速查表：SPI 串联电阻与电平转换引脚；适用 STM32H563ZIT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32H5 引脚映射速查表：SPI 串联电阻与电平转换引脚（STM32H563ZIT6）"
+description: "STM32H5 引脚映射速查表：SPI 串联电阻与电平转换引脚；适用 STM32H563ZIT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-h5"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-h5"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H563ZIT6 / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 引脚映射速查表：SPI 串联电阻与电平转换引脚（STM32H563ZIT6 · R03-006）
+# STM32H5 引脚映射速查表：SPI 串联电阻与电平转换引脚（STM32H563ZIT6）
 
-> **适用型号/版本**：STM32H5（代表：STM32H563ZIT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：STM32H5（代表：STM32H563ZIT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI 串联电阻与电平转换引脚｜启动、调试与下载避让**：PC6–PC9（TIM3/TIM8）、PD12–PD15（TIM4_CH1–4） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 STM32CubeMX -q project.ioc。
 7. **SPI 串联电阻与电平转换引脚｜四类总线交叉查验**：同页还需查验 I2C：I2C1–I2C4（按型号）；UART：USART1–USART3/UART4/UART5/LPUART1（按型号）；CAN：FDCAN（FDCAN1，按型号）；防止同一引脚被多总线/多外设占用。
 8. **SPI 串联电阻与电平转换引脚｜典型模块引脚选择**：ADC 光敏（PA1 ADC）、按键（PA0 上拉 + EXTI0） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI 串联电阻与电平转换引脚｜中断/DMA 引脚限制**：LL_SPI_TransmitData8() 与 SPI_CFG1 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI 串联电阻与电平转换引脚｜中断/DMA 引脚限制**：LL_SPI_TransmitData8 与 SPI_CFG1 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI 串联电阻与电平转换引脚｜封装/板卡差异**：同系列不同封装或板卡（STM32H503CBT6 等）排针引出不同；以板级原理图和 ST RM0481 STM32H563/562/503 Reference Manual 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **SPI 串联电阻与电平转换引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI 串联电阻与电平转换引脚｜来源与核验边界**：核验日期 2026-12-16；根据 ST STM32H5 系列 Errata（2026-12 核验） 与 ST RM0481 STM32H563xx/562xx/503xx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32H5 HAL · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · R03-006
+/* STM32Cube STM32H5 HAL · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · 
  * 主题: SPI 串联电阻与电平转换引脚 | 适用: STM32H563ZIT6 | SPI 模式 3 */
 #include "stm32h5xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,68 +85,68 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 STM32H5 的「SPI 串联电阻与电平转换引脚」，先在实板或仿真中复验 PB12–PB15（SPI2/TIM1 互补），再对照 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32H5 的「SPI 串联电阻与电平转换引脚」，先在实板或仿真中复验 PB12–PB15（SPI2/TIM1 互补），再对照 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_SPI_ERROR_OVR（接收溢出未及时读）。
 - HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）。
 - HAL_SPI_ERROR_CRC（CRC 校验失败）。
-- 复现边界：R03-006 的结论以 STM32CubeH5 v1.4.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeH5 v1.4.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeH5 v1.4.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「SPI 串联电阻与电平转换引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（STM32H563ZIT6）：围绕「SPI 串联电阻与电平转换引脚」在 PB12–PB15（SPI2/TIM1 互补） 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并复核 `SPI_CR1` 的读回值。
-- 任务 B：以 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 作交叉复核，对照 `SPI_CR2` 与 `PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 复核波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 作交叉复核，对照 `SPI_CR2` 与 `PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32H563ZIT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 STM32H563ZIT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | STM32H5 | STM32H563ZIT6
+#  复核命令单 | STM32H5 | STM32H563ZIT6
 # 主题: SPI 串联电阻与电平转换引脚 | 总线: SPI | 焦点: PB12–PB15（SPI2/TIM1 互补）
 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；PB12–PB15（SPI2/TIM1 互补） | PB12–PB15（SPI2/TIM1 互补） / PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 复用与电平核对 | R03-006-P383 |
-| 寄存器与标志 | SPI_CR1 / SPI_CFG1 | 示例地址 0x25；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | R03-006-R938 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T919 |
-| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 39 ms；清标志后重试并记录波形 | R03-006-E777 |
-| 复核命令与证据 | `cmake --build build --target firmware` | STM32H563ZIT6；保留日志/抓包/寄存器读回 | R03-006-C167 |
+| 本页引脚组合 | PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；PB12–PB15（SPI2/TIM1 互补） | PB12–PB15（SPI2/TIM1 互补） / PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR1 / SPI_CFG1 | 示例地址 0x25；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 39 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake --build build --target firmware` | STM32H563ZIT6；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） → SPI_CR1 → HAL_SPI_ERROR_OVR（接收溢出未及时读） → `cmake --build build --target firmware`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-stm32-h5-spi-3578；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x8E 0xF9 0xAA 0x05` | SPI 命令/回读字节比对 | R03-006-V691 |
-| V2 | `0x9F 0x49 0x19 0x0A 0x08` | SPI 命令/回读字节比对 | R03-006-V094 |
-| V3 | `0x9F 0xB2 0x57 0xDF 0xEB` | SPI 命令/回读字节比对 | R03-006-V555 |
-| V4 | `0x9F 0xBC 0x81 0x89 0x67` | SPI 命令/回读字节比对 | R03-006-V737 |
-| V5 | `0x9F 0x17 0xC9 0x66 0xA5` | SPI 命令/回读字节比对 | R03-006-V748 |
-| V6 | `0x9F 0xE5 0x91 0x25 0x3F` | SPI 命令/回读字节比对 | R03-006-V285 |
-| V7 | `0x9F 0xF9 0x9D 0x59 0x3D` | SPI 命令/回读字节比对 | R03-006-V478 |
-| V8 | `0x9F 0x68 0x1F 0xA1 0x7F` | SPI 命令/回读字节比对 | R03-006-V592 |
+| V1 | `0x9F 0x8E 0xF9 0xAA 0x05` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x49 0x19 0x0A 0x08` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xB2 0x57 0xDF 0xEB` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xBC 0x81 0x89 0x67` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x17 0xC9 0x66 0xA5` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xE5 0x91 0x25 0x3F` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xF9 0x9D 0x59 0x3D` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x68 0x1F 0xA1 0x7F` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x25; SPEED=200000; BITRATE=250k; SAMPLE=79; TIMEOUT_MS=39
-echo 'R03-006 spi stm32-h5 506725'
+echo ' spi stm32-h5 506725'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-006 spi stm32-h5 506725'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-stm32-h5-pinout-007.md)
-- [上一轮同类速查表 R02](./r02-stm32-h5-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-h5-pinout-007.md)
+- [上一轮同类速查表](./r02-stm32-h5-pinout-006.md)
+
+---
+
+**上一篇**：[STM32H5 引脚映射速查表：SPI Flash/存储启动占用引脚避让（STM32H533RE](./r03-stm32-h5-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 引脚映射速查表：SPI 菊花链与移位寄存器接线引脚（STM32H503CBT6](./r03-stm32-h5-pinout-007.md)

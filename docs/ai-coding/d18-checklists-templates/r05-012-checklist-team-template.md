@@ -1,9 +1,8 @@
 ---
 title: "CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单"
-description: "模板库新增/修订/淘汰的检查清单与流程；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r05", "清单与模板库", "新写", "coap-thread", "topic/coap", "topic/thread"]
+description: "模板库新增/修订/淘汰的检查清单与流程；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单
 
-「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-new-012）。 本页按 团队模板与版本维护清单 组织：验收命令为 `python3 tools/template_check.py templates/`，通过标准为「模板字段齐全」，核验日期 2026-12-16；算例口径 种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）。
+「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-new-012）。本页按团队模板与版本维护清单组织：验收命令为 `python3 tools/template_check.py templates/`，通过标准为「模板字段齐全」，核验日期 2026-12-16；算例口径种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）。
 
 ## 事实与参数锚点：CoAP 与 Thread/Matter…（D18-new-012）
 
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D18-new-012）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D18-new-012）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D18-new-012）
-- **事实 9：** 模板库新增/修订/淘汰的检查清单与流程：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D18-new-012）
+- **事实 9：** 模板库新增/修订/淘汰的检查清单与流程：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D18-new-012）
 - **事实 10：** 种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）（D18-new-012）
 
 ## 场景拆解与工程边界：CoAP 与 Thread/Matter…（D18-new-012）
 
-D18-new-012 把「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」当作可验证工程：对象 CoAP 与 Thread/Matter 入网，方法 团队模板与版本维护清单，预算口径 种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）。（记录 S9353-5953/1） 每条结论都对应 RFC 7252 CoAP 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D18-new-012）。（记录 S9353-5953/2）
+D18-new-012 把「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」当作可验证工程：对象 CoAP 与 Thread/Matter 入网，方法团队模板与版本维护清单，预算口径种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）。（记录 S9353-5953/1） 每条结论都对应 RFC 7252 CoAP 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D18-new-012）。（记录 S9353-5953/2）
 
-对 D18-new-012 的验收而言，模板库新增/修订/淘汰的检查清单与流程：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D18-new-012）；核对通过后登记 S9353-5953。 现场核对项（D18-new-012）：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，同时保留 S9353-5953 的原始输出。 把以下内容写入 D18-new-012 的复现记录：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（S9353-5953）。
+对 D18-new-012 的验收而言，模板库新增/修订/淘汰的检查清单与流程：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D18-new-012）；核对通过后登记 S9353-5953。现场核对项（D18-new-012）：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，同时保留 S9353-5953 的原始输出。把以下内容写入 D18-new-012 的复现记录：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（S9353-5953）。
 
-另一条可核验信息：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D18-new-012 / S9353-5953）（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。 在 CoAP 与 Thread/Matter 入网 任务里，典型故障现象：CoAP 4.04 或超时无响应，随后用 D18-new-012/S9353-5953 的记录对照预期。 示例值核对行（D18-new-012 / S9353-5953）：121 B、CRC16=0x03B9、-43 dBm、退避 8 s、token 1273/353、费用 USD 0.000806。
+另一条可核验信息：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D18-new-012 / S9353-5953）（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。在 CoAP 与 Thread/Matter 入网任务里，典型故障现象：CoAP 4.04 或超时无响应，随后用 D18-new-012/S9353-5953 的记录对照预期。示例值核对行（D18-new-012 / S9353-5953）：121 B、CRC16=0x03B9、-43 dBm、退避 8 s、token 1273/353、费用 USD 0.000806。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。（记录 S9353-5953/3） 记录 D18-new-012 的下一步：按 `python3 tools/template_check.py templates/` 复跑并保存输出；若仍失败，把 模板无版本/负责人 写成最小反例。（记录 S9353-5953/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。（记录 S9353-5953/3） 记录 D18-new-012 的下一步：按 `python3 tools/template_check.py templates/` 复跑并保存输出；若仍失败，把模板无版本/负责人写成最小反例。（记录 S9353-5953/4）
 
-检查 D18-new-012 时不要漏掉：日志样例：I (2330) openthread: State: detached -> child；把它对应到编号 S9353-5953 的命令输出。 结合 团队模板与版本维护清单，日志样例：W (8000) coap: retransmission #4 timeout；若与预期不符，按 S9353-5953 回到原始证据定位（D18-new-012）。 对 D18-new-012 而言，新增模板需含目的、适用范围、变量、正反例、版本/日期/负责人与评估结果。（D18-new-012），这是后续判定与回归的依据（S9353-5953）。 记录 D18-new-012/S9353-5953 的示例参数：121 B 帧、0x03B9 校验、-43 dBm、8 s 退避、1273/353 token（USD 0.000806）。
+检查 D18-new-012 时不要漏掉：日志样例：I (2330) openthread: State: detached -> child；把它对应到编号 S9353-5953 的命令输出。结合团队模板与版本维护清单，日志样例：W (8000) coap: retransmission #4 timeout；若与预期不符，按 S9353-5953 回到原始证据定位（D18-new-012）。对 D18-new-012 而言，新增模板需含目的、适用范围、变量、正反例、版本/日期/负责人与评估结果。（D18-new-012），这是后续判定与回归的依据（S9353-5953）。记录 D18-new-012/S9353-5953 的示例参数：121 B 帧、0x03B9 校验、-43 dBm、8 s 退避、1273/353 token（USD 0.000806）。
 
-把「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」当作一次可复跑的小工程（D18-new-012）：对象 CoAP 与 Thread/Matter 入网，关键约束 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，并用 团队模板与版本维护清单 固定变量。（记录 S9353-5953/5） 示例值核对行（D18-new-012 / S9353-5953）：121 B、CRC16=0x03B9、-43 dBm、退避 8 s、token 1273/353、费用 USD 0.000806。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。（记录 S9353-5953/6）
+把「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」当作一次可复跑的小工程（D18-new-012）：对象 CoAP 与 Thread/Matter 入网，关键约束 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，并用团队模板与版本维护清单固定变量。（记录 S9353-5953/5） 示例值核对行（D18-new-012 / S9353-5953）：121 B、CRC16=0x03B9、-43 dBm、退避 8 s、token 1273/353、费用 USD 0.000806。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。（记录 S9353-5953/6）
 
-围绕 D18-new-012，半年复查过期模板（工具版本/价格/命令），淘汰时标注替代项。（D18-new-012）；该条对应记录编号 S9353-5953。 针对 团队模板与版本维护清单 的落地：CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D18-new-012）；把 D18-new-012 的判定结果写入 S9353-5953。 现场记录要点：CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D18-new-012）；填写时附上 D18-new-012 与编号 S9353-5953。
+围绕 D18-new-012，半年复查过期模板（工具版本/价格/命令），淘汰时标注替代项。（D18-new-012）；该条对应记录编号 S9353-5953。针对团队模板与版本维护清单的落地：CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D18-new-012）；把 D18-new-012 的判定结果写入 S9353-5953。现场记录要点：CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D18-new-012）；填写时附上 D18-new-012 与编号 S9353-5953。
 
 ## 方法要点（8 条）（D18-new-012）
 
-1. **范围与完成定义。** 处理「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」时先固定完成定义：以 `python3 tools/template_check.py templates/` 复跑并满足「模板字段齐全」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D18-new-012：对象 CoAP 与 Thread/Matter 入网，方法 团队模板与版本维护清单，验收命令 `python3 tools/template_check.py templates/`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。 本页输入标识 checklist-team-template，来源锚点 RFC 7252 CoAP，算例/预算 种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806） 仅用于说明计算口径。 核验口径 D18-new-012：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D18-new-012：先执行 `python3 tools/template_check.py templates/` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D18-new-012）：模板字段齐全；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D18-new-012）：模板无版本/负责人；次级风险 示例含密钥/个人路径。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D18-new-012）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D18-new-012）：下次重跑 `python3 tools/template_check.py templates/`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」时先固定完成定义：以 `python3 tools/template_check.py templates/` 复跑并满足「模板字段齐全」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D18-new-012：对象 CoAP 与 Thread/Matter 入网，方法团队模板与版本维护清单，验收命令 `python3 tools/template_check.py templates/`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。本页输入标识 checklist-team-template，来源锚点 RFC 7252 CoAP，算例/预算种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806） 仅用于说明计算口径。核验口径 D18-new-012：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D18-new-012：先执行 `python3 tools/template_check.py templates/` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D18-new-012）：模板字段齐全；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D18-new-012）：模板无版本/负责人；次级风险示例含密钥/个人路径。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D18-new-012）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D18-new-012）：下次重跑 `python3 tools/template_check.py templates/`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D18-new-012）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 团队模板与版本维护清单 的路径改写后执行，输出与版本需保存到证据目录（记录 D18-new-012）。
+以下命令按 CoAP 与 Thread/Matter 入网与团队模板与版本维护清单的路径改写后执行，输出与版本需保存到证据目录（记录 D18-new-012）。
 
 ```bash
 python3 tools/template_check.py templates/
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D18-new-012）
 
-- **误区 1：** 把「模板无版本/负责人」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-new-012）。 纠正：示例含密钥/个人路径（记录 D18-new-012）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D18-new-012）。 纠正：长期不复查（记录 D18-new-012）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 示例含密钥/个人路径，必须保留失败输出与 diff（D18-new-012）。 纠正：低效模板不淘汰（记录 D18-new-012）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806） 仅作口径说明，上板需仪器与环境记录（D18-new-012）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D18-new-012）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-new-012）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D18-new-012）。
+- **误区 1：** 把「模板无版本/负责人」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-new-012）。纠正：示例含密钥/个人路径（记录 D18-new-012）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D18-new-012）。纠正：长期不复查（记录 D18-new-012）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖示例含密钥/个人路径，必须保留失败输出与 diff（D18-new-012）。纠正：低效模板不淘汰（记录 D18-new-012）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9353 示例：帧长 121 B、CRC16=0x03B9、RSSI -43 dBm、退避 8 s、输入约 1273 token/输出约 353 token（示例单价折算 USD 0.000806） 仅作口径说明，上板需仪器与环境记录（D18-new-012）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D18-new-012）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-new-012）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D18-new-012）。
 
 ## 核对清单（D18-new-012）
 
@@ -172,7 +171,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D18-new-012）
 
-以下来源用于「CoAP 与 Thread/Matter…」R05 口径核对（记录 D18-new-012），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。
+以下来源用于「CoAP 与 Thread/Matter…」 口径核对（记录 D18-new-012），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「CoAP 与 Thread/Matter 入网场景下的团队模板与版本维护清单」）。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-012）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-012）
@@ -180,3 +179,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-012）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-012）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-012）
+
+---
+
+**上一篇**：[交接与归档清单：Wi-Fi 配网实战](./r05-011-checklist-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wi-Fi 配网验收清单：抓包分析实战——版本升级回归](./r05-deepen-001-checklist-wifi-provision-upgrade-regression.md)

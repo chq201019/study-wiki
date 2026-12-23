@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 模块接线速查表：L298N/TB6612 电机驱动（RP2040 vs RP2350A/B · R01-002）"
-description: "RP2040/RP2350 跨代 模块接线速查表：L298N/TB6612 电机驱动；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代模块接线速查表：L298N/TB6612 电机驱动（RP2040 vs RP2350A/B）"
+description: "RP2040/RP2350 跨代模块接线速查表：L298N/TB6612 电机驱动；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / RP2040 vs RP2350A/B / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 模块接线速查表：L298N/TB6612 电机驱动（RP2040 vs RP2350A/B · R01-002）
+# RP2040/RP2350 跨代模块接线速查表：L298N/TB6612 电机驱动（RP2040 vs RP2350A/B）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机电流与噪声隔离；施工提示：RP2040 PWM；MicroPython 控制；加减速与电流保护。
+1. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机电流与噪声隔离；施工提示：RP2040 PWM；MicroPython 控制；加减速与电流保护。
 2. **INA219 / ADS1115** 接线：VCC→3V3，GND→GND，SDA→GP0，SCL→GP1；电平/上拉/供电约束：3.3V；地址可配；注意：MicroPython/Arduino 库；输入量程；上拉；上电前用万用表核对 VCC-GND 不短路。
 3. **ESP8266/ESP-01（AT）** — VCC→3.3V（≥300mA），GND→GND，TX/RX→UART，EN→3.3V；边界条件：3.3V 供电电流大；AT 固件；易错点：Pico W/2 W 已内置 Wi-Fi 模块（CYW43439）可直接用，不必外接 ESP-01；首次接线先只接电源与地，确认无发热再接入信号线。
 4. **DHT22/DHT11**：推荐接线 VCC→3V3/5V，GND→GND，DATA→GPIO + 4.7k–10k 上拉；电气要求：3.3V 更安全；5V 输出需分压；施工提示：MicroPython `dht`；读取间隔；时序中断。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，R01）
+// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，）
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
 int main(void) {
@@ -88,7 +86,7 @@ int main(void) {
 
 - 易错点：RP2040 PWM；MicroPython 控制；加减速与电流保护。
 - 边界条件：3.3V；地址可配。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,7 +98,7 @@ int main(void) {
 - Raspberry Pi RP2040 Datasheet 与 RP2350 Datasheet 对照（2026-12 核验）
 - Raspberry Pi Pico / Pico 2 Datasheet 与 Pinout 对照
 - Raspberry Pi pico-sdk v2.1.x Migration Guide RP2040→RP2350
-- RP2040/RP2350 跨代 硬件设计指南与模块数据手册（2026-12 核验）
+- RP2040/RP2350 跨代硬件设计指南与模块数据手册（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -112,3 +110,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-rp2040-rp2350-cross-wiring-004](./r01-rp2040-rp2350-cross-wiring-004.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代模块接线速查表：L298N/TB6612 电机驱动（Raspb](./r01-rp2040-rp2350-cross-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代模块接线速查表：BME280/BMP280（Pico W vs](./r01-rp2040-rp2350-cross-wiring-003.md)

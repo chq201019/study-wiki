@@ -1,15 +1,13 @@
 ---
-title: "STM32L0 引脚映射速查表：PA2（STM32L031G6U6 · R01-001）"
-description: "STM32L0 引脚映射速查表：PA2；适用 STM32L031G6U6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L0 引脚映射速查表：PA2（STM32L031G6U6）"
+description: "STM32L0 引脚映射速查表：PA2；适用 STM32L031G6U6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / STM32L031G6U6 / STM32CubeL0 v1.13.0 / HAL v1.13.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L0 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32L0 引脚映射速查表：PA2（STM32L031G6U6 · R01-001）
+# STM32L0 引脚映射速查表：PA2（STM32L031G6U6）
 
-> **适用型号/版本**：STM32L0（代表型号：STM32L031G6U6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L0（代表型号：STM32L031G6U6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,10 +35,10 @@ sources:
 
 1. **PA2**：复用/功能为 GPIOA_2 / USART2_TX / ADC1_IN2 / TIM2_CH3；电气与使用约束：默认串口 TX 常用；连接 USB-TTL 交叉到 RX。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **PA7**（GPIOA_7 / SPI1_MOSI / TIM3_CH2 / ADC1_IN7）：SPI MOSI；注意 F1 使用 AFIO remap 而非 AFR；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **ADC/模拟输入（STM32L0）** 支持 按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **ADC/模拟输入（STM32L0）** 支持按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PA8**：复用/功能为 GPIOA_8 / TIM1_CH1 / MCO / USART1_CK；电气与使用约束：PWM/时钟输出；高级定时器 TIM1 需使能 BDTR.MOE（部分系列）。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **PA3**（GPIOA_3 / USART2_RX / ADC1_IN3 / TIM2_CH4）：默认串口 RX；5V 容忍需确认 FT；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **引脚分配与 strapping 检查（STM32L0）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 STM32L031G6U6；1.65–3.6V；GPIO 多数 5V 容忍（FT）；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual Rev 6 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **引脚分配与 strapping 检查（STM32L0）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 STM32L031G6U6；1.65–3.6V；GPIO 多数 5V 容忍（FT）；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual Rev 6 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **PA10**：复用/功能为 GPIOA_10 / USART1_RX / TIM1_CH3 / USB_ID（部分）；电气与使用约束：常用调试串口 RX；接 USB-TTL 交叉连接。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **PA13**（SWDIO / JTMS / GPIOA_13）：SWD 调试数据；上电默认调试功能，复用为 GPIO 后需重新连接调试器；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **Flash/PSRAM/存储占用（STM32L0）** 支持 16–192 KB Flash，2–20 KB SRAM；边界条件：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-l0-pinout-002](./r01-stm32-l0-pinout-002.md)
+
+---
+
+**上一篇**：[STM32L0 外设/寄存器速查表：SYSCFG / AFIO / 封装（STM32L053R8](./r01-stm32-l0-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 引脚映射速查表：PB1（STM32L053R8T6）](./r01-stm32-l0-pinout-002.md)

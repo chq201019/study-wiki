@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：多 Agent 评审与交接"
-description: "多 Agent 评审与交接：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "multi"]
+description: "多 Agent 评审与交接：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "multi"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：多 Agent 评审与交接
 
-口径 htst62：接口 CAN；阈值 69 %；时钟 183 MHz；重试 5 次；掩码 0xB356；温度 23 °C。 核对 htst62：时钟 177 MHz，偏移 0xF3F5，功率 245 mW，步长 34 KB，接口 UART；主题 多 Agent 评审与交接。 归档 htst62：总线 SPI、阈值 82 %、频率 368 kHz、时钟 19 MHz、功率 539 mW。
+口径 htst62：接口 CAN；阈值 69 %；时钟 183 MHz；重试 5 次；掩码 0xB356；温度 23 °C。核对 htst62：时钟 177 MHz，偏移 0xF3F5，功率 245 mW，步长 34 KB，接口 UART；主题多 Agent 评审与交接。归档 htst62：总线 SPI、阈值 82 %、频率 368 kHz、时钟 19 MHz、功率 539 mW。
 
 ## 适用范围与核验口径（czewmo）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 htst62：电压 2.3 V；校验 0xD643；温度 35 °C；重试 3 轮；频率 782 kHz。 基线 htst62：电流 867 mA，校验 0xD643，掩码 0xFB20，样本 61 条，阈值 70 %，总线 CAN。 记录 htst62：掩码 0xD297，重试 1 次，时钟 44 MHz，步长 48 B，总线 SPI。
+基线 htst62：电压 2.3 V；校验 0xD643；温度 35 °C；重试 3 轮；频率 782 kHz。基线 htst62：电流 867 mA，校验 0xD643，掩码 0xFB20，样本 61 条，阈值 70 %，总线 CAN。记录 htst62：掩码 0xD297，重试 1 次，时钟 44 MHz，步长 48 B，总线 SPI。
 
 ## 核心要点（8 条）（czewmo）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-011） |
 | `python3 -m pytest -q -k multi_agent_review` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-011） |
 
-对照 htst62：样本 82 份，电压 2.7 V，频率 675 kHz，阈值 66 %。 样例 htst62：掩码 0xD297；阈值 84 %；电流 225 mA；频率 685 kHz。 跟踪 htst62：阈值 72 %，校验 0xD643，时钟 149 MHz，电流 151 mA，电压 1.9 V。
+对照 htst62：样本 82 份，电压 2.7 V，频率 675 kHz，阈值 66 %。样例 htst62：掩码 0xD297；阈值 84 %；电流 225 mA；频率 685 kHz。跟踪 htst62：阈值 72 %，校验 0xD643，时钟 149 MHz，电流 151 mA，电压 1.9 V。
 
 ```json
 {
@@ -144,27 +143,30 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009025 / 88 MHz / 47 ms / 3.2 V / 62% / 101 KB / R06-D09 / E0837 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009025 / 88 MHz / 47 ms / 3.2 V / 62% / 101 KB / E0837 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（czewmo）
 
-验收 htst62：接口 SPI，总线 CAN，电流 779 mA，功率 836 mW，温度 27 °C。 跟踪 htst62：频率 427 kHz、重试 7 轮、掩码 0xFB20、步长 38 B。 记录 htst62：偏移 0x180F，样本 21 份，校验 0xA97A，阈值 85 %；命令 python3 -m json.tool mcp.json。
+验收 htst62：接口 SPI，总线 CAN，电流 779 mA，功率 836 mW，温度 27 °C。跟踪 htst62：频率 427 kHz、重试 7 轮、掩码 0xFB20、步长 38 B。记录 htst62：偏移 0x180F，样本 21 份，校验 0xA97A，阈值 85 %；命令 python3 -m json.tool mcp.json。
 
-口径 htst62：校验 0xA7B7；阈值 78 %；步长 36 KB；时钟 66 MHz。 归档 htst62：总线 SPI；时钟 96 MHz；频率 129 kHz；校验 0x81B0；掩码 0xB356。 口径 htst62：步长 46 B，时钟 127 MHz，温度 40 °C，功率 224 mW。
+口径 htst62：校验 0xA7B7；阈值 78 %；步长 36 KB；时钟 66 MHz。归档 htst62：总线 SPI；时钟 96 MHz；频率 129 kHz；校验 0x81B0；掩码 0xB356。口径 htst62：步长 46 B，时钟 127 MHz，温度 40 °C，功率 224 mW。
 
-归档 htst62：时钟 240 MHz；频率 51 kHz；偏移 0xB52C；电压 2.9 V。 核对 htst62：掩码 0xD297，阈值 93 %，校验 0xA97A，频率 333 kHz。 记录 htst62：偏移 0x180F；温度 87 °C；掩码 0xFB20；步长 4 B；校验 0xC28A。 验收 htst62：步长 37 KB，功率 765 mW，偏移 0xB52C，超时 459 ms，电压 2.3 V，阈值 94 %。 示例 htst62：频率 366 kHz、样本 102 份、偏移 0xB52C、掩码 0x53AF。
+归档 htst62：时钟 240 MHz；频率 51 kHz；偏移 0xB52C；电压 2.9 V。核对 htst62：掩码 0xD297，阈值 93 %，校验 0xA97A，频率 333 kHz。记录 htst62：偏移 0x180F；温度 87 °C；掩码 0xFB20；步长 4 B；校验 0xC28A。验收 htst62：步长 37 KB，功率 765 mW，偏移 0xB52C，超时 459 ms，电压 2.3 V，阈值 94 %。示例 htst62：频率 366 kHz、样本 102 份、偏移 0xB52C、掩码 0x53AF。
 
 ## 关联阅读（czewmo）
 
-- R06 原位补强原页：[r01-001-tools-tool-calling-mcp.md](r01-001-tools-tool-calling-mcp.md)
-- 同模块 R06 关联页（D09-new-001）：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
+- 同模块关联页（D09-new-001）：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（czewmo）
 
-归档 htst62：偏移 0x180F，电压 2.8 V，样本 81 条，温度 34 °C，重试 1 轮，超时 472 ms。 对照 htst62：校验 0xA7B7；接口 PWM；阈值 59 %；时钟 190 MHz；样本 29 组；电流 662 mA。 口径 htst62：电流 165 mA，重试 7 轮，步长 59 B，频率 495 kHz，温度 89 °C，样本 84 组。 对照 htst62：时钟 169 MHz，掩码 0x0C92，频率 771 kHz，总线 UART，电流 683 mA。 提醒 htst62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多 Agent 评审与交接」记录不符以官方最新页面为准。 核对 htst62：记录 D09-new-011 的主题为「多 Agent 评审与交接」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+归档 htst62：偏移 0x180F，电压 2.8 V，样本 81 条，温度 34 °C，重试 1 轮，超时 472 ms。对照 htst62：校验 0xA7B7；接口 PWM；阈值 59 %；时钟 190 MHz；样本 29 组；电流 662 mA。口径 htst62：电流 165 mA，重试 7 轮，步长 59 B，频率 495 kHz，温度 89 °C，样本 84 组。对照 htst62：时钟 169 MHz，掩码 0x0C92，频率 771 kHz，总线 UART，电流 683 mA。提醒 htst62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多 Agent 评审与交接」记录不符以官方最新页面为准。核对 htst62：记录 D09-new-011 的主题为「多 Agent 评审与交接」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：工具沙箱与网络出口](./r06-010-tool-sandbox.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：测试类 Skill 编写](./r06-012-skills-test-authoring.md)

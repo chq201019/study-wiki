@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·UART 回显链路 的 AI 生成测试审查与失败修复——超时缺失"
-description: "集成与端到端测试生成·UART 回显链路 的测试审查与失败修复（超时缺失）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·UART 回显链路的 AI 生成测试审查与失败修复——超时缺失"
+description: "集成与端到端测试生成·UART 回显链路的测试审查与失败修复（超时缺失）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-013-d06-integration-e2e-uart-echo.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "npx playwright test --reporter=list"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·UART 回显链路 的 AI 生成测试审查与失败修复——超时缺失
+# 集成与端到端测试生成·UART 回显链路的 AI 生成测试审查与失败修复——超时缺失
 
-对照 bsau24：校验 0xECAD，功率 848 mW，阈值 91 %，超时 565 ms，时钟 85 MHz。 跟踪 bsau24：偏移 0x210D；超时 507 ms；温度 40 °C；接口 I2C；电流 748 mA；掩码 0x125C；主题 集成与端到端测试生成·UART 回显链路 的测试审查与失败修复超时缺失。 跟踪 bsau24：偏移 0x210D，步长 15 B，接口 DMA，重试 4 轮。
+对照 bsau24：校验 0xECAD，功率 848 mW，阈值 91 %，超时 565 ms，时钟 85 MHz。跟踪 bsau24：偏移 0x210D；超时 507 ms；温度 40 °C；接口 I2C；电流 748 mA；掩码 0x125C；主题集成与端到端测试生成·UART 回显链路的测试审查与失败修复超时缺失。跟踪 bsau24：偏移 0x210D，步长 15 B，接口 DMA，重试 4 轮。
 
 ## 适用范围与核验口径（xlrjis）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 bsau24：重试 8 次；偏移 0x6344；掩码 0x20CD；时钟 238 MHz。 核对 bsau24：总线 CAN；功率 384 mW；频率 37 kHz；温度 87 °C；步长 19 B；时钟 232 MHz。 基线 bsau24：重试 8 轮；电流 56 mA；温度 75 °C；功率 351 mW；阈值 63 %；掩码 0x125C。
+样例 bsau24：重试 8 次；偏移 0x6344；掩码 0x20CD；时钟 238 MHz。核对 bsau24：总线 CAN；功率 384 mW；频率 37 kHz；温度 87 °C；步长 19 B；时钟 232 MHz。基线 bsau24：重试 8 轮；电流 56 mA；温度 75 °C；功率 351 mW；阈值 63 %；掩码 0x125C。
 
 ## 核心要点（8 条）（xlrjis）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-013） |
 | `pytest -q -k uart_echo --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-013） |
 
-示例 bsau24：接口 I2C；偏移 0x6344；总线 I2C；电压 3.3 V；超时 451 ms。 归档 bsau24：功率 111 mW；总线 DMA；接口 UART；掩码 0x8786；样本 73 组；电压 2.4 V。 示例 bsau24：频率 116 kHz；接口 ADC；总线 GPIO；超时 358 ms；时钟 184 MHz。
+示例 bsau24：接口 I2C；偏移 0x6344；总线 I2C；电压 3.3 V；超时 451 ms。归档 bsau24：功率 111 mW；总线 DMA；接口 UART；掩码 0x8786；样本 73 组；电压 2.4 V。示例 bsau24：频率 116 kHz；接口 ADC；总线 GPIO；超时 358 ms；时钟 184 MHz。
 
 ```python
 # AI 生成测试审查与修复（UART 回显链路，问题：超时缺失）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=80%, record=D06-deepen-013"
 
 ## 可核验事实清单（10 条）（xlrjis）
 
-- **事实 1：** 记录 D06-deepen-013：UART 回显链路 使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x01A6 / 181 ms / 2.4 V / CAN / E0178 / 核验日期：2026-12-17）（D06-deepen-013）
+- **事实 1：** 记录 D06-deepen-013：UART 回显链路使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x01A6 / 181 ms / 2.4 V / CAN / E0178 / 核验日期：2026-12-17）（D06-deepen-013）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「UART 回显链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0474 / 194 ms / 2.5 V / GPIO / E0181 / 核验日期：2026-12-17）（D06-deepen-013）
 - **事实 3：** 失败模式：AI 生成测试出现「超时缺失」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0930 / 207 ms / 2.6 V / CAN / E0184 / 核验日期：2026-12-17）（D06-deepen-013）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x03AD / 220 ms / 2.7 V / SPI / E0187 / 核验日期：2026-12-17）（D06-deepen-013）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=80%, record=D06-deepen-013"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000305A / 40 MHz / 100 ms / 3.4 V / 63% / 154 KB / R06-D06 / E0593 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000305A / 40 MHz / 100 ms / 3.4 V / 63% / 154 KB / E0593 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xlrjis）
 
-示例 bsau24：校验 0xECAD；步长 14 B；电压 2.7 V；接口 I2C。 样例 bsau24：校验 0xECAD；电压 1.8 V；超时 262 ms；时钟 191 MHz。 示例 bsau24：总线 UART；掩码 0xD6D1；温度 62 °C；步长 36 KB；样本 25 份；电流 634 mA；命令 npx playwright test --reporter=list。
+示例 bsau24：校验 0xECAD；步长 14 B；电压 2.7 V；接口 I2C。样例 bsau24：校验 0xECAD；电压 1.8 V；超时 262 ms；时钟 191 MHz。示例 bsau24：总线 UART；掩码 0xD6D1；温度 62 °C；步长 36 KB；样本 25 份；电流 634 mA；命令 npx playwright test --reporter=list。
 
-验收 bsau24：重试 5 轮，掩码 0xD6D1，频率 750 kHz，总线 CAN，电流 694 mA，功率 521 mW。 配置 bsau24：温度 52 °C，功率 446 mW，步长 8 KB，频率 336 kHz，电流 877 mA，超时 116 ms。 示例 bsau24：超时 317 ms，阈值 91 %，步长 27 KB，样本 104 份。
+验收 bsau24：重试 5 轮，掩码 0xD6D1，频率 750 kHz，总线 CAN，电流 694 mA，功率 521 mW。配置 bsau24：温度 52 °C，功率 446 mW，步长 8 KB，频率 336 kHz，电流 877 mA，超时 116 ms。示例 bsau24：超时 317 ms，阈值 91 %，步长 27 KB，样本 104 份。
 
-基线 bsau24：时钟 92 MHz、总线 DMA、超时 573 ms、步长 39 KB、偏移 0xC1C3、掩码 0x125C。 口径 bsau24：掩码 0xC12B、校验 0x33B1、频率 726 kHz、超时 70 ms、总线 DMA。 基线 bsau24：电流 570 mA；重试 4 轮；偏移 0x3075；阈值 72 %；温度 16 °C。 归档 bsau24：超时 143 ms，总线 SPI，频率 417 kHz，掩码 0x8786，偏移 0xC1C3。 基线 bsau24：掩码 0xC12B；偏移 0x6344；校验 0xE398；步长 20 KB；样本 100 份；功率 488 mW。
+基线 bsau24：时钟 92 MHz、总线 DMA、超时 573 ms、步长 39 KB、偏移 0xC1C3、掩码 0x125C。口径 bsau24：掩码 0xC12B、校验 0x33B1、频率 726 kHz、超时 70 ms、总线 DMA。基线 bsau24：电流 570 mA；重试 4 轮；偏移 0x3075；阈值 72 %；温度 16 °C。归档 bsau24：超时 143 ms，总线 SPI，频率 417 kHz，掩码 0x8786，偏移 0xC1C3。基线 bsau24：掩码 0xC12B；偏移 0x6344；校验 0xE398；步长 20 KB；样本 100 份；功率 488 mW。
 
 ## 关联阅读（xlrjis）
 
-- R06 基础页：[r06-013-d06-integration-e2e-uart-echo.md](r06-013-d06-integration-e2e-uart-echo.md)
-- 同模块 R06 关联页（D06-new-016）：[r06-016-d06-integration-e2e-ble-gatt.md](r06-016-d06-integration-e2e-ble-gatt.md)
+- 基础页：[r06-013-d06-integration-e2e-uart-echo.md](r06-013-d06-integration-e2e-uart-echo.md)
+- 同模块关联页（D06-new-016）：[r06-016-d06-integration-e2e-ble-gatt.md](r06-016-d06-integration-e2e-ble-gatt.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xlrjis）
 
-对照 bsau24：接口 I2C，电压 2.4 V，温度 19 °C，电流 789 mA。 口径 bsau24：时钟 144 MHz、电压 3.6 V、接口 I2C、步长 38 KB。 基线 bsau24：步长 15 B；掩码 0xD6D1；功率 82 mW；偏移 0xCF21；总线 PWM；接口 I2C。 归档 bsau24：频率 206 kHz，阈值 74 %，重试 1 轮，时钟 73 MHz，温度 88 °C。 提醒 bsau24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·UART 回显链路 的测试审查与失败修复超时缺失」记录不符以官方最新页面为准。 核对 bsau24：记录 D06-deepen-013 的主题为「集成与端到端测试生成·UART 回显链路 的测试审查与失败修复超时缺失」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
+对照 bsau24：接口 I2C，电压 2.4 V，温度 19 °C，电流 789 mA。口径 bsau24：时钟 144 MHz、电压 3.6 V、接口 I2C、步长 38 KB。基线 bsau24：步长 15 B；掩码 0xD6D1；功率 82 mW；偏移 0xCF21；总线 PWM；接口 I2C。归档 bsau24：频率 206 kHz，阈值 74 %，重试 1 轮，时钟 73 MHz，温度 88 °C。提醒 bsau24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·UART 回显链路的测试审查与失败修复超时缺失」记录不符以官方最新页面为准。核对 bsau24：记录 D06-deepen-013 的主题为「集成与端到端测试生成·UART 回显链路的测试审查与失败修复超时缺失」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·HTTP 设备管理接口的 AI 生成测试审查与失败修复——清理不彻](./r06-deepen-012-d06-integration-e2e-http-api.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·Modbus RTU 主从通信的 AI 生成测试审查与失败修复—](./r06-deepen-014-d06-integration-e2e-modbus-rtu.md)

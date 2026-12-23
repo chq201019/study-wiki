@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：固件与驱动生成——R06 失败案例、复现验证与清单"
-description: "固件与驱动生成：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "firmware", "deepen"]
+title: "深化：嵌入式与硬件场景：固件与驱动生成—— 失败案例、复现验证与清单"
+description: "固件与驱动生成：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "firmware"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-001-firmware-driver-gen.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：固件与驱动生成——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：固件与驱动生成—— 失败案例、复现验证与清单
 
-跟踪 vlff15：电流 544 mA，校验 0xD50A，总线 DMA，步长 11 B，功率 680 mW。 示例 vlff15：时钟 235 MHz，温度 22 °C，阈值 56 %，接口 DMA；主题 固件与驱动生成。 口径 vlff15：超时 145 ms、接口 SPI、偏移 0xC29E、时钟 158 MHz、重试 4 次、阈值 82 %。
+跟踪 vlff15：电流 544 mA，校验 0xD50A，总线 DMA，步长 11 B，功率 680 mW。示例 vlff15：时钟 235 MHz，温度 22 °C，阈值 56 %，接口 DMA；主题固件与驱动生成。口径 vlff15：超时 145 ms、接口 SPI、偏移 0xC29E、时钟 158 MHz、重试 4 次、阈值 82 %。
 
 ## 适用范围与核验口径（fmqyrl）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 vlff15：电流 670 mA，频率 775 kHz，超时 471 ms，阈值 63 %，接口 PWM，掩码 0x5733。 基线 vlff15：校验 0x2EC8，温度 24 °C，阈值 72 %，时钟 106 MHz，电压 2.8 V，掩码 0x5733。 示例 vlff15：样本 59 份、接口 UART、总线 UART、时钟 150 MHz、超时 222 ms、掩码 0x5733。
+口径 vlff15：电流 670 mA，频率 775 kHz，超时 471 ms，阈值 63 %，接口 PWM，掩码 0x5733。基线 vlff15：校验 0x2EC8，温度 24 °C，阈值 72 %，时钟 106 MHz，电压 2.8 V，掩码 0x5733。示例 vlff15：样本 59 份、接口 UART、总线 UART、时钟 150 MHz、超时 222 ms、掩码 0x5733。
 
 ## 核心要点（8 条）（fmqyrl）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-001） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 firmware-driver-gen` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-001） |
 
-配置 vlff15：电流 289 mA、阈值 94 %、掩码 0xA157、校验 0x4C1B、重试 2 轮、功率 111 mW。 口径 vlff15：阈值 76 %，步长 49 B，电压 2.8 V，电流 631 mA。 样例 vlff15：掩码 0x9C32；总线 ADC；频率 617 kHz；功率 469 mW；校验 0x95BB；接口 CAN。
+配置 vlff15：电流 289 mA、阈值 94 %、掩码 0xA157、校验 0x4C1B、重试 2 轮、功率 111 mW。口径 vlff15：阈值 76 %，步长 49 B，电压 2.8 V，电流 631 mA。样例 vlff15：掩码 0x9C32；总线 ADC；频率 617 kHz；功率 469 mW；校验 0x95BB；接口 CAN。
 
 ```c
 /* 外设配置示例：固件与驱动生成（D15-deepen-001） */
@@ -148,27 +146,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k firmware_driver_gen
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E01C / 128 MHz / 38 ms / 3.3 V / 80% / 92 KB / R06-D15 / E0925 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E01C / 128 MHz / 38 ms / 3.3 V / 80% / 92 KB / E0925 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fmqyrl）
 
-示例 vlff15：掩码 0x9C32；阈值 89 %；频率 52 kHz；功率 339 mW；时钟 88 MHz。 示例 vlff15：阈值 94 %，超时 114 ms，温度 51 °C，频率 747 kHz，电流 293 mA，重试 1 次。 配置 vlff15：温度 91 °C，步长 24 B，样本 28 条，时钟 74 MHz；命令 idf.py set-target esp32s3 && idf.py build。
+示例 vlff15：掩码 0x9C32；阈值 89 %；频率 52 kHz；功率 339 mW；时钟 88 MHz。示例 vlff15：阈值 94 %，超时 114 ms，温度 51 °C，频率 747 kHz，电流 293 mA，重试 1 次。配置 vlff15：温度 91 °C，步长 24 B，样本 28 条，时钟 74 MHz；命令 idf.py set-target esp32s3 && idf.py build。
 
-配置 vlff15：超时 84 ms；频率 423 kHz；温度 52 °C；重试 6 次；总线 GPIO；偏移 0xE321。 样例 vlff15：校验 0x2EC8；功率 402 mW；电压 2.5 V；阈值 56 %；电流 598 mA。 配置 vlff15：电压 3.5 V，步长 16 KB，接口 SPI，掩码 0x61AF，温度 92 °C。
+配置 vlff15：超时 84 ms；频率 423 kHz；温度 52 °C；重试 6 次；总线 GPIO；偏移 0xE321。样例 vlff15：校验 0x2EC8；功率 402 mW；电压 2.5 V；阈值 56 %；电流 598 mA。配置 vlff15：电压 3.5 V，步长 16 KB，接口 SPI，掩码 0x61AF，温度 92 °C。
 
-示例 vlff15：电流 255 mA；功率 170 mW；掩码 0xA157；接口 UART。 口径 vlff15：电压 3.5 V；功率 230 mW；样本 26 组；电流 392 mA；频率 588 kHz；步长 35 KB。 核对 vlff15：重试 8 次；样本 64 条；功率 448 mW；电流 875 mA；步长 34 KB；阈值 83 %。 记录 vlff15：电压 3.6 V，功率 756 mW，电流 232 mA，校验 0x4C1B。 跟踪 vlff15：电流 401 mA，步长 51 B，温度 95 °C，超时 246 ms。
+示例 vlff15：电流 255 mA；功率 170 mW；掩码 0xA157；接口 UART。口径 vlff15：电压 3.5 V；功率 230 mW；样本 26 组；电流 392 mA；频率 588 kHz；步长 35 KB。核对 vlff15：重试 8 次；样本 64 条；功率 448 mW；电流 875 mA；步长 34 KB；阈值 83 %。记录 vlff15：电压 3.6 V，功率 756 mW，电流 232 mA，校验 0x4C1B。跟踪 vlff15：电流 401 mA，步长 51 B，温度 95 °C，超时 246 ms。
 
 ## 关联阅读（fmqyrl）
 
-- R06 基础页：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
-- 同模块 R06 关联页（D15-new-005）：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
+- 基础页：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
+- 同模块关联页（D15-new-005）：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fmqyrl）
 
-对照 vlff15：电压 2.1 V；步长 35 B；电流 400 mA；总线 ADC；样本 34 份。 示例 vlff15：校验 0x2EC8；时钟 36 MHz；温度 67 °C；总线 UART；阈值 86 %；步长 43 KB。 对照 vlff15：电压 2.8 V；步长 53 KB；校验 0xEA4A；偏移 0x310C；超时 454 ms；接口 GPIO。 验收 vlff15：重试 6 次，电压 1.9 V，温度 28 °C，时钟 196 MHz，偏移 0xC3C7，步长 49 KB。 提醒 vlff15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「固件与驱动生成」记录不符以官方最新页面为准。 核对 vlff15：记录 D15-deepen-001 的主题为「固件与驱动生成」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+对照 vlff15：电压 2.1 V；步长 35 B；电流 400 mA；总线 ADC；样本 34 份。示例 vlff15：校验 0x2EC8；时钟 36 MHz；温度 67 °C；总线 UART；阈值 86 %；步长 43 KB。对照 vlff15：电压 2.8 V；步长 53 KB；校验 0xEA4A；偏移 0x310C；超时 454 ms；接口 GPIO。验收 vlff15：重试 6 次，电压 1.9 V，温度 28 °C，时钟 196 MHz，偏移 0xC3C7，步长 49 KB。提醒 vlff15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「固件与驱动生成」记录不符以官方最新页面为准。核对 vlff15：记录 D15-deepen-001 的主题为「固件与驱动生成」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：HIL 跟踪与仪器证据](./r06-010-hil-trace.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：Datasheet/参考手册阅读—— 失败案例、复现验证与清单](./r06-deepen-002-datasheet-reading.md)

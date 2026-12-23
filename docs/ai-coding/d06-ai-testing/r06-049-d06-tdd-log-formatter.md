@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：日志格式化 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：日志格式化：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "log"]
+title: "TDD 红绿重构工作流：日志格式化的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：日志格式化：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "log"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：日志格式化 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：日志格式化的先写失败测试、最小实现与重构防回归
 
-复核 oecs21：频率 101 kHz；接口 CAN；掩码 0xCA5B；步长 24 KB。 记录 oecs21：时钟 57 MHz，掩码 0xBCD2，频率 729 kHz，超时 222 ms；主题 TDD 红绿重构工作流：日志格式化。 口径 oecs21：电流 293 mA；电压 1.9 V；校验 0xE4D9；超时 332 ms。
+复核 oecs21：频率 101 kHz；接口 CAN；掩码 0xCA5B；步长 24 KB。记录 oecs21：时钟 57 MHz，掩码 0xBCD2，频率 729 kHz，超时 222 ms；主题 TDD 红绿重构工作流：日志格式化。口径 oecs21：电流 293 mA；电压 1.9 V；校验 0xE4D9；超时 332 ms。
 
 ## 适用范围与核验口径（jrciph）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 oecs21：温度 55 °C；超时 591 ms；接口 ADC；电压 2.6 V；频率 78 kHz；阈值 60 %。 跟踪 oecs21：时钟 197 MHz、样本 27 份、接口 UART、偏移 0xC535。 口径 oecs21：电压 2.8 V、校验 0xA5A3、接口 DMA、电流 432 mA、重试 7 轮、偏移 0x08D4。
+验收 oecs21：温度 55 °C；超时 591 ms；接口 ADC；电压 2.6 V；频率 78 kHz；阈值 60 %。跟踪 oecs21：时钟 197 MHz、样本 27 份、接口 UART、偏移 0xC535。口径 oecs21：电压 2.8 V、校验 0xA5A3、接口 DMA、电流 432 mA、重试 7 轮、偏移 0x08D4。
 
 ## 核心要点（8 条）（jrciph）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k log_formatter` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-049） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-049） |
 
-归档 oecs21：电流 890 mA、接口 SPI、掩码 0xCA5B、步长 11 B、超时 455 ms、偏移 0x08D4。 对照 oecs21：时钟 151 MHz，阈值 65 %，超时 470 ms，电流 461 mA，校验 0xB75F。 对照 oecs21：掩码 0xE9E6；样本 59 组；偏移 0x5BAC；温度 89 °C；校验 0xB75F。
+归档 oecs21：电流 890 mA、接口 SPI、掩码 0xCA5B、步长 11 B、超时 455 ms、偏移 0x08D4。对照 oecs21：时钟 151 MHz，阈值 65 %，超时 470 ms，电流 461 mA，校验 0xB75F。对照 oecs21：掩码 0xE9E6；样本 59 组；偏移 0x5BAC；温度 89 °C；校验 0xB75F。
 
 ```python
 # Red 阶段：日志格式化（D06-new-049）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k log_formatter && git diff --stat
 
 ## 可核验事实清单（10 条）（jrciph）
 
-- **事实 1：** 记录 D06-new-049：日志格式化 使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0101 / 222 ms / 2.3 V / GPIO / E0123 / 核验日期：2026-12-17）（D06-new-049）
+- **事实 1：** 记录 D06-new-049：日志格式化使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0101 / 222 ms / 2.3 V / GPIO / E0123 / 核验日期：2026-12-17）（D06-new-049）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「日志格式化」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C42 / 235 ms / 2.4 V / GPIO / E0126 / 核验日期：2026-12-17）（D06-new-049）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x028E / 8 ms / 2.5 V / UART / E0129 / 核验日期：2026-12-17）（D06-new-049）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0F56 / 21 ms / 2.6 V / SPI / E0132 / 核验日期：2026-12-17）（D06-new-049）
@@ -141,31 +140,35 @@ pytest -q -k log_formatter && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060CE / 64 MHz / 216 ms / 3.3 V / 92% / 270 KB / R06-D06 / E0587 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060CE / 64 MHz / 216 ms / 3.3 V / 92% / 270 KB / E0587 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jrciph）
 
-复核 oecs21：偏移 0x6E05，校验 0xA5A3，样本 105 组，重试 7 轮，温度 33 °C，电流 791 mA。 核对 oecs21：温度 64 °C；时钟 138 MHz；超时 370 ms；步长 28 B；偏移 0xBFF3。 基线 oecs21：掩码 0xE9E6，样本 13 组，偏移 0x5BAC，功率 801 mW，接口 SPI；命令 cargo test -- --nocapture。
+复核 oecs21：偏移 0x6E05，校验 0xA5A3，样本 105 组，重试 7 轮，温度 33 °C，电流 791 mA。核对 oecs21：温度 64 °C；时钟 138 MHz；超时 370 ms；步长 28 B；偏移 0xBFF3。基线 oecs21：掩码 0xE9E6，样本 13 组，偏移 0x5BAC，功率 801 mW，接口 SPI；命令 cargo test -- --nocapture。
 
-口径 oecs21：偏移 0x6E05，超时 251 ms，时钟 49 MHz，接口 CAN，频率 116 kHz。 核对 oecs21：掩码 0xE9E6，阈值 64 %，频率 188 kHz，温度 60 °C，样本 119 条。 配置 oecs21：阈值 56 %，电流 697 mA，频率 323 kHz，时钟 156 MHz，功率 430 mW，接口 GPIO。
+口径 oecs21：偏移 0x6E05，超时 251 ms，时钟 49 MHz，接口 CAN，频率 116 kHz。核对 oecs21：掩码 0xE9E6，阈值 64 %，频率 188 kHz，温度 60 °C，样本 119 条。配置 oecs21：阈值 56 %，电流 697 mA，频率 323 kHz，时钟 156 MHz，功率 430 mW，接口 GPIO。
 
-对照 oecs21：校验 0xB18E，时钟 40 MHz，频率 210 kHz，重试 5 轮。 示例 oecs21：电压 2.4 V；样本 73 组；温度 27 °C；重试 1 轮；偏移 0xBFF3。 样例 oecs21：超时 564 ms，频率 113 kHz，电压 3.0 V，校验 0x9E39，时钟 76 MHz，掩码 0x50EB。 跟踪 oecs21：偏移 0x6E05，超时 102 ms，温度 27 °C，掩码 0xDC43，阈值 70 %。 基线 oecs21：总线 SPI，偏移 0xE1E0，校验 0xE4D9，功率 430 mW，频率 235 kHz。
+对照 oecs21：校验 0xB18E，时钟 40 MHz，频率 210 kHz，重试 5 轮。示例 oecs21：电压 2.4 V；样本 73 组；温度 27 °C；重试 1 轮；偏移 0xBFF3。样例 oecs21：超时 564 ms，频率 113 kHz，电压 3.0 V，校验 0x9E39，时钟 76 MHz，掩码 0x50EB。跟踪 oecs21：偏移 0x6E05，超时 102 ms，温度 27 °C，掩码 0xDC43，阈值 70 %。基线 oecs21：总线 SPI，偏移 0xE1E0，校验 0xE4D9，功率 430 mW，频率 235 kHz。
 
 ## 关联阅读（jrciph）
 
-- R06 配套深化页：[r06-deepen-049-d06-tdd-log-formatter.md](r06-deepen-049-d06-tdd-log-formatter.md)
-- 同模块 R06 关联页（D06-new-106）：[r06-106-d06-embedded-timer-prescaler.md](r06-106-d06-embedded-timer-prescaler.md)
+- 配套深化页：[r06-deepen-049-d06-tdd-log-formatter.md](r06-deepen-049-d06-tdd-log-formatter.md)
+- 同模块关联页（D06-new-106）：[r06-106-d06-embedded-timer-prescaler.md](r06-106-d06-embedded-timer-prescaler.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 usr93：样本 53 条，阈值 86%，超时 331 ms，校验 0x0A5A，I2C 总线 160 MHz，主题 TDD 红绿重构工作流：日志格式化，核验日期 2026-12-17。 记录 usr93：样本 18 条，阈值 60%，超时 368 ms，校验 0x0975，GPIO 总线 204 MHz，主题 TDD 红绿重构工作流：日志格式化，核验日期 2026-12-17。 记录 usr93：样本 60 条，阈值 70%，超时 72 ms，校验 0x01AC，ADC 总线 81 MHz，主题 TDD 红绿重构工作流：日志格式化，核验日期 2026-12-17。
+记录 usr93：样本 53 条，阈值 86%，超时 331 ms，校验 0x0A5A，I2C 总线 160 MHz，主题 TDD 红绿重构工作流：日志格式化，核验日期 2026-12-17。记录 usr93：样本 18 条，阈值 60%，超时 368 ms，校验 0x0975，GPIO 总线 204 MHz，主题 TDD 红绿重构工作流：日志格式化，核验日期 2026-12-17。记录 usr93：样本 60 条，阈值 70%，超时 72 ms，校验 0x01AC，ADC 总线 81 MHz，主题 TDD 红绿重构工作流：日志格式化，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jrciph）
 
-归档 oecs21：接口 SPI、超时 191 ms、重试 1 次、掩码 0xDC43、总线 PWM、电压 3.6 V。 配置 oecs21：重试 5 次；温度 78 °C；接口 PWM；掩码 0xDC43；频率 32 kHz。 口径 oecs21：电压 2.1 V、电流 568 mA、时钟 136 MHz、偏移 0xC535、超时 155 ms。 归档 oecs21：偏移 0x6E05；重试 4 轮；功率 102 mW；校验 0x9E39；接口 GPIO。 提醒 oecs21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：日志格式化」记录不符以官方最新页面为准。 核对 oecs21：记录 D06-new-049 的主题为「TDD 红绿重构工作流：日志格式化」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
+归档 oecs21：接口 SPI、超时 191 ms、重试 1 次、掩码 0xDC43、总线 PWM、电压 3.6 V。配置 oecs21：重试 5 次；温度 78 °C；接口 PWM；掩码 0xDC43；频率 32 kHz。口径 oecs21：电压 2.1 V、电流 568 mA、时钟 136 MHz、偏移 0xC535、超时 155 ms。归档 oecs21：偏移 0x6E05；重试 4 轮；功率 102 mW；校验 0x9E39；接口 GPIO。提醒 oecs21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：日志格式化」记录不符以官方最新页面为准。核对 oecs21：记录 D06-new-049 的主题为「TDD 红绿重构工作流：日志格式化」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：配置校验的先写失败测试、最小实现与重构防回归](./r06-048-d06-tdd-config-validator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：GPIO 驱动的先写失败测试、最小实现与重构防回归](./r06-050-d06-tdd-gpio-driver.md)

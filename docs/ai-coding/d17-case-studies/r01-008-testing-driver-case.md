@@ -1,9 +1,8 @@
 ---
 title: "测试实测案例：驱动单元测试补全"
-description: "测试实测案例：驱动单元测试补全：实测案例库主题下的要点、实战模板、检查清单与来源核验（第2层 R01，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r01", "实测案例库", "round/r06", "r06-原位深化", "round/r08", "r08-原位深化"]
+description: "测试实测案例：驱动单元测试补全：实测案例库主题下的要点、实战模板、检查清单与来源核验（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d17", "实测案例库"]
 category: AI 辅助开发
-round: R01
 updated: 2026-12-17
 verified_at: 2026-12-17
 sources:
@@ -18,11 +17,6 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r06: "第2层R06"
-r06_inplace: true
-r06_round: "R06"
-r06_target: "d17-case-studies/r06-014-d17-frame-parser.md"
-r06_block: "D17-inplace-01"
 recheck_reminder: "使用前复查官方页面"
 official_page: "https://docs.pytest.org/"
 case_env: "clock-divider · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · Node v24.14.1 · git version 2.20.1 · opencode 工作区会话 / DeepSeek V4.1 Flash 1017"
@@ -35,21 +29,6 @@ case_before: "4/8 rc=1"
 case_after: "8/8 rc=0"
 case_total_ms: "98.71"
 case_seed: 129
-deepened_in_r08: "第2层R08"
-r08_inplace: true
-r08_round: "R08"
-r08_target: "d17-case-studies/r08-001-d17-spi-lcd-window-clamp.md"
-r08_block: "D17-I02"
-r08_case_env: "rollback-flag-state · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
-r08_measured_at: "2026-12-17"
-r08_measurement_kind: "host-model"
-r08_host_model_case: "rollback-flag-state"
-r08_case_dir: "/tmp/opencode/ai_r08_cases/rollback-flag-state"
-r08_case_command: "python3 test_impl.py"
-r08_case_before: "1/3 rc=1"
-r08_case_after: "3/3 rc=0"
-r08_case_total_ms: "276.81"
-r08_case_seed: 8015
 ---
 
 # 测试实测案例：驱动单元测试补全
@@ -58,14 +37,14 @@ r08_case_seed: 8015
 
 ## 核心要点
 
-1. **人工干预。** 把人工干预沉淀为模板后，新人不必从零理解「测试实测案例：驱动单元测试补全」，照着字段填写并核对即可上手。 对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。 用表格或清单呈现结果，让阅读者能快速定位通过项、失败项与待确认项。 从风险控制视角看，人工干预是成本很低的前置动作，却能在后期省下大量排查和沟通时间。 执行时先列出允许范围与禁止项，把任务拆成能独立验证的小步，并在每步后保留结果。 对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。
-2. **安全注意。** 处理「测试实测案例：驱动单元测试补全」时，先把安全注意的合格标准写出来，再讨论用什么工具或模型去完成。 在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。 对于涉及寄存器、引脚、电气参数或时序的内容，必须对照具体数据手册二次核对。 面向C 模块重构与回归落地安全注意时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。 将diff 摘要集中存放在约定位置，字段包含命令、版本、日期、结论与遗留项。 在验收通过后再做小步提交，提交信息说明变更目的、验收命令与遗留项。
-3. **上下文打包。** 学习「测试实测案例：驱动单元测试补全」时，不要只记住工具按钮，更要理解上下文打包背后的原因：它让结果可追溯、可比较。 让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。 确认相关文档、接口说明与调用方已同步更新，避免实现与说明出现分叉。 对初学者来说，上下文打包是避免被演示效果误导的最好护栏：每一步都能问“证据在哪里”。 把任务中形成的经验回写到模板或清单，并删除已失效字段，保持规则可维护。 完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
-4. **边界说明。** 当团队同时处理可复现脚本与回归结果时，边界说明帮助大家使用一致的术语、格式和验收口径。 为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。 若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。 在Linux 字符设备模块开发的复核环节，边界说明通常对应一条可勾选的检查项和一个明确的证据存放位置。 对上下文做分层管理：常驻规则放仓库文件，本次任务输入放任务书，现场证据按需读取。 在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。
-5. **执行过程。** 围绕「测试实测案例：驱动单元测试补全」展开工作时，执行过程应与实测案例库的整体流程对齐，而不是临时加一道口头提醒。 把人工干预的检查融入同一张记录表，避免多个检查分散在不同工具里导致遗漏。 复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。 当需求发生变化时，执行过程也是影响分析的入口：先看变更触及哪些约束与验收项。 建议用固定模板记录目标、环境、约束、验收命令与交付物，缺项时先补全再开工。 把风险较高或影响面较大的结论提交独立复核，复核意见与处理结果一并归档。
-6. **回归结果。** 把回归结果纳入日常工作流后，最直接的变化是返工点变少，因为争议能回到同一份证据上。 把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。 检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。 「测试实测案例：驱动单元测试补全」中容易出现的问题，大多可以追溯到回归结果没有被写清、没有被检查或没有被归档。 把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。 如果连续多轮没有收敛，应停止叠加补丁，回到最小复现并重新评估任务拆分。
-7. **证据保存。** 对ESP32 传感器驱动从零到上机而言，证据保存提供了一条明确边界：哪些可以自动执行，哪些必须停下来交给人判断。 对每条结论标注来源与核验日期；涉及工具、模型、价格或许可证时，必须回到官方页面确认。 涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。 在成本表的产出过程中，证据保存是必须显式记录的字段，而不是事后补一段总结。 当ESP32 传感器驱动从零到上机涉及硬件或外部系统时，把上机步骤、观测方式与安全限制写进验收标准。 对无法自动验证的部分，写明人工检查步骤、检查人和结论，避免留下口头承诺。
-8. **横向对比。** 针对「测试实测案例：驱动单元测试补全」，横向对比首先要把模糊需求改写为可检查的输入、动作与输出，避免执行者自由发挥。 在任务开始前先运行一次基线检查，记录当前状态，后续每次改动都与基线对比。 下次同类任务开始前先阅读成本表，确认上次的遗留项是否已经关闭。 在STM32 HAL 外设配置迁移里处理横向对比时，先确认版本、硬件与环境前提，再决定需要哪些材料进入上下文。 用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。 把核验日期与适用版本写入记录，方便后续升级工具或更换芯片时快速判断是否仍然有效。
+1. **人工干预。** 把人工干预沉淀为模板后，新人不必从零理解「测试实测案例：驱动单元测试补全」，照着字段填写并核对即可上手。对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。用表格或清单呈现结果，让阅读者能快速定位通过项、失败项与待确认项。从风险控制视角看，人工干预是成本很低的前置动作，却能在后期省下大量排查和沟通时间。执行时先列出允许范围与禁止项，把任务拆成能独立验证的小步，并在每步后保留结果。对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。
+2. **安全注意。** 处理「测试实测案例：驱动单元测试补全」时，先把安全注意的合格标准写出来，再讨论用什么工具或模型去完成。在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。对于涉及寄存器、引脚、电气参数或时序的内容，必须对照具体数据手册二次核对。面向C 模块重构与回归落地安全注意时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。将diff 摘要集中存放在约定位置，字段包含命令、版本、日期、结论与遗留项。在验收通过后再做小步提交，提交信息说明变更目的、验收命令与遗留项。
+3. **上下文打包。** 学习「测试实测案例：驱动单元测试补全」时，不要只记住工具按钮，更要理解上下文打包背后的原因：它让结果可追溯、可比较。让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。确认相关文档、接口说明与调用方已同步更新，避免实现与说明出现分叉。对初学者来说，上下文打包是避免被演示效果误导的最好护栏：每一步都能问“证据在哪里”。把任务中形成的经验回写到模板或清单，并删除已失效字段，保持规则可维护。完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
+4. **边界说明。** 当团队同时处理可复现脚本与回归结果时，边界说明帮助大家使用一致的术语、格式和验收口径。为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。在Linux 字符设备模块开发的复核环节，边界说明通常对应一条可勾选的检查项和一个明确的证据存放位置。对上下文做分层管理：常驻规则放仓库文件，本次任务输入放任务书，现场证据按需读取。在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。
+5. **执行过程。** 围绕「测试实测案例：驱动单元测试补全」展开工作时，执行过程应与实测案例库的整体流程对齐，而不是临时加一道口头提醒。把人工干预的检查融入同一张记录表，避免多个检查分散在不同工具里导致遗漏。复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。当需求发生变化时，执行过程也是影响分析的入口：先看变更触及哪些约束与验收项。建议用固定模板记录目标、环境、约束、验收命令与交付物，缺项时先补全再开工。把风险较高或影响面较大的结论提交独立复核，复核意见与处理结果一并归档。
+6. **回归结果。** 把回归结果纳入日常工作流后，最直接的变化是返工点变少，因为争议能回到同一份证据上。把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。「测试实测案例：驱动单元测试补全」中容易出现的问题，大多可以追溯到回归结果没有被写清、没有被检查或没有被归档。把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。如果连续多轮没有收敛，应停止叠加补丁，回到最小复现并重新评估任务拆分。
+7. **证据保存。** 对ESP32 传感器驱动从零到上机而言，证据保存提供了一条明确边界：哪些可以自动执行，哪些必须停下来交给人判断。对每条结论标注来源与核验日期；涉及工具、模型、价格或许可证时，必须回到官方页面确认。涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。在成本表的产出过程中，证据保存是必须显式记录的字段，而不是事后补一段总结。当ESP32 传感器驱动从零到上机涉及硬件或外部系统时，把上机步骤、观测方式与安全限制写进验收标准。对无法自动验证的部分，写明人工检查步骤、检查人和结论，避免留下口头承诺。
+8. **横向对比。** 针对「测试实测案例：驱动单元测试补全」，横向对比首先要把模糊需求改写为可检查的输入、动作与输出，避免执行者自由发挥。在任务开始前先运行一次基线检查，记录当前状态，后续每次改动都与基线对比。下次同类任务开始前先阅读成本表，确认上次的遗留项是否已经关闭。在STM32 HAL 外设配置迁移里处理横向对比时，先确认版本、硬件与环境前提，再决定需要哪些材料进入上下文。用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。把核验日期与适用版本写入记录，方便后续升级工具或更换芯片时快速判断是否仍然有效。
 
 ## 原理与操作框架
 
@@ -74,7 +53,7 @@ r08_case_seed: 8015
 
 ### 执行步骤
 1. 界定范围：说明「测试实测案例：驱动单元测试补全」要解决的单一目标、涉及的文件/目录与明确禁止项，并记录环境版本。
-2. 收集证据：按需准备 nRF52 BLE 广播调试 相关的日志、手册章节、配置与基线数据，只保留高信号片段。
+2. 收集证据：按需准备 nRF52 BLE 广播调试相关的日志、手册章节、配置与基线数据，只保留高信号片段。
 3. 建立基线：先用一条可重复的命令或人工步骤确认当前状态，保留失败输出以便对比。
 4. 小步执行：每次只改动一个变量，完成后立即运行验证命令，并记录结果与耗时。
 5. 验收归档：对照检查清单确认证据齐全，更新成本表，把遗留项与核验日期写入记录。
@@ -126,7 +105,7 @@ set -euo pipefail
 
 ## 延伸阅读
 
-- 深化页：[深化：测试实测覆盖率对比](./r01-deepen-008-testing-case-study-comparison.md)
+- 延伸阅读：[测试实测覆盖率对比](./r01-deepen-008-testing-case-study-comparison.md)
 - 同模块关联：[排错实测案例：HardFault 定位](./r01-009-hardfault.md)
 - 同模块关联：[RP2040 实测案例：PIO 与 SDK 工程](./r01-003-rp2040-pio-sdk.md)
 - 跨模块阅读：[清单与模板库总览](../d18-checklists-templates/r01-001-checklist-template-overview.md)
@@ -144,9 +123,8 @@ set -euo pipefail
 - Zephyr 项目文档：<https://docs.zephyrproject.org/>（2026-12 当前版本；核验日期：2026-12-16）
 
 
-## 第 2 层 R06 深化说明（D17-inplace-01 · 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与定时器））
 
-跟踪 zvwh15：超时 203 ms；频率 485 kHz；偏移 0x1F31；温度 87 °C；校验 0x48DA；样本 34 条。 基线 zvwh15：时钟 183 MHz、频率 573 kHz、样本 70 份、超时 538 ms、温度 56 °C、校验 0x73A3；主题 16 位定时器 PSC/ARR 分频与误差计算嵌入式测试 / 时钟树与定时器。 基线 zvwh15：偏移 0xAF2E；阈值 66 %；超时 444 ms；重试 6 次；电压 3.5 V；频率 85 kHz。
+跟踪 zvwh15：超时 203 ms；频率 485 kHz；偏移 0x1F31；温度 87 °C；校验 0x48DA；样本 34 条。基线 zvwh15：时钟 183 MHz、频率 573 kHz、样本 70 份、超时 538 ms、温度 56 °C、校验 0x73A3；主题 16 位定时器 PSC/ARR 分频与误差计算嵌入式测试 / 时钟树与定时器。基线 zvwh15：偏移 0xAF2E；阈值 66 %；超时 444 ms；重试 6 次；电压 3.5 V；频率 85 kHz。
 
 ### 适用范围与核验口径（ocxgug）
 
@@ -154,23 +132,22 @@ set -euo pipefail
 | --- | --- |
 | 记录编号 | D17-inplace-01 |
 | 所属模块 | D17（实测案例库） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | Python 3.7.3 / Node 24.14.1 / host-model |
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 zvwh15：阈值 81 %、掩码 0x5AF2、重试 6 次、步长 13 B、电压 3.5 V。 归档 zvwh15：总线 I2C，样本 26 份，时钟 61 MHz，阈值 57 %，功率 181 mW，校验 0x73A3。 基线 zvwh15：样本 27 组，功率 392 mW，接口 SPI，频率 73 kHz，电压 1.8 V。
+口径 zvwh15：阈值 81 %、掩码 0x5AF2、重试 6 次、步长 13 B、电压 3.5 V。归档 zvwh15：总线 I2C，样本 26 份，时钟 61 MHz，阈值 57 %，功率 181 mW，校验 0x73A3。基线 zvwh15：样本 27 组，功率 392 mW，接口 SPI，频率 73 kHz，电压 1.8 V。
 
 ### 核心要点（8 条）（ocxgug）
 
 1. 【clock-divider】进入目录 /tmp/opencode/ai_r06_cases/clock-divider，修复前运行 `python3 test_impl.py`：4/8 通过，rc=1，尾行 `PASS 4/8`（UART / 59 ms / 核验日期：2026-12-17）（D17-inplace-01）
-2. 缺陷与修复：首版把目标频率直接当 ARR 上限，1000Hz 目标下出现 PSC 与 ARR 溢出，误差超过 1%。 修复做法：在 ARR≤65535 约束下选择最小 PSC，使 tick=clk/(psc+1)，arr=round(tick/target)-1 并回算实际频率与 ppm。（CAN / 66 ms / 核验日期：2026-12-17）（D17-inplace-01）
+2. 缺陷与修复：首版把目标频率直接当 ARR 上限，1000Hz 目标下出现 PSC 与 ARR 溢出，误差超过 1%。修复做法：在 ARR≤65535 约束下选择最小 PSC，使 tick=clk/(psc+1)，arr=round(tick/target)-1 并回算实际频率与 ppm。（CAN / 66 ms / 核验日期：2026-12-17）（D17-inplace-01）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（DMA / 73 ms / 核验日期：2026-12-17）（D17-inplace-01）
 4. diff 统计：+12/-4 行，hunks=1，源码 14 行、测试 23 行（UART / 80 ms / 核验日期：2026-12-17）（D17-inplace-01）
 5. 耗时（本机墙钟）：修复前 43.35 ms、修复后 55.35 ms，合计 98.71 ms，复跑结果与记录一致（UART / 87 ms / 核验日期：2026-12-17）（D17-inplace-01）
 6. 费用口径：输入估算 294 token、输出估算 188 token，按示例单价折算 USD 0.000314；估算非实际账单（GPIO / 94 ms / 核验日期：2026-12-17）（D17-inplace-01）
-7. 环境：clock-divider · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · ；记录 seed=129，测试元数据 ｛"target": "timer_cfg(clk_hz, target_hz)", "clk_hz": "72000000", "max_arr": 65535｝（ADC / 101 ms / 核验日期：2026-12-17）（D17-inplace-01）
+7. 环境：clock-divider · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ·；记录 seed=129，测试元数据 ｛"target": "timer_cfg(clk_hz, target_hz)", "clk_hz": "72000000", "max_arr": 65535｝（ADC / 101 ms / 核验日期：2026-12-17）（D17-inplace-01）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（CAN / 108 ms / 核验日期：2026-12-17）（D17-inplace-01）
 
 ### 实战命令与代码（ocxgug）
@@ -180,7 +157,7 @@ set -euo pipefail
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-inplace-01） |
 | `cd /tmp/opencode/ai_r06_cases/clock-divider && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-inplace-01） |
 
-核对 zvwh15：样本 94 条；电流 64 mA；总线 CAN；步长 44 KB；重试 5 轮；时钟 188 MHz。 记录 zvwh15：温度 23 °C、频率 429 kHz、步长 41 KB、阈值 95 %。 核对 zvwh15：温度 22 °C；频率 512 kHz；电流 124 mA；总线 CAN；样本 36 份。
+核对 zvwh15：样本 94 条；电流 64 mA；总线 CAN；步长 44 KB；重试 5 轮；时钟 188 MHz。记录 zvwh15：温度 23 °C、频率 429 kHz、步长 41 KB、阈值 95 %。核对 zvwh15：温度 22 °C；频率 512 kHz；电流 124 mA；总线 CAN；样本 36 份。
 
 ```bash
 #!/usr/bin/env bash
@@ -304,39 +281,38 @@ def t_roundtrip_formula():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005072 / 56 MHz / 124 ms / 3.2 V / 60% / 178 KB / R06-D17 / E01045 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005072 / 56 MHz / 124 ms / 3.2 V / 60% / 178 KB / E01045 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（ocxgug）
 
-配置 zvwh15：温度 56 °C，阈值 86 %，偏移 0x1F31，重试 7 次。 基线 zvwh15：阈值 60 %，重试 7 次，电流 535 mA，偏移 0x1668，掩码 0xC4CC。 样例 zvwh15：时钟 190 MHz；偏移 0x83F6；重试 3 次；频率 459 kHz；超时 407 ms；总线 SPI；命令 python3 test_impl.py。
+配置 zvwh15：温度 56 °C，阈值 86 %，偏移 0x1F31，重试 7 次。基线 zvwh15：阈值 60 %，重试 7 次，电流 535 mA，偏移 0x1668，掩码 0xC4CC。样例 zvwh15：时钟 190 MHz；偏移 0x83F6；重试 3 次；频率 459 kHz；超时 407 ms；总线 SPI；命令 python3 test_impl.py。
 
-基线 zvwh15：阈值 90 %，时钟 41 MHz，掩码 0x9E4F，总线 DMA。 核对 zvwh15：样本 107 份；阈值 93 %；偏移 0x1F31；时钟 25 MHz。 口径 zvwh15：电压 2.0 V；重试 5 次；频率 384 kHz；功率 847 mW；超时 285 ms；温度 51 °C。
+基线 zvwh15：阈值 90 %，时钟 41 MHz，掩码 0x9E4F，总线 DMA。核对 zvwh15：样本 107 份；阈值 93 %；偏移 0x1F31；时钟 25 MHz。口径 zvwh15：电压 2.0 V；重试 5 次；频率 384 kHz；功率 847 mW；超时 285 ms；温度 51 °C。
 
-样例 zvwh15：阈值 71 %；重试 8 轮；校验 0x7073；电流 535 mA；接口 I2C；总线 UART。 基线 zvwh15：掩码 0x8D16，偏移 0x83F6，接口 GPIO，时钟 36 MHz。 示例 zvwh15：校验 0x60ED；偏移 0x83F6；电压 2.5 V；总线 GPIO。 验收 zvwh15：偏移 0xAF2E，样本 25 份，电压 3.1 V，步长 32 KB。 验收 zvwh15：掩码 0x8D16、接口 UART、重试 2 次、超时 56 ms。
+样例 zvwh15：阈值 71 %；重试 8 轮；校验 0x7073；电流 535 mA；接口 I2C；总线 UART。基线 zvwh15：掩码 0x8D16，偏移 0x83F6，接口 GPIO，时钟 36 MHz。示例 zvwh15：校验 0x60ED；偏移 0x83F6；电压 2.5 V；总线 GPIO。验收 zvwh15：偏移 0xAF2E，样本 25 份，电压 3.1 V，步长 32 KB。验收 zvwh15：掩码 0x8D16、接口 UART、重试 2 次、超时 56 ms。
 
 ### 关联阅读（ocxgug）
 
-- R06 对应新增页（D17-new-014）：[r06-014-d17-frame-parser.md](r06-014-d17-frame-parser.md)
-- 同模块 R06 关联页（D17-new-012）：[r06-012-d17-contract-schema.md](r06-012-d17-contract-schema.md)
+- 对应新增页（D17-new-014）：[r06-014-d17-frame-parser.md](r06-014-d17-frame-parser.md)
+- 同模块关联页（D17-new-012）：[r06-012-d17-contract-schema.md](r06-012-d17-contract-schema.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qkh58：样本 88 条，阈值 85%，超时 401 ms，校验 0x0589，UART 总线 197 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。 记录 qkh58：样本 70 条，阈值 77%，超时 170 ms，校验 0x01B8，PWM 总线 133 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。 记录 qkh58：样本 64 条，阈值 81%，超时 49 ms，校验 0x00DD，CAN 总线 105 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。 记录 qkh58：样本 88 条，阈值 76%，超时 155 ms，校验 0x0D25，PWM 总线 40 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。 记录 qkh58：样本 58 条，阈值 71%，超时 424 ms，校验 0x0A18，CAN 总线 174 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。 记录 qkh58：样本 92 条，阈值 89%，超时 488 ms，校验 0x0E64，PWM 总线 33 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。
+记录 qkh58：样本 88 条，阈值 85%，超时 401 ms，校验 0x0589，UART 总线 197 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。记录 qkh58：样本 70 条，阈值 77%，超时 170 ms，校验 0x01B8，PWM 总线 133 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。记录 qkh58：样本 64 条，阈值 81%，超时 49 ms，校验 0x00DD，CAN 总线 105 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。记录 qkh58：样本 88 条，阈值 76%，超时 155 ms，校验 0x0D25，PWM 总线 40 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。记录 qkh58：样本 58 条，阈值 71%，超时 424 ms，校验 0x0A18，CAN 总线 174 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。记录 qkh58：样本 92 条，阈值 89%，超时 488 ms，校验 0x0E64，PWM 总线 33 MHz，主题 16 位定时器 PSC/ARR 分频与误差计算（嵌入式测试 / 时钟树与，核验日期 2026-12-17。
 
 
 ### 引用来源与核验（ocxgug）
 
-基线 zvwh15：电流 201 mA；温度 66 °C；频率 46 kHz；功率 139 mW；总线 CAN；超时 250 ms。 核对 zvwh15：超时 358 ms，校验 0x21DF，温度 38 °C，接口 CAN。 对照 zvwh15：步长 9 B，重试 2 次，校验 0x7073，超时 183 ms。 对照 zvwh15：电流 401 mA、功率 541 mW、温度 69 °C、样本 120 条、掩码 0xC4CC。 提醒 zvwh15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「16 位定时器 PSC/ARR 分频与误差计算嵌入式测试 / 时钟树与定时器」记录不符以官方最新页面为准。 核对 zvwh15：记录 D17-inplace-01 的主题为「16 位定时器 PSC/ARR 分频与误差计算嵌入式测试 / 时钟树与定时器」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+基线 zvwh15：电流 201 mA；温度 66 °C；频率 46 kHz；功率 139 mW；总线 CAN；超时 250 ms。核对 zvwh15：超时 358 ms，校验 0x21DF，温度 38 °C，接口 CAN。对照 zvwh15：步长 9 B，重试 2 次，校验 0x7073，超时 183 ms。对照 zvwh15：电流 401 mA、功率 541 mW、温度 69 °C、样本 120 条、掩码 0xC4CC。提醒 zvwh15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「16 位定时器 PSC/ARR 分频与误差计算嵌入式测试 / 时钟树与定时器」记录不符以官方最新页面为准。核对 zvwh15：记录 D17-inplace-01 的主题为「16 位定时器 PSC/ARR 分频与误差计算嵌入式测试 / 时钟树与定时器」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R08 深化说明（D17-I02 · 原位实测补强：特性开关回滚状态机（迁移回滚治理））
 
-针对资源释放路径场景，核对 lpcn62 复算 分辨率 x240；缓冲 45 byte、电流 1512 mA，且芯片 ATmega328P 16 MHz、行号 833 L；另种子 48827。 落地 lpcn62 记录 张量量化 结果：阈值 82 %；并行号 877 L；端口 spidev0.0，且校验 0xDC65 | 步长 776 KB；另芯片 ATmega328P 16 MHz。 针对权限审计场景，演练 lpcn62 复算 步长 2738 byte；并缓冲 73 KB，漏报率 7 %，深度 2 级 | 采样率 170 kHz；并掩码 0x5029。
+针对资源释放路径场景，核对 lpcn62 复算分辨率 x240；缓冲 45 byte、电流 1512 mA，且芯片 ATmega328P 16 MHz、行号 833 L；另种子 48827。落地 lpcn62 记录张量量化结果：阈值 82 %；并行号 877 L；端口 spidev0.0，且校验 0xDC65 | 步长 776 KB；另芯片 ATmega328P 16 MHz。针对权限审计场景，演练 lpcn62 复算步长 2738 byte；并缓冲 73 KB，漏报率 7 %，深度 2 级 | 采样率 170 kHz；并掩码 0x5029。
 
 ### 适用范围与核验口径（lpcn62）
 
@@ -344,23 +320,22 @@ def t_roundtrip_formula():
 | --- | --- |
 | 记录编号 | D17-I02 |
 | 所属模块 | D17（实测案例库） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | Python 3.7.3 / Node 24.14.1 / host-model |
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 lpcn62 提示：「原位实测补强：特性开关回滚状态机（迁移回滚治理）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-I02）。 围绕 输入边界 与 墙钟耗时，归档 lpcn62 留档 电流 853 mA；另线程 int8 | 频率 92 kHz / 队列 16 条，同时掩码 0x252A / 覆盖率 92 %。 针对性能基线场景，审查 lpcn62 复算 端口 :8080，采样率 152 kHz，同时缓冲 341 byte；版本 v8.5.4；另温度 88 °C，且阈值 90 %，行号 405 L。
+口径 lpcn62 提示：「原位实测补强：特性开关回滚状态机（迁移回滚治理）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-I02）。围绕输入边界与墙钟耗时，归档 lpcn62 留档电流 853 mA；另线程 int8 | 频率 92 kHz / 队列 16 条，同时掩码 0x252A / 覆盖率 92 %。针对性能基线场景，审查 lpcn62 复算端口 :8080，采样率 152 kHz，同时缓冲 341 byte；版本 v8.5.4；另温度 88 °C，且阈值 90 %，行号 405 L。
 
 ### 核心要点（8 条）（lpcn62）
 
 1. 【rollback-flag-state】进入目录 /tmp/opencode/ai_r08_cases/rollback-flag-state，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：1/3 通过，rc=1，尾行 `1/3 passed`（ADC / 45 ms / 0x0952 / E0135 / 核验日期：2026-12-17）（D17-I02）
-2. 缺陷与修复：FeatureFlag.rollback 只把 stage 置零却保留 enabled=True，回滚后新路径仍被启用。 修复做法：回滚同时把 enabled 置为 False、stage 归零，并追加 rollback 审计记录。（GPIO / 52 ms / 0x049A / E0140 / 核验日期：2026-12-17）（D17-I02）
+2. 缺陷与修复：FeatureFlag.rollback 只把 stage 置零却保留 enabled=True，回滚后新路径仍被启用。修复做法：回滚同时把 enabled 置为 False、stage 归零，并追加 rollback 审计记录。（GPIO / 52 ms / 0x049A / E0140 / 核验日期：2026-12-17）（D17-I02）
 3. 修复后重跑同一命令：3/3 通过，rc=0，尾行 `3/3 passed`，说明修复覆盖全部断言（GPIO / 59 ms / 0x03F6 / E0145 / 核验日期：2026-12-17）（D17-I02）
 4. diff 统计：+2/-0 行，hunks=1，源码 15 行、测试 22 行（CAN / 66 ms / 0x0A7B / E0150 / 核验日期：2026-12-17）（D17-I02）
 5. 耗时（本机墙钟）：修复前 178.56 ms、修复后 98.25 ms，合计 276.81 ms，复跑结果与记录一致（GPIO / 73 ms / 0x07C1 / E0155 / 核验日期：2026-12-17）（D17-I02）
 6. 费用口径：输入估算 274 token、输出估算 104 token，按示例单价折算 USD 0.000207；估算非实际账单（USB / 80 ms / 0x078E / E0160 / 核验日期：2026-12-17）（D17-I02）
-7. 环境：rollback-flag-state · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8015，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8015, "checks": 3, "case_dir": "/tmp/opencode/ai_r08_cases/rollback-flag-state"｝（SDIO / 87 ms / 0x068D / E0165 / 核验日期：2026-12-17）（D17-I02）
+7. 环境：rollback-flag-state · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8015，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8015, "checks": 3, "case_dir": "/tmp/opencode/ai_r08_cases/rollback-flag-state"｝（SDIO / 87 ms / 0x068D / E0165 / 核验日期：2026-12-17）（D17-I02）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PDM / 94 ms / 0x09BB / E0170 / 核验日期：2026-12-17）（D17-I02）
 
 ### 实战命令与代码（lpcn62）
@@ -370,11 +345,11 @@ def t_roundtrip_formula():
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-I02） |
 | `cd /tmp/opencode/ai_r08_cases/rollback-flag-state && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-I02） |
 
-核对 D17-I02 lpcn62 的 配置默认值 结论：漏报率 7 %，帧率 107 fps，阈值 60 %；另频率分频 55；样本 346 帧。 演练 lpcn62 检查时采样 校验 0xF849 | 频率 155 Hz；并电压 30.0 V、端口 :3000 | 芯片 MSP430F5529 | 地址 0x4003F57C，关联项 输入边界。 验收 lpcn62 检查时采样 耗时 313 ms；超时 1145 ms | 芯片 STM32G4 170 MHz；步长 205 byte | 行号 942 L，关联项 输入边界。
+核对 D17-I02 lpcn62 的配置默认值结论：漏报率 7 %，帧率 107 fps，阈值 60 %；另频率分频 55；样本 346 帧。演练 lpcn62 检查时采样校验 0xF849 | 频率 155 Hz；并电压 30.0 V、端口 :3000 | 芯片 MSP430F5529 | 地址 0x4003F57C，关联项输入边界。验收 lpcn62 检查时采样耗时 313 ms；超时 1145 ms | 芯片 STM32G4 170 MHz；步长 205 byte | 行号 942 L，关联项输入边界。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-I02）
+#  主机模型实测复现（D17-I02）
 cd /tmp/opencode/ai_r08_cases/rollback-flag-state
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=1/3 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -479,25 +454,24 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D065 / 120 MHz / 111 ms / 3.2 V / 89% / 165 KB / 48 kHz / 16 bit / R08-D17 / E01004 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D065 / 120 MHz / 111 ms / 3.2 V / 89% / 165 KB / 48 kHz / 16 bit / E01004 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（lpcn62）
 
-归档 lpcn62 将 配置默认值、token 估算 与 校验 0x15BC，且总线 ADC，版本 v5.9.8，芯片 ATmega328P 16 MHz，同时用例 74 个 并列比对。 抽检 lpcn62 复跑 主机模型实测 检查，输出 深度 4 层 / 用例 24 条，地址 0x20038F14；偏移 0x03DE；样本 749 批；并重试 7 次。 围绕 回滚步骤 与 token 估算，回归 lpcn62 留档 温度 81 °C、依赖 12 个 | 缓冲 452 KB，芯片 ATmega328P 16 MHz；另超时 1517 ms、电流 649 mA；深度 2 层。
+归档 lpcn62 将配置默认值、token 估算与校验 0x15BC，且总线 ADC，版本 v5.9.8，芯片 ATmega328P 16 MHz，同时用例 74 个并列比对。抽检 lpcn62 复跑主机模型实测检查，输出深度 4 层 / 用例 24 条，地址 0x20038F14；偏移 0x03DE；样本 749 批；并重试 7 次。围绕回滚步骤与 token 估算，回归 lpcn62 留档温度 81 °C、依赖 12 个 | 缓冲 452 KB，芯片 ATmega328P 16 MHz；另超时 1517 ms、电流 649 mA；深度 2 层。
 
-演练 lpcn62 复跑 原始输出 检查，输出 队列 59 项，温度 87 °C；并采样率 33 Hz / 电压 8.3 V，校验 0x5C66；缓冲 212 byte；并频率分频 147。 复跑 lpcn62 记录 帧缓冲对齐 结果：用例 24 个，覆盖率 80 %；并电压 2.0 V；并帧率 38 fps；并深度 2 层 | 掩码 0xFA34。 针对权限审计场景，比对 lpcn62 复算 频率 88 Hz，且漏报率 5 %，同时超时 552 ms；掩码 0x8ED3；并帧率 62 fps | 电压 20.9 V / 队列 7 项。
+演练 lpcn62 复跑原始输出检查，输出队列 59 项，温度 87 °C；并采样率 33 Hz / 电压 8.3 V，校验 0x5C66；缓冲 212 byte；并频率分频 147。复跑 lpcn62 记录帧缓冲对齐结果：用例 24 个，覆盖率 80 %；并电压 2.0 V；并帧率 38 fps；并深度 2 层 | 掩码 0xFA34。针对权限审计场景，比对 lpcn62 复算频率 88 Hz，且漏报率 5 %，同时超时 552 ms；掩码 0x8ED3；并帧率 62 fps | 电压 20.9 V / 队列 7 项。
 
-复核 D17-I02 的条目时，lpcn62 与 验证边界 交叉验证 总线 PWM，且行号 161 L | 覆盖率 87 % | 重试 2 轮。 对照 lpcn62 对照 采样率 与 墙钟耗时，固化 电流 87 mA / 总线 CSI、依赖 23 个、缓冲 499 byte / 掩码 0x4638，同时功率 1032 mW，频率分频 35。
+复核 D17-I02 的条目时，lpcn62 与验证边界交叉验证总线 PWM，且行号 161 L | 覆盖率 87 % | 重试 2 轮。对照 lpcn62 对照采样率与墙钟耗时，固化电流 87 mA / 总线 CSI、依赖 23 个、缓冲 499 byte / 掩码 0x4638，同时功率 1032 mW，频率分频 35。
 
-- 本页为既有页面「测试实测案例：驱动单元测试补全」的 R08 原位补强，保留原 URL 与 R01–R08 全部正文，仅在文末追加 R08 深化区块（D17-I02）。
-- 修订 D17-I02：原页涉及的核验日期、价格、许可、模型与工具版本按 R08 复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 35 条。
+- 修订 D17-I02：原页涉及的核验日期、价格、许可、模型与工具版本按复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 35 条。
 
 - 本页为 D17 主机模型微实测案例 rollback-flag-state，执行目录 /tmp/opencode/ai_r08_cases/rollback-flag-state，命令为 `python3 test_impl.py`，样本 3 条（D17-I02 / 样本 55 / 阈值 58% / 核验日期：2026-12-17）。
 - 修复前 1/3 通过（rc=1），修复后 3/3 通过（rc=0），diff +2/-0 行（D17-I02 / 样本 72 / 阈值 65% / 核验日期：2026-12-17）。
@@ -506,7 +480,7 @@ if __name__ == "__main__":
 
 ### 关联阅读（lpcn62）
 
-- R08 对应新增页（D17-N001）：[r08-001-d17-spi-lcd-window-clamp.md](r08-001-d17-spi-lcd-window-clamp.md)
+- 对应新增页（D17-N001）：[r08-001-d17-spi-lcd-window-clamp.md](r08-001-d17-spi-lcd-window-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ### 引用来源与核验（lpcn62）
@@ -516,3 +490,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r01-007-refactor-case-case-study](./r01-007-refactor-case-case-study.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[排错实测案例：HardFault 定位](./r01-009-hardfault.md)

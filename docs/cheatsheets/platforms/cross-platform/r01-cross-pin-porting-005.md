@@ -1,15 +1,13 @@
 ---
-title: "跨平台引脚复用与电气 移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 · R01-005）"
-description: "跨平台引脚复用与电气 移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设；适用 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 与 各平台数据手册 Pin Definitions 章节。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台引脚复用与电气移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）"
+description: "跨平台引脚复用与电气移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设；适用 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 与各平台数据手册 Pin Definitions 章节。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台引脚复用与电气 / ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 / 各平台数据手册 Pin Definitions 章节"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台引脚复用与电气 移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 · R01-005）
+# 跨平台引脚复用与电气移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）
 
-> **适用型号/版本**：跨平台引脚复用与电气（代表型号：ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）｜ **SDK/工具链**：各平台数据手册 Pin Definitions 章节 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台引脚复用与电气（代表型号：ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）｜ **SDK/工具链**：各平台数据手册 Pin Definitions 章节 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 5. **回归验证与验收**：源（nRF52）源平台基线：nRF52；目标（STM32F4）目标平台：STM32F4；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 6. **工具链构建** — nRF52 侧：nRF52：`west --version && nrfutil version && arm-none-eabi-gcc --version`；STM32F4 侧：STM32F4：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；从 nRF52 迁到 STM32F4 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 7. **UART/I2C/SPI 外设参数**：源（nRF52）nRF52 外设示例：GPIO（OUT / OUTSET / OUTCLR / IN / DIR / DIRSET / DIRCLR / PIN_CNF[n] / LATCH）；UARTE（EasyDMA）（ENABLE / PSEL.RXD/TXD/CTS/RTS / BAUDRATE / RXD.PTR/MAXCNT / TXD.PTR/MAXCNT / EVENTS_RXDRDY）；目标（STM32F4）STM32F4 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
-8. **GPIO 与外设 API** — nRF52 侧：nRF5 SDK：nRF5 SDK: nrf_gpio_cfg_output(pin); nrf_gpio_pin_set/clear/toggle(pin)；STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 nRF52 迁到 STM32F4 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+8. **GPIO 与外设 API** — nRF52 侧：nRF5 SDK：nRF5 SDK: nrf_gpio_cfg_output(pin); nrf_gpio_pin_set/clear/toggle(pin)；STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；从 nRF52 迁到 STM32F4 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 9. **错误码与诊断**：源（nRF52）nRF52 示例：west: error: board 'nrf52840dk' not found / board target 错误；目标（STM32F4）STM32F4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 10. **电气与逻辑电平** — nRF52 侧：nRF52：1.7–5.5V 供电（USB 5V 经稳压）；GPIO 3.3V 逻辑非 5V 容忍；STM32F4 侧：STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；从 nRF52 迁到 STM32F4 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
 11. **量产与恢复路径**：源（nRF52）源平台：nRF52；目标（STM32F4）目标平台：STM32F4；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
@@ -76,13 +74,13 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 跨平台引脚复用与电气「从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立跨平台引脚复用与电气「从 nRF52 迁到 STM32F4：ADC/PWM 模拟外设」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
-- 易错点：**外设寄存器模型**：源（nRF52）源外设示例：GPIO（OUT / OUTSET / OUTCLR / IN / DIR / DIRSET / DIRCLR / PIN_CNF[n] / LATCH）；UARTE（EasyDMA）（ENABLE / PSEL.RXD/TXD/CTS/RTS / BAUDRATE 。
+- 易错点：**外设寄存器模型**：源（nRF52）源外设示例：GPIO（OUT / OUTSET / OUTCLR / IN / DIR / DIRSET / DIRCLR / PIN_CNF[n] / LATCH）；UARTE（EasyDMA）（ENABLE / PSEL.RXD/TXD/CTS/RTS / BAUDRATE。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台引脚复用与电气 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台引脚复用与电气对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 nRF52 迁到 STM32F4）
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-pin-porting-004](./r01-cross-pin-porting-004.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（](./r01-cross-pin-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（E](./r01-cross-pin-porting-006.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/spidev 测试命令（ESP32-C3 ↔ RP2040 · R03-002）"
-description: "ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/spidev 测试命令；适用 ESP32-C3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/spidev 测试命令（ESP32-C3 ↔ RP2040）"
+description: "ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/spidev 测试命令；适用 ESP32-C3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-porting"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ RP2040 / ESP32-C3 ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/spidev 测试命令（ESP32-C3 ↔ RP2040 · R03-002）
+# 跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/spidev 测试命令（ESP32-C3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-C3 ↔ RP2040（代表：ESP32-C3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-C3 ↔ RP2040（代表：ESP32-C3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,18 +54,18 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 设备树/spidev 测试命令） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x | R03-002 焦点: RP2040：GPIO10–GPIO13（SPI1）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 设备树/spidev 测试命令） | `openocd -f board/esp32c3-builtin.cfg` | ESP-IDF v5.5.x | R03-002 焦点: RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 设备树/spidev 测试命令） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x | R03-002 焦点: RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 设备树/spidev 测试命令） | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | ESP-IDF v5.5.x | R03-002 焦点: ESP32-C3：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 设备树/spidev 测试命令） | `ninja -C build` | ESP-IDF v5.5.x | R03-002 焦点: ESP32-C3：GPIO11–GPIO17（SPI Flash 占用）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 设备树/spidev 测试命令） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x | 焦点: RP2040：GPIO10–GPIO13（SPI1）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 设备树/spidev 测试命令） | `openocd -f board/esp32c3-builtin.cfg` | ESP-IDF v5.5.x | 焦点: RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 设备树/spidev 测试命令） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x | 焦点: RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 设备树/spidev 测试命令） | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 设备树/spidev 测试命令） | `ninja -C build` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO11–GPIO17（SPI Flash 占用）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# R03-002 · ESP32-C3 · SPI 工具链 | 核验日期 2026-12-16
+#  · ESP32-C3 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
@@ -75,13 +73,13 @@ idf.py --version
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R03-002 SPI done'
+echo 'verify  SPI done'
 ```
 
 ### RP2040 侧片段
 
 ```bash
-# R03-002 · RP2040 · SPI 工具链 | 核验日期 2026-12-16
+#  · RP2040 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
 minicom -D /dev/ttyACM0 -b 115200
@@ -89,18 +87,18 @@ cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
-echo 'verify R03-002 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「SPI 设备树/spidev 测试命令」时，把 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 作为入口、arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作为交叉排查项，按对照表与代码片段做最小测试。 本表为跨平台对照，涉及 ESP32-C3 与 RP2040；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「SPI 设备树/spidev 测试命令」时，把 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 作为入口、arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作为交叉排查项，按对照表与代码片段做最小测试。本表为跨平台对照，涉及 ESP32-C3 与 RP2040；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理）。
 - RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF。
-- RP2040：spi_init() 时钟超过从机上限（Flash 高发 40–80 MHz，屏常 10–40 MHz）。
+- RP2040：spi_init 时钟超过从机上限（Flash 高发 40–80 MHz，屏常 10–40 MHz）。
 - 电气边界：ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V），焦点 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
@@ -108,54 +106,54 @@ echo 'verify R03-002 SPI done'
 
 - 本页为跨平台对照，涉及 ESP32-C3 与 RP2040；迁移前先比对本表「SPI 设备树/spidev 测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ RP2040）：围绕「SPI 设备树/spidev 测试命令」在 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 上搭建最小复验，记录 `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` 的输出，并复核 `RP2040：SPI_SSPCR1` 的读回值。
-- 任务 B：以 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作交叉排查，对照 `RP2040：SPI_SSPDR` 与 `RP2040：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作交叉排查，对照 `RP2040：SPI_SSPDR` 与 `RP2040：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误）」边界场景，按本页定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-C3 ↔ RP2040 | ESP32-C3 ↔ RP2040
+#  复核命令单 | ESP32-C3 ↔ RP2040 | ESP32-C3 ↔ RP2040
 # 主题: SPI 设备树/spidev 测试命令 | 总线: SPI | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0）；ESP32-C3：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2） | openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg / arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 复用与电平核对 | R03-002-P309 |
-| 寄存器与标志 | RP2040：SPI_SSPCPSR / ESP32-C3：SPI_CLKDIV_REG | 示例地址 0x3D；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-002-R555 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T704 |
-| 错误注入与恢复 | ESP32-C3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 47 ms；清标志后重试并记录波形 | R03-002-E889 |
-| 复核命令与证据 | `idf.py --version` | ESP32-C3 ↔ RP2040；保留日志/抓包/寄存器读回 | R03-002-C603 |
+| 本页引脚组合 | RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0）；ESP32-C3：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2） | openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg / arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 复用与电平核对 | |
+| 寄存器与标志 | RP2040：SPI_SSPCPSR / ESP32-C3：SPI_CLKDIV_REG | 示例地址 0x3D；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py --version` | ESP32-C3 ↔ RP2040；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0） → RP2040：SPI_SSPCPSR → ESP32-C3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） → `idf.py --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-cross-porting-spi-3473；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x1B 0xC4 0xEF 0x42` | SPI 命令/回读字节比对 | R03-002-V009 |
-| V2 | `0x9F 0x89 0xE9 0x7B 0xCD` | SPI 命令/回读字节比对 | R03-002-V511 |
-| V3 | `0x9F 0xA9 0xAE 0x42 0xBD` | SPI 命令/回读字节比对 | R03-002-V450 |
-| V4 | `0x9F 0xB3 0xBA 0x1C 0xEE` | SPI 命令/回读字节比对 | R03-002-V292 |
-| V5 | `0x9F 0xA4 0x48 0x15 0xBB` | SPI 命令/回读字节比对 | R03-002-V472 |
-| V6 | `0x9F 0x80 0x3F 0x68 0xD2` | SPI 命令/回读字节比对 | R03-002-V568 |
-| V7 | `0x9F 0xEF 0x32 0x84 0x9C` | SPI 命令/回读字节比对 | R03-002-V437 |
-| V8 | `0x9F 0xA6 0xB8 0x33 0x77` | SPI 命令/回读字节比对 | R03-002-V393 |
+| V1 | `0x9F 0x1B 0xC4 0xEF 0x42` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x89 0xE9 0x7B 0xCD` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xA9 0xAE 0x42 0xBD` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xB3 0xBA 0x1C 0xEE` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA4 0x48 0x15 0xBB` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x80 0x3F 0x68 0xD2` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xEF 0x32 0x84 0x9C` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xA6 0xB8 0x33 0x77` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3D; SPEED=100000; BITRATE=500k; SAMPLE=81; TIMEOUT_MS=47
-echo 'R03-002 spi cross-porting 201400'
+echo ' spi cross-porting 201400'
 ```
 
 ## 来源与口径
@@ -174,5 +172,9 @@ echo 'R03-002 spi cross-porting 201400'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-cross-porting-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-toolchain-003.md)
+- [上一轮同类速查表](./r02-cross-porting-toolchain-002.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32-C3 ↔ STM32L4/L4+ 工具链命令速查表：SPI](./r03-cross-porting-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志](./r03-cross-porting-toolchain-003.md)

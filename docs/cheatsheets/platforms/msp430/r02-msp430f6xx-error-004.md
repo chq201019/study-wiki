@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 错误码速查表：定时器/PWM 无输出（MSP430F6779 · R02-004）"
-description: "MSP430F6xx 错误码速查表：定时器/PWM 无输出；适用 MSP430F6779 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 错误码速查表：定时器/PWM 无输出（MSP430F6779）"
+description: "MSP430F6xx 错误码速查表：定时器/PWM 无输出；适用 MSP430F6779 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/错误码"
   - "series/msp430f6xx"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "错误码"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6779 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 错误码速查表：定时器/PWM 无输出（MSP430F6779 · R02-004）
+# MSP430F6xx 错误码速查表：定时器/PWM 无输出（MSP430F6779）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6779）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6779）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：LPM4 全部时钟关；唤醒失败比对唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 msp430-objdump -d firmware.elf | grep -A12 SD24 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：切勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； SDK/芯片升级后重新复验 SD24_B 采样不结束/噪声大（参考源/调制器时钟/接地） 是否仍存在、mspdebug rf2500 'prog firmware.elf' 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；SDK/芯片升级后重新复验 SD24_B 采样不结束/噪声大（参考源/调制器时钟/接地） 是否仍存在、mspdebug rf2500 'prog firmware.elf' 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；基于 TI MSP430F673x/F672x Datasheet SLAS731（Ports/Timer_A/B/SD24_B/LCD/ADC12） 与 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| LCD 段码显示异常（LCDCTL/LCDMEM 设定或 LCDCAP 电容/偏压错） | 定时器/PWM 无输出 相关现象/触发条件 | 查 PMMCTL0/PMMCTL1 与日志；TIMER2_A0/A1_VECTOR | 先复核时钟/复位；参考 mspdebug tilib 'erase' |
-| SD24_B 采样不结束/噪声大（参考源/调制器时钟/接地） | 定时器/PWM 无输出 相关现象/触发条件 | 查 UCSCTL0–12 与日志；SD24B_VECTOR | 回读状态寄存器；参考 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） |
-| P1/P2 中断反复进入（P1IFG 未清） | 定时器/PWM 无输出 相关现象/触发条件 | 查 SD24_B 寄存器（SD24CTL/SD24CCTLx/SD24MEMx） 与日志；ADC12_VECTOR | 复核引脚复用；参考 msp430-objdump -d firmware.elf / grep -A12 SD24 |
-| PMM 写操作未解锁导致复位 | 定时器/PWM 无输出 相关现象/触发条件 | 查 P1DIR/P1OUT/P1IN/P1REN/P1SEL 与日志；LCD_VECTOR | 清标志后重测；参考 mspdebug rf2500 'prog firmware.elf' |
-| Timer_A7 通道错（CCR/OUTMOD 设置与引脚复用） | 定时器/PWM 无输出 相关现象/触发条件 | 查 P1IES/P1IE/P1IFG 与日志；USCI_A0/A1/B0 向量 | 对照勘误表；参考 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c |
+| LCD 段码显示异常（LCDCTL/LCDMEM 设定或 LCDCAP 电容/偏压错） | 定时器/PWM 无输出相关现象/触发条件 | 查 PMMCTL0/PMMCTL1 与日志；TIMER2_A0/A1_VECTOR | 先复核时钟/复位；参考 mspdebug tilib 'erase' |
+| SD24_B 采样不结束/噪声大（参考源/调制器时钟/接地） | 定时器/PWM 无输出相关现象/触发条件 | 查 UCSCTL0–12 与日志；SD24B_VECTOR | 回读状态寄存器；参考 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） |
+| P1/P2 中断反复进入（P1IFG 未清） | 定时器/PWM 无输出相关现象/触发条件 | 查 SD24_B 寄存器（SD24CTL/SD24CCTLx/SD24MEMx） 与日志；ADC12_VECTOR | 复核引脚复用；参考 msp430-objdump -d firmware.elf / grep -A12 SD24 |
+| PMM 写操作未解锁导致复位 | 定时器/PWM 无输出相关现象/触发条件 | 查 P1DIR/P1OUT/P1IN/P1REN/P1SEL 与日志；LCD_VECTOR | 清标志后重测；参考 mspdebug rf2500 'prog firmware.elf' |
+| Timer_A7 通道错（CCR/OUTMOD 设置与引脚复用） | 定时器/PWM 无输出相关现象/触发条件 | 查 P1IES/P1IE/P1IFG 与日志；USCI_A0/A1/B0 向量 | 对照勘误表；参考 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · MSP430F6779 · R02-004
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · MSP430F6779 · 
  * 主题: 定时器/PWM 无输出 | 焦点: P1/P2 中断反复进入（P1IFG 未清） */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -78,7 +76,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 MSP430F6xx（MSP430F6779）的「定时器/PWM 无输出」场景，先锁定焦点资源 P1/P2 中断反复进入（P1IFG 未清） 与 Timer_A7 通道错（CCR/OUTMOD 设置与引脚复用），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 MSP430F6xx（MSP430F6779）的「定时器/PWM 无输出」场景，先锁定焦点资源 P1/P2 中断反复进入（P1IFG 未清） 与 Timer_A7 通道错（CCR/OUTMOD 设置与引脚复用），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（MSP430F6779）：围绕「定时器/PWM 无输出」在 P1/P2 中断反复进入（P1IFG 未清） 上搭建最小复验，记录 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 的输出，并比对 `PMMCTL0/PMMCTL1` 的读回值。
-- 任务 B：以 Timer_A7 通道错（CCR/OUTMOD 设定与引脚复用） 作交叉查验，对照 `TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6` 与 `RTC_A_VECTOR/RTC_C_VECTOR` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 Timer_A7 通道错（CCR/OUTMOD 设定与引脚复用） 作交叉查验，对照 `TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6` 与 `RTC_A_VECTOR/RTC_C_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「大容量型号（F6779）Flash 分页/链接脚本设置错误」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6779｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 MSP430F6779｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | MSP430F6xx | MSP430F6779
+#  复核命令单 | MSP430F6xx | MSP430F6779
 # 主题: 定时器/PWM 无输出 | 焦点: P1/P2 中断反复进入（P1IFG 未清）
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-msp430f6xx-error-005.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-error-005.md)
+
+---
+
+**上一篇**：[MSP430F6xx 错误码速查表：中断不进与中断风暴（MSP430F67641](./r02-msp430f6xx-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 错误码速查表：时钟/波特率偏差（MSP430F6xx 评估板 ·](./r02-msp430f6xx-error-005.md)

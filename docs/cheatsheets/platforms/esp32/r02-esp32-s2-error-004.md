@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 错误码速查表：定时器/PWM 无输出（ESP32-S2-MINI-1 · R02-004）"
-description: "ESP32-S2 错误码速查表：定时器/PWM 无输出；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 错误码速查表：定时器/PWM 无输出（ESP32-S2-MINI-1）"
+description: "ESP32-S2 错误码速查表：定时器/PWM 无输出；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-s2"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-s2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 错误码速查表：定时器/PWM 无输出（ESP32-S2-MINI-1 · R02-004）
+# ESP32-S2 错误码速查表：定时器/PWM 无输出（ESP32-S2-MINI-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,9 +36,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **定时器/PWM 无输出｜错误域与排查总览**：ESP32-S2（ESP32-S2-MINI-1）在 ESP-IDF v5.5.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本篇以 E (xxx) usb_otg: USB PHY 未初始化 与 E (xxx) gpio: GPIO 46 只能作为输入 为入口，结合本篇版本手册定位。
+1. **定时器/PWM 无输出｜错误域与排查总览**：ESP32-S2（ESP32-S2-MINI-1）在 ESP-IDF v5.5.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本篇以 E (xxx) usb_otg: USB PHY 未初始化与 E (xxx) gpio: GPIO 46 只能作为输入为入口，结合本篇版本手册定位。
 2. **定时器/PWM 无输出 / 典型错误与触发条件**：E (xxx) usb_otg: USB PHY 未初始化；ESP_ERR_TIMEOUT（RTC 定时器唤醒设定未生效）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
-3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 E (xxx) gpio: GPIO 46 只能作为输入 与 E (xxx) rmt: no free RMT TX channel 的设置是否与目标系列匹配；IO_MUX_GPIOx_REG、TIMG_T0ALARMHI_REG 与 RTC WDT 标志位需回读；排查外设时钟/复位、引脚复用与启动设置。
+3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 E (xxx) gpio: GPIO 46 只能作为输入与 E (xxx) rmt: no free RMT TX channel 的设置是否与目标系列匹配；IO_MUX_GPIOx_REG、TIMG_T0ALARMHI_REG 与 RTC WDT 标志位需回读；排查外设时钟/复位、引脚复用与启动设置。
 4. **定位命令与日志（定时器/PWM 无输出）**：esptool.py --chip esp32s2 chip_id；esptool.py --chip esp32s2 read_mac；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **定时器/PWM 无输出｜修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设定方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **定时器/PWM 无输出 / 中断相关错误边界**：GPIO 中断矩阵 + Xtensa LX7 中断分发；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：Deep-sleep 下 RTC 内存与 RTC GPIO 状态可保持；唤醒失败查验唤醒源设定与标志清除，电流偏高排查未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 openocd -f board/esp32s2-kaluga-1.cfg 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：切勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； SDK/芯片升级后重新测试 ESP_ERR_TIMEOUT（RTC 定时器唤醒设置未生效） 是否仍存在、xtensa-esp32s2-elf-gdb build/app.elf 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；SDK/芯片升级后重新测试 ESP_ERR_TIMEOUT（RTC 定时器唤醒设置未生效） 是否仍存在、xtensa-esp32s2-elf-gdb build/app.elf 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；参照 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes 与 Espressif ESP32-S2 Errata List（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| E (xxx) usb_otg: USB PHY 未初始化 | 定时器/PWM 无输出 相关现象/触发条件 | 查 IO_MUX_GPIOx_REG 与日志；RTC WDT | 先复核时钟/复位；参考 esptool.py --chip esp32s2 chip_id |
-| ESP_ERR_TIMEOUT（RTC 定时器唤醒设定未生效） | 定时器/PWM 无输出 相关现象/触发条件 | 查 RTC_GPIO_OUT/ENABLE/STATUS 与日志；RTC_CNTL 唤醒中断 | 回读状态寄存器；参考 esptool.py --chip esp32s2 read_mac |
-| ESP_ERR_INVALID_ARG（GPIO 编号超出 S2 范围） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIO_ENABLE_REG 与日志；GPIO_INTR_ANYEDGE | 比对引脚复用；参考 openocd -f board/esp32s2-kaluga-1.cfg |
-| E (xxx) gpio: GPIO 46 只能作为输入 | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIO_OUT_REG 与日志；GPIO_INTR_POSEDGE | 清标志后重测；参考 xtensa-esp32s2-elf-gdb build/app.elf |
-| E (xxx) ledc: ledc_set_duty: channel not configured | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIO_OUT_W1TS_REG 与日志；GPIO_INTR_NEGEDGE | 对照勘误表；参考 idf.py size |
+| E (xxx) usb_otg: USB PHY 未初始化 | 定时器/PWM 无输出相关现象/触发条件 | 查 IO_MUX_GPIOx_REG 与日志；RTC WDT | 先复核时钟/复位；参考 esptool.py --chip esp32s2 chip_id |
+| ESP_ERR_TIMEOUT（RTC 定时器唤醒设定未生效） | 定时器/PWM 无输出相关现象/触发条件 | 查 RTC_GPIO_OUT/ENABLE/STATUS 与日志；RTC_CNTL 唤醒中断 | 回读状态寄存器；参考 esptool.py --chip esp32s2 read_mac |
+| ESP_ERR_INVALID_ARG（GPIO 编号超出 S2 范围） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_ENABLE_REG 与日志；GPIO_INTR_ANYEDGE | 比对引脚复用；参考 openocd -f board/esp32s2-kaluga-1.cfg |
+| E (xxx) gpio: GPIO 46 只能作为输入 | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_OUT_REG 与日志；GPIO_INTR_POSEDGE | 清标志后重测；参考 xtensa-esp32s2-elf-gdb build/app.elf |
+| E (xxx) ledc: ledc_set_duty: channel not configured | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_OUT_W1TS_REG 与日志；GPIO_INTR_NEGEDGE | 对照勘误表；参考 idf.py size |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · ESP32-S2-MINI-1 · R02-004
+// ESP-IDF v5.5.x · ESP32-S2 · ESP32-S2-MINI-1 · 
 // 主题: 定时器/PWM 无输出 | 焦点: E (xxx) gpio: GPIO 46 只能作为输入 | 参考: GPIO33–GPIO37（模组 Flash/PSRAM 占用需核对）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -84,7 +82,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S2（ESP32-S2-MINI-1）的「定时器/PWM 无输出」场景，先锁定焦点资源 E (xxx) gpio: GPIO 46 只能作为输入 与 E (xxx) rmt: no free RMT TX channel，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S2（ESP32-S2-MINI-1）的「定时器/PWM 无输出」场景，先锁定焦点资源 E (xxx) gpio: GPIO 46 只能作为输入与 E (xxx) rmt: no free RMT TX channel，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
-- 任务 A（ESP32-S2-MINI-1）：围绕「定时器/PWM 无输出」在 E (xxx) gpio: GPIO 46 只能作为输入 上搭建最小复验，记录 `esptool.py --chip esp32s2 chip_id` 的输出，并复核 `GPIO_PINn_REG（INT_ENA/WAKEUP）` 的读回值。
-- 任务 B：以 E (xxx) rmt: no free RMT TX channel 作交叉排查，对照 `TIMG_T0CONFIG_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 A（ESP32-S2-MINI-1）：围绕「定时器/PWM 无输出」在 E (xxx) gpio: GPIO 46 只能作为输入上搭建最小复验，记录 `esptool.py --chip esp32s2 chip_id` 的输出，并复核 `GPIO_PINn_REG（INT_ENA/WAKEUP）` 的读回值。
+- 任务 B：以 E (xxx) rmt: no free RMT TX channel 作交叉排查，对照 `TIMG_T0CONFIG_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) task_wdt: Task watchdog got triggered」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32s2-kaluga-1.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
 # 主题: 定时器/PWM 无输出 | 焦点: E (xxx) gpio: GPIO 46 只能作为输入
 idf.py size
 idf.py --version
 idf.py set-target esp32s2
 idf.py build
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-esp32-s2-error-005.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s2-error-005.md)
+
+---
+
+**上一篇**：[ESP32-S2 错误码速查表：中断不进与中断风暴（ESP32-S2-DevKitM-1 · R](./r02-esp32-s2-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 错误码速查表：时钟/波特率偏差（ESP32-S2-Kaluga-1](./r02-esp32-s2-error-005.md)

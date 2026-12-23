@@ -1,9 +1,8 @@
 ---
-title: "Flaky 测试治理：执行顺序依赖 的随机、时间、端口、顺序与资源隔离"
-description: "Flaky 测试治理：执行顺序依赖：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "flaky", "order"]
+title: "Flaky 测试治理：执行顺序依赖的随机、时间、端口、顺序与资源隔离"
+description: "Flaky 测试治理：执行顺序依赖：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "order"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Flaky 测试治理：执行顺序依赖 的随机、时间、端口、顺序与资源隔离
+# Flaky 测试治理：执行顺序依赖的随机、时间、端口、顺序与资源隔离
 
-跟踪 grjy60：温度 32 °C；电压 1.8 V；时钟 125 MHz；超时 481 ms；偏移 0x556A；样本 36 组。 基线 grjy60：时钟 148 MHz；偏移 0xC8FD；样本 38 组；总线 CAN；接口 SPI；温度 35 °C；主题 Flaky 测试治理：执行顺序依赖。 样例 grjy60：样本 38 条，时钟 162 MHz，偏移 0x3544，电压 2.3 V。
+跟踪 grjy60：温度 32 °C；电压 1.8 V；时钟 125 MHz；超时 481 ms；偏移 0x556A；样本 36 组。基线 grjy60：时钟 148 MHz；偏移 0xC8FD；样本 38 组；总线 CAN；接口 SPI；温度 35 °C；主题 Flaky 测试治理：执行顺序依赖。样例 grjy60：样本 38 条，时钟 162 MHz，偏移 0x3544，电压 2.3 V。
 
 ## 适用范围与核验口径（fcwbhs）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 grjy60：总线 I2C；校验 0xBD98；电流 388 mA；接口 CAN；步长 30 KB。 配置 grjy60：偏移 0x8507；掩码 0xFAB7；校验 0x4885；步长 59 KB。 示例 grjy60：电压 2.5 V；接口 DMA；重试 1 轮；偏移 0x8590；温度 52 °C；掩码 0x0948。
+跟踪 grjy60：总线 I2C；校验 0xBD98；电流 388 mA；接口 CAN；步长 30 KB。配置 grjy60：偏移 0x8507；掩码 0xFAB7；校验 0x4885；步长 59 KB。示例 grjy60：电压 2.5 V；接口 DMA；重试 1 轮；偏移 0x8590；温度 52 °C；掩码 0x0948。
 
 ## 核心要点（8 条）（fcwbhs）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k order_dependency` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-086） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-086） |
 
-示例 grjy60：样本 83 条；超时 273 ms；掩码 0xAAB4；步长 55 KB；频率 475 kHz。 跟踪 grjy60：接口 GPIO，时钟 204 MHz，超时 368 ms，步长 32 KB，偏移 0x556A。 示例 grjy60：功率 636 mW；重试 2 次；掩码 0xAAB4；电压 2.2 V。
+示例 grjy60：样本 83 条；超时 273 ms；掩码 0xAAB4；步长 55 KB；频率 475 kHz。跟踪 grjy60：接口 GPIO，时钟 204 MHz，超时 368 ms，步长 32 KB，偏移 0x556A。示例 grjy60：功率 636 mW；重试 2 次；掩码 0xAAB4；电压 2.2 V。
 
 ```python
 # 执行顺序依赖 稳定性测试（D06-new-086）
@@ -93,7 +92,7 @@ echo "flaky gate: 20/20 stable record=D06-new-086"
 
 ## 可核验事实清单（10 条）（fcwbhs）
 
-- **事实 1：** 记录 D06-new-086：执行顺序依赖 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x0352 / 12 ms / 3.1 V / I2C / E0149 / 核验日期：2026-12-17）（D06-new-086）
+- **事实 1：** 记录 D06-new-086：执行顺序依赖使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x0352 / 12 ms / 3.1 V / I2C / E0149 / 核验日期：2026-12-17）（D06-new-086）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「执行顺序依赖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0F3D / 25 ms / 3.2 V / CAN / E0152 / 核验日期：2026-12-17）（D06-new-086）
 - **事实 3：** 失败模式：重试后偶尔通过就算修复，没有定位根因（0x00D1 / 38 ms / 3.3 V / CAN / E0155 / 核验日期：2026-12-17）（D06-new-086）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x04C0 / 51 ms / 3.4 V / DMA / E0158 / 核验日期：2026-12-17）（D06-new-086）
@@ -141,31 +140,35 @@ echo "flaky gate: 20/20 stable record=D06-new-086"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005027 / 56 MHz / 49 ms / 3.2 V / 94% / 103 KB / R06-D06 / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005027 / 56 MHz / 49 ms / 3.2 V / 94% / 103 KB / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fcwbhs）
 
-口径 grjy60：掩码 0x08CA、步长 64 KB、超时 239 ms、校验 0x79A2。 记录 grjy60：样本 28 份，电压 3.6 V，频率 630 kHz，超时 113 ms，总线 GPIO。 样例 grjy60：步长 40 KB，电流 89 mA，样本 97 组，频率 249 kHz，时钟 187 MHz；命令 pytest --durations=10。
+口径 grjy60：掩码 0x08CA、步长 64 KB、超时 239 ms、校验 0x79A2。记录 grjy60：样本 28 份，电压 3.6 V，频率 630 kHz，超时 113 ms，总线 GPIO。样例 grjy60：步长 40 KB，电流 89 mA，样本 97 组，频率 249 kHz，时钟 187 MHz；命令 pytest --durations=10。
 
-验收 grjy60：阈值 73 %；接口 PWM；掩码 0xAAB4；总线 I2C。 配置 grjy60：校验 0x053A、频率 672 kHz、掩码 0xAAB4、功率 228 mW、电流 331 mA。 核对 grjy60：总线 ADC、校验 0xBD98、电压 2.1 V、接口 ADC。
+验收 grjy60：阈值 73 %；接口 PWM；掩码 0xAAB4；总线 I2C。配置 grjy60：校验 0x053A、频率 672 kHz、掩码 0xAAB4、功率 228 mW、电流 331 mA。核对 grjy60：总线 ADC、校验 0xBD98、电压 2.1 V、接口 ADC。
 
-配置 grjy60：阈值 84 %，步长 19 B，样本 23 组，频率 602 kHz，功率 230 mW，电流 421 mA。 复核 grjy60：超时 43 ms、重试 7 轮、接口 GPIO、偏移 0x8590、时钟 186 MHz。 样例 grjy60：总线 GPIO；功率 275 mW；电压 2.2 V；重试 7 次。 样例 grjy60：频率 693 kHz、掩码 0xFAB7、步长 11 KB、时钟 27 MHz、总线 I2C、电流 311 mA。 样例 grjy60：偏移 0x8507，掩码 0xFAB7，阈值 68 %，电压 2.3 V，步长 50 B，超时 65 ms。
+配置 grjy60：阈值 84 %，步长 19 B，样本 23 组，频率 602 kHz，功率 230 mW，电流 421 mA。复核 grjy60：超时 43 ms、重试 7 轮、接口 GPIO、偏移 0x8590、时钟 186 MHz。样例 grjy60：总线 GPIO；功率 275 mW；电压 2.2 V；重试 7 次。样例 grjy60：频率 693 kHz、掩码 0xFAB7、步长 11 KB、时钟 27 MHz、总线 I2C、电流 311 mA。样例 grjy60：偏移 0x8507，掩码 0xFAB7，阈值 68 %，电压 2.3 V，步长 50 B，超时 65 ms。
 
 ## 关联阅读（fcwbhs）
 
-- R06 配套深化页：[r06-deepen-086-d06-flaky-order-dependency.md](r06-deepen-086-d06-flaky-order-dependency.md)
-- 同模块 R06 关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
+- 配套深化页：[r06-deepen-086-d06-flaky-order-dependency.md](r06-deepen-086-d06-flaky-order-dependency.md)
+- 同模块关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 gkg19：样本 73 条，阈值 78%，超时 279 ms，校验 0x0621，GPIO 总线 183 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。 记录 gkg19：样本 49 条，阈值 92%，超时 444 ms，校验 0x0BA5，ADC 总线 25 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。 记录 gkg19：样本 67 条，阈值 77%，超时 410 ms，校验 0x0B7C，DMA 总线 95 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。 记录 gkg19：样本 95 条，阈值 61%，超时 416 ms，校验 0x0C47，CAN 总线 144 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。
+记录 gkg19：样本 73 条，阈值 78%，超时 279 ms，校验 0x0621，GPIO 总线 183 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。记录 gkg19：样本 49 条，阈值 92%，超时 444 ms，校验 0x0BA5，ADC 总线 25 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。记录 gkg19：样本 67 条，阈值 77%，超时 410 ms，校验 0x0B7C，DMA 总线 95 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。记录 gkg19：样本 95 条，阈值 61%，超时 416 ms，校验 0x0C47，CAN 总线 144 MHz，主题 Flaky 测试治理：执行顺序依赖，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（fcwbhs）
 
-复核 grjy60：电流 287 mA，频率 724 kHz，时钟 146 MHz，接口 UART，偏移 0x556A。 对照 grjy60：总线 DMA，功率 74 mW，接口 GPIO，频率 441 kHz，温度 78 °C。 口径 grjy60：功率 891 mW；频率 644 kHz；温度 86 °C；掩码 0x27AC；时钟 72 MHz；电压 2.6 V。 验收 grjy60：步长 21 B；超时 595 ms；接口 GPIO；重试 6 次；时钟 230 MHz。 提醒 grjy60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：执行顺序依赖」记录不符以官方最新页面为准。 核对 grjy60：记录 D06-new-086 的主题为「Flaky 测试治理：执行顺序依赖」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
+复核 grjy60：电流 287 mA，频率 724 kHz，时钟 146 MHz，接口 UART，偏移 0x556A。对照 grjy60：总线 DMA，功率 74 mW，接口 GPIO，频率 441 kHz，温度 78 °C。口径 grjy60：功率 891 mW；频率 644 kHz；温度 86 °C；掩码 0x27AC；时钟 72 MHz；电压 2.6 V。验收 grjy60：步长 21 B；超时 595 ms；接口 GPIO；重试 6 次；时钟 230 MHz。提醒 grjy60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：执行顺序依赖」记录不符以官方最新页面为准。核对 grjy60：记录 D06-new-086 的主题为「Flaky 测试治理：执行顺序依赖」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理：网络竞态的随机、时间、端口、顺序与资源隔离](./r06-085-d06-flaky-network-race.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理：异步定时器的随机、时间、端口、顺序与资源隔离](./r06-087-d06-flaky-async-timer.md)

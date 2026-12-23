@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 错误码速查表：SPI Flash/屏初始化失败错误（Linux 6.6 LTS（sysfs GPIO 弃用） · R03-002）"
-description: "Linux pinmux/设备树/工具 错误码速查表：SPI Flash/屏初始化失败错误；适用 Linux 6.6 LTS（sysfs GPIO 弃用） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具错误码速查表：SPI Flash/屏初始化失败错误（Linux 6.6 LTS（sysfs GPIO 弃用））"
+description: "Linux pinmux/设备树/工具错误码速查表：SPI Flash/屏初始化失败错误；适用 Linux 6.6 LTS（sysfs GPIO 弃用） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/linux-tools"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "linux-tools"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Linux 6.6 LTS（sysfs GPIO 弃用） / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 错误码速查表：SPI Flash/屏初始化失败错误（Linux 6.6 LTS（sysfs GPIO 弃用） · R03-002）
+# Linux pinmux/设备树/工具错误码速查表：SPI Flash/屏初始化失败错误（Linux 6.6 LTS（sysfs GPIO 弃用））
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux 6.6 LTS（sysfs GPIO 弃用））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux 6.6 LTS（sysfs GPIO 弃用））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -59,13 +57,13 @@ sources:
 | spidev_test: can't open device /dev/spidev0.0（DT 未启用/节点不存在） | 地址/模式不匹配（SPI Flash/屏初始化失败错误） | 查 spidev 与日志；gpiodetect | 先硬件接线/电平；DT：&spiX &#123; status = "okay"; spidev@0 &#123; compatible = "spidev"; reg = &lt;0>; &#125;; &#125; |
 | SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错） | 电气/终端/上拉问题（SPI Flash/屏初始化失败错误） | 查 spi-core 与日志；gpioinfo | 回读状态寄存器；/dev/spidevX.Y（ls /sys/class/spidev/） |
 | 读到 0x00/0xFF（CS/时钟/模式或接线错） | 时钟/波特率/位定时误差（SPI Flash/屏初始化失败错误） | 查 spi_master 与日志；gpioget -c gpiochip0 17 | 重算时钟/位定时；DT：&spiX &#123; status = "okay"; spidev@0 &#123; compatible = "spidev"; reg = &lt;0>; &#125;; &#125; |
-| SPI 传输超时/数据错位（DMA/片选时序/走线过长） | 标志未清/FIFO 溢出（SPI Flash/屏初始化失败错误） | 查 DT spi 节点 与日志；gpioset -c gpiochip0 17=1 | 清标志后重测；/dev/spidevX.Y（ls /sys/class/spidev/） |
-| spidev 节点权限不足或 spidev 被内核驱动占用 | 引脚复用/驱动配置错（SPI Flash/屏初始化失败错误） | 查 pinctrl spi 复用 与日志；gpioset --mode=wait -c gpiochip0 17=1 | 对照勘误与手册；DT：&spiX &#123; status = "okay"; spidev@0 &#123; compatible = "spidev"; reg = &lt;0>; &#125;; &#125; |
+| SPI 传输超时/数据错位（DMA/片选时序/走线过长） | 标志未清/FIFO 溢出（SPI Flash/屏初始化失败错误） | 查 DT spi 节点与日志；gpioset -c gpiochip0 17=1 | 清标志后重测；/dev/spidevX.Y（ls /sys/class/spidev/） |
+| spidev 节点权限不足或 spidev 被内核驱动占用 | 引脚复用/驱动配置错（SPI Flash/屏初始化失败错误） | 查 pinctrl spi 复用与日志；gpioset --mode=wait -c gpiochip0 17=1 | 对照勘误与手册；DT：&spiX &#123; status = "okay"; spidev@0 &#123; compatible = "spidev"; reg = &lt;0>; &#125;; &#125; |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · Linux pinmux/设备树/工具 · SPI 工具链 | 核验日期 2026-12-16
+#  · Linux pinmux/设备树/工具 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）
 ls /sys/class/pwm/
 echo 0 > /sys/class/pwm/pwmchip0/export
@@ -73,12 +71,12 @@ dtc -I dtb -O dts /boot/dtb/board.dtb > board.dts
 dtc -I dts -O dtb -o board.dtb board.dts
 fdtdump board.dtb
 cat /proc/interrupts
-echo 'verify R03-002 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-处理 Linux pinmux/设备树/工具（Linux 6.6 LTS（sysfs GPIO 弃用））的「SPI Flash/屏初始化失败错误」时，把 SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错） 作为入口、SPI 传输超时/数据错位（DMA/片选时序/走线过长） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 Linux pinmux/设备树/工具（Linux 6.6 LTS（sysfs GPIO 弃用））的「SPI Flash/屏初始化失败错误」时，把 SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错） 作为入口、SPI 传输超时/数据错位（DMA/片选时序/走线过长） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「SPI Flash/屏初始化失败错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（Linux 6.6 LTS（sysfs GPIO 弃用））：围绕「SPI Flash/屏初始化失败错误」在 SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错） 上搭建最小测试，记录 `gpioinfo` 的输出，并查验 `spi_master` 的读回值。
-- 任务 B：以 SPI 传输超时/数据错位（DMA/片选时序/走线过长） 作交叉查验，对照 `DT spi 节点` 与 `/dev/spidevX.Y（ls /sys/class/spidev/）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 SPI 传输超时/数据错位（DMA/片选时序/走线过长） 作交叉查验，对照 `DT spi 节点` 与 `/dev/spidevX.Y（ls /sys/class/spidev/）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错）」边界场景，按本篇定位步骤排查并用 `gpioset -c gpiochip0 17=1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Linux 6.6 LTS（sysfs GPIO 弃用）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 Linux 6.6 LTS（sysfs GPIO 弃用）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | Linux pinmux/设备树/工具 | Linux 6.6 LTS（sysfs GPIO 弃用）
+#  复核命令单 | Linux pinmux/设备树/工具 | Linux 6.6 LTS（sysfs GPIO 弃用）
 # 主题: SPI Flash/屏初始化失败错误 | 总线: SPI | 焦点: SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错）
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 gpiodetect --version
 gpiodetect
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | /dev/spidevX.Y（ls /sys/class/spidev/）；/dev/spidevX.Y（ls /sys/class/spidev/） | SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错） / SPI 传输超时/数据错位（DMA/片选时序/走线过长） 复用与电平核对 | R03-002-P568 |
-| 寄存器与标志 | spi-core / DT spi 节点 | 示例地址 0x39；按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 读回 | R03-002-R820 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T852 |
-| 错误注入与恢复 | spidev_test: can't open device /dev/spidev0.0（DT 未启用/节点不存在） | 轮询超时 26 ms；清标志后重试并记录波形 | R03-002-E365 |
-| 复核命令与证据 | `gpioset -c gpiochip0 17=1` | Linux 6.6 LTS（sysfs GPIO 弃用）；保留日志/抓包/寄存器读回 | R03-002-C312 |
+| 本页引脚组合 | /dev/spidevX.Y（ls /sys/class/spidev/）；/dev/spidevX.Y（ls /sys/class/spidev/） | SPI_IOC_MESSAGE: Invalid argument（模式/位宽/速度参数错） / SPI 传输超时/数据错位（DMA/片选时序/走线过长） 复用与电平核对 | |
+| 寄存器与标志 | spi-core / DT spi 节点 | 示例地址 0x39；按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | spidev_test: can't open device /dev/spidev0.0（DT 未启用/节点不存在） | 轮询超时 26 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioset -c gpiochip0 17=1` | Linux 6.6 LTS（sysfs GPIO 弃用）；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：/dev/spidevX.Y（ls /sys/class/spidev/） → spi-core → spidev_test: can't open device /dev/spidev0.0（DT 未启用/节点不存在） → `gpioset -c gpiochip0 17=1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-linux-tools-spi-4732；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x2C 0x9D 0xE5 0xF3` | SPI 命令/回读字节比对 | R03-002-V730 |
-| V2 | `0x9F 0xF7 0xA7 0xDA 0xEF` | SPI 命令/回读字节比对 | R03-002-V256 |
-| V3 | `0x9F 0x2C 0xB0 0x00 0xAB` | SPI 命令/回读字节比对 | R03-002-V535 |
-| V4 | `0x9F 0x83 0x8D 0x03 0x62` | SPI 命令/回读字节比对 | R03-002-V647 |
-| V5 | `0x9F 0xEE 0xC7 0x62 0x60` | SPI 命令/回读字节比对 | R03-002-V102 |
-| V6 | `0x9F 0xA7 0x43 0xCE 0x2E` | SPI 命令/回读字节比对 | R03-002-V564 |
-| V7 | `0x9F 0x14 0x54 0x7F 0x5F` | SPI 命令/回读字节比对 | R03-002-V362 |
-| V8 | `0x9F 0xDC 0xC6 0x12 0x0A` | SPI 命令/回读字节比对 | R03-002-V505 |
+| V1 | `0x9F 0x2C 0x9D 0xE5 0xF3` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xF7 0xA7 0xDA 0xEF` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x2C 0xB0 0x00 0xAB` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x83 0x8D 0x03 0x62` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xEE 0xC7 0x62 0x60` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xA7 0x43 0xCE 0x2E` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x14 0x54 0x7F 0x5F` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xDC 0xC6 0x12 0x0A` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x39; SPEED=200000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=26
-echo 'R03-002 spi linux-tools 061248'
+echo ' spi linux-tools 061248'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 spi linux-tools 061248'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-linux-tools-error-003.md)
-- [上一轮同类速查表 R02](./r02-linux-tools-error-002.md)
+- [相关速查表：（同系列同表型）](./r03-linux-tools-error-003.md)
+- [上一轮同类速查表](./r02-linux-tools-error-002.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具错误码速查表：SPI 多从机冲突与 MISO 争用（li](./r03-linux-tools-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具错误码速查表：SPI 电平转换/供电导致读回 0xFF（](./r03-linux-tools-error-003.md)

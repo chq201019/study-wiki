@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：中文术语一致性——R06 失败案例、复现验证与清单"
-description: "中文术语一致性：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "chinese", "deepen"]
+title: "深化：模型选型：中文术语一致性—— 失败案例、复现验证与清单"
+description: "中文术语一致性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "chinese"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-006-chinese-terminology.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：中文术语一致性——R06 失败案例、复现验证与清单
+# 模型选型：中文术语一致性—— 失败案例、复现验证与清单
 
-口径 watk67：阈值 58 %；功率 315 mW；样本 15 条；重试 4 次；时钟 136 MHz；偏移 0x4E5C。 样例 watk67：校验 0xC555；温度 57 °C；接口 I2C；超时 72 ms；功率 607 mW；主题 中文术语一致性。 配置 watk67：阈值 87 %；频率 334 kHz；接口 UART；功率 616 mW；温度 44 °C；总线 GPIO。
+口径 watk67：阈值 58 %；功率 315 mW；样本 15 条；重试 4 次；时钟 136 MHz；偏移 0x4E5C。样例 watk67：校验 0xC555；温度 57 °C；接口 I2C；超时 72 ms；功率 607 mW；主题中文术语一致性。配置 watk67：阈值 87 %；频率 334 kHz；接口 UART；功率 616 mW；温度 44 °C；总线 GPIO。
 
 ## 适用范围与核验口径（zpccyn）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 watk67：超时 523 ms，阈值 68 %，功率 115 mW，总线 GPIO。 对照 watk67：总线 GPIO；温度 75 °C；频率 429 kHz；步长 64 KB；超时 134 ms；电压 3.0 V。 核对 watk67：重试 8 轮；校验 0x48DC；功率 659 mW；掩码 0x48C8；电压 2.9 V。
+对照 watk67：超时 523 ms，阈值 68 %，功率 115 mW，总线 GPIO。对照 watk67：总线 GPIO；温度 75 °C；频率 429 kHz；步长 64 KB；超时 134 ms；电压 3.0 V。核对 watk67：重试 8 轮；校验 0x48DC；功率 659 mW；掩码 0x48C8；电压 2.9 V。
 
 ## 核心要点（8 条）（zpccyn）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-006） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-006） |
 
-样例 watk67：校验 0xC555，阈值 68 %，温度 79 °C，超时 402 ms，功率 658 mW。 配置 watk67：温度 78 °C、偏移 0x8822、接口 UART、超时 555 ms。 验收 watk67：接口 UART，重试 8 次，功率 164 mW，偏移 0xE1FF，步长 7 B，时钟 237 MHz。
+样例 watk67：校验 0xC555，阈值 68 %，温度 79 °C，超时 402 ms，功率 658 mW。配置 watk67：温度 78 °C、偏移 0x8822、接口 UART、超时 555 ms。验收 watk67：接口 UART，重试 8 次，功率 164 mW，偏移 0xE1FF，步长 7 B，时钟 237 MHz。
 
 ```bash
 # 主题：中文术语一致性（D11-deepen-006）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005070 / 56 MHz / 122 ms / 3.2 V / 62% / 176 KB / R06-D11 / E0767 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005070 / 56 MHz / 122 ms / 3.2 V / 62% / 176 KB / E0767 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zpccyn）
 
-验收 watk67：温度 25 °C；总线 UART；频率 128 kHz；电流 844 mA；掩码 0x634C。 复核 watk67：偏移 0xBA6B；温度 30 °C；重试 5 轮；时钟 191 MHz。 示例 watk67：电流 56 mA、温度 51 °C、接口 I2C、掩码 0x48C8、电压 3.5 V；命令 ollama run qwen2.5:7b。
+验收 watk67：温度 25 °C；总线 UART；频率 128 kHz；电流 844 mA；掩码 0x634C。复核 watk67：偏移 0xBA6B；温度 30 °C；重试 5 轮；时钟 191 MHz。示例 watk67：电流 56 mA、温度 51 °C、接口 I2C、掩码 0x48C8、电压 3.5 V；命令 ollama run qwen2.5:7b。
 
-口径 watk67：电压 1.9 V，掩码 0xFF66，校验 0x7421，频率 443 kHz，步长 36 KB，阈值 90 %。 验收 watk67：接口 I2C；时钟 136 MHz；频率 184 kHz；超时 309 ms。 口径 watk67：偏移 0xBA6B，重试 1 次，时钟 160 MHz，总线 ADC，校验 0x0F86，电流 381 mA。
+口径 watk67：电压 1.9 V，掩码 0xFF66，校验 0x7421，频率 443 kHz，步长 36 KB，阈值 90 %。验收 watk67：接口 I2C；时钟 136 MHz；频率 184 kHz；超时 309 ms。口径 watk67：偏移 0xBA6B，重试 1 次，时钟 160 MHz，总线 ADC，校验 0x0F86，电流 381 mA。
 
-跟踪 watk67：频率 291 kHz、掩码 0xFF66、样本 115 份、电流 121 mA、重试 3 轮、电压 2.3 V。 对照 watk67：电流 289 mA；阈值 55 %；电压 2.5 V；步长 9 KB；温度 45 °C；时钟 140 MHz。 示例 watk67：电流 142 mA，频率 619 kHz，样本 25 条，重试 6 次，功率 117 mW，总线 GPIO。 归档 watk67：接口 DMA、偏移 0x8822、超时 154 ms、温度 58 °C、步长 43 KB、电压 2.4 V。 核对 watk67：总线 ADC；接口 CAN；时钟 176 MHz；功率 898 mW；偏移 0x950E；样本 62 组。
+跟踪 watk67：频率 291 kHz、掩码 0xFF66、样本 115 份、电流 121 mA、重试 3 轮、电压 2.3 V。对照 watk67：电流 289 mA；阈值 55 %；电压 2.5 V；步长 9 KB；温度 45 °C；时钟 140 MHz。示例 watk67：电流 142 mA，频率 619 kHz，样本 25 条，重试 6 次，功率 117 mW，总线 GPIO。归档 watk67：接口 DMA、偏移 0x8822、超时 154 ms、温度 58 °C、步长 43 KB、电压 2.4 V。核对 watk67：总线 ADC；接口 CAN；时钟 176 MHz；功率 898 mW；偏移 0x950E；样本 62 组。
 
 ## 关联阅读（zpccyn）
 
-- R06 基础页：[r06-006-chinese-terminology.md](r06-006-chinese-terminology.md)
-- 同模块 R06 关联页（D11-new-007）：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
+- 基础页：[r06-006-chinese-terminology.md](r06-006-chinese-terminology.md)
+- 同模块关联页（D11-new-007）：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zpccyn）
 
-对照 watk67：时钟 179 MHz，温度 64 °C，重试 1 轮，总线 I2C，偏移 0x950E。 核对 watk67：重试 2 次、功率 52 mW、阈值 57 %、步长 49 B。 示例 watk67：电流 89 mA，步长 30 B，阈值 79 %，校验 0xB2C2，温度 40 °C，电压 3.1 V。 跟踪 watk67：样本 44 份，电流 483 mA，偏移 0x12AC，重试 4 次，电压 2.8 V，频率 648 kHz。 提醒 watk67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中文术语一致性」记录不符以官方最新页面为准。 核对 watk67：记录 D11-deepen-006 的主题为「中文术语一致性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+对照 watk67：时钟 179 MHz，温度 64 °C，重试 1 轮，总线 I2C，偏移 0x950E。核对 watk67：重试 2 次、功率 52 mW、阈值 57 %、步长 49 B。示例 watk67：电流 89 mA，步长 30 B，阈值 79 %，校验 0xB2C2，温度 40 °C，电压 3.1 V。跟踪 watk67：样本 44 份，电流 483 mA，偏移 0x12AC，重试 4 次，电压 2.8 V，频率 648 kHz。提醒 watk67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中文术语一致性」记录不符以官方最新页面为准。核对 watk67：记录 D11-deepen-006 的主题为「中文术语一致性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：结构化输出稳定性—— 失败案例、复现验证与清单](./r06-deepen-005-structured-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：私有数据边界—— 失败案例、复现验证与清单](./r06-deepen-007-private-data-boundary.md)

@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C3 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-C3-WROOM-02 · R02-006）"
-description: "ESP32-C3 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-C3-WROOM-02 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C3 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-C3-WROOM-02）"
+description: "ESP32-C3 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-C3-WROOM-02 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-c3"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-c3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-WROOM-02 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C3 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-C3-WROOM-02 · R02-006）
+# ESP32-C3 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-C3-WROOM-02）
 
-> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-WROOM-02）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-WROOM-02）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **GPIO 电气与驱动能力 · 启动/Strapping 与复位引脚**：记录与复现时保留 GPIO9（BOOT/strapping，I2C SCL 常用） 的输入阈值/输出电流/上下拉设定；GPIO9 为 BOOT 键输入，GPIO8 为 strapping；GPIO18/19 为 USB Serial/JTAG 或普通 IO；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
 6. **调试、烧录与启动复用（启动/Strapping 与复位引脚）**：调试/烧录接口条件见 idf.py --version；EN（复位/芯片使能） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 ESP-IDF v5.5.x 的目标设定。
 7. **启动/Strapping 与复位引脚｜焦点引脚/资源细查**：GPIO9（BOOT/strapping，I2C SCL 常用） —— 对照本页版本手册复核其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO11–GPIO17（SPI Flash 占用） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：按键（GPIO9 为 BOOT，功能键选 GPIO3）、PWM 调光 LED（GPIO4，LEDC）、舵机 SG90（GPIO5，LEDC 50 Hz） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压 设计电平与限流。
+8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：按键（GPIO9 为 BOOT，功能键选 GPIO3）、PWM 调光 LED（GPIO4，LEDC）、舵机 SG90（GPIO5，LEDC 50 Hz） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压设计电平与限流。
 9. **低功耗与定时引脚约束 · 启动/Strapping 与复位引脚**：Light-sleep / Deep-sleep；低功耗唤醒引脚需来自 RTC_CNTL_STATE0_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（启动/Strapping 与复位引脚）**：同系列不同封装或板卡（ESP32-C3-SuperMini、ESP32-C3-MINI-1）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **启动/Strapping 与复位引脚｜迁移与原理图复用比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **启动/Strapping 与复位引脚｜迁移与原理图复用比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **启动/Strapping 与复位引脚 / 核验与来源**：核验日期 2026-12-16；参照 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-C3 Series Datasheet v1.4 Pin Definitions；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C3 · ESP32-C3-WROOM-02 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-C3 · ESP32-C3-WROOM-02 · 
 // 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO9（BOOT/strapping，I2C SCL 常用）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -83,7 +81,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C3-WROOM-02 的「启动/Strapping 与复位引脚」比对清单查验 GPIO9（BOOT/strapping，I2C SCL 常用） 与 GPIO11–GPIO17（SPI Flash 占用），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C3-WROOM-02 的「启动/Strapping 与复位引脚」比对清单查验 GPIO9（BOOT/strapping，I2C SCL 常用） 与 GPIO11–GPIO17（SPI Flash 占用），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,21 +95,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「启动/Strapping 与复位引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-C3-WROOM-02）：围绕「启动/Strapping 与复位引脚」在 GPIO9（BOOT/strapping，I2C SCL 常用） 上搭建最小复验，记录 `idf.py --version` 的输出，并复核 `RTC_GPIO_OUT/ENABLE/STATUS` 的读回值。
-- 任务 B：以 GPIO11–GPIO17（SPI Flash 占用） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIO11–GPIO17（SPI Flash 占用） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) usb_serial_jtag: driver not installed」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3-WROOM-02｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3-WROOM-02｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-C3 | ESP32-C3-WROOM-02
+#  复核命令单 | ESP32-C3 | ESP32-C3-WROOM-02
 # 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO9（BOOT/strapping，I2C SCL 常用）
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-esp32-c3-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-c3-pinout-007.md)
+
+---
+
+**上一篇**：[ESP32-C3 引脚映射速查表：低功耗唤醒引脚（ESP32-C3-DevKitC-02 · R](./r02-esp32-c3-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 引脚映射速查表：ADC/模拟输入与参考电压（ESP32-C3-DevKitM](./r02-esp32-c3-pinout-007.md)

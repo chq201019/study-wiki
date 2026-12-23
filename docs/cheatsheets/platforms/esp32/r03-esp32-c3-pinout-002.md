@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C3 引脚映射速查表：I2C 总线电容与上拉电阻核算（ESP32-C3-DevKitM-1 · R03-002）"
-description: "ESP32-C3 引脚映射速查表：I2C 总线电容与上拉电阻核算；适用 ESP32-C3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C3 引脚映射速查表：I2C 总线电容与上拉电阻核算（ESP32-C3-DevKitM-1）"
+description: "ESP32-C3 引脚映射速查表：I2C 总线电容与上拉电阻核算；适用 ESP32-C3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-c3"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-c3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C3 引脚映射速查表：I2C 总线电容与上拉电阻核算（ESP32-C3-DevKitM-1 · R03-002）
+# ESP32-C3 引脚映射速查表：I2C 总线电容与上拉电阻核算（ESP32-C3-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 总线电容与上拉电阻核算｜启动、调试与下载避让**：GPIO9（BOOT/strapping，I2C SCL 常用）、GPIO10（普通 IO/RTC） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py --version。
 7. **I2C 总线电容与上拉电阻核算｜四类总线交叉复核**：同页还需复核 SPI：SPI2/SPI3（SPI1 通常用于内部 Flash，不宜外设；UART：UART0 常作下载/日志）；CAN：CAN（按型号/ESP-IDF target 支持表复核；以免同一引脚被多总线/多外设占用。
 8. **I2C 总线电容与上拉电阻核算｜典型模块引脚选择**：红外接收头（GPIO3，RMT RX）、超声波 HC-SR04（TRIG=GPIO2，ECHO=GPIO3 分压） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 总线电容与上拉电阻核算｜中断/DMA 引脚限制**：i2c_master_transmit() 与 I2C_CMD0_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 总线电容与上拉电阻核算｜中断/DMA 引脚限制**：i2c_master_transmit 与 I2C_CMD0_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 总线电容与上拉电阻核算｜封装/板卡差异**：同系列不同封装或板卡（ESP32-C3-SuperMini 等）排针引出不同；以板级原理图和 ESP32-C3 Technical Reference Manual v1.3 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **I2C 总线电容与上拉电阻核算｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 总线电容与上拉电阻核算｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-C3 Series Datasheet v1.4 Pin Definitions；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -58,14 +56,14 @@ sources:
 | --- | --- | --- | --- |
 | 主信号/数据脚（I2C 总线电容与上拉电阻核算） | GPIO4/GPIO5 可作备用 I2C | 开漏/推挽；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32-C3 Technical Reference Manual v1.3 与 ESP32-C3-DevKitM-1 核对；I2C_CTR_REG |
 | 时钟/控制脚（I2C 总线电容与上拉电阻核算） | GPIO8（strapping，I2C SDA 常用） | 上拉/下拉；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32-C3 Technical Reference Manual v1.3 与 ESP32-C3-DevKitM-1 核对；I2C_STATUS_REG |
-| 复用/备用引脚（I2C 总线电容与上拉电阻核算） | GPIO9（BOOT/strapping，I2C SCL 常用） | 串联电阻/电平转换；先 i2c_master_probe() 扫地址再传数据 | 按 ESP32-C3 Technical Reference Manual v1.3 与 ESP32-C3-DevKitM-1 核对；I2C_CMD0_REG |
+| 复用/备用引脚（I2C 总线电容与上拉电阻核算） | GPIO9（BOOT/strapping，I2C SCL 常用） | 串联电阻/电平转换；先 i2c_master_probe 扫地址再传数据 | 按 ESP32-C3 Technical Reference Manual v1.3 与 ESP32-C3-DevKitM-1 核对；I2C_CMD0_REG |
 | 电平/上拉约束（I2C 总线电容与上拉电阻核算） | I2C OLED（GPIO8 SDA / GPIO9 SCL，避让 BOOT） | 启动/调试避让；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32-C3 Technical Reference Manual v1.3 与 ESP32-C3-DevKitM-1 核对；I2C_FIFO_CONF_REG |
 | 调试与测试点（I2C 总线电容与上拉电阻核算） | GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） | 总线终端/共地；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32-C3 Technical Reference Manual v1.3 与 ESP32-C3-DevKitM-1 核对；I2C_SCL_LOW_PERIOD_REG |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · R03-002
+// ESP-IDF v5.5.x · ESP32-C3 · 
 // 主题: I2C 总线电容与上拉电阻核算 | 适用: ESP32-C3-DevKitM-1 | SDA=GPIO8 SCL=GPIO9
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,7 +94,7 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-本页面向 ESP32-C3（ESP32-C3-DevKitM-1）的「I2C 总线电容与上拉电阻核算」场景，先锁定焦点资源 GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） 与 GPIO8（strapping，I2C SDA 常用），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-C3（ESP32-C3-DevKitM-1）的「I2C 总线电容与上拉电阻核算」场景，先锁定焦点资源 GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） 与 GPIO8（strapping，I2C SDA 常用），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -110,54 +108,54 @@ void r03_i2c_probe(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「I2C 总线电容与上拉电阻核算」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3-DevKitM-1）：围绕「I2C 总线电容与上拉电阻核算」在 GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） 上搭建最小复验，记录 `idf.py set-target esp32c3` 的输出，并比对 `I2C_STATUS_REG` 的读回值。
-- 任务 B：以 GPIO8（strapping，I2C SDA 常用） 作交叉比对，对照 `I2C_CMD0_REG` 与 `GPIO4/GPIO5 可作备用 I2C` 比对波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 GPIO8（strapping，I2C SDA 常用） 作交叉比对，对照 `I2C_CMD0_REG` 与 `GPIO4/GPIO5 可作备用 I2C` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_FAIL（从机 NACK 设备地址或寄存器）」边界场景，按本篇定位步骤排查并用 `idf.py -p /dev/ttyACM0 flash monitor` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-C3 | ESP32-C3-DevKitM-1
+#  复核命令单 | ESP32-C3 | ESP32-C3-DevKitM-1
 # 主题: I2C 总线电容与上拉电阻核算 | 总线: I2C | 焦点: GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT）
 esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO9（BOOT/strapping，I2C SCL 常用）；GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） | GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） / GPIO8（strapping，I2C SDA 常用） 复用与电平核对 | R03-002-P928 |
-| 寄存器与标志 | I2C_FIFO_CONF_REG / I2C_SDA_HIGH_PERIOD_REG | 示例地址 0x28；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-002-R902 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T387 |
-| 错误注入与恢复 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 轮询超时 20 ms；清标志后重试并记录波形 | R03-002-E116 |
-| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32-C3-DevKitM-1；保留日志/抓包/寄存器读回 | R03-002-C952 |
+| 本页引脚组合 | GPIO9（BOOT/strapping，I2C SCL 常用）；GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） | GPIO8 SDA / GPIO9 SCL（I2C 常用，注意 GPIO9 为 BOOT） / GPIO8（strapping，I2C SDA 常用） 复用与电平核对 | |
+| 寄存器与标志 | I2C_FIFO_CONF_REG / I2C_SDA_HIGH_PERIOD_REG | 示例地址 0x28；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32-C3-DevKitM-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：GPIO9（BOOT/strapping，I2C SCL 常用） → I2C_FIFO_CONF_REG → ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） → `idf.py -p /dev/ttyACM0 flash monitor`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-esp32-c3-i2c-7758；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x10 0x98 0x93 0xA0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V525 |
-| V2 | `[S] 0x4C 0xE2 0x71 0x2D [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V299 |
-| V3 | `[S] 0x4E 0xC4 0xAA 0xD7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V626 |
-| V4 | `[S] 0x67 0xFC 0x54 0x08 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V471 |
-| V5 | `[S] 0x3A 0x03 0x7E 0x04 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V058 |
-| V6 | `[S] 0x59 0x28 0x60 0x23 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V474 |
-| V7 | `[S] 0x64 0x4F 0x30 0xC1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V061 |
-| V8 | `[S] 0x24 0xDC 0x3E 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V624 |
+| V1 | `[S] 0x10 0x98 0x93 0xA0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x4C 0xE2 0x71 0x2D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x4E 0xC4 0xAA 0xD7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x67 0xFC 0x54 0x08 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x3A 0x03 0x7E 0x04 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x59 0x28 0x60 0x23 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x64 0x4F 0x30 0xC1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x24 0xDC 0x3E 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x28; SPEED=300000; BITRATE=125k; SAMPLE=77; TIMEOUT_MS=20
-echo 'R03-002 i2c esp32-c3 699438'
+echo ' i2c esp32-c3 699438'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-002 i2c esp32-c3 699438'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-esp32-c3-pinout-003.md)
-- [上一轮同类速查表 R02](./r02-esp32-c3-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-c3-pinout-003.md)
+- [上一轮同类速查表](./r02-esp32-c3-pinout-002.md)
+
+---
+
+**上一篇**：[ESP32-C3 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（ESP32-C3-WROO](./r03-esp32-c3-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气（ESP32-C3](./r03-esp32-c3-pinout-003.md)

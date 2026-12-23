@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：原理图审查与 EMC"
-description: "原理图审查与 EMC：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "schematic"]
+description: "原理图审查与 EMC：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "schematic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 嵌入式与硬件场景：原理图审查与 EMC
 
-复核 ddch39：阈值 86 %；超时 548 ms；样本 66 份；接口 DMA；温度 81 °C；时钟 74 MHz。 对照 ddch39：掩码 0x35A0；电流 689 mA；重试 6 次；功率 448 mW；主题 原理图审查与 EMC。 样例 ddch39：温度 77 °C，掩码 0x7E9A，重试 4 次，偏移 0x7736。
+复核 ddch39：阈值 86 %；超时 548 ms；样本 66 份；接口 DMA；温度 81 °C；时钟 74 MHz。对照 ddch39：掩码 0x35A0；电流 689 mA；重试 6 次；功率 448 mW；主题原理图审查与 EMC。样例 ddch39：温度 77 °C，掩码 0x7E9A，重试 4 次，偏移 0x7736。
 
 ## 适用范围与核验口径（bouqtp）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ddch39：偏移 0xDC1A；功率 451 mW；接口 CAN；时钟 100 MHz。 复核 ddch39：电压 2.4 V，时钟 144 MHz，电流 497 mA，重试 4 轮。 基线 ddch39：温度 55 °C；电压 3.5 V；样本 70 份；超时 390 ms。
+记录 ddch39：偏移 0xDC1A；功率 451 mW；接口 CAN；时钟 100 MHz。复核 ddch39：电压 2.4 V，时钟 144 MHz，电流 497 mA，重试 4 轮。基线 ddch39：温度 55 °C；电压 3.5 V；样本 70 份；超时 390 ms。
 
 ## 核心要点（8 条）（bouqtp）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-008） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 schematic-emc` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-008） |
 
-归档 ddch39：总线 DMA；功率 749 mW；频率 729 kHz；样本 24 份。 示例 ddch39：总线 SPI，接口 UART，校验 0xD464，频率 756 kHz，超时 566 ms。 配置 ddch39：电压 2.5 V；频率 145 kHz；重试 2 次；接口 UART；样本 111 条；功率 692 mW。
+归档 ddch39：总线 DMA；功率 749 mW；频率 729 kHz；样本 24 份。示例 ddch39：总线 SPI，接口 UART，校验 0xD464，频率 756 kHz，超时 566 ms。配置 ddch39：电压 2.5 V；频率 145 kHz；重试 2 次；接口 UART；样本 111 条；功率 692 mW。
 
 ```c
 /* 外设配置示例：原理图审查与 EMC（D15-new-008） */
@@ -146,27 +145,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k schematic_emc
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008041 / 80 MHz / 75 ms / 3.1 V / 69% / 129 KB / R06-D15 / E0214 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008041 / 80 MHz / 75 ms / 3.1 V / 69% / 129 KB / E0214 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bouqtp）
 
-记录 ddch39：步长 19 KB，阈值 73 %，校验 0xD464，重试 3 轮，样本 48 组，时钟 13 MHz。 对照 ddch39：频率 249 kHz、样本 46 组、接口 DMA、电压 2.2 V。 示例 ddch39：阈值 89 %，超时 228 ms，功率 481 mW，样本 103 份，掩码 0xEFF5；命令 idf.py set-target esp32s3 && idf.py build。
+记录 ddch39：步长 19 KB，阈值 73 %，校验 0xD464，重试 3 轮，样本 48 组，时钟 13 MHz。对照 ddch39：频率 249 kHz、样本 46 组、接口 DMA、电压 2.2 V。示例 ddch39：阈值 89 %，超时 228 ms，功率 481 mW，样本 103 份，掩码 0xEFF5；命令 idf.py set-target esp32s3 && idf.py build。
 
-核对 ddch39：频率 659 kHz；超时 85 ms；功率 85 mW；偏移 0x7736；总线 DMA；温度 36 °C。 核对 ddch39：校验 0x5B51；阈值 55 %；掩码 0x9DD3；超时 192 ms。 口径 ddch39：时钟 184 MHz；总线 SPI；接口 UART；超时 298 ms；掩码 0xEFF5。
+核对 ddch39：频率 659 kHz；超时 85 ms；功率 85 mW；偏移 0x7736；总线 DMA；温度 36 °C。核对 ddch39：校验 0x5B51；阈值 55 %；掩码 0x9DD3；超时 192 ms。口径 ddch39：时钟 184 MHz；总线 SPI；接口 UART；超时 298 ms；掩码 0xEFF5。
 
-验收 ddch39：步长 62 KB；接口 PWM；功率 223 mW；时钟 67 MHz。 归档 ddch39：步长 23 B，温度 82 °C，频率 344 kHz，电流 528 mA，功率 249 mW。 核对 ddch39：阈值 83 %、电流 274 mA、超时 447 ms、功率 256 mW、掩码 0xEFF5、重试 1 次。 跟踪 ddch39：电流 238 mA；电压 2.5 V；温度 80 °C；掩码 0x113F；超时 141 ms；步长 50 KB。 归档 ddch39：总线 ADC、接口 PWM、超时 163 ms、时钟 45 MHz。
+验收 ddch39：步长 62 KB；接口 PWM；功率 223 mW；时钟 67 MHz。归档 ddch39：步长 23 B，温度 82 °C，频率 344 kHz，电流 528 mA，功率 249 mW。核对 ddch39：阈值 83 %、电流 274 mA、超时 447 ms、功率 256 mW、掩码 0xEFF5、重试 1 次。跟踪 ddch39：电流 238 mA；电压 2.5 V；温度 80 °C；掩码 0x113F；超时 141 ms；步长 50 KB。归档 ddch39：总线 ADC、接口 PWM、超时 163 ms、时钟 45 MHz。
 
 ## 关联阅读（bouqtp）
 
-- R06 配套深化页：[r06-deepen-008-schematic-emc.md](r06-deepen-008-schematic-emc.md)
-- 同模块 R06 关联页（D15-new-005）：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
+- 配套深化页：[r06-deepen-008-schematic-emc.md](r06-deepen-008-schematic-emc.md)
+- 同模块关联页（D15-new-005）：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bouqtp）
 
-示例 ddch39：电流 507 mA；样本 13 条；掩码 0x9DD3；频率 153 kHz。 基线 ddch39：温度 78 °C，接口 ADC，电压 2.2 V，步长 47 B，电流 812 mA。 复核 ddch39：时钟 153 MHz、偏移 0xA46C、步长 37 KB、总线 I2C、校验 0xAA91。 复核 ddch39：总线 SPI；时钟 200 MHz；样本 51 份；功率 528 mW；步长 10 KB。 提醒 ddch39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「原理图审查与 EMC」记录不符以官方最新页面为准。 核对 ddch39：记录 D15-new-008 的主题为「原理图审查与 EMC」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+示例 ddch39：电流 507 mA；样本 13 条；掩码 0x9DD3；频率 153 kHz。基线 ddch39：温度 78 °C，接口 ADC，电压 2.2 V，步长 47 B，电流 812 mA。复核 ddch39：时钟 153 MHz、偏移 0xA46C、步长 37 KB、总线 I2C、校验 0xAA91。复核 ddch39：总线 SPI；时钟 200 MHz；样本 51 份；功率 528 mW；步长 10 KB。提醒 ddch39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「原理图审查与 EMC」记录不符以官方最新页面为准。核对 ddch39：记录 D15-new-008 的主题为「原理图审查与 EMC」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：串口与逻辑分析仪协作](./r06-007-uart-logic-analyzer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：量产测试夹具与固件](./r06-009-production-test.md)

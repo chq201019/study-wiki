@@ -1,15 +1,13 @@
 ---
-title: "STM32 跨系列 外设/寄存器速查表：LCD / FMC / DCMI / 以太网（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 · R01-004）"
-description: "STM32 跨系列 外设/寄存器速查表：LCD / FMC / DCMI / 以太网；适用 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 与 STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32 跨系列外设/寄存器速查表：LCD / FMC / DCMI / 以太网（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）"
+description: "STM32 跨系列外设/寄存器速查表：LCD / FMC / DCMI / 以太网；适用 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 与 STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32 跨系列 / STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 / STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL"
@@ -20,9 +18,9 @@ sources:
   - "STM32 跨系列 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32 跨系列 外设/寄存器速查表：LCD / FMC / DCMI / 以太网（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 · R01-004）
+# STM32 跨系列外设/寄存器速查表：LCD / FMC / DCMI / 以太网（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）
 
-> **适用型号/版本**：STM32 跨系列（代表型号：STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）｜ **SDK/工具链**：STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32 跨系列（代表型号：STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）｜ **SDK/工具链**：STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32 跨系列 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32 跨系列 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -79,13 +77,13 @@ void board_pin_init(void) {
 
 ## 使用与核验建议
 
-本表用于 STM32 跨系列 的「LCD / FMC / DCMI / 以太网」核对：先确认供电/共地与 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于 STM32 跨系列的「LCD / FMC / DCMI / 以太网」核对：先确认供电/共地与 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：高引脚数封装才有；DMA/Cache 与总线带宽；外部 SDRAM 时序配置复杂。
 - 边界条件：ADC 时钟分频需 ≤ datasheet 上限；采样时间匹配输入阻抗；校准与参考电压去耦。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-cross-periph-001](./r01-stm32-cross-periph-001.md)
+
+---
+
+**上一篇**：[STM32 跨系列外设/寄存器速查表：Flash 与启动（STM32 F0/F1/F2/F3/](./r01-stm32-cross-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 跨系列外设/寄存器速查表：EXTI / SYSCFG（STM32 F0/F1/F2](./r01-stm32-cross-periph-005.md)

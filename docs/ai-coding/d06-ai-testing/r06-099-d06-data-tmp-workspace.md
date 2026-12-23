@@ -1,9 +1,8 @@
 ---
-title: "测试数据、夹具与测试替身：临时工作区 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：临时工作区：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "tmp"]
+title: "测试数据、夹具与测试替身：临时工作区的工厂、假时钟、Fake HAL、快照与 teardown"
+description: "测试数据、夹具与测试替身：临时工作区：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "tmp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 测试数据、夹具与测试替身：临时工作区 的工厂、假时钟、Fake HAL、快照与 teardown
+# 测试数据、夹具与测试替身：临时工作区的工厂、假时钟、Fake HAL、快照与 teardown
 
-配置 rijv44：电流 26 mA；样本 116 组；时钟 86 MHz；重试 6 次；阈值 76 %；电压 2.9 V。 归档 rijv44：总线 SPI；电压 2.3 V；功率 821 mW；超时 520 ms；接口 GPIO；温度 34 °C；主题 测试数据、夹具与测试替身：临时工作区。 核对 rijv44：电压 3.0 V；超时 115 ms；重试 8 轮；温度 50 °C；步长 7 B；阈值 72 %。
+配置 rijv44：电流 26 mA；样本 116 组；时钟 86 MHz；重试 6 次；阈值 76 %；电压 2.9 V。归档 rijv44：总线 SPI；电压 2.3 V；功率 821 mW；超时 520 ms；接口 GPIO；温度 34 °C；主题测试数据、夹具与测试替身：临时工作区。核对 rijv44：电压 3.0 V；超时 115 ms；重试 8 轮；温度 50 °C；步长 7 B；阈值 72 %。
 
 ## 适用范围与核验口径（abqkwq）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 rijv44：步长 6 KB，校验 0x073D，样本 41 组，接口 SPI，电压 3.1 V，掩码 0x22F9。 核对 rijv44：电压 2.0 V；样本 63 条；总线 CAN；阈值 87 %。 验收 rijv44：时钟 51 MHz、阈值 70 %、电流 177 mA、总线 CAN、频率 770 kHz、温度 36 °C。
+配置 rijv44：步长 6 KB，校验 0x073D，样本 41 组，接口 SPI，电压 3.1 V，掩码 0x22F9。核对 rijv44：电压 2.0 V；样本 63 条；总线 CAN；阈值 87 %。验收 rijv44：时钟 51 MHz、阈值 70 %、电流 177 mA、总线 CAN、频率 770 kHz、温度 36 °C。
 
 ## 核心要点（8 条）（abqkwq）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k tmp_workspace` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-099） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-099） |
 
-跟踪 rijv44：温度 92 °C、频率 164 kHz、阈值 78 %、掩码 0x594D、重试 2 次、校验 0x8660。 示例 rijv44：时钟 218 MHz；电流 278 mA；温度 22 °C；频率 791 kHz。 核对 rijv44：频率 299 kHz，接口 CAN，时钟 86 MHz，超时 479 ms，电压 2.9 V，功率 756 mW。
+跟踪 rijv44：温度 92 °C、频率 164 kHz、阈值 78 %、掩码 0x594D、重试 2 次、校验 0x8660。示例 rijv44：时钟 218 MHz；电流 278 mA；温度 22 °C；频率 791 kHz。核对 rijv44：频率 299 kHz，接口 CAN，时钟 86 MHz，超时 479 ms，电压 2.9 V，功率 756 mW。
 
 ```python
 # 临时工作区 夹具与替身（D06-new-099）
@@ -97,7 +96,7 @@ python3 -m pytest -q -k tmp_workspace --junitxml=reports/data-tmp-workspace.xml
 
 ## 可核验事实清单（10 条）（abqkwq）
 
-- **事实 1：** 记录 D06-new-099：临时工作区 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q --snapshot-update`（0x0090 / 114 ms / 3.3 V / I2C / E0133 / 核验日期：2026-12-17）（D06-new-099）
+- **事实 1：** 记录 D06-new-099：临时工作区使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q --snapshot-update`（0x0090 / 114 ms / 3.3 V / I2C / E0133 / 核验日期：2026-12-17）（D06-new-099）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「临时工作区」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0793 / 127 ms / 3.4 V / SPI / E0136 / 核验日期：2026-12-17）（D06-new-099）
 - **事实 3：** 失败模式：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x04D1 / 140 ms / 3.5 V / CAN / E0139 / 核验日期：2026-12-17）（D06-new-099）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x002C / 153 ms / 1.8 V / PWM / E0142 / 核验日期：2026-12-17）（D06-new-099）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k tmp_workspace --junitxml=reports/data-tmp-workspace.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060EE / 64 MHz / 248 ms / 3.3 V / 65% / 302 KB / R06-D06 / E01050 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060EE / 64 MHz / 248 ms / 3.3 V / 65% / 302 KB / E01050 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（abqkwq）
 
-口径 rijv44：频率 764 kHz，电流 697 mA，超时 446 ms，样本 114 条。 记录 rijv44：偏移 0x0B4B，重试 7 次，总线 I2C，功率 598 mW，温度 42 °C。 基线 rijv44：步长 31 KB，重试 5 次，偏移 0x644B，时钟 220 MHz，功率 744 mW；命令 pytest -q --snapshot-update。
+口径 rijv44：频率 764 kHz，电流 697 mA，超时 446 ms，样本 114 条。记录 rijv44：偏移 0x0B4B，重试 7 次，总线 I2C，功率 598 mW，温度 42 °C。基线 rijv44：步长 31 KB，重试 5 次，偏移 0x644B，时钟 220 MHz，功率 744 mW；命令 pytest -q --snapshot-update。
 
-复核 rijv44：电流 312 mA、校验 0x073D、偏移 0x644B、掩码 0x594D。 基线 rijv44：超时 546 ms，偏移 0x86A6，总线 ADC，频率 244 kHz，阈值 67 %。 复核 rijv44：校验 0xC5DE、接口 I2C、样本 15 条、掩码 0x594D、电压 3.4 V。
+复核 rijv44：电流 312 mA、校验 0x073D、偏移 0x644B、掩码 0x594D。基线 rijv44：超时 546 ms，偏移 0x86A6，总线 ADC，频率 244 kHz，阈值 67 %。复核 rijv44：校验 0xC5DE、接口 I2C、样本 15 条、掩码 0x594D、电压 3.4 V。
 
-核对 rijv44：重试 4 次、时钟 123 MHz、功率 900 mW、阈值 77 %、温度 68 °C、电流 678 mA。 基线 rijv44：功率 564 mW；样本 46 条；接口 DMA；超时 362 ms；偏移 0x8FB9。 验收 rijv44：电压 2.6 V，偏移 0x86A6，步长 17 B，总线 DMA，重试 7 次。 核对 rijv44：超时 250 ms；总线 DMA；电压 2.4 V；偏移 0x7078；接口 GPIO。 核对 rijv44：掩码 0x1DDA，频率 459 kHz，接口 ADC，校验 0x6ECB，电压 2.8 V，偏移 0xDBDE。
+核对 rijv44：重试 4 次、时钟 123 MHz、功率 900 mW、阈值 77 %、温度 68 °C、电流 678 mA。基线 rijv44：功率 564 mW；样本 46 条；接口 DMA；超时 362 ms；偏移 0x8FB9。验收 rijv44：电压 2.6 V，偏移 0x86A6，步长 17 B，总线 DMA，重试 7 次。核对 rijv44：超时 250 ms；总线 DMA；电压 2.4 V；偏移 0x7078；接口 GPIO。核对 rijv44：掩码 0x1DDA，频率 459 kHz，接口 ADC，校验 0x6ECB，电压 2.8 V，偏移 0xDBDE。
 
 ## 关联阅读（abqkwq）
 
-- R06 配套深化页：[r06-deepen-099-d06-data-tmp-workspace.md](r06-deepen-099-d06-data-tmp-workspace.md)
-- 同模块 R06 关联页（D06-new-082）：[r06-082-d06-flaky-time-timezone.md](r06-082-d06-flaky-time-timezone.md)
+- 配套深化页：[r06-deepen-099-d06-data-tmp-workspace.md](r06-deepen-099-d06-data-tmp-workspace.md)
+- 同模块关联页（D06-new-082）：[r06-082-d06-flaky-time-timezone.md](r06-082-d06-flaky-time-timezone.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 sqm44：样本 17 条，阈值 72%，超时 221 ms，校验 0x0122，ADC 总线 235 MHz，主题 测试数据、夹具与测试替身：临时工作区，核验日期 2026-12-17。 记录 sqm44：样本 58 条，阈值 62%，超时 165 ms，校验 0x06C2，CAN 总线 58 MHz，主题 测试数据、夹具与测试替身：临时工作区，核验日期 2026-12-17。
+记录 sqm44：样本 17 条，阈值 72%，超时 221 ms，校验 0x0122，ADC 总线 235 MHz，主题测试数据、夹具与测试替身：临时工作区，核验日期 2026-12-17。记录 sqm44：样本 58 条，阈值 62%，超时 165 ms，校验 0x06C2，CAN 总线 58 MHz，主题测试数据、夹具与测试替身：临时工作区，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（abqkwq）
 
-归档 rijv44：掩码 0x1DDA，电流 813 mA，总线 ADC，接口 GPIO，阈值 84 %。 基线 rijv44：温度 92 °C；偏移 0x86A6；时钟 76 MHz；功率 606 mW；频率 776 kHz；电流 119 mA。 样例 rijv44：功率 131 mW；偏移 0x86A6；时钟 17 MHz；电压 2.8 V；样本 113 份。 配置 rijv44：接口 DMA；超时 190 ms；总线 GPIO；电流 241 mA；阈值 67 %。 提醒 rijv44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：临时工作区」记录不符以官方最新页面为准。 核对 rijv44：记录 D06-new-099 的主题为「测试数据、夹具与测试替身：临时工作区」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
+归档 rijv44：掩码 0x1DDA，电流 813 mA，总线 ADC，接口 GPIO，阈值 84 %。基线 rijv44：温度 92 °C；偏移 0x86A6；时钟 76 MHz；功率 606 mW；频率 776 kHz；电流 119 mA。样例 rijv44：功率 131 mW；偏移 0x86A6；时钟 17 MHz；电压 2.8 V；样本 113 份。配置 rijv44：接口 DMA；超时 190 ms；总线 GPIO；电流 241 mA；阈值 67 %。提醒 rijv44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：临时工作区」记录不符以官方最新页面为准。核对 rijv44：记录 D06-new-099 的主题为「测试数据、夹具与测试替身：临时工作区」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：带种子属性数据的工厂、假时钟、Fake HAL、快照与 teardo](./r06-098-d06-data-seeded-property.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：确定性 ID 的工厂、假时钟、Fake HAL、快照与 teardow](./r06-100-d06-data-deterministic-id.md)

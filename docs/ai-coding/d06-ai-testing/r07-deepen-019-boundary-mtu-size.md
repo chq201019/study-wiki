@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助测试：MTU 尺寸——回归用例与验收证据"
-description: "深化·回归用例：MTU 尺寸 的测试审查与失败修复：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07深化", "r07", "boundary", "mtu-size", "deepen"]
+title: "深化·AI 辅助测试：MTU 尺寸——回归用例与验收证据"
+description: "深化·回归用例：MTU 尺寸的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "mtu-size"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d06-ai-testing/r07-019-boundary-mtu-size.md"
 test_framework: "pytest.mark.parametrize / Ceedling"
 test_command: "pytest -q -k mtu_size --maxfail=1 --tb=short"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助测试：MTU 尺寸——回归用例与验收证据
+# 深化·AI 辅助测试：MTU 尺寸——回归用例与验收证据
 
-核对 hsbo03 在「深化·回归用例：MTU 尺寸 的测试审查与失败修复」主题下复核 并发共享状态：端口 /dev/ttyUSB0，地址 0x40077272；电流 459 mA；频率 73 kHz，耗时 203 ms，阈值 65 %；接口 PWM。 针对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的配置默认值，口径 hsbo03 给出字段 电流 153 mA；并行号 351 L，长度 1435 byte；地址 0x400BEC16、缓冲 216 KB。 按 D06-D019 口径，核对 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 误差 129 ppm；并掩码 0x3B1F / 覆盖率 67 %，地址 0x400B6C03，电压 31.7 V、行号 765 L；补充项 权限审计。
+核对 hsbo03 在「深化·回归用例：MTU 尺寸的测试审查与失败修复」主题下复核并发共享状态：端口 /dev/ttyUSB0，地址 0x40077272；电流 459 mA；频率 73 kHz，耗时 203 ms，阈值 65 %；接口 PWM。针对「深化·回归用例：MTU 尺寸的测试审查与失败修复」的配置默认值，口径 hsbo03 给出字段电流 153 mA；并行号 351 L，长度 1435 byte；地址 0x400BEC16、缓冲 216 KB。按 D06-D019 口径，核对 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出误差 129 ppm；并掩码 0x3B1F / 覆盖率 67 %，地址 0x400B6C03，电压 31.7 V、行号 765 L；补充项权限审计。
 
 ## 适用范围与核验口径（hsbo03）
 
@@ -36,13 +34,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的依赖版本，口径 hsbo03 给出字段 端口 /dev/ttyACM0、步长 51 B；超时 206 ms；并长度 186 byte；重试 5 轮、漏报率 8 % | 电压 24.3 V；并保护率 84 %。 归档 hsbo03 检查「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 基线对比 时记录：版本 v8.1.7；行号 264 L / 队列 29 条，且温度 93 °C，超时 39 ms | 频率 183 MHz，且保护率 95 %，且依赖 19 个；关联命令 pytest -q -k mtu_size --maxfail=1 --。 围绕「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 边界用例 与 错误路径，校准 hsbo03 记录 耗时 235 ms | 用例 50 条 | 接口 SDIO，且样本 15 批；漏报率 4 %；超时 133 ms；偏移 0x01A2。
+针对「深化·回归用例：MTU 尺寸的测试审查与失败修复」的依赖版本，口径 hsbo03 给出字段端口 /dev/ttyACM0、步长 51 B；超时 206 ms；并长度 186 byte；重试 5 轮、漏报率 8 % | 电压 24.3 V；并保护率 84 %。归档 hsbo03 检查「深化·回归用例：MTU 尺寸的测试审查与失败修复」的基线对比时记录：版本 v8.1.7；行号 264 L / 队列 29 条，且温度 93 °C，超时 39 ms | 频率 183 MHz，且保护率 95 %，且依赖 19 个；关联命令 pytest -q -k mtu_size --maxfail=1 --。围绕「深化·回归用例：MTU 尺寸的测试审查与失败修复」的边界用例与错误路径，校准 hsbo03 记录耗时 235 ms | 用例 50 条 | 接口 SDIO，且样本 15 批；漏报率 4 %；超时 133 ms；偏移 0x01A2。
 
 ## 核心要点（8 条）（hsbo03）
 
 1. 【MTU 尺寸】框架与命令：pytest.mark.parametrize / Ceedling；主验证命令 `pytest -q -k mtu_size --maxfail=1 --tb=short`，核验日期 2026-12-17（PWM / 29 ms / 0x0CD8 / E0119 / 核验日期：2026-12-17）（D06-D019）
 2. 测试目标：MTU 尺寸；断言口径为「boundary；针对「MTU 尺寸」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（PWM / 36 ms / 0x007C / E0124 / 核验日期：2026-12-17）（D06-D019）
-3. 失败案例：回归用例：MTU 尺寸 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（CAN / 43 ms / 0x094E / E0129 / 核验日期：2026-12-17）（D06-D019）
+3. 失败案例：回归用例：MTU 尺寸审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（CAN / 43 ms / 0x094E / E0129 / 核验日期：2026-12-17）（D06-D019）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 6 个用例（I2C / 50 ms / 0x039D / E0134 / 核验日期：2026-12-17）（D06-D019）
 5. 确定性：固定随机种子 1035、清理临时目录、禁用外网，重复运行 20 次结果一致（UART / 57 ms / 0x03CD / E0139 / 核验日期：2026-12-17）（D06-D019）
 6. 覆盖率与有效性：变更行覆盖率不低于 87%，变异杀死率不低于 72%（UART / 64 ms / 0x0750 / E0144 / 核验日期：2026-12-17）（D06-D019）
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D019） |
 | `pytest -q -k mtu_size --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D019） |
 
-按 D06-D019 口径，记录 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 耗时 380 ms | 误差 95 %、种子 10120 | 接口 USB、用例 4 条 | 占比 47 %、总线 DMA；补充项 性能基线。 按 D06-D019 口径，记录 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 总线 UART；重试 3 次；并缓冲 39 KB，用例 17 个 | 轮次 1 轮 / 超时 397 ms；并误差 152 ppm；补充项 依赖版本。 按 D06-D019 口径，留档 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 并发 11 线程；步长 41 KB，且用例 6 个，且深度 12 层；并校验 0xB07D；补充项 配置默认值。
+按 D06-D019 口径，记录 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出耗时 380 ms | 误差 95 %、种子 10120 | 接口 USB、用例 4 条 | 占比 47 %、总线 DMA；补充项性能基线。按 D06-D019 口径，记录 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出总线 UART；重试 3 次；并缓冲 39 KB，用例 17 个 | 超时 397 ms；并误差 152 ppm；补充项依赖版本。按 D06-D019 口径，留档 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出并发 11 线程；步长 41 KB，且用例 6 个，且深度 12 层；并校验 0xB07D；补充项配置默认值。
 
 ```python
 # MTU 尺寸 边界值参数化（D06-D019）
@@ -95,9 +93,9 @@ pytest -q -k mtu_size -o junit_family=xunit2 --junitxml=reports/boundary-mtu-siz
 
 ## 可核验事实清单（10 条）（hsbo03）
 
-- **事实 1：** 记录 D06-D019：MTU 尺寸 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k mtu_size --maxfail=1 --tb=short`（0x002C / 183 ms / 1.9 V / PWM / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
+- **事实 1：** 记录 D06-D019：MTU 尺寸使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k mtu_size --maxfail=1 --tb=short`（0x002C / 183 ms / 1.9 V / PWM / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
 - **事实 2：** 测试断言：boundary；针对「MTU 尺寸」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x02A4 / 196 ms / 2.0 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
-- **事实 3：** 失败模式：回归用例：MTU 尺寸 审查发现断言过弱、边界遗漏或夹具残留（0x04DA / 209 ms / 2.1 V / CAN / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
+- **事实 3：** 失败模式：回归用例：MTU 尺寸审查发现断言过弱、边界遗漏或夹具残留（0x04DA / 209 ms / 2.1 V / CAN / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x01CB / 222 ms / 2.2 V / DMA / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
 - **事实 5：** 随机种子固定为 1035，重复运行 20 次目标 0 次抖动（0x0203 / 235 ms / 2.3 V / PWM / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
 - **事实 6：** 变更行覆盖率目标 0.87，变异杀死率目标 0.72（0x0B30 / 8 ms / 2.4 V / UART / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D019）
@@ -143,31 +141,35 @@ pytest -q -k mtu_size -o junit_family=xunit2 --junitxml=reports/boundary-mtu-siz
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000807C / 80 MHz / 134 ms / 3.1 V / 92% / 188 KB / R07-D06 / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000807C / 80 MHz / 134 ms / 3.1 V / 92% / 188 KB / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hsbo03）
 
-采样 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸 的测试审查与失败修复」主题下复核：端口 /dev/ttyUSB0，队列 11 条，样本 147 份，且功率 796 mW，且频率 52 kHz / 温度 66 °C / 并发 18 任务。 审查 hsbo03 检查「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 资源释放路径 时记录：功率 588 mW，且频率 216 kHz，地址 0x400BD4CE；并轮次 1 轮，电流 382 mA、重试 3 次；关联命令 pytest -q -k mtu_size --maxfail=1 --。 核对 hsbo03 检查「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 输入边界 时记录：耗时 479 ms；接口 USB、用例 26 个；并覆盖率 86 % | 频率 126 kHz / 电流 75 mA；关联命令 pytest -q -k mtu_size --maxfail=1 --。
+采样 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸的测试审查与失败修复」主题下复核：端口 /dev/ttyUSB0，队列 11 条，样本 147 份，且功率 796 mW，且频率 52 kHz / 温度 66 °C / 并发 18 任务。审查 hsbo03 检查「深化·回归用例：MTU 尺寸的测试审查与失败修复」的资源释放路径时记录：功率 588 mW，且频率 216 kHz，地址 0x400BD4CE；并电流 382 mA、重试 3 次；关联命令 pytest -q -k mtu_size --maxfail=1 --。核对 hsbo03 检查「深化·回归用例：MTU 尺寸的测试审查与失败修复」的输入边界时记录：耗时 479 ms；接口 USB、用例 26 个；并覆盖率 86 % | 频率 126 kHz / 电流 75 mA；关联命令 pytest -q -k mtu_size --maxfail=1 --。
 
-基线 hsbo03 检查「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 夹具清理 时记录：深度 3 层、总线 ADC，功率 500 mW；并频率 22 kHz，漏报率 3 %；地址 0x4007443B，且长度 3483 byte；关联命令 pytest -q -k mtu_size --maxfail=1 --。 溯源 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸 的测试审查与失败修复」主题下复核：功率 45 mW、温度 40 °C；耗时 212 ms / 总线 CAN；并超时 422 ms。 按 D06-D019 口径，审查 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 接口 PWM；并样本 38 份，频率 211 MHz；误差 109 ppm | 偏移 0x0374；掩码 0xDAA6，且缓冲 230 KB；补充项 依赖版本。
+基线 hsbo03 检查「深化·回归用例：MTU 尺寸的测试审查与失败修复」的夹具清理时记录：深度 3 层、总线 ADC，功率 500 mW；并频率 22 kHz，漏报率 3 %；地址 0x4007443B，且长度 3483 byte；关联命令 pytest -q -k mtu_size --maxfail=1 --。溯源 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸的测试审查与失败修复」主题下复核：功率 45 mW、温度 40 °C；耗时 212 ms / 总线 CAN；并超时 422 ms。按 D06-D019 口径，审查 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出接口 PWM；并样本 38 份，频率 211 MHz；误差 109 ppm | 偏移 0x0374；掩码 0xDAA6，且缓冲 230 KB；补充项依赖版本。
 
-提醒 hsbo03：本页「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D019 记录不符，以官方最新页面为准并登记差异。 针对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的依赖版本，审查 hsbo03 给出字段 偏移 0x0B0C，校验 0x033C、误报率 18 %、用例 15 个；功率 591 mW，且阈值 63 % / 温度 11 °C。 复核 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸 的测试审查与失败修复」主题下复核：漏报率 2 %；深度 9 级 / 覆盖率 97 %；并行号 582 L、阈值 98 %；总线 GPIO。 围绕「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 并发共享状态 与 兼容接口，拆解 hsbo03 记录 样本 104 份，偏移 0x0A2B / 长度 616 KB；覆盖率 71 %，端口 /dev/ttyUSB1。
+提醒 hsbo03：本页「深化·回归用例：MTU 尺寸的测试审查与失败修复」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D019 记录不符，以官方最新页面为准并登记差异。针对「深化·回归用例：MTU 尺寸的测试审查与失败修复」的依赖版本，审查 hsbo03 给出字段偏移 0x0B0C，校验 0x033C、误报率 18 %、用例 15 个；功率 591 mW，且阈值 63 % / 温度 11 °C。复核 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸的测试审查与失败修复」主题下复核：漏报率 2 %；深度 9 级 / 覆盖率 97 %；并行号 582 L、阈值 98 %；总线 GPIO。围绕「深化·回归用例：MTU 尺寸的测试审查与失败修复」的并发共享状态与兼容接口，拆解 hsbo03 记录样本 104 份，偏移 0x0A2B / 长度 616 KB；覆盖率 71 %，端口 /dev/ttyUSB1。
 
 ## 关联阅读（hsbo03）
 
-- R07 基础页：[r07-019-boundary-mtu-size.md](r07-019-boundary-mtu-size.md)
-- 同模块 R07 关联页（D06-N015）：[r07-015-spec-rollback-condition.md](r07-015-spec-rollback-condition.md)
+- 基础页：[r07-019-boundary-mtu-size.md](r07-019-boundary-mtu-size.md)
+- 同模块关联页（D06-N015）：[r07-015-spec-rollback-condition.md](r07-015-spec-rollback-condition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hsbo03）
 
-围绕「深化·回归用例：MTU 尺寸 的测试审查与失败修复」的 审计证据 与 依赖版本，采样 hsbo03 记录 偏移 0x09B9、依赖 25 个、重试 4 轮；样本 224 批，且并发 10 任务 / 功率 247 mW；并缓冲 128 byte / 频率 125 kHz。 按 D06-D019 口径，标注 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 掩码 0xEF7E，且误报率 19 %，保护率 88 %，版本 v3.5.4、行号 818 L；重试 1 次；补充项 输入边界。 归档 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸 的测试审查与失败修复」主题下复核：阈值 95 %；超时 870 ms，重试 7 轮，保护率 88 %，频率 57 kHz。 按 D06-D019 口径，采样 hsbo03 对「深化·回归用例：MTU 尺寸 的测试审查与失败修复」给出 功率 292 mW、深度 6 级；误差 155 ppm；电流 475 mA，缓冲 58 KB | 温度 31 °C；补充项 版本核验。
+围绕「深化·回归用例：MTU 尺寸的测试审查与失败修复」的审计证据与依赖版本，采样 hsbo03 记录偏移 0x09B9、依赖 25 个、重试 4 轮；样本 224 批，且并发 10 任务 / 功率 247 mW；并缓冲 128 byte / 频率 125 kHz。按 D06-D019 口径，标注 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出掩码 0xEF7E，且误报率 19 %，保护率 88 %，版本 v3.5.4、行号 818 L；重试 1 次；补充项输入边界。归档 hsbo03（D06-D019）在「深化·回归用例：MTU 尺寸的测试审查与失败修复」主题下复核：阈值 95 %；超时 870 ms，重试 7 轮，保护率 88 %，频率 57 kHz。按 D06-D019 口径，采样 hsbo03 对「深化·回归用例：MTU 尺寸的测试审查与失败修复」给出功率 292 mW、深度 6 级；误差 155 ppm；电流 475 mA，缓冲 58 KB | 温度 31 °C；补充项版本核验。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：空数组——指标对比与验收证据](./r07-deepen-018-boundary-empty-array.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：Flash 分区边界——攻击面复核与验收证据](./r07-deepen-020-boundary-flash-boundary.md)

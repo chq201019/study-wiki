@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：Flaky 复现 的最小复现已观测证据"
-description: "Flaky 复现 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "flaky-repro", "min-repro"]
+title: "AI 辅助调试：Flaky 复现的最小复现已观测证据"
+description: "Flaky 复现 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "flaky-repro", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：Flaky 复现 的最小复现已观测证据
+# AI 辅助调试：Flaky 复现的最小复现已观测证据
 
-复核 cajz23：偏移 0xDBAA；超时 322 ms；温度 76 °C；样本 85 份；步长 23 KB；频率 331 kHz。 验收 cajz23：校验 0xE2E1；接口 ADC；电压 2.3 V；掩码 0x13C8；主题 Flaky 复现 · 最小复现已观测证据。 示例 cajz23：样本 118 份、掩码 0xE97C、阈值 91 %、步长 63 KB、频率 462 kHz、总线 PWM。
+复核 cajz23：偏移 0xDBAA；超时 322 ms；温度 76 °C；样本 85 份；步长 23 KB；频率 331 kHz。验收 cajz23：校验 0xE2E1；接口 ADC；电压 2.3 V；掩码 0x13C8；主题 Flaky 复现 · 最小复现已观测证据。示例 cajz23：样本 118 份、掩码 0xE97C、阈值 91 %、步长 63 KB、频率 462 kHz、总线 PWM。
 
 ## 适用范围与核验口径（pzayxy）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 cajz23：温度 43 °C，偏移 0xC03E，样本 29 份，频率 397 kHz，重试 3 轮。 示例 cajz23：阈值 85 %、步长 61 B、掩码 0xDBC6、电流 690 mA、电压 2.3 V、温度 60 °C。 基线 cajz23：偏移 0xDBAA，电压 1.9 V，样本 25 条，校验 0xBB44，重试 2 次，步长 22 KB。
+复核 cajz23：温度 43 °C，偏移 0xC03E，样本 29 份，频率 397 kHz，重试 3 轮。示例 cajz23：阈值 85 %、步长 61 B、掩码 0xDBC6、电流 690 mA、电压 2.3 V、温度 60 °C。基线 cajz23：偏移 0xDBAA，电压 1.9 V，样本 25 条，校验 0xBB44，重试 2 次，步长 22 KB。
 
 ## 核心要点（8 条）（pzayxy）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-016） |
 | `pytest -q -k flaky_repro_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-016） |
 
-对照 cajz23：校验 0xE2E1；电压 2.1 V；重试 6 轮；频率 427 kHz。 归档 cajz23：温度 92 °C；超时 116 ms；总线 UART；频率 514 kHz。 核对 cajz23：阈值 82 %；重试 3 轮；校验 0x6C62；温度 50 °C。
+对照 cajz23：校验 0xE2E1；电压 2.1 V；重试 6 轮；频率 427 kHz。归档 cajz23：温度 92 °C；超时 116 ms；总线 UART；频率 514 kHz。核对 cajz23：阈值 82 %；重试 3 轮；校验 0x6C62；温度 50 °C。
 
 ```python
 # 主题：Flaky 复现 · 最小复现已观测证据（D05-new-016）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030E0 / 40 MHz / 234 ms / 3.4 V / 60% / 288 KB / R06-D05 / E0730 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030E0 / 40 MHz / 234 ms / 3.4 V / 60% / 288 KB / E0730 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pzayxy）
 
-归档 cajz23：电流 331 mA，校验 0x2F06，电压 1.8 V，阈值 86 %。 基线 cajz23：步长 48 KB、电流 568 mA、电压 1.8 V、时钟 61 MHz、总线 DMA、接口 CAN。 记录 cajz23：阈值 90 %，掩码 0xE97C，电压 2.1 V，偏移 0x80B2，电流 787 mA，超时 463 ms；命令 pytest -q -x --tb=short。
+归档 cajz23：电流 331 mA，校验 0x2F06，电压 1.8 V，阈值 86 %。基线 cajz23：步长 48 KB、电流 568 mA、电压 1.8 V、时钟 61 MHz、总线 DMA、接口 CAN。记录 cajz23：阈值 90 %，掩码 0xE97C，电压 2.1 V，偏移 0x80B2，电流 787 mA，超时 463 ms；命令 pytest -q -x --tb=short。
 
-样例 cajz23：校验 0xE2E1，重试 8 次，掩码 0xDBC6，样本 89 份。 口径 cajz23：超时 283 ms，总线 ADC，掩码 0xDBC6，频率 262 kHz，重试 2 轮。 样例 cajz23：时钟 36 MHz；功率 485 mW；样本 12 条；校验 0xBB44。
+样例 cajz23：校验 0xE2E1，重试 8 次，掩码 0xDBC6，样本 89 份。口径 cajz23：超时 283 ms，总线 ADC，掩码 0xDBC6，频率 262 kHz，重试 2 轮。样例 cajz23：时钟 36 MHz；功率 485 mW；样本 12 条；校验 0xBB44。
 
-配置 cajz23：电流 616 mA；阈值 70 %；温度 80 °C；总线 PWM。 验收 cajz23：偏移 0xDBAA，频率 573 kHz，电压 3.3 V，阈值 84 %。 复核 cajz23：电流 353 mA、时钟 167 MHz、偏移 0x7A71、校验 0xBB44。 复核 cajz23：功率 345 mW；总线 DMA；电流 82 mA；电压 3.1 V；样本 46 份；频率 470 kHz。 跟踪 cajz23：超时 101 ms，电压 2.7 V，样本 93 条，功率 669 mW，时钟 187 MHz，校验 0x03D6。
+配置 cajz23：电流 616 mA；阈值 70 %；温度 80 °C；总线 PWM。验收 cajz23：偏移 0xDBAA，频率 573 kHz，电压 3.3 V，阈值 84 %。复核 cajz23：电流 353 mA、时钟 167 MHz、偏移 0x7A71、校验 0xBB44。复核 cajz23：功率 345 mW；总线 DMA；电流 82 mA；电压 3.1 V；样本 46 份；频率 470 kHz。跟踪 cajz23：超时 101 ms，电压 2.7 V，样本 93 条，功率 669 mW，时钟 187 MHz，校验 0x03D6。
 
 ## 关联阅读（pzayxy）
 
-- R06 配套深化页：[r06-deepen-016-flaky-repro-min-repro.md](r06-deepen-016-flaky-repro-min-repro.md)
-- 同模块 R06 关联页（D05-new-023）：[r06-023-concurrency-race-hypothesis-bisect.md](r06-023-concurrency-race-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-016-flaky-repro-min-repro.md](r06-deepen-016-flaky-repro-min-repro.md)
+- 同模块关联页（D05-new-023）：[r06-023-concurrency-race-hypothesis-bisect.md](r06-023-concurrency-race-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pzayxy）
 
-归档 cajz23：功率 225 mW、偏移 0xC03E、阈值 70 %、电流 479 mA、超时 338 ms。 记录 cajz23：偏移 0xDBAA；功率 839 mW；温度 28 °C；步长 52 KB。 归档 cajz23：接口 ADC，温度 85 °C，掩码 0xDBC6，校验 0xBB44，偏移 0xD9CF。 复核 cajz23：偏移 0xDBAA、阈值 82 %、电流 62 mA、接口 GPIO。 提醒 cajz23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 cajz23：记录 D05-new-016 的主题为「Flaky 复现 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+归档 cajz23：功率 225 mW、偏移 0xC03E、阈值 70 %、电流 479 mA、超时 338 ms。记录 cajz23：偏移 0xDBAA；功率 839 mW；温度 28 °C；步长 52 KB。归档 cajz23：接口 ADC，温度 85 °C，掩码 0xDBC6，校验 0xBB44，偏移 0xD9CF。复核 cajz23：偏移 0xDBAA、阈值 82 %、电流 62 mA、接口 GPIO。提醒 cajz23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 cajz23：记录 D05-new-016 的主题为「Flaky 复现 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：覆盖率盲区定位的调试上下文打包与修复验证](./r06-015-coverage-blindspot-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：Flaky 复现的假设迭代与二分定位](./r06-017-flaky-repro-hypothesis-bisect.md)

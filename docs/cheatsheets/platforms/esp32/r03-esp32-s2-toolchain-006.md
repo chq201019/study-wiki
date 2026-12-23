@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（ESP32-S2-WROVER · R03-006）"
-description: "ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量；适用 ESP32-S2-WROVER 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（ESP32-S2-WROVER）"
+description: "ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量；适用 ESP32-S2-WROVER 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-s2"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-s2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-WROVER / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（ESP32-S2-WROVER · R03-006）
+# ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（ESP32-S2-WROVER）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-WROVER）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-WROVER）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 时钟/CS 波形与示波器测量） | `idf.py set-target esp32s2` | ESP-IDF v5.5.x | R03-006 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 时钟/CS 波形与示波器测量） | `idf.py build` | ESP-IDF v5.5.x | R03-006 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 时钟/CS 波形与示波器测量） | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP-IDF v5.5.x | R03-006 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 时钟/CS 波形与示波器测量） | `esptool.py --chip esp32s2 chip_id` | ESP-IDF v5.5.x | R03-006 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 时钟/CS 波形与示波器测量） | `esptool.py --chip esp32s2 read_mac` | ESP-IDF v5.5.x | R03-006 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 时钟/CS 波形与示波器测量） | `idf.py set-target esp32s2` | ESP-IDF v5.5.x | 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 时钟/CS 波形与示波器测量） | `idf.py build` | ESP-IDF v5.5.x | 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 时钟/CS 波形与示波器测量） | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP-IDF v5.5.x | 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 时钟/CS 波形与示波器测量） | `esptool.py --chip esp32s2 chip_id` | ESP-IDF v5.5.x | 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 时钟/CS 波形与示波器测量） | `esptool.py --chip esp32s2 read_mac` | ESP-IDF v5.5.x | 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · ESP32-S2 · SPI 工具链 | 核验日期 2026-12-16
+#  · ESP32-S2 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32s2 chip_id
@@ -73,12 +71,12 @@ esptool.py --chip esp32s2 read_mac
 openocd -f board/esp32s2-kaluga-1.cfg
 xtensa-esp32s2-elf-gdb build/app.elf
 idf.py size
-echo 'verify R03-006 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-S2（ESP32-S2-WROVER）的「SPI 时钟/CS 波形与示波器测量」时，把 idf.py set-target esp32s2 作为入口、idf.py -p /dev/ttyUSB0 flash monitor 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S2（ESP32-S2-WROVER）的「SPI 时钟/CS 波形与示波器测量」时，把 idf.py set-target esp32s2 作为入口、idf.py -p /dev/ttyUSB0 flash monitor 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-006 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI 时钟/CS 波形与示波器测量」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ESP32-S2-WROVER）：围绕「SPI 时钟/CS 波形与示波器测量」在 idf.py set-target esp32s2 上搭建最小测试，记录 `idf.py build` 的输出，并比对 `SPI_MOSI_DLEN_REG` 的读回值。
-- 任务 B：以 idf.py -p /dev/ttyUSB0 flash monitor 作交叉查验，对照 `SPI_MISO_DLEN_REG` 与 `GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 idf.py -p /dev/ttyUSB0 flash monitor 作交叉查验，对照 `SPI_MISO_DLEN_REG` 与 `GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败）」边界场景，按本页定位步骤排查并用 `esptool.py --chip esp32s2 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S2-WROVER｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-WROVER｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ESP32-S2 | ESP32-S2-WROVER
+#  复核命令单 | ESP32-S2 | ESP32-S2-WROVER
 # 主题: SPI 时钟/CS 波形与示波器测量 | 总线: SPI | 焦点: idf.py set-target esp32s2
 openocd -f board/esp32s2-kaluga-1.cfg
 xtensa-esp32s2-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32s2
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI） | idf.py set-target esp32s2 / idf.py -p /dev/ttyUSB0 flash monitor 复用与电平核对 | R03-006-P484 |
-| 寄存器与标志 | SPI_CMD_REG / SPI_USER_REG | 示例地址 0x3E；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R03-006-R651 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T374 |
-| 错误注入与恢复 | ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） | 轮询超时 12 ms；清标志后重试并记录波形 | R03-006-E401 |
-| 复核命令与证据 | `esptool.py --chip esp32s2 chip_id` | ESP32-S2-WROVER；保留日志/抓包/寄存器读回 | R03-006-C975 |
+| 本页引脚组合 | GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI） | idf.py set-target esp32s2 / idf.py -p /dev/ttyUSB0 flash monitor 复用与电平核对 | |
+| 寄存器与标志 | SPI_CMD_REG / SPI_USER_REG | 示例地址 0x3E；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32s2 chip_id` | ESP32-S2-WROVER；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI） → SPI_CMD_REG → ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误） → `esptool.py --chip esp32s2 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-esp32-s2-spi-2192；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xE2 0xAC 0x7A 0xD4` | SPI 命令/回读字节比对 | R03-006-V453 |
-| V2 | `0x9F 0x58 0xA3 0x43 0x48` | SPI 命令/回读字节比对 | R03-006-V466 |
-| V3 | `0x9F 0xF1 0xC1 0xC6 0x53` | SPI 命令/回读字节比对 | R03-006-V068 |
-| V4 | `0x9F 0x20 0x61 0x2F 0x12` | SPI 命令/回读字节比对 | R03-006-V224 |
-| V5 | `0x9F 0x68 0x59 0x92 0x98` | SPI 命令/回读字节比对 | R03-006-V382 |
-| V6 | `0x9F 0x70 0xCC 0xCA 0x9F` | SPI 命令/回读字节比对 | R03-006-V929 |
-| V7 | `0x9F 0x43 0xF7 0x66 0xFA` | SPI 命令/回读字节比对 | R03-006-V559 |
-| V8 | `0x9F 0x33 0x5E 0x1C 0x62` | SPI 命令/回读字节比对 | R03-006-V712 |
+| V1 | `0x9F 0xE2 0xAC 0x7A 0xD4` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x58 0xA3 0x43 0x48` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xF1 0xC1 0xC6 0x53` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x20 0x61 0x2F 0x12` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x68 0x59 0x92 0x98` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x70 0xCC 0xCA 0x9F` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x43 0xF7 0x66 0xFA` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x33 0x5E 0x1C 0x62` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3E; SPEED=200000; BITRATE=375k; SAMPLE=78; TIMEOUT_MS=12
-echo 'R03-006 spi esp32-s2 697620'
+echo ' spi esp32-s2 697620'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-006 spi esp32-s2 697620'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-esp32-s2-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-esp32-s2-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s2-toolchain-001.md)
+- [上一轮同类速查表](./r02-esp32-s2-toolchain-006.md)
+
+---
+
+**上一篇**：[ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令（ESP32-S2-K](./r03-esp32-s2-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 模块接线速查表：CAN 唤醒/待机控制脚接线（ESP32-S2-WROVER](./r03-esp32-s2-wiring-001.md)

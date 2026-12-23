@@ -1,17 +1,13 @@
 ---
-title: "C06 结构体、枚举与模式匹配 r03-s12：用枚举思维理解 Option 与 Result"
-description: "C06 结构体、枚举与模式匹配 r03-s12：用枚举思维理解 Option 与 Result：用枚举思维理解 Option 与 Result（R03 第 2 层，通信总线与工程化主线），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C06 结构体、枚举与模式匹配用枚举思维理解 Option 与 Result"
+description: "C06 结构体、枚举与模式匹配 r03-s12：用枚举思维理解 Option 与 Result：用枚举思维理解 Option 与 Result（通信总线与工程化主线），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r03"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r03"
   - "chapter/c06"
   - "main-section"
   - "topic/struct-enum"
 category: "Rust 教程"
-round: "R03"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -23,7 +19,7 @@ sources:
   - "Rust Reference（doc.rust-lang.org/reference）：Patterns（patterns.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C06 结构体、枚举与模式匹配 r03-s12：用枚举思维理解 Option 与 Result
+# C06 结构体、枚举与模式匹配用枚举思维理解 Option 与 Result
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C06 结构体、枚举与模式匹配｜类型：主章节｜节号：r03-s12
 
@@ -141,13 +137,13 @@ cargo test --all-targets
 
 ## 三、常见坑与编译错误
 
-1. 搭建「用枚举思维理解 Option 与 Result」示例时不要忽略：给含 String 或 Vec 字段的类型派生 Copy，或只凭 derive 默认相等与哈希语义而不检查业务定义 先保证最小输入可复现，再扩展功能。
+1. 搭建「用枚举思维理解 Option 与 Result」示例时不要忽略：给含 String 或 Vec 字段的类型派生 Copy，或只凭 derive 默认相等与哈希语义而不检查业务定义先保证最小输入可复现，再扩展功能。
 
-2. 「用枚举思维理解 Option 与 Result」的常见误解会导致：在 let else 分支写普通表达式而不发散，导致编译错误，或过度使用嵌套 if let 破坏可读性 对照官方示例可以快速纠正。
+2. 「用枚举思维理解 Option 与 Result」的常见误解会导致：在 let else 分支写普通表达式而不发散，导致编译错误，或过度使用嵌套 if let 破坏可读性对照官方示例可以快速纠正。
 
 3. 把「用枚举思维理解 Option 与 Result」交给同事维护前，确认这一风险已被测试覆盖：在 &self 方法里直接修改字段却没有把接收者改成 &mut self，或在只读方法里误用可变借用
 
-4. 「用枚举思维理解 Option 与 Result」实验中最值得记录的反例是：match 用下划线通配符吞掉所有未列出的变体，后续新增状态时行为静默错误而编译器不提醒 它通常对应一条重要规则。
+4. 「用枚举思维理解 Option 与 Result」实验中最值得记录的反例是：match 用下划线通配符吞掉所有未列出的变体，后续新增状态时行为静默错误而编译器不提醒它通常对应一条重要规则。
 
 > 调试提示：遇到与「用枚举思维理解 Option 与 Result」相关的报错时，先保留完整错误编号与触发行号，执行 `cargo check` 或对应工具命令验证最小复现，再修改代码并补一条回归测试。
 
@@ -199,3 +195,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「用枚举思维理解 Option 与 Result」参考 The Rust Programming Language（doc.rust-lang.org/book）：Using Structs to Structure Related Data（ch05-00-structs.html（核验日期 2026-12-16））、The Rust Programming Language（doc.rust-lang.org/book）：Enums and Pattern Matching（ch06-00-enums.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Patterns（patterns.html（核验日期 2026-12-16））。「用枚举思维理解 Option 与 Result」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C06 结构体、枚举与模式匹配枚举变体的多种负载形态](./r03-s11-enum-variants-payload.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C06 结构体、枚举与模式匹配 match 穷尽性检查与新增变体影响](./r03-s13-match-exhaustiveness.md)

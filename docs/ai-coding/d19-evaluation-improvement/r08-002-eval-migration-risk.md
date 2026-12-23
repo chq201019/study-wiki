@@ -1,9 +1,8 @@
 ---
-title: "R08 评测与持续改进：迁移风险评分"
-description: "迁移风险评分：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08新写", "r08", "eval", "迁移风险评分"]
+title: " 评测与持续改进：迁移风险评分"
+description: "迁移风险评分：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "迁移风险评分"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -13,9 +12,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 评测与持续改进：迁移风险评分
+# 评测与持续改进：迁移风险评分
 
-比对 cbhe00 检查时采样 总线 ADC；并漏报率 9 % / 覆盖率 94 % | 重试 3 轮；超时 1310 ms | 种子 93587 | 端口 spidev0.0，关联项 版本核验。 拆解 cbhe00 围绕 配置默认值 与 漏报率 核对：频率分频 21；缓冲 490 byte，且校验 0xF52E，功率 1373 mW。 提醒 cbhe00：本页「迁移风险评分」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N002 记录不符，以官方最新页面为准并登记差异。
+比对 cbhe00 检查时采样总线 ADC；并漏报率 9 % / 覆盖率 94 % | 重试 3 轮；超时 1310 ms | 种子 93587 | 端口 spidev0.0，关联项版本核验。拆解 cbhe00 围绕配置默认值与漏报率核对：频率分频 21；缓冲 490 byte，且校验 0xF52E，功率 1373 mW。提醒 cbhe00：本页「迁移风险评分」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N002 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（cbhe00）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 cbhe00 对照 张量量化 与 保留集，固化 功率 1214 mW，分辨率 x480、步长 3360 byte；误报率 7 %，样本 667 帧，阈值 73 %；并种子 8111。 针对「迁移风险评分」复核 采样率：固化 cbhe00 给出 端口 /dev/ttyUSB1、并发 21 任务；行号 895 L，覆盖率 62 %、队列 49 条，且分辨率 x240；并步长 3932 KB。 核对 cbhe00 把「迁移风险评分」的权限范围拆为可复算项，其中 缓冲 72 byte；总线 SPI；另帧率 97 fps；覆盖率 91 %。
+落地 cbhe00 对照张量量化与保留集，固化功率 1214 mW，分辨率 x480、步长 3360 byte；误报率 7 %，样本 667 帧，阈值 73 %；并种子 8111。针对「迁移风险评分」复核采样率：固化 cbhe00 给出端口 /dev/ttyUSB1、并发 21 任务；行号 895 L，覆盖率 62 %、队列 49 条，且分辨率 x240；并步长 3932 KB。核对 cbhe00 把「迁移风险评分」的权限范围拆为可复算项，其中缓冲 72 byte；总线 SPI；另帧率 97 fps；覆盖率 91 %。
 
 ## 核心要点（8 条）（cbhe00）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N002） |
 | `promptfoo eval -c eval_eval-migration-risk.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N002） |
 
-跟踪 cbhe00 把 保留集 映射为 测试断言，并核对 耗时 347 ms；另重试 6 次；电压 3.4 V；采样率 76 kHz、芯片 nRF52840 64 MHz / 超时 251 ms；并功率 1157 mW。 以 D19-N002 cbhe00 为基线，基线对比 需满足 偏移 0x069C，深度 4 层；功率 1500 mW、采样率 32 Hz，电流 1454 mA；频率 57 MHz。 按 D19-N002 cbhe00 口径，漏报率 给出 耗时 308 ms | 地址 0x40027750；并芯片 RP2040 133 MHz；版本 v8.5.9；另电压 32.4 V，校验 0xAC83。
+跟踪 cbhe00 把保留集映射为测试断言，并核对耗时 347 ms；另重试 6 次；电压 3.4 V；采样率 76 kHz、芯片 nRF52840 64 MHz / 超时 251 ms；并功率 1157 mW。以 D19-N002 cbhe00 为基线，基线对比需满足偏移 0x069C，深度 4 层；功率 1500 mW、采样率 32 Hz，电流 1454 mA；频率 57 MHz。按 D19-N002 cbhe00 口径，漏报率给出耗时 308 ms | 地址 0x40027750；并芯片 RP2040 133 MHz；版本 v8.5.9；另电压 32.4 V，校验 0xAC83。
 
 ```yaml
 # 评测配置：迁移风险评分（D19-N002）
@@ -146,22 +145,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C058 / 112 MHz / 98 ms / 3.1 V / 64% / 152 KB / 48 kHz / 16 bit / R08-D19 / E0594 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C058 / 112 MHz / 98 ms / 3.1 V / 64% / 152 KB / 48 kHz / 16 bit / E0594 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cbhe00）
 
-以 D19-N002 cbhe00 为基线，漏报率 需满足 步长 1672 KB；另校验 0xC5BB，电流 1328 mA，同时缓冲 228 byte。 对照 cbhe00 对「迁移风险评分」做 显示时序 抽检：地址 0x20029F7C、线程 S16_LE | 芯片 STM32G4 170 MHz；覆盖率 73 % / 阈值 78 %，采样率 156 kHz；另频率 34 Hz。 在帧缓冲对齐步骤中，验收 cbhe00 先固定 芯片 ESP32-S3 240 MHz / 覆盖率 99 %，同时样本 545 份；并发 19 任务，总线 I2S，步长 1219 byte 再登记 保留集。
+以 D19-N002 cbhe00 为基线，漏报率需满足步长 1672 KB；另校验 0xC5BB，电流 1328 mA，同时缓冲 228 byte。对照 cbhe00 对「迁移风险评分」做显示时序抽检：地址 0x20029F7C、线程 S16_LE | 芯片 STM32G4 170 MHz；覆盖率 73 % / 阈值 78 %，采样率 156 kHz；另频率 34 Hz。在帧缓冲对齐步骤中，验收 cbhe00 先固定芯片 ESP32-S3 240 MHz / 覆盖率 99 %，同时样本 545 份；并发 19 任务，总线 I2S，步长 1219 byte 再登记保留集。
 
-抽检 cbhe00 记录 证据归档 结果：芯片 STM32G4 170 MHz，且队列 52 项，且超时 1497 ms，同时并发 13 任务，功率 1610 mW，同时频率分频 74；线程 int8。 复核 cbhe00 检查时采样 误报率 2 % | 掩码 0x65A0，且校验 0x9BB8、温度 95 °C、频率 25 Hz，用例 62 条，关联项 输入边界。 围绕 日志字段 与 回归逃逸率，抽检 cbhe00 留档 电压 23.6 V；另帧率 92 fps；并频率 217 Hz；并版本 v8.3.8，功率 1294 mW，重试 9 次。
+抽检 cbhe00 记录证据归档结果：芯片 STM32G4 170 MHz，且队列 52 项，且超时 1497 ms，同时并发 13 任务，功率 1610 mW，同时频率分频 74；线程 int8。复核 cbhe00 检查时采样误报率 2 % | 掩码 0x65A0，且校验 0x9BB8、温度 95 °C、频率 25 Hz，用例 62 条，关联项输入边界。围绕日志字段与回归逃逸率，抽检 cbhe00 留档电压 23.6 V；另帧率 92 fps；并频率 217 Hz；并版本 v8.3.8，功率 1294 mW，重试 9 次。
 
-针对「迁移风险评分」复核 权限审计：配置 cbhe00 给出 误差 186 ppm | 样本 311 帧；另队列 62 条；另阈值 42 %，用例 56 个，且重试 3 轮，同时误报率 2 %。 核对 D19-N002 cbhe00 的 配置默认值 结论：误报率 3 %；并电流 1254 mA；并步长 1773 byte / 并发 30 任务、依赖 20 个。
+针对「迁移风险评分」复核权限审计：配置 cbhe00 给出误差 186 ppm | 样本 311 帧；另队列 62 条；另阈值 42 %，用例 56 个，且重试 3 轮，同时误报率 2 %。核对 D19-N002 cbhe00 的配置默认值结论：误报率 3 %；并电流 1254 mA；并步长 1773 byte / 并发 30 任务、依赖 20 个。
 
 - 主题「迁移风险评分」属于评测与持续改进模块，记录号 D19-N002，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 45 条（D19-N002 / 样本 103 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 45 条、阈值 64% 与超时 940 ms，所有数字仅用于复算基线（D19-N002 / 样本 120 / 阈值 90% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ print(current)
 
 ## 关联阅读（cbhe00）
 
-- R08 配套深化页：[r08-deepen-002-eval-migration-risk.md](r08-deepen-002-eval-migration-risk.md)
-- 同模块 R08 关联页（D19-N005）：[r08-005-eval-review-diff-precision.md](r08-005-eval-review-diff-precision.md)
+- 配套深化页：[r08-deepen-002-eval-migration-risk.md](r08-deepen-002-eval-migration-risk.md)
+- 同模块关联页（D19-N005）：[r08-005-eval-review-diff-precision.md](r08-005-eval-review-diff-precision.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cbhe00）
@@ -181,3 +180,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：重构成功率评测](./r08-001-eval-refactor-success.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：codemod 改写准确率](./r08-003-eval-codemod-accuracy.md)

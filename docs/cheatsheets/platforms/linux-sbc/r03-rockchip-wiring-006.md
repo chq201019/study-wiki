@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 模块接线速查表：CAN 隔离收发器与隔离电源接线（RK3568（Rock 3A / 泰山派） · R03-006）"
-description: "RK3568/RK3566/RK3588 模块接线速查表：CAN 隔离收发器与隔离电源接线；适用 RK3568（Rock 3A / 泰山派） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 模块接线速查表：CAN 隔离收发器与隔离电源接线（RK3568（Rock 3A / 泰山派））"
+description: "RK3568/RK3566/RK3588 模块接线速查表：CAN 隔离收发器与隔离电源接线；适用 RK3568（Rock 3A / 泰山派） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/rockchip"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "rockchip"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3568（Rock 3A / 泰山派） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 模块接线速查表：CAN 隔离收发器与隔离电源接线（RK3568（Rock 3A / 泰山派） · R03-006）
+# RK3568/RK3566/RK3588 模块接线速查表：CAN 隔离收发器与隔离电源接线（RK3568（Rock 3A / 泰山派））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568（Rock 3A / 泰山派））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568（Rock 3A / 泰山派））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,9 +46,9 @@ sources:
 7. **CAN 隔离收发器与隔离电源接线｜典型模块接线示例**：I2C OLED（Linux i2c-dev / i2cdetect）、SPI TFT（spidev + GPIO DC/RST）、超声波 HC-SR04（GPIO + 分压/电平转换）；按模块数据手册复核引脚顺序与电平，先空载量电压再插模块。
 8. **CAN 隔离收发器与隔离电源接线｜驱动设置与软件配合**：socket(PF_CAN, SOCK_RAW, CAN_RAW) 与 SocketCAN can_raw 配合设置引脚方向/开漏/上下拉/波特率/模式；bus-off/error-passive（终端缺失、无节点 ACK、位定时错） 出现时先断线量电平，再查寄存器与日志。
 9. **CAN 隔离收发器与隔离电源接线｜时钟/终端/走线约束**：SocketCAN 用 ip link 设 bitrate 后 up；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **CAN 隔离收发器与隔离电源接线｜多模块冲突规划**：并且运用 风扇 PWM 温控（pwm + thermal） 与 RTC 定时唤醒（/dev/rtc0 wakealarm） 时列出各自占用引脚/地址/片选/总线实例；查验 can_bcm 冲突并分配独立 CS/中断/电源使能。
+10. **CAN 隔离收发器与隔离电源接线｜多模块冲突规划**：并且运用风扇 PWM 温控（pwm + thermal） 与 RTC 定时唤醒（/dev/rtc0 wakealarm） 时列出各自占用引脚/地址/片选/总线实例；查验 can_bcm 冲突并分配独立 CS/中断/电源使能。
 11. **CAN 隔离收发器与隔离电源接线｜测量、抓包与复用查验**：用 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 校验设定，用示波器/逻辑分析仪看 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 波形；迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
-12. **CAN 隔离收发器与隔离电源接线｜来源与核验边界**：核验日期 2026-12-16；根据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图 与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
+12. **CAN 隔离收发器与隔离电源接线｜来源与核验边界**：核验日期 2026-12-16；根据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · RK3568/RK3566/RK3588 · CAN · RK3568（Rock 3A / 泰山派）
+#  · RK3568/RK3566/RK3588 · CAN · RK3568（Rock 3A / 泰山派）
 # 主题: CAN 隔离收发器与隔离电源接线
 ip link show can0
 sudo ip link set can0 up type can bitrate 500000
@@ -74,12 +72,12 @@ cansend can0 123#DEADBEEF
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R03-006'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RK3568（Rock 3A / 泰山派） 的「CAN 隔离收发器与隔离电源接线」复核清单查验 SPI TFT（spidev + GPIO DC/RST） 与 CAN1（按 RK3568/RK3588 型号与板级引出），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RK3568（Rock 3A / 泰山派） 的「CAN 隔离收发器与隔离电源接线」复核清单查验 SPI TFT（spidev + GPIO DC/RST） 与 CAN1（按 RK3568/RK3588 型号与板级引出），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ echo 'verify R03-006'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 隔离收发器与隔离电源接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（RK3568（Rock 3A / 泰山派））：围绕「CAN 隔离收发器与隔离电源接线」在 SPI TFT（spidev + GPIO DC/RST） 上搭建最小测试，记录 `ls /sys/class/pwm/` 的输出，并查验 `DT can 节点` 的读回值。
-- 任务 B：以 CAN1（按 RK3568/RK3588 型号与板级引出） 作交叉排查，对照 `MCP2515 spi-can 驱动` 与 `SPI TFT（spidev + GPIO DC/RST）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 CAN1（按 RK3568/RK3588 型号与板级引出） 作交叉排查，对照 `MCP2515 spi-can 驱动` 与 `SPI TFT（spidev + GPIO DC/RST）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「can0 不存在（DT can 节点未启用或驱动缺失）」边界场景，按本页定位步骤排查并用 `gpioinfo` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | RK3568/RK3566/RK3588 | RK3568（Rock 3A / 泰山派）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3568（Rock 3A / 泰山派）
 # 主题: CAN 隔离收发器与隔离电源接线 | 总线: CAN | 焦点: SPI TFT（spidev + GPIO DC/RST）
 gpioset -c gpiochip0 42=1
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（spidev + GPIO DC/RST）；CAN1（按 RK3568/RK3588 型号与板级引出） | SPI TFT（spidev + GPIO DC/RST） / CAN1（按 RK3568/RK3588 型号与板级引出） 复用与电平核对 | R03-006-P810 |
-| 寄存器与标志 | can_bcm / MCP2515 spi-can 驱动 | 示例地址 0x39；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-006-R377 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T831 |
-| 错误注入与恢复 | candump 无数据（TX/RX 接反或未接共地/终端） | 轮询超时 33 ms；清标志后重试并记录波形 | R03-006-E244 |
-| 复核命令与证据 | `gpioinfo` | RK3568（Rock 3A / 泰山派）；保留日志/抓包/寄存器读回 | R03-006-C882 |
+| 本页引脚组合 | SPI TFT（spidev + GPIO DC/RST）；CAN1（按 RK3568/RK3588 型号与板级引出） | SPI TFT（spidev + GPIO DC/RST） / CAN1（按 RK3568/RK3588 型号与板级引出） 复用与电平核对 | |
+| 寄存器与标志 | can_bcm / MCP2515 spi-can 驱动 | 示例地址 0x39；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | candump 无数据（TX/RX 接反或未接共地/终端） | 轮询超时 33 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioinfo` | RK3568（Rock 3A / 泰山派）；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：SPI TFT（spidev + GPIO DC/RST） → can_bcm → candump 无数据（TX/RX 接反或未接共地/终端） → `gpioinfo`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-rockchip-can-0368；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x592 DLC=7 14 8C 1B 86 EC` | CAN/CAN FD 收发抓包比对 | R03-006-V855 |
-| V2 | `ID 0x27B DLC=3 5B FE C2 0C 48` | CAN/CAN FD 收发抓包比对 | R03-006-V728 |
-| V3 | `ID 0x724 DLC=8 11 BB F0 9E 36` | CAN/CAN FD 收发抓包比对 | R03-006-V359 |
-| V4 | `ID 0x7A8 DLC=6 BC 58 66 C1 A7` | CAN/CAN FD 收发抓包比对 | R03-006-V074 |
-| V5 | `ID 0x2EC DLC=7 F5 EA A1 09 A4` | CAN/CAN FD 收发抓包比对 | R03-006-V673 |
-| V6 | `ID 0x254 DLC=2 46 52 8D D6 FC` | CAN/CAN FD 收发抓包比对 | R03-006-V243 |
-| V7 | `ID 0x500 DLC=5 C9 9E 91 E6 34` | CAN/CAN FD 收发抓包比对 | R03-006-V145 |
-| V8 | `ID 0x799 DLC=2 C0 6B 81 C1 CA` | CAN/CAN FD 收发抓包比对 | R03-006-V293 |
+| V1 | `ID 0x592 DLC=7 14 8C 1B 86 EC` | CAN/CAN FD 收发抓包比对 | |
+| V2 | `ID 0x27B DLC=3 5B FE C2 0C 48` | CAN/CAN FD 收发抓包比对 | |
+| V3 | `ID 0x724 DLC=8 11 BB F0 9E 36` | CAN/CAN FD 收发抓包比对 | |
+| V4 | `ID 0x7A8 DLC=6 BC 58 66 C1 A7` | CAN/CAN FD 收发抓包比对 | |
+| V5 | `ID 0x2EC DLC=7 F5 EA A1 09 A4` | CAN/CAN FD 收发抓包比对 | |
+| V6 | `ID 0x254 DLC=2 46 52 8D D6 FC` | CAN/CAN FD 收发抓包比对 | |
+| V7 | `ID 0x500 DLC=5 C9 9E 91 E6 34` | CAN/CAN FD 收发抓包比对 | |
+| V8 | `ID 0x799 DLC=2 C0 6B 81 C1 CA` | CAN/CAN FD 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x39; SPEED=200000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=33
-echo 'R03-006 can rockchip 934862'
+echo ' can rockchip 934862'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-006 can rockchip 934862'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-rockchip-wiring-007.md)
-- [上一轮同类速查表 R02](./r02-rockchip-wiring-006.md)
+- [相关速查表：（同系列同表型）](./r03-rockchip-wiring-007.md)
+- [上一轮同类速查表](./r02-rockchip-wiring-006.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 模块接线速查表：CAN/CAN FD 收发器与分裂终端](./r03-rockchip-wiring-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 模块接线速查表：CAN 逻辑分析仪/分析仪抓包接线（R](./r03-rockchip-wiring-007.md)

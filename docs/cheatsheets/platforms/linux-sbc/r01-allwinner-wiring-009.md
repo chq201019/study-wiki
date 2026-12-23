@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 模块接线速查表：MCP2515/2518 CAN HAT（MangoPi MQ-R (D1) · R01-009）"
-description: "全志 H3/H6/A64/D1 模块接线速查表：MCP2515/2518 CAN HAT；适用 MangoPi MQ-R (D1) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 模块接线速查表：MCP2515/2518 CAN HAT（MangoPi MQ-R (D1)）"
+description: "全志 H3/H6/A64/D1 模块接线速查表：MCP2515/2518 CAN HAT；适用 MangoPi MQ-R (D1) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / MangoPi MQ-R (D1) / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 模块接线速查表：MCP2515/2518 CAN HAT（MangoPi MQ-R (D1) · R01-009）
+# 全志 H3/H6/A64/D1 模块接线速查表：MCP2515/2518 CAN HAT（MangoPi MQ-R (D1)）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：MangoPi MQ-R (D1)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：MangoPi MQ-R (D1)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **INA219 / ADS1115**：推荐接线 VCC→3V3，GND→GND，SDA→PA12（TWI1_SDA，按板卡），SCL→PA11（TWI1_SCL，按板卡）；电气要求：3.3V；地址可配；I2C 上拉；施工提示：smbus2/Adafruit 库；输入量程/共模；采样率配置。
 8. **DS18B20 温度** 接线：VCC→3V3，GND→GND，DQ→GPIO + 4.7kΩ 上拉；电平/上拉/供电约束：3.3V；1-Wire 上拉 4.7kΩ；注意：启用 `dtoverlay=w1-gpio,gpiopin=4`；`/sys/bus/w1/devices/` 读取；长线屏蔽；上电前用万用表核对 VCC-GND 不短路。
 9. **BME280/BMP280** — VCC→3V3，GND→GND，SDA→PA12（TWI1_SDA，按板卡），SCL→PA11（TWI1_SCL，按板卡）；边界条件：3.3V；地址 0x76/0x77；易错点：i2c-tools 扫描；Python smbus2/Adafruit 库；5V 模块 I2C 上拉电平需确认；首次接线先只接电源与地，确认无发热再接入信号线。
-10. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声与电流隔离；3.3V 逻辑兼容 TB6612；施工提示：软件 PWM 或硬件 PWM overlay；电源容量与保护；避免 GPIO 过流。
+10. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声与电流隔离；3.3V 逻辑兼容 TB6612；施工提示：软件 PWM 或硬件 PWM overlay；电源容量与保护；避免 GPIO 过流。
 11. **I2S 音频 codec/功放** 接线：VCC→3V3/5V（按模块），GND→GND，BCLK/LRCLK/DIN/DOUT→GPIO 复用；功放电源独立；电平/上拉/供电约束：3.3V I2S 逻辑；功放电源大电流；喇叭阻抗匹配；注意：启用 I2S overlay（如 `dtoverlay=hifiberry-dac` 或通用 i2s）；ALSA 设备配置；静音/防爆音；上电前用万用表核对 VCC-GND 不短路。
 12. **I2C OLED SSD1306** — VCC→3V3（pin 1/17），GND→GND，SDA→PA12（TWI1_SDA，按板卡），SCL→PA11（TWI1_SCL，按板卡）；边界条件：3.3V；I2C 上拉 1.8k–4.7kΩ（板载常有）；确认 /dev/i2c-1 可用；易错点：先用 `i2cdetect -y 1` 查 0x3C；启用 I2C overlay；用户加入 i2c 组；首次接线先只接电源与地，确认无发热再接入信号线。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 引脚与总线排查片段（R01）
+# 全志 H3/H6/A64/D1 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-排查 全志 H3/H6/A64/D1 的「MCP2515/2518 CAN HAT」问题时，先对照本表确认 MangoPi MQ-R (D1) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查全志 H3/H6/A64/D1 的「MCP2515/2518 CAN HAT」问题时，先对照本表确认 MangoPi MQ-R (D1) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：启用 `dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=25`；`ip link set can0 up`；dmesg 查 probe。
 - 边界条件：3.3V 上拉；机械抖动 RC/软件消抖。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「MCP2515/2518 CAN HAT」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「MCP2515/2518 CAN HAT」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「MCP2515/2518 CAN HAT」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-allwinner-wiring-008](./r01-allwinner-wiring-008.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 模块接线速查表：SG90/MG996R 舵机（Pine64 A6](./r01-allwinner-wiring-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 模块接线速查表：HDMI/DSI 显示屏（Allwinner D](./r01-allwinner-wiring-010.md)

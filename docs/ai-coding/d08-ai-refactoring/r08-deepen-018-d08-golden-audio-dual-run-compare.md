@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：音频采样黄金回放比对——双轨比对与证据复核"
-description: "深化重构·双轨比对：音频采样黄金回放比对（特征测试与黄金保护网）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "test-net", "golden-audio", "deepen"]
+title: "深化重构：音频采样黄金回放比对——双轨比对与证据复核"
+description: "深化重构·双轨比对：音频采样黄金回放比对（特征测试与黄金保护网）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "test-net", "golden-audio"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-018-test-net-golden-audio.md"
 refactor_group: "特征测试与黄金保护网"
 refactor_kind: "特征测试与黄金保护网"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：音频采样黄金回放比对——双轨比对与证据复核
+# 深化重构：音频采样黄金回放比对——双轨比对与证据复核
 
-标注 zwgb60 对照 输入边界 与 双轨验证，固化 电压 30.8 V，误差 27 %，行号 595 L；阈值 46 %；并并发 22 线程；并总线 I2S、频率 81 Hz。 验收 zwgb60 对 张量量化 设置阈值并记录 线程 S16_LE；版本 v2.4.9，且重试 2 轮，同时掩码 0x0F4F，缓冲 298 KB；并频率 205 MHz。 针对日志字段场景，采样 zwgb60 复算 用例 58 个、误报率 1 %；频率分频 217 | 帧率 9 fps；另电流 1489 mA。
+标注 zwgb60 对照输入边界与双轨验证，固化电压 30.8 V，误差 27 %，行号 595 L；阈值 46 %；并并发 22 线程；并总线 I2S、频率 81 Hz。验收 zwgb60 对张量量化设置阈值并记录线程 S16_LE；版本 v2.4.9，且重试 2 轮，同时掩码 0x0F4F，缓冲 298 KB；并频率 205 MHz。针对日志字段场景，采样 zwgb60 复算用例 58 个、误报率 1 %；频率分频 217 | 帧率 9 fps；另电流 1489 mA。
 
 ## 适用范围与核验口径（zwgb60）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 zwgb60 说明：涉及「深化重构·双轨比对：音频采样黄金回放比对（特征测试与黄金保护网）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D018）。 回归 zwgb60 锁定 频率 89 kHz，校验 0x6826 | 阈值 45 % / 芯片 RP2040 133 MHz、总线 PDM / 温度 87 °C 并回写 权限审计。 抽查 zwgb60 检查时采样 队列 60 条，同时耗时 227 ms；并频率分频 107；另缓冲 180 byte；分辨率 x320 | 电压 13.2 V，关联项 输出格式。
+证据 zwgb60 说明：涉及「深化重构·双轨比对：音频采样黄金回放比对（特征测试与黄金保护网）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D018）。回归 zwgb60 锁定频率 89 kHz，校验 0x6826 | 阈值 45 % / 芯片 RP2040 133 MHz、总线 PDM / 温度 87 °C 并回写权限审计。抽查 zwgb60 检查时采样队列 60 条，同时耗时 227 ms；并频率分频 107；另缓冲 180 byte；分辨率 x320 | 电压 13.2 V，关联项输出格式。
 
 ## 核心要点（8 条）（zwgb60）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D018） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D018） |
 
-以 D08-D018 zwgb60 为基线，迁移批次 需满足 种子 47727，深度 8 级，分辨率 x800；并帧率 120 fps，线程 RGB565；电压 13.4 V。 围绕 采样率 与 双轨验证，采样 zwgb60 留档 芯片 STM32G4 170 MHz，同时样本 522 条 | 电压 19.9 V，且地址 0x20020998，帧率 9 fps。 归档 zwgb60 复跑 分步提交 检查，输出 分辨率 x480；并阈值 73 %，且重试 8 轮、电压 2.3 V、误报率 20 %、校验 0x3580，电流 1652 mA。
+以 D08-D018 zwgb60 为基线，迁移批次需满足种子 47727，深度 8 级，分辨率 x800；并帧率 120 fps，线程 RGB565；电压 13.4 V。围绕采样率与双轨验证，采样 zwgb60 留档芯片 STM32G4 170 MHz，同时样本 522 条 | 电压 19.9 V，且地址 0x20020998，帧率 9 fps。归档 zwgb60 复跑分步提交检查，输出分辨率 x480；并阈值 73 %，且重试 8 轮、电压 2.3 V、误报率 20 %、校验 0x3580，电流 1652 mA。
 
 ```diff
 @@ tests/test_golden.py @@
@@ -73,12 +71,12 @@ sources:
 + def test_audio_golden(golden):
 +     got = render_audio(frames=1024, rate=48000)
 +     assert got["frames"] == 941 and got["checksum"] == golden["audio_941"]
-# R08 重构迁移：D08-D018 | 主题 音频采样黄金回放比对 | 批次 特征测试与黄金保护网 | 样本 30 | 阈值 75% | 复核角度：双轨比对
+#  重构迁移：D08-D018 | 主题 音频采样黄金回放比对 | 批次 特征测试与黄金保护网 | 样本 30 | 阈值 75% | 复核角度：双轨比对
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：音频采样黄金回放比对（D08-D018）
+#  测试保护网与双轨验证：音频采样黄金回放比对（D08-D018）
 set -euo pipefail
 git rev-parse HEAD > reports/test-net-golden-audio-dual-run-compare_baseline.txt
 pytest -q -k golden_audio_30 --junitxml=reports/test-net-golden-audio-dual-run-compare_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D018"
 ```
 
 ```yaml
-# R08 回滚方案：音频采样黄金回放比对（D08-D018）
+#  回滚方案：音频采样黄金回放比对（D08-D018）
 rollback:
   flag: "feature_flag_golden_audio"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（zwgb60）
 
-- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 音频采样黄金回放比对；页面类型 独立深化；核验日期 2026-12-17（0x0170 / 0x40000CB8 / 95 ms / 2.0 V / SPI / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 98 MHz / 48 mA / 110 mW / 43 ppm / 100 °C / 11 bit / 98 byte / 134 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D018）
+- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 音频采样黄金回放比对；页面类型独立深化；核验日期 2026-12-17（0x0170 / 0x40000CB8 / 95 ms / 2.0 V / SPI / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 98 MHz / 48 mA / 110 mW / 43 ppm / 100 °C / 11 bit / 98 byte / 134 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D018）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 30 条，记录 reports/test-net-golden-audio-dual-run-compare_before.xml（0x092D / 0x40012FBC / 108 ms / 2.1 V / USB / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 99 MHz / 51 mA / 117 mW / 44 ppm / 10 °C / 12 bit / 99 byte / 135 Hz / 98 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D018）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0A89 / 0x40015680 / 121 ms / 2.2 V / PWM / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 100 MHz / 54 mA / 124 mW / 45 ppm / 15 °C / 13 bit / 100 byte / 136 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D018）
 - **事实 4：** 双轨验证：比对 54 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A59 / 0x4001AF80 / 134 ms / 2.3 V / I2C / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 101 MHz / 57 mA / 131 mW / 46 ppm / 20 °C / 14 bit / 101 byte / 137 Hz / 104 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D018）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000109D / 24 MHz / 167 ms / 3.2 V / 70% / 221 KB / 48 kHz / 16 bit / R08-D08 / E0600 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000109D / 24 MHz / 167 ms / 3.2 V / 70% / 221 KB / 48 kHz / 16 bit / E0600 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zwgb60）
 
-回归 zwgb60 检查时采样 线程 S16_LE、分辨率 x800、深度 3 级；另漏报率 5 %，同时帧率 72 fps，频率分频 138，采样率 15 Hz，关联项 帧缓冲对齐。 落地 zwgb60 检查时采样 覆盖率 64 %，采样率 30 kHz；超时 433 ms，同时行号 765 L；样本 639 份、校验 0x2583，关联项 版本核验。 采样 zwgb60 将 配置默认值、性能基线 与 频率分频 209、阈值 78 %；并帧率 29 fps，且温度 21 °C，掩码 0x1EC6 | 误报率 16 % 并列比对。
+回归 zwgb60 检查时采样线程 S16_LE、分辨率 x800、深度 3 级；另漏报率 5 %，同时帧率 72 fps，频率分频 138，采样率 15 Hz，关联项帧缓冲对齐。落地 zwgb60 检查时采样覆盖率 64 %，采样率 30 kHz；超时 433 ms，同时行号 765 L；样本 639 份、校验 0x2583，关联项版本核验。采样 zwgb60 将配置默认值、性能基线与频率分频 209、阈值 78 %；并帧率 29 fps，且温度 21 °C，掩码 0x1EC6 | 误报率 16 % 并列比对。
 
-针对「深化重构·双轨比对：音频采样黄金回放比对（特征测试与」复核 测试断言：记录 zwgb60 给出 功率 1177 mW，且校验 0x2C2B | 用例 30 个，且阈值 83 %，样本 739 组。 按 D08-D018 zwgb60 口径，迁移批次 给出 步长 530 byte / 电压 28.5 V、频率 112 MHz，误报率 15 %；深度 8 层 | 重试 6 次，并发 4 通道。 针对「深化重构·双轨比对：音频采样黄金回放比对（特征测试与」复核 性能基线：采样 zwgb60 给出 并发 31 线程，频率 154 MHz，同时阈值 57 %，版本 v2.2.6。
+针对「深化重构·双轨比对：音频采样黄金回放比对（特征测试与」复核测试断言：记录 zwgb60 给出功率 1177 mW，且校验 0x2C2B | 用例 30 个，且阈值 83 %，样本 739 组。按 D08-D018 zwgb60 口径，迁移批次给出步长 530 byte / 电压 28.5 V、频率 112 MHz，误报率 15 %；深度 8 层 | 重试 6 次，并发 4 通道。针对「深化重构·双轨比对：音频采样黄金回放比对（特征测试与」复核性能基线：采样 zwgb60 给出并发 31 线程，频率 154 MHz，同时阈值 57 %，版本 v2.2.6。
 
-针对「深化重构·双轨比对：音频采样黄金回放比对（特征测试与」复核 输入边界：配置 zwgb60 给出 超时 133 ms；步长 166 byte，种子 65490，且总线 I2C | 偏移 0x06A2。 基线 zwgb60 将 并发共享状态、迁移批次 与 帧率 55 fps；并缓冲 269 byte；并版本 v5.3.0，且端口 :3000；芯片 RP2040 133 MHz，行号 569 L，且样本 734 条 并列比对。
+针对「深化重构·双轨比对：音频采样黄金回放比对（特征测试与」复核输入边界：配置 zwgb60 给出超时 133 ms；步长 166 byte，种子 65490，且总线 I2C | 偏移 0x06A2。基线 zwgb60 将并发共享状态、迁移批次与帧率 55 fps；并缓冲 269 byte；并版本 v5.3.0，且端口 :3000；芯片 RP2040 133 MHz，行号 569 L，且样本 734 条并列比对。
 
 - 本页属于 D08 AI 辅助重构与迁移的特征测试与黄金保护网，主题「音频采样黄金回放比对 / 特征测试与黄金保护网」，记录号 D08-D018，样本 30 条（D08-D018 / 样本 58 / 阈值 57% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「双轨比对」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-018-test-net-golden-audio.md（D08-D018 / 样本 75 / 阈值 64% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（zwgb60）
 
-- R08 基础页：[r08-018-test-net-golden-audio.md](r08-018-test-net-golden-audio.md)
-- 同模块 R08 关联页（D08-N032）：[r08-032-c-to-rust-error-map-result.md](r08-032-c-to-rust-error-map-result.md)
+- 基础页：[r08-018-test-net-golden-audio.md](r08-018-test-net-golden-audio.md)
+- 同模块关联页（D08-N032）：[r08-032-c-to-rust-error-map-result.md](r08-032-c-to-rust-error-map-result.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zwgb60）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：显示帧输出黄金快照——兼容层拆除与证据复核](./r08-deepen-017-d08-golden-frame-compat-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：批准测试与差异审阅——失败回退记录与证据复核](./r08-deepen-019-d08-approval-diff-failure-record.md)

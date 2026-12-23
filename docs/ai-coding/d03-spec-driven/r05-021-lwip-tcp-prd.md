@@ -1,9 +1,8 @@
 ---
-title: "LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收"
-description: "为 LwIP/TCP 协议栈与 Socket 排错（ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux sockets）编写 产品需求文档 PRD：字段…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "lwip-tcp", "topic/tcp", "topic/network"]
+title: "LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收"
+description: "为 LwIP/TCP 协议栈与 Socket 排错（ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux sockets）编写产品需求文档 PRD：字段…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK"
@@ -16,9 +15,9 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收
+# LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收
 
-「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-021）。 本页按 产品需求文档 PRD 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用（补充：见「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」）。」，核验日期 2026-12-16；算例口径 种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）。
+「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-021）。本页按产品需求文档 PRD 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用（补充：见「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」）。」，核验日期 2026-12-16；算例口径种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）。
 
 ## 工程锚点表：LwIP/TCP 协议栈与 Socket…（D03-new-021）
 
@@ -29,7 +28,7 @@ sources:
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D03-new-021 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D03-new-021 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D03-new-021 |
-| 验收指标 | PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。 · 记录 D03-new-021 |
+| 验收指标 | PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。· 记录 D03-new-021 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D03-new-021 |
 
 ## 现场速查卡：LwIP/TCP 协议栈与 Socket…（D03-new-021）
@@ -56,40 +55,40 @@ sources:
 - **事实 5：** 不在范围（Out of Scope）单列，避免开发把 5 GHz Wi-Fi 等未支持能力当默认要求。（D03-new-021）
 - **事实 6：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D03-new-021）
 - **事实 7：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D03-new-021）
-- **事实 8：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D03-new-021）
+- **事实 8：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D03-new-021）
 - **事实 9：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D03-new-021）
 - **事实 10：** 种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）（D03-new-021）
 
 ## 场景拆解与工程边界：LwIP/TCP 协议栈与 Socket…（D03-new-021）
 
-围绕「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」（记录 D03-new-021），工程对象是 LwIP/TCP 协议栈与 Socket 排错，本轮用 产品需求文档 PRD 把现象、证据与验收拆成可复跑步骤，种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）。（记录 S5064-6399/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S5064-6399/2）
+围绕「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」（记录 D03-new-021），工程对象是 LwIP/TCP 协议栈与 Socket 排错，本轮用产品需求文档 PRD 把现象、证据与验收拆成可复跑步骤，种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）。（记录 S5064-6399/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S5064-6399/2）
 
-将 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK 列为 D03-new-021 的必填证据（编号 S5064-6399）。 检查 D03-new-021 时不要漏掉：串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入；把它对应到编号 S5064-6399 的命令输出。 工作底稿里应保留这一条：典型故障现象：recv 长期返回 0 或 EAGAIN（D03-new-021 / S5064-6399）（补充：见「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」）。
+将 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK 列为 D03-new-021 的必填证据（编号 S5064-6399）。检查 D03-new-021 时不要漏掉：串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入；把它对应到编号 S5064-6399 的命令输出。工作底稿里应保留这一条：典型故障现象：recv 长期返回 0 或 EAGAIN（D03-new-021 / S5064-6399）（补充：见「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」）。
 
-面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：典型故障现象：大包发送卡住/半包解析错，与 S5064-6399 对应的日志/抓包时间窗一并归档（D03-new-021）。 另一条可核验信息：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3；它决定 LwIP/TCP 协议栈与 Socket 排错 的排错顺序与回退点（D03-new-021 / S5064-6399）（补充：见「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」）。 编号 S5064-6399（D03-new-021）的算例条件：CRC16=0x3548，帧长 32 B，信号 -44 dBm，重试退避 16 s，预算 1184+384 token（USD 0.000816）。
+面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：典型故障现象：大包发送卡住/半包解析错，与 S5064-6399 对应的日志/抓包时间窗一并归档（D03-new-021）。另一条可核验信息：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3；它决定 LwIP/TCP 协议栈与 Socket 排错的排错顺序与回退点（D03-new-021 / S5064-6399）（补充：见「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」）。编号 S5064-6399（D03-new-021）的算例条件：CRC16=0x3548，帧长 32 B，信号 -44 dBm，重试退避 16 s，预算 1184+384 token（USD 0.000816）。
 
-复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」）。（记录 S5064-6399/3） 记录 D03-new-021 的下一步：按 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并保存输出；若仍失败，把 PRD 缺少可测字段或版本引用 写成最小反例。（记录 S5064-6399/4）
+复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」）。（记录 S5064-6399/3） 记录 D03-new-021 的下一步：按 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并保存输出；若仍失败，把 PRD 缺少可测字段或版本引用写成最小反例。（记录 S5064-6399/4）
 
-现场核对项（D03-new-021）：PRD 缺少可测字段或版本引用，同时保留 S5064-6399 的原始输出。 把上述事实落到 LwIP/TCP 协议栈与 Socket 排错 场景：未设置 recv/send 超时导致任务永久阻塞，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D03-new-021 / S5064-6399）。 具体到 D03-new-021：PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。 本页 S5064-6399 复算样例：0x3548（CRC16）、32 B 载荷、-44 dBm、16 s、1184/384 token、USD 0.000816，记录于 D03-new-021。
+现场核对项（D03-new-021）：PRD 缺少可测字段或版本引用，同时保留 S5064-6399 的原始输出。把上述事实落到 LwIP/TCP 协议栈与 Socket 排错场景：未设置 recv/send 超时导致任务永久阻塞，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D03-new-021 / S5064-6399）。具体到 D03-new-021：PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。本页 S5064-6399 复算样例：0x3548（CRC16）、32 B 载荷、-44 dBm、16 s、1184/384 token、USD 0.000816，记录于 D03-new-021。
 
-「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」（D03-new-021）不假设读者记住手册细节，先把 LwIP/TCP 协议栈与 Socket 排错 的寄存器/协议字段与 产品需求文档 PRD 的观测点放到同一证据目录。（记录 S5064-6399/5） 本页 D03-new-021 的种子算例（S5064-6399）：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（USD 0.000816）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」）。（记录 S5064-6399/6）
+「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」（D03-new-021）不假设读者记住手册细节，先把 LwIP/TCP 协议栈与 Socket 排错的寄存器/协议字段与产品需求文档 PRD 的观测点放到同一证据目录。（记录 S5064-6399/5） 本页 D03-new-021 的种子算例（S5064-6399）：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（USD 0.000816）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」）。（记录 S5064-6399/6）
 
-检查 D03-new-021 时不要漏掉：PRD 明确协议版本：MQTT 3.1.1 或 5.0、TLS 1.2/1.3、CoAP RFC 7252、LoRaWAN 1.0.3；把它对应到编号 S5064-6399 的命令输出。 把上述事实落到 LwIP/TCP 协议栈与 Socket 排错 场景：收集官方手册章节与现有实现，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D03-new-021 / S5064-6399）。 在 D03-new-021 的证据表中补一行：评审并映射测试/验收证据（编号 S5064-6399）。
+检查 D03-new-021 时不要漏掉：PRD 明确协议版本：MQTT 3.1.1 或 5.0、TLS 1.2/1.3、CoAP RFC 7252、LoRaWAN 1.0.3；把它对应到编号 S5064-6399 的命令输出。把上述事实落到 LwIP/TCP 协议栈与 Socket 排错场景：收集官方手册章节与现有实现，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D03-new-021 / S5064-6399）。在 D03-new-021 的证据表中补一行：评审并映射测试/验收证据（编号 S5064-6399）。
 
 ## 核心操作要点（8 条）（D03-new-021）
 
-1. **范围与完成定义。** 处理「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」时先固定完成定义：以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并满足「PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。 记录 D03-new-021：对象 LwIP/TCP 协议栈与 Socket 排错，方法 产品需求文档 PRD，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。 本页输入标识 lwip-tcp-prd，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）。
-3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D03-new-021：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D03-new-021：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D03-new-021）：PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：PRD 缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。 反例记录（D03-new-021）：PRD 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D03-new-021）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D03-new-021）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」时先固定完成定义：以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并满足「PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。记录 D03-new-021：对象 LwIP/TCP 协议栈与 Socket 排错，方法产品需求文档 PRD，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。本页输入标识 lwip-tcp-prd，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816）。
+3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D03-new-021：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D03-new-021：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D03-new-021）：PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：PRD 缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。反例记录（D03-new-021）：PRD 缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D03-new-021）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D03-new-021）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D03-new-021）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 产品需求文档 PRD 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-021）（补充：见「LwIP/TCP 协议栈与 Socket 排错 产品需求文档 PRD：R05 规格与验收」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与产品需求文档 PRD 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-021）（补充：见「LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -139,11 +138,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D03-new-021）
 
-- **误区 1：** 把「PRD 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-021）。 纠正：规格与测试/接口契约不一致（记录 D03-new-021）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D03-new-021）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D03-new-021）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-021）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D03-new-021）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816） 仅作口径说明，上板需仪器与环境记录（D03-new-021）。 纠正：PRD 缺少可测字段或版本引用（记录 D03-new-021）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-021）。 纠正：规格与测试/接口契约不一致（记录 D03-new-021）。
+- **误区 1：** 把「PRD 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-021）。纠正：规格与测试/接口契约不一致（记录 D03-new-021）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D03-new-021）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D03-new-021）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-021）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D03-new-021）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5064 示例：帧长 32 B、CRC16=0x3548、RSSI -44 dBm、退避 16 s、输入约 1184 token/输出约 384 token（示例单价折算 USD 0.000816） 仅作口径说明，上板需仪器与环境记录（D03-new-021）。纠正：PRD 缺少可测字段或版本引用（记录 D03-new-021）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-021）。纠正：规格与测试/接口契约不一致（记录 D03-new-021）。
 
 ## 验收核对表（D03-new-021）
 
@@ -154,13 +153,13 @@ git diff --stat && git diff --check
 - [ ] 不在范围（Out of Scope）单列，避免开发把 5 GHz Wi-Fi 等未支持能力当默认要求。（D03-new-021）
 - [ ] 字段带型号/版本/来源章节（D03-new-021）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D03-new-021）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D03-new-021）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D03-new-021）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D03-new-021）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D03-new-021）
 
 ## 参考与互链（D03-new-021）
 
-- R05 配套深化页：[r05-deepen-021-lwip-tcp-prd-routing-context.md](r05-deepen-021-lwip-tcp-prd-routing-context.md)
+- 配套深化页：[r05-deepen-021-lwip-tcp-prd-routing-context.md](r05-deepen-021-lwip-tcp-prd-routing-context.md)
 - 同模块关联：[r05-014-mqtt-tls-acceptance.md](r05-014-mqtt-tls-acceptance.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D03-new-021）
 
-以下来源用于「LwIP/TCP 协议栈与 Socket 排错 产品需求文档…」R05 口径核对（记录 D03-new-021），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「LwIP/TCP 协议栈与 Socket 排错产品需求文档…」 口径核对（记录 D03-new-021），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-021）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-021）
@@ -177,3 +176,7 @@ git diff --stat && git diff --check
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-021）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-021）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-021）
+
+---
+
+**上一篇**：[CoAP/Thread项目测试计划字段与判定表](./r05-020-coap-thread-testplan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[架构决策记录 ADR模板：LwIP/TCP协议栈规格包](./r05-022-lwip-tcp-adr.md)

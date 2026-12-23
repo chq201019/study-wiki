@@ -1,9 +1,8 @@
 ---
 title: "联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查"
-description: "审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) / nRF52840…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r05", "AI 辅助代码审查", "新写", "rtos-net-crash", "topic/rtos"]
+description: "审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) / nRF52840…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "rtos-net-crash", "topic/rtos"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,14 +16,14 @@ sources:
 
 # 联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查
 
-「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-002）。 本页按 TLS 证书校验与 SNI 审查 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「生产配置 verify required 且有 CA」，核验日期 2026-12-16；算例口径 种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）。
+「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-002）。本页按 TLS 证书校验与 SNI 审查组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「生产配置 verify required 且有 CA」，核验日期 2026-12-16；算例口径种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）。
 
 ## 事实与参数锚点：联网任务 HardFault/竞态…（D07-new-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 联网任务 HardFault/竞态/栈溢出 · 记录 D07-new-002 |
-| 主题焦点 | 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F… · 记录 D07-new-002 |
+| 主题焦点 | 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F… · 记录 D07-new-002 |
 | 关键参数/锚点 | 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… · 记录 D07-new-002 |
 | 寄存器/环境/约束 | Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED… · 记录 D07-new-002 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D07-new-002 |
@@ -55,40 +54,40 @@ sources:
 - **事实 5：** Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D07-new-002）
 - **事实 6：** Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D07-new-002）
 - **事实 7：** CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D07-new-002）
-- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D07-new-002）
-- **事实 9：** 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D07-new-002）
+- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D07-new-002）
+- **事实 9：** 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D07-new-002）
 - **事实 10：** 种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）（D07-new-002）
 
 ## 工程场景与边界条件：联网任务 HardFault/竞态…（D07-new-002）
 
-把「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」当作一次可复跑的小工程（D07-new-002）：对象 联网任务 HardFault/竞态/栈溢出，关键约束 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…，并用 TLS 证书校验与 SNI 审查 固定变量。（记录 S7257-8448/1） 执行顺序采用单变量：先记录基线 `openssl s_client -connect broker.example:8883 -servername brok…`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S7257-8448/2）
+把「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」当作一次可复跑的小工程（D07-new-002）：对象联网任务 HardFault/竞态/栈溢出，关键约束任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…，并用 TLS 证书校验与 SNI 审查固定变量。（记录 S7257-8448/1） 执行顺序采用单变量：先记录基线 `openssl s_client -connect broker.example:8883 -servername brok…`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S7257-8448/2）
 
-现场核对项（D07-new-002）：FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）（补充：见「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」）。（D07-new-002），同时保留 S7257-8448 的原始输出。 复核清单第 D07-new-002 项：种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）（D07-new-002）（编号 S7257-8448）。 在 D07-new-002 的核查（编号 S7257-8448）中，Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED；ESP32 异常打印 PC/EXCVADDR/Backtrace。
+现场核对项（D07-new-002）：FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）（补充：见「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」）。（D07-new-002），同时保留 S7257-8448 的原始输出。复核清单第 D07-new-002 项：种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）（D07-new-002）（编号 S7257-8448）。在 D07-new-002 的核查（编号 S7257-8448）中，Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED；ESP32 异常打印 PC/EXCVADDR/Backtrace。
 
-结合 TLS 证书校验与 SNI 审查，panic 输出 <100 ms、coredump 写入 flash 1–5 s；看门狗 5 s；DHCP/TLS 等长阻塞需拆分或异步；ISR 执行 <10 µs；若与预期不符，按 S7257-8448 回到原始证据定位（D07-new-002）。 把上述事实落到 联网任务 HardFault/竞态/栈溢出 场景：典型故障现象：HardFault 随机出现（网络负载高时），最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D07-new-002 / S7257-8448）。 示例值核对行（D07-new-002 / S7257-8448）：65 B、CRC16=0xAA89、-92 dBm、退避 4 s、token 577/177、费用 USD 0.000385。
+结合 TLS 证书校验与 SNI 审查，panic 输出 <100 ms、coredump 写入 flash 1–5 s；看门狗 5 s；DHCP/TLS 等长阻塞需拆分或异步；ISR 执行 <10 µs；若与预期不符，按 S7257-8448 回到原始证据定位（D07-new-002）。把上述事实落到联网任务 HardFault/竞态/栈溢出场景：典型故障现象：HardFault 随机出现（网络负载高时），最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D07-new-002 / S7257-8448）。示例值核对行（D07-new-002 / S7257-8448）：65 B、CRC16=0xAA89、-92 dBm、退避 4 s、token 577/177、费用 USD 0.000385。
 
 若日志或抓包与预期不符，先复核 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 与版本信息，再调整假设（D07-new-002）（补充：见「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」）。（记录 S7257-8448/3） 完成后把本页 D07-new-002 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7257-8448/4）
 
-将 典型故障现象：栈溢出覆盖相邻任务 列为 D07-new-002 的必填证据（编号 S7257-8448）。 结合 TLS 证书校验与 SNI 审查，日志样例：Core 0 register dump: PC : 0x42012345 PS : 0x00060033；若与预期不符，按 S7257-8448 回到原始证据定位（D07-new-002）。 对 D07-new-002 而言，关闭证书校验导致中间人攻击，这是后续判定与回归的依据（S7257-8448）。 记录 D07-new-002/S7257-8448 的示例参数：65 B 帧、0xAA89 校验、-92 dBm、4 s 退避、577/177 token（USD 0.000385）。
+将典型故障现象：栈溢出覆盖相邻任务列为 D07-new-002 的必填证据（编号 S7257-8448）。结合 TLS 证书校验与 SNI 审查，日志样例：Core 0 register dump: PC : 0x42012345 PS : 0x00060033；若与预期不符，按 S7257-8448 回到原始证据定位（D07-new-002）。对 D07-new-002 而言，关闭证书校验导致中间人攻击，这是后续判定与回归的依据（S7257-8448）。记录 D07-new-002/S7257-8448 的示例参数：65 B 帧、0xAA89 校验、-92 dBm、4 s 退避、577/177 token（USD 0.000385）。
 
-阅读「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」（D07-new-002）前先确认 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…，再按 TLS 证书校验与 SNI 审查 收集证据并运行 `openssl s_client -connect broker.example:8883 -servername brok…`。（记录 S7257-8448/5） 示例值核对行（D07-new-002 / S7257-8448）：65 B、CRC16=0xAA89、-92 dBm、退避 4 s、token 577/177、费用 USD 0.000385。 最终交付包含：证据包、命令记录、种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385） 的预算说明、风险清单与验收签字。（记录 S7257-8448/6）
+阅读「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」（D07-new-002）前先确认任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…，再按 TLS 证书校验与 SNI 审查收集证据并运行 `openssl s_client -connect broker.example:8883 -servername brok…`。（记录 S7257-8448/5） 示例值核对行（D07-new-002 / S7257-8448）：65 B、CRC16=0xAA89、-92 dBm、退避 4 s、token 577/177、费用 USD 0.000385。最终交付包含：证据包、命令记录、种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385） 的预算说明、风险清单与验收签字。（记录 S7257-8448/6）
 
-检查 D07-new-002 时不要漏掉：设备 RTC 未同步导致证书 NotBefore 校验失败；把它对应到编号 S7257-8448 的命令输出。 另一条可核验信息：生产配置 verify required 且有 CA；它决定 联网任务 HardFault/竞态/栈溢出 的排错顺序与回退点（D07-new-002 / S7257-8448）。 现场核对项（D07-new-002）：检查 sdkconfig/mbedtls 配置与证书加载代码，同时保留 S7257-8448 的原始输出。
+检查 D07-new-002 时不要漏掉：设备 RTC 未同步导致证书 NotBefore 校验失败；把它对应到编号 S7257-8448 的命令输出。另一条可核验信息：生产配置 verify required 且有 CA；它决定联网任务 HardFault/竞态/栈溢出的排错顺序与回退点（D07-new-002 / S7257-8448）。现场核对项（D07-new-002）：检查 sdkconfig/mbedtls 配置与证书加载代码，同时保留 S7257-8448 的原始输出。
 
 ## 关键结论与口径（8 条）（D07-new-002）
 
-1. **范围与完成定义。** 「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」的第一约束是边界：对象 联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，禁止把示例值当实测，任何范围外优化另立任务。 记录 D07-new-002：对象 联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 review-tls-config，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算 种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385） 仅用于说明计算口径。 核验口径 D07-new-002：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D07-new-002：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D07-new-002）：生产配置 verify required 且有 CA；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D07-new-002）：关闭证书校验导致中间人攻击；次级风险 缺少 SNI 被多域名服务器拒绝。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D07-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D07-new-002）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」的第一约束是边界：对象联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，禁止把示例值当实测，任何范围外优化另立任务。记录 D07-new-002：对象联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 review-tls-config，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385） 仅用于说明计算口径。核验口径 D07-new-002：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D07-new-002：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D07-new-002）：生产配置 verify required 且有 CA；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D07-new-002）：关闭证书校验导致中间人攻击；次级风险缺少 SNI 被多域名服务器拒绝。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D07-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D07-new-002）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D07-new-002）
 
-以下命令按 联网任务 HardFault/竞态/栈溢出 与 TLS 证书校验与 SNI 审查 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-002）（补充：见「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」）。
+以下命令按联网任务 HardFault/竞态/栈溢出与 TLS 证书校验与 SNI 审查的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-002）（补充：见「联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D07-new-002）
 
-- **误区 1：** 把「关闭证书校验导致中间人攻击」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-002）。 纠正：缺少 SNI 被多域名服务器拒绝（记录 D07-new-002）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档 的适用版本/章节需与 联网任务 HardFault/竞态/栈溢出 匹配（D07-new-002）。 纠正：设备 RTC 未同步导致证书 NotBefore 校验失败（记录 D07-new-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缺少 SNI 被多域名服务器拒绝，必须保留失败输出与 diff（D07-new-002）。 纠正：私钥/口令硬编码进源码与日志（记录 D07-new-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385） 仅作口径说明，上板需仪器与环境记录（D07-new-002）。 纠正：网络回调中阻塞/递归导致栈溢出（记录 D07-new-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-002）。 纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D07-new-002）。
+- **误区 1：** 把「关闭证书校验导致中间人攻击」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-002）。纠正：缺少 SNI 被多域名服务器拒绝（记录 D07-new-002）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档的适用版本/章节需与联网任务 HardFault/竞态/栈溢出匹配（D07-new-002）。纠正：设备 RTC 未同步导致证书 NotBefore 校验失败（记录 D07-new-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缺少 SNI 被多域名服务器拒绝，必须保留失败输出与 diff（D07-new-002）。纠正：私钥/口令硬编码进源码与日志（记录 D07-new-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7257 示例：帧长 65 B、CRC16=0xAA89、RSSI -92 dBm、退避 4 s、输入约 577 token/输出约 177 token（示例单价折算 USD 0.000385） 仅作口径说明，上板需仪器与环境记录（D07-new-002）。纠正：网络回调中阻塞/递归导致栈溢出（记录 D07-new-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-002）。纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D07-new-002）。
 
 ## 签字前检查（D07-new-002）
 
@@ -158,14 +157,13 @@ git diff --stat && git diff --check
 - [ ] 24 h 压力测试 0 HardFault（D07-new-002）
 - [ ] 所有任务水线 ≥25%（D07-new-002）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D07-new-002）
-- [ ] 已核对 ESP-IDF Fatal Errors 文档 的适用版本/章节并标注来源（D07-new-002）
+- [ ] 已核对 ESP-IDF Fatal Errors 文档的适用版本/章节并标注来源（D07-new-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-new-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-new-002）
 
 ## 参考与互链（D07-new-002）
 
-- R05 配套深化页：[r05-deepen-002-review-tls-config-failure-postmortem.md](r05-deepen-002-review-tls-config-failure-postmortem.md)
-- R05 原位补强原页：[r01-006-license-review-supply-chain.md](r01-006-license-review-supply-chain.md)
+- 配套深化页：[r05-deepen-002-review-tls-config-failure-postmortem.md](r05-deepen-002-review-tls-config-failure-postmortem.md)
 - 同模块关联：[r05-003-review-ble-lifecycle.md](r05-003-review-ble-lifecycle.md)
 - 跨模块阅读 D10：[r05-001-rag-protocol-spec-chunking.md](../d10-knowledge-rag/r05-001-rag-protocol-spec-chunking.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D07-new-002）
 
-以下来源用于「联网任务 HardFault/竞态/栈溢出场景下的TLS…」R05 口径核对（记录 D07-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「联网任务 HardFault/竞态/栈溢出场景下的TLS…」 口径核对（记录 D07-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Fatal Errors 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-002）
 - ESP-IDF Core Dump 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-002）
@@ -182,3 +180,7 @@ git diff --stat && git diff --check
 - ESP-IDF 看门狗文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-002）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-002）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-002）
+
+---
+
+**上一篇**：[MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战](./r05-001-review-mqtt-qos.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BLE GATT 连接生命周期与并发审查——面向BLE GATT的操作与验收](./r05-003-review-ble-lifecycle.md)

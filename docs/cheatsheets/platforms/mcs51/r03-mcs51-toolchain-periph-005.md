@@ -1,18 +1,16 @@
 ---
-title: "8051 工具链与下载 外设/寄存器速查表：SPI CRC/校验与错误标志寄存器（AT89 ISP 下载器 · R03-005）"
-description: "8051 工具链与下载 外设/寄存器速查表：SPI CRC/校验与错误标志寄存器；适用 AT89 ISP 下载器 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "8051 工具链与下载外设/寄存器速查表：SPI CRC/校验与错误标志寄存器（AT89 ISP 下载器）"
+description: "8051 工具链与下载外设/寄存器速查表：SPI CRC/校验与错误标志寄存器；适用 AT89 ISP 下载器与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
   - "series/mcs51-toolchain"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
 series: "mcs51-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / AT89 ISP 下载器 / SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）"
 ---
 
-# 8051 工具链与下载 外设/寄存器速查表：SPI CRC/校验与错误标志寄存器（AT89 ISP 下载器 · R03-005）
+# 8051 工具链与下载外设/寄存器速查表：SPI CRC/校验与错误标志寄存器（AT89 ISP 下载器）
 
-> **适用型号/版本**：8051 工具链与下载（代表：AT89 ISP 下载器）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：8051 工具链与下载（代表：AT89 ISP 下载器）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -59,13 +57,13 @@ sources:
 | SPSTAT | 控制/使能寄存器（SPI CRC/校验与错误标志寄存器） | STC 下载优先用稳定 USB-TTL 与 9600/19200 波特率，冷启动前先确认 COM 口 | 先时钟/复位再配置；查 SPDAT 与 stcgal: No response, check wiring（P3.0/P3.1 接反或未共地） |
 | SPDAT | 状态/错误标志（SPI CRC/校验与错误标志寄存器） | ISP 下载与目标 SPI 外设共用引脚时要避免外围电路拉偏电平 | 先时钟/复位再配置；查 P_SW1/P_SW2（STC 重映射） 与 STC-ISP 下载校验失败（降低波特率/换 USB-TTL） |
 | P_SW1/P_SW2（STC 重映射） | 数据/FIFO 寄存器（SPI CRC/校验与错误标志寄存器） | STC 下载优先用稳定 USB-TTL 与 9600/19200 波特率，冷启动前先确认 COM 口 | 先时钟/复位再配置；查 AT89S51 ISP：P1.5/P1.4/P1.7 与 AT89S51 ISP 接线/供电异常导致 signature 0x000000 |
-| AT89S51 ISP：P1.5/P1.4/P1.7 | 时钟/引脚复用配置（SPI CRC/校验与错误标志寄存器） | ISP 下载与目标 SPI 外设共用引脚时要避免外围电路拉偏电平 | 先时钟/复位再配置；查 SPCTL 与 目标 SPI 引脚被 P_SW 重映射到预期之外 |
+| AT89S51 ISP：P1.5/P1.4/P1.7 | 时钟/引脚复用配置（SPI CRC/校验与错误标志寄存器） | ISP 下载与目标 SPI 外设共用引脚时要避免外围电路拉偏电平 | 先时钟/复位再配置；查 SPCTL 与目标 SPI 引脚被 P_SW 重映射到预期之外 |
 | SPCTL | 中断/DMA/过滤器（SPI CRC/校验与错误标志寄存器） | STC 下载优先用稳定 USB-TTL 与 9600/19200 波特率，冷启动前先确认 COM 口 | 先时钟/复位再配置；查 SPSTAT 与 stcgal: No response, check wiring（P3.0/P3.1 接反或未共地） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-005 · 8051 工具链与下载 · SPI 工具链 | 核验日期 2026-12-16
+#  · 8051 工具链与下载 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
 uv4 -b project.uvproj -o build.log（Keil C51）
@@ -73,12 +71,12 @@ s51 -t 8051 firmware.ihx（uCsim 仿真）
 sdobjcopy -O ihex firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
-echo 'verify R03-005 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-本页面向 8051 工具链与下载（AT89 ISP 下载器）的「SPI CRC/校验与错误标志寄存器」场景，先锁定焦点资源 P_SW1/P_SW2（STC 重映射） 与 SPCTL，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 8051 工具链与下载（AT89 ISP 下载器）的「SPI CRC/校验与错误标志寄存器」场景，先锁定焦点资源 P_SW1/P_SW2（STC 重映射） 与 SPCTL，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-005 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI CRC/校验与错误标志寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（AT89 ISP 下载器）：围绕「SPI CRC/校验与错误标志寄存器」在 P_SW1/P_SW2（STC 重映射） 上搭建最小复验，记录 `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` 的输出，并比对 `P_SW1/P_SW2（STC 重映射）` 的读回值。
-- 任务 B：以 SPCTL 作交叉复核，对照 `AT89S51 ISP：P1.5/P1.4/P1.7` 与 `STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）` 复核波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 SPCTL 作交叉复核，对照 `AT89S51 ISP：P1.5/P1.4/P1.7` 与 `STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「AT89S51 ISP 接线/供电异常导致 signature 0x000000」边界场景，按本篇定位步骤排查并用 `uv4 -b project.uvproj -o build.log（Keil C51）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 AT89 ISP 下载器｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 AT89 ISP 下载器｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | 8051 工具链与下载 | AT89 ISP 下载器
+#  复核命令单 | 8051 工具链与下载 | AT89 ISP 下载器
 # 主题: SPI CRC/校验与错误标志寄存器 | 总线: SPI | 焦点: P_SW1/P_SW2（STC 重映射）
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）；STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号） | P_SW1/P_SW2（STC 重映射） / SPCTL 复用与电平核对 | R03-005-P684 |
-| 寄存器与标志 | SPDAT / AT89S51 ISP：P1.5/P1.4/P1.7 | 示例地址 0x43；按 SDCC 4.4.0 User Manual 读回 | R03-005-R314 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T156 |
-| 错误注入与恢复 | STC-ISP 下载校验失败（降低波特率/换 USB-TTL） | 轮询超时 9 ms；清标志后重试并记录波形 | R03-005-E491 |
-| 复核命令与证据 | `uv4 -b project.uvproj -o build.log（Keil C51）` | AT89 ISP 下载器；保留日志/抓包/寄存器读回 | R03-005-C706 |
+| 本页引脚组合 | STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）；STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号） | P_SW1/P_SW2（STC 重映射） / SPCTL 复用与电平核对 | |
+| 寄存器与标志 | SPDAT / AT89S51 ISP：P1.5/P1.4/P1.7 | 示例地址 0x43；按 SDCC 4.4.0 User Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | STC-ISP 下载校验失败（降低波特率/换 USB-TTL） | 轮询超时 9 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `uv4 -b project.uvproj -o build.log（Keil C51）` | AT89 ISP 下载器；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号） → SPDAT → STC-ISP 下载校验失败（降低波特率/换 USB-TTL） → `uv4 -b project.uvproj -o build.log（Keil C51）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-005-mcs51-toolchain-spi-2029；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x95 0x01 0xB4 0x4D` | SPI 命令/回读字节比对 | R03-005-V463 |
-| V2 | `0x9F 0xBD 0xD4 0x48 0xE1` | SPI 命令/回读字节比对 | R03-005-V532 |
-| V3 | `0x9F 0x4F 0xB9 0xCD 0x22` | SPI 命令/回读字节比对 | R03-005-V717 |
-| V4 | `0x9F 0x21 0xA7 0xF5 0x15` | SPI 命令/回读字节比对 | R03-005-V115 |
-| V5 | `0x9F 0xF3 0xA3 0x20 0xEC` | SPI 命令/回读字节比对 | R03-005-V737 |
-| V6 | `0x9F 0x5E 0x86 0x49 0x23` | SPI 命令/回读字节比对 | R03-005-V475 |
-| V7 | `0x9F 0x85 0xF5 0x02 0xB5` | SPI 命令/回读字节比对 | R03-005-V057 |
-| V8 | `0x9F 0x94 0x8B 0xB7 0xEF` | SPI 命令/回读字节比对 | R03-005-V940 |
+| V1 | `0x9F 0x95 0x01 0xB4 0x4D` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xBD 0xD4 0x48 0xE1` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x4F 0xB9 0xCD 0x22` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x21 0xA7 0xF5 0x15` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xF3 0xA3 0x20 0xEC` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x5E 0x86 0x49 0x23` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x85 0xF5 0x02 0xB5` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x94 0x8B 0xB7 0xEF` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x43; SPEED=100000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=9
-echo 'R03-005 spi mcs51-toolchain 549514'
+echo ' spi mcs51-toolchain 549514'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-005 spi mcs51-toolchain 549514'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-mcs51-toolchain-periph-006.md)
-- [上一轮同类速查表 R02](./r02-mcs51-toolchain-periph-005.md)
+- [相关速查表：（同系列同表型）](./r03-mcs51-toolchain-periph-006.md)
+- [上一轮同类速查表](./r02-mcs51-toolchain-periph-005.md)
+
+---
+
+**上一篇**：[8051 工具链与下载外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（uCsim](./r03-mcs51-toolchain-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载外设/寄存器速查表：SPI 四线 QSPI 控制与地址模式（SDCC 4](./r03-mcs51-toolchain-periph-006.md)

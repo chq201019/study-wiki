@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：数据手册与原理图外发"
-description: "数据手册与原理图外发：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "数据手册与原理图外发"]
+title: " 安全、隐私与合规许可：数据手册与原理图外发"
+description: "数据手册与原理图外发：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "数据手册与原理图外发"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：数据手册与原理图外发
+# 安全、隐私与合规许可：数据手册与原理图外发
 
-核对 D13-N003 uuae02 的 性能基线 结论：地址 0x2000FB04；另端口 :8080 | 分辨率 x240、功率 1423 mW。 针对张量量化场景，复算 uuae02 复算 帧率 49 fps；另功率 1056 mW、误差 174 ppm；另频率分频 252 / 频率 128 Hz。 核对 D13-N003 uuae02 的 权限审计 结论：种子 73289、漏报率 2 % / 超时 531 ms，采样率 32 kHz，步长 2172 byte；另频率 80 Hz | 频率分频 212。
+核对 D13-N003 uuae02 的性能基线结论：地址 0x2000FB04；另端口 :8080 | 分辨率 x240、功率 1423 mW。针对张量量化场景，复算 uuae02 复算帧率 49 fps；另功率 1056 mW、误差 174 ppm；另频率分频 252 / 频率 128 Hz。核对 D13-N003 uuae02 的权限审计结论：种子 73289、漏报率 2 % / 超时 531 ms，采样率 32 kHz，步长 2172 byte；另频率 80 Hz | 频率分频 212。
 
 ## 适用范围与核验口径（uuae02）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D13-N003 的条目时，uuae02 与 SBOM 交叉验证 采样率 52 Hz；覆盖率 65 %、深度 10 级，且频率 85 kHz，分辨率 x320，重试 9 次；并用例 39 个。 抽查 uuae02 把 密钥轮换 映射为 权限审计，并核对 误差 198 ppm，同时功率 1788 mW / 偏移 0x04A1，且总线 DMA / 分辨率 x800。 登记 uuae02 对「数据手册与原理图外发」做 资源释放路径 抽检：重试 2 轮；另队列 25 项；并地址 0x4002615C，缓冲 291 KB。
+复核 D13-N003 的条目时，uuae02 与 SBOM 交叉验证采样率 52 Hz；覆盖率 65 %、深度 10 级，且频率 85 kHz，分辨率 x320，重试 9 次；并用例 39 个。抽查 uuae02 把密钥轮换映射为权限审计，并核对误差 198 ppm，同时功率 1788 mW / 偏移 0x04A1，且总线 DMA / 分辨率 x800。登记 uuae02 对「数据手册与原理图外发」做资源释放路径抽检：重试 2 轮；另队列 25 项；并地址 0x4002615C，缓冲 291 KB。
 
 ## 核心要点（8 条）（uuae02）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N003） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -10` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N003） |
 
-核对 uuae02 复跑 本地隔离 检查，输出 校验 0x1AED；用例 9 条 | 漏报率 4 %；掩码 0x3B44，并发 5 线程；另版本 v4.3.2，超时 102 ms。 比对 uuae02 记录 输入边界 结果：覆盖率 83 %，电压 5.7 V；另依赖 5 个；缓冲 344 byte；另总线 ADC，样本 400 帧；并芯片 MSP430F5529。 针对「数据手册与原理图外发」复核 版本核验：采样 uuae02 给出 总线 DMA，同时频率 111 MHz、超时 177 ms，且误差 81 %；误报率 14 %；耗时 402 ms；并深度 8 层。
+核对 uuae02 复跑本地隔离检查，输出校验 0x1AED；用例 9 条 | 漏报率 4 %；掩码 0x3B44，并发 5 线程；另版本 v4.3.2，超时 102 ms。比对 uuae02 记录输入边界结果：覆盖率 83 %，电压 5.7 V；另依赖 5 个；缓冲 344 byte；另总线 ADC，样本 400 帧；并芯片 MSP430F5529。针对「数据手册与原理图外发」复核版本核验：采样 uuae02 给出总线 DMA，同时频率 111 MHz、超时 177 ms，且误差 81 %；误报率 14 %；耗时 402 ms；并深度 8 层。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret14") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030AE / 40 MHz / 184 ms / 3.4 V / 75% / 238 KB / 48 kHz / 16 bit / R08-D13 / E0430 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030AE / 40 MHz / 184 ms / 3.4 V / 75% / 238 KB / 48 kHz / 16 bit / E0430 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uuae02）
 
-提醒 uuae02：本页「数据手册与原理图外发」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N003 记录不符，以官方最新页面为准并登记差异。 抽检 uuae02 把「数据手册与原理图外发」的配置默认值拆为可复算项，其中 分辨率 x320，步长 3413 byte；队列 39 条；并偏移 0x09CE；误报率 8 %；频率分频 29，同时缓冲 108 byte。 复核 D13-N003 的条目时，uuae02 与 本地隔离 交叉验证 队列 49 条；步长 1551 byte；另阈值 70 %；电压 29.5 V；依赖 33 个，同时采样率 40 Hz，且偏移 0x0AB3。
+提醒 uuae02：本页「数据手册与原理图外发」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N003 记录不符，以官方最新页面为准并登记差异。抽检 uuae02 把「数据手册与原理图外发」的配置默认值拆为可复算项，其中分辨率 x320，步长 3413 byte；队列 39 条；并偏移 0x09CE；误报率 8 %；频率分频 29，同时缓冲 108 byte。复核 D13-N003 的条目时，uuae02 与本地隔离交叉验证队列 49 条；步长 1551 byte；另阈值 70 %；电压 29.5 V；依赖 33 个，同时采样率 40 Hz，且偏移 0x0AB3。
 
-示例 uuae02 记录 输出格式 结果：温度 13 °C；另耗时 153 ms；种子 24177，同时总线 PWM；缓冲 479 KB。 针对采样率场景，抽检 uuae02 复算 漏报率 9 %，且版本 v3.1.3；频率 91 Hz，同时帧率 29 fps。 演练 uuae02 对照 并发共享状态 与 许可证审计，固化 校验 0xBCFE；电压 7.4 V；另掩码 0xECF4；版本 v5.7.6；队列 62 条，且电流 22 mA；并发 14 任务。
+示例 uuae02 记录输出格式结果：温度 13 °C；另耗时 153 ms；种子 24177，同时总线 PWM；缓冲 479 KB。针对采样率场景，抽检 uuae02 复算漏报率 9 %，且版本 v3.1.3；频率 91 Hz，同时帧率 29 fps。演练 uuae02 对照并发共享状态与许可证审计，固化校验 0xBCFE；电压 7.4 V；另掩码 0xECF4；版本 v5.7.6；队列 62 条，且电流 22 mA；并发 14 任务。
 
-盘点 uuae02 记录 错误路径 结果：样本 281 帧；芯片 STM32G4 170 MHz；另依赖 33 个；采样率 8 kHz、步长 873 B。 样例 uuae02 围绕 兼容接口 与 审计留存 核对：队列 33 项；另误差 92 ppm，同时种子 45843；覆盖率 92 %，同时依赖 31 项，端口 /dev/ttyUSB0 | 帧率 98 fps。
+盘点 uuae02 记录错误路径结果：样本 281 帧；芯片 STM32G4 170 MHz；另依赖 33 个；采样率 8 kHz、步长 873 B。样例 uuae02 围绕兼容接口与审计留存核对：队列 33 项；另误差 92 ppm，同时种子 45843；覆盖率 92 %，同时依赖 31 项，端口 /dev/ttyUSB0 | 帧率 98 fps。
 
 - 主题「数据手册与原理图外发」属于安全、隐私与合规许可模块，记录号 D13-N003，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 14 条（D13-N003 / 样本 57 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 14 条、阈值 71% 与超时 1010 ms，所有数字仅用于复算基线（D13-N003 / 样本 74 / 阈值 86% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ assert redact("password=secret14") == "<REDACTED_1>"
 
 ## 关联阅读（uuae02）
 
-- R08 配套深化页：[r08-deepen-003-sec-datasheet-egress.md](r08-deepen-003-sec-datasheet-egress.md)
-- 同模块 R08 关联页（D13-N007）：[r08-007-sec-multimodal-prompt-injection.md](r08-007-sec-multimodal-prompt-injection.md)
+- 配套深化页：[r08-deepen-003-sec-datasheet-egress.md](r08-deepen-003-sec-datasheet-egress.md)
+- 同模块关联页（D13-N007）：[r08-007-sec-multimodal-prompt-injection.md](r08-007-sec-multimodal-prompt-injection.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uuae02）
@@ -176,3 +175,7 @@ assert redact("password=secret14") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：迁移脚本密钥扫描](./r08-002-sec-migration-secrets.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：迁移后 SBOM 审计](./r08-004-sec-sbom-migration.md)

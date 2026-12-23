@@ -1,18 +1,16 @@
 ---
-title: "STC15 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（STC15F2K60S2 · R03-001）"
-description: "STC15 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算；适用 STC15F2K60S2 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STC15 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（STC15F2K60S2）"
+description: "STC15 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算；适用 STC15F2K60S2 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
   - "series/stc15"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
 series: "stc15"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15F2K60S2 / STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC15 协议支持）"
 ---
 
-# STC15 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（STC15F2K60S2 · R03-001）
+# STC15 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（STC15F2K60S2）
 
-> **适用型号/版本**：STC15（代表：STC15F2K60S2）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STC15（代表：STC15F2K60S2）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 位定时 BTR/NBTP 寄存器计算｜控制与命令寄存器**：CNF3、TXB0CTRL；量产签核前复核 RXB0CTRL 的启停位、模式位与时钟使能；总线两端 120Ω、共地。
 4. **CAN 位定时 BTR/NBTP 寄存器计算｜状态与错误标志**：RXB0CTRL、CANINTF；SPI 引脚被 P_SW 重映射到与外围不符的端口；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，防止中断风暴或丢事件。
 5. **CAN 位定时 BTR/NBTP 寄存器计算｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；STC15 无内置 CAN：通过硬件 SPI（SPCTL/SPSTAT/SPDAT）或软件 SPI 驱动 MCP2515（8 MHz 晶振）+ CAN 收发器，INT 接外部中断；P3.0/RXD、P3.1/TXD（UART1 下载串口） 与 P3.2/INT0、P3.3/INT1 的复用编号要在初始化前锁定。
-6. **CAN 位定时 BTR/NBTP 寄存器计算｜中断/DMA/过滤器设定**：CANCTRL、CNF1 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_send_message()（自写驱动） 与 mcp2515_read_status()（自写驱动） 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 位定时 BTR/NBTP 寄存器计算｜中断/DMA/过滤器设定**：CANCTRL、CNF1 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_send_message（自写驱动） 与 mcp2515_read_status（自写驱动） 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 位定时 BTR/NBTP 寄存器计算｜四类总线寄存器交叉比对**：同页还需比对 I2C：P_SW1/P_SW2（外设重映射）；SPI：P_SW2；UART：SCON；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 位定时 BTR/NBTP 寄存器计算｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 RXB0CTRL 与 CANCTRL 核实写入生效。
 9. **CAN 位定时 BTR/NBTP 寄存器计算｜寄存器读回与排错**：用调试器或 sdcc --version 读回关键寄存器；MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振） 是「CAN 位定时 BTR/NBTP 寄存器计算」高发故障；对照 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验） 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 · STC15 · R03-001
+/* SDCC 4.4.0 · STC15 · 
  * 主题: CAN 位定时 BTR/NBTP 寄存器计算 | 适用: STC15F2K60S2 | 软件 SPI 外接 MCP2515 + CAN 收发器 */
 #include <8051.h>
 void r03_mcp2515_spi(void) {
@@ -78,68 +76,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-围绕 STC15 的「CAN 位定时 BTR/NBTP 寄存器计算」，先在实板或仿真中复验 RXB0CTRL，再对照 CANCTRL 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STC15 的「CAN 位定时 BTR/NBTP 寄存器计算」，先在实板或仿真中复验 RXB0CTRL，再对照 CANCTRL 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 引脚被 P_SW 重映射到与外围不符的端口。
 - MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振）。
 - CANINTF.TX0IF/RX0IF 未清导致重复中断。
-- 复现边界：R03-001 的结论以 STC-ISP v6.9x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STC-ISP v6.9x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STC-ISP v6.9x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「CAN 位定时 BTR/NBTP 寄存器计算」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STC15F2K60S2）：围绕「CAN 位定时 BTR/NBTP 寄存器计算」在 RXB0CTRL 上搭建最小测试，记录 `sdcc -mmcs51 --model-large -o firmware.ihx main.c` 的输出，并复核 `CNF3` 的读回值。
-- 任务 B：以 CANCTRL 作交叉查验，对照 `TXB0CTRL` 与 `硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 CANCTRL 作交叉查验，对照 `TXB0CTRL` 与 `硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CANINTF.TX0IF/RX0IF 未清导致重复中断」边界场景，按本篇定位步骤排查并用 `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STC15F2K60S2｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STC15F2K60S2｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STC15 | STC15F2K60S2
+#  复核命令单 | STC15 | STC15F2K60S2
 # 主题: CAN 位定时 BTR/NBTP 寄存器计算 | 总线: CAN | 焦点: RXB0CTRL
 STC-ISP GUI：选择 STC15 型号/IRC 频率/PCA/PWM 选项/冷启动下载
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器；硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器 | RXB0CTRL / CANCTRL 复用与电平核对 | R03-001-P673 |
-| 寄存器与标志 | CNF3 / RXB0CTRL | 示例地址 0x68；按 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验） 读回 | R03-001-R413 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T401 |
-| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振） | 轮询超时 8 ms；清标志后重试并记录波形 | R03-001-E270 |
-| 复核命令与证据 | `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` | STC15F2K60S2；保留日志/抓包/寄存器读回 | R03-001-C127 |
+| 本页引脚组合 | 硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器；硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器 | RXB0CTRL / CANCTRL 复用与电平核对 | |
+| 寄存器与标志 | CNF3 / RXB0CTRL | 示例地址 0x68；按 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验） 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振） | 轮询超时 8 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` | STC15F2K60S2；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：硬件 SPI 或软件 SPI 外接 MCP2515 + CAN 收发器 → CNF3 → MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振） → `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-stc15-can-3076；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x7FB DLC=6 A6 18 FD C2 FB` | CAN 2.0B 收发抓包比对 | R03-001-V649 |
-| V2 | `ID 0x41E DLC=5 AA 12 EA 4E 48` | CAN 2.0B 收发抓包比对 | R03-001-V015 |
-| V3 | `ID 0x5EE DLC=5 92 94 82 53 9E` | CAN 2.0B 收发抓包比对 | R03-001-V163 |
-| V4 | `ID 0x6D0 DLC=6 ED 53 3F 8A 33` | CAN 2.0B 收发抓包比对 | R03-001-V595 |
-| V5 | `ID 0x398 DLC=4 62 DE DB E6 1B` | CAN 2.0B 收发抓包比对 | R03-001-V393 |
-| V6 | `ID 0x214 DLC=6 69 61 F8 13 C8` | CAN 2.0B 收发抓包比对 | R03-001-V139 |
-| V7 | `ID 0x396 DLC=7 15 28 2B 1C 37` | CAN 2.0B 收发抓包比对 | R03-001-V991 |
-| V8 | `ID 0x715 DLC=2 2A 94 44 28 FC` | CAN 2.0B 收发抓包比对 | R03-001-V210 |
+| V1 | `ID 0x7FB DLC=6 A6 18 FD C2 FB` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x41E DLC=5 AA 12 EA 4E 48` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x5EE DLC=5 92 94 82 53 9E` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x6D0 DLC=6 ED 53 3F 8A 33` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x398 DLC=4 62 DE DB E6 1B` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x214 DLC=6 69 61 F8 13 C8` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x396 DLC=7 15 28 2B 1C 37` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x715 DLC=2 2A 94 44 28 FC` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x68; SPEED=100000; BITRATE=125k; SAMPLE=76; TIMEOUT_MS=8
-echo 'R03-001 can stc15 893837'
+echo ' can stc15 893837'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 can stc15 893837'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stc15-periph-002.md)
-- [上一轮同类速查表 R02](./r02-stc15-periph-001.md)
+- [相关速查表：（同系列同表型）](./r03-stc15-periph-002.md)
+- [上一轮同类速查表](./r02-stc15-periph-001.md)
+
+---
+
+**上一篇**：[STC15 错误码速查表：UART RS485 方向切换丢包错误（STC15W4K58S4](./r03-stc15-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（STC15W4K58S](./r03-stc15-periph-002.md)

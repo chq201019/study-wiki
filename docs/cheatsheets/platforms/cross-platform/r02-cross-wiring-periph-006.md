@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32G4 · R02-006）"
-description: "ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复用寄存器对照；适用 ESP32 classic ↔ STM32G4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32G4）"
+description: "ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复用寄存器对照；适用 ESP32 classic ↔ STM32G4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-wiring"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32G4 / ESP32 classic ↔ STM32G4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeG4 v1.6.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台模块接线｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32G4 · R02-006）
+# 跨平台模块接线｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32G4）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32G4（代表：ESP32 classic ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32 classic ↔ STM32G4（代表：ESP32 classic ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **低功耗控制寄存器 · 跨平台引脚复用寄存器对照**：ESP32 classic：Modem-sleep / Light-sleep / Deep-sleep；Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；ULP 协处理器可在 Deep-sleep 运行；STM32G4：Sleep / Stop / Standby；Stop 模式保持 SRAM 与寄存器，EXTI/RTC/LPTIM1 唤醒；G4 含多个 Stop 设置位（PWR_CR1 的 LPMS/FPDS/DBP 等），进入前先关闭 ADC/OPAMP 以降低电流；相关寄存器 RTC_CNTL_DIG_ISO_REG、RTC_GPIO_ENABLE_W1TS_REG；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并查明唤醒后的时钟恢复。
 6. **时钟使能、复位与访问前提（跨平台引脚复用寄存器对照）**：记录与复现时保留 STM32G4：GPIOA_IDR/ODR 的外设时钟/复位是否已使能；idf.py -p /dev/ttyUSB0 flash monitor 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **跨平台引脚复用寄存器对照｜寄存器设定顺序（焦点 STM32G4：GPIOA_IDR/ODR）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 STM32G4：GPIOA_IDR/ODR 与 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 核实写入生效。
-8. **跨平台引脚复用寄存器对照 / 中断优先级与并发**：TWDT 任务看门狗 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **跨平台引脚复用寄存器对照 / 中断优先级与并发**：TWDT 任务看门狗等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 跨平台引脚复用寄存器对照**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32G4；E (xxx) pcnt: pcnt_unit not initialized 是「跨平台引脚复用寄存器对照」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（跨平台引脚复用寄存器对照）**：使用 esptool.py --chip esp32 chip_id、esptool.py --chip esp32 read_mac 或调试器读回 STM32G4：GPIOA_IDR/ODR 与外设状态寄存器；结合 GPIO15（strapping，Strapping 打印使能） 的实测波形/电平判断是设置故障还是电气故障。
-11. **跨平台引脚复用寄存器对照｜迁移与兼容性复核**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 等目标寄存器逐项测试。
+11. **跨平台引脚复用寄存器对照｜迁移与兼容性复核**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 等目标寄存器逐项测试。
 12. **跨平台引脚复用寄存器对照 / 来源与边界说明**：核验日期 2026-12-16；依据 ST STM32CubeG4 v1.6.x HAL/LL Drivers Documentation 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -57,9 +55,9 @@ sources:
 | --- | --- | --- | --- |
 | Linux /dev/gpiochipN + libgpiod/pinctrl/DT | GPIO 模式/数据（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前校验时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | ESP32 classic：GPIO_IN_REG | 中断/复用设定（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前核实时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| STM32G4：GPIOA_IDR/ODR | 定时器/PWM（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前核实时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| STM32G4：GPIOA_IDR/ODR | 定时器/PWM（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前核实时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | TIM1_CR1 | 低功耗/唤醒（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前查明时钟已使能；RTC WDT 标志需按手册清除 |
-| TIM1_PSC | 外设时钟/状态（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前核实时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| TIM1_PSC | 外设时钟/状态（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前核实时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | RTC_CNTL_DIG_ISO_REG | 看门狗/复位（跨平台引脚复用寄存器对照） | STM32G4：GPIOA_IDR/ODR | 写前核实时钟已使能；EXTI0 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ STM32G4 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ STM32G4 · 
 // 主题: 跨平台引脚复用寄存器对照 | 焦点: STM32G4：GPIOA_IDR/ODR
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### STM32G4 侧片段
 
 ```c
-/* STM32Cube STM32G4 EXTI · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · ESP32 classic ↔ STM32G4 · R02-006
+/* STM32Cube STM32G4 EXTI · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · ESP32 classic ↔ STM32G4 · 
  * 主题: 跨平台引脚复用寄存器对照 | 焦点: STM32G4：GPIOA_IDR/ODR */
 #include "stm32g4xx_hal.h"
 void r02_exti_init(void) {
@@ -103,7 +101,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32 classic ↔ STM32G4 的「跨平台引脚复用寄存器对照」复核清单排查 STM32G4：GPIOA_IDR/ODR 与 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO），防止把其他系列或旧版本的设置套用到本篇对象。 本表为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32 classic ↔ STM32G4 的「跨平台引脚复用寄存器对照」复核清单排查 STM32G4：GPIOA_IDR/ODR 与 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO），防止把其他系列或旧版本的设置套用到本篇对象。本表为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ void r02_exti_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；迁移前先比对本表「跨平台引脚复用寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32G4）：围绕「跨平台引脚复用寄存器对照」在 STM32G4：GPIOA_IDR/ODR 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并比对 `AVR DDRx/PORTx/PINx` 的读回值。
-- 任务 B：以 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 作交叉查验，对照 `HRTIM_MCR（G474）` 与 `EXTI0` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 作交叉查验，对照 `HRTIM_MCR（G474）` 与 `EXTI0` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Stop 唤醒后 HSE 未就绪导致 USB/UART 异常」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32 classic ↔ STM32G4 | ESP32 classic ↔ STM32G4
+#  复核命令单 | ESP32 classic ↔ STM32G4 | ESP32 classic ↔ STM32G4
 # 主题: 跨平台引脚复用寄存器对照 | 焦点: STM32G4：GPIOA_IDR/ODR
 STM32CubeMX -q project.ioc
 idf.py --version
 idf.py set-target esp32
 idf.py build
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-wiring-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-periph-001.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能](./r02-cross-wiring-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出](./r02-cross-wiring-pinout-001.md)

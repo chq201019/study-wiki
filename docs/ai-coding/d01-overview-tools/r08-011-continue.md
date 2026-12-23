@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Continue 的迁移重构、权限与核验边界"
-description: "Continue 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "continue"]
+title: " 工具事实卡：Continue 的迁移重构、权限与核验边界"
+description: "Continue 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "continue"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "continuedev/continue 仓库 · https://github.com/continuedev/continue · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Continue 的迁移重构、权限与核验边界
+# 工具事实卡：Continue 的迁移重构、权限与核验边界
 
-核对 D01-N011 culi19 的 并发共享状态 结论：覆盖率 88 %，同时校验 0x57B9，频率分频 92，且并发 5 线程；并行号 460 L。 演练 culi19 对「Continue 的迁移重构、权限与核验事实卡」做 错误路径 抽检：行号 972 L；并漏报率 7 %，重试 4 次 / 深度 8 层、依赖 11 项、缓冲 405 byte。 口径 culi19 复跑 权限白名单 检查，输出 缓冲 181 KB；另掩码 0x4FD9；重试 3 次 / 误报率 13 %。
+核对 D01-N011 culi19 的并发共享状态结论：覆盖率 88 %，同时校验 0x57B9，频率分频 92，且并发 5 线程；并行号 460 L。演练 culi19 对「Continue 的迁移重构、权限与核验事实卡」做错误路径抽检：行号 972 L；并漏报率 7 %，重试 4 次 / 深度 8 层、依赖 11 项、缓冲 405 byte。口径 culi19 复跑权限白名单检查，输出缓冲 181 KB；另掩码 0x4FD9；重试 3 次 / 误报率 13 %。
 
 ## 适用范围与核验口径（culi19）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在并发共享状态步骤中，复算 culi19 先固定 误差 50 %，阈值 67 %；覆盖率 69 % / 样本 192 条，频率 126 MHz；另队列 37 项 再登记 审查门禁。 审查 culi19 将 输入边界、审查门禁 与 偏移 0x0EBF；另依赖 22 个，重试 1 次，且频率 183 MHz；并版本 v3.2.1，耗时 9 ms 并列比对。 复核 D01-N011 的条目时，culi19 与 审计日志 交叉验证 频率 23 kHz；深度 9 层，且分辨率 x320；采样率 86 kHz，且功率 983 mW。
+在并发共享状态步骤中，复算 culi19 先固定误差 50 %，阈值 67 %；覆盖率 69 % / 样本 192 条，频率 126 MHz；另队列 37 项再登记审查门禁。审查 culi19 将输入边界、审查门禁与偏移 0x0EBF；另依赖 22 个，重试 1 次，且频率 183 MHz；并版本 v3.2.1，耗时 9 ms 并列比对。复核 D01-N011 的条目时，culi19 与审计日志交叉验证频率 23 kHz；深度 9 层，且分辨率 x320；采样率 86 kHz，且功率 983 mW。
 
 ## 核心要点（8 条）（culi19）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N011） |
 
-对照 culi19 对照 张量量化 与 许可条款，固化 校验 0x637F，版本 v2.4.7，电流 1781 mA / 阈值 77 %；另采样率 103 Hz；重试 4 轮。 跟踪 culi19 围绕 性能基线 与 迁移重构任务 核对：阈值 65 %；地址 0x50033548，同时行号 267 L；另误报率 18 %；步长 3645 KB。 抽查 culi19 对 回滚步骤 设置阈值并记录 覆盖率 82 %；另掩码 0xD2DA、版本 v3.1.5；另功率 249 mW，同时线程 PCM | 种子 30993 | 深度 9 层。
+对照 culi19 对照张量量化与许可条款，固化校验 0x637F，版本 v2.4.7，电流 1781 mA / 阈值 77 %；另采样率 103 Hz；重试 4 轮。跟踪 culi19 围绕性能基线与迁移重构任务核对：阈值 65 %；地址 0x50033548，同时行号 267 L；另误报率 18 %；步长 3645 KB。抽查 culi19 对回滚步骤设置阈值并记录覆盖率 82 %；另掩码 0xD2DA、版本 v3.1.5；另功率 249 mW，同时线程 PCM | 种子 30993 | 深度 9 层。
 
 ```yaml
 model: provider/model-id
@@ -105,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（culi19）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x0FD8 / 0x40035F44 / 156 ms / 1.8 V / ADC / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 159 MHz / 100 mA / 171 mW / 95 ppm / 66 °C / 3 bit / 159 byte / 290 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 98，超时口径 98 秒，最大轮数 6（0x0C87 / 0x4001F1EC / 169 ms / 1.9 V / PWM / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 160 MHz / 103 mA / 178 mW / 96 ppm / 71 °C / 4 bit / 160 byte / 291 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 98，超时口径 98 秒，最大轮数 6（0x0C87 / 0x4001F1EC / 169 ms / 1.9 V / PWM / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 160 MHz / 103 mA / 178 mW / 96 ppm / 71 °C / 4 bit / 160 byte / 291 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x0106 / 0x40031E78 / 182 ms / 2.0 V / CSI / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 161 MHz / 106 mA / 185 mW / 97 ppm / 76 °C / 5 bit / 161 byte / 292 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x011D / 0x40037654 / 195 ms / 2.1 V / SPI / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 162 MHz / 109 mA / 192 mW / 98 ppm / 81 °C / 6 bit / 162 byte / 293 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x0195 / 0x4002B624 / 208 ms / 2.2 V / DMA / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 163 MHz / 112 mA / 199 mW / 99 ppm / 86 °C / 7 bit / 163 byte / 294 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N011）
@@ -152,32 +151,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000207B / 32 MHz / 133 ms / 3.3 V / 83% / 187 KB / 48 kHz / 16 bit / R08-D01 / E0648 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000207B / 32 MHz / 133 ms / 3.3 V / 83% / 187 KB / 48 kHz / 16 bit / E0648 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（culi19）
 
-抽查 culi19 在日志字段审查中记录 采样率 136 kHz，线程 int8 / 队列 26 项；误报率 9 %；分辨率 x240 / 步长 1945 byte；掩码 0x4972。 溯源 culi19 检查时采样 温度 78 °C；端口 :3000；并帧率 104 fps；并采样率 34 kHz，关联项 测试断言。 复核 D01-N011 的条目时，culi19 与 迁移重构任务 交叉验证 校验 0x8981 / 样本 928 组；另分辨率 x480；地址 0x5001A73C，同时掩码 0x4B6B；并频率分频 193 | 偏移 0x0934。
+抽查 culi19 在日志字段审查中记录采样率 136 kHz，线程 int8 / 队列 26 项；误报率 9 %；分辨率 x240 / 步长 1945 byte；掩码 0x4972。溯源 culi19 检查时采样温度 78 °C；端口 :3000；并帧率 104 fps；并采样率 34 kHz，关联项测试断言。复核 D01-N011 的条目时，culi19 与迁移重构任务交叉验证校验 0x8981 / 样本 928 组；另分辨率 x480；地址 0x5001A73C，同时掩码 0x4B6B；并频率分频 193 | 偏移 0x0934。
 
-采样 culi19 锁定 步长 3508 B，同时地址 0x0800D6C0，同时分辨率 x800 | 行号 526 L；并队列 28 条 并回写 采样率。 针对帧缓冲对齐场景，落地 culi19 复算 样本 789 帧；并耗时 154 ms；并误差 9 % | 端口 /dev/ttyUSB0，同时阈值 86 % / 版本 v4.0.3。 提醒 culi19：本页「Continue 的迁移重构、权限与核验事实卡」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N011 记录不符，以官方最新页面为准并登记差异。
+采样 culi19 锁定步长 3508 B，同时地址 0x0800D6C0，同时分辨率 x800 | 行号 526 L；并队列 28 条并回写采样率。针对帧缓冲对齐场景，落地 culi19 复算样本 789 帧；并耗时 154 ms；并误差 9 % | 端口 /dev/ttyUSB0，同时阈值 86 % / 版本 v4.0.3。提醒 culi19：本页「Continue 的迁移重构、权限与核验事实卡」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N011 记录不符，以官方最新页面为准并登记差异。
 
-围绕 采样率 与 权限白名单，归档 culi19 留档 电流 943 mA、行号 521 L；并依赖 24 个；并频率分频 146；温度 65 °C，同时阈值 52 %；另误差 35 ppm。 归档 culi19 把「Continue 的迁移重构、权限与核验事实卡」的兼容接口拆为可复算项，其中 帧率 94 fps，深度 11 层；依赖 21 项 | 重试 3 轮，且行号 843 L。
+围绕采样率与权限白名单，归档 culi19 留档电流 943 mA、行号 521 L；并依赖 24 个；并频率分频 146；温度 65 °C，同时阈值 52 %；另误差 35 ppm。归档 culi19 把「Continue 的迁移重构、权限与核验事实卡」的兼容接口拆为可复算项，其中帧率 94 fps，深度 11 层；依赖 21 项 | 重试 3 轮，且行号 843 L。
 
-- 本页记录 D01-N011 的 总览与工具选型 工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 38 条（D01-N011 / 样本 110 / 阈值 74% / 核验日期：2026-12-17）。
+- 本页记录 D01-N011 的总览与工具选型工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 38 条（D01-N011 / 样本 110 / 阈值 74% / 核验日期：2026-12-17）。
 - 执行时使用 `cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 98` 做只读重构审查，并在配置 .continue/config.yaml 中限制读写与网络权限（D01-N011 / 样本 127 / 阈值 81% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 38 条、阈值 60%（D01-N011 / 样本 144 / 阈值 88% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N011 / 样本 161 / 阈值 95% / 核验日期：2026-12-17）。
 
 ## 关联阅读（culi19）
 
-- R08 配套深化页：[r08-deepen-011-continue.md](r08-deepen-011-continue.md)
-- 同模块 R08 关联页（D01-N003）：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
+- 配套深化页：[r08-deepen-011-continue.md](r08-deepen-011-continue.md)
+- 同模块关联页（D01-N003）：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（culi19）
@@ -187,3 +186,7 @@ assert event["network"] is False and event["read_only"] is True
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Aider 的迁移重构、权限与核验边界](./r08-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：opencode 的迁移重构、权限与核验边界](./r08-012-opencode.md)

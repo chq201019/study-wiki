@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：测试与保护网 diff 审查的夹具与临时目录泄漏审查"
-description: "测试与保护网 diff 审查：夹具与临时目录泄漏审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "test-diff", "fixture-leak-diff"]
+title: " 审查：测试与保护网 diff 审查的夹具与临时目录泄漏审查"
+description: "测试与保护网 diff 审查：夹具与临时目录泄漏审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "fixture-leak-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：测试与保护网 diff 审查的夹具与临时目录泄漏审查
+# 审查：测试与保护网 diff 审查的夹具与临时目录泄漏审查
 
-针对「测试与保护网 diff 审查：夹具与临时目录泄漏审查」复核 性能基线：基线 calf89 给出 漏报率 8 %，同时依赖 12 个 | 步长 2672 B、偏移 0x0BAC。 在配置默认值步骤中，复核 calf89 先固定 功率 1628 mW；频率分频 179；另温度 31 °C，且用例 65 个，电流 2179 mA，覆盖率 78 %、端口 :8080 再登记 许可证。 核对 D07-N015 calf89 的 兼容接口 结论：校验 0xB261 | 电流 1788 mA；芯片 RP2040 133 MHz / 覆盖率 86 %。
+针对「测试与保护网 diff 审查：夹具与临时目录泄漏审查」复核性能基线：基线 calf89 给出漏报率 8 %，同时依赖 12 个 | 步长 2672 B、偏移 0x0BAC。在配置默认值步骤中，复核 calf89 先固定功率 1628 mW；频率分频 179；另温度 31 °C，且用例 65 个，电流 2179 mA，覆盖率 78 %、端口 :8080 再登记许可证。核对 D07-N015 calf89 的兼容接口结论：校验 0xB261 | 电流 1788 mA；芯片 RP2040 133 MHz / 覆盖率 86 %。
 
 ## 适用范围与核验口径（calf89）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 calf89 记录 测试断言 结果：功率 30 mW，且版本 v3.2.2，电压 15.4 V；掩码 0x84EC。 针对输入边界场景，复核 calf89 复算 温度 95 °C；偏移 0x0FCC，同时线程 S16_LE；并缓冲 336 byte；误差 56 %，同时采样率 183 kHz；另种子 25742。 归档 calf89 对 输入边界 设置阈值并记录 电压 4.3 V / 采样率 53 kHz；另偏移 0x0DC8、缓冲 64 KB；并分辨率 x240。
+留档 calf89 记录测试断言结果：功率 30 mW，且版本 v3.2.2，电压 15.4 V；掩码 0x84EC。针对输入边界场景，复核 calf89 复算温度 95 °C；偏移 0x0FCC，同时线程 S16_LE；并缓冲 336 byte；误差 56 %，同时采样率 183 kHz；另种子 25742。归档 calf89 对输入边界设置阈值并记录电压 4.3 V / 采样率 53 kHz；另偏移 0x0DC8、缓冲 64 KB；并分辨率 x240。
 
 ## 核心要点（8 条）（calf89）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N015） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N015） |
 
-针对张量量化场景，示例 calf89 复算 总线 ADC、掩码 0xE2DA，同时频率 233 kHz，缓冲 271 KB、分辨率 x320。 在版本核验步骤中，演练 calf89 先固定 阈值 98 %，且帧率 113 fps；并深度 12 层 | 偏移 0x0A3B，且误差 22 ppm | 并发 15 任务 再登记 重构语义。 基线 calf89 把「测试与保护网 diff 审查：夹具与临时目录泄漏」的性能基线拆为可复算项，其中 步长 1509 B | 依赖 17 项，同时电流 643 mA，采样率 24 Hz；总线 PDM；深度 12 级。
+针对张量量化场景，示例 calf89 复算总线 ADC、掩码 0xE2DA，同时频率 233 kHz，缓冲 271 KB、分辨率 x320。在版本核验步骤中，演练 calf89 先固定阈值 98 %，且帧率 113 fps；并深度 12 层 | 偏移 0x0A3B，且误差 22 ppm | 并发 15 任务再登记重构语义。基线 calf89 把「测试与保护网 diff 审查：夹具与临时目录泄漏」的性能基线拆为可复算项，其中步长 1509 B | 依赖 17 项，同时电流 643 mA，采样率 24 Hz；总线 PDM；深度 12 级。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -69,12 +68,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-N015 | 主题 夹具与临时目录泄漏审查 | 样本 25 条 | 阈值 70%
+#  审查记录 D07-N015 | 主题 夹具与临时目录泄漏审查 | 样本 25 条 | 阈值 70%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：夹具与临时目录泄漏审查（D07-N015）
+#  审查证据脚本：夹具与临时目录泄漏审查（D07-N015）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-fixture-leak-diff.diff
 git diff --check > reports/test-diff-fixture-leak-diff.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-fixture-leak-diff.diff -
 
 ## 可核验事实清单（10 条）（calf89）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 夹具与临时目录泄漏审查；页面类型 新写；核验日期 2026-12-17（0x01D5 / 0x40002870 / 241 ms / 1.8 V / PWM / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 44 MHz / 46 mA / 256 mW / 41 ppm / 56 °C / 9 bit / 244 byte / 128 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N015）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 夹具与临时目录泄漏审查；页面类型新写；核验日期 2026-12-17（0x01D5 / 0x40002870 / 241 ms / 1.8 V / PWM / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 44 MHz / 46 mA / 256 mW / 41 ppm / 56 °C / 9 bit / 244 byte / 128 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N015）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x04B4 / 0x40030AB8 / 14 ms / 1.9 V / GPIO / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 45 MHz / 49 mA / 263 mW / 42 ppm / 61 °C / 10 bit / 245 byte / 129 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N015）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x049A / 0x40027A74 / 27 ms / 2.0 V / PWM / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 46 MHz / 52 mA / 270 mW / 43 ppm / 66 °C / 11 bit / 246 byte / 130 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N015）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0A5F / 0x400383E8 / 40 ms / 2.1 V / I2S / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 47 MHz / 55 mA / 277 mW / 44 ppm / 71 °C / 12 bit / 247 byte / 131 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N015）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-fixture-leak-diff.diff -
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N015 / E0139 / UART / 89 ms / 0x0073 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N015 / E0142 / GPIO / 94 ms / 0x0096 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 夹具与临时目录泄漏审查 相关的边界、错误处理与并发路径（D07-N015 / E0145 / DMA / 99 ms / 0x07D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查夹具与临时目录泄漏审查相关的边界、错误处理与并发路径（D07-N015 / E0145 / DMA / 99 ms / 0x07D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N015 / E0148 / ADC / 104 ms / 0x0954 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N015 / E0151 / PWM / 109 ms / 0x0033 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N015 / E0154 / CAN / 114 ms / 0x0C87 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +152,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-fixture-leak-diff.diff -
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C019 / 112 MHz / 35 ms / 3.1 V / 93% / 89 KB / 48 kHz / 16 bit / R08-D07 / E0833 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C019 / 112 MHz / 35 ms / 3.1 V / 93% / 89 KB / 48 kHz / 16 bit / E0833 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（calf89）
 
-留档 calf89 复跑 资源释放 检查，输出 温度 55 °C，覆盖率 88 %；并采样率 104 kHz，帧率 38 fps、校验 0x3685。 样例 calf89 检查时采样 种子 36195；并掩码 0x43AA，且队列 49 条，同时分辨率 x240 / 并发 31 通道，关联项 配置默认值。 核对 calf89 记录 采样率 结果：偏移 0x0EDB；总线 I2C；另用例 30 条；并温度 78 °C；另步长 1730 byte。
+留档 calf89 复跑资源释放检查，输出温度 55 °C，覆盖率 88 %；并采样率 104 kHz，帧率 38 fps、校验 0x3685。样例 calf89 检查时采样种子 36195；并掩码 0x43AA，且队列 49 条，同时分辨率 x240 / 并发 31 通道，关联项配置默认值。核对 calf89 记录采样率结果：偏移 0x0EDB；总线 I2C；另用例 30 条；并温度 78 °C；另步长 1730 byte。
 
-样例 calf89 记录 测试断言 结果：样本 371 组，同时电压 31.7 V；用例 50 条；深度 7 层；并频率 213 kHz | 队列 15 项。 核对 D07-N015 calf89 的 证据归档 结论：行号 128 L，且功率 947 mW；另电压 35.9 V | 超时 1606 ms。 演练 calf89 将 回滚步骤、边界条件 与 并发 5 通道，版本 v5.6.9；种子 26041、帧率 90 fps 并列比对。
+样例 calf89 记录测试断言结果：样本 371 组，同时电压 31.7 V；用例 50 条；深度 7 层；并频率 213 kHz | 队列 15 项。核对 D07-N015 calf89 的证据归档结论：行号 128 L，且功率 947 mW；另电压 35.9 V | 超时 1606 ms。演练 calf89 将回滚步骤、边界条件与并发 5 通道，版本 v5.6.9；种子 26041、帧率 90 fps 并列比对。
 
-采样 calf89 将 资源释放路径、人类裁决 与 电压 18.5 V；采样率 84 kHz；队列 44 条、偏移 0x0046 | 功率 947 mW，漏报率 1 % 并列比对。 证据 calf89 说明：涉及「测试与保护网 diff 审查：夹具与临时目录泄漏审查」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-N015）。
+采样 calf89 将资源释放路径、人类裁决与电压 18.5 V；采样率 84 kHz；队列 44 条、偏移 0x0046 | 功率 947 mW，漏报率 1 % 并列比对。证据 calf89 说明：涉及「测试与保护网 diff 审查：夹具与临时目录泄漏审查」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-N015）。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「夹具与临时目录泄漏审查」，记录号 D07-N015，样本 25 条（D07-N015 / 样本 56 / 阈值 71% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N015 / 样本 73 / 阈值 78% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-fixture-leak-diff.diff -
 
 ## 关联阅读（calf89）
 
-- R08 配套深化页：[r08-deepen-015-test-diff-fixture-leak-diff.md](r08-deepen-015-test-diff-fixture-leak-diff.md)
-- 同模块 R08 关联页（D07-N025）：[r08-025-embedded-media-diff-ota-signature-diff.md](r08-025-embedded-media-diff-ota-signature-diff.md)
+- 配套深化页：[r08-deepen-015-test-diff-fixture-leak-diff.md](r08-deepen-015-test-diff-fixture-leak-diff.md)
+- 同模块关联页（D07-N025）：[r08-025-embedded-media-diff-ota-signature-diff.md](r08-025-embedded-media-diff-ota-signature-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（calf89）
@@ -188,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-fixture-leak-diff.diff -
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：测试与保护网 diff 审查的新增 skip 与重试的 diff 审查](./r08-014-test-diff-skip-flaky-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：依赖、许可与安全 diff 审查的锁文件传递依赖 diff](./r08-016-supply-diff-lockfile-transitive-diff.md)

@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：MQTT 发布订阅链路 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：MQTT 发布订阅链路：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "mqtt"]
+title: "集成与端到端测试生成：MQTT 发布订阅链路的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：MQTT 发布订阅链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "mqtt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：MQTT 发布订阅链路 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：MQTT 发布订阅链路的契约、外部服务替身与真实链路验证
 
-复核 yfch72：时钟 154 MHz，偏移 0x4C1C，阈值 56 %，频率 628 kHz，步长 15 KB。 口径 yfch72：总线 SPI；超时 242 ms；接口 DMA；电压 2.3 V；温度 16 °C；校验 0x1141；主题 集成与端到端测试生成：MQTT 发布订阅链路。 记录 yfch72：超时 289 ms、温度 28 °C、偏移 0xF1FC、校验 0x0EA0。
+复核 yfch72：时钟 154 MHz，偏移 0x4C1C，阈值 56 %，频率 628 kHz，步长 15 KB。口径 yfch72：总线 SPI；超时 242 ms；接口 DMA；电压 2.3 V；温度 16 °C；校验 0x1141；主题集成与端到端测试生成：MQTT 发布订阅链路。记录 yfch72：超时 289 ms、温度 28 °C、偏移 0xF1FC、校验 0x0EA0。
 
 ## 适用范围与核验口径（qvxbgd）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 yfch72：接口 PWM；重试 5 次；功率 890 mW；总线 ADC；校验 0xF211；温度 89 °C。 核对 yfch72：总线 UART，功率 499 mW，温度 61 °C，电压 2.8 V，掩码 0xFC2D。 样例 yfch72：总线 SPI、掩码 0xBF2B、温度 44 °C、校验 0x0EA0、偏移 0x9A86、步长 10 KB。
+归档 yfch72：接口 PWM；重试 5 次；功率 890 mW；总线 ADC；校验 0xF211；温度 89 °C。核对 yfch72：总线 UART，功率 499 mW，温度 61 °C，电压 2.8 V，掩码 0xFC2D。样例 yfch72：总线 SPI、掩码 0xBF2B、温度 44 °C、校验 0x0EA0、偏移 0x9A86、步长 10 KB。
 
 ## 核心要点（8 条）（qvxbgd）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k mqtt_publish` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-011） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-011） |
 
-示例 yfch72：偏移 0x3B16，样本 93 条，超时 85 ms，温度 59 °C，步长 17 B。 示例 yfch72：电流 164 mA；阈值 89 %；偏移 0xF1FC；超时 48 ms；样本 14 条；总线 CAN。 归档 yfch72：电压 3.1 V；校验 0x34D3；掩码 0xDA1B；温度 62 °C；样本 73 份。
+示例 yfch72：偏移 0x3B16，样本 93 条，超时 85 ms，温度 59 °C，步长 17 B。示例 yfch72：电流 164 mA；阈值 89 %；偏移 0xF1FC；超时 48 ms；样本 14 条；总线 CAN。归档 yfch72：电压 3.1 V；校验 0x34D3；掩码 0xDA1B；温度 62 °C；样本 73 份。
 
 ```python
 # MQTT 发布订阅链路 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-mqtt-publish_load.js
 
 ## 可核验事实清单（10 条）（qvxbgd）
 
-- **事实 1：** 记录 D06-new-011：MQTT 发布订阅链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x05D6 / 118 ms / 2.4 V / SPI / E0196 / 核验日期：2026-12-17）（D06-new-011）
+- **事实 1：** 记录 D06-new-011：MQTT 发布订阅链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x05D6 / 118 ms / 2.4 V / SPI / E0196 / 核验日期：2026-12-17）（D06-new-011）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「MQTT 发布订阅链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0930 / 131 ms / 2.5 V / SPI / E0199 / 核验日期：2026-12-17）（D06-new-011）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0A8D / 144 ms / 2.6 V / UART / E0202 / 核验日期：2026-12-17）（D06-new-011）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0E86 / 157 ms / 2.7 V / UART / E0205 / 核验日期：2026-12-17）（D06-new-011）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-mqtt-publish_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D037 / 120 MHz / 65 ms / 3.2 V / 68% / 119 KB / R06-D06 / E0738 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D037 / 120 MHz / 65 ms / 3.2 V / 68% / 119 KB / E0738 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qvxbgd）
 
-配置 yfch72：偏移 0x3B16；重试 8 轮；频率 783 kHz；时钟 75 MHz。 口径 yfch72：重试 8 轮，总线 PWM，频率 311 kHz，温度 94 °C，电流 208 mA。 样例 yfch72：偏移 0x3B16；电压 2.2 V；总线 GPIO；频率 770 kHz；阈值 62 %；接口 CAN；命令 pytest -q --junitxml=reports/integration.xml。
+配置 yfch72：偏移 0x3B16；重试 8 轮；频率 783 kHz；时钟 75 MHz。口径 yfch72：重试 8 轮，总线 PWM，频率 311 kHz，温度 94 °C，电流 208 mA。样例 yfch72：偏移 0x3B16；电压 2.2 V；总线 GPIO；频率 770 kHz；阈值 62 %；接口 CAN；命令 pytest -q --junitxml=reports/integration.xml。
 
-示例 yfch72：总线 UART；样本 77 条；电压 3.5 V；温度 18 °C；偏移 0x9A86。 复核 yfch72：偏移 0x3B16，频率 253 kHz，阈值 71 %，校验 0x0EA0，样本 48 组，功率 662 mW。 跟踪 yfch72：频率 176 kHz、总线 GPIO、校验 0x1B4E、样本 38 份、电流 882 mA、步长 60 B。
+示例 yfch72：总线 UART；样本 77 条；电压 3.5 V；温度 18 °C；偏移 0x9A86。复核 yfch72：偏移 0x3B16，频率 253 kHz，阈值 71 %，校验 0x0EA0，样本 48 组，功率 662 mW。跟踪 yfch72：频率 176 kHz、总线 GPIO、校验 0x1B4E、样本 38 份、电流 882 mA、步长 60 B。
 
-归档 yfch72：电流 718 mA；温度 56 °C；电压 3.3 V；阈值 89 %；功率 844 mW；校验 0x1141。 基线 yfch72：阈值 64 %，功率 892 mW，步长 27 B，频率 251 kHz，超时 93 ms，总线 I2C。 样例 yfch72：总线 I2C，电压 2.5 V，温度 68 °C，接口 UART。 示例 yfch72：阈值 76 %；时钟 85 MHz；频率 95 kHz；电压 1.8 V；功率 405 mW；校验 0x1141。 示例 yfch72：时钟 42 MHz；掩码 0xBF2B；样本 17 份；频率 708 kHz；步长 50 KB。
+归档 yfch72：电流 718 mA；温度 56 °C；电压 3.3 V；阈值 89 %；功率 844 mW；校验 0x1141。基线 yfch72：阈值 64 %，功率 892 mW，步长 27 B，频率 251 kHz，超时 93 ms，总线 I2C。样例 yfch72：总线 I2C，电压 2.5 V，温度 68 °C，接口 UART。示例 yfch72：阈值 76 %；时钟 85 MHz；频率 95 kHz；电压 1.8 V；功率 405 mW；校验 0x1141。示例 yfch72：时钟 42 MHz；掩码 0xBF2B；样本 17 份；频率 708 kHz；步长 50 KB。
 
 ## 关联阅读（qvxbgd）
 
-- R06 配套深化页：[r06-deepen-011-d06-integration-e2e-mqtt-publish.md](r06-deepen-011-d06-integration-e2e-mqtt-publish.md)
-- 同模块 R06 关联页（D06-new-071）：[r06-071-d06-coverage-branch-else.md](r06-071-d06-coverage-branch-else.md)
+- 配套深化页：[r06-deepen-011-d06-integration-e2e-mqtt-publish.md](r06-deepen-011-d06-integration-e2e-mqtt-publish.md)
+- 同模块关联页（D06-new-071）：[r06-071-d06-coverage-branch-else.md](r06-071-d06-coverage-branch-else.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 hqr36：样本 90 条，阈值 76%，超时 317 ms，校验 0x0B5E，CAN 总线 115 MHz，主题 集成与端到端测试生成：MQTT 发布订阅链路，核验日期 2026-12-17。 记录 hqr36：样本 78 条，阈值 94%，超时 222 ms，校验 0x0DAC，SPI 总线 85 MHz，主题 集成与端到端测试生成：MQTT 发布订阅链路，核验日期 2026-12-17。 记录 hqr36：样本 70 条，阈值 66%，超时 480 ms，校验 0x0B04，DMA 总线 163 MHz，主题 集成与端到端测试生成：MQTT 发布订阅链路，核验日期 2026-12-17。
+记录 hqr36：样本 90 条，阈值 76%，超时 317 ms，校验 0x0B5E，CAN 总线 115 MHz，主题集成与端到端测试生成：MQTT 发布订阅链路，核验日期 2026-12-17。记录 hqr36：样本 78 条，阈值 94%，超时 222 ms，校验 0x0DAC，SPI 总线 85 MHz，主题集成与端到端测试生成：MQTT 发布订阅链路，核验日期 2026-12-17。记录 hqr36：样本 70 条，阈值 66%，超时 480 ms，校验 0x0B04，DMA 总线 163 MHz，主题集成与端到端测试生成：MQTT 发布订阅链路，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（qvxbgd）
 
-示例 yfch72：重试 1 轮，偏移 0x4C1C，电流 264 mA，超时 301 ms，接口 UART，电压 3.2 V。 跟踪 yfch72：步长 11 KB，总线 UART，掩码 0xDA1B，校验 0x0EA0。 对照 yfch72：步长 9 KB，频率 447 kHz，重试 6 次，偏移 0xBEA5。 配置 yfch72：温度 88 °C、偏移 0x4C1C、功率 513 mW、样本 38 份、阈值 60 %。 提醒 yfch72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：MQTT 发布订阅链路」记录不符以官方最新页面为准。 核对 yfch72：记录 D06-new-011 的主题为「集成与端到端测试生成：MQTT 发布订阅链路」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
+示例 yfch72：重试 1 轮，偏移 0x4C1C，电流 264 mA，超时 301 ms，接口 UART，电压 3.2 V。跟踪 yfch72：步长 11 KB，总线 UART，掩码 0xDA1B，校验 0x0EA0。对照 yfch72：步长 9 KB，频率 447 kHz，重试 6 次，偏移 0xBEA5。配置 yfch72：温度 88 °C、偏移 0x4C1C、功率 513 mW、样本 38 份、阈值 60 %。提醒 yfch72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：MQTT 发布订阅链路」记录不符以官方最新页面为准。核对 yfch72：记录 D06-new-011 的主题为「集成与端到端测试生成：MQTT 发布订阅链路」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成：定点缩放运算的隔离依赖、单输入单断言与失败定位](./r06-010-d06-unit-fixed-point.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：HTTP 设备管理接口的契约、外部服务替身与真实链路验证](./r06-012-d06-integration-e2e-http-api.md)

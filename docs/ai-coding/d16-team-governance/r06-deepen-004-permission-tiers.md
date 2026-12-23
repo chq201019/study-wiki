@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：权限分级与审批——R06 失败案例、复现验证与清单"
-description: "权限分级与审批：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "permission", "deepen"]
+title: "深化：团队流程与治理：权限分级与审批—— 失败案例、复现验证与清单"
+description: "权限分级与审批：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "permission"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-004-permission-tiers.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：权限分级与审批——R06 失败案例、复现验证与清单
+# 团队流程与治理：权限分级与审批—— 失败案例、复现验证与清单
 
-跟踪 hzxz40：频率 367 kHz，接口 PWM，时钟 199 MHz，电压 1.8 V，样本 101 组，温度 54 °C。 对照 hzxz40：重试 2 轮；接口 I2C；阈值 92 %；温度 52 °C；电压 1.9 V；主题 权限分级与审批。 核对 hzxz40：频率 204 kHz、电压 3.5 V、接口 ADC、样本 14 组、校验 0xA829、偏移 0x9B6C。
+跟踪 hzxz40：频率 367 kHz，接口 PWM，时钟 199 MHz，电压 1.8 V，样本 101 组，温度 54 °C。对照 hzxz40：重试 2 轮；接口 I2C；阈值 92 %；温度 52 °C；电压 1.9 V；主题权限分级与审批。核对 hzxz40：频率 204 kHz、电压 3.5 V、接口 ADC、样本 14 组、校验 0xA829、偏移 0x9B6C。
 
 ## 适用范围与核验口径（zunewc）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 hzxz40：掩码 0xD76B，校验 0xFE32，电压 2.9 V，阈值 79 %，功率 529 mW。 复核 hzxz40：步长 63 KB；电压 2.1 V；掩码 0x7DCB；电流 845 mA。 口径 hzxz40：样本 104 条，超时 270 ms，步长 57 KB，温度 91 °C，阈值 82 %。
+记录 hzxz40：掩码 0xD76B，校验 0xFE32，电压 2.9 V，阈值 79 %，功率 529 mW。复核 hzxz40：步长 63 KB；电压 2.1 V；掩码 0x7DCB；电流 845 mA。口径 hzxz40：样本 104 条，超时 270 ms，步长 57 KB，温度 91 °C，阈值 82 %。
 
 ## 核心要点（8 条）（zunewc）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-004） |
 | `python3 scripts/check_governance.py --module permission-tiers` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-004） |
 
-口径 hzxz40：阈值 72 %，接口 ADC，重试 8 轮，掩码 0x7728。 跟踪 hzxz40：样本 107 条、超时 542 ms、频率 52 kHz、重试 4 次。 样例 hzxz40：功率 690 mW；超时 502 ms；接口 CAN；总线 SPI；频率 639 kHz；步长 25 B。
+口径 hzxz40：阈值 72 %，接口 ADC，重试 8 轮，掩码 0x7728。跟踪 hzxz40：样本 107 条、超时 542 ms、频率 52 kHz、重试 4 次。样例 hzxz40：功率 690 mW；超时 502 ms；接口 CAN；总线 SPI；频率 639 kHz；步长 25 B。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070E9 / 72 MHz / 243 ms / 3.4 V / 69% / 297 KB / R06-D16 / E0249 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070E9 / 72 MHz / 243 ms / 3.4 V / 69% / 297 KB / E0249 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zunewc）
 
-归档 hzxz40：重试 8 次、校验 0xFE32、频率 398 kHz、时钟 191 MHz。 跟踪 hzxz40：总线 I2C；频率 694 kHz；阈值 67 %；校验 0xE2B9。 归档 hzxz40：偏移 0xEBFE，掩码 0x4CBA，功率 56 mW，样本 98 份，频率 775 kHz；命令 pytest -q。
+归档 hzxz40：重试 8 次、校验 0xFE32、频率 398 kHz、时钟 191 MHz。跟踪 hzxz40：总线 I2C；频率 694 kHz；阈值 67 %；校验 0xE2B9。归档 hzxz40：偏移 0xEBFE，掩码 0x4CBA，功率 56 mW，样本 98 份，频率 775 kHz；命令 pytest -q。
 
-对照 hzxz40：频率 251 kHz，电流 163 mA，温度 86 °C，偏移 0x7AA1，阈值 76 %，掩码 0x3C80。 示例 hzxz40：校验 0x7A76；电流 577 mA；总线 DMA；阈值 73 %；温度 74 °C；样本 16 组。 样例 hzxz40：频率 366 kHz；时钟 148 MHz；功率 753 mW；电压 1.8 V。
+对照 hzxz40：频率 251 kHz，电流 163 mA，温度 86 °C，偏移 0x7AA1，阈值 76 %，掩码 0x3C80。示例 hzxz40：校验 0x7A76；电流 577 mA；总线 DMA；阈值 73 %；温度 74 °C；样本 16 组。样例 hzxz40：频率 366 kHz；时钟 148 MHz；功率 753 mW；电压 1.8 V。
 
-配置 hzxz40：电流 436 mA，总线 UART，阈值 68 %，样本 57 组，电压 3.0 V，频率 323 kHz。 示例 hzxz40：频率 800 kHz，超时 134 ms，时钟 97 MHz，温度 49 °C，步长 51 B。 跟踪 hzxz40：掩码 0xD76B；功率 833 mW；总线 GPIO；超时 329 ms；校验 0xA829；阈值 64 %。 基线 hzxz40：偏移 0xEBFE，掩码 0x4CBA，功率 111 mW，重试 3 轮，总线 I2C，电压 3.6 V。 基线 hzxz40：样本 48 份，重试 3 轮，时钟 200 MHz，电压 3.0 V，总线 ADC。
+配置 hzxz40：电流 436 mA，总线 UART，阈值 68 %，样本 57 组，电压 3.0 V，频率 323 kHz。示例 hzxz40：频率 800 kHz，超时 134 ms，时钟 97 MHz，温度 49 °C，步长 51 B。跟踪 hzxz40：掩码 0xD76B；功率 833 mW；总线 GPIO；超时 329 ms；校验 0xA829；阈值 64 %。基线 hzxz40：偏移 0xEBFE，掩码 0x4CBA，功率 111 mW，重试 3 轮，总线 I2C，电压 3.6 V。基线 hzxz40：样本 48 份，重试 3 轮，时钟 200 MHz，电压 3.0 V，总线 ADC。
 
 ## 关联阅读（zunewc）
 
-- R06 基础页：[r06-004-permission-tiers.md](r06-004-permission-tiers.md)
-- 同模块 R06 关联页（D16-new-006）：[r06-006-metrics.md](r06-006-metrics.md)
+- 基础页：[r06-004-permission-tiers.md](r06-004-permission-tiers.md)
+- 同模块关联页（D16-new-006）：[r06-006-metrics.md](r06-006-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zunewc）
 
-核对 hzxz40：温度 36 °C，校验 0xFE32，超时 557 ms，时钟 232 MHz。 示例 hzxz40：重试 2 轮，阈值 71 %，校验 0x4EFC，超时 330 ms。 复核 hzxz40：电流 363 mA；阈值 85 %；电压 2.3 V；偏移 0x7AA1；时钟 98 MHz。 对照 hzxz40：功率 478 mW、超时 267 ms、时钟 58 MHz、阈值 67 %、校验 0xA829、掩码 0x3C80。 提醒 hzxz40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「权限分级与审批」记录不符以官方最新页面为准。 核对 hzxz40：记录 D16-deepen-004 的主题为「权限分级与审批」，命令 pytest -q 的退出码与原始输出需一并归档。
+核对 hzxz40：温度 36 °C，校验 0xFE32，超时 557 ms，时钟 232 MHz。示例 hzxz40：重试 2 轮，阈值 71 %，校验 0x4EFC，超时 330 ms。复核 hzxz40：电流 363 mA；阈值 85 %；电压 2.3 V；偏移 0x7AA1；时钟 98 MHz。对照 hzxz40：功率 478 mW、超时 267 ms、时钟 58 MHz、阈值 67 %、校验 0xA829、掩码 0x3C80。提醒 hzxz40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「权限分级与审批」记录不符以官方最新页面为准。核对 hzxz40：记录 D16-deepen-004 的主题为「权限分级与审批」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：CI 门禁与自动化检查—— 失败案例、复现验证与清单](./r06-deepen-003-ci-gates.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：代码所有权与评审责任—— 失败案例、复现验证与清单](./r06-deepen-005-code-ownership.md)

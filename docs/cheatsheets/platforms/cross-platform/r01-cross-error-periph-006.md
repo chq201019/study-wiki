@@ -1,15 +1,13 @@
 ---
-title: "跨平台错误码对照 外设/寄存器速查表：电源域 / 上电时序（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-006）"
-description: "跨平台错误码对照 外设/寄存器速查表：电源域 / 上电时序；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与 各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台错误码对照外设/寄存器速查表：电源域 / 上电时序（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）"
+description: "跨平台错误码对照外设/寄存器速查表：电源域 / 上电时序；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台错误码对照 / ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC / 各平台官方工具链与 SDK 文档 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台错误码对照 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台错误码对照 外设/寄存器速查表：电源域 / 上电时序（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-006）
+# 跨平台错误码对照外设/寄存器速查表：电源域 / 上电时序（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）
 
-> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **电源域 / 上电时序**：关键寄存器/接口 ESP32 3.3V/1.8V 多电源域；STM32 VDD/VDDA/VBAT/VCAP；RP2040 3.3V/1.1V core（内部稳压）；nRF VDD/DC-DC；AVR VCC/AVCC；8051 VCC；MSP430 1.8–3.6V；Linux 多路 PMIC/DDR；配置与用法：按电源域设计去耦/上电时序/复位；模拟与数字电源隔离；易错/边界：VCAP/内核电压引脚电容缺失会异常；VDDA/VREF 噪声影响 ADC；上电浪涌/掉电顺序/复位保持时间。
 2. **跨平台 GPIO 寄存器/API 对照** 寄存器组：ESP32 GPIO_OUT/ENABLE；STM32 MODER/ODR/BSRR；RP2040 SIO_GPIO_OUT/OE；nRF OUT/DIR；AVR PORT/DDR；8051 P0–P3；MSP430 PxDIR/PxOUT；Linux libgpiod；使用要点：统一抽象为 pin_mode/pin_write/pin_read；注意上电默认态与上下拉；限制条件：跨平台移植不要直接照抄寄存器；先建引脚映射表与默认态表，再写板级适配层；初始化前先确认外设时钟/引脚复用与复位值。
 3. **跨平台 Flash/NVS** — 配置入口 ESP32 NVS/partition/OTA；STM32 Flash/EEPROM 模拟；RP2040 QSPI Flash/LittleFS；nRF NVS/settings；AVR EEPROM；STC IAP/EEPROM；MSP430 FRAM/Flash；Linux 文件系统；擦除粒度、写寿命、掉电保护与容量规划；推荐带版本/CRC 的数据结构；边界条件：写 Flash 时阻塞/掉电丢数据；FRAM/EEPROM 寿命；双分区/日志式存储；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-4. **跨平台工具链命令**：关键寄存器/接口 见各分支工具链命令表：idf.py / STM32CubeIDE / cmake+picotool / west / avrdude / Keil C51 / CCS / Linux shell；配置与用法：构建产物（.bin/.hex/.elf/.uf2）与烧录地址/工具匹配；易错/边界：地址错/工具选错/权限不足；统一 CI 脚本与版本记录。
+4. **跨平台工具链命令**：关键寄存器/接口见各分支工具链命令表：idf.py / STM32CubeIDE / cmake+picotool / west / avrdude / Keil C51 / CCS / Linux shell；配置与用法：构建产物（.bin/.hex/.elf/.uf2）与烧录地址/工具匹配；易错/边界：地址错/工具选错/权限不足；统一 CI 脚本与版本记录。
 5. **看门狗 / 复位源** 寄存器组：ESP32 TWDT/RTC WDT；STM32 IWDG/WWDG；RP2040 WATCHDOG；nRF WDT；AVR WDT；8051 STC WDT；MSP430 WDT+；Linux watchdog；使用要点：上电默认状态不同；复位源寄存器用于诊断；限制条件：MSP430/AVR 上电默认 WDT 开启；IWDG 不可关闭；调试暂停冻结；喂狗策略不要掩盖死锁；初始化前先确认外设时钟/引脚复用与复位值。
 6. **Boot 配置 / Strapping 引脚** — 配置入口 ESP32 strapping（GPIO0/2/12/15 等）；STM32 BOOT0/BOOT1；RP2040 BOOTSEL/Flash CS；nRF 复位/UICR/APPROTECT；AVR RESET/fuse；8051 EA/RST/选项；MSP430 RST/SBW；Linux boot medium/JTAG straps；上电瞬间外部电路不得改变 strapping/BOOT 电平；边界条件：外接模块/上拉下拉冲突会导致启动模式错误/无法下载；保留按键/测试点；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **跨平台低功耗**：关键寄存器/接口 ESP32 deep/light sleep；STM32 Sleep/Stop/Standby；RP2040 dormant；nRF System ON idle/System OFF；AVR power-down；STC 空闲/掉电；MSP430 LPM0–4.5；Linux suspend；配置与用法：各模式关闭的时钟域/唤醒源不同；外设漏电需单独优化；易错/边界：实测 µA 电流；拆除调试器/LED/上拉；唤醒后重配时钟与外设。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台错误码对照（R01）
+# 跨平台检查片段：跨平台错误码对照
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：电源域 / 上电时序
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-本页聚焦 跨平台错误码对照 的「电源域 / 上电时序」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦跨平台错误码对照的「电源域 / 上电时序」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：VCAP/内核电压引脚电容缺失会异常；VDDA/VREF 噪声影响 ADC；上电浪涌/掉电顺序/复位保持时间。
 - 边界条件：跨平台移植不要直接照抄寄存器；先建引脚映射表与默认态表，再写板级适配层。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台错误码对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台错误码对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-error-periph-003](./r01-cross-error-periph-003.md)
+
+---
+
+**上一篇**：[跨平台错误码对照外设/寄存器速查表：硬件加密 / 随机数（ESP32 / STM32 / RP](./r01-cross-error-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照外设/寄存器速查表：调试 / Trace 接口（ESP32 / STM32 /](./r01-cross-error-periph-007.md)

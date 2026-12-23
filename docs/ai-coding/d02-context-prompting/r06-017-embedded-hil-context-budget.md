@@ -1,9 +1,8 @@
 ---
-title: "提示工程：嵌入式 HIL 测试 的上下文预算与分层"
-description: "嵌入式 HIL 测试 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "embedded-hil", "context-budget"]
+title: "提示工程：嵌入式 HIL 测试的上下文预算与分层"
+description: "嵌入式 HIL 测试 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：嵌入式 HIL 测试 的上下文预算与分层
+# 提示工程：嵌入式 HIL 测试的上下文预算与分层
 
-记录 vgdp25：掩码 0x5D87，阈值 87 %，频率 389 kHz，电流 445 mA。 基线 vgdp25：频率 236 kHz、功率 172 mW、电压 2.9 V、样本 45 组、重试 8 轮、超时 167 ms；主题 嵌入式 HIL 测试 · 上下文预算与分层。 记录 vgdp25：功率 293 mW；偏移 0xD91B；步长 45 B；频率 764 kHz。
+记录 vgdp25：掩码 0x5D87，阈值 87 %，频率 389 kHz，电流 445 mA。基线 vgdp25：频率 236 kHz、功率 172 mW、电压 2.9 V、样本 45 组、重试 8 轮、超时 167 ms；主题嵌入式 HIL 测试 · 上下文预算与分层。记录 vgdp25：功率 293 mW；偏移 0xD91B；步长 45 B；频率 764 kHz。
 
 ## 适用范围与核验口径（jooznv）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 vgdp25：电压 1.9 V，温度 39 °C，时钟 170 MHz，总线 I2C。 归档 vgdp25：超时 332 ms；时钟 125 MHz；电压 3.4 V；样本 78 条；偏移 0x367E；功率 611 mW。 验收 vgdp25：校验 0xA0BE，时钟 187 MHz，样本 47 组，频率 200 kHz，偏移 0x367E，功率 807 mW。
+口径 vgdp25：电压 1.9 V，温度 39 °C，时钟 170 MHz，总线 I2C。归档 vgdp25：超时 332 ms；时钟 125 MHz；电压 3.4 V；样本 78 条；偏移 0x367E；功率 611 mW。验收 vgdp25：校验 0xA0BE，时钟 187 MHz，样本 47 组，频率 200 kHz，偏移 0x367E，功率 807 mW。
 
 ## 核心要点（8 条）（jooznv）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-017） |
 | `promptfoo eval -c eval_embedded-hil-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-017） |
 
-复核 vgdp25：电压 2.9 V；偏移 0xD91B；频率 49 kHz；温度 50 °C；电流 871 mA；功率 174 mW。 跟踪 vgdp25：功率 522 mW；电压 2.0 V；频率 717 kHz；电流 683 mA；样本 28 组。 口径 vgdp25：步长 10 B；偏移 0xD91B；时钟 183 MHz；温度 22 °C。
+复核 vgdp25：电压 2.9 V；偏移 0xD91B；频率 49 kHz；温度 50 °C；电流 871 mA；功率 174 mW。跟踪 vgdp25：功率 522 mW；电压 2.0 V；频率 717 kHz；电流 683 mA；样本 28 组。口径 vgdp25：步长 10 B；偏移 0xD91B；时钟 183 MHz；温度 22 °C。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · 上下文预算与分层（D02-new-017）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080EB / 80 MHz / 245 ms / 3.1 V / 78% / 299 KB / R06-D02 / E0748 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080EB / 80 MHz / 245 ms / 3.1 V / 78% / 299 KB / E0748 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jooznv）
 
-对照 vgdp25：频率 247 kHz；阈值 59 %；温度 56 °C；校验 0xFA69；步长 25 B。 口径 vgdp25：样本 35 份，阈值 71 %，步长 19 KB，功率 836 mW，掩码 0xD8AE。 配置 vgdp25：步长 61 KB；总线 UART；超时 333 ms；温度 49 °C；阈值 69 %；样本 97 条；命令 promptfoo eval -c promptfooconfig.yaml。
+对照 vgdp25：频率 247 kHz；阈值 59 %；温度 56 °C；校验 0xFA69；步长 25 B。口径 vgdp25：样本 35 份，阈值 71 %，步长 19 KB，功率 836 mW，掩码 0xD8AE。配置 vgdp25：步长 61 KB；总线 UART；超时 333 ms；温度 49 °C；阈值 69 %；样本 97 条；命令 promptfoo eval -c promptfooconfig.yaml。
 
-归档 vgdp25：校验 0xA0BE，温度 25 °C，样本 44 份，掩码 0x4F40，电流 303 mA。 验收 vgdp25：掩码 0x5D87，温度 53 °C，阈值 56 %，接口 CAN，功率 777 mW，频率 196 kHz。 核对 vgdp25：偏移 0x1683；频率 695 kHz；校验 0xD7EC；总线 ADC；掩码 0xD8AE。
+归档 vgdp25：校验 0xA0BE，温度 25 °C，样本 44 份，掩码 0x4F40，电流 303 mA。验收 vgdp25：掩码 0x5D87，温度 53 °C，阈值 56 %，接口 CAN，功率 777 mW，频率 196 kHz。核对 vgdp25：偏移 0x1683；频率 695 kHz；校验 0xD7EC；总线 ADC；掩码 0xD8AE。
 
-口径 vgdp25：接口 I2C；温度 90 °C；超时 215 ms；频率 654 kHz；样本 91 份。 核对 vgdp25：阈值 61 %，超时 290 ms，样本 79 份，重试 7 次，偏移 0x367E，总线 PWM。 跟踪 vgdp25：总线 I2C；阈值 90 %；频率 389 kHz；接口 CAN。 验收 vgdp25：掩码 0x5D87、接口 I2C、校验 0xD7EC、电压 3.2 V。 验收 vgdp25：重试 8 次，掩码 0x9406，时钟 217 MHz，频率 470 kHz，偏移 0x367E，总线 I2C。
+口径 vgdp25：接口 I2C；温度 90 °C；超时 215 ms；频率 654 kHz；样本 91 份。核对 vgdp25：阈值 61 %，超时 290 ms，样本 79 份，重试 7 次，偏移 0x367E，总线 PWM。跟踪 vgdp25：总线 I2C；阈值 90 %；频率 389 kHz；接口 CAN。验收 vgdp25：掩码 0x5D87、接口 I2C、校验 0xD7EC、电压 3.2 V。验收 vgdp25：重试 8 次，掩码 0x9406，时钟 217 MHz，频率 470 kHz，偏移 0x367E，总线 I2C。
 
 ## 关联阅读（jooznv）
 
-- R06 配套深化页：[r06-deepen-017-embedded-hil-context-budget.md](r06-deepen-017-embedded-hil-context-budget.md)
-- 同模块 R06 关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
+- 配套深化页：[r06-deepen-017-embedded-hil-context-budget.md](r06-deepen-017-embedded-hil-context-budget.md)
+- 同模块关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jooznv）
 
-记录 vgdp25：时钟 240 MHz；电压 1.9 V；步长 26 B；偏移 0x3E89；温度 91 °C；超时 290 ms。 对照 vgdp25：样本 13 份，电压 2.9 V，重试 2 轮，频率 791 kHz，偏移 0x367E。 归档 vgdp25：温度 78 °C；阈值 86 %；时钟 162 MHz；功率 870 mW；偏移 0x367E。 核对 vgdp25：样本 77 份、步长 37 KB、校验 0xD7EC、掩码 0x4F40。 提醒 vgdp25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 vgdp25：记录 D02-new-017 的主题为「嵌入式 HIL 测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+记录 vgdp25：时钟 240 MHz；电压 1.9 V；步长 26 B；偏移 0x3E89；温度 91 °C；超时 290 ms。对照 vgdp25：样本 13 份，电压 2.9 V，重试 2 轮，频率 791 kHz，偏移 0x367E。归档 vgdp25：温度 78 °C；阈值 86 %；时钟 162 MHz；功率 870 mW；偏移 0x367E。核对 vgdp25：样本 77 份、步长 37 KB、校验 0xD7EC、掩码 0x4F40。提醒 vgdp25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 上下文预算与分层」记录不符以官方最新页面为准。核对 vgdp25：记录 D02-new-017 的主题为「嵌入式 HIL 测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的任务书五件套](./r06-016-embedded-hil-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的Few-shot 与反例](./r06-018-embedded-hil-few-shot.md)

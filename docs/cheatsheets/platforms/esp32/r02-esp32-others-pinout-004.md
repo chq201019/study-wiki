@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-H2-DevKitM-1 · R02-004）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：IO_MUX 复用与调试引脚；适用 ESP32-H2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-H2-DevKitM-1）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：IO_MUX 复用与调试引脚；适用 ESP32-H2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-others"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-others"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2-DevKitM-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-H2-DevKitM-1 · R02-004）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-H2-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-H2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-H2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,16 +37,16 @@ sources:
 ## 12 个核心要点
 
 1. **IO_MUX 复用与调试引脚｜适用封装与引脚总览**：ESP32-C2/C5/C61/H2/P4 适用 ESP32-H2-DevKitM-1；RISC-V 单核/双核（C2/C5/C61/H2/P4，按型号）；按子型号：C2 GPIO0–GPIO19；C5 GPIO0–GPIO27 左右。本篇聚焦「IO_MUX 复用与调试引脚」，先查明封装与板级丝印，再按本页文档版本的 Pin Definitions 比对引脚号。
-2. **IO_MUX 复用与调试引脚 / 复用与方向设置机制**：GPIO_ENABLE_REG、GPIO_OUT_REG 决定引脚方向与复用；H2 为 BLE/802.15.4 无 Wi-Fi；C61 为 C6 精简版。本篇焦点资源为 P4 MIPI/USB/以太网差分引脚，需与 P4 大电流核心供电引脚 一并查验是否共享同一端口/定时器/中断组。
+2. **IO_MUX 复用与调试引脚 / 复用与方向设置机制**：GPIO_ENABLE_REG、GPIO_OUT_REG 决定引脚方向与复用；H2 为 BLE/802.15.4 无 Wi-Fi；C61 为 C6 精简版。本篇焦点资源为 P4 MIPI/USB/以太网差分引脚，需与 P4 大电流核心供电引脚一并查验是否共享同一端口/定时器/中断组。
 3. **中断/定时器/PWM 引脚 · IO_MUX 复用与调试引脚**：GPIO 中断矩阵 + RISC-V CLIC/PLIC（P4 另有双核中断路由）；定时器资源：esp_timer 软件时基；PWM 资源：均支持 1–20 bit 占空比，具体通道数以 TRM 为准。常用向量/通道参考 GPIO_INTR_ANYEDGE、GPIO_INTR_POSEDGE，输出引脚以复用表与板级图为准。
 4. **电源、复位与启动边界（IO_MUX 复用与调试引脚）**：3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连）；重点引脚（含复位/启动相关）BOOT/strapping 引脚（按型号 DS 表）、UART0 TX/RX（默认下载日志）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「IO_MUX 复用与调试引脚」的首要排查项。
-5. **IO_MUX 复用与调试引脚｜GPIO 电气与驱动能力**：写代码前先锁定 P4 MIPI/USB/以太网差分引脚 的输入阈值/输出电流/上下拉设定；P4 为高性能应用处理器（含 MIPI/USB/以太网，无 Wi-Fi 需外挂）；各型号 Flash 占用引脚、strapping 与 LP GPIO 务必查相应 DS/TRM；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
+5. **IO_MUX 复用与调试引脚｜GPIO 电气与驱动能力**：写代码前先锁定 P4 MIPI/USB/以太网差分引脚的输入阈值/输出电流/上下拉设定；P4 为高性能应用处理器（含 MIPI/USB/以太网，无 Wi-Fi 需外挂）；各型号 Flash 占用引脚、strapping 与 LP GPIO 务必查相应 DS/TRM；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
 6. **IO_MUX 复用与调试引脚 / 调试、烧录与启动复用**：调试/烧录接口条件见 idf.py -p /dev/ttyACM0 flash monitor；USB Serial/JTAG D-/D+（C5/C6 类） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前校验 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） 的目标设定。
-7. **焦点引脚/资源细查 · IO_MUX 复用与调试引脚**：P4 MIPI/USB/以太网差分引脚 —— 对照本篇版本手册查验其复用编号、上下拉、封装引脚号与可路由的外设；与 P4 大电流核心供电引脚 组合运用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
+7. **焦点引脚/资源细查 · IO_MUX 复用与调试引脚**：P4 MIPI/USB/以太网差分引脚 —— 对照本篇版本手册查验其复用编号、上下拉、封装引脚号与可路由的外设；与 P4 大电流核心供电引脚组合运用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **典型模块引脚选择（IO_MUX 复用与调试引脚）**：无源蜂鸣器（LEDC）、I2C OLED（SDA/SCL 按板级引脚）、旋转编码器 EC11（GPIO 中断） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连） 设计电平与限流。
 9. **IO_MUX 复用与调试引脚｜低功耗与定时引脚约束**：Light-sleep / Deep-sleep；低功耗唤醒引脚需来自 RTC_CNTL_STATE0_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **IO_MUX 复用与调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（ESP32-C61-DevKitC-1、ESP32-H2-DevKitM-1）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对 · IO_MUX 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **迁移与原理图复用比对 · IO_MUX 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源（IO_MUX 复用与调试引脚）**：核验日期 2026-12-16；依据 Espressif ESP32-C2 / ESP32-C5 / ESP32-C61 / ESP32-H2 / ESP32-P4 Technical Reference Manual（相应版本，GPIO/LEDC/RMT/RTC 章节） 与 Espressif ESP32-C2 / C5 / C61 / H2 / P4 Series Datasheet Pin Definitions（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · ESP32-H2-DevKitM-1 · R02-004
+// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · ESP32-H2-DevKitM-1 · 
 // 主题: IO_MUX 复用与调试引脚 | 焦点: P4 MIPI/USB/以太网差分引脚 | 参考: H2/C5 射频 ANT 引脚
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -84,7 +82,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C2/C5/C61/H2/P4（ESP32-H2-DevKitM-1）的「IO_MUX 复用与调试引脚」场景，先锁定焦点资源 P4 MIPI/USB/以太网差分引脚 与 P4 大电流核心供电引脚，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-C2/C5/C61/H2/P4（ESP32-H2-DevKitM-1）的「IO_MUX 复用与调试引脚」场景，先锁定焦点资源 P4 MIPI/USB/以太网差分引脚与 P4 大电流核心供电引脚，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「IO_MUX 复用与调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
-- 任务 A（ESP32-H2-DevKitM-1）：围绕「IO_MUX 复用与调试引脚」在 P4 MIPI/USB/以太网差分引脚 上搭建最小复验，记录 `idf.py build` 的输出，并查验 `RTC_GPIO/LP_GPIO 相关寄存器（按型号）` 的读回值。
-- 任务 B：以 P4 大电流核心供电引脚 作交叉排查，对照 `TIMG_T0CONFIG_REG` 与 `LP_GPIO 唤醒中断` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 A（ESP32-H2-DevKitM-1）：围绕「IO_MUX 复用与调试引脚」在 P4 MIPI/USB/以太网差分引脚上搭建最小复验，记录 `idf.py build` 的输出，并查验 `RTC_GPIO/LP_GPIO 相关寄存器（按型号）` 的读回值。
+- 任务 B：以 P4 大电流核心供电引脚作交叉排查，对照 `TIMG_T0CONFIG_REG` 与 `LP_GPIO 唤醒中断` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_NOT_SUPPORTED（该型号不支持所选无线模式）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c5 chip_id` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-H2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-H2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-H2-DevKitM-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-H2-DevKitM-1
 # 主题: IO_MUX 复用与调试引脚 | 焦点: P4 MIPI/USB/以太网差分引脚
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32c2
 idf.py set-target esp32c5
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-esp32-others-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-others-pinout-005.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：定时器通道与 PWM 输出引脚（ES](./r02-esp32-others-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：低功耗唤醒引脚（ESP32-P4-F](./r02-esp32-others-pinout-005.md)

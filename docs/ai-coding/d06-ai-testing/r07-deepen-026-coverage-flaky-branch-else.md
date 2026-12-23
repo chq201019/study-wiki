@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助测试：else 分支覆盖——版本差异对照与验收证据"
-description: "深化·版本差异对照：else 分支覆盖 的测试审查与失败修复：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07深化", "r07", "coverage-flaky", "branch-else", "deepen"]
+title: "深化·AI 辅助测试：else 分支覆盖——版本差异对照与验收证据"
+description: "深化·版本差异对照：else 分支覆盖的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "branch-else"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d06-ai-testing/r07-026-coverage-flaky-branch-else.md"
 test_framework: "coverage.py / gcov / pytest-repeat"
 test_command: "pytest --collect-only -q -k branch_else"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助测试：else 分支覆盖——版本差异对照与验收证据
+# 深化·AI 辅助测试：else 分支覆盖——版本差异对照与验收证据
 
-针对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的输出格式，采样 skur40 给出字段 种子 63403；并深度 12 级；重试 6 次，总线 UART，误差 181 %，保护率 78 %；队列 38 条，步长 43 KB。 配置 skur40（D06-D026）在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核：步长 38 KB；功率 583 mW；电压 11.4 V；版本 v3.0.8；超时 721 ms。 针对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的并发共享状态，抽查 skur40 给出字段 深度 10 层，且长度 3343 byte，误报率 5 % | 地址 0x40064D3F；占比 69 %；并功率 793 mW；用例 44 条。
+针对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的输出格式，采样 skur40 给出字段种子 63403；并深度 12 级；重试 6 次，总线 UART，误差 181 %，保护率 78 %；队列 38 条，步长 43 KB。配置 skur40（D06-D026）在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核：步长 38 KB；功率 583 mW；电压 11.4 V；版本 v3.0.8；超时 721 ms。针对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的并发共享状态，抽查 skur40 给出字段深度 10 层，且长度 3343 byte，误报率 5 % | 地址 0x40064D3F；占比 69 %；并功率 793 mW；用例 44 条。
 
 ## 适用范围与核验口径（skur40）
 
@@ -36,13 +34,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 最小复现 与 输入边界，示例 skur40 记录 队列 31 项；占比 72 % / 覆盖率 92 %；电压 16.8 V；偏移 0x0BD0，且地址 0x40078967；版本 v8.5.2。 按 D06-D026 口径，标注 skur40 对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」给出 版本 v3.8.8，且保护率 97 %，样本 24 组 / 缓冲 48 KB | 电流 50 mA；漏报率 2 %；覆盖率 69 % / 行号 465 L；补充项 测试断言。 围绕「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 依赖版本 与 性能基线，复算 skur40 记录 地址 0x400D53B1 / 行号 779 L；重试 5 轮；温度 78 °C；覆盖率 80 % | 端口 /dev/ttyUSB1 / 占比 70 %；队列 23 项。
+围绕「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的最小复现与输入边界，示例 skur40 记录队列 31 项；占比 72 % / 覆盖率 92 %；电压 16.8 V；偏移 0x0BD0，且地址 0x40078967；版本 v8.5.2。按 D06-D026 口径，标注 skur40 对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」给出版本 v3.8.8，且保护率 97 %，样本 24 组 / 缓冲 48 KB | 电流 50 mA；漏报率 2 %；覆盖率 69 % / 行号 465 L；补充项测试断言。围绕「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的依赖版本与性能基线，复算 skur40 记录地址 0x400D53B1 / 行号 779 L；重试 5 轮；温度 78 °C；覆盖率 80 % | 端口 /dev/ttyUSB1 / 占比 70 %；队列 23 项。
 
 ## 核心要点（8 条）（skur40）
 
 1. 【else 分支覆盖】框架与命令：coverage.py / gcov / pytest-repeat；主验证命令 `pytest --collect-only -q -k branch_else`，核验日期 2026-12-17（I2C / 57 ms / 0x0C65 / E0147 / 核验日期：2026-12-17）（D06-D026）
 2. 测试目标：else 分支覆盖；断言口径为「coverage-flaky；针对「else 分支覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（ADC / 64 ms / 0x0F98 / E0152 / 核验日期：2026-12-17）（D06-D026）
-3. 失败案例：版本差异对照：else 分支覆盖 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（GPIO / 71 ms / 0x0928 / E0157 / 核验日期：2026-12-17）（D06-D026）
+3. 失败案例：版本差异对照：else 分支覆盖审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（GPIO / 71 ms / 0x0928 / E0157 / 核验日期：2026-12-17）（D06-D026）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 8 个用例（UART / 78 ms / 0x0860 / E0162 / 核验日期：2026-12-17）（D06-D026）
 5. 确定性：固定随机种子 1042、清理临时目录、禁用外网，重复运行 20 次结果一致（CAN / 85 ms / 0x0A86 / E0167 / 核验日期：2026-12-17）（D06-D026）
 6. 覆盖率与有效性：变更行覆盖率不低于 80%，变异杀死率不低于 66%（CAN / 92 ms / 0x094F / E0172 / 核验日期：2026-12-17）（D06-D026）
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D026） |
 | `pytest -q -k branch_else --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D026） |
 
-提醒 skur40：本页「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D026 记录不符，以官方最新页面为准并登记差异。 示例 skur40 检查「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 基线对比 时记录：地址 0x40096A86 / 种子 44696；依赖 16 项；长度 2249 byte，且缓冲 9 byte，且占比 50 %；关联命令 pytest --collect-only -q -k branch_e。 针对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的依赖版本，验收 skur40 给出字段 覆盖率 87 %，且并发 19 线程；超时 188 ms，版本 v2.2.7，占比 60 %、深度 11 层、队列 47 条 | 行号 799 L。
+提醒 skur40：本页「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D026 记录不符，以官方最新页面为准并登记差异。示例 skur40 检查「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的基线对比时记录：地址 0x40096A86 / 种子 44696；依赖 16 项；长度 2249 byte，且缓冲 9 byte，且占比 50 %；关联命令 pytest --collect-only -q -k branch_e。针对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的依赖版本，验收 skur40 给出字段覆盖率 87 %，且并发 19 线程；超时 188 ms，版本 v2.2.7，占比 60 %、深度 11 层、队列 47 条 | 行号 799 L。
 
 ```python
 # else 分支覆盖 覆盖率与稳定性（D06-D026）
@@ -101,9 +99,9 @@ pytest -q -k branch_else --junitxml=reports/coverage-flaky-branch-else-26.xml
 
 ## 可核验事实清单（10 条）（skur40）
 
-- **事实 1：** 记录 D06-D026：else 分支覆盖 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest --collect-only -q -k branch_else`（0x0B38 / 123 ms / 2.9 V / PWM / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
+- **事实 1：** 记录 D06-D026：else 分支覆盖使用 coverage.py / gcov / pytest-repeat，主命令 `pytest --collect-only -q -k branch_else`（0x0B38 / 123 ms / 2.9 V / PWM / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
 - **事实 2：** 测试断言：coverage-flaky；针对「else 分支覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0442 / 136 ms / 3.0 V / GPIO / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
-- **事实 3：** 失败模式：版本差异对照：else 分支覆盖 审查发现断言过弱、边界遗漏或夹具残留（0x0B26 / 149 ms / 3.1 V / ADC / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
+- **事实 3：** 失败模式：版本差异对照：else 分支覆盖审查发现断言过弱、边界遗漏或夹具残留（0x0B26 / 149 ms / 3.1 V / ADC / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0736 / 162 ms / 3.2 V / PWM / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
 - **事实 5：** 随机种子固定为 1042，重复运行 20 次目标 0 次抖动（0x0A2E / 175 ms / 3.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
 - **事实 6：** 变更行覆盖率目标 0.80，变异杀死率目标 0.66（0x001E / 188 ms / 3.4 V / DMA / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D026）
@@ -149,31 +147,35 @@ pytest -q -k branch_else --junitxml=reports/coverage-flaky-branch-else-26.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400070F0 / 72 MHz / 250 ms / 3.4 V / 87% / 304 KB / R07-D06 / E0617 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400070F0 / 72 MHz / 250 ms / 3.4 V / 87% / 304 KB / E0617 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（skur40）
 
-记录 skur40 在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核 兼容接口：总线 ADC；重试 5 轮；偏移 0x0CB9；种子 84773；超时 842 ms。 标注 skur40（D06-D026）在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核：队列 5 项；并发 15 线程 | 步长 74 B；阈值 60 %；种子 77232；偏移 0x0707、超时 417 ms；漏报率 7 %。 口径 skur40 检查「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 HIL 证据 时记录：掩码 0x80C6；并超时 204 ms、温度 30 °C，重试 8 次，且深度 11 层，误报率 12 % / 步长 38 B；关联命令 pytest --collect-only -q -k branch_e。
+记录 skur40 在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核兼容接口：总线 ADC；重试 5 轮；偏移 0x0CB9；种子 84773；超时 842 ms。标注 skur40（D06-D026）在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核：队列 5 项；并发 15 线程 | 步长 74 B；阈值 60 %；种子 77232；偏移 0x0707、超时 417 ms；漏报率 7 %。口径 skur40 检查「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的 HIL 证据时记录：掩码 0x80C6；并超时 204 ms、温度 30 °C，重试 8 次，且深度 11 层，误报率 12 % / 步长 38 B；关联命令 pytest --collect-only -q -k branch_e。
 
-针对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的错误路径，跟踪 skur40 给出字段 并发 25 任务，且种子 98796；端口 /dev/ttyUSB1，接口 I2C，行号 735 L；样本 170 组，且缓冲 48 KB。 围绕「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 输入边界 与 版本核验，口径 skur40 记录 版本 v5.9.2、队列 14 项；并误差 33 ppm | 地址 0x40071570；并轮次 4 轮。 审查 skur40 在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核 日志字段：用例 35 个，接口 DMA、缓冲 73 KB，覆盖率 86 %；并种子 26631，校验 0xC950；并偏移 0x090B，且保护率 87 %。
+针对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的错误路径，跟踪 skur40 给出字段并发 25 任务，且种子 98796；端口 /dev/ttyUSB1，接口 I2C，行号 735 L；样本 170 组，且缓冲 48 KB。围绕「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的输入边界与版本核验，口径 skur40 记录版本 v5.9.2、队列 14 项；并误差 33 ppm | 地址 0x40071570；并。审查 skur40 在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核日志字段：用例 35 个，接口 DMA、缓冲 73 KB，覆盖率 86 %；并种子 26631，校验 0xC950；并偏移 0x090B，且保护率 87 %。
 
-校准 skur40 在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核 依赖版本：耗时 12 ms；误差 96 %、长度 2071 KB；队列 62 条 | 并发 18 任务 / 版本 v9.3.9。 对照 skur40（D06-D026）在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核：电流 878 mA；保护率 73 % | 样本 149 组；偏移 0x0163，误差 7 %。 针对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的资源释放路径，拆解 skur40 给出字段 用例 29 条 | 重试 7 次，超时 687 ms / 阈值 94 %，版本 v5.8.8、种子 20276；队列 16 条；地址 0x40051CE9。 标注 skur40 检查「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 失败复现 时记录：电压 2.9 V；偏移 0x04D8，温度 13 °C | 长度 951 byte，且阈值 62 % / 频率 159 kHz，总线 UART | 依赖 38 项；关联命令 pytest --collect-only -q -k branch_e。
+校准 skur40 在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核依赖版本：耗时 12 ms；误差 96 %、长度 2071 KB；队列 62 条 | 并发 18 任务 / 版本 v9.3.9。对照 skur40（D06-D026）在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核：电流 878 mA；保护率 73 % | 样本 149 组；偏移 0x0163，误差 7 %。针对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的资源释放路径，拆解 skur40 给出字段用例 29 条 | 重试 7 次，超时 687 ms / 阈值 94 %，版本 v5.8.8、种子 20276；队列 16 条；地址 0x40051CE9。标注 skur40 检查「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的失败复现时记录：电压 2.9 V；偏移 0x04D8，温度 13 °C | 长度 951 byte，且阈值 62 % / 频率 159 kHz，总线 UART | 依赖 38 项；关联命令 pytest --collect-only -q -k branch_e。
 
 ## 关联阅读（skur40）
 
-- R07 基础页：[r07-026-coverage-flaky-branch-else.md](r07-026-coverage-flaky-branch-else.md)
-- 同模块 R07 关联页（D06-N012）：[r07-012-spec-acceptance-gherkin.md](r07-012-spec-acceptance-gherkin.md)
+- 基础页：[r07-026-coverage-flaky-branch-else.md](r07-026-coverage-flaky-branch-else.md)
+- 同模块关联页（D06-N012）：[r07-012-spec-acceptance-gherkin.md](r07-012-spec-acceptance-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（skur40）
 
-按 D06-D026 口径，示例 skur40 对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」给出 端口 :8080、依赖 20 项，且频率 58 kHz、阈值 59 % / 长度 4081 byte；误报率 3 %；补充项 日志字段。 采样 skur40 检查「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」的 回滚步骤 时记录：依赖 13 个；并误差 59 ppm，误报率 15 %；步长 4 B；并行号 923 L、长度 1484 KB；关联命令 pytest --collect-only -q -k branch_e。 归档 skur40 在「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」主题下复核 并发共享状态：并发 8 线程 / 接口 ADC；端口 /dev/ttyACM0；阈值 81 %；功率 159 mW、温度 85 °C，轮次 4 轮 | 长度 3628 byte。 按 D06-D026 口径，示例 skur40 对「深化·版本差异对照：else 分支覆盖 的测试审查与失败修复」给出 端口 /dev/ttyUSB0，电流 731 mA；并漏报率 9 %，重试 5 次 | 并发 22 任务，占比 73 %；轮次 1 轮；补充项 错误路径。
+按 D06-D026 口径，示例 skur40 对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」给出端口 :8080、依赖 20 项，且频率 58 kHz、阈值 59 % / 长度 4081 byte；误报率 3 %；补充项日志字段。采样 skur40 检查「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」的回滚步骤时记录：依赖 13 个；并误差 59 ppm，误报率 15 %；步长 4 B；并行号 923 L、长度 1484 KB；关联命令 pytest --collect-only -q -k branch_e。归档 skur40 在「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」主题下复核并发共享状态：并发 8 线程 / 接口 ADC；端口 /dev/ttyACM0；阈值 81 %；功率 159 mW、温度 85 °C，| 长度 3628 byte。按 D06-D026 口径，示例 skur40 对「深化·版本差异对照：else 分支覆盖的测试审查与失败修复」给出端口 /dev/ttyUSB0，电流 731 mA；并漏报率 9 %，重试 5 次 | 并发 22 任务，占比 73 %；补充项错误路径。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：返回值变异——失败案例拆解与验收证据](./r07-deepen-025-property-mutation-return-value.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：状态迁移覆盖——成本口径复核与验收证据](./r07-deepen-027-coverage-flaky-state-transition.md)

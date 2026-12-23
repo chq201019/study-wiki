@@ -1,18 +1,16 @@
 ---
-title: "RP2040 工具链命令速查表：熔丝/选项字节/BOOT 配置（XIAO RP2040 · R02-017）"
-description: "RP2040 工具链命令速查表：熔丝/选项字节/BOOT 配置；适用 XIAO RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2040 工具链命令速查表：熔丝/选项字节/BOOT 配置（XIAO RP2040）"
+description: "RP2040 工具链命令速查表：熔丝/选项字节/BOOT 配置；适用 XIAO RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
   - "series/rp2040"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
 series: "rp2040"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / XIAO RP2040 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "Raspberry Pi RP2040 Errata（2026-12 核验）"
 ---
 
-# RP2040 工具链命令速查表：熔丝/选项字节/BOOT 配置（XIAO RP2040 · R02-017）
+# RP2040 工具链命令速查表：熔丝/选项字节/BOOT 配置（XIAO RP2040）
 
-> **适用型号/版本**：RP2040（代表：XIAO RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-017
+> **适用型号/版本**：RP2040（代表：XIAO RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位 · 熔丝/选项字节/BOOT 设置**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（熔丝/选项字节/BOOT 设定）**：设定前查验 ninja -C build 的校验/回读选项；PWM 无输出（slice 未使能或 TOP=0） 典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **熔丝/选项字节/BOOT 设置｜低功耗与功耗测量命令**：pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 或外接电流表复验各模式电流与唤醒周期。
-11. **熔丝/选项字节/BOOT 设定 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **熔丝/选项字节/BOOT 设定 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 熔丝/选项字节/BOOT 设置**：核验日期 2026-12-16；基于 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（熔丝/选项字节/BOOT 设置） | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | R02-017 焦点: picotool reboot -u；接线按板级原理图 |
-| 构建/编译（熔丝/选项字节/BOOT 设定） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | R02-017 焦点: picotool reboot -u；接线按板级原理图 |
-| 烧录/下载（熔丝/选项字节/BOOT 设置） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-017 焦点: picotool reboot -u；接线按板级原理图 |
-| 调试/寄存器查看（熔丝/选项字节/BOOT 设置） | `minicom -D /dev/ttyACM0 -b 115200` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | R02-017 焦点: picotool reboot -u；接线按板级原理图 |
-| 日志/产物核验（熔丝/选项字节/BOOT 设置） | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | R02-017 焦点: picotool reboot -u；接线按板级原理图 |
+| 版本/环境查验（熔丝/选项字节/BOOT 设置） | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | 焦点: picotool reboot -u；接线按板级原理图 |
+| 构建/编译（熔丝/选项字节/BOOT 设定） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | 焦点: picotool reboot -u；接线按板级原理图 |
+| 烧录/下载（熔丝/选项字节/BOOT 设置） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: picotool reboot -u；接线按板级原理图 |
+| 调试/寄存器查看（熔丝/选项字节/BOOT 设置） | `minicom -D /dev/ttyACM0 -b 115200` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | 焦点: picotool reboot -u；接线按板级原理图 |
+| 日志/产物核验（熔丝/选项字节/BOOT 设置） | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | 焦点: picotool reboot -u；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RP2040 · 工具链命令 · 熔丝/选项字节/BOOT 配置（R02-017）
+# RP2040 · 工具链命令 · 熔丝/选项字节/BOOT 配置（）
 # 适用: XIAO RP2040 | SDK: pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | 核验: 2026-12-16
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
@@ -74,7 +72,7 @@ minicom -D /dev/ttyACM0 -b 115200
 
 ## 使用与核验建议
 
-处理 RP2040（XIAO RP2040）的「熔丝/选项字节/BOOT 设定」时，把 picotool reboot -u 作为入口、gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-017 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 RP2040（XIAO RP2040）的「熔丝/选项字节/BOOT 设定」时，把 picotool reboot -u 作为入口、gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ minicom -D /dev/ttyACM0 -b 115200
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「熔丝/选项字节/BOOT 设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-017）
+## 实作任务单
 
 - 任务 A（XIAO RP2040）：围绕「熔丝/选项字节/BOOT 设定」在 picotool reboot -u 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 的输出，并比对 `SIO_GPIO_OUT_SET/CLEAR/XOR` 的读回值。
-- 任务 B：以 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 作交叉排查，对照 `TIMER_TIMEHW/TIMER_TIMELW` 与 `PIO0_IRQ_0` 排查周期、触发沿与标志清除，记录 R02-017 实测波形。
+- 任务 B：以 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 作交叉排查，对照 `TIMER_TIMEHW/TIMER_TIMELW` 与 `PIO0_IRQ_0` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「picotool: no RP2040 found in BOOTSEL mode」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 XIAO RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-017｜核验人/日期：______。
+- 验收记录：型号 XIAO RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-017 复核命令单 | RP2040 | XIAO RP2040
+#  复核命令单 | RP2040 | XIAO RP2040
 # 主题: 熔丝/选项字节/BOOT 配置 | 焦点: picotool reboot -u
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
-echo 'verify R02-017 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-017 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-018（同系列同表型）](./r02-rp2040-toolchain-018.md)
+- [相关速查表：（同系列同表型）](./r02-rp2040-toolchain-018.md)
+
+---
+
+**上一篇**：[RP2040 工具链命令速查表：固件签名/校验与回读（RP2040-Zero](./r02-rp2040-toolchain-016.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 工具链命令速查表：时钟/定时器波形观测（Adafruit Feather RP20](./r02-rp2040-toolchain-018.md)

@@ -1,7 +1,6 @@
 ---
 category: reference
-description: STM32 全系 RTOS 速查表入口的看门狗参数与复位源表：面向 RF-01 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-RF-01-050）。
-round: R06
+description: STM32 全系 RTOS 速查表入口的看门狗参数与复位源表：面向 RF-01 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档（FreeRTOS V11.1、Zephyr 4.0、Embassy 0.4、STM32 HAL 1.27、ESP-IDF 5.5，核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
@@ -11,8 +10,6 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 - Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - reference
 - rf-01
 - RTOS并发调度
@@ -40,18 +37,18 @@ verified_at: '2026-12-17'
 
 # STM32 全系 RTOS 速查表入口：看门狗参数与复位源表（低功耗）
 
-> 核心结论：STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表 需同时核对 PA6/EXTI_TP 波形、SCB_AIRCR 读回与 EXTI0_IRQn 计数（R06-RF-01-050），缺一不可。
+> 核心结论：STM32 全系 RTOS 速查表入口的看门狗参数与复位源表需同时核对 PA6/EXTI_TP 波形、SCB_AIRCR 读回与 EXTI0_IRQn 计数，缺一不可。
 
 ## 知识点 1：STM32 全系 RTOS 速查表入口的看门狗参数与复位源表：低功耗适用条件
 
-STM32 全系 RTOS 速查表入口 在 R06-RF-01-050 里的关键约束是 F0–H7/G/L/U/WB/WL/MP1 1,400 张速查表按 NVIC/时钟/Tickless/看门狗分组；该约束决定了 看门狗参数与复位源表 的可行边界与测量方法。STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表 常见误区是把典型值当保证值；R06-RF-01-050 区分手册典型值、公式计算值与台架复核基线。
+STM32 全系 RTOS 速查表入口在里的关键约束是 F0–H7/G/L/U/WB/WL/MP1 1,400 张速查表按 NVIC/时钟/Tickless/看门狗分组；该约束决定了看门狗参数与复位源表的可行边界与测量方法。STM32 全系 RTOS 速查表入口的看门狗参数与复位源表常见误区是把典型值当保证值；区分手册典型值、公式计算值与台架复核基线。
 
-- 记录号：R06-RF-01-050；对象：STM32 全系 RTOS 速查表入口（RF-01 / 中断优先级与异常）。
+- 记录号：；对象：STM32 全系 RTOS 速查表入口（RF-01 / 中断优先级与异常）。
 - 关键约束：F0–H7/G/L/U/WB/WL/MP1 1,400 张速查表按 NVIC/时钟/Tickless/看门狗分组。
 - 目标模式：低功耗；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
-- 核心判据：PA6/EXTI_TP 波形、SCB_AIRCR 读回与 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz 同时成立（R06-RF-01-050）。
+- 核心判据：PA6/EXTI_TP 波形、SCB_AIRCR 读回与 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz 同时成立。
 
-- R06-RF-01-050 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -61,53 +58,53 @@ STM32 全系 RTOS 速查表入口 在 R06-RF-01-050 里的关键约束是 F0–H
 | F4 引脚/通道 | PA6/EXTI_TP；中断/事件 EXTI0_IRQn |
 | F5 异常与边界 | HAL_BUSY；HAL_ERROR |
 | F6 公式/判据 | 中断响应=ISR 0.6 µs+切换 8.4 µs=9.0 µs；调度延迟上限 10.2 µs；tick 1000 µs；CMSIS 优先级分组 3 位（抢占 4 位拆分：3 位抢占 + 1 位子优先级） |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-RF-01-050 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：STM32 全系 RTOS 速查表入口验收清单与归档
 
-量产前复核 STM32 全系 RTOS 速查表入口，R06-RF-01-050 建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。完成 STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表 后，R06-RF-01-050 复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。
+量产前复核 STM32 全系 RTOS 速查表入口，建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。完成 STM32 全系 RTOS 速查表入口的看门狗参数与复位源表后，复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。
 
-- R06-RF-01-050 交付前逐项勾选：
-- [ ] 确认 STM32 全系 RTOS 速查表入口 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-RF-01-050 已归档。
-- [ ] 核对 R06-RF-01-050 的 PA6/EXTI_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 STM32 全系 RTOS 速查表入口型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA6/EXTI_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SCB_AIRCR 与 EXTI_IMR，确认 HAL_NVIC_SetPriority 调用成功且无 HAL_BUSY。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-RF-01-050 的 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 与 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz。
-- [ ] 完成 低功耗 边界测试：3.3 V 拉偏、负载 78% 与异常注入、HAL_ERROR 注入。
-- [ ] 保存 R06-RF-01-050 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 与 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz。
+- [ ] 完成低功耗边界测试：3.3 V 拉偏、负载 78% 与异常注入、HAL_ERROR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-RF-01-050 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-RF-01-050）：各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 STM32 全系 RTOS 速查表入口 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 STM32 全系 RTOS 速查表入口的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：STM32 全系 RTOS 速查表入口原理与看门狗参数与复位源表机制
 
-R06-RF-01-050 给出的 STM32 全系 RTOS 速查表入口 关键条件是 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms，公式口径见本页 F6 行与下方基线表。R06-RF-01-050 用公式把 STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表 落到数值：中断响应=ISR 0.6 µs+切换 8.4 µs=9.0 µs；调度延迟上限 10.2 µs；tick 1000 µs；CMSIS 优先级分组 3 位（抢占 4 位拆分：3 位抢占 + 1 位子优先级）。
+ 给出的 STM32 全系 RTOS 速查表入口关键条件是抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms，公式口径见本页 F6 行与下方基线表。用公式把 STM32 全系 RTOS 速查表入口的看门狗参数与复位源表落到数值：中断响应=ISR 0.6 µs+切换 8.4 µs=9.0 µs；调度延迟上限 10.2 µs；tick 1000 µs；CMSIS 优先级分组 3 位（抢占 4 位拆分：3 位抢占 + 1 位子优先级）。
 
-- 平台事实（R06-RF-01-050）：Cortex-M4 中断响应 12 周期，尾链 6 周期，168 MHz 下 12 周期约 71 ns 加 Flash 等待。
-- 对象与接口（R06-RF-01-050）：STM32 全系 RTOS 速查表入口 须同时核对 PA6/EXTI_TP、SCB_AIRCR 与 EXTI_IMR 的读回条件。
-- 公式展开（R06-RF-01-050）：中断响应=ISR 0.6 µs+切换 8.4 µs=9.0 µs；调度延迟上限 10.2 µs；tick 1000 µs；CMSIS 优先级分组 3 位（抢占 4 位拆分：3 位抢占 + 1 位子优先级）。
+- 平台事实：Cortex-M4 中断响应 12 周期，尾链 6 周期，168 MHz 下 12 周期约 71 ns 加 Flash 等待。
+- 对象与接口：STM32 全系 RTOS 速查表入口须同时核对 PA6/EXTI_TP、SCB_AIRCR 与 EXTI_IMR 的读回条件。
+- 公式展开：中断响应=ISR 0.6 µs+切换 8.4 µs=9.0 µs；调度延迟上限 10.2 µs；tick 1000 µs；CMSIS 优先级分组 3 位（抢占 4 位拆分：3 位抢占 + 1 位子优先级）。
 
-- R06-RF-01-050 的公式口径按 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-RF-01-050 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-RF-01-050） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · 中断优先级与异常 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · 中断优先级与异常 |
 | --- | --- |
 | 寄存器/配置 | EXTI_IMR、EXTI_PR、NVIC_IPR、SCB_AIRCR |
 | 接口调用 | HAL_NVIC_SetPriorityGrouping、HAL_NVIC_SetPriority、HAL_GPIO_EXTI_IRQHandler、HAL_NVIC_EnableIRQ |
 | 引脚/通道 | PA6/EXTI_TP、PA7/IRQ_TP、PB3/SWO |
 | 中断/事件 | EXTI0_IRQn、USART1_IRQn、TIM2_IRQn |
 | 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
-| 平台事实 | STM32F4 EXTI 共 23 条线，EXTI0 可映射 PA0/PB0，中断服务后必须写 EXTI_PR 对应位清标志。；Cortex-M4 中断响应 12 周期，尾链 6 周期，168 MHz 下 12 周期约 71 ns 加 Flash 等待。 |
+| 平台事实 | STM32F4 EXTI 共 23 条线，EXTI0 可映射 PA0/PB0，中断服务后必须写 EXTI_PR 对应位清标志。；Cortex-M4 中断响应 12 周期，尾链 6 周期，168 MHz 下 12 周期约 71 ns 加 Flash 等待。|
 | 关键数值 | 3.3 V、16 MHz、tick 1000 Hz（1000 µs）、优先级 29/32、栈 128 words（512 B）、堆 8 KB、tick 周期 1 ms、周期 50 ms、WCET 320 µs、抖动 1.2 µs、ISR 0.6 µs、切换 8.4 µs、互斥 6.5 ms、临界区 12.0 µs、队列 64×8 B、负载 78 %、看门狗 200 ms、休眠 5.0 µA、唤醒 120 µs、续航天数 1833 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 64 KB、RAM 8 KB、主频 16 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±30 ppm、容差 ±2% |
 
-- R06-RF-01-050 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 基线项（R06-RF-01-050） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 16 MHz 主频，tick 1000 Hz（1000 µs），晶振 ±30 ppm |
 | 任务与优先级 | 6 任务，优先级 29/32，栈 128 words，水位 48 words |
@@ -118,26 +115,26 @@ R06-RF-01-050 给出的 STM32 全系 RTOS 速查表入口 关键条件是 抢占
 
 ## 知识点 4：一步一验：STM32 全系 RTOS 速查表入口的看门狗参数与复位源表
 
-面向 STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表，R06-RF-01-050 按下面 低功耗 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。在 R06-RF-01-050 的 低功耗 版本里，参数按 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 写入，并在串口或 RTT 输出实际读数与状态字。
+面向 STM32 全系 RTOS 速查表入口的看门狗参数与复位源表，按下面低功耗步骤执行；顺序可按板卡调整，但读回与验证不得跳过。在的低功耗版本里，参数按抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 写入，并在串口或 RTT 输出实际读数与状态字。
 
-- 可复现步骤（R06-RF-01-050）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-RF-01-050 的 RF-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录的 RF-01 基线与 2026-12-17 资料版本。
 2. 核对 PA6/EXTI_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SCB_AIRCR、EXTI_IMR，调用 HAL_NVIC_SetPriority 并立即读回。
-4. 以 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 条件触发测试，保存 PA6/EXTI_TP 波形或日志与 HAL_NVIC_SetPriorityGrouping 输出，按 R06-RF-01-050 记录 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz。
-5. 注入 HAL_BUSY 对应异常，确认 EXTI0_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-RF-01-050）。
+4. 以抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 条件触发测试，保存 PA6/EXTI_TP 波形或日志与 HAL_NVIC_SetPriorityGrouping 输出，按记录 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz。
+5. 注入 HAL_BUSY 对应异常，确认 EXTI0_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-RF-01-050，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-RF-01-050 | STM32 全系 RTOS 速查表入口 | 看门狗参数与复位源表 | 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms */
+/*  | STM32 全系 RTOS 速查表入口 | 看门狗参数与复位源表 | 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      1000
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    29
-#define R06_PERIOD_MS    50
-#define R06_WDT_MS       200
+#define TICK_HZ      1000
+#define STACK_WORDS  128
+#define PRIO_USER    29
+#define PERIOD_MS    50
+#define WDT_MS       200
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -155,8 +152,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=1000 Hz (1000 us), prio=29/32, stack=128 words (512 B) */
     /* 条件：抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms；队列 64 x 8 B，临界区 12.0 us */
@@ -165,46 +162,46 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=stm cid=R06-RF-01-050 reg=SCB_AIRCR pin=PA6/EXTI_TP irq=EXTI0_IRQn */
+/* platform=stm cid= reg=SCB_AIRCR pin=PA6/EXTI_TP irq=EXTI0_IRQn */
 /* 中断：HAL_NVIC_SetPriority 配置 PA6/EXTI_TP，EXTI0_IRQn 抢占 4/子 0，ISR 延迟 0.6 us */
 ```
 
-- 配套台架/跟踪检查命令（R06-RF-01-050，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-RF-01-050 台架/跟踪检查：STM32 全系 RTOS 速查表入口 / 看门狗参数与复位源表
+#  台架/跟踪检查：STM32 全系 RTOS 速查表入口 / 看门狗参数与复位源表
 # 期望：抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms；SCB_AIRCR 读回与写入一致，PA6/EXTI_TP 波形/电平正常
 # 若失败：先查 EXTI_IMR 状态位、HAL_BUSY 与 HAL_ERROR，再记录 优先级分组 3 位、抢占优先级 4、子优先级 0、ISR 延迟 0.6 µs、抖动 1.2 µs、tick 1000 Hz（1 ms）
-echo "case=R06-RF-01-050 batch=RF-01 topic=isr-priority pin=PA6/EXTI_TP irq=EXTI0_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+echo "case= batch=RF-01 topic=isr-priority pin=PA6/EXTI_TP irq=EXTI0_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
 ```
 
 
-> 现场 R06-RF-01-050：STM32 全系 RTOS 速查表入口 的 低功耗 版本首次运行报 HAL_BUSY；检查发现 PA6/EXTI_TP 复用与默认配置冲突、SCB_AIRCR 写入顺序错误，按 HAL_NVIC_SetPriorityGrouping→HAL_NVIC_SetPriority 修正并复测。
+> 现场：STM32 全系 RTOS 速查表入口的低功耗版本首次运行报 HAL_BUSY；检查发现 PA6/EXTI_TP 复用与默认配置冲突、SCB_AIRCR 写入顺序错误，按 HAL_NVIC_SetPriorityGrouping→HAL_NVIC_SetPriority 修正并复测。
 
 ## 知识点 5：STM32 全系 RTOS 速查表入口故障树与看门狗参数与复位源表错误码
 
-如果 STM32 全系 RTOS 速查表入口 在低功耗唤醒后失效，R06-RF-01-050 检查 SCB_AIRCR 是否掉电复位、时钟是否稳定与 PA6/EXTI_TP 电平。面对 STM32 全系 RTOS 速查表入口 的异常，R06-RF-01-050 按“供电 3.3 V→共地→PA6/EXTI_TP→SCB_AIRCR→EXTI0_IRQn→任务状态”六层排查。
+如果 STM32 全系 RTOS 速查表入口在低功耗唤醒后失效，检查 SCB_AIRCR 是否掉电复位、时钟是否稳定与 PA6/EXTI_TP 电平。面对 STM32 全系 RTOS 速查表入口的异常，按“供电 3.3 V→共地→PA6/EXTI_TP→SCB_AIRCR→EXTI0_IRQn→任务状态”六层排查。
 
-- R06-RF-01-050 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-RF-01-050） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA6/EXTI_TP 复用、时钟未起、SCB_AIRCR 未使能 | 读回 SCB_AIRCR 与 EXTI_IMR，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | HAL_BUSY | 优先级/栈/超时配置或远端错误 | 查 EXTI0_IRQn 计数、PA6/EXTI_TP 波形与 HAL_NVIC_SetPriority 返回值 | 修正配置、栈大小或超时 |
-| HAL_ERROR | 负载过高/互斥竞争/时序抖动 | 记录 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 与日志时间戳 | 调优先级、队列深度与临界区 |
+| HAL_ERROR | 负载过高/互斥竞争/时序抖动 | 记录抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-RF-01-050 的边界测试覆盖 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 与 HAL_BUSY / HAL_ERROR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 与 HAL_BUSY / HAL_ERROR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-RF-01-050）：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 HAL_BUSY 与 HAL_ERROR；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 HAL_BUSY 与 HAL_ERROR；修复前后写回复盘表。
 
 ## 知识点 6：STM32 全系 RTOS 速查表入口的低功耗台架与判据
 
-在 R06-RF-01-050 的台架记录中，STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表 用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。复核 STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表 时，R06-RF-01-050 对照 各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual 核对版本与测试条件，确认数值适用于 2026-12-17。
+在的台架记录中，STM32 全系 RTOS 速查表入口的看门狗参数与复位源表用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。复核 STM32 全系 RTOS 速查表入口的看门狗参数与复位源表时，对照各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual 核对版本与测试条件，确认数值适用于 2026-12-17。
 
-- R06-RF-01-050 的测量/复核表（中断优先级与异常，环境 25±2°C）：
+- 的测量/复核表（中断优先级与异常，环境 25±2°C）：
 
-| 测量项（R06-RF-01-050） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 中断优先级 | 分组 3 位、抢占 4 | 子优先级 0；高优先级可嵌套 | 高优先级可嵌套 | NVIC 寄存器读回 |
 | ISR 延迟 | ISR 0.6 µs | 中断响应 9.0 µs | ＜10 µs | GPIO 翻转 + 示波器 |
@@ -212,31 +209,35 @@ echo "case=R06-RF-01-050 batch=RF-01 topic=isr-priority pin=PA6/EXTI_TP irq=EXTI
 | 向量与标志 | EXTI0_IRQn | ISR 进入次数与事件一致 | 标志清零无重入 | ISR 计数 vs 激励数 |
 | 边界/异常 | HAL_BUSY | 中断饿死/未清标志可复现 | 修复后计数稳定 | 高频触发注入 |
 
-- R06-RF-01-050 的数值口径为 calculated，在 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA6/EXTI_TP 与 EXTI_IMR。
+- 的数值口径为 calculated，在抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪复核；超差时按故障树核对 PA6/EXTI_TP 与 EXTI_IMR。
 
 ## 知识点 7：STM32 全系 RTOS 速查表入口的低功耗版本差异与兼容
 
-版本对照提醒（R06-RF-01-050）：STM32 全系 RTOS 速查表入口 涉及的 SDK/RTOS 文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。对 STM32 全系 RTOS 速查表入口 的 看门狗参数与复位源表，R06-RF-01-050 对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
+版本对照提醒：STM32 全系 RTOS 速查表入口涉及的 SDK/RTOS 文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。对 STM32 全系 RTOS 速查表入口的看门狗参数与复位源表，对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
 
-- R06-RF-01-050 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-RF-01-050） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_NVIC_SetPriority + PA6/EXTI_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_NVIC_SetPriority + PA6/EXTI_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪验证 ISR 延迟 0.6 µs、抖动 ±1.2 µs、抢占 4/子 0、tick 1000 Hz |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SCB_AIRCR、EXTI0_IRQn 与 HAL_NVIC_SetPriorityGrouping 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-RF-01-050 所引 各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 回归 HAL_NVIC_SetPriority 与 HAL_BUSY。
+- 所引各芯片厂商数据手册/参考手册/勘误表与 RTOS 官方文档；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用抢占 4/子 0、ISR 0.6 µs、抖动 1.2 µs、tick 1 ms 回归 HAL_NVIC_SetPriority 与 HAL_BUSY。
 
-- 兼容提醒（R06-RF-01-050）：核对 PA6/EXTI_TP 复用、SCB_AIRCR/EXTI_IMR 位域与 EXTI0_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA6/EXTI_TP 复用、SCB_AIRCR/EXTI_IMR 位域与 EXTI0_IRQn 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R06-RF-01-050）
+## 交叉链接
 
-> 以下链接把 R06-RF-01-050 中的 STM32 全系 RTOS 速查表入口 与 看门狗参数与复位源表 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 STM32 全系 RTOS 速查表入口与看门狗参数与复位源表放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [RP2040 SWD 双核调试：总线锁与共享外设隔离（双核）](/docs/hardware/r06-hw08-debug-trace/093-rtos-kernel-04-14-bus-lock-isolation)（硬件开发 · HW-08）
-- [深化：速率单调调度 RMS：跟踪/日志与断言定位（跟踪）](/docs/software/r06-sw-03-deepen/r06-deepen-sw-03-024)（软件编程 · SW-03）
-- [深化：l0 起步阶段：学习时长与进度估算（清单）](/docs/course/cr-01-deepen/022-shenhua-obj01-asp17)（课程路线 · CR-01）
+- [速率单调调度 RMS：跟踪/日志与断言定位（跟踪）](/docs/software/r06-sw-03-deepen/r06-deepen-sw-03-024)（软件编程 · SW-03）
+- [l0 起步阶段：学习时长与进度估算（清单）](/docs/course/cr-01-deepen/022-shenhua-obj01-asp17)（课程路线 · CR-01）
 - 平台速查表总索引：[平台速查表总索引](/docs/cheatsheets/platforms/)（参考速查 · C 分支平台速查表）
 - STM32 系列速查表：[STM32 系列速查表](/docs/cheatsheets/platforms/stm32/)（参考速查 · C 分支平台速查表）
+
+---
+
+**上一篇**：[029-rtos-04-16-version-errata-rtos](./029-rtos-04-16-version-errata-rtos.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[031-rtos-04-19-command-trace-verify](./031-rtos-04-19-command-trace-verify.md)

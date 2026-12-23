@@ -1,18 +1,16 @@
 ---
-title: "STM32G4 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展（STM32G474QET6 · R03-008）"
-description: "STM32G4 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展；适用 STM32G474QET6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32G4 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展（STM32G474QET6）"
+description: "STM32G4 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展；适用 STM32G474QET6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-g4"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-g4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / STM32G474QET6 / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32G4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32G4 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展（STM32G474QET6 · R03-008）
+# STM32G4 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展（STM32G474QET6）
 
-> **适用型号/版本**：STM32G4（代表：STM32G474QET6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：STM32G4（代表：STM32G474QET6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI 多从机 CS 引脚与片选扩展｜启动、调试与下载避让**：PE0–PE15（HRTIM/ADC/OPAMP 复用，按封装）、PF0/PF1（HSE 晶振） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 STM32CubeMX -q project.ioc。
 7. **SPI 多从机 CS 引脚与片选扩展｜四类总线交叉比对**：同页还需比对 I2C：I2C1–I2C4（按型号）；UART：USART1–USART3/UART4/5/LPUART1（按型号）；CAN：FDCAN（FDCAN1，按型号）；以免同一引脚被多总线/多外设占用。
 8. **SPI 多从机 CS 引脚与片选扩展｜典型模块引脚选择**：ADC 光敏（PA1 ADC12_IN2）、按键（PA0 上拉 + EXTI0） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI 多从机 CS 引脚与片选扩展｜中断/DMA 引脚限制**：LL_SPI_TransmitData8() 与 SPI_CR2 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI 多从机 CS 引脚与片选扩展｜中断/DMA 引脚限制**：LL_SPI_TransmitData8 与 SPI_CR2 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI 多从机 CS 引脚与片选扩展｜封装/板卡差异**：同系列不同封装或板卡（STM32G431RBT6 等）排针引出不同；以板级原理图和 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **SPI 多从机 CS 引脚与片选扩展｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI 多从机 CS 引脚与片选扩展｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32G4 系列 Errata（2026-12 核验） 与 ST RM0440 STM32G4x1/x3/x4 Reference Manual（GPIO/EXTI/NVIC/TIM/HRTIM/RCC/PWR）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · R03-008
+/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · 
  * 主题: SPI 多从机 CS 引脚与片选扩展 | 适用: STM32G474QET6 | SPI 模式 3 */
 #include "stm32g4xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,68 +85,68 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 STM32G4 的「SPI 多从机 CS 引脚与片选扩展」，先在实板或仿真中复验 PB12–PB15（SPI2/TIM1_BKIN/CH1N），再对照 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32G4 的「SPI 多从机 CS 引脚与片选扩展」，先在实板或仿真中复验 PB12–PB15（SPI2/TIM1_BKIN/CH1N），再对照 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）。
 - HAL_TIMEOUT（DMA/轮询超时）。
 - HAL_SPI_ERROR_OVR（接收溢出未及时读）。
-- 复现边界：R03-008 的结论以 STM32CubeG4 v1.6.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeG4 v1.6.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeG4 v1.6.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI 多从机 CS 引脚与片选扩展」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（STM32G474QET6）：围绕「SPI 多从机 CS 引脚与片选扩展」在 PB12–PB15（SPI2/TIM1_BKIN/CH1N） 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并查验 `SPI_SR` 的读回值。
-- 任务 B：以 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 作交叉查验，对照 `SPI_DR` 与 `PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 查验波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 作交叉查验，对照 `SPI_DR` 与 `PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_TIMEOUT（DMA/轮询超时）」边界场景，按本页定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32G474QET6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 STM32G474QET6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | STM32G4 | STM32G474QET6
+#  复核命令单 | STM32G4 | STM32G474QET6
 # 主题: SPI 多从机 CS 引脚与片选扩展 | 总线: SPI | 焦点: PB12–PB15（SPI2/TIM1_BKIN/CH1N）
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；PB12–PB15（SPI2/TIM1_BKIN/CH1N） | PB12–PB15（SPI2/TIM1_BKIN/CH1N） / PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 复用与电平核对 | R03-008-P147 |
-| 寄存器与标志 | SPI_CR1 / SPI_SR | 示例地址 0x38；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | R03-008-R058 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T546 |
-| 错误注入与恢复 | HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） | 轮询超时 12 ms；清标志后重试并记录波形 | R03-008-E412 |
-| 复核命令与证据 | `cmake --build build --target firmware` | STM32G474QET6；保留日志/抓包/寄存器读回 | R03-008-C673 |
+| 本页引脚组合 | PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；PB12–PB15（SPI2/TIM1_BKIN/CH1N） | PB12–PB15（SPI2/TIM1_BKIN/CH1N） / PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR1 / SPI_SR | 示例地址 0x38；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake --build build --target firmware` | STM32G474QET6；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） → SPI_CR1 → HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） → `cmake --build build --target firmware`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-008-stm32-g4-spi-2209；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xB1 0x01 0x51 0xB2` | SPI 命令/回读字节比对 | R03-008-V712 |
-| V2 | `0x9F 0x1A 0x1B 0xFE 0x89` | SPI 命令/回读字节比对 | R03-008-V257 |
-| V3 | `0x9F 0x3B 0xFF 0xDD 0x33` | SPI 命令/回读字节比对 | R03-008-V709 |
-| V4 | `0x9F 0xA6 0x59 0xBA 0x18` | SPI 命令/回读字节比对 | R03-008-V803 |
-| V5 | `0x9F 0xA0 0xE9 0x1F 0x1D` | SPI 命令/回读字节比对 | R03-008-V542 |
-| V6 | `0x9F 0x7E 0x05 0x9E 0x4C` | SPI 命令/回读字节比对 | R03-008-V648 |
-| V7 | `0x9F 0x63 0x0A 0xB2 0x86` | SPI 命令/回读字节比对 | R03-008-V828 |
-| V8 | `0x9F 0xB7 0x4C 0x1D 0x11` | SPI 命令/回读字节比对 | R03-008-V033 |
+| V1 | `0x9F 0xB1 0x01 0x51 0xB2` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x1A 0x1B 0xFE 0x89` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x3B 0xFF 0xDD 0x33` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xA6 0x59 0xBA 0x18` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA0 0xE9 0x1F 0x1D` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x7E 0x05 0x9E 0x4C` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x63 0x0A 0xB2 0x86` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xB7 0x4C 0x1D 0x11` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x38; SPEED=200000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=12
-echo 'R03-008 spi stm32-g4 965455'
+echo ' spi stm32-g4 965455'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-008 spi stm32-g4 965455'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-stm32-g4-pinout-009.md)
-- [上一轮同类速查表 R02](./r02-stm32-g4-pinout-008.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-g4-pinout-009.md)
+- [上一轮同类速查表](./r02-stm32-g4-pinout-008.md)
+
+---
+
+**上一篇**：[STM32G4 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序（STM3](./r03-stm32-g4-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚（Nucleo-G4](./r03-stm32-g4-pinout-009.md)

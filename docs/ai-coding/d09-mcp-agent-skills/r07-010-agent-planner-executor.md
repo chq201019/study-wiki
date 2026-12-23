@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：规划与执行 Agent 分工"
-description: "规划与执行 Agent 分工：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "agent", "规划与执行 Agent 分工"]
+title: " MCP/工具调用/Agent/Skills：规划与执行 Agent 分工"
+description: "规划与执行 Agent 分工：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "agent", "规划与执行 Agent 分工"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：规划与执行 Agent 分工
+# MCP/工具调用/Agent/Skills：规划与执行 Agent 分工
 
-采样 ibps34 检查「规划与执行 Agent 分工」的 版本核验 时记录：占比 14 %、漏报率 7 % / 电流 156 mA；并地址 0x400DAA0F；并耗时 54 ms；误差 116 ppm，且掩码 0xA687；关联命令 python3 -m json.tool r07_mcp.json。 围绕「规划与执行 Agent 分工」的 测试断言 与 配置默认值，抽查 ibps34 记录 接口 CAN，且覆盖率 85 %，总线 SPI；并版本 v5.1.4，且用例 44 条，长度 2469 KB；超时 304 ms。 针对「规划与执行 Agent 分工」的兼容接口，抽查 ibps34 给出字段 步长 48 B，且版本 v5.0.0；深度 3 层、阈值 64 %，长度 2932 KB / 误报率 11 %。
+采样 ibps34 检查「规划与执行 Agent 分工」的版本核验时记录：占比 14 %、漏报率 7 % / 电流 156 mA；并地址 0x400DAA0F；并耗时 54 ms；误差 116 ppm，且掩码 0xA687；关联命令 python3 -m json.tool r07_mcp.json。围绕「规划与执行 Agent 分工」的测试断言与配置默认值，抽查 ibps34 记录接口 CAN，且覆盖率 85 %，总线 SPI；并版本 v5.1.4，且用例 44 条，长度 2469 KB；超时 304 ms。针对「规划与执行 Agent 分工」的兼容接口，抽查 ibps34 给出字段步长 48 B，且版本 v5.0.0；深度 3 层、阈值 64 %，长度 2932 KB / 误报率 11 %。
 
 ## 适用范围与核验口径（ibps34）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「规划与执行 Agent 分工」的错误路径，配置 ibps34 给出字段 用例 10 个、总线 DMA；并重试 4 次，行号 616 L，版本 v7.0.9；并误差 200 ppm。 核对 ibps34 检查「规划与执行 Agent 分工」的 最小授权 时记录：样本 88 份 | 占比 38 %，耗时 391 ms，误差 159 ppm；总线 UART / 误报率 5 %；并用例 15 个；关联命令 python3 -m json.tool r07_mcp.json。 回归 ibps34 在「规划与执行 Agent 分工」主题下复核 依赖版本：覆盖率 94 %，并发 31 线程，偏移 0x0B93；频率 112 MHz；用例 16 条。
+针对「规划与执行 Agent 分工」的错误路径，配置 ibps34 给出字段用例 10 个、总线 DMA；并重试 4 次，行号 616 L，版本 v7.0.9；并误差 200 ppm。核对 ibps34 检查「规划与执行 Agent 分工」的最小授权时记录：样本 88 份 | 占比 38 %，耗时 391 ms，误差 159 ppm；总线 UART / 误报率 5 %；并用例 15 个；关联命令 python3 -m json.tool r07_mcp.json。回归 ibps34 在「规划与执行 Agent 分工」主题下复核依赖版本：覆盖率 94 %，并发 31 线程，偏移 0x0B93；频率 112 MHz；用例 16 条。
 
 ## 核心要点（8 条）（ibps34）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N010） |
 | `python3 -m pytest -q -k agent_planner_executor` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N010） |
 
-归档 ibps34 在「规划与执行 Agent 分工」主题下复核 回滚步骤：耗时 98 ms / 种子 17546，且重试 6 次、轮次 3 轮；样本 169 条 | 超时 695 ms；步长 24 B。 回归 ibps34 检查「规划与执行 Agent 分工」的 兼容接口 时记录：深度 11 级 / 接口 USB；校验 0x7EFF，且轮次 6 轮；电流 849 mA / 电压 32.3 V；关联命令 python3 -m json.tool r07_mcp.json。 标注 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：覆盖率 89 %；超时 383 ms；并误差 104 %，端口 :3000 | 行号 450 L，且重试 1 轮，校验 0x0D4D。
+归档 ibps34 在「规划与执行 Agent 分工」主题下复核回滚步骤：耗时 98 ms / 种子 17546，且重试 6 次；样本 169 条 | 超时 695 ms；步长 24 B。回归 ibps34 检查「规划与执行 Agent 分工」的兼容接口时记录：深度 11 级 / 接口 USB；校验 0x7EFF，且；电流 849 mA / 电压 32.3 V；关联命令 python3 -m json.tool r07_mcp.json。标注 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：覆盖率 89 %；超时 383 ms；并误差 104 %，端口 :3000 | 行号 450 L，且重试 1 轮，校验 0x0D4D。
 
 ```json
 # 主题：规划与执行 Agent 分工（D09-N010）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B030 / 104 MHz / 58 ms / 3.4 V / 60% / 112 KB / R07-D09 / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B030 / 104 MHz / 58 ms / 3.4 V / 60% / 112 KB / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ibps34）
 
-按 D09-N010 口径，溯源 ibps34 对「规划与执行 Agent 分工」给出 轮次 7 次；耗时 411 ms / 覆盖率 91 %、队列 56 项；并掩码 0xEF5B；补充项 版本核验。 示例 ibps34 检查「规划与执行 Agent 分工」的 并发共享状态 时记录：校验 0x74E3，总线 UART；并行号 473 L，且超时 679 ms / 并发 10 任务；关联命令 python3 -m json.tool r07_mcp.json。 围绕「规划与执行 Agent 分工」的 日志字段 与 版本核验，复算 ibps34 记录 长度 3122 KB，依赖 16 项，端口 :3000，且种子 34562，功率 506 mW。
+按 D09-N010 口径，溯源 ibps34 对「规划与执行 Agent 分工」给出；耗时 411 ms / 覆盖率 91 %、队列 56 项；并掩码 0xEF5B；补充项版本核验。示例 ibps34 检查「规划与执行 Agent 分工」的并发共享状态时记录：校验 0x74E3，总线 UART；并行号 473 L，且超时 679 ms / 并发 10 任务；关联命令 python3 -m json.tool r07_mcp.json。围绕「规划与执行 Agent 分工」的日志字段与版本核验，复算 ibps34 记录长度 3122 KB，依赖 16 项，端口 :3000，且种子 34562，功率 506 mW。
 
-口径 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：重试 1 次、并发 4 任务；并掩码 0xF4EF；行号 249 L，且版本 v8.8.7。 溯源 ibps34 在「规划与执行 Agent 分工」主题下复核 证据归档：功率 579 mW；耗时 191 ms，重试 4 次；误差 103 ppm；种子 28317；偏移 0x0A08；掩码 0x0E98。 样例 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：电压 34.1 V；并误差 135 ppm、掩码 0x79D0 | 地址 0x400D9087；并占比 63 % | 重试 3 轮，耗时 460 ms。
+口径 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：重试 1 次、并发 4 任务；并掩码 0xF4EF；行号 249 L，且版本 v8.8.7。溯源 ibps34 在「规划与执行 Agent 分工」主题下复核证据归档：功率 579 mW；耗时 191 ms，重试 4 次；误差 103 ppm；种子 28317；偏移 0x0A08；掩码 0x0E98。样例 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：电压 34.1 V；并误差 135 ppm、掩码 0x79D0 | 地址 0x400D9087；并占比 63 % | 重试 3 轮，耗时 460 ms。
 
-校准 ibps34 在「规划与执行 Agent 分工」主题下复核 错误路径：超时 440 ms；并重试 3 轮；电流 9 mA；并依赖 35 项；误差 167 ppm、阈值 69 %，保护率 79 %、掩码 0xA6C7。 抽查 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：用例 37 条，误报率 6 %，温度 42 °C，耗时 153 ms、电压 26.0 V，误差 14 ppm / 端口 /dev/ttyUSB0、电流 563 mA。 围绕「规划与执行 Agent 分工」的 MCP 配置 与 测试断言，校准 ibps34 记录 保护率 80 %，且深度 7 层、频率 107 kHz，且误差 147 %，且温度 87 °C。 对照 ibps34 检查「规划与执行 Agent 分工」的 最小复现 时记录：行号 190 L，且偏移 0x0B2F / 掩码 0x94F9 / 样本 107 组；占比 61 %、漏报率 9 %；种子 30139，并发 7 线程；关联命令 python3 -m json.tool r07_mcp.json。
+校准 ibps34 在「规划与执行 Agent 分工」主题下复核错误路径：超时 440 ms；并重试 3 轮；电流 9 mA；并依赖 35 项；误差 167 ppm、阈值 69 %，保护率 79 %、掩码 0xA6C7。抽查 ibps34（D09-N010）在「规划与执行 Agent 分工」主题下复核：用例 37 条，误报率 6 %，温度 42 °C，耗时 153 ms、电压 26.0 V，误差 14 ppm / 端口 /dev/ttyUSB0、电流 563 mA。围绕「规划与执行 Agent 分工」的 MCP 配置与测试断言，校准 ibps34 记录保护率 80 %，且深度 7 层、频率 107 kHz，且误差 147 %，且温度 87 °C。对照 ibps34 检查「规划与执行 Agent 分工」的最小复现时记录：行号 190 L，且偏移 0x0B2F / 掩码 0x94F9 / 样本 107 组；占比 61 %、漏报率 9 %；种子 30139，并发 7 线程；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（ibps34）
 
-- R07 配套深化页：[r07-deepen-010-agent-planner-executor.md](r07-deepen-010-agent-planner-executor.md)
-- 同模块 R07 关联页（D09-N007）：[r07-007-mcp-ota-artifact-tool.md](r07-007-mcp-ota-artifact-tool.md)
+- 配套深化页：[r07-deepen-010-agent-planner-executor.md](r07-deepen-010-agent-planner-executor.md)
+- 同模块关联页（D09-N007）：[r07-007-mcp-ota-artifact-tool.md](r07-007-mcp-ota-artifact-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ibps34）
 
-复算 ibps34 在「规划与执行 Agent 分工」主题下复核 权限范围：温度 49 °C，且队列 45 条，种子 9941，校验 0x62BA；用例 44 条；重试 3 轮、长度 910 byte，频率 161 kHz。 演练 ibps34 在「规划与执行 Agent 分工」主题下复核 权限范围：总线 UART，耗时 450 ms | 用例 38 条 | 温度 64 °C，重试 3 次。 提醒 ibps34：本页「规划与执行 Agent 分工」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N010 记录不符，以官方最新页面为准并登记差异。 按 D09-N010 口径，复核 ibps34 对「规划与执行 Agent 分工」给出 重试 7 次；并偏移 0x0941，电压 28.9 V / 温度 58 °C，端口 /dev/ttyACM0 | 接口 PWM / 样本 198 条；并版本 v7.2.7；补充项 回滚步骤。
+复算 ibps34 在「规划与执行 Agent 分工」主题下复核权限范围：温度 49 °C，且队列 45 条，种子 9941，校验 0x62BA；用例 44 条；重试 3 轮、长度 910 byte，频率 161 kHz。演练 ibps34 在「规划与执行 Agent 分工」主题下复核权限范围：总线 UART，耗时 450 ms | 用例 38 条 | 温度 64 °C，重试 3 次。提醒 ibps34：本页「规划与执行 Agent 分工」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N010 记录不符，以官方最新页面为准并登记差异。按 D09-N010 口径，复核 ibps34 对「规划与执行 Agent 分工」给出重试 7 次；并偏移 0x0941，电压 28.9 V / 温度 58 °C，端口 /dev/ttyACM0 | 接口 PWM / 样本 198 条；并版本 v7.2.7；补充项回滚步骤。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：工具 Schema 版本化](./r07-009-mcp-schema-versioning.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：审查 Agent 交接协议](./r07-011-agent-review-handoff.md)

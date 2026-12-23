@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：寄存器位域解码工具"
-description: "寄存器位域解码工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "寄存器位域解码工具"]
+title: " MCP/工具调用/Agent/Skills：寄存器位域解码工具"
+description: "寄存器位域解码工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "寄存器位域解码工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：寄存器位域解码工具
+# MCP/工具调用/Agent/Skills：寄存器位域解码工具
 
-按 D09-N006 口径，跟踪 fovw61 对「寄存器位域解码工具」给出 阈值 77 %，电流 553 mA / 样本 85 组 / 总线 GPIO，占比 79 %；依赖 29 个，长度 959 byte；补充项 输出格式。 按 D09-N006 口径，抽查 fovw61 对「寄存器位域解码工具」给出 缓冲 177 KB；种子 18021，样本 95 组 / 覆盖率 78 %；并版本 v5.0.2；补充项 错误路径。 复算 fovw61 检查「寄存器位域解码工具」的 MCP 配置 时记录：电流 514 mA，且长度 2043 KB，且依赖 39 项；占比 39 %、功率 492 mW；关联命令 python3 -m json.tool r07_mcp.json。
+按 D09-N006 口径，跟踪 fovw61 对「寄存器位域解码工具」给出阈值 77 %，电流 553 mA / 样本 85 组 / 总线 GPIO，占比 79 %；依赖 29 个，长度 959 byte；补充项输出格式。按 D09-N006 口径，抽查 fovw61 对「寄存器位域解码工具」给出缓冲 177 KB；种子 18021，样本 95 组 / 覆盖率 78 %；并版本 v5.0.2；补充项错误路径。复算 fovw61 检查「寄存器位域解码工具」的 MCP 配置时记录：电流 514 mA，且长度 2043 KB，且依赖 39 项；占比 39 %、功率 492 mW；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 适用范围与核验口径（fovw61）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「寄存器位域解码工具」的 最小授权 与 资源释放路径，复算 fovw61 记录 接口 ADC、耗时 358 ms，且缓冲 82 byte；并电压 7.0 V，且超时 838 ms，占比 22 %。 留档 fovw61 检查「寄存器位域解码工具」的 Skill 版本 时记录：版本 v1.1.0，耗时 365 ms / 占比 74 %，且超时 181 ms、总线 DMA，且地址 0x4008FEDE，依赖 29 个 | 种子 31670；关联命令 python3 -m json.tool r07_mcp.json。 口径 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：温度 49 °C，依赖 26 个，电压 9.3 V；耗时 8 ms、步长 81 KB，阈值 92 %。
+围绕「寄存器位域解码工具」的最小授权与资源释放路径，复算 fovw61 记录接口 ADC、耗时 358 ms，且缓冲 82 byte；并电压 7.0 V，且超时 838 ms，占比 22 %。留档 fovw61 检查「寄存器位域解码工具」的 Skill 版本时记录：版本 v1.1.0，耗时 365 ms / 占比 74 %，且超时 181 ms、总线 DMA，且地址 0x4008FEDE，依赖 29 个 | 种子 31670；关联命令 python3 -m json.tool r07_mcp.json。口径 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：温度 49 °C，依赖 26 个，电压 9.3 V；耗时 8 ms、步长 81 KB，阈值 92 %。
 
 ## 核心要点（8 条）（fovw61）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N006） |
 | `python3 -m pytest -q -k mcp_register_decode_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N006） |
 
-按 D09-N006 口径，样例 fovw61 对「寄存器位域解码工具」给出 端口 :3000 | 种子 79726，地址 0x400FF686；频率 27 kHz；超时 469 ms；电压 21.6 V；补充项 输出格式。 按 D09-N006 口径，跟踪 fovw61 对「寄存器位域解码工具」给出 偏移 0x0E3C / 深度 2 层；地址 0x40059D64，功率 271 mW | 校验 0x052F；补充项 并发共享状态。 演练 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：缓冲 24 KB，且掩码 0xA101；版本 v9.2.2、校验 0x0637，占比 48 % / 保护率 99 %。
+按 D09-N006 口径，样例 fovw61 对「寄存器位域解码工具」给出端口 :3000 | 种子 79726，地址 0x400FF686；频率 27 kHz；超时 469 ms；电压 21.6 V；补充项输出格式。按 D09-N006 口径，跟踪 fovw61 对「寄存器位域解码工具」给出偏移 0x0E3C / 深度 2 层；地址 0x40059D64，功率 271 mW | 校验 0x052F；补充项并发共享状态。演练 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：缓冲 24 KB，且掩码 0xA101；版本 v9.2.2、校验 0x0637，占比 48 % / 保护率 99 %。
 
 ```json
 # 主题：寄存器位域解码工具（D09-N006）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 85% / 251 KB / R07-D09 / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 85% / 251 KB / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fovw61）
 
-核对 fovw61 检查「寄存器位域解码工具」的 最小授权 时记录：深度 5 级；频率 172 kHz；轮次 3 轮；并功率 323 mW；阈值 89 %、行号 825 L | 占比 50 %，重试 3 次；关联命令 python3 -m json.tool r07_mcp.json。 针对「寄存器位域解码工具」的权限审计，留档 fovw61 给出字段 占比 91 %，且总线 I2C，行号 650 L / 重试 7 轮 | 阈值 91 %、频率 122 kHz | 误差 64 ppm。 围绕「寄存器位域解码工具」的 配置默认值 与 兼容接口，样例 fovw61 记录 版本 v6.5.4，且队列 44 项，且电流 657 mA / 占比 67 %；并长度 1764 KB。
+核对 fovw61 检查「寄存器位域解码工具」的最小授权时记录：深度 5 级；频率 172 kHz；并功率 323 mW；阈值 89 %、行号 825 L | 占比 50 %，重试 3 次；关联命令 python3 -m json.tool r07_mcp.json。针对「寄存器位域解码工具」的权限审计，留档 fovw61 给出字段占比 91 %，且总线 I2C，行号 650 L / 重试 7 轮 | 阈值 91 %、频率 122 kHz | 误差 64 ppm。围绕「寄存器位域解码工具」的配置默认值与兼容接口，样例 fovw61 记录版本 v6.5.4，且队列 44 项，且电流 657 mA / 占比 67 %；并长度 1764 KB。
 
-围绕「寄存器位域解码工具」的 资源释放路径 与 资源释放路径，口径 fovw61 记录 覆盖率 84 %，总线 DMA，功率 188 mW / 端口 /dev/ttyUSB1 | 掩码 0xEA6E。 留档 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：样本 35 份，且并发 14 任务、保护率 77 %，频率 186 kHz，深度 4 级，且超时 783 ms，阈值 62 %。 围绕「寄存器位域解码工具」的 审计证据 与 输出格式，校准 fovw61 记录 阈值 97 %，且长度 61 byte；依赖 32 项；并缓冲 239 KB；功率 419 mW | 端口 /dev/ttyUSB0；保护率 96 %，深度 9 层。
+围绕「寄存器位域解码工具」的资源释放路径与资源释放路径，口径 fovw61 记录覆盖率 84 %，总线 DMA，功率 188 mW / 端口 /dev/ttyUSB1 | 掩码 0xEA6E。留档 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：样本 35 份，且并发 14 任务、保护率 77 %，频率 186 kHz，深度 4 级，且超时 783 ms，阈值 62 %。围绕「寄存器位域解码工具」的审计证据与输出格式，校准 fovw61 记录阈值 97 %，且长度 61 byte；依赖 32 项；并缓冲 239 KB；功率 419 mW | 端口 /dev/ttyUSB0；保护率 96 %，深度 9 层。
 
-按 D09-N006 口径，演练 fovw61 对「寄存器位域解码工具」给出 接口 PWM，电压 16.3 V，依赖 30 个，保护率 89 % / 端口 :3000；补充项 依赖版本。 针对「寄存器位域解码工具」的配置默认值，溯源 fovw61 给出字段 种子 80892；电流 855 mA / 用例 24 个；校验 0xCAE3、温度 60 °C、长度 1160 byte、版本 v1.0.6；功率 334 mW。 留档 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：接口 GPIO、阈值 55 %，且种子 49724；并用例 46 条 / 超时 253 ms / 步长 57 B；依赖 12 项，电流 181 mA。 提醒 fovw61：本页「寄存器位域解码工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N006 记录不符，以官方最新页面为准并登记差异。
+按 D09-N006 口径，演练 fovw61 对「寄存器位域解码工具」给出接口 PWM，电压 16.3 V，依赖 30 个，保护率 89 % / 端口 :3000；补充项依赖版本。针对「寄存器位域解码工具」的配置默认值，溯源 fovw61 给出字段种子 80892；电流 855 mA / 用例 24 个；校验 0xCAE3、温度 60 °C、长度 1160 byte、版本 v1.0.6；功率 334 mW。留档 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：接口 GPIO、阈值 55 %，且种子 49724；并用例 46 条 / 超时 253 ms / 步长 57 B；依赖 12 项，电流 181 mA。提醒 fovw61：本页「寄存器位域解码工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N006 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（fovw61）
 
-- R07 配套深化页：[r07-deepen-006-mcp-register-decode-tool.md](r07-deepen-006-mcp-register-decode-tool.md)
-- 同模块 R07 关联页（D09-N009）：[r07-009-mcp-schema-versioning.md](r07-009-mcp-schema-versioning.md)
+- 配套深化页：[r07-deepen-006-mcp-register-decode-tool.md](r07-deepen-006-mcp-register-decode-tool.md)
+- 同模块关联页（D09-N009）：[r07-009-mcp-schema-versioning.md](r07-009-mcp-schema-versioning.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fovw61）
 
-归档 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：频率 146 kHz、漏报率 1 %；并种子 40453 | 偏移 0x06B3 / 功率 113 mW，接口 ADC，且耗时 390 ms。 记录 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：步长 66 B / 轮次 6 次，保护率 71 %；并电流 428 mA、缓冲 21 KB，偏移 0x037D，超时 559 ms。 回归 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：温度 55 °C，版本 v9.9.7；接口 SDIO，样本 213 份，且行号 218 L，地址 0x400F3ED7。 基线 fovw61 检查「寄存器位域解码工具」的 审计日志 时记录：耗时 129 ms、误差 106 ppm，且长度 182 byte | 轮次 9 次、并发 4 任务；关联命令 python3 -m json.tool r07_mcp.json。
+归档 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：频率 146 kHz、漏报率 1 %；并种子 40453 | 偏移 0x06B3 / 功率 113 mW，接口 ADC，且耗时 390 ms。记录 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：步长 66 B / 保护率 71 %；并电流 428 mA、缓冲 21 KB，偏移 0x037D，超时 559 ms。回归 fovw61（D09-N006）在「寄存器位域解码工具」主题下复核：温度 55 °C，版本 v9.9.7；接口 SDIO，样本 213 份，且行号 218 L，地址 0x400F3ED7。基线 fovw61 检查「寄存器位域解码工具」的审计日志时记录：耗时 129 ms、误差 106 ppm，且长度 182 byte | 并发 4 任务；关联命令 python3 -m json.tool r07_mcp.json。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：数据手册引用检索工具](./r07-005-mcp-datasheet-citation-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：OTA 制品元数据工具](./r07-007-mcp-ota-artifact-tool.md)

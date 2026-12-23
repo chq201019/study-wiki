@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO5 (pin 29)（Raspberry Pi 3B+ · R01-021）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO5 (pin 29)；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO5 (pin 29)（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO5 (pin 29)；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：GPIO5 (pin 29)（Raspberry Pi 3B+ · R01-021）
+# 树莓派 3/4/5/Zero 引脚映射速查表：GPIO5 (pin 29)（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| GPIO5 (pin 29) | GPIO / I2C 按配置 | 通用 3.3V GPIO；需先通过 gpioinfo 查看是否被其他 driver 占用 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO12 (pin 32) | PWM0 / GPIO / PCM（按配置） | PWM 需 dtoverlay=pwm（或 pwm-2chan）并可能改变 GPIO 功能；3.3V 逻辑 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| PWM/定时器资源（树莓派 3/4/5/Zero） | BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO10 (pin 19) | SPI0 MOSI / GPIO | SPI 主出从入；高速时降低 SPI 时钟并缩短排线 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| 引脚分配与 strapping 检查（树莓派 3/4/5/Zero） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 Raspberry Pi 3B+；GPIO 3.3V 逻辑，非 5V 容忍；40-pin 排针含 5V/3V3/GND；按 Raspberry Pi Documentation: GPIO, Device Trees, config.txt（raspberrypi.com/documentation, 2026-12 核验） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO11 (pin 23) | SPI0 SCLK / GPIO | SPI 时钟；配置 dtoverlay=spi0-0cs/1cs 等注意 CE 引脚释放 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO5 (pin 29) | GPIO / I2C 按配置 | 通用 3.3V GPIO；需先通过 gpioinfo 查看是否被其他 driver 占用 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO12 (pin 32) | PWM0 / GPIO / PCM（按配置） | PWM 需 dtoverlay=pwm（或 pwm-2chan）并可能改变 GPIO 功能；3.3V 逻辑 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| PWM/定时器资源（树莓派 3/4/5/Zero） | BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO10 (pin 19) | SPI0 MOSI / GPIO | SPI 主出从入；高速时降低 SPI 时钟并缩短排线 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| 引脚分配与 strapping 检查（树莓派 3/4/5/Zero） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 Raspberry Pi 3B+；GPIO 3.3V 逻辑，非 5V 容忍；40-pin 排针含 5V/3V3/GND；按 Raspberry Pi Documentation: GPIO, Device Trees, config.txt（raspberrypi.com/documentation, 2026-12 核验） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO11 (pin 23) | SPI0 SCLK / GPIO | SPI 时钟；配置 dtoverlay=spi0-0cs/1cs 等注意 CE 引脚释放 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero 引脚与总线排查片段（R01）
+# 树莓派 3/4/5/Zero 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -79,11 +77,11 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 - 易错点：通用 3.3V GPIO；需先通过 gpioinfo 查看是否被其他 driver 占用。
 - 边界条件：PWM 需 dtoverlay=pwm（或 pwm-2chan）并可能改变 GPIO 功能；3.3V 逻辑。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「GPIO5 (pin 29)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「GPIO5 (pin 29)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「GPIO5 (pin 29)」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rpi-pinout-006](./r01-rpi-pinout-006.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：GPIO15 (pin 10)（Raspberry](./r01-rpi-pinout-020.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：下载与调试接口（树莓派 3/4/5/Zero）（R](./r01-rpi-pinout-022.md)

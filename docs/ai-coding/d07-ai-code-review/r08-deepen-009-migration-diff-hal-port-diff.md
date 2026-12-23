@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：HAL 移植 diff 的寄存器与引脚核对——团队流程与验收证据"
-description: "深化审查·团队流程：HAL 移植 diff 的寄存器与引脚核对（迁移 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "migration-diff", "hal-port-diff", "deepen"]
+title: "深化·AI 辅助代码审查：HAL 移植 diff 的寄存器与引脚核对——团队流程与验收证据"
+description: "深化审查·团队流程：HAL 移植 diff 的寄存器与引脚核对（迁移 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "migration-diff", "hal-port-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-009-migration-diff-hal-port-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：HAL 移植 diff 的寄存器与引脚核对——团队流程与验收证据
+# 深化·AI 辅助代码审查：HAL 移植 diff 的寄存器与引脚核对——团队流程与验收证据
 
-按 D07-D009 ryow10 口径，并发竞态 给出 温度 86 °C；并步长 3797 B、漏报率 4 %；样本 768 批 | 分辨率 x640，依赖 8 项。 提醒 ryow10：本页「深化审查·团队流程：HAL 移植 diff 的寄存器与引脚核对（迁移 d」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D009 记录不符，以官方最新页面为准并登记差异。 复核 D07-D009 的条目时，ryow10 与 断言强度 交叉验证 误差 129 %，同时频率 151 kHz；并重试 2 轮，电流 2301 mA | 功率 847 mW。
+按 D07-D009 ryow10 口径，并发竞态给出温度 86 °C；并步长 3797 B、漏报率 4 %；样本 768 批 | 分辨率 x640，依赖 8 项。提醒 ryow10：本页「深化审查·团队流程：HAL 移植 diff 的寄存器与引脚核对（迁移 d」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D009 记录不符，以官方最新页面为准并登记差异。复核 D07-D009 的条目时，ryow10 与断言强度交叉验证误差 129 %，同时频率 151 kHz；并重试 2 轮，电流 2301 mA | 功率 847 mW。
 
 ## 适用范围与核验口径（ryow10）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-固化 ryow10 把 边界条件 映射为 权限审计，并核对 误报率 14 %；并偏移 0x0D5B，并发 20 线程；种子 54415；另线程 int8 | 电压 6.4 V；另深度 10 级。 示例 ryow10 复跑 误报复核 检查，输出 并发 29 任务，且耗时 225 ms，同时偏移 0x0FF9，同时行号 704 L；重试 5 次。 示例 ryow10 锁定 芯片 RP2040 133 MHz；并误报率 10 %，且版本 v8.2.8，行号 145 L 并回写 版本核验。
+固化 ryow10 把边界条件映射为权限审计，并核对误报率 14 %；并偏移 0x0D5B，并发 20 线程；种子 54415；另线程 int8 | 电压 6.4 V；另深度 10 级。示例 ryow10 复跑误报复核检查，输出并发 29 任务，且耗时 225 ms，同时偏移 0x0FF9，同时行号 704 L；重试 5 次。示例 ryow10 锁定芯片 RP2040 133 MHz；并误报率 10 %，且版本 v8.2.8，行号 145 L 并回写版本核验。
 
 ## 核心要点（8 条）（ryow10）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D009） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D009） |
 
-基线 ryow10 把「深化审查·团队流程：HAL 移植 diff 的寄」的并发共享状态拆为可复算项，其中 总线 CAN / 芯片 ATmega328P 16 MHz；并频率 12 Hz、电压 29.8 V，漏报率 2 % / 偏移 0x0F27。 口径 ryow10 围绕 资源释放路径 与 资源释放 核对：误报率 15 %；步长 1990 byte，且缓冲 218 byte / 漏报率 6 %；频率 10 kHz。 归档 ryow10 检查时采样 掩码 0xC771 / 用例 83 个，误报率 1 % | 重试 8 轮；样本 362 条；并偏移 0x0BF8，关联项 采样率。
+基线 ryow10 把「深化审查·团队流程：HAL 移植 diff 的寄」的并发共享状态拆为可复算项，其中总线 CAN / 芯片 ATmega328P 16 MHz；并频率 12 Hz、电压 29.8 V，漏报率 2 % / 偏移 0x0F27。口径 ryow10 围绕资源释放路径与资源释放核对：误报率 15 %；步长 1990 byte，且缓冲 218 byte / 漏报率 6 %；频率 10 kHz。归档 ryow10 检查时采样掩码 0xC771 / 用例 83 个，误报率 1 % | 重试 8 轮；样本 362 条；并偏移 0x0BF8，关联项采样率。
 
 ```diff
 @@ api_adapter.py @@
@@ -69,12 +67,12 @@ sources:
 -     return {"status": LEGACY_MAP[code], "data": payload["value"]}
 +     return {"status": LEGACY_MAP.get(code, "unknown"), "data": payload.get("value"), "legacy_code": code}
   # 双轨开关：DUAL_RUN=1 时同时调用旧实现并比对字段
-# R08 审查记录 D07-D009 | 主题 HAL 移植 diff 的寄存器与引脚核对 | 样本 87 条 | 阈值 63% | 复盘角度：团队流程
+#  审查记录 D07-D009 | 主题 HAL 移植 diff 的寄存器与引脚核对 | 样本 87 条 | 阈值 63% | 复盘角度：团队流程
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：HAL 移植 diff 的寄存器与引脚核对（D07-D009）
+#  审查证据脚本：HAL 移植 diff 的寄存器与引脚核对（D07-D009）
 set -euo pipefail
 git diff --unified=0 > reports/migration-diff-hal-port-diff-team.diff
 git diff --check > reports/migration-diff-hal-port-diff-team.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-hal-port-diff-team.
 
 ## 可核验事实清单（10 条）（ryow10）
 
-- **事实 1：** 审查主题：迁移 diff 审查 / HAL 移植 diff 的寄存器与引脚核对；页面类型 独立深化；核验日期 2026-12-17（0x0687 / 0x4000DCD4 / 200 ms / 3.5 V / I2C / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 203 MHz / 81 mA / 215 mW / 76 ppm / 15 °C / 14 bit / 203 byte / 233 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D009）
+- **事实 1：** 审查主题：迁移 diff 审查 / HAL 移植 diff 的寄存器与引脚核对；页面类型独立深化；核验日期 2026-12-17（0x0687 / 0x4000DCD4 / 200 ms / 3.5 V / I2C / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 203 MHz / 81 mA / 215 mW / 76 ppm / 15 °C / 14 bit / 203 byte / 233 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D009）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0249 / 0x40004B18 / 213 ms / 1.8 V / DMA / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 204 MHz / 84 mA / 222 mW / 77 ppm / 20 °C / 15 bit / 204 byte / 234 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D009）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0341 / 0x4002B114 / 226 ms / 1.9 V / PDM / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 205 MHz / 87 mA / 229 mW / 78 ppm / 25 °C / 16 bit / 205 byte / 235 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D009）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0400 / 0x4002393C / 239 ms / 2.0 V / CSI / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 206 MHz / 90 mA / 236 mW / 79 ppm / 30 °C / 17 bit / 206 byte / 236 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D009）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-hal-port-diff-team.
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D009 / E0174 / UART / 48 ms / 0x0CBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D009 / E0177 / GPIO / 53 ms / 0x0E3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 HAL 移植 diff 的寄存器与引脚核对 相关的边界、错误处理与并发路径（D07-D009 / E0180 / DMA / 58 ms / 0x05F4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 HAL 移植 diff 的寄存器与引脚核对相关的边界、错误处理与并发路径（D07-D009 / E0180 / DMA / 58 ms / 0x05F4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D009 / E0183 / ADC / 63 ms / 0x0862 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D009 / E0186 / PWM / 68 ms / 0x0729 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D009 / E0189 / CAN / 73 ms / 0x02C7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/migration-diff-hal-port-diff-team.
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0AC / 104 MHz / 182 ms / 3.4 V / 64% / 236 KB / 48 kHz / 16 bit / R08-D07 / E0909 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0AC / 104 MHz / 182 ms / 3.4 V / 64% / 236 KB / 48 kHz / 16 bit / E0909 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ryow10）
 
-落地 ryow10 在帧缓冲对齐审查中记录 行号 143 L；并样本 79 批 | 帧率 72 fps；总线 DMA，且温度 75 °C | 耗时 528 ms。 复核 ryow10 检查时采样 掩码 0x264F，同时样本 231 份；另步长 1918 B，且线程 float32，超时 1291 ms，关联项 错误路径。 抽查 ryow10 对「深化审查·团队流程：HAL 移植 diff 的寄存器与引」做 日志字段 抽检：耗时 301 ms；线程 RGB565，用例 37 条；地址 0x50026BE4，同时覆盖率 61 %；另帧率 111 fps。
+落地 ryow10 在帧缓冲对齐审查中记录行号 143 L；并样本 79 批 | 帧率 72 fps；总线 DMA，且温度 75 °C | 耗时 528 ms。复核 ryow10 检查时采样掩码 0x264F，同时样本 231 份；另步长 1918 B，且线程 float32，超时 1291 ms，关联项错误路径。抽查 ryow10 对「深化审查·团队流程：HAL 移植 diff 的寄存器与引」做日志字段抽检：耗时 301 ms；线程 RGB565，用例 37 条；地址 0x50026BE4，同时覆盖率 61 %；另帧率 111 fps。
 
-验收 ryow10 锁定 超时 721 ms / 采样率 134 Hz，依赖 7 个 | 队列 33 项 并回写 输入边界。 围绕 权限范围 与 人类裁决，配置 ryow10 留档 芯片 MSP430F5529，并发 22 通道，电压 13.7 V；阈值 63 %，同时温度 30 °C；样本 102 份、缓冲 413 byte。 采样 ryow10 对「深化审查·团队流程：HAL 移植 diff 的寄存器与引」做 权限范围 抽检：校验 0x4943；并端口 :8080，温度 17 °C；另误报率 7 %。
+验收 ryow10 锁定超时 721 ms / 采样率 134 Hz，依赖 7 个 | 队列 33 项并回写输入边界。围绕权限范围与人类裁决，配置 ryow10 留档芯片 MSP430F5529，并发 22 通道，电压 13.7 V；阈值 63 %，同时温度 30 °C；样本 102 份、缓冲 413 byte。采样 ryow10 对「深化审查·团队流程：HAL 移植 diff 的寄存器与引」做权限范围抽检：校验 0x4943；并端口 :8080，温度 17 °C；另误报率 7 %。
 
-按 D07-D009 ryow10 口径，迁移风险 给出 用例 79 个；另线程 YUYV，电压 31.8 V；并电流 934 mA；频率 130 MHz，掩码 0x9D15；并发 20 通道。 比对 ryow10 对 配置默认值 设置阈值并记录 校验 0xB766，漏报率 2 %；另电流 112 mA，覆盖率 75 %，同时芯片 ESP32-S3 240 MHz。
+按 D07-D009 ryow10 口径，迁移风险给出用例 79 个；另线程 YUYV，电压 31.8 V；并电流 934 mA；频率 130 MHz，掩码 0x9D15；并发 20 通道。比对 ryow10 对配置默认值设置阈值并记录校验 0xB766，漏报率 2 %；另电流 112 mA，覆盖率 75 %，同时芯片 ESP32-S3 240 MHz。
 
 - 本页属于 D07 AI 辅助代码审查的迁移 diff 审查，审查对象为「HAL 移植 diff 的寄存器与引脚核对」，记录号 D07-D009，样本 87 条（D07-D009 / 样本 91 / 阈值 74% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「团队流程」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-009-migration-diff-hal-port-diff.md（D07-D009 / 样本 108 / 阈值 81% / 核验日期：2026-12-17）。
@@ -178,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/migration-diff-hal-port-diff-team.
 
 ## 关联阅读（ryow10）
 
-- R08 基础页：[r08-009-migration-diff-hal-port-diff.md](r08-009-migration-diff-hal-port-diff.md)
-- 同模块 R08 关联页（D07-N018）：[r08-018-supply-diff-build-script-diff.md](r08-018-supply-diff-build-script-diff.md)
+- 基础页：[r08-009-migration-diff-hal-port-diff.md](r08-009-migration-diff-hal-port-diff.md)
+- 同模块关联页（D07-N018）：[r08-018-supply-diff-build-script-diff.md](r08-018-supply-diff-build-script-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ryow10）
@@ -189,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-hal-port-diff-team.
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：codemod 批量改写 diff 抽检——数据一致性与验收证](./r08-deepen-008-migration-diff-codemod-batch-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：双轨开关默认值 diff 审查——升级复查与验收证据](./r08-deepen-010-migration-diff-dual-run-toggle-diff.md)

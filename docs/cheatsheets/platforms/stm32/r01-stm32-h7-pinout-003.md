@@ -1,15 +1,13 @@
 ---
-title: "STM32H7 引脚映射速查表：ADC/模拟输入（STM32H7）（STM32H723ZGT6 · R01-003）"
-description: "STM32H7 引脚映射速查表：ADC/模拟输入（STM32H7）；适用 STM32H723ZGT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H7 引脚映射速查表：ADC/模拟输入（STM32H7）（STM32H723ZGT6）"
+description: "STM32H7 引脚映射速查表：ADC/模拟输入（STM32H7）；适用 STM32H723ZGT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 / STM32H723ZGT6 / STM32CubeH7 v1.12.1 / HAL v1.12.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32H7 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32H7 引脚映射速查表：ADC/模拟输入（STM32H7）（STM32H723ZGT6 · R01-003）
+# STM32H7 引脚映射速查表：ADC/模拟输入（STM32H7）（STM32H723ZGT6）
 
-> **适用型号/版本**：STM32H7（代表型号：STM32H723ZGT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H7（代表型号：STM32H723ZGT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **ADC/模拟输入（STM32H7）**：复用/功能为 按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **ADC/模拟输入（STM32H7）**：复用/功能为按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **串口/总线默认引脚（STM32H7）**（UART TX=PA9（USART1_TX）、RX=PA10（USART1_RX）；I2C SDA=PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）、SCL=PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR）；SPI MOSI=PA7（SPI1_MOSI）、SCK=PA5（SPI1_SCK））：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **PA10** 支持 GPIOA_10 / USART1_RX / TIM1_CH3 / USB_ID（部分）；边界条件：常用调试串口 RX；接 USB-TTL 交叉连接；F4/F7/H7 用 GPIOx_AFR 选择 AF 编号并开相应 AHB/APB 时钟；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PA1**：复用/功能为 GPIOA_1 / ADC1_IN1 / TIM2_CH2 / USART2_RTS；电气与使用约束：模拟/定时器复用；外接 5V 前查数据手册 FT 列；F4/F7/H7 用 GPIOx_AFR 选择 AF 编号并开相应 AHB/APB 时钟。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32H7 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32H7 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-h7-pinout-001](./r01-stm32-h7-pinout-001.md)
+
+---
+
+**上一篇**：[STM32H7 引脚映射速查表：PA6（STM32H750VBT6）](./r01-stm32-h7-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H7 引脚映射速查表：PA13（Nucleo-H743ZI2）](./r01-stm32-h7-pinout-004.md)

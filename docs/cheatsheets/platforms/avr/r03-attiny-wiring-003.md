@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 模块接线速查表：SPI 逻辑分析仪与示波器接线（ATtiny25/45/85 · R03-003）"
-description: "ATtiny 模块接线速查表：SPI 逻辑分析仪与示波器接线；适用 ATtiny25/45/85 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATtiny 模块接线速查表：SPI 逻辑分析仪与示波器接线（ATtiny25/45/85）"
+description: "ATtiny 模块接线速查表：SPI 逻辑分析仪与示波器接线；适用 ATtiny25/45/85 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
   - "series/attiny"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
 series: "attiny"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny25/45/85 / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 模块接线速查表：SPI 逻辑分析仪与示波器接线（ATtiny25/45/85 · R03-003）
+# ATtiny 模块接线速查表：SPI 逻辑分析仪与示波器接线（ATtiny25/45/85）
 
-> **适用型号/版本**：ATtiny（代表：ATtiny25/45/85）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ATtiny（代表：ATtiny25/45/85）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 7. **SPI 逻辑分析仪与示波器接线｜典型模块接线示例**：WS2812 灯带（PB1 软件时序，ATtiny85）、低功耗唤醒按键（PCINT + Power-down）、按键（PB2 上拉 + INT0）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
 8. **SPI 逻辑分析仪与示波器接线｜驱动设置与软件配合**：SPCR = (1 &lt;&lt; SPE) | (1 &lt;&lt; MSTR) | (1 &lt;&lt; SPR0) 与 USISR 配合设置引脚方向/开漏/上下拉/波特率/模式；SS 引脚被设置为输入且被拉低导致主机模式失效（MODF） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI 逻辑分析仪与示波器接线｜时钟/终端/走线约束**：3.3V 从机接 5V AVR 时需电平转换或分压；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI 逻辑分析仪与示波器接线｜多模块冲突规划**：并且运用 旋转编码器 EC11（PB0/PB1 PCINT，资源紧张） 与 PWM 调光 LED（PB0/OC0A） 时列出各自占用引脚/地址/片选/总线实例；复核 USIDR 冲突并分配独立 CS/中断/电源使能。
+10. **SPI 逻辑分析仪与示波器接线｜多模块冲突规划**：并且运用旋转编码器 EC11（PB0/PB1 PCINT，资源紧张） 与 PWM 调光 LED（PB0/OC0A） 时列出各自占用引脚/地址/片选/总线实例；复核 USIDR 冲突并分配独立 CS/中断/电源使能。
 11. **SPI 逻辑分析仪与示波器接线｜测量、抓包与复用复核**：用 avr-size --format=avr --mcu=attiny85 firmware.elf 查明设定，用示波器/逻辑分析仪看 ATtiny85 PB2（SCK/SCL/INT0） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI 逻辑分析仪与示波器接线｜来源与核验边界**：核验日期 2026-12-16；根据 megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列） 与 Microchip ATtiny Silicon Errata（2026-12 核验）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止使用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · R03-003
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · 
  * 主题: SPI 逻辑分析仪与示波器接线 | 适用: ATtiny25/45/85 | USI SPI 示例（按具体 ATtiny 型号） */
 #include <avr/io.h>
 void r03_usi_spi(void) {
@@ -79,7 +77,7 @@ void r03_usi_spi(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ATtiny25/45/85 的「SPI 逻辑分析仪与示波器接线」排查清单查验 ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） 与 SPI 移位寄存器（USI：PB0/PB1/PB2），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ATtiny25/45/85 的「SPI 逻辑分析仪与示波器接线」排查清单查验 ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） 与 SPI 移位寄存器（USI：PB0/PB1/PB2），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_usi_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「SPI 逻辑分析仪与示波器接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ATtiny25/45/85）：围绕「SPI 逻辑分析仪与示波器接线」在 ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） 上搭建最小测试，记录 `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` 的输出，并复核 `DDRB` 的读回值。
-- 任务 B：以 SPI 移位寄存器（USI：PB0/PB1/PB2） 作交叉查验，对照 `PORTB` 与 `ATtiny85 PB1（MISO/OC0B/OC1A/ADC1）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 SPI 移位寄存器（USI：PB0/PB1/PB2） 作交叉查验，对照 `PORTB` 与 `ATtiny85 PB1（MISO/OC0B/OC1A/ADC1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CPOL/CPHA 与从机不一致导致读回 0x00/0xFF」边界场景，按本篇定位步骤排查并用 `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATtiny25/45/85｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ATtiny25/45/85｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ATtiny | ATtiny25/45/85
+#  复核命令单 | ATtiny | ATtiny25/45/85
 # 主题: SPI 逻辑分析仪与示波器接线 | 总线: SPI | 焦点: ATtiny85 PB1（MISO/OC0B/OC1A/ADC1）
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=attiny85 firmware.elf
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATtiny85 PB1（MISO/OC0B/OC1A/ADC1）；SPI 移位寄存器（USI：PB0/PB1/PB2） | ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） / SPI 移位寄存器（USI：PB0/PB1/PB2） 复用与电平核对 | R03-003-P665 |
-| 寄存器与标志 | USIDR / PORTB | 示例地址 0x11；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | R03-003-R989 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T025 |
-| 错误注入与恢复 | SS 引脚被配置为输入且被拉低导致主机模式失效（MODF） | 轮询超时 29 ms；清标志后重试并记录波形 | R03-003-E376 |
-| 复核命令与证据 | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | ATtiny25/45/85；保留日志/抓包/寄存器读回 | R03-003-C752 |
+| 本页引脚组合 | ATtiny85 PB1（MISO/OC0B/OC1A/ADC1）；SPI 移位寄存器（USI：PB0/PB1/PB2） | ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） / SPI 移位寄存器（USI：PB0/PB1/PB2） 复用与电平核对 | |
+| 寄存器与标志 | USIDR / PORTB | 示例地址 0x11；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SS 引脚被配置为输入且被拉低导致主机模式失效（MODF） | 轮询超时 29 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | ATtiny25/45/85；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） → USIDR → SS 引脚被设定为输入且被拉低导致主机模式失效（MODF） → `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-attiny-spi-3309；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x9A 0x93 0xEB 0x37` | SPI 命令/回读字节比对 | R03-003-V640 |
-| V2 | `0x9F 0x73 0x80 0x26 0xFD` | SPI 命令/回读字节比对 | R03-003-V235 |
-| V3 | `0x9F 0x9F 0xC1 0x9A 0x55` | SPI 命令/回读字节比对 | R03-003-V769 |
-| V4 | `0x9F 0x36 0x7B 0x32 0x2E` | SPI 命令/回读字节比对 | R03-003-V414 |
-| V5 | `0x9F 0x45 0x9A 0x43 0xBC` | SPI 命令/回读字节比对 | R03-003-V459 |
-| V6 | `0x9F 0x22 0x41 0x31 0x4B` | SPI 命令/回读字节比对 | R03-003-V752 |
-| V7 | `0x9F 0x0B 0x6E 0xC2 0xD6` | SPI 命令/回读字节比对 | R03-003-V390 |
-| V8 | `0x9F 0x6F 0x64 0xC6 0x0D` | SPI 命令/回读字节比对 | R03-003-V524 |
+| V1 | `0x9F 0x9A 0x93 0xEB 0x37` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x73 0x80 0x26 0xFD` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x9F 0xC1 0x9A 0x55` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x36 0x7B 0x32 0x2E` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x45 0x9A 0x43 0xBC` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x22 0x41 0x31 0x4B` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x0B 0x6E 0xC2 0xD6` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x6F 0x64 0xC6 0x0D` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x11; SPEED=200000; BITRATE=125k; SAMPLE=80; TIMEOUT_MS=29
-echo 'R03-003 spi attiny 573207'
+echo ' spi attiny 573207'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-003 spi attiny 573207'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-attiny-wiring-004.md)
-- [上一轮同类速查表 R02](./r02-attiny-wiring-003.md)
+- [相关速查表：（同系列同表型）](./r03-attiny-wiring-004.md)
+- [上一轮同类速查表](./r02-attiny-wiring-003.md)
+
+---
+
+**上一篇**：[ATtiny 模块接线速查表：SPI 电平转换与串联电阻接线（ATtiny84A](./r03-attiny-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 模块接线速查表：SPI 长线/背板与时钟完整性（ATtiny1616（tinyAV](./r03-attiny-wiring-004.md)

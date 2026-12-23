@@ -1,9 +1,8 @@
 ---
-title: "R07 评测与持续改进：审查 Agent 基准"
-description: "审查 Agent 基准：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07新写", "r07", "eval", "审查 Agent 基准"]
+title: " 评测与持续改进：审查 Agent 基准"
+description: "审查 Agent 基准：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "审查 Agent 基准"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 评测与持续改进：审查 Agent 基准
+# 评测与持续改进：审查 Agent 基准
 
-提醒 tsee16：本页「审查 Agent 基准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N001 记录不符，以官方最新页面为准并登记差异。 落地 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：队列 40 项 | 掩码 0x16F5 / 并发 21 任务，且样本 20 组；重试 5 轮、电压 11.7 V。 围绕「审查 Agent 基准」的 标注一致性 与 兼容接口，落地 tsee16 记录 误报率 6 %，版本 v8.4.6；校验 0x5A26、种子 60531，且超时 246 ms；深度 5 级；并总线 ADC。
+提醒 tsee16：本页「审查 Agent 基准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N001 记录不符，以官方最新页面为准并登记差异。落地 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：队列 40 项 | 掩码 0x16F5 / 并发 21 任务，且样本 20 组；重试 5 轮、电压 11.7 V。围绕「审查 Agent 基准」的标注一致性与兼容接口，落地 tsee16 记录误报率 6 %，版本 v8.4.6；校验 0x5A26、种子 60531，且超时 246 ms；深度 5 级；并总线 ADC。
 
 ## 适用范围与核验口径（tsee16）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「审查 Agent 基准」的 依赖版本 与 证据归档，溯源 tsee16 记录 样本 29 份、偏移 0x0226 | 接口 ADC、种子 85845 / 温度 14 °C / 超时 36 ms。 复核 tsee16 在「审查 Agent 基准」主题下复核 性能基线：偏移 0x033C，功率 561 mW | 校验 0x9499 | 占比 49 %、地址 0x400F6DC4，耗时 480 ms。 围绕「审查 Agent 基准」的 权限范围 与 并发共享状态，核对 tsee16 记录 种子 59478，且总线 UART / 轮次 1 次，接口 ADC、校验 0xF494 | 偏移 0x040A，依赖 34 项 / 误差 115 %。
+围绕「审查 Agent 基准」的依赖版本与证据归档，溯源 tsee16 记录样本 29 份、偏移 0x0226 | 接口 ADC、种子 85845 / 温度 14 °C / 超时 36 ms。复核 tsee16 在「审查 Agent 基准」主题下复核性能基线：偏移 0x033C，功率 561 mW | 校验 0x9499 | 占比 49 %、地址 0x400F6DC4，耗时 480 ms。围绕「审查 Agent 基准」的权限范围与并发共享状态，核对 tsee16 记录种子 59478，且总线 UART / 接口 ADC、校验 0xF494 | 偏移 0x040A，依赖 34 项 / 误差 115 %。
 
 ## 核心要点（8 条）（tsee16）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N001） |
 | `promptfoo eval -c eval_eval-review-agent-benchmark.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N001） |
 
-配置 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：依赖 36 个；并长度 767 byte；地址 0x40035931 / 占比 82 %，用例 39 条。 按 D19-N001 口径，复核 tsee16 对「审查 Agent 基准」给出 阈值 98 %，用例 18 个、电流 542 mA | 偏移 0x02DB，重试 7 次；版本 v2.7.9；补充项 回滚步骤。 围绕「审查 Agent 基准」的 失败注入 与 测试断言，配置 tsee16 记录 种子 49178，占比 21 %；耗时 120 ms，长度 3724 byte / 功率 118 mW、用例 42 个 | 电流 418 mA | 地址 0x400B9DDE。
+配置 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：依赖 36 个；并长度 767 byte；地址 0x40035931 / 占比 82 %，用例 39 条。按 D19-N001 口径，复核 tsee16 对「审查 Agent 基准」给出阈值 98 %，用例 18 个、电流 542 mA | 偏移 0x02DB，重试 7 次；版本 v2.7.9；补充项回滚步骤。围绕「审查 Agent 基准」的失败注入与测试断言，配置 tsee16 记录种子 49178，占比 21 %；耗时 120 ms，长度 3724 byte / 功率 118 mW、用例 42 个 | 电流 418 mA | 地址 0x400B9DDE。
 
 ```yaml
 # 评测配置：审查 Agent 基准（D19-N001）
@@ -145,31 +144,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010A9 / 24 MHz / 179 ms / 3.2 V / 70% / 233 KB / R07-D19 / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010A9 / 24 MHz / 179 ms / 3.2 V / 70% / 233 KB / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tsee16）
 
-按 D19-N001 口径，口径 tsee16 对「审查 Agent 基准」给出 电流 377 mA | 功率 899 mW，重试 6 次；阈值 82 %；并保护率 96 %；补充项 错误路径。 口径 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：队列 30 项；步长 23 B，依赖 15 项、轮次 9 轮；并行号 21 L | 深度 12 级。 拆解 tsee16 检查「审查 Agent 基准」的 保留集 时记录：电压 26.4 V | 偏移 0x05FC；接口 SPI | 误报率 7 %；温度 95 °C；关联命令 promptfoo eval -c r07_eval.yaml。
+按 D19-N001 口径，口径 tsee16 对「审查 Agent 基准」给出电流 377 mA | 功率 899 mW，重试 6 次；阈值 82 %；并保护率 96 %；补充项错误路径。口径 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：队列 30 项；步长 23 B，依赖 15 项；并行号 21 L | 深度 12 级。拆解 tsee16 检查「审查 Agent 基准」的保留集时记录：电压 26.4 V | 偏移 0x05FC；接口 SPI | 误报率 7 %；温度 95 °C；关联命令 promptfoo eval -c r07_eval.yaml。
 
-记录 tsee16 在「审查 Agent 基准」主题下复核 资源释放路径：版本 v7.3.2；地址 0x40092734；长度 3200 byte，误报率 5 %、端口 :8080，轮次 8 次；并偏移 0x03B9。 校准 tsee16 检查「审查 Agent 基准」的 资源释放路径 时记录：地址 0x400AF2FA；并误差 85 ppm，且漏报率 6 %，且步长 7 B，温度 70 °C；关联命令 promptfoo eval -c r07_eval.yaml。 对照 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：种子 34843，且总线 GPIO、行号 651 L，样本 225 批，掩码 0x9347。
+记录 tsee16 在「审查 Agent 基准」主题下复核资源释放路径：版本 v7.3.2；地址 0x40092734；长度 3200 byte，误报率 5 %、端口 :8080，；并偏移 0x03B9。校准 tsee16 检查「审查 Agent 基准」的资源释放路径时记录：地址 0x400AF2FA；并误差 85 ppm，且漏报率 6 %，且步长 7 B，温度 70 °C；关联命令 promptfoo eval -c r07_eval.yaml。对照 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：种子 34843，且总线 GPIO、行号 651 L，样本 225 批，掩码 0x9347。
 
-基线 tsee16 在「审查 Agent 基准」主题下复核 权限审计：接口 DMA | 轮次 3 次；漏报率 6 %，行号 543 L / 掩码 0x8424 | 校验 0x3A2B。 基线 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：版本 v8.8.6 / 偏移 0x0428；端口 /dev/ttyUSB1、校验 0xA242、误差 151 ppm、行号 229 L。 拆解 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：掩码 0x8CD8，覆盖率 74 %；总线 GPIO / 行号 872 L | 占比 43 % | 超时 750 ms，样本 20 组、偏移 0x0712。 落地 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：端口 /dev/ttyACM0；队列 37 项，且温度 36 °C，且深度 11 级；种子 57213，缓冲 197 KB / 轮次 8 轮 / 保护率 97 %。
+基线 tsee16 在「审查 Agent 基准」主题下复核权限审计：接口 DMA |；漏报率 6 %，行号 543 L / 掩码 0x8424 | 校验 0x3A2B。基线 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：版本 v8.8.6 / 偏移 0x0428；端口 /dev/ttyUSB1、校验 0xA242、误差 151 ppm、行号 229 L。拆解 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：掩码 0x8CD8，覆盖率 74 %；总线 GPIO / 行号 872 L | 占比 43 % | 超时 750 ms，样本 20 组、偏移 0x0712。落地 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：端口 /dev/ttyACM0；队列 37 项，且温度 36 °C，且深度 11 级；种子 57213，缓冲 197 KB / 保护率 97 %。
 
 ## 关联阅读（tsee16）
 
-- R07 配套深化页：[r07-deepen-001-eval-review-agent-benchmark.md](r07-deepen-001-eval-review-agent-benchmark.md)
-- 同模块 R07 关联页（D19-N005）：[r07-005-eval-tool-comparison.md](r07-005-eval-tool-comparison.md)
+- 配套深化页：[r07-deepen-001-eval-review-agent-benchmark.md](r07-deepen-001-eval-review-agent-benchmark.md)
+- 同模块关联页（D19-N005）：[r07-005-eval-tool-comparison.md](r07-005-eval-tool-comparison.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tsee16）
 
-对照 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：阈值 63 %，且样本 125 份 | 电流 601 mA；保护率 71 %、超时 500 ms；并总线 I2C，且依赖 3 项。 围绕「审查 Agent 基准」的 评测任务集 与 依赖版本，回归 tsee16 记录 偏移 0x009B；温度 95 °C，样本 221 份、端口 :3000，接口 SDIO，漏报率 9 %。 围绕「审查 Agent 基准」的 审计证据 与 日志字段，复核 tsee16 记录 队列 9 条；误报率 12 %；电流 313 mA；并电压 7.3 V、重试 2 次；接口 PWM。 围绕「审查 Agent 基准」的 输入边界 与 资源释放路径，落地 tsee16 记录 样本 212 份，端口 /dev/ttyUSB1 / 深度 5 层，且误报率 17 %，漏报率 3 %、校验 0x7E24，长度 10 byte；轮次 3 次。
+对照 tsee16（D19-N001）在「审查 Agent 基准」主题下复核：阈值 63 %，且样本 125 份 | 电流 601 mA；保护率 71 %、超时 500 ms；并总线 I2C，且依赖 3 项。围绕「审查 Agent 基准」的评测任务集与依赖版本，回归 tsee16 记录偏移 0x009B；温度 95 °C，样本 221 份、端口 :3000，接口 SDIO，漏报率 9 %。围绕「审查 Agent 基准」的审计证据与日志字段，复核 tsee16 记录队列 9 条；误报率 12 %；电流 313 mA；并电压 7.3 V、重试 2 次；接口 PWM。围绕「审查 Agent 基准」的输入边界与资源释放路径，落地 tsee16 记录样本 212 份，端口 /dev/ttyUSB1 / 深度 5 层，且误报率 17 %，漏报率 3 %、校验 0x7E24，长度 10 byte；。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：升级后再评测—— 失败案例、复现验证与清单](./r06-deepen-010-upgrade-reeval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：误报率评测](./r07-002-eval-false-positive-rate.md)

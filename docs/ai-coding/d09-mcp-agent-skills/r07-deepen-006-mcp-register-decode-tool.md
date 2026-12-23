@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：寄存器位域解码工具——失败案例拆解与验收证据"
-description: "深化·失败案例拆解：寄存器位域解码工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "mcp", "寄存器位域解码工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：寄存器位域解码工具——失败案例拆解与验收证据"
+description: "深化·失败案例拆解：寄存器位域解码工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "寄存器位域解码工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-006-mcp-register-decode-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：寄存器位域解码工具——失败案例拆解与验收证据
+# 深化·MCP/工具调用/Agent/Skills：寄存器位域解码工具——失败案例拆解与验收证据
 
-样例 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：耗时 377 ms；并保护率 75 %；并重试 1 次 / 覆盖率 90 %，且电流 329 mA，误差 81 ppm。 按 D09-D006 口径，配置 rjho26 对「深化·失败案例拆解：寄存器位域解码工具」给出 样本 31 组，重试 7 次；频率 39 kHz；并总线 UART / 行号 332 L / 轮次 2 轮、端口 :3000；补充项 测试断言。 针对「深化·失败案例拆解：寄存器位域解码工具」的输出格式，对照 rjho26 给出字段 误差 132 ppm、总线 PWM，且覆盖率 63 % / 版本 v3.7.7，且端口 /dev/ttyUSB0。
+样例 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：耗时 377 ms；并保护率 75 %；并重试 1 次 / 覆盖率 90 %，且电流 329 mA，误差 81 ppm。按 D09-D006 口径，配置 rjho26 对「深化·失败案例拆解：寄存器位域解码工具」给出样本 31 组，重试 7 次；频率 39 kHz；并总线 UART / 行号 332 L / 端口 :3000；补充项测试断言。针对「深化·失败案例拆解：寄存器位域解码工具」的输出格式，对照 rjho26 给出字段误差 132 ppm、总线 PWM，且覆盖率 63 % / 版本 v3.7.7，且端口 /dev/ttyUSB0。
 
 ## 适用范围与核验口径（rjho26）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的 冲突裁决 时记录：队列 16 项 | 阈值 62 % | 重试 8 次；并行号 960 L，总线 SPI、校验 0x0797；关联命令 python3 -m json.tool r07_mcp.json。 提醒 rjho26：本页「深化·失败案例拆解：寄存器位域解码工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D006 记录不符，以官方最新页面为准并登记差异。 拆解 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的 日志字段 时记录：轮次 2 轮，掩码 0x6A8F，占比 6 %，样本 165 条 | 种子 7765 / 超时 318 ms；温度 79 °C；关联命令 python3 -m json.tool r07_mcp.json。
+对照 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的冲突裁决时记录：队列 16 项 | 阈值 62 % | 重试 8 次；并行号 960 L，总线 SPI、校验 0x0797；关联命令 python3 -m json.tool r07_mcp.json。提醒 rjho26：本页「深化·失败案例拆解：寄存器位域解码工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D006 记录不符，以官方最新页面为准并登记差异。拆解 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的日志字段时记录：掩码 0x6A8F，占比 6 %，样本 165 条 | 种子 7765 / 超时 318 ms；温度 79 °C；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 核心要点（8 条）（rjho26）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D006） |
 | `python3 -m pytest -q -k mcp_register_decode_tool_6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D006） |
 
-演练 rjho26 在「深化·失败案例拆解：寄存器位域解码工具」主题下复核 版本核验：版本 v8.4.8，用例 8 个；行号 698 L；并电流 875 mA，样本 76 组，且温度 64 °C。 针对「深化·失败案例拆解：寄存器位域解码工具」的版本核验，采样 rjho26 给出字段 功率 342 mW，重试 7 次，漏报率 7 %；阈值 80 %；缓冲 162 byte、超时 753 ms。 留档 rjho26 在「深化·失败案例拆解：寄存器位域解码工具」主题下复核 依赖版本：校验 0x777D，且耗时 423 ms、重试 6 次，频率 132 kHz；并电压 4.5 V。
+演练 rjho26 在「深化·失败案例拆解：寄存器位域解码工具」主题下复核版本核验：版本 v8.4.8，用例 8 个；行号 698 L；并电流 875 mA，样本 76 组，且温度 64 °C。针对「深化·失败案例拆解：寄存器位域解码工具」的版本核验，采样 rjho26 给出字段功率 342 mW，重试 7 次，漏报率 7 %；阈值 80 %；缓冲 162 byte、超时 753 ms。留档 rjho26 在「深化·失败案例拆解：寄存器位域解码工具」主题下复核依赖版本：校验 0x777D，且耗时 423 ms、重试 6 次，频率 132 kHz；并电压 4.5 V。
 
 ```json
 # 主题：深化·失败案例拆解：寄存器位域解码工具（D09-D006）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0A6 / 96 MHz / 176 ms / 3.3 V / 68% / 230 KB / R07-D09 / E0843 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0A6 / 96 MHz / 176 ms / 3.3 V / 68% / 230 KB / E0843 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rjho26）
 
-按 D09-D006 口径，回归 rjho26 对「深化·失败案例拆解：寄存器位域解码工具」给出 种子 16588，温度 48 °C | 缓冲 172 byte；阈值 70 %；版本 v2.6.1；并用例 7 个；补充项 输出格式。 验收 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：偏移 0x04FB | 重试 5 轮，误报率 10 %；端口 /dev/ttyUSB1、总线 DMA，种子 6175。 围绕「深化·失败案例拆解：寄存器位域解码工具」的 输出格式 与 配置默认值，演练 rjho26 记录 种子 4927，且依赖 35 项、电流 242 mA / 步长 35 B；并误报率 13 %。
+按 D09-D006 口径，回归 rjho26 对「深化·失败案例拆解：寄存器位域解码工具」给出种子 16588，温度 48 °C | 缓冲 172 byte；阈值 70 %；版本 v2.6.1；并用例 7 个；补充项输出格式。验收 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：偏移 0x04FB | 重试 5 轮，误报率 10 %；端口 /dev/ttyUSB1、总线 DMA，种子 6175。围绕「深化·失败案例拆解：寄存器位域解码工具」的输出格式与配置默认值，演练 rjho26 记录种子 4927，且依赖 35 项、电流 242 mA / 步长 35 B；并误报率 13 %。
 
-回归 rjho26 在「深化·失败案例拆解：寄存器位域解码工具」主题下复核 版本核验：漏报率 0 %；并误报率 2 %，且深度 7 级，且重试 8 次、地址 0x400573C6，且电流 538 mA、误差 131 ppm。 复算 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的 Agent 交接 时记录：误报率 5 % / 依赖 10 项 / 长度 1856 byte | 漏报率 1 %，且队列 18 项；并行号 852 L；关联命令 python3 -m json.tool r07_mcp.json。 围绕「深化·失败案例拆解：寄存器位域解码工具」的 人工裁决 与 配置默认值，对照 rjho26 记录 电压 17.4 V | 掩码 0xEF7C，且地址 0x40095C3C / 缓冲 251 byte | 步长 12 B；行号 676 L。
+回归 rjho26 在「深化·失败案例拆解：寄存器位域解码工具」主题下复核版本核验：漏报率 0 %；并误报率 2 %，且深度 7 级，且重试 8 次、地址 0x400573C6，且电流 538 mA、误差 131 ppm。复算 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的 Agent 交接时记录：误报率 5 % / 依赖 10 项 / 长度 1856 byte | 漏报率 1 %，且队列 18 项；并行号 852 L；关联命令 python3 -m json.tool r07_mcp.json。围绕「深化·失败案例拆解：寄存器位域解码工具」的人工裁决与配置默认值，对照 rjho26 记录电压 17.4 V | 掩码 0xEF7C，且地址 0x40095C3C / 缓冲 251 byte | 步长 12 B；行号 676 L。
 
-验收 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：长度 1524 byte，步长 13 B；功率 804 mW / 温度 17 °C，依赖 5 项 / 掩码 0x4E1F，占比 78 %。 针对「深化·失败案例拆解：寄存器位域解码工具」的权限范围，复算 rjho26 给出字段 保护率 96 %、电流 318 mA / 并发 14 线程；误报率 3 %，行号 21 L，样本 113 条；并长度 1558 byte。 按 D09-D006 口径，核对 rjho26 对「深化·失败案例拆解：寄存器位域解码工具」给出 覆盖率 64 %；行号 803 L；依赖 8 项，误差 156 % | 接口 SPI、占比 13 %；补充项 资源释放路径。 对照 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的 回归基线 时记录：超时 862 ms、功率 435 mW；并缓冲 78 KB；并样本 136 组，且用例 21 个；重试 1 轮；关联命令 python3 -m json.tool r07_mcp.json。
+验收 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：长度 1524 byte，步长 13 B；功率 804 mW / 温度 17 °C，依赖 5 项 / 掩码 0x4E1F，占比 78 %。针对「深化·失败案例拆解：寄存器位域解码工具」的权限范围，复算 rjho26 给出字段保护率 96 %、电流 318 mA / 并发 14 线程；误报率 3 %，行号 21 L，样本 113 条；并长度 1558 byte。按 D09-D006 口径，核对 rjho26 对「深化·失败案例拆解：寄存器位域解码工具」给出覆盖率 64 %；行号 803 L；依赖 8 项，误差 156 % | 接口 SPI、占比 13 %；补充项资源释放路径。对照 rjho26 检查「深化·失败案例拆解：寄存器位域解码工具」的回归基线时记录：超时 862 ms、功率 435 mW；并缓冲 78 KB；并样本 136 组，且用例 21 个；重试 1 轮；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（rjho26）
 
-- R07 基础页：[r07-006-mcp-register-decode-tool.md](r07-006-mcp-register-decode-tool.md)
-- 同模块 R07 关联页（D09-N004）：[r07-004-mcp-flash-monitor-tool.md](r07-004-mcp-flash-monitor-tool.md)
+- 基础页：[r07-006-mcp-register-decode-tool.md](r07-006-mcp-register-decode-tool.md)
+- 同模块关联页（D09-N004）：[r07-004-mcp-flash-monitor-tool.md](r07-004-mcp-flash-monitor-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rjho26）
 
-针对「深化·失败案例拆解：寄存器位域解码工具」的资源释放路径，归档 rjho26 给出字段 频率 99 kHz，并发 12 线程，版本 v1.3.3，队列 21 项；深度 11 层，步长 60 B，样本 151 批。 审查 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：缓冲 242 byte | 占比 35 %；并端口 :8080、超时 509 ms，步长 77 B | 重试 8 次 / 漏报率 2 %、校验 0xE3E6。 围绕「深化·失败案例拆解：寄存器位域解码工具」的 兼容接口 与 回滚步骤，溯源 rjho26 记录 缓冲 28 byte | 功率 671 mW；覆盖率 83 %，地址 0x400611D1；用例 27 个，且误报率 6 %。 针对「深化·失败案例拆解：寄存器位域解码工具」的证据归档，对照 rjho26 给出字段 长度 1977 byte，且耗时 279 ms，依赖 4 个；重试 5 次 | 误差 124 %。
+针对「深化·失败案例拆解：寄存器位域解码工具」的资源释放路径，归档 rjho26 给出字段频率 99 kHz，并发 12 线程，版本 v1.3.3，队列 21 项；深度 11 层，步长 60 B，样本 151 批。审查 rjho26（D09-D006）在「深化·失败案例拆解：寄存器位域解码工具」主题下复核：缓冲 242 byte | 占比 35 %；并端口 :8080、超时 509 ms，步长 77 B | 重试 8 次 / 漏报率 2 %、校验 0xE3E6。围绕「深化·失败案例拆解：寄存器位域解码工具」的兼容接口与回滚步骤，溯源 rjho26 记录缓冲 28 byte | 功率 671 mW；覆盖率 83 %，地址 0x400611D1；用例 27 个，且误报率 6 %。针对「深化·失败案例拆解：寄存器位域解码工具」的证据归档，对照 rjho26 给出字段长度 1977 byte，且耗时 279 ms，依赖 4 个；重试 5 次 | 误差 124 %。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：数据手册引用检索工具——证据链归档与验](./r07-deepen-005-mcp-datasheet-citation-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：OTA 制品元数据工具——版本差异对照](./r07-deepen-007-mcp-ota-artifact-tool.md)

@@ -1,6 +1,6 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ nRF52 引脚映射速查表：多线 SPI 模式对照（ESP32-S3 ↔ nRF52 · R07-006）"
-description: "ESP32-S3 ↔ nRF52 引脚映射速查表：多线 SPI 模式对照；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、双平台对照表与存储差异表、双侧代码、易错边界与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ nRF52 引脚映射速查表：多线 SPI 模式对照（ESP32-S3 ↔ nRF52）"
+description: "ESP32-S3 ↔ nRF52 引脚映射速查表：多线 SPI 模式对照；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、双平台对照表与存储差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-porting"
   - "topic/flash"
   - "flash"
-  - "round/r07"
   - "eeprom"
   - "ota"
   - "partition"
@@ -17,10 +16,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-porting"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "ESP32-S3 (ESP32-S3-WROOM-1 N16R8) ↔ nRF52 (nRF52840-DK) / R07 跨平台"
+applies_to: "ESP32-S3 (ESP32-S3-WROOM-1 N16R8) ↔ nRF52 (nRF52840-DK) / 跨平台"
 sources:
   - "Espressif ESP32-S3 Technical Reference Manual v1.7（SPI Flash/SPI 控制器/eFuse）"
   - "Nordic nRF52840 Product Specification v1.7（NVMC/QSPI/GPREGRET 章节）"
@@ -28,64 +26,64 @@ sources:
   - "nRF5 SDK FDS 文档与 nRF52840-DK 原理图"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-S3 ↔ nRF52 引脚映射速查表：多线 SPI 模式对照（ESP32-S3 ↔ nRF52 · R07-006）
+# 跨平台移植指南+验证清单｜ESP32-S3 ↔ nRF52 引脚映射速查表：多线 SPI 模式对照（ESP32-S3 ↔ nRF52）
 
-> **适用型号/版本**：ESP32-S3 ↔ nRF52（代表：ESP32-S3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-006 ｜ **本页**：R07-006-cross-porting-pinout-flash
+> **适用型号/版本**：ESP32-S3 ↔ nRF52（代表：ESP32-S3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32-S3 ↔ nRF52（本页 R07-006-cross-porting-pinout-flash）
-- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / Cortex-M4F 64 MHz（nRF52840/52833/52832；nRF52810 为 M4 64 MHz）（本页 R07-006-cross-porting-pinout-flash）
-- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / nRF52840 1 MB Flash/256 KB RAM；nRF52832 512 KB/64 KB；nRF52833 512 KB/128 KB；nRF52810 192 KB/24 KB；ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）（本页 R07-006-cross-porting-pinout-flash）
-- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata（本页 R07-006-cross-porting-pinout-flash）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：多线 SPI 模式对照（本页 R07-006-cross-porting-pinout-flash）
-- 能力口径 A：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页（本页 R07-006-cross-porting-pinout-flash）
-- 能力口径 B：片内非易失存储：nRF52840 1 MB / nRF52832 512 KB / nRF52810 192 KB Flash（按型号 4 KB 页）；32-bit 字写入（NVMC WRITE）；4 KB 页擦除（NVMC ERASEPAGE），无独立 EEPROM；页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；外置存储：QSPI 外置 NOR（nRF52840 支持 QSPI；nRF52832/52810 无 QSPI，改用 SPI）（本页 R07-006-cross-porting-pinout-flash）
-- 表型/平台组：引脚映射（cross-platform / cross-porting）（本页 R07-006-cross-porting-pinout-flash）
-- 核验日期：2026-12-17（本页 R07-006-cross-porting-pinout-flash）
-- 本页编号：R07-006-cross-porting-pinout-flash
+- 适用型号：ESP32-S3 ↔ nRF52（本页）
+- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / Cortex-M4F 64 MHz（nRF52840/52833/52832；nRF52810 为 M4 64 MHz）（本页）
+- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / nRF52840 1 MB Flash/256 KB RAM；nRF52832 512 KB/64 KB；nRF52833 512 KB/128 KB；nRF52810 192 KB/24 KB；ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）（本页）
+- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：多线 SPI 模式对照（本页）
+- 能力口径 A：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页（本页）
+- 能力口径 B：片内非易失存储：nRF52840 1 MB / nRF52832 512 KB / nRF52810 192 KB Flash（按型号 4 KB 页）；32-bit 字写入（NVMC WRITE）；4 KB 页擦除（NVMC ERASEPAGE），无独立 EEPROM；页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；外置存储：QSPI 外置 NOR（nRF52840 支持 QSPI；nRF52832/52810 无 QSPI，改用 SPI）（本页）
+- 表型/平台组：引脚映射（cross-platform / cross-porting）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「多线 SPI 模式对照」，本表对照 ESP32-S3 与 nRF52 的 Flash 读写与擦除 差异：ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM），nRF52 侧重 32-bit 字写入（NVMC WRITE）；首先锁定焦点 SPI_MEM_SRAM_CLK 与 NVMC_ERASEPAGE（本表 R07-006-cross-porting-pinout-flash）。
-2. ESP32-S3（ESP32-S3 ↔ nRF52）的 Flash 画像：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 的 Flash 画像：页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；两侧页扇区、擦除命令与写保护策略不可直接照搬（本篇 R07-006-cross-porting-pinout-flash）。
-3. Flash 读写对照：ESP32-S3 运用 esp_flash_read() 并关注 E (log) spi_flash: Detected size larger than the size in the binary image header；nRF52 运用 nrfx_nvmc_bytes_write(addr, data, bytes) 并关注 NRF_ERROR_BUSY（NVMC 正在擦写）；对照两侧寄存器与状态位回读（本表 R07-006-cross-porting-pinout-flash）。
-4. EEPROM/设定存储对照：ESP32-S3 为 NVS 键值分区（默认 0x9000 起）存设定、Wi-Fi 与校准；nRF52 为 EEPROM/设定存储：FDS（Flash Data Storage）或 Zephyr Settings/NVS 以 4 KB 页模拟键值；查验写入周期、掉电双备份与 CRC 校验（本表 R07-006-cross-porting-pinout-flash） 复现向量：偏移 0x05F000，长度 0x4000，标签 EB3995。（本页 R07-006-cross-porting-pinout-flash）。
-5. OTA/升级对照：ESP32-S3 为 双 OTA 槽 ota_0/ota_1 + otadata；nRF52 为 OTA/DFU：MCUboot Bootloader + nrfutil DFU（UART/USB/BLE）；迁移时保留回滚槽并测试校验和与启动标志（本表 R07-006-cross-porting-pinout-flash）。
-6. 分区表/布局对照：ESP32-S3 为 分区表 0x8000，bootloader 0x0（S3 从 0 开始）；nRF52 为 分区表布局：MBR 0x00000、Bootloader 紧随 MBR；逐项对齐偏移、标签与镜像大小（本篇 R07-006-cross-porting-pinout-flash）。
-7. 文件系统对照：ESP32-S3 为 LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；nRF52 为 文件系统：Zephyr LittleFS/FATFS on 外置 QSPI；挂载点、块大小与掉电一致性测试需重跑（本篇 R07-006-cross-porting-pinout-flash） 复现向量：校验 CRC16 0x3B08，模式字 0x34997D88。（本页 R07-006-cross-porting-pinout-flash）。
-8. 寄存器与状态回读：ESP32-S3 优先查 EFUSE_BLK0_RDATA3_REG，nRF52 优先查 NVMC_WRITE（32-bit 字写）；对照 esp_flash_write() 与 nrfx_nvmc_flash_size_get() 的返回值（本表 R07-006-cross-porting-pinout-flash） 复现向量：配置地址 0x17E2，重试 1 次。（本页 R07-006-cross-porting-pinout-flash）。
-9. 可复现命令对照：ESP32-S3 执行 `idf.py partition-table`；nRF52 执行 `west build -b nrf52840dk/nrf52840`；记下两侧输出与版本号（本篇 R07-006-cross-porting-pinout-flash）。
-10. 错误码对照：ESP32-S3 关注 E (log) flash_parts: partition 0 invalid: no bootable app partitions；nRF52 关注 NRF_ERROR_TIMEOUT（NVMC READY 未置位）；优先断电测电平/接线，再按日志或寄存器定位（本篇 R07-006-cross-porting-pinout-flash） 复现向量：超时 1513 ms，块大小 4096 B，标签 EB3995。（本页 R07-006-cross-porting-pinout-flash）。
-11. 接线与引脚对照：ESP32-S3 查验 GPIO33–GPIO37（Octal PSRAM 模组占用）；nRF52 查验 GPIO 普通 IO（外置 SPI Flash 片选与中断）；注意电平、上拉与共地差异（本篇 R07-006-cross-porting-pinout-flash）。
-12. 验收：在 nRF52 侧按「多线 SPI 模式对照」完成 Flash/EEPROM/OTA/分区表/文件系统 最小用例，并与 ESP32-S3 实测对比，记下 ESP32-S3 Technical Reference Manual v1.7 版本与波形/日志（本表 R07-006-cross-porting-pinout-flash）。
+1. 围绕「多线 SPI 模式对照」，本表对照 ESP32-S3 与 nRF52 的 Flash 读写与擦除差异：ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM），nRF52 侧重 32-bit 字写入（NVMC WRITE）；首先锁定焦点 SPI_MEM_SRAM_CLK 与 NVMC_ERASEPAGE（本表）。
+2. ESP32-S3（ESP32-S3 ↔ nRF52）的 Flash 画像：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 的 Flash 画像：页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；两侧页扇区、擦除命令与写保护策略不可直接照搬（本篇）。
+3. Flash 读写对照：ESP32-S3 运用 esp_flash_read 并关注 E (log) spi_flash: Detected size larger than the size in the binary image header；nRF52 运用 nrfx_nvmc_bytes_write(addr, data, bytes) 并关注 NRF_ERROR_BUSY（NVMC 正在擦写）；对照两侧寄存器与状态位回读（本表）。
+4. EEPROM/设定存储对照：ESP32-S3 为 NVS 键值分区（默认 0x9000 起）存设定、Wi-Fi 与校准；nRF52 为 EEPROM/设定存储：FDS（Flash Data Storage）或 Zephyr Settings/NVS 以 4 KB 页模拟键值；查验写入周期、掉电双备份与 CRC 校验（本表） 复现向量：偏移 0x05F000，长度 0x4000，标签 EB3995。（本页）。
+5. OTA/升级对照：ESP32-S3 为双 OTA 槽 ota_0/ota_1 + otadata；nRF52 为 OTA/DFU：MCUboot Bootloader + nrfutil DFU（UART/USB/BLE）；迁移时保留回滚槽并测试校验和与启动标志（本表）。
+6. 分区表/布局对照：ESP32-S3 为分区表 0x8000，bootloader 0x0（S3 从 0 开始）；nRF52 为分区表布局：MBR 0x00000、Bootloader 紧随 MBR；逐项对齐偏移、标签与镜像大小（本篇）。
+7. 文件系统对照：ESP32-S3 为 LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；nRF52 为文件系统：Zephyr LittleFS/FATFS on 外置 QSPI；挂载点、块大小与掉电一致性测试需重跑（本篇） 复现向量：校验 CRC16 0x3B08，模式字 0x34997D88。（本页）。
+8. 寄存器与状态回读：ESP32-S3 优先查 EFUSE_BLK0_RDATA3_REG，nRF52 优先查 NVMC_WRITE（32-bit 字写）；对照 esp_flash_write 与 nrfx_nvmc_flash_size_get 的返回值（本表） 复现向量：配置地址 0x17E2，重试 1 次。（本页）。
+9. 可复现命令对照：ESP32-S3 执行 `idf.py partition-table`；nRF52 执行 `west build -b nrf52840dk/nrf52840`；记下两侧输出与版本号（本篇）。
+10. 错误码对照：ESP32-S3 关注 E (log) flash_parts: partition 0 invalid: no bootable app partitions；nRF52 关注 NRF_ERROR_TIMEOUT（NVMC READY 未置位）；优先断电测电平/接线，再按日志或寄存器定位（本篇） 复现向量：超时 1513 ms，块大小 4096 B，标签 EB3995。（本页）。
+11. 接线与引脚对照：ESP32-S3 查验 GPIO33–GPIO37（Octal PSRAM 模组占用）；nRF52 查验 GPIO 普通 IO（外置 SPI Flash 片选与中断）；注意电平、上拉与共地差异（本篇）。
+12. 验收：在 nRF52 侧按「多线 SPI 模式对照」完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，并与 ESP32-S3 实测对比，记下 ESP32-S3 Technical Reference Manual v1.7 版本与波形/日志（本表）。
 
 ## 对照表
 
 | 对照维度 | ESP32-S3 做法/事实 | nRF52 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| Flash/外部存储引脚 | ESP32-S3：GPIO33–GPIO37（Octal PSRAM 模组占用） | nRF52：GPIO 普通 IO（外置 SPI Flash 片选与中断） | ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 侧重 页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
-| EEPROM/I2C 配置引脚 | ESP32-S3：EFUSE_BLK0_RDATA3_REG | nRF52：NVMC_WRITE（32-bit 字写） | ESP32-S3 侧重 支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；nRF52 侧重 外置存储：QSPI 外置 NOR（nRF52840 支持 QSPI；nRF52832/52810 无 QSPI，改用 SPI）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
-| SD/eMMC/调试接口 | ESP32-S3：GPIO10/GPIO11/GPIO12/GPIO13（SPI2 外接 Flash 常用） | nRF52：SWDIO/SWCLK（SWD 烧录/调试，nRF52-DK 板载 J-Link） | ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 侧重 片内非易失存储：nRF52840 1 MB / nRF52832 512 KB / nRF52810 192 KB Flash（按型号 4 KB 页）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
-| 供电/电平/去耦 | ESP32-S3：GPIO0/GPIO3/GPIO45/GPIO46（strapping，上电电平需注意） | nRF52：QSPI CS/SCK/IO0–IO3（nRF52840 按 DTS pinctrl 分配） | ESP32-S3 侧重 支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；nRF52 侧重 32-bit 字写入（NVMC WRITE）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
-| 测量与验证点 | ESP32-S3：GPIO5/GPIO18/GPIO19/GPIO23（SPI2 外接 W25Q 常用 CS/SCK/MISO/MOSI） | nRF52：P0.xx TWIM I2C SDA/SCL（外接 AT24C EEPROM，4.7k 上拉） | ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 侧重 4 KB 页擦除（NVMC ERASEPAGE），无独立 EEPROM；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
+| Flash/外部存储引脚 | ESP32-S3：GPIO33–GPIO37（Octal PSRAM 模组占用） | nRF52：GPIO 普通 IO（外置 SPI Flash 片选与中断） | ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 侧重页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
+| EEPROM/I2C 配置引脚 | ESP32-S3：EFUSE_BLK0_RDATA3_REG | nRF52：NVMC_WRITE（32-bit 字写） | ESP32-S3 侧重支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；nRF52 侧重外置存储：QSPI 外置 NOR（nRF52840 支持 QSPI；nRF52832/52810 无 QSPI，改用 SPI）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
+| SD/eMMC/调试接口 | ESP32-S3：GPIO10/GPIO11/GPIO12/GPIO13（SPI2 外接 Flash 常用） | nRF52：SWDIO/SWCLK（SWD 烧录/调试，nRF52-DK 板载 J-Link） | ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 侧重片内非易失存储：nRF52840 1 MB / nRF52832 512 KB / nRF52810 192 KB Flash（按型号 4 KB 页）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
+| 供电/电平/去耦 | ESP32-S3：GPIO0/GPIO3/GPIO45/GPIO46（strapping，上电电平需注意） | nRF52：QSPI CS/SCK/IO0–IO3（nRF52840 按 DTS pinctrl 分配） | ESP32-S3 侧重支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；nRF52 侧重 32-bit 字写入（NVMC WRITE）；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
+| 测量与验证点 | ESP32-S3：GPIO5/GPIO18/GPIO19/GPIO23（SPI2 外接 W25Q 常用 CS/SCK/MISO/MOSI） | nRF52：P0.xx TWIM I2C SDA/SCL（外接 AT24C EEPROM，4.7k 上拉） | ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；nRF52 侧重 4 KB 页擦除（NVMC ERASEPAGE），无独立 EEPROM；对照两侧寄存器/命令后再在 nRF52 侧跑最小验证（多线 SPI 模式对照） |
 
 ## Flash/EEPROM/OTA/分区表/文件系统差异对照
 
 | 存储主题维度 | ESP32-S3 事实 | nRF52 事实 | 差异与验证动作 |
 | --- | --- | --- | --- |
-| Flash 读写与擦除 | ESP32-S3：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页 | nRF52：片内非易失存储：nRF52840 1 MB / nRF52832 512 KB / nRF52810 192 KB Flash（按型号 4 KB 页）；32-bit 字写入（NVMC WRITE）；4 KB 页擦除（NVMC ERASEPAGE），无独立 EEPROM；页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；外置存储：QSPI 外置 NOR（nRF52840 支持 QSPI；nRF52832/52810 无 QSPI，改用 SPI） | 把页/扇区大小、擦除命令与写保护策略迁移到目标侧并回读验证（多线 SPI 模式对照，R07-006） |
-| EEPROM/FRAM/NVS 配置 | ESP32-S3：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选 | nRF52：FDS（Flash Data Storage）或 Zephyr Settings/NVS 以 4 KB 页模拟键值；外置 AT24C/FRAM 可选 | 核对配置存储介质、写周期与掉电双备份方案（多线 SPI 模式对照，R07-006） |
-| OTA/DFU/IAP 升级 | ESP32-S3：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入、回滚与签名校验；N16R8 模组需保证 OTA 分区不超过 16 MB Flash 规划 | nRF52：MCUboot Bootloader + nrfutil DFU（UART/USB/BLE）；双 slot（slot0/slot1）+ scratch 交换，镜像签名校验 | 对照升级通道、镜像校验与回滚槽位，先跑一次失败回滚（多线 SPI 模式对照，R07-006） |
-| 分区表与启动布局 | ESP32-S3：分区表 0x8000，bootloader 0x0（S3 从 0 开始）；NVS 0x9000/0x6000、应用 0x10000 起；Octal PSRAM 模组避免把 GPIO33–37 分配给外部存储 | nRF52：MBR 0x00000、Bootloader 紧随 MBR；SoftDevice/应用按链接地址放置；FDS/设置页与数据页分离（按型号 Flash 结尾预留） | 重排分区偏移/标签/大小并同步链接脚本与烧录脚本（多线 SPI 模式对照，R07-006） |
-| 文件系统与掉电一致性 | ESP32-S3：LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载 /littlefs、/sdcard | nRF52：Zephyr LittleFS/FATFS on 外置 QSPI；片内 FDS/Settings/NVS 键值存储 | 确认文件系统类型、挂载点与 fsync+rename 掉电测试（多线 SPI 模式对照，R07-006） |
+| Flash 读写与擦除 | ESP32-S3：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页 | nRF52：片内非易失存储：nRF52840 1 MB / nRF52832 512 KB / nRF52810 192 KB Flash（按型号 4 KB 页）；32-bit 字写入（NVMC WRITE）；4 KB 页擦除（NVMC ERASEPAGE），无独立 EEPROM；页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表）；外置存储：QSPI 外置 NOR（nRF52840 支持 QSPI；nRF52832/52810 无 QSPI，改用 SPI） | 把页/扇区大小、擦除命令与写保护策略迁移到目标侧并回读验证（多线 SPI 模式对照） |
+| EEPROM/FRAM/NVS 配置 | ESP32-S3：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选 | nRF52：FDS（Flash Data Storage）或 Zephyr Settings/NVS 以 4 KB 页模拟键值；外置 AT24C/FRAM 可选 | 核对配置存储介质、写周期与掉电双备份方案（多线 SPI 模式对照） |
+| OTA/DFU/IAP 升级 | ESP32-S3：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入、回滚与签名校验；N16R8 模组需保证 OTA 分区不超过 16 MB Flash 规划 | nRF52：MCUboot Bootloader + nrfutil DFU（UART/USB/BLE）；双 slot（slot0/slot1）+ scratch 交换，镜像签名校验 | 对照升级通道、镜像校验与回滚槽位，先跑一次失败回滚（多线 SPI 模式对照） |
+| 分区表与启动布局 | ESP32-S3：分区表 0x8000，bootloader 0x0（S3 从 0 开始）；NVS 0x9000/0x6000、应用 0x10000 起；Octal PSRAM 模组避免把 GPIO33–37 分配给外部存储 | nRF52：MBR 0x00000、Bootloader 紧随 MBR；SoftDevice/应用按链接地址放置；FDS/设置页与数据页分离（按型号 Flash 结尾预留） | 重排分区偏移/标签/大小并同步链接脚本与烧录脚本（多线 SPI 模式对照） |
+| 文件系统与掉电一致性 | ESP32-S3：LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载 /littlefs、/sdcard | nRF52：Zephyr LittleFS/FATFS on 外置 QSPI；片内 FDS/Settings/NVS 键值存储 | 确认文件系统类型、挂载点与 fsync+rename 掉电测试（多线 SPI 模式对照） |
 
 ## 命令 / 代码片段
 
 ### ESP32-S3 侧片段
 
 ```c
-/* R07-006-esp32-s3-pinout-flash | 多线 SPI 模式对照 */
+/*  | 多线 SPI 模式对照 */
 #include "esp_flash.h"
 void r07_flash_probe(void) {
   uint32_t size = 0;
@@ -98,17 +96,17 @@ void r07_flash_probe(void) {
 ### ESP32-S3 侧片段
 
 ```bash
-# R07-006 | ESP32-S3 | flash | 多线 SPI 模式对照
+#  | ESP32-S3 | flash | 多线 SPI 模式对照
 idf.py partition-table
 idf.py app-flash
-echo "R07-006 verify done"
+echo " verify done"
 
 ```
 
 ### nRF52 侧片段
 
 ```c
-/* R07-006-nrf52-pinout-flash | 多线 SPI 模式对照 */
+/*  | 多线 SPI 模式对照 */
 #include "nrfx_nvmc.h"
 void r07_nvm_step(void) {
   uint32_t addr = 0x3F000UL + (uint32_t)(6 % 4) * 0x1000UL;
@@ -122,53 +120,53 @@ void r07_nvm_step(void) {
 ### nRF52 侧片段
 
 ```bash
-# R07-006 | nRF52 | flash | 多线 SPI 模式对照
+#  | nRF52 | flash | 多线 SPI 模式对照
 west build -b nrf52840dk/nrf52840
 west flash --erase
-echo "R07-006 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ nRF52（ESP32-S3 ↔ nRF52）的「多线 SPI 模式对照」时，把 VDD/GND（1.8–3.6V 供电与去耦） 作为入口、NRF_ERROR_TIMEOUT（NVMC READY 未置位） 作为交叉核对项，按对照表与命令片段做最小存储联调（本篇 R07-006-cross-porting-pinout-flash）。 本页为跨平台对照，涉及 ESP32-S3 与 nRF52；迁移前优先比较两侧 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与电平，再按 5 步复验；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-006 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号 R07-006-cross-porting-pinout-flash）。
+处理 ESP32-S3 ↔ nRF52（ESP32-S3 ↔ nRF52）的「多线 SPI 模式对照」时，把 VDD/GND（1.8–3.6V 供电与去耦） 作为入口、NRF_ERROR_TIMEOUT（NVMC READY 未置位） 作为交叉核对项，按对照表与命令片段做最小存储联调（本篇）。本页为跨平台对照，涉及 ESP32-S3 与 nRF52；迁移前优先比较两侧 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与电平，再按 5 步复验；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- NRF_ERROR_BUSY（NVMC 正在擦写）（本表 R07-006-cross-porting-pinout-flash 观察项）
-- NRF_ERROR_TIMEOUT（NVMC READY 未置位）（本表 R07-006-cross-porting-pinout-flash 观察项）
-- NRF_ERROR_INVALID_ADDR（未按页/字对齐）（本篇 R07-006-cross-porting-pinout-flash 观察项）
-- 设置边界：VDD/GND（1.8–3.6V 供电与去耦） 与 NRF_ERROR_TIMEOUT（NVMC READY 未置位） 不可直接照搬其他型号/版本的分区表、页扇区大小、擦除时间或 OTA 槽位，需按 ESP32-S3 Technical Reference Manual v1.7 对照复位值与保留位（本表 R07-006-cross-porting-pinout-flash）
-- 版本边界：R07-006-cross-porting-pinout-flash 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R07-006-cross-porting-pinout-flash）
+- NRF_ERROR_BUSY（NVMC 正在擦写）（本表观察项）
+- NRF_ERROR_TIMEOUT（NVMC READY 未置位）（本表观察项）
+- NRF_ERROR_INVALID_ADDR（未按页/字对齐）（本篇观察项）
+- 设置边界：VDD/GND（1.8–3.6V 供电与去耦） 与 NRF_ERROR_TIMEOUT（NVMC READY 未置位） 不可直接照搬其他型号/版本的分区表、页扇区大小、擦除时间或 OTA 槽位，需按 ESP32-S3 Technical Reference Manual v1.7 对照复位值与保留位（本表）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32-S3 与 nRF52；迁移前先比较两侧 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与电平，再按 5 步验证；本页 R07-006-cross-porting-pinout-flash 先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
+- 本表为跨平台对照，涉及 ESP32-S3 与 nRF52；迁移前先比较两侧 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与电平，再按 5 步验证；本页先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
 
 ## 从 ESP32-S3 平台迁到 nRF52 平台（5 步）
 
-- 步骤 1（引脚/调试/电平/供电）：核对 ESP32-S3 与 nRF52 的引脚/调试接口/电平/供电，建立引脚对照表，标出 VDD/GND（1.8–3.6V 供电与去耦） 与 NRF_ERROR_TIMEOUT（NVMC READY 未置位） 的目标接口差异（R07-006-cross-porting-pinout-flash）。
-- 步骤 2（存储控制器/寄存器/写保护）：把源侧 NVMC_ERASEPAGE 改写为目标侧对应寄存器，重排页/扇区参数、分区偏移与写保护，并回读验证（R07-006-cross-porting-pinout-flash）。
-- 步骤 3（Flash/EEPROM/OTA API 与命令）：把源侧 nrfx_nvmc_bytes_write(addr, data, bytes) 改写为目标侧 nrfx_nvmc_flash_size_get()，重写擦写/升级/挂载流程与错误恢复（R07-006-cross-porting-pinout-flash）。
-- 步骤 4（工具链/实测/定位）：按目标侧 `west build -b nrf52840dk/nrf52840` 构建/烧录/挂载，用串口日志/逻辑分析仪/示波器验证擦写、升级与掉电恢复（R07-006-cross-porting-pinout-flash）。
-- 步骤 5（回归验收）：依次验证 Flash 擦写校验、EEPROM 配置回读、OTA 失败回滚、分区边界与文件系统掉电一致性，记录 nRF52 版本、实测数据与遗留差异（R07-006-cross-porting-pinout-flash）。
+- 步骤 1（引脚/调试/电平/供电）：核对 ESP32-S3 与 nRF52 的引脚/调试接口/电平/供电，建立引脚对照表，标出 VDD/GND（1.8–3.6V 供电与去耦） 与 NRF_ERROR_TIMEOUT（NVMC READY 未置位） 的目标接口差异。
+- 步骤 2（存储控制器/寄存器/写保护）：把源侧 NVMC_ERASEPAGE 改写为目标侧对应寄存器，重排页/扇区参数、分区偏移与写保护，并回读验证。
+- 步骤 3（Flash/EEPROM/OTA API 与命令）：把源侧 nrfx_nvmc_bytes_write(addr, data, bytes) 改写为目标侧 nrfx_nvmc_flash_size_get，重写擦写/升级/挂载流程与错误恢复。
+- 步骤 4（工具链/实测/定位）：按目标侧 `west build -b nrf52840dk/nrf52840` 构建/烧录/挂载，用串口日志/逻辑分析仪/示波器验证擦写、升级与掉电恢复。
+- 步骤 5（回归验收）：依次验证 Flash 擦写校验、EEPROM 配置回读、OTA 失败回滚、分区边界与文件系统掉电一致性，记录 nRF52 版本、实测数据与遗留差异。
 
-## R07 存储实作任务单（R07-006）
+## 存储实作任务单
 
-- 任务 A（ESP32-S3 ↔ nRF52）：围绕「多线 SPI 模式对照」在 VDD/GND（1.8–3.6V 供电与去耦） 上搭建最小测试，留存 `west flash --erase` 的输出，并回读 `NVMC_CONFIG（REN/WEN/EEN）`（R07-006-cross-porting-pinout-flash）。
-- 任务 B：以 NRF_ERROR_TIMEOUT（NVMC READY 未置位） 作交叉查验，对照 `NVMC_ERASEPAGE` 与 `P0.09/P0.10（NFC 复用引脚，接存储时避开 NFC）` 查验电平/上拉/页扇区参数/写保护状态，记下 R07-006 实测数据与日志（R07-006-cross-porting-pinout-flash）。
-- 任务 C：构造「NRF_ERROR_INVALID_ADDR（未按页/字对齐）」边界场景，按本篇定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志/波形截图（R07-006-cross-porting-pinout-flash）。
-- 验收记下：型号 ESP32-S3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：Flash 读写与擦除（交叉五类存储主题）｜R07-006｜本篇 R07-006-cross-porting-pinout-flash｜核验人/日期：______。
+- 任务 A（ESP32-S3 ↔ nRF52）：围绕「多线 SPI 模式对照」在 VDD/GND（1.8–3.6V 供电与去耦） 上搭建最小测试，留存 `west flash --erase` 的输出，并回读 `NVMC_CONFIG（REN/WEN/EEN）`。
+- 任务 B：以 NRF_ERROR_TIMEOUT（NVMC READY 未置位） 作交叉查验，对照 `NVMC_ERASEPAGE` 与 `P0.09/P0.10（NFC 复用引脚，接存储时避开 NFC）` 查验电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「NRF_ERROR_INVALID_ADDR（未按页/字对齐）」边界场景，按本篇定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 ESP32-S3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：Flash 读写与擦除（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-006 复核命令单 | ESP32-S3 ↔ nRF52 | ESP32-S3 ↔ nRF52
+#  复核命令单 | ESP32-S3 ↔ nRF52 | ESP32-S3 ↔ nRF52
 # 主题: 多线 SPI 模式对照 | 域: Flash 读写与擦除 | 焦点: VDD/GND（1.8–3.6V 供电与去耦）
 # 复现向量: off=0x05F000 len=0x4000 crc=0x3B08 tag=EB3995
 west flash --erase
 nrfutil version
 nrfutil device list
 west build -b nrf52840dk/nrf52840
-echo 'verify R07-006 EB3995 done'
+echo 'verify  EB3995 done'
 ```
 
 ## 存储核对卡与快照
@@ -176,23 +174,23 @@ echo 'verify R07-006 EB3995 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | ESP32-S3 ↔ nRF52 | 按 ESP32-S3 Technical Reference Manual v1.7 核对 |
-| 主题焦点 | Flash 读写与擦除：多线 SPI 模式对照 | 页编号 R07-006-cross-porting-pinout-flash |
+| 主题焦点 | Flash 读写与擦除：多线 SPI 模式对照 | 页编号 |
 | 关键寄存器/接口 | NVMC_ERASEPAGE | 读回 NVMC_WRITE（32-bit 字写） |
 | 关键 API/命令 | nrfx_nvmc_bytes_write(addr, data, bytes) | 对应命令 west build -b nrf52840dk/nrf52840 |
 | 错误码/边界 | NRF_ERROR_BUSY（NVMC 正在擦写） | 复核 NRF_ERROR_TIMEOUT（NVMC READY 未置位） |
-| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17（R07-006-cross-porting-pinout-flash） |
+| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表） | R07-006 快照 1｜R07-006-cross-porting-pinout-flash |
-| EEPROM/NVS 配置存储 | 外置 AT24C/FRAM 可选 | R07-006 快照 2｜R07-006-cross-porting-pinout-flash |
-| OTA/DFU/IAP 固件升级 | OTA/DFU：MCUboot Bootloader + nrfutil DFU（UART/USB/BLE） | R07-006 快照 3｜R07-006-cross-porting-pinout-flash |
-| 分区表与启动布局 | 分区表布局：MBR 0x00000、Bootloader 紧随 MBR | R07-006 快照 4｜R07-006-cross-porting-pinout-flash |
-| 文件系统与掉电一致性 | 文件系统：Zephyr LittleFS/FATFS on 外置 QSPI | R07-006 快照 5｜R07-006-cross-porting-pinout-flash |
+| Flash 读写与擦除 | 页擦除典型 85 ms 级、字写 40 µs 级（按 PS 电气表） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 外置 AT24C/FRAM 可选 | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | OTA/DFU：MCUboot Bootloader + nrfutil DFU（UART/USB/BLE） | 快照 3｜ |
+| 分区表与启动布局 | 分区表布局：MBR 0x00000、Bootloader 紧随 MBR | 快照 4｜ |
+| 文件系统与掉电一致性 | 文件系统：Zephyr LittleFS/FATFS on 外置 QSPI | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x05F000 / 0x4000 | 扇区对齐 0x1000（R07-006-cross-porting-pinout-flash） | 复现标签 EB3995-A |
+| Flash 偏移/长度 | 0x05F000 / 0x4000 | 扇区对齐 0x1000 | 复现标签 EB3995-A |
 | Flash 校验向量 | CRC16 0x3B08 | 模式字 0x34997D88 | 复现标签 EB3995-B |
 | EEPROM/配置地址 | 0x17E2 | 写周期/重试 5 ms | 复现标签 EB3995-C |
 | OTA/槽位参数 | 重试上限 1 次 | 超时 1513 ms | 复现标签 EB3995-D |
@@ -200,11 +198,11 @@ echo 'verify R07-006 EB3995 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 569804c0ee0a333f496de5aa5d2dc3818e67abee5a6e761cdc1db5c0dd536bc4 | 校验 R07-006-cross-porting-pinout-flash 的页面指纹与 R07-006 记录 |
-| 向量指纹 | 52aecaebe02ffaf618e87ad83b6a59604c4726f9375c7099352504cffdf8ee84 | 校验 R07-006-cross-porting-pinout-flash 的向量指纹与 R07-006 记录 |
-| 参数指纹 | f5060fa7c180d2b9f23c86779897970d760165676ddc76f52b78fe0ca350da67 | 校验 R07-006-cross-porting-pinout-flash 的参数指纹与 R07-006 记录 |
-| 命令指纹 | ad968be7d2f307eceb55d7434589bb6fce207e889b1e9285bdca87212a4a8ebf | 校验 R07-006-cross-porting-pinout-flash 的命令指纹与 R07-006 记录 |
-| 来源指纹 | 252a8782f986c2b1086b36c18e1e1e73fbb2decb4676ab65d82a098284694afd | 校验 R07-006-cross-porting-pinout-flash 的来源指纹与 R07-006 记录 |
+| 页面指纹 | 569804c0ee0a333f496de5aa5d2dc3818e67abee5a6e761cdc1db5c0dd536bc4 | 校验的页面指纹与记录 |
+| 向量指纹 | 52aecaebe02ffaf618e87ad83b6a59604c4726f9375c7099352504cffdf8ee84 | 校验的向量指纹与记录 |
+| 参数指纹 | f5060fa7c180d2b9f23c86779897970d760165676ddc76f52b78fe0ca350da67 | 校验的参数指纹与记录 |
+| 命令指纹 | ad968be7d2f307eceb55d7434589bb6fce207e889b1e9285bdca87212a4a8ebf | 校验的命令指纹与记录 |
+| 来源指纹 | 252a8782f986c2b1086b36c18e1e1e73fbb2decb4676ab65d82a098284694afd | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -213,7 +211,7 @@ echo 'verify R07-006 EB3995 done'
 - ESP-IDF v5.5.x Programming Guide：Partition Tables / Over-the-Air Updates / NVS / SPIFFS & LittleFS / SPI Flash
 - nRF5 SDK FDS 文档与 nRF52840-DK 原理图
 
-- 口径说明（R07-006-cross-porting-pinout-flash）：适用 ESP32-S3 ↔ nRF52，主题「多线 SPI 模式对照」，域 Flash 读写与擦除 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S3 ↔ nRF52，主题「多线 SPI 模式对照」，域 Flash 读写与擦除与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -222,5 +220,9 @@ echo 'verify R07-006 EB3995 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-007（同系列同表型）](./r07-cross-porting-pinout-007.md)
-- [上一轮同类速查表 R06](./r06-cross-porting-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r07-cross-porting-pinout-007.md)
+- [上一轮同类速查表](./r06-cross-porting-pinout-006.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ RP2350 引脚映射速查表：LittleFS](./r07-cross-porting-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ nRF5340 引脚映射速查表：ACK 轮询与超](./r07-cross-porting-pinout-007.md)

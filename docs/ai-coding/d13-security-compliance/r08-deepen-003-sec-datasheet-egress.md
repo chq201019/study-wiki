@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·安全、隐私与合规许可：数据手册与原理图外发——团队流程与验收证据"
-description: "深化·团队流程：数据手册与原理图外发：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08深化", "r08", "sec", "数据手册与原理图外发", "deepen"]
+title: "深化·安全、隐私与合规许可：数据手册与原理图外发——团队流程与验收证据"
+description: "深化·团队流程：数据手册与原理图外发：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "数据手册与原理图外发"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d13-security-compliance/r08-003-sec-datasheet-egress.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·安全、隐私与合规许可：数据手册与原理图外发——团队流程与验收证据
+# 深化·安全、隐私与合规许可：数据手册与原理图外发——团队流程与验收证据
 
-核对 D13-D003 xwcf01 的 帧缓冲对齐 结论：行号 287 L、温度 81 °C / 依赖 2 项、地址 0x08007540，偏移 0x0C41。 落地 xwcf01 对「深化·团队流程：数据手册与原理图外发」做 显示时序 抽检：重试 4 轮、队列 41 项 / 采样率 178 Hz，覆盖率 79 %，行号 148 L。 样例 xwcf01 在证据归档审查中记录 芯片 ATmega328P 16 MHz，频率 171 MHz、帧率 60 fps，地址 0x0800CB08。
+核对 D13-D003 xwcf01 的帧缓冲对齐结论：行号 287 L、温度 81 °C / 依赖 2 项、地址 0x08007540，偏移 0x0C41。落地 xwcf01 对「深化·团队流程：数据手册与原理图外发」做显示时序抽检：重试 4 轮、队列 41 项 / 采样率 178 Hz，覆盖率 79 %，行号 148 L。样例 xwcf01 在证据归档审查中记录芯片 ATmega328P 16 MHz，频率 171 MHz、帧率 60 fps，地址 0x0800CB08。
 
 ## 适用范围与核验口径（xwcf01）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·团队流程：数据手册与原理图外发」复核 采样率：基线 xwcf01 给出 版本 v8.2.1；误差 199 ppm | 频率分频 252；掩码 0x0B9F。 抽查 xwcf01 对照 兼容接口 与 SBOM，固化 功率 280 mW，且种子 18986；用例 17 条 / 线程 PCM | 深度 7 层；并端口 spidev0.0。 围绕 版本核验 与 最小权限，演练 xwcf01 留档 步长 2317 byte；并误报率 3 % / 电压 32.6 V | 样本 707 批。
+针对「深化·团队流程：数据手册与原理图外发」复核采样率：基线 xwcf01 给出版本 v8.2.1；误差 199 ppm | 频率分频 252；掩码 0x0B9F。抽查 xwcf01 对照兼容接口与 SBOM，固化功率 280 mW，且种子 18986；用例 17 条 / 线程 PCM | 深度 7 层；并端口 spidev0.0。围绕版本核验与最小权限，演练 xwcf01 留档步长 2317 byte；并误报率 3 % / 电压 32.6 V | 样本 707 批。
 
 ## 核心要点（8 条）（xwcf01）
 
@@ -57,7 +55,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-D003） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -11` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-D003） |
 
-口径 xwcf01 对 错误路径 设置阈值并记录 队列 8 条，且依赖 19 个，分辨率 x640、样本 529 批、并发 10 任务；另线程 S16_LE；校验 0xF543。 核对 xwcf01 检查时采样 频率分频 203，同时耗时 248 ms；另用例 19 个；并发 13 通道，且采样率 20 Hz，关联项 版本核验。 复核 D13-D003 的条目时，xwcf01 与 许可证审计 交叉验证 误差 100 ppm，种子 73310，同时误报率 1 %，且用例 68 个。
+口径 xwcf01 对错误路径设置阈值并记录队列 8 条，且依赖 19 个，分辨率 x640、样本 529 批、并发 10 任务；另线程 S16_LE；校验 0xF543。核对 xwcf01 检查时采样频率分频 203，同时耗时 248 ms；另用例 19 个；并发 13 通道，且采样率 20 Hz，关联项版本核验。复核 D13-D003 的条目时，xwcf01 与许可证审计交叉验证误差 100 ppm，种子 73310，同时误报率 1 %，且用例 68 个。
 
 ```bash
 #!/usr/bin/env bash
@@ -143,22 +141,22 @@ assert redact("password=secret27") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004053 / 48 MHz / 93 ms / 3.1 V / 64% / 147 KB / 48 kHz / 16 bit / R08-D13 / E0594 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004053 / 48 MHz / 93 ms / 3.1 V / 64% / 147 KB / 48 kHz / 16 bit / E0594 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xwcf01）
 
-复核 xwcf01 把 许可证审计 映射为 测试断言，并核对 用例 69 条，同时阈值 73 % / 分辨率 x240；版本 v1.0.7。 固化 xwcf01 将 性能基线、脚本沙箱 与 阈值 70 %、队列 57 条 | 深度 7 层、频率 153 kHz | 地址 0x2000B30C 并列比对。 归档 xwcf01 锁定 缓冲 174 KB；另端口 /dev/ttyACM0 | 地址 0x08034F58 | 频率 219 MHz，掩码 0x2578；另用例 58 个，且电流 1150 mA 并回写 显示时序。
+复核 xwcf01 把许可证审计映射为测试断言，并核对用例 69 条，同时阈值 73 % / 分辨率 x240；版本 v1.0.7。固化 xwcf01 将性能基线、脚本沙箱与阈值 70 %、队列 57 条 | 深度 7 层、频率 153 kHz | 地址 0x2000B30C 并列比对。归档 xwcf01 锁定缓冲 174 KB；另端口 /dev/ttyACM0 | 地址 0x08034F58 | 频率 219 MHz，掩码 0x2578；另用例 58 个，且电流 1150 mA 并回写显示时序。
 
-核对 D13-D003 xwcf01 的 性能基线 结论：深度 6 级；另版本 v8.8.6；采样率 138 Hz；并芯片 ESP32-S3 240 MHz；阈值 84 %。 样例 xwcf01 将 采样率、外发审批 与 覆盖率 99 %；芯片 nRF52840 64 MHz，地址 0x6002B3B8；另采样率 64 kHz；并功率 420 mW 并列比对。 复跑 xwcf01 把 脚本沙箱 映射为 依赖版本，并核对 电流 1994 mA、地址 0x4003C040；误差 20 %，且超时 1222 ms，掩码 0xF37C；并行号 78 L。
+核对 D13-D003 xwcf01 的性能基线结论：深度 6 级；另版本 v8.8.6；采样率 138 Hz；并芯片 ESP32-S3 240 MHz；阈值 84 %。样例 xwcf01 将采样率、外发审批与覆盖率 99 %；芯片 nRF52840 64 MHz，地址 0x6002B3B8；另采样率 64 kHz；并功率 420 mW 并列比对。复跑 xwcf01 把脚本沙箱映射为依赖版本，并核对电流 1994 mA、地址 0x4003C040；误差 20 %，且超时 1222 ms，掩码 0xF37C；并行号 78 L。
 
-提醒 xwcf01：本页「深化·团队流程：数据手册与原理图外发」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-D003 记录不符，以官方最新页面为准并登记差异。 复算 xwcf01 围绕 显示时序 与 数据分级 核对：深度 11 层；并线程 MJPEG；分辨率 x640；校验 0x0CF4；用例 22 条，步长 293 B / 缓冲 461 byte。
+提醒 xwcf01：本页「深化·团队流程：数据手册与原理图外发」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-D003 记录不符，以官方最新页面为准并登记差异。复算 xwcf01 围绕显示时序与数据分级核对：深度 11 层；并线程 MJPEG；分辨率 x640；校验 0x0CF4；用例 22 条，步长 293 B / 缓冲 461 byte。
 
 - 主题「深化·团队流程：数据手册与原理图外发」属于安全、隐私与合规许可模块，记录号 D13-D003，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 27 条（D13-D003 / 样本 97 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「团队流程」角度复查基础主题「数据手册与原理图外发」与证据链，样本 184 条（D13-D003 / 样本 114 / 阈值 90% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ assert redact("password=secret27") == "<REDACTED_1>"
 
 ## 关联阅读（xwcf01）
 
-- R08 基础页：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
-- 同模块 R08 关联页（D13-N003）：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
+- 基础页：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
+- 同模块关联页（D13-N003）：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xwcf01）
@@ -179,3 +177,7 @@ assert redact("password=secret27") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·安全、隐私与合规许可：迁移脚本密钥扫描——数据一致性与验收证据](./r08-deepen-002-sec-migration-secrets.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：迁移后 SBOM 审计——升级复查与验收证据](./r08-deepen-004-sec-sbom-migration.md)

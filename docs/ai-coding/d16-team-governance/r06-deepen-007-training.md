@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：团队培训与能力矩阵——R06 失败案例、复现验证与清单"
-description: "团队培训与能力矩阵：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "training", "deepen"]
+title: "深化：团队流程与治理：团队培训与能力矩阵—— 失败案例、复现验证与清单"
+description: "团队培训与能力矩阵：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "training"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-007-training.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：团队培训与能力矩阵——R06 失败案例、复现验证与清单
+# 团队流程与治理：团队培训与能力矩阵—— 失败案例、复现验证与清单
 
-跟踪 giih78：阈值 95 %，频率 34 kHz，重试 7 轮，功率 332 mW。 配置 giih78：频率 669 kHz；时钟 106 MHz；总线 CAN；重试 5 轮；接口 GPIO；样本 53 组；主题 团队培训与能力矩阵。 口径 giih78：电压 3.1 V，超时 507 ms，阈值 76 %，功率 240 mW，时钟 34 MHz，电流 354 mA。
+跟踪 giih78：阈值 95 %，频率 34 kHz，重试 7 轮，功率 332 mW。配置 giih78：频率 669 kHz；时钟 106 MHz；总线 CAN；重试 5 轮；接口 GPIO；样本 53 组；主题团队培训与能力矩阵。口径 giih78：电压 3.1 V，超时 507 ms，阈值 76 %，功率 240 mW，时钟 34 MHz，电流 354 mA。
 
 ## 适用范围与核验口径（czgxtw）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 giih78：电压 3.0 V；掩码 0x5F52；接口 GPIO；阈值 65 %；样本 68 组。 验收 giih78：温度 24 °C，偏移 0xDDAD，超时 328 ms，接口 SPI。 示例 giih78：时钟 66 MHz、阈值 89 %、重试 3 轮、温度 30 °C、偏移 0xB771。
+记录 giih78：电压 3.0 V；掩码 0x5F52；接口 GPIO；阈值 65 %；样本 68 组。验收 giih78：温度 24 °C，偏移 0xDDAD，超时 328 ms，接口 SPI。示例 giih78：时钟 66 MHz、阈值 89 %、重试 3 轮、温度 30 °C、偏移 0xB771。
 
 ## 核心要点（8 条）（czgxtw）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-007） |
 | `python3 scripts/check_governance.py --module training` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-007） |
 
-对照 giih78：电流 678 mA，时钟 89 MHz，超时 585 ms，频率 294 kHz，电压 3.2 V，步长 25 KB。 样例 giih78：样本 36 条；偏移 0xDDAD；温度 36 °C；时钟 226 MHz；掩码 0xCF85；步长 47 KB。 验收 giih78：重试 1 轮，电压 3.1 V，频率 447 kHz，掩码 0xE03B，接口 ADC，阈值 70 %。
+对照 giih78：电流 678 mA，时钟 89 MHz，超时 585 ms，频率 294 kHz，电压 3.2 V，步长 25 KB。样例 giih78：样本 36 条；偏移 0xDDAD；温度 36 °C；时钟 226 MHz；掩码 0xCF85；步长 47 KB。验收 giih78：重试 1 轮，电压 3.1 V，频率 447 kHz，掩码 0xE03B，接口 ADC，阈值 70 %。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002094 / 32 MHz / 158 ms / 3.3 V / 81% / 212 KB / R06-D16 / E0926 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002094 / 32 MHz / 158 ms / 3.3 V / 81% / 212 KB / E0926 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（czgxtw）
 
-复核 giih78：电压 2.0 V；总线 CAN；频率 758 kHz；重试 2 次；掩码 0xCF85；接口 GPIO。 验收 giih78：时钟 70 MHz，温度 65 °C，电流 157 mA，偏移 0x4A15，总线 SPI。 跟踪 giih78：时钟 234 MHz；总线 UART；电流 838 mA；功率 676 mW；命令 pytest -q。
+复核 giih78：电压 2.0 V；总线 CAN；频率 758 kHz；重试 2 次；掩码 0xCF85；接口 GPIO。验收 giih78：时钟 70 MHz，温度 65 °C，电流 157 mA，偏移 0x4A15，总线 SPI。跟踪 giih78：时钟 234 MHz；总线 UART；电流 838 mA；功率 676 mW；命令 pytest -q。
 
-对照 giih78：步长 45 B、时钟 107 MHz、总线 I2C、超时 454 ms。 归档 giih78：总线 ADC，温度 59 °C，电流 390 mA，偏移 0x4A15。 样例 giih78：电压 3.6 V；频率 66 kHz；总线 DMA；步长 36 B；偏移 0xB771。
+对照 giih78：步长 45 B、时钟 107 MHz、总线 I2C、超时 454 ms。归档 giih78：总线 ADC，温度 59 °C，电流 390 mA，偏移 0x4A15。样例 giih78：电压 3.6 V；频率 66 kHz；总线 DMA；步长 36 B；偏移 0xB771。
 
-复核 giih78：接口 GPIO；功率 720 mW；超时 251 ms；掩码 0xE03B。 验收 giih78：超时 408 ms；重试 8 轮；频率 122 kHz；样本 95 条；温度 32 °C。 验收 giih78：电流 517 mA；电压 2.2 V；重试 3 轮；阈值 77 %；偏移 0xB771。 样例 giih78：阈值 85 %；总线 PWM；功率 494 mW；步长 41 B；频率 747 kHz；时钟 31 MHz。 配置 giih78：偏移 0xA9BF，重试 4 轮，超时 73 ms，总线 GPIO。
+复核 giih78：接口 GPIO；功率 720 mW；超时 251 ms；掩码 0xE03B。验收 giih78：超时 408 ms；重试 8 轮；频率 122 kHz；样本 95 条；温度 32 °C。验收 giih78：电流 517 mA；电压 2.2 V；重试 3 轮；阈值 77 %；偏移 0xB771。样例 giih78：阈值 85 %；总线 PWM；功率 494 mW；步长 41 B；频率 747 kHz；时钟 31 MHz。配置 giih78：偏移 0xA9BF，重试 4 轮，超时 73 ms，总线 GPIO。
 
 ## 关联阅读（czgxtw）
 
-- R06 基础页：[r06-007-training.md](r06-007-training.md)
-- 同模块 R06 关联页（D16-new-002）：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
+- 基础页：[r06-007-training.md](r06-007-training.md)
+- 同模块关联页（D16-new-002）：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（czgxtw）
 
-口径 giih78：重试 7 轮、样本 102 份、总线 CAN、功率 752 mW、电压 3.0 V。 验收 giih78：校验 0x806E；接口 I2C；温度 79 °C；总线 PWM；掩码 0xCF85。 跟踪 giih78：超时 414 ms，阈值 56 %，频率 343 kHz，接口 CAN。 对照 giih78：功率 597 mW；掩码 0x5F52；总线 PWM；电流 728 mA；阈值 80 %。 提醒 giih78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「团队培训与能力矩阵」记录不符以官方最新页面为准。 核对 giih78：记录 D16-deepen-007 的主题为「团队培训与能力矩阵」，命令 pytest -q 的退出码与原始输出需一并归档。
+口径 giih78：重试 7 轮、样本 102 份、总线 CAN、功率 752 mW、电压 3.0 V。验收 giih78：校验 0x806E；接口 I2C；温度 79 °C；总线 PWM；掩码 0xCF85。跟踪 giih78：超时 414 ms，阈值 56 %，频率 343 kHz，接口 CAN。对照 giih78：功率 597 mW；掩码 0x5F52；总线 PWM；电流 728 mA；阈值 80 %。提醒 giih78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「团队培训与能力矩阵」记录不符以官方最新页面为准。核对 giih78：记录 D16-deepen-007 的主题为「团队培训与能力矩阵」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：测试与交付度量—— 失败案例、复现验证与清单](./r06-deepen-006-metrics.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：Definition of Done—— 失败案例、复现验证与清单](./r06-deepen-008-definition-of-done.md)

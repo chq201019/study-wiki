@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析（Raspberry Pi 4B · R02-012）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析（Raspberry Pi 4B）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/rpi"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析（Raspberry Pi 4B · R02-012）
+# 树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析（Raspberry Pi 4B）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位（构建产物大小分析）**：raspi-gpio get 18（旧 Pi）；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **构建产物大小分析｜固件校验、熔丝/选项与回读**：写代码前先锁定 ls /sys/class/pwm/pwmchip0/ 的校验/回读选项；写 duty_cycle 报 EINVAL（period 未设或 duty > period） 高发于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **构建产物大小分析 / 低功耗与功耗测量命令**：注意 SD 卡写入与突然断电保护；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 raspi-gpio get 18（旧 Pi） 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移与复现构建 · 构建产物大小分析**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移与复现构建 · 构建产物大小分析**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验（构建产物大小分析）**：核验日期 2026-12-16；依据 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验） 与 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（构建产物大小分析） | `gpionotify -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils | R02-012 焦点: gpiodetect；接线按板级原理图 |
-| 构建/编译（构建产物大小分析） | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | R02-012 焦点: gpiodetect；接线按板级原理图 |
-| 烧录/下载（构建产物大小分析） | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | R02-012 焦点: gpiodetect；接线按板级原理图 |
-| 调试/寄存器查看（构建产物大小分析） | `dtc -I fs -O dts /proc/device-tree > board.dts` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | R02-012 焦点: gpiodetect；接线按板级原理图 |
-| 日志/产物核验（构建产物大小分析） | `cat /sys/kernel/debug/gpio` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本篇版本） | R02-012 焦点: gpiodetect；接线按板级原理图 |
+| 版本/环境核对（构建产物大小分析） | `gpionotify -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils | 焦点: gpiodetect；接线按板级原理图 |
+| 构建/编译（构建产物大小分析） | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | 焦点: gpiodetect；接线按板级原理图 |
+| 烧录/下载（构建产物大小分析） | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | 焦点: gpiodetect；接线按板级原理图 |
+| 调试/寄存器查看（构建产物大小分析） | `dtc -I fs -O dts /proc/device-tree > board.dts` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | 焦点: gpiodetect；接线按板级原理图 |
+| 日志/产物核验（构建产物大小分析） | `cat /sys/kernel/debug/gpio` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本篇版本） | 焦点: gpiodetect；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · 工具链命令 · 构建产物大小分析（R02-012）
+# 树莓派 3/4/5/Zero · 工具链命令 · 构建产物大小分析（）
 # 适用: Raspberry Pi 4B | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils | 核验: 2026-12-16
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
@@ -74,7 +72,7 @@ dtc -I fs -O dts /proc/device-tree > board.dts
 
 ## 使用与核验建议
 
-本页面向 树莓派 3/4/5/Zero（Raspberry Pi 4B）的「构建产物大小分析」场景，先锁定焦点资源 gpiodetect 与 gpioget -c gpiochip0 17，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向树莓派 3/4/5/Zero（Raspberry Pi 4B）的「构建产物大小分析」场景，先锁定焦点资源 gpiodetect 与 gpioget -c gpiochip0 17，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ dtc -I fs -O dts /proc/device-tree > board.dts
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「构建产物大小分析」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-012）
+## 实作任务单
 
 - 任务 A（Raspberry Pi 4B）：围绕「构建产物大小分析」在 gpiodetect 上搭建最小复验，记录 `gpioinfo` 的输出，并复核 `BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN）` 的读回值。
-- 任务 B：以 gpioget -c gpiochip0 17 作交叉查验，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `watchdog（bcm2835_wdt）` 查验周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 B：以 gpioget -c gpiochip0 17 作交叉查验，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `watchdog（bcm2835_wdt）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect）」边界场景，按本篇定位步骤排查并用 `gpioset -c gpiochip0 17=1` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-012 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
 # 主题: 构建产物大小分析 | 焦点: gpiodetect
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
 raspi-gpio get 18（旧 Pi）
 dtc -I fs -O dts /proc/device-tree > board.dts
-echo 'verify R02-012 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-013（同系列同表型）](./r02-rpi-toolchain-013.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-toolchain-013.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：GPIO/寄存器查看命令（Raspberry P](./r02-rpi-toolchain-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关（Raspberry Pi 3B](./r02-rpi-toolchain-013.md)

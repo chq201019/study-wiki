@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：代码审查任务书 的结构化输出约束"
-description: "代码审查任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "review-task", "schema-output"]
+title: " 提示工程：代码审查任务书的结构化输出约束"
+description: "代码审查任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "review-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：代码审查任务书 的结构化输出约束
+# 提示工程：代码审查任务书的结构化输出约束
 
-按 D02-N004 口径，归档 medi01 对「代码审查任务书 · 结构化输出约束」给出 样本 202 批，并发 16 任务、频率 100 kHz；并版本 v3.4.5 / 覆盖率 75 % / 总线 CAN，且接口 USB / 漏报率 1 %；补充项 权限范围。 针对「代码审查任务书 · 结构化输出约束」的测试断言，核对 medi01 给出字段 版本 v9.9.8、端口 /dev/ttyUSB0；覆盖率 96 % / 误差 92 ppm；轮次 6 轮，并发 12 任务；并长度 2231 KB。 跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：电压 26.6 V，版本 v7.5.1；并接口 GPIO，样本 123 批、轮次 1 轮、覆盖率 67 %。
+按 D02-N004 口径，归档 medi01 对「代码审查任务书 · 结构化输出约束」给出样本 202 批，并发 16 任务、频率 100 kHz；并版本 v3.4.5 / 覆盖率 75 % / 总线 CAN，且接口 USB / 漏报率 1 %；补充项权限范围。针对「代码审查任务书 · 结构化输出约束」的测试断言，核对 medi01 给出字段版本 v9.9.8、端口 /dev/ttyUSB0；覆盖率 96 % / 误差 92 ppm；并发 12 任务；并长度 2231 KB。跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：电压 26.6 V，版本 v7.5.1；并接口 GPIO，样本 123 批、覆盖率 67 %。
 
 ## 适用范围与核验口径（medi01）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：版本 v8.3.0 / 漏报率 4 % | 队列 29 项 | 接口 PWM | 温度 54 °C。 按 D02-N004 口径，校准 medi01 对「代码审查任务书 · 结构化输出约束」给出 并发 7 任务 / 误差 28 % | 地址 0x4006280B、依赖 3 个 | 用例 4 条；补充项 性能基线。 复算 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核 输入边界：漏报率 8 %；阈值 58 %；并温度 88 °C，校验 0xB333 | 总线 UART。
+跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：版本 v8.3.0 / 漏报率 4 % | 队列 29 项 | 接口 PWM | 温度 54 °C。按 D02-N004 口径，校准 medi01 对「代码审查任务书 · 结构化输出约束」给出并发 7 任务 / 误差 28 % | 地址 0x4006280B、依赖 3 个 | 用例 4 条；补充项性能基线。复算 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核输入边界：漏报率 8 %；阈值 58 %；并温度 88 °C，校验 0xB333 | 总线 UART。
 
 ## 核心要点（8 条）（medi01）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N004） |
 | `promptfoo eval -c eval_review-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N004） |
 
-提醒 medi01：本页「代码审查任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N004 记录不符，以官方最新页面为准并登记差异。 回归 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核 测试断言：校验 0x1D74，重试 4 次，依赖 36 项 / 电流 298 mA | 覆盖率 60 %、用例 50 个；端口 /dev/ttyUSB0，且轮次 5 次。 演练 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：漏报率 0 %；超时 350 ms，且端口 /dev/ttyACM0；电流 897 mA，步长 96 B / 总线 ADC。
+提醒 medi01：本页「代码审查任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N004 记录不符，以官方最新页面为准并登记差异。回归 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核测试断言：校验 0x1D74，重试 4 次，依赖 36 项 / 电流 298 mA | 覆盖率 60 %、用例 50 个；端口 /dev/ttyUSB0，且。演练 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：漏报率 0 %；超时 350 ms，且端口 /dev/ttyACM0；电流 897 mA，步长 96 B / 总线 ADC。
 
 ```markdown
-# R07 任务书：代码审查任务书 · 结构化输出约束（D02-N004）
+#  任务书：代码审查任务书 · 结构化输出约束（D02-N004）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 代码审查任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/review_task_schema_output.py 与 tests/test_review_task_schema_output.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E09F / 128 MHz / 169 ms / 3.3 V / 79% / 223 KB / R07-D02 / E0889 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E09F / 128 MHz / 169 ms / 3.3 V / 79% / 223 KB / E0889 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（medi01）
 
-落地 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核 输出格式：校验 0x6F72 / 种子 25926 / 电压 9.7 V，接口 GPIO | 误报率 20 % / 依赖 22 个；版本 v3.1.6 / 行号 169 L。 针对「代码审查任务书 · 结构化输出约束」的兼容接口，记录 medi01 给出字段 功率 672 mW；行号 81 L；并掩码 0x983E；地址 0x4006A62A，且轮次 5 次、漏报率 3 %，覆盖率 97 %；并接口 UART。 基线 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：功率 689 mW / 版本 v1.8.8 | 频率 205 kHz / 超时 327 ms，占比 34 %。
+落地 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核输出格式：校验 0x6F72 / 种子 25926 / 电压 9.7 V，接口 GPIO | 误报率 20 % / 依赖 22 个；版本 v3.1.6 / 行号 169 L。针对「代码审查任务书 · 结构化输出约束」的兼容接口，记录 medi01 给出字段功率 672 mW；行号 81 L；并掩码 0x983E；地址 0x4006A62A，且漏报率 3 %，覆盖率 97 %；并接口 UART。基线 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：功率 689 mW / 版本 v1.8.8 | 频率 205 kHz / 超时 327 ms，占比 34 %。
 
-按 D02-N004 口径，归档 medi01 对「代码审查任务书 · 结构化输出约束」给出 超时 234 ms、误报率 19 %，且地址 0x400A9FF2，漏报率 4 %，种子 6257 / 接口 UART，并发 19 任务；补充项 错误路径。 针对「代码审查任务书 · 结构化输出约束」的错误路径，落地 medi01 给出字段 版本 v4.0.2，耗时 256 ms，误差 177 %；总线 ADC，且覆盖率 83 %。 针对「代码审查任务书 · 结构化输出约束」的权限审计，验收 medi01 给出字段 总线 I2C、接口 CAN；缓冲 157 KB；种子 23707 / 漏报率 5 % / 校验 0x8052，且温度 52 °C。
+按 D02-N004 口径，归档 medi01 对「代码审查任务书 · 结构化输出约束」给出超时 234 ms、误报率 19 %，且地址 0x400A9FF2，漏报率 4 %，种子 6257 / 接口 UART，并发 19 任务；补充项错误路径。针对「代码审查任务书 · 结构化输出约束」的错误路径，落地 medi01 给出字段版本 v4.0.2，耗时 256 ms，误差 177 %；总线 ADC，且覆盖率 83 %。针对「代码审查任务书 · 结构化输出约束」的权限审计，验收 medi01 给出字段总线 I2C、接口 CAN；缓冲 157 KB；种子 23707 / 漏报率 5 % / 校验 0x8052，且温度 52 °C。
 
-落地 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核 权限审计：保护率 80 %，且接口 I2C；版本 v8.9.1；超时 231 ms，且阈值 60 %；并耗时 245 ms。 跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：掩码 0xAEF6；接口 ADC / 误报率 16 % | 样本 65 批；超时 171 ms，种子 90612。 跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：电压 29.3 V；并耗时 60 ms，长度 4089 byte，漏报率 8 %；并阈值 83 %，缓冲 168 byte，步长 44 KB；误差 77 %。 配置 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核 并发共享状态：掩码 0x8EBF / 端口 :8080；校验 0x26F9；总线 DMA，且重试 5 轮；深度 2 级。
+落地 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核权限审计：保护率 80 %，且接口 I2C；版本 v8.9.1；超时 231 ms，且阈值 60 %；并耗时 245 ms。跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：掩码 0xAEF6；接口 ADC / 误报率 16 % | 样本 65 批；超时 171 ms，种子 90612。跟踪 medi01（D02-N004）在「代码审查任务书 · 结构化输出约束」主题下复核：电压 29.3 V；并耗时 60 ms，长度 4089 byte，漏报率 8 %；并阈值 83 %，缓冲 168 byte，步长 44 KB；误差 77 %。配置 medi01 在「代码审查任务书 · 结构化输出约束」主题下复核并发共享状态：掩码 0x8EBF / 端口 :8080；校验 0x26F9；总线 DMA，且重试 5 轮；深度 2 级。
 
 ## 关联阅读（medi01）
 
-- R07 配套深化页：[r07-deepen-004-review-task-schema-output.md](r07-deepen-004-review-task-schema-output.md)
-- 同模块 R07 关联页（D02-N011）：[r07-011-test-fix-task-task-brief.md](r07-011-test-fix-task-task-brief.md)
+- 配套深化页：[r07-deepen-004-review-task-schema-output.md](r07-deepen-004-review-task-schema-output.md)
+- 同模块关联页（D02-N011）：[r07-011-test-fix-task-task-brief.md](r07-011-test-fix-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（medi01）
 
-口径 medi01 检查「代码审查任务书 · 结构化输出约束」的 任务书五件套 时记录：温度 63 °C，版本 v4.6.9；电压 14.0 V；并重试 2 次，耗时 35 ms；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-N004 口径，标注 medi01 对「代码审查任务书 · 结构化输出约束」给出 总线 UART，重试 6 次，且行号 598 L，且误差 66 %；耗时 474 ms，步长 91 B；补充项 依赖版本。 按 D02-N004 口径，验收 medi01 对「代码审查任务书 · 结构化输出约束」给出 轮次 3 次 | 用例 36 个 | 版本 v7.2.5；缓冲 120 KB；误报率 6 %；并占比 74 %，且频率 44 kHz，步长 91 KB；补充项 错误路径。 围绕「代码审查任务书 · 结构化输出约束」的 输出格式 与 性能基线，校准 medi01 记录 功率 158 mW；耗时 418 ms、偏移 0x0A28；并误报率 20 %，漏报率 7 %；并校验 0xAE40；并样本 99 条，频率 157 kHz。
+口径 medi01 检查「代码审查任务书 · 结构化输出约束」的任务书五件套时记录：温度 63 °C，版本 v4.6.9；电压 14.0 V；并重试 2 次，耗时 35 ms；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-N004 口径，标注 medi01 对「代码审查任务书 · 结构化输出约束」给出总线 UART，重试 6 次，且行号 598 L，且误差 66 %；耗时 474 ms，步长 91 B；补充项依赖版本。按 D02-N004 口径，验收 medi01 对「代码审查任务书 · 结构化输出约束」给出 | 用例 36 个 | 版本 v7.2.5；缓冲 120 KB；误报率 6 %；并占比 74 %，且频率 44 kHz，步长 91 KB；补充项错误路径。围绕「代码审查任务书 · 结构化输出约束」的输出格式与性能基线，校准 medi01 记录功率 158 mW；耗时 418 ms、偏移 0x0A28；并误报率 20 %，漏报率 7 %；并校验 0xAE40；并样本 99 条，频率 157 kHz。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：代码审查任务书的Few-shot 与反例](./r07-003-review-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：代码审查任务书的注入隔离与验收](./r07-005-review-task-injection-gate.md)

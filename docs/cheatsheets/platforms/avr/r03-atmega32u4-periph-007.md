@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器（Arduino Micro · R03-007）"
-description: "ATmega32U4 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器（Arduino Micro）"
+description: "ATmega32U4 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/atmega32u4"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega32u4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器（Arduino Micro · R03-007）
+# ATmega32U4 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C DMA 请求与 FIFO 阈值寄存器｜控制与命令寄存器**：TWSR、TWAR；实板测试重点 TWDR 的启停位、模式位与时钟使能；TWBR 按 F_CPU 计算，100 kHz@16 MHz 常用 TWBR=72、TWSR 预分频 0。
 4. **I2C DMA 请求与 FIFO 阈值寄存器｜状态与错误标志**：TWDR、TWCR；SCL 频率超过 400 kHz 或上拉不足；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，以免中断风暴或丢事件。
 5. **I2C DMA 请求与 FIFO 阈值寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；每次操作后查 TWSR 状态码而不是只轮询 TWINT；D12（PD6） 与 D13（PC7/PWM/板载 LED） 的复用编号要在初始化前锁定。
-6. **I2C DMA 请求与 FIFO 阈值寄存器｜中断/DMA/过滤器设置**：TWAMR、TWBR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；Wire.beginTransmission() 与 Wire.endTransmission() 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C DMA 请求与 FIFO 阈值寄存器｜中断/DMA/过滤器设置**：TWAMR、TWBR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；Wire.beginTransmission 与 Wire.endTransmission 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C DMA 请求与 FIFO 阈值寄存器｜四类总线寄存器交叉查验**：同页还需查验 SPI：SPSR；UART：UCSR1C；CAN：CNF2；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C DMA 请求与 FIFO 阈值寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 TWDR 与 TWAMR 核实写入生效。
 9. **I2C DMA 请求与 FIFO 阈值寄存器｜寄存器读回与排错**：用调试器或 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i 读回关键寄存器；TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） 是「I2C DMA 请求与 FIFO 阈值寄存器」高发异常；对照 Microchip ATmega32U4 Datasheet DS40002166 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · R03-007
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · 
  * 主题: I2C DMA 请求与 FIFO 阈值寄存器 | 适用: Arduino Micro | TWI 100 kHz @ 16 MHz（需 4.7k 上拉） */
 #include <avr/io.h>
 void r03_twi_start(void) {
@@ -82,68 +80,68 @@ void r03_twi_start(void) {
 
 ## 使用与核验建议
 
-围绕 ATmega32U4 的「I2C DMA 请求与 FIFO 阈值寄存器」，先在实板或仿真中测试 TWDR，再对照 TWAMR 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ATmega32U4 的「I2C DMA 请求与 FIFO 阈值寄存器」，先在实板或仿真中测试 TWDR，再对照 TWAMR 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足。
 - TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失）。
 - TWSR 状态 0x48：SLA+R 收到 NACK。
-- 复现边界：R03-007 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C DMA 请求与 FIFO 阈值寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（Arduino Micro）：围绕「I2C DMA 请求与 FIFO 阈值寄存器」在 TWDR 上搭建最小测试，记录 `avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i` 的输出，并复核 `TWAR` 的读回值。
-- 任务 B：以 TWAMR 作交叉复核，对照 `TWDR` 与 `D2/PD1 SDA / D3/PD0 SCL（TWI 硬件 I2C，需上拉）` 复核波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 TWAMR 作交叉复核，对照 `TWDR` 与 `D2/PD1 SDA / D3/PD0 SCL（TWI 硬件 I2C，需上拉）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失）」边界场景，按本篇定位步骤排查并用 `arduino-cli compile --fqbn arduino:avr:leonardo` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | ATmega32U4 | Arduino Micro
+#  复核命令单 | ATmega32U4 | Arduino Micro
 # 主题: I2C DMA 请求与 FIFO 阈值寄存器 | 总线: I2C | 焦点: TWDR
 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D2/PD1 SDA / D3/PD0 SCL（TWI 硬件 I2C，需上拉）；D3/SCL（PD0/INT0/PCINT/PWM） | TWDR / TWAMR 复用与电平核对 | R03-007-P892 |
-| 寄存器与标志 | TWCR / TWBR | 示例地址 0x32；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R03-007-R523 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T490 |
-| 错误注入与恢复 | SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-007-E649 |
-| 复核命令与证据 | `arduino-cli compile --fqbn arduino:avr:leonardo` | Arduino Micro；保留日志/抓包/寄存器读回 | R03-007-C484 |
+| 本页引脚组合 | D2/PD1 SDA / D3/PD0 SCL（TWI 硬件 I2C，需上拉）；D3/SCL（PD0/INT0/PCINT/PWM） | TWDR / TWAMR 复用与电平核对 | |
+| 寄存器与标志 | TWCR / TWBR | 示例地址 0x32；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arduino-cli compile --fqbn arduino:avr:leonardo` | Arduino Micro；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：D2/PD1 SDA / D3/PD0 SCL（TWI 硬件 I2C，需上拉） → TWCR → SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足 → `arduino-cli compile --fqbn arduino:avr:leonardo`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-007-atmega32u4-i2c-8167；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x3B 0xDE 0xB0 0xC2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V286 |
-| V2 | `[S] 0x34 0x88 0x3B 0xD9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V841 |
-| V3 | `[S] 0x66 0xE9 0xFF 0xB0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V140 |
-| V4 | `[S] 0x19 0xB3 0x02 0x8E [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V768 |
-| V5 | `[S] 0x1F 0xAE 0x53 0x7E [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V169 |
-| V6 | `[S] 0x2E 0x8C 0x8C 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V021 |
-| V7 | `[S] 0x2D 0xCC 0x08 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V068 |
-| V8 | `[S] 0x1B 0x04 0xA1 0xCD [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V751 |
+| V1 | `[S] 0x3B 0xDE 0xB0 0xC2 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x34 0x88 0x3B 0xD9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x66 0xE9 0xFF 0xB0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x19 0xB3 0x02 0x8E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1F 0xAE 0x53 0x7E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x2E 0x8C 0x8C 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x2D 0xCC 0x08 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x1B 0x04 0xA1 0xCD [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x32; SPEED=200000; BITRATE=250k; SAMPLE=81; TIMEOUT_MS=35
-echo 'R03-007 i2c atmega32u4 698696'
+echo ' i2c atmega32u4 698696'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-007 i2c atmega32u4 698696'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-atmega32u4-periph-008.md)
-- [上一轮同类速查表 R02](./r02-atmega32u4-periph-007.md)
+- [相关速查表：（同系列同表型）](./r03-atmega32u4-periph-008.md)
+- [上一轮同类速查表](./r02-atmega32u4-periph-007.md)
+
+---
+
+**上一篇**：[ATmega32U4 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数（Arduino](./r03-atmega32u4-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（Pro Micro](./r03-atmega32u4-periph-008.md)

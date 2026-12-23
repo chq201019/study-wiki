@@ -1,9 +1,8 @@
 ---
-title: "抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战"
-description: "对 MQTT/TLS 调试任务记录输入/输出/缓存 token 并核算单任务成本；结合 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "新写", "wifi-provision", "topic/wifi"]
+title: "抓包/日志任务的 Token 计量：Wi-Fi 配网实战"
+description: "对 MQTT/TLS 调试任务记录输入/输出/缓存 token 并核算单任务成本；结合 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -14,9 +13,9 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战
+# 抓包/日志任务的 Token 计量：Wi-Fi 配网实战
 
-「抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-001）。 本页按 抓包/日志任务的 Token 计量 组织：验收命令为 `python3 tools/token_ledger.py summarize --since 2026-12-01`，通过标准为「每次调用有 token 明细」，核验日期 2026-12-16；算例口径 种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。
+「抓包/日志任务的 Token 计量：Wi-Fi 配网实战」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-001）。本页按抓包/日志任务的 Token 计量组织：验收命令为 `python3 tools/token_ledger.py summarize --since 2026-12-01`，通过标准为「每次调用有 token 明细」，核验日期 2026-12-16；算例口径种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。
 
 ## 对象、参数与验收锚点：抓包/日志任务的 Token 计量…（D12-new-001）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D12-new-001）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D12-new-001）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D12-new-001）
-- **事实 9：** 对 MQTT/TLS 调试任务记录输入/输出/缓存 token 并核算单任务成本：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D12-new-001）
+- **事实 9：** 对 MQTT/TLS 调试任务记录输入/输出/缓存 token 并核算单任务成本：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D12-new-001）
 - **事实 10：** 种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）（D12-new-001）
 
 ## 工程场景与边界条件：抓包/日志任务的 Token 计量…（D12-new-001）
 
-页面 D12-new-001 以 Wi-Fi STA/AP 配网与断连 为中心，不做范围外改动；主线 抓包/日志任务的 Token 计量，种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。（记录 S2232-0060/1） 若日志或抓包与预期不符，先复核 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 与版本信息，再调整假设（D12-new-001）。（记录 S2232-0060/2）
+页面 D12-new-001 以 Wi-Fi STA/AP 配网与断连为中心，不做范围外改动；主线抓包/日志任务的 Token 计量，种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。（记录 S2232-0060/1） 若日志或抓包与预期不符，先复核 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 与版本信息，再调整假设（D12-new-001）。（记录 S2232-0060/2）
 
-对 D12-new-001 的验收而言，用 tshark 摘要替代整份 pcap，10k 包 pcap 摘要通常可压到 2–6k token。（D12-new-001）；核对通过后登记 S2232-0060。 围绕 D12-new-001，按输入/输出单价与缓存价计算单任务成本，记录模型版本与日期 2026-12-16。（D12-new-001）；该条对应记录编号 S2232-0060。 复核 D12-new-001 时逐字确认：ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D12-new-001）（S2232-0060）。
+对 D12-new-001 的验收而言，用 tshark 摘要替代整份 pcap，10k 包 pcap 摘要通常可压到 2–6k token。（D12-new-001）；核对通过后登记 S2232-0060。围绕 D12-new-001，按输入/输出单价与缓存价计算单任务成本，记录模型版本与日期 2026-12-16。（D12-new-001）；该条对应记录编号 S2232-0060。复核 D12-new-001 时逐字确认：ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D12-new-001）（S2232-0060）。
 
-面向 Wi-Fi STA/AP 配网与断连，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号（补充：见「抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战」）。（D12-new-001）；若偏差超阈值，按 D12-new-001 的步骤回退（S2232-0060）。 面向 Wi-Fi STA/AP 配网与断连 的交叉验证：WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D12-new-001），与 S2232-0060 对应的日志/抓包时间窗一并归档（D12-new-001）。 编号 S2232-0060（D12-new-001）的算例条件：CRC16=0xFF38，帧长 80 B，信号 -72 dBm，重试退避 4 s，预算 1152+432 token（USD 0.000864）。
+面向 Wi-Fi STA/AP 配网与断连，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号（补充：见「抓包/日志任务的 Token 计量：Wi-Fi 配网实战」）。（D12-new-001）；若偏差超阈值，按 D12-new-001 的步骤回退（S2232-0060）。面向 Wi-Fi STA/AP 配网与断连的交叉验证：WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D12-new-001），与 S2232-0060 对应的日志/抓包时间窗一并归档（D12-new-001）。编号 S2232-0060（D12-new-001）的算例条件：CRC16=0xFF38，帧长 80 B，信号 -72 dBm，重试退避 4 s，预算 1152+432 token（USD 0.000864）。
 
-每条结论都对应 ESP-IDF ESP32-S3 Wi-Fi 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D12-new-001）（补充：见「抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战」）。（记录 S2232-0060/3） 最终交付包含：证据包、命令记录、种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 的预算说明、风险清单与验收签字。（记录 S2232-0060/4）
+每条结论都对应 ESP-IDF ESP32-S3 Wi-Fi 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D12-new-001）（补充：见「抓包/日志任务的 Token 计量：Wi-Fi 配网实战」）。（记录 S2232-0060/3） 最终交付包含：证据包、命令记录、种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 的预算说明、风险清单与验收签字。（记录 S2232-0060/4）
 
-现场记录要点：种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）（D12-new-001）；填写时附上 D12-new-001 与编号 S2232-0060。 针对 抓包/日志任务的 Token 计量 的落地：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()；把 D12-new-001 的判定结果写入 S2232-0060。 对 D12-new-001 而言，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器，这是后续判定与回归的依据（S2232-0060）。 示例值核对行（D12-new-001 / S2232-0060）：80 B、CRC16=0xFF38、-72 dBm、退避 4 s、token 1152/432、费用 USD 0.000864。
+现场记录要点：种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）（D12-new-001）；填写时附上 D12-new-001 与编号 S2232-0060。针对抓包/日志任务的 Token 计量的落地：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage；把 D12-new-001 的判定结果写入 S2232-0060。对 D12-new-001 而言，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器，这是后续判定与回归的依据（S2232-0060）。示例值核对行（D12-new-001 / S2232-0060）：80 B、CRC16=0xFF38、-72 dBm、退避 4 s、token 1152/432、费用 USD 0.000864。
 
-本页 D12-new-001 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕 抓包/日志任务的 Token 计量 收集可验证证据，种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。（记录 S2232-0060/5） 示例值核对行（D12-new-001 / S2232-0060）：80 B、CRC16=0xFF38、-72 dBm、退避 4 s、token 1152/432、费用 USD 0.000864。 最终交付包含：证据包、命令记录、种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 的预算说明、风险清单与验收签字。（记录 S2232-0060/6）
+本页 D12-new-001 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕抓包/日志任务的 Token 计量收集可验证证据，种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。（记录 S2232-0060/5） 示例值核对行（D12-new-001 / S2232-0060）：80 B、CRC16=0xFF38、-72 dBm、退避 4 s、token 1152/432、费用 USD 0.000864。最终交付包含：证据包、命令记录、种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 的预算说明、风险清单与验收签字。（记录 S2232-0060/6）
 
-在 D12-new-001 的证据表中补一行：典型故障现象：拿到 IP 后 DNS 解析失败（编号 S2232-0060）。 面向 Wi-Fi STA/AP 配网与断连，日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1；若偏差超阈值，按 D12-new-001 的步骤回退（S2232-0060）。 复核清单第 D12-new-001 项：日志样例：W (3200) wifi:reason 204 handshake timeout（编号 S2232-0060）。
+在 D12-new-001 的证据表中补一行：典型故障现象：拿到 IP 后 DNS 解析失败（编号 S2232-0060）。面向 Wi-Fi STA/AP 配网与断连，日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1；若偏差超阈值，按 D12-new-001 的步骤回退（S2232-0060）。复核清单第 D12-new-001 项：日志样例：W (3200) wifi:reason 204 handshake timeout（编号 S2232-0060）。
 
 ## 方法要点（8 条）（D12-new-001）
 
-1. **范围与完成定义。** 「抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法 抓包/日志任务的 Token 计量，禁止把示例值当实测，任何范围外优化另立任务。 记录 D12-new-001：对象 Wi-Fi STA/AP 配网与断连，方法 抓包/日志任务的 Token 计量，验收命令 `python3 tools/token_ledger.py summarize --since 2026-12-01`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。 本页输入标识 token-metering-mqtt，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。
-3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。 核验口径 D12-new-001：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/token_ledger.py summarize --since 2026-12-01` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D12-new-001：先执行 `python3 tools/token_ledger.py summarize --since 2026-12-01` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D12-new-001）：每次调用有 token 明细；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D12-new-001）：只统计成功调用漏掉重试成本；次级风险 把 pcap 原文塞入上下文。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 记录。 边界记录（D12-new-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D12-new-001）：下次重跑 `python3 tools/token_ledger.py summarize --since 2026-12-01`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「抓包/日志任务的 Token 计量：Wi-Fi 配网实战」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法抓包/日志任务的 Token 计量，禁止把示例值当实测，任何范围外优化另立任务。记录 D12-new-001：对象 Wi-Fi STA/AP 配网与断连，方法抓包/日志任务的 Token 计量，验收命令 `python3 tools/token_ledger.py summarize --since 2026-12-01`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。本页输入标识 token-metering-mqtt，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864）。
+3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。核验口径 D12-new-001：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/token_ledger.py summarize --since 2026-12-01` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D12-new-001：先执行 `python3 tools/token_ledger.py summarize --since 2026-12-01` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D12-new-001）：每次调用有 token 明细；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D12-new-001）：只统计成功调用漏掉重试成本；次级风险把 pcap 原文塞入上下文。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 记录。边界记录（D12-new-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D12-new-001）：下次重跑 `python3 tools/token_ledger.py summarize --since 2026-12-01`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D12-new-001）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 抓包/日志任务的 Token 计量 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-001）（补充：见「抓包/日志任务的 Token 计量：Wi-Fi 配网 R05 实战」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与抓包/日志任务的 Token 计量的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-001）（补充：见「抓包/日志任务的 Token 计量：Wi-Fi 配网实战」）。
 
 ```bash
 python3 tools/token_ledger.py summarize --since 2026-12-01
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D12-new-001）
 
-- **误区 1：** 把「只统计成功调用漏掉重试成本」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-001）。 纠正：把 pcap 原文塞入上下文（记录 D12-new-001）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D12-new-001）。 纠正：不同模型单价混算（记录 D12-new-001）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 把 pcap 原文塞入上下文，必须保留失败输出与 diff（D12-new-001）。 纠正：未标注计价日期（记录 D12-new-001）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 仅作口径说明，上板需仪器与环境记录（D12-new-001）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D12-new-001）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-001）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D12-new-001）。
+- **误区 1：** 把「只统计成功调用漏掉重试成本」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-001）。纠正：把 pcap 原文塞入上下文（记录 D12-new-001）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D12-new-001）。纠正：不同模型单价混算（记录 D12-new-001）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖把 pcap 原文塞入上下文，必须保留失败输出与 diff（D12-new-001）。纠正：未标注计价日期（记录 D12-new-001）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2232 示例：帧长 80 B、CRC16=0xFF38、RSSI -72 dBm、退避 4 s、输入约 1152 token/输出约 432 token（示例单价折算 USD 0.000864） 仅作口径说明，上板需仪器与环境记录（D12-new-001）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D12-new-001）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-001）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D12-new-001）。
 
 ## 验收检查清单（D12-new-001）
 
@@ -157,14 +156,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D12-new-001）
 - [ ] 日志无 reason 201/202 连续刷屏（D12-new-001）
 - [ ] 已保存 `python3 tools/token_ledger.py summarize --since 2026-12-01` 的原始输出、退出码与版本/日期（2026-12-16）（D12-new-001）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D12-new-001）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D12-new-001）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D12-new-001）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D12-new-001）
 
 ## 相关条目（D12-new-001）
 
-- R05 配套深化页：[r05-deepen-001-token-metering-mqtt-egress-offline.md](r05-deepen-001-token-metering-mqtt-egress-offline.md)
-- R05 原位补强原页：[r01-008-quota-team-workflow.md](r01-008-quota-team-workflow.md)
+- 配套深化页：[r05-deepen-001-token-metering-mqtt-egress-offline.md](r05-deepen-001-token-metering-mqtt-egress-offline.md)
 - 同模块关联：[r05-008-model-routing-cost.md](r05-008-model-routing-cost.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D12-new-001）
 
-以下来源用于「抓包/日志任务的 Token 计量：Wi-Fi 配网 R05…」R05 口径核对（记录 D12-new-001），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「抓包/日志任务的 Token 计量：Wi-Fi 配网 …」 口径核对（记录 D12-new-001），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-001）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-001）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-001）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-001）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-001）
+
+---
+
+**上一篇**：[电机编码器与速度环场景下的每项被采纳改动成本——证据链与可追溯性](./r04-deepen-012-cost-per-accepted-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CoAP 与 Thread/Matter 入网场景下的长日志压缩与预算](./r05-002-log-compression-budget.md)

@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 工具链命令速查表：avr-gcc 直接编译（ATmega1284P · R01-007）"
-description: "其他 AVR 工具链命令速查表：avr-gcc 直接编译；适用 ATmega1284P 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：avr-gcc 直接编译（ATmega1284P）"
+description: "其他 AVR 工具链命令速查表：avr-gcc 直接编译；适用 ATmega1284P 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega1284P / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：avr-gcc 直接编译（ATmega1284P · R01-007）
+# 其他 AVR 工具链命令速查表：avr-gcc 直接编译（ATmega1284P）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega1284P）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega1284P）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ arduino-cli core install arduino:avr && arduino-cli core list
 
 ## 使用与核验建议
 
-本表用于 其他 AVR 的「avr-gcc 直接编译」核对：先确认供电/共地与 ATmega1284P 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于其他 AVR 的「avr-gcc 直接编译」核对：先确认供电/共地与 ATmega1284P 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：MCU/主频宏必须正确；注意不同板卡 F_CPU（3.3V 8MHz）。
 - 边界条件：Flash/SRAM 超限检查；EEPROM 单独生成；检查 .data/.bss。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「avr-gcc 直接编译」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「avr-gcc 直接编译」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「avr-gcc 直接编译」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ arduino-cli core install arduino:avr && arduino-cli core list
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-avr-other-toolchain-002](./r01-avr-other-toolchain-002.md)
+
+---
+
+**上一篇**：[其他 AVR 工具链命令速查表：Arduino CLI 上传（ATmega16/32](./r01-avr-other-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 工具链命令速查表：烧录 bootloader（ATmega4809 (megaAV](./r01-avr-other-toolchain-008.md)

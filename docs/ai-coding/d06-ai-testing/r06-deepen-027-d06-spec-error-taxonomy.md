@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·错误码分类 的 AI 生成测试审查与失败修复——错误码未覆盖"
-description: "规格驱动测试设计·错误码分类 的测试审查与失败修复（错误码未覆盖）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·错误码分类的 AI 生成测试审查与失败修复——错误码未覆盖"
+description: "规格驱动测试设计·错误码分类的测试审查与失败修复（错误码未覆盖）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-027-d06-spec-error-taxonomy.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest --junitxml=reports/spec.xml"
@@ -20,9 +18,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·错误码分类 的 AI 生成测试审查与失败修复——错误码未覆盖
+# 规格驱动测试设计·错误码分类的 AI 生成测试审查与失败修复——错误码未覆盖
 
-口径 oibh67：超时 82 ms；时钟 171 MHz；接口 CAN；功率 323 mW。 对照 oibh67：样本 16 份；超时 439 ms；掩码 0x4A7E；校验 0xC0C0；接口 CAN；主题 规格驱动测试设计·错误码分类 的测试审查与失败修复错误码未覆盖。 记录 oibh67：掩码 0x6651，阈值 91 %，时钟 114 MHz，超时 488 ms。
+口径 oibh67：超时 82 ms；时钟 171 MHz；接口 CAN；功率 323 mW。对照 oibh67：样本 16 份；超时 439 ms；掩码 0x4A7E；校验 0xC0C0；接口 CAN；主题规格驱动测试设计·错误码分类的测试审查与失败修复错误码未覆盖。记录 oibh67：掩码 0x6651，阈值 91 %，时钟 114 MHz，超时 488 ms。
 
 ## 适用范围与核验口径（jhwnwf）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 oibh67：总线 I2C，阈值 77 %，步长 23 KB，重试 2 次。 配置 oibh67：样本 109 组，总线 ADC，偏移 0x8DB1，步长 26 KB，超时 354 ms，校验 0x2278。 归档 oibh67：温度 56 °C；重试 3 次；偏移 0x8DB1；阈值 57 %；接口 UART；时钟 135 MHz。
+跟踪 oibh67：总线 I2C，阈值 77 %，步长 23 KB，重试 2 次。配置 oibh67：样本 109 组，总线 ADC，偏移 0x8DB1，步长 26 KB，超时 354 ms，校验 0x2278。归档 oibh67：温度 56 °C；重试 3 次；偏移 0x8DB1；阈值 57 %；接口 UART；时钟 135 MHz。
 
 ## 核心要点（8 条）（jhwnwf）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-027） |
 | `pytest -q -k error_taxonomy --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-027） |
 
-示例 oibh67：超时 311 ms；阈值 95 %；频率 579 kHz；总线 UART；电流 665 mA。 跟踪 oibh67：掩码 0x6651，样本 94 份，温度 25 °C，电压 3.5 V。 复核 oibh67：功率 259 mW，步长 5 B，阈值 84 %，电流 815 mA，掩码 0xFCD9，温度 73 °C。
+示例 oibh67：超时 311 ms；阈值 95 %；频率 579 kHz；总线 UART；电流 665 mA。跟踪 oibh67：掩码 0x6651，样本 94 份，温度 25 °C，电压 3.5 V。复核 oibh67：功率 259 mW，步长 5 B，阈值 84 %，电流 815 mA，掩码 0xFCD9，温度 73 °C。
 
 ```python
 # AI 生成测试审查与修复（错误码分类，问题：错误码未覆盖）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=61%, record=D06-deepen-027"
 
 ## 可核验事实清单（10 条）（jhwnwf）
 
-- **事实 1：** 记录 D06-deepen-027：错误码分类 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --junitxml=reports/spec.xml`（0x00AB / 201 ms / 2.3 V / GPIO / E0123 / 核验日期：2026-12-17）（D06-deepen-027）
+- **事实 1：** 记录 D06-deepen-027：错误码分类使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --junitxml=reports/spec.xml`（0x00AB / 201 ms / 2.3 V / GPIO / E0123 / 核验日期：2026-12-17）（D06-deepen-027）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「错误码分类」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x088B / 214 ms / 2.4 V / ADC / E0126 / 核验日期：2026-12-17）（D06-deepen-027）
 - **事实 3：** 失败模式：AI 生成测试出现「错误码未覆盖」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0F43 / 227 ms / 2.5 V / UART / E0129 / 核验日期：2026-12-17）（D06-deepen-027）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x010A / 240 ms / 2.6 V / CAN / E0132 / 核验日期：2026-12-17）（D06-deepen-027）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=61%, record=D06-deepen-027"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000602E / 64 MHz / 56 ms / 3.3 V / 94% / 110 KB / R06-D06 / E0344 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000602E / 64 MHz / 56 ms / 3.3 V / 94% / 110 KB / E0344 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jhwnwf）
 
-口径 oibh67：温度 89 °C、掩码 0x88DB、阈值 93 %、偏移 0x8EE5、电流 895 mA。 跟踪 oibh67：温度 42 °C、接口 GPIO、偏移 0x8DB1、超时 474 ms、阈值 74 %。 归档 oibh67：频率 788 kHz，校验 0x7BEE，超时 122 ms，重试 2 轮，步长 15 B；命令 pytest --junitxml=reports/spec.xml。
+口径 oibh67：温度 89 °C、掩码 0x88DB、阈值 93 %、偏移 0x8EE5、电流 895 mA。跟踪 oibh67：温度 42 °C、接口 GPIO、偏移 0x8DB1、超时 474 ms、阈值 74 %。归档 oibh67：频率 788 kHz，校验 0x7BEE，超时 122 ms，重试 2 轮，步长 15 B；命令 pytest --junitxml=reports/spec.xml。
 
-基线 oibh67：偏移 0xCD23；频率 316 kHz；超时 486 ms；温度 93 °C；重试 6 次。 配置 oibh67：接口 DMA；电流 331 mA；电压 1.9 V；频率 573 kHz。 基线 oibh67：总线 UART；步长 5 B；电流 323 mA；样本 67 条；电压 2.9 V。
+基线 oibh67：偏移 0xCD23；频率 316 kHz；超时 486 ms；温度 93 °C；重试 6 次。配置 oibh67：接口 DMA；电流 331 mA；电压 1.9 V；频率 573 kHz。基线 oibh67：总线 UART；步长 5 B；电流 323 mA；样本 67 条；电压 2.9 V。
 
-核对 oibh67：频率 785 kHz，掩码 0x88DB，校验 0x52EC，重试 3 次，偏移 0xADC4，时钟 110 MHz。 对照 oibh67：接口 SPI、温度 87 °C、功率 726 mW、步长 61 KB。 基线 oibh67：频率 478 kHz，电流 141 mA，电压 3.0 V，重试 8 轮，功率 870 mW，接口 UART。 核对 oibh67：偏移 0xCD23、接口 UART、功率 57 mW、重试 3 次、电流 125 mA。 样例 oibh67：超时 95 ms，偏移 0xDD97，阈值 64 %，电压 2.4 V，电流 391 mA。
+核对 oibh67：频率 785 kHz，掩码 0x88DB，校验 0x52EC，重试 3 次，偏移 0xADC4，时钟 110 MHz。对照 oibh67：接口 SPI、温度 87 °C、功率 726 mW、步长 61 KB。基线 oibh67：频率 478 kHz，电流 141 mA，电压 3.0 V，重试 8 轮，功率 870 mW，接口 UART。核对 oibh67：偏移 0xCD23、接口 UART、功率 57 mW、重试 3 次、电流 125 mA。样例 oibh67：超时 95 ms，偏移 0xDD97，阈值 64 %，电压 2.4 V，电流 391 mA。
 
 ## 关联阅读（jhwnwf）
 
-- R06 基础页：[r06-027-d06-spec-error-taxonomy.md](r06-027-d06-spec-error-taxonomy.md)
-- 同模块 R06 关联页（D06-new-032）：[r06-032-d06-boundary-signed-min.md](r06-032-d06-boundary-signed-min.md)
+- 基础页：[r06-027-d06-spec-error-taxonomy.md](r06-027-d06-spec-error-taxonomy.md)
+- 同模块关联页（D06-new-032）：[r06-032-d06-boundary-signed-min.md](r06-032-d06-boundary-signed-min.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jhwnwf）
 
-跟踪 oibh67：样本 84 份，电流 665 mA，接口 ADC，校验 0xC0C0。 基线 oibh67：电压 3.1 V、超时 92 ms、频率 128 kHz、校验 0xC0C0、电流 578 mA。 复核 oibh67：样本 32 条；电流 362 mA；阈值 57 %；总线 SPI；频率 509 kHz。 配置 oibh67：总线 ADC；校验 0x7BEE；功率 599 mW；阈值 86 %；重试 3 轮。 提醒 oibh67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·错误码分类 的测试审查与失败修复错误码未覆盖」记录不符以官方最新页面为准。 核对 oibh67：记录 D06-deepen-027 的主题为「规格驱动测试设计·错误码分类 的测试审查与失败修复错误码未覆盖」，命令 pytest --junitxml=reports/spec.xml 的退出码与原始输出需一并归档。
+跟踪 oibh67：样本 84 份，电流 665 mA，接口 ADC，校验 0xC0C0。基线 oibh67：电压 3.1 V、超时 92 ms、频率 128 kHz、校验 0xC0C0、电流 578 mA。复核 oibh67：样本 32 条；电流 362 mA；阈值 57 %；总线 SPI；频率 509 kHz。配置 oibh67：总线 ADC；校验 0x7BEE；功率 599 mW；阈值 86 %；重试 3 轮。提醒 oibh67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·错误码分类的测试审查与失败修复错误码未覆盖」记录不符以官方最新页面为准。核对 oibh67：记录 D06-deepen-027 的主题为「规格驱动测试设计·错误码分类的测试审查与失败修复错误码未覆盖」，命令 pytest --junitxml=reports/spec.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·CLI 退出码的 AI 生成测试审查与失败修复——契约版本未锁](./r06-deepen-026-d06-spec-cli-exit-codes.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·时序预算的 AI 生成测试审查与失败修复——非功能缺测](./r06-deepen-028-d06-spec-timing-budget.md)

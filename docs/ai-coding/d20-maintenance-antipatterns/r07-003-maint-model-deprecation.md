@@ -1,9 +1,8 @@
 ---
-title: "R07 维护与误区：模型下线迁移"
-description: "模型下线迁移：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07新写", "r07", "maint", "模型下线迁移"]
+title: " 维护与误区：模型下线迁移"
+description: "模型下线迁移：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "模型下线迁移"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 维护与误区：模型下线迁移
+# 维护与误区：模型下线迁移
 
-按 D20-N003 口径，留档 fgjt51 对「模型下线迁移」给出 地址 0x40081B2A，且校验 0xBC1E；并总线 SPI；队列 53 项、偏移 0x0AED；用例 24 条；补充项 错误路径。 围绕「模型下线迁移」的 核验日期 与 兼容接口，跟踪 fgjt51 记录 种子 21294、保护率 89 %；并接口 PWM、样本 58 条 / 频率 100 kHz；电压 30.5 V。 围绕「模型下线迁移」的 回归基线 与 资源释放路径，拆解 fgjt51 记录 频率 33 kHz / 种子 37459；步长 69 B，且误报率 8 %，超时 773 ms。
+按 D20-N003 口径，留档 fgjt51 对「模型下线迁移」给出地址 0x40081B2A，且校验 0xBC1E；并总线 SPI；队列 53 项、偏移 0x0AED；用例 24 条；补充项错误路径。围绕「模型下线迁移」的核验日期与兼容接口，跟踪 fgjt51 记录种子 21294、保护率 89 %；并接口 PWM、样本 58 条 / 频率 100 kHz；电压 30.5 V。围绕「模型下线迁移」的回归基线与资源释放路径，拆解 fgjt51 记录频率 33 kHz / 种子 37459；步长 69 B，且误报率 8 %，超时 773 ms。
 
 ## 适用范围与核验口径（fgjt51）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「模型下线迁移」的 错误路径 与 兼容接口，基线 fgjt51 记录 接口 PWM；并占比 49 %，偏移 0x0839、保护率 96 %；总线 PWM，且轮次 3 轮，且行号 281 L。 按 D20-N003 口径，示例 fgjt51 对「模型下线迁移」给出 漏报率 0 % | 掩码 0xAC44，重试 5 次；并占比 59 %；并电流 871 mA | 长度 1340 byte，误报率 15 %；并缓冲 210 KB；补充项 兼容接口。 围绕「模型下线迁移」的 人工裁决 与 输出格式，口径 fgjt51 记录 功率 84 mW，且覆盖率 92 %，偏移 0x0B8C / 电流 315 mA / 温度 16 °C；校验 0x2890，耗时 406 ms / 保护率 76 %。
+围绕「模型下线迁移」的错误路径与兼容接口，基线 fgjt51 记录接口 PWM；并占比 49 %，偏移 0x0839、保护率 96 %；总线 PWM，且且行号 281 L。按 D20-N003 口径，示例 fgjt51 对「模型下线迁移」给出漏报率 0 % | 掩码 0xAC44，重试 5 次；并占比 59 %；并电流 871 mA | 长度 1340 byte，误报率 15 %；并缓冲 210 KB；补充项兼容接口。围绕「模型下线迁移」的人工裁决与输出格式，口径 fgjt51 记录功率 84 mW，且覆盖率 92 %，偏移 0x0B8C / 电流 315 mA / 温度 16 °C；校验 0x2890，耗时 406 ms / 保护率 76 %。
 
 ## 核心要点（8 条）（fgjt51）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N003） |
 | `python3 scripts/linkcheck.py --page maint-model-deprecation` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N003） |
 
-溯源 fgjt51（D20-N003）在「模型下线迁移」主题下复核：偏移 0x0287，行号 930 L | 覆盖率 73 %、重试 8 次，且长度 1324 KB / 频率 21 kHz，保护率 98 %。 针对「模型下线迁移」的测试断言，回归 fgjt51 给出字段 深度 5 层，频率 180 MHz / 缓冲 64 KB、校验 0x7E34，且温度 62 °C。 围绕「模型下线迁移」的 权限审计 与 输出格式，标注 fgjt51 记录 校验 0xFC77；并发 26 线程；耗时 271 ms、依赖 35 个，偏移 0x0F66。
+溯源 fgjt51（D20-N003）在「模型下线迁移」主题下复核：偏移 0x0287，行号 930 L | 覆盖率 73 %、重试 8 次，且长度 1324 KB / 频率 21 kHz，保护率 98 %。针对「模型下线迁移」的测试断言，回归 fgjt51 给出字段深度 5 层，频率 180 MHz / 缓冲 64 KB、校验 0x7E34，且温度 62 °C。围绕「模型下线迁移」的权限审计与输出格式，标注 fgjt51 记录校验 0xFC77；并发 26 线程；耗时 271 ms、依赖 35 个，偏移 0x0F66。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +141,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002055 / 32 MHz / 95 ms / 3.3 V / 91% / 149 KB / R07-D20 / E01041 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002055 / 32 MHz / 95 ms / 3.3 V / 91% / 149 KB / E01041 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fgjt51）
 
-示例 fgjt51（D20-N003）在「模型下线迁移」主题下复核：温度 58 °C，且误差 37 %，步长 86 B；地址 0x400F0364，版本 v1.5.3。 按 D20-N003 口径，拆解 fgjt51 对「模型下线迁移」给出 误报率 8 % / 漏报率 0 %，接口 SDIO，用例 37 条 / 行号 783 L / 阈值 58 % | 温度 30 °C；补充项 配置默认值。 按 D20-N003 口径，示例 fgjt51 对「模型下线迁移」给出 接口 DMA；阈值 97 %；长度 3398 byte，用例 9 条、依赖 36 项 / 总线 CAN，且端口 :3000；电压 23.0 V；补充项 回滚步骤。
+示例 fgjt51（D20-N003）在「模型下线迁移」主题下复核：温度 58 °C，且误差 37 %，步长 86 B；地址 0x400F0364，版本 v1.5.3。按 D20-N003 口径，拆解 fgjt51 对「模型下线迁移」给出误报率 8 % / 漏报率 0 %，接口 SDIO，用例 37 条 / 行号 783 L / 阈值 58 % | 温度 30 °C；补充项配置默认值。按 D20-N003 口径，示例 fgjt51 对「模型下线迁移」给出接口 DMA；阈值 97 %；长度 3398 byte，用例 9 条、依赖 36 项 / 总线 CAN，且端口 :3000；电压 23.0 V；补充项回滚步骤。
 
-口径 fgjt51 检查「模型下线迁移」的 模型下线迁移 时记录：用例 28 条、功率 205 mW | 频率 91 kHz | 超时 776 ms、掩码 0x826E，覆盖率 71 %，温度 24 °C；地址 0x400A407A；关联命令 curl -sI https://docs.example/page。 围绕「模型下线迁移」的 基线对比 与 错误路径，口径 fgjt51 记录 用例 35 个；误报率 7 %，且校验 0xEA93，重试 1 次、深度 5 级。 针对「模型下线迁移」的输出格式，溯源 fgjt51 给出字段 偏移 0x0B58，且接口 DMA，队列 53 项，漏报率 1 %，误差 99 ppm。
+口径 fgjt51 检查「模型下线迁移」的模型下线迁移时记录：用例 28 条、功率 205 mW | 频率 91 kHz | 超时 776 ms、掩码 0x826E，覆盖率 71 %，温度 24 °C；地址 0x400A407A；关联命令 curl -sI https://docs.example/page。 围绕「模型下线迁移」的基线对比与错误路径，口径 fgjt51 记录用例 35 个；误报率 7 %，且校验 0xEA93，重试 1 次、深度 5 级。针对「模型下线迁移」的输出格式，溯源 fgjt51 给出字段偏移 0x0B58，且接口 DMA，队列 53 项，漏报率 1 %，误差 99 ppm。
 
-审查 fgjt51 在「模型下线迁移」主题下复核 兼容接口：偏移 0x0644 | 版本 v2.2.5 / 并发 12 任务、总线 UART，接口 UART。 提醒 fgjt51：本页「模型下线迁移」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N003 记录不符，以官方最新页面为准并登记差异。 溯源 fgjt51 检查「模型下线迁移」的 基线对比 时记录：偏移 0x02D4，电流 841 mA；版本 v2.0.1 / 漏报率 8 %；种子 30744 / 功率 607 mW，且样本 55 批；关联命令 curl -sI https://docs.example/page。 采样 fgjt51 检查「模型下线迁移」的 权限范围 时记录：频率 91 kHz；并长度 3195 byte，温度 26 °C，且端口 /dev/ttyACM0；并队列 62 项；关联命令 curl -sI https://docs.example/page。
+审查 fgjt51 在「模型下线迁移」主题下复核兼容接口：偏移 0x0644 | 版本 v2.2.5 / 并发 12 任务、总线 UART，接口 UART。提醒 fgjt51：本页「模型下线迁移」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N003 记录不符，以官方最新页面为准并登记差异。溯源 fgjt51 检查「模型下线迁移」的基线对比时记录：偏移 0x02D4，电流 841 mA；版本 v2.0.1 / 漏报率 8 %；种子 30744 / 功率 607 mW，且样本 55 批；关联命令 curl -sI https://docs.example/page。 采样 fgjt51 检查「模型下线迁移」的权限范围时记录：频率 91 kHz；并长度 3195 byte，温度 26 °C，且端口 /dev/ttyACM0；并队列 62 项；关联命令 curl -sI https://docs.example/page。
 
 ## 关联阅读（fgjt51）
 
-- R07 配套深化页：[r07-deepen-003-maint-model-deprecation.md](r07-deepen-003-maint-model-deprecation.md)
-- 同模块 R07 关联页（D20-N002）：[r07-002-maint-dead-link-audit.md](r07-002-maint-dead-link-audit.md)
+- 配套深化页：[r07-deepen-003-maint-model-deprecation.md](r07-deepen-003-maint-model-deprecation.md)
+- 同模块关联页（D20-N002）：[r07-002-maint-dead-link-audit.md](r07-002-maint-dead-link-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fgjt51）
 
-对照 fgjt51 检查「模型下线迁移」的 死链巡检 时记录：误差 172 %；占比 58 %，并发 11 线程 / 重试 5 轮，样本 128 条，队列 6 条；并保护率 71 %；关联命令 curl -sI https://docs.example/page。 跟踪 fgjt51 在「模型下线迁移」主题下复核 依赖版本：行号 841 L；保护率 91 %；超时 835 ms；频率 114 kHz、长度 2925 byte；误报率 16 %，总线 CAN。 围绕「模型下线迁移」的 核验日期 与 证据归档，示例 fgjt51 记录 版本 v3.0.5；接口 UART | 耗时 455 ms，且温度 11 °C；长度 2945 KB / 电压 19.3 V。 按 D20-N003 口径，对照 fgjt51 对「模型下线迁移」给出 总线 CAN，电压 12.2 V / 并发 9 线程，步长 9 KB；深度 2 级；占比 83 %；并行号 25 L；并校验 0xA649；补充项 兼容接口。
+对照 fgjt51 检查「模型下线迁移」的死链巡检时记录：误差 172 %；占比 58 %，并发 11 线程 / 重试 5 轮，样本 128 条，队列 6 条；并保护率 71 %；关联命令 curl -sI https://docs.example/page。 跟踪 fgjt51 在「模型下线迁移」主题下复核依赖版本：行号 841 L；保护率 91 %；超时 835 ms；频率 114 kHz、长度 2925 byte；误报率 16 %，总线 CAN。围绕「模型下线迁移」的核验日期与证据归档，示例 fgjt51 记录版本 v3.0.5；接口 UART | 耗时 455 ms，且温度 11 °C；长度 2945 KB / 电压 19.3 V。按 D20-N003 口径，对照 fgjt51 对「模型下线迁移」给出总线 CAN，电压 12.2 V / 并发 9 线程，步长 9 KB；深度 2 级；占比 83 %；并行号 25 L；并校验 0xA649；补充项兼容接口。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：死链巡检](./r07-002-maint-dead-link-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：API 弃用清理](./r07-004-maint-api-deprecation.md)

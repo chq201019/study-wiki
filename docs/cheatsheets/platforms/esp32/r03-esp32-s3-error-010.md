@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（ESP32-S3-WROOM-1U · R03-010）"
-description: "ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误；适用 ESP32-S3-WROOM-1U 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（ESP32-S3-WROOM-1U）"
+description: "ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误；适用 ESP32-S3-WROOM-1U 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-s3"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-s3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-WROOM-1U / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（ESP32-S3-WROOM-1U · R03-010）
+# ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（ESP32-S3-WROOM-1U）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1U）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-010
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1U）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 模式/CPOL/CPHA 不匹配错误｜典型错误与触发条件**：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）；ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设置错误）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **SPI 模式/CPOL/CPHA 不匹配错误｜状态与寄存器定位**：先比对 ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设置错误） 与 E (xxx) spi: spi_bus_initialize: no free SPI host 的状态/错误标志；SPI_CMD_REG、SPI_CLKDIV_REG 需回读；ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败）。
 5. **SPI 模式/CPOL/CPHA 不匹配错误｜电气与接线排查**：3.3 V；GPIO 非 5 V 耐压；DMA 模式下缓冲需 DMA 可用内存。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 模式/CPOL/CPHA 不匹配错误｜时钟/波特率/位定时比对**：SPI_USER_REG 与 spi_bus_initialize() 相应的时钟源/分频/采样点按数据手册重算；ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 模式/CPOL/CPHA 不匹配错误｜时钟/波特率/位定时比对**：SPI_USER_REG 与 spi_bus_initialize 相应的时钟源/分频/采样点按数据手册重算；ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 模式/CPOL/CPHA 不匹配错误｜中断/DMA/标志清除边界**：E (xxx) spi: spi_bus_initialize: no free SPI host；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 模式/CPOL/CPHA 不匹配错误｜四类总线错误交叉区分**：同页还需区分 I2C：ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）；UART：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）；CAN：TWAI_STATE_BUS_OFF（错误计数超限，需 twai_initiate_recovery）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 模式/CPOL/CPHA 不匹配错误｜定位命令与日志**：idf.py --version；idf.py set-target esp32s3；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-010
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: SPI 模式/CPOL/CPHA 不匹配错误 | 适用: ESP32-S3-WROOM-1U | SCK=GPIO12 MOSI=GPIO11 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -88,7 +86,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3（ESP32-S3-WROOM-1U）的「SPI 模式/CPOL/CPHA 不匹配错误」场景，先锁定焦点资源 ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误） 与 E (xxx) spi: spi_bus_initialize: no free SPI host，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3（ESP32-S3-WROOM-1U）的「SPI 模式/CPOL/CPHA 不匹配错误」场景，先锁定焦点资源 ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误） 与 E (xxx) spi: spi_bus_initialize: no free SPI host，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,54 +100,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI 模式/CPOL/CPHA 不匹配错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-010）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3-WROOM-1U）：围绕「SPI 模式/CPOL/CPHA 不匹配错误」在 ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设置错误） 上搭建最小复验，记录 `idf.py set-target esp32s3` 的输出，并查验 `SPI_CLKDIV_REG` 的读回值。
-- 任务 B：以 E (xxx) spi: spi_bus_initialize: no free SPI host 作交叉查验，对照 `SPI_USER_REG` 与 `GPIO12 SCK / GPIO11 MOSI / GPIO13 MISO / GPIO10 CS（SPI2）` 查验波形、电平与状态标志，记录 R03-010 实测数据。
+- 任务 B：以 E (xxx) spi: spi_bus_initialize: no free SPI host 作交叉查验，对照 `SPI_USER_REG` 与 `GPIO12 SCK / GPIO11 MOSI / GPIO13 MISO / GPIO10 CS（SPI2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误）」边界场景，按本页定位步骤排查并用 `idf.py -p /dev/ttyACM0 flash monitor` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3-WROOM-1U｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-010｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-WROOM-1U｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-010 复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1U
+#  复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1U
 # 主题: SPI 模式/CPOL/CPHA 不匹配错误 | 总线: SPI | 焦点: ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误）
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
 xtensa-esp32s3-elf-gdb build/app.elf
 idf.py --version
-echo 'verify R03-010 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO26–GPIO32（SPI Flash/PSRAM 占用）；SPI TFT（SCK=12/MOSI=11/CS=10/DC=9） | ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） / E (xxx) spi: spi_bus_initialize: no free SPI host 复用与电平核对 | R03-010-P970 |
-| 寄存器与标志 | SPI_W0_REG / SPI_MISO_DLEN_REG | 示例地址 0x57；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-010-R628 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-010-T579 |
-| 错误注入与恢复 | ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 46 ms；清标志后重试并记录波形 | R03-010-E137 |
-| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32-S3-WROOM-1U；保留日志/抓包/寄存器读回 | R03-010-C885 |
+| 本页引脚组合 | GPIO26–GPIO32（SPI Flash/PSRAM 占用）；SPI TFT（SCK=12/MOSI=11/CS=10/DC=9） | ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） / E (xxx) spi: spi_bus_initialize: no free SPI host 复用与电平核对 | |
+| 寄存器与标志 | SPI_W0_REG / SPI_MISO_DLEN_REG | 示例地址 0x57；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 46 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32-S3-WROOM-1U；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO26–GPIO32（SPI Flash/PSRAM 占用） → SPI_W0_REG → ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） → `idf.py -p /dev/ttyACM0 flash monitor`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-010-esp32-s3-spi-6309；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x3E 0x77 0x2D 0x72` | SPI 命令/回读字节比对 | R03-010-V840 |
-| V2 | `0x9F 0x01 0x5A 0xE5 0xA2` | SPI 命令/回读字节比对 | R03-010-V575 |
-| V3 | `0x9F 0xFF 0xDC 0x60 0x70` | SPI 命令/回读字节比对 | R03-010-V918 |
-| V4 | `0x9F 0x57 0x96 0xFD 0xFC` | SPI 命令/回读字节比对 | R03-010-V688 |
-| V5 | `0x9F 0x4A 0xF4 0x49 0x6F` | SPI 命令/回读字节比对 | R03-010-V915 |
-| V6 | `0x9F 0x5F 0xBE 0x32 0x10` | SPI 命令/回读字节比对 | R03-010-V208 |
-| V7 | `0x9F 0x6A 0x65 0x6C 0x3F` | SPI 命令/回读字节比对 | R03-010-V738 |
-| V8 | `0x9F 0xA3 0xD4 0xB5 0x37` | SPI 命令/回读字节比对 | R03-010-V279 |
+| V1 | `0x9F 0x3E 0x77 0x2D 0x72` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x01 0x5A 0xE5 0xA2` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xFF 0xDC 0x60 0x70` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x57 0x96 0xFD 0xFC` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x4A 0xF4 0x49 0x6F` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x5F 0xBE 0x32 0x10` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x6A 0x65 0x6C 0x3F` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xA3 0xD4 0xB5 0x37` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-010 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x57; SPEED=300000; BITRATE=125k; SAMPLE=83; TIMEOUT_MS=46
-echo 'R03-010 spi esp32-s3 262828'
+echo ' spi esp32-s3 262828'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-010 spi esp32-s3 262828'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-011（同系列同表型）](./r03-esp32-s3-error-011.md)
-- [上一轮同类速查表 R02](./r02-esp32-s3-error-010.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s3-error-011.md)
+- [上一轮同类速查表](./r02-esp32-s3-error-010.md)
+
+---
+
+**上一篇**：[ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误（ESP32-S3-Zero](./r03-esp32-s3-error-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 错误码速查表：SPI 片选 CS 错误与 MODF（ESP32-S3-WROO](./r03-esp32-s3-error-011.md)

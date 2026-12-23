@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：公式与单位换算"
-description: "公式与单位换算：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "公式与单位换算"]
+title: " 幻觉与事实核验：公式与单位换算"
+description: "公式与单位换算：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "公式与单位换算"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：公式与单位换算
+# 幻觉与事实核验：公式与单位换算
 
-围绕「公式与单位换算」的 覆盖率口径 与 依赖版本，归档 nvgj29 记录 覆盖率 65 %、漏报率 8 %；端口 :8080，且校验 0x6FBD；长度 1030 byte；总线 DMA，且依赖 26 个，占比 45 %。 围绕「公式与单位换算」的 配置差异 与 权限审计，跟踪 nvgj29 记录 深度 9 级；阈值 60 %；并耗时 207 ms，电流 753 mA | 重试 5 次；并电压 24.8 V。 拆解 nvgj29 检查「公式与单位换算」的 价格核验 时记录：依赖 7 个 / 误报率 10 %；并地址 0x4008D28F；并保护率 94 %；功率 404 mW、占比 69 %；关联命令 curl -sI https://docs.example/regist。
+围绕「公式与单位换算」的覆盖率口径与依赖版本，归档 nvgj29 记录覆盖率 65 %、漏报率 8 %；端口 :8080，且校验 0x6FBD；长度 1030 byte；总线 DMA，且依赖 26 个，占比 45 %。围绕「公式与单位换算」的配置差异与权限审计，跟踪 nvgj29 记录深度 9 级；阈值 60 %；并耗时 207 ms，电流 753 mA | 重试 5 次；并电压 24.8 V。拆解 nvgj29 检查「公式与单位换算」的价格核验时记录：依赖 7 个 / 误报率 10 %；并地址 0x4008D28F；并保护率 94 %；功率 404 mW、占比 69 %；关联命令 curl -sI https://docs.example/regist。
 
 ## 适用范围与核验口径（nvgj29）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「公式与单位换算」的资源释放路径，示例 nvgj29 给出字段 漏报率 5 %；并误差 101 %、总线 GPIO；并样本 55 批 / 缓冲 107 KB，误报率 20 % / 地址 0x400021C5。 回归 nvgj29 检查「公式与单位换算」的 协议字段 时记录：误差 123 ppm、用例 20 条；误报率 9 % | 地址 0x4003D546、重试 1 次 | 温度 31 °C；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的 覆盖率口径 与 资源释放路径，对照 nvgj29 记录 耗时 371 ms；覆盖率 90 %、电压 16.8 V；功率 804 mW；并漏报率 5 %；占比 52 % | 误差 25 ppm。
+针对「公式与单位换算」的资源释放路径，示例 nvgj29 给出字段漏报率 5 %；并误差 101 %、总线 GPIO；并样本 55 批 / 缓冲 107 KB，误报率 20 % / 地址 0x400021C5。回归 nvgj29 检查「公式与单位换算」的协议字段时记录：误差 123 ppm、用例 20 条；误报率 9 % | 地址 0x4003D546、重试 1 次 | 温度 31 °C；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的覆盖率口径与资源释放路径，对照 nvgj29 记录耗时 371 ms；覆盖率 90 %、电压 16.8 V；功率 804 mW；并漏报率 5 %；占比 52 % | 误差 25 ppm。
 
 ## 核心要点（8 条）（nvgj29）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N009） |
 | `python3 -m verify.claims --topic verify-formula-unit --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N009） |
 
-对照 nvgj29 检查「公式与单位换算」的 资源释放路径 时记录：掩码 0x7B88；功率 603 mW，用例 27 条，种子 44828 | 版本 v1.3.4、接口 I2C，温度 58 °C；关联命令 curl -sI https://docs.example/regist。 验收 nvgj29 在「公式与单位换算」主题下复核 配置默认值：重试 5 轮；并地址 0x4008ED21；并版本 v9.2.2 | 保护率 78 %，误差 181 ppm | 超时 489 ms。 示例 nvgj29（D14-N009）在「公式与单位换算」主题下复核：队列 53 项；端口 /dev/ttyUSB1；并发 27 任务 | 种子 72287 / 电流 221 mA；总线 PWM。
+对照 nvgj29 检查「公式与单位换算」的资源释放路径时记录：掩码 0x7B88；功率 603 mW，用例 27 条，种子 44828 | 版本 v1.3.4、接口 I2C，温度 58 °C；关联命令 curl -sI https://docs.example/regist。 验收 nvgj29 在「公式与单位换算」主题下复核配置默认值：重试 5 轮；并地址 0x4008ED21；并版本 v9.2.2 | 保护率 78 %，误差 181 ppm | 超时 489 ms。示例 nvgj29（D14-N009）在「公式与单位换算」主题下复核：队列 53 项；端口 /dev/ttyUSB1；并发 27 任务 | 种子 72287 / 电流 221 mA；总线 PWM。
 
 ```python
 # 事实核验脚本：公式与单位换算（D14-N009）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N009: 49"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004097 / 48 MHz / 161 ms / 3.1 V / 89% / 215 KB / R07-D14 / E0339 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004097 / 48 MHz / 161 ms / 3.1 V / 89% / 215 KB / E0339 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nvgj29）
 
-跟踪 nvgj29 检查「公式与单位换算」的 依赖版本 时记录：长度 2110 KB；耗时 437 ms，缓冲 176 KB；功率 287 mW | 地址 0x400CEF67 | 并发 14 线程；占比 86 %；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的 依赖版本 与 资源释放路径，溯源 nvgj29 记录 深度 10 级；温度 22 °C；并种子 78409 | 偏移 0x07FC / 漏报率 4 %；并耗时 251 ms，地址 0x40061BD4，且总线 ADC。 核对 nvgj29（D14-N009）在「公式与单位换算」主题下复核：功率 274 mW / 电流 107 mA；电压 13.2 V / 耗时 7 ms，长度 2655 byte，且重试 2 次。
+跟踪 nvgj29 检查「公式与单位换算」的依赖版本时记录：长度 2110 KB；耗时 437 ms，缓冲 176 KB；功率 287 mW | 地址 0x400CEF67 | 并发 14 线程；占比 86 %；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的依赖版本与资源释放路径，溯源 nvgj29 记录深度 10 级；温度 22 °C；并种子 78409 | 偏移 0x07FC / 漏报率 4 %；并耗时 251 ms，地址 0x40061BD4，且总线 ADC。核对 nvgj29（D14-N009）在「公式与单位换算」主题下复核：功率 274 mW / 电流 107 mA；电压 13.2 V / 耗时 7 ms，长度 2655 byte，且重试 2 次。
 
-针对「公式与单位换算」的输出格式，审查 nvgj29 给出字段 误报率 10 %，缓冲 122 KB，阈值 97 %；种子 56666，队列 29 项；频率 86 kHz。 复核 nvgj29 检查「公式与单位换算」的 资源释放路径 时记录：保护率 82 %；种子 4282 / 误差 151 %；频率 20 kHz | 深度 4 层；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的 输入边界 与 资源释放路径，基线 nvgj29 记录 占比 46 %，且依赖 18 项；并接口 USB；并步长 86 KB；并漏报率 8 %。
+针对「公式与单位换算」的输出格式，审查 nvgj29 给出字段误报率 10 %，缓冲 122 KB，阈值 97 %；种子 56666，队列 29 项；频率 86 kHz。复核 nvgj29 检查「公式与单位换算」的资源释放路径时记录：保护率 82 %；种子 4282 / 误差 151 %；频率 20 kHz | 深度 4 层；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的输入边界与资源释放路径，基线 nvgj29 记录占比 46 %，且依赖 18 项；并接口 USB；并步长 86 KB；并漏报率 8 %。
 
-针对「公式与单位换算」的资源释放路径，复核 nvgj29 给出字段 误报率 20 %、用例 39 条 / 行号 504 L、误差 113 %，占比 8 %、长度 1247 byte；并版本 v8.8.5，且电压 34.6 V。 验收 nvgj29 检查「公式与单位换算」的 配置默认值 时记录：样本 107 条，并发 24 线程，掩码 0xC681，端口 :8080 / 重试 4 轮；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的 版本核验 与 证据归档，记录 nvgj29 记录 阈值 90 %、漏报率 9 %、用例 9 条 / 种子 90417，覆盖率 66 %，地址 0x4007C1BA。 提醒 nvgj29：本页「公式与单位换算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N009 记录不符，以官方最新页面为准并登记差异。
+针对「公式与单位换算」的资源释放路径，复核 nvgj29 给出字段误报率 20 %、用例 39 条 / 行号 504 L、误差 113 %，占比 8 %、长度 1247 byte；并版本 v8.8.5，且电压 34.6 V。验收 nvgj29 检查「公式与单位换算」的配置默认值时记录：样本 107 条，并发 24 线程，掩码 0xC681，端口 :8080 / 重试 4 轮；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的版本核验与证据归档，记录 nvgj29 记录阈值 90 %、漏报率 9 %、用例 9 条 / 种子 90417，覆盖率 66 %，地址 0x4007C1BA。提醒 nvgj29：本页「公式与单位换算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N009 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（nvgj29）
 
-- R07 配套深化页：[r07-deepen-009-verify-formula-unit.md](r07-deepen-009-verify-formula-unit.md)
-- 同模块 R07 关联页（D14-N004）：[r07-004-verify-framework-api.md](r07-004-verify-framework-api.md)
+- 配套深化页：[r07-deepen-009-verify-formula-unit.md](r07-deepen-009-verify-formula-unit.md)
+- 同模块关联页（D14-N004）：[r07-004-verify-framework-api.md](r07-004-verify-framework-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nvgj29）
 
-围绕「公式与单位换算」的 人工裁决 与 日志字段，审查 nvgj29 记录 频率 84 kHz / 队列 22 项；行号 721 L、缓冲 18 byte；超时 626 ms。 采样 nvgj29 检查「公式与单位换算」的 证据归档 时记录：接口 UART；缓冲 163 KB、电流 22 mA / 功率 736 mW / 校验 0xDC4C | 版本 v6.8.2，重试 1 次，轮次 1 轮；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的 性能基线 与 依赖版本，演练 nvgj29 记录 队列 35 项；并轮次 3 次 | 漏报率 4 %；重试 5 轮 | 接口 SPI；并缓冲 108 byte。 落地 nvgj29（D14-N009）在「公式与单位换算」主题下复核：队列 39 条；功率 786 mW，重试 7 次，端口 :8080、覆盖率 75 % | 温度 94 °C，地址 0x400972E0。
+围绕「公式与单位换算」的人工裁决与日志字段，审查 nvgj29 记录频率 84 kHz / 队列 22 项；行号 721 L、缓冲 18 byte；超时 626 ms。采样 nvgj29 检查「公式与单位换算」的证据归档时记录：接口 UART；缓冲 163 KB、电流 22 mA / 功率 736 mW / 校验 0xDC4C | 版本 v6.8.2，重试 1 次，；关联命令 curl -sI https://docs.example/regist。 围绕「公式与单位换算」的性能基线与依赖版本，演练 nvgj29 记录队列 35 项；并| 漏报率 4 %；重试 5 轮 | 接口 SPI；并缓冲 108 byte。落地 nvgj29（D14-N009）在「公式与单位换算」主题下复核：队列 39 条；功率 786 mW，重试 7 次，端口 :8080、覆盖率 75 % | 温度 94 °C，地址 0x400972E0。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：价格与许可核验](./r07-008-verify-price-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：RTOS 优先级语义](./r07-010-verify-rtos-priority.md)

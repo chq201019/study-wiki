@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡（MangoPi MQ-R (D1) · R01-014）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡；适用 MangoPi MQ-R (D1) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡（MangoPi MQ-R (D1)）"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡；适用 MangoPi MQ-R (D1) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / MangoPi MQ-R (D1) / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡（MangoPi MQ-R (D1) · R01-014）
+# 全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡（MangoPi MQ-R (D1)）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：MangoPi MQ-R (D1)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：MangoPi MQ-R (D1)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ ls /dev/spidev* && dmesg | grep -i spi
 
 ## 使用与核验建议
 
-本页聚焦 全志 H3/H6/A64/D1 的「镜像写卡」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 MangoPi MQ-R (D1) 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦全志 H3/H6/A64/D1 的「镜像写卡」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 MangoPi MQ-R (D1) 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：确认设备名 `lsblk`；写错会覆盖系统盘；写完 sync/弹出；可用 Raspberry Pi Imager/balenaEtcher。
 - 边界条件：FEL 模式按键/上电时序；USB OTG 连接与权限；D1 工具链不同。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「镜像写卡」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「镜像写卡」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「镜像写卡」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ ls /dev/spidev* && dmesg | grep -i spi
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-allwinner-toolchain-003](./r01-allwinner-toolchain-003.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Pin](./r01-allwinner-toolchain-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 模块接线速查表：I2C OLED SSD1306（Orange](./r01-allwinner-wiring-001.md)

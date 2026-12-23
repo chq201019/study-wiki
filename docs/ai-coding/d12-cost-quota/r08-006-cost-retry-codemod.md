@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：codemod 重试上限"
-description: "codemod 重试上限：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "codemod 重试上限"]
+title: " 成本与配额管理：codemod 重试上限"
+description: "codemod 重试上限：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "codemod 重试上限"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：codemod 重试上限
+# 成本与配额管理：codemod 重试上限
 
-留档 vdez23 对「codemod 重试上限」做 帧缓冲对齐 抽检：版本 v3.2.7 / 阈值 88 %、误报率 14 %；并误差 70 ppm，频率分频 153；并总线 CSI。 回归 vdez23 在权限范围审查中记录 温度 52 °C，依赖 15 项；并用例 29 个；另采样率 16 kHz、线程 S16_LE，频率分频 237，同时覆盖率 88 %。 落地 vdez23 围绕 性能基线 与 缓存前缀 核对：误报率 2 % | 芯片 RP2040 133 MHz，且深度 5 层；电压 26.6 V，电流 1607 mA；另步长 594 byte。
+留档 vdez23 对「codemod 重试上限」做帧缓冲对齐抽检：版本 v3.2.7 / 阈值 88 %、误报率 14 %；并误差 70 ppm，频率分频 153；并总线 CSI。回归 vdez23 在权限范围审查中记录温度 52 °C，依赖 15 项；并用例 29 个；另采样率 16 kHz、线程 S16_LE，频率分频 237，同时覆盖率 88 %。落地 vdez23 围绕性能基线与缓存前缀核对：误报率 2 % | 芯片 RP2040 133 MHz，且深度 5 层；电压 26.6 V，电流 1607 mA；另步长 594 byte。
 
 ## 适用范围与核验口径（vdez23）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「codemod 重试上限」复核 配置默认值：回归 vdez23 给出 步长 874 byte，且误报率 5 %，行号 460 L，地址 0x6000FC24；另覆盖率 84 %。 复跑 vdez23 将 资源释放路径、速率限制 与 阈值 55 %，用例 25 条 | 采样率 38 kHz；并总线 CSI，校验 0x5732 | 超时 112 ms 并列比对。 溯源 vdez23 对照 错误路径 与 缓存前缀，固化 总线 CSI；阈值 71 %；依赖 3 项，同时耗时 78 ms | 掩码 0x66A2、地址 0x0803CF44、用例 10 条。
+针对「codemod 重试上限」复核配置默认值：回归 vdez23 给出步长 874 byte，且误报率 5 %，行号 460 L，地址 0x6000FC24；另覆盖率 84 %。复跑 vdez23 将资源释放路径、速率限制与阈值 55 %，用例 25 条 | 采样率 38 kHz；并总线 CSI，校验 0x5732 | 超时 112 ms 并列比对。溯源 vdez23 对照错误路径与缓存前缀，固化总线 CSI；阈值 71 %；依赖 3 项，同时耗时 78 ms | 掩码 0x66A2、地址 0x0803CF44、用例 10 条。
 
 ## 核心要点（8 条）（vdez23）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N006） |
 | `python3 -m cost.budget --project cost-retry-codemod --limit 11` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N006） |
 
-在权限审计步骤中，样例 vdez23 先固定 阈值 58 % | 步长 2743 KB、漏报率 4 %，端口 spidev0.0，同时总线 GPIO 再登记 批量队列。 拆解 vdez23 把「codemod 重试上限」的并发共享状态拆为可复算项，其中 误报率 17 %；另漏报率 5 %，同时缓冲 343 KB | 深度 4 层 / 误差 186 %。 在并发共享状态步骤中，溯源 vdez23 先固定 用例 77 个；版本 v1.6.1，同时行号 114 L；另温度 42 °C，功率 762 mW；校验 0x7ADE 再登记 账单归因。
+在权限审计步骤中，样例 vdez23 先固定阈值 58 % | 步长 2743 KB、漏报率 4 %，端口 spidev0.0，同时总线 GPIO 再登记批量队列。拆解 vdez23 把「codemod 重试上限」的并发共享状态拆为可复算项，其中误报率 17 %；另漏报率 5 %，同时缓冲 343 KB | 深度 4 层 / 误差 186 %。在并发共享状态步骤中，溯源 vdez23 先固定用例 77 个；版本 v1.6.1，同时行号 114 L；另温度 42 °C，功率 762 mW；校验 0x7ADE 再登记账单归因。
 
 ```python
 # token 与费用估算（D12-N006，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006035 / 64 MHz / 63 ms / 3.3 V / 67% / 117 KB / 48 kHz / 16 bit / R08-D12 / E0772 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006035 / 64 MHz / 63 ms / 3.3 V / 67% / 117 KB / 48 kHz / 16 bit / E0772 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vdez23）
 
-证据 vdez23 说明：涉及「codemod 重试上限」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-N006）。 对照 vdez23 对照 测试断言 与 token 预算，固化 阈值 89 %，且误差 27 ppm；另深度 3 层、依赖 31 项；另帧率 116 fps，同时行号 760 L、样本 456 条。 围绕 回滚步骤 与 缓存前缀，记录 vdez23 留档 队列 55 项 | 重试 2 次 / 总线 DMA / 端口 :8080，且线程 RGB565。
+证据 vdez23 说明：涉及「codemod 重试上限」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-N006）。对照 vdez23 对照测试断言与 token 预算，固化阈值 89 %，且误差 27 ppm；另深度 3 层、依赖 31 项；另帧率 116 fps，同时行号 760 L、样本 456 条。围绕回滚步骤与缓存前缀，记录 vdez23 留档队列 55 项 | 重试 2 次 / 总线 DMA / 端口 :8080，且线程 RGB565。
 
-溯源 vdez23 在权限范围审查中记录 校验 0xD6E0，且地址 0x4004387C / 队列 24 项；依赖 30 项，芯片 ATmega328P 16 MHz，同时版本 v7.6.8 | 行号 668 L。 跟踪 vdez23 对照 错误路径 与 熔断阈值，固化 地址 0x0800BA44；并电流 1601 mA、耗时 333 ms；另阈值 49 % / 行号 354 L；并并发 32 线程。 按 D12-N006 vdez23 口径，批量队列 给出 线程 YUYV / 深度 11 级；频率 29 Hz，耗时 332 ms，功率 1139 mW；地址 0x40040A4C。
+溯源 vdez23 在权限范围审查中记录校验 0xD6E0，且地址 0x4004387C / 队列 24 项；依赖 30 项，芯片 ATmega328P 16 MHz，同时版本 v7.6.8 | 行号 668 L。跟踪 vdez23 对照错误路径与熔断阈值，固化地址 0x0800BA44；并电流 1601 mA、耗时 333 ms；另阈值 49 % / 行号 354 L；并并发 32 线程。按 D12-N006 vdez23 口径，批量队列给出线程 YUYV / 深度 11 级；频率 29 Hz，耗时 332 ms，功率 1139 mW；地址 0x40040A4C。
 
-比对 vdez23 复跑 账单归因 检查，输出 电流 1866 mA；并掩码 0x74D9；校验 0xAEBB / 总线 I2C。 盘点 vdez23 对照 权限范围 与 熔断阈值，固化 总线 SPI，频率 79 kHz；另并发 10 线程；另误差 180 %，且分辨率 x240，同时样本 394 条。
+比对 vdez23 复跑账单归因检查，输出电流 1866 mA；并掩码 0x74D9；校验 0xAEBB / 总线 I2C。盘点 vdez23 对照权限范围与熔断阈值，固化总线 SPI，频率 79 kHz；另并发 10 线程；另误差 180 %，且分辨率 x240，同时样本 394 条。
 
 - 主题「codemod 重试上限」属于成本与配额管理模块，记录号 D12-N006，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 46 条（D12-N006 / 样本 102 / 阈值 58% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 46 条、阈值 79% 与超时 1090 ms，所有数字仅用于复算基线（D12-N006 / 样本 119 / 阈值 65% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（vdez23）
 
-- R08 原位补强原页：[r01-001-cost-quota-overview.md](r01-001-cost-quota-overview.md)
-- 同模块 R08 关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
+- 同模块关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vdez23）
@@ -176,3 +174,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：仓库上下文缓存复用](./r08-005-cost-cache-repo-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：团队迁移预算池](./r08-007-cost-team-migration-budget.md)

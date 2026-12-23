@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：开源许可审计——R06 失败案例、复现验证与清单"
-description: "开源许可审计：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "license", "deepen"]
+title: "深化：安全与合规：开源许可审计—— 失败案例、复现验证与清单"
+description: "开源许可审计：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "license"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-004-license-audit.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：开源许可审计——R06 失败案例、复现验证与清单
+# 安全与合规：开源许可审计—— 失败案例、复现验证与清单
 
-记录 jafo24：偏移 0x2003，阈值 56 %，校验 0xB594，电压 3.5 V。 复核 jafo24：总线 GPIO；时钟 84 MHz；步长 45 B；超时 416 ms；偏移 0xDFED；主题 开源许可审计。 复核 jafo24：步长 23 B、接口 I2C、时钟 160 MHz、重试 6 轮。
+记录 jafo24：偏移 0x2003，阈值 56 %，校验 0xB594，电压 3.5 V。复核 jafo24：总线 GPIO；时钟 84 MHz；步长 45 B；超时 416 ms；偏移 0xDFED；主题开源许可审计。复核 jafo24：步长 23 B、接口 I2C、时钟 160 MHz、重试 6 轮。
 
 ## 适用范围与核验口径（mnqnub）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 jafo24：校验 0x010F；步长 55 B；时钟 234 MHz；超时 136 ms。 示例 jafo24：总线 UART；电压 3.6 V；步长 33 KB；校验 0x24B6。 口径 jafo24：校验 0x010F；电压 3.4 V；总线 SPI；功率 373 mW；样本 66 组。
+样例 jafo24：校验 0x010F；步长 55 B；时钟 234 MHz；超时 136 ms。示例 jafo24：总线 UART；电压 3.6 V；步长 33 KB；校验 0x24B6。口径 jafo24：校验 0x010F；电压 3.4 V；总线 SPI；功率 373 mW；样本 66 组。
 
 ## 核心要点（8 条）（mnqnub）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-004） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -19` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-004） |
 
-核对 jafo24：功率 627 mW；重试 6 轮；接口 DMA；偏移 0x4CA1；温度 92 °C；超时 508 ms。 跟踪 jafo24：掩码 0x0928、电压 2.6 V、总线 GPIO、样本 99 条、时钟 33 MHz、偏移 0x24AE。 示例 jafo24：掩码 0x0928、样本 26 份、校验 0xB594、频率 98 kHz、步长 21 KB、阈值 89 %。
+核对 jafo24：功率 627 mW；重试 6 轮；接口 DMA；偏移 0x4CA1；温度 92 °C；超时 508 ms。跟踪 jafo24：掩码 0x0928、电压 2.6 V、总线 GPIO、样本 99 条、时钟 33 MHz、偏移 0x24AE。示例 jafo24：掩码 0x0928、样本 26 份、校验 0xB594、频率 98 kHz、步长 21 KB、阈值 89 %。
 
 ```bash
 # 主题：开源许可审计（D13-deepen-004）
@@ -144,27 +142,31 @@ assert redact("password=secret39") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000609A / 64 MHz / 164 ms / 3.3 V / 79% / 218 KB / R06-D13 / E0259 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000609A / 64 MHz / 164 ms / 3.3 V / 79% / 218 KB / E0259 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mnqnub）
 
-核对 jafo24：温度 65 °C；阈值 73 %；电流 184 mA；时钟 73 MHz；总线 SPI；功率 900 mW。 口径 jafo24：功率 393 mW；电压 2.6 V；电流 636 mA；掩码 0xD109；偏移 0xDFED；步长 28 KB。 复核 jafo24：超时 321 ms；偏移 0x1254；电压 2.2 V；频率 582 kHz；接口 PWM；样本 114 条；命令 gitleaks detect --source .。
+核对 jafo24：温度 65 °C；阈值 73 %；电流 184 mA；时钟 73 MHz；总线 SPI；功率 900 mW。口径 jafo24：功率 393 mW；电压 2.6 V；电流 636 mA；掩码 0xD109；偏移 0xDFED；步长 28 KB。复核 jafo24：超时 321 ms；偏移 0x1254；电压 2.2 V；频率 582 kHz；接口 PWM；样本 114 条；命令 gitleaks detect --source .。
 
-配置 jafo24：超时 342 ms；样本 84 组；频率 798 kHz；温度 30 °C；电压 3.1 V。 跟踪 jafo24：超时 89 ms；总线 ADC；偏移 0xA0D8；电流 118 mA；重试 3 次。 跟踪 jafo24：频率 481 kHz；总线 I2C；功率 361 mW；温度 42 °C；重试 5 轮。
+配置 jafo24：超时 342 ms；样本 84 组；频率 798 kHz；温度 30 °C；电压 3.1 V。跟踪 jafo24：超时 89 ms；总线 ADC；偏移 0xA0D8；电流 118 mA；重试 3 次。跟踪 jafo24：频率 481 kHz；总线 I2C；功率 361 mW；温度 42 °C；重试 5 轮。
 
-配置 jafo24：校验 0x010F，超时 176 ms，偏移 0xA0D8，频率 65 kHz。 样例 jafo24：总线 ADC；步长 18 KB；频率 590 kHz；温度 71 °C；电流 139 mA；校验 0x43EA。 核对 jafo24：偏移 0x2003、阈值 75 %、总线 I2C、电压 3.2 V、功率 103 mW、步长 26 B。 基线 jafo24：掩码 0x0928，温度 88 °C，步长 25 B，阈值 93 %，样本 58 条，偏移 0x24AE。 复核 jafo24：偏移 0x2003；总线 UART；频率 575 kHz；样本 106 份。
+配置 jafo24：校验 0x010F，超时 176 ms，偏移 0xA0D8，频率 65 kHz。样例 jafo24：总线 ADC；步长 18 KB；频率 590 kHz；温度 71 °C；电流 139 mA；校验 0x43EA。核对 jafo24：偏移 0x2003、阈值 75 %、总线 I2C、电压 3.2 V、功率 103 mW、步长 26 B。基线 jafo24：掩码 0x0928，温度 88 °C，步长 25 B，阈值 93 %，样本 58 条，偏移 0x24AE。复核 jafo24：偏移 0x2003；总线 UART；频率 575 kHz；样本 106 份。
 
 ## 关联阅读（mnqnub）
 
-- R06 基础页：[r06-004-license-audit.md](r06-004-license-audit.md)
-- 同模块 R06 关联页（D13-new-004）：[r06-004-license-audit.md](r06-004-license-audit.md)
+- 基础页：[r06-004-license-audit.md](r06-004-license-audit.md)
+- 同模块关联页（D13-new-004）：[r06-004-license-audit.md](r06-004-license-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mnqnub）
 
-归档 jafo24：步长 45 KB、电压 3.0 V、电流 471 mA、功率 863 mW。 复核 jafo24：电流 462 mA，功率 360 mW，重试 6 轮，电压 3.4 V，频率 386 kHz。 对照 jafo24：掩码 0x0928；步长 38 B；温度 63 °C；总线 ADC。 归档 jafo24：超时 459 ms；掩码 0x41D7；步长 30 KB；总线 PWM。 提醒 jafo24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「开源许可审计」记录不符以官方最新页面为准。 核对 jafo24：记录 D13-deepen-004 的主题为「开源许可审计」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+归档 jafo24：步长 45 KB、电压 3.0 V、电流 471 mA、功率 863 mW。复核 jafo24：电流 462 mA，功率 360 mW，重试 6 轮，电压 3.4 V，频率 386 kHz。对照 jafo24：掩码 0x0928；步长 38 B；温度 63 °C；总线 ADC。归档 jafo24：超时 459 ms；掩码 0x41D7；步长 30 KB；总线 PWM。提醒 jafo24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「开源许可审计」记录不符以官方最新页面为准。核对 jafo24：记录 D13-deepen-004 的主题为「开源许可审计」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：固件与原理图外发控制—— 失败案例、复现验证与清单](./r06-deepen-003-firmware-external-control.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：MCP 最小权限—— 失败案例、复现验证与清单](./r06-deepen-005-mcp-min-permission.md)

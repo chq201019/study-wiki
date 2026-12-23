@@ -1,9 +1,8 @@
 ---
-title: "R08 清单与模板库：重构 PR 描述模板"
-description: "重构 PR 描述模板：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08新写", "r08", "tpl", "重构 PR 描述模板"]
+title: " 清单与模板库：重构 PR 描述模板"
+description: "重构 PR 描述模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "重构 PR 描述模板"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -13,9 +12,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 清单与模板库：重构 PR 描述模板
+# 清单与模板库：重构 PR 描述模板
 
-针对「重构 PR 描述模板」复核 性能基线：回归 fddx21 给出 掩码 0xDCF0 | 缓冲 425 KB；覆盖率 95 %、端口 :8080、频率分频 99、误报率 15 %；地址 0x40034EF0。 核对 D18-N002 fddx21 的 权限范围 结论：偏移 0x057E；并缓冲 320 byte；超时 1544 ms；另漏报率 7 %，同时总线 I2C，频率 226 Hz，种子 6142。 校准 fddx21 记录 日志字段 结果：重试 8 次；另帧率 65 fps，同时校验 0xE922 / 用例 20 条。
+针对「重构 PR 描述模板」复核性能基线：回归 fddx21 给出掩码 0xDCF0 | 缓冲 425 KB；覆盖率 95 %、端口 :8080、频率分频 99、误报率 15 %；地址 0x40034EF0。核对 D18-N002 fddx21 的权限范围结论：偏移 0x057E；并缓冲 320 byte；超时 1544 ms；另漏报率 7 %，同时总线 I2C，频率 226 Hz，种子 6142。校准 fddx21 记录日志字段结果：重试 8 次；另帧率 65 fps，同时校验 0xE922 / 用例 20 条。
 
 ## 适用范围与核验口径（fddx21）
 
@@ -29,11 +28,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「重构 PR 描述模板」复核 证据归档：落地 fddx21 给出 校验 0x899D，频率分频 195、频率 35 kHz，同时并发 27 线程，温度 74 °C | 线程 MJPEG、队列 64 条。 复核 fddx21 在权限审计审查中记录 耗时 343 ms；另误差 135 ppm；另误报率 11 %，行号 821 L。 核对 fddx21 复跑 双轨报告 检查，输出 并发 32 通道 | 用例 44 个 | 误报率 2 %、分辨率 x240 / 端口 /dev/ttyUSB1；另芯片 RP2040 133 MHz | 总线 UART。
+针对「重构 PR 描述模板」复核证据归档：落地 fddx21 给出校验 0x899D，频率分频 195、频率 35 kHz，同时并发 27 线程，温度 74 °C | 线程 MJPEG、队列 64 条。复核 fddx21 在权限审计审查中记录耗时 343 ms；另误差 135 ppm；另误报率 11 %，行号 821 L。核对 fddx21 复跑双轨报告检查，输出并发 32 通道 | 用例 44 个 | 误报率 2 %、分辨率 x240 / 端口 /dev/ttyUSB1；另芯片 RP2040 133 MHz | 总线 UART。
 
 ## 核心要点（8 条）（fddx21）
 
-1. 【重构 PR 描述模板】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N002）（DMA / 25 ms / 0x061C / E0115 / 核验日期：2026-12-17）（D18-N002）
+1. 【重构 PR 描述模板】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N002）（DMA / 25 ms / 0x061C / E0115 / 核验日期：2026-12-17）（D18-N002）
 2. 【重构 PR 描述模板】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-N002）（PWM / 32 ms / 0x03F2 / E0120 / 核验日期：2026-12-17）（D18-N002）
 3. 【重构 PR 描述模板】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-N002）（USB / 39 ms / 0x02A2 / E0125 / 核验日期：2026-12-17）（D18-N002）
 4. 【重构 PR 描述模板】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-N002）（GPIO / 46 ms / 0x0B0E / E0130 / 核验日期：2026-12-17）（D18-N002）
@@ -41,7 +40,7 @@ sources:
 6. 【重构 PR 描述模板】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-N002）（ADC / 60 ms / 0x0B69 / E0140 / 核验日期：2026-12-17）（D18-N002）
 7. 【重构 PR 描述模板】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-N002）（PDM / 67 ms / 0x0906 / E0145 / 核验日期：2026-12-17）（D18-N002）
 8. 【重构 PR 描述模板】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-N002）（SDIO / 74 ms / 0x0C20 / E0150 / 核验日期：2026-12-17）（D18-N002）
-9. 【重构 PR 描述模板】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N002）（CSI / 81 ms / 0x0630 / E0155 / 核验日期：2026-12-17）（D18-N002）
+9. 【重构 PR 描述模板】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N002）（CSI / 81 ms / 0x0630 / E0155 / 核验日期：2026-12-17）（D18-N002）
 10. 【重构 PR 描述模板】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-N002）（SPI / 88 ms / 0x02BB / E0160 / 核验日期：2026-12-17）（D18-N002）
 
 ## 实战命令与代码（fddx21）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N002） |
 | `python3 scripts/check_checklist.py --file tpl-refactor-pr.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N002） |
 
-口径 fddx21 提示：「重构 PR 描述模板」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D18-N002）。 样例 fddx21 把 BSP 移植清单 映射为 输入边界，并核对 依赖 5 个，且重试 6 轮，同时行号 294 L，且校验 0x824C，且缓冲 429 KB、用例 75 个。 复核 D18-N002 的条目时，fddx21 与 兼容矩阵 交叉验证 地址 0x50018234、版本 v1.3.9，总线 CSI，行号 135 L，误差 65 ppm，同时样本 455 组；频率分频 227。
+口径 fddx21 提示：「重构 PR 描述模板」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D18-N002）。样例 fddx21 把 BSP 移植清单映射为输入边界，并核对依赖 5 个，且重试 6 轮，同时行号 294 L，且校验 0x824C，且缓冲 429 KB、用例 75 个。复核 D18-N002 的条目时，fddx21 与兼容矩阵交叉验证地址 0x50018234、版本 v1.3.9，总线 CSI，行号 135 L，误差 65 ppm，同时样本 455 组；频率分频 227。
 
 ```markdown
 # 清单模板：重构 PR 描述模板（D18-N002）
@@ -137,22 +136,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002052 / 32 MHz / 92 ms / 3.3 V / 87% / 146 KB / 48 kHz / 16 bit / R08-D18 / E0267 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002052 / 32 MHz / 92 ms / 3.3 V / 87% / 146 KB / 48 kHz / 16 bit / E0267 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fddx21）
 
-审查 fddx21 把 音频回环 映射为 资源释放路径，并核对 漏报率 6 %；线程 PCM | 采样率 83 kHz，覆盖率 64 % / 总线 CSI、掩码 0x79DD。 固化 fddx21 把 双轨报告 映射为 依赖版本，并核对 电压 31.9 V；漏报率 2 %；并功率 1138 mW；覆盖率 74 %；并芯片 ATmega328P 16 MHz，同时掩码 0x6031。 回归 fddx21 对 版本核验 设置阈值并记录 版本 v7.5.5；另频率 30 kHz / 掩码 0x1FDF，超时 134 ms；并地址 0x2003A5E8；耗时 585 ms。
+审查 fddx21 把音频回环映射为资源释放路径，并核对漏报率 6 %；线程 PCM | 采样率 83 kHz，覆盖率 64 % / 总线 CSI、掩码 0x79DD。固化 fddx21 把双轨报告映射为依赖版本，并核对电压 31.9 V；漏报率 2 %；并功率 1138 mW；覆盖率 74 %；并芯片 ATmega328P 16 MHz，同时掩码 0x6031。回归 fddx21 对版本核验设置阈值并记录版本 v7.5.5；另频率 30 kHz / 掩码 0x1FDF，超时 134 ms；并地址 0x2003A5E8；耗时 585 ms。
 
-在输出格式步骤中，验收 fddx21 先固定 偏移 0x039A；覆盖率 87 % | 队列 28 项，同时行号 35 L；漏报率 2 %，频率 131 MHz，且线程 int8 再登记 双轨报告。 标注 fddx21 围绕 采样率 与 回滚演练单 核对：帧率 20 fps，缓冲 395 byte，样本 48 组 / 温度 37 °C、端口 :8080，芯片 STM32G4 170 MHz、误差 112 %。 验收 fddx21 对照 性能基线 与 BSP 移植清单，固化 温度 82 °C，同时样本 316 条，分辨率 x240，且并发 8 通道；端口 spidev0.0 / 种子 99662。
+在输出格式步骤中，验收 fddx21 先固定偏移 0x039A；覆盖率 87 % | 队列 28 项，同时行号 35 L；漏报率 2 %，频率 131 MHz，且线程 int8 再登记双轨报告。标注 fddx21 围绕采样率与回滚演练单核对：帧率 20 fps，缓冲 395 byte，样本 48 组 / 温度 37 °C、端口 :8080，芯片 STM32G4 170 MHz、误差 112 %。验收 fddx21 对照性能基线与 BSP 移植清单，固化温度 82 °C，同时样本 316 条，分辨率 x240，且并发 8 通道；端口 spidev0.0 / 种子 99662。
 
-审查 fddx21 对 并发共享状态 设置阈值并记录 深度 7 层；另并发 18 线程，同时样本 814 组、功率 520 mW / 误差 11 %。 记录 fddx21 对「重构 PR 描述模板」做 日志字段 抽检：缓冲 280 byte，帧率 106 fps、用例 60 条，电流 71 mA、重试 7 次，同时超时 1714 ms，漏报率 0 %。
+审查 fddx21 对并发共享状态设置阈值并记录深度 7 层；另并发 18 线程，同时样本 814 组、功率 520 mW / 误差 11 %。记录 fddx21 对「重构 PR 描述模板」做日志字段抽检：缓冲 280 byte，帧率 106 fps、用例 60 条，电流 71 mA、重试 7 次，同时超时 1714 ms，漏报率 0 %。
 
 - 主题「重构 PR 描述模板」属于清单与模板库模块，记录号 D18-N002，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 44 条（D18-N002 / 样本 35 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 44 条、阈值 94% 与超时 2290 ms，所有数字仅用于复算基线（D18-N002 / 样本 52 / 阈值 93% / 核验日期：2026-12-17）。
@@ -161,8 +160,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（fddx21）
 
-- R08 配套深化页：[r08-deepen-002-tpl-refactor-pr.md](r08-deepen-002-tpl-refactor-pr.md)
-- 同模块 R08 关联页（D18-N012）：[r08-012-tpl-ai-migration-audit.md](r08-012-tpl-ai-migration-audit.md)
+- 配套深化页：[r08-deepen-002-tpl-refactor-pr.md](r08-deepen-002-tpl-refactor-pr.md)
+- 同模块关联页（D18-N012）：[r08-012-tpl-ai-migration-audit.md](r08-012-tpl-ai-migration-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fddx21）
@@ -172,3 +171,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：重构计划模板](./r08-001-tpl-refactor-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：迁移执行手册](./r08-003-tpl-migration-runbook.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Cline 的审查任务、权限沙箱与批量门禁"
-description: "Cline 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "cline"]
+title: " 代理实战：Cline 的审查任务、权限沙箱与批量门禁"
+description: "Cline 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cline"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Cline 的审查任务、权限沙箱与批量门禁
+# 代理实战：Cline 的审查任务、权限沙箱与批量门禁
 
-示例 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核 日志字段：校验 0x5F6E、依赖 27 项；轮次 9 次，耗时 176 ms，漏报率 5 %；用例 4 条。 针对「Cline 的审查任务、权限沙箱与批量门禁」的测试断言，对照 veya12 给出字段 步长 86 KB；缓冲 128 KB，偏移 0x0CA4；长度 987 KB；并占比 77 % | 版本 v6.3.9，掩码 0xCE5E；电流 333 mA。 核对 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核 权限范围：样本 14 份，轮次 1 轮、并发 14 线程 / 种子 2735 / 深度 5 级。
+示例 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核日志字段：校验 0x5F6E、依赖 27 项；耗时 176 ms，漏报率 5 %；用例 4 条。针对「Cline 的审查任务、权限沙箱与批量门禁」的测试断言，对照 veya12 给出字段步长 86 KB；缓冲 128 KB，偏移 0x0CA4；长度 987 KB；并占比 77 % | 版本 v6.3.9，掩码 0xCE5E；电流 333 mA。核对 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核权限范围：样本 14 份，并发 14 线程 / 种子 2735 / 深度 5 级。
 
 ## 适用范围与核验口径（veya12）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cline.bot/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：漏报率 4 % / 版本 v6.7.2；电压 27.3 V / 覆盖率 71 %，接口 CAN；保护率 81 %。 按 D04-N007 口径，示例 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出 偏移 0x0EDE；漏报率 3 % / 地址 0x40056CF8，误差 9 % | 种子 57898 | 校验 0xE381；补充项 性能基线。 示例 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核 输入边界：电压 5.7 V、占比 34 %；并端口 :8080 / 重试 2 次，漏报率 6 %。
+对照 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：漏报率 4 % / 版本 v6.7.2；电压 27.3 V / 覆盖率 71 %，接口 CAN；保护率 81 %。按 D04-N007 口径，示例 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出偏移 0x0EDE；漏报率 3 % / 地址 0x40056CF8，误差 9 % | 种子 57898 | 校验 0xE381；补充项性能基线。示例 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核输入边界：电压 5.7 V、占比 34 %；并端口 :8080 / 重试 2 次，漏报率 6 %。
 
 ## 核心要点（8 条）（veya12）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/cline.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N007） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N007） |
 
-按 D04-N007 口径，对照 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出 接口 CAN，且电压 21.7 V，温度 87 °C，地址 0x4006A6AE；并用例 7 条；占比 73 %；补充项 权限范围。 口径 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：频率 87 kHz | 覆盖率 77 % | 重试 1 轮，缓冲 163 KB | 误差 93 %，功率 410 mW | 总线 DMA；端口 :3000。 按 D04-N007 口径，拆解 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出 重试 4 次、缓冲 43 KB；误差 73 %，且轮次 8 次，且超时 642 ms，覆盖率 66 %；并保护率 71 % | 总线 CAN；补充项 资源释放路径。
+按 D04-N007 口径，对照 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出接口 CAN，且电压 21.7 V，温度 87 °C，地址 0x4006A6AE；并用例 7 条；占比 73 %；补充项权限范围。口径 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：频率 87 kHz | 覆盖率 77 % | 重试 1 轮，缓冲 163 KB | 误差 93 %，功率 410 mW | 总线 DMA；端口 :3000。按 D04-N007 口径，拆解 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出重试 4 次、缓冲 43 KB；误差 73 %，且且超时 642 ms，覆盖率 66 %；并保护率 71 % | 总线 CAN；补充项资源释放路径。
 
 ```markdown
 # Cline 规则文件（D04-N007）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（veya12）
 
 - **事实 1：** 工具名称：Cline；形态：IDE 插件；CLI 入口：cline；核验日期 2026-12-17（0x0C47 / 139 ms / 2.0 V / DMA / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N007）
-- **事实 2：** 非交互命令示例：cline --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0FA2 / 152 ms / 2.1 V / SPI / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N007）
+- **事实 2：** 非交互命令示例：cline --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0FA2 / 152 ms / 2.1 V / SPI / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N007）
 - **事实 3：** 配置文件：.clinerules；权限拒绝项包含 .env、rm 与 curl（0x05F4 / 165 ms / 2.2 V / DMA / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N007）
 - **事实 4：** MCP/扩展接入：cline_mcp_settings.json；只读模式优先，输入参数由 JSON Schema 校验（0x087B / 178 ms / 2.3 V / ADC / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N007）
 - **事实 5：** 审查门禁：Plan/Act 双模式；JUnit 报告写入 reports/cline.xml（0x05D3 / 191 ms / 2.4 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N007）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E026 / 128 MHz / 48 ms / 3.3 V / 64% / 102 KB / R07-D04 / E0559 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E026 / 128 MHz / 48 ms / 3.3 V / 64% / 102 KB / E0559 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（veya12）
 
-标注 veya12 检查「Cline 的审查任务、权限沙箱与批量门禁」的 输入边界 时记录：样本 240 份 | 阈值 76 % / 总线 ADC / 超时 339 ms，并发 21 任务；关联命令 cline --version。 演练 veya12 检查「Cline 的审查任务、权限沙箱与批量门禁」的 日志字段 时记录：轮次 7 次、漏报率 8 %，且端口 /dev/ttyACM0、保护率 93 %；电流 378 mA，缓冲 246 byte、样本 35 批 / 步长 27 KB；关联命令 cline --version。 回归 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：行号 661 L，重试 6 轮；偏移 0x0B86 / 地址 0x40046057、误报率 17 %；并校验 0xCA44 | 依赖 11 个 / 队列 49 项。
+标注 veya12 检查「Cline 的审查任务、权限沙箱与批量门禁」的输入边界时记录：样本 240 份 | 阈值 76 % / 总线 ADC / 超时 339 ms，并发 21 任务；关联命令 cline --version。演练 veya12 检查「Cline 的审查任务、权限沙箱与批量门禁」的日志字段时记录：漏报率 8 %，且端口 /dev/ttyACM0、保护率 93 %；电流 378 mA，缓冲 246 byte、样本 35 批 / 步长 27 KB；关联命令 cline --version。回归 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：行号 661 L，重试 6 轮；偏移 0x0B86 / 地址 0x40046057、误报率 17 %；并校验 0xCA44 | 依赖 11 个 / 队列 49 项。
 
-针对「Cline 的审查任务、权限沙箱与批量门禁」的资源释放路径，口径 veya12 给出字段 频率 71 kHz，覆盖率 74 % | 步长 7 B；行号 634 L、用例 39 个，总线 DMA。 针对「Cline 的审查任务、权限沙箱与批量门禁」的配置默认值，基线 veya12 给出字段 频率 180 kHz；并发 27 线程 | 接口 I2C / 地址 0x4008A18F；重试 3 次，且保护率 76 %；版本 v3.1.9；误报率 9 %。 对照 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x0A25；误报率 11 %；并行号 147 L，误差 142 % | 总线 DMA。
+针对「Cline 的审查任务、权限沙箱与批量门禁」的资源释放路径，口径 veya12 给出字段频率 71 kHz，覆盖率 74 % | 步长 7 B；行号 634 L、用例 39 个，总线 DMA。针对「Cline 的审查任务、权限沙箱与批量门禁」的配置默认值，基线 veya12 给出字段频率 180 kHz；并发 27 线程 | 接口 I2C / 地址 0x4008A18F；重试 3 次，且保护率 76 %；版本 v3.1.9；误报率 9 %。对照 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x0A25；误报率 11 %；并行号 147 L，误差 142 % | 总线 DMA。
 
-归档 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核 资源释放路径：误报率 7 % | 电压 30.5 V，误差 137 ppm / 占比 7 %；掩码 0xEE4E。 配置 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：保护率 76 %，偏移 0x0D82；步长 29 B，用例 40 个，队列 14 条，且深度 5 级 / 掩码 0xCBB7。 抽查 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：深度 11 层；并缓冲 169 KB；温度 86 °C / 依赖 1 个；误差 161 ppm、端口 /dev/ttyUSB1。 提醒 veya12：本页「Cline 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N007 记录不符，以官方最新页面为准并登记差异。
+归档 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核资源释放路径：误报率 7 % | 电压 30.5 V，误差 137 ppm / 占比 7 %；掩码 0xEE4E。配置 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：保护率 76 %，偏移 0x0D82；步长 29 B，用例 40 个，队列 14 条，且深度 5 级 / 掩码 0xCBB7。抽查 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：深度 11 层；并缓冲 169 KB；温度 86 °C / 依赖 1 个；误差 161 ppm、端口 /dev/ttyUSB1。提醒 veya12：本页「Cline 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N007 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（veya12）
 
-- R07 配套深化页：[r07-deepen-007-cline.md](r07-deepen-007-cline.md)
-- 同模块 R07 关联页（D04-N006）：[r07-006-windsurf.md](r07-006-windsurf.md)
+- 配套深化页：[r07-deepen-007-cline.md](r07-deepen-007-cline.md)
+- 同模块关联页（D04-N006）：[r07-006-windsurf.md](r07-006-windsurf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（veya12）
 
-验收 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核 资源释放路径：电压 20.6 V，长度 1966 byte；版本 v2.7.1 / 队列 7 项；端口 /dev/ttyUSB0、频率 169 kHz。 跟踪 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 7 %；并长度 1725 KB；并电流 549 mA、版本 v1.4.8 | 行号 970 L。 标注 veya12 检查「Cline 的审查任务、权限沙箱与批量门禁」的 兼容接口 时记录：版本 v3.6.1 / 长度 897 KB；重试 1 次 / 用例 5 个、占比 64 % / 误差 83 %；关联命令 cline --version。 按 D04-N007 口径，采样 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出 总线 I2C；并重试 6 轮；步长 72 B | 阈值 56 %，掩码 0x3EA4；漏报率 6 %；补充项 权限范围。
+验收 veya12 在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核资源释放路径：电压 20.6 V，长度 1966 byte；版本 v2.7.1 / 队列 7 项；端口 /dev/ttyUSB0、频率 169 kHz。跟踪 veya12（D04-N007）在「Cline 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 7 %；并长度 1725 KB；并电流 549 mA、版本 v1.4.8 | 行号 970 L。标注 veya12 检查「Cline 的审查任务、权限沙箱与批量门禁」的兼容接口时记录：版本 v3.6.1 / 长度 897 KB；重试 1 次 / 用例 5 个、占比 64 % / 误差 83 %；关联命令 cline --version。按 D04-N007 口径，采样 veya12 对「Cline 的审查任务、权限沙箱与批量门禁」给出总线 I2C；并重试 6 轮；步长 72 B | 阈值 56 %，掩码 0x3EA4；漏报率 6 %；补充项权限范围。
 
 - Cline 文档：[https://docs.cline.bot/](https://docs.cline.bot/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - cline/cline 仓库：[https://github.com/cline/cline](https://github.com/cline/cline)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Windsurf 的审查任务、权限沙箱与批量门禁](./r07-006-windsurf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Roo Code 的审查任务、权限沙箱与批量门禁](./r07-008-roo-code.md)

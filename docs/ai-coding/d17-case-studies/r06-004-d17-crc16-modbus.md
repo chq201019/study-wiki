@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC 校验）"
-description: "Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC 校验）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "crc16-modbus"]
+description: "Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC 校验）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "crc16-modbus"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC 校验）
 
-核对 ccex18：校验 0xE86F；电压 3.1 V；步长 24 KB；功率 761 mW；掩码 0x74BC。 记录 ccex18：重试 7 次；超时 98 ms；电压 2.5 V；时钟 20 MHz；主题 Modbus RTU CRC16 帧校验与翻转检测属性测试 / CRC 校验。 口径 ccex18：偏移 0xE8B4，功率 359 mW，频率 682 kHz，阈值 80 %。
+核对 ccex18：校验 0xE86F；电压 3.1 V；步长 24 KB；功率 761 mW；掩码 0x74BC。记录 ccex18：重试 7 次；超时 98 ms；电压 2.5 V；时钟 20 MHz；主题 Modbus RTU CRC16 帧校验与翻转检测属性测试 / CRC 校验。口径 ccex18：偏移 0xE8B4，功率 359 mW，频率 682 kHz，阈值 80 %。
 
 ## 适用范围与核验口径（dlqguw）
 
@@ -40,12 +39,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ccex18：时钟 169 MHz，温度 69 °C，电流 755 mA，偏移 0x1DBD，功率 270 mW，总线 ADC。 基线 ccex18：时钟 181 MHz，功率 871 mW，超时 600 ms，校验 0x714A，掩码 0x74BC，总线 UART。 示例 ccex18：步长 54 B，总线 DMA，校验 0x2A03，阈值 88 %，重试 6 轮，接口 DMA。
+示例 ccex18：时钟 169 MHz，温度 69 °C，电流 755 mA，偏移 0x1DBD，功率 270 mW，总线 ADC。基线 ccex18：时钟 181 MHz，功率 871 mW，超时 600 ms，校验 0x714A，掩码 0x74BC，总线 UART。示例 ccex18：步长 54 B，总线 DMA，校验 0x2A03，阈值 88 %，重试 6 轮，接口 DMA。
 
 ## 核心要点（8 条）（dlqguw）
 
 1. 【crc16-modbus】进入目录 /tmp/opencode/ai_r06_cases/crc16-modbus，修复前运行 `python3 test_impl.py`：5/8 通过，rc=1，尾行 `PASS 5/8`（DMA / 50 ms / 核验日期：2026-12-17）（D17-new-004）
-2. 缺陷与修复：首版初值写成 0x0000 且位移方向错误，标准向量 123456789 得不到 0x4B37。 修复做法：使用初值 0xFFFF、右移多项式 0xA001，并通过单比特翻转测试确认检错能力。（PWM / 57 ms / 核验日期：2026-12-17）（D17-new-004）
+2. 缺陷与修复：首版初值写成 0x0000 且位移方向错误，标准向量 123456789 得不到 0x4B37。修复做法：使用初值 0xFFFF、右移多项式 0xA001，并通过单比特翻转测试确认检错能力。（PWM / 57 ms / 核验日期：2026-12-17）（D17-new-004）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（PWM / 64 ms / 核验日期：2026-12-17）（D17-new-004）
 4. diff 统计：+5/-5 行，hunks=1，源码 10 行、测试 23 行（I2C / 71 ms / 核验日期：2026-12-17）（D17-new-004）
 5. 耗时（本机墙钟）：修复前 46.22 ms、修复后 42.84 ms，合计 89.06 ms，复跑结果与记录一致（CAN / 78 ms / 核验日期：2026-12-17）（D17-new-004）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-004） |
 | `cd /tmp/opencode/ai_r06_cases/crc16-modbus && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-004） |
 
-记录 ccex18：掩码 0x6647，接口 DMA，阈值 62 %，步长 11 B，重试 5 次。 跟踪 ccex18：重试 2 轮，掩码 0x7C54，偏移 0x93A0，接口 UART。 核对 ccex18：阈值 60 %；重试 8 轮；频率 71 kHz；接口 SPI；掩码 0x74BC。
+记录 ccex18：掩码 0x6647，接口 DMA，阈值 62 %，步长 11 B，重试 5 次。跟踪 ccex18：重试 2 轮，掩码 0x7C54，偏移 0x93A0，接口 UART。核对 ccex18：阈值 60 %；重试 8 轮；频率 71 kHz；接口 SPI；掩码 0x74BC。
 
 ```bash
 #!/usr/bin/env bash
@@ -181,32 +180,36 @@ def t_idempotent(): assert impl.crc16(b"abc") == impl.crc16(b"abc")
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020CC / 32 MHz / 214 ms / 3.3 V / 78% / 268 KB / R06-D17 / E0573 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020CC / 32 MHz / 214 ms / 3.3 V / 78% / 268 KB / E0573 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dlqguw）
 
-示例 ccex18：掩码 0x6647；总线 ADC；功率 480 mW；偏移 0x1DBD；电流 762 mA。 跟踪 ccex18：校验 0xE86F、阈值 63 %、步长 35 KB、温度 95 °C。 口径 ccex18：掩码 0x6647；时钟 27 MHz；电流 86 mA；步长 31 B；温度 28 °C；命令 python3 test_impl.py。
+示例 ccex18：掩码 0x6647；总线 ADC；功率 480 mW；偏移 0x1DBD；电流 762 mA。跟踪 ccex18：校验 0xE86F、阈值 63 %、步长 35 KB、温度 95 °C。口径 ccex18：掩码 0x6647；时钟 27 MHz；电流 86 mA；步长 31 B；温度 28 °C；命令 python3 test_impl.py。
 
-验收 ccex18：总线 UART；校验 0x4C3B；阈值 76 %；步长 15 B；接口 I2C。 归档 ccex18：掩码 0x6647；样本 55 条；电压 1.8 V；偏移 0x1DBD。 配置 ccex18：总线 GPIO；功率 736 mW；偏移 0x93A0；电压 3.4 V。
+验收 ccex18：总线 UART；校验 0x4C3B；阈值 76 %；步长 15 B；接口 I2C。归档 ccex18：掩码 0x6647；样本 55 条；电压 1.8 V；偏移 0x1DBD。配置 ccex18：总线 GPIO；功率 736 mW；偏移 0x93A0；电压 3.4 V。
 
-口径 ccex18：温度 57 °C，步长 48 B，校验 0x2A03，频率 616 kHz，时钟 25 MHz，重试 5 次。 复核 ccex18：电流 780 mA；功率 783 mW；偏移 0x93A0；步长 43 B。 复核 ccex18：温度 35 °C；校验 0x4C3B；步长 33 B；电流 670 mA；功率 694 mW；接口 SPI。 记录 ccex18：时钟 163 MHz、接口 I2C、功率 647 mW、偏移 0x1DBD。 口径 ccex18：温度 76 °C，步长 64 KB，电流 453 mA，电压 2.2 V，校验 0x61EE，时钟 126 MHz。
+口径 ccex18：温度 57 °C，步长 48 B，校验 0x2A03，频率 616 kHz，时钟 25 MHz，重试 5 次。复核 ccex18：电流 780 mA；功率 783 mW；偏移 0x93A0；步长 43 B。复核 ccex18：温度 35 °C；校验 0x4C3B；步长 33 B；电流 670 mA；功率 694 mW；接口 SPI。记录 ccex18：时钟 163 MHz、接口 I2C、功率 647 mW、偏移 0x1DBD。口径 ccex18：温度 76 °C，步长 64 KB，电流 453 mA，电压 2.2 V，校验 0x61EE，时钟 126 MHz。
 
 ## 关联阅读（dlqguw）
 
-- R06 配套深化页：[r06-deepen-004-d17-snapshot-normalize.md](r06-deepen-004-d17-snapshot-normalize.md)
-- R06 配套深化页：[r06-deepen-004-d17-snapshot-normalize.md](r06-deepen-004-d17-snapshot-normalize.md)
-- 同模块 R06 关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
+- 配套深化页：[r06-deepen-004-d17-snapshot-normalize.md](r06-deepen-004-d17-snapshot-normalize.md)
+- 配套深化页：[r06-deepen-004-d17-snapshot-normalize.md](r06-deepen-004-d17-snapshot-normalize.md)
+- 同模块关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 zgx65：样本 67 条，阈值 65%，超时 453 ms，校验 0x0565，SPI 总线 109 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 10 条，阈值 61%，超时 99 ms，校验 0x02E7，DMA 总线 149 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 72 条，阈值 74%，超时 475 ms，校验 0x04E9，SPI 总线 149 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 14 条，阈值 75%，超时 375 ms，校验 0x0DD1，SPI 总线 106 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 76 条，阈值 76%，超时 114 ms，校验 0x0462，ADC 总线 129 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 89 条，阈值 66%，超时 273 ms，校验 0x0585，CAN 总线 31 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 78 条，阈值 61%，超时 222 ms，校验 0x022A，ADC 总线 104 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 72 条，阈值 75%，超时 259 ms，校验 0x0675，ADC 总线 80 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。 记录 zgx65：样本 19 条，阈值 62%，超时 155 ms，校验 0x0973，ADC 总线 74 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。
+记录 zgx65：样本 67 条，阈值 65%，超时 453 ms，校验 0x0565，SPI 总线 109 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 10 条，阈值 61%，超时 99 ms，校验 0x02E7，DMA 总线 149 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 72 条，阈值 74%，超时 475 ms，校验 0x04E9，SPI 总线 149 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 14 条，阈值 75%，超时 375 ms，校验 0x0DD1，SPI 总线 106 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 76 条，阈值 76%，超时 114 ms，校验 0x0462，ADC 总线 129 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 89 条，阈值 66%，超时 273 ms，校验 0x0585，CAN 总线 31 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 78 条，阈值 61%，超时 222 ms，校验 0x022A，ADC 总线 104 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 72 条，阈值 75%，超时 259 ms，校验 0x0675，ADC 总线 80 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。记录 zgx65：样本 19 条，阈值 62%，超时 155 ms，校验 0x0973，ADC 总线 74 MHz，主题 Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（dlqguw）
 
-跟踪 ccex18：总线 UART、频率 442 kHz、校验 0x2A03、超时 240 ms、重试 3 轮、掩码 0xD6E7。 验收 ccex18：电压 1.8 V、接口 GPIO、功率 340 mW、偏移 0x1DBD、电流 668 mA、样本 21 条。 配置 ccex18：电压 3.4 V；偏移 0xAD21；总线 CAN；掩码 0xD9B2。 样例 ccex18：掩码 0x6647、时钟 213 MHz、样本 53 份、频率 774 kHz。 提醒 ccex18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Modbus RTU CRC16 帧校验与翻转检测属性测试 / CRC 校验」记录不符以官方最新页面为准。 核对 ccex18：记录 D17-new-004 的主题为「Modbus RTU CRC16 帧校验与翻转检测属性测试 / CRC 校验」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+跟踪 ccex18：总线 UART、频率 442 kHz、校验 0x2A03、超时 240 ms、重试 3 轮、掩码 0xD6E7。验收 ccex18：电压 1.8 V、接口 GPIO、功率 340 mW、偏移 0x1DBD、电流 668 mA、样本 21 条。配置 ccex18：电压 3.4 V；偏移 0xAD21；总线 CAN；掩码 0xD9B2。样例 ccex18：掩码 0x6647、时钟 213 MHz、样本 53 份、频率 774 kHz。提醒 ccex18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Modbus RTU CRC16 帧校验与翻转检测属性测试 / CRC 校验」记录不符以官方最新页面为准。核对 ccex18：记录 D17-new-004 的主题为「Modbus RTU CRC16 帧校验与翻转检测属性测试 / CRC 校验」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量）](./r06-003-d17-varint-property.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：变异杀死率门槛函数与零样本保护（变异测试 / 度量口径）](./r06-005-d17-mutation-gate.md)

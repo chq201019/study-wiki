@@ -1,18 +1,16 @@
 ---
-title: "STM32MP1 错误码速查表：GPIO 输出无效/引脚占用（STM32MP157C-DK2 · R02-002）"
-description: "STM32MP1 错误码速查表：GPIO 输出无效/引脚占用；适用 STM32MP157C-DK2 与 STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32MP1 错误码速查表：GPIO 输出无效/引脚占用（STM32MP157C-DK2）"
+description: "STM32MP1 错误码速查表：GPIO 输出无效/引脚占用；适用 STM32MP157C-DK2 与 STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-mp1"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-mp1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32MP1 / STM32MP157C-DK2 / STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32MP157A-DK1/DK2 板级原理图与 Errata（2026-12 核验）"
 ---
 
-# STM32MP1 错误码速查表：GPIO 输出无效/引脚占用（STM32MP157C-DK2 · R02-002）
+# STM32MP1 错误码速查表：GPIO 输出无效/引脚占用（STM32MP157C-DK2）
 
-> **适用型号/版本**：STM32MP1（代表：STM32MP157C-DK2）｜ **SDK/工具链**：STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32MP1（代表：STM32MP157C-DK2）｜ **SDK/工具链**：STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **GPIO 输出无效/引脚占用 / 低功耗/看门狗/复位错误边界**：M4：Sleep / Stop / Standby（与 A7 协同由资源管理器设置）；唤醒失败复核唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单 · GPIO 输出无效/引脚占用**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 的构建产物与日志用于比对。
 10. **与其他错误区分（GPIO 输出无效/引脚占用）**：勿把「GPIO 输出无效/引脚占用」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新测试 M4 EXTI 中断不进（SYSCFG_EXTICR 或 EXTI 路由未配） 是否仍存在、openocd -f board/stm32mp15x_dk2.cfg 工具参数是否变化，并对比修改前后寄存器读值。
+11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新测试 M4 EXTI 中断不进（SYSCFG_EXTICR 或 EXTI 路由未配） 是否仍存在、openocd -f board/stm32mp15x_dk2.cfg 工具参数是否变化，并对比修改前后寄存器读值。
 12. **GPIO 输出无效/引脚占用 / 来源与核验边界**：核验日期 2026-12-16；依据 ST STM32MP1 系列 Datasheet Pin Definitions 与复用表（Alternate function） 与 ST STM32CubeMP1 v1.6.x HAL/LL 与 OpenSTLinux 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| Linux 侧 gpiochip 申请失败 EBUSY（引脚被其他驱动占用） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOx_OTYPER 与日志；EXTI2 | 先复核时钟/复位；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
-| M4 EXTI 中断不进（SYSCFG_EXTICR 或 EXTI 路由未配） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOx_OSPEEDR 与日志；EXTI3 | 回读状态寄存器；参考 cmake --build build --target firmware |
-| A7/M4 并操作同一 GPIO 导致电平冲突 | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOx_PUPDR 与日志；EXTI4 | 查验引脚复用；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOx_IDR/ODR 与日志；EXTI9_5 | 清标志后重测；参考 openocd -f board/stm32mp15x_dk2.cfg |
-| 设备树 pinctrl 设置错误导致引脚功能不生效 | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOx_BSRR 与日志；EXTI15_10 | 对照勘误表；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
+| Linux 侧 gpiochip 申请失败 EBUSY（引脚被其他驱动占用） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOx_OTYPER 与日志；EXTI2 | 先复核时钟/复位；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
+| M4 EXTI 中断不进（SYSCFG_EXTICR 或 EXTI 路由未配） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOx_OSPEEDR 与日志；EXTI3 | 回读状态寄存器；参考 cmake --build build --target firmware |
+| A7/M4 并操作同一 GPIO 导致电平冲突 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOx_PUPDR 与日志；EXTI4 | 查验引脚复用；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOx_IDR/ODR 与日志；EXTI9_5 | 清标志后重测；参考 openocd -f board/stm32mp15x_dk2.cfg |
+| 设备树 pinctrl 设置错误导致引脚功能不生效 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOx_BSRR 与日志；EXTI15_10 | 对照勘误表；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32MP1 TIM · STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） · STM32MP157C-DK2 · R02-002
+/* STM32Cube STM32MP1 TIM · STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） · STM32MP157C-DK2 · 
  * 主题: GPIO 输出无效/引脚占用 | 焦点: TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） */
 #include "stm32mp1xx_hal.h"
 void r02_pwm_init(void) {
@@ -81,7 +79,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32MP157C-DK2 的「GPIO 输出无效/引脚占用」复核清单比对 TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） 与 IWDG 复位（M4 未喂狗或 Linux watchdog 超时），以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32MP157C-DK2 的「GPIO 输出无效/引脚占用」复核清单比对 TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） 与 IWDG 复位（M4 未喂狗或 Linux watchdog 超时），以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「GPIO 输出无效/引脚占用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32MP157C-DK2）：围绕「GPIO 输出无效/引脚占用」在 TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） 上搭建最小测试，记录 `cmake --build build --target firmware` 的输出，并复核 `GPIOx_MODER` 的读回值。
-- 任务 B：以 IWDG 复位（M4 未喂狗或 Linux watchdog 超时） 作交叉查验，对照 `TIM1_PSC` 与 `TIMx_UP` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 IWDG 复位（M4 未喂狗或 Linux watchdog 超时） 作交叉查验，对照 `TIM1_PSC` 与 `TIMx_UP` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「DDR/PMIC 电压设定错误导致启动失败」边界场景，按本页定位步骤排查并用 `openocd -f board/stm32mp15x_dk2.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32MP157C-DK2｜SDK STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）｜文档 ST STM32MP157 Reference Manual RM0436｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32MP157C-DK2｜SDK STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）｜文档 ST STM32MP157 Reference Manual RM0436｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32MP1 | STM32MP157C-DK2
+#  复核命令单 | STM32MP1 | STM32MP157C-DK2
 # 主题: GPIO 输出无效/引脚占用 | 焦点: TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF）
 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb | grep -A8 gpio
 gpioinfo
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stm32-mp1-error-003.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-mp1-error-003.md)
+
+---
+
+**上一篇**：[STM32MP1 错误码速查表：HardFault/崩溃与栈溢出（STM32MP157A-DK1](./r02-stm32-mp1-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32MP1 错误码速查表：中断不进与中断风暴（STM32MP157F-DK2 ·](./r02-stm32-mp1-error-003.md)

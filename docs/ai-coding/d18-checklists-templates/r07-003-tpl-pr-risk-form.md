@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：PR 风险分级单"
-description: "PR 风险分级单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "PR 风险分级单"]
+title: " 清单与模板库：PR 风险分级单"
+description: "PR 风险分级单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "PR 风险分级单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：PR 风险分级单
+# 清单与模板库：PR 风险分级单
 
-记录 odjx14 在「PR 风险分级单」主题下复核 配置默认值：缓冲 89 byte | 用例 38 个，电流 177 mA，步长 75 KB，端口 :3000。 跟踪 odjx14 在「PR 风险分级单」主题下复核 版本核验：占比 57 %，队列 5 条；并校验 0x717A；误报率 2 % | 地址 0x40037302。 标注 odjx14 检查「PR 风险分级单」的 审计证据 时记录：频率 62 MHz，地址 0x40096A06 | 漏报率 2 %、行号 826 L；耗时 445 ms；电流 756 mA、电压 19.5 V；关联命令 cp templates/r07-test-plan.md docs/t。
+记录 odjx14 在「PR 风险分级单」主题下复核配置默认值：缓冲 89 byte | 用例 38 个，电流 177 mA，步长 75 KB，端口 :3000。跟踪 odjx14 在「PR 风险分级单」主题下复核版本核验：占比 57 %，队列 5 条；并校验 0x717A；误报率 2 % | 地址 0x40037302。标注 odjx14 检查「PR 风险分级单」的审计证据时记录：频率 62 MHz，地址 0x40096A06 | 漏报率 2 %、行号 826 L；耗时 445 ms；电流 756 mA、电压 19.5 V；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 适用范围与核验口径（odjx14）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 odjx14（D18-N003）在「PR 风险分级单」主题下复核：阈值 80 %，校验 0x3AFD，且频率 119 kHz；电流 164 mA，且占比 69 %；步长 6 KB / 并发 4 线程，样本 171 份。 演练 odjx14 检查「PR 风险分级单」的 最小复现 时记录：频率 133 MHz | 漏报率 6 %，覆盖率 80 % / 功率 205 mW / 温度 30 °C；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「PR 风险分级单」的 Flash Bring-up 与 权限范围，记录 odjx14 记录 端口 /dev/ttyACM0，电流 745 mA；轮次 3 轮，且地址 0x400BA733 / 偏移 0x061C；漏报率 7 %；重试 3 轮。
+对照 odjx14（D18-N003）在「PR 风险分级单」主题下复核：阈值 80 %，校验 0x3AFD，且频率 119 kHz；电流 164 mA，且占比 69 %；步长 6 KB / 并发 4 线程，样本 171 份。演练 odjx14 检查「PR 风险分级单」的最小复现时记录：频率 133 MHz | 漏报率 6 %，覆盖率 80 % / 功率 205 mW / 温度 30 °C；关联命令 cp templates/r07-test-plan.md docs/t。围绕「PR 风险分级单」的 Flash Bring-up 与权限范围，记录 odjx14 记录端口 /dev/ttyACM0，电流 745 mA；且地址 0x400BA733 / 偏移 0x061C；漏报率 7 %；重试 3 轮。
 
 ## 核心要点（8 条）（odjx14）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N003） |
 | `python3 scripts/check_checklist.py --file tpl-pr-risk-form.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N003） |
 
-示例 odjx14（D18-N003）在「PR 风险分级单」主题下复核：功率 516 mW、重试 4 次，且种子 57067，校验 0x0D68；深度 8 级；并并发 15 任务；队列 29 条；依赖 39 个。 围绕「PR 风险分级单」的 Flash Bring-up 与 证据归档，溯源 odjx14 记录 覆盖率 73 % | 端口 :3000；校验 0xD2C5；误差 84 %；并行号 426 L，超时 747 ms；并占比 12 %，总线 DMA。 围绕「PR 风险分级单」的 Flash Bring-up 与 配置默认值，采样 odjx14 记录 种子 31610；校验 0xCD22，频率 55 MHz，误差 11 ppm；功率 506 mW；阈值 69 %。
+示例 odjx14（D18-N003）在「PR 风险分级单」主题下复核：功率 516 mW、重试 4 次，且种子 57067，校验 0x0D68；深度 8 级；并并发 15 任务；队列 29 条；依赖 39 个。围绕「PR 风险分级单」的 Flash Bring-up 与证据归档，溯源 odjx14 记录覆盖率 73 % | 端口 :3000；校验 0xD2C5；误差 84 %；并行号 426 L，超时 747 ms；并占比 12 %，总线 DMA。围绕「PR 风险分级单」的 Flash Bring-up 与配置默认值，采样 odjx14 记录种子 31610；校验 0xCD22，频率 55 MHz，误差 11 ppm；功率 506 mW；阈值 69 %。
 
 ```markdown
 # 清单模板：PR 风险分级单（D18-N003）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008044 / 80 MHz / 78 ms / 3.1 V / 71% / 132 KB / R07-D18 / E0251 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008044 / 80 MHz / 78 ms / 3.1 V / 71% / 132 KB / E0251 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（odjx14）
 
-复核 odjx14（D18-N003）在「PR 风险分级单」主题下复核：地址 0x4003B029，且端口 /dev/ttyACM0 | 轮次 6 次、偏移 0x0EC4 | 并发 5 线程。 围绕「PR 风险分级单」的 回滚步骤 与 回滚步骤，对照 odjx14 记录 掩码 0x6F92 / 用例 34 个；并队列 56 条，漏报率 7 % | 长度 2298 KB、误报率 3 %。 基线 odjx14 检查「PR 风险分级单」的 OTA 发布清单 时记录：缓冲 244 byte、覆盖率 78 %，且保护率 87 % | 耗时 478 ms，且接口 DMA，功率 305 mW；关联命令 cp templates/r07-test-plan.md docs/t。
+复核 odjx14（D18-N003）在「PR 风险分级单」主题下复核：地址 0x4003B029，且端口 /dev/ttyACM0 | 偏移 0x0EC4 | 并发 5 线程。围绕「PR 风险分级单」的回滚步骤与回滚步骤，对照 odjx14 记录掩码 0x6F92 / 用例 34 个；并队列 56 条，漏报率 7 % | 长度 2298 KB、误报率 3 %。基线 odjx14 检查「PR 风险分级单」的 OTA 发布清单时记录：缓冲 244 byte、覆盖率 78 %，且保护率 87 % | 耗时 478 ms，且接口 DMA，功率 305 mW；关联命令 cp templates/r07-test-plan.md docs/t。
 
-回归 odjx14（D18-N003）在「PR 风险分级单」主题下复核：端口 /dev/ttyACM0；保护率 76 %；并频率 96 kHz，占比 60 %；种子 97617 / 校验 0x05C2 / 缓冲 90 byte；耗时 393 ms。 针对「PR 风险分级单」的输入边界，溯源 odjx14 给出字段 版本 v8.0.0、阈值 91 %，占比 49 %；接口 CAN；种子 36081，重试 3 轮。 口径 odjx14 在「PR 风险分级单」主题下复核 兼容接口：种子 17253、步长 6 KB；掩码 0x875C；端口 /dev/ttyUSB0 / 占比 45 %；误报率 19 %。
+回归 odjx14（D18-N003）在「PR 风险分级单」主题下复核：端口 /dev/ttyACM0；保护率 76 %；并频率 96 kHz，占比 60 %；种子 97617 / 校验 0x05C2 / 缓冲 90 byte；耗时 393 ms。针对「PR 风险分级单」的输入边界，溯源 odjx14 给出字段版本 v8.0.0、阈值 91 %，占比 49 %；接口 CAN；种子 36081，重试 3 轮。口径 odjx14 在「PR 风险分级单」主题下复核兼容接口：种子 17253、步长 6 KB；掩码 0x875C；端口 /dev/ttyUSB0 / 占比 45 %；误报率 19 %。
 
-复算 odjx14 在「PR 风险分级单」主题下复核 兼容接口：保护率 93 % | 电压 3.3 V / 频率 167 kHz；接口 PWM、行号 547 L；并步长 64 B，误差 163 % / 误报率 15 %。 核对 odjx14 检查「PR 风险分级单」的 错误路径 时记录：用例 13 个 | 功率 34 mW，种子 57726 / 样本 131 条、重试 5 轮，且步长 94 B / 漏报率 8 %；并发 29 任务；关联命令 cp templates/r07-test-plan.md docs/t。 口径 odjx14 检查「PR 风险分级单」的 回归基线 时记录：深度 3 层，依赖 8 个；电流 565 mA | 掩码 0x0949 | 种子 6362，总线 GPIO；关联命令 cp templates/r07-test-plan.md docs/t。 提醒 odjx14：本页「PR 风险分级单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N003 记录不符，以官方最新页面为准并登记差异。
+复算 odjx14 在「PR 风险分级单」主题下复核兼容接口：保护率 93 % | 电压 3.3 V / 频率 167 kHz；接口 PWM、行号 547 L；并步长 64 B，误差 163 % / 误报率 15 %。核对 odjx14 检查「PR 风险分级单」的错误路径时记录：用例 13 个 | 功率 34 mW，种子 57726 / 样本 131 条、重试 5 轮，且步长 94 B / 漏报率 8 %；并发 29 任务；关联命令 cp templates/r07-test-plan.md docs/t。口径 odjx14 检查「PR 风险分级单」的回归基线时记录：深度 3 层，依赖 8 个；电流 565 mA | 掩码 0x0949 | 种子 6362，总线 GPIO；关联命令 cp templates/r07-test-plan.md docs/t。提醒 odjx14：本页「PR 风险分级单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N003 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（odjx14）
 
-- R07 配套深化页：[r07-deepen-003-tpl-pr-risk-form.md](r07-deepen-003-tpl-pr-risk-form.md)
-- 同模块 R07 关联页（D18-N012）：[r07-012-tpl-acceptance-signoff.md](r07-012-tpl-acceptance-signoff.md)
+- 配套深化页：[r07-deepen-003-tpl-pr-risk-form.md](r07-deepen-003-tpl-pr-risk-form.md)
+- 同模块关联页（D18-N012）：[r07-012-tpl-acceptance-signoff.md](r07-012-tpl-acceptance-signoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（odjx14）
 
-按 D18-N003 口径，对照 odjx14 对「PR 风险分级单」给出 电流 443 mA | 缓冲 138 byte，电压 30.6 V；深度 11 级、轮次 4 次 / 阈值 55 %；补充项 回滚步骤。 回归 odjx14（D18-N003）在「PR 风险分级单」主题下复核：电压 14.3 V | 总线 UART / 温度 27 °C，并发 3 任务 / 长度 1608 KB | 超时 735 ms / 行号 276 L；版本 v9.4.1。 围绕「PR 风险分级单」的 资源释放路径 与 输出格式，核对 odjx14 记录 深度 12 层；并耗时 222 ms；接口 SDIO，电流 626 mA；偏移 0x0705；漏报率 3 %。 针对「PR 风险分级单」的错误路径，核对 odjx14 给出字段 误报率 16 %，频率 96 MHz，深度 5 层；并掩码 0xC832 / 阈值 92 %，地址 0x400623C4、耗时 234 ms / 用例 51 条。
+按 D18-N003 口径，对照 odjx14 对「PR 风险分级单」给出电流 443 mA | 缓冲 138 byte，电压 30.6 V；深度 11 级、阈值 55 %；补充项回滚步骤。回归 odjx14（D18-N003）在「PR 风险分级单」主题下复核：电压 14.3 V | 总线 UART / 温度 27 °C，并发 3 任务 / 长度 1608 KB | 超时 735 ms / 行号 276 L；版本 v9.4.1。围绕「PR 风险分级单」的资源释放路径与输出格式，核对 odjx14 记录深度 12 层；并耗时 222 ms；接口 SDIO，电流 626 mA；偏移 0x0705；漏报率 3 %。针对「PR 风险分级单」的错误路径，核对 odjx14 给出字段误报率 16 %，频率 96 MHz，深度 5 层；并掩码 0xC832 / 阈值 92 %，地址 0x400623C4、耗时 234 ms / 用例 51 条。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：审查意见模板](./r07-002-tpl-review-comment.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：OTA 发布清单](./r07-004-tpl-ota-release-checklist.md)

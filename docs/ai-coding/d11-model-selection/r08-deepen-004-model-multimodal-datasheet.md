@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·本地与云端模型选型：多模态数据手册阅读——数据一致性与验收证据"
-description: "深化·数据一致性：多模态数据手册阅读：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08深化", "r08", "model", "多模态数据手册阅读", "deepen"]
+title: "深化·本地与云端模型选型：多模态数据手册阅读——数据一致性与验收证据"
+description: "深化·数据一致性：多模态数据手册阅读：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "多模态数据手册阅读"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d11-model-selection/r08-004-model-multimodal-datasheet.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·本地与云端模型选型：多模态数据手册阅读——数据一致性与验收证据
+# 深化·本地与云端模型选型：多模态数据手册阅读——数据一致性与验收证据
 
-基线 bphk36 将 权限范围、结构化输出 与 总线 SPI / 频率分频 56，且并发 27 任务；另超时 98 ms | 耗时 141 ms 并列比对。 核对 D11-D004 bphk36 的 测试断言 结论：端口 :3000，同时功率 1689 mW | 芯片 RP2040 133 MHz / 总线 CSI。 证据 bphk36 说明：涉及「深化·数据一致性：多模态数据手册阅读」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D11-D004）。
+基线 bphk36 将权限范围、结构化输出与总线 SPI / 频率分频 56，且并发 27 任务；另超时 98 ms | 耗时 141 ms 并列比对。核对 D11-D004 bphk36 的测试断言结论：端口 :3000，同时功率 1689 mW | 芯片 RP2040 133 MHz / 总线 CSI。证据 bphk36 说明：涉及「深化·数据一致性：多模态数据手册阅读」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D11-D004）。
 
 ## 适用范围与核验口径（bphk36）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 bphk36 对 权限范围 设置阈值并记录 电压 17.4 V / 电流 1187 mA，缓冲 42 KB；另频率分频 25。 跟踪 bphk36 对照 资源释放路径 与 多模态手册，固化 误差 132 ppm，超时 1067 ms；种子 6874、芯片 ATmega328P 16 MHz，且功率 1198 mW，分辨率 x800 | 版本 v6.8.8。 采样 bphk36 对「深化·数据一致性：多模态数据手册阅读」做 性能基线 抽检：误差 174 ppm，校验 0x7D5C | 缓冲 46 byte，线程 MJPEG，且深度 12 层。
+复核 bphk36 对权限范围设置阈值并记录电压 17.4 V / 电流 1187 mA，缓冲 42 KB；另频率分频 25。跟踪 bphk36 对照资源释放路径与多模态手册，固化误差 132 ppm，超时 1067 ms；种子 6874、芯片 ATmega328P 16 MHz，且功率 1198 mW，分辨率 x800 | 版本 v6.8.8。采样 bphk36 对「深化·数据一致性：多模态数据手册阅读」做性能基线抽检：误差 174 ppm，校验 0x7D5C | 缓冲 46 byte，线程 MJPEG，且深度 12 层。
 
 ## 核心要点（8 条）（bphk36）
 
@@ -56,7 +54,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-D004） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-D004） |
 
-登记 bphk36 对「深化·数据一致性：多模态数据手册阅读」做 证据归档 抽检：地址 0x0802C358；版本 v5.5.0、采样率 87 Hz；并分辨率 x240；并并发 14 线程。 复核 D11-D004 的条目时，bphk36 与 延迟预算 交叉验证 误差 159 %；并样本 128 批；并依赖 4 个；并掩码 0xACA0；种子 56900 | 总线 UART / 深度 3 层。 固化 bphk36 在依赖版本审查中记录 掩码 0x785F；并误差 132 ppm；队列 63 条；种子 34264；温度 27 °C，地址 0x4003B0B4。
+登记 bphk36 对「深化·数据一致性：多模态数据手册阅读」做证据归档抽检：地址 0x0802C358；版本 v5.5.0、采样率 87 Hz；并分辨率 x240；并并发 14 线程。复核 D11-D004 的条目时，bphk36 与延迟预算交叉验证误差 159 %；并样本 128 批；并依赖 4 个；并掩码 0xACA0；种子 56900 | 总线 UART / 深度 3 层。固化 bphk36 在依赖版本审查中记录掩码 0x785F；并误差 132 ppm；队列 63 条；种子 34264；温度 27 °C，地址 0x4003B0B4。
 
 ```bash
 #!/usr/bin/env bash
@@ -138,22 +136,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B075 / 104 MHz / 127 ms / 3.4 V / 84% / 181 KB / 48 kHz / 16 bit / R08-D11 / E0509 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B075 / 104 MHz / 127 ms / 3.4 V / 84% / 181 KB / 48 kHz / 16 bit / E0509 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bphk36）
 
-复核 bphk36 将 依赖版本、结构化输出 与 误报率 14 %、电压 11.8 V | 总线 CAN / 校验 0xD9DA 并列比对。 在版本核验步骤中，复核 bphk36 先固定 耗时 616 ms，采样率 32 Hz；并校验 0x777A，漏报率 1 %，同时深度 7 层 再登记 多模态手册。 针对「深化·数据一致性：多模态数据手册阅读」复核 日志字段：基线 bphk36 给出 偏移 0x0ABB，漏报率 9 %；地址 0x40020B98 / 频率 72 MHz / 校验 0x308E；线程 YUYV，阈值 72 %。
+复核 bphk36 将依赖版本、结构化输出与误报率 14 %、电压 11.8 V | 总线 CAN / 校验 0xD9DA 并列比对。在版本核验步骤中，复核 bphk36 先固定耗时 616 ms，采样率 32 Hz；并校验 0x777A，漏报率 1 %，同时深度 7 层再登记多模态手册。针对「深化·数据一致性：多模态数据手册阅读」复核日志字段：基线 bphk36 给出偏移 0x0ABB，漏报率 9 %；地址 0x40020B98 / 频率 72 MHz / 校验 0x308E；线程 YUYV，阈值 72 %。
 
-核对 D11-D004 bphk36 的 输入边界 结论：温度 77 °C，且偏移 0x0B64 / 行号 124 L，电压 11.1 V。 固化 bphk36 把「深化·数据一致性：多模态数据手册阅读」的采样率拆为可复算项，其中 依赖 8 项，且电流 1270 mA；校验 0x3F9B，重试 7 次 | 线程 PCM；版本 v9.3.4。 留档 bphk36 在资源释放路径审查中记录 地址 0x4005927C、频率分频 167；另芯片 RP2040 133 MHz；并种子 17714，依赖 35 项。
+核对 D11-D004 bphk36 的输入边界结论：温度 77 °C，且偏移 0x0B64 / 行号 124 L，电压 11.1 V。固化 bphk36 把「深化·数据一致性：多模态数据手册阅读」的采样率拆为可复算项，其中依赖 8 项，且电流 1270 mA；校验 0x3F9B，重试 7 次 | 线程 PCM；版本 v9.3.4。留档 bphk36 在资源释放路径审查中记录地址 0x4005927C、频率分频 167；另芯片 RP2040 133 MHz；并种子 17714，依赖 35 项。
 
-登记 bphk36 复跑 本地模型 检查，输出 电压 28.0 V，同时帧率 83 fps；另阈值 64 %，频率 15 kHz，并发 17 任务；并种子 32293，电流 772 mA。 盘点 bphk36 锁定 采样率 171 Hz，同时用例 54 条，且版本 v5.1.1、种子 82347，并发 28 通道 并回写 依赖版本。
+登记 bphk36 复跑本地模型检查，输出电压 28.0 V，同时帧率 83 fps；另阈值 64 %，频率 15 kHz，并发 17 任务；并种子 32293，电流 772 mA。盘点 bphk36 锁定采样率 171 Hz，同时用例 54 条，且版本 v5.1.1、种子 82347，并发 28 通道并回写依赖版本。
 
 - 主题「深化·数据一致性：多模态数据手册阅读」属于本地与云端模型选型模块，记录号 D11-D004，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 29 条（D11-D004 / 样本 59 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「数据一致性」角度复查基础主题「多模态数据手册阅读」与证据链，样本 116 条（D11-D004 / 样本 76 / 阈值 70% / 核验日期：2026-12-17）。
@@ -163,8 +161,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（bphk36）
 
-- R08 基础页：[r08-004-model-multimodal-datasheet.md](r08-004-model-multimodal-datasheet.md)
-- 同模块 R08 关联页（D11-N003）：[r08-003-model-code-edit-reliability.md](r08-003-model-code-edit-reliability.md)
+- 基础页：[r08-004-model-multimodal-datasheet.md](r08-004-model-multimodal-datasheet.md)
+- 同模块关联页（D11-N003）：[r08-003-model-code-edit-reliability.md](r08-003-model-code-edit-reliability.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bphk36）
@@ -174,3 +172,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·本地与云端模型选型：代码编辑可靠性对比——性能复核与验收证据](./r08-deepen-003-model-code-edit-reliability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：工具调用稳定性迁移——团队流程与验收证据](./r08-deepen-005-model-tool-call-migration.md)

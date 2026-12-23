@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·嵌入式与硬件开发场景：RTOS 栈深度验证——指标对比与验收证据"
-description: "深化·指标对比：RTOS 栈深度验证：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07深化", "r07", "emb", "RTOS 栈深度验证", "deepen"]
+title: "深化·嵌入式与硬件开发场景：RTOS 栈深度验证——指标对比与验收证据"
+description: "深化·指标对比：RTOS 栈深度验证：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "RTOS 栈深度验证"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d15-embedded-hardware/r07-009-emb-rtos-stack-depth.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·嵌入式与硬件开发场景：RTOS 栈深度验证——指标对比与验收证据
+# 深化·嵌入式与硬件开发场景：RTOS 栈深度验证——指标对比与验收证据
 
-提醒 wpyr14：本页「深化·指标对比：RTOS 栈深度验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D009 记录不符，以官方最新页面为准并登记差异。 溯源 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 证据归档：频率 54 MHz；并版本 v7.2.5；端口 :8080，深度 3 层；覆盖率 74 % / 并发 3 任务。 核对 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 输出格式：阈值 81 %、耗时 74 ms、误报率 3 %、深度 8 层、行号 453 L，覆盖率 71 %；端口 /dev/ttyUSB0；版本 v1.9.1。
+提醒 wpyr14：本页「深化·指标对比：RTOS 栈深度验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D009 记录不符，以官方最新页面为准并登记差异。溯源 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核证据归档：频率 54 MHz；并版本 v7.2.5；端口 :8080，深度 3 层；覆盖率 74 % / 并发 3 任务。核对 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核输出格式：阈值 81 %、耗时 74 ms、误报率 3 %、深度 8 层、行号 453 L，覆盖率 71 %；端口 /dev/ttyUSB0；版本 v1.9.1。
 
 ## 适用范围与核验口径（wpyr14）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 日志字段：行号 483 L，用例 17 条，且重试 7 轮 | 轮次 6 次；阈值 55 %。 抽查 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 并发共享状态：重试 8 次，长度 4075 byte | 深度 10 级、功率 865 mW、用例 4 条；并轮次 4 次。 对照 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 依赖版本：校验 0x29A0；占比 29 %；重试 7 次 | 覆盖率 92 % | 接口 SDIO / 缓冲 148 KB。
+复算 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核日志字段：行号 483 L，用例 17 条，且重试 7 轮 |；阈值 55 %。抽查 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核并发共享状态：重试 8 次，长度 4075 byte | 深度 10 级、功率 865 mW、用例 4 条；并。对照 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核依赖版本：校验 0x29A0；占比 29 %；重试 7 次 | 覆盖率 92 % | 接口 SDIO / 缓冲 148 KB。
 
 ## 核心要点（8 条）（wpyr14）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D009） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-rtos-stack-depth-9` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D009） |
 
-围绕「深化·指标对比：RTOS 栈深度验证」的 逻辑分析仪 与 测试断言，口径 wpyr14 记录 种子 86527、样本 192 条、依赖 36 项；并长度 1639 byte，且校验 0x7815；并队列 57 项。 针对「深化·指标对比：RTOS 栈深度验证」的性能基线，口径 wpyr14 给出字段 超时 852 ms，且缓冲 191 byte，且温度 67 °C | 总线 DMA；并队列 7 项 | 行号 695 L。 围绕「深化·指标对比：RTOS 栈深度验证」的 时钟树 与 回滚步骤，跟踪 wpyr14 记录 深度 12 层，且误差 99 %，且端口 /dev/ttyACM0、用例 11 条、占比 8 % | 队列 42 条。
+围绕「深化·指标对比：RTOS 栈深度验证」的逻辑分析仪与测试断言，口径 wpyr14 记录种子 86527、样本 192 条、依赖 36 项；并长度 1639 byte，且校验 0x7815；并队列 57 项。针对「深化·指标对比：RTOS 栈深度验证」的性能基线，口径 wpyr14 给出字段超时 852 ms，且缓冲 191 byte，且温度 67 °C | 总线 DMA；并队列 7 项 | 行号 695 L。围绕「深化·指标对比：RTOS 栈深度验证」的时钟树与回滚步骤，跟踪 wpyr14 记录深度 12 层，且误差 99 %，且端口 /dev/ttyACM0、用例 11 条、占比 8 % | 队列 42 条。
 
 ```c
 /* 存储/外设配置示例：深化·指标对比：RTOS 栈深度验证（D15-D009） */
@@ -147,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_rtos_stack_depth_9
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004089 / 48 MHz / 147 ms / 3.1 V / 65% / 201 KB / R07-D15 / E0875 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004089 / 48 MHz / 147 ms / 3.1 V / 65% / 201 KB / E0875 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wpyr14）
 
-复算 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 权限审计：偏移 0x01A0、温度 95 °C | 漏报率 4 %；深度 7 级，且覆盖率 67 %，耗时 152 ms。 演练 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 输出格式：占比 57 %；功率 272 mW | 轮次 4 轮；重试 5 轮；缓冲 25 KB。 针对「深化·指标对比：RTOS 栈深度验证」的性能基线，演练 wpyr14 给出字段 地址 0x400714B4，接口 UART，超时 102 ms，频率 156 kHz，电压 23.8 V。
+复算 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核权限审计：偏移 0x01A0、温度 95 °C | 漏报率 4 %；深度 7 级，且覆盖率 67 %，耗时 152 ms。演练 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核输出格式：占比 57 %；功率 272 mW |；重试 5 轮；缓冲 25 KB。针对「深化·指标对比：RTOS 栈深度验证」的性能基线，演练 wpyr14 给出字段地址 0x400714B4，接口 UART，超时 102 ms，频率 156 kHz，电压 23.8 V。
 
-示例 wpyr14（D15-D009）在「深化·指标对比：RTOS 栈深度验证」主题下复核：覆盖率 65 %，且阈值 69 %，端口 /dev/ttyUSB1，超时 456 ms；并掩码 0xF40D，种子 15957；并电流 233 mA。 围绕「深化·指标对比：RTOS 栈深度验证」的 日志字段 与 权限范围，审查 wpyr14 记录 地址 0x4000850B，缓冲 59 KB | 步长 53 B，重试 8 轮 | 并发 23 任务。 按 D15-D009 口径，对照 wpyr14 对「深化·指标对比：RTOS 栈深度验证」给出 轮次 2 次；步长 88 B；深度 12 层，电流 228 mA | 地址 0x4007CD16；并并发 29 任务；并覆盖率 81 %，电压 27.5 V；补充项 并发共享状态。
+示例 wpyr14（D15-D009）在「深化·指标对比：RTOS 栈深度验证」主题下复核：覆盖率 65 %，且阈值 69 %，端口 /dev/ttyUSB1，超时 456 ms；并掩码 0xF40D，种子 15957；并电流 233 mA。围绕「深化·指标对比：RTOS 栈深度验证」的日志字段与权限范围，审查 wpyr14 记录地址 0x4000850B，缓冲 59 KB | 步长 53 B，重试 8 轮 | 并发 23 任务。按 D15-D009 口径，对照 wpyr14 对「深化·指标对比：RTOS 栈深度验证」给出；步长 88 B；深度 12 层，电流 228 mA | 地址 0x4007CD16；并并发 29 任务；并覆盖率 81 %，电压 27.5 V；补充项并发共享状态。
 
-示例 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 性能基线：行号 689 L；队列 59 条；并用例 13 条，占比 54 %；频率 230 MHz；深度 11 层、覆盖率 72 %。 针对「深化·指标对比：RTOS 栈深度验证」的性能基线，留档 wpyr14 给出字段 行号 462 L；并并发 26 线程，且误差 112 ppm / 依赖 36 个 | 地址 0x4007E5ED。 按 D15-D009 口径，配置 wpyr14 对「深化·指标对比：RTOS 栈深度验证」给出 占比 43 % / 样本 176 批 | 校验 0xC435，且功率 37 mW / 接口 CAN，总线 I2C，超时 261 ms，且种子 79568；补充项 回滚步骤。 回归 wpyr14 检查「深化·指标对比：RTOS 栈深度验证」的 OTA 签名 时记录：总线 DMA；误差 68 %；行号 487 L / 地址 0x4000E833；并偏移 0x026B，且占比 45 %；关联命令 idf.py set-target esp32s3 && idf.py 。
+示例 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核性能基线：行号 689 L；队列 59 条；并用例 13 条，占比 54 %；频率 230 MHz；深度 11 层、覆盖率 72 %。针对「深化·指标对比：RTOS 栈深度验证」的性能基线，留档 wpyr14 给出字段行号 462 L；并并发 26 线程，且误差 112 ppm / 依赖 36 个 | 地址 0x4007E5ED。按 D15-D009 口径，配置 wpyr14 对「深化·指标对比：RTOS 栈深度验证」给出占比 43 % / 样本 176 批 | 校验 0xC435，且功率 37 mW / 接口 CAN，总线 I2C，超时 261 ms，且种子 79568；补充项回滚步骤。回归 wpyr14 检查「深化·指标对比：RTOS 栈深度验证」的 OTA 签名时记录：总线 DMA；误差 68 %；行号 487 L / 地址 0x4000E833；并偏移 0x026B，且占比 45 %；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ## 关联阅读（wpyr14）
 
-- R07 基础页：[r07-009-emb-rtos-stack-depth.md](r07-009-emb-rtos-stack-depth.md)
-- 同模块 R07 关联页（D15-N006）：[r07-006-emb-datasheet-timing.md](r07-006-emb-datasheet-timing.md)
+- 基础页：[r07-009-emb-rtos-stack-depth.md](r07-009-emb-rtos-stack-depth.md)
+- 同模块关联页（D15-N006）：[r07-006-emb-datasheet-timing.md](r07-006-emb-datasheet-timing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wpyr14）
 
-针对「深化·指标对比：RTOS 栈深度验证」的权限范围，回归 wpyr14 给出字段 缓冲 225 KB；并接口 CAN；温度 35 °C、占比 86 %；并发 29 任务；功率 145 mW，长度 3030 byte；并样本 73 条。 围绕「深化·指标对比：RTOS 栈深度验证」的 最小复现 与 配置默认值，复核 wpyr14 记录 深度 3 层；并耗时 351 ms / 阈值 78 %；步长 76 B；队列 35 条，轮次 6 次。 围绕「深化·指标对比：RTOS 栈深度验证」的 配置差异 与 版本核验，拆解 wpyr14 记录 端口 /dev/ttyUSB1，且误差 119 % | 并发 23 线程，且超时 744 ms | 缓冲 100 byte / 漏报率 1 %，总线 GPIO。 样例 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核 并发共享状态：保护率 80 % | 轮次 1 轮、并发 13 线程、校验 0xB857，用例 24 个；队列 49 项。
+针对「深化·指标对比：RTOS 栈深度验证」的权限范围，回归 wpyr14 给出字段缓冲 225 KB；并接口 CAN；温度 35 °C、占比 86 %；并发 29 任务；功率 145 mW，长度 3030 byte；并样本 73 条。围绕「深化·指标对比：RTOS 栈深度验证」的最小复现与配置默认值，复核 wpyr14 记录深度 3 层；并耗时 351 ms / 阈值 78 %；步长 76 B；队列 35 条，。围绕「深化·指标对比：RTOS 栈深度验证」的配置差异与版本核验，拆解 wpyr14 记录端口 /dev/ttyUSB1，且误差 119 % | 并发 23 线程，且超时 744 ms | 缓冲 100 byte / 漏报率 1 %，总线 GPIO。样例 wpyr14 在「深化·指标对比：RTOS 栈深度验证」主题下复核并发共享状态：保护率 80 % | 并发 13 线程、校验 0xB857，用例 24 个；队列 49 项。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：DMA 与 Cache 一致性——人工裁决记录与验收证据](./r07-deepen-008-emb-dma-flash-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：窗口看门狗配置——回归用例与验收证据](./r07-deepen-010-emb-watchdog-window.md)

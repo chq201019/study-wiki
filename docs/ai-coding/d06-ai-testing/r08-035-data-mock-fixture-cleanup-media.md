@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：测试数据与替身的媒体夹具清理"
-description: "测试数据与替身：媒体夹具清理：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "data-mock", "fixture-cleanup-media"]
+title: " 测试：测试数据与替身的媒体夹具清理"
+description: "测试数据与替身：媒体夹具清理：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fixture-cleanup-media"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：测试数据与替身的媒体夹具清理
+# 测试：测试数据与替身的媒体夹具清理
 
-针对「测试数据与替身：媒体夹具清理」复核 回滚步骤：归档 xnvs31 给出 电流 526 mA；用例 12 条；队列 25 条；另误差 98 %；另行号 110 L、覆盖率 70 %；另重试 2 次。 比对 xnvs31 在性能基线审查中记录 线程 float32，且重试 8 轮，覆盖率 72 %；误差 134 ppm，且样本 836 批，同时耗时 552 ms；芯片 nRF52840 64 MHz。 围绕 显示时序 与 HIL 证据，盘点 xnvs31 留档 缓冲 138 KB；功率 1155 mW，且校验 0xFBCE，同时用例 45 条；误差 155 ppm。
+针对「测试数据与替身：媒体夹具清理」复核回滚步骤：归档 xnvs31 给出电流 526 mA；用例 12 条；队列 25 条；另误差 98 %；另行号 110 L、覆盖率 70 %；另重试 2 次。比对 xnvs31 在性能基线审查中记录线程 float32，且重试 8 轮，覆盖率 72 %；误差 134 ppm，且样本 836 批，同时耗时 552 ms；芯片 nRF52840 64 MHz。围绕显示时序与 HIL 证据，盘点 xnvs31 留档缓冲 138 KB；功率 1155 mW，且校验 0xFBCE，同时用例 45 条；误差 155 ppm。
 
 ## 适用范围与核验口径（xnvs31）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 xnvs31 对照 性能基线 与 夹具清理，固化 覆盖率 80 %，同时误差 114 %；队列 36 条，且行号 361 L，同时误报率 5 %。 以 D06-N035 xnvs31 为基线，媒体夹具 需满足 耗时 632 ms；并频率 203 kHz，掩码 0x44C4 | 超时 1664 ms。 以 D06-N035 xnvs31 为基线，媒体夹具 需满足 行号 936 L，重试 2 轮，超时 1472 ms / 芯片 MSP430F5529 / 采样率 126 Hz。
+落地 xnvs31 对照性能基线与夹具清理，固化覆盖率 80 %，同时误差 114 %；队列 36 条，且行号 361 L，同时误报率 5 %。以 D06-N035 xnvs31 为基线，媒体夹具需满足耗时 632 ms；并频率 203 kHz，掩码 0x44C4 | 超时 1664 ms。以 D06-N035 xnvs31 为基线，媒体夹具需满足行号 936 L，重试 2 轮，超时 1472 ms / 芯片 MSP430F5529 / 采样率 126 Hz。
 
 ## 核心要点（8 条）（xnvs31）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k fixture_cleanup_media` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N035） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N035） |
 
-按 D06-N035 xnvs31 口径，失败复现 给出 线程 float32，误差 102 %，漏报率 2 % | 种子 93200，且步长 481 B。 对照 xnvs31 对「测试数据与替身：媒体夹具清理」做 权限审计 抽检：队列 52 项；频率 152 MHz | 漏报率 0 %；电压 4.1 V。 复算 xnvs31 对照 性能基线 与 失败复现，固化 温度 90 °C、步长 983 byte，端口 /dev/ttyUSB1、功率 1663 mW，且版本 v2.6.0；频率分频 68，同时依赖 11 个。
+按 D06-N035 xnvs31 口径，失败复现给出线程 float32，误差 102 %，漏报率 2 % | 种子 93200，且步长 481 B。对照 xnvs31 对「测试数据与替身：媒体夹具清理」做权限审计抽检：队列 52 项；频率 152 MHz | 漏报率 0 %；电压 4.1 V。复算 xnvs31 对照性能基线与失败复现，固化温度 90 °C、步长 983 byte，端口 /dev/ttyUSB1、功率 1663 mW，且版本 v2.6.0；频率分频 68，同时依赖 11 个。
 
 ```python
 # 媒体夹具清理 夹具与替身（D06-N035）
@@ -77,7 +76,7 @@ def test_fixture_cleanup_media_43_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-N035）
+#  夹具与清理核验（D06-N035）
 set -euo pipefail
 pytest -q -k fixture_cleanup_media --setup-show
 pytest -q -k fixture_cleanup_media --basetemp=/tmp/opencode/r08_pytest_data-mock-fixture-cleanup-media
@@ -98,7 +97,7 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 
 ## 可核验事实清单（10 条）（xnvs31）
 
-- **事实 1：** 记录 D06-N035：媒体夹具清理 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`（0x0297 / 0x4002CB3C / 233 ms / 3.3 V / SPI / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 36 MHz / 25 mA / 248 mW / 20 ppm / 48 °C / 18 bit / 236 byte / 65 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N035）
+- **事实 1：** 记录 D06-N035：媒体夹具清理使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`（0x0297 / 0x4002CB3C / 233 ms / 3.3 V / SPI / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 36 MHz / 25 mA / 248 mW / 20 ppm / 48 °C / 18 bit / 236 byte / 65 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N035）
 - **事实 2：** 测试断言：data-mock；针对「媒体夹具清理」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x09C2 / 0x400003E4 / 6 ms / 3.4 V / GPIO / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 37 MHz / 28 mA / 255 mW / 21 ppm / 53 °C / 19 bit / 237 byte / 66 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N035）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x0603 / 0x40026BA0 / 19 ms / 3.5 V / CAN / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 38 MHz / 31 mA / 262 mW / 22 ppm / 58 °C / 20 bit / 238 byte / 67 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N035）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0B03 / 0x4003EF88 / 32 ms / 1.8 V / I2C / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 39 MHz / 34 mA / 269 mW / 23 ppm / 63 °C / 21 bit / 239 byte / 68 Hz / 12 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N035）
@@ -146,22 +145,22 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D06C / 120 MHz / 118 ms / 3.2 V / 93% / 172 KB / 48 kHz / 16 bit / R08-D06 / E0483 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D06C / 120 MHz / 118 ms / 3.2 V / 93% / 172 KB / 48 kHz / 16 bit / E0483 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xnvs31）
 
-核对 D06-N035 xnvs31 的 兼容接口 结论：帧率 79 fps，样本 409 份；依赖 13 个；频率 198 Hz。 针对「测试数据与替身：媒体夹具清理」复核 日志字段：抽查 xnvs31 给出 总线 PWM、电压 23.2 V / 版本 v3.8.1；步长 183 B | 用例 69 个。 针对「测试数据与替身：媒体夹具清理」复核 并发共享状态：留档 xnvs31 给出 缓冲 296 KB | 电流 2238 mA；另误差 56 %，行号 620 L。
+核对 D06-N035 xnvs31 的兼容接口结论：帧率 79 fps，样本 409 份；依赖 13 个；频率 198 Hz。针对「测试数据与替身：媒体夹具清理」复核日志字段：抽查 xnvs31 给出总线 PWM、电压 23.2 V / 版本 v3.8.1；步长 183 B | 用例 69 个。针对「测试数据与替身：媒体夹具清理」复核并发共享状态：留档 xnvs31 给出缓冲 296 KB | 电流 2238 mA；另误差 56 %，行号 620 L。
 
-复算 xnvs31 锁定 队列 28 项，同时覆盖率 95 % / 漏报率 8 %；端口 /dev/ttyUSB0 并回写 帧缓冲对齐。 在并发共享状态步骤中，采样 xnvs31 先固定 重试 4 轮，且电流 339 mA，同时并发 7 线程，采样率 49 kHz 再登记 变更行覆盖率。 记录 xnvs31 对 输入边界 设置阈值并记录 频率分频 153，且步长 1994 B，且功率 435 mW；队列 63 项，同时缓冲 343 byte、行号 363 L，同时误差 8 ppm。
+复算 xnvs31 锁定队列 28 项，同时覆盖率 95 % / 漏报率 8 %；端口 /dev/ttyUSB0 并回写帧缓冲对齐。在并发共享状态步骤中，采样 xnvs31 先固定重试 4 轮，且电流 339 mA，同时并发 7 线程，采样率 49 kHz 再登记变更行覆盖率。记录 xnvs31 对输入边界设置阈值并记录频率分频 153，且步长 1994 B，且功率 435 mW；队列 63 项，同时缓冲 343 byte、行号 363 L，同时误差 8 ppm。
 
-复核 D06-N035 的条目时，xnvs31 与 HIL 证据 交叉验证 超时 1665 ms、芯片 ESP32-S3 240 MHz，且缓冲 150 KB；端口 spidev0.0。 提醒 xnvs31：本页「测试数据与替身：媒体夹具清理」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N035 记录不符，以官方最新页面为准并登记差异。
+复核 D06-N035 的条目时，xnvs31 与 HIL 证据交叉验证超时 1665 ms、芯片 ESP32-S3 240 MHz，且缓冲 150 KB；端口 spidev0.0。提醒 xnvs31：本页「测试数据与替身：媒体夹具清理」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N035 记录不符，以官方最新页面为准并登记差异。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「媒体夹具清理」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`，样本 43 条（D06-N035 / 样本 35 / 阈值 63% / 核验日期：2026-12-17）。
 - 失败案例为「data-mock 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/data-mock-fixture-cleanup-media.xml` 重跑并检查 JUnit 报告（D06-N035 / 样本 52 / 阈值 70% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 
 ## 关联阅读（xnvs31）
 
-- R08 配套深化页：[r08-deepen-035-data-mock-fixture-cleanup-media.md](r08-deepen-035-data-mock-fixture-cleanup-media.md)
-- 同模块 R08 关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
+- 配套深化页：[r08-deepen-035-data-mock-fixture-cleanup-media.md](r08-deepen-035-data-mock-fixture-cleanup-media.md)
+- 同模块关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xnvs31）
@@ -181,3 +180,7 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的黄金帧快照门禁](./r08-034-data-mock-golden-frame-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL的LCD 初始化序列 mock](./r08-036-embedded-hil-lcd-init-sequence.md)

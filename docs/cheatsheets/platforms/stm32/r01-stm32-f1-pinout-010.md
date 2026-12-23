@@ -1,15 +1,13 @@
 ---
-title: "STM32F1 引脚映射速查表：PB8（STM32F103RCT6 · R01-010）"
-description: "STM32F1 引脚映射速查表：PB8；适用 STM32F103RCT6 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F1 引脚映射速查表：PB8（STM32F103RCT6）"
+description: "STM32F1 引脚映射速查表：PB8；适用 STM32F103RCT6 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / STM32F103RCT6 / STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容"
@@ -20,9 +18,9 @@ sources:
   - "STM32F1 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32F1 引脚映射速查表：PB8（STM32F103RCT6 · R01-010）
+# STM32F1 引脚映射速查表：PB8（STM32F103RCT6）
 
-> **适用型号/版本**：STM32F1（代表型号：STM32F103RCT6）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F1（代表型号：STM32F103RCT6）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F1 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F1 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-f1-pinout-009](./r01-stm32-f1-pinout-009.md)
+
+---
+
+**上一篇**：[STM32F1 引脚映射速查表：PB12–PB15（STM32F103C8T6 (BluePil](./r01-stm32-f1-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 移植/验证速查表：从 STM32F1 迁到 STM32L4/L4+：GPIO 与](./r01-stm32-f1-porting-001.md)

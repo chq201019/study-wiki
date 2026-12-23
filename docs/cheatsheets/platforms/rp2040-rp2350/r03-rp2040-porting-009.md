@@ -1,18 +1,16 @@
 ---
-title: "RP2040 移植/验证速查表：从 nRF52 迁到 RP2040——I2C 主机 API/寄存器迁移（nRF52 → RP2040 · R03-009）"
-description: "RP2040 移植/验证速查表：I2C 主机 API/寄存器迁移；适用 nRF52 → RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RP2040 移植/验证速查表：从 nRF52 迁到 RP2040——I2C 主机 API/寄存器迁移（nRF52 → RP2040）"
+description: "RP2040 移植/验证速查表：I2C 主机 API/寄存器迁移；适用 nRF52 → RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/移植/验证"
   - "series/rp2040"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "移植/验证"
 series: "rp2040"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / nRF52 → RP2040 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "Raspberry Pi RP2040 Errata（2026-12 核验）"
 ---
 
-# RP2040 移植/验证速查表：从 nRF52 迁到 RP2040——I2C 主机 API/寄存器迁移（nRF52 → RP2040 · R03-009）
+# RP2040 移植/验证速查表：从 nRF52 迁到 RP2040——I2C 主机 API/寄存器迁移（nRF52 → RP2040）
 
-> **适用型号/版本**：RP2040（代表：nRF52 → RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：RP2040（代表：nRF52 → RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 nRF52 平台迁到 RP2040 平台｜核心差异总览**：源 I2C 控制器：TWIM0/TWIM1（EasyDMA）；目标：I2C0/I2C1（两组控制器，GPIO 可映射到多组引脚）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 nRF52 平台迁到 RP2040 平台｜引脚/电平/终端复核**：源侧 P0.26/P0.27（TWIM0 SDA/SCL 常用）（1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD））；目标侧 GPIO4 SDA / GPIO5 SCL（I2C0）（3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V））。建立引脚对照表，复核启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 nRF52 平台迁到 RP2040 平台｜控制器实例与寄存器改写**：源侧 TWIM_TASKS_STARTTX；目标侧 I2C_IC_CON；I2C 引脚务必调用 gpio_set_function(pin, GPIO_FUNC_I2C) 并启用上拉（外部 4.7k 更稳）。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 nRF52 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 nrfx_twim_init()；目标侧 i2c_init()；i2c_init() 设置 100k/400k 波特率。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 nRF52 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 nrfx_twim_init；目标侧 i2c_init；i2c_init 设置 100k/400k 波特率。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 nRF52 平台迁到 RP2040 平台｜时钟/波特率/位定时与采样点**：源侧 TWIM_TASKS_STARTRX 的参数按源时钟计算；目标侧按 I2C_IC_TAR 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 nRF52 平台迁到 RP2040 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 NRF_ERROR_BUSY（TWIM 传输执行中）；目标侧 i2c_write_blocking 返回字节数小于预期（从机 NACK）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 nRF52 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 nrfutil device list；目标侧 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | nRF52：P0.26/P0.27（TWIM0 SDA/SCL 常用） | RP2040：GPIO4 SDA / GPIO5 SCL（I2C0） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-009 |
-| 控制器实例/寄存器 | nRF52：TWIM_TASKS_STARTTX | RP2040：I2C_IC_CON | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-009 |
-| API/驱动调用 | nRF52：nrfx_twim_init() | RP2040：i2c_init() | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-009 |
-| 中断/DMA/错误处理 | nRF52：NRF_ERROR_BUSY（TWIM 传输进行中） | RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-009 |
-| 工具链/测试/验证 | nRF52：nrfutil device list | RP2040：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-009 |
+| 引脚/电平/上拉终端 | nRF52：P0.26/P0.27（TWIM0 SDA/SCL 常用） | RP2040：GPIO4 SDA / GPIO5 SCL（I2C0） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | nRF52：TWIM_TASKS_STARTTX | RP2040：I2C_IC_CON | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| API/驱动调用 | nRF52：nrfx_twim_init | RP2040：i2c_init | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | nRF52：NRF_ERROR_BUSY（TWIM 传输进行中） | RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| 工具链/测试/验证 | nRF52：nrfutil device list | RP2040：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-009
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: I2C 主机 API/寄存器迁移 | 适用: nRF52 → RP2040 | SDA=GPIO4 SCL=GPIO5 | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
@@ -82,7 +80,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF52 → RP2040 的「I2C 主机 API/寄存器迁移」比对清单复核 GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） 与 GPIO4/GPIO5（I2C0 SDA/SCL），以免把其他系列或旧版本的设定套用到本篇对象。 推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF52 → RP2040 的「I2C 主机 API/寄存器迁移」比对清单复核 GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） 与 GPIO4/GPIO5（I2C0 SDA/SCL），以免把其他系列或旧版本的设定套用到本篇对象。推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,58 +94,58 @@ void r03_i2c_read(void) {
 
 - 步骤 1（引脚与电气）：复核 nRF52 与 RP2040 的 I2C 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 TWIM_TASKS_STARTTX 改写为目标侧 I2C_IC_CON，重排时钟/复位与引脚复用初始化并回读查明。
-- 步骤 3（API/中断/DMA/错误）：把源侧 nrfx_twim_init() 改写为目标侧 i2c_init()，按目标平台重写中断/DMA/过滤器与 i2c_write_blocking 返回字节数小于预期（从机 NACK） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 nrfx_twim_init 改写为目标侧 i2c_init，按目标平台重写中断/DMA/过滤器与 i2c_write_blocking 返回字节数小于预期（从机 NACK） 的错误恢复。
 - 步骤 4（工具链与实测）：按 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（nRF52 → RP2040）：围绕「I2C 主机 API/寄存器迁移」在 GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 的输出，并复核 `I2C_IC_TAR` 的读回值。
-- 任务 B：以 GPIO4/GPIO5（I2C0 SDA/SCL） 作交叉查验，对照 `I2C_IC_DATA_CMD` 与 `GPIO14/GPIO15（UART1/I2C1）` 查验波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 GPIO4/GPIO5（I2C0 SDA/SCL） 作交叉查验，对照 `I2C_IC_DATA_CMD` 与 `GPIO14/GPIO15（UART1/I2C1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复）」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52 → RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 nRF52 → RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | RP2040 | nRF52 → RP2040
+#  复核命令单 | RP2040 | nRF52 → RP2040
 # 主题: I2C 主机 API/寄存器迁移 | 总线: I2C | 焦点: GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO2/GPIO3（I2C1 SDA/SCL/UART0）；GPIO14/GPIO15（UART1/I2C1） | GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） / GPIO4/GPIO5（I2C0 SDA/SCL） 复用与电平核对 | R03-009-P471 |
-| 寄存器与标志 | I2C_IC_RAW_INTR_STAT / I2C_IC_FS_SPKLEN | 示例地址 0x4D；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R03-009-R762 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T785 |
-| 错误注入与恢复 | i2c_write_blocking 返回字节数小于预期（从机 NACK） | 轮询超时 31 ms；清标志后重试并记录波形 | R03-009-E763 |
-| 复核命令与证据 | `ninja -C build` | nRF52 → RP2040；保留日志/抓包/寄存器读回 | R03-009-C991 |
+| 本页引脚组合 | GPIO2/GPIO3（I2C1 SDA/SCL/UART0）；GPIO14/GPIO15（UART1/I2C1） | GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） / GPIO4/GPIO5（I2C0 SDA/SCL） 复用与电平核对 | |
+| 寄存器与标志 | I2C_IC_RAW_INTR_STAT / I2C_IC_FS_SPKLEN | 示例地址 0x4D；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | i2c_write_blocking 返回字节数小于预期（从机 NACK） | 轮询超时 31 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `ninja -C build` | nRF52 → RP2040；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） → I2C_IC_RAW_INTR_STAT → i2c_write_blocking 返回字节数小于预期（从机 NACK） → `ninja -C build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-009-rp2040-i2c-7239；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x16 0x08 0x81 0x26 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V937 |
-| V2 | `[S] 0x15 0x8E 0x08 0x7C [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V850 |
-| V3 | `[S] 0x4C 0xC9 0xD1 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V731 |
-| V4 | `[S] 0x15 0x22 0x06 0x9F [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V972 |
-| V5 | `[S] 0x1D 0x8F 0xA0 0x4D [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V252 |
-| V6 | `[S] 0x6A 0xBD 0x1F 0xA5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V559 |
-| V7 | `[S] 0x43 0x9A 0xD2 0x17 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V629 |
-| V8 | `[S] 0x58 0xB1 0xDD 0xC2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V439 |
+| V1 | `[S] 0x16 0x08 0x81 0x26 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x15 0x8E 0x08 0x7C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x4C 0xC9 0xD1 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x15 0x22 0x06 0x9F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1D 0x8F 0xA0 0x4D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x6A 0xBD 0x1F 0xA5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x43 0x9A 0xD2 0x17 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x58 0xB1 0xDD 0xC2 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4D; SPEED=100000; BITRATE=125k; SAMPLE=79; TIMEOUT_MS=31
-echo 'R03-009 i2c rp2040 478256'
+echo ' i2c rp2040 478256'
 ```
 
 ## 来源与口径
@@ -166,5 +164,9 @@ echo 'R03-009 i2c rp2040 478256'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-010（同系列同表型）](./r03-rp2040-porting-010.md)
-- [上一轮同类速查表 R02](./r02-rp2040-porting-009.md)
+- [相关速查表：（同系列同表型）](./r03-rp2040-porting-010.md)
+- [上一轮同类速查表](./r02-rp2040-porting-009.md)
+
+---
+
+**上一篇**：[RP2040 移植/验证速查表：从 STM32F4 迁到 RP2040——CAN 错误恢复/总线](./r03-rp2040-porting-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 移植/验证速查表：从 RP2350 迁到 RP2040——I2C 引脚/上拉/电平](./r03-rp2040-porting-010.md)

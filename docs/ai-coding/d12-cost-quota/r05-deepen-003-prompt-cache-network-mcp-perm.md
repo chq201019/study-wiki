@@ -1,12 +1,10 @@
 ---
 title: "深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发"
-description: "MCP 工具权限与数据外发：围绕「提示缓存与重复任务复用——面向抓包分析的操作与验收」补充 Wireshark/tcpdump 抓包与空口分析 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "深化", "r05-独立深化", "packet-capture", "topic/network", "topic/capture"]
+description: "MCP 工具权限与数据外发：围绕「提示缓存与重复任务复用——面向抓包分析的操作与验收」补充 Wireshark/tcpdump 抓包与空口分析场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "packet-capture", "topic/network", "topic/capture"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d12-cost-quota/r05-003-prompt-cache-network.md"
 sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发
+# 提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发
 
-「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-deepen-003）。 本页按 MCP 工具权限与数据外发 组织：验收命令为 `python3 tools/prompt_cache_stats.py --since 2026-12-01`，通过标准为「缓存命中率可测」，核验日期 2026-12-16；算例口径 种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。
+「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-deepen-003）。本页按 MCP 工具权限与数据外发组织：验收命令为 `python3 tools/prompt_cache_stats.py --since 2026-12-01`，通过标准为「缓存命中率可测」，核验日期 2026-12-16；算例口径种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。
 
 ## 输入与约束锚点：深化：提示缓存与重复任务复用——面向抓包…（D12-deepen-003）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wireshark/tcpdump 抓包与空口分析 · 记录 D12-deepen-003 |
-| 主题焦点 | MCP 工具权限与数据外发：围绕「提示缓存与重复任务复用——面向抓包分析的操作与验收」补充 Wireshark/tcpdump 抓包与空口分析 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D12-deepen-003 |
+| 主题焦点 | MCP 工具权限与数据外发：围绕「提示缓存与重复任务复用——面向抓包分析的操作与验收」补充 Wireshark/tcpdump 抓包与空口分析场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D12-deepen-003 |
 | 关键参数/锚点 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… · 记录 D12-deepen-003 |
 | 寄存器/环境/约束 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… · 记录 D12-deepen-003 |
 | 主验证命令 | `python3 tools/prompt_cache_stats.py --since 2026-12-01` · 记录 D12-deepen-003 |
@@ -36,7 +34,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D12-deepen-003） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D12-deepen-003） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D12-deepen-003）
 - **事实 7：** 802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D12-deepen-003）
 - **事实 8：** Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D12-deepen-003）
-- **事实 9：** 利用服务端/本地提示缓存降低重复调试问答成本与延迟：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D12-deepen-003）
+- **事实 9：** 利用服务端/本地提示缓存降低重复调试问答成本与延迟：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D12-deepen-003）
 - **事实 10：** 种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）（D12-deepen-003）
 
 ## 工程场景与边界条件：深化：提示缓存与重复任务复用——面向抓包…（D12-deepen-003）
 
 「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」是 D12-deepen-003 的核心记录：对象 Wireshark/tcpdump 抓包与空口分析，方法 MCP 工具权限与数据外发，所有数值均标注来源/测试条件，种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。（记录 S2439-0377/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S2439-0377/2）
 
-对 D12-deepen-003 而言，缓存键包含模型版本与规则版本，变更时失效防止旧答案。（D12-deepen-003），这是后续判定与回归的依据（S2439-0377）。 对 D12-deepen-003 的验收而言，Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D12-deepen-003）；核对通过后登记 S2439-0377（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。 对 D12-deepen-003 的验收而言，Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D12-deepen-003）；核对通过后登记 S2439-0377（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
+对 D12-deepen-003 而言，缓存键包含模型版本与规则版本，变更时失效防止旧答案。（D12-deepen-003），这是后续判定与回归的依据（S2439-0377）。对 D12-deepen-003 的验收而言，Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D12-deepen-003）；核对通过后登记 S2439-0377（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。对 D12-deepen-003 的验收而言，Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D12-deepen-003）；核对通过后登记 S2439-0377（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
 
-在 Wireshark/tcpdump 抓包与空口分析 任务里，利用服务端/本地提示缓存降低重复调试问答成本与延迟：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D12-deepen-003），随后用 D12-deepen-003/S2439-0377 的记录对照预期。 从 Wireshark/tcpdump 抓包与空口分析 的观测点出发，snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式；D12-deepen-003 的复跑结果记入 S2439-0377。 对 D12-deepen-003 的预算口径（S2439-0377）：输入 1359 token、输出 159 token、折算 USD 0.000598；伴随 0x6557/47 B/-59 dBm/16 s 的复算参数（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
+在 Wireshark/tcpdump 抓包与空口分析任务里，利用服务端/本地提示缓存降低重复调试问答成本与延迟：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D12-deepen-003），随后用 D12-deepen-003/S2439-0377 的记录对照预期。从 Wireshark/tcpdump 抓包与空口分析的观测点出发，snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式；D12-deepen-003 的复跑结果记入 S2439-0377。对 D12-deepen-003 的预算口径（S2439-0377）：输入 1359 token、输出 159 token、折算 USD 0.000598；伴随 0x6557/47 B/-59 dBm/16 s 的复算参数（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
 
-把正常与异常现象都转为可判定条目，并保存到 Wireshark/tcpdump 抓包与空口分析 的证据目录；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。（记录 S2439-0377/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wireshark/tcpdump 抓包与空口分析 故障先读本页清单避免重复踩坑。（记录 S2439-0377/4）
+把正常与异常现象都转为可判定条目，并保存到 Wireshark/tcpdump 抓包与空口分析的证据目录；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。（记录 S2439-0377/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wireshark/tcpdump 抓包与空口分析故障先读本页清单避免重复踩坑。（记录 S2439-0377/4）
 
-复核清单第 D12-deepen-003 项：抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s（编号 S2439-0377）。 在执行记录中补充：典型故障现象：抓不到目标流量（接口/过滤/加密），并由 D12-deepen-003 的验收清单核对（S2439-0377）。 对 D12-deepen-003 而言，典型故障现象：pcap 丢包（ring buffer 不足），这是后续判定与回归的依据（S2439-0377）。 对 D12-deepen-003 的预算口径（S2439-0377）：输入 1359 token、输出 159 token、折算 USD 0.000598；伴随 0x6557/47 B/-59 dBm/16 s 的复算参数（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
+复核清单第 D12-deepen-003 项：抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s（编号 S2439-0377）。在执行记录中补充：典型故障现象：抓不到目标流量（接口/过滤/加密），并由 D12-deepen-003 的验收清单核对（S2439-0377）。对 D12-deepen-003 而言，典型故障现象：pcap 丢包（ring buffer 不足），这是后续判定与回归的依据（S2439-0377）。对 D12-deepen-003 的预算口径（S2439-0377）：输入 1359 token、输出 159 token、折算 USD 0.000598；伴随 0x6557/47 B/-59 dBm/16 s 的复算参数（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
 
-D12-deepen-003 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主验证命令 `python3 tools/prompt_cache_stats.py --since 2026-12-01`；本文用 MCP 工具权限与数据外发 组织事实、操作与反例，种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。（记录 S2439-0377/5） 本页 D12-deepen-003 的种子算例（S2439-0377）：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（USD 0.000598）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。（记录 S2439-0377/6）
+D12-deepen-003 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主验证命令 `python3 tools/prompt_cache_stats.py --since 2026-12-01`；本文用 MCP 工具权限与数据外发组织事实、操作与反例，种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。（记录 S2439-0377/5） 本页 D12-deepen-003 的种子算例（S2439-0377）：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（USD 0.000598）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。（记录 S2439-0377/6）
 
-在 D12-deepen-003 的证据表中补一行：日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)（编号 S2439-0377）。 从 Wireshark/tcpdump 抓包与空口分析 的观测点出发，前缀频繁变化导致 0 命中；D12-deepen-003 的复跑结果记入 S2439-0377。 在 D12-deepen-003 的核查（编号 S2439-0377）中，记录缓存命中 token 与未命中 token 比例，核对供应商缓存计价规则。（D12-deepen-003）。
+在 D12-deepen-003 的证据表中补一行：日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)（编号 S2439-0377）。从 Wireshark/tcpdump 抓包与空口分析的观测点出发，前缀频繁变化导致 0 命中；D12-deepen-003 的复跑结果记入 S2439-0377。在 D12-deepen-003 的核查（编号 S2439-0377）中，记录缓存命中 token 与未命中 token 比例，核对供应商缓存计价规则。（D12-deepen-003）。
 
 ## 核心操作要点（8 条）（D12-deepen-003）
 
-1. **范围与完成定义。** 「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」的第一约束是边界：对象 Wireshark/tcpdump 抓包与空口分析，方法 MCP 工具权限与数据外发，禁止把示例值当实测，任何范围外优化另立任务。 记录 D12-deepen-003：对象 Wireshark/tcpdump 抓包与空口分析，方法 MCP 工具权限与数据外发，验收命令 `python3 tools/prompt_cache_stats.py --since 2026-12-01`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 tcpdump 手册页，噪声日志先裁剪并保留行号。 本页输入标识 prompt-cache-network-mcp-perm，来源锚点 tcpdump 手册页，算例/预算 种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。
-3. **事实参数与口径。** 引用官方来源 tcpdump 手册页 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D12-deepen-003：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D12-deepen-003：先执行 `python3 tools/prompt_cache_stats.py --since 2026-12-01` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D12-deepen-003）：缓存命中率可测；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D12-deepen-003）：前缀频繁变化导致 0 命中；次级风险 缓存旧规则答案未失效。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D12-deepen-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D12-deepen-003）：下次重跑 `python3 tools/prompt_cache_stats.py --since 2026-12-01`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」的第一约束是边界：对象 Wireshark/tcpdump 抓包与空口分析，方法 MCP 工具权限与数据外发，禁止把示例值当实测，任何范围外优化另立任务。记录 D12-deepen-003：对象 Wireshark/tcpdump 抓包与空口分析，方法 MCP 工具权限与数据外发，验收命令 `python3 tools/prompt_cache_stats.py --since 2026-12-01`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 tcpdump 手册页，噪声日志先裁剪并保留行号。本页输入标识 prompt-cache-network-mcp-perm，来源锚点 tcpdump 手册页，算例/预算种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598）。
+3. **事实参数与口径。** 引用官方来源 tcpdump 手册页时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D12-deepen-003：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D12-deepen-003：先执行 `python3 tools/prompt_cache_stats.py --since 2026-12-01` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D12-deepen-003）：缓存命中率可测；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D12-deepen-003）：前缀频繁变化导致 0 命中；次级风险缓存旧规则答案未失效。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D12-deepen-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D12-deepen-003）：下次重跑 `python3 tools/prompt_cache_stats.py --since 2026-12-01`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D12-deepen-003）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 MCP 工具权限与数据外发 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-deepen-003）（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与 MCP 工具权限与数据外发的路径改写后执行，输出与版本需保存到证据目录（记录 D12-deepen-003）（补充：见「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MCP 工具权限与数据外发」）。
 
 ```bash
 python3 tools/prompt_cache_stats.py --since 2026-12-01
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D12-deepen-003）
 
-- **误区 1：** 把「前缀频繁变化导致 0 命中」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-deepen-003）。 纠正：缓存旧规则答案未失效（记录 D12-deepen-003）。
-- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D12-deepen-003）。 纠正：缓存计价理解错误（记录 D12-deepen-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缓存旧规则答案未失效，必须保留失败输出与 diff（D12-deepen-003）。 纠正：缓存含敏感数据未隔离（记录 D12-deepen-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598） 仅作口径说明，上板需仪器与环境记录（D12-deepen-003）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D12-deepen-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-deepen-003）。 纠正：过滤表达式把关键握手过滤掉（记录 D12-deepen-003）。
+- **误区 1：** 把「前缀频繁变化导致 0 命中」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-deepen-003）。纠正：缓存旧规则答案未失效（记录 D12-deepen-003）。
+- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D12-deepen-003）。纠正：缓存计价理解错误（记录 D12-deepen-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缓存旧规则答案未失效，必须保留失败输出与 diff（D12-deepen-003）。纠正：缓存含敏感数据未隔离（记录 D12-deepen-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2439 示例：帧长 47 B、CRC16=0x6557、RSSI -59 dBm、退避 16 s、输入约 1359 token/输出约 159 token（示例单价折算 USD 0.000598） 仅作口径说明，上板需仪器与环境记录（D12-deepen-003）。纠正：未切换到 monitor mode 或信道不匹配（记录 D12-deepen-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-deepen-003）。纠正：过滤表达式把关键握手过滤掉（记录 D12-deepen-003）。
 
 ## 放行检查（D12-deepen-003）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 抓包文件可被 tshark 解析且无丢包提示（D12-deepen-003）
 - [ ] 关键握手/重连序列完整呈现（D12-deepen-003）
 - [ ] 已保存 `python3 tools/prompt_cache_stats.py --since 2026-12-01` 的原始输出、退出码与版本/日期（2026-12-16）（D12-deepen-003）
-- [ ] 已核对 tcpdump 手册页 的适用版本/章节并标注来源（D12-deepen-003）
+- [ ] 已核对 tcpdump 手册页的适用版本/章节并标注来源（D12-deepen-003）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D12-deepen-003）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D12-deepen-003）
 
 ## 关联页面（D12-deepen-003）
 
-- R05 基础页：[r05-003-prompt-cache-network.md](r05-003-prompt-cache-network.md)
+- 基础页：[r05-003-prompt-cache-network.md](r05-003-prompt-cache-network.md)
 - 同模块关联：[r05-deepen-005-budget-alerts-team-seat.md](r05-deepen-005-budget-alerts-team-seat.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D12-deepen-003）
 
-以下来源用于「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MC…」R05 口径核对（记录 D12-deepen-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：提示缓存与重复任务复用——面向抓包分析的操作与验收——MC…」 口径核对（记录 D12-deepen-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-003）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-003）
 - RFC 9112 HTTP/1.1：[https://www.rfc-editor.org/rfc/rfc9112.html](https://www.rfc-editor.org/rfc/rfc9112.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-003）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-003）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-003）
+
+---
+
+**上一篇**：[CoAP 与 Thread/Matter 入网场景下的长日志压缩与预算——抓包/串口命令审](./r05-deepen-002-log-compression-budget-capture-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：批量调试任务成本（AT/UART）——模型路由、上下文窗口与长日志](./r05-deepen-004-batch-debug-jobs-routing-context.md)

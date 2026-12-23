@@ -1,9 +1,8 @@
 ---
-title: "测试数据、夹具与测试替身：带种子属性数据 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：带种子属性数据：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "seeded"]
+title: "测试数据、夹具与测试替身：带种子属性数据的工厂、假时钟、Fake HAL、快照与 teardown"
+description: "测试数据、夹具与测试替身：带种子属性数据：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "seeded"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 测试数据、夹具与测试替身：带种子属性数据 的工厂、假时钟、Fake HAL、快照与 teardown
+# 测试数据、夹具与测试替身：带种子属性数据的工厂、假时钟、Fake HAL、快照与 teardown
 
-对照 uemx25：电压 2.6 V，温度 43 °C，重试 8 次，偏移 0xBE45，超时 424 ms。 记录 uemx25：接口 I2C；频率 371 kHz；温度 30 °C；偏移 0xBE45；主题 测试数据、夹具与测试替身：带种子属性数据。 示例 uemx25：阈值 95 %、超时 542 ms、步长 25 KB、功率 168 mW、电压 1.8 V、掩码 0xA1B9。
+对照 uemx25：电压 2.6 V，温度 43 °C，重试 8 次，偏移 0xBE45，超时 424 ms。记录 uemx25：接口 I2C；频率 371 kHz；温度 30 °C；偏移 0xBE45；主题测试数据、夹具与测试替身：带种子属性数据。示例 uemx25：阈值 95 %、超时 542 ms、步长 25 KB、功率 168 mW、电压 1.8 V、掩码 0xA1B9。
 
 ## 适用范围与核验口径（obtbjf）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 uemx25：校验 0x6044，超时 275 ms，功率 721 mW，频率 138 kHz，偏移 0x60DE。 记录 uemx25：接口 GPIO，超时 376 ms，电压 2.1 V，样本 19 份，阈值 55 %，功率 197 mW。 归档 uemx25：掩码 0xF7B7；重试 2 次；时钟 136 MHz；校验 0xEA7C；超时 252 ms。
+复核 uemx25：校验 0x6044，超时 275 ms，功率 721 mW，频率 138 kHz，偏移 0x60DE。记录 uemx25：接口 GPIO，超时 376 ms，电压 2.1 V，样本 19 份，阈值 55 %，功率 197 mW。归档 uemx25：掩码 0xF7B7；重试 2 次；时钟 136 MHz；校验 0xEA7C；超时 252 ms。
 
 ## 核心要点（8 条）（obtbjf）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k seeded_property` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-098） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-098） |
 
-归档 uemx25：电压 3.2 V、重试 5 次、样本 40 组、接口 CAN、总线 DMA、掩码 0xA1B9。 记录 uemx25：校验 0x6044，频率 464 kHz，超时 101 ms，重试 6 次，接口 ADC。 验收 uemx25：重试 6 次；总线 DMA；阈值 77 %；偏移 0xBE45；样本 92 条；温度 56 °C。
+归档 uemx25：电压 3.2 V、重试 5 次、样本 40 组、接口 CAN、总线 DMA、掩码 0xA1B9。记录 uemx25：校验 0x6044，频率 464 kHz，超时 101 ms，重试 6 次，接口 ADC。验收 uemx25：重试 6 次；总线 DMA；阈值 77 %；偏移 0xBE45；样本 92 条；温度 56 °C。
 
 ```python
 # 带种子属性数据 夹具与替身（D06-new-098）
@@ -97,7 +96,7 @@ python3 -m pytest -q -k seeded_property --junitxml=reports/data-seeded-property.
 
 ## 可核验事实清单（10 条）（obtbjf）
 
-- **事实 1：** 记录 D06-new-098：带种子属性数据 使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x097C / 243 ms / 2.8 V / SPI / E0146 / 核验日期：2026-12-17）（D06-new-098）
+- **事实 1：** 记录 D06-new-098：带种子属性数据使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x097C / 243 ms / 2.8 V / SPI / E0146 / 核验日期：2026-12-17）（D06-new-098）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「带种子属性数据」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04B4 / 16 ms / 2.9 V / DMA / E0149 / 核验日期：2026-12-17）（D06-new-098）
 - **事实 3：** 失败模式：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0C0B / 29 ms / 3.0 V / PWM / E0152 / 核验日期：2026-12-17）（D06-new-098）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0493 / 42 ms / 3.1 V / ADC / E0155 / 核验日期：2026-12-17）（D06-new-098）
@@ -145,27 +144,31 @@ python3 -m pytest -q -k seeded_property --junitxml=reports/data-seeded-property.
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001025 / 24 MHz / 47 ms / 3.2 V / 69% / 101 KB / R06-D06 / E0284 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001025 / 24 MHz / 47 ms / 3.2 V / 69% / 101 KB / E0284 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（obtbjf）
 
-跟踪 uemx25：功率 660 mW、温度 22 °C、样本 17 份、校验 0xEA7C、时钟 104 MHz、偏移 0x1F47。 跟踪 uemx25：温度 30 °C；掩码 0xF6A9；接口 PWM；超时 311 ms；电压 2.2 V；电流 364 mA。 口径 uemx25：超时 315 ms，样本 49 份，电流 537 mA，重试 4 轮，阈值 84 %；命令 ceedling test:all。
+跟踪 uemx25：功率 660 mW、温度 22 °C、样本 17 份、校验 0xEA7C、时钟 104 MHz、偏移 0x1F47。跟踪 uemx25：温度 30 °C；掩码 0xF6A9；接口 PWM；超时 311 ms；电压 2.2 V；电流 364 mA。口径 uemx25：超时 315 ms，样本 49 份，电流 537 mA，重试 4 轮，阈值 84 %；命令 ceedling test:all。
 
-核对 uemx25：阈值 84 %；接口 I2C；电压 3.1 V；温度 20 °C；电流 759 mA。 示例 uemx25：时钟 50 MHz；掩码 0xF6A9；电压 2.6 V；阈值 78 %；样本 55 份；温度 30 °C。 基线 uemx25：电压 3.2 V、功率 759 mW、重试 3 轮、时钟 9 MHz、步长 63 B。
+核对 uemx25：阈值 84 %；接口 I2C；电压 3.1 V；温度 20 °C；电流 759 mA。示例 uemx25：时钟 50 MHz；掩码 0xF6A9；电压 2.6 V；阈值 78 %；样本 55 份；温度 30 °C。基线 uemx25：电压 3.2 V、功率 759 mW、重试 3 轮、时钟 9 MHz、步长 63 B。
 
-基线 uemx25：重试 7 次；总线 GPIO；掩码 0x4A0D；样本 13 条。 核对 uemx25：时钟 64 MHz；功率 764 mW；校验 0x5808；步长 40 B。 归档 uemx25：校验 0x6044；温度 27 °C；阈值 94 %；功率 728 mW。 归档 uemx25：功率 669 mW；温度 35 °C；校验 0x5808；接口 GPIO；电压 3.3 V；掩码 0xA1B9。 口径 uemx25：步长 8 KB，超时 321 ms，样本 51 条，接口 I2C，掩码 0x2CF2。
+基线 uemx25：重试 7 次；总线 GPIO；掩码 0x4A0D；样本 13 条。核对 uemx25：时钟 64 MHz；功率 764 mW；校验 0x5808；步长 40 B。归档 uemx25：校验 0x6044；温度 27 °C；阈值 94 %；功率 728 mW。归档 uemx25：功率 669 mW；温度 35 °C；校验 0x5808；接口 GPIO；电压 3.3 V；掩码 0xA1B9。口径 uemx25：步长 8 KB，超时 321 ms，样本 51 条，接口 I2C，掩码 0x2CF2。
 
 ## 关联阅读（obtbjf）
 
-- R06 配套深化页：[r06-deepen-098-d06-data-seeded-property.md](r06-deepen-098-d06-data-seeded-property.md)
-- 同模块 R06 关联页（D06-new-062）：[r06-062-d06-mutation-boolean-negate.md](r06-062-d06-mutation-boolean-negate.md)
+- 配套深化页：[r06-deepen-098-d06-data-seeded-property.md](r06-deepen-098-d06-data-seeded-property.md)
+- 同模块关联页（D06-new-062）：[r06-062-d06-mutation-boolean-negate.md](r06-062-d06-mutation-boolean-negate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（obtbjf）
 
-复核 uemx25：超时 534 ms，阈值 89 %，校验 0x5808，偏移 0xBE45，接口 SPI，重试 7 次。 核对 uemx25：时钟 135 MHz，重试 5 轮，校验 0x5808，电压 3.6 V，超时 366 ms。 验收 uemx25：阈值 85 %；掩码 0xF6A9；步长 14 KB；时钟 217 MHz；电压 2.7 V；温度 54 °C。 记录 uemx25：电流 541 mA；掩码 0xF6A9；样本 35 份；总线 CAN。 提醒 uemx25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：带种子属性数据」记录不符以官方最新页面为准。 核对 uemx25：记录 D06-new-098 的主题为「测试数据、夹具与测试替身：带种子属性数据」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+复核 uemx25：超时 534 ms，阈值 89 %，校验 0x5808，偏移 0xBE45，接口 SPI，重试 7 次。核对 uemx25：时钟 135 MHz，重试 5 轮，校验 0x5808，电压 3.6 V，超时 366 ms。验收 uemx25：阈值 85 %；掩码 0xF6A9；步长 14 KB；时钟 217 MHz；电压 2.7 V；温度 54 °C。记录 uemx25：电流 541 mA；掩码 0xF6A9；样本 35 份；总线 CAN。提醒 uemx25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：带种子属性数据」记录不符以官方最新页面为准。核对 uemx25：记录 D06-new-098 的主题为「测试数据、夹具与测试替身：带种子属性数据」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：黄金快照的工厂、假时钟、Fake HAL、快照与 teardown](./r06-097-d06-data-golden-snapshot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：临时工作区的工厂、假时钟、Fake HAL、快照与 teardown](./r06-099-d06-data-tmp-workspace.md)

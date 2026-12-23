@@ -1,12 +1,10 @@
 ---
 title: "深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移"
-description: "团队席位、成本与退出迁移：围绕「假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收」补充 以太网 PHY/RJ45 链路与 RMII 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "深化", "r05-独立深化", "AI辅助调试", "eth-phy", "topic/ethernet"]
+description: "团队席位、成本与退出迁移：围绕「假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收」补充以太网 PHY/RJ45 链路与 RMII 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d05-ai-debugging/r05-075-hypothesis-loop-eth-phy.md"
 sources:
   - "ESP-IDF Ethernet 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,27 +14,27 @@ sources:
   - "Linux 内核网络文档 · https://docs.kernel.org/networking/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移
+# 假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移
 
-「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-075）。 本页按 假设清单与单变量实验 组织：验收命令为 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，通过标准为「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。」，核验日期 2026-12-16；算例口径 种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056）。
+「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-075）。本页按假设清单与单变量实验组织：验收命令为 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，通过标准为「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。」，核验日期 2026-12-16；算例口径种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056）。
 
 ## 事实速查与参数表：深化：假设清单与单变量实验：以太网…（D05-deepen-075）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 以太网 PHY/RJ45 链路与 RMII · 记录 D05-deepen-075 |
-| 主题焦点 | 团队席位、成本与退出迁移：围绕「假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收」补充 以太网 PHY/RJ45 链路与 RMII 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据 · 记录 D05-deepen-075 |
+| 主题焦点 | 团队席位、成本与退出迁移：围绕「假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收」补充以太网 PHY/RJ45 链路与 RMII 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据 · 记录 D05-deepen-075 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D05-deepen-075 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D05-deepen-075 |
 | 主验证命令 | `ip link show eth0 && cat /sys/class/net/eth0/carrier` · 记录 D05-deepen-075 |
-| 验收指标 | 列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。 · 记录 D05-deepen-075 |
+| 验收指标 | 列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。· 记录 D05-deepen-075 |
 | 适用版本/核验日期 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) /…；核验日期：2026-12-16 · 记录 D05-deepen-075 |
 
 ## 寄存器与命令速查：深化：假设清单与单变量实验：以太网 PHY…（D05-deepen-075）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D05-deepen-075） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D05-deepen-075） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -62,34 +60,34 @@ sources:
 
 ## 工程场景与边界条件：深化：假设清单与单变量实验：以太网…（D05-deepen-075）
 
-本页 D05-deepen-075 的讨论边界限定在 以太网 PHY/RJ45 链路与 RMII：不做无关 refactor，只围绕 假设清单与单变量实验 收集可验证证据，种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056）。（记录 S2360-7615/1） 把正常与异常现象都转为可判定条目，并保存到 以太网 PHY/RJ45 链路与 RMII 的证据目录；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…。（记录 S2360-7615/2）
+本页 D05-deepen-075 的讨论边界限定在以太网 PHY/RJ45 链路与 RMII：不做无关 refactor，只围绕假设清单与单变量实验收集可验证证据，种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056）。（记录 S2360-7615/1） 把正常与异常现象都转为可判定条目，并保存到以太网 PHY/RJ45 链路与 RMII 的证据目录；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…。（记录 S2360-7615/2）
 
-复核 D05-deepen-075 时逐字确认：连续两次实验不收敛就回到最小复现或补充观测，而不是继续猜。（D05-deepen-075）（S2360-7615）。 把以下内容写入 D05-deepen-075 的复现记录：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B）（S2360-7615）。 对 D05-deepen-075 而言，RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms，这是后续判定与回归的依据（S2360-7615）。
+复核 D05-deepen-075 时逐字确认：连续两次实验不收敛就回到最小复现或补充观测，而不是继续猜。（D05-deepen-075）（S2360-7615）。把以下内容写入 D05-deepen-075 的复现记录：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B）（S2360-7615）。对 D05-deepen-075 而言，RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms，这是后续判定与回归的依据（S2360-7615）。
 
-在执行记录中补充：STM32/ESP32 开发板 + LAN8720 模块 + 网线 + 交换机 + 示波器（50 MHz 时钟/眼图）+ 网络测试仪/iperf3，并由 D05-deepen-075 的验收清单核对（S2360-7615）。 针对 假设清单与单变量实验 的落地：典型故障现象：link up 但 ping 不通；把 D05-deepen-075 的判定结果写入 S2360-7615。 本页 S2360-7615 复算样例：0xD7B8（CRC16）、88 B 载荷、-90 dBm、1 s、1280/560 token、USD 0.001056，记录于 D05-deepen-075。
+在执行记录中补充：STM32/ESP32 开发板 + LAN8720 模块 + 网线 + 交换机 + 示波器（50 MHz 时钟/眼图）+ 网络测试仪/iperf3，并由 D05-deepen-075 的验收清单核对（S2360-7615）。针对假设清单与单变量实验的落地：典型故障现象：link up 但 ping 不通；把 D05-deepen-075 的判定结果写入 S2360-7615。本页 S2360-7615 复算样例：0xD7B8（CRC16）、88 B 载荷、-90 dBm、1 s、1280/560 token、USD 0.001056，记录于 D05-deepen-075。
 
 若日志或抓包与预期不符，先复核 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN… 与版本信息，再调整假设（D05-deepen-075）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S2360-7615/3） 最终交付包含：证据包、命令记录、种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 的预算说明、风险清单与验收签字。（记录 S2360-7615/4）
 
-围绕 D05-deepen-075，日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full；该条对应记录编号 S2360-7615。 针对 假设清单与单变量实验 的落地：日志样例：W (5200) lan8720: BMCR=0x3100 BMSR=0x782d；把 D05-deepen-075 的判定结果写入 S2360-7615。 复核 D05-deepen-075 时逐字确认：PHY 地址 strap 冲突（S2360-7615）。 示例值核对行（D05-deepen-075 / S2360-7615）：88 B、CRC16=0xD7B8、-90 dBm、退避 1 s、token 1280/560、费用 USD 0.001056。
+围绕 D05-deepen-075，日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full；该条对应记录编号 S2360-7615。针对假设清单与单变量实验的落地：日志样例：W (5200) lan8720: BMCR=0x3100 BMSR=0x782d；把 D05-deepen-075 的判定结果写入 S2360-7615。复核 D05-deepen-075 时逐字确认：PHY 地址 strap 冲突（S2360-7615）。示例值核对行（D05-deepen-075 / S2360-7615）：88 B、CRC16=0xD7B8、-90 dBm、退避 1 s、token 1280/560、费用 USD 0.001056。
 
-阅读「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位…」（D05-deepen-075）前先确认 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…，再按 假设清单与单变量实验 收集证据并运行 `ip link show eth0 && cat /sys/class/net/eth0/carrier`。（记录 S2360-7615/5） 本页 S2360-7615 复算样例：0xD7B8（CRC16）、88 B 载荷、-90 dBm、1 s、1280/560 token、USD 0.001056，记录于 D05-deepen-075。 验收以「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S2360-7615/6）
+阅读「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位…」（D05-deepen-075）前先确认 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…，再按假设清单与单变量实验收集证据并运行 `ip link show eth0 && cat /sys/class/net/eth0/carrier`。（记录 S2360-7615/5） 本页 S2360-7615 复算样例：0xD7B8（CRC16）、88 B 载荷、-90 dBm、1 s、1280/560 token、USD 0.001056，记录于 D05-deepen-075。验收以「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S2360-7615/6）
 
-把以下内容写入 D05-deepen-075 的复现记录：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（S2360-7615）。 在执行记录中补充：为每个假设设计单变量实验与观测指标（日志/抓包/电流），并由 D05-deepen-075 的验收清单核对（S2360-7615）。 本页证据要求写明：收敛到根因后补回归用例，并更新排查手册，并据此记录 S2360-7615。
+把以下内容写入 D05-deepen-075 的复现记录：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（S2360-7615）。在执行记录中补充：为每个假设设计单变量实验与观测指标（日志/抓包/电流），并由 D05-deepen-075 的验收清单核对（S2360-7615）。本页证据要求写明：收敛到根因后补回归用例，并更新排查手册，并据此记录 S2360-7615。
 
 ## 落地步骤要点（8 条）（D05-deepen-075）
 
-1. **范围与完成定义。** 处理「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位…」时先固定完成定义：以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 复跑并满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」，改动范围限定在 以太网 PHY/RJ45 链路与 RMII，不顺手修改无关模块。 记录 D05-deepen-075：对象 以太网 PHY/RJ45 链路与 RMII，方法 假设清单与单变量实验，验收命令 `ip link show eth0 && cat /sys/class/net/eth0/carrier`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。 本页输入标识 hypothesis-loop-eth-phy-team-seat，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 仅用于说明计算口径。 核验口径 D05-deepen-075：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D05-deepen-075：先执行 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D05-deepen-075）：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D05-deepen-075）：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大；次级风险 PHY 地址 strap 冲突。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 记录。 边界记录（D05-deepen-075）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D05-deepen-075）：下次重跑 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位…」时先固定完成定义：以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 复跑并满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」，改动范围限定在以太网 PHY/RJ45 链路与 RMII，不顺手修改无关模块。记录 D05-deepen-075：对象以太网 PHY/RJ45 链路与 RMII，方法假设清单与单变量实验，验收命令 `ip link show eth0 && cat /sys/class/net/eth0/carrier`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。本页输入标识 hypothesis-loop-eth-phy-team-seat，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 仅用于说明计算口径。核验口径 D05-deepen-075：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D05-deepen-075：先执行 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D05-deepen-075）：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D05-deepen-075）：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大；次级风险 PHY 地址 strap 冲突。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 记录。边界记录（D05-deepen-075）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D05-deepen-075）：下次重跑 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D05-deepen-075）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 假设清单与单变量实验 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-075）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与假设清单与单变量实验的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-075）（补充：见「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与 RMII场景的操作与验收——团队席位、成本与退出迁移」）。
 
 ```bash
 ip link show eth0 && cat /sys/class/net/eth0/carrier
@@ -123,8 +121,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：link down | 差分对/变压器/时钟/复位或 PHY 地址错 | 示波器看 50 MHz+MDIO 读 PHYID | PHYID 读回非 0xFFFF 且 BMSR link=1 |
 | 检查维度 2 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：link up 但不通 | IP/网关/ARP 或 MAC 配置错误 | tcpdump arp + ip addr/route | ARP 请求有应答且路由正确 |
 | 检查维度 3 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：丢包/CRC 错 | 阻抗不连续、变压器不良或时钟抖动 | ethtool -S crc + 眼图 | crc 错误 0 增长且 1000 包 ping 丢包 0 |
-| 检查维度 4 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。 | 是否满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」 | 命令 `ip link show eth0 && cat /sys/class/net/eth0… | 通过 / 需复核（D05-deepen-075） |
-| 检查维度 5 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：为每个假设设计单变量实验与观测指标（日志/抓包/电流）。 | 是否满足「为每个假设设计单变量实验与观测指标（日志/抓包/电流）。」 | 命令 `ip link show eth0 && cat /sys/class/net/eth0… | 通过 / 需复核（D05-deepen-075） |
+| 检查维度 4 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。| 是否满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」 | 命令 `ip link show eth0 && cat /sys/class/net/eth0… | 通过 / 需复核（D05-deepen-075） |
+| 检查维度 5 | 「深化：假设清单与单变量实验：以太网 PHY/RJ45…」核对：为每个假设设计单变量实验与观测指标（日志/抓包/电流）。| 是否满足「为每个假设设计单变量实验与观测指标（日志/抓包/电流）。」 | 命令 `ip link show eth0 && cat /sys/class/net/eth0… | 通过 / 需复核（D05-deepen-075） |
 
 ## 时间窗口与预算（D05-deepen-075）
 
@@ -138,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D05-deepen-075）
 
-- **误区 1：** 把「RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-075）。 纠正：PHY 地址 strap 冲突（记录 D05-deepen-075）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D05-deepen-075）。 纠正：网络变压器中心抽头未正确去耦或差分对反接（记录 D05-deepen-075）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 PHY 地址 strap 冲突，必须保留失败输出与 diff（D05-deepen-075）。 纠正：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（记录 D05-deepen-075）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 仅作口径说明，上板需仪器与环境记录（D05-deepen-075）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D05-deepen-075）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-075）。 纠正：PHY 地址 strap 冲突（记录 D05-deepen-075）。
+- **误区 1：** 把「RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-075）。纠正：PHY 地址 strap 冲突（记录 D05-deepen-075）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D05-deepen-075）。纠正：网络变压器中心抽头未正确去耦或差分对反接（记录 D05-deepen-075）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 PHY 地址 strap 冲突，必须保留失败输出与 diff（D05-deepen-075）。纠正：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（记录 D05-deepen-075）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2360 示例：帧长 88 B、CRC16=0xD7B8、RSSI -90 dBm、退避 1 s、输入约 1280 token/输出约 560 token（示例单价折算 USD 0.001056） 仅作口径说明，上板需仪器与环境记录（D05-deepen-075）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D05-deepen-075）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-075）。纠正：PHY 地址 strap 冲突（记录 D05-deepen-075）。
 
 ## 签字前检查（D05-deepen-075）
 
@@ -153,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D05-deepen-075）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D05-deepen-075）
 - [ ] 已保存 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 的原始输出、退出码与版本/日期（2026-12-16）（D05-deepen-075）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D05-deepen-075）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D05-deepen-075）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-deepen-075）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-deepen-075）
 
 ## 相关页面（D05-deepen-075）
 
-- R05 基础页：[r05-075-hypothesis-loop-eth-phy.md](r05-075-hypothesis-loop-eth-phy.md)
+- 基础页：[r05-075-hypothesis-loop-eth-phy.md](r05-075-hypothesis-loop-eth-phy.md)
 - 同模块关联：[r05-deepen-081-min-repro-ota-update-automation.md](r05-deepen-081-min-repro-ota-update-automation.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -168,10 +166,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D05-deepen-075）
 
-以下来源用于「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与…」R05 口径核对（记录 D05-deepen-075），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：假设清单与单变量实验：以太网 PHY/RJ45 链路与…」 口径核对（记录 D05-deepen-075），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-075）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-075）
 - RFC 894 IP over Ethernet：[https://www.rfc-editor.org/rfc/rfc894.html](https://www.rfc-editor.org/rfc/rfc894.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-075）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-075）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-075）
+
+---
+
+**上一篇**：[以太网 PHY/RJ45 链路与 RMII：Git Bisect 二分定位排错手册——模型](./r05-deepen-074-git-bisect-eth-phy-routing-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试——以太网 PHY/RJ45 链路与 RMII×调试上下文打包与脱敏——审计](./r05-deepen-076-context-pack-eth-phy-audit-license.md)

@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 外设/寄存器速查表：GPIO 端口（AT90USB1286 · R01-010）"
-description: "其他 AVR 外设/寄存器速查表：GPIO 端口；适用 AT90USB1286 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 外设/寄存器速查表：GPIO 端口（AT90USB1286）"
+description: "其他 AVR 外设/寄存器速查表：GPIO 端口；适用 AT90USB1286 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / AT90USB1286 / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 其他 AVR 外设/寄存器速查表：GPIO 端口（AT90USB1286 · R01-010）
+# 其他 AVR 外设/寄存器速查表：GPIO 端口（AT90USB1286）
 
-> **适用型号/版本**：其他 AVR（代表型号：AT90USB1286）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：AT90USB1286）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -78,17 +76,17 @@ int main(void) {
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 其他 AVR「GPIO 端口」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 AT90USB1286 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立其他 AVR「GPIO 端口」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 AT90USB1286 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：读-改-写指令对 PINx 影响特殊；外部 5V 逻辑；驱动大电流负载需外扩器件。
 - 边界条件：SS 引脚作从机片选或主机冲突需配置 DDR；高速长线信号完整性；SPDR 读写需按序。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「GPIO 端口」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「GPIO 端口」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「GPIO 端口」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-avr-other-periph-001](./r01-avr-other-periph-001.md)
+
+---
+
+**上一篇**：[其他 AVR 外设/寄存器速查表：跨平台时钟树（ATmega32A）](./r01-avr-other-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 外设/寄存器速查表：ADC（ATmega16/32）](./r01-avr-other-periph-011.md)

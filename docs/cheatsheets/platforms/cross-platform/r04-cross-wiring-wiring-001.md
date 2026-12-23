@@ -1,6 +1,6 @@
 ---
-title: "跨平台模块接线｜ESP32 classic ↔ nRF5340 模块接线速查表：舵机供电与 PWM（接线与保护）（ESP32 classic ↔ nRF5340 · R04-001）"
-description: "ESP32 classic ↔ nRF5340 模块接线速查表：舵机供电与 PWM（接线与保护）；适用 ESP32 classic ↔ nRF5340 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32 classic ↔ nRF5340 模块接线速查表：舵机供电与 PWM（接线与保护）（ESP32 classic ↔ nRF5340）"
+description: "ESP32 classic ↔ nRF5340 模块接线速查表：舵机供电与 PWM（接线与保护）；适用 ESP32 classic ↔ nRF5340 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,12 +8,10 @@ tags:
   - "series/cross-wiring"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-wiring"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ nRF5340 / ESP32 classic ↔ nRF5340 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -24,9 +22,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档"
 ---
 
-# 跨平台模块接线｜ESP32 classic ↔ nRF5340 模块接线速查表：舵机供电与 PWM（接线与保护）（ESP32 classic ↔ nRF5340 · R04-001）
+# 跨平台模块接线｜ESP32 classic ↔ nRF5340 模块接线速查表：舵机供电与 PWM（接线与保护）（ESP32 classic ↔ nRF5340）
 
-> **适用型号/版本**：ESP32 classic ↔ nRF5340（代表：ESP32 classic ↔ nRF5340）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-001 ｜ **本页**：R04-001-cross-wiring-wiring-motor
+> **适用型号/版本**：ESP32 classic ↔ nRF5340（代表：ESP32 classic ↔ nRF5340）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,25 +32,25 @@ sources:
 - 芯片/内核：Xtensa LX6 双核 240 MHz / 应用核 Cortex-M33 128 MHz（TrustZone + FPU/DSP）+ 网络核 Cortex-M33 64 MHz
 - 存储与 SDK：520 KB SRAM；典型 4 MB SPI Flash（WROVER 含 PSRAM） / 应用核 1 MB Flash/512 KB RAM；网络核 256 KB Flash/64 KB RAM；ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x
 - 文档版本：ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / nRF5340 Product Specification v1.8 / nRF5340 Errata
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电机/执行器：ESP32 classic ↔ nRF5340：MCPWM0/MCPWM1（互补 PWM、死区、刹车）或 LEDC + 外置 H 桥（DRV8833/TB6612/L298N）；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电机/执行器：ESP32 classic ↔ nRF5340：MCPWM0/MCPWM1（互补 PWM、死区、刹车）或 LEDC + 外置 H 桥（DRV8833/TB6612/L298N）；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机
 - 表型/平台组：模块接线（cross-platform / cross-wiring）
 - 核验日期：2026-12-16
-- 本表编号：R04-001-cross-wiring-wiring-motor
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜舵机供电与 PWM（接线与保护）**：ESP32 classic ↔ nRF5340（适用 ESP32 classic ↔ nRF5340）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「舵机供电与 PWM（接线与保护）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-001-cross-wiring-wiring-motor。
-2. **电机/执行器 模块与平台匹配**：ESP32 classic ↔ nRF5340（ESP32 classic ↔ nRF5340）接「舵机供电与 PWM（接线与保护）」模块前，先查明模块供电/逻辑电平与 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（高发 3.0/3.3 V） 一致；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机；信号线以 ESP32 classic：GPIO4/GPIO5（PWM 输出示例） 与 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 为候选。
+1. **主题定位与适用范围｜舵机供电与 PWM（接线与保护）**：ESP32 classic ↔ nRF5340（适用 ESP32 classic ↔ nRF5340）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「舵机供电与 PWM（接线与保护）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
+2. **电机/执行器模块与平台匹配**：ESP32 classic ↔ nRF5340（ESP32 classic ↔ nRF5340）接「舵机供电与 PWM（接线与保护）」模块前，先查明模块供电/逻辑电平与 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（高发 3.0/3.3 V） 一致；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机；信号线以 ESP32 classic：GPIO4/GPIO5（PWM 输出示例） 与 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 为候选。
 3. **舵机供电与 PWM（接线与保护）｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；实板测试重点 ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉） 与 nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） 的电流/量程/上拉/续流约束，防止大电流模块共用细地线。
 4. **舵机供电与 PWM（接线与保护）｜信号线与上拉/续流**：ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉）；nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例）；编码器可用应用核 GPIO 中断或 QDEC（按型号支持）。I2C 上拉 4.7k（长线/多从机按电容计算），电机/继电器加续流二极管，模拟输入加 RC 滤波/分压。
 5. **舵机供电与 PWM（接线与保护）｜电平转换与保护**：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（典型 3.0/3.3 V）；5V 模块接 3.3V 引脚务必电平转换/分压；模拟输入不得超过 ADC 量程；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **舵机供电与 PWM（接线与保护）｜五类主题接线交叉比对**：同页还需比对 ADC/模拟采样：ESP32 classic：GPIO36–GPIO39（SENSOR_VP/VN 等模拟输入）；PWM/定时输出：nRF5340：P0.02/P0.03/P0.04/P0.05（应用核 PWM 输出常用）；电源/低功耗：nRF5340：VDDH（高压模式最高 5.5V，按型号）；电池/充电管理：nRF5340：VDDH（高压模式 3.0–5.5V，可按型号直接接电池/USB）；防止同一排针/跳帽并且占用或电源/地线冲突。
 7. **舵机供电与 PWM（接线与保护）｜典型模块接线示例**：nRF5340：SPI TFT（DK 扩展排针 SPI）、nRF5340：超声波 HC-SR04（GPIO + 分压）、nRF5340：SAADC 光敏（DK AIN 引脚）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **舵机供电与 PWM（接线与保护）｜驱动设定与软件配合**：ESP32 classic：mcpwm_new_generator() 与 ESP32 classic：MCPWM0_DEAD_TIME_CFG0_REG 配合设定引脚方向/开漏/上下拉/分频/增益；ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足） 出现时先断线量电平，再查寄存器与日志。
+8. **舵机供电与 PWM（接线与保护）｜驱动设定与软件配合**：ESP32 classic：mcpwm_new_generator 与 ESP32 classic：MCPWM0_DEAD_TIME_CFG0_REG 配合设定引脚方向/开漏/上下拉/分频/增益；ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足） 出现时先断线量电平，再查寄存器与日志。
 9. **舵机供电与 PWM（接线与保护）｜时钟/终端/走线约束**：电流采样用应用核 SAADC 与定时/PWM 同步；模拟走线短且远离 PWM/电机功率线，PWM/开关电源地回流完整，CAN/RS485 用双绞线并加终端，长距离信号用差分/隔离。
 10. **舵机供电与 PWM（接线与保护）｜多模块冲突规划**：并运用 nRF5340：低功耗唤醒按键（SENSE + System OFF） 与 nRF5340：双核蓝牙网关（网络核 BLE + 应用核处理） 时列出各自占用引脚/地址/通道/电源；查验 nRF5340：PWM_ENABLE 冲突并分配独立 CS/中断/电源使能与去耦。
 11. **舵机供电与 PWM（接线与保护）｜测量、抓包与复用比对**：用 idf.py -p /dev/ttyUSB0 flash monitor 核实设定，用示波器/万用表/逻辑分析仪看 ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉） 波形与电平；本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340；替换模块/开发板时复核引脚复用、电平、量程与驱动极性。
-12. **舵机供电与 PWM（接线与保护）｜来源与核验边界**：核验日期 2026-12-16；依据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
+12. **舵机供电与 PWM（接线与保护）｜来源与核验边界**：核验日期 2026-12-16；依据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -69,11 +67,11 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R04-001
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: 舵机供电与 PWM（接线与保护） | 适用: ESP32 classic ↔ nRF5340
 #include "driver/ledc.h"
 #include "driver/gpio.h"
-#define R04_DIR_GPIO 7
+#define DIR_GPIO 7
 void r04_motor_drive(int duty) {
     ledc_timer_config_t tcfg = { .speed_mode = LEDC_LOW_SPEED_MODE,
         .timer_num = LEDC_TIMER_0, .duty_resolution = LEDC_TIMER_13_BIT,
@@ -82,8 +80,8 @@ void r04_motor_drive(int duty) {
     ledc_channel_config_t ccfg = { .gpio_num = 4, .speed_mode = LEDC_LOW_SPEED_MODE,
         .channel = LEDC_CHANNEL_0, .timer_sel = LEDC_TIMER_0, .duty = duty };
     ledc_channel_config(&ccfg);
-    gpio_config_t io = { .pin_bit_mask = 1ULL << R04_DIR_GPIO, .mode = GPIO_MODE_OUTPUT };
-    gpio_config(&io); gpio_set_level(R04_DIR_GPIO, 1);
+    gpio_config_t io = { .pin_bit_mask = 1ULL << DIR_GPIO, .mode = GPIO_MODE_OUTPUT };
+    gpio_config(&io); gpio_set_level(DIR_GPIO, 1);
     // 经外置 H 桥驱动电机；MCPWM0_TIMER0_CFG0_REG 为底层寄存器示例
 }
 ```
@@ -91,7 +89,7 @@ void r04_motor_drive(int duty) {
 ### nRF5340 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x · nRF5340 · R04-001
+/* nRF Connect SDK v3.0.x · nRF5340 · 
  * 主题: 舵机供电与 PWM（接线与保护） | 适用: ESP32 classic ↔ nRF5340 | PWM + 外置 H 桥 */
 #include "nrfx_pwm.h"
 #include "nrf_gpio.h"
@@ -110,80 +108,80 @@ void r04_motor_drive(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ nRF5340 的「舵机供电与 PWM（接线与保护）」，先在实板或仿真中测试 ESP32 classic：GPIO4/GPIO5（PWM 输出示例），再对照 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-001-cross-wiring-wiring-motor）。
+围绕 ESP32 classic ↔ nRF5340 的「舵机供电与 PWM（接线与保护）」，先在实板或仿真中测试 ESP32 classic：GPIO4/GPIO5（PWM 输出示例），再对照 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足）（本篇 R04-001-cross-wiring-wiring-motor 观察项）。
-- ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V）（本篇 R04-001-cross-wiring-wiring-motor 观察项）。
-- nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0）（本页 R04-001-cross-wiring-wiring-motor 观察项）。
-- 复现边界：R04-001 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇 R04-001-cross-wiring-wiring-motor）
-- 版本边界：R04-001-cross-wiring-wiring-motor 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足）（本篇观察项）。
+- ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V）（本篇观察项）。
+- nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0）（本页观察项）。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340；本篇 R04-001-cross-wiring-wiring-motor 迁移前先复核「舵机供电与 PWM（接线与保护）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32 classic：GPIO4/GPIO5（PWM 输出示例） 与 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340；本篇迁移前先复核「舵机供电与 PWM（接线与保护）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32 classic：GPIO4/GPIO5（PWM 输出示例） 与 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-001）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32 classic ↔ nRF5340）：围绕「舵机供电与 PWM（接线与保护）」在 ESP32 classic：GPIO4/GPIO5（PWM 输出示例） 上搭建最小复验，记录 `west flash` 的输出，并比对 `ESP32 classic：MCPWM0_GENERATOR0_CFG0_REG` 的读回值。
-- 任务 B：以 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 作交叉排查，对照 `ESP32 classic：MCPWM0_DEAD_TIME_CFG0_REG` 与 `ESP32 classic：GPIO4/GPIO5（PWM 输出示例）` 排查波形、电平与状态标志，记录 R04-001 实测数据。
+- 任务 B：以 ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 作交叉排查，对照 `ESP32 classic：MCPWM0_DEAD_TIME_CFG0_REG` 与 `ESP32 classic：GPIO4/GPIO5（PWM 输出示例）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足）」边界场景，按本篇定位步骤排查并用 `idf.py menuconfig  # Component config -> MCPWM / PCNT` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32 classic ↔ nRF5340｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-001｜本篇 R04-001-cross-wiring-wiring-motor｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ nRF5340｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-001 复核命令单 | ESP32 classic ↔ nRF5340 | ESP32 classic ↔ nRF5340
+#  复核命令单 | ESP32 classic ↔ nRF5340 | ESP32 classic ↔ nRF5340
 # 主题: 舵机供电与 PWM（接线与保护） | 域: 电机/执行器 | 焦点: ESP32 classic：GPIO4/GPIO5（PWM 输出示例）
 idf.py --version
 west build -b <board> -p always
 west flash
 west --version
-echo 'verify R04-001 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例）；nRF5340：P0.08/P0.09（编码器 A/B 输入） | ESP32 classic：GPIO4/GPIO5（PWM 输出示例） / ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 复用与电平/量程核对 | R04-001-P792 |
-| 寄存器与标志 | ESP32 classic：MCPWM0_TIMER0_CFG0_REG / ESP32 classic：MCPWM0_GENERATOR0_CFG0_REG | 示例配置值 0x27；按 ESP32 Technical Reference Manual v5.3 读回 | R04-001-R984 |
-| 时序/功率参数（示例） | PWM 示例 1200 Hz；占空比 34%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-001-T649 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2793 mV；ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） | 断电检查接线与极性后重试并记录波形 | R04-001-E816 |
-| 复核命令与证据 | `west flash` | ESP32 classic ↔ nRF5340；保留日志/波形/寄存器读回 | R04-001-C954 |
+| 本页引脚组合 | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例）；nRF5340：P0.08/P0.09（编码器 A/B 输入） | ESP32 classic：GPIO4/GPIO5（PWM 输出示例） / ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） 复用与电平/量程核对 | |
+| 寄存器与标志 | ESP32 classic：MCPWM0_TIMER0_CFG0_REG / ESP32 classic：MCPWM0_GENERATOR0_CFG0_REG | 示例配置值 0x27；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1200 Hz；占空比 34%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2793 mV；ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `west flash` | ESP32 classic ↔ nRF5340；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） → ESP32 classic：MCPWM0_TIMER0_CFG0_REG → ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） → `west flash`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-001-cross-wiring-motor-7885；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-001-cross-wiring-wiring-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ESP32 classic：GPIO4/GPIO5（PWM 输出示例）。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ESP32 classic：GPIO4/GPIO5（PWM 输出示例）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） | nRF5340：PWM_ENABLE | nRF5340：nrfx_pwm_stop() | ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） | R04-001-cross-wiring-wiring-motor-S1-4574 |
-| 快照 2（电机/执行器） | ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉） | nRF5340：PWM_MODE | nRF5340：nrfx_gpiote_out_config() | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | R04-001-cross-wiring-wiring-motor-S2-3673 |
-| 快照 3（电机/执行器） | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） | nRF5340：PWM_PRESCALER | ESP32 classic：mcpwm_new_timer() | nRF5340：H 桥发烫（无死区/续流或电机超流） | R04-001-cross-wiring-wiring-motor-S3-6613 |
-| 快照 4（电机/执行器） | nRF5340：P0.05/P0.06（使能/方向控制） | nRF5340：PWM_COUNTERTOP | ESP32 classic：mcpwm_new_operator() | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | R04-001-cross-wiring-wiring-motor-S4-7507 |
-| 快照 5（电机/执行器） | nRF5340：P0.08/P0.09（编码器 A/B 输入） | ESP32 classic：MCPWM0_TIMER0_CFG0_REG | ESP32 classic：mcpwm_new_comparator() | ESP32 classic：电机不转（H 桥使能/方向脚未拉高或 PWM 占空比为 0） | R04-001-cross-wiring-wiring-motor-S5-0584 |
-| 快照 6（电机/执行器） | nRF5340：P0.10（限位/急停输入） | ESP32 classic：MCPWM0_OPERATOR0_CFG0_REG | ESP32 classic：mcpwm_new_generator() | ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足） | R04-001-cross-wiring-wiring-motor-S6-5750 |
-| 快照 7（电机/执行器） | ESP32 classic：GPIO4/GPIO5（PWM 输出示例） | ESP32 classic：MCPWM0_GENERATOR0_CFG0_REG | nRF5340：nrfx_pwm_init() | ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） | R04-001-cross-wiring-wiring-motor-S7-4583 |
-| 快照 8（电机/执行器） | ESP32 classic：GPIO18/GPIO19（MCPWM/LEDC 备用） | ESP32 classic：MCPWM0_DEAD_TIME_CFG0_REG | nRF5340：nrfx_pwm_simple_playback() | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | R04-001-cross-wiring-wiring-motor-S8-9132 |
-| 快照 9（电机/执行器） | ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） | nRF5340：PWM_ENABLE | nRF5340：nrfx_pwm_stop() | nRF5340：H 桥发烫（无死区/续流或电机超流） | R04-001-cross-wiring-wiring-motor-S9-8223 |
-| 快照 10（电机/执行器） | ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉） | nRF5340：PWM_MODE | nRF5340：nrfx_gpiote_out_config() | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | R04-001-cross-wiring-wiring-motor-S10-6071 |
+| 快照 1（电机/执行器） | ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） | nRF5340：PWM_ENABLE | nRF5340：nrfx_pwm_stop | ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） | |
+| 快照 2（电机/执行器） | ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉） | nRF5340：PWM_MODE | nRF5340：nrfx_gpiote_out_config | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | |
+| 快照 3（电机/执行器） | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） | nRF5340：PWM_PRESCALER | ESP32 classic：mcpwm_new_timer | nRF5340：H 桥发烫（无死区/续流或电机超流） | |
+| 快照 4（电机/执行器） | nRF5340：P0.05/P0.06（使能/方向控制） | nRF5340：PWM_COUNTERTOP | ESP32 classic：mcpwm_new_operator | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | |
+| 快照 5（电机/执行器） | nRF5340：P0.08/P0.09（编码器 A/B 输入） | ESP32 classic：MCPWM0_TIMER0_CFG0_REG | ESP32 classic：mcpwm_new_comparator | ESP32 classic：电机不转（H 桥使能/方向脚未拉高或 PWM 占空比为 0） | |
+| 快照 6（电机/执行器） | nRF5340：P0.10（限位/急停输入） | ESP32 classic：MCPWM0_OPERATOR0_CFG0_REG | ESP32 classic：mcpwm_new_generator | ESP32 classic：MOSFET/H 桥发烫（死区未设导致直通或续流不足） | |
+| 快照 7（电机/执行器） | ESP32 classic：GPIO4/GPIO5（PWM 输出示例） | ESP32 classic：MCPWM0_GENERATOR0_CFG0_REG | nRF5340：nrfx_pwm_init | ESP32 classic：Brownout/复位（电机启动电流拉低 3.3V/5V） | |
+| 快照 8（电机/执行器） | ESP32 classic：GPIO18/GPIO19（MCPWM/LEDC 备用） | ESP32 classic：MCPWM0_DEAD_TIME_CFG0_REG | nRF5340：nrfx_pwm_simple_playback | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | |
+| 快照 9（电机/执行器） | ESP32 classic：GPIO16/GPIO17（步进/舵机 PWM） | nRF5340：PWM_ENABLE | nRF5340：nrfx_pwm_stop | nRF5340：H 桥发烫（无死区/续流或电机超流） | |
+| 快照 10（电机/执行器） | ESP32 classic：GPIO34/GPIO35（编码器 A/B 仅输入，需外部上拉） | nRF5340：PWM_MODE | nRF5340：nrfx_gpiote_out_config | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 17004Hz DUTY 88% I 1487mA 0x7F` | 电机 PWM/占空比/电流记录模板 | R04-001-V041 |
-| V2 | `PWM 6013Hz DUTY 92% I 2040mA 0x68` | 电机 PWM/占空比/电流记录模板 | R04-001-V657 |
-| V3 | `PWM 13787Hz DUTY 75% I 841mA 0x81` | 电机 PWM/占空比/电流记录模板 | R04-001-V953 |
-| V4 | `PWM 7740Hz DUTY 36% I 1223mA 0x57` | 电机 PWM/占空比/电流记录模板 | R04-001-V300 |
-| V5 | `PWM 3741Hz DUTY 68% I 2725mA 0x3B` | 电机 PWM/占空比/电流记录模板 | R04-001-V590 |
-| V6 | `PWM 623Hz DUTY 60% I 2323mA 0xF3` | 电机 PWM/占空比/电流记录模板 | R04-001-V637 |
-| V7 | `PWM 18825Hz DUTY 18% I 1982mA 0xC5` | 电机 PWM/占空比/电流记录模板 | R04-001-V581 |
-| V8 | `PWM 1323Hz DUTY 67% I 635mA 0x1C` | 电机 PWM/占空比/电流记录模板 | R04-001-V647 |
-| V9 | `PWM 15382Hz DUTY 60% I 408mA 0x5A` | 电机 PWM/占空比/电流记录模板 | R04-001-V592 |
-| V10 | `PWM 15435Hz DUTY 73% I 1719mA 0xEB` | 电机 PWM/占空比/电流记录模板 | R04-001-V264 |
+| V1 | `PWM 17004Hz DUTY 88% I 1487mA 0x7F` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 6013Hz DUTY 92% I 2040mA 0x68` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 13787Hz DUTY 75% I 841mA 0x81` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 7740Hz DUTY 36% I 1223mA 0x57` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 3741Hz DUTY 68% I 2725mA 0x3B` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 623Hz DUTY 60% I 2323mA 0xF3` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 18825Hz DUTY 18% I 1982mA 0xC5` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 1323Hz DUTY 67% I 635mA 0x1C` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 15382Hz DUTY 60% I 408mA 0x5A` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 15435Hz DUTY 73% I 1719mA 0xEB` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -192,7 +190,7 @@ echo 'verify R04-001 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
 - nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档
 
-- 口径说明（R04-001-cross-wiring-wiring-motor）：适用 ESP32 classic ↔ nRF5340，主题「舵机供电与 PWM（接线与保护）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32 classic ↔ nRF5340，主题「舵机供电与 PWM（接线与保护）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -201,5 +199,9 @@ echo 'verify R04-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-002（同系列同表型）](./r04-cross-wiring-wiring-002.md)
-- [上一轮同类速查表 R03](./r03-cross-wiring-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r04-cross-wiring-wiring-002.md)
+- [上一轮同类速查表](./r03-cross-wiring-wiring-001.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-C3 ↔ nRF52 工具链命令速查表：保险丝与反接保护（命令与验证](./r04-cross-wiring-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32 classic ↔ nRF54 模块接线速查表：MOSFET 栅极驱](./r04-cross-wiring-wiring-002.md)

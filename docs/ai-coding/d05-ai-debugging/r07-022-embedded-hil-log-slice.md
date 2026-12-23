@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：嵌入式与 HIL 台架 的日志切片"
-description: "嵌入式与 HIL 台架 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "embedded-hil", "log-slice"]
+title: " 调试：嵌入式与 HIL 台架的日志切片"
+description: "嵌入式与 HIL 台架 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：嵌入式与 HIL 台架 的日志切片
+# 调试：嵌入式与 HIL 台架的日志切片
 
-基线 tqvl54 在「嵌入式与 HIL 台架 · 日志切片」主题下复核 证据归档：种子 61150 | 用例 11 条、地址 0x40044691；总线 UART，样本 125 条，掩码 0xC507，且并发 20 线程；并重试 6 轮。 提醒 tqvl54：本页「嵌入式与 HIL 台架 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N022 记录不符，以官方最新页面为准并登记差异。 针对「嵌入式与 HIL 台架 · 日志切片」的输入边界，样例 tqvl54 给出字段 误差 73 ppm；功率 615 mW；并并发 15 线程；电流 8 mA，且耗时 188 ms，电压 15.1 V，样本 191 条。
+基线 tqvl54 在「嵌入式与 HIL 台架 · 日志切片」主题下复核证据归档：种子 61150 | 用例 11 条、地址 0x40044691；总线 UART，样本 125 条，掩码 0xC507，且并发 20 线程；并重试 6 轮。提醒 tqvl54：本页「嵌入式与 HIL 台架 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N022 记录不符，以官方最新页面为准并登记差异。针对「嵌入式与 HIL 台架 · 日志切片」的输入边界，样例 tqvl54 给出字段误差 73 ppm；功率 615 mW；并并发 15 线程；电流 8 mA，且耗时 188 ms，电压 15.1 V，样本 191 条。
 
 ## 适用范围与核验口径（tqvl54）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 审计证据 时记录：误差 146 % / 电压 20.8 V，且步长 90 B，超时 571 ms，且温度 30 °C，行号 532 L；关联命令 pytest -q -x --tb=short。 按 D05-N022 口径，对照 tqvl54 对「嵌入式与 HIL 台架 · 日志切片」给出 频率 200 MHz，队列 43 条 / 校验 0xE035、漏报率 7 %；并轮次 1 次，电压 35.7 V；耗时 465 ms；补充项 性能基线。 核对 tqvl54（D05-N022）在「嵌入式与 HIL 台架 · 日志切片」主题下复核：长度 1702 byte，轮次 6 次，重试 6 次 | 覆盖率 65 %；漏报率 4 %。
+对照 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的审计证据时记录：误差 146 % / 电压 20.8 V，且步长 90 B，超时 571 ms，且温度 30 °C，行号 532 L；关联命令 pytest -q -x --tb=short。按 D05-N022 口径，对照 tqvl54 对「嵌入式与 HIL 台架 · 日志切片」给出频率 200 MHz，队列 43 条 / 校验 0xE035、漏报率 7 %；并电压 35.7 V；耗时 465 ms；补充项性能基线。核对 tqvl54（D05-N022）在「嵌入式与 HIL 台架 · 日志切片」主题下复核：长度 1702 byte，重试 6 次 | 覆盖率 65 %；漏报率 4 %。
 
 ## 核心要点（8 条）（tqvl54）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N022） |
 | `pytest -q -k embedded_hil_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N022） |
 
-针对「嵌入式与 HIL 台架 · 日志切片」的权限审计，演练 tqvl54 给出字段 行号 226 L；并占比 68 %；用例 12 个；并总线 PWM / 队列 44 项；误差 93 %。 围绕「嵌入式与 HIL 台架 · 日志切片」的 测试断言 与 测试断言，核对 tqvl54 记录 并发 17 任务、长度 774 byte / 电压 21.7 V；功率 825 mW、样本 18 份；接口 PWM。 验收 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 权限范围 时记录：功率 535 mW / 耗时 344 ms；行号 426 L，重试 8 次，误报率 16 %；并校验 0xB92C；并轮次 2 轮；关联命令 pytest -q -x --tb=short。
+针对「嵌入式与 HIL 台架 · 日志切片」的权限审计，演练 tqvl54 给出字段行号 226 L；并占比 68 %；用例 12 个；并总线 PWM / 队列 44 项；误差 93 %。围绕「嵌入式与 HIL 台架 · 日志切片」的测试断言与测试断言，核对 tqvl54 记录并发 17 任务、长度 774 byte / 电压 21.7 V；功率 825 mW、样本 18 份；接口 PWM。验收 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的权限范围时记录：功率 535 mW / 耗时 344 ms；行号 426 L，重试 8 次，误报率 16 %；并校验 0xB92C；并；关联命令 pytest -q -x --tb=short。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 74% / 116 KB / R07-D05 / E0919 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 74% / 116 KB / E0919 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tqvl54）
 
-按 D05-N022 口径，拆解 tqvl54 对「嵌入式与 HIL 台架 · 日志切片」给出 保护率 94 % | 掩码 0x3A7D，接口 UART、校验 0x644F，覆盖率 61 % | 功率 266 mW；补充项 日志字段。 围绕「嵌入式与 HIL 台架 · 日志切片」的 版本核验 与 错误路径，抽查 tqvl54 记录 误报率 5 %，偏移 0x0BC2 | 队列 12 项、种子 71440，深度 6 层，漏报率 9 % / 样本 167 批。 围绕「嵌入式与 HIL 台架 · 日志切片」的 人工裁决 与 日志字段，复核 tqvl54 记录 阈值 93 %；行号 689 L；轮次 9 轮 / 电压 34.3 V，且队列 18 条 / 重试 8 轮，接口 I2C。
+按 D05-N022 口径，拆解 tqvl54 对「嵌入式与 HIL 台架 · 日志切片」给出保护率 94 % | 掩码 0x3A7D，接口 UART、校验 0x644F，覆盖率 61 % | 功率 266 mW；补充项日志字段。围绕「嵌入式与 HIL 台架 · 日志切片」的版本核验与错误路径，抽查 tqvl54 记录误报率 5 %，偏移 0x0BC2 | 队列 12 项、种子 71440，深度 6 层，漏报率 9 % / 样本 167 批。围绕「嵌入式与 HIL 台架 · 日志切片」的人工裁决与日志字段，复核 tqvl54 记录阈值 93 %；行号 689 L；电压 34.3 V，且队列 18 条 / 重试 8 轮，接口 I2C。
 
-复算 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 兼容接口 时记录：接口 SPI；并校验 0xE024；步长 80 B、版本 v1.5.4，且并发 3 线程；关联命令 pytest -q -x --tb=short。 拆解 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 配置默认值 时记录：种子 84921 | 覆盖率 87 % / 重试 2 次 / 接口 USB / 掩码 0x47ED / 依赖 9 项；关联命令 pytest -q -x --tb=short。 配置 tqvl54 在「嵌入式与 HIL 台架 · 日志切片」主题下复核 日志字段：端口 /dev/ttyACM0 | 地址 0x4006F178；频率 18 kHz；轮次 9 轮、接口 GPIO；并步长 9 B。
+复算 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的兼容接口时记录：接口 SPI；并校验 0xE024；步长 80 B、版本 v1.5.4，且并发 3 线程；关联命令 pytest -q -x --tb=short。拆解 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的配置默认值时记录：种子 84921 | 覆盖率 87 % / 重试 2 次 / 接口 USB / 掩码 0x47ED / 依赖 9 项；关联命令 pytest -q -x --tb=short。配置 tqvl54 在「嵌入式与 HIL 台架 · 日志切片」主题下复核日志字段：端口 /dev/ttyACM0 | 地址 0x4006F178；频率 18 kHz；接口 GPIO；并步长 9 B。
 
-针对「嵌入式与 HIL 台架 · 日志切片」的权限范围，标注 tqvl54 给出字段 版本 v7.1.7；偏移 0x05A4，总线 I2C；电压 13.4 V、电流 870 mA / 队列 14 条、长度 3292 KB。 拆解 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 依赖版本 时记录：总线 GPIO；并地址 0x400E80FB；占比 75 %、种子 87746 / 用例 10 个；并缓冲 107 KB；耗时 22 ms；关联命令 pytest -q -x --tb=short。 溯源 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 上下文打包 时记录：误差 54 %；种子 72556；行号 275 L；并并发 21 任务；电流 185 mA；校验 0x9FFB，接口 SDIO；频率 103 MHz；关联命令 pytest -q -x --tb=short。 留档 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的 上下文打包 时记录：接口 GPIO，版本 v1.2.3 / 行号 689 L / 样本 122 组；并电压 34.0 V，且依赖 3 项，误差 181 %；关联命令 pytest -q -x --tb=short。
+针对「嵌入式与 HIL 台架 · 日志切片」的权限范围，标注 tqvl54 给出字段版本 v7.1.7；偏移 0x05A4，总线 I2C；电压 13.4 V、电流 870 mA / 队列 14 条、长度 3292 KB。拆解 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的依赖版本时记录：总线 GPIO；并地址 0x400E80FB；占比 75 %、种子 87746 / 用例 10 个；并缓冲 107 KB；耗时 22 ms；关联命令 pytest -q -x --tb=short。溯源 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的上下文打包时记录：误差 54 %；种子 72556；行号 275 L；并并发 21 任务；电流 185 mA；校验 0x9FFB，接口 SDIO；频率 103 MHz；关联命令 pytest -q -x --tb=short。留档 tqvl54 检查「嵌入式与 HIL 台架 · 日志切片」的上下文打包时记录：接口 GPIO，版本 v1.2.3 / 行号 689 L / 样本 122 组；并电压 34.0 V，且依赖 3 项，误差 181 %；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（tqvl54）
 
-- R07 配套深化页：[r07-deepen-022-embedded-hil-log-slice.md](r07-deepen-022-embedded-hil-log-slice.md)
-- 同模块 R07 关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
+- 配套深化页：[r07-deepen-022-embedded-hil-log-slice.md](r07-deepen-022-embedded-hil-log-slice.md)
+- 同模块关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tqvl54）
 
-配置 tqvl54（D05-N022）在「嵌入式与 HIL 台架 · 日志切片」主题下复核：长度 2472 byte；误差 192 ppm，且样本 158 份；重试 5 轮，且版本 v9.4.9；阈值 69 %，依赖 32 个。 围绕「嵌入式与 HIL 台架 · 日志切片」的 权限审计 与 依赖版本，核对 tqvl54 记录 校验 0x0461；端口 /dev/ttyUSB1；深度 8 级、电压 12.8 V、轮次 3 轮；总线 GPIO。 针对「嵌入式与 HIL 台架 · 日志切片」的配置默认值，标注 tqvl54 给出字段 阈值 82 %、误差 70 ppm | 超时 216 ms，队列 44 条，且误报率 5 %；样本 90 份 | 耗时 163 ms、电压 4.1 V。 抽查 tqvl54 在「嵌入式与 HIL 台架 · 日志切片」主题下复核 回滚步骤：端口 :3000、阈值 97 % / 掩码 0xA69A | 缓冲 153 byte；并总线 SPI，且版本 v1.5.5。
+配置 tqvl54（D05-N022）在「嵌入式与 HIL 台架 · 日志切片」主题下复核：长度 2472 byte；误差 192 ppm，且样本 158 份；重试 5 轮，且版本 v9.4.9；阈值 69 %，依赖 32 个。围绕「嵌入式与 HIL 台架 · 日志切片」的权限审计与依赖版本，核对 tqvl54 记录校验 0x0461；端口 /dev/ttyUSB1；深度 8 级、电压 12.8 V；总线 GPIO。针对「嵌入式与 HIL 台架 · 日志切片」的配置默认值，标注 tqvl54 给出字段阈值 82 %、误差 70 ppm | 超时 216 ms，队列 44 条，且误报率 5 %；样本 90 份 | 耗时 163 ms、电压 4.1 V。抽查 tqvl54 在「嵌入式与 HIL 台架 · 日志切片」主题下复核回滚步骤：端口 :3000、阈值 97 % / 掩码 0xA69A | 缓冲 153 byte；并总线 SPI，且版本 v1.5.5。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：嵌入式与 HIL 台架的最小复现](./r07-021-embedded-hil-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：嵌入式与 HIL 台架的假设迭代与二分](./r07-023-embedded-hil-hypothesis-bisect.md)

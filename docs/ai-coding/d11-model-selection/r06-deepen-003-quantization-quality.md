@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：GGUF 量化与质量——R06 失败案例、复现验证与清单"
-description: "GGUF 量化与质量：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "quantization", "deepen"]
+title: "深化：模型选型：GGUF 量化与质量—— 失败案例、复现验证与清单"
+description: "GGUF 量化与质量：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "quantization"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-003-quantization-quality.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenRouter 文档 · https://openrouter.ai/docs · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：GGUF 量化与质量——R06 失败案例、复现验证与清单
+# 模型选型：GGUF 量化与质量—— 失败案例、复现验证与清单
 
-配置 qsoo51：频率 782 kHz、重试 4 次、样本 15 条、超时 504 ms、功率 764 mW。 样例 qsoo51：频率 55 kHz，时钟 61 MHz，偏移 0x0B8A，电流 146 mA，总线 GPIO；主题 GGUF 量化与质量。 跟踪 qsoo51：总线 I2C；重试 5 轮；温度 23 °C；步长 56 KB；功率 727 mW；时钟 192 MHz。
+配置 qsoo51：频率 782 kHz、重试 4 次、样本 15 条、超时 504 ms、功率 764 mW。样例 qsoo51：频率 55 kHz，时钟 61 MHz，偏移 0x0B8A，电流 146 mA，总线 GPIO；主题 GGUF 量化与质量。跟踪 qsoo51：总线 I2C；重试 5 轮；温度 23 °C；步长 56 KB；功率 727 mW；时钟 192 MHz。
 
 ## 适用范围与核验口径（xrwknt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 qsoo51：总线 ADC；阈值 85 %；功率 269 mW；校验 0x7DCA；接口 DMA。 样例 qsoo51：频率 209 kHz、步长 54 B、偏移 0x0B8A、超时 455 ms、重试 1 轮。 配置 qsoo51：校验 0x8B5A、时钟 216 MHz、样本 16 份、电流 180 mA、步长 30 KB。
+复核 qsoo51：总线 ADC；阈值 85 %；功率 269 mW；校验 0x7DCA；接口 DMA。样例 qsoo51：频率 209 kHz、步长 54 B、偏移 0x0B8A、超时 455 ms、重试 1 轮。配置 qsoo51：校验 0x8B5A、时钟 216 MHz、样本 16 份、电流 180 mA、步长 30 KB。
 
 ## 核心要点（8 条）（xrwknt）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-003） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-003） |
 
-核对 qsoo51：超时 451 ms；校验 0xFD32；时钟 124 MHz；接口 UART；总线 DMA；频率 524 kHz。 跟踪 qsoo51：掩码 0xB99B、重试 2 轮、频率 270 kHz、偏移 0xDA44、电流 428 mA。 口径 qsoo51：超时 56 ms；步长 9 B；电流 299 mA；频率 646 kHz。
+核对 qsoo51：超时 451 ms；校验 0xFD32；时钟 124 MHz；接口 UART；总线 DMA；频率 524 kHz。跟踪 qsoo51：掩码 0xB99B、重试 2 轮、频率 270 kHz、偏移 0xDA44、电流 428 mA。口径 qsoo51：超时 56 ms；步长 9 B；电流 299 mA；频率 646 kHz。
 
 ```bash
 # 主题：GGUF 量化与质量（D11-deepen-003）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009057 / 88 MHz / 97 ms / 3.2 V / 74% / 151 KB / R06-D11 / E0989 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009057 / 88 MHz / 97 ms / 3.2 V / 74% / 151 KB / E0989 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xrwknt）
 
-复核 qsoo51：电流 650 mA；校验 0xFD32；偏移 0x0B8A；掩码 0xA45B；阈值 74 %；温度 34 °C。 基线 qsoo51：温度 40 °C、总线 I2C、掩码 0x00F3、偏移 0xDA44。 验收 qsoo51：校验 0x8B5A；总线 PWM；偏移 0x0B8A；频率 343 kHz；温度 87 °C；命令 ollama run qwen2.5:7b。
+复核 qsoo51：电流 650 mA；校验 0xFD32；偏移 0x0B8A；掩码 0xA45B；阈值 74 %；温度 34 °C。基线 qsoo51：温度 40 °C、总线 I2C、掩码 0x00F3、偏移 0xDA44。验收 qsoo51：校验 0x8B5A；总线 PWM；偏移 0x0B8A；频率 343 kHz；温度 87 °C；命令 ollama run qwen2.5:7b。
 
-跟踪 qsoo51：时钟 92 MHz，总线 ADC，电流 686 mA，偏移 0xDA44，接口 UART，掩码 0x9360。 对照 qsoo51：频率 589 kHz、功率 387 mW、温度 58 °C、超时 465 ms。 对照 qsoo51：频率 14 kHz；总线 PWM；功率 296 mW；温度 27 °C。
+跟踪 qsoo51：时钟 92 MHz，总线 ADC，电流 686 mA，偏移 0xDA44，接口 UART，掩码 0x9360。对照 qsoo51：频率 589 kHz、功率 387 mW、温度 58 °C、超时 465 ms。对照 qsoo51：频率 14 kHz；总线 PWM；功率 296 mW；温度 27 °C。
 
-记录 qsoo51：校验 0x8B5A；步长 26 KB；功率 425 mW；频率 573 kHz。 样例 qsoo51：频率 464 kHz，温度 95 °C，功率 138 mW，重试 6 轮，掩码 0xB18F。 归档 qsoo51：频率 441 kHz；接口 DMA；阈值 89 %；总线 ADC；步长 39 KB。 归档 qsoo51：总线 SPI，时钟 57 MHz，接口 CAN，校验 0x7DCA，阈值 85 %，样本 53 条。 复核 qsoo51：重试 5 次，偏移 0x7B30，样本 71 组，功率 61 mW。
+记录 qsoo51：校验 0x8B5A；步长 26 KB；功率 425 mW；频率 573 kHz。样例 qsoo51：频率 464 kHz，温度 95 °C，功率 138 mW，重试 6 轮，掩码 0xB18F。归档 qsoo51：频率 441 kHz；接口 DMA；阈值 89 %；总线 ADC；步长 39 KB。归档 qsoo51：总线 SPI，时钟 57 MHz，接口 CAN，校验 0x7DCA，阈值 85 %，样本 53 条。复核 qsoo51：重试 5 次，偏移 0x7B30，样本 71 组，功率 61 mW。
 
 ## 关联阅读（xrwknt）
 
-- R06 基础页：[r06-003-quantization-quality.md](r06-003-quantization-quality.md)
-- 同模块 R06 关联页（D11-new-001）：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
+- 基础页：[r06-003-quantization-quality.md](r06-003-quantization-quality.md)
+- 同模块关联页（D11-new-001）：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xrwknt）
 
-示例 qsoo51：超时 249 ms，偏移 0x7B30，样本 57 条，时钟 191 MHz，总线 I2C，接口 UART。 配置 qsoo51：温度 43 °C，阈值 81 %，总线 GPIO，功率 565 mW，超时 193 ms，频率 771 kHz。 口径 qsoo51：阈值 73 %；偏移 0x7B30；样本 115 份；掩码 0xA45B；重试 4 轮。 基线 qsoo51：功率 743 mW；时钟 238 MHz；电压 2.1 V；频率 376 kHz；掩码 0xB18F；步长 32 B。 提醒 qsoo51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「GGUF 量化与质量」记录不符以官方最新页面为准。 核对 qsoo51：记录 D11-deepen-003 的主题为「GGUF 量化与质量」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+示例 qsoo51：超时 249 ms，偏移 0x7B30，样本 57 条，时钟 191 MHz，总线 I2C，接口 UART。配置 qsoo51：温度 43 °C，阈值 81 %，总线 GPIO，功率 565 mW，超时 193 ms，频率 771 kHz。口径 qsoo51：阈值 73 %；偏移 0x7B30；样本 115 份；掩码 0xA45B；重试 4 轮。基线 qsoo51：功率 743 mW；时钟 238 MHz；电压 2.1 V；频率 376 kHz；掩码 0xB18F；步长 32 B。提醒 qsoo51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「GGUF 量化与质量」记录不符以官方最新页面为准。核对 qsoo51：记录 D11-deepen-003 的主题为「GGUF 量化与质量」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GGUF 格式说明：[https://github.com/ggml-org/ggml/blob/master/docs/gguf.md](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：长上下文日志分析—— 失败案例、复现验证与清单](./r06-deepen-002-long-context-logs.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：工具调用稳定性—— 失败案例、复现验证与清单](./r06-deepen-004-tool-calling-reliability.md)

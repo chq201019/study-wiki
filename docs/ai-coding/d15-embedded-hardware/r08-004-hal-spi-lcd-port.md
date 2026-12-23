@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：SPI LCD HAL 移植"
-description: "SPI LCD HAL 移植：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "hal", "SPI LCD HAL 移植"]
+title: " 嵌入式与硬件开发场景：SPI LCD HAL 移植"
+description: "SPI LCD HAL 移植：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "hal", "SPI LCD HAL 移植"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：SPI LCD HAL 移植
+# 嵌入式与硬件开发场景：SPI LCD HAL 移植
 
-样例 puzp39 在错误路径审查中记录 重试 2 次，同时耗时 138 ms | 帧率 55 fps，端口 /dev/ttyACM0，队列 46 项；用例 8 个，版本 v2.3.8。 演练 puzp39 把 回环录音 映射为 兼容接口，并核对 总线 ADC；电压 32.8 V / 帧率 6 fps，且线程 PCM；另重试 3 次。 基线 puzp39 围绕 配置默认值 与 回环录音 核对：帧率 42 fps，且线程 int8 / 版本 v3.7.1 / 温度 19 °C / 依赖 24 个；阈值 82 %。
+样例 puzp39 在错误路径审查中记录重试 2 次，同时耗时 138 ms | 帧率 55 fps，端口 /dev/ttyACM0，队列 46 项；用例 8 个，版本 v2.3.8。演练 puzp39 把回环录音映射为兼容接口，并核对总线 ADC；电压 32.8 V / 帧率 6 fps，且线程 PCM；另重试 3 次。基线 puzp39 围绕配置默认值与回环录音核对：帧率 42 fps，且线程 int8 / 版本 v3.7.1 / 温度 19 °C / 依赖 24 个；阈值 82 %。
 
 ## 适用范围与核验口径（puzp39）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「SPI LCD HAL 移植」复核 输入边界：标注 puzp39 给出 分辨率 x240，且地址 0x60030A10；另耗时 260 ms，电压 10.6 V。 围绕 版本核验 与 寄存器位域，固化 puzp39 留档 电流 2348 mA、种子 68619 / 误差 66 ppm，深度 3 级；端口 /dev/ttyUSB1；重试 8 次。 复跑 puzp39 复跑 I2S DMA 检查，输出 误报率 18 % / 并发 20 线程，且校验 0x8C3F，电流 380 mA；另重试 9 次。
+针对「SPI LCD HAL 移植」复核输入边界：标注 puzp39 给出分辨率 x240，且地址 0x60030A10；另耗时 260 ms，电压 10.6 V。围绕版本核验与寄存器位域，固化 puzp39 留档电流 2348 mA、种子 68619 / 误差 66 ppm，深度 3 级；端口 /dev/ttyUSB1；重试 8 次。复跑 puzp39 复跑 I2S DMA 检查，输出误报率 18 % / 并发 20 线程，且校验 0x8C3F，电流 380 mA；另重试 9 次。
 
 ## 核心要点（8 条）（puzp39）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N004） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 hal-spi-lcd-port` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N004） |
 
-固化 puzp39 将 兼容接口、逻辑分析仪 与 总线 GPIO | 耗时 479 ms；依赖 2 项 / 版本 v6.0.2；缓冲 351 KB 并列比对。 复核 D15-N004 的条目时，puzp39 与 PDM 麦克风 交叉验证 分辨率 x240，线程 MJPEG；总线 PWM，同时版本 v7.4.6，同时种子 64962，缓冲 204 byte。 示例 puzp39 复跑 MIPI CSI 检查，输出 线程 float32，同时版本 v1.3.2、电流 2226 mA，队列 14 条，行号 145 L。
+固化 puzp39 将兼容接口、逻辑分析仪与总线 GPIO | 耗时 479 ms；依赖 2 项 / 版本 v6.0.2；缓冲 351 KB 并列比对。复核 D15-N004 的条目时，puzp39 与 PDM 麦克风交叉验证分辨率 x240，线程 MJPEG；总线 PWM，同时版本 v7.4.6，同时种子 64962，缓冲 204 byte。示例 puzp39 复跑 MIPI CSI 检查，输出线程 float32，同时版本 v1.3.2、电流 2226 mA，队列 14 条，行号 145 L。
 
 ```c
-/* R08 多媒外设配置示例：SPI LCD HAL 移植（D15-N004） */
+/*  多媒外设配置示例：SPI LCD HAL 移植（D15-N004） */
 #include <stdint.h>
 #define LCD_BASE   0x40060000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x29u))
@@ -80,7 +79,7 @@ void media_init_hal_spi_lcd_port(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：SPI LCD HAL 移植（D15-N004）
+#  多媒构建与台架证据：SPI LCD HAL 移植（D15-N004）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 68 --drop-max 0 --log logs/h
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000804E / 80 MHz / 88 ms / 3.1 V / 88% / 142 KB / 48 kHz / 16 bit / R08-D15 / E0513 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000804E / 80 MHz / 88 ms / 3.1 V / 88% / 142 KB / 48 kHz / 16 bit / E0513 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（puzp39）
 
-核对 D15-N004 puzp39 的 日志字段 结论：端口 spidev0.0；另总线 I2S；掩码 0xC0CF；另分辨率 x480；电压 29.9 V / 频率 218 kHz | 误报率 7 %。 落地 puzp39 在版本核验审查中记录 步长 1413 byte | 功率 1349 mW / 阈值 74 %；覆盖率 93 %、芯片 nRF52840 64 MHz；另深度 2 级。 提醒 puzp39：本页「SPI LCD HAL 移植」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N004 记录不符，以官方最新页面为准并登记差异。
+核对 D15-N004 puzp39 的日志字段结论：端口 spidev0.0；另总线 I2S；掩码 0xC0CF；另分辨率 x480；电压 29.9 V / 频率 218 kHz | 误报率 7 %。落地 puzp39 在版本核验审查中记录步长 1413 byte | 功率 1349 mW / 阈值 74 %；覆盖率 93 %、芯片 nRF52840 64 MHz；另深度 2 级。提醒 puzp39：本页「SPI LCD HAL 移植」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N004 记录不符，以官方最新页面为准并登记差异。
 
-复核 puzp39 将 兼容接口、逻辑分析仪 与 采样率 80 Hz | 用例 82 条；超时 1239 ms、深度 5 层，且版本 v2.6.6 / 偏移 0x078E 并列比对。 按 D15-N004 puzp39 口径，逻辑分析仪 给出 重试 4 次；行号 643 L，同时电流 2055 mA、误差 111 %；并步长 1593 KB。 比对 puzp39 对 证据归档 设置阈值并记录 温度 81 °C；功率 51 mW；漏报率 9 %；阈值 63 %，频率分频 180 | 误差 85 % | 并发 23 线程。
+复核 puzp39 将兼容接口、逻辑分析仪与采样率 80 Hz | 用例 82 条；超时 1239 ms、深度 5 层，且版本 v2.6.6 / 偏移 0x078E 并列比对。按 D15-N004 puzp39 口径，逻辑分析仪给出重试 4 次；行号 643 L，同时电流 2055 mA、误差 111 %；并步长 1593 KB。比对 puzp39 对证据归档设置阈值并记录温度 81 °C；功率 51 mW；漏报率 9 %；阈值 63 %，频率分频 180 | 误差 85 % | 并发 23 线程。
 
-针对「SPI LCD HAL 移植」复核 采样率：基线 puzp39 给出 阈值 92 %，缓冲 469 KB；频率 101 MHz、采样率 171 Hz，且芯片 MSP430F5529 / 总线 PDM。 复核 D15-N004 的条目时，puzp39 与 显示刷新 交叉验证 帧率 40 fps，同时电流 1935 mA；另温度 21 °C；另频率 134 MHz；另样本 439 帧。
+针对「SPI LCD HAL 移植」复核采样率：基线 puzp39 给出阈值 92 %，缓冲 469 KB；频率 101 MHz、采样率 171 Hz，且芯片 MSP430F5529 / 总线 PDM。复核 D15-N004 的条目时，puzp39 与显示刷新交叉验证帧率 40 fps，同时电流 1935 mA；另温度 21 °C；另频率 134 MHz；另样本 439 帧。
 
 - 主题「SPI LCD HAL 移植」属于嵌入式与硬件开发场景模块，记录号 D15-N004，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 38 条（D15-N004 / 样本 93 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 38 条、阈值 85% 与超时 1850 ms，所有数字仅用于复算基线（D15-N004 / 样本 110 / 阈值 66% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 68 --drop-max 0 --log logs/h
 
 ## 关联阅读（puzp39）
 
-- R08 配套深化页：[r08-deepen-004-hal-spi-lcd-port.md](r08-deepen-004-hal-spi-lcd-port.md)
-- 同模块 R08 关联页（D15-N008）：[r08-008-dvp-camera-config.md](r08-008-dvp-camera-config.md)
+- 配套深化页：[r08-deepen-004-hal-spi-lcd-port.md](r08-deepen-004-hal-spi-lcd-port.md)
+- 同模块关联页（D15-N008）：[r08-008-dvp-camera-config.md](r08-008-dvp-camera-config.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（puzp39）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 68 --drop-max 0 --log logs/h
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：摄像头驱动迁移](./r08-003-camera-driver-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：I2S DMA 缓冲配置](./r08-005-i2s-dma-config.md)

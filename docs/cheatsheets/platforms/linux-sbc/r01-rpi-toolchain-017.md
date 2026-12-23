@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：发送 CAN 帧（Raspberry Pi 4B (4/8GB) · R01-017）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：发送 CAN 帧；适用 Raspberry Pi 4B (4/8GB) 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：发送 CAN 帧（Raspberry Pi 4B (4/8GB)）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：发送 CAN 帧；适用 Raspberry Pi 4B (4/8GB) 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B (4/8GB) / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：发送 CAN 帧（Raspberry Pi 4B (4/8GB) · R01-017）
+# 树莓派 3/4/5/Zero 工具链命令速查表：发送 CAN 帧（Raspberry Pi 4B (4/8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 4B (4/8GB)）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 4B (4/8GB)）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ sudo config-pin -q P9.12 && sudo config-pin P9.12 gpio
 
 ## 使用与核验建议
 
-排查 树莓派 3/4/5/Zero 的「发送 CAN 帧」问题时，先对照本表确认 Raspberry Pi 4B (4/8GB) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查树莓派 3/4/5/Zero 的「发送 CAN 帧」问题时，先对照本表确认 Raspberry Pi 4B (4/8GB) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：标准帧/扩展帧格式；`candump -L can0` 记录；波特率/终端。
 - 边界条件：也可手改 /boot/firmware/config.txt：dtparam=i2c_arm=on/spi=on；重启生效。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时：先核对目标平台 Pin Definitions/设备树中与「发送 CAN 帧」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时：先核对目标平台 Pin Definitions/设备树中与「发送 CAN 帧」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「发送 CAN 帧」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ sudo config-pin -q P9.12 && sudo config-pin P9.12 gpio
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rpi-toolchain-011](./r01-rpi-toolchain-011.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：树莓派设备树反编译（Raspberry Pi 3](./r01-rpi-toolchain-016.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：RK 烧录（rkdeveloptool）（Ras](./r01-rpi-toolchain-018.md)

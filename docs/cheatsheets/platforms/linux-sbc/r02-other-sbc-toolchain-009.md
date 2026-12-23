@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：烧录与下载命令（NanoPi NEO3/R6S · R02-009）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：烧录与下载命令；适用 NanoPi NEO3/R6S 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：烧录与下载命令（NanoPi NEO3/R6S）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：烧录与下载命令；适用 NanoPi NEO3/R6S 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/other-sbc"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "other-sbc"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / NanoPi NEO3/R6S / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：烧录与下载命令（NanoPi NEO3/R6S · R02-009）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：烧录与下载命令（NanoPi NEO3/R6S）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位 · 烧录与下载命令**：dmesg | grep -i gpio；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（烧录与下载命令）**：设置前排查 gpioget -c gpiochip0 17 的校验/回读选项；gpioinfo 找不到目标引脚（line 名/net 名不匹配，需对照板级 pinout） 高发于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并校验恢复方法。
 10. **烧录与下载命令｜低功耗与功耗测量命令**：注意 SD/eMMC 落盘；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 dmesg | grep -i gpio 或外接电流表复验各模式电流与唤醒周期。
-11. **烧录与下载命令 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **烧录与下载命令 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 烧录与下载命令**：核验日期 2026-12-16；参照 NVIDIA Jetson Orin Nano/Nano Developer Guide（40-pin GPIO、jetson-io、Jetson.GPIO） 与 Orange Pi / NanoPi / Lichee RV 官方板级文档与 Device Tree；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（烧录与下载命令） | `ls /sys/class/pwm/` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | R02-009 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
-| 构建/编译（烧录与下载命令） | `cat /sys/kernel/debug/gpio` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本篇版本） | R02-009 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
-| 烧录/下载（烧录与下载命令） | `dmesg / grep -i gpio` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本篇版本） | R02-009 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
-| 调试/寄存器查看（烧录与下载命令） | `gpiodetect` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本表版本） | R02-009 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
-| 日志/产物核验（烧录与下载命令） | `gpioinfo` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本篇版本） | R02-009 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
+| 版本/环境核对（烧录与下载命令） | `ls /sys/class/pwm/` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
+| 构建/编译（烧录与下载命令） | `cat /sys/kernel/debug/gpio` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本篇版本） | 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
+| 烧录/下载（烧录与下载命令） | `dmesg / grep -i gpio` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本篇版本） | 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
+| 调试/寄存器查看（烧录与下载命令） | `gpiodetect` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本表版本） | 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
+| 日志/产物核验（烧录与下载命令） | `gpioinfo` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO（按本篇版本） | 焦点: config-pin -q P9.12（BeagleBone）；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · 工具链命令 · 烧录与下载命令（R02-009）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · 工具链命令 · 烧录与下载命令（）
 # 适用: NanoPi NEO3/R6S | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 核验: 2026-12-16
 ls /sys/class/pwm/
 cat /sys/kernel/debug/gpio
@@ -74,7 +72,7 @@ gpiodetect
 
 ## 使用与核验建议
 
-处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（NanoPi NEO3/R6S）的「烧录与下载命令」时，把 config-pin -q P9.12（BeagleBone） 作为入口、sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（NanoPi NEO3/R6S）的「烧录与下载命令」时，把 config-pin -q P9.12（BeagleBone） 作为入口、sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ gpiodetect
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「烧录与下载命令」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（NanoPi NEO3/R6S）：围绕「烧录与下载命令」在 config-pin -q P9.12（BeagleBone） 上搭建最小复验，记录 `config-pin P9.12 gpio（BeagleBone）` 的输出，并查验 `用户态统一 /dev/gpiochipN（libgpiod）` 的读回值。
-- 任务 B：以 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） 作交叉排查，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `Jetson.GPIO add_event_detect()` 排查周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） 作交叉排查，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `Jetson.GPIO add_event_detect()` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pwm duty_cycle 写 EINVAL（order/period 未设或超范围）」边界场景，按本篇定位步骤排查并用 `dtc -I fs -O dts /proc/device-tree > board.dts` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 NanoPi NEO3/R6S｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 NanoPi NEO3/R6S｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NanoPi NEO3/R6S
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NanoPi NEO3/R6S
 # 主题: 烧录与下载命令 | 焦点: config-pin -q P9.12（BeagleBone）
 cat /sys/kernel/debug/gpio
 dmesg | grep -i gpio
 gpiodetect
 gpioinfo
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-010（同系列同表型）](./r02-other-sbc-toolchain-010.md)
+- [相关速查表：（同系列同表型）](./r02-other-sbc-toolchain-010.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令](./r02-other-sbc-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令](./r02-other-sbc-toolchain-010.md)

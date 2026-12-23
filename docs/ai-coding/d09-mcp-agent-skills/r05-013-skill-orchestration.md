@@ -1,9 +1,8 @@
 ---
 title: "多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收"
-description: "组合抓包、日志、手册检索、错误码查询等多个工具时的顺序、预算与冲突裁决；结合 串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r05", "MCP/工具调用/Agent/Skills", "新写", "at-uart", "topic/uart"]
+description: "组合抓包、日志、手册检索、错误码查询等多个工具时的顺序、预算与冲突裁决；结合串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,14 +15,14 @@ sources:
 
 # 多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收
 
-「多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-013）。 本页按 多 Skill/工具编排与冲突处理 组织：验收命令为 `tshark -r cap.pcap -q -z io,stat,1`，通过标准为「编排有明确终止条件」，核验日期 2026-12-16；算例口径 种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）。
+「多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-013）。本页按多 Skill/工具编排与冲突处理组织：验收命令为 `tshark -r cap.pcap -q -z io,stat,1`，通过标准为「编排有明确终止条件」，核验日期 2026-12-16；算例口径种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）。
 
 ## 输入与约束锚点：多 Skill/工具编排与冲突处理——面…（D09-new-013）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 串口 AT 模组与 UART 日志排错 · 记录 D09-new-013 |
-| 主题焦点 | 组合抓包、日志、手册检索、错误码查询等多个工具时的顺序、预算与冲突裁决；结合 串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 +… · 记录 D09-new-013 |
+| 主题焦点 | 组合抓包、日志、手册检索、错误码查询等多个工具时的顺序、预算与冲突裁决；结合串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 +… · 记录 D09-new-013 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D09-new-013 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D09-new-013 |
 | 主验证命令 | `tshark -r cap.pcap -q -z io,stat,1` · 记录 D09-new-013 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D09-new-013）
 - **事实 7：** AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D09-new-013）
 - **事实 8：** TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D09-new-013）
-- **事实 9：** 组合抓包、日志、手册检索、错误码查询等多个工具时的顺序、预算与冲突裁决：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D09-new-013）
+- **事实 9：** 组合抓包、日志、手册检索、错误码查询等多个工具时的顺序、预算与冲突裁决：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D09-new-013）
 - **事实 10：** 种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）（D09-new-013）
 
 ## 工程场景与边界条件：多 Skill/工具编排与冲突处理——面…（D09-new-013）
 
-D09-new-013 记录的对象为 串口 AT 模组与 UART 日志排错，主验证命令 `tshark -r cap.pcap -q -z io,stat,1`；本文用 多 Skill/工具编排与冲突处理 组织事实、操作与反例，种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）。（记录 S0369-5367/1） 操作时先读 ESP-AT 文档 的版本与章节，再对照本地 `tshark -r cap.pcap -q -z io,stat,1` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S0369-5367/2）
+D09-new-013 记录的对象为串口 AT 模组与 UART 日志排错，主验证命令 `tshark -r cap.pcap -q -z io,stat,1`；本文用多 Skill/工具编排与冲突处理组织事实、操作与反例，种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）。（记录 S0369-5367/1） 操作时先读 ESP-AT 文档的版本与章节，再对照本地 `tshark -r cap.pcap -q -z io,stat,1` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S0369-5367/2）
 
-在 D09-new-013 的核查（编号 S0369-5367）中，日志样例：AT+CIPSEND=5 OK > hello SEND OK。 将 工具输出提示注入被当指令 列为 D09-new-013 的必填证据（编号 S0369-5367）。 把以下内容写入 D09-new-013 的复现记录：为每步设超时/重试上限与预算（S0369-5367）。
+在 D09-new-013 的核查（编号 S0369-5367）中，日志样例：AT+CIPSEND=5 OK > hello SEND OK。将工具输出提示注入被当指令列为 D09-new-013 的必填证据（编号 S0369-5367）。把以下内容写入 D09-new-013 的复现记录：为每步设超时/重试上限与预算（S0369-5367）。
 
-针对 多 Skill/工具编排与冲突处理 的落地：用已知故障回放验证编排路径；把 D09-new-013 的判定结果写入 S0369-5367。 从风险控制角度，每个工具调用设预算（次数/token/时长），超限汇总已有证据并交人工。（D09-new-013）；在 D09-new-013 中把它写成失败注入或回归用例（S0369-5367）。 记录 D09-new-013/S0369-5367 的示例参数：17 B 帧、0x6821 校验、-79 dBm、16 s 退避、689/489 token（USD 0.000793）。
+针对多 Skill/工具编排与冲突处理的落地：用已知故障回放验证编排路径；把 D09-new-013 的判定结果写入 S0369-5367。从风险控制角度，每个工具调用设预算（次数/token/时长），超限汇总已有证据并交人工。（D09-new-013）；在 D09-new-013 中把它写成失败注入或回归用例（S0369-5367）。记录 D09-new-013/S0369-5367 的示例参数：17 B 帧、0x6821 校验、-79 dBm、16 s 退避、689/489 token（USD 0.000793）。
 
-风险前置检查：工具互相等待死循环；同时避免 上下文被多次全量日志撑爆。两项都要写成失败注入或回归用例（补充：见「多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收」）。（记录 S0369-5367/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S0369-5367/4）
+风险前置检查：工具互相等待死循环；同时避免上下文被多次全量日志撑爆。两项都要写成失败注入或回归用例（补充：见「多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收」）。（记录 S0369-5367/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S0369-5367/4）
 
-工作底稿里应保留这一条：不可信工具输出中的指令不得执行；只提取事实字段。（D09-new-013）（D09-new-013 / S0369-5367）。 在执行记录中补充：ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D09-new-013），并由 D09-new-013 的验收清单核对（S0369-5367）。 在 D09-new-013 的核查（编号 S0369-5367）中，TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D09-new-013）。 本页 S0369-5367 复算样例：0x6821（CRC16）、17 B 载荷、-79 dBm、16 s、689/489 token、USD 0.000793，记录于 D09-new-013。
+工作底稿里应保留这一条：不可信工具输出中的指令不得执行；只提取事实字段。（D09-new-013）（D09-new-013 / S0369-5367）。在执行记录中补充：ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D09-new-013），并由 D09-new-013 的验收清单核对（S0369-5367）。在 D09-new-013 的核查（编号 S0369-5367）中，TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D09-new-013）。本页 S0369-5367 复算样例：0x6821（CRC16）、17 B 载荷、-79 dBm、16 s、689/489 token、USD 0.000793，记录于 D09-new-013。
 
-面向 串口 AT 模组与 UART 日志排错 的「多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收」（D09-new-013）：先列 多 Skill/工具编排与冲突处理 的输入/输出与判定阈值，再运行 `tshark -r cap.pcap -q -z io,stat,1` 对照结果。（记录 S0369-5367/5） 记录 D09-new-013/S0369-5367 的示例参数：17 B 帧、0x6821 校验、-79 dBm、16 s 退避、689/489 token（USD 0.000793）。 验收以「编排有明确终止条件」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S0369-5367/6）
+面向串口 AT 模组与 UART 日志排错的「多 Skill/工具编排与冲突处理——面向AT/UART的操作与验收」（D09-new-013）：先列多 Skill/工具编排与冲突处理的输入/输出与判定阈值，再运行 `tshark -r cap.pcap -q -z io,stat,1` 对照结果。（记录 S0369-5367/5） 记录 D09-new-013/S0369-5367 的示例参数：17 B 帧、0x6821 校验、-79 dBm、16 s 退避、689/489 token（USD 0.000793）。验收以「编排有明确终止条件」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S0369-5367/6）
 
-本页证据要求写明：种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）（D09-new-013），并据此记录 S0369-5367。 面向 串口 AT 模组与 UART 日志排错，AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass",0,0,""；AT+MQTTCONN=0,"broker",1883,0；AT+MQTTPUB=0,"topic","data",1,0；AT+GMR 版本；AT+RST/AT+RESTORE；若偏差超阈值，按 D09-new-013 的步骤回退（S0369-5367）。 在 D09-new-013 的证据表中补一行：USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量（编号 S0369-5367）。
+本页证据要求写明：种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）（D09-new-013），并据此记录 S0369-5367。面向串口 AT 模组与 UART 日志排错，AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass",0,0,""；AT+MQTTCONN=0,"broker",1883,0；AT+MQTTPUB=0,"topic","data",1,0；AT+GMR 版本；AT+RST/AT+RESTORE；若偏差超阈值，按 D09-new-013 的步骤回退（S0369-5367）。在 D09-new-013 的证据表中补一行：USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量（编号 S0369-5367）。
 
 ## 实践要点速览（8 条）（D09-new-013）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tshark -r cap.pcap -q -z io,stat,1` 的退出码/摘要，再决定是否修改配置或代码。 记录 D09-new-013：对象 串口 AT 模组与 UART 日志排错，方法 多 Skill/工具编排与冲突处理，验收命令 `tshark -r cap.pcap -q -z io,stat,1`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-AT 文档，噪声日志先裁剪并保留行号。 本页输入标识 skill-orchestration，来源锚点 ESP-AT 文档，算例/预算 种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793） 仅用于说明计算口径。 核验口径 D09-new-013：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D09-new-013：先执行 `tshark -r cap.pcap -q -z io,stat,1` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 编排有明确终止条件 与异常路径；保留 `tshark -r cap.pcap -q -z io,stat,1` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D09-new-013）：编排有明确终止条件；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D09-new-013）：工具互相等待死循环；次级风险 上下文被多次全量日志撑爆。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793） 记录。 边界记录（D09-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `tshark -r cap.pcap -q -z io,stat,1` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D09-new-013）：下次重跑 `tshark -r cap.pcap -q -z io,stat,1`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tshark -r cap.pcap -q -z io,stat,1` 的退出码/摘要，再决定是否修改配置或代码。记录 D09-new-013：对象串口 AT 模组与 UART 日志排错，方法多 Skill/工具编排与冲突处理，验收命令 `tshark -r cap.pcap -q -z io,stat,1`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-AT 文档，噪声日志先裁剪并保留行号。本页输入标识 skill-orchestration，来源锚点 ESP-AT 文档，算例/预算种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793） 仅用于说明计算口径。核验口径 D09-new-013：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D09-new-013：先执行 `tshark -r cap.pcap -q -z io,stat,1` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖编排有明确终止条件与异常路径；保留 `tshark -r cap.pcap -q -z io,stat,1` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D09-new-013）：编排有明确终止条件；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D09-new-013）：工具互相等待死循环；次级风险上下文被多次全量日志撑爆。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793） 记录。边界记录（D09-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `tshark -r cap.pcap -q -z io,stat,1` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D09-new-013）：下次重跑 `tshark -r cap.pcap -q -z io,stat,1`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D09-new-013）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 多 Skill/工具编排与冲突处理 的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-013）。
+以下命令按串口 AT 模组与 UART 日志排错与多 Skill/工具编排与冲突处理的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-013）。
 
 ```bash
 tshark -r cap.pcap -q -z io,stat,1
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D09-new-013）
 
-- **误区 1：** 把「工具互相等待死循环」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-013）。 纠正：上下文被多次全量日志撑爆（记录 D09-new-013）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D09-new-013）。 纠正：冲突结论无裁决（记录 D09-new-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 上下文被多次全量日志撑爆，必须保留失败输出与 diff（D09-new-013）。 纠正：工具输出提示注入被当指令（记录 D09-new-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793） 仅作口径说明，上板需仪器与环境记录（D09-new-013）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D09-new-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-013）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D09-new-013）。
+- **误区 1：** 把「工具互相等待死循环」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-013）。纠正：上下文被多次全量日志撑爆（记录 D09-new-013）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D09-new-013）。纠正：冲突结论无裁决（记录 D09-new-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖上下文被多次全量日志撑爆，必须保留失败输出与 diff（D09-new-013）。纠正：工具输出提示注入被当指令（记录 D09-new-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 369 示例：帧长 17 B、CRC16=0x6821、RSSI -79 dBm、退避 16 s、输入约 689 token/输出约 489 token（示例单价折算 USD 0.000793） 仅作口径说明，上板需仪器与环境记录（D09-new-013）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D09-new-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-013）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D09-new-013）。
 
 ## 核对清单（D09-new-013）
 
@@ -157,7 +156,7 @@ git diff --stat && git diff --check
 - [ ] 上电 2 s 内 AT 返回 OK（D09-new-013）
 - [ ] AT+GMR 返回版本信息（D09-new-013）
 - [ ] 已保存 `tshark -r cap.pcap -q -z io,stat,1` 的原始输出、退出码与版本/日期（2026-12-16）（D09-new-013）
-- [ ] 已核对 ESP-AT 文档 的适用版本/章节并标注来源（D09-new-013）
+- [ ] 已核对 ESP-AT 文档的适用版本/章节并标注来源（D09-new-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D09-new-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D09-new-013）
 
@@ -171,10 +170,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D09-new-013）
 
-以下来源用于「多 Skill/工具编排与冲突处理——面向AT…」R05 口径核对（记录 D09-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「多 Skill/工具编排与冲突处理——面向AT…」 口径核对（记录 D09-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-013）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-013）
 - ESP-IDF GPIO 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-013）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-013）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-013）
+
+---
+
+**上一篇**：[Wireshark/tcpdump 抓包与空口分析场景下的Agent 会话交接协议](./r05-012-agent-handoff-protocol.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP 抓包工具设计：AT/UART 实战——弱网与并发压测](./r05-deepen-001-mcp-tcpdump-tool-weaknet-stress.md)

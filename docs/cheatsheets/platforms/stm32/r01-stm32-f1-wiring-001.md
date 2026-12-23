@@ -1,15 +1,13 @@
 ---
-title: "STM32F1 模块接线速查表：DHT22/DHT11（STM32F103C8T6 (BluePill) · R01-001）"
-description: "STM32F1 模块接线速查表：DHT22/DHT11；适用 STM32F103C8T6 (BluePill) 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F1 模块接线速查表：DHT22/DHT11（STM32F103C8T6 (BluePill)）"
+description: "STM32F1 模块接线速查表：DHT22/DHT11；适用 STM32F103C8T6 (BluePill) 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / STM32F103C8T6 (BluePill) / STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容"
@@ -20,9 +18,9 @@ sources:
   - "STM32F1 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32F1 模块接线速查表：DHT22/DHT11（STM32F103C8T6 (BluePill) · R01-001）
+# STM32F1 模块接线速查表：DHT22/DHT11（STM32F103C8T6 (BluePill)）
 
-> **适用型号/版本**：STM32F1（代表型号：STM32F103C8T6 (BluePill)）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F1（代表型号：STM32F103C8T6 (BluePill)）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F1 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F1 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-f1-wiring-002](./r01-stm32-f1-wiring-002.md)
+
+---
+
+**上一篇**：[STM32F1 工具链命令速查表：读保护/选项字节（STM32F103ZET6](./r01-stm32-f1-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 模块接线速查表：MPU6050（STM32F103RCT6）](./r01-stm32-f1-wiring-002.md)

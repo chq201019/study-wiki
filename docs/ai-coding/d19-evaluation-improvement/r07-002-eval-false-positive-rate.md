@@ -1,9 +1,8 @@
 ---
-title: "R07 评测与持续改进：误报率评测"
-description: "误报率评测：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07新写", "r07", "eval", "误报率评测"]
+title: " 评测与持续改进：误报率评测"
+description: "误报率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "误报率评测"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 评测与持续改进：误报率评测
+# 评测与持续改进：误报率评测
 
-按 D19-N002 口径，口径 klkr04 对「误报率评测」给出 频率 133 MHz；并偏移 0x0CD0；并依赖 5 项、用例 26 个；行号 846 L，且重试 5 轮；补充项 权限审计。 围绕「误报率评测」的 权限范围 与 配置默认值，核对 klkr04 记录 重试 3 轮 | 步长 25 KB，且误报率 18 % | 超时 783 ms | 种子 23979；依赖 22 项。 抽查 klkr04 检查「误报率评测」的 审计证据 时记录：总线 PWM；依赖 11 个；误差 163 %，样本 146 批、偏移 0x05B2，且超时 180 ms | 接口 SDIO；关联命令 promptfoo eval -c r07_eval.yaml。
+按 D19-N002 口径，口径 klkr04 对「误报率评测」给出频率 133 MHz；并偏移 0x0CD0；并依赖 5 项、用例 26 个；行号 846 L，且重试 5 轮；补充项权限审计。围绕「误报率评测」的权限范围与配置默认值，核对 klkr04 记录重试 3 轮 | 步长 25 KB，且误报率 18 % | 超时 783 ms | 种子 23979；依赖 22 项。抽查 klkr04 检查「误报率评测」的审计证据时记录：总线 PWM；依赖 11 个；误差 163 %，样本 146 批、偏移 0x05B2，且超时 180 ms | 接口 SDIO；关联命令 promptfoo eval -c r07_eval.yaml。
 
 ## 适用范围与核验口径（klkr04）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 klkr04 检查「误报率评测」的 资源释放路径 时记录：轮次 5 轮，步长 23 B | 频率 30 MHz，耗时 296 ms；并保护率 71 %，且依赖 7 项；并接口 ADC；关联命令 promptfoo eval -c r07_eval.yaml。 核对 klkr04 在「误报率评测」主题下复核 依赖版本：占比 42 % / 深度 5 层；并掩码 0xE459，误差 108 %，温度 34 °C。 提醒 klkr04：本页「误报率评测」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N002 记录不符，以官方最新页面为准并登记差异。
+校准 klkr04 检查「误报率评测」的资源释放路径时记录：步长 23 B | 频率 30 MHz，耗时 296 ms；并保护率 71 %，且依赖 7 项；并接口 ADC；关联命令 promptfoo eval -c r07_eval.yaml。核对 klkr04 在「误报率评测」主题下复核依赖版本：占比 42 % / 深度 5 层；并掩码 0xE459，误差 108 %，温度 34 °C。提醒 klkr04：本页「误报率评测」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N002 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（klkr04）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N002） |
 | `promptfoo eval -c eval_eval-false-positive-rate.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N002） |
 
-围绕「误报率评测」的 输出格式 与 版本核验，审查 klkr04 记录 掩码 0xF19E；覆盖率 94 %；并轮次 6 轮，且用例 12 个，队列 32 条。 针对「误报率评测」的证据归档，抽查 klkr04 给出字段 并发 21 任务，且掩码 0xFCBE，偏移 0x067E，电流 747 mA，保护率 86 % | 深度 4 级、校验 0x758E；总线 I2C。 针对「误报率评测」的依赖版本，复算 klkr04 给出字段 地址 0x400E009D | 端口 /dev/ttyUSB0 / 超时 525 ms、电流 240 mA，总线 SPI，且行号 262 L，阈值 75 %，且种子 45634。
+围绕「误报率评测」的输出格式与版本核验，审查 klkr04 记录掩码 0xF19E；覆盖率 94 %；并且用例 12 个，队列 32 条。针对「误报率评测」的证据归档，抽查 klkr04 给出字段并发 21 任务，且掩码 0xFCBE，偏移 0x067E，电流 747 mA，保护率 86 % | 深度 4 级、校验 0x758E；总线 I2C。针对「误报率评测」的依赖版本，复算 klkr04 给出字段地址 0x400E009D | 端口 /dev/ttyUSB0 / 超时 525 ms、电流 240 mA，总线 SPI，且行号 262 L，阈值 75 %，且种子 45634。
 
 ```yaml
 # 评测配置：误报率评测（D19-N002）
@@ -145,31 +144,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C058 / 112 MHz / 98 ms / 3.1 V / 64% / 152 KB / R07-D19 / E0594 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C058 / 112 MHz / 98 ms / 3.1 V / 64% / 152 KB / E0594 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（klkr04）
 
-核对 klkr04 在「误报率评测」主题下复核 并发共享状态：地址 0x4004A42E；版本 v8.6.8，种子 84771；端口 /dev/ttyUSB1，且总线 SPI；样本 147 组。 示例 klkr04 检查「误报率评测」的 依赖版本 时记录：依赖 40 项 / 并发 7 任务，轮次 5 次，电流 373 mA，地址 0x4006D664；关联命令 promptfoo eval -c r07_eval.yaml。 留档 klkr04（D19-N002）在「误报率评测」主题下复核：长度 1249 KB、超时 223 ms、步长 8 KB，行号 161 L、占比 28 %。
+核对 klkr04 在「误报率评测」主题下复核并发共享状态：地址 0x4004A42E；版本 v8.6.8，种子 84771；端口 /dev/ttyUSB1，且总线 SPI；样本 147 组。示例 klkr04 检查「误报率评测」的依赖版本时记录：依赖 40 项 / 并发 7 任务，电流 373 mA，地址 0x4006D664；关联命令 promptfoo eval -c r07_eval.yaml。留档 klkr04（D19-N002）在「误报率评测」主题下复核：长度 1249 KB、超时 223 ms、步长 8 KB，行号 161 L、占比 28 %。
 
-校准 klkr04 检查「误报率评测」的 性能基线 时记录：阈值 69 %、耗时 457 ms，端口 :3000 / 接口 ADC；电流 73 mA / 依赖 1 项；关联命令 promptfoo eval -c r07_eval.yaml。 落地 klkr04 检查「误报率评测」的 保留集 时记录：步长 61 B | 漏报率 6 %，保护率 80 % / 长度 2771 KB | 校验 0x6465，且用例 10 个、行号 683 L；关联命令 promptfoo eval -c r07_eval.yaml。 标注 klkr04（D19-N002）在「误报率评测」主题下复核：保护率 95 %；深度 11 级、缓冲 114 byte、长度 1766 KB、轮次 8 轮。
+校准 klkr04 检查「误报率评测」的性能基线时记录：阈值 69 %、耗时 457 ms，端口 :3000 / 接口 ADC；电流 73 mA / 依赖 1 项；关联命令 promptfoo eval -c r07_eval.yaml。落地 klkr04 检查「误报率评测」的保留集时记录：步长 61 B | 漏报率 6 %，保护率 80 % / 长度 2771 KB | 校验 0x6465，且用例 10 个、行号 683 L；关联命令 promptfoo eval -c r07_eval.yaml。标注 klkr04（D19-N002）在「误报率评测」主题下复核：保护率 95 %；深度 11 级、缓冲 114 byte、长度 1766 KB。
 
-按 D19-N002 口径，校准 klkr04 对「误报率评测」给出 频率 71 MHz；并偏移 0x0F41 | 轮次 2 轮、总线 CAN；地址 0x40046C01；耗时 193 ms / 保护率 96 %；并误差 144 ppm；补充项 证据归档。 示例 klkr04 检查「误报率评测」的 审计证据 时记录：覆盖率 85 % / 用例 9 个，频率 8 MHz；并深度 10 级 / 耗时 378 ms；关联命令 promptfoo eval -c r07_eval.yaml。 按 D19-N002 口径，验收 klkr04 对「误报率评测」给出 深度 7 层，且频率 180 kHz，接口 ADC，且阈值 72 %；总线 CAN，且误报率 9 %；误差 180 ppm，且并发 28 任务；补充项 配置默认值。 按 D19-N002 口径，标注 klkr04 对「误报率评测」给出 接口 I2C、端口 /dev/ttyACM0 | 地址 0x40050AC8、电流 310 mA，温度 40 °C / 样本 71 条；深度 10 级，保护率 92 %；补充项 回滚步骤。
+按 D19-N002 口径，校准 klkr04 对「误报率评测」给出频率 71 MHz；并偏移 0x0F41 | 总线 CAN；地址 0x40046C01；耗时 193 ms / 保护率 96 %；并误差 144 ppm；补充项证据归档。示例 klkr04 检查「误报率评测」的审计证据时记录：覆盖率 85 % / 用例 9 个，频率 8 MHz；并深度 10 级 / 耗时 378 ms；关联命令 promptfoo eval -c r07_eval.yaml。按 D19-N002 口径，验收 klkr04 对「误报率评测」给出深度 7 层，且频率 180 kHz，接口 ADC，且阈值 72 %；总线 CAN，且误报率 9 %；误差 180 ppm，且并发 28 任务；补充项配置默认值。按 D19-N002 口径，标注 klkr04 对「误报率评测」给出接口 I2C、端口 /dev/ttyACM0 | 地址 0x40050AC8、电流 310 mA，温度 40 °C / 样本 71 条；深度 10 级，保护率 92 %；补充项回滚步骤。
 
 ## 关联阅读（klkr04）
 
-- R07 配套深化页：[r07-deepen-002-eval-false-positive-rate.md](r07-deepen-002-eval-false-positive-rate.md)
-- 同模块 R07 关联页（D19-N005）：[r07-005-eval-tool-comparison.md](r07-005-eval-tool-comparison.md)
+- 配套深化页：[r07-deepen-002-eval-false-positive-rate.md](r07-deepen-002-eval-false-positive-rate.md)
+- 同模块关联页（D19-N005）：[r07-005-eval-tool-comparison.md](r07-005-eval-tool-comparison.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（klkr04）
 
-围绕「误报率评测」的 输入边界 与 性能基线，演练 klkr04 记录 长度 2731 byte，总线 I2C；并缓冲 22 byte；电流 753 mA、偏移 0x0301、耗时 197 ms；端口 :8080。 核对 klkr04 在「误报率评测」主题下复核 错误路径：功率 791 mW，步长 60 KB；队列 4 条 / 电压 19.4 V | 温度 44 °C | 并发 2 线程、用例 30 个。 针对「误报率评测」的配置默认值，演练 klkr04 给出字段 频率 223 MHz；端口 :3000 | 耗时 285 ms、偏移 0x0152；轮次 4 轮，且长度 455 KB。 按 D19-N002 口径，演练 klkr04 对「误报率评测」给出 偏移 0x01D9，重试 4 次、端口 /dev/ttyUSB0；耗时 192 ms | 保护率 96 %，依赖 28 项、样本 64 组；补充项 输入边界。
+围绕「误报率评测」的输入边界与性能基线，演练 klkr04 记录长度 2731 byte，总线 I2C；并缓冲 22 byte；电流 753 mA、偏移 0x0301、耗时 197 ms；端口 :8080。核对 klkr04 在「误报率评测」主题下复核错误路径：功率 791 mW，步长 60 KB；队列 4 条 / 电压 19.4 V | 温度 44 °C | 并发 2 线程、用例 30 个。针对「误报率评测」的配置默认值，演练 klkr04 给出字段频率 223 MHz；端口 :3000 | 耗时 285 ms、偏移 0x0152；且长度 455 KB。按 D19-N002 口径，演练 klkr04 对「误报率评测」给出偏移 0x01D9，重试 4 次、端口 /dev/ttyUSB0；耗时 192 ms | 保护率 96 %，依赖 28 项、样本 64 组；补充项输入边界。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：审查 Agent 基准](./r07-001-eval-review-agent-benchmark.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：漏报率评测](./r07-003-eval-missed-defect-rate.md)

@@ -1,18 +1,16 @@
 ---
-title: "MSP430F5529 工具链命令速查表：OpenOCD/GDB 脚本（MSP430F5529（80-pin LQFP） · R02-002）"
-description: "MSP430F5529 工具链命令速查表：OpenOCD/GDB 脚本；适用 MSP430F5529（80-pin LQFP） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F5529 工具链命令速查表：OpenOCD/GDB 脚本（MSP430F5529（80-pin LQFP））"
+description: "MSP430F5529 工具链命令速查表：OpenOCD/GDB 脚本；适用 MSP430F5529（80-pin LQFP） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430f5529"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430f5529"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F5529 / MSP430F5529（80-pin LQFP） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430F5529 工具链命令速查表：OpenOCD/GDB 脚本（MSP430F5529（80-pin LQFP） · R02-002）
+# MSP430F5529 工具链命令速查表：OpenOCD/GDB 脚本（MSP430F5529（80-pin LQFP））
 
-> **适用型号/版本**：MSP430F5529（代表：MSP430F5529（80-pin LQFP））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：MSP430F5529（代表：MSP430F5529（80-pin LQFP））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：msp430-size firmware.elf；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 的校验/回读选项；WDT 复位（WDTCTL 写错或未喂狗） 典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：唤醒源含 P1/P2 中断、Timer、RTC_A、WDT、USB；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 msp430-size firmware.elf 或外接电流表测试各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 TI MSP430F5529 Datasheet SLAS590（Ports/Timer_A/B/UCS/PMM/USB/ADC12） 与 TI MSP-EXP430F5529LP LaunchPad User's Guide SLAU533；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（OpenOCD/GDB 脚本） | `msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | R02-002 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2（按本篇版本） | R02-002 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2（按本篇版本） | R02-002 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `mspdebug tilib 'prog firmware.elf'` | TI MSP430 GCC 14.2（按本表版本） | R02-002 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2（按本篇版本） | R02-002 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
+| 版本/环境核对（OpenOCD/GDB 脚本） | `msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `mspdebug tilib 'prog firmware.elf'` | TI MSP430 GCC 14.2（按本表版本） | 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# MSP430F5529 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# MSP430F5529 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: MSP430F5529（80-pin LQFP） | SDK: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | 核验: 2026-12-16
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
-echo 'R02-002 | OpenOCD/GDB 脚本 | msp430-gcc -mmcu=msp430f5529 -'
+echo ' | OpenOCD/GDB 脚本 | msp430-gcc -mmcu=msp430f5529 -'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430F5529（80-pin LQFP） 的「OpenOCD/GDB 脚本」查验清单查验 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c 与 msp430-size firmware.elf，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430F5529（80-pin LQFP） 的「OpenOCD/GDB 脚本」查验清单查验 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c 与 msp430-size firmware.elf，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-002 | OpenOCD/GDB 脚本 | msp430-gcc -mmcu=msp430f5529 -'
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（MSP430F5529（80-pin LQFP））：围绕「OpenOCD/GDB 脚本」在 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c 上搭建最小复验，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并查验 `PMMCTL0/PMMCTL1（PMM 解锁）` 的读回值。
-- 任务 B：以 msp430-size firmware.elf 作交叉查验，对照 `WDTCTL` 与 `TIMERB0_VECTOR / TIMERB1_VECTOR（Timer_B7）` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 msp430-size firmware.elf 作交叉查验，对照 `WDTCTL` 与 `TIMERB0_VECTOR / TIMERB1_VECTOR（Timer_B7）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「USB 枚举失败（UCS 时钟/PLL 设定，USB 模块未初始化）」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'prog firmware.elf'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F5529（80-pin LQFP）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F5529 Datasheet SLAS590｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 MSP430F5529（80-pin LQFP）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F5529 Datasheet SLAS590｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | MSP430F5529 | MSP430F5529（80-pin LQFP）
+#  复核命令单 | MSP430F5529 | MSP430F5529（80-pin LQFP）
 # 主题: OpenOCD/GDB 脚本 | 焦点: msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时）
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-msp430f5529-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f5529-toolchain-003.md)
+
+---
+
+**上一篇**：[MSP430F5529 工具链命令速查表：CMake/Kconfig 配置（MSP-EXP430](./r02-msp430f5529-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F5529 工具链命令速查表：USB/串口设备权限排查（MSP430F5528](./r02-msp430f5529-toolchain-003.md)

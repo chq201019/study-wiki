@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：固件体积预算"
-description: "固件体积预算：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "binary", "固件体积预算"]
+title: " AI 辅助重构与迁移：固件体积预算"
+description: "固件体积预算：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "binary", "固件体积预算"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：固件体积预算
+# AI 辅助重构与迁移：固件体积预算
 
-围绕「固件体积预算」的 回滚演练 与 错误路径，采样 soai11 记录 缓冲 39 byte、重试 6 轮 | 轮次 5 轮；并队列 12 项；电流 183 mA；保护率 87 %。 围绕「固件体积预算」的 配置默认值 与 错误路径，复算 soai11 记录 温度 84 °C / 偏移 0x03B4；依赖 5 个；功率 137 mW、电压 29.6 V，且频率 17 kHz。 采样 soai11 在「固件体积预算」主题下复核 回滚步骤：用例 49 个；重试 5 次、轮次 1 轮，地址 0x4005B89B，且总线 SPI。
+围绕「固件体积预算」的回滚演练与错误路径，采样 soai11 记录缓冲 39 byte、重试 6 轮 |；并队列 12 项；电流 183 mA；保护率 87 %。围绕「固件体积预算」的配置默认值与错误路径，复算 soai11 记录温度 84 °C / 偏移 0x03B4；依赖 5 个；功率 137 mW、电压 29.6 V，且频率 17 kHz。采样 soai11 在「固件体积预算」主题下复核回滚步骤：用例 49 个；重试 5 次、地址 0x4005B89B，且总线 SPI。
 
 ## 适用范围与核验口径（soai11）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「固件体积预算」的 权限范围 与 错误路径，审查 soai11 记录 种子 17675，端口 :8080；并掩码 0xCCE4；并功率 355 mW / 步长 58 KB、深度 10 层 | 用例 30 个 / 误报率 2 %。 按 D08-N021 口径，拆解 soai11 对「固件体积预算」给出 端口 /dev/ttyUSB0、版本 v1.3.4，长度 587 byte，且阈值 74 % | 校验 0xA73E；队列 63 项；补充项 依赖版本。 按 D08-N021 口径，记录 soai11 对「固件体积预算」给出 掩码 0x9424；电流 336 mA；深度 2 级；并长度 1950 byte；并误差 116 %；补充项 并发共享状态。
+围绕「固件体积预算」的权限范围与错误路径，审查 soai11 记录种子 17675，端口 :8080；并掩码 0xCCE4；并功率 355 mW / 步长 58 KB、深度 10 层 | 用例 30 个 / 误报率 2 %。按 D08-N021 口径，拆解 soai11 对「固件体积预算」给出端口 /dev/ttyUSB0、版本 v1.3.4，长度 587 byte，且阈值 74 % | 校验 0xA73E；队列 63 项；补充项依赖版本。按 D08-N021 口径，记录 soai11 对「固件体积预算」给出掩码 0x9424；电流 336 mA；深度 2 级；并长度 1950 byte；并误差 116 %；补充项并发共享状态。
 
 ## 核心要点（8 条）（soai11）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N021） |
 | `pytest -q tests/test_binary_size_budget.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N021） |
 
-围绕「固件体积预算」的 配置默认值 与 权限范围，校准 soai11 记录 步长 74 B，且保护率 84 %；重试 2 次，且阈值 75 %，且队列 50 项。 按 D08-N021 口径，配置 soai11 对「固件体积预算」给出 电流 542 mA；并版本 v5.4.2，且地址 0x400CCCD9，超时 279 ms、接口 CAN；补充项 权限范围。 口径 soai11 在「固件体积预算」主题下复核 权限范围：偏移 0x0896 | 保护率 98 % | 端口 /dev/ttyACM0，长度 2835 byte；并频率 17 kHz；覆盖率 86 %。
+围绕「固件体积预算」的配置默认值与权限范围，校准 soai11 记录步长 74 B，且保护率 84 %；重试 2 次，且阈值 75 %，且队列 50 项。按 D08-N021 口径，配置 soai11 对「固件体积预算」给出电流 542 mA；并版本 v5.4.2，且地址 0x400CCCD9，超时 279 ms、接口 CAN；补充项权限范围。口径 soai11 在「固件体积预算」主题下复核权限范围：偏移 0x0896 | 保护率 98 % | 端口 /dev/ttyACM0，长度 2835 byte；并频率 17 kHz；覆盖率 86 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080F9 / 80 MHz / 259 ms / 3.1 V / 73% / 313 KB / R07-D08 / E0253 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080F9 / 80 MHz / 259 ms / 3.1 V / 73% / 313 KB / E0253 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（soai11）
 
-留档 soai11 检查「固件体积预算」的 回滚演练 时记录：耗时 186 ms；依赖 8 个，覆盖率 89 %，且种子 38602；步长 49 B；关联命令 pytest -q。 演练 soai11 检查「固件体积预算」的 输入边界 时记录：行号 579 L，重试 2 次；偏移 0x0F2E；误报率 10 % | 保护率 81 % / 深度 12 层；关联命令 pytest -q。 样例 soai11 检查「固件体积预算」的 最小复现 时记录：样本 181 批；并缓冲 134 KB，且掩码 0x0A78 | 耗时 368 ms，功率 523 mW，且步长 12 B；漏报率 1 %；关联命令 pytest -q。
+留档 soai11 检查「固件体积预算」的回滚演练时记录：耗时 186 ms；依赖 8 个，覆盖率 89 %，且种子 38602；步长 49 B；关联命令 pytest -q。演练 soai11 检查「固件体积预算」的输入边界时记录：行号 579 L，重试 2 次；偏移 0x0F2E；误报率 10 % | 保护率 81 % / 深度 12 层；关联命令 pytest -q。样例 soai11 检查「固件体积预算」的最小复现时记录：样本 181 批；并缓冲 134 KB，且掩码 0x0A78 | 耗时 368 ms，功率 523 mW，且步长 12 B；漏报率 1 %；关联命令 pytest -q。
 
-围绕「固件体积预算」的 人工裁决 与 版本核验，抽查 soai11 记录 并发 8 任务，且依赖 31 个，占比 70 % | 样本 124 份；保护率 80 %，耗时 99 ms，超时 547 ms | 电流 337 mA。 针对「固件体积预算」的配置默认值，留档 soai11 给出字段 阈值 97 % / 行号 682 L；重试 4 轮；覆盖率 66 %；端口 /dev/ttyACM0，深度 11 层；并轮次 1 次。 复核 soai11 在「固件体积预算」主题下复核 资源释放路径：校验 0x7E93，端口 :8080、占比 29 %，样本 216 批 / 重试 4 次，依赖 28 项。
+围绕「固件体积预算」的人工裁决与版本核验，抽查 soai11 记录并发 8 任务，且依赖 31 个，占比 70 % | 样本 124 份；保护率 80 %，耗时 99 ms，超时 547 ms | 电流 337 mA。针对「固件体积预算」的配置默认值，留档 soai11 给出字段阈值 97 % / 行号 682 L；重试 4 轮；覆盖率 66 %；端口 /dev/ttyACM0，深度 11 层；并。复核 soai11 在「固件体积预算」主题下复核资源释放路径：校验 0x7E93，端口 :8080、占比 29 %，样本 216 批 / 重试 4 次，依赖 28 项。
 
-验收 soai11 在「固件体积预算」主题下复核 输出格式：耗时 295 ms；电压 29.2 V；并深度 2 级；功率 612 mW，掩码 0xFFC6；保护率 92 %。 验收 soai11 在「固件体积预算」主题下复核 回滚步骤：总线 DMA；误差 64 %、地址 0x400FA326，且用例 21 条 | 步长 1 B，温度 54 °C；超时 55 ms。 针对「固件体积预算」的权限范围，记录 soai11 给出字段 缓冲 98 byte / 阈值 94 %；端口 :8080 / 电流 744 mA，总线 UART / 覆盖率 90 %。 围绕「固件体积预算」的 只读模式 与 性能基线，验收 soai11 记录 行号 214 L / 频率 14 kHz；地址 0x4006BF5A；超时 278 ms | 校验 0xB46C，占比 94 %，长度 1259 byte；并误差 192 %。
+验收 soai11 在「固件体积预算」主题下复核输出格式：耗时 295 ms；电压 29.2 V；并深度 2 级；功率 612 mW，掩码 0xFFC6；保护率 92 %。验收 soai11 在「固件体积预算」主题下复核回滚步骤：总线 DMA；误差 64 %、地址 0x400FA326，且用例 21 条 | 步长 1 B，温度 54 °C；超时 55 ms。针对「固件体积预算」的权限范围，记录 soai11 给出字段缓冲 98 byte / 阈值 94 %；端口 :8080 / 电流 744 mA，总线 UART / 覆盖率 90 %。围绕「固件体积预算」的只读模式与性能基线，验收 soai11 记录行号 214 L / 频率 14 kHz；地址 0x4006BF5A；超时 278 ms | 校验 0xB46C，占比 94 %，长度 1259 byte；并误差 192 %。
 
 ## 关联阅读（soai11）
 
-- R07 配套深化页：[r07-deepen-021-binary-size-budget.md](r07-deepen-021-binary-size-budget.md)
-- 同模块 R07 关联页（D08-N010）：[r07-010-test-net-characterization.md](r07-010-test-net-characterization.md)
+- 配套深化页：[r07-deepen-021-binary-size-budget.md](r07-deepen-021-binary-size-budget.md)
+- 同模块关联页（D08-N010）：[r07-010-test-net-characterization.md](r07-010-test-net-characterization.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（soai11）
 
-提醒 soai11：本页「固件体积预算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N021 记录不符，以官方最新页面为准并登记差异。 围绕「固件体积预算」的 性能基线 与 权限范围，配置 soai11 记录 种子 12386，接口 I2C，耗时 317 ms；地址 0x4005BFD7、掩码 0xE2D8 / 缓冲 100 KB / 校验 0xB416；重试 6 次。 基线 soai11 检查「固件体积预算」的 审计证据 时记录：步长 3 B，偏移 0x0571，地址 0x4005826E；保护率 89 % / 覆盖率 96 % | 漏报率 5 %；接口 GPIO；关联命令 pytest -q。 口径 soai11 检查「固件体积预算」的 回归基线 时记录：重试 6 次 / 电压 16.5 V、耗时 330 ms；误报率 20 %，掩码 0xBB28、样本 39 份 | 保护率 98 %；关联命令 pytest -q。
+提醒 soai11：本页「固件体积预算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N021 记录不符，以官方最新页面为准并登记差异。围绕「固件体积预算」的性能基线与权限范围，配置 soai11 记录种子 12386，接口 I2C，耗时 317 ms；地址 0x4005BFD7、掩码 0xE2D8 / 缓冲 100 KB / 校验 0xB416；重试 6 次。基线 soai11 检查「固件体积预算」的审计证据时记录：步长 3 B，偏移 0x0571，地址 0x4005826E；保护率 89 % / 覆盖率 96 % | 漏报率 5 %；接口 GPIO；关联命令 pytest -q。口径 soai11 检查「固件体积预算」的回归基线时记录：重试 6 次 / 电压 16.5 V、耗时 330 ms；误报率 20 %，掩码 0xBB28、样本 39 份 | 保护率 98 %；关联命令 pytest -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：性能回归基线](./r07-020-perf-regression-baseline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：并发重构验证](./r07-022-concurrency-refactor-verify.md)

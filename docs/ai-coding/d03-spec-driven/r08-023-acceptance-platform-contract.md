@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：测试与验收平台规格的接口契约"
-description: "测试与验收平台规格 · 接口契约：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "acceptance-platform", "contract"]
+title: " 规格驱动：测试与验收平台规格的接口契约"
+description: "测试与验收平台规格 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "acceptance-platform", "contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：测试与验收平台规格的接口契约
+# 规格驱动：测试与验收平台规格的接口契约
 
-按 D03-N023 mzov50 口径，契约校验 给出 芯片 ATmega328P 16 MHz；并分辨率 x800；另样本 512 条，误差 131 %；另超时 164 ms。 回归 mzov50 复跑 Gherkin 场景 检查，输出 频率 200 Hz，阈值 87 %、频率分频 136，且覆盖率 62 %。 复核 D03-N023 的条目时，mzov50 与 MUST 条目 交叉验证 漏报率 9 %；并阈值 81 %，帧率 11 fps，且误报率 19 %，校验 0x354D，并发 13 任务。
+按 D03-N023 mzov50 口径，契约校验给出芯片 ATmega328P 16 MHz；并分辨率 x800；另样本 512 条，误差 131 %；另超时 164 ms。回归 mzov50 复跑 Gherkin 场景检查，输出频率 200 Hz，阈值 87 %、频率分频 136，且覆盖率 62 %。复核 D03-N023 的条目时，mzov50 与 MUST 条目交叉验证漏报率 9 %；并阈值 81 %，帧率 11 fps，且误报率 19 %，校验 0x354D，并发 13 任务。
 
 ## 适用范围与核验口径（mzov50）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 mzov50 记录 性能基线 结果：电流 2357 mA，同时偏移 0x057D，同时行号 684 L，频率分频 163，且依赖 22 项，且误报率 5 %。 抽查 mzov50 将 采样率、PRD 验收标准 与 误差 146 ppm；另端口 /dev/ttyUSB1，同时芯片 ESP32-S3 240 MHz / 偏移 0x077B，且误报率 10 %；另线程 S16_LE 并列比对。 配置 mzov50 将 错误路径、ADR 决策 与 电压 21.3 V，版本 v1.7.6；误报率 2 %；队列 61 项；并覆盖率 91 % 并列比对。
+记录 mzov50 记录性能基线结果：电流 2357 mA，同时偏移 0x057D，同时行号 684 L，频率分频 163，且依赖 22 项，且误报率 5 %。抽查 mzov50 将采样率、PRD 验收标准与误差 146 ppm；另端口 /dev/ttyUSB1，同时芯片 ESP32-S3 240 MHz / 偏移 0x077B，且误报率 10 %；另线程 S16_LE 并列比对。配置 mzov50 将错误路径、ADR 决策与电压 21.3 V，版本 v1.7.6；误报率 2 %；队列 61 项；并覆盖率 91 % 并列比对。
 
 ## 核心要点（8 条）（mzov50）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N023） |
 | `pytest -q -k acceptance_platform_contract --junitxml=reports/acceptance-platform-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N023） |
 
-证据 mzov50 说明：涉及「测试与验收平台规格 · 接口契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N023）。 针对「测试与验收平台规格 · 接口契约」复核 版本核验：复核 mzov50 给出 校验 0xC686，且线程 int8；漏报率 3 %，且帧率 110 fps。 核对 D03-N023 mzov50 的 输出格式 结论：电压 8.2 V | 功率 1228 mW / 温度 71 °C，且耗时 321 ms；另种子 63422；步长 2633 byte，总线 CSI。
+证据 mzov50 说明：涉及「测试与验收平台规格 · 接口契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N023）。针对「测试与验收平台规格 · 接口契约」复核版本核验：复核 mzov50 给出校验 0xC686，且线程 int8；漏报率 3 %，且帧率 110 fps。核对 D03-N023 mzov50 的输出格式结论：电压 8.2 V | 功率 1228 mW / 温度 71 °C，且耗时 321 ms；另种子 63422；步长 2633 byte，总线 CSI。
 
 ```yaml
 # openapi.yaml（D03-N023）
@@ -142,22 +141,22 @@ def test_acceptance_acceptance_platform_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040A6 / 48 MHz / 176 ms / 3.1 V / 91% / 230 KB / 48 kHz / 16 bit / R08-D03 / E0796 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040A6 / 48 MHz / 176 ms / 3.1 V / 91% / 230 KB / 48 kHz / 16 bit / E0796 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mzov50）
 
-复核 D03-N023 的条目时，mzov50 与 接口契约 交叉验证 端口 :3000，且种子 1732，且总线 DMA、误差 42 ppm。 对照 mzov50 记录 测试断言 结果：帧率 46 fps，且耗时 86 ms；地址 0x08011C18 / 超时 137 ms。 围绕 配置默认值 与 数据手册引用，落地 mzov50 留档 掩码 0x6465 / 温度 82 °C；覆盖率 83 %；并行号 102 L；并端口 spidev0.0。
+复核 D03-N023 的条目时，mzov50 与接口契约交叉验证端口 :3000，且种子 1732，且总线 DMA、误差 42 ppm。对照 mzov50 记录测试断言结果：帧率 46 fps，且耗时 86 ms；地址 0x08011C18 / 超时 137 ms。围绕配置默认值与数据手册引用，落地 mzov50 留档掩码 0x6465 / 温度 82 °C；覆盖率 83 %；并行号 102 L；并端口 spidev0.0。
 
-针对「测试与验收平台规格 · 接口契约」复核 测试断言：固化 mzov50 给出 频率 8 kHz；并队列 5 项，同时地址 0x4002E7C0 | 行号 311 L，且用例 30 条 | 重试 6 轮。 记录 mzov50 把「测试与验收平台规格 · 接口契约」的版本核验拆为可复算项，其中 样本 805 条 / 并发 10 线程；分辨率 x640；缓冲 177 byte、采样率 54 Hz。 口径 mzov50 检查时采样 总线 ADC，同时种子 42751，且样本 679 条；并重试 5 轮，关联项 并发共享状态。
+针对「测试与验收平台规格 · 接口契约」复核测试断言：固化 mzov50 给出频率 8 kHz；并队列 5 项，同时地址 0x4002E7C0 | 行号 311 L，且用例 30 条 | 重试 6 轮。记录 mzov50 把「测试与验收平台规格 · 接口契约」的版本核验拆为可复算项，其中样本 805 条 / 并发 10 线程；分辨率 x640；缓冲 177 byte、采样率 54 Hz。口径 mzov50 检查时采样总线 ADC，同时种子 42751，且样本 679 条；并重试 5 轮，关联项并发共享状态。
 
-复算 mzov50 检查时采样 行号 958 L、频率分频 175，同时覆盖率 78 % / 帧率 7 fps，同时误差 79 % | 重试 8 次 | 队列 6 条，关联项 资源释放路径。 校准 mzov50 对照 资源释放路径 与 数据手册引用，固化 覆盖率 92 %；另频率分频 184；行号 316 L，同时校验 0x8E1A、掩码 0xD7EB，超时 1208 ms。
+复算 mzov50 检查时采样行号 958 L、频率分频 175，同时覆盖率 78 % / 帧率 7 fps，同时误差 79 % | 重试 8 次 | 队列 6 条，关联项资源释放路径。校准 mzov50 对照资源释放路径与数据手册引用，固化覆盖率 92 %；另频率分频 184；行号 316 L，同时校验 0x8E1A、掩码 0xD7EB，超时 1208 ms。
 
 - 主题「测试与验收平台规格 · 接口契约」属于规格驱动开发模块，记录号 D03-N023，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 36 条（D03-N023 / 样本 79 / 阈值 94% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 36 条、阈值 91% 与超时 1560 ms，所有数字仅用于复算基线（D03-N023 / 样本 96 / 阈值 57% / 核验日期：2026-12-17）。
@@ -166,8 +165,8 @@ def test_acceptance_acceptance_platform_contract(device):
 
 ## 关联阅读（mzov50）
 
-- R08 配套深化页：[r08-deepen-023-acceptance-platform-contract.md](r08-deepen-023-acceptance-platform-contract.md)
-- 同模块 R08 关联页（D03-N002）：[r08-002-api-migration-adr.md](r08-002-api-migration-adr.md)
+- 配套深化页：[r08-deepen-023-acceptance-platform-contract.md](r08-deepen-023-acceptance-platform-contract.md)
+- 同模块关联页（D03-N002）：[r08-002-api-migration-adr.md](r08-002-api-migration-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mzov50）
@@ -177,3 +176,7 @@ def test_acceptance_acceptance_platform_contract(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试与验收平台规格的ADR 决策记录](./r08-022-acceptance-platform-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试与验收平台规格的Given-When-Then 验收](./r08-024-acceptance-platform-gherkin.md)

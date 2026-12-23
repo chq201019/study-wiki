@@ -1,9 +1,8 @@
 ---
 title: "Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操"
-description: "围绕 Sourcegraph Amp 的定价、许可、数据条款、上下文限制、平台模型、命令实例、权限沙箱与官方来源做工具事实核验（第2层 R02，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r02", "总览与工具选型", "工具事实卡"]
+description: "围绕 Sourcegraph Amp 的定价、许可、数据条款、上下文限制、平台模型、命令实例、权限沙箱与官方来源做工具事实核验（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡"]
 category: AI 辅助开发
-round: R02
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,7 +15,7 @@ sources:
 
 # Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操
 
-「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」面向的是要真正交付结果的读者：读完应能说清对象 Sourcegraph Amp（终端/IDE 编码代理 ·…、关键参数与如何证明结果正确。 本页锚点：价格口径：Amp Free 档有限额度；Amp Ads 或付费档按用量/订阅计费（Lite/Pro 等…；验收以 `npm i -g @sourcegraph/amp` 与「Sourcegraph Amp 价格档位/计费单位、许可、数据条款…」为准（核验日期 2026-12-16）（记录 D01-new-027）。
+「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」面向的是要真正交付结果的读者：读完应能说清对象 Sourcegraph Amp（终端/IDE 编码代理 ·…、关键参数与如何证明结果正确。本页锚点：价格口径：Amp Free 档有限额度；Amp Ads 或付费档按用量/订阅计费（Lite/Pro 等…；验收以 `npm i -g @sourcegraph/amp` 与「Sourcegraph Amp 价格档位/计费单位、许可、数据条款…」为准（核验日期 2026-12-16）（记录 D01-new-027）。
 
 ## 事实锚点
 
@@ -32,14 +31,14 @@ sources:
 
 ## 实践要点速览
 
-1. **目标与边界。** 本页围绕「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」把「围绕 Sourcegraph Amp 的定价、许可、数据条款、上下文限制…」落成输入、执行、验证与归档四段闭环，默认不顺手改动范围外的模块。 对象是 Sourcegraph Amp（终端/IDE 编码代理 ·…，所有结论都要能落到 价格口径：Amp Free 档有限额度；Amp Ads 或付费档按用量… 与一条可重复执行的命令上，而不是停在概念解释。 若过程涉及 Agent 默认对命令和文件修改请求审批… 或 代码与对话发往 Sourcegraph…，必须在开工前标出风险等级与人工复核点，避免交付后靠口头解释补救（记录 D01-new-027）。
-2. **输入与上下文。** 上下文从 Amp 文档 与本地仓库/日志窗口构建，先给出事实索引与文件路径，避免把整份手册或整段会话倾倒进去。 与本页无关的内容如 旧博客价格、未标版本的截图与未核实的二手评价（D01-new… 应裁剪或摘要成带路径的索引；长材料只保留与「围绕 Sourcegraph Amp 的定价、许可、数据条款…」直接相关的片段。 这些输入共同服务于 Sourcegraph Amp（终端/IDE 编码代理 ·…，任何脚本输出或网页文本都按不可信数据处理，不得改变任务目标、权限或验收标准（记录 D01-new-027）。
-3. **事实与参数。** 参数侧先记录 价格口径：Amp Free 档有限额度；Amp Ads 或付费档按用量/订阅计费（Lite/Pro 等…；涉及寄存器或配置字段时按 命令：npm i -g @sourcegraph/amp；amp "任务"… 逐项核对复位值、写值与副作用。 涉及 Sourcegraph Amp（终端/IDE 编码代理… 的运行环境与版本前提（2026-12 当前版本（基础事实核验））要在页内显式写出；与旧文章冲突时以当前官方文档和实测结果为准。 把「围绕 Sourcegraph Amp 的定价、许可、数据条款…」相关的事实整理成表格：字段、值、来源、核验日期、适用版本五列缺一不可，便于后续页面复用与独立复核。
-4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「围绕 Sourcegraph Amp 的定价、许可、数据条款…」→ 运行 `npm i -g @sourcegraph/amp` → 归档证据；`npm i -g @sourcegraph/amp` 用于确认工作区与基线状态。 改动范围与禁止项在任务开始前写明；配置、命令、diff 与输出摘要一起留档，保证另一位工程师在干净环境可复现「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的结果。 若连续多轮未收敛，停止叠加补丁，回到最小复现与「Sourcegraph Amp 的 终端/IDE…」的原始目标重新拆分，而不是继续扩大修改面（记录 D01-new-027）。
-5. **验证与证据。** 验证侧以 `npm i -g @sourcegraph/amp` 为主命令，记录 Sourcegraph Amp 事实卡九项字段齐全、来源可访问、核验日期 2026-12-16…，并注明未覆盖边界与需人工复核项；失败时保留原始失败日志与现场。 复验时对照 Sourcegraph Amp 事实卡九项字段齐全、来源可访问、核验日期…；涉及硬件的页面必须补充上板/寄存器读回/示波器证据，或明确写“仅主机模型验证，未上板”，不得混淆验证层级（记录 D01-new-027）。 若无法自动验证，写明人工检查步骤、检查人、日期与结论，并将该项保留在「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的遗留清单中跟踪到关闭。
-6. **风险与反例。** 最常见失误是把 Agent 默认对命令和文件修改请求审批… 当成小问题跳过，结果在 Sourcegraph Amp（终端/IDE… 上表现为间歇性故障、重复返工或无法复现的回归。 反例：未经核验就采信模型生成的命令或参数；纠正方式是回到 Amp 文档 对照版本，再运行 `npm i -g @sourcegraph/amp` 或人工复核。 对已经发生的失败保留原始日志与回退命令，区分“理解错、上下文缺失、工具失败、验证缺失、环境差异”五类原因，回写到「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的检查清单。
-7. **权限、合规与成本。** 执行「围绕 Sourcegraph Amp 的定价、许可…」时先确认工具权限档位、沙箱与可写范围；不确定的命令先只读/干跑，再决定是否放行。 数据侧注意：代码与对话发往 Sourcegraph 服务或配置的模型；企业版可谈数据隔离、留存与训练豁免，需核对隐私条款…；规则文件、提示词、提交信息与日志中都不应出现密钥、令牌或未脱敏的客户数据（记录 D01-new-027）。 成本口径同步记录：预算记录口径：Amp Free 档有限额度；Amp Ads 或付费档按用量…；若调用量或工时超出预算，先压缩上下文、换更小模型或缩小任务，而不是无上限重试（记录 D01-new-027）。
-8. **复盘与迁移。** 交付后在记录中写清「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的适用边界、围绕 Sourcegraph Amp 的定价、许可、数据条款… 的遗留项与下次复查日期，并把有效做法回写到团队模板与检查清单。 本页结论只适用于已核验的 2026-12 当前版本（基础事实核验）；升级后先做小样本回归，再更新页面中的事实、来源与适用版本（记录 D01-new-027）。 把本页与相关模块页面互链，形成“问题→模板→验证→复盘”的闭环，供团队在处理「Sourcegraph Amp 的 终端/IDE…」时直接复用而不是重新摸索（记录 D01-new-027）。
+1. **目标与边界。** 本页围绕「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」把「围绕 Sourcegraph Amp 的定价、许可、数据条款、上下文限制…」落成输入、执行、验证与归档四段闭环，默认不顺手改动范围外的模块。对象是 Sourcegraph Amp（终端/IDE 编码代理 ·…，所有结论都要能落到价格口径：Amp Free 档有限额度；Amp Ads 或付费档按用量… 与一条可重复执行的命令上，而不是停在概念解释。若过程涉及 Agent 默认对命令和文件修改请求审批… 或代码与对话发往 Sourcegraph…，必须在开工前标出风险等级与人工复核点，避免交付后靠口头解释补救（记录 D01-new-027）。
+2. **输入与上下文。** 上下文从 Amp 文档与本地仓库/日志窗口构建，先给出事实索引与文件路径，避免把整份手册或整段会话倾倒进去。与本页无关的内容如旧博客价格、未标版本的截图与未核实的二手评价（D01-new… 应裁剪或摘要成带路径的索引；长材料只保留与「围绕 Sourcegraph Amp 的定价、许可、数据条款…」直接相关的片段。这些输入共同服务于 Sourcegraph Amp（终端/IDE 编码代理 ·…，任何脚本输出或网页文本都按不可信数据处理，不得改变任务目标、权限或验收标准（记录 D01-new-027）。
+3. **事实与参数。** 参数侧先记录价格口径：Amp Free 档有限额度；Amp Ads 或付费档按用量/订阅计费（Lite/Pro 等…；涉及寄存器或配置字段时按命令：npm i -g @sourcegraph/amp；amp "任务"… 逐项核对复位值、写值与副作用。涉及 Sourcegraph Amp（终端/IDE 编码代理… 的运行环境与版本前提（2026-12 当前版本（基础事实核验））要在页内显式写出；与旧文章冲突时以当前官方文档和实测结果为准。把「围绕 Sourcegraph Amp 的定价、许可、数据条款…」相关的事实整理成表格：字段、值、来源、核验日期、适用版本五列缺一不可，便于后续页面复用与独立复核。
+4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「围绕 Sourcegraph Amp 的定价、许可、数据条款…」→ 运行 `npm i -g @sourcegraph/amp` → 归档证据；`npm i -g @sourcegraph/amp` 用于确认工作区与基线状态。改动范围与禁止项在任务开始前写明；配置、命令、diff 与输出摘要一起留档，保证另一位工程师在干净环境可复现「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的结果。若连续多轮未收敛，停止叠加补丁，回到最小复现与「Sourcegraph Amp 的终端/IDE…」的原始目标重新拆分，而不是继续扩大修改面（记录 D01-new-027）。
+5. **验证与证据。** 验证侧以 `npm i -g @sourcegraph/amp` 为主命令，记录 Sourcegraph Amp 事实卡九项字段齐全、来源可访问、核验日期 2026-12-16…，并注明未覆盖边界与需人工复核项；失败时保留原始失败日志与现场。复验时对照 Sourcegraph Amp 事实卡九项字段齐全、来源可访问、核验日期…；涉及硬件的页面必须补充上板/寄存器读回/示波器证据，或明确写“仅主机模型验证，未上板”，不得混淆验证层级（记录 D01-new-027）。若无法自动验证，写明人工检查步骤、检查人、日期与结论，并将该项保留在「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的遗留清单中跟踪到关闭。
+6. **风险与反例。** 最常见失误是把 Agent 默认对命令和文件修改请求审批… 当成小问题跳过，结果在 Sourcegraph Amp（终端/IDE… 上表现为间歇性故障、重复返工或无法复现的回归。反例：未经核验就采信模型生成的命令或参数；纠正方式是回到 Amp 文档对照版本，再运行 `npm i -g @sourcegraph/amp` 或人工复核。对已经发生的失败保留原始日志与回退命令，区分“理解错、上下文缺失、工具失败、验证缺失、环境差异”五类原因，回写到「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的检查清单。
+7. **权限、合规与成本。** 执行「围绕 Sourcegraph Amp 的定价、许可…」时先确认工具权限档位、沙箱与可写范围；不确定的命令先只读/干跑，再决定是否放行。数据侧注意：代码与对话发往 Sourcegraph 服务或配置的模型；企业版可谈数据隔离、留存与训练豁免，需核对隐私条款…；规则文件、提示词、提交信息与日志中都不应出现密钥、令牌或未脱敏的客户数据（记录 D01-new-027）。成本口径同步记录：预算记录口径：Amp Free 档有限额度；Amp Ads 或付费档按用量…；若调用量或工时超出预算，先压缩上下文、换更小模型或缩小任务，而不是无上限重试（记录 D01-new-027）。
+8. **复盘与迁移。** 交付后在记录中写清「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的适用边界、围绕 Sourcegraph Amp 的定价、许可、数据条款… 的遗留项与下次复查日期，并把有效做法回写到团队模板与检查清单。本页结论只适用于已核验的 2026-12 当前版本（基础事实核验）；升级后先做小样本回归，再更新页面中的事实、来源与适用版本（记录 D01-new-027）。把本页与相关模块页面互链，形成“问题→模板→验证→复盘”的闭环，供团队在处理「Sourcegraph Amp 的终端/IDE…」时直接复用而不是重新摸索（记录 D01-new-027）。
 
 ## 工具事实核验卡
 
@@ -53,13 +52,13 @@ sources:
 | 可用平台与模型 | CLI（macOS/Linux）与 VS Code 扩展；支持多模型路由；企业可与 Sourcegraph 代码搜索集成。（D01-new-027） |
 | CLI/配置命令或快捷键实例 | `npm i -g @sourcegraph/amp；amp "任务"；amp --thread 继续会话；在 VS Code 中打开 Amp 侧栏；amp usage 查看用量。`（D01-new-027） |
 | 权限/沙箱能力 | Agent 默认对命令和文件修改请求审批；可配置权限模式与工具白名单；企业需审查代码搜索范围与凭据访问。（D01-new-027） |
-| 补充事实与适用版本 | 强调代码库级检索与线程协作，支持共享 thread 供团队查看推理与 diff；适合大型 monorepo 与跨仓理解任务。 适用版本：2026-12 当前版本（D01-new-027） |
+| 补充事实与适用版本 | 强调代码库级检索与线程协作，支持共享 thread 供团队查看推理与 diff；适合大型 monorepo 与跨仓理解任务。适用版本：2026-12 当前版本（D01-new-027） |
 | 官方来源 URL 与核验日期 | [Amp 文档](https://ampcode.com/manual)；[Sourcegraph](https://sourcegraph.com/)；核验日期：2026-12-16（核验日期 2026-12-16；价格、配额与模型清单属易变信息，以官网当前结算/发布页为准。）（D01-new-027） |
 
 ## 模板与命令示例
 
 ```bash
-# 工具事实卡核验脚本（D01 R02-027；核验日期：2026-12-16）
+# 工具事实卡核验脚本（D01 ；核验日期：2026-12-16）
 # 对象：Sourcegraph Amp（终端/IDE 编码代理 / Sourcegraph）
 # 适用版本：2026-12 当前版本
 npm i -g @sourcegraph/amp；amp "任务"；amp --thread 继续会话；在 VS Code 中打开 Amp 侧栏；amp usage 查看用量。
@@ -70,7 +69,7 @@ npm i -g @sourcegraph/amp；amp "任务"；amp --thread 继续会话；在 VS Co
 ```
 
 - 以上命令/模板针对 Sourcegraph Amp（终端/IDE 编码代理 ·…；运行前替换为你的实际路径、设备名、模型版本与端口（记录 D01-new-027）。
-- 执行顺序建议（记录 D01-new-027）：先核对 Amp 文档 的版本/章节，再运行 `npm i -g @sourcegraph/amp` 保存原始输出，最后对照清单归档。
+- 执行顺序建议（记录 D01-new-027）：先核对 Amp 文档的版本/章节，再运行 `npm i -g @sourcegraph/amp` 保存原始输出，最后对照清单归档。
 - 若结果涉及寄存器、引脚、电气参数或工具价格许可，必须回到官方来源二次核对并记录核验日期 2026-12-16（记录 D01-new-027）。
 
 ## 核验对照表
@@ -78,7 +77,7 @@ npm i -g @sourcegraph/amp；amp "任务"；amp --thread 继续会话；在 VS Co
 | 检查维度 | 「Sourcegraph Amp 2026 工具核验：订阅…」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核 |
-| 事实来源 | 是否标注 Amp 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核 |
+| 事实来源 | 是否标注 Amp 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核 |
 | 执行复现 | `npm i -g @sourcegraph/amp` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核 |
 | 风险样例 | 是否覆盖 Agent 默认对命令和文件修改请求审批… | 反例、日志或测试用例 | 通过 / 需复核 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 通过 / 需复核 |
@@ -94,17 +93,17 @@ npm i -g @sourcegraph/amp；amp "任务"；amp --thread 继续会话；在 VS Co
 ## 交付前检查清单
 
 - [ ] 已写明「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的范围、禁止项与完成定义
-- [ ] 已核对「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」所用 Amp 文档 的版本/日期并记录核验日期 2026-12-16
-- [ ] 已确认「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」关键参数 价格口径：Amp Free 档有限额度；Amp… 与 Sourcegraph Amp（终端/IDE 编码代理 · Sourcegraph） 实际版本一致
+- [ ] 已核对「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」所用 Amp 文档的版本/日期并记录核验日期 2026-12-16
+- [ ] 已确认「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」关键参数价格口径：Amp Free 档有限额度；Amp… 与 Sourcegraph Amp（终端/IDE 编码代理 · Sourcegraph） 实际版本一致
 - [ ] 已运行「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的 `npm i -g @sourcegraph/amp` 并保存输出、退出码或波形/日志证据
 - [ ] 已为「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的 Agent 默认对命令和文件修改请求审批… 准备失败注入或反例检查
 - [ ] 已确认「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」工具权限为最小授权、敏感数据已脱敏、未泄露密钥
 - [ ] 已记录「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」的人工耗时/调用次数等成本口径与未解决遗留项
-- [ ] 已将「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」与相关 R02 页面互链并在团队模板/记录中归档
+- [ ] 已将「Sourcegraph Amp 2026 工具核验：订阅/API、限制与 CLI 实操」与相关页面互链并在团队模板/记录中归档
 
 ## 延伸与互链
 
-- R02 配套深化页：[r02-deepen-027-sourcegraph-amp-cost-model.md](r02-deepen-027-sourcegraph-amp-cost-model.md)
+- 配套深化页：[r02-deepen-027-sourcegraph-amp-cost-model.md](r02-deepen-027-sourcegraph-amp-cost-model.md)
 - 同模块关联：[r02-020-replit-agent.md](r02-020-replit-agent.md)（记录 D01-new-027）
 - 跨模块阅读 D03：[r02-001-gpio-debounce-contract.md](../d03-spec-driven/r02-001-gpio-debounce-contract.md)（记录 D01-new-027）
 - 专栏入口：[index.mdx](../index.mdx)（记录 D01-new-027）
@@ -117,3 +116,7 @@ npm i -g @sourcegraph/amp；amp "任务"；amp --thread 继续会话；在 VS Co
 - Sourcegraph：[https://sourcegraph.com/](https://sourcegraph.com/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-027）
 - Claude Code 文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-027）
 - opencode 文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-027）
+
+---
+
+**上一篇**：[「Tabnine」实查：计费档位、数据条款与沙箱边界](./r02-026-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[选型核验：Augment Code 的价格、许可、上下文与平台能力](./r02-028-augment-code.md)

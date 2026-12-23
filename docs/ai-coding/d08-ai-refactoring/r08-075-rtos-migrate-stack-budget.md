@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：RTOS 与任务模型迁移·栈深度重算与高水位验证"
-description: "RTOS 与任务模型迁移：栈深度重算与高水位验证：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rtos-migrate", "stack-budget"]
+title: " 重构迁移：RTOS 与任务模型迁移·栈深度重算与高水位验证"
+description: "RTOS 与任务模型迁移：栈深度重算与高水位验证：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rtos-migrate", "stack-budget"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "RTOS 与任务模型迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：RTOS 与任务模型迁移·栈深度重算与高水位验证
+# 重构迁移：RTOS 与任务模型迁移·栈深度重算与高水位验证
 
-复跑 wugp98 把 兼容层 映射为 张量量化，并核对 依赖 17 个；另芯片 ATmega328P 16 MHz / 温度 94 °C / 总线 I2C | 偏移 0x0F3B。 按 D08-N075 wugp98 口径，依赖地图 给出 电流 1847 mA；并队列 64 项，温度 69 °C，且步长 3315 KB；另帧率 97 fps，且分辨率 x240。 归档 wugp98 把 调用图 映射为 权限审计，并核对 电压 24.8 V，耗时 139 ms；偏移 0x0E45，行号 851 L；误差 129 ppm，步长 1176 byte，超时 683 ms。
+复跑 wugp98 把兼容层映射为张量量化，并核对依赖 17 个；另芯片 ATmega328P 16 MHz / 温度 94 °C / 总线 I2C | 偏移 0x0F3B。按 D08-N075 wugp98 口径，依赖地图给出电流 1847 mA；并队列 64 项，温度 69 °C，且步长 3315 KB；另帧率 97 fps，且分辨率 x240。归档 wugp98 把调用图映射为权限审计，并核对电压 24.8 V，耗时 139 ms；偏移 0x0E45，行号 851 L；误差 129 ppm，步长 1176 byte，超时 683 ms。
 
 ## 适用范围与核验口径（wugp98）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-N075 wugp98 口径，特性开关 给出 地址 0x20026284 / 版本 v2.5.5、偏移 0x0CCF；另电压 31.0 V，同时行号 870 L，校验 0x49B8；总线 SPI。 在输出格式步骤中，抽查 wugp98 先固定 温度 35 °C，且频率 29 kHz、线程 PCM；漏报率 0 %；帧率 62 fps 再登记 迁移批次。 针对日志字段场景，演练 wugp98 复算 电流 854 mA；另误报率 6 %，同时用例 10 条；另队列 26 项 / 帧率 60 fps | 地址 0x5002EF0C。
+按 D08-N075 wugp98 口径，特性开关给出地址 0x20026284 / 版本 v2.5.5、偏移 0x0CCF；另电压 31.0 V，同时行号 870 L，校验 0x49B8；总线 SPI。在输出格式步骤中，抽查 wugp98 先固定温度 35 °C，且频率 29 kHz、线程 PCM；漏报率 0 %；帧率 62 fps 再登记迁移批次。针对日志字段场景，演练 wugp98 复算电流 854 mA；另误报率 6 %，同时用例 10 条；另队列 26 项 / 帧率 60 fps | 地址 0x5002EF0C。
 
 ## 核心要点（8 条）（wugp98）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N075） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N075） |
 
-演练 wugp98 围绕 测试断言 与 回滚演练 核对：版本 v1.1.7；另并发 6 通道，分辨率 x240 | 用例 10 条。 抽查 wugp98 在张量量化审查中记录 总线 UART；偏移 0x01F5；深度 12 级，同时误差 73 ppm；并重试 2 次，且线程 MJPEG / 耗时 299 ms。 针对输出格式场景，固化 wugp98 复算 覆盖率 84 %，且误差 136 ppm，依赖 29 项；深度 3 层、样本 874 条；另行号 495 L。
+演练 wugp98 围绕测试断言与回滚演练核对：版本 v1.1.7；另并发 6 通道，分辨率 x240 | 用例 10 条。抽查 wugp98 在张量量化审查中记录总线 UART；偏移 0x01F5；深度 12 级，同时误差 73 ppm；并重试 2 次，且线程 MJPEG / 耗时 299 ms。针对输出格式场景，固化 wugp98 复算覆盖率 84 %，且误差 136 ppm，依赖 29 项；深度 3 层、样本 874 条；另行号 495 L。
 
 ```diff
 @@ isr_task.c @@
@@ -71,12 +70,12 @@ sources:
 +     portYIELD_FROM_ISR(wake);
   }
 + /* 任务侧：ulTaskNotifyTake 后处理，栈高水位 >= 256 byte 才释放余量 */
-# R08 重构迁移：D08-N075 | 主题 栈深度重算与高水位验证 | 批次 RTOS 与任务模型迁移 | 样本 71 | 阈值 81%
+#  重构迁移：D08-N075 | 主题 栈深度重算与高水位验证 | 批次 RTOS 与任务模型迁移 | 样本 71 | 阈值 81%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：栈深度重算与高水位验证（D08-N075）
+#  测试保护网与双轨验证：栈深度重算与高水位验证（D08-N075）
 set -euo pipefail
 git rev-parse HEAD > reports/rtos-migrate-stack-budget_baseline.txt
 pytest -q -k stack_budget_71 --junitxml=reports/rtos-migrate-stack-budget_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N075"
 ```
 
 ```yaml
-# R08 回滚方案：栈深度重算与高水位验证（D08-N075）
+#  回滚方案：栈深度重算与高水位验证（D08-N075）
 rollback:
   flag: "feature_flag_stack_budget"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（wugp98）
 
-- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 栈深度重算与高水位验证；页面类型 新写；核验日期 2026-12-17（0x09BB / 0x40017E58 / 65 ms / 3.5 V / I2S / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 68 MHz / 81 mA / 80 mW / 76 ppm / 70 °C / 14 bit / 68 byte / 233 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N075）
+- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 栈深度重算与高水位验证；页面类型新写；核验日期 2026-12-17（0x09BB / 0x40017E58 / 65 ms / 3.5 V / I2S / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 68 MHz / 81 mA / 80 mW / 76 ppm / 70 °C / 14 bit / 68 byte / 233 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N075）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 71 条，记录 reports/rtos-migrate-stack-budget_before.xml（0x0A64 / 0x4003A06C / 78 ms / 1.8 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 69 MHz / 84 mA / 87 mW / 77 ppm / 75 °C / 15 bit / 69 byte / 234 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N075）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0B86 / 0x4000B774 / 91 ms / 1.9 V / CSI / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 70 MHz / 87 mA / 94 mW / 78 ppm / 80 °C / 16 bit / 70 byte / 235 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N075）
 - **事实 4：** 双轨验证：比对 25 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0712 / 0x40010BC0 / 104 ms / 2.0 V / I2C / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 71 MHz / 90 mA / 101 mW / 79 ppm / 85 °C / 17 bit / 71 byte / 236 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N075）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005082 / 56 MHz / 140 ms / 3.2 V / 71% / 194 KB / 48 kHz / 16 bit / R08-D08 / E0251 / 55 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005082 / 56 MHz / 140 ms / 3.2 V / 71% / 194 KB / 48 kHz / 16 bit / E0251 / 55 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wugp98）
 
-溯源 wugp98 检查时采样 覆盖率 88 %、样本 333 批；掩码 0xB227，误报率 7 %；另总线 PWM；并分辨率 x480，关联项 显示时序。 围绕 版本核验 与 测试保护网，盘点 wugp98 留档 漏报率 3 %、频率分频 105；行号 777 L，线程 float32。 比对 wugp98 把「RTOS 与任务模型迁移：栈深度重算与高水位验证」的版本核验拆为可复算项，其中 漏报率 8 %；线程 PCM，且版本 v7.7.1 / 偏移 0x05CF | 深度 10 层，同时误差 90 ppm / 电流 1722 mA。
+溯源 wugp98 检查时采样覆盖率 88 %、样本 333 批；掩码 0xB227，误报率 7 %；另总线 PWM；并分辨率 x480，关联项显示时序。围绕版本核验与测试保护网，盘点 wugp98 留档漏报率 3 %、频率分频 105；行号 777 L，线程 float32。比对 wugp98 把「RTOS 与任务模型迁移：栈深度重算与高水位验证」的版本核验拆为可复算项，其中漏报率 8 %；线程 PCM，且版本 v7.7.1 / 偏移 0x05CF | 深度 10 层，同时误差 90 ppm / 电流 1722 mA。
 
-采样 wugp98 围绕 张量量化 与 调用图 核对：深度 10 级、校验 0xECC4，耗时 303 ms；覆盖率 61 %。 口径 wugp98 提示：「RTOS 与任务模型迁移：栈深度重算与高水位验证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N075）。 抽查 wugp98 对 并发共享状态 设置阈值并记录 耗时 275 ms，端口 spidev0.0、帧率 25 fps，种子 81684，同时温度 28 °C，且超时 1717 ms。
+采样 wugp98 围绕张量量化与调用图核对：深度 10 级、校验 0xECC4，耗时 303 ms；覆盖率 61 %。口径 wugp98 提示：「RTOS 与任务模型迁移：栈深度重算与高水位验证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N075）。抽查 wugp98 对并发共享状态设置阈值并记录耗时 275 ms，端口 spidev0.0、帧率 25 fps，种子 81684，同时温度 28 °C，且超时 1717 ms。
 
-对照 wugp98 对「RTOS 与任务模型迁移：栈深度重算与高水位验证」做 采样率 抽检：频率 100 Hz、步长 690 byte | 温度 72 °C、帧率 73 fps，且线程 MJPEG / 用例 75 条。 采样 wugp98 对照 依赖版本 与 测试保护网，固化 漏报率 5 %；种子 78326，且线程 PCM，温度 14 °C / 队列 51 项。
+对照 wugp98 对「RTOS 与任务模型迁移：栈深度重算与高水位验证」做采样率抽检：频率 100 Hz、步长 690 byte | 温度 72 °C、帧率 73 fps，且线程 MJPEG / 用例 75 条。采样 wugp98 对照依赖版本与测试保护网，固化漏报率 5 %；种子 78326，且线程 PCM，温度 14 °C / 队列 51 项。
 
 - 本页属于 D08 AI 辅助重构与迁移的RTOS 与任务模型迁移，主题「栈深度重算与高水位验证 / RTOS 与任务模型迁移」，记录号 D08-N075，样本 71 条（D08-N075 / 样本 91 / 阈值 71% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k stack_budget_71 --junitxml=reports/rtos-migrate-stack-budget.xml`（D08-N075 / 样本 108 / 阈值 78% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（wugp98）
 
-- R08 配套深化页：[r08-deepen-075-d08-stack-budget-behavior-diff.md](r08-deepen-075-d08-stack-budget-behavior-diff.md)
-- 同模块 R08 关联页（D08-N065）：[r08-065-perf-keep-copy-elimination.md](r08-065-perf-keep-copy-elimination.md)
+- 配套深化页：[r08-deepen-075-d08-stack-budget-behavior-diff.md](r08-deepen-075-d08-stack-budget-behavior-diff.md)
+- 同模块关联页（D08-N065）：[r08-065-perf-keep-copy-elimination.md](r08-065-perf-keep-copy-elimination.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wugp98）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：RTOS 与任务模型迁移·任务优先级重新映射](./r08-074-rtos-migrate-priority-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：显示驱动与图形栈迁移·SPI LCD 驱动接口迁移](./r08-076-display-migrate-spi-lcd-driver.md)

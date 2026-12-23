@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 错误码速查表：低功耗无法唤醒/电流偏高（ESP32-S3-WROOM-1 N16R8 · R02-006）"
-description: "ESP32-S3 错误码速查表：低功耗无法唤醒/电流偏高；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 错误码速查表：低功耗无法唤醒/电流偏高（ESP32-S3-WROOM-1 N16R8）"
+description: "ESP32-S3 错误码速查表：低功耗无法唤醒/电流偏高；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-s3"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-s3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-WROOM-1 N16R8 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 错误码速查表：低功耗无法唤醒/电流偏高（ESP32-S3-WROOM-1 N16R8 · R02-006）
+# ESP32-S3 错误码速查表：低功耗无法唤醒/电流偏高（ESP32-S3-WROOM-1 N16R8）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 
 1. **错误域与排查总览 · 低功耗无法唤醒/电流偏高**：ESP32-S3（ESP32-S3-WROOM-1 N16R8）在 ESP-IDF v5.5.x 下排查「低功耗无法唤醒/电流偏高」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本表以 E (xxx) gptimer: gptimer_new_timer: no free timer 与 ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 为入口，结合本页版本手册定位。
 2. **典型错误与触发条件（低功耗无法唤醒/电流偏高）**：E (xxx) gptimer: gptimer_new_timer: no free timer；E (xxx) task_wdt: Task watchdog got triggered。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
-3. **低功耗无法唤醒/电流偏高｜根因定位（寄存器与状态）**：记录与复现时保留 ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 与 E (xxx) ledc: ledc_set_duty: channel not configured 的设定是否与目标系列匹配；GPIO_PINn_REG（INT_ENA/WAKEUP）、TIMG_T1CONFIG_REG 与 TWDT 任务看门狗 标志位需回读；排查外设时钟/复位、引脚复用与启动设定。
+3. **低功耗无法唤醒/电流偏高｜根因定位（寄存器与状态）**：记录与复现时保留 ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 与 E (xxx) ledc: ledc_set_duty: channel not configured 的设定是否与目标系列匹配；GPIO_PINn_REG（INT_ENA/WAKEUP）、TIMG_T1CONFIG_REG 与 TWDT 任务看门狗标志位需回读；排查外设时钟/复位、引脚复用与启动设定。
 4. **低功耗无法唤醒/电流偏高 / 定位命令与日志**：idf.py --version；idf.py set-target esp32s3；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **修复步骤（按顺序） · 低功耗无法唤醒/电流偏高**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设定方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **中断相关错误边界（低功耗无法唤醒/电流偏高）**：GPIO 中断矩阵 + 双核 Xtensa 中断分发（PRO/APP CPU）；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,23 +46,23 @@ sources:
 8. **低功耗无法唤醒/电流偏高 / 低功耗/看门狗/复位错误边界**：支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；唤醒失败查验唤醒源设置与标志清除，电流偏高复核未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发排查清单 · 低功耗无法唤醒/电流偏高**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 idf.py build 的构建产物与日志用于比对。
 10. **与其他错误区分（低功耗无法唤醒/电流偏高）**：勿把「低功耗无法唤醒/电流偏高」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； SDK/芯片升级后重新复验 E (xxx) task_wdt: Task watchdog got triggered 是否仍存在、idf.py -p /dev/ttyACM0 flash monitor 工具参数是否变化，并对比修改前后寄存器读值。
+11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；SDK/芯片升级后重新复验 E (xxx) task_wdt: Task watchdog got triggered 是否仍存在、idf.py -p /dev/ttyACM0 flash monitor 工具参数是否变化，并对比修改前后寄存器读值。
 12. **低功耗无法唤醒/电流偏高 / 来源与核验边界**：核验日期 2026-12-16；参照 Espressif ESP32-S3 Series Datasheet v1.9 Pin Definitions 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| E (xxx) gptimer: gptimer_new_timer: no free timer | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 GPIO_PINn_REG（INT_ENA/WAKEUP） 与日志；TWDT 任务看门狗 | 先复核时钟/复位；参考 idf.py --version |
-| E (xxx) task_wdt: Task watchdog got triggered | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 IO_MUX_GPIOx_REG 与日志；RTC WDT | 回读状态寄存器；参考 idf.py set-target esp32s3 |
-| E (xxx) usb_serial_jtag: 未启用 USB Serial/JTAG 驱动 | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 RTC_GPIO_OUT/ENABLE/STATUS 与日志；LP_GPIO 唤醒中断 | 比对引脚复用；参考 idf.py build |
-| ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 GPIO_ENABLE_REG 与日志；GPIO_INTR_ANYEDGE | 清标志后重测；参考 idf.py -p /dev/ttyACM0 flash monitor |
-| E (xxx) gpio: Output is not enabled | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 GPIO_OUT_REG 与日志；GPIO_INTR_POSEDGE | 对照勘误表；参考 esptool.py --chip esp32s3 chip_id |
+| E (xxx) gptimer: gptimer_new_timer: no free timer | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 GPIO_PINn_REG（INT_ENA/WAKEUP） 与日志；TWDT 任务看门狗 | 先复核时钟/复位；参考 idf.py --version |
+| E (xxx) task_wdt: Task watchdog got triggered | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 IO_MUX_GPIOx_REG 与日志；RTC WDT | 回读状态寄存器；参考 idf.py set-target esp32s3 |
+| E (xxx) usb_serial_jtag: 未启用 USB Serial/JTAG 驱动 | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 RTC_GPIO_OUT/ENABLE/STATUS 与日志；LP_GPIO 唤醒中断 | 比对引脚复用；参考 idf.py build |
+| ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 GPIO_ENABLE_REG 与日志；GPIO_INTR_ANYEDGE | 清标志后重测；参考 idf.py -p /dev/ttyACM0 flash monitor |
+| E (xxx) gpio: Output is not enabled | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 GPIO_OUT_REG 与日志；GPIO_INTR_POSEDGE | 对照勘误表；参考 esptool.py --chip esp32s3 chip_id |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-WROOM-1 N16R8 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-WROOM-1 N16R8 · 
 // 主题: 低功耗无法唤醒/电流偏高 | 焦点: ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -83,7 +81,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3-WROOM-1 N16R8 的「低功耗无法唤醒/电流偏高」查验清单查验 ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 与 E (xxx) ledc: ledc_set_duty: channel not configured，防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3-WROOM-1 N16R8 的「低功耗无法唤醒/电流偏高」查验清单查验 ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 与 E (xxx) ledc: ledc_set_duty: channel not configured，防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,21 +95,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「低功耗无法唤醒/电流偏高」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-S3-WROOM-1 N16R8）：围绕「低功耗无法唤醒/电流偏高」在 ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 上搭建最小测试，记录 `idf.py --version` 的输出，并复核 `GPIO_IN_REG` 的读回值。
-- 任务 B：以 E (xxx) ledc: ledc_set_duty: channel not configured 作交叉排查，对照 `LP_TIMER 相关寄存器（按 TRM）` 与 `GPIO_INTR_NEGEDGE` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 E (xxx) ledc: ledc_set_duty: channel not configured 作交叉排查，对照 `LP_TIMER 相关寄存器（按 TRM）` 与 `GPIO_INTR_NEGEDGE` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: rmt_new_tx_channel: no free channels」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3-WROOM-1 N16R8｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-WROOM-1 N16R8｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1 N16R8
+#  复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1 N16R8
 # 主题: 低功耗无法唤醒/电流偏高 | 焦点: ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash）
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
 xtensa-esp32s3-elf-gdb build/app.elf
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-esp32-s3-error-007.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s3-error-007.md)
+
+---
+
+**上一篇**：[ESP32-S3 错误码速查表：时钟/波特率偏差（ESP32-S3-WROOM-1U](./r02-esp32-s3-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 错误码速查表：看门狗复位循环（ESP32-S3-DevKitC-1](./r02-esp32-s3-error-007.md)

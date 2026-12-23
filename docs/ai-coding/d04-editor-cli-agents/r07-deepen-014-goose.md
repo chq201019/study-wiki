@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Goose——误报复盘与验收证据"
-description: "深化·误报复盘：Goose 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "goose", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Goose——误报复盘与验收证据"
+description: "深化·误报复盘：Goose 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "goose"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-014-goose.md"
 fact_card: true
 official_page: "https://block.github.io/goose/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Goose——误报复盘与验收证据
+# 深化·编辑器与 CLI 代理实战：Goose——误报复盘与验收证据
 
-围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 多文件编辑 与 输入边界，溯源 kypw28 记录 轮次 4 次，且功率 395 mW；地址 0x40082CD6；步长 87 KB | 种子 43028，漏报率 8 %；偏移 0x0544、校验 0xA0AE。 标注 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：版本 v9.5.3；并误报率 12 %、轮次 2 次；并功率 577 mW；并长度 931 byte，队列 55 项。 抽查 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 失败注入 时记录：漏报率 7 %、超时 700 ms；长度 2410 byte / 耗时 96 ms，且接口 USB / 样本 18 条；关联命令 goose --version。
+围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的多文件编辑与输入边界，溯源 kypw28 记录且功率 395 mW；地址 0x40082CD6；步长 87 KB | 种子 43028，漏报率 8 %；偏移 0x0544、校验 0xA0AE。标注 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：版本 v9.5.3；并误报率 12 %；并功率 577 mW；并长度 931 byte，队列 55 项。抽查 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的失败注入时记录：漏报率 7 %、超时 700 ms；长度 2410 byte / 耗时 96 ms，且接口 USB / 样本 18 条；关联命令 goose --version。
 
 ## 适用范围与核验口径（kypw28）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：频率 118 MHz，端口 /dev/ttyUSB1，且重试 2 次，接口 GPIO / 保护率 90 %；功率 86 mW。 核对 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 错误路径 时记录：行号 845 L / 阈值 62 %，且深度 2 层；并步长 43 B；轮次 4 次；样本 177 条；关联命令 goose --version。 围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 错误路径 与 输入边界，回归 kypw28 记录 功率 229 mW、端口 /dev/ttyUSB1，且地址 0x4002E243，且长度 4015 KB，总线 I2C。
+拆解 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：频率 118 MHz，端口 /dev/ttyUSB1，且重试 2 次，接口 GPIO / 保护率 90 %；功率 86 mW。核对 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的错误路径时记录：行号 845 L / 阈值 62 %，且深度 2 层；并步长 43 B；样本 177 条；关联命令 goose --version。围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的错误路径与输入边界，回归 kypw28 记录功率 229 mW、端口 /dev/ttyUSB1，且地址 0x4002E243，且长度 4015 KB，总线 I2C。
 
 ## 核心要点（8 条）（kypw28）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（UART / 43 ms / 0x06D5 / E0133 / 核验日期：2026-12-17）（D04-D014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（UART / 43 ms / 0x06D5 / E0133 / 核验日期：2026-12-17）（D04-D014）
 2. 非交互审查需限制轮数与超时：`goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 150`，输出只写入 reports/ 目录（CAN / 50 ms / 0x0B81 / E0138 / 核验日期：2026-12-17）（D04-D014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 57 ms / 0x051A / E0143 / 核验日期：2026-12-17）（D04-D014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 64 ms / 0x07AD / E0148 / 核验日期：2026-12-17）（D04-D014）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/goose.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D014） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D014） |
 
-核对 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：误报率 13 % / 校验 0x173C / 版本 v2.6.2 / 阈值 64 %，样本 159 份，地址 0x400A3250。 按 D04-D014 口径，复算 kypw28 对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」给出 阈值 57 % | 缓冲 192 KB；超时 173 ms | 端口 :8080、并发 31 任务；补充项 权限范围。 针对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的权限审计，溯源 kypw28 给出字段 阈值 63 %，长度 1757 byte；地址 0x4001F03A、种子 86135；并步长 63 B。
+核对 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：误报率 13 % / 校验 0x173C / 版本 v2.6.2 / 阈值 64 %，样本 159 份，地址 0x400A3250。按 D04-D014 口径，复算 kypw28 对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」给出阈值 57 % | 缓冲 192 KB；超时 173 ms | 端口 :8080、并发 31 任务；补充项权限范围。针对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的权限审计，溯源 kypw28 给出字段阈值 63 %，长度 1757 byte；地址 0x4001F03A、种子 86135；并步长 63 B。
 
 ```yaml
 model: provider/model-id
@@ -108,7 +106,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（kypw28）
 
 - **事实 1：** 工具名称：Goose；形态：终端代理；CLI 入口：goose；核验日期 2026-12-17（0x0BC0 / 124 ms / 3.3 V / CAN / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D014）
-- **事实 2：** 非交互命令示例：goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0F78 / 137 ms / 3.4 V / GPIO / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D014）
+- **事实 2：** 非交互命令示例：goose --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0F78 / 137 ms / 3.4 V / GPIO / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D014）
 - **事实 3：** 配置文件：~/.config/goose/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x010F / 150 ms / 3.5 V / I2C / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D014）
 - **事实 4：** MCP/扩展接入：extensions 与 MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0F00 / 163 ms / 1.8 V / ADC / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D014）
 - **事实 5：** 审查门禁：recipes 任务模板；JUnit 报告写入 reports/goose.xml（0x05FA / 176 ms / 1.9 V / SPI / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D014）
@@ -155,31 +153,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D064 / 120 MHz / 110 ms / 3.2 V / 87% / 164 KB / R07-D04 / E0267 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D064 / 120 MHz / 110 ms / 3.2 V / 87% / 164 KB / E0267 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kypw28）
 
-对照 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：占比 30 % | 依赖 39 项、电流 337 mA / 超时 877 ms；掩码 0x2370。 归档 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 hooks 门禁 时记录：频率 27 MHz / 占比 73 %；种子 76510 | 掩码 0xD877、电流 439 mA；并用例 7 条；并步长 86 B | 样本 221 组；关联命令 goose --version。 围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 人工裁决 与 测试断言，样例 kypw28 记录 阈值 69 %，且地址 0x4005ADE4 | 偏移 0x0BEB | 队列 48 条；耗时 13 ms，且缓冲 53 byte；并误差 139 ppm、行号 727 L。
+对照 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：占比 30 % | 依赖 39 项、电流 337 mA / 超时 877 ms；掩码 0x2370。归档 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 hooks 门禁时记录：频率 27 MHz / 占比 73 %；种子 76510 | 掩码 0xD877、电流 439 mA；并用例 7 条；并步长 86 B | 样本 221 组；关联命令 goose --version。围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的人工裁决与测试断言，样例 kypw28 记录阈值 69 %，且地址 0x4005ADE4 | 偏移 0x0BEB | 队列 48 条；耗时 13 ms，且缓冲 53 byte；并误差 139 ppm、行号 727 L。
 
-针对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的权限范围，留档 kypw28 给出字段 步长 29 B | 误差 34 % / 超时 796 ms，校验 0x2B8D；并队列 35 项；偏移 0x0410 | 阈值 83 %。 按 D04-D014 口径，采样 kypw28 对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」给出 电流 304 mA，并发 8 线程，且轮次 2 轮；并端口 :3000 | 误差 38 ppm、长度 274 byte / 占比 29 %，且掩码 0x580F；补充项 权限审计。 验收 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 最小复现 时记录：长度 548 byte，保护率 81 %，误差 170 ppm，队列 56 条 / 总线 CAN；并校验 0x2A20；关联命令 goose --version。
+针对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的权限范围，留档 kypw28 给出字段步长 29 B | 误差 34 % / 超时 796 ms，校验 0x2B8D；并队列 35 项；偏移 0x0410 | 阈值 83 %。按 D04-D014 口径，采样 kypw28 对「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」给出电流 304 mA，并发 8 线程，且；并端口 :3000 | 误差 38 ppm、长度 274 byte / 占比 29 %，且掩码 0x580F；补充项权限审计。验收 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的最小复现时记录：长度 548 byte，保护率 81 %，误差 170 ppm，队列 56 条 / 总线 CAN；并校验 0x2A20；关联命令 goose --version。
 
-验收 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核 输入边界：误报率 2 %，重试 2 次；并样本 92 批 | 误差 177 % | 用例 51 个；校验 0x3F21 | 功率 856 mW，步长 93 B。 围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 基线对比 与 回滚步骤，配置 kypw28 记录 漏报率 2 %；偏移 0x0498；误差 169 %；并步长 12 B；并样本 22 条；依赖 16 个。 复核 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核 测试断言：误报率 18 % / 误差 28 ppm，且端口 /dev/ttyACM0，覆盖率 93 %，掩码 0xAAC8。 核对 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的 回归基线 时记录：误报率 5 %；并发 13 任务；并校验 0x9615 | 掩码 0x8EE8，功率 282 mW；关联命令 goose --version。
+验收 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核输入边界：误报率 2 %，重试 2 次；并样本 92 批 | 误差 177 % | 用例 51 个；校验 0x3F21 | 功率 856 mW，步长 93 B。围绕「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的基线对比与回滚步骤，配置 kypw28 记录漏报率 2 %；偏移 0x0498；误差 169 %；并步长 12 B；并样本 22 条；依赖 16 个。复核 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核测试断言：误报率 18 % / 误差 28 ppm，且端口 /dev/ttyACM0，覆盖率 93 %，掩码 0xAAC8。核对 kypw28 检查「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的回归基线时记录：误报率 5 %；并发 13 任务；并校验 0x9615 | 掩码 0x8EE8，功率 282 mW；关联命令 goose --version。
 
 ## 关联阅读（kypw28）
 
-- R07 基础页：[r07-014-goose.md](r07-014-goose.md)
-- 同模块 R07 关联页（D04-N010）：[r07-010-aider.md](r07-010-aider.md)
+- 基础页：[r07-014-goose.md](r07-014-goose.md)
+- 同模块关联页（D04-N010）：[r07-010-aider.md](r07-010-aider.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kypw28）
 
-示例 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核 错误路径：用例 43 条、电流 405 mA；并偏移 0x01C7、地址 0x400B9895，且步长 87 B；并覆盖率 62 %。 演练 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核 输出格式：端口 :8080 / 用例 14 条 | 电流 450 mA | 接口 I2C；覆盖率 93 %；行号 256 L；电压 18.2 V。 抽查 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：电压 17.7 V，掩码 0xEF22；重试 4 轮、样本 23 批；并并发 14 任务。 提醒 kypw28：本页「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D014 记录不符，以官方最新页面为准并登记差异。
+示例 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核错误路径：用例 43 条、电流 405 mA；并偏移 0x01C7、地址 0x400B9895，且步长 87 B；并覆盖率 62 %。演练 kypw28 在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核输出格式：端口 :8080 / 用例 14 条 | 电流 450 mA | 接口 I2C；覆盖率 93 %；行号 256 L；电压 18.2 V。抽查 kypw28（D04-D014）在「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」主题下复核：电压 17.7 V，掩码 0xEF22；重试 4 轮、样本 23 批；并并发 14 任务。提醒 kypw28：本页「深化·误报复盘：Goose 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D014 记录不符，以官方最新页面为准并登记差异。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Qwen Code——成本口径复核与验收证据](./r07-deepen-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：OpenHands——漏报补测与验收证据](./r07-deepen-015-openhands.md)

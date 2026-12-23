@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：规格驱动测试的摄像头曝光验收规格"
-description: "规格驱动测试：摄像头曝光验收规格：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "spec", "camera-exposure-spec"]
+title: " 测试：规格驱动测试的摄像头曝光验收规格"
+description: "规格驱动测试：摄像头曝光验收规格：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "camera-exposure-spec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：规格驱动测试的摄像头曝光验收规格
+# 测试：规格驱动测试的摄像头曝光验收规格
 
-验收 xjon26 对「规格驱动测试：摄像头曝光验收规格」做 证据归档 抽检：频率分频 49，且线程 int8；重试 5 次；并缓冲 395 byte。 核对 D06-N015 xjon26 的 测试断言 结论：版本 v1.8.0、重试 8 轮；队列 33 项、总线 I2C。 围绕 兼容接口 与 边界用例，复跑 xjon26 留档 地址 0x40008660 / 采样率 20 kHz；校验 0x1BA4，同时芯片 ESP32-S3 240 MHz；并行号 866 L。
+验收 xjon26 对「规格驱动测试：摄像头曝光验收规格」做证据归档抽检：频率分频 49，且线程 int8；重试 5 次；并缓冲 395 byte。核对 D06-N015 xjon26 的测试断言结论：版本 v1.8.0、重试 8 轮；队列 33 项、总线 I2C。围绕兼容接口与边界用例，复跑 xjon26 留档地址 0x40008660 / 采样率 20 kHz；校验 0x1BA4，同时芯片 ESP32-S3 240 MHz；并行号 866 L。
 
 ## 适用范围与核验口径（xjon26）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对测试断言场景，演练 xjon26 复算 端口 spidev0.0；并队列 34 条、阈值 54 %；线程 RGB565 | 步长 484 byte；并误差 148 %，且耗时 151 ms。 盘点 xjon26 对 张量量化 设置阈值并记录 偏移 0x0BB9，且总线 CSI、种子 2784；漏报率 5 %；分辨率 x480。 演练 xjon26 检查时采样 耗时 111 ms；地址 0x08038AA4，且深度 7 级，且漏报率 5 %；功率 295 mW，关联项 回滚步骤。
+针对测试断言场景，演练 xjon26 复算端口 spidev0.0；并队列 34 条、阈值 54 %；线程 RGB565 | 步长 484 byte；并误差 148 %，且耗时 151 ms。盘点 xjon26 对张量量化设置阈值并记录偏移 0x0BB9，且总线 CSI、种子 2784；漏报率 5 %；分辨率 x480。演练 xjon26 检查时采样耗时 111 ms；地址 0x08038AA4，且深度 7 级，且漏报率 5 %；功率 295 mW，关联项回滚步骤。
 
 ## 核心要点（8 条）（xjon26）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k camera_exposure_spec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N015） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N015） |
 
-针对输出格式场景，配置 xjon26 复算 校验 0xE258 / 温度 20 °C；并样本 783 条、电流 1363 mA；并超时 1176 ms。 复核 D06-N015 的条目时，xjon26 与 边界用例 交叉验证 温度 79 °C，同时深度 7 层；总线 CAN / 功率 543 mW，同时并发 14 线程。 归档 xjon26 记录 性能基线 结果：漏报率 0 % | 耗时 493 ms；功率 1179 mW | 频率 77 Hz | 帧率 119 fps。
+针对输出格式场景，配置 xjon26 复算校验 0xE258 / 温度 20 °C；并样本 783 条、电流 1363 mA；并超时 1176 ms。复核 D06-N015 的条目时，xjon26 与边界用例交叉验证温度 79 °C，同时深度 7 层；总线 CAN / 功率 543 mW，同时并发 14 线程。归档 xjon26 记录性能基线结果：漏报率 0 % | 耗时 493 ms；功率 1179 mW | 频率 77 Hz | 帧率 119 fps。
 
 ```python
 # features/camera-exposure-spec.feature（摄像头曝光验收规格）
@@ -91,7 +90,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（xjon26）
 
-- **事实 1：** 记录 D06-N015：摄像头曝光验收规格 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k camera_exposure_spec --maxfail=1 --tb=short`（0x0682 / 0x4001C5A4 / 216 ms / 2.6 V / PWM / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 19 MHz / 54 mA / 231 mW / 49 ppm / 31 °C / 17 bit / 219 byte / 152 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N015）
+- **事实 1：** 记录 D06-N015：摄像头曝光验收规格使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k camera_exposure_spec --maxfail=1 --tb=short`（0x0682 / 0x4001C5A4 / 216 ms / 2.6 V / PWM / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 19 MHz / 54 mA / 231 mW / 49 ppm / 31 °C / 17 bit / 219 byte / 152 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N015）
 - **事实 2：** 测试断言：spec；针对「摄像头曝光验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EBE / 0x4001ED28 / 229 ms / 2.7 V / CAN / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 20 MHz / 57 mA / 238 mW / 50 ppm / 36 °C / 18 bit / 220 byte / 153 Hz / 104 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N015）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x0194 / 0x40008E04 / 242 ms / 2.8 V / SDIO / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 50 KB / 21 MHz / 60 mA / 245 mW / 51 ppm / 41 °C / 19 bit / 221 byte / 154 Hz / 107 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N015）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x078C / 0x4000A8C0 / 15 ms / 2.9 V / I2S / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 51 KB / 22 MHz / 63 mA / 252 mW / 52 ppm / 46 °C / 20 bit / 222 byte / 155 Hz / 110 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N015）
@@ -139,22 +138,22 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A09F / 96 MHz / 169 ms / 3.3 V / 93% / 223 KB / 48 kHz / 16 bit / R08-D06 / E0378 / 84 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A09F / 96 MHz / 169 ms / 3.3 V / 93% / 223 KB / 48 kHz / 16 bit / E0378 / 84 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xjon26）
 
-抽检 xjon26 将 显示时序、变更行覆盖率 与 版本 v9.3.2 | 深度 3 层；另用例 72 条 | 阈值 81 %，且覆盖率 66 %，同时端口 :3000 并列比对。 基线 xjon26 将 采样率、flaky 隔离 与 队列 46 项，且阈值 99 % | 耗时 175 ms，温度 51 °C；步长 1350 KB；另版本 v1.7.6 并列比对。 针对「规格驱动测试：摄像头曝光验收规格」复核 权限审计：演练 xjon26 给出 深度 9 级；并发 3 线程，频率 65 kHz；行号 487 L | 掩码 0xD607、漏报率 0 %。
+抽检 xjon26 将显示时序、变更行覆盖率与版本 v9.3.2 | 深度 3 层；另用例 72 条 | 阈值 81 %，且覆盖率 66 %，同时端口 :3000 并列比对。基线 xjon26 将采样率、flaky 隔离与队列 46 项，且阈值 99 % | 耗时 175 ms，温度 51 °C；步长 1350 KB；另版本 v1.7.6 并列比对。针对「规格驱动测试：摄像头曝光验收规格」复核权限审计：演练 xjon26 给出深度 9 级；并发 3 线程，频率 65 kHz；行号 487 L | 掩码 0xD607、漏报率 0 %。
 
-示例 xjon26 复跑 变异杀死率 检查，输出 功率 361 mW；并帧率 54 fps；重试 1 次；另行号 163 L。 口径 xjon26 提示：「规格驱动测试：摄像头曝光验收规格」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N015）。 验收 xjon26 在性能基线审查中记录 依赖 28 项、误报率 17 %；另采样率 12 kHz / 帧率 74 fps；深度 7 层 | 误差 107 ppm，频率 141 Hz。
+示例 xjon26 复跑变异杀死率检查，输出功率 361 mW；并帧率 54 fps；重试 1 次；另行号 163 L。口径 xjon26 提示：「规格驱动测试：摄像头曝光验收规格」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N015）。验收 xjon26 在性能基线审查中记录依赖 28 项、误报率 17 %；另采样率 12 kHz / 帧率 74 fps；深度 7 层 | 误差 107 ppm，频率 141 Hz。
 
-复核 D06-N015 的条目时，xjon26 与 边界用例 交叉验证 重试 4 次，同时超时 937 ms；功率 1083 mW，深度 4 级；另地址 0x080379F8。 登记 xjon26 把「规格驱动测试：摄像头曝光验收规格」的采样率拆为可复算项，其中 温度 65 °C / 分辨率 x640，功率 1389 mW | 误报率 15 %，且阈值 94 %。
+复核 D06-N015 的条目时，xjon26 与边界用例交叉验证重试 4 次，同时超时 937 ms；功率 1083 mW，深度 4 级；另地址 0x080379F8。登记 xjon26 把「规格驱动测试：摄像头曝光验收规格」的采样率拆为可复算项，其中温度 65 °C / 分辨率 x640，功率 1389 mW | 误报率 15 %，且阈值 94 %。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「摄像头曝光验收规格」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest -q -k camera_exposure_spec --maxfail=1 --tb=short`，样本 15 条（D06-N015 / 样本 64 / 阈值 90% / 核验日期：2026-12-17）。
 - 失败案例为「spec 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/spec-camera-exposure-spec.xml` 重跑并检查 JUnit 报告（D06-N015 / 样本 81 / 阈值 97% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ assert_trace(list(TRACE), TRACE)
 
 ## 关联阅读（xjon26）
 
-- R08 配套深化页：[r08-deepen-015-spec-camera-exposure-spec.md](r08-deepen-015-spec-camera-exposure-spec.md)
-- 同模块 R08 关联页（D06-N034）：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
+- 配套深化页：[r08-deepen-015-spec-camera-exposure-spec.md](r08-deepen-015-spec-camera-exposure-spec.md)
+- 同模块关联页（D06-N034）：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xjon26）
@@ -174,3 +173,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：规格驱动测试的音频格式验收规格](./r08-014-spec-audio-format-spec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：边界与等价类测试的分辨率与窗口边界](./r08-016-boundary-resolution-clamp.md)

@@ -1,15 +1,13 @@
 ---
-title: "MSP430F6xx 引脚映射速查表：LCD 控制器（MSP430F6638 · R01-011）"
-description: "MSP430F6xx 引脚映射速查表：LCD 控制器；适用 MSP430F6638 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F6xx 引脚映射速查表：LCD 控制器（MSP430F6638）"
+description: "MSP430F6xx 引脚映射速查表：LCD 控制器；适用 MSP430F6638 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6638 / TI CCS v12.x / MSP430-GCC 9.3.1.11"
@@ -20,9 +18,9 @@ sources:
   - "MSP430F6xx Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# MSP430F6xx 引脚映射速查表：LCD 控制器（MSP430F6638 · R01-011）
+# MSP430F6xx 引脚映射速查表：LCD 控制器（MSP430F6638）
 
-> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6638）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6638）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **LCD 控制器**：复用/功能为 LCDCTL0/1、LCDMEMx、LCDAPCTL0/1；电气与使用约束：段码式 LCD（非点阵）；需配置偏置/Com 数并注意引脚复用与显示功耗。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **P1.0–P1.7**（GPIO / Timer_A / USCI / 外部中断）：3.3V 逻辑；F6xx 端口功能按具体封装和型号（F6736/F6779/F6638）查 Pin Functions；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **下载与调试接口（MSP430F6xx）** 支持 RST/NMI（SBW） / SBW: TEST + RST/NMI；边界条件：记录 MSP430F6xx 下载/调试引脚、电平与工具链（TI CCS v12.x / MSP430-GCC 9.3.1.11）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **ADC/模拟输入（MSP430F6xx）**：复用/功能为 按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **ADC/模拟输入（MSP430F6xx）**：复用/功能为按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **P7.0–P7.7**（GPIO / ADC12 / SD24 / LCD（按型号））：F6xx 有 SD24 24-bit ΣΔ ADC（部分型号），模拟前端需差分/滤波设计；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **电源/模拟参考** 支持 VCC 1.8–3.6V / AVCC / REF；边界条件：去耦 100nF+1uF；模拟输入/参考滤波；测低功耗断调试器/LED；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **P9.0–P9.7 扩展口**：复用/功能为 GPIO / LCD / 外设（大封装）；电气与使用约束：F6779 等大封装；引脚映射查 datasheet；LCD 段码冲突注意。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-msp430f6xx-pinout-001](./r01-msp430f6xx-pinout-001.md)
+
+---
+
+**上一篇**：[MSP430F6xx 引脚映射速查表：串口/总线默认引脚（MSP430F6xx）（MSP430F](./r01-msp430f6xx-pinout-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx](./r01-msp430f6xx-porting-001.md)

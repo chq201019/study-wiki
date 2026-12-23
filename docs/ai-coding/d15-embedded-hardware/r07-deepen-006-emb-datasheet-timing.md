@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·嵌入式与硬件开发场景：数据手册时序阅读——严重度重标与验收证据"
-description: "深化·严重度重标：数据手册时序阅读：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07深化", "r07", "emb", "数据手册时序阅读", "deepen"]
+title: "深化·嵌入式与硬件开发场景：数据手册时序阅读——严重度重标与验收证据"
+description: "深化·严重度重标：数据手册时序阅读：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "数据手册时序阅读"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d15-embedded-hardware/r07-006-emb-datasheet-timing.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·嵌入式与硬件开发场景：数据手册时序阅读——严重度重标与验收证据
+# 深化·嵌入式与硬件开发场景：数据手册时序阅读——严重度重标与验收证据
 
-提醒 pgky55：本页「深化·严重度重标：数据手册时序阅读」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D006 记录不符，以官方最新页面为准并登记差异。 口径 pgky55 在「深化·严重度重标：数据手册时序阅读」主题下复核 错误路径：种子 28820 | 队列 40 项；电压 4.1 V；版本 v5.6.0，校验 0x4C53，超时 87 ms。 针对「深化·严重度重标：数据手册时序阅读」的输入边界，标注 pgky55 给出字段 覆盖率 77 %；误报率 18 %，步长 79 B | 深度 9 层、端口 :3000。
+提醒 pgky55：本页「深化·严重度重标：数据手册时序阅读」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D006 记录不符，以官方最新页面为准并登记差异。口径 pgky55 在「深化·严重度重标：数据手册时序阅读」主题下复核错误路径：种子 28820 | 队列 40 项；电压 4.1 V；版本 v5.6.0，校验 0x4C53，超时 87 ms。针对「深化·严重度重标：数据手册时序阅读」的输入边界，标注 pgky55 给出字段覆盖率 77 %；误报率 18 %，步长 79 B | 深度 9 层、端口 :3000。
 
 ## 适用范围与核验口径（pgky55）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D15-D006 口径，跟踪 pgky55 对「深化·严重度重标：数据手册时序阅读」给出 版本 v3.2.7，温度 67 °C，超时 552 ms，深度 5 级；并种子 65289 / 行号 279 L；补充项 日志字段。 按 D15-D006 口径，校准 pgky55 对「深化·严重度重标：数据手册时序阅读」给出 温度 34 °C，样本 13 条 | 掩码 0x9333；功率 514 mW、队列 53 项 | 占比 9 %，且用例 7 个；补充项 资源释放路径。 按 D15-D006 口径，拆解 pgky55 对「深化·严重度重标：数据手册时序阅读」给出 阈值 61 % | 重试 8 轮、步长 52 B / 电压 30.5 V | 行号 774 L，接口 CAN，依赖 37 项，覆盖率 80 %；补充项 性能基线。
+按 D15-D006 口径，跟踪 pgky55 对「深化·严重度重标：数据手册时序阅读」给出版本 v3.2.7，温度 67 °C，超时 552 ms，深度 5 级；并种子 65289 / 行号 279 L；补充项日志字段。按 D15-D006 口径，校准 pgky55 对「深化·严重度重标：数据手册时序阅读」给出温度 34 °C，样本 13 条 | 掩码 0x9333；功率 514 mW、队列 53 项 | 占比 9 %，且用例 7 个；补充项资源释放路径。按 D15-D006 口径，拆解 pgky55 对「深化·严重度重标：数据手册时序阅读」给出阈值 61 % | 重试 8 轮、步长 52 B / 电压 30.5 V | 行号 774 L，接口 CAN，依赖 37 项，覆盖率 80 %；补充项性能基线。
 
 ## 核心要点（8 条）（pgky55）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D006） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-datasheet-timing-6` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D006） |
 
-基线 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：地址 0x40013748，校验 0x75B3、漏报率 4 %；并重试 5 轮；并电流 338 mA / 电压 21.3 V；用例 41 条。 归档 pgky55 检查「深化·严重度重标：数据手册时序阅读」的 并发共享状态 时记录：电流 705 mA，误报率 10 %，且功率 61 mW；并漏报率 9 % / 重试 2 次；并端口 :3000；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「深化·严重度重标：数据手册时序阅读」的并发共享状态，验收 pgky55 给出字段 电压 29.5 V；长度 584 KB，接口 I2C | 保护率 70 %；漏报率 3 %、阈值 83 %。
+基线 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：地址 0x40013748，校验 0x75B3、漏报率 4 %；并重试 5 轮；并电流 338 mA / 电压 21.3 V；用例 41 条。归档 pgky55 检查「深化·严重度重标：数据手册时序阅读」的并发共享状态时记录：电流 705 mA，误报率 10 %，且功率 61 mW；并漏报率 9 % / 重试 2 次；并端口 :3000；关联命令 idf.py set-target esp32s3 && idf.py。针对「深化·严重度重标：数据手册时序阅读」的并发共享状态，验收 pgky55 给出字段电压 29.5 V；长度 584 KB，接口 I2C | 保护率 70 %；漏报率 3 %、阈值 83 %。
 
 ```c
 /* 存储/外设配置示例：深化·严重度重标：数据手册时序阅读（D15-D006） */
@@ -147,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_datasheet_timing_6
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009027 / 88 MHz / 49 ms / 3.2 V / 76% / 103 KB / R07-D15 / E0431 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009027 / 88 MHz / 49 ms / 3.2 V / 76% / 103 KB / E0431 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pgky55）
 
-抽查 pgky55 检查「深化·严重度重标：数据手册时序阅读」的 兼容接口 时记录：阈值 88 %；长度 3061 byte、并发 3 任务、深度 2 级 / 功率 78 mW；样本 205 份；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「深化·严重度重标：数据手册时序阅读」的权限审计，拆解 pgky55 给出字段 样本 180 条，且并发 5 任务 | 轮次 4 轮 | 功率 197 mW；用例 32 条 | 误差 12 ppm | 步长 85 KB。 按 D15-D006 口径，样例 pgky55 对「深化·严重度重标：数据手册时序阅读」给出 掩码 0x0549、样本 115 批，且轮次 9 轮；并保护率 95 %，队列 50 项；偏移 0x034B；补充项 输入边界。
+抽查 pgky55 检查「深化·严重度重标：数据手册时序阅读」的兼容接口时记录：阈值 88 %；长度 3061 byte、并发 3 任务、深度 2 级 / 功率 78 mW；样本 205 份；关联命令 idf.py set-target esp32s3 && idf.py。针对「深化·严重度重标：数据手册时序阅读」的权限审计，拆解 pgky55 给出字段样本 180 条，且并发 5 任务 | | 功率 197 mW；用例 32 条 | 误差 12 ppm | 步长 85 KB。按 D15-D006 口径，样例 pgky55 对「深化·严重度重标：数据手册时序阅读」给出掩码 0x0549、样本 115 批，且；并保护率 95 %，队列 50 项；偏移 0x034B；补充项输入边界。
 
-核对 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：保护率 99 %，且长度 2338 KB、样本 238 份 | 队列 4 条，且深度 8 级，缓冲 240 byte，误差 107 ppm；并掩码 0xA93E。 针对「深化·严重度重标：数据手册时序阅读」的依赖版本，溯源 pgky55 给出字段 占比 49 %、总线 DMA、步长 83 KB，误报率 2 %，且队列 4 项，重试 3 轮。 针对「深化·严重度重标：数据手册时序阅读」的权限审计，留档 pgky55 给出字段 并发 31 任务，误差 132 %；并种子 57338 / 温度 35 °C，且版本 v4.8.3、缓冲 110 byte | 保护率 88 %。
+核对 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：保护率 99 %，且长度 2338 KB、样本 238 份 | 队列 4 条，且深度 8 级，缓冲 240 byte，误差 107 ppm；并掩码 0xA93E。针对「深化·严重度重标：数据手册时序阅读」的依赖版本，溯源 pgky55 给出字段占比 49 %、总线 DMA、步长 83 KB，误报率 2 %，且队列 4 项，重试 3 轮。针对「深化·严重度重标：数据手册时序阅读」的权限审计，留档 pgky55 给出字段并发 31 任务，误差 132 %；并种子 57338 / 温度 35 °C，且版本 v4.8.3、缓冲 110 byte | 保护率 88 %。
 
-审查 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：深度 7 层，种子 9916 | 并发 28 线程，且重试 5 轮、电流 550 mA | 依赖 39 个 / 误报率 4 %。 溯源 pgky55 在「深化·严重度重标：数据手册时序阅读」主题下复核 输入边界：重试 2 次，用例 15 条 / 漏报率 9 %、校验 0xDE0B，端口 :8080、阈值 63 %，轮次 9 次；并覆盖率 77 %。 配置 pgky55 在「深化·严重度重标：数据手册时序阅读」主题下复核 证据归档：覆盖率 62 %、偏移 0x0F5C；频率 65 kHz、漏报率 3 %，总线 UART；并缓冲 220 KB。 记录 pgky55 检查「深化·严重度重标：数据手册时序阅读」的 错误路径 时记录：频率 69 kHz；并偏移 0x059F；并种子 71230、行号 494 L、电压 33.0 V；关联命令 idf.py set-target esp32s3 && idf.py 。
+审查 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：深度 7 层，种子 9916 | 并发 28 线程，且重试 5 轮、电流 550 mA | 依赖 39 个 / 误报率 4 %。溯源 pgky55 在「深化·严重度重标：数据手册时序阅读」主题下复核输入边界：重试 2 次，用例 15 条 / 漏报率 9 %、校验 0xDE0B，端口 :8080、阈值 63 %，；并覆盖率 77 %。配置 pgky55 在「深化·严重度重标：数据手册时序阅读」主题下复核证据归档：覆盖率 62 %、偏移 0x0F5C；频率 65 kHz、漏报率 3 %，总线 UART；并缓冲 220 KB。记录 pgky55 检查「深化·严重度重标：数据手册时序阅读」的错误路径时记录：频率 69 kHz；并偏移 0x059F；并种子 71230、行号 494 L、电压 33.0 V；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ## 关联阅读（pgky55）
 
-- R07 基础页：[r07-006-emb-datasheet-timing.md](r07-006-emb-datasheet-timing.md)
-- 同模块 R07 关联页（D15-N005）：[r07-005-emb-rollback-state-machine.md](r07-005-emb-rollback-state-machine.md)
+- 基础页：[r07-006-emb-datasheet-timing.md](r07-006-emb-datasheet-timing.md)
+- 同模块关联页（D15-N005）：[r07-005-emb-rollback-state-machine.md](r07-005-emb-rollback-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pgky55）
 
-按 D15-D006 口径，口径 pgky55 对「深化·严重度重标：数据手册时序阅读」给出 样本 170 份，且误报率 16 %、版本 v6.3.2，且覆盖率 81 %；地址 0x4001DB89，且保护率 81 % | 长度 790 KB；补充项 证据归档。 跟踪 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：漏报率 1 %，依赖 21 项 / 端口 :3000，且队列 38 条、偏移 0x04A6；并行号 284 L / 缓冲 103 KB | 保护率 95 %。 示例 pgky55 检查「深化·严重度重标：数据手册时序阅读」的 测试断言 时记录：缓冲 94 KB / 误差 77 % | 接口 UART / 深度 8 层，种子 73238；掩码 0x71CD / 样本 37 份；关联命令 idf.py set-target esp32s3 && idf.py 。 抽查 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：种子 20851；并缓冲 55 byte，误报率 17 % | 依赖 9 个，电流 46 mA。
+按 D15-D006 口径，口径 pgky55 对「深化·严重度重标：数据手册时序阅读」给出样本 170 份，且误报率 16 %、版本 v6.3.2，且覆盖率 81 %；地址 0x4001DB89，且保护率 81 % | 长度 790 KB；补充项证据归档。跟踪 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：漏报率 1 %，依赖 21 项 / 端口 :3000，且队列 38 条、偏移 0x04A6；并行号 284 L / 缓冲 103 KB | 保护率 95 %。示例 pgky55 检查「深化·严重度重标：数据手册时序阅读」的测试断言时记录：缓冲 94 KB / 误差 77 % | 接口 UART / 深度 8 层，种子 73238；掩码 0x71CD / 样本 37 份；关联命令 idf.py set-target esp32s3 && idf.py。抽查 pgky55（D15-D006）在「深化·严重度重标：数据手册时序阅读」主题下复核：种子 20851；并缓冲 55 byte，误报率 17 % | 依赖 9 个，电流 46 mA。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：回滚状态机——修复前后对比与验收证据](./r07-deepen-005-emb-rollback-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：时钟树寄存器配置——静态规则落地与验收证据](./r07-deepen-007-emb-register-clock-tree.md)

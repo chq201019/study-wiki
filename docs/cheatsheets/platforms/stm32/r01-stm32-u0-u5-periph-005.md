@@ -1,15 +1,13 @@
 ---
-title: "STM32U0/U5 外设/寄存器速查表：DAC（按型号）（STM32U031C8T6 · R01-005）"
-description: "STM32U0/U5 外设/寄存器速查表：DAC（按型号）；适用 STM32U031C8T6 与 STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32U0/U5 外设/寄存器速查表：DAC（按型号）（STM32U031C8T6）"
+description: "STM32U0/U5 外设/寄存器速查表：DAC（按型号）；适用 STM32U031C8T6 与 STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32U0/U5 / STM32U031C8T6 / STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0"
@@ -20,9 +18,9 @@ sources:
   - "STM32U0/U5 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32U0/U5 外设/寄存器速查表：DAC（按型号）（STM32U031C8T6 · R01-005）
+# STM32U0/U5 外设/寄存器速查表：DAC（按型号）（STM32U031C8T6）
 
-> **适用型号/版本**：STM32U0/U5（代表型号：STM32U031C8T6）｜ **SDK/工具链**：STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32U0/U5（代表型号：STM32U031C8T6）｜ **SDK/工具链**：STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32U0/U5 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32U0/U5 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-u0-u5-periph-001](./r01-stm32-u0-u5-periph-001.md)
+
+---
+
+**上一篇**：[STM32U0/U5 外设/寄存器速查表：GPIO 复用与电气（STM32U599NJH6](./r01-stm32-u0-u5-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32U0/U5 外设/寄存器速查表：RTC / 备份域（STM32U083RCT6 · R](./r01-stm32-u0-u5-periph-006.md)

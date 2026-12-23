@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：评测回归门禁——R06 失败案例、复现验证与清单"
-description: "评测回归门禁：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "regression", "deepen"]
+title: "深化：评测与持续改进：评测回归门禁—— 失败案例、复现验证与清单"
+description: "评测回归门禁：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "regression"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-007-regression-gate.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "HumanEval 仓库 · https://github.com/openai/human-eval · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：评测回归门禁——R06 失败案例、复现验证与清单
+# 评测与持续改进：评测回归门禁—— 失败案例、复现验证与清单
 
-核对 ozlg87：重试 4 次，电流 32 mA，掩码 0x3EBA，样本 21 组，校验 0x5ADE。 验收 ozlg87：电压 3.4 V，功率 396 mW，步长 39 B，电流 264 mA，掩码 0xE7DD；主题 评测回归门禁。 验收 ozlg87：功率 303 mW；阈值 59 %；校验 0x44E9；电流 424 mA；掩码 0xE7DD。
+核对 ozlg87：重试 4 次，电流 32 mA，掩码 0x3EBA，样本 21 组，校验 0x5ADE。验收 ozlg87：电压 3.4 V，功率 396 mW，步长 39 B，电流 264 mA，掩码 0xE7DD；主题评测回归门禁。验收 ozlg87：功率 303 mW；阈值 59 %；校验 0x44E9；电流 424 mA；掩码 0xE7DD。
 
 ## 适用范围与核验口径（rbmrse）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ozlg87：样本 59 条；校验 0x5B37；电压 3.5 V；掩码 0xCBB2。 基线 ozlg87：重试 3 次、总线 I2C、样本 60 份、阈值 55 %、步长 12 KB、功率 734 mW。 记录 ozlg87：时钟 201 MHz；校验 0x5B37；电压 2.2 V；频率 562 kHz；掩码 0xE7DD。
+口径 ozlg87：样本 59 条；校验 0x5B37；电压 3.5 V；掩码 0xCBB2。基线 ozlg87：重试 3 次、总线 I2C、样本 60 份、阈值 55 %、步长 12 KB、功率 734 mW。记录 ozlg87：时钟 201 MHz；校验 0x5B37；电压 2.2 V；频率 562 kHz；掩码 0xE7DD。
 
 ## 核心要点（8 条）（rbmrse）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-007） |
 | `promptfoo eval -c eval_regression-gate.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-007） |
 
-口径 ozlg87：电压 3.6 V，阈值 85 %，超时 59 ms，时钟 43 MHz，重试 7 轮，掩码 0x6239。 跟踪 ozlg87：校验 0xE593、超时 538 ms、电压 2.6 V、温度 36 °C、总线 PWM、电流 573 mA。 核对 ozlg87：时钟 34 MHz，电压 2.5 V，电流 52 mA，掩码 0xCBB2，温度 93 °C。
+口径 ozlg87：电压 3.6 V，阈值 85 %，超时 59 ms，时钟 43 MHz，重试 7 轮，掩码 0x6239。跟踪 ozlg87：校验 0xE593、超时 538 ms、电压 2.6 V、温度 36 °C、总线 PWM、电流 573 mA。核对 ozlg87：时钟 34 MHz，电压 2.5 V，电流 52 mA，掩码 0xCBB2，温度 93 °C。
 
 ```yaml
 # 评测配置：评测回归门禁（D19-deepen-007）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030AB / 40 MHz / 181 ms / 3.4 V / 73% / 235 KB / R06-D19 / E0708 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030AB / 40 MHz / 181 ms / 3.4 V / 73% / 235 KB / E0708 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rbmrse）
 
-配置 ozlg87：掩码 0x123B，温度 81 °C，步长 50 KB，校验 0xF347，接口 UART，时钟 203 MHz。 归档 ozlg87：总线 DMA；温度 58 °C；校验 0x44E9；样本 66 条；电压 2.9 V。 配置 ozlg87：样本 30 份，温度 28 °C，接口 GPIO，掩码 0xCBB2，重试 2 次；命令 promptfoo eval -c eval.yaml。
+配置 ozlg87：掩码 0x123B，温度 81 °C，步长 50 KB，校验 0xF347，接口 UART，时钟 203 MHz。归档 ozlg87：总线 DMA；温度 58 °C；校验 0x44E9；样本 66 条；电压 2.9 V。配置 ozlg87：样本 30 份，温度 28 °C，接口 GPIO，掩码 0xCBB2，重试 2 次；命令 promptfoo eval -c eval.yaml。
 
-口径 ozlg87：时钟 39 MHz，电压 1.9 V，总线 GPIO，电流 666 mA，样本 79 份。 对照 ozlg87：温度 61 °C；总线 PWM；阈值 88 %；步长 51 KB；样本 114 条。 配置 ozlg87：步长 24 B、掩码 0xCEDC、电流 458 mA、频率 753 kHz。
+口径 ozlg87：时钟 39 MHz，电压 1.9 V，总线 GPIO，电流 666 mA，样本 79 份。对照 ozlg87：温度 61 °C；总线 PWM；阈值 88 %；步长 51 KB；样本 114 条。配置 ozlg87：步长 24 B、掩码 0xCEDC、电流 458 mA、频率 753 kHz。
 
-记录 ozlg87：时钟 144 MHz、步长 9 KB、电压 1.9 V、电流 808 mA、功率 510 mW。 验收 ozlg87：功率 425 mW，掩码 0xCEDC，电流 700 mA，偏移 0x0920，时钟 115 MHz。 验收 ozlg87：步长 12 B，电压 2.9 V，超时 296 ms，偏移 0x0920，频率 698 kHz，校验 0x5B05。 跟踪 ozlg87：温度 16 °C，时钟 214 MHz，功率 715 mW，偏移 0x0920。 口径 ozlg87：掩码 0x123B，电流 501 mA，重试 4 轮，样本 81 份，时钟 51 MHz。
+记录 ozlg87：时钟 144 MHz、步长 9 KB、电压 1.9 V、电流 808 mA、功率 510 mW。验收 ozlg87：功率 425 mW，掩码 0xCEDC，电流 700 mA，偏移 0x0920，时钟 115 MHz。验收 ozlg87：步长 12 B，电压 2.9 V，超时 296 ms，偏移 0x0920，频率 698 kHz，校验 0x5B05。跟踪 ozlg87：温度 16 °C，时钟 214 MHz，功率 715 mW，偏移 0x0920。口径 ozlg87：掩码 0x123B，电流 501 mA，重试 4 轮，样本 81 份，时钟 51 MHz。
 
 ## 关联阅读（rbmrse）
 
-- R06 基础页：[r06-007-regression-gate.md](r06-007-regression-gate.md)
-- 同模块 R06 关联页（D19-new-005）：[r06-005-coverage-eval.md](r06-005-coverage-eval.md)
+- 基础页：[r06-007-regression-gate.md](r06-007-regression-gate.md)
+- 同模块关联页（D19-new-005）：[r06-005-coverage-eval.md](r06-005-coverage-eval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rbmrse）
 
-口径 ozlg87：时钟 132 MHz，校验 0x5B37，重试 4 轮，温度 81 °C。 样例 ozlg87：掩码 0x123B，总线 I2C，接口 SPI，电流 891 mA，重试 6 次，校验 0x5B05。 复核 ozlg87：样本 77 组；功率 132 mW；步长 12 KB；温度 50 °C；电压 1.9 V。 对照 ozlg87：步长 51 KB，电压 3.3 V，校验 0x44E9，偏移 0x0920。 提醒 ozlg87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「评测回归门禁」记录不符以官方最新页面为准。 核对 ozlg87：记录 D19-deepen-007 的主题为「评测回归门禁」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+口径 ozlg87：时钟 132 MHz，校验 0x5B37，重试 4 轮，温度 81 °C。样例 ozlg87：掩码 0x123B，总线 I2C，接口 SPI，电流 891 mA，重试 6 次，校验 0x5B05。复核 ozlg87：样本 77 组；功率 132 mW；步长 12 KB；温度 50 °C；电压 1.9 V。对照 ozlg87：步长 51 KB，电压 3.3 V，校验 0x44E9，偏移 0x0920。提醒 ozlg87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「评测回归门禁」记录不符以官方最新页面为准。核对 ozlg87：记录 D19-deepen-007 的主题为「评测回归门禁」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SWE-bench 基准：[https://www.swebench.com/](https://www.swebench.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - HumanEval 仓库：[https://github.com/openai/human-eval](https://github.com/openai/human-eval)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：工具横向对比—— 失败案例、复现验证与清单](./r06-deepen-006-tool-comparison.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：指标看板—— 失败案例、复现验证与清单](./r06-deepen-008-metric-dashboard.md)

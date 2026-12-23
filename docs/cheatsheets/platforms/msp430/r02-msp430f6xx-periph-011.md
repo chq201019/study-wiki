@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 外设/寄存器速查表：中断优先级与向量表配置（MSP430F6736（100-pin） · R02-011）"
-description: "MSP430F6xx 外设/寄存器速查表：中断优先级与向量表配置；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 外设/寄存器速查表：中断优先级与向量表配置（MSP430F6736（100-pin））"
+description: "MSP430F6xx 外设/寄存器速查表：中断优先级与向量表配置；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430f6xx"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736（100-pin） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 外设/寄存器速查表：中断优先级与向量表配置（MSP430F6736（100-pin） · R02-011）
+# MSP430F6xx 外设/寄存器速查表：中断优先级与向量表配置（MSP430F6736（100-pin））
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-011
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与向量表设定｜中断优先级与并发**：LCD_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **中断优先级与向量表设定 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 MSP430F6xx；WDT 复位（未喂狗） 是「中断优先级与向量表设定」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 中断优先级与向量表设置**：运用 msp430-objdump -d firmware.elf | grep -A12 SD24、mspdebug rf2500 'prog firmware.elf' 或调试器读回 UCSCTL0–12 与外设状态寄存器；结合 P6.0–P6.7（ADC12/SD24 输入/GPIO） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性比对（中断优先级与向量表设置）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） 等目标寄存器逐项复验。
+11. **迁移与兼容性比对（中断优先级与向量表设置）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） 等目标寄存器逐项复验。
 12. **中断优先级与向量表设定｜来源与边界说明**：核验日期 2026-12-16；参照 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208 与 TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -58,14 +56,14 @@ sources:
 | LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） | GPIO 模式/数据（中断优先级与向量表设定） | UCSCTL0–12 | 写前查明时钟已使能；SD24B_VECTOR 标志需按手册清除 |
 | PMMCTL0/PMMCTL1 | 中断/复用设置（中断优先级与向量表设置） | UCSCTL0–12 | 写前校验时钟已使能；ADC12_VECTOR 标志需按手册清除 |
 | UCSCTL0–12 | 定时器/PWM（中断优先级与向量表设定） | UCSCTL0–12 | 写前核实时钟已使能；LCD_VECTOR 标志需按手册清除 |
-| WDTCTL | 低功耗/唤醒（中断优先级与向量表设定） | UCSCTL0–12 | 写前查明时钟已使能；USCI_A0/A1/B0 向量 标志需按手册清除 |
+| WDTCTL | 低功耗/唤醒（中断优先级与向量表设定） | UCSCTL0–12 | 写前查明时钟已使能；USCI_A0/A1/B0 向量标志需按手册清除 |
 | TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6 | 外设时钟/状态（中断优先级与向量表设置） | UCSCTL0–12 | 写前核实时钟已使能；RTC_A_VECTOR/RTC_C_VECTOR 标志需按手册清除 |
 | WDTCTL | 看门狗/复位（中断优先级与向量表设置） | UCSCTL0–12 | 写前校验时钟已使能；WDT_VECTOR 标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430F6xx · MSP430F6736（100-pin） · R02-011
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430F6xx · MSP430F6736（100-pin） · 
  * 主题: 中断优先级与向量表配置 | 焦点: UCSCTL0–12 */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -82,35 +80,35 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430F6xx 的「中断优先级与向量表设置」，先在实板或仿真中测试 UCSCTL0–12，再对照 P1DIR/P1OUT/P1IN/P1REN/P1SEL 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430F6xx 的「中断优先级与向量表设置」，先在实板或仿真中测试 UCSCTL0–12，再对照 P1DIR/P1OUT/P1IN/P1REN/P1SEL 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - WDT 复位（未喂狗）。
 - mspdebug 找不到器件（SBW/JTAG 接线/供电/跳线）。
 - LCD 段码显示异常（LCDCTL/LCDMEM 设定或 LCDCAP 电容/偏压错）。
-- 复现边界：R02-011 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「中断优先级与向量表设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-011）
+## 实作任务单
 
 - 任务 A（MSP430F6736（100-pin））：围绕「中断优先级与向量表设定」在 UCSCTL0–12 上搭建最小复验，记录 `msp430-objdump -d firmware.elf / grep -A12 SD24` 的输出，并查验 `LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx）` 的读回值。
-- 任务 B：以 P1DIR/P1OUT/P1IN/P1REN/P1SEL 作交叉查验，对照 `TA1CTL/TA1CCTL0–2/TA1CCR0–2` 与 `WDT_VECTOR` 查验周期、触发沿与标志清除，记录 R02-011 实测波形。
+- 任务 B：以 P1DIR/P1OUT/P1IN/P1REN/P1SEL 作交叉查验，对照 `TA1CTL/TA1CCTL0–2/TA1CCR0–2` 与 `WDT_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Timer_A7 通道错（CCR/OUTMOD 设置与引脚复用）」边界场景，按本篇定位步骤排查并用 `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-011｜核验人/日期：______。
+- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-011 复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
+#  复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
 # 主题: 中断优先级与向量表配置 | 焦点: UCSCTL0–12
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R02-011 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-011 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-msp430f6xx-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-periph-001.md)
+
+---
+
+**上一篇**：[MSP430F6xx 外设/寄存器速查表：DMA 与 Timer_A/B 触发联动（MSP430](./r02-msp430f6xx-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 引脚映射速查表：GPIO 输入输出与上下拉（MSP430F6736（100](./r02-msp430f6xx-pinout-001.md)

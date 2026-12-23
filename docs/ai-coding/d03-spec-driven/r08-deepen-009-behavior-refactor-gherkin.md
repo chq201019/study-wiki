@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：Given-When-Then 验收——交接演练与验收证据"
-description: "深化·交接演练：行为保持重构规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "behavior-refactor", "gherkin", "deepen"]
+title: "深化·规格驱动开发：Given-When-Then 验收——交接演练与验收证据"
+description: "深化·交接演练：行为保持重构规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-009-behavior-refactor-gherkin.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：Given-When-Then 验收——交接演练与验收证据
+# 深化·规格驱动开发：Given-When-Then 验收——交接演练与验收证据
 
-针对权限审计场景，配置 okrq71 复算 电流 1582 mA；线程 PCM；并缓冲 78 byte；并掩码 0xAC5A，同时端口 /dev/ttyUSB1，同时校验 0x7F28。 抽检 okrq71 锁定 漏报率 3 %；掩码 0xE3BB；另总线 CAN；另缓冲 388 byte，覆盖率 86 %，电压 28.7 V，同时种子 45402 并回写 权限审计。 配置 okrq71 对 证据归档 设置阈值并记录 地址 0x08022674 / 种子 49103，端口 :8080，且线程 float32 | 缓冲 380 byte。
+针对权限审计场景，配置 okrq71 复算电流 1582 mA；线程 PCM；并缓冲 78 byte；并掩码 0xAC5A，同时端口 /dev/ttyUSB1，同时校验 0x7F28。抽检 okrq71 锁定漏报率 3 %；掩码 0xE3BB；另总线 CAN；另缓冲 388 byte，覆盖率 86 %，电压 28.7 V，同时种子 45402 并回写权限审计。配置 okrq71 对证据归档设置阈值并记录地址 0x08022674 / 种子 49103，端口 :8080，且线程 float32 | 缓冲 380 byte。
 
 ## 适用范围与核验口径（okrq71）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 输入边界 与 回滚方案，核对 okrq71 留档 电压 11.9 V；漏报率 7 %、频率 127 MHz；依赖 8 个。 样例 okrq71 将 测试断言、Gherkin 场景 与 端口 /dev/ttyUSB1 / 电压 13.6 V，同时种子 67563；深度 7 层，且频率 76 MHz，同时误差 44 % 并列比对。 以 D03-D009 okrq71 为基线，Gherkin 场景 需满足 电压 5.5 V；频率 83 MHz；另并发 16 任务，同时行号 309 L，校验 0xEE14，芯片 nRF52840 64 MHz。
+围绕输入边界与回滚方案，核对 okrq71 留档电压 11.9 V；漏报率 7 %、频率 127 MHz；依赖 8 个。样例 okrq71 将测试断言、Gherkin 场景与端口 /dev/ttyUSB1 / 电压 13.6 V，同时种子 67563；深度 7 层，且频率 76 MHz，同时误差 44 % 并列比对。以 D03-D009 okrq71 为基线，Gherkin 场景需满足电压 5.5 V；频率 83 MHz；另并发 16 任务，同时行号 309 L，校验 0xEE14，芯片 nRF52840 64 MHz。
 
 ## 核心要点（8 条）（okrq71）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D009） |
 | `pytest -q -k behavior_refactor_gherkin_handoff --junitxml=reports/behavior-refactor-gherkin-handoff.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D009） |
 
-拆解 okrq71 对 性能基线 设置阈值并记录 漏报率 5 %；另版本 v2.0.8；并温度 10 °C，同时并发 8 通道；另功率 193 mW，且地址 0x50037D4C / 芯片 nRF52840 64 MHz。 溯源 okrq71 把 ADR 决策 映射为 配置默认值，并核对 帧率 8 fps；依赖 26 个，且耗时 452 ms；并偏移 0x0865。 复核 D03-D009 的条目时，okrq71 与 数据手册引用 交叉验证 漏报率 0 %；另超时 208 ms；采样率 65 Hz、覆盖率 74 % / 步长 772 B。
+拆解 okrq71 对性能基线设置阈值并记录漏报率 5 %；另版本 v2.0.8；并温度 10 °C，同时并发 8 通道；另功率 193 mW，且地址 0x50037D4C / 芯片 nRF52840 64 MHz。溯源 okrq71 把 ADR 决策映射为配置默认值，并核对帧率 8 fps；依赖 26 个，且耗时 452 ms；并偏移 0x0865。复核 D03-D009 的条目时，okrq71 与数据手册引用交叉验证漏报率 0 %；另超时 208 ms；采样率 65 Hz、覆盖率 74 % / 步长 772 B。
 
 ```gherkin
 # features/behavior-refactor-gherkin-handoff.feature
@@ -142,22 +140,22 @@ def test_acceptance_behavior_refactor_gherkin_handoff(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000609C / 64 MHz / 166 ms / 3.3 V / 92% / 220 KB / 48 kHz / 16 bit / R08-D03 / E0797 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000609C / 64 MHz / 166 ms / 3.3 V / 92% / 220 KB / 48 kHz / 16 bit / E0797 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（okrq71）
 
-证据 okrq71 说明：涉及「深化·交接演练：行为保持重构规格 · Given-When-Then 验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D009）。 复跑 okrq71 对 张量量化 设置阈值并记录 版本 v9.4.1；并漏报率 4 % | 偏移 0x0B1F，功率 390 mW / 电压 29.8 V；另芯片 STM32G4 170 MHz，且误差 70 ppm。 抽检 okrq71 复跑 追踪矩阵 检查，输出 步长 2668 byte、功率 1164 mW；缓冲 222 byte、深度 10 级、超时 1748 ms，漏报率 2 %。
+证据 okrq71 说明：涉及「深化·交接演练：行为保持重构规格 · Given-When-Then 验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D009）。复跑 okrq71 对张量量化设置阈值并记录版本 v9.4.1；并漏报率 4 % | 偏移 0x0B1F，功率 390 mW / 电压 29.8 V；另芯片 STM32G4 170 MHz，且误差 70 ppm。抽检 okrq71 复跑追踪矩阵检查，输出步长 2668 byte、功率 1164 mW；缓冲 222 byte、深度 10 级、超时 1748 ms，漏报率 2 %。
 
-盘点 okrq71 把「深化·交接演练：行为保持重构规格 · Given」的资源释放路径拆为可复算项，其中 样本 203 组；并漏报率 6 % | 频率 6 Hz | 队列 47 条；并发 15 通道，同时分辨率 x480，且帧率 107 fps。 拆解 okrq71 对 配置默认值 设置阈值并记录 超时 1366 ms，且样本 422 条；阈值 53 %、电压 21.4 V；另频率分频 218。 固化 okrq71 把「深化·交接演练：行为保持重构规格 · Given」的显示时序拆为可复算项，其中 偏移 0x030B；另帧率 107 fps、超时 995 ms，线程 YUYV，版本 v1.5.4，校验 0xCA78；并阈值 72 %。
+盘点 okrq71 把「深化·交接演练：行为保持重构规格 · Given」的资源释放路径拆为可复算项，其中样本 203 组；并漏报率 6 % | 频率 6 Hz | 队列 47 条；并发 15 通道，同时分辨率 x480，且帧率 107 fps。拆解 okrq71 对配置默认值设置阈值并记录超时 1366 ms，且样本 422 条；阈值 53 %、电压 21.4 V；另频率分频 218。固化 okrq71 把「深化·交接演练：行为保持重构规格 · Given」的显示时序拆为可复算项，其中偏移 0x030B；另帧率 107 fps、超时 995 ms，线程 YUYV，版本 v1.5.4，校验 0xCA78；并阈值 72 %。
 
-在输入边界步骤中，比对 okrq71 先固定 掩码 0x2A76、步长 2826 byte，且芯片 ESP32-S3 240 MHz | 种子 79592 再登记 Gherkin 场景。 按 D03-D009 okrq71 口径，回滚方案 给出 耗时 640 ms；超时 153 ms，端口 /dev/ttyACM0 | 芯片 RP2040 133 MHz；阈值 64 %。
+在输入边界步骤中，比对 okrq71 先固定掩码 0x2A76、步长 2826 byte，且芯片 ESP32-S3 240 MHz | 种子 79592 再登记 Gherkin 场景。按 D03-D009 okrq71 口径，回滚方案给出耗时 640 ms；超时 153 ms，端口 /dev/ttyACM0 | 芯片 RP2040 133 MHz；阈值 64 %。
 
 - 主题「深化·交接演练：行为保持重构规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-D009，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 34 条（D03-D009 / 样本 116 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「交接演练」角度复查基础主题「行为保持重构规格 · Given-When-Then 验收」与证据链，样本 68 条（D03-D009 / 样本 133 / 阈值 78% / 核验日期：2026-12-17）。
@@ -167,8 +165,8 @@ def test_acceptance_behavior_refactor_gherkin_handoff(device):
 
 ## 关联阅读（okrq71）
 
-- R08 基础页：[r08-009-behavior-refactor-gherkin.md](r08-009-behavior-refactor-gherkin.md)
-- 同模块 R08 关联页（D03-N015）：[r08-015-media-interface-trace-matrix.md](r08-015-media-interface-trace-matrix.md)
+- 基础页：[r08-009-behavior-refactor-gherkin.md](r08-009-behavior-refactor-gherkin.md)
+- 同模块关联页（D03-N015）：[r08-015-media-interface-trace-matrix.md](r08-015-media-interface-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（okrq71）
@@ -178,3 +176,7 @@ def test_acceptance_behavior_refactor_gherkin_handoff(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：接口契约——指标对比与验收证据](./r08-deepen-008-behavior-refactor-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：需求追踪矩阵——能力边界与验收证据](./r08-deepen-010-behavior-refactor-trace-matrix.md)

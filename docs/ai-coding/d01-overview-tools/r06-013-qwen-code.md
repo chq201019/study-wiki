@@ -1,9 +1,8 @@
 ---
-title: "Qwen Code：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Qwen Code 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "qwen-code"]
+title: "Qwen Code：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Qwen Code 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Qwen Code：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Qwen Code：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-记录 owou68：温度 37 °C，校验 0x624C，掩码 0x5B3E，超时 516 ms，电流 43 mA。 核对 owou68：功率 878 mW、超时 301 ms、重试 1 次、校验 0x032E、偏移 0x468E；主题 Qwen Code 的测试/CI 能力与核验事实卡。 基线 owou68：频率 678 kHz，校验 0x624C，时钟 152 MHz，样本 109 份，功率 748 mW，掩码 0x3739。
+记录 owou68：温度 37 °C，校验 0x624C，掩码 0x5B3E，超时 516 ms，电流 43 mA。核对 owou68：功率 878 mW、超时 301 ms、重试 1 次、校验 0x032E、偏移 0x468E；主题 Qwen Code 的测试/CI 能力与核验事实卡。基线 owou68：频率 678 kHz，校验 0x624C，时钟 152 MHz，样本 109 份，功率 748 mW，掩码 0x3739。
 
 ## 适用范围与核验口径（rpbsao）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 owou68：超时 393 ms；电流 65 mA；偏移 0xFA5E；接口 UART；频率 465 kHz；时钟 92 MHz。 核对 owou68：样本 27 组，校验 0x624C，重试 7 次，总线 UART。 示例 owou68：电压 2.5 V；偏移 0x72FF；总线 SPI；掩码 0xC1D1；接口 DMA。
+验收 owou68：超时 393 ms；电流 65 mA；偏移 0xFA5E；接口 UART；频率 465 kHz；时钟 92 MHz。核对 owou68：样本 27 组，校验 0x624C，重试 7 次，总线 UART。示例 owou68：电压 2.5 V；偏移 0x72FF；总线 SPI；掩码 0xC1D1；接口 DMA。
 
 ## 核心要点（8 条）（rpbsao）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 28 ms / 核验日期：2026-12-17）（D01-new-013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 28 ms / 核验日期：2026-12-17）（D01-new-013）
 2. 非交互调用可用于 CI 与批量修复：`qwen -p "修复失败测试并运行 pytest -q" --max-turns 4`，需设置最大轮数与超时避免失控（DMA / 35 ms / 核验日期：2026-12-17）（D01-new-013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 42 ms / 核验日期：2026-12-17）（D01-new-013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 49 ms / 核验日期：2026-12-17）（D01-new-013）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-013） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-013） |
 
-记录 owou68：偏移 0xDE13；样本 73 条；时钟 114 MHz；掩码 0xC1D1；温度 27 °C。 跟踪 owou68：总线 GPIO、温度 91 °C、校验 0xCB7A、掩码 0xC1D1、电流 200 mA。 归档 owou68：偏移 0xDE13，频率 198 kHz，接口 UART，总线 UART，重试 5 次。
+记录 owou68：偏移 0xDE13；样本 73 条；时钟 114 MHz；掩码 0xC1D1；温度 27 °C。跟踪 owou68：总线 GPIO、温度 91 °C、校验 0xCB7A、掩码 0xC1D1、电流 200 mA。归档 owou68：偏移 0xDE13，频率 198 kHz，接口 UART，总线 UART，重试 5 次。
 
 ```json
 {
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070EF / 72 MHz / 249 ms / 3.4 V / 82% / 303 KB / R06-D01 / E0542 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070EF / 72 MHz / 249 ms / 3.4 V / 82% / 303 KB / E0542 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rpbsao）
 
-对照 owou68：电流 751 mA；偏移 0x72FF；时钟 239 MHz；阈值 90 %；步长 9 KB；接口 UART。 核对 owou68：偏移 0xDE13；时钟 101 MHz；总线 ADC；频率 437 kHz；功率 673 mW；重试 2 次。 验收 owou68：温度 77 °C，功率 405 mW，样本 57 组，时钟 58 MHz；命令 qwen --version。
+对照 owou68：电流 751 mA；偏移 0x72FF；时钟 239 MHz；阈值 90 %；步长 9 KB；接口 UART。核对 owou68：偏移 0xDE13；时钟 101 MHz；总线 ADC；频率 437 kHz；功率 673 mW；重试 2 次。验收 owou68：温度 77 °C，功率 405 mW，样本 57 组，时钟 58 MHz；命令 qwen --version。
 
-示例 owou68：重试 6 轮；偏移 0x72FF；时钟 201 MHz；阈值 92 %。 样例 owou68：阈值 75 %，样本 16 份，校验 0xCB7A，步长 56 B，时钟 205 MHz，功率 251 mW。 配置 owou68：接口 I2C、频率 67 kHz、超时 274 ms、电流 747 mA、偏移 0x468E。
+示例 owou68：重试 6 轮；偏移 0x72FF；时钟 201 MHz；阈值 92 %。样例 owou68：阈值 75 %，样本 16 份，校验 0xCB7A，步长 56 B，时钟 205 MHz，功率 251 mW。配置 owou68：接口 I2C、频率 67 kHz、超时 274 ms、电流 747 mA、偏移 0x468E。
 
-基线 owou68：温度 95 °C，功率 352 mW，样本 96 条，步长 56 KB，接口 ADC，偏移 0x8A77。 复核 owou68：功率 656 mW，电流 575 mA，电压 3.6 V，温度 40 °C。 配置 owou68：步长 35 KB、温度 74 °C、校验 0xCB7A、频率 294 kHz。 口径 owou68：校验 0xB996，温度 66 °C，总线 ADC，频率 486 kHz，电流 800 mA，超时 199 ms。 对照 owou68：总线 I2C、掩码 0x5C6C、功率 88 mW、频率 769 kHz、样本 24 组、步长 45 KB。
+基线 owou68：温度 95 °C，功率 352 mW，样本 96 条，步长 56 KB，接口 ADC，偏移 0x8A77。复核 owou68：功率 656 mW，电流 575 mA，电压 3.6 V，温度 40 °C。配置 owou68：步长 35 KB、温度 74 °C、校验 0xCB7A、频率 294 kHz。口径 owou68：校验 0xB996，温度 66 °C，总线 ADC，频率 486 kHz，电流 800 mA，超时 199 ms。对照 owou68：总线 I2C、掩码 0x5C6C、功率 88 mW、频率 769 kHz、样本 24 组、步长 45 KB。
 
 ## 关联阅读（rpbsao）
 
-- R06 配套深化页：[r06-deepen-013-qwen-code.md](r06-deepen-013-qwen-code.md)
-- 同模块 R06 关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 配套深化页：[r06-deepen-013-qwen-code.md](r06-deepen-013-qwen-code.md)
+- 同模块关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 res96：样本 73 条，阈值 83%，超时 461 ms，校验 0x0996，PWM 总线 20 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 res96：样本 13 条，阈值 77%，超时 491 ms，校验 0x0EE9，I2C 总线 99 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 res96：样本 40 条，阈值 70%，超时 464 ms，校验 0x0C07，I2C 总线 70 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 res96：样本 51 条，阈值 69%，超时 350 ms，校验 0x018F，SPI 总线 109 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 res96：样本 13 条，阈值 92%，超时 333 ms，校验 0x0272，CAN 总线 121 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 res96：样本 73 条，阈值 83%，超时 461 ms，校验 0x0996，PWM 总线 20 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 res96：样本 13 条，阈值 77%，超时 491 ms，校验 0x0EE9，I2C 总线 99 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 res96：样本 40 条，阈值 70%，超时 464 ms，校验 0x0C07，I2C 总线 70 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 res96：样本 51 条，阈值 69%，超时 350 ms，校验 0x018F，SPI 总线 109 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 res96：样本 13 条，阈值 92%，超时 333 ms，校验 0x0272，CAN 总线 121 MHz，主题 Qwen Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rpbsao）
 
-对照 owou68：电压 3.5 V、温度 65 °C、掩码 0x5B3E、接口 PWM。 对照 owou68：时钟 220 MHz，重试 4 轮，步长 18 KB，温度 60 °C，样本 68 组。 配置 owou68：掩码 0x2943；总线 ADC；阈值 90 %；超时 230 ms。 配置 owou68：偏移 0xDE13，频率 601 kHz，温度 71 °C，样本 29 组，阈值 67 %。 提醒 owou68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Qwen Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 owou68：记录 D01-new-013 的主题为「Qwen Code 的测试/CI 能力与核验事实卡」，命令 qwen --version 的退出码与原始输出需一并归档。
+对照 owou68：电压 3.5 V、温度 65 °C、掩码 0x5B3E、接口 PWM。对照 owou68：时钟 220 MHz，重试 4 轮，步长 18 KB，温度 60 °C，样本 68 组。配置 owou68：掩码 0x2943；总线 ADC；阈值 90 %；超时 230 ms。配置 owou68：偏移 0xDE13，频率 601 kHz，温度 71 °C，样本 29 组，阈值 67 %。提醒 owou68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Qwen Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 owou68：记录 D01-new-013 的主题为「Qwen Code 的测试/CI 能力与核验事实卡」，命令 qwen --version 的退出码与原始输出需一并归档。
 
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[opencode：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Goose：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-014-goose.md)

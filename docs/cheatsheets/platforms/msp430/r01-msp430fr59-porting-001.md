@@ -1,15 +1,13 @@
 ---
-title: "MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP430FR5969 · R01-001）"
-description: "MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：GPIO 与引脚映射；适用 MSP430FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP430FR5969）"
+description: "MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：GPIO 与引脚映射；适用 MSP430FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5969 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP430FR5969 · R01-001）
+# MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP430FR5969）
 
-> **适用型号/版本**：MSP430FR59xx（代表型号：MSP430FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430FR59xx（代表型号：MSP430FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ mspdebug tilib "prog main.hex"
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-msp430fr59-porting-003](./r01-msp430fr59-porting-003.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 引脚映射速查表：DMA / 低功耗（MSP430FR5969 · R0](./r01-msp430fr59-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR5](./r01-msp430fr59-porting-002.md)

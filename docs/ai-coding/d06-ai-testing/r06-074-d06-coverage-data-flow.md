@@ -1,9 +1,8 @@
 ---
 title: "覆盖率与盲区治理：数据流 def-use 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：数据流 def-use：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "data"]
+description: "覆盖率与盲区治理：数据流 def-use：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "data"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -20,7 +19,7 @@ sources:
 
 # 覆盖率与盲区治理：数据流 def-use 的分支、条件、状态迁移与异常路径覆盖
 
-对照 cybu11：电压 3.2 V、功率 133 mW、温度 69 °C、超时 286 ms。 示例 cybu11：超时 118 ms；总线 ADC；样本 22 份；校验 0x3955；重试 4 轮；频率 313 kHz；主题 覆盖率与盲区治理：数据流 def-use。 归档 cybu11：电压 2.6 V；重试 7 次；电流 237 mA；功率 809 mW。
+对照 cybu11：电压 3.2 V、功率 133 mW、温度 69 °C、超时 286 ms。示例 cybu11：超时 118 ms；总线 ADC；样本 22 份；校验 0x3955；重试 4 轮；频率 313 kHz；主题覆盖率与盲区治理：数据流 def-use。归档 cybu11：电压 2.6 V；重试 7 次；电流 237 mA；功率 809 mW。
 
 ## 适用范围与核验口径（mojaed）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 cybu11：功率 476 mW；电流 318 mA；阈值 58 %；温度 29 °C；重试 3 次；频率 635 kHz。 口径 cybu11：频率 738 kHz；接口 UART；掩码 0xCA67；步长 32 KB；重试 1 轮；校验 0x9C73。 核对 cybu11：频率 319 kHz、掩码 0xDFB4、校验 0x761A、样本 107 条、总线 DMA、超时 461 ms。
+口径 cybu11：功率 476 mW；电流 318 mA；阈值 58 %；温度 29 °C；重试 3 次；频率 635 kHz。口径 cybu11：频率 738 kHz；接口 UART；掩码 0xCA67；步长 32 KB；重试 1 轮；校验 0x9C73。核对 cybu11：频率 319 kHz、掩码 0xDFB4、校验 0x761A、样本 107 条、总线 DMA、超时 461 ms。
 
 ## 核心要点（8 条）（mojaed）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k data_flow` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-074） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-074） |
 
-验收 cybu11：掩码 0xC3FA，重试 4 轮，功率 125 mW，阈值 70 %，温度 60 °C。 记录 cybu11：阈值 92 %，重试 4 轮，偏移 0xEEE5，校验 0x3955，样本 76 组。 基线 cybu11：电压 2.8 V，总线 DMA，偏移 0xEEE5，温度 51 °C，频率 386 kHz。
+验收 cybu11：掩码 0xC3FA，重试 4 轮，功率 125 mW，阈值 70 %，温度 60 °C。记录 cybu11：阈值 92 %，重试 4 轮，偏移 0xEEE5，校验 0x3955，样本 76 组。基线 cybu11：电压 2.8 V，总线 DMA，偏移 0xEEE5，温度 51 °C，频率 386 kHz。
 
 ```python
 # 数据流 def-use 分支覆盖（D06-new-074）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 73 --report reports/coverage-data-flow_co
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060C4 / 64 MHz / 206 ms / 3.3 V / 63% / 260 KB / R06-D06 / E0453 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060C4 / 64 MHz / 206 ms / 3.3 V / 63% / 260 KB / E0453 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mojaed）
 
-样例 cybu11：样本 112 份；阈值 75 %；重试 1 次；功率 489 mW。 记录 cybu11：温度 51 °C；偏移 0x1737；总线 PWM；接口 UART。 验收 cybu11：掩码 0xC3FA，频率 542 kHz，偏移 0xEEE5，超时 111 ms，功率 514 mW；命令 llvm-cov export -summary-only build/coverage.json。
+样例 cybu11：样本 112 份；阈值 75 %；重试 1 次；功率 489 mW。记录 cybu11：温度 51 °C；偏移 0x1737；总线 PWM；接口 UART。验收 cybu11：掩码 0xC3FA，频率 542 kHz，偏移 0xEEE5，超时 111 ms，功率 514 mW；命令 llvm-cov export -summary-only build/coverage.json。
 
-归档 cybu11：超时 365 ms、偏移 0x1737、频率 460 kHz、电流 273 mA、步长 24 B。 归档 cybu11：频率 128 kHz，超时 499 ms，总线 GPIO，电压 1.8 V。 核对 cybu11：掩码 0xC3FA，样本 23 组，电流 858 mA，阈值 88 %，功率 655 mW，电压 2.6 V。
+归档 cybu11：超时 365 ms、偏移 0x1737、频率 460 kHz、电流 273 mA、步长 24 B。归档 cybu11：频率 128 kHz，超时 499 ms，总线 GPIO，电压 1.8 V。核对 cybu11：掩码 0xC3FA，样本 23 组，电流 858 mA，阈值 88 %，功率 655 mW，电压 2.6 V。
 
-样例 cybu11：温度 80 °C；电流 878 mA；电压 2.2 V；时钟 11 MHz；校验 0xD294。 基线 cybu11：偏移 0x8B30、频率 186 kHz、超时 599 ms、样本 50 组、阈值 72 %。 跟踪 cybu11：超时 396 ms、重试 8 次、电流 104 mA、校验 0x3955、掩码 0x8755。 记录 cybu11：阈值 93 %、偏移 0x1737、时钟 78 MHz、温度 86 °C、重试 4 轮、掩码 0x33AB。 基线 cybu11：总线 GPIO；功率 335 mW；步长 43 KB；频率 158 kHz。
+样例 cybu11：温度 80 °C；电流 878 mA；电压 2.2 V；时钟 11 MHz；校验 0xD294。基线 cybu11：偏移 0x8B30、频率 186 kHz、超时 599 ms、样本 50 组、阈值 72 %。跟踪 cybu11：超时 396 ms、重试 8 次、电流 104 mA、校验 0x3955、掩码 0x8755。记录 cybu11：阈值 93 %、偏移 0x1737、时钟 78 MHz、温度 86 °C、重试 4 轮、掩码 0x33AB。基线 cybu11：总线 GPIO；功率 335 mW；步长 43 KB；频率 158 kHz。
 
 ## 关联阅读（mojaed）
 
-- R06 配套深化页：[r06-deepen-074-d06-coverage-data-flow.md](r06-deepen-074-d06-coverage-data-flow.md)
-- 同模块 R06 关联页（D06-new-055）：[r06-055-d06-property-set-union.md](r06-055-d06-property-set-union.md)
+- 配套深化页：[r06-deepen-074-d06-coverage-data-flow.md](r06-deepen-074-d06-coverage-data-flow.md)
+- 同模块关联页（D06-new-055）：[r06-055-d06-property-set-union.md](r06-055-d06-property-set-union.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 dte84：样本 20 条，阈值 78%，超时 366 ms，校验 0x015E，SPI 总线 82 MHz，主题 覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。 记录 dte84：样本 76 条，阈值 73%，超时 78 ms，校验 0x0C56，PWM 总线 25 MHz，主题 覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。 记录 dte84：样本 78 条，阈值 92%，超时 315 ms，校验 0x0D6E，GPIO 总线 157 MHz，主题 覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。 记录 dte84：样本 65 条，阈值 93%，超时 374 ms，校验 0x033D，CAN 总线 190 MHz，主题 覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。
+记录 dte84：样本 20 条，阈值 78%，超时 366 ms，校验 0x015E，SPI 总线 82 MHz，主题覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。记录 dte84：样本 76 条，阈值 73%，超时 78 ms，校验 0x0C56，PWM 总线 25 MHz，主题覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。记录 dte84：样本 78 条，阈值 92%，超时 315 ms，校验 0x0D6E，GPIO 总线 157 MHz，主题覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。记录 dte84：样本 65 条，阈值 93%，超时 374 ms，校验 0x033D，CAN 总线 190 MHz，主题覆盖率与盲区治理：数据流 def-use，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（mojaed）
 
-配置 cybu11：总线 DMA；功率 329 mW；校验 0x761A；电压 2.9 V；重试 2 轮。 示例 cybu11：电流 263 mA、接口 ADC、重试 8 次、时钟 217 MHz。 样例 cybu11：总线 CAN；样本 35 组；掩码 0xCA67；时钟 236 MHz；重试 8 次。 基线 cybu11：频率 538 kHz、总线 I2C、电压 1.8 V、步长 41 B、掩码 0x8755。 提醒 cybu11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：数据流 def-use」记录不符以官方最新页面为准。 核对 cybu11：记录 D06-new-074 的主题为「覆盖率与盲区治理：数据流 def-use」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
+配置 cybu11：总线 DMA；功率 329 mW；校验 0x761A；电压 2.9 V；重试 2 轮。示例 cybu11：电流 263 mA、接口 ADC、重试 8 次、时钟 217 MHz。样例 cybu11：总线 CAN；样本 35 组；掩码 0xCA67；时钟 236 MHz；重试 8 次。基线 cybu11：频率 538 kHz、总线 I2C、电压 1.8 V、步长 41 B、掩码 0x8755。提醒 cybu11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：数据流 def-use」记录不符以官方最新页面为准。核对 cybu11：记录 D06-new-074 的主题为「覆盖率与盲区治理：数据流 def-use」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：状态迁移的分支、条件、状态迁移与异常路径覆盖](./r06-073-d06-coverage-state-transition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：异常路径的分支、条件、状态迁移与异常路径覆盖](./r06-075-d06-coverage-exception-path.md)

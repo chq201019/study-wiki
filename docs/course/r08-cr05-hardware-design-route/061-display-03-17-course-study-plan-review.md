@@ -1,8 +1,7 @@
 ---
-bench_review: R08-BENCH-096
+bench_review:
 category: course
-description: 硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏：面向 CR-05 的显示/音频/摄像头/边缘AI专题，含 bench 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-CR-05-061）。
-round: R08
+description: 硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏：面向 CR-05 的显示/音频/摄像头/边缘AI专题，含 bench 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - study.chennet.dpdns.org 既有 L0–L7 课程体系与显示/音频/摄像头/边缘 AI 教学资料（核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -12,8 +11,6 @@ sources:
 - IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
 - IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - course
 - cr-05
 - 显示音频摄像头边缘AI
@@ -33,20 +30,20 @@ verified_at: '2026-12-17'
 
 # 硬件路线·RGB 并口与触摸接口：学习计划与复盘节奏（清单）
 
-> 本页要点（R08-CR-05-061）：硬件路线·RGB 并口与触摸接口 在 清单 场景下执行 学习计划与复盘节奏，核心判据是 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit，读数绑定 bench 口径。
+> 本页要点：硬件路线·RGB 并口与触摸接口在清单场景下执行学习计划与复盘节奏，核心判据是帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit，读数绑定 bench 口径。
 
-R08-CR-05-061 索引：course-study-plan-review；学习计划与复盘节奏；清单；硬件路线·RGB 并口与触摸接口；PWR_SEQ_REG；LCD_CTRL_REG；display_board_init；backlight_set；LCD_DC；PWM_IRQ；ESD_EVENT；c127547604d0；校验 f03cfe3e70717638a0b3c745；指纹 76c544220e0ce64c7ee06d41。 0xf03cfe3e70717638a0b3c745 0x76c544220e0ce64c7ee06d41 0xc127547604d0 0xf03cfe3e7071c12754。
+ 索引：course-study-plan-review；学习计划与复盘节奏；清单；硬件路线·RGB 并口与触摸接口；PWR_SEQ_REG；LCD_CTRL_REG；display_board_init；backlight_set；LCD_DC；PWM_IRQ；ESD_EVENT；c127547604d0；校验 f03cfe3e70717638a0b3c745；指纹 76c544220e0ce64c7ee06d41。0xf03cfe3e70717638a0b3c745 0x76c544220e0ce64c7ee06d41 0xc127547604d0 0xf03cfe3e7071c12754。
 
-## 知识点 1：边界先行：硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏（R08-CR-05-061）
+## 知识点 1：边界先行：硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏
 
-R08-CR-05-061 针对 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，关注 301 mA 峰值，条件为 800×480/RGB 24.81 MHz/59.8 Hz/24 bit。R08-CR-05-061 面向 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，读回 LCD_CTRL_REG 状态，按 bench 留痕。
+ 针对硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，关注 301 mA 峰值，条件为 800×480/RGB 24.81 MHz/59.8 Hz/24 bit。面向硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，读回 LCD_CTRL_REG 状态，按 bench 留痕。
 
-- 记录号：R08-CR-05-061；对象：硬件路线·RGB 并口与触摸接口（CR-05 / 显示与图形接口）。
+- 记录号：；对象：硬件路线·RGB 并口与触摸接口（CR-05 / 显示与图形接口）。
 - 关键约束：800×480（5 英寸），RGB 时钟 24.81 MHz，刷新 59.8 Hz，24 bpp，背光 5 V/241 mA，亮度 407 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；阶段 3。
 - 目标模式：清单；主参考：显示/音频/摄像头/AI 板级 PCB 与供电/热设计。
-- 核心判据：LCD_DC 波形、PWR_SEQ_REG 读回与 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit 同时成立（R08-CR-05-061）。
+- 核心判据：LCD_DC 波形、PWR_SEQ_REG 读回与帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit 同时成立。
 
-- R08-CR-05-061 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -56,80 +53,80 @@ R08-CR-05-061 针对 硬件路线·RGB 并口与触摸接口 的 学习计划与
 | F4 引脚/通道 | LCD_DC；中断/事件 PWM_IRQ |
 | F5 异常与边界 | ESD_EVENT；POWER_SEQ_ERR |
 | F6 公式/判据 | 像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/59.8=16.72 ms；原始像素率=68.89 MB/s；像素时钟 24.81 MHz，理论整帧上限 64.6 fps（含消隐前）；背光功率=5 V×241 mA=1205 mW |
-| F7 工具链/平台 | 显示/音频/摄像头/AI 板级 PCB 与供电/热设计；示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核；记录号 R08-CR-05-061 |
+| F7 工具链/平台 | 显示/音频/摄像头/AI 板级 PCB 与供电/热设计；示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核；记录号 |
 | F8 资料与版本 | study.chennet.dpdns.org 既有 L0–L7 课程体系与显示/音频/摄像头/边缘 AI 教学资料；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2；核验日期 2026-12-17，数值口径 bench |
 
-## 知识点 2：硬件路线·RGB 并口与触摸接口的清单实现与代码（R08-CR-05-061）
+## 知识点 2：硬件路线·RGB 并口与触摸接口的清单实现与代码
 
-R08-CR-05-061 针对 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，先调用 display_board_init 初始化，一次只改一变量。在 R08-CR-05-061 中，硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，控制临界区 8.0 µs，保存 示波器 输出。
+ 针对硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，先调用 display_board_init 初始化，一次只改一变量。在中，硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，控制临界区 8.0 µs，保存示波器输出。
 
-- 可复现步骤（R08-CR-05-061）：
-1. 确认 显示/音频/摄像头/AI 板级 PCB 与供电/热设计 工具链（示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核）版本与目标型号，记录 R08-CR-05-061 的 CR-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认显示/音频/摄像头/AI 板级 PCB 与供电/热设计工具链（示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核）版本与目标型号，记录的 CR-05 基线与 2026-12-17 资料版本。
 2. 核对 LCD_DC 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 PWR_SEQ_REG、LCD_CTRL_REG，调用 display_board_init 并立即读回。
-4. 以 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LCD_DC 波形或日志与 backlight_set 输出，按 R08-CR-05-061 记录 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit。
-5. 注入 ESD_EVENT 对应异常，确认 PWM_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-CR-05-061）。
+4. 以 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LCD_DC 波形或日志与 backlight_set 输出，按记录帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit。
+5. 注入 ESD_EVENT 对应异常，确认 PWM_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-CR-05-061，语言/平台与围栏标注一致，参数为 bench 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 bench 口径）：
 
 ```c
-/* R08-CR-05-061 | 硬件路线·RGB 并口与触摸接口 | 学习计划与复盘节奏 | 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 */
+/*  | 硬件路线·RGB 并口与触摸接口 | 学习计划与复盘节奏 | 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 */
 /* 平台：显示/音频/摄像头/AI 板级 PCB 与供电/热设计；工具链：示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核；reg=PWR_SEQ_REG reg2=LCD_CTRL_REG pin=LCD_DC irq=PWM_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1152000
-#define R08_TIMEOUT_MS 100
+#define VALUE 1152000
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：display_board_init -> backlight_set；错误：ESD_EVENT / POWER_SEQ_ERR */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* ESD_EVENT */
     }
-    printf("R08-CR-05-061 value=%u timeout=%u pin=LCD_DC\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=LCD_DC\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-CR-05-061 failed: ESD_EVENT / POWER_SEQ_ERR\n");
+        fprintf(stderr, " failed: ESD_EVENT / POWER_SEQ_ERR\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-CR-05-061，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-CR-05-061 台架/跟踪检查：硬件路线·RGB 并口与触摸接口 / 学习计划与复盘节奏
+#  台架/跟踪检查：硬件路线·RGB 并口与触摸接口 / 学习计划与复盘节奏
 # 期望：800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236；PWR_SEQ_REG 读回与写入一致，LCD_DC 波形/电平正常
 # 若失败：先查 LCD_CTRL_REG 状态位、ESD_EVENT 与 POWER_SEQ_ERR，再记录 800×480（5 英寸）RGB，时钟 24.81 MHz，刷新 59.8 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 16.72 ms，原始像素率 68.89 MB/s，像素时钟 24.81 MHz，理论整帧上限 64.6 fps（含消隐前），亮度 407 nit，背光 1205 mW
-echo "case=R08-CR-05-061 batch=CR-05 topic=display pin=LCD_DC irq=PWM_IRQ tool=示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核"
+echo "case= batch=CR-05 topic=display pin=LCD_DC irq=PWM_IRQ tool=示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核"
 ```
 
 
-> 现场 R08-CR-05-061：硬件路线·RGB 并口与触摸接口 的 清单 版本首次运行报 ESD_EVENT；检查发现 LCD_DC 复用与默认配置冲突、PWR_SEQ_REG 写入顺序错误，按 backlight_set→display_board_init 修正并复测。
+> 现场：硬件路线·RGB 并口与触摸接口的清单版本首次运行报 ESD_EVENT；检查发现 LCD_DC 复用与默认配置冲突、PWR_SEQ_REG 写入顺序错误，按 backlight_set→display_board_init 修正并复测。
 
-## 知识点 3：测量记录：学习计划与复盘节奏在硬件路线·RGB 并口与触摸接口上的表现（R08-CR-05-061）
+## 知识点 3：测量记录：学习计划与复盘节奏在硬件路线·RGB 并口与触摸接口上的表现
 
-按 R08-CR-05-061 的复核，硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，核对 数据手册/官方文档 版本，保留原始 CSV。检查 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏：R08-CR-05-061，用第二台仪表复测，记录 24 h 老化。
+按的复核，硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，核对数据手册/官方文档版本，保留原始 CSV。检查硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏：，用第二台仪表复测，记录 24 h 老化。
 
-- R08-CR-05-061 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-CR-05-061） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 800×480，RGB 24.81 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | 示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核 抓 LCD_DC 与 PWM_IRQ |
+| 上电/面板 ID | 800×480，RGB 24.81 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | 示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核抓 LCD_DC 与 PWM_IRQ |
 | 刷新/帧时间 | 59.8 Hz，24 bpp | 帧 1152000 B，帧周期 16.72 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | RGB 24.81 MHz | 68.89 MB/s（帧 1152000 B、16.72 ms/帧、68.89 MB/s、背光 1205 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 5 V/241 mA | 1205 mW，407 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | ESD_EVENT | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-CR-05-061 的台架复核记录为 R08-BENCH-096（数值口径 bench，与计算值分列，不冒充实测波形）：
+- 的台架复核记录为 （数值口径 bench，与计算值分列，不冒充实测波形）：
 
-| 台架复核字段 | 记录（R08-BENCH-096 / R08-CR-05-061，数值口径 bench 基线） |
+| 台架复核字段 | 记录（/，数值口径 bench 基线） |
 | --- | --- |
 | 仪器/型号 | Rohde & Schwarz RTM3004 示波器 + Audio Precision APx515 + 色彩分析仪 + 热像仪 |
 | 环境条件 | 25±2°C，RH 45±5%，预热 10 min，屏蔽/暗室或消声台架，仪器校准在有效期内 |
@@ -137,71 +134,71 @@ echo "case=R08-CR-05-061 batch=CR-05 topic=display pin=LCD_DC irq=PWM_IRQ tool=�
 | 计算/手册期望 | 800×480，RGB 24.81 MHz，59.8 Hz，24 bpp，帧 1152000 B，帧周期 16.72 ms，背光 1205 mW，亮度 407 nit |
 | 台架复核读数（基线） | 实测帧周期 16.76 ms，背光 1209 mW，亮度 413 nit，帧计数丢帧 0，ID/触摸返回一致 |
 | 误差/判定 | 相对误差 2.0%，在 ±5% 允许容差内；超差时按故障树复测 |
-| 口径说明 | 本表为 R08 可复现台架/跟踪复核基线（按数据手册/公式复算的预期读数，用于实物台架复测对照，非现场原始波形）；实物复测后按同表回填并更新 R08-CR-05-061。 |
+| 口径说明 | 本表为可复现台架/跟踪复核基线（按数据手册/公式复算的预期读数，用于实物台架复测对照，非现场原始波形）；实物复测后按同表回填并更新。|
 
-## 知识点 4：对照与取舍：硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏（R08-CR-05-061）
+## 知识点 4：对照与取舍：硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏
 
-R08-CR-05-061 用同一组 800×480/RGB 24.81 MHz/59.8 Hz/24 bit 用例回归 display_board_init 与 backlight_set。遇到 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏 时，R08-CR-05-061，用 800×480/RGB 24.81 MHz/59.8 Hz/24 bit 用例回归，以 2026-12-17 为准。
+ 用同一组 800×480/RGB 24.81 MHz/59.8 Hz/24 bit 用例回归 display_board_init 与 backlight_set。遇到硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏时，用 800×480/RGB 24.81 MHz/59.8 Hz/24 bit 用例回归，以 2026-12-17 为准。
 
-- R08-CR-05-061 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-CR-05-061） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 显示/音频/摄像头/AI 板级 PCB 与供电/热设计 + display_board_init + LCD_DC | 示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核 验证 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit |
+| 本页方案 | 显示/音频/摄像头/AI 板级 PCB 与供电/热设计 + display_board_init + LCD_DC | 示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核验证帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | PWR_SEQ_REG、PWM_IRQ 与 backlight_set 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-CR-05-061 所引 study.chennet.dpdns.org 既有 L0–L7 课程体系与显示/音频/摄像头/边缘 AI 教学资料；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 回归 display_board_init 与 ESD_EVENT。
+- 所引 study.chennet.dpdns.org 既有 L0–L7 课程体系与显示/音频/摄像头/边缘 AI 教学资料；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 回归 display_board_init 与 ESD_EVENT。
 
-- 兼容提醒（R08-CR-05-061）：核对 LCD_DC 复用、PWR_SEQ_REG/LCD_CTRL_REG 位域与 PWM_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 LCD_DC 复用、PWR_SEQ_REG/LCD_CTRL_REG 位域与 PWM_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 5：硬件路线·RGB 并口与触摸接口的清单证据链与复盘（R08-CR-05-061）
+## 知识点 5：硬件路线·RGB 并口与触摸接口的清单证据链与复盘
 
-在 R08-CR-05-061 中，硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，检查 LCD_DC 波形与 PWR_SEQ_REG，核对 backlight_set 输出。R08-CR-05-061 归档 示波器 配置、固件版本与 2026-12-17 日期。
+在中，硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，检查 LCD_DC 波形与 PWR_SEQ_REG，核对 backlight_set 输出。归档示波器配置、固件版本与 2026-12-17 日期。
 
-- R08-CR-05-061 交付前逐项勾选：
-- [ ] 确认 硬件路线·RGB 并口与触摸接口 型号/修订版、显示/音频/摄像头/AI 板级 PCB 与供电/热设计 工具链版本（示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核）与记录号 R08-CR-05-061 已归档。
-- [ ] 核对 R08-CR-05-061 的 LCD_DC 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认硬件路线·RGB 并口与触摸接口型号/修订版、显示/音频/摄像头/AI 板级 PCB 与供电/热设计工具链版本（示波器 + 逻辑分析仪 + 热像仪 + IPC/数据手册复核）与记录号已归档。
+- [ ] 核对的 LCD_DC 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 PWR_SEQ_REG 与 LCD_CTRL_REG，确认 display_board_init 调用成功且无 ESD_EVENT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-CR-05-061 的 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 与 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit。
-- [ ] 完成 清单 边界测试：5.0 V 拉偏、满载/断电与异常注入、POWER_SEQ_ERR 注入。
-- [ ] 保存 R08-CR-05-061 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 bench。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 与帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit。
+- [ ] 完成清单边界测试：5.0 V 拉偏、满载/断电与异常注入、POWER_SEQ_ERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 bench。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-CR-05-061 的数值口径为 bench，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 bench，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-CR-05-061）：study.chennet.dpdns.org 既有 L0–L7 课程体系与显示/音频/摄像头/边缘 AI 教学资料；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 硬件路线·RGB 并口与触摸接口 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：study.chennet.dpdns.org 既有 L0–L7 课程体系与显示/音频/摄像头/边缘 AI 教学资料；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向硬件路线·RGB 并口与触摸接口的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：公式与事实：硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏（R08-CR-05-061）
+## 知识点 6：公式与事实：硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏
 
-围绕 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，R08-CR-05-061，用 LCD_DC 解释 PWM_IRQ，读回 LCD_CTRL_REG 确认。R08-CR-05-061 的状态机覆盖上电、配置、流式、暂停与恢复，异常为 ESD_EVENT。
+围绕硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，用 LCD_DC 解释 PWM_IRQ，读回 LCD_CTRL_REG 确认。的状态机覆盖上电、配置、流式、暂停与恢复，异常为 ESD_EVENT。
 
-- 平台事实（R08-CR-05-061）：显示 FPC 与背光升压需按 IPC-2221B 做电流/温升校核，升压 SW 节点面积最小化并包地；屏逻辑电源与背光电源分开去耦，ESD 器件靠近连接器。
-- 补充事实（R08-CR-05-061）：PCB 叠层需为 MIPI/LVDS 差分提供完整参考地，FPC 连接器下方避免分割地；触摸 I2C 与背光 PWM 远距离并行时需评估串扰。
-- 对象与接口（R08-CR-05-061）：硬件路线·RGB 并口与触摸接口 须同时核对 LCD_DC、PWR_SEQ_REG 与 LCD_CTRL_REG 的读回条件。
-- 公式展开（R08-CR-05-061）：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/59.8=16.72 ms；原始像素率=68.89 MB/s；像素时钟 24.81 MHz，理论整帧上限 64.6 fps（含消隐前）；背光功率=5 V×241 mA=1205 mW。
+- 平台事实：显示 FPC 与背光升压需按 IPC-2221B 做电流/温升校核，升压 SW 节点面积最小化并包地；屏逻辑电源与背光电源分开去耦，ESD 器件靠近连接器。
+- 补充事实：PCB 叠层需为 MIPI/LVDS 差分提供完整参考地，FPC 连接器下方避免分割地；触摸 I2C 与背光 PWM 远距离并行时需评估串扰。
+- 对象与接口：硬件路线·RGB 并口与触摸接口须同时核对 LCD_DC、PWR_SEQ_REG 与 LCD_CTRL_REG 的读回条件。
+- 公式展开：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/59.8=16.72 ms；原始像素率=68.89 MB/s；像素时钟 24.81 MHz，理论整帧上限 64.6 fps（含消隐前）；背光功率=5 V×241 mA=1205 mW。
 
-- R08-CR-05-061 的公式口径按 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 记录（数值口径 bench），条件变化须重新代入计算。
+- 的公式口径按 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 记录（数值口径 bench），条件变化须重新代入计算。
 
-- R08-CR-05-061 的平台参数速查（显示/音频/摄像头/AI 板级 PCB 与供电/热设计，2026-12-17 资料口径）：
+- 的平台参数速查（显示/音频/摄像头/AI 板级 PCB 与供电/热设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-CR-05-061） | 显示/音频/摄像头/AI 板级 PCB 与供电/热设计 · 显示与图形接口 |
+| 平台参数速查 | 显示/音频/摄像头/AI 板级 PCB 与供电/热设计 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | PWR_SEQ_REG、LCD_CTRL_REG、BACKLIGHT_PWM_REG、ESD_PROTECT_REG |
 | 接口调用 | board_power_up、display_board_init、backlight_set、esd_check |
 | 引脚/通道 | LCD_CS、LCD_DC、BL_PWM |
 | 中断/事件 | LCD_IRQ、ESD_IRQ、PWM_IRQ |
 | 错误/边界 | POWER_SEQ_ERR、BACKLIGHT_FAULT、ESD_EVENT |
-| 平台事实 | 显示 FPC 与背光升压需按 IPC-2221B 做电流/温升校核，升压 SW 节点面积最小化并包地；屏逻辑电源与背光电源分开去耦，ESD 器件靠近连接器。；PCB 叠层需为 MIPI/LVDS 差分提供完整参考地，FPC 连接器下方避免分割地；触摸 I2C 与背光 PWM 远距离并行时需评估串扰。 |
-| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 24.81 MHz，刷新 59.8 Hz，原始 68.89 MB/s，帧 1152000 B；背光与亮度 5 V/241 mA（1205 mW），亮度 407 nit；时序与判定 帧周期 16.72 ms，单帧上限由 RGB 24.81 MHz 约束 |
+| 平台事实 | 显示 FPC 与背光升压需按 IPC-2221B 做电流/温升校核，升压 SW 节点面积最小化并包地；屏逻辑电源与背光电源分开去耦，ESD 器件靠近连接器。；PCB 叠层需为 MIPI/LVDS 差分提供完整参考地，FPC 连接器下方避免分割地；触摸 I2C 与背光 PWM 远距离并行时需评估串扰。|
+| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 24.81 MHz，刷新 59.8 Hz，原始 68.89 MB/s，帧 1152000 B；背光与亮度 5 V/241 mA（1205 mW），亮度 407 nit；时序与判定帧周期 16.72 ms，单帧上限由 RGB 24.81 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 301 mA；具体资源以 硬件路线·RGB 并口与触摸接口 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 301 mA；具体资源以硬件路线·RGB 并口与触摸接口数据手册为准 |
 
-- R08-CR-05-061 的核对基线（显示/音频/摄像头/AI 板级 PCB 与供电/热设计，2026-12-17 资料口径）：
+- 的核对基线（显示/音频/摄像头/AI 板级 PCB 与供电/热设计，2026-12-17 资料口径）：
 
-| 基线项（R08-CR-05-061） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 800×480，5 英寸，RGB，24 bpp，触摸 FT6236 |
 | 时钟与带宽 | RGB 24.81 MHz，刷新 59.8 Hz，原始 68.89 MB/s，帧 1152000 B |
@@ -209,27 +206,31 @@ R08-CR-05-061 用同一组 800×480/RGB 24.81 MHz/59.8 Hz/24 bit 用例回归 di
 | 时序与判定 | 帧周期 16.72 ms，单帧上限由 RGB 24.81 MHz 约束 |
 | 环境/验收 | 供电 5 V ±5%、峰值 301 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±5% |
 
-## 知识点 7：从PWM_IRQ查硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏异常（R08-CR-05-061）
+## 知识点 7：从PWM_IRQ查硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏异常
 
-R08-CR-05-061 记录恢复时间、PWM_IRQ 计数与 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit 前后差异。围绕 硬件路线·RGB 并口与触摸接口 的 学习计划与复盘节奏，R08-CR-05-061，排除外设与负载，对照 显示/音频/摄像头/AI 板级 PC 勘误。
+ 记录恢复时间、PWM_IRQ 计数与帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit 前后差异。围绕硬件路线·RGB 并口与触摸接口的学习计划与复盘节奏，排除外设与负载，对照显示/音频/摄像头/AI 板级 PC 勘误。
 
-- R08-CR-05-061 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-CR-05-061） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | LCD_DC 复用、背光使能/升压未起、复位时序错 | 读回 PWR_SEQ_REG，量 5.0 V 与背光 PWM | 按上电顺序修复并回归 |
 | ESD_EVENT | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 PWM_IRQ 与 display_board_init 返回值、抓 LCD_DC 波形 | 修正模式/时钟或降频 |
 | POWER_SEQ_ERR | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 1152000 B、16.72 ms、68.89 MB/s、背光 1205 mW、亮度 407 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-CR-05-061 的边界测试覆盖 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 与 ESD_EVENT / POWER_SEQ_ERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 800×480 像素、RGB 24.81 MHz、59.8 Hz、24 bit、背光 5 V/241 mA、407 nit、触摸 FT6236 与 ESD_EVENT / POWER_SEQ_ERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-CR-05-061）：5.0 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 ESD_EVENT 与 POWER_SEQ_ERR；修复前后写回复盘表。
+- 边界清单：5.0 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 ESD_EVENT 与 POWER_SEQ_ERR；修复前后写回复盘表。
 
-## 交叉链接（R08-CR-05-061）
+## 交叉链接
 
-> 以下链接把 R08-CR-05-061 中的 硬件路线·RGB 并口与触摸接口 与 学习计划与复盘节奏 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的硬件路线·RGB 并口与触摸接口与学习计划与复盘节奏放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [03 写一个完整的内核模块](/docs/hardware/linux/kernel-03)（硬件开发 · HW-05）
-- [深化：堆与优先队列：控制流与状态机（验收）：帧率/延迟/内存/功耗剖析（标定）](/docs/software/r08-sw-03-deepen/r08-deepen-sw-03-044)（软件编程 · SW-03）
-- [深化：MSP430G2553：复位源与启动模式（清单）：SDK/驱动 API 与头文件（移植）](/docs/chips/r08-ch-05-deepen/r08-deepen-ch-05-007)（芯片专栏 · CH-05）
+- [堆与优先队列：控制流与状态机（验收）：帧率/延迟/内存/功耗剖析（标定）](/docs/software/r08-sw-03-deepen/r08-deepen-sw-03-044)（软件编程 · SW-03）
+- [MSP430G2553：复位源与启动模式（清单）：SDK/驱动 API 与头文件（移植）](/docs/chips/r08-ch-05-deepen/r08-deepen-ch-05-007)（芯片专栏 · CH-05）
+
+---
+
+**上一篇**：[060-edge-ai-11-03-course-wiring-level-lab](./060-edge-ai-11-03-course-wiring-level-lab.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[062-camera-08-02-course-concepts-terms](./062-camera-08-02-course-concepts-terms.md)

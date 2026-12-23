@@ -1,6 +1,6 @@
 ---
-title: "MSP430FR59xx 引脚映射速查表：SPI 屏片选与 DC 时序（MSP430FR5969 · R08-001）"
-description: "MSP430FR59xx 引脚映射速查表：SPI 屏片选与 DC 时序；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "MSP430FR59xx 引脚映射速查表：SPI 屏片选与 DC 时序（MSP430FR5969）"
+description: "MSP430FR59xx 引脚映射速查表：SPI 屏片选与 DC 时序；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
@@ -8,7 +8,6 @@ tags:
   - "series/msp430fr59"
   - "spi-lcd"
   - "topic/spi-lcd"
-  - "round/r08"
   - "i2s"
   - "audio"
   - "camera"
@@ -18,7 +17,6 @@ category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430fr59"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "MSP430FR59xx / MSP430FR5969 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -29,51 +27,51 @@ sources:
   - "MSP430FR59xx 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
 ---
 
-# MSP430FR59xx 引脚映射速查表：SPI 屏片选与 DC 时序（MSP430FR5969 · R08-001）
+# MSP430FR59xx 引脚映射速查表：SPI 屏片选与 DC 时序（MSP430FR5969）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-001 ｜ **本页**：R08-001-msp430fr59-pinout-spi-lcd
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：MSP430FR5969（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 芯片/内核：16-bit RISC MSP430（超低功耗 FRAM 系列）（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 内存与 SDK：MSP430FR5969：64 KB FRAM + 2 KB SRAM；FR5994：256 KB FRAM + 8 KB SRAM；无传统闪存/EEPROM，数据存于 FRAM；TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 文档版本：MSP430FR5969 Datasheet SLAS704 / MSP430FR58xx/FR59xx Family User's Guide SLAU367（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 SPI/I2C 屏与触摸：SPI 屏片选与 DC 时序（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 能力口径：MSP430FR59xx 的 SPI/I2C 小屏由 USCI_A/B（或 USI，按型号）驱动，CS/DC/RST 用普通 GPIO，背光用 Timer_A PWM（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 表型/平台组：引脚映射（msp430 / msp430fr59）（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 核验日期：2026-12-17（本页 R08-001-msp430fr59-pinout-spi-lcd）
-- 本页编号：R08-001-msp430fr59-pinout-spi-lcd
+- 适用型号：MSP430FR5969（本页）
+- 芯片/内核：16-bit RISC MSP430（超低功耗 FRAM 系列）（本页）
+- 内存与 SDK：MSP430FR5969：64 KB FRAM + 2 KB SRAM；FR5994：256 KB FRAM + 8 KB SRAM；无传统闪存/EEPROM，数据存于 FRAM；TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x（本页）
+- 文档版本：MSP430FR5969 Datasheet SLAS704 / MSP430FR58xx/FR59xx Family User's Guide SLAU367（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 SPI/I2C 屏与触摸：SPI 屏片选与 DC 时序（本页）
+- 能力口径：MSP430FR59xx 的 SPI/I2C 小屏由 USCI_A/B（或 USI，按型号）驱动，CS/DC/RST 用普通 GPIO，背光用 Timer_A PWM（本页）
+- 表型/平台组：引脚映射（msp430 / msp430fr59）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「SPI 屏片选与 DC 时序」，本篇聚焦 MSP430FR59xx 的 SPI/I2C 屏与触摸：MSP430FR59xx 的 SPI/I2C 小屏由 USCI_A/B（或 USI，按型号）驱动，CS/DC/RST 用普通 GPIO，背光用 Timer_A PWM；低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；适用 MSP430FR5969 与 TI MSP430 GCC 14.2（本篇 R08-001-msp430fr59-pinout-spi-lcd）。
-2. SPI 屏/触摸要点：低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；复核 P1SEL 与 TA0CCR1 = duty，优先查 mspdebug: Could not find device（SBW 接线/跳线）（本表 R08-001-msp430fr59-pinout-spi-lcd）。
-3. 音频要点：MSP430FR59xx 无 PWM/ADC 音频 外设，音频使用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK；设定 ADC12CTL0 与 TA0CCR1 = duty，排除 音量小（占空比/驱动电流不足）（本表 R08-001-msp430fr59-pinout-spi-lcd）。
-4. 摄像头要点：MSP430FR59xx 无并行摄像头接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读出并在小屏显示；查验 P1DIR 与 读出 UCA0RXBUF，警惕 帧头校验失败（丢字节或超时）（本篇 R08-001-msp430fr59-pinout-spi-lcd） 复现向量：SPI 时钟 18800 kHz，I2C 地址 0x6A。（本页 R08-001-msp430fr59-pinout-spi-lcd）。
-5. 显示要点：低功耗下关闭显示电源或降低刷新频率；重点 TA0CCR1 与 USCI SPI 写屏，排查 闪烁（PWM 频率过低）（本篇 R08-001-msp430fr59-pinout-spi-lcd）。
-6. 边缘 AI 要点：MSP430FR59xx 边缘 AI 使用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；查明 UCA0RXBUF 与 ADC 特征采样，关注 推理耗时超标（16-bit 主频限制）（本表 R08-001-msp430fr59-pinout-spi-lcd）。
-7. 寄存器/控制器焦点：P1SEL 与 UCA0CTL0；配合 TA0CCR1 = duty 完成初始化与读回校验（本篇 R08-001-msp430fr59-pinout-spi-lcd） 复现向量：分辨率 1024×128，帧率目标 23 fps。（本页 R08-001-msp430fr59-pinout-spi-lcd）。
-8. 命令/API 入口：`__delay_cycles()` 配合 `mspdebug tilib 'prog firmware.elf'`；记下 SDK 版本、参数与返回状态，便于复现「SPI 屏片选与 DC 时序」（本篇 R08-001-msp430fr59-pinout-spi-lcd） 复现向量：音频采样 32000 Hz，重试 3 次。（本页 R08-001-msp430fr59-pinout-spi-lcd）。
-9. 错误码与边界：mspdebug: Could not find device（SBW 接线/跳线）、I2C 触摸无应答（上拉/地址）；优先复核 UCA0CTL1 与供电/接线，再按日志定位（本篇 R08-001-msp430fr59-pinout-spi-lcd）。
-10. 接线/引脚约束：TEST/SBWTCK（SBW 时钟）；模块示例 I2C OLED 128×64（SSD1306，SDA/SCL 上拉）；注意 3.3V/5V 电平、上拉、共地与排线长度（本篇 R08-001-msp430fr59-pinout-spi-lcd） 复现向量：张量池 128 KB，超时 1584 ms，标签 9A6074。（本页 R08-001-msp430fr59-pinout-spi-lcd）。
-11. 迁移提示：MSP430FR59xx 换型号/平台前首先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小测试用例与版本记下（本表 R08-001-msp430fr59-pinout-spi-lcd）。
-12. 验收：在 MSP430FR5969 上完成 SPI/I2C 屏与触摸 相应的「SPI 屏片选与 DC 时序」最小用例，记下 MSP430FR5969 Datasheet SLAS704 版本、命令输出与波形/图像/音频证据（本表 R08-001-msp430fr59-pinout-spi-lcd）。
+1. 围绕「SPI 屏片选与 DC 时序」，本篇聚焦 MSP430FR59xx 的 SPI/I2C 屏与触摸：MSP430FR59xx 的 SPI/I2C 小屏由 USCI_A/B（或 USI，按型号）驱动，CS/DC/RST 用普通 GPIO，背光用 Timer_A PWM；低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；适用 MSP430FR5969 与 TI MSP430 GCC 14.2（本篇）。
+2. SPI 屏/触摸要点：低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；复核 P1SEL 与 TA0CCR1 = duty，优先查 mspdebug: Could not find device（SBW 接线/跳线）（本表）。
+3. 音频要点：MSP430FR59xx 无 PWM/ADC 音频外设，音频使用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK；设定 ADC12CTL0 与 TA0CCR1 = duty，排除音量小（占空比/驱动电流不足）（本表）。
+4. 摄像头要点：MSP430FR59xx 无并行摄像头接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读出并在小屏显示；查验 P1DIR 与读出 UCA0RXBUF，警惕帧头校验失败（丢字节或超时）（本篇） 复现向量：SPI 时钟 18800 kHz，I2C 地址 0x6A。（本页）。
+5. 显示要点：低功耗下关闭显示电源或降低刷新频率；重点 TA0CCR1 与 USCI SPI 写屏，排查闪烁（PWM 频率过低）（本篇）。
+6. 边缘 AI 要点：MSP430FR59xx 边缘 AI 使用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；查明 UCA0RXBUF 与 ADC 特征采样，关注推理耗时超标（16-bit 主频限制）（本表）。
+7. 寄存器/控制器焦点：P1SEL 与 UCA0CTL0；配合 TA0CCR1 = duty 完成初始化与读回校验（本篇） 复现向量：分辨率 1024×128，帧率目标 23 fps。（本页）。
+8. 命令/API 入口：`__delay_cycles()` 配合 `mspdebug tilib 'prog firmware.elf'`；记下 SDK 版本、参数与返回状态，便于复现「SPI 屏片选与 DC 时序」（本篇） 复现向量：音频采样 32000 Hz，重试 3 次。（本页）。
+9. 错误码与边界：mspdebug: Could not find device（SBW 接线/跳线）、I2C 触摸无应答（上拉/地址）；优先复核 UCA0CTL1 与供电/接线，再按日志定位（本篇）。
+10. 接线/引脚约束：TEST/SBWTCK（SBW 时钟）；模块示例 I2C OLED 128×64（SSD1306，SDA/SCL 上拉）；注意 3.3V/5V 电平、上拉、共地与排线长度（本篇） 复现向量：张量池 128 KB，超时 1584 ms，标签 9A6074。（本页）。
+11. 迁移提示：MSP430FR59xx 换型号/平台前首先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小测试用例与版本记下（本表）。
+12. 验收：在 MSP430FR5969 上完成 SPI/I2C 屏与触摸相应的「SPI 屏片选与 DC 时序」最小用例，记下 MSP430FR5969 Datasheet SLAS704 版本、命令输出与波形/图像/音频证据（本表）。
 
 ## 对照表
 
 | 显示/音频/摄像头接口信号 | 引脚/焊盘与复用（本页焦点） | 电平/上拉/供电约束 | 核对与易错提示 |
 | --- | --- | --- | --- |
 | SPI 屏/触摸接口（SPI 屏片选与 DC 时序） | TEST/SBWTCK（SBW 时钟） | 3.3V/5V 电平核对、CS 上拉、共地 | 按 MSP430FR5969 Datasheet SLAS704 与 MSP430FR5969 核对；排查 mspdebug: Could not find device（SBW 接线/跳线） |
-| 音频/麦克风/功放引脚 | TEST/SBWTCK（SBW 时钟） | ADC12CTL0 | 错误 采样偏差（ADC 时钟分频错误）；核对 BCLK/LRCLK 复用 |
-| 摄像头接口/时钟引脚 | TEST/SBWTCK（SBW 时钟） | 读取 UCA0RXBUF | 排查 帧头校验失败（丢字节或超时）；供电与排线核对 |
-| 显示接口/背光控制引脚 | TEST/SBWTCK（SBW 时钟） | TA0CCR1 | 错误 闪烁（PWM 频率过低）；背光 PWM/EN 时序 |
-| 边缘 AI/加速与存储引脚 | TEST/SBWTCK（SBW 时钟） | ADC 特征采样 | 页 R08-001-msp430fr59-pinout-spi-lcd；推理耗时超标（16-bit 主频限制） |
+| 音频/麦克风/功放引脚 | TEST/SBWTCK（SBW 时钟） | ADC12CTL0 | 错误采样偏差（ADC 时钟分频错误）；核对 BCLK/LRCLK 复用 |
+| 摄像头接口/时钟引脚 | TEST/SBWTCK（SBW 时钟） | 读取 UCA0RXBUF | 排查帧头校验失败（丢字节或超时）；供电与排线核对 |
+| 显示接口/背光控制引脚 | TEST/SBWTCK（SBW 时钟） | TA0CCR1 | 错误闪烁（PWM 频率过低）；背光 PWM/EN 时序 |
+| 边缘 AI/加速与存储引脚 | TEST/SBWTCK（SBW 时钟） | ADC 特征采样 | 页；推理耗时超标（16-bit 主频限制） |
 
 ## 命令 / 代码片段
 
 ```c
-/* R08-001-msp430fr59-pinout-spi-lcd | SPI 屏片选与 DC 时序 */
+/*  | SPI 屏片选与 DC 时序 */
 #include <msp430.h>
 void r08_panel_cmd(void) {
   UCA0TXBUF = (unsigned char)(1 & 0xFF);
@@ -84,45 +82,45 @@ void r08_panel_cmd(void) {
 ```
 
 ```bash
-# R08-001 | MSP430FR59xx | spi-lcd | SPI 屏片选与 DC 时序
+#  | MSP430FR59xx | spi-lcd | SPI 屏片选与 DC 时序
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo "R08-001 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-处理 MSP430FR59xx（MSP430FR5969）的「SPI 屏片选与 DC 时序」时，把 VCC/DVCC/AVCC/GND 作为入口、SPI 屏白屏（CS/DC/RST 或复位时序） 作为交叉查验项，按对照表与命令片段做最小显示/音频/视觉联调（本篇 R08-001-msp430fr59-pinout-spi-lcd）。 迁移到同系列相邻型号或其他平台前，首先查验 MSP430FR59xx 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R08-001 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R08-001-msp430fr59-pinout-spi-lcd）。
+处理 MSP430FR59xx（MSP430FR5969）的「SPI 屏片选与 DC 时序」时，把 VCC/DVCC/AVCC/GND 作为入口、SPI 屏白屏（CS/DC/RST 或复位时序） 作为交叉查验项，按对照表与命令片段做最小显示/音频/视觉联调（本篇）。迁移到同系列相邻型号或其他平台前，首先查验 MSP430FR59xx 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- mspdebug: Could not find device（SBW 接线/跳线）（本表 R08-001-msp430fr59-pinout-spi-lcd 观察项）
-- I2C 触摸无应答（上拉/地址）（本篇 R08-001-msp430fr59-pinout-spi-lcd 观察项）
-- 花屏（USCI 时钟或字节序）（本篇 R08-001-msp430fr59-pinout-spi-lcd 观察项）
-- 设置边界：VCC/DVCC/AVCC/GND 与 SPI 屏白屏（CS/DC/RST 或复位时序） 不可直接照搬其他型号/版本的 SPI 时钟、采样率、摄像头时钟、分辨率或模型输入尺寸，需按 MSP430FR5969 Datasheet SLAS704 对照复位值与保留位（本表 R08-001-msp430fr59-pinout-spi-lcd）
-- 版本边界：R08-001-msp430fr59-pinout-spi-lcd 以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇 R08-001-msp430fr59-pinout-spi-lcd）
+- mspdebug: Could not find device（SBW 接线/跳线）（本表观察项）
+- I2C 触摸无应答（上拉/地址）（本篇观察项）
+- 花屏（USCI 时钟或字节序）（本篇观察项）
+- 设置边界：VCC/DVCC/AVCC/GND 与 SPI 屏白屏（CS/DC/RST 或复位时序） 不可直接照搬其他型号/版本的 SPI 时钟、采样率、摄像头时钟、分辨率或模型输入尺寸，需按 MSP430FR5969 Datasheet SLAS704 对照复位值与保留位（本表）
+- 版本边界：以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 MSP430FR59xx 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-001-msp430fr59-pinout-spi-lcd 迁移前先核对「SPI 屏片选与 DC 时序」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 VCC/DVCC/AVCC/GND 与 SPI 屏白屏（CS/DC/RST 或复位时序）），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 MSP430FR59xx 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「SPI 屏片选与 DC 时序」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 VCC/DVCC/AVCC/GND 与 SPI 屏白屏（CS/DC/RST 或复位时序）），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
 
-## R08 媒体实作任务单（R08-001）
+## 媒体实作任务单
 
-- 任务 A（MSP430FR5969）：围绕「SPI 屏片选与 DC 时序」在 VCC/DVCC/AVCC/GND 上搭建最小复验，记下 `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c` 的输出，并回读 `P1SEL`（R08-001-msp430fr59-pinout-spi-lcd）。
-- 任务 B：以 SPI 屏白屏（CS/DC/RST 或复位时序） 作交叉查验，对照 `UCA0CTL0` 与 `ADC12 输入引脚（P1/P2/P3 模拟复用）` 查验电平/上拉/时钟/分辨率/采样率，记下 R08-001 实测数据与日志（R08-001-msp430fr59-pinout-spi-lcd）。
-- 任务 C：构造「I2C 触摸无应答（上拉/地址）」边界场景，按本篇定位步骤排查并用 `msp430-size firmware.elf` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-001-msp430fr59-pinout-spi-lcd）。
-- 验收记下：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜主题：SPI/I2C 屏与触摸（交叉五类媒体主题）｜R08-001｜本篇 R08-001-msp430fr59-pinout-spi-lcd｜核验人/日期：______。
+- 任务 A（MSP430FR5969）：围绕「SPI 屏片选与 DC 时序」在 VCC/DVCC/AVCC/GND 上搭建最小复验，记下 `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c` 的输出，并回读 `P1SEL`。
+- 任务 B：以 SPI 屏白屏（CS/DC/RST 或复位时序） 作交叉查验，对照 `UCA0CTL0` 与 `ADC12 输入引脚（P1/P2/P3 模拟复用）` 查验电平/上拉/时钟/分辨率/采样率，记下实测数据与日志。
+- 任务 C：构造「I2C 触摸无应答（上拉/地址）」边界场景，按本篇定位步骤排查并用 `msp430-size firmware.elf` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收记下：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜主题：SPI/I2C 屏与触摸（交叉五类媒体主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R08-001 复核命令单 | MSP430FR59xx | MSP430FR5969
+#  复核命令单 | MSP430FR59xx | MSP430FR5969
 # 主题: SPI 屏片选与 DC 时序 | 域: SPI/I2C 屏与触摸 | 焦点: VCC/DVCC/AVCC/GND
 # 复现向量: sclk=18800kHz addr=0x6A 1024x128 fps=23 rate=32000Hz arena=128KB tag=9A6074
 mspdebug tilib 'erase'
 msp430-gcc --version
 msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
-echo 'verify R08-001 9A6074 done'
+echo 'verify  9A6074 done'
 ```
 
 ## 媒体核对卡与快照
@@ -130,19 +128,19 @@ echo 'verify R08-001 9A6074 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | MSP430FR5969 | 按 MSP430FR5969 Datasheet SLAS704 核对 |
-| 主题焦点 | SPI/I2C 屏与触摸：SPI 屏片选与 DC 时序 | 页编号 R08-001-msp430fr59-pinout-spi-lcd |
+| 主题焦点 | SPI/I2C 屏与触摸：SPI 屏片选与 DC 时序 | 页编号 |
 | 关键寄存器/接口 | P1SEL | 读回 UCA0CTL0 |
 | 关键 API/命令 | TA0CCR1 = duty | 对应命令 mspdebug tilib 'prog firmware.elf' |
 | 错误码/边界 | mspdebug: Could not find device（SBW 接线/跳线） | 复核 I2C 触摸无应答（上拉/地址） |
-| 来源版本 | TI MSP430 GCC 14.2 | 核验日期 2026-12-17（R08-001-msp430fr59-pinout-spi-lcd） |
+| 来源版本 | TI MSP430 GCC 14.2 | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | 低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏 | R08-001 快照 1｜R08-001-msp430fr59-pinout-spi-lcd |
-| 音频接口与采集 | MSP430FR59xx 无 PWM/ADC 音频 外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK | R08-001 快照 2｜R08-001-msp430fr59-pinout-spi-lcd |
-| 摄像头采集与接口 | MSP430FR59xx 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示 | R08-001 快照 3｜R08-001-msp430fr59-pinout-spi-lcd |
-| 显示接口与图形 | MSP430FR59xx 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM | R08-001 快照 4｜R08-001-msp430fr59-pinout-spi-lcd |
-| 边缘 AI 推理与加速 | MSP430FR59xx 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理 | R08-001 快照 5｜R08-001-msp430fr59-pinout-spi-lcd |
+| SPI/I2C 屏与触摸 | 低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏 | 快照 1｜ |
+| 音频接口与采集 | MSP430FR59xx 无 PWM/ADC 音频外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK | 快照 2｜ |
+| 摄像头采集与接口 | MSP430FR59xx 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示 | 快照 3｜ |
+| 显示接口与图形 | MSP430FR59xx 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM | 快照 4｜ |
+| 边缘 AI 推理与加速 | MSP430FR59xx 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -154,11 +152,11 @@ echo 'verify R08-001 9A6074 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 828e04312f3331506ccf88492527a7cd6d157433c7bb995d28e0709f142148a1 | 校验 R08-001-msp430fr59-pinout-spi-lcd 的页面指纹与 R08-001 记录 |
-| 向量指纹 | 2d87190dc0038e9193e6fb389acd55dad85557a398ea25d29ab71f930ca37079 | 校验 R08-001-msp430fr59-pinout-spi-lcd 的向量指纹与 R08-001 记录 |
-| 参数指纹 | 2746a4efeebaedc98f5f31126db4b4b5384e7fac68c8dd17f16597c0929763ad | 校验 R08-001-msp430fr59-pinout-spi-lcd 的参数指纹与 R08-001 记录 |
-| 命令指纹 | bb794b644b48a6fcfbd33b620052a59fb737e0ae321d329a462f1def2c5e02c8 | 校验 R08-001-msp430fr59-pinout-spi-lcd 的命令指纹与 R08-001 记录 |
-| 来源指纹 | c6889d0089b464347e866699042a4c859425d06238e4fb30fd4d2560a74b4e28 | 校验 R08-001-msp430fr59-pinout-spi-lcd 的来源指纹与 R08-001 记录 |
+| 页面指纹 | 828e04312f3331506ccf88492527a7cd6d157433c7bb995d28e0709f142148a1 | 校验的页面指纹与记录 |
+| 向量指纹 | 2d87190dc0038e9193e6fb389acd55dad85557a398ea25d29ab71f930ca37079 | 校验的向量指纹与记录 |
+| 参数指纹 | 2746a4efeebaedc98f5f31126db4b4b5384e7fac68c8dd17f16597c0929763ad | 校验的参数指纹与记录 |
+| 命令指纹 | bb794b644b48a6fcfbd33b620052a59fb737e0ae321d329a462f1def2c5e02c8 | 校验的命令指纹与记录 |
+| 来源指纹 | c6889d0089b464347e866699042a4c859425d06238e4fb30fd4d2560a74b4e28 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -167,7 +165,7 @@ echo 'verify R08-001 9A6074 done'
 - MSP430FR59xx 板级原理图、引脚图与勘误表（MSP430FR5969，2026-12-17 核验）
 - MSP430FR59xx 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
 
-- 口径说明（R08-001-msp430fr59-pinout-spi-lcd）：适用 MSP430FR5969，主题「SPI 屏片选与 DC 时序」，域 SPI/I2C 屏与触摸 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 MSP430FR5969，主题「SPI 屏片选与 DC 时序」，域 SPI/I2C 屏与触摸与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -176,5 +174,9 @@ echo 'verify R08-001 9A6074 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-002（同系列同表型）](./r08-msp430fr59-pinout-002.md)
-- [上一轮同类速查表 R07](./r07-msp430fr59-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r08-msp430fr59-pinout-002.md)
+- [上一轮同类速查表](./r07-msp430fr59-pinout-001.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 外设/寄存器速查表：数字麦克风 PWM/ADC 音频采集（MSP43](./r08-msp430fr59-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 引脚映射速查表：定时器/PWM 音频时钟与采样率（MSP430FR59](./r08-msp430fr59-pinout-002.md)

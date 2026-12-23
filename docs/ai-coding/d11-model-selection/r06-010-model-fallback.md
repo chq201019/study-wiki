@@ -1,9 +1,8 @@
 ---
 title: "模型选型：模型降级与回退"
-description: "模型降级与回退：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "model"]
+description: "模型降级与回退：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：模型降级与回退
 
-配置 sldh65：校验 0xF914、电流 836 mA、阈值 75 %、总线 DMA、时钟 163 MHz、偏移 0x7BF3。 口径 sldh65：功率 896 mW；温度 82 °C；重试 6 次；步长 26 KB；接口 CAN；阈值 63 %；主题 模型降级与回退。 样例 sldh65：频率 413 kHz，时钟 179 MHz，温度 55 °C，校验 0x6D8A，偏移 0x204D，超时 583 ms。
+配置 sldh65：校验 0xF914、电流 836 mA、阈值 75 %、总线 DMA、时钟 163 MHz、偏移 0x7BF3。口径 sldh65：功率 896 mW；温度 82 °C；重试 6 次；步长 26 KB；接口 CAN；阈值 63 %；主题模型降级与回退。样例 sldh65：频率 413 kHz，时钟 179 MHz，温度 55 °C，校验 0x6D8A，偏移 0x204D，超时 583 ms。
 
 ## 适用范围与核验口径（rewbfw）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 sldh65：掩码 0x724C，样本 59 条，阈值 65 %，电流 496 mA，偏移 0x204D。 样例 sldh65：电压 2.0 V、温度 67 °C、样本 20 条、偏移 0xB84C。 配置 sldh65：样本 37 组，频率 352 kHz，偏移 0x4C8F，电压 3.5 V，时钟 173 MHz，总线 GPIO。
+归档 sldh65：掩码 0x724C，样本 59 条，阈值 65 %，电流 496 mA，偏移 0x204D。样例 sldh65：电压 2.0 V、温度 67 °C、样本 20 条、偏移 0xB84C。配置 sldh65：样本 37 组，频率 352 kHz，偏移 0x4C8F，电压 3.5 V，时钟 173 MHz，总线 GPIO。
 
 ## 核心要点（8 条）（rewbfw）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-010） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-010） |
 
-验收 sldh65：掩码 0x724C，电流 424 mA，时钟 34 MHz，步长 17 KB，校验 0x8326，偏移 0x7BF3。 复核 sldh65：总线 GPIO，重试 5 次，掩码 0xC738，超时 592 ms，步长 56 KB，频率 432 kHz。 配置 sldh65：偏移 0x7A8D，样本 114 条，重试 1 轮，掩码 0x40EC，电压 2.2 V。
+验收 sldh65：掩码 0x724C，电流 424 mA，时钟 34 MHz，步长 17 KB，校验 0x8326，偏移 0x7BF3。复核 sldh65：总线 GPIO，重试 5 次，掩码 0xC738，超时 592 ms，步长 56 KB，频率 432 kHz。配置 sldh65：偏移 0x7A8D，样本 114 条，重试 1 轮，掩码 0x40EC，电压 2.2 V。
 
 ```bash
 # 主题：模型降级与回退（D11-new-010）
@@ -136,27 +135,30 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010D0 / 24 MHz / 218 ms / 3.2 V / 62% / 272 KB / R06-D11 / E0487 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010D0 / 24 MHz / 218 ms / 3.2 V / 62% / 272 KB / E0487 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rewbfw）
 
-记录 sldh65：功率 720 mW，样本 36 份，重试 1 轮，偏移 0xB84C，步长 30 KB。 验收 sldh65：功率 146 mW，阈值 70 %，电压 2.9 V，接口 SPI，校验 0x8326，时钟 108 MHz。 核对 sldh65：掩码 0x724C，温度 55 °C，电压 2.7 V，功率 861 mW，步长 6 KB；命令 ollama run qwen2.5:7b。
+记录 sldh65：功率 720 mW，样本 36 份，重试 1 轮，偏移 0xB84C，步长 30 KB。验收 sldh65：功率 146 mW，阈值 70 %，电压 2.9 V，接口 SPI，校验 0x8326，时钟 108 MHz。核对 sldh65：掩码 0x724C，温度 55 °C，电压 2.7 V，功率 861 mW，步长 6 KB；命令 ollama run qwen2.5:7b。
 
-归档 sldh65：频率 609 kHz，总线 GPIO，超时 217 ms，电压 3.3 V，功率 335 mW。 复核 sldh65：时钟 24 MHz；温度 58 °C；电流 823 mA；总线 GPIO；样本 104 条。 记录 sldh65：总线 I2C；电流 874 mA；超时 600 ms；电压 3.5 V；功率 86 mW；偏移 0x7BF3。
+归档 sldh65：频率 609 kHz，总线 GPIO，超时 217 ms，电压 3.3 V，功率 335 mW。复核 sldh65：时钟 24 MHz；温度 58 °C；电流 823 mA；总线 GPIO；样本 104 条。记录 sldh65：总线 I2C；电流 874 mA；超时 600 ms；电压 3.5 V；功率 86 mW；偏移 0x7BF3。
 
-记录 sldh65：步长 9 KB，电流 112 mA，重试 3 轮，温度 17 °C，接口 CAN。 基线 sldh65：时钟 48 MHz；温度 34 °C；超时 476 ms；重试 5 轮。 样例 sldh65：样本 88 条；电压 3.3 V；温度 51 °C；重试 7 次。 配置 sldh65：超时 584 ms，样本 110 份，总线 SPI，接口 I2C。 复核 sldh65：超时 405 ms、偏移 0x9763、电流 900 mA、重试 7 次、温度 18 °C、电压 3.4 V。
+记录 sldh65：步长 9 KB，电流 112 mA，重试 3 轮，温度 17 °C，接口 CAN。基线 sldh65：时钟 48 MHz；温度 34 °C；超时 476 ms；重试 5 轮。样例 sldh65：样本 88 条；电压 3.3 V；温度 51 °C；重试 7 次。配置 sldh65：超时 584 ms，样本 110 份，总线 SPI，接口 I2C。复核 sldh65：超时 405 ms、偏移 0x9763、电流 900 mA、重试 7 次、温度 18 °C、电压 3.4 V。
 
 ## 关联阅读（rewbfw）
 
-- R06 原位补强原页：[r01-010-cost-model-selection-evaluation.md](r01-010-cost-model-selection-evaluation.md)
-- 同模块 R06 关联页（D11-new-001）：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
+- 同模块关联页（D11-new-001）：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rewbfw）
 
-基线 sldh65：校验 0xF914；步长 4 KB；总线 DMA；偏移 0xB84C；功率 437 mW。 基线 sldh65：温度 81 °C；超时 211 ms；总线 ADC；步长 9 B。 样例 sldh65：频率 357 kHz、功率 701 mW、总线 ADC、掩码 0x40EC。 跟踪 sldh65：时钟 95 MHz，样本 115 组，阈值 85 %，频率 330 kHz。 提醒 sldh65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型降级与回退」记录不符以官方最新页面为准。 核对 sldh65：记录 D11-new-010 的主题为「模型降级与回退」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+基线 sldh65：校验 0xF914；步长 4 KB；总线 DMA；偏移 0xB84C；功率 437 mW。基线 sldh65：温度 81 °C；超时 211 ms；总线 ADC；步长 9 B。样例 sldh65：频率 357 kHz、功率 701 mW、总线 ADC、掩码 0x40EC。跟踪 sldh65：时钟 95 MHz，样本 115 组，阈值 85 %，频率 330 kHz。提醒 sldh65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型降级与回退」记录不符以官方最新页面为准。核对 sldh65：记录 D11-new-010 的主题为「模型降级与回退」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：延迟与成本路由](./r06-009-latency-cost-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：本地与云端测试生成取舍—— 失败案例、复现验证与清单](./r06-deepen-001-local-vs-cloud-test.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32F4 外设/寄存器速查表：ADC（STM32F446RET6 · R01-009）"
-description: "STM32F4 外设/寄存器速查表：ADC；适用 STM32F446RET6 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F4 外设/寄存器速查表：ADC（STM32F446RET6）"
+description: "STM32F4 外设/寄存器速查表：ADC；适用 STM32F446RET6 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F446RET6 / STM32CubeF4 v1.28.0 / HAL v1.28.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32F4 外设/寄存器速查表：ADC（STM32F446RET6 · R01-009）
+# STM32F4 外设/寄存器速查表：ADC（STM32F446RET6）
 
-> **适用型号/版本**：STM32F4（代表型号：STM32F446RET6）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F4（代表型号：STM32F446RET6）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 6. **DMA / DMAMUX** — 配置入口 DMA_ISR / DMA_IFCR / DMA_CCRx / DMA_CNDTRx / DMA_CPARx / DMA_CMARx；F4+ Stream；H7 DMAMUX/BDMA；外设/内存到内存搬运、循环/普通模式、优先级、传输宽度与地址递增；边界条件：通道/请求映射按系列不同；F7/H7 Cache 一致性需 clean/invalidate；传输完成中断清标志；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **LCD / FMC / DCMI / 以太网**：关键寄存器/接口 LTDC_* / DCMI_* / FMC_* / ETH_MAC_*；配置与用法：LCD-TFT 控制器、并口摄像头、外部存储器总线、Ethernet MAC（按系列）；易错/边界：高引脚数封装才有；DMA/Cache 与总线带宽；外部 SDRAM 时序配置复杂。
 8. **Flash / 选项字节** 寄存器组：FLASH_ACR / FLASH_KEYR / FLASH_SR / FLASH_CR；FLASH_OPTKEYR/OPTCR/OPTR；使用要点：等待周期/预取/Cache；页/扇区擦除、编程、写保护、读出保护 RDP、BOR/复位选项；限制条件：不同系列页/扇区大小不同；误开 RDP Level 2 永久锁定调试；Flash 写期间中断取指可能停顿；初始化前先确认外设时钟/引脚复用与复位值。
-9. **系列专属外设/特性** — 配置入口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；F4 有 FPU、DSP、DART、FSMC/FMC（大容量）、DCMI、以太网（部分）、USB OTG FS/HS、RNG/CRYP（部分）；先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；边界条件：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **系列专属外设/特性** — 配置入口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；F4 有 FPU、DSP、DART、FSMC/FMC（大容量）、DCMI、以太网（部分）、USB OTG FS/HS、RNG/CRYP（部分）；先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；边界条件：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **TIM（通用/高级）**：关键寄存器/接口 TIMx_CR1 / PSC / ARR / CCRx / CCMRx / BDTR（高级）；编码器接口；配置与用法：定时/PWM/输入捕获/输出比较/编码器/死区互补输出；16/32-bit 按系列；易错/边界：高级定时器需使能 BDTR.MOE 才有输出；APB 定时器时钟可能 2×PCLK；PSC/ARR 为 16-bit 需注意溢出。
 11. **RNG / CRYP / HASH / PKA** 寄存器组：RNG_CR/SR/DR；CRYP_* / HASH_* / PKA_*；使用要点：硬件随机数、AES/DES/HASH、公钥加速（按系列）；安全启动/固件签名；限制条件：部分系列无密码外设；使用前查参考手册与勘误；安全密钥存储与生命周期管理；初始化前先确认外设时钟/引脚复用与复位值。
 12. **定时器/PWM** — 配置入口 TIMx_CR1 / PSC / ARR / CCRx / CCMRx / BDTR（高级定时器）；编码器模式；PWM 频率 = TimerClk / ((PSC+1)(ARR+1))；高级定时器输出需使能 MOE/BDTR；边界条件：APB 定时器时钟可能为 APB 总线 2 倍（APB 预分频≠1）；F1/F4 需查时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F4 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F4 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-f4-periph-004](./r01-stm32-f4-periph-004.md)
+
+---
+
+**上一篇**：[STM32F4 外设/寄存器速查表：定时器/PWM（STM32F429ZIT6](./r01-stm32-f4-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 外设/寄存器速查表：GPIO 复用与电气（Nucleo-F401RE](./r01-stm32-f4-periph-010.md)

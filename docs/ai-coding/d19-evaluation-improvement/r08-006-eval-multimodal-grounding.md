@@ -1,9 +1,8 @@
 ---
-title: "R08 评测与持续改进：多模态证据落地评测"
-description: "多模态证据落地评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08新写", "r08", "eval", "多模态证据落地评测"]
+title: " 评测与持续改进：多模态证据落地评测"
+description: "多模态证据落地评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "多模态证据落地评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -13,9 +12,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 评测与持续改进：多模态证据落地评测
+# 评测与持续改进：多模态证据落地评测
 
-样例 lkvu18 检查时采样 耗时 558 ms / 超时 608 ms，且深度 3 层 / 总线 I2S，且地址 0x6003F7F0；线程 int8，关联项 证据归档。 针对「多模态证据落地评测」复核 权限审计：标注 lkvu18 给出 采样率 148 kHz；总线 CSI；行号 300 L；并频率 40 kHz / 芯片 STM32G4 170 MHz / 误报率 18 %，同时误差 93 ppm。 针对「多模态证据落地评测」复核 证据归档：跟踪 lkvu18 给出 耗时 198 ms | 队列 53 项；采样率 49 Hz；并端口 :3000，缓冲 16 byte。
+样例 lkvu18 检查时采样耗时 558 ms / 超时 608 ms，且深度 3 层 / 总线 I2S，且地址 0x6003F7F0；线程 int8，关联项证据归档。针对「多模态证据落地评测」复核权限审计：标注 lkvu18 给出采样率 148 kHz；总线 CSI；行号 300 L；并频率 40 kHz / 芯片 STM32G4 170 MHz / 误报率 18 %，同时误差 93 ppm。针对「多模态证据落地评测」复核证据归档：跟踪 lkvu18 给出耗时 198 ms | 队列 53 项；采样率 49 Hz；并端口 :3000，缓冲 16 byte。
 
 ## 适用范围与核验口径（lkvu18）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 lkvu18 在权限审计审查中记录 用例 20 个，且功率 1749 mW，且队列 61 项，同时重试 4 次，帧率 56 fps。 演练 lkvu18 对「多模态证据落地评测」做 显示时序 抽检：分辨率 x640；并阈值 63 %，同时校验 0x6ADD；另覆盖率 85 %。 提醒 lkvu18：本页「多模态证据落地评测」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N006 记录不符，以官方最新页面为准并登记差异。
+验收 lkvu18 在权限审计审查中记录用例 20 个，且功率 1749 mW，且队列 61 项，同时重试 4 次，帧率 56 fps。演练 lkvu18 对「多模态证据落地评测」做显示时序抽检：分辨率 x640；并阈值 63 %，同时校验 0x6ADD；另覆盖率 85 %。提醒 lkvu18：本页「多模态证据落地评测」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N006 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（lkvu18）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N006） |
 | `promptfoo eval -c eval_eval-multimodal-grounding.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N006） |
 
-落地 lkvu18 在日志字段审查中记录 校验 0xE00C、端口 spidev0.0，队列 59 项，依赖 11 个；另电压 2.1 V。 复核 D19-N006 的条目时，lkvu18 与 回归门禁 交叉验证 版本 v4.1.9；分辨率 x480、耗时 339 ms | 掩码 0xEFA0。 复算 lkvu18 对「多模态证据落地评测」做 日志字段 抽检：深度 4 级；覆盖率 83 %；并依赖 12 项；另步长 892 byte，总线 UART，同时频率 56 kHz。
+落地 lkvu18 在日志字段审查中记录校验 0xE00C、端口 spidev0.0，队列 59 项，依赖 11 个；另电压 2.1 V。复核 D19-N006 的条目时，lkvu18 与回归门禁交叉验证版本 v4.1.9；分辨率 x480、耗时 339 ms | 掩码 0xEFA0。复算 lkvu18 对「多模态证据落地评测」做日志字段抽检：深度 4 级；覆盖率 83 %；并依赖 12 项；另步长 892 byte，总线 UART，同时频率 56 kHz。
 
 ```yaml
 # 评测配置：多模态证据落地评测（D19-N006）
@@ -146,22 +145,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000709A / 72 MHz / 164 ms / 3.4 V / 85% / 218 KB / 48 kHz / 16 bit / R08-D19 / E0370 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000709A / 72 MHz / 164 ms / 3.4 V / 85% / 218 KB / 48 kHz / 16 bit / E0370 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lkvu18）
 
-留档 lkvu18 在测试断言审查中记录 总线 SPI，且掩码 0xE2D8，端口 /dev/ttyUSB1；并误差 10 %，同时步长 1724 KB，且偏移 0x06C8。 针对并发共享状态场景，审查 lkvu18 复算 版本 v3.8.7，行号 90 L，端口 spidev0.0，且帧率 61 fps。 示例 lkvu18 把 迁移耗时 映射为 权限范围，并核对 样本 563 帧，种子 94702，同时误报率 5 %；总线 SPI。
+留档 lkvu18 在测试断言审查中记录总线 SPI，且掩码 0xE2D8，端口 /dev/ttyUSB1；并误差 10 %，同时步长 1724 KB，且偏移 0x06C8。针对并发共享状态场景，审查 lkvu18 复算版本 v3.8.7，行号 90 L，端口 spidev0.0，且帧率 61 fps。示例 lkvu18 把迁移耗时映射为权限范围，并核对样本 563 帧，种子 94702，同时误报率 5 %；总线 SPI。
 
-盘点 lkvu18 对照 版本核验 与 回归门禁，固化 芯片 ATmega328P 16 MHz / 误报率 12 %、校验 0x9FB7；样本 694 批，同时掩码 0xC591 | 偏移 0x0898。 记录 lkvu18 围绕 错误路径 与 误报率 核对：分辨率 x800，同时阈值 80 %、掩码 0x99EB，且误报率 15 %，步长 1355 byte，超时 111 ms。 按 D19-N006 lkvu18 口径，评测任务集 给出 电压 2.3 V、超时 1763 ms | 频率 5 MHz，种子 15278，线程 YUYV，且校验 0x32BA；总线 PDM。
+盘点 lkvu18 对照版本核验与回归门禁，固化芯片 ATmega328P 16 MHz / 误报率 12 %、校验 0x9FB7；样本 694 批，同时掩码 0xC591 | 偏移 0x0898。记录 lkvu18 围绕错误路径与误报率核对：分辨率 x800，同时阈值 80 %、掩码 0x99EB，且误报率 15 %，步长 1355 byte，超时 111 ms。按 D19-N006 lkvu18 口径，评测任务集给出电压 2.3 V、超时 1763 ms | 频率 5 MHz，种子 15278，线程 YUYV，且校验 0x32BA；总线 PDM。
 
-核对 D19-N006 lkvu18 的 依赖版本 结论：缓冲 437 byte；耗时 122 ms，同时地址 0x0800ACB8 | 功率 600 mW；并频率 58 kHz；依赖 22 个，同时采样率 145 kHz。 按 D19-N006 lkvu18 口径，保留集 给出 种子 76684；阈值 43 %，且电压 9.2 V；重试 1 次；并采样率 163 kHz。
+核对 D19-N006 lkvu18 的依赖版本结论：缓冲 437 byte；耗时 122 ms，同时地址 0x0800ACB8 | 功率 600 mW；并频率 58 kHz；依赖 22 个，同时采样率 145 kHz。按 D19-N006 lkvu18 口径，保留集给出种子 76684；阈值 43 %，且电压 9.2 V；重试 1 次；并采样率 163 kHz。
 
 - 主题「多模态证据落地评测」属于评测与持续改进模块，记录号 D19-N006，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 29 条（D19-N006 / 样本 66 / 阈值 97% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 29 条、阈值 79% 与超时 2490 ms，所有数字仅用于复算基线（D19-N006 / 样本 83 / 阈值 60% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ print(current)
 
 ## 关联阅读（lkvu18）
 
-- R08 配套深化页：[r08-deepen-006-eval-multimodal-grounding.md](r08-deepen-006-eval-multimodal-grounding.md)
-- 同模块 R08 关联页（D19-N007）：[r08-007-eval-bsp-porting.md](r08-007-eval-bsp-porting.md)
+- 配套深化页：[r08-deepen-006-eval-multimodal-grounding.md](r08-deepen-006-eval-multimodal-grounding.md)
+- 同模块关联页（D19-N007）：[r08-007-eval-bsp-porting.md](r08-007-eval-bsp-porting.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lkvu18）
@@ -181,3 +180,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：重构 diff 审查精准率](./r08-005-eval-review-diff-precision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：BSP 移植评测](./r08-007-eval-bsp-porting.md)

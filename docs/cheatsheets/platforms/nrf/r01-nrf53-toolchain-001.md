@@ -1,15 +1,13 @@
 ---
-title: "nRF5340 工具链命令速查表：配置菜单（nRF5340-DK (PCA10095) · R01-001）"
-description: "nRF5340 工具链命令速查表：配置菜单；适用 nRF5340-DK (PCA10095) 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF5340 工具链命令速查表：配置菜单（nRF5340-DK (PCA10095)）"
+description: "nRF5340 工具链命令速查表：配置菜单；适用 nRF5340-DK (PCA10095) 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340-DK (PCA10095) / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF5340 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# nRF5340 工具链命令速查表：配置菜单（nRF5340-DK (PCA10095) · R01-001）
+# nRF5340 工具链命令速查表：配置菜单（nRF5340-DK (PCA10095)）
 
-> **适用型号/版本**：nRF5340（代表型号：nRF5340-DK (PCA10095)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF5340（代表型号：nRF5340-DK (PCA10095)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ west init -m https://github.com/nrfconnect/sdk-nrf --mr v3.0.0 ncs && cd ncs && 
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-nrf53-toolchain-004](./r01-nrf53-toolchain-004.md)
+
+---
+
+**上一篇**：[nRF5340 移植/验证速查表：从 nRF5340 迁到 nRF54：ADC/PWM 模拟外设](./r01-nrf53-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 工具链命令速查表：网络核构建（nRF5340）（nRF5340 Audio DK](./r01-nrf53-toolchain-002.md)

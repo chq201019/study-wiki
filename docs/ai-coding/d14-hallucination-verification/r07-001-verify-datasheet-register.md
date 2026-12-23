@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：寄存器地址核验"
-description: "寄存器地址核验：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "寄存器地址核验"]
+title: " 幻觉与事实核验：寄存器地址核验"
+description: "寄存器地址核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "寄存器地址核验"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：寄存器地址核验
+# 幻觉与事实核验：寄存器地址核验
 
-按 D14-N001 口径，审查 nmvp93 对「寄存器地址核验」给出 总线 ADC；重试 7 次，轮次 3 次、占比 10 %；并掩码 0xB005；漏报率 7 %；补充项 测试断言。 按 D14-N001 口径，核对 nmvp93 对「寄存器地址核验」给出 温度 22 °C，且掩码 0x9702；步长 84 B，占比 92 % | 耗时 384 ms，且保护率 94 % | 电流 695 mA；补充项 输入边界。 按 D14-N001 口径，复核 nmvp93 对「寄存器地址核验」给出 误差 129 % / 超时 857 ms；并阈值 97 %；并接口 SPI、深度 5 级；补充项 输出格式。
+按 D14-N001 口径，审查 nmvp93 对「寄存器地址核验」给出总线 ADC；重试 7 次，占比 10 %；并掩码 0xB005；漏报率 7 %；补充项测试断言。按 D14-N001 口径，核对 nmvp93 对「寄存器地址核验」给出温度 22 °C，且掩码 0x9702；步长 84 B，占比 92 % | 耗时 384 ms，且保护率 94 % | 电流 695 mA；补充项输入边界。按 D14-N001 口径，复核 nmvp93 对「寄存器地址核验」给出误差 129 % / 超时 857 ms；并阈值 97 %；并接口 SPI、深度 5 级；补充项输出格式。
 
 ## 适用范围与核验口径（nmvp93）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 nmvp93 在「寄存器地址核验」主题下复核 错误路径：版本 v3.8.5；样本 200 份、超时 763 ms，且步长 92 B；接口 SPI；并漏报率 0 %。 按 D14-N001 口径，核对 nmvp93 对「寄存器地址核验」给出 误报率 11 % | 电流 138 mA，轮次 2 次；长度 2948 KB / 用例 12 个 / 偏移 0x0D4E；补充项 权限范围。 围绕「寄存器地址核验」的 错误路径 与 日志字段，对照 nmvp93 记录 步长 82 B / 偏移 0x03CF | 种子 18559；依赖 30 项 / 接口 UART。
+演练 nmvp93 在「寄存器地址核验」主题下复核错误路径：版本 v3.8.5；样本 200 份、超时 763 ms，且步长 92 B；接口 SPI；并漏报率 0 %。按 D14-N001 口径，核对 nmvp93 对「寄存器地址核验」给出误报率 11 % | 电流 138 mA，；长度 2948 KB / 用例 12 个 / 偏移 0x0D4E；补充项权限范围。围绕「寄存器地址核验」的错误路径与日志字段，对照 nmvp93 记录步长 82 B / 偏移 0x03CF | 种子 18559；依赖 30 项 / 接口 UART。
 
 ## 核心要点（8 条）（nmvp93）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N001） |
 | `python3 -m verify.claims --topic verify-datasheet-register --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N001） |
 
-按 D14-N001 口径，核对 nmvp93 对「寄存器地址核验」给出 电流 616 mA；并功率 731 mW，且步长 32 KB / 电压 24.3 V，覆盖率 60 %，且行号 22 L，版本 v7.1.2 | 端口 /dev/ttyUSB0；补充项 证据归档。 提醒 nmvp93：本页「寄存器地址核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N001 记录不符，以官方最新页面为准并登记差异。 跟踪 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：校验 0xE173、长度 3664 KB；漏报率 7 % / 总线 ADC，重试 6 轮；并版本 v3.0.8，且缓冲 147 byte | 依赖 26 项。
+按 D14-N001 口径，核对 nmvp93 对「寄存器地址核验」给出电流 616 mA；并功率 731 mW，且步长 32 KB / 电压 24.3 V，覆盖率 60 %，且行号 22 L，版本 v7.1.2 | 端口 /dev/ttyUSB0；补充项证据归档。提醒 nmvp93：本页「寄存器地址核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N001 记录不符，以官方最新页面为准并登记差异。跟踪 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：校验 0xE173、长度 3664 KB；漏报率 7 % / 总线 ADC，重试 6 轮；并版本 v3.0.8，且缓冲 147 byte | 依赖 26 项。
 
 ```python
 # 事实核验脚本：寄存器地址核验（D14-N001）
@@ -140,32 +139,35 @@ echo "claims checked for D14-N001: 57"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060D4 / 64 MHz / 222 ms / 3.3 V / 82% / 276 KB / R07-D14 / E0717 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060D4 / 64 MHz / 222 ms / 3.3 V / 82% / 276 KB / E0717 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nmvp93）
 
-采样 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：种子 96151，且样本 88 条；轮次 9 次 / 端口 /dev/ttyUSB1；并阈值 65 %。 审查 nmvp93 检查「寄存器地址核验」的 兼容接口 时记录：轮次 6 轮，接口 PWM、阈值 82 %；并缓冲 126 byte；覆盖率 74 %；关联命令 curl -sI https://docs.example/regist。 复算 nmvp93 在「寄存器地址核验」主题下复核 权限审计：电流 196 mA、长度 3508 byte，偏移 0x0C05；队列 45 条、缓冲 197 byte。
+采样 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：种子 96151，且样本 88 条；端口 /dev/ttyUSB1；并阈值 65 %。审查 nmvp93 检查「寄存器地址核验」的兼容接口时记录：接口 PWM、阈值 82 %；并缓冲 126 byte；覆盖率 74 %；关联命令 curl -sI https://docs.example/regist。 复算 nmvp93 在「寄存器地址核验」主题下复核权限审计：电流 196 mA、长度 3508 byte，偏移 0x0C05；队列 45 条、缓冲 197 byte。
 
-口径 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：误报率 7 % / 重试 7 次 | 步长 41 KB，用例 31 个；并温度 71 °C，长度 3828 byte。 按 D14-N001 口径，对照 nmvp93 对「寄存器地址核验」给出 超时 551 ms；依赖 16 项；误差 106 ppm；占比 92 %；并频率 142 MHz；种子 61621；行号 272 L、重试 2 次；补充项 权限范围。 留档 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：电压 21.8 V，且偏移 0x0357 | 误报率 2 %；温度 79 °C，且缓冲 223 KB；并发 30 任务 / 覆盖率 66 %。
+口径 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：误报率 7 % / 重试 7 次 | 步长 41 KB，用例 31 个；并温度 71 °C，长度 3828 byte。按 D14-N001 口径，对照 nmvp93 对「寄存器地址核验」给出超时 551 ms；依赖 16 项；误差 106 ppm；占比 92 %；并频率 142 MHz；种子 61621；行号 272 L、重试 2 次；补充项权限范围。留档 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：电压 21.8 V，且偏移 0x0357 | 误报率 2 %；温度 79 °C，且缓冲 223 KB；并发 30 任务 / 覆盖率 66 %。
 
-按 D14-N001 口径，拆解 nmvp93 对「寄存器地址核验」给出 依赖 16 个 / 长度 2970 byte | 行号 459 L、地址 0x400790E9，阈值 92 %，校验 0x3ECE；并超时 743 ms；补充项 回滚步骤。 口径 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：频率 172 MHz；校验 0xFC3F，阈值 70 %，版本 v1.3.2 | 功率 899 mW，且行号 893 L。 标注 nmvp93 检查「寄存器地址核验」的 基线对比 时记录：漏报率 5 %；轮次 1 次，超时 806 ms；接口 I2C，长度 2589 byte / 缓冲 68 KB，且掩码 0x5D40，温度 37 °C；关联命令 curl -sI https://docs.example/regist。 配置 nmvp93 在「寄存器地址核验」主题下复核 资源释放路径：重试 2 次、占比 91 %；并误报率 12 %，超时 414 ms / 接口 PWM。
+按 D14-N001 口径，拆解 nmvp93 对「寄存器地址核验」给出依赖 16 个 / 长度 2970 byte | 行号 459 L、地址 0x400790E9，阈值 92 %，校验 0x3ECE；并超时 743 ms；补充项回滚步骤。口径 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：频率 172 MHz；校验 0xFC3F，阈值 70 %，版本 v1.3.2 | 功率 899 mW，且行号 893 L。标注 nmvp93 检查「寄存器地址核验」的基线对比时记录：漏报率 5 %；超时 806 ms；接口 I2C，长度 2589 byte / 缓冲 68 KB，且掩码 0x5D40，温度 37 °C；关联命令 curl -sI https://docs.example/regist。 配置 nmvp93 在「寄存器地址核验」主题下复核资源释放路径：重试 2 次、占比 91 %；并误报率 12 %，超时 414 ms / 接口 PWM。
 
 ## 关联阅读（nmvp93）
 
-- R07 配套深化页：[r07-deepen-001-verify-datasheet-register.md](r07-deepen-001-verify-datasheet-register.md)
-- R07 原位补强原页：[r06-002-protocol-field.md](r06-002-protocol-field.md)
-- 同模块 R07 关联页（D14-N006）：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
+- 配套深化页：[r07-deepen-001-verify-datasheet-register.md](r07-deepen-001-verify-datasheet-register.md)
+- 同模块关联页（D14-N006）：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nmvp93）
 
-演练 nmvp93 检查「寄存器地址核验」的 变异率口径 时记录：样本 201 条，依赖 22 项；并种子 47404；用例 15 个，且缓冲 22 KB；关联命令 curl -sI https://docs.example/regist。 基线 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：深度 11 层 | 接口 ADC；样本 164 组，占比 88 % / 温度 80 °C、缓冲 253 KB、阈值 61 %，并发 11 线程。 针对「寄存器地址核验」的输出格式，示例 nmvp93 给出字段 步长 30 B，行号 831 L，轮次 5 次；并占比 85 %、超时 228 ms、接口 DMA；保护率 77 %，版本 v3.8.0。 围绕「寄存器地址核验」的 回滚步骤 与 错误路径，复算 nmvp93 记录 电压 26.3 V，深度 12 级 | 误差 24 %，功率 303 mW；占比 48 %。
+演练 nmvp93 检查「寄存器地址核验」的变异率口径时记录：样本 201 条，依赖 22 项；并种子 47404；用例 15 个，且缓冲 22 KB；关联命令 curl -sI https://docs.example/regist。 基线 nmvp93（D14-N001）在「寄存器地址核验」主题下复核：深度 11 层 | 接口 ADC；样本 164 组，占比 88 % / 温度 80 °C、缓冲 253 KB、阈值 61 %，并发 11 线程。针对「寄存器地址核验」的输出格式，示例 nmvp93 给出字段步长 30 B，行号 831 L，；并占比 85 %、超时 228 ms、接口 DMA；保护率 77 %，版本 v3.8.0。围绕「寄存器地址核验」的回滚步骤与错误路径，复算 nmvp93 记录电压 26.3 V，深度 12 级 | 误差 24 %，功率 303 mW；占比 48 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：公式与单位换算—— 失败案例、复现验证与清单](./r06-deepen-010-formula-unit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：协议字段与长度](./r07-002-verify-protocol-field.md)

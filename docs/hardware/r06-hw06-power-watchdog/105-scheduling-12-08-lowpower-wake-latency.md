@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: 任务调度功耗预算的低功耗模式与唤醒延迟：面向 HW-06 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-HW-06-163）。
-round: R06
+description: 任务调度功耗预算的低功耗模式与唤醒延迟：面向 HW-06 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 - STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
@@ -10,8 +9,6 @@ sources:
 - Texas Instruments MSP430x2xx/5xx Family User's Guide（SLAU144/SLAU208：中断、Timer_A/B、LPM、RTC_B）与 MSP430G2553/F5529 Datasheet、TI-RTOS 文档（核验日期 2026-12-17）
 - Microchip ATmega328P/ATmega2560/ATmega32U4 Datasheet（中断向量/Timer0-2/WDT/睡眠模式）与 avr-libc Reference Manual、FreeRTOS AVR 端口（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - hardware
 - hw-06
 - RTOS并发调度
@@ -33,18 +30,18 @@ verified_at: '2026-12-17'
 
 # 任务调度功耗预算：低功耗模式与唤醒延迟（负载）
 
-> 范围声明：R06-HW-06-163 只覆盖 任务调度功耗预算 的 低功耗模式与唤醒延迟，寄存器、引脚与 RTOS 参数按 通用 RTOS 硬件/板级与实时设计 文档 2026-12-17 口径列出。
+> 范围声明：只覆盖任务调度功耗预算的低功耗模式与唤醒延迟，寄存器、引脚与 RTOS 参数按通用 RTOS 硬件/板级与实时设计文档 2026-12-17 口径列出。
 
-## 知识点 1：R06-HW-06-163：任务调度功耗预算与低功耗模式与唤醒延迟的边界
+## 知识点 1：任务调度功耗预算与低功耗模式与唤醒延迟的边界
 
-R06-HW-06-163 把 任务调度功耗预算 的 低功耗模式与唤醒延迟 放回 RTOS/并发/调度 专题，强调时钟、优先级、内存与栈共享同一组实时性预算。从工程判定看，任务调度功耗预算 的 低功耗模式与唤醒延迟 在 R06-HW-06-163 中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。
+ 把任务调度功耗预算的低功耗模式与唤醒延迟放回 RTOS/并发/调度专题，强调时钟、优先级、内存与栈共享同一组实时性预算。从工程判定看，任务调度功耗预算的低功耗模式与唤醒延迟在中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。
 
-- 记录号：R06-HW-06-163；对象：任务调度功耗预算（HW-06 / 调度与实时性）。
+- 记录号：；对象：任务调度功耗预算（HW-06 / 调度与实时性）。
 - 关键约束：CPU 48 MHz 运行 18 mA/MHz 量级，休眠占空比 99% 平均电流 25 µA。
 - 目标模式：负载；主参考：通用 RTOS 硬件/板级与实时设计。
-- 核心判据：CTX_TP 波形、WCET_MEAS_REG 读回与 周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs 同时成立（R06-HW-06-163）。
+- 核心判据：CTX_TP 波形、WCET_MEAS_REG 读回与周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs 同时成立。
 
-- R06-HW-06-163 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,33 +51,33 @@ R06-HW-06-163 把 任务调度功耗预算 的 低功耗模式与唤醒延迟 �
 | F4 引脚/通道 | CTX_TP；中断/事件 Control_ISR |
 | F5 异常与边界 | PRIORITY_CFG_ERR；JITTER_EXCEED |
 | F6 公式/判据 | RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.08+0.00+0.01=0.09 ms；切换开销 6.8 µs |
-| F7 工具链/平台 | 通用 RTOS 硬件/板级与实时设计；板级调试 + 示波器/逻辑分析仪 + 手册复核；记录号 R06-HW-06-163 |
+| F7 工具链/平台 | 通用 RTOS 硬件/板级与实时设计；板级调试 + 示波器/逻辑分析仪 + 手册复核；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：从Control_ISR查任务调度功耗预算的低功耗模式与唤醒延迟异常
 
-在 R06-HW-06-163 中，任务调度功耗预算 的 低功耗模式与唤醒延迟 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。如果 任务调度功耗预算 在低功耗唤醒后失效，R06-HW-06-163 检查 WCET_MEAS_REG 是否掉电复位、时钟是否稳定与 CTX_TP 电平。
+在中，任务调度功耗预算的低功耗模式与唤醒延迟若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。如果任务调度功耗预算在低功耗唤醒后失效，检查 WCET_MEAS_REG 是否掉电复位、时钟是否稳定与 CTX_TP 电平。
 
-- R06-HW-06-163 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-06-163） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | CTX_TP 复用、时钟未起、WCET_MEAS_REG 未使能 | 读回 WCET_MEAS_REG 与 SCHED_CTRL_REG，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | PRIORITY_CFG_ERR | 优先级/栈/超时配置或远端错误 | 查 Control_ISR 计数、CTX_TP 波形与 period_measure 返回值 | 修正配置、栈大小或超时 |
 | JITTER_EXCEED | 负载过高/互斥竞争/时序抖动 | 记录 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-06-163 的边界测试覆盖 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 与 PRIORITY_CFG_ERR / JITTER_EXCEED，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 与 PRIORITY_CFG_ERR / JITTER_EXCEED，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-06-163）：3.3 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 PRIORITY_CFG_ERR 与 JITTER_EXCEED；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 PRIORITY_CFG_ERR 与 JITTER_EXCEED；修复前后写回复盘表。
 
 ## 知识点 3：任务调度功耗预算的低功耗模式与唤醒延迟：期望值、容差与读数
 
-复核 任务调度功耗预算 的 低功耗模式与唤醒延迟 时，R06-HW-06-163 对照 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 核对版本与测试条件，确认数值适用于 2026-12-17。R06-HW-06-163 把 任务调度功耗预算 的 低功耗模式与唤醒延迟 实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
+复核任务调度功耗预算的低功耗模式与唤醒延迟时，对照 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档核对版本与测试条件，确认数值适用于 2026-12-17。把任务调度功耗预算的低功耗模式与唤醒延迟实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
 
-- R06-HW-06-163 的测量/复核表（调度与实时性，环境 25±2°C）：
+- 的测量/复核表（调度与实时性，环境 25±2°C）：
 
-| 测量项（R06-HW-06-163） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 周期与抖动 | 周期 20 ms | 抖动 ±3.5 µs | 超差 ＜0.5% | GPIO + 逻辑分析仪 |
 | WCET/响应 | WCET 80 µs | R=0.09 ms（含切换 6.8 µs） | R ≤ 截止期 | DWT CYCCNT / Ozone |
@@ -88,35 +85,35 @@ R06-HW-06-163 把 任务调度功耗预算 的 低功耗模式与唤醒延迟 �
 | 抢占与切换 | 3 任务 | 切换 6.8 µs | 切换 ＜10 µs | GPIO/OS 跟踪打点示波器 |
 | 边界/异常 | PRIORITY_CFG_ERR | 优先级反转/饥饿可复现 | 恢复后指标回容差 | 注入高负载 + Trace |
 
-- R06-HW-06-163 的数值口径为 calculated，在 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 条件下用 板级调试 + 示波器/逻辑分析仪 + 手册复核 复核；超差时按故障树核对 CTX_TP 与 SCHED_CTRL_REG。
+- 的数值口径为 calculated，在 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 条件下用板级调试 + 示波器/逻辑分析仪 + 手册复核复核；超差时按故障树核对 CTX_TP 与 SCHED_CTRL_REG。
 
 ## 知识点 4：公式与事实：任务调度功耗预算的低功耗模式与唤醒延迟
 
-在 通用 RTOS 硬件/板级与实时设计 上配置 任务调度功耗预算，R06-HW-06-163 先经 period_measure 初始化，再读回 WCET_MEAS_REG 确认时钟与优先级设置生效。从手册视角，任务调度功耗预算 的 低功耗模式与唤醒延迟 对应 WCET_MEAS_REG、SCHED_CTRL_REG 与 Control_ISR 三组资源，R06-HW-06-163 逐项核对位域与复位值。
+在通用 RTOS 硬件/板级与实时设计上配置任务调度功耗预算，先经 period_measure 初始化，再读回 WCET_MEAS_REG 确认时钟与优先级设置生效。从手册视角，任务调度功耗预算的低功耗模式与唤醒延迟对应 WCET_MEAS_REG、SCHED_CTRL_REG 与 Control_ISR 三组资源，逐项核对位域与复位值。
 
-- 平台事实（R06-HW-06-163）：实时控制环 1 kHz 周期 1000 µs，抖动预算 ±10 µs，CPU 负载 62% 时预留 38% 余量吸收突发。
-- 对象与接口（R06-HW-06-163）：任务调度功耗预算 须同时核对 CTX_TP、WCET_MEAS_REG 与 SCHED_CTRL_REG 的读回条件。
-- 公式展开（R06-HW-06-163）：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.08+0.00+0.01=0.09 ms；切换开销 6.8 µs。
+- 平台事实：实时控制环 1 kHz 周期 1000 µs，抖动预算 ±10 µs，CPU 负载 62% 时预留 38% 余量吸收突发。
+- 对象与接口：任务调度功耗预算须同时核对 CTX_TP、WCET_MEAS_REG 与 SCHED_CTRL_REG 的读回条件。
+- 公式展开：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.08+0.00+0.01=0.09 ms；切换开销 6.8 µs。
 
-- R06-HW-06-163 的公式口径按 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-HW-06-163 的平台参数速查（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
+- 的平台参数速查（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-06-163） | 通用 RTOS 硬件/板级与实时设计 · 调度与实时性 |
+| 平台参数速查 | 通用 RTOS 硬件/板级与实时设计 · 调度与实时性 |
 | --- | --- |
 | 寄存器/配置 | SCHED_CTRL_REG、PERIOD_TIMER、WCET_MEAS_REG、LOAD_MEAS_REG |
 | 接口调用 | sched_cycle_start、period_measure、wcet_timestamp、cpu_load_sample |
 | 引脚/通道 | SCHED_TP、CTX_TP、LOAD_TP |
 | 中断/事件 | Period_Timer_IRQ、Control_ISR、Comm_IRQ |
 | 错误/边界 | DEADLINE_MISS、JITTER_EXCEED、PRIORITY_CFG_ERR |
-| 平台事实 | 实时控制环 1 kHz 周期 1000 µs，抖动预算 ±10 µs，CPU 负载 62% 时预留 38% 余量吸收突发。；调度优先级按周期分配：1 kHz 控制 > 100 Hz 采集 > 10 Hz 通信 > 日志任务，避免优先级反转。 |
+| 平台事实 | 实时控制环 1 kHz 周期 1000 µs，抖动预算 ±10 µs，CPU 负载 62% 时预留 38% 余量吸收突发。；调度优先级按周期分配：1 kHz 控制 > 100 Hz 采集 > 10 Hz 通信 > 日志任务，避免优先级反转。|
 | 关键数值 | 3.3 V、80 MHz、tick 250 Hz（4000 µs）、优先级 3/7、栈 384 words（1536 B）、堆 16 KB、tick 周期 4 ms、周期 20 ms、WCET 80 µs、抖动 3.5 µs、ISR 0.8 µs、切换 6.8 µs、互斥 10.0 ms、临界区 2.0 µs、队列 32×4 B、负载 18 %、看门狗 500 ms、休眠 8.0 µA、唤醒 40 µs、续航天数 1146 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 512 KB、RAM 32 KB、主频 80 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±50 ppm、容差 ±2% |
 
-- R06-HW-06-163 的核对基线（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
+- 的核对基线（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-06-163） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 80 MHz 主频，tick 250 Hz（4000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 3 任务，优先级 3/7，栈 384 words，水位 24 words |
@@ -127,43 +124,43 @@ R06-HW-06-163 把 任务调度功耗预算 的 低功耗模式与唤醒延迟 �
 
 ## 知识点 5：任务调度功耗预算放行清单与维护要点
 
-交付 任务调度功耗预算 的 低功耗模式与唤醒延迟 之前，R06-HW-06-163 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。验收 任务调度功耗预算 时，R06-HW-06-163 至少检查 CTX_TP 波形、WCET_MEAS_REG 读回、Control_ISR 计数、任务状态与日志五类证据。
+交付任务调度功耗预算的低功耗模式与唤醒延迟之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。验收任务调度功耗预算时，至少检查 CTX_TP 波形、WCET_MEAS_REG 读回、Control_ISR 计数、任务状态与日志五类证据。
 
-- R06-HW-06-163 交付前逐项勾选：
-- [ ] 确认 任务调度功耗预算 型号/修订版、通用 RTOS 硬件/板级与实时设计 工具链版本（板级调试 + 示波器/逻辑分析仪 + 手册复核）与记录号 R06-HW-06-163 已归档。
-- [ ] 核对 R06-HW-06-163 的 CTX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认任务调度功耗预算型号/修订版、通用 RTOS 硬件/板级与实时设计工具链版本（板级调试 + 示波器/逻辑分析仪 + 手册复核）与记录号已归档。
+- [ ] 核对的 CTX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 WCET_MEAS_REG 与 SCHED_CTRL_REG，确认 period_measure 调用成功且无 PRIORITY_CFG_ERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-06-163 的 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 与 周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs。
-- [ ] 完成 负载 边界测试：3.3 V 拉偏、负载 18% 与异常注入、JITTER_EXCEED 注入。
-- [ ] 保存 R06-HW-06-163 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 与周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs。
+- [ ] 完成负载边界测试：3.3 V 拉偏、负载 18% 与异常注入、JITTER_EXCEED 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-06-163 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-06-163）：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 任务调度功耗预算 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向任务调度功耗预算的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 6：任务调度功耗预算的负载实现与代码
 
-面向 任务调度功耗预算 的 低功耗模式与唤醒延迟，R06-HW-06-163 按下面 负载 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。若 任务调度功耗预算 的 低功耗模式与唤醒延迟 涉及临界区，R06-HW-06-163 在代码中标出关中断区间并测量其持续时间，不得超过 2.0 µs。
+面向任务调度功耗预算的低功耗模式与唤醒延迟，按下面负载步骤执行；顺序可按板卡调整，但读回与验证不得跳过。若任务调度功耗预算的低功耗模式与唤醒延迟涉及临界区，在代码中标出关中断区间并测量其持续时间，不得超过 2.0 µs。
 
-- 可复现步骤（R06-HW-06-163）：
-1. 确认 通用 RTOS 硬件/板级与实时设计 工具链（板级调试 + 示波器/逻辑分析仪 + 手册复核）版本与目标型号，记录 R06-HW-06-163 的 HW-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认通用 RTOS 硬件/板级与实时设计工具链（板级调试 + 示波器/逻辑分析仪 + 手册复核）版本与目标型号，记录的 HW-06 基线与 2026-12-17 资料版本。
 2. 核对 CTX_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 WCET_MEAS_REG、SCHED_CTRL_REG，调用 period_measure 并立即读回。
-4. 以 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 条件触发测试，保存 CTX_TP 波形或日志与 wcet_timestamp 输出，按 R06-HW-06-163 记录 周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs。
-5. 注入 PRIORITY_CFG_ERR 对应异常，确认 Control_ISR 计数、恢复动作与恢复时间符合本页故障树（R06-HW-06-163）。
+4. 以 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 条件触发测试，保存 CTX_TP 波形或日志与 wcet_timestamp 输出，按记录周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs。
+5. 注入 PRIORITY_CFG_ERR 对应异常，确认 Control_ISR 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-06-163，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-HW-06-163 | 任务调度功耗预算 | 低功耗模式与唤醒延迟 | tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs */
+/*  | 任务调度功耗预算 | 低功耗模式与唤醒延迟 | tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs */
 /* 平台：通用 RTOS 硬件/板级与实时设计；工具链：板级调试 + 示波器/逻辑分析仪 + 手册复核 */
 #include <stdint.h>
-#define R06_TICK_HZ      250
-#define R06_STACK_WORDS  384
-#define R06_PRIO_USER    3
-#define R06_PERIOD_MS    20
-#define R06_WDT_MS       500
+#define TICK_HZ      250
+#define STACK_WORDS  384
+#define PRIO_USER    3
+#define PERIOD_MS    20
+#define WDT_MS       500
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -181,8 +178,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=250 Hz (4000 us), prio=3/7, stack=384 words (1536 B) */
     /* 条件：tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs；队列 32 x 4 B，临界区 2.0 us */
@@ -191,43 +188,47 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=hwgen cid=R06-HW-06-163 reg=WCET_MEAS_REG pin=CTX_TP irq=Control_ISR */
+/* platform=hwgen cid= reg=WCET_MEAS_REG pin=CTX_TP irq=Control_ISR */
 /* 周期唤醒：vTaskDelayUntil / k_sleep 周期 20 ms，优先级 3 */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-06-163，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-06-163 台架/跟踪检查：任务调度功耗预算 / 低功耗模式与唤醒延迟
+#  台架/跟踪检查：任务调度功耗预算 / 低功耗模式与唤醒延迟
 # 期望：tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs；WCET_MEAS_REG 读回与写入一致，CTX_TP 波形/电平正常
 # 若失败：先查 SCHED_CTRL_REG 状态位、PRIORITY_CFG_ERR 与 JITTER_EXCEED，再记录 抢占式调度，tick 250 Hz（4 ms）、优先级 3/7、周期 20 ms、WCET 80 µs、CPU 负载 18%、3 任务
-echo "case=R06-HW-06-163 batch=HW-06 topic=scheduling pin=CTX_TP irq=Control_ISR tool=板级调试 + 示波器/逻辑分析仪 + 手册复核"
+echo "case= batch=HW-06 topic=scheduling pin=CTX_TP irq=Control_ISR tool=板级调试 + 示波器/逻辑分析仪 + 手册复核"
 ```
 
 
-> 排障 R06-HW-06-163：任务调度功耗预算 的 低功耗模式与唤醒延迟 出现 PRIORITY_CFG_ERR，复现条件 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs；保存 SCHED_CTRL_REG 状态与 CTX_TP 波形后排除外围，确认 period_measure 返回值被忽略，补错误检查后通过。
+> 排障：任务调度功耗预算的低功耗模式与唤醒延迟出现 PRIORITY_CFG_ERR，复现条件 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs；保存 SCHED_CTRL_REG 状态与 CTX_TP 波形后排除外围，确认 period_measure 返回值被忽略，补错误检查后通过。
 
 ## 知识点 7：任务调度功耗预算的负载版本差异与兼容
 
-从选型看，R06-HW-06-163 认为 任务调度功耗预算 适合 负载 场景的前提是 CPU 48 MHz 运行 18 mA/MHz 量级，休眠占空比 99% 平均电流 25 µA；条件变化需重算 周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs 余量。若将 任务调度功耗预算 用于量产，R06-HW-06-163 提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。
+从选型看，认为任务调度功耗预算适合负载场景的前提是 CPU 48 MHz 运行 18 mA/MHz 量级，休眠占空比 99% 平均电流 25 µA；条件变化需重算周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs 余量。若将任务调度功耗预算用于量产，提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。
 
-- R06-HW-06-163 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-06-163） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用 RTOS 硬件/板级与实时设计 + period_measure + CTX_TP | 板级调试 + 示波器/逻辑分析仪 + 手册复核 验证 周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs |
+| 本页方案 | 通用 RTOS 硬件/板级与实时设计 + period_measure + CTX_TP | 板级调试 + 示波器/逻辑分析仪 + 手册复核验证周期 20 ms、抖动 ±3.5 µs、CPU 负载 18%、切换 6.8 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | WCET_MEAS_REG、Control_ISR 与 wcet_timestamp 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-06-163 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 回归 period_measure 与 PRIORITY_CFG_ERR。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 4 ms、优先级 3/7、周期 20 ms、WCET 80 µs 回归 period_measure 与 PRIORITY_CFG_ERR。
 
-- 兼容提醒（R06-HW-06-163）：核对 CTX_TP 复用、WCET_MEAS_REG/SCHED_CTRL_REG 位域与 Control_ISR 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CTX_TP 复用、WCET_MEAS_REG/SCHED_CTRL_REG 位域与 Control_ISR 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R06-HW-06-163）
+## 交叉链接
 
-> 以下链接把 R06-HW-06-163 中的 任务调度功耗预算 与 低功耗模式与唤醒延迟 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的任务调度功耗预算与低功耗模式与唤醒延迟放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [24 编译与链接](/docs/software/cpp-basics/24-build)（软件编程 · SW-05）
 - [阶段项目：多任务采集控制器：中英术语与文档阅读（对照）](/docs/course/r06-cr04-embedded-rtos-route/014-rtos-06-19-bilingual-datasheet-terms)（课程路线 · CR-04）
 - [MSP430 TI-RTOS 与 LPM：定时器/PWM 触发同步](/docs/chips/r06-ch05-avr-51-msp-rtos/018-rtos-04-14-timer-pwm-trigger)（芯片专栏 · CH-05）
+
+---
+
+**上一篇**：[104-rtos-01-03-systick-clock-source](./104-rtos-01-03-systick-clock-source.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[106-rtos-01-08-lowpower-wake-latency](./106-rtos-01-08-lowpower-wake-latency.md)

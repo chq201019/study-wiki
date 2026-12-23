@@ -1,9 +1,8 @@
 ---
-title: "提示工程：CI 回归门禁 的注入隔离与验收"
-description: "CI 回归门禁 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "ci-regression", "injection-gate"]
+title: "提示工程：CI 回归门禁的注入隔离与验收"
+description: "CI 回归门禁 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "ci-regression", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：CI 回归门禁 的注入隔离与验收
+# 提示工程：CI 回归门禁的注入隔离与验收
 
-跟踪 zayo21：功率 703 mW、频率 754 kHz、步长 62 B、阈值 74 %、样本 106 组、时钟 236 MHz。 复核 zayo21：偏移 0x6E21；接口 I2C；步长 50 B；频率 370 kHz；温度 55 °C；总线 UART；主题 CI 回归门禁 · 注入隔离与验收。 口径 zayo21：电流 625 mA、温度 90 °C、样本 42 条、校验 0x3936、步长 3 B、接口 DMA。
+跟踪 zayo21：功率 703 mW、频率 754 kHz、步长 62 B、阈值 74 %、样本 106 组、时钟 236 MHz。复核 zayo21：偏移 0x6E21；接口 I2C；步长 50 B；频率 370 kHz；温度 55 °C；总线 UART；主题 CI 回归门禁 · 注入隔离与验收。口径 zayo21：电流 625 mA、温度 90 °C、样本 42 条、校验 0x3936、步长 3 B、接口 DMA。
 
 ## 适用范围与核验口径（yjvtiz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 zayo21：总线 GPIO；电压 2.6 V；偏移 0xF07E；步长 36 KB；接口 I2C；样本 72 组。 验收 zayo21：总线 UART；电压 3.3 V；步长 47 KB；超时 51 ms；温度 46 °C；接口 UART。 样例 zayo21：接口 ADC；样本 95 条；频率 728 kHz；阈值 57 %；偏移 0x2BBB。
+基线 zayo21：总线 GPIO；电压 2.6 V；偏移 0xF07E；步长 36 KB；接口 I2C；样本 72 组。验收 zayo21：总线 UART；电压 3.3 V；步长 47 KB；超时 51 ms；温度 46 °C；接口 UART。样例 zayo21：接口 ADC；样本 95 条；频率 728 kHz；阈值 57 %；偏移 0x2BBB。
 
 ## 核心要点（8 条）（yjvtiz）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-025） |
 | `promptfoo eval -c eval_ci-regression-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-025） |
 
-对照 zayo21：接口 UART；阈值 90 %；频率 148 kHz；总线 SPI；功率 107 mW。 跟踪 zayo21：偏移 0x6E21；时钟 190 MHz；频率 647 kHz；电压 2.9 V；阈值 78 %。 验收 zayo21：总线 I2C，样本 62 条，温度 21 °C，电流 398 mA，掩码 0xA081。
+对照 zayo21：接口 UART；阈值 90 %；频率 148 kHz；总线 SPI；功率 107 mW。跟踪 zayo21：偏移 0x6E21；时钟 190 MHz；频率 647 kHz；电压 2.9 V；阈值 78 %。验收 zayo21：总线 I2C，样本 62 条，温度 21 °C，电流 398 mA，掩码 0xA081。
 
 ```markdown
 # 任务书模板：CI 回归门禁 · 注入隔离与验收（D02-new-025）
@@ -141,27 +140,30 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008064 / 80 MHz / 110 ms / 3.1 V / 78% / 164 KB / R06-D02 / E0538 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008064 / 80 MHz / 110 ms / 3.1 V / 78% / 164 KB / E0538 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yjvtiz）
 
-样例 zayo21：温度 40 °C，电压 2.4 V，步长 37 KB，时钟 97 MHz，电流 482 mA，总线 CAN。 配置 zayo21：重试 3 次，时钟 89 MHz，电压 2.0 V，功率 340 mW，温度 79 °C。 记录 zayo21：样本 82 份，重试 1 轮，偏移 0xF07E，温度 61 °C；命令 promptfoo eval -c promptfooconfig.yaml。
+样例 zayo21：温度 40 °C，电压 2.4 V，步长 37 KB，时钟 97 MHz，电流 482 mA，总线 CAN。配置 zayo21：重试 3 次，时钟 89 MHz，电压 2.0 V，功率 340 mW，温度 79 °C。记录 zayo21：样本 82 份，重试 1 轮，偏移 0xF07E，温度 61 °C；命令 promptfoo eval -c promptfooconfig.yaml。
 
-验收 zayo21：阈值 84 %，电压 1.8 V，总线 SPI，超时 352 ms。 跟踪 zayo21：总线 UART、偏移 0xCA13、电压 2.6 V、功率 153 mW、频率 363 kHz。 对照 zayo21：掩码 0x06E5，步长 43 KB，偏移 0xF07E，校验 0x3936，接口 ADC。
+验收 zayo21：阈值 84 %，电压 1.8 V，总线 SPI，超时 352 ms。跟踪 zayo21：总线 UART、偏移 0xCA13、电压 2.6 V、功率 153 mW、频率 363 kHz。对照 zayo21：掩码 0x06E5，步长 43 KB，偏移 0xF07E，校验 0x3936，接口 ADC。
 
-归档 zayo21：超时 163 ms、总线 UART、温度 69 °C、重试 4 次。 对照 zayo21：校验 0x43D9，步长 63 B，阈值 56 %，重试 8 次，超时 163 ms，电流 726 mA。 对照 zayo21：温度 61 °C；时钟 238 MHz；频率 586 kHz；总线 ADC；接口 UART。 归档 zayo21：功率 191 mW；电压 2.1 V；偏移 0xF07E；校验 0x3936；频率 115 kHz。 配置 zayo21：温度 86 °C，总线 SPI，功率 528 mW，掩码 0xDF00。
+归档 zayo21：超时 163 ms、总线 UART、温度 69 °C、重试 4 次。对照 zayo21：校验 0x43D9，步长 63 B，阈值 56 %，重试 8 次，超时 163 ms，电流 726 mA。对照 zayo21：温度 61 °C；时钟 238 MHz；频率 586 kHz；总线 ADC；接口 UART。归档 zayo21：功率 191 mW；电压 2.1 V；偏移 0xF07E；校验 0x3936；频率 115 kHz。配置 zayo21：温度 86 °C，总线 SPI，功率 528 mW，掩码 0xDF00。
 
 ## 关联阅读（yjvtiz）
 
-- R06 原位补强原页：[r01-014-token.md](r01-014-token.md)
-- 同模块 R06 关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
+- 同模块关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yjvtiz）
 
-复核 zayo21：重试 6 次、总线 DMA、频率 286 kHz、时钟 174 MHz、电流 518 mA、温度 24 °C。 验收 zayo21：步长 12 B，温度 68 °C，掩码 0xA815，样本 72 份。 验收 zayo21：电压 2.0 V、样本 84 份、频率 767 kHz、电流 442 mA、超时 532 ms、温度 93 °C。 归档 zayo21：样本 84 组，重试 3 次，掩码 0xA815，校验 0x3936，接口 ADC。 提醒 zayo21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 zayo21：记录 D02-new-025 的主题为「CI 回归门禁 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+复核 zayo21：重试 6 次、总线 DMA、频率 286 kHz、时钟 174 MHz、电流 518 mA、温度 24 °C。验收 zayo21：步长 12 B，温度 68 °C，掩码 0xA815，样本 72 份。验收 zayo21：电压 2.0 V、样本 84 份、频率 767 kHz、电流 442 mA、超时 532 ms、温度 93 °C。归档 zayo21：样本 84 组，重试 3 次，掩码 0xA815，校验 0x3936，接口 ADC。提醒 zayo21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 注入隔离与验收」记录不符以官方最新页面为准。核对 zayo21：记录 D02-new-025 的主题为「CI 回归门禁 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：CI 回归门禁的结构化输出 Schema](./r06-024-ci-regression-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：单元测试任务书的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-001-unit-test-task-brief.md)

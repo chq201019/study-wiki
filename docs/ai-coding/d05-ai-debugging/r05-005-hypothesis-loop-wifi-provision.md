@@ -1,9 +1,8 @@
 ---
-title: "Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归"
-description: "Wi-Fi STA/AP 配网与断连 场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "wifi-provision", "topic/wifi"]
+title: "Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归"
+description: "Wi-Fi STA/AP 配网与断连场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -14,20 +13,20 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归
+# Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归
 
-「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-005）。 本页按 假设清单与单变量实验 组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」）。」，核验日期 2026-12-16；算例口径 种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。
+「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-005）。本页按假设清单与单变量实验组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」）。」，核验日期 2026-12-16；算例口径种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。
 
 ## 本页信息卡：Wi-Fi STA/AP 配网与断连…（D05-new-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wi-Fi STA/AP 配网与断连 · 记录 D05-new-005 |
-| 主题焦点 | Wi-Fi STA/AP 配网与断连 场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-005 |
+| 主题焦点 | Wi-Fi STA/AP 配网与断连场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-005 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D05-new-005 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D05-new-005 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py menuconfig` · 记录 D05-new-005 |
-| 验收指标 | 列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。 · 记录 D05-new-005 |
+| 验收指标 | 列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。· 记录 D05-new-005 |
 | 适用版本/核验日期 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…；核验日期：2026-12-16 · 记录 D05-new-005 |
 
 ## 协议参数与错误码速查：Wi-Fi STA/AP 配网与断连…（D05-new-005）
@@ -60,34 +59,34 @@ sources:
 
 ## 问题背景与适用边界：Wi-Fi STA/AP 配网与断连…（D05-new-005）
 
-本页 D05-new-005 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕 假设清单与单变量实验 收集可验证证据，种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。（记录 S5530-6193/1） 团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S5530-6193/2）
+本页 D05-new-005 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕假设清单与单变量实验收集可验证证据，种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。（记录 S5530-6193/1） 团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S5530-6193/2）
 
-检查 D05-new-005 时不要漏掉：典型故障现象：sta 反复 disconnect reason=201/202；把它对应到编号 S5530-6193 的命令输出。 工作底稿里应保留这一条：典型故障现象：隐藏 SSID/中文 SSID 配网失败（D05-new-005 / S5530-6193）。 将 日志样例：I (1567) wifi:state: assoc -> run (0x0) 列为 D05-new-005 的必填证据（编号 S5530-6193）。
+检查 D05-new-005 时不要漏掉：典型故障现象：sta 反复 disconnect reason=201/202；把它对应到编号 S5530-6193 的命令输出。工作底稿里应保留这一条：典型故障现象：隐藏 SSID/中文 SSID 配网失败（D05-new-005 / S5530-6193）。将日志样例：I (1567) wifi:state: assoc -> run (0x0) 列为 D05-new-005 的必填证据（编号 S5530-6193）。
 
-从风险控制角度，日志样例：W (3200) wifi:reason 204 handshake timeout；在 D05-new-005 中把它写成失败注入或回归用例（S5530-6193）。 另一条可核验信息：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）；它决定 Wi-Fi STA/AP 配网与断连 的排错顺序与回退点（D05-new-005 / S5530-6193）（补充：见「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」）。 本页 S5530-6193 复算样例：0xB97A（CRC16）、18 B 载荷、-70 dBm、1 s、1650/370 token、USD 0.000939，记录于 D05-new-005。
+从风险控制角度，日志样例：W (3200) wifi:reason 204 handshake timeout；在 D05-new-005 中把它写成失败注入或回归用例（S5530-6193）。另一条可核验信息：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）；它决定 Wi-Fi STA/AP 配网与断连的排错顺序与回退点（D05-new-005 / S5530-6193）（补充：见「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」）。本页 S5530-6193 复算样例：0xB97A（CRC16）、18 B 载荷、-70 dBm、1 s、1650/370 token、USD 0.000939，记录于 D05-new-005。
 
-验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」）。（记录 S5530-6193/3） 最终交付包含：证据包、命令记录、种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939） 的预算说明、风险清单与验收签字。（记录 S5530-6193/4）
+验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」）。（记录 S5530-6193/3） 最终交付包含：证据包、命令记录、种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939） 的预算说明、风险清单与验收签字。（记录 S5530-6193/4）
 
-在 D05-new-005 的核查（编号 S5530-6193）中，同时改多个变量导致无法归因；凭直觉直接改代码不记录假设。 把上述事实落到 Wi-Fi STA/AP 配网与断连 场景：为每个假设设计单变量实验与观测指标（日志/抓包/电流），最终以 `idf.py set-target esp32s3 && idf.py menuconfig` 输出复核（D05-new-005 / S5530-6193）。 本页证据要求写明：收敛到根因后补回归用例，并更新排查手册，并据此记录 S5530-6193。 对 D05-new-005 的预算口径（S5530-6193）：输入 1650 token、输出 370 token、折算 USD 0.000939；伴随 0xB97A/18 B/-70 dBm/1 s 的复算参数。
+在 D05-new-005 的核查（编号 S5530-6193）中，同时改多个变量导致无法归因；凭直觉直接改代码不记录假设。把上述事实落到 Wi-Fi STA/AP 配网与断连场景：为每个假设设计单变量实验与观测指标（日志/抓包/电流），最终以 `idf.py set-target esp32s3 && idf.py menuconfig` 输出复核（D05-new-005 / S5530-6193）。本页证据要求写明：收敛到根因后补回归用例，并更新排查手册，并据此记录 S5530-6193。对 D05-new-005 的预算口径（S5530-6193）：输入 1650 token、输出 370 token、折算 USD 0.000939；伴随 0xB97A/18 B/-70 dBm/1 s 的复算参数。
 
-围绕「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」（记录 D05-new-005），工程对象是 Wi-Fi STA/AP 配网与断连，本轮用 假设清单与单变量实验 把现象、证据与验收拆成可复跑步骤，种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。（记录 S5530-6193/5） 编号 S5530-6193（D05-new-005）的算例条件：CRC16=0xB97A，帧长 18 B，信号 -70 dBm，重试退避 1 s，预算 1650+370 token（USD 0.000939）。 验收以「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」）。（记录 S5530-6193/6）
+围绕「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」（记录 D05-new-005），工程对象是 Wi-Fi STA/AP 配网与断连，本轮用假设清单与单变量实验把现象、证据与验收拆成可复跑步骤，种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。（记录 S5530-6193/5） 编号 S5530-6193（D05-new-005）的算例条件：CRC16=0xB97A，帧长 18 B，信号 -70 dBm，重试退避 1 s，预算 1650+370 token（USD 0.000939）。验收以「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」）。（记录 S5530-6193/6）
 
-围绕 D05-new-005，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D05-new-005）；该条对应记录编号 S5530-6193。 从风险控制角度，WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D05-new-005）；在 D05-new-005 中把它写成失败注入或回归用例（S5530-6193）。 记录 D05-new-005 的关键前提：每次只验证一个可证伪假设，假设写成「如果 X 则观察 Y 应变化为 Z」的形式。（D05-new-005）；对应 S5530-6193 的证据文件。
+围绕 D05-new-005，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D05-new-005）；该条对应记录编号 S5530-6193。从风险控制角度，WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D05-new-005）；在 D05-new-005 中把它写成失败注入或回归用例（S5530-6193）。记录 D05-new-005 的关键前提：每次只验证一个可证伪假设，假设写成「如果 X 则观察 Y 应变化为 Z」的形式。（D05-new-005）；对应 S5530-6193 的证据文件。
 
 ## 关键结论与口径（8 条）（D05-new-005）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `idf.py set-target esp32s3 && idf.py menuconfig` 的退出码/摘要，再决定是否修改配置或代码。 记录 D05-new-005：对象 Wi-Fi STA/AP 配网与断连，方法 假设清单与单变量实验，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
-2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本、章节与本地 `idf.py set-target esp32s3 && idf.py menuconfig` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 hypothesis-loop-wifi-provision，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。
-3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-new-005：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D05-new-005：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D05-new-005）：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D05-new-005）：目标 AP 仅 5 GHz 或信道不在 1–13 范围；次级风险 密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D05-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D05-new-005）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `idf.py set-target esp32s3 && idf.py menuconfig` 的退出码/摘要，再决定是否修改配置或代码。记录 D05-new-005：对象 Wi-Fi STA/AP 配网与断连，方法假设清单与单变量实验，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
+2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本、章节与本地 `idf.py set-target esp32s3 && idf.py menuconfig` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 hypothesis-loop-wifi-provision，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939）。
+3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。核验口径 D05-new-005：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D05-new-005：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D05-new-005）：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D05-new-005）：目标 AP 仅 5 GHz 或信道不在 1–13 范围；次级风险密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D05-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D05-new-005）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D05-new-005）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 假设清单与单变量实验 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-005）（补充：见「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据、命令与回归」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与假设清单与单变量实验的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-005）（补充：见「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据、命令与回归」）。
 
 ```bash
 idf.py set-target esp32s3 && idf.py menuconfig
@@ -121,8 +120,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「Wi-Fi STA/AP 配网与断连…」核对：STA 反复断连 reason=201 | 扫描列表为空或目标 BSSID 不在信道内 | esp_wifi_scan_start + 空口抓包 beacon | 确认 AP 2.4 GHz 开启、信道一致、RSSI≥−80 dBm |
 | 检查维度 2 | 「Wi-Fi STA/AP 配网与断连…」核对：认证失败 reason=202 | 密码/安全模式错误或 AP 开了 MAC 过滤 | 串口日志 + AP 侧关联日志 | 同 SSID 用手机连接成功并核对安全模式 WPA2/WPA3 |
 | 检查维度 3 | 「Wi-Fi STA/AP 配网与断连…」核对：握手超时 reason=15/204 | PMF/加密套件兼容性或信号过弱 | 空口抓 EAPOL 四步握手 | 四步握手完整且重试 <3 次 |
-| 检查维度 4 | 「Wi-Fi STA/AP 配网与断连…」核对：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。 | 是否满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D05-new-005） |
-| 检查维度 5 | 「Wi-Fi STA/AP 配网与断连…」核对：为每个假设设计单变量实验与观测指标（日志/抓包/电流）。 | 是否满足「为每个假设设计单变量实验与观测指标（日志/抓包/电流）。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D05-new-005） |
+| 检查维度 4 | 「Wi-Fi STA/AP 配网与断连…」核对：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。| 是否满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D05-new-005） |
+| 检查维度 5 | 「Wi-Fi STA/AP 配网与断连…」核对：为每个假设设计单变量实验与观测指标（日志/抓包/电流）。| 是否满足「为每个假设设计单变量实验与观测指标（日志/抓包/电流）。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D05-new-005） |
 
 ## token/重试预算表（D05-new-005）
 
@@ -136,11 +135,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D05-new-005）
 
-- **误区 1：** 把「目标 AP 仅 5 GHz 或信道不在 1–13 范围」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-005）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D05-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D05-new-005）。 纠正：握手兼容性或信号弱导致 reason 15/204（记录 D05-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性），必须保留失败输出与 diff（D05-new-005）。 纠正：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（记录 D05-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939） 仅作口径说明，上板需仪器与环境记录（D05-new-005）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D05-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-005）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D05-new-005）。
+- **误区 1：** 把「目标 AP 仅 5 GHz 或信道不在 1–13 范围」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-005）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D05-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D05-new-005）。纠正：握手兼容性或信号弱导致 reason 15/204（记录 D05-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性），必须保留失败输出与 diff（D05-new-005）。纠正：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（记录 D05-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5530 示例：帧长 18 B、CRC16=0xB97A、RSSI -70 dBm、退避 1 s、输入约 1650 token/输出约 370 token（示例单价折算 USD 0.000939） 仅作口径说明，上板需仪器与环境记录（D05-new-005）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D05-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-005）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D05-new-005）。
 
 ## 验收核对表（D05-new-005）
 
@@ -151,13 +150,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D05-new-005）
 - [ ] 日志无 reason 201/202 连续刷屏（D05-new-005）
 - [ ] 已保存 `idf.py set-target esp32s3 && idf.py menuconfig` 的原始输出、退出码与版本/日期（2026-12-16）（D05-new-005）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D05-new-005）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D05-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-005）
 
 ## 延伸阅读（D05-new-005）
 
-- R05 配套深化页：[r05-deepen-005-hypothesis-loop-wifi-provision-upgrade-regression.md](r05-deepen-005-hypothesis-loop-wifi-provision-upgrade-regression.md)
+- 配套深化页：[r05-deepen-005-hypothesis-loop-wifi-provision-upgrade-regression.md](r05-deepen-005-hypothesis-loop-wifi-provision-upgrade-regression.md)
 - 同模块关联：[r05-085-hypothesis-loop-ota-update.md](r05-085-hypothesis-loop-ota-update.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -166,10 +165,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D05-new-005）
 
-以下来源用于「Wi-Fi STA/AP 配网与断连 假设清单与单变量实验：证据…」R05 口径核对（记录 D05-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Wi-Fi STA/AP 配网与断连假设清单与单变量实验：证据…」 口径核对（记录 D05-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-005）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-005）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-005）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-005）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-005）
+
+---
+
+**上一篇**：[AI 辅助调试——Wi-Fi STA/AP 配网与断连×Git Bisect 二分定位](./r05-004-git-bisect-wifi-provision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[面向Wi-Fi 配网的调试上下文打包与脱敏全流程](./r05-006-context-pack-wifi-provision.md)

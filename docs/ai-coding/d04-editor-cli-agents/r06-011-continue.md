@@ -1,9 +1,8 @@
 ---
-title: "Continue：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Continue 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "continue"]
+title: "Continue：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Continue 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "continue"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Continue：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Continue：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-配置 jfxg88：功率 741 mW，时钟 143 MHz，总线 PWM，频率 118 kHz，步长 27 B。 复核 jfxg88：阈值 62 %；样本 95 组；频率 187 kHz；功率 749 mW；步长 12 B；主题 Continue 的非交互配置、权限沙箱与测试门禁。 样例 jfxg88：重试 3 次，超时 345 ms，总线 GPIO，阈值 62 %。
+配置 jfxg88：功率 741 mW，时钟 143 MHz，总线 PWM，频率 118 kHz，步长 27 B。复核 jfxg88：阈值 62 %；样本 95 组；频率 187 kHz；功率 749 mW；步长 12 B；主题 Continue 的非交互配置、权限沙箱与测试门禁。样例 jfxg88：重试 3 次，超时 345 ms，总线 GPIO，阈值 62 %。
 
 ## 适用范围与核验口径（wgjqrq）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 jfxg88：电流 730 mA，掩码 0x183E，阈值 56 %，校验 0x8286。 基线 jfxg88：重试 1 轮；时钟 93 MHz；步长 25 KB；样本 17 条；电流 892 mA。 基线 jfxg88：掩码 0x7938、电压 3.0 V、温度 28 °C、时钟 183 MHz、样本 71 份、总线 I2C。
+归档 jfxg88：电流 730 mA，掩码 0x183E，阈值 56 %，校验 0x8286。基线 jfxg88：重试 1 轮；时钟 93 MHz；步长 25 KB；样本 17 条；电流 892 mA。基线 jfxg88：掩码 0x7938、电压 3.0 V、温度 28 °C、时钟 183 MHz、样本 71 份、总线 I2C。
 
 ## 核心要点（8 条）（wgjqrq）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-011） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-011） |
 
-样例 jfxg88：样本 99 份；偏移 0x7CB7；阈值 62 %；重试 3 次；步长 4 B；掩码 0x1C03。 基线 jfxg88：步长 49 KB、阈值 70 %、接口 SPI、温度 55 °C。 对照 jfxg88：功率 374 mW；时钟 210 MHz；总线 DMA；超时 193 ms。
+样例 jfxg88：样本 99 份；偏移 0x7CB7；阈值 62 %；重试 3 次；步长 4 B；掩码 0x1C03。基线 jfxg88：步长 49 KB、阈值 70 %、接口 SPI、温度 55 °C。对照 jfxg88：功率 374 mW；时钟 210 MHz；总线 DMA；超时 193 ms。
 
 ```yaml
 model: provider/model-id
@@ -151,31 +150,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060DF / 64 MHz / 233 ms / 3.3 V / 65% / 287 KB / R06-D04 / E0700 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060DF / 64 MHz / 233 ms / 3.3 V / 65% / 287 KB / E0700 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wgjqrq）
 
-记录 jfxg88：样本 57 条，阈值 56 %，重试 3 次，功率 370 mW，频率 615 kHz，总线 DMA。 记录 jfxg88：温度 74 °C；样本 115 条；重试 3 次；功率 832 mW；频率 201 kHz；掩码 0x1C03。 对照 jfxg88：偏移 0xB363，功率 146 mW，超时 382 ms，阈值 65 %，总线 CAN；命令 cn --version。
+记录 jfxg88：样本 57 条，阈值 56 %，重试 3 次，功率 370 mW，频率 615 kHz，总线 DMA。记录 jfxg88：温度 74 °C；样本 115 条；重试 3 次；功率 832 mW；频率 201 kHz；掩码 0x1C03。对照 jfxg88：偏移 0xB363，功率 146 mW，超时 382 ms，阈值 65 %，总线 CAN；命令 cn --version。
 
-记录 jfxg88：重试 4 轮，温度 61 °C，校验 0x3FD7，频率 695 kHz，电流 761 mA，样本 56 条。 口径 jfxg88：接口 ADC、频率 450 kHz、重试 6 次、偏移 0x216B。 跟踪 jfxg88：频率 123 kHz；校验 0x69BD；时钟 81 MHz；温度 73 °C；重试 5 轮。
+记录 jfxg88：重试 4 轮，温度 61 °C，校验 0x3FD7，频率 695 kHz，电流 761 mA，样本 56 条。口径 jfxg88：接口 ADC、频率 450 kHz、重试 6 次、偏移 0x216B。跟踪 jfxg88：频率 123 kHz；校验 0x69BD；时钟 81 MHz；温度 73 °C；重试 5 轮。
 
-样例 jfxg88：总线 UART；电流 24 mA；阈值 85 %；步长 35 KB；频率 246 kHz。 记录 jfxg88：温度 29 °C，功率 601 mW，时钟 206 MHz，阈值 71 %，接口 UART。 核对 jfxg88：校验 0xD558，重试 1 轮，步长 57 KB，接口 GPIO，总线 CAN，掩码 0x1C03。 配置 jfxg88：重试 2 轮、频率 597 kHz、总线 DMA、阈值 88 %、电流 580 mA。 归档 jfxg88：电流 283 mA、样本 110 份、偏移 0x294B、功率 537 mW、步长 27 KB、总线 CAN。
+样例 jfxg88：总线 UART；电流 24 mA；阈值 85 %；步长 35 KB；频率 246 kHz。记录 jfxg88：温度 29 °C，功率 601 mW，时钟 206 MHz，阈值 71 %，接口 UART。核对 jfxg88：校验 0xD558，重试 1 轮，步长 57 KB，接口 GPIO，总线 CAN，掩码 0x1C03。配置 jfxg88：重试 2 轮、频率 597 kHz、总线 DMA、阈值 88 %、电流 580 mA。归档 jfxg88：电流 283 mA、样本 110 份、偏移 0x294B、功率 537 mW、步长 27 KB、总线 CAN。
 
 ## 关联阅读（wgjqrq）
 
-- R06 配套深化页：[r06-deepen-011-continue.md](r06-deepen-011-continue.md)
-- 同模块 R06 关联页（D04-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
+- 配套深化页：[r06-deepen-011-continue.md](r06-deepen-011-continue.md)
+- 同模块关联页（D04-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 utk40：样本 94 条，阈值 66%，超时 57 ms，校验 0x0C5A，GPIO 总线 125 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 utk40：样本 75 条，阈值 70%，超时 296 ms，校验 0x0BD0，CAN 总线 121 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 utk40：样本 81 条，阈值 85%，超时 428 ms，校验 0x085D，SPI 总线 146 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 utk40：样本 28 条，阈值 72%，超时 103 ms，校验 0x01D1，ADC 总线 184 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 utk40：样本 27 条，阈值 86%，超时 464 ms，校验 0x0D8E，SPI 总线 104 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 utk40：样本 94 条，阈值 66%，超时 57 ms，校验 0x0C5A，GPIO 总线 125 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 utk40：样本 75 条，阈值 70%，超时 296 ms，校验 0x0BD0，CAN 总线 121 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 utk40：样本 81 条，阈值 85%，超时 428 ms，校验 0x085D，SPI 总线 146 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 utk40：样本 28 条，阈值 72%，超时 103 ms，校验 0x01D1，ADC 总线 184 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 utk40：样本 27 条，阈值 86%，超时 464 ms，校验 0x0D8E，SPI 总线 104 MHz，主题 Continue 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wgjqrq）
 
-跟踪 jfxg88：温度 42 °C，频率 569 kHz，重试 1 轮，时钟 109 MHz，接口 UART。 复核 jfxg88：功率 338 mW、温度 43 °C、时钟 158 MHz、接口 ADC、校验 0x6147、阈值 88 %。 样例 jfxg88：温度 27 °C，电流 617 mA，接口 DMA，掩码 0xFDC2，重试 1 次。 口径 jfxg88：样本 35 条；电流 898 mA；步长 15 KB；掩码 0xFDC2。 提醒 jfxg88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 jfxg88：记录 D04-new-011 的主题为「Continue 的非交互配置、权限沙箱与测试门禁」，命令 cn --version 的退出码与原始输出需一并归档。
+跟踪 jfxg88：温度 42 °C，频率 569 kHz，重试 1 轮，时钟 109 MHz，接口 UART。复核 jfxg88：功率 338 mW、温度 43 °C、时钟 158 MHz、接口 ADC、校验 0x6147、阈值 88 %。样例 jfxg88：温度 27 °C，电流 617 mA，接口 DMA，掩码 0xFDC2，重试 1 次。口径 jfxg88：样本 35 条；电流 898 mA；步长 15 KB；掩码 0xFDC2。提醒 jfxg88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 jfxg88：记录 D04-new-011 的主题为「Continue 的非交互配置、权限沙箱与测试门禁」，命令 cn --version 的退出码与原始输出需一并归档。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Aider：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[opencode：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-012-opencode.md)

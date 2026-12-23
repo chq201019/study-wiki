@@ -1,15 +1,13 @@
 ---
-title: "RP2040 工具链命令速查表：Picotool 强制复位运行（RP2040-Zero · R01-003）"
-description: "RP2040 工具链命令速查表：Picotool 强制复位运行；适用 RP2040-Zero 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040 工具链命令速查表：Picotool 强制复位运行（RP2040-Zero）"
+description: "RP2040 工具链命令速查表：Picotool 强制复位运行；适用 RP2040-Zero 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / RP2040-Zero / pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# RP2040 工具链命令速查表：Picotool 强制复位运行（RP2040-Zero · R01-003）
+# RP2040 工具链命令速查表：Picotool 强制复位运行（RP2040-Zero）
 
-> **适用型号/版本**：RP2040（代表型号：RP2040-Zero）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040（代表型号：RP2040-Zero）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ cmake -B build-rv -G Ninja -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-riscv && cm
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rp2040-toolchain-017](./r01-rp2040-toolchain-017.md)
+
+---
+
+**上一篇**：[RP2040 工具链命令速查表：检查链接内存映射（Raspberry Pi Pico W · R](./r01-rp2040-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 工具链命令速查表：OpenOCD 调试（Adafruit Feather RP20](./r01-rp2040-toolchain-004.md)

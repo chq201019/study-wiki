@@ -1,9 +1,8 @@
 ---
 title: "BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册"
-description: "BLE GATT/GAP 连接与通知 场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "ble-gatt", "topic/ble"]
+description: "BLE GATT/GAP 连接与通知场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,18 +15,18 @@ sources:
 
 # BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册
 
-「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-020）。 本页按 修复验证与回归防复发 组织：验收命令为 `bluetoothctl`，通过标准为「保存修复前失败日志与基线指标（补充：见「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」）。」，核验日期 2026-12-16；算例口径 种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。
+「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-020）。本页按修复验证与回归防复发组织：验收命令为 `bluetoothctl`，通过标准为「保存修复前失败日志与基线指标（补充：见「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」）。」，核验日期 2026-12-16；算例口径种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。
 
 ## 事实速查与参数表：BLE GATT/GAP 连接与通知…（D05-new-020）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | BLE GATT/GAP 连接与通知 · 记录 D05-new-020 |
-| 主题焦点 | BLE GATT/GAP 连接与通知 场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-020 |
+| 主题焦点 | BLE GATT/GAP 连接与通知场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-020 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D05-new-020 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D05-new-020 |
 | 主验证命令 | `bluetoothctl` · 记录 D05-new-020 |
-| 验收指标 | 保存修复前失败日志与基线指标。 · 记录 D05-new-020 |
+| 验收指标 | 保存修复前失败日志与基线指标。· 记录 D05-new-020 |
 | 适用版本/核验日期 | nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4；核验日期：2026-12-16 · 记录 D05-new-020 |
 
 ## 故障现象与参数对照：BLE GATT/GAP 连接与通知…（D05-new-020）
@@ -60,34 +59,34 @@ sources:
 
 ## 问题背景与适用边界：BLE GATT/GAP 连接与通知…（D05-new-020）
 
-围绕「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」（记录 D05-new-020），工程对象是 BLE GATT/GAP 连接与通知，本轮用 修复验证与回归防复发 把现象、证据与验收拆成可复跑步骤，种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。（记录 S6985-7680/1） 关键参数包括 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，寄存器/协议字段涉及 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S6985-7680/2）
+围绕「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」（记录 D05-new-020），工程对象是 BLE GATT/GAP 连接与通知，本轮用修复验证与回归防复发把现象、证据与验收拆成可复跑步骤，种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。（记录 S6985-7680/1） 关键参数包括 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，寄存器/协议字段涉及 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S6985-7680/2）
 
-现场记录要点：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流；填写时附上 D05-new-020 与编号 S6985-7680。 对 D05-new-020 的验收而言，典型故障现象：写特征返回 ATT 0x0D；核对通过后登记 S6985-7680。 检查 D05-new-020 时不要漏掉：日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms；把它对应到编号 S6985-7680 的命令输出。
+现场记录要点：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流；填写时附上 D05-new-020 与编号 S6985-7680。对 D05-new-020 的验收而言，典型故障现象：写特征返回 ATT 0x0D；核对通过后登记 S6985-7680。检查 D05-new-020 时不要漏掉：日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms；把它对应到编号 S6985-7680 的命令输出。
 
-在 BLE GATT/GAP 连接与通知 任务里，日志样例：W (15320) bt: supervision timeout, reason=0x08，随后用 D05-new-020/S6985-7680 的记录对照预期。 在 BLE GATT/GAP 连接与通知 任务里，连接参数与手机策略不兼容导致监督超时，随后用 D05-new-020/S6985-7680 的记录对照预期。 示例值核对行（D05-new-020 / S6985-7680）：33 B、CRC16=0x5E79、-40 dBm、退避 1 s、token 1705/385、费用 USD 0.000973。
+在 BLE GATT/GAP 连接与通知任务里，日志样例：W (15320) bt: supervision timeout, reason=0x08，随后用 D05-new-020/S6985-7680 的记录对照预期。在 BLE GATT/GAP 连接与通知任务里，连接参数与手机策略不兼容导致监督超时，随后用 D05-new-020/S6985-7680 的记录对照预期。示例值核对行（D05-new-020 / S6985-7680）：33 B、CRC16=0x5E79、-40 dBm、退避 1 s、token 1705/385、费用 USD 0.000973。
 
-每条结论都对应 Bluetooth SIG 规范页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D05-new-020）（补充：见「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」）。（记录 S6985-7680/3） 完成后把本页 D05-new-020 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6985-7680/4）
+每条结论都对应 Bluetooth SIG 规范页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D05-new-020）（补充：见「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」）。（记录 S6985-7680/3） 完成后把本页 D05-new-020 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6985-7680/4）
 
-将 特征长度/偏移校验缺失返回 0x0D 列为 D05-new-020 的必填证据（编号 S6985-7680）。 在执行记录中补充：保存修复前失败日志与基线指标，并由 D05-new-020 的验收清单核对（S6985-7680）。 在 D05-new-020 的核查（编号 S6985-7680）中，运行复现脚本 + 回归套件 + 压力/弱网测试。 记录 D05-new-020/S6985-7680 的示例参数：33 B 帧、0x5E79 校验、-40 dBm、1 s 退避、1705/385 token（USD 0.000973）。
+将特征长度/偏移校验缺失返回 0x0D 列为 D05-new-020 的必填证据（编号 S6985-7680）。在执行记录中补充：保存修复前失败日志与基线指标，并由 D05-new-020 的验收清单核对（S6985-7680）。在 D05-new-020 的核查（编号 S6985-7680）中，运行复现脚本 + 回归套件 + 压力/弱网测试。记录 D05-new-020/S6985-7680 的示例参数：33 B 帧、0x5E79 校验、-40 dBm、1 s 退避、1705/385 token（USD 0.000973）。
 
-「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」是 D05-new-020 的核心记录：对象 BLE GATT/GAP 连接与通知，方法 修复验证与回归防复发，所有数值均标注来源/测试条件，种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。（记录 S6985-7680/5） 记录 D05-new-020/S6985-7680 的示例参数：33 B 帧、0x5E79 校验、-40 dBm、1 s 退避、1705/385 token（USD 0.000973）。 本页算例/预算口径：种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S6985-7680/6）
+「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」是 D05-new-020 的核心记录：对象 BLE GATT/GAP 连接与通知，方法修复验证与回归防复发，所有数值均标注来源/测试条件，种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。（记录 S6985-7680/5） 记录 D05-new-020/S6985-7680 的示例参数：33 B 帧、0x5E79 校验、-40 dBm、1 s 退避、1705/385 token（USD 0.000973）。本页算例/预算口径：种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S6985-7680/6）
 
-具体到 D05-new-020：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D05-new-020）。 针对 修复验证与回归防复发 的落地：CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D05-new-020）；把 D05-new-020 的判定结果写入 S6985-7680。 在 D05-new-020 的核查（编号 S6985-7680）中，nRF52840 支持 BLE 5（2 Mbps PHY、LE 长包 251 字节）与 802.15.4；ESP32-C3/S3 支持 BLE 5；ESP32-C6 支持 BLE 5 与 802.15.4。（D05-new-020）。
+具体到 D05-new-020：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D05-new-020）。针对修复验证与回归防复发的落地：CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D05-new-020）；把 D05-new-020 的判定结果写入 S6985-7680。在 D05-new-020 的核查（编号 S6985-7680）中，nRF52840 支持 BLE 5（2 Mbps PHY、LE 长包 251 字节）与 802.15.4；ESP32-C3/S3 支持 BLE 5；ESP32-C6 支持 BLE 5 与 802.15.4。（D05-new-020）。
 
 ## 落地步骤要点（8 条）（D05-new-020）
 
-1. **范围与完成定义。** 处理「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」时先固定完成定义：以 `bluetoothctl` 复跑并满足「保存修复前失败日志与基线指标。」，改动范围限定在 BLE GATT/GAP 连接与通知，不顺手修改无关模块。 记录 D05-new-020：对象 BLE GATT/GAP 连接与通知，方法 修复验证与回归防复发，验收命令 `bluetoothctl`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 fix-regression-ble-gatt，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。
-3. **事实参数与口径。** 参数与寄存器以 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 为准，写清单位、位宽与条件（如 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-new-020：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D05-new-020：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D05-new-020）：保存修复前失败日志与基线指标。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：连接参数与手机策略不兼容导致监督超时；次级风险：CCCD 没有写入或写入了错误句柄。两者都应写成反例/失败注入并加入回归集。 反例记录（D05-new-020）：连接参数与手机策略不兼容导致监督超时；次级风险 CCCD 没有写入或写入了错误句柄。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973） 记录。 边界记录（D05-new-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D05-new-020）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」时先固定完成定义：以 `bluetoothctl` 复跑并满足「保存修复前失败日志与基线指标。」，改动范围限定在 BLE GATT/GAP 连接与通知，不顺手修改无关模块。记录 D05-new-020：对象 BLE GATT/GAP 连接与通知，方法修复验证与回归防复发，验收命令 `bluetoothctl`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 fix-regression-ble-gatt，来源锚点 Bluetooth SIG 规范页，算例/预算种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973）。
+3. **事实参数与口径。** 参数与寄存器以 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 为准，写清单位、位宽与条件（如 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节）；涉及写 1 清除/只读位需回读确认。核验口径 D05-new-020：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D05-new-020：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D05-new-020）：保存修复前失败日志与基线指标。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：连接参数与手机策略不兼容导致监督超时；次级风险：CCCD 没有写入或写入了错误句柄。两者都应写成反例/失败注入并加入回归集。反例记录（D05-new-020）：连接参数与手机策略不兼容导致监督超时；次级风险 CCCD 没有写入或写入了错误句柄。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973） 记录。边界记录（D05-new-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D05-new-020）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D05-new-020）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 修复验证与回归防复发 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-020）（补充：见「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」）。
+以下命令按 BLE GATT/GAP 连接与通知与修复验证与回归防复发的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-020）（补充：见「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手册」）。
 
 ```bash
 bluetoothctl
@@ -121,8 +120,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「BLE GATT/GAP 连接与通知…」核对：连上后 30 s 断开 | 监督超时小于 (1+latency)×interval×2 或丢包 | btmon/btsnoop + 连接参数日志 | timeout ≥ 2×(1+latency)×interval 且实测保持 10… |
 | 检查维度 2 | 「BLE GATT/GAP 连接与通知…」核对：写特征返回 ATT 0x0D | 写入长度与特性值长度不符 | GATT 表 + btmon ATT Write 请求 | 长度/偏移与 GATT 定义一致且返回 0x00 |
 | 检查维度 3 | 「BLE GATT/GAP 连接与通知…」核对：notify 不触发 | 客户端未写 CCCD 0x2902 或未使能 | btmon Handle Value Indication/Notification | CCCD=0x0001 且每次 notify 有 ATT 包 |
-| 检查维度 4 | 「BLE GATT/GAP 连接与通知…」核对：保存修复前失败日志与基线指标。 | 是否满足「保存修复前失败日志与基线指标。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D05-new-020） |
-| 检查维度 5 | 「BLE GATT/GAP 连接与通知…」核对：实施最小修复，逐行审查 diff 与副作用。 | 是否满足「实施最小修复，逐行审查 diff 与副作用。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D05-new-020） |
+| 检查维度 4 | 「BLE GATT/GAP 连接与通知…」核对：保存修复前失败日志与基线指标。| 是否满足「保存修复前失败日志与基线指标。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D05-new-020） |
+| 检查维度 5 | 「BLE GATT/GAP 连接与通知…」核对：实施最小修复，逐行审查 diff 与副作用。| 是否满足「实施最小修复，逐行审查 diff 与副作用。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D05-new-020） |
 
 ## 预算与权限边界表（D05-new-020）
 
@@ -136,11 +135,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D05-new-020）
 
-- **误区 1：** 把「连接参数与手机策略不兼容导致监督超时」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-020）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D05-new-020）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D05-new-020）。 纠正：特征长度/偏移校验缺失返回 0x0D（记录 D05-new-020）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CCCD 没有写入或写入了错误句柄，必须保留失败输出与 diff（D05-new-020）。 纠正：只验证成功路径不跑回归；改了配置未同步文档；临时绕过未登记导致复发（记录 D05-new-020）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973） 仅作口径说明，上板需仪器与环境记录（D05-new-020）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D05-new-020）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-020）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D05-new-020）。
+- **误区 1：** 把「连接参数与手机策略不兼容导致监督超时」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-020）。纠正：CCCD 没有写入或写入了错误句柄（记录 D05-new-020）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D05-new-020）。纠正：特征长度/偏移校验缺失返回 0x0D（记录 D05-new-020）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CCCD 没有写入或写入了错误句柄，必须保留失败输出与 diff（D05-new-020）。纠正：只验证成功路径不跑回归；改了配置未同步文档；临时绕过未登记导致复发（记录 D05-new-020）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6985 示例：帧长 33 B、CRC16=0x5E79、RSSI -40 dBm、退避 1 s、输入约 1705 token/输出约 385 token（示例单价折算 USD 0.000973） 仅作口径说明，上板需仪器与环境记录（D05-new-020）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D05-new-020）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-020）。纠正：CCCD 没有写入或写入了错误句柄（记录 D05-new-020）。
 
 ## 放行检查（D05-new-020）
 
@@ -151,13 +150,13 @@ git diff --stat && git diff --check
 - [ ] 连接保持 10 min 无断开（D05-new-020）
 - [ ] ATT 错误码在异常注入时稳定返回 0x0D（D05-new-020）
 - [ ] 已保存 `bluetoothctl` 的原始输出、退出码与版本/日期（2026-12-16）（D05-new-020）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D05-new-020）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D05-new-020）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-020）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-020）
 
 ## 关联阅读（D05-new-020）
 
-- R05 配套深化页：[r05-deepen-020-fix-regression-ble-gatt-weaknet-stress.md](r05-deepen-020-fix-regression-ble-gatt-weaknet-stress.md)
+- 配套深化页：[r05-deepen-020-fix-regression-ble-gatt-weaknet-stress.md](r05-deepen-020-fix-regression-ble-gatt-weaknet-stress.md)
 - 同模块关联：[r05-021-min-repro-mqtt-tls.md](r05-021-min-repro-mqtt-tls.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -166,10 +165,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D05-new-020）
 
-以下来源用于「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手…」R05 口径核对（记录 D05-new-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「BLE GATT/GAP 连接与通知：修复验证与回归防复发排错手…」 口径核对（记录 D05-new-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-020）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-020）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-020）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-020）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-020）
+
+---
+
+**上一篇**：[BLE GATT/GAP 连接与通知的寄存器/配置差异对比：AI 辅助调试实战](./r05-019-register-diff-ble-gatt.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[最小可复现构建：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收](./r05-021-min-repro-mqtt-tls.md)

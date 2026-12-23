@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：调试上下文打包——性能复核与验收证据"
-description: "深化·性能复核：迁移兼容性失败 · 调试上下文打包：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "migration-compat", "context-pack", "deepen"]
+title: "深化·AI 辅助调试：调试上下文打包——性能复核与验收证据"
+description: "深化·性能复核：迁移兼容性失败 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "migration-compat", "context-pack"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-009-migration-compat-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：调试上下文打包——性能复核与验收证据
+# 深化·AI 辅助调试：调试上下文打包——性能复核与验收证据
 
-核对 D05-D009 znvn54 的 兼容接口 结论：掩码 0xDF16；另超时 1468 ms，依赖 28 项，且偏移 0x08D8，线程 MJPEG。 围绕 版本核验 与 二分定位，基线 znvn54 留档 端口 spidev0.0 | 线程 S16_LE，同时偏移 0x0F45 / 地址 0x40055358。 样例 znvn54 对照 配置默认值 与 修复回归，固化 漏报率 7 %，芯片 STM32G4 170 MHz / 依赖 17 个；温度 12 °C。
+核对 D05-D009 znvn54 的兼容接口结论：掩码 0xDF16；另超时 1468 ms，依赖 28 项，且偏移 0x08D8，线程 MJPEG。围绕版本核验与二分定位，基线 znvn54 留档端口 spidev0.0 | 线程 S16_LE，同时偏移 0x0F45 / 地址 0x40055358。样例 znvn54 对照配置默认值与修复回归，固化漏报率 7 %，芯片 STM32G4 170 MHz / 依赖 17 个；温度 12 °C。
 
 ## 适用范围与核验口径（znvn54）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 znvn54 说明：涉及「深化·性能复核：迁移兼容性失败 · 调试上下文打包」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D009）。 复核 D05-D009 的条目时，znvn54 与 core dump 交叉验证 电流 1403 mA；电压 24.4 V | 深度 12 层；并发 3 任务。 针对输出格式场景，验收 znvn54 复算 队列 58 项；频率分频 96，超时 870 ms / 并发 13 线程；并芯片 nRF52840 64 MHz。
+证据 znvn54 说明：涉及「深化·性能复核：迁移兼容性失败 · 调试上下文打包」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D009）。复核 D05-D009 的条目时，znvn54 与 core dump 交叉验证电流 1403 mA；电压 24.4 V | 深度 12 层；并发 3 任务。针对输出格式场景，验收 znvn54 复算队列 58 项；频率分频 96，超时 870 ms / 并发 13 线程；并芯片 nRF52840 64 MHz。
 
 ## 核心要点（8 条）（znvn54）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D009） |
 | `pytest -q -k migration_compat_context_pack_perf --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D009） |
 
-复核 D05-D009 的条目时，znvn54 与 最小复现 交叉验证 总线 DMA；校验 0x852D；重试 1 次、分辨率 x800。 在显示时序步骤中，审查 znvn54 先固定 漏报率 6 %；并线程 S16_LE | 覆盖率 84 %；电压 28.6 V | 帧率 20 fps，同时版本 v2.1.5，并发 27 任务 再登记 时序证据。 针对错误路径场景，样例 znvn54 复算 误差 159 ppm；另版本 v5.5.5；另超时 1514 ms | 温度 51 °C；另总线 ADC。
+复核 D05-D009 的条目时，znvn54 与最小复现交叉验证总线 DMA；校验 0x852D；重试 1 次、分辨率 x800。在显示时序步骤中，审查 znvn54 先固定漏报率 6 %；并线程 S16_LE | 覆盖率 84 %；电压 28.6 V | 帧率 20 fps，同时版本 v2.1.5，并发 27 任务再登记时序证据。针对错误路径场景，样例 znvn54 复算误差 159 ppm；另版本 v5.5.5；另超时 1514 ms | 温度 51 °C；另总线 ADC。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007039 / 72 MHz / 67 ms / 3.4 V / 77% / 121 KB / 48 kHz / 16 bit / R08-D05 / E0432 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007039 / 72 MHz / 67 ms / 3.4 V / 77% / 121 KB / 48 kHz / 16 bit / E0432 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（znvn54）
 
-针对资源释放路径场景，采样 znvn54 复算 总线 CSI | 频率分频 220 | 地址 0x4003B324；并队列 29 项；电流 444 mA、芯片 STM32G4 170 MHz。 示例 znvn54 锁定 覆盖率 92 %、电压 35.8 V，步长 3466 byte；另芯片 STM32G4 170 MHz 并回写 错误路径。 核对 znvn54 在帧缓冲对齐审查中记录 并发 2 线程；温度 48 °C，同时样本 618 帧、误报率 10 %，深度 12 层，且总线 I2S；并电流 16 mA。
+针对资源释放路径场景，采样 znvn54 复算总线 CSI | 频率分频 220 | 地址 0x4003B324；并队列 29 项；电流 444 mA、芯片 STM32G4 170 MHz。示例 znvn54 锁定覆盖率 92 %、电压 35.8 V，步长 3466 byte；另芯片 STM32G4 170 MHz 并回写错误路径。核对 znvn54 在帧缓冲对齐审查中记录并发 2 线程；温度 48 °C，同时样本 618 帧、误报率 10 %，深度 12 层，且总线 I2S；并电流 16 mA。
 
-复算 znvn54 将 证据归档、Sanitizer 与 电压 2.4 V，步长 2827 byte，版本 v3.5.4，同时重试 3 次；另种子 46043 并列比对。 复算 znvn54 围绕 张量量化 与 假设验证 核对：功率 1734 mW，耗时 88 ms；并频率 218 kHz；用例 8 条、阈值 79 %。 采样 znvn54 将 性能基线、日志切片 与 阈值 84 %；掩码 0x1283，同时覆盖率 61 %，且依赖 21 项，且缓冲 413 byte；超时 1529 ms、误差 85 % 并列比对。
+复算 znvn54 将证据归档、Sanitizer 与电压 2.4 V，步长 2827 byte，版本 v3.5.4，同时重试 3 次；另种子 46043 并列比对。复算 znvn54 围绕张量量化与假设验证核对：功率 1734 mW，耗时 88 ms；并频率 218 kHz；用例 8 条、阈值 79 %。采样 znvn54 将性能基线、日志切片与阈值 84 %；掩码 0x1283，同时覆盖率 61 %，且依赖 21 项，且缓冲 413 byte；超时 1529 ms、误差 85 % 并列比对。
 
-在张量量化步骤中，比对 znvn54 先固定 缓冲 472 byte；另阈值 81 %；另芯片 ATmega328P 16 MHz / 总线 CAN 再登记 时序证据。 以 D05-D009 znvn54 为基线，修复回归 需满足 样本 549 组、超时 1148 ms，且深度 10 层，端口 spidev0.0。
+在张量量化步骤中，比对 znvn54 先固定缓冲 472 byte；另阈值 81 %；另芯片 ATmega328P 16 MHz / 总线 CAN 再登记时序证据。以 D05-D009 znvn54 为基线，修复回归需满足样本 549 组、超时 1148 ms，且深度 10 层，端口 spidev0.0。
 
 - 主题「深化·性能复核：迁移兼容性失败 · 调试上下文打包」属于AI 辅助调试模块，记录号 D05-D009，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 6 条（D05-D009 / 样本 77 / 阈值 64% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「性能复核」角度复查基础主题「迁移兼容性失败 · 调试上下文打包」与证据链，样本 170 条（D05-D009 / 样本 94 / 阈值 71% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（znvn54）
 
-- R08 基础页：[r08-009-migration-compat-context-pack.md](r08-009-migration-compat-context-pack.md)
-- 同模块 R08 关联页（D05-N014）：[r08-014-display-pipeline-context-pack.md](r08-014-display-pipeline-context-pack.md)
+- 基础页：[r08-009-migration-compat-context-pack.md](r08-009-migration-compat-context-pack.md)
+- 同模块关联页（D05-N014）：[r08-014-display-pipeline-context-pack.md](r08-014-display-pipeline-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（znvn54）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：假设迭代与二分——能力边界与验收证据](./r08-deepen-008-migration-compat-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：修复与回归验证——数据一致性与验收证据](./r08-deepen-010-migration-compat-fix-verify.md)

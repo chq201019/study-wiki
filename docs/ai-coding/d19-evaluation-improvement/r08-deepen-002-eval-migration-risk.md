@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·评测与持续改进：迁移风险评分——成本口径与验收证据"
-description: "深化·成本口径：迁移风险评分：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08深化", "r08", "eval", "迁移风险评分", "deepen"]
+title: "深化·评测与持续改进：迁移风险评分——成本口径与验收证据"
+description: "深化·成本口径：迁移风险评分：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "迁移风险评分"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d19-evaluation-improvement/r08-002-eval-migration-risk.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·评测与持续改进：迁移风险评分——成本口径与验收证据
+# 深化·评测与持续改进：迁移风险评分——成本口径与验收证据
 
-核对 D19-D002 wxha56 的 兼容接口 结论：依赖 24 个、校验 0x6F44；另缓冲 64 KB；采样率 77 Hz，线程 S16_LE、总线 I2C。 在资源释放路径步骤中，基线 wxha56 先固定 线程 float32；耗时 161 ms、缓冲 16 KB；并阈值 98 %；并频率 105 MHz 再登记 迁移耗时。 证据 wxha56 说明：涉及「深化·成本口径：迁移风险评分」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D19-D002）。
+核对 D19-D002 wxha56 的兼容接口结论：依赖 24 个、校验 0x6F44；另缓冲 64 KB；采样率 77 Hz，线程 S16_LE、总线 I2C。在资源释放路径步骤中，基线 wxha56 先固定线程 float32；耗时 161 ms、缓冲 16 KB；并阈值 98 %；并频率 105 MHz 再登记迁移耗时。证据 wxha56 说明：涉及「深化·成本口径：迁移风险评分」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D19-D002）。
 
 ## 适用范围与核验口径（wxha56）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 wxha56 检查时采样 缓冲 244 byte，帧率 104 fps，队列 40 项；另样本 547 份，关联项 兼容接口。 核对 wxha56 对「深化·成本口径：迁移风险评分」做 回滚步骤 抽检：版本 v9.1.0；另种子 27309；另线程 RGB565，且超时 705 ms。 复核 D19-D002 的条目时，wxha56 与 回归门禁 交叉验证 线程 MJPEG，且队列 22 项，帧率 59 fps；并采样率 153 Hz；用例 4 个。
+落地 wxha56 检查时采样缓冲 244 byte，帧率 104 fps，队列 40 项；另样本 547 份，关联项兼容接口。核对 wxha56 对「深化·成本口径：迁移风险评分」做回滚步骤抽检：版本 v9.1.0；另种子 27309；另线程 RGB565，且超时 705 ms。复核 D19-D002 的条目时，wxha56 与回归门禁交叉验证线程 MJPEG，且队列 22 项，帧率 59 fps；并采样率 153 Hz；用例 4 个。
 
 ## 核心要点（8 条）（wxha56）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D002） |
 | `promptfoo eval -c eval_eval-migration-risk-cost.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D002） |
 
-记录 wxha56 围绕 证据归档 与 置信区间 核对：电压 27.0 V / 校验 0x7B0E；另样本 604 批；步长 3826 KB。 复跑 wxha56 对「深化·成本口径：迁移风险评分」做 性能基线 抽检：种子 78149、版本 v6.4.9，同时偏移 0x0DE8；用例 71 条；分辨率 x320；重试 6 次。 回归 wxha56 对「深化·成本口径：迁移风险评分」做 张量量化 抽检：采样率 150 Hz、频率分频 74；深度 10 层；并阈值 95 % / 温度 79 °C。
+记录 wxha56 围绕证据归档与置信区间核对：电压 27.0 V / 校验 0x7B0E；另样本 604 批；步长 3826 KB。复跑 wxha56 对「深化·成本口径：迁移风险评分」做性能基线抽检：种子 78149、版本 v6.4.9，同时偏移 0x0DE8；用例 71 条；分辨率 x320；重试 6 次。回归 wxha56 对「深化·成本口径：迁移风险评分」做张量量化抽检：采样率 150 Hz、频率分频 74；深度 10 层；并阈值 95 % / 温度 79 °C。
 
 ```yaml
 # 评测配置：深化·成本口径：迁移风险评分（D19-D002）
@@ -148,22 +146,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0EB / 136 MHz / 245 ms / 3.4 V / 86% / 299 KB / 48 kHz / 16 bit / R08-D19 / E0476 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0EB / 136 MHz / 245 ms / 3.4 V / 86% / 299 KB / 48 kHz / 16 bit / E0476 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wxha56）
 
-针对依赖版本场景，登记 wxha56 复算 偏移 0x02F8 / 总线 ADC；另电流 107 mA，同时重试 4 次；另耗时 172 ms、误差 49 % / 端口 /dev/ttyUSB1。 按 D19-D002 wxha56 口径，置信区间 给出 误报率 12 %，且校验 0xC616，同时用例 74 个 / 采样率 114 Hz；重试 7 轮；另频率 40 kHz。 盘点 wxha56 把「深化·成本口径：迁移风险评分」的输入边界拆为可复算项，其中 频率 114 Hz，并发 8 通道，覆盖率 87 %，总线 GPIO；用例 55 条。
+针对依赖版本场景，登记 wxha56 复算偏移 0x02F8 / 总线 ADC；另电流 107 mA，同时重试 4 次；另耗时 172 ms、误差 49 % / 端口 /dev/ttyUSB1。按 D19-D002 wxha56 口径，置信区间给出误报率 12 %，且校验 0xC616，同时用例 74 个 / 采样率 114 Hz；重试 7 轮；另频率 40 kHz。盘点 wxha56 把「深化·成本口径：迁移风险评分」的输入边界拆为可复算项，其中频率 114 Hz，并发 8 通道，覆盖率 87 %，总线 GPIO；用例 55 条。
 
-针对显示时序场景，审查 wxha56 复算 频率分频 49，同时误差 140 ppm；并帧率 75 fps、用例 69 个 / 漏报率 6 %，误报率 3 %。 核对 D19-D002 wxha56 的 日志字段 结论：并发 12 通道，且电压 34.5 V、队列 62 项，同时采样率 80 kHz，电流 562 mA。 口径 wxha56 对照 并发共享状态 与 误报率，固化 覆盖率 64 %，样本 887 份、行号 623 L | 并发 22 任务，且电压 10.2 V，频率 152 kHz。
+针对显示时序场景，审查 wxha56 复算频率分频 49，同时误差 140 ppm；并帧率 75 fps、用例 69 个 / 漏报率 6 %，误报率 3 %。核对 D19-D002 wxha56 的日志字段结论：并发 12 通道，且电压 34.5 V、队列 62 项，同时采样率 80 kHz，电流 562 mA。口径 wxha56 对照并发共享状态与误报率，固化覆盖率 64 %，样本 887 份、行号 623 L | 并发 22 任务，且电压 10.2 V，频率 152 kHz。
 
-抽查 wxha56 把「深化·成本口径：迁移风险评分」的日志字段拆为可复算项，其中 版本 v7.9.9 / 误报率 17 %，且地址 0x400459A8；并总线 GPIO，同时行号 687 L；另超时 1126 ms。 复算 wxha56 对「深化·成本口径：迁移风险评分」做 帧缓冲对齐 抽检：深度 8 级 | 温度 69 °C，且行号 868 L，且电流 2380 mA，依赖 35 个 | 重试 4 次。
+抽查 wxha56 把「深化·成本口径：迁移风险评分」的日志字段拆为可复算项，其中版本 v7.9.9 / 误报率 17 %，且地址 0x400459A8；并总线 GPIO，同时行号 687 L；另超时 1126 ms。复算 wxha56 对「深化·成本口径：迁移风险评分」做帧缓冲对齐抽检：深度 8 级 | 温度 69 °C，且行号 868 L，且电流 2380 mA，依赖 35 个 | 重试 4 次。
 
 - 主题「深化·成本口径：迁移风险评分」属于评测与持续改进模块，记录号 D19-D002，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 24 条（D19-D002 / 样本 100 / 阈值 87% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「迁移风险评分」与证据链，样本 236 条（D19-D002 / 样本 117 / 阈值 94% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ print(current)
 
 ## 关联阅读（wxha56）
 
-- R08 基础页：[r08-002-eval-migration-risk.md](r08-002-eval-migration-risk.md)
-- 同模块 R08 关联页（D19-N008）：[r08-008-eval-cost-migration.md](r08-008-eval-cost-migration.md)
+- 基础页：[r08-002-eval-migration-risk.md](r08-002-eval-migration-risk.md)
+- 同模块关联页（D19-N008）：[r08-008-eval-cost-migration.md](r08-008-eval-cost-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wxha56）
@@ -184,3 +182,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：重构成功率评测——版本差异与验收证据](./r08-deepen-001-eval-refactor-success.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：codemod 改写准确率——回归风险与验收证据](./r08-deepen-003-eval-codemod-accuracy.md)

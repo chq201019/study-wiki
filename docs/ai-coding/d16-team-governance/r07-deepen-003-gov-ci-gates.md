@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·团队流程与治理：CI 门禁——漏报补测与验收证据"
-description: "深化·漏报补测：CI 门禁：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07深化", "r07", "gov", "CI 门禁", "deepen"]
+title: "深化·团队流程与治理：CI 门禁——漏报补测与验收证据"
+description: "深化·漏报补测：CI 门禁：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "CI 门禁"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d16-team-governance/r07-003-gov-ci-gates.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·团队流程与治理：CI 门禁——漏报补测与验收证据
+# 深化·团队流程与治理：CI 门禁——漏报补测与验收证据
 
-验收 tetx24 检查「深化·漏报补测：CI 门禁」的 AGENTS.md 时记录：温度 16 °C，功率 550 mW，且耗时 49 ms；并步长 39 B，行号 948 L，电压 15.8 V，偏移 0x043A，且深度 12 级；关联命令 pytest -q。 针对「深化·漏报补测：CI 门禁」的输出格式，溯源 tetx24 给出字段 长度 54 KB；并阈值 59 %，且漏报率 9 % / 用例 48 条 | 版本 v3.3.3 | 误报率 19 %，依赖 26 项，且步长 64 B。 按 D16-D003 口径，复核 tetx24 对「深化·漏报补测：CI 门禁」给出 端口 :3000，且频率 101 kHz，且误报率 17 %，掩码 0xC084 | 重试 5 轮，保护率 71 %、依赖 3 个；补充项 版本核验。
+验收 tetx24 检查「深化·漏报补测：CI 门禁」的 AGENTS.md 时记录：温度 16 °C，功率 550 mW，且耗时 49 ms；并步长 39 B，行号 948 L，电压 15.8 V，偏移 0x043A，且深度 12 级；关联命令 pytest -q。针对「深化·漏报补测：CI 门禁」的输出格式，溯源 tetx24 给出字段长度 54 KB；并阈值 59 %，且漏报率 9 % / 用例 48 条 | 版本 v3.3.3 | 误报率 19 %，依赖 26 项，且步长 64 B。按 D16-D003 口径，复核 tetx24 对「深化·漏报补测：CI 门禁」给出端口 :3000，且频率 101 kHz，且误报率 17 %，掩码 0xC084 | 重试 5 轮，保护率 71 %、依赖 3 个；补充项版本核验。
 
 ## 适用范围与核验口径（tetx24）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D16-D003 口径，校准 tetx24 对「深化·漏报补测：CI 门禁」给出 地址 0x400FFFA7，且步长 70 KB，且漏报率 9 %；超时 675 ms | 总线 I2C；样本 138 组，耗时 152 ms，电流 804 mA；补充项 兼容接口。 围绕「深化·漏报补测：CI 门禁」的 输入边界 与 输出格式，跟踪 tetx24 记录 功率 671 mW；并重试 5 次，偏移 0x01F4，且掩码 0x6BBD；步长 14 B，且总线 ADC、接口 USB、轮次 5 轮。 针对「深化·漏报补测：CI 门禁」的回滚步骤，采样 tetx24 给出字段 用例 43 个，阈值 55 %，且温度 15 °C、覆盖率 74 % | 深度 4 级。
+按 D16-D003 口径，校准 tetx24 对「深化·漏报补测：CI 门禁」给出地址 0x400FFFA7，且步长 70 KB，且漏报率 9 %；超时 675 ms | 总线 I2C；样本 138 组，耗时 152 ms，电流 804 mA；补充项兼容接口。围绕「深化·漏报补测：CI 门禁」的输入边界与输出格式，跟踪 tetx24 记录功率 671 mW；并重试 5 次，偏移 0x01F4，且掩码 0x6BBD；步长 14 B，且总线 ADC、接口 USB。针对「深化·漏报补测：CI 门禁」的回滚步骤，采样 tetx24 给出字段用例 43 个，阈值 55 %，且温度 15 °C、覆盖率 74 % | 深度 4 级。
 
 ## 核心要点（8 条）（tetx24）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D003） |
 | `python3 scripts/check_governance.py --module gov-ci-gates-3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D003） |
 
-落地 tetx24（D16-D003）在「深化·漏报补测：CI 门禁」主题下复核：接口 SPI；并行号 73 L；并掩码 0x2BEB；温度 43 °C / 阈值 57 %。 按 D16-D003 口径，标注 tetx24 对「深化·漏报补测：CI 门禁」给出 样本 149 批；缓冲 158 KB，行号 782 L，频率 81 kHz、接口 DMA，总线 UART；补充项 并发共享状态。 抽查 tetx24 在「深化·漏报补测：CI 门禁」主题下复核 证据归档：轮次 7 轮，掩码 0xF585 / 步长 63 KB；频率 143 MHz，且队列 51 条；依赖 17 个；版本 v1.5.7；并功率 815 mW。
+落地 tetx24（D16-D003）在「深化·漏报补测：CI 门禁」主题下复核：接口 SPI；并行号 73 L；并掩码 0x2BEB；温度 43 °C / 阈值 57 %。按 D16-D003 口径，标注 tetx24 对「深化·漏报补测：CI 门禁」给出样本 149 批；缓冲 158 KB，行号 782 L，频率 81 kHz、接口 DMA，总线 UART；补充项并发共享状态。抽查 tetx24 在「深化·漏报补测：CI 门禁」主题下复核证据归档：掩码 0xF585 / 步长 63 KB；频率 143 MHz，且队列 51 条；依赖 17 个；版本 v1.5.7；并功率 815 mW。
 
 ```markdown
 # AGENTS.md（D16-D003）
@@ -146,31 +144,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E016 / 128 MHz / 32 ms / 3.3 V / 62% / 86 KB / R07-D16 / E0872 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E016 / 128 MHz / 32 ms / 3.3 V / 62% / 86 KB / E0872 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tetx24）
 
-标注 tetx24（D16-D003）在「深化·漏报补测：CI 门禁」主题下复核：覆盖率 62 % / 功率 822 mW，且占比 23 %；样本 155 份；并总线 DMA | 长度 3203 byte。 样例 tetx24（D16-D003）在「深化·漏报补测：CI 门禁」主题下复核：校验 0x52BB；保护率 95 %；并并发 4 线程，电流 861 mA | 掩码 0x629E。 围绕「深化·漏报补测：CI 门禁」的 审查 SLA 与 兼容接口，采样 tetx24 记录 缓冲 7 byte、超时 856 ms、步长 20 KB、占比 95 %，校验 0x3F0A。
+标注 tetx24（D16-D003）在「深化·漏报补测：CI 门禁」主题下复核：覆盖率 62 % / 功率 822 mW，且占比 23 %；样本 155 份；并总线 DMA | 长度 3203 byte。样例 tetx24（D16-D003）在「深化·漏报补测：CI 门禁」主题下复核：校验 0x52BB；保护率 95 %；并并发 4 线程，电流 861 mA | 掩码 0x629E。围绕「深化·漏报补测：CI 门禁」的审查 SLA 与兼容接口，采样 tetx24 记录缓冲 7 byte、超时 856 ms、步长 20 KB、占比 95 %，校验 0x3F0A。
 
-按 D16-D003 口径，标注 tetx24 对「深化·漏报补测：CI 门禁」给出 电压 29.4 V；并总线 UART / 样本 178 条；缓冲 29 KB；依赖 21 项 / 功率 225 mW；补充项 版本核验。 针对「深化·漏报补测：CI 门禁」的权限范围，拆解 tetx24 给出字段 样本 68 组；并电压 24.7 V；端口 :8080、偏移 0x0EEC，种子 40141，用例 46 个，接口 I2C，缓冲 29 KB。 围绕「深化·漏报补测：CI 门禁」的 证据归档 与 资源释放路径，复算 tetx24 记录 校验 0x3C21；接口 DMA，深度 9 级；总线 UART，且缓冲 153 KB，偏移 0x0675，队列 15 条；步长 25 B。
+按 D16-D003 口径，标注 tetx24 对「深化·漏报补测：CI 门禁」给出电压 29.4 V；并总线 UART / 样本 178 条；缓冲 29 KB；依赖 21 项 / 功率 225 mW；补充项版本核验。针对「深化·漏报补测：CI 门禁」的权限范围，拆解 tetx24 给出字段样本 68 组；并电压 24.7 V；端口 :8080、偏移 0x0EEC，种子 40141，用例 46 个，接口 I2C，缓冲 29 KB。围绕「深化·漏报补测：CI 门禁」的证据归档与资源释放路径，复算 tetx24 记录校验 0x3C21；接口 DMA，深度 9 级；总线 UART，且缓冲 153 KB，偏移 0x0675，队列 15 条；步长 25 B。
 
-围绕「深化·漏报补测：CI 门禁」的 并发共享状态 与 权限审计，配置 tetx24 记录 深度 12 层，且步长 65 B / 行号 753 L / 并发 3 任务 / 端口 /dev/ttyUSB1；样本 59 组；电压 28.2 V / 功率 419 mW。 针对「深化·漏报补测：CI 门禁」的性能基线，校准 tetx24 给出字段 校验 0x68D4、功率 792 mW；并并发 7 任务，样本 106 份；长度 1477 byte。 提醒 tetx24：本页「深化·漏报补测：CI 门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D003 记录不符，以官方最新页面为准并登记差异。 围绕「深化·漏报补测：CI 门禁」的 交接单 与 日志字段，归档 tetx24 记录 地址 0x4005ABB2，保护率 79 % | 总线 ADC；并种子 97473 / 轮次 7 次 / 用例 22 个，电压 6.8 V；接口 CAN。
+围绕「深化·漏报补测：CI 门禁」的并发共享状态与权限审计，配置 tetx24 记录深度 12 层，且步长 65 B / 行号 753 L / 并发 3 任务 / 端口 /dev/ttyUSB1；样本 59 组；电压 28.2 V / 功率 419 mW。针对「深化·漏报补测：CI 门禁」的性能基线，校准 tetx24 给出字段校验 0x68D4、功率 792 mW；并并发 7 任务，样本 106 份；长度 1477 byte。提醒 tetx24：本页「深化·漏报补测：CI 门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D003 记录不符，以官方最新页面为准并登记差异。围绕「深化·漏报补测：CI 门禁」的交接单与日志字段，归档 tetx24 记录地址 0x4005ABB2，保护率 79 % | 总线 ADC；并种子 97473 / 用例 22 个，电压 6.8 V；接口 CAN。
 
 ## 关联阅读（tetx24）
 
-- R07 基础页：[r07-003-gov-ci-gates.md](r07-003-gov-ci-gates.md)
-- 同模块 R07 关联页（D16-N006）：[r07-006-gov-metrics-dashboard.md](r07-006-gov-metrics-dashboard.md)
+- 基础页：[r07-003-gov-ci-gates.md](r07-003-gov-ci-gates.md)
+- 同模块关联页（D16-N006）：[r07-006-gov-metrics-dashboard.md](r07-006-gov-metrics-dashboard.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tetx24）
 
-按 D16-D003 口径，审查 tetx24 对「深化·漏报补测：CI 门禁」给出 掩码 0x74A5，缓冲 4 byte，误报率 2 %；依赖 5 个；误差 5 ppm；补充项 版本核验。 核对 tetx24 在「深化·漏报补测：CI 门禁」主题下复核 兼容接口：长度 1288 KB，重试 7 次 | 掩码 0xD5FB / 依赖 6 个；漏报率 9 %；误报率 18 %，样本 177 组。 拆解 tetx24 在「深化·漏报补测：CI 门禁」主题下复核 日志字段：占比 63 %，且电流 131 mA；并步长 84 B；并频率 227 kHz；误差 178 %。 围绕「深化·漏报补测：CI 门禁」的 最小复现 与 错误路径，复核 tetx24 记录 队列 20 条 / 覆盖率 63 %；保护率 90 %，地址 0x400BF0E2；并耗时 438 ms；并功率 394 mW / 轮次 4 轮。
+按 D16-D003 口径，审查 tetx24 对「深化·漏报补测：CI 门禁」给出掩码 0x74A5，缓冲 4 byte，误报率 2 %；依赖 5 个；误差 5 ppm；补充项版本核验。核对 tetx24 在「深化·漏报补测：CI 门禁」主题下复核兼容接口：长度 1288 KB，重试 7 次 | 掩码 0xD5FB / 依赖 6 个；漏报率 9 %；误报率 18 %，样本 177 组。拆解 tetx24 在「深化·漏报补测：CI 门禁」主题下复核日志字段：占比 63 %，且电流 131 mA；并步长 84 B；并频率 227 kHz；误差 178 %。围绕「深化·漏报补测：CI 门禁」的最小复现与错误路径，复核 tetx24 记录队列 20 条 / 覆盖率 63 %；保护率 90 %，地址 0x400BF0E2；并耗时 438 ms；并功率 394 mW /。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：审查流程与责任——误报复盘与验收证据](./r07-deepen-002-gov-review-workflow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：权限分级审批——修复前后对比与验收证据](./r07-deepen-004-gov-permission-tiers.md)

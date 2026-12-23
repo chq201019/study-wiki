@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：重试与失败预算"
-description: "重试与失败预算：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "retry"]
+description: "重试与失败预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "retry"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：重试与失败预算
 
-样例 lwsc57：总线 CAN，掩码 0x9072，功率 306 mW，阈值 95 %，电压 3.3 V，步长 14 KB。 核对 lwsc57：偏移 0x511B；重试 8 次；阈值 57 %；总线 ADC；电压 2.8 V；温度 67 °C；主题 重试与失败预算。 验收 lwsc57：校验 0x01BF、超时 483 ms、偏移 0x2D20、掩码 0x19FA。
+样例 lwsc57：总线 CAN，掩码 0x9072，功率 306 mW，阈值 95 %，电压 3.3 V，步长 14 KB。核对 lwsc57：偏移 0x511B；重试 8 次；阈值 57 %；总线 ADC；电压 2.8 V；温度 67 °C；主题重试与失败预算。验收 lwsc57：校验 0x01BF、超时 483 ms、偏移 0x2D20、掩码 0x19FA。
 
 ## 适用范围与核验口径（lgfudm）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 lwsc57：频率 652 kHz、步长 31 KB、电压 3.0 V、重试 1 轮、总线 I2C。 基线 lwsc57：偏移 0x511B，掩码 0x9072，步长 12 KB，功率 165 mW，时钟 133 MHz。 示例 lwsc57：温度 36 °C、电压 3.5 V、掩码 0x369F、总线 CAN、接口 DMA、时钟 34 MHz。
+复核 lwsc57：频率 652 kHz、步长 31 KB、电压 3.0 V、重试 1 轮、总线 I2C。基线 lwsc57：偏移 0x511B，掩码 0x9072，步长 12 KB，功率 165 mW，时钟 133 MHz。示例 lwsc57：温度 36 °C、电压 3.5 V、掩码 0x369F、总线 CAN、接口 DMA、时钟 34 MHz。
 
 ## 核心要点（8 条）（lgfudm）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-007） |
 | `python3 -m cost.budget --project retry-cost --limit 10` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-007） |
 
-复核 lwsc57：频率 646 kHz，超时 549 ms，步长 35 B，时钟 139 MHz。 基线 lwsc57：温度 77 °C；电流 124 mA；频率 270 kHz；重试 2 次。 核对 lwsc57：功率 812 mW；总线 DMA；重试 7 次；步长 14 B。
+复核 lwsc57：频率 646 kHz，超时 549 ms，步长 35 B，时钟 139 MHz。基线 lwsc57：温度 77 °C；电流 124 mA；频率 270 kHz；重试 2 次。核对 lwsc57：功率 812 mW；总线 DMA；重试 7 次；步长 14 B。
 
 ```python
 # 主题：重试与失败预算（D12-new-007）
@@ -141,27 +140,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D037 / 120 MHz / 65 ms / 3.2 V / 64% / 119 KB / R06-D12 / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D037 / 120 MHz / 65 ms / 3.2 V / 64% / 119 KB / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lgfudm）
 
-样例 lwsc57：电压 1.8 V、功率 68 mW、样本 115 组、频率 585 kHz、时钟 109 MHz、电流 375 mA。 样例 lwsc57：电流 703 mA、温度 95 °C、功率 92 mW、步长 54 B、电压 3.5 V。 样例 lwsc57：阈值 67 %、电流 824 mA、掩码 0x369F、温度 21 °C；命令 python3 -m token.budget --input 12000 --output 150。
+样例 lwsc57：电压 1.8 V、功率 68 mW、样本 115 组、频率 585 kHz、时钟 109 MHz、电流 375 mA。样例 lwsc57：电流 703 mA、温度 95 °C、功率 92 mW、步长 54 B、电压 3.5 V。样例 lwsc57：阈值 67 %、电流 824 mA、掩码 0x369F、温度 21 °C；命令 python3 -m token.budget --input 12000 --output 150。
 
-配置 lwsc57：接口 I2C，偏移 0x9AE9，功率 664 mW，阈值 62 %。 复核 lwsc57：掩码 0xC0AA，总线 SPI，温度 66 °C，步长 53 B，电流 726 mA，偏移 0xF933。 对照 lwsc57：重试 2 轮、温度 92 °C、频率 723 kHz、时钟 232 MHz。
+配置 lwsc57：接口 I2C，偏移 0x9AE9，功率 664 mW，阈值 62 %。复核 lwsc57：掩码 0xC0AA，总线 SPI，温度 66 °C，步长 53 B，电流 726 mA，偏移 0xF933。对照 lwsc57：重试 2 轮、温度 92 °C、频率 723 kHz、时钟 232 MHz。
 
-示例 lwsc57：步长 47 KB；偏移 0x9AE9；温度 81 °C；阈值 94 %；接口 PWM。 跟踪 lwsc57：偏移 0x511B、超时 111 ms、频率 379 kHz、重试 3 次。 对照 lwsc57：总线 GPIO；阈值 66 %；频率 720 kHz；校验 0x8AAF；超时 334 ms；电流 127 mA。 归档 lwsc57：总线 PWM，步长 23 KB，超时 325 ms，校验 0x8AAF，重试 3 轮。 示例 lwsc57：频率 243 kHz、超时 387 ms、电流 493 mA、电压 2.9 V。
+示例 lwsc57：步长 47 KB；偏移 0x9AE9；温度 81 °C；阈值 94 %；接口 PWM。跟踪 lwsc57：偏移 0x511B、超时 111 ms、频率 379 kHz、重试 3 次。对照 lwsc57：总线 GPIO；阈值 66 %；频率 720 kHz；校验 0x8AAF；超时 334 ms；电流 127 mA。归档 lwsc57：总线 PWM，步长 23 KB，超时 325 ms，校验 0x8AAF，重试 3 轮。示例 lwsc57：频率 243 kHz、超时 387 ms、电流 493 mA、电压 2.9 V。
 
 ## 关联阅读（lgfudm）
 
-- R06 配套深化页：[r06-deepen-007-retry-cost.md](r06-deepen-007-retry-cost.md)
-- 同模块 R06 关联页（D12-new-005）：[r06-005-budget-alarm.md](r06-005-budget-alarm.md)
+- 配套深化页：[r06-deepen-007-retry-cost.md](r06-deepen-007-retry-cost.md)
+- 同模块关联页（D12-new-005）：[r06-005-budget-alarm.md](r06-005-budget-alarm.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lgfudm）
 
-口径 lwsc57：校验 0x01BF、偏移 0x9AE9、温度 84 °C、掩码 0x19FA、频率 87 kHz。 归档 lwsc57：功率 491 mW、电流 620 mA、样本 53 组、重试 3 轮、校验 0x59A6、接口 I2C。 示例 lwsc57：接口 PWM；步长 57 B；掩码 0x369F；偏移 0x7F3D。 核对 lwsc57：超时 537 ms，阈值 87 %，功率 700 mW，样本 120 组，重试 4 轮。 提醒 lwsc57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「重试与失败预算」记录不符以官方最新页面为准。 核对 lwsc57：记录 D12-new-007 的主题为「重试与失败预算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+口径 lwsc57：校验 0x01BF、偏移 0x9AE9、温度 84 °C、掩码 0x19FA、频率 87 kHz。归档 lwsc57：功率 491 mW、电流 620 mA、样本 53 组、重试 3 轮、校验 0x59A6、接口 I2C。示例 lwsc57：接口 PWM；步长 57 B；掩码 0x369F；偏移 0x7F3D。核对 lwsc57：超时 537 ms，阈值 87 %，功率 700 mW，样本 120 组，重试 4 轮。提醒 lwsc57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「重试与失败预算」记录不符以官方最新页面为准。核对 lwsc57：记录 D12-new-007 的主题为「重试与失败预算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter Pricing：[https://openrouter.ai/pricing](https://openrouter.ai/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：团队配额池](./r06-006-team-quota-pool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：模型分级路由](./r06-008-model-tier-routing.md)

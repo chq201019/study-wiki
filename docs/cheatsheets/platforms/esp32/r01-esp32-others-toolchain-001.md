@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：esptool 识别芯片（ESP32-C2 · R01-001）"
-description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：esptool 识别芯片；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：esptool 识别芯片（ESP32-C2）"
+description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：esptool 识别芯片；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：esptool 识别芯片（ESP32-C2 · R01-001）
+# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：esptool 识别芯片（ESP32-C2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ idf.py create-project -n my_app
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-esp32-others-toolchain-007](./r01-esp32-others-toolchain-007.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 移植/验证速查表：从 ESP32-C2/C5/C61](./r01-esp32-others-porting-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 工具链命令速查表：工程配置（ESP32-C5 · R](./r01-esp32-others-toolchain-002.md)

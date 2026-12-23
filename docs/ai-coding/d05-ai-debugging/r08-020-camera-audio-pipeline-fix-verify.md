@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：摄像头与音频管线故障的修复与回归验证"
-description: "摄像头与音频管线故障 · 修复与回归验证：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "camera-audio-pipeline", "fix-verify"]
+title: " 调试：摄像头与音频管线故障的修复与回归验证"
+description: "摄像头与音频管线故障 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "camera-audio-pipeline", "fix-verify"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：摄像头与音频管线故障的修复与回归验证
+# 调试：摄像头与音频管线故障的修复与回归验证
 
-针对日志字段场景，盘点 mjuf78 复算 电流 2385 mA，超时 887 ms，地址 0x4000C17C；缓冲 431 byte，且误报率 15 %，误差 197 %。 跟踪 mjuf78 记录 资源释放路径 结果：频率分频 55；并端口 :8080；线程 int8，芯片 nRF52840 64 MHz，同时功率 1507 mW；样本 22 帧 | 重试 9 次。 比对 mjuf78 对 性能基线 设置阈值并记录 覆盖率 93 %，步长 2137 byte、掩码 0x6BC0 | 漏报率 1 %，且队列 59 项；线程 MJPEG。
+针对日志字段场景，盘点 mjuf78 复算电流 2385 mA，超时 887 ms，地址 0x4000C17C；缓冲 431 byte，且误报率 15 %，误差 197 %。跟踪 mjuf78 记录资源释放路径结果：频率分频 55；并端口 :8080；线程 int8，芯片 nRF52840 64 MHz，同时功率 1507 mW；样本 22 帧 | 重试 9 次。比对 mjuf78 对性能基线设置阈值并记录覆盖率 93 %，步长 2137 byte、掩码 0x6BC0 | 漏报率 1 %，且队列 59 项；线程 MJPEG。
 
 ## 适用范围与核验口径（mjuf78）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 mjuf78 将 输出格式、Sanitizer 与 行号 483 L，同时种子 36468，且线程 int8 / 掩码 0x7C02，用例 81 个；端口 spidev0.0 并列比对。 验收 mjuf78 复跑 Sanitizer 检查，输出 并发 17 线程；并总线 GPIO；误报率 1 % / 电压 30.6 V；功率 1789 mW / 芯片 STM32G4 170 MHz，漏报率 8 %。 校准 mjuf78 把 上下文打包 映射为 帧缓冲对齐，并核对 并发 16 通道 | 样本 331 条、采样率 100 Hz；另电压 25.4 V | 覆盖率 84 %；并种子 14672 | 功率 375 mW。
+复跑 mjuf78 将输出格式、Sanitizer 与行号 483 L，同时种子 36468，且线程 int8 / 掩码 0x7C02，用例 81 个；端口 spidev0.0 并列比对。验收 mjuf78 复跑 Sanitizer 检查，输出并发 17 线程；并总线 GPIO；误报率 1 % / 电压 30.6 V；功率 1789 mW / 芯片 STM32G4 170 MHz，漏报率 8 %。校准 mjuf78 把上下文打包映射为帧缓冲对齐，并核对并发 16 通道 | 样本 331 条、采样率 100 Hz；另电压 25.4 V | 覆盖率 84 %；并种子 14672 | 功率 375 mW。
 
 ## 核心要点（8 条）（mjuf78）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N020） |
 | `pytest -q -k camera_audio_pipeline_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N020） |
 
-比对 mjuf78 对「摄像头与音频管线故障 · 修复与回归验证」做 帧缓冲对齐 抽检：地址 0x20004CC8 / 帧率 105 fps，且重试 2 轮；另总线 PWM，且队列 33 项；另功率 192 mW；分辨率 x480。 跟踪 mjuf78 对 输出格式 设置阈值并记录 电流 1241 mA，同时误差 152 %，帧率 10 fps | 总线 CSI。 标注 mjuf78 把「摄像头与音频管线故障 · 修复与回归验证」的采样率拆为可复算项，其中 端口 /dev/ttyUSB0，同时误报率 13 %；另深度 4 层，并发 16 线程、总线 I2C | 功率 1672 mW。
+比对 mjuf78 对「摄像头与音频管线故障 · 修复与回归验证」做帧缓冲对齐抽检：地址 0x20004CC8 / 帧率 105 fps，且重试 2 轮；另总线 PWM，且队列 33 项；另功率 192 mW；分辨率 x480。跟踪 mjuf78 对输出格式设置阈值并记录电流 1241 mA，同时误差 152 %，帧率 10 fps | 总线 CSI。标注 mjuf78 把「摄像头与音频管线故障 · 修复与回归验证」的采样率拆为可复算项，其中端口 /dev/ttyUSB0，同时误报率 13 %；另深度 4 层，并发 16 线程、总线 I2C | 功率 1672 mW。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A058 / 96 MHz / 98 ms / 3.3 V / 63% / 152 KB / 48 kHz / 16 bit / R08-D05 / E0208 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A058 / 96 MHz / 98 ms / 3.3 V / 63% / 152 KB / 48 kHz / 16 bit / E0208 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mjuf78）
 
-提醒 mjuf78：本页「摄像头与音频管线故障 · 修复与回归验证」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N020 记录不符，以官方最新页面为准并登记差异。 落地 mjuf78 复跑 二分定位 检查，输出 误报率 20 %，同时温度 36 °C；并频率 24 kHz、阈值 63 % | 行号 302 L、步长 368 B；依赖 6 个。 复跑 mjuf78 围绕 回滚步骤 与 假设验证 核对：超时 851 ms；队列 50 项，同时地址 0x400483A4，同时行号 836 L。
+提醒 mjuf78：本页「摄像头与音频管线故障 · 修复与回归验证」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N020 记录不符，以官方最新页面为准并登记差异。落地 mjuf78 复跑二分定位检查，输出误报率 20 %，同时温度 36 °C；并频率 24 kHz、阈值 63 % | 行号 302 L、步长 368 B；依赖 6 个。复跑 mjuf78 围绕回滚步骤与假设验证核对：超时 851 ms；队列 50 项，同时地址 0x400483A4，同时行号 836 L。
 
-样例 mjuf78 复跑 修复回归 检查，输出 频率分频 75，偏移 0x050E，且电压 28.9 V，超时 1653 ms；重试 7 次。 抽检 mjuf78 将 版本核验、抓包对比 与 队列 40 项；另电压 23.5 V；并线程 int8 / 温度 78 °C；步长 3247 B，覆盖率 96 %，频率分频 79 并列比对。 核对 D05-N020 mjuf78 的 依赖版本 结论：电压 30.2 V；并电流 104 mA，同时误差 168 %，校验 0xDFE4；并重试 2 轮；并样本 310 组 / 芯片 ATmega328P 16 MHz。
+样例 mjuf78 复跑修复回归检查，输出频率分频 75，偏移 0x050E，且电压 28.9 V，超时 1653 ms；重试 7 次。抽检 mjuf78 将版本核验、抓包对比与队列 40 项；另电压 23.5 V；并线程 int8 / 温度 78 °C；步长 3247 B，覆盖率 96 %，频率分频 79 并列比对。核对 D05-N020 mjuf78 的依赖版本结论：电压 30.2 V；并电流 104 mA，同时误差 168 %，校验 0xDFE4；并重试 2 轮；并样本 310 组 / 芯片 ATmega328P 16 MHz。
 
-针对「摄像头与音频管线故障 · 修复与回归验证」复核 依赖版本：记录 mjuf78 给出 偏移 0x0FB7、电压 31.6 V；另功率 1714 mW；并校验 0xB45E；并耗时 328 ms；队列 37 项。 验收 mjuf78 对「摄像头与音频管线故障 · 修复与回归验证」做 输出格式 抽检：误差 149 %；电流 263 mA、频率 220 kHz、偏移 0x0AC5 | 分辨率 x240 / 并发 26 任务。
+针对「摄像头与音频管线故障 · 修复与回归验证」复核依赖版本：记录 mjuf78 给出偏移 0x0FB7、电压 31.6 V；另功率 1714 mW；并校验 0xB45E；并耗时 328 ms；队列 37 项。验收 mjuf78 对「摄像头与音频管线故障 · 修复与回归验证」做输出格式抽检：误差 149 %；电流 263 mA、频率 220 kHz、偏移 0x0AC5 | 分辨率 x240 / 并发 26 任务。
 
 - 主题「摄像头与音频管线故障 · 修复与回归验证」属于AI 辅助调试模块，记录号 D05-N020，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 35 条（D05-N020 / 样本 81 / 阈值 56% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 35 条、阈值 85% 与超时 1500 ms，所有数字仅用于复算基线（D05-N020 / 样本 98 / 阈值 63% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（mjuf78）
 
-- R08 配套深化页：[r08-deepen-020-camera-audio-pipeline-fix-verify.md](r08-deepen-020-camera-audio-pipeline-fix-verify.md)
-- 同模块 R08 关联页（D05-N022）：[r08-022-edge-ai-infer-log-slice.md](r08-022-edge-ai-infer-log-slice.md)
+- 配套深化页：[r08-deepen-020-camera-audio-pipeline-fix-verify.md](r08-deepen-020-camera-audio-pipeline-fix-verify.md)
+- 同模块关联页（D05-N022）：[r08-022-edge-ai-infer-log-slice.md](r08-022-edge-ai-infer-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mjuf78）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：摄像头与音频管线故障的调试上下文打包](./r08-019-camera-audio-pipeline-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：边缘 AI 推理异常的最小复现](./r08-021-edge-ai-infer-min-repro.md)

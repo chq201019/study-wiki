@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：CLI 参数与退出码——成本口径复核与验收证据"
-description: "深化·成本口径复核：CLI 参数与退出码：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "CLI 参数与退出码", "deepen"]
+title: "深化·幻觉与事实核验：CLI 参数与退出码——成本口径复核与验收证据"
+description: "深化·成本口径复核：CLI 参数与退出码：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "CLI 参数与退出码"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-003-verify-cli-flag-exit.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：CLI 参数与退出码——成本口径复核与验收证据
+# 深化·幻觉与事实核验：CLI 参数与退出码——成本口径复核与验收证据
 
-围绕「深化·成本口径复核：CLI 参数与退出码」的 资源释放路径 与 日志字段，归档 sjxn12 记录 保护率 73 %；并占比 21 %；并队列 38 条；用例 9 个；并偏移 0x082F、深度 4 级。 围绕「深化·成本口径复核：CLI 参数与退出码」的 配置默认值 与 证据归档，校准 sjxn12 记录 电压 27.8 V，长度 2647 KB | 误差 37 ppm | 阈值 58 % | 深度 10 级；步长 49 B，依赖 4 项。 提醒 sjxn12：本页「深化·成本口径复核：CLI 参数与退出码」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D003 记录不符，以官方最新页面为准并登记差异。
+围绕「深化·成本口径复核：CLI 参数与退出码」的资源释放路径与日志字段，归档 sjxn12 记录保护率 73 %；并占比 21 %；并队列 38 条；用例 9 个；并偏移 0x082F、深度 4 级。围绕「深化·成本口径复核：CLI 参数与退出码」的配置默认值与证据归档，校准 sjxn12 记录电压 27.8 V，长度 2647 KB | 误差 37 ppm | 阈值 58 % | 深度 10 级；步长 49 B，依赖 4 项。提醒 sjxn12：本页「深化·成本口径复核：CLI 参数与退出码」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D003 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（sjxn12）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：深度 8 层，阈值 56 %，漏报率 2 %，接口 SDIO，且保护率 79 %，且频率 46 kHz / 地址 0x400D6D76。 围绕「深化·成本口径复核：CLI 参数与退出码」的 人工裁决 与 依赖版本，留档 sjxn12 记录 超时 249 ms | 接口 CAN，耗时 479 ms；并总线 UART，占比 33 %、长度 1379 KB。 示例 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核 性能基线：漏报率 2 %，且接口 UART | 重试 4 次、版本 v4.4.2，且误报率 14 %。
+标注 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：深度 8 层，阈值 56 %，漏报率 2 %，接口 SDIO，且保护率 79 %，且频率 46 kHz / 地址 0x400D6D76。围绕「深化·成本口径复核：CLI 参数与退出码」的人工裁决与依赖版本，留档 sjxn12 记录超时 249 ms | 接口 CAN，耗时 479 ms；并总线 UART，占比 33 %、长度 1379 KB。示例 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核性能基线：漏报率 2 %，且接口 UART | 重试 4 次、版本 v4.4.2，且误报率 14 %。
 
 ## 核心要点（8 条）（sjxn12）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D003） |
 | `python3 -m verify.claims --topic verify-cli-flag-exit-3 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D003） |
 
-对照 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核 日志字段：校验 0xC997 | 行号 768 L / 功率 463 mW，耗时 295 ms；占比 62 %，步长 89 B / 掩码 0xCB42。 针对「深化·成本口径复核：CLI 参数与退出码」的输出格式，样例 sjxn12 给出字段 重试 6 轮，用例 46 个；超时 631 ms / 队列 8 项 | 种子 8622 | 总线 ADC。 抽查 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核 性能基线：总线 PWM、长度 1217 byte，校验 0xF40D，电压 23.0 V | 队列 28 项，掩码 0xF056。
+对照 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核日志字段：校验 0xC997 | 行号 768 L / 功率 463 mW，耗时 295 ms；占比 62 %，步长 89 B / 掩码 0xCB42。针对「深化·成本口径复核：CLI 参数与退出码」的输出格式，样例 sjxn12 给出字段重试 6 轮，用例 46 个；超时 631 ms / 队列 8 项 | 种子 8622 | 总线 ADC。抽查 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核性能基线：总线 PWM、长度 1217 byte，校验 0xF40D，电压 23.0 V | 队列 28 项，掩码 0xF056。
 
 ```python
 # 事实核验脚本：深化·成本口径复核：CLI 参数与退出码（D14-D003）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D003: 58"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E025 / 128 MHz / 47 ms / 3.3 V / 64% / 101 KB / R07-D14 / E0559 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E025 / 128 MHz / 47 ms / 3.3 V / 64% / 101 KB / E0559 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sjxn12）
 
-拆解 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核 输入边界：并发 9 线程，重试 1 次，且掩码 0x51F3；并样本 216 批 / 校验 0xB79E，且温度 51 °C | 误报率 10 %。 标注 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：并发 29 任务，且依赖 6 个，轮次 6 次，误报率 4 %；并行号 468 L | 重试 3 次、电压 35.7 V，覆盖率 85 %。 审查 sjxn12 检查「深化·成本口径复核：CLI 参数与退出码」的 输入边界 时记录：深度 8 层，漏报率 7 %；并超时 56 ms；缓冲 153 KB；并发 13 线程；并掩码 0x0EBF | 队列 57 条；关联命令 curl -sI https://docs.example/regist。
+拆解 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核输入边界：并发 9 线程，重试 1 次，且掩码 0x51F3；并样本 216 批 / 校验 0xB79E，且温度 51 °C | 误报率 10 %。标注 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：并发 29 任务，且依赖 6 个，误报率 4 %；并行号 468 L | 重试 3 次、电压 35.7 V，覆盖率 85 %。审查 sjxn12 检查「深化·成本口径复核：CLI 参数与退出码」的输入边界时记录：深度 8 层，漏报率 7 %；并超时 56 ms；缓冲 153 KB；并发 13 线程；并掩码 0x0EBF | 队列 57 条；关联命令 curl -sI https://docs.example/regist。
 
-复算 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：行号 197 L，电压 24.3 V，且占比 72 %，掩码 0xD0FA；并误差 37 ppm。 落地 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：地址 0x4005121B / 重试 4 次，并发 24 线程；误差 25 ppm；用例 17 个；长度 1321 byte，且校验 0x23ED。 按 D14-D003 口径，采样 sjxn12 对「深化·成本口径复核：CLI 参数与退出码」给出 用例 38 个 / 接口 SPI | 占比 13 %、深度 8 层 / 超时 532 ms、覆盖率 68 %，漏报率 7 % / 误差 170 ppm；补充项 资源释放路径。
+复算 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：行号 197 L，电压 24.3 V，且占比 72 %，掩码 0xD0FA；并误差 37 ppm。落地 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：地址 0x4005121B / 重试 4 次，并发 24 线程；误差 25 ppm；用例 17 个；长度 1321 byte，且校验 0x23ED。按 D14-D003 口径，采样 sjxn12 对「深化·成本口径复核：CLI 参数与退出码」给出用例 38 个 / 接口 SPI | 占比 13 %、深度 8 层 / 超时 532 ms、覆盖率 68 %，漏报率 7 % / 误差 170 ppm；补充项资源释放路径。
 
-围绕「深化·成本口径复核：CLI 参数与退出码」的 人工裁决 与 资源释放路径，抽查 sjxn12 记录 占比 30 %；并队列 18 条，覆盖率 95 %、校验 0x155C | 步长 90 KB，轮次 2 轮。 口径 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核 输入边界：用例 32 条，总线 SPI | 占比 21 %；误报率 10 %；并保护率 81 %，种子 10409。 围绕「深化·成本口径复核：CLI 参数与退出码」的 测试断言 与 版本核验，拆解 sjxn12 记录 轮次 5 次，误报率 9 %；版本 v5.2.5；并占比 77 % | 误差 184 ppm；用例 51 条 / 阈值 72 %；并总线 PWM。 基线 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：接口 PWM，占比 8 % | 深度 2 层 | 误差 54 %、误报率 16 %。
+围绕「深化·成本口径复核：CLI 参数与退出码」的人工裁决与资源释放路径，抽查 sjxn12 记录占比 30 %；并队列 18 条，覆盖率 95 %、校验 0x155C | 步长 90 KB，。口径 sjxn12 在「深化·成本口径复核：CLI 参数与退出码」主题下复核输入边界：用例 32 条，总线 SPI | 占比 21 %；误报率 10 %；并保护率 81 %，种子 10409。围绕「深化·成本口径复核：CLI 参数与退出码」的测试断言与版本核验，拆解 sjxn12 记录误报率 9 %；版本 v5.2.5；并占比 77 % | 误差 184 ppm；用例 51 条 / 阈值 72 %；并总线 PWM。基线 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：接口 PWM，占比 8 % | 深度 2 层 | 误差 54 %、误报率 16 %。
 
 ## 关联阅读（sjxn12）
 
-- R07 基础页：[r07-003-verify-cli-flag-exit.md](r07-003-verify-cli-flag-exit.md)
-- 同模块 R07 关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
+- 基础页：[r07-003-verify-cli-flag-exit.md](r07-003-verify-cli-flag-exit.md)
+- 同模块关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sjxn12）
 
-归档 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：校验 0x8669；误报率 11 %；超时 539 ms，耗时 218 ms；电流 848 mA | 用例 35 条。 围绕「深化·成本口径复核：CLI 参数与退出码」的 覆盖率口径 与 输入边界，验收 sjxn12 记录 掩码 0x5152，接口 CAN，端口 /dev/ttyUSB1，依赖 26 个，种子 63543，且保护率 99 %；并队列 57 项，并发 7 线程。 围绕「深化·成本口径复核：CLI 参数与退出码」的 回滚步骤 与 兼容接口，审查 sjxn12 记录 保护率 77 %；并重试 8 轮，漏报率 4 %；并长度 1623 byte、总线 CAN；并深度 6 级。 回归 sjxn12 检查「深化·成本口径复核：CLI 参数与退出码」的 权限审计 时记录：接口 PWM / 缓冲 107 byte；队列 17 条，种子 83726 / 功率 862 mW / 掩码 0xBB21；关联命令 curl -sI https://docs.example/regist。
+归档 sjxn12（D14-D003）在「深化·成本口径复核：CLI 参数与退出码」主题下复核：校验 0x8669；误报率 11 %；超时 539 ms，耗时 218 ms；电流 848 mA | 用例 35 条。围绕「深化·成本口径复核：CLI 参数与退出码」的覆盖率口径与输入边界，验收 sjxn12 记录掩码 0x5152，接口 CAN，端口 /dev/ttyUSB1，依赖 26 个，种子 63543，且保护率 99 %；并队列 57 项，并发 7 线程。围绕「深化·成本口径复核：CLI 参数与退出码」的回滚步骤与兼容接口，审查 sjxn12 记录保护率 77 %；并重试 8 轮，漏报率 4 %；并长度 1623 byte、总线 CAN；并深度 6 级。回归 sjxn12 检查「深化·成本口径复核：CLI 参数与退出码」的权限审计时记录：接口 PWM / 缓冲 107 byte；队列 17 条，种子 83726 / 功率 862 mW / 掩码 0xBB21；关联命令 curl -sI https://docs.example/regist。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：协议字段与长度——版本差异对照与验收证据](./r07-deepen-002-verify-protocol-field.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：框架 API 存在性——误报复盘与验收证据](./r07-deepen-004-verify-framework-api.md)

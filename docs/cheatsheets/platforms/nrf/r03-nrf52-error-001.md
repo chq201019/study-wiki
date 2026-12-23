@@ -1,18 +1,16 @@
 ---
-title: "nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误（nRF52840-DK · R03-001）"
-description: "nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误（nRF52840-DK）"
+description: "nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf52"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误（nRF52840-DK · R03-001）
+# nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误（nRF52840-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,9 +40,9 @@ sources:
 1. **总线定位与适用范围｜I2C 电平/ESD 导致的随机错误**：nRF52（适用 nRF52840-DK）以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为工具链，本表聚焦「I2C 电平/ESD 导致的随机错误」（I2C）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C 电平/ESD 导致的随机错误｜错误域与排查总览**：nRF52（nRF52840-DK）在 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 下排查「I2C 电平/ESD 导致的随机错误」时，先区分硬件接线/电平、设置寄存器、时钟/位定时、中断/DMA 与软件协议五类；TWIM0/TWIM1（EasyDMA）；入口错误：NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低）。
 3. **I2C 电平/ESD 导致的随机错误｜典型错误与触发条件**：NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低）；TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
-4. **I2C 电平/ESD 导致的随机错误｜状态与寄存器定位**：写代码前先锁定 TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 与 NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 的状态/错误标志；TWIM_PSEL.SCL、TWIM_FREQUENCY 需回读；NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）。
+4. **I2C 电平/ESD 导致的随机错误｜状态与寄存器定位**：写代码前先锁定 TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位与 NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 的状态/错误标志；TWIM_PSEL.SCL、TWIM_FREQUENCY 需回读；NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）。
 5. **I2C 电平/ESD 导致的随机错误｜电气与接线排查**：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；I2C 开漏需外部上拉（4.7k@100k），SPI 硬件 CS 极性/频率按从机设置，UARTE 默认 115200 8N1。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C 电平/ESD 导致的随机错误｜时钟/波特率/位定时复核**：TWIM_ERRORSRC 与 nrfx_twim_init() 相应的时钟源/分频/采样点按数据手册重算；NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） 常由时钟误差、预分频或晶振负载电容引起。
+6. **I2C 电平/ESD 导致的随机错误｜时钟/波特率/位定时复核**：TWIM_ERRORSRC 与 nrfx_twim_init 相应的时钟源/分频/采样点按数据手册重算；NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C 电平/ESD 导致的随机错误｜中断/DMA/标志清除边界**：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C 电平/ESD 导致的随机错误｜四类总线错误交叉区分**：同页还需区分 SPI：SPIM EVENTS_ENDRX 未触发（未清事件/未使能）；UART：NRF_ERROR_TIMEOUT（硬件流控 CTS 未就绪）；CAN：MCP2515 SPI 读回 0xFF（SPIM 时钟/CS/供电或晶振异常）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 电平/ESD 导致的随机错误｜定位命令与日志**：nrfjprog --eraseall；nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: I2C 电平/ESD 导致的随机错误 | 适用: nRF52840-DK | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -83,7 +81,7 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-本页面向 nRF52（nRF52840-DK）的「I2C 电平/ESD 导致的随机错误」场景，先锁定焦点资源 TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 与 NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 nRF52（nRF52840-DK）的「I2C 电平/ESD 导致的随机错误」场景，先锁定焦点资源 TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位与 NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,54 +95,54 @@ void r03_twim_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「I2C 电平/ESD 导致的随机错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
-- 任务 A（nRF52840-DK）：围绕「I2C 电平/ESD 导致的随机错误」在 TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 上搭建最小测试，记录 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 的输出，并比对 `TWIM_ENABLE` 的读回值。
-- 任务 B：以 NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 作交叉查验，对照 `TWIM_PSEL.SDA` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 A（nRF52840-DK）：围绕「I2C 电平/ESD 导致的随机错误」在 TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位上搭建最小测试，记录 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 的输出，并比对 `TWIM_ENABLE` 的读回值。
+- 任务 B：以 NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 作交叉查验，对照 `TWIM_PSEL.SDA` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | nRF52 | nRF52840-DK
+#  复核命令单 | nRF52 | nRF52840-DK
 # 主题: I2C 电平/ESD 导致的随机错误 | 总线: I2C | 焦点: TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0） | TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 / NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 复用与电平核对 | R03-001-P872 |
-| 寄存器与标志 | TWIM_TASKS_STARTTX / TWIM_EVENTS_TXSTARTED | 示例地址 0x61；按 nRF52840 Product Specification v1.11 读回 | R03-001-R698 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T296 |
-| 错误注入与恢复 | NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | 轮询超时 22 ms；清标志后重试并记录波形 | R03-001-E706 |
-| 复核命令与证据 | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF52840-DK；保留日志/抓包/寄存器读回 | R03-001-C952 |
+| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0） | TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 / NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 复用与电平核对 | |
+| 寄存器与标志 | TWIM_TASKS_STARTTX / TWIM_EVENTS_TXSTARTED | 示例地址 0x61；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | 轮询超时 22 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF52840-DK；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：P0.22–P0.27（SPI/I2C/TWIM 常用） → TWIM_TASKS_STARTTX → NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） → `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-nrf52-i2c-5287；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x33 0x0E 0x1B 0xD6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V592 |
-| V2 | `[S] 0x2A 0x8F 0xCC 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V850 |
-| V3 | `[S] 0x22 0x87 0x95 0xE6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V958 |
-| V4 | `[S] 0x3C 0xA2 0x47 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V056 |
-| V5 | `[S] 0x32 0xFA 0xAF 0x28 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V718 |
-| V6 | `[S] 0x30 0x0A 0xED 0x46 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V561 |
-| V7 | `[S] 0x41 0x90 0xB5 0x21 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V695 |
-| V8 | `[S] 0x4E 0x37 0xAD 0x13 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V559 |
+| V1 | `[S] 0x33 0x0E 0x1B 0xD6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x2A 0x8F 0xCC 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x22 0x87 0x95 0xE6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x3C 0xA2 0x47 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x32 0xFA 0xAF 0x28 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x30 0x0A 0xED 0x46 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x41 0x90 0xB5 0x21 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x4E 0x37 0xAD 0x13 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x61; SPEED=200000; BITRATE=125k; SAMPLE=75; TIMEOUT_MS=22
-echo 'R03-001 i2c nrf52 206558'
+echo ' i2c nrf52 206558'
 ```
 
 ## 来源与口径
@@ -163,5 +161,9 @@ echo 'R03-001 i2c nrf52 206558'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-nrf52-error-002.md)
-- [上一轮同类速查表 R02](./r02-nrf52-error-001.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-error-002.md)
+- [上一轮同类速查表](./r02-nrf52-error-001.md)
+
+---
+
+**上一篇**：[nRF52 API 对照速查表：CAN 2.0B 帧格式与发送 API（nRF52832-DK](./r03-nrf52-api-015.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（nRF52840 Don](./r03-nrf52-error-002.md)

@@ -1,15 +1,13 @@
 ---
-title: "跨平台工具链命令 移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-007）"
-description: "跨平台工具链命令 移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与 各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台工具链命令移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）"
+description: "跨平台工具链命令移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台工具链命令 / ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux / 各工具链 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台工具链命令 移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-007）
+# 跨平台工具链命令移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）
 
-> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **UART/I2C/SPI 外设参数**：源（ATmega328P）ATmega328P 外设示例：GPIO 端口（DDRx / PORTx / PINx（x=B/C/D 等））；Timer0 / Timer1 / Timer2（TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B）；目标（STC8）STC8 外设示例：GPIO 端口 P0–P3（P0/P1/P2/P3 锁存器（SFR 0x80/0x90/0xA0/0xB0）；PnM0/PnM1（STC15/8 模式寄存器））；定时器 0/1（TMOD / TCON / TH0 / TL0 / TH1 / TL1；AUXR（STC15/8 分频与 1T 控制））；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
 8. **时钟与主频** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；STC8 侧：STC8：8051 1T 架构，最高 45 MHz（STC8H）；部分型号带硬件 USB；从 ATmega328P 迁到 STC8 时执行并验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
 9. **RTC/低功耗时钟**：源（ATmega328P）ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；目标（STC8）STC8：8051 1T 架构，最高 45 MHz（STC8H）；部分型号带硬件 USB；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
-10. **引脚/排针映射** — ATmega328P 侧：源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2)；STC8 侧：目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；从 ATmega328P 迁到 STC8 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 复核。
+10. **引脚/排针映射** — ATmega328P 侧：源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2)；STC8 侧：目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；从 ATmega328P 迁到 STC8 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器复核。
 11. **工具链构建**：源（ATmega328P）ATmega328P：`arduino-cli compile --fqbn arduino:avr:uno .`；目标（STC8）STC8：`UV4 -b project.uvproj -o build_log.txt`；迁移动作/验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 12. **电气与逻辑电平** — ATmega328P 侧：ATmega328P：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；STC8 侧：STC8：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；从 ATmega328P 迁到 STC8 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
 
@@ -82,7 +80,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 
 - 易错点：**GPIO 上电默认态与输出驱动**：源（ATmega328P）ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册；目标（STC8）STC8 上电默认：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台工具链命令 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台工具链命令对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 ATmega328P 迁到 STC8）
 
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-toolchain-porting-004](./r01-cross-toolchain-porting-004.md)
+
+---
+
+**上一篇**：[跨平台工具链命令移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（ESP](./r01-cross-toolchain-porting-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令工具链命令速查表：日志系统（ESP-IDF / STM32CubeIDE /](./r01-cross-toolchain-toolchain-001.md)

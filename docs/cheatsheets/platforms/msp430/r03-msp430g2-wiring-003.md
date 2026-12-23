@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 模块接线速查表：SPI Flash/EEPROM 模块接线（MSP430G2452 · R03-003）"
-description: "MSP430G2 LaunchPad 模块接线速查表：SPI Flash/EEPROM 模块接线；适用 MSP430G2452 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 模块接线速查表：SPI Flash/EEPROM 模块接线（MSP430G2452）"
+description: "MSP430G2 LaunchPad 模块接线速查表：SPI Flash/EEPROM 模块接线；适用 MSP430G2452 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/模块接线"
   - "series/msp430g2"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "模块接线"
 series: "msp430g2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2452 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 模块接线速查表：SPI Flash/EEPROM 模块接线（MSP430G2452 · R03-003）
+# MSP430G2 LaunchPad 模块接线速查表：SPI Flash/EEPROM 模块接线（MSP430G2452）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2452）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2452）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **SPI Flash/EEPROM 模块接线｜电平转换与保护**：1.8–3.6 V（LaunchPad 3.3 V）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI Flash/EEPROM 模块接线｜四类总线接线交叉查验**：同页还需查验 I2C：P1.7（TA0.2/UCB0SDA/UCB0SIMO/A7）；UART：I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；CAN：USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；防止同一排针/跳帽并占用或电平冲突。
 7. **SPI Flash/EEPROM 模块接线｜典型模块接线示例**：PWM 调光 LED（P1.2/P1.6，Timer_A CCR）、舵机 SG90（Timer_A 50 Hz，P1.2）、无源蜂鸣器（Timer_A PWM P1.6）；按模块数据手册复核引脚顺序与电平，先空载量电压再插模块。
-8. **SPI Flash/EEPROM 模块接线｜驱动设置与软件配合**：USCI_B_SPI_receiveData() 与 UCA0BR0 配合设置引脚方向/开漏/上下拉/波特率/模式；CS 未由 GPIO 控制/未拉低 出现时先断线量电平，再查寄存器与日志。
+8. **SPI Flash/EEPROM 模块接线｜驱动设置与软件配合**：USCI_B_SPI_receiveData 与 UCA0BR0 配合设置引脚方向/开漏/上下拉/波特率/模式；CS 未由 GPIO 控制/未拉低出现时先断线量电平，再查寄存器与日志。
 9. **SPI Flash/EEPROM 模块接线｜时钟/终端/走线约束**：USCI SPI 需设定 UCA0CTL0 的 CKPL/CKPH/MSB 与 UCA0CTL1 时钟源；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI Flash/EEPROM 模块接线｜多模块冲突规划**：并运用 继电器模块（P1.7 推挽/三极管） 与 I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C） 时列出各自占用引脚/地址/片选/总线实例；比对 UCA0BR1 冲突并分配独立 CS/中断/电源使能。
+10. **SPI Flash/EEPROM 模块接线｜多模块冲突规划**：并运用继电器模块（P1.7 推挽/三极管） 与 I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C） 时列出各自占用引脚/地址/片选/总线实例；比对 UCA0BR1 冲突并分配独立 CS/中断/电源使能。
 11. **SPI Flash/EEPROM 模块接线｜测量、抓包与复用比对**：用 msp430-size firmware.elf 核实设定，用示波器/逻辑分析仪看 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 波形；迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI Flash/EEPROM 模块接线｜来源与核验边界**：核验日期 2026-12-16；根据 TI MSP430x2xx Family User's Guide SLAU144 与 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · R03-003
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · 
  * 主题: SPI Flash/EEPROM 模块接线 | 适用: MSP430G2452 | USCI_B0 SPI 主机 */
 #include <msp430.h>
 void r03_spi_xfer(void) {
@@ -84,7 +82,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430G2452 的「SPI Flash/EEPROM 模块接线」查验清单查验 P1.2（TA0.1/UCA0TXD/A2） 与 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430G2452 的「SPI Flash/EEPROM 模块接线」查验清单查验 P1.2（TA0.1/UCA0TXD/A2） 与 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,54 +96,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI Flash/EEPROM 模块接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（MSP430G2452）：围绕「SPI Flash/EEPROM 模块接线」在 P1.2（TA0.1/UCA0TXD/A2） 上搭建最小测试，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并比对 `UCA0CTL1` 的读回值。
-- 任务 B：以 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 作交叉查验，对照 `UCA0BR0` 与 `P1.2（TA0.1/UCA0TXD/A2）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 作交叉查验，对照 `UCA0BR0` 与 `P1.2（TA0.1/UCA0TXD/A2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 时钟/极性/相位与从机不匹配」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430G2452｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 MSP430G2452｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | MSP430G2 LaunchPad | MSP430G2452
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2452
 # 主题: SPI Flash/EEPROM 模块接线 | 总线: SPI | 焦点: P1.2（TA0.1/UCA0TXD/A2）
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P1.4/P1.5 复用 UCA0 引脚；P1.2（TA0.1/UCA0TXD/A2） | P1.2（TA0.1/UCA0TXD/A2） / P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 复用与电平核对 | R03-003-P460 |
-| 寄存器与标志 | UCB0CTL1 / UCA0CTL1 | 示例地址 0x65；按 MSP430G2553 Datasheet SLAS735 读回 | R03-003-R393 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T345 |
-| 错误注入与恢复 | USCI 模块未使能（UCTL1.USCI 未置位） | 轮询超时 11 ms；清标志后重试并记录波形 | R03-003-E342 |
-| 复核命令与证据 | `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` | MSP430G2452；保留日志/抓包/寄存器读回 | R03-003-C835 |
+| 本页引脚组合 | P1.4/P1.5 复用 UCA0 引脚；P1.2（TA0.1/UCA0TXD/A2） | P1.2（TA0.1/UCA0TXD/A2） / P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 复用与电平核对 | |
+| 寄存器与标志 | UCB0CTL1 / UCA0CTL1 | 示例地址 0x65；按 MSP430G2553 Datasheet SLAS735 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | USCI 模块未使能（UCTL1.USCI 未置位） | 轮询超时 11 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` | MSP430G2452；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：P1.4/P1.5 复用 UCA0 引脚 → UCB0CTL1 → USCI 模块未使能（UCTL1.USCI 未置位） → `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-msp430g2-spi-4080；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x5E 0x4D 0x1E 0xF1` | SPI 命令/回读字节比对 | R03-003-V826 |
-| V2 | `0x9F 0xCE 0x3E 0x48 0xCB` | SPI 命令/回读字节比对 | R03-003-V551 |
-| V3 | `0x9F 0xAE 0xB9 0xA0 0x15` | SPI 命令/回读字节比对 | R03-003-V995 |
-| V4 | `0x9F 0x73 0x52 0xC0 0xCC` | SPI 命令/回读字节比对 | R03-003-V918 |
-| V5 | `0x9F 0x63 0xE2 0x1C 0xEE` | SPI 命令/回读字节比对 | R03-003-V336 |
-| V6 | `0x9F 0x3C 0xA0 0xC5 0xDC` | SPI 命令/回读字节比对 | R03-003-V164 |
-| V7 | `0x9F 0xA2 0x5C 0xBE 0x0B` | SPI 命令/回读字节比对 | R03-003-V834 |
-| V8 | `0x9F 0x7D 0x75 0xB2 0xA5` | SPI 命令/回读字节比对 | R03-003-V735 |
+| V1 | `0x9F 0x5E 0x4D 0x1E 0xF1` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xCE 0x3E 0x48 0xCB` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xAE 0xB9 0xA0 0x15` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x73 0x52 0xC0 0xCC` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x63 0xE2 0x1C 0xEE` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x3C 0xA0 0xC5 0xDC` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xA2 0x5C 0xBE 0x0B` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x7D 0x75 0xB2 0xA5` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x65; SPEED=200000; BITRATE=125k; SAMPLE=83; TIMEOUT_MS=11
-echo 'R03-003 spi msp430g2 605450'
+echo ' spi msp430g2 605450'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-003 spi msp430g2 605450'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-msp430g2-wiring-004.md)
-- [上一轮同类速查表 R02](./r02-msp430g2-wiring-003.md)
+- [相关速查表：（同系列同表型）](./r03-msp430g2-wiring-004.md)
+- [上一轮同类速查表](./r02-msp430g2-wiring-003.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 模块接线速查表：SPI TFT/OLED 屏模块接线（MS](./r03-msp430g2-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 模块接线速查表：SPI 多从机片选与共用总线（MSP430](./r03-msp430g2-wiring-004.md)

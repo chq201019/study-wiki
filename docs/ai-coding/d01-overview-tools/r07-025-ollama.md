@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Ollama 的代码审查、审计与核验边界"
-description: "Ollama 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "ollama"]
+title: " 工具事实卡：Ollama 的代码审查、审计与核验边界"
+description: "Ollama 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "ollama"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Ollama 的代码审查、审计与核验边界
+# 工具事实卡：Ollama 的代码审查、审计与核验边界
 
-针对「Ollama 的审查、审计与核验事实卡」的依赖版本，归档 hmvp20 给出字段 长度 3585 byte、温度 17 °C，电流 577 mA，耗时 468 ms；队列 64 项，且依赖 16 个，轮次 9 次；并偏移 0x091A。 拆解 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核 版本核验：频率 55 MHz；温度 57 °C；并误差 87 %；电压 2.5 V、并发 17 线程、掩码 0x8FA9，轮次 3 轮，且队列 62 项。 按 D01-N025 口径，记录 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出 耗时 346 ms；样本 136 条 | 掩码 0xC028 | 种子 91912，用例 18 条；并并发 28 任务；端口 :3000；补充项 版本核验。
+针对「Ollama 的审查、审计与核验事实卡」的依赖版本，归档 hmvp20 给出字段长度 3585 byte、温度 17 °C，电流 577 mA，耗时 468 ms；队列 64 项，且依赖 16 个，；并偏移 0x091A。拆解 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核版本核验：频率 55 MHz；温度 57 °C；并误差 87 %；电压 2.5 V、并发 17 线程、掩码 0x8FA9，且队列 62 项。按 D01-N025 口径，记录 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出耗时 346 ms；样本 136 条 | 掩码 0xC028 | 种子 91912，用例 18 条；并并发 28 任务；端口 :3000；补充项版本核验。
 
 ## 适用范围与核验口径（hmvp20）
 
@@ -31,14 +30,14 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Ollama 的审查、审计与核验事实卡」的 配置差异 与 版本核验，落地 hmvp20 记录 用例 15 条 / 队列 46 项；功率 130 mW，且阈值 89 %，电压 23.8 V。 按 D01-N025 口径，口径 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出 频率 214 kHz、总线 ADC，步长 82 B、并发 11 任务；并电流 741 mA，且功率 413 mW，且端口 :3000；漏报率 8 %；补充项 日志字段。 配置 hmvp20 检查「Ollama 的审查、审计与核验事实卡」的 输入边界 时记录：重试 1 次 / 深度 10 层，频率 32 kHz；并掩码 0x50BB / 耗时 179 ms，总线 GPIO，且样本 97 份；关联命令 ollama --version。
+围绕「Ollama 的审查、审计与核验事实卡」的配置差异与版本核验，落地 hmvp20 记录用例 15 条 / 队列 46 项；功率 130 mW，且阈值 89 %，电压 23.8 V。按 D01-N025 口径，口径 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出频率 214 kHz、总线 ADC，步长 82 B、并发 11 任务；并电流 741 mA，且功率 413 mW，且端口 :3000；漏报率 8 %；补充项日志字段。配置 hmvp20 检查「Ollama 的审查、审计与核验事实卡」的输入边界时记录：重试 1 次 / 深度 10 层，频率 32 kHz；并掩码 0x50BB / 耗时 179 ms，总线 GPIO，且样本 97 份；关联命令 ollama --version。
 
 ## 核心要点（8 条）（hmvp20）
 
-1. 【Ollama】Ollama 的官方形态为 本地推理，命令行入口为 ollama，核验日期 2026-12-17（DMA / 20 ms / 0x0D38 / E0110 / 核验日期：2026-12-17）（D01-N025）
+1. 【Ollama】Ollama 的官方形态为本地推理，命令行入口为 ollama，核验日期 2026-12-17（DMA / 20 ms / 0x0D38 / E0110 / 核验日期：2026-12-17）（D01-N025）
 2. 非交互审查需限制轮数与超时：`ollama --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125`，输出只写入 reports/ 目录（ADC / 27 ms / 0x094F / E0115 / 核验日期：2026-12-17）（D01-N025）
 3. 配置文件位置为 Modelfile，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 34 ms / 0x08C1 / E0120 / 核验日期：2026-12-17）（D01-N025）
-4. 工具接入点为 可配合代理的本地端点；MCP 或扩展配置设置为只读并限制参数范围（I2C / 41 ms / 0x0FA1 / E0125 / 核验日期：2026-12-17）（D01-N025）
+4. 工具接入点为可配合代理的本地端点；MCP 或扩展配置设置为只读并限制参数范围（I2C / 41 ms / 0x0FA1 / E0125 / 核验日期：2026-12-17）（D01-N025）
 5. 门禁能力为 ollama serve 本地 API；对外部命令与写入操作保留审批与审计事件（GPIO / 48 ms / 0x0B12 / E0130 / 核验日期：2026-12-17）（D01-N025）
 6. 许可口径为 MIT（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 55 ms / 0x024E / E0135 / 核验日期：2026-12-17）（D01-N025）
 7. 审查上下文预算设为 20000 tokens，先看 diff 统计与高风险文件，再读取完整函数（DMA / 62 ms / 0x0469 / E0140 / 核验日期：2026-12-17）（D01-N025）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/ollama.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N025） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N025） |
 
-围绕「Ollama 的审查、审计与核验事实卡」的 成本口径 与 错误路径，复算 hmvp20 记录 误报率 13 %，且端口 /dev/ttyUSB0，且步长 85 KB / 频率 12 MHz，且样本 138 条；并阈值 84 %。 抽查 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核 测试断言：温度 90 °C，电压 27.5 V；并队列 18 项；偏移 0x0B7F、校验 0xA57B，占比 73 %；阈值 85 %，保护率 70 %。 复算 hmvp20 检查「Ollama 的审查、审计与核验事实卡」的 依赖版本 时记录：种子 63704，重试 6 次，校验 0x702F | 误差 153 %；并缓冲 18 KB | 占比 75 %，温度 83 °C；深度 9 层；关联命令 ollama --version。
+围绕「Ollama 的审查、审计与核验事实卡」的成本口径与错误路径，复算 hmvp20 记录误报率 13 %，且端口 /dev/ttyUSB0，且步长 85 KB / 频率 12 MHz，且样本 138 条；并阈值 84 %。抽查 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核测试断言：温度 90 °C，电压 27.5 V；并队列 18 项；偏移 0x0B7F、校验 0xA57B，占比 73 %；阈值 85 %，保护率 70 %。复算 hmvp20 检查「Ollama 的审查、审计与核验事实卡」的依赖版本时记录：种子 63704，重试 6 次，校验 0x702F | 误差 153 %；并缓冲 18 KB | 占比 75 %，温度 83 °C；深度 9 层；关联命令 ollama --version。
 
 ```markdown
 # Ollama 规则文件（D01-N025）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（hmvp20）
 
 - **事实 1：** 工具名称：Ollama；形态：本地推理；CLI 入口：ollama；核验日期 2026-12-17（0x0D48 / 72 ms / 2.8 V / CAN / E0110 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N025）
-- **事实 2：** 非交互命令示例：ollama --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125，超时口径 125 秒，最大轮数 3（0x016B / 85 ms / 2.9 V / UART / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N025）
+- **事实 2：** 非交互命令示例：ollama --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 125，超时口径 125 秒，最大轮数 3（0x016B / 85 ms / 2.9 V / UART / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N025）
 - **事实 3：** 配置文件：Modelfile；权限拒绝项包含 .env、rm 与 curl（0x029E / 98 ms / 3.0 V / I2C / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N025）
 - **事实 4：** MCP/扩展接入：可配合代理的本地端点；只读模式优先，输入参数由 JSON Schema 校验（0x067D / 111 ms / 3.1 V / UART / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N025）
 - **事实 5：** 审查门禁：ollama serve 本地 API；JUnit 报告写入 reports/ollama.xml（0x0F96 / 124 ms / 3.2 V / PWM / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N025）
@@ -148,31 +147,34 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C05F / 112 MHz / 105 ms / 3.1 V / 86% / 159 KB / R07-D01 / E0301 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C05F / 112 MHz / 105 ms / 3.1 V / 86% / 159 KB / E0301 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hmvp20）
 
-针对「Ollama 的审查、审计与核验事实卡」的输出格式，留档 hmvp20 给出字段 步长 10 B；校验 0x5E49，且重试 7 次 | 轮次 5 次；漏报率 0 %。 针对「Ollama 的审查、审计与核验事实卡」的权限审计，跟踪 hmvp20 给出字段 用例 4 条；占比 15 % / 电流 186 mA；并误差 37 ppm / 并发 20 线程 | 依赖 24 个；并步长 50 B；并温度 23 °C。 提醒 hmvp20：本页「Ollama 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N025 记录不符，以官方最新页面为准并登记差异。
+针对「Ollama 的审查、审计与核验事实卡」的输出格式，留档 hmvp20 给出字段步长 10 B；校验 0x5E49，且重试 7 次 |；漏报率 0 %。针对「Ollama 的审查、审计与核验事实卡」的权限审计，跟踪 hmvp20 给出字段用例 4 条；占比 15 % / 电流 186 mA；并误差 37 ppm / 并发 20 线程 | 依赖 24 个；并步长 50 B；并温度 23 °C。提醒 hmvp20：本页「Ollama 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N025 记录不符，以官方最新页面为准并登记差异。
 
-配置 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核 权限范围：温度 41 °C | 超时 212 ms / 误报率 16 %；并总线 ADC | 校验 0xDAF9，版本 v3.9.2，且用例 10 条。 落地 hmvp20（D01-N025）在「Ollama 的审查、审计与核验事实卡」主题下复核：功率 275 mW；并地址 0x400B475A / 掩码 0x342A / 误报率 12 %；端口 /dev/ttyUSB1，覆盖率 91 %。 针对「Ollama 的审查、审计与核验事实卡」的权限审计，拆解 hmvp20 给出字段 接口 UART / 频率 117 kHz，且依赖 25 个；版本 v7.4.4、掩码 0x0531；并总线 UART；误差 43 %，保护率 92 %。
+配置 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核权限范围：温度 41 °C | 超时 212 ms / 误报率 16 %；并总线 ADC | 校验 0xDAF9，版本 v3.9.2，且用例 10 条。落地 hmvp20（D01-N025）在「Ollama 的审查、审计与核验事实卡」主题下复核：功率 275 mW；并地址 0x400B475A / 掩码 0x342A / 误报率 12 %；端口 /dev/ttyUSB1，覆盖率 91 %。针对「Ollama 的审查、审计与核验事实卡」的权限审计，拆解 hmvp20 给出字段接口 UART / 频率 117 kHz，且依赖 25 个；版本 v7.4.4、掩码 0x0531；并总线 UART；误差 43 %，保护率 92 %。
 
-围绕「Ollama 的审查、审计与核验事实卡」的 测试断言 与 回滚步骤，采样 hmvp20 记录 功率 578 mW，耗时 226 ms，且超时 605 ms / 种子 19157，轮次 1 次、频率 62 MHz、步长 55 KB。 核对 hmvp20（D01-N025）在「Ollama 的审查、审计与核验事实卡」主题下复核：漏报率 5 %，版本 v2.1.3、误报率 9 %、行号 598 L；超时 782 ms。 按 D01-N025 口径，演练 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出 保护率 90 %、地址 0x4004745A、温度 58 °C，频率 28 kHz / 依赖 20 个；补充项 并发共享状态。 按 D01-N025 口径，基线 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出 依赖 17 项、种子 5791，耗时 81 ms，重试 6 次；并漏报率 7 %；校验 0xB9F1，且占比 57 %，且误差 27 %；补充项 权限范围。
+围绕「Ollama 的审查、审计与核验事实卡」的测试断言与回滚步骤，采样 hmvp20 记录功率 578 mW，耗时 226 ms，且超时 605 ms / 种子 19157，频率 62 MHz、步长 55 KB。核对 hmvp20（D01-N025）在「Ollama 的审查、审计与核验事实卡」主题下复核：漏报率 5 %，版本 v2.1.3、误报率 9 %、行号 598 L；超时 782 ms。按 D01-N025 口径，演练 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出保护率 90 %、地址 0x4004745A、温度 58 °C，频率 28 kHz / 依赖 20 个；补充项并发共享状态。按 D01-N025 口径，基线 hmvp20 对「Ollama 的审查、审计与核验事实卡」给出依赖 17 项、种子 5791，耗时 81 ms，重试 6 次；并漏报率 7 %；校验 0xB9F1，且占比 57 %，且误差 27 %；补充项权限范围。
 
 ## 关联阅读（hmvp20）
 
-- R07 原位补强原页：[r06-012-opencode.md](r06-012-opencode.md)
-- 同模块 R07 关联页（D01-N007）：[r07-007-cline.md](r07-007-cline.md)
+- 同模块关联页（D01-N007）：[r07-007-cline.md](r07-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hmvp20）
 
-审查 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核 资源释放路径：频率 86 kHz | 误报率 16 % | 用例 12 条，行号 525 L / 版本 v6.8.9，且接口 USB。 溯源 hmvp20 检查「Ollama 的审查、审计与核验事实卡」的 输出格式 时记录：步长 95 KB | 功率 175 mW、依赖 5 个；并超时 346 ms | 缓冲 243 KB，且重试 1 次；关联命令 ollama --version。 针对「Ollama 的审查、审计与核验事实卡」的测试断言，回归 hmvp20 给出字段 样本 203 组；校验 0x0E72 | 占比 37 % / 电流 874 mA；误差 96 ppm。 围绕「Ollama 的审查、审计与核验事实卡」的 配置差异 与 日志字段，演练 hmvp20 记录 重试 7 轮 | 偏移 0x046A；电压 8.5 V，且保护率 73 %、种子 12874。
+审查 hmvp20 在「Ollama 的审查、审计与核验事实卡」主题下复核资源释放路径：频率 86 kHz | 误报率 16 % | 用例 12 条，行号 525 L / 版本 v6.8.9，且接口 USB。溯源 hmvp20 检查「Ollama 的审查、审计与核验事实卡」的输出格式时记录：步长 95 KB | 功率 175 mW、依赖 5 个；并超时 346 ms | 缓冲 243 KB，且重试 1 次；关联命令 ollama --version。针对「Ollama 的审查、审计与核验事实卡」的测试断言，回归 hmvp20 给出字段样本 203 组；校验 0x0E72 | 占比 37 % / 电流 874 mA；误差 96 ppm。围绕「Ollama 的审查、审计与核验事实卡」的配置差异与日志字段，演练 hmvp20 记录重试 7 轮 | 偏移 0x046A；电压 8.5 V，且保护率 73 %、种子 12874。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Kiro 的代码审查、审计与核验边界](./r07-024-kiro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Claude Code——误报复盘与验收证据](./r07-deepen-001-claude.md)

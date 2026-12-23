@@ -1,18 +1,16 @@
 ---
-title: "MSP430 工具与低功耗 错误码速查表：复位/跑飞与栈溢出（MSP430 GCC 14.2 + mspdebug · R02-001）"
-description: "MSP430 工具与低功耗 错误码速查表：复位/跑飞与栈溢出；适用 MSP430 GCC 14.2 + mspdebug 与 TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430 工具与低功耗错误码速查表：复位/跑飞与栈溢出（MSP430 GCC 14.2 + mspdebug）"
+description: "MSP430 工具与低功耗错误码速查表：复位/跑飞与栈溢出；适用 MSP430 GCC 14.2 + mspdebug 与 TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/错误码"
   - "series/msp430-tools"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "错误码"
 series: "msp430-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP430 GCC 14.2 + mspdebug / TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430 Programming With Bootstrap Loader (BSL) SLAU319（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 错误码速查表：复位/跑飞与栈溢出（MSP430 GCC 14.2 + mspdebug · R02-001）
+# MSP430 工具与低功耗错误码速查表：复位/跑飞与栈溢出（MSP430 GCC 14.2 + mspdebug）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表：MSP430 GCC 14.2 + mspdebug）｜ **SDK/工具链**：TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：MSP430 工具与低功耗（代表：MSP430 GCC 14.2 + mspdebug）｜ **SDK/工具链**：TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 复位/跑飞与栈溢出**：测量要点：断开调试器/跳线帽、未用 GPIO 定电平、关闭未用外设时钟、降低 VCC 并查验数据手册电流曲线；唤醒失败查验唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单（复位/跑飞与栈溢出）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 msp430-size firmware.elf 的构建产物与日志用于比对。
 10. **复位/跑飞与栈溢出｜与其他错误区分**：切勿把「复位/跑飞与栈溢出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **复位/跑飞与栈溢出 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； SDK/芯片升级后重新测试 mspdebug tilib 报错（MSP-FET 固件/权限 udev 规则） 是否仍存在、mspdebug rf2500 'prog firmware.elf' 工具参数是否变化，并对比修改前后寄存器读值。
-12. **来源与核验边界 · 复位/跑飞与栈溢出**：核验日期 2026-12-16；依据 TI MSP-FET / eZ-FET Debug Probe User's Guide SLAU647 与 EnergyTrace 说明 与 TI MSP430Ware DriverLib API 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **复位/跑飞与栈溢出 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；SDK/芯片升级后重新测试 mspdebug tilib 报错（MSP-FET 固件/权限 udev 规则） 是否仍存在、mspdebug rf2500 'prog firmware.elf' 工具参数是否变化，并对比修改前后寄存器读值。
+12. **来源与核验边界 · 复位/跑飞与栈溢出**：核验日期 2026-12-16；依据 TI MSP-FET / eZ-FET Debug Probe User's Guide SLAU647 与 EnergyTrace 说明与 TI MSP430Ware DriverLib API 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| mspdebug: RF2500 not found（G2 LaunchPad 需 rf2500 驱动/跳线帽） | 复位/跑飞与栈溢出 相关现象/触发条件 | 查 JTAG：TDO/TDI/TMS/TCK（5xx 部分封装） 与日志；WDT_VECTOR | 先复核时钟/复位；参考 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c |
-| mspdebug tilib 报错（MSP-FET 固件/权限 udev 规则） | 复位/跑飞与栈溢出 相关现象/触发条件 | 查 BSL：UART TX/RX + RST 序列（按型号 SLAU319） 与日志；NMI_VECTOR（复位/调试） | 回读状态寄存器；参考 msp430-objcopy -O ihex firmware.elf firmware.hex |
-| EnergyTrace 电流异常偏高（调试器连接/跳线帽未断开/未用 GPIO 悬空） | 复位/跑飞与栈溢出 相关现象/触发条件 | 查 P1/P2 中断引脚用于低功耗唤醒 与日志；PORT1_VECTOR | 复核引脚复用；参考 msp430-size firmware.elf |
-| LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK） | 复位/跑飞与栈溢出 相关现象/触发条件 | 查 GPIO 漏电控制：未用引脚设定为输出/上下拉 与日志；PORT2_VECTOR | 清标志后重测；参考 mspdebug rf2500 'prog firmware.elf' |
-| msp430-gcc: error: device not supported（-mmcu 型号拼写） | 复位/跑飞与栈溢出 相关现象/触发条件 | 查 SBW：RST/NMI（SBWTDIO）、TEST（SBWTCK） 与日志；TIMER0_A0/A1_VECTOR | 对照勘误表；参考 mspdebug tilib 'prog firmware.elf' |
+| mspdebug: RF2500 not found（G2 LaunchPad 需 rf2500 驱动/跳线帽） | 复位/跑飞与栈溢出相关现象/触发条件 | 查 JTAG：TDO/TDI/TMS/TCK（5xx 部分封装） 与日志；WDT_VECTOR | 先复核时钟/复位；参考 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c |
+| mspdebug tilib 报错（MSP-FET 固件/权限 udev 规则） | 复位/跑飞与栈溢出相关现象/触发条件 | 查 BSL：UART TX/RX + RST 序列（按型号 SLAU319） 与日志；NMI_VECTOR（复位/调试） | 回读状态寄存器；参考 msp430-objcopy -O ihex firmware.elf firmware.hex |
+| EnergyTrace 电流异常偏高（调试器连接/跳线帽未断开/未用 GPIO 悬空） | 复位/跑飞与栈溢出相关现象/触发条件 | 查 P1/P2 中断引脚用于低功耗唤醒与日志；PORT1_VECTOR | 复核引脚复用；参考 msp430-size firmware.elf |
+| LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK） | 复位/跑飞与栈溢出相关现象/触发条件 | 查 GPIO 漏电控制：未用引脚设定为输出/上下拉与日志；PORT2_VECTOR | 清标志后重测；参考 mspdebug rf2500 'prog firmware.elf' |
+| msp430-gcc: error: device not supported（-mmcu 型号拼写） | 复位/跑飞与栈溢出相关现象/触发条件 | 查 SBW：RST/NMI（SBWTDIO）、TEST（SBWTCK） 与日志；TIMER0_A0/A1_VECTOR | 对照勘误表；参考 mspdebug tilib 'prog firmware.elf' |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430 工具与低功耗 · MSP430 GCC 14.2 + mspdebug · R02-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430 工具与低功耗 · MSP430 GCC 14.2 + mspdebug · 
  * 主题: 复位/跑飞与栈溢出 | 焦点: LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK） */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -78,7 +76,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 MSP430 工具与低功耗（MSP430 GCC 14.2 + mspdebug）的「复位/跑飞与栈溢出」时，把 LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK） 作为入口、BSL 升级失败（进入序列/TX-RX 接线/波特率） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430 工具与低功耗（MSP430 GCC 14.2 + mspdebug）的「复位/跑飞与栈溢出」时，把 LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK） 作为入口、BSL 升级失败（进入序列/TX-RX 接线/波特率） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「复位/跑飞与栈溢出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（MSP430 GCC 14.2 + mspdebug）：围绕「复位/跑飞与栈溢出」在 LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK） 上搭建最小测试，记录 `msp430-gcc --version` 的输出，并比对 `P1/P2 中断引脚用于低功耗唤醒` 的读回值。
-- 任务 B：以 BSL 升级失败（进入序列/TX-RX 接线/波特率） 作交叉排查，对照 `UCSCTL0–12（5xx/6xx）` 与 `TIMERB0_VECTOR` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 BSL 升级失败（进入序列/TX-RX 接线/波特率） 作交叉排查，对照 `UCSCTL0–12（5xx/6xx）` 与 `TIMERB0_VECTOR` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「FRAM 型号仿真/烧录超时（调试接口/供电）」边界场景，按本篇定位步骤排查并用 `msp430-objcopy -O ihex firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430 GCC 14.2 + mspdebug｜SDK TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25｜文档 TI MSP430 GCC 14.2 与 mspdebug 0.25 文档｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 MSP430 GCC 14.2 + mspdebug｜SDK TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25｜文档 TI MSP430 GCC 14.2 与 mspdebug 0.25 文档｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | MSP430 工具与低功耗 | MSP430 GCC 14.2 + mspdebug
+#  复核命令单 | MSP430 工具与低功耗 | MSP430 GCC 14.2 + mspdebug
 # 主题: 复位/跑飞与栈溢出 | 焦点: LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK）
 mspdebug rf2500 'prog firmware.elf'
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-msp430-tools-error-002.md)
+- [相关速查表：（同系列同表型）](./r02-msp430-tools-error-002.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API（MSP-EXP430G2E](./r02-msp430-tools-api-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗错误码速查表：GPIO 输出无效/引脚占用（TI CCS 20.x](./r02-msp430-tools-error-002.md)

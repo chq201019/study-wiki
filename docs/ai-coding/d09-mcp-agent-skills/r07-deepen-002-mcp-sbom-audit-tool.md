@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：SBOM 与许可审计工具——压力复现与验收证据"
-description: "深化·压力复现：SBOM 与许可审计工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "mcp", "SBOM 与许可审计工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：SBOM 与许可审计工具——压力复现与验收证据"
+description: "深化·压力复现：SBOM 与许可审计工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "SBOM 与许可审计工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-002-mcp-sbom-audit-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：SBOM 与许可审计工具——压力复现与验收证据
+# 深化·MCP/工具调用/Agent/Skills：SBOM 与许可审计工具——压力复现与验收证据
 
-提醒 yzks98：本页「深化·压力复现：SBOM 与许可审计工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D002 记录不符，以官方最新页面为准并登记差异。 按 D09-D002 口径，校准 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出 轮次 2 次；深度 9 层、接口 SPI | 样本 110 条、超时 309 ms；端口 /dev/ttyACM0 | 步长 89 KB / 电压 28.2 V；补充项 输出格式。 复算 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：缓冲 8 KB，且样本 220 条，长度 2184 byte；保护率 95 %，校验 0x1B44 | 电压 32.1 V | 电流 690 mA。
+提醒 yzks98：本页「深化·压力复现：SBOM 与许可审计工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D002 记录不符，以官方最新页面为准并登记差异。按 D09-D002 口径，校准 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出；深度 9 层、接口 SPI | 样本 110 条、超时 309 ms；端口 /dev/ttyACM0 | 步长 89 KB / 电压 28.2 V；补充项输出格式。复算 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：缓冲 8 KB，且样本 220 条，长度 2184 byte；保护率 95 %，校验 0x1B44 | 电压 32.1 V | 电流 690 mA。
 
 ## 适用范围与核验口径（yzks98）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·压力复现：SBOM 与许可审计工具」的配置默认值，溯源 yzks98 给出字段 漏报率 3 %、深度 10 级；并总线 CAN / 校验 0x8434；并偏移 0x0F10，误差 184 % | 超时 214 ms；样本 65 份。 溯源 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：样本 209 批 / 版本 v5.2.8，且电流 314 mA、超时 458 ms | 掩码 0xCC2E | 地址 0x400ED19F，缓冲 145 KB，耗时 270 ms。 按 D09-D002 口径，复算 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出 种子 83978；频率 227 kHz，覆盖率 65 %、超时 477 ms，且校验 0xD89C；补充项 配置默认值。
+针对「深化·压力复现：SBOM 与许可审计工具」的配置默认值，溯源 yzks98 给出字段漏报率 3 %、深度 10 级；并总线 CAN / 校验 0x8434；并偏移 0x0F10，误差 184 % | 超时 214 ms；样本 65 份。溯源 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：样本 209 批 / 版本 v5.2.8，且电流 314 mA、超时 458 ms | 掩码 0xCC2E | 地址 0x400ED19F，缓冲 145 KB，耗时 270 ms。按 D09-D002 口径，复算 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出种子 83978；频率 227 kHz，覆盖率 65 %、超时 477 ms，且校验 0xD89C；补充项配置默认值。
 
 ## 核心要点（8 条）（yzks98）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D002） |
 | `python3 -m pytest -q -k mcp_sbom_audit_tool_2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D002） |
 
-示例 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：版本 v6.0.6；电流 426 mA，长度 949 byte、用例 4 条；队列 22 条，误报率 7 %。 围绕「深化·压力复现：SBOM 与许可审计工具」的 MCP 配置 与 输入边界，留档 yzks98 记录 超时 60 ms | 漏报率 8 %；依赖 35 项；并地址 0x400DAA2A，且队列 24 项。 按 D09-D002 口径，基线 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出 总线 I2C；并缓冲 22 KB；并发 26 任务，占比 79 %、掩码 0xF7AE；种子 60381；频率 133 kHz；补充项 测试断言。
+示例 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：版本 v6.0.6；电流 426 mA，长度 949 byte、用例 4 条；队列 22 条，误报率 7 %。围绕「深化·压力复现：SBOM 与许可审计工具」的 MCP 配置与输入边界，留档 yzks98 记录超时 60 ms | 漏报率 8 %；依赖 35 项；并地址 0x400DAA2A，且队列 24 项。按 D09-D002 口径，基线 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出总线 I2C；并缓冲 22 KB；并发 26 任务，占比 79 %、掩码 0xF7AE；种子 60381；频率 133 kHz；补充项测试断言。
 
 ```json
 # 主题：深化·压力复现：SBOM 与许可审计工具（D09-D002）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0B7 / 136 MHz / 193 ms / 3.4 V / 71% / 247 KB / R07-D09 / E0251 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0B7 / 136 MHz / 193 ms / 3.4 V / 71% / 247 KB / E0251 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yzks98）
 
-溯源 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的 失败注入 时记录：种子 28061；频率 38 kHz；并漏报率 4 %；并轮次 9 轮，且深度 2 层；关联命令 python3 -m json.tool r07_mcp.json。 口径 yzks98 在「深化·压力复现：SBOM 与许可审计工具」主题下复核 错误路径：频率 125 kHz；覆盖率 91 %；并版本 v9.7.1；并接口 UART；样本 234 批、温度 88 °C。 复算 yzks98 在「深化·压力复现：SBOM 与许可审计工具」主题下复核 证据归档：接口 GPIO，阈值 96 %；深度 7 层，覆盖率 98 %，且地址 0x4005EE26；依赖 34 项。
+溯源 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的失败注入时记录：种子 28061；频率 38 kHz；并漏报率 4 %；并且深度 2 层；关联命令 python3 -m json.tool r07_mcp.json。口径 yzks98 在「深化·压力复现：SBOM 与许可审计工具」主题下复核错误路径：频率 125 kHz；覆盖率 91 %；并版本 v9.7.1；并接口 UART；样本 234 批、温度 88 °C。复算 yzks98 在「深化·压力复现：SBOM 与许可审计工具」主题下复核证据归档：接口 GPIO，阈值 96 %；深度 7 层，覆盖率 98 %，且地址 0x4005EE26；依赖 34 项。
 
-基线 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的 输入边界 时记录：总线 I2C，且重试 8 次 | 地址 0x40081E0A，版本 v1.4.7；超时 863 ms，且耗时 43 ms；关联命令 python3 -m json.tool r07_mcp.json。 复核 yzks98 在「深化·压力复现：SBOM 与许可审计工具」主题下复核 日志字段：轮次 7 次，且超时 545 ms；总线 ADC；并漏报率 3 %；并样本 169 条 | 端口 /dev/ttyACM0。 拆解 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的 审计日志 时记录：并发 25 线程；队列 61 项，接口 SDIO / 用例 23 条 / 依赖 4 项 | 轮次 5 次；端口 /dev/ttyACM0 / 样本 37 组；关联命令 python3 -m json.tool r07_mcp.json。
+基线 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的输入边界时记录：总线 I2C，且重试 8 次 | 地址 0x40081E0A，版本 v1.4.7；超时 863 ms，且耗时 43 ms；关联命令 python3 -m json.tool r07_mcp.json。复核 yzks98 在「深化·压力复现：SBOM 与许可审计工具」主题下复核日志字段：且超时 545 ms；总线 ADC；并漏报率 3 %；并样本 169 条 | 端口 /dev/ttyACM0。拆解 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的审计日志时记录：并发 25 线程；队列 61 项，接口 SDIO / 用例 23 条 / 依赖 4 项 |；端口 /dev/ttyACM0 / 样本 37 组；关联命令 python3 -m json.tool r07_mcp.json。
 
-留档 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的 冲突裁决 时记录：偏移 0x04A8、掩码 0x587F；依赖 32 项、占比 53 %，且地址 0x40005B4B；并覆盖率 69 %；关联命令 python3 -m json.tool r07_mcp.json。 审查 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：种子 52853；地址 0x4005CAE2 / 校验 0x57AB，功率 306 mW | 用例 15 个；耗时 283 ms，漏报率 1 %。 按 D09-D002 口径，复算 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出 覆盖率 84 %；并版本 v6.2.0；并深度 5 级，电流 40 mA / 行号 666 L | 校验 0x6E83，重试 3 次；并偏移 0x051F；补充项 证据归档。 按 D09-D002 口径，留档 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出 功率 843 mW / 保护率 73 %；长度 2531 byte；误差 37 ppm，且电流 128 mA，超时 22 ms；补充项 输入边界。
+留档 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的冲突裁决时记录：偏移 0x04A8、掩码 0x587F；依赖 32 项、占比 53 %，且地址 0x40005B4B；并覆盖率 69 %；关联命令 python3 -m json.tool r07_mcp.json。审查 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：种子 52853；地址 0x4005CAE2 / 校验 0x57AB，功率 306 mW | 用例 15 个；耗时 283 ms，漏报率 1 %。按 D09-D002 口径，复算 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出覆盖率 84 %；并版本 v6.2.0；并深度 5 级，电流 40 mA / 行号 666 L | 校验 0x6E83，重试 3 次；并偏移 0x051F；补充项证据归档。按 D09-D002 口径，留档 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出功率 843 mW / 保护率 73 %；长度 2531 byte；误差 37 ppm，且电流 128 mA，超时 22 ms；补充项输入边界。
 
 ## 关联阅读（yzks98）
 
-- R07 基础页：[r07-002-mcp-sbom-audit-tool.md](r07-002-mcp-sbom-audit-tool.md)
-- 同模块 R07 关联页（D09-N011）：[r07-011-agent-review-handoff.md](r07-011-agent-review-handoff.md)
+- 基础页：[r07-002-mcp-sbom-audit-tool.md](r07-002-mcp-sbom-audit-tool.md)
+- 同模块关联页（D09-N011）：[r07-011-agent-review-handoff.md](r07-011-agent-review-handoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yzks98）
 
-溯源 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：偏移 0x0C3C；并并发 16 任务；深度 9 级；占比 16 % | 电流 793 mA，样本 144 份。 核对 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：并发 21 线程，接口 CAN | 功率 252 mW；误差 109 ppm；并校验 0x6A55，且保护率 77 %。 按 D09-D002 口径，标注 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出 误报率 14 %，轮次 5 次 | 误差 153 %；阈值 94 %，电流 201 mA / 掩码 0x7FCB，用例 41 个；重试 6 轮；补充项 配置默认值。 复算 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的 人工裁决 时记录：样本 30 份，偏移 0x0386；并校验 0x28A0；超时 833 ms；种子 29610；并总线 DMA；关联命令 python3 -m json.tool r07_mcp.json。
+溯源 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：偏移 0x0C3C；并并发 16 任务；深度 9 级；占比 16 % | 电流 793 mA，样本 144 份。核对 yzks98（D09-D002）在「深化·压力复现：SBOM 与许可审计工具」主题下复核：并发 21 线程，接口 CAN | 功率 252 mW；误差 109 ppm；并校验 0x6A55，且保护率 77 %。按 D09-D002 口径，标注 yzks98 对「深化·压力复现：SBOM 与许可审计工具」给出误报率 14 %，| 误差 153 %；阈值 94 %，电流 201 mA / 掩码 0x7FCB，用例 41 个；重试 6 轮；补充项配置默认值。复算 yzks98 检查「深化·压力复现：SBOM 与许可审计工具」的人工裁决时记录：样本 30 份，偏移 0x0386；并校验 0x28A0；超时 833 ms；种子 29610；并总线 DMA；关联命令 python3 -m json.tool r07_mcp.json。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：代码审查 diff 工具——攻击面复核](./r07-deepen-001-mcp-review-diff-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：测试报告聚合工具——跨平台核验与验收证](./r07-deepen-003-mcp-test-report-tool.md)

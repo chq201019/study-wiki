@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 外设/寄存器速查表：DAC（classic/S2）（ESP32-WROOM-32E · R01-009）"
-description: "ESP32 classic 外设/寄存器速查表：DAC（classic/S2）；适用 ESP32-WROOM-32E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 外设/寄存器速查表：DAC（classic/S2）（ESP32-WROOM-32E）"
+description: "ESP32 classic 外设/寄存器速查表：DAC（classic/S2）；适用 ESP32-WROOM-32E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-WROOM-32E / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 classic Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32 classic 外设/寄存器速查表：DAC（classic/S2）（ESP32-WROOM-32E · R01-009）
+# ESP32 classic 外设/寄存器速查表：DAC（classic/S2）（ESP32-WROOM-32E）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROOM-32E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROOM-32E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-classic-periph-002](./r01-esp32-classic-periph-002.md)
+
+---
+
+**上一篇**：[ESP32 classic 外设/寄存器速查表：GPIO / IO_MUX（ESP32-PICO](./r01-esp32-classic-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 外设/寄存器速查表：WDT（ESP32-WROVER-E](./r01-esp32-classic-periph-010.md)

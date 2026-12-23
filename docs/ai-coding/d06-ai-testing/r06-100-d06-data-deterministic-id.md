@@ -1,9 +1,8 @@
 ---
 title: "测试数据、夹具与测试替身：确定性 ID 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：确定性 ID：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "deterministic"]
+description: "测试数据、夹具与测试替身：确定性 ID：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "deterministic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -20,7 +19,7 @@ sources:
 
 # 测试数据、夹具与测试替身：确定性 ID 的工厂、假时钟、Fake HAL、快照与 teardown
 
-核对 oreb75：阈值 93 %，接口 GPIO，总线 ADC，功率 268 mW。 配置 oreb75：电压 2.7 V，偏移 0x0B19，样本 99 条，校验 0xA7D0；主题 测试数据、夹具与测试替身：确定性 ID。 口径 oreb75：电压 3.0 V；总线 GPIO；样本 117 条；温度 57 °C。
+核对 oreb75：阈值 93 %，接口 GPIO，总线 ADC，功率 268 mW。配置 oreb75：电压 2.7 V，偏移 0x0B19，样本 99 条，校验 0xA7D0；主题测试数据、夹具与测试替身：确定性 ID。口径 oreb75：电压 3.0 V；总线 GPIO；样本 117 条；温度 57 °C。
 
 ## 适用范围与核验口径（oxjitm）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 oreb75：超时 327 ms；重试 5 轮；步长 52 KB；电压 2.0 V；时钟 193 MHz；总线 CAN。 口径 oreb75：超时 381 ms；掩码 0x221A；频率 774 kHz；电流 70 mA。 对照 oreb75：重试 7 次；校验 0x6BDB；偏移 0xC81E；样本 82 组；超时 387 ms；功率 857 mW。
+跟踪 oreb75：超时 327 ms；重试 5 轮；步长 52 KB；电压 2.0 V；时钟 193 MHz；总线 CAN。口径 oreb75：超时 381 ms；掩码 0x221A；频率 774 kHz；电流 70 mA。对照 oreb75：重试 7 次；校验 0x6BDB；偏移 0xC81E；样本 82 组；超时 387 ms；功率 857 mW。
 
 ## 核心要点（8 条）（oxjitm）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k deterministic_id` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-100） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-100） |
 
-核对 oreb75：掩码 0x0888，频率 364 kHz，功率 434 mW，时钟 219 MHz。 口径 oreb75：阈值 66 %；电压 2.2 V；接口 GPIO；步长 37 B；样本 29 份。 样例 oreb75：电压 2.0 V，重试 8 次，掩码 0xA877，电流 79 mA，温度 21 °C，步长 34 B。
+核对 oreb75：掩码 0x0888，频率 364 kHz，功率 434 mW，时钟 219 MHz。口径 oreb75：阈值 66 %；电压 2.2 V；接口 GPIO；步长 37 B；样本 29 份。样例 oreb75：电压 2.0 V，重试 8 次，掩码 0xA877，电流 79 mA，温度 21 °C，步长 34 B。
 
 ```python
 # 确定性 ID 夹具与替身（D06-new-100）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k deterministic_id --junitxml=reports/data-deterministic-i
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D064 / 120 MHz / 110 ms / 3.2 V / 94% / 164 KB / R06-D06 / E0239 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D064 / 120 MHz / 110 ms / 3.2 V / 94% / 164 KB / E0239 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oxjitm）
 
-样例 oreb75：掩码 0x0888，电流 312 mA，超时 329 ms，总线 SPI，样本 33 份。 核对 oreb75：步长 56 KB；重试 4 次；时钟 142 MHz；电压 2.8 V；超时 132 ms；总线 UART。 配置 oreb75：温度 43 °C、偏移 0x0B19、电流 357 mA、样本 81 份、掩码 0xD480；命令 pytest -q -k fixture。
+样例 oreb75：掩码 0x0888，电流 312 mA，超时 329 ms，总线 SPI，样本 33 份。核对 oreb75：步长 56 KB；重试 4 次；时钟 142 MHz；电压 2.8 V；超时 132 ms；总线 UART。配置 oreb75：温度 43 °C、偏移 0x0B19、电流 357 mA、样本 81 份、掩码 0xD480；命令 pytest -q -k fixture。
 
-示例 oreb75：阈值 79 %、频率 640 kHz、步长 28 B、时钟 84 MHz。 配置 oreb75：频率 503 kHz；总线 CAN；重试 6 次；时钟 95 MHz；步长 48 B；偏移 0x5590。 归档 oreb75：阈值 65 %，频率 401 kHz，偏移 0xC81E，掩码 0x1498，时钟 60 MHz，电压 3.0 V。
+示例 oreb75：阈值 79 %、频率 640 kHz、步长 28 B、时钟 84 MHz。配置 oreb75：频率 503 kHz；总线 CAN；重试 6 次；时钟 95 MHz；步长 48 B；偏移 0x5590。归档 oreb75：阈值 65 %，频率 401 kHz，偏移 0xC81E，掩码 0x1498，时钟 60 MHz，电压 3.0 V。
 
-验收 oreb75：温度 86 °C、电压 2.5 V、步长 24 KB、掩码 0x1498、电流 855 mA。 口径 oreb75：温度 86 °C；频率 258 kHz；电流 204 mA；校验 0xA7D0；样本 57 条。 示例 oreb75：接口 I2C，功率 672 mW，重试 2 轮，电流 459 mA。 复核 oreb75：频率 677 kHz，样本 72 份，功率 644 mW，偏移 0x2441，校验 0x1A27。 归档 oreb75：步长 41 B，电流 269 mA，功率 417 mW，接口 SPI。
+验收 oreb75：温度 86 °C、电压 2.5 V、步长 24 KB、掩码 0x1498、电流 855 mA。口径 oreb75：温度 86 °C；频率 258 kHz；电流 204 mA；校验 0xA7D0；样本 57 条。示例 oreb75：接口 I2C，功率 672 mW，重试 2 轮，电流 459 mA。复核 oreb75：频率 677 kHz，样本 72 份，功率 644 mW，偏移 0x2441，校验 0x1A27。归档 oreb75：步长 41 B，电流 269 mA，功率 417 mW，接口 SPI。
 
 ## 关联阅读（oxjitm）
 
-- R06 配套深化页：[r06-deepen-100-d06-data-deterministic-id.md](r06-deepen-100-d06-data-deterministic-id.md)
-- 同模块 R06 关联页（D06-new-025）：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
+- 配套深化页：[r06-deepen-100-d06-data-deterministic-id.md](r06-deepen-100-d06-data-deterministic-id.md)
+- 同模块关联页（D06-new-025）：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 hfj70：样本 55 条，阈值 84%，超时 473 ms，校验 0x01E9，ADC 总线 176 MHz，主题 测试数据、夹具与测试替身：确定性 ID，核验日期 2026-12-17。 记录 hfj70：样本 65 条，阈值 60%，超时 293 ms，校验 0x0B32，DMA 总线 137 MHz，主题 测试数据、夹具与测试替身：确定性 ID，核验日期 2026-12-17。 记录 hfj70：样本 30 条，阈值 65%，超时 481 ms，校验 0x071F，DMA 总线 64 MHz，主题 测试数据、夹具与测试替身：确定性 ID，核验日期 2026-12-17。
+记录 hfj70：样本 55 条，阈值 84%，超时 473 ms，校验 0x01E9，ADC 总线 176 MHz，主题测试数据、夹具与测试替身：确定性 ID，核验日期 2026-12-17。记录 hfj70：样本 65 条，阈值 60%，超时 293 ms，校验 0x0B32，DMA 总线 137 MHz，主题测试数据、夹具与测试替身：确定性 ID，核验日期 2026-12-17。记录 hfj70：样本 30 条，阈值 65%，超时 481 ms，校验 0x071F，DMA 总线 64 MHz，主题测试数据、夹具与测试替身：确定性 ID，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（oxjitm）
 
-对照 oreb75：重试 2 轮；样本 35 组；总线 I2C；超时 436 ms。 复核 oreb75：偏移 0x0DE8；总线 SPI；温度 64 °C；掩码 0x1498。 跟踪 oreb75：偏移 0x0DE8；样本 73 条；总线 UART；超时 388 ms；频率 566 kHz；校验 0x7C7B。 样例 oreb75：频率 507 kHz，电流 115 mA，时钟 56 MHz，电压 2.0 V，阈值 59 %，重试 3 轮。 提醒 oreb75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：确定性 ID」记录不符以官方最新页面为准。 核对 oreb75：记录 D06-new-100 的主题为「测试数据、夹具与测试替身：确定性 ID」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
+对照 oreb75：重试 2 轮；样本 35 组；总线 I2C；超时 436 ms。复核 oreb75：偏移 0x0DE8；总线 SPI；温度 64 °C；掩码 0x1498。跟踪 oreb75：偏移 0x0DE8；样本 73 条；总线 UART；超时 388 ms；频率 566 kHz；校验 0x7C7B。样例 oreb75：频率 507 kHz，电流 115 mA，时钟 56 MHz，电压 2.0 V，阈值 59 %，重试 3 轮。提醒 oreb75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：确定性 ID」记录不符以官方最新页面为准。核对 oreb75：记录 D06-new-100 的主题为「测试数据、夹具与测试替身：确定性 ID」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：临时工作区的工厂、假时钟、Fake HAL、快照与 teardown](./r06-099-d06-data-tmp-workspace.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列的寄存器位域、DMA/定时](./r06-101-d06-embedded-hal-mock.md)

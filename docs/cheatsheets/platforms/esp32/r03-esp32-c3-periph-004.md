@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C3 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32-C3-MINI-1 · R03-004）"
-description: "ESP32-C3 外设/寄存器速查表：UART 控制寄存器与使能位配置；适用 ESP32-C3-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C3 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32-C3-MINI-1）"
+description: "ESP32-C3 外设/寄存器速查表：UART 控制寄存器与使能位配置；适用 ESP32-C3-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-c3"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C3 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32-C3-MINI-1 · R03-004）
+# ESP32-C3 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32-C3-MINI-1）
 
-> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **UART 控制寄存器与使能位设置｜控制与命令寄存器**：UART_FIFO_REG、UART_INT_RAW_REG；记录与复现时保留 UART_CONF0_REG 的启停位、模式位与时钟使能；RS485 需外接收发器与方向控制引脚。
 4. **UART 控制寄存器与使能位设定｜状态与错误标志**：UART_CONF0_REG、UART_CONF1_REG；ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **UART 控制寄存器与使能位设置｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；DMA 可用时开启 UART DMA + IDLE 断帧；GPIO10（普通 IO/RTC） 与 GPIO11–GPIO17（SPI Flash 占用） 的复用编号要在初始化前锁定。
-6. **UART 控制寄存器与使能位设定｜中断/DMA/过滤器设定**：UART_CLKDIV_REG、UART_STATUS_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；uart_read_bytes() 与 uart_flush_input() 配合使用时注意缓冲生命周期与错误回调。
+6. **UART 控制寄存器与使能位设定｜中断/DMA/过滤器设定**：UART_CLKDIV_REG、UART_STATUS_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；uart_read_bytes 与 uart_flush_input 配合使用时注意缓冲生命周期与错误回调。
 7. **UART 控制寄存器与使能位设定｜四类总线寄存器交叉复核**：同页还需复核 I2C：I2C_CMD0_REG；SPI：SPI_MISO_DLEN_REG；CAN：CNF1；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **UART 控制寄存器与使能位设置｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 UART_CONF0_REG 与 UART_CLKDIV_REG 查明写入生效。
 9. **UART 控制寄存器与使能位设定｜寄存器读回与排错**：用调试器或 openocd -f board/esp32c3-builtin.cfg 读回关键寄存器；UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） 是「UART 控制寄存器与使能位设定」高发异常；对照 ESP32-C3 Technical Reference Manual v1.3 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · R03-004
+// ESP-IDF v5.5.x · ESP32-C3 · 
 // 主题: UART 控制寄存器与使能位配置 | 适用: ESP32-C3-MINI-1 | TX=GPIO21 RX=GPIO20
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -84,7 +82,7 @@ void r03_uart_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32-C3-MINI-1 的「UART 控制寄存器与使能位设定」查验清单比对 UART_CONF0_REG 与 UART_CLKDIV_REG，防止把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32-C3-MINI-1 的「UART 控制寄存器与使能位设定」查验清单比对 UART_CONF0_REG 与 UART_CLKDIV_REG，防止把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,54 +96,54 @@ void r03_uart_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「UART 控制寄存器与使能位设定」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3-MINI-1）：围绕「UART 控制寄存器与使能位设置」在 UART_CONF0_REG 上搭建最小复验，记录 `riscv32-esp-elf-gdb build/app.elf` 的输出，并查验 `UART_INT_RAW_REG` 的读回值。
-- 任务 B：以 UART_CLKDIV_REG 作交叉排查，对照 `UART_CONF0_REG` 与 `WS2812 灯带（GPIO8，RMT TX）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 UART_CLKDIV_REG 作交叉排查，对照 `UART_CONF0_REG` 与 `WS2812 灯带（GPIO8，RMT TX）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32c3` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | ESP32-C3 | ESP32-C3-MINI-1
+#  复核命令单 | ESP32-C3 | ESP32-C3-MINI-1
 # 主题: UART 控制寄存器与使能位配置 | 总线: UART | 焦点: UART_CONF0_REG
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（GPIO8，RMT TX）；USB CDC 串口（GPIO18/19） | UART_CONF0_REG / UART_CLKDIV_REG 复用与电平核对 | R03-004-P805 |
-| 寄存器与标志 | UART_CONF1_REG / UART_STATUS_REG | 示例地址 0x26；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-004-R558 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T893 |
-| 错误注入与恢复 | ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 30 ms；清标志后重试并记录波形 | R03-004-E528 |
-| 复核命令与证据 | `idf.py set-target esp32c3` | ESP32-C3-MINI-1；保留日志/抓包/寄存器读回 | R03-004-C936 |
+| 本页引脚组合 | WS2812 灯带（GPIO8，RMT TX）；USB CDC 串口（GPIO18/19） | UART_CONF0_REG / UART_CLKDIV_REG 复用与电平核对 | |
+| 寄存器与标志 | UART_CONF1_REG / UART_STATUS_REG | 示例地址 0x26；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 30 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32c3` | ESP32-C3-MINI-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：WS2812 灯带（GPIO8，RMT TX） → UART_CONF1_REG → ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） → `idf.py set-target esp32c3`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-esp32-c3-uart-9377；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x17 0x70 0xAD 0x53 41` | UART 回显/帧解析比对 | R03-004-V771 |
-| V2 | `3F 0D 0A 0x06 0x21 0xB9 0x76 41` | UART 回显/帧解析比对 | R03-004-V668 |
-| V3 | `3F 0D 0A 0x68 0xC0 0x2E 0x15 41` | UART 回显/帧解析比对 | R03-004-V168 |
-| V4 | `3F 0D 0A 0xEC 0x65 0x1D 0x40 41` | UART 回显/帧解析比对 | R03-004-V584 |
-| V5 | `3F 0D 0A 0x83 0xDB 0x82 0x52 41` | UART 回显/帧解析比对 | R03-004-V190 |
-| V6 | `3F 0D 0A 0x22 0xE3 0xCE 0xF4 41` | UART 回显/帧解析比对 | R03-004-V435 |
-| V7 | `3F 0D 0A 0x4F 0xAA 0xA1 0x03 41` | UART 回显/帧解析比对 | R03-004-V342 |
-| V8 | `3F 0D 0A 0x48 0xD0 0x89 0xC7 41` | UART 回显/帧解析比对 | R03-004-V707 |
+| V1 | `3F 0D 0A 0x17 0x70 0xAD 0x53 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x06 0x21 0xB9 0x76 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x68 0xC0 0x2E 0x15 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xEC 0x65 0x1D 0x40 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x83 0xDB 0x82 0x52 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x22 0xE3 0xCE 0xF4 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x4F 0xAA 0xA1 0x03 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x48 0xD0 0x89 0xC7 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x26; SPEED=100000; BITRATE=500k; SAMPLE=79; TIMEOUT_MS=30
-echo 'R03-004 uart esp32-c3 099856'
+echo ' uart esp32-c3 099856'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-004 uart esp32-c3 099856'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-esp32-c3-periph-005.md)
-- [上一轮同类速查表 R02](./r02-esp32-c3-periph-004.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-c3-periph-005.md)
+- [上一轮同类速查表](./r02-esp32-c3-periph-004.md)
+
+---
+
+**上一篇**：[ESP32-C3 外设/寄存器速查表：SPI 四线 QSPI 控制与地址模式（ESP32-C3](./r03-esp32-c3-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 外设/寄存器速查表：UART 波特率寄存器与误差计算（ESP32-C3-Dev](./r03-esp32-c3-periph-005.md)

@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 错误码速查表：GPIO 输出无效/引脚占用（Arduino Micro · R02-002）"
-description: "ATmega32U4 错误码速查表：GPIO 输出无效/引脚占用；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 错误码速查表：GPIO 输出无效/引脚占用（Arduino Micro）"
+description: "ATmega32U4 错误码速查表：GPIO 输出无效/引脚占用；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/错误码"
   - "series/atmega32u4"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "错误码"
 series: "atmega32u4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 错误码速查表：GPIO 输出无效/引脚占用（Arduino Micro · R02-002）
+# ATmega32U4 错误码速查表：GPIO 输出无效/引脚占用（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,9 +36,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **错误域与排查总览 · GPIO 输出无效/引脚占用**：ATmega32U4（Arduino Micro）在 avr-gcc 14.2 + avr-libc 2.2.0 下排查「GPIO 输出无效/引脚占用」时，先区分构建/烧录/启动/运行时/外设设定五类故障；本篇以 USB 枚举失败/超时（16 MHz 晶振或 PLL 设定错） 与 Timer4 PWM 与 USB 冲突导致断连 为入口，结合本篇版本手册定位。
+1. **错误域与排查总览 · GPIO 输出无效/引脚占用**：ATmega32U4（Arduino Micro）在 avr-gcc 14.2 + avr-libc 2.2.0 下排查「GPIO 输出无效/引脚占用」时，先区分构建/烧录/启动/运行时/外设设定五类故障；本篇以 USB 枚举失败/超时（16 MHz 晶振或 PLL 设定错） 与 Timer4 PWM 与 USB 冲突导致断连为入口，结合本篇版本手册定位。
 2. **典型错误与触发条件（GPIO 输出无效/引脚占用）**：USB 枚举失败/超时（16 MHz 晶振或 PLL 设定错）；烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发）。记录完整报错文本、退出码、复位原因与复现步骤，防止只凭最后一行日志猜测。
-3. **GPIO 输出无效/引脚占用｜根因定位（寄存器与状态）**：调试时优先查明 Timer4 PWM 与 USB 冲突导致断连 与 D0/D1 被 USB 占用导致 Serial1 异常 的设置是否与目标系列匹配；PINB/PINC/PIND/PINE/PINF、OCR1A/OCR1B/OCR1C 与 TIMER1_COMPA_vect 标志位需回读；排查外设时钟/复位、引脚复用与启动设置。
+3. **GPIO 输出无效/引脚占用｜根因定位（寄存器与状态）**：调试时优先查明 Timer4 PWM 与 USB 冲突导致断连与 D0/D1 被 USB 占用导致 Serial1 异常的设置是否与目标系列匹配；PINB/PINC/PIND/PINE/PINF、OCR1A/OCR1B/OCR1C 与 TIMER1_COMPA_vect 标志位需回读；排查外设时钟/复位、引脚复用与启动设置。
 4. **GPIO 输出无效/引脚占用 / 定位命令与日志**：avr-size --format=avr --mcu=atmega32u4 firmware.elf；avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **修复步骤（按顺序） · GPIO 输出无效/引脚占用**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设定方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读复验。
 6. **中断相关错误边界（GPIO 输出无效/引脚占用）**：PCINT0–3 组（PCICR/PCMSK0–3）覆盖所有 GPIO；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,23 +46,23 @@ sources:
 8. **GPIO 输出无效/引脚占用 / 低功耗/看门狗/复位错误边界**：USB 唤醒需设定 USB 中断/唤醒源；唤醒失败比对唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **防复发复核清单 · GPIO 输出无效/引脚占用**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i 的构建产物与日志用于比对。
 10. **与其他错误区分（GPIO 输出无效/引脚占用）**：切勿把「GPIO 输出无效/引脚占用」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； SDK/芯片升级后重新测试 烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发） 是否仍存在、avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 工具参数是否变化，并对比修改前后寄存器读值。
-12. **GPIO 输出无效/引脚占用 / 来源与核验边界**：核验日期 2026-12-16；依据 avr-libc 2.2.0 User Manual 与 LUFA 文档 与 Microchip ATmega32U4 Errata（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；SDK/芯片升级后重新测试烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发） 是否仍存在、avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 工具参数是否变化，并对比修改前后寄存器读值。
+12. **GPIO 输出无效/引脚占用 / 来源与核验边界**：核验日期 2026-12-16；依据 avr-libc 2.2.0 User Manual 与 LUFA 文档与 Microchip ATmega32U4 Errata（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| USB 枚举失败/超时（16 MHz 晶振或 PLL 设定错） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 PINB/PINC/PIND/PINE/PINF 与日志；TIMER1_COMPA_vect | 先复核时钟/复位；参考 avr-size --format=avr --mcu=atmega32u4 firmware.elf |
-| 烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 PCICR 与日志；TIMER3_OVF_vect | 回读状态寄存器；参考 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i |
-| INT0–INT3 不触发（EICRA/EIMSK 设置错） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 PCMSK0/PCMSK1 与日志；TIMER4_OVF_vect | 查验引脚复用；参考 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i |
-| Timer4 PWM 与 USB 冲突导致断连 | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 EICRA 与日志；WDT_vect | 清标志后重测；参考 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h |
-| WDT 复位循环（未喂狗） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 EIMSK 与日志；INT0_vect | 对照勘误表；参考 arduino-cli compile --fqbn arduino:avr:leonardo |
+| USB 枚举失败/超时（16 MHz 晶振或 PLL 设定错） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 PINB/PINC/PIND/PINE/PINF 与日志；TIMER1_COMPA_vect | 先复核时钟/复位；参考 avr-size --format=avr --mcu=atmega32u4 firmware.elf |
+| 烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 PCICR 与日志；TIMER3_OVF_vect | 回读状态寄存器；参考 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i |
+| INT0–INT3 不触发（EICRA/EIMSK 设置错） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 PCMSK0/PCMSK1 与日志；TIMER4_OVF_vect | 查验引脚复用；参考 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i |
+| Timer4 PWM 与 USB 冲突导致断连 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 EICRA 与日志；WDT_vect | 清标志后重测；参考 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h |
+| WDT 复位循环（未喂狗） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 EIMSK 与日志；INT0_vect | 对照勘误表；参考 arduino-cli compile --fqbn arduino:avr:leonardo |
 
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega32U4 · Arduino Micro · R02-002
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega32U4 · Arduino Micro · 
  * 主题: GPIO 输出无效/引脚占用 | 焦点: Timer4 PWM 与 USB 冲突导致断连 */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,35 +77,35 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Micro 的「GPIO 输出无效/引脚占用」查验清单查验 Timer4 PWM 与 USB 冲突导致断连 与 D0/D1 被 USB 占用导致 Serial1 异常，防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Micro 的「GPIO 输出无效/引脚占用」查验清单查验 Timer4 PWM 与 USB 冲突导致断连与 D0/D1 被 USB 占用导致 Serial1 异常，防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - USB 枚举失败/超时（16 MHz 晶振或 PLL 设置错）。
 - 烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发）。
 - INT0–INT3 不触发（EICRA/EIMSK 设置错）。
-- 设置边界：Timer4 PWM 与 USB 冲突导致断连 与 D0/D1 被 USB 占用导致 Serial1 异常 不可直接照搬其他型号的复用/时钟/中断设置，需按 Microchip ATmega32U4 Datasheet DS40002166 对照复位值与保留位。
+- 设置边界：Timer4 PWM 与 USB 冲突导致断连与 D0/D1 被 USB 占用导致 Serial1 异常不可直接照搬其他型号的复用/时钟/中断设置，需按 Microchip ATmega32U4 Datasheet DS40002166 对照复位值与保留位。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「GPIO 输出无效/引脚占用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
-- 任务 A（Arduino Micro）：围绕「GPIO 输出无效/引脚占用」在 Timer4 PWM 与 USB 冲突导致断连 上搭建最小测试，记录 `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` 的输出，并复核 `PORTB/PORTC/PORTD/PORTE/PORTF` 的读回值。
-- 任务 B：以 D0/D1 被 USB 占用导致 Serial1 异常 作交叉比对，对照 `TCCR1A/TCCR1B/TCCR1C` 与 `INT1_vect` 比对周期、触发沿与标志清除，记录 R02-002 实测波形。
-- 任务 C：构造「avrdude: butterfly_recv(): programmer is not responding（USB bootloader 未进入/1200bps touch 失败）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 任务 A（Arduino Micro）：围绕「GPIO 输出无效/引脚占用」在 Timer4 PWM 与 USB 冲突导致断连上搭建最小测试，记录 `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` 的输出，并复核 `PORTB/PORTC/PORTD/PORTE/PORTF` 的读回值。
+- 任务 B：以 D0/D1 被 USB 占用导致 Serial1 异常作交叉比对，对照 `TCCR1A/TCCR1B/TCCR1C` 与 `INT1_vect` 比对周期、触发沿与标志清除，记录实测波形。
+- 任务 C：构造「avrdude: butterfly_recv: programmer is not responding（USB bootloader 未进入/1200bps touch 失败）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ATmega32U4 | Arduino Micro
+#  复核命令单 | ATmega32U4 | Arduino Micro
 # 主题: GPIO 输出无效/引脚占用 | 焦点: Timer4 PWM 与 USB 冲突导致断连
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -117,7 +115,7 @@ echo 'verify R02-002 done'
 - avr-libc 2.2.0 User Manual 与 LUFA 文档
 - Microchip ATmega32U4 Errata（2026-12 核验）
 
-- 口径说明：核验口径：ATmega32U4 的 Timer4 PWM 与 USB 冲突导致断连 与 D0/D1 被 USB 占用导致 Serial1 异常 相关数据来自 Microchip ATmega32U4 Datasheet DS40002166 / avr-gcc 14.2 + avr-libc 2.2.0（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+- 口径说明：核验口径：ATmega32U4 的 Timer4 PWM 与 USB 冲突导致断连与 D0/D1 被 USB 占用导致 Serial1 异常相关数据来自 Microchip ATmega32U4 Datasheet DS40002166 / avr-gcc 14.2 + avr-libc 2.2.0（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
 
 ## 相关速查表与入口
 
@@ -126,4 +124,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-atmega32u4-error-003.md)
+- [相关速查表：（同系列同表型）](./r02-atmega32u4-error-003.md)
+
+---
+
+**上一篇**：[ATmega32U4 错误码速查表：跑飞/复位与栈溢出（Arduino Leonardo · R](./r02-atmega32u4-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 错误码速查表：中断不进与中断风暴（Pro Micro 5V/16MHz](./r02-atmega32u4-error-003.md)

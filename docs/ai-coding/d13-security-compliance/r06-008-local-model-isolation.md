@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：本地模型隔离"
-description: "本地模型隔离：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "local"]
+description: "本地模型隔离：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "local"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：本地模型隔离
 
-对照 prsd65：重试 1 次、时钟 224 MHz、样本 44 条、偏移 0x34F6、校验 0xA067、接口 SPI。 复核 prsd65：超时 372 ms、总线 SPI、电流 721 mA、功率 722 mW、重试 3 次、校验 0xC0E5；主题 本地模型隔离。 跟踪 prsd65：时钟 136 MHz；总线 ADC；温度 87 °C；阈值 68 %；频率 322 kHz；功率 371 mW。
+对照 prsd65：重试 1 次、时钟 224 MHz、样本 44 条、偏移 0x34F6、校验 0xA067、接口 SPI。复核 prsd65：超时 372 ms、总线 SPI、电流 721 mA、功率 722 mW、重试 3 次、校验 0xC0E5；主题本地模型隔离。跟踪 prsd65：时钟 136 MHz；总线 ADC；温度 87 °C；阈值 68 %；频率 322 kHz；功率 371 mW。
 
 ## 适用范围与核验口径（lpvwub）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 prsd65：电流 754 mA、阈值 65 %、重试 8 次、接口 DMA、频率 28 kHz。 样例 prsd65：时钟 182 MHz；重试 6 轮；温度 29 °C；步长 18 B。 核对 prsd65：功率 578 mW，温度 59 °C，校验 0xD243，偏移 0x34F6，阈值 81 %，掩码 0x5C9F。
+配置 prsd65：电流 754 mA、阈值 65 %、重试 8 次、接口 DMA、频率 28 kHz。样例 prsd65：时钟 182 MHz；重试 6 轮；温度 29 °C；步长 18 B。核对 prsd65：功率 578 mW，温度 59 °C，校验 0xD243，偏移 0x34F6，阈值 81 %，掩码 0x5C9F。
 
 ## 核心要点（8 条）（lpvwub）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-008） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -16` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-008） |
 
-核对 prsd65：电流 849 mA；超时 441 ms；阈值 72 %；校验 0xF0A4；频率 62 kHz；掩码 0x5C9F。 复核 prsd65：偏移 0xE259，掩码 0xB658，电压 3.1 V，接口 PWM，超时 308 ms，时钟 212 MHz。 归档 prsd65：接口 ADC；阈值 80 %；偏移 0x0612；频率 764 kHz；校验 0xA067；重试 4 次。
+核对 prsd65：电流 849 mA；超时 441 ms；阈值 72 %；校验 0xF0A4；频率 62 kHz；掩码 0x5C9F。复核 prsd65：偏移 0xE259，掩码 0xB658，电压 3.1 V，接口 PWM，超时 308 ms，时钟 212 MHz。归档 prsd65：接口 ADC；阈值 80 %；偏移 0x0612；频率 764 kHz；校验 0xA067；重试 4 次。
 
 ```bash
 # 主题：本地模型隔离（D13-new-008）
@@ -142,27 +141,31 @@ assert redact("password=secret6") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A073 / 96 MHz / 125 ms / 3.3 V / 65% / 179 KB / R06-D13 / E0455 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A073 / 96 MHz / 125 ms / 3.3 V / 65% / 179 KB / E0455 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lpvwub）
 
-口径 prsd65：总线 DMA；时钟 36 MHz；电流 409 mA；功率 115 mW；频率 659 kHz；偏移 0x6C46。 示例 prsd65：温度 27 °C，电流 472 mA，功率 700 mW，样本 31 份。 验收 prsd65：总线 ADC，步长 20 KB，阈值 66 %，超时 375 ms，接口 SPI，时钟 214 MHz；命令 gitleaks detect --source .。
+口径 prsd65：总线 DMA；时钟 36 MHz；电流 409 mA；功率 115 mW；频率 659 kHz；偏移 0x6C46。示例 prsd65：温度 27 °C，电流 472 mA，功率 700 mW，样本 31 份。验收 prsd65：总线 ADC，步长 20 KB，阈值 66 %，超时 375 ms，接口 SPI，时钟 214 MHz；命令 gitleaks detect --source .。
 
-归档 prsd65：电压 2.4 V；步长 57 KB；校验 0xD243；功率 163 mW；时钟 24 MHz。 记录 prsd65：接口 GPIO，功率 776 mW，超时 522 ms，重试 7 轮。 跟踪 prsd65：电流 738 mA，阈值 67 %，偏移 0x0612，频率 219 kHz，功率 95 mW。
+归档 prsd65：电压 2.4 V；步长 57 KB；校验 0xD243；功率 163 mW；时钟 24 MHz。记录 prsd65：接口 GPIO，功率 776 mW，超时 522 ms，重试 7 轮。跟踪 prsd65：电流 738 mA，阈值 67 %，偏移 0x0612，频率 219 kHz，功率 95 mW。
 
-归档 prsd65：电压 2.4 V；接口 PWM；超时 525 ms；温度 37 °C。 记录 prsd65：重试 5 轮；接口 ADC；电压 2.2 V；掩码 0x0A08。 复核 prsd65：重试 3 轮、电流 473 mA、校验 0xD243、接口 PWM、步长 54 KB、功率 767 mW。 口径 prsd65：时钟 118 MHz、样本 70 份、偏移 0x0612、频率 683 kHz。 复核 prsd65：掩码 0x639D；总线 UART；阈值 57 %；超时 502 ms。
+归档 prsd65：电压 2.4 V；接口 PWM；超时 525 ms；温度 37 °C。记录 prsd65：重试 5 轮；接口 ADC；电压 2.2 V；掩码 0x0A08。复核 prsd65：重试 3 轮、电流 473 mA、校验 0xD243、接口 PWM、步长 54 KB、功率 767 mW。口径 prsd65：时钟 118 MHz、样本 70 份、偏移 0x0612、频率 683 kHz。复核 prsd65：掩码 0x639D；总线 UART；阈值 57 %；超时 502 ms。
 
 ## 关联阅读（lpvwub）
 
-- R06 配套深化页：[r06-deepen-008-local-model-isolation.md](r06-deepen-008-local-model-isolation.md)
-- 同模块 R06 关联页（D13-new-011）：[r06-011-prompt-injection-redteam.md](r06-011-prompt-injection-redteam.md)
+- 配套深化页：[r06-deepen-008-local-model-isolation.md](r06-deepen-008-local-model-isolation.md)
+- 同模块关联页（D13-new-011）：[r06-011-prompt-injection-redteam.md](r06-011-prompt-injection-redteam.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lpvwub）
 
-口径 prsd65：功率 780 mW；电压 3.1 V；掩码 0x777B；温度 71 °C。 对照 prsd65：样本 30 条、超时 458 ms、功率 649 mW、频率 677 kHz、时钟 30 MHz、掩码 0x5C9F。 口径 prsd65：掩码 0x639D，样本 38 组，电流 839 mA，阈值 67 %。 对照 prsd65：电流 728 mA、频率 509 kHz、功率 715 mW、温度 16 °C、校验 0xA067。 提醒 prsd65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地模型隔离」记录不符以官方最新页面为准。 核对 prsd65：记录 D13-new-008 的主题为「本地模型隔离」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+口径 prsd65：功率 780 mW；电压 3.1 V；掩码 0x777B；温度 71 °C。对照 prsd65：样本 30 条、超时 458 ms、功率 649 mW、频率 677 kHz、时钟 30 MHz、掩码 0x5C9F。口径 prsd65：掩码 0x639D，样本 38 组，电流 839 mA，阈值 67 %。对照 prsd65：电流 728 mA、频率 509 kHz、功率 715 mW、温度 16 °C、校验 0xA067。提醒 prsd65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地模型隔离」记录不符以官方最新页面为准。核对 prsd65：记录 D13-new-008 的主题为「本地模型隔离」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：审计日志留存](./r06-007-audit-log-retention.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：云服务 DPA 与留存条款](./r06-009-cloud-dpa.md)

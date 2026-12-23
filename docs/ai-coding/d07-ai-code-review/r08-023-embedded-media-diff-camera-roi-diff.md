@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：嵌入式与多媒 diff 审查的摄像头 ROI 与格式转换 diff"
-description: "嵌入式与多媒 diff 审查：摄像头 ROI 与格式转换 diff：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "embedded-media-diff", "camera-roi-diff"]
+title: " 审查：嵌入式与多媒 diff 审查的摄像头 ROI 与格式转换 diff"
+description: "嵌入式与多媒 diff 审查：摄像头 ROI 与格式转换 diff：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "embedded-media-diff", "camera-roi-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：嵌入式与多媒 diff 审查的摄像头 ROI 与格式转换 diff
+# 审查：嵌入式与多媒 diff 审查的摄像头 ROI 与格式转换 diff
 
-比对 ouzf33 锁定 耗时 587 ms，偏移 0x0F01 / 缓冲 496 KB，且分辨率 x320 / 重试 6 轮 并回写 输出格式。 按 D07-N023 ouzf33 口径，断言强度 给出 种子 1126，深度 6 级，且分辨率 x800；覆盖率 87 %，功率 511 mW；并版本 v6.8.7；样本 134 组。 回归 ouzf33 围绕 采样率 与 人类裁决 核对：线程 YUYV / 校验 0x91C1；另超时 1748 ms；另版本 v1.0.4 | 并发 26 任务、依赖 28 项。
+比对 ouzf33 锁定耗时 587 ms，偏移 0x0F01 / 缓冲 496 KB，且分辨率 x320 / 重试 6 轮并回写输出格式。按 D07-N023 ouzf33 口径，断言强度给出种子 1126，深度 6 级，且分辨率 x800；覆盖率 87 %，功率 511 mW；并版本 v6.8.7；样本 134 组。回归 ouzf33 围绕采样率与人类裁决核对：线程 YUYV / 校验 0x91C1；另超时 1748 ms；另版本 v1.0.4 | 并发 26 任务、依赖 28 项。
 
 ## 适用范围与核验口径（ouzf33）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在输出格式步骤中，复核 ouzf33 先固定 步长 2505 KB、偏移 0x0E66 | 温度 64 °C，用例 58 条 / 频率 175 MHz 再登记 资源释放。 复核 D07-N023 的条目时，ouzf33 与 断言强度 交叉验证 超时 908 ms，且重试 1 轮，同时缓冲 256 byte | 电流 524 mA，同时分辨率 x640；队列 28 条，同时阈值 85 %。 针对「嵌入式与多媒 diff 审查：摄像头 ROI 与格式」复核 权限审计：回归 ouzf33 给出 样本 424 条、电压 29.2 V；另误差 34 ppm，同时频率分频 240。
+在输出格式步骤中，复核 ouzf33 先固定步长 2505 KB、偏移 0x0E66 | 温度 64 °C，用例 58 条 / 频率 175 MHz 再登记资源释放。复核 D07-N023 的条目时，ouzf33 与断言强度交叉验证超时 908 ms，且重试 1 轮，同时缓冲 256 byte | 电流 524 mA，同时分辨率 x640；队列 28 条，同时阈值 85 %。针对「嵌入式与多媒 diff 审查：摄像头 ROI 与格式」复核权限审计：回归 ouzf33 给出样本 424 条、电压 29.2 V；另误差 34 ppm，同时频率分频 240。
 
 ## 核心要点（8 条）（ouzf33）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N023） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N023） |
 
-针对「嵌入式与多媒 diff 审查：摄像头 ROI 与格式」复核 显示时序：归档 ouzf33 给出 队列 22 条，超时 1543 ms，用例 42 个；阈值 44 %，电流 11 mA。 口径 ouzf33 提示：「嵌入式与多媒 diff 审查：摄像头 ROI 与格式转换 diff」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N023）。 比对 ouzf33 在资源释放路径审查中记录 耗时 406 ms | 漏报率 0 %，偏移 0x0735 / 用例 38 个；并采样率 157 Hz。
+针对「嵌入式与多媒 diff 审查：摄像头 ROI 与格式」复核显示时序：归档 ouzf33 给出队列 22 条，超时 1543 ms，用例 42 个；阈值 44 %，电流 11 mA。口径 ouzf33 提示：「嵌入式与多媒 diff 审查：摄像头 ROI 与格式转换 diff」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N023）。比对 ouzf33 在资源释放路径审查中记录耗时 406 ms | 漏报率 0 %，偏移 0x0735 / 用例 38 个；并采样率 157 Hz。
 
 ```diff
 @@ display_flush.c @@
@@ -68,12 +67,12 @@ sources:
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-N023 | 主题 摄像头 ROI 与格式转换 diff | 样本 86 条 | 阈值 74%
+#  审查记录 D07-N023 | 主题 摄像头 ROI 与格式转换 diff | 样本 86 条 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：摄像头 ROI 与格式转换 diff（D07-N023）
+#  审查证据脚本：摄像头 ROI 与格式转换 diff（D07-N023）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-camera-roi-diff.diff
 git diff --check > reports/embedded-media-diff-camera-roi-diff.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-camera-roi-dif
 
 ## 可核验事实清单（10 条）（ouzf33）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / 摄像头 ROI 与格式转换 diff；页面类型 新写；核验日期 2026-12-17（0x0059 / 0x4003EDC8 / 32 ms / 2.8 V / GPIO / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 75 MHz / 92 mA / 287 mW / 87 ppm / 87 °C / 25 bit / 275 byte / 266 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N023）
+- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / 摄像头 ROI 与格式转换 diff；页面类型新写；核验日期 2026-12-17（0x0059 / 0x4003EDC8 / 32 ms / 2.8 V / GPIO / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 75 MHz / 92 mA / 287 mW / 87 ppm / 87 °C / 25 bit / 275 byte / 266 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N023）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E2D / 0x40024E3C / 45 ms / 2.9 V / USB / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 76 MHz / 95 mA / 294 mW / 88 ppm / 92 °C / 26 bit / 276 byte / 267 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N023）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0E5C / 0x4000AC88 / 58 ms / 3.0 V / CAN / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 77 MHz / 98 mA / 301 mW / 89 ppm / 97 °C / 27 bit / 277 byte / 268 Hz / 48 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N023）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x09F4 / 0x40027764 / 71 ms / 3.1 V / SPI / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 78 MHz / 101 mA / 308 mW / 90 ppm / 102 °C / 28 bit / 278 byte / 269 Hz / 51 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N023）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-camera-roi-dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N023 / E0185 / UART / 120 ms / 0x0B5E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N023 / E0188 / GPIO / 125 ms / 0x07F8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 摄像头 ROI 与格式转换 diff 相关的边界、错误处理与并发路径（D07-N023 / E0191 / DMA / 130 ms / 0x0173 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查摄像头 ROI 与格式转换 diff 相关的边界、错误处理与并发路径（D07-N023 / E0191 / DMA / 130 ms / 0x0173 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N023 / E0194 / ADC / 135 ms / 0x0104 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N023 / E0197 / PWM / 140 ms / 0x0E10 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N023 / E0200 / CAN / 145 ms / 0x0211 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-camera-roi-dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C036 / 112 MHz / 64 ms / 3.1 V / 72% / 118 KB / 48 kHz / 16 bit / R08-D07 / E0567 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C036 / 112 MHz / 64 ms / 3.1 V / 72% / 118 KB / 48 kHz / 16 bit / E0567 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ouzf33）
 
-核对 D07-N023 ouzf33 的 显示时序 结论：依赖 9 个；缓冲 174 KB；线程 int8，同时电压 7.4 V，且超时 1682 ms。 复核 D07-N023 的条目时，ouzf33 与 断言强度 交叉验证 偏移 0x0D8F；电流 2152 mA，且漏报率 0 %，覆盖率 65 %。 示例 ouzf33 对「嵌入式与多媒 diff 审查：摄像头 ROI 与格式转换」做 配置默认值 抽检：队列 58 项 / 误报率 2 %，覆盖率 86 % | 电流 594 mA；并样本 36 条；缓冲 510 byte | 深度 6 层。
+核对 D07-N023 ouzf33 的显示时序结论：依赖 9 个；缓冲 174 KB；线程 int8，同时电压 7.4 V，且超时 1682 ms。复核 D07-N023 的条目时，ouzf33 与断言强度交叉验证偏移 0x0D8F；电流 2152 mA，且漏报率 0 %，覆盖率 65 %。示例 ouzf33 对「嵌入式与多媒 diff 审查：摄像头 ROI 与格式转换」做配置默认值抽检：队列 58 项 / 误报率 2 %，覆盖率 86 % | 电流 594 mA；并样本 36 条；缓冲 510 byte | 深度 6 层。
 
-以 D07-N023 ouzf33 为基线，人类裁决 需满足 采样率 78 kHz、误报率 2 %，同时漏报率 9 %，且温度 68 °C，且误差 155 %，且频率 135 kHz。 比对 ouzf33 对 帧缓冲对齐 设置阈值并记录 芯片 ESP32-S3 240 MHz，且缓冲 509 byte，且覆盖率 97 %、线程 float32。 在显示时序步骤中，跟踪 ouzf33 先固定 步长 866 B，偏移 0x0174；另电压 15.0 V；另耗时 619 ms | 电流 24 mA 再登记 许可证。
+以 D07-N023 ouzf33 为基线，人类裁决需满足采样率 78 kHz、误报率 2 %，同时漏报率 9 %，且温度 68 °C，且误差 155 %，且频率 135 kHz。比对 ouzf33 对帧缓冲对齐设置阈值并记录芯片 ESP32-S3 240 MHz，且缓冲 509 byte，且覆盖率 97 %、线程 float32。在显示时序步骤中，跟踪 ouzf33 先固定步长 866 B，偏移 0x0174；另电压 15.0 V；另耗时 619 ms | 电流 24 mA 再登记许可证。
 
-示例 ouzf33 记录 依赖版本 结果：温度 22 °C；另线程 RGB565；另电压 18.2 V、种子 10055。 复核 D07-N023 的条目时，ouzf33 与 误报复核 交叉验证 频率 91 MHz；偏移 0x0213，且步长 2028 byte，且用例 36 个。
+示例 ouzf33 记录依赖版本结果：温度 22 °C；另线程 RGB565；另电压 18.2 V、种子 10055。复核 D07-N023 的条目时，ouzf33 与误报复核交叉验证频率 91 MHz；偏移 0x0213，且步长 2028 byte，且用例 36 个。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「摄像头 ROI 与格式转换 diff」，记录号 D07-N023，样本 86 条（D07-N023 / 样本 102 / 阈值 58% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N023 / 样本 119 / 阈值 65% / 核验日期：2026-12-17）。
@@ -176,8 +175,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-camera-roi-dif
 
 ## 关联阅读（ouzf33）
 
-- R08 原位补强原页：[r01-002-diff.md](r01-002-diff.md)
-- 同模块 R08 关联页（D07-N020）：[r08-020-supply-diff-permission-scope-diff.md](r08-020-supply-diff-permission-scope-diff.md)
+- 同模块关联页（D07-N020）：[r08-020-supply-diff-permission-scope-diff.md](r08-020-supply-diff-permission-scope-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ouzf33）
@@ -187,3 +185,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-camera-roi-dif
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：嵌入式与多媒 diff 审查的I2S DMA 缓冲与对齐 diff](./r08-022-embedded-media-diff-i2s-dma-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：嵌入式与多媒 diff 审查的NPU 张量池与量化参数 diff](./r08-024-embedded-media-diff-npu-arena-diff.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：日志脱敏——R06 失败案例、复现验证与清单"
-description: "日志脱敏：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "log", "deepen"]
+title: "深化：AI 辅助代码审查：日志脱敏—— 失败案例、复现验证与清单"
+description: "日志脱敏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "log"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-022-log-redaction.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：日志脱敏——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：日志脱敏—— 失败案例、复现验证与清单
 
-归档 zflt01：接口 I2C；掩码 0x33EE；总线 I2C；超时 258 ms；偏移 0x367E。 配置 zflt01：总线 PWM；温度 29 °C；样本 100 条；偏移 0x2602；超时 598 ms；电压 2.9 V；主题 日志脱敏。 对照 zflt01：总线 DMA；阈值 57 %；时钟 206 MHz；掩码 0xE769；电流 344 mA。
+归档 zflt01：接口 I2C；掩码 0x33EE；总线 I2C；超时 258 ms；偏移 0x367E。配置 zflt01：总线 PWM；温度 29 °C；样本 100 条；偏移 0x2602；超时 598 ms；电压 2.9 V；主题日志脱敏。对照 zflt01：总线 DMA；阈值 57 %；时钟 206 MHz；掩码 0xE769；电流 344 mA。
 
 ## 适用范围与核验口径（slpoiu）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 zflt01：掩码 0x8102；频率 266 kHz；时钟 226 MHz；电压 2.3 V。 对照 zflt01：阈值 79 %、电压 1.9 V、接口 GPIO、校验 0x89FF。 示例 zflt01：校验 0x0096；步长 55 KB；接口 PWM；阈值 68 %。
+样例 zflt01：掩码 0x8102；频率 266 kHz；时钟 226 MHz；电压 2.3 V。对照 zflt01：阈值 79 %、电压 1.9 V、接口 GPIO、校验 0x89FF。示例 zflt01：校验 0x0096；步长 55 KB；接口 PWM；阈值 68 %。
 
 ## 核心要点（8 条）（slpoiu）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-022） |
 | `git diff --unified=0 -- src/ \| head -86` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-022） |
 
-配置 zflt01：电流 671 mA，频率 511 kHz，步长 56 KB，时钟 19 MHz，偏移 0x367E。 归档 zflt01：重试 1 次；阈值 77 %；偏移 0x5835；功率 350 mW；超时 125 ms；电流 619 mA。 样例 zflt01：接口 SPI，电流 238 mA，样本 33 份，总线 SPI，功率 528 mW，偏移 0x63E7。
+配置 zflt01：电流 671 mA，频率 511 kHz，步长 56 KB，时钟 19 MHz，偏移 0x367E。归档 zflt01：重试 1 次；阈值 77 %；偏移 0x5835；功率 350 mW；超时 125 ms；电流 619 mA。样例 zflt01：接口 SPI，电流 238 mA，样本 33 份，总线 SPI，功率 528 mW，偏移 0x63E7。
 
 ```python
 # 主题：日志脱敏（D07-deepen-022）
@@ -141,27 +139,31 @@ def test_review_log_redaction(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010A0 / 24 MHz / 170 ms / 3.2 V / 88% / 224 KB / R06-D07 / E0758 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010A0 / 24 MHz / 170 ms / 3.2 V / 88% / 224 KB / E0758 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（slpoiu）
 
-跟踪 zflt01：电流 44 mA，偏移 0xF03E，掩码 0x644B，时钟 221 MHz，超时 152 ms。 归档 zflt01：超时 434 ms；步长 28 KB；电压 1.9 V；样本 101 条。 基线 zflt01：时钟 137 MHz，电流 737 mA，样本 30 条，步长 45 B；命令 git diff --unified=0。
+跟踪 zflt01：电流 44 mA，偏移 0xF03E，掩码 0x644B，时钟 221 MHz，超时 152 ms。归档 zflt01：超时 434 ms；步长 28 KB；电压 1.9 V；样本 101 条。基线 zflt01：时钟 137 MHz，电流 737 mA，样本 30 条，步长 45 B；命令 git diff --unified=0。
 
-口径 zflt01：样本 85 组，阈值 94 %，总线 CAN，频率 222 kHz，电压 3.2 V，功率 642 mW。 配置 zflt01：阈值 86 %，超时 449 ms，偏移 0x5835，重试 3 次。 样例 zflt01：时钟 149 MHz；温度 74 °C；频率 510 kHz；步长 22 KB；阈值 94 %；校验 0x5BDA。
+口径 zflt01：样本 85 组，阈值 94 %，总线 CAN，频率 222 kHz，电压 3.2 V，功率 642 mW。配置 zflt01：阈值 86 %，超时 449 ms，偏移 0x5835，重试 3 次。样例 zflt01：时钟 149 MHz；温度 74 °C；频率 510 kHz；步长 22 KB；阈值 94 %；校验 0x5BDA。
 
-归档 zflt01：电压 2.4 V、掩码 0x33EE、阈值 62 %、重试 7 轮、偏移 0x367E。 验收 zflt01：偏移 0x5FF8；电压 2.7 V；阈值 88 %；功率 227 mW。 样例 zflt01：电流 229 mA，总线 I2C，温度 38 °C，校验 0x89FF。 对照 zflt01：阈值 70 %，时钟 150 MHz，总线 GPIO，偏移 0x2602，电流 572 mA，电压 2.7 V。 核对 zflt01：温度 55 °C，重试 1 次，超时 410 ms，步长 31 B，接口 UART，掩码 0x2922。
+归档 zflt01：电压 2.4 V、掩码 0x33EE、阈值 62 %、重试 7 轮、偏移 0x367E。验收 zflt01：偏移 0x5FF8；电压 2.7 V；阈值 88 %；功率 227 mW。样例 zflt01：电流 229 mA，总线 I2C，温度 38 °C，校验 0x89FF。对照 zflt01：阈值 70 %，时钟 150 MHz，总线 GPIO，偏移 0x2602，电流 572 mA，电压 2.7 V。核对 zflt01：温度 55 °C，重试 1 次，超时 410 ms，步长 31 B，接口 UART，掩码 0x2922。
 
 ## 关联阅读（slpoiu）
 
-- R06 基础页：[r06-022-log-redaction.md](r06-022-log-redaction.md)
-- 同模块 R06 关联页（D07-new-003）：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
+- 基础页：[r06-022-log-redaction.md](r06-022-log-redaction.md)
+- 同模块关联页（D07-new-003）：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（slpoiu）
 
-记录 zflt01：频率 672 kHz；电压 3.2 V；样本 22 组；温度 59 °C。 对照 zflt01：超时 591 ms，样本 58 份，偏移 0x5835，功率 656 mW，频率 258 kHz。 对照 zflt01：电流 415 mA，频率 351 kHz，步长 53 B，总线 DMA，样本 89 组，接口 SPI。 基线 zflt01：总线 DMA，频率 503 kHz，校验 0x9725，样本 43 条，掩码 0x8203，超时 231 ms。 提醒 zflt01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「日志脱敏」记录不符以官方最新页面为准。 核对 zflt01：记录 D07-deepen-022 的主题为「日志脱敏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+记录 zflt01：频率 672 kHz；电压 3.2 V；样本 22 组；温度 59 °C。对照 zflt01：超时 591 ms，样本 58 份，偏移 0x5835，功率 656 mW，频率 258 kHz。对照 zflt01：电流 415 mA，频率 351 kHz，步长 53 B，总线 DMA，样本 89 组，接口 SPI。基线 zflt01：总线 DMA，频率 503 kHz，校验 0x9725，样本 43 条，掩码 0x8203，超时 231 ms。提醒 zflt01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「日志脱敏」记录不符以官方最新页面为准。核对 zflt01：记录 D07-deepen-022 的主题为「日志脱敏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：OTA 签名与回滚—— 失败案例、复现验证与清单](./r06-deepen-021-ota-rollback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：数值溢出与单位—— 失败案例、复现验证与清单](./r06-deepen-023-numeric-overflow.md)

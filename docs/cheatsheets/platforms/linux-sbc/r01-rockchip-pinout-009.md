@@ -1,15 +1,13 @@
 ---
-title: "RK3568/RK3566/RK3588 引脚映射速查表：PWM0–PWMx（Radxa Rock 3A (RK3568) · R01-009）"
-description: "RK3568/RK3566/RK3588 引脚映射速查表：PWM0–PWMx；适用 Radxa Rock 3A (RK3568) 与 Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 引脚映射速查表：PWM0–PWMx（Radxa Rock 3A (RK3568)）"
+description: "RK3568/RK3566/RK3588 引脚映射速查表：PWM0–PWMx；适用 Radxa Rock 3A (RK3568) 与 Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / Radxa Rock 3A (RK3568) / Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool"
@@ -20,9 +18,9 @@ sources:
   - "RK3568/RK3566/RK3588 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# RK3568/RK3566/RK3588 引脚映射速查表：PWM0–PWMx（Radxa Rock 3A (RK3568) · R01-009）
+# RK3568/RK3566/RK3588 引脚映射速查表：PWM0–PWMx（Radxa Rock 3A (RK3568)）
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表型号：Radxa Rock 3A (RK3568)）｜ **SDK/工具链**：Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表型号：Radxa Rock 3A (RK3568)）｜ **SDK/工具链**：Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 6. **电源与去耦（RK3568/RK3566/RK3588）** 支持 VDD/GND/VDDA/IO 电压域与去耦；边界条件：GPIO 3.3V 逻辑（非 5V 容忍）；板载 40-pin 排针按板卡原理图；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **下载与调试接口（RK3568/RK3566/RK3588）**：复用/功能为 Maskrom / eMMC / SD / 串口 debug UART2 1500000 8N1；电气与使用约束：记录 RK3568/RK3566/RK3588 下载/调试引脚、电平与工具链（Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdevel）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **电源与复位**（12V DC / USB-C PD（按板卡）；RESET/Recovery 按键）：供电不足会导致掉盘/重启；RK3588 峰值电流大，使用足额电源/PD；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **UART3 / UART5** 支持 扩展串口（GPIO 复用，按 dts）；边界条件：启用 uart3/uart5 节点与 pinctrl；3.3V TTL；与调试串口 UART2 区分；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **UART3 / UART5** 支持扩展串口（GPIO 复用，按 dts）；边界条件：启用 uart3/uart5 节点与 pinctrl；3.3V TTL；与调试串口 UART2 区分；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **PWM1–PWMx**：复用/功能为 PWM 通道（RK3568 多路 PWM，按 dts 映射）；电气与使用约束：需启用 pwm 节点与 pinctrl；sysfs/PWM cdev 接口按内核版本；占空比单位 ns。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **GPIO3_A0–GPIO3_D7**（GPIO 组 3（bank3，外设/电源控制按板卡））：不同板卡引出不同；40-pin 排针引脚用 `gpiofind` 或设备树 label 查；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **低功耗/唤醒（RK3568/RK3566/RK3588）** 支持 GPIO 3.3V 逻辑（非 5V 容忍）；板载 40-pin 排针按板卡原理图；边界条件：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 引脚与总线排查片段（R01）
+# RK3568/RK3566/RK3588 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -83,7 +81,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 迁移提示
 
-- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「PWM0–PWMx」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「PWM0–PWMx」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「PWM0–PWMx」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rockchip-pinout-004](./r01-rockchip-pinout-004.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：UART3 / UART5（Firef](./r01-rockchip-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：低功耗/唤醒（RK3568/RK356](./r01-rockchip-pinout-010.md)

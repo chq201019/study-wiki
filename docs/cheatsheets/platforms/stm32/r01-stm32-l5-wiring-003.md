@@ -1,15 +1,13 @@
 ---
-title: "STM32L5 模块接线速查表：L298N / TB6612 电机驱动（Nucleo-L552ZE-Q · R01-003）"
-description: "STM32L5 模块接线速查表：L298N / TB6612 电机驱动；适用 Nucleo-L552ZE-Q 与 STM32CubeL5 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L5 模块接线速查表：L298N / TB6612 电机驱动（Nucleo-L552ZE-Q）"
+description: "STM32L5 模块接线速查表：L298N / TB6612 电机驱动；适用 Nucleo-L552ZE-Q 与 STM32CubeL5 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L5 / Nucleo-L552ZE-Q / STM32CubeL5 v1.6.0 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L5 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32L5 模块接线速查表：L298N / TB6612 电机驱动（Nucleo-L552ZE-Q · R01-003）
+# STM32L5 模块接线速查表：L298N / TB6612 电机驱动（Nucleo-L552ZE-Q）
 
-> **适用型号/版本**：STM32L5（代表型号：Nucleo-L552ZE-Q）｜ **SDK/工具链**：STM32CubeL5 v1.6.0 / HAL v1.6.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L5（代表型号：Nucleo-L552ZE-Q）｜ **SDK/工具链**：STM32CubeL5 v1.6.0 / HAL v1.6.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+1. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 2. **ST7789 SPI TFT** 接线：VCC→3V3，GND→GND，SCL→PA5（SPI1_SCK），SDA→PA7（SPI1_MOSI），CS→PA4（SPI1_NSS），DC/RST→GPIO，BL→3V3/PWM；电平/上拉/供电约束：3.3V 逻辑；背光独立限流/PWM；注意：SPI 时钟与 DMA 配置；不同分辨率初始化序列不同；中文字库占 Flash；上电前用万用表核对 VCC-GND 不短路。
 3. **SG90/MG996R 舵机** — 5V 独立电源→红线，GND→棕线，信号→定时器 PWM GPIO；边界条件：堵转电流大，独立 5V 供电共地；信号 3.3V PWM；易错点：TIM PWM 50Hz；注意定时器通道与引脚 AF 映射；电源跌落复位；首次接线先只接电源与地，确认无发热再接入信号线。
 4. **MAX485 RS485**：推荐接线 VCC→5V/3.3V（按型号），GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电气要求：MAX485 5V 逻辑，STM32 3.3V 需电平转换或 MAX3485；差分 A/B 双绞线；施工提示：DE/RE 切换时序；120Ω 终端；总线偏置/共地。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L5 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L5 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-l5-wiring-002](./r01-stm32-l5-wiring-002.md)
+
+---
+
+**上一篇**：[STM32L5 模块接线速查表：继电器模块（STM32L562QEI6）](./r01-stm32-l5-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32MP1 API 对照速查表：USB CDC/设备（STM32MP157DAA1 · R](./r01-stm32-mp1-api-001.md)

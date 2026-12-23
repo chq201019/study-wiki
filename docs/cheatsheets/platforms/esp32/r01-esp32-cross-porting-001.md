@@ -1,15 +1,13 @@
 ---
-title: "ESP32 家族跨型号 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-001）"
-description: "ESP32 家族跨型号 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 家族跨型号移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）"
+description: "ESP32 家族跨型号移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 家族跨型号 / ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 / ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ESP32 家族跨型号 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-001）
+# ESP32 家族跨型号移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）
 
-> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ idf.py save-defconfig && idf.py menuconfig
 
 ## 使用与核验建议
 
-本表用于 ESP32 家族跨型号 的「从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射」核对：先确认供电/共地与 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于 ESP32 家族跨型号的「从 ESP32-S3 迁到 ESP32-C6：GPIO 与引脚映射」核对：先确认供电/共地与 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：**引脚/排针映射**：源（ESP32-S3）源 ESP32-S3 代表引脚：GPIO0、GPIO1、GPIO2；目标（ESP32-C6）目标 ESP32-C6 代表引脚：GPIO0、GPIO1、GPIO2；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 ESP32-S3 迁到 ESP32-C6）
 
@@ -109,3 +107,7 @@ idf.py save-defconfig && idf.py menuconfig
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-esp32-cross-porting-002](./r01-esp32-cross-porting-002.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号引脚映射速查表：串口/总线默认引脚（ESP32 家族跨型号）（ESP32](./r01-esp32-cross-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号移植/验证速查表：从 ESP32 classic 迁到 RP2040：时](./r01-esp32-cross-porting-002.md)

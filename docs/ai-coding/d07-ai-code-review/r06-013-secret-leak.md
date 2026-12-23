@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：密钥与日志泄露"
-description: "密钥与日志泄露：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "secret"]
+description: "密钥与日志泄露：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "secret"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：密钥与日志泄露
 
-对照 wgeh32：校验 0xEE6C；总线 SPI；超时 402 ms；掩码 0x837F。 示例 wgeh32：接口 CAN，功率 348 mW，步长 17 B，超时 488 ms，校验 0x1F1D，总线 UART；主题 密钥与日志泄露。 配置 wgeh32：样本 52 组；步长 40 B；电压 1.8 V；电流 720 mA。
+对照 wgeh32：校验 0xEE6C；总线 SPI；超时 402 ms；掩码 0x837F。示例 wgeh32：接口 CAN，功率 348 mW，步长 17 B，超时 488 ms，校验 0x1F1D，总线 UART；主题密钥与日志泄露。配置 wgeh32：样本 52 组；步长 40 B；电压 1.8 V；电流 720 mA。
 
 ## 适用范围与核验口径（aioyga）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 wgeh32：时钟 59 MHz、样本 72 条、校验 0x1F98、重试 3 轮、电流 481 mA、接口 ADC。 示例 wgeh32：总线 UART，掩码 0xFB39，样本 28 条，频率 645 kHz。 核对 wgeh32：电流 570 mA；重试 5 次；偏移 0x4EC7；功率 457 mW；频率 739 kHz。
+口径 wgeh32：时钟 59 MHz、样本 72 条、校验 0x1F98、重试 3 轮、电流 481 mA、接口 ADC。示例 wgeh32：总线 UART，掩码 0xFB39，样本 28 条，频率 645 kHz。核对 wgeh32：电流 570 mA；重试 5 次；偏移 0x4EC7；功率 457 mW；频率 739 kHz。
 
 ## 核心要点（8 条）（aioyga）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-013） |
 | `git diff --unified=0 -- src/ \| head -101` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-013） |
 
-复核 wgeh32：重试 3 次，功率 255 mW，超时 501 ms，电压 2.6 V，掩码 0x3DB6。 对照 wgeh32：时钟 233 MHz；温度 37 °C；步长 32 B；掩码 0x837F。 基线 wgeh32：掩码 0xCF3A，功率 143 mW，频率 720 kHz，阈值 83 %，超时 428 ms。
+复核 wgeh32：重试 3 次，功率 255 mW，超时 501 ms，电压 2.6 V，掩码 0x3DB6。对照 wgeh32：时钟 233 MHz；温度 37 °C；步长 32 B；掩码 0x837F。基线 wgeh32：掩码 0xCF3A，功率 143 mW，频率 720 kHz，阈值 83 %，超时 428 ms。
 
 ```python
 # 主题：密钥与日志泄露（D07-new-013）
@@ -139,27 +138,31 @@ def test_review_secret_leak(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0FA / 120 MHz / 260 ms / 3.2 V / 72% / 314 KB / R06-D07 / E0532 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0FA / 120 MHz / 260 ms / 3.2 V / 72% / 314 KB / E0532 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aioyga）
 
-示例 wgeh32：偏移 0x4B42，温度 64 °C，重试 1 次，步长 15 KB，样本 15 组，超时 381 ms。 示例 wgeh32：时钟 56 MHz，样本 28 份，偏移 0x4EC7，掩码 0x837F。 对照 wgeh32：校验 0xEE6C、样本 58 份、阈值 76 %、重试 1 次、超时 428 ms；命令 git diff --unified=0。
+示例 wgeh32：偏移 0x4B42，温度 64 °C，重试 1 次，步长 15 KB，样本 15 组，超时 381 ms。示例 wgeh32：时钟 56 MHz，样本 28 份，偏移 0x4EC7，掩码 0x837F。对照 wgeh32：校验 0xEE6C、样本 58 份、阈值 76 %、重试 1 次、超时 428 ms；命令 git diff --unified=0。
 
-复核 wgeh32：重试 4 轮，电流 341 mA，校验 0x1F98，温度 60 °C，阈值 61 %。 跟踪 wgeh32：重试 3 次；偏移 0xBBE9；步长 64 B；阈值 61 %；校验 0x1F1D。 验收 wgeh32：总线 I2C、电流 315 mA、电压 3.6 V、超时 587 ms、接口 DMA、温度 95 °C。
+复核 wgeh32：重试 4 轮，电流 341 mA，校验 0x1F98，温度 60 °C，阈值 61 %。跟踪 wgeh32：重试 3 次；偏移 0xBBE9；步长 64 B；阈值 61 %；校验 0x1F1D。验收 wgeh32：总线 I2C、电流 315 mA、电压 3.6 V、超时 587 ms、接口 DMA、温度 95 °C。
 
-跟踪 wgeh32：偏移 0x4B42；校验 0x506E；时钟 68 MHz；接口 I2C。 记录 wgeh32：功率 500 mW；校验 0x506E；偏移 0x4EC7；接口 DMA；时钟 26 MHz。 口径 wgeh32：时钟 205 MHz、接口 GPIO、频率 297 kHz、样本 88 条。 验收 wgeh32：时钟 206 MHz、掩码 0xFB39、温度 77 °C、频率 728 kHz。 复核 wgeh32：总线 GPIO；电流 415 mA；电压 3.4 V；校验 0xD795；样本 54 条。
+跟踪 wgeh32：偏移 0x4B42；校验 0x506E；时钟 68 MHz；接口 I2C。记录 wgeh32：功率 500 mW；校验 0x506E；偏移 0x4EC7；接口 DMA；时钟 26 MHz。口径 wgeh32：时钟 205 MHz、接口 GPIO、频率 297 kHz、样本 88 条。验收 wgeh32：时钟 206 MHz、掩码 0xFB39、温度 77 °C、频率 728 kHz。复核 wgeh32：总线 GPIO；电流 415 mA；电压 3.4 V；校验 0xD795；样本 54 条。
 
 ## 关联阅读（aioyga）
 
-- R06 配套深化页：[r06-deepen-013-secret-leak.md](r06-deepen-013-secret-leak.md)
-- 同模块 R06 关联页（D07-new-023）：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
+- 配套深化页：[r06-deepen-013-secret-leak.md](r06-deepen-013-secret-leak.md)
+- 同模块关联页（D07-new-023）：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aioyga）
 
-对照 wgeh32：重试 2 轮，阈值 80 %，时钟 151 MHz，温度 83 °C，电压 1.9 V。 验收 wgeh32：超时 129 ms；样本 74 组；电压 3.2 V；频率 658 kHz。 复核 wgeh32：阈值 68 %，时钟 198 MHz，功率 89 mW，接口 PWM，电压 3.6 V。 核对 wgeh32：总线 GPIO，样本 98 组，阈值 89 %，电压 2.0 V。 提醒 wgeh32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥与日志泄露」记录不符以官方最新页面为准。 核对 wgeh32：记录 D07-new-013 的主题为「密钥与日志泄露」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+对照 wgeh32：重试 2 轮，阈值 80 %，时钟 151 MHz，温度 83 °C，电压 1.9 V。验收 wgeh32：超时 129 ms；样本 74 组；电压 3.2 V；频率 658 kHz。复核 wgeh32：阈值 68 %，时钟 198 MHz，功率 89 mW，接口 PWM，电压 3.6 V。核对 wgeh32：总线 GPIO，样本 98 组，阈值 89 %，电压 2.0 V。提醒 wgeh32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥与日志泄露」记录不符以官方最新页面为准。核对 wgeh32：记录 D07-new-013 的主题为「密钥与日志泄露」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：仓库提示注入](./r06-012-prompt-injection-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：依赖混淆与供应链](./r06-014-dependency-confusion.md)

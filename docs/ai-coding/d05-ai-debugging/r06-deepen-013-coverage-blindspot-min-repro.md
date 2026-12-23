@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：覆盖率盲区定位 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "覆盖率盲区定位 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "coverage-blindspot", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：覆盖率盲区定位的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "覆盖率盲区定位 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "coverage-blindspot", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-013-coverage-blindspot-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：覆盖率盲区定位 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：覆盖率盲区定位的最小复现已观测证据—— 失败案例、复现验证与清单
 
-记录 xdtt75：功率 346 mW，阈值 84 %，电压 3.3 V，总线 ADC，温度 23 °C。 归档 xdtt75：温度 88 °C，时钟 104 MHz，电流 664 mA，总线 GPIO，超时 125 ms，样本 49 组；主题 覆盖率盲区定位 · 最小复现已观测证据。 对照 xdtt75：频率 426 kHz、校验 0x3410、功率 619 mW、电流 310 mA。
+记录 xdtt75：功率 346 mW，阈值 84 %，电压 3.3 V，总线 ADC，温度 23 °C。归档 xdtt75：温度 88 °C，时钟 104 MHz，电流 664 mA，总线 GPIO，超时 125 ms，样本 49 组；主题覆盖率盲区定位 · 最小复现已观测证据。对照 xdtt75：频率 426 kHz、校验 0x3410、功率 619 mW、电流 310 mA。
 
 ## 适用范围与核验口径（jpguat）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 xdtt75：接口 UART；样本 33 条；总线 DMA；时钟 95 MHz。 基线 xdtt75：时钟 161 MHz；电压 2.0 V；功率 241 mW；掩码 0xB684；接口 PWM。 基线 xdtt75：功率 486 mW；总线 ADC；校验 0x1CDD；掩码 0xB684。
+配置 xdtt75：接口 UART；样本 33 条；总线 DMA；时钟 95 MHz。基线 xdtt75：时钟 161 MHz；电压 2.0 V；功率 241 mW；掩码 0xB684；接口 PWM。基线 xdtt75：功率 486 mW；总线 ADC；校验 0x1CDD；掩码 0xB684。
 
 ## 核心要点（8 条）（jpguat）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-013） |
 | `pytest -q -k coverage_blindspot_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-013） |
 
-复核 xdtt75：校验 0x1C5E，温度 50 °C，偏移 0x6DCF，总线 GPIO，掩码 0x6311，时钟 143 MHz。 跟踪 xdtt75：时钟 195 MHz；阈值 81 %；偏移 0x6DCF；样本 87 份；接口 CAN；校验 0xA01D。 示例 xdtt75：校验 0x1C5E、总线 SPI、接口 CAN、样本 30 条、温度 26 °C、频率 423 kHz。
+复核 xdtt75：校验 0x1C5E，温度 50 °C，偏移 0x6DCF，总线 GPIO，掩码 0x6311，时钟 143 MHz。跟踪 xdtt75：时钟 195 MHz；阈值 81 %；偏移 0x6DCF；样本 87 份；接口 CAN；校验 0xA01D。示例 xdtt75：校验 0x1C5E、总线 SPI、接口 CAN、样本 30 条、温度 26 °C、频率 423 kHz。
 
 ```python
 # 主题：覆盖率盲区定位 · 最小复现已观测证据（D05-deepen-013）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040E2 / 48 MHz / 236 ms / 3.1 V / 83% / 290 KB / R06-D05 / E01033 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040E2 / 48 MHz / 236 ms / 3.1 V / 83% / 290 KB / E01033 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jpguat）
 
-配置 xdtt75：阈值 63 %；电压 2.2 V；电流 374 mA；频率 796 kHz；功率 839 mW。 复核 xdtt75：偏移 0xEB8E，阈值 75 %，总线 SPI，步长 4 B，样本 90 条，电压 2.6 V。 示例 xdtt75：时钟 118 MHz，接口 GPIO，重试 6 轮，功率 289 mW；命令 pytest -q -x --tb=short。
+配置 xdtt75：阈值 63 %；电压 2.2 V；电流 374 mA；频率 796 kHz；功率 839 mW。复核 xdtt75：偏移 0xEB8E，阈值 75 %，总线 SPI，步长 4 B，样本 90 条，电压 2.6 V。示例 xdtt75：时钟 118 MHz，接口 GPIO，重试 6 轮，功率 289 mW；命令 pytest -q -x --tb=short。
 
-跟踪 xdtt75：电压 2.3 V，阈值 86 %，重试 3 次，偏移 0xC63B。 核对 xdtt75：功率 669 mW、总线 SPI、频率 113 kHz、校验 0x6BBB、重试 5 次、掩码 0xC46D。 跟踪 xdtt75：电压 3.2 V；总线 GPIO；阈值 95 %；掩码 0xB684。
+跟踪 xdtt75：电压 2.3 V，阈值 86 %，重试 3 次，偏移 0xC63B。核对 xdtt75：功率 669 mW、总线 SPI、频率 113 kHz、校验 0x6BBB、重试 5 次、掩码 0xC46D。跟踪 xdtt75：电压 3.2 V；总线 GPIO；阈值 95 %；掩码 0xB684。
 
-示例 xdtt75：电流 827 mA，超时 165 ms，校验 0x1CDD，偏移 0xC63B，时钟 226 MHz。 跟踪 xdtt75：功率 163 mW、电流 882 mA、超时 129 ms、时钟 218 MHz、掩码 0x6311。 核对 xdtt75：时钟 234 MHz，温度 79 °C，掩码 0xFFFD，电压 2.2 V。 记录 xdtt75：时钟 212 MHz；重试 2 轮；电压 3.1 V；阈值 88 %；校验 0xAA27。 归档 xdtt75：电压 3.1 V；温度 32 °C；时钟 103 MHz；步长 30 KB。
+示例 xdtt75：电流 827 mA，超时 165 ms，校验 0x1CDD，偏移 0xC63B，时钟 226 MHz。跟踪 xdtt75：功率 163 mW、电流 882 mA、超时 129 ms、时钟 218 MHz、掩码 0x6311。核对 xdtt75：时钟 234 MHz，温度 79 °C，掩码 0xFFFD，电压 2.2 V。记录 xdtt75：时钟 212 MHz；重试 2 轮；电压 3.1 V；阈值 88 %；校验 0xAA27。归档 xdtt75：电压 3.1 V；温度 32 °C；时钟 103 MHz；步长 30 KB。
 
 ## 关联阅读（jpguat）
 
-- R06 基础页：[r06-013-coverage-blindspot-min-repro.md](r06-013-coverage-blindspot-min-repro.md)
-- 同模块 R06 关联页（D05-new-028）：[r06-028-ci-env-diff-min-repro.md](r06-028-ci-env-diff-min-repro.md)
+- 基础页：[r06-013-coverage-blindspot-min-repro.md](r06-013-coverage-blindspot-min-repro.md)
+- 同模块关联页（D05-new-028）：[r06-028-ci-env-diff-min-repro.md](r06-028-ci-env-diff-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jpguat）
 
-复核 xdtt75：接口 ADC、样本 81 份、时钟 73 MHz、掩码 0xB684、阈值 85 %。 跟踪 xdtt75：总线 GPIO；掩码 0x2328；步长 11 B；时钟 45 MHz；电压 2.3 V。 对照 xdtt75：频率 787 kHz；步长 23 KB；接口 SPI；功率 342 mW。 核对 xdtt75：偏移 0xEB8E、样本 61 条、接口 GPIO、电压 3.6 V。 提醒 xdtt75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 xdtt75：记录 D05-deepen-013 的主题为「覆盖率盲区定位 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 xdtt75：接口 ADC、样本 81 份、时钟 73 MHz、掩码 0xB684、阈值 85 %。跟踪 xdtt75：总线 GPIO；掩码 0x2328；步长 11 B；时钟 45 MHz；电压 2.3 V。对照 xdtt75：频率 787 kHz；步长 23 KB；接口 SPI；功率 342 mW。核对 xdtt75：偏移 0xEB8E、样本 61 条、接口 GPIO、电压 3.6 V。提醒 xdtt75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 xdtt75：记录 D05-deepen-013 的主题为「覆盖率盲区定位 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：变异体存活分析的调试上下文打包与修复验证—— 失败案例、复现验证与](./r06-deepen-012-mutation-survivor-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-014-coverage-blindspot-hypothesis-bisect.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：行为保持重构规格的需求追踪矩阵"
-description: "行为保持重构规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "behavior-refactor", "trace-matrix"]
+title: " 规格驱动：行为保持重构规格的需求追踪矩阵"
+description: "行为保持重构规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：行为保持重构规格的需求追踪矩阵
+# 规格驱动：行为保持重构规格的需求追踪矩阵
 
-盘点 xvpc21 复跑 数据手册引用 检查，输出 偏移 0x0571，同时阈值 58 %，漏报率 0 % | 分辨率 x640、地址 0x20008D60；深度 3 层。 审查 xvpc21 对 输入边界 设置阈值并记录 掩码 0x06D8，同时电压 33.3 V、端口 :3000，同时超时 212 ms。 盘点 xvpc21 对 输入边界 设置阈值并记录 误报率 17 %；芯片 ATmega328P 16 MHz，同时功率 914 mW，温度 81 °C，电压 31.0 V，版本 v2.6.5。
+盘点 xvpc21 复跑数据手册引用检查，输出偏移 0x0571，同时阈值 58 %，漏报率 0 % | 分辨率 x640、地址 0x20008D60；深度 3 层。审查 xvpc21 对输入边界设置阈值并记录掩码 0x06D8，同时电压 33.3 V、端口 :3000，同时超时 212 ms。盘点 xvpc21 对输入边界设置阈值并记录误报率 17 %；芯片 ATmega328P 16 MHz，同时功率 914 mW，温度 81 °C，电压 31.0 V，版本 v2.6.5。
 
 ## 适用范围与核验口径（xvpc21）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 xvpc21 对照 证据归档 与 MUST 条目，固化 掩码 0xBA04，误报率 15 %，重试 2 次；并端口 /dev/ttyACM0 | 电流 1833 mA，同时超时 1424 ms。 口径 xvpc21 提示：「行为保持重构规格 · 需求追踪矩阵」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N010）。 针对「行为保持重构规格 · 需求追踪矩阵」复核 证据归档：标注 xvpc21 给出 漏报率 4 %，且校验 0x286E、帧率 15 fps；总线 ADC、队列 19 项，覆盖率 67 %，同时偏移 0x0C63。
+拆解 xvpc21 对照证据归档与 MUST 条目，固化掩码 0xBA04，误报率 15 %，重试 2 次；并端口 /dev/ttyACM0 | 电流 1833 mA，同时超时 1424 ms。口径 xvpc21 提示：「行为保持重构规格 · 需求追踪矩阵」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N010）。针对「行为保持重构规格 · 需求追踪矩阵」复核证据归档：标注 xvpc21 给出漏报率 4 %，且校验 0x286E、帧率 15 fps；总线 ADC、队列 19 项，覆盖率 67 %，同时偏移 0x0C63。
 
 ## 核心要点（8 条）（xvpc21）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N010） |
 | `pytest -q -k behavior_refactor_trace_matrix --junitxml=reports/behavior-refactor-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N010） |
 
-演练 xvpc21 复跑 PRD 验收标准 检查，输出 偏移 0x052D；另依赖 19 个 / 掩码 0x93D7，且用例 80 个，线程 float32、误报率 1 %。 对照 xvpc21 在测试断言审查中记录 电流 567 mA、深度 12 级，漏报率 9 % | 校验 0x0C37，且样本 554 份 / 帧率 94 fps。 针对「行为保持重构规格 · 需求追踪矩阵」复核 权限范围：采样 xvpc21 给出 阈值 80 %；温度 75 °C；另步长 2300 byte；另帧率 36 fps，同时依赖 27 项。
+演练 xvpc21 复跑 PRD 验收标准检查，输出偏移 0x052D；另依赖 19 个 / 掩码 0x93D7，且用例 80 个，线程 float32、误报率 1 %。对照 xvpc21 在测试断言审查中记录电流 567 mA、深度 12 级，漏报率 9 % | 校验 0x0C37，且样本 554 份 / 帧率 94 fps。针对「行为保持重构规格 · 需求追踪矩阵」复核权限范围：采样 xvpc21 给出阈值 80 %；温度 75 °C；另步长 2300 byte；另帧率 36 fps，同时依赖 27 项。
 
 ```markdown
 # 需求追踪矩阵（D03-N010）
@@ -138,22 +137,22 @@ def test_acceptance_behavior_refactor_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E0F2 / 128 MHz / 252 ms / 3.3 V / 68% / 306 KB / 48 kHz / 16 bit / R08-D03 / E0388 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E0F2 / 128 MHz / 252 ms / 3.3 V / 68% / 306 KB / 48 kHz / 16 bit / E0388 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xvpc21）
 
-样例 xvpc21 检查时采样 依赖 17 个 / 步长 809 B；分辨率 x800 | 行号 224 L；并电压 6.2 V；采样率 88 Hz，关联项 回滚步骤。 标注 xvpc21 复跑 Gherkin 场景 检查，输出 行号 170 L，电流 1512 mA；总线 SPI，且校验 0x67AC，覆盖率 67 %；版本 v2.4.2；漏报率 0 %。 核对 D03-N010 xvpc21 的 权限范围 结论：分辨率 x640，同时误报率 3 % / 温度 67 °C；并发 15 任务，超时 328 ms | 种子 42859。
+样例 xvpc21 检查时采样依赖 17 个 / 步长 809 B；分辨率 x800 | 行号 224 L；并电压 6.2 V；采样率 88 Hz，关联项回滚步骤。标注 xvpc21 复跑 Gherkin 场景检查，输出行号 170 L，电流 1512 mA；总线 SPI，且校验 0x67AC，覆盖率 67 %；版本 v2.4.2；漏报率 0 %。核对 D03-N010 xvpc21 的权限范围结论：分辨率 x640，同时误报率 3 % / 温度 67 °C；并发 15 任务，超时 328 ms | 种子 42859。
 
-留档 xvpc21 对照 权限范围 与 回滚方案，固化 种子 6921；另重试 9 次、线程 float32、掩码 0x4F08；另端口 :3000；另用例 55 个 / 采样率 163 Hz。 拆解 xvpc21 锁定 总线 GPIO、依赖 10 项，采样率 85 kHz，掩码 0xCC1B 并回写 并发共享状态。 固化 xvpc21 检查时采样 版本 v1.9.8，缓冲 347 byte；另掩码 0xB5AB、校验 0xD284；覆盖率 82 %、端口 /dev/ttyUSB0；芯片 RP2040 133 MHz，关联项 错误路径。
+留档 xvpc21 对照权限范围与回滚方案，固化种子 6921；另重试 9 次、线程 float32、掩码 0x4F08；另端口 :3000；另用例 55 个 / 采样率 163 Hz。拆解 xvpc21 锁定总线 GPIO、依赖 10 项，采样率 85 kHz，掩码 0xCC1B 并回写并发共享状态。固化 xvpc21 检查时采样版本 v1.9.8，缓冲 347 byte；另掩码 0xB5AB、校验 0xD284；覆盖率 82 %、端口 /dev/ttyUSB0；芯片 RP2040 133 MHz，关联项错误路径。
 
-盘点 xvpc21 对「行为保持重构规格 · 需求追踪矩阵」做 日志字段 抽检：帧率 84 fps，同时采样率 165 kHz，分辨率 x240 / 队列 35 项。 固化 xvpc21 围绕 回滚步骤 与 契约校验 核对：温度 33 °C，总线 CSI；并样本 466 份；队列 22 项、步长 1962 byte，偏移 0x0D1F。
+盘点 xvpc21 对「行为保持重构规格 · 需求追踪矩阵」做日志字段抽检：帧率 84 fps，同时采样率 165 kHz，分辨率 x240 / 队列 35 项。固化 xvpc21 围绕回滚步骤与契约校验核对：温度 33 °C，总线 CSI；并样本 466 份；队列 22 项、步长 1962 byte，偏移 0x0D1F。
 
 - 主题「行为保持重构规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-N010，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 31 条（D03-N010 / 样本 81 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 31 条、阈值 67% 与超时 970 ms，所有数字仅用于复算基线（D03-N010 / 样本 98 / 阈值 70% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ def test_acceptance_behavior_refactor_trace_matrix(device):
 
 ## 关联阅读（xvpc21）
 
-- R08 配套深化页：[r08-deepen-010-behavior-refactor-trace-matrix.md](r08-deepen-010-behavior-refactor-trace-matrix.md)
-- 同模块 R08 关联页（D03-N005）：[r08-005-api-migration-trace-matrix.md](r08-005-api-migration-trace-matrix.md)
+- 配套深化页：[r08-deepen-010-behavior-refactor-trace-matrix.md](r08-deepen-010-behavior-refactor-trace-matrix.md)
+- 同模块关联页（D03-N005）：[r08-005-api-migration-trace-matrix.md](r08-005-api-migration-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xvpc21）
@@ -173,3 +172,7 @@ def test_acceptance_behavior_refactor_trace_matrix(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：行为保持重构规格的Given-When-Then 验收](./r08-009-behavior-refactor-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：显示音频驱动接口规格的PRD 与验收标准](./r08-011-media-interface-prd.md)

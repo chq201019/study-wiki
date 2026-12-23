@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 模块接线速查表：HX711 称重模块（ESP32-WROVER-E · R01-002）"
-description: "ESP32 classic 模块接线速查表：HX711 称重模块；适用 ESP32-WROVER-E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 模块接线速查表：HX711 称重模块（ESP32-WROVER-E）"
+description: "ESP32 classic 模块接线速查表：HX711 称重模块；适用 ESP32-WROVER-E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-WROVER-E / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 classic 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# ESP32 classic 模块接线速查表：HX711 称重模块（ESP32-WROVER-E · R01-002）
+# ESP32 classic 模块接线速查表：HX711 称重模块（ESP32-WROVER-E）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROVER-E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROVER-E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **GPS NEO-6M/GPS 模块**：推荐接线 VCC→3.3/5V（按模块），GND→GND，TX→RX 引脚，RX→TX 引脚；PPS→GPIO（可选）；电气要求：3.3V TTL UART（模块带 LDO 时 VCC 5V，但 TX/RX 常为 3.3V）；有源天线供电；施工提示：室内无定位；波特率默认 9600/38400；UART 交叉连接；PPS 精度。
 5. **ST7789 1.3/1.54寸 SPI TFT** 接线：VCC→3V3，GND→GND，SCL→GPIO18，SDA→GPIO23，CS→GPIO5，DC→GPIO，RST→GPIO，BL→3V3（或 PWM）；电平/上拉/供电约束：3.3V 逻辑；背光电流大，建议 MOSFET/PWM 控制；注意：不同模块引脚命名不同（SDA/SCL 实为 MOSI/SCK）；初始化序列需匹配分辨率；上电前用万用表核对 VCC-GND 不短路。
 6. **MAX485 RS485 模块** — VCC→5V（或 3.3V 按芯片），GND→GND，DI→TXD，RO→RXD，DE/RE→GPIO（或并联控制）；边界条件：3.3V MCU 接 5V MAX485 需电平转换或选 MAX3485（3.3V）；差分 A/B 双绞线；易错点：总线两端 120Ω 终端；空闲偏置电阻；DE/RE 切换时序；长线浪涌防护；首次接线先只接电源与地，确认无发热再接入信号线。
-7. **SG90/MG996R 舵机**：推荐接线 电源红线→5V（独立电源），棕线→GND（共地），橙线→GPIO PWM；电气要求：堵转电流可达 500mA–2A，必须独立 5V 供电，不能从板载 3V3 取电；施工提示：控制信号 50Hz，脉宽 1–2ms；电源跌落会引起 MCU 复位；加减速/限位保护。
+7. **SG90/MG996R 舵机**：推荐接线电源红线→5V（独立电源），棕线→GND（共地），橙线→GPIO PWM；电气要求：堵转电流可达 500mA–2A，必须独立 5V 供电，不能从板载 3V3 取电；施工提示：控制信号 50Hz，脉宽 1–2ms；电源跌落会引起 MCU 复位；加减速/限位保护。
 8. **BME280/BMP280 温湿度气压** 接线：VCC→3V3，GND→GND，SDA→GPIO21，SCL→GPIO22；电平/上拉/供电约束：3.3V；I2C 上拉 4.7kΩ；BMP280 地址 0x76/0x77，BME280 同；注意：5V 模块多数板载 LDO，但逻辑电平仍可能 5V，需确认 SDA/SCL 电平；上电前用万用表核对 VCC-GND 不短路。
 9. **I2C OLED SSD1306 0.96寸** — VCC→3V3，GND→GND，SDA→GPIO21，SCL→GPIO22；边界条件：3.3V 供电；I2C 上拉 4.7kΩ；默认地址 0x3C（部分 0x3D）；易错点：长排线易花屏；初始化需发送电荷泵命令；用 `i2c` 扫描确认地址；首次接线先只接电源与地，确认无发热再接入信号线。
 10. **ADS1115 16-bit ADC**：推荐接线 VCC→3V3，GND→GND，SDA→GPIO21，SCL→GPIO22；A0–A3 输入；电气要求：输入电压 0–VDD（不可超 3.3V）；I2C 地址 0x48–0x4B；PGA 增益配置；施工提示：高阻信号加缓冲；单端/差分接法；参考电压与量程换算。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-esp32-classic-wiring-007](./r01-esp32-classic-wiring-007.md)
+
+---
+
+**上一篇**：[ESP32 classic 模块接线速查表：ILI9341 2.4/2.8寸 SPI TFT（E](./r01-esp32-classic-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 模块接线速查表：IR 接收头 TSOP38238（ESP32-Dev](./r01-esp32-classic-wiring-003.md)

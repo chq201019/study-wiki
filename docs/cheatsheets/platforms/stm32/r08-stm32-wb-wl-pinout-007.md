@@ -1,6 +1,6 @@
 ---
-title: "STM32WB 引脚映射速查表：I2S 位深与帧格式（STM32WB55CGU6 · R08-007）"
-description: "STM32WB 引脚映射速查表：I2S 位深与帧格式；适用 STM32WB55CGU6 与 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "STM32WB 引脚映射速查表：I2S 位深与帧格式（STM32WB55CGU6）"
+description: "STM32WB 引脚映射速查表：I2S 位深与帧格式；适用 STM32WB55CGU6 与 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
@@ -8,7 +8,6 @@ tags:
   - "series/stm32-wb-wl"
   - "i2s-audio"
   - "topic/i2s-audio"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -19,7 +18,6 @@ category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-wb-wl"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "STM32WB / STM32WB55CGU6 / STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）"
@@ -30,51 +28,51 @@ sources:
   - "STM32WB 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
 ---
 
-# STM32WB 引脚映射速查表：I2S 位深与帧格式（STM32WB55CGU6 · R08-007）
+# STM32WB 引脚映射速查表：I2S 位深与帧格式（STM32WB55CGU6）
 
-> **适用型号/版本**：STM32WB（代表：STM32WB55CGU6）｜ **SDK/工具链**：STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-007 ｜ **本页**：R08-007-stm32-wb-wl-pinout-i2s-audio
+> **适用型号/版本**：STM32WB（代表：STM32WB55CGU6）｜ **SDK/工具链**：STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：STM32WB55CGU6（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 芯片/内核：Cortex-M4F 64 MHz（应用核）+ Cortex-M0+ 32 MHz（射频核）（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 内存与 SDK：256 KB–1 MB Flash / 96–256 KB SRAM（按型号）；STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 文档版本：ST STM32WB55xx Reference Manual / STM32WB 系列数据手册（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 音频接口与采集：I2S 位深与帧格式（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 能力口径：STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 表型/平台组：引脚映射（stm32 / stm32-wb-wl）（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 核验日期：2026-12-17（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 本页编号：R08-007-stm32-wb-wl-pinout-i2s-audio
+- 适用型号：STM32WB55CGU6（本页）
+- 芯片/内核：Cortex-M4F 64 MHz（应用核）+ Cortex-M0+ 32 MHz（射频核）（本页）
+- 内存与 SDK：256 KB–1 MB Flash / 96–256 KB SRAM（按型号）；STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）（本页）
+- 文档版本：ST STM32WB55xx Reference Manual / STM32WB 系列数据手册（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦音频接口与采集：I2S 位深与帧格式（本页）
+- 能力口径：STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路（本页）
+- 表型/平台组：引脚映射（stm32 / stm32-wb-wl）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「I2S 位深与帧格式」，本篇聚焦 STM32WB 的 音频接口与采集：STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号查验）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；适用 STM32WB55CGU6 与 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-2. SPI 屏/触摸要点：I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI；查验 SPI1_DR 与 HAL_GPIO_WritePin()，首先查 I2C 触摸无应答（地址/上拉/引脚复用）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-3. 音频要点：STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号复核）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；设置 SPI2_DR 与 HAL_TIM_PWM_Start()，排除 采样率偏差（PLL 未按目标频率重算）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-4. 摄像头要点：STM32WB 无并口摄像头控制器，摄像头方案运用 SPI 相机模块或 UART 图传模块读出 JPEG 帧，I2C 仅用于模块设置，帧缓冲放在内部 SRAM/外扩存储；复核 USART1_CR1 与 HAL_I2C_Mem_Write()，警惕 HAL_UART_ErrorCallback（ORE/FE 溢出未清标志）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio） 复现向量：SPI 时钟 6181 kHz，I2C 地址 0x4C。（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-5. 显示要点：STM32WB 不含并行 RGB 显示控制器，显示方案采用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光；重点 GPIOA_ODR 与 __HAL_TIM_SET_COMPARE()，排查 帧缓冲溢出（刷新区域过大）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-6. 边缘 AI 要点：更高算力场景经 UART/SPI 外接模块；核实 SCB_SCR 与 arm_fully_connected_s8()，关注 算子未注册（OpResolver 缺算子）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-7. 寄存器/控制器焦点：SPI2_DR 与 TIM3_CCR1；配合 HAL_TIM_PWM_Start() 完成初始化与读回校验（本表 R08-007-stm32-wb-wl-pinout-i2s-audio） 复现向量：分辨率 512×64，帧率目标 56 fps。（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-8. 命令/API 入口：`HAL_ADC_Start_IT()` 配合 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；留存 SDK 版本、参数与返回状态，便于复现「I2S 位深与帧格式」（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio） 复现向量：音频采样 8000 Hz，重试 2 次。（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-9. 错误码与边界：采样率偏差（PLL 未按目标频率重算）、底噪大（模拟地/功放电源去耦不足）；优先比对 DMA1_Channel5_CNDTR 与供电/接线，再按日志定位（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-10. 接线/引脚约束：PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）；模块示例 SPI TFT 240×240（ST7789，SCK/MOSI/CS/DC）；注意 3.3V/5V 电平、上拉、共地与排线长度（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio） 复现向量：张量池 16 KB，超时 1050 ms，标签 7C1B91。（本页 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-11. 迁移提示：STM32WB 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本表 R08-007-stm32-wb-wl-pinout-i2s-audio）。
-12. 验收：在 STM32WB55CGU6 上完成 音频接口与采集 相应的「I2S 位深与帧格式」最小用例，记下 ST STM32WB55xx Reference Manual 版本、命令输出与波形/图像/音频证据（本表 R08-007-stm32-wb-wl-pinout-i2s-audio）。
+1. 围绕「I2S 位深与帧格式」，本篇聚焦 STM32WB 的音频接口与采集：STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号查验）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；适用 STM32WB55CGU6 与 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）（本篇）。
+2. SPI 屏/触摸要点：I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI；查验 SPI1_DR 与 HAL_GPIO_WritePin，首先查 I2C 触摸无应答（地址/上拉/引脚复用）（本篇）。
+3. 音频要点：STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号复核）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；设置 SPI2_DR 与 HAL_TIM_PWM_Start，排除采样率偏差（PLL 未按目标频率重算）（本篇）。
+4. 摄像头要点：STM32WB 无并口摄像头控制器，摄像头方案运用 SPI 相机模块或 UART 图传模块读出 JPEG 帧，I2C 仅用于模块设置，帧缓冲放在内部 SRAM/外扩存储；复核 USART1_CR1 与 HAL_I2C_Mem_Write，警惕 HAL_UART_ErrorCallback（ORE/FE 溢出未清标志）（本篇） 复现向量：SPI 时钟 6181 kHz，I2C 地址 0x4C。（本页）。
+5. 显示要点：STM32WB 不含并行 RGB 显示控制器，显示方案采用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光；重点 GPIOA_ODR 与 __HAL_TIM_SET_COMPARE，排查帧缓冲溢出（刷新区域过大）（本篇）。
+6. 边缘 AI 要点：更高算力场景经 UART/SPI 外接模块；核实 SCB_SCR 与 arm_fully_connected_s8，关注算子未注册（OpResolver 缺算子）（本篇）。
+7. 寄存器/控制器焦点：SPI2_DR 与 TIM3_CCR1；配合 HAL_TIM_PWM_Start 完成初始化与读回校验（本表） 复现向量：分辨率 512×64，帧率目标 56 fps。（本页）。
+8. 命令/API 入口：`HAL_ADC_Start_IT()` 配合 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；留存 SDK 版本、参数与返回状态，便于复现「I2S 位深与帧格式」（本篇） 复现向量：音频采样 8000 Hz，重试 2 次。（本页）。
+9. 错误码与边界：采样率偏差（PLL 未按目标频率重算）、底噪大（模拟地/功放电源去耦不足）；优先比对 DMA1_Channel5_CNDTR 与供电/接线，再按日志定位（本篇）。
+10. 接线/引脚约束：PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）；模块示例 SPI TFT 240×240（ST7789，SCK/MOSI/CS/DC）；注意 3.3V/5V 电平、上拉、共地与排线长度（本篇） 复现向量：张量池 16 KB，超时 1050 ms，标签 7C1B91。（本页）。
+11. 迁移提示：STM32WB 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本表）。
+12. 验收：在 STM32WB55CGU6 上完成音频接口与采集相应的「I2S 位深与帧格式」最小用例，记下 ST STM32WB55xx Reference Manual 版本、命令输出与波形/图像/音频证据（本表）。
 
 ## 对照表
 
 | 显示/音频/摄像头接口信号 | 引脚/焊盘与复用（本页焦点） | 电平/上拉/供电约束 | 核对与易错提示 |
 | --- | --- | --- | --- |
 | SPI 屏/触摸接口（I2S 位深与帧格式） | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | 3.3V/5V 电平核对、CS 上拉、共地 | 按 ST STM32WB55xx Reference Manual 与 STM32WB55CGU6 核对；排查 I2C 触摸无应答（地址/上拉/引脚复用） |
-| 音频/麦克风/功放引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | SPI2_DR | 错误 底噪大（模拟地/功放电源去耦不足）；核对 BCLK/LRCLK 复用 |
-| 摄像头接口/时钟引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | HAL_I2C_Mem_Write() | 排查 HAL_UART_ErrorCallback（ORE/FE 溢出未清标志）；供电与排线核对 |
-| 显示接口/背光控制引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | GPIOA_ODR | 错误 帧缓冲溢出（刷新区域过大）；背光 PWM/EN 时序 |
-| 边缘 AI/加速与存储引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | arm_fully_connected_s8() | 页 R08-007-stm32-wb-wl-pinout-i2s-audio；算子未注册（OpResolver 缺算子） |
+| 音频/麦克风/功放引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | SPI2_DR | 错误底噪大（模拟地/功放电源去耦不足）；核对 BCLK/LRCLK 复用 |
+| 摄像头接口/时钟引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | HAL_I2C_Mem_Write | 排查 HAL_UART_ErrorCallback（ORE/FE 溢出未清标志）；供电与排线核对 |
+| 显示接口/背光控制引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | GPIOA_ODR | 错误帧缓冲溢出（刷新区域过大）；背光 PWM/EN 时序 |
+| 边缘 AI/加速与存储引脚 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） | arm_fully_connected_s8 | 页；算子未注册（OpResolver 缺算子） |
 
 ## 命令 / 代码片段
 
 ```c
-/* R08-007-stm32-wb-wl-pinout-i2s-audio | I2S 位深与帧格式 */
+/*  | I2S 位深与帧格式 */
 #include "stm32wbxx_hal.h"
 I2S_HandleTypeDef hi2s2;
 void r08_audio_tx(void) {
@@ -85,45 +83,45 @@ void r08_audio_tx(void) {
 ```
 
 ```bash
-# R08-007 | STM32WB | i2s-audio | I2S 位深与帧格式
+#  | STM32WB | i2s-audio | I2S 位深与帧格式
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
-echo "R08-007 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-阅读本表后可按 STM32WB55CGU6 的「I2S 位深与帧格式」查验清单比对 PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） 与 底噪大（模拟地/功放电源去耦不足），防止把其他系列或旧版 SDK 的音频时钟、SPI 屏时序、摄像头接口与模型运行时设定套用到本表对象（本表 R08-007-stm32-wb-wl-pinout-i2s-audio）。 迁移到同系列相邻型号或其他平台前，优先比对 STM32WB 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R08-007 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R08-007-stm32-wb-wl-pinout-i2s-audio）。
+阅读本表后可按 STM32WB55CGU6 的「I2S 位深与帧格式」查验清单比对 PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） 与底噪大（模拟地/功放电源去耦不足），防止把其他系列或旧版 SDK 的音频时钟、SPI 屏时序、摄像头接口与模型运行时设定套用到本表对象（本表）。迁移到同系列相邻型号或其他平台前，优先比对 STM32WB 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 采样率偏差（PLL 未按目标频率重算）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio 观察项）
-- 底噪大（模拟地/功放电源去耦不足）（本表 R08-007-stm32-wb-wl-pinout-i2s-audio 观察项）
-- 环形缓冲溢出（中断处理过慢）（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio 观察项）
-- 复现边界：R08-007 的结论以 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） 与相应版本手册为基线，升级 SDK、换屏/摄像头模组或改分辨率/采样率/模型后需重测并记下差异（本表 R08-007-stm32-wb-wl-pinout-i2s-audio）
-- 版本边界：R08-007-stm32-wb-wl-pinout-i2s-audio 以 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇 R08-007-stm32-wb-wl-pinout-i2s-audio）
+- 采样率偏差（PLL 未按目标频率重算）（本篇观察项）
+- 底噪大（模拟地/功放电源去耦不足）（本表观察项）
+- 环形缓冲溢出（中断处理过慢）（本篇观察项）
+- 复现边界：的结论以 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） 与相应版本手册为基线，升级 SDK、换屏/摄像头模组或改分辨率/采样率/模型后需重测并记下差异（本表）
+- 版本边界：以 STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 STM32WB 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-007-stm32-wb-wl-pinout-i2s-audio 迁移前先核对「I2S 位深与帧格式」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） 与 底噪大（模拟地/功放电源去耦不足）），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 STM32WB 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「I2S 位深与帧格式」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） 与底噪大（模拟地/功放电源去耦不足）），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
 
-## R08 媒体实作任务单（R08-007）
+## 媒体实作任务单
 
-- 任务 A（STM32WB55CGU6）：围绕「I2S 位深与帧格式」在 PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） 上搭建最小测试，记下 `arm-none-eabi-gcc --version` 的输出，并回读 `DMA1_Channel5_CNDTR`（R08-007-stm32-wb-wl-pinout-i2s-audio）。
-- 任务 B：以 底噪大（模拟地/功放电源去耦不足） 作交叉查验，对照 `SPI2_I2SCFGR` 与 `PB12–PB15（SPI2）` 查验电平/上拉/时钟/分辨率/采样率，记下 R08-007 实测数据与日志（R08-007-stm32-wb-wl-pinout-i2s-audio）。
-- 任务 C：构造「底噪大（模拟地/功放电源去耦不足）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-007-stm32-wb-wl-pinout-i2s-audio）。
-- 验收记下：型号 STM32WB55CGU6｜SDK STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）｜文档 ST STM32WB55xx Reference Manual｜主题：音频接口与采集（交叉五类媒体主题）｜R08-007｜本表 R08-007-stm32-wb-wl-pinout-i2s-audio｜核验人/日期：______。
+- 任务 A（STM32WB55CGU6）：围绕「I2S 位深与帧格式」在 PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） 上搭建最小测试，记下 `arm-none-eabi-gcc --version` 的输出，并回读 `DMA1_Channel5_CNDTR`。
+- 任务 B：以底噪大（模拟地/功放电源去耦不足） 作交叉查验，对照 `SPI2_I2SCFGR` 与 `PB12–PB15（SPI2）` 查验电平/上拉/时钟/分辨率/采样率，记下实测数据与日志。
+- 任务 C：构造「底噪大（模拟地/功放电源去耦不足）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收记下：型号 STM32WB55CGU6｜SDK STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈）｜文档 ST STM32WB55xx Reference Manual｜主题：音频接口与采集（交叉五类媒体主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R08-007 复核命令单 | STM32WB | STM32WB55CGU6
+#  复核命令单 | STM32WB | STM32WB55CGU6
 # 主题: I2S 位深与帧格式 | 域: 音频接口与采集 | 焦点: PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）
 # 复现向量: sclk=6181kHz addr=0x4C 512x64 fps=56 rate=8000Hz arena=16KB tag=7C1B91
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-size build/firmware.elf
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R08-007 7C1B91 done'
+echo 'verify  7C1B91 done'
 ```
 
 ## 媒体核对卡与快照
@@ -131,19 +129,19 @@ echo 'verify R08-007 7C1B91 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | STM32WB55CGU6 | 按 ST STM32WB55xx Reference Manual 核对 |
-| 主题焦点 | 音频接口与采集：I2S 位深与帧格式 | 页编号 R08-007-stm32-wb-wl-pinout-i2s-audio |
+| 主题焦点 | 音频接口与采集：I2S 位深与帧格式 | 页编号 |
 | 关键寄存器/接口 | SPI2_DR | 读回 TIM3_CCR1 |
-| 关键 API/命令 | HAL_TIM_PWM_Start() | 对应命令 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| 错误码/边界 | 采样率偏差（PLL 未按目标频率重算） | 复核 底噪大（模拟地/功放电源去耦不足） |
-| 来源版本 | STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） | 核验日期 2026-12-17（R08-007-stm32-wb-wl-pinout-i2s-audio） |
+| 关键 API/命令 | HAL_TIM_PWM_Start | 对应命令 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| 错误码/边界 | 采样率偏差（PLL 未按目标频率重算） | 复核底噪大（模拟地/功放电源去耦不足） |
+| 来源版本 | STM32CubeWB v1.17.x（HAL/LL + 2.4 GHz 无线协议栈） | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI | R08-007 快照 1｜R08-007-stm32-wb-wl-pinout-i2s-audio |
-| 音频接口与采集 | STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路 | R08-007 快照 2｜R08-007-stm32-wb-wl-pinout-i2s-audio |
-| 摄像头采集与接口 | STM32WB 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储 | R08-007 快照 3｜R08-007-stm32-wb-wl-pinout-i2s-audio |
-| 显示接口与图形 | STM32WB 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光 | R08-007 快照 4｜R08-007-stm32-wb-wl-pinout-i2s-audio |
-| 边缘 AI 推理与加速 | 更高算力场景经 UART/SPI 外接模块 | R08-007 快照 5｜R08-007-stm32-wb-wl-pinout-i2s-audio |
+| SPI/I2C 屏与触摸 | I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI | 快照 1｜ |
+| 音频接口与采集 | STM32WB 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路 | 快照 2｜ |
+| 摄像头采集与接口 | STM32WB 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储 | 快照 3｜ |
+| 显示接口与图形 | STM32WB 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光 | 快照 4｜ |
+| 边缘 AI 推理与加速 | 更高算力场景经 UART/SPI 外接模块 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -155,11 +153,11 @@ echo 'verify R08-007 7C1B91 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 63365af2aaed902fd6f3d03a4575e0e130acc3a424bcb1d5f3128d5e28d85f9c | 校验 R08-007-stm32-wb-wl-pinout-i2s-audio 的页面指纹与 R08-007 记录 |
-| 向量指纹 | e75ade048000605db9bd4aad1e2e82e9efbfe18dbf4413d7109bc242ca115e22 | 校验 R08-007-stm32-wb-wl-pinout-i2s-audio 的向量指纹与 R08-007 记录 |
-| 参数指纹 | 7810853c68f6e0fc1a696458267a9121abb33d23d50139e360c746525d43f8d0 | 校验 R08-007-stm32-wb-wl-pinout-i2s-audio 的参数指纹与 R08-007 记录 |
-| 命令指纹 | dbc7fa8cb4e2706a471acf8b0b3389298d0be4933eff38aa90d5dde4781b6d64 | 校验 R08-007-stm32-wb-wl-pinout-i2s-audio 的命令指纹与 R08-007 记录 |
-| 来源指纹 | c0e8555a8680c9c82406b399ac7ed4dfc853e6084acd7ae3d3933e8ecb05b0ce | 校验 R08-007-stm32-wb-wl-pinout-i2s-audio 的来源指纹与 R08-007 记录 |
+| 页面指纹 | 63365af2aaed902fd6f3d03a4575e0e130acc3a424bcb1d5f3128d5e28d85f9c | 校验的页面指纹与记录 |
+| 向量指纹 | e75ade048000605db9bd4aad1e2e82e9efbfe18dbf4413d7109bc242ca115e22 | 校验的向量指纹与记录 |
+| 参数指纹 | 7810853c68f6e0fc1a696458267a9121abb33d23d50139e360c746525d43f8d0 | 校验的参数指纹与记录 |
+| 命令指纹 | dbc7fa8cb4e2706a471acf8b0b3389298d0be4933eff38aa90d5dde4781b6d64 | 校验的命令指纹与记录 |
+| 来源指纹 | c0e8555a8680c9c82406b399ac7ed4dfc853e6084acd7ae3d3933e8ecb05b0ce | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -168,7 +166,7 @@ echo 'verify R08-007 7C1B91 done'
 - STM32WB 板级原理图、引脚图与勘误表（STM32WB55CGU6，2026-12-17 核验）
 - STM32WB 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
 
-- 口径说明（R08-007-stm32-wb-wl-pinout-i2s-audio）：适用 STM32WB55CGU6，主题「I2S 位深与帧格式」，域 音频接口与采集 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32WB55CGU6，主题「I2S 位深与帧格式」，域音频接口与采集与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -177,5 +175,9 @@ echo 'verify R08-007 7C1B91 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-001（同系列同表型）](./r08-stm32-wb-wl-pinout-001.md)
-- [上一轮同类速查表 R07](./r07-stm32-wb-wl-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r08-stm32-wb-wl-pinout-001.md)
+- [上一轮同类速查表](./r07-stm32-wb-wl-pinout-007.md)
+
+---
+
+**上一篇**：[STM32WB 引脚映射速查表：SPI 时钟频率与刷新率（STM32WB55RGV6](./r08-stm32-wb-wl-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB 移植/验证速查表：从 STM32F7 迁到 STM32WB——摄像头待机功耗（S](./r08-stm32-wb-wl-porting-001.md)

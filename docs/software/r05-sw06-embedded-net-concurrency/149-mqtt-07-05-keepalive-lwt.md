@@ -1,7 +1,6 @@
 ---
 category: software
-description: MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱：面向 SW-06 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-SW-06-195）。
-round: R05
+description: MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱：面向 SW-06 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0（networking/net_mgmt/sockets）与 lwIP 2.2.x 文档（核验日期 2026-12-16）
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档（核验日期 2026-12-16）
@@ -9,8 +8,6 @@ sources:
 - IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - software
 - sw-06
 - 无线网络协议
@@ -30,20 +27,20 @@ verified_at: '2026-12-16'
 
 # MQTT 在 RTOS 中的收发分离：心跳/保活与遗嘱（验收）
 
-> 工程提醒：围绕 MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱，R05-SW-06-195 要求同时记录固件/SDK 版本、天线/接口连接与抓包或示波器证据。
+> 工程提醒：围绕 MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱，要求同时记录固件/SDK 版本、天线/接口连接与抓包或示波器证据。
 
 ## 知识点 1：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱：验收适用条件
 
-R05-SW-06-195 的经验是：MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱 在 验收 模式最容易被忽略的是 net_sock 状态位与 2026-12-16 资料版本的默认值差异。R05-SW-06-195 将 MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱 放回 无线/网络/协议 专题，强调同一颗芯片的无线、网络与安全资源共享时钟、电源与内存预算。
+ 的经验是：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱在验收模式最容易被忽略的是 net_sock 状态位与 2026-12-16 资料版本的默认值差异。将 MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱放回无线/网络/协议专题，强调同一颗芯片的无线、网络与安全资源共享时钟、电源与内存预算。
 
-R05-SW-06-195 将主题 MQTT/TLS 与应用协议 与 验收 模式绑定，所有结论都带 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
+ 将主题 MQTT/TLS 与应用协议与验收模式绑定，所有结论都带 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
-- 记录号：R05-SW-06-195；对象：MQTT 在 RTOS 中的收发分离（SW-06 / MQTT/TLS 与应用协议）。
+- 记录号：；对象：MQTT 在 RTOS 中的收发分离（SW-06 / MQTT/TLS 与应用协议）。
 - 关键约束：接收任务读 socket 解析报文投递队列，发送任务从队列取消息调用 publish，互斥保护 SSL 上下文，队列深度 8 丢弃旧遥测。
 - 目标模式：验收；主参考：FreeRTOS V11 / Zephyr 4.0 网络并发。
-- 核心判据：eth0 电平/波形、k_mutex 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立（R05-SW-06-195）。
+- 核心判据：eth0 电平/波形、k_mutex 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
-下表把 R05-SW-06-195 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,83 +50,83 @@ R05-SW-06-195 将主题 MQTT/TLS 与应用协议 与 验收 模式绑定，所�
 | F4 引脚/通道 | eth0；中断/事件 TIMER3_IRQn |
 | F5 异常与边界 | TLS_HANDSHAKE_TIMEOUT；MQTT_ERR_SOCK |
 | F6 公式/判据 | BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s |
-| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 网络并发；FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器；记录号 R05-SW-06-195 |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 网络并发；FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：MQTT 在 RTOS 中的收发分离接线、配置与代码
 
-在 R05-SW-06-195 的 验收 流程中，先把 MQTT 在 RTOS 中的收发分离 降为最小系统：只保留供电、eth0 与串口，确认 k_mutex 默认值后再加协议栈。在 R05-SW-06-195 的 验收 版本里，参数按 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 写入，并在串口或日志输出中打印实际读数与状态字。
+在的验收流程中，先把 MQTT 在 RTOS 中的收发分离降为最小系统：只保留供电、eth0 与串口，确认 k_mutex 默认值后再加协议栈。在的验收版本里，参数按 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 写入，并在串口或日志输出中打印实际读数与状态字。
 
-可复现步骤（R05-SW-06-195）：
-1. 确认 FreeRTOS V11 / Zephyr 4.0 网络并发 工具链（FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器）版本与目标型号，记录 R05-SW-06-195 的 SW-06 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 网络并发工具链（FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器）版本与目标型号，记录的 SW-06 基线与 2026-12-16 资料版本。
 2. 核对 eth0 的复用、外围匹配/上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 k_mutex、net_sock，调用 mqtt_connect(&client) 并立即读回。
-4. 以 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 eth0 波形或抓包与 zsock_poll(fds, 1, timeout) 输出，按 R05-SW-06-195 记录延迟/吞吐/误差。
-5. 注入 TLS_HANDSHAKE_TIMEOUT 对应异常，确认 TIMER3_IRQn 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-06-195）。
+4. 以 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 eth0 波形或抓包与 zsock_poll(fds, 1, timeout) 输出，按记录延迟/吞吐/误差。
+5. 注入 TLS_HANDSHAKE_TIMEOUT 对应异常，确认 TIMER3_IRQn 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-SW-06-195，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R05-SW-06-195 | MQTT 在 RTOS 中的收发分离 | broker8.example.net:8883 | TLS 1.2 | QoS 0 */
+/*  | MQTT 在 RTOS 中的收发分离 | broker8.example.net:8883 | TLS 1.2 | QoS 0 */
 /* mqtt_connect(&client) / zsock_poll(fds, 1, timeout)：keepalive 30 s，RTT 5 ms，丢包 0.0% */
 void mqtt_thread(void *a, void *b, void *c) {
-    printk("R05-SW-06-195 qos=0 ka_s=30 err=TLS_HANDSHAKE_TIMEOUT\n");
+    printk(" qos=0 ka_s=30 err=TLS_HANDSHAKE_TIMEOUT\n");
 }
 ```
 
-配套台架/网络检查命令（R05-SW-06-195，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-SW-06-195 台架/网络检查：MQTT 在 RTOS 中的收发分离 / 心跳/保活与遗嘱
+#  台架/网络检查：MQTT 在 RTOS 中的收发分离 / 心跳/保活与遗嘱
 # 期望：broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%；k_mutex 读回与写入一致，eth0 电平/波形正常
 # 若失败：先查 net_sock 状态位、TLS_HANDSHAKE_TIMEOUT 与 MQTT_ERR_SOCK，再记录 Broker broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0%
-echo "case=R05-SW-06-195 batch=SW-06 topic=mqtt pin=eth0 tool=FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器"
+echo "case= batch=SW-06 topic=mqtt pin=eth0 tool=FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器"
 ```
 
 
-现场记录 R05-SW-06-195：MQTT 在 RTOS 中的收发分离 的 验收 版本首次联网即报 TLS_HANDSHAKE_TIMEOUT；检查发现 eth0 复用与默认配置冲突、k_mutex 写入顺序错误；按 zsock_poll(fds, 1, timeout) → mqtt_connect(&client) 的顺序修正并复测 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%，30 分钟无断连。
+现场记录：MQTT 在 RTOS 中的收发分离的验收版本首次联网即报 TLS_HANDSHAKE_TIMEOUT；检查发现 eth0 复用与默认配置冲突、k_mutex 写入顺序错误；按 zsock_poll(fds, 1, timeout) → mqtt_connect(&client) 的顺序修正并复测 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%，30 分钟无断连。
 
 ## 知识点 3：对照与取舍：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱
 
-对照实验 R05-SW-06-195 显示，MQTT 在 RTOS 中的收发分离 在 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 下表现受天线/链路与协议参数影响明显，替换方案需做同条件回归。在 R05-SW-06-195 中比较 MQTT 在 RTOS 中的收发分离 的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。
+对照实验显示，MQTT 在 RTOS 中的收发分离在 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 下表现受天线/链路与协议参数影响明显，替换方案需做同条件回归。在中比较 MQTT 在 RTOS 中的收发分离的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。
 
-R05-SW-06-195 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-SW-06-195） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11 / Zephyr 4.0 网络并发 + mqtt_connect(&client) + eth0 | FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器 验证 |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 网络并发 + mqtt_connect(&client) + eth0 | FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | k_mutex、TIMER3_IRQn 与 zsock_poll(fds, 1, timeout) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-SW-06-195 所引 FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 回归 mqtt_connect(&client) 与 TLS_HANDSHAKE_TIMEOUT。
+ 所引 FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 回归 mqtt_connect(&client) 与 TLS_HANDSHAKE_TIMEOUT。
 
-- 兼容提醒（R05-SW-06-195）：核对 eth0 复用、k_mutex/net_sock 位域与 TIMER3_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 eth0 复用、k_mutex/net_sock 位域与 TIMER3_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：交付前检查：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱
 
-R05-SW-06-195 的最终检查确认：数值口径（calculated）已标注、来源版本已核对、所有未决异常已登记而非跳过。验收记录（R05-SW-06-195）需包含失败用例与恢复时间：MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱 在弱网/断电/错证书下能否自恢复，是稳定性的关键证据。
+ 的最终检查确认：数值口径（calculated）已标注、来源版本已核对、所有未决异常已登记而非跳过。验收记录需包含失败用例与恢复时间：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱在弱网/断电/错证书下能否自恢复，是稳定性的关键证据。
 
-R05-SW-06-195 交付前逐项勾选：
-- [ ] 确认 MQTT 在 RTOS 中的收发分离 型号/修订版、FreeRTOS V11 / Zephyr 4.0 网络并发 工具链版本（FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器）与记录号 R05-SW-06-195 已归档。
-- [ ] 核对 R05-SW-06-195 的 eth0 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 MQTT 在 RTOS 中的收发分离型号/修订版、FreeRTOS V11 / Zephyr 4.0 网络并发工具链版本（FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器）与记录号已归档。
+- [ ] 核对的 eth0 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 k_mutex 与 net_sock，确认 mqtt_connect(&client) 调用成功且无 TLS_HANDSHAKE_TIMEOUT。
-- [ ] 用频谱仪/示波器/抓包实测 R05-SW-06-195 的 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
-- [ ] 完成 验收 边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 MQTT_ERR_SOCK 注入。
-- [ ] 保存 R05-SW-06-195 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
+- [ ] 完成验收边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 MQTT_ERR_SOCK 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-SW-06-195 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-SW-06-195）：FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；寄存器、引脚、射频/协议参数均为面向 MQTT 在 RTOS 中的收发分离 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；寄存器、引脚、射频/协议参数均为面向 MQTT 在 RTOS 中的收发分离的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 5：台架复核：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱
 
-在 R05-SW-06-195 中，MQTT 在 RTOS 中的收发分离 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测设备与仪器预热 10 分钟后再读数。R05-SW-06-195 要求 MQTT 在 RTOS 中的收发分离 的测试报告列出失败样本与复现步骤，特别是 TLS_HANDSHAKE_TIMEOUT 出现时的 eth0 波形与 net_sock 状态。
+在中，MQTT 在 RTOS 中的收发分离的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测设备与仪器预热 10 分钟后再读数。要求 MQTT 在 RTOS 中的收发分离的测试报告列出失败样本与复现步骤，特别是 TLS_HANDSHAKE_TIMEOUT 出现时的 eth0 波形与 net_sock 状态。
 
-R05-SW-06-195 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
+ 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
 
-| 测量项（R05-SW-06-195） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker8.example.net:8883 | TLS 1.2 / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -137,21 +134,21 @@ R05-SW-06-195 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C�
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | TLS_HANDSHAKE_TIMEOUT | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-SW-06-195 的数值口径为 calculated，在 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器 复核；超差时按故障树核对 eth0 与 net_sock。
+ 的数值口径为 calculated，在 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 FreeRTOS/Zephyr + lwIP 2.2 + 抓包 + 示波器复核；超差时按故障树核对 eth0 与 net_sock。
 
 ## 知识点 6：MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱：数据手册与协议规范口径
 
-在 验收 场景，R05-SW-06-195 还把 MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱 与环境联系起来：温度与供电波动会改变晶振频偏、发射功率与误包率，需要留出 37.8 dB 以上余量。对 MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱，R05-SW-06-195 把信号链拆成前端/链路、k_mutex 收发控制与 zsock_poll(fds, 1, timeout) 数据处理三段，任何一段饱和或超时都会让后级失败。
+在验收场景，还把 MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱与环境联系起来：温度与供电波动会改变晶振频偏、发射功率与误包率，需要留出 37.8 dB 以上余量。对 MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱，把信号链拆成前端/链路、k_mutex 收发控制与 zsock_poll(fds, 1, timeout) 数据处理三段，任何一段饱和或超时都会让后级失败。
 
-- 平台事实（R05-SW-06-195）：Zephyr 4.0 的 MQTT 客户端使用 zsock + TLS（CONFIG_MQTT_LIB_TLS），发布缓冲区由 CONFIG_MQTT_LIB_WEBSOCKET 与 payload 大小配置。
-- 对象与接口（R05-SW-06-195）：MQTT 在 RTOS 中的收发分离 必须同时核对 eth0、k_mutex 与 net_sock 的实测/读回条件。
-- 公式展开（R05-SW-06-195）：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
+- 平台事实：Zephyr 4.0 的 MQTT 客户端使用 zsock + TLS（CONFIG_MQTT_LIB_TLS），发布缓冲区由 CONFIG_MQTT_LIB_WEBSOCKET 与 payload 大小配置。
+- 对象与接口：MQTT 在 RTOS 中的收发分离必须同时核对 eth0、k_mutex 与 net_sock 的实测/读回条件。
+- 公式展开：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
 
-R05-SW-06-195 的公式口径按 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-SW-06-195 的核对基线（FreeRTOS V11 / Zephyr 4.0 网络并发，2026-12-16 资料口径）：
+ 的核对基线（FreeRTOS V11 / Zephyr 4.0 网络并发，2026-12-16 资料口径）：
 
-| 基线项（R05-SW-06-195） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 1.8 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 64 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
@@ -162,25 +159,29 @@ R05-SW-06-195 的核对基线（FreeRTOS V11 / Zephyr 4.0 网络并发，2026-12
 
 ## 知识点 7：从TIMER3_IRQn查MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱异常
 
-对 MQTT 在 RTOS 中的收发分离 做边界注入，R05-SW-06-195 覆盖断线、弱网、错密码、证书过期、过温与 TIMER3_IRQn 抢占，记录检测时间与恢复动作。在 R05-SW-06-195 的故障树中，MQTT 在 RTOS 中的收发分离 的 心跳/保活与遗嘱 失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。
+对 MQTT 在 RTOS 中的收发分离做边界注入，覆盖断线、弱网、错密码、证书过期、过温与 TIMER3_IRQn 抢占，记录检测时间与恢复动作。在的故障树中，MQTT 在 RTOS 中的收发分离的心跳/保活与遗嘱失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。
 
-R05-SW-06-195 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-SW-06-195） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | eth0 复用、时钟/供电、k_mutex 未使能 | 读回 k_mutex 与 net_sock，量供电 1.8 V | 按初始化顺序修复并回归 |
 | TLS_HANDSHAKE_TIMEOUT | 配置错误/天线匹配/远端不可达/证书问题 | 查 TIMER3_IRQn 计数、eth0 波形与抓包 | 修正配置、匹配或证书后重试 |
 | MQTT_ERR_SOCK | 信号弱/信道干扰/时序或超时不匹配 | 记录 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-SW-06-195 的边界测试覆盖 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 TLS_HANDSHAKE_TIMEOUT / MQTT_ERR_SOCK，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 broker8.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 TLS_HANDSHAKE_TIMEOUT / MQTT_ERR_SOCK，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-SW-06-195）：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 TLS_HANDSHAKE_TIMEOUT 与 MQTT_ERR_SOCK；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 TLS_HANDSHAKE_TIMEOUT 与 MQTT_ERR_SOCK；修复前后写回复盘表。
 
-## 交叉链接（R05-SW-06-195）
+## 交叉链接
 
-以下链接用于把 R05-SW-06-195 中的 MQTT 在 RTOS 中的收发分离 与 心跳/保活与遗嘱 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 MQTT 在 RTOS 中的收发分离与心跳/保活与遗嘱放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [系统编程入门（分页版）](/docs/hardware/linux/sysprog)（硬件开发 · HW-06）
-- [深化：l0 起步级无线/联网启蒙：进阶路线与专题（验收）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-163)（课程路线 · CR-01）
+- [l0 起步级无线/联网启蒙：进阶路线与专题（验收）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-163)（课程路线 · CR-01）
 - [STM32U5/H5 低功耗与安全：协议栈支持矩阵](/docs/chips/r05-ch01-stm32-network/008-mqtt-08-02-stack-support-matrix)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[MQTT 在 RTOS 中的收发分离：协议帧格式与字段解析（多节点）](./148-mqtt-07-03-frame-parse.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[非阻塞 socket 与事件循环：测试台架与验收清单（弱网）](./150-mqtt-04-20-test-acceptance.md)

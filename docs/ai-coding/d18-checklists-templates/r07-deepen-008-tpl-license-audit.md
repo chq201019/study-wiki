@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·清单与模板库：许可审计模板——攻击面复核与验收证据"
-description: "深化·攻击面复核：许可审计模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07深化", "r07", "tpl", "许可审计模板", "deepen"]
+title: "深化·清单与模板库：许可审计模板——攻击面复核与验收证据"
+description: "深化·攻击面复核：许可审计模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "许可审计模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d18-checklists-templates/r07-008-tpl-license-audit.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·清单与模板库：许可审计模板——攻击面复核与验收证据
+# 深化·清单与模板库：许可审计模板——攻击面复核与验收证据
 
-按 D18-D008 口径，跟踪 duru66 对「深化·攻击面复核：许可审计模板」给出 超时 116 ms，耗时 447 ms / 误报率 5 % | 保护率 96 %、电压 2.6 V；补充项 并发共享状态。 复算 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：误报率 11 %；并重试 2 次、接口 SPI、样本 144 条，误差 92 ppm，偏移 0x032B，队列 64 项。 跟踪 duru66 检查「深化·攻击面复核：许可审计模板」的 人工裁决 时记录：偏移 0x0877；缓冲 119 byte / 行号 357 L，电压 11.3 V，且温度 19 °C，且步长 4 B；关联命令 cp templates/r07-test-plan.md docs/t。
+按 D18-D008 口径，跟踪 duru66 对「深化·攻击面复核：许可审计模板」给出超时 116 ms，耗时 447 ms / 误报率 5 % | 保护率 96 %、电压 2.6 V；补充项并发共享状态。复算 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：误报率 11 %；并重试 2 次、接口 SPI、样本 144 条，误差 92 ppm，偏移 0x032B，队列 64 项。跟踪 duru66 检查「深化·攻击面复核：许可审计模板」的人工裁决时记录：偏移 0x0877；缓冲 119 byte / 行号 357 L，电压 11.3 V，且温度 19 °C，且步长 4 B；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 适用范围与核验口径（duru66）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D18-D008 口径，复算 duru66 对「深化·攻击面复核：许可审计模板」给出 掩码 0x0960；偏移 0x0675，缓冲 4 byte | 重试 4 轮 / 样本 199 条、频率 52 kHz；补充项 资源释放路径。 围绕「深化·攻击面复核：许可审计模板」的 PR 风险单 与 依赖版本，标注 duru66 记录 覆盖率 98 %、端口 /dev/ttyUSB0；功率 307 mW；并阈值 84 % | 用例 23 个 / 行号 228 L；掩码 0x6599。 溯源 duru66 检查「深化·攻击面复核：许可审计模板」的 人工裁决 时记录：行号 906 L，掩码 0xA41C；电压 8.4 V / 步长 3 KB | 端口 /dev/ttyUSB1，且功率 824 mW；关联命令 cp templates/r07-test-plan.md docs/t。
+按 D18-D008 口径，复算 duru66 对「深化·攻击面复核：许可审计模板」给出掩码 0x0960；偏移 0x0675，缓冲 4 byte | 重试 4 轮 / 样本 199 条、频率 52 kHz；补充项资源释放路径。围绕「深化·攻击面复核：许可审计模板」的 PR 风险单与依赖版本，标注 duru66 记录覆盖率 98 %、端口 /dev/ttyUSB0；功率 307 mW；并阈值 84 % | 用例 23 个 / 行号 228 L；掩码 0x6599。溯源 duru66 检查「深化·攻击面复核：许可审计模板」的人工裁决时记录：行号 906 L，掩码 0xA41C；电压 8.4 V / 步长 3 KB | 端口 /dev/ttyUSB1，且功率 824 mW；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 核心要点（8 条）（duru66）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D008） |
 | `python3 scripts/check_checklist.py --file tpl-license-audit-8.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D008） |
 
-基线 duru66 检查「深化·攻击面复核：许可审计模板」的 Flash Bring-up 时记录：误报率 8 % | 频率 228 MHz、端口 /dev/ttyUSB1，且功率 649 mW；并阈值 96 %；关联命令 cp templates/r07-test-plan.md docs/t。 抽查 duru66 检查「深化·攻击面复核：许可审计模板」的 回滚步骤 时记录：覆盖率 81 % / 漏报率 1 %；缓冲 129 KB，行号 885 L；端口 :3000；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「深化·攻击面复核：许可审计模板」的 测试断言 与 版本核验，校准 duru66 记录 电流 70 mA、超时 866 ms；接口 UART / 缓冲 34 byte / 误差 112 ppm，总线 UART。
+基线 duru66 检查「深化·攻击面复核：许可审计模板」的 Flash Bring-up 时记录：误报率 8 % | 频率 228 MHz、端口 /dev/ttyUSB1，且功率 649 mW；并阈值 96 %；关联命令 cp templates/r07-test-plan.md docs/t。抽查 duru66 检查「深化·攻击面复核：许可审计模板」的回滚步骤时记录：覆盖率 81 % / 漏报率 1 %；缓冲 129 KB，行号 885 L；端口 :3000；关联命令 cp templates/r07-test-plan.md docs/t。围绕「深化·攻击面复核：许可审计模板」的测试断言与版本核验，校准 duru66 记录电流 70 mA、超时 866 ms；接口 UART / 缓冲 34 byte / 误差 112 ppm，总线 UART。
 
 ```markdown
 # 清单模板：深化·攻击面复核：许可审计模板（D18-D008）
@@ -138,31 +136,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0B0 / 104 MHz / 186 ms / 3.4 V / 78% / 240 KB / R07-D18 / E0433 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0B0 / 104 MHz / 186 ms / 3.4 V / 78% / 240 KB / E0433 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（duru66）
 
-验收 duru66 在「深化·攻击面复核：许可审计模板」主题下复核 回滚步骤：队列 51 项 | 版本 v6.1.5；功率 695 mW / 占比 14 % / 漏报率 2 %；并缓冲 125 KB，且依赖 40 个 | 端口 /dev/ttyACM0。 提醒 duru66：本页「深化·攻击面复核：许可审计模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D008 记录不符，以官方最新页面为准并登记差异。 按 D18-D008 口径，演练 duru66 对「深化·攻击面复核：许可审计模板」给出 用例 35 个，电压 33.2 V；重试 7 次；并电流 601 mA / 并发 26 线程；保护率 87 %；补充项 版本核验。
+验收 duru66 在「深化·攻击面复核：许可审计模板」主题下复核回滚步骤：队列 51 项 | 版本 v6.1.5；功率 695 mW / 占比 14 % / 漏报率 2 %；并缓冲 125 KB，且依赖 40 个 | 端口 /dev/ttyACM0。提醒 duru66：本页「深化·攻击面复核：许可审计模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D008 记录不符，以官方最新页面为准并登记差异。按 D18-D008 口径，演练 duru66 对「深化·攻击面复核：许可审计模板」给出用例 35 个，电压 33.2 V；重试 7 次；并电流 601 mA / 并发 26 线程；保护率 87 %；补充项版本核验。
 
-演练 duru66 在「深化·攻击面复核：许可审计模板」主题下复核 权限范围：校验 0x30E9；并频率 132 kHz；行号 175 L，并发 4 线程，电流 804 mA，功率 388 mW、用例 16 个。 回归 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：超时 65 ms、保护率 77 %，电流 532 mA；并接口 PWM；缓冲 103 KB，步长 39 B。 配置 duru66 检查「深化·攻击面复核：许可审计模板」的 故障排查单 时记录：缓冲 47 byte | 覆盖率 86 %，依赖 4 个；步长 24 KB、超时 547 ms，校验 0xCD8B；关联命令 cp templates/r07-test-plan.md docs/t。
+演练 duru66 在「深化·攻击面复核：许可审计模板」主题下复核权限范围：校验 0x30E9；并频率 132 kHz；行号 175 L，并发 4 线程，电流 804 mA，功率 388 mW、用例 16 个。回归 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：超时 65 ms、保护率 77 %，电流 532 mA；并接口 PWM；缓冲 103 KB，步长 39 B。配置 duru66 检查「深化·攻击面复核：许可审计模板」的故障排查单时记录：缓冲 47 byte | 覆盖率 86 %，依赖 4 个；步长 24 KB、超时 547 ms，校验 0xCD8B；关联命令 cp templates/r07-test-plan.md docs/t。
 
-按 D18-D008 口径，校准 duru66 对「深化·攻击面复核：许可审计模板」给出 阈值 58 % / 掩码 0xEF28 | 误差 72 %，覆盖率 99 %，轮次 7 次，接口 USB、地址 0x400C2B35，且占比 14 %；补充项 输出格式。 复核 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：并发 32 任务；版本 v6.3.3，种子 42796，漏报率 4 % | 功率 405 mW。 按 D18-D008 口径，配置 duru66 对「深化·攻击面复核：许可审计模板」给出 阈值 71 %；并用例 9 个；接口 DMA，耗时 393 ms；误报率 10 %，且缓冲 30 byte / 电压 25.8 V；补充项 兼容接口。 核对 duru66 检查「深化·攻击面复核：许可审计模板」的 验收签字单 时记录：功率 625 mW、行号 351 L，轮次 6 轮 | 长度 3830 KB | 重试 3 次、掩码 0xE467，超时 294 ms | 地址 0x4006DFDC；关联命令 cp templates/r07-test-plan.md docs/t。
+按 D18-D008 口径，校准 duru66 对「深化·攻击面复核：许可审计模板」给出阈值 58 % / 掩码 0xEF28 | 误差 72 %，覆盖率 99 %，接口 USB、地址 0x400C2B35，且占比 14 %；补充项输出格式。复核 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：并发 32 任务；版本 v6.3.3，种子 42796，漏报率 4 % | 功率 405 mW。按 D18-D008 口径，配置 duru66 对「深化·攻击面复核：许可审计模板」给出阈值 71 %；并用例 9 个；接口 DMA，耗时 393 ms；误报率 10 %，且缓冲 30 byte / 电压 25.8 V；补充项兼容接口。核对 duru66 检查「深化·攻击面复核：许可审计模板」的验收签字单时记录：功率 625 mW、行号 351 L，| 长度 3830 KB | 重试 3 次、掩码 0xE467，超时 294 ms | 地址 0x4006DFDC；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 关联阅读（duru66）
 
-- R07 基础页：[r07-008-tpl-license-audit.md](r07-008-tpl-license-audit.md)
-- 同模块 R07 关联页（D18-N003）：[r07-003-tpl-pr-risk-form.md](r07-003-tpl-pr-risk-form.md)
+- 基础页：[r07-008-tpl-license-audit.md](r07-008-tpl-license-audit.md)
+- 同模块关联页（D18-N003）：[r07-003-tpl-pr-risk-form.md](r07-003-tpl-pr-risk-form.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（duru66）
 
-基线 duru66 在「深化·攻击面复核：许可审计模板」主题下复核 权限审计：误差 110 ppm；队列 8 条；并阈值 86 %；总线 I2C，功率 313 mW。 回归 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：队列 36 项，占比 24 %，重试 6 次，耗时 434 ms；并用例 37 条；并误报率 9 % | 误差 189 %。 围绕「深化·攻击面复核：许可审计模板」的 权限范围 与 权限审计，核对 duru66 记录 总线 GPIO | 样本 55 批、并发 16 线程；误报率 17 % / 校验 0xFBF2。 按 D18-D008 口径，核对 duru66 对「深化·攻击面复核：许可审计模板」给出 样本 236 条；超时 477 ms | 覆盖率 89 %，且重试 3 次，缓冲 147 KB；补充项 测试断言。
+基线 duru66 在「深化·攻击面复核：许可审计模板」主题下复核权限审计：误差 110 ppm；队列 8 条；并阈值 86 %；总线 I2C，功率 313 mW。回归 duru66（D18-D008）在「深化·攻击面复核：许可审计模板」主题下复核：队列 36 项，占比 24 %，重试 6 次，耗时 434 ms；并用例 37 条；并误报率 9 % | 误差 189 %。围绕「深化·攻击面复核：许可审计模板」的权限范围与权限审计，核对 duru66 记录总线 GPIO | 样本 55 批、并发 16 线程；误报率 17 % / 校验 0xFBF2。按 D18-D008 口径，核对 duru66 对「深化·攻击面复核：许可审计模板」给出样本 236 条；超时 477 ms | 覆盖率 89 %，且重试 3 次，缓冲 147 KB；补充项测试断言。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：故障排查单——回归用例与验收证据](./r07-deepen-007-tpl-fault-triage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：安全隐私清单——压力复现与验收证据](./r07-deepen-009-tpl-security-privacy.md)

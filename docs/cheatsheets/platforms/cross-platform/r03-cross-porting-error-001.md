@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART 流控 CTS 阻塞/死锁（ESP32-C3 ↔ RK3568/RK3566/RK3588 · R03-001）"
-description: "ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART 流控 CTS 阻塞/死锁；适用 ESP32-C3 ↔ RK3568/RK3566/RK3588 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART 流控 CTS 阻塞/死锁（ESP32-C3 ↔ RK3568/RK3566/RK3588）"
+description: "ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART 流控 CTS 阻塞/死锁；适用 ESP32-C3 ↔ RK3568/RK3566/RK3588 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-porting"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ RK3568/RK3566/RK3588 / ESP32-C3 ↔ RK3568/RK3566/RK3588 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART 流控 CTS 阻塞/死锁（ESP32-C3 ↔ RK3568/RK3566/RK3588 · R03-001）
+# 跨平台移植指南+验证清单｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART 流控 CTS 阻塞/死锁（ESP32-C3 ↔ RK3568/RK3566/RK3588）
 
-> **适用型号/版本**：ESP32-C3 ↔ RK3568/RK3566/RK3588（代表：ESP32-C3 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32-C3 ↔ RK3568/RK3566/RK3588（代表：ESP32-C3 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **UART 流控 CTS 阻塞/死锁｜典型错误与触发条件**：RK3568/RK3566/RK3588：串口乱码（波特率不匹配/时钟源或地线异常）；RK3568/RK3566/RK3588：console 占用导致登录/业务冲突。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **UART 流控 CTS 阻塞/死锁｜状态与寄存器定位**：评审与测试时重点看 RK3568/RK3566/RK3588：Permission denied（tty 组权限） 与 ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 的状态/错误标志；ESP32-C3：UART_CONF1_REG、ESP32-C3：UART_CLKDIV_REG 需回读；RK3568/RK3566/RK3588：Permission denied（tty 组权限）。
 5. **UART 流控 CTS 阻塞/死锁｜电气与接线排查**：ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RK3568/RK3566/RK3588：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；RK3568/RK3566/RK3588：RK3568/RK3588 调试串口常用 UART2（1500000 8N1），业务串口需在 DT 启用并核实不被 console/getty 占用。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **UART 流控 CTS 阻塞/死锁｜时钟/波特率/位定时查验**：ESP32-C3：UART_STATUS_REG 与 ESP32-C3：uart_set_pin() 相应的时钟源/分频/采样点按数据手册重算；RK3568/RK3566/RK3588：Permission denied（tty 组权限） 常由时钟误差、预分频或晶振负载电容引起。
+6. **UART 流控 CTS 阻塞/死锁｜时钟/波特率/位定时查验**：ESP32-C3：UART_STATUS_REG 与 ESP32-C3：uart_set_pin 相应的时钟源/分频/采样点按数据手册重算；RK3568/RK3566/RK3588：Permission denied（tty 组权限） 常由时钟误差、预分频或晶振负载电容引起。
 7. **UART 流控 CTS 阻塞/死锁｜中断/DMA/标志清除边界**：ESP32-C3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **UART 流控 CTS 阻塞/死锁｜四类总线错误交叉区分**：同页还需区分 I2C：RK3568/RK3566/RK3588：Remote I/O error/NACK（从机地址错/上拉缺失/未供电）；SPI：RK3568/RK3566/RK3588：SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突）；CAN：RK3568/RK3566/RK3588：candump 无数据（TX/RX 接反或未接共地/终端）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **UART 流控 CTS 阻塞/死锁｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · R03-001
+// ESP-IDF v5.5.x · ESP32-C3 · 
 // 主题: UART 流控 CTS 阻塞/死锁 | 适用: ESP32-C3 ↔ RK3568/RK3566/RK3588 | TX=GPIO21 RX=GPIO20
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### RK3568/RK3566/RK3588 侧片段
 
 ```bash
-# R03-001 · RK3568/RK3566/RK3588 · UART · ESP32-C3 ↔ RK3568/RK3566/RK3588
+#  · RK3568/RK3566/RK3588 · UART · ESP32-C3 ↔ RK3568/RK3566/RK3588
 # 主题: UART 流控 CTS 阻塞/死锁
 stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb
 minicom -D /dev/ttyS0 -b 115200
@@ -96,12 +94,12 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
-echo 'verify R03-001'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ RK3568/RK3566/RK3588（ESP32-C3 ↔ RK3568/RK3566/RK3588）的「UART 流控 CTS 阻塞/死锁」时，把 RK3568/RK3566/RK3588：Permission denied（tty 组权限） 作为入口、ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 作为交叉排查项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ RK3568/RK3566/RK3588（ESP32-C3 ↔ RK3568/RK3566/RK3588）的「UART 流控 CTS 阻塞/死锁」时，把 RK3568/RK3566/RK3588：Permission denied（tty 组权限） 作为入口、ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 作为交叉排查项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -115,54 +113,54 @@ echo 'verify R03-001'
 
 - 本页为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；迁移前先查验本表「UART 流控 CTS 阻塞/死锁」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ RK3568/RK3566/RK3588）：围绕「UART 流控 CTS 阻塞/死锁」在 RK3568/RK3566/RK3588：Permission denied（tty 组权限） 上搭建最小测试，记录 `openocd -f board/esp32c3-builtin.cfg` 的输出，并查验 `RK3568/RK3566/RK3588：termios` 的读回值。
-- 任务 B：以 ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 作交叉查验，对照 `RK3568/RK3566/RK3588：DT aliases/serial` 与 `RK3568/RK3566/RK3588：UART2 调试串口（通常 1500000 8N1，按板级 dts）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 作交叉查验，对照 `RK3568/RK3566/RK3588：DT aliases/serial` 与 `RK3568/RK3566/RK3588：UART2 调试串口（通常 1500000 8N1，按板级 dts）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）」边界场景，按本页定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ RK3568/RK3566/RK3588｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ RK3568/RK3566/RK3588｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32-C3 ↔ RK3568/RK3566/RK3588 | ESP32-C3 ↔ RK3568/RK3566/RK3588
+#  复核命令单 | ESP32-C3 ↔ RK3568/RK3566/RK3588 | ESP32-C3 ↔ RK3568/RK3566/RK3588
 # 主题: UART 流控 CTS 阻塞/死锁 | 总线: UART | 焦点: RK3568/RK3566/RK3588：Permission denied（tty 组权限）
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用）；ESP32-C3：GPIO20 RX / GPIO21 TX（UART0） | RK3568/RK3566/RK3588：Permission denied（tty 组权限） / ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 复用与电平核对 | R03-001-P117 |
-| 寄存器与标志 | ESP32-C3：UART_CONF0_REG / ESP32-C3：UART_CLKDIV_REG | 示例地址 0x2C；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-001-R521 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T424 |
-| 错误注入与恢复 | ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed | 轮询超时 20 ms；清标志后重试并记录波形 | R03-001-E510 |
-| 复核命令与证据 | `gpiodetect` | ESP32-C3 ↔ RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | R03-001-C510 |
+| 本页引脚组合 | RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用）；ESP32-C3：GPIO20 RX / GPIO21 TX（UART0） | RK3568/RK3566/RK3588：Permission denied（tty 组权限） / ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 复用与电平核对 | |
+| 寄存器与标志 | ESP32-C3：UART_CONF0_REG / ESP32-C3：UART_CLKDIV_REG | 示例地址 0x2C；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpiodetect` | ESP32-C3 ↔ RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用） → ESP32-C3：UART_CONF0_REG → ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed → `gpiodetect`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-cross-porting-uart-2365；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x0B 0x89 0x24 0x45 41` | UART 回显/帧解析比对 | R03-001-V797 |
-| V2 | `3F 0D 0A 0xC8 0xF8 0x96 0x7F 41` | UART 回显/帧解析比对 | R03-001-V694 |
-| V3 | `3F 0D 0A 0xBE 0x00 0xC3 0x1B 41` | UART 回显/帧解析比对 | R03-001-V919 |
-| V4 | `3F 0D 0A 0xAE 0x2E 0xA7 0x35 41` | UART 回显/帧解析比对 | R03-001-V398 |
-| V5 | `3F 0D 0A 0xD2 0x43 0x5F 0x4C 41` | UART 回显/帧解析比对 | R03-001-V425 |
-| V6 | `3F 0D 0A 0x93 0xAC 0x7F 0x00 41` | UART 回显/帧解析比对 | R03-001-V322 |
-| V7 | `3F 0D 0A 0x31 0x9A 0x3F 0xD7 41` | UART 回显/帧解析比对 | R03-001-V906 |
-| V8 | `3F 0D 0A 0x5E 0x2F 0x8A 0x4E 41` | UART 回显/帧解析比对 | R03-001-V197 |
+| V1 | `3F 0D 0A 0x0B 0x89 0x24 0x45 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xC8 0xF8 0x96 0x7F 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xBE 0x00 0xC3 0x1B 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xAE 0x2E 0xA7 0x35 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xD2 0x43 0x5F 0x4C 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x93 0xAC 0x7F 0x00 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x31 0x9A 0x3F 0xD7 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x5E 0x2F 0x8A 0x4E 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2C; SPEED=300000; BITRATE=125k; SAMPLE=82; TIMEOUT_MS=20
-echo 'R03-001 uart cross-porting 311814'
+echo ' uart cross-porting 311814'
 ```
 
 ## 来源与口径
@@ -181,5 +179,9 @@ echo 'R03-001 uart cross-porting 311814'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-porting-error-002.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-error-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-error-002.md)
+- [上一轮同类速查表](./r02-cross-porting-error-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F1 ↔ nRF52 API 对照速查表：I2C 不同 SD](./r03-cross-porting-api-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：U](./r03-cross-porting-error-002.md)

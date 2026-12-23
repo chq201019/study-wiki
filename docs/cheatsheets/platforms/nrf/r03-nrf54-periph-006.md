@@ -1,18 +1,16 @@
 ---
-title: "nRF54 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（nRF54L15 DK · R03-006）"
-description: "nRF54 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF54 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（nRF54L15 DK）"
+description: "nRF54 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf54"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf54"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L15 DK / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（nRF54L15 DK · R03-006）
+# nRF54 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（nRF54L15 DK）
 
-> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 控制寄存器 CR1/CR2 设定｜控制与命令寄存器**：SPIM_FREQUENCY、SPIM_TXD.PTR；量产签核前复核 SPIM_RXD.PTR 的启停位、模式位与时钟使能；EasyDMA 缓冲需按 PS 对齐，I2C 外部 4.7k 上拉，低功耗前关闭外设时钟。
 4. **SPI 控制寄存器 CR1/CR2 设置｜状态与错误标志**：SPIM_RXD.PTR、SPIM_EVENTS_ENDRX；NRF_ERROR_INVALID_STATE（SPIM 未初始化）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **SPI 控制寄存器 CR1/CR2 设置｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；nRF54 运用新一代 GPIO/DPPIC/GPIOTE 架构，TWIM/SPIM/UARTE 实例、PSEL 与中断需按 nRF54 PS 与 Devicetree 设置；nRF54H20 DK 多域排针（查 DK 硬件指南） 与 P0/P1/P2 端口（nRF54L15 按封装可用） 的复用编号要在初始化前锁定。
-6. **SPI 控制寄存器 CR1/CR2 设置｜中断/DMA/过滤器设置**：SPIM_ENABLE、SPIM_PSEL.SCK 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；nrfx_spim_xfer() 与 nrfx_spim_uninit() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 控制寄存器 CR1/CR2 设置｜中断/DMA/过滤器设置**：SPIM_ENABLE、SPIM_PSEL.SCK 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；nrfx_spim_xfer 与 nrfx_spim_uninit 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 控制寄存器 CR1/CR2 设定｜四类总线寄存器交叉复核**：同页还需复核 I2C：TWIM_PSEL.SDA；UART：UARTE_TXD.PTR；CAN：CNF1；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI 控制寄存器 CR1/CR2 设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPIM_RXD.PTR 与 SPIM_ENABLE 查明写入生效。
 9. **SPI 控制寄存器 CR1/CR2 设置｜寄存器读回与排错**：用调试器或 west build -b nrf54h20dk/nrf54h20/cpuapp -p 读回关键寄存器；NRF_ERROR_BUSY（SPIM 传输未结束） 是「SPI 控制寄存器 CR1/CR2 设置」高发故障；对照 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · R03-006
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · 
  * 主题: SPI 控制寄存器 CR1/CR2 配置 | 适用: nRF54L15 DK | SPIM + EasyDMA */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -82,68 +80,68 @@ void r03_spim_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 nRF54 的「SPI 控制寄存器 CR1/CR2 设置」，先在实板或仿真中测试 SPIM_RXD.PTR，再对照 SPIM_ENABLE 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF54 的「SPI 控制寄存器 CR1/CR2 设置」，先在实板或仿真中测试 SPIM_RXD.PTR，再对照 SPIM_ENABLE 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_INVALID_STATE（SPIM 未初始化）。
 - NRF_ERROR_BUSY（SPIM 传输未结束）。
 - SPIM EVENTS_ENDRX 未触发（未清事件/未使能）。
-- 复现边界：R03-006 的结论以 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 控制寄存器 CR1/CR2 设置」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（nRF54L15 DK）：围绕「SPI 控制寄存器 CR1/CR2 设定」在 SPIM_RXD.PTR 上搭建最小测试，记录 `west --version` 的输出，并比对 `SPIM_PSEL.MISO` 的读回值。
-- 任务 B：以 SPIM_ENABLE 作交叉查验，对照 `SPIM_PSEL.CSN` 与 `SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 SPIM_ENABLE 作交叉查验，对照 `SPIM_PSEL.CSN` 与 `SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_BUSY（SPIM 传输未结束）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | nRF54 | nRF54L15 DK
+#  复核命令单 | nRF54 | nRF54L15 DK
 # 主题: SPI 控制寄存器 CR1/CR2 配置 | 总线: SPI | 焦点: SPIM_RXD.PTR
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图；WS2812 灯带（PWM 驱动/SPI） | SPIM_RXD.PTR / SPIM_ENABLE 复用与电平核对 | R03-006-P808 |
-| 寄存器与标志 | SPIM_EVENTS_ENDRX / SPIM_PSEL.SCK | 示例地址 0x28；按 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 读回 | R03-006-R406 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T411 |
-| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（SPIM 未初始化） | 轮询超时 34 ms；清标志后重试并记录波形 | R03-006-E044 |
-| 复核命令与证据 | `west flash --runner nrfjprog` | nRF54L15 DK；保留日志/抓包/寄存器读回 | R03-006-C456 |
+| 本页引脚组合 | SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图；WS2812 灯带（PWM 驱动/SPI） | SPIM_RXD.PTR / SPIM_ENABLE 复用与电平核对 | |
+| 寄存器与标志 | SPIM_EVENTS_ENDRX / SPIM_PSEL.SCK | 示例地址 0x28；按 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（SPIM 未初始化） | 轮询超时 34 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west flash --runner nrfjprog` | nRF54L15 DK；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：SPIM SCK/MOSI/MISO/CS 按 nrf54l15dk 原理图 → SPIM_EVENTS_ENDRX → NRF_ERROR_INVALID_STATE（SPIM 未初始化） → `west flash --runner nrfjprog`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-nrf54-spi-2862；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x10 0x31 0xB4 0x73` | SPI 命令/回读字节比对 | R03-006-V073 |
-| V2 | `0x9F 0xAE 0xB3 0x12 0x47` | SPI 命令/回读字节比对 | R03-006-V900 |
-| V3 | `0x9F 0xE7 0xD9 0x87 0x92` | SPI 命令/回读字节比对 | R03-006-V397 |
-| V4 | `0x9F 0xDC 0x08 0x4B 0x05` | SPI 命令/回读字节比对 | R03-006-V538 |
-| V5 | `0x9F 0xD8 0x0D 0xD9 0x2D` | SPI 命令/回读字节比对 | R03-006-V805 |
-| V6 | `0x9F 0x8A 0x93 0x71 0x99` | SPI 命令/回读字节比对 | R03-006-V841 |
-| V7 | `0x9F 0x84 0x58 0x25 0xFD` | SPI 命令/回读字节比对 | R03-006-V847 |
-| V8 | `0x9F 0xA6 0x87 0xA0 0x60` | SPI 命令/回读字节比对 | R03-006-V742 |
+| V1 | `0x9F 0x10 0x31 0xB4 0x73` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xAE 0xB3 0x12 0x47` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xE7 0xD9 0x87 0x92` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xDC 0x08 0x4B 0x05` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xD8 0x0D 0xD9 0x2D` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x8A 0x93 0x71 0x99` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x84 0x58 0x25 0xFD` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xA6 0x87 0xA0 0x60` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x28; SPEED=300000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=34
-echo 'R03-006 spi nrf54 381537'
+echo ' spi nrf54 381537'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-006 spi nrf54 381537'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-nrf54-periph-007.md)
-- [上一轮同类速查表 R02](./r02-nrf54-periph-006.md)
+- [相关速查表：（同系列同表型）](./r03-nrf54-periph-007.md)
+- [上一轮同类速查表](./r02-nrf54-periph-006.md)
+
+---
+
+**上一篇**：[nRF54 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（Seeed XIAO nRF5](./r03-nrf54-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（nRF54](./r03-nrf54-periph-007.md)

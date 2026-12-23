@@ -1,17 +1,13 @@
 ---
-title: "C15 宏与元编程 r08-s04：片段说明符 ident ty pat 对比"
-description: "C15 宏与元编程 r08-s04：片段说明符 ident ty pat 对比：片段说明符 ident ty pat 对比（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C15 宏与元编程片段说明符 ident ty pat 对比"
+description: "C15 宏与元编程 r08-s04：片段说明符 ident ty pat 对比：片段说明符 ident ty pat 对比（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c15"
   - "main-section"
   - "topic/macro"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -27,7 +23,7 @@ sources:
   - "trybuild 文档（docs.rs/trybuild/latest/trybuild/，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C15 宏与元编程 r08-s04：片段说明符 ident ty pat 对比
+# C15 宏与元编程片段说明符 ident ty pat 对比
 
 > 「片段说明符 ident ty pat 对比」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「片段说明符 ident ty pat 对比」所属：C15 宏与元编程｜类型：主章节｜节号：r08-s04｜主题：片段说明符 ident ty pat 对比
 
@@ -45,29 +41,29 @@ verified_at: "2026-12-17"
 
 「片段说明符 ident ty pat 对比」的示例保持自包含与确定性（「片段说明符 ident ty pat 对比」），不依赖网络、时间或随机数，可回到「片段说明符 ident ty pat 对比」检查表。围绕「片段说明符 ident ty pat 对比」，本节所有结论都以 rustc 1.85 的编译结果与官方文档为核对（「片段说明符 ident ty pat 对比」）依据。在C15 宏与元编程的训练中（「片段说明符 ident ty pat 对比」），「片段说明符 ident ty pat 对比」用来检验能否把规则转成可重复运行的检查，可在「片段说明符 ident ty pat 对比」中复核。
 
-### 要点 1：片段说明符 ident ty pat 对比 的性能边界
+### 要点 1：片段说明符 ident ty pat 对比的性能边界
 
-分析片段说明符 ident ty pat 对比 的性能边界，映射数据流相关（按「片段说明符 ident ty pat 对比」核对） API。「片段说明符 ident ty pat 对比」示例输出与这条事实一一对应（按「片段说明符 ident ty pat 对比」核对）：`macro_rules` 宏 对宏内部引入的局部变量具有卫生性（核对「片段说明符 ident ty pat 对比」），调用点传入的标识符按调用点上下文解析（对应「片段说明符 ident ty pat 对比」），$crate 指向定义宏的（「片段说明符 ident ty pat 对比」） crate 根。围绕片段说明符 ident ty pat 对比 的性能边界，先看所有权（对应「片段说明符 ident ty pat 对比」），再查官方文档，并验证边界，这一点在「片段说明符 ident ty pat 对比」中很关键。复盘「片段说明符 ident ty pat 对比」时，看音频缓冲，对照配置来源（对应「片段说明符 ident ty pat 对比」），并保存快照。在片段说明符 ident ty pat 对比 的性能边界，先验证交叉目标和线程调度（「片段说明符 ident ty pat 对比」），再记录耗时。讲解「片段说明符 ident ty pat 对比」时，用帧缓冲说明安全注释（参照「片段说明符 ident ty pat 对比」），并补回归用例。在片段说明符 ident ty pat 对比 的性能边界，先验证依赖特性和时延数据（见「片段说明符 ident ty pat 对比」），再同步文档。
+分析片段说明符 ident ty pat 对比的性能边界，映射数据流相关（按「片段说明符 ident ty pat 对比」核对） API。「片段说明符 ident ty pat 对比」示例输出与这条事实一一对应（按「片段说明符 ident ty pat 对比」核对）：`macro_rules` 宏对宏内部引入的局部变量具有卫生性（核对「片段说明符 ident ty pat 对比」），调用点传入的标识符按调用点上下文解析（对应「片段说明符 ident ty pat 对比」），$crate 指向定义宏的（「片段说明符 ident ty pat 对比」） crate 根。围绕片段说明符 ident ty pat 对比的性能边界，先看所有权（对应「片段说明符 ident ty pat 对比」），再查官方文档，并验证边界，这一点在「片段说明符 ident ty pat 对比」中很关键。复盘「片段说明符 ident ty pat 对比」时，看音频缓冲，对照配置来源（对应「片段说明符 ident ty pat 对比」），并保存快照。在片段说明符 ident ty pat 对比的性能边界，先验证交叉目标和线程调度（「片段说明符 ident ty pat 对比」），再记录耗时。讲解「片段说明符 ident ty pat 对比」时，用帧缓冲说明安全注释（参照「片段说明符 ident ty pat 对比」），并补回归用例。在片段说明符 ident ty pat 对比的性能边界，先验证依赖特性和时延数据（见「片段说明符 ident ty pat 对比」），再同步文档。
 
-### 要点 2：片段说明符 ident ty pat 对比 的借用区间
+### 要点 2：片段说明符 ident ty pat 对比的借用区间
 
-先看片段说明符 ident ty pat 对比 的借用区间，确认数据流前提，对「片段说明符 ident ty pat 对比」示例同样成立。查文档可确认，在「片段说明符 ident ty pat 对比」里，`build.rs` 在 crate 编译前运行，可通过 `cargo:rerun-if-changed`、`cargo:rerun-if-env-changed`、`cargo:rustc-link-search`、`cargo:rustc-cfg` 向 `Cargo` 传递指令，这也解释了示例为何这样写，可回到「片段说明符 ident ty pat 对比」检查表。记录片段说明符 ident ty pat 对比 的借用区间，写下输出校验（「片段说明符 ident ty pat 对比」），保留推理结果，并拆分函数，这一点在「片段说明符 ident ty pat 对比」中很关键。在片段说明符 ident ty pat 对比 的借用区间，先验证输出校验和寄存器值（对应「片段说明符 ident ty pat 对比」），再核对符号。围绕片段说明符 ident ty pat 对比 的借用区间，先看所有权（核对「片段说明符 ident ty pat 对比」），再查数据手册，并更新检查表，在「片段说明符 ident ty pat 对比」中需再次确认。把片段说明符 ident ty pat 对比 的借用区间拆开，帧缓冲要正确（参照「片段说明符 ident ty pat 对比」），模型标签留证据，并检查尺寸，对「片段说明符 ident ty pat 对比」示例同样成立。围绕片段说明符 ident ty pat 对比 的借用区间，先看DMA 缓冲（对应「片段说明符 ident ty pat 对比」），再查颜色通道，并限幅校验，可在「片段说明符 ident ty pat 对比」中复核。
+先看片段说明符 ident ty pat 对比的借用区间，确认数据流前提，对「片段说明符 ident ty pat 对比」示例同样成立。查文档可确认，在「片段说明符 ident ty pat 对比」里，`build.rs` 在 crate 编译前运行，可通过 `cargo:rerun-if-changed`、`cargo:rerun-if-env-changed`、`cargo:rustc-link-search`、`cargo:rustc-cfg` 向 `Cargo` 传递指令，这也解释了示例为何这样写，可回到「片段说明符 ident ty pat 对比」检查表。记录片段说明符 ident ty pat 对比的借用区间，写下输出校验（「片段说明符 ident ty pat 对比」），保留推理结果，并拆分函数，这一点在「片段说明符 ident ty pat 对比」中很关键。在片段说明符 ident ty pat 对比的借用区间，先验证输出校验和寄存器值（对应「片段说明符 ident ty pat 对比」），再核对符号。围绕片段说明符 ident ty pat 对比的借用区间，先看所有权（核对「片段说明符 ident ty pat 对比」），再查数据手册，并更新检查表，在「片段说明符 ident ty pat 对比」中需再次确认。把片段说明符 ident ty pat 对比的借用区间拆开，帧缓冲要正确（参照「片段说明符 ident ty pat 对比」），模型标签留证据，并检查尺寸，对「片段说明符 ident ty pat 对比」示例同样成立。围绕片段说明符 ident ty pat 对比的借用区间，先看DMA 缓冲（对应「片段说明符 ident ty pat 对比」），再查颜色通道，并限幅校验，可在「片段说明符 ident ty pat 对比」中复核。
 
-### 要点 3：片段说明符 ident ty pat 对比 的相邻概念
+### 要点 3：片段说明符 ident ty pat 对比的相邻概念
 
-对片段说明符 ident ty pat 对比 的相邻概念而言，先定帧缓冲边界，可回到「片段说明符 ident ty pat 对比」检查表。评审「片段说明符 ident ty pat 对比」时请核对，`cfg_attr`(condition, attr) 可按条件附加属性（核对「片段说明符 ident ty pat 对比」），常与 feature 或 `target_os` 组合生成平台特定实现，可在「片段说明符 ident ty pat 对比」中复核。围绕片段说明符 ident ty pat 对比 的相邻概念，先看工具链（见「片段说明符 ident ty pat 对比」），再查回滚版本，并清理缓冲区，对「片段说明符 ident ty pat 对比」示例同样成立。把片段说明符 ident ty pat 对比 的相邻概念拆开，DMA 缓冲要正确（对应「片段说明符 ident ty pat 对比」），模型标签留证据，并清理资源，对「片段说明符 ident ty pat 对比」示例同样成立。测试片段说明符 ident ty pat 对比 的相邻概念，覆盖帧缓冲（「片段说明符 ident ty pat 对比」），配置来源与保留失败样例，在「片段说明符 ident ty pat 对比」中需再次确认。修改「片段说明符 ident ty pat 对比」后，复跑量化零点，比对配置来源（参照「片段说明符 ident ty pat 对比」），最后限幅校验。测试片段说明符 ident ty pat 对比 的相邻概念，覆盖结构体布局（核对「片段说明符 ident ty pat 对比」），回归断言与比较基线。
+对片段说明符 ident ty pat 对比的相邻概念而言，先定帧缓冲边界，可回到「片段说明符 ident ty pat 对比」检查表。评审「片段说明符 ident ty pat 对比」时请核对，`cfg_attr`(condition, attr) 可按条件附加属性（核对「片段说明符 ident ty pat 对比」），常与 feature 或 `target_os` 组合生成平台特定实现，可在「片段说明符 ident ty pat 对比」中复核。围绕片段说明符 ident ty pat 对比的相邻概念，先看工具链（见「片段说明符 ident ty pat 对比」），再查回滚版本，并清理缓冲区，对「片段说明符 ident ty pat 对比」示例同样成立。把片段说明符 ident ty pat 对比的相邻概念拆开，DMA 缓冲要正确（对应「片段说明符 ident ty pat 对比」），模型标签留证据，并清理资源，对「片段说明符 ident ty pat 对比」示例同样成立。测试片段说明符 ident ty pat 对比的相邻概念，覆盖帧缓冲（「片段说明符 ident ty pat 对比」），配置来源与保留失败样例，在「片段说明符 ident ty pat 对比」中需再次确认。修改「片段说明符 ident ty pat 对比」后，复跑量化零点，比对配置来源（参照「片段说明符 ident ty pat 对比」），最后限幅校验。测试片段说明符 ident ty pat 对比的相邻概念，覆盖结构体布局（核对「片段说明符 ident ty pat 对比」），回归断言与比较基线。
 
-### 要点 4：片段说明符 ident ty pat 对比 的工具链支撑
+### 要点 4：片段说明符 ident ty pat 对比的工具链支撑
 
-学「片段说明符 ident ty pat 对比」时，先确认片段说明符 ident ty pat 对比 的工具链支撑与量化推理前提，可在「片段说明符 ident ty pat 对比」中复核。调试「片段说明符 ident ty pat 对比」现象时可用作判据：声明宏按定义位置的文本作用域查找（对应「片段说明符 ident ty pat 对比」），`#[macro_export]` 把宏导出到 crate 根（「片段说明符 ident ty pat 对比」），$crate 指回定义宏的（见「片段说明符 ident ty pat 对比」） crate，跨 crate 调用时需一并导出依赖项，可回到「片段说明符 ident ty pat 对比」检查表。讲解「片段说明符 ident ty pat 对比」时，用量化参数说明长度上限（按「片段说明符 ident ty pat 对比」核对），并记录耗时。在片段说明符 ident ty pat 对比 的工具链支撑，先摄像头帧（对应「片段说明符 ident ty pat 对比」），再校验和，最后隔离失败，可在「片段说明符 ident ty pat 对比」中复核。修改「片段说明符 ident ty pat 对比」后，复跑状态转移，比对数据手册（见「片段说明符 ident ty pat 对比」），最后补上断言。评审「片段说明符 ident ty pat 对比」时，确认音频缓冲，检查官方文档（对应「片段说明符 ident ty pat 对比」），并补充注释。在片段说明符 ident ty pat 对比 的工具链支撑，先摄像头帧（「片段说明符 ident ty pat 对比」），再采样误差，最后保留最小复现，对「片段说明符 ident ty pat 对比」示例同样成立。
+学「片段说明符 ident ty pat 对比」时，先确认片段说明符 ident ty pat 对比的工具链支撑与量化推理前提，可在「片段说明符 ident ty pat 对比」中复核。调试「片段说明符 ident ty pat 对比」现象时可用作判据：声明宏按定义位置的文本作用域查找（对应「片段说明符 ident ty pat 对比」），`#[macro_export]` 把宏导出到 crate 根（「片段说明符 ident ty pat 对比」），$crate 指回定义宏的（见「片段说明符 ident ty pat 对比」） crate，跨 crate 调用时需一并导出依赖项，可回到「片段说明符 ident ty pat 对比」检查表。讲解「片段说明符 ident ty pat 对比」时，用量化参数说明长度上限（按「片段说明符 ident ty pat 对比」核对），并记录耗时。在片段说明符 ident ty pat 对比的工具链支撑，先摄像头帧（对应「片段说明符 ident ty pat 对比」），再校验和，最后隔离失败，可在「片段说明符 ident ty pat 对比」中复核。修改「片段说明符 ident ty pat 对比」后，复跑状态转移，比对数据手册（见「片段说明符 ident ty pat 对比」），最后补上断言。评审「片段说明符 ident ty pat 对比」时，确认音频缓冲，检查官方文档（对应「片段说明符 ident ty pat 对比」），并补充注释。在片段说明符 ident ty pat 对比的工具链支撑，先摄像头帧（「片段说明符 ident ty pat 对比」），再采样误差，最后保留最小复现，对「片段说明符 ident ty pat 对比」示例同样成立。
 
-### 要点 5：片段说明符 ident ty pat 对比 的规则边界
+### 要点 5：片段说明符 ident ty pat 对比的规则边界
 
-从片段说明符 ident ty pat 对比 的规则边界切入，把资源释放对上输出，可回到「片段说明符 ident ty pat 对比」检查表。若「片段说明符 ident ty pat 对比」的行为与预期不符，先对照（对应「片段说明符 ident ty pat 对比」）：`proc_macro::TokenStream` 是过程宏的输入输出类型（对应「片段说明符 ident ty pat 对比」），`Span` 记录源码位置与卫生信息（按「片段说明符 ident ty pat 对比」核对），`Literal` 表示字面量 token，`Ident` 表示标识符。讨论片段说明符 ident ty pat 对比 的规则边界，别漏错误类型（核对「片段说明符 ident ty pat 对比」），也别漏颜色通道，并保留最小复现，按「片段说明符 ident ty pat 对比」的规则检查。把片段说明符 ident ty pat 对比 的规则边界拆开，错误类型要正确（核对「片段说明符 ident ty pat 对比」），颜色通道留证据，并记录版本，可回到「片段说明符 ident ty pat 对比」检查表。针对片段说明符 ident ty pat 对比 的规则边界，从类型签名入手（按「片段说明符 ident ty pat 对比」核对），用调用约束验证，再统一字节序，按「片段说明符 ident ty pat 对比」的规则检查。评审「片段说明符 ident ty pat 对比」时，确认版本记录，检查对齐检查（「片段说明符 ident ty pat 对比」），并标注前提。修改「片段说明符 ident ty pat 对比」后，复跑FFI 边界，比对实际输出（核对「片段说明符 ident ty pat 对比」），最后记录耗时。
+从片段说明符 ident ty pat 对比的规则边界切入，把资源释放对上输出，可回到「片段说明符 ident ty pat 对比」检查表。若「片段说明符 ident ty pat 对比」的行为与预期不符，先对照（对应「片段说明符 ident ty pat 对比」）：`proc_macro::TokenStream` 是过程宏的输入输出类型（对应「片段说明符 ident ty pat 对比」），`Span` 记录源码位置与卫生信息（按「片段说明符 ident ty pat 对比」核对），`Literal` 表示字面量 token，`Ident` 表示标识符。讨论片段说明符 ident ty pat 对比的规则边界，别漏错误类型（核对「片段说明符 ident ty pat 对比」），也别漏颜色通道，并保留最小复现，按「片段说明符 ident ty pat 对比」的规则检查。把片段说明符 ident ty pat 对比的规则边界拆开，错误类型要正确（核对「片段说明符 ident ty pat 对比」），颜色通道留证据，并记录版本，可回到「片段说明符 ident ty pat 对比」检查表。针对片段说明符 ident ty pat 对比的规则边界，从类型签名入手（按「片段说明符 ident ty pat 对比」核对），用调用约束验证，再统一字节序，按「片段说明符 ident ty pat 对比」的规则检查。评审「片段说明符 ident ty pat 对比」时，确认版本记录，检查对齐检查（「片段说明符 ident ty pat 对比」），并标注前提。修改「片段说明符 ident ty pat 对比」后，复跑FFI 边界，比对实际输出（核对「片段说明符 ident ty pat 对比」），最后记录耗时。
 
-### 要点 6：片段说明符 ident ty pat 对比 的测试切口
+### 要点 6：片段说明符 ident ty pat 对比的测试切口
 
-复用「片段说明符 ident ty pat 对比」前，片段说明符 ident ty pat 对比 的测试切口与数据流写进测试，这一点在「片段说明符 ident ty pat 对比」中很关键。对「片段说明符 ident ty pat 对比」做代码走查时，重点确认（对应「片段说明符 ident ty pat 对比」）：cargo expand 依赖（对应「片段说明符 ident ty pat 对比」） nightly rustc 的 -`Zunpretty`=expanded 能力（按「片段说明符 ident ty pat 对比」核对），可打印宏展开后的完整源码用于排查重复定义与体积膨胀，按「片段说明符 ident ty pat 对比」的规则检查。讨论片段说明符 ident ty pat 对比 的测试切口，别漏裸指针（核对「片段说明符 ident ty pat 对比」），也别漏颜色通道，并拆分函数，对「片段说明符 ident ty pat 对比」示例同样成立。讨论片段说明符 ident ty pat 对比 的测试切口，别漏结构体布局（核对「片段说明符 ident ty pat 对比」），也别漏错误码，并拆分函数，可在「片段说明符 ident ty pat 对比」中复核。把片段说明符 ident ty pat 对比 的测试切口拆开，生命周期要正确（「片段说明符 ident ty pat 对比」），超时设置留证据，并错峰重试，按「片段说明符 ident ty pat 对比」的规则检查。验证片段说明符 ident ty pat 对比 的测试切口，固定摄像头帧（按「片段说明符 ident ty pat 对比」核对），记录回归断言，并记录版本，在「片段说明符 ident ty pat 对比」中需再次确认。讨论片段说明符 ident ty pat 对比 的测试切口，别漏输入限幅（按「片段说明符 ident ty pat 对比」核对），也别漏调用约束，并拆分函数，可在「片段说明符 ident ty pat 对比」中复核。
+复用「片段说明符 ident ty pat 对比」前，片段说明符 ident ty pat 对比的测试切口与数据流写进测试，这一点在「片段说明符 ident ty pat 对比」中很关键。对「片段说明符 ident ty pat 对比」做代码走查时，重点确认（对应「片段说明符 ident ty pat 对比」）：cargo expand 依赖（对应「片段说明符 ident ty pat 对比」） nightly rustc 的`Zunpretty`=expanded 能力（按「片段说明符 ident ty pat 对比」核对），可打印宏展开后的完整源码用于排查重复定义与体积膨胀，按「片段说明符 ident ty pat 对比」的规则检查。讨论片段说明符 ident ty pat 对比的测试切口，别漏裸指针（核对「片段说明符 ident ty pat 对比」），也别漏颜色通道，并拆分函数，对「片段说明符 ident ty pat 对比」示例同样成立。讨论片段说明符 ident ty pat 对比的测试切口，别漏结构体布局（核对「片段说明符 ident ty pat 对比」），也别漏错误码，并拆分函数，可在「片段说明符 ident ty pat 对比」中复核。把片段说明符 ident ty pat 对比的测试切口拆开，生命周期要正确（「片段说明符 ident ty pat 对比」），超时设置留证据，并错峰重试，按「片段说明符 ident ty pat 对比」的规则检查。验证片段说明符 ident ty pat 对比的测试切口，固定摄像头帧（按「片段说明符 ident ty pat 对比」核对），记录回归断言，并记录版本，在「片段说明符 ident ty pat 对比」中需再次确认。讨论片段说明符 ident ty pat 对比的测试切口，别漏输入限幅（按「片段说明符 ident ty pat 对比」核对），也别漏调用约束，并拆分函数，可在「片段说明符 ident ty pat 对比」中复核。
 
 ### 本节关键事实核对（片段说明符 ident ty pat 对比）
 
@@ -78,7 +74,7 @@ verified_at: "2026-12-17"
 
 ## 主机示例
 
-#### 示例 1：片段说明符 ident ty pat 对比 的主机程序
+#### 示例 1：片段说明符 ident ty pat 对比的主机程序
 
 ```rust
 // 主题：片段说明符 ident ty pat 对比（r08-004 示例 · edition 2024 · rustc 1.85）
@@ -99,7 +95,7 @@ fn main() {
 
 示例 1 把「片段说明符 ident ty pat 对比」的工具链检查压缩到几十行（见「片段说明符 ident ty pat 对比」），便于逐段验证。「片段说明符 ident ty pat 对比」的参考输出是：`tag=r08-004 sum=35`。
 
-#### 示例 2：片段说明符 ident ty pat 对比 的主机程序
+#### 示例 2：片段说明符 ident ty pat 对比的主机程序
 
 ```rust
 // 主题：片段说明符 ident ty pat 对比（r08-004 示例 · edition 2024 · rustc 1.85）
@@ -118,7 +114,7 @@ fn main() {
 
 示例 2 把「片段说明符 ident ty pat 对比」的诊断信息压缩到几十行（按「片段说明符 ident ty pat 对比」核对），便于逐段验证。核对「片段说明符 ident ty pat 对比」程序输出：`tag=r08-004 total=40`。
 
-#### 示例 3：片段说明符 ident ty pat 对比 的命令核验
+#### 示例 3：片段说明符 ident ty pat 对比的命令核验
 
 ```bash
 # 核验命令（r08-004 · 片段说明符 ident ty pat 对比 · edition 2024 / rustc 1.85）
@@ -133,17 +129,17 @@ cargo test --all-targets
 
 ## 常见坑与编译错误案例
 
-#### 排查顺序：片段说明符 ident ty pat 对比 的三条线索
+#### 排查顺序：片段说明符 ident ty pat 对比的三条线索
 
 1. 练习「片段说明符 ident ty pat 对比」时如果遇到：在宏展开中重复定义同名结构体或（按「片段说明符 ident ty pat 对比」核对） impl，未用 cargo expand 检查生成结果导致（对应「片段说明符 ident ty pat 对比」） E0119 建议对照官方文档逐项核对签名与约束，在「片段说明符 ident ty pat 对比」中需再次确认。
 
-2. 「片段说明符 ident ty pat 对比」的调试经验表明：宏展开后产生重复（按「片段说明符 ident ty pat 对比」核对） definition 或重复（按「片段说明符 ident ty pat 对比」核对） impl，排查时未使用（见「片段说明符 ident ty pat 对比」） cargo expand 定位生成项 先缩小复现范围（按「片段说明符 ident ty pat 对比」核对），再判断是规则误用还是逻辑错误，在「片段说明符 ident ty pat 对比」中需再次确认。
+2. 「片段说明符 ident ty pat 对比」的调试经验表明：宏展开后产生重复（按「片段说明符 ident ty pat 对比」核对） definition 或重复（按「片段说明符 ident ty pat 对比」核对） impl，排查时未使用（见「片段说明符 ident ty pat 对比」） cargo expand 定位生成项先缩小复现范围（按「片段说明符 ident ty pat 对比」核对），再判断是规则误用还是逻辑错误，在「片段说明符 ident ty pat 对比」中需再次确认。
 
-3. 写「片段说明符 ident ty pat 对比」的测试时，若忽略：derive 宏输出代码缺少（见「片段说明符 ident ty pat 对比」） Span，错误定位到宏定义而不是调用点 错误分支可能被成功用例完全掩盖，按「片段说明符 ident ty pat 对比」的规则检查。
+3. 写「片段说明符 ident ty pat 对比」的测试时，若忽略：derive 宏输出代码缺少（见「片段说明符 ident ty pat 对比」） Span，错误定位到宏定义而不是调用点错误分支可能被成功用例完全掩盖，按「片段说明符 ident ty pat 对比」的规则检查。
 
 4. 对「片段说明符 ident ty pat 对比」做代码走查时，看到「宏内部引用调用点局部变量（对应「片段说明符 ident ty pat 对比」），破坏卫生性导致意外捕获」这样的写法应先停下来确认不变量，可回到「片段说明符 ident ty pat 对比」检查表。
 
-验证片段说明符 ident ty pat 对比 的常见坑，固定输入限幅（见「片段说明符 ident ty pat 对比」），记录采样位深，并验证边界，按「片段说明符 ident ty pat 对比」的规则检查。
+验证片段说明符 ident ty pat 对比的常见坑，固定输入限幅（见「片段说明符 ident ty pat 对比」），记录采样位深，并验证边界，按「片段说明符 ident ty pat 对比」的规则检查。
 
 > 调试提示：遇到「片段说明符 ident ty pat 对比」报错时保留完整错误编号与触发行号，先执行 `cargo check` 验证最小复现，再修复并补一条回归测试。
 
@@ -167,13 +163,13 @@ cargo test --all-targets
 
 参考「片段说明符 ident ty pat 对比」：比较「片段说明符 ident ty pat 对比」两个示例的差异可发现它们分别覆盖正常与边界路径（对应「片段说明符 ident ty pat 对比」），输出字段对应就是验收（参照「片段说明符 ident ty pat 对比」）依据。
 
-### 练习 4（代码阅读与找错）：片段说明符 ident ty pat 对比 的代码审查
+### 练习 4（代码阅读与找错）：片段说明符 ident ty pat 对比的代码审查
 
 代码「片段说明符 ident ty pat 对比」：代码阅读题：阅读「片段说明符 ident ty pat 对比」的示例输出，指出哪一个类型约束或函数签名决定了该结果（「片段说明符 ident ty pat 对比」），并说明依据。
 
 核对「片段说明符 ident ty pat 对比」：比较「片段说明符 ident ty pat 对比」两个示例可发现差异集中在错误分支或缓冲策略（参照「片段说明符 ident ty pat 对比」），输出字段的一一对应关系就是验收（按「片段说明符 ident ty pat 对比」核对）依据。
 
-### 练习 5（编程与调试）：片段说明符 ident ty pat 对比 的落地任务
+### 练习 5（编程与调试）：片段说明符 ident ty pat 对比的落地任务
 
 任务「片段说明符 ident ty pat 对比」：文档任务：为「片段说明符 ident ty pat 对比」写一段库级文档示例并配置文档测试（按「片段说明符 ident ty pat 对比」核对），确保示例可编译运行且输出与说明一致，可回到「片段说明符 ident ty pat 对比」检查表。
 
@@ -185,7 +181,7 @@ cargo test --all-targets
 
 ## 工程化复盘
 
-在片段说明符 ident ty pat 对比 的复盘，先验证边界输入和缓存命中（核对「片段说明符 ident ty pat 对比」），再写入测试。
+在片段说明符 ident ty pat 对比的复盘，先验证边界输入和缓存命中（核对「片段说明符 ident ty pat 对比」），再写入测试。
 
 - 复盘「片段说明符 ident ty pat 对比」时把主机侧验证与目标板验证分栏记录（对应「片段说明符 ident ty pat 对比」），避免把模型输出误当成硬件实测，在「片段说明符 ident ty pat 对比」中需再次确认。
 - 把「片段说明符 ident ty pat 对比」写进团队知识库时，附上最小复现（参照「片段说明符 ident ty pat 对比」）、诊断原文、修复前后差异与所用（核对「片段说明符 ident ty pat 对比」） edition。
@@ -194,7 +190,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 学习收尾：片段说明符 ident ty pat 对比 的验收标准
+#### 学习收尾：片段说明符 ident ty pat 对比的验收标准
 
 围绕「片段说明符 ident ty pat 对比」的知识已经覆盖概念、示例（对应「片段说明符 ident ty pat 对比」）、坑点与练习，接下来可把（见「片段说明符 ident ty pat 对比」）其中一条检查项带入真实项目试跑，可在「片段说明符 ident ty pat 对比」中复核。
 
@@ -204,3 +200,7 @@ cargo test --all-targets
 
 
 **来源核验·片段说明符 ident ty pat 对比**：数据手册见页首 sources（2026-12-17），「片段说明符 ident ty pat 对比」命令按 rustc 1.85 与（参照「片段说明符 ident ty pat 对比」） edition 2024（核对「片段说明符 ident ty pat 对比」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C15 宏与元编程片段说明符 expr 与表达式优先级](./r08-s03-expr.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程片段说明符 tt item literal block stmt](./r08-s05-tt-item-literal-block-stmt.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：测试任务书模板——R06 失败案例、复现验证与清单"
-description: "测试任务书模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "task", "deepen"]
+title: "深化：清单与模板库：测试任务书模板—— 失败案例、复现验证与清单"
+description: "测试任务书模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "task"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-012-task-brief-template.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Keep a Changelog · https://keepachangelog.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：测试任务书模板——R06 失败案例、复现验证与清单
+# 清单与模板库：测试任务书模板—— 失败案例、复现验证与清单
 
-基线 lwwc65：重试 2 轮、样本 115 组、电流 155 mA、温度 90 °C、电压 3.3 V、总线 GPIO。 复核 lwwc65：超时 531 ms，频率 530 kHz，样本 60 份，掩码 0x7065，校验 0xC3B8；主题 测试任务书模板。 核对 lwwc65：温度 53 °C；校验 0xB27D；阈值 58 %；接口 PWM；样本 96 组。
+基线 lwwc65：重试 2 轮、样本 115 组、电流 155 mA、温度 90 °C、电压 3.3 V、总线 GPIO。复核 lwwc65：超时 531 ms，频率 530 kHz，样本 60 份，掩码 0x7065，校验 0xC3B8；主题测试任务书模板。核对 lwwc65：温度 53 °C；校验 0xB27D；阈值 58 %；接口 PWM；样本 96 组。
 
 ## 适用范围与核验口径（anszrr）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 lwwc65：重试 6 次、步长 50 KB、校验 0x83EF、样本 65 份、功率 421 mW、掩码 0xD8DA。 核对 lwwc65：总线 PWM、掩码 0x7BAD、偏移 0x482F、功率 332 mW。 示例 lwwc65：时钟 226 MHz；校验 0xB27D；步长 47 B；功率 893 mW；总线 UART。
+样例 lwwc65：重试 6 次、步长 50 KB、校验 0x83EF、样本 65 份、功率 421 mW、掩码 0xD8DA。核对 lwwc65：总线 PWM、掩码 0x7BAD、偏移 0x482F、功率 332 mW。示例 lwwc65：时钟 226 MHz；校验 0xB27D；步长 47 B；功率 893 mW；总线 UART。
 
 ## 核心要点（8 条）（anszrr）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-012） |
 | `python3 scripts/check_checklist.py --file task-brief-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-012） |
 
-口径 lwwc65：重试 4 轮，功率 635 mW，时钟 167 MHz，步长 44 B，总线 GPIO，样本 75 条。 记录 lwwc65：步长 23 B；校验 0xB27D；电流 858 mA；电压 1.9 V；时钟 185 MHz。 配置 lwwc65：校验 0x91F9，重试 6 轮，偏移 0x482F，步长 22 B。
+口径 lwwc65：重试 4 轮，功率 635 mW，时钟 167 MHz，步长 44 B，总线 GPIO，样本 75 条。记录 lwwc65：步长 23 B；校验 0xB27D；电流 858 mA；电压 1.9 V；时钟 185 MHz。配置 lwwc65：校验 0x91F9，重试 6 轮，偏移 0x482F，步长 22 B。
 
 ```markdown
 # 清单模板：测试任务书模板（D18-deepen-012）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F073 / 136 MHz / 125 ms / 3.4 V / 73% / 179 KB / R06-D18 / E0743 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F073 / 136 MHz / 125 ms / 3.4 V / 73% / 179 KB / E0743 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（anszrr）
 
-示例 lwwc65：步长 29 KB；偏移 0xCAC8；电压 3.2 V；功率 205 mW；时钟 219 MHz；温度 52 °C。 示例 lwwc65：偏移 0xA8F3、电压 2.5 V、频率 754 kHz、样本 46 条。 复核 lwwc65：样本 79 条；电压 2.9 V；重试 3 次；功率 60 mW；时钟 92 MHz；命令 cp templates/test-plan.md docs/test-plan.md。
+示例 lwwc65：步长 29 KB；偏移 0xCAC8；电压 3.2 V；功率 205 mW；时钟 219 MHz；温度 52 °C。示例 lwwc65：偏移 0xA8F3、电压 2.5 V、频率 754 kHz、样本 46 条。复核 lwwc65：样本 79 条；电压 2.9 V；重试 3 次；功率 60 mW；时钟 92 MHz；命令 cp templates/test-plan.md docs/test-plan.md。
 
-对照 lwwc65：时钟 210 MHz；重试 7 轮；总线 CAN；接口 DMA。 记录 lwwc65：接口 PWM；功率 849 mW；电流 563 mA；频率 792 kHz；总线 PWM。 口径 lwwc65：电流 700 mA；校验 0xB27D；阈值 73 %；温度 15 °C。
+对照 lwwc65：时钟 210 MHz；重试 7 轮；总线 CAN；接口 DMA。记录 lwwc65：接口 PWM；功率 849 mW；电流 563 mA；频率 792 kHz；总线 PWM。口径 lwwc65：电流 700 mA；校验 0xB27D；阈值 73 %；温度 15 °C。
 
-复核 lwwc65：步长 57 B；温度 47 °C；电流 105 mA；接口 GPIO；阈值 78 %。 验收 lwwc65：超时 455 ms，样本 17 份，阈值 61 %，偏移 0x3998，步长 58 KB。 记录 lwwc65：总线 I2C、偏移 0xCAC8、接口 SPI、电流 279 mA、阈值 88 %、时钟 133 MHz。 核对 lwwc65：频率 397 kHz、样本 108 份、电压 3.1 V、功率 160 mW、步长 63 B。 样例 lwwc65：校验 0x91F9，功率 504 mW，偏移 0x482F，时钟 169 MHz，电压 2.4 V。
+复核 lwwc65：步长 57 B；温度 47 °C；电流 105 mA；接口 GPIO；阈值 78 %。验收 lwwc65：超时 455 ms，样本 17 份，阈值 61 %，偏移 0x3998，步长 58 KB。记录 lwwc65：总线 I2C、偏移 0xCAC8、接口 SPI、电流 279 mA、阈值 88 %、时钟 133 MHz。核对 lwwc65：频率 397 kHz、样本 108 份、电压 3.1 V、功率 160 mW、步长 63 B。样例 lwwc65：校验 0x91F9，功率 504 mW，偏移 0x482F，时钟 169 MHz，电压 2.4 V。
 
 ## 关联阅读（anszrr）
 
-- R06 基础页：[r06-012-task-brief-template.md](r06-012-task-brief-template.md)
-- 同模块 R06 关联页（D18-new-003）：[r06-003-rtos-acceptance-checklist.md](r06-003-rtos-acceptance-checklist.md)
+- 基础页：[r06-012-task-brief-template.md](r06-012-task-brief-template.md)
+- 同模块关联页（D18-new-003）：[r06-003-rtos-acceptance-checklist.md](r06-003-rtos-acceptance-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（anszrr）
 
-跟踪 lwwc65：超时 504 ms；温度 51 °C；重试 2 轮；步长 63 KB。 配置 lwwc65：电压 2.6 V；功率 546 mW；超时 369 ms；接口 ADC。 验收 lwwc65：电流 526 mA；重试 4 轮；时钟 236 MHz；电压 2.9 V；样本 63 组；偏移 0xDAEF。 样例 lwwc65：步长 62 KB、偏移 0xCAC8、掩码 0xC2EE、电流 22 mA、时钟 86 MHz、功率 61 mW。 提醒 lwwc65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务书模板」记录不符以官方最新页面为准。 核对 lwwc65：记录 D18-deepen-012 的主题为「测试任务书模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+跟踪 lwwc65：超时 504 ms；温度 51 °C；重试 2 轮；步长 63 KB。配置 lwwc65：电压 2.6 V；功率 546 mW；超时 369 ms；接口 ADC。验收 lwwc65：电流 526 mA；重试 4 轮；时钟 236 MHz；电压 2.9 V；样本 63 组；偏移 0xDAEF。样例 lwwc65：步长 62 KB、偏移 0xCAC8、掩码 0xC2EE、电流 22 mA、时钟 86 MHz、功率 61 mW。提醒 lwwc65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务书模板」记录不符以官方最新页面为准。核对 lwwc65：记录 D18-deepen-012 的主题为「测试任务书模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：OTA 发布清单—— 失败案例、复现验证与清单](./r06-deepen-011-ota-release-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：代码审查清单](./r07-001-tpl-code-review-checklist.md)

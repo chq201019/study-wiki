@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 引脚映射速查表：UART 波特率误差与晶振时钟引脚（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） · R03-011）"
-description: "Linux pinmux/设备树/工具 引脚映射速查表：UART 波特率误差与晶振时钟引脚；适用 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具引脚映射速查表：UART 波特率误差与晶振时钟引脚（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））"
+description: "Linux pinmux/设备树/工具引脚映射速查表：UART 波特率误差与晶振时钟引脚；适用 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/linux-tools"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "linux-tools"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 引脚映射速查表：UART 波特率误差与晶振时钟引脚（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） · R03-011）
+# Linux pinmux/设备树/工具引脚映射速查表：UART 波特率误差与晶振时钟引脚（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-011
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,12 +41,12 @@ sources:
 2. **UART 实例与引脚总览**：Linux serial/tty 子系统（/dev/ttyS*、/dev/ttyAMA*、/dev/ttyUSB*）；焦点资源 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias），备用/交叉资源 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）。先按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 校验封装与引脚复用编号，再改原理图或板级连线。
 3. **UART 波特率误差与晶振时钟引脚｜信号分组与方向**：/dev/ttyUSB0（USB-UART 适配器）；/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）。复核每个引脚的输入/输出/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **UART 波特率误差与晶振时钟引脚｜电平、上拉与终端**：RS485 用 DT 属性或 ioctl 控制方向；板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
-5. **UART 波特率误差与晶振时钟引脚｜时钟与引脚复用约束**：设置前查验 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 的外设时钟源与复用选择；DT aliases/serial 节点 与 RS485 属性 linux,rs485-enabled-at-boot-time 决定分频/模式；Linux serial/tty 子系统（/dev/ttyS*、/dev/ttyAMA*、/dev/ttyUSB*）。
+5. **UART 波特率误差与晶振时钟引脚｜时钟与引脚复用约束**：设置前查验 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 的外设时钟源与复用选择；DT aliases/serial 节点与 RS485 属性 linux,rs485-enabled-at-boot-time 决定分频/模式；Linux serial/tty 子系统（/dev/ttyS*、/dev/ttyAMA*、/dev/ttyUSB*）。
 6. **UART 波特率误差与晶振时钟引脚｜启动、调试与下载避让**：GPIO 输出/输入/上下拉（libgpiod settings）、GPIO 边沿事件（rising/falling/both） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 gpiodetect。
 7. **UART 波特率误差与晶振时钟引脚｜四类总线交叉查验**：同页还需查验 I2C：Linux i2c-dev/i2c-core 子系统（/dev/i2c-N，由 DT 节点启用）；SPI：Linux spidev/spi-core 子系统（/dev/spidevX.Y，由 DT 启用）；CAN：Linux SocketCAN（can0/can1，由 DT 启用 CAN 控制器或 SPI MCP2515）；防止同一引脚被多总线/多外设占用。
 8. **UART 波特率误差与晶振时钟引脚｜典型模块引脚选择**：1-Wire 温度（DT w1-gpio）、看门狗守护（/dev/watchdog + systemd） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **UART 波特率误差与晶振时钟引脚｜中断/DMA 引脚限制**：ioctl(TIOCSRS485) 与 serial_core 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
-10. **UART 波特率误差与晶振时钟引脚｜封装/板卡差异**：同系列不同封装或板卡（Linux pwm/pinctrl/watchdog 子系统 等）排针引出不同；以板级原理图和 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
+10. **UART 波特率误差与晶振时钟引脚｜封装/板卡差异**：同系列不同封装或板卡（Linux pwm/pinctrl/watchdog 子系统等）排针引出不同；以板级原理图和 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **UART 波特率误差与晶振时钟引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **UART 波特率误差与晶振时钟引脚｜来源与核验边界**：核验日期 2026-12-16；根据 libgpiod 2.1.x man pages（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 与 Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试根据。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-011 · Linux pinmux/设备树/工具 · UART 工具链 | 核验日期 2026-12-16
+#  · Linux pinmux/设备树/工具 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）
 ls /sys/class/pwm/
 echo 0 > /sys/class/pwm/pwmchip0/export
@@ -73,12 +71,12 @@ dtc -I dtb -O dts /boot/dtb/board.dtb > board.dts
 dtc -I dts -O dtb -o board.dtb board.dts
 fdtdump board.dtb
 cat /proc/interrupts
-echo 'verify R03-011 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-处理 Linux pinmux/设备树/工具（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））的「UART 波特率误差与晶振时钟引脚」时，把 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 作为入口、/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 Linux pinmux/设备树/工具（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））的「UART 波特率误差与晶振时钟引脚」时，把 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 作为入口、/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-011 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「UART 波特率误差与晶振时钟引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-011）
+## 总线实作任务单
 
 - 任务 A（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））：围绕「UART 波特率误差与晶振时钟引脚」在 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 上搭建最小复验，记录 `gpioinfo` 的输出，并查验 `serial_core` 的读回值。
-- 任务 B：以 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 作交叉比对，对照 `tty/serial 驱动` 与 `/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）` 比对波形、电平与状态标志，记录 R03-011 实测数据。
+- 任务 B：以 /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 作交叉比对，对照 `tty/serial 驱动` 与 `/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「console 占用导致登录提示与业务串口冲突」边界场景，按本篇定位步骤排查并用 `gpioset -c gpiochip0 17=1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-011｜核验人/日期：______。
+- 验收记录：型号 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-011 复核命令单 | Linux pinmux/设备树/工具 | libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）
+#  复核命令单 | Linux pinmux/设备树/工具 | libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）
 # 主题: UART 波特率误差与晶振时钟引脚 | 总线: UART | 焦点: /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 gpiodetect --version
 gpiodetect
-echo 'verify R03-011 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）；/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） | /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） / /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 复用与电平核对 | R03-011-P017 |
-| 寄存器与标志 | RS485 属性 linux,rs485-enabled-at-boot-time / tty/serial 驱动 | 示例地址 0x48；按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 读回 | R03-011-R540 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-011-T531 |
-| 错误注入与恢复 | RS485 收发方向未切换导致回显/丢包 | 轮询超时 41 ms；清标志后重试并记录波形 | R03-011-E197 |
-| 复核命令与证据 | `gpioset -c gpiochip0 17=1` | libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）；保留日志/抓包/寄存器读回 | R03-011-C000 |
+| 本页引脚组合 | /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias）；/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） | /dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） / dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） 复用与电平核对 | |
+| 寄存器与标志 | RS485 属性 linux,rs485-enabled-at-boot-time / tty/serial 驱动 | 示例地址 0x48；按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RS485 收发方向未切换导致回显/丢包 | 轮询超时 41 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioset -c gpiochip0 17=1` | libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：/dev/ttyS0 或 /dev/ttyAMA0（调试串口，按板级 DT/alias） → RS485 属性 linux,rs485-enabled-at-boot-time → RS485 收发方向未切换导致回显/丢包 → `gpioset -c gpiochip0 17=1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-011-linux-tools-uart-7330；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x28 0x6D 0xD6 0xC2 41` | UART 回显/帧解析比对 | R03-011-V856 |
-| V2 | `3F 0D 0A 0xDA 0x2A 0xFE 0x0B 41` | UART 回显/帧解析比对 | R03-011-V942 |
-| V3 | `3F 0D 0A 0xB4 0x06 0xA5 0x2C 41` | UART 回显/帧解析比对 | R03-011-V482 |
-| V4 | `3F 0D 0A 0xDD 0xB5 0x36 0x15 41` | UART 回显/帧解析比对 | R03-011-V412 |
-| V5 | `3F 0D 0A 0xEF 0x02 0x50 0x52 41` | UART 回显/帧解析比对 | R03-011-V296 |
-| V6 | `3F 0D 0A 0xBE 0xFE 0x5E 0xBC 41` | UART 回显/帧解析比对 | R03-011-V144 |
-| V7 | `3F 0D 0A 0xDB 0x98 0xFB 0x22 41` | UART 回显/帧解析比对 | R03-011-V739 |
-| V8 | `3F 0D 0A 0xE0 0x6C 0x22 0x63 41` | UART 回显/帧解析比对 | R03-011-V735 |
+| V1 | `3F 0D 0A 0x28 0x6D 0xD6 0xC2 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xDA 0x2A 0xFE 0x0B 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xB4 0x06 0xA5 0x2C 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xDD 0xB5 0x36 0x15 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xEF 0x02 0x50 0x52 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xBE 0xFE 0x5E 0xBC 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xDB 0x98 0xFB 0x22 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xE0 0x6C 0x22 0x63 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-011 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x48; SPEED=100000; BITRATE=250k; SAMPLE=81; TIMEOUT_MS=41
-echo 'R03-011 uart linux-tools 407382'
+echo ' uart linux-tools 407382'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-011 uart linux-tools 407382'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-linux-tools-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-linux-tools-pinout-011.md)
+- [相关速查表：（同系列同表型）](./r03-linux-tools-pinout-001.md)
+- [上一轮同类速查表](./r02-linux-tools-pinout-011.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具引脚映射速查表：UART 隔离/浪涌保护与共地引脚（Li](./r03-linux-tools-pinout-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具移植/验证速查表：从 BeagleBone/Orange](./r03-linux-tools-porting-001.md)

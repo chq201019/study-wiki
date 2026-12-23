@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：API 迁移与兼容层"
-description: "API 迁移与兼容层：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "api"]
+description: "API 迁移与兼容层：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "api"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：API 迁移与兼容层
 
-跟踪 qylh65：校验 0xFFDE、超时 532 ms、电流 459 mA、掩码 0xE33E、重试 3 轮。 基线 qylh65：电流 452 mA；温度 43 °C；掩码 0xAF1D；重试 8 次；接口 ADC；主题 API 迁移与兼容层。 样例 qylh65：接口 UART；重试 4 次；校验 0xA18E；超时 145 ms；电压 2.2 V；电流 655 mA。
+跟踪 qylh65：校验 0xFFDE、超时 532 ms、电流 459 mA、掩码 0xE33E、重试 3 轮。基线 qylh65：电流 452 mA；温度 43 °C；掩码 0xAF1D；重试 8 次；接口 ADC；主题 API 迁移与兼容层。样例 qylh65：接口 UART；重试 4 次；校验 0xA18E；超时 145 ms；电压 2.2 V；电流 655 mA。
 
 ## 适用范围与核验口径（avnmyz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 qylh65：电流 399 mA；总线 CAN；步长 30 KB；温度 33 °C；偏移 0xA11B。 口径 qylh65：功率 844 mW，样本 89 份，偏移 0x0322，重试 4 次，总线 CAN。 基线 qylh65：时钟 54 MHz；阈值 93 %；频率 141 kHz；掩码 0xE33E。
+对照 qylh65：电流 399 mA；总线 CAN；步长 30 KB；温度 33 °C；偏移 0xA11B。口径 qylh65：功率 844 mW，样本 89 份，偏移 0x0322，重试 4 次，总线 CAN。基线 qylh65：时钟 54 MHz；阈值 93 %；频率 141 kHz；掩码 0xE33E。
 
 ## 核心要点（8 条）（avnmyz）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-002） |
 | `pytest -q tests/test_api_migration.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-002） |
 
-配置 qylh65：频率 59 kHz；接口 SPI；偏移 0x0322；时钟 77 MHz。 样例 qylh65：校验 0xFFDE；频率 125 kHz；接口 UART；功率 669 mW。 验收 qylh65：时钟 198 MHz；重试 1 轮；掩码 0xAF1D；电压 3.6 V。
+配置 qylh65：频率 59 kHz；接口 SPI；偏移 0x0322；时钟 77 MHz。样例 qylh65：校验 0xFFDE；频率 125 kHz；接口 UART；功率 669 mW。验收 qylh65：时钟 198 MHz；重试 1 轮；掩码 0xAF1D；电压 3.6 V。
 
 ```bash
 # 主题：API 迁移与兼容层（D08-new-002）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006014 / 64 MHz / 30 ms / 3.3 V / 87% / 84 KB / R06-D08 / E0827 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006014 / 64 MHz / 30 ms / 3.3 V / 87% / 84 KB / E0827 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（avnmyz）
 
-配置 qylh65：功率 714 mW；频率 607 kHz；偏移 0x0322；接口 UART；步长 63 B。 跟踪 qylh65：样本 46 组、掩码 0x7309、偏移 0x0322、超时 504 ms。 跟踪 qylh65：偏移 0xE84F，步长 9 KB，重试 4 次，接口 GPIO，时钟 147 MHz，电压 3.2 V；命令 pytest -q。
+配置 qylh65：功率 714 mW；频率 607 kHz；偏移 0x0322；接口 UART；步长 63 B。跟踪 qylh65：样本 46 组、掩码 0x7309、偏移 0x0322、超时 504 ms。跟踪 qylh65：偏移 0xE84F，步长 9 KB，重试 4 次，接口 GPIO，时钟 147 MHz，电压 3.2 V；命令 pytest -q。
 
-核对 qylh65：电压 2.5 V，功率 85 mW，阈值 66 %，偏移 0xD7D3，超时 570 ms。 配置 qylh65：温度 28 °C，电流 676 mA，阈值 68 %，功率 696 mW，掩码 0x5B1A，偏移 0x41C9。 示例 qylh65：校验 0xFFDE，温度 88 °C，接口 SPI，总线 PWM。
+核对 qylh65：电压 2.5 V，功率 85 mW，阈值 66 %，偏移 0xD7D3，超时 570 ms。配置 qylh65：温度 28 °C，电流 676 mA，阈值 68 %，功率 696 mW，掩码 0x5B1A，偏移 0x41C9。示例 qylh65：校验 0xFFDE，温度 88 °C，接口 SPI，总线 PWM。
 
-基线 qylh65：样本 24 条，步长 13 B，功率 505 mW，时钟 65 MHz，重试 6 次。 跟踪 qylh65：样本 69 条，频率 114 kHz，阈值 74 %，电流 300 mA，接口 GPIO，偏移 0x41C9。 核对 qylh65：电压 3.3 V；温度 30 °C；时钟 102 MHz；步长 47 KB。 样例 qylh65：掩码 0xC948、样本 78 组、超时 482 ms、重试 1 轮、阈值 74 %、电压 3.6 V。 对照 qylh65：功率 888 mW，重试 3 次，偏移 0x0322，时钟 148 MHz。
+基线 qylh65：样本 24 条，步长 13 B，功率 505 mW，时钟 65 MHz，重试 6 次。跟踪 qylh65：样本 69 条，频率 114 kHz，阈值 74 %，电流 300 mA，接口 GPIO，偏移 0x41C9。核对 qylh65：电压 3.3 V；温度 30 °C；时钟 102 MHz；步长 47 KB。样例 qylh65：掩码 0xC948、样本 78 组、超时 482 ms、重试 1 轮、阈值 74 %、电压 3.6 V。对照 qylh65：功率 888 mW，重试 3 次，偏移 0x0322，时钟 148 MHz。
 
 ## 关联阅读（avnmyz）
 
-- R06 配套深化页：[r06-deepen-002-api-migration.md](r06-deepen-002-api-migration.md)
-- 同模块 R06 关联页（D08-new-007）：[r06-007-rollback-feature-flag.md](r06-007-rollback-feature-flag.md)
+- 配套深化页：[r06-deepen-002-api-migration.md](r06-deepen-002-api-migration.md)
+- 同模块关联页（D08-new-007）：[r06-007-rollback-feature-flag.md](r06-007-rollback-feature-flag.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（avnmyz）
 
-跟踪 qylh65：频率 703 kHz，时钟 46 MHz，校验 0xA18E，样本 20 份，阈值 65 %。 基线 qylh65：掩码 0xC948；电流 446 mA；接口 DMA；样本 33 份。 跟踪 qylh65：重试 8 轮、超时 395 ms、功率 523 mW、掩码 0xE33E、偏移 0xA11B、校验 0x651B。 记录 qylh65：温度 63 °C，重试 8 轮，偏移 0x0322，功率 95 mW。 提醒 qylh65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 迁移与兼容层」记录不符以官方最新页面为准。 核对 qylh65：记录 D08-new-002 的主题为「API 迁移与兼容层」，命令 pytest -q 的退出码与原始输出需一并归档。
+跟踪 qylh65：频率 703 kHz，时钟 46 MHz，校验 0xA18E，样本 20 份，阈值 65 %。基线 qylh65：掩码 0xC948；电流 446 mA；接口 DMA；样本 33 份。跟踪 qylh65：重试 8 轮、超时 395 ms、功率 523 mW、掩码 0xE33E、偏移 0xA11B、校验 0x651B。记录 qylh65：温度 63 °C，重试 8 轮，偏移 0x0322，功率 95 mW。提醒 qylh65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 迁移与兼容层」记录不符以官方最新页面为准。核对 qylh65：记录 D08-new-002 的主题为「API 迁移与兼容层」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：大重构拆步与检查点](./r06-001-big-refactor-steps.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：框架/SDK 迁移](./r06-003-framework-migration.md)

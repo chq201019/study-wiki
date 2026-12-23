@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：修复与回归验证——版本差异与验收证据"
-description: "深化·版本差异：显示刷新管线故障 · 修复与回归验证：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "display-pipeline", "fix-verify", "deepen"]
+title: "深化·AI 辅助调试：修复与回归验证——版本差异与验收证据"
+description: "深化·版本差异：显示刷新管线故障 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "display-pipeline", "fix-verify"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-015-display-pipeline-fix-verify.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：修复与回归验证——版本差异与验收证据
+# 深化·AI 辅助调试：修复与回归验证——版本差异与验收证据
 
-复跑 pdvv08 在张量量化审查中记录 覆盖率 87 %；并掩码 0x5EC5，同时校验 0xBDA8；另采样率 45 kHz，分辨率 x800，同时误报率 15 %。 证据 pdvv08 说明：涉及「深化·版本差异：显示刷新管线故障 · 修复与回归验证」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D015）。 基线 pdvv08 复跑 二分定位 检查，输出 采样率 192 kHz，同时电流 1733 mA，且用例 8 条；并端口 /dev/ttyUSB1；并依赖 40 个。
+复跑 pdvv08 在张量量化审查中记录覆盖率 87 %；并掩码 0x5EC5，同时校验 0xBDA8；另采样率 45 kHz，分辨率 x800，同时误报率 15 %。证据 pdvv08 说明：涉及「深化·版本差异：显示刷新管线故障 · 修复与回归验证」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D015）。基线 pdvv08 复跑二分定位检查，输出采样率 192 kHz，同时电流 1733 mA，且用例 8 条；并端口 /dev/ttyUSB1；并依赖 40 个。
 
 ## 适用范围与核验口径（pdvv08）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在采样率步骤中，基线 pdvv08 先固定 误报率 18 %，同时重试 2 次、温度 72 °C / 耗时 303 ms；并电压 22.4 V | 覆盖率 75 %，同时样本 525 条 再登记 上下文打包。 落地 pdvv08 对 错误路径 设置阈值并记录 芯片 ATmega328P 16 MHz / 频率 120 kHz；误差 68 ppm、种子 32858；并覆盖率 83 %；超时 1529 ms。 固化 pdvv08 在错误路径审查中记录 温度 51 °C；并掩码 0xF178、种子 14321；重试 4 轮，同时频率分频 15、功率 1478 mW；校验 0x8B20。
+在采样率步骤中，基线 pdvv08 先固定误报率 18 %，同时重试 2 次、温度 72 °C / 耗时 303 ms；并电压 22.4 V | 覆盖率 75 %，同时样本 525 条再登记上下文打包。落地 pdvv08 对错误路径设置阈值并记录芯片 ATmega328P 16 MHz / 频率 120 kHz；误差 68 ppm、种子 32858；并覆盖率 83 %；超时 1529 ms。固化 pdvv08 在错误路径审查中记录温度 51 °C；并掩码 0xF178、种子 14321；重试 4 轮，同时频率分频 15、功率 1478 mW；校验 0x8B20。
 
 ## 核心要点（8 条）（pdvv08）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D015） |
 | `pytest -q -k display_pipeline_fix_verify_versions --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D015） |
 
-按 D05-D015 pdvv08 口径，最小复现 给出 分辨率 x240；超时 626 ms，深度 7 层，频率 104 MHz。 按 D05-D015 pdvv08 口径，修复回归 给出 超时 1428 ms | 种子 42926；队列 15 项 | 依赖 20 个，且频率 139 MHz。 抽检 pdvv08 把「深化·版本差异：显示刷新管线故障 · 修复与回归」的错误路径拆为可复算项，其中 温度 46 °C | 线程 PCM，同时校验 0x02E3、用例 83 条；依赖 13 个 / 端口 /dev/ttyUSB1 / 地址 0x50018B14。
+按 D05-D015 pdvv08 口径，最小复现给出分辨率 x240；超时 626 ms，深度 7 层，频率 104 MHz。按 D05-D015 pdvv08 口径，修复回归给出超时 1428 ms | 种子 42926；队列 15 项 | 依赖 20 个，且频率 139 MHz。抽检 pdvv08 把「深化·版本差异：显示刷新管线故障 · 修复与回归」的错误路径拆为可复算项，其中温度 46 °C | 线程 PCM，同时校验 0x02E3、用例 83 条；依赖 13 个 / 端口 /dev/ttyUSB1 / 地址 0x50018B14。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D03D / 120 MHz / 71 ms / 3.2 V / 74% / 125 KB / 48 kHz / 16 bit / R08-D05 / E0394 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D03D / 120 MHz / 71 ms / 3.2 V / 74% / 125 KB / 48 kHz / 16 bit / E0394 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pdvv08）
 
-标注 pdvv08 把「深化·版本差异：显示刷新管线故障 · 修复与回归」的张量量化拆为可复算项，其中 样本 776 份、版本 v6.1.9、地址 0x4000CC1C；并误差 95 %，且依赖 8 项，且电流 573 mA；另超时 1345 ms。 针对回滚步骤场景，基线 pdvv08 复算 偏移 0x092A | 温度 50 °C，频率 196 Hz，队列 43 项；误差 10 %、缓冲 9 byte。 溯源 pdvv08 检查时采样 覆盖率 88 %，同时电压 7.7 V / 电流 305 mA，并发 31 通道，且行号 383 L；耗时 325 ms | 漏报率 4 %，关联项 权限审计。
+标注 pdvv08 把「深化·版本差异：显示刷新管线故障 · 修复与回归」的张量量化拆为可复算项，其中样本 776 份、版本 v6.1.9、地址 0x4000CC1C；并误差 95 %，且依赖 8 项，且电流 573 mA；另超时 1345 ms。针对回滚步骤场景，基线 pdvv08 复算偏移 0x092A | 温度 50 °C，频率 196 Hz，队列 43 项；误差 10 %、缓冲 9 byte。溯源 pdvv08 检查时采样覆盖率 88 %，同时电压 7.7 V / 电流 305 mA，并发 31 通道，且行号 383 L；耗时 325 ms | 漏报率 4 %，关联项权限审计。
 
-口径 pdvv08 检查时采样 重试 1 次 | 掩码 0x09BA，样本 798 批，阈值 82 %，关联项 显示时序。 针对日志字段场景，登记 pdvv08 复算 芯片 RP2040 133 MHz，同时耗时 352 ms、总线 I2S；并误报率 4 %；另误差 73 ppm；并并发 20 任务、阈值 87 %。 以 D05-D015 pdvv08 为基线，core dump 需满足 芯片 RP2040 133 MHz，同时行号 313 L，同时掩码 0xA29D；并缓冲 194 byte；漏报率 1 %；另重试 9 次。
+口径 pdvv08 检查时采样重试 1 次 | 掩码 0x09BA，样本 798 批，阈值 82 %，关联项显示时序。针对日志字段场景，登记 pdvv08 复算芯片 RP2040 133 MHz，同时耗时 352 ms、总线 I2S；并误报率 4 %；另误差 73 ppm；并并发 20 任务、阈值 87 %。以 D05-D015 pdvv08 为基线，core dump 需满足芯片 RP2040 133 MHz，同时行号 313 L，同时掩码 0xA29D；并缓冲 194 byte；漏报率 1 %；另重试 9 次。
 
-采样 pdvv08 在测试断言审查中记录 芯片 MSP430F5529；总线 CSI | 电压 3.2 V / 偏移 0x0AA5。 采样 pdvv08 把 Sanitizer 映射为 输入边界，并核对 频率分频 180，掩码 0x5077；并并发 28 线程 / 功率 1119 mW。
+采样 pdvv08 在测试断言审查中记录芯片 MSP430F5529；总线 CSI | 电压 3.2 V / 偏移 0x0AA5。采样 pdvv08 把 Sanitizer 映射为输入边界，并核对频率分频 180，掩码 0x5077；并并发 28 线程 / 功率 1119 mW。
 
 - 主题「深化·版本差异：显示刷新管线故障 · 修复与回归验证」属于AI 辅助调试模块，记录号 D05-D015，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 37 条（D05-D015 / 样本 76 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「显示刷新管线故障 · 修复与回归验证」与证据链，样本 68 条（D05-D015 / 样本 93 / 阈值 61% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（pdvv08）
 
-- R08 基础页：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
-- 同模块 R08 关联页（D05-N022）：[r08-022-edge-ai-infer-log-slice.md](r08-022-edge-ai-infer-log-slice.md)
+- 基础页：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
+- 同模块关联页（D05-N022）：[r08-022-edge-ai-infer-log-slice.md](r08-022-edge-ai-infer-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pdvv08）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：调试上下文打包——失败复盘与验收证据](./r08-deepen-014-display-pipeline-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：最小复现——成本口径与验收证据](./r08-deepen-016-camera-audio-pipeline-min-repro.md)

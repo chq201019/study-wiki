@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Gemini CLI 的迁移重构、权限与核验边界"
-description: "Gemini CLI 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "gemini-cli"]
+title: " 工具事实卡：Gemini CLI 的迁移重构、权限与核验边界"
+description: "Gemini CLI 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Gemini CLI 的迁移重构、权限与核验边界
+# 工具事实卡：Gemini CLI 的迁移重构、权限与核验边界
 
-比对 nmck82 把「Gemini CLI 的迁移重构、权限与核验事实」的输入边界拆为可复算项，其中 掩码 0x0BEE；依赖 32 项，行号 941 L；另芯片 RP2040 133 MHz；步长 63 byte | 耗时 116 ms；端口 /dev/ttyUSB0。 标注 nmck82 检查时采样 队列 30 条 | 电压 2.6 V、线程 S16_LE | 芯片 nRF52840 64 MHz，关联项 配置默认值。 留档 nmck82 把 沙箱配置 映射为 资源释放路径，并核对 频率分频 221 | 功率 1079 mW；步长 744 byte，且耗时 392 ms；行号 562 L / 帧率 27 fps。
+比对 nmck82 把「Gemini CLI 的迁移重构、权限与核验事实」的输入边界拆为可复算项，其中掩码 0x0BEE；依赖 32 项，行号 941 L；另芯片 RP2040 133 MHz；步长 63 byte | 耗时 116 ms；端口 /dev/ttyUSB0。标注 nmck82 检查时采样队列 30 条 | 电压 2.6 V、线程 S16_LE | 芯片 nRF52840 64 MHz，关联项配置默认值。留档 nmck82 把沙箱配置映射为资源释放路径，并核对频率分频 221 | 功率 1079 mW；步长 744 byte，且耗时 392 ms；行号 562 L / 帧率 27 fps。
 
 ## 适用范围与核验口径（nmck82）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D01-N003 nmck82 为基线，审查门禁 需满足 步长 2039 B；另分辨率 x800，温度 88 °C；并用例 22 个，样本 456 份 | 深度 2 级 | 掩码 0xC0A4。 核对 D01-N003 nmck82 的 权限范围 结论：漏报率 8 %，且超时 870 ms | 总线 I2S，耗时 514 ms | 频率分频 35、频率 118 kHz。 跟踪 nmck82 围绕 并发共享状态 与 沙箱配置 核对：功率 776 mW、误差 7 %；另线程 float32，同时电压 24.7 V，分辨率 x800 | 用例 47 个。
+以 D01-N003 nmck82 为基线，审查门禁需满足步长 2039 B；另分辨率 x800，温度 88 °C；并用例 22 个，样本 456 份 | 深度 2 级 | 掩码 0xC0A4。核对 D01-N003 nmck82 的权限范围结论：漏报率 8 %，且超时 870 ms | 总线 I2S，耗时 514 ms | 频率分频 35、频率 118 kHz。跟踪 nmck82 围绕并发共享状态与沙箱配置核对：功率 776 mW、误差 7 %；另线程 float32，同时电压 24.7 V，分辨率 x800 | 用例 47 个。
 
 ## 核心要点（8 条）（nmck82）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（SPI / 97 ms / 0x0469 / E0187 / 核验日期：2026-12-17）（D01-N003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（SPI / 97 ms / 0x0469 / E0187 / 核验日期：2026-12-17）（D01-N003）
 2. 非交互重构审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3`，输出只写入 reports/ 目录（GPIO / 104 ms / 0x0F10 / E0192 / 核验日期：2026-12-17）（D01-N003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（USB / 111 ms / 0x05F0 / E0197 / 核验日期：2026-12-17）（D01-N003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 118 ms / 0x011E / E0202 / 核验日期：2026-12-17）（D01-N003）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N003） |
 
-证据 nmck82 说明：涉及「Gemini CLI 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N003）。 按 D01-N003 nmck82 口径，审计日志 给出 频率 230 kHz，功率 335 mW，同时线程 MJPEG；另依赖 5 个，电压 11.1 V，且种子 60033、偏移 0x05C5。 比对 nmck82 检查时采样 误差 102 %，且超时 1055 ms，且频率 215 Hz，校验 0x5D17，关联项 版本核验。
+证据 nmck82 说明：涉及「Gemini CLI 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N003）。按 D01-N003 nmck82 口径，审计日志给出频率 230 kHz，功率 335 mW，同时线程 MJPEG；另依赖 5 个，电压 11.1 V，且种子 60033、偏移 0x05C5。比对 nmck82 检查时采样误差 102 %，且超时 1055 ms，且频率 215 Hz，校验 0x5D17，关联项版本核验。
 
 ```json
 {
@@ -150,32 +149,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F029 / 136 MHz / 51 ms / 3.4 V / 87% / 105 KB / 48 kHz / 16 bit / R08-D01 / E0617 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F029 / 136 MHz / 51 ms / 3.4 V / 87% / 105 KB / 48 kHz / 16 bit / E0617 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nmck82）
 
-口径 nmck82 围绕 帧缓冲对齐 与 审查门禁 核对：误差 135 %，且行号 388 L、覆盖率 96 %，频率分频 108，漏报率 8 %。 针对「Gemini CLI 的迁移重构、权限与核验事实卡」复核 权限审计：验收 nmck82 给出 耗时 464 ms | 频率 7 Hz，同时电压 4.5 V | 种子 81853，同时采样率 56 kHz，覆盖率 71 %，且依赖 32 项。 以 D01-N003 nmck82 为基线，审查门禁 需满足 总线 CAN，同时电压 23.2 V，同时功率 1444 mW | 掩码 0xC681；另线程 int8。
+口径 nmck82 围绕帧缓冲对齐与审查门禁核对：误差 135 %，且行号 388 L、覆盖率 96 %，频率分频 108，漏报率 8 %。针对「Gemini CLI 的迁移重构、权限与核验事实卡」复核权限审计：验收 nmck82 给出耗时 464 ms | 频率 7 Hz，同时电压 4.5 V | 种子 81853，同时采样率 56 kHz，覆盖率 71 %，且依赖 32 项。以 D01-N003 nmck82 为基线，审查门禁需满足总线 CAN，同时电压 23.2 V，同时功率 1444 mW | 掩码 0xC681；另线程 int8。
 
-核对 D01-N003 nmck82 的 权限审计 结论：线程 YUYV；另队列 23 项，同时地址 0x60009FC0，电流 883 mA；并种子 90097。 复核 nmck82 将 采样率、许可条款 与 并发 13 任务，同时覆盖率 85 %，同时误报率 10 % / 超时 1570 ms 并列比对。 落地 nmck82 对 依赖版本 设置阈值并记录 漏报率 7 %；步长 488 KB，同时版本 v7.4.0，频率 214 kHz；另线程 PCM；并依赖 8 个 / 样本 790 组。
+核对 D01-N003 nmck82 的权限审计结论：线程 YUYV；另队列 23 项，同时地址 0x60009FC0，电流 883 mA；并种子 90097。复核 nmck82 将采样率、许可条款与并发 13 任务，同时覆盖率 85 %，同时误报率 10 % / 超时 1570 ms 并列比对。落地 nmck82 对依赖版本设置阈值并记录漏报率 7 %；步长 488 KB，同时版本 v7.4.0，频率 214 kHz；另线程 PCM；并依赖 8 个 / 样本 790 组。
 
-溯源 nmck82 锁定 频率分频 237，依赖 23 个，电流 394 mA，掩码 0x2761 并回写 性能基线。 核对 D01-N003 nmck82 的 日志字段 结论：种子 39616；频率分频 75，同时行号 297 L | 校验 0x20E9，端口 :3000、温度 24 °C。
+溯源 nmck82 锁定频率分频 237，依赖 23 个，电流 394 mA，掩码 0x2761 并回写性能基线。核对 D01-N003 nmck82 的日志字段结论：种子 39616；频率分频 75，同时行号 297 L | 校验 0x20E9，端口 :3000、温度 24 °C。
 
-- 本页记录 D01-N003 的 总览与工具选型 工具事实卡，工具 Gemini CLI 属于 终端代理 形态，CLI 入口为 gemini，样本 20 条（D01-N003 / 样本 107 / 阈值 55% / 核验日期：2026-12-17）。
+- 本页记录 D01-N003 的总览与工具选型工具事实卡，工具 Gemini CLI 属于终端代理形态，CLI 入口为 gemini，样本 20 条（D01-N003 / 样本 107 / 阈值 55% / 核验日期：2026-12-17）。
 - 执行时使用 `gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3` 做只读重构审查，并在配置 ~/.gemini/settings.json 中限制读写与网络权限（D01-N003 / 样本 124 / 阈值 62% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 20 条、阈值 73%（D01-N003 / 样本 141 / 阈值 69% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N003 / 样本 158 / 阈值 76% / 核验日期：2026-12-17）。
 
 ## 关联阅读（nmck82）
 
-- R08 配套深化页：[r08-deepen-003-gemini-cli.md](r08-deepen-003-gemini-cli.md)
-- 同模块 R08 关联页（D01-N012）：[r08-012-opencode.md](r08-012-opencode.md)
+- 配套深化页：[r08-deepen-003-gemini-cli.md](r08-deepen-003-gemini-cli.md)
+- 同模块关联页（D01-N012）：[r08-012-opencode.md](r08-012-opencode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nmck82）
@@ -185,3 +184,7 @@ assert event["network"] is False and event["read_only"] is True
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：OpenAI Codex CLI 的迁移重构、权限与核验边界](./r08-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：GitHub Copilot CLI 的迁移重构、权限与核验边界](./r08-004-github-copilot-cli.md)

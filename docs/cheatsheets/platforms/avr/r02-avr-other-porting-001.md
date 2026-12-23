@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 移植/验证速查表：从 STM32F1 迁到 其他 AVR——引脚复用与启动约束迁移（STM32F1 → 其他 AVR · R02-001）"
-description: "其他 AVR 移植/验证速查表：引脚复用与启动约束迁移；适用 STM32F1 → 其他 AVR 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 移植/验证速查表：从 STM32F1 迁到其他 AVR——引脚复用与启动约束迁移（STM32F1 → 其他 AVR）"
+description: "其他 AVR 移植/验证速查表：引脚复用与启动约束迁移；适用 STM32F1 → 其他 AVR 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
   - "series/avr-other"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
 series: "avr-other"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / STM32F1 → 其他 AVR / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 移植/验证速查表：从 STM32F1 迁到 其他 AVR——引脚复用与启动约束迁移（STM32F1 → 其他 AVR · R02-001）
+# 其他 AVR 移植/验证速查表：从 STM32F1 迁到其他 AVR——引脚复用与启动约束迁移（STM32F1 → 其他 AVR）
 
-> **适用型号/版本**：其他 AVR（代表：STM32F1 → 其他 AVR）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：其他 AVR（代表：STM32F1 → 其他 AVR）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,33 +36,33 @@ sources:
 
 ## 12 个核心要点
 
-1. **迁移范围与版本基线（从 STM32F1 平台迁到 其他 AVR 平台）**：目标为 其他 AVR（STM32F1 → 其他 AVR），目标 SDK 为 avr-gcc 14.2 + avr-libc 2.2.0；源平台为 STM32F1（STM32CubeF1 v1.8.x）。本表围绕「引脚复用与启动约束迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **从 STM32F1 平台迁到 其他 AVR 平台｜核心差异总览**：源 GPIO 模型 GPIOA_CRL；目标 GPIO 模型 PCICR/PCMSKx（经典）；源中断：中断向量名 EXTI0_IRQn、EXTI9_5_IRQn、EXTI15_10_IRQn；目标中断：经典 megaAVR：INT0–INT7 + PCINT0–3（EICRA/EICRB/EIMSK/PCICR）。重点标记不能直接映射的引脚、寄存器与 API。
-3. **从 STM32F1 平台迁到 其他 AVR 平台 / 引脚/封装/电气查验**：源引脚条件 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 ATmega4809 PE0–PE3（按键/中断），电平 5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额。先建立引脚对照表并查验启动/调试/复用/驱动能力，必要时加电平转换。
-4. **GPIO 初始化改写 · 从 STM32F1 平台迁到 其他 AVR 平台**：把源侧 HAL_TIM_PWM_Start() 改写为目标侧 ISR(PORTA_PORT_vect)，并且按 PCICR/PCMSKx（经典） 设定方向/上下拉/复用；目标侧 ATmega168PA/1284P 沿用 DDRx/PORTx/PINx 模型
-5. **中断与回调改写（从 STM32F1 平台迁到 其他 AVR 平台）**：源运用 EXTI9_5，目标运用 USART0_RX_vect；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
-6. **从 STM32F1 平台迁到 其他 AVR 平台｜定时器/PWM/时钟改写**：源定时器 TIM1（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM3/TIM4/TIM5（通用，TIM2/TIM5 在部分型号 32-bit）、TIM6/TIM7（基本秒级时基）、TIM8（高级，高密度型号）；目标定时器 ATmega168PA：Timer0/1/2（与 328P 类似）；将源寄存器 TIM1_ARR 与目标 OCR0A/B 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
-7. **从 STM32F1 平台迁到 其他 AVR 平台 / 低功耗/看门狗改写**：源低功耗 PWR_CR 的 PDDS/LPDS 控制进入方式，需清 PWR_CSR 标志；目标低功耗 经典 megaAVR：Idle/Power-down/Power-save/Standby；重写唤醒源、时钟门控与状态保存，查验看门狗超时/喂狗与复位行为，测量各模式电流。
-8. **工具链/构建改写 · 从 STM32F1 平台迁到 其他 AVR 平台**：目标构建命令 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 arm-none-eabi-gcc --version）不得直接复用，更新启动文件/链接脚本/板级设置。
-9. **5 步迁移法（要点版）（从 STM32F1 平台迁到 其他 AVR 平台）**：① 引脚/电源/电平复核；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归复验与记录；相应下方 5 步清单逐项打勾。
-10. **从 STM32F1 平台迁到 其他 AVR 平台｜复验用例与回归**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项复验；对比迁移前后频率、占空比、响应延迟与电流；保留 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 的构建与烧录记录。
-11. **从 STM32F1 平台迁到 其他 AVR 平台 / 易错边界与回滚**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
-12. **来源与核验 · 从 STM32F1 平台迁到 其他 AVR 平台**：核验日期 2026-12-16；源平台依据 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR）；目标平台依据 Microchip ATmega48A/48PA/88A/88PA/168A/168PA/328/P Datasheet DS40002061 与 Microchip ATmega1284P Datasheet DS40002065 与 ATmega4809 Datasheet DS40002183；迁移结果须在目标实板复测，未核验参数不得签核。
+1. **迁移范围与版本基线（从 STM32F1 平台迁到其他 AVR 平台）**：目标为其他 AVR（STM32F1 → 其他 AVR），目标 SDK 为 avr-gcc 14.2 + avr-libc 2.2.0；源平台为 STM32F1（STM32CubeF1 v1.8.x）。本表围绕「引脚复用与启动约束迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
+2. **从 STM32F1 平台迁到其他 AVR 平台｜核心差异总览**：源 GPIO 模型 GPIOA_CRL；目标 GPIO 模型 PCICR/PCMSKx（经典）；源中断：中断向量名 EXTI0_IRQn、EXTI9_5_IRQn、EXTI15_10_IRQn；目标中断：经典 megaAVR：INT0–INT7 + PCINT0–3（EICRA/EICRB/EIMSK/PCICR）。重点标记不能直接映射的引脚、寄存器与 API。
+3. **从 STM32F1 平台迁到其他 AVR 平台 / 引脚/封装/电气查验**：源引脚条件 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 ATmega4809 PE0–PE3（按键/中断），电平 5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额。先建立引脚对照表并查验启动/调试/复用/驱动能力，必要时加电平转换。
+4. **GPIO 初始化改写 · 从 STM32F1 平台迁到其他 AVR 平台**：把源侧 HAL_TIM_PWM_Start 改写为目标侧 ISR(PORTA_PORT_vect)，并且按 PCICR/PCMSKx（经典） 设定方向/上下拉/复用；目标侧 ATmega168PA/1284P 沿用 DDRx/PORTx/PINx 模型
+5. **中断与回调改写（从 STM32F1 平台迁到其他 AVR 平台）**：源运用 EXTI9_5，目标运用 USART0_RX_vect；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
+6. **从 STM32F1 平台迁到其他 AVR 平台｜定时器/PWM/时钟改写**：源定时器 TIM1（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM3/TIM4/TIM5（通用，TIM2/TIM5 在部分型号 32-bit）、TIM6/TIM7（基本秒级时基）、TIM8（高级，高密度型号）；目标定时器 ATmega168PA：Timer0/1/2（与 328P 类似）；将源寄存器 TIM1_ARR 与目标 OCR0A/B 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
+7. **从 STM32F1 平台迁到其他 AVR 平台 / 低功耗/看门狗改写**：源低功耗 PWR_CR 的 PDDS/LPDS 控制进入方式，需清 PWR_CSR 标志；目标低功耗经典 megaAVR：Idle/Power-down/Power-save/Standby；重写唤醒源、时钟门控与状态保存，查验看门狗超时/喂狗与复位行为，测量各模式电流。
+8. **工具链/构建改写 · 从 STM32F1 平台迁到其他 AVR 平台**：目标构建命令 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 arm-none-eabi-gcc --version）不得直接复用，更新启动文件/链接脚本/板级设置。
+9. **5 步迁移法（要点版）（从 STM32F1 平台迁到其他 AVR 平台）**：① 引脚/电源/电平复核；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归复验与记录；相应下方 5 步清单逐项打勾。
+10. **从 STM32F1 平台迁到其他 AVR 平台｜复验用例与回归**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项复验；对比迁移前后频率、占空比、响应延迟与电流；保留 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 的构建与烧录记录。
+11. **从 STM32F1 平台迁到其他 AVR 平台 / 易错边界与回滚**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
+12. **来源与核验 · 从 STM32F1 平台迁到其他 AVR 平台**：核验日期 2026-12-16；源平台依据 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR）；目标平台依据 Microchip ATmega48A/48PA/88A/88PA/168A/168PA/328/P Datasheet DS40002061 与 Microchip ATmega1284P Datasheet DS40002065 与 ATmega4809 Datasheet DS40002183；迁移结果须在目标实板复测，未核验参数不得签核。
 
 ## 对照表
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_CRL | PCICR/PCMSKx（经典） | 按 引脚复用与启动约束迁移 改写并回归测试；R02-001 目标 其他 AVR |
-| 中断与回调 | EXTI9_5 | USART0_RX_vect | 按 引脚复用与启动约束迁移 改写并回归测试；R02-001 目标 其他 AVR |
-| 定时器/PWM | TIM1_ARR | OCR0A/B | 按 引脚复用与启动约束迁移 改写并回归测试；R02-001 目标 其他 AVR |
-| 低功耗/唤醒 | RCC_APB2ENR | MCUCR | 按 引脚复用与启动约束迁移 改写并回归测试；R02-001 目标 其他 AVR |
-| 工具链/烧录 | arm-none-eabi-gcc --version | avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c | 按 引脚复用与启动约束迁移 改写并回归复验；R02-001 目标 其他 AVR |
+| GPIO 引脚/复用 | GPIOA_CRL | PCICR/PCMSKx（经典） | 按引脚复用与启动约束迁移改写并回归测试；目标其他 AVR |
+| 中断与回调 | EXTI9_5 | USART0_RX_vect | 按引脚复用与启动约束迁移改写并回归测试；目标其他 AVR |
+| 定时器/PWM | TIM1_ARR | OCR0A/B | 按引脚复用与启动约束迁移改写并回归测试；目标其他 AVR |
+| 低功耗/唤醒 | RCC_APB2ENR | MCUCR | 按引脚复用与启动约束迁移改写并回归测试；目标其他 AVR |
+| 工具链/烧录 | arm-none-eabi-gcc --version | avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c | 按引脚复用与启动约束迁移改写并回归复验；目标其他 AVR |
 
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · STM32F1 → 其他 AVR · R02-001
+/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · STM32F1 → 其他 AVR · 
  * 主题: 引脚复用与启动约束迁移 | 焦点: ATmega168PA D0–D13（兼容 Uno 布局） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,7 +77,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 其他 AVR（STM32F1 → 其他 AVR）的「引脚复用与启动约束迁移」时，把 ATmega168PA D0–D13（兼容 Uno 布局） 作为入口、UPDI 引脚（ATmega4809/ATtiny412） 作为交叉复核项，按对照表与代码片段做最小复验。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理其他 AVR（STM32F1 → 其他 AVR）的「引脚复用与启动约束迁移」时，把 ATmega168PA D0–D13（兼容 Uno 布局） 作为入口、UPDI 引脚（ATmega4809/ATtiny412） 作为交叉复核项，按对照表与代码片段做最小复验。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,29 +87,29 @@ void r02_pwm_init(void) {
 - 电气边界：5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额，焦点 ATmega168PA D0–D13（兼容 Uno 布局） 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
-## 从 STM32F1 平台迁到 其他 AVR 平台（5 步）
+## 从 STM32F1 平台迁到其他 AVR 平台（5 步）
 
-- 步骤 1（引脚与电气）：查验 STM32F1 与 其他 AVR 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 ATmega168PA D0–D13（兼容 Uno 布局） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_CRL / HAL_TIM_PWM_Start() 改为目标侧 PCICR/PCMSKx（经典） / ISR(PORTA_PORT_vect)，并测试上下拉、开漏与方向。
+- 步骤 1（引脚与电气）：查验 STM32F1 与其他 AVR 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 ATmega168PA D0–D13（兼容 Uno 布局） 的目标引脚。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_CRL / HAL_TIM_PWM_Start 改为目标侧 PCICR/PCMSKx（经典） / ISR(PORTA_PORT_vect)，并测试上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI9_5 到 USART0_RX_vect、TIM1_ARR 到 OCR0A/B，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 MCUCR 设置低功耗与唤醒，按 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c 构建/烧录/调试，查验看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32F1 → 其他 AVR）：围绕「引脚复用与启动约束迁移」在 ATmega168PA D0–D13（兼容 Uno 布局） 上搭建最小测试，记录 `avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c` 的输出，并复核 `EICRA/EICRB/EIMSK（经典）` 的读回值。
-- 任务 B：以 UPDI 引脚（ATmega4809/ATtiny412） 作交叉排查，对照 `TCA0_CTRLA/CTRLB/PER/CCMP0–2（ATmega4809）` 与 `INT1_vect` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 UPDI 引脚（ATmega4809/ATtiny412） 作交叉排查，对照 `TCA0_CTRLA/CTRLB/PER/CCMP0–2（ATmega4809）` 与 `INT1_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「PCINT/INT 不触发（使能位或标志位未清）」边界场景，按本篇定位步骤排查并用 `avr-size --format=avr --mcu=atmega1284p firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F1 → 其他 AVR｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F1 → 其他 AVR｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | 其他 AVR | STM32F1 → 其他 AVR
+#  复核命令单 | 其他 AVR | STM32F1 → 其他 AVR
 # 主题: 引脚复用与启动约束迁移 | 焦点: ATmega168PA D0–D13（兼容 Uno 布局）
 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-avr-other-porting-002.md)
+- [相关速查表：（同系列同表型）](./r02-avr-other-porting-002.md)
+
+---
+
+**上一篇**：[其他 AVR 引脚映射速查表：外部中断引脚优先级与分组（ATmega1284P](./r02-avr-other-pinout-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 移植/验证速查表：从 ATmega2560 迁到其他 AVR——RTOS/SDK](./r02-avr-other-porting-002.md)

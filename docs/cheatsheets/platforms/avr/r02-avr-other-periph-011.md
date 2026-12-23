@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 外设/寄存器速查表：中断优先级与向量表配置（ATmega128A · R02-011）"
-description: "其他 AVR 外设/寄存器速查表：中断优先级与向量表配置；适用 ATmega128A 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 外设/寄存器速查表：中断优先级与向量表配置（ATmega128A）"
+description: "其他 AVR 外设/寄存器速查表：中断优先级与向量表配置；适用 ATmega128A 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/avr-other"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "avr-other"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega128A / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 外设/寄存器速查表：中断优先级与向量表配置（ATmega128A · R02-011）
+# 其他 AVR 外设/寄存器速查表：中断优先级与向量表配置（ATmega128A）
 
-> **适用型号/版本**：其他 AVR（代表：ATmega128A）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-011
+> **适用型号/版本**：其他 AVR（代表：ATmega128A）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提 · 中断优先级与向量表设定**：实板测试重点 DDRx/PORTx/PINx（经典 megaAVR） 的外设时钟/复位是否已使能；avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设置顺序（焦点 DDRx/PORTx/PINx（经典 megaAVR））（中断优先级与向量表设置）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 DDRx/PORTx/PINx（经典 megaAVR） 与 PCICR/PCMSKx（经典） 查明写入生效。
 8. **中断优先级与向量表设定｜中断优先级与并发**：PORTA_PORT_vect（ATmega4809） 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **中断优先级与向量表设定 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 其他 AVR；所选器件型号与 avr-gcc -mmcu 参数不一致（ATmega4809 需 -mmcu=atmega4809 并链接 megaAVR core 启动） 是「中断优先级与向量表设定」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **中断优先级与向量表设定 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到其他 AVR；所选器件型号与 avr-gcc -mmcu 参数不一致（ATmega4809 需 -mmcu=atmega4809 并链接 megaAVR core 启动） 是「中断优先级与向量表设定」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 中断优先级与向量表设置**：运用 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c、avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 或调试器读回 DDRx/PORTx/PINx（经典 megaAVR） 与外设状态寄存器；结合 ATmega1284P PC0–PC7（I2C/GPIO） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性比对（中断优先级与向量表设定）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PORTA–F PINnCTRL（ATmega4809） 等目标寄存器逐项复验。
+11. **迁移与兼容性比对（中断优先级与向量表设定）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 PORTA–F PINnCTRL（ATmega4809） 等目标寄存器逐项复验。
 12. **中断优先级与向量表设定｜来源与边界说明**：核验日期 2026-12-16；基于 Microchip ATmega48A/48PA/88A/88PA/168A/168PA/328/P Datasheet DS40002061 与 Microchip ATmega1284P Datasheet DS40002065 与 ATmega4809 Datasheet DS40002183；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · 其他 AVR · ATmega128A · R02-011
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · 其他 AVR · ATmega128A · 
  * 主题: 中断优先级与向量表配置 | 焦点: DDRx/PORTx/PINx（经典 megaAVR） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,35 +78,35 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-围绕 其他 AVR 的「中断优先级与向量表设定」，先在实板或仿真中复验 DDRx/PORTx/PINx（经典 megaAVR），再对照 PCICR/PCMSKx（经典） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕其他 AVR 的「中断优先级与向量表设定」，先在实板或仿真中复验 DDRx/PORTx/PINx（经典 megaAVR），再对照 PCICR/PCMSKx（经典） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - 所选器件型号与 avr-gcc -mmcu 参数不一致（ATmega4809 需 -mmcu=atmega4809 并链接 megaAVR core 启动）。
 - ATmega4809 运用经典 DDRB/PORTB 寄存器写不生效（应运用 PORTB_DIR/OUT）。
 - ATmega1284P/485 引脚与 328P 不兼容导致 ISP 失败。
-- 复现边界：R02-011 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「中断优先级与向量表设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-011）
+## 实作任务单
 
 - 任务 A（ATmega128A）：围绕「中断优先级与向量表设置」在 DDRx/PORTx/PINx（经典 megaAVR） 上搭建最小复验，记录 `avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c` 的输出，并比对 `DDRx/PORTx/PINx（经典 megaAVR）` 的读回值。
-- 任务 B：以 PCICR/PCMSKx（经典） 作交叉比对，对照 `ICR1` 与 `INT1_vect` 比对周期、触发沿与标志清除，记录 R02-011 实测波形。
+- 任务 B：以 PCICR/PCMSKx（经典） 作交叉比对，对照 `ICR1` 与 `INT1_vect` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「PCINT/INT 不触发（使能位或标志位未清）」边界场景，按本页定位步骤排查并用 `avr-size --format=avr --mcu=atmega1284p firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega128A｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-011｜核验人/日期：______。
+- 验收记录：型号 ATmega128A｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-011 复核命令单 | 其他 AVR | ATmega128A
+#  复核命令单 | 其他 AVR | ATmega128A
 # 主题: 中断优先级与向量表配置 | 焦点: DDRx/PORTx/PINx（经典 megaAVR）
 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
-echo 'verify R02-011 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-011 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-012（同系列同表型）](./r02-avr-other-periph-012.md)
+- [相关速查表：（同系列同表型）](./r02-avr-other-periph-012.md)
+
+---
+
+**上一篇**：[其他 AVR 外设/寄存器速查表：Timer 比较匹配中断与外设联动（AT90USB1286](./r02-avr-other-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ATtiny412 · R](./r02-avr-other-periph-012.md)

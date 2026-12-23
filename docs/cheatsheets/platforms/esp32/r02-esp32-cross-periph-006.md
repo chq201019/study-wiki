@@ -1,18 +1,16 @@
 ---
-title: "ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-C6 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S2 ↔ ESP32-C6 · R02-006）"
-description: "ESP32-S2 ↔ ESP32-C6 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用；适用 ESP32-S2 ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-C6 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S2 ↔ ESP32-C6）"
+description: "ESP32-S2 ↔ ESP32-C6 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用；适用 ESP32-S2 ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-cross"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 ↔ ESP32-C6 / ESP32-S2 ↔ ESP32-C6 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes"
 ---
 
-# ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-C6 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S2 ↔ ESP32-C6 · R02-006）
+# ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-C6 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S2 ↔ ESP32-C6）
 
-> **适用型号/版本**：ESP32-S2 ↔ ESP32-C6（代表：ESP32-S2 ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-S2 ↔ ESP32-C6（代表：ESP32-S2 ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,14 +46,14 @@ sources:
 8. **IO_MUX 与 GPIO 矩阵复用 / 中断优先级与并发**：GPIO_INTR_ANYEDGE 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · IO_MUX 与 GPIO 矩阵复用**：禁止把其他系列寄存器/位域套用到 ESP32-S2 ↔ ESP32-C6；ESP_ERR_INVALID_STATE（LP 核镜像未加载） 是「IO_MUX 与 GPIO 矩阵复用」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（IO_MUX 与 GPIO 矩阵复用）**：运用 openocd -f board/esp32c6-builtin.cfg、riscv32-esp-elf-gdb build/app.elf 或调试器读回 ESP32-S2：GPIO_IN_REG 与外设状态寄存器；结合 GPIO0/GPIO1（ADC/普通 IO） 的实测波形/电平判断是设定异常还是电气异常。
-11. **IO_MUX 与 GPIO 矩阵复用｜迁移与兼容性复核**：本篇为跨平台对照，涉及 ESP32-S2 与 ESP32-C6 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 IO_MUX_GPIOx_REG 等目标寄存器逐项测试。
+11. **IO_MUX 与 GPIO 矩阵复用｜迁移与兼容性复核**：本篇为跨平台对照，涉及 ESP32-S2 与 ESP32-C6 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 IO_MUX_GPIOx_REG 等目标寄存器逐项测试。
 12. **IO_MUX 与 GPIO 矩阵复用 / 来源与边界说明**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes 与 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| IO_MUX_GPIOx_REG | GPIO 模式/数据（IO_MUX 与 GPIO 矩阵复用） | ESP32-S2：GPIO_IN_REG | 写前核实时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| IO_MUX_GPIOx_REG | GPIO 模式/数据（IO_MUX 与 GPIO 矩阵复用） | ESP32-S2：GPIO_IN_REG | 写前核实时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | RTC_GPIO_*（classic/S2/S3/C3/C6 子集） | 中断/复用设定（IO_MUX 与 GPIO 矩阵复用） | ESP32-S2：GPIO_IN_REG | 写前核实时钟已使能；RTC WDT 标志需按手册清除 |
 | ESP32-S2：GPIO_IN_REG | 定时器/PWM（IO_MUX 与 GPIO 矩阵复用） | ESP32-S2：GPIO_IN_REG | 写前校验时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 低功耗/唤醒（IO_MUX 与 GPIO 矩阵复用） | ESP32-S2：GPIO_IN_REG | 写前查明时钟已使能；GPIO_INTR_POSEDGE 标志需按手册清除 |
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S2 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S2 · ESP32-S2 ↔ ESP32-C6 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-S2 · ESP32-S2 ↔ ESP32-C6 · 
 // 主题: IO_MUX 与 GPIO 矩阵复用 | 焦点: ESP32-S2：GPIO_IN_REG
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### ESP32-C6 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C6 · ESP32-S2 ↔ ESP32-C6 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-C6 · ESP32-S2 ↔ ESP32-C6 · 
 // 主题: IO_MUX 与 GPIO 矩阵复用 | 焦点: ESP32-S2：GPIO_IN_REG
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -106,7 +104,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S2 ↔ ESP32-C6 的「IO_MUX 与 GPIO 矩阵复用」比对清单复核 ESP32-S2：GPIO_IN_REG 与 GPIO_ENABLE_REG，以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S2 与 ESP32-C6 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S2 ↔ ESP32-C6 的「IO_MUX 与 GPIO 矩阵复用」比对清单复核 ESP32-S2：GPIO_IN_REG 与 GPIO_ENABLE_REG，以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S2 与 ESP32-C6 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -120,21 +118,21 @@ void r02_timer_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S2 与 ESP32-C6 两侧；迁移前先查验本篇「IO_MUX 与 GPIO 矩阵复用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-S2 ↔ ESP32-C6）：围绕「IO_MUX 与 GPIO 矩阵复用」在 ESP32-S2：GPIO_IN_REG 上搭建最小测试，记录 `esptool.py --chip esp32s2 read_mac` 的输出，并比对 `GPIO_PINn_REG（INT_ENA/WAKEUP）` 的读回值。
-- 任务 B：以 GPIO_ENABLE_REG 作交叉排查，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIO_ENABLE_REG 作交叉排查，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) task_wdt: Task watchdog got triggered」边界场景，按本页定位步骤排查并用 `xtensa-esp32s2-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S2 ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2 ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-S2 ↔ ESP32-C6 | ESP32-S2 ↔ ESP32-C6
+#  复核命令单 | ESP32-S2 ↔ ESP32-C6 | ESP32-S2 ↔ ESP32-C6
 # 主题: IO_MUX 与 GPIO 矩阵复用 | 焦点: ESP32-S2：GPIO_IN_REG
 idf.py --version
 idf.py set-target esp32c6
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -153,4 +151,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-esp32-cross-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-cross-periph-001.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-C3 外设/寄存器速查表：外设时钟使能](./r02-esp32-cross-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-S2 引脚映射速查表：GPI](./r02-esp32-cross-pinout-001.md)

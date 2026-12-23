@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F1 · R02-004）"
-description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台看门狗寄存器对照；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F1）"
+description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台看门狗寄存器对照；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-api"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32F1 / ESP32 classic ↔ STM32F1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台 API 对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F1 · R02-004）
+# 跨平台 API 对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F1）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **跨平台看门狗寄存器对照 / 时钟使能、复位与访问前提**：写代码前先锁定 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 的外设时钟/复位是否已使能；idf.py set-target esp32 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设置顺序（焦点 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO） · 跨平台看门狗寄存器对照**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与 AVR DDRx/PORTx/PINx 查明写入生效。
 8. **中断优先级与并发（跨平台看门狗寄存器对照）**：GPIO_INTR_LOW_LEVEL 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **跨平台看门狗寄存器对照｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F1；rst:0x1 (POWERON_RESET), boot:0x8 (SPI_FAST_FLASH_BOOT) strapping 异常 是「跨平台看门狗寄存器对照」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **跨平台看门狗寄存器对照｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F1；rst:0x1 (POWERON_RESET), boot:0x8 (SPI_FAST_FLASH_BOOT) strapping 异常是「跨平台看门狗寄存器对照」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **跨平台看门狗寄存器对照 / 调试观测与读回**：使用 idf.py build、idf.py -p /dev/ttyUSB0 flash monitor 或调试器读回 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与外设状态寄存器；结合 NRST/BOOT0/BOOT1（启动与复位） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验 · 跨平台看门狗寄存器对照**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 等目标寄存器逐项测试。
+11. **迁移与兼容性查验 · 跨平台看门狗寄存器对照**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 等目标寄存器逐项测试。
 12. **来源与边界说明（跨平台看门狗寄存器对照）**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -59,7 +57,7 @@ sources:
 | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 中断/复用设定（跨平台看门狗寄存器对照） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 定时器/PWM（跨平台看门狗寄存器对照） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 低功耗/唤醒（跨平台看门狗寄存器对照） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| TIMG_T0ALARMHI_REG | 外设时钟/状态（跨平台看门狗寄存器对照） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| TIMG_T0ALARMHI_REG | 外设时钟/状态（跨平台看门狗寄存器对照） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | RTC_CRL/CRH | 看门狗/复位（跨平台看门狗寄存器对照） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；RTC WDT 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ STM32F1 · R02-004
+// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ STM32F1 · 
 // 主题: 跨平台看门狗寄存器对照 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 参考: GPIO1/GPIO3（UART0 TX/RX）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · R02-004
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · 
  * 主题: 跨平台看门狗寄存器对照 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO */
 #include "stm32f1xx_hal.h"
 void r02_gpio_init(void) {
@@ -104,7 +102,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic ↔ STM32F1（ESP32 classic ↔ STM32F1）的「跨平台看门狗寄存器对照」场景，先锁定焦点资源 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与 AVR DDRx/PORTx/PINx，再用下方对照表规划引脚/寄存器/命令。 本表为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic ↔ STM32F1（ESP32 classic ↔ STM32F1）的「跨平台看门狗寄存器对照」场景，先锁定焦点资源 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与 AVR DDRx/PORTx/PINx，再用下方对照表规划引脚/寄存器/命令。本表为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -118,21 +116,21 @@ void r02_gpio_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；迁移前先比对本表「跨平台看门狗寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32F1）：围绕「跨平台看门狗寄存器对照」在 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并比对 `Linux /dev/gpiochipN + libgpiod/pinctrl/DT` 的读回值。
-- 任务 B：以 AVR DDRx/PORTx/PINx 作交叉排查，对照 `TIM1_ARR` 与 `RTC WDT` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 AVR DDRx/PORTx/PINx 作交叉排查，对照 `TIM1_ARR` 与 `RTC WDT` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「AFIO_MAPR SWJ_CFG 误设定导致 SWD 失联」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
+#  复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
 # 主题: 跨平台看门狗寄存器对照 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 idf.py --version
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -151,4 +149,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-api-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-periph-005.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗](./r02-cross-api-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：外设时](./r02-cross-api-periph-005.md)

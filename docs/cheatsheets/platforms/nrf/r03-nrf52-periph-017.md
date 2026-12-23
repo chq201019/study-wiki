@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（Seeed XIAO nRF52840 · R03-017）"
-description: "nRF52 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（Seeed XIAO nRF52840）"
+description: "nRF52 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Seeed XIAO nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（Seeed XIAO nRF52840 · R03-017）
+# nRF52 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（Seeed XIAO nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-017
+> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 收发器待机/使能与唤醒寄存器｜控制与命令寄存器**：TXB0CTRL、RXB0CTRL；先比对 CANINTF 的启停位、模式位与时钟使能；外置 MCP2515 由 SPIM 驱动（8 MHz 晶振，3.3V 供电），INT 接 GPIOTE 输入事件。
 4. **CAN 收发器待机/使能与唤醒寄存器｜状态与错误标志**：CANINTF、CANCTRL；MCP2515 CANINTF.TX0IF/RX0IF 未清；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **CAN 收发器待机/使能与唤醒寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；经 3.3V CAN 收发器接入总线，两端 120Ω 终端；P0.11（按钮/普通 IO 常用） 与 P0.13–P0.16（LED/按键/DK 外设） 的复用编号要在初始化前锁定。
-6. **CAN 收发器待机/使能与唤醒寄存器｜中断/DMA/过滤器设定**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_reset()（外置驱动） 与 mcp2515_set_bitrate()（外置驱动） 配合使用时注意缓冲生命周期与错误回调。
+6. **CAN 收发器待机/使能与唤醒寄存器｜中断/DMA/过滤器设定**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_reset（外置驱动） 与 mcp2515_set_bitrate（外置驱动） 配合使用时注意缓冲生命周期与错误回调。
 7. **CAN 收发器待机/使能与唤醒寄存器｜四类总线寄存器交叉复核**：同页还需复核 I2C：TWIM_TASKS_STARTRX；SPI：SPIM_PSEL.MOSI；UART：UARTE_PSEL.CTS；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 收发器待机/使能与唤醒寄存器｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CANINTF 与 CNF1 核实写入生效。
 9. **CAN 收发器待机/使能与唤醒寄存器｜寄存器读回与排错**：用调试器或 west --version 读回关键寄存器；MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 是「CAN 收发器待机/使能与唤醒寄存器」高发故障；对照 nRF52840 Product Specification v1.11 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · R03-017
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · 
  * 主题: CAN 收发器待机/使能与唤醒寄存器 | 适用: Seeed XIAO nRF52840 | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -81,7 +79,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-本页面向 nRF52（Seeed XIAO nRF52840）的「CAN 收发器待机/使能与唤醒寄存器」场景，先锁定焦点资源 CANINTF 与 CNF1，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-017 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 nRF52（Seeed XIAO nRF52840）的「CAN 收发器待机/使能与唤醒寄存器」场景，先锁定焦点资源 CANINTF 与 CNF1，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_mcp2515_cfg(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN 收发器待机/使能与唤醒寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-017）
+## 总线实作任务单
 
 - 任务 A（Seeed XIAO nRF52840）：围绕「CAN 收发器待机/使能与唤醒寄存器」在 CANINTF 上搭建最小复验，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并复核 `TXB0CTRL` 的读回值。
-- 任务 B：以 CNF1 作交叉查验，对照 `RXB0CTRL` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录 R03-017 实测数据。
+- 任务 B：以 CNF1 作交叉查验，对照 `RXB0CTRL` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-017｜核验人/日期：______。
+- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-017 复核命令单 | nRF52 | Seeed XIAO nRF52840
+#  复核命令单 | nRF52 | Seeed XIAO nRF52840
 # 主题: CAN 收发器待机/使能与唤醒寄存器 | 总线: CAN | 焦点: CANINTF
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
-echo 'verify R03-017 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | CANINTF / CNF1 复用与电平核对 | R03-017-P423 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x43；按 nRF52840 Product Specification v1.11 读回 | R03-017-R090 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-017-T891 |
-| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-017-E572 |
-| 复核命令与证据 | `nrfjprog --ids` | Seeed XIAO nRF52840；保留日志/抓包/寄存器读回 | R03-017-C429 |
+| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | CANINTF / CNF1 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x43；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | Seeed XIAO nRF52840；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：P0.22–P0.27（SPI/I2C/TWIM 常用） → TXB0CTRL → MCP2515 CANINTF.TX0IF/RX0IF 未清 → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-017-nrf52-can-0426；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x728 DLC=1 88 85 0C 72 6E` | CAN 2.0B 收发抓包比对 | R03-017-V964 |
-| V2 | `ID 0x1DE DLC=1 96 DA 1A 43 BD` | CAN 2.0B 收发抓包比对 | R03-017-V168 |
-| V3 | `ID 0x4EF DLC=1 71 E7 85 2B 5F` | CAN 2.0B 收发抓包比对 | R03-017-V407 |
-| V4 | `ID 0x409 DLC=1 A1 CE B9 9D 5D` | CAN 2.0B 收发抓包比对 | R03-017-V345 |
-| V5 | `ID 0x398 DLC=1 AE AA 6C 60 4F` | CAN 2.0B 收发抓包比对 | R03-017-V824 |
-| V6 | `ID 0x7A5 DLC=3 25 9A 63 52 C8` | CAN 2.0B 收发抓包比对 | R03-017-V174 |
-| V7 | `ID 0x5C6 DLC=8 36 C7 B9 94 64` | CAN 2.0B 收发抓包比对 | R03-017-V055 |
-| V8 | `ID 0x476 DLC=8 62 BD 72 D1 F4` | CAN 2.0B 收发抓包比对 | R03-017-V478 |
+| V1 | `ID 0x728 DLC=1 88 85 0C 72 6E` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x1DE DLC=1 96 DA 1A 43 BD` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x4EF DLC=1 71 E7 85 2B 5F` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x409 DLC=1 A1 CE B9 9D 5D` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x398 DLC=1 AE AA 6C 60 4F` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x7A5 DLC=3 25 9A 63 52 C8` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x5C6 DLC=8 36 C7 B9 94 64` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x476 DLC=8 62 BD 72 D1 F4` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-017 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x43; SPEED=100000; BITRATE=500k; SAMPLE=81; TIMEOUT_MS=35
-echo 'R03-017 can nrf52 585981'
+echo ' can nrf52 585981'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-017 can nrf52 585981'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-018（同系列同表型）](./r03-nrf52-periph-018.md)
-- [上一轮同类速查表 R02](./r02-nrf52-periph-017.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-periph-018.md)
+- [上一轮同类速查表](./r02-nrf52-periph-017.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：CAN 2.0B 位定时与帧格式（nRF52833-DK · R](./r03-nrf52-periph-016.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：I2C 控制寄存器与 START/STOP 命令序列（Adafr](./r03-nrf52-periph-018.md)

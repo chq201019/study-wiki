@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：嵌入式 HIL 测试 的任务书五件套——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL 测试 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "embedded-hil", "task-brief", "deepen"]
+title: "深化：提示工程：嵌入式 HIL 测试的任务书五件套—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL 测试 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-016-embedded-hil-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：嵌入式 HIL 测试 的任务书五件套——R06 失败案例、复现验证与清单
+# 提示工程：嵌入式 HIL 测试的任务书五件套—— 失败案例、复现验证与清单
 
-配置 rmdy12：时钟 169 MHz，掩码 0xF293，功率 334 mW，电流 799 mA，校验 0x2D0E。 归档 rmdy12：总线 GPIO；偏移 0x285F；重试 7 次；样本 46 份；主题 嵌入式 HIL 测试 · 任务书五件套。 样例 rmdy12：重试 8 轮、温度 45 °C、掩码 0xA16C、阈值 62 %、超时 508 ms。
+配置 rmdy12：时钟 169 MHz，掩码 0xF293，功率 334 mW，电流 799 mA，校验 0x2D0E。归档 rmdy12：总线 GPIO；偏移 0x285F；重试 7 次；样本 46 份；主题嵌入式 HIL 测试 · 任务书五件套。样例 rmdy12：重试 8 轮、温度 45 °C、掩码 0xA16C、阈值 62 %、超时 508 ms。
 
 ## 适用范围与核验口径（anhhbj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 rmdy12：超时 261 ms，掩码 0xF293，电压 3.2 V，步长 9 KB。 样例 rmdy12：重试 4 轮，电流 455 mA，超时 515 ms，频率 781 kHz。 复核 rmdy12：接口 I2C；超时 77 ms；总线 I2C；偏移 0x8BB5；重试 5 轮；功率 646 mW。
+记录 rmdy12：超时 261 ms，掩码 0xF293，电压 3.2 V，步长 9 KB。样例 rmdy12：重试 4 轮，电流 455 mA，超时 515 ms，频率 781 kHz。复核 rmdy12：接口 I2C；超时 77 ms；总线 I2C；偏移 0x8BB5；重试 5 轮；功率 646 mW。
 
 ## 核心要点（8 条）（anhhbj）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-016） |
 | `promptfoo eval -c eval_embedded-hil-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-016） |
 
-口径 rmdy12：阈值 55 %、偏移 0x285F、电流 288 mA、功率 560 mW、频率 164 kHz。 核对 rmdy12：总线 UART、校验 0x1DC8、电流 506 mA、频率 761 kHz、电压 2.7 V、偏移 0x327D。 跟踪 rmdy12：总线 UART，超时 54 ms，步长 51 KB，重试 4 轮，时钟 66 MHz，电压 2.5 V。
+口径 rmdy12：阈值 55 %、偏移 0x285F、电流 288 mA、功率 560 mW、频率 164 kHz。核对 rmdy12：总线 UART、校验 0x1DC8、电流 506 mA、频率 761 kHz、电压 2.7 V、偏移 0x327D。跟踪 rmdy12：总线 UART，超时 54 ms，步长 51 KB，重试 4 轮，时钟 66 MHz，电压 2.5 V。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · 任务书五件套（D02-deepen-016）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C033 / 112 MHz / 61 ms / 3.1 V / 65% / 115 KB / R06-D02 / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C033 / 112 MHz / 61 ms / 3.1 V / 65% / 115 KB / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（anhhbj）
 
-核对 rmdy12：校验 0x8BF9；偏移 0x285F；电压 1.8 V；阈值 73 %；重试 8 次；总线 UART。 复核 rmdy12：频率 646 kHz；总线 CAN；超时 125 ms；掩码 0x7897。 口径 rmdy12：接口 GPIO；步长 19 B；超时 154 ms；样本 55 组；命令 promptfoo eval -c promptfooconfig.yaml。
+核对 rmdy12：校验 0x8BF9；偏移 0x285F；电压 1.8 V；阈值 73 %；重试 8 次；总线 UART。复核 rmdy12：频率 646 kHz；总线 CAN；超时 125 ms；掩码 0x7897。口径 rmdy12：接口 GPIO；步长 19 B；超时 154 ms；样本 55 组；命令 promptfoo eval -c promptfooconfig.yaml。
 
-跟踪 rmdy12：电压 2.0 V；重试 2 轮；总线 SPI；步长 61 B；接口 CAN。 口径 rmdy12：校验 0x8BF9；偏移 0x285F；掩码 0xA16C；功率 746 mW；电流 78 mA；重试 7 次。 口径 rmdy12：步长 58 KB，频率 145 kHz，阈值 75 %，功率 774 mW，时钟 47 MHz。
+跟踪 rmdy12：电压 2.0 V；重试 2 轮；总线 SPI；步长 61 B；接口 CAN。口径 rmdy12：校验 0x8BF9；偏移 0x285F；掩码 0xA16C；功率 746 mW；电流 78 mA；重试 7 次。口径 rmdy12：步长 58 KB，频率 145 kHz，阈值 75 %，功率 774 mW，时钟 47 MHz。
 
-验收 rmdy12：功率 350 mW；步长 61 B；时钟 122 MHz；样本 92 份；偏移 0x1CC5。 归档 rmdy12：接口 CAN，超时 539 ms，掩码 0xA16C，频率 309 kHz，重试 2 轮，电压 3.6 V。 验收 rmdy12：电流 329 mA；步长 10 B；偏移 0xFEA6；接口 PWM。 基线 rmdy12：校验 0x8BF9；总线 UART；时钟 49 MHz；重试 4 次。 口径 rmdy12：样本 31 组，频率 449 kHz，阈值 56 %，时钟 76 MHz。
+验收 rmdy12：功率 350 mW；步长 61 B；时钟 122 MHz；样本 92 份；偏移 0x1CC5。归档 rmdy12：接口 CAN，超时 539 ms，掩码 0xA16C，频率 309 kHz，重试 2 轮，电压 3.6 V。验收 rmdy12：电流 329 mA；步长 10 B；偏移 0xFEA6；接口 PWM。基线 rmdy12：校验 0x8BF9；总线 UART；时钟 49 MHz；重试 4 次。口径 rmdy12：样本 31 组，频率 449 kHz，阈值 56 %，时钟 76 MHz。
 
 ## 关联阅读（anhhbj）
 
-- R06 基础页：[r06-016-embedded-hil-task-brief.md](r06-016-embedded-hil-task-brief.md)
-- 同模块 R06 关联页（D02-new-016）：[r06-016-embedded-hil-task-brief.md](r06-016-embedded-hil-task-brief.md)
+- 基础页：[r06-016-embedded-hil-task-brief.md](r06-016-embedded-hil-task-brief.md)
+- 同模块关联页（D02-new-016）：[r06-016-embedded-hil-task-brief.md](r06-016-embedded-hil-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（anhhbj）
 
-跟踪 rmdy12：阈值 83 %、时钟 176 MHz、电压 2.5 V、校验 0xCF9B、功率 369 mW。 归档 rmdy12：校验 0x8BF9；时钟 70 MHz；掩码 0xA16C；频率 492 kHz；电压 3.3 V。 跟踪 rmdy12：总线 I2C、接口 I2C、超时 565 ms、偏移 0x8BB5、电流 788 mA。 对照 rmdy12：重试 5 次；频率 602 kHz；阈值 58 %；校验 0xCF9B。 提醒 rmdy12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 任务书五件套」记录不符以官方最新页面为准。 核对 rmdy12：记录 D02-deepen-016 的主题为「嵌入式 HIL 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+跟踪 rmdy12：阈值 83 %、时钟 176 MHz、电压 2.5 V、校验 0xCF9B、功率 369 mW。归档 rmdy12：校验 0x8BF9；时钟 70 MHz；掩码 0xA16C；频率 492 kHz；电压 3.3 V。跟踪 rmdy12：总线 I2C、接口 I2C、超时 565 ms、偏移 0x8BB5、电流 788 mA。对照 rmdy12：重试 5 次；频率 602 kHz；阈值 58 %；校验 0xCF9B。提醒 rmdy12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 任务书五件套」记录不符以官方最新页面为准。核对 rmdy12：记录 D02-deepen-016 的主题为「嵌入式 HIL 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-015-property-mutation-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-017-embedded-hil-context-budget.md)

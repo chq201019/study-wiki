@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：集成/E2E 测试 的Few-shot 与反例——R06 失败案例、复现验证与清单"
-description: "集成/E2E 测试 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "integration-e2e", "few-shot", "deepen"]
+title: "深化：提示工程：集成/E2E 测试的Few-shot 与反例—— 失败案例、复现验证与清单"
+description: "集成/E2E 测试 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-008-integration-e2e-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：集成/E2E 测试 的Few-shot 与反例——R06 失败案例、复现验证与清单
+# 提示工程：集成/E2E 测试的Few-shot 与反例—— 失败案例、复现验证与清单
 
-配置 gqvy88：掩码 0xA35F，温度 90 °C，电压 2.5 V，超时 131 ms，时钟 229 MHz，偏移 0x9064。 样例 gqvy88：样本 50 组，阈值 86 %，电流 152 mA，总线 DMA，步长 7 B，温度 18 °C；主题 集成/E2E 测试 · Few-shot 与反例。 跟踪 gqvy88：阈值 84 %；温度 22 °C；总线 PWM；偏移 0x0374。
+配置 gqvy88：掩码 0xA35F，温度 90 °C，电压 2.5 V，超时 131 ms，时钟 229 MHz，偏移 0x9064。样例 gqvy88：样本 50 组，阈值 86 %，电流 152 mA，总线 DMA，步长 7 B，温度 18 °C；主题集成/E2E 测试 · Few-shot 与反例。跟踪 gqvy88：阈值 84 %；温度 22 °C；总线 PWM；偏移 0x0374。
 
 ## 适用范围与核验口径（isquuq）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 gqvy88：总线 I2C，样本 90 份，温度 51 °C，校验 0x16D5，接口 DMA。 基线 gqvy88：阈值 89 %；功率 300 mW；重试 3 次；校验 0x16D5。 对照 gqvy88：电压 2.5 V；校验 0xBD51；频率 584 kHz；超时 86 ms；步长 52 KB。
+跟踪 gqvy88：总线 I2C，样本 90 份，温度 51 °C，校验 0x16D5，接口 DMA。基线 gqvy88：阈值 89 %；功率 300 mW；重试 3 次；校验 0x16D5。对照 gqvy88：电压 2.5 V；校验 0xBD51；频率 584 kHz；超时 86 ms；步长 52 KB。
 
 ## 核心要点（8 条）（isquuq）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-008） |
 | `promptfoo eval -c eval_integration-e2e-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-008） |
 
-复核 gqvy88：功率 636 mW；阈值 91 %；偏移 0xF594；电压 3.0 V；重试 8 轮。 记录 gqvy88：超时 285 ms、频率 197 kHz、校验 0x2925、重试 4 轮、偏移 0xFDA7。 对照 gqvy88：步长 52 B；接口 GPIO；超时 282 ms；时钟 98 MHz。
+复核 gqvy88：功率 636 mW；阈值 91 %；偏移 0xF594；电压 3.0 V；重试 8 轮。记录 gqvy88：超时 285 ms、频率 197 kHz、校验 0x2925、重试 4 轮、偏移 0xFDA7。对照 gqvy88：步长 52 B；接口 GPIO；超时 282 ms；时钟 98 MHz。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · Few-shot 与反例（D02-deepen-008）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040E9 / 48 MHz / 243 ms / 3.1 V / 61% / 297 KB / R06-D02 / E0696 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040E9 / 48 MHz / 243 ms / 3.1 V / 61% / 297 KB / E0696 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（isquuq）
 
-跟踪 gqvy88：校验 0x5C42，电压 3.6 V，超时 348 ms，接口 I2C，功率 345 mW，时钟 194 MHz。 跟踪 gqvy88：频率 211 kHz；校验 0xBD51；偏移 0xF594；超时 567 ms；重试 4 次；温度 23 °C。 示例 gqvy88：时钟 158 MHz；样本 96 份；超时 148 ms；偏移 0x0374；重试 1 次；总线 UART；命令 promptfoo eval -c promptfooconfig.yaml。
+跟踪 gqvy88：校验 0x5C42，电压 3.6 V，超时 348 ms，接口 I2C，功率 345 mW，时钟 194 MHz。跟踪 gqvy88：频率 211 kHz；校验 0xBD51；偏移 0xF594；超时 567 ms；重试 4 次；温度 23 °C。示例 gqvy88：时钟 158 MHz；样本 96 份；超时 148 ms；偏移 0x0374；重试 1 次；总线 UART；命令 promptfoo eval -c promptfooconfig.yaml。
 
-示例 gqvy88：温度 33 °C，功率 267 mW，时钟 219 MHz，频率 77 kHz。 跟踪 gqvy88：电流 388 mA，电压 2.8 V，总线 CAN，时钟 113 MHz。 口径 gqvy88：接口 DMA；电流 803 mA；校验 0x2925；总线 SPI；阈值 95 %；掩码 0x0615。
+示例 gqvy88：温度 33 °C，功率 267 mW，时钟 219 MHz，频率 77 kHz。跟踪 gqvy88：电流 388 mA，电压 2.8 V，总线 CAN，时钟 113 MHz。口径 gqvy88：接口 DMA；电流 803 mA；校验 0x2925；总线 SPI；阈值 95 %；掩码 0x0615。
 
-记录 gqvy88：时钟 142 MHz，重试 3 次，接口 CAN，超时 506 ms，掩码 0x5B65。 核对 gqvy88：时钟 219 MHz，掩码 0xF3C2，重试 5 次，总线 CAN，接口 PWM，阈值 79 %。 验收 gqvy88：样本 16 组、总线 GPIO、校验 0x2925、功率 368 mW、温度 25 °C。 验收 gqvy88：功率 843 mW、总线 PWM、重试 5 轮、时钟 60 MHz、超时 167 ms、电压 3.1 V。 复核 gqvy88：电流 487 mA，电压 3.1 V，校验 0x2925，温度 42 °C，频率 606 kHz，超时 65 ms。
+记录 gqvy88：时钟 142 MHz，重试 3 次，接口 CAN，超时 506 ms，掩码 0x5B65。核对 gqvy88：时钟 219 MHz，掩码 0xF3C2，重试 5 次，总线 CAN，接口 PWM，阈值 79 %。验收 gqvy88：样本 16 组、总线 GPIO、校验 0x2925、功率 368 mW、温度 25 °C。验收 gqvy88：功率 843 mW、总线 PWM、重试 5 轮、时钟 60 MHz、超时 167 ms、电压 3.1 V。复核 gqvy88：电流 487 mA，电压 3.1 V，校验 0x2925，温度 42 °C，频率 606 kHz，超时 65 ms。
 
 ## 关联阅读（isquuq）
 
-- R06 基础页：[r06-008-integration-e2e-few-shot.md](r06-008-integration-e2e-few-shot.md)
-- 同模块 R06 关联页（D02-new-013）：[r06-013-property-mutation-few-shot.md](r06-013-property-mutation-few-shot.md)
+- 基础页：[r06-008-integration-e2e-few-shot.md](r06-008-integration-e2e-few-shot.md)
+- 同模块关联页（D02-new-013）：[r06-013-property-mutation-few-shot.md](r06-013-property-mutation-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（isquuq）
 
-验收 gqvy88：电流 292 mA，校验 0xBD51，步长 14 KB，功率 560 mW，温度 47 °C，接口 CAN。 示例 gqvy88：电压 3.0 V，温度 66 °C，时钟 80 MHz，电流 839 mA，样本 116 条。 基线 gqvy88：校验 0x5C42；功率 429 mW；接口 SPI；时钟 127 MHz；样本 50 份；偏移 0x9064。 跟踪 gqvy88：掩码 0xA35F，频率 716 kHz，电流 797 mA，总线 DMA，校验 0x3C22。 提醒 gqvy88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 gqvy88：记录 D02-deepen-008 的主题为「集成/E2E 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+验收 gqvy88：电流 292 mA，校验 0xBD51，步长 14 KB，功率 560 mW，温度 47 °C，接口 CAN。示例 gqvy88：电压 3.0 V，温度 66 °C，时钟 80 MHz，电流 839 mA，样本 116 条。基线 gqvy88：校验 0x5C42；功率 429 mW；接口 SPI；时钟 127 MHz；样本 50 份；偏移 0x9064。跟踪 gqvy88：掩码 0xA35F，频率 716 kHz，电流 797 mA，总线 DMA，校验 0x3C22。提醒 gqvy88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · Few-shot 与反例」记录不符以官方最新页面为准。核对 gqvy88：记录 D02-deepen-008 的主题为「集成/E2E 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-007-integration-e2e-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的结构化输出 Schema—— 失败案例、复现验证与清](./r06-deepen-009-integration-e2e-output-schema.md)

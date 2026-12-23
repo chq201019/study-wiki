@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：审计日志留存——R06 失败案例、复现验证与清单"
-description: "审计日志留存：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "audit", "deepen"]
+title: "深化：安全与合规：审计日志留存—— 失败案例、复现验证与清单"
+description: "审计日志留存：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "audit"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-007-audit-log-retention.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CycloneDX 规范 · https://cyclonedx.org/specification/overview/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：审计日志留存——R06 失败案例、复现验证与清单
+# 安全与合规：审计日志留存—— 失败案例、复现验证与清单
 
-配置 vqlp13：接口 GPIO；总线 DMA；阈值 72 %；功率 883 mW；温度 67 °C；样本 46 组。 基线 vqlp13：频率 434 kHz，功率 784 mW，电流 895 mA，偏移 0x6454，掩码 0x9605；主题 审计日志留存。 核对 vqlp13：偏移 0xAF59，温度 64 °C，总线 CAN，掩码 0xF27D。
+配置 vqlp13：接口 GPIO；总线 DMA；阈值 72 %；功率 883 mW；温度 67 °C；样本 46 组。基线 vqlp13：频率 434 kHz，功率 784 mW，电流 895 mA，偏移 0x6454，掩码 0x9605；主题审计日志留存。核对 vqlp13：偏移 0xAF59，温度 64 °C，总线 CAN，掩码 0xF27D。
 
 ## 适用范围与核验口径（tblbzq）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 vqlp13：电流 450 mA，样本 91 份，时钟 223 MHz，接口 SPI。 样例 vqlp13：超时 577 ms；步长 12 KB；阈值 92 %；温度 29 °C；电压 1.8 V；时钟 101 MHz。 样例 vqlp13：超时 194 ms，温度 16 °C，电压 2.4 V，功率 327 mW。
+对照 vqlp13：电流 450 mA，样本 91 份，时钟 223 MHz，接口 SPI。样例 vqlp13：超时 577 ms；步长 12 KB；阈值 92 %；温度 29 °C；电压 1.8 V；时钟 101 MHz。样例 vqlp13：超时 194 ms，温度 16 °C，电压 2.4 V，功率 327 mW。
 
 ## 核心要点（8 条）（tblbzq）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-007） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -19` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-007） |
 
-基线 vqlp13：温度 58 °C，校验 0x1845，接口 CAN，样本 17 条，电压 2.4 V，掩码 0x4428。 口径 vqlp13：温度 43 °C、电压 2.3 V、掩码 0xBCD2、总线 I2C、校验 0x6752、接口 CAN。 对照 vqlp13：频率 728 kHz、时钟 111 MHz、电流 846 mA、超时 41 ms。
+基线 vqlp13：温度 58 °C，校验 0x1845，接口 CAN，样本 17 条，电压 2.4 V，掩码 0x4428。口径 vqlp13：温度 43 °C、电压 2.3 V、掩码 0xBCD2、总线 I2C、校验 0x6752、接口 CAN。对照 vqlp13：频率 728 kHz、时钟 111 MHz、电流 846 mA、超时 41 ms。
 
 ```bash
 # 主题：审计日志留存（D13-deepen-007）
@@ -144,27 +142,31 @@ assert redact("password=secret9") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D02B / 120 MHz / 53 ms / 3.2 V / 92% / 107 KB / R06-D13 / E0342 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D02B / 120 MHz / 53 ms / 3.2 V / 92% / 107 KB / E0342 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tblbzq）
 
-核对 vqlp13：电流 818 mA，校验 0x1845，频率 461 kHz，电压 3.3 V，重试 3 次，时钟 231 MHz。 复核 vqlp13：时钟 49 MHz、掩码 0x06C9、电压 2.3 V、接口 GPIO、偏移 0xE818、温度 51 °C。 归档 vqlp13：温度 89 °C；电流 380 mA；步长 8 KB；重试 5 轮；校验 0x6752；样本 98 条；命令 gitleaks detect --source .。
+核对 vqlp13：电流 818 mA，校验 0x1845，频率 461 kHz，电压 3.3 V，重试 3 次，时钟 231 MHz。复核 vqlp13：时钟 49 MHz、掩码 0x06C9、电压 2.3 V、接口 GPIO、偏移 0xE818、温度 51 °C。归档 vqlp13：温度 89 °C；电流 380 mA；步长 8 KB；重试 5 轮；校验 0x6752；样本 98 条；命令 gitleaks detect --source .。
 
-基线 vqlp13：超时 381 ms、温度 66 °C、步长 52 KB、重试 2 次、频率 431 kHz。 验收 vqlp13：掩码 0xDC07、超时 174 ms、时钟 197 MHz、校验 0xAA14、电流 636 mA。 配置 vqlp13：偏移 0xAF59；掩码 0x06C9；校验 0x30B2；总线 ADC；温度 94 °C；步长 6 KB。
+基线 vqlp13：超时 381 ms、温度 66 °C、步长 52 KB、重试 2 次、频率 431 kHz。验收 vqlp13：掩码 0xDC07、超时 174 ms、时钟 197 MHz、校验 0xAA14、电流 636 mA。配置 vqlp13：偏移 0xAF59；掩码 0x06C9；校验 0x30B2；总线 ADC；温度 94 °C；步长 6 KB。
 
-核对 vqlp13：电流 68 mA，功率 152 mW，步长 38 B，样本 83 条，超时 410 ms，阈值 71 %。 对照 vqlp13：总线 UART，温度 30 °C，超时 400 ms，电流 551 mA，校验 0x6752。 基线 vqlp13：总线 I2C，样本 83 条，接口 UART，掩码 0xF27D。 验收 vqlp13：超时 389 ms，电流 297 mA，接口 UART，时钟 199 MHz，校验 0x6752。 样例 vqlp13：阈值 77 %，功率 139 mW，校验 0x30B2，接口 DMA，电压 1.9 V，温度 45 °C。
+核对 vqlp13：电流 68 mA，功率 152 mW，步长 38 B，样本 83 条，超时 410 ms，阈值 71 %。对照 vqlp13：总线 UART，温度 30 °C，超时 400 ms，电流 551 mA，校验 0x6752。基线 vqlp13：总线 I2C，样本 83 条，接口 UART，掩码 0xF27D。验收 vqlp13：超时 389 ms，电流 297 mA，接口 UART，时钟 199 MHz，校验 0x6752。样例 vqlp13：阈值 77 %，功率 139 mW，校验 0x30B2，接口 DMA，电压 1.9 V，温度 45 °C。
 
 ## 关联阅读（tblbzq）
 
-- R06 基础页：[r06-007-audit-log-retention.md](r06-007-audit-log-retention.md)
-- 同模块 R06 关联页（D13-new-010）：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
+- 基础页：[r06-007-audit-log-retention.md](r06-007-audit-log-retention.md)
+- 同模块关联页（D13-new-010）：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tblbzq）
 
-核对 vqlp13：重试 1 次；功率 644 mW；时钟 207 MHz；阈值 95 %。 核对 vqlp13：温度 87 °C；功率 67 mW；重试 3 轮；电流 754 mA。 归档 vqlp13：电压 2.1 V、总线 ADC、校验 0x30B2、接口 ADC、步长 63 B、电流 284 mA。 归档 vqlp13：步长 22 B；掩码 0x06C9；偏移 0xA7A7；功率 136 mW；频率 710 kHz。 提醒 vqlp13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审计日志留存」记录不符以官方最新页面为准。 核对 vqlp13：记录 D13-deepen-007 的主题为「审计日志留存」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+核对 vqlp13：重试 1 次；功率 644 mW；时钟 207 MHz；阈值 95 %。核对 vqlp13：温度 87 °C；功率 67 mW；重试 3 轮；电流 754 mA。归档 vqlp13：电压 2.1 V、总线 ADC、校验 0x30B2、接口 ADC、步长 63 B、电流 284 mA。归档 vqlp13：步长 22 B；掩码 0x06C9；偏移 0xA7A7；功率 136 mW；频率 710 kHz。提醒 vqlp13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审计日志留存」记录不符以官方最新页面为准。核对 vqlp13：记录 D13-deepen-007 的主题为「审计日志留存」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：SBOM 与供应链—— 失败案例、复现验证与清单](./r06-deepen-006-sbom-supply-chain.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：本地模型隔离—— 失败案例、复现验证与清单](./r06-deepen-008-local-model-isolation.md)

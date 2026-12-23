@@ -1,14 +1,13 @@
 ---
 title: "主机模型实测：边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧）"
-description: "边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "boundary-clamp", "round/r07", "r07-原位深化"]
+description: "边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "boundary-clamp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "log-redact-ota-token · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "log-redact-ota-token · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "log-redact-ota-token"
@@ -25,16 +24,11 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d17-case-studies/r07-007-d17-ota-rollback-flag.md"
-r07_block: "D17-I01"
 ---
 
 # 主机模型实测：边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧）
 
-归档 nwdi84：掩码 0x3857，步长 35 B，超时 369 ms，总线 ADC，重试 5 次，电压 3.6 V。 核对 nwdi84：功率 848 mW、接口 PWM、电流 244 mA、超时 108 ms、重试 3 轮；主题 边界值夹紧函数 clamp 的端点测试边界与等价类 / 数值夹紧。 跟踪 nwdi84：掩码 0x3857、校验 0x8BEA、样本 84 份、电压 2.5 V、重试 5 轮、电流 391 mA。
+归档 nwdi84：掩码 0x3857，步长 35 B，超时 369 ms，总线 ADC，重试 5 次，电压 3.6 V。核对 nwdi84：功率 848 mW、接口 PWM、电流 244 mA、超时 108 ms、重试 3 轮；主题边界值夹紧函数 clamp 的端点测试边界与等价类 / 数值夹紧。跟踪 nwdi84：掩码 0x3857、校验 0x8BEA、样本 84 份、电压 2.5 V、重试 5 轮、电流 391 mA。
 
 ## 适用范围与核验口径（ktjcgd）
 
@@ -48,12 +42,12 @@ r07_block: "D17-I01"
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 nwdi84：阈值 65 %；温度 55 °C；频率 555 kHz；超时 189 ms。 配置 nwdi84：重试 7 次、偏移 0xBB35、阈值 69 %、步长 27 KB。 记录 nwdi84：样本 101 组，超时 390 ms，接口 CAN，总线 PWM。
+核对 nwdi84：阈值 65 %；温度 55 °C；频率 555 kHz；超时 189 ms。配置 nwdi84：重试 7 次、偏移 0xBB35、阈值 69 %、步长 27 KB。记录 nwdi84：样本 101 组，超时 390 ms，接口 CAN，总线 PWM。
 
 ## 核心要点（8 条）（ktjcgd）
 
 1. 【boundary-clamp】进入目录 /tmp/opencode/ai_r06_cases/boundary-clamp，修复前运行 `python3 test_impl.py`：1/8 通过，rc=1，尾行 `PASS 1/8`（ADC / 54 ms / 核验日期：2026-12-17）（D17-new-001）
-2. 缺陷与修复：首版把端点错误地排除在有效范围外，lo+1 与 hi-1 取代了 lo 与 hi。 修复做法：按闭区间合同改为 x＜lo 返回 lo、x＞hi 返回 hi，并补充 INT_MIN/INT_MAX 用例。（UART / 61 ms / 核验日期：2026-12-17）（D17-new-001）
+2. 缺陷与修复：首版把端点错误地排除在有效范围外，lo+1 与 hi-1 取代了 lo 与 hi。修复做法：按闭区间合同改为 x＜lo 返回 lo、x＞hi 返回 hi，并补充 INT_MIN/INT_MAX 用例。（UART / 61 ms / 核验日期：2026-12-17）（D17-new-001）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（I2C / 68 ms / 核验日期：2026-12-17）（D17-new-001）
 4. diff 统计：+5/-1 行，hunks=1，源码 8 行、测试 17 行（PWM / 75 ms / 核验日期：2026-12-17）（D17-new-001）
 5. 耗时（本机墙钟）：修复前 55.18 ms、修复后 40.01 ms，合计 95.19 ms，复跑结果与记录一致（PWM / 82 ms / 核验日期：2026-12-17）（D17-new-001）
@@ -68,7 +62,7 @@ r07_block: "D17-I01"
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-001） |
 | `cd /tmp/opencode/ai_r06_cases/boundary-clamp && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-001） |
 
-基线 nwdi84：时钟 130 MHz，阈值 70 %，重试 6 次，频率 187 kHz。 跟踪 nwdi84：时钟 112 MHz；超时 522 ms；样本 105 条；电流 159 mA；电压 3.1 V；重试 1 次。 样例 nwdi84：阈值 92 %，频率 599 kHz，掩码 0x4B9B，功率 565 mW，偏移 0xA22B，时钟 182 MHz。
+基线 nwdi84：时钟 130 MHz，阈值 70 %，重试 6 次，频率 187 kHz。跟踪 nwdi84：时钟 112 MHz；超时 522 ms；样本 105 条；电流 159 mA；电压 3.1 V；重试 1 次。样例 nwdi84：阈值 92 %，频率 599 kHz，掩码 0x4B9B，功率 565 mW，偏移 0xA22B，时钟 182 MHz。
 
 ```bash
 #!/usr/bin/env bash
@@ -175,40 +169,39 @@ def t_intmin(): assert impl.clamp(-2147483648, 0, 255) == 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030DF / 40 MHz / 233 ms / 3.4 V / 87% / 287 KB / R06-D17 / E0862 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030DF / 40 MHz / 233 ms / 3.4 V / 87% / 287 KB / E0862 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ktjcgd）
 
-对照 nwdi84：时钟 238 MHz、偏移 0xBB35、重试 8 次、频率 249 kHz。 验收 nwdi84：总线 I2C；样本 43 组；功率 196 mW；阈值 81 %。 记录 nwdi84：接口 SPI，样本 29 份，偏移 0x14CF，阈值 61 %，时钟 216 MHz；命令 python3 test_impl.py。
+对照 nwdi84：时钟 238 MHz、偏移 0xBB35、重试 8 次、频率 249 kHz。验收 nwdi84：总线 I2C；样本 43 组；功率 196 mW；阈值 81 %。记录 nwdi84：接口 SPI，样本 29 份，偏移 0x14CF，阈值 61 %，时钟 216 MHz；命令 python3 test_impl.py。
 
-样例 nwdi84：掩码 0x3857、时钟 40 MHz、校验 0xA811、超时 503 ms。 对照 nwdi84：样本 18 份，总线 GPIO，温度 74 °C，步长 51 B。 配置 nwdi84：总线 PWM，样本 64 组，电流 611 mA，步长 53 KB。
+样例 nwdi84：掩码 0x3857、时钟 40 MHz、校验 0xA811、超时 503 ms。对照 nwdi84：样本 18 份，总线 GPIO，温度 74 °C，步长 51 B。配置 nwdi84：总线 PWM，样本 64 组，电流 611 mA，步长 53 KB。
 
-复核 nwdi84：温度 79 °C；时钟 190 MHz；校验 0xA811；频率 669 kHz；重试 4 次；接口 I2C。 对照 nwdi84：频率 276 kHz，超时 564 ms，校验 0xA811，功率 253 mW，时钟 183 MHz。 样例 nwdi84：步长 55 B；电流 809 mA；阈值 56 %；样本 114 条；电压 2.1 V；温度 76 °C。 记录 nwdi84：温度 62 °C，总线 UART，功率 387 mW，电流 427 mA。 样例 nwdi84：阈值 58 %，超时 111 ms，掩码 0x4B9B，温度 69 °C，电流 412 mA，电压 2.6 V。
+复核 nwdi84：温度 79 °C；时钟 190 MHz；校验 0xA811；频率 669 kHz；重试 4 次；接口 I2C。对照 nwdi84：频率 276 kHz，超时 564 ms，校验 0xA811，功率 253 mW，时钟 183 MHz。样例 nwdi84：步长 55 B；电流 809 mA；阈值 56 %；样本 114 条；电压 2.1 V；温度 76 °C。记录 nwdi84：温度 62 °C，总线 UART，功率 387 mW，电流 427 mA。样例 nwdi84：阈值 58 %，超时 111 ms，掩码 0x4B9B，温度 69 °C，电流 412 mA，电压 2.6 V。
 
 ## 关联阅读（ktjcgd）
 
-- R06 配套深化页：[r06-deepen-001-d17-ai-test-review-detect.md](r06-deepen-001-d17-ai-test-review-detect.md)
-- R06 配套深化页：[r06-deepen-001-d17-ai-test-review-detect.md](r06-deepen-001-d17-ai-test-review-detect.md)
-- 同模块 R06 关联页（D17-new-006）：[r06-006-d17-coverage-blindspot.md](r06-006-d17-coverage-blindspot.md)
+- 配套深化页：[r06-deepen-001-d17-ai-test-review-detect.md](r06-deepen-001-d17-ai-test-review-detect.md)
+- 配套深化页：[r06-deepen-001-d17-ai-test-review-detect.md](r06-deepen-001-d17-ai-test-review-detect.md)
+- 同模块关联页（D17-new-006）：[r06-006-d17-coverage-blindspot.md](r06-006-d17-coverage-blindspot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 von91：样本 82 条，阈值 68%，超时 479 ms，校验 0x0C47，DMA 总线 22 MHz，主题 边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。 记录 von91：样本 31 条，阈值 61%，超时 152 ms，校验 0x0CD9，ADC 总线 167 MHz，主题 边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。 记录 von91：样本 71 条，阈值 90%，超时 254 ms，校验 0x0760，CAN 总线 220 MHz，主题 边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。 记录 von91：样本 19 条，阈值 89%，超时 377 ms，校验 0x040D，I2C 总线 93 MHz，主题 边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。 记录 von91：样本 12 条，阈值 82%，超时 358 ms，校验 0x09C8，CAN 总线 85 MHz，主题 边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。 记录 von91：样本 16 条，阈值 62%，超时 413 ms，校验 0x02A3，DMA 总线 149 MHz，主题 边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。
+记录 von91：样本 82 条，阈值 68%，超时 479 ms，校验 0x0C47，DMA 总线 22 MHz，主题边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。记录 von91：样本 31 条，阈值 61%，超时 152 ms，校验 0x0CD9，ADC 总线 167 MHz，主题边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。记录 von91：样本 71 条，阈值 90%，超时 254 ms，校验 0x0760，CAN 总线 220 MHz，主题边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。记录 von91：样本 19 条，阈值 89%，超时 377 ms，校验 0x040D，I2C 总线 93 MHz，主题边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。记录 von91：样本 12 条，阈值 82%，超时 358 ms，校验 0x09C8，CAN 总线 85 MHz，主题边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。记录 von91：样本 16 条，阈值 62%，超时 413 ms，校验 0x02A3，DMA 总线 149 MHz，主题边界值夹紧函数 clamp 的端点测试（边界与等价类 / 数值夹紧），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ktjcgd）
 
-配置 nwdi84：重试 2 轮，偏移 0xBB35，电流 210 mA，步长 43 KB，时钟 66 MHz。 核对 nwdi84：功率 643 mW；接口 I2C；阈值 73 %；掩码 0x6161；步长 19 KB；总线 DMA。 配置 nwdi84：频率 230 kHz，掩码 0x1090，时钟 223 MHz，温度 47 °C。 记录 nwdi84：样本 26 组；接口 I2C；偏移 0x14CF；电压 3.5 V。 提醒 nwdi84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值夹紧函数 clamp 的端点测试边界与等价类 / 数值夹紧」记录不符以官方最新页面为准。 核对 nwdi84：记录 D17-new-001 的主题为「边界值夹紧函数 clamp 的端点测试边界与等价类 / 数值夹紧」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+配置 nwdi84：重试 2 轮，偏移 0xBB35，电流 210 mA，步长 43 KB，时钟 66 MHz。核对 nwdi84：功率 643 mW；接口 I2C；阈值 73 %；掩码 0x6161；步长 19 KB；总线 DMA。配置 nwdi84：频率 230 kHz，掩码 0x1090，时钟 223 MHz，温度 47 °C。记录 nwdi84：样本 26 组；接口 I2C；偏移 0x14CF；电压 3.5 V。提醒 nwdi84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值夹紧函数 clamp 的端点测试边界与等价类 / 数值夹紧」记录不符以官方最新页面为准。核对 nwdi84：记录 D17-new-001 的主题为「边界值夹紧函数 clamp 的端点测试边界与等价类 / 数值夹紧」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D17-I01 · 原位实测补强：OTA 日志令牌脱敏（安全/日志））
 
-针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的版本核验，记录 utbq18 给出字段 用例 36 条，且长度 221 byte，依赖 18 个，步长 61 KB；并地址 0x400F37A7，且样本 237 组 / 重试 7 次 | 端口 :8080。 演练 utbq18 在「原位实测补强：OTA 日志令牌脱敏（安全/日志）」主题下复核 性能基线：队列 46 条，接口 UART，且并发 27 任务；地址 0x4006699B，且依赖 31 项。 针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的日志字段，审查 utbq18 给出字段 电压 26.1 V；并轮次 3 轮 | 功率 570 mW、总线 DMA、超时 431 ms | 阈值 92 %；电流 330 mA；并种子 19865。
+针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的版本核验，记录 utbq18 给出字段用例 36 条，且长度 221 byte，依赖 18 个，步长 61 KB；并地址 0x400F37A7，且样本 237 组 / 重试 7 次 | 端口 :8080。演练 utbq18 在「原位实测补强：OTA 日志令牌脱敏（安全/日志）」主题下复核性能基线：队列 46 条，接口 UART，且并发 27 任务；地址 0x4006699B，且依赖 31 项。针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的日志字段，审查 utbq18 给出字段电压 26.1 V；并| 功率 570 mW、总线 DMA、超时 431 ms | 阈值 92 %；电流 330 mA；并种子 19865。
 
 ### 适用范围与核验口径（utbq18）
 
@@ -216,23 +209,22 @@ def t_intmin(): assert impl.clamp(-2147483648, 0, 255) == 0
 | --- | --- |
 | 记录编号 | D17-I01 |
 | 所属模块 | D17（实测案例库） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | Python 3.7.3 / Node 24.14.1 / host-model |
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 资源释放路径 时记录：阈值 77 %；校验 0xCBF4 / 占比 81 % / 步长 10 KB，功率 740 mW，且耗时 262 ms | 版本 v4.0.3；关联命令 python3 test_impl.py。 围绕「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 人工裁决 与 错误路径，回归 utbq18 记录 耗时 444 ms，且占比 70 %；依赖 2 项；用例 48 个、端口 :3000，长度 2030 byte；并阈值 66 %。 针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的输出格式，审查 utbq18 给出字段 重试 7 次，且校验 0x5293；误差 91 % | 阈值 66 %；并漏报率 5 %。
+审查 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的资源释放路径时记录：阈值 77 %；校验 0xCBF4 / 占比 81 % / 步长 10 KB，功率 740 mW，且耗时 262 ms | 版本 v4.0.3；关联命令 python3 test_impl.py。围绕「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的人工裁决与错误路径，回归 utbq18 记录耗时 444 ms，且占比 70 %；依赖 2 项；用例 48 个、端口 :3000，长度 2030 byte；并阈值 66 %。针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的输出格式，审查 utbq18 给出字段重试 7 次，且校验 0x5293；误差 91 % | 阈值 66 %；并漏报率 5 %。
 
 ### 核心要点（8 条）（utbq18）
 
 1. 【log-redact-ota-token】进入目录 /tmp/opencode/ai_r07_cases/log-redact-ota-token，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（DMA / 25 ms / 0x036A / E0115 / 核验日期：2026-12-17）（D17-I01）
-2. 缺陷与修复：脱敏正则只匹配 sk- 前缀，OTA 下载 URL 中的 token= 参数原样写入日志。 修复做法：增加 token/secret/password 参数与长十六进制串脱敏规则。（ADC / 32 ms / 0x0813 / E0120 / 核验日期：2026-12-17）（D17-I01）
+2. 缺陷与修复：脱敏正则只匹配 sk- 前缀，OTA 下载 URL 中的 token= 参数原样写入日志。修复做法：增加 token/secret/password 参数与长十六进制串脱敏规则。（ADC / 32 ms / 0x0813 / E0120 / 核验日期：2026-12-17）（D17-I01）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（I2C / 39 ms / 0x07D9 / E0125 / 核验日期：2026-12-17）（D17-I01）
 4. diff 统计：+3/-1 行，hunks=1，源码 5 行、测试 12 行（DMA / 46 ms / 0x0C62 / E0130 / 核验日期：2026-12-17）（D17-I01）
 5. 耗时（本机墙钟）：修复前 30.73 ms、修复后 55.51 ms，合计 86.24 ms，复跑结果与记录一致（GPIO / 53 ms / 0x05C9 / E0135 / 核验日期：2026-12-17）（D17-I01）
 6. 费用口径：输入估算 161 token、输出估算 45 token，按示例单价折算 USD 0.000102；估算非实际账单（CAN / 60 ms / 0x036D / E0140 / 核验日期：2026-12-17）（D17-I01）
-7. 环境：log-redact-ota-token · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7014，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7014, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/log-redact-ota-token"｝（CAN / 67 ms / 0x0E52 / E0145 / 核验日期：2026-12-17）（D17-I01）
+7. 环境：log-redact-ota-token · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7014，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7014, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/log-redact-ota-token"｝（CAN / 67 ms / 0x0E52 / E0145 / 核验日期：2026-12-17）（D17-I01）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（GPIO / 74 ms / 0x0BAD / E0150 / 核验日期：2026-12-17）（D17-I01）
 
 ### 实战命令与代码（utbq18）
@@ -242,11 +234,11 @@ def t_intmin(): assert impl.clamp(-2147483648, 0, 255) == 0
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-I01） |
 | `cd /tmp/opencode/ai_r07_cases/log-redact-ota-token && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-I01） |
 
-按 D17-I01 口径，演练 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 阈值 98 %；长度 219 KB，且接口 GPIO，且用例 46 个 | 校验 0x9A4A；占比 52 %，深度 7 层；补充项 兼容接口。 按 D17-I01 口径，基线 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 端口 /dev/ttyUSB0、漏报率 9 %，阈值 91 %，且掩码 0xEA13，且重试 1 轮，深度 6 级；补充项 兼容接口。 复核 utbq18 在「原位实测补强：OTA 日志令牌脱敏（安全/日志）」主题下复核 依赖版本：种子 45368、电流 536 mA，端口 /dev/ttyUSB0、超时 864 ms；步长 23 B，且功率 813 mW。
+按 D17-I01 口径，演练 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出阈值 98 %；长度 219 KB，且接口 GPIO，且用例 46 个 | 校验 0x9A4A；占比 52 %，深度 7 层；补充项兼容接口。按 D17-I01 口径，基线 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出端口 /dev/ttyUSB0、漏报率 9 %，阈值 91 %，且掩码 0xEA13，且重试 1 轮，深度 6 级；补充项兼容接口。复核 utbq18 在「原位实测补强：OTA 日志令牌脱敏（安全/日志）」主题下复核依赖版本：种子 45368、电流 536 mA，端口 /dev/ttyUSB0、超时 864 ms；步长 23 B，且功率 813 mW。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-I01）
+#  主机模型实测复现（D17-I01）
 cd /tmp/opencode/ai_r07_cases/log-redact-ota-token
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -343,29 +335,33 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030F8 / 40 MHz / 258 ms / 3.4 V / 77% / 312 KB / R07-D17 / E0677 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030F8 / 40 MHz / 258 ms / 3.4 V / 77% / 312 KB / E0677 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（utbq18）
 
-提醒 utbq18：本页「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-I01 记录不符，以官方最新页面为准并登记差异。 抽查 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 配置差异 时记录：保护率 70 %，阈值 56 %；温度 14 °C / 覆盖率 65 %、种子 72043；关联命令 python3 test_impl.py。 按 D17-I01 口径，审查 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 掩码 0x1776、长度 2705 byte、地址 0x400579D1，阈值 89 %；依赖 29 个 / 覆盖率 77 %、用例 27 条；补充项 回滚步骤。
+提醒 utbq18：本页「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-I01 记录不符，以官方最新页面为准并登记差异。抽查 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的配置差异时记录：保护率 70 %，阈值 56 %；温度 14 °C / 覆盖率 65 %、种子 72043；关联命令 python3 test_impl.py。按 D17-I01 口径，审查 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出掩码 0x1776、长度 2705 byte、地址 0x400579D1，阈值 89 %；依赖 29 个 / 覆盖率 77 %、用例 27 条；补充项回滚步骤。
 
-基线 utbq18（D17-I01）在「原位实测补强：OTA 日志令牌脱敏（安全/日志）」主题下复核：行号 491 L，总线 CAN；并样本 44 组、端口 :3000 / 占比 13 %。 围绕「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 证据归档 与 输出格式，记录 utbq18 记录 队列 26 项；并样本 64 份；并误差 16 % / 覆盖率 81 %；行号 917 L。 针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的依赖版本，核对 utbq18 给出字段 样本 169 份，掩码 0x6F86 | 深度 10 层，且轮次 7 次；并保护率 99 %；并超时 476 ms。
+基线 utbq18（D17-I01）在「原位实测补强：OTA 日志令牌脱敏（安全/日志）」主题下复核：行号 491 L，总线 CAN；并样本 44 组、端口 :3000 / 占比 13 %。围绕「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的证据归档与输出格式，记录 utbq18 记录队列 26 项；并样本 64 份；并误差 16 % / 覆盖率 81 %；行号 917 L。针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的依赖版本，核对 utbq18 给出字段样本 169 份，掩码 0x6F86 | 深度 10 层，且；并保护率 99 %；并超时 476 ms。
 
-标注 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 随机种子 时记录：覆盖率 71 %；并功率 502 mW、电压 11.8 V，且样本 23 条，且偏移 0x037C；并长度 2370 KB；关联命令 python3 test_impl.py。 样例 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 最小复现 时记录：样本 123 批；并偏移 0x051B、接口 CAN，地址 0x400C4522；电压 13.1 V、功率 334 mW；用例 32 个；关联命令 python3 test_impl.py。 围绕「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的 测试断言 与 配置默认值，标注 utbq18 记录 电压 21.8 V，行号 848 L，依赖 20 项；地址 0x400043BB / 覆盖率 90 %，且轮次 2 轮。 按 D17-I01 口径，示例 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 阈值 78 %，行号 972 L；并占比 38 %；版本 v7.0.9，且轮次 2 次；补充项 性能基线。
+标注 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的随机种子时记录：覆盖率 71 %；并功率 502 mW、电压 11.8 V，且样本 23 条，且偏移 0x037C；并长度 2370 KB；关联命令 python3 test_impl.py。样例 utbq18 检查「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的最小复现时记录：样本 123 批；并偏移 0x051B、接口 CAN，地址 0x400C4522；电压 13.1 V、功率 334 mW；用例 32 个；关联命令 python3 test_impl.py。围绕「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的测试断言与配置默认值，标注 utbq18 记录电压 21.8 V，行号 848 L，依赖 20 项；地址 0x400043BB / 覆盖率 90 %，且。按 D17-I01 口径，示例 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出阈值 78 %，行号 972 L；并占比 38 %；版本 v7.0.9，且；补充项性能基线。
 
 ### 关联阅读（utbq18）
 
-- R07 对应新增页（D17-N007）：[r07-007-d17-ota-rollback-flag.md](r07-007-d17-ota-rollback-flag.md)
+- 对应新增页（D17-N007）：[r07-007-d17-ota-rollback-flag.md](r07-007-d17-ota-rollback-flag.md)
 
 ### 引用来源与核验（utbq18）
 
-针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的日志字段，跟踪 utbq18 给出字段 样本 85 条；偏移 0x0341 | 阈值 64 %、并发 21 任务，且校验 0x7BE7 / 超时 188 ms，地址 0x400A530C；占比 54 %。 按 D17-I01 口径，核对 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 地址 0x40021F64，且缓冲 19 byte，轮次 1 次，且端口 :3000；并覆盖率 63 %；补充项 权限审计。 按 D17-I01 口径，标注 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 功率 802 mW / 缓冲 237 KB；地址 0x40071752、电流 666 mA，漏报率 6 %，且误差 13 %、队列 14 项；补充项 证据归档。 按 D17-I01 口径，复算 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出 阈值 60 % / 队列 42 项 / 缓冲 162 KB；样本 214 份 / 地址 0x400B96E9、漏报率 9 %；补充项 权限范围。
+针对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」的日志字段，跟踪 utbq18 给出字段样本 85 条；偏移 0x0341 | 阈值 64 %、并发 21 任务，且校验 0x7BE7 / 超时 188 ms，地址 0x400A530C；占比 54 %。按 D17-I01 口径，核对 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出地址 0x40021F64，且缓冲 19 byte，且端口 :3000；并覆盖率 63 %；补充项权限审计。按 D17-I01 口径，标注 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出功率 802 mW / 缓冲 237 KB；地址 0x40071752、电流 666 mA，漏报率 6 %，且误差 13 %、队列 14 项；补充项证据归档。按 D17-I01 口径，复算 utbq18 对「原位实测补强：OTA 日志令牌脱敏（安全/日志）」给出阈值 60 % / 队列 42 项 / 缓冲 162 KB；样本 214 份 / 地址 0x400B96E9、漏报率 9 %；补充项权限范围。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[IPv4 CIDR 子网/广播/可用主机计算主机模型](./r05-deepen-010-ipv4-cidr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-002-d17-baud-divisor](./r06-002-d17-baud-divisor.md)

@@ -1,18 +1,16 @@
 ---
-title: "ESP32 家族跨型号｜ESP32 classic ↔ ESP32-S3 引脚映射速查表：中断引脚与边沿触发映射（ESP32 classic ↔ ESP32-S3 · R02-002）"
-description: "ESP32 classic ↔ ESP32-S3 引脚映射速查表：中断引脚与边沿触发映射；适用 ESP32 classic ↔ ESP32-S3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32 classic ↔ ESP32-S3 引脚映射速查表：中断引脚与边沿触发映射（ESP32 classic ↔ ESP32-S3）"
+description: "ESP32 classic ↔ ESP32-S3 引脚映射速查表：中断引脚与边沿触发映射；适用 ESP32 classic ↔ ESP32-S3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-cross"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-S3 / ESP32 classic ↔ ESP32-S3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
 ---
 
-# ESP32 家族跨型号｜ESP32 classic ↔ ESP32-S3 引脚映射速查表：中断引脚与边沿触发映射（ESP32 classic ↔ ESP32-S3 · R02-002）
+# ESP32 家族跨型号｜ESP32 classic ↔ ESP32-S3 引脚映射速查表：中断引脚与边沿触发映射（ESP32 classic ↔ ESP32-S3）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-S3（代表：ESP32 classic ↔ ESP32-S3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32 classic ↔ ESP32-S3（代表：ESP32 classic ↔ ESP32-S3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **GPIO 电气与驱动能力 · 中断引脚与边沿触发映射**：调试时优先校验 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 的输入阈值/输出电流/上下拉设定；ESP32 classic：经典 ESP32 使用 IO_MUX + GPIO 矩阵；GPIO6–11 接 SPI Flash 不可作普通 IO；GPIO34–39 无输出驱动与内部上下拉；strapping 引脚 GPIO0/2/5/12/15；ESP32-S3：S3 支持数字 GPIO 0–48 与 RTC GPIO 0–21；Octal PSRAM 模组占用 GPIO33–37；strapping 引脚 GPIO0/3/45/46；GPIO19/20 可作 USB 或普通 IO，需与 USB-OTG 设定一致；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
 6. **调试、烧录与启动复用（中断引脚与边沿触发映射）**：调试/烧录接口条件见 xtensa-esp32s3-elf-gdb build/app.elf；GPIO45/GPIO46（strapping，供电/启动） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前核实 ESP-IDF v5.5.x 的目标设定。
 7. **中断引脚与边沿触发映射｜焦点引脚/资源细查**：GPIO23/25/26/27（VSPI/LEDC/普通 IO） —— 对照本篇版本手册复核其复用编号、上下拉、封装引脚号与可路由的外设；与 EN（复位，10k 上拉 + 100nF 对地） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **中断引脚与边沿触发映射 / 典型模块引脚选择**：无源蜂鸣器（GPIO25，LEDC/RMT）、红外接收头（GPIO27，RMT RX）、编码器测速（GPIO34/35 仅输入） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；ESP32-S3：3.3 V；GPIO 非 5 V 耐压 设计电平与限流。
+8. **中断引脚与边沿触发映射 / 典型模块引脚选择**：无源蜂鸣器（GPIO25，LEDC/RMT）、红外接收头（GPIO27，RMT RX）、编码器测速（GPIO34/35 仅输入） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；ESP32-S3：3.3 V；GPIO 非 5 V 耐压设计电平与限流。
 9. **低功耗与定时引脚约束 · 中断引脚与边沿触发映射**：ESP32 classic：Modem-sleep / Light-sleep / Deep-sleep；Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；ULP 协处理器可在 Deep-sleep 运行；ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；低功耗唤醒引脚需来自 RTC_GPIO_ENABLE_W1TS_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（中断引脚与边沿触发映射）**：同系列不同封装或板卡（ESP32-C6 ↔ ESP32-C2/C5/C61/H2/P4、ESP32 classic ↔ ESP32-S3）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **中断引脚与边沿触发映射｜迁移与原理图复用排查**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-S3 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **中断引脚与边沿触发映射｜迁移与原理图复用排查**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-S3 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **中断引脚与边沿触发映射 / 核验与来源**：核验日期 2026-12-16；参照 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ ESP32-S3 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ ESP32-S3 · 
 // 主题: 中断引脚与边沿触发映射 | 焦点: GPIO23/25/26/27（VSPI/LEDC/普通 IO）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -90,7 +88,7 @@ void r02_pwm_init(void) {
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32 classic ↔ ESP32-S3 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32 classic ↔ ESP32-S3 · 
 // 主题: 中断引脚与边沿触发映射 | 焦点: GPIO23/25/26/27（VSPI/LEDC/普通 IO）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -113,7 +111,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32 classic ↔ ESP32-S3 的「中断引脚与边沿触发映射」比对清单比对 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 与 EN（复位，10k 上拉 + 100nF 对地），以免把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-S3 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32 classic ↔ ESP32-S3 的「中断引脚与边沿触发映射」比对清单比对 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 与 EN（复位，10k 上拉 + 100nF 对地），以免把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-S3 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -127,21 +125,21 @@ void r02_pwm_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-S3 两侧；迁移前先复核本篇「中断引脚与边沿触发映射」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-S3）：围绕「中断引脚与边沿触发映射」在 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 上搭建最小复验，记录 `xtensa-esp32-elf-gdb build/app.elf` 的输出，并查验 `GPIO_OUT_REG/OUT_W1TS_REG/OUT_W1TC_REG` 的读回值。
-- 任务 B：以 EN（复位，10k 上拉 + 100nF 对地） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `GPIO_INTR_POSEDGE` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 EN（复位，10k 上拉 + 100nF 对地） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `GPIO_INTR_POSEDGE` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) ledc: ledc_set_duty: channel not configured」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-S3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-S3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32 classic ↔ ESP32-S3 | ESP32 classic ↔ ESP32-S3
+#  复核命令单 | ESP32 classic ↔ ESP32-S3 | ESP32 classic ↔ ESP32-S3
 # 主题: 中断引脚与边沿触发映射 | 焦点: GPIO23/25/26/27（VSPI/LEDC/普通 IO）
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -160,4 +158,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-esp32-cross-pinout-003.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-cross-pinout-003.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-S2 引脚映射速查表：GPI](./r02-esp32-cross-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C3 引脚映射速查表：定时器](./r02-esp32-cross-pinout-003.md)

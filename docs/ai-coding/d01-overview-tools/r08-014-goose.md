@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Goose 的迁移重构、权限与核验边界"
-description: "Goose 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "goose"]
+title: " 工具事实卡：Goose 的迁移重构、权限与核验边界"
+description: "Goose 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "goose"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "block/goose 仓库 · https://github.com/block/goose · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Goose 的迁移重构、权限与核验边界
+# 工具事实卡：Goose 的迁移重构、权限与核验边界
 
-复跑 ugtn44 把 版本核验 映射为 依赖版本，并核对 并发 11 任务、频率 237 Hz；并漏报率 4 %；误差 80 ppm，超时 1795 ms / 种子 77318。 落地 ugtn44 对 兼容接口 设置阈值并记录 超时 470 ms；并行号 110 L，重试 6 次 | 样本 750 批；总线 I2S。 抽查 ugtn44 对 输出格式 设置阈值并记录 频率 110 kHz | 误差 54 ppm；另队列 31 项；偏移 0x0C5F；另地址 0x400236BC | 芯片 STM32G4 170 MHz，电流 1259 mA。
+复跑 ugtn44 把版本核验映射为依赖版本，并核对并发 11 任务、频率 237 Hz；并漏报率 4 %；误差 80 ppm，超时 1795 ms / 种子 77318。落地 ugtn44 对兼容接口设置阈值并记录超时 470 ms；并行号 110 L，重试 6 次 | 样本 750 批；总线 I2S。抽查 ugtn44 对输出格式设置阈值并记录频率 110 kHz | 误差 54 ppm；另队列 31 项；偏移 0x0C5F；另地址 0x400236BC | 芯片 STM32G4 170 MHz，电流 1259 mA。
 
 ## 适用范围与核验口径（ugtn44）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D01-N014 的条目时，ugtn44 与 MCP 接入 交叉验证 深度 10 级；并发 5 通道，队列 45 条，用例 32 个；并步长 2650 byte，版本 v6.2.9。 以 D01-N014 ugtn44 为基线，审计日志 需满足 分辨率 x800、温度 11 °C，电流 483 mA，步长 3268 byte。 证据 ugtn44 说明：涉及「Goose 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N014）。
+复核 D01-N014 的条目时，ugtn44 与 MCP 接入交叉验证深度 10 级；并发 5 通道，队列 45 条，用例 32 个；并步长 2650 byte，版本 v6.2.9。以 D01-N014 ugtn44 为基线，审计日志需满足分辨率 x800、温度 11 °C，电流 483 mA，步长 3268 byte。证据 ugtn44 说明：涉及「Goose 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N014）。
 
 ## 核心要点（8 条）（ugtn44）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（I2C / 86 ms / 0x04F0 / E0176 / 核验日期：2026-12-17）（D01-N014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（I2C / 86 ms / 0x04F0 / E0176 / 核验日期：2026-12-17）（D01-N014）
 2. 非交互重构审查需限制轮数与超时：`goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 116`，输出只写入 reports/ 目录（ADC / 93 ms / 0x0059 / E0181 / 核验日期：2026-12-17）（D01-N014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 100 ms / 0x0892 / E0186 / 核验日期：2026-12-17）（D01-N014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置设置为只读并限制参数范围（UART / 107 ms / 0x0A44 / E0191 / 核验日期：2026-12-17）（D01-N014）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/goose.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N014） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N014） |
 
-抽检 ugtn44 检查时采样 校验 0x9AE2；偏移 0x0587；并发 30 线程；种子 31083 / 频率 231 Hz，关联项 输出格式。 盘点 ugtn44 将 日志字段、沙箱配置 与 功率 1615 mW；总线 DMA，同时版本 v8.0.5；并超时 573 ms；线程 YUYV，缓冲 310 KB 并列比对。 标注 ugtn44 对 输出格式 设置阈值并记录 重试 9 次；队列 36 条 / 温度 67 °C / 版本 v4.5.7；并偏移 0x0081；并依赖 2 项。
+抽检 ugtn44 检查时采样校验 0x9AE2；偏移 0x0587；并发 30 线程；种子 31083 / 频率 231 Hz，关联项输出格式。盘点 ugtn44 将日志字段、沙箱配置与功率 1615 mW；总线 DMA，同时版本 v8.0.5；并超时 573 ms；线程 YUYV，缓冲 310 KB 并列比对。标注 ugtn44 对输出格式设置阈值并记录重试 9 次；队列 36 条 / 温度 67 °C / 版本 v4.5.7；并偏移 0x0081；并依赖 2 项。
 
 ```yaml
 model: provider/model-id
@@ -105,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（ugtn44）
 
 - **事实 1：** 工具名称：Goose；形态：终端代理；CLI 入口：goose；核验日期 2026-12-17（0x0FB4 / 0x40039E94 / 232 ms / 2.2 V / I2C / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 35 MHz / 86 mA / 247 mW / 81 ppm / 47 °C / 19 bit / 235 byte / 248 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N014）
-- **事实 2：** 非交互命令示例：goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 116，超时口径 116 秒，最大轮数 4（0x0154 / 0x40016108 / 5 ms / 2.3 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 36 MHz / 89 mA / 254 mW / 82 ppm / 52 °C / 20 bit / 236 byte / 249 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N014）
+- **事实 2：** 非交互命令示例：goose --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 116，超时口径 116 秒，最大轮数 4（0x0154 / 0x40016108 / 5 ms / 2.3 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 36 MHz / 89 mA / 254 mW / 82 ppm / 52 °C / 20 bit / 236 byte / 249 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N014）
 - **事实 3：** 配置文件：~/.config/goose/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x0BC1 / 0x40020AF8 / 18 ms / 2.4 V / PWM / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 37 MHz / 92 mA / 261 mW / 83 ppm / 57 °C / 21 bit / 237 byte / 250 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N014）
 - **事实 4：** MCP/扩展接入：extensions 与 MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0714 / 0x400087B8 / 31 ms / 2.5 V / USB / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 38 MHz / 95 mA / 268 mW / 84 ppm / 62 °C / 22 bit / 238 byte / 251 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N014）
 - **事实 5：** 审查门禁：recipes 任务模板；JUnit 报告写入 reports/goose.xml（0x0D8D / 0x4003FC34 / 44 ms / 2.6 V / SPI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 39 MHz / 98 mA / 275 mW / 85 ppm / 67 °C / 23 bit / 239 byte / 252 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N014）
@@ -152,32 +151,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E0AA / 128 MHz / 180 ms / 3.3 V / 68% / 234 KB / 48 kHz / 16 bit / R08-D01 / E0948 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E0AA / 128 MHz / 180 ms / 3.3 V / 68% / 234 KB / 48 kHz / 16 bit / E0948 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ugtn44）
 
-以 D01-N014 ugtn44 为基线，审查门禁 需满足 线程 S16_LE；并误差 6 ppm；分辨率 x800；并依赖 2 个、耗时 520 ms | 版本 v3.1.0；并阈值 65 %。 比对 ugtn44 在配置默认值审查中记录 误差 107 ppm；并超时 635 ms，且帧率 64 fps、分辨率 x240。 口径 ugtn44 记录 并发共享状态 结果：帧率 87 fps、电流 793 mA；功率 162 mW，频率 91 MHz；分辨率 x800；深度 12 层。
+以 D01-N014 ugtn44 为基线，审查门禁需满足线程 S16_LE；并误差 6 ppm；分辨率 x800；并依赖 2 个、耗时 520 ms | 版本 v3.1.0；并阈值 65 %。比对 ugtn44 在配置默认值审查中记录误差 107 ppm；并超时 635 ms，且帧率 64 fps、分辨率 x240。口径 ugtn44 记录并发共享状态结果：帧率 87 fps、电流 793 mA；功率 162 mW，频率 91 MHz；分辨率 x800；深度 12 层。
 
-复核 ugtn44 将 帧缓冲对齐、迁移重构任务 与 用例 68 条；温度 94 °C；并耗时 270 ms；并样本 415 批 并列比对。 回归 ugtn44 复跑 工具事实卡 检查，输出 重试 1 次，芯片 ATmega328P 16 MHz，深度 4 级；并校验 0xB037，样本 192 份。 固化 ugtn44 将 权限审计、审计日志 与 缓冲 428 KB；温度 74 °C、行号 749 L，且依赖 36 项，且版本 v4.5.4 并列比对。
+复核 ugtn44 将帧缓冲对齐、迁移重构任务与用例 68 条；温度 94 °C；并耗时 270 ms；并样本 415 批并列比对。回归 ugtn44 复跑工具事实卡检查，输出重试 1 次，芯片 ATmega328P 16 MHz，深度 4 级；并校验 0xB037，样本 192 份。固化 ugtn44 将权限审计、审计日志与缓冲 428 KB；温度 74 °C、行号 749 L，且依赖 36 项，且版本 v4.5.4 并列比对。
 
-以 D01-N014 ugtn44 为基线，沙箱配置 需满足 并发 27 线程 / 分辨率 x640；电流 349 mA | 电压 31.3 V | 步长 3316 byte。 样例 ugtn44 把 审计日志 映射为 测试断言，并核对 阈值 90 %，且步长 2762 B、漏报率 1 %，且重试 8 次 / 误报率 16 %、芯片 MSP430F5529，且校验 0xD7DD。
+以 D01-N014 ugtn44 为基线，沙箱配置需满足并发 27 线程 / 分辨率 x640；电流 349 mA | 电压 31.3 V | 步长 3316 byte。样例 ugtn44 把审计日志映射为测试断言，并核对阈值 90 %，且步长 2762 B、漏报率 1 %，且重试 8 次 / 误报率 16 %、芯片 MSP430F5529，且校验 0xD7DD。
 
-- 本页记录 D01-N014 的 总览与工具选型 工具事实卡，工具 Goose 属于 终端代理 形态，CLI 入口为 goose，样本 56 条（D01-N014 / 样本 96 / 阈值 62% / 核验日期：2026-12-17）。
+- 本页记录 D01-N014 的总览与工具选型工具事实卡，工具 Goose 属于终端代理形态，CLI 入口为 goose，样本 56 条（D01-N014 / 样本 96 / 阈值 62% / 核验日期：2026-12-17）。
 - 执行时使用 `goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 116` 做只读重构审查，并在配置 ~/.config/goose/config.yaml 中限制读写与网络权限（D01-N014 / 样本 113 / 阈值 69% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 56 条、阈值 87%（D01-N014 / 样本 130 / 阈值 76% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N014 / 样本 147 / 阈值 83% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ugtn44）
 
-- R08 配套深化页：[r08-deepen-014-goose.md](r08-deepen-014-goose.md)
-- 同模块 R08 关联页（D01-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
+- 配套深化页：[r08-deepen-014-goose.md](r08-deepen-014-goose.md)
+- 同模块关联页（D01-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ugtn44）
@@ -187,3 +186,7 @@ assert event["network"] is False and event["read_only"] is True
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Qwen Code 的迁移重构、权限与核验边界](./r08-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：OpenHands 的迁移重构、权限与核验边界](./r08-015-openhands.md)

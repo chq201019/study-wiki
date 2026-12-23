@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema 语义）"
-description: "设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema 语义）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "contract-schema"]
+description: "设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema 语义）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "contract-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema 语义）
 
-示例 pjnn07：超时 346 ms，电流 466 mA，时钟 154 MHz，接口 GPIO，频率 24 kHz。 验收 pjnn07：频率 23 kHz、重试 4 次、总线 ADC、样本 86 条、超时 575 ms、掩码 0x6126；主题 设备上报 JSON 契约的必填/可选字段校验契约测试 / Schema 语义。 记录 pjnn07：校验 0x25C7，功率 534 mW，阈值 59 %，总线 GPIO，重试 8 轮，偏移 0xF900。
+示例 pjnn07：超时 346 ms，电流 466 mA，时钟 154 MHz，接口 GPIO，频率 24 kHz。验收 pjnn07：频率 23 kHz、重试 4 次、总线 ADC、样本 86 条、超时 575 ms、掩码 0x6126；主题设备上报 JSON 契约的必填/可选字段校验契约测试 / Schema 语义。记录 pjnn07：校验 0x25C7，功率 534 mW，阈值 59 %，总线 GPIO，重试 8 轮，偏移 0xF900。
 
 ## 适用范围与核验口径（megore）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 pjnn07：温度 29 °C、时钟 63 MHz、偏移 0x1139、校验 0xEDE4。 记录 pjnn07：功率 232 mW、掩码 0x2977、样本 83 份、总线 DMA、电流 778 mA、偏移 0xF900。 对照 pjnn07：温度 34 °C，时钟 91 MHz，功率 104 mW，超时 92 ms，电流 606 mA。
+对照 pjnn07：温度 29 °C、时钟 63 MHz、偏移 0x1139、校验 0xEDE4。记录 pjnn07：功率 232 mW、掩码 0x2977、样本 83 份、总线 DMA、电流 778 mA、偏移 0xF900。对照 pjnn07：温度 34 °C，时钟 91 MHz，功率 104 mW，超时 92 ms，电流 606 mA。
 
 ## 核心要点（8 条）（megore）
 
 1. 【contract-schema】进入目录 /tmp/opencode/ai_r06_cases/contract-schema，修复前运行 `python3 test_impl.py`：5/8 通过，rc=1，尾行 `PASS 5/8`（ADC / 100 ms / 核验日期：2026-12-17）（D17-new-012）
-2. 缺陷与修复：首版把可选 enabled 当作必填并允许温度 126℃ 越界，接口升级时兼容性断裂。 修复做法：必填 id/temp 校验类型与范围，enabled 缺省补 True，未知字段直接拒绝并列错因。（CAN / 107 ms / 核验日期：2026-12-17）（D17-new-012）
+2. 缺陷与修复：首版把可选 enabled 当作必填并允许温度 126℃ 越界，接口升级时兼容性断裂。修复做法：必填 id/temp 校验类型与范围，enabled 缺省补 True，未知字段直接拒绝并列错因。（CAN / 107 ms / 核验日期：2026-12-17）（D17-new-012）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（UART / 114 ms / 核验日期：2026-12-17）（D17-new-012）
 4. diff 统计：+11/-5 行，hunks=1，源码 13 行、测试 27 行（SPI / 121 ms / 核验日期：2026-12-17）（D17-new-012）
 5. 耗时（本机墙钟）：修复前 44.77 ms、修复后 48.17 ms，合计 92.95 ms，复跑结果与记录一致（SPI / 128 ms / 核验日期：2026-12-17）（D17-new-012）
 6. 费用口径：输入估算 357 token、输出估算 221 token，按示例单价折算 USD 0.000372；估算非实际账单（UART / 135 ms / 核验日期：2026-12-17）（D17-new-012）
-7. 环境：contract-schema · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ；记录 seed=112，测试元数据 ｛"target": "validate_device(payload)", "required": "id/temp", "optional": "enabled=true", "range": "-40..125 C"｝（SPI / 142 ms / 核验日期：2026-12-17）（D17-new-012）
+7. 环境：contract-schema · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3；记录 seed=112，测试元数据 ｛"target": "validate_device(payload)", "required": "id/temp", "optional": "enabled=true", "range": "-40..125 C"｝（SPI / 142 ms / 核验日期：2026-12-17）（D17-new-012）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（DMA / 149 ms / 核验日期：2026-12-17）（D17-new-012）
 
 ## 实战命令与代码（megore）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-012） |
 | `cd /tmp/opencode/ai_r06_cases/contract-schema && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-012） |
 
-基线 pjnn07：重试 1 次，功率 627 mW，频率 761 kHz，偏移 0x5D77，接口 SPI，掩码 0x6126。 验收 pjnn07：样本 23 条；电流 518 mA；功率 333 mW；校验 0xEDE4；接口 ADC。 核对 pjnn07：温度 74 °C；校验 0x09F6；接口 UART；功率 338 mW；重试 4 轮；总线 CAN。
+基线 pjnn07：重试 1 次，功率 627 mW，频率 761 kHz，偏移 0x5D77，接口 SPI，掩码 0x6126。验收 pjnn07：样本 23 条；电流 518 mA；功率 333 mW；校验 0xEDE4；接口 ADC。核对 pjnn07：温度 74 °C；校验 0x09F6；接口 UART；功率 338 mW；重试 4 轮；总线 CAN。
 
 ```bash
 #!/usr/bin/env bash
@@ -187,32 +186,36 @@ def t_bool_temp():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0A3 / 112 MHz / 173 ms / 3.1 V / 83% / 227 KB / R06-D17 / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0A3 / 112 MHz / 173 ms / 3.1 V / 83% / 227 KB / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（megore）
 
-复核 pjnn07：时钟 160 MHz；频率 67 kHz；接口 PWM；偏移 0x5D77；校验 0x968E。 样例 pjnn07：超时 416 ms、样本 95 组、偏移 0x1139、重试 6 轮。 归档 pjnn07：步长 61 B，温度 78 °C，频率 697 kHz，接口 DMA，重试 5 轮，电流 571 mA；命令 python3 test_impl.py。
+复核 pjnn07：时钟 160 MHz；频率 67 kHz；接口 PWM；偏移 0x5D77；校验 0x968E。样例 pjnn07：超时 416 ms、样本 95 组、偏移 0x1139、重试 6 轮。归档 pjnn07：步长 61 B，温度 78 °C，频率 697 kHz，接口 DMA，重试 5 轮，电流 571 mA；命令 python3 test_impl.py。
 
-归档 pjnn07：偏移 0x46C0、样本 53 组、温度 18 °C、功率 259 mW、电流 613 mA、重试 7 轮。 基线 pjnn07：温度 39 °C；频率 138 kHz；样本 57 条；接口 I2C。 归档 pjnn07：电流 763 mA，频率 454 kHz，超时 455 ms，步长 38 KB。
+归档 pjnn07：偏移 0x46C0、样本 53 组、温度 18 °C、功率 259 mW、电流 613 mA、重试 7 轮。基线 pjnn07：温度 39 °C；频率 138 kHz；样本 57 条；接口 I2C。归档 pjnn07：电流 763 mA，频率 454 kHz，超时 455 ms，步长 38 KB。
 
-验收 pjnn07：电流 698 mA，电压 3.6 V，步长 37 B，重试 8 轮，时钟 179 MHz，总线 GPIO。 配置 pjnn07：温度 82 °C、阈值 79 %、校验 0xB7BB、掩码 0xF477、重试 2 次。 基线 pjnn07：阈值 84 %，校验 0x09F6，功率 751 mW，总线 GPIO。 样例 pjnn07：接口 SPI，掩码 0x2977，时钟 167 MHz，电流 812 mA，温度 28 °C，步长 26 B。 核对 pjnn07：重试 4 次、接口 SPI、电流 721 mA、超时 171 ms。
+验收 pjnn07：电流 698 mA，电压 3.6 V，步长 37 B，重试 8 轮，时钟 179 MHz，总线 GPIO。配置 pjnn07：温度 82 °C、阈值 79 %、校验 0xB7BB、掩码 0xF477、重试 2 次。基线 pjnn07：阈值 84 %，校验 0x09F6，功率 751 mW，总线 GPIO。样例 pjnn07：接口 SPI，掩码 0x2977，时钟 167 MHz，电流 812 mA，温度 28 °C，步长 26 B。核对 pjnn07：重试 4 次、接口 SPI、电流 721 mA、超时 171 ms。
 
 ## 关联阅读（megore）
 
-- R06 配套深化页：[r06-deepen-012-d17-w1c-flag.md](r06-deepen-012-d17-w1c-flag.md)
-- R06 配套深化页：[r06-deepen-012-d17-w1c-flag.md](r06-deepen-012-d17-w1c-flag.md)
-- 同模块 R06 关联页（D17-new-002）：[r06-002-d17-baud-divisor.md](r06-002-d17-baud-divisor.md)
+- 配套深化页：[r06-deepen-012-d17-w1c-flag.md](r06-deepen-012-d17-w1c-flag.md)
+- 配套深化页：[r06-deepen-012-d17-w1c-flag.md](r06-deepen-012-d17-w1c-flag.md)
+- 同模块关联页（D17-new-002）：[r06-002-d17-baud-divisor.md](r06-002-d17-baud-divisor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 tqb63：样本 42 条，阈值 74%，超时 241 ms，校验 0x0AEE，UART 总线 205 MHz，主题 设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。 记录 tqb63：样本 83 条，阈值 85%，超时 344 ms，校验 0x0B1E，SPI 总线 84 MHz，主题 设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。 记录 tqb63：样本 15 条，阈值 94%，超时 106 ms，校验 0x0764，DMA 总线 206 MHz，主题 设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。 记录 tqb63：样本 95 条，阈值 90%，超时 492 ms，校验 0x03C2，ADC 总线 136 MHz，主题 设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。 记录 tqb63：样本 75 条，阈值 79%，超时 131 ms，校验 0x0F4A，ADC 总线 169 MHz，主题 设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。 记录 tqb63：样本 90 条，阈值 60%，超时 385 ms，校验 0x0649，PWM 总线 232 MHz，主题 设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。
+记录 tqb63：样本 42 条，阈值 74%，超时 241 ms，校验 0x0AEE，UART 总线 205 MHz，主题设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。记录 tqb63：样本 83 条，阈值 85%，超时 344 ms，校验 0x0B1E，SPI 总线 84 MHz，主题设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。记录 tqb63：样本 15 条，阈值 94%，超时 106 ms，校验 0x0764，DMA 总线 206 MHz，主题设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。记录 tqb63：样本 95 条，阈值 90%，超时 492 ms，校验 0x03C2，ADC 总线 136 MHz，主题设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。记录 tqb63：样本 75 条，阈值 79%，超时 131 ms，校验 0x0F4A，ADC 总线 169 MHz，主题设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。记录 tqb63：样本 90 条，阈值 60%，超时 385 ms，校验 0x0649，PWM 总线 232 MHz，主题设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（megore）
 
-示例 pjnn07：偏移 0x46C0；掩码 0x2977；校验 0xB7BB；接口 SPI。 复核 pjnn07：频率 331 kHz、电压 2.6 V、时钟 120 MHz、接口 GPIO。 归档 pjnn07：超时 100 ms，步长 4 KB，时钟 54 MHz，电压 2.5 V。 跟踪 pjnn07：电流 510 mA；校验 0x09F6；阈值 86 %；功率 456 mW；电压 2.1 V。 提醒 pjnn07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「设备上报 JSON 契约的必填/可选字段校验契约测试 / Schema 语义」记录不符以官方最新页面为准。 核对 pjnn07：记录 D17-new-012 的主题为「设备上报 JSON 契约的必填/可选字段校验契约测试 / Schema 语义」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+示例 pjnn07：偏移 0x46C0；掩码 0x2977；校验 0xB7BB；接口 SPI。复核 pjnn07：频率 331 kHz、电压 2.6 V、时钟 120 MHz、接口 GPIO。归档 pjnn07：超时 100 ms，步长 4 KB，时钟 54 MHz，电压 2.5 V。跟踪 pjnn07：电流 510 mA；校验 0x09F6；阈值 86 %；功率 456 mW；电压 2.1 V。提醒 pjnn07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「设备上报 JSON 契约的必填/可选字段校验契约测试 / Schema 语义」记录不符以官方最新页面为准。核对 pjnn07：记录 D17-new-012 的主题为「设备上报 JSON 契约的必填/可选字段校验契约测试 / Schema 语义」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义）](./r06-011-d17-e2e-retry.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区）](./r06-013-d17-hal-ring-buffer.md)

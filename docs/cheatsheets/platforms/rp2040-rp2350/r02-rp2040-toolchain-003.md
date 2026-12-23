@@ -1,18 +1,16 @@
 ---
-title: "RP2040 工具链命令速查表：USB/串口设备权限排查（Pico WH · R02-003）"
-description: "RP2040 工具链命令速查表：USB/串口设备权限排查；适用 Pico WH 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2040 工具链命令速查表：USB/串口设备权限排查（Pico WH）"
+description: "RP2040 工具链命令速查表：USB/串口设备权限排查；适用 Pico WH 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
   - "series/rp2040"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
 series: "rp2040"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / Pico WH / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "Raspberry Pi RP2040 Errata（2026-12 核验）"
 ---
 
-# RP2040 工具链命令速查表：USB/串口设备权限排查（Pico WH · R02-003）
+# RP2040 工具链命令速查表：USB/串口设备权限排查（Pico WH）
 
-> **适用型号/版本**：RP2040（代表：Pico WH）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：RP2040（代表：Pico WH）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,62 +46,62 @@ sources:
 8. **USB/串口设备权限排查｜日志、串口与错误定位**：picotool load -x build/blink.uf2；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **USB/串口设备权限排查 / 固件校验、熔丝/选项与回读**：实板测试重点 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 的校验/回读选项；GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令 · USB/串口设备权限排查**：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 picotool load -x build/blink.uf2 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移与复现构建（USB/串口设备权限排查）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移与复现构建（USB/串口设备权限排查）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **USB/串口设备权限排查｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（USB/串口设备权限排查） | `ninja -C build` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | R02-003 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 构建/编译（USB/串口设备权限排查） | `picotool info -a build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-003 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 烧录/下载（USB/串口设备权限排查） | `picotool load -x build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-003 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 调试/寄存器查看（USB/串口设备权限排查） | `picotool reboot -u` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-003 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 日志/产物核验（USB/串口设备权限排查） | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-003 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
+| 版本/环境查验（USB/串口设备权限排查） | `ninja -C build` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
+| 构建/编译（USB/串口设备权限排查） | `picotool info -a build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
+| 烧录/下载（USB/串口设备权限排查） | `picotool load -x build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
+| 调试/寄存器查看（USB/串口设备权限排查） | `picotool reboot -u` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
+| 日志/产物核验（USB/串口设备权限排查） | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RP2040 · 工具链命令 · USB/串口设备权限排查（R02-003）
+# RP2040 · 工具链命令 · USB/串口设备权限排查（）
 # 适用: Pico WH | SDK: pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | 核验: 2026-12-16
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
-echo 'R02-003 | USB/串口设备权限排查 | cmake -G Ninja -B build -DPICO'
+echo ' | USB/串口设备权限排查 | cmake -G Ninja -B build -DPICO'
 ```
 
 ## 使用与核验建议
 
-围绕 RP2040 的「USB/串口设备权限排查」，先在实板或仿真中测试 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH，再对照 picotool info -a build/blink.uf2 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RP2040 的「USB/串口设备权限排查」，先在实板或仿真中测试 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH，再对照 picotool info -a build/blink.uf2 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE）。
 - PWM 无输出（slice 未使能或 TOP=0）。
 - XOSC_STARTUP_TIMEOUT（外部晶振未起振）。
-- 复现边界：R02-003 的结论以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「USB/串口设备权限排查」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（Pico WH）：围绕「USB/串口设备权限排查」在 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 上搭建最小复验，记录 `ninja -C build` 的输出，并查验 `SIO_GPIO_OUT_SET/CLEAR/XOR` 的读回值。
-- 任务 B：以 picotool info -a build/blink.uf2 作交叉查验，对照 `TIMER_TIMEHW/TIMER_TIMELW` 与 `PIO1_IRQ_0` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 picotool info -a build/blink.uf2 作交叉查验，对照 `TIMER_TIMEHW/TIMER_TIMELW` 与 `PIO1_IRQ_0` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式）」边界场景，按本页定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Pico WH｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 Pico WH｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | RP2040 | Pico WH
+#  复核命令单 | RP2040 | Pico WH
 # 主题: USB/串口设备权限排查 | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
 minicom -D /dev/ttyACM0 -b 115200
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-rp2040-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r02-rp2040-toolchain-004.md)
+
+---
+
+**上一篇**：[RP2040 工具链命令速查表：OpenOCD/GDB 脚本（Raspberry Pi Pico](./r02-rp2040-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 工具链命令速查表：批量编译与复现构建（RP2040-Zero）](./r02-rp2040-toolchain-004.md)

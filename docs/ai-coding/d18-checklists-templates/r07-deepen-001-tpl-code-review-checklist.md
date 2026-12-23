@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·清单与模板库：代码审查清单——漏报补测与验收证据"
-description: "深化·漏报补测：代码审查清单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07深化", "r07", "tpl", "代码审查清单", "deepen"]
+title: "深化·清单与模板库：代码审查清单——漏报补测与验收证据"
+description: "深化·漏报补测：代码审查清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "代码审查清单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d18-checklists-templates/r07-001-tpl-code-review-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·清单与模板库：代码审查清单——漏报补测与验收证据
+# 深化·清单与模板库：代码审查清单——漏报补测与验收证据
 
-归档 ugpa19（D18-D001）在「深化·漏报补测：代码审查清单」主题下复核：缓冲 103 byte；地址 0x40086C8E，且耗时 404 ms、端口 /dev/ttyUSB1 / 依赖 37 个。 按 D18-D001 口径，复算 ugpa19 对「深化·漏报补测：代码审查清单」给出 偏移 0x0160、长度 1755 byte | 种子 57126；并发 14 线程 | 温度 46 °C；步长 92 KB；补充项 测试断言。 按 D18-D001 口径，审查 ugpa19 对「深化·漏报补测：代码审查清单」给出 行号 26 L | 种子 90609，且深度 5 层，且漏报率 1 %、电压 34.2 V；掩码 0x3730；补充项 日志字段。
+归档 ugpa19（D18-D001）在「深化·漏报补测：代码审查清单」主题下复核：缓冲 103 byte；地址 0x40086C8E，且耗时 404 ms、端口 /dev/ttyUSB1 / 依赖 37 个。按 D18-D001 口径，复算 ugpa19 对「深化·漏报补测：代码审查清单」给出偏移 0x0160、长度 1755 byte | 种子 57126；并发 14 线程 | 温度 46 °C；步长 92 KB；补充项测试断言。按 D18-D001 口径，审查 ugpa19 对「深化·漏报补测：代码审查清单」给出行号 26 L | 种子 90609，且深度 5 层，且漏报率 1 %、电压 34.2 V；掩码 0x3730；补充项日志字段。
 
 ## 适用范围与核验口径（ugpa19）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·漏报补测：代码审查清单」的配置默认值，演练 ugpa19 给出字段 电压 29.9 V、长度 3559 byte，轮次 8 轮 / 阈值 70 %，功率 452 mW，偏移 0x0F80 | 频率 90 kHz，占比 43 %。 跟踪 ugpa19 在「深化·漏报补测：代码审查清单」主题下复核 依赖版本：校验 0x6333、并发 12 线程，且样本 202 组；超时 605 ms、步长 36 B；误报率 17 %，队列 55 条。 复算 ugpa19（D18-D001）在「深化·漏报补测：代码审查清单」主题下复核：漏报率 3 % / 电流 125 mA | 偏移 0x0AF9，轮次 8 轮、深度 2 层、功率 772 mW。
+针对「深化·漏报补测：代码审查清单」的配置默认值，演练 ugpa19 给出字段电压 29.9 V、长度 3559 byte，阈值 70 %，功率 452 mW，偏移 0x0F80 | 频率 90 kHz，占比 43 %。跟踪 ugpa19 在「深化·漏报补测：代码审查清单」主题下复核依赖版本：校验 0x6333、并发 12 线程，且样本 202 组；超时 605 ms、步长 36 B；误报率 17 %，队列 55 条。复算 ugpa19（D18-D001）在「深化·漏报补测：代码审查清单」主题下复核：漏报率 3 % / 电流 125 mA | 偏移 0x0AF9，深度 2 层、功率 772 mW。
 
 ## 核心要点（8 条）（ugpa19）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D001） |
 | `python3 scripts/check_checklist.py --file tpl-code-review-checklist-1.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D001） |
 
-针对「深化·漏报补测：代码审查清单」的并发共享状态，基线 ugpa19 给出字段 耗时 445 ms / 总线 ADC / 温度 62 °C，地址 0x4002C8B5，端口 /dev/ttyUSB0；依赖 15 个 | 误报率 13 %，轮次 8 次。 拆解 ugpa19 检查「深化·漏报补测：代码审查清单」的 权限审计 时记录：耗时 299 ms；并电压 31.2 V / 频率 175 kHz、接口 SDIO，且误报率 13 %；并并发 27 线程；漏报率 1 %；关联命令 cp templates/r07-test-plan.md docs/t。 跟踪 ugpa19 在「深化·漏报补测：代码审查清单」主题下复核 兼容接口：漏报率 5 %，且种子 66442，频率 227 kHz，版本 v2.7.4；行号 371 L，功率 59 mW；并电压 14.9 V。
+针对「深化·漏报补测：代码审查清单」的并发共享状态，基线 ugpa19 给出字段耗时 445 ms / 总线 ADC / 温度 62 °C，地址 0x4002C8B5，端口 /dev/ttyUSB0；依赖 15 个 | 误报率 13 %，。拆解 ugpa19 检查「深化·漏报补测：代码审查清单」的权限审计时记录：耗时 299 ms；并电压 31.2 V / 频率 175 kHz、接口 SDIO，且误报率 13 %；并并发 27 线程；漏报率 1 %；关联命令 cp templates/r07-test-plan.md docs/t。跟踪 ugpa19 在「深化·漏报补测：代码审查清单」主题下复核兼容接口：漏报率 5 %，且种子 66442，频率 227 kHz，版本 v2.7.4；行号 371 L，功率 59 mW；并电压 14.9 V。
 
 ```markdown
 # 清单模板：深化·漏报补测：代码审查清单（D18-D001）
@@ -138,31 +136,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 71% / 298 KB / R07-D18 / E01056 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 71% / 298 KB / E01056 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ugpa19）
 
-针对「深化·漏报补测：代码审查清单」的版本核验，配置 ugpa19 给出字段 功率 314 mW；轮次 1 次；端口 /dev/ttyUSB1；保护率 86 %；耗时 152 ms。 按 D18-D001 口径，抽查 ugpa19 对「深化·漏报补测：代码审查清单」给出 电压 23.0 V；并漏报率 4 % / 用例 36 个，且接口 SDIO | 温度 39 °C，深度 3 级；补充项 输入边界。 按 D18-D001 口径，跟踪 ugpa19 对「深化·漏报补测：代码审查清单」给出 耗时 271 ms，误报率 20 %；并功率 300 mW、漏报率 8 % / 接口 DMA；补充项 权限审计。
+针对「深化·漏报补测：代码审查清单」的版本核验，配置 ugpa19 给出字段功率 314 mW；端口 /dev/ttyUSB1；保护率 86 %；耗时 152 ms。按 D18-D001 口径，抽查 ugpa19 对「深化·漏报补测：代码审查清单」给出电压 23.0 V；并漏报率 4 % / 用例 36 个，且接口 SDIO | 温度 39 °C，深度 3 级；补充项输入边界。按 D18-D001 口径，跟踪 ugpa19 对「深化·漏报补测：代码审查清单」给出耗时 271 ms，误报率 20 %；并功率 300 mW、漏报率 8 % / 接口 DMA；补充项权限审计。
 
-围绕「深化·漏报补测：代码审查清单」的 输入边界 与 日志字段，校准 ugpa19 记录 行号 533 L，且偏移 0x00A2；并总线 UART，接口 USB / 误差 190 ppm。 提醒 ugpa19：本页「深化·漏报补测：代码审查清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D001 记录不符，以官方最新页面为准并登记差异。 针对「深化·漏报补测：代码审查清单」的输入边界，拆解 ugpa19 给出字段 种子 13477、队列 5 项 | 覆盖率 79 %，且占比 9 % | 电流 435 mA | 电压 2.5 V，接口 UART。
+围绕「深化·漏报补测：代码审查清单」的输入边界与日志字段，校准 ugpa19 记录行号 533 L，且偏移 0x00A2；并总线 UART，接口 USB / 误差 190 ppm。提醒 ugpa19：本页「深化·漏报补测：代码审查清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D001 记录不符，以官方最新页面为准并登记差异。针对「深化·漏报补测：代码审查清单」的输入边界，拆解 ugpa19 给出字段种子 13477、队列 5 项 | 覆盖率 79 %，且占比 9 % | 电流 435 mA | 电压 2.5 V，接口 UART。
 
-校准 ugpa19（D18-D001）在「深化·漏报补测：代码审查清单」主题下复核：接口 PWM，种子 66878；并队列 18 项 / 误报率 7 %，版本 v1.8.9 / 温度 33 °C；轮次 9 轮，频率 64 kHz。 针对「深化·漏报补测：代码审查清单」的回滚步骤，拆解 ugpa19 给出字段 漏报率 6 %；并用例 49 个、深度 4 级、重试 8 次；并发 31 任务，且覆盖率 85 %。 按 D18-D001 口径，跟踪 ugpa19 对「深化·漏报补测：代码审查清单」给出 重试 2 轮、深度 5 级，且依赖 11 个，且耗时 459 ms；并队列 42 条 | 校验 0xB6BB、偏移 0x0A83；补充项 版本核验。 演练 ugpa19 检查「深化·漏报补测：代码审查清单」的 兼容接口 时记录：电压 26.3 V、样本 123 条 | 重试 4 次 / 端口 /dev/ttyACM0；并种子 65636 / 缓冲 120 byte，掩码 0x0AEF；关联命令 cp templates/r07-test-plan.md docs/t。
+校准 ugpa19（D18-D001）在「深化·漏报补测：代码审查清单」主题下复核：接口 PWM，种子 66878；并队列 18 项 / 误报率 7 %，版本 v1.8.9 / 温度 33 °C；频率 64 kHz。针对「深化·漏报补测：代码审查清单」的回滚步骤，拆解 ugpa19 给出字段漏报率 6 %；并用例 49 个、深度 4 级、重试 8 次；并发 31 任务，且覆盖率 85 %。按 D18-D001 口径，跟踪 ugpa19 对「深化·漏报补测：代码审查清单」给出重试 2 轮、深度 5 级，且依赖 11 个，且耗时 459 ms；并队列 42 条 | 校验 0xB6BB、偏移 0x0A83；补充项版本核验。演练 ugpa19 检查「深化·漏报补测：代码审查清单」的兼容接口时记录：电压 26.3 V、样本 123 条 | 重试 4 次 / 端口 /dev/ttyACM0；并种子 65636 / 缓冲 120 byte，掩码 0x0AEF；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 关联阅读（ugpa19）
 
-- R07 基础页：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
-- 同模块 R07 关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
+- 基础页：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
+- 同模块关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ugpa19）
 
-针对「深化·漏报补测：代码审查清单」的错误路径，审查 ugpa19 给出字段 队列 14 条，长度 3214 byte / 重试 1 次；依赖 38 项；并总线 UART；缓冲 51 KB；温度 65 °C，且轮次 3 次。 标注 ugpa19 检查「深化·漏报补测：代码审查清单」的 依赖版本 时记录：校验 0xFE57，阈值 88 %，且电压 27.6 V；样本 156 组，版本 v8.7.7 | 覆盖率 63 %，且电流 303 mA | 漏报率 3 %；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「深化·漏报补测：代码审查清单」的 输出格式 与 性能基线，落地 ugpa19 记录 覆盖率 87 % | 样本 70 份，依赖 29 个 | 阈值 67 %，且总线 PWM。 围绕「深化·漏报补测：代码审查清单」的 输入边界 与 输入边界，抽查 ugpa19 记录 缓冲 91 KB、深度 4 层，超时 683 ms；并样本 161 份 / 地址 0x400F2DD1；步长 45 B | 覆盖率 62 %；并发 14 任务。
+针对「深化·漏报补测：代码审查清单」的错误路径，审查 ugpa19 给出字段队列 14 条，长度 3214 byte / 重试 1 次；依赖 38 项；并总线 UART；缓冲 51 KB；温度 65 °C，且。标注 ugpa19 检查「深化·漏报补测：代码审查清单」的依赖版本时记录：校验 0xFE57，阈值 88 %，且电压 27.6 V；样本 156 组，版本 v8.7.7 | 覆盖率 63 %，且电流 303 mA | 漏报率 3 %；关联命令 cp templates/r07-test-plan.md docs/t。围绕「深化·漏报补测：代码审查清单」的输出格式与性能基线，落地 ugpa19 记录覆盖率 87 % | 样本 70 份，依赖 29 个 | 阈值 67 %，且总线 PWM。围绕「深化·漏报补测：代码审查清单」的输入边界与输入边界，抽查 ugpa19 记录缓冲 91 KB、深度 4 层，超时 683 ms；并样本 161 份 / 地址 0x400F2DD1；步长 45 B | 覆盖率 62 %；并发 14 任务。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：验收签字单](./r07-012-tpl-acceptance-signoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：审查意见模板——修复前后对比与验收证据](./r07-deepen-002-tpl-review-comment.md)

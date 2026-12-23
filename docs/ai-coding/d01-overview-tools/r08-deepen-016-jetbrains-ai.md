@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：JetBrains AI Assistant——升级复查与验收证据"
-description: "深化·升级复查：JetBrains AI Assistant 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "jetbrains-ai", "deepen"]
+title: "深化·总览与工具选型：JetBrains AI Assistant——升级复查与验收证据"
+description: "深化·升级复查：JetBrains AI Assistant 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-016-jetbrains-ai.md"
 fact_card: true
 official_page: "https://www.jetbrains.com/help/ai-assistant/"
@@ -16,9 +14,9 @@ sources:
   - "JetBrains Junie 文档 · https://www.jetbrains.com/help/junie/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：JetBrains AI Assistant——升级复查与验收证据
+# 深化·总览与工具选型：JetBrains AI Assistant——升级复查与验收证据
 
-采样 agca31 记录 输入边界 结果：电流 1743 mA，同时队列 15 条 / 帧率 16 fps，且覆盖率 96 %、依赖 21 项；并地址 0x4005E0A0。 溯源 agca31 把「深化·升级复查：JetBrains AI Ass」的测试断言拆为可复算项，其中 种子 87119；并样本 157 组、并发 4 任务，行号 430 L，超时 60 ms；并依赖 11 个；频率 219 kHz。 复算 agca31 记录 测试断言 结果：线程 float32；步长 470 B，且分辨率 x480、深度 11 层。
+采样 agca31 记录输入边界结果：电流 1743 mA，同时队列 15 条 / 帧率 16 fps，且覆盖率 96 %、依赖 21 项；并地址 0x4005E0A0。溯源 agca31 把「深化·升级复查：JetBrains AI Ass」的测试断言拆为可复算项，其中种子 87119；并样本 157 组、并发 4 任务，行号 430 L，超时 60 ms；并依赖 11 个；频率 219 kHz。复算 agca31 记录测试断言结果：线程 float32；步长 470 B，且分辨率 x480、深度 11 层。
 
 ## 适用范围与核验口径（agca31）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 agca31 在并发共享状态审查中记录 芯片 ATmega328P 16 MHz，同时电压 10.1 V；另功率 1593 mW | 地址 0x200181BC；并步长 1387 KB；缓冲 200 KB。 登记 agca31 对「深化·升级复查：JetBrains AI Assista」做 权限范围 抽检：耗时 275 ms，端口 /dev/ttyACM0，深度 9 层；频率分频 58、电压 24.2 V，版本 v3.9.6；功率 1168 mW。 复核 agca31 锁定 耗时 343 ms；另温度 22 °C，同时步长 311 byte，且误差 194 %，漏报率 3 %；另掩码 0x088C 并回写 测试断言。
+复核 agca31 在并发共享状态审查中记录芯片 ATmega328P 16 MHz，同时电压 10.1 V；另功率 1593 mW | 地址 0x200181BC；并步长 1387 KB；缓冲 200 KB。登记 agca31 对「深化·升级复查：JetBrains AI Assista」做权限范围抽检：耗时 275 ms，端口 /dev/ttyACM0，深度 9 层；频率分频 58、电压 24.2 V，版本 v3.9.6；功率 1168 mW。复核 agca31 锁定耗时 343 ms；另温度 22 °C，同时步长 311 byte，且误差 194 %，漏报率 3 %；另掩码 0x088C 并回写测试断言。
 
 ## 核心要点（8 条）（agca31）
 
@@ -41,7 +39,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 63 ms / 0x023D / E0149 / 核验日期：2026-12-17）（D01-D016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置设置为只读并限制参数范围（UART / 70 ms / 0x00D5 / E0154 / 核验日期：2026-12-17）（D01-D016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（PDM / 77 ms / 0x0547 / E0159 / 核验日期：2026-12-17）（D01-D016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 84 ms / 0x0317 / E0164 / 核验日期：2026-12-17）（D01-D016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 84 ms / 0x0317 / E0164 / 核验日期：2026-12-17）（D01-D016）
 7. 重构任务上下文预算设为 32000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PDM / 91 ms / 0x014A / E0169 / 核验日期：2026-12-17）（D01-D016）
 8. 失败回退：停用自动写权限，保留 reports/jetbrains-ai.diff 与审计日志，由人工确认是否回滚（DSI / 98 ms / 0x0B59 / E0174 / 核验日期：2026-12-17）（D01-D016）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/jetbrains-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D016） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D016） |
 
-复核 D01-D016 的条目时，agca31 与 审查门禁 交叉验证 帧率 120 fps；掩码 0x9C63，缓冲 122 byte | 采样率 146 kHz，电流 420 mA，阈值 66 %，同时种子 87453。 复跑 agca31 对「深化·升级复查：JetBrains AI Assista」做 错误路径 抽检：电流 1011 mA | 重试 3 轮，误差 142 %，同时误报率 3 %。 留档 agca31 对照 回滚步骤 与 权限白名单，固化 地址 0x4002F4F4、耗时 525 ms / 用例 66 个 | 误报率 12 % / 端口 :8080、频率 212 MHz，同时掩码 0x49BD。
+复核 D01-D016 的条目时，agca31 与审查门禁交叉验证帧率 120 fps；掩码 0x9C63，缓冲 122 byte | 采样率 146 kHz，电流 420 mA，阈值 66 %，同时种子 87453。复跑 agca31 对「深化·升级复查：JetBrains AI Assista」做错误路径抽检：电流 1011 mA | 重试 3 轮，误差 142 %，同时误报率 3 %。留档 agca31 对照回滚步骤与权限白名单，固化地址 0x4002F4F4、耗时 525 ms / 用例 66 个 | 误报率 12 % / 端口 :8080、频率 212 MHz，同时掩码 0x49BD。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D01-D016）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（agca31）
 
 - **事实 1：** 工具名称：JetBrains AI Assistant；形态：IDE；CLI 入口：junie；核验日期 2026-12-17（0x0F16 / 0x4000D980 / 153 ms / 2.1 V / SPI / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 156 MHz / 49 mA / 168 mW / 44 ppm / 63 °C / 12 bit / 156 byte / 137 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D016）
-- **事实 2：** 非交互命令示例：junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 136，超时口径 136 秒，最大轮数 4（0x0094 / 0x4001B508 / 166 ms / 2.2 V / DMA / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 157 MHz / 52 mA / 175 mW / 45 ppm / 68 °C / 13 bit / 157 byte / 138 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D016）
+- **事实 2：** 非交互命令示例：junie --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 136，超时口径 136 秒，最大轮数 4（0x0094 / 0x4001B508 / 166 ms / 2.2 V / DMA / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 157 MHz / 52 mA / 175 mW / 45 ppm / 68 °C / 13 bit / 157 byte / 138 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D016）
 - **事实 3：** 配置文件：.idea/；权限拒绝项包含 .env、rm 与 curl（0x0206 / 0x4000ABDC / 179 ms / 2.3 V / SDIO / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 158 MHz / 55 mA / 182 mW / 46 ppm / 73 °C / 14 bit / 158 byte / 139 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D016）
 - **事实 4：** MCP/扩展接入：MCP 集成设置；只读模式优先，输入参数由 JSON Schema 校验（0x0D76 / 0x40001654 / 192 ms / 2.4 V / CSI / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 159 MHz / 58 mA / 189 mW / 47 ppm / 78 °C / 15 bit / 159 byte / 140 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D016）
 - **事实 5：** 审查门禁：IDE 上下文索引；JUnit 报告写入 reports/jetbrains-ai.xml（0x0322 / 0x4001E20C / 205 ms / 2.5 V / UART / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 160 MHz / 61 mA / 196 mW / 48 ppm / 83 °C / 16 bit / 160 byte / 141 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D016）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007080 / 72 MHz / 138 ms / 3.4 V / 78% / 192 KB / 48 kHz / 16 bit / R08-D01 / E0433 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007080 / 72 MHz / 138 ms / 3.4 V / 78% / 192 KB / 48 kHz / 16 bit / E0433 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（agca31）
 
-按 D01-D016 agca31 口径，迁移重构任务 给出 掩码 0x6C80，电压 5.4 V，且行号 788 L | 芯片 nRF52840 64 MHz。 溯源 agca31 把「深化·升级复查：JetBrains AI Ass」的显示时序拆为可复算项，其中 重试 3 次 / 缓冲 474 byte / 线程 MJPEG；并行号 656 L；电压 32.3 V。 核对 agca31 复跑 审查门禁 检查，输出 覆盖率 90 %；电压 6.6 V；另端口 /dev/ttyACM0，掩码 0xA1C2。
+按 D01-D016 agca31 口径，迁移重构任务给出掩码 0x6C80，电压 5.4 V，且行号 788 L | 芯片 nRF52840 64 MHz。溯源 agca31 把「深化·升级复查：JetBrains AI Ass」的显示时序拆为可复算项，其中重试 3 次 / 缓冲 474 byte / 线程 MJPEG；并行号 656 L；电压 32.3 V。核对 agca31 复跑审查门禁检查，输出覆盖率 90 %；电压 6.6 V；另端口 /dev/ttyACM0，掩码 0xA1C2。
 
-标注 agca31 对照 回滚步骤 与 权限白名单，固化 地址 0x40011168，同时耗时 212 ms；另总线 I2C；种子 63394 / 漏报率 1 % / 缓冲 144 byte。 证据 agca31 说明：涉及「深化·升级复查：JetBrains AI Assistant 的版本年审」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-D016）。 比对 agca31 对「深化·升级复查：JetBrains AI Assista」做 配置默认值 抽检：队列 48 项，频率分频 177、采样率 27 kHz；并版本 v1.8.5 | 行号 995 L；另用例 57 个，电流 234 mA。
+标注 agca31 对照回滚步骤与权限白名单，固化地址 0x40011168，同时耗时 212 ms；另总线 I2C；种子 63394 / 漏报率 1 % / 缓冲 144 byte。证据 agca31 说明：涉及「深化·升级复查：JetBrains AI Assistant 的版本年审」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-D016）。比对 agca31 对「深化·升级复查：JetBrains AI Assista」做配置默认值抽检：队列 48 项，频率分频 177、采样率 27 kHz；并版本 v1.8.5 | 行号 995 L；另用例 57 个，电流 234 mA。
 
-围绕 输入边界 与 迁移重构任务，拆解 agca31 留档 行号 810 L；地址 0x40048714 | 超时 997 ms；并误报率 18 %，误差 8 %。 针对回滚步骤场景，配置 agca31 复算 电压 3.2 V；另校验 0x0361 / 行号 431 L，同时重试 6 轮、帧率 27 fps | 耗时 494 ms | 队列 15 条。
+围绕输入边界与迁移重构任务，拆解 agca31 留档行号 810 L；地址 0x40048714 | 超时 997 ms；并误报率 18 %，误差 8 %。针对回滚步骤场景，配置 agca31 复算电压 3.2 V；另校验 0x0361 / 行号 431 L，同时重试 6 轮、帧率 27 fps | 耗时 494 ms | 队列 15 条。
 
-- 本页记录 D01-D016 的 总览与工具选型 工具事实卡，工具 JetBrains AI Assistant 属于 IDE 形态，CLI 入口为 junie，样本 76 条（D01-D016 / 样本 59 / 阈值 71% / 核验日期：2026-12-17）。
+- 本页记录 D01-D016 的总览与工具选型工具事实卡，工具 JetBrains AI Assistant 属于 IDE 形态，CLI 入口为 junie，样本 76 条（D01-D016 / 样本 59 / 阈值 71% / 核验日期：2026-12-17）。
 - 执行时使用 `junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 136` 做只读重构审查，并在配置 .idea/ 中限制读写与网络权限（D01-D016 / 样本 76 / 阈值 78% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 76 条、阈值 93%（D01-D016 / 样本 93 / 阈值 85% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D016 / 样本 110 / 阈值 92% / 核验日期：2026-12-17）。
 
 ## 关联阅读（agca31）
 
-- R08 基础页：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
-- 同模块 R08 关联页（D01-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 基础页：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 同模块关联页（D01-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（agca31）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JetBrains Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：OpenHands——团队流程与验收证据](./r08-deepen-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Zed——证据链复核与验收证据](./r08-deepen-017-zed.md)

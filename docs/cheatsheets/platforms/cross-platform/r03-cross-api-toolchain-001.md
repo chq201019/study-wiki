@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：SPI 逻辑分析仪模式解码命令（ESP32-C3 ↔ nRF52 · R03-001）"
-description: "ESP32-C3 ↔ nRF52 工具链命令速查表：SPI 逻辑分析仪模式解码命令；适用 ESP32-C3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：SPI 逻辑分析仪模式解码命令（ESP32-C3 ↔ nRF52）"
+description: "ESP32-C3 ↔ nRF52 工具链命令速查表：SPI 逻辑分析仪模式解码命令；适用 ESP32-C3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-api"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ nRF52 / ESP32-C3 ↔ nRF52 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台 API 对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：SPI 逻辑分析仪模式解码命令（ESP32-C3 ↔ nRF52 · R03-001）
+# 跨平台 API 对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：SPI 逻辑分析仪模式解码命令（ESP32-C3 ↔ nRF52）
 
-> **适用型号/版本**：ESP32-C3 ↔ nRF52（代表：ESP32-C3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32-C3 ↔ nRF52（代表：ESP32-C3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -50,24 +48,24 @@ sources:
 9. **SPI 逻辑分析仪模式解码命令｜四类总线命令交叉排查**：同页还需比对 I2C：riscv32-esp-elf-gdb build/app.elf；UART：west --version；CAN：west build -b nrf52840dk/nrf52840 -p；切换总线时核实引脚复用、时钟与电源域无冲突。
 10. **SPI 逻辑分析仪模式解码命令｜批量复现与回归**：把 west build -b nrf52840dk/nrf52840 -p 与设定版本写入脚本/CI，保存 riscv32-esp-elf-gdb build/app.elf 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI 逻辑分析仪模式解码命令｜迁移与版本切换**：本篇为跨平台对照，涉及 ESP32-C3 与 nRF52；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
-12. **SPI 逻辑分析仪模式解码命令｜来源与核验**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+12. **SPI 逻辑分析仪模式解码命令｜来源与核验**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 逻辑分析仪模式解码命令） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x | R03-001 焦点: nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 逻辑分析仪模式解码命令） | `west --version` | ESP-IDF v5.5.x | R03-001 焦点: nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 逻辑分析仪模式解码命令） | `west build -b nrf52840dk/nrf52840 -p` | ESP-IDF v5.5.x | R03-001 焦点: nRF52：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 逻辑分析仪模式解码命令） | `west flash --runner nrfjprog` | ESP-IDF v5.5.x | R03-001 焦点: ESP32-C3：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 逻辑分析仪模式解码命令） | `nrfjprog --ids` | ESP-IDF v5.5.x | R03-001 焦点: ESP32-C3：GPIO11–GPIO17（SPI Flash 占用）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 逻辑分析仪模式解码命令） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x | 焦点: nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 逻辑分析仪模式解码命令） | `west --version` | ESP-IDF v5.5.x | 焦点: nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 逻辑分析仪模式解码命令） | `west build -b nrf52840dk/nrf52840 -p` | ESP-IDF v5.5.x | 焦点: nRF52：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 逻辑分析仪模式解码命令） | `west flash --runner nrfjprog` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 逻辑分析仪模式解码命令） | `nrfjprog --ids` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO11–GPIO17（SPI Flash 占用）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# R03-001 · ESP32-C3 · SPI 工具链 | 核验日期 2026-12-16
+#  · ESP32-C3 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
@@ -75,13 +73,13 @@ esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
-echo 'verify R03-001 SPI done'
+echo 'verify  SPI done'
 ```
 
 ### nRF52 侧片段
 
 ```bash
-# R03-001 · nRF52 · SPI 工具链 | 核验日期 2026-12-16
+#  · nRF52 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）
 nrfjprog --ids
 nrfjprog --eraseall
@@ -89,73 +87,73 @@ nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -t menuconfig
-echo 'verify R03-001 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-围绕 ESP32-C3 ↔ nRF52 的「SPI 逻辑分析仪模式解码命令」，先在实板或仿真中测试 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，再对照 idf.py set-target esp32c3 与下方表格完成设置复核。 本篇为跨平台对照，涉及 ESP32-C3 与 nRF52；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-C3 ↔ nRF52 的「SPI 逻辑分析仪模式解码命令」，先在实板或仿真中测试 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，再对照 idf.py set-target esp32c3 与下方表格完成设置复核。本篇为跨平台对照，涉及 ESP32-C3 与 nRF52；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP32-C3：E (xxx) spi: spi_bus_initialize: no free SPI host。
 - ESP32-C3：SPI_TRANS_FAIL_NO_START（总线未正确初始化）。
 - nRF52：NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突）。
-- 复现边界：R03-001 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 nRF52；迁移前先查验本表「SPI 逻辑分析仪模式解码命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ nRF52）：围绕「SPI 逻辑分析仪模式解码命令」在 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 上搭建最小复验，记录 `idf.py --version` 的输出，并查验 `nRF52：SPIM_PSEL.CSN` 的读回值。
-- 任务 B：以 idf.py set-target esp32c3 作交叉查验，对照 `nRF52：SPIM_FREQUENCY` 与 `nRF52：P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 idf.py set-target esp32c3 作交叉查验，对照 `nRF52：SPIM_FREQUENCY` 与 `nRF52：P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「nRF52：EasyDMA 缓冲位于不可访问 RAM 区域」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32-C3 ↔ nRF52 | ESP32-C3 ↔ nRF52
+#  复核命令单 | ESP32-C3 ↔ nRF52 | ESP32-C3 ↔ nRF52
 # 主题: SPI 逻辑分析仪模式解码命令 | 总线: SPI | 焦点: arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | nRF52：P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） | arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' / idf.py set-target esp32c3 复用与电平核对 | R03-001-P631 |
-| 寄存器与标志 | nRF52：SPIM_PSEL.MISO / nRF52：SPIM_FREQUENCY | 示例地址 0x36；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-001-R317 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T494 |
-| 错误注入与恢复 | nRF52：SPIM EVENTS_ENDRX 未触发（未清事件/未使能） | 轮询超时 41 ms；清标志后重试并记录波形 | R03-001-E561 |
-| 复核命令与证据 | `idf.py build` | ESP32-C3 ↔ nRF52；保留日志/抓包/寄存器读回 | R03-001-C741 |
+| 本页引脚组合 | nRF52：P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） | arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' / idf.py set-target esp32c3 复用与电平核对 | |
+| 寄存器与标志 | nRF52：SPIM_PSEL.MISO / nRF52：SPIM_FREQUENCY | 示例地址 0x36；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | nRF52：SPIM EVENTS_ENDRX 未触发（未清事件/未使能） | 轮询超时 41 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32-C3 ↔ nRF52；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：nRF52：P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例） → nRF52：SPIM_PSEL.MISO → nRF52：SPIM EVENTS_ENDRX 未触发（未清事件/未使能） → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-cross-api-spi-0632；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xE3 0x13 0x5B 0x21` | SPI 命令/回读字节比对 | R03-001-V391 |
-| V2 | `0x9F 0x04 0xD8 0xB9 0x76` | SPI 命令/回读字节比对 | R03-001-V284 |
-| V3 | `0x9F 0x40 0x42 0x7D 0x43` | SPI 命令/回读字节比对 | R03-001-V678 |
-| V4 | `0x9F 0x79 0xDF 0x91 0x14` | SPI 命令/回读字节比对 | R03-001-V595 |
-| V5 | `0x9F 0x86 0x50 0xC8 0x21` | SPI 命令/回读字节比对 | R03-001-V031 |
-| V6 | `0x9F 0xA8 0x41 0xDB 0x58` | SPI 命令/回读字节比对 | R03-001-V879 |
-| V7 | `0x9F 0xDF 0xBB 0x3D 0xD1` | SPI 命令/回读字节比对 | R03-001-V033 |
-| V8 | `0x9F 0x3E 0xCB 0x17 0xF4` | SPI 命令/回读字节比对 | R03-001-V165 |
+| V1 | `0x9F 0xE3 0x13 0x5B 0x21` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x04 0xD8 0xB9 0x76` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x40 0x42 0x7D 0x43` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x79 0xDF 0x91 0x14` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x86 0x50 0xC8 0x21` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xA8 0x41 0xDB 0x58` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xDF 0xBB 0x3D 0xD1` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x3E 0xCB 0x17 0xF4` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x36; SPEED=300000; BITRATE=250k; SAMPLE=79; TIMEOUT_MS=41
-echo 'R03-001 spi cross-api 366468'
+echo ' spi cross-api 366468'
 ```
 
 ## 来源与口径
@@ -174,5 +172,9 @@ echo 'R03-001 spi cross-api 366468'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-api-toolchain-002.md)
-- [上一轮同类速查表 R02](./r02-cross-api-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-toolchain-002.md)
+- [上一轮同类速查表](./r02-cross-api-toolchain-001.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32G4 ↔ nRF5340 移植/验证速查表：从 STM32G4](./r03-cross-api-porting-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-C3 ↔ nRF5340 工具链命令速查表：SPI Flash](./r03-cross-api-toolchain-002.md)

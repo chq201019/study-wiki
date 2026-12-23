@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 工具链命令速查表：CAN 错误计数与状态查询命令（ATmega1284P · R03-008）"
-description: "其他 AVR 工具链命令速查表：CAN 错误计数与状态查询命令；适用 ATmega1284P 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：CAN 错误计数与状态查询命令（ATmega1284P）"
+description: "其他 AVR 工具链命令速查表：CAN 错误计数与状态查询命令；适用 ATmega1284P 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/avr-other"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "avr-other"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega1284P / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：CAN 错误计数与状态查询命令（ATmega1284P · R03-008）
+# 其他 AVR 工具链命令速查表：CAN 错误计数与状态查询命令（ATmega1284P）
 
-> **适用型号/版本**：其他 AVR（代表：ATmega1284P）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：其他 AVR（代表：ATmega1284P）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 错误计数与状态查询命令） | `avr-size --format=avr --mcu=atmega1284p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-008 焦点: ATmega1284P PB0–PB7（SPI/定时器）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 错误计数与状态查询命令） | `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-008 焦点: ATmega4809 PB0–PB5（UART/SPI/PWM）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 错误计数与状态查询命令） | `avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-008 焦点: RESET/XTAL1/XTAL2/ICSP；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 错误计数与状态查询命令） | `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-008 焦点: SPI TFT（经典 SPI 或 UPDI 型号的 SPI）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 错误计数与状态查询命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-008 焦点: ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚使用；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 错误计数与状态查询命令） | `avr-size --format=avr --mcu=atmega1284p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATmega1284P PB0–PB7（SPI/定时器）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 错误计数与状态查询命令） | `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATmega4809 PB0–PB5（UART/SPI/PWM）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 错误计数与状态查询命令） | `avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: RESET/XTAL1/XTAL2/ICSP；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 错误计数与状态查询命令） | `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: SPI TFT（经典 SPI 或 UPDI 型号的 SPI）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 错误计数与状态查询命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚使用；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-008 · 其他 AVR · CAN 工具链 | 核验日期 2026-12-16
+#  · 其他 AVR · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）
 avr-size --format=avr --mcu=atmega1284p firmware.elf
 avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i
@@ -73,73 +71,73 @@ avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
-echo 'verify R03-008 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-围绕 其他 AVR 的「CAN 错误计数与状态查询命令」，先在实板或仿真中复验 avr-size --format=avr --mcu=atmega1284p firmware.elf，再对照 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕其他 AVR 的「CAN 错误计数与状态查询命令」，先在实板或仿真中复验 avr-size --format=avr --mcu=atmega1284p firmware.elf，再对照 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - CANINTF.TX0IF/RX0IF 未清导致重复中断。
 - EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错）。
 - SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败。
-- 复现边界：R03-008 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 错误计数与状态查询命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ATmega1284P）：围绕「CAN 错误计数与状态查询命令」在 avr-size --format=avr --mcu=atmega1284p firmware.elf 上搭建最小测试，记录 `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` 的输出，并比对 `CANGSTA` 的读回值。
-- 任务 B：以 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 作交叉排查，对照 `CANBT1` 与 `ATmega1284P PB0–PB7（SPI/定时器）` 排查波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 作交叉排查，对照 `CANBT1` 与 `ATmega1284P PB0–PB7（SPI/定时器）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATmega1284P｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ATmega1284P｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | 其他 AVR | ATmega1284P
+#  复核命令单 | 其他 AVR | ATmega1284P
 # 主题: CAN 错误计数与状态查询命令 | 总线: CAN | 焦点: avr-size --format=avr --mcu=atmega1284p firmware.elf
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega1284p firmware.elf
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RESET/XTAL1/XTAL2/ICSP；ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚使用 | avr-size --format=avr --mcu=atmega1284p firmware.elf / avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 复用与电平核对 | R03-008-P034 |
-| 寄存器与标志 | CANCDMOB / MCP2515 CANCTRL/CNF1-3 | 示例地址 0x4E；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | R03-008-R617 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T991 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 36 ms；清标志后重试并记录波形 | R03-008-E041 |
-| 复核命令与证据 | `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i` | ATmega1284P；保留日志/抓包/寄存器读回 | R03-008-C318 |
+| 本页引脚组合 | RESET/XTAL1/XTAL2/ICSP；ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚使用 | avr-size --format=avr --mcu=atmega1284p firmware.elf / avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 复用与电平核对 | |
+| 寄存器与标志 | CANCDMOB / MCP2515 CANCTRL/CNF1-3 | 示例地址 0x4E；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 36 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i` | ATmega1284P；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：RESET/XTAL1/XTAL2/ICSP → CANCDMOB → CANINTF.TX0IF/RX0IF 未清导致重复中断 → `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-avr-other-can-6834；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x6B7 DLC=6 18 4D 4E 2E A8` | CAN 2.0B 收发抓包比对 | R03-008-V301 |
-| V2 | `ID 0x5AE DLC=3 7D 99 DE C6 92` | CAN 2.0B 收发抓包比对 | R03-008-V325 |
-| V3 | `ID 0x5DE DLC=3 5F 8A 9E B0 AE` | CAN 2.0B 收发抓包比对 | R03-008-V845 |
-| V4 | `ID 0x613 DLC=3 8B 83 53 C5 74` | CAN 2.0B 收发抓包比对 | R03-008-V936 |
-| V5 | `ID 0x70D DLC=7 A7 45 E8 E6 C8` | CAN 2.0B 收发抓包比对 | R03-008-V977 |
-| V6 | `ID 0x35C DLC=2 C3 7D 25 95 F8` | CAN 2.0B 收发抓包比对 | R03-008-V055 |
-| V7 | `ID 0x269 DLC=5 86 63 97 04 97` | CAN 2.0B 收发抓包比对 | R03-008-V151 |
-| V8 | `ID 0x4B1 DLC=6 D2 06 74 C8 EC` | CAN 2.0B 收发抓包比对 | R03-008-V807 |
+| V1 | `ID 0x6B7 DLC=6 18 4D 4E 2E A8` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x5AE DLC=3 7D 99 DE C6 92` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x5DE DLC=3 5F 8A 9E B0 AE` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x613 DLC=3 8B 83 53 C5 74` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x70D DLC=7 A7 45 E8 E6 C8` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x35C DLC=2 C3 7D 25 95 F8` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x269 DLC=5 86 63 97 04 97` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x4B1 DLC=6 D2 06 74 C8 EC` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4E; SPEED=200000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=36
-echo 'R03-008 can avr-other 367141'
+echo ' can avr-other 367141'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-008 can avr-other 367141'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-avr-other-toolchain-009.md)
-- [上一轮同类速查表 R02](./r02-avr-other-toolchain-008.md)
+- [相关速查表：（同系列同表型）](./r03-avr-other-toolchain-009.md)
+- [上一轮同类速查表](./r02-avr-other-toolchain-008.md)
+
+---
+
+**上一篇**：[其他 AVR 工具链命令速查表：CAN 报文收发 candump/cansend 命令（ATme](./r03-avr-other-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（ATmega4809](./r03-avr-other-toolchain-009.md)

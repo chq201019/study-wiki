@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·钳位不变量 的 AI 生成测试审查与失败修复——慢测试"
-description: "属性测试与不变量·钳位不变量 的测试审查与失败修复（慢测试）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·钳位不变量的 AI 生成测试审查与失败修复——慢测试"
+description: "属性测试与不变量·钳位不变量的测试审查与失败修复（慢测试）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-054-d06-property-clamp-bounds.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "npx vitest run property"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·钳位不变量 的 AI 生成测试审查与失败修复——慢测试
+# 属性测试与不变量·钳位不变量的 AI 生成测试审查与失败修复——慢测试
 
-示例 kcia46：电压 2.5 V，样本 104 份，阈值 73 %，掩码 0x468A。 跟踪 kcia46：校验 0x613F，温度 58 °C，样本 88 组，频率 236 kHz，功率 708 mW；主题 属性测试与不变量·钳位不变量 的测试审查与失败修复慢测试。 样例 kcia46：阈值 58 %；频率 526 kHz；校验 0x8737；总线 DMA；掩码 0x9117；接口 SPI。
+示例 kcia46：电压 2.5 V，样本 104 份，阈值 73 %，掩码 0x468A。跟踪 kcia46：校验 0x613F，温度 58 °C，样本 88 组，频率 236 kHz，功率 708 mW；主题属性测试与不变量·钳位不变量的测试审查与失败修复慢测试。样例 kcia46：阈值 58 %；频率 526 kHz；校验 0x8737；总线 DMA；掩码 0x9117；接口 SPI。
 
 ## 适用范围与核验口径（aqxrdw）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 kcia46：重试 3 次；时钟 32 MHz；温度 58 °C；校验 0x4D1C；超时 175 ms；步长 2 KB。 基线 kcia46：重试 4 次，总线 PWM，频率 566 kHz，阈值 79 %，掩码 0x9117。 示例 kcia46：阈值 90 %、接口 ADC、总线 SPI、功率 180 mW、掩码 0x9117、样本 67 组。
+归档 kcia46：重试 3 次；时钟 32 MHz；温度 58 °C；校验 0x4D1C；超时 175 ms；步长 2 KB。基线 kcia46：重试 4 次，总线 PWM，频率 566 kHz，阈值 79 %，掩码 0x9117。示例 kcia46：阈值 90 %、接口 ADC、总线 SPI、功率 180 mW、掩码 0x9117、样本 67 组。
 
 ## 核心要点（8 条）（aqxrdw）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-054） |
 | `pytest -q -k clamp_bounds --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-054） |
 
-记录 kcia46：时钟 90 MHz，电压 2.9 V，样本 117 份，接口 CAN，校验 0x24C6，重试 4 轮。 记录 kcia46：接口 I2C；样本 23 组；校验 0x8737；超时 98 ms；电流 749 mA；掩码 0x38EB。 样例 kcia46：频率 413 kHz，偏移 0xF501，温度 80 °C，校验 0x4D1C，阈值 88 %，电压 2.4 V。
+记录 kcia46：时钟 90 MHz，电压 2.9 V，样本 117 份，接口 CAN，校验 0x24C6，重试 4 轮。记录 kcia46：接口 I2C；样本 23 组；校验 0x8737；超时 98 ms；电流 749 mA；掩码 0x38EB。样例 kcia46：频率 413 kHz，偏移 0xF501，温度 80 °C，校验 0x4D1C，阈值 88 %，电压 2.4 V。
 
 ```python
 # AI 生成测试审查与修复（钳位不变量，问题：慢测试）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-054"
 
 ## 可核验事实清单（10 条）（aqxrdw）
 
-- **事实 1：** 记录 D06-deepen-054：钳位不变量 使用 Hypothesis 6.x / fast-check / proptest，主命令 `npx vitest run property`（0x0CE4 / 120 ms / 2.8 V / I2C / E0110 / 核验日期：2026-12-17）（D06-deepen-054）
+- **事实 1：** 记录 D06-deepen-054：钳位不变量使用 Hypothesis 6.x / fast-check / proptest，主命令 `npx vitest run property`（0x0CE4 / 120 ms / 2.8 V / I2C / E0110 / 核验日期：2026-12-17）（D06-deepen-054）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「钳位不变量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04A4 / 133 ms / 2.9 V / DMA / E0113 / 核验日期：2026-12-17）（D06-deepen-054）
 - **事实 3：** 失败模式：AI 生成测试出现「慢测试」：随机种子未固定且失败用例不可复现（0x0E91 / 146 ms / 3.0 V / ADC / E0116 / 核验日期：2026-12-17）（D06-deepen-054）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0CA2 / 159 ms / 3.1 V / UART / E0119 / 核验日期：2026-12-17）（D06-deepen-054）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-054"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001092 / 24 MHz / 156 ms / 3.2 V / 88% / 210 KB / R06-D06 / E0723 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001092 / 24 MHz / 156 ms / 3.2 V / 88% / 210 KB / E0723 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aqxrdw）
 
-配置 kcia46：总线 SPI，阈值 76 %，超时 169 ms，电流 176 mA。 示例 kcia46：总线 ADC、步长 15 KB、超时 407 ms、频率 156 kHz、温度 56 °C、功率 864 mW。 跟踪 kcia46：超时 471 ms，校验 0x0D8D，偏移 0x9E50，样本 47 份，阈值 80 %，电压 2.9 V；命令 npx vitest run property。
+配置 kcia46：总线 SPI，阈值 76 %，超时 169 ms，电流 176 mA。示例 kcia46：总线 ADC、步长 15 KB、超时 407 ms、频率 156 kHz、温度 56 °C、功率 864 mW。跟踪 kcia46：超时 471 ms，校验 0x0D8D，偏移 0x9E50，样本 47 份，阈值 80 %，电压 2.9 V；命令 npx vitest run property。
 
-跟踪 kcia46：电压 2.3 V，时钟 51 MHz，校验 0x8737，样本 32 组。 跟踪 kcia46：样本 14 组，电压 3.2 V，偏移 0x9E50，超时 153 ms，掩码 0x9117，功率 343 mW。 验收 kcia46：温度 36 °C；接口 UART；步长 2 KB；总线 ADC；重试 5 轮；偏移 0x3FC8。
+跟踪 kcia46：电压 2.3 V，时钟 51 MHz，校验 0x8737，样本 32 组。跟踪 kcia46：样本 14 组，电压 3.2 V，偏移 0x9E50，超时 153 ms，掩码 0x9117，功率 343 mW。验收 kcia46：温度 36 °C；接口 UART；步长 2 KB；总线 ADC；重试 5 轮；偏移 0x3FC8。
 
-对照 kcia46：时钟 23 MHz；接口 I2C；功率 632 mW；重试 4 轮。 基线 kcia46：温度 21 °C；时钟 219 MHz；电压 2.8 V；样本 50 份；步长 15 KB。 对照 kcia46：功率 262 mW、阈值 78 %、温度 65 °C、偏移 0x2780、频率 80 kHz。 跟踪 kcia46：校验 0x613F；时钟 91 MHz；偏移 0x9E50；频率 113 kHz；功率 657 mW。 核对 kcia46：阈值 78 %；步长 47 KB；总线 GPIO；超时 241 ms；样本 69 组；电压 1.9 V。
+对照 kcia46：时钟 23 MHz；接口 I2C；功率 632 mW；重试 4 轮。基线 kcia46：温度 21 °C；时钟 219 MHz；电压 2.8 V；样本 50 份；步长 15 KB。对照 kcia46：功率 262 mW、阈值 78 %、温度 65 °C、偏移 0x2780、频率 80 kHz。跟踪 kcia46：校验 0x613F；时钟 91 MHz；偏移 0x9E50；频率 113 kHz；功率 657 mW。核对 kcia46：阈值 78 %；步长 47 KB；总线 GPIO；超时 241 ms；样本 69 组；电压 1.9 V。
 
 ## 关联阅读（aqxrdw）
 
-- R06 基础页：[r06-054-d06-property-clamp-bounds.md](r06-054-d06-property-clamp-bounds.md)
-- 同模块 R06 关联页（D06-new-053）：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
+- 基础页：[r06-054-d06-property-clamp-bounds.md](r06-054-d06-property-clamp-bounds.md)
+- 同模块关联页（D06-new-053）：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aqxrdw）
 
-基线 kcia46：偏移 0x8B47、步长 52 KB、样本 108 条、重试 6 次、时钟 193 MHz、阈值 61 %。 对照 kcia46：接口 GPIO；时钟 50 MHz；重试 2 轮；温度 18 °C。 对照 kcia46：超时 449 ms；时钟 131 MHz；校验 0x8737；温度 52 °C。 归档 kcia46：偏移 0x8B47，超时 580 ms，掩码 0xAACF，重试 1 次，接口 I2C，电流 316 mA。 提醒 kcia46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·钳位不变量 的测试审查与失败修复慢测试」记录不符以官方最新页面为准。 核对 kcia46：记录 D06-deepen-054 的主题为「属性测试与不变量·钳位不变量 的测试审查与失败修复慢测试」，命令 npx vitest run property 的退出码与原始输出需一并归档。
+基线 kcia46：偏移 0x8B47、步长 52 KB、样本 108 条、重试 6 次、时钟 193 MHz、阈值 61 %。对照 kcia46：接口 GPIO；时钟 50 MHz；重试 2 轮；温度 18 °C。对照 kcia46：超时 449 ms；时钟 131 MHz；校验 0x8737；温度 52 °C。归档 kcia46：偏移 0x8B47，超时 580 ms，掩码 0xAACF，重试 1 次，接口 I2C，电流 316 mA。提醒 kcia46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·钳位不变量的测试审查与失败修复慢测试」记录不符以官方最新页面为准。核对 kcia46：记录 D06-deepen-054 的主题为「属性测试与不变量·钳位不变量的测试审查与失败修复慢测试」，命令 npx vitest run property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·排序稳定性的 AI 生成测试审查与失败修复——不变量错误](./r06-deepen-053-d06-property-sort-stable.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·集合运算的 AI 生成测试审查与失败修复——收缩失败](./r06-deepen-055-d06-property-set-union.md)

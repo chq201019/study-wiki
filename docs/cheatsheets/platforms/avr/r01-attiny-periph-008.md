@@ -1,15 +1,13 @@
 ---
-title: "ATtiny 外设/寄存器速查表：SPI（ATtiny2313 · R01-008）"
-description: "ATtiny 外设/寄存器速查表：SPI；适用 ATtiny2313 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATtiny 外设/寄存器速查表：SPI（ATtiny2313）"
+description: "ATtiny 外设/寄存器速查表：SPI；适用 ATtiny2313 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny2313 / Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x"
@@ -20,9 +18,9 @@ sources:
   - "ATtiny Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATtiny 外设/寄存器速查表：SPI（ATtiny2313 · R01-008）
+# ATtiny 外设/寄存器速查表：SPI（ATtiny2313）
 
-> **适用型号/版本**：ATtiny（代表型号：ATtiny2313）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATtiny（代表型号：ATtiny2313）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-attiny-periph-003](./r01-attiny-periph-003.md)
+
+---
+
+**上一篇**：[ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM（ATtiny](./r01-attiny-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 外设/寄存器速查表：模拟比较器 / 基准（ATtiny1614 (tinyAVR](./r01-attiny-periph-009.md)

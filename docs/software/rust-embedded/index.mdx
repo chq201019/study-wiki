@@ -84,98 +84,13 @@ probe-rs run --chip nRF52840_xxAA
 - 想先补 C 的底层基础 → [C 语言主线](../c/)
 
 
-## 完整 Rust 教程（第 2 层 R01）
+## 完整 Rust 教程
 
 如果你是从零开始系统学 Rust，先读 [完整 Rust 教程](../rust/index.mdx)：C01 安装与 Cargo、C02 语法基础，以及 C03–C24 的所有权、借用、trait、并发、async、no_std 与 Embassy 章节；本栏的 [no_std 起步](./01-no-std) 与 [embassy](./02-embassy) 对应完整教程的 C17–C19，可配合查阅。
 
-[//]: # (RUST_R02_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R02 新增）
+## 完整 Rust 教程
 
-- [C03 所有权与移动（R01 25 节 + R02 40 节）](../rust/c03-ownership-move/index.mdx)
-- [C04 借用与引用（R01 25 节 + R02 40 节）](../rust/c04-borrowing-references/index.mdx)
-- [C17 no_std 与嵌入式基础（R01 25 节 + R02 25 节，GPIO/中断/定时器实验）](../rust/c17-no-std-embedded/index.mdx)
-- [C18 Embassy 与异步嵌入式（R01 25 节 + R02 25 节，异步任务与低功耗）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R01 25 节 + R02 25 节，embedded-hal trait 驱动）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [R02 综合实验课：嵌入式 GPIO / 中断 / 定时器实验（80 节）](../rust/r02-labs/index.mdx)
-- [完整 Rust 教程总入口（R01 820 节 + R02 820 节 = 1,640 节）](../rust/index.mdx)
-[//]: # (RUST_R02_EMBED_LINK_END)
-
-[//]: # (RUST_R03_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R03 新增）
-
-- [C05 生命周期（R01 25 + R02 25 + R03 40 = 90 节）](../rust/c05-lifetimes/index.mdx)
-- [C06 结构体、枚举与模式匹配（R01 25 + R02 25 + R03 40 = 90 节）](../rust/c06-structs-enums-patterns/index.mdx)
-- [C17 no_std 与嵌入式基础（R03 支撑页聚焦总线寄存器、链接脚本与 probe-rs）](../rust/c17-no-std-embedded/index.mdx)
-- [C18 Embassy 与异步嵌入式（R03 支撑页聚焦异步 I2C/SPI/UART 与任务池）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R03 支撑页聚焦 embedded-hal I2C/SPI/UART/CAN）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [R03 综合实验课：生命周期、模式匹配与总线主机模型（90 节）](../rust/r03-labs/index.mdx)
-- [R03 错误图鉴（70 节）](../rust/r03-errors/index.mdx) ｜ [R03 API 深挖（50 节）](../rust/r03-api/index.mdx)
-- [完整 Rust 教程总入口（R01 820 + R02 820 + R03 820 = 2,460 节）](../rust/index.mdx)
-[//]: # (RUST_R03_EMBED_LINK_END)
-
-[//]: # (RUST_R04_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R04 新增）
-
-- [C07 Trait 与泛型（R01 25 + R02 25 + R03 25 + R04 40 = 115 节）](../rust/c07-traits-generics/index.mdx)
-- [C08 集合与迭代器（R01 25 + R02 25 + R03 25 + R04 40 = 115 节）](../rust/c08-collections-iterators/index.mdx)
-- [C17 no_std 与嵌入式基础（R04 支撑页聚焦 panic_handler、memory.x、defmt 与 probe-rs）](../rust/c17-no-std-embedded/index.mdx)
-- [C18 Embassy 与异步嵌入式（R04 支撑页聚焦 ADC/PWM 异步任务与低功耗）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R04 支撑页聚焦 embedded-hal ADC/PWM/电机/电池驱动）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [R04 综合实验课：trait/集合与 ADC/PWM/电机实验（100 节）](../rust/r04-labs/index.mdx)
-- [R04 错误图鉴（80 节）](../rust/r04-errors/index.mdx) ｜ [R04 API 深挖（60 节）](../rust/r04-api/index.mdx)
-- [完整 Rust 教程总入口（R01 820 + R02 820 + R03 820 + R04 820 = 3,280 节）](../rust/index.mdx)
-[//]: # (RUST_R04_EMBED_LINK_END)
-
-[//]: # (RUST_R05_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R05 新增）
-
-- [C09 智能指针（R01 25 + R02 25 + R03 25 + R04 25 + R05 40 = 140 节）](../rust/c09-smart-pointers/index.mdx)
-- [C10 错误处理（R01 25 + R02 25 + R03 25 + R04 25 + R05 40 = 140 节）](../rust/c10-error-handling/index.mdx)
-- [C18 Embassy 与异步嵌入式（R05 支撑页聚焦 embassy_executor、Timer、Ticker、Channel 与 Signal）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R05 支撑页聚焦 embedded-hal、总线适配器与无线模组 AT 驱动）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [C20 网络与系统编程（R05 支撑页聚焦 TCP/UDP、HTTP、MQTT/CoAP 与网关）](../rust/c20-network-systems/index.mdx)
-- [R05 综合实验课：智能指针/错误链与 TCP/MQTT/串口网关实验（120 节）](../rust/r05-labs/index.mdx)
-- [R05 错误图鉴（90 节）](../rust/r05-errors/index.mdx) ｜ [R05 API 深挖（70 节）](../rust/r05-api/index.mdx)
-- [完整 Rust 教程总入口（R01 820 + R02 820 + R03 820 + R04 820 + R05 820 = 4,100 节）](../rust/index.mdx)
-[//]: # (RUST_R05_EMBED_LINK_END)
-
-[//]: # (RUST_R06_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R06 新增）
-
-- [C11 模块与 Crate（R01–R05 各 25 + R06 40 = 165 节，R06 整章完成）](../rust/c11-modules-crates/index.mdx)
-- [C12 测试与质量（R01–R05 各 25 + R06 40 = 165 节，R06 整章完成）](../rust/c12-testing-quality/index.mdx)
-- [C13 并发编程（R06 支撑页聚焦线程、锁、原子、通道与并发测试）](../rust/c13-concurrency/index.mdx)
-- [C14 异步编程（R06 支撑页聚焦 tokio 任务、取消、限流与虚拟时间）](../rust/c14-async/index.mdx)
-- [C17 no_std 与嵌入式基础（R06 支撑页聚焦 NVIC、临界区、内存预算与 probe-rs）](../rust/c17-no-std-embedded/index.mdx)
-- [C18 Embassy 与异步嵌入式（R06 支撑页聚焦多任务让出、Ticker 相位与任务池）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R06 支撑页聚焦总线适配器、HAL mock 与 RTIC 资源）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [R06 综合实验课：模块/测试/并发/调度与工具链 130 节](../rust/r06-labs/index.mdx)
-- [R06 错误图鉴（100 节）](../rust/r06-errors/index.mdx) ｜ [R06 API 深挖（80 节）](../rust/r06-api/index.mdx)
-- [完整 Rust 教程总入口（R01–R06 各 820 = 4,920 节）](../rust/index.mdx)
-[//]: # (RUST_R06_EMBED_LINK_END)
-
-[//]: # (RUST_R07_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R07 新增）
-
-- [C13 并发编程（R01–R06 各 25 + R07 40 = 190 节，R07 整章完成）](../rust/c13-concurrency/index.mdx)
-- [C14 异步编程（R01–R06 各 25 + R07 40 = 190 节，R07 整章完成）](../rust/c14-async/index.mdx)
-- [C17 no_std 与嵌入式基础（R07 支撑页聚焦 Flash 布局、链接脚本与 probe-rs）](../rust/c17-no-std-embedded/index.mdx)
-- [C18 Embassy 与异步嵌入式（R07 支撑页聚焦执行器、异步通道与存储任务）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R07 支撑页聚焦 embedded-storage、NorFlash 与驱动测试）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [R07 综合实验课：并发/异步/存储与工具链 140 节](../rust/r07-labs/index.mdx)
-- [R07 错误图鉴（110 节）](../rust/r07-errors/index.mdx) ｜ [R07 API 深挖（90 节）](../rust/r07-api/index.mdx)
-- [完整 Rust 教程总入口（R01–R07 各 820 = 5,740 节）](../rust/index.mdx)
-[//]: # (RUST_R07_EMBED_LINK_END)
-
-[//]: # (RUST_R08_EMBED_LINK_START)
-## 完整 Rust 教程（第 2 层 R08 新增）
-
-- [C15 宏与元编程（R01–R07 各 25 + R08 40 = 215 节，R08 整章完成）](../rust/c15-macros-metaprogramming/index.mdx)
-- [C16 Unsafe 与 FFI（R01–R07 各 25 + R08 40 = 215 节，R08 整章完成）](../rust/c16-unsafe-ffi/index.mdx)
-- [C17 no_std 与嵌入式基础（R08 支撑页聚焦 core/alloc、链接脚本与 probe-rs）](../rust/c17-no-std-embedded/index.mdx)
-- [C18 Embassy 与异步嵌入式（R08 支撑页聚焦显示/音频任务、Channel 与低功耗）](../rust/c18-embassy-async-embedded/index.mdx)
-- [C19 嵌入式驱动与 HAL（R08 支撑页聚焦 embedded-hal/embedded-graphics 显示音频摄像头驱动）](../rust/c19-embedded-drivers-hal/index.mdx)
-- [R08 综合实验课：宏/FFI/Unsafe 与显示/音频/摄像头/边缘 AI 实验 150 节](../rust/r08-labs/index.mdx)
-- [R08 错误图鉴（120 节）](../rust/r08-errors/index.mdx) ｜ [R08 API 深挖（100 节）](../rust/r08-api/index.mdx)
-- [完整 Rust 教程总入口（R01–R08 各 820 = 6,560 节）](../rust/index.mdx)
-[//]: # (RUST_R08_EMBED_LINK_END)
+- [完整 Rust 教程总入口（1730 节）](../rust/index.mdx)
+- [C03 所有权与移动](../rust/c03-ownership-move/index.mdx) ｜ [C04 借用与引用](../rust/c04-borrowing-references/index.mdx)
+- [C17 no_std 与嵌入式基础](../rust/c17-no-std-embedded/index.mdx) ｜ [C18 Embassy 与异步嵌入式](../rust/c18-embassy-async-embedded/index.mdx) ｜ [C19 嵌入式驱动与 HAL](../rust/c19-embedded-drivers-hal/index.mdx)
+- 专题：[X-01 综合实验课（150 篇）](../rust/r08-labs/index.mdx) ｜ [X-02 错误图鉴（120 篇）](../rust/r08-errors/index.mdx) ｜ [X-03 API 深挖（100 篇）](../rust/r08-api/index.mdx) ｜ [X-04 习题讲解（90 篇）](../rust/r08-exercises/index.mdx) ｜ [X-05 版本与工具链（80 篇）](../rust/r08-toolchain/index.mdx)

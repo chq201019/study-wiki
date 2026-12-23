@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：死代码与重复逻辑清理"
-description: "死代码与重复逻辑清理：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "dead"]
+description: "死代码与重复逻辑清理：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "dead"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：死代码与重复逻辑清理
 
-配置 ojvs24：温度 52 °C，偏移 0x27A2，重试 4 轮，校验 0x7A3A。 基线 ojvs24：掩码 0x1F9A；偏移 0x27A2；接口 SPI；时钟 37 MHz；校验 0x8D33；主题 死代码与重复逻辑清理。 验收 ojvs24：步长 60 B、时钟 124 MHz、掩码 0xD661、校验 0x7A3A、重试 1 轮。
+配置 ojvs24：温度 52 °C，偏移 0x27A2，重试 4 轮，校验 0x7A3A。基线 ojvs24：掩码 0x1F9A；偏移 0x27A2；接口 SPI；时钟 37 MHz；校验 0x8D33；主题死代码与重复逻辑清理。验收 ojvs24：步长 60 B、时钟 124 MHz、掩码 0xD661、校验 0x7A3A、重试 1 轮。
 
 ## 适用范围与核验口径（kybjfi）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ojvs24：温度 75 °C；阈值 86 %；功率 696 mW；样本 61 条。 验收 ojvs24：功率 441 mW；总线 GPIO；电流 251 mA；偏移 0x062D；频率 317 kHz；重试 2 轮。 示例 ojvs24：温度 54 °C、频率 21 kHz、样本 36 组、步长 37 B、时钟 199 MHz、重试 4 轮。
+口径 ojvs24：温度 75 °C；阈值 86 %；功率 696 mW；样本 61 条。验收 ojvs24：功率 441 mW；总线 GPIO；电流 251 mA；偏移 0x062D；频率 317 kHz；重试 2 轮。示例 ojvs24：温度 54 °C、频率 21 kHz、样本 36 组、步长 37 B、时钟 199 MHz、重试 4 轮。
 
 ## 核心要点（8 条）（kybjfi）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-008） |
 | `pytest -q tests/test_dead_code_removal.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-008） |
 
-样例 ojvs24：超时 245 ms，重试 4 轮，功率 750 mW，电流 216 mA，掩码 0xE771。 记录 ojvs24：校验 0x0D27；重试 2 轮；温度 62 °C；样本 102 份。 记录 ojvs24：偏移 0x33D5；样本 23 份；功率 244 mW；电压 2.9 V；重试 5 次。
+样例 ojvs24：超时 245 ms，重试 4 轮，功率 750 mW，电流 216 mA，掩码 0xE771。记录 ojvs24：校验 0x0D27；重试 2 轮；温度 62 °C；样本 102 份。记录 ojvs24：偏移 0x33D5；样本 23 份；功率 244 mW；电压 2.9 V；重试 5 次。
 
 ```bash
 # 主题：死代码与重复逻辑清理（D08-new-008）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002067 / 32 MHz / 113 ms / 3.3 V / 71% / 167 KB / R06-D08 / E0566 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002067 / 32 MHz / 113 ms / 3.3 V / 71% / 167 KB / E0566 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kybjfi）
 
-基线 ojvs24：接口 PWM，频率 346 kHz，超时 311 ms，电流 515 mA。 核对 ojvs24：电压 2.5 V，样本 30 份，步长 41 B，电流 294 mA，掩码 0xE771，功率 466 mW。 验收 ojvs24：步长 22 KB；阈值 83 %；时钟 173 MHz；总线 DMA；频率 382 kHz；电流 244 mA；命令 pytest -q。
+基线 ojvs24：接口 PWM，频率 346 kHz，超时 311 ms，电流 515 mA。核对 ojvs24：电压 2.5 V，样本 30 份，步长 41 B，电流 294 mA，掩码 0xE771，功率 466 mW。验收 ojvs24：步长 22 KB；阈值 83 %；时钟 173 MHz；总线 DMA；频率 382 kHz；电流 244 mA；命令 pytest -q。
 
-基线 ojvs24：频率 785 kHz，步长 13 B，校验 0x7DF5，功率 478 mW。 示例 ojvs24：接口 I2C；样本 107 条；电流 745 mA；掩码 0x52DA。 核对 ojvs24：阈值 75 %；步长 59 KB；偏移 0x2D7A；样本 30 条；时钟 185 MHz。
+基线 ojvs24：频率 785 kHz，步长 13 B，校验 0x7DF5，功率 478 mW。示例 ojvs24：接口 I2C；样本 107 条；电流 745 mA；掩码 0x52DA。核对 ojvs24：阈值 75 %；步长 59 KB；偏移 0x2D7A；样本 30 条；时钟 185 MHz。
 
-验收 ojvs24：偏移 0x33D5，重试 7 轮，频率 98 kHz，掩码 0x52DA，步长 47 KB，超时 301 ms。 跟踪 ojvs24：总线 UART，步长 25 KB，阈值 90 %，超时 230 ms。 验收 ojvs24：阈值 55 %，电流 866 mA，步长 62 KB，样本 104 份。 归档 ojvs24：频率 419 kHz；重试 6 轮；样本 68 份；阈值 58 %。 示例 ojvs24：阈值 67 %，重试 2 轮，总线 ADC，掩码 0x52DA，样本 89 份。
+验收 ojvs24：偏移 0x33D5，重试 7 轮，频率 98 kHz，掩码 0x52DA，步长 47 KB，超时 301 ms。跟踪 ojvs24：总线 UART，步长 25 KB，阈值 90 %，超时 230 ms。验收 ojvs24：阈值 55 %，电流 866 mA，步长 62 KB，样本 104 份。归档 ojvs24：频率 419 kHz；重试 6 轮；样本 68 份；阈值 58 %。示例 ojvs24：阈值 67 %，重试 2 轮，总线 ADC，掩码 0x52DA，样本 89 份。
 
 ## 关联阅读（kybjfi）
 
-- R06 配套深化页：[r06-deepen-008-dead-code-removal.md](r06-deepen-008-dead-code-removal.md)
-- 同模块 R06 关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
+- 配套深化页：[r06-deepen-008-dead-code-removal.md](r06-deepen-008-dead-code-removal.md)
+- 同模块关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kybjfi）
 
-跟踪 ojvs24：功率 256 mW；总线 SPI；接口 DMA；阈值 91 %。 复核 ojvs24：电压 2.4 V，频率 428 kHz，超时 500 ms，阈值 83 %。 记录 ojvs24：校验 0x0D27、掩码 0x463A、温度 49 °C、电压 2.3 V、步长 60 B、时钟 68 MHz。 验收 ojvs24：重试 6 轮；超时 383 ms；总线 GPIO；温度 66 °C。 提醒 ojvs24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死代码与重复逻辑清理」记录不符以官方最新页面为准。 核对 ojvs24：记录 D08-new-008 的主题为「死代码与重复逻辑清理」，命令 pytest -q 的退出码与原始输出需一并归档。
+跟踪 ojvs24：功率 256 mW；总线 SPI；接口 DMA；阈值 91 %。复核 ojvs24：电压 2.4 V，频率 428 kHz，超时 500 ms，阈值 83 %。记录 ojvs24：校验 0x0D27、掩码 0x463A、温度 49 °C、电压 2.3 V、步长 60 B、时钟 68 MHz。验收 ojvs24：重试 6 轮；超时 383 ms；总线 GPIO；温度 66 °C。提醒 ojvs24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死代码与重复逻辑清理」记录不符以官方最新页面为准。核对 ojvs24：记录 D08-new-008 的主题为「死代码与重复逻辑清理」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：回滚与特性开关](./r06-007-rollback-feature-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：配置与数据迁移](./r06-009-config-migration.md)

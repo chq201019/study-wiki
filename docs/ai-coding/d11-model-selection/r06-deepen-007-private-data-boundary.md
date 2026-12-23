@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：私有数据边界——R06 失败案例、复现验证与清单"
-description: "私有数据边界：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "private", "deepen"]
+title: "深化：模型选型：私有数据边界—— 失败案例、复现验证与清单"
+description: "私有数据边界：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "private"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-007-private-data-boundary.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：私有数据边界——R06 失败案例、复现验证与清单
+# 模型选型：私有数据边界—— 失败案例、复现验证与清单
 
-复核 shqy43：偏移 0x72E3；接口 PWM；超时 182 ms；校验 0x7544；样本 13 条；重试 5 轮。 样例 shqy43：样本 49 份，总线 PWM，电压 3.2 V，超时 62 ms；主题 私有数据边界。 口径 shqy43：样本 98 条，步长 4 KB，功率 858 mW，总线 CAN，电压 2.6 V，温度 59 °C。
+复核 shqy43：偏移 0x72E3；接口 PWM；超时 182 ms；校验 0x7544；样本 13 条；重试 5 轮。样例 shqy43：样本 49 份，总线 PWM，电压 3.2 V，超时 62 ms；主题私有数据边界。口径 shqy43：样本 98 条，步长 4 KB，功率 858 mW，总线 CAN，电压 2.6 V，温度 59 °C。
 
 ## 适用范围与核验口径（omcykz）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 shqy43：样本 68 组；超时 420 ms；阈值 87 %；总线 DMA；电流 284 mA；校验 0xBAA6。 记录 shqy43：功率 351 mW，时钟 215 MHz，校验 0x14B1，步长 54 B。 验收 shqy43：阈值 55 %，样本 68 条，电流 95 mA，掩码 0x2393，总线 ADC，时钟 62 MHz。
+口径 shqy43：样本 68 组；超时 420 ms；阈值 87 %；总线 DMA；电流 284 mA；校验 0xBAA6。记录 shqy43：功率 351 mW，时钟 215 MHz，校验 0x14B1，步长 54 B。验收 shqy43：阈值 55 %，样本 68 条，电流 95 mA，掩码 0x2393，总线 ADC，时钟 62 MHz。
 
 ## 核心要点（8 条）（omcykz）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-007） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-007） |
 
-口径 shqy43：时钟 189 MHz；电压 3.4 V；超时 333 ms；阈值 78 %。 示例 shqy43：温度 59 °C、超时 255 ms、校验 0x14B1、电流 846 mA、总线 GPIO。 对照 shqy43：时钟 135 MHz，总线 ADC，温度 23 °C，阈值 79 %。
+口径 shqy43：时钟 189 MHz；电压 3.4 V；超时 333 ms；阈值 78 %。示例 shqy43：温度 59 °C、超时 255 ms、校验 0x14B1、电流 846 mA、总线 GPIO。对照 shqy43：时钟 135 MHz，总线 ADC，温度 23 °C，阈值 79 %。
 
 ```bash
 # 主题：私有数据边界（D11-deepen-007）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E061 / 128 MHz / 107 ms / 3.3 V / 71% / 161 KB / R06-D11 / E0566 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E061 / 128 MHz / 107 ms / 3.3 V / 71% / 161 KB / E0566 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（omcykz）
 
-配置 shqy43：功率 889 mW，温度 72 °C，掩码 0xC769，校验 0x7544，接口 CAN，电流 467 mA。 对照 shqy43：样本 20 组、接口 DMA、掩码 0xC769、功率 101 mW。 口径 shqy43：总线 DMA；阈值 86 %；掩码 0xC769；校验 0x7544；时钟 213 MHz；步长 41 KB；命令 ollama run qwen2.5:7b。
+配置 shqy43：功率 889 mW，温度 72 °C，掩码 0xC769，校验 0x7544，接口 CAN，电流 467 mA。对照 shqy43：样本 20 组、接口 DMA、掩码 0xC769、功率 101 mW。口径 shqy43：总线 DMA；阈值 86 %；掩码 0xC769；校验 0x7544；时钟 213 MHz；步长 41 KB；命令 ollama run qwen2.5:7b。
 
-基线 shqy43：阈值 91 %，掩码 0xFA26，步长 50 KB，校验 0x7544。 基线 shqy43：总线 ADC，电流 378 mA，频率 769 kHz，掩码 0x2393，样本 100 组，接口 CAN。 归档 shqy43：阈值 89 %、电流 528 mA、接口 SPI、步长 2 KB。
+基线 shqy43：阈值 91 %，掩码 0xFA26，步长 50 KB，校验 0x7544。基线 shqy43：总线 ADC，电流 378 mA，频率 769 kHz，掩码 0x2393，样本 100 组，接口 CAN。归档 shqy43：阈值 89 %、电流 528 mA、接口 SPI、步长 2 KB。
 
-对照 shqy43：阈值 61 %，步长 56 KB，校验 0x14B1，接口 PWM，温度 86 °C。 口径 shqy43：超时 58 ms；总线 I2C；样本 55 组；时钟 48 MHz；掩码 0x63FB。 样例 shqy43：电压 2.6 V，接口 GPIO，重试 8 轮，掩码 0x2393。 核对 shqy43：掩码 0x4725、重试 2 轮、样本 31 组、时钟 172 MHz、电流 160 mA、超时 433 ms。 跟踪 shqy43：电流 814 mA，样本 118 组，时钟 135 MHz，电压 2.6 V，重试 5 轮，接口 SPI。
+对照 shqy43：阈值 61 %，步长 56 KB，校验 0x14B1，接口 PWM，温度 86 °C。口径 shqy43：超时 58 ms；总线 I2C；样本 55 组；时钟 48 MHz；掩码 0x63FB。样例 shqy43：电压 2.6 V，接口 GPIO，重试 8 轮，掩码 0x2393。核对 shqy43：掩码 0x4725、重试 2 轮、样本 31 组、时钟 172 MHz、电流 160 mA、超时 433 ms。跟踪 shqy43：电流 814 mA，样本 118 组，时钟 135 MHz，电压 2.6 V，重试 5 轮，接口 SPI。
 
 ## 关联阅读（omcykz）
 
-- R06 基础页：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
-- 同模块 R06 关联页（D11-new-004）：[r06-004-tool-calling-reliability.md](r06-004-tool-calling-reliability.md)
+- 基础页：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
+- 同模块关联页（D11-new-004）：[r06-004-tool-calling-reliability.md](r06-004-tool-calling-reliability.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（omcykz）
 
-基线 shqy43：掩码 0x4725、超时 50 ms、温度 77 °C、样本 36 份、步长 49 KB、校验 0xBAA6。 对照 shqy43：接口 ADC、偏移 0x4B74、电压 3.0 V、温度 57 °C。 核对 shqy43：频率 411 kHz；温度 74 °C；重试 4 次；时钟 225 MHz；偏移 0x52A9；电压 3.4 V。 口径 shqy43：功率 518 mW；样本 52 条；时钟 225 MHz；重试 3 次。 提醒 shqy43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「私有数据边界」记录不符以官方最新页面为准。 核对 shqy43：记录 D11-deepen-007 的主题为「私有数据边界」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+基线 shqy43：掩码 0x4725、超时 50 ms、温度 77 °C、样本 36 份、步长 49 KB、校验 0xBAA6。对照 shqy43：接口 ADC、偏移 0x4B74、电压 3.0 V、温度 57 °C。核对 shqy43：频率 411 kHz；温度 74 °C；重试 4 次；时钟 225 MHz；偏移 0x52A9；电压 3.4 V。口径 shqy43：功率 518 mW；样本 52 条；时钟 225 MHz；重试 3 次。提醒 shqy43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「私有数据边界」记录不符以官方最新页面为准。核对 shqy43：记录 D11-deepen-007 的主题为「私有数据边界」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：中文术语一致性—— 失败案例、复现验证与清单](./r06-deepen-006-chinese-terminology.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：离线内网部署—— 失败案例、复现验证与清单](./r06-deepen-008-offline-intranet.md)

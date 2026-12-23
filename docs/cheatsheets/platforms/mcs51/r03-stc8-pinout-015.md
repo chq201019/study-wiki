@@ -1,18 +1,16 @@
 ---
-title: "STC8 引脚映射速查表：CAN 过滤器与接收引脚复用（STC8C2K64S4 · R03-015）"
-description: "STC8 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 STC8C2K64S4 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STC8 引脚映射速查表：CAN 过滤器与接收引脚复用（STC8C2K64S4）"
+description: "STC8 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 STC8C2K64S4 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
   - "series/stc8"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
 series: "stc8"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8C2K64S4 / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 引脚映射速查表：CAN 过滤器与接收引脚复用（STC8C2K64S4 · R03-015）
+# STC8 引脚映射速查表：CAN 过滤器与接收引脚复用（STC8C2K64S4）
 
-> **适用型号/版本**：STC8（代表：STC8C2K64S4）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-015
+> **适用型号/版本**：STC8（代表：STC8C2K64S4）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 / Keil C51 · STC8 · R03-015
+/* SDCC 4.4.0 / Keil C51 · STC8 · 
  * 主题: CAN 过滤器与接收引脚复用 | 适用: STC8C2K64S4 | SPI 外接 MCP2515 + CAN 收发器 */
 #include "stc8h.h"
 void r03_mcp2515_spi(void) {
@@ -78,7 +76,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-本篇面向 STC8（STC8C2K64S4）的「CAN 过滤器与接收引脚复用」场景，先锁定焦点资源 SPI 屏/Flash（硬件 SPI） 与 SPI 屏/Flash（硬件 SPI），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-015 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STC8（STC8C2K64S4）的「CAN 过滤器与接收引脚复用」场景，先锁定焦点资源 SPI 屏/Flash（硬件 SPI） 与 SPI 屏/Flash（硬件 SPI），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 过滤器与接收引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-015）
+## 总线实作任务单
 
 - 任务 A（STC8C2K64S4）：围绕「CAN 过滤器与接收引脚复用」在 SPI 屏/Flash（硬件 SPI） 上搭建最小测试，记录 `packihx firmware.ihx > firmware.hex` 的输出，并比对 `RXB0CTRL` 的读回值。
-- 任务 B：以 SPI 屏/Flash（硬件 SPI） 作交叉比对，对照 `CANINTF` 与 `SPI 屏/Flash（硬件 SPI）` 比对波形、电平与状态标志，记录 R03-015 实测数据。
+- 任务 B：以 SPI 屏/Flash（硬件 SPI） 作交叉比对，对照 `CANINTF` 与 `SPI 屏/Flash（硬件 SPI）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STC8C2K64S4｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-015｜核验人/日期：______。
+- 验收记录：型号 STC8C2K64S4｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-015 复核命令单 | STC8 | STC8C2K64S4
+#  复核命令单 | STC8 | STC8C2K64S4
 # 主题: CAN 过滤器与接收引脚复用 | 总线: CAN | 焦点: SPI 屏/Flash（硬件 SPI）
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
-echo 'verify R03-015 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI 屏/Flash（硬件 SPI）；SPI 屏/Flash（硬件 SPI） | SPI 屏/Flash（硬件 SPI） / SPI 屏/Flash（硬件 SPI） 复用与电平核对 | R03-015-P496 |
-| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x1F；按 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 读回 | R03-015-R529 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-015-T188 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 16 ms；清标志后重试并记录波形 | R03-015-E940 |
-| 复核命令与证据 | `stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex` | STC8C2K64S4；保留日志/抓包/寄存器读回 | R03-015-C318 |
+| 本页引脚组合 | SPI 屏/Flash（硬件 SPI）；SPI 屏/Flash（硬件 SPI） | SPI 屏/Flash（硬件 SPI） / SPI 屏/Flash（硬件 SPI） 复用与电平核对 | |
+| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x1F；按 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 16 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex` | STC8C2K64S4；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：SPI 屏/Flash（硬件 SPI） → RXB0CTRL → CANINTF.TX0IF/RX0IF 未清导致重复中断 → `stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-015-stc8-can-6351；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x601 DLC=2 B6 9E 94 EA B4` | CAN 2.0B 收发抓包比对 | R03-015-V427 |
-| V2 | `ID 0x3AB DLC=6 D0 B0 60 27 E9` | CAN 2.0B 收发抓包比对 | R03-015-V991 |
-| V3 | `ID 0x4F5 DLC=6 96 DF 4C 88 DA` | CAN 2.0B 收发抓包比对 | R03-015-V365 |
-| V4 | `ID 0x336 DLC=7 52 33 68 2F C8` | CAN 2.0B 收发抓包比对 | R03-015-V705 |
-| V5 | `ID 0x625 DLC=7 CD 8A 39 40 0C` | CAN 2.0B 收发抓包比对 | R03-015-V708 |
-| V6 | `ID 0x64A DLC=4 43 0B 03 9E 9C` | CAN 2.0B 收发抓包比对 | R03-015-V408 |
-| V7 | `ID 0x59C DLC=7 90 F6 F8 21 7B` | CAN 2.0B 收发抓包比对 | R03-015-V004 |
-| V8 | `ID 0x47B DLC=4 3A D8 E1 1F 32` | CAN 2.0B 收发抓包比对 | R03-015-V038 |
+| V1 | `ID 0x601 DLC=2 B6 9E 94 EA B4` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x3AB DLC=6 D0 B0 60 27 E9` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x4F5 DLC=6 96 DF 4C 88 DA` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x336 DLC=7 52 33 68 2F C8` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x625 DLC=7 CD 8A 39 40 0C` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x64A DLC=4 43 0B 03 9E 9C` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x59C DLC=7 90 F6 F8 21 7B` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x47B DLC=4 3A D8 E1 1F 32` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-015 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1F; SPEED=100000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=16
-echo 'R03-015 can stc8 278740'
+echo ' can stc8 278740'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-015 can stc8 278740'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-stc8-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-stc8-pinout-015.md)
+- [相关速查表：（同系列同表型）](./r03-stc8-pinout-001.md)
+- [上一轮同类速查表](./r02-stc8-pinout-015.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：CAN 位定时与采样点时钟源引脚（STC8H4K64TL ·](./r03-stc8-pinout-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 移植/验证速查表：从 STC89 迁到 STC8——CAN 收发器待机/低功耗迁移（S](./r03-stc8-porting-001.md)

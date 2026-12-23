@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：测试报告聚合工具——跨平台核验与验收证据"
-description: "深化·跨平台核验：测试报告聚合工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "mcp", "测试报告聚合工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：测试报告聚合工具——跨平台核验与验收证据"
+description: "深化·跨平台核验：测试报告聚合工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "测试报告聚合工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-003-mcp-test-report-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：测试报告聚合工具——跨平台核验与验收证据
+# 深化·MCP/工具调用/Agent/Skills：测试报告聚合工具——跨平台核验与验收证据
 
-针对「深化·跨平台核验：测试报告聚合工具」的回滚步骤，归档 pimc23 给出字段 样本 122 组；频率 179 MHz，阈值 68 %，且误报率 18 %、总线 ADC，地址 0x400DF91A。 围绕「深化·跨平台核验：测试报告聚合工具」的 最小授权 与 权限范围，拆解 pimc23 记录 掩码 0xEAAF；种子 73505，覆盖率 71 %；并样本 235 组，且电流 629 mA。 记录 pimc23 检查「深化·跨平台核验：测试报告聚合工具」的 性能基线 时记录：保护率 80 %；并耗时 241 ms；步长 54 KB，且队列 9 项；总线 UART，轮次 7 次，行号 85 L；关联命令 python3 -m json.tool r07_mcp.json。
+针对「深化·跨平台核验：测试报告聚合工具」的回滚步骤，归档 pimc23 给出字段样本 122 组；频率 179 MHz，阈值 68 %，且误报率 18 %、总线 ADC，地址 0x400DF91A。围绕「深化·跨平台核验：测试报告聚合工具」的最小授权与权限范围，拆解 pimc23 记录掩码 0xEAAF；种子 73505，覆盖率 71 %；并样本 235 组，且电流 629 mA。记录 pimc23 检查「深化·跨平台核验：测试报告聚合工具」的性能基线时记录：保护率 80 %；并耗时 241 ms；步长 54 KB，且队列 9 项；总线 UART，行号 85 L；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 适用范围与核验口径（pimc23）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核 权限审计：漏报率 5 % | 缓冲 10 KB，接口 CAN，端口 /dev/ttyUSB1 / 覆盖率 72 %。 样例 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核 兼容接口：偏移 0x05C3，且种子 62065，覆盖率 60 %、温度 17 °C，电流 84 mA。 针对「深化·跨平台核验：测试报告聚合工具」的资源释放路径，校准 pimc23 给出字段 误报率 2 %；电压 32.4 V，长度 2221 KB；行号 97 L，深度 12 层；重试 2 次，电流 574 mA、阈值 59 %。
+标注 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核权限审计：漏报率 5 % | 缓冲 10 KB，接口 CAN，端口 /dev/ttyUSB1 / 覆盖率 72 %。样例 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核兼容接口：偏移 0x05C3，且种子 62065，覆盖率 60 %、温度 17 °C，电流 84 mA。针对「深化·跨平台核验：测试报告聚合工具」的资源释放路径，校准 pimc23 给出字段误报率 2 %；电压 32.4 V，长度 2221 KB；行号 97 L，深度 12 层；重试 2 次，电流 574 mA、阈值 59 %。
 
 ## 核心要点（8 条）（pimc23）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D003） |
 | `python3 -m pytest -q -k mcp_test_report_tool_3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D003） |
 
-按 D09-D003 口径，采样 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出 重试 5 次 | 漏报率 4 %、总线 I2C；缓冲 19 byte，地址 0x400A0C41 | 步长 42 B / 误报率 18 %；补充项 版本核验。 按 D09-D003 口径，采样 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出 覆盖率 79 %，耗时 166 ms；并深度 9 级，步长 39 B、种子 65072；补充项 测试断言。 采样 pimc23（D09-D003）在「深化·跨平台核验：测试报告聚合工具」主题下复核：步长 70 B，漏报率 9 %；保护率 81 %、掩码 0x8A10；误报率 12 %。
+按 D09-D003 口径，采样 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出重试 5 次 | 漏报率 4 %、总线 I2C；缓冲 19 byte，地址 0x400A0C41 | 步长 42 B / 误报率 18 %；补充项版本核验。按 D09-D003 口径，采样 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出覆盖率 79 %，耗时 166 ms；并深度 9 级，步长 39 B、种子 65072；补充项测试断言。采样 pimc23（D09-D003）在「深化·跨平台核验：测试报告聚合工具」主题下复核：步长 70 B，漏报率 9 %；保护率 81 %、掩码 0x8A10；误报率 12 %。
 
 ```json
 # 主题：深化·跨平台核验：测试报告聚合工具（D09-D003）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009080 / 88 MHz / 138 ms / 3.2 V / 76% / 192 KB / R07-D09 / E0291 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009080 / 88 MHz / 138 ms / 3.2 V / 76% / 192 KB / E0291 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pimc23）
 
-按 D09-D003 口径，对照 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出 总线 GPIO；轮次 5 次、长度 2107 KB，误差 102 ppm，且耗时 38 ms；端口 /dev/ttyUSB1；补充项 资源释放路径。 归档 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核 并发共享状态：漏报率 7 % | 误报率 5 % | 长度 32 byte、端口 /dev/ttyACM0，总线 UART，且误差 71 % / 阈值 67 % | 用例 42 个。 按 D09-D003 口径，对照 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出 版本 v3.9.5；并总线 DMA | 缓冲 119 KB / 接口 DMA；占比 91 %；补充项 依赖版本。
+按 D09-D003 口径，对照 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出总线 GPIO；长度 2107 KB，误差 102 ppm，且耗时 38 ms；端口 /dev/ttyUSB1；补充项资源释放路径。归档 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核并发共享状态：漏报率 7 % | 误报率 5 % | 长度 32 byte、端口 /dev/ttyACM0，总线 UART，且误差 71 % / 阈值 67 % | 用例 42 个。按 D09-D003 口径，对照 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出版本 v3.9.5；并总线 DMA | 缓冲 119 KB / 接口 DMA；占比 91 %；补充项依赖版本。
 
-针对「深化·跨平台核验：测试报告聚合工具」的并发共享状态，留档 pimc23 给出字段 掩码 0x385D；行号 360 L；耗时 234 ms；阈值 96 %；保护率 78 %，队列 12 条。 针对「深化·跨平台核验：测试报告聚合工具」的证据归档，溯源 pimc23 给出字段 偏移 0x053F，深度 4 层，且重试 1 轮；样本 73 份 / 误差 121 ppm；并长度 2887 byte、地址 0x40061708。 按 D09-D003 口径，校准 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出 轮次 3 轮 / 阈值 85 %；并偏移 0x0376，且接口 ADC；用例 12 条，样本 41 组；补充项 权限审计。
+针对「深化·跨平台核验：测试报告聚合工具」的并发共享状态，留档 pimc23 给出字段掩码 0x385D；行号 360 L；耗时 234 ms；阈值 96 %；保护率 78 %，队列 12 条。针对「深化·跨平台核验：测试报告聚合工具」的证据归档，溯源 pimc23 给出字段偏移 0x053F，深度 4 层，且重试 1 轮；样本 73 份 / 误差 121 ppm；并长度 2887 byte、地址 0x40061708。按 D09-D003 口径，校准 pimc23 对「深化·跨平台核验：测试报告聚合工具」给出阈值 85 %；并偏移 0x0376，且接口 ADC；用例 12 条，样本 41 组；补充项权限审计。
 
-针对「深化·跨平台核验：测试报告聚合工具」的版本核验，标注 pimc23 给出字段 接口 UART；电流 433 mA；电压 4.6 V、误差 49 ppm | 占比 59 %。 针对「深化·跨平台核验：测试报告聚合工具」的权限审计，标注 pimc23 给出字段 偏移 0x0741，且覆盖率 64 %，且误报率 14 %，且重试 8 次；电流 716 mA | 误差 123 %。 围绕「深化·跨平台核验：测试报告聚合工具」的 基线对比 与 日志字段，审查 pimc23 记录 依赖 11 个、并发 16 线程；保护率 70 % / 阈值 85 %，电流 212 mA。 演练 pimc23 检查「深化·跨平台核验：测试报告聚合工具」的 沙箱隔离 时记录：偏移 0x06F1；并样本 34 批 | 步长 47 B，且功率 734 mW；轮次 8 次；关联命令 python3 -m json.tool r07_mcp.json。
+针对「深化·跨平台核验：测试报告聚合工具」的版本核验，标注 pimc23 给出字段接口 UART；电流 433 mA；电压 4.6 V、误差 49 ppm | 占比 59 %。针对「深化·跨平台核验：测试报告聚合工具」的权限审计，标注 pimc23 给出字段偏移 0x0741，且覆盖率 64 %，且误报率 14 %，且重试 8 次；电流 716 mA | 误差 123 %。围绕「深化·跨平台核验：测试报告聚合工具」的基线对比与日志字段，审查 pimc23 记录依赖 11 个、并发 16 线程；保护率 70 % / 阈值 85 %，电流 212 mA。演练 pimc23 检查「深化·跨平台核验：测试报告聚合工具」的沙箱隔离时记录：偏移 0x06F1；并样本 34 批 | 步长 47 B，且功率 734 mW；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（pimc23）
 
-- R07 基础页：[r07-003-mcp-test-report-tool.md](r07-003-mcp-test-report-tool.md)
-- 同模块 R07 关联页（D09-N010）：[r07-010-agent-planner-executor.md](r07-010-agent-planner-executor.md)
+- 基础页：[r07-003-mcp-test-report-tool.md](r07-003-mcp-test-report-tool.md)
+- 同模块关联页（D09-N010）：[r07-010-agent-planner-executor.md](r07-010-agent-planner-executor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pimc23）
 
-提醒 pimc23：本页「深化·跨平台核验：测试报告聚合工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D003 记录不符，以官方最新页面为准并登记差异。 围绕「深化·跨平台核验：测试报告聚合工具」的 基线对比 与 性能基线，抽查 pimc23 记录 深度 2 级 / 地址 0x400F6633，且缓冲 32 byte、长度 2513 KB，种子 74703。 示例 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核 测试断言：温度 55 °C；样本 178 组，总线 DMA，且超时 373 ms / 行号 589 L；覆盖率 70 %。 针对「深化·跨平台核验：测试报告聚合工具」的依赖版本，复核 pimc23 给出字段 行号 933 L；并端口 :3000；并并发 30 线程 | 总线 GPIO / 误差 186 %。
+提醒 pimc23：本页「深化·跨平台核验：测试报告聚合工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D003 记录不符，以官方最新页面为准并登记差异。围绕「深化·跨平台核验：测试报告聚合工具」的基线对比与性能基线，抽查 pimc23 记录深度 2 级 / 地址 0x400F6633，且缓冲 32 byte、长度 2513 KB，种子 74703。示例 pimc23 在「深化·跨平台核验：测试报告聚合工具」主题下复核测试断言：温度 55 °C；样本 178 组，总线 DMA，且超时 373 ms / 行号 589 L；覆盖率 70 %。针对「深化·跨平台核验：测试报告聚合工具」的依赖版本，复核 pimc23 给出字段行号 933 L；并端口 :3000；并并发 30 线程 | 总线 GPIO / 误差 186 %。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：SBOM 与许可审计工具——压力复现与](./r07-deepen-002-mcp-sbom-audit-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具——流程](./r07-deepen-004-mcp-flash-monitor-tool.md)

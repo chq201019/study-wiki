@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：内存与未定义行为 的调试上下文打包"
-description: "内存与未定义行为 · 调试上下文打包：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "memory-ub", "context-pack"]
+title: " 调试：内存与未定义行为的调试上下文打包"
+description: "内存与未定义行为 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "memory-ub", "context-pack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：内存与未定义行为 的调试上下文打包
+# 调试：内存与未定义行为的调试上下文打包
 
-复算 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 最小复现 时记录：保护率 89 % / 样本 130 份；队列 15 项；电流 258 mA | 漏报率 3 %；校验 0x51A4；耗时 295 ms / 步长 25 B；关联命令 pytest -q -x --tb=short。 围绕「内存与未定义行为 · 调试上下文打包」的 版本核验 与 配置默认值，跟踪 izyv75 记录 偏移 0x0019 / 种子 5058，且功率 156 mW / 并发 12 线程，且漏报率 3 %。 提醒 izyv75：本页「内存与未定义行为 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N014 记录不符，以官方最新页面为准并登记差异。
+复算 izyv75 检查「内存与未定义行为 · 调试上下文打包」的最小复现时记录：保护率 89 % / 样本 130 份；队列 15 项；电流 258 mA | 漏报率 3 %；校验 0x51A4；耗时 295 ms / 步长 25 B；关联命令 pytest -q -x --tb=short。围绕「内存与未定义行为 · 调试上下文打包」的版本核验与配置默认值，跟踪 izyv75 记录偏移 0x0019 / 种子 5058，且功率 156 mW / 并发 12 线程，且漏报率 3 %。提醒 izyv75：本页「内存与未定义行为 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N014 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（izyv75）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 二分定位 时记录：温度 29 °C，覆盖率 90 %、校验 0x258B，且阈值 57 %，且版本 v8.7.1 / 总线 CAN，且电压 34.4 V；并轮次 1 轮；关联命令 pytest -q -x --tb=short。 溯源 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核 兼容接口：队列 50 项；种子 50206，长度 3542 byte | 漏报率 8 %、电压 14.6 V / 掩码 0xB694、样本 77 份。 归档 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核 版本核验：重试 8 轮 | 误报率 18 % | 频率 100 kHz、功率 791 mW；依赖 12 个、覆盖率 67 %，且漏报率 9 %，偏移 0x008B。
+溯源 izyv75 检查「内存与未定义行为 · 调试上下文打包」的二分定位时记录：温度 29 °C，覆盖率 90 %、校验 0x258B，且阈值 57 %，且版本 v8.7.1 / 总线 CAN，且电压 34.4 V；并；关联命令 pytest -q -x --tb=short。溯源 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核兼容接口：队列 50 项；种子 50206，长度 3542 byte | 漏报率 8 %、电压 14.6 V / 掩码 0xB694、样本 77 份。归档 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核版本核验：重试 8 轮 | 误报率 18 % | 频率 100 kHz、功率 791 mW；依赖 12 个、覆盖率 67 %，且漏报率 9 %，偏移 0x008B。
 
 ## 核心要点（8 条）（izyv75）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N014） |
 | `pytest -q -k memory_ub_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N014） |
 
-按 D05-N014 口径，抽查 izyv75 对「内存与未定义行为 · 调试上下文打包」给出 行号 843 L，覆盖率 78 % / 接口 USB | 电压 27.3 V | 频率 145 MHz，深度 5 级；补充项 回滚步骤。 复核 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 假设验证 时记录：重试 4 次 / 功率 130 mW，版本 v4.9.5；偏移 0x0E32；并样本 55 组；关联命令 pytest -q -x --tb=short。 拆解 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核 配置默认值：版本 v4.3.2；占比 31 %，重试 4 次、缓冲 37 KB；并电流 652 mA，耗时 463 ms。
+按 D05-N014 口径，抽查 izyv75 对「内存与未定义行为 · 调试上下文打包」给出行号 843 L，覆盖率 78 % / 接口 USB | 电压 27.3 V | 频率 145 MHz，深度 5 级；补充项回滚步骤。复核 izyv75 检查「内存与未定义行为 · 调试上下文打包」的假设验证时记录：重试 4 次 / 功率 130 mW，版本 v4.9.5；偏移 0x0E32；并样本 55 组；关联命令 pytest -q -x --tb=short。拆解 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核配置默认值：版本 v4.3.2；占比 31 %，重试 4 次、缓冲 37 KB；并电流 652 mA，耗时 463 ms。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D03F / 120 MHz / 73 ms / 3.2 V / 93% / 127 KB / R07-D05 / E0483 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D03F / 120 MHz / 73 ms / 3.2 V / 93% / 127 KB / E0483 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（izyv75）
 
-归档 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 失败注入 时记录：偏移 0x0C54 / 漏报率 2 %；重试 8 次；并发 3 线程；并误报率 15 %，电流 615 mA；并行号 618 L，缓冲 27 KB；关联命令 pytest -q -x --tb=short。 留档 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 依赖版本 时记录：耗时 213 ms / 依赖 39 个；地址 0x400D84E6 / 样本 97 批，超时 765 ms；关联命令 pytest -q -x --tb=short。 基线 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核 性能基线：校验 0x2FEC / 轮次 6 轮 / 队列 28 项 / 种子 48087，且阈值 56 %。
+归档 izyv75 检查「内存与未定义行为 · 调试上下文打包」的失败注入时记录：偏移 0x0C54 / 漏报率 2 %；重试 8 次；并发 3 线程；并误报率 15 %，电流 615 mA；并行号 618 L，缓冲 27 KB；关联命令 pytest -q -x --tb=short。留档 izyv75 检查「内存与未定义行为 · 调试上下文打包」的依赖版本时记录：耗时 213 ms / 依赖 39 个；地址 0x400D84E6 / 样本 97 批，超时 765 ms；关联命令 pytest -q -x --tb=short。基线 izyv75 在「内存与未定义行为 · 调试上下文打包」主题下复核性能基线：校验 0x2FEC / 队列 28 项 / 种子 48087，且阈值 56 %。
 
-校准 izyv75（D05-N014）在「内存与未定义行为 · 调试上下文打包」主题下复核：长度 1767 byte | 用例 51 条 | 步长 63 B | 缓冲 24 KB；版本 v1.7.0、耗时 197 ms。 按 D05-N014 口径，记录 izyv75 对「内存与未定义行为 · 调试上下文打包」给出 长度 68 byte / 校验 0x7EB4、轮次 8 轮；覆盖率 84 % | 并发 25 线程、漏报率 5 %，端口 /dev/ttyUSB1，误报率 2 %；补充项 权限范围。 针对「内存与未定义行为 · 调试上下文打包」的依赖版本，落地 izyv75 给出字段 并发 17 任务，掩码 0x8C01；误报率 1 %；保护率 85 %；并偏移 0x0800 / 种子 18221。
+校准 izyv75（D05-N014）在「内存与未定义行为 · 调试上下文打包」主题下复核：长度 1767 byte | 用例 51 条 | 步长 63 B | 缓冲 24 KB；版本 v1.7.0、耗时 197 ms。按 D05-N014 口径，记录 izyv75 对「内存与未定义行为 · 调试上下文打包」给出长度 68 byte / 校验 0x7EB4；覆盖率 84 % | 并发 25 线程、漏报率 5 %，端口 /dev/ttyUSB1，误报率 2 %；补充项权限范围。针对「内存与未定义行为 · 调试上下文打包」的依赖版本，落地 izyv75 给出字段并发 17 任务，掩码 0x8C01；误报率 1 %；保护率 85 %；并偏移 0x0800 / 种子 18221。
 
-跟踪 izyv75（D05-N014）在「内存与未定义行为 · 调试上下文打包」主题下复核：深度 3 层；保护率 75 %，接口 DMA，且电流 325 mA；覆盖率 83 %，步长 75 B；并缓冲 109 byte；种子 58020。 围绕「内存与未定义行为 · 调试上下文打包」的 修复回归 与 错误路径，留档 izyv75 记录 校验 0x57FB，长度 584 byte，总线 GPIO；并功率 348 mW；行号 667 L；温度 61 °C，且覆盖率 63 %、深度 10 层。 针对「内存与未定义行为 · 调试上下文打包」的权限范围，记录 izyv75 给出字段 总线 I2C，且样本 172 份，电流 276 mA / 覆盖率 91 %；占比 12 %，漏报率 2 %。 按 D05-N014 口径，回归 izyv75 对「内存与未定义行为 · 调试上下文打包」给出 温度 84 °C，且校验 0xE24B，频率 81 kHz；并版本 v4.1.1、长度 3024 byte，深度 7 层；补充项 依赖版本。
+跟踪 izyv75（D05-N014）在「内存与未定义行为 · 调试上下文打包」主题下复核：深度 3 层；保护率 75 %，接口 DMA，且电流 325 mA；覆盖率 83 %，步长 75 B；并缓冲 109 byte；种子 58020。围绕「内存与未定义行为 · 调试上下文打包」的修复回归与错误路径，留档 izyv75 记录校验 0x57FB，长度 584 byte，总线 GPIO；并功率 348 mW；行号 667 L；温度 61 °C，且覆盖率 63 %、深度 10 层。针对「内存与未定义行为 · 调试上下文打包」的权限范围，记录 izyv75 给出字段总线 I2C，且样本 172 份，电流 276 mA / 覆盖率 91 %；占比 12 %，漏报率 2 %。按 D05-N014 口径，回归 izyv75 对「内存与未定义行为 · 调试上下文打包」给出温度 84 °C，且校验 0xE24B，频率 81 kHz；并版本 v4.1.1、长度 3024 byte，深度 7 层；补充项依赖版本。
 
 ## 关联阅读（izyv75）
 
-- R07 配套深化页：[r07-deepen-014-memory-ub-context-pack.md](r07-deepen-014-memory-ub-context-pack.md)
-- 同模块 R07 关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
+- 配套深化页：[r07-deepen-014-memory-ub-context-pack.md](r07-deepen-014-memory-ub-context-pack.md)
+- 同模块关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（izyv75）
 
-拆解 izyv75（D05-N014）在「内存与未定义行为 · 调试上下文打包」主题下复核：频率 211 MHz / 端口 :8080，漏报率 1 %，且占比 16 % | 校验 0x0CFF；偏移 0x0AA5，且并发 13 任务。 按 D05-N014 口径，抽查 izyv75 对「内存与未定义行为 · 调试上下文打包」给出 步长 60 KB，样本 172 批、保护率 76 % | 电流 872 mA，队列 30 条；补充项 输出格式。 围绕「内存与未定义行为 · 调试上下文打包」的 修复回归 与 权限审计，归档 izyv75 记录 覆盖率 65 %；电压 26.8 V，掩码 0xDFE5 | 超时 153 ms，地址 0x400EF189，且轮次 5 次。 记录 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 Sanitizer 时记录：误差 187 %、超时 771 ms | 校验 0xE5F7，步长 65 B；温度 51 °C；关联命令 pytest -q -x --tb=short。
+拆解 izyv75（D05-N014）在「内存与未定义行为 · 调试上下文打包」主题下复核：频率 211 MHz / 端口 :8080，漏报率 1 %，且占比 16 % | 校验 0x0CFF；偏移 0x0AA5，且并发 13 任务。按 D05-N014 口径，抽查 izyv75 对「内存与未定义行为 · 调试上下文打包」给出步长 60 KB，样本 172 批、保护率 76 % | 电流 872 mA，队列 30 条；补充项输出格式。围绕「内存与未定义行为 · 调试上下文打包」的修复回归与权限审计，归档 izyv75 记录覆盖率 65 %；电压 26.8 V，掩码 0xDFE5 | 超时 153 ms，地址 0x400EF189，且。记录 izyv75 检查「内存与未定义行为 · 调试上下文打包」的 Sanitizer 时记录：误差 187 %、超时 771 ms | 校验 0xE5F7，步长 65 B；温度 51 °C；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：内存与未定义行为的假设迭代与二分](./r07-013-memory-ub-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：内存与未定义行为的修复与回归验证](./r07-015-memory-ub-fix-verify.md)

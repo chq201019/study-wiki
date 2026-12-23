@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C6 引脚映射速查表：GPIO8（ESP32-C6-DevKitM-1 · R01-007）"
-description: "ESP32-C6 引脚映射速查表：GPIO8；适用 ESP32-C6-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C6 引脚映射速查表：GPIO8（ESP32-C6-DevKitM-1）"
+description: "ESP32-C6 引脚映射速查表：GPIO8；适用 ESP32-C6-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C6 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C6 引脚映射速查表：GPIO8（ESP32-C6-DevKitM-1 · R01-007）
+# ESP32-C6 引脚映射速查表：GPIO8（ESP32-C6-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,7 +35,7 @@ sources:
 
 1. **GPIO8**：复用/功能为 strapping（下载/启动模式）；电气与使用约束：strapping 引脚，上电电平影响启动；外部 10k 上下拉。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **GPIO6**（ADC1_CH6 / LP_GPIO / I2C SDA 常用）：I2C 常用 SDA；4.7kΩ 上拉到 3.3V；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **GPIO14** 支持 通用 GPIO / SPI 等复用；边界条件：以 ESP32-C6 Datasheet Pin Definitions 为准；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **GPIO14** 支持通用 GPIO / SPI 等复用；边界条件：以 ESP32-C6 Datasheet Pin Definitions 为准；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **电气与驱动能力（ESP32-C6）**：复用/功能为 GPIO 电平/驱动电流/上下拉/开漏/耐压；电气与使用约束：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **GPIO20**（SPI MISO / 通用 GPIO）：SPI 主入从出；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **低功耗/唤醒（ESP32-C6）** 支持 3.3V 逻辑，GPIO 非 5V 容忍；LP GPIO0–GPIO7；边界条件：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -46,7 +44,7 @@ sources:
 9. **GPIO7** 支持 LP_GPIO / I2C SCL 常用；边界条件：与 GPIO6 配套；低功耗域保留；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **GPIO18**：复用/功能为 SPI SCK / 通用 GPIO；电气与使用约束：SPI 时钟；C6 默认 FSPI 引脚按 datasheet 核对。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **GPIO19**（SPI MOSI / 通用 GPIO）：SPI 主出从入；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **GPIO11** 支持 通用 GPIO；边界条件：外接 5V 模块需电平转换；避免与 strapping 冲突；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **GPIO11** 支持通用 GPIO；边界条件：外接 5V 模块需电平转换；避免与 strapping 冲突；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C6 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C6 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-c6-pinout-006](./r01-esp32-c6-pinout-006.md)
+
+---
+
+**上一篇**：[ESP32-C6 引脚映射速查表：GPIO14（ESP32-C6-DevKitC-1](./r01-esp32-c6-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 引脚映射速查表：GPIO17（ESP32-C6-MINI-1](./r01-esp32-c6-pinout-008.md)

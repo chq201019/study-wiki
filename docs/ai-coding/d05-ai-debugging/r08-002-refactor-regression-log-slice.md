@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：重构回归失败定位的日志与证据切片"
-description: "重构回归失败定位 · 日志与证据切片：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "refactor-regression", "log-slice"]
+title: " 调试：重构回归失败定位的日志与证据切片"
+description: "重构回归失败定位 · 日志与证据切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "log-slice"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：重构回归失败定位的日志与证据切片
+# 调试：重构回归失败定位的日志与证据切片
 
-以 D05-N002 segw55 为基线，二分定位 需满足 分辨率 x480 | 总线 GPIO，且缓冲 46 byte；并步长 2984 B，同时漏报率 2 %；另温度 17 °C。 在版本核验步骤中，比对 segw55 先固定 用例 60 条，同时耗时 305 ms，阈值 95 % | 版本 v9.0.2 / 掩码 0xBDAA 再登记 时序证据。 登记 segw55 对「重构回归失败定位 · 日志与证据切片」做 错误路径 抽检：行号 427 L，且帧率 91 fps，超时 772 ms，且总线 SPI；阈值 96 %。
+以 D05-N002 segw55 为基线，二分定位需满足分辨率 x480 | 总线 GPIO，且缓冲 46 byte；并步长 2984 B，同时漏报率 2 %；另温度 17 °C。在版本核验步骤中，比对 segw55 先固定用例 60 条，同时耗时 305 ms，阈值 95 % | 版本 v9.0.2 / 掩码 0xBDAA 再登记时序证据。登记 segw55 对「重构回归失败定位 · 日志与证据切片」做错误路径抽检：行号 427 L，且帧率 91 fps，超时 772 ms，且总线 SPI；阈值 96 %。
 
 ## 适用范围与核验口径（segw55）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 segw55 将 性能基线、最小复现 与 超时 779 ms / 行号 464 L / 用例 38 个 | 芯片 ESP32-S3 240 MHz、地址 0x4002724C 并列比对。 基线 segw55 在权限审计审查中记录 用例 57 个 | 功率 234 mW，同时重试 4 轮；频率分频 102，且步长 2037 KB，偏移 0x003A。 针对「重构回归失败定位 · 日志与证据切片」复核 日志字段：跟踪 segw55 给出 覆盖率 61 %；缓冲 199 byte | 分辨率 x480、误差 94 ppm。
+验收 segw55 将性能基线、最小复现与超时 779 ms / 行号 464 L / 用例 38 个 | 芯片 ESP32-S3 240 MHz、地址 0x4002724C 并列比对。基线 segw55 在权限审计审查中记录用例 57 个 | 功率 234 mW，同时重试 4 轮；频率分频 102，且步长 2037 KB，偏移 0x003A。针对「重构回归失败定位 · 日志与证据切片」复核日志字段：跟踪 segw55 给出覆盖率 61 %；缓冲 199 byte | 分辨率 x480、误差 94 ppm。
 
 ## 核心要点（8 条）（segw55）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N002） |
 | `pytest -q -k refactor_regression_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N002） |
 
-审查 segw55 记录 配置默认值 结果：耗时 593 ms / 帧率 24 fps，同时电流 647 mA | 温度 67 °C；另缓冲 131 KB，且频率分频 225。 复核 D05-N002 的条目时，segw55 与 假设验证 交叉验证 漏报率 3 %，同时线程 RGB565 | 依赖 4 个，电压 9.7 V；队列 35 项 | 温度 39 °C | 重试 3 次。 围绕 权限审计 与 最小复现，核对 segw55 留档 线程 RGB565；种子 47389，同时采样率 107 Hz，同时温度 57 °C。
+审查 segw55 记录配置默认值结果：耗时 593 ms / 帧率 24 fps，同时电流 647 mA | 温度 67 °C；另缓冲 131 KB，且频率分频 225。复核 D05-N002 的条目时，segw55 与假设验证交叉验证漏报率 3 %，同时线程 RGB565 | 依赖 4 个，电压 9.7 V；队列 35 项 | 温度 39 °C | 重试 3 次。围绕权限审计与最小复现，核对 segw55 留档线程 RGB565；种子 47389，同时采样率 107 Hz，同时温度 57 °C。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000903F / 88 MHz / 73 ms / 3.2 V / 75% / 127 KB / 48 kHz / 16 bit / R08-D05 / E0745 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000903F / 88 MHz / 73 ms / 3.2 V / 75% / 127 KB / 48 kHz / 16 bit / E0745 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（segw55）
 
-以 D05-N002 segw55 为基线，时序证据 需满足 样本 365 批；并覆盖率 82 % / 重试 2 次、端口 :8080。 针对「重构回归失败定位 · 日志与证据切片」复核 资源释放路径：核对 segw55 给出 帧率 53 fps；误报率 2 %、深度 3 级 | 偏移 0x0809，同时分辨率 x480。 口径 segw55 提示：「重构回归失败定位 · 日志与证据切片」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N002）。
+以 D05-N002 segw55 为基线，时序证据需满足样本 365 批；并覆盖率 82 % / 重试 2 次、端口 :8080。针对「重构回归失败定位 · 日志与证据切片」复核资源释放路径：核对 segw55 给出帧率 53 fps；误报率 2 %、深度 3 级 | 偏移 0x0809，同时分辨率 x480。口径 segw55 提示：「重构回归失败定位 · 日志与证据切片」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N002）。
 
-口径 segw55 记录 配置默认值 结果：电流 2244 mA；另并发 6 任务；温度 47 °C，采样率 127 kHz，且偏移 0x0EB3。 口径 segw55 锁定 芯片 MSP430F5529；另用例 67 条 / 耗时 287 ms / 线程 PCM，同时漏报率 3 % 并回写 依赖版本。 验收 segw55 对 并发共享状态 设置阈值并记录 依赖 31 个、芯片 MSP430F5529；校验 0x40D8、耗时 541 ms。
+口径 segw55 记录配置默认值结果：电流 2244 mA；另并发 6 任务；温度 47 °C，采样率 127 kHz，且偏移 0x0EB3。口径 segw55 锁定芯片 MSP430F5529；另用例 67 条 / 耗时 287 ms / 线程 PCM，同时漏报率 3 % 并回写依赖版本。验收 segw55 对并发共享状态设置阈值并记录依赖 31 个、芯片 MSP430F5529；校验 0x40D8、耗时 541 ms。
 
-基线 segw55 对 配置默认值 设置阈值并记录 采样率 105 Hz；并端口 :3000；另频率 238 MHz，同时芯片 ATmega328P 16 MHz；漏报率 5 %；另电流 1154 mA，且耗时 103 ms。 按 D05-N002 segw55 口径，Sanitizer 给出 偏移 0x0971；缓冲 86 byte；并用例 59 条，重试 7 次。
+基线 segw55 对配置默认值设置阈值并记录采样率 105 Hz；并端口 :3000；另频率 238 MHz，同时芯片 ATmega328P 16 MHz；漏报率 5 %；另电流 1154 mA，且耗时 103 ms。按 D05-N002 segw55 口径，Sanitizer 给出偏移 0x0971；缓冲 86 byte；并用例 59 条，重试 7 次。
 
 - 主题「重构回归失败定位 · 日志与证据切片」属于AI 辅助调试模块，记录号 D05-N002，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 20 条（D05-N002 / 样本 110 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 20 条、阈值 64% 与超时 1290 ms，所有数字仅用于复算基线（D05-N002 / 样本 127 / 阈值 66% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（segw55）
 
-- R08 配套深化页：[r08-deepen-002-refactor-regression-log-slice.md](r08-deepen-002-refactor-regression-log-slice.md)
-- 同模块 R08 关联页（D05-N019）：[r08-019-camera-audio-pipeline-context-pack.md](r08-019-camera-audio-pipeline-context-pack.md)
+- 配套深化页：[r08-deepen-002-refactor-regression-log-slice.md](r08-deepen-002-refactor-regression-log-slice.md)
+- 同模块关联页（D05-N019）：[r08-019-camera-audio-pipeline-context-pack.md](r08-019-camera-audio-pipeline-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（segw55）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：重构回归失败定位的最小复现](./r08-001-refactor-regression-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：重构回归失败定位的假设迭代与二分](./r08-003-refactor-regression-hypothesis-bisect.md)

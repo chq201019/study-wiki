@@ -1,15 +1,13 @@
 ---
-title: "Linux pinmux/设备树/工具 外设/寄存器速查表：PWM（Orange Pi (Allwinner H3/H6) · R01-003）"
-description: "Linux pinmux/设备树/工具 外设/寄存器速查表：PWM；适用 Orange Pi (Allwinner H3/H6) 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具外设/寄存器速查表：PWM（Orange Pi (Allwinner H3/H6)）"
+description: "Linux pinmux/设备树/工具外设/寄存器速查表：PWM；适用 Orange Pi (Allwinner H3/H6) 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Orange Pi (Allwinner H3/H6) / libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x"
@@ -20,9 +18,9 @@ sources:
   - "Linux pinmux/设备树/工具 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 外设/寄存器速查表：PWM（Orange Pi (Allwinner H3/H6) · R01-003）
+# Linux pinmux/设备树/工具外设/寄存器速查表：PWM（Orange Pi (Allwinner H3/H6)）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Orange Pi (Allwinner H3/H6)）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Orange Pi (Allwinner H3/H6)）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 引脚与总线排查片段（R01）
+# Linux pinmux/设备树/工具 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-排查 Linux pinmux/设备树/工具 的「PWM」问题时，先对照本表确认 Orange Pi (Allwinner H3/H6) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 Linux pinmux/设备树/工具的「PWM」问题时，先对照本表确认 Orange Pi (Allwinner H3/H6) 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：pwmchip 编号/通道映射按内核与板卡；period/duty 单位 ns；overlay 未生效。
 - 边界条件：只改组未重新登录不生效；root 运行 GUI 应用可能带来环境差异。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「PWM」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「PWM」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「PWM」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-linux-tools-periph-004](./r01-linux-tools-periph-004.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：ADC / IIO（Radxa Ro](./r01-linux-tools-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：CAN / SocketCAN（Be](./r01-linux-tools-periph-004.md)

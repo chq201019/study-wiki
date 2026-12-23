@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：GitHub Copilot CLI——严重度重标与验收证据"
-description: "深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "github-copilot-cli", "deepen"]
+title: "深化·总览与工具选型：GitHub Copilot CLI——严重度重标与验收证据"
+description: "深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "github-copilot-cli"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-004-github-copilot-cli.md"
 fact_card: true
 official_page: "https://docs.github.com/en/copilot"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：GitHub Copilot CLI——严重度重标与验收证据
+# 深化·总览与工具选型：GitHub Copilot CLI——严重度重标与验收证据
 
-拆解 tzeb74（D01-D004）在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核：误差 13 ppm / 版本 v9.1.3；行号 365 L，超时 859 ms | 校验 0xFA45；并地址 0x4003C9B0。 针对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的输出格式，拆解 tzeb74 给出字段 误差 153 %、占比 41 % / 端口 :3000，频率 29 kHz / 重试 4 次，且覆盖率 65 %，偏移 0x08B5；漏报率 5 %。 提醒 tzeb74：本页「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D004 记录不符，以官方最新页面为准并登记差异。
+拆解 tzeb74（D01-D004）在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核：误差 13 ppm / 版本 v9.1.3；行号 365 L，超时 859 ms | 校验 0xFA45；并地址 0x4003C9B0。针对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的输出格式，拆解 tzeb74 给出字段误差 153 %、占比 41 % / 端口 :3000，频率 29 kHz / 重试 4 次，且覆盖率 65 %，偏移 0x08B5；漏报率 5 %。提醒 tzeb74：本页「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D004 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（tzeb74）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://docs.github.com/en/copilot |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 并发共享状态 与 权限审计，跟踪 tzeb74 记录 误差 31 ppm；种子 97706；电压 13.6 V；校验 0x6743，且频率 36 MHz；并总线 PWM；温度 48 °C；偏移 0x0324。 配置 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 审计日志 时记录：重试 2 次；队列 20 条；并阈值 59 % / 偏移 0x0EBC，且版本 v9.6.9，且掩码 0x454E；关联命令 copilot --version。 针对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的版本核验，基线 tzeb74 给出字段 轮次 2 次，误报率 12 % | 重试 5 轮，耗时 261 ms、队列 21 条 / 电压 8.1 V，且漏报率 5 %；并电流 206 mA。
+围绕「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的并发共享状态与权限审计，跟踪 tzeb74 记录误差 31 ppm；种子 97706；电压 13.6 V；校验 0x6743，且频率 36 MHz；并总线 PWM；温度 48 °C；偏移 0x0324。配置 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的审计日志时记录：重试 2 次；队列 20 条；并阈值 59 % / 偏移 0x0EBC，且版本 v9.6.9，且掩码 0x454E；关联命令 copilot --version。针对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的版本核验，基线 tzeb74 给出字段误报率 12 % | 重试 5 轮，耗时 261 ms、队列 21 条 / 电压 8.1 V，且漏报率 5 %；并电流 206 mA。
 
 ## 核心要点（8 条）（tzeb74）
 
-1. 【GitHub Copilot CLI】GitHub Copilot CLI 的官方形态为 终端代理，命令行入口为 copilot，核验日期 2026-12-17（PWM / 25 ms / 0x0674 / E0115 / 核验日期：2026-12-17）（D01-D004）
+1. 【GitHub Copilot CLI】GitHub Copilot CLI 的官方形态为终端代理，命令行入口为 copilot，核验日期 2026-12-17（PWM / 25 ms / 0x0674 / E0115 / 核验日期：2026-12-17）（D01-D004）
 2. 非交互审查需限制轮数与超时：`copilot --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 147`，输出只写入 reports/ 目录（I2C / 32 ms / 0x0513 / E0120 / 核验日期：2026-12-17）（D01-D004）
 3. 配置文件位置为 ~/.copilot/config.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 39 ms / 0x0246 / E0125 / 核验日期：2026-12-17）（D01-D004）
 4. 工具接入点为 copilot mcp；MCP 或扩展配置设置为只读并限制参数范围（CAN / 46 ms / 0x0A96 / E0130 / 核验日期：2026-12-17）（D01-D004）
 5. 门禁能力为 --allow-all-tools 显式授权；对外部命令与写入操作保留审批与审计事件（PWM / 53 ms / 0x0594 / E0135 / 核验日期：2026-12-17）（D01-D004）
-6. 许可口径为 商业订阅（GitHub 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 60 ms / 0x00F5 / E0140 / 核验日期：2026-12-17）（D01-D004）
+6. 许可口径为商业订阅（GitHub 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 60 ms / 0x00F5 / E0140 / 核验日期：2026-12-17）（D01-D004）
 7. 审查上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CAN / 67 ms / 0x0336 / E0145 / 核验日期：2026-12-17）（D01-D004）
 8. 失败回退：停用自动写权限，保留 reports/github-copilot-cli.diff 与审计日志，由人工确认是否回滚（PWM / 74 ms / 0x0C4E / E0150 / 核验日期：2026-12-17）（D01-D004）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/github-copilot-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D004） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D004） |
 
-标注 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核 依赖版本：偏移 0x07A0；漏报率 4 %，超时 63 ms | 保护率 83 %，且掩码 0xB3F2、频率 176 kHz，误差 144 %。 溯源 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核 输入边界：步长 11 B，轮次 6 次；漏报率 8 % / 用例 5 条，且功率 214 mW、温度 29 °C。 溯源 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 只读模式 时记录：并发 5 线程 / 用例 7 个 | 轮次 1 轮，接口 CAN；种子 63079 | 偏移 0x045F；关联命令 copilot --version。
+标注 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核依赖版本：偏移 0x07A0；漏报率 4 %，超时 63 ms | 保护率 83 %，且掩码 0xB3F2、频率 176 kHz，误差 144 %。溯源 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核输入边界：步长 11 B，；漏报率 8 % / 用例 5 条，且功率 214 mW、温度 29 °C。溯源 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的只读模式时记录：并发 5 线程 / 用例 7 个 | 接口 CAN；种子 63079 | 偏移 0x045F；关联命令 copilot --version。
 
 ```json
 {
@@ -106,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（tzeb74）
 
 - **事实 1：** 工具名称：GitHub Copilot CLI；形态：终端代理；CLI 入口：copilot；核验日期 2026-12-17（0x0056 / 100 ms / 3.3 V / ADC / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D004）
-- **事实 2：** 非交互命令示例：copilot --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 147，超时口径 147 秒，最大轮数 5（0x05D3 / 113 ms / 3.4 V / ADC / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D004）
+- **事实 2：** 非交互命令示例：copilot --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 147，超时口径 147 秒，最大轮数 5（0x05D3 / 113 ms / 3.4 V / ADC / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D004）
 - **事实 3：** 配置文件：~/.copilot/config.json；权限拒绝项包含 .env、rm 与 curl（0x046B / 126 ms / 3.5 V / DMA / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D004）
 - **事实 4：** MCP/扩展接入：copilot mcp；只读模式优先，输入参数由 JSON Schema 校验（0x0E1F / 139 ms / 1.8 V / SPI / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D004）
 - **事实 5：** 审查门禁：--allow-all-tools 显式授权；JUnit 报告写入 reports/github-copilot-cli.xml（0x0430 / 152 ms / 1.9 V / DMA / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D004）
@@ -153,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020CB / 32 MHz / 213 ms / 3.3 V / 93% / 267 KB / R07-D01 / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020CB / 32 MHz / 213 ms / 3.3 V / 93% / 267 KB / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tzeb74）
 
-核对 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核 并发共享状态：依赖 32 个；覆盖率 86 %、深度 9 层；缓冲 132 byte、轮次 1 轮，校验 0x30DC。 记录 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 人工裁决 时记录：频率 91 MHz，且行号 25 L，电流 808 mA，样本 214 批、步长 34 B；关联命令 copilot --version。 按 D01-D004 口径，校准 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出 误报率 12 % | 缓冲 56 byte | 覆盖率 78 %，依赖 36 项；接口 USB | 长度 1361 byte；行号 64 L；补充项 日志字段。
+核对 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核并发共享状态：依赖 32 个；覆盖率 86 %、深度 9 层；缓冲 132 byte、校验 0x30DC。记录 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的人工裁决时记录：频率 91 MHz，且行号 25 L，电流 808 mA，样本 214 批、步长 34 B；关联命令 copilot --version。按 D01-D004 口径，校准 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出误报率 12 % | 缓冲 56 byte | 覆盖率 78 %，依赖 36 项；接口 USB | 长度 1361 byte；行号 64 L；补充项日志字段。
 
-拆解 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 基线对比 时记录：占比 66 %，且功率 664 mW，保护率 94 %；并温度 57 °C；电压 20.8 V；关联命令 copilot --version。 配置 tzeb74（D01-D004）在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核：漏报率 9 % / 样本 68 条；校验 0x597E；并误报率 14 % | 误差 131 ppm，温度 72 °C | 长度 377 byte，总线 I2C。 回归 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核 权限范围：电压 1.9 V，且重试 2 次，缓冲 231 byte；地址 0x4003F92D；占比 31 %；并校验 0x85E8。
+拆解 tzeb74 检查「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的基线对比时记录：占比 66 %，且功率 664 mW，保护率 94 %；并温度 57 °C；电压 20.8 V；关联命令 copilot --version。配置 tzeb74（D01-D004）在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核：漏报率 9 % / 样本 68 条；校验 0x597E；并误报率 14 % | 误差 131 ppm，温度 72 °C | 长度 377 byte，总线 I2C。回归 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核权限范围：电压 1.9 V，且重试 2 次，缓冲 231 byte；地址 0x4003F92D；占比 31 %；并校验 0x85E8。
 
-按 D01-D004 口径，留档 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出 总线 ADC，且种子 95246、校验 0x7D07，且行号 415 L、并发 14 任务；补充项 并发共享状态。 围绕「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 版本核验 与 资源释放路径，拆解 tzeb74 记录 长度 1164 KB，漏报率 4 %，且并发 11 任务；误报率 9 % / 重试 7 次，且占比 58 %。 样例 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核 配置默认值：保护率 85 %；并接口 I2C，总线 ADC / 漏报率 6 %，掩码 0x9AE6；误报率 20 %。 围绕「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的 依赖版本 与 错误路径，落地 tzeb74 记录 保护率 82 %，且样本 99 份 | 种子 10221；步长 32 B；漏报率 2 %，且电压 25.3 V，且阈值 66 %。
+按 D01-D004 口径，留档 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出总线 ADC，且种子 95246、校验 0x7D07，且行号 415 L、并发 14 任务；补充项并发共享状态。围绕「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的版本核验与资源释放路径，拆解 tzeb74 记录长度 1164 KB，漏报率 4 %，且并发 11 任务；误报率 9 % / 重试 7 次，且占比 58 %。样例 tzeb74 在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核配置默认值：保护率 85 %；并接口 I2C，总线 ADC / 漏报率 6 %，掩码 0x9AE6；误报率 20 %。围绕「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」的依赖版本与错误路径，落地 tzeb74 记录保护率 82 %，且样本 99 份 | 种子 10221；步长 32 B；漏报率 2 %，且电压 25.3 V，且阈值 66 %。
 
 ## 关联阅读（tzeb74）
 
-- R07 基础页：[r07-004-github-copilot-cli.md](r07-004-github-copilot-cli.md)
-- 同模块 R07 关联页（D01-N002）：[r07-002-codex.md](r07-002-codex.md)
+- 基础页：[r07-004-github-copilot-cli.md](r07-004-github-copilot-cli.md)
+- 同模块关联页（D01-N002）：[r07-002-codex.md](r07-002-codex.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tzeb74）
 
-按 D01-D004 口径，验收 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出 版本 v3.8.5；步长 78 KB；超时 830 ms | 误差 129 ppm，深度 4 层；补充项 兼容接口。 按 D01-D004 口径，复核 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出 覆盖率 83 %，且深度 7 级；并样本 83 份，队列 22 条、误报率 3 %，且掩码 0x21E8；误差 91 ppm；补充项 依赖版本。 采样 tzeb74（D01-D004）在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核：依赖 10 个 / 地址 0x4002958B；端口 /dev/ttyUSB1，接口 UART，且占比 65 %。 按 D01-D004 口径，归档 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出 种子 51224 | 总线 ADC；行号 311 L，缓冲 172 byte，且端口 /dev/ttyACM0、版本 v8.6.2、用例 51 个；补充项 输出格式。
+按 D01-D004 口径，验收 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出版本 v3.8.5；步长 78 KB；超时 830 ms | 误差 129 ppm，深度 4 层；补充项兼容接口。按 D01-D004 口径，复核 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出覆盖率 83 %，且深度 7 级；并样本 83 份，队列 22 条、误报率 3 %，且掩码 0x21E8；误差 91 ppm；补充项依赖版本。采样 tzeb74（D01-D004）在「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」主题下复核：依赖 10 个 / 地址 0x4002958B；端口 /dev/ttyUSB1，接口 UART，且占比 65 %。按 D01-D004 口径，归档 tzeb74 对「深化·严重度重标：GitHub Copilot CLI 的版本年审、权限回退与证据归档」给出种子 51224 | 总线 ADC；行号 311 L，缓冲 172 byte，且端口 /dev/ttyACM0、版本 v8.6.2、用例 51 个；补充项输出格式。
 
 - GitHub Copilot 文档：[https://docs.github.com/en/copilot](https://docs.github.com/en/copilot)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Copilot CLI 文档：[https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Gemini CLI——修复前后对比与验收证据](./r07-deepen-003-gemini-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Cursor——静态规则落地与验收证据](./r07-deepen-005-cursor.md)

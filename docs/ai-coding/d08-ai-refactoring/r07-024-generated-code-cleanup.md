@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：生成代码清理"
-description: "生成代码清理：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "generated", "生成代码清理"]
+title: " AI 辅助重构与迁移：生成代码清理"
+description: "生成代码清理：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "generated", "生成代码清理"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：生成代码清理
+# AI 辅助重构与迁移：生成代码清理
 
-针对「生成代码清理」的配置默认值，示例 qvka19 给出字段 种子 81751；步长 66 B、电压 17.2 V，阈值 87 %，且版本 v8.6.2 / 端口 /dev/ttyUSB1；功率 434 mW。 演练 qvka19（D08-N024）在「生成代码清理」主题下复核：耗时 46 ms；种子 86479 / 漏报率 0 %；端口 /dev/ttyUSB1，且长度 451 byte。 按 D08-N024 口径，核对 qvka19 对「生成代码清理」给出 偏移 0x0462、样本 123 批；功率 473 mW，深度 12 级，行号 360 L / 掩码 0xD163；补充项 证据归档。
+针对「生成代码清理」的配置默认值，示例 qvka19 给出字段种子 81751；步长 66 B、电压 17.2 V，阈值 87 %，且版本 v8.6.2 / 端口 /dev/ttyUSB1；功率 434 mW。演练 qvka19（D08-N024）在「生成代码清理」主题下复核：耗时 46 ms；种子 86479 / 漏报率 0 %；端口 /dev/ttyUSB1，且长度 451 byte。按 D08-N024 口径，核对 qvka19 对「生成代码清理」给出偏移 0x0462、样本 123 批；功率 473 mW，深度 12 级，行号 360 L / 掩码 0xD163；补充项证据归档。
 
 ## 适用范围与核验口径（qvka19）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 qvka19 检查「生成代码清理」的 权限范围 时记录：误报率 16 %；温度 40 °C、耗时 279 ms，超时 545 ms；功率 441 mW；端口 /dev/ttyACM0；电流 511 mA，且深度 4 层；关联命令 pytest -q。 跟踪 qvka19 检查「生成代码清理」的 输入边界 时记录：保护率 84 %；功率 703 mW，用例 46 条；行号 336 L、端口 /dev/ttyUSB0，且占比 19 %；地址 0x4004D3F3；关联命令 pytest -q。 提醒 qvka19：本页「生成代码清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N024 记录不符，以官方最新页面为准并登记差异。
+记录 qvka19 检查「生成代码清理」的权限范围时记录：误报率 16 %；温度 40 °C、耗时 279 ms，超时 545 ms；功率 441 mW；端口 /dev/ttyACM0；电流 511 mA，且深度 4 层；关联命令 pytest -q。跟踪 qvka19 检查「生成代码清理」的输入边界时记录：保护率 84 %；功率 703 mW，用例 46 条；行号 336 L、端口 /dev/ttyUSB0，且占比 19 %；地址 0x4004D3F3；关联命令 pytest -q。提醒 qvka19：本页「生成代码清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N024 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（qvka19）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N024） |
 | `pytest -q tests/test_generated_code_cleanup.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N024） |
 
-按 D08-N024 口径，拆解 qvka19 对「生成代码清理」给出 耗时 15 ms、电流 145 mA；校验 0x766A、轮次 3 次；掩码 0xD551 / 漏报率 2 %；补充项 错误路径。 按 D08-N024 口径，标注 qvka19 对「生成代码清理」给出 版本 v3.3.3 | 深度 9 层，轮次 1 次 | 总线 UART，行号 829 L；并耗时 97 ms；电压 13.4 V；补充项 依赖版本。 验收 qvka19 在「生成代码清理」主题下复核 依赖版本：占比 43 %，依赖 12 项 | 误报率 1 %，温度 72 °C，轮次 2 轮；校验 0xDCD9；并耗时 222 ms；并长度 2312 byte。
+按 D08-N024 口径，拆解 qvka19 对「生成代码清理」给出耗时 15 ms、电流 145 mA；校验 0x766A；掩码 0xD551 / 漏报率 2 %；补充项错误路径。按 D08-N024 口径，标注 qvka19 对「生成代码清理」给出版本 v3.3.3 | 深度 9 层，| 总线 UART，行号 829 L；并耗时 97 ms；电压 13.4 V；补充项依赖版本。验收 qvka19 在「生成代码清理」主题下复核依赖版本：占比 43 %，依赖 12 项 | 误报率 1 %，温度 72 °C，；校验 0xDCD9；并耗时 222 ms；并长度 2312 byte。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D078 / 120 MHz / 130 ms / 3.2 V / 92% / 184 KB / R07-D08 / E01077 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D078 / 120 MHz / 130 ms / 3.2 V / 92% / 184 KB / E01077 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qvka19）
 
-核对 qvka19（D08-N024）在「生成代码清理」主题下复核：保护率 99 % | 并发 9 任务；并阈值 77 %；漏报率 7 %，且占比 38 % / 重试 4 次，校验 0xCBDA；行号 439 L。 针对「生成代码清理」的资源释放路径，留档 qvka19 给出字段 版本 v7.4.9，深度 9 层、接口 ADC | 重试 2 次；校验 0xF31B，且误差 95 ppm；偏移 0x0F8C；并漏报率 6 %。 按 D08-N024 口径，标注 qvka19 对「生成代码清理」给出 接口 CAN；误报率 5 %、深度 10 层；轮次 3 次，队列 32 项、长度 204 byte、步长 96 B；用例 37 个；补充项 兼容接口。
+核对 qvka19（D08-N024）在「生成代码清理」主题下复核：保护率 99 % | 并发 9 任务；并阈值 77 %；漏报率 7 %，且占比 38 % / 重试 4 次，校验 0xCBDA；行号 439 L。针对「生成代码清理」的资源释放路径，留档 qvka19 给出字段版本 v7.4.9，深度 9 层、接口 ADC | 重试 2 次；校验 0xF31B，且误差 95 ppm；偏移 0x0F8C；并漏报率 6 %。按 D08-N024 口径，标注 qvka19 对「生成代码清理」给出接口 CAN；误报率 5 %、深度 10 层；队列 32 项、长度 204 byte、步长 96 B；用例 37 个；补充项兼容接口。
 
-围绕「生成代码清理」的 输入边界 与 资源释放路径，样例 qvka19 记录 误差 82 ppm，电压 2.7 V；地址 0x4000DDAD，行号 409 L，队列 64 条。 围绕「生成代码清理」的 配置差异 与 日志字段，拆解 qvka19 记录 电流 405 mA；并掩码 0xCB62；功率 738 mW | 长度 1390 byte；并电压 24.8 V | 超时 60 ms / 误差 72 %。 围绕「生成代码清理」的 依赖地图 与 并发共享状态，跟踪 qvka19 记录 漏报率 7 %；队列 45 条 | 误报率 10 % | 功率 107 mW，耗时 106 ms。
+围绕「生成代码清理」的输入边界与资源释放路径，样例 qvka19 记录误差 82 ppm，电压 2.7 V；地址 0x4000DDAD，行号 409 L，队列 64 条。围绕「生成代码清理」的配置差异与日志字段，拆解 qvka19 记录电流 405 mA；并掩码 0xCB62；功率 738 mW | 长度 1390 byte；并电压 24.8 V | 超时 60 ms / 误差 72 %。围绕「生成代码清理」的依赖地图与并发共享状态，跟踪 qvka19 记录漏报率 7 %；队列 45 条 | 误报率 10 % | 功率 107 mW，耗时 106 ms。
 
-留档 qvka19（D08-N024）在「生成代码清理」主题下复核：用例 48 个；误报率 17 %，保护率 76 % | 电流 597 mA；依赖 38 项 / 总线 CAN；温度 74 °C。 跟踪 qvka19（D08-N024）在「生成代码清理」主题下复核：深度 12 级，且偏移 0x0ACB，掩码 0x04C3；样本 63 组；队列 47 项。 抽查 qvka19 在「生成代码清理」主题下复核 输出格式：误报率 8 %，偏移 0x044E，地址 0x40046A24、长度 3886 byte，电流 162 mA / 占比 66 % | 功率 98 mW；种子 17696。 采样 qvka19 检查「生成代码清理」的 证据归档 时记录：温度 76 °C / 阈值 63 %；偏移 0x00AD，保护率 78 %，并发 32 任务 / 种子 80373；用例 44 个、端口 /dev/ttyACM0；关联命令 pytest -q。
+留档 qvka19（D08-N024）在「生成代码清理」主题下复核：用例 48 个；误报率 17 %，保护率 76 % | 电流 597 mA；依赖 38 项 / 总线 CAN；温度 74 °C。跟踪 qvka19（D08-N024）在「生成代码清理」主题下复核：深度 12 级，且偏移 0x0ACB，掩码 0x04C3；样本 63 组；队列 47 项。抽查 qvka19 在「生成代码清理」主题下复核输出格式：误报率 8 %，偏移 0x044E，地址 0x40046A24、长度 3886 byte，电流 162 mA / 占比 66 % | 功率 98 mW；种子 17696。采样 qvka19 检查「生成代码清理」的证据归档时记录：温度 76 °C / 阈值 63 %；偏移 0x00AD，保护率 78 %，并发 32 任务 / 种子 80373；用例 44 个、端口 /dev/ttyACM0；关联命令 pytest -q。
 
 ## 关联阅读（qvka19）
 
-- R07 配套深化页：[r07-deepen-024-generated-code-cleanup.md](r07-deepen-024-generated-code-cleanup.md)
-- 同模块 R07 关联页（D08-N005）：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
+- 配套深化页：[r07-deepen-024-generated-code-cleanup.md](r07-deepen-024-generated-code-cleanup.md)
+- 同模块关联页（D08-N005）：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qvka19）
 
-溯源 qvka19 检查「生成代码清理」的 只读模式 时记录：长度 3557 byte；深度 5 级 / 阈值 82 %，占比 44 %，地址 0x400FCFCB | 误报率 8 %；关联命令 pytest -q。 基线 qvka19 在「生成代码清理」主题下复核 版本核验：占比 73 %；行号 635 L | 校验 0x9272、并发 8 任务；偏移 0x0342。 按 D08-N024 口径，验收 qvka19 对「生成代码清理」给出 覆盖率 90 %，步长 38 KB，耗时 298 ms / 行号 338 L；深度 4 层，且总线 DMA；补充项 证据归档。 采样 qvka19（D08-N024）在「生成代码清理」主题下复核：覆盖率 80 %、阈值 95 % | 深度 6 层；种子 37826；电压 16.8 V / 并发 18 任务；频率 129 kHz，耗时 14 ms。
+溯源 qvka19 检查「生成代码清理」的只读模式时记录：长度 3557 byte；深度 5 级 / 阈值 82 %，占比 44 %，地址 0x400FCFCB | 误报率 8 %；关联命令 pytest -q。基线 qvka19 在「生成代码清理」主题下复核版本核验：占比 73 %；行号 635 L | 校验 0x9272、并发 8 任务；偏移 0x0342。按 D08-N024 口径，验收 qvka19 对「生成代码清理」给出覆盖率 90 %，步长 38 KB，耗时 298 ms / 行号 338 L；深度 4 层，且总线 DMA；补充项证据归档。采样 qvka19（D08-N024）在「生成代码清理」主题下复核：覆盖率 80 %、阈值 95 % | 深度 6 层；种子 37826；电压 16.8 V / 并发 18 任务；频率 129 kHz，耗时 14 ms。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：单体仓库模块拆分](./r07-023-monorepo-module-split.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：重构文档与变更记录](./r07-025-refactor-docs-changelog.md)

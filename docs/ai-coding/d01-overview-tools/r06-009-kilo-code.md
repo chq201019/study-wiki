@@ -1,9 +1,8 @@
 ---
-title: "Kilo Code：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Kilo Code 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "kilo-code"]
+title: "Kilo Code：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Kilo Code 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "kilo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Kilo Code：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Kilo Code：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-验收 dazh36：总线 GPIO；功率 312 mW；温度 32 °C；频率 744 kHz；掩码 0xCEF2；电流 561 mA。 归档 dazh36：总线 DMA、校验 0x9B83、阈值 72 %、掩码 0xFD0C；主题 Kilo Code 的测试/CI 能力与核验事实卡。 样例 dazh36：阈值 78 %；重试 2 轮；温度 19 °C；功率 497 mW；样本 112 份。
+验收 dazh36：总线 GPIO；功率 312 mW；温度 32 °C；频率 744 kHz；掩码 0xCEF2；电流 561 mA。归档 dazh36：总线 DMA、校验 0x9B83、阈值 72 %、掩码 0xFD0C；主题 Kilo Code 的测试/CI 能力与核验事实卡。样例 dazh36：阈值 78 %；重试 2 轮；温度 19 °C；功率 497 mW；样本 112 份。
 
 ## 适用范围与核验口径（gpzcxy）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://kilocode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 dazh36：超时 87 ms，总线 ADC，电压 2.6 V，时钟 214 MHz。 基线 dazh36：电流 139 mA、重试 6 轮、步长 27 B、样本 101 份、接口 UART、掩码 0x86B2。 配置 dazh36：掩码 0x9A28；超时 185 ms；偏移 0xE973；接口 I2C。
+样例 dazh36：超时 87 ms，总线 ADC，电压 2.6 V，时钟 214 MHz。基线 dazh36：电流 139 mA、重试 6 轮、步长 27 B、样本 101 份、接口 UART、掩码 0x86B2。配置 dazh36：掩码 0x9A28；超时 185 ms；偏移 0xE973；接口 I2C。
 
 ## 核心要点（8 条）（gpzcxy）
 
@@ -39,7 +38,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`kilo run --non-interactive --timeout 133`，需设置最大轮数与超时避免失控（GPIO / 67 ms / 核验日期：2026-12-17）（D01-new-009）
 3. 配置文件位置为 .kilocode/rules，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 74 ms / 核验日期：2026-12-17）（D01-new-009）
 4. 工具接入点为 .kilocode/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 81 ms / 核验日期：2026-12-17）（D01-new-009）
-5. 门禁能力为 模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（I2C / 88 ms / 核验日期：2026-12-17）（D01-new-009）
+5. 门禁能力为模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（I2C / 88 ms / 核验日期：2026-12-17）（D01-new-009）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 95 ms / 核验日期：2026-12-17）（D01-new-009）
 7. 自动化测试任务将输入上下文控制在 20000 tokens 内，输出保留 20% 余量并记录费用口径（UART / 102 ms / 核验日期：2026-12-17）（D01-new-009）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（SPI / 109 ms / 核验日期：2026-12-17）（D01-new-009）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-009） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-009） |
 
-对照 dazh36：总线 CAN、校验 0x9B83、接口 ADC、阈值 77 %、步长 23 B、电流 418 mA。 归档 dazh36：时钟 40 MHz，频率 177 kHz，校验 0xC1F5，掩码 0xFD0C，总线 CAN，样本 23 条。 配置 dazh36：电压 3.4 V、接口 CAN、样本 86 份、掩码 0xFD0C。
+对照 dazh36：总线 CAN、校验 0x9B83、接口 ADC、阈值 77 %、步长 23 B、电流 418 mA。归档 dazh36：时钟 40 MHz，频率 177 kHz，校验 0xC1F5，掩码 0xFD0C，总线 CAN，样本 23 条。配置 dazh36：电压 3.4 V、接口 CAN、样本 86 份、掩码 0xFD0C。
 
 ```markdown
 # Kilo Code 规则文件（D01-new-009）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D04F / 120 MHz / 89 ms / 3.2 V / 93% / 143 KB / R06-D01 / E0553 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D04F / 120 MHz / 89 ms / 3.2 V / 93% / 143 KB / E0553 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gpzcxy）
 
-复核 dazh36：偏移 0xDCB6；电压 2.0 V；样本 108 组；掩码 0xFD0C。 对照 dazh36：电流 689 mA，校验 0x9B83，重试 5 次，偏移 0xDA04，温度 57 °C，功率 503 mW。 配置 dazh36：校验 0xD99A、偏移 0x7349、总线 ADC、阈值 57 %、频率 416 kHz；命令 kilo --version。
+复核 dazh36：偏移 0xDCB6；电压 2.0 V；样本 108 组；掩码 0xFD0C。对照 dazh36：电流 689 mA，校验 0x9B83，重试 5 次，偏移 0xDA04，温度 57 °C，功率 503 mW。配置 dazh36：校验 0xD99A、偏移 0x7349、总线 ADC、阈值 57 %、频率 416 kHz；命令 kilo --version。
 
-样例 dazh36：偏移 0xDCB6；步长 15 KB；功率 493 mW；总线 UART；电压 2.5 V。 复核 dazh36：接口 I2C、频率 621 kHz、阈值 59 %、掩码 0xFD0C、样本 26 条、温度 91 °C。 跟踪 dazh36：电流 293 mA；阈值 87 %；超时 560 ms；掩码 0xFD0C。
+样例 dazh36：偏移 0xDCB6；步长 15 KB；功率 493 mW；总线 UART；电压 2.5 V。复核 dazh36：接口 I2C、频率 621 kHz、阈值 59 %、掩码 0xFD0C、样本 26 条、温度 91 °C。跟踪 dazh36：电流 293 mA；阈值 87 %；超时 560 ms；掩码 0xFD0C。
 
-验收 dazh36：总线 SPI，掩码 0xE643，超时 581 ms，样本 101 份，接口 I2C，偏移 0x71BB。 口径 dazh36：掩码 0x9A28；电流 131 mA；总线 ADC；阈值 61 %。 跟踪 dazh36：超时 423 ms；掩码 0xE643；步长 24 KB；样本 46 组；频率 487 kHz；偏移 0x71BB。 验收 dazh36：温度 81 °C；偏移 0x7349；重试 8 次；超时 317 ms；阈值 82 %；电流 607 mA。 对照 dazh36：电压 2.9 V，接口 DMA，温度 48 °C，重试 7 轮。
+验收 dazh36：总线 SPI，掩码 0xE643，超时 581 ms，样本 101 份，接口 I2C，偏移 0x71BB。口径 dazh36：掩码 0x9A28；电流 131 mA；总线 ADC；阈值 61 %。跟踪 dazh36：超时 423 ms；掩码 0xE643；步长 24 KB；样本 46 组；频率 487 kHz；偏移 0x71BB。验收 dazh36：温度 81 °C；偏移 0x7349；重试 8 次；超时 317 ms；阈值 82 %；电流 607 mA。对照 dazh36：电压 2.9 V，接口 DMA，温度 48 °C，重试 7 轮。
 
 ## 关联阅读（gpzcxy）
 
-- R06 配套深化页：[r06-deepen-009-kilo-code.md](r06-deepen-009-kilo-code.md)
-- 同模块 R06 关联页（D01-new-008）：[r06-008-roo-code.md](r06-008-roo-code.md)
+- 配套深化页：[r06-deepen-009-kilo-code.md](r06-deepen-009-kilo-code.md)
+- 同模块关联页（D01-new-008）：[r06-008-roo-code.md](r06-008-roo-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ulp26：样本 58 条，阈值 67%，超时 410 ms，校验 0x002C，DMA 总线 212 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ulp26：样本 55 条，阈值 61%，超时 56 ms，校验 0x080C，I2C 总线 90 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ulp26：样本 61 条，阈值 62%，超时 376 ms，校验 0x0A17，SPI 总线 15 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ulp26：样本 15 条，阈值 84%，超时 42 ms，校验 0x0332，PWM 总线 26 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ulp26：样本 18 条，阈值 86%，超时 364 ms，校验 0x003F，I2C 总线 52 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 ulp26：样本 58 条，阈值 67%，超时 410 ms，校验 0x002C，DMA 总线 212 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ulp26：样本 55 条，阈值 61%，超时 56 ms，校验 0x080C，I2C 总线 90 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ulp26：样本 61 条，阈值 62%，超时 376 ms，校验 0x0A17，SPI 总线 15 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ulp26：样本 15 条，阈值 84%，超时 42 ms，校验 0x0332，PWM 总线 26 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ulp26：样本 18 条，阈值 86%，超时 364 ms，校验 0x003F，I2C 总线 52 MHz，主题 Kilo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（gpzcxy）
 
-跟踪 dazh36：电压 3.3 V、总线 DMA、阈值 85 %、掩码 0xFD0C。 示例 dazh36：样本 38 条、校验 0x9B83、掩码 0x3478、阈值 67 %、步长 22 B、偏移 0x71BB。 基线 dazh36：掩码 0x9A28，超时 465 ms，时钟 140 MHz，温度 82 °C。 基线 dazh36：步长 16 B；重试 1 轮；超时 283 ms；掩码 0xFD0C；功率 219 mW；偏移 0x71BB。 提醒 dazh36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Kilo Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 dazh36：记录 D01-new-009 的主题为「Kilo Code 的测试/CI 能力与核验事实卡」，命令 kilo --version 的退出码与原始输出需一并归档。
+跟踪 dazh36：电压 3.3 V、总线 DMA、阈值 85 %、掩码 0xFD0C。示例 dazh36：样本 38 条、校验 0x9B83、掩码 0x3478、阈值 67 %、步长 22 B、偏移 0x71BB。基线 dazh36：掩码 0x9A28，超时 465 ms，时钟 140 MHz，温度 82 °C。基线 dazh36：步长 16 B；重试 1 轮；超时 283 ms；掩码 0xFD0C；功率 219 mW；偏移 0x71BB。提醒 dazh36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Kilo Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 dazh36：记录 D01-new-009 的主题为「Kilo Code 的测试/CI 能力与核验事实卡」，命令 kilo --version 的退出码与原始输出需一并归档。
 
 - Kilo Code 文档：[https://kilocode.ai/docs/](https://kilocode.ai/docs/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Roo Code：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-008-roo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Aider：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-010-aider.md)

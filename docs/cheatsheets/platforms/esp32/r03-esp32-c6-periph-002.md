@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C6 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（ESP32-C6-WROOM-1 · R03-002）"
-description: "ESP32-C6 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（ESP32-C6-WROOM-1）"
+description: "ESP32-C6 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-c6"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c6"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-WROOM-1 / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（ESP32-C6-WROOM-1 · R03-002）
+# ESP32-C6 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（ESP32-C6-WROOM-1）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 发送邮箱/FIFO 与仲裁寄存器｜控制与命令寄存器**：TWAI_MODE_REG、TWAI_BUS_TIMING_0_REG；记录与复现时保留 TWAI_BUS_TIMING_1_REG 的启停位、模式位与时钟使能；TWAI 需外接 CAN 收发器。
 4. **CAN 发送邮箱/FIFO 与仲裁寄存器｜状态与错误标志**：TWAI_BUS_TIMING_1_REG、TWAI_STATUS_REG；TWAI_ALERT_TX_FAILED（发送失败无节点 ACK）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **CAN 发送邮箱/FIFO 与仲裁寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；GPIO4/GPIO5 为示例，避开 GPIO12–17（SPI Flash 占用）与 strapping 引脚；3V3/GND（电源） 与 LP GPIO 子集（唤醒源） 的复用编号要在初始化前锁定。
-6. **CAN 发送邮箱/FIFO 与仲裁寄存器｜中断/DMA/过滤器设置**：TWAI_INT_RAW_REG、TWAI_ACCEPTANCE_FILTER_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；twai_driver_install() 与 twai_start() 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 发送邮箱/FIFO 与仲裁寄存器｜中断/DMA/过滤器设置**：TWAI_INT_RAW_REG、TWAI_ACCEPTANCE_FILTER_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；twai_driver_install 与 twai_start 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 发送邮箱/FIFO 与仲裁寄存器｜四类总线寄存器交叉比对**：同页还需比对 I2C：I2C_SCL_LOW_PERIOD_REG；SPI：SPI_CLKDIV_REG；UART：UART_CLKDIV_REG；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 发送邮箱/FIFO 与仲裁寄存器｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 TWAI_BUS_TIMING_1_REG 与 TWAI_INT_RAW_REG 校验写入生效。
 9. **CAN 发送邮箱/FIFO 与仲裁寄存器｜寄存器读回与排错**：用调试器或 openocd -f board/esp32c6-builtin.cfg 读回关键寄存器；ESP_ERR_TIMEOUT（twai_transmit 等待总线空闲或 ACK 超时） 是「CAN 发送邮箱/FIFO 与仲裁寄存器」高发异常；对照 ESP32-C6 Technical Reference Manual v1.3 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-C6 · R03-002
+// ESP-IDF v5.5.x TWAI · ESP32-C6 · 
 // 主题: CAN 发送邮箱/FIFO 与仲裁寄存器 | 适用: ESP32-C6-WROOM-1 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -81,7 +79,7 @@ void r03_twai_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C6-WROOM-1 的「CAN 发送邮箱/FIFO 与仲裁寄存器」查验清单复核 TWAI_BUS_TIMING_1_REG 与 TWAI_INT_RAW_REG，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C6-WROOM-1 的「CAN 发送邮箱/FIFO 与仲裁寄存器」查验清单复核 TWAI_BUS_TIMING_1_REG 与 TWAI_INT_RAW_REG，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_twai_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 发送邮箱/FIFO 与仲裁寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-C6-WROOM-1）：围绕「CAN 发送邮箱/FIFO 与仲裁寄存器」在 TWAI_BUS_TIMING_1_REG 上搭建最小测试，记录 `riscv32-esp-elf-gdb build/app.elf` 的输出，并查验 `TWAI_BUS_TIMING_0_REG` 的读回值。
-- 任务 B：以 TWAI_INT_RAW_REG 作交叉排查，对照 `TWAI_BUS_TIMING_1_REG` 与 `GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 TWAI_INT_RAW_REG 作交叉排查，对照 `TWAI_BUS_TIMING_1_REG` 与 `GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_TIMEOUT（twai_transmit 等待总线空闲或 ACK 超时）」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32c6` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C6-WROOM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-WROOM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1
+#  复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1
 # 主题: CAN 发送邮箱/FIFO 与仲裁寄存器 | 总线: CAN | 焦点: TWAI_BUS_TIMING_1_REG
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c6 chip_id
 esptool.py --chip esp32c6 read_mac
 openocd -f board/esp32c6-builtin.cfg
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | TWAI_BUS_TIMING_1_REG / TWAI_INT_RAW_REG 复用与电平核对 | R03-002-P957 |
-| 寄存器与标志 | TWAI_STATUS_REG / TWAI_ACCEPTANCE_FILTER_REG | 示例地址 0x50；按 ESP32-C6 Technical Reference Manual v1.3 读回 | R03-002-R390 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T676 |
-| 错误注入与恢复 | TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） | 轮询超时 8 ms；清标志后重试并记录波形 | R03-002-E100 |
-| 复核命令与证据 | `idf.py set-target esp32c6` | ESP32-C6-WROOM-1；保留日志/抓包/寄存器读回 | R03-002-C521 |
+| 本页引脚组合 | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | TWAI_BUS_TIMING_1_REG / TWAI_INT_RAW_REG 复用与电平核对 | |
+| 寄存器与标志 | TWAI_STATUS_REG / TWAI_ACCEPTANCE_FILTER_REG | 示例地址 0x50；按 ESP32-C6 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） | 轮询超时 8 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32c6` | ESP32-C6-WROOM-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） → TWAI_STATUS_REG → TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） → `idf.py set-target esp32c6`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-esp32-c6-can-7718；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x7CA DLC=2 B2 66 1D C0 40` | CAN 2.0B 收发抓包比对 | R03-002-V003 |
-| V2 | `ID 0x3FD DLC=4 30 72 6A 8E DE` | CAN 2.0B 收发抓包比对 | R03-002-V619 |
-| V3 | `ID 0x17C DLC=3 B7 5C FC 11 B9` | CAN 2.0B 收发抓包比对 | R03-002-V909 |
-| V4 | `ID 0x772 DLC=4 99 6B 31 72 00` | CAN 2.0B 收发抓包比对 | R03-002-V312 |
-| V5 | `ID 0x746 DLC=4 5A 2E 77 92 06` | CAN 2.0B 收发抓包比对 | R03-002-V911 |
-| V6 | `ID 0x5F8 DLC=7 5A C4 65 2F 7B` | CAN 2.0B 收发抓包比对 | R03-002-V709 |
-| V7 | `ID 0x799 DLC=2 3A D7 0A 08 DB` | CAN 2.0B 收发抓包比对 | R03-002-V952 |
-| V8 | `ID 0x4CF DLC=7 10 47 2F 76 60` | CAN 2.0B 收发抓包比对 | R03-002-V983 |
+| V1 | `ID 0x7CA DLC=2 B2 66 1D C0 40` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x3FD DLC=4 30 72 6A 8E DE` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x17C DLC=3 B7 5C FC 11 B9` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x772 DLC=4 99 6B 31 72 00` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x746 DLC=4 5A 2E 77 92 06` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x5F8 DLC=7 5A C4 65 2F 7B` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x799 DLC=2 3A D7 0A 08 DB` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x4CF DLC=7 10 47 2F 76 60` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x50; SPEED=200000; BITRATE=250k; SAMPLE=75; TIMEOUT_MS=8
-echo 'R03-002 can esp32-c6 521603'
+echo ' can esp32-c6 521603'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-002 can esp32-c6 521603'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-esp32-c6-periph-003.md)
-- [上一轮同类速查表 R02](./r02-esp32-c6-periph-002.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-c6-periph-003.md)
+- [上一轮同类速查表](./r02-esp32-c6-periph-002.md)
+
+---
+
+**上一篇**：[ESP32-C6 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（ESP32](./r03-esp32-c6-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 外设/寄存器速查表：CAN 接收过滤器与 FIFO 寄存器（ESP32-C6](./r03-esp32-c6-periph-003.md)

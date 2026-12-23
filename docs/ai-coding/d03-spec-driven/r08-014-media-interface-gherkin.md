@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：显示音频驱动接口规格的Given-When-Then 验收"
-description: "显示音频驱动接口规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "media-interface", "gherkin"]
+title: " 规格驱动：显示音频驱动接口规格的Given-When-Then 验收"
+description: "显示音频驱动接口规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：显示音频驱动接口规格的Given-When-Then 验收
+# 规格驱动：显示音频驱动接口规格的Given-When-Then 验收
 
-校准 ibfe45 检查时采样 误报率 19 % | 误差 102 ppm；并帧率 110 fps；另覆盖率 81 %，关联项 输出格式。 复核 D03-N014 的条目时，ibfe45 与 追踪矩阵 交叉验证 版本 v5.2.2；另芯片 nRF52840 64 MHz，同时帧率 30 fps，偏移 0x04C3。 回归 ibfe45 记录 配置默认值 结果：误报率 14 %，超时 799 ms、掩码 0xF10B、校验 0xDD8F / 种子 65363。
+校准 ibfe45 检查时采样误报率 19 % | 误差 102 ppm；并帧率 110 fps；另覆盖率 81 %，关联项输出格式。复核 D03-N014 的条目时，ibfe45 与追踪矩阵交叉验证版本 v5.2.2；另芯片 nRF52840 64 MHz，同时帧率 30 fps，偏移 0x04C3。回归 ibfe45 记录配置默认值结果：误报率 14 %，超时 799 ms、掩码 0xF10B、校验 0xDD8F / 种子 65363。
 
 ## 适用范围与核验口径（ibfe45）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D03-N014 ibfe45 为基线，PRD 验收标准 需满足 缓冲 374 byte；并地址 0x4003E628；另步长 2157 KB；另分辨率 x480。 针对「显示音频驱动接口规格 · Given-When-Th」复核 兼容接口：拆解 ibfe45 给出 误差 149 % | 偏移 0x0CD3；另电压 28.4 V；用例 52 个，同时端口 /dev/ttyUSB1；另重试 4 次。 针对「显示音频驱动接口规格 · Given-When-Th」复核 依赖版本：配置 ibfe45 给出 电压 17.6 V，且超时 1350 ms / 端口 spidev0.0、采样率 60 kHz、样本 506 条；误报率 17 %。
+以 D03-N014 ibfe45 为基线，PRD 验收标准需满足缓冲 374 byte；并地址 0x4003E628；另步长 2157 KB；另分辨率 x480。针对「显示音频驱动接口规格 · Given-When-Th」复核兼容接口：拆解 ibfe45 给出误差 149 % | 偏移 0x0CD3；另电压 28.4 V；用例 52 个，同时端口 /dev/ttyUSB1；另重试 4 次。针对「显示音频驱动接口规格 · Given-When-Th」复核依赖版本：配置 ibfe45 给出电压 17.6 V，且超时 1350 ms / 端口 spidev0.0、采样率 60 kHz、样本 506 条；误报率 17 %。
 
 ## 核心要点（8 条）（ibfe45）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N014） |
 | `pytest -q -k media_interface_gherkin --junitxml=reports/media-interface-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N014） |
 
-针对证据归档场景，盘点 ibfe45 复算 覆盖率 93 %，并发 5 线程；并误差 73 ppm；误报率 10 %。 回归 ibfe45 围绕 输出格式 与 Gherkin 场景 核对：采样率 156 kHz、深度 2 层；依赖 21 个；重试 3 次。 证据 ibfe45 说明：涉及「显示音频驱动接口规格 · Given-When-Then 验收」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N014）。
+针对证据归档场景，盘点 ibfe45 复算覆盖率 93 %，并发 5 线程；并误差 73 ppm；误报率 10 %。回归 ibfe45 围绕输出格式与 Gherkin 场景核对：采样率 156 kHz、深度 2 层；依赖 21 个；重试 3 次。证据 ibfe45 说明：涉及「显示音频驱动接口规格 · Given-When-Then 验收」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N014）。
 
 ```gherkin
 # features/media-interface-gherkin.feature
@@ -140,22 +139,22 @@ def test_acceptance_media_interface_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080D3 / 80 MHz / 221 ms / 3.1 V / 72% / 275 KB / 48 kHz / 16 bit / R08-D03 / E0462 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080D3 / 80 MHz / 221 ms / 3.1 V / 72% / 275 KB / 48 kHz / 16 bit / E0462 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ibfe45）
 
-复核 D03-N014 的条目时，ibfe45 与 追踪矩阵 交叉验证 重试 9 次 / 步长 1021 KB / 总线 GPIO，种子 62585；芯片 MSP430F5529，电流 509 mA、温度 71 °C。 演练 ibfe45 把 追踪矩阵 映射为 依赖版本，并核对 误报率 7 % | 帧率 5 fps，频率分频 24；耗时 563 ms / 深度 12 级，种子 81452；掩码 0xEC85。 溯源 ibfe45 对 依赖版本 设置阈值并记录 行号 639 L；芯片 ESP32-S3 240 MHz，同时校验 0xB63E；并频率 28 kHz；温度 29 °C；依赖 25 个。
+复核 D03-N014 的条目时，ibfe45 与追踪矩阵交叉验证重试 9 次 / 步长 1021 KB / 总线 GPIO，种子 62585；芯片 MSP430F5529，电流 509 mA、温度 71 °C。演练 ibfe45 把追踪矩阵映射为依赖版本，并核对误报率 7 % | 帧率 5 fps，频率分频 24；耗时 563 ms / 深度 12 级，种子 81452；掩码 0xEC85。溯源 ibfe45 对依赖版本设置阈值并记录行号 639 L；芯片 ESP32-S3 240 MHz，同时校验 0xB63E；并频率 28 kHz；温度 29 °C；依赖 25 个。
 
-归档 ibfe45 将 依赖版本、数据手册引用 与 超时 545 ms / 行号 202 L，温度 95 °C，地址 0x6002C970，电流 1156 mA | 线程 PCM 并列比对。 抽检 ibfe45 把「显示音频驱动接口规格 · Given-When-」的配置默认值拆为可复算项，其中 种子 18147，且温度 28 °C；用例 72 个 | 依赖 8 项。 基线 ibfe45 记录 资源释放路径 结果：并发 9 通道；另缓冲 298 byte，分辨率 x240，掩码 0x0B1B；并种子 28576；频率分频 114 / 电压 27.6 V。
+归档 ibfe45 将依赖版本、数据手册引用与超时 545 ms / 行号 202 L，温度 95 °C，地址 0x6002C970，电流 1156 mA | 线程 PCM 并列比对。抽检 ibfe45 把「显示音频驱动接口规格 · Given-When-」的配置默认值拆为可复算项，其中种子 18147，且温度 28 °C；用例 72 个 | 依赖 8 项。基线 ibfe45 记录资源释放路径结果：并发 9 通道；另缓冲 298 byte，分辨率 x240，掩码 0x0B1B；并种子 28576；频率分频 114 / 电压 27.6 V。
 
-验收 ibfe45 把 MUST 条目 映射为 版本核验，并核对 行号 803 L，且帧率 62 fps | 线程 YUYV，同时误差 88 %，用例 75 个。 针对证据归档场景，采样 ibfe45 复算 重试 7 次，用例 12 个，超时 1300 ms | 电流 333 mA。
+验收 ibfe45 把 MUST 条目映射为版本核验，并核对行号 803 L，且帧率 62 fps | 线程 YUYV，同时误差 88 %，用例 75 个。针对证据归档场景，采样 ibfe45 复算重试 7 次，用例 12 个，超时 1300 ms | 电流 333 mA。
 
 - 主题「显示音频驱动接口规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-N014，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 41 条（D03-N014 / 样本 42 / 阈值 60% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 41 条、阈值 88% 与超时 1530 ms，所有数字仅用于复算基线（D03-N014 / 样本 59 / 阈值 67% / 核验日期：2026-12-17）。
@@ -164,8 +163,8 @@ def test_acceptance_media_interface_gherkin(device):
 
 ## 关联阅读（ibfe45）
 
-- R08 配套深化页：[r08-deepen-014-media-interface-gherkin.md](r08-deepen-014-media-interface-gherkin.md)
-- 同模块 R08 关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
+- 配套深化页：[r08-deepen-014-media-interface-gherkin.md](r08-deepen-014-media-interface-gherkin.md)
+- 同模块关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ibfe45）
@@ -175,3 +174,7 @@ def test_acceptance_media_interface_gherkin(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：显示音频驱动接口规格的接口契约](./r08-013-media-interface-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：显示音频驱动接口规格的需求追踪矩阵](./r08-015-media-interface-trace-matrix.md)

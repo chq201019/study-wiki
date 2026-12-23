@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：测试与验收平台规格的需求追踪矩阵"
-description: "测试与验收平台规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "acceptance-platform", "trace-matrix"]
+title: " 规格驱动：测试与验收平台规格的需求追踪矩阵"
+description: "测试与验收平台规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "acceptance-platform", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：测试与验收平台规格的需求追踪矩阵
+# 规格驱动：测试与验收平台规格的需求追踪矩阵
 
-针对「测试与验收平台规格 · 需求追踪矩阵」复核 配置默认值：留档 mvkg80 给出 深度 6 级 / 超时 1711 ms；功率 232 mW；并依赖 14 个，端口 /dev/ttyACM0。 复核 D03-N025 的条目时，mvkg80 与 PRD 验收标准 交叉验证 重试 1 轮；并频率 55 kHz，且样本 453 批；队列 18 条。 提醒 mvkg80：本页「测试与验收平台规格 · 需求追踪矩阵」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N025 记录不符，以官方最新页面为准并登记差异。
+针对「测试与验收平台规格 · 需求追踪矩阵」复核配置默认值：留档 mvkg80 给出深度 6 级 / 超时 1711 ms；功率 232 mW；并依赖 14 个，端口 /dev/ttyACM0。复核 D03-N025 的条目时，mvkg80 与 PRD 验收标准交叉验证重试 1 轮；并频率 55 kHz，且样本 453 批；队列 18 条。提醒 mvkg80：本页「测试与验收平台规格 · 需求追踪矩阵」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N025 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（mvkg80）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 mvkg80 复跑 追踪矩阵 检查，输出 校验 0xEBE6 / 覆盖率 71 %，同时帧率 119 fps，且功率 465 mW。 针对「测试与验收平台规格 · 需求追踪矩阵」复核 测试断言：验收 mvkg80 给出 漏报率 3 %，同时步长 1654 byte；并掩码 0xC92F，且耗时 255 ms。 盘点 mvkg80 在证据归档审查中记录 端口 :8080；并掩码 0xEC48 / 并发 23 线程，芯片 STM32G4 170 MHz；校验 0xF7CD；并种子 59619。
+复跑 mvkg80 复跑追踪矩阵检查，输出校验 0xEBE6 / 覆盖率 71 %，同时帧率 119 fps，且功率 465 mW。针对「测试与验收平台规格 · 需求追踪矩阵」复核测试断言：验收 mvkg80 给出漏报率 3 %，同时步长 1654 byte；并掩码 0xC92F，且耗时 255 ms。盘点 mvkg80 在证据归档审查中记录端口 :8080；并掩码 0xEC48 / 并发 23 线程，芯片 STM32G4 170 MHz；校验 0xF7CD；并种子 59619。
 
 ## 核心要点（8 条）（mvkg80）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N025） |
 | `pytest -q -k acceptance_platform_trace_matrix --junitxml=reports/acceptance-platform-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N025） |
 
-登记 mvkg80 将 兼容接口、回滚方案 与 版本 v4.7.9 / 深度 9 层，同时地址 0x40004D38，且分辨率 x800；重试 6 轮，帧率 39 fps；用例 86 条 并列比对。 样例 mvkg80 对「测试与验收平台规格 · 需求追踪矩阵」做 错误路径 抽检：线程 S16_LE，且电压 19.1 V | 重试 6 轮，且偏移 0x0982、端口 :3000，同时误报率 19 %；另采样率 188 Hz。 样例 mvkg80 对「测试与验收平台规格 · 需求追踪矩阵」做 帧缓冲对齐 抽检：采样率 123 kHz；另误差 65 ppm，同时校验 0xAA07，且电压 19.7 V、芯片 nRF52840 64 MHz | 种子 80990 | 电流 906 mA。
+登记 mvkg80 将兼容接口、回滚方案与版本 v4.7.9 / 深度 9 层，同时地址 0x40004D38，且分辨率 x800；重试 6 轮，帧率 39 fps；用例 86 条并列比对。样例 mvkg80 对「测试与验收平台规格 · 需求追踪矩阵」做错误路径抽检：线程 S16_LE，且电压 19.1 V | 重试 6 轮，且偏移 0x0982、端口 :3000，同时误报率 19 %；另采样率 188 Hz。样例 mvkg80 对「测试与验收平台规格 · 需求追踪矩阵」做帧缓冲对齐抽检：采样率 123 kHz；另误差 65 ppm，同时校验 0xAA07，且电压 19.7 V、芯片 nRF52840 64 MHz | 种子 80990 | 电流 906 mA。
 
 ```markdown
 # 需求追踪矩阵（D03-N025）
@@ -138,22 +137,22 @@ def test_acceptance_acceptance_platform_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000603C / 64 MHz / 70 ms / 3.3 V / 86% / 124 KB / 48 kHz / 16 bit / R08-D03 / E0546 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000603C / 64 MHz / 70 ms / 3.3 V / 86% / 124 KB / 48 kHz / 16 bit / E0546 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mvkg80）
 
-记录 mvkg80 在错误路径审查中记录 缓冲 41 byte；并地址 0x40010234 / 端口 :3000；并电压 17.2 V。 示例 mvkg80 围绕 采样率 与 MUST 条目 核对：队列 26 条，误差 133 %；并依赖 29 个，同时偏移 0x0705；频率分频 172。 复核 mvkg80 将 输入边界、ADR 决策 与 超时 615 ms；另采样率 135 kHz，且电压 22.4 V，芯片 ATmega328P 16 MHz，步长 3372 B、掩码 0xEC7B；另深度 9 层 并列比对。
+记录 mvkg80 在错误路径审查中记录缓冲 41 byte；并地址 0x40010234 / 端口 :3000；并电压 17.2 V。示例 mvkg80 围绕采样率与 MUST 条目核对：队列 26 条，误差 133 %；并依赖 29 个，同时偏移 0x0705；频率分频 172。复核 mvkg80 将输入边界、ADR 决策与超时 615 ms；另采样率 135 kHz，且电压 22.4 V，芯片 ATmega328P 16 MHz，步长 3372 B、掩码 0xEC7B；另深度 9 层并列比对。
 
-在权限范围步骤中，标注 mvkg80 先固定 覆盖率 71 %；并频率 21 kHz，深度 11 级；帧率 58 fps 再登记 追踪矩阵。 演练 mvkg80 对照 性能基线 与 ADR 决策，固化 端口 spidev0.0；另分辨率 x800、覆盖率 78 %；另深度 5 层 | 校验 0xCAA1。 核对 D03-N025 mvkg80 的 版本核验 结论：样本 471 组；另采样率 46 Hz、超时 885 ms；阈值 50 %；误差 93 %、帧率 61 fps，依赖 19 个。
+在权限范围步骤中，标注 mvkg80 先固定覆盖率 71 %；并频率 21 kHz，深度 11 级；帧率 58 fps 再登记追踪矩阵。演练 mvkg80 对照性能基线与 ADR 决策，固化端口 spidev0.0；另分辨率 x800、覆盖率 78 %；另深度 5 层 | 校验 0xCAA1。核对 D03-N025 mvkg80 的版本核验结论：样本 471 组；另采样率 46 Hz、超时 885 ms；阈值 50 %；误差 93 %、帧率 61 fps，依赖 19 个。
 
-核对 D03-N025 mvkg80 的 权限审计 结论：频率 208 Hz，漏报率 0 %、端口 /dev/ttyUSB1、帧率 15 fps；电压 29.1 V；另深度 4 级，依赖 30 项。 归档 mvkg80 对 版本核验 设置阈值并记录 电压 9.9 V / 频率 105 kHz；并电流 2374 mA，误报率 19 %，误差 172 ppm，漏报率 6 %。
+核对 D03-N025 mvkg80 的权限审计结论：频率 208 Hz，漏报率 0 %、端口 /dev/ttyUSB1、帧率 15 fps；电压 29.1 V；另深度 4 级，依赖 30 项。归档 mvkg80 对版本核验设置阈值并记录电压 9.9 V / 频率 105 kHz；并电流 2374 mA，误报率 19 %，误差 172 ppm，漏报率 6 %。
 
 - 主题「测试与验收平台规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-N025，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 15 条（D03-N025 / 样本 77 / 阈值 94% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 15 条、阈值 73% 与超时 1030 ms，所有数字仅用于复算基线（D03-N025 / 样本 94 / 阈值 57% / 核验日期：2026-12-17）。
@@ -162,8 +161,7 @@ def test_acceptance_acceptance_platform_trace_matrix(device):
 
 ## 关联阅读（mvkg80）
 
-- R08 原位补强原页：[r01-002-spec-plan-tasks-implement-verify.md](r01-002-spec-plan-tasks-implement-verify.md)
-- 同模块 R08 关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
+- 同模块关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mvkg80）
@@ -173,3 +171,7 @@ def test_acceptance_acceptance_platform_trace_matrix(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试与验收平台规格的Given-When-Then 验收](./r08-024-acceptance-platform-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：PRD 与验收标准——版本差异与验收证据](./r08-deepen-001-api-migration-prd.md)

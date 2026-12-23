@@ -1,12 +1,10 @@
 ---
 title: "深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照"
-description: "跨工具同任务对照：围绕「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」补充 串口 AT 模组与 UART 日志排错 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r05", "清单与模板库", "深化", "r05-独立深化", "at-uart", "topic/uart"]
+description: "跨工具同任务对照：围绕「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」补充串口 AT 模组与 UART 日志排错场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d18-checklists-templates/r05-002-checklist-ble-connect.md"
 sources:
   - "ESP-AT 文档 · https://docs.espressif.com/projects/esp-at/en/latest/esp32/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照
+# 串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照
 
-「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-deepen-002）。 本页按 跨工具同任务对照 组织：验收命令为 `btmon -w ble.btsnoop`，通过标准为「广播/连接参数达标」，核验日期 2026-12-16；算例口径 种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）。
+「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-deepen-002）。本页按跨工具同任务对照组织：验收命令为 `btmon -w ble.btsnoop`，通过标准为「广播/连接参数达标」，核验日期 2026-12-16；算例口径种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）。
 
 ## 场景事实卡：深化：串口 AT 模组与 UART…（D18-deepen-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 串口 AT 模组与 UART 日志排错 · 记录 D18-deepen-002 |
-| 主题焦点 | 跨工具同任务对照：围绕「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」补充 串口 AT 模组与 UART 日志排错 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D18-deepen-002 |
+| 主题焦点 | 跨工具同任务对照：围绕「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」补充串口 AT 模组与 UART 日志排错场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D18-deepen-002 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D18-deepen-002 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D18-deepen-002 |
 | 主验证命令 | `btmon -w ble.btsnoop` · 记录 D18-deepen-002 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D18-deepen-002）
 - **事实 7：** AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D18-deepen-002）
 - **事实 8：** TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D18-deepen-002）
-- **事实 9：** BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D18-deepen-002）
+- **事实 9：** BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D18-deepen-002）
 - **事实 10：** 种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）（D18-deepen-002）
 
 ## 场景拆解与适用边界：深化：串口 AT 模组与 UART…（D18-deepen-002）
 
-对「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT…」而言（D18-deepen-002），最省时间的顺序是先核对 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按 跨工具同任务对照 执行并保留 `btmon -w ble.btsnoop` 的原始输出。（记录 S8396-9027/1） 每条结论都对应 ESP-AT 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D18-deepen-002）。（记录 S8396-9027/2）
+对「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT…」而言（D18-deepen-002），最省时间的顺序是先核对 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按跨工具同任务对照执行并保留 `btmon -w ble.btsnoop` 的原始输出。（记录 S8396-9027/1） 每条结论都对应 ESP-AT 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D18-deepen-002）。（记录 S8396-9027/2）
 
-复核 D18-deepen-002 时逐字确认：长包/MTU 23 未覆盖（S8396-9027）。 工作底稿里应保留这一条：GATT 读写与错误码正确（D18-deepen-002 / S8396-9027）。 检查 D18-deepen-002 时不要漏掉：覆盖：广播间隔与数据 ≤31 B、连接参数、MTU 协商、服务/特性读写、CCCD 通知、断开重连、越界错误码。（D18-deepen-002）；把它对应到编号 S8396-9027 的命令输出（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。
+复核 D18-deepen-002 时逐字确认：长包/MTU 23 未覆盖（S8396-9027）。工作底稿里应保留这一条：GATT 读写与错误码正确（D18-deepen-002 / S8396-9027）。检查 D18-deepen-002 时不要漏掉：覆盖：广播间隔与数据 ≤31 B、连接参数、MTU 协商、服务/特性读写、CCCD 通知、断开重连、越界错误码。（D18-deepen-002）；把它对应到编号 S8396-9027 的命令输出（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。
 
-执行 跨工具同任务对照 时注意：测试含手机/iOS/Android 兼容、长包、错误偏移、并发 notify、断开 100 次。（D18-deepen-002）；最终由 D18-deepen-002 的清单核验（S8396-9027）。 在执行记录中补充：安全项检查配对/加密与密钥不打印。（D18-deepen-002），并由 D18-deepen-002 的验收清单核对（S8396-9027）。 本页 D18-deepen-002 的种子算例（S8396-9027）：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（USD 0.000942）。
+执行跨工具同任务对照时注意：测试含手机/iOS/Android 兼容、长包、错误偏移、并发 notify、断开 100 次。（D18-deepen-002）；最终由 D18-deepen-002 的清单核验（S8396-9027）。在执行记录中补充：安全项检查配对/加密与密钥不打印。（D18-deepen-002），并由 D18-deepen-002 的验收清单核对（S8396-9027）。本页 D18-deepen-002 的种子算例（S8396-9027）：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（USD 0.000942）。
 
-如果 ESP-AT 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。（记录 S8396-9027/3） 最终交付包含：证据包、命令记录、种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942） 的预算说明、风险清单与验收签字。（记录 S8396-9027/4）
+如果 ESP-AT 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。（记录 S8396-9027/3） 最终交付包含：证据包、命令记录、种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942） 的预算说明、风险清单与验收签字。（记录 S8396-9027/4）
 
-检查 D18-deepen-002 时不要漏掉：ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D18-deepen-002）；把它对应到编号 S8396-9027 的命令输出（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。 把上述事实落到 串口 AT 模组与 UART 日志排错 场景：TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D18-deepen-002），最终以 `btmon -w ble.btsnoop` 输出复核（D18-deepen-002 / S8396-9027）。 复核清单第 D18-deepen-002 项：种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）（D18-deepen-002）（编号 S8396-9027）。 本页 S8396-9027 复算样例：0x190C（CRC16）、124 B 载荷、-76 dBm、2 s、1716/356 token、USD 0.000942，记录于 D18-deepen-002。
+检查 D18-deepen-002 时不要漏掉：ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D18-deepen-002）；把它对应到编号 S8396-9027 的命令输出（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。把上述事实落到串口 AT 模组与 UART 日志排错场景：TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D18-deepen-002），最终以 `btmon -w ble.btsnoop` 输出复核（D18-deepen-002 / S8396-9027）。复核清单第 D18-deepen-002 项：种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）（D18-deepen-002）（编号 S8396-9027）。本页 S8396-9027 复算样例：0x190C（CRC16）、124 B 载荷、-76 dBm、2 s、1716/356 token、USD 0.000942，记录于 D18-deepen-002。
 
-本页 D18-deepen-002 的讨论边界限定在 串口 AT 模组与 UART 日志排错：不做无关 refactor，只围绕 跨工具同任务对照 收集可验证证据，种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）。（记录 S8396-9027/5） 示例值核对行（D18-deepen-002 / S8396-9027）：124 B、CRC16=0x190C、-76 dBm、退避 2 s、token 1716/356、费用 USD 0.000942。 本页 D18-deepen-002 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8396-9027/6）
+本页 D18-deepen-002 的讨论边界限定在串口 AT 模组与 UART 日志排错：不做无关 refactor，只围绕跨工具同任务对照收集可验证证据，种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）。（记录 S8396-9027/5） 示例值核对行（D18-deepen-002 / S8396-9027）：124 B、CRC16=0x190C、-76 dBm、退避 2 s、token 1716/356、费用 USD 0.000942。本页 D18-deepen-002 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8396-9027/6）
 
-本页证据要求写明：AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass",0,0,""；AT+MQTTCONN=0,"broker",1883,0；AT+MQTTPUB=0,"topic","data",1,0；AT+GMR 版本；AT+RST/AT+RESTORE，并据此记录 S8396-9027。 从风险控制角度，USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量；在 D18-deepen-002 中把它写成失败注入或回归用例（S8396-9027）。 对 D18-deepen-002 而言，典型故障现象：AT+CWJAP 返回 ERROR，这是后续判定与回归的依据（S8396-9027）。
+本页证据要求写明：AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass",0,0,""；AT+MQTTCONN=0,"broker",1883,0；AT+MQTTPUB=0,"topic","data",1,0；AT+GMR 版本；AT+RST/AT+RESTORE，并据此记录 S8396-9027。从风险控制角度，USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量；在 D18-deepen-002 中把它写成失败注入或回归用例（S8396-9027）。对 D18-deepen-002 而言，典型故障现象：AT+CWJAP 返回 ERROR，这是后续判定与回归的依据（S8396-9027）。
 
 ## 交付要点（8 条）（D18-deepen-002）
 
-1. **范围与完成定义。** 处理「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT…」时先固定完成定义：以 `btmon -w ble.btsnoop` 复跑并满足「广播/连接参数达标」，改动范围限定在 串口 AT 模组与 UART 日志排错，不顺手修改无关模块。 记录 D18-deepen-002：对象 串口 AT 模组与 UART 日志排错，方法 跨工具同任务对照，验收命令 `btmon -w ble.btsnoop`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 checklist-ble-connect-cross-tool，来源锚点 ESP-AT 文档，算例/预算 种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942） 仅用于说明计算口径。 核验口径 D18-deepen-002：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D18-deepen-002：先执行 `btmon -w ble.btsnoop` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 广播/连接参数达标 与异常路径；保留 `btmon -w ble.btsnoop` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D18-deepen-002）：广播/连接参数达标；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D18-deepen-002）：未测 CCCD 未使能场景；次级风险 长包/MTU 23 未覆盖。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D18-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D18-deepen-002）：下次重跑 `btmon -w ble.btsnoop`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT…」时先固定完成定义：以 `btmon -w ble.btsnoop` 复跑并满足「广播/连接参数达标」，改动范围限定在串口 AT 模组与 UART 日志排错，不顺手修改无关模块。记录 D18-deepen-002：对象串口 AT 模组与 UART 日志排错，方法跨工具同任务对照，验收命令 `btmon -w ble.btsnoop`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 checklist-ble-connect-cross-tool，来源锚点 ESP-AT 文档，算例/预算种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942） 仅用于说明计算口径。核验口径 D18-deepen-002：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D18-deepen-002：先执行 `btmon -w ble.btsnoop` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖广播/连接参数达标与异常路径；保留 `btmon -w ble.btsnoop` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D18-deepen-002）：广播/连接参数达标；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D18-deepen-002）：未测 CCCD 未使能场景；次级风险长包/MTU 23 未覆盖。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D18-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D18-deepen-002）：下次重跑 `btmon -w ble.btsnoop`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D18-deepen-002）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 跨工具同任务对照 的路径改写后执行，输出与版本需保存到证据目录（记录 D18-deepen-002）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。
+以下命令按串口 AT 模组与 UART 日志排错与跨工具同任务对照的路径改写后执行，输出与版本需保存到证据目录（记录 D18-deepen-002）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单——跨工具同任务对照」）。
 
 ```bash
 btmon -w ble.btsnoop
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D18-deepen-002）
 
-- **误区 1：** 把「未测 CCCD 未使能场景」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-deepen-002）。 纠正：长包/MTU 23 未覆盖（记录 D18-deepen-002）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D18-deepen-002）。 纠正：断开后不重广播（记录 D18-deepen-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 长包/MTU 23 未覆盖，必须保留失败输出与 diff（D18-deepen-002）。 纠正：ATT 错误码与预期不符（记录 D18-deepen-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942） 仅作口径说明，上板需仪器与环境记录（D18-deepen-002）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D18-deepen-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-deepen-002）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D18-deepen-002）。
+- **误区 1：** 把「未测 CCCD 未使能场景」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-deepen-002）。纠正：长包/MTU 23 未覆盖（记录 D18-deepen-002）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D18-deepen-002）。纠正：断开后不重广播（记录 D18-deepen-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖长包/MTU 23 未覆盖，必须保留失败输出与 diff（D18-deepen-002）。纠正：ATT 错误码与预期不符（记录 D18-deepen-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8396 示例：帧长 124 B、CRC16=0x190C、RSSI -76 dBm、退避 2 s、输入约 1716 token/输出约 356 token（示例单价折算 USD 0.000942） 仅作口径说明，上板需仪器与环境记录（D18-deepen-002）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D18-deepen-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-deepen-002）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D18-deepen-002）。
 
 ## 核对清单（D18-deepen-002）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 上电 2 s 内 AT 返回 OK（D18-deepen-002）
 - [ ] AT+GMR 返回版本信息（D18-deepen-002）
 - [ ] 已保存 `btmon -w ble.btsnoop` 的原始输出、退出码与版本/日期（2026-12-16）（D18-deepen-002）
-- [ ] 已核对 ESP-AT 文档 的适用版本/章节并标注来源（D18-deepen-002）
+- [ ] 已核对 ESP-AT 文档的适用版本/章节并标注来源（D18-deepen-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D18-deepen-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D18-deepen-002）
 
 ## 相关条目（D18-deepen-002）
 
-- R05 基础页：[r05-002-checklist-ble-connect.md](r05-002-checklist-ble-connect.md)
+- 基础页：[r05-002-checklist-ble-connect.md](r05-002-checklist-ble-connect.md)
 - 同模块关联：[r05-deepen-005-checklist-ota-release-automation.md](r05-deepen-005-checklist-ota-release-automation.md)
 - 跨模块阅读 D01：[r05-001-tool-01-egress-offline.md](../d01-overview-tools/r05-001-tool-01-egress-offline.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D18-deepen-002）
 
-以下来源用于「深化：串口 AT 模组与 UART 日志排错场景下的BLE…」R05 口径核对（记录 D18-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：串口 AT 模组与 UART 日志排错场景下的BLE…」 口径核对（记录 D18-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-002）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-002）
 - ESP-IDF GPIO 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-002）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-002）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-002）
+
+---
+
+**上一篇**：[Wi-Fi 配网验收清单：抓包分析实战——版本升级回归](./r05-deepen-001-checklist-wifi-provision-upgrade-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收——失败案例复盘](./r05-deepen-003-checklist-mqtt-tls-failure-postmortem.md)

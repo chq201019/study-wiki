@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·环形缓冲区容量 的 AI 生成测试审查与失败修复——字符串编码"
-description: "边界值与等价类测试·环形缓冲区容量 的测试审查与失败修复（字符串编码）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·环形缓冲区容量的 AI 生成测试审查与失败修复——字符串编码"
+description: "边界值与等价类测试·环形缓冲区容量的测试审查与失败修复（字符串编码）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-040-d06-boundary-ring-capacity.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "pytest -q -k boundary"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·环形缓冲区容量 的 AI 生成测试审查与失败修复——字符串编码
+# 边界值与等价类测试·环形缓冲区容量的 AI 生成测试审查与失败修复——字符串编码
 
-复核 xjlo63：超时 475 ms；样本 35 份；掩码 0xF8E4；总线 SPI。 复核 xjlo63：样本 65 条；超时 224 ms；步长 52 KB；电压 1.8 V；主题 边界值与等价类测试·环形缓冲区容量 的测试审查与失败修复字符串编码。 配置 xjlo63：掩码 0x4D41，功率 229 mW，阈值 66 %，重试 8 次。
+复核 xjlo63：超时 475 ms；样本 35 份；掩码 0xF8E4；总线 SPI。复核 xjlo63：样本 65 条；超时 224 ms；步长 52 KB；电压 1.8 V；主题边界值与等价类测试·环形缓冲区容量的测试审查与失败修复字符串编码。配置 xjlo63：掩码 0x4D41，功率 229 mW，阈值 66 %，重试 8 次。
 
 ## 适用范围与核验口径（dsirnn）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 xjlo63：时钟 112 MHz、超时 240 ms、接口 GPIO、样本 23 份、功率 462 mW。 口径 xjlo63：校验 0x79E1；阈值 89 %；时钟 138 MHz；超时 455 ms；样本 87 条；电流 469 mA。 复核 xjlo63：样本 82 条；电流 105 mA；总线 I2C；频率 672 kHz。
+核对 xjlo63：时钟 112 MHz、超时 240 ms、接口 GPIO、样本 23 份、功率 462 mW。口径 xjlo63：校验 0x79E1；阈值 89 %；时钟 138 MHz；超时 455 ms；样本 87 条；电流 469 mA。复核 xjlo63：样本 82 条；电流 105 mA；总线 I2C；频率 672 kHz。
 
 ## 核心要点（8 条）（dsirnn）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-040） |
 | `pytest -q -k ring_capacity --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-040） |
 
-归档 xjlo63：掩码 0x4D41；时钟 233 MHz；接口 UART；电压 2.5 V；校验 0x923E。 跟踪 xjlo63：重试 3 轮，超时 537 ms，时钟 34 MHz，电流 74 mA，功率 266 mW，阈值 83 %。 跟踪 xjlo63：电压 3.3 V、温度 38 °C、超时 585 ms、阈值 79 %、频率 201 kHz。
+归档 xjlo63：掩码 0x4D41；时钟 233 MHz；接口 UART；电压 2.5 V；校验 0x923E。跟踪 xjlo63：重试 3 轮，超时 537 ms，时钟 34 MHz，电流 74 mA，功率 266 mW，阈值 83 %。跟踪 xjlo63：电压 3.3 V、温度 38 °C、超时 585 ms、阈值 79 %、频率 201 kHz。
 
 ```python
 # AI 生成测试审查与修复（环形缓冲区容量，问题：字符串编码）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-040"
 
 ## 可核验事实清单（10 条）（dsirnn）
 
-- **事实 1：** 记录 D06-deepen-040：环形缓冲区容量 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest -q -k boundary`（0x05DB / 8 ms / 3.3 V / CAN / E0133 / 核验日期：2026-12-17）（D06-deepen-040）
+- **事实 1：** 记录 D06-deepen-040：环形缓冲区容量使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest -q -k boundary`（0x05DB / 8 ms / 3.3 V / CAN / E0133 / 核验日期：2026-12-17）（D06-deepen-040）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「环形缓冲区容量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0001 / 21 ms / 3.4 V / PWM / E0136 / 核验日期：2026-12-17）（D06-deepen-040）
 - **事实 3：** 失败模式：AI 生成测试出现「字符串编码」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x0CB9 / 34 ms / 3.5 V / UART / E0139 / 核验日期：2026-12-17）（D06-deepen-040）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x010D / 47 ms / 1.8 V / DMA / E0142 / 核验日期：2026-12-17）（D06-deepen-040）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-040"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000501A / 56 MHz / 36 ms / 3.2 V / 90% / 90 KB / R06-D06 / E0200 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000501A / 56 MHz / 36 ms / 3.2 V / 90% / 90 KB / E0200 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dsirnn）
 
-示例 xjlo63：功率 536 mW、超时 401 ms、电压 2.8 V、重试 5 轮、总线 UART、掩码 0x63A3。 归档 xjlo63：超时 364 ms，接口 I2C，偏移 0xC1F7，电压 2.3 V。 复核 xjlo63：温度 84 °C；重试 7 轮；总线 DMA；频率 611 kHz；命令 pytest -q -k boundary。
+示例 xjlo63：功率 536 mW、超时 401 ms、电压 2.8 V、重试 5 轮、总线 UART、掩码 0x63A3。归档 xjlo63：超时 364 ms，接口 I2C，偏移 0xC1F7，电压 2.3 V。复核 xjlo63：温度 84 °C；重试 7 轮；总线 DMA；频率 611 kHz；命令 pytest -q -k boundary。
 
-记录 xjlo63：偏移 0xEF34，阈值 77 %，总线 PWM，功率 774 mW。 配置 xjlo63：步长 43 B，偏移 0xB35C，电压 2.9 V，样本 64 组。 基线 xjlo63：电流 143 mA，步长 51 KB，超时 98 ms，偏移 0x5627，总线 SPI，接口 DMA。
+记录 xjlo63：偏移 0xEF34，阈值 77 %，总线 PWM，功率 774 mW。配置 xjlo63：步长 43 B，偏移 0xB35C，电压 2.9 V，样本 64 组。基线 xjlo63：电流 143 mA，步长 51 KB，超时 98 ms，偏移 0x5627，总线 SPI，接口 DMA。
 
-基线 xjlo63：偏移 0xEF34；频率 126 kHz；步长 55 B；温度 68 °C；阈值 82 %。 验收 xjlo63：步长 62 KB，阈值 68 %，掩码 0xF8E4，重试 4 轮。 核对 xjlo63：样本 32 条、重试 3 次、频率 467 kHz、总线 ADC、校验 0x923E、时钟 111 MHz。 核对 xjlo63：超时 510 ms、电流 507 mA、重试 2 次、电压 2.9 V、频率 90 kHz。 核对 xjlo63：掩码 0x4D41，电流 47 mA，阈值 78 %，功率 271 mW，总线 DMA。
+基线 xjlo63：偏移 0xEF34；频率 126 kHz；步长 55 B；温度 68 °C；阈值 82 %。验收 xjlo63：步长 62 KB，阈值 68 %，掩码 0xF8E4，重试 4 轮。核对 xjlo63：样本 32 条、重试 3 次、频率 467 kHz、总线 ADC、校验 0x923E、时钟 111 MHz。核对 xjlo63：超时 510 ms、电流 507 mA、重试 2 次、电压 2.9 V、频率 90 kHz。核对 xjlo63：掩码 0x4D41，电流 47 mA，阈值 78 %，功率 271 mW，总线 DMA。
 
 ## 关联阅读（dsirnn）
 
-- R06 基础页：[r06-040-d06-boundary-ring-capacity.md](r06-040-d06-boundary-ring-capacity.md)
-- 同模块 R06 关联页（D06-new-084）：[r06-084-d06-flaky-temp-dir.md](r06-084-d06-flaky-temp-dir.md)
+- 基础页：[r06-040-d06-boundary-ring-capacity.md](r06-040-d06-boundary-ring-capacity.md)
+- 同模块关联页（D06-new-084）：[r06-084-d06-flaky-temp-dir.md](r06-084-d06-flaky-temp-dir.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dsirnn）
 
-复核 xjlo63：偏移 0xEF34，时钟 50 MHz，阈值 85 %，步长 37 KB。 示例 xjlo63：样本 62 份，掩码 0x86C0，步长 34 KB，时钟 37 MHz，功率 334 mW，超时 88 ms。 基线 xjlo63：重试 8 次；频率 325 kHz；时钟 202 MHz；样本 90 条；校验 0x923E；阈值 85 %。 示例 xjlo63：频率 504 kHz；电压 2.5 V；掩码 0xF8E4；校验 0xCA48；接口 DMA；样本 84 条。 提醒 xjlo63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·环形缓冲区容量 的测试审查与失败修复字符串编码」记录不符以官方最新页面为准。 核对 xjlo63：记录 D06-deepen-040 的主题为「边界值与等价类测试·环形缓冲区容量 的测试审查与失败修复字符串编码」，命令 pytest -q -k boundary 的退出码与原始输出需一并归档。
+复核 xjlo63：偏移 0xEF34，时钟 50 MHz，阈值 85 %，步长 37 KB。示例 xjlo63：样本 62 份，掩码 0x86C0，步长 34 KB，时钟 37 MHz，功率 334 mW，超时 88 ms。基线 xjlo63：重试 8 次；频率 325 kHz；时钟 202 MHz；样本 90 条；校验 0x923E；阈值 85 %。示例 xjlo63：频率 504 kHz；电压 2.5 V；掩码 0xF8E4；校验 0xCA48；接口 DMA；样本 84 条。提醒 xjlo63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·环形缓冲区容量的测试审查与失败修复字符串编码」记录不符以官方最新页面为准。核对 xjlo63：记录 D06-deepen-040 的主题为「边界值与等价类测试·环形缓冲区容量的测试审查与失败修复字符串编码」，命令 pytest -q -k boundary 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·Flash 分区边界的 AI 生成测试审查与失败修复——时间回绕](./r06-deepen-039-d06-boundary-flash-boundary.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·长度前缀分帧的 AI 生成测试审查与失败修复——先写实现](./r06-deepen-041-d06-tdd-frame-parser.md)

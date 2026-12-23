@@ -1,18 +1,16 @@
 ---
-title: "nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（nRF52840 Dongle · R03-002）"
-description: "nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（nRF52840 Dongle）"
+description: "nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf52"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（nRF52840 Dongle · R03-002）
+# nRF52 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（nRF52840 Dongle）
 
-> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,12 +42,12 @@ sources:
 3. **SPI 模式/CPOL/CPHA 不匹配错误｜典型错误与触发条件**：EasyDMA 缓冲位于不可访问 RAM 区域；NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **SPI 模式/CPOL/CPHA 不匹配错误｜状态与寄存器定位**：量产签核前复核 NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） 与 NRF_ERROR_BUSY（SPIM 传输未结束） 的状态/错误标志；SPIM_PSEL.SCK、SPIM_PSEL.MOSI 需回读；NRF_ERROR_INVALID_STATE（SPIM 未初始化）。
 5. **SPI 模式/CPOL/CPHA 不匹配错误｜电气与接线排查**：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；低功耗场景关闭未用外设时钟。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 模式/CPOL/CPHA 不匹配错误｜时钟/波特率/位定时查验**：SPIM_PSEL.MISO 与 nrfx_spim_abort() 相应的时钟源/分频/采样点按数据手册重算；NRF_ERROR_INVALID_STATE（SPIM 未初始化） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 模式/CPOL/CPHA 不匹配错误｜时钟/波特率/位定时查验**：SPIM_PSEL.MISO 与 nrfx_spim_abort 相应的时钟源/分频/采样点按数据手册重算；NRF_ERROR_INVALID_STATE（SPIM 未初始化） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 模式/CPOL/CPHA 不匹配错误｜中断/DMA/标志清除边界**：NRF_ERROR_BUSY（SPIM 传输未结束）；复核中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 模式/CPOL/CPHA 不匹配错误｜四类总线错误交叉区分**：同页还需区分 I2C：TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位；UART：NRF_ERROR_INVALID_PARAM（TX/RX 引脚或波特率非法）；CAN：NRF_ERROR_BUSY（SPIM 事务未结束就读结果）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 模式/CPOL/CPHA 不匹配错误｜定位命令与日志**：arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'；west --version；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI 模式/CPOL/CPHA 不匹配错误｜修复步骤（按顺序）**：先核实供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **SPI 模式/CPOL/CPHA 不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 EasyDMA 缓冲位于不可访问 RAM 区域 是否仍存在、west flash --runner nrfjprog 参数是否变化，并对比修改前后寄存器/波形。
+11. **SPI 模式/CPOL/CPHA 不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 EasyDMA 缓冲位于不可访问 RAM 区域是否仍存在、west flash --runner nrfjprog 参数是否变化，并对比修改前后寄存器/波形。
 12. **SPI 模式/CPOL/CPHA 不匹配错误｜来源与核验边界**：核验日期 2026-12-16；依据 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-002
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: SPI 模式/CPOL/CPHA 不匹配错误 | 适用: nRF52840 Dongle | SPIM + EasyDMA */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -82,68 +80,68 @@ void r03_spim_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 nRF52 的「SPI 模式/CPOL/CPHA 不匹配错误」，先在实板或仿真中测试 NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突），再对照 NRF_ERROR_BUSY（SPIM 传输未结束） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「SPI 模式/CPOL/CPHA 不匹配错误」，先在实板或仿真中测试 NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突），再对照 NRF_ERROR_BUSY（SPIM 传输未结束） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - EasyDMA 缓冲位于不可访问 RAM 区域。
 - NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突）。
 - NRF_ERROR_INVALID_STATE（SPIM 未初始化）。
-- 复现边界：R03-002 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI 模式/CPOL/CPHA 不匹配错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（nRF52840 Dongle）：围绕「SPI 模式/CPOL/CPHA 不匹配错误」在 NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） 上搭建最小复验，记录 `west --version` 的输出，并比对 `SPIM_EVENTS_ENDRX` 的读回值。
-- 任务 B：以 NRF_ERROR_BUSY（SPIM 传输未结束） 作交叉排查，对照 `SPIM_ENABLE` 与 `P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 NRF_ERROR_BUSY（SPIM 传输未结束） 作交叉排查，对照 `SPIM_ENABLE` 与 `P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | nRF52 | nRF52840 Dongle
+#  复核命令单 | nRF52 | nRF52840 Dongle
 # 主题: SPI 模式/CPOL/CPHA 不匹配错误 | 总线: SPI | 焦点: NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突）
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） | NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） / NRF_ERROR_BUSY（SPIM 传输未结束） 复用与电平核对 | R03-002-P566 |
-| 寄存器与标志 | SPIM_PSEL.CSN / SPIM_TXD.PTR | 示例地址 0x20；按 nRF52840 Product Specification v1.11 读回 | R03-002-R720 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T017 |
-| 错误注入与恢复 | EasyDMA 缓冲位于不可访问 RAM 区域 | 轮询超时 17 ms；清标志后重试并记录波形 | R03-002-E498 |
-| 复核命令与证据 | `west flash --runner nrfjprog` | nRF52840 Dongle；保留日志/抓包/寄存器读回 | R03-002-C651 |
+| 本页引脚组合 | P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） | NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） / NRF_ERROR_BUSY（SPIM 传输未结束） 复用与电平核对 | |
+| 寄存器与标志 | SPIM_PSEL.CSN / SPIM_TXD.PTR | 示例地址 0x20；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | EasyDMA 缓冲位于不可访问 RAM 区域 | 轮询超时 17 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west flash --runner nrfjprog` | nRF52840 Dongle；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例） → SPIM_PSEL.CSN → EasyDMA 缓冲位于不可访问 RAM 区域 → `west flash --runner nrfjprog`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-nrf52-spi-6318；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xCC 0x6E 0x41 0xAA` | SPI 命令/回读字节比对 | R03-002-V297 |
-| V2 | `0x9F 0xFE 0x05 0x50 0x01` | SPI 命令/回读字节比对 | R03-002-V214 |
-| V3 | `0x9F 0x5F 0x1D 0x63 0x97` | SPI 命令/回读字节比对 | R03-002-V979 |
-| V4 | `0x9F 0x38 0xFC 0xA0 0x8B` | SPI 命令/回读字节比对 | R03-002-V580 |
-| V5 | `0x9F 0xF6 0x55 0x23 0x19` | SPI 命令/回读字节比对 | R03-002-V549 |
-| V6 | `0x9F 0x26 0x69 0xDB 0xB5` | SPI 命令/回读字节比对 | R03-002-V638 |
-| V7 | `0x9F 0xB6 0x0D 0x13 0x03` | SPI 命令/回读字节比对 | R03-002-V618 |
-| V8 | `0x9F 0x53 0x29 0xA2 0x54` | SPI 命令/回读字节比对 | R03-002-V060 |
+| V1 | `0x9F 0xCC 0x6E 0x41 0xAA` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xFE 0x05 0x50 0x01` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x5F 0x1D 0x63 0x97` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x38 0xFC 0xA0 0x8B` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xF6 0x55 0x23 0x19` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x26 0x69 0xDB 0xB5` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xB6 0x0D 0x13 0x03` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x53 0x29 0xA2 0x54` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x20; SPEED=300000; BITRATE=250k; SAMPLE=79; TIMEOUT_MS=17
-echo 'R03-002 spi nrf52 475893'
+echo ' spi nrf52 475893'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-002 spi nrf52 475893'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-nrf52-error-003.md)
-- [上一轮同类速查表 R02](./r02-nrf52-error-002.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-error-003.md)
+- [上一轮同类速查表](./r02-nrf52-error-002.md)
+
+---
+
+**上一篇**：[nRF52 错误码速查表：I2C 电平/ESD 导致的随机错误（nRF52840-DK · R0](./r03-nrf52-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 错误码速查表：SPI 片选 CS 错误与 MODF（nRF52832-DK · R0](./r03-nrf52-error-003.md)

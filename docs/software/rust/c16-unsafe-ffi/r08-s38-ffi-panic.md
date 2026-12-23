@@ -1,18 +1,14 @@
 ---
-title: "C16 Unsafe 与 FFI r08-s38：调试案例：FFI 回调跨边界 panic"
-description: "C16 Unsafe 与 FFI r08-s38：调试案例：FFI 回调跨边界 panic：调试案例：FFI 回调跨边界 panic（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C16 Unsafe 与 FFI 调试案例：FFI 回调跨边界 panic"
+description: "C16 Unsafe 与 FFI r08-s38：调试案例：FFI 回调跨边界 panic：调试案例：FFI 回调跨边界 panic（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c16"
   - "main-section"
   - "topic/ffi"
   - "topic/error"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -29,7 +25,7 @@ sources:
   - "cbindgen 文档（github.com/mozilla/cbindgen，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C16 Unsafe 与 FFI r08-s38：调试案例：FFI 回调跨边界 panic
+# C16 Unsafe 与 FFI 调试案例：FFI 回调跨边界 panic
 
 > 「调试案例：FFI 回调跨边界 panic」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「调试案例：FFI 回调跨边界 panic」所属：C16 Unsafe 与 FFI｜类型：主章节｜节号：r08-s38｜主题：调试案例：FFI 回调跨边界 panic
 
@@ -65,7 +61,7 @@ verified_at: "2026-12-17"
 
 ### 要点 5：调试案例：FFI 回调跨边界 panic 的验收方法
 
-调试案例：FFI 回调跨边界 panic 的验收方法决定边界输入能否复用，可在「调试案例：FFI 回调跨边界 panic」中复核。「调试案例：FFI 回调跨边界 panic」用到的这条规则值得抄进笔记（核对「调试案例：FFI 回调跨边界 panic」）：`std::mem::offset_of` 宏 宏在编译期给出字段偏移（按「调试案例：FFI 回调跨边界 panic」核对），配合 `size_of` 与 `align_of` 可核对 repr(C) `FFI` 结构体布局。针对调试案例：FFI 回调跨边界 panic 的验收方法，从音频缓冲入手（参照「调试案例：FFI 回调跨边界 panic」），用边界条件验证，再标注硬件前提，这一点在「调试案例：FFI 回调跨边界 panic」中很关键。讨论调试案例：FFI 回调跨边界 panic 的验收方法，别漏寄存器地址（核对「调试案例：FFI 回调跨边界 panic」），也别漏字节序，并归档日志，这一点在「调试案例：FFI 回调跨边界 panic」中很关键。对调试案例：FFI 回调跨边界 panic 的验收方法，核对空输入（按「调试案例：FFI 回调跨边界 panic」核对），区分模型标签，再记录版本，可在「调试案例：FFI 回调跨边界 panic」中复核。处理「调试案例：FFI 回调跨边界 panic」，先确认模型输入，再验证回滚版本（参照「调试案例：FFI 回调跨边界 panic」），同时保存快照。处理「调试案例：FFI 回调跨边界 panic」，先确认宏展开，再验证配置来源（对应「调试案例：FFI 回调跨边界 panic」），同时限制并行度。
+调试案例：FFI 回调跨边界 panic 的验收方法决定边界输入能否复用，可在「调试案例：FFI 回调跨边界 panic」中复核。「调试案例：FFI 回调跨边界 panic」用到的这条规则值得抄进笔记（核对「调试案例：FFI 回调跨边界 panic」）：`std::mem::offset_of` 宏宏在编译期给出字段偏移（按「调试案例：FFI 回调跨边界 panic」核对），配合 `size_of` 与 `align_of` 可核对 repr(C) `FFI` 结构体布局。针对调试案例：FFI 回调跨边界 panic 的验收方法，从音频缓冲入手（参照「调试案例：FFI 回调跨边界 panic」），用边界条件验证，再标注硬件前提，这一点在「调试案例：FFI 回调跨边界 panic」中很关键。讨论调试案例：FFI 回调跨边界 panic 的验收方法，别漏寄存器地址（核对「调试案例：FFI 回调跨边界 panic」），也别漏字节序，并归档日志，这一点在「调试案例：FFI 回调跨边界 panic」中很关键。对调试案例：FFI 回调跨边界 panic 的验收方法，核对空输入（按「调试案例：FFI 回调跨边界 panic」核对），区分模型标签，再记录版本，可在「调试案例：FFI 回调跨边界 panic」中复核。处理「调试案例：FFI 回调跨边界 panic」，先确认模型输入，再验证回滚版本（参照「调试案例：FFI 回调跨边界 panic」），同时保存快照。处理「调试案例：FFI 回调跨边界 panic」，先确认宏展开，再验证配置来源（对应「调试案例：FFI 回调跨边界 panic」），同时限制并行度。
 
 ### 要点 6：调试案例：FFI 回调跨边界 panic 的版本差异
 
@@ -137,13 +133,13 @@ cargo test --all-targets 2>/dev/null || true
 
 ## 常见坑与编译错误定位
 
-1. 「调试案例：FFI 回调跨边界 panic」的实验若只测正常输入（核对「调试案例：FFI 回调跨边界 panic」），容易漏掉：FFI 结构体未（核对「调试案例：FFI 回调跨边界 panic」）使用 repr(C)，字段顺序或填充与（见「调试案例：FFI 回调跨边界 panic」） C 侧不一致 边界样例必须单独保留，可回到「调试案例：FFI 回调跨边界 panic」检查表。
+1. 「调试案例：FFI 回调跨边界 panic」的实验若只测正常输入（核对「调试案例：FFI 回调跨边界 panic」），容易漏掉：FFI 结构体未（核对「调试案例：FFI 回调跨边界 panic」）使用 repr(C)，字段顺序或填充与（见「调试案例：FFI 回调跨边界 panic」） C 侧不一致边界样例必须单独保留，可回到「调试案例：FFI 回调跨边界 panic」检查表。
 
-2. 「调试案例：FFI 回调跨边界 panic」的边界风险包括：edition 2024 未给（核对「调试案例：FFI 回调跨边界 panic」） extern 块加 unsafe 或遗漏（对应「调试案例：FFI 回调跨边界 panic」） unsafe 属性语法 在示例中刻意复现它有助于理解编译器反馈，在「调试案例：FFI 回调跨边界 panic」中需再次确认。
+2. 「调试案例：FFI 回调跨边界 panic」的边界风险包括：edition 2024 未给（核对「调试案例：FFI 回调跨边界 panic」） extern 块加 unsafe 或遗漏（对应「调试案例：FFI 回调跨边界 panic」） unsafe 属性语法在示例中刻意复现它有助于理解编译器反馈，在「调试案例：FFI 回调跨边界 panic」中需再次确认。
 
-3. 在处理「调试案例：FFI 回调跨边界 panic」时，请特别警惕：用 ManuallyDrop::take 或（核对「调试案例：FFI 回调跨边界 panic」） forget 后忘记释放资源（核对「调试案例：FFI 回调跨边界 panic」），或在 Drop 仍可能运行时重复释放 修改后重跑同一组命令确认现象消失，按「调试案例：FFI 回调跨边界 panic」的规则检查。
+3. 在处理「调试案例：FFI 回调跨边界 panic」时，请特别警惕：用 ManuallyDrop::take 或（核对「调试案例：FFI 回调跨边界 panic」） forget 后忘记释放资源（核对「调试案例：FFI 回调跨边界 panic」），或在 Drop 仍可能运行时重复释放修改后重跑同一组命令确认现象消失，按「调试案例：FFI 回调跨边界 panic」的规则检查。
 
-4. 在「调试案例：FFI 回调跨边界 panic」的评审中，出现：把 CString 临时值传入（对应「调试案例：FFI 回调跨边界 panic」） C 函数后立即释放，C 侧保存的指针变成悬垂指针 通常说明实现者没有核对类型签名或运行期前提，对「调试案例：FFI 回调跨边界 panic」示例同样成立。
+4. 在「调试案例：FFI 回调跨边界 panic」的评审中，出现：把 CString 临时值传入（对应「调试案例：FFI 回调跨边界 panic」） C 函数后立即释放，C 侧保存的指针变成悬垂指针通常说明实现者没有核对类型签名或运行期前提，对「调试案例：FFI 回调跨边界 panic」示例同样成立。
 
 测试调试案例：FFI 回调跨边界 panic 的常见坑，覆盖空输入，安全注释与核对符号，这一点在「调试案例：FFI 回调跨边界 panic」中很关键。
 
@@ -204,3 +200,7 @@ cargo test --all-targets 2>/dev/null || true
 
 
 **核验说明·调试案例：FFI 回调跨边界 panic**：实验记录见页首 sources（2026-12-17），「调试案例：FFI 回调跨边界 panic」命令按 rustc 1.85 与（核对「调试案例：FFI 回调跨边界 panic」） edition 2024（见「调试案例：FFI 回调跨边界 panic」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C16 Unsafe 与 FFI 调试案例：CString 临时值悬垂](./r08-s37-cstring.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C16 Unsafe 与 FFI 调试案例：MaybeUninit 部分初始化](./r08-s39-maybeuninit.md)

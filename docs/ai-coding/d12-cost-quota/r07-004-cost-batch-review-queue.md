@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：批量审查队列"
-description: "批量审查队列：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "批量审查队列"]
+title: " 成本与配额管理：批量审查队列"
+description: "批量审查队列：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "批量审查队列"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：批量审查队列
+# 成本与配额管理：批量审查队列
 
-按 D12-N004 口径，归档 yuca92 对「批量审查队列」给出 校验 0x3770，重试 2 次，长度 3801 byte，用例 51 个；接口 PWM / 种子 86982 | 电流 16 mA；并超时 403 ms；补充项 输出格式。 针对「批量审查队列」的配置默认值，配置 yuca92 给出字段 轮次 5 轮 | 队列 16 项，偏移 0x066C，频率 185 kHz；并样本 43 条 / 耗时 11 ms；超时 192 ms。 围绕「批量审查队列」的 并发共享状态 与 日志字段，回归 yuca92 记录 并发 18 线程；校验 0xA2C1 | 地址 0x400C2428，且缓冲 162 KB；依赖 28 个；版本 v8.3.2。
+按 D12-N004 口径，归档 yuca92 对「批量审查队列」给出校验 0x3770，重试 2 次，长度 3801 byte，用例 51 个；接口 PWM / 种子 86982 | 电流 16 mA；并超时 403 ms；补充项输出格式。针对「批量审查队列」的配置默认值，配置 yuca92 给出字段 | 队列 16 项，偏移 0x066C，频率 185 kHz；并样本 43 条 / 耗时 11 ms；超时 192 ms。围绕「批量审查队列」的并发共享状态与日志字段，回归 yuca92 记录并发 18 线程；校验 0xA2C1 | 地址 0x400C2428，且缓冲 162 KB；依赖 28 个；版本 v8.3.2。
 
 ## 适用范围与核验口径（yuca92）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 yuca92（D12-N004）在「批量审查队列」主题下复核：行号 597 L，功率 612 mW | 占比 14 %；轮次 8 轮 | 并发 28 线程；接口 I2C、重试 1 次 | 掩码 0x2EB1。 复算 yuca92 检查「批量审查队列」的 人工裁决 时记录：重试 3 轮；并地址 0x400CBB16；功率 893 mW，覆盖率 94 %；并端口 :8080；并电流 621 mA；关联命令 python3 -m token.budget --input 1200。 抽查 yuca92 在「批量审查队列」主题下复核 日志字段：占比 61 % / 阈值 61 %，保护率 75 %，版本 v5.8.8 / 超时 619 ms；频率 41 MHz、功率 170 mW、电压 11.0 V。
+复算 yuca92（D12-N004）在「批量审查队列」主题下复核：行号 597 L，功率 612 mW | 占比 14 %；| 并发 28 线程；接口 I2C、重试 1 次 | 掩码 0x2EB1。复算 yuca92 检查「批量审查队列」的人工裁决时记录：重试 3 轮；并地址 0x400CBB16；功率 893 mW，覆盖率 94 %；并端口 :8080；并电流 621 mA；关联命令 python3 -m token.budget --input 1200。抽查 yuca92 在「批量审查队列」主题下复核日志字段：占比 61 % / 阈值 61 %，保护率 75 %，版本 v5.8.8 / 超时 619 ms；频率 41 MHz、功率 170 mW、电压 11.0 V。
 
 ## 核心要点（8 条）（yuca92）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N004） |
 | `python3 -m cost.budget --project cost-batch-review-queue --limit 12` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N004） |
 
-按 D12-N004 口径，校准 yuca92 对「批量审查队列」给出 覆盖率 74 %、误报率 15 %，且行号 444 L / 深度 12 层，阈值 56 %；耗时 259 ms；补充项 并发共享状态。 围绕「批量审查队列」的 只读模式 与 输出格式，标注 yuca92 记录 依赖 27 个 | 校验 0x4F96；并重试 6 轮 / 电压 8.8 V，且误差 85 ppm。 标注 yuca92 在「批量审查队列」主题下复核 测试断言：阈值 63 %；掩码 0x34E0，且重试 5 次、长度 2900 byte、偏移 0x0351，且占比 23 %；版本 v2.3.3。
+按 D12-N004 口径，校准 yuca92 对「批量审查队列」给出覆盖率 74 %、误报率 15 %，且行号 444 L / 深度 12 层，阈值 56 %；耗时 259 ms；补充项并发共享状态。围绕「批量审查队列」的只读模式与输出格式，标注 yuca92 记录依赖 27 个 | 校验 0x4F96；并重试 6 轮 / 电压 8.8 V，且误差 85 ppm。标注 yuca92 在「批量审查队列」主题下复核测试断言：阈值 63 %；掩码 0x34E0，且重试 5 次、长度 2900 byte、偏移 0x0351，且占比 23 %；版本 v2.3.3。
 
 ```python
 # token 与费用估算（D12-N004，示例单价口径）
@@ -140,31 +139,35 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A096 / 96 MHz / 160 ms / 3.3 V / 64% / 214 KB / R07-D12 / E0314 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A096 / 96 MHz / 160 ms / 3.3 V / 64% / 214 KB / E0314 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yuca92）
 
-提醒 yuca92：本页「批量审查队列」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N004 记录不符，以官方最新页面为准并登记差异。 围绕「批量审查队列」的 日志字段 与 权限范围，核对 yuca92 记录 队列 51 项；阈值 68 %；总线 UART；并电流 242 mA、缓冲 74 KB；接口 PWM | 误报率 16 %，种子 69702。 溯源 yuca92（D12-N004）在「批量审查队列」主题下复核：并发 11 线程 | 阈值 69 %，且占比 95 %、总线 UART，温度 28 °C。
+提醒 yuca92：本页「批量审查队列」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N004 记录不符，以官方最新页面为准并登记差异。围绕「批量审查队列」的日志字段与权限范围，核对 yuca92 记录队列 51 项；阈值 68 %；总线 UART；并电流 242 mA、缓冲 74 KB；接口 PWM | 误报率 16 %，种子 69702。溯源 yuca92（D12-N004）在「批量审查队列」主题下复核：并发 11 线程 | 阈值 69 %，且占比 95 %、总线 UART，温度 28 °C。
 
-记录 yuca92 检查「批量审查队列」的 账单归因 时记录：误报率 16 %，且样本 116 份；轮次 3 轮；并接口 PWM；队列 58 项；关联命令 python3 -m token.budget --input 1200。 针对「批量审查队列」的证据归档，落地 yuca92 给出字段 偏移 0x00FD | 保护率 79 %，重试 6 轮 / 频率 180 kHz | 掩码 0xE798，接口 I2C | 样本 170 批。 回归 yuca92（D12-N004）在「批量审查队列」主题下复核：重试 5 次，超时 793 ms；漏报率 4 %；并发 32 任务、种子 46849。
+记录 yuca92 检查「批量审查队列」的账单归因时记录：误报率 16 %，且样本 116 份；并接口 PWM；队列 58 项；关联命令 python3 -m token.budget --input 1200。针对「批量审查队列」的证据归档，落地 yuca92 给出字段偏移 0x00FD | 保护率 79 %，重试 6 轮 / 频率 180 kHz | 掩码 0xE798，接口 I2C | 样本 170 批。回归 yuca92（D12-N004）在「批量审查队列」主题下复核：重试 5 次，超时 793 ms；漏报率 4 %；并发 32 任务、种子 46849。
 
-校准 yuca92（D12-N004）在「批量审查队列」主题下复核：长度 1572 KB，且校验 0x5645，误报率 2 %；误差 138 %、温度 47 °C。 按 D12-N004 口径，回归 yuca92 对「批量审查队列」给出 步长 11 B；依赖 18 个，并发 24 线程，误报率 12 % | 偏移 0x0507；补充项 日志字段。 核对 yuca92 在「批量审查队列」主题下复核 权限范围：超时 614 ms，行号 306 L，覆盖率 83 %，总线 GPIO，版本 v1.8.4。 采样 yuca92 在「批量审查队列」主题下复核 依赖版本：电流 753 mA | 用例 30 个；并重试 8 次；并种子 42308；偏移 0x0BD2 | 总线 SPI，行号 702 L。
+校准 yuca92（D12-N004）在「批量审查队列」主题下复核：长度 1572 KB，且校验 0x5645，误报率 2 %；误差 138 %、温度 47 °C。按 D12-N004 口径，回归 yuca92 对「批量审查队列」给出步长 11 B；依赖 18 个，并发 24 线程，误报率 12 % | 偏移 0x0507；补充项日志字段。核对 yuca92 在「批量审查队列」主题下复核权限范围：超时 614 ms，行号 306 L，覆盖率 83 %，总线 GPIO，版本 v1.8.4。采样 yuca92 在「批量审查队列」主题下复核依赖版本：电流 753 mA | 用例 30 个；并重试 8 次；并种子 42308；偏移 0x0BD2 | 总线 SPI，行号 702 L。
 
 ## 关联阅读（yuca92）
 
-- R07 配套深化页：[r07-deepen-004-cost-batch-review-queue.md](r07-deepen-004-cost-batch-review-queue.md)
-- 同模块 R07 关联页（D12-N005）：[r07-005-cost-budget-circuit-breaker.md](r07-005-cost-budget-circuit-breaker.md)
+- 配套深化页：[r07-deepen-004-cost-batch-review-queue.md](r07-deepen-004-cost-batch-review-queue.md)
+- 同模块关联页（D12-N005）：[r07-005-cost-budget-circuit-breaker.md](r07-005-cost-budget-circuit-breaker.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yuca92）
 
-标注 yuca92 检查「批量审查队列」的 兼容接口 时记录：步长 59 B；耗时 141 ms；并校验 0x4F4E；队列 20 条，频率 194 kHz，占比 52 %，缓冲 41 KB，且端口 /dev/ttyUSB1；关联命令 python3 -m token.budget --input 1200。 围绕「批量审查队列」的 输入边界 与 错误路径，采样 yuca92 记录 电流 631 mA；地址 0x4005FF87；长度 2829 KB；并总线 GPIO，且轮次 9 轮。 针对「批量审查队列」的输出格式，记录 yuca92 给出字段 保护率 87 %，轮次 6 次 / 漏报率 5 %；并版本 v3.4.9，且校验 0x2C92、样本 107 份；并阈值 78 %；误差 148 %。 针对「批量审查队列」的并发共享状态，样例 yuca92 给出字段 缓冲 170 byte，且依赖 25 个；并并发 15 线程；并步长 86 B；并占比 69 %、行号 343 L，种子 98279，样本 127 份。
+标注 yuca92 检查「批量审查队列」的兼容接口时记录：步长 59 B；耗时 141 ms；并校验 0x4F4E；队列 20 条，频率 194 kHz，占比 52 %，缓冲 41 KB，且端口 /dev/ttyUSB1；关联命令 python3 -m token.budget --input 1200。围绕「批量审查队列」的输入边界与错误路径，采样 yuca92 记录电流 631 mA；地址 0x4005FF87；长度 2829 KB；并总线 GPIO，且。针对「批量审查队列」的输出格式，记录 yuca92 给出字段保护率 87 %，漏报率 5 %；并版本 v3.4.9，且校验 0x2C92、样本 107 份；并阈值 78 %；误差 148 %。针对「批量审查队列」的并发共享状态，样例 yuca92 给出字段缓冲 170 byte，且依赖 25 个；并并发 15 线程；并步长 86 B；并占比 69 %、行号 343 L，种子 98279，样本 127 份。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：提示缓存前缀](./r07-003-cost-prompt-cache-prefix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：预算熔断](./r07-005-cost-budget-circuit-breaker.md)

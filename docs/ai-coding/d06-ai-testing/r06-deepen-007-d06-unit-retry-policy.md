@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·重试策略 的 AI 生成测试审查与失败修复——私有方法耦合"
-description: "单元测试生成·重试策略 的测试审查与失败修复（私有方法耦合）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·重试策略的 AI 生成测试审查与失败修复——私有方法耦合"
+description: "单元测试生成·重试策略的测试审查与失败修复（私有方法耦合）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-007-d06-unit-retry-policy.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·重试策略 的 AI 生成测试审查与失败修复——私有方法耦合
+# 单元测试生成·重试策略的 AI 生成测试审查与失败修复——私有方法耦合
 
-验收 dggw62：超时 304 ms、频率 180 kHz、接口 GPIO、样本 22 份、偏移 0xA051。 验收 dggw62：电流 193 mA、阈值 78 %、温度 43 °C、时钟 11 MHz、样本 67 条；主题 单元测试生成·重试策略 的测试审查与失败修复私有方法耦合。 核对 dggw62：时钟 149 MHz，总线 ADC，阈值 71 %，校验 0x70BF，掩码 0xACC1，步长 5 KB。
+验收 dggw62：超时 304 ms、频率 180 kHz、接口 GPIO、样本 22 份、偏移 0xA051。验收 dggw62：电流 193 mA、阈值 78 %、温度 43 °C、时钟 11 MHz、样本 67 条；主题单元测试生成·重试策略的测试审查与失败修复私有方法耦合。核对 dggw62：时钟 149 MHz，总线 ADC，阈值 71 %，校验 0x70BF，掩码 0xACC1，步长 5 KB。
 
 ## 适用范围与核验口径（zrvibu）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 dggw62：偏移 0x5B60；样本 57 组；时钟 240 MHz；温度 61 °C；掩码 0xACC1；校验 0xD905。 跟踪 dggw62：掩码 0x2EC5；校验 0x8234；偏移 0xBBE1；阈值 70 %；步长 41 B。 归档 dggw62：电流 891 mA，阈值 88 %，电压 2.8 V，步长 57 B，功率 595 mW，接口 ADC。
+样例 dggw62：偏移 0x5B60；样本 57 组；时钟 240 MHz；温度 61 °C；掩码 0xACC1；校验 0xD905。跟踪 dggw62：掩码 0x2EC5；校验 0x8234；偏移 0xBBE1；阈值 70 %；步长 41 B。归档 dggw62：电流 891 mA，阈值 88 %，电压 2.8 V，步长 57 B，功率 595 mW，接口 ADC。
 
 ## 核心要点（8 条）（zrvibu）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-007） |
 | `pytest -q -k retry_policy --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-007） |
 
-示例 dggw62：偏移 0x5B60；时钟 199 MHz；阈值 55 %；步长 33 B；功率 65 mW；掩码 0x7BE3。 跟踪 dggw62：步长 35 B；偏移 0xEBB7；超时 485 ms；样本 94 条；电压 2.7 V。 基线 dggw62：时钟 132 MHz，校验 0x8234，总线 CAN，电压 3.5 V。
+示例 dggw62：偏移 0x5B60；时钟 199 MHz；阈值 55 %；步长 33 B；功率 65 mW；掩码 0x7BE3。跟踪 dggw62：步长 35 B；偏移 0xEBB7；超时 485 ms；样本 94 条；电压 2.7 V。基线 dggw62：时钟 132 MHz，校验 0x8234，总线 CAN，电压 3.5 V。
 
 ```python
 # AI 生成测试审查与修复（重试策略，问题：私有方法耦合）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=63%, record=D06-deepen-007"
 
 ## 可核验事实清单（10 条）（zrvibu）
 
-- **事实 1：** 记录 D06-deepen-007：重试策略 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ceedling test:all`（0x07B5 / 52 ms / 2.4 V / GPIO / E0160 / 核验日期：2026-12-17）（D06-deepen-007）
+- **事实 1：** 记录 D06-deepen-007：重试策略使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ceedling test:all`（0x07B5 / 52 ms / 2.4 V / GPIO / E0160 / 核验日期：2026-12-17）（D06-deepen-007）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「重试策略」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A01 / 65 ms / 2.5 V / I2C / E0163 / 核验日期：2026-12-17）（D06-deepen-007）
 - **事实 3：** 失败模式：AI 生成测试出现「私有方法耦合」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0BB7 / 78 ms / 2.6 V / CAN / E0166 / 核验日期：2026-12-17）（D06-deepen-007）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0643 / 91 ms / 2.7 V / SPI / E0169 / 核验日期：2026-12-17）（D06-deepen-007）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=63%, record=D06-deepen-007"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C02E / 112 MHz / 56 ms / 3.1 V / 85% / 110 KB / R06-D06 / E0825 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C02E / 112 MHz / 56 ms / 3.1 V / 85% / 110 KB / E0825 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zrvibu）
 
-口径 dggw62：频率 631 kHz，掩码 0x2AB4，校验 0xDD3F，样本 42 组，温度 76 °C，总线 GPIO。 验收 dggw62：掩码 0x2EC5、总线 CAN、偏移 0xBBE1、功率 691 mW、时钟 228 MHz、样本 26 份。 记录 dggw62：接口 CAN，偏移 0xEBB7，样本 49 组，时钟 178 MHz，功率 639 mW；命令 ceedling test:all。
+口径 dggw62：频率 631 kHz，掩码 0x2AB4，校验 0xDD3F，样本 42 组，温度 76 °C，总线 GPIO。验收 dggw62：掩码 0x2EC5、总线 CAN、偏移 0xBBE1、功率 691 mW、时钟 228 MHz、样本 26 份。记录 dggw62：接口 CAN，偏移 0xEBB7，样本 49 组，时钟 178 MHz，功率 639 mW；命令 ceedling test:all。
 
-核对 dggw62：功率 263 mW；重试 3 次；掩码 0x922D；接口 ADC；电压 2.7 V。 核对 dggw62：掩码 0x2EC5，重试 8 轮，总线 DMA，温度 90 °C，阈值 56 %，校验 0xD905。 核对 dggw62：超时 235 ms、电流 247 mA、校验 0xDD3F、重试 2 轮、总线 SPI。
+核对 dggw62：功率 263 mW；重试 3 次；掩码 0x922D；接口 ADC；电压 2.7 V。核对 dggw62：掩码 0x2EC5，重试 8 轮，总线 DMA，温度 90 °C，阈值 56 %，校验 0xD905。核对 dggw62：超时 235 ms、电流 247 mA、校验 0xDD3F、重试 2 轮、总线 SPI。
 
-核对 dggw62：样本 68 条，电压 2.0 V，时钟 78 MHz，超时 242 ms。 对照 dggw62：超时 338 ms，重试 2 轮，功率 108 mW，总线 CAN，步长 27 KB，电压 3.2 V。 验收 dggw62：步长 40 KB；重试 5 次；掩码 0x922D；电压 3.5 V。 对照 dggw62：偏移 0x5B60，总线 I2C，阈值 70 %，功率 653 mW，频率 323 kHz，电压 3.0 V。 示例 dggw62：电压 3.3 V；时钟 155 MHz；温度 72 °C；偏移 0x4768；步长 5 KB。
+核对 dggw62：样本 68 条，电压 2.0 V，时钟 78 MHz，超时 242 ms。对照 dggw62：超时 338 ms，重试 2 轮，功率 108 mW，总线 CAN，步长 27 KB，电压 3.2 V。验收 dggw62：步长 40 KB；重试 5 次；掩码 0x922D；电压 3.5 V。对照 dggw62：偏移 0x5B60，总线 I2C，阈值 70 %，功率 653 mW，频率 323 kHz，电压 3.0 V。示例 dggw62：电压 3.3 V；时钟 155 MHz；温度 72 °C；偏移 0x4768；步长 5 KB。
 
 ## 关联阅读（zrvibu）
 
-- R06 基础页：[r06-007-d06-unit-retry-policy.md](r06-007-d06-unit-retry-policy.md)
-- 同模块 R06 关联页（D06-new-047）：[r06-047-d06-tdd-retry-timer.md](r06-047-d06-tdd-retry-timer.md)
+- 基础页：[r06-007-d06-unit-retry-policy.md](r06-007-d06-unit-retry-policy.md)
+- 同模块关联页（D06-new-047）：[r06-047-d06-tdd-retry-timer.md](r06-047-d06-tdd-retry-timer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zrvibu）
 
-跟踪 dggw62：超时 230 ms，电流 825 mA，总线 UART，重试 2 轮。 复核 dggw62：步长 17 B、重试 6 次、时钟 71 MHz、温度 19 °C、电压 2.8 V。 跟踪 dggw62：样本 63 份、重试 2 轮、总线 DMA、电流 859 mA、阈值 76 %、频率 643 kHz。 验收 dggw62：掩码 0x2EC5；电压 2.9 V；时钟 122 MHz；重试 3 轮。 提醒 dggw62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·重试策略 的测试审查与失败修复私有方法耦合」记录不符以官方最新页面为准。 核对 dggw62：记录 D06-deepen-007 的主题为「单元测试生成·重试策略 的测试审查与失败修复私有方法耦合」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+跟踪 dggw62：超时 230 ms，电流 825 mA，总线 UART，重试 2 轮。复核 dggw62：步长 17 B、重试 6 次、时钟 71 MHz、温度 19 °C、电压 2.8 V。跟踪 dggw62：样本 63 份、重试 2 轮、总线 DMA、电流 859 mA、阈值 76 %、频率 643 kHz。验收 dggw62：掩码 0x2EC5；电压 2.9 V；时钟 122 MHz；重试 3 轮。提醒 dggw62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·重试策略的测试审查与失败修复私有方法耦合」记录不符以官方最新页面为准。核对 dggw62：记录 D06-deepen-007 的主题为「单元测试生成·重试策略的测试审查与失败修复私有方法耦合」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·设备上报校验器的 AI 生成测试审查与失败修复——夹具共享](./r06-deepen-006-d06-unit-json-validator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·8 位校验和的 AI 生成测试审查与失败修复——测试逻辑分支](./r06-deepen-008-d06-unit-checksum8.md)

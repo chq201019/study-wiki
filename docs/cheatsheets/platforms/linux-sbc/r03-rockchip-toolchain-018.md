@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 工具链命令速查表：SPI 设备树/spidev 测试命令（RK3588（Rock 5B / Orange Pi 5） · R03-018）"
-description: "RK3568/RK3566/RK3588 工具链命令速查表：SPI 设备树/spidev 测试命令；适用 RK3588（Rock 5B / Orange Pi 5） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 工具链命令速查表：SPI 设备树/spidev 测试命令（RK3588（Rock 5B / Orange Pi 5））"
+description: "RK3568/RK3566/RK3588 工具链命令速查表：SPI 设备树/spidev 测试命令；适用 RK3588（Rock 5B / Orange Pi 5） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/rockchip"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rockchip"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3588（Rock 5B / Orange Pi 5） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 工具链命令速查表：SPI 设备树/spidev 测试命令（RK3588（Rock 5B / Orange Pi 5） · R03-018）
+# RK3568/RK3566/RK3588 工具链命令速查表：SPI 设备树/spidev 测试命令（RK3588（Rock 5B / Orange Pi 5））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588（Rock 5B / Orange Pi 5））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-018
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588（Rock 5B / Orange Pi 5））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -50,22 +48,22 @@ sources:
 9. **SPI 设备树/spidev 测试命令｜四类总线命令交叉排查**：同页还需复核 I2C：ls /sys/class/pwm/；UART：gpiodetect；CAN：gpioinfo；切换总线时核实引脚复用、时钟与电源域无冲突。
 10. **SPI 设备树/spidev 测试命令｜批量复现与回归**：把 gpioinfo 与设置版本写入脚本/CI，保存 ls /sys/class/pwm/ 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI 设备树/spidev 测试命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
-12. **SPI 设备树/spidev 测试命令｜来源与核验**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档 与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+12. **SPI 设备树/spidev 测试命令｜来源与核验**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 设备树/spidev 测试命令） | `ls /sys/class/pwm/` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R03-018 焦点: SPI TFT（spidev + GPIO DC/RST）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 设备树/spidev 测试命令） | `gpiodetect` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R03-018 焦点: spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 设备树/spidev 测试命令） | `gpioinfo` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R03-018 焦点: SPI NOR Flash 占用引脚不得外接；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 设备树/spidev 测试命令） | `gpioget -c gpiochip0 42` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R03-018 焦点: SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 设备树/spidev 测试命令） | `gpioset -c gpiochip0 42=1` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R03-018 焦点: SPI TFT（spidev + GPIO DC/RST）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 设备树/spidev 测试命令） | `ls /sys/class/pwm/` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: SPI TFT（spidev + GPIO DC/RST）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 设备树/spidev 测试命令） | `gpiodetect` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 设备树/spidev 测试命令） | `gpioinfo` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: SPI NOR Flash 占用引脚不得外接；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 设备树/spidev 测试命令） | `gpioget -c gpiochip0 42` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 设备树/spidev 测试命令） | `gpioset -c gpiochip0 42=1` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: SPI TFT（spidev + GPIO DC/RST）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-018 · RK3568/RK3566/RK3588 · SPI 工具链 | 核验日期 2026-12-16
+#  · RK3568/RK3566/RK3588 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x
 dmesg | grep -i pinctrl
 gpiodetect
@@ -73,73 +71,73 @@ gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
 gpiomon -c gpiochip0 42
-echo 'verify R03-018 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-围绕 RK3568/RK3566/RK3588 的「SPI 设备树/spidev 测试命令」，先在实板或仿真中测试 ls /sys/class/pwm/，再对照 gpioinfo 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-018 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RK3568/RK3566/RK3588 的「SPI 设备树/spidev 测试命令」，先在实板或仿真中测试 ls /sys/class/pwm/，再对照 gpioinfo 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - mainline 与 BSP 设备树 SPI 节点命名/引脚不一致。
 - /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用）。
 - SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）。
-- 复现边界：R03-018 的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「SPI 设备树/spidev 测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-018）
+## 总线实作任务单
 
 - 任务 A（RK3588（Rock 5B / Orange Pi 5））：围绕「SPI 设备树/spidev 测试命令」在 ls /sys/class/pwm/ 上搭建最小复验，记录 `gpiodetect` 的输出，并查验 `DT spi 节点` 的读回值。
-- 任务 B：以 gpioinfo 作交叉比对，对照 `pinctrl spi 复用` 与 `spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT` 比对波形、电平与状态标志，记录 R03-018 实测数据。
+- 任务 B：以 gpioinfo 作交叉比对，对照 `pinctrl spi 复用` 与 `spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 42` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RK3588（Rock 5B / Orange Pi 5）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-018｜核验人/日期：______。
+- 验收记录：型号 RK3588（Rock 5B / Orange Pi 5）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-018 复核命令单 | RK3568/RK3566/RK3588 | RK3588（Rock 5B / Orange Pi 5）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3588（Rock 5B / Orange Pi 5）
 # 主题: SPI 设备树/spidev 测试命令 | 总线: SPI | 焦点: ls /sys/class/pwm/
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
-echo 'verify R03-018 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） | ls /sys/class/pwm/ / gpioinfo 复用与电平核对 | R03-018-P610 |
-| 寄存器与标志 | spi-core / pinctrl spi 复用 | 示例地址 0x57；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-018-R678 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-018-T325 |
-| 错误注入与恢复 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 轮询超时 5 ms；清标志后重试并记录波形 | R03-018-E021 |
-| 复核命令与证据 | `gpioget -c gpiochip0 42` | RK3588（Rock 5B / Orange Pi 5）；保留日志/抓包/寄存器读回 | R03-018-C027 |
+| 本页引脚组合 | spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） | ls /sys/class/pwm / gpioinfo 复用与电平核对 | |
+| 寄存器与标志 | spi-core / pinctrl spi 复用 | 示例地址 0x57；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 轮询超时 5 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioget -c gpiochip0 42` | RK3588（Rock 5B / Orange Pi 5）；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT → spi-core → /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） → `gpioget -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-018-rockchip-spi-1024；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x05 0x92 0x9A 0xD1` | SPI 命令/回读字节比对 | R03-018-V089 |
-| V2 | `0x9F 0xCB 0x8C 0xEB 0x7C` | SPI 命令/回读字节比对 | R03-018-V924 |
-| V3 | `0x9F 0xFA 0xFA 0x0B 0xF2` | SPI 命令/回读字节比对 | R03-018-V672 |
-| V4 | `0x9F 0xE9 0x53 0x6F 0x7A` | SPI 命令/回读字节比对 | R03-018-V840 |
-| V5 | `0x9F 0x1D 0xB0 0x4C 0x13` | SPI 命令/回读字节比对 | R03-018-V894 |
-| V6 | `0x9F 0x10 0xE7 0x6B 0xF0` | SPI 命令/回读字节比对 | R03-018-V005 |
-| V7 | `0x9F 0x9E 0xA2 0x06 0x28` | SPI 命令/回读字节比对 | R03-018-V416 |
-| V8 | `0x9F 0x7E 0x7B 0xCC 0x20` | SPI 命令/回读字节比对 | R03-018-V675 |
+| V1 | `0x9F 0x05 0x92 0x9A 0xD1` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xCB 0x8C 0xEB 0x7C` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xFA 0xFA 0x0B 0xF2` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xE9 0x53 0x6F 0x7A` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x1D 0xB0 0x4C 0x13` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x10 0xE7 0x6B 0xF0` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x9E 0xA2 0x06 0x28` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x7E 0x7B 0xCC 0x20` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-018 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x57; SPEED=300000; BITRATE=250k; SAMPLE=82; TIMEOUT_MS=5
-echo 'R03-018 spi rockchip 860630'
+echo ' spi rockchip 860630'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-018 spi rockchip 860630'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-rockchip-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-rockchip-toolchain-018.md)
+- [相关速查表：（同系列同表型）](./r03-rockchip-toolchain-001.md)
+- [上一轮同类速查表](./r02-rockchip-toolchain-018.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 工具链命令速查表：SPI DMA 吞吐测试与性能命令（](./r03-rockchip-toolchain-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 模块接线速查表：UART 隔离串口与浪涌保护（RK35](./r03-rockchip-wiring-001.md)

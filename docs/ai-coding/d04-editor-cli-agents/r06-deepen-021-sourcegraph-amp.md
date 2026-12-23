@@ -1,12 +1,10 @@
 ---
 title: "深化：Sourcegraph Amp 的非交互批量、权限回退与审计核验"
-description: "Sourcegraph Amp 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "sourcegraph-amp", "deepen"]
+description: "Sourcegraph Amp 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-021-sourcegraph-amp.md"
 fact_card: true
 official_page: "https://ampcode.com/manual"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Sourcegraph Amp 的非交互批量、权限回退与审计核验
+# Sourcegraph Amp 的非交互批量、权限回退与审计核验
 
-复核 lvjp70：总线 SPI；接口 ADC；超时 576 ms；偏移 0xC08F；步长 49 B。 口径 lvjp70：掩码 0x8D25，功率 865 mW，时钟 50 MHz，超时 205 ms，偏移 0xFC7E，校验 0xEA26；主题 Sourcegraph Amp 的非交互批量、权限回退与审计核验。 记录 lvjp70：校验 0x7320、偏移 0x7485、接口 SPI、时钟 128 MHz、频率 389 kHz、掩码 0xC83A。
+复核 lvjp70：总线 SPI；接口 ADC；超时 576 ms；偏移 0xC08F；步长 49 B。口径 lvjp70：掩码 0x8D25，功率 865 mW，时钟 50 MHz，超时 205 ms，偏移 0xFC7E，校验 0xEA26；主题 Sourcegraph Amp 的非交互批量、权限回退与审计核验。记录 lvjp70：校验 0x7320、偏移 0x7485、接口 SPI、时钟 128 MHz、频率 389 kHz、掩码 0xC83A。
 
 ## 适用范围与核验口径（zcfidu）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 lvjp70：总线 SPI、重试 2 次、频率 154 kHz、偏移 0xC08F。 验收 lvjp70：温度 56 °C；时钟 211 MHz；超时 201 ms；电压 2.5 V；校验 0xFF59。 归档 lvjp70：时钟 111 MHz；接口 UART；样本 65 份；掩码 0x5217；校验 0xFF59。
+样例 lvjp70：总线 SPI、重试 2 次、频率 154 kHz、偏移 0xC08F。验收 lvjp70：温度 56 °C；时钟 211 MHz；超时 201 ms；电压 2.5 V；校验 0xFF59。归档 lvjp70：时钟 111 MHz；接口 UART；样本 65 份；掩码 0x5217；校验 0xFF59。
 
 ## 核心要点（8 条）（zcfidu）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（PWM / 71 ms / 核验日期：2026-12-17）（D04-deepen-021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（PWM / 71 ms / 核验日期：2026-12-17）（D04-deepen-021）
 2. 非交互调用可用于 CI 与批量修复：`amp run --non-interactive --timeout 97`，需设置最大轮数与超时避免失控（ADC / 78 ms / 核验日期：2026-12-17）（D04-deepen-021）
 3. 配置文件位置为 amp 配置，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 85 ms / 核验日期：2026-12-17）（D04-deepen-021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 92 ms / 核验日期：2026-12-17）（D04-deepen-021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（SPI / 99 ms / 核验日期：2026-12-17）（D04-deepen-021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 106 ms / 核验日期：2026-12-17）（D04-deepen-021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（SPI / 99 ms / 核验日期：2026-12-17）（D04-deepen-021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 106 ms / 核验日期：2026-12-17）（D04-deepen-021）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（DMA / 113 ms / 核验日期：2026-12-17）（D04-deepen-021）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（DMA / 120 ms / 核验日期：2026-12-17）（D04-deepen-021）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-021） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-021） |
 
-配置 lvjp70：掩码 0x8D25，阈值 66 %，超时 56 ms，功率 60 mW。 配置 lvjp70：校验 0x7320，重试 8 次，偏移 0x2946，频率 95 kHz。 示例 lvjp70：频率 675 kHz；总线 PWM；接口 UART；步长 30 B；电压 2.9 V；时钟 123 MHz。
+配置 lvjp70：掩码 0x8D25，阈值 66 %，超时 56 ms，功率 60 mW。配置 lvjp70：校验 0x7320，重试 8 次，偏移 0x2946，频率 95 kHz。示例 lvjp70：频率 675 kHz；总线 PWM；接口 UART；步长 30 B；电压 2.9 V；时钟 123 MHz。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D04-deepen-021）
@@ -123,7 +121,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（zcfidu）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D04-deepen-021）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D04-deepen-021）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D04-deepen-021）
 - [ ] 已确认非交互命令 `amp run --non-interactive --timeout 97` 的最大轮数与超时设置（D04-deepen-021）
 - [ ] 已在只读沙箱中运行 `amp --version` 并保存退出码（D04-deepen-021）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D04-deepen-021）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0E0 / 96 MHz / 234 ms / 3.3 V / 72% / 288 KB / R06-D04 / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0E0 / 96 MHz / 234 ms / 3.3 V / 72% / 288 KB / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zcfidu）
 
-记录 lvjp70：电压 2.8 V；校验 0x97E5；偏移 0x2946；温度 80 °C；步长 18 KB。 验收 lvjp70：电压 3.0 V；总线 PWM；校验 0x1FDD；时钟 76 MHz。 口径 lvjp70：功率 79 mW，重试 3 次，步长 34 B，时钟 240 MHz；命令 amp --version。
+记录 lvjp70：电压 2.8 V；校验 0x97E5；偏移 0x2946；温度 80 °C；步长 18 KB。验收 lvjp70：电压 3.0 V；总线 PWM；校验 0x1FDD；时钟 76 MHz。口径 lvjp70：功率 79 mW，重试 3 次，步长 34 B，时钟 240 MHz；命令 amp --version。
 
-验收 lvjp70：接口 PWM；频率 597 kHz；样本 60 组；时钟 126 MHz；偏移 0xFC7E。 验收 lvjp70：频率 86 kHz，时钟 142 MHz，重试 5 轮，温度 66 °C，超时 577 ms。 归档 lvjp70：接口 ADC，时钟 122 MHz，校验 0x1FDD，温度 93 °C，频率 341 kHz。
+验收 lvjp70：接口 PWM；频率 597 kHz；样本 60 组；时钟 126 MHz；偏移 0xFC7E。验收 lvjp70：频率 86 kHz，时钟 142 MHz，重试 5 轮，温度 66 °C，超时 577 ms。归档 lvjp70：接口 ADC，时钟 122 MHz，校验 0x1FDD，温度 93 °C，频率 341 kHz。
 
-归档 lvjp70：电压 3.0 V；偏移 0x7485；接口 UART；步长 36 KB；频率 351 kHz；总线 ADC。 跟踪 lvjp70：重试 3 轮；电流 354 mA；超时 477 ms；掩码 0x5217。 样例 lvjp70：频率 331 kHz，阈值 65 %，偏移 0x2946，重试 5 次。 复核 lvjp70：校验 0x7320，阈值 75 %，偏移 0x2946，超时 522 ms，步长 47 KB。 跟踪 lvjp70：时钟 188 MHz，总线 GPIO，超时 339 ms，功率 671 mW。
+归档 lvjp70：电压 3.0 V；偏移 0x7485；接口 UART；步长 36 KB；频率 351 kHz；总线 ADC。跟踪 lvjp70：重试 3 轮；电流 354 mA；超时 477 ms；掩码 0x5217。样例 lvjp70：频率 331 kHz，阈值 65 %，偏移 0x2946，重试 5 次。复核 lvjp70：校验 0x7320，阈值 75 %，偏移 0x2946，超时 522 ms，步长 47 KB。跟踪 lvjp70：时钟 188 MHz，总线 GPIO，超时 339 ms，功率 671 mW。
 
 ## 关联阅读（zcfidu）
 
-- R06 基础页：[r06-021-sourcegraph-amp.md](r06-021-sourcegraph-amp.md)
-- 同模块 R06 关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
+- 基础页：[r06-021-sourcegraph-amp.md](r06-021-sourcegraph-amp.md)
+- 同模块关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vta67：样本 89 条，阈值 79%，超时 380 ms，校验 0x0C12，PWM 总线 18 MHz，主题 Sourcegraph Amp 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 vta67：样本 42 条，阈值 85%，超时 165 ms，校验 0x0E4E，CAN 总线 190 MHz，主题 Sourcegraph Amp 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 vta67：样本 89 条，阈值 79%，超时 380 ms，校验 0x0C12，PWM 总线 18 MHz，主题 Sourcegraph Amp 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 vta67：样本 42 条，阈值 85%，超时 165 ms，校验 0x0E4E，CAN 总线 190 MHz，主题 Sourcegraph Amp 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zcfidu）
 
-样例 lvjp70：超时 329 ms；偏移 0x7485；重试 8 次；电流 519 mA。 示例 lvjp70：偏移 0xADB3；步长 62 KB；电压 3.3 V；电流 531 mA。 基线 lvjp70：频率 53 kHz，校验 0x97E5，功率 119 mW，步长 33 B，电流 442 mA。 跟踪 lvjp70：校验 0x7320，频率 111 kHz，时钟 109 MHz，掩码 0x5217，电流 630 mA。 提醒 lvjp70：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 lvjp70：记录 D04-deepen-021 的主题为「Sourcegraph Amp 的非交互批量、权限回退与审计核验」，命令 amp --version 的退出码与原始输出需一并归档。
+样例 lvjp70：超时 329 ms；偏移 0x7485；重试 8 次；电流 519 mA。示例 lvjp70：偏移 0xADB3；步长 62 KB；电压 3.3 V；电流 531 mA。基线 lvjp70：频率 53 kHz，校验 0x97E5，功率 119 mW，步长 33 B，电流 442 mA。跟踪 lvjp70：校验 0x7320，频率 111 kHz，时钟 109 MHz，掩码 0x5217，电流 630 mA。提醒 lvjp70：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 lvjp70：记录 D04-deepen-021 的主题为「Sourcegraph Amp 的非交互批量、权限回退与审计核验」，命令 amp --version 的退出码与原始输出需一并归档。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Tabnine 的非交互批量、权限回退与审计核验](./r06-deepen-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Claude Code 的审查任务、权限沙箱与批量门禁](./r07-001-claude.md)

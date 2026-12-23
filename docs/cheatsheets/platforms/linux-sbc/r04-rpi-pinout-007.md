@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：电流采样与功耗测量（引脚与电气）（Raspberry Pi 4B · R04-007）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：电流采样与功耗测量（引脚与电气）；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：电流采样与功耗测量（引脚与电气）（Raspberry Pi 4B）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：电流采样与功耗测量（引脚与电气）；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/power"
   - "power"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rpi"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：电流采样与功耗测量（引脚与电气）（Raspberry Pi 4B · R04-007）
+# 树莓派 3/4/5/Zero 引脚映射速查表：电流采样与功耗测量（引脚与电气）（Raspberry Pi 4B）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-007 ｜ **本页**：R04-007-rpi-pinout-power
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,15 +32,15 @@ sources:
 - 芯片/内核：ARM64/ARM32（BCM2712 四核 A76 / BCM2711 四核 A72 / BCM2837 四核 A53）
 - 存储与 SDK：Pi 5 4/8/16 GB LPDDR4X；Pi 4 2/4/8 GB；Pi 3 1 GB；Zero 2 W 512 MB；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 - 文档版本：Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电源/低功耗：树莓派 3/4/5/Zero 电源/热管理/低功耗
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电源/低功耗：树莓派 3/4/5/Zero 电源/热管理/低功耗
 - 表型/平台组：引脚映射（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本篇编号：R04-007-rpi-pinout-power
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜电流采样与功耗测量（引脚与电气）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 4B）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本篇聚焦「电流采样与功耗测量（引脚与电气）」（电源/低功耗）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-007-rpi-pinout-power。
-2. **电源/低功耗 实例与引脚总览**：树莓派 3/4/5/Zero 电源/热管理/低功耗；焦点资源 GND（多排针共地，电机/大电流独立回路单点汇接），备用/交叉资源 散热片/风扇（高负载 SoC 需散热，按板卡）。先按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 查明封装与引脚复用编号，再改原理图或板级连线。
+1. **主题定位与适用范围｜电流采样与功耗测量（引脚与电气）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 4B）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本篇聚焦「电流采样与功耗测量（引脚与电气）」（电源/低功耗）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
+2. **电源/低功耗实例与引脚总览**：树莓派 3/4/5/Zero 电源/热管理/低功耗；焦点资源 GND（多排针共地，电机/大电流独立回路单点汇接），备用/交叉资源散热片/风扇（高负载 SoC 需散热，按板卡）。先按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 查明封装与引脚复用编号，再改原理图或板级连线。
 3. **电流采样与功耗测量（引脚与电气）｜信号分组与方向**：板载 PMIC/稳压器与电源指示（按板卡）；散热片/风扇（高负载 SoC 需散热，按板卡）。复核每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **电流采样与功耗测量（引脚与电气）｜电平、量程与去耦**：低功耗可用 shutdown 关机或 rtcwake（支持有限）；3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **电流采样与功耗测量（引脚与电气）｜时钟与引脚复用约束**：实板复验重点 GND（多排针共地，电机/大电流独立回路单点汇接） 的外设时钟源与复用选择；/sys/power/state 与 /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 决定分频/模式；树莓派 3/4/5/Zero 电源/热管理/低功耗。
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R04-007 · 树莓派 3/4/5/Zero · 电源/热/低功耗 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · 电源/热/低功耗 | 核验日期 2026-12-16
 # 主题: 电流采样与功耗测量（引脚与电气） | 适用: Raspberry Pi 4B
 cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || true
 ls /sys/class/regulator/ 2>/dev/null | head -10
@@ -79,80 +77,80 @@ dmesg | grep -i -E 'thermal|regulator|brownout|undervoltage' | tail -5
 
 ## 使用与核验建议
 
-围绕 树莓派 3/4/5/Zero 的「电流采样与功耗测量（引脚与电气）」，先在实板或仿真中测试 GND（多排针共地，电机/大电流独立回路单点汇接），再对照 散热片/风扇（高负载 SoC 需散热，按板卡） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-007-rpi-pinout-power）。
+围绕树莓派 3/4/5/Zero 的「电流采样与功耗测量（引脚与电气）」，先在实板或仿真中测试 GND（多排针共地，电机/大电流独立回路单点汇接），再对照散热片/风扇（高负载 SoC 需散热，按板卡） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 低功耗唤醒失败（唤醒源未设定/固件不支持）（本页 R04-007-rpi-pinout-power 观察项）。
-- RTC 时间丢失（RTC 电池未装/未使能）（本篇 R04-007-rpi-pinout-power 观察项）。
-- PMIC/regulator 设置冲突（设备树节点错误）（本页 R04-007-rpi-pinout-power 观察项）。
-- 复现边界：R04-007 的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇 R04-007-rpi-pinout-power）
-- 版本边界：R04-007-rpi-pinout-power 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 低功耗唤醒失败（唤醒源未设定/固件不支持）（本页观察项）。
+- RTC 时间丢失（RTC 电池未装/未使能）（本篇观察项）。
+- PMIC/regulator 设置冲突（设备树节点错误）（本页观察项）。
+- 复现边界：的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-007-rpi-pinout-power 迁移前先查验「电流采样与功耗测量（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 GND（多排针共地，电机/大电流独立回路单点汇接） 与 散热片/风扇（高负载 SoC 需散热，按板卡）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「电流采样与功耗测量（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 GND（多排针共地，电机/大电流独立回路单点汇接） 与散热片/风扇（高负载 SoC 需散热，按板卡）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-007）
+## 模拟/功率实作任务单
 
 - 任务 A（Raspberry Pi 4B）：围绕「电流采样与功耗测量（引脚与电气）」在 GND（多排针共地，电机/大电流独立回路单点汇接） 上搭建最小测试，记录 `raspi-gpio get 18（旧 Pi）` 的输出，并比对 `/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor` 的读回值。
-- 任务 B：以 散热片/风扇（高负载 SoC 需散热，按板卡） 作交叉复核，对照 `rtcwake -m mem -s 60` 与 `GND（多排针共地，电机/大电流独立回路单点汇接）` 复核波形、电平与状态标志，记录 R04-007 实测数据。
+- 任务 B：以散热片/风扇（高负载 SoC 需散热，按板卡） 作交叉复核，对照 `rtcwake -m mem -s 60` 与 `GND（多排针共地，电机/大电流独立回路单点汇接）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「低功耗唤醒失败（唤醒源未设定/固件不支持）」边界场景，按本篇定位步骤排查并用 `cat /sys/class/thermal/thermal_zone0/temp` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜R04-007｜本篇 R04-007-rpi-pinout-power｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-007 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
 # 主题: 电流采样与功耗测量（引脚与电气） | 域: 电源/低功耗 | 焦点: GND（多排针共地，电机/大电流独立回路单点汇接）
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
-echo 'verify R04-007 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GND（多排针共地，电机/大电流独立回路单点汇接）；散热片/风扇（高负载 SoC 需散热，按板卡） | GND（多排针共地，电机/大电流独立回路单点汇接） / 散热片/风扇（高负载 SoC 需散热，按板卡） 复用与电平/量程核对 | R04-007-P140 |
-| 寄存器与标志 | /sys/class/thermal/thermal_zone0/temp / /sys/class/hwmon/ | 示例配置值 0x36；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R04-007-R942 |
-| 时序/功率参数（示例） | PWM 示例 2000 Hz；占空比 72%；采样周期 12 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-007-T396 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3226 mV；RTC 时间丢失（RTC 电池未装/未使能） | 断电检查接线与极性后重试并记录波形 | R04-007-E421 |
-| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Raspberry Pi 4B；保留日志/波形/寄存器读回 | R04-007-C520 |
+| 本页引脚组合 | GND（多排针共地，电机/大电流独立回路单点汇接）；散热片/风扇（高负载 SoC 需散热，按板卡） | GND（多排针共地，电机/大电流独立回路单点汇接） / 散热片/风扇（高负载 SoC 需散热，按板卡） 复用与电平/量程核对 | |
+| 寄存器与标志 | /sys/class/thermal/thermal_zone0/temp / sys/class/hwmon/ | 示例配置值 0x36；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/功率参数（示例） | PWM 示例 2000 Hz；占空比 72%；采样周期 12 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3226 mV；RTC 时间丢失（RTC 电池未装/未使能） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Raspberry Pi 4B；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：GND（多排针共地，电机/大电流独立回路单点汇接） → /sys/class/thermal/thermal_zone0/temp → RTC 时间丢失（RTC 电池未装/未使能） → `gpionotify -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-007-rpi-power-4190；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
-- 参数说明（R04-007-rpi-pinout-power）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 GND（多排针共地，电机/大电流独立回路单点汇接）。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 GND（多排针共地，电机/大电流独立回路单点汇接）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电源/低功耗） | 散热片/风扇（高负载 SoC 需散热，按板卡） | /sys/class/thermal/thermal_zone0/temp | cat /sys/power/state | RTC 时间丢失（RTC 电池未装/未使能） | R04-007-rpi-pinout-power-S1-4640 |
-| 快照 2（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | vcgencmd get_throttled（树莓派） | PMIC/regulator 配置冲突（设备树节点错误） | R04-007-rpi-pinout-power-S2-8616 |
-| 快照 3（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | R04-007-rpi-pinout-power-S3-0262 |
-| 快照 4（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | R04-007-rpi-pinout-power-S4-5134 |
-| 快照 5（电源/低功耗） | GND（多排针共地，电机/大电流独立回路单点汇接） | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | cat /sys/class/thermal/thermal_zone0/temp | 5V 排针带大负载导致板卡重启/掉压 | R04-007-rpi-pinout-power-S5-7583 |
-| 快照 6（电源/低功耗） | 板载 PMIC/稳压器与电源指示（按板卡） | rtcwake -m mem -s 60 | cat /sys/class/regulator/regulator.*/name | 低功耗唤醒失败（唤醒源未配置/固件不支持） | R04-007-rpi-pinout-power-S6-9078 |
-| 快照 7（电源/低功耗） | 散热片/风扇（高负载 SoC 需散热，按板卡） | /sys/class/thermal/thermal_zone0/temp | cat /sys/power/state | RTC 时间丢失（RTC 电池未装/未使能） | R04-007-rpi-pinout-power-S7-2348 |
-| 快照 8（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | vcgencmd get_throttled（树莓派） | PMIC/regulator 配置冲突（设备树节点错误） | R04-007-rpi-pinout-power-S8-7756 |
-| 快照 9（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | R04-007-rpi-pinout-power-S9-7906 |
-| 快照 10（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | R04-007-rpi-pinout-power-S10-3757 |
+| 快照 1（电源/低功耗） | 散热片/风扇（高负载 SoC 需散热，按板卡） | /sys/class/thermal/thermal_zone0/temp | cat /sys/power/state | RTC 时间丢失（RTC 电池未装/未使能） | |
+| 快照 2（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | vcgencmd get_throttled（树莓派） | PMIC/regulator 配置冲突（设备树节点错误） | |
+| 快照 3（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | |
+| 快照 4（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | |
+| 快照 5（电源/低功耗） | GND（多排针共地，电机/大电流独立回路单点汇接） | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | cat /sys/class/thermal/thermal_zone0/temp | 5V 排针带大负载导致板卡重启/掉压 | |
+| 快照 6（电源/低功耗） | 板载 PMIC/稳压器与电源指示（按板卡） | rtcwake -m mem -s 60 | cat /sys/class/regulator/regulator.*/name | 低功耗唤醒失败（唤醒源未配置/固件不支持） | |
+| 快照 7（电源/低功耗） | 散热片/风扇（高负载 SoC 需散热，按板卡） | /sys/class/thermal/thermal_zone0/temp | cat /sys/power/state | RTC 时间丢失（RTC 电池未装/未使能） | |
+| 快照 8（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | vcgencmd get_throttled（树莓派） | PMIC/regulator 配置冲突（设备树节点错误） | |
+| 快照 9（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | |
+| 快照 10（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `RAIL 80 2101mV 459mA 0xBC 0xB0` | 电源轨/电流/低功耗记录模板 | R04-007-V213 |
-| V2 | `RAIL 51 1879mV 262mA 0x11 0x96` | 电源轨/电流/低功耗记录模板 | R04-007-V770 |
-| V3 | `RAIL 80 3062mV 215mA 0x20 0x29` | 电源轨/电流/低功耗记录模板 | R04-007-V328 |
-| V4 | `RAIL 51 2655mV 81mA 0x52 0xEB` | 电源轨/电流/低功耗记录模板 | R04-007-V986 |
-| V5 | `RAIL 80 2761mV 244mA 0x27 0x21` | 电源轨/电流/低功耗记录模板 | R04-007-V257 |
-| V6 | `RAIL 51 2864mV 425mA 0x02 0x59` | 电源轨/电流/低功耗记录模板 | R04-007-V631 |
-| V7 | `RAIL 80 2985mV 147mA 0x1E 0xB6` | 电源轨/电流/低功耗记录模板 | R04-007-V650 |
-| V8 | `RAIL 51 2767mV 497mA 0x96 0x8A` | 电源轨/电流/低功耗记录模板 | R04-007-V764 |
-| V9 | `RAIL 80 2697mV 231mA 0xFB 0xB2` | 电源轨/电流/低功耗记录模板 | R04-007-V190 |
-| V10 | `RAIL 51 2131mV 206mA 0xF2 0x0E` | 电源轨/电流/低功耗记录模板 | R04-007-V591 |
+| V1 | `RAIL 80 2101mV 459mA 0xBC 0xB0` | 电源轨/电流/低功耗记录模板 | |
+| V2 | `RAIL 51 1879mV 262mA 0x11 0x96` | 电源轨/电流/低功耗记录模板 | |
+| V3 | `RAIL 80 3062mV 215mA 0x20 0x29` | 电源轨/电流/低功耗记录模板 | |
+| V4 | `RAIL 51 2655mV 81mA 0x52 0xEB` | 电源轨/电流/低功耗记录模板 | |
+| V5 | `RAIL 80 2761mV 244mA 0x27 0x21` | 电源轨/电流/低功耗记录模板 | |
+| V6 | `RAIL 51 2864mV 425mA 0x02 0x59` | 电源轨/电流/低功耗记录模板 | |
+| V7 | `RAIL 80 2985mV 147mA 0x1E 0xB6` | 电源轨/电流/低功耗记录模板 | |
+| V8 | `RAIL 51 2767mV 497mA 0x96 0x8A` | 电源轨/电流/低功耗记录模板 | |
+| V9 | `RAIL 80 2697mV 231mA 0xFB 0xB2` | 电源轨/电流/低功耗记录模板 | |
+| V10 | `RAIL 51 2131mV 206mA 0xF2 0x0E` | 电源轨/电流/低功耗记录模板 | |
 
 ## 来源与口径
 
@@ -161,7 +159,7 @@ echo 'verify R04-007 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R04-007-rpi-pinout-power）：适用 Raspberry Pi 4B，主题「电流采样与功耗测量（引脚与电气）」，域 电源/低功耗 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 4B，主题「电流采样与功耗测量（引脚与电气）」，域电源/低功耗与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -170,5 +168,9 @@ echo 'verify R04-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-008（同系列同表型）](./r04-rpi-pinout-008.md)
-- [上一轮同类速查表 R03](./r03-rpi-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r04-rpi-pinout-008.md)
+- [上一轮同类速查表](./r03-rpi-pinout-007.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：核心电压与电源域（引脚与电气）（Raspberry](./r04-rpi-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：保险丝与反接保护（引脚与电气）（Raspberry](./r04-rpi-pinout-008.md)

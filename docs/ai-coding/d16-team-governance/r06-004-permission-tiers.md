@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：权限分级与审批"
-description: "权限分级与审批：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "permission"]
+description: "权限分级与审批：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "permission"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -16,7 +15,7 @@ sources:
 
 # 团队流程与治理：权限分级与审批
 
-示例 mljc66：阈值 89 %；校验 0x902B；步长 13 KB；重试 2 轮；电压 2.4 V；频率 549 kHz。 跟踪 mljc66：阈值 87 %，重试 1 轮，样本 15 份，超时 293 ms，总线 SPI，偏移 0x0DB9；主题 权限分级与审批。 记录 mljc66：功率 462 mW，电压 1.9 V，重试 2 次，步长 27 KB，超时 515 ms，电流 454 mA。
+示例 mljc66：阈值 89 %；校验 0x902B；步长 13 KB；重试 2 轮；电压 2.4 V；频率 549 kHz。跟踪 mljc66：阈值 87 %，重试 1 轮，样本 15 份，超时 293 ms，总线 SPI，偏移 0x0DB9；主题权限分级与审批。记录 mljc66：功率 462 mW，电压 1.9 V，重试 2 次，步长 27 KB，超时 515 ms，电流 454 mA。
 
 ## 适用范围与核验口径（duqomt）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 mljc66：功率 602 mW，温度 19 °C，接口 I2C，电压 2.6 V。 基线 mljc66：步长 41 B、校验 0x902B、总线 SPI、掩码 0x6E13、温度 27 °C、样本 40 份。 基线 mljc66：校验 0xD1B9，步长 15 B，温度 85 °C，样本 91 条，重试 1 轮，电压 2.2 V。
+记录 mljc66：功率 602 mW，温度 19 °C，接口 I2C，电压 2.6 V。基线 mljc66：步长 41 B、校验 0x902B、总线 SPI、掩码 0x6E13、温度 27 °C、样本 40 份。基线 mljc66：校验 0xD1B9，步长 15 B，温度 85 °C，样本 91 条，重试 1 轮，电压 2.2 V。
 
 ## 核心要点（8 条）（duqomt）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-004） |
 | `python3 scripts/check_governance.py --module permission-tiers` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-004） |
 
-配置 mljc66：样本 29 组、步长 3 KB、阈值 65 %、时钟 201 MHz、接口 SPI、电流 397 mA。 示例 mljc66：校验 0xD1B9；电流 177 mA；步长 44 B；重试 4 轮。 跟踪 mljc66：校验 0xD1B9，阈值 74 %，温度 88 °C，频率 737 kHz，接口 CAN，功率 435 mW。
+配置 mljc66：样本 29 组、步长 3 KB、阈值 65 %、时钟 201 MHz、接口 SPI、电流 397 mA。示例 mljc66：校验 0xD1B9；电流 177 mA；步长 44 B；重试 4 轮。跟踪 mljc66：校验 0xD1B9，阈值 74 %，温度 88 °C，频率 737 kHz，接口 CAN，功率 435 mW。
 
 ```markdown
 # AGENTS.md（%s）
@@ -144,27 +143,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0DD / 136 MHz / 231 ms / 3.4 V / 79% / 285 KB / R06-D16 / E0294 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0DD / 136 MHz / 231 ms / 3.4 V / 79% / 285 KB / E0294 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（duqomt）
 
-样例 mljc66：掩码 0x3745、超时 363 ms、样本 14 组、校验 0x4304、步长 29 KB。 归档 mljc66：总线 ADC，电流 603 mA，功率 372 mW，步长 49 B，电压 3.5 V。 口径 mljc66：接口 UART；电流 376 mA；偏移 0xA7EE；温度 18 °C；掩码 0x5ABE；命令 pytest -q。
+样例 mljc66：掩码 0x3745、超时 363 ms、样本 14 组、校验 0x4304、步长 29 KB。归档 mljc66：总线 ADC，电流 603 mA，功率 372 mW，步长 49 B，电压 3.5 V。口径 mljc66：接口 UART；电流 376 mA；偏移 0xA7EE；温度 18 °C；掩码 0x5ABE；命令 pytest -q。
 
-复核 mljc66：电压 2.1 V；频率 641 kHz；时钟 189 MHz；总线 UART；偏移 0xAD40；步长 39 B。 跟踪 mljc66：样本 77 条，偏移 0x40BD，频率 594 kHz，功率 426 mW，校验 0x96E6，温度 66 °C。 跟踪 mljc66：掩码 0x3745，温度 71 °C，步长 36 KB，频率 196 kHz，重试 1 轮。
+复核 mljc66：电压 2.1 V；频率 641 kHz；时钟 189 MHz；总线 UART；偏移 0xAD40；步长 39 B。跟踪 mljc66：样本 77 条，偏移 0x40BD，频率 594 kHz，功率 426 mW，校验 0x96E6，温度 66 °C。跟踪 mljc66：掩码 0x3745，温度 71 °C，步长 36 KB，频率 196 kHz，重试 1 轮。
 
-基线 mljc66：掩码 0x3745；超时 191 ms；时钟 218 MHz；总线 CAN。 配置 mljc66：功率 448 mW；步长 38 B；样本 80 条；温度 56 °C；偏移 0xAD40。 口径 mljc66：频率 660 kHz，阈值 95 %，时钟 98 MHz，重试 2 次，步长 55 KB，温度 44 °C。 跟踪 mljc66：频率 593 kHz；温度 53 °C；时钟 190 MHz；阈值 57 %；重试 2 轮；功率 654 mW。 样例 mljc66：偏移 0xE951；温度 31 °C；步长 23 B；接口 I2C；校验 0x96E6；电流 151 mA。
+基线 mljc66：掩码 0x3745；超时 191 ms；时钟 218 MHz；总线 CAN。配置 mljc66：功率 448 mW；步长 38 B；样本 80 条；温度 56 °C；偏移 0xAD40。口径 mljc66：频率 660 kHz，阈值 95 %，时钟 98 MHz，重试 2 次，步长 55 KB，温度 44 °C。跟踪 mljc66：频率 593 kHz；温度 53 °C；时钟 190 MHz；阈值 57 %；重试 2 轮；功率 654 mW。样例 mljc66：偏移 0xE951；温度 31 °C；步长 23 B；接口 I2C；校验 0x96E6；电流 151 mA。
 
 ## 关联阅读（duqomt）
 
-- R06 配套深化页：[r06-deepen-004-permission-tiers.md](r06-deepen-004-permission-tiers.md)
-- 同模块 R06 关联页（D16-new-002）：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
+- 配套深化页：[r06-deepen-004-permission-tiers.md](r06-deepen-004-permission-tiers.md)
+- 同模块关联页（D16-new-002）：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（duqomt）
 
-核对 mljc66：校验 0xD1B9；样本 69 组；温度 16 °C；重试 6 轮；电流 748 mA；时钟 183 MHz。 配置 mljc66：掩码 0x3745；偏移 0x40BD；步长 37 KB；总线 DMA；电压 3.4 V。 复核 mljc66：样本 101 组；校验 0x902B；重试 1 次；超时 285 ms。 记录 mljc66：掩码 0x3745，接口 UART，温度 88 °C，校验 0x4304。 提醒 mljc66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「权限分级与审批」记录不符以官方最新页面为准。 核对 mljc66：记录 D16-new-004 的主题为「权限分级与审批」，命令 pytest -q 的退出码与原始输出需一并归档。
+核对 mljc66：校验 0xD1B9；样本 69 组；温度 16 °C；重试 6 轮；电流 748 mA；时钟 183 MHz。配置 mljc66：掩码 0x3745；偏移 0x40BD；步长 37 KB；总线 DMA；电压 3.4 V。复核 mljc66：样本 101 组；校验 0x902B；重试 1 次；超时 285 ms。记录 mljc66：掩码 0x3745，接口 UART，温度 88 °C，校验 0x4304。提醒 mljc66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「权限分级与审批」记录不符以官方最新页面为准。核对 mljc66：记录 D16-new-004 的主题为「权限分级与审批」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：CI 门禁与自动化检查](./r06-003-ci-gates.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：代码所有权与评审责任](./r06-005-code-ownership.md)

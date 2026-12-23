@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ESP32-S3-DevKitC-1 · R03-002）"
-description: "ESP32-S3 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ESP32-S3-DevKitC-1）"
+description: "ESP32-S3 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s3"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitC-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ESP32-S3-DevKitC-1 · R03-002）
+# ESP32-S3 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ESP32-S3-DevKitC-1）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 控制寄存器 CR1/CR2 设定｜控制与命令寄存器**：SPI_MISO_DLEN_REG、SPI_CMD_REG；设定前排查 SPI_CLKDIV_REG 的启停位、模式位与时钟使能；GPIO 矩阵可重映射但避开 Flash/PSRAM 与 strapping 引脚。
 4. **SPI 控制寄存器 CR1/CR2 设置｜状态与错误标志**：SPI_CLKDIV_REG、SPI_USER_REG；ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **SPI 控制寄存器 CR1/CR2 设定｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；SPI 主机需设定 host/时钟/CPOL/CPHA/CS；GPIO10–GPIO14（SPI2 常用） 与 GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） 的复用编号要在初始化前锁定。
-6. **SPI 控制寄存器 CR1/CR2 设定｜中断/DMA/过滤器设定**：SPI_W0_REG、SPI_MOSI_DLEN_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；spi_bus_remove_device() 与 spi_bus_initialize() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 控制寄存器 CR1/CR2 设定｜中断/DMA/过滤器设定**：SPI_W0_REG、SPI_MOSI_DLEN_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；spi_bus_remove_device 与 spi_bus_initialize 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 控制寄存器 CR1/CR2 设置｜四类总线寄存器交叉比对**：同页还需比对 I2C：I2C_FIFO_CONF_REG；UART：UART_CONF0_REG；CAN：TWAI_BUS_TIMING_0_REG；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI 控制寄存器 CR1/CR2 设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_CLKDIV_REG 与 SPI_W0_REG 核实写入生效。
 9. **SPI 控制寄存器 CR1/CR2 设定｜寄存器读回与排错**：用调试器或 idf.py set-target esp32s3 读回关键寄存器；ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误） 是「SPI 控制寄存器 CR1/CR2 设定」高发异常；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-002
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: SPI 控制寄存器 CR1/CR2 配置 | 适用: ESP32-S3-DevKitC-1 | SCK=GPIO12 MOSI=GPIO11 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -88,7 +86,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3（ESP32-S3-DevKitC-1）的「SPI 控制寄存器 CR1/CR2 设定」时，把 SPI_CLKDIV_REG 作为入口、SPI_W0_REG 作为交叉比对项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3（ESP32-S3-DevKitC-1）的「SPI 控制寄存器 CR1/CR2 设定」时，把 SPI_CLKDIV_REG 作为入口、SPI_W0_REG 作为交叉比对项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,54 +100,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI 控制寄存器 CR1/CR2 设定」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3-DevKitC-1）：围绕「SPI 控制寄存器 CR1/CR2 设置」在 SPI_CLKDIV_REG 上搭建最小复验，记录 `idf.py build` 的输出，并比对 `SPI_CMD_REG` 的读回值。
-- 任务 B：以 SPI_W0_REG 作交叉查验，对照 `SPI_CLKDIV_REG` 与 `GPIO12 SCK / GPIO11 MOSI / GPIO13 MISO / GPIO10 CS（SPI2）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 SPI_W0_REG 作交叉查验，对照 `SPI_CLKDIV_REG` 与 `GPIO12 SCK / GPIO11 MOSI / GPIO13 MISO / GPIO10 CS（SPI2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设置错误）」边界场景，按本页定位步骤排查并用 `esptool.py --chip esp32s3 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-S3 | ESP32-S3-DevKitC-1
+#  复核命令单 | ESP32-S3 | ESP32-S3-DevKitC-1
 # 主题: SPI 控制寄存器 CR1/CR2 配置 | 总线: SPI | 焦点: SPI_CLKDIV_REG
 openocd -f board/esp32s3-builtin.cfg
 xtensa-esp32s3-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32s3
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO26–GPIO32（SPI Flash/PSRAM 占用）；SPI TFT（SCK=12/MOSI=11/CS=10/DC=9） | SPI_CLKDIV_REG / SPI_W0_REG 复用与电平核对 | R03-002-P116 |
-| 寄存器与标志 | SPI_USER_REG / SPI_MOSI_DLEN_REG | 示例地址 0x69；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-002-R663 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T378 |
-| 错误注入与恢复 | ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 32 ms；清标志后重试并记录波形 | R03-002-E171 |
-| 复核命令与证据 | `esptool.py --chip esp32s3 chip_id` | ESP32-S3-DevKitC-1；保留日志/抓包/寄存器读回 | R03-002-C312 |
+| 本页引脚组合 | GPIO26–GPIO32（SPI Flash/PSRAM 占用）；SPI TFT（SCK=12/MOSI=11/CS=10/DC=9） | SPI_CLKDIV_REG / SPI_W0_REG 复用与电平核对 | |
+| 寄存器与标志 | SPI_USER_REG / SPI_MOSI_DLEN_REG | 示例地址 0x69；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 32 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32s3 chip_id` | ESP32-S3-DevKitC-1；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO26–GPIO32（SPI Flash/PSRAM 占用） → SPI_USER_REG → ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） → `esptool.py --chip esp32s3 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-esp32-s3-spi-3056；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xD0 0x0C 0xA6 0xF6` | SPI 命令/回读字节比对 | R03-002-V804 |
-| V2 | `0x9F 0x2D 0x6E 0x6D 0x3B` | SPI 命令/回读字节比对 | R03-002-V129 |
-| V3 | `0x9F 0x4F 0x99 0xBD 0xB0` | SPI 命令/回读字节比对 | R03-002-V975 |
-| V4 | `0x9F 0x1F 0x11 0x39 0xD8` | SPI 命令/回读字节比对 | R03-002-V306 |
-| V5 | `0x9F 0x46 0xDD 0x93 0x8F` | SPI 命令/回读字节比对 | R03-002-V498 |
-| V6 | `0x9F 0xB3 0xF2 0x3C 0xA0` | SPI 命令/回读字节比对 | R03-002-V560 |
-| V7 | `0x9F 0xBF 0x7F 0x56 0x37` | SPI 命令/回读字节比对 | R03-002-V373 |
-| V8 | `0x9F 0xAE 0x12 0x24 0x3C` | SPI 命令/回读字节比对 | R03-002-V019 |
+| V1 | `0x9F 0xD0 0x0C 0xA6 0xF6` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2D 0x6E 0x6D 0x3B` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x4F 0x99 0xBD 0xB0` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x1F 0x11 0x39 0xD8` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x46 0xDD 0x93 0x8F` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xB3 0xF2 0x3C 0xA0` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xBF 0x7F 0x56 0x37` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xAE 0x12 0x24 0x3C` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x69; SPEED=200000; BITRATE=125k; SAMPLE=84; TIMEOUT_MS=32
-echo 'R03-002 spi esp32-s3 983819'
+echo ' spi esp32-s3 983819'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-002 spi esp32-s3 983819'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-esp32-s3-periph-003.md)
-- [上一轮同类速查表 R02](./r02-esp32-s3-periph-002.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s3-periph-003.md)
+- [上一轮同类速查表](./r02-esp32-s3-periph-002.md)
+
+---
+
+**上一篇**：[ESP32-S3 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32-S3-WRO](./r03-esp32-s3-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（ES](./r03-esp32-s3-periph-003.md)

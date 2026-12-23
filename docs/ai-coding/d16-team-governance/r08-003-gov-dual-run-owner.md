@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：双轨运行责任人"
-description: "双轨运行责任人：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "双轨运行责任人"]
+title: " 团队流程与治理：双轨运行责任人"
+description: "双轨运行责任人：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "双轨运行责任人"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：双轨运行责任人
+# 团队流程与治理：双轨运行责任人
 
-对照 fbjr14 围绕 配置默认值 与 证据包 核对：用例 17 个，功率 1511 mW、温度 44 °C、分辨率 x240。 配置 fbjr14 对照 显示时序 与 审查 SLA，固化 误差 154 %、误报率 2 %，漏报率 5 %；阈值 78 % | 种子 42129。 抽检 fbjr14 围绕 配置默认值 与 CI 门禁 核对：并发 10 通道、偏移 0x0C1F | 电压 22.8 V，超时 950 ms，同时重试 1 轮。
+对照 fbjr14 围绕配置默认值与证据包核对：用例 17 个，功率 1511 mW、温度 44 °C、分辨率 x240。配置 fbjr14 对照显示时序与审查 SLA，固化误差 154 %、误报率 2 %，漏报率 5 %；阈值 78 % | 种子 42129。抽检 fbjr14 围绕配置默认值与 CI 门禁核对：并发 10 通道、偏移 0x0C1F | 电压 22.8 V，超时 950 ms，同时重试 1 轮。
 
 ## 适用范围与核验口径（fbjr14）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D16-N003 的条目时，fbjr14 与 缺陷逃逸率 交叉验证 芯片 MSP430F5529，地址 0x40052C74 | 电压 30.0 V / 功率 156 mW，耗时 510 ms。 复核 D16-N003 的条目时，fbjr14 与 CI 门禁 交叉验证 覆盖率 93 %，同时步长 469 B，漏报率 9 %，且队列 30 条 / 采样率 190 kHz。 留档 fbjr14 把 证据包 映射为 依赖版本，并核对 偏移 0x0F81；覆盖率 82 %，且频率 59 MHz；队列 32 条；另误报率 7 %；另缓冲 81 byte。
+复核 D16-N003 的条目时，fbjr14 与缺陷逃逸率交叉验证芯片 MSP430F5529，地址 0x40052C74 | 电压 30.0 V / 功率 156 mW，耗时 510 ms。复核 D16-N003 的条目时，fbjr14 与 CI 门禁交叉验证覆盖率 93 %，同时步长 469 B，漏报率 9 %，且队列 30 条 / 采样率 190 kHz。留档 fbjr14 把证据包映射为依赖版本，并核对偏移 0x0F81；覆盖率 82 %，且频率 59 MHz；队列 32 条；另误报率 7 %；另缓冲 81 byte。
 
 ## 核心要点（8 条）（fbjr14）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N003） |
 | `python3 scripts/check_governance.py --module gov-dual-run-owner` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N003） |
 
-样例 fbjr14 记录 采样率 结果：温度 63 °C，同时行号 476 L；漏报率 3 % | 总线 CSI，同时校验 0x955F。 以 D16-N003 fbjr14 为基线，审查 SLA 需满足 功率 739 mW；另总线 DMA / 漏报率 4 % | 温度 82 °C；耗时 542 ms，同时端口 :3000。 证据 fbjr14 说明：涉及「双轨运行责任人」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D16-N003）。
+样例 fbjr14 记录采样率结果：温度 63 °C，同时行号 476 L；漏报率 3 % | 总线 CSI，同时校验 0x955F。以 D16-N003 fbjr14 为基线，审查 SLA 需满足功率 739 mW；另总线 DMA / 漏报率 4 % | 温度 82 °C；耗时 542 ms，同时端口 :3000。证据 fbjr14 说明：涉及「双轨运行责任人」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D16-N003）。
 
 ```markdown
 # AGENTS.md（D16-N003）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000902C / 88 MHz / 54 ms / 3.2 V / 91% / 108 KB / 48 kHz / 16 bit / R08-D16 / E0516 / 59 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000902C / 88 MHz / 54 ms / 3.2 V / 91% / 108 KB / 48 kHz / 16 bit / E0516 / 59 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fbjr14）
 
-留档 fbjr14 对 回滚步骤 设置阈值并记录 并发 7 通道；另分辨率 x320 / 频率分频 237；另误差 7 ppm | 缓冲 489 KB，且队列 37 条。 复核 fbjr14 将 输出格式、回滚演练 与 并发 12 线程；帧率 36 fps，样本 626 帧 / 阈值 95 % / 线程 S16_LE | 功率 1064 mW；另版本 v7.9.3 并列比对。 固化 fbjr14 将 权限审计、AGENTS.md 与 掩码 0x2CE5、电压 27.7 V、功率 1436 mW、帧率 23 fps；种子 81108，且端口 spidev0.0 并列比对。
+留档 fbjr14 对回滚步骤设置阈值并记录并发 7 通道；另分辨率 x320 / 频率分频 237；另误差 7 ppm | 缓冲 489 KB，且队列 37 条。复核 fbjr14 将输出格式、回滚演练与并发 12 线程；帧率 36 fps，样本 626 帧 / 阈值 95 % / 线程 S16_LE | 功率 1064 mW；另版本 v7.9.3 并列比对。固化 fbjr14 将权限审计、AGENTS.md 与掩码 0x2CE5、电压 27.7 V、功率 1436 mW、帧率 23 fps；种子 81108，且端口 spidev0.0 并列比对。
 
-对照 fbjr14 对 权限审计 设置阈值并记录 误报率 6 %；并端口 /dev/ttyUSB1；另掩码 0x5DFD；重试 6 轮，电流 391 mA；采样率 62 Hz。 验收 fbjr14 对照 并发共享状态 与 缺陷逃逸率，固化 偏移 0x0474，温度 42 °C，同时掩码 0x0468 | 种子 11674；并电流 1362 mA，且覆盖率 67 %、地址 0x4002CC74。 核对 D16-N003 fbjr14 的 输入边界 结论：地址 0x4002B90C；依赖 36 个，且步长 2555 B；用例 52 条；并队列 27 项 | 功率 1759 mW。
+对照 fbjr14 对权限审计设置阈值并记录误报率 6 %；并端口 /dev/ttyUSB1；另掩码 0x5DFD；重试 6 轮，电流 391 mA；采样率 62 Hz。验收 fbjr14 对照并发共享状态与缺陷逃逸率，固化偏移 0x0474，温度 42 °C，同时掩码 0x0468 | 种子 11674；并电流 1362 mA，且覆盖率 67 %、地址 0x4002CC74。核对 D16-N003 fbjr14 的输入边界结论：地址 0x4002B90C；依赖 36 个，且步长 2555 B；用例 52 条；并队列 27 项 | 功率 1759 mW。
 
-围绕 资源释放路径 与 AGENTS.md，审查 fbjr14 留档 电流 1699 mA，校验 0x5EEC；并并发 6 通道；另漏报率 6 %。 对照 fbjr14 对「双轨运行责任人」做 测试断言 抽检：功率 616 mW | 耗时 436 ms / 用例 7 条，版本 v5.2.8，同时校验 0xF32C。
+围绕资源释放路径与 AGENTS.md，审查 fbjr14 留档电流 1699 mA，校验 0x5EEC；并并发 6 通道；另漏报率 6 %。对照 fbjr14 对「双轨运行责任人」做测试断言抽检：功率 616 mW | 耗时 436 ms / 用例 7 条，版本 v5.2.8，同时校验 0xF32C。
 
 - 主题「双轨运行责任人」属于团队流程与治理模块，记录号 D16-N003，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 15 条（D16-N003 / 样本 64 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 15 条、阈值 67% 与超时 1670 ms，所有数字仅用于复算基线（D16-N003 / 样本 81 / 阈值 93% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ jobs:
 
 ## 关联阅读（fbjr14）
 
-- R08 配套深化页：[r08-deepen-003-gov-dual-run-owner.md](r08-deepen-003-gov-dual-run-owner.md)
-- 同模块 R08 关联页（D16-N007）：[r08-007-gov-rollback-drill.md](r08-007-gov-rollback-drill.md)
+- 配套深化页：[r08-deepen-003-gov-dual-run-owner.md](r08-deepen-003-gov-dual-run-owner.md)
+- 同模块关联页（D16-N007）：[r08-007-gov-rollback-drill.md](r08-007-gov-rollback-drill.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fbjr14）
@@ -178,3 +177,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：迁移检查清单制度](./r08-002-gov-migration-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：codemod 评审制度](./r08-004-gov-codemod-review.md)

@@ -1,9 +1,8 @@
 ---
 title: "MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦"
-description: "把射频/以太网/模组访问抽成 HAL 接口，便于换芯片与主机模拟测试；结合 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r05", "AI 辅助重构与迁移", "新写", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "把射频/以太网/模组访问抽成 HAL 接口，便于换芯片与主机模拟测试；结合 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦
 
-「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-new-007）。 本页按 硬件抽象层与驱动解耦 组织：验收命令为 `grep -rn '#include "esp_' src/`，通过标准为「业务层无平台头文件」，核验日期 2026-12-16；算例口径 种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）。
+「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-new-007）。本页按硬件抽象层与驱动解耦组织：验收命令为 `grep -rn '#include "esp_' src/`，通过标准为「业务层无平台头文件」，核验日期 2026-12-16；算例口径种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）。
 
 ## 本页信息卡：MQTT 3.1.1/5 over…（D08-new-007）
 
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D08-new-007）
 - **事实 7：** MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权。（D08-new-007）
 - **事实 8：** MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D08-new-007）
-- **事实 9：** 把射频/以太网/模组访问抽成 HAL 接口，便于换芯片与主机模拟测试：本页采用 MQTT 3.1.1/5 over TLS 联网与重连 作为落地对象，示例值均标注条件（D08-new-007）
+- **事实 9：** 把射频/以太网/模组访问抽成 HAL 接口，便于换芯片与主机模拟测试：本页采用 MQTT 3.1.1/5 over TLS 联网与重连作为落地对象，示例值均标注条件（D08-new-007）
 - **事实 10：** 种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）（D08-new-007）
 
 ## 工程场景与边界条件：MQTT 3.1.1/5 over…（D08-new-007）
 
-「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」（D08-new-007）不假设读者记住手册细节，先把 MQTT 3.1.1/5 over TLS 联网与重连 的寄存器/协议字段与 硬件抽象层与驱动解耦 的观测点放到同一证据目录。（记录 S8751-1971/1） 关键参数包括 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，寄存器/协议字段涉及 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S8751-1971/2）
+「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」（D08-new-007）不假设读者记住手册细节，先把 MQTT 3.1.1/5 over TLS 联网与重连的寄存器/协议字段与硬件抽象层与驱动解耦的观测点放到同一证据目录。（记录 S8751-1971/1） 关键参数包括明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，寄存器/协议字段涉及固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S8751-1971/2）
 
-复核 D08-new-007 时逐字确认：HAL 接口过粗无法注入故障（S8751-1971）。 围绕 D08-new-007，换目标仅改 HAL 实现；该条对应记录编号 S8751-1971。 工作底稿里应保留这一条：列出业务直接调用的 SDK API（D08-new-007 / S8751-1971）。
+复核 D08-new-007 时逐字确认：HAL 接口过粗无法注入故障（S8751-1971）。围绕 D08-new-007，换目标仅改 HAL 实现；该条对应记录编号 S8751-1971。工作底稿里应保留这一条：列出业务直接调用的 SDK API（D08-new-007 / S8751-1971）。
 
-结合 硬件抽象层与驱动解耦，定义 HAL 接口并实现目标平台与 mock；若与预期不符，按 S8751-1971 回到原始证据定位（D08-new-007）。 从 MQTT 3.1.1/5 over TLS 联网与重连 的观测点出发，HAL 接口按最小能力拆分（send/recv/get_status/reset/power），避免一个巨接口。（D08-new-007）；D08-new-007 的复跑结果记入 S8751-1971。 示例值核对行（D08-new-007 / S8751-1971）：119 B、CRC16=0xD97F、-46 dBm、退避 2 s、token 671/231、费用 USD 0.000479。
+结合硬件抽象层与驱动解耦，定义 HAL 接口并实现目标平台与 mock；若与预期不符，按 S8751-1971 回到原始证据定位（D08-new-007）。从 MQTT 3.1.1/5 over TLS 联网与重连的观测点出发，HAL 接口按最小能力拆分（send/recv/get_status/reset/power），避免一个巨接口。（D08-new-007）；D08-new-007 的复跑结果记入 S8751-1971。示例值核对行（D08-new-007 / S8751-1971）：119 B、CRC16=0xD97F、-46 dBm、退避 2 s、token 671/231、费用 USD 0.000479。
 
-团队复用时把本页的检查清单和模板放入 MQTT 3.1.1/5 over TLS 联网与重连 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。（记录 S8751-1971/3） 记录 D08-new-007 的下一步：按 `grep -rn '#include "esp_' src/` 复跑并保存输出；若仍失败，把 HAL 泄漏芯片细节导致难移植 写成最小反例。（记录 S8751-1971/4）
+团队复用时把本页的检查清单和模板放入 MQTT 3.1.1/5 over TLS 联网与重连的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。（记录 S8751-1971/3） 记录 D08-new-007 的下一步：按 `grep -rn '#include "esp_' src/` 复跑并保存输出；若仍失败，把 HAL 泄漏芯片细节导致难移植写成最小反例。（记录 S8751-1971/4）
 
-把以下内容写入 D08-new-007 的复现记录：提供主机 mock HAL 用于单元测试与故障注入。（D08-new-007）（S8751-1971）。 在执行记录中补充：MQTT 固定头首字节高 4 位为报文类型，低 4 位为标志；PUBLISH 中 DUP 为 bit3、QoS 为 bit2–1、RETAIN 为 bit0（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。（D08-new-007），并由 D08-new-007 的验收清单核对（S8751-1971）。 现场记录要点：MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。（D08-new-007）；填写时附上 D08-new-007 与编号 S8751-1971。 本页 D08-new-007 的种子算例（S8751-1971）：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（USD 0.000479）。
+把以下内容写入 D08-new-007 的复现记录：提供主机 mock HAL 用于单元测试与故障注入。（D08-new-007）（S8751-1971）。在执行记录中补充：MQTT 固定头首字节高 4 位为报文类型，低 4 位为标志；PUBLISH 中 DUP 为 bit3、QoS 为 bit2–1、RETAIN 为 bit0（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。（D08-new-007），并由 D08-new-007 的验收清单核对（S8751-1971）。现场记录要点：MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。（D08-new-007）；填写时附上 D08-new-007 与编号 S8751-1971。本页 D08-new-007 的种子算例（S8751-1971）：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（USD 0.000479）。
 
-D08-new-007 把「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」当作可验证工程：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 硬件抽象层与驱动解耦，预算口径 种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）。（记录 S8751-1971/5） 示例值核对行（D08-new-007 / S8751-1971）：119 B、CRC16=0xD97F、-46 dBm、退避 2 s、token 671/231、费用 USD 0.000479。 记录 D08-new-007 的下一步：按 `grep -rn '#include "esp_' src/` 复跑并保存输出；若仍失败，把 HAL 泄漏芯片细节导致难移植 写成最小反例。（记录 S8751-1971/6）
+D08-new-007 把「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」当作可验证工程：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法硬件抽象层与驱动解耦，预算口径种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）。（记录 S8751-1971/5） 示例值核对行（D08-new-007 / S8751-1971）：119 B、CRC16=0xD97F、-46 dBm、退避 2 s、token 671/231、费用 USD 0.000479。记录 D08-new-007 的下一步：按 `grep -rn '#include "esp_' src/` 复跑并保存输出；若仍失败，把 HAL 泄漏芯片细节导致难移植写成最小反例。（记录 S8751-1971/6）
 
-具体到 D08-new-007：把射频/以太网/模组访问抽成 HAL 接口，便于换芯片与主机模拟测试：本页采用 MQTT 3.1.1/5 over TLS 联网与重连 作为落地对象，示例值均标注条件（D08-new-007）。 执行 硬件抽象层与驱动解耦 时注意：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填；最终由 D08-new-007 的清单核验（S8751-1971）。 对 D08-new-007 的验收而言，keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1；核对通过后登记 S8751-1971。
+具体到 D08-new-007：把射频/以太网/模组访问抽成 HAL 接口，便于换芯片与主机模拟测试：本页采用 MQTT 3.1.1/5 over TLS 联网与重连作为落地对象，示例值均标注条件（D08-new-007）。执行硬件抽象层与驱动解耦时注意：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填；最终由 D08-new-007 的清单核验（S8751-1971）。对 D08-new-007 的验收而言，keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1；核对通过后登记 S8751-1971。
 
 ## 方法要点（8 条）（D08-new-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rn '#include "esp_' src/` 的退出码/摘要，再决定是否修改配置或代码。 记录 D08-new-007：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 硬件抽象层与驱动解耦，验收命令 `grep -rn '#include "esp_' src/`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 hal-abstraction，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）。
-3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D08-new-007：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D08-new-007：先执行 `grep -rn '#include "esp_' src/` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D08-new-007）：业务层无平台头文件；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D08-new-007）：HAL 泄漏芯片细节导致难移植；次级风险 mock 与真实行为偏差大。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D08-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D08-new-007）：下次重跑 `grep -rn '#include "esp_' src/`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rn '#include "esp_' src/` 的退出码/摘要，再决定是否修改配置或代码。记录 D08-new-007：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法硬件抽象层与驱动解耦，验收命令 `grep -rn '#include "esp_' src/`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 hal-abstraction，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479）。
+3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D08-new-007：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D08-new-007：先执行 `grep -rn '#include "esp_' src/` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D08-new-007）：业务层无平台头文件；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D08-new-007）：HAL 泄漏芯片细节导致难移植；次级风险 mock 与真实行为偏差大。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D08-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D08-new-007）：下次重跑 `grep -rn '#include "esp_' src/`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D08-new-007）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 硬件抽象层与驱动解耦 的路径改写后执行，输出与版本需保存到证据目录（记录 D08-new-007）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与硬件抽象层与驱动解耦的路径改写后执行，输出与版本需保存到证据目录（记录 D08-new-007）。
 
 ```bash
 grep -rn '#include "esp_' src/
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D08-new-007）
 
-- **误区 1：** 把「HAL 泄漏芯片细节导致难移植」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-new-007）。 纠正：mock 与真实行为偏差大（记录 D08-new-007）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D08-new-007）。 纠正：HAL 接口过粗无法注入故障（记录 D08-new-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 mock 与真实行为偏差大，必须保留失败输出与 diff（D08-new-007）。 纠正：错误码未统一（记录 D08-new-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479） 仅作口径说明，上板需仪器与环境记录（D08-new-007）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D08-new-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-new-007）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D08-new-007）。
+- **误区 1：** 把「HAL 泄漏芯片细节导致难移植」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-new-007）。纠正：mock 与真实行为偏差大（记录 D08-new-007）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D08-new-007）。纠正：HAL 接口过粗无法注入故障（记录 D08-new-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 mock 与真实行为偏差大，必须保留失败输出与 diff（D08-new-007）。纠正：错误码未统一（记录 D08-new-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8751 示例：帧长 119 B、CRC16=0xD97F、RSSI -46 dBm、退避 2 s、输入约 671 token/输出约 231 token（示例单价折算 USD 0.000479） 仅作口径说明，上板需仪器与环境记录（D08-new-007）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D08-new-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-new-007）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D08-new-007）。
 
 ## 验收核对表（D08-new-007）
 
@@ -158,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 连续在线 24 h 无异常重连（D08-new-007）
 - [ ] 断网恢复后 30 s 内自动重连并收到离线消息（D08-new-007）
 - [ ] 已保存 `grep -rn '#include "esp_' src/` 的原始输出、退出码与版本/日期（2026-12-16）（D08-new-007）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D08-new-007）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D08-new-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D08-new-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D08-new-007）
 
 ## 关联页面（D08-new-007）
 
-- R05 配套深化页：[r05-deepen-007-hal-abstraction-mcp-perm.md](r05-deepen-007-hal-abstraction-mcp-perm.md)
+- 配套深化页：[r05-deepen-007-hal-abstraction-mcp-perm.md](r05-deepen-007-hal-abstraction-mcp-perm.md)
 - 同模块关联：[r05-002-raw-to-socket-lwip.md](r05-002-raw-to-socket-lwip.md)
 - 跨模块阅读 D11：[r05-001-local-vs-cloud-protocol.md](../d11-model-selection/r05-001-local-vs-cloud-protocol.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D08-new-007）
 
-以下来源用于「MQTT 3.1.1/5 over TLS…」R05 口径核对（记录 D08-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。
+以下来源用于「MQTT 3.1.1/5 over TLS…」 口径核对（记录 D08-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦」）。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-007）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-007）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-007）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-007）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-007）
+
+---
+
+**上一篇**：[全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战](./r05-006-global-state-to-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[表驱动状态机重构——面向LwIP/TCP的操作与验收](./r05-008-table-driven-statemachine.md)

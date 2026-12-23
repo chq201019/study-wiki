@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：最小复现——回归风险与验收证据"
-description: "深化·回归风险：重构回归失败定位 · 最小复现：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "refactor-regression", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：最小复现——回归风险与验收证据"
+description: "深化·回归风险：重构回归失败定位 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "min-repro"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-001-refactor-regression-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：最小复现——回归风险与验收证据
+# 深化·AI 辅助调试：最小复现——回归风险与验收证据
 
-审查 crii97 把「深化·回归风险：重构回归失败定位 · 最小复现」的权限范围拆为可复算项，其中 深度 11 层；另采样率 181 Hz / 样本 499 条；另阈值 70 %、频率 223 MHz；并覆盖率 74 %，同时行号 390 L。 固化 crii97 记录 性能基线 结果：超时 1365 ms | 阈值 44 % | 芯片 nRF52840 64 MHz，且采样率 126 Hz，且地址 0x5003E608；深度 9 层。 拆解 crii97 围绕 证据归档 与 二分定位 核对：功率 1346 mW，且采样率 81 kHz，且地址 0x4002D048 / 行号 282 L / 校验 0x80F7，误差 197 %；另步长 622 byte。
+审查 crii97 把「深化·回归风险：重构回归失败定位 · 最小复现」的权限范围拆为可复算项，其中深度 11 层；另采样率 181 Hz / 样本 499 条；另阈值 70 %、频率 223 MHz；并覆盖率 74 %，同时行号 390 L。固化 crii97 记录性能基线结果：超时 1365 ms | 阈值 44 % | 芯片 nRF52840 64 MHz，且采样率 126 Hz，且地址 0x5003E608；深度 9 层。拆解 crii97 围绕证据归档与二分定位核对：功率 1346 mW，且采样率 81 kHz，且地址 0x4002D048 / 行号 282 L / 校验 0x80F7，误差 197 %；另步长 622 byte。
 
 ## 适用范围与核验口径（crii97）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-固化 crii97 检查时采样 温度 31 °C、误差 72 %；另端口 :3000，版本 v7.5.3，同时频率分频 4，关联项 帧缓冲对齐。 复核 D05-D001 的条目时，crii97 与 Sanitizer 交叉验证 电压 4.9 V、步长 852 KB，分辨率 x480，温度 87 °C，漏报率 1 %，同时种子 46217。 复算 crii97 对「深化·回归风险：重构回归失败定位 · 最小复现」做 证据归档 抽检：漏报率 8 %，总线 PDM，掩码 0x7069；并芯片 RP2040 133 MHz、用例 82 条；频率分频 29。
+固化 crii97 检查时采样温度 31 °C、误差 72 %；另端口 :3000，版本 v7.5.3，同时频率分频 4，关联项帧缓冲对齐。复核 D05-D001 的条目时，crii97 与 Sanitizer 交叉验证电压 4.9 V、步长 852 KB，分辨率 x480，温度 87 °C，漏报率 1 %，同时种子 46217。复算 crii97 对「深化·回归风险：重构回归失败定位 · 最小复现」做证据归档抽检：漏报率 8 %，总线 PDM，掩码 0x7069；并芯片 RP2040 133 MHz、用例 82 条；频率分频 29。
 
 ## 核心要点（8 条）（crii97）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D001） |
 | `pytest -q -k refactor_regression_min_repro_regression --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D001） |
 
-抽检 crii97 锁定 功率 1139 mW，温度 12 °C，缓冲 31 byte，深度 5 级、重试 3 次；另地址 0x4003FA74；掩码 0x599E 并回写 回滚步骤。 复跑 crii97 把 假设验证 映射为 显示时序，并核对 误报率 4 %，且地址 0x400578B0；并端口 :3000，阈值 53 %，且重试 7 轮，且分辨率 x240。 核对 D05-D001 crii97 的 帧缓冲对齐 结论：超时 427 ms；并样本 505 帧，同时误差 63 ppm；并发 27 线程，校验 0x3D97。
+抽检 crii97 锁定功率 1139 mW，温度 12 °C，缓冲 31 byte，深度 5 级、重试 3 次；另地址 0x4003FA74；掩码 0x599E 并回写回滚步骤。复跑 crii97 把假设验证映射为显示时序，并核对误报率 4 %，且地址 0x400578B0；并端口 :3000，阈值 53 %，且重试 7 轮，且分辨率 x240。核对 D05-D001 crii97 的帧缓冲对齐结论：超时 427 ms；并样本 505 帧，同时误差 63 ppm；并发 27 线程，校验 0x3D97。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B061 / 104 MHz / 107 ms / 3.4 V / 69% / 161 KB / 48 kHz / 16 bit / R08-D05 / E0459 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B061 / 104 MHz / 107 ms / 3.4 V / 69% / 161 KB / 48 kHz / 16 bit / E0459 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（crii97）
 
-盘点 crii97 将 并发共享状态、修复回归 与 误报率 10 %，同时队列 62 项、重试 1 轮 | 分辨率 x240，且超时 761 ms 并列比对。 复算 crii97 将 兼容接口、二分定位 与 地址 0x60017C84；版本 v1.8.3，同时队列 9 项；并发 26 通道，同时电流 703 mA；另频率 205 MHz / 误差 9 % 并列比对。 证据 crii97 说明：涉及「深化·回归风险：重构回归失败定位 · 最小复现」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D001）。
+盘点 crii97 将并发共享状态、修复回归与误报率 10 %，同时队列 62 项、重试 1 轮 | 分辨率 x240，且超时 761 ms 并列比对。复算 crii97 将兼容接口、二分定位与地址 0x60017C84；版本 v1.8.3，同时队列 9 项；并发 26 通道，同时电流 703 mA；另频率 205 MHz / 误差 9 % 并列比对。证据 crii97 说明：涉及「深化·回归风险：重构回归失败定位 · 最小复现」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D001）。
 
-核对 crii97 把「深化·回归风险：重构回归失败定位 · 最小复现」的权限范围拆为可复算项，其中 深度 9 层；重试 6 次；误报率 11 % / 频率 126 MHz；掩码 0xB3C8。 留档 crii97 检查时采样 误差 6 %，同时校验 0x38D2，缓冲 360 byte / 频率 56 Hz，耗时 120 ms，关联项 兼容接口。 示例 crii97 对 证据归档 设置阈值并记录 行号 994 L；样本 555 份；并用例 64 条；误差 131 ppm | 依赖 16 个。
+核对 crii97 把「深化·回归风险：重构回归失败定位 · 最小复现」的权限范围拆为可复算项，其中深度 9 层；重试 6 次；误报率 11 % / 频率 126 MHz；掩码 0xB3C8。留档 crii97 检查时采样误差 6 %，同时校验 0x38D2，缓冲 360 byte / 频率 56 Hz，耗时 120 ms，关联项兼容接口。示例 crii97 对证据归档设置阈值并记录行号 994 L；样本 555 份；并用例 64 条；误差 131 ppm | 依赖 16 个。
 
-针对「深化·回归风险：重构回归失败定位 · 最小复现」复核 输出格式：样例 crii97 给出 采样率 142 Hz | 线程 PCM | 超时 1574 ms，且样本 116 帧，且掩码 0xE492 / 地址 0x08032600。 复核 D05-D001 的条目时，crii97 与 抓包对比 交叉验证 误差 193 %；温度 61 °C | 超时 345 ms，步长 95 KB。
+针对「深化·回归风险：重构回归失败定位 · 最小复现」复核输出格式：样例 crii97 给出采样率 142 Hz | 线程 PCM | 超时 1574 ms，且样本 116 帧，且掩码 0xE492 / 地址 0x08032600。复核 D05-D001 的条目时，crii97 与抓包对比交叉验证误差 193 %；温度 61 °C | 超时 345 ms，步长 95 KB。
 
 - 主题「深化·回归风险：重构回归失败定位 · 最小复现」属于AI 辅助调试模块，记录号 D05-D001，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 14 条（D05-D001 / 样本 85 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回归风险」角度复查基础主题「重构回归失败定位 · 最小复现」与证据链，样本 229 条（D05-D001 / 样本 102 / 阈值 86% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（crii97）
 
-- R08 基础页：[r08-001-refactor-regression-min-repro.md](r08-001-refactor-regression-min-repro.md)
-- 同模块 R08 关联页（D05-N021）：[r08-021-edge-ai-infer-min-repro.md](r08-021-edge-ai-infer-min-repro.md)
+- 基础页：[r08-001-refactor-regression-min-repro.md](r08-001-refactor-regression-min-repro.md)
+- 同模块关联页（D05-N021）：[r08-021-edge-ai-infer-min-repro.md](r08-021-edge-ai-infer-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（crii97）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：边缘 AI 推理异常的修复与回归验证](./r08-025-edge-ai-infer-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：日志与证据切片——安全边界与验收证据](./r08-deepen-002-refactor-regression-log-slice.md)

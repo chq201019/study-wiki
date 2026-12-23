@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 引脚映射速查表：UART RTS/CTS 硬件流控引脚（RK3588（Rock 5B / Orange Pi 5） · R03-013）"
-description: "RK3568/RK3566/RK3588 引脚映射速查表：UART RTS/CTS 硬件流控引脚；适用 RK3588（Rock 5B / Orange Pi 5） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 引脚映射速查表：UART RTS/CTS 硬件流控引脚（RK3588（Rock 5B / Orange Pi 5））"
+description: "RK3568/RK3566/RK3588 引脚映射速查表：UART RTS/CTS 硬件流控引脚；适用 RK3588（Rock 5B / Orange Pi 5） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/rockchip"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rockchip"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3588（Rock 5B / Orange Pi 5） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 引脚映射速查表：UART RTS/CTS 硬件流控引脚（RK3588（Rock 5B / Orange Pi 5） · R03-013）
+# RK3568/RK3566/RK3588 引脚映射速查表：UART RTS/CTS 硬件流控引脚（RK3588（Rock 5B / Orange Pi 5））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588（Rock 5B / Orange Pi 5））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-013
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588（Rock 5B / Orange Pi 5））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -50,7 +48,7 @@ sources:
 9. **UART RTS/CTS 硬件流控引脚｜中断/DMA 引脚限制**：stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb 与 DT aliases/serial 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **UART RTS/CTS 硬件流控引脚｜封装/板卡差异**：同系列不同封装或板卡（RK3588（Rock 5B / Orange Pi 5） 等）排针引出不同；以板级原理图和 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **UART RTS/CTS 硬件流控引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **UART RTS/CTS 硬件流控引脚｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档 与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
+12. **UART RTS/CTS 硬件流控引脚｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-013 · RK3568/RK3566/RK3588 · UART · RK3588（Rock 5B / Orange Pi 5）
+#  · RK3568/RK3566/RK3588 · UART · RK3588（Rock 5B / Orange Pi 5）
 # 主题: UART RTS/CTS 硬件流控引脚
 stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb
 minicom -D /dev/ttyS0 -b 115200
@@ -74,73 +72,73 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
-echo 'verify R03-013'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-围绕 RK3568/RK3566/RK3588 的「UART RTS/CTS 硬件流控引脚」，先在实板或仿真中复验 UART 引脚（uartX_TX/RX 复用），再对照 UART2 调试串口（通常 1500000 8N1，按板级 dts） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RK3568/RK3566/RK3588 的「UART RTS/CTS 硬件流控引脚」，先在实板或仿真中复验 UART 引脚（uartX_TX/RX 复用），再对照 UART2 调试串口（通常 1500000 8N1，按板级 dts） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - Permission denied（tty 组权限）。
 - /dev/ttyS2 不存在（DT uart 节点未启用或编号不同）。
 - 串口乱码（波特率不匹配/时钟源或地线故障）。
-- 复现边界：R03-013 的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「UART RTS/CTS 硬件流控引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-013）
+## 总线实作任务单
 
 - 任务 A（RK3588（Rock 5B / Orange Pi 5））：围绕「UART RTS/CTS 硬件流控引脚」在 UART 引脚（uartX_TX/RX 复用） 上搭建最小测试，记录 `gpiodetect` 的输出，并复核 `DT aliases/serial` 的读回值。
-- 任务 B：以 UART2 调试串口（通常 1500000 8N1，按板级 dts） 作交叉比对，对照 `RS485 属性` 与 `UART2 调试串口（通常 1500000 8N1，按板级 dts）` 比对波形、电平与状态标志，记录 R03-013 实测数据。
+- 任务 B：以 UART2 调试串口（通常 1500000 8N1，按板级 dts） 作交叉比对，对照 `RS485 属性` 与 `UART2 调试串口（通常 1500000 8N1，按板级 dts）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「串口乱码（波特率不匹配/时钟源或地线异常）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 42` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RK3588（Rock 5B / Orange Pi 5）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-013｜核验人/日期：______。
+- 验收记录：型号 RK3588（Rock 5B / Orange Pi 5）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-013 复核命令单 | RK3568/RK3566/RK3588 | RK3588（Rock 5B / Orange Pi 5）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3588（Rock 5B / Orange Pi 5）
 # 主题: UART RTS/CTS 硬件流控引脚 | 总线: UART | 焦点: UART 引脚（uartX_TX/RX 复用）
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
-echo 'verify R03-013 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | UART2 调试串口（通常 1500000 8N1，按板级 dts）；UART 引脚（uartX_TX/RX 复用） | UART 引脚（uartX_TX/RX 复用） / UART2 调试串口（通常 1500000 8N1，按板级 dts） 复用与电平核对 | R03-013-P427 |
-| 寄存器与标志 | termios / RS485 属性 | 示例地址 0x4F；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-013-R544 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-013-T910 |
-| 错误注入与恢复 | /dev/ttyS2 不存在（DT uart 节点未启用或编号不同） | 轮询超时 15 ms；清标志后重试并记录波形 | R03-013-E156 |
-| 复核命令与证据 | `gpioget -c gpiochip0 42` | RK3588（Rock 5B / Orange Pi 5）；保留日志/抓包/寄存器读回 | R03-013-C573 |
+| 本页引脚组合 | UART2 调试串口（通常 1500000 8N1，按板级 dts）；UART 引脚（uartX_TX/RX 复用） | UART 引脚（uartX_TX/RX 复用） / UART2 调试串口（通常 1500000 8N1，按板级 dts） 复用与电平核对 | |
+| 寄存器与标志 | termios / RS485 属性 | 示例地址 0x4F；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | /dev/ttyS2 不存在（DT uart 节点未启用或编号不同） | 轮询超时 15 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioget -c gpiochip0 42` | RK3588（Rock 5B / Orange Pi 5）；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：UART2 调试串口（通常 1500000 8N1，按板级 dts） → termios → /dev/ttyS2 不存在（DT uart 节点未启用或编号不同） → `gpioget -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-013-rockchip-uart-0760；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x29 0x0E 0x98 0x39 41` | UART 回显/帧解析比对 | R03-013-V406 |
-| V2 | `3F 0D 0A 0x8A 0x72 0x6D 0x8A 41` | UART 回显/帧解析比对 | R03-013-V880 |
-| V3 | `3F 0D 0A 0x88 0x53 0x92 0x67 41` | UART 回显/帧解析比对 | R03-013-V569 |
-| V4 | `3F 0D 0A 0x03 0xB6 0xF7 0xF6 41` | UART 回显/帧解析比对 | R03-013-V919 |
-| V5 | `3F 0D 0A 0xA2 0xE5 0x04 0x22 41` | UART 回显/帧解析比对 | R03-013-V080 |
-| V6 | `3F 0D 0A 0x59 0x91 0x19 0x9B 41` | UART 回显/帧解析比对 | R03-013-V356 |
-| V7 | `3F 0D 0A 0x13 0xE2 0xBF 0x74 41` | UART 回显/帧解析比对 | R03-013-V548 |
-| V8 | `3F 0D 0A 0x61 0x39 0xE5 0xD0 41` | UART 回显/帧解析比对 | R03-013-V389 |
+| V1 | `3F 0D 0A 0x29 0x0E 0x98 0x39 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x8A 0x72 0x6D 0x8A 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x88 0x53 0x92 0x67 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x03 0xB6 0xF7 0xF6 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xA2 0xE5 0x04 0x22 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x59 0x91 0x19 0x9B 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x13 0xE2 0xBF 0x74 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x61 0x39 0xE5 0xD0 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-013 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4F; SPEED=400000; BITRATE=125k; SAMPLE=81; TIMEOUT_MS=15
-echo 'R03-013 uart rockchip 926114'
+echo ' uart rockchip 926114'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-013 uart rockchip 926114'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-014（同系列同表型）](./r03-rockchip-pinout-014.md)
-- [上一轮同类速查表 R02](./r02-rockchip-pinout-013.md)
+- [相关速查表：（同系列同表型）](./r03-rockchip-pinout-014.md)
+- [上一轮同类速查表](./r02-rockchip-pinout-013.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：UART TX/RX 交叉与调试串口引](./r03-rockchip-pinout-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：UART RS232/RS485 收发](./r03-rockchip-pinout-014.md)

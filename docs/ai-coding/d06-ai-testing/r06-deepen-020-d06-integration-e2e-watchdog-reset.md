@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·看门狗复位流程 的 AI 生成测试审查与失败修复——失败截图缺失"
-description: "集成与端到端测试生成·看门狗复位流程 的测试审查与失败修复（失败截图缺失）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·看门狗复位流程的 AI 生成测试审查与失败修复——失败截图缺失"
+description: "集成与端到端测试生成·看门狗复位流程的测试审查与失败修复（失败截图缺失）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-020-d06-integration-e2e-watchdog-reset.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q -m integration"
@@ -20,9 +18,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·看门狗复位流程 的 AI 生成测试审查与失败修复——失败截图缺失
+# 集成与端到端测试生成·看门狗复位流程的 AI 生成测试审查与失败修复——失败截图缺失
 
-口径 etnh64：电流 273 mA、掩码 0xA2A2、温度 32 °C、频率 477 kHz。 对照 etnh64：频率 489 kHz；阈值 74 %；偏移 0xB4B6；总线 I2C；功率 285 mW；温度 86 °C；主题 集成与端到端测试生成·看门狗复位流程 的测试审查与失败修复失败截图缺失。 核对 etnh64：温度 28 °C，掩码 0xA2A2，频率 550 kHz，校验 0x72DC，时钟 83 MHz。
+口径 etnh64：电流 273 mA、掩码 0xA2A2、温度 32 °C、频率 477 kHz。对照 etnh64：频率 489 kHz；阈值 74 %；偏移 0xB4B6；总线 I2C；功率 285 mW；温度 86 °C；主题集成与端到端测试生成·看门狗复位流程的测试审查与失败修复失败截图缺失。核对 etnh64：温度 28 °C，掩码 0xA2A2，频率 550 kHz，校验 0x72DC，时钟 83 MHz。
 
 ## 适用范围与核验口径（rasimh）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 etnh64：阈值 60 %、温度 17 °C、重试 7 轮、偏移 0xBA57、时钟 216 MHz、电压 2.6 V。 核对 etnh64：步长 57 B；掩码 0xA2A2；重试 4 次；阈值 80 %。 配置 etnh64：超时 159 ms、样本 92 份、时钟 96 MHz、总线 GPIO、重试 7 轮。
+口径 etnh64：阈值 60 %、温度 17 °C、重试 7 轮、偏移 0xBA57、时钟 216 MHz、电压 2.6 V。核对 etnh64：步长 57 B；掩码 0xA2A2；重试 4 次；阈值 80 %。配置 etnh64：超时 159 ms、样本 92 份、时钟 96 MHz、总线 GPIO、重试 7 轮。
 
 ## 核心要点（8 条）（rasimh）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-020） |
 | `pytest -q -k watchdog_reset --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-020） |
 
-样例 etnh64：功率 567 mW；步长 28 KB；温度 65 °C；电流 828 mA；阈值 88 %。 基线 etnh64：阈值 73 %；偏移 0x13E5；样本 108 份；步长 54 B；频率 322 kHz。 示例 etnh64：时钟 160 MHz、温度 86 °C、校验 0x6302、功率 271 mW、超时 565 ms。
+样例 etnh64：功率 567 mW；步长 28 KB；温度 65 °C；电流 828 mA；阈值 88 %。基线 etnh64：阈值 73 %；偏移 0x13E5；样本 108 份；步长 54 B；频率 322 kHz。示例 etnh64：时钟 160 MHz、温度 86 °C、校验 0x6302、功率 271 mW、超时 565 ms。
 
 ```python
 # AI 生成测试审查与修复（看门狗复位流程，问题：失败截图缺失）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=76%, record=D06-deepen-020"
 
 ## 可核验事实清单（10 条）（rasimh）
 
-- **事实 1：** 记录 D06-deepen-020：看门狗复位流程 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x02ED / 29 ms / 2.9 V / ADC / E0165 / 核验日期：2026-12-17）（D06-deepen-020）
+- **事实 1：** 记录 D06-deepen-020：看门狗复位流程使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x02ED / 29 ms / 2.9 V / ADC / E0165 / 核验日期：2026-12-17）（D06-deepen-020）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「看门狗复位流程」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0F92 / 42 ms / 3.0 V / DMA / E0168 / 核验日期：2026-12-17）（D06-deepen-020）
 - **事实 3：** 失败模式：AI 生成测试出现「失败截图缺失」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0FA9 / 55 ms / 3.1 V / UART / E0171 / 核验日期：2026-12-17）（D06-deepen-020）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x039C / 68 ms / 3.2 V / SPI / E0174 / 核验日期：2026-12-17）（D06-deepen-020）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=76%, record=D06-deepen-020"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C054 / 112 MHz / 94 ms / 3.1 V / 82% / 148 KB / R06-D06 / E0612 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C054 / 112 MHz / 94 ms / 3.1 V / 82% / 148 KB / E0612 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rasimh）
 
-记录 etnh64：频率 287 kHz；接口 UART；偏移 0xB4B6；步长 34 KB；温度 22 °C；超时 475 ms。 复核 etnh64：频率 707 kHz；校验 0x63B1；电流 267 mA；阈值 94 %；温度 26 °C；接口 ADC。 核对 etnh64：接口 I2C；偏移 0x13E5；电流 872 mA；时钟 29 MHz；功率 645 mW；校验 0xAFCA；命令 pytest -q -m integration。
+记录 etnh64：频率 287 kHz；接口 UART；偏移 0xB4B6；步长 34 KB；温度 22 °C；超时 475 ms。复核 etnh64：频率 707 kHz；校验 0x63B1；电流 267 mA；阈值 94 %；温度 26 °C；接口 ADC。核对 etnh64：接口 I2C；偏移 0x13E5；电流 872 mA；时钟 29 MHz；功率 645 mW；校验 0xAFCA；命令 pytest -q -m integration。
 
-验收 etnh64：偏移 0x5C17；功率 871 mW；总线 DMA；超时 314 ms。 归档 etnh64：步长 42 B、时钟 17 MHz、超时 600 ms、功率 699 mW、偏移 0xB88F、频率 645 kHz。 归档 etnh64：电压 3.1 V、接口 PWM、阈值 58 %、总线 ADC、频率 206 kHz、超时 449 ms。
+验收 etnh64：偏移 0x5C17；功率 871 mW；总线 DMA；超时 314 ms。归档 etnh64：步长 42 B、时钟 17 MHz、超时 600 ms、功率 699 mW、偏移 0xB88F、频率 645 kHz。归档 etnh64：电压 3.1 V、接口 PWM、阈值 58 %、总线 ADC、频率 206 kHz、超时 449 ms。
 
-复核 etnh64：样本 63 组、总线 GPIO、重试 8 次、电压 3.5 V、偏移 0xB88F、功率 525 mW。 验收 etnh64：阈值 94 %；功率 58 mW；频率 166 kHz；步长 39 KB。 跟踪 etnh64：掩码 0x2460，步长 27 KB，校验 0x6302，重试 1 次。 口径 etnh64：掩码 0x2460，步长 11 KB，接口 CAN，电压 2.4 V，偏移 0xB88F，频率 13 kHz。 样例 etnh64：重试 2 轮、电压 1.9 V、总线 GPIO、步长 7 B。
+复核 etnh64：样本 63 组、总线 GPIO、重试 8 次、电压 3.5 V、偏移 0xB88F、功率 525 mW。验收 etnh64：阈值 94 %；功率 58 mW；频率 166 kHz；步长 39 KB。跟踪 etnh64：掩码 0x2460，步长 27 KB，校验 0x6302，重试 1 次。口径 etnh64：掩码 0x2460，步长 11 KB，接口 CAN，电压 2.4 V，偏移 0xB88F，频率 13 kHz。样例 etnh64：重试 2 轮、电压 1.9 V、总线 GPIO、步长 7 B。
 
 ## 关联阅读（rasimh）
 
-- R06 基础页：[r06-020-d06-integration-e2e-watchdog-reset.md](r06-020-d06-integration-e2e-watchdog-reset.md)
-- 同模块 R06 关联页（D06-new-066）：[r06-066-d06-mutation-condition-remove.md](r06-066-d06-mutation-condition-remove.md)
+- 基础页：[r06-020-d06-integration-e2e-watchdog-reset.md](r06-020-d06-integration-e2e-watchdog-reset.md)
+- 同模块关联页（D06-new-066）：[r06-066-d06-mutation-condition-remove.md](r06-066-d06-mutation-condition-remove.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rasimh）
 
-验收 etnh64：功率 342 mW、偏移 0x13E5、接口 SPI、总线 I2C、校验 0x0F2B、电压 3.3 V。 配置 etnh64：校验 0x510C、频率 733 kHz、时钟 203 MHz、接口 ADC、偏移 0xB88F、总线 SPI。 口径 etnh64：电压 2.4 V，总线 CAN，电流 252 mA，步长 35 KB，接口 SPI。 口径 etnh64：超时 272 ms；步长 53 KB；重试 8 次；样本 33 条。 提醒 etnh64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·看门狗复位流程 的测试审查与失败修复失败截图缺失」记录不符以官方最新页面为准。 核对 etnh64：记录 D06-deepen-020 的主题为「集成与端到端测试生成·看门狗复位流程 的测试审查与失败修复失败截图缺失」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
+验收 etnh64：功率 342 mW、偏移 0x13E5、接口 SPI、总线 I2C、校验 0x0F2B、电压 3.3 V。配置 etnh64：校验 0x510C、频率 733 kHz、时钟 203 MHz、接口 ADC、偏移 0xB88F、总线 SPI。口径 etnh64：电压 2.4 V，总线 CAN，电流 252 mA，步长 35 KB，接口 SPI。口径 etnh64：超时 272 ms；步长 53 KB；重试 8 次；样本 33 条。提醒 etnh64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·看门狗复位流程的测试审查与失败修复失败截图缺失」记录不符以官方最新页面为准。核对 etnh64：记录 D06-deepen-020 的主题为「集成与端到端测试生成·看门狗复位流程的测试审查与失败修复失败截图缺失」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·CAN 帧收发的 AI 生成测试审查与失败修复——响应只判状态](./r06-deepen-019-d06-integration-e2e-can-frame.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·需求追踪的 AI 生成测试审查与失败修复——追踪断裂](./r06-deepen-021-d06-spec-requirements-trace.md)

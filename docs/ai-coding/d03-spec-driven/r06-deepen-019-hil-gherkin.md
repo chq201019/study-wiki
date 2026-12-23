@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：嵌入式 HIL 的Given-When-Then 验收——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "hil", "gherkin", "deepen"]
+title: "深化：规格驱动：嵌入式 HIL 的Given-When-Then 验收—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-019-hil-gherkin.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：嵌入式 HIL 的Given-When-Then 验收——R06 失败案例、复现验证与清单
+# 规格驱动：嵌入式 HIL 的Given-When-Then 验收—— 失败案例、复现验证与清单
 
-验收 jhzs27：超时 399 ms，电压 3.4 V，电流 70 mA，时钟 182 MHz，阈值 90 %，总线 ADC。 样例 jhzs27：接口 DMA；超时 436 ms；样本 41 条；总线 ADC；主题 嵌入式 HIL · Given-When-Then 验收。 复核 jhzs27：重试 1 轮，电流 851 mA，校验 0x06C6，接口 GPIO。
+验收 jhzs27：超时 399 ms，电压 3.4 V，电流 70 mA，时钟 182 MHz，阈值 90 %，总线 ADC。样例 jhzs27：接口 DMA；超时 436 ms；样本 41 条；总线 ADC；主题嵌入式 HIL · Given-When-Then 验收。复核 jhzs27：重试 1 轮，电流 851 mA，校验 0x06C6，接口 GPIO。
 
 ## 适用范围与核验口径（ustqiw）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 jhzs27：阈值 88 %；电压 3.0 V；接口 DMA；功率 296 mW。 复核 jhzs27：偏移 0xCC84；样本 26 组；功率 550 mW；时钟 110 MHz。 归档 jhzs27：样本 31 组、偏移 0x1E3E、超时 267 ms、校验 0xD8D1。
+示例 jhzs27：阈值 88 %；电压 3.0 V；接口 DMA；功率 296 mW。复核 jhzs27：偏移 0xCC84；样本 26 组；功率 550 mW；时钟 110 MHz。归档 jhzs27：样本 31 组、偏移 0x1E3E、超时 267 ms、校验 0xD8D1。
 
 ## 核心要点（8 条）（ustqiw）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-019） |
 | `pytest -q -k hil_gherkin --junitxml=reports/hil-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-019） |
 
-示例 jhzs27：偏移 0xCC84；校验 0xAE50；接口 SPI；电流 212 mA；频率 518 kHz；重试 6 次。 配置 jhzs27：掩码 0x15AB，阈值 59 %，步长 20 KB，接口 I2C。 跟踪 jhzs27：重试 6 轮；频率 637 kHz；电压 2.6 V；阈值 67 %；样本 12 份；偏移 0x127C。
+示例 jhzs27：偏移 0xCC84；校验 0xAE50；接口 SPI；电流 212 mA；频率 518 kHz；重试 6 次。配置 jhzs27：掩码 0x15AB，阈值 59 %，步长 20 KB，接口 I2C。跟踪 jhzs27：重试 6 轮；频率 637 kHz；电压 2.6 V；阈值 67 %；样本 12 份；偏移 0x127C。
 
 ```markdown
 # features/hil-gherkin.feature
@@ -142,27 +140,31 @@ def test_acceptance_hil_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090C5 / 88 MHz / 207 ms / 3.2 V / 81% / 261 KB / R06-D03 / E0646 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090C5 / 88 MHz / 207 ms / 3.2 V / 81% / 261 KB / E0646 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ustqiw）
 
-配置 jhzs27：偏移 0xCC84；电流 539 mA；功率 787 mW；掩码 0xFF8B；校验 0x91AE；时钟 21 MHz。 样例 jhzs27：超时 127 ms，温度 82 °C，样本 74 组，步长 55 KB，掩码 0x26FE。 验收 jhzs27：样本 113 组、接口 PWM、电流 491 mA、掩码 0xFF8B、步长 60 B、电压 3.1 V；命令 pytest --collect-only -q。
+配置 jhzs27：偏移 0xCC84；电流 539 mA；功率 787 mW；掩码 0xFF8B；校验 0x91AE；时钟 21 MHz。样例 jhzs27：超时 127 ms，温度 82 °C，样本 74 组，步长 55 KB，掩码 0x26FE。验收 jhzs27：样本 113 组、接口 PWM、电流 491 mA、掩码 0xFF8B、步长 60 B、电压 3.1 V；命令 pytest --collect-only -q。
 
-样例 jhzs27：时钟 16 MHz；总线 PWM；掩码 0x8D92；样本 25 条；重试 1 轮。 记录 jhzs27：温度 16 °C；样本 76 份；时钟 32 MHz；掩码 0xFF8B；偏移 0xED3B。 基线 jhzs27：温度 34 °C；电压 3.3 V；重试 5 轮；掩码 0xFF8B；接口 UART。
+样例 jhzs27：时钟 16 MHz；总线 PWM；掩码 0x8D92；样本 25 条；重试 1 轮。记录 jhzs27：温度 16 °C；样本 76 份；时钟 32 MHz；掩码 0xFF8B；偏移 0xED3B。基线 jhzs27：温度 34 °C；电压 3.3 V；重试 5 轮；掩码 0xFF8B；接口 UART。
 
-口径 jhzs27：电压 2.5 V，频率 776 kHz，步长 60 KB，超时 492 ms，阈值 59 %，校验 0xC4F0。 归档 jhzs27：电流 164 mA，阈值 82 %，偏移 0xD4E6，重试 6 轮，超时 442 ms。 口径 jhzs27：电压 3.6 V；步长 41 KB；校验 0x06C6；频率 435 kHz；功率 366 mW；时钟 228 MHz。 归档 jhzs27：偏移 0xCC84、总线 ADC、接口 GPIO、时钟 226 MHz、温度 35 °C。 样例 jhzs27：电压 2.4 V；接口 GPIO；掩码 0x8D92；样本 14 份；温度 89 °C。
+口径 jhzs27：电压 2.5 V，频率 776 kHz，步长 60 KB，超时 492 ms，阈值 59 %，校验 0xC4F0。归档 jhzs27：电流 164 mA，阈值 82 %，偏移 0xD4E6，重试 6 轮，超时 442 ms。口径 jhzs27：电压 3.6 V；步长 41 KB；校验 0x06C6；频率 435 kHz；功率 366 mW；时钟 228 MHz。归档 jhzs27：偏移 0xCC84、总线 ADC、接口 GPIO、时钟 226 MHz、温度 35 °C。样例 jhzs27：电压 2.4 V；接口 GPIO；掩码 0x8D92；样本 14 份；温度 89 °C。
 
 ## 关联阅读（ustqiw）
 
-- R06 基础页：[r06-019-hil-gherkin.md](r06-019-hil-gherkin.md)
-- 同模块 R06 关联页（D03-new-011）：[r06-011-property-prd.md](r06-011-property-prd.md)
+- 基础页：[r06-019-hil-gherkin.md](r06-019-hil-gherkin.md)
+- 同模块关联页（D03-new-011）：[r06-011-property-prd.md](r06-011-property-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ustqiw）
 
-复核 jhzs27：总线 DMA，重试 7 次，掩码 0x8D92，功率 860 mW，校验 0x91AE。 复核 jhzs27：电流 681 mA，偏移 0x1E3E，重试 2 轮，掩码 0xFF8B。 对照 jhzs27：频率 476 kHz；步长 9 KB；电压 2.3 V；接口 DMA；温度 81 °C；阈值 90 %。 核对 jhzs27：样本 93 条；温度 54 °C；步长 64 B；电压 2.7 V；总线 ADC；接口 UART。 提醒 jhzs27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 jhzs27：记录 D03-deepen-019 的主题为「嵌入式 HIL · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+复核 jhzs27：总线 DMA，重试 7 次，掩码 0x8D92，功率 860 mW，校验 0x91AE。复核 jhzs27：电流 681 mA，偏移 0x1E3E，重试 2 轮，掩码 0xFF8B。对照 jhzs27：频率 476 kHz；步长 9 KB；电压 2.3 V；接口 DMA；温度 81 °C；阈值 90 %。核对 jhzs27：样本 93 条；温度 54 °C；步长 64 B；电压 2.7 V；总线 ADC；接口 UART。提醒 jhzs27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · Given-When-Then 验收」记录不符以官方最新页面为准。核对 jhzs27：记录 D03-deepen-019 的主题为「嵌入式 HIL · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的接口契约—— 失败案例、复现验证与清单](./r06-deepen-018-hil-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的测试计划与追踪—— 失败案例、复现验证与清单](./r06-deepen-020-hil-test-plan.md)

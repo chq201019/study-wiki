@@ -1,15 +1,13 @@
 ---
-title: "STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射（STM32F407VGT6 · R01-001）"
-description: "STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射（STM32F407VGT6）"
+description: "STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F407VGT6 / STM32CubeF4 v1.28.0 / HAL v1.28.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射（STM32F407VGT6 · R01-001）
+# STM32F4 移植/验证速查表：从 STM32F4 迁到 STM32G4：GPIO 与引脚映射（STM32F407VGT6）
 
-> **适用型号/版本**：STM32F4（代表型号：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F4（代表型号：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,7 +37,7 @@ sources:
 2. **工具链构建** — STM32F4 侧：STM32F4：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；STM32G4 侧：STM32G4：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；从 STM32F4 迁到 STM32G4 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 3. **回归验证与验收**：源（STM32F4）源平台基线：STM32F4；目标（STM32G4）目标平台：STM32G4；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 4. **错误码与诊断** — STM32F4 侧：STM32F4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；STM32G4 侧：STM32G4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；从 STM32F4 迁到 STM32G4 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
-5. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（STM32G4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+5. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（STM32G4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 6. **串口日志与可观测性** — STM32F4 侧：STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；STM32G4 侧：STM32G4：STM32CubeG4 v1.6.0 / HAL v1.6.x；从 STM32F4 迁到 STM32G4 时执行并验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
 7. **UART/I2C/SPI 外设参数**：源（STM32F4）STM32F4 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；目标（STM32G4）STM32G4 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
 8. **电气与逻辑电平** — STM32F4 侧：STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；STM32G4 侧：STM32G4：1.71–3.6V；GPIO 多数 5V 容忍（FT）；从 STM32F4 迁到 STM32G4 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
@@ -56,7 +54,7 @@ sources:
 | 工具链构建 | STM32F4：'arm-none-eabi-gcc --version && arm-none-eabi-size --version' | STM32G4：'arm-none-eabi-gcc --version && arm-none-eabi-size --version' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | 回归验证与验收 | 源平台基线：STM32F4 | 目标平台：STM32G4 | 按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号 |
 | 错误码与诊断 | STM32F4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target | STM32G4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
-| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
+| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
 | 串口日志与可观测性 | STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x | STM32G4：STM32CubeG4 v1.6.0 / HAL v1.6.x | 统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因 |
 
 ## 命令 / 代码片段
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-f4-porting-002](./r01-stm32-f4-porting-002.md)
+
+---
+
+**上一篇**：[STM32F4 引脚映射速查表：PWM/定时器资源（STM32F4）（STM32F411CEU6](./r01-stm32-f4-pinout-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32](./r01-stm32-f4-porting-002.md)

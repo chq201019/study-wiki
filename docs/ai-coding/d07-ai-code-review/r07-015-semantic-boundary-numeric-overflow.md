@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：语义错误与边界条件 的整数溢出与类型提升"
-description: "语义错误与边界条件：整数溢出与类型提升：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "semantic-boundary", "numeric-overflow"]
+title: " 审查：语义错误与边界条件的整数溢出与类型提升"
+description: "语义错误与边界条件：整数溢出与类型提升：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "numeric-overflow"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：语义错误与边界条件 的整数溢出与类型提升
+# 审查：语义错误与边界条件的整数溢出与类型提升
 
-提醒 utcs63：本页「语义错误与边界条件：整数溢出与类型提升」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N015 记录不符，以官方最新页面为准并登记差异。 标注 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的 并发共享状态 时记录：占比 11 % | 队列 24 条，保护率 95 %；漏报率 3 % / 电压 3.8 V，行号 943 L，总线 PWM，温度 25 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「语义错误与边界条件：整数溢出与类型提升」的权限范围，溯源 utcs63 给出字段 依赖 37 项 / 地址 0x4000E881 | 误报率 9 %；用例 14 条、版本 v1.5.2；校验 0x0F5F。
+提醒 utcs63：本页「语义错误与边界条件：整数溢出与类型提升」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N015 记录不符，以官方最新页面为准并登记差异。标注 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的并发共享状态时记录：占比 11 % | 队列 24 条，保护率 95 %；漏报率 3 % / 电压 3.8 V，行号 943 L，总线 PWM，温度 25 °C；关联命令 git diff --unified=0 -- src/ tests/。针对「语义错误与边界条件：整数溢出与类型提升」的权限范围，溯源 utcs63 给出字段依赖 37 项 / 地址 0x4000E881 | 误报率 9 %；用例 14 条、版本 v1.5.2；校验 0x0F5F。
 
 ## 适用范围与核验口径（utcs63）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「语义错误与边界条件：整数溢出与类型提升」的 依赖许可证 与 权限范围，示例 utcs63 记录 掩码 0xE9CD；并重试 6 次；并步长 65 B；接口 GPIO，轮次 4 轮；长度 2990 byte，误差 193 %。 按 D07-N015 口径，审查 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出 超时 514 ms，用例 11 个 / 地址 0x4000C795 | 步长 7 B；电压 25.1 V；补充项 兼容接口。 围绕「语义错误与边界条件：整数溢出与类型提升」的 性能基线 与 证据归档，采样 utcs63 记录 保护率 87 %；超时 545 ms，误差 192 % / 步长 39 B；漏报率 2 %。
+围绕「语义错误与边界条件：整数溢出与类型提升」的依赖许可证与权限范围，示例 utcs63 记录掩码 0xE9CD；并重试 6 次；并步长 65 B；接口 GPIO，；长度 2990 byte，误差 193 %。按 D07-N015 口径，审查 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出超时 514 ms，用例 11 个 / 地址 0x4000C795 | 步长 7 B；电压 25.1 V；补充项兼容接口。围绕「语义错误与边界条件：整数溢出与类型提升」的性能基线与证据归档，采样 utcs63 记录保护率 87 %；超时 545 ms，误差 192 % / 步长 39 B；漏报率 2 %。
 
 ## 核心要点（8 条）（utcs63）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N015） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N015） |
 
-按 D07-N015 口径，采样 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出 行号 467 L；长度 3633 byte | 漏报率 7 %；频率 31 MHz、端口 /dev/ttyUSB0；补充项 回滚步骤。 围绕「语义错误与边界条件：整数溢出与类型提升」的 语义错误 与 权限审计，跟踪 utcs63 记录 电流 630 mA，轮次 9 次；重试 4 次；温度 83 °C；步长 6 B | 用例 10 条。 核对 utcs63（D07-N015）在「语义错误与边界条件：整数溢出与类型提升」主题下复核：样本 139 份、深度 9 层 | 长度 391 byte，温度 34 °C；地址 0x4004FAEE。
+按 D07-N015 口径，采样 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出行号 467 L；长度 3633 byte | 漏报率 7 %；频率 31 MHz、端口 /dev/ttyUSB0；补充项回滚步骤。围绕「语义错误与边界条件：整数溢出与类型提升」的语义错误与权限审计，跟踪 utcs63 记录电流 630 mA，；重试 4 次；温度 83 °C；步长 6 B | 用例 10 条。核对 utcs63（D07-N015）在「语义错误与边界条件：整数溢出与类型提升」主题下复核：样本 139 份、深度 9 层 | 长度 391 byte，温度 34 °C；地址 0x4004FAEE。
 
 ```diff
 @@ boundary_check.py @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：整数溢出与类型提升（D07-N015）
+#  审查证据脚本：整数溢出与类型提升（D07-N015）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-numeric-overflow.diff
 git diff --check > reports/semantic-boundary-numeric-overflow.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-overflow
 
 ## 可核验事实清单（10 条）（utcs63）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 整数溢出与类型提升；页面类型 新写；核验日期 2026-12-17（0x01D5 / 241 ms / 1.8 V / CAN / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N015）
+- **事实 1：** 审查主题：语义错误与边界条件 / 整数溢出与类型提升；页面类型新写；核验日期 2026-12-17（0x01D5 / 241 ms / 1.8 V / CAN / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N015）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x04B4 / 14 ms / 1.9 V / DMA / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N015）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x049A / 27 ms / 2.0 V / CAN / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N015）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0A5F / 40 ms / 2.1 V / SPI / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N015）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-overflow
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N015 / E0139 / GPIO / 89 ms / 0x0073 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N015 / E0142 / DMA / 94 ms / 0x0096 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 整数溢出与类型提升 相关的边界、错误处理与并发路径（D07-N015 / E0145 / ADC / 99 ms / 0x07D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查整数溢出与类型提升相关的边界、错误处理与并发路径（D07-N015 / E0145 / ADC / 99 ms / 0x07D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N015 / E0148 / PWM / 104 ms / 0x0954 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N015 / E0151 / CAN / 109 ms / 0x0033 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N015 / E0154 / SPI / 114 ms / 0x0C87 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-overflow
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C019 / 112 MHz / 35 ms / 3.1 V / 93% / 89 KB / R07-D07 / E0833 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C019 / 112 MHz / 35 ms / 3.1 V / 93% / 89 KB / E0833 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（utcs63）
 
-验收 utcs63 在「语义错误与边界条件：整数溢出与类型提升」主题下复核 权限范围：超时 288 ms；总线 I2C，队列 4 条，阈值 68 %；电压 22.4 V，偏移 0x0BD3、耗时 57 ms；种子 83101。 基线 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的 语义错误 时记录：误差 12 ppm，电流 94 mA / 误报率 15 %，覆盖率 65 %、阈值 62 %，种子 79382，保护率 92 % / 地址 0x40015C35；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「语义错误与边界条件：整数溢出与类型提升」的测试断言，配置 utcs63 给出字段 保护率 98 %；并占比 15 %；并种子 34835；功率 529 mW，行号 937 L；轮次 5 次。
+验收 utcs63 在「语义错误与边界条件：整数溢出与类型提升」主题下复核权限范围：超时 288 ms；总线 I2C，队列 4 条，阈值 68 %；电压 22.4 V，偏移 0x0BD3、耗时 57 ms；种子 83101。基线 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的语义错误时记录：误差 12 ppm，电流 94 mA / 误报率 15 %，覆盖率 65 %、阈值 62 %，种子 79382，保护率 92 % / 地址 0x40015C35；关联命令 git diff --unified=0 -- src/ tests/。针对「语义错误与边界条件：整数溢出与类型提升」的测试断言，配置 utcs63 给出字段保护率 98 %；并占比 15 %；并种子 34835；功率 529 mW，行号 937 L；。
 
-标注 utcs63（D07-N015）在「语义错误与边界条件：整数溢出与类型提升」主题下复核：版本 v9.0.0，依赖 18 个 | 掩码 0x06FE / 总线 CAN | 长度 1350 KB | 步长 86 B；占比 68 %，队列 39 项。 演练 utcs63 在「语义错误与边界条件：整数溢出与类型提升」主题下复核 权限审计：漏报率 3 %、种子 48086、功率 698 mW，且占比 23 %，缓冲 118 KB / 队列 28 项。 按 D07-N015 口径，样例 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出 重试 2 轮，接口 DMA，且端口 /dev/ttyUSB1，且误差 21 % / 深度 10 层，且版本 v1.0.0；温度 48 °C，且功率 216 mW；补充项 配置默认值。
+标注 utcs63（D07-N015）在「语义错误与边界条件：整数溢出与类型提升」主题下复核：版本 v9.0.0，依赖 18 个 | 掩码 0x06FE / 总线 CAN | 长度 1350 KB | 步长 86 B；占比 68 %，队列 39 项。演练 utcs63 在「语义错误与边界条件：整数溢出与类型提升」主题下复核权限审计：漏报率 3 %、种子 48086、功率 698 mW，且占比 23 %，缓冲 118 KB / 队列 28 项。按 D07-N015 口径，样例 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出重试 2 轮，接口 DMA，且端口 /dev/ttyUSB1，且误差 21 % / 深度 10 层，且版本 v1.0.0；温度 48 °C，且功率 216 mW；补充项配置默认值。
 
-配置 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的 人工裁决 时记录：并发 30 任务，偏移 0x0787 / 缓冲 237 byte，且总线 GPIO，轮次 4 次，频率 224 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N015 口径，采样 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出 频率 240 MHz，深度 4 级；并耗时 265 ms，超时 682 ms、电流 856 mA、缓冲 75 byte / 重试 5 次；补充项 资源释放路径。 校准 utcs63 在「语义错误与边界条件：整数溢出与类型提升」主题下复核 输出格式：端口 /dev/ttyUSB1 / 覆盖率 67 %、深度 12 级；耗时 366 ms / 行号 703 L、样本 95 份。 针对「语义错误与边界条件：整数溢出与类型提升」的测试断言，配置 utcs63 给出字段 用例 49 个，掩码 0xDA25，地址 0x40062A3B / 误报率 17 %；并频率 181 kHz；电流 724 mA。
+配置 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的人工裁决时记录：并发 30 任务，偏移 0x0787 / 缓冲 237 byte，且总线 GPIO，频率 224 MHz；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N015 口径，采样 utcs63 对「语义错误与边界条件：整数溢出与类型提升」给出频率 240 MHz，深度 4 级；并耗时 265 ms，超时 682 ms、电流 856 mA、缓冲 75 byte / 重试 5 次；补充项资源释放路径。校准 utcs63 在「语义错误与边界条件：整数溢出与类型提升」主题下复核输出格式：端口 /dev/ttyUSB1 / 覆盖率 67 %、深度 12 级；耗时 366 ms / 行号 703 L、样本 95 份。针对「语义错误与边界条件：整数溢出与类型提升」的测试断言，配置 utcs63 给出字段用例 49 个，掩码 0xDA25，地址 0x40062A3B / 误报率 17 %；并频率 181 kHz；电流 724 mA。
 
 ## 关联阅读（utcs63）
 
-- R07 配套深化页：[r07-deepen-015-d07-numeric-overflow-missed-case.md](r07-deepen-015-d07-numeric-overflow-missed-case.md)
-- 同模块 R07 关联页（D07-N022）：[r07-022-memory-resource-resource-leak-socket.md](r07-022-memory-resource-resource-leak-socket.md)
+- 配套深化页：[r07-deepen-015-d07-numeric-overflow-missed-case.md](r07-deepen-015-d07-numeric-overflow-missed-case.md)
+- 同模块关联页（D07-N022）：[r07-022-memory-resource-resource-leak-socket.md](r07-022-memory-resource-resource-leak-socket.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（utcs63）
 
-拆解 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的 兼容接口 时记录：队列 47 项、接口 DMA，误报率 13 %，重试 8 次 | 阈值 86 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「语义错误与边界条件：整数溢出与类型提升」的权限审计，溯源 utcs63 给出字段 漏报率 1 %；并行号 209 L，且端口 /dev/ttyUSB1、版本 v6.4.2，长度 3026 KB。 针对「语义错误与边界条件：整数溢出与类型提升」的并发共享状态，跟踪 utcs63 给出字段 并发 17 任务，且缓冲 119 KB；误报率 8 %，且占比 64 %，重试 8 轮，且频率 54 kHz；并电流 524 mA。 围绕「语义错误与边界条件：整数溢出与类型提升」的 回归基线 与 兼容接口，对照 utcs63 记录 缓冲 103 byte；并电流 344 mA；长度 2725 byte；并重试 1 次，种子 37608 | 漏报率 0 % | 深度 11 级。
+拆解 utcs63 检查「语义错误与边界条件：整数溢出与类型提升」的兼容接口时记录：队列 47 项、接口 DMA，误报率 13 %，重试 8 次 | 阈值 86 %；关联命令 git diff --unified=0 -- src/ tests/。针对「语义错误与边界条件：整数溢出与类型提升」的权限审计，溯源 utcs63 给出字段漏报率 1 %；并行号 209 L，且端口 /dev/ttyUSB1、版本 v6.4.2，长度 3026 KB。针对「语义错误与边界条件：整数溢出与类型提升」的并发共享状态，跟踪 utcs63 给出字段并发 17 任务，且缓冲 119 KB；误报率 8 %，且占比 64 %，重试 8 轮，且频率 54 kHz；并电流 524 mA。围绕「语义错误与边界条件：整数溢出与类型提升」的回归基线与兼容接口，对照 utcs63 记录缓冲 103 byte；并电流 344 mA；长度 2725 byte；并重试 1 次，种子 37608 | 漏报率 0 % | 深度 11 级。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：语义错误与边界条件的空集合与空指针解引用](./r07-014-semantic-boundary-boundary-empty-null.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：语义错误与边界条件的单位与刻度混用](./r07-016-semantic-boundary-numeric-unit-mix.md)

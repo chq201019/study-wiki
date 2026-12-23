@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·排序稳定性 的 AI 生成测试审查与失败修复——不变量错误"
-description: "属性测试与不变量·排序稳定性 的测试审查与失败修复（不变量错误）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·排序稳定性的 AI 生成测试审查与失败修复——不变量错误"
+description: "属性测试与不变量·排序稳定性的测试审查与失败修复（不变量错误）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-053-d06-property-sort-stable.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "pytest --hypothesis-show-statistics"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·排序稳定性 的 AI 生成测试审查与失败修复——不变量错误
+# 属性测试与不变量·排序稳定性的 AI 生成测试审查与失败修复——不变量错误
 
-归档 fhnv08：电压 3.2 V、时钟 177 MHz、总线 UART、样本 118 组、步长 5 KB。 示例 fhnv08：温度 25 °C；接口 I2C；重试 7 次；超时 551 ms；功率 66 mW；掩码 0x4EB8；主题 属性测试与不变量·排序稳定性 的测试审查与失败修复不变量错误。 归档 fhnv08：校验 0x8EFE，步长 58 B，电流 882 mA，时钟 143 MHz，超时 326 ms，电压 2.9 V。
+归档 fhnv08：电压 3.2 V、时钟 177 MHz、总线 UART、样本 118 组、步长 5 KB。示例 fhnv08：温度 25 °C；接口 I2C；重试 7 次；超时 551 ms；功率 66 mW；掩码 0x4EB8；主题属性测试与不变量·排序稳定性的测试审查与失败修复不变量错误。归档 fhnv08：校验 0x8EFE，步长 58 B，电流 882 mA，时钟 143 MHz，超时 326 ms，电压 2.9 V。
 
 ## 适用范围与核验口径（vyhptt）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 fhnv08：频率 259 kHz；掩码 0x9885；重试 2 次；功率 51 mW；接口 UART。 口径 fhnv08：时钟 220 MHz；功率 795 mW；频率 64 kHz；步长 58 B。 归档 fhnv08：温度 61 °C，掩码 0x9885，重试 6 次，功率 736 mW，时钟 135 MHz。
+跟踪 fhnv08：频率 259 kHz；掩码 0x9885；重试 2 次；功率 51 mW；接口 UART。口径 fhnv08：时钟 220 MHz；功率 795 mW；频率 64 kHz；步长 58 B。归档 fhnv08：温度 61 °C，掩码 0x9885，重试 6 次，功率 736 mW，时钟 135 MHz。
 
 ## 核心要点（8 条）（vyhptt）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-053） |
 | `pytest -q -k sort_stable --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-053） |
 
-核对 fhnv08：超时 162 ms；时钟 57 MHz；温度 84 °C；掩码 0x2BFB；阈值 71 %。 跟踪 fhnv08：总线 CAN、样本 67 份、时钟 120 MHz、电流 619 mA、功率 672 mW、电压 2.1 V。 样例 fhnv08：步长 41 KB、电压 2.5 V、功率 565 mW、重试 7 轮、阈值 55 %、时钟 82 MHz。
+核对 fhnv08：超时 162 ms；时钟 57 MHz；温度 84 °C；掩码 0x2BFB；阈值 71 %。跟踪 fhnv08：总线 CAN、样本 67 份、时钟 120 MHz、电流 619 mA、功率 672 mW、电压 2.1 V。样例 fhnv08：步长 41 KB、电压 2.5 V、功率 565 mW、重试 7 轮、阈值 55 %、时钟 82 MHz。
 
 ```python
 # AI 生成测试审查与修复（排序稳定性，问题：不变量错误）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=76%, record=D06-deepen-053"
 
 ## 可核验事实清单（10 条）（vyhptt）
 
-- **事实 1：** 记录 D06-deepen-053：排序稳定性 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest --hypothesis-show-statistics`（0x05E3 / 87 ms / 3.5 V / UART / E0117 / 核验日期：2026-12-17）（D06-deepen-053）
+- **事实 1：** 记录 D06-deepen-053：排序稳定性使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest --hypothesis-show-statistics`（0x05E3 / 87 ms / 3.5 V / UART / E0117 / 核验日期：2026-12-17）（D06-deepen-053）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「排序稳定性」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0532 / 100 ms / 1.8 V / I2C / E0120 / 核验日期：2026-12-17）（D06-deepen-053）
 - **事实 3：** 失败模式：AI 生成测试出现「不变量错误」：随机种子未固定且失败用例不可复现（0x0A80 / 113 ms / 1.9 V / GPIO / E0123 / 核验日期：2026-12-17）（D06-deepen-053）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0890 / 126 ms / 2.0 V / SPI / E0126 / 核验日期：2026-12-17）（D06-deepen-053）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=76%, record=D06-deepen-053"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C068 / 112 MHz / 114 ms / 3.1 V / 86% / 168 KB / R06-D06 / E0301 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C068 / 112 MHz / 114 ms / 3.1 V / 86% / 168 KB / E0301 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vyhptt）
 
-样例 fhnv08：步长 9 KB、超时 271 ms、温度 65 °C、重试 6 轮、时钟 25 MHz、阈值 65 %。 记录 fhnv08：校验 0x8EFE，温度 71 °C，总线 SPI，重试 6 次。 核对 fhnv08：功率 189 mW；总线 I2C；频率 678 kHz；电流 290 mA；超时 545 ms；重试 8 次；命令 pytest --hypothesis-show-statistics。
+样例 fhnv08：步长 9 KB、超时 271 ms、温度 65 °C、重试 6 轮、时钟 25 MHz、阈值 65 %。记录 fhnv08：校验 0x8EFE，温度 71 °C，总线 SPI，重试 6 次。核对 fhnv08：功率 189 mW；总线 I2C；频率 678 kHz；电流 290 mA；超时 545 ms；重试 8 次；命令 pytest --hypothesis-show-statistics。
 
-口径 fhnv08：总线 UART；功率 450 mW；偏移 0xC98C；频率 33 kHz。 示例 fhnv08：超时 147 ms、时钟 149 MHz、温度 56 °C、总线 CAN、频率 608 kHz、重试 5 轮。 归档 fhnv08：超时 314 ms，阈值 73 %，频率 443 kHz，校验 0xF8C1，样本 76 份，电压 2.2 V。
+口径 fhnv08：总线 UART；功率 450 mW；偏移 0xC98C；频率 33 kHz。示例 fhnv08：超时 147 ms、时钟 149 MHz、温度 56 °C、总线 CAN、频率 608 kHz、重试 5 轮。归档 fhnv08：超时 314 ms，阈值 73 %，频率 443 kHz，校验 0xF8C1，样本 76 份，电压 2.2 V。
 
-记录 fhnv08：电压 3.6 V；功率 346 mW；超时 549 ms；温度 27 °C；时钟 113 MHz；偏移 0x78CE。 示例 fhnv08：时钟 204 MHz；频率 127 kHz；阈值 63 %；电压 3.2 V。 基线 fhnv08：温度 65 °C；偏移 0xF308；阈值 68 %；电压 1.8 V。 对照 fhnv08：总线 CAN；频率 530 kHz；重试 8 次；接口 PWM。 记录 fhnv08：样本 98 组、功率 801 mW、掩码 0x94AA、偏移 0xDC62、校验 0xD0F0。
+记录 fhnv08：电压 3.6 V；功率 346 mW；超时 549 ms；温度 27 °C；时钟 113 MHz；偏移 0x78CE。示例 fhnv08：时钟 204 MHz；频率 127 kHz；阈值 63 %；电压 3.2 V。基线 fhnv08：温度 65 °C；偏移 0xF308；阈值 68 %；电压 1.8 V。对照 fhnv08：总线 CAN；频率 530 kHz；重试 8 次；接口 PWM。记录 fhnv08：样本 98 组、功率 801 mW、掩码 0x94AA、偏移 0xDC62、校验 0xD0F0。
 
 ## 关联阅读（vyhptt）
 
-- R06 基础页：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
-- 同模块 R06 关联页（D06-new-006）：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
+- 基础页：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
+- 同模块关联页（D06-new-006）：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vyhptt）
 
-配置 fhnv08：掩码 0xB7D8，接口 DMA，阈值 59 %，校验 0xF8C1，重试 7 轮，时钟 33 MHz。 基线 fhnv08：样本 44 条、电压 2.4 V、电流 407 mA、接口 UART、偏移 0x9648。 归档 fhnv08：总线 I2C，功率 860 mW，步长 27 KB，接口 SPI，温度 49 °C，时钟 85 MHz。 对照 fhnv08：重试 3 轮、电流 143 mA、电压 2.6 V、超时 265 ms。 提醒 fhnv08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·排序稳定性 的测试审查与失败修复不变量错误」记录不符以官方最新页面为准。 核对 fhnv08：记录 D06-deepen-053 的主题为「属性测试与不变量·排序稳定性 的测试审查与失败修复不变量错误」，命令 pytest --hypothesis-show-statistics 的退出码与原始输出需一并归档。
+配置 fhnv08：掩码 0xB7D8，接口 DMA，阈值 59 %，校验 0xF8C1，重试 7 轮，时钟 33 MHz。基线 fhnv08：样本 44 条、电压 2.4 V、电流 407 mA、接口 UART、偏移 0x9648。归档 fhnv08：总线 I2C，功率 860 mW，步长 27 KB，接口 SPI，温度 49 °C，时钟 85 MHz。对照 fhnv08：重试 3 轮、电流 143 mA、电压 2.6 V、超时 265 ms。提醒 fhnv08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·排序稳定性的测试审查与失败修复不变量错误」记录不符以官方最新页面为准。核对 fhnv08：记录 D06-deepen-053 的主题为「属性测试与不变量·排序稳定性的测试审查与失败修复不变量错误」，命令 pytest --hypothesis-show-statistics 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·校验和检错的 AI 生成测试审查与失败修复——生成器过窄](./r06-deepen-052-d06-property-checksum-detect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·钳位不变量的 AI 生成测试审查与失败修复——慢测试](./r06-deepen-054-d06-property-clamp-bounds.md)

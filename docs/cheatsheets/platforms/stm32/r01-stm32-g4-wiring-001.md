@@ -1,15 +1,13 @@
 ---
-title: "STM32G4 模块接线速查表：MPU6050（STM32G431CBU6 · R01-001）"
-description: "STM32G4 模块接线速查表：MPU6050；适用 STM32G431CBU6 与 STM32CubeG4 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32G4 模块接线速查表：MPU6050（STM32G431CBU6）"
+description: "STM32G4 模块接线速查表：MPU6050；适用 STM32G431CBU6 与 STM32CubeG4 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / STM32G431CBU6 / STM32CubeG4 v1.6.0 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32G4 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32G4 模块接线速查表：MPU6050（STM32G431CBU6 · R01-001）
+# STM32G4 模块接线速查表：MPU6050（STM32G431CBU6）
 
-> **适用型号/版本**：STM32G4（代表型号：STM32G431CBU6）｜ **SDK/工具链**：STM32CubeG4 v1.6.0 / HAL v1.6.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32G4（代表型号：STM32G431CBU6）｜ **SDK/工具链**：STM32CubeG4 v1.6.0 / HAL v1.6.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **MPU6050**：推荐接线 VCC→3V3，GND→GND，SDA→PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR），SCL→PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR）；INT→GPIO；电气要求：3.3V；地址 0x68/0x69；施工提示：模块带 LDO 时供电 5V 但 I2C 可能 5V；STM32 非 FT 引脚不可接 5V。
 2. **DS18B20** 接线：VCC→3V3，GND→GND，DQ→GPIO + 4.7kΩ 上拉；电平/上拉/供电约束：3.3V；1-Wire 4.7kΩ 上拉；注意：单总线时序对微秒敏感；长线降速/屏蔽；多传感器地址扫描；上电前用万用表核对 VCC-GND 不短路。
 3. **ILI9341 SPI TFT** — VCC→3V3，GND→GND，SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），CS→PA4（SPI1_NSS），DC/RST→GPIO；边界条件：3.3V；部分模块 5V 兼容但逻辑可能 5V；易错点：FSMC 并口可提速（大容量 STM32）；SPI 模式注意片选时序；首次接线先只接电源与地，确认无发热再接入信号线。
-4. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+4. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 5. **HC-SR04** 接线：VCC→5V，GND→GND，TRIG→GPIO，ECHO→分压到 3.3V GPIO；电平/上拉/供电约束：ECHO 5V 必须分压/电平转换到 3.3V（或选 3.3V 版本）；注意：输入捕获测脉宽；超时处理；测量间隔；上电前用万用表核对 VCC-GND 不短路。
 6. **继电器模块** — VCC→5V，GND→GND，IN→GPIO（低/高触发确认）；边界条件：线圈经三极管/光耦；STM32 GPIO 3.3V 可能无法直接驱动 5V 继电器模块；易错点：强电隔离/安规；感性负载加吸收；不要用 5V 容忍引脚直接灌电流；首次接线先只接电源与地，确认无发热再接入信号线。
 7. **NRF24L01+**：推荐接线 VCC→3V3，GND→GND，CE→GPIO，CSN→PA4（SPI1_NSS），SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），MISO→PA6（SPI1_MISO）；电气要求：3.3V；VCC 并 10uF+100nF；逻辑 3.3V；施工提示：SPI 配置与重发；电源纹波导致通信失败；天线/频道。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32G4 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32G4 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-g4-wiring-002](./r01-stm32-g4-wiring-002.md)
+
+---
+
+**上一篇**：[STM32G4 工具链命令速查表：Clangd/静态检查（STM32G491RE](./r01-stm32-g4-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 模块接线速查表：L298N / TB6612 电机驱动（STM32G474RET](./r01-stm32-g4-wiring-002.md)

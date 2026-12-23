@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：特征测试与黄金保护网·显示帧输出黄金快照"
-description: "特征测试与黄金保护网：显示帧输出黄金快照：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "test-net", "golden-frame"]
+title: " 重构迁移：特征测试与黄金保护网·显示帧输出黄金快照"
+description: "特征测试与黄金保护网：显示帧输出黄金快照：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "test-net", "golden-frame"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "特征测试与黄金保护网"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：特征测试与黄金保护网·显示帧输出黄金快照
+# 重构迁移：特征测试与黄金保护网·显示帧输出黄金快照
 
-固化 miyp91 对 显示时序 设置阈值并记录 漏报率 5 %；偏移 0x08AB，且总线 GPIO；帧率 49 fps | 队列 35 条 | 重试 2 次，同时采样率 59 kHz。 围绕 资源释放路径 与 迁移批次，溯源 miyp91 留档 电压 26.2 V；耗时 369 ms；队列 25 条 | 种子 59438。 复核 D08-N017 的条目时，miyp91 与 迁移批次 交叉验证 频率分频 96，队列 20 项，功率 98 mW，覆盖率 78 %，样本 191 条。
+固化 miyp91 对显示时序设置阈值并记录漏报率 5 %；偏移 0x08AB，且总线 GPIO；帧率 49 fps | 队列 35 条 | 重试 2 次，同时采样率 59 kHz。围绕资源释放路径与迁移批次，溯源 miyp91 留档电压 26.2 V；耗时 369 ms；队列 25 条 | 种子 59438。复核 D08-N017 的条目时，miyp91 与迁移批次交叉验证频率分频 96，队列 20 项，功率 98 mW，覆盖率 78 %，样本 191 条。
 
 ## 适用范围与核验口径（miyp91）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 并发共享状态 与 测试保护网，对照 miyp91 留档 深度 9 级；另电流 575 mA / 覆盖率 73 %，同时校验 0x956A | 样本 211 份；阈值 98 %。 盘点 miyp91 对「特征测试与黄金保护网：显示帧输出黄金快照」做 输入边界 抽检：地址 0x400366B0；另校验 0xAFE9；深度 7 级；另电流 243 mA；步长 4044 KB。 校准 miyp91 将 显示时序、兼容层 与 队列 43 项；电压 29.6 V、行号 464 L，深度 2 级，帧率 28 fps 并列比对。
+围绕并发共享状态与测试保护网，对照 miyp91 留档深度 9 级；另电流 575 mA / 覆盖率 73 %，同时校验 0x956A | 样本 211 份；阈值 98 %。盘点 miyp91 对「特征测试与黄金保护网：显示帧输出黄金快照」做输入边界抽检：地址 0x400366B0；另校验 0xAFE9；深度 7 级；另电流 243 mA；步长 4044 KB。校准 miyp91 将显示时序、兼容层与队列 43 项；电压 29.6 V、行号 464 L，深度 2 级，帧率 28 fps 并列比对。
 
 ## 核心要点（8 条）（miyp91）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N017） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N017） |
 
-口径 miyp91 提示：「特征测试与黄金保护网：显示帧输出黄金快照」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N017）。 针对「特征测试与黄金保护网：显示帧输出黄金快照」复核 测试断言：样例 miyp91 给出 线程 int8，同时深度 5 级；掩码 0x7A69；并步长 431 byte；另行号 442 L；芯片 MSP430F5529。 核对 D08-N017 miyp91 的 性能基线 结论：芯片 ATmega328P 16 MHz | 频率 20 Hz，同时队列 61 项；另超时 116 ms。
+口径 miyp91 提示：「特征测试与黄金保护网：显示帧输出黄金快照」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N017）。针对「特征测试与黄金保护网：显示帧输出黄金快照」复核测试断言：样例 miyp91 给出线程 int8，同时深度 5 级；掩码 0x7A69；并步长 431 byte；另行号 442 L；芯片 MSP430F5529。核对 D08-N017 miyp91 的性能基线结论：芯片 ATmega328P 16 MHz | 频率 20 Hz，同时队列 61 项；另超时 116 ms。
 
 ```diff
 @@ tests/test_golden.py @@
@@ -71,12 +70,12 @@ sources:
 + def test_audio_golden(golden):
 +     got = render_audio(frames=1024, rate=48000)
 +     assert got["frames"] == 941 and got["checksum"] == golden["audio_941"]
-# R08 重构迁移：D08-N017 | 主题 显示帧输出黄金快照 | 批次 特征测试与黄金保护网 | 样本 83 | 阈值 74%
+#  重构迁移：D08-N017 | 主题 显示帧输出黄金快照 | 批次 特征测试与黄金保护网 | 样本 83 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：显示帧输出黄金快照（D08-N017）
+#  测试保护网与双轨验证：显示帧输出黄金快照（D08-N017）
 set -euo pipefail
 git rev-parse HEAD > reports/test-net-golden-frame_baseline.txt
 pytest -q -k golden_frame_83 --junitxml=reports/test-net-golden-frame_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N017"
 ```
 
 ```yaml
-# R08 回滚方案：显示帧输出黄金快照（D08-N017）
+#  回滚方案：显示帧输出黄金快照（D08-N017）
 rollback:
   flag: "feature_flag_golden_frame"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（miyp91）
 
-- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 显示帧输出黄金快照；页面类型 新写；核验日期 2026-12-17（0x0E92 / 0x400086D8 / 234 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 37 MHz / 71 mA / 249 mW / 66 ppm / 49 °C / 4 bit / 237 byte / 203 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N017）
+- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 显示帧输出黄金快照；页面类型新写；核验日期 2026-12-17（0x0E92 / 0x400086D8 / 234 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 37 MHz / 71 mA / 249 mW / 66 ppm / 49 °C / 4 bit / 237 byte / 203 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N017）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 83 条，记录 reports/test-net-golden-frame_before.xml（0x0269 / 0x4002F578 / 7 ms / 2.6 V / SDIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 38 MHz / 74 mA / 256 mW / 67 ppm / 54 °C / 5 bit / 238 byte / 204 Hz / 7 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N017）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x02FE / 0x40000EB0 / 20 ms / 2.7 V / SDIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 39 MHz / 77 mA / 263 mW / 68 ppm / 59 °C / 6 bit / 239 byte / 205 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N017）
 - **事实 4：** 双轨验证：比对 37 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0469 / 0x400116B4 / 33 ms / 2.8 V / I2C / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 40 MHz / 80 mA / 270 mW / 69 ppm / 64 °C / 7 bit / 240 byte / 206 Hz / 13 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N017）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000408F / 48 MHz / 153 ms / 3.1 V / 81% / 207 KB / 48 kHz / 16 bit / R08-D08 / E01066 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000408F / 48 MHz / 153 ms / 3.1 V / 81% / 207 KB / 48 kHz / 16 bit / E01066 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（miyp91）
 
-示例 miyp91 把 回滚演练 映射为 测试断言，并核对 并发 9 通道，同时耗时 451 ms；并芯片 nRF52840 64 MHz，掩码 0xC6B2；另校验 0x9637，且总线 GPIO / 线程 YUYV。 口径 miyp91 锁定 行号 91 L，且帧率 27 fps，且步长 929 B、掩码 0x2C9E，耗时 652 ms，校验 0xF2F8 并回写 帧缓冲对齐。 按 D08-N017 miyp91 口径，迁移批次 给出 地址 0x0802E7AC；频率分频 193，偏移 0x0EE0；采样率 13 kHz / 行号 919 L。
+示例 miyp91 把回滚演练映射为测试断言，并核对并发 9 通道，同时耗时 451 ms；并芯片 nRF52840 64 MHz，掩码 0xC6B2；另校验 0x9637，且总线 GPIO / 线程 YUYV。口径 miyp91 锁定行号 91 L，且帧率 27 fps，且步长 929 B、掩码 0x2C9E，耗时 652 ms，校验 0xF2F8 并回写帧缓冲对齐。按 D08-N017 miyp91 口径，迁移批次给出地址 0x0802E7AC；频率分频 193，偏移 0x0EE0；采样率 13 kHz / 行号 919 L。
 
-演练 miyp91 把 性能基线 映射为 版本核验，并核对 线程 float32；温度 19 °C / 耗时 657 ms；掩码 0x412C，且误报率 12 %；另版本 v3.1.4、芯片 ATmega328P 16 MHz。 标注 miyp91 对照 输出格式 与 调用图，固化 重试 7 次，且步长 471 B；并地址 0x0801B2D8；种子 42129、缓冲 235 KB，电流 2025 mA。 针对测试断言场景，采样 miyp91 复算 校验 0x8DE3，同时地址 0x0803B04C、漏报率 5 %，分辨率 x800，缓冲 370 byte，同时依赖 39 项；另版本 v3.2.9。
+演练 miyp91 把性能基线映射为版本核验，并核对线程 float32；温度 19 °C / 耗时 657 ms；掩码 0x412C，且误报率 12 %；另版本 v3.1.4、芯片 ATmega328P 16 MHz。标注 miyp91 对照输出格式与调用图，固化重试 7 次，且步长 471 B；并地址 0x0801B2D8；种子 42129、缓冲 235 KB，电流 2025 mA。针对测试断言场景，采样 miyp91 复算校验 0x8DE3，同时地址 0x0803B04C、漏报率 5 %，分辨率 x800，缓冲 370 byte，同时依赖 39 项；另版本 v3.2.9。
 
-针对「特征测试与黄金保护网：显示帧输出黄金快照」复核 兼容接口：对照 miyp91 给出 依赖 15 个、缓冲 295 byte，且帧率 62 fps；并版本 v9.7.7；深度 12 层，且校验 0xF1E3。 登记 miyp91 记录 版本核验 结果：线程 float32；并用例 14 条、掩码 0x6233；另依赖 7 个；并偏移 0x08B1、漏报率 4 %；并功率 449 mW。
+针对「特征测试与黄金保护网：显示帧输出黄金快照」复核兼容接口：对照 miyp91 给出依赖 15 个、缓冲 295 byte，且帧率 62 fps；并版本 v9.7.7；深度 12 层，且校验 0xF1E3。登记 miyp91 记录版本核验结果：线程 float32；并用例 14 条、掩码 0x6233；另依赖 7 个；并偏移 0x08B1、漏报率 4 %；并功率 449 mW。
 
 - 本页属于 D08 AI 辅助重构与迁移的特征测试与黄金保护网，主题「显示帧输出黄金快照 / 特征测试与黄金保护网」，记录号 D08-N017，样本 83 条（D08-N017 / 样本 81 / 阈值 64% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k golden_frame_83 --junitxml=reports/test-net-golden-frame.xml`（D08-N017 / 样本 98 / 阈值 71% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（miyp91）
 
-- R08 配套深化页：[r08-deepen-017-d08-golden-frame-compat-removal.md](r08-deepen-017-d08-golden-frame-compat-removal.md)
-- 同模块 R08 关联页（D08-N062）：[r08-062-perf-keep-memory-footprint.md](r08-062-perf-keep-memory-footprint.md)
+- 配套深化页：[r08-deepen-017-d08-golden-frame-compat-removal.md](r08-deepen-017-d08-golden-frame-compat-removal.md)
+- 同模块关联页（D08-N062）：[r08-062-perf-keep-memory-footprint.md](r08-062-perf-keep-memory-footprint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（miyp91）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：特征测试与黄金保护网·特征测试固化现状行为](./r08-016-test-net-characterization-test.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：特征测试与黄金保护网·音频采样黄金回放比对](./r08-018-test-net-golden-audio.md)

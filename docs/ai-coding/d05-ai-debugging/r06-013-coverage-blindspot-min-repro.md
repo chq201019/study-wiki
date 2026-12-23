@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：覆盖率盲区定位 的最小复现已观测证据"
-description: "覆盖率盲区定位 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "coverage-blindspot", "min-repro"]
+title: "AI 辅助调试：覆盖率盲区定位的最小复现已观测证据"
+description: "覆盖率盲区定位 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "coverage-blindspot", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：覆盖率盲区定位 的最小复现已观测证据
+# AI 辅助调试：覆盖率盲区定位的最小复现已观测证据
 
-归档 dkii58：步长 58 KB，重试 5 次，接口 CAN，温度 88 °C，阈值 80 %，电流 516 mA。 记录 dkii58：接口 CAN，温度 43 °C，掩码 0xCCD7，功率 758 mW，步长 64 KB；主题 覆盖率盲区定位 · 最小复现已观测证据。 归档 dkii58：功率 847 mW；阈值 55 %；时钟 107 MHz；电流 640 mA；总线 I2C；偏移 0x30E1。
+归档 dkii58：步长 58 KB，重试 5 次，接口 CAN，温度 88 °C，阈值 80 %，电流 516 mA。记录 dkii58：接口 CAN，温度 43 °C，掩码 0xCCD7，功率 758 mW，步长 64 KB；主题覆盖率盲区定位 · 最小复现已观测证据。归档 dkii58：功率 847 mW；阈值 55 %；时钟 107 MHz；电流 640 mA；总线 I2C；偏移 0x30E1。
 
 ## 适用范围与核验口径（hdglat）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 dkii58：温度 79 °C、重试 6 次、接口 DMA、时钟 57 MHz、频率 74 kHz。 核对 dkii58：超时 512 ms、校验 0xA8F6、电流 162 mA、重试 3 轮、总线 ADC。 归档 dkii58：样本 25 份、重试 4 次、校验 0xCF5D、步长 12 KB、功率 655 mW。
+基线 dkii58：温度 79 °C、重试 6 次、接口 DMA、时钟 57 MHz、频率 74 kHz。核对 dkii58：超时 512 ms、校验 0xA8F6、电流 162 mA、重试 3 轮、总线 ADC。归档 dkii58：样本 25 份、重试 4 次、校验 0xCF5D、步长 12 KB、功率 655 mW。
 
 ## 核心要点（8 条）（hdglat）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-013） |
 | `pytest -q -k coverage_blindspot_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-013） |
 
-复核 dkii58：掩码 0x73AA；样本 90 份；功率 180 mW；超时 380 ms。 配置 dkii58：样本 20 份，阈值 73 %，电压 3.0 V，重试 1 次，超时 515 ms，掩码 0xD943。 记录 dkii58：时钟 8 MHz；校验 0xA8F6；电压 2.8 V；超时 562 ms；温度 87 °C；步长 64 KB。
+复核 dkii58：掩码 0x73AA；样本 90 份；功率 180 mW；超时 380 ms。配置 dkii58：样本 20 份，阈值 73 %，电压 3.0 V，重试 1 次，超时 515 ms，掩码 0xD943。记录 dkii58：时钟 8 MHz；校验 0xA8F6；电压 2.8 V；超时 562 ms；温度 87 °C；步长 64 KB。
 
 ```python
 # 主题：覆盖率盲区定位 · 最小复现已观测证据（D05-new-013）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007089 / 72 MHz / 147 ms / 3.4 V / 74% / 201 KB / R06-D05 / E0884 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007089 / 72 MHz / 147 ms / 3.4 V / 74% / 201 KB / E0884 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hdglat）
 
-配置 dkii58：掩码 0x73AA；阈值 65 %；超时 78 ms；步长 4 B；重试 1 次；电流 844 mA。 复核 dkii58：校验 0x8FF9，总线 I2C，超时 348 ms，样本 114 组。 示例 dkii58：校验 0x8FF9，重试 1 次，频率 612 kHz，时钟 172 MHz；命令 pytest -q -x --tb=short。
+配置 dkii58：掩码 0x73AA；阈值 65 %；超时 78 ms；步长 4 B；重试 1 次；电流 844 mA。复核 dkii58：校验 0x8FF9，总线 I2C，超时 348 ms，样本 114 组。示例 dkii58：校验 0x8FF9，重试 1 次，频率 612 kHz，时钟 172 MHz；命令 pytest -q -x --tb=short。
 
-记录 dkii58：校验 0x8FF9；时钟 40 MHz；总线 CAN；接口 GPIO；超时 48 ms；电流 877 mA。 示例 dkii58：步长 20 B、时钟 107 MHz、电压 1.8 V、重试 8 次、超时 227 ms、频率 16 kHz。 核对 dkii58：校验 0x8FF9，频率 268 kHz，样本 103 份，阈值 65 %，时钟 9 MHz，电压 3.1 V。
+记录 dkii58：校验 0x8FF9；时钟 40 MHz；总线 CAN；接口 GPIO；超时 48 ms；电流 877 mA。示例 dkii58：步长 20 B、时钟 107 MHz、电压 1.8 V、重试 8 次、超时 227 ms、频率 16 kHz。核对 dkii58：校验 0x8FF9，频率 268 kHz，样本 103 份，阈值 65 %，时钟 9 MHz，电压 3.1 V。
 
-归档 dkii58：阈值 62 %；时钟 161 MHz；接口 GPIO；电压 2.1 V；校验 0xF0E9。 口径 dkii58：时钟 157 MHz，重试 6 轮，偏移 0xE33E，超时 127 ms，功率 232 mW，样本 39 组。 复核 dkii58：样本 58 份，电压 2.4 V，频率 506 kHz，温度 35 °C，超时 225 ms，重试 7 次。 复核 dkii58：总线 CAN；校验 0xA8F6；掩码 0xCCD7；频率 29 kHz。 跟踪 dkii58：时钟 47 MHz；步长 17 B；重试 6 轮；超时 414 ms；频率 418 kHz。
+归档 dkii58：阈值 62 %；时钟 161 MHz；接口 GPIO；电压 2.1 V；校验 0xF0E9。口径 dkii58：时钟 157 MHz，重试 6 轮，偏移 0xE33E，超时 127 ms，功率 232 mW，样本 39 组。复核 dkii58：样本 58 份，电压 2.4 V，频率 506 kHz，温度 35 °C，超时 225 ms，重试 7 次。复核 dkii58：总线 CAN；校验 0xA8F6；掩码 0xCCD7；频率 29 kHz。跟踪 dkii58：时钟 47 MHz；步长 17 B；重试 6 轮；超时 414 ms；频率 418 kHz。
 
 ## 关联阅读（hdglat）
 
-- R06 配套深化页：[r06-deepen-013-coverage-blindspot-min-repro.md](r06-deepen-013-coverage-blindspot-min-repro.md)
-- 同模块 R06 关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
+- 配套深化页：[r06-deepen-013-coverage-blindspot-min-repro.md](r06-deepen-013-coverage-blindspot-min-repro.md)
+- 同模块关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hdglat）
 
-复核 dkii58：温度 60 °C，频率 262 kHz，超时 550 ms，功率 815 mW，步长 10 B。 基线 dkii58：阈值 62 %；掩码 0x2552；超时 227 ms；功率 870 mW。 记录 dkii58：重试 1 次，温度 40 °C，电流 658 mA，时钟 138 MHz。 验收 dkii58：电流 251 mA；频率 47 kHz；功率 329 mW；总线 ADC；样本 44 份。 提醒 dkii58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 dkii58：记录 D05-new-013 的主题为「覆盖率盲区定位 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 dkii58：温度 60 °C，频率 262 kHz，超时 550 ms，功率 815 mW，步长 10 B。基线 dkii58：阈值 62 %；掩码 0x2552；超时 227 ms；功率 870 mW。记录 dkii58：重试 1 次，温度 40 °C，电流 658 mA，时钟 138 MHz。验收 dkii58：电流 251 mA；频率 47 kHz；功率 329 mW；总线 ADC；样本 44 份。提醒 dkii58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 dkii58：记录 D05-new-013 的主题为「覆盖率盲区定位 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：变异体存活分析的调试上下文打包与修复验证](./r06-012-mutation-survivor-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位](./r06-014-coverage-blindspot-hypothesis-bisect.md)

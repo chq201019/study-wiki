@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助调试：HardFault 与 HIL 的调试上下文打包与修复验证"
-description: "HardFault 与 HIL · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "hardfault-hil", "context-pack"]
+description: "HardFault 与 HIL · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "hardfault-hil", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助调试：HardFault 与 HIL 的调试上下文打包与修复验证
 
-基线 ltsy19：电流 463 mA；接口 SPI；步长 32 KB；时钟 49 MHz；超时 234 ms。 复核 ltsy19：功率 192 mW、阈值 95 %、偏移 0x645F、样本 42 条；主题 HardFault 与 HIL · 调试上下文打包与修复验证。 复核 ltsy19：接口 GPIO，电流 560 mA，阈值 68 %，时钟 212 MHz。
+基线 ltsy19：电流 463 mA；接口 SPI；步长 32 KB；时钟 49 MHz；超时 234 ms。复核 ltsy19：功率 192 mW、阈值 95 %、偏移 0x645F、样本 42 条；主题 HardFault 与 HIL · 调试上下文打包与修复验证。复核 ltsy19：接口 GPIO，电流 560 mA，阈值 68 %，时钟 212 MHz。
 
 ## 适用范围与核验口径（otiyno）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ltsy19：阈值 68 %；校验 0x64F5；偏移 0x645F；重试 7 轮。 复核 ltsy19：偏移 0x6E31、时钟 124 MHz、重试 1 轮、超时 183 ms。 示例 ltsy19：掩码 0x7EC3；阈值 87 %；超时 125 ms；偏移 0x0C20。
+基线 ltsy19：阈值 68 %；校验 0x64F5；偏移 0x645F；重试 7 轮。复核 ltsy19：偏移 0x6E31、时钟 124 MHz、重试 1 轮、超时 183 ms。示例 ltsy19：掩码 0x7EC3；阈值 87 %；超时 125 ms；偏移 0x0C20。
 
 ## 核心要点（8 条）（otiyno）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-027） |
 | `pytest -q -k hardfault_hil_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-027） |
 
-跟踪 ltsy19：功率 413 mW，阈值 55 %，样本 56 份，电压 1.8 V，温度 18 °C，时钟 171 MHz。 口径 ltsy19：电流 156 mA；样本 104 组；频率 500 kHz；掩码 0x8CFE。 归档 ltsy19：步长 47 B，总线 PWM，接口 I2C，校验 0x9D68。
+跟踪 ltsy19：功率 413 mW，阈值 55 %，样本 56 份，电压 1.8 V，温度 18 °C，时钟 171 MHz。口径 ltsy19：电流 156 mA；样本 104 组；频率 500 kHz；掩码 0x8CFE。归档 ltsy19：步长 47 B，总线 PWM，接口 I2C，校验 0x9D68。
 
 ```python
 # 主题：HardFault 与 HIL · 调试上下文打包与修复验证（D05-new-027）
@@ -85,7 +84,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（HardFault 与 HIL · ） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（HardFault 与 HIL） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 18 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -142,27 +141,30 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020A4 / 32 MHz / 174 ms / 3.3 V / 63% / 228 KB / R06-D05 / E0348 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020A4 / 32 MHz / 174 ms / 3.3 V / 63% / 228 KB / E0348 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（otiyno）
 
-对照 ltsy19：接口 DMA、频率 262 kHz、超时 313 ms、样本 118 组、阈值 93 %、温度 80 °C。 核对 ltsy19：功率 331 mW；阈值 86 %；重试 3 轮；时钟 211 MHz；校验 0x6213。 示例 ltsy19：阈值 94 %，样本 64 条，电流 115 mA，掩码 0x8CFE；命令 pytest -q -x --tb=short。
+对照 ltsy19：接口 DMA、频率 262 kHz、超时 313 ms、样本 118 组、阈值 93 %、温度 80 °C。核对 ltsy19：功率 331 mW；阈值 86 %；重试 3 轮；时钟 211 MHz；校验 0x6213。示例 ltsy19：阈值 94 %，样本 64 条，电流 115 mA，掩码 0x8CFE；命令 pytest -q -x --tb=short。
 
-记录 ltsy19：超时 575 ms；总线 PWM；偏移 0x645F；步长 32 B。 示例 ltsy19：电流 44 mA，偏移 0xA3C0，总线 DMA，阈值 83 %，电压 2.5 V。 验收 ltsy19：频率 123 kHz、偏移 0xA3C0、电流 806 mA、样本 71 条。
+记录 ltsy19：超时 575 ms；总线 PWM；偏移 0x645F；步长 32 B。示例 ltsy19：电流 44 mA，偏移 0xA3C0，总线 DMA，阈值 83 %，电压 2.5 V。验收 ltsy19：频率 123 kHz、偏移 0xA3C0、电流 806 mA、样本 71 条。
 
-口径 ltsy19：超时 298 ms、偏移 0xA3C0、校验 0x6D62、样本 84 组、重试 3 轮、步长 23 KB。 对照 ltsy19：校验 0x02DC，电流 744 mA，功率 451 mW，重试 3 次。 样例 ltsy19：总线 ADC；电流 60 mA；时钟 196 MHz；重试 3 次。 口径 ltsy19：总线 GPIO，功率 501 mW，偏移 0x645F，温度 39 °C，电流 686 mA。 口径 ltsy19：样本 38 份；时钟 161 MHz；功率 773 mW；温度 72 °C；总线 PWM。
+口径 ltsy19：超时 298 ms、偏移 0xA3C0、校验 0x6D62、样本 84 组、重试 3 轮、步长 23 KB。对照 ltsy19：校验 0x02DC，电流 744 mA，功率 451 mW，重试 3 次。样例 ltsy19：总线 ADC；电流 60 mA；时钟 196 MHz；重试 3 次。口径 ltsy19：总线 GPIO，功率 501 mW，偏移 0x645F，温度 39 °C，电流 686 mA。口径 ltsy19：样本 38 份；时钟 161 MHz；功率 773 mW；温度 72 °C；总线 PWM。
 
 ## 关联阅读（otiyno）
 
-- R06 原位补强原页：[r01-002-topic.md](r01-002-topic.md)
-- 同模块 R06 关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（otiyno）
 
-记录 ltsy19：频率 793 kHz；校验 0x64F5；阈值 80 %；步长 61 KB；掩码 0x9E64；时钟 161 MHz。 验收 ltsy19：偏移 0x6E31，温度 92 °C，电压 3.3 V，接口 PWM。 归档 ltsy19：接口 SPI；步长 10 KB；总线 DMA；样本 73 组；超时 264 ms；校验 0x3CB0。 基线 ltsy19：重试 5 轮；电流 837 mA；温度 38 °C；步长 39 B；功率 606 mW。 提醒 ltsy19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HardFault 与 HIL · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 ltsy19：记录 D05-new-027 的主题为「HardFault 与 HIL · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+记录 ltsy19：频率 793 kHz；校验 0x64F5；阈值 80 %；步长 61 KB；掩码 0x9E64；时钟 161 MHz。验收 ltsy19：偏移 0x6E31，温度 92 °C，电压 3.3 V，接口 PWM。归档 ltsy19：接口 SPI；步长 10 KB；总线 DMA；样本 73 组；超时 264 ms；校验 0x3CB0。基线 ltsy19：重试 5 轮；电流 837 mA；温度 38 °C；步长 39 B；功率 606 mW。提醒 ltsy19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HardFault 与 HIL · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 ltsy19：记录 D05-new-027 的主题为「HardFault 与 HIL · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：HardFault 与 HIL 的假设迭代与二分定位](./r06-026-hardfault-hil-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：CI 环境差异的最小复现已观测证据](./r06-028-ci-env-diff-min-repro.md)

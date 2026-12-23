@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 工具链命令速查表：获取 SDK/子模块（Pico W vs Pico 2 W · R01-003）"
-description: "RP2040/RP2350 跨代 工具链命令速查表：获取 SDK/子模块；适用 Pico W vs Pico 2 W 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代工具链命令速查表：获取 SDK/子模块（Pico W vs Pico 2 W）"
+description: "RP2040/RP2350 跨代工具链命令速查表：获取 SDK/子模块；适用 Pico W vs Pico 2 W 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / Pico W vs Pico 2 W / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 工具链命令速查表：获取 SDK/子模块（Pico W vs Pico 2 W · R01-003）
+# RP2040/RP2350 跨代工具链命令速查表：获取 SDK/子模块（Pico W vs Pico 2 W）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Pico W vs Pico 2 W）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Pico W vs Pico 2 W）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ picotool save -r 0x10000000 0x200000 firmware.bin && picotool load -v firmware.b
 
 ## 使用与核验建议
 
-用于 RP2040/RP2350 跨代 项目评审时，可按「获取 SDK/子模块」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 Pico W vs Pico 2 W 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 RP2040/RP2350 跨代项目评审时，可按「获取 SDK/子模块」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 Pico W vs Pico 2 W 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：必须初始化 tinyusb/pico-sdk 子模块；导报 PICO_SDK_PATH。
 - 边界条件：清空外部 QSPI Flash；之后需重新烧录 UF2/ELF；确认目标芯片。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ picotool save -r 0x10000000 0x200000 firmware.bin && picotool load -v firmware.b
 - Raspberry Pi RP2040 Datasheet 与 RP2350 Datasheet 对照（2026-12 核验）
 - Raspberry Pi Pico / Pico 2 Datasheet 与 Pinout 对照
 - Raspberry Pi pico-sdk v2.1.x Migration Guide RP2040→RP2350
-- RP2040/RP2350 跨代 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- RP2040/RP2350 跨代官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ picotool save -r 0x10000000 0x200000 firmware.bin && picotool load -v firmware.b
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rp2040-rp2350-cross-toolchain-004](./r01-rp2040-rp2350-cross-toolchain-004.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代工具链命令速查表：查看产物/信息（RP2040 vs RP23](./r01-rp2040-rp2350-cross-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代工具链命令速查表：复制到 RPI-RP2（Raspberry](./r01-rp2040-rp2350-cross-toolchain-004.md)

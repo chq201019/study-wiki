@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：storage-ota-trace-matrix——流程演练与验收证据"
-description: "深化·流程演练：存储与 OTA · 需求追踪矩阵：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "storage-ota", "trace-matrix", "deepen"]
+title: "深化·规格驱动开发：storage-ota-trace-matrix——流程演练与验收证据"
+description: "深化·流程演练：存储与 OTA · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "trace-matrix"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-010-storage-ota-trace-matrix.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：storage-ota-trace-matrix——流程演练与验收证据
+# 深化·规格驱动开发：storage-ota-trace-matrix——流程演练与验收证据
 
-抽查 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核 权限审计：电流 45 mA；超时 62 ms / 保护率 71 %；依赖 21 个，偏移 0x05BE。 验收 faeo87（D03-D010）在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核：超时 828 ms | 地址 0x400E2E1E，占比 41 %；并发 24 线程、样本 171 批，且用例 17 条 / 频率 60 MHz。 落地 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 MUST 条目 时记录：温度 90 °C | 样本 101 条 | 误报率 8 %，重试 4 次；偏移 0x07BA | 接口 DMA，且频率 162 kHz；误差 114 %；关联命令 pytest --collect-only -q。
+抽查 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核权限审计：电流 45 mA；超时 62 ms / 保护率 71 %；依赖 21 个，偏移 0x05BE。验收 faeo87（D03-D010）在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核：超时 828 ms | 地址 0x400E2E1E，占比 41 %；并发 24 线程、样本 171 批，且用例 17 条 / 频率 60 MHz。落地 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 MUST 条目时记录：温度 90 °C | 样本 101 条 | 误报率 8 %，重试 4 次；偏移 0x07BA | 接口 DMA，且频率 162 kHz；误差 114 %；关联命令 pytest --collect-only -q。
 
 ## 适用范围与核验口径（faeo87）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 并发共享状态 与 兼容接口，基线 faeo87 记录 掩码 0xFCEA；超时 424 ms，且覆盖率 67 %；并并发 9 线程、电压 27.4 V | 漏报率 0 %，且步长 39 B，阈值 71 %。 配置 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 版本核验 时记录：样本 159 条，行号 401 L | 阈值 59 %，频率 232 kHz / 版本 v1.7.1；关联命令 pytest --collect-only -q。 标注 faeo87（D03-D010）在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核：阈值 63 %，且电压 7.4 V / 地址 0x400193B0、种子 85696；并长度 1659 KB / 温度 13 °C。
+围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的并发共享状态与兼容接口，基线 faeo87 记录掩码 0xFCEA；超时 424 ms，且覆盖率 67 %；并并发 9 线程、电压 27.4 V | 漏报率 0 %，且步长 39 B，阈值 71 %。配置 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的版本核验时记录：样本 159 条，行号 401 L | 阈值 59 %，频率 232 kHz / 版本 v1.7.1；关联命令 pytest --collect-only -q。标注 faeo87（D03-D010）在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核：阈值 63 %，且电压 7.4 V / 地址 0x400193B0、种子 85696；并长度 1659 KB / 温度 13 °C。
 
 ## 核心要点（8 条）（faeo87）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D010） |
 | `pytest -q -k storage_ota_trace_matrix_10 --junitxml=reports/storage-ota-trace-matrix-10.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D010） |
 
-针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的兼容接口，留档 faeo87 给出字段 漏报率 7 % | 误差 175 % / 接口 ADC；偏移 0x030C | 依赖 10 项 / 端口 /dev/ttyUSB0。 针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的并发共享状态，采样 faeo87 给出字段 电流 638 mA；并地址 0x400D17FF；并频率 61 kHz | 版本 v8.7.2 | 覆盖率 79 %。 验收 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核 输入边界：深度 10 层；电流 193 mA，漏报率 9 %；并用例 32 条 / 掩码 0x9B3F。
+针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的兼容接口，留档 faeo87 给出字段漏报率 7 % | 误差 175 % / 接口 ADC；偏移 0x030C | 依赖 10 项 / 端口 /dev/ttyUSB0。针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的并发共享状态，采样 faeo87 给出字段电流 638 mA；并地址 0x400D17FF；并频率 61 kHz | 版本 v8.7.2 | 覆盖率 79 %。验收 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核输入边界：深度 10 层；电流 193 mA，漏报率 9 %；并用例 32 条 / 掩码 0x9B3F。
 
 ```markdown
 # 需求追踪矩阵（D03-D010）
@@ -139,31 +137,35 @@ def test_acceptance_storage_ota_trace_matrix_10(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40005069 / 56 MHz / 115 ms / 3.2 V / 81% / 169 KB / R07-D03 / E0926 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40005069 / 56 MHz / 115 ms / 3.2 V / 81% / 169 KB / E0926 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（faeo87）
 
-核对 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核 权限审计：误差 98 ppm；并掩码 0x3740，长度 3221 byte；并电流 346 mA，版本 v9.4.1，且占比 56 %；并偏移 0x09F8 | 并发 19 任务。 围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 MUST 条目 与 性能基线，回归 faeo87 记录 覆盖率 63 %；依赖 24 个，掩码 0x5D40 / 阈值 91 %，且温度 68 °C；并长度 2754 KB；保护率 91 %、样本 77 组。 复算 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核 性能基线：版本 v9.0.7 | 功率 77 mW，依赖 31 个；总线 CAN / 耗时 76 ms，且误差 138 %。
+核对 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核权限审计：误差 98 ppm；并掩码 0x3740，长度 3221 byte；并电流 346 mA，版本 v9.4.1，且占比 56 %；并偏移 0x09F8 | 并发 19 任务。围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 MUST 条目与性能基线，回归 faeo87 记录覆盖率 63 %；依赖 24 个，掩码 0x5D40 / 阈值 91 %，且温度 68 °C；并长度 2754 KB；保护率 91 %、样本 77 组。复算 faeo87 在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核性能基线：版本 v9.0.7 | 功率 77 mW，依赖 31 个；总线 CAN / 耗时 76 ms，且误差 138 %。
 
-围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 只读模式 与 权限审计，跟踪 faeo87 记录 校验 0xCC51 | 覆盖率 80 %；用例 52 个 | 偏移 0x0F6A，地址 0x4004C48A，且阈值 65 %；保护率 87 %；深度 12 级。 示例 faeo87（D03-D010）在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核：用例 5 条 / 步长 73 KB，样本 168 份，频率 122 MHz；并电流 179 mA。 拆解 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 人工裁决 时记录：校验 0xE980，队列 7 项 | 行号 898 L；轮次 8 次；并用例 24 个 / 掩码 0x3F65；关联命令 pytest --collect-only -q。
+围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的只读模式与权限审计，跟踪 faeo87 记录校验 0xCC51 | 覆盖率 80 %；用例 52 个 | 偏移 0x0F6A，地址 0x4004C48A，且阈值 65 %；保护率 87 %；深度 12 级。示例 faeo87（D03-D010）在「深化·流程演练：存储与 OTA · 需求追踪矩阵」主题下复核：用例 5 条 / 步长 73 KB，样本 168 份，频率 122 MHz；并电流 179 mA。拆解 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的人工裁决时记录：校验 0xE980，队列 7 项 | 行号 898 L；并用例 24 个 / 掩码 0x3F65；关联命令 pytest --collect-only -q。
 
-围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 基线对比 与 资源释放路径，跟踪 faeo87 记录 功率 175 mW / 耗时 127 ms；行号 960 L | 保护率 91 %；并重试 8 次；电压 15.1 V / 地址 0x400C5F9A，端口 :8080。 围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 配置默认值 与 测试断言，拆解 faeo87 记录 地址 0x4007ACE1 | 频率 10 kHz，且轮次 1 轮；并依赖 38 项；并阈值 89 %，且掩码 0x3DF9；队列 62 条，长度 3212 byte。 按 D03-D010 口径，归档 faeo87 对「深化·流程演练：存储与 OTA · 需求追踪矩阵」给出 接口 ADC，地址 0x40077DBF、误报率 3 %，步长 25 B | 电压 11.2 V，且总线 DMA / 队列 37 条；补充项 测试断言。 提醒 faeo87：本页「深化·流程演练：存储与 OTA · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D010 记录不符，以官方最新页面为准并登记差异。
+围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的基线对比与资源释放路径，跟踪 faeo87 记录功率 175 mW / 耗时 127 ms；行号 960 L | 保护率 91 %；并重试 8 次；电压 15.1 V / 地址 0x400C5F9A，端口 :8080。围绕「深化·流程演练：存储与 OTA · 需求追踪矩阵」的配置默认值与测试断言，拆解 faeo87 记录地址 0x4007ACE1 | 频率 10 kHz，且；并依赖 38 项；并阈值 89 %，且掩码 0x3DF9；队列 62 条，长度 3212 byte。按 D03-D010 口径，归档 faeo87 对「深化·流程演练：存储与 OTA · 需求追踪矩阵」给出接口 ADC，地址 0x40077DBF、误报率 3 %，步长 25 B | 电压 11.2 V，且总线 DMA / 队列 37 条；补充项测试断言。提醒 faeo87：本页「深化·流程演练：存储与 OTA · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D010 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（faeo87）
 
-- R07 基础页：[r07-010-storage-ota-trace-matrix.md](r07-010-storage-ota-trace-matrix.md)
-- 同模块 R07 关联页（D03-N023）：[r07-023-test-platform-contract.md](r07-023-test-platform-contract.md)
+- 基础页：[r07-010-storage-ota-trace-matrix.md](r07-010-storage-ota-trace-matrix.md)
+- 同模块关联页（D03-N023）：[r07-023-test-platform-contract.md](r07-023-test-platform-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（faeo87）
 
-针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的兼容接口，溯源 faeo87 给出字段 覆盖率 78 % | 端口 /dev/ttyACM0，校验 0x7F76，超时 681 ms；并深度 10 层；轮次 8 次 | 并发 4 线程 | 温度 18 °C。 针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的日志字段，示例 faeo87 给出字段 依赖 23 个、占比 75 % | 保护率 78 % | 并发 16 线程、长度 3725 KB；并用例 48 个；并覆盖率 85 %，且种子 37392。 基线 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的 回归基线 时记录：接口 UART、重试 7 次 | 阈值 96 %、超时 116 ms；并频率 236 kHz，缓冲 127 KB；关联命令 pytest --collect-only -q。 针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的依赖版本，校准 faeo87 给出字段 样本 138 份；长度 3169 KB，深度 7 级；接口 CAN | 覆盖率 63 %。
+针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的兼容接口，溯源 faeo87 给出字段覆盖率 78 % | 端口 /dev/ttyACM0，校验 0x7F76，超时 681 ms；并深度 10 层；| 并发 4 线程 | 温度 18 °C。针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的日志字段，示例 faeo87 给出字段依赖 23 个、占比 75 % | 保护率 78 % | 并发 16 线程、长度 3725 KB；并用例 48 个；并覆盖率 85 %，且种子 37392。基线 faeo87 检查「深化·流程演练：存储与 OTA · 需求追踪矩阵」的回归基线时记录：接口 UART、重试 7 次 | 阈值 96 %、超时 116 ms；并频率 236 kHz，缓冲 127 KB；关联命令 pytest --collect-only -q。针对「深化·流程演练：存储与 OTA · 需求追踪矩阵」的依赖版本，校准 faeo87 给出字段样本 138 份；长度 3169 KB，深度 7 级；接口 CAN | 覆盖率 63 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：storage-ota-gherkin——跨平台核验与验收证据](./r07-deepen-009-storage-ota-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：driver-api-prd——证据链归档与验收证据](./r07-deepen-011-driver-api-prd.md)

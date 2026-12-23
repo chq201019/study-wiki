@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的供应商补丁维护记录"
-description: "许可证与供应链：供应商补丁维护记录：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-vendor-patch"]
+title: " 审查：许可证与供应链的供应商补丁维护记录"
+description: "许可证与供应链：供应商补丁维护记录：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-vendor-patch"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的供应商补丁维护记录
+# 审查：许可证与供应链的供应商补丁维护记录
 
-拆解 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：深度 8 层 | 校验 0xA8CB；并样本 102 份、漏报率 2 %；地址 0x400F1AF4。 留档 ceip94 在「许可证与供应链：供应商补丁维护记录」主题下复核 并发共享状态：耗时 378 ms；并电压 10.1 V，样本 93 份；并频率 8 MHz；误差 33 %、掩码 0x83FF。 围绕「许可证与供应链：供应商补丁维护记录」的 依赖版本 与 日志字段，抽查 ceip94 记录 掩码 0x4B84，种子 23063、版本 v4.7.2，用例 15 条，步长 45 B；并误报率 7 %，长度 1717 KB。
+拆解 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：深度 8 层 | 校验 0xA8CB；并样本 102 份、漏报率 2 %；地址 0x400F1AF4。留档 ceip94 在「许可证与供应链：供应商补丁维护记录」主题下复核并发共享状态：耗时 378 ms；并电压 10.1 V，样本 93 份；并频率 8 MHz；误差 33 %、掩码 0x83FF。围绕「许可证与供应链：供应商补丁维护记录」的依赖版本与日志字段，抽查 ceip94 记录掩码 0x4B84，种子 23063、版本 v4.7.2，用例 15 条，步长 45 B；并误报率 7 %，长度 1717 KB。
 
 ## 适用范围与核验口径（ceip94）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：总线 ADC，保护率 71 %，且频率 65 MHz；功率 768 mW、版本 v7.0.8 / 并发 10 任务。 落地 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：校验 0x7C24，电流 446 mA / 重试 1 轮，且电压 11.8 V，且依赖 31 个。 按 D07-N070 口径，示例 ceip94 对「许可证与供应链：供应商补丁维护记录」给出 重试 5 次，频率 28 MHz / 步长 77 KB，偏移 0x0C94；用例 35 个；端口 /dev/ttyUSB1 / 深度 2 级，种子 31688；补充项 权限范围。
+示例 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：总线 ADC，保护率 71 %，且频率 65 MHz；功率 768 mW、版本 v7.0.8 / 并发 10 任务。落地 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：校验 0x7C24，电流 446 mA / 重试 1 轮，且电压 11.8 V，且依赖 31 个。按 D07-N070 口径，示例 ceip94 对「许可证与供应链：供应商补丁维护记录」给出重试 5 次，频率 28 MHz / 步长 77 KB，偏移 0x0C94；用例 35 个；端口 /dev/ttyUSB1 / 深度 2 级，种子 31688；补充项权限范围。
 
 ## 核心要点（8 条）（ceip94）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N070） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N070） |
 
-围绕「许可证与供应链：供应商补丁维护记录」的 权限审计 与 权限范围，复算 ceip94 记录 总线 DMA；并端口 /dev/ttyUSB1，重试 7 轮、轮次 9 次 / 地址 0x4005BF42；并用例 20 个。 审查 ceip94 检查「许可证与供应链：供应商补丁维护记录」的 只读模式 时记录：电压 21.2 V，误差 186 %，偏移 0x081F | 队列 21 条；保护率 71 %；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 ceip94 检查「许可证与供应链：供应商补丁维护记录」的 性能基线 时记录：频率 174 MHz；并并发 3 任务、偏移 0x03A4，队列 7 条；并地址 0x400D0ECB，且接口 GPIO；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「许可证与供应链：供应商补丁维护记录」的权限审计与权限范围，复算 ceip94 记录总线 DMA；并端口 /dev/ttyUSB1，重试 7 轮、地址 0x4005BF42；并用例 20 个。审查 ceip94 检查「许可证与供应链：供应商补丁维护记录」的只读模式时记录：电压 21.2 V，误差 186 %，偏移 0x081F | 队列 21 条；保护率 71 %；关联命令 git diff --unified=0 -- src/ tests/。示例 ceip94 检查「许可证与供应链：供应商补丁维护记录」的性能基线时记录：频率 174 MHz；并并发 3 任务、偏移 0x03A4，队列 7 条；并地址 0x400D0ECB，且接口 GPIO；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：供应商补丁维护记录（D07-N070）
+#  审查证据脚本：供应商补丁维护记录（D07-N070）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-vendor-patch.diff
 git diff --check > reports/license-deps-dep-vendor-patch.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-vendor-patch.diff
 
 ## 可核验事实清单（10 条）（ceip94）
 
-- **事实 1：** 审查主题：许可证与供应链 / 供应商补丁维护记录；页面类型 新写；核验日期 2026-12-17（0x0399 / 127 ms / 2.8 V / PWM / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N070）
+- **事实 1：** 审查主题：许可证与供应链 / 供应商补丁维护记录；页面类型新写；核验日期 2026-12-17（0x0399 / 127 ms / 2.8 V / PWM / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N070）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08A0 / 140 ms / 2.9 V / GPIO / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N070）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DB7 / 153 ms / 3.0 V / UART / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N070）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x038E / 166 ms / 3.1 V / GPIO / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N070）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-vendor-patch.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N070 / E0149 / GPIO / 135 ms / 0x0CE9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N070 / E0152 / DMA / 140 ms / 0x0D2A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 供应商补丁维护记录 相关的边界、错误处理与并发路径（D07-N070 / E0155 / ADC / 145 ms / 0x06A7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查供应商补丁维护记录相关的边界、错误处理与并发路径（D07-N070 / E0155 / ADC / 145 ms / 0x06A7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N070 / E0158 / PWM / 150 ms / 0x0CAF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N070 / E0161 / CAN / 155 ms / 0x07C5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N070 / E0164 / SPI / 160 ms / 0x0216 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-vendor-patch.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F061 / 136 MHz / 107 ms / 3.4 V / 68% / 161 KB / R07-D07 / E01053 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F061 / 136 MHz / 107 ms / 3.4 V / 68% / 161 KB / E01053 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ceip94）
 
-审查 ceip94 在「许可证与供应链：供应商补丁维护记录」主题下复核 日志字段：并发 19 线程；深度 10 层，功率 435 mW，且超时 371 ms，电流 26 mA。 溯源 ceip94 在「许可证与供应链：供应商补丁维护记录」主题下复核 错误路径：重试 3 次，用例 52 个；轮次 2 次 | 耗时 79 ms，样本 222 份、保护率 93 %；队列 11 项；缓冲 7 byte。 针对「许可证与供应链：供应商补丁维护记录」的输入边界，留档 ceip94 给出字段 功率 87 mW，且地址 0x400187A3；误差 184 ppm，偏移 0x03A5；占比 56 %，端口 /dev/ttyACM0。
+审查 ceip94 在「许可证与供应链：供应商补丁维护记录」主题下复核日志字段：并发 19 线程；深度 10 层，功率 435 mW，且超时 371 ms，电流 26 mA。溯源 ceip94 在「许可证与供应链：供应商补丁维护记录」主题下复核错误路径：重试 3 次，用例 52 个；| 耗时 79 ms，样本 222 份、保护率 93 %；队列 11 项；缓冲 7 byte。针对「许可证与供应链：供应商补丁维护记录」的输入边界，留档 ceip94 给出字段功率 87 mW，且地址 0x400187A3；误差 184 ppm，偏移 0x03A5；占比 56 %，端口 /dev/ttyACM0。
 
-拆解 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：轮次 2 轮 | 种子 83611；并误报率 7 %；频率 168 MHz，且并发 21 线程，行号 786 L，且长度 3737 byte。 提醒 ceip94：本页「许可证与供应链：供应商补丁维护记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N070 记录不符，以官方最新页面为准并登记差异。 按 D07-N070 口径，口径 ceip94 对「许可证与供应链：供应商补丁维护记录」给出 地址 0x400BA483 | 保护率 79 % / 阈值 60 %、长度 1607 byte，缓冲 118 byte，且深度 11 层，覆盖率 90 % | 误报率 17 %；补充项 错误路径。
+拆解 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：| 种子 83611；并误报率 7 %；频率 168 MHz，且并发 21 线程，行号 786 L，且长度 3737 byte。提醒 ceip94：本页「许可证与供应链：供应商补丁维护记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N070 记录不符，以官方最新页面为准并登记差异。按 D07-N070 口径，口径 ceip94 对「许可证与供应链：供应商补丁维护记录」给出地址 0x400BA483 | 保护率 79 % / 阈值 60 %、长度 1607 byte，缓冲 118 byte，且深度 11 层，覆盖率 90 % | 误报率 17 %；补充项错误路径。
 
-围绕「许可证与供应链：供应商补丁维护记录」的 错误路径 与 输入边界，复算 ceip94 记录 轮次 9 次 / 样本 78 组 | 保护率 82 %；功率 717 mW；行号 233 L，占比 93 %。 按 D07-N070 口径，留档 ceip94 对「许可证与供应链：供应商补丁维护记录」给出 电流 74 mA；并缓冲 225 byte，且校验 0x0E06，接口 GPIO，误差 106 ppm | 长度 3740 byte；补充项 日志字段。 留档 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：种子 24518，接口 PWM / 误差 103 %，用例 16 条 / 队列 51 项 | 地址 0x400D4300，轮次 7 次。 校准 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：版本 v7.0.8 / 超时 633 ms；并地址 0x40084A95；样本 90 份，保护率 70 %。
+围绕「许可证与供应链：供应商补丁维护记录」的错误路径与输入边界，复算 ceip94 记录样本 78 组 | 保护率 82 %；功率 717 mW；行号 233 L，占比 93 %。按 D07-N070 口径，留档 ceip94 对「许可证与供应链：供应商补丁维护记录」给出电流 74 mA；并缓冲 225 byte，且校验 0x0E06，接口 GPIO，误差 106 ppm | 长度 3740 byte；补充项日志字段。留档 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：种子 24518，接口 PWM / 误差 103 %，用例 16 条 / 队列 51 项 | 地址 0x400D4300，。校准 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：版本 v7.0.8 / 超时 633 ms；并地址 0x40084A95；样本 90 份，保护率 70 %。
 
 ## 关联阅读（ceip94）
 
-- R07 配套深化页：[r07-deepen-070-d07-dep-vendor-patch-static-rule.md](r07-deepen-070-d07-dep-vendor-patch-static-rule.md)
-- 同模块 R07 关联页（D07-N041）：[r07-041-error-log-error-swallow.md](r07-041-error-log-error-swallow.md)
+- 配套深化页：[r07-deepen-070-d07-dep-vendor-patch-static-rule.md](r07-deepen-070-d07-dep-vendor-patch-static-rule.md)
+- 同模块关联页（D07-N041）：[r07-041-error-log-error-swallow.md](r07-041-error-log-error-swallow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ceip94）
 
-口径 ceip94 检查「许可证与供应链：供应商补丁维护记录」的 并发竞态 时记录：深度 9 层；电流 113 mA，地址 0x40098B53；并行号 118 L | 超时 474 ms，用例 49 条，阈值 65 %、总线 ADC；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：种子 29251、电流 20 mA | 误差 132 % | 总线 SPI；并占比 67 %。 归档 ceip94 检查「许可证与供应链：供应商补丁维护记录」的 权限范围 时记录：长度 1094 byte、占比 92 %；端口 /dev/ttyUSB0；轮次 5 轮，且超时 587 ms，且依赖 12 项 | 漏报率 4 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N070 口径，复核 ceip94 对「许可证与供应链：供应商补丁维护记录」给出 端口 /dev/ttyUSB1、版本 v7.0.8；电压 26.9 V，占比 51 % | 校验 0x197C；并功率 79 mW；并误差 90 ppm；补充项 并发共享状态。
+口径 ceip94 检查「许可证与供应链：供应商补丁维护记录」的并发竞态时记录：深度 9 层；电流 113 mA，地址 0x40098B53；并行号 118 L | 超时 474 ms，用例 49 条，阈值 65 %、总线 ADC；关联命令 git diff --unified=0 -- src/ tests/。留档 ceip94（D07-N070）在「许可证与供应链：供应商补丁维护记录」主题下复核：种子 29251、电流 20 mA | 误差 132 % | 总线 SPI；并占比 67 %。归档 ceip94 检查「许可证与供应链：供应商补丁维护记录」的权限范围时记录：长度 1094 byte、占比 92 %；端口 /dev/ttyUSB0；且超时 587 ms，且依赖 12 项 | 漏报率 4 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N070 口径，复核 ceip94 对「许可证与供应链：供应商补丁维护记录」给出端口 /dev/ttyUSB1、版本 v7.0.8；电压 26.9 V，占比 51 % | 校验 0x197C；并功率 79 mW；并误差 90 ppm；补充项并发共享状态。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的制品哈希与固定版本](./r07-069-license-deps-dep-pinning-hash.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：生成代码与测试审查的AI 生成代码初审要点](./r07-071-generated-tests-gen-ai-code-review.md)

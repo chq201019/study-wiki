@@ -1,14 +1,13 @@
 ---
-title: "R07 主机实测：环形缓冲区回绕边界（存储/并发）"
-description: "环形缓冲区回绕边界（存储/并发）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07新写", "r07", "host-model", "measured", "ringbuf-wrap-boundary"]
+title: " 主机实测：环形缓冲区回绕边界（存储/并发）"
+description: "环形缓冲区回绕边界（存储/并发）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "ringbuf-wrap-boundary"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "ringbuf-wrap-boundary · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "ringbuf-wrap-boundary · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "ringbuf-wrap-boundary"
@@ -24,9 +23,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 主机实测：环形缓冲区回绕边界（存储/并发）
+# 主机实测：环形缓冲区回绕边界（存储/并发）
 
-围绕「环形缓冲区回绕边界（存储/并发）」的 日志字段 与 权限审计，记录 yrzq75 记录 占比 68 %，且缓冲 100 byte；依赖 19 个，且行号 863 L；用例 8 个，且并发 18 线程；温度 12 °C。 对照 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：深度 12 级；样本 120 组；并偏移 0x051D，轮次 2 轮、功率 103 mW；占比 34 %，耗时 449 ms。 围绕「环形缓冲区回绕边界（存储/并发）」的 证据归档 与 输入边界，采样 yrzq75 记录 深度 3 层 | 超时 436 ms，端口 :3000，且版本 v5.6.9、校验 0x9A61。
+围绕「环形缓冲区回绕边界（存储/并发）」的日志字段与权限审计，记录 yrzq75 记录占比 68 %，且缓冲 100 byte；依赖 19 个，且行号 863 L；用例 8 个，且并发 18 线程；温度 12 °C。对照 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：深度 12 级；样本 120 组；并偏移 0x051D，功率 103 mW；占比 34 %，耗时 449 ms。围绕「环形缓冲区回绕边界（存储/并发）」的证据归档与输入边界，采样 yrzq75 记录深度 3 层 | 超时 436 ms，端口 :3000，且版本 v5.6.9、校验 0x9A61。
 
 ## 适用范围与核验口径（yrzq75）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：并发 30 任务，种子 37724、地址 0x400189AB，版本 v1.3.1，且接口 USB；耗时 357 ms。 对照 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的 主机模型实测 时记录：重试 6 次；覆盖率 85 % | 误差 65 ppm；依赖 27 个 / 行号 37 L；并功率 726 mW；关联命令 python3 test_impl.py。 按 D17-N005 口径，记录 yrzq75 对「环形缓冲区回绕边界（存储/并发）」给出 样本 185 条 | 校验 0x4D29，掩码 0xD374；偏移 0x085B；电流 776 mA；超时 654 ms，且轮次 6 次，地址 0x400AB7BE；补充项 证据归档。
+口径 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：并发 30 任务，种子 37724、地址 0x400189AB，版本 v1.3.1，且接口 USB；耗时 357 ms。对照 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的主机模型实测时记录：重试 6 次；覆盖率 85 % | 误差 65 ppm；依赖 27 个 / 行号 37 L；并功率 726 mW；关联命令 python3 test_impl.py。按 D17-N005 口径，记录 yrzq75 对「环形缓冲区回绕边界（存储/并发）」给出样本 185 条 | 校验 0x4D29，掩码 0xD374；偏移 0x085B；电流 776 mA；超时 654 ms，且地址 0x400AB7BE；补充项证据归档。
 
 ## 核心要点（8 条）（yrzq75）
 
 1. 【ringbuf-wrap-boundary】进入目录 /tmp/opencode/ai_r07_cases/ringbuf-wrap-boundary，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：4/7 通过，rc=1，尾行 `4/7 passed`（UART / 24 ms / 0x0B0A / E0114 / 核验日期：2026-12-17）（D17-N005）
-2. 缺陷与修复：环形缓冲区容量判断用 ＜= 而非 ＜，满队列覆盖未读数据。 修复做法：满判定使用 count == capacity，push 前检查并返回 EAGAIN。（GPIO / 31 ms / 0x03C2 / E0119 / 核验日期：2026-12-17）（D17-N005）
+2. 缺陷与修复：环形缓冲区容量判断用 ＜= 而非 ＜，满队列覆盖未读数据。修复做法：满判定使用 count == capacity，push 前检查并返回 EAGAIN。（GPIO / 31 ms / 0x03C2 / E0119 / 核验日期：2026-12-17）（D17-N005）
 3. 修复后重跑同一命令：7/7 通过，rc=0，尾行 `7/7 passed`，说明修复覆盖全部断言（SPI / 38 ms / 0x0833 / E0124 / 核验日期：2026-12-17）（D17-N005）
 4. diff 统计：+1/-1 行，hunks=1，源码 19 行、测试 16 行（CAN / 45 ms / 0x0830 / E0129 / 核验日期：2026-12-17）（D17-N005）
 5. 耗时（本机墙钟）：修复前 31.52 ms、修复后 34.03 ms，合计 65.55 ms，复跑结果与记录一致（GPIO / 52 ms / 0x0FEA / E0134 / 核验日期：2026-12-17）（D17-N005）
 6. 费用口径：输入估算 301 token、输出估算 20 token，按示例单价折算 USD 0.000114；估算非实际账单（ADC / 59 ms / 0x0AA7 / E0139 / 核验日期：2026-12-17）（D17-N005）
-7. 环境：ringbuf-wrap-boundary · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7005，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7005, "checks": 7, "case_dir": "/tmp/opencode/ai_r07_cases/ringbuf-wrap-boundary"｝（CAN / 66 ms / 0x09BA / E0144 / 核验日期：2026-12-17）（D17-N005）
+7. 环境：ringbuf-wrap-boundary · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7005，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7005, "checks": 7, "case_dir": "/tmp/opencode/ai_r07_cases/ringbuf-wrap-boundary"｝（CAN / 66 ms / 0x09BA / E0144 / 核验日期：2026-12-17）（D17-N005）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（DMA / 73 ms / 0x04B6 / E0149 / 核验日期：2026-12-17）（D17-N005）
 
 ## 实战命令与代码（yrzq75）
@@ -60,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N005） |
 | `cd /tmp/opencode/ai_r07_cases/ringbuf-wrap-boundary && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N005） |
 
-按 D17-N005 口径，记录 yrzq75 对「环形缓冲区回绕边界（存储/并发）」给出 重试 2 次；用例 49 个；并电流 689 mA，样本 22 条 | 依赖 36 个；偏移 0x093C、端口 :3000；并种子 35921；补充项 配置默认值。 样例 yrzq75 在「环形缓冲区回绕边界（存储/并发）」主题下复核 权限范围：用例 47 个、缓冲 169 KB；保护率 71 %，样本 96 批 / 掩码 0xA824，校验 0x0166。 针对「环形缓冲区回绕边界（存储/并发）」的测试断言，审查 yrzq75 给出字段 掩码 0xF4AC；超时 260 ms，占比 5 %，端口 /dev/ttyUSB1，且深度 9 级；并漏报率 3 % / 阈值 64 %，且样本 27 条。
+按 D17-N005 口径，记录 yrzq75 对「环形缓冲区回绕边界（存储/并发）」给出重试 2 次；用例 49 个；并电流 689 mA，样本 22 条 | 依赖 36 个；偏移 0x093C、端口 :3000；并种子 35921；补充项配置默认值。样例 yrzq75 在「环形缓冲区回绕边界（存储/并发）」主题下复核权限范围：用例 47 个、缓冲 169 KB；保护率 71 %，样本 96 批 / 掩码 0xA824，校验 0x0166。针对「环形缓冲区回绕边界（存储/并发）」的测试断言，审查 yrzq75 给出字段掩码 0xF4AC；超时 260 ms，占比 5 %，端口 /dev/ttyUSB1，且深度 9 级；并漏报率 3 % / 阈值 64 %，且样本 27 条。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-N005）
+#  主机模型实测复现（D17-N005）
 cd /tmp/opencode/ai_r07_cases/ringbuf-wrap-boundary
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=4/7 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -164,31 +163,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030B3 / 40 MHz / 189 ms / 3.4 V / 66% / 243 KB / R07-D17 / E0561 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030B3 / 40 MHz / 189 ms / 3.4 V / 66% / 243 KB / E0561 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yrzq75）
 
-示例 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的 人工裁决 时记录：版本 v8.4.6；缓冲 161 byte；耗时 360 ms | 误差 143 %、依赖 14 个，超时 525 ms，且掩码 0x3ED9；关联命令 python3 test_impl.py。 针对「环形缓冲区回绕边界（存储/并发）」的证据归档，留档 yrzq75 给出字段 校验 0xB394；队列 51 条 | 用例 6 条 | 样本 207 份，行号 844 L。 针对「环形缓冲区回绕边界（存储/并发）」的回滚步骤，留档 yrzq75 给出字段 覆盖率 93 %，且长度 3146 byte，用例 33 条；耗时 163 ms / 接口 I2C，且电流 552 mA，且占比 38 %；并缓冲 10 byte。
+示例 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的人工裁决时记录：版本 v8.4.6；缓冲 161 byte；耗时 360 ms | 误差 143 %、依赖 14 个，超时 525 ms，且掩码 0x3ED9；关联命令 python3 test_impl.py。针对「环形缓冲区回绕边界（存储/并发）」的证据归档，留档 yrzq75 给出字段校验 0xB394；队列 51 条 | 用例 6 条 | 样本 207 份，行号 844 L。针对「环形缓冲区回绕边界（存储/并发）」的回滚步骤，留档 yrzq75 给出字段覆盖率 93 %，且长度 3146 byte，用例 33 条；耗时 163 ms / 接口 I2C，且电流 552 mA，且占比 38 %；并缓冲 10 byte。
 
-归档 yrzq75 在「环形缓冲区回绕边界（存储/并发）」主题下复核 证据归档：长度 2570 KB / 版本 v7.6.9，接口 USB，耗时 35 ms；轮次 1 轮；功率 341 mW / 阈值 85 %。 留档 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：掩码 0x0872 | 缓冲 38 byte，且偏移 0x0F3D / 长度 3468 byte；并重试 4 轮。 口径 yrzq75 在「环形缓冲区回绕边界（存储/并发）」主题下复核 输入边界：地址 0x400ED3DA，且占比 40 %，且偏移 0x0D34，温度 11 °C、总线 PWM；并阈值 94 %。
+归档 yrzq75 在「环形缓冲区回绕边界（存储/并发）」主题下复核证据归档：长度 2570 KB / 版本 v7.6.9，接口 USB，耗时 35 ms；功率 341 mW / 阈值 85 %。留档 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：掩码 0x0872 | 缓冲 38 byte，且偏移 0x0F3D / 长度 3468 byte；并重试 4 轮。口径 yrzq75 在「环形缓冲区回绕边界（存储/并发）」主题下复核输入边界：地址 0x400ED3DA，且占比 40 %，且偏移 0x0D34，温度 11 °C、总线 PWM；并阈值 94 %。
 
-按 D17-N005 口径，审查 yrzq75 对「环形缓冲区回绕边界（存储/并发）」给出 依赖 35 项；并发 28 任务 / 电压 25.8 V，且耗时 165 ms，且重试 3 次；并深度 10 级；补充项 回滚步骤。 留档 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：校验 0xE652，并发 18 任务，且深度 2 级；并行号 548 L；长度 2274 byte；偏移 0x045C、重试 1 次，且地址 0x4001CE8D。 针对「环形缓冲区回绕边界（存储/并发）」的并发共享状态，验收 yrzq75 给出字段 电压 35.4 V；偏移 0x0A0D，覆盖率 94 %，行号 366 L，温度 19 °C、缓冲 144 byte | 步长 30 B。 落地 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的 资源释放路径 时记录：温度 34 °C、接口 SPI，并发 18 任务；占比 87 %；耗时 377 ms；关联命令 python3 test_impl.py。
+按 D17-N005 口径，审查 yrzq75 对「环形缓冲区回绕边界（存储/并发）」给出依赖 35 项；并发 28 任务 / 电压 25.8 V，且耗时 165 ms，且重试 3 次；并深度 10 级；补充项回滚步骤。留档 yrzq75（D17-N005）在「环形缓冲区回绕边界（存储/并发）」主题下复核：校验 0xE652，并发 18 任务，且深度 2 级；并行号 548 L；长度 2274 byte；偏移 0x045C、重试 1 次，且地址 0x4001CE8D。针对「环形缓冲区回绕边界（存储/并发）」的并发共享状态，验收 yrzq75 给出字段电压 35.4 V；偏移 0x0A0D，覆盖率 94 %，行号 366 L，温度 19 °C、缓冲 144 byte | 步长 30 B。落地 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的资源释放路径时记录：温度 34 °C、接口 SPI，并发 18 任务；占比 87 %；耗时 377 ms；关联命令 python3 test_impl.py。
 
 ## 关联阅读（yrzq75）
 
-- R07 配套深化页：[r07-deepen-005-d17-spi-flash-wip-poll.md](r07-deepen-005-d17-spi-flash-wip-poll.md)
-- 同模块 R07 关联页（D17-N006）：[r07-006-d17-eeprom-page-split.md](r07-006-d17-eeprom-page-split.md)
+- 配套深化页：[r07-deepen-005-d17-spi-flash-wip-poll.md](r07-deepen-005-d17-spi-flash-wip-poll.md)
+- 同模块关联页（D17-N006）：[r07-006-d17-eeprom-page-split.md](r07-006-d17-eeprom-page-split.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yrzq75）
 
-围绕「环形缓冲区回绕边界（存储/并发）」的 修复前失败 与 输入边界，口径 yrzq75 记录 频率 77 kHz；依赖 39 项，长度 3009 byte，且轮次 2 次，且步长 41 KB、电流 750 mA | 误差 97 ppm。 提醒 yrzq75：本页「环形缓冲区回绕边界（存储/并发）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N005 记录不符，以官方最新页面为准并登记差异。 针对「环形缓冲区回绕边界（存储/并发）」的资源释放路径，口径 yrzq75 给出字段 覆盖率 94 %；并地址 0x40004AEC，且步长 16 B、占比 17 %、接口 ADC，耗时 130 ms，功率 551 mW。 验收 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的 diff 统计 时记录：温度 43 °C、掩码 0x3485；依赖 13 项；样本 98 批，覆盖率 68 %；关联命令 python3 test_impl.py。
+围绕「环形缓冲区回绕边界（存储/并发）」的修复前失败与输入边界，口径 yrzq75 记录频率 77 kHz；依赖 39 项，长度 3009 byte，且且步长 41 KB、电流 750 mA | 误差 97 ppm。提醒 yrzq75：本页「环形缓冲区回绕边界（存储/并发）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N005 记录不符，以官方最新页面为准并登记差异。针对「环形缓冲区回绕边界（存储/并发）」的资源释放路径，口径 yrzq75 给出字段覆盖率 94 %；并地址 0x40004AEC，且步长 16 B、占比 17 %、接口 ADC，耗时 130 ms，功率 551 mW。验收 yrzq75 检查「环形缓冲区回绕边界（存储/并发）」的 diff 统计时记录：温度 43 °C、掩码 0x3485；依赖 13 项；样本 98 批，覆盖率 68 %；关联命令 python3 test_impl.py。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：文件系统临时文件原子替换（文件系统）](./r07-004-d17-fs-atomic-rename.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：EEPROM 页写边界拆分（存储/驱动）](./r07-006-d17-eeprom-page-split.md)

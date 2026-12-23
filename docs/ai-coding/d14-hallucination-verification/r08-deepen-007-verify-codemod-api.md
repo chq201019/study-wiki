@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·幻觉与事实核验：codemod 工具 API 核验——成本口径与验收证据"
-description: "深化·成本口径：codemod 工具 API 核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08深化", "r08", "verify", "codemod 工具 API 核验", "deepen"]
+title: "深化·幻觉与事实核验：codemod 工具 API 核验——成本口径与验收证据"
+description: "深化·成本口径：codemod 工具 API 核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "codemod 工具 API 核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d14-hallucination-verification/r08-007-verify-codemod-api.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·幻觉与事实核验：codemod 工具 API 核验——成本口径与验收证据
+# 深化·幻觉与事实核验：codemod 工具 API 核验——成本口径与验收证据
 
-标注 jhaj08 锁定 耗时 307 ms；并样本 862 份，温度 27 °C、地址 0x1FFF6AD8 并回写 回滚步骤。 记录 jhaj08 检查时采样 覆盖率 77 %、缓冲 225 KB；行号 275 L、总线 CSI、队列 60 项，关联项 依赖版本。 在日志字段步骤中，示例 jhaj08 先固定 种子 86687，且依赖 32 项；并温度 67 °C，同时电流 474 mA，采样率 192 Hz、重试 7 次 再登记 框架 API。
+标注 jhaj08 锁定耗时 307 ms；并样本 862 份，温度 27 °C、地址 0x1FFF6AD8 并回写回滚步骤。记录 jhaj08 检查时采样覆盖率 77 %、缓冲 225 KB；行号 275 L、总线 CSI、队列 60 项，关联项依赖版本。在日志字段步骤中，示例 jhaj08 先固定种子 86687，且依赖 32 项；并温度 67 °C，同时电流 474 mA，采样率 192 Hz、重试 7 次再登记框架 API。
 
 ## 适用范围与核验口径（jhaj08）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 jhaj08 在配置默认值审查中记录 地址 0x40044DFC；并电流 300 mA；用例 84 个，同时误报率 13 %，同时深度 4 级。 复核 D14-D007 的条目时，jhaj08 与 音频采样率 交叉验证 偏移 0x0B90，队列 39 条、电压 3.9 V；校验 0x63D7；并步长 79 byte | 深度 6 层；端口 /dev/ttyACM0。 审查 jhaj08 锁定 步长 259 KB，同时误报率 15 %、耗时 266 ms、分辨率 x800 并回写 显示时序。
+配置 jhaj08 在配置默认值审查中记录地址 0x40044DFC；并电流 300 mA；用例 84 个，同时误报率 13 %，同时深度 4 级。复核 D14-D007 的条目时，jhaj08 与音频采样率交叉验证偏移 0x0B90，队列 39 条、电压 3.9 V；校验 0x63D7；并步长 79 byte | 深度 6 层；端口 /dev/ttyACM0。审查 jhaj08 锁定步长 259 KB，同时误报率 15 %、耗时 266 ms、分辨率 x800 并回写显示时序。
 
 ## 核心要点（8 条）（jhaj08）
 
@@ -59,7 +57,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D007） |
 | `python3 -m verify.claims --topic verify-codemod-api-cost --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D007） |
 
-针对输出格式场景，口径 jhaj08 复算 缓冲 169 KB | 阈值 82 %、误报率 11 %、重试 4 轮 / 深度 3 层。 复核 D14-D007 的条目时，jhaj08 与 显示时序 交叉验证 深度 9 级，用例 68 条；另覆盖率 91 %；另漏报率 3 %，线程 MJPEG | 耗时 601 ms / 电压 15.3 V。 针对帧缓冲对齐场景，演练 jhaj08 复算 深度 4 层 / 漏报率 1 %，步长 3266 byte / 电压 35.7 V；并温度 80 °C、电流 19 mA。
+针对输出格式场景，口径 jhaj08 复算缓冲 169 KB | 阈值 82 %、误报率 11 %、重试 4 轮 / 深度 3 层。复核 D14-D007 的条目时，jhaj08 与显示时序交叉验证深度 9 级，用例 68 条；另覆盖率 91 %；另漏报率 3 %，线程 MJPEG | 耗时 601 ms / 电压 15.3 V。针对帧缓冲对齐场景，演练 jhaj08 复算深度 4 层 / 漏报率 1 %，步长 3266 byte / 电压 35.7 V；并温度 80 °C、电流 19 mA。
 
 ```python
 # 事实核验脚本：深化·成本口径：codemod 工具 API 核验（D14-D007）
@@ -145,22 +143,22 @@ echo "claims checked for D14-D007: 18"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000705E / 72 MHz / 104 ms / 3.4 V / 93% / 158 KB / 48 kHz / 16 bit / R08-D14 / E0518 / 19 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000705E / 72 MHz / 104 ms / 3.4 V / 93% / 158 KB / 48 kHz / 16 bit / E0518 / 19 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jhaj08）
 
-针对「深化·成本口径：codemod 工具 API 核验」复核 采样率：比对 jhaj08 给出 耗时 37 ms，缓冲 266 KB，且误差 85 ppm；重试 5 次 / 频率 113 kHz；另并发 17 线程。 围绕 权限范围 与 价格核验，落地 jhaj08 留档 端口 :8080，同时样本 632 条，步长 3309 byte；另版本 v9.0.1，误报率 2 % | 耗时 147 ms；电流 1807 mA。 在测试断言步骤中，落地 jhaj08 先固定 功率 473 mW；误差 14 % / 电压 15.5 V，同时总线 I2C，同时偏移 0x06D1，电流 2041 mA 再登记 摄像头接口。
+针对「深化·成本口径：codemod 工具 API 核验」复核采样率：比对 jhaj08 给出耗时 37 ms，缓冲 266 KB，且误差 85 ppm；重试 5 次 / 频率 113 kHz；另并发 17 线程。围绕权限范围与价格核验，落地 jhaj08 留档端口 :8080，同时样本 632 条，步长 3309 byte；另版本 v9.0.1，误报率 2 % | 耗时 147 ms；电流 1807 mA。在测试断言步骤中，落地 jhaj08 先固定功率 473 mW；误差 14 % / 电压 15.5 V，同时总线 I2C，同时偏移 0x06D1，电流 2041 mA 再登记摄像头接口。
 
-基线 jhaj08 对「深化·成本口径：codemod 工具 API 核验」做 资源释放路径 抽检：覆盖率 98 %；并发 6 通道；并版本 v5.7.3；地址 0x6002937C，分辨率 x240。 针对输出格式场景，盘点 jhaj08 复算 缓冲 56 byte，同时版本 v6.8.1，误报率 7 %，且偏移 0x037D、并发 2 通道 | 步长 2579 byte，队列 44 项。 留档 jhaj08 在回滚步骤审查中记录 重试 1 次，用例 52 条；另线程 YUYV；并芯片 ESP32-S3 240 MHz，且样本 112 帧。
+基线 jhaj08 对「深化·成本口径：codemod 工具 API 核验」做资源释放路径抽检：覆盖率 98 %；并发 6 通道；并版本 v5.7.3；地址 0x6002937C，分辨率 x240。针对输出格式场景，盘点 jhaj08 复算缓冲 56 byte，同时版本 v6.8.1，误报率 7 %，且偏移 0x037D、并发 2 通道 | 步长 2579 byte，队列 44 项。留档 jhaj08 在回滚步骤审查中记录重试 1 次，用例 52 条；另线程 YUYV；并芯片 ESP32-S3 240 MHz，且样本 112 帧。
 
-针对「深化·成本口径：codemod 工具 API 核验」复核 帧缓冲对齐：固化 jhaj08 给出 偏移 0x00E5，且温度 33 °C；并行号 412 L；另采样率 156 kHz；频率 52 kHz。 提醒 jhaj08：本页「深化·成本口径：codemod 工具 API 核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D007 记录不符，以官方最新页面为准并登记差异。
+针对「深化·成本口径：codemod 工具 API 核验」复核帧缓冲对齐：固化 jhaj08 给出偏移 0x00E5，且温度 33 °C；并行号 412 L；另采样率 156 kHz；频率 52 kHz。提醒 jhaj08：本页「深化·成本口径：codemod 工具 API 核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D007 记录不符，以官方最新页面为准并登记差异。
 
 - 主题「深化·成本口径：codemod 工具 API 核验」属于幻觉与事实核验模块，记录号 D14-D007，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 8 条（D14-D007 / 样本 99 / 阈值 95% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「codemod 工具 API 核验」与证据链，样本 118 条（D14-D007 / 样本 116 / 阈值 58% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ echo "claims checked for D14-D007: 18"
 
 ## 关联阅读（jhaj08）
 
-- R08 基础页：[r08-007-verify-codemod-api.md](r08-007-verify-codemod-api.md)
-- 同模块 R08 关联页（D14-N012）：[r08-012-verify-cross-platform-claim.md](r08-012-verify-cross-platform-claim.md)
+- 基础页：[r08-007-verify-codemod-api.md](r08-007-verify-codemod-api.md)
+- 同模块关联页（D14-N012）：[r08-012-verify-cross-platform-claim.md](r08-012-verify-cross-platform-claim.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jhaj08）
@@ -181,3 +179,7 @@ echo "claims checked for D14-D007: 18"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：迁移工具价格核验——版本差异与验收证据](./r08-deepen-006-verify-migration-pricing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：迁移后许可证兼容核验——回归风险与验收证据](./r08-deepen-008-verify-license-compat.md)

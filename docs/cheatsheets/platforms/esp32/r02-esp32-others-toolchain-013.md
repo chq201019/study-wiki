@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：配置菜单与宏开关（ESP32-C61-DevKitC-1 · R02-013）"
-description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：配置菜单与宏开关；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：配置菜单与宏开关（ESP32-C61-DevKitC-1）"
+description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：配置菜单与宏开关；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-others"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-others"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61-DevKitC-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：配置菜单与宏开关（ESP32-C61-DevKitC-1 · R02-013）
+# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：配置菜单与宏开关（ESP32-C61-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-013
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · 设定菜单与宏开关**：idf.py --version；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（设置菜单与宏开关）**：评审与测试时重点看 idf.py set-target esp32h2 的校验/回读选项；ESP_ERR_INVALID_ARG（目标型号无此 GPIO 或引脚被占用） 高发于烧录链路或目标设置故障；需改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **设置菜单与宏开关｜低功耗与功耗测量命令**：支持 RTC 定时器、ext0/ext1 或 LP GPIO 唤醒；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 idf.py --version 或外接电流表测试各模式电流与唤醒周期。
-11. **设置菜单与宏开关 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **设置菜单与宏开关 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 设定菜单与宏开关**：核验日期 2026-12-16；基于 Espressif ESP32-C2 / ESP32-C5 / ESP32-C61 / ESP32-H2 / ESP32-P4 Technical Reference Manual（相应版本，GPIO/LEDC/RMT/RTC 章节） 与 Espressif ESP32-C2 / C5 / C61 / H2 / P4 Series Datasheet Pin Definitions（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（设定菜单与宏开关） | `esptool.py --chip esp32h2 read_mac` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） | R02-013 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 构建/编译（设定菜单与宏开关） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本表版本） | R02-013 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 烧录/下载（设置菜单与宏开关） | `idf.py --version` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本篇版本） | R02-013 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 调试/寄存器查看（设定菜单与宏开关） | `idf.py set-target esp32c2` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本篇版本） | R02-013 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 日志/产物核验（设置菜单与宏开关） | `idf.py set-target esp32c5` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本表版本） | R02-013 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 版本/环境排查（设定菜单与宏开关） | `esptool.py --chip esp32h2 read_mac` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 构建/编译（设定菜单与宏开关） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本表版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 烧录/下载（设置菜单与宏开关） | `idf.py --version` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本篇版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 调试/寄存器查看（设定菜单与宏开关） | `idf.py set-target esp32c2` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本篇版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 日志/产物核验（设置菜单与宏开关） | `idf.py set-target esp32c5` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（按本表版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ESP32-C2/C5/C61/H2/P4 · 工具链命令 · 配置菜单与宏开关（R02-013）
+# ESP32-C2/C5/C61/H2/P4 · 工具链命令 · 配置菜单与宏开关（）
 # 适用: ESP32-C61-DevKitC-1 | SDK: ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 核验: 2026-12-16
 esptool.py --chip esp32h2 read_mac
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32c2
-echo 'R02-013 | 配置菜单与宏开关 | idf.py -p /dev/ttyACM0 flash m'
+echo ' | 配置菜单与宏开关 | idf.py -p /dev/ttyACM0 flash m'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「设置菜单与宏开关」时，把 idf.py -p /dev/ttyACM0 flash monitor 作为入口、esptool.py --chip esp32h2 read_mac 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「设置菜单与宏开关」时，把 idf.py -p /dev/ttyACM0 flash monitor 作为入口、esptool.py --chip esp32h2 read_mac 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-013 | 配置菜单与宏开关 | idf.py -p /dev/ttyACM0 flash m'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「设定菜单与宏开关」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-013）
+## 实作任务单
 
 - 任务 A（ESP32-C61-DevKitC-1）：围绕「设置菜单与宏开关」在 idf.py -p /dev/ttyACM0 flash monitor 上搭建最小测试，记录 `esptool.py --chip esp32c5 chip_id` 的输出，并复核 `RTC_GPIO/LP_GPIO 相关寄存器（按型号）` 的读回值。
-- 任务 B：以 esptool.py --chip esp32h2 read_mac 作交叉排查，对照 `TIMG_RTCCALICFG_REG` 与 `LP_GPIO 唤醒中断` 排查周期、触发沿与标志清除，记录 R02-013 实测波形。
+- 任务 B：以 esptool.py --chip esp32h2 read_mac 作交叉排查，对照 `TIMG_RTCCALICFG_REG` 与 `LP_GPIO 唤醒中断` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_NOT_SUPPORTED（该型号不支持所选无线模式）」边界场景，按本篇定位步骤排查并用 `riscv32-esp-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-013｜核验人/日期：______。
+- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-013 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
 # 主题: 配置菜单与宏开关 | 焦点: idf.py -p /dev/ttyACM0 flash monitor
 idf.py set-target esp32c2
 idf.py set-target esp32c5
 idf.py set-target esp32h2
 idf.py set-target esp32p4
-echo 'verify R02-013 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-013 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-014（同系列同表型）](./r02-esp32-others-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-others-toolchain-014.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 工具链命令速查表：构建产物大小分析（ESP32-C5](./r02-esp32-others-toolchain-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 工具链命令速查表：串口监视与日志过滤（ESP32-H](./r02-esp32-others-toolchain-014.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：单元测试任务书 的注入隔离与验收——R06 失败案例、复现验证与清单"
-description: "单元测试任务书 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "unit-test", "injection-gate", "deepen"]
+title: "深化：提示工程：单元测试任务书的注入隔离与验收—— 失败案例、复现验证与清单"
+description: "单元测试任务书 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-005-unit-test-injection-gate.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：单元测试任务书 的注入隔离与验收——R06 失败案例、复现验证与清单
+# 提示工程：单元测试任务书的注入隔离与验收—— 失败案例、复现验证与清单
 
-基线 ypvz43：时钟 39 MHz；电流 383 mA；校验 0xD65C；电压 3.6 V；偏移 0xA626；样本 113 条。 配置 ypvz43：温度 67 °C；样本 71 条；偏移 0x19F7；时钟 100 MHz；超时 306 ms；主题 单元测试任务书 · 注入隔离与验收。 跟踪 ypvz43：样本 51 条，步长 9 KB，频率 683 kHz，重试 5 轮，校验 0x28DD。
+基线 ypvz43：时钟 39 MHz；电流 383 mA；校验 0xD65C；电压 3.6 V；偏移 0xA626；样本 113 条。配置 ypvz43：温度 67 °C；样本 71 条；偏移 0x19F7；时钟 100 MHz；超时 306 ms；主题单元测试任务书 · 注入隔离与验收。跟踪 ypvz43：样本 51 条，步长 9 KB，频率 683 kHz，重试 5 轮，校验 0x28DD。
 
 ## 适用范围与核验口径（ekfvvt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ypvz43：掩码 0x4D46、样本 70 条、阈值 71 %、频率 605 kHz。 核对 ypvz43：阈值 71 %、时钟 15 MHz、校验 0xD65C、掩码 0xE078。 验收 ypvz43：偏移 0xC6DD，电压 3.6 V，校验 0xD65C，掩码 0xE078，功率 388 mW。
+基线 ypvz43：掩码 0x4D46、样本 70 条、阈值 71 %、频率 605 kHz。核对 ypvz43：阈值 71 %、时钟 15 MHz、校验 0xD65C、掩码 0xE078。验收 ypvz43：偏移 0xC6DD，电压 3.6 V，校验 0xD65C，掩码 0xE078，功率 388 mW。
 
 ## 核心要点（8 条）（ekfvvt）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-005） |
 | `promptfoo eval -c eval_unit-test-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-005） |
 
-复核 ypvz43：电压 3.3 V；样本 42 份；步长 34 B；功率 568 mW；校验 0x28DD；阈值 81 %。 归档 ypvz43：偏移 0xC6DD、超时 306 ms、阈值 60 %、电流 382 mA、电压 2.1 V。 归档 ypvz43：频率 189 kHz，偏移 0x07F7，校验 0xD65C，接口 DMA，步长 14 B。
+复核 ypvz43：电压 3.3 V；样本 42 份；步长 34 B；功率 568 mW；校验 0x28DD；阈值 81 %。归档 ypvz43：偏移 0xC6DD、超时 306 ms、阈值 60 %、电流 382 mA、电压 2.1 V。归档 ypvz43：频率 189 kHz，偏移 0x07F7，校验 0xD65C，接口 DMA，步长 14 B。
 
 ```markdown
 # 任务书模板：单元测试任务书 · 注入隔离与验收（D02-deepen-005）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E06C / 128 MHz / 118 ms / 3.3 V / 82% / 172 KB / R06-D02 / E0822 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E06C / 128 MHz / 118 ms / 3.3 V / 82% / 172 KB / E0822 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ekfvvt）
 
-对照 ypvz43：重试 8 次，温度 91 °C，频率 450 kHz，接口 PWM，掩码 0x3BD6。 配置 ypvz43：总线 ADC；重试 4 次；校验 0xD65C；掩码 0xE078。 记录 ypvz43：功率 557 mW；频率 570 kHz；温度 38 °C；步长 33 KB；命令 promptfoo eval -c promptfooconfig.yaml。
+对照 ypvz43：重试 8 次，温度 91 °C，频率 450 kHz，接口 PWM，掩码 0x3BD6。配置 ypvz43：总线 ADC；重试 4 次；校验 0xD65C；掩码 0xE078。记录 ypvz43：功率 557 mW；频率 570 kHz；温度 38 °C；步长 33 KB；命令 promptfoo eval -c promptfooconfig.yaml。
 
-示例 ypvz43：校验 0x20CA、掩码 0xA8C6、超时 309 ms、重试 3 轮、接口 ADC。 基线 ypvz43：重试 5 次、频率 530 kHz、阈值 88 %、步长 63 B、总线 GPIO、温度 57 °C。 对照 ypvz43：阈值 70 %；步长 8 B；电流 686 mA；电压 1.8 V；时钟 105 MHz。
+示例 ypvz43：校验 0x20CA、掩码 0xA8C6、超时 309 ms、重试 3 轮、接口 ADC。基线 ypvz43：重试 5 次、频率 530 kHz、阈值 88 %、步长 63 B、总线 GPIO、温度 57 °C。对照 ypvz43：阈值 70 %；步长 8 B；电流 686 mA；电压 1.8 V；时钟 105 MHz。
 
-配置 ypvz43：功率 66 mW，时钟 126 MHz，重试 8 轮，接口 PWM，偏移 0xA626，步长 29 B。 样例 ypvz43：时钟 92 MHz，样本 16 条，阈值 74 %，总线 ADC。 口径 ypvz43：掩码 0x4D46；温度 49 °C；校验 0xD65C；电压 3.5 V。 验收 ypvz43：频率 692 kHz，掩码 0xA8C6，电流 823 mA，功率 649 mW，温度 34 °C，时钟 60 MHz。 归档 ypvz43：总线 UART，电流 794 mA，掩码 0xC8C0，校验 0xB0F5，阈值 92 %。
+配置 ypvz43：功率 66 mW，时钟 126 MHz，重试 8 轮，接口 PWM，偏移 0xA626，步长 29 B。样例 ypvz43：时钟 92 MHz，样本 16 条，阈值 74 %，总线 ADC。口径 ypvz43：掩码 0x4D46；温度 49 °C；校验 0xD65C；电压 3.5 V。验收 ypvz43：频率 692 kHz，掩码 0xA8C6，电流 823 mA，功率 649 mW，温度 34 °C，时钟 60 MHz。归档 ypvz43：总线 UART，电流 794 mA，掩码 0xC8C0，校验 0xB0F5，阈值 92 %。
 
 ## 关联阅读（ekfvvt）
 
-- R06 基础页：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
-- 同模块 R06 关联页（D02-new-020）：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
+- 基础页：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
+- 同模块关联页（D02-new-020）：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ekfvvt）
 
-示例 ypvz43：重试 4 轮，步长 64 B，接口 CAN，总线 UART，超时 94 ms。 示例 ypvz43：掩码 0x4D46，电压 3.0 V，功率 710 mW，超时 433 ms，总线 DMA，偏移 0x5980。 跟踪 ypvz43：接口 I2C，频率 761 kHz，功率 368 mW，掩码 0xE078，偏移 0xA626。 记录 ypvz43：接口 SPI；重试 8 次；温度 55 °C；总线 CAN；掩码 0x3BD6。 提醒 ypvz43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 ypvz43：记录 D02-deepen-005 的主题为「单元测试任务书 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+示例 ypvz43：重试 4 轮，步长 64 B，接口 CAN，总线 UART，超时 94 ms。示例 ypvz43：掩码 0x4D46，电压 3.0 V，功率 710 mW，超时 433 ms，总线 DMA，偏移 0x5980。跟踪 ypvz43：接口 I2C，频率 761 kHz，功率 368 mW，掩码 0xE078，偏移 0xA626。记录 ypvz43：接口 SPI；重试 8 次；温度 55 °C；总线 CAN；掩码 0x3BD6。提醒 ypvz43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 注入隔离与验收」记录不符以官方最新页面为准。核对 ypvz43：记录 D02-deepen-005 的主题为「单元测试任务书 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的结构化输出 Schema—— 失败案例、复现验证与清单](./r06-deepen-004-unit-test-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-006-integration-e2e-task-brief.md)

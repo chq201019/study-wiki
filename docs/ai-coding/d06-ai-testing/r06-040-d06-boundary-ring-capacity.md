@@ -1,9 +1,8 @@
 ---
-title: "边界值与等价类测试：环形缓冲区容量 的闭区间端点、字节宽度与资源上限"
-description: "边界值与等价类测试：环形缓冲区容量：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "boundary", "ring"]
+title: "边界值与等价类测试：环形缓冲区容量的闭区间端点、字节宽度与资源上限"
+description: "边界值与等价类测试：环形缓冲区容量：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "ring"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 边界值与等价类测试：环形缓冲区容量 的闭区间端点、字节宽度与资源上限
+# 边界值与等价类测试：环形缓冲区容量的闭区间端点、字节宽度与资源上限
 
-基线 temd71：掩码 0x6555，偏移 0xB498，阈值 69 %，时钟 16 MHz，校验 0x3F32，温度 76 °C。 示例 temd71：超时 145 ms、温度 88 °C、重试 8 次、电压 3.5 V、功率 798 mW；主题 边界值与等价类测试：环形缓冲区容量。 配置 temd71：超时 206 ms，频率 779 kHz，电压 3.3 V，阈值 59 %，重试 4 次，温度 22 °C。
+基线 temd71：掩码 0x6555，偏移 0xB498，阈值 69 %，时钟 16 MHz，校验 0x3F32，温度 76 °C。示例 temd71：超时 145 ms、温度 88 °C、重试 8 次、电压 3.5 V、功率 798 mW；主题边界值与等价类测试：环形缓冲区容量。配置 temd71：超时 206 ms，频率 779 kHz，电压 3.3 V，阈值 59 %，重试 4 次，温度 22 °C。
 
 ## 适用范围与核验口径（jrjqby）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 temd71：校验 0xB419；掩码 0x407A；温度 49 °C；功率 644 mW；样本 54 组；重试 3 轮。 样例 temd71：温度 66 °C，接口 ADC，偏移 0x9E16，时钟 59 MHz，重试 4 轮。 跟踪 temd71：样本 88 组，阈值 71 %，温度 82 °C，功率 78 mW，接口 SPI，步长 44 KB。
+验收 temd71：校验 0xB419；掩码 0x407A；温度 49 °C；功率 644 mW；样本 54 组；重试 3 轮。样例 temd71：温度 66 °C，接口 ADC，偏移 0x9E16，时钟 59 MHz，重试 4 轮。跟踪 temd71：样本 88 组，阈值 71 %，温度 82 °C，功率 78 mW，接口 SPI，步长 44 KB。
 
 ## 核心要点（8 条）（jrjqby）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ring_capacity` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-040） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-040） |
 
-口径 temd71：阈值 70 %、重试 4 轮、校验 0x7FDF、样本 93 份。 示例 temd71：功率 786 mW；超时 429 ms；步长 41 B；掩码 0x8D46。 示例 temd71：温度 33 °C、总线 SPI、功率 122 mW、偏移 0xD6EA、重试 6 次。
+口径 temd71：阈值 70 %、重试 4 轮、校验 0x7FDF、样本 93 份。示例 temd71：功率 786 mW；超时 429 ms；步长 41 B；掩码 0x8D46。示例 temd71：温度 33 °C、总线 SPI、功率 122 mW、偏移 0xD6EA、重试 6 次。
 
 ```python
 # 环形缓冲区容量 边界值参数化（D06-new-040）
@@ -90,7 +89,7 @@ pytest -q -k ring_capacity -o junit_family=xunit2 --junitxml=reports/boundary-ri
 
 ## 可核验事实清单（10 条）（jrjqby）
 
-- **事实 1：** 记录 D06-new-040：环形缓冲区容量 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest -q -k boundary`（0x0E3D / 146 ms / 2.2 V / GPIO / E0194 / 核验日期：2026-12-17）（D06-new-040）
+- **事实 1：** 记录 D06-new-040：环形缓冲区容量使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest -q -k boundary`（0x0E3D / 146 ms / 2.2 V / GPIO / E0194 / 核验日期：2026-12-17）（D06-new-040）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「环形缓冲区容量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x089B / 159 ms / 2.3 V / UART / E0197 / 核验日期：2026-12-17）（D06-new-040）
 - **事实 3：** 失败模式：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x03F0 / 172 ms / 2.4 V / I2C / E0200 / 核验日期：2026-12-17）（D06-new-040）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x007B / 185 ms / 2.5 V / UART / E0203 / 核验日期：2026-12-17）（D06-new-040）
@@ -138,31 +137,35 @@ pytest -q -k ring_capacity -o junit_family=xunit2 --junitxml=reports/boundary-ri
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005027 / 56 MHz / 49 ms / 3.2 V / 74% / 103 KB / R06-D06 / E0884 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005027 / 56 MHz / 49 ms / 3.2 V / 74% / 103 KB / E0884 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jrjqby）
 
-配置 temd71：阈值 57 %；偏移 0xB498；电流 170 mA；电压 3.5 V；接口 UART。 示例 temd71：超时 137 ms；频率 376 kHz；步长 45 B；样本 65 条。 示例 temd71：样本 63 条，时钟 173 MHz，温度 90 °C，功率 563 mW；命令 pytest -q -k boundary。
+配置 temd71：阈值 57 %；偏移 0xB498；电流 170 mA；电压 3.5 V；接口 UART。示例 temd71：超时 137 ms；频率 376 kHz；步长 45 B；样本 65 条。示例 temd71：样本 63 条，时钟 173 MHz，温度 90 °C，功率 563 mW；命令 pytest -q -k boundary。
 
-记录 temd71：电流 811 mA、阈值 70 %、偏移 0x9E16、重试 1 次、步长 15 KB。 基线 temd71：掩码 0x6555、总线 SPI、超时 336 ms、步长 49 KB、电压 2.3 V。 对照 temd71：温度 71 °C，总线 I2C，步长 7 KB，接口 DMA，重试 2 次，掩码 0xB3A7。
+记录 temd71：电流 811 mA、阈值 70 %、偏移 0x9E16、重试 1 次、步长 15 KB。基线 temd71：掩码 0x6555、总线 SPI、超时 336 ms、步长 49 KB、电压 2.3 V。对照 temd71：温度 71 °C，总线 I2C，步长 7 KB，接口 DMA，重试 2 次，掩码 0xB3A7。
 
-验收 temd71：功率 76 mW、阈值 92 %、超时 355 ms、样本 54 条、偏移 0xE1E4。 配置 temd71：功率 724 mW；超时 434 ms；重试 5 次；时钟 169 MHz；样本 54 份。 记录 temd71：掩码 0x6555，电流 134 mA，超时 77 ms，接口 DMA，校验 0x3F32。 记录 temd71：电流 138 mA，接口 UART，校验 0x7FDF，掩码 0x8D46。 示例 temd71：校验 0xB419、重试 2 轮、样本 23 组、频率 274 kHz、掩码 0x35F8。
+验收 temd71：功率 76 mW、阈值 92 %、超时 355 ms、样本 54 条、偏移 0xE1E4。配置 temd71：功率 724 mW；超时 434 ms；重试 5 次；时钟 169 MHz；样本 54 份。记录 temd71：掩码 0x6555，电流 134 mA，超时 77 ms，接口 DMA，校验 0x3F32。记录 temd71：电流 138 mA，接口 UART，校验 0x7FDF，掩码 0x8D46。示例 temd71：校验 0xB419、重试 2 轮、样本 23 组、频率 274 kHz、掩码 0x35F8。
 
 ## 关联阅读（jrjqby）
 
-- R06 配套深化页：[r06-deepen-040-d06-boundary-ring-capacity.md](r06-deepen-040-d06-boundary-ring-capacity.md)
-- 同模块 R06 关联页（D06-new-010）：[r06-010-d06-unit-fixed-point.md](r06-010-d06-unit-fixed-point.md)
+- 配套深化页：[r06-deepen-040-d06-boundary-ring-capacity.md](r06-deepen-040-d06-boundary-ring-capacity.md)
+- 同模块关联页（D06-new-010）：[r06-010-d06-unit-fixed-point.md](r06-010-d06-unit-fixed-point.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 fbp16：样本 43 条，阈值 66%，超时 230 ms，校验 0x0D4A，UART 总线 79 MHz，主题 边界值与等价类测试：环形缓冲区容量，核验日期 2026-12-17。 记录 fbp16：样本 63 条，阈值 92%，超时 49 ms，校验 0x0963，UART 总线 32 MHz，主题 边界值与等价类测试：环形缓冲区容量，核验日期 2026-12-17。 记录 fbp16：样本 65 条，阈值 62%，超时 396 ms，校验 0x045A，DMA 总线 98 MHz，主题 边界值与等价类测试：环形缓冲区容量，核验日期 2026-12-17。
+记录 fbp16：样本 43 条，阈值 66%，超时 230 ms，校验 0x0D4A，UART 总线 79 MHz，主题边界值与等价类测试：环形缓冲区容量，核验日期 2026-12-17。记录 fbp16：样本 63 条，阈值 92%，超时 49 ms，校验 0x0963，UART 总线 32 MHz，主题边界值与等价类测试：环形缓冲区容量，核验日期 2026-12-17。记录 fbp16：样本 65 条，阈值 62%，超时 396 ms，校验 0x045A，DMA 总线 98 MHz，主题边界值与等价类测试：环形缓冲区容量，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jrjqby）
 
-验收 temd71：重试 1 轮、总线 I2C、功率 636 mW、时钟 53 MHz、掩码 0x35F8、频率 493 kHz。 记录 temd71：校验 0xB419；样本 33 份；电流 858 mA；超时 207 ms。 核对 temd71：总线 CAN、重试 2 轮、温度 47 °C、偏移 0xD6EA。 核对 temd71：电流 318 mA，电压 2.2 V，样本 81 条，总线 CAN。 提醒 temd71：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：环形缓冲区容量」记录不符以官方最新页面为准。 核对 temd71：记录 D06-new-040 的主题为「边界值与等价类测试：环形缓冲区容量」，命令 pytest -q -k boundary 的退出码与原始输出需一并归档。
+验收 temd71：重试 1 轮、总线 I2C、功率 636 mW、时钟 53 MHz、掩码 0x35F8、频率 493 kHz。记录 temd71：校验 0xB419；样本 33 份；电流 858 mA；超时 207 ms。核对 temd71：总线 CAN、重试 2 轮、温度 47 °C、偏移 0xD6EA。核对 temd71：电流 318 mA，电压 2.2 V，样本 81 条，总线 CAN。提醒 temd71：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：环形缓冲区容量」记录不符以官方最新页面为准。核对 temd71：记录 D06-new-040 的主题为「边界值与等价类测试：环形缓冲区容量」，命令 pytest -q -k boundary 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试：Flash 分区边界的闭区间端点、字节宽度与资源上限](./r06-039-d06-boundary-flash-boundary.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：长度前缀分帧的先写失败测试、最小实现与重构防回归](./r06-041-d06-tdd-frame-parser.md)

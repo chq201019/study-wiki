@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：Datasheet/参考手册阅读——R06 失败案例、复现验证与清单"
-description: "Datasheet/参考手册阅读：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "datasheet", "deepen"]
+title: "深化：嵌入式与硬件场景：Datasheet/参考手册阅读—— 失败案例、复现验证与清单"
+description: "Datasheet/参考手册阅读：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "datasheet"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-002-datasheet-reading.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：Datasheet/参考手册阅读——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：Datasheet/参考手册阅读—— 失败案例、复现验证与清单
 
-样例 trui64：阈值 58 %，步长 60 KB，频率 684 kHz，时钟 178 MHz。 对照 trui64：偏移 0x8B80；时钟 145 MHz；步长 33 KB；校验 0x056E；主题 Datasheet/参考手册阅读。 跟踪 trui64：超时 273 ms、功率 874 mW、接口 I2C、偏移 0x12AC。
+样例 trui64：阈值 58 %，步长 60 KB，频率 684 kHz，时钟 178 MHz。对照 trui64：偏移 0x8B80；时钟 145 MHz；步长 33 KB；校验 0x056E；主题 Datasheet/参考手册阅读。跟踪 trui64：超时 273 ms、功率 874 mW、接口 I2C、偏移 0x12AC。
 
 ## 适用范围与核验口径（ygemls）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 trui64：频率 310 kHz；功率 869 mW；掩码 0x4D29；步长 13 B；超时 348 ms；时钟 237 MHz。 示例 trui64：时钟 201 MHz；阈值 69 %；样本 27 条；功率 730 mW。 口径 trui64：温度 89 °C；偏移 0xEFA6；功率 268 mW；总线 SPI；接口 GPIO；步长 16 B。
+跟踪 trui64：频率 310 kHz；功率 869 mW；掩码 0x4D29；步长 13 B；超时 348 ms；时钟 237 MHz。示例 trui64：时钟 201 MHz；阈值 69 %；样本 27 条；功率 730 mW。口径 trui64：温度 89 °C；偏移 0xEFA6；功率 268 mW；总线 SPI；接口 GPIO；步长 16 B。
 
 ## 核心要点（8 条）（ygemls）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-002） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 datasheet-reading` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-002） |
 
-归档 trui64：频率 516 kHz，温度 78 °C，电压 3.4 V，偏移 0x12AC。 配置 trui64：电压 3.4 V；温度 44 °C；频率 386 kHz；总线 ADC；时钟 63 MHz；偏移 0x01F7。 对照 trui64：阈值 80 %；电流 375 mA；总线 DMA；重试 8 次；时钟 193 MHz；步长 56 KB。
+归档 trui64：频率 516 kHz，温度 78 °C，电压 3.4 V，偏移 0x12AC。配置 trui64：电压 3.4 V；温度 44 °C；频率 386 kHz；总线 ADC；时钟 63 MHz；偏移 0x01F7。对照 trui64：阈值 80 %；电流 375 mA；总线 DMA；重试 8 次；时钟 193 MHz；步长 56 KB。
 
 ```c
 /* 外设配置示例：Datasheet/参考手册阅读（D15-deepen-002） */
@@ -148,27 +146,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k datasheet_reading
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008026 / 80 MHz / 48 ms / 3.1 V / 77% / 102 KB / R06-D15 / E0992 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008026 / 80 MHz / 48 ms / 3.1 V / 77% / 102 KB / E0992 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ygemls）
 
-口径 trui64：校验 0x84E2，掩码 0x082B，温度 31 °C，接口 UART，总线 UART。 核对 trui64：阈值 88 %，接口 DMA，电流 592 mA，重试 5 轮，功率 331 mW。 验收 trui64：时钟 117 MHz，功率 339 mW，接口 GPIO，电流 120 mA，总线 PWM；命令 idf.py set-target esp32s3 && idf.py build。
+口径 trui64：校验 0x84E2，掩码 0x082B，温度 31 °C，接口 UART，总线 UART。核对 trui64：阈值 88 %，接口 DMA，电流 592 mA，重试 5 轮，功率 331 mW。验收 trui64：时钟 117 MHz，功率 339 mW，接口 GPIO，电流 120 mA，总线 PWM；命令 idf.py set-target esp32s3 && idf.py build。
 
-口径 trui64：频率 625 kHz；电压 3.1 V；时钟 121 MHz；样本 118 份。 样例 trui64：掩码 0xB3BE；时钟 100 MHz；样本 27 组；重试 7 轮；温度 95 °C；频率 352 kHz。 样例 trui64：校验 0x84E2，温度 49 °C，超时 381 ms，样本 103 组，电压 2.7 V。
+口径 trui64：频率 625 kHz；电压 3.1 V；时钟 121 MHz；样本 118 份。样例 trui64：掩码 0xB3BE；时钟 100 MHz；样本 27 组；重试 7 轮；温度 95 °C；频率 352 kHz。样例 trui64：校验 0x84E2，温度 49 °C，超时 381 ms，样本 103 组，电压 2.7 V。
 
-核对 trui64：步长 35 B，校验 0x1F7E，样本 17 条，电压 2.2 V。 示例 trui64：校验 0x84E2，重试 5 轮，电流 477 mA，掩码 0xCE8B，接口 I2C。 核对 trui64：掩码 0xB3BE，阈值 85 %，功率 814 mW，接口 PWM，时钟 46 MHz。 复核 trui64：接口 UART、超时 171 ms、电流 648 mA、总线 DMA。 示例 trui64：温度 69 °C；样本 40 组；重试 6 次；掩码 0xCE8B；功率 422 mW；接口 CAN。
+核对 trui64：步长 35 B，校验 0x1F7E，样本 17 条，电压 2.2 V。示例 trui64：校验 0x84E2，重试 5 轮，电流 477 mA，掩码 0xCE8B，接口 I2C。核对 trui64：掩码 0xB3BE，阈值 85 %，功率 814 mW，接口 PWM，时钟 46 MHz。复核 trui64：接口 UART、超时 171 ms、电流 648 mA、总线 DMA。示例 trui64：温度 69 °C；样本 40 组；重试 6 次；掩码 0xCE8B；功率 422 mW；接口 CAN。
 
 ## 关联阅读（ygemls）
 
-- R06 基础页：[r06-002-datasheet-reading.md](r06-002-datasheet-reading.md)
-- 同模块 R06 关联页（D15-new-003）：[r06-003-register-clock-tree.md](r06-003-register-clock-tree.md)
+- 基础页：[r06-002-datasheet-reading.md](r06-002-datasheet-reading.md)
+- 同模块关联页（D15-new-003）：[r06-003-register-clock-tree.md](r06-003-register-clock-tree.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ygemls）
 
-口径 trui64：电流 842 mA，温度 59 °C，接口 UART，电压 3.5 V，超时 388 ms，阈值 78 %。 基线 trui64：重试 7 次；总线 UART；阈值 85 %；掩码 0xCE8B；步长 51 B。 对照 trui64：重试 3 次；阈值 72 %；总线 DMA；时钟 239 MHz；温度 86 °C；电压 2.1 V。 归档 trui64：接口 CAN，超时 209 ms，阈值 89 %，总线 DMA。 提醒 trui64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Datasheet/参考手册阅读」记录不符以官方最新页面为准。 核对 trui64：记录 D15-deepen-002 的主题为「Datasheet/参考手册阅读」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+口径 trui64：电流 842 mA，温度 59 °C，接口 UART，电压 3.5 V，超时 388 ms，阈值 78 %。基线 trui64：重试 7 次；总线 UART；阈值 85 %；掩码 0xCE8B；步长 51 B。对照 trui64：重试 3 次；阈值 72 %；总线 DMA；时钟 239 MHz；温度 86 °C；电压 2.1 V。归档 trui64：接口 CAN，超时 209 ms，阈值 89 %，总线 DMA。提醒 trui64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Datasheet/参考手册阅读」记录不符以官方最新页面为准。核对 trui64：记录 D15-deepen-002 的主题为「Datasheet/参考手册阅读」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：固件与驱动生成—— 失败案例、复现验证与清单](./r06-deepen-001-firmware-driver-gen.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：寄存器与时钟树配置—— 失败案例、复现验证与清单](./r06-deepen-003-register-clock-tree.md)

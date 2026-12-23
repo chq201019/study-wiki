@@ -1,15 +1,13 @@
 ---
-title: "STM32F3 引脚映射速查表：PA5（STM32F334C8T6 · R01-003）"
-description: "STM32F3 引脚映射速查表：PA5；适用 STM32F334C8T6 与 STM32CubeF3 v1.11.5 / HAL v1.11.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F3 引脚映射速查表：PA5（STM32F334C8T6）"
+description: "STM32F3 引脚映射速查表：PA5；适用 STM32F334C8T6 与 STM32CubeF3 v1.11.5 / HAL v1.11.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F3 / STM32F334C8T6 / STM32CubeF3 v1.11.5 / HAL v1.11.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F3 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32F3 引脚映射速查表：PA5（STM32F334C8T6 · R01-003）
+# STM32F3 引脚映射速查表：PA5（STM32F334C8T6）
 
-> **适用型号/版本**：STM32F3（代表型号：STM32F334C8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.5 / HAL v1.11.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F3（代表型号：STM32F334C8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.5 / HAL v1.11.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 6. **PA4** 支持 GPIOA_4 / SPI1_NSS / DAC_OUT1（部分型号）/ ADC1_IN4；边界条件：SPI 片选或 DAC；DAC 缓冲输出带载能力有限；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **PB1**：复用/功能为 GPIOB_1 / TIM3_CH4 / ADC1_IN9；电气与使用约束：批量 GPIO 置位用 BSRR 原子操作，避免读改写。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **PA7**（GPIOA_7 / SPI1_MOSI / TIM3_CH2 / ADC1_IN7）：SPI MOSI；注意 F1 使用 AFIO remap 而非 AFR；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **引脚分配与 strapping 检查（STM32F3）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 STM32F303CCT6；2.0–3.6V；GPIO 多数 5V 容忍（FT）；按 ST RM0316 STM32F303xB/C/D/E/F/G Reference Manual Rev 10 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **引脚分配与 strapping 检查（STM32F3）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 STM32F303CCT6；2.0–3.6V；GPIO 多数 5V 容忍（FT）；按 ST RM0316 STM32F303xB/C/D/E/F/G Reference Manual Rev 10 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **PA14**：复用/功能为 SWCLK / JTCK / GPIOA_14；电气与使用约束：SWD 调试时钟；与 GND 一起接 ST-LINK/调试器。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **下载与调试接口（STM32F3）**（BOOT0（10k 下拉）+ NRST / PA13 SWDIO / PA14 SWCLK）：记录 STM32F3 下载/调试引脚、电平与工具链（STM32CubeF3 v1.11.5 / HAL v1.11.x）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **串口/总线默认引脚（STM32F3）** 支持 UART TX=PA9（USART1_TX）、RX=PA10（USART1_RX）；I2C SDA=PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）、SCL=PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR）；SPI MOSI=PA7（SPI1_MOSI）、SCK=PA5（SPI1_SCK）；边界条件：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F3 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F3 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-f3-pinout-006](./r01-stm32-f3-pinout-006.md)
+
+---
+
+**上一篇**：[STM32F3 引脚映射速查表：PA1（STM32F302R8T6）](./r01-stm32-f3-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F3 引脚映射速查表：PB7（Nucleo-F303RE）](./r01-stm32-f3-pinout-004.md)

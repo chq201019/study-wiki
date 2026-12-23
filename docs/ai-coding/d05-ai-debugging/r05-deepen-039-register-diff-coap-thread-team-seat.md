@@ -1,12 +1,10 @@
 ---
 title: "深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移"
-description: "团队席位、成本与退出迁移：围绕「寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "深化", "r05-独立深化", "AI辅助调试", "coap-thread", "topic/coap", "topic/thread"]
+description: "团队席位、成本与退出迁移：围绕「寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d05-ai-debugging/r05-039-register-diff-coap-thread.md"
 sources:
   - "RFC 7252 CoAP · https://www.rfc-editor.org/rfc/rfc7252.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,20 +15,20 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移
+# 寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移
 
-「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-039）。 本页按 寄存器/配置差异对比 组织：验收命令为 `ot-ctl state`，通过标准为「保存正常与异常场景下的完整寄存器/配置 dump 及时间点（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。」，核验日期 2026-12-16；算例口径 种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。
+「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-039）。本页按寄存器/配置差异对比组织：验收命令为 `ot-ctl state`，通过标准为「保存正常与异常场景下的完整寄存器/配置 dump 及时间点（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。」，核验日期 2026-12-16；算例口径种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。
 
 ## 对象、参数与验收锚点：深化：寄存器/配置差异对比：CoAP 与…（D05-deepen-039）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | CoAP 与 Thread/Matter 入网 · 记录 D05-deepen-039 |
-| 主题焦点 | 团队席位、成本与退出迁移：围绕「寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网 的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-039 |
+| 主题焦点 | 团队席位、成本与退出迁移：围绕「寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-039 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D05-deepen-039 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D05-deepen-039 |
 | 主验证命令 | `ot-ctl state` · 记录 D05-deepen-039 |
-| 验收指标 | 保存正常与异常场景下的完整寄存器/配置 dump 及时间点。 · 记录 D05-deepen-039 |
+| 验收指标 | 保存正常与异常场景下的完整寄存器/配置 dump 及时间点。· 记录 D05-deepen-039 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D05-deepen-039 |
 
 ## 协议字段与现象速查：深化：寄存器/配置差异对比：CoAP 与…（D05-deepen-039）
@@ -63,34 +61,34 @@ sources:
 
 ## 问题背景与适用边界：深化：寄存器/配置差异对比：CoAP 与…（D05-deepen-039）
 
-本页 D05-deepen-039 处理「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位…」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以 寄存器/配置差异对比 为主线，先固定 种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。（记录 S8841-7017/1） 关键参数包括 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，寄存器/协议字段涉及 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S8841-7017/2）
+本页 D05-deepen-039 处理「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位…」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以寄存器/配置差异对比为主线，先固定种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。（记录 S8841-7017/1） 关键参数包括 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，寄存器/协议字段涉及 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S8841-7017/2）
 
-把以下内容写入 D05-deepen-039 的复现记录：CoAP 选项 delta 编码错误导致解析失败（S8841-7017）。 将 页切换寄存器未切页读错地址；未区分复位值与运行值；写 1 清除位误操作 列为 D05-deepen-039 的必填证据（编号 S8841-7017）。 复核清单第 D05-deepen-039 项：按模块分组 diff，标注地址、字段、期望值与实际值（编号 S8841-7017）。
+把以下内容写入 D05-deepen-039 的复现记录：CoAP 选项 delta 编码错误导致解析失败（S8841-7017）。将页切换寄存器未切页读错地址；未区分复位值与运行值；写 1 清除位误操作列为 D05-deepen-039 的必填证据（编号 S8841-7017）。复核清单第 D05-deepen-039 项：按模块分组 diff，标注地址、字段、期望值与实际值（编号 S8841-7017）。
 
-另一条可核验信息：对照数据手册/参考手册确认复位值、位域与副作用；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D05-deepen-039 / S8841-7017）。 在 CoAP 与 Thread/Matter 入网 任务里，CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。（D05-deepen-039），随后用 D05-deepen-039/S8841-7017 的记录对照预期。 编号 S8841-7017（D05-deepen-039）的算例条件：CRC16=0xA1B9，帧长 89 B，信号 -81 dBm，重试退避 2 s，预算 761+321 token（USD 0.000613）。
+另一条可核验信息：对照数据手册/参考手册确认复位值、位域与副作用；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D05-deepen-039 / S8841-7017）。在 CoAP 与 Thread/Matter 入网任务里，CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。（D05-deepen-039），随后用 D05-deepen-039/S8841-7017 的记录对照预期。编号 S8841-7017（D05-deepen-039）的算例条件：CRC16=0xA1B9，帧长 89 B，信号 -81 dBm，重试退避 2 s，预算 761+321 token（USD 0.000613）。
 
-团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S8841-7017/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S8841-7017/4）
+团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S8841-7017/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S8841-7017/4）
 
-在 D05-deepen-039 的核查（编号 S8841-7017）中，CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D05-deepen-039）。 结合 CoAP 与 Thread/Matter 入网 的现场条件，CoAP 默认 ACK_TIMEOUT=2 s、ACK_RANDOM_FACTOR=1.5、MAX_RETRANSMIT=4，推导 EXCHANGE_LIFETIME=247 s。（D05-deepen-039）；在 D05-deepen-039 中以 `ot-ctl state` 复验并登记 S8841-7017。 复核清单第 D05-deepen-039 项：只读/写 1 清除（W1C）/自清除位不能按普通读写理解，写回读值可能误清中断。（D05-deepen-039）（编号 S8841-7017）。 记录 D05-deepen-039/S8841-7017 的示例参数：89 B 帧、0xA1B9 校验、-81 dBm、2 s 退避、761/321 token（USD 0.000613）。
+在 D05-deepen-039 的核查（编号 S8841-7017）中，CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D05-deepen-039）。结合 CoAP 与 Thread/Matter 入网的现场条件，CoAP 默认 ACK_TIMEOUT=2 s、ACK_RANDOM_FACTOR=1.5、MAX_RETRANSMIT=4，推导 EXCHANGE_LIFETIME=247 s。（D05-deepen-039）；在 D05-deepen-039 中以 `ot-ctl state` 复验并登记 S8841-7017。复核清单第 D05-deepen-039 项：只读/写 1 清除（W1C）/自清除位不能按普通读写理解，写回读值可能误清中断。（D05-deepen-039）（编号 S8841-7017）。记录 D05-deepen-039/S8841-7017 的示例参数：89 B 帧、0xA1B9 校验、-81 dBm、2 s 退避、761/321 token（USD 0.000613）。
 
-本页 D05-deepen-039 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕 寄存器/配置差异对比 收集可验证证据，种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。（记录 S8841-7017/5） 示例值核对行（D05-deepen-039 / S8841-7017）：89 B、CRC16=0xA1B9、-81 dBm、退避 2 s、token 761/321、费用 USD 0.000613。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网 故障先读本页清单避免重复踩坑（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S8841-7017/6）
+本页 D05-deepen-039 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕寄存器/配置差异对比收集可验证证据，种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。（记录 S8841-7017/5） 示例值核对行（D05-deepen-039 / S8841-7017）：89 B、CRC16=0xA1B9、-81 dBm、退避 2 s、token 761/321、费用 USD 0.000613。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网故障先读本页清单避免重复踩坑（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。（记录 S8841-7017/6）
 
-具体到 D05-deepen-039：读回寄存器后要回读确认，特别是间接寻址/页切换寄存器（如 SPI 屏、射频芯片 bank）。（D05-deepen-039）。 在执行记录中补充：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，并由 D05-deepen-039 的验收清单核对（S8841-7017）。 具体到 D05-deepen-039：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz。
+具体到 D05-deepen-039：读回寄存器后要回读确认，特别是间接寻址/页切换寄存器（如 SPI 屏、射频芯片 bank）。（D05-deepen-039）。在执行记录中补充：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，并由 D05-deepen-039 的验收清单核对（S8841-7017）。具体到 D05-deepen-039：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz。
 
 ## 关键要点（8 条）（D05-deepen-039）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ot-ctl state` 的退出码/摘要，再决定是否修改配置或代码。 记录 D05-deepen-039：对象 CoAP 与 Thread/Matter 入网，方法 寄存器/配置差异对比，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 把 RFC 7252 CoAP 的适用版本、章节与本地 `ot-ctl state` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 register-diff-coap-thread-team-seat，来源锚点 RFC 7252 CoAP，算例/预算 种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-deepen-039：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D05-deepen-039：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 保存正常与异常场景下的完整寄存器/配置 dump 及时间点。 与异常路径；保留 `ot-ctl state` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-deepen-039）：保存正常与异常场景下的完整寄存器/配置 dump 及时间点。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D05-deepen-039）：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险 CoAP 选项 delta 编码错误导致解析失败。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D05-deepen-039）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D05-deepen-039）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ot-ctl state` 的退出码/摘要，再决定是否修改配置或代码。记录 D05-deepen-039：对象 CoAP 与 Thread/Matter 入网，方法寄存器/配置差异对比，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 把 RFC 7252 CoAP 的适用版本、章节与本地 `ot-ctl state` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 register-diff-coap-thread-team-seat，来源锚点 RFC 7252 CoAP，算例/预算种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D05-deepen-039：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D05-deepen-039：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖保存正常与异常场景下的完整寄存器/配置 dump 及时间点。与异常路径；保留 `ot-ctl state` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-deepen-039）：保存正常与异常场景下的完整寄存器/配置 dump 及时间点。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D05-deepen-039）：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险 CoAP 选项 delta 编码错误导致解析失败。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D05-deepen-039）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D05-deepen-039）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D05-deepen-039）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 寄存器/配置差异对比 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-039）（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。
+以下命令按 CoAP 与 Thread/Matter 入网与寄存器/配置差异对比的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-039）（补充：见「深化：寄存器/配置差异对比：CoAP 与 Thread/Matter 入网场景的操作与验收——团队席位、成本与退出迁移」）。
 
 ```bash
 ot-ctl state
@@ -124,8 +122,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
 | 检查维度 2 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
 | 检查维度 3 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
-| 检查维度 4 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：保存正常与异常场景下的完整寄存器/配置 dump 及时间点。 | 是否满足「保存正常与异常场景下的完整寄存器/配置 dump 及时间点。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-deepen-039） |
-| 检查维度 5 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：按模块分组 diff，标注地址、字段、期望值与实际值。 | 是否满足「按模块分组 diff，标注地址、字段、期望值与实际值。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-deepen-039） |
+| 检查维度 4 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：保存正常与异常场景下的完整寄存器/配置 dump 及时间点。| 是否满足「保存正常与异常场景下的完整寄存器/配置 dump 及时间点。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-deepen-039） |
+| 检查维度 5 | 「深化：寄存器/配置差异对比：CoAP 与…」核对：按模块分组 diff，标注地址、字段、期望值与实际值。| 是否满足「按模块分组 diff，标注地址、字段、期望值与实际值。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-deepen-039） |
 
 ## 时间窗口与预算（D05-deepen-039）
 
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D05-deepen-039）
 
-- **误区 1：** 把「Thread 数据集（信道/PAN ID/网络密钥）不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-039）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-039）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D05-deepen-039）。 纠正：UDP 5683 被防火墙或 NAT 阻断（记录 D05-deepen-039）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CoAP 选项 delta 编码错误导致解析失败，必须保留失败输出与 diff（D05-deepen-039）。 纠正：页切换寄存器未切页读错地址；未区分复位值与运行值；写 1 清除位误操作（记录 D05-deepen-039）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613） 仅作口径说明，上板需仪器与环境记录（D05-deepen-039）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D05-deepen-039）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-039）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-039）。
+- **误区 1：** 把「Thread 数据集（信道/PAN ID/网络密钥）不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-039）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-039）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D05-deepen-039）。纠正：UDP 5683 被防火墙或 NAT 阻断（记录 D05-deepen-039）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CoAP 选项 delta 编码错误导致解析失败，必须保留失败输出与 diff（D05-deepen-039）。纠正：页切换寄存器未切页读错地址；未区分复位值与运行值；写 1 清除位误操作（记录 D05-deepen-039）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8841 示例：帧长 89 B、CRC16=0xA1B9、RSSI -81 dBm、退避 2 s、输入约 761 token/输出约 321 token（示例单价折算 USD 0.000613） 仅作口径说明，上板需仪器与环境记录（D05-deepen-039）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D05-deepen-039）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-039）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-039）。
 
 ## 核对清单（D05-deepen-039）
 
@@ -160,7 +158,7 @@ git diff --stat && git diff --check
 
 ## 参考与互链（D05-deepen-039）
 
-- R05 基础页：[r05-039-register-diff-coap-thread.md](r05-039-register-diff-coap-thread.md)
+- 基础页：[r05-039-register-diff-coap-thread.md](r05-039-register-diff-coap-thread.md)
 - 同模块关联：[r05-deepen-072-logs-breakpoints-eth-phy-capture-perm.md](r05-deepen-072-logs-breakpoints-eth-phy-capture-perm.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +167,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D05-deepen-039）
 
-以下来源用于「深化：寄存器/配置差异对比：CoAP 与 Thread…」R05 口径核对（记录 D05-deepen-039），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：寄存器/配置差异对比：CoAP 与 Thread…」 口径核对（记录 D05-deepen-039），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-039）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-039）
@@ -177,3 +175,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-039）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-039）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-039）
+
+---
+
+**上一篇**：[CoAP 与 Thread/Matter 入网：故障注入与边界复现排错手册——模型路由、上](./r05-deepen-038-fault-inject-coap-thread-routing-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试——CoAP 与 Thread/Matter 入网×修复验证与回归防复发—](./r05-deepen-040-fix-regression-coap-thread-audit-license.md)

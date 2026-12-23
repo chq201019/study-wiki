@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：嵌入式 HAL mock 与 HIL的LCD 初始化序列 mock"
-description: "嵌入式 HAL mock 与 HIL：LCD 初始化序列 mock：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "embedded-hil", "lcd-init-sequence"]
+title: " 测试：嵌入式 HAL mock 与 HIL的LCD 初始化序列 mock"
+description: "嵌入式 HAL mock 与 HIL：LCD 初始化序列 mock：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "lcd-init-sequence"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -17,9 +16,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：嵌入式 HAL mock 与 HIL的LCD 初始化序列 mock
+# 测试：嵌入式 HAL mock 与 HIL的LCD 初始化序列 mock
 
-复核 D06-N036 的条目时，qjat09 与 变异杀死率 交叉验证 种子 54923；并阈值 77 %；另深度 4 层、样本 616 帧、电流 397 mA，帧率 62 fps，同时偏移 0x07A6。 提醒 qjat09：本页「嵌入式 HAL mock 与 HIL：LCD 初始化序列 mock」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N036 记录不符，以官方最新页面为准并登记差异。 在错误路径步骤中，溯源 qjat09 先固定 耗时 282 ms；误差 143 % | 版本 v4.2.8 / 采样率 8 Hz，端口 :3000、地址 0x400459AC；另步长 3675 byte 再登记 失败复现。
+复核 D06-N036 的条目时，qjat09 与变异杀死率交叉验证种子 54923；并阈值 77 %；另深度 4 层、样本 616 帧、电流 397 mA，帧率 62 fps，同时偏移 0x07A6。提醒 qjat09：本页「嵌入式 HAL mock 与 HIL：LCD 初始化序列 mock」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N036 记录不符，以官方最新页面为准并登记差异。在错误路径步骤中，溯源 qjat09 先固定耗时 282 ms；误差 143 % | 版本 v4.2.8 / 采样率 8 Hz，端口 :3000、地址 0x400459AC；另步长 3675 byte 再登记失败复现。
 
 ## 适用范围与核验口径（qjat09）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 输出格式 与 flaky 隔离，落地 qjat09 留档 频率分频 210 | 帧率 46 fps | 芯片 STM32G4 170 MHz；并队列 42 条。 对照 qjat09 把「嵌入式 HAL mock 与 HIL：LCD 初」的帧缓冲对齐拆为可复算项，其中 误报率 12 % | 功率 547 mW，分辨率 x480，耗时 366 ms；并电压 25.9 V；重试 4 次；另缓冲 69 KB。 复核 D06-N036 的条目时，qjat09 与 属性不变量 交叉验证 样本 424 组；掩码 0xF402；地址 0x40022ED4；误差 176 %，步长 1531 KB，深度 9 级。
+围绕输出格式与 flaky 隔离，落地 qjat09 留档频率分频 210 | 帧率 46 fps | 芯片 STM32G4 170 MHz；并队列 42 条。对照 qjat09 把「嵌入式 HAL mock 与 HIL：LCD 初」的帧缓冲对齐拆为可复算项，其中误报率 12 % | 功率 547 mW，分辨率 x480，耗时 366 ms；并电压 25.9 V；重试 4 次；另缓冲 69 KB。复核 D06-N036 的条目时，qjat09 与属性不变量交叉验证样本 424 组；掩码 0xF402；地址 0x40022ED4；误差 176 %，步长 1531 KB，深度 9 级。
 
 ## 核心要点（8 条）（qjat09）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k lcd_init_sequence` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N036） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N036） |
 
-复核 D06-N036 的条目时，qjat09 与 flaky 隔离 交叉验证 重试 6 次；超时 1456 ms；另阈值 49 %，偏移 0x0180，分辨率 x240。 复核 D06-N036 的条目时，qjat09 与 HIL 证据 交叉验证 耗时 54 ms，且种子 41136 | 版本 v3.3.2，地址 0x0802F45C，同时帧率 91 fps。 抽查 qjat09 记录 输出格式 结果：校验 0xAB35；并采样率 149 Hz / 帧率 109 fps、覆盖率 95 %。
+复核 D06-N036 的条目时，qjat09 与 flaky 隔离交叉验证重试 6 次；超时 1456 ms；另阈值 49 %，偏移 0x0180，分辨率 x240。复核 D06-N036 的条目时，qjat09 与 HIL 证据交叉验证耗时 54 ms，且种子 41136 | 版本 v3.3.2，地址 0x0802F45C，同时帧率 91 fps。抽查 qjat09 记录输出格式结果：校验 0xAB35；并采样率 149 Hz / 帧率 109 fps、覆盖率 95 %。
 
 ```c
 #include <stdint.h>
@@ -74,7 +73,7 @@ void test_lcd_init_sequence_22_register_write(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 HAL/HIL/CI 门禁（D06-N036）
+#  HAL/HIL/CI 门禁（D06-N036）
 set -euo pipefail
 ceedling test:all
 pytest --embedded-services esp,idf --target esp32s3 -q -k lcd_init_sequence --junitxml=reports/embedded-hil-lcd-init-sequence.xml
@@ -144,22 +143,22 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.77 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030B8 / 40 MHz / 194 ms / 3.4 V / 82% / 248 KB / 48 kHz / 16 bit / R08-D06 / E01032 / 19 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030B8 / 40 MHz / 194 ms / 3.4 V / 82% / 248 KB / 48 kHz / 16 bit / E01032 / 19 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qjat09）
 
-口径 qjat09 对照 张量量化 与 HIL 证据，固化 超时 839 ms，电流 868 mA；阈值 58 %、耗时 520 ms；并采样率 127 kHz。 归档 qjat09 把「嵌入式 HAL mock 与 HIL：LCD 初」的输入边界拆为可复算项，其中 依赖 30 个；并版本 v8.2.4，同时误差 89 ppm，重试 9 轮，掩码 0xC2EC；温度 93 °C。 复核 D06-N036 的条目时，qjat09 与 属性不变量 交叉验证 行号 886 L、深度 5 层，且总线 I2C、频率 97 kHz。
+口径 qjat09 对照张量量化与 HIL 证据，固化超时 839 ms，电流 868 mA；阈值 58 %、耗时 520 ms；并采样率 127 kHz。归档 qjat09 把「嵌入式 HAL mock 与 HIL：LCD 初」的输入边界拆为可复算项，其中依赖 30 个；并版本 v8.2.4，同时误差 89 ppm，重试 9 轮，掩码 0xC2EC；温度 93 °C。复核 D06-N036 的条目时，qjat09 与属性不变量交叉验证行号 886 L、深度 5 层，且总线 I2C、频率 97 kHz。
 
-归档 qjat09 把 属性不变量 映射为 配置默认值，并核对 电压 11.9 V，并发 5 通道，地址 0x4005C090；电流 923 mA，且帧率 56 fps / 温度 57 °C，且偏移 0x03E6。 在帧缓冲对齐步骤中，拆解 qjat09 先固定 漏报率 9 %，覆盖率 83 %；并种子 25139；用例 29 个 | 缓冲 410 KB 再登记 属性不变量。 归档 qjat09 检查时采样 缓冲 135 byte，同时队列 54 项、电流 950 mA，且漏报率 0 %，覆盖率 84 %，同时种子 29344，关联项 版本核验。
+归档 qjat09 把属性不变量映射为配置默认值，并核对电压 11.9 V，并发 5 通道，地址 0x4005C090；电流 923 mA，且帧率 56 fps / 温度 57 °C，且偏移 0x03E6。在帧缓冲对齐步骤中，拆解 qjat09 先固定漏报率 9 %，覆盖率 83 %；并种子 25139；用例 29 个 | 缓冲 410 KB 再登记属性不变量。归档 qjat09 检查时采样缓冲 135 byte，同时队列 54 项、电流 950 mA，且漏报率 0 %，覆盖率 84 %，同时种子 29344，关联项版本核验。
 
-口径 qjat09 围绕 资源释放路径 与 夹具清理 核对：温度 69 °C，同时用例 22 条；并地址 0x6002D010、误差 91 %，同时重试 7 轮。 围绕 权限范围 与 媒体夹具，溯源 qjat09 留档 行号 356 L；并种子 60857，同时校验 0xD6E3，电压 13.3 V；用例 85 个，功率 1392 mW。
+口径 qjat09 围绕资源释放路径与夹具清理核对：温度 69 °C，同时用例 22 条；并地址 0x6002D010、误差 91 %，同时重试 7 轮。围绕权限范围与媒体夹具，溯源 qjat09 留档行号 356 L；并种子 60857，同时校验 0xD6E3，电压 13.3 V；用例 85 个，功率 1392 mW。
 
 - 本页属于 D06 AI 辅助测试的嵌入式 HAL mock 与 HIL，测试对象为「LCD 初始化序列 mock」，主框架 Unity + CMock / pytest-embedded / Renode，命令 `pytest --collect-only -q -k lcd_init_sequence`，样本 22 条（D06-N036 / 样本 82 / 阈值 77% / 核验日期：2026-12-17）。
 - 失败案例为「embedded-hil 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/embedded-hil-lcd-init-sequence.xml` 重跑并检查 JUnit 报告（D06-N036 / 样本 99 / 阈值 84% / 核验日期：2026-12-17）。
@@ -168,8 +167,8 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.77 --report reports/
 
 ## 关联阅读（qjat09）
 
-- R08 配套深化页：[r08-deepen-036-embedded-hil-lcd-init-sequence.md](r08-deepen-036-embedded-hil-lcd-init-sequence.md)
-- 同模块 R08 关联页（D06-N038）：[r08-038-embedded-hil-camera-mclk-hil.md](r08-038-embedded-hil-camera-mclk-hil.md)
+- 配套深化页：[r08-deepen-036-embedded-hil-lcd-init-sequence.md](r08-deepen-036-embedded-hil-lcd-init-sequence.md)
+- 同模块关联页（D06-N038）：[r08-038-embedded-hil-camera-mclk-hil.md](r08-038-embedded-hil-camera-mclk-hil.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qjat09）
@@ -179,3 +178,7 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.77 --report reports/
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的媒体夹具清理](./r08-035-data-mock-fixture-cleanup-media.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL的I2S DMA 对齐 HIL](./r08-037-embedded-hil-i2s-dma-align-hil.md)

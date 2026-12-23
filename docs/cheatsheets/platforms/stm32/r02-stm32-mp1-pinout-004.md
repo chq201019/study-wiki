@@ -1,18 +1,16 @@
 ---
-title: "STM32MP1 引脚映射速查表：GPIO 复用 AF 与调试引脚（STM32MP135F-DK · R02-004）"
-description: "STM32MP1 引脚映射速查表：GPIO 复用 AF 与调试引脚；适用 STM32MP135F-DK 与 STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32MP1 引脚映射速查表：GPIO 复用 AF 与调试引脚（STM32MP135F-DK）"
+description: "STM32MP1 引脚映射速查表：GPIO 复用 AF 与调试引脚；适用 STM32MP135F-DK 与 STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-mp1"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-mp1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32MP1 / STM32MP135F-DK / STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32MP157A-DK1/DK2 板级原理图与 Errata（2026-12 核验）"
 ---
 
-# STM32MP1 引脚映射速查表：GPIO 复用 AF 与调试引脚（STM32MP135F-DK · R02-004）
+# STM32MP1 引脚映射速查表：GPIO 复用 AF 与调试引脚（STM32MP135F-DK）
 
-> **适用型号/版本**：STM32MP1（代表：STM32MP135F-DK）｜ **SDK/工具链**：STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32MP1（代表：STM32MP135F-DK）｜ **SDK/工具链**：STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（GPIO 复用 AF 与调试引脚）**：工业总线 CAN/RS485（按板级收发器）、M4 协处理器实时控制（RPMSG 通信）、ADC 光敏（M4 ADC 或 Linux IIO） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **GPIO 复用 AF 与调试引脚｜低功耗与定时引脚约束**：M4：Sleep / Stop / Standby（与 A7 协同由资源管理器设置）；低功耗唤醒引脚需来自 EXTI_IMR1 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 复用 AF 与调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（STM32MP157AAC、STM32MP157A-DK1）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用排查 · GPIO 复用 AF 与调试引脚**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **迁移与原理图复用排查 · GPIO 复用 AF 与调试引脚**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **核验与来源（GPIO 复用 AF 与调试引脚）**：核验日期 2026-12-16；基于 ST STM32MP1 系列 Datasheet Pin Definitions 与复用表（Alternate function） 与 ST STM32CubeMP1 v1.6.x HAL/LL 与 OpenSTLinux 文档；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32MP1 HAL · STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） · STM32MP135F-DK · R02-004
+/* STM32Cube STM32MP1 HAL · STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） · STM32MP135F-DK · 
  * 主题: GPIO 复用 AF 与调试引脚 | 焦点: PA0（WKUP/EXTI0/TIM2_CH1/ADC，M4） */
 #include "stm32mp1xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32MP1（STM32MP135F-DK）的「GPIO 复用 AF 与调试引脚」场景，先锁定焦点资源 PA0（WKUP/EXTI0/TIM2_CH1/ADC，M4） 与 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32MP1（STM32MP135F-DK）的「GPIO 复用 AF 与调试引脚」场景，先锁定焦点资源 PA0（WKUP/EXTI0/TIM2_CH1/ADC，M4） 与 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「GPIO 复用 AF 与调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（STM32MP135F-DK）：围绕「GPIO 复用 AF 与调试引脚」在 PA0（WKUP/EXTI0/TIM2_CH1/ADC，M4） 上搭建最小复验，记录 `dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio` 的输出，并查验 `GPIOx_IDR/ODR` 的读回值。
-- 任务 B：以 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 作交叉查验，对照 `LPTIM1_CR` 与 `EXTI9_5` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 作交叉查验，对照 `LPTIM1_CR` 与 `EXTI9_5` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「A7/M4 并操作同一 GPIO 导致电平冲突」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32MP135F-DK｜SDK STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）｜文档 ST STM32MP157 Reference Manual RM0436｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32MP135F-DK｜SDK STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）｜文档 ST STM32MP157 Reference Manual RM0436｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32MP1 | STM32MP135F-DK
+#  复核命令单 | STM32MP1 | STM32MP135F-DK
 # 主题: GPIO 复用 AF 与调试引脚 | 焦点: PA0（WKUP/EXTI0/TIM2_CH1/ADC，M4）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f board/stm32mp15x_dk2.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-stm32-mp1-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-mp1-pinout-005.md)
+
+---
+
+**上一篇**：[STM32MP1 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32MP157F-DK2](./r02-stm32-mp1-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32MP1 引脚映射速查表：低功耗唤醒引脚（STM32MP157AAC](./r02-stm32-mp1-pinout-005.md)

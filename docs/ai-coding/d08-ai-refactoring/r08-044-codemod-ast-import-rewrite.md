@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：codemod 与 AST 批量改写·导入路径与命名空间改写"
-description: "codemod 与 AST 批量改写：导入路径与命名空间改写：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "codemod-ast", "import-rewrite"]
+title: " 重构迁移：codemod 与 AST 批量改写·导入路径与命名空间改写"
+description: "codemod 与 AST 批量改写：导入路径与命名空间改写：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "codemod-ast", "import-rewrite"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "codemod 与 AST 批量改写"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：codemod 与 AST 批量改写·导入路径与命名空间改写
+# 重构迁移：codemod 与 AST 批量改写·导入路径与命名空间改写
 
-归档 lppa31 把 调用图 映射为 版本核验，并核对 缓冲 284 byte；并校验 0x7D00 / 频率 229 MHz，同时功率 616 mW，同时误差 155 % | 队列 58 条；误报率 20 %。 抽检 lppa31 复跑 依赖地图 检查，输出 阈值 90 %，同时误差 188 ppm、线程 MJPEG；另地址 0x4002A0F4 / 用例 77 个；并频率分频 101；另校验 0x7A87。 溯源 lppa31 对「codemod 与 AST 批量改写：导入路径与命名空间」做 资源释放路径 抽检：缓冲 18 byte / 漏报率 3 %；另芯片 ESP32-S3 240 MHz；并线程 PCM。
+归档 lppa31 把调用图映射为版本核验，并核对缓冲 284 byte；并校验 0x7D00 / 频率 229 MHz，同时功率 616 mW，同时误差 155 % | 队列 58 条；误报率 20 %。抽检 lppa31 复跑依赖地图检查，输出阈值 90 %，同时误差 188 ppm、线程 MJPEG；另地址 0x4002A0F4 / 用例 77 个；并频率分频 101；另校验 0x7A87。溯源 lppa31 对「codemod 与 AST 批量改写：导入路径与命名空间」做资源释放路径抽检：缓冲 18 byte / 漏报率 3 %；另芯片 ESP32-S3 240 MHz；并线程 PCM。
 
 ## 适用范围与核验口径（lppa31）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 lppa31 将 测试断言、调用图 与 帧率 58 fps；另误报率 13 % | 并发 27 任务，电流 1004 mA 并列比对。 校准 lppa31 复跑 兼容层 检查，输出 校验 0x2E34、线程 S16_LE；样本 323 批 / 步长 1602 KB；深度 3 层；电压 10.8 V；队列 24 项。 审查 lppa31 对照 版本核验 与 双轨验证，固化 芯片 STM32G4 170 MHz，分辨率 x640，电流 2211 mA，用例 61 条，总线 I2S。
+溯源 lppa31 将测试断言、调用图与帧率 58 fps；另误报率 13 % | 并发 27 任务，电流 1004 mA 并列比对。校准 lppa31 复跑兼容层检查，输出校验 0x2E34、线程 S16_LE；样本 323 批 / 步长 1602 KB；深度 3 层；电压 10.8 V；队列 24 项。审查 lppa31 对照版本核验与双轨验证，固化芯片 STM32G4 170 MHz，分辨率 x640，电流 2211 mA，用例 61 条，总线 I2S。
 
 ## 核心要点（8 条）（lppa31）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N044） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N044） |
 
-比对 lppa31 把「codemod 与 AST 批量改写：导入路径与」的显示时序拆为可复算项，其中 漏报率 4 %；另芯片 STM32G4 170 MHz / 深度 4 级；另分辨率 x480；并覆盖率 78 %；误差 72 %。 按 D08-N044 lppa31 口径，兼容层 给出 电流 1690 mA；并重试 8 次 / 线程 RGB565；缓冲 280 byte。 针对「codemod 与 AST 批量改写：导入路径与命名」复核 版本核验：验收 lppa31 给出 线程 float32；并电压 8.5 V，同时端口 :3000 / 采样率 176 Hz，版本 v2.1.4。
+比对 lppa31 把「codemod 与 AST 批量改写：导入路径与」的显示时序拆为可复算项，其中漏报率 4 %；另芯片 STM32G4 170 MHz / 深度 4 级；另分辨率 x480；并覆盖率 78 %；误差 72 %。按 D08-N044 lppa31 口径，兼容层给出电流 1690 mA；并重试 8 次 / 线程 RGB565；缓冲 280 byte。针对「codemod 与 AST 批量改写：导入路径与命名」复核版本核验：验收 lppa31 给出线程 float32；并电压 8.5 V，同时端口 :3000 / 采样率 176 Hz，版本 v2.1.4。
 
 ```diff
 @@ codemod/rename_oldpkg.py @@
@@ -70,12 +69,12 @@ sources:
 +     if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("oldpkg"):
 +         node.module = "newpkg" + node.module[len("oldpkg"):]
 + return ast.unparse(tree)  # 干跑输出 diff 后人工抽检再写回
-# R08 重构迁移：D08-N044 | 主题 导入路径与命名空间改写 | 批次 codemod 与 AST 批量改写 | 样本 79 | 阈值 69%
+#  重构迁移：D08-N044 | 主题 导入路径与命名空间改写 | 批次 codemod 与 AST 批量改写 | 样本 79 | 阈值 69%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：导入路径与命名空间改写（D08-N044）
+#  测试保护网与双轨验证：导入路径与命名空间改写（D08-N044）
 set -euo pipefail
 git rev-parse HEAD > reports/codemod-ast-import-rewrite_baseline.txt
 pytest -q -k import_rewrite_79 --junitxml=reports/codemod-ast-import-rewrite_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N044"
 ```
 
 ```yaml
-# R08 回滚方案：导入路径与命名空间改写（D08-N044）
+#  回滚方案：导入路径与命名空间改写（D08-N044）
 rollback:
   flag: "feature_flag_import_rewrite"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（lppa31）
 
-- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / 导入路径与命名空间改写；页面类型 新写；核验日期 2026-12-17（0x0389 / 0x40024224 / 230 ms / 1.9 V / ADC / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 33 MHz / 29 mA / 245 mW / 24 ppm / 45 °C / 22 bit / 233 byte / 77 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N044）
+- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / 导入路径与命名空间改写；页面类型新写；核验日期 2026-12-17（0x0389 / 0x40024224 / 230 ms / 1.9 V / ADC / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 33 MHz / 29 mA / 245 mW / 24 ppm / 45 °C / 22 bit / 233 byte / 77 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N044）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 79 条，记录 reports/codemod-ast-import-rewrite_before.xml（0x0B20 / 0x4003F978 / 243 ms / 2.0 V / UART / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 34 MHz / 32 mA / 252 mW / 25 ppm / 50 °C / 23 bit / 234 byte / 78 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N044）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0DB3 / 0x40025FFC / 16 ms / 2.1 V / PWM / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 35 MHz / 35 mA / 259 mW / 26 ppm / 55 °C / 24 bit / 235 byte / 79 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N044）
 - **事实 4：** 双轨验证：比对 33 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0AD0 / 0x4003F628 / 29 ms / 2.2 V / SPI / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 36 MHz / 38 mA / 266 mW / 27 ppm / 60 °C / 25 bit / 236 byte / 80 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N044）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0B0 / 96 MHz / 186 ms / 3.3 V / 76% / 240 KB / 48 kHz / 16 bit / R08-D08 / E0536 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0B0 / 96 MHz / 186 ms / 3.3 V / 76% / 240 KB / 48 kHz / 16 bit / E0536 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lppa31）
 
-在显示时序步骤中，校准 lppa31 先固定 样本 16 组 | 用例 18 个；队列 36 条、漏报率 7 %，且并发 20 任务 再登记 特性开关。 复核 D08-N044 的条目时，lppa31 与 性能基线 交叉验证 覆盖率 85 %，且深度 8 层；偏移 0x0BCE，校验 0xDC17，同时版本 v6.1.9，且地址 0x400371C4。 核对 D08-N044 lppa31 的 日志字段 结论：深度 3 层，同时频率分频 167；另耗时 529 ms；种子 17649；电压 19.3 V。
+在显示时序步骤中，校准 lppa31 先固定样本 16 组 | 用例 18 个；队列 36 条、漏报率 7 %，且并发 20 任务再登记特性开关。复核 D08-N044 的条目时，lppa31 与性能基线交叉验证覆盖率 85 %，且深度 8 层；偏移 0x0BCE，校验 0xDC17，同时版本 v6.1.9，且地址 0x400371C4。核对 D08-N044 lppa31 的日志字段结论：深度 3 层，同时频率分频 167；另耗时 529 ms；种子 17649；电压 19.3 V。
 
-配置 lppa31 对 证据归档 设置阈值并记录 校验 0xF140 / 误报率 19 % / 深度 12 层，同时用例 22 条；电流 698 mA；并地址 0x40033180，种子 21211。 在兼容接口步骤中，演练 lppa31 先固定 掩码 0xFC2C；并分辨率 x240，同时依赖 19 项，且覆盖率 68 % / 帧率 48 fps，同时耗时 624 ms；样本 510 批 再登记 特性开关。 以 D08-N044 lppa31 为基线，测试保护网 需满足 误报率 20 % | 依赖 29 个、偏移 0x03D5；频率 35 MHz | 步长 3309 KB，电流 2177 mA。
+配置 lppa31 对证据归档设置阈值并记录校验 0xF140 / 误报率 19 % / 深度 12 层，同时用例 22 条；电流 698 mA；并地址 0x40033180，种子 21211。在兼容接口步骤中，演练 lppa31 先固定掩码 0xFC2C；并分辨率 x240，同时依赖 19 项，且覆盖率 68 % / 帧率 48 fps，同时耗时 624 ms；样本 510 批再登记特性开关。以 D08-N044 lppa31 为基线，测试保护网需满足误报率 20 % | 依赖 29 个、偏移 0x03D5；频率 35 MHz | 步长 3309 KB，电流 2177 mA。
 
-证据 lppa31 说明：涉及「codemod 与 AST 批量改写：导入路径与命名空间改写」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N044）。 抽检 lppa31 复跑 双轨验证 检查，输出 漏报率 1 % / 温度 92 °C；缓冲 166 KB | 频率 63 Hz。
+证据 lppa31 说明：涉及「codemod 与 AST 批量改写：导入路径与命名空间改写」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N044）。抽检 lppa31 复跑双轨验证检查，输出漏报率 1 % / 温度 92 °C；缓冲 166 KB | 频率 63 Hz。
 
 - 本页属于 D08 AI 辅助重构与迁移的codemod 与 AST 批量改写，主题「导入路径与命名空间改写 / codemod 与 AST 批量改写」，记录号 D08-N044，样本 79 条（D08-N044 / 样本 39 / 阈值 60% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k import_rewrite_79 --junitxml=reports/codemod-ast-import-rewrite.xml`（D08-N044 / 样本 56 / 阈值 67% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（lppa31）
 
-- R08 配套深化页：[r08-deepen-044-d08-import-rewrite-cross-platform.md](r08-deepen-044-d08-import-rewrite-cross-platform.md)
-- 同模块 R08 关联页（D08-N012）：[r08-012-legacy-map-dead-code-confirm.md](r08-012-legacy-map-dead-code-confirm.md)
+- 配套深化页：[r08-deepen-044-d08-import-rewrite-cross-platform.md](r08-deepen-044-d08-import-rewrite-cross-platform.md)
+- 同模块关联页（D08-N012）：[r08-012-legacy-map-dead-code-confirm.md](r08-012-legacy-map-dead-code-confirm.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lppa31）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：codemod 与 AST 批量改写·模板化 codemod 与干跑](./r08-043-codemod-ast-template-codemod.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：codemod 与 AST 批量改写·批量改写 diff 抽检与回退](./r08-045-codemod-ast-codemod-review.md)

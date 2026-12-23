@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：代码所有权与评审责任"
-description: "代码所有权与评审责任：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "code"]
+description: "代码所有权与评审责任：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -16,7 +15,7 @@ sources:
 
 # 团队流程与治理：代码所有权与评审责任
 
-核对 znjm66：功率 776 mW，接口 DMA，步长 62 B，重试 1 轮。 示例 znjm66：校验 0xD2F6；总线 DMA；重试 3 轮；超时 245 ms；电压 2.4 V；主题 代码所有权与评审责任。 记录 znjm66：功率 526 mW，温度 38 °C，阈值 76 %，样本 111 组，电压 3.5 V，偏移 0xCA78。
+核对 znjm66：功率 776 mW，接口 DMA，步长 62 B，重试 1 轮。示例 znjm66：校验 0xD2F6；总线 DMA；重试 3 轮；超时 245 ms；电压 2.4 V；主题代码所有权与评审责任。记录 znjm66：功率 526 mW，温度 38 °C，阈值 76 %，样本 111 组，电压 3.5 V，偏移 0xCA78。
 
 ## 适用范围与核验口径（naujsv）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 znjm66：时钟 206 MHz，重试 1 次，阈值 83 %，掩码 0x2AF2。 示例 znjm66：温度 82 °C，接口 PWM，阈值 76 %，掩码 0x2AF2。 核对 znjm66：校验 0xD2F6；功率 886 mW；总线 ADC；步长 35 B。
+基线 znjm66：时钟 206 MHz，重试 1 次，阈值 83 %，掩码 0x2AF2。示例 znjm66：温度 82 °C，接口 PWM，阈值 76 %，掩码 0x2AF2。核对 znjm66：校验 0xD2F6；功率 886 mW；总线 ADC；步长 35 B。
 
 ## 核心要点（8 条）（naujsv）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-005） |
 | `python3 scripts/check_governance.py --module code-ownership` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-005） |
 
-口径 znjm66：温度 15 °C；重试 3 轮；阈值 82 %；接口 ADC；校验 0x76CE；样本 33 组。 对照 znjm66：掩码 0x23C6，超时 217 ms，时钟 127 MHz，偏移 0x5553。 跟踪 znjm66：阈值 68 %；超时 124 ms；掩码 0x80BF；总线 CAN。
+口径 znjm66：温度 15 °C；重试 3 轮；阈值 82 %；接口 ADC；校验 0x76CE；样本 33 组。对照 znjm66：掩码 0x23C6，超时 217 ms，时钟 127 MHz，偏移 0x5553。跟踪 znjm66：阈值 68 %；超时 124 ms；掩码 0x80BF；总线 CAN。
 
 ```markdown
 # AGENTS.md（%s）
@@ -144,27 +143,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030E1 / 40 MHz / 235 ms / 3.4 V / 77% / 289 KB / R06-D16 / E0327 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030E1 / 40 MHz / 235 ms / 3.4 V / 77% / 289 KB / E0327 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（naujsv）
 
-示例 znjm66：功率 512 mW、电压 2.2 V、样本 19 条、温度 83 °C。 示例 znjm66：电流 799 mA、总线 ADC、功率 833 mW、温度 49 °C。 示例 znjm66：偏移 0x1BFF，步长 30 B，电压 2.3 V，功率 520 mW，掩码 0xD497；命令 pytest -q。
+示例 znjm66：功率 512 mW、电压 2.2 V、样本 19 条、温度 83 °C。示例 znjm66：电流 799 mA、总线 ADC、功率 833 mW、温度 49 °C。示例 znjm66：偏移 0x1BFF，步长 30 B，电压 2.3 V，功率 520 mW，掩码 0xD497；命令 pytest -q。
 
-跟踪 znjm66：步长 10 KB；掩码 0xDD78；阈值 78 %；样本 88 组；总线 ADC；校验 0xF83D。 跟踪 znjm66：样本 20 组；阈值 58 %；温度 59 °C；超时 334 ms；电流 407 mA；偏移 0xCA78。 跟踪 znjm66：超时 133 ms、接口 DMA、功率 138 mW、电流 585 mA、偏移 0x262C、步长 6 B。
+跟踪 znjm66：步长 10 KB；掩码 0xDD78；阈值 78 %；样本 88 组；总线 ADC；校验 0xF83D。跟踪 znjm66：样本 20 组；阈值 58 %；温度 59 °C；超时 334 ms；电流 407 mA；偏移 0xCA78。跟踪 znjm66：超时 133 ms、接口 DMA、功率 138 mW、电流 585 mA、偏移 0x262C、步长 6 B。
 
-跟踪 znjm66：阈值 91 %、偏移 0xE8A2、功率 362 mW、总线 SPI、电流 72 mA、时钟 148 MHz。 对照 znjm66：电流 368 mA；偏移 0xE8A2；掩码 0x80BF；总线 I2C。 口径 znjm66：电流 225 mA、时钟 158 MHz、电压 3.2 V、超时 450 ms。 配置 znjm66：阈值 78 %，温度 26 °C，总线 PWM，重试 7 轮，步长 50 KB，频率 770 kHz。 归档 znjm66：校验 0xD2F6；总线 UART；功率 178 mW；重试 2 次；步长 7 KB；时钟 46 MHz。
+跟踪 znjm66：阈值 91 %、偏移 0xE8A2、功率 362 mW、总线 SPI、电流 72 mA、时钟 148 MHz。对照 znjm66：电流 368 mA；偏移 0xE8A2；掩码 0x80BF；总线 I2C。口径 znjm66：电流 225 mA、时钟 158 MHz、电压 3.2 V、超时 450 ms。配置 znjm66：阈值 78 %，温度 26 °C，总线 PWM，重试 7 轮，步长 50 KB，频率 770 kHz。归档 znjm66：校验 0xD2F6；总线 UART；功率 178 mW；重试 2 次；步长 7 KB；时钟 46 MHz。
 
 ## 关联阅读（naujsv）
 
-- R06 配套深化页：[r06-deepen-005-code-ownership.md](r06-deepen-005-code-ownership.md)
-- 同模块 R06 关联页（D16-new-010）：[r06-010-incident-handoff.md](r06-010-incident-handoff.md)
+- 配套深化页：[r06-deepen-005-code-ownership.md](r06-deepen-005-code-ownership.md)
+- 同模块关联页（D16-new-010）：[r06-010-incident-handoff.md](r06-010-incident-handoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（naujsv）
 
-跟踪 znjm66：样本 30 条；步长 19 KB；掩码 0x80BF；电压 1.9 V；偏移 0x262C。 验收 znjm66：接口 GPIO，重试 5 轮，阈值 71 %，温度 45 °C，偏移 0x262C，电流 847 mA。 复核 znjm66：偏移 0x1BFF、校验 0x4C33、总线 ADC、样本 69 组、步长 30 B。 复核 znjm66：频率 162 kHz、重试 1 次、电流 367 mA、样本 55 份、总线 GPIO、步长 57 B。 提醒 znjm66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「代码所有权与评审责任」记录不符以官方最新页面为准。 核对 znjm66：记录 D16-new-005 的主题为「代码所有权与评审责任」，命令 pytest -q 的退出码与原始输出需一并归档。
+跟踪 znjm66：样本 30 条；步长 19 KB；掩码 0x80BF；电压 1.9 V；偏移 0x262C。验收 znjm66：接口 GPIO，重试 5 轮，阈值 71 %，温度 45 °C，偏移 0x262C，电流 847 mA。复核 znjm66：偏移 0x1BFF、校验 0x4C33、总线 ADC、样本 69 组、步长 30 B。复核 znjm66：频率 162 kHz、重试 1 次、电流 367 mA、样本 55 份、总线 GPIO、步长 57 B。提醒 znjm66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「代码所有权与评审责任」记录不符以官方最新页面为准。核对 znjm66：记录 D16-new-005 的主题为「代码所有权与评审责任」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：权限分级与审批](./r06-004-permission-tiers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：测试与交付度量](./r06-006-metrics.md)

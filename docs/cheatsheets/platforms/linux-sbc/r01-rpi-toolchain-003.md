@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描（Raspberry Pi 5 (4/8GB) · R01-003）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描；适用 Raspberry Pi 5 (4/8GB) 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描（Raspberry Pi 5 (4/8GB)）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描；适用 Raspberry Pi 5 (4/8GB) 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 5 (4/8GB) / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描（Raspberry Pi 5 (4/8GB) · R01-003）
+# 树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描（Raspberry Pi 5 (4/8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 5 (4/8GB)）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 5 (4/8GB)）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -55,7 +53,7 @@ sources:
 | I2C 扫描 | i2cdetect -y 1 | i2c-tools 4.3 | 需安装 i2c-tools；确认 overlay/设备树已启用 I2C；地址 0x3C 等；权限 i2c 组 |
 | 查看运行时设备树 | ls /proc/device-tree/ && cat /proc/device-tree/model | Linux | 确认板卡 model/dtb 是否匹配；查看 gpio/pinctrl 节点 status |
 | 树莓派启动/固件更新 | sudo rpi-eeprom-update && sudo apt update && sudo apt full-upgrade | Raspberry Pi OS | Pi 4/5 EEPROM 与 bootloader；Pi 5 引导链不同；更新前备份/确保供电 |
-| 树莓派 UART 释放 console | sudo sed -i 's/console=serial0,115200 //g' /boot/firmware/cmdline.txt && sudo reboot | Raspberry Pi OS Bookworm+ | 备份 cmdline.txt；旧系统路径 /boot/cmdline.txt；enable_uart=1；重启生效 |
+| 树莓派 UART 释放 console | sudo sed -i 's/console=serial0,115200 / g' /boot/firmware/cmdline.txt && sudo reboot | Raspberry Pi OS Bookworm+ | 备份 cmdline.txt；旧系统路径 /boot/cmdline.txt；enable_uart=1；重启生效 |
 | I2C 传输（i2ctransfer） | i2ctransfer -y 1 w1@0x3c 0x00 r2 | i2c-tools 4.3 | 组合写读；避免 i2cget 的 SMBus 限制；总线/地址/上拉 |
 | I2C 读写 | i2cget -y 1 0x3c 0x00 && i2cset -y 1 0x3c 0x00 0xAE | i2c-tools 4.3 | 寄存器地址/值；写后验证；eeprom 等页写；Remote I/O error 排查 |
 
@@ -83,11 +81,11 @@ i2ctransfer -y 1 w1@0x3c 0x00 r2
 
 - 易错点：需安装 i2c-tools；确认 overlay/设备树已启用 I2C；地址 0x3C 等；权限 i2c 组。
 - 边界条件：确认板卡 model/dtb 是否匹配；查看 gpio/pinctrl 节点 status。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 树莓派 3/4/5/Zero 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「I2C 扫描」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从树莓派 3/4/5/Zero 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「I2C 扫描」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「I2C 扫描」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ i2ctransfer -y 1 w1@0x3c 0x00 r2
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rpi-toolchain-007](./r01-rpi-toolchain-007.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：libgpiod 版本/引脚（Raspberry](./r01-rpi-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：Linux 内核日志（Raspberry Pi](./r01-rpi-toolchain-004.md)

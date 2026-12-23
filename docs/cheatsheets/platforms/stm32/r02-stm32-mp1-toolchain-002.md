@@ -1,18 +1,16 @@
 ---
-title: "STM32MP1 工具链命令速查表：OpenOCD/GDB 脚本（STM32MP157C-DK2 · R02-002）"
-description: "STM32MP1 工具链命令速查表：OpenOCD/GDB 脚本；适用 STM32MP157C-DK2 与 STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32MP1 工具链命令速查表：OpenOCD/GDB 脚本（STM32MP157C-DK2）"
+description: "STM32MP1 工具链命令速查表：OpenOCD/GDB 脚本；适用 STM32MP157C-DK2 与 STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-mp1"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-mp1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32MP1 / STM32MP157C-DK2 / STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32MP157A-DK1/DK2 板级原理图与 Errata（2026-12 核验）"
 ---
 
-# STM32MP1 工具链命令速查表：OpenOCD/GDB 脚本（STM32MP157C-DK2 · R02-002）
+# STM32MP1 工具链命令速查表：OpenOCD/GDB 脚本（STM32MP157C-DK2）
 
-> **适用型号/版本**：STM32MP1（代表：STM32MP157C-DK2）｜ **SDK/工具链**：STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32MP1（代表：STM32MP157C-DK2）｜ **SDK/工具链**：STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb | grep -A8 gpio；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 的校验/回读选项；TIM1 PWM 无输出（BDTR.MOE=0 或 pinmux 未设 AF） 高发于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：A7 Linux：Suspend to RAM / Deep sleep 由 PSCI 与 STPMIC1 管理；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb | grep -A8 gpio 或外接电流表测试各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 ST RM0436 STM32MP157 Reference Manual（GPIOA–GPIOK/EXTI/GIC/NVIC/TIM/RCC/PWR） 与 ST STM32MP1 系列 Datasheet Pin Definitions 与复用表（Alternate function）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（OpenOCD/GDB 脚本） | `openocd -f board/stm32mp15x_dk2.cfg` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） | R02-002 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本篇版本） | R02-002 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本篇版本） | R02-002 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `gpioinfo` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本篇版本） | R02-002 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `arm-none-eabi-gcc --version` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本表版本） | R02-002 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
+| 版本/环境核对（OpenOCD/GDB 脚本） | `openocd -f board/stm32mp15x_dk2.cfg` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） | 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本篇版本） | 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本篇版本） | 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `gpioinfo` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本篇版本） | 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `arm-none-eabi-gcc --version` | STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）（按本表版本） | 焦点: openocd -f board/stm32mp15x_dk2.cfg；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32MP1 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# STM32MP1 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: STM32MP157C-DK2 | SDK: STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生） | 核验: 2026-12-16
 openocd -f board/stm32mp15x_dk2.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb | grep -A8 gpio
 gpioinfo
-echo 'R02-002 | OpenOCD/GDB 脚本 | openocd -f board/stm32mp15x_dk'
+echo ' | OpenOCD/GDB 脚本 | openocd -f board/stm32mp15x_dk'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32MP157C-DK2 的「OpenOCD/GDB 脚本」比对清单排查 openocd -f board/stm32mp15x_dk2.cfg 与 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio，防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32MP157C-DK2 的「OpenOCD/GDB 脚本」比对清单排查 openocd -f board/stm32mp15x_dk2.cfg 与 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio，防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-002 | OpenOCD/GDB 脚本 | openocd -f board/stm32mp15x_dk'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32MP157C-DK2）：围绕「OpenOCD/GDB 脚本」在 openocd -f board/stm32mp15x_dk2.cfg 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 的输出，并复核 `GPIOx_PUPDR` 的读回值。
-- 任务 B：以 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio 作交叉比对，对照 `LPTIM1_CR` 与 `EXTI9_5` 比对周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 dtc -I dtb -O dts /boot/stm32mp157c-dk2.dtb / grep -A8 gpio 作交叉比对，对照 `LPTIM1_CR` 与 `EXTI9_5` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「M4 EXTI 中断不进（SYSCFG_EXTICR 或 EXTI 路由未配）」边界场景，按本篇定位步骤排查并用 `gpioinfo` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32MP157C-DK2｜SDK STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）｜文档 ST STM32MP157 Reference Manual RM0436｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32MP157C-DK2｜SDK STM32CubeMP1 v1.6.x（M4 HAL/LL）+ OpenSTLinux 5.1/6.x（Yocto/Debian 衍生）｜文档 ST STM32MP157 Reference Manual RM0436｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32MP1 | STM32MP157C-DK2
+#  复核命令单 | STM32MP1 | STM32MP157C-DK2
 # 主题: OpenOCD/GDB 脚本 | 焦点: openocd -f board/stm32mp15x_dk2.cfg
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f board/stm32mp15x_dk2.cfg
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stm32-mp1-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-mp1-toolchain-003.md)
+
+---
+
+**上一篇**：[STM32MP1 工具链命令速查表：CMake/Kconfig 配置（STM32MP157A-D](./r02-stm32-mp1-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32MP1 工具链命令速查表：USB/串口设备权限排查（STM32MP157F-DK2](./r02-stm32-mp1-toolchain-003.md)

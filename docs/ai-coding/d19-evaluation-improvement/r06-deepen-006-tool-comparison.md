@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：工具横向对比——R06 失败案例、复现验证与清单"
-description: "工具横向对比：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "tool", "deepen"]
+title: "深化：评测与持续改进：工具横向对比—— 失败案例、复现验证与清单"
+description: "工具横向对比：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-006-tool-comparison.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：工具横向对比——R06 失败案例、复现验证与清单
+# 评测与持续改进：工具横向对比—— 失败案例、复现验证与清单
 
-记录 hqcc30：重试 1 次；阈值 75 %；接口 DMA；偏移 0xE064。 对照 hqcc30：偏移 0xD65A；总线 DMA；电流 770 mA；时钟 79 MHz；样本 73 条；主题 工具横向对比。 复核 hqcc30：总线 GPIO，样本 96 条，步长 27 B，频率 202 kHz。
+记录 hqcc30：重试 1 次；阈值 75 %；接口 DMA；偏移 0xE064。对照 hqcc30：偏移 0xD65A；总线 DMA；电流 770 mA；时钟 79 MHz；样本 73 条；主题工具横向对比。复核 hqcc30：总线 GPIO，样本 96 条，步长 27 B，频率 202 kHz。
 
 ## 适用范围与核验口径（kzydvs）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 hqcc30：总线 PWM；校验 0x838E；阈值 72 %；温度 41 °C。 核对 hqcc30：电流 102 mA，超时 339 ms，电压 2.3 V，总线 GPIO，偏移 0xD020。 示例 hqcc30：偏移 0xD65A，总线 ADC，校验 0x31AC，步长 6 KB，频率 488 kHz，电流 556 mA。
+记录 hqcc30：总线 PWM；校验 0x838E；阈值 72 %；温度 41 °C。核对 hqcc30：电流 102 mA，超时 339 ms，电压 2.3 V，总线 GPIO，偏移 0xD020。示例 hqcc30：偏移 0xD65A，总线 ADC，校验 0x31AC，步长 6 KB，频率 488 kHz，电流 556 mA。
 
 ## 核心要点（8 条）（kzydvs）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-006） |
 | `promptfoo eval -c eval_tool-comparison.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-006） |
 
-验收 hqcc30：功率 737 mW，超时 46 ms，时钟 93 MHz，重试 7 轮，电流 477 mA。 跟踪 hqcc30：时钟 230 MHz、重试 1 轮、总线 GPIO、功率 168 mW。 示例 hqcc30：样本 27 组，超时 94 ms，偏移 0x3711，掩码 0x8864，总线 I2C，时钟 156 MHz。
+验收 hqcc30：功率 737 mW，超时 46 ms，时钟 93 MHz，重试 7 轮，电流 477 mA。跟踪 hqcc30：时钟 230 MHz、重试 1 轮、总线 GPIO、功率 168 mW。示例 hqcc30：样本 27 组，超时 94 ms，偏移 0x3711，掩码 0x8864，总线 I2C，时钟 156 MHz。
 
 ```yaml
 # 评测配置：工具横向对比（D19-deepen-006）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E057 / 128 MHz / 97 ms / 3.3 V / 82% / 151 KB / R06-D19 / E0857 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E057 / 128 MHz / 97 ms / 3.3 V / 82% / 151 KB / E0857 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kzydvs）
 
-对照 hqcc30：功率 576 mW，频率 654 kHz，电流 115 mA，掩码 0x8864，偏移 0xD020，超时 412 ms。 复核 hqcc30：温度 78 °C、功率 411 mW、阈值 86 %、电压 3.2 V。 跟踪 hqcc30：接口 DMA，偏移 0xE583，频率 387 kHz，校验 0xBF01；命令 promptfoo eval -c eval.yaml。
+对照 hqcc30：功率 576 mW，频率 654 kHz，电流 115 mA，掩码 0x8864，偏移 0xD020，超时 412 ms。复核 hqcc30：温度 78 °C、功率 411 mW、阈值 86 %、电压 3.2 V。跟踪 hqcc30：接口 DMA，偏移 0xE583，频率 387 kHz，校验 0xBF01；命令 promptfoo eval -c eval.yaml。
 
-基线 hqcc30：样本 38 份，电压 2.6 V，电流 674 mA，超时 198 ms，功率 783 mW。 示例 hqcc30：校验 0xED38，超时 595 ms，样本 43 份，总线 UART，步长 5 KB，功率 730 mW。 样例 hqcc30：掩码 0x3A50；总线 DMA；超时 488 ms；时钟 206 MHz；电压 2.7 V；步长 54 B。
+基线 hqcc30：样本 38 份，电压 2.6 V，电流 674 mA，超时 198 ms，功率 783 mW。示例 hqcc30：校验 0xED38，超时 595 ms，样本 43 份，总线 UART，步长 5 KB，功率 730 mW。样例 hqcc30：掩码 0x3A50；总线 DMA；超时 488 ms；时钟 206 MHz；电压 2.7 V；步长 54 B。
 
-对照 hqcc30：重试 1 次，接口 UART，校验 0x31AC，总线 GPIO，掩码 0x980C。 复核 hqcc30：功率 679 mW，偏移 0xE583，超时 290 ms，阈值 83 %，频率 88 kHz。 基线 hqcc30：步长 27 B；阈值 91 %；校验 0x31AC；掩码 0x8864。 跟踪 hqcc30：掩码 0x3A50，步长 40 B，样本 109 份，功率 554 mW，总线 CAN，温度 79 °C。 跟踪 hqcc30：步长 10 KB、样本 83 份、电压 2.2 V、重试 5 次、掩码 0x980C、总线 CAN。
+对照 hqcc30：重试 1 次，接口 UART，校验 0x31AC，总线 GPIO，掩码 0x980C。复核 hqcc30：功率 679 mW，偏移 0xE583，超时 290 ms，阈值 83 %，频率 88 kHz。基线 hqcc30：步长 27 B；阈值 91 %；校验 0x31AC；掩码 0x8864。跟踪 hqcc30：掩码 0x3A50，步长 40 B，样本 109 份，功率 554 mW，总线 CAN，温度 79 °C。跟踪 hqcc30：步长 10 KB、样本 83 份、电压 2.2 V、重试 5 次、掩码 0x980C、总线 CAN。
 
 ## 关联阅读（kzydvs）
 
-- R06 基础页：[r06-006-tool-comparison.md](r06-006-tool-comparison.md)
-- 同模块 R06 关联页（D19-new-003）：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
+- 基础页：[r06-006-tool-comparison.md](r06-006-tool-comparison.md)
+- 同模块关联页（D19-new-003）：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kzydvs）
 
-记录 hqcc30：校验 0xED38、总线 ADC、超时 56 ms、接口 DMA、重试 5 轮。 归档 hqcc30：样本 73 组，功率 836 mW，总线 GPIO，掩码 0x8864，频率 121 kHz，偏移 0x9637。 配置 hqcc30：频率 711 kHz；掩码 0x2238；电流 448 mA；功率 531 mW；校验 0xC670；时钟 147 MHz。 对照 hqcc30：重试 1 次，超时 168 ms，样本 89 份，时钟 67 MHz，频率 97 kHz，校验 0xEB17。 提醒 hqcc30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具横向对比」记录不符以官方最新页面为准。 核对 hqcc30：记录 D19-deepen-006 的主题为「工具横向对比」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+记录 hqcc30：校验 0xED38、总线 ADC、超时 56 ms、接口 DMA、重试 5 轮。归档 hqcc30：样本 73 组，功率 836 mW，总线 GPIO，掩码 0x8864，频率 121 kHz，偏移 0x9637。配置 hqcc30：频率 711 kHz；掩码 0x2238；电流 448 mA；功率 531 mW；校验 0xC670；时钟 147 MHz。对照 hqcc30：重试 1 次，超时 168 ms，样本 89 份，时钟 67 MHz，频率 97 kHz，校验 0xEB17。提醒 hqcc30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具横向对比」记录不符以官方最新页面为准。核对 hqcc30：记录 D19-deepen-006 的主题为「工具横向对比」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：覆盖率评测—— 失败案例、复现验证与清单](./r06-deepen-005-coverage-eval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：评测回归门禁—— 失败案例、复现验证与清单](./r06-deepen-007-regression-gate.md)

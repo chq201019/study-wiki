@@ -1,6 +1,6 @@
 ---
-title: "NVIDIA Jetson 引脚映射速查表：WP 写保护引脚（NVIDIA Jetson Nano/Orin Nano · R07-012）"
-description: "NVIDIA Jetson 引脚映射速查表：WP 写保护引脚；适用 NVIDIA Jetson Nano/Orin Nano 与 NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "NVIDIA Jetson 引脚映射速查表：WP 写保护引脚（NVIDIA Jetson Nano/Orin Nano）"
+description: "NVIDIA Jetson 引脚映射速查表：WP 写保护引脚；适用 NVIDIA Jetson Nano/Orin Nano 与 NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,7 +8,6 @@ tags:
   - "series/other-sbc"
   - "topic/eeprom"
   - "eeprom"
-  - "round/r07"
   - "flash"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "other-sbc"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "NVIDIA Jetson / NVIDIA Jetson Nano/Orin Nano / NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x"
@@ -28,36 +26,36 @@ sources:
   - "AT24C256 Datasheet（外置 EEPROM 参考）"
 ---
 
-# NVIDIA Jetson 引脚映射速查表：WP 写保护引脚（NVIDIA Jetson Nano/Orin Nano · R07-012）
+# NVIDIA Jetson 引脚映射速查表：WP 写保护引脚（NVIDIA Jetson Nano/Orin Nano）
 
-> **适用型号/版本**：NVIDIA Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-012 ｜ **本页**：R07-012-other-sbc-pinout-eeprom
+> **适用型号/版本**：NVIDIA Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：NVIDIA Jetson Nano/Orin Nano（本页 R07-012-other-sbc-pinout-eeprom）
-- 芯片/内核：ARM64 NVIDIA Tegra（Cortex-A57/A78AE，按模组）（本页 R07-012-other-sbc-pinout-eeprom）
-- 存储与 SDK：Jetson Nano 4 GB / Orin Nano 4/8 GB（按模组）；NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x（本页 R07-012-other-sbc-pinout-eeprom）
-- 文档版本：NVIDIA Jetson Developer Guide（2026-12 核验）（本页 R07-012-other-sbc-pinout-eeprom）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：WP 写保护引脚（本页 R07-012-other-sbc-pinout-eeprom）
-- 能力口径：无片内 EEPROM；模组 EEPROM 存板卡 ID/配置（按 Jetson 文档）；用户配置存 rootfs/DT（本页 R07-012-other-sbc-pinout-eeprom）
-- 表型/平台组：引脚映射（linux-sbc / other-sbc）（本页 R07-012-other-sbc-pinout-eeprom）
-- 核验日期：2026-12-17（本页 R07-012-other-sbc-pinout-eeprom）
-- 本页编号：R07-012-other-sbc-pinout-eeprom
+- 适用型号：NVIDIA Jetson Nano/Orin Nano（本页）
+- 芯片/内核：ARM64 NVIDIA Tegra（Cortex-A57/A78AE，按模组）（本页）
+- 存储与 SDK：Jetson Nano 4 GB / Orin Nano 4/8 GB（按模组）；NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x（本页）
+- 文档版本：NVIDIA Jetson Developer Guide（2026-12 核验）（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：WP 写保护引脚（本页）
+- 能力口径：无片内 EEPROM；模组 EEPROM 存板卡 ID/配置（按 Jetson 文档）；用户配置存 rootfs/DT（本页）
+- 表型/平台组：引脚映射（linux-sbc / other-sbc）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「WP 写保护引脚」，本篇聚焦 NVIDIA Jetson 的 EEPROM/NVS 设定存储：无片内 EEPROM；模组 EEPROM 存板卡 ID/设定（按 Jetson 文档）；适用 NVIDIA Jetson Nano/Orin Nano 与 NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x（本篇 R07-012-other-sbc-pinout-eeprom）。
-2. NVIDIA Jetson（NVIDIA Jetson Nano/Orin Nano）存储画像：Jetson：microSD（Nano）或 eMMC/NVMe/QSPI（Orin 按模组）；并且覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇 R07-012-other-sbc-pinout-eeprom）。
-3. Flash 要点：Jetson：microSD（Nano）或 eMMC/NVMe/QSPI（Orin 按模组）；QSPI 存引导固件，L4T/JetPack 提供刷机脚本；擦写前查明解锁/写保护与页扇区对齐，关注 spi-nor: JEDEC ID read failed（本表 R07-012-other-sbc-pinout-eeprom）。
-4. EEPROM/设置区要点：无片内 EEPROM；模组 EEPROM 存板卡 ID/设置（按 Jetson 文档）；复核写周期、地址与双备份 CRC，防止 EEPROM 地址冲突（0x50 被其他从机占用）（本篇 R07-012-other-sbc-pinout-eeprom） 复现向量：偏移 0x0E1000，长度 0x8000，标签 66CC40。（本页 R07-012-other-sbc-pinout-eeprom）。
-5. OTA/升级要点：JetPack/L4T 整包刷机（sdkmanager/刷机脚本）+ A/B rootfs（RAUC/SWUpdate）+ NVMe/SD 迁移；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本篇 R07-012-other-sbc-pinout-eeprom）。
-6. 分区表/布局要点：GPT：APP（rootfs）、APP_b、kernel/kernel_b、A/B 槽分区；fstab 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表 R07-012-other-sbc-pinout-eeprom）。
-7. 文件系统要点：ext4 root + FAT32/boot；fstab 用 PARTUUID；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇 R07-012-other-sbc-pinout-eeprom） 复现向量：校验 CRC16 0x3A9A，模式字 0x3DA2FF1E。（本页 R07-012-other-sbc-pinout-eeprom）。
-8. 寄存器/控制器焦点：EEPROM 内核驱动 at24/eeprom 与 设备树 reg 地址；配合 i2cget -y 1 0x50 0x00 完成初始化与读回校验（本表 R07-012-other-sbc-pinout-eeprom） 复现向量：配置地址 0x7FF3，重试 3 次。（本页 R07-012-other-sbc-pinout-eeprom）。
-9. 命令/API 入口：`i2cget -y 1 0x50 0x00` 配合 `i2cdetect -y 1`；记下 SDK 版本、参数与返回状态，便于复现「WP 写保护引脚」（本篇 R07-012-other-sbc-pinout-eeprom）。
-10. 错误码与边界：EEPROM 地址冲突（0x50 被其他从机占用）、at24 探测失败（设备树 reg 不匹配）；优先比对 sysfs eeprom 节点 与供电/接线，再按日志定位（本篇 R07-012-other-sbc-pinout-eeprom） 复现向量：超时 1311 ms，块大小 4096 B，标签 66CC40。（本页 R07-012-other-sbc-pinout-eeprom）。
-11. 接线/引脚约束：NVMe M.2（Orin，按载板）；模块示例 NVMe SSD（Orin 按载板）；注意 3.3V/5V 电平、上拉与共地（本表 R07-012-other-sbc-pinout-eeprom）。
-12. 验收：在 NVIDIA Jetson Nano/Orin Nano 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 NVIDIA Jetson Developer Guide（2026-12 核验） 版本、校验和与串口/逻辑分析仪证据（本篇 R07-012-other-sbc-pinout-eeprom）。
+1. 围绕「WP 写保护引脚」，本篇聚焦 NVIDIA Jetson 的 EEPROM/NVS 设定存储：无片内 EEPROM；模组 EEPROM 存板卡 ID/设定（按 Jetson 文档）；适用 NVIDIA Jetson Nano/Orin Nano 与 NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x（本篇）。
+2. NVIDIA Jetson（NVIDIA Jetson Nano/Orin Nano）存储画像：Jetson：microSD（Nano）或 eMMC/NVMe/QSPI（Orin 按模组）；并且覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇）。
+3. Flash 要点：Jetson：microSD（Nano）或 eMMC/NVMe/QSPI（Orin 按模组）；QSPI 存引导固件，L4T/JetPack 提供刷机脚本；擦写前查明解锁/写保护与页扇区对齐，关注 spi-nor: JEDEC ID read failed（本表）。
+4. EEPROM/设置区要点：无片内 EEPROM；模组 EEPROM 存板卡 ID/设置（按 Jetson 文档）；复核写周期、地址与双备份 CRC，防止 EEPROM 地址冲突（0x50 被其他从机占用）（本篇） 复现向量：偏移 0x0E1000，长度 0x8000，标签 66CC40。（本页）。
+5. OTA/升级要点：JetPack/L4T 整包刷机（sdkmanager/刷机脚本）+ A/B rootfs（RAUC/SWUpdate）+ NVMe/SD 迁移；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本篇）。
+6. 分区表/布局要点：GPT：APP（rootfs）、APP_b、kernel/kernel_b、A/B 槽分区；fstab 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表）。
+7. 文件系统要点：ext4 root + FAT32/boot；fstab 用 PARTUUID；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇） 复现向量：校验 CRC16 0x3A9A，模式字 0x3DA2FF1E。（本页）。
+8. 寄存器/控制器焦点：EEPROM 内核驱动 at24/eeprom 与设备树 reg 地址；配合 i2cget -y 1 0x50 0x00 完成初始化与读回校验（本表） 复现向量：配置地址 0x7FF3，重试 3 次。（本页）。
+9. 命令/API 入口：`i2cget -y 1 0x50 0x00` 配合 `i2cdetect -y 1`；记下 SDK 版本、参数与返回状态，便于复现「WP 写保护引脚」（本篇）。
+10. 错误码与边界：EEPROM 地址冲突（0x50 被其他从机占用）、at24 探测失败（设备树 reg 不匹配）；优先比对 sysfs eeprom 节点与供电/接线，再按日志定位（本篇） 复现向量：超时 1311 ms，块大小 4096 B，标签 66CC40。（本页）。
+11. 接线/引脚约束：NVMe M.2（Orin，按载板）；模块示例 NVMe SSD（Orin 按载板）；注意 3.3V/5V 电平、上拉与共地（本表）。
+12. 验收：在 NVIDIA Jetson Nano/Orin Nano 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 NVIDIA Jetson Developer Guide（2026-12 核验） 版本、校验和与串口/逻辑分析仪证据（本篇）。
 
 ## 对照表
 
@@ -66,14 +64,14 @@ sources:
 | Flash 片选/时钟/数据引脚（WP 写保护引脚） | NVMe M.2（Orin，按载板） | 3.3V/5V 电平核对、CS 10k 上拉、共地 | 按 NVIDIA Jetson Developer Guide（2026-12 核验） 与 NVIDIA Jetson Nano/Orin Nano 核对；排查 spi-nor: JEDEC ID read failed |
 | Flash 读写控制器与状态引脚 | eMMC/SD 控制器（sdhci） | mtdinfo -a /dev/mtd0 | 焦点 eMMC（Orin 模组，按型号）；错误 MTD 分区与设备树不匹配 |
 | EEPROM/I2C 配置引脚 | EEPROM 内核驱动 at24/eeprom | i2cget -y 1 0x50 0x00 | 排查 EEPROM 地址冲突（0x50 被其他从机占用）；上拉 4.7k |
-| OTA/BOOT/升级触发引脚 | U-Boot 环境变量分区 | fw_printenv bootcount | 检查 升级包签名/兼容性校验失败 |
-| 分区表/地址与调试保留引脚 | /proc/cmdline root=PARTUUID | blkid | 页 R07-012-other-sbc-pinout-eeprom；分区表与镜像大小不匹配 |
+| OTA/BOOT/升级触发引脚 | U-Boot 环境变量分区 | fw_printenv bootcount | 检查升级包签名/兼容性校验失败 |
+| 分区表/地址与调试保留引脚 | /proc/cmdline root=PARTUUID | blkid | 页；分区表与镜像大小不匹配 |
 
 ## 命令 / 代码片段
 
 ```bash
 #!/bin/sh
-# R07-012 | NVIDIA Jetson | WP 写保护引脚
+#  | NVIDIA Jetson | WP 写保护引脚
 set -eu
 i2cdetect -y 1
 dmesg -T --level=err,warn
@@ -83,36 +81,36 @@ xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom
 
 ## 使用与核验建议
 
-处理 NVIDIA Jetson（NVIDIA Jetson Nano/Orin Nano）的「WP 写保护引脚」时，把 eMMC（Orin 模组，按型号） 作为入口、i2cset -y 1 0x50 0x00 0xAA 作为交叉查验项，按对照表与命令片段做最小存储联调（本表 R07-012-other-sbc-pinout-eeprom）。 迁移到同系列相邻型号或其他平台前，首先查验 NVIDIA Jetson 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；宜首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R07-012 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R07-012-other-sbc-pinout-eeprom）。
+处理 NVIDIA Jetson（NVIDIA Jetson Nano/Orin Nano）的「WP 写保护引脚」时，把 eMMC（Orin 模组，按型号） 作为入口、i2cset -y 1 0x50 0x00 0xAA 作为交叉查验项，按对照表与命令片段做最小存储联调（本表）。迁移到同系列相邻型号或其他平台前，首先查验 NVIDIA Jetson 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例测试；宜首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- EEPROM 地址冲突（0x50 被其他从机占用）（本表 R07-012-other-sbc-pinout-eeprom 观察项）
-- at24 探测失败（设备树 reg 不匹配）（本表 R07-012-other-sbc-pinout-eeprom 观察项）
-- 写保护 WP 引脚拉高导致写入无效（本表 R07-012-other-sbc-pinout-eeprom 观察项）
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 eMMC（Orin 模组，按型号） 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册查验，实板异常首先断电量测再上电（本表 R07-012-other-sbc-pinout-eeprom）
-- 版本边界：R07-012-other-sbc-pinout-eeprom 以 NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇 R07-012-other-sbc-pinout-eeprom）
+- EEPROM 地址冲突（0x50 被其他从机占用）（本表观察项）
+- at24 探测失败（设备树 reg 不匹配）（本表观察项）
+- 写保护 WP 引脚拉高导致写入无效（本表观察项）
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 eMMC（Orin 模组，按型号） 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册查验，实板异常首先断电量测再上电（本表）
+- 版本边界：以 NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 NVIDIA Jetson 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-012-other-sbc-pinout-eeprom 迁移前先核对「WP 写保护引脚」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 eMMC（Orin 模组，按型号） 与 i2cset -y 1 0x50 0x00 0xAA），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 NVIDIA Jetson 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「WP 写保护引脚」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 eMMC（Orin 模组，按型号） 与 i2cset -y 1 0x50 0x00 0xAA），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-012）
+## 存储实作任务单
 
-- 任务 A（NVIDIA Jetson Nano/Orin Nano）：围绕「WP 写保护引脚」在 eMMC（Orin 模组，按型号） 上搭建最小复验，留存 `i2cdetect -y 1` 的输出，并回读 `I2C 控制器 /dev/i2c-N`（R07-012-other-sbc-pinout-eeprom）。
-- 任务 B：以 i2cset -y 1 0x50 0x00 0xAA 作交叉排查，对照 `EEPROM 内核驱动 at24/eeprom` 与 `NVMe M.2（Orin，按载板）` 排查电平/上拉/页扇区参数/写保护状态，留存 R07-012 实测数据与日志（R07-012-other-sbc-pinout-eeprom）。
-- 任务 C：构造「写保护 WP 引脚拉高导致写入无效」边界场景，按本表定位步骤排查并用 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` 复验，保留修改前后寄存器/日志/波形截图（R07-012-other-sbc-pinout-eeprom）。
-- 验收留存：型号 NVIDIA Jetson Nano/Orin Nano｜SDK NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x｜文档 NVIDIA Jetson Developer Guide（2026-12 核验）｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜R07-012｜本表 R07-012-other-sbc-pinout-eeprom｜核验人/日期：______。
+- 任务 A（NVIDIA Jetson Nano/Orin Nano）：围绕「WP 写保护引脚」在 eMMC（Orin 模组，按型号） 上搭建最小复验，留存 `i2cdetect -y 1` 的输出，并回读 `I2C 控制器 /dev/i2c-N`。
+- 任务 B：以 i2cset -y 1 0x50 0x00 0xAA 作交叉排查，对照 `EEPROM 内核驱动 at24/eeprom` 与 `NVMe M.2（Orin，按载板）` 排查电平/上拉/页扇区参数/写保护状态，留存实测数据与日志。
+- 任务 C：构造「写保护 WP 引脚拉高导致写入无效」边界场景，按本表定位步骤排查并用 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收留存：型号 NVIDIA Jetson Nano/Orin Nano｜SDK NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x｜文档 NVIDIA Jetson Developer Guide（2026-12 核验）｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R07-012 复核命令单 | NVIDIA Jetson | NVIDIA Jetson Nano/Orin Nano
+#  复核命令单 | NVIDIA Jetson | NVIDIA Jetson Nano/Orin Nano
 # 主题: WP 写保护引脚 | 域: EEPROM/NVS 配置存储 | 焦点: eMMC（Orin 模组，按型号）
 # 复现向量: off=0x0E1000 len=0x8000 crc=0x3A9A tag=66CC40
 dmesg -T --level=err,warn
 xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom
 i2cdetect -y 1
 dmesg -T --level=err,warn
-echo 'verify R07-012 66CC40 done'
+echo 'verify  66CC40 done'
 ```
 
 ## 存储核对卡与快照
@@ -120,23 +118,23 @@ echo 'verify R07-012 66CC40 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | NVIDIA Jetson Nano/Orin Nano | 按 NVIDIA Jetson Developer Guide（2026-12 核验） 核对 |
-| 主题焦点 | EEPROM/NVS 配置存储：WP 写保护引脚 | 页编号 R07-012-other-sbc-pinout-eeprom |
-| 关键寄存器/接口 | EEPROM 内核驱动 at24/eeprom | 读回 设备树 reg 地址 |
+| 主题焦点 | EEPROM/NVS 配置存储：WP 写保护引脚 | 页编号 |
+| 关键寄存器/接口 | EEPROM 内核驱动 at24/eeprom | 读回设备树 reg 地址 |
 | 关键 API/命令 | i2cget -y 1 0x50 0x00 | 对应命令 i2cdetect -y 1 |
 | 错误码/边界 | EEPROM 地址冲突（0x50 被其他从机占用） | 复核 at24 探测失败（设备树 reg 不匹配） |
-| 来源版本 | NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x | 核验日期 2026-12-17（R07-012-other-sbc-pinout-eeprom） |
+| 来源版本 | NVIDIA JetPack（L4T）/ Linux for Tegra，libgpiod 2.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | Jetson：microSD（Nano）或 eMMC/NVMe/QSPI（Orin 按模组） | R07-012 快照 1｜R07-012-other-sbc-pinout-eeprom |
-| EEPROM/NVS 配置存储 | 模组 EEPROM 存板卡 ID/配置（按 Jetson 文档） | R07-012 快照 2｜R07-012-other-sbc-pinout-eeprom |
-| OTA/DFU/IAP 固件升级 | JetPack/L4T 整包刷机（sdkmanager/刷机脚本）+ A/B rootfs（RAUC/SWUpdate）+ NVMe/SD 迁移 | R07-012 快照 3｜R07-012-other-sbc-pinout-eeprom |
-| 分区表与启动布局 | GPT：APP（rootfs）、APP_b、kernel/kernel_b、A/B 槽分区 | R07-012 快照 4｜R07-012-other-sbc-pinout-eeprom |
-| 文件系统与掉电一致性 | ext4 root + FAT32/boot | R07-012 快照 5｜R07-012-other-sbc-pinout-eeprom |
+| Flash 读写与擦除 | Jetson：microSD（Nano）或 eMMC/NVMe/QSPI（Orin 按模组） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 模组 EEPROM 存板卡 ID/配置（按 Jetson 文档） | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | JetPack/L4T 整包刷机（sdkmanager/刷机脚本）+ A/B rootfs（RAUC/SWUpdate）+ NVMe/SD 迁移 | 快照 3｜ |
+| 分区表与启动布局 | GPT：APP（rootfs）、APP_b、kernel/kernel_b、A/B 槽分区 | 快照 4｜ |
+| 文件系统与掉电一致性 | ext4 root + FAT32/boot | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x0E1000 / 0x8000 | 扇区对齐 0x1000（R07-012-other-sbc-pinout-eeprom） | 复现标签 66CC40-A |
+| Flash 偏移/长度 | 0x0E1000 / 0x8000 | 扇区对齐 0x1000 | 复现标签 66CC40-A |
 | Flash 校验向量 | CRC16 0x3A9A | 模式字 0x3DA2FF1E | 复现标签 66CC40-B |
 | EEPROM/配置地址 | 0x7FF3 | 写周期/重试 15 ms | 复现标签 66CC40-C |
 | OTA/槽位参数 | 重试上限 3 次 | 超时 1311 ms | 复现标签 66CC40-D |
@@ -144,11 +142,11 @@ echo 'verify R07-012 66CC40 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | ffdc5c35d8a5f079ef1d5ffd140ca6c036390dfacb636750aac0375464ad2d3b | 校验 R07-012-other-sbc-pinout-eeprom 的页面指纹与 R07-012 记录 |
-| 向量指纹 | 711179289224536bc2834c164f5490880fbf6f0760c3c9ad917e52a2d584a7f9 | 校验 R07-012-other-sbc-pinout-eeprom 的向量指纹与 R07-012 记录 |
-| 参数指纹 | b8b59742eb98dfe44d8d0da341d19d3e4a2b157b2edc5ed20fabae023e5ce36e | 校验 R07-012-other-sbc-pinout-eeprom 的参数指纹与 R07-012 记录 |
-| 命令指纹 | 7fa9b24ad4600a550e0c62046303db12e03ca6cfb91935bee847605a2ae2a9c1 | 校验 R07-012-other-sbc-pinout-eeprom 的命令指纹与 R07-012 记录 |
-| 来源指纹 | 90070cc1fdb43e68a0cd2eed12eb8a67a9ce5cd01799133710b1844f8db72c0d | 校验 R07-012-other-sbc-pinout-eeprom 的来源指纹与 R07-012 记录 |
+| 页面指纹 | ffdc5c35d8a5f079ef1d5ffd140ca6c036390dfacb636750aac0375464ad2d3b | 校验的页面指纹与记录 |
+| 向量指纹 | 711179289224536bc2834c164f5490880fbf6f0760c3c9ad917e52a2d584a7f9 | 校验的向量指纹与记录 |
+| 参数指纹 | b8b59742eb98dfe44d8d0da341d19d3e4a2b157b2edc5ed20fabae023e5ce36e | 校验的参数指纹与记录 |
+| 命令指纹 | 7fa9b24ad4600a550e0c62046303db12e03ca6cfb91935bee847605a2ae2a9c1 | 校验的命令指纹与记录 |
+| 来源指纹 | 90070cc1fdb43e68a0cd2eed12eb8a67a9ce5cd01799133710b1844f8db72c0d | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -157,7 +155,7 @@ echo 'verify R07-012 66CC40 done'
 - Linux kernel 6.6 文档（mmc、nvme、ext4、fstab）
 - AT24C256 Datasheet（外置 EEPROM 参考）
 
-- 口径说明（R07-012-other-sbc-pinout-eeprom）：适用 NVIDIA Jetson Nano/Orin Nano，主题「WP 写保护引脚」，域 EEPROM/NVS 配置存储 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 NVIDIA Jetson Nano/Orin Nano，主题「WP 写保护引脚」，域 EEPROM/NVS 配置存储与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -166,5 +164,9 @@ echo 'verify R07-012 66CC40 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-013（同系列同表型）](./r07-other-sbc-pinout-013.md)
-- [上一轮同类速查表 R06](./r06-other-sbc-pinout-012.md)
+- [相关速查表：（同系列同表型）](./r07-other-sbc-pinout-013.md)
+- [上一轮同类速查表](./r06-other-sbc-pinout-012.md)
+
+---
+
+**上一篇**：[BeagleBone Black 引脚映射速查表：擦除粒度与页编程（BeagleBone Bla](./r07-other-sbc-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Orange Pi/NanoPi 引脚映射速查表：固件签名验证（Orange Pi Zero 3](./r07-other-sbc-pinout-013.md)

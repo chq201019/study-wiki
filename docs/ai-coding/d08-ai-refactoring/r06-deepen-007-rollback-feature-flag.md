@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：回滚与特性开关——R06 失败案例、复现验证与清单"
-description: "回滚与特性开关：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "rollback", "deepen"]
+title: "深化：AI 辅助重构与迁移：回滚与特性开关—— 失败案例、复现验证与清单"
+description: "回滚与特性开关：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "rollback"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-007-rollback-feature-flag.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：回滚与特性开关——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：回滚与特性开关—— 失败案例、复现验证与清单
 
-对照 ahkg43：电流 90 mA、校验 0x5277、步长 12 B、接口 ADC。 示例 ahkg43：功率 159 mW；重试 7 轮；电压 2.5 V；温度 51 °C；校验 0x5351；主题 回滚与特性开关。 基线 ahkg43：超时 333 ms；步长 11 KB；掩码 0xBF00；电压 2.4 V；温度 67 °C；时钟 30 MHz。
+对照 ahkg43：电流 90 mA、校验 0x5277、步长 12 B、接口 ADC。示例 ahkg43：功率 159 mW；重试 7 轮；电压 2.5 V；温度 51 °C；校验 0x5351；主题回滚与特性开关。基线 ahkg43：超时 333 ms；步长 11 KB；掩码 0xBF00；电压 2.4 V；温度 67 °C；时钟 30 MHz。
 
 ## 适用范围与核验口径（bxhtdx）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ahkg43：温度 20 °C；重试 8 次；功率 562 mW；总线 GPIO。 对照 ahkg43：超时 206 ms；步长 6 B；掩码 0xBF00；样本 111 条；总线 CAN。 复核 ahkg43：频率 242 kHz；掩码 0xEF90；接口 DMA；重试 6 轮；超时 169 ms。
+配置 ahkg43：温度 20 °C；重试 8 次；功率 562 mW；总线 GPIO。对照 ahkg43：超时 206 ms；步长 6 B；掩码 0xBF00；样本 111 条；总线 CAN。复核 ahkg43：频率 242 kHz；掩码 0xEF90；接口 DMA；重试 6 轮；超时 169 ms。
 
 ## 核心要点（8 条）（bxhtdx）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-007） |
 | `pytest -q tests/test_rollback_feature_flag.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-007） |
 
-对照 ahkg43：偏移 0xC8FE；接口 I2C；阈值 77 %；掩码 0x1D24；重试 3 轮。 口径 ahkg43：重试 2 轮，步长 47 KB，接口 SPI，校验 0x3C37。 对照 ahkg43：时钟 141 MHz，接口 CAN，电流 21 mA，掩码 0x1D24。
+对照 ahkg43：偏移 0xC8FE；接口 I2C；阈值 77 %；掩码 0x1D24；重试 3 轮。口径 ahkg43：重试 2 轮，步长 47 KB，接口 SPI，校验 0x3C37。对照 ahkg43：时钟 141 MHz，接口 CAN，电流 21 mA，掩码 0x1D24。
 
 ```bash
 # 主题：回滚与特性开关（D08-deepen-007）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C086 / 112 MHz / 144 ms / 3.1 V / 63% / 198 KB / R06-D08 / E0488 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C086 / 112 MHz / 144 ms / 3.1 V / 63% / 198 KB / E0488 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bxhtdx）
 
-示例 ahkg43：偏移 0xC8FE；校验 0x5277；步长 46 B；样本 115 组；时钟 207 MHz；电压 1.9 V。 示例 ahkg43：电流 342 mA，频率 334 kHz，校验 0xAECF，总线 SPI，重试 1 轮，时钟 132 MHz。 口径 ahkg43：接口 CAN，样本 16 条，时钟 137 MHz，阈值 78 %，电流 585 mA；命令 pytest -q。
+示例 ahkg43：偏移 0xC8FE；校验 0x5277；步长 46 B；样本 115 组；时钟 207 MHz；电压 1.9 V。示例 ahkg43：电流 342 mA，频率 334 kHz，校验 0xAECF，总线 SPI，重试 1 轮，时钟 132 MHz。口径 ahkg43：接口 CAN，样本 16 条，时钟 137 MHz，阈值 78 %，电流 585 mA；命令 pytest -q。
 
-验收 ahkg43：超时 581 ms，电流 774 mA，频率 79 kHz，总线 SPI，温度 31 °C，重试 8 轮。 对照 ahkg43：样本 116 份；重试 3 次；时钟 155 MHz；掩码 0x1D24；电流 674 mA；频率 797 kHz。 对照 ahkg43：时钟 19 MHz、掩码 0xEF90、偏移 0xEBB0、功率 88 mW。
+验收 ahkg43：超时 581 ms，电流 774 mA，频率 79 kHz，总线 SPI，温度 31 °C，重试 8 轮。对照 ahkg43：样本 116 份；重试 3 次；时钟 155 MHz；掩码 0x1D24；电流 674 mA；频率 797 kHz。对照 ahkg43：时钟 19 MHz、掩码 0xEF90、偏移 0xEBB0、功率 88 mW。
 
-跟踪 ahkg43：时钟 114 MHz，样本 65 条，阈值 75 %，温度 20 °C。 配置 ahkg43：步长 21 B；偏移 0x6374；总线 PWM；电压 3.1 V；超时 512 ms；阈值 83 %。 跟踪 ahkg43：频率 106 kHz、温度 77 °C、掩码 0xBF00、校验 0x3C37、时钟 189 MHz。 口径 ahkg43：接口 CAN、样本 106 份、超时 491 ms、温度 29 °C、重试 6 轮。 核对 ahkg43：接口 ADC，校验 0x5277，重试 2 轮，超时 554 ms，样本 40 份，功率 396 mW。
+跟踪 ahkg43：时钟 114 MHz，样本 65 条，阈值 75 %，温度 20 °C。配置 ahkg43：步长 21 B；偏移 0x6374；总线 PWM；电压 3.1 V；超时 512 ms；阈值 83 %。跟踪 ahkg43：频率 106 kHz、温度 77 °C、掩码 0xBF00、校验 0x3C37、时钟 189 MHz。口径 ahkg43：接口 CAN、样本 106 份、超时 491 ms、温度 29 °C、重试 6 轮。核对 ahkg43：接口 ADC，校验 0x5277，重试 2 轮，超时 554 ms，样本 40 份，功率 396 mW。
 
 ## 关联阅读（bxhtdx）
 
-- R06 基础页：[r06-007-rollback-feature-flag.md](r06-007-rollback-feature-flag.md)
-- 同模块 R06 关联页（D08-new-002）：[r06-002-api-migration.md](r06-002-api-migration.md)
+- 基础页：[r06-007-rollback-feature-flag.md](r06-007-rollback-feature-flag.md)
+- 同模块关联页（D08-new-002）：[r06-002-api-migration.md](r06-002-api-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bxhtdx）
 
-示例 ahkg43：阈值 59 %，时钟 161 MHz，总线 GPIO，频率 694 kHz。 配置 ahkg43：电压 2.5 V；电流 258 mA；重试 1 轮；频率 10 kHz。 归档 ahkg43：重试 7 轮，功率 447 mW，接口 DMA，超时 585 ms，掩码 0xBC51。 验收 ahkg43：偏移 0xC8FE、超时 48 ms、电压 2.6 V、阈值 55 %、总线 SPI。 提醒 ahkg43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回滚与特性开关」记录不符以官方最新页面为准。 核对 ahkg43：记录 D08-deepen-007 的主题为「回滚与特性开关」，命令 pytest -q 的退出码与原始输出需一并归档。
+示例 ahkg43：阈值 59 %，时钟 161 MHz，总线 GPIO，频率 694 kHz。配置 ahkg43：电压 2.5 V；电流 258 mA；重试 1 轮；频率 10 kHz。归档 ahkg43：重试 7 轮，功率 447 mW，接口 DMA，超时 585 ms，掩码 0xBC51。验收 ahkg43：偏移 0xC8FE、超时 48 ms、电压 2.6 V、阈值 55 %、总线 SPI。提醒 ahkg43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回滚与特性开关」记录不符以官方最新页面为准。核对 ahkg43：记录 D08-deepen-007 的主题为「回滚与特性开关」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：测试保护网建立—— 失败案例、复现验证与清单](./r06-deepen-006-test-protection-net.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：死代码与重复逻辑清理—— 失败案例、复现验证与清单](./r06-deepen-008-dead-code-removal.md)

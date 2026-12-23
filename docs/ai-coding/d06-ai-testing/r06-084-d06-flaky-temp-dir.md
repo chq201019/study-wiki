@@ -1,9 +1,8 @@
 ---
-title: "Flaky 测试治理：临时目录 的随机、时间、端口、顺序与资源隔离"
-description: "Flaky 测试治理：临时目录：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "flaky", "temp"]
+title: "Flaky 测试治理：临时目录的随机、时间、端口、顺序与资源隔离"
+description: "Flaky 测试治理：临时目录：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "temp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Flaky 测试治理：临时目录 的随机、时间、端口、顺序与资源隔离
+# Flaky 测试治理：临时目录的随机、时间、端口、顺序与资源隔离
 
-核对 fgnp30：偏移 0x1FDE、电流 317 mA、温度 37 °C、样本 73 份。 示例 fgnp30：阈值 83 %，样本 25 份，超时 501 ms，温度 25 °C，时钟 186 MHz；主题 Flaky 测试治理：临时目录。 记录 fgnp30：频率 354 kHz；阈值 94 %；校验 0x7D1E；步长 38 B；超时 452 ms；重试 5 次。
+核对 fgnp30：偏移 0x1FDE、电流 317 mA、温度 37 °C、样本 73 份。示例 fgnp30：阈值 83 %，样本 25 份，超时 501 ms，温度 25 °C，时钟 186 MHz；主题 Flaky 测试治理：临时目录。记录 fgnp30：频率 354 kHz；阈值 94 %；校验 0x7D1E；步长 38 B；超时 452 ms；重试 5 次。
 
 ## 适用范围与核验口径（hizgpy）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 fgnp30：电压 3.5 V；校验 0x8473；温度 81 °C；频率 749 kHz；时钟 14 MHz；偏移 0xEBDB。 示例 fgnp30：重试 7 轮，阈值 61 %，功率 717 mW，温度 25 °C。 基线 fgnp30：时钟 225 MHz；频率 593 kHz；总线 PWM；超时 487 ms；温度 36 °C。
+记录 fgnp30：电压 3.5 V；校验 0x8473；温度 81 °C；频率 749 kHz；时钟 14 MHz；偏移 0xEBDB。示例 fgnp30：重试 7 轮，阈值 61 %，功率 717 mW，温度 25 °C。基线 fgnp30：时钟 225 MHz；频率 593 kHz；总线 PWM；超时 487 ms；温度 36 °C。
 
 ## 核心要点（8 条）（hizgpy）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k temp_dir` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-084） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-084） |
 
-记录 fgnp30：掩码 0xF708，频率 23 kHz，温度 34 °C，功率 264 mW，电流 466 mA，步长 62 B。 示例 fgnp30：阈值 67 %、温度 81 °C、功率 57 mW、掩码 0xAB7E。 对照 fgnp30：电压 2.8 V；超时 512 ms；掩码 0x4044；偏移 0x9E49；重试 4 轮。
+记录 fgnp30：掩码 0xF708，频率 23 kHz，温度 34 °C，功率 264 mW，电流 466 mA，步长 62 B。示例 fgnp30：阈值 67 %、温度 81 °C、功率 57 mW、掩码 0xAB7E。对照 fgnp30：电压 2.8 V；超时 512 ms；掩码 0x4044；偏移 0x9E49；重试 4 轮。
 
 ```python
 # 临时目录 稳定性测试（D06-new-084）
@@ -93,7 +92,7 @@ echo "flaky gate: 20/20 stable record=D06-new-084"
 
 ## 可核验事实清单（10 条）（hizgpy）
 
-- **事实 1：** 记录 D06-new-084：临时目录 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --count=20 -p no:randomly`（0x0DDF / 194 ms / 3.5 V / UART / E0171 / 核验日期：2026-12-17）（D06-new-084）
+- **事实 1：** 记录 D06-new-084：临时目录使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --count=20 -p no:randomly`（0x0DDF / 194 ms / 3.5 V / UART / E0171 / 核验日期：2026-12-17）（D06-new-084）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「临时目录」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x01F0 / 207 ms / 1.8 V / I2C / E0174 / 核验日期：2026-12-17）（D06-new-084）
 - **事实 3：** 失败模式：重试后偶尔通过就算修复，没有定位根因（0x0E13 / 220 ms / 1.9 V / CAN / E0177 / 核验日期：2026-12-17）（D06-new-084）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0B6A / 233 ms / 2.0 V / DMA / E0180 / 核验日期：2026-12-17）（D06-new-084）
@@ -141,31 +140,35 @@ echo "flaky gate: 20/20 stable record=D06-new-084"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001062 / 24 MHz / 108 ms / 3.2 V / 76% / 162 KB / R06-D06 / E0256 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001062 / 24 MHz / 108 ms / 3.2 V / 76% / 162 KB / E0256 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hizgpy）
 
-核对 fgnp30：样本 39 份；频率 325 kHz；步长 17 B；温度 35 °C；接口 SPI；总线 PWM。 核对 fgnp30：校验 0x4D63，重试 5 次，步长 14 B，超时 220 ms。 复核 fgnp30：时钟 157 MHz，接口 PWM，校验 0x7D1E，总线 UART；命令 pytest -q --count=20 -p no:randomly。
+核对 fgnp30：样本 39 份；频率 325 kHz；步长 17 B；温度 35 °C；接口 SPI；总线 PWM。核对 fgnp30：校验 0x4D63，重试 5 次，步长 14 B，超时 220 ms。复核 fgnp30：时钟 157 MHz，接口 PWM，校验 0x7D1E，总线 UART；命令 pytest -q --count=20 -p no:randomly。
 
-记录 fgnp30：接口 PWM，样本 44 条，校验 0x7D1E，偏移 0x9E49，时钟 81 MHz，频率 614 kHz。 样例 fgnp30：电压 2.3 V，步长 13 KB，样本 48 份，超时 118 ms。 基线 fgnp30：总线 ADC；电流 578 mA；温度 82 °C；超时 439 ms；掩码 0x5C92；步长 42 KB。
+记录 fgnp30：接口 PWM，样本 44 条，校验 0x7D1E，偏移 0x9E49，时钟 81 MHz，频率 614 kHz。样例 fgnp30：电压 2.3 V，步长 13 KB，样本 48 份，超时 118 ms。基线 fgnp30：总线 ADC；电流 578 mA；温度 82 °C；超时 439 ms；掩码 0x5C92；步长 42 KB。
 
-核对 fgnp30：时钟 31 MHz；步长 15 KB；偏移 0x406A；功率 540 mW。 复核 fgnp30：电流 480 mA；时钟 67 MHz；功率 802 mW；样本 61 份；超时 403 ms；电压 3.4 V。 样例 fgnp30：电压 2.3 V，频率 273 kHz，校验 0x7D1E，步长 40 KB，时钟 71 MHz，重试 5 次。 样例 fgnp30：掩码 0xF708，偏移 0x9107，校验 0x7D1E，总线 GPIO。 记录 fgnp30：超时 90 ms；接口 I2C；偏移 0x406A；电压 2.4 V。
+核对 fgnp30：时钟 31 MHz；步长 15 KB；偏移 0x406A；功率 540 mW。复核 fgnp30：电流 480 mA；时钟 67 MHz；功率 802 mW；样本 61 份；超时 403 ms；电压 3.4 V。样例 fgnp30：电压 2.3 V，频率 273 kHz，校验 0x7D1E，步长 40 KB，时钟 71 MHz，重试 5 次。样例 fgnp30：掩码 0xF708，偏移 0x9107，校验 0x7D1E，总线 GPIO。记录 fgnp30：超时 90 ms；接口 I2C；偏移 0x406A；电压 2.4 V。
 
 ## 关联阅读（hizgpy）
 
-- R06 配套深化页：[r06-deepen-084-d06-flaky-temp-dir.md](r06-deepen-084-d06-flaky-temp-dir.md)
-- 同模块 R06 关联页（D06-new-045）：[r06-045-d06-tdd-frame-codec.md](r06-045-d06-tdd-frame-codec.md)
+- 配套深化页：[r06-deepen-084-d06-flaky-temp-dir.md](r06-deepen-084-d06-flaky-temp-dir.md)
+- 同模块关联页（D06-new-045）：[r06-045-d06-tdd-frame-codec.md](r06-045-d06-tdd-frame-codec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 bfy15：样本 57 条，阈值 61%，超时 237 ms，校验 0x0789，DMA 总线 141 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。 记录 bfy15：样本 42 条，阈值 94%，超时 219 ms，校验 0x0680，ADC 总线 157 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。 记录 bfy15：样本 26 条，阈值 79%，超时 311 ms，校验 0x0171，CAN 总线 229 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。 记录 bfy15：样本 76 条，阈值 65%，超时 93 ms，校验 0x02EA，CAN 总线 175 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。 记录 bfy15：样本 81 条，阈值 83%，超时 420 ms，校验 0x0F82，ADC 总线 165 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。 记录 bfy15：样本 82 条，阈值 73%，超时 110 ms，校验 0x0DFC，GPIO 总线 11 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。
+记录 bfy15：样本 57 条，阈值 61%，超时 237 ms，校验 0x0789，DMA 总线 141 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。记录 bfy15：样本 42 条，阈值 94%，超时 219 ms，校验 0x0680，ADC 总线 157 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。记录 bfy15：样本 26 条，阈值 79%，超时 311 ms，校验 0x0171，CAN 总线 229 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。记录 bfy15：样本 76 条，阈值 65%，超时 93 ms，校验 0x02EA，CAN 总线 175 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。记录 bfy15：样本 81 条，阈值 83%，超时 420 ms，校验 0x0F82，ADC 总线 165 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。记录 bfy15：样本 82 条，阈值 73%，超时 110 ms，校验 0x0DFC，GPIO 总线 11 MHz，主题 Flaky 测试治理：临时目录，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hizgpy）
 
-样例 fgnp30：掩码 0xF708；电压 3.6 V；电流 760 mA；超时 582 ms。 记录 fgnp30：超时 480 ms、总线 GPIO、功率 872 mW、电流 623 mA。 记录 fgnp30：电流 98 mA、时钟 48 MHz、阈值 65 %、功率 749 mW。 样例 fgnp30：阈值 60 %，步长 10 B，时钟 56 MHz，偏移 0x9E49，电流 418 mA，重试 6 轮。 提醒 fgnp30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：临时目录」记录不符以官方最新页面为准。 核对 fgnp30：记录 D06-new-084 的主题为「Flaky 测试治理：临时目录」，命令 pytest -q --count=20 -p no:randomly 的退出码与原始输出需一并归档。
+样例 fgnp30：掩码 0xF708；电压 3.6 V；电流 760 mA；超时 582 ms。记录 fgnp30：超时 480 ms、总线 GPIO、功率 872 mW、电流 623 mA。记录 fgnp30：电流 98 mA、时钟 48 MHz、阈值 65 %、功率 749 mW。样例 fgnp30：阈值 60 %，步长 10 B，时钟 56 MHz，偏移 0x9E49，电流 418 mA，重试 6 轮。提醒 fgnp30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：临时目录」记录不符以官方最新页面为准。核对 fgnp30：记录 D06-new-084 的主题为「Flaky 测试治理：临时目录」，命令 pytest -q --count=20 -p no:randomly 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理：端口冲突的随机、时间、端口、顺序与资源隔离](./r06-083-d06-flaky-port-collision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理：网络竞态的随机、时间、端口、顺序与资源隔离](./r06-085-d06-flaky-network-race.md)

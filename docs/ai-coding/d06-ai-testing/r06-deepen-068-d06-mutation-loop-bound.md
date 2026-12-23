@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·循环边界 的 AI 生成测试审查与失败修复——覆盖率作弊"
-description: "覆盖率与盲区治理·循环边界 的测试审查与失败修复（覆盖率作弊）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·循环边界的 AI 生成测试审查与失败修复——覆盖率作弊"
+description: "覆盖率与盲区治理·循环边界的测试审查与失败修复（覆盖率作弊）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-068-d06-mutation-loop-bound.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "coverage run -m pytest && coverage report -m"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·循环边界 的 AI 生成测试审查与失败修复——覆盖率作弊
+# 覆盖率与盲区治理·循环边界的 AI 生成测试审查与失败修复——覆盖率作弊
 
-复核 ulot23：偏移 0xAA4D；功率 654 mW；电压 2.5 V；总线 UART；接口 PWM。 基线 ulot23：总线 CAN；频率 687 kHz；重试 5 轮；电流 651 mA；主题 覆盖率与盲区治理·循环边界 的测试审查与失败修复覆盖率作弊。 口径 ulot23：步长 9 KB；电流 178 mA；样本 73 条；阈值 65 %；重试 5 次；时钟 41 MHz。
+复核 ulot23：偏移 0xAA4D；功率 654 mW；电压 2.5 V；总线 UART；接口 PWM。基线 ulot23：总线 CAN；频率 687 kHz；重试 5 轮；电流 651 mA；主题覆盖率与盲区治理·循环边界的测试审查与失败修复覆盖率作弊。口径 ulot23：步长 9 KB；电流 178 mA；样本 73 条；阈值 65 %；重试 5 次；时钟 41 MHz。
 
 ## 适用范围与核验口径（lcuofj）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ulot23：偏移 0xAA4D；阈值 68 %；校验 0xDDF5；总线 I2C；电流 239 mA；超时 551 ms。 基线 ulot23：步长 60 B，超时 135 ms，功率 388 mW，掩码 0xB45B，偏移 0x35DF。 验收 ulot23：电流 199 mA、重试 6 轮、样本 118 组、阈值 93 %、步长 51 KB。
+核对 ulot23：偏移 0xAA4D；阈值 68 %；校验 0xDDF5；总线 I2C；电流 239 mA；超时 551 ms。基线 ulot23：步长 60 B，超时 135 ms，功率 388 mW，掩码 0xB45B，偏移 0x35DF。验收 ulot23：电流 199 mA、重试 6 轮、样本 118 组、阈值 93 %、步长 51 KB。
 
 ## 核心要点（8 条）（lcuofj）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-068） |
 | `pytest -q -k loop_bound --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-068） |
 
-复核 ulot23：时钟 76 MHz、温度 63 °C、电流 447 mA、步长 47 B。 核对 ulot23：时钟 167 MHz；电流 837 mA；频率 729 kHz；掩码 0xB45B。 记录 ulot23：重试 2 轮；超时 301 ms；阈值 89 %；时钟 173 MHz。
+复核 ulot23：时钟 76 MHz、温度 63 °C、电流 447 mA、步长 47 B。核对 ulot23：时钟 167 MHz；电流 837 mA；频率 729 kHz；掩码 0xB45B。记录 ulot23：重试 2 轮；超时 301 ms；阈值 89 %；时钟 173 MHz。
 
 ```python
 # AI 生成测试审查与修复（循环边界，问题：覆盖率作弊）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-068"
 
 ## 可核验事实清单（10 条）（lcuofj）
 
-- **事实 1：** 记录 D06-deepen-068：循环边界 使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0860 / 212 ms / 2.4 V / ADC / E0196 / 核验日期：2026-12-17）（D06-deepen-068）
+- **事实 1：** 记录 D06-deepen-068：循环边界使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0860 / 212 ms / 2.4 V / ADC / E0196 / 核验日期：2026-12-17）（D06-deepen-068）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「循环边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x051E / 225 ms / 2.5 V / CAN / E0199 / 核验日期：2026-12-17）（D06-deepen-068）
 - **事实 3：** 失败模式：AI 生成测试出现「覆盖率作弊」：总覆盖率 82% 但本次新增分支一行未测（0x0495 / 238 ms / 2.6 V / ADC / E0202 / 核验日期：2026-12-17）（D06-deepen-068）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0252 / 11 ms / 2.7 V / UART / E0205 / 核验日期：2026-12-17）（D06-deepen-068）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-068"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080BC / 80 MHz / 198 ms / 3.1 V / 69% / 252 KB / R06-D06 / E0704 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080BC / 80 MHz / 198 ms / 3.1 V / 69% / 252 KB / E0704 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lcuofj）
 
-配置 ulot23：总线 ADC；阈值 59 %；电压 2.6 V；样本 39 组。 配置 ulot23：电压 2.1 V、电流 279 mA、掩码 0x34A1、样本 55 份、功率 838 mW。 样例 ulot23：样本 28 份，接口 CAN，阈值 70 %，总线 GPIO，校验 0x822E，偏移 0x3D6A；命令 coverage run -m pytest && coverage report -m。
+配置 ulot23：总线 ADC；阈值 59 %；电压 2.6 V；样本 39 组。配置 ulot23：电压 2.1 V、电流 279 mA、掩码 0x34A1、样本 55 份、功率 838 mW。样例 ulot23：样本 28 份，接口 CAN，阈值 70 %，总线 GPIO，校验 0x822E，偏移 0x3D6A；命令 coverage run -m pytest && coverage report -m。
 
-基线 ulot23：偏移 0xAA4D；重试 7 轮；步长 39 KB；电压 2.1 V；温度 49 °C；超时 426 ms。 验收 ulot23：步长 17 KB、阈值 80 %、时钟 188 MHz、接口 CAN、频率 429 kHz、校验 0x76F4。 跟踪 ulot23：超时 475 ms、重试 7 轮、电流 503 mA、温度 72 °C。
+基线 ulot23：偏移 0xAA4D；重试 7 轮；步长 39 KB；电压 2.1 V；温度 49 °C；超时 426 ms。验收 ulot23：步长 17 KB、阈值 80 %、时钟 188 MHz、接口 CAN、频率 429 kHz、校验 0x76F4。跟踪 ulot23：超时 475 ms、重试 7 轮、电流 503 mA、温度 72 °C。
 
-配置 ulot23：偏移 0xAA4D，电流 129 mA，功率 213 mW，电压 2.8 V，总线 UART。 跟踪 ulot23：时钟 69 MHz；掩码 0x9D73；电压 3.3 V；电流 780 mA；阈值 74 %；功率 676 mW。 基线 ulot23：总线 UART；偏移 0xE698；阈值 77 %；频率 84 kHz。 核对 ulot23：超时 576 ms；阈值 80 %；总线 PWM；功率 287 mW。 核对 ulot23：步长 49 B，温度 85 °C，接口 UART，掩码 0xB45B。
+配置 ulot23：偏移 0xAA4D，电流 129 mA，功率 213 mW，电压 2.8 V，总线 UART。跟踪 ulot23：时钟 69 MHz；掩码 0x9D73；电压 3.3 V；电流 780 mA；阈值 74 %；功率 676 mW。基线 ulot23：总线 UART；偏移 0xE698；阈值 77 %；频率 84 kHz。核对 ulot23：超时 576 ms；阈值 80 %；总线 PWM；功率 287 mW。核对 ulot23：步长 49 B，温度 85 °C，接口 UART，掩码 0xB45B。
 
 ## 关联阅读（lcuofj）
 
-- R06 基础页：[r06-068-d06-mutation-loop-bound.md](r06-068-d06-mutation-loop-bound.md)
-- 同模块 R06 关联页（D06-new-001）：[r06-001-d06-unit-ring-buffer.md](r06-001-d06-unit-ring-buffer.md)
+- 基础页：[r06-068-d06-mutation-loop-bound.md](r06-068-d06-mutation-loop-bound.md)
+- 同模块关联页（D06-new-001）：[r06-001-d06-unit-ring-buffer.md](r06-001-d06-unit-ring-buffer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lcuofj）
 
-对照 ulot23：电流 511 mA；功率 78 mW；校验 0xDDF5；掩码 0xB45B；阈值 66 %；电压 2.5 V。 基线 ulot23：功率 244 mW；样本 22 组；电压 3.3 V；偏移 0xD3E9；时钟 94 MHz；频率 412 kHz。 复核 ulot23：超时 521 ms；电流 132 mA；重试 4 次；频率 642 kHz。 复核 ulot23：时钟 177 MHz；频率 419 kHz；偏移 0x3E57；接口 UART；总线 I2C；校验 0x76F4。 提醒 ulot23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·循环边界 的测试审查与失败修复覆盖率作弊」记录不符以官方最新页面为准。 核对 ulot23：记录 D06-deepen-068 的主题为「覆盖率与盲区治理·循环边界 的测试审查与失败修复覆盖率作弊」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
+对照 ulot23：电流 511 mA；功率 78 mW；校验 0xDDF5；掩码 0xB45B；阈值 66 %；电压 2.5 V。基线 ulot23：功率 244 mW；样本 22 组；电压 3.3 V；偏移 0xD3E9；时钟 94 MHz；频率 412 kHz。复核 ulot23：超时 521 ms；电流 132 mA；重试 4 次；频率 642 kHz。复核 ulot23：时钟 177 MHz；频率 419 kHz；偏移 0x3E57；接口 UART；总线 I2C；校验 0x76F4。提醒 ulot23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·循环边界的测试审查与失败修复覆盖率作弊」记录不符以官方最新页面为准。核对 ulot23：记录 D06-deepen-068 的主题为「覆盖率与盲区治理·循环边界的测试审查与失败修复覆盖率作弊」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·关键调用删除的 AI 生成测试审查与失败修复——死代码掩盖](./r06-deepen-067-d06-mutation-call-delete.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·赋值目标互换的 AI 生成测试审查与失败修复——生成代码污染](./r06-deepen-069-d06-mutation-assignment-swap.md)

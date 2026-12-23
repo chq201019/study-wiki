@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 工具链命令速查表：DDL/Device Pack（MSP430G2553 / F5529 / F6736 / FR5969 · R01-003）"
-description: "MSP430 工具与低功耗 工具链命令速查表：DDL/Device Pack；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗工具链命令速查表：DDL/Device Pack（MSP430G2553 / F5529 / F6736 / FR5969）"
+description: "MSP430 工具与低功耗工具链命令速查表：DDL/Device Pack；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP430G2553 / F5529 / F6736 / FR5969 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "MSP430 工具与低功耗 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 工具链命令速查表：DDL/Device Pack（MSP430G2553 / F5529 / F6736 / FR5969 · R01-003）
+# MSP430 工具与低功耗工具链命令速查表：DDL/Device Pack（MSP430G2553 / F5529 / F6736 / FR5969）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ minicom -D /dev/ttyACM0 -b 9600
 
 ## 使用与核验建议
 
-把本表当作 MSP430 工具与低功耗 的「DDL/Device Pack」检查单：硬件上先查 MSP430G2553 / F5529 / F6736 / FR5969 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作 MSP430 工具与低功耗的「DDL/Device Pack」检查单：硬件上先查 MSP430G2553 / F5529 / F6736 / FR5969 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：器件头文件/链接脚本/启动文件；查 GCC 支持的 -mmcu 名称。
 - 边界条件：需设置 MSP430_GCC_INCLUDE_DIR/器件头文件；-mmcu 与器件匹配。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ minicom -D /dev/ttyACM0 -b 9600
 - TI MSP430 Hardware Tools User's Guide SLAU278AF
 - TI MSP430x2xx / F5xx / FR58xx User's Guides（SLAU144J / SLAU208Q / SLAU367P）
 - TI MSP430-GCC 9.3.1.11 & mspdebug 0.25 Documentation
-- MSP430 工具与低功耗 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- MSP430 工具与低功耗官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ minicom -D /dev/ttyACM0 -b 9600
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-msp430-tools-toolchain-005](./r01-msp430-tools-toolchain-005.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗工具链命令速查表：GDB 调试（MSP-EXP430G2ET / F](./r01-msp430-tools-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗工具链命令速查表：mspdebug 烧录（MSP-EXP430G2E](./r01-msp430-tools-toolchain-004.md)

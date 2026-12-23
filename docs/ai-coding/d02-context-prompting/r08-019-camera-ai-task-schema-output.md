@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：摄像头与边缘 AI 任务书的结构化输出与验收"
-description: "摄像头与边缘 AI 任务书 · 结构化输出与验收：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "camera-ai-task", "schema-output"]
+title: " 提示工程：摄像头与边缘 AI 任务书的结构化输出与验收"
+description: "摄像头与边缘 AI 任务书 · 结构化输出与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "camera-ai-task", "schema-output"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：摄像头与边缘 AI 任务书的结构化输出与验收
+# 提示工程：摄像头与边缘 AI 任务书的结构化输出与验收
 
-在错误路径步骤中，记录 tgyh87 先固定 频率分频 104 / 帧率 31 fps；漏报率 6 % | 偏移 0x072A；耗时 36 ms 再登记 任务书五件套。 归档 tgyh87 在配置默认值审查中记录 帧率 17 fps；误报率 1 % | 线程 S16_LE，掩码 0x6049，且温度 94 °C，同时校验 0x9260。 核对 D02-N019 tgyh87 的 输入边界 结论：电流 1632 mA；采样率 128 Hz、行号 660 L，且温度 32 °C；漏报率 1 %，同时掩码 0x37A7。
+在错误路径步骤中，记录 tgyh87 先固定频率分频 104 / 帧率 31 fps；漏报率 6 % | 偏移 0x072A；耗时 36 ms 再登记任务书五件套。归档 tgyh87 在配置默认值审查中记录帧率 17 fps；误报率 1 % | 线程 S16_LE，掩码 0x6049，且温度 94 °C，同时校验 0x9260。核对 D02-N019 tgyh87 的输入边界结论：电流 1632 mA；采样率 128 Hz、行号 660 L，且温度 32 °C；漏报率 1 %，同时掩码 0x37A7。
 
 ## 适用范围与核验口径（tgyh87）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D02-N019 的条目时，tgyh87 与 任务书五件套 交叉验证 端口 :3000 | 电流 725 mA，重试 6 次，种子 97675；覆盖率 65 %，功率 553 mW；并电压 33.8 V。 演练 tgyh87 对 兼容接口 设置阈值并记录 阈值 88 %；并误差 126 ppm；依赖 15 项；频率 164 kHz。 复核 tgyh87 把「摄像头与边缘 AI 任务书 · 结构化输出与验收」的输出格式拆为可复算项，其中 电压 8.1 V；另校验 0xD1B9，且频率 109 MHz，芯片 ATmega328P 16 MHz / 用例 75 条。
+复核 D02-N019 的条目时，tgyh87 与任务书五件套交叉验证端口 :3000 | 电流 725 mA，重试 6 次，种子 97675；覆盖率 65 %，功率 553 mW；并电压 33.8 V。演练 tgyh87 对兼容接口设置阈值并记录阈值 88 %；并误差 126 ppm；依赖 15 项；频率 164 kHz。复核 tgyh87 把「摄像头与边缘 AI 任务书 · 结构化输出与验收」的输出格式拆为可复算项，其中电压 8.1 V；另校验 0xD1B9，且频率 109 MHz，芯片 ATmega328P 16 MHz / 用例 75 条。
 
 ## 核心要点（8 条）（tgyh87）
 
@@ -42,7 +41,7 @@ sources:
 7. 【摄像头与边缘 AI 任务书 · 结构化输出与验收】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N019）（CSI / 138 ms / 0x0718 / E0216 / 核验日期：2026-12-17）（D02-N019）
 8. 【摄像头与边缘 AI 任务书 · 结构化输出与验收】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N019）（CAN / 145 ms / 0x09FE / E0221 / 核验日期：2026-12-17）（D02-N019）
 9. 【摄像头与边缘 AI 任务书 · 结构化输出与验收】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N019）（SPI / 152 ms / 0x035C / E0226 / 核验日期：2026-12-17）（D02-N019）
-10. 【摄像头与边缘 AI 任务书 · 结构化输出与验收】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N019）（USB / 159 ms / 0x036B / E0231 / 核验日期：2026-12-17）（D02-N019）
+10. 【摄像头与边缘 AI 任务书 · 结构化输出与验收】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N019）（USB / 159 ms / 0x036B / E0231 / 核验日期：2026-12-17）（D02-N019）
 
 ## 实战命令与代码（tgyh87）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N019） |
 | `promptfoo eval -c eval_camera-ai-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N019） |
 
-对照 tgyh87 围绕 证据归档 与 JSON Schema 核对：超时 929 ms，同时耗时 635 ms；并误差 184 ppm | 帧率 107 fps，同时版本 v7.1.1 / 线程 float32，同时误报率 7 %。 留档 tgyh87 把「摄像头与边缘 AI 任务书 · 结构化输出与验收」的张量量化拆为可复算项，其中 队列 46 条，缓冲 349 byte；并频率分频 9；并电压 16.9 V，且用例 28 条。 示例 tgyh87 对 显示时序 设置阈值并记录 帧率 35 fps，分辨率 x480，重试 5 次 / 并发 14 任务。
+对照 tgyh87 围绕证据归档与 JSON Schema 核对：超时 929 ms，同时耗时 635 ms；并误差 184 ppm | 帧率 107 fps，同时版本 v7.1.1 / 线程 float32，同时误报率 7 %。留档 tgyh87 把「摄像头与边缘 AI 任务书 · 结构化输出与验收」的张量量化拆为可复算项，其中队列 46 条，缓冲 349 byte；并频率分频 9；并电压 16.9 V，且用例 28 条。示例 tgyh87 对显示时序设置阈值并记录帧率 35 fps，分辨率 x480，重试 5 次 / 并发 14 任务。
 
 ```markdown
-# R08 任务书：摄像头与边缘 AI 任务书 · 结构化输出与验收（D02-N019）
+#  任务书：摄像头与边缘 AI 任务书 · 结构化输出与验收（D02-N019）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 摄像头与边缘 AI 任务书 · 结构化输出与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/camera_ai_task_schema_output.py 与 tests/test_camera_ai_task_schema_output.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 65% / 217 KB / 48 kHz / 16 bit / R08-D02 / E0665 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 65% / 217 KB / 48 kHz / 16 bit / E0665 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tgyh87）
 
-口径 tgyh87 对「摄像头与边缘 AI 任务书 · 结构化输出与验收」做 输出格式 抽检：耗时 192 ms，缓冲 336 byte；样本 758 批；分辨率 x320，电流 1368 mA，频率分频 50。 登记 tgyh87 检查时采样 种子 25332，端口 :8080，总线 ADC；频率分频 7，同时掩码 0x3E3F；并分辨率 x640，关联项 输出格式。 围绕 并发共享状态 与 输出字段，落地 tgyh87 留档 端口 spidev0.0，同时步长 130 byte，帧率 52 fps，缓冲 254 byte；偏移 0x0C14。
+口径 tgyh87 对「摄像头与边缘 AI 任务书 · 结构化输出与验收」做输出格式抽检：耗时 192 ms，缓冲 336 byte；样本 758 批；分辨率 x320，电流 1368 mA，频率分频 50。登记 tgyh87 检查时采样种子 25332，端口 :8080，总线 ADC；频率分频 7，同时掩码 0x3E3F；并分辨率 x640，关联项输出格式。围绕并发共享状态与输出字段，落地 tgyh87 留档端口 spidev0.0，同时步长 130 byte，帧率 52 fps，缓冲 254 byte；偏移 0x0C14。
 
-以 D02-N019 tgyh87 为基线，JSON Schema 需满足 深度 9 层；队列 4 条；电流 1008 mA，且用例 59 条。 口径 tgyh87 提示：「摄像头与边缘 AI 任务书 · 结构化输出与验收」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N019）。 标注 tgyh87 记录 采样率 结果：偏移 0x0AD7 / 重试 1 次 | 深度 9 级，行号 820 L。
+以 D02-N019 tgyh87 为基线，JSON Schema 需满足深度 9 层；队列 4 条；电流 1008 mA，且用例 59 条。口径 tgyh87 提示：「摄像头与边缘 AI 任务书 · 结构化输出与验收」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N019）。标注 tgyh87 记录采样率结果：偏移 0x0AD7 / 重试 1 次 | 深度 9 级，行号 820 L。
 
-抽查 tgyh87 锁定 种子 41695、掩码 0xEF26，且芯片 MSP430F5529；覆盖率 95 %；并频率分频 101 并回写 证据归档。 记录 tgyh87 记录 配置默认值 结果：频率分频 39 / 超时 1664 ms，同时步长 2814 B、深度 3 级；并发 15 通道。
+抽查 tgyh87 锁定种子 41695、掩码 0xEF26，且芯片 MSP430F5529；覆盖率 95 %；并频率分频 101 并回写证据归档。记录 tgyh87 记录配置默认值结果：频率分频 39 / 超时 1664 ms，同时步长 2814 B、深度 3 级；并发 15 通道。
 
 - 主题「摄像头与边缘 AI 任务书 · 结构化输出与验收」属于上下文与提示工程模块，记录号 D02-N019，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 9 条（D02-N019 / 样本 106 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 9 条、阈值 70% 与超时 1000 ms，所有数字仅用于复算基线（D02-N019 / 样本 123 / 阈值 83% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（tgyh87）
 
-- R08 配套深化页：[r08-deepen-019-camera-ai-task-schema-output.md](r08-deepen-019-camera-ai-task-schema-output.md)
-- 同模块 R08 关联页（D02-N025）：[r08-025-test-net-task-injection-gate.md](r08-025-test-net-task-injection-gate.md)
+- 配套深化页：[r08-deepen-019-camera-ai-task-schema-output.md](r08-deepen-019-camera-ai-task-schema-output.md)
+- 同模块关联页（D02-N025）：[r08-025-test-net-task-injection-gate.md](r08-025-test-net-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tgyh87）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：摄像头与边缘 AI 任务书的Few-shot 与反例](./r08-018-camera-ai-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：摄像头与边缘 AI 任务书的注入隔离与证据门禁](./r08-020-camera-ai-task-injection-gate.md)

@@ -1,15 +1,13 @@
 ---
-title: "ATmega2560 引脚映射速查表：下载与调试接口（ATmega2560）（ATmega2560 (Arduino Mega 2560 R3) · R01-007）"
-description: "ATmega2560 引脚映射速查表：下载与调试接口（ATmega2560）；适用 ATmega2560 (Arduino Mega 2560 R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega2560 引脚映射速查表：下载与调试接口（ATmega2560）（ATmega2560 (Arduino Mega 2560 R3)）"
+description: "ATmega2560 引脚映射速查表：下载与调试接口（ATmega2560）；适用 ATmega2560 (Arduino Mega 2560 R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / ATmega2560 (Arduino Mega 2560 R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega2560 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega2560 引脚映射速查表：下载与调试接口（ATmega2560）（ATmega2560 (Arduino Mega 2560 R3) · R01-007）
+# ATmega2560 引脚映射速查表：下载与调试接口（ATmega2560）（ATmega2560 (Arduino Mega 2560 R3)）
 
-> **适用型号/版本**：ATmega2560（代表型号：ATmega2560 (Arduino Mega 2560 R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega2560（代表型号：ATmega2560 (Arduino Mega 2560 R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega2560 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega2560 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega2560-pinout-006](./r01-atmega2560-pinout-006.md)
+
+---
+
+**上一篇**：[ATmega2560 引脚映射速查表：A0–A7 (PF0–PF7)（Arduino Mega](./r01-atmega2560-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 引脚映射速查表：D14–D19 (PJ0–PJ5)（ATmega2560](./r01-atmega2560-pinout-008.md)

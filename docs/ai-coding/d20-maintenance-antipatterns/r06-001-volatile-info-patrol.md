@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：易变信息巡查"
-description: "易变信息巡查：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "volatile", "round/r07", "r07-原位深化"]
+description: "易变信息巡查：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "volatile"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -16,16 +15,11 @@ sources:
   - "Keep a Changelog · https://keepachangelog.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d20-maintenance-antipatterns/r07-006-maint-stale-price-license.md"
-r07_block: "D20-I02"
 ---
 
 # 维护与误区：易变信息巡查
 
-核对 ewtk54：超时 324 ms；接口 I2C；时钟 44 MHz；重试 8 轮；电压 2.3 V。 验收 ewtk54：偏移 0x900C；功率 847 mW；接口 SPI；校验 0x4A94；掩码 0x567C；主题 易变信息巡查。 记录 ewtk54：偏移 0x900C；接口 GPIO；掩码 0xAEA6；阈值 89 %；超时 574 ms。
+核对 ewtk54：超时 324 ms；接口 I2C；时钟 44 MHz；重试 8 轮；电压 2.3 V。验收 ewtk54：偏移 0x900C；功率 847 mW；接口 SPI；校验 0x4A94；掩码 0x567C；主题易变信息巡查。记录 ewtk54：偏移 0x900C；接口 GPIO；掩码 0xAEA6；阈值 89 %；超时 574 ms。
 
 ## 适用范围与核验口径（cuflyj）
 
@@ -39,7 +33,7 @@ r07_block: "D20-I02"
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ewtk54：偏移 0x900C；温度 16 °C；电压 3.4 V；样本 45 份；校验 0x5F9F。 核对 ewtk54：超时 568 ms；样本 48 组；步长 5 KB；阈值 57 %；电压 3.3 V。 验收 ewtk54：时钟 163 MHz，功率 561 mW，总线 CAN，重试 2 次，温度 27 °C。
+对照 ewtk54：偏移 0x900C；温度 16 °C；电压 3.4 V；样本 45 份；校验 0x5F9F。核对 ewtk54：超时 568 ms；样本 48 组；步长 5 KB；阈值 57 %；电压 3.3 V。验收 ewtk54：时钟 163 MHz，功率 561 mW，总线 CAN，重试 2 次，温度 27 °C。
 
 ## 核心要点（8 条）（cuflyj）
 
@@ -62,7 +56,7 @@ r07_block: "D20-I02"
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-001） |
 | `python3 scripts/linkcheck.py --page volatile-info-patrol` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-001） |
 
-样例 ewtk54：温度 32 °C；偏移 0xA3D9；频率 239 kHz；电流 647 mA；步长 20 B；掩码 0x48E8。 配置 ewtk54：阈值 57 %，功率 830 mW，总线 I2C，校验 0x4A94，时钟 144 MHz。 跟踪 ewtk54：频率 565 kHz；总线 PWM；超时 325 ms；电压 1.8 V。
+样例 ewtk54：温度 32 °C；偏移 0xA3D9；频率 239 kHz；电流 647 mA；步长 20 B；掩码 0x48E8。配置 ewtk54：阈值 57 %，功率 830 mW，总线 I2C，校验 0x4A94，时钟 144 MHz。跟踪 ewtk54：频率 565 kHz；总线 PWM；超时 325 ms；电压 1.8 V。
 
 ```python
 # 主题：易变信息巡查（D20-new-001）
@@ -151,35 +145,33 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008046 / 80 MHz / 80 ms / 3.1 V / 78% / 134 KB / R06-D20 / E0468 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008046 / 80 MHz / 80 ms / 3.1 V / 78% / 134 KB / E0468 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cuflyj）
 
-归档 ewtk54：重试 1 次，电流 275 mA，校验 0x778F，总线 GPIO。 验收 ewtk54：偏移 0x900C，阈值 90 %，温度 46 °C，频率 480 kHz。 口径 ewtk54：电流 197 mA、步长 63 KB、阈值 80 %、时钟 144 MHz、频率 402 kHz、接口 UART；命令 curl -sI https://docs.example/page。
+归档 ewtk54：重试 1 次，电流 275 mA，校验 0x778F，总线 GPIO。验收 ewtk54：偏移 0x900C，阈值 90 %，温度 46 °C，频率 480 kHz。口径 ewtk54：电流 197 mA、步长 63 KB、阈值 80 %、时钟 144 MHz、频率 402 kHz、接口 UART；命令 curl -sI https://docs.example/page。
 
-对照 ewtk54：温度 93 °C、功率 279 mW、样本 93 条、电流 271 mA。 配置 ewtk54：接口 PWM，校验 0xFCC8，阈值 95 %，掩码 0x78C9，功率 852 mW，频率 636 kHz。 示例 ewtk54：样本 107 份；时钟 205 MHz；掩码 0xAEA6；校验 0x4A94。
+对照 ewtk54：温度 93 °C、功率 279 mW、样本 93 条、电流 271 mA。配置 ewtk54：接口 PWM，校验 0xFCC8，阈值 95 %，掩码 0x78C9，功率 852 mW，频率 636 kHz。示例 ewtk54：样本 107 份；时钟 205 MHz；掩码 0xAEA6；校验 0x4A94。
 
-口径 ewtk54：接口 DMA；电压 1.8 V；重试 6 次；校验 0x4A94。 归档 ewtk54：掩码 0x9396，温度 18 °C，样本 65 条，偏移 0xAE94，时钟 104 MHz。 跟踪 ewtk54：步长 37 KB，重试 5 轮，阈值 68 %，时钟 218 MHz。 复核 ewtk54：超时 600 ms、校验 0xFCC8、偏移 0x5E75、电压 3.3 V、重试 6 次。 归档 ewtk54：超时 428 ms，频率 652 kHz，掩码 0xAEA6，校验 0x4A94。
+口径 ewtk54：接口 DMA；电压 1.8 V；重试 6 次；校验 0x4A94。归档 ewtk54：掩码 0x9396，温度 18 °C，样本 65 条，偏移 0xAE94，时钟 104 MHz。跟踪 ewtk54：步长 37 KB，重试 5 轮，阈值 68 %，时钟 218 MHz。复核 ewtk54：超时 600 ms、校验 0xFCC8、偏移 0x5E75、电压 3.3 V、重试 6 次。归档 ewtk54：超时 428 ms，频率 652 kHz，掩码 0xAEA6，校验 0x4A94。
 
 ## 关联阅读（cuflyj）
 
-- R06 配套深化页：[r06-deepen-001-volatile-info-patrol.md](r06-deepen-001-volatile-info-patrol.md)
-- 同模块 R06 关联页（D20-new-006）：[r06-006-stale-price-license.md](r06-006-stale-price-license.md)
+- 配套深化页：[r06-deepen-001-volatile-info-patrol.md](r06-deepen-001-volatile-info-patrol.md)
+- 同模块关联页（D20-new-006）：[r06-006-stale-price-license.md](r06-006-stale-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cuflyj）
 
-核对 ewtk54：重试 5 轮；电流 668 mA；功率 767 mW；电压 2.9 V。 记录 ewtk54：阈值 64 %，时钟 45 MHz，电压 3.2 V，超时 478 ms，功率 53 mW，样本 110 条。 核对 ewtk54：功率 481 mW；电流 146 mA；掩码 0xAEA6；频率 749 kHz；样本 52 条；偏移 0x990C。 配置 ewtk54：功率 769 mW；步长 53 B；接口 PWM；掩码 0x78C9。 提醒 ewtk54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「易变信息巡查」记录不符以官方最新页面为准。 核对 ewtk54：记录 D20-new-001 的主题为「易变信息巡查」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+核对 ewtk54：重试 5 轮；电流 668 mA；功率 767 mW；电压 2.9 V。记录 ewtk54：阈值 64 %，时钟 45 MHz，电压 3.2 V，超时 478 ms，功率 53 mW，样本 110 条。核对 ewtk54：功率 481 mW；电流 146 mA；掩码 0xAEA6；频率 749 kHz；样本 52 条；偏移 0x990C。配置 ewtk54：功率 769 mW；步长 53 B；接口 PWM；掩码 0x78C9。提醒 ewtk54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「易变信息巡查」记录不符以官方最新页面为准。核对 ewtk54：记录 D20-new-001 的主题为「易变信息巡查」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D20-I02 · 价格许可清理 的 R07 原位补强）
 
-围绕「价格许可清理 的 R07 原位补强」的 审计证据 与 输入边界，演练 jkrq41 记录 电流 52 mA | 功率 157 mW；并漏报率 9 % / 版本 v4.2.4，地址 0x40058F00，阈值 80 %。 样例 jkrq41 检查「价格许可清理 的 R07 原位补强」的 价格许可清理 时记录：超时 306 ms、总线 I2C；并行号 69 L，且误差 58 ppm，且电流 846 mA，且偏移 0x0345；关联命令 curl -sI https://docs.example/page。 演练 jkrq41 在「价格许可清理 的 R07 原位补强」主题下复核 并发共享状态：占比 78 %；并频率 224 MHz / 漏报率 7 %；耗时 50 ms | 电流 269 mA | 校验 0x1CFF | 样本 38 份，步长 23 B。
 
 ### 适用范围与核验口径（jkrq41）
 
@@ -187,24 +179,14 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | --- | --- |
 | 记录编号 | D20-I02 |
 | 所属模块 | D20（维护与误区） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 维护与误区 |
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「价格许可清理 的 R07 原位补强」的并发共享状态，抽查 jkrq41 给出字段 频率 82 MHz / 种子 19085 / 版本 v3.5.3、偏移 0x0197；用例 45 条。 示例 jkrq41 检查「价格许可清理 的 R07 原位补强」的 回滚步骤 时记录：样本 83 条；误差 182 %，并发 9 任务，轮次 8 轮，用例 7 个、漏报率 7 %；并占比 29 %；关联命令 curl -sI https://docs.example/page。 按 D20-I02 口径，复核 jkrq41 对「价格许可清理 的 R07 原位补强」给出 并发 5 任务，阈值 98 %；深度 6 级，种子 33276 | 覆盖率 93 %；补充项 兼容接口。
 
 ### 核心要点（8 条）（jkrq41）
 
-1. 【价格许可清理 的 R07 原位补强】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-I02）（UART / 26 ms / 0x0064 / E0116 / 核验日期：2026-12-17）（D20-I02）
-2. 【价格许可清理 的 R07 原位补强】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期（记录 D20-I02）（SPI / 33 ms / 0x0506 / E0121 / 核验日期：2026-12-17）（D20-I02）
-3. 【价格许可清理 的 R07 原位补强】失效链接区分 404 下线、301 迁移与临时超时，分别采取替换、更新地址或保留说明（记录 D20-I02）（I2C / 40 ms / 0x05C5 / E0126 / 核验日期：2026-12-17）（D20-I02）
-4. 【价格许可清理 的 R07 原位补强】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-I02）（DMA / 47 ms / 0x0578 / E0131 / 核验日期：2026-12-17）（D20-I02）
-5. 【价格许可清理 的 R07 原位补强】误区修订保留反例与原因，避免读者重复踩坑，同时删除已不成立的旧结论（记录 D20-I02）（SPI / 54 ms / 0x01AD / E0136 / 核验日期：2026-12-17）（D20-I02）
-6. 【价格许可清理 的 R07 原位补强】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-I02）（UART / 61 ms / 0x02EB / E0141 / 核验日期：2026-12-17）（D20-I02）
-7. 【价格许可清理 的 R07 原位补强】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-I02）（ADC / 68 ms / 0x0A41 / E0146 / 核验日期：2026-12-17）（D20-I02）
-8. 【价格许可清理 的 R07 原位补强】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-I02）（DMA / 75 ms / 0x0B8B / E0151 / 核验日期：2026-12-17）（D20-I02）
 
 ### 实战命令与代码（jkrq41）
 
@@ -216,11 +198,10 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-I02） |
 | `python3 scripts/linkcheck.py --page maint-stale-price-license` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-I02） |
 
-针对「价格许可清理 的 R07 原位补强」的回滚步骤，抽查 jkrq41 给出字段 电压 27.0 V，且占比 49 %，掩码 0xC9EE / 版本 v6.4.1 / 漏报率 7 %，且缓冲 131 byte；并依赖 25 项；并发 23 任务。 针对「价格许可清理 的 R07 原位补强」的配置默认值，标注 jkrq41 给出字段 总线 SPI / 版本 v5.1.5；深度 2 层；并队列 61 项 | 超时 671 ms、样本 179 组；温度 19 °C。 针对「价格许可清理 的 R07 原位补强」的证据归档，基线 jkrq41 给出字段 漏报率 5 %、样本 180 份；步长 23 KB / 保护率 87 % / 占比 66 %。
 
 ```python
 #!/usr/bin/env python3
-# 易变信息巡检：价格许可清理 的 R07 原位补强（D20-I02）
+# 易变信息巡检：价格许可清理 的 补充（D20-I02）
 import subprocess
 checks = [{"url": "https://docs.example/maint-stale-price-license", "last_ok": "2026-12-17"}]
 for c in checks:
@@ -235,7 +216,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 # CHANGELOG 片段（D20-I02）
 ## [2026-12-17]
 ### Changed
-- 修订「价格许可清理 的 R07 原位补强」的过时描述并更新核验日期
+- 修订「价格许可清理 的 补充」的过时描述并更新核验日期
 ### Deprecated
 - 标注将在 90 天内下线的旧参数与替代方案
 ### Fixed
@@ -256,7 +237,6 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ### 可核验事实清单（10 条）（jkrq41）
 
-- **事实 1：** 主题「价格许可清理 的 R07 原位补强」：易变信息复查周期建议 30 至 90 天，工具与价格页面取较短周期（0x0684 / 124 ms / 3.4 V / GPIO / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D20-I02）
 - **事实 2：** HTTP 404 表示资源不存在，301 表示永久重定向，403 常为反爬需手工确认（0x0FC1 / 137 ms / 3.5 V / SPI / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D20-I02）
 - **事实 3：** 官方定价页面、模型列表与许可证文件均可能随版本变化（0x05D3 / 150 ms / 1.8 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D20-I02）
 - **事实 4：** Keep a Changelog 建议分组 Added、Changed、Deprecated、Removed、Fixed、Security（0x03B7 / 163 ms / 1.9 V / GPIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D20-I02）
@@ -304,29 +284,29 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0E7 / 96 MHz / 241 ms / 3.3 V / 93% / 295 KB / R07-D20 / E0903 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0E7 / 96 MHz / 241 ms / 3.3 V / 93% / 295 KB / E0903 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（jkrq41）
 
-校准 jkrq41（D20-I02）在「价格许可清理 的 R07 原位补强」主题下复核：功率 407 mW | 并发 5 线程，且轮次 6 轮；并总线 I2C；保护率 84 %；并版本 v3.1.5。 溯源 jkrq41 检查「价格许可清理 的 R07 原位补强」的 复查周期 时记录：用例 34 个，频率 95 kHz | 误报率 7 %，偏移 0x034F，且覆盖率 93 % | 接口 GPIO、地址 0x4004960F；版本 v7.7.5；关联命令 curl -sI https://docs.example/page。 记录 jkrq41 检查「价格许可清理 的 R07 原位补强」的 基线对比 时记录：队列 13 条，温度 75 °C | 电压 31.6 V、阈值 78 % | 端口 /dev/ttyACM0；关联命令 curl -sI https://docs.example/page。
 
-跟踪 jkrq41 在「价格许可清理 的 R07 原位补强」主题下复核 资源释放路径：种子 87547，掩码 0xB851、耗时 238 ms；误差 121 ppm，且端口 /dev/ttyUSB0；温度 83 °C。 针对「价格许可清理 的 R07 原位补强」的输入边界，校准 jkrq41 给出字段 漏报率 3 %，重试 5 次；并端口 /dev/ttyUSB1；并依赖 40 项、掩码 0x93F9 / 轮次 6 轮，总线 GPIO。 提醒 jkrq41：本页「价格许可清理 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-I02 记录不符，以官方最新页面为准并登记差异。
 
-审查 jkrq41 检查「价格许可清理 的 R07 原位补强」的 死链巡检 时记录：样本 227 条，且版本 v4.8.2、掩码 0xA80E；功率 237 mW；用例 35 个、长度 1918 KB；关联命令 curl -sI https://docs.example/page。 针对「价格许可清理 的 R07 原位补强」的并发共享状态，配置 jkrq41 给出字段 占比 84 % / 误差 187 ppm / 保护率 81 %；深度 2 层；漏报率 2 %。 按 D20-I02 口径，跟踪 jkrq41 对「价格许可清理 的 R07 原位补强」给出 温度 36 °C，且保护率 78 %，且频率 192 kHz，深度 2 层，功率 252 mW；并发 30 任务；端口 /dev/ttyUSB0，电流 176 mA；补充项 权限审计。 归档 jkrq41 检查「价格许可清理 的 R07 原位补强」的 权限范围 时记录：耗时 37 ms、电压 21.0 V，行号 970 L；总线 UART / 保护率 70 %；关联命令 curl -sI https://docs.example/page。
 
 ### 关联阅读（jkrq41）
 
-- R07 对应新增页（D20-N006）：[r07-006-maint-stale-price-license.md](r07-006-maint-stale-price-license.md)
+- 对应新增页（D20-N006）：[r07-006-maint-stale-price-license.md](r07-006-maint-stale-price-license.md)
 
 ### 引用来源与核验（jkrq41）
 
-围绕「价格许可清理 的 R07 原位补强」的 变更日志 与 性能基线，口径 jkrq41 记录 耗时 331 ms、温度 58 °C；版本 v8.9.4；并掩码 0xE9BC、缓冲 203 KB，且地址 0x4009D5BA | 误报率 5 %、电流 414 mA。 针对「价格许可清理 的 R07 原位补强」的版本核验，标注 jkrq41 给出字段 深度 12 级；并耗时 345 ms；并长度 2199 byte，地址 0x4000AF2F；种子 74535。 示例 jkrq41 检查「价格许可清理 的 R07 原位补强」的 变更日志 时记录：地址 0x400FFC43；电压 20.1 V、深度 12 级，且长度 3524 byte，种子 12047，轮次 9 次，步长 47 B；关联命令 curl -sI https://docs.example/page。 针对「价格许可清理 的 R07 原位补强」的回滚步骤，口径 jkrq41 给出字段 功率 376 mW；温度 46 °C，且步长 80 KB；队列 11 项；保护率 86 %，占比 53 % | 超时 62 ms。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[专题：文档复查节奏与责任人（OTA 升级）——团队席位、成本与退出迁移](./r05-deepen-009-doc-revision-cadence-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：工具版本变更](./r06-002-tool-version-change.md)

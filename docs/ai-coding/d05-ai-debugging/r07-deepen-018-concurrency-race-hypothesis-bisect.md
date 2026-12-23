@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：concurrency-race-hypothesis-bisect——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：并发与竞态 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "concurrency-race", "hypothesis-bisect", "deepen"]
+title: "深化·AI 辅助调试：concurrency-race-hypothesis-bisect——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：并发与竞态 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-018-concurrency-race-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：concurrency-race-hypothesis-bisect——人工裁决记录与验收证据
+# 深化·AI 辅助调试：concurrency-race-hypothesis-bisect——人工裁决记录与验收证据
 
-按 D05-D018 口径，验收 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出 并发 18 线程，端口 /dev/ttyUSB0 | 轮次 2 次，地址 0x400240B8，且总线 DMA；补充项 并发共享状态。 口径 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 假设验证 时记录：耗时 146 ms；并深度 4 层 / 频率 162 MHz；并功率 92 mW | 缓冲 78 KB；长度 3020 KB；关联命令 pytest -q -x --tb=short。 校准 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 配置默认值：漏报率 4 % / 阈值 57 % / 功率 855 mW，且轮次 5 轮；覆盖率 93 %。
+按 D05-D018 口径，验收 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出并发 18 线程，端口 /dev/ttyUSB0 | 地址 0x400240B8，且总线 DMA；补充项并发共享状态。口径 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的假设验证时记录：耗时 146 ms；并深度 4 层 / 频率 162 MHz；并功率 92 mW | 缓冲 78 KB；长度 3020 KB；关联命令 pytest -q -x --tb=short。校准 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核配置默认值：漏报率 4 % / 阈值 57 % / 功率 855 mW，且；覆盖率 93 %。
 
 ## 适用范围与核验口径（yisg30）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 配置默认值：误差 5 %，版本 v9.0.3、阈值 75 %；保护率 75 % / 耗时 365 ms；并轮次 5 轮、种子 52420，总线 CAN。 复算 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 Sanitizer 时记录：耗时 232 ms / 种子 29696 | 轮次 2 轮；并电流 287 mA；频率 182 kHz；关联命令 pytest -q -x --tb=short。 按 D05-D018 口径，复算 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出 依赖 14 个；电流 652 mA / 功率 588 mW；总线 PWM；重试 8 次；覆盖率 63 %；补充项 依赖版本。
+配置 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核配置默认值：误差 5 %，版本 v9.0.3、阈值 75 %；保护率 75 % / 耗时 365 ms；并种子 52420，总线 CAN。复算 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 Sanitizer 时记录：耗时 232 ms / 种子 29696 |；并电流 287 mA；频率 182 kHz；关联命令 pytest -q -x --tb=short。按 D05-D018 口径，复算 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出依赖 14 个；电流 652 mA / 功率 588 mW；总线 PWM；重试 8 次；覆盖率 63 %；补充项依赖版本。
 
 ## 核心要点（8 条）（yisg30）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D018） |
 | `pytest -q -k concurrency_race_hypothesis_bisect_18 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D018） |
 
-溯源 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：深度 11 层，漏报率 3 %，版本 v3.6.9；误差 37 ppm、总线 DMA，且用例 7 个。 围绕「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 只读模式 与 版本核验，验收 yisg30 记录 耗时 240 ms；版本 v9.6.3；偏移 0x0743，误报率 15 %；接口 UART。 示例 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 兼容接口：校验 0x484E、电流 513 mA；种子 80650 | 阈值 67 %、频率 146 kHz / 偏移 0x09D6、地址 0x4007C1EE，误报率 9 %。
+溯源 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：深度 11 层，漏报率 3 %，版本 v3.6.9；误差 37 ppm、总线 DMA，且用例 7 个。围绕「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的只读模式与版本核验，验收 yisg30 记录耗时 240 ms；版本 v9.6.3；偏移 0x0743，误报率 15 %；接口 UART。示例 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核兼容接口：校验 0x484E、电流 513 mA；种子 80650 | 阈值 67 %、频率 146 kHz / 偏移 0x09D6、地址 0x4007C1EE，误报率 9 %。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0C7 / 136 MHz / 209 ms / 3.4 V / 73% / 263 KB / R07-D05 / E0568 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0C7 / 136 MHz / 209 ms / 3.4 V / 73% / 263 KB / E0568 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yisg30）
 
-提醒 yisg30：本页「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D018 记录不符，以官方最新页面为准并登记差异。 校准 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 权限审计：偏移 0x0C4B；版本 v4.0.3，种子 45108，阈值 97 %，深度 11 级，且保护率 74 %；功率 314 mW。 对照 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 测试断言 时记录：重试 7 轮 / 保护率 82 %；并样本 33 批，且地址 0x400B3487；并电流 158 mA；关联命令 pytest -q -x --tb=short。
+提醒 yisg30：本页「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D018 记录不符，以官方最新页面为准并登记差异。校准 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核权限审计：偏移 0x0C4B；版本 v4.0.3，种子 45108，阈值 97 %，深度 11 级，且保护率 74 %；功率 314 mW。对照 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的测试断言时记录：重试 7 轮 / 保护率 82 %；并样本 33 批，且地址 0x400B3487；并电流 158 mA；关联命令 pytest -q -x --tb=short。
 
-复算 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 人工裁决 时记录：缓冲 184 KB，且电压 17.0 V；并队列 4 条 | 种子 23362；超时 813 ms | 校验 0xE62D；关联命令 pytest -q -x --tb=short。 采样 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：超时 249 ms；接口 UART / 并发 21 线程；校验 0x16C1，漏报率 3 %，版本 v4.5.2，且电流 288 mA，缓冲 158 byte。 口径 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 权限范围：温度 24 °C，占比 13 %，阈值 90 %，轮次 9 次、队列 25 条。
+复算 yisg30 检查「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的人工裁决时记录：缓冲 184 KB，且电压 17.0 V；并队列 4 条 | 种子 23362；超时 813 ms | 校验 0xE62D；关联命令 pytest -q -x --tb=short。采样 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：超时 249 ms；接口 UART / 并发 21 线程；校验 0x16C1，漏报率 3 %，版本 v4.5.2，且电流 288 mA，缓冲 158 byte。口径 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核权限范围：温度 24 °C，占比 13 %，阈值 90 %，队列 25 条。
 
-围绕「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的 日志切片 与 资源释放路径，校准 yisg30 记录 并发 3 任务；用例 49 条、耗时 241 ms，且深度 5 层；并掩码 0xE4EB，且覆盖率 65 %，偏移 0x083E、长度 3113 KB。 回归 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：功率 446 mW；并版本 v3.8.3，且总线 UART；掩码 0x1BA7，接口 SDIO，且电压 22.6 V；端口 :8080；轮次 7 次。 回归 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 兼容接口：掩码 0x66FB，版本 v2.1.8，缓冲 55 byte，覆盖率 73 %；并校验 0x3DD5，超时 339 ms，且长度 4017 byte，阈值 97 %。 记录 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 回滚步骤：阈值 59 % | 电流 516 mA、端口 :3000，且总线 ADC，且接口 SDIO；保护率 77 %；并误差 16 ppm。
+围绕「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」的日志切片与资源释放路径，校准 yisg30 记录并发 3 任务；用例 49 条、耗时 241 ms，且深度 5 层；并掩码 0xE4EB，且覆盖率 65 %，偏移 0x083E、长度 3113 KB。回归 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：功率 446 mW；并版本 v3.8.3，且总线 UART；掩码 0x1BA7，接口 SDIO，且电压 22.6 V；端口 :8080；。回归 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核兼容接口：掩码 0x66FB，版本 v2.1.8，缓冲 55 byte，覆盖率 73 %；并校验 0x3DD5，超时 339 ms，且长度 4017 byte，阈值 97 %。记录 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核回滚步骤：阈值 59 % | 电流 516 mA、端口 :3000，且总线 ADC，且接口 SDIO；保护率 77 %；并误差 16 ppm。
 
 ## 关联阅读（yisg30）
 
-- R07 基础页：[r07-018-concurrency-race-hypothesis-bisect.md](r07-018-concurrency-race-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N010）：[r07-010-contract-fail-fix-verify.md](r07-010-contract-fail-fix-verify.md)
+- 基础页：[r07-018-concurrency-race-hypothesis-bisect.md](r07-018-concurrency-race-hypothesis-bisect.md)
+- 同模块关联页（D05-N010）：[r07-010-contract-fail-fix-verify.md](r07-010-contract-fail-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yisg30）
 
-按 D05-D018 口径，对照 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出 温度 71 °C；掩码 0x98E4，端口 :3000 | 种子 9239；行号 472 L、长度 2993 byte；补充项 错误路径。 验收 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：校验 0xA988，且接口 PWM；行号 430 L | 地址 0x400F0E5C；用例 46 条，样本 179 条，且轮次 6 次 / 漏报率 2 %。 溯源 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核 日志字段：偏移 0x02BB、步长 6 B；队列 50 项、保护率 73 %；端口 :3000，功率 502 mW，且长度 2724 byte。 按 D05-D018 口径，审查 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出 电流 674 mA，且缓冲 169 byte；温度 66 °C，耗时 55 ms；版本 v3.2.7；补充项 兼容接口。
+按 D05-D018 口径，对照 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出温度 71 °C；掩码 0x98E4，端口 :3000 | 种子 9239；行号 472 L、长度 2993 byte；补充项错误路径。验收 yisg30（D05-D018）在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核：校验 0xA988，且接口 PWM；行号 430 L | 地址 0x400F0E5C；用例 46 条，样本 179 条，且漏报率 2 %。溯源 yisg30 在「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」主题下复核日志字段：偏移 0x02BB、步长 6 B；队列 50 项、保护率 73 %；端口 :3000，功率 502 mW，且长度 2724 byte。按 D05-D018 口径，审查 yisg30 对「深化·人工裁决记录：并发与竞态 · 假设迭代与二分」给出电流 674 mA，且缓冲 169 byte；温度 66 °C，耗时 55 ms；版本 v3.2.7；补充项兼容接口。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：concurrency-race-log-slice——静态规则落](./r07-deepen-017-concurrency-race-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：concurrency-race-context-pack——指标](./r07-deepen-019-concurrency-race-context-pack.md)

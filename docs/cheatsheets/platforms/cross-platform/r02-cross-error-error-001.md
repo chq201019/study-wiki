@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：崩溃/HardFault/panic 对照（ESP32-C3 ↔ 树莓派 3/4/5/Zero · R02-001）"
-description: "ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：崩溃/HardFault/panic 对照；适用 ESP32-C3 ↔ 树莓派 3/4/5/Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：崩溃/HardFault/panic 对照（ESP32-C3 ↔ 树莓派 3/4/5/Zero）"
+description: "ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：崩溃/HardFault/panic 对照；适用 ESP32-C3 ↔ 树莓派 3/4/5/Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-error"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ 树莓派 3/4/5/Zero / ESP32-C3 ↔ 树莓派 3/4/5/Zero / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档"
 ---
 
-# 跨平台错误码对照｜ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：崩溃/HardFault/panic 对照（ESP32-C3 ↔ 树莓派 3/4/5/Zero · R02-001）
+# 跨平台错误码对照｜ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：崩溃/HardFault/panic 对照（ESP32-C3 ↔ 树莓派 3/4/5/Zero）
 
-> **适用型号/版本**：ESP32-C3 ↔ 树莓派 3/4/5/Zero（代表：ESP32-C3 ↔ 树莓派 3/4/5/Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-C3 ↔ 树莓派 3/4/5/Zero（代表：ESP32-C3 ↔ 树莓派 3/4/5/Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 崩溃/HardFault/panic 对照**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设定需按 TRM 设置；树莓派 3/4/5/Zero：树莓派无深度睡眠（Linux SBC 常开）；可 `shutdown`/`halt`、关闭 HDMI/以太网/Wi-Fi/蓝牙、降频、`/sys/class/thermal` 温控、`vcgencmd` 电压/频率；Pi 5 支持 `poweroff` 与 RTC 唤醒（按固件）；低功耗外设可用 GPIO 中断唤醒进程；Zero 2 W 支持 dtoverlay=disable-bt 等减功耗；注意 SD 卡写入与突然断电保护；唤醒失败复核唤醒源设定与标志清除，电流偏高复核未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单（崩溃/HardFault/panic 对照）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 gpioset -c gpiochip0 17=1 的构建产物与日志用于比对。
 10. **崩溃/HardFault/panic 对照｜与其他错误区分**：勿把「崩溃/HardFault/panic 对照」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **崩溃/HardFault/panic 对照 / 迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与 树莓派 3/4/5/Zero 两侧； SDK/芯片升级后重新复验 pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） 是否仍存在、gpiomon -c gpiochip0 17 工具参数是否变化，并对比修改前后寄存器读值。
+11. **崩溃/HardFault/panic 对照 / 迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与树莓派 3/4/5/Zero 两侧；SDK/芯片升级后重新复验 pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） 是否仍存在、gpiomon -c gpiochip0 17 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · 崩溃/HardFault/panic 对照**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） | 崩溃/HardFault/panic 对照 相关现象/触发条件 | 查 ESP32-C3：GPIO_ENABLE_REG 与日志；RTC WDT | 先复核时钟/复位；参考 gpioinfo |
-| pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） | 崩溃/HardFault/panic 对照 相关现象/触发条件 | 查 树莓派 3/4/5/Zero：PWM 寄存器（PWM0/PWM1） 与日志；RTC_CNTL 唤醒中断 | 回读状态寄存器；参考 gpioget -c gpiochip0 17 |
-| pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） | 崩溃/HardFault/panic 对照 相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；gpio-keys 中断（设备树） | 查验引脚复用；参考 gpioset -c gpiochip0 17=1 |
-| 写 duty_cycle 报 EINVAL（period 未设或 duty > period） | 崩溃/HardFault/panic 对照 相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；libgpiod gpiomon 边沿事件 | 清标志后重测；参考 gpiomon -c gpiochip0 17 |
-| config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） | 崩溃/HardFault/panic 对照 相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；pwm 中断（PWM0/PWM1） | 对照勘误表；参考 gpionotify -c gpiochip0 17 |
+| gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） | 崩溃/HardFault/panic 对照相关现象/触发条件 | 查 ESP32-C3：GPIO_ENABLE_REG 与日志；RTC WDT | 先复核时钟/复位；参考 gpioinfo |
+| pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） | 崩溃/HardFault/panic 对照相关现象/触发条件 | 查树莓派 3/4/5/Zero：PWM 寄存器（PWM0/PWM1） 与日志；RTC_CNTL 唤醒中断 | 回读状态寄存器；参考 gpioget -c gpiochip0 17 |
+| pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） | 崩溃/HardFault/panic 对照相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；gpio-keys 中断（设备树） | 查验引脚复用；参考 gpioset -c gpiochip0 17=1 |
+| 写 duty_cycle 报 EINVAL（period 未设或 duty > period） | 崩溃/HardFault/panic 对照相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；libgpiod gpiomon 边沿事件 | 清标志后重测；参考 gpiomon -c gpiochip0 17 |
+| config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） | 崩溃/HardFault/panic 对照相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；pwm 中断（PWM0/PWM1） | 对照勘误表；参考 gpionotify -c gpiochip0 17 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · ESP32-C3 ↔ 树莓派 3/4/5/Zero · R02-001
+// ESP-IDF v5.5.x · ESP32-C3 · ESP32-C3 ↔ 树莓派 3/4/5/Zero · 
 // 主题: 崩溃/HardFault/panic 对照 | 焦点: E (xxx) task_wdt: Task watchdog got triggered | 参考: GPIO0/GPIO1（ADC1/普通 IO，RTC 域）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -87,7 +85,7 @@ void r02_gpio_init(void) {
 ### 树莓派 3/4/5/Zero 侧片段
 
 ```bash
-# 树莓派 3/4/5/Zero · ESP32-C3 ↔ 树莓派 3/4/5/Zero · R02-001 | 主题: 崩溃/HardFault/panic 对照
+# 树莓派 3/4/5/Zero · ESP32-C3 ↔ 树莓派 3/4/5/Zero ·  | 主题: 崩溃/HardFault/panic 对照
 # 焦点: E (xxx) task_wdt: Task watchdog got triggered | 工具版本: libgpiod 2.x / Linux 6.6+
 dtoverlay -l
 vcgencmd measure_temp
@@ -97,7 +95,7 @@ uname -r
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ 树莓派 3/4/5/Zero（ESP32-C3 ↔ 树莓派 3/4/5/Zero）的「崩溃/HardFault/panic 对照」时，把 E (xxx) task_wdt: Task watchdog got triggered 作为入口、E (xxx) usb_serial_jtag: driver not installed 作为交叉查验项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32-C3 与 树莓派 3/4/5/Zero 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ 树莓派 3/4/5/Zero（ESP32-C3 ↔ 树莓派 3/4/5/Zero）的「崩溃/HardFault/panic 对照」时，把 E (xxx) task_wdt: Task watchdog got triggered 作为入口、E (xxx) usb_serial_jtag: driver not installed 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-C3 与树莓派 3/4/5/Zero 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -109,23 +107,23 @@ uname -r
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32-C3 与 树莓派 3/4/5/Zero 两侧；迁移前先比对本篇「崩溃/HardFault/panic 对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32-C3 与树莓派 3/4/5/Zero 两侧；迁移前先比对本篇「崩溃/HardFault/panic 对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ 树莓派 3/4/5/Zero）：围绕「崩溃/HardFault/panic 对照」在 E (xxx) task_wdt: Task watchdog got triggered 上搭建最小测试，记录 `ls /sys/class/pwm/pwmchip0/` 的输出，并复核 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 E (xxx) usb_serial_jtag: driver not installed 作交叉复核，对照 `Pi 5 RP1 PWM 设备树节点（pwm1/pwm2 等，按 RP1 文档）` 与 `I2C/SPI/UART 中断（Linux 驱动）` 复核周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 E (xxx) usb_serial_jtag: driver not installed 作交叉复核，对照 `Pi 5 RP1 PWM 设备树节点（pwm1/pwm2 等，按 RP1 文档）` 与 `I2C/SPI/UART 中断（Linux 驱动）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「设备树 overlay 与内核版本不匹配导致加载失败」边界场景，按本篇定位步骤排查并用 `vcgencmd measure_temp` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ 树莓派 3/4/5/Zero｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ 树莓派 3/4/5/Zero｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-C3 ↔ 树莓派 3/4/5/Zero | ESP32-C3 ↔ 树莓派 3/4/5/Zero
+#  复核命令单 | ESP32-C3 ↔ 树莓派 3/4/5/Zero | ESP32-C3 ↔ 树莓派 3/4/5/Zero
 # 主题: 崩溃/HardFault/panic 对照 | 焦点: E (xxx) task_wdt: Task watchdog got triggered
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-error-error-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-error-002.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜STM32F1 ↔ RP2040 API 对照速查表：错误处理/返回码 API](./r02-cross-error-api-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表](./r02-cross-error-error-002.md)

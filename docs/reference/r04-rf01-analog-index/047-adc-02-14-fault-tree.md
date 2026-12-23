@@ -1,7 +1,6 @@
 ---
 category: reference
-description: 九平台速查导航的故障排查树：面向 RF-01 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R04-RF-01-067）。
-round: R04
+description: 九平台速查导航的故障排查树：面向 RF-01 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
 - Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
@@ -9,8 +8,6 @@ sources:
 - Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
 - Linux Kernel Documentation（IIO、PWM、thermal、regulator、power_supply 子系统）与 Raspberry Pi / Rockchip RK3568 TRM / 全志 H616 文档
 tags:
-- round/r04
-- r04
 - reference
 - rf-01
 - 模拟电源电机电池
@@ -26,19 +23,19 @@ verified_at: '2026-12-16'
 
 # 九平台速查导航：故障排查树
 
-> 阅读提示：R04-RF-01-067 属于 参考速查 · RF-01「速查表入口与模拟/电源/电机主题导航」，聚焦 模拟采集，示例按 nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 与 2026-12-16 资料口径编写。
+> 阅读提示：属于参考速查 · RF-01「速查表入口与模拟/电源/电机主题导航」，聚焦模拟采集，示例按 nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 与 2026-12-16 资料口径编写。
 
 ## 知识点 1：九平台速查导航 · 故障排查树：基础结论与边界
 
-在 R04-RF-01-067 中，九平台速查导航 的 故障排查树 被量化成可测指标：2.5 V 参考、1 kHz 开关频率与 50 mV 级纹波预算。在 基础 阶段处理 九平台速查导航 的 故障排查树，R04-RF-01-067 建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
+在中，九平台速查导航的故障排查树被量化成可测指标：2.5 V 参考、1 kHz 开关频率与 50 mV 级纹波预算。在基础阶段处理九平台速查导航的故障排查树，建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
 
-记录号 R04-RF-01-067 中，本页对象「九平台速查导航」在 RF-01 的关键约束为：ESP32、STM32、RP2040/RP2350、nRF、AVR、8051、MSP430、Linux、跨平台 9 组索引，每组含引脚/寄存器/接线/错误码/API/时序/移植 7 表型。R04-RF-01-067 将主题 模拟采集 与 基础 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「九平台速查导航」在 RF-01 的关键约束为：ESP32、STM32、RP2040/RP2350、nRF、AVR、8051、MSP430、Linux、跨平台 9 组索引，每组含引脚/寄存器/接线/错误码/API/时序/移植 7 表型。将主题模拟采集与基础模式绑定，所有结论都带适用条件。
 
 - 适用对象：九平台速查导航（RF-01 / 模拟采集）。
 - 目标模式：基础；主参考：nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54。
-- 核心判据：P0.06/SAADC_AIN5 波形、SAADC_RESOLUTION 读回与 88.7% 效率/误差目标同时成立（R04-RF-01-067）。
+- 核心判据：P0.06/SAADC_AIN5 波形、SAADC_RESOLUTION 读回与 88.7% 效率/误差目标同时成立。
 
-下表把 R04-RF-01-067 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -48,31 +45,31 @@ verified_at: '2026-12-16'
 | F4 引脚/通道 | P0.06/SAADC_AIN5；中断/事件 SAADC_IRQn |
 | F5 异常与边界 | PWM 序列长度超过 4；SAADC 校准失败 |
 | F6 公式/判据 | LSB=Vref/2^16=0.038 mV；采样周期 200.0 µs，过采样后速率 0.08 kSPS |
-| F7 工具链/平台 | nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 R04-RF-01-067 |
+| F7 工具链/平台 | nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 |
 | F8 资料与版本 | Nordic Semiconductor nRF52840 Product Specification v1.11；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：故障排查树选型：九平台速查导航的替代与边界
 
-版本对照提醒（R04-RF-01-067）：九平台速查导航 涉及的 SDK/手册在 2026-12-16 已核对，但勘误表与芯片修订版仍可能改变默认值与时序。若把 九平台速查导航 迁移到其他平台，R04-RF-01-067 要求复用同一组 2.5 V/1 kHz 用例，比较 P0.06/SAADC_AIN5 时序与 PWM 序列长度超过 4 处理差异。
+版本对照提醒：九平台速查导航涉及的 SDK/手册在 2026-12-16 已核对，但勘误表与芯片修订版仍可能改变默认值与时序。若把九平台速查导航迁移到其他平台，要求复用同一组 2.5 V/1 kHz 用例，比较 P0.06/SAADC_AIN5 时序与 PWM 序列长度超过 4 处理差异。
 
-R04-RF-01-067 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-RF-01-067） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 + nrfx_timer_compare + P0.06/SAADC_AIN5 | nRF Connect SDK west + J-Link/probe-rs + RTT 验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | SAADC_RESOLUTION、SAADC_IRQn 与 nrfx_saadc_sample 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-RF-01-067）：本页所引 Nordic Semiconductor nRF52840 Product Specification v1.11；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 P0.06/SAADC_AIN5 后，R04-RF-01-067 要求用同一组 2.5 V / 1 kHz / 5 kSPS 用例重跑，确认 nrfx_timer_compare 行为与 PWM 序列长度超过 4 处理不变。
+版本与兼容提醒：本页所引 Nordic Semiconductor nRF52840 Product Specification v1.11；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 P0.06/SAADC_AIN5 后，要求用同一组 2.5 V / 1 kHz / 5 kSPS 用例重跑，确认 nrfx_timer_compare 行为与 PWM 序列长度超过 4 处理不变。
 
 ## 知识点 3：九平台速查导航的故障排查树：期望值、容差与实测位
 
-检查 九平台速查导航 的 故障排查树 时，R04-RF-01-067 用电流探头测 10 A 级电流、用分流 5 mΩ 交叉核对，偏差超过 2% 要查探头零点。测量 九平台速查导航 的 故障排查树 时，R04-RF-01-067 记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。
+检查九平台速查导航的故障排查树时，用电流探头测 10 A 级电流、用分流 5 mΩ 交叉核对，偏差超过 2% 要查探头零点。测量九平台速查导航的故障排查树时，记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。
 
-R04-RF-01-067 的测量/复核表（模拟采集，环境 25±2°C）：
+ 的测量/复核表（模拟采集，环境 25±2°C）：
 
-| 测量项（R04-RF-01-067） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 参考与分辨率 | 2.5 V / 16 位 | LSB=0.038 mV | ±2 LSB 内 | 万用表校 VREF，短接测零点 |
 | 采样与过采样 | 5 kSPS / 64× | 周期 200.0 µs | 噪声下降 √64 | 定时器触发 + DMA 记录 1000 点 |
@@ -80,46 +77,46 @@ R04-RF-01-067 的测量/复核表（模拟采集，环境 25±2°C）：
 | 增益/校准 | gain=50 | 两点校准残差 ＜0.5% | 0.5 V/2.5 V 两点 | 记录校准前原始码值 |
 | 保护边界 | PWM 序列长度超过 4 | 输入不超 VREF 域 | 钳位电流 ≤5 mA | 注入越界并检查恢复 |
 
-数值口径说明（R04-RF-01-067）：datasheet。本页表格中的期望值按 RF-01 对象说明与公式计算，在 R04-RF-01-067 中实际测试需在 24 V 输入、5 A 负载、25±2°C 环境下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；若 R04-RF-01-067 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 RF-01 对象说明与公式计算，在中实际测试需在 24 V 输入、5 A 负载、25±2°C 环境下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 4：公式与事实：九平台速查导航的故障排查树
 
-R04-RF-01-067 用公式把 九平台速查导航 的 故障排查树 落到数值：输入 24 V、输出 5.0 V/5 A 时，理想占空比约 5.0/24，实际需补偿压降与死区。从原理看，nRF52840 SAADC 支持 8 通道 12/14 位，输入范围 ±VDD/2 或单端，内部 0.6 V 参考配合增益 1/6，最高 200 kSPS；这解释了 R04-RF-01-067 中 九平台速查导航 的 故障排查树 为什么必须同时核对 SAADC_RESOLUTION 与 SAADC_CH_CONFIG。
+ 用公式把九平台速查导航的故障排查树落到数值：输入 24 V、输出 5.0 V/5 A 时，理想占空比约 5.0/24，实际需补偿压降与死区。从原理看，nRF52840 SAADC 支持 8 通道 12/14 位，输入范围 ±VDD/2 或单端，内部 0.6 V 参考配合增益 1/6，最高 200 kSPS；这解释了中九平台速查导航的故障排查树为什么必须同时核对 SAADC_RESOLUTION 与 SAADC_CH_CONFIG。
 
-平台事实（R04-RF-01-067）：nRF52840 SAADC 支持 8 通道 12/14 位，输入范围 ±VDD/2 或单端，内部 0.6 V 参考配合增益 1/6，最高 200 kSPS。本页对象 九平台速查导航（R04-RF-01-067）的 故障排查树 因此必须同时核对 P0.06/SAADC_AIN5、SAADC_RESOLUTION 与 SAADC_CH_CONFIG 的实测/读回条件。
+平台事实：nRF52840 SAADC 支持 8 通道 12/14 位，输入范围 ±VDD/2 或单端，内部 0.6 V 参考配合增益 1/6，最高 200 kSPS。本页对象九平台速查导航的故障排查树因此必须同时核对 P0.06/SAADC_AIN5、SAADC_RESOLUTION 与 SAADC_CH_CONFIG 的实测/读回条件。
 
-公式与口径（R04-RF-01-067）：模拟采集 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：模拟采集的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 5：异常定位：九平台速查导航的PWM 序列长度超过 4
 
-在 R04-RF-01-067 的排错记录里，九平台速查导航 的 故障排查树 最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。在 R04-RF-01-067 中，九平台速查导航 的 PWM 序列长度超过 4 通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。
+在的排错记录里，九平台速查导航的故障排查树最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。在中，九平台速查导航的 PWM 序列长度超过 4 通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。
 
-R04-RF-01-067 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-RF-01-067） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | P0.06/SAADC_AIN5 复用、时钟门控、SAADC_RESOLUTION 未使能 | 读回 SAADC_RESOLUTION 与 SAADC_CH_CONFIG，量供电 24 V | 按初始化顺序修复并回归 |
 | PWM 序列长度超过 4 | 标志未清/模式不匹配/外围过载 | 查 SAADC_IRQn 计数与 P0.06/SAADC_AIN5 波形 | 清标志、降额或重配 |
 | SAADC 校准失败 | 参考/共地/采样时序偏差 | 测 VREF、地与 200.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 19°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-RF-01-067）：至少覆盖 24 V ±10%、5.0 V 负载 5 A、环境 25°C 至 100°C、PWM 序列长度超过 4 与 SAADC 校准失败 两类异常；每次只改一个变量，并把修复前后 P0.06/SAADC_AIN5 波形与 SAADC_RESOLUTION 读回写入复盘表。
+边界条件：至少覆盖 24 V ±10%、5.0 V 负载 5 A、环境 25°C 至 100°C、PWM 序列长度超过 4 与 SAADC 校准失败两类异常；每次只改一个变量，并把修复前后 P0.06/SAADC_AIN5 波形与 SAADC_RESOLUTION 读回写入复盘表。
 
 ## 知识点 6：故障排查树实操：九平台速查导航接线与初始化
 
-在 R04-RF-01-067 的 基础 版本里，参数按 24 V 输入、5.0 V 输出、5 A 负载写入，并在串口输出中打印实际读数。执行 九平台速查导航 的 故障排查树 时，R04-RF-01-067 要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
+在的基础版本里，参数按 24 V 输入、5.0 V 输出、5 A 负载写入，并在串口输出中打印实际读数。执行九平台速查导航的故障排查树时，要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
 
-可复现步骤（R04-RF-01-067）：
-1. 确认 nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录 R04-RF-01-067 的 RF-01 基线。
+可复现步骤：
+1. 确认 nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录的 RF-01 基线。
 2. 核对 P0.06/SAADC_AIN5 的复用、外围分压/上拉与共地，先测 24 V 输入与 2.5 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 SAADC_RESOLUTION、SAADC_CH_CONFIG，调用 nrfx_timer_compare 并立即读回。
-4. 以 1 kHz / 5 kSPS 条件触发测试，保存 P0.06/SAADC_AIN5 波形与 nrfx_saadc_sample 输出，按 R04-RF-01-067 记录偏差。
-5. 注入 PWM 序列长度超过 4 对应异常，确认 SAADC_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-RF-01-067）。
+4. 以 1 kHz / 5 kSPS 条件触发测试，保存 P0.06/SAADC_AIN5 波形与 nrfx_saadc_sample 输出，按记录偏差。
+5. 注入 PWM 序列长度超过 4 对应异常，确认 SAADC_IRQn 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-RF-01-067，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-RF-01-067 | 九平台速查导航 | AIN0/P0.02 | 16-bit SAADC */
+/*  | 九平台速查导航 | AIN0/P0.02 | 16-bit SAADC */
 nrfx_saadc_config_t cfg = NRFX_SAADC_DEFAULT_CONFIG;
 cfg.resolution = NRF_SAADC_RESOLUTION_12BIT;
 nrfx_saadc_init(&cfg, saadc_cb);
@@ -131,39 +128,43 @@ int16_t buf[1]; nrfx_saadc_buffer_set(buf, 1); nrfx_saadc_sample();
 /* PWM 序列长度超过 4: 校准后读结果，参考 2.5V，LSB=0.038mV */
 ```
 
-配套台架检查命令（R04-RF-01-067，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-RF-01-067 台架检查：九平台速查导航 / 故障排查树
+#  台架检查：九平台速查导航 / 故障排查树
 # 期望：P0.06/SAADC_AIN5 满足 2.5 V 参考、1 kHz / 5 kSPS 条件，SAADC_RESOLUTION 读回与写入一致
 # 若失败：先查 SAADC_CH_CONFIG 状态位、PWM 序列长度超过 4 与 SAADC 校准失败，再记录输入 24 V / 负载 5 A
-echo "case=R04-RF-01-067 batch=RF-01 topic=adc pin=P0.06/SAADC_AIN5 tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
+echo "case= batch=RF-01 topic=adc pin=P0.06/SAADC_AIN5 tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
 ```
 
 
-案例记录 R04-RF-01-067：在某次 基础 验证中，九平台速查导航 出现“PWM 序列长度超过 4”。在 R04-RF-01-067 现场，工程师先测量 24 V 供电与 P0.06/SAADC_AIN5 对地阻抗，再用 nRF Connect SDK west + J-Link/probe-rs + RTT 观察 SAADC_IRQn 是否有边沿/错误帧，随后读回 SAADC_RESOLUTION 发现目标位未按预期生效。该 R04-RF-01-067 案例的根因是初始化顺序与 nrfx_timer_compare 的调用时机冲突；修正后恢复到 1 kHz/20% 设定，误差降至容差内，温升 19°C。
+案例记录：在某次基础验证中，九平台速查导航出现“PWM 序列长度超过 4”。在现场，工程师先测量 24 V 供电与 P0.06/SAADC_AIN5 对地阻抗，再用 nRF Connect SDK west + J-Link/probe-rs + RTT 观察 SAADC_IRQn 是否有边沿/错误帧，随后读回 SAADC_RESOLUTION 发现目标位未按预期生效。该案例的根因是初始化顺序与 nrfx_timer_compare 的调用时机冲突；修正后恢复到 1 kHz/20% 设定，误差降至容差内，温升 19°C。
 
 ## 知识点 7：九平台速查导航放行清单与维护要点
 
-把 九平台速查导航 交接给团队时，R04-RF-01-067 附上接线图、物料清单、固件版本、nRF Connect SDK west + J-Link/probe-rs + RTT 版本与 2026-12-16 核验日期。在 R04-RF-01-067 的最终归档中，九平台速查导航 的 故障排查树 必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
+把九平台速查导航交接给团队时，附上接线图、物料清单、固件版本、nRF Connect SDK west + J-Link/probe-rs + RTT 版本与 2026-12-16 核验日期。在的最终归档中，九平台速查导航的故障排查树必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
 
-R04-RF-01-067 交付前逐项勾选：
-- [ ] 确认 九平台速查导航 型号/修订版、nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号 R04-RF-01-067 已归档。
-- [ ] 核对 R04-RF-01-067 的 P0.06/SAADC_AIN5 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认九平台速查导航型号/修订版、nRF Connect SDK v3.0.x / nrfx 与 nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号已归档。
+- [ ] 核对的 P0.06/SAADC_AIN5 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
 - [ ] 读回 SAADC_RESOLUTION 与 SAADC_CH_CONFIG，确认 nrfx_timer_compare 调用成功且无 PWM 序列长度超过 4。
-- [ ] 用示波器/万用表实测 R04-RF-01-067 的 1 kHz、20%、200 ns 死区与 50 mVpp 纹波条件。
-- [ ] 完成 基础 边界测试：24 V 拉偏、5 A 负载、100°C 过温与 SAADC 校准失败 注入。
-- [ ] 保存 R04-RF-01-067 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 1 kHz、20%、200 ns 死区与 50 mVpp 纹波条件。
+- [ ] 完成基础边界测试：24 V 拉偏、5 A 负载、100°C 过温与 SAADC 校准失败注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-RF-01-067）：Nordic Semiconductor nRF52840 Product Specification v1.11；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 九平台速查导航 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Nordic Semiconductor nRF52840 Product Specification v1.11；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向九平台速查导航的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
-## 交叉链接（R04-RF-01-067）
+## 交叉链接
 
-以下链接用于把 R04-RF-01-067 中的 九平台速查导航 与 故障排查树 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的九平台速查导航与故障排查树放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [DRV8833 双 H 桥有刷驱动：上电时序与软启动（安全）](/docs/hardware/r04-hw05-motor-actuator/119-motor-01-13-power-sequencing)（硬件开发 · HW-05）
 - [FOC 坐标变换入门：控制周期抖动与看门狗（进阶）](/docs/software/r04-sw04-pwm-motor-control/025-motor-08-14-jitter-watchdog)（软件编程 · SW-04）
 - [滤波与标定阶段：数据采集与标定（对照）](/docs/course/r04-cr04-embedded-analog-route/031-adc-02-07-acquire-calibrate)（课程路线 · CR-04）
 - 平台速查表总索引：[平台速查表总索引](/docs/cheatsheets/platforms/)（参考速查 · C 分支平台速查表）
 - ESP32 家族速查表：[ESP32 家族速查表](/docs/cheatsheets/platforms/esp32/)（参考速查 · C 分支平台速查表）
+
+---
+
+**上一篇**：[跨栏目入口与版本口径：资料版本与勘误（边界与异常）](./046-adc-05-15-version-errata.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模拟/电源/电机速查总入口：错误码与状态索引（清单）](./048-battery-01-04-error-status-index.md)

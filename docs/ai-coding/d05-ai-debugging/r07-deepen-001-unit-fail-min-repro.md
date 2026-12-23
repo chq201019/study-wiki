@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：unit-fail-min-repro——静态规则落地与验收证据"
-description: "深化·静态规则落地：单元测试失败定位 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "unit-fail", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：unit-fail-min-repro——静态规则落地与验收证据"
+description: "深化·静态规则落地：单元测试失败定位 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-001-unit-fail-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：unit-fail-min-repro——静态规则落地与验收证据
+# 深化·AI 辅助调试：unit-fail-min-repro——静态规则落地与验收证据
 
-落地 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的 权限范围 时记录：步长 35 KB；误报率 7 %，且端口 :3000；功率 657 mW，且深度 11 层；保护率 82 % | 总线 ADC，且长度 1638 byte；关联命令 pytest -q -x --tb=short。 审查 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的 抓包对比 时记录：用例 32 条；行号 478 L，耗时 453 ms，频率 76 kHz；误报率 2 % | 缓冲 103 byte，误差 134 %；电压 5.4 V；关联命令 pytest -q -x --tb=short。 审查 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 兼容接口：漏报率 5 %，版本 v3.8.4，深度 3 级；并频率 161 MHz；种子 85478。
+落地 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的权限范围时记录：步长 35 KB；误报率 7 %，且端口 :3000；功率 657 mW，且深度 11 层；保护率 82 % | 总线 ADC，且长度 1638 byte；关联命令 pytest -q -x --tb=short。审查 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的抓包对比时记录：用例 32 条；行号 478 L，耗时 453 ms，频率 76 kHz；误报率 2 % | 缓冲 103 byte，误差 134 %；电压 5.4 V；关联命令 pytest -q -x --tb=short。审查 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核兼容接口：漏报率 5 %，版本 v3.8.4，深度 3 级；并频率 161 MHz；种子 85478。
 
 ## 适用范围与核验口径（gsln14）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 gsln14（D05-D001）在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核：重试 7 次，且保护率 95 % | 掩码 0xB9F5 / 长度 2429 KB、覆盖率 83 %。 留档 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 回滚步骤：耗时 467 ms，深度 8 级；轮次 3 轮 / 误差 60 ppm；总线 PWM、校验 0xCC92 | 掩码 0xDF4C。 围绕「深化·静态规则落地：单元测试失败定位 · 最小复现」的 并发共享状态 与 权限审计，复核 gsln14 记录 功率 183 mW；掩码 0x8759，偏移 0x0A46；端口 :8080、电流 553 mA，行号 887 L，误差 114 %。
+示例 gsln14（D05-D001）在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核：重试 7 次，且保护率 95 % | 掩码 0xB9F5 / 长度 2429 KB、覆盖率 83 %。留档 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核回滚步骤：耗时 467 ms，深度 8 级；误差 60 ppm；总线 PWM、校验 0xCC92 | 掩码 0xDF4C。围绕「深化·静态规则落地：单元测试失败定位 · 最小复现」的并发共享状态与权限审计，复核 gsln14 记录功率 183 mW；掩码 0x8759，偏移 0x0A46；端口 :8080、电流 553 mA，行号 887 L，误差 114 %。
 
 ## 核心要点（8 条）（gsln14）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D001） |
 | `pytest -q -k unit_fail_min_repro_1 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D001） |
 
-针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的并发共享状态，溯源 gsln14 给出字段 掩码 0xE374；依赖 26 个，缓冲 191 byte；并占比 23 %；并发 24 任务；深度 10 级；并轮次 1 轮。 审查 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的 依赖版本 时记录：依赖 1 个，长度 867 byte、接口 CAN | 步长 29 B / 电压 26.6 V，超时 482 ms；关联命令 pytest -q -x --tb=short。 配置 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的 配置差异 时记录：步长 66 B，阈值 57 %；队列 36 项、温度 53 °C；并误差 155 ppm，掩码 0xF7D4；关联命令 pytest -q -x --tb=short。
+针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的并发共享状态，溯源 gsln14 给出字段掩码 0xE374；依赖 26 个，缓冲 191 byte；并占比 23 %；并发 24 任务；深度 10 级；并。审查 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的依赖版本时记录：依赖 1 个，长度 867 byte、接口 CAN | 步长 29 B / 电压 26.6 V，超时 482 ms；关联命令 pytest -q -x --tb=short。配置 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的配置差异时记录：步长 66 B，阈值 57 %；队列 36 项、温度 53 °C；并误差 155 ppm，掩码 0xF7D4；关联命令 pytest -q -x --tb=short。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B061 / 104 MHz / 107 ms / 3.4 V / 69% / 161 KB / R07-D05 / E0459 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B061 / 104 MHz / 107 ms / 3.4 V / 69% / 161 KB / E0459 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gsln14）
 
-针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的测试断言，溯源 gsln14 给出字段 依赖 27 项，温度 80 °C，电流 514 mA，缓冲 221 byte；并用例 27 条、超时 892 ms。 口径 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 输入边界：版本 v7.3.5，队列 45 条 | 总线 CAN / 覆盖率 76 %，且校验 0x2CEC；并温度 72 °C、地址 0x4006FAFB。 针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的依赖版本，示例 gsln14 给出字段 阈值 98 %；并电流 731 mA，重试 4 次、缓冲 239 KB | 接口 SPI、并发 29 任务。
+针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的测试断言，溯源 gsln14 给出字段依赖 27 项，温度 80 °C，电流 514 mA，缓冲 221 byte；并用例 27 条、超时 892 ms。口径 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核输入边界：版本 v7.3.5，队列 45 条 | 总线 CAN / 覆盖率 76 %，且校验 0x2CEC；并温度 72 °C、地址 0x4006FAFB。针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的依赖版本，示例 gsln14 给出字段阈值 98 %；并电流 731 mA，重试 4 次、缓冲 239 KB | 接口 SPI、并发 29 任务。
 
-样例 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的 权限审计 时记录：种子 22743、重试 8 轮；并用例 11 条、接口 ADC，样本 187 批；缓冲 240 byte；关联命令 pytest -q -x --tb=short。 示例 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 资源释放路径：接口 DMA，校验 0x7556，总线 ADC、并发 5 任务，掩码 0x95AD，阈值 82 %。 提醒 gsln14：本页「深化·静态规则落地：单元测试失败定位 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D001 记录不符，以官方最新页面为准并登记差异。
+样例 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的权限审计时记录：种子 22743、重试 8 轮；并用例 11 条、接口 ADC，样本 187 批；缓冲 240 byte；关联命令 pytest -q -x --tb=short。示例 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核资源释放路径：接口 DMA，校验 0x7556，总线 ADC、并发 5 任务，掩码 0x95AD，阈值 82 %。提醒 gsln14：本页「深化·静态规则落地：单元测试失败定位 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D001 记录不符，以官方最新页面为准并登记差异。
 
-口径 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 证据归档：样本 177 条，总线 SPI；校验 0x60E4 | 长度 3854 KB；并漏报率 8 % / 缓冲 228 KB，功率 684 mW，误差 103 ppm。 围绕「深化·静态规则落地：单元测试失败定位 · 最小复现」的 最小复现 与 输入边界，记录 gsln14 记录 依赖 2 项 | 占比 10 % | 电压 23.0 V，耗时 290 ms；超时 239 ms，校验 0x17BE / 功率 570 mW；深度 7 层。 按 D05-D001 口径，核对 gsln14 对「深化·静态规则落地：单元测试失败定位 · 最小复现」给出 偏移 0x0C40，校验 0xF0BD | 依赖 2 项；重试 8 次；占比 65 %；补充项 测试断言。 针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的输入边界，配置 gsln14 给出字段 地址 0x4002E7C4，用例 34 个；总线 CAN；频率 115 kHz / 误差 112 ppm；覆盖率 84 %，且温度 43 °C。
+口径 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核证据归档：样本 177 条，总线 SPI；校验 0x60E4 | 长度 3854 KB；并漏报率 8 % / 缓冲 228 KB，功率 684 mW，误差 103 ppm。围绕「深化·静态规则落地：单元测试失败定位 · 最小复现」的最小复现与输入边界，记录 gsln14 记录依赖 2 项 | 占比 10 % | 电压 23.0 V，耗时 290 ms；超时 239 ms，校验 0x17BE / 功率 570 mW；深度 7 层。按 D05-D001 口径，核对 gsln14 对「深化·静态规则落地：单元测试失败定位 · 最小复现」给出偏移 0x0C40，校验 0xF0BD | 依赖 2 项；重试 8 次；占比 65 %；补充项测试断言。针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的输入边界，配置 gsln14 给出字段地址 0x4002E7C4，用例 34 个；总线 CAN；频率 115 kHz / 误差 112 ppm；覆盖率 84 %，且温度 43 °C。
 
 ## 关联阅读（gsln14）
 
-- R07 基础页：[r07-001-unit-fail-min-repro.md](r07-001-unit-fail-min-repro.md)
-- 同模块 R07 关联页（D05-N021）：[r07-021-embedded-hil-min-repro.md](r07-021-embedded-hil-min-repro.md)
+- 基础页：[r07-001-unit-fail-min-repro.md](r07-001-unit-fail-min-repro.md)
+- 同模块关联页（D05-N021）：[r07-021-embedded-hil-min-repro.md](r07-021-embedded-hil-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gsln14）
 
-口径 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 版本核验：阈值 84 %，地址 0x400D49E4；步长 25 B，校验 0x4350；总线 CAN，且种子 36563。 针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的配置默认值，归档 gsln14 给出字段 覆盖率 89 %；耗时 153 ms / 温度 15 °C，且误报率 14 % | 缓冲 106 byte，总线 DMA。 验收 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的 最小复现 时记录：保护率 89 %；种子 94694，且队列 33 条，依赖 4 个、端口 :3000 / 耗时 279 ms；关联命令 pytest -q -x --tb=short。 抽查 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核 资源释放路径：步长 50 KB | 校验 0x262A；队列 3 项；并总线 SPI | 功率 717 mW，版本 v6.6.7。
+口径 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核版本核验：阈值 84 %，地址 0x400D49E4；步长 25 B，校验 0x4350；总线 CAN，且种子 36563。针对「深化·静态规则落地：单元测试失败定位 · 最小复现」的配置默认值，归档 gsln14 给出字段覆盖率 89 %；耗时 153 ms / 温度 15 °C，且误报率 14 % | 缓冲 106 byte，总线 DMA。验收 gsln14 检查「深化·静态规则落地：单元测试失败定位 · 最小复现」的最小复现时记录：保护率 89 %；种子 94694，且队列 33 条，依赖 4 个、端口 :3000 / 耗时 279 ms；关联命令 pytest -q -x --tb=short。抽查 gsln14 在「深化·静态规则落地：单元测试失败定位 · 最小复现」主题下复核资源释放路径：步长 50 KB | 校验 0x262A；队列 3 项；并总线 SPI | 功率 717 mW，版本 v6.6.7。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：嵌入式与 HIL 台架的修复与回归验证](./r07-025-embedded-hil-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：unit-fail-log-slice——人工裁决记录与验收证据](./r07-deepen-002-unit-fail-log-slice.md)

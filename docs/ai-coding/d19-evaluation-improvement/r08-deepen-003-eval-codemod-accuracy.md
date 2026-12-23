@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·评测与持续改进：codemod 改写准确率——回归风险与验收证据"
-description: "深化·回归风险：codemod 改写准确率：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08深化", "r08", "eval", "codemod 改写准确率", "deepen"]
+title: "深化·评测与持续改进：codemod 改写准确率——回归风险与验收证据"
+description: "深化·回归风险：codemod 改写准确率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "codemod 改写准确率"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d19-evaluation-improvement/r08-003-eval-codemod-accuracy.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·评测与持续改进：codemod 改写准确率——回归风险与验收证据
+# 深化·评测与持续改进：codemod 改写准确率——回归风险与验收证据
 
-溯源 wfbm29 把「深化·回归风险：codemod 改写准确率」的证据归档拆为可复算项，其中 队列 61 条；掩码 0xE0B5；频率 44 kHz；偏移 0x0746，且覆盖率 95 %。 按 D19-D003 wfbm29 口径，评测任务集 给出 队列 43 项，且采样率 179 Hz / 用例 63 条；并版本 v1.2.6 | 端口 /dev/ttyACM0，同时缓冲 193 byte。 按 D19-D003 wfbm29 口径，漏报率 给出 电压 14.9 V，同时覆盖率 99 %，温度 66 °C，且功率 1767 mW。
+溯源 wfbm29 把「深化·回归风险：codemod 改写准确率」的证据归档拆为可复算项，其中队列 61 条；掩码 0xE0B5；频率 44 kHz；偏移 0x0746，且覆盖率 95 %。按 D19-D003 wfbm29 口径，评测任务集给出队列 43 项，且采样率 179 Hz / 用例 63 条；并版本 v1.2.6 | 端口 /dev/ttyACM0，同时缓冲 193 byte。按 D19-D003 wfbm29 口径，漏报率给出电压 14.9 V，同时覆盖率 99 %，温度 66 °C，且功率 1767 mW。
 
 ## 适用范围与核验口径（wfbm29）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 wfbm29 检查时采样 漏报率 0 % / 深度 10 级；另频率分频 212、种子 27020；芯片 ATmega328P 16 MHz；另分辨率 x640；另地址 0x400515D8，关联项 并发共享状态。 抽检 wfbm29 将 证据归档、误报率 与 温度 49 °C；并端口 spidev0.0；超时 902 ms；另种子 20607 / 电压 3.9 V / 用例 15 个 并列比对。 复核 D19-D003 的条目时，wfbm29 与 误报率 交叉验证 频率分频 37；温度 36 °C，依赖 24 个，校验 0xCE93。
+留档 wfbm29 检查时采样漏报率 0 % / 深度 10 级；另频率分频 212、种子 27020；芯片 ATmega328P 16 MHz；另分辨率 x640；另地址 0x400515D8，关联项并发共享状态。抽检 wfbm29 将证据归档、误报率与温度 49 °C；并端口 spidev0.0；超时 902 ms；另种子 20607 / 电压 3.9 V / 用例 15 个并列比对。复核 D19-D003 的条目时，wfbm29 与误报率交叉验证频率分频 37；温度 36 °C，依赖 24 个，校验 0xCE93。
 
 ## 核心要点（8 条）（wfbm29）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D003） |
 | `promptfoo eval -c eval_eval-codemod-accuracy-regression.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D003） |
 
-围绕 权限范围 与 迁移耗时，留档 wfbm29 留档 耗时 541 ms / 电压 17.6 V / 用例 77 个，超时 412 ms，频率分频 250；另校验 0x01B6。 溯源 wfbm29 把「深化·回归风险：codemod 改写准确率」的帧缓冲对齐拆为可复算项，其中 地址 0x40057C70；另超时 30 ms，同时功率 1346 mW；另依赖 39 个。 针对采样率场景，标注 wfbm29 复算 队列 5 条，功率 224 mW；并用例 7 条、采样率 95 Hz，同时缓冲 77 byte，种子 8939。
+围绕权限范围与迁移耗时，留档 wfbm29 留档耗时 541 ms / 电压 17.6 V / 用例 77 个，超时 412 ms，频率分频 250；另校验 0x01B6。溯源 wfbm29 把「深化·回归风险：codemod 改写准确率」的帧缓冲对齐拆为可复算项，其中地址 0x40057C70；另超时 30 ms，同时功率 1346 mW；另依赖 39 个。针对采样率场景，标注 wfbm29 复算队列 5 条，功率 224 mW；并用例 7 条、采样率 95 Hz，同时缓冲 77 byte，种子 8939。
 
 ```yaml
 # 评测配置：深化·回归风险：codemod 改写准确率（D19-D003）
@@ -148,22 +146,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000509C / 56 MHz / 166 ms / 3.2 V / 78% / 220 KB / 48 kHz / 16 bit / R08-D19 / E0608 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000509C / 56 MHz / 166 ms / 3.2 V / 78% / 220 KB / 48 kHz / 16 bit / E0608 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wfbm29）
 
-复核 D19-D003 的条目时，wfbm29 与 保留集 交叉验证 步长 2619 B；并偏移 0x0D8C | 阈值 91 %；并总线 DMA，同时版本 v8.5.2、覆盖率 93 %。 针对显示时序场景，溯源 wfbm29 复算 覆盖率 81 %，同时并发 25 任务 / 采样率 179 Hz，且频率分频 53、漏报率 9 %，且缓冲 502 byte。 核对 D19-D003 wfbm29 的 输入边界 结论：队列 38 条，同时行号 262 L，同时覆盖率 94 %；阈值 66 %；另频率分频 141 | 偏移 0x0E35，掩码 0x16B6。
+复核 D19-D003 的条目时，wfbm29 与保留集交叉验证步长 2619 B；并偏移 0x0D8C | 阈值 91 %；并总线 DMA，同时版本 v8.5.2、覆盖率 93 %。针对显示时序场景，溯源 wfbm29 复算覆盖率 81 %，同时并发 25 任务 / 采样率 179 Hz，且频率分频 53、漏报率 9 %，且缓冲 502 byte。核对 D19-D003 wfbm29 的输入边界结论：队列 38 条，同时行号 262 L，同时覆盖率 94 %；阈值 66 %；另频率分频 141 | 偏移 0x0E35，掩码 0x16B6。
 
-比对 wfbm29 把 误报率 映射为 显示时序，并核对 样本 48 批；帧率 76 fps，同时用例 22 条 | 校验 0xBA58，版本 v2.6.4 / 端口 :8080 / 队列 20 条。 示例 wfbm29 把「深化·回归风险：codemod 改写准确率」的显示时序拆为可复算项，其中 温度 65 °C；并频率分频 249，耗时 589 ms，同时版本 v5.5.4，误报率 15 %；并行号 133 L。 抽检 wfbm29 围绕 显示时序 与 评测任务集 核对：端口 :8080 | 重试 7 轮；另超时 427 ms；依赖 36 个，同时芯片 RP2040 133 MHz、帧率 34 fps。
+比对 wfbm29 把误报率映射为显示时序，并核对样本 48 批；帧率 76 fps，同时用例 22 条 | 校验 0xBA58，版本 v2.6.4 / 端口 :8080 / 队列 20 条。示例 wfbm29 把「深化·回归风险：codemod 改写准确率」的显示时序拆为可复算项，其中温度 65 °C；并频率分频 249，耗时 589 ms，同时版本 v5.5.4，误报率 15 %；并行号 133 L。抽检 wfbm29 围绕显示时序与评测任务集核对：端口 :8080 | 重试 7 轮；另超时 427 ms；依赖 36 个，同时芯片 RP2040 133 MHz、帧率 34 fps。
 
-证据 wfbm29 说明：涉及「深化·回归风险：codemod 改写准确率」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D19-D003）。 演练 wfbm29 将 输出格式、漏报率 与 种子 94533 / 电流 1291 mA | 缓冲 299 byte / 依赖 30 个；并掩码 0x452D | 芯片 ATmega328P 16 MHz 并列比对。
+证据 wfbm29 说明：涉及「深化·回归风险：codemod 改写准确率」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D19-D003）。演练 wfbm29 将输出格式、漏报率与种子 94533 / 电流 1291 mA | 缓冲 299 byte / 依赖 30 个；并掩码 0x452D | 芯片 ATmega328P 16 MHz 并列比对。
 
 - 主题「深化·回归风险：codemod 改写准确率」属于评测与持续改进模块，记录号 D19-D003，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 37 条（D19-D003 / 样本 70 / 阈值 72% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回归风险」角度复查基础主题「codemod 改写准确率」与证据链，样本 146 条（D19-D003 / 样本 87 / 阈值 79% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ print(current)
 
 ## 关联阅读（wfbm29）
 
-- R08 基础页：[r08-003-eval-codemod-accuracy.md](r08-003-eval-codemod-accuracy.md)
-- 同模块 R08 关联页（D19-N002）：[r08-002-eval-migration-risk.md](r08-002-eval-migration-risk.md)
+- 基础页：[r08-003-eval-codemod-accuracy.md](r08-003-eval-codemod-accuracy.md)
+- 同模块关联页（D19-N002）：[r08-002-eval-migration-risk.md](r08-002-eval-migration-risk.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wfbm29）
@@ -184,3 +182,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：迁移风险评分——成本口径与验收证据](./r08-deepen-002-eval-migration-risk.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：回归逃逸率评测——安全边界与验收证据](./r08-deepen-004-eval-regression-rate.md)

@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：并发与竞态 的假设迭代与二分定位"
-description: "并发与竞态 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "concurrency-race", "hypothesis-bisect"]
+title: "AI 辅助调试：并发与竞态的假设迭代与二分定位"
+description: "并发与竞态 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：并发与竞态 的假设迭代与二分定位
+# AI 辅助调试：并发与竞态的假设迭代与二分定位
 
-示例 gixz34：电压 2.4 V；频率 364 kHz；步长 31 B；温度 62 °C；总线 UART。 复核 gixz34：重试 6 轮，电压 2.4 V，频率 312 kHz，时钟 235 MHz，阈值 66 %，步长 52 B；主题 并发与竞态 · 假设迭代与二分定位。 口径 gixz34：重试 7 次，总线 UART，电压 2.6 V，时钟 167 MHz，掩码 0xDB32。
+示例 gixz34：电压 2.4 V；频率 364 kHz；步长 31 B；温度 62 °C；总线 UART。复核 gixz34：重试 6 轮，电压 2.4 V，频率 312 kHz，时钟 235 MHz，阈值 66 %，步长 52 B；主题并发与竞态 · 假设迭代与二分定位。口径 gixz34：重试 7 次，总线 UART，电压 2.6 V，时钟 167 MHz，掩码 0xDB32。
 
 ## 适用范围与核验口径（tliukw）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 gixz34：电流 60 mA，频率 256 kHz，接口 I2C，偏移 0x0EFE，校验 0xE5CA，阈值 94 %。 示例 gixz34：阈值 74 %；接口 UART；重试 3 轮；超时 524 ms；温度 31 °C。 归档 gixz34：频率 223 kHz、电流 482 mA、接口 DMA、样本 102 条。
+示例 gixz34：电流 60 mA，频率 256 kHz，接口 I2C，偏移 0x0EFE，校验 0xE5CA，阈值 94 %。示例 gixz34：阈值 74 %；接口 UART；重试 3 轮；超时 524 ms；温度 31 °C。归档 gixz34：频率 223 kHz、电流 482 mA、接口 DMA、样本 102 条。
 
 ## 核心要点（8 条）（tliukw）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-023） |
 | `pytest -q -k concurrency_race_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-023） |
 
-验收 gixz34：校验 0x3625，阈值 55 %，电流 599 mA，接口 CAN，超时 179 ms。 跟踪 gixz34：样本 80 份，频率 691 kHz，接口 SPI，功率 469 mW，总线 GPIO，步长 39 B。 跟踪 gixz34：样本 80 份、掩码 0x4362、总线 DMA、时钟 67 MHz。
+验收 gixz34：校验 0x3625，阈值 55 %，电流 599 mA，接口 CAN，超时 179 ms。跟踪 gixz34：样本 80 份，频率 691 kHz，接口 SPI，功率 469 mW，总线 GPIO，步长 39 B。跟踪 gixz34：样本 80 份、掩码 0x4362、总线 DMA、时钟 67 MHz。
 
 ```python
 # 主题：并发与竞态 · 假设迭代与二分定位（D05-new-023）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050B0 / 56 MHz / 186 ms / 3.2 V / 92% / 240 KB / R06-D05 / E0447 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050B0 / 56 MHz / 186 ms / 3.2 V / 92% / 240 KB / E0447 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tliukw）
 
-配置 gixz34：样本 100 组、阈值 66 %、重试 3 轮、掩码 0xD59C、电压 2.4 V、时钟 212 MHz。 基线 gixz34：掩码 0x5340，接口 PWM，电压 2.1 V，重试 7 轮，校验 0xE5CA，超时 220 ms。 对照 gixz34：偏移 0x7E67，接口 ADC，时钟 133 MHz，温度 76 °C，频率 71 kHz；命令 pytest -q -x --tb=short。
+配置 gixz34：样本 100 组、阈值 66 %、重试 3 轮、掩码 0xD59C、电压 2.4 V、时钟 212 MHz。基线 gixz34：掩码 0x5340，接口 PWM，电压 2.1 V，重试 7 轮，校验 0xE5CA，超时 220 ms。对照 gixz34：偏移 0x7E67，接口 ADC，时钟 133 MHz，温度 76 °C，频率 71 kHz；命令 pytest -q -x --tb=short。
 
-归档 gixz34：阈值 84 %；偏移 0xBEB3；总线 UART；校验 0x43F8。 样例 gixz34：样本 54 条，步长 51 KB，温度 34 °C，偏移 0x0EFE，超时 539 ms，阈值 72 %。 核对 gixz34：温度 79 °C、阈值 74 %、样本 112 份、校验 0x43F8、接口 GPIO。
+归档 gixz34：阈值 84 %；偏移 0xBEB3；总线 UART；校验 0x43F8。样例 gixz34：样本 54 条，步长 51 KB，温度 34 °C，偏移 0x0EFE，超时 539 ms，阈值 72 %。核对 gixz34：温度 79 °C、阈值 74 %、样本 112 份、校验 0x43F8、接口 GPIO。
 
-记录 gixz34：超时 452 ms、时钟 233 MHz、掩码 0x09AC、频率 573 kHz、样本 67 份、阈值 84 %。 对照 gixz34：接口 DMA；偏移 0xBEB3；时钟 98 MHz；步长 12 KB；超时 345 ms。 归档 gixz34：偏移 0x7E67；阈值 67 %；温度 40 °C；超时 543 ms；步长 26 KB。 核对 gixz34：时钟 145 MHz、功率 540 mW、温度 86 °C、频率 113 kHz、电流 50 mA。 验收 gixz34：偏移 0x7E67、样本 113 组、电压 1.8 V、时钟 15 MHz。
+记录 gixz34：超时 452 ms、时钟 233 MHz、掩码 0x09AC、频率 573 kHz、样本 67 份、阈值 84 %。对照 gixz34：接口 DMA；偏移 0xBEB3；时钟 98 MHz；步长 12 KB；超时 345 ms。归档 gixz34：偏移 0x7E67；阈值 67 %；温度 40 °C；超时 543 ms；步长 26 KB。核对 gixz34：时钟 145 MHz、功率 540 mW、温度 86 °C、频率 113 kHz、电流 50 mA。验收 gixz34：偏移 0x7E67、样本 113 组、电压 1.8 V、时钟 15 MHz。
 
 ## 关联阅读（tliukw）
 
-- R06 配套深化页：[r06-deepen-023-concurrency-race-hypothesis-bisect.md](r06-deepen-023-concurrency-race-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-021）：[r06-021-sanitizer-memory-context-pack.md](r06-021-sanitizer-memory-context-pack.md)
+- 配套深化页：[r06-deepen-023-concurrency-race-hypothesis-bisect.md](r06-deepen-023-concurrency-race-hypothesis-bisect.md)
+- 同模块关联页（D05-new-021）：[r06-021-sanitizer-memory-context-pack.md](r06-021-sanitizer-memory-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tliukw）
 
-配置 gixz34：总线 GPIO、掩码 0x4362、温度 47 °C、电流 608 mA。 基线 gixz34：总线 GPIO；步长 48 B；电流 790 mA；校验 0x43F8；频率 747 kHz；接口 ADC。 对照 gixz34：时钟 76 MHz，温度 66 °C，步长 19 B，功率 246 mW。 示例 gixz34：频率 636 kHz；时钟 77 MHz；掩码 0x09AC；电压 3.4 V；步长 35 KB；电流 277 mA。 提醒 gixz34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 gixz34：记录 D05-new-023 的主题为「并发与竞态 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+配置 gixz34：总线 GPIO、掩码 0x4362、温度 47 °C、电流 608 mA。基线 gixz34：总线 GPIO；步长 48 B；电流 790 mA；校验 0x43F8；频率 747 kHz；接口 ADC。对照 gixz34：时钟 76 MHz，温度 66 °C，步长 19 B，功率 246 mW。示例 gixz34：频率 636 kHz；时钟 77 MHz；掩码 0x09AC；电压 3.4 V；步长 35 KB；电流 277 mA。提醒 gixz34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 gixz34：记录 D05-new-023 的主题为「并发与竞态 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：并发与竞态的最小复现已观测证据](./r06-022-concurrency-race-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：并发与竞态的调试上下文打包与修复验证](./r06-024-concurrency-race-context-pack.md)

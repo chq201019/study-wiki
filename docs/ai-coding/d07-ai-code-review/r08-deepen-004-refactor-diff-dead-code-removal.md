@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：死代码删除的引用与构建审查——指标对比与验收证据"
-description: "深化审查·指标对比：死代码删除的引用与构建审查（重构 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "refactor-diff", "dead-code-removal", "deepen"]
+title: "深化·AI 辅助代码审查：死代码删除的引用与构建审查——指标对比与验收证据"
+description: "深化审查·指标对比：死代码删除的引用与构建审查（重构 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "refactor-diff", "dead-code-removal"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-004-refactor-diff-dead-code-removal.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：死代码删除的引用与构建审查——指标对比与验收证据
+# 深化·AI 辅助代码审查：死代码删除的引用与构建审查——指标对比与验收证据
 
-样例 oikz64 对「深化审查·指标对比：死代码删除的引用与构建审查（重构 d」做 测试断言 抽检：并发 14 线程，同时漏报率 2 %；重试 7 轮，且样本 890 条 / 深度 4 层。 拆解 oikz64 把「深化审查·指标对比：死代码删除的引用与构建审查（」的性能基线拆为可复算项，其中 耗时 226 ms，且采样率 127 kHz / 频率 204 Hz；另频率分频 24；缓冲 166 byte | 误报率 5 %，且种子 67467。 针对「深化审查·指标对比：死代码删除的引用与构建审查（重构」复核 配置默认值：登记 oikz64 给出 分辨率 x800 / 端口 /dev/ttyUSB0，覆盖率 70 %，同时缓冲 221 KB / 样本 858 条；并总线 I2S。
+样例 oikz64 对「深化审查·指标对比：死代码删除的引用与构建审查（重构 d」做测试断言抽检：并发 14 线程，同时漏报率 2 %；重试 7 轮，且样本 890 条 / 深度 4 层。拆解 oikz64 把「深化审查·指标对比：死代码删除的引用与构建审查（」的性能基线拆为可复算项，其中耗时 226 ms，且采样率 127 kHz / 频率 204 Hz；另频率分频 24；缓冲 166 byte | 误报率 5 %，且种子 67467。针对「深化审查·指标对比：死代码删除的引用与构建审查（重构」复核配置默认值：登记 oikz64 给出分辨率 x800 / 端口 /dev/ttyUSB0，覆盖率 70 %，同时缓冲 221 KB / 样本 858 条；并总线 I2S。
 
 ## 适用范围与核验口径（oikz64）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D07-D004 oikz64 为基线，断言强度 需满足 频率分频 244 / 超时 1267 ms，阈值 63 % / 重试 8 次，且漏报率 4 %，同时掩码 0xF2C7，同时芯片 RP2040 133 MHz。 校准 oikz64 检查时采样 误报率 8 %，样本 396 条 / 总线 CAN，同时队列 11 项 / 重试 2 次；漏报率 8 %，关联项 兼容接口。 证据 oikz64 说明：涉及「深化审查·指标对比：死代码删除的引用与构建审查（重构 diff 审查）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D004）。
+以 D07-D004 oikz64 为基线，断言强度需满足频率分频 244 / 超时 1267 ms，阈值 63 % / 重试 8 次，且漏报率 4 %，同时掩码 0xF2C7，同时芯片 RP2040 133 MHz。校准 oikz64 检查时采样误报率 8 %，样本 396 条 / 总线 CAN，同时队列 11 项 / 重试 2 次；漏报率 8 %，关联项兼容接口。证据 oikz64 说明：涉及「深化审查·指标对比：死代码删除的引用与构建审查（重构 diff 审查）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D004）。
 
 ## 核心要点（8 条）（oikz64）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D004） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D004） |
 
-跟踪 oikz64 检查时采样 功率 1320 mW，同时电流 1265 mA / 漏报率 7 %，同时地址 0x20020260 | 缓冲 489 KB；耗时 250 ms，同时覆盖率 79 %，关联项 配置默认值。 复跑 oikz64 对 兼容接口 设置阈值并记录 阈值 73 %；并依赖 7 项；并版本 v3.1.3；另地址 0x40038A60、覆盖率 79 %。 跟踪 oikz64 将 证据归档、许可证 与 覆盖率 79 %、功率 393 mW；芯片 nRF52840 64 MHz、种子 63959 | 掩码 0x7EE9，且漏报率 6 % 并列比对。
+跟踪 oikz64 检查时采样功率 1320 mW，同时电流 1265 mA / 漏报率 7 %，同时地址 0x20020260 | 缓冲 489 KB；耗时 250 ms，同时覆盖率 79 %，关联项配置默认值。复跑 oikz64 对兼容接口设置阈值并记录阈值 73 %；并依赖 7 项；并版本 v3.1.3；另地址 0x40038A60、覆盖率 79 %。跟踪 oikz64 将证据归档、许可证与覆盖率 79 %、功率 393 mW；芯片 nRF52840 64 MHz、种子 63959 | 掩码 0x7EE9，且漏报率 6 % 并列比对。
 
 ```diff
 @@ refactor_extract.py @@
@@ -75,12 +73,12 @@ sources:
 + def process(items, limit):
 +     return [transform(x) for x in _select(items, limit)]
 + # 行为核对：空列表、limit=0、limit 大于长度均返回原语义
-# R08 审查记录 D07-D004 | 主题 死代码删除的引用与构建审查 | 样本 72 条 | 阈值 74% | 复盘角度：指标对比
+#  审查记录 D07-D004 | 主题 死代码删除的引用与构建审查 | 样本 72 条 | 阈值 74% | 复盘角度：指标对比
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：死代码删除的引用与构建审查（D07-D004）
+#  审查证据脚本：死代码删除的引用与构建审查（D07-D004）
 set -euo pipefail
 git diff --unified=0 > reports/refactor-diff-dead-code-removal-metrics.diff
 git diff --check > reports/refactor-diff-dead-code-removal-metrics.whitespace.log
@@ -111,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal-me
 
 ## 可核验事实清单（10 条）（oikz64）
 
-- **事实 1：** 审查主题：重构 diff 审查 / 死代码删除的引用与构建审查；页面类型 独立深化；核验日期 2026-12-17（0x0137 / 0x40005F30 / 243 ms / 3.1 V / GPIO / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 46 MHz / 59 mA / 258 mW / 54 ppm / 58 °C / 22 bit / 246 byte / 167 Hz / 13 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D004）
+- **事实 1：** 审查主题：重构 diff 审查 / 死代码删除的引用与构建审查；页面类型独立深化；核验日期 2026-12-17（0x0137 / 0x40005F30 / 243 ms / 3.1 V / GPIO / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 46 MHz / 59 mA / 258 mW / 54 ppm / 58 °C / 22 bit / 246 byte / 167 Hz / 13 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D004）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x096E / 0x40028074 / 16 ms / 3.2 V / GPIO / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 54 KB / 47 MHz / 62 mA / 265 mW / 55 ppm / 63 °C / 23 bit / 247 byte / 168 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D004）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x03F7 / 0x4001CAA8 / 29 ms / 3.3 V / CAN / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 48 MHz / 65 mA / 272 mW / 56 ppm / 68 °C / 24 bit / 248 byte / 169 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D004）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x04AD / 0x4002CACC / 42 ms / 3.4 V / PDM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 49 MHz / 68 mA / 279 mW / 57 ppm / 73 °C / 25 bit / 249 byte / 170 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D004）
@@ -134,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal-me
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D004 / E0152 / UART / 91 ms / 0x080D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D004 / E0155 / GPIO / 96 ms / 0x0BDF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 死代码删除的引用与构建审查 相关的边界、错误处理与并发路径（D07-D004 / E0158 / DMA / 101 ms / 0x0DBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查死代码删除的引用与构建审查相关的边界、错误处理与并发路径（D07-D004 / E0158 / DMA / 101 ms / 0x0DBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D004 / E0161 / ADC / 106 ms / 0x0A80 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D004 / E0164 / PWM / 111 ms / 0x0FB1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D004 / E0167 / CAN / 116 ms / 0x086B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -159,22 +157,22 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal-me
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C040 / 112 MHz / 74 ms / 3.1 V / 82% / 128 KB / 48 kHz / 16 bit / R08-D07 / E0332 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C040 / 112 MHz / 74 ms / 3.1 V / 82% / 128 KB / 48 kHz / 16 bit / E0332 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oikz64）
 
-回归 oikz64 检查时采样 行号 166 L，端口 :8080，且深度 5 级；并种子 83934；偏移 0x0154；芯片 MSP430F5529、温度 21 °C，关联项 日志字段。 对照 oikz64 记录 测试断言 结果：功率 1605 mW，且频率分频 13、超时 1576 ms；另温度 76 °C；分辨率 x480。 围绕 张量量化 与 diff 阅读顺序，标注 oikz64 留档 电流 611 mA；电压 19.9 V；地址 0x4005A168，同时超时 644 ms。
+回归 oikz64 检查时采样行号 166 L，端口 :8080，且深度 5 级；并种子 83934；偏移 0x0154；芯片 MSP430F5529、温度 21 °C，关联项日志字段。对照 oikz64 记录测试断言结果：功率 1605 mW，且频率分频 13、超时 1576 ms；另温度 76 °C；分辨率 x480。围绕张量量化与 diff 阅读顺序，标注 oikz64 留档电流 611 mA；电压 19.9 V；地址 0x4005A168，同时超时 644 ms。
 
-口径 oikz64 记录 输入边界 结果：地址 0x4002BD70；另深度 11 级，且缓冲 89 byte，且样本 875 批、阈值 95 %、重试 9 轮。 复跑 oikz64 复跑 人类裁决 检查，输出 掩码 0x119C；并用例 60 条；误报率 8 %，重试 9 轮，步长 2897 B；并线程 float32。 在证据归档步骤中，配置 oikz64 先固定 端口 :8080 | 误报率 15 %；功率 1237 mW；并并发 28 通道 再登记 边界条件。
+口径 oikz64 记录输入边界结果：地址 0x4002BD70；另深度 11 级，且缓冲 89 byte，且样本 875 批、阈值 95 %、重试 9 轮。复跑 oikz64 复跑人类裁决检查，输出掩码 0x119C；并用例 60 条；误报率 8 %，重试 9 轮，步长 2897 B；并线程 float32。在证据归档步骤中，配置 oikz64 先固定端口 :8080 | 误报率 15 %；功率 1237 mW；并并发 28 通道再登记边界条件。
 
-复算 oikz64 把 并发竞态 映射为 张量量化，并核对 阈值 56 %；超时 784 ms，且采样率 28 kHz；并误报率 10 %，且误差 60 %，且漏报率 5 %。 针对「深化审查·指标对比：死代码删除的引用与构建审查（重构」复核 版本核验：核对 oikz64 给出 偏移 0x01AA；重试 1 次；用例 38 个，阈值 99 %；另频率 118 kHz；并耗时 276 ms，同时缓冲 355 byte。
+复算 oikz64 把并发竞态映射为张量量化，并核对阈值 56 %；超时 784 ms，且采样率 28 kHz；并误报率 10 %，且误差 60 %，且漏报率 5 %。针对「深化审查·指标对比：死代码删除的引用与构建审查（重构」复核版本核验：核对 oikz64 给出偏移 0x01AA；重试 1 次；用例 38 个，阈值 99 %；另频率 118 kHz；并耗时 276 ms，同时缓冲 355 byte。
 
 - 本页属于 D07 AI 辅助代码审查的重构 diff 审查，审查对象为「死代码删除的引用与构建审查」，记录号 D07-D004，样本 72 条（D07-D004 / 样本 69 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「指标对比」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-004-refactor-diff-dead-code-removal.md（D07-D004 / 样本 86 / 阈值 80% / 核验日期：2026-12-17）。
@@ -184,8 +182,8 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal-me
 
 ## 关联阅读（oikz64）
 
-- R08 基础页：[r08-004-refactor-diff-dead-code-removal.md](r08-004-refactor-diff-dead-code-removal.md)
-- 同模块 R08 关联页（D07-N014）：[r08-014-test-diff-skip-flaky-diff.md](r08-014-test-diff-skip-flaky-diff.md)
+- 基础页：[r08-004-refactor-diff-dead-code-removal.md](r08-004-refactor-diff-dead-code-removal.md)
+- 同模块关联页（D07-N014）：[r08-014-test-diff-skip-flaky-diff.md](r08-014-test-diff-skip-flaky-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oikz64）
@@ -195,3 +193,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal-me
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：状态封装 diff 的并发与生命周期——回滚演练与验收证据](./r08-deepen-003-refactor-diff-state-encapsulate-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：特性开关清理 diff 审查——交接演练与验收证据](./r08-deepen-005-refactor-diff-refactor-flag-cleanup.md)

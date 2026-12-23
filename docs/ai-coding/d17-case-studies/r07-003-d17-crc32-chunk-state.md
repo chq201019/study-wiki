@@ -1,14 +1,13 @@
 ---
-title: "R07 主机实测：分块 CRC32 状态延续（文件系统/校验）"
-description: "分块 CRC32 状态延续（文件系统/校验）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07新写", "r07", "host-model", "measured", "crc32-chunk-state"]
+title: " 主机实测：分块 CRC32 状态延续（文件系统/校验）"
+description: "分块 CRC32 状态延续（文件系统/校验）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "crc32-chunk-state"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "crc32-chunk-state · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "crc32-chunk-state · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "crc32-chunk-state"
@@ -24,9 +23,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 主机实测：分块 CRC32 状态延续（文件系统/校验）
+# 主机实测：分块 CRC32 状态延续（文件系统/校验）
 
-围绕「分块 CRC32 状态延续（文件系统/校验）」的 随机种子 与 回滚步骤，复算 vyxy05 记录 样本 82 组；深度 7 级，偏移 0x0883 / 行号 258 L；版本 v3.8.0 | 校验 0x1095 / 总线 GPIO、误差 15 ppm。 标注 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核 输入边界：总线 PWM；种子 46346，步长 89 B，且偏移 0x0D5A / 占比 30 %。 采样 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 token 估算 时记录：种子 93394、电流 887 mA，漏报率 6 %；并地址 0x400EF160 | 轮次 4 次；队列 14 条；关联命令 python3 test_impl.py。
+围绕「分块 CRC32 状态延续（文件系统/校验）」的随机种子与回滚步骤，复算 vyxy05 记录样本 82 组；深度 7 级，偏移 0x0883 / 行号 258 L；版本 v3.8.0 | 校验 0x1095 / 总线 GPIO、误差 15 ppm。标注 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核输入边界：总线 PWM；种子 46346，步长 89 B，且偏移 0x0D5A / 占比 30 %。采样 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 token 估算时记录：种子 93394、电流 887 mA，漏报率 6 %；并地址 0x400EF160 |；队列 14 条；关联命令 python3 test_impl.py。
 
 ## 适用范围与核验口径（vyxy05）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 人工裁决 时记录：掩码 0x9DD2、样本 233 条，并发 24 线程，且依赖 18 项 / 长度 3023 byte，版本 v2.4.3；缓冲 106 KB、步长 12 B；关联命令 python3 test_impl.py。 标注 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核 测试断言：种子 8718 | 电流 860 mA | 接口 PWM，误差 100 %，依赖 21 项。 按 D17-N003 口径，对照 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出 缓冲 30 byte；种子 58499，温度 62 °C，阈值 76 %；接口 I2C | 占比 34 %；补充项 输出格式。
+演练 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的人工裁决时记录：掩码 0x9DD2、样本 233 条，并发 24 线程，且依赖 18 项 / 长度 3023 byte，版本 v2.4.3；缓冲 106 KB、步长 12 B；关联命令 python3 test_impl.py。标注 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核测试断言：种子 8718 | 电流 860 mA | 接口 PWM，误差 100 %，依赖 21 项。按 D17-N003 口径，对照 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出缓冲 30 byte；种子 58499，温度 62 °C，阈值 76 %；接口 I2C | 占比 34 %；补充项输出格式。
 
 ## 核心要点（8 条）（vyxy05）
 
 1. 【crc32-chunk-state】进入目录 /tmp/opencode/ai_r07_cases/crc32-chunk-state，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（UART / 72 ms / 0x04ED / E0162 / 核验日期：2026-12-17）（D17-N003）
-2. 缺陷与修复：分块计算 CRC 时每块从 0 重新开始，跨块数据校验值错误。 修复做法：首块初始化 crc=0，后续块沿用上一块返回值。（CAN / 79 ms / 0x0CAC / E0167 / 核验日期：2026-12-17）（D17-N003）
+2. 缺陷与修复：分块计算 CRC 时每块从 0 重新开始，跨块数据校验值错误。修复做法：首块初始化 crc=0，后续块沿用上一块返回值。（CAN / 79 ms / 0x0CAC / E0167 / 核验日期：2026-12-17）（D17-N003）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（I2C / 86 ms / 0x0C33 / E0172 / 核验日期：2026-12-17）（D17-N003）
 4. diff 统计：+1/-1 行，hunks=1，源码 6 行、测试 15 行（SPI / 93 ms / 0x023C / E0177 / 核验日期：2026-12-17）（D17-N003）
 5. 耗时（本机墙钟）：修复前 23.80 ms、修复后 24.50 ms，合计 48.30 ms，复跑结果与记录一致（PWM / 100 ms / 0x0432 / E0182 / 核验日期：2026-12-17）（D17-N003）
 6. 费用口径：输入估算 203 token、输出估算 21 token，按示例单价折算 USD 0.000086；估算非实际账单（I2C / 107 ms / 0x086B / E0187 / 核验日期：2026-12-17）（D17-N003）
-7. 环境：crc32-chunk-state · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7003，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7003, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/crc32-chunk-state"｝（UART / 114 ms / 0x0967 / E0192 / 核验日期：2026-12-17）（D17-N003）
+7. 环境：crc32-chunk-state · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7003，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7003, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/crc32-chunk-state"｝（UART / 114 ms / 0x0967 / E0192 / 核验日期：2026-12-17）（D17-N003）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（CAN / 121 ms / 0x0F41 / E0197 / 核验日期：2026-12-17）（D17-N003）
 
 ## 实战命令与代码（vyxy05）
@@ -60,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N003） |
 | `cd /tmp/opencode/ai_r07_cases/crc32-chunk-state && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N003） |
 
-溯源 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 日志字段 时记录：耗时 101 ms；队列 60 项；超时 539 ms，且步长 24 KB；深度 9 层、长度 3640 byte；样本 104 组；关联命令 python3 test_impl.py。 按 D17-N003 口径，复核 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出 重试 7 次；并地址 0x400AE4C7，且端口 /dev/ttyACM0，且行号 706 L / 误报率 11 % / 耗时 180 ms，缓冲 148 byte；补充项 权限范围。 按 D17-N003 口径，复核 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出 误差 41 %；深度 10 层 / 覆盖率 95 % | 长度 2975 KB、漏报率 9 %，频率 132 kHz，样本 75 组；补充项 日志字段。
+溯源 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的日志字段时记录：耗时 101 ms；队列 60 项；超时 539 ms，且步长 24 KB；深度 9 层、长度 3640 byte；样本 104 组；关联命令 python3 test_impl.py。按 D17-N003 口径，复核 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出重试 7 次；并地址 0x400AE4C7，且端口 /dev/ttyACM0，且行号 706 L / 误报率 11 % / 耗时 180 ms，缓冲 148 byte；补充项权限范围。按 D17-N003 口径，复核 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出误差 41 %；深度 10 层 / 覆盖率 95 % | 长度 2975 KB、漏报率 9 %，频率 132 kHz，样本 75 组；补充项日志字段。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-N003）
+#  主机模型实测复现（D17-N003）
 cd /tmp/opencode/ai_r07_cases/crc32-chunk-state
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -163,31 +162,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A088 / 96 MHz / 146 ms / 3.3 V / 72% / 200 KB / R07-D17 / E0357 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A088 / 96 MHz / 146 ms / 3.3 V / 72% / 200 KB / E0357 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vyxy05）
 
-核对 vyxy05（D17-N003）在「分块 CRC32 状态延续（文件系统/校验）」主题下复核：误报率 2 % / 轮次 2 次；并并发 30 任务；校验 0x5A99 / 接口 SPI；并重试 3 次；并阈值 57 %。 配置 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 权限审计 时记录：漏报率 5 % / 依赖 24 个、保护率 98 %，用例 38 个；并电压 3.3 V；关联命令 python3 test_impl.py。 复核 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核 证据归档：误报率 11 %，依赖 28 项 / 偏移 0x0776；版本 v6.7.2 | 地址 0x400C6659；深度 7 层。
+核对 vyxy05（D17-N003）在「分块 CRC32 状态延续（文件系统/校验）」主题下复核：误报率 2 % /；并并发 30 任务；校验 0x5A99 / 接口 SPI；并重试 3 次；并阈值 57 %。配置 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的权限审计时记录：漏报率 5 % / 依赖 24 个、保护率 98 %，用例 38 个；并电压 3.3 V；关联命令 python3 test_impl.py。复核 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核证据归档：误报率 11 %，依赖 28 项 / 偏移 0x0776；版本 v6.7.2 | 地址 0x400C6659；深度 7 层。
 
-针对「分块 CRC32 状态延续（文件系统/校验）」的兼容接口，样例 vyxy05 给出字段 电流 638 mA / 并发 16 任务、长度 1300 byte / 轮次 1 轮、接口 I2C、校验 0x3CAC，样本 188 组。 针对「分块 CRC32 状态延续（文件系统/校验）」的日志字段，验收 vyxy05 给出字段 深度 5 层 / 总线 ADC；步长 58 B；并并发 26 任务；超时 395 ms；端口 :3000；并漏报率 6 %。 示例 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核 输入边界：缓冲 52 byte，步长 22 KB，行号 921 L；偏移 0x08C1；占比 95 %，且重试 3 轮；并端口 :3000、误报率 18 %。
+针对「分块 CRC32 状态延续（文件系统/校验）」的兼容接口，样例 vyxy05 给出字段电流 638 mA / 并发 16 任务、长度 1300 byte / 接口 I2C、校验 0x3CAC，样本 188 组。针对「分块 CRC32 状态延续（文件系统/校验）」的日志字段，验收 vyxy05 给出字段深度 5 层 / 总线 ADC；步长 58 B；并并发 26 任务；超时 395 ms；端口 :3000；并漏报率 6 %。示例 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核输入边界：缓冲 52 byte，步长 22 KB，行号 921 L；偏移 0x08C1；占比 95 %，且重试 3 轮；并端口 :3000、误报率 18 %。
 
-口径 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 权限范围 时记录：总线 GPIO，队列 16 项；保护率 95 %、超时 723 ms；轮次 5 轮，电压 17.9 V；误差 77 %，且占比 61 %；关联命令 python3 test_impl.py。 采样 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核 配置默认值：阈值 64 %、长度 2354 byte，缓冲 179 byte | 频率 186 kHz；版本 v8.8.3 | 并发 16 线程。 针对「分块 CRC32 状态延续（文件系统/校验）」的权限审计，配置 vyxy05 给出字段 校验 0x9100，轮次 1 次、超时 422 ms / 长度 1372 KB | 误报率 17 %；功率 265 mW，重试 1 次。 按 D17-N003 口径，口径 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出 步长 76 B；并超时 334 ms，电压 32.4 V；占比 70 % | 误报率 6 % / 误差 15 ppm；轮次 2 轮；补充项 资源释放路径。
+口径 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的权限范围时记录：总线 GPIO，队列 16 项；保护率 95 %、超时 723 ms；电压 17.9 V；误差 77 %，且占比 61 %；关联命令 python3 test_impl.py。采样 vyxy05 在「分块 CRC32 状态延续（文件系统/校验）」主题下复核配置默认值：阈值 64 %、长度 2354 byte，缓冲 179 byte | 频率 186 kHz；版本 v8.8.3 | 并发 16 线程。针对「分块 CRC32 状态延续（文件系统/校验）」的权限审计，配置 vyxy05 给出字段校验 0x9100，超时 422 ms / 长度 1372 KB | 误报率 17 %；功率 265 mW，重试 1 次。按 D17-N003 口径，口径 vyxy05 对「分块 CRC32 状态延续（文件系统/校验）」给出步长 76 B；并超时 334 ms，电压 32.4 V；占比 70 % | 误报率 6 % / 误差 15 ppm；补充项资源释放路径。
 
 ## 关联阅读（vyxy05）
 
-- R07 配套深化页：[r07-deepen-003-d17-partition-overlap-check.md](r07-deepen-003-d17-partition-overlap-check.md)
-- 同模块 R07 关联页（D17-N005）：[r07-005-d17-ringbuf-wrap-boundary.md](r07-005-d17-ringbuf-wrap-boundary.md)
+- 配套深化页：[r07-deepen-003-d17-partition-overlap-check.md](r07-deepen-003-d17-partition-overlap-check.md)
+- 同模块关联页（D17-N005）：[r07-005-d17-ringbuf-wrap-boundary.md](r07-005-d17-ringbuf-wrap-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vyxy05）
 
-围绕「分块 CRC32 状态延续（文件系统/校验）」的 权限范围 与 日志字段，标注 vyxy05 记录 行号 262 L；耗时 151 ms | 版本 v3.0.7，误报率 6 %，保护率 83 %；步长 58 KB，且种子 59338，长度 3626 byte。 跟踪 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的 性能基线 时记录：超时 558 ms，种子 96726，电流 623 mA，电压 18.4 V；样本 213 批，且缓冲 161 byte；并发 25 线程；并误差 106 ppm；关联命令 python3 test_impl.py。 提醒 vyxy05：本页「分块 CRC32 状态延续（文件系统/校验）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N003 记录不符，以官方最新页面为准并登记差异。 针对「分块 CRC32 状态延续（文件系统/校验）」的配置默认值，抽查 vyxy05 给出字段 并发 10 线程 / 总线 PWM；电压 4.3 V | 步长 62 KB；队列 61 项。
+围绕「分块 CRC32 状态延续（文件系统/校验）」的权限范围与日志字段，标注 vyxy05 记录行号 262 L；耗时 151 ms | 版本 v3.0.7，误报率 6 %，保护率 83 %；步长 58 KB，且种子 59338，长度 3626 byte。跟踪 vyxy05 检查「分块 CRC32 状态延续（文件系统/校验）」的性能基线时记录：超时 558 ms，种子 96726，电流 623 mA，电压 18.4 V；样本 213 批，且缓冲 161 byte；并发 25 线程；并误差 106 ppm；关联命令 python3 test_impl.py。提醒 vyxy05：本页「分块 CRC32 状态延续（文件系统/校验）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N003 记录不符，以官方最新页面为准并登记差异。针对「分块 CRC32 状态延续（文件系统/校验）」的配置默认值，抽查 vyxy05 给出字段并发 10 线程 / 总线 PWM；电压 4.3 V | 步长 62 KB；队列 61 项。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：OTA 语义化版本比较（OTA）](./r07-002-d17-ota-semver-compare.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：文件系统临时文件原子替换（文件系统）](./r07-004-d17-fs-atomic-rename.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32L0 错误码速查表：I2C 引脚复用/上拉导致的电平错误（STM32L010F4P6 · R03-003）"
-description: "STM32L0 错误码速查表：I2C 引脚复用/上拉导致的电平错误；适用 STM32L010F4P6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L0 错误码速查表：I2C 引脚复用/上拉导致的电平错误（STM32L010F4P6）"
+description: "STM32L0 错误码速查表：I2C 引脚复用/上拉导致的电平错误；适用 STM32L010F4P6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-l0"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-l0"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / STM32L010F4P6 / STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L0 错误码速查表：I2C 引脚复用/上拉导致的电平错误（STM32L010F4P6 · R03-003）
+# STM32L0 错误码速查表：I2C 引脚复用/上拉导致的电平错误（STM32L010F4P6）
 
-> **适用型号/版本**：STM32L0（代表：STM32L010F4P6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STM32L0（代表：STM32L010F4P6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 引脚复用/上拉导致的电平错误｜典型错误与触发条件**：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）；HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **I2C 引脚复用/上拉导致的电平错误｜状态与寄存器定位**：先比对 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 与 HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） 的状态/错误标志；I2C_CR2、I2C_TIMINGR 需回读；HAL_I2C_ERROR_ARLO（多主仲裁丢失）。
 5. **I2C 引脚复用/上拉导致的电平错误｜电气与接线排查**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；I2C 为开漏总线，需外部 4.7k 上拉（400 kHz/长线按总线电容计算）。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C 引脚复用/上拉导致的电平错误｜时钟/波特率/位定时查验**：I2C_ISR 与 HAL_I2C_Mem_Read() 相应的时钟源/分频/采样点按数据手册重算；HAL_I2C_ERROR_ARLO（多主仲裁丢失） 常由时钟误差、预分频或晶振负载电容引起。
+6. **I2C 引脚复用/上拉导致的电平错误｜时钟/波特率/位定时查验**：I2C_ISR 与 HAL_I2C_Mem_Read 相应的时钟源/分频/采样点按数据手册重算；HAL_I2C_ERROR_ARLO（多主仲裁丢失） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C 引脚复用/上拉导致的电平错误｜中断/DMA/标志清除边界**：HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C 引脚复用/上拉导致的电平错误｜四类总线错误交叉区分**：同页还需区分 SPI：HAL_SPI_ERROR_OVR（接收溢出未及时读）；UART：HAL_UART_ERROR_FE（帧错误，波特率/地线异常）；CAN：EFLG.TXBO/TXEP/RXEP 标志置位（总线无 ACK/终端缺失）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 引脚复用/上拉导致的电平错误｜定位命令与日志**：arm-none-eabi-gcc --version；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L0 HAL · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · R03-003
+/* STM32Cube STM32L0 HAL · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · 
  * 主题: I2C 引脚复用/上拉导致的电平错误 | 适用: STM32L010F4P6 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32l0xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32L0（STM32L010F4P6）的「I2C 引脚复用/上拉导致的电平错误」场景，先锁定焦点资源 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 与 HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32L0（STM32L010F4P6）的「I2C 引脚复用/上拉导致的电平错误」场景，先锁定焦点资源 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 与 HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_i2c_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「I2C 引脚复用/上拉导致的电平错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（STM32L010F4P6）：围绕「I2C 引脚复用/上拉导致的电平错误」在 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 上搭建最小复验，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `I2C_CR2` 的读回值。
-- 任务 B：以 HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） 作交叉查验，对照 `I2C_TIMINGR` 与 `PB10 SCL / PB11 SDA（I2C2）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） 作交叉查验，对照 `I2C_TIMINGR` 与 `PB10 SCL / PB11 SDA（I2C2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L010F4P6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 STM32L010F4P6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STM32L0 | STM32L010F4P6
+#  复核命令单 | STM32L0 | STM32L010F4P6
 # 主题: I2C 引脚复用/上拉导致的电平错误 | 总线: I2C | 焦点: HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） / HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） 复用与电平核对 | R03-003-P414 |
-| 寄存器与标志 | I2C_CR2 / I2C_ISR | 示例地址 0x34；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual 读回 | R03-003-R191 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T136 |
-| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 26 ms；清标志后重试并记录波形 | R03-003-E759 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32L010F4P6；保留日志/抓包/寄存器读回 | R03-003-C689 |
+| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） / HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） 复用与电平核对 | |
+| 寄存器与标志 | I2C_CR2 / I2C_ISR | 示例地址 0x34；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 26 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32L010F4P6；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：PB10 SCL / PB11 SDA（I2C2） → I2C_CR2 → HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-stm32-l0-i2c-5861；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x20 0x79 0x6A 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V287 |
-| V2 | `[S] 0x56 0xC7 0x03 0xCC [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V768 |
-| V3 | `[S] 0x28 0x38 0x75 0xE2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V567 |
-| V4 | `[S] 0x69 0x46 0xFE 0xF5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V871 |
-| V5 | `[S] 0x22 0xF7 0x21 0x78 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V218 |
-| V6 | `[S] 0x3D 0x07 0x5F 0xE3 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V399 |
-| V7 | `[S] 0x5E 0x25 0xCF 0x9F [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V318 |
-| V8 | `[S] 0x4C 0x28 0xEA 0x61 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V205 |
+| V1 | `[S] 0x20 0x79 0x6A 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x56 0xC7 0x03 0xCC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x28 0x38 0x75 0xE2 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x69 0x46 0xFE 0xF5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x22 0xF7 0x21 0x78 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3D 0x07 0x5F 0xE3 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x5E 0x25 0xCF 0x9F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x4C 0x28 0xEA 0x61 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x34; SPEED=100000; BITRATE=500k; SAMPLE=85; TIMEOUT_MS=26
-echo 'R03-003 i2c stm32-l0 597441'
+echo ' i2c stm32-l0 597441'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-003 i2c stm32-l0 597441'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-stm32-l0-error-004.md)
-- [上一轮同类速查表 R02](./r02-stm32-l0-error-003.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l0-error-004.md)
+- [上一轮同类速查表](./r02-stm32-l0-error-003.md)
+
+---
+
+**上一篇**：[STM32L0 错误码速查表：I2C FIFO 溢出/接收丢失（STM32L073RZT6](./r03-stm32-l0-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 错误码速查表：I2C DMA/中断标志未清错误（Nucleo-L053R8](./r03-stm32-l0-error-004.md)

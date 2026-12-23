@@ -1,9 +1,8 @@
 ---
 title: "面向联网固件团队的 Roo Code 弱网与并发压测核对"
-description: "核验 Roo Code 在弱网与并发压测上的事实与边界，并映射到 串口 AT 模组与 UART 日志排错 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "新写", "工具事实卡", "at-uart", "topic/uart"]
+description: "核验 Roo Code 在弱网与并发压测上的事实与边界，并映射到串口 AT 模组与 UART 日志排错调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # 面向联网固件团队的 Roo Code 弱网与并发压测核对
 
-「面向联网固件团队的 Roo Code 弱网与并发压测核对」不假设读者已记住手册细节，因此把对象「Roo Code（串口 AT 模组与 UART 日志排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-010）。 本页按 弱网与并发压测 组织：验收命令为 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）`，通过标准为「核验 Roo Code 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。
+「面向联网固件团队的 Roo Code 弱网与并发压测核对」不假设读者已记住手册细节，因此把对象「Roo Code（串口 AT 模组与 UART 日志排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-010）。本页按弱网与并发压测组织：验收命令为 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）`，通过标准为「核验 Roo Code 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。
 
 ## 输入与约束锚点：面向联网固件团队的 Roo Code…（D01-new-010）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Roo Code（串口 AT 模组与 UART 日志排错 场景） · 记录 D01-new-010 |
-| 主题焦点 | 核验 Roo Code 在弱网与并发压测上的事实与边界，并映射到 串口 AT 模组与 UART 日志排错 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16） · 记录 D01-new-010 |
+| 页面对象 | Roo Code（串口 AT 模组与 UART 日志排错场景） · 记录 D01-new-010 |
+| 主题焦点 | 核验 Roo Code 在弱网与并发压测上的事实与边界，并映射到串口 AT 模组与 UART 日志排错调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16） · 记录 D01-new-010 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D01-new-010 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D01-new-010 |
 | 主验证命令 | `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` · 记录 D01-new-010 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：VS Code 扩展市场；支持 Anthropic、OpenAI、Gemini、OpenRouter、Ollama、LM Studio、Bedrock 等 provider。（D01-new-010）
 - **事实 7：** 命令示例：`侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）；命令面板 Roo Code: New Task；.roo/rules 存放规则。`（D01-new-010）
 - **事实 8：** 权限与沙箱：默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode 可限制可用工具组（读/写/浏览器/执行）。（D01-new-010）
-- **事实 9：** 补充能力与网络调试映射：Custom Modes 以 .roomodes YAML 定义 role 与工具组；支持 Boomerang 编排、MCP 与检查点回滚。；本页角度 弱网与并发压测，场景 串口 AT 模组与 UART 日志排错（D01-new-010）
+- **事实 9：** 补充能力与网络调试映射：Custom Modes 以 .roomodes YAML 定义 role 与工具组；支持 Boomerang 编排、MCP 与检查点回滚。；本页角度弱网与并发压测，场景串口 AT 模组与 UART 日志排错（D01-new-010）
 - **事实 10：** 官方来源：Roo Code 文档 https://docs.roocode.com/；核验日期 2026-12-16（D01-new-010）
 
 ## 工程场景与边界条件：面向联网固件团队的 Roo Code…（D01-new-010）
 
-围绕「面向联网固件团队的 Roo Code 弱网与并发压测核对」（记录 D01-new-010），工程对象是 Roo Code（串口 AT 模组与 UART 日志排错 场景），本轮用 弱网与并发压测 把现象、证据与验收拆成可复跑步骤，种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。（记录 S1979-8500/1） 把正常与异常现象都转为可判定条目，并保存到 串口 AT 模组与 UART 日志排错 的证据目录；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S1979-8500/2）
+围绕「面向联网固件团队的 Roo Code 弱网与并发压测核对」（记录 D01-new-010），工程对象是 Roo Code（串口 AT 模组与 UART 日志排错场景），本轮用弱网与并发压测把现象、证据与验收拆成可复跑步骤，种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。（记录 S1979-8500/1） 把正常与异常现象都转为可判定条目，并保存到串口 AT 模组与 UART 日志排错的证据目录；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S1979-8500/2）
 
-检查 D01-new-010 时不要漏掉：只读/写操作权限分级并测试拒绝越界；把它对应到编号 S1979-8500 的命令输出。 本页证据要求写明：核对官方文档、版本与价格/许可字段，并据此记录 S1979-8500。 将 用网络调试任务验证命令与输出 列为 D01-new-010 的必填证据（编号 S1979-8500）。
+检查 D01-new-010 时不要漏掉：只读/写操作权限分级并测试拒绝越界；把它对应到编号 S1979-8500 的命令输出。本页证据要求写明：核对官方文档、版本与价格/许可字段，并据此记录 S1979-8500。将用网络调试任务验证命令与输出列为 D01-new-010 的必填证据（编号 S1979-8500）。
 
-面向 串口 AT 模组与 UART 日志排错，工具身份：Roo Code 属于VS Code 编码代理扩展，厂商 Roo Code，适用版本 2026-12 当前版本（D01-new-010）；若偏差超阈值，按 D01-new-010 的步骤回退（S1979-8500）。 另一条可核验信息：许可事实：Apache-2.0 开源（RooCodeInc/Roo-Code 仓库为准）。（D01-new-010）；它决定 串口 AT 模组与 UART 日志排错 的排错顺序与回退点（D01-new-010 / S1979-8500）（补充：见「面向联网固件团队的 Roo Code 弱网与并发压测核对」）。 示例值核对行（D01-new-010 / S1979-8500）：67 B、CRC16=0xBB4B、-94 dBm、退避 16 s、token 899/179、费用 USD 0.000485。
+面向串口 AT 模组与 UART 日志排错，工具身份：Roo Code 属于VS Code 编码代理扩展，厂商 Roo Code，适用版本 2026-12 当前版本（D01-new-010）；若偏差超阈值，按 D01-new-010 的步骤回退（S1979-8500）。另一条可核验信息：许可事实：Apache-2.0 开源（RooCodeInc/Roo-Code 仓库为准）。（D01-new-010）；它决定串口 AT 模组与 UART 日志排错的排错顺序与回退点（D01-new-010 / S1979-8500）（补充：见「面向联网固件团队的 Roo Code 弱网与并发压测核对」）。示例值核对行（D01-new-010 / S1979-8500）：67 B、CRC16=0xBB4B、-94 dBm、退避 16 s、token 899/179、费用 USD 0.000485。
 
-每条结论都对应 Roo Code 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D01-new-010）。（记录 S1979-8500/3） 验收以「核验 Roo Code 官方价格/版本/许可/数据条款（2026-12-16）」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S1979-8500/4）
+每条结论都对应 Roo Code 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D01-new-010）。（记录 S1979-8500/3） 验收以「核验 Roo Code 官方价格/版本/许可/数据条款（2026-12-16）」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S1979-8500/4）
 
-检查 D01-new-010 时不要漏掉：上下文限制：上下文包括自定义模式 prompt、文件引用、MCP 工具输出与任务历史；受模型窗口限制并支持上下文压缩。（D01-new-010）；把它对应到编号 S1979-8500 的命令输出。 把上述事实落到 串口 AT 模组与 UART 日志排错 场景：命令示例：`侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）；命令面板 Roo Code: New Task；.roo/rules 存放规则。`（D01-new-010），最终以 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 输出复核（D01-new-010 / S1979-8500）。 现场记录要点：补充能力与网络调试映射：Custom Modes 以 .roomodes YAML 定义 role 与工具组；支持 Boomerang 编排、MCP 与检查点回滚。；本页角度 弱网与并发压测，场景 串口 AT 模组与 UART 日志排错（D01-new-010）；填写时附上 D01-new-010 与编号 S1979-8500。 本页 S1979-8500 复算样例：0xBB4B（CRC16）、67 B 载荷、-94 dBm、16 s、899/179 token、USD 0.000485，记录于 D01-new-010。
+检查 D01-new-010 时不要漏掉：上下文限制：上下文包括自定义模式 prompt、文件引用、MCP 工具输出与任务历史；受模型窗口限制并支持上下文压缩。（D01-new-010）；把它对应到编号 S1979-8500 的命令输出。把上述事实落到串口 AT 模组与 UART 日志排错场景：命令示例：`侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）；命令面板 Roo Code: New Task；.roo/rules 存放规则。`（D01-new-010），最终以 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 输出复核（D01-new-010 / S1979-8500）。现场记录要点：补充能力与网络调试映射：Custom Modes 以 .roomodes YAML 定义 role 与工具组；支持 Boomerang 编排、MCP 与检查点回滚。；本页角度弱网与并发压测，场景串口 AT 模组与 UART 日志排错（D01-new-010）；填写时附上 D01-new-010 与编号 S1979-8500。本页 S1979-8500 复算样例：0xBB4B（CRC16）、67 B 载荷、-94 dBm、16 s、899/179 token、USD 0.000485，记录于 D01-new-010。
 
-D01-new-010 把「面向联网固件团队的 Roo Code 弱网与并发压测核对」当作可验证工程：对象 Roo Code（串口 AT 模组与 UART 日志排错 场景），方法 弱网与并发压测，预算口径 种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。（记录 S1979-8500/5） 对 D01-new-010 的预算口径（S1979-8500）：输入 899 token、输出 179 token、折算 USD 0.000485；伴随 0xBB4B/67 B/-94 dBm/16 s 的复算参数。 本页 D01-new-010 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S1979-8500/6）
+D01-new-010 把「面向联网固件团队的 Roo Code 弱网与并发压测核对」当作可验证工程：对象 Roo Code（串口 AT 模组与 UART 日志排错场景），方法弱网与并发压测，预算口径种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。（记录 S1979-8500/5） 对 D01-new-010 的预算口径（S1979-8500）：输入 899 token、输出 179 token、折算 USD 0.000485；伴随 0xBB4B/67 B/-94 dBm/16 s 的复算参数。本页 D01-new-010 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S1979-8500/6）
 
-具体到 D01-new-010：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节。 执行 弱网与并发压测 时注意：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；最终由 D01-new-010 的清单核验（S1979-8500）。 现场核对项（D01-new-010）：典型故障现象：AT 无响应/乱码，同时保留 S1979-8500 的原始输出。
+具体到 D01-new-010：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节。执行弱网与并发压测时注意：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；最终由 D01-new-010 的清单核验（S1979-8500）。现场核对项（D01-new-010）：典型故障现象：AT 无响应/乱码，同时保留 S1979-8500 的原始输出。
 
 ## 落地步骤要点（8 条）（D01-new-010）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-new-010：对象 Roo Code（串口 AT 模组与 UART 日志排错 场景），方法 弱网与并发压测，验收命令 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）`。
-2. **输入证据与上下文。** 把 Roo Code 文档 的适用版本、章节与本地 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-10-weaknet-stress，来源锚点 Roo Code 文档，算例/预算 种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。
-3. **事实参数与口径。** 参数与寄存器以 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 为准，写清单位、位宽与条件（如 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…）；涉及写 1 清除/只读位需回读确认。 核验口径 D01-new-010：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D01-new-010：先执行 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-new-010）：核验 Roo Code 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D01-new-010）：默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode 可限制可用工具组（读/写…；次级风险 请求直连所配置 provider；扩展不训练用户代码，但 provider 条款各异，需核对所选端点与区域。。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485） 记录。 边界记录（D01-new-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-new-010）：下次重跑 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-new-010：对象 Roo Code（串口 AT 模组与 UART 日志排错场景），方法弱网与并发压测，验收命令 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）`。
+2. **输入证据与上下文。** 把 Roo Code 文档的适用版本、章节与本地 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-10-weaknet-stress，来源锚点 Roo Code 文档，算例/预算种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485）。
+3. **事实参数与口径。** 参数与寄存器以 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 为准，写清单位、位宽与条件（如 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…）；涉及写 1 清除/只读位需回读确认。核验口径 D01-new-010：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D01-new-010：先执行 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-new-010）：核验 Roo Code 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D01-new-010）：默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode 可限制可用工具组（读/写…；次级风险请求直连所配置 provider；扩展不训练用户代码，但 provider 条款各异，需核对所选端点与区域。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485） 记录。边界记录（D01-new-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D01-new-010）：下次重跑 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D01-new-010）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 弱网与并发压测 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-010）（补充：见「面向联网固件团队的 Roo Code 弱网与并发压测核对」）。
+以下命令按串口 AT 模组与 UART 日志排错与弱网与并发压测的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-010）（补充：见「面向联网固件团队的 Roo Code 弱网与并发压测核对」）。
 
 ```bash
 侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D01-new-010）
 
-- **误区 1：** 把「默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-010）。 纠正：请求直连所配置 provider；扩展不训练用户代码，但 provider 条款各异，需核对所选端点与区域。（记录 D01-new-010）。
-- **误区 2：** 未核对版本与来源就引用参数：Roo Code 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D01-new-010）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D01-new-010）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 请求直连所配置 provider；扩展不训练用户代码，但 provider…，必须保留失败输出与 diff（D01-new-010）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-010）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485） 仅作口径说明，上板需仪器与环境记录（D01-new-010）。 纠正：默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode 可限制可用工具组（读/写…（记录 D01-new-010）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-010）。 纠正：请求直连所配置 provider；扩展不训练用户代码，但 provider 条款各异，需核对所选端点与区域。（记录 D01-new-010）。
+- **误区 1：** 把「默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-010）。纠正：请求直连所配置 provider；扩展不训练用户代码，但 provider 条款各异，需核对所选端点与区域。（记录 D01-new-010）。
+- **误区 2：** 未核对版本与来源就引用参数：Roo Code 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D01-new-010）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D01-new-010）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖请求直连所配置 provider；扩展不训练用户代码，但 provider…，必须保留失败输出与 diff（D01-new-010）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-010）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1979 示例：帧长 67 B、CRC16=0xBB4B、RSSI -94 dBm、退避 16 s、输入约 899 token/输出约 179 token（示例单价折算 USD 0.000485） 仅作口径说明，上板需仪器与环境记录（D01-new-010）。纠正：默认逐步批准文件修改与命令；可配置 Auto-approve 与只读模式；不同 mode 可限制可用工具组（读/写…（记录 D01-new-010）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-010）。纠正：请求直连所配置 provider；扩展不训练用户代码，但 provider 条款各异，需核对所选端点与区域。（记录 D01-new-010）。
 
 ## 签字前检查（D01-new-010）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-new-010）
 - [ ] 团队席位/预算/退出迁移有记录（D01-new-010）
 - [ ] 已保存 `侧栏选择模式（Code/Architect/Ask/Debug/Orchestrator）` 的原始输出、退出码与版本/日期（2026-12-16）（D01-new-010）
-- [ ] 已核对 Roo Code 文档 的适用版本/章节并标注来源（D01-new-010）
+- [ ] 已核对 Roo Code 文档的适用版本/章节并标注来源（D01-new-010）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-new-010）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-new-010）
 
 ## 关联阅读（D01-new-010）
 
-- R05 配套深化页：[r05-deepen-010-tool-10-weaknet-stress-egress-offline.md](r05-deepen-010-tool-10-weaknet-stress-egress-offline.md)
+- 配套深化页：[r05-deepen-010-tool-10-weaknet-stress-egress-offline.md](r05-deepen-010-tool-10-weaknet-stress-egress-offline.md)
 - 同模块关联：[r05-030-tool-30-audit-license.md](r05-030-tool-30-audit-license.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D01-new-010）
 
-以下来源用于「面向联网固件团队的 Roo Code 弱网与并发压测核对」R05 口径核对（记录 D01-new-010），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「面向联网固件团队的 Roo Code 弱网与并发压测核对」 口径核对（记录 D01-new-010），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-010）
 - Roo Code 仓库：[https://github.com/RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-010）
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-010）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-010）
+
+---
+
+**上一篇**：[Cline 失败案例复盘评估：从官方来源到无线项目验收](./r05-009-tool-09-failure-postmortem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Kilo Code 选型速查：自动化脚本与批处理与协议调试工作流](./r05-011-tool-11-automation.md)

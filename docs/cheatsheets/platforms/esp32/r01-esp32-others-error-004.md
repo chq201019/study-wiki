@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-off / CAN 无数据（ESP32-H2 · R01-004）"
-description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-off / CAN 无数据；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-off / CAN 无数据（ESP32-H2）"
+description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-off / CAN 无数据；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-off / CAN 无数据（ESP32-H2 · R01-004）
+# ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-off / CAN 无数据（ESP32-H2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 
 1. **E (xxx) twai: bus-off / CAN 无数据**：可能原因：CAN 总线无终端/收发器接线/共地/波特率不匹配/收发器 5V vs 3.3V；排查与修复：两端 120Ω 终端；CANH/CANL 双绞线；共地；检查 SN65HVD230 3.3V 供电与 TX/RX 引脚；确认波特率一致；错误计数与恢复；边界/易误判：ESP32 TWAI 不能做 CAN-FD；与 5V CAN 收发器连接需确认逻辑电平。
 2. **E (xxx) esp_ota_ops: OTA image validation failed / invalid app state** — 触发条件：OTA 镜像不完整/签名校验失败/分区大小不足/版本回滚；处理步骤：检查 OTA 分区大小、镜像完整性、签名与版本号；HTTP 下载校验 Content-Length/SHA；保留可回滚的 factory/ota 分区；注意：断电/升级中断可能停留在待验证状态，需回滚机制；先保留原始日志/错误码再修改。
-3. **E (xxx) rmt: ... / WS2812 闪烁或无色**：原因 RMT 通道/内存块不足/时序参数错误/5V 数据电平不足/电源跌落/共地缺失；修复 复位信号 ≥50us；确认数据电平（3.3V→5V 灯带可加电平转换/74HCT245）；灯带电源 5V 独立供电共地并加大电容；按 IDF 版本用新 rmt API；边界条件/易错：长时间灯带从 3.3V 直驱容易不稳定；电源注入与线阻导致末端偏色；若修复无效，回到供电、时钟、共地与接线四项复测。
+3. **E (xxx) rmt: ... / WS2812 闪烁或无色**：原因 RMT 通道/内存块不足/时序参数错误/5V 数据电平不足/电源跌落/共地缺失；修复复位信号 ≥50us；确认数据电平（3.3V→5V 灯带可加电平转换/74HCT245）；灯带电源 5V 独立供电共地并加大电容；按 IDF 版本用新 rmt API；边界条件/易错：长时间灯带从 3.3V 直驱容易不稳定；电源注入与线阻导致末端偏色；若修复无效，回到供电、时钟、共地与接线四项复测。
 4. **Stack smashing protect failure!**：可能原因：栈溢出：局部大数组/深递归/任务栈过小/中断栈；排查与修复：增大任务栈 `xTaskCreate(..., stack_size, ...)`；大缓冲用 static/堆或 PSRAM；避免中断中深调用；启用 stack canary 定位；边界/易误判：默认任务栈在 IDF 与 Arduino 封装下不同，不能照搬。
 5. **Partition table not found / partition ... not found** — 触发条件：分区表未烧录/偏移错/分区名不匹配（nvs/ota/app）；处理步骤：检查分区表 CSV 与 flasher_args.json 的偏移；重烧分区表；确认 `partition_table_offset` 与 bootloader 配置一致；注意：修改分区表后必须重烧 partition-table 与 otadata（视情况）；先保留原始日志/错误码再修改。
-6. **invalid header: 0xffffffff**：原因 Flash 空白/未烧录 bootloader 或分区表，或烧录地址错；修复 烧录 bootloader+partition-table+app 到正确偏移；检查分区表偏移（经典 ESP32 bootloader 0x1000，S3 0x0 等按 IDF 生成）；边界条件/易错：不要依赖旧教程固定偏移；用 `idf.py flash` 或构建生成的 flasher_args.json；若修复无效，回到供电、时钟、共地与接线四项复测。
+6. **invalid header: 0xffffffff**：原因 Flash 空白/未烧录 bootloader 或分区表，或烧录地址错；修复烧录 bootloader+partition-table+app 到正确偏移；检查分区表偏移（经典 ESP32 bootloader 0x1000，S3 0x0 等按 IDF 生成）；边界条件/易错：不要依赖旧教程固定偏移；用 `idf.py flash` 或构建生成的 flasher_args.json；若修复无效，回到供电、时钟、共地与接线四项复测。
 7. **E (xxx) SPI_FAST_FLASH_BOOT: Failed to verify / flash read err, 1000**：可能原因：Flash 引脚被外设占用/Flash 模式错/模组损坏/供电不足；排查与修复：检查 GPIO6–11（classic）/26–37（S3）是否外接；核对模组 Flash 模式与容量；降低 CPU 频率/Flash 频率测试；检查 3.3V 电源；边界/易误判：模组内部 Flash 引脚不可外接；N16R8 的 Octal PSRAM 还会占用 GPIO33–37。
 8. **E (xxx) ledc: ... / PWM 无输出或频率不对** — 触发条件：通道/定时器资源不足/GPIO 复用未配置/频率与分辨率冲突/输出极性；处理步骤：检查 LEDC 通道数（按型号）与 timer 分配；计算 freq/resolution 约束；确认 GPIO 未被其他外设占用；逻辑分析仪测波形；注意：LEDC 高分辨率下频率降低；舵机 50Hz 需足够低分辨率或不同方案；先保留原始日志/错误码再修改。
 9. **E (xxx) adc: ADC2 ... Wi-Fi conflict / ADC reading unstable**：原因 classic ESP32 ADC2 与 Wi-Fi 共用；未校准/衰减配置错/输入阻抗高/电源噪声；修复 Wi-Fi 工作时用 ADC1；按量程设置 attenuation；读取 eFuse 校准值/`adc_cali`；输入加 RC 滤波与缓冲；避免超 VDD33；边界条件/易错：C3/C6 只有 ADC1；S3 ADC2 与 Wi-Fi 共存约束查 TRM/IDF 文档；若修复无效，回到供电、时钟、共地与接线四项复测。
 10. **E (xxx) i2c: / i2c.master: I2C transaction timeout / NACK**：可能原因：I2C 从机无应答：地址错/接线/上拉缺失/供电/总线挂死/线太长；排查与修复：扫描地址（0x3C 等）；确认 4.7kΩ 上拉到 3.3V；缩短线；降低速率到 100kHz；用逻辑分析仪看波形；总线挂死发 9 时钟恢复；边界/易误判：ESP32 的 ADC2/strapping 引脚误用也会导致外设无输出，先核对引脚。
 11. **Brownout detector was triggered** — 触发条件：供电电压跌落：USB 线材压降/外设电流峰值/LDO 余量不足/电池内阻大；处理步骤：换短粗 USB 线/足额电源；3V3 加 100uF+10uF 去耦；大电流外设（Wi-Fi/电机/灯带）独立供电并共地；降低发射功率测试；注意：Brownout 阈值可由 eFuse/寄存器配置，但不要用关闭 Brownout 掩盖供电问题；先保留原始日志/错误码再修改。
-12. **A fatal error occurred: MD5 of file does not match data in flash!**：原因 Flash 写入后校验失败：Flash 质量/频率模式不匹配/供电不稳/写保护；修复 检查 Flash 模式 qio/dio、频率 80/40MHz 与模组匹配；降低写入波特率；换电源线/供电；必要时 erase_flash 重烧；边界条件/易错：不同模组 Flash 厂商/容量不同，不要照抄其他模组的 flash_mode/flash_size；若修复无效，回到供电、时钟、共地与接线四项复测。
+12. **A fatal error occurred: MD5 of file does not match data in flash!**：原因 Flash 写入后校验失败：Flash 质量/频率模式不匹配/供电不稳/写保护；修复检查 Flash 模式 qio/dio、频率 80/40MHz 与模组匹配；降低写入波特率；换电源线/供电；必要时 erase_flash 重烧；边界条件/易错：不同模组 Flash 厂商/容量不同，不要照抄其他模组的 flash_mode/flash_size；若修复无效，回到供电、时钟、共地与接线四项复测。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：错误码 / r01-esp32-others-error-005](./r01-esp32-others-error-005.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-o](./r01-esp32-others-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) ledc: ... /](./r01-esp32-others-error-005.md)

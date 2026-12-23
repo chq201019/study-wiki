@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：测试 Agent 基准"
-description: "测试 Agent 基准：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "test"]
+description: "测试 Agent 基准：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：测试 Agent 基准
 
-示例 vhjj48：样本 22 份；总线 PWM；电流 679 mA；重试 2 轮；掩码 0x99DE；接口 PWM。 配置 vhjj48：重试 6 次、接口 DMA、功率 163 mW、总线 CAN；主题 测试 Agent 基准。 口径 vhjj48：频率 301 kHz、功率 662 mW、校验 0x8BCB、重试 3 次、掩码 0x99DE、样本 60 组。
+示例 vhjj48：样本 22 份；总线 PWM；电流 679 mA；重试 2 轮；掩码 0x99DE；接口 PWM。配置 vhjj48：重试 6 次、接口 DMA、功率 163 mW、总线 CAN；主题测试 Agent 基准。口径 vhjj48：频率 301 kHz、功率 662 mW、校验 0x8BCB、重试 3 次、掩码 0x99DE、样本 60 组。
 
 ## 适用范围与核验口径（privsu）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 vhjj48：样本 34 份；步长 13 B；超时 396 ms；偏移 0x498F。 归档 vhjj48：电压 3.0 V，步长 17 B，频率 320 kHz，偏移 0x498F，掩码 0x99DE。 归档 vhjj48：温度 61 °C、电压 3.1 V、样本 70 组、阈值 91 %。
+记录 vhjj48：样本 34 份；步长 13 B；超时 396 ms；偏移 0x498F。归档 vhjj48：电压 3.0 V，步长 17 B，频率 320 kHz，偏移 0x498F，掩码 0x99DE。归档 vhjj48：温度 61 °C、电压 3.1 V、样本 70 组、阈值 91 %。
 
 ## 核心要点（8 条）（privsu）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-002） |
 | `promptfoo eval -c eval_test-agent-benchmark.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-002） |
 
-记录 vhjj48：步长 20 B；温度 44 °C；电压 2.2 V；样本 25 组；超时 536 ms；功率 449 mW。 核对 vhjj48：接口 ADC；阈值 57 %；时钟 181 MHz；掩码 0x00DB；超时 169 ms。 样例 vhjj48：偏移 0x5F2F；时钟 21 MHz；超时 371 ms；步长 27 KB；掩码 0x99DE。
+记录 vhjj48：步长 20 B；温度 44 °C；电压 2.2 V；样本 25 组；超时 536 ms；功率 449 mW。核对 vhjj48：接口 ADC；阈值 57 %；时钟 181 MHz；掩码 0x00DB；超时 169 ms。样例 vhjj48：偏移 0x5F2F；时钟 21 MHz；超时 371 ms；步长 27 KB；掩码 0x99DE。
 
 ```yaml
 # 评测配置：测试 Agent 基准（D19-new-002）
@@ -146,31 +145,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F096 / 136 MHz / 160 ms / 3.4 V / 73% / 214 KB / R06-D19 / E0918 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F096 / 136 MHz / 160 ms / 3.4 V / 73% / 214 KB / E0918 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（privsu）
 
-样例 vhjj48：时钟 30 MHz，总线 PWM，电压 3.1 V，频率 358 kHz，偏移 0x68B2。 对照 vhjj48：样本 97 条；电流 655 mA；掩码 0x5358；重试 2 轮；步长 40 KB。 口径 vhjj48：校验 0x3251；偏移 0xB6C9；步长 29 KB；时钟 167 MHz；重试 2 次；命令 promptfoo eval -c eval.yaml。
+样例 vhjj48：时钟 30 MHz，总线 PWM，电压 3.1 V，频率 358 kHz，偏移 0x68B2。对照 vhjj48：样本 97 条；电流 655 mA；掩码 0x5358；重试 2 轮；步长 40 KB。口径 vhjj48：校验 0x3251；偏移 0xB6C9；步长 29 KB；时钟 167 MHz；重试 2 次；命令 promptfoo eval -c eval.yaml。
 
-基线 vhjj48：时钟 25 MHz；校验 0xDAD7；步长 14 KB；温度 80 °C。 记录 vhjj48：接口 I2C，阈值 77 %，温度 79 °C，偏移 0x498F。 样例 vhjj48：频率 299 kHz；功率 617 mW；电压 2.3 V；电流 827 mA；步长 35 KB；重试 2 轮。
+基线 vhjj48：时钟 25 MHz；校验 0xDAD7；步长 14 KB；温度 80 °C。记录 vhjj48：接口 I2C，阈值 77 %，温度 79 °C，偏移 0x498F。样例 vhjj48：频率 299 kHz；功率 617 mW；电压 2.3 V；电流 827 mA；步长 35 KB；重试 2 轮。
 
-记录 vhjj48：超时 292 ms；时钟 25 MHz；频率 559 kHz；步长 36 B；样本 75 组。 样例 vhjj48：重试 2 轮；接口 DMA；功率 636 mW；超时 225 ms；电压 3.1 V。 示例 vhjj48：超时 73 ms；阈值 57 %；重试 3 次；时钟 141 MHz。 记录 vhjj48：阈值 76 %；校验 0xDAD7；步长 33 KB；电压 3.2 V。 样例 vhjj48：电压 3.0 V；偏移 0xB6C9；时钟 21 MHz；掩码 0x00DB。
+记录 vhjj48：超时 292 ms；时钟 25 MHz；频率 559 kHz；步长 36 B；样本 75 组。样例 vhjj48：重试 2 轮；接口 DMA；功率 636 mW；超时 225 ms；电压 3.1 V。示例 vhjj48：超时 73 ms；阈值 57 %；重试 3 次；时钟 141 MHz。记录 vhjj48：阈值 76 %；校验 0xDAD7；步长 33 KB；电压 3.2 V。样例 vhjj48：电压 3.0 V；偏移 0xB6C9；时钟 21 MHz；掩码 0x00DB。
 
 ## 关联阅读（privsu）
 
-- R06 配套深化页：[r06-deepen-002-test-agent-benchmark.md](r06-deepen-002-test-agent-benchmark.md)
-- 同模块 R06 关联页（D19-new-006）：[r06-006-tool-comparison.md](r06-006-tool-comparison.md)
+- 配套深化页：[r06-deepen-002-test-agent-benchmark.md](r06-deepen-002-test-agent-benchmark.md)
+- 同模块关联页（D19-new-006）：[r06-006-tool-comparison.md](r06-006-tool-comparison.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 kvc48：样本 67 条，阈值 71%，超时 314 ms，校验 0x0859，ADC 总线 123 MHz，主题 测试 Agent 基准，核验日期 2026-12-17。 记录 kvc48：样本 11 条，阈值 85%，超时 101 ms，校验 0x0439，UART 总线 205 MHz，主题 测试 Agent 基准，核验日期 2026-12-17。
+记录 kvc48：样本 67 条，阈值 71%，超时 314 ms，校验 0x0859，ADC 总线 123 MHz，主题测试 Agent 基准，核验日期 2026-12-17。记录 kvc48：样本 11 条，阈值 85%，超时 101 ms，校验 0x0439，UART 总线 205 MHz，主题测试 Agent 基准，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（privsu）
 
-样例 vhjj48：电流 281 mA；重试 4 次；阈值 72 %；掩码 0x00DB；样本 76 条。 复核 vhjj48：步长 32 KB、偏移 0xB6C9、重试 2 轮、总线 ADC、温度 75 °C、校验 0x36F3。 样例 vhjj48：总线 UART，时钟 157 MHz，样本 114 份，掩码 0x00DB，步长 8 KB，重试 8 轮。 对照 vhjj48：超时 578 ms，校验 0xDAD7，偏移 0xD7E0，功率 643 mW，步长 22 KB。 提醒 vhjj48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试 Agent 基准」记录不符以官方最新页面为准。 核对 vhjj48：记录 D19-new-002 的主题为「测试 Agent 基准」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+样例 vhjj48：电流 281 mA；重试 4 次；阈值 72 %；掩码 0x00DB；样本 76 条。复核 vhjj48：步长 32 KB、偏移 0xB6C9、重试 2 轮、总线 ADC、温度 75 °C、校验 0x36F3。样例 vhjj48：总线 UART，时钟 157 MHz，样本 114 份，掩码 0x00DB，步长 8 KB，重试 8 轮。对照 vhjj48：超时 578 ms，校验 0xDAD7，偏移 0xD7E0，功率 643 mW，步长 22 KB。提醒 vhjj48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试 Agent 基准」记录不符以官方最新页面为准。核对 vhjj48：记录 D19-new-002 的主题为「测试 Agent 基准」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SWE-bench 基准：[https://www.swebench.com/](https://www.swebench.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - HumanEval 仓库：[https://github.com/openai/human-eval](https://github.com/openai/human-eval)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：评测任务集设计](./r06-001-eval-set-design.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：修复成功率](./r06-003-repair-success-rate.md)

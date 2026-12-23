@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 工具链命令速查表：STM32 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-004）"
-description: "跨平台外设/寄存器对照 工具链命令速查表：STM32 构建/烧录；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照工具链命令速查表：STM32 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照工具链命令速查表：STM32 构建/烧录；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台外设/寄存器对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 工具链命令速查表：STM32 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-004）
+# 跨平台外设/寄存器对照工具链命令速查表：STM32 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 
 ## 使用与核验建议
 
-本表用于 跨平台外设/寄存器对照 的「STM32 构建/烧录」核对：先确认供电/共地与 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于跨平台外设/寄存器对照的「STM32 构建/烧录」核对：先确认供电/共地与 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：SWD/BOOT0/目标供电；RDP 解锁会擦除。
 - 边界条件：各平台交叉工具前缀不同；查看 Flash/RAM/符号/崩溃地址。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 - ESP32-S3 TRM v1.8 / STM32 RM0090 Rev 19 / RP2040 Datasheet
 - nRF52840 PS v1.11 / ATmega328P DS40002061B / STC8H Datasheet
 - MSP430F5xx User's Guide SLAU208Q / RK3568 TRM
-- 跨平台外设/寄存器对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台外设/寄存器对照官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-peripheral-toolchain-002](./r01-cross-peripheral-toolchain-002.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照工具链命令速查表：固件格式（ESP32-S3 / STM32F4 / R](./r01-cross-peripheral-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照工具链命令速查表：CAN/RS485 调试（ESP32-S3 / STM](./r01-cross-peripheral-toolchain-005.md)

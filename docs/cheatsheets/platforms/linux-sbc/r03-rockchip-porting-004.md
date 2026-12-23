@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——CAN 控制器/BTR 位定时迁移（ESP32-S3 → RK3568/RK3566/RK3588 · R03-004）"
-description: "RK3568/RK3566/RK3588 移植/验证速查表：CAN 控制器/BTR 位定时迁移；适用 ESP32-S3 → RK3568/RK3566/RK3588 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——CAN 控制器/BTR 位定时迁移（ESP32-S3 → RK3568/RK3566/RK3588）"
+description: "RK3568/RK3566/RK3588 移植/验证速查表：CAN 控制器/BTR 位定时迁移；适用 ESP32-S3 → RK3568/RK3566/RK3588 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/移植/验证"
   - "series/rockchip"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "移植/验证"
 series: "rockchip"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / ESP32-S3 → RK3568/RK3566/RK3588 / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——CAN 控制器/BTR 位定时迁移（ESP32-S3 → RK3568/RK3566/RK3588 · R03-004）
+# RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——CAN 控制器/BTR 位定时迁移（ESP32-S3 → RK3568/RK3566/RK3588）
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：ESP32-S3 → RK3568/RK3566/RK3588）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：ESP32-S3 → RK3568/RK3566/RK3588）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜核心差异总览**：源 CAN 控制器：TWAI（1 路 CAN 2.0B 控制器，经 CAN 收发器）；目标：CAN/FD 控制器（RK3568 CAN0/CAN1 等，按 DT 启用。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜引脚/电平/终端比对**：源侧 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）（3.3 V；GPIO 非 5 V 耐压）；目标侧 CAN0_RX/CAN0_TX 按板级 pinctrl 与外接收发器；无收发器时仅逻辑电平（3.3V 逻辑；5V 仅供电；GPIO 不耐 5V）。建立引脚对照表，比对启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜控制器实例与寄存器改写**：源侧 TWAI_INT_RAW_REG；目标侧 netdev can；RK3568/RK3588 的 CAN 控制器需外接收发器与 120Ω 终端，DT 启用 canX 并设置 pinctrl。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜API/驱动调用对照**：源侧 twai_read_alerts()；目标侧 ip -details -statistics link show can0；SocketCAN 用 ip link 设 bitrate 后 up。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜API/驱动调用对照**：源侧 twai_read_alerts；目标侧 ip -details -statistics link show can0；SocketCAN 用 ip link 设 bitrate 后 up。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜时钟/波特率/位定时与采样点**：源侧 TWAI_ACCEPTANCE_FILTER_REG 的参数按源时钟计算；目标侧按 SocketCAN can_raw 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 TWAI_ALERT_TX_FAILED（发送失败无节点 ACK）；目标侧 can0 不存在（DT can 节点未启用或驱动缺失）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜工具链/构建/烧录迁移**：源侧 idf.py --version；目标侧 gpiodetect；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | RK3568/RK3566/RK3588：CAN0_RX/CAN0_TX 按板级 pinctrl 与外接收发器；无收发器时仅逻辑电平 | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；R03-004 |
-| 控制器实例/寄存器 | ESP32-S3：TWAI_INT_RAW_REG | RK3568/RK3566/RK3588：netdev can | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；R03-004 |
-| API/驱动调用 | ESP32-S3：twai_read_alerts() | RK3568/RK3566/RK3588：ip -details -statistics link show can0 | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；R03-004 |
-| 中断/DMA/错误处理 | ESP32-S3：TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） | RK3568/RK3566/RK3588：can0 不存在（DT can 节点未启用或驱动缺失） | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；R03-004 |
-| 工具链/测试/验证 | ESP32-S3：idf.py --version | RK3568/RK3566/RK3588：gpiodetect | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；R03-004 |
+| 引脚/电平/上拉终端 | ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | RK3568/RK3566/RK3588：CAN0_RX/CAN0_TX 按板级 pinctrl 与外接收发器；无收发器时仅逻辑电平 | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | ESP32-S3：TWAI_INT_RAW_REG | RK3568/RK3566/RK3588：netdev can | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；|
+| API/驱动调用 | ESP32-S3：twai_read_alerts | RK3568/RK3566/RK3588：ip -details -statistics link show can0 | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | ESP32-S3：TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） | RK3568/RK3566/RK3588：can0 不存在（DT can 节点未启用或驱动缺失） | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；|
+| 工具链/测试/验证 | ESP32-S3：idf.py --version | RK3568/RK3566/RK3588：gpiodetect | 按「CAN 控制器/BTR 位定时迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · RK3568/RK3566/RK3588 · CAN · ESP32-S3 → RK3568/RK3566/RK3588
+#  · RK3568/RK3566/RK3588 · CAN · ESP32-S3 → RK3568/RK3566/RK3588
 # 主题: CAN 控制器/BTR 位定时迁移
 ip link show can0
 sudo ip link set can0 up type can bitrate 500000
@@ -74,12 +72,12 @@ cansend can0 123#DEADBEEF
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R03-004'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-本篇面向 RK3568/RK3566/RK3588（ESP32-S3 → RK3568/RK3566/RK3588）的「CAN 控制器/BTR 位定时迁移」场景，先锁定焦点资源 CAN1（按 RK3568/RK3588 型号与板级引出） 与 SPI TFT（spidev + GPIO DC/RST），再用对照表规划引脚/电平/寄存器/命令。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RK3568/RK3566/RK3588（ESP32-S3 → RK3568/RK3566/RK3588）的「CAN 控制器/BTR 位定时迁移」场景，先锁定焦点资源 CAN1（按 RK3568/RK3588 型号与板级引出） 与 SPI TFT（spidev + GPIO DC/RST），再用对照表规划引脚/电平/寄存器/命令。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,58 +91,58 @@ echo 'verify R03-004'
 
 - 步骤 1（引脚与电气）：比对 ESP32-S3 与 RK3568/RK3566/RK3588 的 CAN 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 CAN1（按 RK3568/RK3588 型号与板级引出） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 TWAI_INT_RAW_REG 改写为目标侧 netdev can，重排时钟/复位与引脚复用初始化并回读查明。
-- 步骤 3（API/中断/DMA/错误）：把源侧 twai_read_alerts() 改写为目标侧 ip -details -statistics link show can0，按目标平台重写中断/DMA/过滤器与 can0 不存在（DT can 节点未启用或驱动缺失） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 twai_read_alerts 改写为目标侧 ip -details -statistics link show can0，按目标平台重写中断/DMA/过滤器与 can0 不存在（DT can 节点未启用或驱动缺失） 的错误恢复。
 - 步骤 4（工具链与实测）：按 gpiodetect 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 → RK3568/RK3566/RK3588）：围绕「CAN 控制器/BTR 位定时迁移」在 CAN1（按 RK3568/RK3588 型号与板级引出） 上搭建最小测试，记录 `gpioinfo` 的输出，并复核 `can_bcm` 的读回值。
-- 任务 B：以 SPI TFT（spidev + GPIO DC/RST） 作交叉排查，对照 `DT can 节点` 与 `CAN1（按 RK3568/RK3588 型号与板级引出）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 SPI TFT（spidev + GPIO DC/RST） 作交叉排查，对照 `DT can 节点` 与 `CAN1（按 RK3568/RK3588 型号与板级引出）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「bus-off/error-passive（终端缺失、无节点 ACK、位定时错）」边界场景，按本篇定位步骤排查并用 `gpioset -c gpiochip0 42=1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 → RK3568/RK3566/RK3588｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 → RK3568/RK3566/RK3588｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | RK3568/RK3566/RK3588 | ESP32-S3 → RK3568/RK3566/RK3588
+#  复核命令单 | RK3568/RK3566/RK3588 | ESP32-S3 → RK3568/RK3566/RK3588
 # 主题: CAN 控制器/BTR 位定时迁移 | 总线: CAN | 焦点: CAN1（按 RK3568/RK3588 型号与板级引出）
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
 gpiodetect
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | CAN1（按 RK3568/RK3588 型号与板级引出）；SPI TFT（spidev + GPIO DC/RST） | CAN1（按 RK3568/RK3588 型号与板级引出） / SPI TFT（spidev + GPIO DC/RST） 复用与电平核对 | R03-004-P748 |
-| 寄存器与标志 | SocketCAN can_raw / DT can 节点 | 示例地址 0x32；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-004-R085 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T987 |
-| 错误注入与恢复 | ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪） | 轮询超时 31 ms；清标志后重试并记录波形 | R03-004-E705 |
-| 复核命令与证据 | `gpioset -c gpiochip0 42=1` | ESP32-S3 → RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | R03-004-C978 |
+| 本页引脚组合 | CAN1（按 RK3568/RK3588 型号与板级引出）；SPI TFT（spidev + GPIO DC/RST） | CAN1（按 RK3568/RK3588 型号与板级引出） / SPI TFT（spidev + GPIO DC/RST） 复用与电平核对 | |
+| 寄存器与标志 | SocketCAN can_raw / DT can 节点 | 示例地址 0x32；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪） | 轮询超时 31 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioset -c gpiochip0 42=1` | ESP32-S3 → RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：CAN1（按 RK3568/RK3588 型号与板级引出） → SocketCAN can_raw → ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪） → `gpioset -c gpiochip0 42=1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-rockchip-can-7866；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x3ED DLC=8 B9 9D 57 6B 88` | CAN/CAN FD 收发抓包比对 | R03-004-V904 |
-| V2 | `ID 0x437 DLC=8 23 19 CC 12 B8` | CAN/CAN FD 收发抓包比对 | R03-004-V043 |
-| V3 | `ID 0x3D6 DLC=4 3B 19 D6 50 C2` | CAN/CAN FD 收发抓包比对 | R03-004-V148 |
-| V4 | `ID 0x3A3 DLC=2 47 A4 D6 41 D7` | CAN/CAN FD 收发抓包比对 | R03-004-V153 |
-| V5 | `ID 0x5DC DLC=1 5D 7D 66 ED 3B` | CAN/CAN FD 收发抓包比对 | R03-004-V677 |
-| V6 | `ID 0x34D DLC=4 1B DF 34 DE 8C` | CAN/CAN FD 收发抓包比对 | R03-004-V795 |
-| V7 | `ID 0x781 DLC=7 C3 7E 4E FF F3` | CAN/CAN FD 收发抓包比对 | R03-004-V990 |
-| V8 | `ID 0x171 DLC=1 42 89 89 5C 68` | CAN/CAN FD 收发抓包比对 | R03-004-V724 |
+| V1 | `ID 0x3ED DLC=8 B9 9D 57 6B 88` | CAN/CAN FD 收发抓包比对 | |
+| V2 | `ID 0x437 DLC=8 23 19 CC 12 B8` | CAN/CAN FD 收发抓包比对 | |
+| V3 | `ID 0x3D6 DLC=4 3B 19 D6 50 C2` | CAN/CAN FD 收发抓包比对 | |
+| V4 | `ID 0x3A3 DLC=2 47 A4 D6 41 D7` | CAN/CAN FD 收发抓包比对 | |
+| V5 | `ID 0x5DC DLC=1 5D 7D 66 ED 3B` | CAN/CAN FD 收发抓包比对 | |
+| V6 | `ID 0x34D DLC=4 1B DF 34 DE 8C` | CAN/CAN FD 收发抓包比对 | |
+| V7 | `ID 0x781 DLC=7 C3 7E 4E FF F3` | CAN/CAN FD 收发抓包比对 | |
+| V8 | `ID 0x171 DLC=1 42 89 89 5C 68` | CAN/CAN FD 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x32; SPEED=100000; BITRATE=250k; SAMPLE=75; TIMEOUT_MS=31
-echo 'R03-004 can rockchip 760954'
+echo ' can rockchip 760954'
 ```
 
 ## 来源与口径
@@ -163,5 +161,9 @@ echo 'R03-004 can rockchip 760954'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-rockchip-porting-005.md)
-- [上一轮同类速查表 R02](./r02-rockchip-porting-004.md)
+- [相关速查表：（同系列同表型）](./r03-rockchip-porting-005.md)
+- [上一轮同类速查表](./r02-rockchip-porting-004.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK35](./r03-rockchip-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 移植/验证速查表：从全志 H3/H6/A64/D1](./r03-rockchip-porting-005.md)

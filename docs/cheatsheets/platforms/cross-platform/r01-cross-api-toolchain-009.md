@@ -1,15 +1,13 @@
 ---
-title: "跨平台 API 对照 工具链命令速查表：8051 编译下载（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 · R01-009）"
-description: "跨平台 API 对照 工具链命令速查表：8051 编译下载；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 与 各平台官方 SDK 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台 API 对照工具链命令速查表：8051 编译下载（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）"
+description: "跨平台 API 对照工具链命令速查表：8051 编译下载；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派与各平台官方 SDK 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台 API 对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 / 各平台官方 SDK 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "跨平台 API 对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台 API 对照 工具链命令速查表：8051 编译下载（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 · R01-009）
+# 跨平台 API 对照工具链命令速查表：8051 编译下载（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）
 
-> **适用型号/版本**：跨平台 API 对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）｜ **SDK/工具链**：各平台官方 SDK 2026-12 核验版本 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台 API 对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）｜ **SDK/工具链**：各平台官方 SDK 2026-12 核验版本 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ ESP32 JTAG/USB-JTAG；STM32 SWD；RP2040 SWD；nRF SWD；AVR ISP；8051 UART ISP
 
 ## 使用与核验建议
 
-本页聚焦 跨平台 API 对照 的「8051 编译下载」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦跨平台 API 对照的「8051 编译下载」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：冷启动握手；P3.0/P3.1；型号/选项。
 - 边界条件：断开调试器/LED；不同模式平均/峰值电流。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台 API 对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台 API 对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ ESP32 JTAG/USB-JTAG；STM32 SWD；RP2040 SWD；nRF SWD；AVR ISP；8051 UART ISP
 - 各平台官方 SDK 与 API 参考文档（2026-12 核验版）
 - Arduino Reference / ESP-IDF v5.5 / STM32Cube HAL v1.28 / Pico SDK v2.1 / Zephyr 4.x
 - Linux libgpiod v2.x / MicroPython v1.24+ 文档
-- 跨平台 API 对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台 API 对照官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ ESP32 JTAG/USB-JTAG；STM32 SWD；RP2040 SWD；nRF SWD；AVR ISP；8051 UART ISP
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-api-toolchain-007](./r01-cross-api-toolchain-007.md)
+
+---
+
+**上一篇**：[跨平台 API 对照工具链命令速查表：日志系统（ESP32-S3 / STM32F4 / RP](./r01-cross-api-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照模块接线速查表：EEPROM 24C02/AT24C256（跨平台）（ES](./r01-cross-api-wiring-001.md)

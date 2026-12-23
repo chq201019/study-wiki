@@ -1,18 +1,16 @@
 ---
-title: "STM32F7 模块接线速查表：CAN 收发器模块与 120Ω 终端（STM32F746ZGT6 · R03-001）"
-description: "STM32F7 模块接线速查表：CAN 收发器模块与 120Ω 终端；适用 STM32F746ZGT6 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F7 模块接线速查表：CAN 收发器模块与 120Ω 终端（STM32F746ZGT6）"
+description: "STM32F7 模块接线速查表：CAN 收发器模块与 120Ω 终端；适用 STM32F746ZGT6 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
   - "series/stm32-f7"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
 series: "stm32-f7"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F7 / STM32F746ZGT6 / STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F7 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F7 模块接线速查表：CAN 收发器模块与 120Ω 终端（STM32F746ZGT6 · R03-001）
+# STM32F7 模块接线速查表：CAN 收发器模块与 120Ω 终端（STM32F746ZGT6）
 
-> **适用型号/版本**：STM32F7（代表：STM32F746ZGT6）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32F7（代表：STM32F746ZGT6）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **CAN 收发器模块与 120Ω 终端｜电平转换与保护**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **CAN 收发器模块与 120Ω 终端｜四类总线接线交叉查验**：同页还需查验 I2C：I2C OLED（PB6/PB7，4.7k 上拉）；SPI：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；UART：PA2 TX / PA3 RX（USART2）；防止同一排针/跳帽并且占用或电平冲突。
 7. **CAN 收发器模块与 120Ω 终端｜典型模块接线示例**：ADC 光敏（PA1 ADC123_IN1）、按键（PA0 上拉 + EXTI0）、旋转编码器 EC11（TIM3 编码器模式 PA6/PA7）；按模块数据手册复核引脚顺序与电平，先空载量电压再插模块。
-8. **CAN 收发器模块与 120Ω 终端｜驱动设定与软件配合**：HAL_CAN_Start() 与 CAN_MCR 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_TIMEOUT（发送邮箱无空闲或总线忙） 出现时先断线量电平，再查寄存器与日志。
+8. **CAN 收发器模块与 120Ω 终端｜驱动设定与软件配合**：HAL_CAN_Start 与 CAN_MCR 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_TIMEOUT（发送邮箱无空闲或总线忙） 出现时先断线量电平，再查寄存器与日志。
 9. **CAN 收发器模块与 120Ω 终端｜时钟/终端/走线约束**：bxCAN 需设定 BTR 位定时（Prescaler/BS1/BS2/SJW）与过滤器（FMR/FM1R/Fs1R）；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **CAN 收发器模块与 120Ω 终端｜多模块冲突规划**：并且使用 PWM 调光 LED（TIM2_CH1 PA0） 与 舵机 SG90（TIM2_CH2 PA1 50 Hz） 时列出各自占用引脚/地址/片选/总线实例；查验 CAN_MSR 冲突并分配独立 CS/中断/电源使能。
+10. **CAN 收发器模块与 120Ω 终端｜多模块冲突规划**：并且使用 PWM 调光 LED（TIM2_CH1 PA0） 与舵机 SG90（TIM2_CH2 PA1 50 Hz） 时列出各自占用引脚/地址/片选/总线实例；查验 CAN_MSR 冲突并分配独立 CS/中断/电源使能。
 11. **CAN 收发器模块与 120Ω 终端｜测量、抓包与复用复核**：用 STM32CubeMX -q project.ioc 核实设置，用示波器/逻辑分析仪看 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN 收发器模块与 120Ω 终端｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32F7 系列 Errata（2026-12 核验） 与 ST RM0410 STM32F76xxx/77xxx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR/Cache）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F7 bxCAN · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · R03-001
+/* STM32Cube STM32F7 bxCAN · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · 
  * 主题: CAN 收发器模块与 120Ω 终端 | 适用: STM32F746ZGT6 | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f7xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -88,68 +86,68 @@ void r03_can_tx(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F7 的「CAN 收发器模块与 120Ω 终端」，先在实板或仿真中复验 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表），再对照 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F7 的「CAN 收发器模块与 120Ω 终端」，先在实板或仿真中复验 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表），再对照 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_TIMEOUT（发送邮箱无空闲或总线忙）。
 - HAL_CAN_ERROR_BOF（Bus-Off）。
 - HAL_CAN_ERROR_EPV（错误被动）。
-- 复现边界：R03-001 的结论以 STM32CubeF7 v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF7 v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF7 v1.17.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 收发器模块与 120Ω 终端」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32F746ZGT6）：围绕「CAN 收发器模块与 120Ω 终端」在 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并复核 `CAN_MCR` 的读回值。
-- 任务 B：以 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 作交叉复核，对照 `CAN_MSR` 与 `PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表）` 复核波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 作交叉复核，对照 `CAN_MSR` 与 `PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_CAN_ERROR_BOF（Bus-Off）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F746ZGT6｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32F746ZGT6｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32F7 | STM32F746ZGT6
+#  复核命令单 | STM32F7 | STM32F746ZGT6
 # 主题: CAN 收发器模块与 120Ω 终端 | 总线: CAN | 焦点: PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表）
 openocd -f interface/stlink.cfg -f target/stm32f7x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表）；PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） | PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） / PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 复用与电平核对 | R03-001-P295 |
-| 寄存器与标志 | CAN_MCR / CAN_TSR | 示例地址 0x1C；按 ST RM0410 STM32F76xxx/77xxx Reference Manual 读回 | R03-001-R105 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T896 |
-| 错误注入与恢复 | HAL_TIMEOUT（发送邮箱无空闲或总线忙） | 轮询超时 41 ms；清标志后重试并记录波形 | R03-001-E924 |
-| 复核命令与证据 | `cmake --build build --target firmware` | STM32F746ZGT6；保留日志/抓包/寄存器读回 | R03-001-C543 |
+| 本页引脚组合 | PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表）；PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） | PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） / PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） 复用与电平核对 | |
+| 寄存器与标志 | CAN_MCR / CAN_TSR | 示例地址 0x1C；按 ST RM0410 STM32F76xxx/77xxx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_TIMEOUT（发送邮箱无空闲或总线忙） | 轮询超时 41 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake --build build --target firmware` | STM32F746ZGT6；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：PD0 CAN1_RX / PD1 CAN1_TX；PB5 CAN2_RX / PB6 CAN2_TX（按 AF 表） → CAN_MCR → HAL_TIMEOUT（发送邮箱无空闲或总线忙） → `cmake --build build --target firmware`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-stm32-f7-can-4590；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x19C DLC=1 49 6F EA 4D 67` | CAN 2.0B 收发抓包比对 | R03-001-V732 |
-| V2 | `ID 0x31E DLC=5 20 3C 30 0C C2` | CAN 2.0B 收发抓包比对 | R03-001-V540 |
-| V3 | `ID 0x284 DLC=4 60 21 38 AC 29` | CAN 2.0B 收发抓包比对 | R03-001-V883 |
-| V4 | `ID 0x395 DLC=2 0F 4F 48 7C 0C` | CAN 2.0B 收发抓包比对 | R03-001-V040 |
-| V5 | `ID 0x349 DLC=3 0E 0D C3 68 8D` | CAN 2.0B 收发抓包比对 | R03-001-V744 |
-| V6 | `ID 0x47F DLC=4 76 D4 99 67 52` | CAN 2.0B 收发抓包比对 | R03-001-V878 |
-| V7 | `ID 0x2B5 DLC=3 C9 23 DE 17 CE` | CAN 2.0B 收发抓包比对 | R03-001-V584 |
-| V8 | `ID 0x21E DLC=8 14 56 CF B2 95` | CAN 2.0B 收发抓包比对 | R03-001-V057 |
+| V1 | `ID 0x19C DLC=1 49 6F EA 4D 67` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x31E DLC=5 20 3C 30 0C C2` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x284 DLC=4 60 21 38 AC 29` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x395 DLC=2 0F 4F 48 7C 0C` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x349 DLC=3 0E 0D C3 68 8D` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x47F DLC=4 76 D4 99 67 52` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x2B5 DLC=3 C9 23 DE 17 CE` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x21E DLC=8 14 56 CF B2 95` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1C; SPEED=100000; BITRATE=375k; SAMPLE=75; TIMEOUT_MS=41
-echo 'R03-001 can stm32-f7 880779'
+echo ' can stm32-f7 880779'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-001 can stm32-f7 880779'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-f7-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-f7-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f7-wiring-002.md)
+- [上一轮同类速查表](./r02-stm32-f7-wiring-001.md)
+
+---
+
+**上一篇**：[STM32F7 工具链命令速查表：I2C 驱动编译与日志过滤命令（STM32F746ZGT6](./r03-stm32-f7-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F7 模块接线速查表：CAN 2.0B 收发器与分裂终端接线（STM32F767ZIT](./r03-stm32-f7-wiring-002.md)

@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：NVS 键值存储（ESP32-C2 · R01-006）"
-description: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：NVS 键值存储；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：NVS 键值存储（ESP32-C2）"
+description: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：NVS 键值存储；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 API 对照速查表：NVS 键值存储（ESP32-C2 · R01-006）
+# ESP32-C2/C5/C61/H2/P4 API 对照速查表：NVS 键值存储（ESP32-C2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,12 +35,12 @@ sources:
 
 1. **NVS 键值存储**：Arduino-ESP32：`Arduino: Preferences prefs; prefs.begin("ns"); prefs.putString(key,val); prefs.getString()`；ESP-IDF：`ESP-IDF: nvs_flash_init(); nvs_open(); nvs_set_str(); nvs_commit(); nvs_get_str()`；差异/注意：NVS 分区需存在；key ≤15 字符；命名空间/类型；flash 加密下透明加密。
 2. **RMT/WS2812** — Arduino-ESP32 写法：Arduino: Adafruit_NeoPixel / FastLED（可能用 RMT 或 bit-bang）；ESP-IDF 写法：ESP-IDF: rmt_tx 新 API（rmt_new_tx_channel/rmt_transmit）或 SPI 驱动；迁移边界：RMT 通道资源有限；旧 rmt_write_items 已弃用；3.3V 驱动 5V 灯带电平/电源问题；注意初始化顺序/时钟与错误返回。
-3. **定时器/延时**：Arduino-ESP32 → Arduino: millis(); delay(ms); micros(); esp_timer_get_time()；ESP-IDF → ESP-IDF: esp_timer_create/start_periodic/one_shot；vTaskDelay(pdMS_TO_TICKS(ms))；关键差异：delay 阻塞任务；esp_timer 高分辨率回调；IDF 中避免在 ISR 用 vTaskDelay；封装时保留统一错误码与超时。
+3. **定时器/延时**：Arduino-ESP32 → Arduino: millis; delay(ms); micros; esp_timer_get_time；ESP-IDF → ESP-IDF: esp_timer_create/start_periodic/one_shot；vTaskDelay(pdMS_TO_TICKS(ms))；关键差异：delay 阻塞任务；esp_timer 高分辨率回调；IDF 中避免在 ISR 用 vTaskDelay；封装时保留统一错误码与超时。
 4. **FreeRTOS 任务**：Arduino-ESP32：`Arduino: xTaskCreatePinnedToCore(task, "task", stack, arg, prio, &handle, core)`；ESP-IDF：`ESP-IDF: xTaskCreate()/xTaskCreatePinnedToCore() + vTaskDelay()/队列/信号量`；差异/注意：双核 Xtensa/单核 RISC-V 核数不同；任务栈大小/优先级/看门狗注册；Arduino loop 本身是任务。
-5. **I2C 初始化/读写** — Arduino-ESP32 写法：Arduino: Wire.begin(sda, scl, 400000); Wire.beginTransmission(addr); Wire.write(); Wire.endTransmission(); Wire.requestFrom()；ESP-IDF 写法：ESP-IDF v5: i2c_new_master_bus(&bus_cfg); i2c_master_bus_add_device(); i2c_master_transmit()/i2c_master_receive()；迁移边界：IDF 新驱动与旧 i2c_param_config 不同；Arduino 默认引脚按板卡；需上拉；超时/错误返回处理；注意初始化顺序/时钟与错误返回。
-6. **看门狗**：Arduino-ESP32 → Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset()；ESP-IDF → ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置；关键差异：IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位；封装时保留统一错误码与超时。
+5. **I2C 初始化/读写** — Arduino-ESP32 写法：Arduino: Wire.begin(sda, scl, 400000); Wire.beginTransmission(addr); Wire.write; Wire.endTransmission; Wire.requestFrom；ESP-IDF 写法：ESP-IDF v5: i2c_new_master_bus(&bus_cfg); i2c_master_bus_add_device; i2c_master_transmit/i2c_master_receive；迁移边界：IDF 新驱动与旧 i2c_param_config 不同；Arduino 默认引脚按板卡；需上拉；超时/错误返回处理；注意初始化顺序/时钟与错误返回。
+6. **看门狗**：Arduino-ESP32 → Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset；ESP-IDF → ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置；关键差异：IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位；封装时保留统一错误码与超时。
 7. **Bluetooth LE / 蓝牙**：Arduino-ESP32：`Arduino: BLEDevice/BLEServer 或 BluetoothSerial（classic）`；ESP-IDF：`ESP-IDF: NimBLE/Bluedroid GATT API（esp_bt_controller_init/bluedroid 或 nimble_port_init）`；差异/注意：classic 才有 BT Classic；S2 无蓝牙；S3/C3/C6 仅 BLE；协议栈内存/Flash 占用大。
-8. **SPI 初始化/收发** — Arduino-ESP32 写法：Arduino: SPI.begin(sck, miso, mosi, ss); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data)；ESP-IDF 写法：ESP-IDF: spi_bus_initialize(); spi_bus_add_device(); spi_device_transmit()/spi_device_polling_transmit()；迁移边界：IDF 需配置 DMA/队列/片选；Arduino 封装引脚/模式；SPI Flash 占用引脚不可用；注意初始化顺序/时钟与错误返回。
+8. **SPI 初始化/收发** — Arduino-ESP32 写法：Arduino: SPI.begin(sck, miso, mosi, ss); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data)；ESP-IDF 写法：ESP-IDF: spi_bus_initialize; spi_bus_add_device; spi_device_transmit/spi_device_polling_transmit；迁移边界：IDF 需配置 DMA/队列/片选；Arduino 封装引脚/模式；SPI Flash 占用引脚不可用；注意初始化顺序/时钟与错误返回。
 9. **GPIO 输入/上下拉**：Arduino-ESP32 → Arduino: pinMode(pin, INPUT_PULLUP); digitalRead(pin)；ESP-IDF → ESP-IDF: gpio_config({mode=GPIO_MODE_INPUT, pull_up_en=1, pull_down_en=0}); gpio_get_level(pin)；关键差异：仅输入引脚无内部上下拉（classic 34–39）；不同型号 RTC/上下拉能力不同；封装时保留统一错误码与超时。
 10. **OTA 固件升级**：Arduino-ESP32：`Arduino: ArduinoOTA / Update.begin(size); Update.write(); Update.end()`；ESP-IDF：`ESP-IDF: esp_ota_begin(); esp_ota_write(); esp_ota_end(); esp_ota_set_boot_partition()`；差异/注意：需要 OTA 分区表与回滚机制；镜像校验/签名；HTTP 下载完整性；断电风险。
 11. **GPIO 初始化/输出** — Arduino-ESP32 写法：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；ESP-IDF 写法：ESP-IDF: gpio_config(&cfg); gpio_set_level(pin, 1)；迁移边界：IDF 复位后默认输入/高阻；Arduino 封装自动配置；IDF 可直接用 gpio_set_level 前需使能输出；注意初始化顺序/时钟与错误返回。
@@ -52,17 +50,17 @@ sources:
 
 | 功能 | API A（Arduino-ESP32） | API B（ESP-IDF） | 差异/注意 |
 | --- | --- | --- | --- |
-| NVS 键值存储 | Arduino: Preferences prefs; prefs.begin("ns"); prefs.putString(key,val); prefs.getString() | ESP-IDF: nvs_flash_init(); nvs_open(); nvs_set_str(); nvs_commit(); nvs_get_str() | NVS 分区需存在；key ≤15 字符；命名空间/类型；flash 加密下透明加密 |
+| NVS 键值存储 | Arduino: Preferences prefs; prefs.begin("ns"); prefs.putString(key,val); prefs.getString | ESP-IDF: nvs_flash_init; nvs_open; nvs_set_str; nvs_commit; nvs_get_str | NVS 分区需存在；key ≤15 字符；命名空间/类型；flash 加密下透明加密 |
 | RMT/WS2812 | Arduino: Adafruit_NeoPixel / FastLED（可能用 RMT 或 bit-bang） | ESP-IDF: rmt_tx 新 API（rmt_new_tx_channel/rmt_transmit）或 SPI 驱动 | RMT 通道资源有限；旧 rmt_write_items 已弃用；3.3V 驱动 5V 灯带电平/电源问题 |
-| 定时器/延时 | Arduino: millis(); delay(ms); micros(); esp_timer_get_time() | ESP-IDF: esp_timer_create/start_periodic/one_shot；vTaskDelay(pdMS_TO_TICKS(ms)) | delay 阻塞任务；esp_timer 高分辨率回调；IDF 中避免在 ISR 用 vTaskDelay |
-| FreeRTOS 任务 | Arduino: xTaskCreatePinnedToCore(task, "task", stack, arg, prio, &handle, core) | ESP-IDF: xTaskCreate()/xTaskCreatePinnedToCore() + vTaskDelay()/队列/信号量 | 双核 Xtensa/单核 RISC-V 核数不同；任务栈大小/优先级/看门狗注册；Arduino loop 本身是任务 |
-| I2C 初始化/读写 | Arduino: Wire.begin(sda, scl, 400000); Wire.beginTransmission(addr); Wire.write(); Wire.endTransmission(); Wire.requestFrom() | ESP-IDF v5: i2c_new_master_bus(&bus_cfg); i2c_master_bus_add_device(); i2c_master_transmit()/i2c_master_receive() | IDF 新驱动与旧 i2c_param_config 不同；Arduino 默认引脚按板卡；需上拉；超时/错误返回处理 |
-| 看门狗 | Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset() | ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置 | IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位 |
+| 定时器/延时 | Arduino: millis; delay(ms); micros; esp_timer_get_time | ESP-IDF: esp_timer_create/start_periodic/one_shot；vTaskDelay(pdMS_TO_TICKS(ms)) | delay 阻塞任务；esp_timer 高分辨率回调；IDF 中避免在 ISR 用 vTaskDelay |
+| FreeRTOS 任务 | Arduino: xTaskCreatePinnedToCore(task, "task", stack, arg, prio, &handle, core) | ESP-IDF: xTaskCreate/xTaskCreatePinnedToCore + vTaskDelay/队列/信号量 | 双核 Xtensa/单核 RISC-V 核数不同；任务栈大小/优先级/看门狗注册；Arduino loop 本身是任务 |
+| I2C 初始化/读写 | Arduino: Wire.begin(sda, scl, 400000); Wire.beginTransmission(addr); Wire.write; Wire.endTransmission; Wire.requestFrom | ESP-IDF v5: i2c_new_master_bus(&bus_cfg); i2c_master_bus_add_device; i2c_master_transmit/i2c_master_receive | IDF 新驱动与旧 i2c_param_config 不同；Arduino 默认引脚按板卡；需上拉；超时/错误返回处理 |
+| 看门狗 | Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset | ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置 | IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-esp32-others-api-008](./r01-esp32-others-api-008.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 API 对照速查表：RMT/WS2812（ESP32](./r01-esp32-others-api-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 API 对照速查表：定时器/延时（ESP32-C5](./r01-esp32-others-api-007.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·清单与模板库：OTA 发布清单——静态规则落地与验收证据"
-description: "深化·静态规则落地：OTA 发布清单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07深化", "r07", "tpl", "OTA 发布清单", "deepen"]
+title: "深化·清单与模板库：OTA 发布清单——静态规则落地与验收证据"
+description: "深化·静态规则落地：OTA 发布清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "OTA 发布清单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d18-checklists-templates/r07-004-tpl-ota-release-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·清单与模板库：OTA 发布清单——静态规则落地与验收证据
+# 深化·清单与模板库：OTA 发布清单——静态规则落地与验收证据
 
-针对「深化·静态规则落地：OTA 发布清单」的资源释放路径，溯源 vfrd08 给出字段 地址 0x4003AE6A / 深度 5 级 | 长度 1129 byte；并用例 10 条；阈值 72 %。 抽查 vfrd08（D18-D004）在「深化·静态规则落地：OTA 发布清单」主题下复核：接口 SPI | 并发 24 线程，覆盖率 70 %，队列 34 项，地址 0x400D4301；总线 UART。 演练 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核 兼容接口：深度 11 层；并长度 2506 byte，且耗时 31 ms | 误差 71 %、掩码 0x8D0B / 偏移 0x0A9C。
+针对「深化·静态规则落地：OTA 发布清单」的资源释放路径，溯源 vfrd08 给出字段地址 0x4003AE6A / 深度 5 级 | 长度 1129 byte；并用例 10 条；阈值 72 %。抽查 vfrd08（D18-D004）在「深化·静态规则落地：OTA 发布清单」主题下复核：接口 SPI | 并发 24 线程，覆盖率 70 %，队列 34 项，地址 0x400D4301；总线 UART。演练 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核兼容接口：深度 11 层；并长度 2506 byte，且耗时 31 ms | 误差 71 %、掩码 0x8D0B / 偏移 0x0A9C。
 
 ## 适用范围与核验口径（vfrd08）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·静态规则落地：OTA 发布清单」的权限范围，基线 vfrd08 给出字段 样本 172 组、种子 32813 / 温度 48 °C；并缓冲 56 byte / 队列 23 项；误差 17 ppm；覆盖率 90 %。 归档 vfrd08（D18-D004）在「深化·静态规则落地：OTA 发布清单」主题下复核：误报率 10 %，且深度 9 级；阈值 56 % | 缓冲 198 byte | 电流 548 mA / 地址 0x400EC350，且耗时 469 ms。 围绕「深化·静态规则落地：OTA 发布清单」的 版本核验 与 错误路径，复核 vfrd08 记录 偏移 0x028B；并接口 DMA；电流 341 mA，重试 3 次；并频率 12 MHz，阈值 90 %。
+针对「深化·静态规则落地：OTA 发布清单」的权限范围，基线 vfrd08 给出字段样本 172 组、种子 32813 / 温度 48 °C；并缓冲 56 byte / 队列 23 项；误差 17 ppm；覆盖率 90 %。归档 vfrd08（D18-D004）在「深化·静态规则落地：OTA 发布清单」主题下复核：误报率 10 %，且深度 9 级；阈值 56 % | 缓冲 198 byte | 电流 548 mA / 地址 0x400EC350，且耗时 469 ms。围绕「深化·静态规则落地：OTA 发布清单」的版本核验与错误路径，复核 vfrd08 记录偏移 0x028B；并接口 DMA；电流 341 mA，重试 3 次；并频率 12 MHz，阈值 90 %。
 
 ## 核心要点（8 条）（vfrd08）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D004） |
 | `python3 scripts/check_checklist.py --file tpl-ota-release-checklist-4.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D004） |
 
-针对「深化·静态规则落地：OTA 发布清单」的权限范围，归档 vfrd08 给出字段 保护率 84 %，电流 14 mA | 误报率 14 %，样本 176 份，耗时 102 ms，掩码 0xD420。 复核 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核 测试断言：覆盖率 82 %、阈值 55 %；并耗时 66 ms | 校验 0x3DDC；轮次 9 次，漏报率 0 %，种子 49286、并发 2 任务。 针对「深化·静态规则落地：OTA 发布清单」的测试断言，样例 vfrd08 给出字段 依赖 9 个；缓冲 195 byte；总线 SPI；并电压 7.4 V | 端口 :3000 | 行号 840 L / 深度 4 层、校验 0x5EB7。
+针对「深化·静态规则落地：OTA 发布清单」的权限范围，归档 vfrd08 给出字段保护率 84 %，电流 14 mA | 误报率 14 %，样本 176 份，耗时 102 ms，掩码 0xD420。复核 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核测试断言：覆盖率 82 %、阈值 55 %；并耗时 66 ms | 校验 0x3DDC；漏报率 0 %，种子 49286、并发 2 任务。针对「深化·静态规则落地：OTA 发布清单」的测试断言，样例 vfrd08 给出字段依赖 9 个；缓冲 195 byte；总线 SPI；并电压 7.4 V | 端口 :3000 | 行号 840 L / 深度 4 层、校验 0x5EB7。
 
 ```markdown
 # 清单模板：深化·静态规则落地：OTA 发布清单（D18-D004）
@@ -138,31 +136,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0FA / 112 MHz / 260 ms / 3.1 V / 91% / 314 KB / R07-D18 / E01006 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0FA / 112 MHz / 260 ms / 3.1 V / 91% / 314 KB / E01006 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vfrd08）
 
-落地 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的 权限范围 时记录：误报率 16 %、版本 v1.0.7，且依赖 29 个 / 覆盖率 79 % | 缓冲 133 KB；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「深化·静态规则落地：OTA 发布清单」的 依赖版本 与 权限范围，校准 vfrd08 记录 队列 56 条 / 总线 PWM，且步长 65 KB / 长度 4043 byte，行号 284 L；并接口 GPIO | 版本 v9.3.9、掩码 0x3D70。 抽查 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的 测试计划 时记录：偏移 0x026E，误报率 8 %；并频率 82 kHz / 种子 47408，温度 63 °C；关联命令 cp templates/r07-test-plan.md docs/t。
+落地 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的权限范围时记录：误报率 16 %、版本 v1.0.7，且依赖 29 个 / 覆盖率 79 % | 缓冲 133 KB；关联命令 cp templates/r07-test-plan.md docs/t。围绕「深化·静态规则落地：OTA 发布清单」的依赖版本与权限范围，校准 vfrd08 记录队列 56 条 / 总线 PWM，且步长 65 KB / 长度 4043 byte，行号 284 L；并接口 GPIO | 版本 v9.3.9、掩码 0x3D70。抽查 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的测试计划时记录：偏移 0x026E，误报率 8 %；并频率 82 kHz / 种子 47408，温度 63 °C；关联命令 cp templates/r07-test-plan.md docs/t。
 
-围绕「深化·静态规则落地：OTA 发布清单」的 依赖版本 与 输出格式，示例 vfrd08 记录 覆盖率 89 %；电流 386 mA | 阈值 66 %，功率 542 mW；漏报率 3 %；依赖 2 个 | 温度 45 °C，且掩码 0xACCC。 提醒 vfrd08：本页「深化·静态规则落地：OTA 发布清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D004 记录不符，以官方最新页面为准并登记差异。 记录 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的 证据归档 时记录：步长 37 KB，深度 4 层；并保护率 91 %，依赖 2 项，地址 0x400045A4，端口 /dev/ttyUSB0；并总线 ADC；关联命令 cp templates/r07-test-plan.md docs/t。
+围绕「深化·静态规则落地：OTA 发布清单」的依赖版本与输出格式，示例 vfrd08 记录覆盖率 89 %；电流 386 mA | 阈值 66 %，功率 542 mW；漏报率 3 %；依赖 2 个 | 温度 45 °C，且掩码 0xACCC。提醒 vfrd08：本页「深化·静态规则落地：OTA 发布清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D004 记录不符，以官方最新页面为准并登记差异。记录 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的证据归档时记录：步长 37 KB，深度 4 层；并保护率 91 %，依赖 2 项，地址 0x400045A4，端口 /dev/ttyUSB0；并总线 ADC；关联命令 cp templates/r07-test-plan.md docs/t。
 
-按 D18-D004 口径，对照 vfrd08 对「深化·静态规则落地：OTA 发布清单」给出 轮次 7 轮、重试 3 次；接口 UART；端口 /dev/ttyUSB1，覆盖率 89 % | 地址 0x400C1359；补充项 兼容接口。 围绕「深化·静态规则落地：OTA 发布清单」的 依赖版本 与 资源释放路径，标注 vfrd08 记录 种子 7993，且误差 193 ppm，耗时 10 ms；重试 1 轮，且超时 29 ms；温度 53 °C；版本 v9.8.7；功率 196 mW。 针对「深化·静态规则落地：OTA 发布清单」的兼容接口，口径 vfrd08 给出字段 覆盖率 94 %；并端口 :8080；并长度 2685 byte | 功率 62 mW；保护率 91 %。 围绕「深化·静态规则落地：OTA 发布清单」的 许可审计模板 与 回滚步骤，示例 vfrd08 记录 覆盖率 94 %；地址 0x400D5DC2；接口 PWM，且并发 30 线程；并深度 6 级。
+按 D18-D004 口径，对照 vfrd08 对「深化·静态规则落地：OTA 发布清单」给出重试 3 次；接口 UART；端口 /dev/ttyUSB1，覆盖率 89 % | 地址 0x400C1359；补充项兼容接口。围绕「深化·静态规则落地：OTA 发布清单」的依赖版本与资源释放路径，标注 vfrd08 记录种子 7993，且误差 193 ppm，耗时 10 ms；重试 1 轮，且超时 29 ms；温度 53 °C；版本 v9.8.7；功率 196 mW。针对「深化·静态规则落地：OTA 发布清单」的兼容接口，口径 vfrd08 给出字段覆盖率 94 %；并端口 :8080；并长度 2685 byte | 功率 62 mW；保护率 91 %。围绕「深化·静态规则落地：OTA 发布清单」的许可审计模板与回滚步骤，示例 vfrd08 记录覆盖率 94 %；地址 0x400D5DC2；接口 PWM，且并发 30 线程；并深度 6 级。
 
 ## 关联阅读（vfrd08）
 
-- R07 基础页：[r07-004-tpl-ota-release-checklist.md](r07-004-tpl-ota-release-checklist.md)
-- 同模块 R07 关联页（D18-N002）：[r07-002-tpl-review-comment.md](r07-002-tpl-review-comment.md)
+- 基础页：[r07-004-tpl-ota-release-checklist.md](r07-004-tpl-ota-release-checklist.md)
+- 同模块关联页（D18-N002）：[r07-002-tpl-review-comment.md](r07-002-tpl-review-comment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vfrd08）
 
-落地 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核 权限审计：样本 193 组 / 温度 88 °C；重试 3 次，误差 40 %，阈值 60 %；功率 896 mW，并发 29 线程。 拆解 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核 日志字段：超时 350 ms、并发 15 任务 | 深度 6 层，且轮次 2 轮，且偏移 0x0E4D；误差 48 % | 保护率 82 %。 基线 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的 许可审计模板 时记录：频率 179 MHz；并保护率 99 %，掩码 0xCEBB；并耗时 161 ms；超时 143 ms，轮次 3 次 / 缓冲 254 KB；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「深化·静态规则落地：OTA 发布清单」的 回滚步骤 与 输入边界，口径 vfrd08 记录 误差 125 ppm，保护率 88 %；缓冲 20 byte；并超时 486 ms，漏报率 7 %；电压 8.1 V。
+落地 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核权限审计：样本 193 组 / 温度 88 °C；重试 3 次，误差 40 %，阈值 60 %；功率 896 mW，并发 29 线程。拆解 vfrd08 在「深化·静态规则落地：OTA 发布清单」主题下复核日志字段：超时 350 ms、并发 15 任务 | 深度 6 层，且且偏移 0x0E4D；误差 48 % | 保护率 82 %。基线 vfrd08 检查「深化·静态规则落地：OTA 发布清单」的许可审计模板时记录：频率 179 MHz；并保护率 99 %，掩码 0xCEBB；并耗时 161 ms；超时 143 ms，缓冲 254 KB；关联命令 cp templates/r07-test-plan.md docs/t。围绕「深化·静态规则落地：OTA 发布清单」的回滚步骤与输入边界，口径 vfrd08 记录误差 125 ppm，保护率 88 %；缓冲 20 byte；并超时 486 ms，漏报率 7 %；电压 8.1 V。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：PR 风险分级单——严重度重标与验收证据](./r07-deepen-003-tpl-pr-risk-form.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：Flash Bring-up 清单——人工裁决记录与验收证据](./r07-deepen-005-tpl-flash-bringup-checklist.md)

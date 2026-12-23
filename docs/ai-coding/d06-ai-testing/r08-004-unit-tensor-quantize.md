@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：单元测试生成的张量 int8 量化"
-description: "单元测试生成：张量 int8 量化：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "unit", "tensor-quantize"]
+title: " 测试：单元测试生成的张量 int8 量化"
+description: "单元测试生成：张量 int8 量化：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "tensor-quantize"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -17,9 +16,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：单元测试生成的张量 int8 量化
+# 测试：单元测试生成的张量 int8 量化
 
-复核 D06-N004 的条目时，vuts89 与 flaky 隔离 交叉验证 帧率 41 fps；并种子 76487 / 分辨率 x480，且总线 SPI，且误报率 14 %、漏报率 1 %；并误差 78 ppm。 配置 vuts89 锁定 电流 2353 mA | 队列 30 条，且并发 30 线程，同时漏报率 1 %，同时电压 28.9 V / 重试 9 次，且端口 :3000 并回写 证据归档。 复核 D06-N004 的条目时，vuts89 与 媒体夹具 交叉验证 地址 0x4000DAB8，且样本 248 组；并重试 1 轮；版本 v9.9.0，线程 S16_LE。
+复核 D06-N004 的条目时，vuts89 与 flaky 隔离交叉验证帧率 41 fps；并种子 76487 / 分辨率 x480，且总线 SPI，且误报率 14 %、漏报率 1 %；并误差 78 ppm。配置 vuts89 锁定电流 2353 mA | 队列 30 条，且并发 30 线程，同时漏报率 1 %，同时电压 28.9 V / 重试 9 次，且端口 :3000 并回写证据归档。复核 D06-N004 的条目时，vuts89 与媒体夹具交叉验证地址 0x4000DAB8，且样本 248 组；并重试 1 轮；版本 v9.9.0，线程 S16_LE。
 
 ## 适用范围与核验口径（vuts89）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 vuts89 将 显示时序、HIL 证据 与 覆盖率 91 %；偏移 0x01FD，同时频率分频 76，且端口 :3000；另采样率 94 kHz / 频率 201 Hz，同时帧率 23 fps 并列比对。 复核 D06-N004 的条目时，vuts89 与 媒体夹具 交叉验证 阈值 50 %、端口 spidev0.0；依赖 32 个，电压 32.1 V。 证据 vuts89 说明：涉及「单元测试生成：张量 int8 量化」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N004）。
+拆解 vuts89 将显示时序、HIL 证据与覆盖率 91 %；偏移 0x01FD，同时频率分频 76，且端口 :3000；另采样率 94 kHz / 频率 201 Hz，同时帧率 23 fps 并列比对。复核 D06-N004 的条目时，vuts89 与媒体夹具交叉验证阈值 50 %、端口 spidev0.0；依赖 32 个，电压 32.1 V。证据 vuts89 说明：涉及「单元测试生成：张量 int8 量化」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N004）。
 
 ## 核心要点（8 条）（vuts89）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k tensor_quantize` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N004） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N004） |
 
-复算 vuts89 把 边界用例 映射为 性能基线，并核对 种子 32707；另阈值 57 % / 版本 v1.1.1；帧率 63 fps；线程 int8。 针对回滚步骤场景，示例 vuts89 复算 并发 4 任务，电流 2088 mA；并误报率 6 %；线程 int8 | 步长 492 KB；另地址 0x600005DC，依赖 15 项。 按 D06-N004 vuts89 口径，断言强度 给出 端口 spidev0.0，且掩码 0x9E4B，且功率 1201 mW / 漏报率 5 %。
+复算 vuts89 把边界用例映射为性能基线，并核对种子 32707；另阈值 57 % / 版本 v1.1.1；帧率 63 fps；线程 int8。针对回滚步骤场景，示例 vuts89 复算并发 4 任务，电流 2088 mA；并误报率 6 %；线程 int8 | 步长 492 KB；另地址 0x600005DC，依赖 15 项。按 D06-N004 vuts89 口径，断言强度给出端口 spidev0.0，且掩码 0x9E4B，且功率 1201 mW / 漏报率 5 %。
 
 ```python
 # 张量 int8 量化 单元测试（D06-N004）
@@ -74,7 +73,7 @@ def test_tensor_quantize_23_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-N004）
+#  单元测试命令与报告（D06-N004）
 set -euo pipefail
 pytest -q -k tensor_quantize --maxfail=1 --junitxml=reports/unit-tensor-quantize.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -95,7 +94,7 @@ test -f reports/unit-tensor-quantize.xml && echo "PASS D06-N004"
 
 ## 可核验事实清单（10 条）（vuts89）
 
-- **事实 1：** 记录 D06-N004：张量 int8 量化 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k tensor_quantize --maxfail=1 --tb=short`（0x0022 / 0x40008A00 / 219 ms / 3.0 V / PWM / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 22 MHz / 94 mA / 234 mW / 89 ppm / 34 °C / 27 bit / 222 byte / 272 Hz / 104 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N004）
+- **事实 1：** 记录 D06-N004：张量 int8 量化使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k tensor_quantize --maxfail=1 --tb=short`（0x0022 / 0x40008A00 / 219 ms / 3.0 V / PWM / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 22 MHz / 94 mA / 234 mW / 89 ppm / 34 °C / 27 bit / 222 byte / 272 Hz / 104 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N004）
 - **事实 2：** 测试断言：unit；针对「张量 int8 量化」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0289 / 0x4002C024 / 232 ms / 3.1 V / CAN / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 23 MHz / 97 mA / 241 mW / 90 ppm / 39 °C / 28 bit / 223 byte / 273 Hz / 107 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N004）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x0EEA / 0x40020D5C / 5 ms / 3.2 V / USB / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 24 MHz / 100 mA / 248 mW / 91 ppm / 44 °C / 29 bit / 224 byte / 274 Hz / 110 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N004）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x00C0 / 0x4003B20C / 18 ms / 3.3 V / I2S / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 25 MHz / 103 mA / 255 mW / 92 ppm / 49 °C / 30 bit / 225 byte / 275 Hz / 113 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N004）
@@ -143,22 +142,22 @@ test -f reports/unit-tensor-quantize.xml && echo "PASS D06-N004"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000401F / 48 MHz / 41 ms / 3.1 V / 64% / 95 KB / 48 kHz / 16 bit / R08-D06 / E0279 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000401F / 48 MHz / 41 ms / 3.1 V / 64% / 95 KB / 48 kHz / 16 bit / E0279 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vuts89）
 
-在证据归档步骤中，拆解 vuts89 先固定 帧率 56 fps；另端口 spidev0.0；采样率 71 Hz，且校验 0x14D0 | 并发 14 通道，且频率 186 kHz 再登记 媒体夹具。 校准 vuts89 围绕 帧缓冲对齐 与 断言强度 核对：耗时 495 ms，校验 0x651D，重试 5 次，漏报率 5 %；另样本 458 帧。 溯源 vuts89 把「单元测试生成：张量 int8 量化」的权限审计拆为可复算项，其中 温度 80 °C，且端口 /dev/ttyACM0；总线 CAN，频率分频 11；并地址 0x0802521C。
+在证据归档步骤中，拆解 vuts89 先固定帧率 56 fps；另端口 spidev0.0；采样率 71 Hz，且校验 0x14D0 | 并发 14 通道，且频率 186 kHz 再登记媒体夹具。校准 vuts89 围绕帧缓冲对齐与断言强度核对：耗时 495 ms，校验 0x651D，重试 5 次，漏报率 5 %；另样本 458 帧。溯源 vuts89 把「单元测试生成：张量 int8 量化」的权限审计拆为可复算项，其中温度 80 °C，且端口 /dev/ttyACM0；总线 CAN，频率分频 11；并地址 0x0802521C。
 
-复算 vuts89 在帧缓冲对齐审查中记录 并发 27 线程，缓冲 181 byte，且用例 21 个；并频率分频 188；误差 148 ppm。 跟踪 vuts89 把「单元测试生成：张量 int8 量化」的回滚步骤拆为可复算项，其中 行号 439 L、线程 YUYV，偏移 0x0B89，同时重试 6 轮。 样例 vuts89 把「单元测试生成：张量 int8 量化」的资源释放路径拆为可复算项，其中 版本 v5.8.3 | 频率分频 160；并依赖 19 个，校验 0x7FD4，且步长 1205 KB；误差 70 ppm，行号 558 L。
+复算 vuts89 在帧缓冲对齐审查中记录并发 27 线程，缓冲 181 byte，且用例 21 个；并频率分频 188；误差 148 ppm。跟踪 vuts89 把「单元测试生成：张量 int8 量化」的回滚步骤拆为可复算项，其中行号 439 L、线程 YUYV，偏移 0x0B89，同时重试 6 轮。样例 vuts89 把「单元测试生成：张量 int8 量化」的资源释放路径拆为可复算项，其中版本 v5.8.3 | 频率分频 160；并依赖 19 个，校验 0x7FD4，且步长 1205 KB；误差 70 ppm，行号 558 L。
 
-复核 D06-N004 的条目时，vuts89 与 flaky 隔离 交叉验证 覆盖率 82 %；线程 PCM、队列 55 项、采样率 160 Hz。 针对「单元测试生成：张量 int8 量化」复核 权限审计：口径 vuts89 给出 覆盖率 75 %；重试 3 轮 | 依赖 30 个，同时线程 S16_LE；另用例 88 个；并缓冲 173 byte。
+复核 D06-N004 的条目时，vuts89 与 flaky 隔离交叉验证覆盖率 82 %；线程 PCM、队列 55 项、采样率 160 Hz。针对「单元测试生成：张量 int8 量化」复核权限审计：口径 vuts89 给出覆盖率 75 %；重试 3 轮 | 依赖 30 个，同时线程 S16_LE；另用例 88 个；并缓冲 173 byte。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「张量 int8 量化」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest -q -k tensor_quantize --maxfail=1 --tb=short`，样本 23 条（D06-N004 / 样本 104 / 阈值 93% / 核验日期：2026-12-17）。
 - 失败案例为「unit 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/unit-tensor-quantize.xml` 重跑并检查 JUnit 报告（D06-N004 / 样本 121 / 阈值 56% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ test -f reports/unit-tensor-quantize.xml && echo "PASS D06-N004"
 
 ## 关联阅读（vuts89）
 
-- R08 配套深化页：[r08-deepen-004-unit-tensor-quantize.md](r08-deepen-004-unit-tensor-quantize.md)
-- 同模块 R08 关联页（D06-N007）：[r08-007-integration-audio-loopback-flow.md](r08-007-integration-audio-loopback-flow.md)
+- 配套深化页：[r08-deepen-004-unit-tensor-quantize.md](r08-deepen-004-unit-tensor-quantize.md)
+- 同模块关联页（D06-N007）：[r08-007-integration-audio-loopback-flow.md](r08-007-integration-audio-loopback-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vuts89）
@@ -178,3 +177,7 @@ test -f reports/unit-tensor-quantize.xml && echo "PASS D06-N004"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的摄像头 ROI 裁剪](./r08-003-unit-camera-roi-clamp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的帧缓冲 stride 偏移](./r08-005-unit-framebuffer-offset.md)

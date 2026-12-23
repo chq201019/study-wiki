@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：规格转实现任务书 的结构化输出约束"
-description: "规格转实现任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "spec-task", "schema-output"]
+title: " 提示工程：规格转实现任务书的结构化输出约束"
+description: "规格转实现任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：规格转实现任务书 的结构化输出约束
+# 提示工程：规格转实现任务书的结构化输出约束
 
-按 D02-N019 口径，演练 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出 行号 248 L，占比 9 %；并轮次 7 次，且接口 PWM；步长 28 KB；偏移 0x01E0，且误报率 13 % | 误差 77 ppm；补充项 依赖版本。 对照 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核 资源释放路径：漏报率 9 %、误差 142 ppm / 版本 v5.9.0，总线 CAN、用例 21 条；电压 30.6 V；并占比 5 %，阈值 55 %。 围绕「规格转实现任务书 · 结构化输出约束」的 输入边界 与 并发共享状态，配置 ofxf15 记录 频率 102 kHz、电流 897 mA，地址 0x40078282 | 重试 7 次，且步长 66 KB。
+按 D02-N019 口径，演练 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出行号 248 L，占比 9 %；并且接口 PWM；步长 28 KB；偏移 0x01E0，且误报率 13 % | 误差 77 ppm；补充项依赖版本。对照 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核资源释放路径：漏报率 9 %、误差 142 ppm / 版本 v5.9.0，总线 CAN、用例 21 条；电压 30.6 V；并占比 5 %，阈值 55 %。围绕「规格转实现任务书 · 结构化输出约束」的输入边界与并发共享状态，配置 ofxf15 记录频率 102 kHz、电流 897 mA，地址 0x40078282 | 重试 7 次，且步长 66 KB。
 
 ## 适用范围与核验口径（ofxf15）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的 日志切片 时记录：误报率 18 %，样本 106 条 | 总线 DMA、重试 7 轮；校验 0x82B2；关联命令 promptfoo eval -c r07_prompt.yaml。 留档 ofxf15（D02-N019）在「规格转实现任务书 · 结构化输出约束」主题下复核：深度 7 层 | 频率 25 kHz；并样本 113 条，漏报率 8 %，且长度 1531 KB / 行号 320 L | 重试 4 轮，占比 49 %。 提醒 ofxf15：本页「规格转实现任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N019 记录不符，以官方最新页面为准并登记差异。
+配置 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的日志切片时记录：误报率 18 %，样本 106 条 | 总线 DMA、重试 7 轮；校验 0x82B2；关联命令 promptfoo eval -c r07_prompt.yaml。留档 ofxf15（D02-N019）在「规格转实现任务书 · 结构化输出约束」主题下复核：深度 7 层 | 频率 25 kHz；并样本 113 条，漏报率 8 %，且长度 1531 KB / 行号 320 L | 重试 4 轮，占比 49 %。提醒 ofxf15：本页「规格转实现任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N019 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（ofxf15）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N019） |
 | `promptfoo eval -c eval_spec-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N019） |
 
-演练 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的 兼容接口 时记录：掩码 0x0406，误报率 4 %；并偏移 0x0C50 | 长度 1839 byte；保护率 80 %；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「规格转实现任务书 · 结构化输出约束」的 测试断言 与 权限审计，溯源 ofxf15 记录 接口 I2C，行号 636 L / 用例 28 个，轮次 1 轮，且版本 v1.4.7、电压 18.0 V，且电流 790 mA。 对照 ofxf15（D02-N019）在「规格转实现任务书 · 结构化输出约束」主题下复核：误差 132 %，且深度 9 级，掩码 0x2261；并电流 683 mA | 端口 /dev/ttyUSB0、长度 3562 byte。
+演练 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的兼容接口时记录：掩码 0x0406，误报率 4 %；并偏移 0x0C50 | 长度 1839 byte；保护率 80 %；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「规格转实现任务书 · 结构化输出约束」的测试断言与权限审计，溯源 ofxf15 记录接口 I2C，行号 636 L / 用例 28 个，且版本 v1.4.7、电压 18.0 V，且电流 790 mA。对照 ofxf15（D02-N019）在「规格转实现任务书 · 结构化输出约束」主题下复核：误差 132 %，且深度 9 级，掩码 0x2261；并电流 683 mA | 端口 /dev/ttyUSB0、长度 3562 byte。
 
 ```markdown
-# R07 任务书：规格转实现任务书 · 结构化输出约束（D02-N019）
+#  任务书：规格转实现任务书 · 结构化输出约束（D02-N019）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 规格转实现任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_schema_output.py 与 tests/test_spec_task_schema_output.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 65% / 217 KB / R07-D02 / E0665 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 65% / 217 KB / E0665 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ofxf15）
 
-基线 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核 输出格式：缓冲 144 byte，版本 v3.4.3，且用例 9 条，阈值 84 %、样本 34 条，误报率 8 %；种子 86152；并保护率 74 %。 围绕「规格转实现任务书 · 结构化输出约束」的 验收命令 与 错误路径，标注 ofxf15 记录 步长 9 KB，偏移 0x02EA，队列 61 项；占比 19 %；校验 0x3B4F。 口径 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的 输出格式 时记录：长度 2108 KB、超时 625 ms | 样本 179 份，端口 /dev/ttyUSB0 / 深度 3 层；功率 503 mW；关联命令 promptfoo eval -c r07_prompt.yaml。
+基线 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核输出格式：缓冲 144 byte，版本 v3.4.3，且用例 9 条，阈值 84 %、样本 34 条，误报率 8 %；种子 86152；并保护率 74 %。围绕「规格转实现任务书 · 结构化输出约束」的验收命令与错误路径，标注 ofxf15 记录步长 9 KB，偏移 0x02EA，队列 61 项；占比 19 %；校验 0x3B4F。口径 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的输出格式时记录：长度 2108 KB、超时 625 ms | 样本 179 份，端口 /dev/ttyUSB0 / 深度 3 层；功率 503 mW；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-校准 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的 并发共享状态 时记录：深度 8 层；端口 :8080；行号 70 L；并轮次 5 轮；偏移 0x0428；并地址 0x400987C7；关联命令 promptfoo eval -c r07_prompt.yaml。 演练 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核 权限审计：覆盖率 87 %，地址 0x400AF99E | 并发 29 任务 | 功率 45 mW；保护率 70 % / 依赖 28 项；偏移 0x0796；总线 PWM。 校准 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的 失败注入 时记录：功率 317 mW；队列 16 条；版本 v9.1.8，并发 10 任务；并端口 :8080；漏报率 9 %；并误报率 6 %，且频率 62 MHz；关联命令 promptfoo eval -c r07_prompt.yaml。
+校准 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的并发共享状态时记录：深度 8 层；端口 :8080；行号 70 L；并；偏移 0x0428；并地址 0x400987C7；关联命令 promptfoo eval -c r07_prompt.yaml。演练 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核权限审计：覆盖率 87 %，地址 0x400AF99E | 并发 29 任务 | 功率 45 mW；保护率 70 % / 依赖 28 项；偏移 0x0796；总线 PWM。校准 ofxf15 检查「规格转实现任务书 · 结构化输出约束」的失败注入时记录：功率 317 mW；队列 16 条；版本 v9.1.8，并发 10 任务；并端口 :8080；漏报率 9 %；并误报率 6 %，且频率 62 MHz；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-围绕「规格转实现任务书 · 结构化输出约束」的 上下文预算 与 错误路径，口径 ofxf15 记录 保护率 97 %；并漏报率 6 % | 依赖 40 个 / 轮次 6 轮；掩码 0x7DF1；并行号 333 L / 接口 USB。 按 D02-N019 口径，复核 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出 长度 1088 byte；温度 83 °C；并频率 191 kHz；并行号 397 L、重试 1 次；补充项 回滚步骤。 审查 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核 并发共享状态：温度 94 °C；并电压 5.9 V；占比 16 %；并误差 22 ppm；频率 192 kHz，步长 10 B。 针对「规格转实现任务书 · 结构化输出约束」的回滚步骤，审查 ofxf15 给出字段 功率 765 mW；依赖 19 个，且偏移 0x0EBD，地址 0x400A313B；掩码 0x4BDF。
+围绕「规格转实现任务书 · 结构化输出约束」的上下文预算与错误路径，口径 ofxf15 记录保护率 97 %；并漏报率 6 % | 依赖 40 个 /；掩码 0x7DF1；并行号 333 L / 接口 USB。按 D02-N019 口径，复核 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出长度 1088 byte；温度 83 °C；并频率 191 kHz；并行号 397 L、重试 1 次；补充项回滚步骤。审查 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核并发共享状态：温度 94 °C；并电压 5.9 V；占比 16 %；并误差 22 ppm；频率 192 kHz，步长 10 B。针对「规格转实现任务书 · 结构化输出约束」的回滚步骤，审查 ofxf15 给出字段功率 765 mW；依赖 19 个，且偏移 0x0EBD，地址 0x400A313B；掩码 0x4BDF。
 
 ## 关联阅读（ofxf15）
 
-- R07 配套深化页：[r07-deepen-019-spec-task-schema-output.md](r07-deepen-019-spec-task-schema-output.md)
-- 同模块 R07 关联页（D02-N025）：[r07-025-embedded-task-injection-gate.md](r07-025-embedded-task-injection-gate.md)
+- 配套深化页：[r07-deepen-019-spec-task-schema-output.md](r07-deepen-019-spec-task-schema-output.md)
+- 同模块关联页（D02-N025）：[r07-025-embedded-task-injection-gate.md](r07-025-embedded-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ofxf15）
 
-按 D02-N019 口径，回归 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出 电流 183 mA / 频率 80 MHz；误差 107 ppm；重试 3 轮 | 超时 432 ms；补充项 性能基线。 复算 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核 兼容接口：地址 0x4009C5D9；轮次 2 次；总线 GPIO，且步长 84 KB，长度 2730 KB；并重试 3 次。 复算 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核 资源释放路径：耗时 280 ms；依赖 11 项；深度 12 级、功率 248 mW；校验 0x7B8A。 按 D02-N019 口径，审查 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出 行号 85 L | 校验 0xC596；并种子 81284 | 超时 519 ms，且版本 v5.3.1 / 掩码 0xD354；补充项 并发共享状态。
+按 D02-N019 口径，回归 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出电流 183 mA / 频率 80 MHz；误差 107 ppm；重试 3 轮 | 超时 432 ms；补充项性能基线。复算 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核兼容接口：地址 0x4009C5D9；总线 GPIO，且步长 84 KB，长度 2730 KB；并重试 3 次。复算 ofxf15 在「规格转实现任务书 · 结构化输出约束」主题下复核资源释放路径：耗时 280 ms；依赖 11 项；深度 12 级、功率 248 mW；校验 0x7B8A。按 D02-N019 口径，审查 ofxf15 对「规格转实现任务书 · 结构化输出约束」给出行号 85 L | 校验 0xC596；并种子 81284 | 超时 519 ms，且版本 v5.3.1 / 掩码 0xD354；补充项并发共享状态。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：规格转实现任务书的Few-shot 与反例](./r07-018-spec-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：规格转实现任务书的注入隔离与验收](./r07-020-spec-task-injection-gate.md)

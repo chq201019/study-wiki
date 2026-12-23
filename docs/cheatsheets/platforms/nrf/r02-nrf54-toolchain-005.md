@@ -1,18 +1,16 @@
 ---
-title: "nRF54 工具链命令速查表：迁移后的工具链切换（Seeed XIAO nRF54L15 · R02-005）"
-description: "nRF54 工具链命令速查表：迁移后的工具链切换；适用 Seeed XIAO nRF54L15 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF54 工具链命令速查表：迁移后的工具链切换（Seeed XIAO nRF54L15）"
+description: "nRF54 工具链命令速查表：迁移后的工具链切换；适用 Seeed XIAO nRF54L15 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf54"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf54"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / Seeed XIAO nRF54L15 / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 工具链命令速查表：迁移后的工具链切换（Seeed XIAO nRF54L15 · R02-005）
+# nRF54 工具链命令速查表：迁移后的工具链切换（Seeed XIAO nRF54L15）
 
-> **适用型号/版本**：nRF54（代表：Seeed XIAO nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：nRF54（代表：Seeed XIAO nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：west build -b nrf54l15dk/nrf54l15/cpuapp -p；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 nrfjprog --ids 的校验/回读选项；低功耗电流偏高（GRTC/调试器/未用域未关） 典型于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：nRF54H20 多域独立电源管理（按型号 PS 的 power domains）；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 west build -b nrf54l15dk/nrf54l15/cpuapp -p 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；依据 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验） 与 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（迁移后的工具链切换） | `west build -b nrf54h20dk/nrf54h20/cpuapp -p` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R02-005 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `west --version` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本篇版本） | R02-005 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `west build -b nrf54l15dk/nrf54l15/cpuapp -p` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本篇版本） | R02-005 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本篇版本） | R02-005 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `nrfutil device list` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本表版本） | R02-005 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
+| 版本/环境核对（迁移后的工具链切换） | `west build -b nrf54h20dk/nrf54h20/cpuapp -p` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `west --version` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本篇版本） | 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `west build -b nrf54l15dk/nrf54l15/cpuapp -p` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本篇版本） | 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本篇版本） | 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `nrfutil device list` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x（按本表版本） | 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# nRF54 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# nRF54 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: Seeed XIAO nRF54L15 | SDK: nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 核验: 2026-12-16
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
 west --version
@@ -74,7 +72,7 @@ west flash --runner nrfjprog
 
 ## 使用与核验建议
 
-处理 nRF54（Seeed XIAO nRF54L15）的「迁移后的工具链切换」时，把 west build -b nrf54h20dk/nrf54h20/cpuapp -p 作为入口、west build -b nrf54l15dk/nrf54l15/cpuapp -p 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF54（Seeed XIAO nRF54L15）的「迁移后的工具链切换」时，把 west build -b nrf54h20dk/nrf54h20/cpuapp -p 作为入口、west build -b nrf54l15dk/nrf54l15/cpuapp -p 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ west flash --runner nrfjprog
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Seeed XIAO nRF54L15）：围绕「迁移后的工具链切换」在 west build -b nrf54h20dk/nrf54h20/cpuapp -p 上搭建最小复验，记录 `west --version` 的输出，并查验 `GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR` 的读回值。
-- 任务 B：以 west build -b nrf54l15dk/nrf54l15/cpuapp -p 作交叉排查，对照 `TIMER_EVENTS_COMPARE[n]` 与 `POWER_IRQn` 排查周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 west build -b nrf54l15dk/nrf54l15/cpuapp -p 作交叉排查，对照 `TIMER_EVENTS_COMPARE[n]` 与 `POWER_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「DPPIC 通道冲突导致事件丢失」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Seeed XIAO nRF54L15｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Seeed XIAO nRF54L15｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | nRF54 | Seeed XIAO nRF54L15
+#  复核命令单 | nRF54 | Seeed XIAO nRF54L15
 # 主题: 迁移后的工具链切换 | 焦点: west build -b nrf54h20dk/nrf54h20/cpuapp -p
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-nrf54-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-nrf54-toolchain-006.md)
+
+---
+
+**上一篇**：[nRF54 工具链命令速查表：批量编译与复现构建（nRF54L10）](./r02-nrf54-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 工具链命令速查表：SDK 安装与版本检查（nRF54L15 DK](./r02-nrf54-toolchain-006.md)

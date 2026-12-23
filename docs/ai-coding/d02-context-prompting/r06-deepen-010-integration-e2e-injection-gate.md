@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：集成/E2E 测试 的注入隔离与验收——R06 失败案例、复现验证与清单"
-description: "集成/E2E 测试 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "integration-e2e", "injection-gate", "deepen"]
+title: "深化：提示工程：集成/E2E 测试的注入隔离与验收—— 失败案例、复现验证与清单"
+description: "集成/E2E 测试 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-010-integration-e2e-injection-gate.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：集成/E2E 测试 的注入隔离与验收——R06 失败案例、复现验证与清单
+# 提示工程：集成/E2E 测试的注入隔离与验收—— 失败案例、复现验证与清单
 
-归档 zdnc10：超时 351 ms，掩码 0xAEA5，步长 62 B，接口 I2C，电流 73 mA，温度 66 °C。 基线 zdnc10：电流 819 mA，电压 2.3 V，接口 I2C，校验 0x4A20；主题 集成/E2E 测试 · 注入隔离与验收。 归档 zdnc10：阈值 56 %、功率 572 mW、频率 641 kHz、超时 205 ms。
+归档 zdnc10：超时 351 ms，掩码 0xAEA5，步长 62 B，接口 I2C，电流 73 mA，温度 66 °C。基线 zdnc10：电流 819 mA，电压 2.3 V，接口 I2C，校验 0x4A20；主题集成/E2E 测试 · 注入隔离与验收。归档 zdnc10：阈值 56 %、功率 572 mW、频率 641 kHz、超时 205 ms。
 
 ## 适用范围与核验口径（gfwtar）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 zdnc10：校验 0x3CFD；接口 CAN；温度 34 °C；电压 2.8 V；时钟 123 MHz；电流 886 mA。 跟踪 zdnc10：校验 0x3CFD；温度 61 °C；时钟 232 MHz；掩码 0xCD80；总线 DMA；电压 2.8 V。 归档 zdnc10：接口 GPIO，功率 213 mW，样本 57 组，总线 GPIO。
+样例 zdnc10：校验 0x3CFD；接口 CAN；温度 34 °C；电压 2.8 V；时钟 123 MHz；电流 886 mA。跟踪 zdnc10：校验 0x3CFD；温度 61 °C；时钟 232 MHz；掩码 0xCD80；总线 DMA；电压 2.8 V。归档 zdnc10：接口 GPIO，功率 213 mW，样本 57 组，总线 GPIO。
 
 ## 核心要点（8 条）（gfwtar）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-010） |
 | `promptfoo eval -c eval_integration-e2e-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-010） |
 
-验收 zdnc10：温度 92 °C；总线 UART；校验 0x0D25；步长 14 B；电压 3.3 V；电流 900 mA。 样例 zdnc10：频率 146 kHz；电压 2.2 V；温度 67 °C；偏移 0x6D09。 基线 zdnc10：校验 0x3CFD，超时 411 ms，电压 2.0 V，掩码 0xCD80。
+验收 zdnc10：温度 92 °C；总线 UART；校验 0x0D25；步长 14 B；电压 3.3 V；电流 900 mA。样例 zdnc10：频率 146 kHz；电压 2.2 V；温度 67 °C；偏移 0x6D09。基线 zdnc10：校验 0x3CFD，超时 411 ms，电压 2.0 V，掩码 0xCD80。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 注入隔离与验收（D02-deepen-010）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0D5 / 128 MHz / 223 ms / 3.3 V / 63% / 277 KB / R06-D02 / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0D5 / 128 MHz / 223 ms / 3.3 V / 63% / 277 KB / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gfwtar）
 
-复核 zdnc10：重试 6 次，接口 CAN，电流 318 mA，阈值 71 %，偏移 0x5D70，样本 40 组。 归档 zdnc10：掩码 0xDF2B；电压 3.1 V；频率 577 kHz；超时 224 ms。 样例 zdnc10：功率 487 mW，温度 76 °C，重试 2 轮，超时 308 ms，接口 GPIO，步长 37 KB；命令 promptfoo eval -c promptfooconfig.yaml。
+复核 zdnc10：重试 6 次，接口 CAN，电流 318 mA，阈值 71 %，偏移 0x5D70，样本 40 组。归档 zdnc10：掩码 0xDF2B；电压 3.1 V；频率 577 kHz；超时 224 ms。样例 zdnc10：功率 487 mW，温度 76 °C，重试 2 轮，超时 308 ms，接口 GPIO，步长 37 KB；命令 promptfoo eval -c promptfooconfig.yaml。
 
-样例 zdnc10：样本 105 条；电流 435 mA；时钟 204 MHz；总线 DMA；接口 DMA。 对照 zdnc10：电流 628 mA，频率 115 kHz，步长 45 KB，时钟 113 MHz，阈值 85 %，校验 0x6A75。 验收 zdnc10：电压 3.2 V；阈值 91 %；偏移 0x12A8；接口 CAN；频率 753 kHz；样本 120 份。
+样例 zdnc10：样本 105 条；电流 435 mA；时钟 204 MHz；总线 DMA；接口 DMA。对照 zdnc10：电流 628 mA，频率 115 kHz，步长 45 KB，时钟 113 MHz，阈值 85 %，校验 0x6A75。验收 zdnc10：电压 3.2 V；阈值 91 %；偏移 0x12A8；接口 CAN；频率 753 kHz；样本 120 份。
 
-配置 zdnc10：超时 180 ms；重试 8 轮；温度 88 °C；总线 I2C；掩码 0x37F2；阈值 62 %。 样例 zdnc10：电压 1.8 V；接口 DMA；掩码 0xFE49；阈值 89 %。 对照 zdnc10：偏移 0x0862、校验 0xC7A7、频率 428 kHz、温度 22 °C、超时 530 ms。 口径 zdnc10：总线 ADC，重试 3 次，步长 29 KB，功率 473 mW，电流 633 mA，温度 58 °C。 配置 zdnc10：频率 330 kHz；掩码 0xAEA5；步长 59 KB；总线 GPIO。
+配置 zdnc10：超时 180 ms；重试 8 轮；温度 88 °C；总线 I2C；掩码 0x37F2；阈值 62 %。样例 zdnc10：电压 1.8 V；接口 DMA；掩码 0xFE49；阈值 89 %。对照 zdnc10：偏移 0x0862、校验 0xC7A7、频率 428 kHz、温度 22 °C、超时 530 ms。口径 zdnc10：总线 ADC，重试 3 次，步长 29 KB，功率 473 mW，电流 633 mA，温度 58 °C。配置 zdnc10：频率 330 kHz；掩码 0xAEA5；步长 59 KB；总线 GPIO。
 
 ## 关联阅读（gfwtar）
 
-- R06 基础页：[r06-010-integration-e2e-injection-gate.md](r06-010-integration-e2e-injection-gate.md)
-- 同模块 R06 关联页（D02-new-015）：[r06-015-property-mutation-injection-gate.md](r06-015-property-mutation-injection-gate.md)
+- 基础页：[r06-010-integration-e2e-injection-gate.md](r06-010-integration-e2e-injection-gate.md)
+- 同模块关联页（D02-new-015）：[r06-015-property-mutation-injection-gate.md](r06-015-property-mutation-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gfwtar）
 
-基线 zdnc10：样本 51 份，电压 2.7 V，温度 51 °C，电流 387 mA，接口 CAN，超时 400 ms。 核对 zdnc10：校验 0x3CFD；总线 PWM；电流 564 mA；频率 197 kHz；超时 261 ms；掩码 0xD424。 对照 zdnc10：频率 61 kHz；时钟 67 MHz；总线 I2C；超时 484 ms。 验收 zdnc10：掩码 0xDF2B，样本 55 条，校验 0x0D25，偏移 0x6D09，重试 7 次，时钟 27 MHz。 提醒 zdnc10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 zdnc10：记录 D02-deepen-010 的主题为「集成/E2E 测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+基线 zdnc10：样本 51 份，电压 2.7 V，温度 51 °C，电流 387 mA，接口 CAN，超时 400 ms。核对 zdnc10：校验 0x3CFD；总线 PWM；电流 564 mA；频率 197 kHz；超时 261 ms；掩码 0xD424。对照 zdnc10：频率 61 kHz；时钟 67 MHz；总线 I2C；超时 484 ms。验收 zdnc10：掩码 0xDF2B，样本 55 条，校验 0x0D25，偏移 0x6D09，重试 7 次，时钟 27 MHz。提醒 zdnc10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 注入隔离与验收」记录不符以官方最新页面为准。核对 zdnc10：记录 D02-deepen-010 的主题为「集成/E2E 测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的结构化输出 Schema—— 失败案例、复现验证与清](./r06-deepen-009-integration-e2e-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-011-property-mutation-task-brief.md)

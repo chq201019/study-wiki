@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32 classic ↔ nRF5340 外设/寄存器速查表：跨平台 DMA/事件联动对照（ESP32 classic ↔ nRF5340 · R02-010）"
-description: "ESP32 classic ↔ nRF5340 外设/寄存器速查表：跨平台 DMA/事件联动对照；适用 ESP32 classic ↔ nRF5340 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32 classic ↔ nRF5340 外设/寄存器速查表：跨平台 DMA/事件联动对照（ESP32 classic ↔ nRF5340）"
+description: "ESP32 classic ↔ nRF5340 外设/寄存器速查表：跨平台 DMA/事件联动对照；适用 ESP32 classic ↔ nRF5340 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-api"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ nRF5340 / ESP32 classic ↔ nRF5340 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档"
 ---
 
-# 跨平台 API 对照｜ESP32 classic ↔ nRF5340 外设/寄存器速查表：跨平台 DMA/事件联动对照（ESP32 classic ↔ nRF5340 · R02-010）
+# 跨平台 API 对照｜ESP32 classic ↔ nRF5340 外设/寄存器速查表：跨平台 DMA/事件联动对照（ESP32 classic ↔ nRF5340）
 
-> **适用型号/版本**：ESP32 classic ↔ nRF5340（代表：ESP32 classic ↔ nRF5340）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-010
+> **适用型号/版本**：ESP32 classic ↔ nRF5340（代表：ESP32 classic ↔ nRF5340）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **跨平台 DMA/事件联动对照 / 中断优先级与并发**：GPIO_INTR_LOW_LEVEL 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 跨平台 DMA/事件联动对照**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ nRF5340；低功耗电流偏高（网络核未进入 idle/调试器连接） 是「跨平台 DMA/事件联动对照」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（跨平台 DMA/事件联动对照）**：运用 idf.py build、idf.py -p /dev/ttyUSB0 flash monitor 或调试器读回 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与外设状态寄存器；结合 GPIO15（strapping，Strapping 打印使能） 的实测波形/电平判断是设定故障还是电气故障。
-11. **跨平台 DMA/事件联动对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF5340：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 等目标寄存器逐项复验。
-12. **跨平台 DMA/事件联动对照 / 来源与边界说明**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **跨平台 DMA/事件联动对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32 classic 与 nRF5340 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF5340：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 等目标寄存器逐项复验。
+12. **跨平台 DMA/事件联动对照 / 来源与边界说明**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -59,7 +57,7 @@ sources:
 | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 中断/复用设置（跨平台 DMA/事件联动对照） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 定时器/PWM（跨平台 DMA/事件联动对照） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | DPPIC_CH[n].EEP/TEP | 低功耗/唤醒（跨平台 DMA/事件联动对照） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前校验时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| TIMG_T0CONFIG_REG | 外设时钟/状态（跨平台 DMA/事件联动对照） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| TIMG_T0CONFIG_REG | 外设时钟/状态（跨平台 DMA/事件联动对照） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | POWER_GPREGRET | 看门狗/复位（跨平台 DMA/事件联动对照） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；RTC WDT 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ nRF5340 · R02-010
+// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ nRF5340 · 
 // 主题: 跨平台 DMA/事件联动对照 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 参考: GPIO15（strapping，Strapping 打印使能）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### nRF5340 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · ESP32 classic ↔ nRF5340 · R02-010
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · ESP32 classic ↔ nRF5340 · 
  * 主题: 跨平台 DMA/事件联动对照 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -102,7 +100,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32 classic ↔ nRF5340 的「跨平台 DMA/事件联动对照」复核清单比对 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC，防止把其他系列或旧版本的设定套用到本页对象。 本表为跨平台对照，涉及 ESP32 classic 与 nRF5340 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32 classic ↔ nRF5340 的「跨平台 DMA/事件联动对照」复核清单比对 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC，防止把其他系列或旧版本的设定套用到本页对象。本表为跨平台对照，涉及 ESP32 classic 与 nRF5340 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,21 +114,21 @@ void r02_gpio_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 nRF5340 两侧；迁移前先查验本表「跨平台 DMA/事件联动对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-010）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ nRF5340）：围绕「跨平台 DMA/事件联动对照」在 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 上搭建最小复验，记录 `west build -b nrf5340dk/nrf5340/cpuapp -p` 的输出，并比对 `MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL` 的读回值。
-- 任务 B：以 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作交叉查验，对照 `TIMER_MODE` 与 `RTC WDT` 查验周期、触发沿与标志清除，记录 R02-010 实测波形。
+- 任务 B：以 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作交叉查验，对照 `TIMER_MODE` 与 `RTC WDT` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（供电跌落）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ nRF5340｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-010｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ nRF5340｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-010 复核命令单 | ESP32 classic ↔ nRF5340 | ESP32 classic ↔ nRF5340
+#  复核命令单 | ESP32 classic ↔ nRF5340 | ESP32 classic ↔ nRF5340
 # 主题: 跨平台 DMA/事件联动对照 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）
 nrfjprog --recover --family NRF53
 nrfutil device list
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-010 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -149,4 +147,8 @@ echo 'verify R02-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-api-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-periph-001.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低](./r02-cross-api-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：GPIO 输入输出与上](./r02-cross-api-pinout-001.md)

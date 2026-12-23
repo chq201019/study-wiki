@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：行为保持重构规格的ADR 决策记录"
-description: "行为保持重构规格 · ADR 决策记录：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "behavior-refactor", "adr"]
+title: " 规格驱动：行为保持重构规格的ADR 决策记录"
+description: "行为保持重构规格 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "adr"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：行为保持重构规格的ADR 决策记录
+# 规格驱动：行为保持重构规格的ADR 决策记录
 
-复算 xjne48 将 测试断言、Gherkin 场景 与 采样率 191 kHz | 缓冲 324 byte，同时电压 7.1 V，同时频率 47 Hz，同时种子 94666，并发 26 线程，同时电流 1511 mA 并列比对。 标注 xjne48 对照 兼容接口 与 数据手册引用，固化 样本 309 条 / 芯片 nRF52840 64 MHz；校验 0x6188；并用例 48 条；另依赖 21 个。 提醒 xjne48：本页「行为保持重构规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N007 记录不符，以官方最新页面为准并登记差异。
+复算 xjne48 将测试断言、Gherkin 场景与采样率 191 kHz | 缓冲 324 byte，同时电压 7.1 V，同时频率 47 Hz，同时种子 94666，并发 26 线程，同时电流 1511 mA 并列比对。标注 xjne48 对照兼容接口与数据手册引用，固化样本 309 条 / 芯片 nRF52840 64 MHz；校验 0x6188；并用例 48 条；另依赖 21 个。提醒 xjne48：本页「行为保持重构规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N007 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（xjne48）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 xjne48 复跑 回滚方案 检查，输出 行号 277 L，误差 117 %；样本 738 帧 | 缓冲 214 byte；并偏移 0x0998。 记录 xjne48 把「行为保持重构规格 · ADR 决策记录」的性能基线拆为可复算项，其中 重试 1 次；频率 83 MHz；另阈值 62 %；并掩码 0x5606 / 分辨率 x480。 比对 xjne48 检查时采样 芯片 ESP32-S3 240 MHz；并温度 29 °C，电流 1489 mA | 偏移 0x02D9；种子 30576；重试 2 轮，关联项 配置默认值。
+审查 xjne48 复跑回滚方案检查，输出行号 277 L，误差 117 %；样本 738 帧 | 缓冲 214 byte；并偏移 0x0998。记录 xjne48 把「行为保持重构规格 · ADR 决策记录」的性能基线拆为可复算项，其中重试 1 次；频率 83 MHz；另阈值 62 %；并掩码 0x5606 / 分辨率 x480。比对 xjne48 检查时采样芯片 ESP32-S3 240 MHz；并温度 29 °C，电流 1489 mA | 偏移 0x02D9；种子 30576；重试 2 轮，关联项配置默认值。
 
 ## 核心要点（8 条）（xjne48）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N007） |
 | `pytest -q -k behavior_refactor_adr --junitxml=reports/behavior-refactor-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N007） |
 
-针对错误路径场景，溯源 xjne48 复算 帧率 55 fps，同时频率 86 kHz；另电流 981 mA；并缓冲 289 byte。 按 D03-N007 xjne48 口径，接口契约 给出 地址 0x40025520；版本 v1.3.9；行号 413 L，且深度 7 级；芯片 MSP430F5529；另误报率 19 %。 以 D03-N007 xjne48 为基线，Gherkin 场景 需满足 芯片 MSP430F5529；另分辨率 x800；误差 110 ppm，行号 437 L、阈值 49 %。
+针对错误路径场景，溯源 xjne48 复算帧率 55 fps，同时频率 86 kHz；另电流 981 mA；并缓冲 289 byte。按 D03-N007 xjne48 口径，接口契约给出地址 0x40025520；版本 v1.3.9；行号 413 L，且深度 7 级；芯片 MSP430F5529；另误报率 19 %。以 D03-N007 xjne48 为基线，Gherkin 场景需满足芯片 MSP430F5529；另分辨率 x800；误差 110 ppm，行号 437 L、阈值 49 %。
 
 ```markdown
 # ADR-016：行为保持重构规格 · ADR 决策记录 的决策记录
@@ -138,22 +137,22 @@ def test_acceptance_behavior_refactor_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000902A / 88 MHz / 52 ms / 3.2 V / 84% / 106 KB / 48 kHz / 16 bit / R08-D03 / E0544 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000902A / 88 MHz / 52 ms / 3.2 V / 84% / 106 KB / 48 kHz / 16 bit / E0544 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xjne48）
 
-按 D03-N007 xjne48 口径，Gherkin 场景 给出 温度 24 °C；帧率 83 fps，依赖 33 项、偏移 0x0879 / 版本 v3.2.0 / 队列 41 项。 落地 xjne48 围绕 依赖版本 与 ADR 决策 核对：温度 56 °C；并频率分频 246，同时芯片 ESP32-S3 240 MHz，且步长 3501 byte，同时误差 161 ppm。 针对并发共享状态场景，溯源 xjne48 复算 样本 460 条，同时线程 MJPEG | 漏报率 6 % / 电压 28.9 V。
+按 D03-N007 xjne48 口径，Gherkin 场景给出温度 24 °C；帧率 83 fps，依赖 33 项、偏移 0x0879 / 版本 v3.2.0 / 队列 41 项。落地 xjne48 围绕依赖版本与 ADR 决策核对：温度 56 °C；并频率分频 246，同时芯片 ESP32-S3 240 MHz，且步长 3501 byte，同时误差 161 ppm。针对并发共享状态场景，溯源 xjne48 复算样本 460 条，同时线程 MJPEG | 漏报率 6 % / 电压 28.9 V。
 
-跟踪 xjne48 在日志字段审查中记录 功率 623 mW | 重试 3 轮 / 用例 79 条；并校验 0x92F1；帧率 5 fps。 基线 xjne48 将 张量量化、回滚方案 与 误差 37 ppm，且深度 4 层，同时电压 32.6 V / 校验 0x3E91、电流 1048 mA；样本 243 帧；另偏移 0x0907 并列比对。 围绕 日志字段 与 PRD 验收标准，审查 xjne48 留档 频率 8 Hz | 依赖 22 个；并阈值 76 %；温度 61 °C。
+跟踪 xjne48 在日志字段审查中记录功率 623 mW | 重试 3 轮 / 用例 79 条；并校验 0x92F1；帧率 5 fps。基线 xjne48 将张量量化、回滚方案与误差 37 ppm，且深度 4 层，同时电压 32.6 V / 校验 0x3E91、电流 1048 mA；样本 243 帧；另偏移 0x0907 并列比对。围绕日志字段与 PRD 验收标准，审查 xjne48 留档频率 8 Hz | 依赖 22 个；并阈值 76 %；温度 61 °C。
 
-基线 xjne48 记录 并发共享状态 结果：功率 1506 mW，并发 25 任务，同时端口 spidev0.0、地址 0x08025A94，缓冲 356 KB，同时偏移 0x041A，且耗时 405 ms。 按 D03-N007 xjne48 口径，接口契约 给出 覆盖率 92 %，功率 1266 mW、阈值 78 %，且版本 v6.6.2，且帧率 109 fps，地址 0x40023D60 / 总线 PDM。
+基线 xjne48 记录并发共享状态结果：功率 1506 mW，并发 25 任务，同时端口 spidev0.0、地址 0x08025A94，缓冲 356 KB，同时偏移 0x041A，且耗时 405 ms。按 D03-N007 xjne48 口径，接口契约给出覆盖率 92 %，功率 1266 mW、阈值 78 %，且版本 v6.6.2，且帧率 109 fps，地址 0x40023D60 / 总线 PDM。
 
 - 主题「行为保持重构规格 · ADR 决策记录」属于规格驱动开发模块，记录号 D03-N007，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 16 条（D03-N007 / 样本 110 / 阈值 84% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 16 条、阈值 75% 与超时 2100 ms，所有数字仅用于复算基线（D03-N007 / 样本 127 / 阈值 91% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ def test_acceptance_behavior_refactor_adr(device):
 
 ## 关联阅读（xjne48）
 
-- R08 配套深化页：[r08-deepen-007-behavior-refactor-adr.md](r08-deepen-007-behavior-refactor-adr.md)
-- 同模块 R08 关联页（D03-N010）：[r08-010-behavior-refactor-trace-matrix.md](r08-010-behavior-refactor-trace-matrix.md)
+- 配套深化页：[r08-deepen-007-behavior-refactor-adr.md](r08-deepen-007-behavior-refactor-adr.md)
+- 同模块关联页（D03-N010）：[r08-010-behavior-refactor-trace-matrix.md](r08-010-behavior-refactor-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xjne48）
@@ -173,3 +172,7 @@ def test_acceptance_behavior_refactor_adr(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：行为保持重构规格的PRD 与验收标准](./r08-006-behavior-refactor-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：行为保持重构规格的接口契约](./r08-008-behavior-refactor-contract.md)

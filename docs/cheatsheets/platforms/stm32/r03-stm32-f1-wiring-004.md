@@ -1,18 +1,16 @@
 ---
-title: "STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线（Blue Pill F103C8T6 · R03-004）"
-description: "STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线；适用 Blue Pill F103C8T6 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线（Blue Pill F103C8T6）"
+description: "STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线；适用 Blue Pill F103C8T6 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
   - "series/stm32-f1"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
 series: "stm32-f1"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Blue Pill F103C8T6 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F103 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线（Blue Pill F103C8T6 · R03-004）
+# STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线（Blue Pill F103C8T6）
 
-> **适用型号/版本**：STM32F1（代表：Blue Pill F103C8T6）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：STM32F1（代表：Blue Pill F103C8T6）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **SPI Flash/EEPROM 模块接线｜电平转换与保护**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI Flash/EEPROM 模块接线｜四类总线接线交叉查验**：同页还需查验 I2C：PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2）；UART：PA2 TX / PA3 RX（USART2）；CAN：PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）；以免同一排针/跳帽并占用或电平冲突。
 7. **SPI Flash/EEPROM 模块接线｜典型模块接线示例**：PWM 调光 LED（TIM2_CH1 PA0 或 TIM3_CH1 PA6）、舵机 SG90（TIM2_CH2 PA1 50 Hz）、无源蜂鸣器（TIM3_CH1 PA6）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **SPI Flash/EEPROM 模块接线｜驱动设定与软件配合**：HAL_SPI_TransmitReceive() 与 SPI_SR 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_SPI_ERROR_OVR（接收溢出未及时读） 出现时先断线量电平，再查寄存器与日志。
+8. **SPI Flash/EEPROM 模块接线｜驱动设定与软件配合**：HAL_SPI_TransmitReceive 与 SPI_SR 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_SPI_ERROR_OVR（接收溢出未及时读） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI Flash/EEPROM 模块接线｜时钟/终端/走线约束**：SPI 需按从机手册设置 CPOL/CPHA（模式 0–3）、数据宽度与波特率预分频；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI Flash/EEPROM 模块接线｜多模块冲突规划**：并运用 继电器模块（PB12 推挽输出 + 三极管） 与 I2C OLED（PB6 SCL / PB7 SDA） 时列出各自占用引脚/地址/片选/总线实例；比对 SPI_DR 冲突并分配独立 CS/中断/电源使能。
+10. **SPI Flash/EEPROM 模块接线｜多模块冲突规划**：并运用继电器模块（PB12 推挽输出 + 三极管） 与 I2C OLED（PB6 SCL / PB7 SDA） 时列出各自占用引脚/地址/片选/总线实例；比对 SPI_DR 冲突并分配独立 CS/中断/电源使能。
 11. **SPI Flash/EEPROM 模块接线｜测量、抓包与复用复核**：用 cmake --build build --target firmware 核实设置，用示波器/逻辑分析仪看 PA5/PA6/PA7（SPI1 SCK/MISO/MOSI，TIM3_CH1/CH2） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI Flash/EEPROM 模块接线｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 ST STM32F103 系列 Errata（2026-12 核验）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-004
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: SPI Flash/EEPROM 模块接线 | 适用: Blue Pill F103C8T6 | SPI 模式 2 */
 #include "stm32f1xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Blue Pill F103C8T6 的「SPI Flash/EEPROM 模块接线」查验清单查验 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 与 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Blue Pill F103C8T6 的「SPI Flash/EEPROM 模块接线」查验清单查验 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 与 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI Flash/EEPROM 模块接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（Blue Pill F103C8T6）：围绕「SPI Flash/EEPROM 模块接线」在 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并查验 `SPI_CR2` 的读回值。
-- 任务 B：以 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） 作交叉排查，对照 `SPI_SR` 与 `PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） 作交叉排查，对照 `SPI_SR` 与 `PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Blue Pill F103C8T6｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 Blue Pill F103C8T6｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | STM32F1 | Blue Pill F103C8T6
+#  复核命令单 | STM32F1 | Blue Pill F103C8T6
 # 主题: SPI Flash/EEPROM 模块接线 | 总线: SPI | 焦点: PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）；PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） | PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） / PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） 复用与电平核对 | R03-004-P858 |
-| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x43；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-004-R220 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T323 |
-| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 49 ms；清标志后重试并记录波形 | R03-004-E826 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | Blue Pill F103C8T6；保留日志/抓包/寄存器读回 | R03-004-C262 |
+| 本页引脚组合 | PB13 SCK / PB14 MISO / PB15 MOSI（SPI2）；PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） | PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） / PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） 复用与电平核对 | |
+| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x43；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 49 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | Blue Pill F103C8T6；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） → SPI_DR → HAL_SPI_ERROR_OVR（接收溢出未及时读） → `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-stm32-f1-spi-6719；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x10 0x39 0xB4 0x08` | SPI 命令/回读字节比对 | R03-004-V383 |
-| V2 | `0x9F 0x2B 0x95 0x2E 0xCC` | SPI 命令/回读字节比对 | R03-004-V040 |
-| V3 | `0x9F 0x6A 0xE9 0x26 0x3D` | SPI 命令/回读字节比对 | R03-004-V051 |
-| V4 | `0x9F 0x10 0x78 0x1E 0x0D` | SPI 命令/回读字节比对 | R03-004-V728 |
-| V5 | `0x9F 0x56 0xE6 0x39 0x3D` | SPI 命令/回读字节比对 | R03-004-V065 |
-| V6 | `0x9F 0xF5 0x4C 0xA1 0x6B` | SPI 命令/回读字节比对 | R03-004-V475 |
-| V7 | `0x9F 0x5F 0x20 0x85 0x0F` | SPI 命令/回读字节比对 | R03-004-V269 |
-| V8 | `0x9F 0xB5 0x66 0xF1 0x27` | SPI 命令/回读字节比对 | R03-004-V056 |
+| V1 | `0x9F 0x10 0x39 0xB4 0x08` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2B 0x95 0x2E 0xCC` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x6A 0xE9 0x26 0x3D` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x10 0x78 0x1E 0x0D` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x56 0xE6 0x39 0x3D` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xF5 0x4C 0xA1 0x6B` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x5F 0x20 0x85 0x0F` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xB5 0x66 0xF1 0x27` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x43; SPEED=100000; BITRATE=375k; SAMPLE=79; TIMEOUT_MS=49
-echo 'R03-004 spi stm32-f1 542359'
+echo ' spi stm32-f1 542359'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-004 spi stm32-f1 542359'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-stm32-f1-wiring-005.md)
-- [上一轮同类速查表 R02](./r02-stm32-f1-wiring-004.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f1-wiring-005.md)
+- [上一轮同类速查表](./r02-stm32-f1-wiring-004.md)
+
+---
+
+**上一篇**：[STM32F1 模块接线速查表：SPI TFT/OLED 屏模块接线（STM32F103ZET6](./r03-stm32-f1-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 模块接线速查表：SPI 多从机片选与共用总线（Nucleo-F103RB · R](./r03-stm32-f1-wiring-005.md)

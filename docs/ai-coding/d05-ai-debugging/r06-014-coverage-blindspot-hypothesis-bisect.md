@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：覆盖率盲区定位 的假设迭代与二分定位"
-description: "覆盖率盲区定位 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "coverage-blindspot", "hypothesis-bisect"]
+title: "AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位"
+description: "覆盖率盲区定位 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "coverage-blindspot", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：覆盖率盲区定位 的假设迭代与二分定位
+# AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位
 
-配置 xidz74：掩码 0x0689；接口 SPI；偏移 0x1939；电压 2.6 V；校验 0xA1F6。 口径 xidz74：总线 ADC；步长 61 B；接口 PWM；电流 505 mA；时钟 236 MHz；电压 2.6 V；主题 覆盖率盲区定位 · 假设迭代与二分定位。 对照 xidz74：频率 413 kHz，样本 97 组，超时 351 ms，总线 CAN，阈值 57 %。
+配置 xidz74：掩码 0x0689；接口 SPI；偏移 0x1939；电压 2.6 V；校验 0xA1F6。口径 xidz74：总线 ADC；步长 61 B；接口 PWM；电流 505 mA；时钟 236 MHz；电压 2.6 V；主题覆盖率盲区定位 · 假设迭代与二分定位。对照 xidz74：频率 413 kHz，样本 97 组，超时 351 ms，总线 CAN，阈值 57 %。
 
 ## 适用范围与核验口径（cudlcc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 xidz74：重试 2 轮，频率 94 kHz，功率 604 mW，阈值 71 %。 核对 xidz74：功率 246 mW，校验 0x8AFD，总线 PWM，时钟 226 MHz，重试 2 次。 跟踪 xidz74：电压 3.3 V；总线 GPIO；阈值 91 %；超时 227 ms；校验 0xA1F6；电流 880 mA。
+配置 xidz74：重试 2 轮，频率 94 kHz，功率 604 mW，阈值 71 %。核对 xidz74：功率 246 mW，校验 0x8AFD，总线 PWM，时钟 226 MHz，重试 2 次。跟踪 xidz74：电压 3.3 V；总线 GPIO；阈值 91 %；超时 227 ms；校验 0xA1F6；电流 880 mA。
 
 ## 核心要点（8 条）（cudlcc）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-014） |
 | `pytest -q -k coverage_blindspot_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-014） |
 
-样例 xidz74：样本 110 条；掩码 0x99C5；电压 3.3 V；时钟 215 MHz；温度 87 °C。 记录 xidz74：温度 93 °C；超时 326 ms；功率 687 mW；总线 ADC。 配置 xidz74：频率 510 kHz；步长 39 B；偏移 0x1939；校验 0x32BE。
+样例 xidz74：样本 110 条；掩码 0x99C5；电压 3.3 V；时钟 215 MHz；温度 87 °C。记录 xidz74：温度 93 °C；超时 326 ms；功率 687 mW；总线 ADC。配置 xidz74：频率 510 kHz；步长 39 B；偏移 0x1939；校验 0x32BE。
 
 ```python
 # 主题：覆盖率盲区定位 · 假设迭代与二分定位（D05-new-014）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0D5 / 104 MHz / 223 ms / 3.4 V / 72% / 277 KB / R06-D05 / E0602 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0D5 / 104 MHz / 223 ms / 3.4 V / 72% / 277 KB / E0602 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cudlcc）
 
-示例 xidz74：电压 3.5 V；总线 UART；时钟 133 MHz；超时 241 ms；阈值 87 %。 基线 xidz74：电压 2.6 V、总线 ADC、校验 0x040F、偏移 0x993E。 基线 xidz74：电流 392 mA；掩码 0x99C5；时钟 48 MHz；校验 0x32BE；接口 GPIO；步长 27 KB；命令 pytest -q -x --tb=short。
+示例 xidz74：电压 3.5 V；总线 UART；时钟 133 MHz；超时 241 ms；阈值 87 %。基线 xidz74：电压 2.6 V、总线 ADC、校验 0x040F、偏移 0x993E。基线 xidz74：电流 392 mA；掩码 0x99C5；时钟 48 MHz；校验 0x32BE；接口 GPIO；步长 27 KB；命令 pytest -q -x --tb=short。
 
-记录 xidz74：时钟 8 MHz，总线 I2C，功率 706 mW，接口 I2C。 记录 xidz74：掩码 0x0689；温度 20 °C；功率 866 mW；样本 40 份；电压 1.9 V。 核对 xidz74：功率 691 mW、接口 I2C、频率 638 kHz、电压 2.6 V、总线 UART。
+记录 xidz74：时钟 8 MHz，总线 I2C，功率 706 mW，接口 I2C。记录 xidz74：掩码 0x0689；温度 20 °C；功率 866 mW；样本 40 份；电压 1.9 V。核对 xidz74：功率 691 mW、接口 I2C、频率 638 kHz、电压 2.6 V、总线 UART。
 
-核对 xidz74：偏移 0xD832，阈值 70 %，掩码 0xF0FC，校验 0x32BE。 对照 xidz74：频率 274 kHz、阈值 61 %、偏移 0x1939、接口 DMA、样本 95 份。 复核 xidz74：接口 PWM、样本 84 组、总线 CAN、电流 324 mA、频率 788 kHz、重试 5 次。 核对 xidz74：功率 317 mW，电压 3.0 V，重试 6 轮，总线 DMA。 示例 xidz74：重试 4 轮；温度 80 °C；总线 UART；阈值 61 %；校验 0xA1F6。
+核对 xidz74：偏移 0xD832，阈值 70 %，掩码 0xF0FC，校验 0x32BE。对照 xidz74：频率 274 kHz、阈值 61 %、偏移 0x1939、接口 DMA、样本 95 份。复核 xidz74：接口 PWM、样本 84 组、总线 CAN、电流 324 mA、频率 788 kHz、重试 5 次。核对 xidz74：功率 317 mW，电压 3.0 V，重试 6 轮，总线 DMA。示例 xidz74：重试 4 轮；温度 80 °C；总线 UART；阈值 61 %；校验 0xA1F6。
 
 ## 关联阅读（cudlcc）
 
-- R06 配套深化页：[r06-deepen-014-coverage-blindspot-hypothesis-bisect.md](r06-deepen-014-coverage-blindspot-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-015）：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
+- 配套深化页：[r06-deepen-014-coverage-blindspot-hypothesis-bisect.md](r06-deepen-014-coverage-blindspot-hypothesis-bisect.md)
+- 同模块关联页（D05-new-015）：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cudlcc）
 
-基线 xidz74：电流 710 mA，重试 7 轮，校验 0x040F，频率 753 kHz，温度 30 °C。 记录 xidz74：掩码 0x0689；电流 724 mA；功率 770 mW；超时 291 ms。 记录 xidz74：电流 195 mA；频率 177 kHz；电压 2.6 V；偏移 0x993E。 跟踪 xidz74：温度 30 °C；超时 400 ms；总线 GPIO；重试 8 次。 提醒 xidz74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 xidz74：记录 D05-new-014 的主题为「覆盖率盲区定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+基线 xidz74：电流 710 mA，重试 7 轮，校验 0x040F，频率 753 kHz，温度 30 °C。记录 xidz74：掩码 0x0689；电流 724 mA；功率 770 mW；超时 291 ms。记录 xidz74：电流 195 mA；频率 177 kHz；电压 2.6 V；偏移 0x993E。跟踪 xidz74：温度 30 °C；超时 400 ms；总线 GPIO；重试 8 次。提醒 xidz74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 xidz74：记录 D05-new-014 的主题为「覆盖率盲区定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：覆盖率盲区定位的最小复现已观测证据](./r06-013-coverage-blindspot-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：覆盖率盲区定位的调试上下文打包与修复验证](./r06-015-coverage-blindspot-context-pack.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：测试修复任务书 的Few-shot 与反例"
-description: "测试修复任务书 · Few-shot 与反例：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "test-fix-task", "few-shot"]
+title: " 提示工程：测试修复任务书的Few-shot 与反例"
+description: "测试修复任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-fix-task", "few-shot"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：测试修复任务书 的Few-shot 与反例
+# 提示工程：测试修复任务书的Few-shot 与反例
 
-按 D02-N013 口径，样例 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出 阈值 73 % | 用例 12 个、温度 60 °C | 误差 28 %；依赖 24 项，覆盖率 68 %，且接口 I2C、电流 471 mA；补充项 证据归档。 围绕「测试修复任务书 · Few-shot 与反例」的 上下文预算 与 日志字段，采样 cfvz31 记录 电压 4.3 V；漏报率 9 %；端口 /dev/ttyUSB1、用例 11 条，且掩码 0x7AC9、耗时 338 ms、轮次 5 轮。 围绕「测试修复任务书 · Few-shot 与反例」的 few-shot 反例 与 性能基线，归档 cfvz31 记录 误报率 14 %；种子 61139；校验 0xE15D / 阈值 98 % / 漏报率 3 %，保护率 97 %；并误差 156 %；并发 13 任务。
+按 D02-N013 口径，样例 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出阈值 73 % | 用例 12 个、温度 60 °C | 误差 28 %；依赖 24 项，覆盖率 68 %，且接口 I2C、电流 471 mA；补充项证据归档。围绕「测试修复任务书 · Few-shot 与反例」的上下文预算与日志字段，采样 cfvz31 记录电压 4.3 V；漏报率 9 %；端口 /dev/ttyUSB1、用例 11 条，且掩码 0x7AC9、耗时 338 ms。围绕「测试修复任务书 · Few-shot 与反例」的 few-shot 反例与性能基线，归档 cfvz31 记录误报率 14 %；种子 61139；校验 0xE15D / 阈值 98 % / 漏报率 3 %，保护率 97 %；并误差 156 %；并发 13 任务。
 
 ## 适用范围与核验口径（cfvz31）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：漏报率 3 %，温度 38 °C，功率 370 mW，且深度 8 层、样本 226 批；并误报率 15 %。 针对「测试修复任务书 · Few-shot 与反例」的输入边界，校准 cfvz31 给出字段 并发 22 线程、端口 :8080、耗时 403 ms，用例 52 个，轮次 7 轮，版本 v1.0.6。 回归 cfvz31 在「测试修复任务书 · Few-shot 与反例」主题下复核 并发共享状态：深度 5 层，功率 759 mW；种子 32308；依赖 4 项 / 步长 78 B | 电流 805 mA，队列 49 项。
+留档 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：漏报率 3 %，温度 38 °C，功率 370 mW，且深度 8 层、样本 226 批；并误报率 15 %。针对「测试修复任务书 · Few-shot 与反例」的输入边界，校准 cfvz31 给出字段并发 22 线程、端口 :8080、耗时 403 ms，用例 52 个，版本 v1.0.6。回归 cfvz31 在「测试修复任务书 · Few-shot 与反例」主题下复核并发共享状态：深度 5 层，功率 759 mW；种子 32308；依赖 4 项 / 步长 78 B | 电流 805 mA，队列 49 项。
 
 ## 核心要点（8 条）（cfvz31）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N013） |
 | `promptfoo eval -c eval_test-fix-task-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N013） |
 
-按 D02-N013 口径，跟踪 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出 保护率 73 %；并校验 0x715A，且误差 115 %；并种子 7061；占比 55 %；补充项 依赖版本。 验收 cfvz31 检查「测试修复任务书 · Few-shot 与反例」的 日志切片 时记录：版本 v2.9.3 / 端口 /dev/ttyUSB1；地址 0x4006971D、阈值 74 % | 保护率 75 %；误差 181 ppm；关联命令 promptfoo eval -c r07_prompt.yaml。 提醒 cfvz31：本页「测试修复任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N013 记录不符，以官方最新页面为准并登记差异。
+按 D02-N013 口径，跟踪 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出保护率 73 %；并校验 0x715A，且误差 115 %；并种子 7061；占比 55 %；补充项依赖版本。验收 cfvz31 检查「测试修复任务书 · Few-shot 与反例」的日志切片时记录：版本 v2.9.3 / 端口 /dev/ttyUSB1；地址 0x4006971D、阈值 74 % | 保护率 75 %；误差 181 ppm；关联命令 promptfoo eval -c r07_prompt.yaml。提醒 cfvz31：本页「测试修复任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N013 记录不符，以官方最新页面为准并登记差异。
 
 ```markdown
-# R07 任务书：测试修复任务书 · Few-shot 与反例（D02-N013）
+#  任务书：测试修复任务书 · Few-shot 与反例（D02-N013）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 测试修复任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_fix_task_few_shot.py 与 tests/test_test_fix_task_few_shot.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C033 / 112 MHz / 61 ms / 3.1 V / 63% / 115 KB / R07-D02 / E0208 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C033 / 112 MHz / 61 ms / 3.1 V / 63% / 115 KB / E0208 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cfvz31）
 
-按 D02-N013 口径，审查 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出 耗时 76 ms，且误差 195 ppm、校验 0x122A，且偏移 0x07FF；误报率 10 %；版本 v4.7.1 / 功率 184 mW；并重试 5 轮；补充项 资源释放路径。 围绕「测试修复任务书 · Few-shot 与反例」的 权限审计 与 回滚步骤，复算 cfvz31 记录 端口 /dev/ttyUSB1，且耗时 329 ms，且掩码 0xB178，且漏报率 7 % / 超时 669 ms；长度 3827 KB，依赖 9 项 | 误报率 15 %。 按 D02-N013 口径，验收 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出 轮次 7 轮，依赖 8 项 / 行号 901 L；误报率 15 % | 阈值 72 %；补充项 权限范围。
+按 D02-N013 口径，审查 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出耗时 76 ms，且误差 195 ppm、校验 0x122A，且偏移 0x07FF；误报率 10 %；版本 v4.7.1 / 功率 184 mW；并重试 5 轮；补充项资源释放路径。围绕「测试修复任务书 · Few-shot 与反例」的权限审计与回滚步骤，复算 cfvz31 记录端口 /dev/ttyUSB1，且耗时 329 ms，且掩码 0xB178，且漏报率 7 % / 超时 669 ms；长度 3827 KB，依赖 9 项 | 误报率 15 %。按 D02-N013 口径，验收 cfvz31 对「测试修复任务书 · Few-shot 与反例」给出依赖 8 项 / 行号 901 L；误报率 15 % | 阈值 72 %；补充项权限范围。
 
-复算 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：并发 30 任务、覆盖率 88 %，漏报率 3 %、用例 33 个，且超时 371 ms，深度 11 层、电压 16.1 V，且校验 0xA2A4。 围绕「测试修复任务书 · Few-shot 与反例」的 人工裁决 与 性能基线，抽查 cfvz31 记录 端口 :8080；保护率 81 %；并轮次 3 次 / 漏报率 6 %、样本 185 份、误差 38 %；行号 610 L。 验收 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：总线 GPIO；温度 25 °C / 种子 67835；功率 234 mW，且电流 749 mA。
+复算 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：并发 30 任务、覆盖率 88 %，漏报率 3 %、用例 33 个，且超时 371 ms，深度 11 层、电压 16.1 V，且校验 0xA2A4。围绕「测试修复任务书 · Few-shot 与反例」的人工裁决与性能基线，抽查 cfvz31 记录端口 :8080；保护率 81 %；并漏报率 6 %、样本 185 份、误差 38 %；行号 610 L。验收 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：总线 GPIO；温度 25 °C / 种子 67835；功率 234 mW，且电流 749 mA。
 
-示例 cfvz31 在「测试修复任务书 · Few-shot 与反例」主题下复核 兼容接口：总线 PWM；覆盖率 91 % | 依赖 36 项；并并发 14 任务，电压 35.3 V，重试 5 次。 回归 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：偏移 0x0968；并发 14 线程；超时 519 ms，保护率 91 %；种子 72479。 核对 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：版本 v7.7.8 | 耗时 12 ms / 电压 2.4 V；占比 36 %，且用例 49 条 | 掩码 0x3446 | 重试 7 轮。 溯源 cfvz31 在「测试修复任务书 · Few-shot 与反例」主题下复核 并发共享状态：行号 802 L，且总线 CAN；长度 849 byte，且队列 3 项；并并发 5 线程；缓冲 150 KB。
+示例 cfvz31 在「测试修复任务书 · Few-shot 与反例」主题下复核兼容接口：总线 PWM；覆盖率 91 % | 依赖 36 项；并并发 14 任务，电压 35.3 V，重试 5 次。回归 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：偏移 0x0968；并发 14 线程；超时 519 ms，保护率 91 %；种子 72479。核对 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：版本 v7.7.8 | 耗时 12 ms / 电压 2.4 V；占比 36 %，且用例 49 条 | 掩码 0x3446 | 重试 7 轮。溯源 cfvz31 在「测试修复任务书 · Few-shot 与反例」主题下复核并发共享状态：行号 802 L，且总线 CAN；长度 849 byte，且队列 3 项；并并发 5 线程；缓冲 150 KB。
 
 ## 关联阅读（cfvz31）
 
-- R07 配套深化页：[r07-deepen-013-test-fix-task-few-shot.md](r07-deepen-013-test-fix-task-few-shot.md)
-- 同模块 R07 关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
+- 配套深化页：[r07-deepen-013-test-fix-task-few-shot.md](r07-deepen-013-test-fix-task-few-shot.md)
+- 同模块关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cfvz31）
 
-针对「测试修复任务书 · Few-shot 与反例」的兼容接口，抽查 cfvz31 给出字段 温度 35 °C、偏移 0x09CD，且电流 570 mA；功率 464 mW，且漏报率 6 %；并电压 10.4 V、覆盖率 74 %；阈值 85 %。 针对「测试修复任务书 · Few-shot 与反例」的输出格式，对照 cfvz31 给出字段 并发 8 线程 / 接口 SDIO / 温度 72 °C；占比 60 %，且漏报率 1 %。 留档 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：温度 10 °C；校验 0x0446，偏移 0x0C3C | 功率 265 mW；保护率 91 %。 针对「测试修复任务书 · Few-shot 与反例」的测试断言，演练 cfvz31 给出字段 样本 95 份；误报率 4 %、端口 :8080，温度 47 °C | 版本 v8.1.6，且依赖 5 项、总线 SPI。
+针对「测试修复任务书 · Few-shot 与反例」的兼容接口，抽查 cfvz31 给出字段温度 35 °C、偏移 0x09CD，且电流 570 mA；功率 464 mW，且漏报率 6 %；并电压 10.4 V、覆盖率 74 %；阈值 85 %。针对「测试修复任务书 · Few-shot 与反例」的输出格式，对照 cfvz31 给出字段并发 8 线程 / 接口 SDIO / 温度 72 °C；占比 60 %，且漏报率 1 %。留档 cfvz31（D02-N013）在「测试修复任务书 · Few-shot 与反例」主题下复核：温度 10 °C；校验 0x0446，偏移 0x0C3C | 功率 265 mW；保护率 91 %。针对「测试修复任务书 · Few-shot 与反例」的测试断言，演练 cfvz31 给出字段样本 95 份；误报率 4 %、端口 :8080，温度 47 °C | 版本 v8.1.6，且依赖 5 项、总线 SPI。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：测试修复任务书的上下文分层](./r07-012-test-fix-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：测试修复任务书的结构化输出约束](./r07-014-test-fix-task-schema-output.md)

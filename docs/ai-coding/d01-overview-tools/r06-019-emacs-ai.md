@@ -1,9 +1,8 @@
 ---
-title: "Emacs AI：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Emacs AI 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "emacs-ai"]
+title: "Emacs AI：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Emacs AI 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Emacs AI：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Emacs AI：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-基线 bwqm04：时钟 107 MHz，偏移 0xC07F，功率 900 mW，电流 478 mA，校验 0x997B，频率 388 kHz。 样例 bwqm04：电压 2.5 V，步长 7 KB，超时 350 ms，功率 764 mW，温度 44 °C；主题 Emacs AI 的测试/CI 能力与核验事实卡。 记录 bwqm04：功率 171 mW、总线 SPI、超时 488 ms、频率 95 kHz、温度 88 °C、电压 3.2 V。
+基线 bwqm04：时钟 107 MHz，偏移 0xC07F，功率 900 mW，电流 478 mA，校验 0x997B，频率 388 kHz。样例 bwqm04：电压 2.5 V，步长 7 KB，超时 350 ms，功率 764 mW，温度 44 °C；主题 Emacs AI 的测试/CI 能力与核验事实卡。记录 bwqm04：功率 171 mW、总线 SPI、超时 488 ms、频率 95 kHz、温度 88 °C、电压 3.2 V。
 
 ## 适用范围与核验口径（cegzqf）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 bwqm04：接口 PWM，样本 15 组，偏移 0x8FEB，掩码 0x3B89，重试 1 次。 核对 bwqm04：重试 3 轮，步长 45 KB，掩码 0x2C65，时钟 237 MHz，阈值 83 %。 对照 bwqm04：电压 3.6 V、温度 52 °C、电流 787 mA、样本 82 组、时钟 94 MHz、校验 0x6EB3。
+对照 bwqm04：接口 PWM，样本 15 组，偏移 0x8FEB，掩码 0x3B89，重试 1 次。核对 bwqm04：重试 3 轮，步长 45 KB，掩码 0x2C65，时钟 237 MHz，阈值 83 %。对照 bwqm04：电压 3.6 V、温度 52 °C、电流 787 mA、样本 82 组、时钟 94 MHz、校验 0x6EB3。
 
 ## 核心要点（8 条）（cegzqf）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 42 ms / 核验日期：2026-12-17）（D01-new-019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 42 ms / 核验日期：2026-12-17）（D01-new-019）
 2. 非交互调用可用于 CI 与批量修复：`emacs run --non-interactive --timeout 92`，需设置最大轮数与超时避免失控（DMA / 49 ms / 核验日期：2026-12-17）（D01-new-019）
 3. 配置文件位置为 init.el，权限白名单只放开 pytest、git diff 与必要读取路径（CAN / 56 ms / 核验日期：2026-12-17）（D01-new-019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 63 ms / 核验日期：2026-12-17）（D01-new-019）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-019） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-019） |
 
-记录 bwqm04：时钟 155 MHz、温度 37 °C、阈值 58 %、校验 0xB422、偏移 0xA75A、电流 245 mA。 复核 bwqm04：总线 CAN，重试 8 轮，样本 36 组，校验 0xB422。 跟踪 bwqm04：电流 520 mA；掩码 0xD705；校验 0xEA31；偏移 0x8ADB；步长 21 KB；功率 432 mW。
+记录 bwqm04：时钟 155 MHz、温度 37 °C、阈值 58 %、校验 0xB422、偏移 0xA75A、电流 245 mA。复核 bwqm04：总线 CAN，重试 8 轮，样本 36 组，校验 0xB422。跟踪 bwqm04：电流 520 mA；掩码 0xD705；校验 0xEA31；偏移 0x8ADB；步长 21 KB；功率 432 mW。
 
 ```lisp
 ;; Emacs AI 配置（D01-new-019）
@@ -145,31 +144,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0E4 / 104 MHz / 238 ms / 3.4 V / 70% / 292 KB / R06-D01 / E0740 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0E4 / 104 MHz / 238 ms / 3.4 V / 70% / 292 KB / E0740 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cegzqf）
 
-跟踪 bwqm04：阈值 81 %、样本 100 组、功率 894 mW、掩码 0x3B89、重试 4 次、偏移 0xFD12。 复核 bwqm04：超时 355 ms，时钟 238 MHz，步长 2 KB，重试 5 次。 对照 bwqm04：接口 I2C；样本 74 组；频率 458 kHz；时钟 92 MHz；总线 GPIO；命令 emacs --version。
+跟踪 bwqm04：阈值 81 %、样本 100 组、功率 894 mW、掩码 0x3B89、重试 4 次、偏移 0xFD12。复核 bwqm04：超时 355 ms，时钟 238 MHz，步长 2 KB，重试 5 次。对照 bwqm04：接口 I2C；样本 74 组；频率 458 kHz；时钟 92 MHz；总线 GPIO；命令 emacs --version。
 
-核对 bwqm04：掩码 0xCB7A、电压 2.8 V、温度 66 °C、功率 269 mW。 基线 bwqm04：温度 74 °C；掩码 0xD705；总线 ADC；电压 3.3 V。 记录 bwqm04：掩码 0xCB7A，步长 56 B，电流 51 mA，时钟 125 MHz。
+核对 bwqm04：掩码 0xCB7A、电压 2.8 V、温度 66 °C、功率 269 mW。基线 bwqm04：温度 74 °C；掩码 0xD705；总线 ADC；电压 3.3 V。记录 bwqm04：掩码 0xCB7A，步长 56 B，电流 51 mA，时钟 125 MHz。
 
-基线 bwqm04：步长 6 B，校验 0x553B，功率 684 mW，温度 93 °C，频率 164 kHz，阈值 80 %。 核对 bwqm04：步长 39 KB、接口 UART、超时 313 ms、样本 57 组、阈值 73 %、偏移 0xFD12。 复核 bwqm04：接口 UART、总线 CAN、重试 2 次、样本 30 份、步长 53 B。 核对 bwqm04：温度 43 °C，接口 CAN，电压 2.0 V，功率 772 mW。 对照 bwqm04：阈值 65 %，频率 507 kHz，重试 6 次，总线 DMA，步长 22 KB。
+基线 bwqm04：步长 6 B，校验 0x553B，功率 684 mW，温度 93 °C，频率 164 kHz，阈值 80 %。核对 bwqm04：步长 39 KB、接口 UART、超时 313 ms、样本 57 组、阈值 73 %、偏移 0xFD12。复核 bwqm04：接口 UART、总线 CAN、重试 2 次、样本 30 份、步长 53 B。核对 bwqm04：温度 43 °C，接口 CAN，电压 2.0 V，功率 772 mW。对照 bwqm04：阈值 65 %，频率 507 kHz，重试 6 次，总线 DMA，步长 22 KB。
 
 ## 关联阅读（cegzqf）
 
-- R06 配套深化页：[r06-deepen-019-emacs-ai.md](r06-deepen-019-emacs-ai.md)
-- 同模块 R06 关联页（D01-new-015）：[r06-015-openhands.md](r06-015-openhands.md)
+- 配套深化页：[r06-deepen-019-emacs-ai.md](r06-deepen-019-emacs-ai.md)
+- 同模块关联页（D01-new-015）：[r06-015-openhands.md](r06-015-openhands.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ivo67：样本 33 条，阈值 94%，超时 176 ms，校验 0x0A59，PWM 总线 57 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ivo67：样本 38 条，阈值 80%，超时 47 ms，校验 0x0CD9，ADC 总线 158 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ivo67：样本 57 条，阈值 90%，超时 350 ms，校验 0x0F11，PWM 总线 57 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ivo67：样本 83 条，阈值 82%，超时 214 ms，校验 0x0928，ADC 总线 72 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ivo67：样本 50 条，阈值 82%，超时 310 ms，校验 0x08E2，SPI 总线 86 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 ivo67：样本 40 条，阈值 64%，超时 130 ms，校验 0x0DCF，GPIO 总线 110 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 ivo67：样本 33 条，阈值 94%，超时 176 ms，校验 0x0A59，PWM 总线 57 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ivo67：样本 38 条，阈值 80%，超时 47 ms，校验 0x0CD9，ADC 总线 158 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ivo67：样本 57 条，阈值 90%，超时 350 ms，校验 0x0F11，PWM 总线 57 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ivo67：样本 83 条，阈值 82%，超时 214 ms，校验 0x0928，ADC 总线 72 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ivo67：样本 50 条，阈值 82%，超时 310 ms，校验 0x08E2，SPI 总线 86 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 ivo67：样本 40 条，阈值 64%，超时 130 ms，校验 0x0DCF，GPIO 总线 110 MHz，主题 Emacs AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（cegzqf）
 
-跟踪 bwqm04：总线 PWM，校验 0x553B，电压 1.8 V，频率 691 kHz，时钟 201 MHz。 口径 bwqm04：电压 3.2 V，步长 55 KB，接口 CAN，超时 141 ms。 跟踪 bwqm04：功率 595 mW；总线 PWM；温度 31 °C；偏移 0x8ADB。 样例 bwqm04：校验 0x62E9；掩码 0xD705；时钟 80 MHz；总线 CAN；偏移 0xA75A；接口 UART。 提醒 bwqm04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 bwqm04：记录 D01-new-019 的主题为「Emacs AI 的测试/CI 能力与核验事实卡」，命令 emacs --version 的退出码与原始输出需一并归档。
+跟踪 bwqm04：总线 PWM，校验 0x553B，电压 1.8 V，频率 691 kHz，时钟 201 MHz。口径 bwqm04：电压 3.2 V，步长 55 KB，接口 CAN，超时 141 ms。跟踪 bwqm04：功率 595 mW；总线 PWM；温度 31 °C；偏移 0x8ADB。样例 bwqm04：校验 0x62E9；掩码 0xD705；时钟 80 MHz；总线 CAN；偏移 0xA75A；接口 UART。提醒 bwqm04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 bwqm04：记录 D01-new-019 的主题为「Emacs AI 的测试/CI 能力与核验事实卡」，命令 emacs --version 的退出码与原始输出需一并归档。
 
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Neovim AI：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Tabnine：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-020-tabnine.md)

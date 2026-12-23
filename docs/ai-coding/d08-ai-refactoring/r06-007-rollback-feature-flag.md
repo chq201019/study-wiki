@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：回滚与特性开关"
-description: "回滚与特性开关：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "rollback"]
+description: "回滚与特性开关：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "rollback"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：回滚与特性开关
 
-示例 kenk51：电压 2.9 V；校验 0x3687；接口 CAN；阈值 84 %；功率 385 mW；超时 305 ms。 记录 kenk51：功率 413 mW，总线 UART，重试 8 轮，超时 454 ms；主题 回滚与特性开关。 复核 kenk51：掩码 0xAE37，电流 540 mA，温度 87 °C，校验 0x757E，时钟 222 MHz，步长 27 KB。
+示例 kenk51：电压 2.9 V；校验 0x3687；接口 CAN；阈值 84 %；功率 385 mW；超时 305 ms。记录 kenk51：功率 413 mW，总线 UART，重试 8 轮，超时 454 ms；主题回滚与特性开关。复核 kenk51：掩码 0xAE37，电流 540 mA，温度 87 °C，校验 0x757E，时钟 222 MHz，步长 27 KB。
 
 ## 适用范围与核验口径（lboaus）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 kenk51：阈值 70 %；步长 5 B；频率 558 kHz；温度 57 °C；重试 4 轮。 对照 kenk51：频率 492 kHz；样本 106 份；阈值 62 %；温度 90 °C；超时 188 ms。 核对 kenk51：功率 465 mW；校验 0x3687；重试 6 轮；接口 I2C；温度 76 °C。
+验收 kenk51：阈值 70 %；步长 5 B；频率 558 kHz；温度 57 °C；重试 4 轮。对照 kenk51：频率 492 kHz；样本 106 份；阈值 62 %；温度 90 °C；超时 188 ms。核对 kenk51：功率 465 mW；校验 0x3687；重试 6 轮；接口 I2C；温度 76 °C。
 
 ## 核心要点（8 条）（lboaus）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-007） |
 | `pytest -q tests/test_rollback_feature_flag.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-007） |
 
-核对 kenk51：电流 822 mA；总线 SPI；阈值 84 %；温度 44 °C；电压 2.0 V。 跟踪 kenk51：接口 SPI，电流 492 mA，超时 312 ms，样本 99 份，阈值 73 %。 核对 kenk51：电压 1.9 V；阈值 73 %；总线 UART；时钟 227 MHz；电流 147 mA；偏移 0x90ED。
+核对 kenk51：电流 822 mA；总线 SPI；阈值 84 %；温度 44 °C；电压 2.0 V。跟踪 kenk51：接口 SPI，电流 492 mA，超时 312 ms，样本 99 份，阈值 73 %。核对 kenk51：电压 1.9 V；阈值 73 %；总线 UART；时钟 227 MHz；电流 147 mA；偏移 0x90ED。
 
 ```bash
 # 主题：回滚与特性开关（D08-new-007）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0A6 / 120 MHz / 176 ms / 3.2 V / 67% / 230 KB / R06-D08 / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0A6 / 120 MHz / 176 ms / 3.2 V / 67% / 230 KB / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lboaus）
 
-验收 kenk51：校验 0x6C1F；时钟 87 MHz；总线 I2C；阈值 57 %。 对照 kenk51：电流 733 mA、阈值 64 %、偏移 0xA1C5、重试 7 次、总线 DMA。 口径 kenk51：电压 2.9 V；电流 826 mA；总线 GPIO；阈值 87 %；校验 0xBF8F；命令 pytest -q。
+验收 kenk51：校验 0x6C1F；时钟 87 MHz；总线 I2C；阈值 57 %。对照 kenk51：电流 733 mA、阈值 64 %、偏移 0xA1C5、重试 7 次、总线 DMA。口径 kenk51：电压 2.9 V；电流 826 mA；总线 GPIO；阈值 87 %；校验 0xBF8F；命令 pytest -q。
 
-口径 kenk51：接口 UART、电压 3.5 V、偏移 0xA1C5、重试 8 轮。 配置 kenk51：样本 91 条；超时 310 ms；功率 352 mW；校验 0x757E；电压 1.9 V；步长 40 KB。 样例 kenk51：阈值 90 %，样本 62 份，接口 SPI，时钟 96 MHz，掩码 0xFD7E。
+口径 kenk51：接口 UART、电压 3.5 V、偏移 0xA1C5、重试 8 轮。配置 kenk51：样本 91 条；超时 310 ms；功率 352 mW；校验 0x757E；电压 1.9 V；步长 40 KB。样例 kenk51：阈值 90 %，样本 62 份，接口 SPI，时钟 96 MHz，掩码 0xFD7E。
 
-示例 kenk51：时钟 203 MHz；总线 I2C；温度 77 °C；电压 2.7 V；掩码 0xFD7E；重试 7 轮。 样例 kenk51：偏移 0xDE00；重试 2 次；掩码 0x01DD；校验 0x757E；步长 7 B。 对照 kenk51：总线 ADC，频率 136 kHz，电流 900 mA，样本 45 组，温度 23 °C。 核对 kenk51：总线 I2C、样本 37 条、偏移 0xA1C5、接口 GPIO。 核对 kenk51：时钟 194 MHz，阈值 95 %，样本 77 条，掩码 0xD74F，温度 78 °C，电流 395 mA。
+示例 kenk51：时钟 203 MHz；总线 I2C；温度 77 °C；电压 2.7 V；掩码 0xFD7E；重试 7 轮。样例 kenk51：偏移 0xDE00；重试 2 次；掩码 0x01DD；校验 0x757E；步长 7 B。对照 kenk51：总线 ADC，频率 136 kHz，电流 900 mA，样本 45 组，温度 23 °C。核对 kenk51：总线 I2C、样本 37 条、偏移 0xA1C5、接口 GPIO。核对 kenk51：时钟 194 MHz，阈值 95 %，样本 77 条，掩码 0xD74F，温度 78 °C，电流 395 mA。
 
 ## 关联阅读（lboaus）
 
-- R06 配套深化页：[r06-deepen-007-rollback-feature-flag.md](r06-deepen-007-rollback-feature-flag.md)
-- 同模块 R06 关联页（D08-new-008）：[r06-008-dead-code-removal.md](r06-008-dead-code-removal.md)
+- 配套深化页：[r06-deepen-007-rollback-feature-flag.md](r06-deepen-007-rollback-feature-flag.md)
+- 同模块关联页（D08-new-008）：[r06-008-dead-code-removal.md](r06-008-dead-code-removal.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lboaus）
 
-口径 kenk51：频率 649 kHz，总线 ADC，功率 427 mW，重试 4 次，电流 830 mA。 对照 kenk51：偏移 0xDE00；接口 I2C；校验 0xB339；总线 DMA。 复核 kenk51：阈值 94 %，校验 0x3687，步长 16 B，温度 28 °C，总线 UART，电压 3.1 V。 核对 kenk51：样本 105 份，校验 0x3687，电压 3.2 V，温度 60 °C。 提醒 kenk51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回滚与特性开关」记录不符以官方最新页面为准。 核对 kenk51：记录 D08-new-007 的主题为「回滚与特性开关」，命令 pytest -q 的退出码与原始输出需一并归档。
+口径 kenk51：频率 649 kHz，总线 ADC，功率 427 mW，重试 4 次，电流 830 mA。对照 kenk51：偏移 0xDE00；接口 I2C；校验 0xB339；总线 DMA。复核 kenk51：阈值 94 %，校验 0x3687，步长 16 B，温度 28 °C，总线 UART，电压 3.1 V。核对 kenk51：样本 105 份，校验 0x3687，电压 3.2 V，温度 60 °C。提醒 kenk51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回滚与特性开关」记录不符以官方最新页面为准。核对 kenk51：记录 D08-new-007 的主题为「回滚与特性开关」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：测试保护网建立](./r06-006-test-protection-net.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：死代码与重复逻辑清理](./r06-008-dead-code-removal.md)

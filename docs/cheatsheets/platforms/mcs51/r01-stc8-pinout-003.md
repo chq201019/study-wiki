@@ -1,15 +1,13 @@
 ---
-title: "STC8 引脚映射速查表：低功耗/唤醒（STC8）（STC8A8K64S4A12 · R01-003）"
-description: "STC8 引脚映射速查表：低功耗/唤醒（STC8）；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 引脚映射速查表：低功耗/唤醒（STC8）（STC8A8K64S4A12）"
+description: "STC8 引脚映射速查表：低功耗/唤醒（STC8）；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64S4A12 / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC8 引脚映射速查表：低功耗/唤醒（STC8）（STC8A8K64S4A12 · R01-003）
+# STC8 引脚映射速查表：低功耗/唤醒（STC8）（STC8A8K64S4A12）
 
-> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,7 +35,7 @@ sources:
 
 1. **低功耗/唤醒（STC8）**：复用/功能为 1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；电气与使用约束：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **SPI**（SPCTL / SPSTAT / SPDAT）：STC8 硬件 SPI 主机/从机；SS 可软件控制，注意 CPOL/CPHA；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **P4.0–P4.7** 支持 扩展 IO / UART2–UART4 / PWM（按型号）；边界条件：STC8H 有多路串口与 PWM 通道，映射到不同端口；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **P4.0–P4.7** 支持扩展 IO / UART2–UART4 / PWM（按型号）；边界条件：STC8H 有多路串口与 PWM 通道，映射到不同端口；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **P3.4 / P3.5**：复用/功能为 T0/T1 外部输入；电气与使用约束：1T 8051，定时器时钟可选；注意与 12T 兼容计算。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **USB D-/D+**（STC8H8K64U 硬件 USB（部分型号））：USB 下载/CDC 需 3.3V 稳定供电与正确 D+/D- 走线；并非所有 STC8 都有 USB；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **串口/总线默认引脚（STC8）** 支持 UART TX=P3.1 (TXD)、RX=P3.0 (RXD)；I2C SDA=P1.4 (I2C_SDA)、SCL=P1.5 (I2C_SCL)；SPI MOSI=P1.5 (SPI_MOSI)、SCK=P1.7 (SPI_SCLK)；边界条件：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc8-pinout-012](./r01-stc8-pinout-012.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：P4.0–P4.7 扩展口（STC8G1K08A）](./r01-stc8-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 引脚映射速查表：比较器/LVD 引脚（STC8H4K64TL）](./r01-stc8-pinout-004.md)

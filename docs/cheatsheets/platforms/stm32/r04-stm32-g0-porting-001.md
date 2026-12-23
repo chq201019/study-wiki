@@ -1,6 +1,6 @@
 ---
-title: "STM32G0 移植/验证速查表：从 STM32F1 迁到 STM32G0——ADC 噪声滤波与平均值（迁移与回归）（STM32F1 → STM32G0 · R04-001）"
-description: "STM32G0 移植/验证速查表：ADC 噪声滤波与平均值（迁移与回归）；适用 STM32F1 → STM32G0 与 STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "STM32G0 移植/验证速查表：从 STM32F1 迁到 STM32G0——ADC 噪声滤波与平均值（迁移与回归）（STM32F1 → STM32G0）"
+description: "STM32G0 移植/验证速查表：ADC 噪声滤波与平均值（迁移与回归）；适用 STM32F1 → STM32G0 与 STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
@@ -8,12 +8,10 @@ tags:
   - "series/stm32-g0"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
 series: "stm32-g0"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G0 / STM32F1 → STM32G0 / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -24,9 +22,9 @@ sources:
   - "ST STM32G0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32G0 移植/验证速查表：从 STM32F1 迁到 STM32G0——ADC 噪声滤波与平均值（迁移与回归）（STM32F1 → STM32G0 · R04-001）
+# STM32G0 移植/验证速查表：从 STM32F1 迁到 STM32G0——ADC 噪声滤波与平均值（迁移与回归）（STM32F1 → STM32G0）
 
-> **适用型号/版本**：STM32G0（代表：STM32F1 → STM32G0）｜ **SDK/工具链**：STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-001 ｜ **本页**：R04-001-stm32-g0-porting-adc
+> **适用型号/版本**：STM32G0（代表：STM32F1 → STM32G0）｜ **SDK/工具链**：STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,15 +35,15 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 ADC/模拟采样：ADC1（12 位 SAR，最多约 19 通道，部分型号带 DAC/COMP）
 - 表型/平台组：移植/测试（stm32 / stm32-g0）
 - 核验日期：2026-12-16
-- 本表编号：R04-001-stm32-g0-porting-adc
+- 本表
 
 ## 12 个核心要点
 
 1. **从 STM32F1 平台迁到 STM32G0 平台｜迁移范围与版本基线**：目标为 STM32G0（STM32F1 → STM32G0），目标 SDK STM32CubeG0 v1.6.x；源平台 STM32F1，源 SDK STM32CubeF1 v1.8.x。本表围绕「ADC 噪声滤波与平均值（迁移与回归）」给出 ADC/PWM/电源/电机/电池差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **从 STM32F1 平台迁到 STM32G0 平台｜核心差异总览**：源 ADC/模拟采样 控制器：ADC1/ADC2（12 位 SAR，F103 系列典型 16 通道，支持双 ADC 规则/注入模式）；目标：ADC1（12 位 SAR，最多约 19 通道，部分型号带 DAC/COMP）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
+2. **从 STM32F1 平台迁到 STM32G0 平台｜核心差异总览**：源 ADC/模拟采样控制器：ADC1/ADC2（12 位 SAR，F103 系列典型 16 通道，支持双 ADC 规则/注入模式）；目标：ADC1（12 位 SAR，最多约 19 通道，部分型号带 DAC/COMP）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
 3. **从 STM32F1 平台迁到 STM32G0 平台｜引脚/电平/量程/去耦复核**：源侧 PC0–PC5（ADC12_IN10–IN15）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 PC0–PC5（ADC_IN10–IN15）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））。建立引脚对照表，复核启动/调试/复用/驱动能力与量程/上拉/续流/电平转换需求。
 4. **从 STM32F1 平台迁到 STM32G0 平台｜控制器实例与寄存器改写**：源侧 ADC_CR1；目标侧 ADC_CHSELR；采样时间与过采样设置结合以提高分辨率/抑制噪声。初始化顺序按目标手册重排，时钟/复位/引脚复用/模拟模式先于外设设置。
-5. **从 STM32F1 平台迁到 STM32G0 平台｜API/驱动调用对照**：源侧 HAL_ADC_Start()；目标侧 HAL_ADC_Start()；STM32G0 的 ADC1 为 12 位 SAR，支持硬件过采样与模拟看门狗。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32F1 平台迁到 STM32G0 平台｜API/驱动调用对照**：源侧 HAL_ADC_Start；目标侧 HAL_ADC_Start；STM32G0 的 ADC1 为 12 位 SAR，支持硬件过采样与模拟看门狗。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F1 平台迁到 STM32G0 平台｜时钟/分频/采样时间/死区**：源侧 ADC_CR2 的参数按源时钟计算；目标侧按 ADC_SMPR 与目标时钟重算预分频、PWM 周期/占空比、ADC 采样时间或比较器阈值，并实测误差。
 7. **从 STM32F1 平台迁到 STM32G0 平台｜中断/DMA/触发与错误处理**：源侧错误语义 PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）；目标侧 PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）；把中断向量/优先级、DMA 通道、FIFO/触发与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32F1 平台迁到 STM32G0 平台｜工具链/构建/烧录迁移**：源侧 STM32CubeMX -q project.ioc；目标侧 STM32CubeMX -q project.ioc；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -58,16 +56,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/量程/去耦 | STM32F1：PC0–PC5（ADC12_IN10–IN15） | STM32G0：PC0–PC5（ADC_IN10–IN15） | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；R04-001 |
-| 控制器实例/寄存器配置 | STM32F1：ADC_CR1 | STM32G0：ADC_CHSELR | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；R04-001 |
-| API/驱动调用 | STM32F1：HAL_ADC_Start() | STM32G0：HAL_ADC_Start() | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；R04-001 |
-| 中断/DMA/错误处理 | STM32F1：PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | STM32G0：PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；R04-001 |
-| 工具链/测试/验证 | STM32F1：STM32CubeMX -q project.ioc | STM32G0：STM32CubeMX -q project.ioc | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；R04-001 |
+| 引脚/电平/量程/去耦 | STM32F1：PC0–PC5（ADC12_IN10–IN15） | STM32G0：PC0–PC5（ADC_IN10–IN15） | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；|
+| 控制器实例/寄存器配置 | STM32F1：ADC_CR1 | STM32G0：ADC_CHSELR | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；|
+| API/驱动调用 | STM32F1：HAL_ADC_Start | STM32G0：HAL_ADC_Start | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32F1：PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | STM32G0：PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F1：STM32CubeMX -q project.ioc | STM32G0：STM32CubeMX -q project.ioc | 按「ADC 噪声滤波与平均值（迁移与回归）」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32G0 HAL · STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x · R04-001
+/* STM32Cube STM32G0 HAL · STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x · 
  * 主题: ADC 噪声滤波与平均值（迁移与回归） | 适用: STM32F1 → STM32G0 | 按 DS/RM 配置模拟引脚与采样时间 */
 #include "stm32g0xx_hal.h"
 ADC_HandleTypeDef hadc1;
@@ -87,84 +85,84 @@ void r04_adc_read(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32G0（STM32F1 → STM32G0）的「ADC 噪声滤波与平均值（迁移与回归）」场景，先锁定焦点资源 ADC_CFGR1 与 ADC_SMPR，再用对照表规划引脚、电平、寄存器与命令。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-001-stm32-g0-porting-adc）。
+本篇面向 STM32G0（STM32F1 → STM32G0）的「ADC 噪声滤波与平均值（迁移与回归）」场景，先锁定焦点资源 ADC_CFGR1 与 ADC_SMPR，再用对照表规划引脚、电平、寄存器与命令。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）（本页 R04-001-stm32-g0-porting-adc 观察项）。
-- PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解）（本页 R04-001-stm32-g0-porting-adc 观察项）。
-- 模拟引脚未设 analog 导致 ADC 读数异常（本篇 R04-001-stm32-g0-porting-adc 观察项）。
-- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「ADC 噪声滤波与平均值（迁移与回归）」结果，超出本篇手册范围的操作不得作为量产根据。（本篇 R04-001-stm32-g0-porting-adc）
-- 版本边界：R04-001-stm32-g0-porting-adc 以 STM32CubeG0 v1.6.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）（本页观察项）。
+- PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解）（本页观察项）。
+- 模拟引脚未设 analog 导致 ADC 读数异常（本篇观察项）。
+- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「ADC 噪声滤波与平均值（迁移与回归）」结果，超出本篇手册范围的操作不得作为量产根据。（本篇）
+- 版本边界：以 STM32CubeG0 v1.6.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 STM32F1 平台迁到 STM32G0 平台（5 步）
 
-- 步骤 1（引脚与电气）：查验 STM32F1 与 STM32G0 的 ADC/模拟采样 引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 ADC_CFGR1 的目标引脚（R04-001-stm32-g0-porting-adc）。
-- 步骤 2（控制器与寄存器）：把源侧 ADC_CR1 改写为目标侧 ADC_CHSELR，重排时钟/复位/引脚复用/模拟模式初始化并回读校验（R04-001-stm32-g0-porting-adc）。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_ADC_Start() 改写为目标侧 HAL_ADC_Start()，按目标平台重写中断/DMA/触发与 PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） 的错误恢复（R04-001-stm32-g0-porting-adc）。
-- 步骤 4（工具链与实测）：按 STM32CubeMX -q project.ioc 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载复验波形、电压与保护阈值（R04-001-stm32-g0-porting-adc）。
-- 步骤 5（回归验收）：依次测试电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual / STM32G0 系列数据手册 版本、实测数据与遗留差异（R04-001-stm32-g0-porting-adc）。
+- 步骤 1（引脚与电气）：查验 STM32F1 与 STM32G0 的 ADC/模拟采样引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 ADC_CFGR1 的目标引脚。
+- 步骤 2（控制器与寄存器）：把源侧 ADC_CR1 改写为目标侧 ADC_CHSELR，重排时钟/复位/引脚复用/模拟模式初始化并回读校验。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_ADC_Start 改写为目标侧 HAL_ADC_Start，按目标平台重写中断/DMA/触发与 PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） 的错误恢复。
+- 步骤 4（工具链与实测）：按 STM32CubeMX -q project.ioc 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载复验波形、电压与保护阈值。
+- 步骤 5（回归验收）：依次测试电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual / STM32G0 系列数据手册版本、实测数据与遗留差异。
 
-## R04 模拟/功率实作任务单（R04-001）
+## 模拟/功率实作任务单
 
 - 任务 A（STM32F1 → STM32G0）：围绕「ADC 噪声滤波与平均值（迁移与回归）」在 ADC_CFGR1 上搭建最小复验，记录 `STM32CubeMX -q project.ioc` 的输出，并比对 `ADC_SMPR` 的读回值。
-- 任务 B：以 ADC_SMPR 作交叉查验，对照 `ADC_DR` 与 `PB0/PB1（ADC_IN8/IN9）` 查验波形、电平与状态标志，记录 R04-001 实测数据。
+- 任务 B：以 ADC_SMPR 作交叉查验，对照 `ADC_DR` 与 `PB0/PB1（ADC_IN8/IN9）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 STM32F1 → STM32G0｜SDK STM32CubeG0 v1.6.x｜文档 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-001｜本篇 R04-001-stm32-g0-porting-adc｜核验人/日期：______。
+- 验收记录：型号 STM32F1 → STM32G0｜SDK STM32CubeG0 v1.6.x｜文档 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-001 复核命令单 | STM32G0 | STM32F1 → STM32G0
+#  复核命令单 | STM32G0 | STM32F1 → STM32G0
 # 主题: ADC 噪声滤波与平均值（迁移与回归） | 域: ADC/模拟采样 | 焦点: ADC_CFGR1
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
-echo 'verify R04-001 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB0/PB1（ADC_IN8/IN9）；VREF+/VDDA（参考与模拟电源） | ADC_CFGR1 / ADC_SMPR 复用与电平/量程核对 | R04-001-P611 |
-| 寄存器与标志 | ADC_ISR / ADC_CFGR1 | 示例配置值 0x47；按 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual 读回 | R04-001-R968 |
-| 时序/功率参数（示例） | PWM 示例 850 Hz；占空比 35%；采样周期 30 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-001-T268 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3157 mV；PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | 断电检查接线与极性后重试并记录波形 | R04-001-E052 |
-| 复核命令与证据 | `STM32CubeMX -q project.ioc` | STM32F1 → STM32G0；保留日志/波形/寄存器读回 | R04-001-C427 |
+| 本页引脚组合 | PB0/PB1（ADC_IN8/IN9）；VREF+/VDDA（参考与模拟电源） | ADC_CFGR1 / ADC_SMPR 复用与电平/量程核对 | |
+| 寄存器与标志 | ADC_ISR / ADC_CFGR1 | 示例配置值 0x47；按 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 850 Hz；占空比 35%；采样周期 30 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3157 mV；PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `STM32CubeMX -q project.ioc` | STM32F1 → STM32G0；保留日志/波形/寄存器读回 | |
 
 - 本表复核顺序：PB0/PB1（ADC_IN8/IN9） → ADC_ISR → PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） → `STM32CubeMX -q project.ioc`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-001-stm32-g0-adc-6287；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-001-stm32-g0-porting-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ADC_CFGR1。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ADC_CFGR1。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | VREF+/VDDA（参考与模拟电源） | ADC_ISR | HAL_ADC_Start() | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-001-stm32-g0-porting-adc-S1-3683 |
-| 快照 2（ADC/模拟采样） | VSSA/GND（模拟地） | ADC_CR | HAL_ADC_PollForConversion() | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-001-stm32-g0-porting-adc-S2-7028 |
-| 快照 3（ADC/模拟采样） | PA1（光敏/电池分压常用） | ADC_CFGR1 | HAL_ADC_GetValue() | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | R04-001-stm32-g0-porting-adc-S3-1558 |
-| 快照 4（ADC/模拟采样） | PA0–PA7（ADC_IN0–IN7，按封装） | ADC_CHSELR | HAL_ADC_ConfigChannel() | PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | R04-001-stm32-g0-porting-adc-S4-0167 |
-| 快照 5（ADC/模拟采样） | PB0/PB1（ADC_IN8/IN9） | ADC_SMPR | HAL_ADCEx_Calibration_Start() | PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | R04-001-stm32-g0-porting-adc-S5-7833 |
-| 快照 6（ADC/模拟采样） | PC0–PC5（ADC_IN10–IN15） | ADC_DR | HAL_ADC_Start_DMA() | 模拟引脚未设 analog 导致 ADC 读数异常 | R04-001-stm32-g0-porting-adc-S6-3885 |
-| 快照 7（ADC/模拟采样） | VREF+/VDDA（参考与模拟电源） | ADC_ISR | HAL_ADC_Stop() | 电池电压测量偏差（分压电阻/采样时间/参考电压配置错） | R04-001-stm32-g0-porting-adc-S7-2408 |
-| 快照 8（ADC/模拟采样） | VSSA/GND（模拟地） | ADC_CR | HAL_ADC_Start() | ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | R04-001-stm32-g0-porting-adc-S8-0166 |
-| 快照 9（ADC/模拟采样） | PA1（光敏/电池分压常用） | ADC_CFGR1 | HAL_ADC_PollForConversion() | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-001-stm32-g0-porting-adc-S9-1913 |
-| 快照 10（ADC/模拟采样） | PA0–PA7（ADC_IN0–IN7，按封装） | ADC_CHSELR | HAL_ADC_GetValue() | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-001-stm32-g0-porting-adc-S10-6669 |
+| 快照 1（ADC/模拟采样） | VREF+/VDDA（参考与模拟电源） | ADC_ISR | HAL_ADC_Start | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 2（ADC/模拟采样） | VSSA/GND（模拟地） | ADC_CR | HAL_ADC_PollForConversion | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 3（ADC/模拟采样） | PA1（光敏/电池分压常用） | ADC_CFGR1 | HAL_ADC_GetValue | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | |
+| 快照 4（ADC/模拟采样） | PA0–PA7（ADC_IN0–IN7，按封装） | ADC_CHSELR | HAL_ADC_ConfigChannel | PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | |
+| 快照 5（ADC/模拟采样） | PB0/PB1（ADC_IN8/IN9） | ADC_SMPR | HAL_ADCEx_Calibration_Start | PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | |
+| 快照 6（ADC/模拟采样） | PC0–PC5（ADC_IN10–IN15） | ADC_DR | HAL_ADC_Start_DMA | 模拟引脚未设 analog 导致 ADC 读数异常 | |
+| 快照 7（ADC/模拟采样） | VREF+/VDDA（参考与模拟电源） | ADC_ISR | HAL_ADC_Stop | 电池电压测量偏差（分压电阻/采样时间/参考电压配置错） | |
+| 快照 8（ADC/模拟采样） | VSSA/GND（模拟地） | ADC_CR | HAL_ADC_Start | ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | |
+| 快照 9（ADC/模拟采样） | PA1（光敏/电池分压常用） | ADC_CFGR1 | HAL_ADC_PollForConversion | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 10（ADC/模拟采样） | PA0–PA7（ADC_IN0–IN7，按封装） | ADC_CHSELR | HAL_ADC_GetValue | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH3 0x86 0xB8 1833mV 2.17x` | ADC 通道/原始值/换算模板 | R04-001-V409 |
-| V2 | `CH2 0x01 0xE1 1269mV 1.45x` | ADC 通道/原始值/换算模板 | R04-001-V216 |
-| V3 | `CH6 0x6B 0xA4 1735mV 1.86x` | ADC 通道/原始值/换算模板 | R04-001-V135 |
-| V4 | `CH8 0xE7 0xBD 1210mV 1.59x` | ADC 通道/原始值/换算模板 | R04-001-V781 |
-| V5 | `CH3 0x82 0x42 2255mV 3.17x` | ADC 通道/原始值/换算模板 | R04-001-V173 |
-| V6 | `CH8 0xB8 0xA1 1427mV 2.8x` | ADC 通道/原始值/换算模板 | R04-001-V569 |
-| V7 | `CH4 0x60 0xA9 1260mV 1.08x` | ADC 通道/原始值/换算模板 | R04-001-V217 |
-| V8 | `CH5 0x2F 0x34 2290mV 1.98x` | ADC 通道/原始值/换算模板 | R04-001-V170 |
-| V9 | `CH3 0x85 0x26 1770mV 1.43x` | ADC 通道/原始值/换算模板 | R04-001-V496 |
-| V10 | `CH3 0xA7 0xFE 1093mV 3.11x` | ADC 通道/原始值/换算模板 | R04-001-V138 |
+| V1 | `CH3 0x86 0xB8 1833mV 2.17x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH2 0x01 0xE1 1269mV 1.45x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH6 0x6B 0xA4 1735mV 1.86x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH8 0xE7 0xBD 1210mV 1.59x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH3 0x82 0x42 2255mV 3.17x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH8 0xB8 0xA1 1427mV 2.8x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH4 0x60 0xA9 1260mV 1.08x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH5 0x2F 0x34 2290mV 1.98x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH3 0x85 0x26 1770mV 1.43x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH3 0xA7 0xFE 1093mV 3.11x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -173,7 +171,7 @@ echo 'verify R04-001 done'
 - ST STM32CubeG0 v1.6.x HAL/LL Drivers Documentation
 - ST STM32G0 系列 Errata（2026-12 核验）
 
-- 口径说明（R04-001-stm32-g0-porting-adc）：适用 STM32F1 → STM32G0，主题「ADC 噪声滤波与平均值（迁移与回归）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32F1 → STM32G0，主题「ADC 噪声滤波与平均值（迁移与回归）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -182,5 +180,9 @@ echo 'verify R04-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-002（同系列同表型）](./r04-stm32-g0-porting-002.md)
-- [上一轮同类速查表 R03](./r03-stm32-g0-porting-001.md)
+- [相关速查表：（同系列同表型）](./r04-stm32-g0-porting-002.md)
+- [上一轮同类速查表](./r03-stm32-g0-porting-001.md)
+
+---
+
+**上一篇**：[STM32G0 引脚映射速查表：充电芯片使能与状态（引脚与电气）（STM32G0B1RET6](./r04-stm32-g0-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G0 移植/验证速查表：从 STM32WB/WL 迁到 STM32G0——ADC 过压](./r04-stm32-g0-porting-002.md)

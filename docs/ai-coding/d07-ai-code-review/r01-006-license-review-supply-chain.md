@@ -1,9 +1,8 @@
 ---
 title: "许可证与供应链审查"
-description: "许可证与供应链审查：AI 辅助代码审查主题下的要点、实战模板、检查清单与来源核验（第2层 R01，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r01", "AI 辅助代码审查", "round/r05", "r05-原位深化", "round/r08", "r08-原位深化"]
+description: "许可证与供应链审查：AI 辅助代码审查主题下的要点、实战模板、检查清单与来源核验（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查"]
 category: AI 辅助开发
-round: R01
 updated: 2026-12-17
 verified_at: 2026-12-17
 sources:
@@ -15,13 +14,6 @@ sources:
   - "OWASP Code Review Guide · https://owasp.org/www-project-code-review-guide/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r05: 第2层R05
-r05_inplace: true
-deepened_in_r08: "第2层R08"
-r08_inplace: true
-r08_round: "R08"
-r08_target: "d07-ai-code-review/r08-025-embedded-media-diff-ota-signature-diff.md"
-r08_block: "D07-I04"
 recheck_reminder: "使用前复查官方页面"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 review_group: "嵌入式与多媒 diff 审查"
@@ -36,14 +28,14 @@ review_focus: "OTA 签名与回滚路径 diff"
 
 ## 核心要点
 
-1. **依赖与供应链。** 面向统计误报与漏报改进提示词落地依赖与供应链时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。 把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。 如果连续多轮没有收敛，应停止叠加补丁，回到最小复现并重新评估任务拆分。 在AI 辅助代码审查模块里，依赖与供应链常与安全与权限一起出现，两者需要在同一份任务记录里互相印证。 让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。 复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。
-2. **语义正确性。** 把语义正确性纳入日常工作流后，最直接的变化是返工点变少，因为争议能回到同一份证据上。 建议用固定模板记录目标、环境、约束、验收命令与交付物，缺项时先补全再开工。 用表格或清单呈现结果，让阅读者能快速定位通过项、失败项与待确认项。 针对「许可证与供应链审查」，语义正确性首先要把模糊需求改写为可检查的输入、动作与输出，避免执行者自由发挥。 当审查代理生成的三百行驱动改动涉及硬件或外部系统时，把上机步骤、观测方式与安全限制写进验收标准。 下次同类任务开始前先阅读许可证记录，确认上次的遗留项是否已经关闭。
-3. **合入门禁。** 把合入门禁沉淀为模板后，新人不必从零理解「许可证与供应链审查」，照着字段填写并核对即可上手。 对上下文做分层管理：常驻规则放仓库文件，本次任务输入放任务书，现场证据按需读取。 在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。 「许可证与供应链审查」的实践表明，越早明确合入门禁，后续越不容易在无关细节上反复消耗注意力。 对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。 完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
-4. **审查记录。** 当团队同时处理边界条件与资源生命周期时，审查记录帮助大家使用一致的术语、格式和验收口径。 在交付说明中区分“已验证”和“待确认”，不要把没有证据的内容写成已经通过。 若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。 在审查度量报表的产出过程中，审查记录是必须显式记录的字段，而不是事后补一段总结。 为关键步骤准备正例和反例各一条，让执行者知道期望产出与常见偏差分别长什么样。 将重要假设写入决策记录，说明为何选择当前方案以及何时需要重新评估。
-5. **API 兼容性。** 在审查代理生成的三百行驱动改动的复核环节，API 兼容性通常对应一条可勾选的检查项和一个明确的证据存放位置。 将审查度量报表集中存放在约定位置，字段包含命令、版本、日期、结论与遗留项。 涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。 处理「许可证与供应链审查」时，先把API 兼容性的合格标准写出来，再讨论用什么工具或模型去完成。 为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。 对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。
-6. **审查意见分级。** 从风险控制视角看，审查意见分级是成本很低的前置动作，却能在后期省下大量排查和沟通时间。 在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。 记录本次耗时与成本，作为后续估算与流程优化的基线数据。 当需求发生变化时，审查意见分级也是影响分析的入口：先看变更触及哪些约束与验收项。 用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。 将本条纳入开工前检查，确认无误后再进入实现阶段，减少中途返工。
-7. **敏感信息。** 「许可证与供应链审查」中容易出现的问题，大多可以追溯到敏感信息没有被写清、没有被检查或没有被归档。 把敏感信息相关的假设写成可验证问题，一次只验证一个变量，避免同时改动多个因素。 在验收通过后再做小步提交，提交信息说明变更目的、验收命令与遗留项。 对复核 AI 初审意见并做最终裁决而言，敏感信息提供了一条明确边界：哪些可以自动执行，哪些必须停下来交给人判断。 遇到失败先保存原始输出并缩小复现范围，优先修复第一个阻断问题而不是叠加补丁。 检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。
-8. **漏报复盘。** 谈到漏报复盘，关键不是工具多强，而是把判断标准写成别人照着也能复现的条目。 把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。 对于涉及寄存器、引脚、电气参数或时序的内容，必须对照具体数据手册二次核对。 如果只把漏报复盘当作形式，执行者会绕过它；只有把它接到检查命令或人工闸门上，它才真正生效。 对每条结论标注来源与核验日期；涉及工具、模型、价格或许可证时，必须回到官方页面确认。 检查所选模型或工具的权限档位是否遵循最小授权，禁止不必要的联网与写入。
+1. **依赖与供应链。** 面向统计误报与漏报改进提示词落地依赖与供应链时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。如果连续多轮没有收敛，应停止叠加补丁，回到最小复现并重新评估任务拆分。在AI 辅助代码审查模块里，依赖与供应链常与安全与权限一起出现，两者需要在同一份任务记录里互相印证。让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。
+2. **语义正确性。** 把语义正确性纳入日常工作流后，最直接的变化是返工点变少，因为争议能回到同一份证据上。建议用固定模板记录目标、环境、约束、验收命令与交付物，缺项时先补全再开工。用表格或清单呈现结果，让阅读者能快速定位通过项、失败项与待确认项。针对「许可证与供应链审查」，语义正确性首先要把模糊需求改写为可检查的输入、动作与输出，避免执行者自由发挥。当审查代理生成的三百行驱动改动涉及硬件或外部系统时，把上机步骤、观测方式与安全限制写进验收标准。下次同类任务开始前先阅读许可证记录，确认上次的遗留项是否已经关闭。
+3. **合入门禁。** 把合入门禁沉淀为模板后，新人不必从零理解「许可证与供应链审查」，照着字段填写并核对即可上手。对上下文做分层管理：常驻规则放仓库文件，本次任务输入放任务书，现场证据按需读取。在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。「许可证与供应链审查」的实践表明，越早明确合入门禁，后续越不容易在无关细节上反复消耗注意力。对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
+4. **审查记录。** 当团队同时处理边界条件与资源生命周期时，审查记录帮助大家使用一致的术语、格式和验收口径。在交付说明中区分“已验证”和“待确认”，不要把没有证据的内容写成已经通过。若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。在审查度量报表的产出过程中，审查记录是必须显式记录的字段，而不是事后补一段总结。为关键步骤准备正例和反例各一条，让执行者知道期望产出与常见偏差分别长什么样。将重要假设写入决策记录，说明为何选择当前方案以及何时需要重新评估。
+5. **API 兼容性。** 在审查代理生成的三百行驱动改动的复核环节，API 兼容性通常对应一条可勾选的检查项和一个明确的证据存放位置。将审查度量报表集中存放在约定位置，字段包含命令、版本、日期、结论与遗留项。涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。处理「许可证与供应链审查」时，先把API 兼容性的合格标准写出来，再讨论用什么工具或模型去完成。为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。
+6. **审查意见分级。** 从风险控制视角看，审查意见分级是成本很低的前置动作，却能在后期省下大量排查和沟通时间。在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。记录本次耗时与成本，作为后续估算与流程优化的基线数据。当需求发生变化时，审查意见分级也是影响分析的入口：先看变更触及哪些约束与验收项。用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。将本条纳入开工前检查，确认无误后再进入实现阶段，减少中途返工。
+7. **敏感信息。** 「许可证与供应链审查」中容易出现的问题，大多可以追溯到敏感信息没有被写清、没有被检查或没有被归档。把敏感信息相关的假设写成可验证问题，一次只验证一个变量，避免同时改动多个因素。在验收通过后再做小步提交，提交信息说明变更目的、验收命令与遗留项。对复核 AI 初审意见并做最终裁决而言，敏感信息提供了一条明确边界：哪些可以自动执行，哪些必须停下来交给人判断。遇到失败先保存原始输出并缩小复现范围，优先修复第一个阻断问题而不是叠加补丁。检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。
+8. **漏报复盘。** 谈到漏报复盘，关键不是工具多强，而是把判断标准写成别人照着也能复现的条目。把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。对于涉及寄存器、引脚、电气参数或时序的内容，必须对照具体数据手册二次核对。如果只把漏报复盘当作形式，执行者会绕过它；只有把它接到检查命令或人工闸门上，它才真正生效。对每条结论标注来源与核验日期；涉及工具、模型、价格或许可证时，必须回到官方页面确认。检查所选模型或工具的权限档位是否遵循最小授权，禁止不必要的联网与写入。
 
 ## 原理与操作框架
 
@@ -52,7 +44,7 @@ review_focus: "OTA 签名与回滚路径 diff"
 
 ### 执行步骤
 1. 界定范围：说明「许可证与供应链审查」要解决的单一目标、涉及的文件/目录与明确禁止项，并记录环境版本。
-2. 收集证据：按需准备 发现测试被注释掉的危险提交 相关的日志、手册章节、配置与基线数据，只保留高信号片段。
+2. 收集证据：按需准备发现测试被注释掉的危险提交相关的日志、手册章节、配置与基线数据，只保留高信号片段。
 3. 建立基线：先用一条可重复的命令或人工步骤确认当前状态，保留失败输出以便对比。
 4. 小步执行：每次只改动一个变量，完成后立即运行验证命令，并记录结果与耗时。
 5. 验收归档：对照检查清单确认证据齐全，更新漏报复盘，把遗留项与核验日期写入记录。
@@ -103,7 +95,7 @@ git diff -- tests/ | head -100
 
 ## 延伸阅读
 
-- 深化页：[深化：AI 审查误报与漏报治理](./r01-deepen-006-review-governance.md)
+- 延伸阅读：[AI 审查误报与漏报治理](./r01-deepen-006-review-governance.md)
 - 同模块关联：[API 兼容性与破坏性变更审查](./r01-007-review-compat.md)
 - 同模块关联：[AI 辅助代码审查总览与分工](./r01-001-code-review-review-overview.md)
 - 跨模块阅读：[AI 辅助重构与迁移总览](../d08-ai-refactoring/r01-001-refactor-migration-overview.md)
@@ -127,18 +119,16 @@ git diff -- tests/ | head -100
 
 ---
 
-## 第 2 层 R05 深化说明（AI 辅助代码审查 · D07-inplace-002）
 
-> **第 2 层 R05 原位深化说明（核验日期：2026-12-16）**：本区块为「许可证与供应链审查」的 R05 原位补充，保留上方 R01–R04 全部正文与原 URL 不变；围绕无线/网络/协议调试的「审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3…」追加 10 条可核验事实、8 条新要点、TLS 证书校验与 SNI 审查 模板、反例与检查清单，并与 [R05 对应页](r05-002-review-tls-config.md) 双向互链。
 
-「许可证与供应链审查」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-inplace-002）。 本页按 TLS 证书校验与 SNI 审查 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「生产配置 verify required 且有 CA」，核验日期 2026-12-16；算例口径 种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。
+「许可证与供应链审查」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-inplace-002）。本页按 TLS 证书校验与 SNI 审查组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「生产配置 verify required 且有 CA」，核验日期 2026-12-16；算例口径种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。
 
 ### 事实速查与参数表：许可证与供应链审查（D07-inplace-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 联网任务 HardFault/竞态/栈溢出 · 记录 D07-inplace-002 |
-| 主题焦点 | 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F… · 记录 D07-inplace-002 |
+| 主题焦点 | 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F… · 记录 D07-inplace-002 |
 | 关键参数/锚点 | 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… · 记录 D07-inplace-002 |
 | 寄存器/环境/约束 | Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED… · 记录 D07-inplace-002 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D07-inplace-002 |
@@ -169,40 +159,40 @@ git diff -- tests/ | head -100
 - **事实 5：** Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D07-inplace-002）
 - **事实 6：** Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D07-inplace-002）
 - **事实 7：** CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D07-inplace-002）
-- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D07-inplace-002）
-- **事实 9：** 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D07-inplace-002）
+- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D07-inplace-002）
+- **事实 9：** 审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D07-inplace-002）
 - **事实 10：** 种子 7270 示例：帧长 78 B、CRC16=0xD886、RSSI -50 dBm、退避 1 s、输入约 590 token/输出约 190 token（示例单价折算 USD 0.000405）（D07-inplace-002）
 
 ### 工程场景与边界条件（D07-inplace-002）
 
-D07-inplace-002 把「许可证与供应链审查」当作可验证工程：对象 联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，预算口径 种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。（记录 S7270-3251/1） 若日志或抓包与预期不符，先复核 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 与版本信息，再调整假设（D07-inplace-002）。（记录 S7270-3251/2）
+D07-inplace-002 把「许可证与供应链审查」当作可验证工程：对象联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，预算口径种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。（记录 S7270-3251/1） 若日志或抓包与预期不符，先复核 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 与版本信息，再调整假设（D07-inplace-002）。（记录 S7270-3251/2）
 
-在 D07-inplace-002 的证据表中补一行：关闭证书校验导致中间人攻击（编号 S7270-3251）。 现场记录要点：设备 RTC 未同步导致证书 NotBefore 校验失败；填写时附上 D07-inplace-002 与编号 S7270-3251。 现场核对项（D07-inplace-002）：生产配置 verify required 且有 CA，同时保留 S7270-3251 的原始输出。
+在 D07-inplace-002 的证据表中补一行：关闭证书校验导致中间人攻击（编号 S7270-3251）。现场记录要点：设备 RTC 未同步导致证书 NotBefore 校验失败；填写时附上 D07-inplace-002 与编号 S7270-3251。现场核对项（D07-inplace-002）：生产配置 verify required 且有 CA，同时保留 S7270-3251 的原始输出。
 
-在执行记录中补充：SNI 与 SAN 匹配，并由 D07-inplace-002 的验收清单核对（S7270-3251）。 结合 联网任务 HardFault/竞态/栈溢出 的现场条件，用 openssl s_client -showcerts -servername 验证服务端链；在 D07-inplace-002 中以 `openssl s_client -connect broker.example:8883 -servername brok…` 复验并登记 S7270-3251。 本页 D07-inplace-002 的种子算例（S7270-3251）：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（USD 0.000429）。
+在执行记录中补充：SNI 与 SAN 匹配，并由 D07-inplace-002 的验收清单核对（S7270-3251）。结合联网任务 HardFault/竞态/栈溢出的现场条件，用 openssl s_client -showcerts -servername 验证服务端链；在 D07-inplace-002 中以 `openssl s_client -connect broker.example:8883 -servername brok…` 复验并登记 S7270-3251。本页 D07-inplace-002 的种子算例（S7270-3251）：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（USD 0.000429）。
 
-事实依据来自 ESP-IDF Fatal Errors 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…（补充：见「许可证与供应链审查」）。（记录 S7270-3251/3） 最终交付包含：证据包、命令记录、种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429） 的预算说明、风险清单与验收签字。（记录 S7270-3251/4）
+事实依据来自 ESP-IDF Fatal Errors 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…（补充：见「许可证与供应链审查」）。（记录 S7270-3251/3） 最终交付包含：证据包、命令记录、种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429） 的预算说明、风险清单与验收签字。（记录 S7270-3251/4）
 
-在 D07-inplace-002 的核查（编号 S7270-3251）中，检查是否调用 esp_crt_bundle_attach 或显式 cert_pem，禁止 MBEDTLS_SSL_VERIFY_NONE 进入生产。（D07-inplace-002）。 从风险控制角度，TLS 1.3 与 1.2 均可，禁用 SSLv3/TLS1.0/1.1 与空加密套件；本地时间必须在证书有效期内（补充：见「许可证与供应链审查」）。（D07-inplace-002）；在 D07-inplace-002 中把它写成失败注入或回归用例（S7270-3251）。 把以下内容写入 D07-inplace-002 的复现记录：Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D07-inplace-002）（S7270-3251）。 对 D07-inplace-002 的预算口径（S7270-3251）：输入 606 token、输出 206 token、折算 USD 0.000429；伴随 0x7396/94 B/-66 dBm/2 s 的复算参数。
+在 D07-inplace-002 的核查（编号 S7270-3251）中，检查是否调用 esp_crt_bundle_attach 或显式 cert_pem，禁止 MBEDTLS_SSL_VERIFY_NONE 进入生产。（D07-inplace-002）。从风险控制角度，TLS 1.3 与 1.2 均可，禁用 SSLv3/TLS1.0/1.1 与空加密套件；本地时间必须在证书有效期内（补充：见「许可证与供应链审查」）。（D07-inplace-002）；在 D07-inplace-002 中把它写成失败注入或回归用例（S7270-3251）。把以下内容写入 D07-inplace-002 的复现记录：Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D07-inplace-002）（S7270-3251）。对 D07-inplace-002 的预算口径（S7270-3251）：输入 606 token、输出 206 token、折算 USD 0.000429；伴随 0x7396/94 B/-66 dBm/2 s 的复算参数。
 
-D07-inplace-002 记录的对象为 联网任务 HardFault/竞态/栈溢出，主验证命令 `openssl s_client -connect broker.example:8883 -servername brok…`；本文用 TLS 证书校验与 SNI 审查 组织事实、操作与反例，种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。（记录 S7270-3251/5） 编号 S7270-3251（D07-inplace-002）的算例条件：CRC16=0x7396，帧长 94 B，信号 -66 dBm，重试退避 2 s，预算 606+206 token（USD 0.000429）。 验收以「生产配置 verify required 且有 CA」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S7270-3251/6）
+D07-inplace-002 记录的对象为联网任务 HardFault/竞态/栈溢出，主验证命令 `openssl s_client -connect broker.example:8883 -servername brok…`；本文用 TLS 证书校验与 SNI 审查组织事实、操作与反例，种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。（记录 S7270-3251/5） 编号 S7270-3251（D07-inplace-002）的算例条件：CRC16=0x7396，帧长 94 B，信号 -66 dBm，重试退避 2 s，预算 606+206 token（USD 0.000429）。验收以「生产配置 verify required 且有 CA」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S7270-3251/6）
 
-本页证据要求写明：CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D07-inplace-002），并据此记录 S7270-3251。 另一条可核验信息：审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D07-inplace-002）；它决定 联网任务 HardFault/竞态/栈溢出 的排错顺序与回退点（D07-inplace-002 / S7270-3251）。 复核清单第 D07-inplace-002 项：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP tcpip_thread；socket 句柄所有权单线程（编号 S7270-3251）。
+本页证据要求写明：CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D07-inplace-002），并据此记录 S7270-3251。另一条可核验信息：审查 TLS 客户端证书校验、SNI、时间同步与弱套件禁用：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D07-inplace-002）；它决定联网任务 HardFault/竞态/栈溢出的排错顺序与回退点（D07-inplace-002 / S7270-3251）。复核清单第 D07-inplace-002 项：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP tcpip_thread；socket 句柄所有权单线程（编号 S7270-3251）。
 
 ### 实践要点速览（8 条）（D07-inplace-002）
 
-1. **范围与完成定义。** 处理「许可证与供应链审查」时先固定完成定义：以 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并满足「生产配置 verify required 且有 CA」，改动范围限定在 联网任务 HardFault/竞态/栈溢出，不顺手修改无关模块。 记录 D07-inplace-002：对象 联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 把 ESP-IDF Fatal Errors 文档 的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 review-tls-config，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算 种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429） 仅用于说明计算口径。 核验口径 D07-inplace-002：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D07-inplace-002：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D07-inplace-002）：生产配置 verify required 且有 CA；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D07-inplace-002）：关闭证书校验导致中间人攻击；次级风险 缺少 SNI 被多域名服务器拒绝。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D07-inplace-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D07-inplace-002）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「许可证与供应链审查」时先固定完成定义：以 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并满足「生产配置 verify required 且有 CA」，改动范围限定在联网任务 HardFault/竞态/栈溢出，不顺手修改无关模块。记录 D07-inplace-002：对象联网任务 HardFault/竞态/栈溢出，方法 TLS 证书校验与 SNI 审查，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 把 ESP-IDF Fatal Errors 文档的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 review-tls-config，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429） 仅用于说明计算口径。核验口径 D07-inplace-002：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D07-inplace-002：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D07-inplace-002）：生产配置 verify required 且有 CA；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D07-inplace-002）：关闭证书校验导致中间人攻击；次级风险缺少 SNI 被多域名服务器拒绝。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D07-inplace-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D07-inplace-002）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D07-inplace-002）
 
-以下命令按 联网任务 HardFault/竞态/栈溢出 与 TLS 证书校验与 SNI 审查 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-inplace-002）（补充：见「许可证与供应链审查」）。
+以下命令按联网任务 HardFault/竞态/栈溢出与 TLS 证书校验与 SNI 审查的路径改写后执行，输出与版本需保存到证据目录（记录 D07-inplace-002）（补充：见「许可证与供应链审查」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -257,11 +247,11 @@ git diff --stat && git diff --check
 
 ### 反模式提醒（D07-inplace-002）
 
-- **误区 1：** 把「关闭证书校验导致中间人攻击」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-inplace-002）。 纠正：缺少 SNI 被多域名服务器拒绝（记录 D07-inplace-002）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档 的适用版本/章节需与 联网任务 HardFault/竞态/栈溢出 匹配（D07-inplace-002）。 纠正：设备 RTC 未同步导致证书 NotBefore 校验失败（记录 D07-inplace-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缺少 SNI 被多域名服务器拒绝，必须保留失败输出与 diff（D07-inplace-002）。 纠正：私钥/口令硬编码进源码与日志（记录 D07-inplace-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429） 仅作口径说明，上板需仪器与环境记录（D07-inplace-002）。 纠正：网络回调中阻塞/递归导致栈溢出（记录 D07-inplace-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-inplace-002）。 纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D07-inplace-002）。
+- **误区 1：** 把「关闭证书校验导致中间人攻击」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-inplace-002）。纠正：缺少 SNI 被多域名服务器拒绝（记录 D07-inplace-002）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档的适用版本/章节需与联网任务 HardFault/竞态/栈溢出匹配（D07-inplace-002）。纠正：设备 RTC 未同步导致证书 NotBefore 校验失败（记录 D07-inplace-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缺少 SNI 被多域名服务器拒绝，必须保留失败输出与 diff（D07-inplace-002）。纠正：私钥/口令硬编码进源码与日志（记录 D07-inplace-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7286 示例：帧长 94 B、CRC16=0x7396、RSSI -66 dBm、退避 2 s、输入约 606 token/输出约 206 token（示例单价折算 USD 0.000429） 仅作口径说明，上板需仪器与环境记录（D07-inplace-002）。纠正：网络回调中阻塞/递归导致栈溢出（记录 D07-inplace-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-inplace-002）。纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D07-inplace-002）。
 
 ### 签字前检查（D07-inplace-002）
 
@@ -272,13 +262,13 @@ git diff --stat && git diff --check
 - [ ] 24 h 压力测试 0 HardFault（D07-inplace-002）
 - [ ] 所有任务水线 ≥25%（D07-inplace-002）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D07-inplace-002）
-- [ ] 已核对 ESP-IDF Fatal Errors 文档 的适用版本/章节并标注来源（D07-inplace-002）
+- [ ] 已核对 ESP-IDF Fatal Errors 文档的适用版本/章节并标注来源（D07-inplace-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-inplace-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-inplace-002）
 
 ### 相关条目（D07-inplace-002）
 
-- R05 对应新增页：[r05-002-review-tls-config.md](r05-002-review-tls-config.md)
+- 对应新增页：[r05-002-review-tls-config.md](r05-002-review-tls-config.md)
 - 同模块关联：[r01-004-security-review-permissions.md](r01-004-security-review-permissions.md)
 - 跨模块阅读 D10：[r05-001-rag-protocol-spec-chunking.md](../d10-knowledge-rag/r05-001-rag-protocol-spec-chunking.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -287,7 +277,7 @@ git diff --stat && git diff --check
 
 ### 来源与访问日期（D07-inplace-002）
 
-以下来源用于「许可证与供应链审查」R05 原位补充的口径核对（记录 D07-inplace-002），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「许可证与供应链审查」原位补充的口径核对（记录 D07-inplace-002），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Fatal Errors 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-inplace-002）
 - ESP-IDF Core Dump 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-inplace-002）
@@ -297,9 +287,8 @@ git diff --stat && git diff --check
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-inplace-002）
 
 
-## 第 2 层 R08 深化说明（D07-I04 · OTA 签名与回滚路径 diff 的 R08 原位审查补强）
 
-落地 ljdu21 将 证据归档、许可证 与 队列 16 项；另深度 12 级，且版本 v6.1.9；另种子 93907；漏报率 5 % 并列比对。 拆解 ljdu21 围绕 证据归档 与 误报复核 核对：种子 40635，同时并发 32 通道，覆盖率 66 %，同时版本 v5.7.8。 溯源 ljdu21 围绕 错误路径 与 许可证 核对：采样率 13 kHz；总线 DMA，频率分频 93；端口 /dev/ttyACM0。
+落地 ljdu21 将证据归档、许可证与队列 16 项；另深度 12 级，且版本 v6.1.9；另种子 93907；漏报率 5 % 并列比对。拆解 ljdu21 围绕证据归档与误报复核核对：种子 40635，同时并发 32 通道，覆盖率 66 %，同时版本 v5.7.8。溯源 ljdu21 围绕错误路径与许可证核对：采样率 13 kHz；总线 DMA，频率分频 93；端口 /dev/ttyACM0。
 
 ### 适用范围与核验口径（ljdu21）
 
@@ -307,13 +296,12 @@ git diff --stat && git diff --check
 | --- | --- |
 | 记录编号 | D07-I04 |
 | 所属模块 | D07（AI 辅助代码审查） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助代码审查 |
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D07-I04 的条目时，ljdu21 与 误报复核 交叉验证 种子 31778，同时依赖 34 项 / 功率 714 mW，同时校验 0x5FC0，频率 223 MHz，且采样率 132 Hz，且线程 RGB565。 提醒 ljdu21：本页「OTA 签名与回滚路径 diff 的 R08 原位审查补强」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I04 记录不符，以官方最新页面为准并登记差异。 复算 ljdu21 对「OTA 签名与回滚路径 diff 的 R08 原位审查补」做 测试断言 抽检：采样率 18 kHz | 分辨率 x240、耗时 370 ms；另线程 YUYV；另频率 63 kHz。
+复核 D07-I04 的条目时，ljdu21 与误报复核交叉验证种子 31778，同时依赖 34 项 / 功率 714 mW，同时校验 0x5FC0，频率 223 MHz，且采样率 132 Hz，且线程 RGB565。提醒 ljdu21：本页「OTA 签名与回滚路径 diff 的原位审查补强」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I04 记录不符，以官方最新页面为准并登记差异。复算 ljdu21 对「OTA 签名与回滚路径 diff 的原位审查补」做测试断言抽检：采样率 18 kHz | 分辨率 x240、耗时 370 ms；另线程 YUYV；另频率 63 kHz。
 
 ### 核心要点（8 条）（ljdu21）
 
@@ -337,7 +325,7 @@ git diff --stat && git diff --check
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-I04） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-I04） |
 
-核对 D07-I04 ljdu21 的 权限范围 结论：耗时 145 ms，且频率分频 8；并漏报率 1 %、端口 /dev/ttyUSB1，同时电压 8.7 V；电流 1108 mA。 记录 ljdu21 围绕 帧缓冲对齐 与 断言强度 核对：端口 :3000；线程 RGB565；用例 84 条 | 掩码 0xCB32，行号 364 L，偏移 0x056A。 审查 ljdu21 对照 回滚步骤 与 并发竞态，固化 依赖 29 项 | 校验 0x9F0C、偏移 0x0E15，覆盖率 98 %。
+核对 D07-I04 ljdu21 的权限范围结论：耗时 145 ms，且频率分频 8；并漏报率 1 %、端口 /dev/ttyUSB1，同时电压 8.7 V；电流 1108 mA。记录 ljdu21 围绕帧缓冲对齐与断言强度核对：端口 :3000；线程 RGB565；用例 84 条 | 掩码 0xCB32，行号 364 L，偏移 0x056A。审查 ljdu21 对照回滚步骤与并发竞态，固化依赖 29 项 | 校验 0x9F0C、偏移 0x0E15，覆盖率 98 %。
 
 ```diff
 @@ display_flush.c @@
@@ -348,12 +336,12 @@ git diff --stat && git diff --check
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-I04 | 主题 OTA 签名与回滚路径 diff | 样本 41 条 | 阈值 93%
+#  审查记录 D07-I04 | 主题 OTA 签名与回滚路径 diff | 样本 41 条 | 阈值 93%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：OTA 签名与回滚路径 diff（D07-I04）
+#  审查证据脚本：OTA 签名与回滚路径 diff（D07-I04）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-ota-signature-diff.diff
 git diff --check > reports/embedded-media-diff-ota-signature-diff.whitespace.log
@@ -384,7 +372,6 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 
 ### 可核验事实清单（10 条）（ljdu21）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / OTA 签名与回滚路径 diff；页面类型 原位补强；核验日期 2026-12-17（0x0F93 / 0x40002E14 / 56 ms / 2.7 V / DMA / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 99 MHz / 91 mA / 311 mW / 86 ppm / 16 °C / 24 bit / 299 byte / 263 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I04）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0EC3 / 0x40038AAC / 69 ms / 2.8 V / GPIO / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 100 MHz / 94 mA / 318 mW / 87 ppm / 21 °C / 25 bit / 300 byte / 264 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I04）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0A92 / 0x40021018 / 82 ms / 2.9 V / CSI / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 101 MHz / 97 mA / 325 mW / 88 ppm / 26 °C / 26 bit / 301 byte / 265 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I04）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0F9B / 0x4003CD98 / 95 ms / 3.0 V / CSI / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 102 MHz / 100 mA / 332 mW / 89 ppm / 31 °C / 27 bit / 302 byte / 266 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I04）
@@ -432,25 +419,24 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000409D / 48 MHz / 167 ms / 3.1 V / 86% / 221 KB / 48 kHz / 16 bit / R08-D07 / E0861 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000409D / 48 MHz / 167 ms / 3.1 V / 86% / 221 KB / 48 kHz / 16 bit / E0861 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（ljdu21）
 
-核对 D07-I04 ljdu21 的 权限审计 结论：误报率 4 %，且电压 2.4 V；另采样率 139 kHz；总线 I2C，重试 8 次。 针对性能基线场景，记录 ljdu21 复算 种子 91749，采样率 51 Hz，同时电压 22.8 V；另频率 43 Hz；覆盖率 64 %。 抽检 ljdu21 锁定 电流 1493 mA，同时端口 /dev/ttyUSB0，同时样本 222 份，同时队列 36 条 并回写 回滚步骤。
+核对 D07-I04 ljdu21 的权限审计结论：误报率 4 %，且电压 2.4 V；另采样率 139 kHz；总线 I2C，重试 8 次。针对性能基线场景，记录 ljdu21 复算种子 91749，采样率 51 Hz，同时电压 22.8 V；另频率 43 Hz；覆盖率 64 %。抽检 ljdu21 锁定电流 1493 mA，同时端口 /dev/ttyUSB0，同时样本 222 份，同时队列 36 条并回写回滚步骤。
 
-以 D07-I04 ljdu21 为基线，人类裁决 需满足 覆盖率 65 %，地址 0x60018C1C，队列 46 条 | 超时 1073 ms，步长 3029 KB。 核对 D07-I04 ljdu21 的 版本核验 结论：漏报率 8 %；缓冲 198 KB、种子 61229；频率分频 27。 验收 ljdu21 对 证据归档 设置阈值并记录 种子 65723；另分辨率 x640，地址 0x400380B0；并误报率 3 %；帧率 67 fps、误差 68 % / 总线 PDM。
+以 D07-I04 ljdu21 为基线，人类裁决需满足覆盖率 65 %，地址 0x60018C1C，队列 46 条 | 超时 1073 ms，步长 3029 KB。核对 D07-I04 ljdu21 的版本核验结论：漏报率 8 %；缓冲 198 KB、种子 61229；频率分频 27。验收 ljdu21 对证据归档设置阈值并记录种子 65723；另分辨率 x640，地址 0x400380B0；并误报率 3 %；帧率 67 fps、误差 68 % / 总线 PDM。
 
-围绕 证据归档 与 迁移风险，比对 ljdu21 留档 帧率 60 fps、行号 407 L | 频率分频 218，并发 31 线程，同时重试 8 次。 溯源 ljdu21 将 兼容接口、边界条件 与 重试 1 轮，且功率 148 mW，依赖 4 项、用例 82 条 | 阈值 61 %、覆盖率 86 % | 队列 14 项 并列比对。
+围绕证据归档与迁移风险，比对 ljdu21 留档帧率 60 fps、行号 407 L | 频率分频 218，并发 31 线程，同时重试 8 次。溯源 ljdu21 将兼容接口、边界条件与重试 1 轮，且功率 148 mW，依赖 4 项、用例 82 条 | 阈值 61 %、覆盖率 86 % | 队列 14 项并列比对。
 
-- 本页为既有页面「许可证与供应链审查」的 R08 原位补强，保留原 URL 与 R01–R08 全部正文，仅在文末追加 R08 深化区块（D07-I04）。
-- 修订 D07-I04：原页涉及的核验日期、价格、许可、模型与工具版本按 R08 复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 81 条。
+- 修订 D07-I04：原页涉及的核验日期、价格、许可、模型与工具版本按复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 81 条。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「OTA 签名与回滚路径 diff」，记录号 D07-I04，样本 41 条（D07-I04 / 样本 101 / 阈值 82% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-I04 / 样本 118 / 阈值 89% / 核验日期：2026-12-17）。
@@ -459,7 +445,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 
 ### 关联阅读（ljdu21）
 
-- R08 对应新增页（D07-N025）：[r08-025-embedded-media-diff-ota-signature-diff.md](r08-025-embedded-media-diff-ota-signature-diff.md)
+- 对应新增页（D07-N025）：[r08-025-embedded-media-diff-ota-signature-diff.md](r08-025-embedded-media-diff-ota-signature-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ### 引用来源与核验（ljdu21）
@@ -469,3 +455,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[并发、竞态与资源泄漏审查](./r01-005-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[API 兼容性与破坏性变更审查](./r01-007-review-compat.md)

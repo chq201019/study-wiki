@@ -1,9 +1,8 @@
 ---
 title: "模型选型：工具调用稳定性"
-description: "工具调用稳定性：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "tool"]
+description: "工具调用稳定性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：工具调用稳定性
 
-基线 mmyn66：步长 21 KB，时钟 204 MHz，样本 36 份，校验 0xB8C2。 配置 mmyn66：功率 518 mW，温度 73 °C，重试 7 轮，电流 47 mA，频率 506 kHz，总线 PWM；主题 工具调用稳定性。 样例 mmyn66：总线 UART；温度 67 °C；样本 58 份；频率 303 kHz；功率 236 mW；超时 44 ms。
+基线 mmyn66：步长 21 KB，时钟 204 MHz，样本 36 份，校验 0xB8C2。配置 mmyn66：功率 518 mW，温度 73 °C，重试 7 轮，电流 47 mA，频率 506 kHz，总线 PWM；主题工具调用稳定性。样例 mmyn66：总线 UART；温度 67 °C；样本 58 份；频率 303 kHz；功率 236 mW；超时 44 ms。
 
 ## 适用范围与核验口径（ciluii）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 mmyn66：功率 450 mW；超时 483 ms；电压 3.1 V；时钟 155 MHz。 核对 mmyn66：总线 DMA；时钟 88 MHz；阈值 55 %；功率 843 mW；样本 36 份。 对照 mmyn66：温度 81 °C；功率 77 mW；掩码 0x1BBF；接口 I2C；阈值 62 %；总线 CAN。
+跟踪 mmyn66：功率 450 mW；超时 483 ms；电压 3.1 V；时钟 155 MHz。核对 mmyn66：总线 DMA；时钟 88 MHz；阈值 55 %；功率 843 mW；样本 36 份。对照 mmyn66：温度 81 °C；功率 77 mW；掩码 0x1BBF；接口 I2C；阈值 62 %；总线 CAN。
 
 ## 核心要点（8 条）（ciluii）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-004） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-004） |
 
-跟踪 mmyn66：总线 CAN、步长 19 B、偏移 0x5E6F、阈值 58 %、功率 653 mW。 基线 mmyn66：功率 281 mW、总线 SPI、步长 6 B、校验 0xB8C2。 口径 mmyn66：阈值 81 %，时钟 159 MHz，校验 0x655D，接口 ADC，电压 2.8 V，电流 221 mA。
+跟踪 mmyn66：总线 CAN、步长 19 B、偏移 0x5E6F、阈值 58 %、功率 653 mW。基线 mmyn66：功率 281 mW、总线 SPI、步长 6 B、校验 0xB8C2。口径 mmyn66：阈值 81 %，时钟 159 MHz，校验 0x655D，接口 ADC，电压 2.8 V，电流 221 mA。
 
 ```bash
 # 主题：工具调用稳定性（D11-new-004）
@@ -136,27 +135,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010C9 / 24 MHz / 211 ms / 3.2 V / 73% / 265 KB / R06-D11 / E0743 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010C9 / 24 MHz / 211 ms / 3.2 V / 73% / 265 KB / E0743 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ciluii）
 
-样例 mmyn66：掩码 0x545B、重试 5 轮、频率 687 kHz、阈值 72 %、功率 272 mW。 验收 mmyn66：电流 493 mA，温度 23 °C，接口 I2C，偏移 0x0A50。 验收 mmyn66：校验 0x3846、功率 687 mW、样本 90 组、电压 2.5 V、偏移 0x05FE、阈值 68 %；命令 ollama run qwen2.5:7b。
+样例 mmyn66：掩码 0x545B、重试 5 轮、频率 687 kHz、阈值 72 %、功率 272 mW。验收 mmyn66：电流 493 mA，温度 23 °C，接口 I2C，偏移 0x0A50。验收 mmyn66：校验 0x3846、功率 687 mW、样本 90 组、电压 2.5 V、偏移 0x05FE、阈值 68 %；命令 ollama run qwen2.5:7b。
 
-基线 mmyn66：电流 646 mA；步长 54 B；偏移 0x5E6F；电压 2.9 V；温度 20 °C。 复核 mmyn66：掩码 0x545B、电流 400 mA、温度 23 °C、偏移 0x0A50。 基线 mmyn66：频率 658 kHz，温度 60 °C，总线 I2C，功率 242 mW，电流 217 mA，超时 547 ms。
+基线 mmyn66：电流 646 mA；步长 54 B；偏移 0x5E6F；电压 2.9 V；温度 20 °C。复核 mmyn66：掩码 0x545B、电流 400 mA、温度 23 °C、偏移 0x0A50。基线 mmyn66：频率 658 kHz，温度 60 °C，总线 I2C，功率 242 mW，电流 217 mA，超时 547 ms。
 
-复核 mmyn66：总线 ADC、偏移 0x0BCD、接口 UART、电流 470 mA、步长 63 KB、阈值 70 %。 复核 mmyn66：步长 61 B，电流 314 mA，接口 PWM，超时 364 ms，温度 51 °C，掩码 0x7E74。 跟踪 mmyn66：温度 40 °C，接口 SPI，功率 301 mW，重试 6 轮，校验 0xEEB8。 跟踪 mmyn66：电流 312 mA，接口 UART，阈值 58 %，时钟 128 MHz，偏移 0x05FE，步长 59 KB。 记录 mmyn66：阈值 67 %，电压 3.0 V，频率 254 kHz，超时 327 ms。
+复核 mmyn66：总线 ADC、偏移 0x0BCD、接口 UART、电流 470 mA、步长 63 KB、阈值 70 %。复核 mmyn66：步长 61 B，电流 314 mA，接口 PWM，超时 364 ms，温度 51 °C，掩码 0x7E74。跟踪 mmyn66：温度 40 °C，接口 SPI，功率 301 mW，重试 6 轮，校验 0xEEB8。跟踪 mmyn66：电流 312 mA，接口 UART，阈值 58 %，时钟 128 MHz，偏移 0x05FE，步长 59 KB。记录 mmyn66：阈值 67 %，电压 3.0 V，频率 254 kHz，超时 327 ms。
 
 ## 关联阅读（ciluii）
 
-- R06 配套深化页：[r06-deepen-004-tool-calling-reliability.md](r06-deepen-004-tool-calling-reliability.md)
-- 同模块 R06 关联页（D11-new-002）：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
+- 配套深化页：[r06-deepen-004-tool-calling-reliability.md](r06-deepen-004-tool-calling-reliability.md)
+- 同模块关联页（D11-new-002）：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ciluii）
 
-归档 mmyn66：时钟 66 MHz；步长 45 B；阈值 82 %；掩码 0xB3ED；功率 461 mW；接口 CAN。 示例 mmyn66：重试 2 次，总线 SPI，电压 2.6 V，样本 35 份，时钟 32 MHz，温度 40 °C。 跟踪 mmyn66：电压 2.8 V；偏移 0x0BCD；功率 235 mW；电流 467 mA；温度 77 °C。 配置 mmyn66：电流 34 mA；掩码 0xB5BC；重试 2 次；功率 556 mW；温度 83 °C；电压 2.2 V。 提醒 mmyn66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具调用稳定性」记录不符以官方最新页面为准。 核对 mmyn66：记录 D11-new-004 的主题为「工具调用稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+归档 mmyn66：时钟 66 MHz；步长 45 B；阈值 82 %；掩码 0xB3ED；功率 461 mW；接口 CAN。示例 mmyn66：重试 2 次，总线 SPI，电压 2.6 V，样本 35 份，时钟 32 MHz，温度 40 °C。跟踪 mmyn66：电压 2.8 V；偏移 0x0BCD；功率 235 mW；电流 467 mA；温度 77 °C。配置 mmyn66：电流 34 mA；掩码 0xB5BC；重试 2 次；功率 556 mW；温度 83 °C；电压 2.2 V。提醒 mmyn66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具调用稳定性」记录不符以官方最新页面为准。核对 mmyn66：记录 D11-new-004 的主题为「工具调用稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：GGUF 量化与质量](./r06-003-quantization-quality.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：结构化输出稳定性](./r06-005-structured-output.md)

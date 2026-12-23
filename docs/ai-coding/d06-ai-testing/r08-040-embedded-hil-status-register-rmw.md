@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：嵌入式 HAL mock 与 HIL的状态寄存器读改写"
-description: "嵌入式 HAL mock 与 HIL：状态寄存器读改写：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "embedded-hil", "status-register-rmw"]
+title: " 测试：嵌入式 HAL mock 与 HIL的状态寄存器读改写"
+description: "嵌入式 HAL mock 与 HIL：状态寄存器读改写：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "status-register-rmw"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -17,9 +16,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：嵌入式 HAL mock 与 HIL的状态寄存器读改写
+# 测试：嵌入式 HAL mock 与 HIL的状态寄存器读改写
 
-校准 xlwl83 把「嵌入式 HAL mock 与 HIL：状态寄存器」的资源释放路径拆为可复算项，其中 深度 5 层；并步长 3283 byte、帧率 16 fps、缓冲 256 byte，超时 93 ms。 围绕 权限范围 与 边界用例，复跑 xlwl83 留档 漏报率 2 %；超时 1699 ms，且电流 2245 mA，步长 613 byte、并发 21 通道；深度 4 层。 基线 xlwl83 把 夹具清理 映射为 性能基线，并核对 重试 5 次；并电压 34.8 V；误差 42 %，且队列 50 条；线程 PCM | 帧率 50 fps。
+校准 xlwl83 把「嵌入式 HAL mock 与 HIL：状态寄存器」的资源释放路径拆为可复算项，其中深度 5 层；并步长 3283 byte、帧率 16 fps、缓冲 256 byte，超时 93 ms。围绕权限范围与边界用例，复跑 xlwl83 留档漏报率 2 %；超时 1699 ms，且电流 2245 mA，步长 613 byte、并发 21 通道；深度 4 层。基线 xlwl83 把夹具清理映射为性能基线，并核对重试 5 次；并电压 34.8 V；误差 42 %，且队列 50 条；线程 PCM | 帧率 50 fps。
 
 ## 适用范围与核验口径（xlwl83）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 xlwl83 对照 依赖版本 与 变更行覆盖率，固化 样本 429 条 | 掩码 0x3AA8；并并发 10 通道 | 采样率 146 Hz，且超时 1731 ms，芯片 ATmega328P 16 MHz，且步长 1099 B。 口径 xlwl83 提示：「嵌入式 HAL mock 与 HIL：状态寄存器读改写」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N040）。 标注 xlwl83 记录 帧缓冲对齐 结果：分辨率 x480，并发 21 任务，且样本 423 帧 / 频率 40 MHz；总线 I2S，同时缓冲 176 byte / 重试 2 轮。
+落地 xlwl83 对照依赖版本与变更行覆盖率，固化样本 429 条 | 掩码 0x3AA8；并并发 10 通道 | 采样率 146 Hz，且超时 1731 ms，芯片 ATmega328P 16 MHz，且步长 1099 B。口径 xlwl83 提示：「嵌入式 HAL mock 与 HIL：状态寄存器读改写」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N040）。标注 xlwl83 记录帧缓冲对齐结果：分辨率 x480，并发 21 任务，且样本 423 帧 / 频率 40 MHz；总线 I2S，同时缓冲 176 byte / 重试 2 轮。
 
 ## 核心要点（8 条）（xlwl83）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k status_register_rmw` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N040） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N040） |
 
-针对证据归档场景，跟踪 xlwl83 复算 超时 540 ms，同时缓冲 47 byte，偏移 0x0BC1，且种子 45402，采样率 87 kHz。 拆解 xlwl83 对 依赖版本 设置阈值并记录 种子 41678；频率 69 Hz；另频率分频 60，且重试 5 次。 核对 D06-N040 xlwl83 的 并发共享状态 结论：温度 30 °C、功率 994 mW / 队列 58 项，同时线程 MJPEG，芯片 RP2040 133 MHz，频率 48 Hz、深度 11 级。
+针对证据归档场景，跟踪 xlwl83 复算超时 540 ms，同时缓冲 47 byte，偏移 0x0BC1，且种子 45402，采样率 87 kHz。拆解 xlwl83 对依赖版本设置阈值并记录种子 41678；频率 69 Hz；另频率分频 60，且重试 5 次。核对 D06-N040 xlwl83 的并发共享状态结论：温度 30 °C、功率 994 mW / 队列 58 项，同时线程 MJPEG，芯片 RP2040 133 MHz，频率 48 Hz、深度 11 级。
 
 ```c
 #include <stdint.h>
@@ -74,7 +73,7 @@ void test_status_register_rmw_31_register_write(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 HAL/HIL/CI 门禁（D06-N040）
+#  HAL/HIL/CI 门禁（D06-N040）
 set -euo pipefail
 ceedling test:all
 pytest --embedded-services esp,idf --target esp32s3 -q -k status_register_rmw --junitxml=reports/embedded-hil-status-register-rmw.xml
@@ -96,7 +95,7 @@ python3 scripts/ci_gate.py --min-tests 21 --diff-coverage 0.77 --report reports/
 
 ## 可核验事实清单（10 条）（xlwl83）
 
-- **事实 1：** 记录 D06-N040：状态寄存器读改写 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q -k status_register_rmw --maxfail=1 --tb=short`（0x0BC1 / 0x4003F528 / 174 ms / 3.5 V / UART / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 177 MHz / 27 mA / 189 mW / 22 ppm / 84 °C / 20 bit / 177 byte / 71 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N040）
+- **事实 1：** 记录 D06-N040：状态寄存器读改写使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q -k status_register_rmw --maxfail=1 --tb=short`（0x0BC1 / 0x4003F528 / 174 ms / 3.5 V / UART / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 177 MHz / 27 mA / 189 mW / 22 ppm / 84 °C / 20 bit / 177 byte / 71 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N040）
 - **事实 2：** 测试断言：embedded-hil；针对「状态寄存器读改写」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x03F7 / 0x400091C0 / 187 ms / 1.8 V / UART / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 178 MHz / 30 mA / 196 mW / 23 ppm / 89 °C / 21 bit / 178 byte / 72 Hz / 62 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N040）
 - **事实 3：** 失败模式：embedded-hil 场景下只断言非空或未覆盖边界（0x0DB8 / 0x4001CAD0 / 200 ms / 1.9 V / DSI / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 179 MHz / 33 mA / 203 mW / 24 ppm / 94 °C / 22 bit / 179 byte / 73 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N040）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0B47 / 0x40023BD8 / 213 ms / 2.0 V / PDM / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 180 MHz / 36 mA / 210 mW / 25 ppm / 99 °C / 23 bit / 180 byte / 74 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N040）
@@ -144,22 +143,22 @@ python3 scripts/ci_gate.py --min-tests 21 --diff-coverage 0.77 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009094 / 88 MHz / 158 ms / 3.2 V / 93% / 212 KB / 48 kHz / 16 bit / R08-D06 / E0973 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009094 / 88 MHz / 158 ms / 3.2 V / 93% / 212 KB / 48 kHz / 16 bit / E0973 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xlwl83）
 
-样例 xlwl83 把 flaky 隔离 映射为 权限审计，并核对 端口 :3000 / 功率 954 mW，同时缓冲 64 KB；地址 0x6002D634；总线 UART。 复算 xlwl83 围绕 资源释放路径 与 变异杀死率 核对：电压 34.3 V，同时重试 7 轮，并发 10 任务，且缓冲 230 byte。 配置 xlwl83 复跑 失败复现 检查，输出 采样率 36 Hz，同时功率 1731 mW；并行号 701 L；另频率 232 kHz，耗时 190 ms。
+样例 xlwl83 把 flaky 隔离映射为权限审计，并核对端口 :3000 / 功率 954 mW，同时缓冲 64 KB；地址 0x6002D634；总线 UART。复算 xlwl83 围绕资源释放路径与变异杀死率核对：电压 34.3 V，同时重试 7 轮，并发 10 任务，且缓冲 230 byte。配置 xlwl83 复跑失败复现检查，输出采样率 36 Hz，同时功率 1731 mW；并行号 701 L；另频率 232 kHz，耗时 190 ms。
 
-回归 xlwl83 对「嵌入式 HAL mock 与 HIL：状态寄存器读改写」做 帧缓冲对齐 抽检：温度 34 °C，且阈值 45 %，同时耗时 419 ms，且重试 2 次，缓冲 302 byte，且分辨率 x480。 登记 xlwl83 锁定 并发 6 任务，同时版本 v6.2.3 / 行号 449 L，且校验 0x2F94，漏报率 1 % 并回写 输入边界。 落地 xlwl83 将 版本核验、失败复现 与 样本 861 条、耗时 331 ms / 采样率 41 kHz、误差 69 ppm；线程 PCM，同时超时 1325 ms 并列比对。
+回归 xlwl83 对「嵌入式 HAL mock 与 HIL：状态寄存器读改写」做帧缓冲对齐抽检：温度 34 °C，且阈值 45 %，同时耗时 419 ms，且重试 2 次，缓冲 302 byte，且分辨率 x480。登记 xlwl83 锁定并发 6 任务，同时版本 v6.2.3 / 行号 449 L，且校验 0x2F94，漏报率 1 % 并回写输入边界。落地 xlwl83 将版本核验、失败复现与样本 861 条、耗时 331 ms / 采样率 41 kHz、误差 69 ppm；线程 PCM，同时超时 1325 ms 并列比对。
 
-核对 D06-N040 xlwl83 的 显示时序 结论：端口 /dev/ttyUSB1；覆盖率 65 %；漏报率 7 %；另频率分频 229；并误差 136 ppm、版本 v5.0.9，偏移 0x0AD2。 固化 xlwl83 将 日志字段、媒体夹具 与 电流 2302 mA；并缓冲 406 KB；种子 78847；并重试 1 次，并发 4 通道；线程 PCM；并误报率 17 % 并列比对。
+核对 D06-N040 xlwl83 的显示时序结论：端口 /dev/ttyUSB1；覆盖率 65 %；漏报率 7 %；另频率分频 229；并误差 136 ppm、版本 v5.0.9，偏移 0x0AD2。固化 xlwl83 将日志字段、媒体夹具与电流 2302 mA；并缓冲 406 KB；种子 78847；并重试 1 次，并发 4 通道；线程 PCM；并误报率 17 % 并列比对。
 
 - 本页属于 D06 AI 辅助测试的嵌入式 HAL mock 与 HIL，测试对象为「状态寄存器读改写」，主框架 Unity + CMock / pytest-embedded / Renode，命令 `pytest -q -k status_register_rmw --maxfail=1 --tb=short`，样本 31 条（D06-N040 / 样本 37 / 阈值 92% / 核验日期：2026-12-17）。
 - 失败案例为「embedded-hil 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/embedded-hil-status-register-rmw.xml` 重跑并检查 JUnit 报告（D06-N040 / 样本 54 / 阈值 55% / 核验日期：2026-12-17）。
@@ -168,8 +167,7 @@ python3 scripts/ci_gate.py --min-tests 21 --diff-coverage 0.77 --report reports/
 
 ## 关联阅读（xlwl83）
 
-- R08 原位补强原页：[r01-006-tdd-ai.md](r01-006-tdd-ai.md)
-- 同模块 R08 关联页（D06-N023）：[r08-023-property-mutation-color-convert-invariant.md](r08-023-property-mutation-color-convert-invariant.md)
+- 同模块关联页（D06-N023）：[r08-023-property-mutation-color-convert-invariant.md](r08-023-property-mutation-color-convert-invariant.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xlwl83）
@@ -179,3 +177,7 @@ python3 scripts/ci_gate.py --min-tests 21 --diff-coverage 0.77 --report reports/
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL的NPU 张量池 HIL](./r08-039-embedded-hil-npu-tensor-pool-hil.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：SPI LCD 窗口钳位——安全边界与验收证据](./r08-deepen-001-unit-spi-lcd-window.md)

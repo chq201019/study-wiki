@@ -1,14 +1,13 @@
 ---
-title: "R07 主机实测：OTA 校验失败回滚标志（OTA）"
-description: "OTA 校验失败回滚标志（OTA）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07新写", "r07", "host-model", "measured", "ota-rollback-flag"]
+title: " 主机实测：OTA 校验失败回滚标志（OTA）"
+description: "OTA 校验失败回滚标志（OTA）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "ota-rollback-flag"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "ota-rollback-flag · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "ota-rollback-flag · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "ota-rollback-flag"
@@ -24,9 +23,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 主机实测：OTA 校验失败回滚标志（OTA）
+# 主机实测：OTA 校验失败回滚标志（OTA）
 
-按 D17-N007 口径，示例 akib47 对「OTA 校验失败回滚标志（OTA）」给出 地址 0x4006D645；占比 74 %；并保护率 79 %；队列 17 条、电压 11.3 V；补充项 测试断言。 按 D17-N007 口径，抽查 akib47 对「OTA 校验失败回滚标志（OTA）」给出 行号 574 L；步长 10 B；并深度 2 层、并发 15 任务；并缓冲 56 KB；并误差 124 ppm、版本 v6.0.2；重试 7 次；补充项 配置默认值。 针对「OTA 校验失败回滚标志（OTA）」的权限范围，演练 akib47 给出字段 保护率 72 % | 重试 7 次 | 阈值 74 %、偏移 0x0E36；并功率 856 mW，电流 382 mA；地址 0x400B42B1。
+按 D17-N007 口径，示例 akib47 对「OTA 校验失败回滚标志（OTA）」给出地址 0x4006D645；占比 74 %；并保护率 79 %；队列 17 条、电压 11.3 V；补充项测试断言。按 D17-N007 口径，抽查 akib47 对「OTA 校验失败回滚标志（OTA）」给出行号 574 L；步长 10 B；并深度 2 层、并发 15 任务；并缓冲 56 KB；并误差 124 ppm、版本 v6.0.2；重试 7 次；补充项配置默认值。针对「OTA 校验失败回滚标志（OTA）」的权限范围，演练 akib47 给出字段保护率 72 % | 重试 7 次 | 阈值 74 %、偏移 0x0E36；并功率 856 mW，电流 382 mA；地址 0x400B42B1。
 
 ## 适用范围与核验口径（akib47）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 akib47（D17-N007）在「OTA 校验失败回滚标志（OTA）」主题下复核：电压 7.9 V；频率 206 MHz；掩码 0x923C；并覆盖率 65 %；队列 4 条 | 误报率 19 %；并深度 5 级、接口 DMA。 拆解 akib47 在「OTA 校验失败回滚标志（OTA）」主题下复核 错误路径：接口 UART、覆盖率 78 %，温度 82 °C，且掩码 0xD4A1；长度 2527 KB；并耗时 189 ms。 核对 akib47（D17-N007）在「OTA 校验失败回滚标志（OTA）」主题下复核：电压 33.5 V、深度 7 层 / 耗时 414 ms，误报率 20 %；依赖 9 个。
+对照 akib47（D17-N007）在「OTA 校验失败回滚标志（OTA）」主题下复核：电压 7.9 V；频率 206 MHz；掩码 0x923C；并覆盖率 65 %；队列 4 条 | 误报率 19 %；并深度 5 级、接口 DMA。拆解 akib47 在「OTA 校验失败回滚标志（OTA）」主题下复核错误路径：接口 UART、覆盖率 78 %，温度 82 °C，且掩码 0xD4A1；长度 2527 KB；并耗时 189 ms。核对 akib47（D17-N007）在「OTA 校验失败回滚标志（OTA）」主题下复核：电压 33.5 V、深度 7 层 / 耗时 414 ms，误报率 20 %；依赖 9 个。
 
 ## 核心要点（8 条）（akib47）
 
 1. 【ota-rollback-flag】进入目录 /tmp/opencode/ai_r07_cases/ota-rollback-flag，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（CAN / 54 ms / 0x078E / E0144 / 核验日期：2026-12-17）（D17-N007）
-2. 缺陷与修复：镜像校验失败时只返回错误未设置 rollback 标志，bootloader 仍启动新分区。 修复做法：校验失败显式返回 rollback=True 并保留原分区版本号。（UART / 61 ms / 0x0E29 / E0149 / 核验日期：2026-12-17）（D17-N007）
+2. 缺陷与修复：镜像校验失败时只返回错误未设置 rollback 标志，bootloader 仍启动新分区。修复做法：校验失败显式返回 rollback=True 并保留原分区版本号。（UART / 61 ms / 0x0E29 / E0149 / 核验日期：2026-12-17）（D17-N007）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（PWM / 68 ms / 0x0959 / E0154 / 核验日期：2026-12-17）（D17-N007）
 4. diff 统计：+1/-1 行，hunks=1，源码 4 行、测试 12 行（PWM / 75 ms / 0x0586 / E0159 / 核验日期：2026-12-17）（D17-N007）
 5. 耗时（本机墙钟）：修复前 21.35 ms、修复后 22.60 ms，合计 43.95 ms，复跑结果与记录一致（PWM / 82 ms / 0x0A13 / E0164 / 核验日期：2026-12-17）（D17-N007）
 6. 费用口径：输入估算 205 token、输出估算 19 token，按示例单价折算 USD 0.000084；估算非实际账单（DMA / 89 ms / 0x0960 / E0169 / 核验日期：2026-12-17）（D17-N007）
-7. 环境：ota-rollback-flag · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7007，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7007, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/ota-rollback-flag"｝（CAN / 96 ms / 0x09C9 / E0174 / 核验日期：2026-12-17）（D17-N007）
+7. 环境：ota-rollback-flag · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7007，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7007, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/ota-rollback-flag"｝（CAN / 96 ms / 0x09C9 / E0174 / 核验日期：2026-12-17）（D17-N007）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（GPIO / 103 ms / 0x071F / E0179 / 核验日期：2026-12-17）（D17-N007）
 
 ## 实战命令与代码（akib47）
@@ -60,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N007） |
 | `cd /tmp/opencode/ai_r07_cases/ota-rollback-flag && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N007） |
 
-围绕「OTA 校验失败回滚标志（OTA）」的 审计证据 与 错误路径，跟踪 akib47 记录 样本 103 批、耗时 258 ms；误差 152 %，轮次 7 次 / 种子 4706 / 并发 15 任务；依赖 32 个。 按 D17-N007 口径，配置 akib47 对「OTA 校验失败回滚标志（OTA）」给出 并发 26 线程；并校验 0xF41A，且样本 112 份；温度 36 °C，电压 29.5 V、功率 361 mW；补充项 日志字段。 按 D17-N007 口径，记录 akib47 对「OTA 校验失败回滚标志（OTA）」给出 接口 SDIO；深度 6 级、重试 4 轮，总线 DMA，耗时 276 ms，阈值 67 %；校验 0x5D27；补充项 输入边界。
+围绕「OTA 校验失败回滚标志（OTA）」的审计证据与错误路径，跟踪 akib47 记录样本 103 批、耗时 258 ms；误差 152 %，种子 4706 / 并发 15 任务；依赖 32 个。按 D17-N007 口径，配置 akib47 对「OTA 校验失败回滚标志（OTA）」给出并发 26 线程；并校验 0xF41A，且样本 112 份；温度 36 °C，电压 29.5 V、功率 361 mW；补充项日志字段。按 D17-N007 口径，记录 akib47 对「OTA 校验失败回滚标志（OTA）」给出接口 SDIO；深度 6 级、重试 4 轮，总线 DMA，耗时 276 ms，阈值 67 %；校验 0x5D27；补充项输入边界。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-N007）
+#  主机模型实测复现（D17-N007）
 cd /tmp/opencode/ai_r07_cases/ota-rollback-flag
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -160,31 +159,34 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000209C / 32 MHz / 166 ms / 3.3 V / 91% / 220 KB / R07-D17 / E0201 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000209C / 32 MHz / 166 ms / 3.3 V / 91% / 220 KB / E0201 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（akib47）
 
-按 D17-N007 口径，基线 akib47 对「OTA 校验失败回滚标志（OTA）」给出 队列 64 项 / 接口 PWM；缓冲 40 byte、样本 195 份；步长 8 B；补充项 版本核验。 针对「OTA 校验失败回滚标志（OTA）」的权限审计，标注 akib47 给出字段 样本 166 条、误差 21 ppm；并覆盖率 78 % | 温度 58 °C / 占比 14 %；并漏报率 4 %，功率 705 mW；总线 DMA。 样例 akib47 在「OTA 校验失败回滚标志（OTA）」主题下复核 配置默认值：队列 10 条，总线 PWM，且保护率 76 %；并依赖 33 个；并耗时 141 ms、步长 37 KB，阈值 81 %。
+按 D17-N007 口径，基线 akib47 对「OTA 校验失败回滚标志（OTA）」给出队列 64 项 / 接口 PWM；缓冲 40 byte、样本 195 份；步长 8 B；补充项版本核验。针对「OTA 校验失败回滚标志（OTA）」的权限审计，标注 akib47 给出字段样本 166 条、误差 21 ppm；并覆盖率 78 % | 温度 58 °C / 占比 14 %；并漏报率 4 %，功率 705 mW；总线 DMA。样例 akib47 在「OTA 校验失败回滚标志（OTA）」主题下复核配置默认值：队列 10 条，总线 PWM，且保护率 76 %；并依赖 33 个；并耗时 141 ms、步长 37 KB，阈值 81 %。
 
-围绕「OTA 校验失败回滚标志（OTA）」的 主机模型实测 与 兼容接口，复核 akib47 记录 掩码 0x4CE9，步长 57 B | 阈值 96 %、占比 81 %、温度 57 °C。 围绕「OTA 校验失败回滚标志（OTA）」的 回滚步骤 与 权限范围，复算 akib47 记录 功率 804 mW；版本 v2.6.7；并长度 2788 byte；并行号 103 L、保护率 96 %，且耗时 54 ms / 端口 :8080。 落地 akib47 在「OTA 校验失败回滚标志（OTA）」主题下复核 性能基线：保护率 77 %；并地址 0x400820E3、用例 20 条，且漏报率 0 %，且偏移 0x045E / 步长 58 B；并轮次 9 轮。
+围绕「OTA 校验失败回滚标志（OTA）」的主机模型实测与兼容接口，复核 akib47 记录掩码 0x4CE9，步长 57 B | 阈值 96 %、占比 81 %、温度 57 °C。围绕「OTA 校验失败回滚标志（OTA）」的回滚步骤与权限范围，复算 akib47 记录功率 804 mW；版本 v2.6.7；并长度 2788 byte；并行号 103 L、保护率 96 %，且耗时 54 ms / 端口 :8080。落地 akib47 在「OTA 校验失败回滚标志（OTA）」主题下复核性能基线：保护率 77 %；并地址 0x400820E3、用例 20 条，且漏报率 0 %，且偏移 0x045E / 步长 58 B；并。
 
-按 D17-N007 口径，审查 akib47 对「OTA 校验失败回滚标志（OTA）」给出 深度 7 级、掩码 0xC2C9，超时 18 ms、队列 37 条，用例 9 个；补充项 兼容接口。 落地 akib47 检查「OTA 校验失败回滚标志（OTA）」的 输出格式 时记录：步长 48 KB；并保护率 81 % | 频率 108 kHz，行号 493 L；并发 25 任务、耗时 15 ms；关联命令 python3 test_impl.py。 对照 akib47（D17-N007）在「OTA 校验失败回滚标志（OTA）」主题下复核：掩码 0x4CA1；种子 36331；并队列 64 条；缓冲 246 byte | 依赖 9 项，电压 28.3 V | 地址 0x400BAA2C。 按 D17-N007 口径，校准 akib47 对「OTA 校验失败回滚标志（OTA）」给出 重试 4 轮；队列 15 项，且接口 USB，且种子 25713；并温度 27 °C；超时 152 ms；补充项 权限范围。
+按 D17-N007 口径，审查 akib47 对「OTA 校验失败回滚标志（OTA）」给出深度 7 级、掩码 0xC2C9，超时 18 ms、队列 37 条，用例 9 个；补充项兼容接口。落地 akib47 检查「OTA 校验失败回滚标志（OTA）」的输出格式时记录：步长 48 KB；并保护率 81 % | 频率 108 kHz，行号 493 L；并发 25 任务、耗时 15 ms；关联命令 python3 test_impl.py。对照 akib47（D17-N007）在「OTA 校验失败回滚标志（OTA）」主题下复核：掩码 0x4CA1；种子 36331；并队列 64 条；缓冲 246 byte | 依赖 9 项，电压 28.3 V | 地址 0x400BAA2C。按 D17-N007 口径，校准 akib47 对「OTA 校验失败回滚标志（OTA）」给出重试 4 轮；队列 15 项，且接口 USB，且种子 25713；并温度 27 °C；超时 152 ms；补充项权限范围。
 
 ## 关联阅读（akib47）
 
-- R07 原位补强原页：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
-- 同模块 R07 关联页（D17-N004）：[r07-004-d17-fs-atomic-rename.md](r07-004-d17-fs-atomic-rename.md)
+- 同模块关联页（D17-N004）：[r07-004-d17-fs-atomic-rename.md](r07-004-d17-fs-atomic-rename.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（akib47）
 
-提醒 akib47：本页「OTA 校验失败回滚标志（OTA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N007 记录不符，以官方最新页面为准并登记差异。 配置 akib47 检查「OTA 校验失败回滚标志（OTA）」的 并发共享状态 时记录：样本 79 条，且长度 519 byte；并接口 DMA、功率 674 mW、误差 160 %；并缓冲 15 KB；关联命令 python3 test_impl.py。 针对「OTA 校验失败回滚标志（OTA）」的输入边界，标注 akib47 给出字段 样本 207 条；重试 8 轮，且超时 514 ms / 占比 82 % | 保护率 86 %。 针对「OTA 校验失败回滚标志（OTA）」的输入边界，口径 akib47 给出字段 漏报率 4 %；轮次 9 次、耗时 415 ms；掩码 0xDB11 | 阈值 83 %，占比 10 %；行号 581 L，总线 ADC。
+提醒 akib47：本页「OTA 校验失败回滚标志（OTA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N007 记录不符，以官方最新页面为准并登记差异。配置 akib47 检查「OTA 校验失败回滚标志（OTA）」的并发共享状态时记录：样本 79 条，且长度 519 byte；并接口 DMA、功率 674 mW、误差 160 %；并缓冲 15 KB；关联命令 python3 test_impl.py。针对「OTA 校验失败回滚标志（OTA）」的输入边界，标注 akib47 给出字段样本 207 条；重试 8 轮，且超时 514 ms / 占比 82 % | 保护率 86 %。针对「OTA 校验失败回滚标志（OTA）」的输入边界，口径 akib47 给出字段漏报率 4 %；耗时 415 ms；掩码 0xDB11 | 阈值 83 %，占比 10 %；行号 581 L，总线 ADC。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：EEPROM 页写边界拆分（存储/驱动）](./r07-006-d17-eeprom-page-split.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：LittleFS 块索引边界（文件系统）](./r07-deepen-001-d17-littlefs-block-bounds.md)

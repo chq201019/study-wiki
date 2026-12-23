@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 工具链命令速查表：I2C 扫描与寄存器读写命令（ESP32-PICO-D4 · R03-009）"
-description: "ESP32 classic 工具链命令速查表：I2C 扫描与寄存器读写命令；适用 ESP32-PICO-D4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 工具链命令速查表：I2C 扫描与寄存器读写命令（ESP32-PICO-D4）"
+description: "ESP32 classic 工具链命令速查表：I2C 扫描与寄存器读写命令；适用 ESP32-PICO-D4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-classic"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-classic"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-PICO-D4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 工具链命令速查表：I2C 扫描与寄存器读写命令（ESP32-PICO-D4 · R03-009）
+# ESP32 classic 工具链命令速查表：I2C 扫描与寄存器读写命令（ESP32-PICO-D4）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-PICO-D4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：ESP32 classic（代表：ESP32-PICO-D4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 扫描与寄存器读写命令） | `idf.py set-target esp32` | ESP-IDF v5.5.x | R03-009 焦点: GPIO25/GPIO26 可重映射任意 GPIO；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 扫描与寄存器读写命令） | `idf.py build` | ESP-IDF v5.5.x | R03-009 焦点: GPIO21/22（I2C 常用 SDA/SCL）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 扫描与寄存器读写命令） | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP-IDF v5.5.x | R03-009 焦点: GPIO21 SDA / GPIO22 SCL（I2C1 常用）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 扫描与寄存器读写命令） | `esptool.py --chip esp32 chip_id` | ESP-IDF v5.5.x | R03-009 焦点: GPIO25/GPIO26 可重映射任意 GPIO；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 扫描与寄存器读写命令） | `esptool.py --chip esp32 read_mac` | ESP-IDF v5.5.x | R03-009 焦点: GPIO21/22（I2C 常用 SDA/SCL）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 扫描与寄存器读写命令） | `idf.py set-target esp32` | ESP-IDF v5.5.x | 焦点: GPIO25/GPIO26 可重映射任意 GPIO；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 扫描与寄存器读写命令） | `idf.py build` | ESP-IDF v5.5.x | 焦点: GPIO21/22（I2C 常用 SDA/SCL）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 扫描与寄存器读写命令） | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP-IDF v5.5.x | 焦点: GPIO21 SDA / GPIO22 SCL（I2C1 常用）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 扫描与寄存器读写命令） | `esptool.py --chip esp32 chip_id` | ESP-IDF v5.5.x | 焦点: GPIO25/GPIO26 可重映射任意 GPIO；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 扫描与寄存器读写命令） | `esptool.py --chip esp32 read_mac` | ESP-IDF v5.5.x | 焦点: GPIO21/22（I2C 常用 SDA/SCL）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-009 · ESP32 classic · I2C 工具链 | 核验日期 2026-12-16
+#  · ESP32 classic · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
@@ -73,12 +71,12 @@ openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
 idf.py size-components
 idf.py --version
-echo 'verify R03-009 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32 classic（ESP32-PICO-D4）的「I2C 扫描与寄存器读写命令」时，把 idf.py set-target esp32 作为入口、idf.py -p /dev/ttyUSB0 flash monitor 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32 classic（ESP32-PICO-D4）的「I2C 扫描与寄存器读写命令」时，把 idf.py set-target esp32 作为入口、idf.py -p /dev/ttyUSB0 flash monitor 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-009 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 扫描与寄存器读写命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（ESP32-PICO-D4）：围绕「I2C 扫描与寄存器读写命令」在 idf.py set-target esp32 上搭建最小复验，记录 `idf.py build` 的输出，并比对 `I2C_CTR_REG` 的读回值。
-- 任务 B：以 idf.py -p /dev/ttyUSB0 flash monitor 作交叉排查，对照 `I2C_STATUS_REG` 与 `GPIO21 SDA / GPIO22 SCL（I2C1 常用）` 排查波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 idf.py -p /dev/ttyUSB0 flash monitor 作交叉排查，对照 `I2C_STATUS_REG` 与 `GPIO21 SDA / GPIO22 SCL（I2C1 常用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-PICO-D4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-PICO-D4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | ESP32 classic | ESP32-PICO-D4
+#  复核命令单 | ESP32 classic | ESP32-PICO-D4
 # 主题: I2C 扫描与寄存器读写命令 | 总线: I2C | 焦点: idf.py set-target esp32
 openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO21 SDA / GPIO22 SCL（I2C1 常用）；GPIO21/22（I2C 常用 SDA/SCL） | idf.py set-target esp32 / idf.py -p /dev/ttyUSB0 flash monitor 复用与电平核对 | R03-009-P236 |
-| 寄存器与标志 | I2C_CMD0_REG / I2C_SCL_LOW_PERIOD_REG | 示例地址 0x33；按 ESP32 Technical Reference Manual v5.3 读回 | R03-009-R684 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T730 |
-| 错误注入与恢复 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 轮询超时 46 ms；清标志后重试并记录波形 | R03-009-E336 |
-| 复核命令与证据 | `esptool.py --chip esp32 chip_id` | ESP32-PICO-D4；保留日志/抓包/寄存器读回 | R03-009-C937 |
+| 本页引脚组合 | GPIO21 SDA / GPIO22 SCL（I2C1 常用）；GPIO21/22（I2C 常用 SDA/SCL） | idf.py set-target esp32 / idf.py -p /dev/ttyUSB0 flash monitor 复用与电平核对 | |
+| 寄存器与标志 | I2C_CMD0_REG / I2C_SCL_LOW_PERIOD_REG | 示例地址 0x33；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 轮询超时 46 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32 chip_id` | ESP32-PICO-D4；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO21 SDA / GPIO22 SCL（I2C1 常用） → I2C_CMD0_REG → ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） → `esptool.py --chip esp32 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-009-esp32-classic-i2c-4154；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x26 0x2C 0x22 0xA2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V558 |
-| V2 | `[S] 0x4E 0xEC 0xC4 0xFE [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V445 |
-| V3 | `[S] 0x56 0x8B 0xAC 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V148 |
-| V4 | `[S] 0x51 0x84 0x0C 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V340 |
-| V5 | `[S] 0x6E 0xF8 0xD8 0x54 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V194 |
-| V6 | `[S] 0x3C 0x55 0x97 0xEB [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V858 |
-| V7 | `[S] 0x4E 0xC1 0x5C 0xA4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V489 |
-| V8 | `[S] 0x6D 0x99 0x99 0x83 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V972 |
+| V1 | `[S] 0x26 0x2C 0x22 0xA2 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x4E 0xEC 0xC4 0xFE [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x56 0x8B 0xAC 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x51 0x84 0x0C 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x6E 0xF8 0xD8 0x54 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3C 0x55 0x97 0xEB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x4E 0xC1 0x5C 0xA4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x6D 0x99 0x99 0x83 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x33; SPEED=100000; BITRATE=250k; SAMPLE=78; TIMEOUT_MS=46
-echo 'R03-009 i2c esp32-classic 040945'
+echo ' i2c esp32-classic 040945'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-009 i2c esp32-classic 040945'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-esp32-classic-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-esp32-classic-toolchain-009.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-classic-toolchain-001.md)
+- [上一轮同类速查表](./r02-esp32-classic-toolchain-009.md)
+
+---
+
+**上一篇**：[ESP32 classic 工具链命令速查表：CAN 固件烧录与回环测试命令（ESP32-Dev](./r03-esp32-classic-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 模块接线速查表：USB-TTL 串口模块接线与共地（ESP32-WR](./r03-esp32-classic-wiring-001.md)

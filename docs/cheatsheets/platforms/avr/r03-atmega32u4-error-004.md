@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 错误码速查表：CAN 位定时/采样点不匹配错误（ATmega32U4-AU（TQFP-44） · R03-004）"
-description: "ATmega32U4 错误码速查表：CAN 位定时/采样点不匹配错误；适用 ATmega32U4-AU（TQFP-44） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 错误码速查表：CAN 位定时/采样点不匹配错误（ATmega32U4-AU（TQFP-44））"
+description: "ATmega32U4 错误码速查表：CAN 位定时/采样点不匹配错误；适用 ATmega32U4-AU（TQFP-44） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/错误码"
   - "series/atmega32u4"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "错误码"
 series: "atmega32u4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / ATmega32U4-AU（TQFP-44） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 错误码速查表：CAN 位定时/采样点不匹配错误（ATmega32U4-AU（TQFP-44） · R03-004）
+# ATmega32U4 错误码速查表：CAN 位定时/采样点不匹配错误（ATmega32U4-AU（TQFP-44））
 
-> **适用型号/版本**：ATmega32U4（代表：ATmega32U4-AU（TQFP-44））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：ATmega32U4（代表：ATmega32U4-AU（TQFP-44））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,12 +42,12 @@ sources:
 3. **CAN 位定时/采样点不匹配错误｜典型错误与触发条件**：INT 引脚未接或未开外部中断导致丢帧；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **CAN 位定时/采样点不匹配错误｜状态与寄存器定位**：评审与测试时重点看 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 与 EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 的状态/错误标志；CNF1、CNF2 需回读；CANINTF.TX0IF/RX0IF 未清导致重复中断。
 5. **CAN 位定时/采样点不匹配错误｜电气与接线排查**：5 V（Leonardo/Micro/Pro Micro 5V）；3.3V 版 Pro Micro 为 8 MHz/3.3 V；AVR 无内置 CAN 控制器：通过 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接外部中断。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **CAN 位定时/采样点不匹配错误｜时钟/波特率/位定时复核**：CNF3 与 mcp2515_readMessage()（外置驱动） 相应的时钟源/分频/采样点按数据手册重算；CANINTF.TX0IF/RX0IF 未清导致重复中断 常由时钟误差、预分频或晶振负载电容引起。
+6. **CAN 位定时/采样点不匹配错误｜时钟/波特率/位定时复核**：CNF3 与 mcp2515_readMessage（外置驱动） 相应的时钟源/分频/采样点按数据手册重算；CANINTF.TX0IF/RX0IF 未清导致重复中断常由时钟误差、预分频或晶振负载电容引起。
 7. **CAN 位定时/采样点不匹配错误｜中断/DMA/标志清除边界**：EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **CAN 位定时/采样点不匹配错误｜四类总线错误交叉区分**：同页还需区分 I2C：SDA 被从机拉低需发 9 个 SCL 恢复；SPI：SPIF 未轮询/未读 SPSR 导致数据传输错位；UART：UART 帧错误/数据溢出（DOR）未读 UDR 清标志；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **CAN 位定时/采样点不匹配错误｜定位命令与日志**：avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h；arduino-cli compile --fqbn arduino:avr:leonardo；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **CAN 位定时/采样点不匹配错误｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **CAN 位定时/采样点不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 INT 引脚未接或未开外部中断导致丢帧 是否仍存在、avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 参数是否变化，并对比修改前后寄存器/波形。
+11. **CAN 位定时/采样点不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 INT 引脚未接或未开外部中断导致丢帧是否仍存在、avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 参数是否变化，并对比修改前后寄存器/波形。
 12. **CAN 位定时/采样点不匹配错误｜来源与核验边界**：核验日期 2026-12-16；根据 Arduino Leonardo / Micro Schematic 与 Pin Mapping（2026-12 核验） 与 avr-libc 2.2.0 User Manual 与 LUFA 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · R03-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · 
  * 主题: CAN 位定时/采样点不匹配错误 | 适用: ATmega32U4-AU（TQFP-44） | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 ATmega32U4（ATmega32U4-AU（TQFP-44））的「CAN 位定时/采样点不匹配错误」时，把 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 作为入口、EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega32U4（ATmega32U4-AU（TQFP-44））的「CAN 位定时/采样点不匹配错误」时，把 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 作为入口、EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「CAN 位定时/采样点不匹配错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（ATmega32U4-AU（TQFP-44））：围绕「CAN 位定时/采样点不匹配错误」在 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 上搭建最小复验，记录 `arduino-cli compile --fqbn arduino:avr:leonardo` 的输出，并比对 `CNF1` 的读回值。
-- 任务 B：以 EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 作交叉复核，对照 `CNF2` 与 `D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）` 复核波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 作交叉复核，对照 `CNF2` 与 `D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）」边界场景，按本篇定位步骤排查并用 `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATmega32U4-AU（TQFP-44）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 ATmega32U4-AU（TQFP-44）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | ATmega32U4 | ATmega32U4-AU（TQFP-44）
+#  复核命令单 | ATmega32U4 | ATmega32U4-AU（TQFP-44）
 # 主题: CAN 位定时/采样点不匹配错误 | 总线: CAN | 焦点: MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）；SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 | MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） / EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 复用与电平核对 | R03-004-P200 |
-| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x24；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R03-004-R236 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T335 |
-| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 30 ms；清标志后重试并记录波形 | R03-004-E336 |
-| 复核命令与证据 | `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | ATmega32U4-AU（TQFP-44）；保留日志/抓包/寄存器读回 | R03-004-C628 |
+| 本页引脚组合 | D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）；SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 | MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） / EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） 复用与电平核对 | |
+| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x24；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 30 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | ATmega32U4-AU（TQFP-44）；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） → CNF1 → INT 引脚未接或未开外部中断导致丢帧 → `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-atmega32u4-can-5847；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x7F6 DLC=5 88 BB F4 84 C6` | CAN 2.0B 收发抓包比对 | R03-004-V142 |
-| V2 | `ID 0x6F4 DLC=2 41 69 02 A0 90` | CAN 2.0B 收发抓包比对 | R03-004-V328 |
-| V3 | `ID 0x398 DLC=8 86 ED AF 47 3D` | CAN 2.0B 收发抓包比对 | R03-004-V695 |
-| V4 | `ID 0x183 DLC=1 72 6D 48 96 E9` | CAN 2.0B 收发抓包比对 | R03-004-V483 |
-| V5 | `ID 0x131 DLC=1 A2 E9 B8 34 65` | CAN 2.0B 收发抓包比对 | R03-004-V014 |
-| V6 | `ID 0x7FC DLC=7 B7 91 AE 15 CF` | CAN 2.0B 收发抓包比对 | R03-004-V724 |
-| V7 | `ID 0x797 DLC=2 DF AC 8A B4 D3` | CAN 2.0B 收发抓包比对 | R03-004-V231 |
-| V8 | `ID 0x693 DLC=7 C6 A0 C6 D6 AB` | CAN 2.0B 收发抓包比对 | R03-004-V487 |
+| V1 | `ID 0x7F6 DLC=5 88 BB F4 84 C6` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x6F4 DLC=2 41 69 02 A0 90` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x398 DLC=8 86 ED AF 47 3D` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x183 DLC=1 72 6D 48 96 E9` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x131 DLC=1 A2 E9 B8 34 65` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x7FC DLC=7 B7 91 AE 15 CF` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x797 DLC=2 DF AC 8A B4 D3` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x693 DLC=7 C6 A0 C6 D6 AB` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x24; SPEED=400000; BITRATE=125k; SAMPLE=76; TIMEOUT_MS=30
-echo 'R03-004 can atmega32u4 124472'
+echo ' can atmega32u4 124472'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-004 can atmega32u4 124472'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-atmega32u4-error-001.md)
-- [上一轮同类速查表 R02](./r02-atmega32u4-error-004.md)
+- [相关速查表：（同系列同表型）](./r03-atmega32u4-error-001.md)
+- [上一轮同类速查表](./r02-atmega32u4-error-004.md)
+
+---
+
+**上一篇**：[ATmega32U4 错误码速查表：CAN 终端缺失与反射错误（Pro Micro 5V/16M](./r03-atmega32u4-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（Arduino](./r03-atmega32u4-periph-001.md)

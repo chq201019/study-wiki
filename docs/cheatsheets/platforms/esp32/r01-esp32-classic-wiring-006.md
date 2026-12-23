@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 模块接线速查表：HC-SR04 超声波测距（ESP32-WROVER-E · R01-006）"
-description: "ESP32 classic 模块接线速查表：HC-SR04 超声波测距；适用 ESP32-WROVER-E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 模块接线速查表：HC-SR04 超声波测距（ESP32-WROVER-E）"
+description: "ESP32 classic 模块接线速查表：HC-SR04 超声波测距；适用 ESP32-WROVER-E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-WROVER-E / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 classic 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# ESP32 classic 模块接线速查表：HC-SR04 超声波测距（ESP32-WROVER-E · R01-006）
+# ESP32 classic 模块接线速查表：HC-SR04 超声波测距（ESP32-WROVER-E）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROVER-E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROVER-E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **HC-SR04 超声波测距**：推荐接线 VCC→5V，GND→GND，TRIG→GPIO 输出，ECHO→GPIO 输入（经分压/电平转换）；电气要求：5V 供电；ECHO 输出 5V，3.3V MCU 必须分压或电平转换；施工提示：不可测太近/太远/斜面无回波；测量间隔 ≥60ms；ECHO 高电平时间换算距离。
 2. **ADS1115 16-bit ADC** 接线：VCC→3V3，GND→GND，SDA→GPIO21，SCL→GPIO22；A0–A3 输入；电平/上拉/供电约束：输入电压 0–VDD（不可超 3.3V）；I2C 地址 0x48–0x4B；PGA 增益配置；注意：高阻信号加缓冲；单端/差分接法；参考电压与量程换算；上电前用万用表核对 VCC-GND 不短路。
 3. **WS2812B RGB 灯带** — VDD→5V，GND→GND（与主控共地），DIN→GPIO（经 330Ω/电平转换）；边界条件：5V 供电，数据高电平需 ≥3.5V，3.3V GPIO 可能不稳定，用 74HCT245/电平转换或短距离；易错点：大电流灯带独立供电并共地；每颗灯 60mA 满载；电源端 470uF+100nF；RMT/SPI 驱动；首次接线先只接电源与地，确认无发热再接入信号线。
-4. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM/ENA→GPIO，电机电源独立供电；电气要求：电机电源与逻辑电源共地；TB6612 逻辑 3.3V 兼容更好；L298N 压降约 2V；施工提示：电机启停/换向产生反电动势与噪声；加 100nF 去耦与续流二极管；电源容量留余量。
+4. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM/ENA→GPIO，电机电源独立供电；电气要求：电机电源与逻辑电源共地；TB6612 逻辑 3.3V 兼容更好；L298N 压降约 2V；施工提示：电机启停/换向产生反电动势与噪声；加 100nF 去耦与续流二极管；电源容量留余量。
 5. **SN65HVD230 CAN 收发器** 接线：VCC→3V3，GND→GND，CTX→CAN_TX，CRX→CAN_RX，CANH/CANL→总线（双绞线）；电平/上拉/供电约束：3.3V 收发器适合 ESP32 TWAI；总线两端 120Ω，CANH/CANL 差分；注意：不能与 5V CAN 收发器直接混用逻辑电平（需确认）；终端电阻与线长；共地；上电前用万用表核对 VCC-GND 不短路。
 6. **INA219 电流/电压监测** — VCC→3V3，GND→GND，SDA→GPIO21，SCL→GPIO22；IN+ / IN- 串入负载回路；边界条件：高边采样共模电压范围按芯片；3.3V 逻辑；地址 0x40（A0/A1 可改）；易错点：分流电阻功率/压降核算；被测电压不可超芯片绝对最大额定值；共地/隔离；首次接线先只接电源与地，确认无发热再接入信号线。
 7. **旋转编码器 EC11**：推荐接线 A→GPIO（上拉），B→GPIO（上拉），C/公共端→GND；按键→GPIO；电气要求：机械式需 RC 消抖（10k+100nF）或软件消抖；3.3V 上拉；施工提示：抖动导致计数跳变；中断中不要 delay；编码器带按键需去抖。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-esp32-classic-wiring-002](./r01-esp32-classic-wiring-002.md)
+
+---
+
+**上一篇**：[ESP32 classic 模块接线速查表：旋转编码器 EC11（ESP32-WROOM-32E](./r01-esp32-classic-wiring-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 模块接线速查表：HC-SR04 超声波测距（ESP32-DevKit](./r01-esp32-classic-wiring-007.md)

@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-02
-deepened_from: hardware/boards/stm/blue-pill.mdx
-deepened_in: 第2层R06
 description: 蓝板 STM32F103C8T6 怎么用：PC13 低电平点灯、Micro-USB 只供电、BOOT0/BOOT1 三种启动模式、ST-Link 四线接法、假芯片辨认与常见坑。
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sidebar_position: 1
 sources:
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -23,19 +17,14 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 - Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-02
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
 - platform/stm
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -45,11 +34,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「电源去耦与负载瞬态」对《STM32F103C8T6 蓝板（Blue Pill）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-02-244）。
 
-> **第 2 层 R04 深化说明**：围绕「电机反馈与换相/编码器」对《STM32F103C8T6 蓝板（Blue Pill）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-02-253）。
 
-> **第 2 层 R01 深化说明**：围绕「存储与数据记录」对《STM32F103C8T6 蓝板（Blue Pill）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # STM32F103C8T6 蓝板（Blue Pill）
 
@@ -534,7 +520,7 @@ bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止
 
 ### 配件清单
 
-| 配件 | 必买？ | 说明 | 价格量级 |
+| 配件 | 必买？| 说明 | 价格量级 |
 | --- | --- | --- | --- |
 | **ST-Link V2**（山寨小棒子即可） | **必买** | 没有它就只能靠串口 ISP，等于没有调试能力 | 15～25 元 |
 | **USB 转 TTL 模块** | **强烈建议** | CH340 或 CP2102，**必须能选 3.3 V 电平**；没有它永远看不到 `printf` | 5～10 元 |
@@ -635,16 +621,15 @@ bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《STM32F103C8T6 蓝板（Blue Pill）》** 的 **存储与数据记录**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：存储与数据记录的结论与适用边界
 
-存储设计要区分代码 Flash、配置 EEPROM/NVS 与文件数据，评估擦写寿命、掉电一致性和坏块管理，重要配置采用双备份加 CRC 校验并保留恢复流程。 在「《STM32F103C8T6 蓝板（Blue Pill）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+存储设计要区分代码 Flash、配置 EEPROM/NVS 与文件数据，评估擦写寿命、掉电一致性和坏块管理，重要配置采用双备份加 CRC 校验并保留恢复流程。在「《STM32F103C8T6 蓝板（Blue Pill）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕《STM32F103C8T6 蓝板（Blue Pill）》做存储与数据记录时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「存储与数据记录」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
+围绕《STM32F103C8T6 蓝板（Blue Pill）》做存储与数据记录时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「存储与数据记录」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
 
 成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
 
@@ -652,7 +637,7 @@ bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止
 
 存储设计要区分代码 Flash、配置 EEPROM/NVS 与文件数据，评估擦写寿命、掉电一致性和坏块管理，重要配置采用双备份加 CRC 校验并保留恢复流程。
 
-从《STM32F103C8T6 蓝板（Blue Pill）》的规格来看，关键事实包括：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；它不是 ST 官方出的开发板，没有厂商、没有型号、没有官方文档——同一张图纸被几十家工厂各做各的，所以 验货和认版本是这块板的第一课 ，比写代码重要得多；如果你现在只想让它跑起来：直接跳到第五节。这些参数在「存储与数据记录」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《STM32F103C8T6 蓝板（Blue Pill）》的规格来看，关键事实包括：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；它不是 ST 官方出的开发板，没有厂商、没有型号、没有官方文档——同一张图纸被几十家工厂各做各的，所以验货和认版本是这块板的第一课，比写代码重要得多；如果你现在只想让它跑起来：直接跳到第五节。这些参数在「存储与数据记录」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 涉及 3.3V 与 5V 混合系统时，逐脚核对器件是否 5V 容忍，开漏输出需要上拉到目标电压域，电平转换芯片要确认方向、速率与上电高阻状态。
 
@@ -661,7 +646,7 @@ bootloader 里的 USART1 固定配置成 **8 位数据 + 偶校验 + 1 位停止
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
 | 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》） | 查手册并记录版本与页码 |
-| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 它不是 ST 官方出的开发板，没有厂商、没有型号、没有官方文档——同一张图纸被几十家工厂各做各的，所以 验货和认版本是这块板的第一课 ，比写代码重要得多 | 查手册并与最小系统/工程配置比对 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 它不是 ST 官方出的开发板，没有厂商、没有型号、没有官方文档——同一张图纸被几十家工厂各做各的，所以验货和认版本是这块板的第一课，比写代码重要得多 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 存储与数据记录相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | HW-02 主题：上电·接线·通信·调试基座 | 对照清单复核与归档 |
 
@@ -688,7 +673,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-遇到不一致时不要急于更换器件，先核对手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）是否与当前板卡版本和软件配置匹配。 特别要确认 `手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）是否与当前板卡版本和软件配置匹配。特别要确认 `手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
 
@@ -716,7 +701,7 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | 《STM32F103C8T6 蓝板（Blue Pill）》 参数 | 手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》） 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 存储与数据记录 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 存储与数据记录实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -763,73 +748,72 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 ## 交叉链接
 
-- [深化：Pico 2 W：ADC与DAC模拟链路（排错）](/docs/chips/ch-03-deepen/002-shenhua-obj12-asp14)（芯片专栏·CH-03）
+- [Pico 2 W：ADC与DAC模拟链路（排错）](/docs/chips/ch-03-deepen/002-shenhua-obj12-asp14)（芯片专栏·CH-03）
 - [工程结构规范：多平台对照与迁移（清单）](/docs/quickstart/r01-qs02-arduino-platformio-mixly/009-obj19-asp19)（快速上手·QS-02）
-- [深化：l4 外设阶段：跨平台迁移与能力复用（对照）](/docs/course/cr-01-deepen/183-shenhua-obj05-asp30)（课程路线·CR-01）
+- [l4 外设阶段：跨平台迁移与能力复用（对照）](/docs/course/cr-01-deepen/183-shenhua-obj05-asp30)（课程路线·CR-01）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：JTAG 调试接口：调试方法与排错（复盘）](/docs/hardware/hw-02-deepen/012-shenhua-obj07-asp13)
-- [深化：排针与连接器：信号完整性与PCB布局（排错）](/docs/hardware/hw-02-deepen/046-shenhua-obj18-asp09)
-
----
-
-### R03 独立深化页互链
-
-- [深化：I2C 分离上拉与布局：终端电阻与匹配拓扑（清单）](/docs/hardware/r03-hw-02-deepen/r03-deepen-hw-02-028)
-
+- [JTAG 调试接口：调试方法与排错（复盘）](/docs/hardware/hw-02-deepen/012-shenhua-obj07-asp13)
+- [排针与连接器：信号完整性与PCB布局（排错）](/docs/hardware/hw-02-deepen/046-shenhua-obj18-asp09)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 核心结论：《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器 必须同时核对 PA8/TIM1_CH1 波形、VREFBUF_CSR 状态与 HAL_PWR_EnterSTOPMode 返回值，R04-HW-02-253 给出完整证据链。
+- [I2C 分离上拉与布局：终端电阻与匹配拓扑（清单）](/docs/hardware/r03-hw-02-deepen/r03-deepen-hw-02-028)
+
+
+---
+
+
+> 核心结论：《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器必须同时核对 PA8/TIM1_CH1 波形、VREFBUF_CSR 状态与 HAL_PWR_EnterSTOPMode 返回值，给出完整证据链。
 
 ## 知识点 1：电机反馈与换相/编码器落点：《STM32F103C8T6 蓝板（Blue Pill）》判定口径
 
-把 《STM32F103C8T6 蓝板（Blue Pill）》 用于 低功耗 场景前，R04-HW-02-253 先界定安全边界：供电不得超过 STM32Cube/HAL 与 STM32 系列 允许上限，模拟输入不得高于参考电压域。如果只保留一条关于 《STM32F103C8T6 蓝板（Blue Pill）》 的结论，R04-HW-02-253 认为是先把 PA8/TIM1_CH1 的物理条件量清楚，再读回 VREFBUF_CSR，不要直接在软件里反复改参数。
+把 《STM32F103C8T6 蓝板（Blue Pill）》 用于低功耗场景前，先界定安全边界：供电不得超过 STM32Cube/HAL 与 STM32 系列允许上限，模拟输入不得高于参考电压域。如果只保留一条关于 《STM32F103C8T6 蓝板（Blue Pill）》 的结论，认为是先把 PA8/TIM1_CH1 的物理条件量清楚，再读回 VREFBUF_CSR，不要直接在软件里反复改参数。
 
-记录号 R04-HW-02-253 中，本页对象「《STM32F103C8T6 蓝板（Blue Pill）》」在 HW-02 的关键约束为：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-02-253 将主题 电源与保护 与 低功耗 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《STM32F103C8T6 蓝板（Blue Pill）》」在 HW-02 的关键约束为：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与低功耗模式绑定，所有结论都带适用条件。
 
 - 适用对象：《STM32F103C8T6 蓝板（Blue Pill）》（HW-02 / 电源与保护）。
 - 目标模式：低功耗；主参考：STM32Cube/HAL 与 STM32 系列。
-- 核心判据：PA8/TIM1_CH1 波形、VREFBUF_CSR 读回与 92.9% 效率/误差目标同时成立（R04-HW-02-253）。
+- 核心判据：PA8/TIM1_CH1 波形、VREFBUF_CSR 读回与 92.9% 效率/误差目标同时成立。
 
-下表把 R04-HW-02-253 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《STM32F103C8T6 蓝板（Blue Pill）》（HW-02）：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《STM32F103C8T6 蓝板（Blue Pill）》（HW-02）：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 12 V 输入转 5.0 V/3 A，开关 1200 kHz，纹波 30 mVpp，目标效率 92.9% |
 | F3 寄存器/配置 | VREFBUF_CSR 与 PWR_CR1；接口调用 HAL_PWR_EnterSTOPMode / HAL_RCC_ClockConfig |
 | F4 引脚/通道 | PA8/TIM1_CH1；中断/事件 ADC1_2_IRQn |
 | F5 异常与边界 | ADC 时钟超过 36/60 MHz 上限；OPAMP 输出饱和 |
 | F6 公式/判据 | η=Pout/Pin，输出 15.0 W；若效率 92.9%，输入约 16.1 W，损耗 1.1 W |
-| F7 工具链/平台 | STM32Cube/HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 示波器/万用表；记录号 R04-HW-02-253 |
+| F7 工具链/平台 | STM32Cube/HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 示波器/万用表；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 Datasheet；TI/ADI/MPS 电源器件官方数据手册；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《STM32F103C8T6 蓝板（Blue Pill）》：故障定位与保护动作
 
-对 《STM32F103C8T6 蓝板（Blue Pill）》 做边界注入，R04-HW-02-253 覆盖断线、短路、过压、欠压、过温与 ADC1_2_IRQn 抢占，记录检测时间与恢复动作。如果 《STM32F103C8T6 蓝板（Blue Pill）》 出现 ADC 时钟超过 36/60 MHz 上限，R04-HW-02-253 建议先保存 PWR_CR1 状态与 PA8/TIM1_CH1 波形，再用最小配置复现以隔离外围电路。
+对 《STM32F103C8T6 蓝板（Blue Pill）》 做边界注入，覆盖断线、短路、过压、欠压、过温与 ADC1_2_IRQn 抢占，记录检测时间与恢复动作。如果 《STM32F103C8T6 蓝板（Blue Pill）》 出现 ADC 时钟超过 36/60 MHz 上限，建议先保存 PWR_CR1 状态与 PA8/TIM1_CH1 波形，再用最小配置复现以隔离外围电路。
 
-R04-HW-02-253 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-02-253） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | PA8/TIM1_CH1 复用、时钟门控、VREFBUF_CSR 未使能 | 读回 VREFBUF_CSR 与 PWR_CR1，量供电 12 V | 按初始化顺序修复并回归 |
 | ADC 时钟超过 36/60 MHz 上限 | 标志未清/模式不匹配/外围过载 | 查 ADC1_2_IRQn 计数与 PA8/TIM1_CH1 波形 | 清标志、降额或重配 |
 | OPAMP 输出饱和 | 参考/共地/采样时序偏差 | 测 VREF、地与 20.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 37°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-02-253）：至少覆盖 12 V ±10%、5.0 V 负载 3 A、环境 25°C 至 125°C、ADC 时钟超过 36/60 MHz 上限 与 OPAMP 输出饱和 两类异常；每次只改一个变量，并把修复前后 PA8/TIM1_CH1 波形与 VREFBUF_CSR 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、5.0 V 负载 3 A、环境 25°C 至 125°C、ADC 时钟超过 36/60 MHz 上限与 OPAMP 输出饱和两类异常；每次只改一个变量，并把修复前后 PA8/TIM1_CH1 波形与 VREFBUF_CSR 读回写入复盘表。
 
 ## 知识点 3：测量记录：电机反馈与换相/编码器在《STM32F103C8T6 蓝板（Blue Pill）》上的表现
 
-为了让第二个人复现 R04-HW-02-253，每次调整只改一个变量，并保存调整前后 PA8/TIM1_CH1 波形、VREFBUF_CSR 读回与串口日志。在 R04-HW-02-253 的台架记录中，《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
+为了让第二个人复现，每次调整只改一个变量，并保存调整前后 PA8/TIM1_CH1 波形、VREFBUF_CSR 读回与串口日志。在的台架记录中，《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
 
-R04-HW-02-253 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-HW-02-253） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 12 V → 5.0 V/3 A | Pout=15.0 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 92.9% | Pin≈16.1 W，损耗≈1.1 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -837,61 +821,61 @@ R04-HW-02-253 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤37°C | 过温 125°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-HW-02-253）：datasheet。本页表格中的期望值按 HW-02 对象说明与公式计算，在 R04-HW-02-253 中实际测试需在 12 V 输入、3 A 负载、25±2°C 环境下用 STM32CubeIDE + ST-LINK + 示波器/万用表 复核；若 R04-HW-02-253 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-02 对象说明与公式计算，在中实际测试需在 12 V 输入、3 A 负载、25±2°C 环境下用 STM32CubeIDE + ST-LINK + 示波器/万用表复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 4：《STM32F103C8T6 蓝板（Blue Pill）》的电机反馈与换相/编码器：数据手册口径
 
-若把 《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器 写成初始化序列，R04-HW-02-253 的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。从原理看，STM32 的 DAC 12 位输出可开启内部缓冲，DHR12R1 写入后经触发更新到 DOR1；VREF+ 需 100 nF+1 µF 去耦；这解释了 R04-HW-02-253 中 《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器 为什么必须同时核对 VREFBUF_CSR 与 PWR_CR1。
+若把 《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器写成初始化序列，的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。从原理看，STM32 的 DAC 12 位输出可开启内部缓冲，DHR12R1 写入后经触发更新到 DOR1；VREF+ 需 100 nF+1 µF 去耦；这解释了中 《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器为什么必须同时核对 VREFBUF_CSR 与 PWR_CR1。
 
-平台事实（R04-HW-02-253）：STM32 的 DAC 12 位输出可开启内部缓冲，DHR12R1 写入后经触发更新到 DOR1；VREF+ 需 100 nF+1 µF 去耦。本页对象 《STM32F103C8T6 蓝板（Blue Pill）》（R04-HW-02-253）的 电机反馈与换相/编码器 因此必须同时核对 PA8/TIM1_CH1、VREFBUF_CSR 与 PWR_CR1 的实测/读回条件。
+平台事实：STM32 的 DAC 12 位输出可开启内部缓冲，DHR12R1 写入后经触发更新到 DOR1；VREF+ 需 100 nF+1 µF 去耦。本页对象 《STM32F103C8T6 蓝板（Blue Pill）》的电机反馈与换相/编码器因此必须同时核对 PA8/TIM1_CH1、VREFBUF_CSR 与 PWR_CR1 的实测/读回条件。
 
-公式与口径（R04-HW-02-253）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 5：交付前检查：《STM32F103C8T6 蓝板（Blue Pill）》的电机反馈与换相/编码器
 
-如果 《STM32F103C8T6 蓝板（Blue Pill）》 涉及电池或电机，R04-HW-02-253 放行前额外确认保护板、急停、保险丝与温升测试记录齐全。在 R04-HW-02-253 的最终归档中，《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器 必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
+如果 《STM32F103C8T6 蓝板（Blue Pill）》 涉及电池或电机，放行前额外确认保护板、急停、保险丝与温升测试记录齐全。在的最终归档中，《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
 
-R04-HW-02-253 交付前逐项勾选：
-- [ ] 确认 《STM32F103C8T6 蓝板（Blue Pill）》 型号/修订版、STM32Cube/HAL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + 示波器/万用表）与记录号 R04-HW-02-253 已归档。
-- [ ] 核对 R04-HW-02-253 的 PA8/TIM1_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《STM32F103C8T6 蓝板（Blue Pill）》 型号/修订版、STM32Cube/HAL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + 示波器/万用表）与记录号已归档。
+- [ ] 核对的 PA8/TIM1_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 VREFBUF_CSR 与 PWR_CR1，确认 HAL_PWR_EnterSTOPMode 调用成功且无 ADC 时钟超过 36/60 MHz 上限。
-- [ ] 用示波器/万用表实测 R04-HW-02-253 的 1 kHz、30%、1000 ns 死区与 30 mVpp 纹波条件。
-- [ ] 完成 低功耗 边界测试：12 V 拉偏、3 A 负载、125°C 过温与 OPAMP 输出饱和 注入。
-- [ ] 保存 R04-HW-02-253 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 1 kHz、30%、1000 ns 死区与 30 mVpp 纹波条件。
+- [ ] 完成低功耗边界测试：12 V 拉偏、3 A 负载、125°C 过温与 OPAMP 输出饱和注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-02-253）：STMicroelectronics STM32 Reference Manual 与 Datasheet；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《STM32F103C8T6 蓝板（Blue Pill）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：STMicroelectronics STM32 Reference Manual 与 Datasheet；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《STM32F103C8T6 蓝板（Blue Pill）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 6：《STM32F103C8T6 蓝板（Blue Pill）》的低功耗版本差异与兼容
 
-与纯软件滤波相比，R04-HW-02-253 指出 《STM32F103C8T6 蓝板（Blue Pill）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 20.0 µs 采样窗口与 DMA 带宽。在 R04-HW-02-253 的 低功耗 取舍中，优先保证 PA8/TIM1_CH1 与参考的物理裕量，再考虑用更高分辨率或更高开关频率换取性能。
+与纯软件滤波相比，指出 《STM32F103C8T6 蓝板（Blue Pill）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 20.0 µs 采样窗口与 DMA 带宽。在的低功耗取舍中，优先保证 PA8/TIM1_CH1 与参考的物理裕量，再考虑用更高分辨率或更高开关频率换取性能。
 
-R04-HW-02-253 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-02-253） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube/HAL 与 STM32 系列 + HAL_PWR_EnterSTOPMode + PA8/TIM1_CH1 | STM32CubeIDE + ST-LINK + 示波器/万用表 验证 |
+| 本页方案 | STM32Cube/HAL 与 STM32 系列 + HAL_PWR_EnterSTOPMode + PA8/TIM1_CH1 | STM32CubeIDE + ST-LINK + 示波器/万用表验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | VREFBUF_CSR、ADC1_2_IRQn 与 HAL_RCC_ClockConfig 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-02-253）：本页所引 STMicroelectronics STM32 Reference Manual 与 Datasheet；TI/ADI/MPS 电源器件官方数据手册 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA8/TIM1_CH1 后，R04-HW-02-253 要求用同一组 3.3 V / 1 kHz / 50 kSPS 用例重跑，确认 HAL_PWR_EnterSTOPMode 行为与 ADC 时钟超过 36/60 MHz 上限 处理不变。
+版本与兼容提醒：本页所引 STMicroelectronics STM32 Reference Manual 与 Datasheet；TI/ADI/MPS 电源器件官方数据手册以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA8/TIM1_CH1 后，要求用同一组 3.3 V / 1 kHz / 50 kSPS 用例重跑，确认 HAL_PWR_EnterSTOPMode 行为与 ADC 时钟超过 36/60 MHz 上限处理不变。
 
 ## 知识点 7：代码路径：《STM32F103C8T6 蓝板（Blue Pill）》的电机反馈与换相/编码器
 
-面向 《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器，R04-HW-02-253 按以下 低功耗 步骤执行；顺序可按板卡调整，但读回与外设验证不得跳过。执行 《STM32F103C8T6 蓝板（Blue Pill）》 的 电机反馈与换相/编码器 时，R04-HW-02-253 要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
+面向 《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器，按以下低功耗步骤执行；顺序可按板卡调整，但读回与外设验证不得跳过。执行 《STM32F103C8T6 蓝板（Blue Pill）》 的电机反馈与换相/编码器时，要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
 
-可复现步骤（R04-HW-02-253）：
-1. 确认 STM32Cube/HAL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + 示波器/万用表）版本与目标型号，记录 R04-HW-02-253 的 HW-02 基线。
+可复现步骤：
+1. 确认 STM32Cube/HAL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + 示波器/万用表）版本与目标型号，记录的 HW-02 基线。
 2. 核对 PA8/TIM1_CH1 的复用、外围分压/上拉与共地，先测 12 V 输入与 3.3 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 VREFBUF_CSR、PWR_CR1，调用 HAL_PWR_EnterSTOPMode 并立即读回。
-4. 以 1 kHz / 50 kSPS 条件触发测试，保存 PA8/TIM1_CH1 波形与 HAL_RCC_ClockConfig 输出，按 R04-HW-02-253 记录偏差。
-5. 注入 ADC 时钟超过 36/60 MHz 上限 对应异常，确认 ADC1_2_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-HW-02-253）。
+4. 以 1 kHz / 50 kSPS 条件触发测试，保存 PA8/TIM1_CH1 波形与 HAL_RCC_ClockConfig 输出，按记录偏差。
+5. 注入 ADC 时钟超过 36/60 MHz 上限对应异常，确认 ADC1_2_IRQn 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-02-253，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-HW-02-253 | 《STM32F103C8T6 蓝板（Blue Pill）》 | 12V->5.0V/3A | 1200 kHz */
+/*  | 《STM32F103C8T6 蓝板（Blue Pill）》 | 12V->5.0V/3A | 1200 kHz */
 typedef struct { float vin, vout, iin, iout; } PowerSample;
 float efficiency(const PowerSample *s) {
     float pin = s->vin * s->iin, pout = s->vout * s->iout;
@@ -899,108 +883,107 @@ float efficiency(const PowerSample *s) {
 }
 /* 读回 VREFBUF_CSR FB/EN 与 PWR_CR1 状态，目标纹波 30 mVpp，效率 >= 92.9% */
 PowerSample s = { 12.0f, 5.0f, 3.23f, 3.0f };
-printf("R04-HW-02-253 eff=%.1f%% ripple=30mVpp\n", efficiency(&s));
+printf(" eff=%.1f%% ripple=30mVpp\n", efficiency(&s));
 ```
 
-配套台架检查命令（R04-HW-02-253，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-02-253 台架检查：《STM32F103C8T6 蓝板（Blue Pill）》 / 电机反馈与换相/编码器
+#  台架检查：《STM32F103C8T6 蓝板（Blue Pill）》 / 电机反馈与换相/编码器
 # 期望：PA8/TIM1_CH1 满足 3.3 V 参考、1 kHz / 50 kSPS 条件，VREFBUF_CSR 读回与写入一致
 # 若失败：先查 PWR_CR1 状态位、ADC 时钟超过 36/60 MHz 上限 与 OPAMP 输出饱和，再记录输入 12 V / 负载 3 A
-echo "case=R04-HW-02-253 batch=HW-02 topic=power pin=PA8/TIM1_CH1 tool=STM32CubeIDE + ST-LINK + 示波器/万用表"
+echo "case= batch=HW-02 topic=power pin=PA8/TIM1_CH1 tool=STM32CubeIDE + ST-LINK + 示波器/万用表"
 ```
 
 
-案例记录 R04-HW-02-253：在某次 低功耗 验证中，《STM32F103C8T6 蓝板（Blue Pill）》 出现“ADC 时钟超过 36/60 MHz 上限”。在 R04-HW-02-253 现场，工程师先测量 12 V 供电与 PA8/TIM1_CH1 对地阻抗，再用 STM32CubeIDE + ST-LINK + 示波器/万用表 观察 ADC1_2_IRQn 是否有边沿/错误帧，随后读回 VREFBUF_CSR 发现目标位未按预期生效。该 R04-HW-02-253 案例的根因是初始化顺序与 HAL_PWR_EnterSTOPMode 的调用时机冲突；修正后恢复到 1 kHz/30% 设定，误差降至容差内，温升 37°C。
+案例记录：在某次低功耗验证中，《STM32F103C8T6 蓝板（Blue Pill）》 出现“ADC 时钟超过 36/60 MHz 上限”。在现场，工程师先测量 12 V 供电与 PA8/TIM1_CH1 对地阻抗，再用 STM32CubeIDE + ST-LINK + 示波器/万用表观察 ADC1_2_IRQn 是否有边沿/错误帧，随后读回 VREFBUF_CSR 发现目标位未按预期生效。该案例的根因是初始化顺序与 HAL_PWR_EnterSTOPMode 的调用时机冲突；修正后恢复到 1 kHz/30% 设定，误差降至容差内，温升 37°C。
 
-## 交叉链接（R04-HW-02-253）
+## 交叉链接
 
-以下链接用于把 R04-HW-02-253 中的 《STM32F103C8T6 蓝板（Blue Pill）》 与 电机反馈与换相/编码器 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《STM32F103C8T6 蓝板（Blue Pill）》 与电机反馈与换相/编码器放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [Modbus RTU 驱动器通信：跨平台移植与抽象层（安全）](/docs/software/r04-sw08-protocol-safety/079-pwm-01-19-porting-abstraction)（软件编程 · SW-08）
-- [深化：l5 无线阶段：作业设计与评分要点（进阶）](/docs/course/cr-01-deepen/174-shenhua-obj06-asp10)（课程路线 · CR-01）
-- [深化：GD32F303 ADC 与高级定时器：HAL/LL/SDK API 映射（低功耗）](/docs/chips/r04-ch-06-deepen/r04-deepen-ch-06-003)（芯片专栏 · CH-06）
+- [l5 无线阶段：作业设计与评分要点（进阶）](/docs/course/cr-01-deepen/174-shenhua-obj06-asp10)（课程路线 · CR-01）
+- [GD32F303 ADC 与高级定时器：HAL/LL/SDK API 映射（低功耗）](/docs/chips/r04-ch-06-deepen/r04-deepen-ch-06-003)（芯片专栏 · CH-06）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：2.4 GHz 倒 F 天线 IFA：EMC 预测试与认证项（认证）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-032)
+- [2.4 GHz 倒 F 天线 IFA：EMC 预测试与认证项（认证）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-032)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 结论（R06-HW-02-244）：《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 先把 SysTick_LOAD 复位值与 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 对齐，若不一致先修硬件/配置再调任务。
+> 结论：《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态先把 SysTick_LOAD 复位值与 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 对齐，若不一致先修硬件/配置再调任务。
 
 ## 知识点 1：《STM32F103C8T6 蓝板（Blue Pill）》的电源去耦与负载瞬态：缓存适用条件
 
-对 《STM32F103C8T6 蓝板（Blue Pill）》 做 电源去耦与负载瞬态 时，R06-HW-02-244 要求记录对象型号、SysTick_LOAD 复位值、PA2/IDLE_TP 外围电路与 缓存 条件。在 R06-HW-02-244 中，《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 被量化为 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB，并按 datasheet 口径分开记录。
+对 《STM32F103C8T6 蓝板（Blue Pill）》 做电源去耦与负载瞬态时，要求记录对象型号、SysTick_LOAD 复位值、PA2/IDLE_TP 外围电路与缓存条件。在中，《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态被量化为 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB，并按 datasheet 口径分开记录。
 
-- 记录号：R06-HW-02-244；对象：《STM32F103C8T6 蓝板（Blue Pill）》（HW-02 / RTOS 内核与任务）。
-- 关键约束：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《STM32F103C8T6 蓝板（Blue Pill）》（HW-02 / RTOS 内核与任务）。
+- 关键约束：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：缓存；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
-- 核心判据：PA2/IDLE_TP 波形、SysTick_LOAD 读回与 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB 同时成立（R06-HW-02-244）。
+- 核心判据：PA2/IDLE_TP 波形、SysTick_LOAD 读回与 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB 同时成立。
 
-- R06-HW-02-244 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《STM32F103C8T6 蓝板（Blue Pill）》（HW-02）：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《STM32F103C8T6 蓝板（Blue Pill）》（HW-02）：手里这块蓝色小板，全名叫"STM32F103C8T6 最小系统板"，网上通用的外号是 Blue Pill（蓝药丸，取自电影《黑客帝国》）；如果你现在只想让它跑起来：直接跳到第五节；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 500 Hz（2 ms）、最大优先级 32、当前任务优先级 23、栈 512 words（2048 B）、堆余 8 KB |
 | F3 寄存器/配置 | SysTick_LOAD 与 NVIC_IPR；接口调用 HAL_InitTick / HAL_ResumeTick |
 | F4 引脚/通道 | PA2/IDLE_TP；中断/事件 SysTick_IRQn |
 | F5 异常与边界 | HAL_ERROR；HAL_BUSY |
 | F6 公式/判据 | tick 周期=1/500 s=2000 µs；栈余=512−48=464 words（1856 B，90.6%）；堆余 8 KB |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-HW-02-244 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：交付前检查：《STM32F103C8T6 蓝板（Blue Pill）》的电源去耦与负载瞬态
 
-对 《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 做复盘，R06-HW-02-244 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。在 R06-HW-02-244 的交付清单中，《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 需注明测试温度、供电电压与固件/SDK 精确版本号。
+对 《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。在的交付清单中，《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态需注明测试温度、供电电压与固件/SDK 精确版本号。
 
-- R06-HW-02-244 交付前逐项勾选：
-- [ ] 确认 《STM32F103C8T6 蓝板（Blue Pill）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-HW-02-244 已归档。
-- [ ] 核对 R06-HW-02-244 的 PA2/IDLE_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《STM32F103C8T6 蓝板（Blue Pill）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA2/IDLE_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 SysTick_LOAD 与 NVIC_IPR，确认 HAL_InitTick 调用成功且无 HAL_ERROR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-02-244 的 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 与 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB。
-- [ ] 完成 缓存 边界测试：1.8 V 拉偏、负载 48% 与异常注入、HAL_BUSY 注入。
-- [ ] 保存 R06-HW-02-244 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 与 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB。
+- [ ] 完成缓存边界测试：1.8 V 拉偏、负载 48% 与异常注入、HAL_BUSY 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-02-244 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-02-244）：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《STM32F103C8T6 蓝板（Blue Pill）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《STM32F103C8T6 蓝板（Blue Pill）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：《STM32F103C8T6 蓝板（Blue Pill）》的电源去耦与负载瞬态：手册口径
 
-STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7；因此在 R06-HW-02-244 中检查 《STM32F103C8T6 蓝板（Blue Pill）》 时，PA2/IDLE_TP 的外部条件与 SysTick_LOAD 状态必须一起核对。在 缓存 场景，R06-HW-02-244 把 《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 与温度、供电波动联系起来，预留 20% 以上时序余量。
+STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7；因此在中检查 《STM32F103C8T6 蓝板（Blue Pill）》 时，PA2/IDLE_TP 的外部条件与 SysTick_LOAD 状态必须一起核对。在缓存场景，把 《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态与温度、供电波动联系起来，预留 20% 以上时序余量。
 
-- 平台事实（R06-HW-02-244）：STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。
-- 对象与接口（R06-HW-02-244）：《STM32F103C8T6 蓝板（Blue Pill）》 须同时核对 PA2/IDLE_TP、SysTick_LOAD 与 NVIC_IPR 的读回条件。
-- 公式展开（R06-HW-02-244）：tick 周期=1/500 s=2000 µs；栈余=512−48=464 words（1856 B，90.6%）；堆余 8 KB。
+- 平台事实：STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。
+- 对象与接口：《STM32F103C8T6 蓝板（Blue Pill）》 须同时核对 PA2/IDLE_TP、SysTick_LOAD 与 NVIC_IPR 的读回条件。
+- 公式展开：tick 周期=1/500 s=2000 µs；栈余=512−48=464 words（1856 B，90.6%）；堆余 8 KB。
 
-- R06-HW-02-244 的公式口径按 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-02-244 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-02-244） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | SysTick_CTRL、SysTick_LOAD、NVIC_IPR、SCB_VTOR |
 | 接口调用 | HAL_InitTick、HAL_SuspendTick、HAL_ResumeTick、vTaskStartScheduler |
 | 引脚/通道 | PA0/TASK_TP、PA1/STACK_TP、PA2/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
-| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。 |
+| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。|
 | 关键数值 | 1.8 V、120 MHz、tick 500 Hz（2000 µs）、优先级 23/32、栈 512 words（2048 B）、堆 8 KB、tick 周期 2 ms、周期 1 ms、WCET 120 µs、抖动 1.2 µs、ISR 1.2 µs、切换 2.8 µs、互斥 6.5 ms、临界区 12.0 µs、队列 64×4 B、负载 48 %、看门狗 500 ms、休眠 2.5 µA、唤醒 25 µs、续航天数 3667 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 256 KB、RAM 8 KB、主频 120 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±20 ppm、容差 ±1% |
 
-- R06-HW-02-244 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-02-244） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 120 MHz 主频，tick 500 Hz（2000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 3 任务，优先级 23/32，栈 512 words，水位 48 words |
@@ -1011,60 +994,60 @@ STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000�
 
 ## 知识点 4：《STM32F103C8T6 蓝板（Blue Pill）》的电源去耦与负载瞬态边界与恢复
 
-面对 《STM32F103C8T6 蓝板（Blue Pill）》 的异常，R06-HW-02-244 按“供电 1.8 V→共地→PA2/IDLE_TP→SysTick_LOAD→SysTick_IRQn→任务状态”六层排查。若 《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 触发 HardFault，R06-HW-02-244 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
+面对 《STM32F103C8T6 蓝板（Blue Pill）》 的异常，按“供电 1.8 V→共地→PA2/IDLE_TP→SysTick_LOAD→SysTick_IRQn→任务状态”六层排查。若 《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态触发 HardFault，读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
 
-- R06-HW-02-244 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-02-244） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA2/IDLE_TP 复用、时钟未起、SysTick_LOAD 未使能 | 读回 SysTick_LOAD 与 NVIC_IPR，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | HAL_ERROR | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、PA2/IDLE_TP 波形与 HAL_InitTick 返回值 | 修正配置、栈大小或超时 |
 | HAL_BUSY | 负载过高/互斥竞争/时序抖动 | 记录 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-02-244 的边界测试覆盖 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 与 HAL_ERROR / HAL_BUSY，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 与 HAL_ERROR / HAL_BUSY，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-02-244）：1.8 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 HAL_ERROR 与 HAL_BUSY；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 HAL_ERROR 与 HAL_BUSY；修复前后写回复盘表。
 
 ## 知识点 5：对照与取舍：《STM32F103C8T6 蓝板（Blue Pill）》的电源去耦与负载瞬态
 
-从 缓存 角度看，R06-HW-02-244 认为 《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 应保留裸机回退路径，便于定位 RTOS 配置问题。从维护角度，R06-HW-02-244 建议把 《STM32F103C8T6 蓝板（Blue Pill）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+从缓存角度看，认为 《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态应保留裸机回退路径，便于定位 RTOS 配置问题。从维护角度，建议把 《STM32F103C8T6 蓝板（Blue Pill）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
-- R06-HW-02-244 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-02-244） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_InitTick + PA2/IDLE_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_InitTick + PA2/IDLE_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪验证 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SysTick_LOAD、SysTick_IRQn 与 HAL_ResumeTick 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-02-244 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 回归 HAL_InitTick 与 HAL_ERROR。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 回归 HAL_InitTick 与 HAL_ERROR。
 
-- 兼容提醒（R06-HW-02-244）：核对 PA2/IDLE_TP 复用、SysTick_LOAD/NVIC_IPR 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA2/IDLE_TP 复用、SysTick_LOAD/NVIC_IPR 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 6：可复现步骤：《STM32F103C8T6 蓝板（Blue Pill）》的电源去耦与负载瞬态
 
-对 《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态，R06-HW-02-244 建议先单步运行到 HAL_ResumeTick 前后，确认 SysTick_IRQn 计数与 SysTick_LOAD 读回一致。在 R06-HW-02-244 的复现实验中，先断开负载只留 PA2/IDLE_TP 与参考地，确认 SysTick_LOAD 复位值后再接入外设或任务负载。
+对 《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态，建议先单步运行到 HAL_ResumeTick 前后，确认 SysTick_IRQn 计数与 SysTick_LOAD 读回一致。在的复现实验中，先断开负载只留 PA2/IDLE_TP 与参考地，确认 SysTick_LOAD 复位值后再接入外设或任务负载。
 
-- 可复现步骤（R06-HW-02-244）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-HW-02-244 的 HW-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录的 HW-02 基线与 2026-12-17 资料版本。
 2. 核对 PA2/IDLE_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SysTick_LOAD、NVIC_IPR，调用 HAL_InitTick 并立即读回。
-4. 以 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 条件触发测试，保存 PA2/IDLE_TP 波形或日志与 HAL_ResumeTick 输出，按 R06-HW-02-244 记录 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB。
-5. 注入 HAL_ERROR 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-02-244）。
+4. 以 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 条件触发测试，保存 PA2/IDLE_TP 波形或日志与 HAL_ResumeTick 输出，按记录 tick 500 Hz、优先级 23/32、栈水位 48 words、堆余 8 KB。
+5. 注入 HAL_ERROR 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-02-244，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-02-244 | 《STM32F103C8T6 蓝板（Blue Pill）》 | 电源去耦与负载瞬态 | tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B */
+/*  | 《STM32F103C8T6 蓝板（Blue Pill）》 | 电源去耦与负载瞬态 | tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      500
-#define R06_STACK_WORDS  512
-#define R06_PRIO_USER    23
-#define R06_PERIOD_MS    1
-#define R06_WDT_MS       500
+#define TICK_HZ      500
+#define STACK_WORDS  512
+#define PRIO_USER    23
+#define PERIOD_MS    1
+#define WDT_MS       500
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -1082,8 +1065,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=500 Hz (2000 us), prio=23/32, stack=512 words (2048 B) */
     /* 条件：tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B；队列 64 x 4 B，临界区 12.0 us */
@@ -1092,28 +1075,28 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=stm cid=R06-HW-02-244 reg=SysTick_LOAD pin=PA2/IDLE_TP irq=SysTick_IRQn */
+/* platform=stm cid= reg=SysTick_LOAD pin=PA2/IDLE_TP irq=SysTick_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-02-244，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-02-244 台架/跟踪检查：《STM32F103C8T6 蓝板（Blue Pill）》 / 电源去耦与负载瞬态
+#  台架/跟踪检查：《STM32F103C8T6 蓝板（Blue Pill）》 / 电源去耦与负载瞬态
 # 期望：tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B；SysTick_LOAD 读回与写入一致，PA2/IDLE_TP 波形/电平正常
 # 若失败：先查 NVIC_IPR 状态位、HAL_ERROR 与 HAL_BUSY，再记录 RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 500 Hz（2 ms）、最大优先级 32、当前任务优先级 23、栈 512 words（2048 B）、堆余 8 KB
-echo "case=R06-HW-02-244 batch=HW-02 topic=rtos-kernel pin=PA2/IDLE_TP irq=SysTick_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+echo "case= batch=HW-02 topic=rtos-kernel pin=PA2/IDLE_TP irq=SysTick_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
 ```
 
 
-> 案例 R06-HW-02-244：缓存 验证中 《STM32F103C8T6 蓝板（Blue Pill）》 触发“HAL_ERROR”；现场先量 1.8 V 与 PA2/IDLE_TP，再用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 观察 SysTick_IRQn 与日志，读回 SysTick_LOAD 发现配置位未生效，修正后恢复 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B。
+> 案例：缓存验证中 《STM32F103C8T6 蓝板（Blue Pill）》 触发“HAL_ERROR”；现场先量 1.8 V 与 PA2/IDLE_TP，再用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪观察 SysTick_IRQn 与日志，读回 SysTick_LOAD 发现配置位未生效，修正后恢复 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B。
 
 ## 知识点 7：示波器/逻辑分析仪下的《STM32F103C8T6 蓝板（Blue Pill）》
 
-在 R06-HW-02-244 的 缓存 实测卡里，《STM32F103C8T6 蓝板（Blue Pill）》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。验收 《STM32F103C8T6 蓝板（Blue Pill）》 的 电源去耦与负载瞬态 时，R06-HW-02-244 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。
+在的缓存实测卡里，《STM32F103C8T6 蓝板（Blue Pill）》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。验收 《STM32F103C8T6 蓝板（Blue Pill）》 的电源去耦与负载瞬态时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。
 
-- R06-HW-02-244 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-02-244） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 500 Hz / 2000 µs | tick 2 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 512 words（2048 B） | 水位 48 words，余量 1856 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -1121,24 +1104,28 @@ echo "case=R06-HW-02-244 batch=HW-02 topic=rtos-kernel pin=PA2/IDLE_TP irq=SysTi
 | 堆与分配 | 8 KB | 最低水位 ≥2 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | HAL_ERROR | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-02-244 的数值口径为 datasheet，在 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA2/IDLE_TP 与 NVIC_IPR。
+- 的数值口径为 datasheet，在 tick 500 Hz（2 ms）、优先级 23/32、栈 512×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪复核；超差时按故障树核对 PA2/IDLE_TP 与 NVIC_IPR。
 
-## 交叉链接（R06-HW-02-244）
+## 交叉链接
 
-> 以下链接把 R06-HW-02-244 中的 《STM32F103C8T6 蓝板（Blue Pill）》 与 电源去耦与负载瞬态 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《STM32F103C8T6 蓝板（Blue Pill）》 与电源去耦与负载瞬态放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [LwIP 任务与邮箱划分：死锁检测与锁顺序（看门狗）](/docs/software/r06-sw08-protocol-concurrency/079-rtos-kernel-01-14-deadlock-lockorder)（软件编程 · SW-08）
-- [深化：l5 无线阶段：核心概念与术语解释（进阶）](/docs/course/cr-01-deepen/120-shenhua-obj06-asp03)（课程路线 · CR-01）
-- [深化：GD32F4 FreeRTOS 移植：调试与 ETM/SWO 支持（压测）](/docs/chips/r06-ch-06-deepen/r06-deepen-ch-06-003)（芯片专栏 · CH-06）
+- [l5 无线阶段：核心概念与术语解释（进阶）](/docs/course/cr-01-deepen/120-shenhua-obj06-asp03)（课程路线 · CR-01）
+- [GD32F4 FreeRTOS 移植：调试与 ETM/SWO 支持（压测）](/docs/chips/r06-ch-06-deepen/r06-deepen-ch-06-003)（芯片专栏 · CH-06）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：ATmega328P 外接 SPI Flash：Flash 寿命/坏块与数据保留（验收）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-030)
+- [ATmega328P 外接 SPI Flash：Flash 寿命/坏块与数据保留（验收）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-030)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32F103C8T6 蓝板（Blue Pill）：屏幕/功放/摄像头供电时序与散热（压测）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-002)
+- [STM32F103C8T6 蓝板（Blue Pill）：屏幕/功放/摄像头供电时序与散热（压测）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-002)
+
+---
+
+**返回目录**：[目录](./index.mdx) ｜ **下一篇**：[f4](./f4.mdx)

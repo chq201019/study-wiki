@@ -1,15 +1,13 @@
 ---
-title: "STC15 外设/寄存器速查表：中断系统（STC15W4K56S4 · R01-003）"
-description: "STC15 外设/寄存器速查表：中断系统；适用 STC15W4K56S4 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 外设/寄存器速查表：中断系统（STC15W4K56S4）"
+description: "STC15 外设/寄存器速查表：中断系统；适用 STC15W4K56S4 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W4K56S4 / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STC15 外设/寄存器速查表：中断系统（STC15W4K56S4 · R01-003）
+# STC15 外设/寄存器速查表：中断系统（STC15W4K56S4）
 
-> **适用型号/版本**：STC15（代表型号：STC15W4K56S4）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W4K56S4）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stc15-periph-006](./r01-stc15-periph-006.md)
+
+---
+
+**上一篇**：[STC15 外设/寄存器速查表：PWM / PCA（STC15F2K60S2](./r01-stc15-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 外设/寄存器速查表：UART 串口（STC15W204S）](./r01-stc15-periph-004.md)

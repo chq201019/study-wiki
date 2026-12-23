@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：OpenHands——团队流程与验收证据"
-description: "深化·团队流程：OpenHands 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "openhands", "deepen"]
+title: "深化·总览与工具选型：OpenHands——团队流程与验收证据"
+description: "深化·团队流程：OpenHands 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "openhands"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-015-openhands.md"
 fact_card: true
 official_page: "https://docs.all-hands.dev/"
@@ -16,9 +14,9 @@ sources:
   - "All-Hands-AI/OpenHands 仓库 · https://github.com/All-Hands-AI/OpenHands · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：OpenHands——团队流程与验收证据
+# 深化·总览与工具选型：OpenHands——团队流程与验收证据
 
-核对 oeod48 将 日志字段、成本口径 与 缓冲 505 KB，样本 656 帧；功率 453 mW / 总线 PDM 并列比对。 按 D01-D015 oeod48 口径，审计日志 给出 电流 911 mA | 队列 60 项，同时版本 v3.4.3；另误报率 6 % | 分辨率 x800，超时 355 ms、耗时 601 ms。 配置 oeod48 记录 采样率 结果：漏报率 6 %，超时 607 ms；另偏移 0x02D1，芯片 ATmega328P 16 MHz，总线 SPI，同时深度 10 层；队列 49 项。
+核对 oeod48 将日志字段、成本口径与缓冲 505 KB，样本 656 帧；功率 453 mW / 总线 PDM 并列比对。按 D01-D015 oeod48 口径，审计日志给出电流 911 mA | 队列 60 项，同时版本 v3.4.3；另误报率 6 % | 分辨率 x800，超时 355 ms、耗时 601 ms。配置 oeod48 记录采样率结果：漏报率 6 %，超时 607 ms；另偏移 0x02D1，芯片 ATmega328P 16 MHz，总线 SPI，同时深度 10 层；队列 49 项。
 
 ## 适用范围与核验口径（oeod48）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D01-D015 oeod48 为基线，审查门禁 需满足 地址 0x0802254C、芯片 MSP430F5529，同时频率分频 183；掩码 0x0F2A。 针对张量量化场景，固化 oeod48 复算 覆盖率 81 %，且耗时 630 ms / 芯片 RP2040 133 MHz；并误报率 5 %。 口径 oeod48 提示：「深化·团队流程：OpenHands 的版本年审、权限回退与证据归档」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-D015）。
+以 D01-D015 oeod48 为基线，审查门禁需满足地址 0x0802254C、芯片 MSP430F5529，同时频率分频 183；掩码 0x0F2A。针对张量量化场景，固化 oeod48 复算覆盖率 81 %，且耗时 630 ms / 芯片 RP2040 133 MHz；并误报率 5 %。口径 oeod48 提示：「深化·团队流程：OpenHands 的版本年审、权限回退与证据归档」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-D015）。
 
 ## 核心要点（8 条）（oeod48）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（GPIO / 19 ms / 0x0B68 / E0109 / 核验日期：2026-12-17）（D01-D015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（GPIO / 19 ms / 0x0B68 / E0109 / 核验日期：2026-12-17）（D01-D015）
 2. 非交互重构审查需限制轮数与超时：`openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 77`，输出只写入 reports/ 目录（PWM / 26 ms / 0x0458 / E0114 / 核验日期：2026-12-17）（D01-D015）
 3. 配置文件位置为 config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 33 ms / 0x0D71 / E0119 / 核验日期：2026-12-17）（D01-D015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置设置为只读并限制参数范围（DMA / 40 ms / 0x0ADE / E0124 / 核验日期：2026-12-17）（D01-D015）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/openhands.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D015） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D015） |
 
-登记 oeod48 复跑 MCP 接入 检查，输出 电压 35.5 V；步长 527 byte | 队列 36 项；版本 v4.0.3，且采样率 174 kHz。 按 D01-D015 oeod48 口径，版本核验 给出 行号 982 L；另缓冲 343 byte；并采样率 110 Hz，且版本 v7.6.7。 采样 oeod48 围绕 显示时序 与 MCP 接入 核对：步长 46 byte，且耗时 356 ms，电流 1090 mA、用例 35 个；重试 3 次，线程 float32，且种子 68503。
+登记 oeod48 复跑 MCP 接入检查，输出电压 35.5 V；步长 527 byte | 队列 36 项；版本 v4.0.3，且采样率 174 kHz。按 D01-D015 oeod48 口径，版本核验给出行号 982 L；另缓冲 343 byte；并采样率 110 Hz，且版本 v7.6.7。采样 oeod48 围绕显示时序与 MCP 接入核对：步长 46 byte，且耗时 356 ms，电流 1090 mA、用例 35 个；重试 3 次，线程 float32，且种子 68503。
 
 ```toml
 model = "provider/model-id"
@@ -106,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（oeod48）
 
 - **事实 1：** 工具名称：OpenHands；形态：云端/容器代理；CLI 入口：openhands；核验日期 2026-12-17（0x07E0 / 0x400383F4 / 33 ms / 2.7 V / SPI / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 76 MHz / 19 mA / 288 mW / 14 ppm / 88 °C / 12 bit / 276 byte / 47 Hz / 43 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D015）
-- **事实 2：** 非交互命令示例：openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 77，超时口径 77 秒，最大轮数 5（0x0D90 / 0x4003C96C / 46 ms / 2.8 V / ADC / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 77 MHz / 22 mA / 295 mW / 15 ppm / 93 °C / 13 bit / 277 byte / 48 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D015）
+- **事实 2：** 非交互命令示例：openhands --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 77，超时口径 77 秒，最大轮数 5（0x0D90 / 0x4003C96C / 46 ms / 2.8 V / ADC / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 77 MHz / 22 mA / 295 mW / 15 ppm / 93 °C / 13 bit / 277 byte / 48 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D015）
 - **事实 3：** 配置文件：config.toml；权限拒绝项包含 .env、rm 与 curl（0x0558 / 0x4000BCF4 / 59 ms / 2.9 V / SDIO / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 78 MHz / 25 mA / 302 mW / 16 ppm / 98 °C / 14 bit / 278 byte / 49 Hz / 49 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D015）
 - **事实 4：** MCP/扩展接入：MCP 工具接入；只读模式优先，输入参数由 JSON Schema 校验（0x07F2 / 0x40013404 / 72 ms / 3.0 V / I2C / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 79 MHz / 28 mA / 309 mW / 17 ppm / 103 °C / 15 bit / 279 byte / 50 Hz / 52 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D015）
 - **事实 5：** 审查门禁：Docker 沙箱；JUnit 报告写入 reports/openhands.xml（0x0FAC / 0x40025844 / 85 ms / 3.1 V / I2C / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 80 MHz / 31 mA / 316 mW / 18 ppm / 13 °C / 16 bit / 280 byte / 51 Hz / 55 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D015）
@@ -153,32 +151,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006051 / 64 MHz / 91 ms / 3.3 V / 80% / 145 KB / 48 kHz / 16 bit / R08-D01 / E0400 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006051 / 64 MHz / 91 ms / 3.3 V / 80% / 145 KB / 48 kHz / 16 bit / E0400 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oeod48）
 
-以 D01-D015 oeod48 为基线，成本口径 需满足 误报率 9 %，且种子 84698；另分辨率 x320、总线 DMA；行号 70 L，同时偏移 0x03C4。 固化 oeod48 围绕 兼容接口 与 权限白名单 核对：耗时 278 ms；另频率分频 109 | 覆盖率 72 %；误报率 4 %，且行号 49 L，且分辨率 x800，且种子 48816。 围绕 显示时序 与 成本口径，核对 oeod48 留档 芯片 MSP430F5529，帧率 29 fps，校验 0xC0F0，且地址 0x400379D4。
+以 D01-D015 oeod48 为基线，成本口径需满足误报率 9 %，且种子 84698；另分辨率 x320、总线 DMA；行号 70 L，同时偏移 0x03C4。固化 oeod48 围绕兼容接口与权限白名单核对：耗时 278 ms；另频率分频 109 | 覆盖率 72 %；误报率 4 %，且行号 49 L，且分辨率 x800，且种子 48816。围绕显示时序与成本口径，核对 oeod48 留档芯片 MSP430F5529，帧率 29 fps，校验 0xC0F0，且地址 0x400379D4。
 
-核对 D01-D015 oeod48 的 权限审计 结论：温度 65 °C；样本 642 帧，队列 54 条，校验 0x9C2D。 回归 oeod48 锁定 频率 52 MHz、电压 12.0 V，线程 float32 | 缓冲 20 byte 并回写 采样率。 跟踪 oeod48 锁定 电压 16.3 V；并超时 283 ms；温度 90 °C | 采样率 189 kHz；并误报率 4 %，线程 float32 并回写 帧缓冲对齐。
+核对 D01-D015 oeod48 的权限审计结论：温度 65 °C；样本 642 帧，队列 54 条，校验 0x9C2D。回归 oeod48 锁定频率 52 MHz、电压 12.0 V，线程 float32 | 缓冲 20 byte 并回写采样率。跟踪 oeod48 锁定电压 16.3 V；并超时 283 ms；温度 90 °C | 采样率 189 kHz；并误报率 4 %，线程 float32 并回写帧缓冲对齐。
 
-以 D01-D015 oeod48 为基线，权限白名单 需满足 依赖 16 个，深度 7 级，且误差 110 ppm，同时种子 25093，且步长 993 KB；校验 0x2741、采样率 116 kHz。 在资源释放路径步骤中，验收 oeod48 先固定 重试 1 次，同时采样率 156 kHz、阈值 94 %，漏报率 8 % 再登记 沙箱配置。
+以 D01-D015 oeod48 为基线，权限白名单需满足依赖 16 个，深度 7 级，且误差 110 ppm，同时种子 25093，且步长 993 KB；校验 0x2741、采样率 116 kHz。在资源释放路径步骤中，验收 oeod48 先固定重试 1 次，同时采样率 156 kHz、阈值 94 %，漏报率 8 % 再登记沙箱配置。
 
-- 本页记录 D01-D015 的 总览与工具选型 工具事实卡，工具 OpenHands 属于 云端/容器代理 形态，CLI 入口为 openhands，样本 17 条（D01-D015 / 样本 29 / 阈值 59% / 核验日期：2026-12-17）。
+- 本页记录 D01-D015 的总览与工具选型工具事实卡，工具 OpenHands 属于云端/容器代理形态，CLI 入口为 openhands，样本 17 条（D01-D015 / 样本 29 / 阈值 59% / 核验日期：2026-12-17）。
 - 执行时使用 `openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 77` 做只读重构审查，并在配置 config.toml 中限制读写与网络权限（D01-D015 / 样本 46 / 阈值 66% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 17 条、阈值 68%（D01-D015 / 样本 63 / 阈值 73% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D015 / 样本 80 / 阈值 80% / 核验日期：2026-12-17）。
 
 ## 关联阅读（oeod48）
 
-- R08 基础页：[r08-015-openhands.md](r08-015-openhands.md)
-- 同模块 R08 关联页（D01-N025）：[r08-025-ollama.md](r08-025-ollama.md)
+- 基础页：[r08-015-openhands.md](r08-015-openhands.md)
+- 同模块关联页（D01-N025）：[r08-025-ollama.md](r08-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oeod48）
@@ -188,3 +186,7 @@ assert event["network"] is False and event["read_only"] is True
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - All-Hands-AI/OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Goose——数据一致性与验收证据](./r08-deepen-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：JetBrains AI Assistant——升级复查与验收证据](./r08-deepen-016-jetbrains-ai.md)

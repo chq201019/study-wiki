@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：unsafe 与 FFI 边界——R06 失败案例、复现验证与清单"
-description: "unsafe 与 FFI 边界：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "unsafe", "deepen"]
+title: "深化：AI 辅助代码审查：unsafe 与 FFI 边界—— 失败案例、复现验证与清单"
+description: "unsafe 与 FFI 边界：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "unsafe"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-015-unsafe-rust-ffi.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：unsafe 与 FFI 边界——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：unsafe 与 FFI 边界—— 失败案例、复现验证与清单
 
-配置 shkm63：偏移 0x9157；步长 33 KB；重试 8 次；温度 17 °C；功率 590 mW；时钟 98 MHz。 归档 shkm63：样本 58 条、步长 18 KB、温度 32 °C、电流 543 mA、功率 136 mW、总线 GPIO；主题 unsafe 与 FFI 边界。 记录 shkm63：超时 504 ms，阈值 60 %，时钟 31 MHz，样本 69 条，温度 49 °C，功率 567 mW。
+配置 shkm63：偏移 0x9157；步长 33 KB；重试 8 次；温度 17 °C；功率 590 mW；时钟 98 MHz。归档 shkm63：样本 58 条、步长 18 KB、温度 32 °C、电流 543 mA、功率 136 mW、总线 GPIO；主题 unsafe 与 FFI 边界。记录 shkm63：超时 504 ms，阈值 60 %，时钟 31 MHz，样本 69 条，温度 49 °C，功率 567 mW。
 
 ## 适用范围与核验口径（ounluv）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 shkm63：步长 25 B、偏移 0x3EF1、频率 137 kHz、掩码 0x0B1E、电压 2.5 V、样本 66 份。 跟踪 shkm63：超时 277 ms；偏移 0x3EF1；温度 69 °C；接口 GPIO；时钟 165 MHz；校验 0xD1F5。 跟踪 shkm63：功率 631 mW，温度 44 °C，偏移 0x0DCA，超时 325 ms。
+基线 shkm63：步长 25 B、偏移 0x3EF1、频率 137 kHz、掩码 0x0B1E、电压 2.5 V、样本 66 份。跟踪 shkm63：超时 277 ms；偏移 0x3EF1；温度 69 °C；接口 GPIO；时钟 165 MHz；校验 0xD1F5。跟踪 shkm63：功率 631 mW，温度 44 °C，偏移 0x0DCA，超时 325 ms。
 
 ## 核心要点（8 条）（ounluv）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-015） |
 | `git diff --unified=0 -- src/ \| head -109` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-015） |
 
-基线 shkm63：频率 405 kHz；超时 111 ms；电流 117 mA；重试 6 轮；掩码 0xC4C0；总线 SPI。 口径 shkm63：时钟 98 MHz；校验 0x116A；重试 4 轮；电压 2.3 V；掩码 0xC4C0。 样例 shkm63：样本 50 份；接口 CAN；电压 3.1 V；温度 79 °C；频率 112 kHz；电流 117 mA。
+基线 shkm63：频率 405 kHz；超时 111 ms；电流 117 mA；重试 6 轮；掩码 0xC4C0；总线 SPI。口径 shkm63：时钟 98 MHz；校验 0x116A；重试 4 轮；电压 2.3 V；掩码 0xC4C0。样例 shkm63：样本 50 份；接口 CAN；电压 3.1 V；温度 79 °C；频率 112 kHz；电流 117 mA。
 
 ```python
 # 主题：unsafe 与 FFI 边界（D07-deepen-015）
@@ -141,27 +139,31 @@ def test_review_unsafe_rust_ffi(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007084 / 72 MHz / 142 ms / 3.4 V / 62% / 196 KB / R06-D07 / E0347 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007084 / 72 MHz / 142 ms / 3.4 V / 62% / 196 KB / E0347 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ounluv）
 
-配置 shkm63：阈值 86 %、时钟 193 MHz、温度 74 °C、步长 51 KB、校验 0x66D8。 复核 shkm63：电压 3.4 V、样本 120 份、温度 68 °C、时钟 97 MHz。 基线 shkm63：偏移 0x9157；掩码 0xDE27；接口 I2C；时钟 11 MHz；步长 52 B；命令 git diff --unified=0。
+配置 shkm63：阈值 86 %、时钟 193 MHz、温度 74 °C、步长 51 KB、校验 0x66D8。复核 shkm63：电压 3.4 V、样本 120 份、温度 68 °C、时钟 97 MHz。基线 shkm63：偏移 0x9157；掩码 0xDE27；接口 I2C；时钟 11 MHz；步长 52 B；命令 git diff --unified=0。
 
-验收 shkm63：温度 89 °C，总线 I2C，偏移 0x0DCA，频率 660 kHz，掩码 0xC4C0。 核对 shkm63：样本 65 份，温度 38 °C，偏移 0x0DCA，校验 0x7FB5，功率 491 mW，接口 DMA。 样例 shkm63：功率 420 mW，总线 PWM，样本 62 份，电压 2.3 V，步长 40 B。
+验收 shkm63：温度 89 °C，总线 I2C，偏移 0x0DCA，频率 660 kHz，掩码 0xC4C0。核对 shkm63：样本 65 份，温度 38 °C，偏移 0x0DCA，校验 0x7FB5，功率 491 mW，接口 DMA。样例 shkm63：功率 420 mW，总线 PWM，样本 62 份，电压 2.3 V，步长 40 B。
 
-配置 shkm63：步长 22 KB，温度 27 °C，接口 CAN，电流 810 mA，校验 0x66D8，阈值 69 %。 配置 shkm63：样本 58 组；掩码 0xDE27；电流 703 mA；时钟 218 MHz；接口 GPIO；阈值 68 %。 复核 shkm63：步长 23 B，电压 1.9 V，样本 73 条，阈值 72 %。 基线 shkm63：步长 24 KB、功率 86 mW、电压 2.6 V、掩码 0x0B1E。 验收 shkm63：重试 1 次，样本 27 组，电流 818 mA，电压 3.0 V。
+配置 shkm63：步长 22 KB，温度 27 °C，接口 CAN，电流 810 mA，校验 0x66D8，阈值 69 %。配置 shkm63：样本 58 组；掩码 0xDE27；电流 703 mA；时钟 218 MHz；接口 GPIO；阈值 68 %。复核 shkm63：步长 23 B，电压 1.9 V，样本 73 条，阈值 72 %。基线 shkm63：步长 24 KB、功率 86 mW、电压 2.6 V、掩码 0x0B1E。验收 shkm63：重试 1 次，样本 27 组，电流 818 mA，电压 3.0 V。
 
 ## 关联阅读（ounluv）
 
-- R06 基础页：[r06-015-unsafe-rust-ffi.md](r06-015-unsafe-rust-ffi.md)
-- 同模块 R06 关联页（D07-new-014）：[r06-014-dependency-confusion.md](r06-014-dependency-confusion.md)
+- 基础页：[r06-015-unsafe-rust-ffi.md](r06-015-unsafe-rust-ffi.md)
+- 同模块关联页（D07-new-014）：[r06-014-dependency-confusion.md](r06-014-dependency-confusion.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ounluv）
 
-口径 shkm63：掩码 0xBBFB，接口 I2C，阈值 91 %，温度 41 °C，重试 8 轮。 记录 shkm63：功率 164 mW，时钟 204 MHz，样本 101 份，电压 2.8 V，掩码 0xC4C0。 基线 shkm63：阈值 82 %，偏移 0x3EF1，总线 CAN，温度 31 °C，步长 30 B，时钟 153 MHz。 验收 shkm63：重试 7 轮，接口 GPIO，偏移 0x0DCA，温度 59 °C。 提醒 shkm63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「unsafe 与 FFI 边界」记录不符以官方最新页面为准。 核对 shkm63：记录 D07-deepen-015 的主题为「unsafe 与 FFI 边界」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 shkm63：掩码 0xBBFB，接口 I2C，阈值 91 %，温度 41 °C，重试 8 轮。记录 shkm63：功率 164 mW，时钟 204 MHz，样本 101 份，电压 2.8 V，掩码 0xC4C0。基线 shkm63：阈值 82 %，偏移 0x3EF1，总线 CAN，温度 31 °C，步长 30 B，时钟 153 MHz。验收 shkm63：重试 7 轮，接口 GPIO，偏移 0x0DCA，温度 59 °C。提醒 shkm63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「unsafe 与 FFI 边界」记录不符以官方最新页面为准。核对 shkm63：记录 D07-deepen-015 的主题为「unsafe 与 FFI 边界」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：依赖混淆与供应链—— 失败案例、复现验证与清单](./r06-deepen-014-dependency-confusion.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：C 与 ESP-IDF 内存生命周期—— 失败案例、复现验证与清](./r06-deepen-016-c-idf.md)

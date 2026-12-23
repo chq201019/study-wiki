@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C6 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-C6-WROOM-1 · R02-012）"
-description: "ESP32-C6 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-C6-WROOM-1）"
+description: "ESP32-C6 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-c6"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c6"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-WROOM-1 / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-C6-WROOM-1 · R02-012）
+# ESP32-C6 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-C6-WROOM-1）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **复位源/启动设置/BOOT 寄存器 / 时钟使能、复位与访问前提**：写代码前先锁定 GPIO_OUT_REG 的外设时钟/复位是否已使能；esptool.py --chip esp32c6 read_mac 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设定顺序（焦点 GPIO_OUT_REG） · 复位源/启动设定/BOOT 寄存器**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_OUT_REG 与 GPIO_OUT_W1TC_REG 查明写入生效。
 8. **中断优先级与并发（复位源/启动设置/BOOT 寄存器）**：GPIO_INTR_POSEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **复位源/启动设置/BOOT 寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-C6；E (xxx) lp_core: LP core 启动失败 是「复位源/启动设置/BOOT 寄存器」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **复位源/启动设置/BOOT 寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-C6；E (xxx) lp_core: LP core 启动失败是「复位源/启动设置/BOOT 寄存器」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **复位源/启动设置/BOOT 寄存器 / 调试观测与读回**：运用 openocd -f board/esp32c6-builtin.cfg、riscv32-esp-elf-gdb build/app.elf 或调试器读回 GPIO_OUT_REG 与外设状态寄存器；结合 LP GPIO 子集（唤醒源） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性复核 · 复位源/启动设定/BOOT 寄存器**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 LP_GPIO 相关寄存器（按 TRM） 等目标寄存器逐项复验。
+11. **迁移与兼容性复核 · 复位源/启动设定/BOOT 寄存器**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 LP_GPIO 相关寄存器（按 TRM） 等目标寄存器逐项复验。
 12. **来源与边界说明（复位源/启动设定/BOOT 寄存器）**：核验日期 2026-12-16；基于 Espressif ESP32-C6 Errata List（2026-12 核验） 与 Espressif ESP32-C6 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL/LP 域）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C6 · ESP32-C6-WROOM-1 · R02-012
+// ESP-IDF v5.5.x GPTimer · ESP32-C6 · ESP32-C6-WROOM-1 · 
 // 主题: 复位源/启动配置/BOOT 寄存器 | 焦点: GPIO_OUT_REG
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -84,7 +82,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-本页面向 ESP32-C6（ESP32-C6-WROOM-1）的「复位源/启动设定/BOOT 寄存器」场景，先锁定焦点资源 GPIO_OUT_REG 与 GPIO_OUT_W1TC_REG，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-C6（ESP32-C6-WROOM-1）的「复位源/启动设定/BOOT 寄存器」场景，先锁定焦点资源 GPIO_OUT_REG 与 GPIO_OUT_W1TC_REG，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「复位源/启动设定/BOOT 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-012）
+## 实作任务单
 
 - 任务 A（ESP32-C6-WROOM-1）：围绕「复位源/启动设置/BOOT 寄存器」在 GPIO_OUT_REG 上搭建最小测试，记录 `esptool.py --chip esp32c6 read_mac` 的输出，并查验 `IO_MUX_GPIOx_REG` 的读回值。
-- 任务 B：以 GPIO_OUT_W1TC_REG 作交叉比对，对照 `TIMG_T0ALARMLO_REG` 与 `GPIO_INTR_HIGH_LEVEL` 比对周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 B：以 GPIO_OUT_W1TC_REG 作交叉比对，对照 `TIMG_T0ALARMLO_REG` 与 `GPIO_INTR_HIGH_LEVEL` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（射频突发供电跌落）」边界场景，按本页定位步骤排查并用 `riscv32-esp-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C6-WROOM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-WROOM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-012 复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1
+#  复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1
 # 主题: 复位源/启动配置/BOOT 寄存器 | 焦点: GPIO_OUT_REG
 idf.py --version
 idf.py set-target esp32c6
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R02-012 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-013（同系列同表型）](./r02-esp32-c6-periph-013.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-c6-periph-013.md)
+
+---
+
+**上一篇**：[ESP32-C6 外设/寄存器速查表：中断优先级与向量表配置（ESP32-C6-DevKitC](./r02-esp32-c6-periph-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 外设/寄存器速查表：调试寄存器与断点观测（ESP32-C6-DevKitM-1](./r02-esp32-c6-periph-013.md)

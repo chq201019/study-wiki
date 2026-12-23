@@ -1,18 +1,16 @@
 ---
-title: "STM32F2 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（STM32F205RGT6 · R03-001）"
-description: "STM32F2 外设/寄存器速查表：I2C 从机地址过滤与双地址配置；适用 STM32F205RGT6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F2 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（STM32F205RGT6）"
+description: "STM32F2 外设/寄存器速查表：I2C 从机地址过滤与双地址配置；适用 STM32F205RGT6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f2"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F205RGT6 / STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F2 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F2 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（STM32F205RGT6 · R03-001）
+# STM32F2 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（STM32F205RGT6）
 
-> **适用型号/版本**：STM32F2（代表：STM32F205RGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32F2（代表：STM32F205RGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 从机地址过滤与双地址设定｜控制与命令寄存器**：I2C_SR1、I2C_SR2；写代码前先锁定 I2C_DR 的启停位、模式位与时钟使能；先使能 RCC 外设时钟，再设定 GPIO 复用 AF 与 I2C 时序/CCR+TRISE。
 4. **I2C 从机地址过滤与双地址设置｜状态与错误标志**：I2C_DR、I2C_CCR；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **I2C 从机地址过滤与双地址设定｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；发送地址左移 1 位（7-bit）；PA5/PA6/PA7（SPI1，TIM3_CH1/CH2） 与 PA8（TIM1_CH1） 的复用编号要在初始化前锁定。
-6. **I2C 从机地址过滤与双地址设定｜中断/DMA/过滤器设定**：I2C_TRISE、I2C_CR1 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_I2C_Slave_Seq_Receive_IT() 与 LL_I2C_TransmitData8() 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C 从机地址过滤与双地址设定｜中断/DMA/过滤器设定**：I2C_TRISE、I2C_CR1 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_I2C_Slave_Seq_Receive_IT 与 LL_I2C_TransmitData8 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 从机地址过滤与双地址设置｜四类总线寄存器交叉比对**：同页还需比对 SPI：SPI_CR1；UART：USART_CR3；CAN：CAN_RF1R；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 从机地址过滤与双地址设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 I2C_DR 与 I2C_TRISE 查明写入生效。
 9. **I2C 从机地址过滤与双地址设置｜寄存器读回与排错**：用调试器或 openocd -f interface/stlink.cfg -f target/stm32f2x.cfg 读回关键寄存器；HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 是「I2C 从机地址过滤与双地址设置」高发故障；对照 ST RM0033 STM32F205/207/215/217 Reference Manual 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · R03-001
+/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · 
  * 主题: I2C 从机地址过滤与双地址配置 | 适用: STM32F205RGT6 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f2xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32F2（STM32F205RGT6）的「I2C 从机地址过滤与双地址设置」场景，先锁定焦点资源 I2C_DR 与 I2C_TRISE，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32F2（STM32F205RGT6）的「I2C 从机地址过滤与双地址设置」场景，先锁定焦点资源 I2C_DR 与 I2C_TRISE，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_i2c_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 从机地址过滤与双地址设定」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32F205RGT6）：围绕「I2C 从机地址过滤与双地址设置」在 I2C_DR 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并复核 `I2C_SR1` 的读回值。
-- 任务 B：以 I2C_TRISE 作交叉复核，对照 `I2C_SR2` 与 `PB10 SCL / PB11 SDA（I2C2）` 复核波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 I2C_TRISE 作交叉复核，对照 `I2C_SR2` 与 `PB10 SCL / PB11 SDA（I2C2）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F205RGT6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32F205RGT6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32F2 | STM32F205RGT6
+#  复核命令单 | STM32F2 | STM32F205RGT6
 # 主题: I2C 从机地址过滤与双地址配置 | 总线: I2C | 焦点: I2C_DR
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f2x.cfg
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | I2C_DR / I2C_TRISE 复用与电平核对 | R03-001-P088 |
-| 寄存器与标志 | I2C_SR1 / I2C_DR | 示例地址 0x30；按 ST RM0033 STM32F205/207/215/217 Reference Manual 读回 | R03-001-R685 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T591 |
-| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 21 ms；清标志后重试并记录波形 | R03-001-E250 |
-| 复核命令与证据 | `STM32CubeMX -q project.ioc` | STM32F205RGT6；保留日志/抓包/寄存器读回 | R03-001-C209 |
+| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | I2C_DR / I2C_TRISE 复用与电平核对 | |
+| 寄存器与标志 | I2C_SR1 / I2C_DR | 示例地址 0x30；按 ST RM0033 STM32F205/207/215/217 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 21 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32CubeMX -q project.ioc` | STM32F205RGT6；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：PB10 SCL / PB11 SDA（I2C2） → I2C_SR1 → HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） → `STM32CubeMX -q project.ioc`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-stm32-f2-i2c-4630；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x58 0xD2 0x33 0xD0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V567 |
-| V2 | `[S] 0x60 0x2A 0x4F 0x2D [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V256 |
-| V3 | `[S] 0x48 0x9A 0xF9 0xF3 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V654 |
-| V4 | `[S] 0x20 0x89 0xF3 0xE5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V913 |
-| V5 | `[S] 0x4F 0x48 0xBB 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V060 |
-| V6 | `[S] 0x2F 0x24 0xCB 0x2E [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V986 |
-| V7 | `[S] 0x53 0x71 0x9B 0x50 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V854 |
-| V8 | `[S] 0x3D 0xCD 0xC3 0xB5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V922 |
+| V1 | `[S] 0x58 0xD2 0x33 0xD0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x60 0x2A 0x4F 0x2D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x48 0x9A 0xF9 0xF3 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x20 0x89 0xF3 0xE5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x4F 0x48 0xBB 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x2F 0x24 0xCB 0x2E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x53 0x71 0x9B 0x50 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x3D 0xCD 0xC3 0xB5 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x30; SPEED=200000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=21
-echo 'R03-001 i2c stm32-f2 707078'
+echo ' i2c stm32-f2 707078'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-001 i2c stm32-f2 707078'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-f2-periph-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-f2-periph-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f2-periph-002.md)
+- [上一轮同类速查表](./r02-stm32-f2-periph-001.md)
+
+---
+
+**上一篇**：[STM32F2 错误码速查表：I2C 总线忙/SCL 被拉低超时（STM32F205RBT6](./r03-stm32-f2-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（STM32F207](./r03-stm32-f2-periph-002.md)

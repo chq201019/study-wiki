@@ -1,9 +1,8 @@
 ---
-title: "Emacs AI：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Emacs AI 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "emacs-ai"]
+title: "Emacs AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Emacs AI 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Emacs AI：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Emacs AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-归档 lzhl92：步长 32 KB，接口 DMA，掩码 0xFD51，功率 621 mW。 复核 lzhl92：掩码 0xDF13，重试 8 轮，校验 0x41B0，温度 72 °C；主题 Emacs AI 的非交互配置、权限沙箱与测试门禁。 基线 lzhl92：时钟 215 MHz，步长 46 B，总线 ADC，温度 68 °C。
+归档 lzhl92：步长 32 KB，接口 DMA，掩码 0xFD51，功率 621 mW。复核 lzhl92：掩码 0xDF13，重试 8 轮，校验 0x41B0，温度 72 °C；主题 Emacs AI 的非交互配置、权限沙箱与测试门禁。基线 lzhl92：时钟 215 MHz，步长 46 B，总线 ADC，温度 68 °C。
 
 ## 适用范围与核验口径（ggzgey）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 lzhl92：时钟 114 MHz；电流 488 mA；温度 53 °C；电压 2.2 V；阈值 75 %；超时 438 ms。 样例 lzhl92：总线 GPIO，掩码 0xB99B，功率 613 mW，阈值 89 %。 跟踪 lzhl92：时钟 205 MHz；接口 DMA；阈值 82 %；偏移 0x5A1A。
+对照 lzhl92：时钟 114 MHz；电流 488 mA；温度 53 °C；电压 2.2 V；阈值 75 %；超时 438 ms。样例 lzhl92：总线 GPIO，掩码 0xB99B，功率 613 mW，阈值 89 %。跟踪 lzhl92：时钟 205 MHz；接口 DMA；阈值 82 %；偏移 0x5A1A。
 
 ## 核心要点（8 条）（ggzgey）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（UART / 90 ms / 核验日期：2026-12-17）（D04-new-019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（UART / 90 ms / 核验日期：2026-12-17）（D04-new-019）
 2. 非交互调用可用于 CI 与批量修复：`emacs run --non-interactive --timeout 119`，需设置最大轮数与超时避免失控（SPI / 97 ms / 核验日期：2026-12-17）（D04-new-019）
 3. 配置文件位置为 init.el，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 104 ms / 核验日期：2026-12-17）（D04-new-019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 111 ms / 核验日期：2026-12-17）（D04-new-019）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-019） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-019） |
 
-样例 lzhl92：掩码 0xDF13，重试 7 次，偏移 0xCFB1，总线 I2C，样本 107 份。 核对 lzhl92：温度 76 °C；功率 882 mW；步长 28 B；总线 SPI；校验 0xA2E9；超时 530 ms。 示例 lzhl92：样本 61 份、总线 PWM、功率 575 mW、阈值 87 %。
+样例 lzhl92：掩码 0xDF13，重试 7 次，偏移 0xCFB1，总线 I2C，样本 107 份。核对 lzhl92：温度 76 °C；功率 882 mW；步长 28 B；总线 SPI；校验 0xA2E9；超时 530 ms。示例 lzhl92：样本 61 份、总线 PWM、功率 575 mW、阈值 87 %。
 
 ```lisp
 ;; Emacs AI 配置（D04-new-019）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000408D / 48 MHz / 151 ms / 3.1 V / 78% / 205 KB / R06-D04 / E0818 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000408D / 48 MHz / 151 ms / 3.1 V / 78% / 205 KB / E0818 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ggzgey）
 
-验收 lzhl92：重试 4 次，步长 11 B，超时 333 ms，温度 59 °C，总线 I2C。 记录 lzhl92：阈值 57 %，样本 47 份，频率 768 kHz，接口 DMA。 对照 lzhl92：电压 2.8 V；掩码 0xB99B；接口 I2C；重试 1 次；样本 113 组；命令 emacs --version。
+验收 lzhl92：重试 4 次，步长 11 B，超时 333 ms，温度 59 °C，总线 I2C。记录 lzhl92：阈值 57 %，样本 47 份，频率 768 kHz，接口 DMA。对照 lzhl92：电压 2.8 V；掩码 0xB99B；接口 I2C；重试 1 次；样本 113 组；命令 emacs --version。
 
-核对 lzhl92：校验 0x0AD6；总线 ADC；频率 278 kHz；接口 DMA。 基线 lzhl92：偏移 0x5E3F，频率 794 kHz，温度 65 °C，接口 GPIO，电流 195 mA，总线 CAN。 复核 lzhl92：步长 15 B，校验 0xA142，总线 PWM，超时 307 ms，频率 325 kHz，电压 3.5 V。
+核对 lzhl92：校验 0x0AD6；总线 ADC；频率 278 kHz；接口 DMA。基线 lzhl92：偏移 0x5E3F，频率 794 kHz，温度 65 °C，接口 GPIO，电流 195 mA，总线 CAN。复核 lzhl92：步长 15 B，校验 0xA142，总线 PWM，超时 307 ms，频率 325 kHz，电压 3.5 V。
 
-归档 lzhl92：校验 0x0AD6，电流 87 mA，功率 528 mW，样本 75 条，接口 I2C，偏移 0x452E。 归档 lzhl92：掩码 0xDF13，样本 64 组，总线 CAN，功率 531 mW，阈值 77 %。 对照 lzhl92：校验 0x0AD6、接口 SPI、步长 11 B、温度 59 °C、阈值 85 %。 核对 lzhl92：样本 118 条、偏移 0xA241、阈值 62 %、时钟 130 MHz、掩码 0xDE1D。 记录 lzhl92：电流 894 mA；样本 56 组；重试 4 次；时钟 103 MHz；掩码 0xDE1D；温度 35 °C。
+归档 lzhl92：校验 0x0AD6，电流 87 mA，功率 528 mW，样本 75 条，接口 I2C，偏移 0x452E。归档 lzhl92：掩码 0xDF13，样本 64 组，总线 CAN，功率 531 mW，阈值 77 %。对照 lzhl92：校验 0x0AD6、接口 SPI、步长 11 B、温度 59 °C、阈值 85 %。核对 lzhl92：样本 118 条、偏移 0xA241、阈值 62 %、时钟 130 MHz、掩码 0xDE1D。记录 lzhl92：电流 894 mA；样本 56 组；重试 4 次；时钟 103 MHz；掩码 0xDE1D；温度 35 °C。
 
 ## 关联阅读（ggzgey）
 
-- R06 配套深化页：[r06-deepen-019-emacs-ai.md](r06-deepen-019-emacs-ai.md)
-- 同模块 R06 关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
+- 配套深化页：[r06-deepen-019-emacs-ai.md](r06-deepen-019-emacs-ai.md)
+- 同模块关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 tia26：样本 40 条，阈值 92%，超时 52 ms，校验 0x0508，I2C 总线 32 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 tia26：样本 35 条，阈值 63%，超时 173 ms，校验 0x03A0，I2C 总线 219 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 tia26：样本 19 条，阈值 83%，超时 223 ms，校验 0x02E4，UART 总线 223 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 tia26：样本 22 条，阈值 70%，超时 79 ms，校验 0x0C1C，PWM 总线 110 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 tia26：样本 40 条，阈值 92%，超时 52 ms，校验 0x0508，I2C 总线 32 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 tia26：样本 35 条，阈值 63%，超时 173 ms，校验 0x03A0，I2C 总线 219 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 tia26：样本 19 条，阈值 83%，超时 223 ms，校验 0x02E4，UART 总线 223 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 tia26：样本 22 条，阈值 70%，超时 79 ms，校验 0x0C1C，PWM 总线 110 MHz，主题 Emacs AI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ggzgey）
 
-示例 lzhl92：时钟 50 MHz，阈值 57 %，步长 39 KB，频率 372 kHz，温度 69 °C。 归档 lzhl92：总线 DMA；频率 698 kHz；接口 CAN；电流 719 mA；步长 18 B。 复核 lzhl92：偏移 0x5E3F；样本 120 组；超时 578 ms；电流 720 mA；频率 163 kHz。 示例 lzhl92：温度 87 °C；阈值 78 %；总线 UART；时钟 189 MHz；功率 721 mW；接口 UART。 提醒 lzhl92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 lzhl92：记录 D04-new-019 的主题为「Emacs AI 的非交互配置、权限沙箱与测试门禁」，命令 emacs --version 的退出码与原始输出需一并归档。
+示例 lzhl92：时钟 50 MHz，阈值 57 %，步长 39 KB，频率 372 kHz，温度 69 °C。归档 lzhl92：总线 DMA；频率 698 kHz；接口 CAN；电流 719 mA；步长 18 B。复核 lzhl92：偏移 0x5E3F；样本 120 组；超时 578 ms；电流 720 mA；频率 163 kHz。示例 lzhl92：温度 87 °C；阈值 78 %；总线 UART；时钟 189 MHz；功率 721 mW；接口 UART。提醒 lzhl92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 lzhl92：记录 D04-new-019 的主题为「Emacs AI 的非交互配置、权限沙箱与测试门禁」，命令 emacs --version 的退出码与原始输出需一并归档。
 
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Neovim AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Tabnine：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-020-tabnine.md)

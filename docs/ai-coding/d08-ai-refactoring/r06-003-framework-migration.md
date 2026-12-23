@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：框架/SDK 迁移"
-description: "框架/SDK 迁移：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "framework"]
+description: "框架/SDK 迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "framework"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：框架/SDK 迁移
 
-复核 cfsg38：阈值 95 %，总线 DMA，功率 521 mW，样本 72 份，重试 7 轮，校验 0x350D。 跟踪 cfsg38：频率 726 kHz；接口 ADC；温度 39 °C；时钟 144 MHz；阈值 84 %；步长 46 KB；主题 框架/SDK 迁移。 配置 cfsg38：步长 14 B，温度 45 °C，样本 71 组，总线 I2C。
+复核 cfsg38：阈值 95 %，总线 DMA，功率 521 mW，样本 72 份，重试 7 轮，校验 0x350D。跟踪 cfsg38：频率 726 kHz；接口 ADC；温度 39 °C；时钟 144 MHz；阈值 84 %；步长 46 KB；主题框架/SDK 迁移。配置 cfsg38：步长 14 B，温度 45 °C，样本 71 组，总线 I2C。
 
 ## 适用范围与核验口径（gpkimx）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 cfsg38：样本 17 份；偏移 0x5361；总线 UART；功率 794 mW。 示例 cfsg38：偏移 0x09E8，频率 107 kHz，阈值 60 %，重试 2 次。 跟踪 cfsg38：温度 28 °C、功率 363 mW、时钟 55 MHz、掩码 0xE9E3、校验 0x1518。
+归档 cfsg38：样本 17 份；偏移 0x5361；总线 UART；功率 794 mW。示例 cfsg38：偏移 0x09E8，频率 107 kHz，阈值 60 %，重试 2 次。跟踪 cfsg38：温度 28 °C、功率 363 mW、时钟 55 MHz、掩码 0xE9E3、校验 0x1518。
 
 ## 核心要点（8 条）（gpkimx）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-003） |
 | `pytest -q tests/test_framework_migration.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-003） |
 
-对照 cfsg38：步长 37 B；样本 47 组；时钟 55 MHz；频率 47 kHz。 复核 cfsg38：超时 275 ms，阈值 63 %，电压 3.1 V，步长 27 KB，时钟 102 MHz。 验收 cfsg38：超时 395 ms，总线 UART，电流 292 mA，偏移 0x962F。
+对照 cfsg38：步长 37 B；样本 47 组；时钟 55 MHz；频率 47 kHz。复核 cfsg38：超时 275 ms，阈值 63 %，电压 3.1 V，步长 27 KB，时钟 102 MHz。验收 cfsg38：超时 395 ms，总线 UART，电流 292 mA，偏移 0x962F。
 
 ```bash
 # 主题：框架/SDK 迁移（D08-new-003）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004057 / 48 MHz / 97 ms / 3.1 V / 92% / 151 KB / R06-D08 / E01077 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004057 / 48 MHz / 97 ms / 3.1 V / 92% / 151 KB / E01077 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gpkimx）
 
-示例 cfsg38：接口 CAN、样本 44 组、步长 17 B、校验 0x1271。 记录 cfsg38：总线 GPIO；超时 207 ms；时钟 107 MHz；偏移 0x962F；阈值 70 %。 验收 cfsg38：温度 91 °C；接口 GPIO；功率 524 mW；时钟 122 MHz；掩码 0x43D0；样本 42 条；命令 pytest -q。
+示例 cfsg38：接口 CAN、样本 44 组、步长 17 B、校验 0x1271。记录 cfsg38：总线 GPIO；超时 207 ms；时钟 107 MHz；偏移 0x962F；阈值 70 %。验收 cfsg38：温度 91 °C；接口 GPIO；功率 524 mW；时钟 122 MHz；掩码 0x43D0；样本 42 条；命令 pytest -q。
 
-配置 cfsg38：样本 42 条，阈值 88 %，电压 2.1 V，总线 SPI。 跟踪 cfsg38：超时 208 ms；温度 66 °C；校验 0x12D8；电流 411 mA；步长 45 KB。 示例 cfsg38：电压 3.1 V、偏移 0x5361、掩码 0xA200、总线 I2C、功率 715 mW。
+配置 cfsg38：样本 42 条，阈值 88 %，电压 2.1 V，总线 SPI。跟踪 cfsg38：超时 208 ms；温度 66 °C；校验 0x12D8；电流 411 mA；步长 45 KB。示例 cfsg38：电压 3.1 V、偏移 0x5361、掩码 0xA200、总线 I2C、功率 715 mW。
 
-样例 cfsg38：偏移 0x09E8，重试 7 轮，总线 PWM，接口 DMA，电流 285 mA。 验收 cfsg38：重试 2 次；电压 2.7 V；校验 0x12D8；总线 UART；电流 741 mA；阈值 76 %。 样例 cfsg38：掩码 0xD1EB；校验 0x48FF；超时 411 ms；重试 1 次。 配置 cfsg38：温度 30 °C；时钟 120 MHz；重试 3 轮；校验 0x1271；接口 ADC。 样例 cfsg38：阈值 62 %，总线 GPIO，频率 274 kHz，掩码 0xE9E3。
+样例 cfsg38：偏移 0x09E8，重试 7 轮，总线 PWM，接口 DMA，电流 285 mA。验收 cfsg38：重试 2 次；电压 2.7 V；校验 0x12D8；总线 UART；电流 741 mA；阈值 76 %。样例 cfsg38：掩码 0xD1EB；校验 0x48FF；超时 411 ms；重试 1 次。配置 cfsg38：温度 30 °C；时钟 120 MHz；重试 3 轮；校验 0x1271；接口 ADC。样例 cfsg38：阈值 62 %，总线 GPIO，频率 274 kHz，掩码 0xE9E3。
 
 ## 关联阅读（gpkimx）
 
-- R06 配套深化页：[r06-deepen-003-framework-migration.md](r06-deepen-003-framework-migration.md)
-- 同模块 R06 关联页（D08-new-008）：[r06-008-dead-code-removal.md](r06-008-dead-code-removal.md)
+- 配套深化页：[r06-deepen-003-framework-migration.md](r06-deepen-003-framework-migration.md)
+- 同模块关联页（D08-new-008）：[r06-008-dead-code-removal.md](r06-008-dead-code-removal.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gpkimx）
 
-跟踪 cfsg38：样本 113 条；时钟 207 MHz；超时 436 ms；校验 0x1271；频率 166 kHz。 跟踪 cfsg38：总线 ADC；接口 UART；功率 542 mW；超时 44 ms；掩码 0x43D0。 样例 cfsg38：频率 745 kHz；接口 GPIO；总线 UART；超时 483 ms；重试 5 次。 对照 cfsg38：时钟 223 MHz，总线 PWM，步长 57 KB，重试 7 次。 提醒 cfsg38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「框架/SDK 迁移」记录不符以官方最新页面为准。 核对 cfsg38：记录 D08-new-003 的主题为「框架/SDK 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
+跟踪 cfsg38：样本 113 条；时钟 207 MHz；超时 436 ms；校验 0x1271；频率 166 kHz。跟踪 cfsg38：总线 ADC；接口 UART；功率 542 mW；超时 44 ms；掩码 0x43D0。样例 cfsg38：频率 745 kHz；接口 GPIO；总线 UART；超时 483 ms；重试 5 次。对照 cfsg38：时钟 223 MHz，总线 PWM，步长 57 KB，重试 7 次。提醒 cfsg38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「框架/SDK 迁移」记录不符以官方最新页面为准。核对 cfsg38：记录 D08-new-003 的主题为「框架/SDK 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：API 迁移与兼容层](./r06-002-api-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：遗留代码依赖地图](./r06-004-legacy-understanding.md)

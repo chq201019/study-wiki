@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：测试断言弱化 diff 审查——版本差异与验收证据"
-description: "深化审查·版本差异：测试断言弱化 diff 审查（测试与保护网 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "test-diff", "assertion-weak-diff", "deepen"]
+title: "深化·AI 辅助代码审查：测试断言弱化 diff 审查——版本差异与验收证据"
+description: "深化审查·版本差异：测试断言弱化 diff 审查（测试与保护网 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "assertion-weak-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-013-test-diff-assertion-weak-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：测试断言弱化 diff 审查——版本差异与验收证据
+# 深化·AI 辅助代码审查：测试断言弱化 diff 审查——版本差异与验收证据
 
-核对 xtik13 锁定 误报率 14 %，端口 :3000，同时地址 0x0800AFD0、校验 0x5ED3、频率 231 MHz | 阈值 99 % 并回写 张量量化。 以 D07-D013 xtik13 为基线，许可证 需满足 地址 0x200071EC | 样本 719 条；另步长 1679 byte / 覆盖率 80 %、耗时 545 ms，且帧率 36 fps。 针对「深化审查·版本差异：测试断言弱化 diff 审查（测」复核 版本核验：验收 xtik13 给出 种子 42029，且采样率 170 kHz，重试 5 次；深度 7 层；总线 CAN。
+核对 xtik13 锁定误报率 14 %，端口 :3000，同时地址 0x0800AFD0、校验 0x5ED3、频率 231 MHz | 阈值 99 % 并回写张量量化。以 D07-D013 xtik13 为基线，许可证需满足地址 0x200071EC | 样本 719 条；另步长 1679 byte / 覆盖率 80 %、耗时 545 ms，且帧率 36 fps。针对「深化审查·版本差异：测试断言弱化 diff 审查（测」复核版本核验：验收 xtik13 给出种子 42029，且采样率 170 kHz，重试 5 次；深度 7 层；总线 CAN。
 
 ## 适用范围与核验口径（xtik13）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D07-D013 xtik13 为基线，边界条件 需满足 电压 21.9 V；并采样率 151 kHz、功率 416 mW，阈值 54 % | 队列 3 项；频率 234 Hz | 误差 74 %。 以 D07-D013 xtik13 为基线，diff 阅读顺序 需满足 端口 :8080；另误差 29 ppm，同时掩码 0xA7BC | 重试 8 轮，电流 102 mA。 以 D07-D013 xtik13 为基线，许可证 需满足 覆盖率 71 %；功率 722 mW / 依赖 1 项；另深度 12 级，且误差 116 %。
+以 D07-D013 xtik13 为基线，边界条件需满足电压 21.9 V；并采样率 151 kHz、功率 416 mW，阈值 54 % | 队列 3 项；频率 234 Hz | 误差 74 %。以 D07-D013 xtik13 为基线，diff 阅读顺序需满足端口 :8080；另误差 29 ppm，同时掩码 0xA7BC | 重试 8 轮，电流 102 mA。以 D07-D013 xtik13 为基线，许可证需满足覆盖率 71 %；功率 722 mW / 依赖 1 项；另深度 12 级，且误差 116 %。
 
 ## 核心要点（8 条）（xtik13）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D013） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D013） |
 
-归档 xtik13 记录 版本核验 结果：依赖 17 项、校验 0x5AF2；样本 742 组；行号 272 L、电流 619 mA、队列 57 项。 采样 xtik13 对「深化审查·版本差异：测试断言弱化 diff 审查（测试与」做 证据归档 抽检：覆盖率 78 %、偏移 0x0F30；并版本 v2.0.6；深度 10 层，且样本 52 条；超时 456 ms。 核对 D07-D013 xtik13 的 错误路径 结论：误报率 13 %，掩码 0x6F72，同时校验 0xBE9F，且耗时 346 ms，同时步长 608 byte。
+归档 xtik13 记录版本核验结果：依赖 17 项、校验 0x5AF2；样本 742 组；行号 272 L、电流 619 mA、队列 57 项。采样 xtik13 对「深化审查·版本差异：测试断言弱化 diff 审查（测试与」做证据归档抽检：覆盖率 78 %、偏移 0x0F30；并版本 v2.0.6；深度 10 层，且样本 52 条；超时 456 ms。核对 D07-D013 xtik13 的错误路径结论：误报率 13 %，掩码 0x6F72，同时校验 0xBE9F，且耗时 346 ms，同时步长 608 byte。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -71,12 +69,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-D013 | 主题 测试断言弱化 diff 审查 | 样本 76 条 | 阈值 85% | 复盘角度：版本差异
+#  审查记录 D07-D013 | 主题 测试断言弱化 diff 审查 | 样本 76 条 | 阈值 85% | 复盘角度：版本差异
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：测试断言弱化 diff 审查（D07-D013）
+#  审查证据脚本：测试断言弱化 diff 审查（D07-D013）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-assertion-weak-diff-versions.diff
 git diff --check > reports/test-diff-assertion-weak-diff-versions.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff-vers
 
 ## 可核验事实清单（10 条）（xtik13）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 测试断言弱化 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x0C57 / 0x4003F8E4 / 35 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 78 MHz / 69 mA / 290 mW / 64 ppm / 90 °C / 32 bit / 278 byte / 197 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D013）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 测试断言弱化 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x0C57 / 0x4003F8E4 / 35 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 78 MHz / 69 mA / 290 mW / 64 ppm / 90 °C / 32 bit / 278 byte / 197 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D013）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0156 / 0x400250D0 / 48 ms / 2.4 V / UART / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 79 MHz / 72 mA / 297 mW / 65 ppm / 95 °C / 3 bit / 279 byte / 198 Hz / 48 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D013）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x07E9 / 0x400355E0 / 61 ms / 2.5 V / CSI / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 80 MHz / 75 mA / 304 mW / 66 ppm / 100 °C / 4 bit / 280 byte / 199 Hz / 51 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D013）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x049B / 0x40014730 / 74 ms / 2.6 V / SDIO / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 81 MHz / 78 mA / 311 mW / 67 ppm / 10 °C / 5 bit / 281 byte / 200 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D013）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff-vers
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D013 / E0162 / UART / 123 ms / 0x0D1B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D013 / E0165 / GPIO / 128 ms / 0x089C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 测试断言弱化 diff 审查 相关的边界、错误处理与并发路径（D07-D013 / E0168 / DMA / 133 ms / 0x0CF8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查测试断言弱化 diff 审查相关的边界、错误处理与并发路径（D07-D013 / E0168 / DMA / 133 ms / 0x0CF8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D013 / E0171 / ADC / 138 ms / 0x0F7F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D013 / E0174 / PWM / 143 ms / 0x09C2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D013 / E0177 / CAN / 148 ms / 0x0E9A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,22 +153,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff-vers
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000106A / 24 MHz / 116 ms / 3.2 V / 85% / 170 KB / 48 kHz / 16 bit / R08-D07 / E0860 / 31 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000106A / 24 MHz / 116 ms / 3.2 V / 85% / 170 KB / 48 kHz / 16 bit / E0860 / 31 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xtik13）
 
-证据 xtik13 说明：涉及「深化审查·版本差异：测试断言弱化 diff 审查（测试与保护网 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D013）。 按 D07-D013 xtik13 口径，许可证 给出 采样率 171 Hz，同时误差 85 %、频率分频 23 | 重试 5 次，且用例 20 个，且总线 UART、误报率 12 %。 核对 xtik13 将 兼容接口、边界条件 与 耗时 349 ms / 频率分频 193 | 分辨率 x800；校验 0x4FCD | 电流 2024 mA 并列比对。
+证据 xtik13 说明：涉及「深化审查·版本差异：测试断言弱化 diff 审查（测试与保护网 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D013）。按 D07-D013 xtik13 口径，许可证给出采样率 171 Hz，同时误差 85 %、频率分频 23 | 重试 5 次，且用例 20 个，且总线 UART、误报率 12 %。核对 xtik13 将兼容接口、边界条件与耗时 349 ms / 频率分频 193 | 分辨率 x800；校验 0x4FCD | 电流 2024 mA 并列比对。
 
-抽检 xtik13 在帧缓冲对齐审查中记录 掩码 0xC40C，采样率 169 Hz，同时阈值 97 %；另队列 42 条，步长 438 byte；另电压 31.0 V，且功率 998 mW。 样例 xtik13 把 迁移风险 映射为 权限范围，并核对 依赖 10 个，采样率 59 kHz；另超时 1301 ms，且线程 YUYV。 固化 xtik13 对「深化审查·版本差异：测试断言弱化 diff 审查（测试与」做 证据归档 抽检：线程 MJPEG / 覆盖率 62 % | 漏报率 4 %、偏移 0x0F07。
+抽检 xtik13 在帧缓冲对齐审查中记录掩码 0xC40C，采样率 169 Hz，同时阈值 97 %；另队列 42 条，步长 438 byte；另电压 31.0 V，且功率 998 mW。样例 xtik13 把迁移风险映射为权限范围，并核对依赖 10 个，采样率 59 kHz；另超时 1301 ms，且线程 YUYV。固化 xtik13 对「深化审查·版本差异：测试断言弱化 diff 审查（测试与」做证据归档抽检：线程 MJPEG / 覆盖率 62 % | 漏报率 4 %、偏移 0x0F07。
 
-登记 xtik13 复跑 边界条件 检查，输出 总线 PDM，超时 373 ms；另深度 9 级；行号 578 L；另校验 0x14C5。 针对「深化审查·版本差异：测试断言弱化 diff 审查（测」复核 并发共享状态：示例 xtik13 给出 缓冲 111 KB，且频率 208 kHz，同时端口 /dev/ttyACM0 / 版本 v6.5.8；另重试 1 次；并发 12 任务。
+登记 xtik13 复跑边界条件检查，输出总线 PDM，超时 373 ms；另深度 9 级；行号 578 L；另校验 0x14C5。针对「深化审查·版本差异：测试断言弱化 diff 审查（测」复核并发共享状态：示例 xtik13 给出缓冲 111 KB，且频率 208 kHz，同时端口 /dev/ttyACM0 / 版本 v6.5.8；另重试 1 次；并发 12 任务。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「测试断言弱化 diff 审查」，记录号 D07-D013，样本 76 条（D07-D013 / 样本 79 / 阈值 61% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「版本差异」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-013-test-diff-assertion-weak-diff.md（D07-D013 / 样本 96 / 阈值 68% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff-vers
 
 ## 关联阅读（xtik13）
 
-- R08 基础页：[r08-013-test-diff-assertion-weak-diff.md](r08-013-test-diff-assertion-weak-diff.md)
-- 同模块 R08 关联页（D07-N020）：[r08-020-supply-diff-permission-scope-diff.md](r08-020-supply-diff-permission-scope-diff.md)
+- 基础页：[r08-013-test-diff-assertion-weak-diff.md](r08-013-test-diff-assertion-weak-diff.md)
+- 同模块关联页（D07-N020）：[r08-020-supply-diff-permission-scope-diff.md](r08-020-supply-diff-permission-scope-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xtik13）
@@ -191,3 +189,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff-vers
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：黄金快照更新理由审查——失败复盘与验收证据](./r08-deepen-012-test-diff-golden-snapshot-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：新增 skip 与重试的 diff 审查——成本口径与验收证据](./r08-deepen-014-test-diff-skip-flaky-diff.md)

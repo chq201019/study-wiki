@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 外设/寄存器速查表：PPI/DPPIC 事件任务联动（nRF5340 SoC（QKAA） · R02-010）"
-description: "nRF5340 外设/寄存器速查表：PPI/DPPIC 事件任务联动；适用 nRF5340 SoC（QKAA） 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF5340 外设/寄存器速查表：PPI/DPPIC 事件任务联动（nRF5340 SoC（QKAA））"
+description: "nRF5340 外设/寄存器速查表：PPI/DPPIC 事件任务联动；适用 nRF5340 SoC（QKAA） 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf53"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf53"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 SoC（QKAA） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 外设/寄存器速查表：PPI/DPPIC 事件任务联动（nRF5340 SoC（QKAA） · R02-010）
+# nRF5340 外设/寄存器速查表：PPI/DPPIC 事件任务联动（nRF5340 SoC（QKAA））
 
-> **适用型号/版本**：nRF5340（代表：nRF5340 SoC（QKAA））｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-010
+> **适用型号/版本**：nRF5340（代表：nRF5340 SoC（QKAA））｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提（PPI/DPPIC 事件任务联动）**：调试时优先查明 GPIOTE0/1 CONFIG[n]（应用核） 的外设时钟/复位是否已使能；west --version 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **PPI/DPPIC 事件任务联动｜寄存器设定顺序（焦点 GPIOTE0/1 CONFIG[n]（应用核））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIOTE0/1 CONFIG[n]（应用核） 与 GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 校验写入生效。
 8. **PPI/DPPIC 事件任务联动 / 中断优先级与并发**：CLOCK_IRQn 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **典型寄存器误配与勘误 · PPI/DPPIC 事件任务联动**：禁止把其他系列寄存器/位域套用到 nRF5340；DPPIC 通道未使能导致事件不触发任务 是「PPI/DPPIC 事件任务联动」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
+9. **典型寄存器误配与勘误 · PPI/DPPIC 事件任务联动**：禁止把其他系列寄存器/位域套用到 nRF5340；DPPIC 通道未使能导致事件不触发任务是「PPI/DPPIC 事件任务联动」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（PPI/DPPIC 事件任务联动）**：使用 west build -b nrf5340dk/nrf5340/cpuapp -p、west build -b nrf5340dk/nrf5340/cpunet -p 或调试器读回 GPIOTE0/1 CONFIG[n]（应用核） 与外设状态寄存器；结合 P0.25–P0.29（TWIM/SPI/PWM 常用） 的实测波形/电平判断是设置异常还是电气异常。
-11. **PPI/DPPIC 事件任务联动｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT/OUTSET/OUTCLR/IN 等目标寄存器逐项测试。
+11. **PPI/DPPIC 事件任务联动｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT/OUTSET/OUTCLR/IN 等目标寄存器逐项测试。
 12. **PPI/DPPIC 事件任务联动 / 来源与边界说明**：核验日期 2026-12-16；参照 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK） 与 Nordic nRF5340 DK Hardware Guide（P0–P1 排针映射）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 SoC（QKAA） · R02-010
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 SoC（QKAA） · 
  * 主题: PPI/DPPIC 事件任务联动 | 焦点: GPIOTE0/1 CONFIG[n]（应用核） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -79,7 +77,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF5340 SoC（QKAA） 的「PPI/DPPIC 事件任务联动」查验清单查验 GPIOTE0/1 CONFIG[n]（应用核） 与 GPIO_PIN_CNF[n]（DIR/INPUT/PULL），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF5340 SoC（QKAA） 的「PPI/DPPIC 事件任务联动」查验清单查验 GPIOTE0/1 CONFIG[n]（应用核） 与 GPIO_PIN_CNF[n]（DIR/INPUT/PULL），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「PPI/DPPIC 事件任务联动」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-010）
+## 实作任务单
 
 - 任务 A（nRF5340 SoC（QKAA））：围绕「PPI/DPPIC 事件任务联动」在 GPIOTE0/1 CONFIG[n]（应用核） 上搭建最小测试，记录 `west --version` 的输出，并查验 `GPIOTE0/1 CONFIG[n]（应用核）` 的读回值。
-- 任务 B：以 GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 作交叉排查，对照 `DPPIC_CH[n].EEP/TEP` 与 `GPIOTE1_IRQn` 排查周期、触发沿与标志清除，记录 R02-010 实测波形。
+- 任务 B：以 GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 作交叉排查，对照 `DPPIC_CH[n].EEP/TEP` 与 `GPIOTE1_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「网络核镜像未烧录/未启动（ipc/network core 不通）」边界场景，按本篇定位步骤排查并用 `west build -b nrf5340dk/nrf5340/cpunet -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF5340 SoC（QKAA）｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-010｜核验人/日期：______。
+- 验收记录：型号 nRF5340 SoC（QKAA）｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-010 复核命令单 | nRF5340 | nRF5340 SoC（QKAA）
+#  复核命令单 | nRF5340 | nRF5340 SoC（QKAA）
 # 主题: PPI/DPPIC 事件任务联动 | 焦点: GPIOTE0/1 CONFIG[n]（应用核）
 nrfjprog --ids
 nrfjprog --recover --family NRF53
 nrfutil device list
 west build -t menuconfig
-echo 'verify R02-010 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-nrf53-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-nrf53-periph-001.md)
+
+---
+
+**上一篇**：[nRF5340 外设/寄存器速查表：RTC0/RTC1 低功耗定时寄存器（Nordic Thin](./r02-nrf53-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 引脚映射速查表：GPIO 输入输出与上下拉（nRF5340-DK](./r02-nrf53-pinout-001.md)

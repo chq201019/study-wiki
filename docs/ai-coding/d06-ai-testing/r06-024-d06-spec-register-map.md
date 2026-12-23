@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：寄存器映射 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：寄存器映射：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "register"]
+title: "规格驱动测试设计：寄存器映射的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：寄存器映射：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：寄存器映射 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：寄存器映射的从需求条目到可执行断言与追踪矩阵
 
-验收 hbra21：接口 UART，步长 60 KB，温度 28 °C，超时 475 ms。 对照 hbra21：阈值 62 %，频率 766 kHz，总线 GPIO，电流 449 mA，样本 74 份，功率 714 mW；主题 规格驱动测试设计：寄存器映射。 示例 hbra21：样本 96 份，电压 3.5 V，接口 UART，重试 2 轮。
+验收 hbra21：接口 UART，步长 60 KB，温度 28 °C，超时 475 ms。对照 hbra21：阈值 62 %，频率 766 kHz，总线 GPIO，电流 449 mA，样本 74 份，功率 714 mW；主题规格驱动测试设计：寄存器映射。示例 hbra21：样本 96 份，电压 3.5 V，接口 UART，重试 2 轮。
 
 ## 适用范围与核验口径（ihbmzf）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 hbra21：阈值 87 %，样本 97 条，校验 0xED1A，时钟 203 MHz。 示例 hbra21：掩码 0x85A9、重试 5 次、偏移 0x1686、步长 30 KB、校验 0xB386。 复核 hbra21：校验 0x3DE0，超时 90 ms，步长 3 B，时钟 85 MHz，频率 647 kHz，重试 2 轮。
+样例 hbra21：阈值 87 %，样本 97 条，校验 0xED1A，时钟 203 MHz。示例 hbra21：掩码 0x85A9、重试 5 次、偏移 0x1686、步长 30 KB、校验 0xB386。复核 hbra21：校验 0x3DE0，超时 90 ms，步长 3 B，时钟 85 MHz，频率 647 kHz，重试 2 轮。
 
 ## 核心要点（8 条）（ihbmzf）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k register_map` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-024） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-024） |
 
-口径 hbra21：步长 38 B，掩码 0x1026，频率 430 kHz，电压 3.0 V。 记录 hbra21：样本 90 组，偏移 0xE390，总线 CAN，时钟 84 MHz，掩码 0xC787，电流 482 mA。 跟踪 hbra21：功率 606 mW，超时 182 ms，阈值 61 %，接口 SPI。
+口径 hbra21：步长 38 B，掩码 0x1026，频率 430 kHz，电压 3.0 V。记录 hbra21：样本 90 组，偏移 0xE390，总线 CAN，时钟 84 MHz，掩码 0xC787，电流 482 mA。跟踪 hbra21：功率 606 mW，超时 182 ms，阈值 61 %，接口 SPI。
 
 ```gherkin
 # features/spec-register-map.feature（寄存器映射）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（ihbmzf）
 
-- **事实 1：** 记录 D06-new-024：寄存器映射 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q`（0x06CB / 33 ms / 3.3 V / SPI / E0187 / 核验日期：2026-12-17）（D06-new-024）
+- **事实 1：** 记录 D06-new-024：寄存器映射使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q`（0x06CB / 33 ms / 3.3 V / SPI / E0187 / 核验日期：2026-12-17）（D06-new-024）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「寄存器映射」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0462 / 46 ms / 3.4 V / PWM / E0190 / 核验日期：2026-12-17）（D06-new-024）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0A54 / 59 ms / 3.5 V / I2C / E0193 / 核验日期：2026-12-17）（D06-new-024）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0A16 / 72 ms / 1.8 V / I2C / E0196 / 核验日期：2026-12-17）（D06-new-024）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005081 / 56 MHz / 139 ms / 3.2 V / 69% / 193 KB / R06-D06 / E0389 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005081 / 56 MHz / 139 ms / 3.2 V / 69% / 193 KB / E0389 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ihbmzf）
 
-样例 hbra21：接口 DMA、总线 DMA、校验 0xED1A、电流 319 mA、偏移 0xA8C9、超时 139 ms。 验收 hbra21：功率 403 mW；掩码 0x1026；步长 21 B；电流 810 mA；时钟 98 MHz。 样例 hbra21：偏移 0x0D5A；阈值 65 %；步长 49 B；掩码 0xB0A9；命令 pytest --collect-only -q。
+样例 hbra21：接口 DMA、总线 DMA、校验 0xED1A、电流 319 mA、偏移 0xA8C9、超时 139 ms。验收 hbra21：功率 403 mW；掩码 0x1026；步长 21 B；电流 810 mA；时钟 98 MHz。样例 hbra21：偏移 0x0D5A；阈值 65 %；步长 49 B；掩码 0xB0A9；命令 pytest --collect-only -q。
 
-示例 hbra21：时钟 67 MHz；重试 2 轮；样本 90 组；掩码 0xB0A9；校验 0xB386。 跟踪 hbra21：校验 0x3DE0、电压 3.4 V、掩码 0x458F、样本 54 组。 跟踪 hbra21：步长 7 KB、接口 DMA、总线 I2C、电压 3.6 V、掩码 0xC787。
+示例 hbra21：时钟 67 MHz；重试 2 轮；样本 90 组；掩码 0xB0A9；校验 0xB386。跟踪 hbra21：校验 0x3DE0、电压 3.4 V、掩码 0x458F、样本 54 组。跟踪 hbra21：步长 7 KB、接口 DMA、总线 I2C、电压 3.6 V、掩码 0xC787。
 
-归档 hbra21：总线 UART，样本 110 份，步长 51 B，接口 PWM，频率 115 kHz，电压 2.4 V。 核对 hbra21：阈值 81 %，样本 91 组，接口 DMA，频率 776 kHz。 配置 hbra21：功率 151 mW、重试 1 轮、步长 63 B、总线 GPIO。 配置 hbra21：偏移 0x0D5A；步长 40 KB；总线 CAN；超时 289 ms；功率 321 mW。 核对 hbra21：总线 ADC；温度 20 °C；功率 567 mW；频率 409 kHz。
+归档 hbra21：总线 UART，样本 110 份，步长 51 B，接口 PWM，频率 115 kHz，电压 2.4 V。核对 hbra21：阈值 81 %，样本 91 组，接口 DMA，频率 776 kHz。配置 hbra21：功率 151 mW、重试 1 轮、步长 63 B、总线 GPIO。配置 hbra21：偏移 0x0D5A；步长 40 KB；总线 CAN；超时 289 ms；功率 321 mW。核对 hbra21：总线 ADC；温度 20 °C；功率 567 mW；频率 409 kHz。
 
 ## 关联阅读（ihbmzf）
 
-- R06 配套深化页：[r06-deepen-024-d06-spec-register-map.md](r06-deepen-024-d06-spec-register-map.md)
-- 同模块 R06 关联页（D06-new-067）：[r06-067-d06-mutation-call-delete.md](r06-067-d06-mutation-call-delete.md)
+- 配套深化页：[r06-deepen-024-d06-spec-register-map.md](r06-deepen-024-d06-spec-register-map.md)
+- 同模块关联页（D06-new-067）：[r06-067-d06-mutation-call-delete.md](r06-067-d06-mutation-call-delete.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yfw57：样本 22 条，阈值 95%，超时 371 ms，校验 0x09DE，SPI 总线 214 MHz，主题 规格驱动测试设计：寄存器映射，核验日期 2026-12-17。 记录 yfw57：样本 93 条，阈值 80%，超时 387 ms，校验 0x07E5，PWM 总线 60 MHz，主题 规格驱动测试设计：寄存器映射，核验日期 2026-12-17。
+记录 yfw57：样本 22 条，阈值 95%，超时 371 ms，校验 0x09DE，SPI 总线 214 MHz，主题规格驱动测试设计：寄存器映射，核验日期 2026-12-17。记录 yfw57：样本 93 条，阈值 80%，超时 387 ms，校验 0x07E5，PWM 总线 60 MHz，主题规格驱动测试设计：寄存器映射，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ihbmzf）
 
-跟踪 hbra21：电压 3.5 V、时钟 234 MHz、掩码 0x458F、温度 64 °C、超时 337 ms、样本 79 份。 示例 hbra21：频率 184 kHz，阈值 88 %，电压 2.8 V，步长 16 B。 对照 hbra21：阈值 78 %、电压 2.4 V、接口 DMA、样本 103 组。 基线 hbra21：步长 38 B、时钟 210 MHz、超时 111 ms、功率 355 mW、总线 ADC。 提醒 hbra21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：寄存器映射」记录不符以官方最新页面为准。 核对 hbra21：记录 D06-new-024 的主题为「规格驱动测试设计：寄存器映射」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+跟踪 hbra21：电压 3.5 V、时钟 234 MHz、掩码 0x458F、温度 64 °C、超时 337 ms、样本 79 份。示例 hbra21：频率 184 kHz，阈值 88 %，电压 2.8 V，步长 16 B。对照 hbra21：阈值 78 %、电压 2.4 V、接口 DMA、样本 103 组。基线 hbra21：步长 38 B、时钟 210 MHz、超时 111 ms、功率 355 mW、总线 ADC。提醒 hbra21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：寄存器映射」记录不符以官方最新页面为准。核对 hbra21：记录 D06-new-024 的主题为「规格驱动测试设计：寄存器映射」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计：接口契约的从需求条目到可执行断言与追踪矩阵](./r06-023-d06-spec-api-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：协议状态机的从需求条目到可执行断言与追踪矩阵](./r06-025-d06-spec-state-machine.md)

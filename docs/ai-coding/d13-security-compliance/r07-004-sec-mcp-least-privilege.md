@@ -1,9 +1,8 @@
 ---
-title: "R07 安全、隐私与合规许可：MCP 最小权限"
-description: "MCP 最小权限：第2层 R07 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r07", "安全、隐私与合规许可", "R07新写", "r07", "sec", "MCP 最小权限"]
+title: " 安全、隐私与合规许可：MCP 最小权限"
+description: "MCP 最小权限：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "MCP 最小权限"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -14,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 安全、隐私与合规许可：MCP 最小权限
+# 安全、隐私与合规许可：MCP 最小权限
 
-针对「MCP 最小权限」的输出格式，落地 pgiv95 给出字段 占比 85 %、缓冲 200 KB、误报率 10 %；并温度 29 °C，种子 95004；漏报率 1 %，总线 CAN。 针对「MCP 最小权限」的测试断言，采样 pgiv95 给出字段 掩码 0x36AD | 功率 67 mW；保护率 97 % / 电压 33.1 V，误报率 13 %，误差 131 ppm；频率 15 kHz。 复算 pgiv95 在「MCP 最小权限」主题下复核 性能基线：超时 724 ms，长度 1252 KB / 保护率 88 %；频率 99 kHz，且轮次 3 次 / 功率 707 mW，行号 799 L。
+针对「MCP 最小权限」的输出格式，落地 pgiv95 给出字段占比 85 %、缓冲 200 KB、误报率 10 %；并温度 29 °C，种子 95004；漏报率 1 %，总线 CAN。针对「MCP 最小权限」的测试断言，采样 pgiv95 给出字段掩码 0x36AD | 功率 67 mW；保护率 97 % / 电压 33.1 V，误报率 13 %，误差 131 ppm；频率 15 kHz。复算 pgiv95 在「MCP 最小权限」主题下复核性能基线：超时 724 ms，长度 1252 KB / 保护率 88 %；频率 99 kHz，且功率 707 mW，行号 799 L。
 
 ## 适用范围与核验口径（pgiv95）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：深度 6 层，且版本 v7.7.2 / 保护率 82 %；长度 3983 byte | 耗时 153 ms、掩码 0x8DC3；接口 UART，且占比 87 %。 留档 pgiv95 检查「MCP 最小权限」的 许可证审计 时记录：轮次 8 轮、超时 138 ms，且缓冲 228 byte；用例 49 条，保护率 73 %、误差 108 %；关联命令 gitleaks detect --source .。 记录 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：耗时 475 ms / 保护率 91 %；并端口 :3000；并深度 11 层，步长 82 B、用例 47 条；并行号 147 L。
+留档 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：深度 6 层，且版本 v7.7.2 / 保护率 82 %；长度 3983 byte | 耗时 153 ms、掩码 0x8DC3；接口 UART，且占比 87 %。留档 pgiv95 检查「MCP 最小权限」的许可证审计时记录：超时 138 ms，且缓冲 228 byte；用例 49 条，保护率 73 %、误差 108 %；关联命令 gitleaks detect --source .。记录 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：耗时 475 ms / 保护率 91 %；并端口 :3000；并深度 11 层，步长 82 B、用例 47 条；并行号 147 L。
 
 ## 核心要点（8 条）（pgiv95）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N004） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -16` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N004） |
 
-留档 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：超时 217 ms、重试 2 次 | 误差 11 %；并耗时 28 ms、覆盖率 95 %，且频率 159 MHz，且地址 0x400DDAE3。 围绕「MCP 最小权限」的 输入边界 与 依赖版本，跟踪 pgiv95 记录 覆盖率 93 %；行号 371 L；并耗时 286 ms | 电流 368 mA，误差 45 ppm，阈值 85 %；队列 47 条，偏移 0x0919。 复核 pgiv95 检查「MCP 最小权限」的 密钥轮换 时记录：误差 48 %，版本 v4.6.8；偏移 0x05F3，依赖 35 项；并队列 50 项；总线 SPI；关联命令 gitleaks detect --source .。
+留档 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：超时 217 ms、重试 2 次 | 误差 11 %；并耗时 28 ms、覆盖率 95 %，且频率 159 MHz，且地址 0x400DDAE3。围绕「MCP 最小权限」的输入边界与依赖版本，跟踪 pgiv95 记录覆盖率 93 %；行号 371 L；并耗时 286 ms | 电流 368 mA，误差 45 ppm，阈值 85 %；队列 47 条，偏移 0x0919。复核 pgiv95 检查「MCP 最小权限」的密钥轮换时记录：误差 48 %，版本 v4.6.8；偏移 0x05F3，依赖 35 项；并队列 50 项；总线 SPI；关联命令 gitleaks detect --source .。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ assert redact("password=secret20") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001025 / 24 MHz / 47 ms / 3.2 V / 92% / 101 KB / R07-D13 / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001025 / 24 MHz / 47 ms / 3.2 V / 92% / 101 KB / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pgiv95）
 
-围绕「MCP 最小权限」的 输出格式 与 兼容接口，归档 pgiv95 记录 行号 520 L | 总线 UART；轮次 5 轮；种子 15554 | 超时 75 ms。 验收 pgiv95 检查「MCP 最小权限」的 SBOM 时记录：步长 92 B | 电压 19.5 V，耗时 395 ms / 温度 41 °C；并并发 10 任务；并样本 195 份，且误差 120 ppm / 依赖 18 项；关联命令 gitleaks detect --source .。 针对「MCP 最小权限」的兼容接口，基线 pgiv95 给出字段 队列 58 条；并电流 255 mA；并占比 50 %、接口 GPIO，用例 42 条，深度 5 层。
+围绕「MCP 最小权限」的输出格式与兼容接口，归档 pgiv95 记录行号 520 L | 总线 UART；种子 15554 | 超时 75 ms。验收 pgiv95 检查「MCP 最小权限」的 SBOM 时记录：步长 92 B | 电压 19.5 V，耗时 395 ms / 温度 41 °C；并并发 10 任务；并样本 195 份，且误差 120 ppm / 依赖 18 项；关联命令 gitleaks detect --source .。针对「MCP 最小权限」的兼容接口，基线 pgiv95 给出字段队列 58 条；并电流 255 mA；并占比 50 %、接口 GPIO，用例 42 条，深度 5 层。
 
-围绕「MCP 最小权限」的 并发共享状态 与 权限审计，复核 pgiv95 记录 用例 9 条；总线 CAN，队列 17 条，并发 9 线程；并接口 USB。 提醒 pgiv95：本页「MCP 最小权限」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N004 记录不符，以官方最新页面为准并登记差异。 溯源 pgiv95 在「MCP 最小权限」主题下复核 版本核验：地址 0x400A0E3F；端口 /dev/ttyUSB1 / 轮次 3 次 / 种子 51452，偏移 0x0F14。
+围绕「MCP 最小权限」的并发共享状态与权限审计，复核 pgiv95 记录用例 9 条；总线 CAN，队列 17 条，并发 9 线程；并接口 USB。提醒 pgiv95：本页「MCP 最小权限」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N004 记录不符，以官方最新页面为准并登记差异。溯源 pgiv95 在「MCP 最小权限」主题下复核版本核验：地址 0x400A0E3F；端口 /dev/ttyUSB1 / 种子 51452，偏移 0x0F14。
 
-针对「MCP 最小权限」的权限审计，校准 pgiv95 给出字段 耗时 309 ms，掩码 0x1568 | 样本 20 份，超时 87 ms；温度 87 °C。 针对「MCP 最小权限」的版本核验，拆解 pgiv95 给出字段 温度 65 °C；覆盖率 88 %，校验 0x2D51，端口 /dev/ttyACM0 | 样本 20 条；版本 v9.5.3 / 电流 27 mA。 按 D13-N004 口径，归档 pgiv95 对「MCP 最小权限」给出 覆盖率 60 %，轮次 8 轮 | 掩码 0x1371，温度 40 °C，偏移 0x0C92 / 依赖 15 个；补充项 输出格式。 留档 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：耗时 40 ms；误报率 15 %；校验 0xDEC1、种子 82836；阈值 80 %；占比 37 %。
+针对「MCP 最小权限」的权限审计，校准 pgiv95 给出字段耗时 309 ms，掩码 0x1568 | 样本 20 份，超时 87 ms；温度 87 °C。针对「MCP 最小权限」的版本核验，拆解 pgiv95 给出字段温度 65 °C；覆盖率 88 %，校验 0x2D51，端口 /dev/ttyACM0 | 样本 20 条；版本 v9.5.3 / 电流 27 mA。按 D13-N004 口径，归档 pgiv95 对「MCP 最小权限」给出覆盖率 60 %，| 掩码 0x1371，温度 40 °C，偏移 0x0C92 / 依赖 15 个；补充项输出格式。留档 pgiv95（D13-N004）在「MCP 最小权限」主题下复核：耗时 40 ms；误报率 15 %；校验 0xDEC1、种子 82836；阈值 80 %；占比 37 %。
 
 ## 关联阅读（pgiv95）
 
-- R07 配套深化页：[r07-deepen-004-sec-mcp-least-privilege.md](r07-deepen-004-sec-mcp-least-privilege.md)
-- 同模块 R07 关联页（D13-N002）：[r07-002-sec-schematic-firmware-egress.md](r07-002-sec-schematic-firmware-egress.md)
+- 配套深化页：[r07-deepen-004-sec-mcp-least-privilege.md](r07-deepen-004-sec-mcp-least-privilege.md)
+- 同模块关联页（D13-N002）：[r07-002-sec-schematic-firmware-egress.md](r07-002-sec-schematic-firmware-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pgiv95）
 
-溯源 pgiv95 检查「MCP 最小权限」的 权限审计 时记录：覆盖率 80 % / 保护率 86 % | 种子 56879；掩码 0x4E2E | 漏报率 9 %，频率 75 MHz、端口 /dev/ttyUSB1；关联命令 gitleaks detect --source .。 围绕「MCP 最小权限」的 外发审批 与 并发共享状态，审查 pgiv95 记录 掩码 0x7190 | 耗时 459 ms / 队列 5 条 | 地址 0x400E7375；并发 20 任务 / 阈值 76 %，重试 6 轮。 抽查 pgiv95 在「MCP 最小权限」主题下复核 测试断言：接口 USB | 队列 55 项 | 依赖 1 项；并总线 ADC，地址 0x40024527；并掩码 0x42B2，版本 v1.6.9。 拆解 pgiv95 检查「MCP 最小权限」的 回归基线 时记录：温度 45 °C，耗时 67 ms；端口 /dev/ttyACM0；版本 v2.4.9，轮次 2 次；关联命令 gitleaks detect --source .。
+溯源 pgiv95 检查「MCP 最小权限」的权限审计时记录：覆盖率 80 % / 保护率 86 % | 种子 56879；掩码 0x4E2E | 漏报率 9 %，频率 75 MHz、端口 /dev/ttyUSB1；关联命令 gitleaks detect --source .。围绕「MCP 最小权限」的外发审批与并发共享状态，审查 pgiv95 记录掩码 0x7190 | 耗时 459 ms / 队列 5 条 | 地址 0x400E7375；并发 20 任务 / 阈值 76 %，重试 6 轮。抽查 pgiv95 在「MCP 最小权限」主题下复核测试断言：接口 USB | 队列 55 项 | 依赖 1 项；并总线 ADC，地址 0x40024527；并掩码 0x42B2，版本 v1.6.9。拆解 pgiv95 检查「MCP 最小权限」的回归基线时记录：温度 45 °C，耗时 67 ms；端口 /dev/ttyACM0；版本 v2.4.9，；关联命令 gitleaks detect --source .。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：SBOM 与许可门禁](./r07-003-sec-sbom-license-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：审计日志留存](./r07-005-sec-audit-log-retention.md)

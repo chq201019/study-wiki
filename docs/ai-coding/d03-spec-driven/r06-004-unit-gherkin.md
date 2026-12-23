@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：单元测试策略 的Given-When-Then 验收"
-description: "单元测试策略 · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "unit", "gherkin"]
+title: "规格驱动：单元测试策略的Given-When-Then 验收"
+description: "单元测试策略 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：单元测试策略 的Given-When-Then 验收
+# 规格驱动：单元测试策略的Given-When-Then 验收
 
-基线 tbiy56：频率 286 kHz，电压 2.4 V，样本 55 份，校验 0x23E1。 示例 tbiy56：校验 0x23EF、步长 11 B、功率 429 mW、接口 SPI、阈值 92 %；主题 单元测试策略 · Given-When-Then 验收。 复核 tbiy56：重试 1 次；频率 719 kHz；温度 81 °C；样本 63 条；偏移 0xE084。
+基线 tbiy56：频率 286 kHz，电压 2.4 V，样本 55 份，校验 0x23E1。示例 tbiy56：校验 0x23EF、步长 11 B、功率 429 mW、接口 SPI、阈值 92 %；主题单元测试策略 · Given-When-Then 验收。复核 tbiy56：重试 1 次；频率 719 kHz；温度 81 °C；样本 63 条；偏移 0xE084。
 
 ## 适用范围与核验口径（jdswon）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 tbiy56：电流 391 mA，偏移 0x242A，样本 99 条，掩码 0x1D45，阈值 81 %，校验 0x9B31。 样例 tbiy56：阈值 89 %；校验 0x5A15；总线 GPIO；频率 438 kHz；掩码 0xEAE7；电压 2.1 V。 归档 tbiy56：电流 316 mA；电压 2.8 V；接口 I2C；重试 6 次；偏移 0xE084；温度 87 °C。
+对照 tbiy56：电流 391 mA，偏移 0x242A，样本 99 条，掩码 0x1D45，阈值 81 %，校验 0x9B31。样例 tbiy56：阈值 89 %；校验 0x5A15；总线 GPIO；频率 438 kHz；掩码 0xEAE7；电压 2.1 V。归档 tbiy56：电流 316 mA；电压 2.8 V；接口 I2C；重试 6 次；偏移 0xE084；温度 87 °C。
 
 ## 核心要点（8 条）（jdswon）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-004） |
 | `pytest -q -k unit_gherkin --junitxml=reports/unit-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-004） |
 
-口径 tbiy56：阈值 93 %，偏移 0x242A，重试 4 轮，电压 1.9 V，温度 49 °C，步长 43 B。 核对 tbiy56：重试 2 轮；偏移 0x242A；步长 60 KB；接口 ADC；超时 355 ms。 对照 tbiy56：接口 UART，样本 15 份，校验 0x32F8，掩码 0x1D45，时钟 35 MHz。
+口径 tbiy56：阈值 93 %，偏移 0x242A，重试 4 轮，电压 1.9 V，温度 49 °C，步长 43 B。核对 tbiy56：重试 2 轮；偏移 0x242A；步长 60 KB；接口 ADC；超时 355 ms。对照 tbiy56：接口 UART，样本 15 份，校验 0x32F8，掩码 0x1D45，时钟 35 MHz。
 
 ```markdown
 # features/unit-gherkin.feature
@@ -140,27 +139,31 @@ def test_acceptance_unit_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D04E / 120 MHz / 88 ms / 3.2 V / 84% / 142 KB / R06-D03 / E01069 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D04E / 120 MHz / 88 ms / 3.2 V / 84% / 142 KB / E01069 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jdswon）
 
-示例 tbiy56：偏移 0xD360、阈值 85 %、总线 DMA、温度 20 °C、时钟 192 MHz、频率 355 kHz。 跟踪 tbiy56：接口 GPIO，功率 470 mW，电流 793 mA，电压 1.9 V，步长 8 KB。 示例 tbiy56：总线 PWM；超时 372 ms；偏移 0x6D39；阈值 59 %；校验 0x6EAF；命令 pytest --collect-only -q。
+示例 tbiy56：偏移 0xD360、阈值 85 %、总线 DMA、温度 20 °C、时钟 192 MHz、频率 355 kHz。跟踪 tbiy56：接口 GPIO，功率 470 mW，电流 793 mA，电压 1.9 V，步长 8 KB。示例 tbiy56：总线 PWM；超时 372 ms；偏移 0x6D39；阈值 59 %；校验 0x6EAF；命令 pytest --collect-only -q。
 
-口径 tbiy56：功率 228 mW；温度 63 °C；阈值 73 %；总线 ADC。 验收 tbiy56：阈值 80 %、校验 0x5A15、接口 CAN、重试 4 次。 跟踪 tbiy56：电压 2.6 V；温度 84 °C；重试 5 次；掩码 0x1D45；超时 184 ms。
+口径 tbiy56：功率 228 mW；温度 63 °C；阈值 73 %；总线 ADC。验收 tbiy56：阈值 80 %、校验 0x5A15、接口 CAN、重试 4 次。跟踪 tbiy56：电压 2.6 V；温度 84 °C；重试 5 次；掩码 0x1D45；超时 184 ms。
 
-复核 tbiy56：校验 0x23EF；时钟 85 MHz；频率 232 kHz；偏移 0xF0BF；功率 515 mW。 示例 tbiy56：电流 823 mA，接口 CAN，掩码 0xBED2，步长 12 KB，电压 2.0 V，样本 61 份。 归档 tbiy56：重试 7 次；校验 0x5A15；接口 PWM；功率 801 mW；时钟 186 MHz；阈值 60 %。 示例 tbiy56：阈值 83 %，频率 256 kHz，功率 169 mW，温度 20 °C。 对照 tbiy56：掩码 0x24EE、超时 334 ms、步长 23 B、时钟 163 MHz、样本 107 组。
+复核 tbiy56：校验 0x23EF；时钟 85 MHz；频率 232 kHz；偏移 0xF0BF；功率 515 mW。示例 tbiy56：电流 823 mA，接口 CAN，掩码 0xBED2，步长 12 KB，电压 2.0 V，样本 61 份。归档 tbiy56：重试 7 次；校验 0x5A15；接口 PWM；功率 801 mW；时钟 186 MHz；阈值 60 %。示例 tbiy56：阈值 83 %，频率 256 kHz，功率 169 mW，温度 20 °C。对照 tbiy56：掩码 0x24EE、超时 334 ms、步长 23 B、时钟 163 MHz、样本 107 组。
 
 ## 关联阅读（jdswon）
 
-- R06 配套深化页：[r06-deepen-004-unit-gherkin.md](r06-deepen-004-unit-gherkin.md)
-- 同模块 R06 关联页（D03-new-009）：[r06-009-integration-gherkin.md](r06-009-integration-gherkin.md)
+- 配套深化页：[r06-deepen-004-unit-gherkin.md](r06-deepen-004-unit-gherkin.md)
+- 同模块关联页（D03-new-009）：[r06-009-integration-gherkin.md](r06-009-integration-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jdswon）
 
-示例 tbiy56：步长 9 KB，校验 0x5A15，阈值 61 %，偏移 0xF0BF，频率 367 kHz，掩码 0x0918。 示例 tbiy56：掩码 0x24EE；电压 2.6 V；步长 11 KB；频率 616 kHz；样本 24 份。 验收 tbiy56：掩码 0x24EE，温度 16 °C，偏移 0x6D39，总线 ADC，频率 579 kHz。 配置 tbiy56：校验 0x23EF、样本 105 份、时钟 221 MHz、温度 34 °C、电流 815 mA。 提醒 tbiy56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 tbiy56：记录 D03-new-004 的主题为「单元测试策略 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 tbiy56：步长 9 KB，校验 0x5A15，阈值 61 %，偏移 0xF0BF，频率 367 kHz，掩码 0x0918。示例 tbiy56：掩码 0x24EE；电压 2.6 V；步长 11 KB；频率 616 kHz；样本 24 份。验收 tbiy56：掩码 0x24EE，温度 16 °C，偏移 0x6D39，总线 ADC，频率 579 kHz。配置 tbiy56：校验 0x23EF、样本 105 份、时钟 221 MHz、温度 34 °C、电流 815 mA。提醒 tbiy56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · Given-When-Then 验收」记录不符以官方最新页面为准。核对 tbiy56：记录 D03-new-004 的主题为「单元测试策略 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的接口契约](./r06-003-unit-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的测试计划与追踪](./r06-005-unit-test-plan.md)

@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：寄存器访问与 volatile"
-description: "寄存器访问与 volatile：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "register"]
+description: "寄存器访问与 volatile：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：寄存器访问与 volatile
 
-基线 htzj82：接口 DMA，功率 487 mW，总线 I2C，时钟 22 MHz。 基线 htzj82：重试 8 轮、时钟 104 MHz、总线 ADC、温度 66 °C、偏移 0xC5F0、样本 12 份；主题 寄存器访问与 volatile。 示例 htzj82：电压 3.3 V，接口 PWM，重试 4 次，总线 DMA，电流 48 mA。
+基线 htzj82：接口 DMA，功率 487 mW，总线 I2C，时钟 22 MHz。基线 htzj82：重试 8 轮、时钟 104 MHz、总线 ADC、温度 66 °C、偏移 0xC5F0、样本 12 份；主题寄存器访问与 volatile。示例 htzj82：电压 3.3 V，接口 PWM，重试 4 次，总线 DMA，电流 48 mA。
 
 ## 适用范围与核验口径（gqwsue）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 htzj82：掩码 0x6D6C，电压 3.5 V，电流 138 mA，接口 ADC，步长 54 B。 样例 htzj82：偏移 0x191A，校验 0x116E，电压 2.0 V，样本 92 组。 基线 htzj82：时钟 128 MHz、电压 2.6 V、掩码 0xC24C、校验 0x503A、重试 6 轮。
+对照 htzj82：掩码 0x6D6C，电压 3.5 V，电流 138 mA，接口 ADC，步长 54 B。样例 htzj82：偏移 0x191A，校验 0x116E，电压 2.0 V，样本 92 组。基线 htzj82：时钟 128 MHz、电压 2.6 V、掩码 0xC24C、校验 0x503A、重试 6 轮。
 
 ## 核心要点（8 条）（gqwsue）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-017） |
 | `git diff --unified=0 -- src/ \| head -125` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-017） |
 
-基线 htzj82：超时 553 ms；重试 3 轮；总线 PWM；频率 704 kHz。 核对 htzj82：阈值 93 %；重试 3 轮；样本 17 份；电流 735 mA；时钟 185 MHz；接口 SPI。 验收 htzj82：接口 PWM，功率 827 mW，温度 51 °C，电流 182 mA。
+基线 htzj82：超时 553 ms；重试 3 轮；总线 PWM；频率 704 kHz。核对 htzj82：阈值 93 %；重试 3 轮；样本 17 份；电流 735 mA；时钟 185 MHz；接口 SPI。验收 htzj82：接口 PWM，功率 827 mW，温度 51 °C，电流 182 mA。
 
 ```python
 # 主题：寄存器访问与 volatile（D07-new-017）
@@ -139,27 +138,31 @@ def test_review_register_access(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007029 / 72 MHz / 51 ms / 3.4 V / 65% / 105 KB / R06-D07 / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007029 / 72 MHz / 51 ms / 3.4 V / 65% / 105 KB / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gqwsue）
 
-示例 htzj82：阈值 94 %，时钟 31 MHz，电压 3.6 V，重试 6 次，总线 DMA。 示例 htzj82：步长 26 B；偏移 0xBEC6；温度 90 °C；功率 336 mW；重试 1 轮；掩码 0x84EB。 配置 htzj82：电流 900 mA；掩码 0x0C46；重试 5 次；电压 2.4 V；功率 846 mW；命令 git diff --unified=0。
+示例 htzj82：阈值 94 %，时钟 31 MHz，电压 3.6 V，重试 6 次，总线 DMA。示例 htzj82：步长 26 B；偏移 0xBEC6；温度 90 °C；功率 336 mW；重试 1 轮；掩码 0x84EB。配置 htzj82：电流 900 mA；掩码 0x0C46；重试 5 次；电压 2.4 V；功率 846 mW；命令 git diff --unified=0。
 
-基线 htzj82：功率 280 mW，时钟 117 MHz，总线 UART，接口 GPIO，温度 69 °C，样本 42 份。 归档 htzj82：接口 UART；步长 2 KB；阈值 73 %；时钟 188 MHz。 跟踪 htzj82：时钟 230 MHz、总线 UART、超时 310 ms、偏移 0x8EEA、频率 778 kHz。
+基线 htzj82：功率 280 mW，时钟 117 MHz，总线 UART，接口 GPIO，温度 69 °C，样本 42 份。归档 htzj82：接口 UART；步长 2 KB；阈值 73 %；时钟 188 MHz。跟踪 htzj82：时钟 230 MHz、总线 UART、超时 310 ms、偏移 0x8EEA、频率 778 kHz。
 
-记录 htzj82：时钟 139 MHz、校验 0x116E、温度 55 °C、接口 ADC、样本 113 条、超时 222 ms。 对照 htzj82：超时 43 ms，掩码 0x0C46，电压 2.0 V，校验 0x503A。 跟踪 htzj82：阈值 77 %、功率 681 mW、时钟 8 MHz、电压 2.7 V。 口径 htzj82：总线 CAN；样本 99 份；温度 55 °C；时钟 110 MHz；超时 205 ms。 示例 htzj82：电流 148 mA，总线 SPI，电压 3.2 V，校验 0x503A，温度 16 °C。
+记录 htzj82：时钟 139 MHz、校验 0x116E、温度 55 °C、接口 ADC、样本 113 条、超时 222 ms。对照 htzj82：超时 43 ms，掩码 0x0C46，电压 2.0 V，校验 0x503A。跟踪 htzj82：阈值 77 %、功率 681 mW、时钟 8 MHz、电压 2.7 V。口径 htzj82：总线 CAN；样本 99 份；温度 55 °C；时钟 110 MHz；超时 205 ms。示例 htzj82：电流 148 mA，总线 SPI，电压 3.2 V，校验 0x503A，温度 16 °C。
 
 ## 关联阅读（gqwsue）
 
-- R06 配套深化页：[r06-deepen-017-register-access.md](r06-deepen-017-register-access.md)
-- 同模块 R06 关联页（D07-new-001）：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
+- 配套深化页：[r06-deepen-017-register-access.md](r06-deepen-017-register-access.md)
+- 同模块关联页（D07-new-001）：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gqwsue）
 
-样例 htzj82：总线 ADC，超时 356 ms，温度 52 °C，阈值 81 %，样本 47 条，电压 3.0 V。 配置 htzj82：电压 2.0 V；电流 719 mA；温度 65 °C；步长 39 KB；接口 UART。 跟踪 htzj82：超时 464 ms；频率 527 kHz；掩码 0xC24C；重试 8 轮；时钟 121 MHz。 示例 htzj82：样本 78 条，频率 591 kHz，超时 230 ms，电压 2.9 V，温度 31 °C，步长 2 B。 提醒 htzj82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器访问与 volatile」记录不符以官方最新页面为准。 核对 htzj82：记录 D07-new-017 的主题为「寄存器访问与 volatile」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 htzj82：总线 ADC，超时 356 ms，温度 52 °C，阈值 81 %，样本 47 条，电压 3.0 V。配置 htzj82：电压 2.0 V；电流 719 mA；温度 65 °C；步长 39 KB；接口 UART。跟踪 htzj82：超时 464 ms；频率 527 kHz；掩码 0xC24C；重试 8 轮；时钟 121 MHz。示例 htzj82：样本 78 条，频率 591 kHz，超时 230 ms，电压 2.9 V，温度 31 °C，步长 2 B。提醒 htzj82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器访问与 volatile」记录不符以官方最新页面为准。核对 htzj82：记录 D07-new-017 的主题为「寄存器访问与 volatile」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：C 与 ESP-IDF 内存生命周期](./r06-016-c-idf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：中断上下文安全](./r06-018-interrupt-safety.md)

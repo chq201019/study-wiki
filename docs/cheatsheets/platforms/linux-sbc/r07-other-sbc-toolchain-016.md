@@ -1,6 +1,6 @@
 ---
-title: "Orange Pi/NanoPi 工具链命令速查表：配置版本迁移（NanoPi NEO3/R6S · R07-016）"
-description: "Orange Pi/NanoPi 工具链命令速查表：配置版本迁移；适用 NanoPi NEO3/R6S 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "Orange Pi/NanoPi 工具链命令速查表：配置版本迁移（NanoPi NEO3/R6S）"
+description: "Orange Pi/NanoPi 工具链命令速查表：配置版本迁移；适用 NanoPi NEO3/R6S 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,7 +8,6 @@ tags:
   - "series/other-sbc"
   - "topic/eeprom"
   - "eeprom"
-  - "round/r07"
   - "flash"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "other-sbc"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "Orange Pi/NanoPi / NanoPi NEO3/R6S / Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）"
@@ -28,52 +26,52 @@ sources:
   - "AT24C256 Datasheet（外置 EEPROM 参考）"
 ---
 
-# Orange Pi/NanoPi 工具链命令速查表：配置版本迁移（NanoPi NEO3/R6S · R07-016）
+# Orange Pi/NanoPi 工具链命令速查表：配置版本迁移（NanoPi NEO3/R6S）
 
-> **适用型号/版本**：Orange Pi/NanoPi（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-016 ｜ **本页**：R07-016-other-sbc-toolchain-eeprom
+> **适用型号/版本**：Orange Pi/NanoPi（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：NanoPi NEO3/R6S（本页 R07-016-other-sbc-toolchain-eeprom）
-- 芯片/内核：ARM64 四核（按板型 SoC）（本页 R07-016-other-sbc-toolchain-eeprom）
-- 存储与 SDK：1–4 GB（按板型）；Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本页 R07-016-other-sbc-toolchain-eeprom）
-- 文档版本：板卡官方用户手册与设备树（2026-12 核验）（本页 R07-016-other-sbc-toolchain-eeprom）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：配置版本迁移（本页 R07-016-other-sbc-toolchain-eeprom）
-- 能力口径：无片内 EEPROM；配置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）（本页 R07-016-other-sbc-toolchain-eeprom）
-- 表型/平台组：工具链命令（linux-sbc / other-sbc）（本页 R07-016-other-sbc-toolchain-eeprom）
-- 核验日期：2026-12-17（本页 R07-016-other-sbc-toolchain-eeprom）
-- 本页编号：R07-016-other-sbc-toolchain-eeprom
+- 适用型号：NanoPi NEO3/R6S（本页）
+- 芯片/内核：ARM64 四核（按板型 SoC）（本页）
+- 存储与 SDK：1–4 GB（按板型）；Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本页）
+- 文档版本：板卡官方用户手册与设备树（2026-12 核验）（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：配置版本迁移（本页）
+- 能力口径：无片内 EEPROM；配置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）（本页）
+- 表型/平台组：工具链命令（linux-sbc / other-sbc）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「设置版本迁移」，本表聚焦 Orange Pi/NanoPi 的 EEPROM/NVS 设置存储：无片内 EEPROM；设置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）；适用 NanoPi NEO3/R6S 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本表 R07-016-other-sbc-toolchain-eeprom）。
-2. Orange Pi/NanoPi（NanoPi NEO3/R6S）存储画像：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本表 R07-016-other-sbc-toolchain-eeprom）。
-3. Flash 要点：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；擦写前核实解锁/写保护与页扇区对齐，关注 eMMC 初始化失败（供电/信号完整性）（本篇 R07-016-other-sbc-toolchain-eeprom）。
-4. EEPROM/设定区要点：无片内 EEPROM；设定存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）；复核写周期、地址与双备份 CRC，防止 写保护 WP 引脚拉高导致写入无效（本篇 R07-016-other-sbc-toolchain-eeprom） 复现向量：偏移 0x0A5000，长度 0x2000，标签 5945E6。（本页 R07-016-other-sbc-toolchain-eeprom）。
-5. OTA/升级要点：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-016-other-sbc-toolchain-eeprom）。
-6. 分区表/布局要点：MBR/GPT：boot FAT、rootfs ext4、userdata；fstab 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表 R07-016-other-sbc-toolchain-eeprom）。
-7. 文件系统要点：ext4 root + FAT32 boot；fstab 用 PARTUUID；重点复验挂载、fsync+rename 原子替换与掉电恢复（本表 R07-016-other-sbc-toolchain-eeprom） 复现向量：校验 CRC16 0x10E4，模式字 0xBCA4826B。（本页 R07-016-other-sbc-toolchain-eeprom）。
-8. 寄存器/控制器焦点：sysfs eeprom 节点 与 I2C 控制器 /dev/i2c-N；配合 dd if=/sys/bus/i2c/devices/1-0050/eeprom bs=1 count=32 完成初始化与读回校验（本篇 R07-016-other-sbc-toolchain-eeprom） 复现向量：配置地址 0x45FF，重试 1 次。（本页 R07-016-other-sbc-toolchain-eeprom）。
-9. 命令/API 入口：`dd if=/sys/bus/i2c/devices/1-0050/eeprom bs=1 count=32` 配合 `i2cdetect -y 1`；记下 SDK 版本、参数与返回状态，便于复现「设定版本迁移」（本篇 R07-016-other-sbc-toolchain-eeprom）。
-10. 错误码与边界：写保护 WP 引脚拉高导致写入无效、i2c i2c-1: sendbytes: NAK bailout；优先比对 EEPROM 内核驱动 at24/eeprom 与供电/接线，再按日志定位（本篇 R07-016-other-sbc-toolchain-eeprom） 复现向量：超时 1813 ms，块大小 1024 B，标签 5945E6。（本页 R07-016-other-sbc-toolchain-eeprom）。
-11. 接线/引脚约束：eMMC（按板型，8-bit）；模块示例 USB-TTL 调试串口；注意 3.3V/5V 电平、上拉与共地（本篇 R07-016-other-sbc-toolchain-eeprom）。
-12. 验收：在 NanoPi NEO3/R6S 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 板卡官方用户手册与设备树（2026-12 核验） 版本、校验和与串口/逻辑分析仪证据（本篇 R07-016-other-sbc-toolchain-eeprom）。
+1. 围绕「设置版本迁移」，本表聚焦 Orange Pi/NanoPi 的 EEPROM/NVS 设置存储：无片内 EEPROM；设置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）；适用 NanoPi NEO3/R6S 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本表）。
+2. Orange Pi/NanoPi（NanoPi NEO3/R6S）存储画像：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本表）。
+3. Flash 要点：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；擦写前核实解锁/写保护与页扇区对齐，关注 eMMC 初始化失败（供电/信号完整性）（本篇）。
+4. EEPROM/设定区要点：无片内 EEPROM；设定存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）；复核写周期、地址与双备份 CRC，防止写保护 WP 引脚拉高导致写入无效（本篇） 复现向量：偏移 0x0A5000，长度 0x2000，标签 5945E6。（本页）。
+5. OTA/升级要点：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：MBR/GPT：boot FAT、rootfs ext4、userdata；fstab 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表）。
+7. 文件系统要点：ext4 root + FAT32 boot；fstab 用 PARTUUID；重点复验挂载、fsync+rename 原子替换与掉电恢复（本表） 复现向量：校验 CRC16 0x10E4，模式字 0xBCA4826B。（本页）。
+8. 寄存器/控制器焦点：sysfs eeprom 节点与 I2C 控制器 /dev/i2c-N；配合 dd if=/sys/bus/i2c/devices/1-0050/eeprom bs=1 count=32 完成初始化与读回校验（本篇） 复现向量：配置地址 0x45FF，重试 1 次。（本页）。
+9. 命令/API 入口：`dd if=/sys/bus/i2c/devices/1-0050/eeprom bs=1 count=32` 配合 `i2cdetect -y 1`；记下 SDK 版本、参数与返回状态，便于复现「设定版本迁移」（本篇）。
+10. 错误码与边界：写保护 WP 引脚拉高导致写入无效、i2c i2c-1: sendbytes: NAK bailout；优先比对 EEPROM 内核驱动 at24/eeprom 与供电/接线，再按日志定位（本篇） 复现向量：超时 1813 ms，块大小 1024 B，标签 5945E6。（本页）。
+11. 接线/引脚约束：eMMC（按板型，8-bit）；模块示例 USB-TTL 调试串口；注意 3.3V/5V 电平、上拉与共地（本篇）。
+12. 验收：在 NanoPi NEO3/R6S 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存板卡官方用户手册与设备树（2026-12 核验） 版本、校验和与串口/逻辑分析仪证据（本篇）。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/工具链版本 | 预期输出/验证 |
 | --- | --- | --- | --- |
-| 版本/环境检查（配置版本迁移） | `i2cdetect -y 1` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | R07-016 焦点 eMMC（按板型，8-bit）；核验日期 2026-12-17；先读 help/manual |
-| 分区表/布局生成（配置版本迁移） | `dmesg -T --level=err,warn` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | R07-016 焦点 USB OTG（FEL/Maskrom 按 SoC）；核验日期 2026-12-17；先读 help/manual |
-| Flash 擦写/烧录（配置版本迁移） | `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | R07-016 焦点 调试串口 UART0（3.3V）；核验日期 2026-12-17；先读 help/manual |
-| 升级/回滚验证（配置版本迁移） | `i2cdetect -y 1` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | R07-016 焦点 3.3V 排针（外接 EEPROM/Flash，4.7k 上拉）；核验日期 2026-12-17；先读 help/manual |
-| 文件系统/挂载验证（配置版本迁移） | `dmesg -T --level=err,warn` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | R07-016 焦点 microSD 卡槽（SDIO）；核验日期 2026-12-17；先读 help/manual |
+| 版本/环境检查（配置版本迁移） | `i2cdetect -y 1` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 焦点 eMMC（按板型，8-bit）；核验日期 2026-12-17；先读 help/manual |
+| 分区表/布局生成（配置版本迁移） | `dmesg -T --level=err,warn` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 焦点 USB OTG（FEL/Maskrom 按 SoC）；核验日期 2026-12-17；先读 help/manual |
+| Flash 擦写/烧录（配置版本迁移） | `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 焦点调试串口 UART0（3.3V）；核验日期 2026-12-17；先读 help/manual |
+| 升级/回滚验证（配置版本迁移） | `i2cdetect -y 1` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 焦点 3.3V 排针（外接 EEPROM/Flash，4.7k 上拉）；核验日期 2026-12-17；先读 help/manual |
+| 文件系统/挂载验证（配置版本迁移） | `dmesg -T --level=err,warn` | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 焦点 microSD 卡槽（SDIO）；核验日期 2026-12-17；先读 help/manual |
 
 ## 命令 / 代码片段
 
 ```bash
 #!/bin/sh
-# R07-016 | Orange Pi/NanoPi | 配置版本迁移
+#  | Orange Pi/NanoPi | 配置版本迁移
 set -eu
 i2cdetect -y 1
 dmesg -T --level=err,warn
@@ -83,60 +81,60 @@ xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom
 
 ## 使用与核验建议
 
-处理 Orange Pi/NanoPi（NanoPi NEO3/R6S）的「设定版本迁移」时，把 USB OTG（FEL/Maskrom 按 SoC） 作为入口、i2cdetect -y 1 作为交叉核对项，按对照表与命令片段做最小存储联调（本表 R07-016-other-sbc-toolchain-eeprom）。 迁移到同系列相邻型号或其他平台前，首先比对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R07-016 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号 R07-016-other-sbc-toolchain-eeprom）。
+处理 Orange Pi/NanoPi（NanoPi NEO3/R6S）的「设定版本迁移」时，把 USB OTG（FEL/Maskrom 按 SoC） 作为入口、i2cdetect -y 1 作为交叉核对项，按对照表与命令片段做最小存储联调（本表）。迁移到同系列相邻型号或其他平台前，首先比对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 写保护 WP 引脚拉高导致写入无效（本表 R07-016-other-sbc-toolchain-eeprom 观察项）
-- i2c i2c-1: sendbytes: NAK bailout（本篇 R07-016-other-sbc-toolchain-eeprom 观察项）
-- EEPROM 地址冲突（0x50 被其他从机占用）（本篇 R07-016-other-sbc-toolchain-eeprom 观察项）
-- 复现边界：R07-016 的结论以 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并留存差异（本篇 R07-016-other-sbc-toolchain-eeprom）
-- 版本边界：R07-016-other-sbc-toolchain-eeprom 以 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇 R07-016-other-sbc-toolchain-eeprom）
+- 写保护 WP 引脚拉高导致写入无效（本表观察项）
+- i2c i2c-1: sendbytes: NAK bailout（本篇观察项）
+- EEPROM 地址冲突（0x50 被其他从机占用）（本篇观察项）
+- 复现边界：的结论以 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并留存差异（本篇）
+- 版本边界：以 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-016-other-sbc-toolchain-eeprom 迁移前先核对「配置版本迁移」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 USB OTG（FEL/Maskrom 按 SoC） 与 i2cdetect -y 1），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「配置版本迁移」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 USB OTG（FEL/Maskrom 按 SoC） 与 i2cdetect -y 1），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-016）
+## 存储实作任务单
 
-- 任务 A（NanoPi NEO3/R6S）：围绕「设定版本迁移」在 USB OTG（FEL/Maskrom 按 SoC） 上搭建最小复验，记下 `i2cdetect -y 1` 的输出，并回读 `设备树 reg 地址`（R07-016-other-sbc-toolchain-eeprom）。
-- 任务 B：以 i2cdetect -y 1 作交叉排查，对照 `sysfs eeprom 节点` 与 `eMMC（按板型，8-bit）` 排查电平/上拉/页扇区参数/写保护状态，记下 R07-016 实测数据与日志（R07-016-other-sbc-toolchain-eeprom）。
-- 任务 C：构造「EEPROM 地址冲突（0x50 被其他从机占用）」边界场景，按本表定位步骤排查并用 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` 复验，保留修改前后寄存器/日志/波形截图（R07-016-other-sbc-toolchain-eeprom）。
-- 验收记下：型号 NanoPi NEO3/R6S｜SDK Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）｜文档 板卡官方用户手册与设备树（2026-12 核验）｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜R07-016｜本表 R07-016-other-sbc-toolchain-eeprom｜核验人/日期：______。
+- 任务 A（NanoPi NEO3/R6S）：围绕「设定版本迁移」在 USB OTG（FEL/Maskrom 按 SoC） 上搭建最小复验，记下 `i2cdetect -y 1` 的输出，并回读 `设备树 reg 地址`。
+- 任务 B：以 i2cdetect -y 1 作交叉排查，对照 `sysfs eeprom 节点` 与 `eMMC（按板型，8-bit）` 排查电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「EEPROM 地址冲突（0x50 被其他从机占用）」边界场景，按本表定位步骤排查并用 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 NanoPi NEO3/R6S｜SDK Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）｜文档板卡官方用户手册与设备树（2026-12 核验）｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R07-016 复核命令单 | Orange Pi/NanoPi | NanoPi NEO3/R6S
+#  复核命令单 | Orange Pi/NanoPi | NanoPi NEO3/R6S
 # 主题: 配置版本迁移 | 域: EEPROM/NVS 配置存储 | 焦点: USB OTG（FEL/Maskrom 按 SoC）
 # 复现向量: off=0x0A5000 len=0x2000 crc=0x10E4 tag=5945E6
 dmesg -T --level=err,warn
 xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom
 i2cdetect -y 1
 dmesg -T --level=err,warn
-echo 'verify R07-016 5945E6 done'
+echo 'verify  5945E6 done'
 ```
 
 ## 存储核对卡与快照
 
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
-| 适用型号 | NanoPi NEO3/R6S | 按 板卡官方用户手册与设备树（2026-12 核验） 核对 |
-| 主题焦点 | EEPROM/NVS 配置存储：配置版本迁移 | 页编号 R07-016-other-sbc-toolchain-eeprom |
+| 适用型号 | NanoPi NEO3/R6S | 按板卡官方用户手册与设备树（2026-12 核验） 核对 |
+| 主题焦点 | EEPROM/NVS 配置存储：配置版本迁移 | 页编号 |
 | 关键寄存器/接口 | sysfs eeprom 节点 | 读回 I2C 控制器 /dev/i2c-N |
 | 关键 API/命令 | dd if=/sys/bus/i2c/devices/1-0050/eeprom bs=1 count=32 | 对应命令 i2cdetect -y 1 |
 | 错误码/边界 | 写保护 WP 引脚拉高导致写入无效 | 复核 i2c i2c-1: sendbytes: NAK bailout |
-| 来源版本 | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 核验日期 2026-12-17（R07-016-other-sbc-toolchain-eeprom） |
+| 来源版本 | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本 | R07-016 快照 1｜R07-016-other-sbc-toolchain-eeprom |
-| EEPROM/NVS 配置存储 | 配置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉） | R07-016 快照 2｜R07-016-other-sbc-toolchain-eeprom |
-| OTA/DFU/IAP 固件升级 | SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC | R07-016 快照 3｜R07-016-other-sbc-toolchain-eeprom |
-| 分区表与启动布局 | MBR/GPT：boot FAT、rootfs ext4、userdata | R07-016 快照 4｜R07-016-other-sbc-toolchain-eeprom |
-| 文件系统与掉电一致性 | ext4 root + FAT32 boot | R07-016 快照 5｜R07-016-other-sbc-toolchain-eeprom |
+| Flash 读写与擦除 | Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本 | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 配置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉） | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC | 快照 3｜ |
+| 分区表与启动布局 | MBR/GPT：boot FAT、rootfs ext4、userdata | 快照 4｜ |
+| 文件系统与掉电一致性 | ext4 root + FAT32 boot | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x0A5000 / 0x2000 | 扇区对齐 0x1000（R07-016-other-sbc-toolchain-eeprom） | 复现标签 5945E6-A |
+| Flash 偏移/长度 | 0x0A5000 / 0x2000 | 扇区对齐 0x1000 | 复现标签 5945E6-A |
 | Flash 校验向量 | CRC16 0x10E4 | 模式字 0xBCA4826B | 复现标签 5945E6-B |
 | EEPROM/配置地址 | 0x45FF | 写周期/重试 5 ms | 复现标签 5945E6-C |
 | OTA/槽位参数 | 重试上限 1 次 | 超时 1813 ms | 复现标签 5945E6-D |
@@ -144,11 +142,11 @@ echo 'verify R07-016 5945E6 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 16a48d3758ef5ac19b90cde4a7cfc72e4eb2bfe12284a7b196328ad42776baf5 | 校验 R07-016-other-sbc-toolchain-eeprom 的页面指纹与 R07-016 记录 |
-| 向量指纹 | 6126e0816c34a288e0fc6bc8da1bfe16d29b2031f834ad32678d748a048aa2de | 校验 R07-016-other-sbc-toolchain-eeprom 的向量指纹与 R07-016 记录 |
-| 参数指纹 | 46a9b7a8b2fdfcaadccbbf23da28e14aee994d3575370f81482b151897ead750 | 校验 R07-016-other-sbc-toolchain-eeprom 的参数指纹与 R07-016 记录 |
-| 命令指纹 | 1e86a2fb591814e4f07034a0bd494b6489c0dbab5309a91dde6984b35a0c87dd | 校验 R07-016-other-sbc-toolchain-eeprom 的命令指纹与 R07-016 记录 |
-| 来源指纹 | 3b2081185bb539e20a7e4f12ae22f10fbc16d681d1f6c2dc4c0e6259abfc1e74 | 校验 R07-016-other-sbc-toolchain-eeprom 的来源指纹与 R07-016 记录 |
+| 页面指纹 | 16a48d3758ef5ac19b90cde4a7cfc72e4eb2bfe12284a7b196328ad42776baf5 | 校验的页面指纹与记录 |
+| 向量指纹 | 6126e0816c34a288e0fc6bc8da1bfe16d29b2031f834ad32678d748a048aa2de | 校验的向量指纹与记录 |
+| 参数指纹 | 46a9b7a8b2fdfcaadccbbf23da28e14aee994d3575370f81482b151897ead750 | 校验的参数指纹与记录 |
+| 命令指纹 | 1e86a2fb591814e4f07034a0bd494b6489c0dbab5309a91dde6984b35a0c87dd | 校验的命令指纹与记录 |
+| 来源指纹 | 3b2081185bb539e20a7e4f12ae22f10fbc16d681d1f6c2dc4c0e6259abfc1e74 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -157,7 +155,7 @@ echo 'verify R07-016 5945E6 done'
 - Linux kernel 6.1/6.6 文档（mmc、ext4、fstab）
 - AT24C256 Datasheet（外置 EEPROM 参考）
 
-- 口径说明（R07-016-other-sbc-toolchain-eeprom）：适用 NanoPi NEO3/R6S，主题「配置版本迁移」，域 EEPROM/NVS 配置存储 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 NanoPi NEO3/R6S，主题「配置版本迁移」，域 EEPROM/NVS 配置存储与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -166,5 +164,9 @@ echo 'verify R07-016 5945E6 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-001（同系列同表型）](./r07-other-sbc-toolchain-001.md)
-- [上一轮同类速查表 R06](./r06-other-sbc-toolchain-016.md)
+- [相关速查表：（同系列同表型）](./r07-other-sbc-toolchain-001.md)
+- [上一轮同类速查表](./r06-other-sbc-toolchain-016.md)
+
+---
+
+**上一篇**：[Orange Pi/NanoPi 工具链命令速查表：擦除时间与超时（Orange Pi Zero](./r07-other-sbc-toolchain-015.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Orange Pi/NanoPi 模块接线速查表：临时文件写后替换（Orange Pi Zero](./r07-other-sbc-wiring-001.md)

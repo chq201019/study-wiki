@@ -1,10 +1,6 @@
 ---
 category: software
-deepened_batch: SW-01
-deepened_from: software/sw-01-deepen/017-shenhua-obj17-asp01.md
-deepened_in: 第2层R06
-description: Python asyncio 协作调度仿真的死锁检测与锁顺序：面向 SW-01 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-SW-01-034）。
-round: R06
+description: Python asyncio 协作调度仿真的死锁检测与锁顺序：面向 SW-01 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
@@ -13,8 +9,6 @@ sources:
 - Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
 - ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - software
 - sw-01
 - RTOS并发调度
@@ -32,20 +26,20 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-# 深化：Python asyncio 协作调度仿真：死锁检测与锁顺序（栈分析）
+# Python asyncio 协作调度仿真：死锁检测与锁顺序（栈分析）
 
-> 范围声明：R06-SW-01-034 只覆盖 Python asyncio 协作调度仿真 的 死锁检测与锁顺序，寄存器、引脚与 RTOS 参数按 Python 3.11 主机 RTOS 仿真/采集/自动化 文档 2026-12-17 口径列出。
+> 范围声明：只覆盖 Python asyncio 协作调度仿真的死锁检测与锁顺序，寄存器、引脚与 RTOS 参数按 Python 3.11 主机 RTOS 仿真/采集/自动化文档 2026-12-17 口径列出。
 
-## 知识点 1：边界先行：Python asyncio 协作调度仿真的死锁检测与锁顺序（R06-SW-01-034）
+## 知识点 1：边界先行：Python asyncio 协作调度仿真的死锁检测与锁顺序
 
-对 Python asyncio 协作调度仿真 的 死锁检测与锁顺序，R06-SW-01-034 先把 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 写进测试配置，再让日志与仪器共用同一时间基准。Python asyncio 协作调度仿真 在 R06-SW-01-034 里的关键约束是 asyncio loop 单线程协作调度，await asyncio.sleep(0) 让出，500 任务定时 10 ms；该约束决定了 死锁检测与锁顺序 的可行边界与测量方法。
+对 Python asyncio 协作调度仿真的死锁检测与锁顺序，先把 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 写进测试配置，再让日志与仪器共用同一时间基准。Python asyncio 协作调度仿真在里的关键约束是 asyncio loop 单线程协作调度，await asyncio.sleep(0) 让出，500 任务定时 10 ms；该约束决定了死锁检测与锁顺序的可行边界与测量方法。
 
-- 记录号：R06-SW-01-034；对象：Python asyncio 协作调度仿真（SW-01 / 调度与实时性）。
+- 记录号：；对象：Python asyncio 协作调度仿真（SW-01 / 调度与实时性）。
 - 关键约束：asyncio loop 单线程协作调度，await asyncio.sleep(0) 让出，500 任务定时 10 ms。
 - 目标模式：栈分析；主参考：Python 3.11 主机 RTOS 仿真/采集/自动化。
-- 核心判据：timerfd 波形、asyncio.get_running_loop 读回与 周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs 同时成立（R06-SW-01-034）。
+- 核心判据：timerfd 波形、asyncio.get_running_loop 读回与周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs 同时成立。
 
-- R06-SW-01-034 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -55,70 +49,70 @@ verified_at: '2026-12-17'
 | F4 引脚/通道 | timerfd；中断/事件 asyncio event loop |
 | F5 异常与边界 | asyncio.CancelledError；TimeoutError |
 | F6 公式/判据 | RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.25+0.00+0.00=0.25 ms；切换开销 2.8 µs |
-| F7 工具链/平台 | Python 3.11 主机 RTOS 仿真/采集/自动化；Python 3.11 + threading/asyncio + pytest + pyserial；记录号 R06-SW-01-034 |
+| F7 工具链/平台 | Python 3.11 主机 RTOS 仿真/采集/自动化；Python 3.11 + threading/asyncio + pytest + pyserial；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：对照与取舍：Python asyncio 协作调度仿真的死锁检测与锁顺序
 
-从选型看，R06-SW-01-034 认为 Python asyncio 协作调度仿真 适合 栈分析 场景的前提是 asyncio loop 单线程协作调度，await asyncio.sleep(0) 让出，500 任务定时 10 ms；条件变化需重算 周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs 余量。在 Python 3.11 主机 RTOS 仿真/采集/自动化 与相邻平台之间移植 Python asyncio 协作调度仿真 时，R06-SW-01-034 先对齐时钟/优先级与接口电平，再迁移 loop.call_later 调用。
+从选型看，认为 Python asyncio 协作调度仿真适合栈分析场景的前提是 asyncio loop 单线程协作调度，await asyncio.sleep(0) 让出，500 任务定时 10 ms；条件变化需重算周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs 余量。在 Python 3.11 主机 RTOS 仿真/采集/自动化与相邻平台之间移植 Python asyncio 协作调度仿真时，先对齐时钟/优先级与接口电平，再迁移 loop.call_later 调用。
 
-- R06-SW-01-034 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-01-034） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Python 3.11 主机 RTOS 仿真/采集/自动化 + loop.call_later + timerfd | Python 3.11 + threading/asyncio + pytest + pyserial 验证 周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs |
+| 本页方案 | Python 3.11 主机 RTOS 仿真/采集/自动化 + loop.call_later + timerfd | Python 3.11 + threading/asyncio + pytest + pyserial 验证周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | asyncio.get_running_loop、asyncio event loop 与 sched.scheduler.run 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-01-034 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 回归 loop.call_later 与 asyncio.CancelledError。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 回归 loop.call_later 与 asyncio.CancelledError。
 
-- 兼容提醒（R06-SW-01-034）：核对 timerfd 复用、asyncio.get_running_loop/heapq 位域与 asyncio event loop 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 timerfd 复用、asyncio.get_running_loop/heapq 位域与 asyncio event loop 语义，升级后按同一组用例重跑。
 
-## 知识点 3：Python asyncio 协作调度仿真的栈分析证据链与复盘（R06-SW-01-034）
+## 知识点 3：Python asyncio 协作调度仿真的栈分析证据链与复盘
 
-对 Python asyncio 协作调度仿真 的 死锁检测与锁顺序 签署验收时，R06-SW-01-034 要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。验收 Python asyncio 协作调度仿真 时，R06-SW-01-034 至少检查 timerfd 波形、asyncio.get_running_loop 读回、asyncio event loop 计数、任务状态与日志五类证据。
+对 Python asyncio 协作调度仿真的死锁检测与锁顺序签署验收时，要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。验收 Python asyncio 协作调度仿真时，至少检查 timerfd 波形、asyncio.get_running_loop 读回、asyncio event loop 计数、任务状态与日志五类证据。
 
-- R06-SW-01-034 交付前逐项勾选：
-- [ ] 确认 Python asyncio 协作调度仿真 型号/修订版、Python 3.11 主机 RTOS 仿真/采集/自动化 工具链版本（Python 3.11 + threading/asyncio + pytest + pyserial）与记录号 R06-SW-01-034 已归档。
-- [ ] 核对 R06-SW-01-034 的 timerfd 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 Python asyncio 协作调度仿真型号/修订版、Python 3.11 主机 RTOS 仿真/采集/自动化工具链版本（Python 3.11 + threading/asyncio + pytest + pyserial）与记录号已归档。
+- [ ] 核对的 timerfd 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 asyncio.get_running_loop 与 heapq，确认 loop.call_later 调用成功且无 asyncio.CancelledError。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-01-034 的 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 与 周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs。
-- [ ] 完成 栈分析 边界测试：1.8 V 拉偏、负载 27% 与异常注入、TimeoutError 注入。
-- [ ] 保存 R06-SW-01-034 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 与周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs。
+- [ ] 完成栈分析边界测试：1.8 V 拉偏、负载 27% 与异常注入、TimeoutError 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-01-034 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-01-034）：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 Python asyncio 协作调度仿真 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 Python asyncio 协作调度仿真的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 4：Python asyncio 协作调度仿真原理：死锁检测与锁顺序与heapq
 
-对 Python asyncio 协作调度仿真 的 死锁检测与锁顺序，R06-SW-01-034 把执行链拆成时钟、asyncio.get_running_loop 配置、sched.scheduler.run 任务逻辑与 asyncio event loop 通知四段。状态机视角（R06-SW-01-034）：Python asyncio 协作调度仿真 的 死锁检测与锁顺序 要覆盖创建、就绪、阻塞、恢复四类事件，asyncio.CancelledError 只是可观测表象之一。
+对 Python asyncio 协作调度仿真的死锁检测与锁顺序，把执行链拆成时钟、asyncio.get_running_loop 配置、sched.scheduler.run 任务逻辑与 asyncio event loop 通知四段。状态机视角：Python asyncio 协作调度仿真的死锁检测与锁顺序要覆盖创建、就绪、阻塞、恢复四类事件，asyncio.CancelledError 只是可观测表象之一。
 
-- 平台事实（R06-SW-01-034）：Python 3.11 asyncio.sleep(0) 主动让出事件循环，500 个 10 ms 定时任务单线程协程调度即可。
-- 对象与接口（R06-SW-01-034）：Python asyncio 协作调度仿真 须同时核对 timerfd、asyncio.get_running_loop 与 heapq 的读回条件。
-- 公式展开（R06-SW-01-034）：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.25+0.00+0.00=0.25 ms；切换开销 2.8 µs。
+- 平台事实：Python 3.11 asyncio.sleep(0) 主动让出事件循环，500 个 10 ms 定时任务单线程协程调度即可。
+- 对象与接口：Python asyncio 协作调度仿真须同时核对 timerfd、asyncio.get_running_loop 与 heapq 的读回条件。
+- 公式展开：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.25+0.00+0.00=0.25 ms；切换开销 2.8 µs。
 
-- R06-SW-01-034 的公式口径按 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-01-034 的平台参数速查（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
+- 的平台参数速查（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-01-034） | Python 3.11 主机 RTOS 仿真/采集/自动化 · 调度与实时性 |
+| 平台参数速查 | Python 3.11 主机 RTOS 仿真/采集/自动化 · 调度与实时性 |
 | --- | --- |
 | 寄存器/配置 | asyncio.get_running_loop、heapq、sched.scheduler、time.perf_counter |
 | 接口调用 | asyncio.create_task、loop.call_later、asyncio.sleep、sched.scheduler.run |
 | 引脚/通道 | monotonic clock、timerfd、GPIO18/SCHED_TP |
 | 中断/事件 | asyncio event loop、selectors.EpollSelector、signal.setitimer |
 | 错误/边界 | TimeoutError、asyncio.CancelledError、RuntimeError: no running event loop |
-| 平台事实 | Python 3.11 asyncio.sleep(0) 主动让出事件循环，500 个 10 ms 定时任务单线程协程调度即可。；heapq + (deadline, seq, task) 实现离散事件调度仿真，1000 任务 100 s 仿真约 0.2 s 完成。 |
+| 平台事实 | Python 3.11 asyncio.sleep(0) 主动让出事件循环，500 个 10 ms 定时任务单线程协程调度即可。；heapq + (deadline, seq, task) 实现离散事件调度仿真，1000 任务 100 s 仿真约 0.2 s 完成。|
 | 关键数值 | 1.8 V、150 MHz、tick 200 Hz（5000 µs）、优先级 5/7、栈 128 words（512 B）、堆 32 KB、tick 周期 5 ms、周期 5 ms、WCET 250 µs、抖动 2.0 µs、ISR 3.2 µs、切换 2.8 µs、互斥 10.0 ms、临界区 5.0 µs、队列 16×32 B、负载 27 %、看门狗 1000 ms、休眠 25.0 µA、唤醒 12 µs、续航天数 367 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 2048 KB、RAM 16 KB、主频 150 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±50 ppm、容差 ±1% |
 
-- R06-SW-01-034 的核对基线（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
+- 的核对基线（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-01-034） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 150 MHz 主频，tick 200 Hz（5000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 3 任务，优先级 5/7，栈 128 words，水位 64 words |
@@ -129,19 +123,19 @@ verified_at: '2026-12-17'
 
 ## 知识点 5：可复现步骤：Python asyncio 协作调度仿真的死锁检测与锁顺序
 
-复现步骤里 R06-SW-01-034 固定使用 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs，每次只改一个变量并保存前后日志与波形。下方主代码给出 Python asyncio 协作调度仿真 在 Python 3.11 主机 RTOS 仿真/采集/自动化 上的最小实现骨架，R06-SW-01-034 的寄存器与 API 均按该平台命名。
+复现步骤里固定使用 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs，每次只改一个变量并保存前后日志与波形。下方主代码给出 Python asyncio 协作调度仿真在 Python 3.11 主机 RTOS 仿真/采集/自动化上的最小实现骨架，的寄存器与 API 均按该平台命名。
 
-- 可复现步骤（R06-SW-01-034）：
-1. 确认 Python 3.11 主机 RTOS 仿真/采集/自动化 工具链（Python 3.11 + threading/asyncio + pytest + pyserial）版本与目标型号，记录 R06-SW-01-034 的 SW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Python 3.11 主机 RTOS 仿真/采集/自动化工具链（Python 3.11 + threading/asyncio + pytest + pyserial）版本与目标型号，记录的 SW-01 基线与 2026-12-17 资料版本。
 2. 核对 timerfd 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 asyncio.get_running_loop、heapq，调用 loop.call_later 并立即读回。
-4. 以 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 条件触发测试，保存 timerfd 波形或日志与 sched.scheduler.run 输出，按 R06-SW-01-034 记录 周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs。
-5. 注入 asyncio.CancelledError 对应异常，确认 asyncio event loop 计数、恢复动作与恢复时间符合本页故障树（R06-SW-01-034）。
+4. 以 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 条件触发测试，保存 timerfd 波形或日志与 sched.scheduler.run 输出，按记录周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs。
+5. 注入 asyncio.CancelledError 对应异常，确认 asyncio event loop 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-01-034，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R06-SW-01-034 | Python asyncio 协作调度仿真 | 死锁检测与锁顺序 | tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs（Python 3.11）
+#  | Python asyncio 协作调度仿真 | 死锁检测与锁顺序 | tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs（Python 3.11）
 # 平台：Python 3.11 主机 RTOS 仿真/采集/自动化；工具链：Python 3.11 + threading/asyncio + pytest + pyserial
 import threading
 import time
@@ -163,31 +157,31 @@ def main():
     t = threading.Thread(target=lambda: (time.sleep(tick_ms / 1000.0), ev.set()), daemon=True)
     t.start()
     ev.wait(timeout=100 / 1000.0)
-    print("R06-SW-01-034", "pin", "timerfd", "prio", prio, "q_bytes", q_bytes, "irq", "asyncio event loop")
+    print("", "pin", "timerfd", "prio", prio, "q_bytes", q_bytes, "irq", "asyncio event loop")
 
 if __name__ == "__main__":
     main()
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-01-034，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-01-034 台架/跟踪检查：Python asyncio 协作调度仿真 / 死锁检测与锁顺序
+#  台架/跟踪检查：Python asyncio 协作调度仿真 / 死锁检测与锁顺序
 # 期望：tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs；asyncio.get_running_loop 读回与写入一致，timerfd 波形/电平正常
 # 若失败：先查 heapq 状态位、asyncio.CancelledError 与 TimeoutError，再记录 抢占式调度，tick 200 Hz（5 ms）、优先级 5/7、周期 5 ms、WCET 250 µs、CPU 负载 27%、3 任务
-echo "case=R06-SW-01-034 batch=SW-01 topic=scheduling pin=timerfd irq=asyncio event loop tool=Python 3.11 + threading/asyncio + pytest + pyserial"
+echo "case= batch=SW-01 topic=scheduling pin=timerfd irq=asyncio event loop tool=Python 3.11 + threading/asyncio + pytest + pyserial"
 ```
 
 
-> 现场 R06-SW-01-034：Python asyncio 协作调度仿真 的 栈分析 版本首次运行报 asyncio.CancelledError；检查发现 timerfd 复用与默认配置冲突、asyncio.get_running_loop 写入顺序错误，按 sched.scheduler.run→loop.call_later 修正并复测。
+> 现场：Python asyncio 协作调度仿真的栈分析版本首次运行报 asyncio.CancelledError；检查发现 timerfd 复用与默认配置冲突、asyncio.get_running_loop 写入顺序错误，按 sched.scheduler.run→loop.call_later 修正并复测。
 
-## 知识点 6：Python asyncio 协作调度仿真的死锁检测与锁顺序实测与复核（R06-SW-01-034）
+## 知识点 6：Python asyncio 协作调度仿真的死锁检测与锁顺序实测与复核
 
-针对 Python asyncio 协作调度仿真 的 死锁检测与锁顺序，R06-SW-01-034 建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。测量 Python asyncio 协作调度仿真 的 死锁检测与锁顺序 前，R06-SW-01-034 先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。
+针对 Python asyncio 协作调度仿真的死锁检测与锁顺序，建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。测量 Python asyncio 协作调度仿真的死锁检测与锁顺序前，先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。
 
-- R06-SW-01-034 的测量/复核表（调度与实时性，环境 25±2°C）：
+- 的测量/复核表（调度与实时性，环境 25±2°C）：
 
-| 测量项（R06-SW-01-034） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 周期与抖动 | 周期 5 ms | 抖动 ±2.0 µs | 超差 ＜0.5% | GPIO + 逻辑分析仪 |
 | WCET/响应 | WCET 250 µs | R=0.25 ms（含切换 2.8 µs） | R ≤ 截止期 | DWT CYCCNT / Ozone |
@@ -195,30 +189,34 @@ echo "case=R06-SW-01-034 batch=SW-01 topic=scheduling pin=timerfd irq=asyncio ev
 | 抢占与切换 | 3 任务 | 切换 2.8 µs | 切换 ＜10 µs | GPIO/OS 跟踪打点示波器 |
 | 边界/异常 | asyncio.CancelledError | 优先级反转/饥饿可复现 | 恢复后指标回容差 | 注入高负载 + Trace |
 
-- R06-SW-01-034 的数值口径为 calculated，在 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 条件下用 Python 3.11 + threading/asyncio + pytest + pyserial 复核；超差时按故障树核对 timerfd 与 heapq。
+- 的数值口径为 calculated，在 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 条件下用 Python 3.11 + threading/asyncio + pytest + pyserial 复核；超差时按故障树核对 timerfd 与 heapq。
 
 ## 知识点 7：异常定位：Python asyncio 协作调度仿真的asyncio.CancelledError
 
-对 Python asyncio 协作调度仿真 的 死锁检测与锁顺序 看门狗复位，R06-SW-01-034 保存复位源寄存器与心跳位图，定位未喂狗的任务。在 R06-SW-01-034 中，Python asyncio 协作调度仿真 的 死锁检测与锁顺序 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
+对 Python asyncio 协作调度仿真的死锁检测与锁顺序看门狗复位，保存复位源寄存器与心跳位图，定位未喂狗的任务。在中，Python asyncio 协作调度仿真的死锁检测与锁顺序若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
 
-- R06-SW-01-034 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-01-034） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | timerfd 复用、时钟未起、asyncio.get_running_loop 未使能 | 读回 asyncio.get_running_loop 与 heapq，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | asyncio.CancelledError | 优先级/栈/超时配置或远端错误 | 查 asyncio event loop 计数、timerfd 波形与 loop.call_later 返回值 | 修正配置、栈大小或超时 |
 | TimeoutError | 负载过高/互斥竞争/时序抖动 | 记录 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录周期 5 ms、抖动 ±2.0 µs、CPU 负载 27%、切换 2.8 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-01-034 的边界测试覆盖 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 与 asyncio.CancelledError / TimeoutError，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 5 ms、优先级 5/7、周期 5 ms、WCET 250 µs 与 asyncio.CancelledError / TimeoutError，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-01-034）：1.8 V ±10%、25°C 至高温、负载 27% 与脉冲过载、异常 asyncio.CancelledError 与 TimeoutError；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 27% 与脉冲过载、异常 asyncio.CancelledError 与 TimeoutError；修复前后写回复盘表。
 
-## 交叉链接（R06-SW-01-034）
+## 交叉链接
 
-> 以下链接把 R06-SW-01-034 中的 Python asyncio 协作调度仿真 与 死锁检测与锁顺序 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 Python asyncio 协作调度仿真与死锁检测与锁顺序放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [并发外设故障定位：实时测量测试点与探头（清单）](/docs/hardware/r06-hw05-dma-bus-cache/120-concurrency-15-19-rt-measure-testpoint)（硬件开发 · HW-05）
-- [深化：l0 起步阶段：核心概念与术语解释（对照）](/docs/course/cr-01-deepen/182-shenhua-obj01-asp03)（课程路线 · CR-01）
-- [深化：STM32G4 实时控制中断：HAL/LL/SDK RTOS 接口（验收）](/docs/chips/r06-ch-01-deepen/r06-deepen-ch-01-008)（芯片专栏 · CH-01）
-- 原页互链：[深化：调试符号与 gdb：选型定位与适用场景（验收）](/docs/software/sw-01-deepen/017-shenhua-obj17-asp01)（同栏目基础页，R06 独立深化对应原页）
+- [l0 起步阶段：核心概念与术语解释（对照）](/docs/course/cr-01-deepen/182-shenhua-obj01-asp03)（课程路线 · CR-01）
+- [STM32G4 实时控制中断：HAL/LL/SDK RTOS 接口（验收）](/docs/chips/r06-ch-01-deepen/r06-deepen-ch-01-008)（芯片专栏 · CH-01）
+- 原页互链：[调试符号与 gdb：选型定位与适用场景（验收）](/docs/software/sw-01-deepen/017-shenhua-obj17-asp01)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[r06-deepen-sw-01-033](./r06-deepen-sw-01-033.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-sw-01-035](./r06-deepen-sw-01-035.md)

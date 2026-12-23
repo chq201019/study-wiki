@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 工具链命令速查表：esptool 写 Flash（ESP32-PICO-D4 · R01-004）"
-description: "ESP32 classic 工具链命令速查表：esptool 写 Flash；适用 ESP32-PICO-D4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 工具链命令速查表：esptool 写 Flash（ESP32-PICO-D4）"
+description: "ESP32 classic 工具链命令速查表：esptool 写 Flash；适用 ESP32-PICO-D4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-PICO-D4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 classic 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ESP32 classic 工具链命令速查表：esptool 写 Flash（ESP32-PICO-D4 · R01-004）
+# ESP32 classic 工具链命令速查表：esptool 写 Flash（ESP32-PICO-D4）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-PICO-D4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-PICO-D4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ pio run -e esp32dev -t upload && pio device monitor -b 115200
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-esp32-classic-toolchain-003](./r01-esp32-classic-toolchain-003.md)
+
+---
+
+**上一篇**：[ESP32 classic 工具链命令速查表：esptool 读 MAC（ESP32-DevKi](./r01-esp32-classic-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 工具链命令速查表：仅烧录 app（ESP32-WROOM-32E](./r01-esp32-classic-toolchain-005.md)

@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：Flaky 复现 的调试上下文打包与修复验证"
-description: "Flaky 复现 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "flaky-repro", "context-pack"]
+title: "AI 辅助调试：Flaky 复现的调试上下文打包与修复验证"
+description: "Flaky 复现 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "flaky-repro", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：Flaky 复现 的调试上下文打包与修复验证
+# AI 辅助调试：Flaky 复现的调试上下文打包与修复验证
 
-对照 omhj82：步长 33 B、偏移 0x1111、重试 7 轮、超时 573 ms。 样例 omhj82：电流 539 mA，超时 496 ms，频率 574 kHz，步长 36 B，总线 PWM；主题 Flaky 复现 · 调试上下文打包与修复验证。 配置 omhj82：电流 512 mA；偏移 0x1111；功率 545 mW；掩码 0x3782。
+对照 omhj82：步长 33 B、偏移 0x1111、重试 7 轮、超时 573 ms。样例 omhj82：电流 539 mA，超时 496 ms，频率 574 kHz，步长 36 B，总线 PWM；主题 Flaky 复现 · 调试上下文打包与修复验证。配置 omhj82：电流 512 mA；偏移 0x1111；功率 545 mW；掩码 0x3782。
 
 ## 适用范围与核验口径（baqhxy）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 omhj82：电压 2.1 V，校验 0x99F7，接口 ADC，时钟 102 MHz，阈值 64 %。 示例 omhj82：样本 41 组；偏移 0x1111；掩码 0x7182；频率 427 kHz；电压 3.6 V。 跟踪 omhj82：电压 1.8 V，步长 26 KB，超时 261 ms，样本 61 组，掩码 0xD307，时钟 102 MHz。
+核对 omhj82：电压 2.1 V，校验 0x99F7，接口 ADC，时钟 102 MHz，阈值 64 %。示例 omhj82：样本 41 组；偏移 0x1111；掩码 0x7182；频率 427 kHz；电压 3.6 V。跟踪 omhj82：电压 1.8 V，步长 26 KB，超时 261 ms，样本 61 组，掩码 0xD307，时钟 102 MHz。
 
 ## 核心要点（8 条）（baqhxy）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-018） |
 | `pytest -q -k flaky_repro_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-018） |
 
-跟踪 omhj82：掩码 0xB04C、超时 459 ms、重试 2 次、偏移 0xBAD7、阈值 56 %。 示例 omhj82：重试 6 次、电压 2.5 V、样本 96 组、校验 0xD8EF、步长 29 KB。 复核 omhj82：电流 834 mA、重试 3 次、时钟 188 MHz、温度 35 °C、掩码 0xD307、样本 62 条。
+跟踪 omhj82：掩码 0xB04C、超时 459 ms、重试 2 次、偏移 0xBAD7、阈值 56 %。示例 omhj82：重试 6 次、电压 2.5 V、样本 96 组、校验 0xD8EF、步长 29 KB。复核 omhj82：电流 834 mA、重试 3 次、时钟 188 MHz、温度 35 °C、掩码 0xD307、样本 62 条。
 
 ```python
 # 主题：Flaky 复现 · 调试上下文打包与修复验证（D05-new-018）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B087 / 104 MHz / 145 ms / 3.4 V / 82% / 199 KB / R06-D05 / E0682 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B087 / 104 MHz / 145 ms / 3.4 V / 82% / 199 KB / E0682 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（baqhxy）
 
-对照 omhj82：偏移 0xD2C3；接口 CAN；功率 752 mW；电压 3.5 V。 示例 omhj82：功率 64 mW、电压 1.9 V、接口 UART、温度 89 °C、重试 8 轮、时钟 51 MHz。 记录 omhj82：超时 226 ms，接口 PWM，时钟 191 MHz，频率 36 kHz，电压 3.4 V；命令 pytest -q -x --tb=short。
+对照 omhj82：偏移 0xD2C3；接口 CAN；功率 752 mW；电压 3.5 V。示例 omhj82：功率 64 mW、电压 1.9 V、接口 UART、温度 89 °C、重试 8 轮、时钟 51 MHz。记录 omhj82：超时 226 ms，接口 PWM，时钟 191 MHz，频率 36 kHz，电压 3.4 V；命令 pytest -q -x --tb=short。
 
-归档 omhj82：偏移 0xD2C3，掩码 0x645D，电压 2.4 V，频率 56 kHz，超时 94 ms，温度 75 °C。 示例 omhj82：频率 466 kHz；掩码 0x645D；温度 45 °C；电压 2.6 V；接口 CAN。 归档 omhj82：样本 97 组；步长 12 KB；时钟 68 MHz；阈值 71 %；接口 PWM；温度 44 °C。
+归档 omhj82：偏移 0xD2C3，掩码 0x645D，电压 2.4 V，频率 56 kHz，超时 94 ms，温度 75 °C。示例 omhj82：频率 466 kHz；掩码 0x645D；温度 45 °C；电压 2.6 V；接口 CAN。归档 omhj82：样本 97 组；步长 12 KB；时钟 68 MHz；阈值 71 %；接口 PWM；温度 44 °C。
 
-配置 omhj82：电流 757 mA；功率 258 mW；重试 4 轮；时钟 66 MHz。 对照 omhj82：时钟 56 MHz，掩码 0x645D，样本 48 条，阈值 92 %，功率 215 mW，接口 CAN。 配置 omhj82：功率 162 mW，阈值 69 %，校验 0xE902，总线 PWM。 归档 omhj82：接口 UART，校验 0x99F7，偏移 0x67A3，总线 I2C，功率 519 mW。 口径 omhj82：步长 54 KB、电压 2.2 V、重试 2 次、校验 0xD8EF。
+配置 omhj82：电流 757 mA；功率 258 mW；重试 4 轮；时钟 66 MHz。对照 omhj82：时钟 56 MHz，掩码 0x645D，样本 48 条，阈值 92 %，功率 215 mW，接口 CAN。配置 omhj82：功率 162 mW，阈值 69 %，校验 0xE902，总线 PWM。归档 omhj82：接口 UART，校验 0x99F7，偏移 0x67A3，总线 I2C，功率 519 mW。口径 omhj82：步长 54 KB、电压 2.2 V、重试 2 次、校验 0xD8EF。
 
 ## 关联阅读（baqhxy）
 
-- R06 配套深化页：[r06-deepen-018-flaky-repro-context-pack.md](r06-deepen-018-flaky-repro-context-pack.md)
-- 同模块 R06 关联页（D05-new-011）：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-018-flaky-repro-context-pack.md](r06-deepen-018-flaky-repro-context-pack.md)
+- 同模块关联页（D05-new-011）：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（baqhxy）
 
-跟踪 omhj82：校验 0x46D4，阈值 65 %，时钟 196 MHz，掩码 0x3782，功率 558 mW，温度 57 °C。 记录 omhj82：接口 ADC；重试 4 次；时钟 154 MHz；掩码 0x3782；偏移 0xA4F6。 样例 omhj82：重试 4 轮；阈值 87 %；校验 0xE902；温度 23 °C；偏移 0xA4F6；时钟 215 MHz。 复核 omhj82：重试 7 次，频率 519 kHz，时钟 56 MHz，总线 I2C，偏移 0xA4F6。 提醒 omhj82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 omhj82：记录 D05-new-018 的主题为「Flaky 复现 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+跟踪 omhj82：校验 0x46D4，阈值 65 %，时钟 196 MHz，掩码 0x3782，功率 558 mW，温度 57 °C。记录 omhj82：接口 ADC；重试 4 次；时钟 154 MHz；掩码 0x3782；偏移 0xA4F6。样例 omhj82：重试 4 轮；阈值 87 %；校验 0xE902；温度 23 °C；偏移 0xA4F6；时钟 215 MHz。复核 omhj82：重试 7 次，频率 519 kHz，时钟 56 MHz，总线 I2C，偏移 0xA4F6。提醒 omhj82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 omhj82：记录 D05-new-018 的主题为「Flaky 复现 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：Flaky 复现的假设迭代与二分定位](./r06-017-flaky-repro-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据](./r06-019-sanitizer-memory-min-repro.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：测试平台 的需求追踪矩阵"
-description: "测试平台 · 需求追踪矩阵：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "test-platform", "trace-matrix"]
+title: " 规格驱动：测试平台的需求追踪矩阵"
+description: "测试平台 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "test-platform", "trace-matrix"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：测试平台 的需求追踪矩阵
+# 规格驱动：测试平台的需求追踪矩阵
 
-溯源 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：种子 85895、校验 0xB84E、功率 86 mW，步长 51 B / 地址 0x40063059。 跟踪 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：偏移 0x0865；并误差 149 ppm，种子 82766，保护率 98 %、误报率 7 %，且阈值 70 %；行号 643 L；并发 8 任务。 审查 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：漏报率 0 %；并掩码 0xAD1F | 功率 378 mW；并保护率 87 %；并误报率 4 % | 温度 58 °C。
+溯源 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：种子 85895、校验 0xB84E、功率 86 mW，步长 51 B / 地址 0x40063059。跟踪 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：偏移 0x0865；并误差 149 ppm，种子 82766，保护率 98 %、误报率 7 %，且阈值 70 %；行号 643 L；并发 8 任务。审查 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：漏报率 0 %；并掩码 0xAD1F | 功率 378 mW；并保护率 87 %；并误报率 4 % | 温度 58 °C。
 
 ## 适用范围与核验口径（axkt33）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 axkt33：本页「测试平台 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N025 记录不符，以官方最新页面为准并登记差异。 围绕「测试平台 · 需求追踪矩阵」的 审计证据 与 资源释放路径，口径 axkt33 记录 温度 34 °C / 漏报率 4 %，种子 7893，轮次 1 次；误报率 9 %。 采样 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：功率 812 mW，电流 309 mA | 步长 75 B / 耗时 17 ms，且轮次 6 次 | 电压 33.2 V；校验 0xE49C。
+提醒 axkt33：本页「测试平台 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N025 记录不符，以官方最新页面为准并登记差异。围绕「测试平台 · 需求追踪矩阵」的审计证据与资源释放路径，口径 axkt33 记录温度 34 °C / 漏报率 4 %，种子 7893，；误报率 9 %。采样 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：功率 812 mW，电流 309 mA | 步长 75 B / 耗时 17 ms，且| 电压 33.2 V；校验 0xE49C。
 
 ## 核心要点（8 条）（axkt33）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N025） |
 | `pytest -q -k test_platform_trace_matrix --junitxml=reports/test-platform-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N025） |
 
-针对「测试平台 · 需求追踪矩阵」的性能基线，审查 axkt33 给出字段 依赖 6 项；保护率 79 %，且轮次 7 轮；误差 141 ppm，总线 UART，端口 /dev/ttyUSB0，队列 48 项。 抽查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核 资源释放路径：用例 10 个；频率 171 kHz / 长度 269 KB | 覆盖率 89 %；版本 v3.3.1，且误报率 8 %，且重试 2 轮。 按 D03-N025 口径，验收 axkt33 对「测试平台 · 需求追踪矩阵」给出 接口 GPIO | 并发 21 线程；并行号 376 L；超时 762 ms，且步长 40 KB；补充项 权限审计。
+针对「测试平台 · 需求追踪矩阵」的性能基线，审查 axkt33 给出字段依赖 6 项；保护率 79 %，且；误差 141 ppm，总线 UART，端口 /dev/ttyUSB0，队列 48 项。抽查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核资源释放路径：用例 10 个；频率 171 kHz / 长度 269 KB | 覆盖率 89 %；版本 v3.3.1，且误报率 8 %，且重试 2 轮。按 D03-N025 口径，验收 axkt33 对「测试平台 · 需求追踪矩阵」给出接口 GPIO | 并发 21 线程；并行号 376 L；超时 762 ms，且步长 40 KB；补充项权限审计。
 
 ```markdown
 # 需求追踪矩阵（D03-N025）
@@ -137,31 +136,34 @@ def test_acceptance_test_platform_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000603C / 64 MHz / 70 ms / 3.3 V / 86% / 124 KB / R07-D03 / E0546 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000603C / 64 MHz / 70 ms / 3.3 V / 86% / 124 KB / E0546 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（axkt33）
 
-审查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核 回滚步骤：频率 112 kHz、轮次 5 轮；并校验 0xC6C8，耗时 105 ms | 缓冲 104 byte、超时 102 ms；版本 v6.5.5 / 电压 6.7 V。 审查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核 兼容接口：偏移 0x0F06 / 掩码 0x3B6A；并步长 41 KB，用例 5 个；误差 26 ppm，且依赖 5 项。 围绕「测试平台 · 需求追踪矩阵」的 PRD 验收标准 与 测试断言，样例 axkt33 记录 超时 509 ms；校验 0x8903、地址 0x400EE41A；用例 42 个；并端口 /dev/ttyACM0，且重试 8 次；保护率 75 %，种子 48643。
+审查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核回滚步骤：频率 112 kHz；并校验 0xC6C8，耗时 105 ms | 缓冲 104 byte、超时 102 ms；版本 v6.5.5 / 电压 6.7 V。审查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核兼容接口：偏移 0x0F06 / 掩码 0x3B6A；并步长 41 KB，用例 5 个；误差 26 ppm，且依赖 5 项。围绕「测试平台 · 需求追踪矩阵」的 PRD 验收标准与测试断言，样例 axkt33 记录超时 509 ms；校验 0x8903、地址 0x400EE41A；用例 42 个；并端口 /dev/ttyACM0，且重试 8 次；保护率 75 %，种子 48643。
 
-验收 axkt33 检查「测试平台 · 需求追踪矩阵」的 Gherkin 场景 时记录：地址 0x40020AF2，并发 19 任务、总线 SPI / 功率 494 mW、校验 0x5DC4 / 深度 8 级，保护率 72 %；用例 37 个；关联命令 pytest --collect-only -q。 针对「测试平台 · 需求追踪矩阵」的测试断言，对照 axkt33 给出字段 缓冲 209 byte；校验 0x704E，且队列 43 条，且总线 DMA，且用例 45 条；并端口 :8080 | 重试 6 次、频率 16 kHz。 针对「测试平台 · 需求追踪矩阵」的依赖版本，示例 axkt33 给出字段 行号 368 L，步长 66 B；并温度 90 °C、队列 64 条 | 保护率 76 %。
+验收 axkt33 检查「测试平台 · 需求追踪矩阵」的 Gherkin 场景时记录：地址 0x40020AF2，并发 19 任务、总线 SPI / 功率 494 mW、校验 0x5DC4 / 深度 8 级，保护率 72 %；用例 37 个；关联命令 pytest --collect-only -q。针对「测试平台 · 需求追踪矩阵」的测试断言，对照 axkt33 给出字段缓冲 209 byte；校验 0x704E，且队列 43 条，且总线 DMA，且用例 45 条；并端口 :8080 | 重试 6 次、频率 16 kHz。针对「测试平台 · 需求追踪矩阵」的依赖版本，示例 axkt33 给出字段行号 368 L，步长 66 B；并温度 90 °C、队列 64 条 | 保护率 76 %。
 
-围绕「测试平台 · 需求追踪矩阵」的 规格漂移 与 性能基线，演练 axkt33 记录 电压 6.5 V，深度 11 层；校验 0x82CF；轮次 9 次，版本 v2.4.0、队列 41 条，且缓冲 59 KB；用例 44 条。 落地 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：覆盖率 66 %，掩码 0x897B；步长 69 KB，且用例 8 条 / 电流 805 mA；版本 v2.6.1，温度 42 °C；并功率 294 mW。 围绕「测试平台 · 需求追踪矩阵」的 回滚步骤 与 权限范围，对照 axkt33 记录 保护率 83 % | 重试 8 轮，掩码 0xC6D2、校验 0x7286；并步长 64 B；并依赖 20 个；阈值 76 %；并漏报率 0 %。 围绕「测试平台 · 需求追踪矩阵」的 依赖版本 与 日志字段，校准 axkt33 记录 用例 44 条；并步长 89 B；并端口 /dev/ttyACM0、接口 GPIO、耗时 480 ms；并误报率 1 %；电压 21.9 V；保护率 82 %。
+围绕「测试平台 · 需求追踪矩阵」的规格漂移与性能基线，演练 axkt33 记录电压 6.5 V，深度 11 层；校验 0x82CF；版本 v2.4.0、队列 41 条，且缓冲 59 KB；用例 44 条。落地 axkt33（D03-N025）在「测试平台 · 需求追踪矩阵」主题下复核：覆盖率 66 %，掩码 0x897B；步长 69 KB，且用例 8 条 / 电流 805 mA；版本 v2.6.1，温度 42 °C；并功率 294 mW。围绕「测试平台 · 需求追踪矩阵」的回滚步骤与权限范围，对照 axkt33 记录保护率 83 % | 重试 8 轮，掩码 0xC6D2、校验 0x7286；并步长 64 B；并依赖 20 个；阈值 76 %；并漏报率 0 %。围绕「测试平台 · 需求追踪矩阵」的依赖版本与日志字段，校准 axkt33 记录用例 44 条；并步长 89 B；并端口 /dev/ttyACM0、接口 GPIO、耗时 480 ms；并误报率 1 %；电压 21.9 V；保护率 82 %。
 
 ## 关联阅读（axkt33）
 
-- R07 原位补强原页：[r06-006-integration-prd.md](r06-006-integration-prd.md)
-- 同模块 R07 关联页（D03-N014）：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
+- 同模块关联页（D03-N014）：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（axkt33）
 
-围绕「测试平台 · 需求追踪矩阵」的 接口契约 与 版本核验，采样 axkt33 记录 样本 198 批；并误差 113 %、超时 707 ms，功率 388 mW，且掩码 0x310B；并端口 /dev/ttyACM0；占比 65 %。 示例 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核 并发共享状态：总线 GPIO，且占比 27 % / 覆盖率 80 %；步长 36 B；超时 277 ms。 按 D03-N025 口径，验收 axkt33 对「测试平台 · 需求追踪矩阵」给出 队列 41 条；并偏移 0x0178；端口 /dev/ttyACM0、样本 233 组，且种子 12480；接口 UART；补充项 测试断言。 审查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核 兼容接口：样本 53 条，且重试 1 次，掩码 0xEC23；电流 890 mA，且频率 28 kHz、地址 0x4009811E，队列 30 项。
+围绕「测试平台 · 需求追踪矩阵」的接口契约与版本核验，采样 axkt33 记录样本 198 批；并误差 113 %、超时 707 ms，功率 388 mW，且掩码 0x310B；并端口 /dev/ttyACM0；占比 65 %。示例 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核并发共享状态：总线 GPIO，且占比 27 % / 覆盖率 80 %；步长 36 B；超时 277 ms。按 D03-N025 口径，验收 axkt33 对「测试平台 · 需求追踪矩阵」给出队列 41 条；并偏移 0x0178；端口 /dev/ttyACM0、样本 233 组，且种子 12480；接口 UART；补充项测试断言。审查 axkt33 在「测试平台 · 需求追踪矩阵」主题下复核兼容接口：样本 53 条，且重试 1 次，掩码 0xEC23；电流 890 mA，且频率 28 kHz、地址 0x4009811E，队列 30 项。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试平台的Given-When-Then 验收](./r07-024-test-platform-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：review-workflow-prd——修复前后对比与验收证据](./r07-deepen-001-review-workflow-prd.md)

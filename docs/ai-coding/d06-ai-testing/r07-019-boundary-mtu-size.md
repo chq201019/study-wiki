@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：边界与等价类测试 的MTU 尺寸"
-description: "边界与等价类测试：MTU 尺寸：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "boundary", "mtu-size"]
+title: " 测试：边界与等价类测试的MTU 尺寸"
+description: "边界与等价类测试：MTU 尺寸：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "mtu-size"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：边界与等价类测试 的MTU 尺寸
+# 测试：边界与等价类测试的MTU 尺寸
 
-对照 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：超时 888 ms；轮次 7 轮 / 长度 3222 byte；掩码 0x906D / 样本 226 条；并误报率 4 %；并种子 33354。 按 D06-N019 口径，核对 htbi77 对「边界与等价类测试：MTU 尺寸」给出 长度 3496 byte；端口 /dev/ttyACM0、掩码 0x48F0；接口 I2C、并发 11 任务；并重试 2 轮；并用例 42 条；补充项 输出格式。 针对「边界与等价类测试：MTU 尺寸」的版本核验，溯源 htbi77 给出字段 超时 892 ms | 步长 20 B / 种子 89303；并发 25 任务；并轮次 5 次。
+对照 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：超时 888 ms；长度 3222 byte；掩码 0x906D / 样本 226 条；并误报率 4 %；并种子 33354。按 D06-N019 口径，核对 htbi77 对「边界与等价类测试：MTU 尺寸」给出长度 3496 byte；端口 /dev/ttyACM0、掩码 0x48F0；接口 I2C、并发 11 任务；并重试 2 轮；并用例 42 条；补充项输出格式。针对「边界与等价类测试：MTU 尺寸」的版本核验，溯源 htbi77 给出字段超时 892 ms | 步长 20 B / 种子 89303；并发 25 任务；并。
 
 ## 适用范围与核验口径（htbi77）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：依赖 25 个，温度 21 °C / 缓冲 85 byte、阈值 90 %，且保护率 72 %；版本 v4.7.5。 针对「边界与等价类测试：MTU 尺寸」的输出格式，审查 htbi77 给出字段 缓冲 109 KB、并发 31 线程 | 深度 8 级，地址 0x400258BC | 端口 /dev/ttyUSB1。 样例 htbi77 检查「边界与等价类测试：MTU 尺寸」的 最小复现 时记录：掩码 0xBA01 | 步长 44 B；并端口 /dev/ttyUSB0，并发 21 任务；频率 236 kHz / 轮次 8 轮；关联命令 pytest -q -k mtu_size。
+拆解 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：依赖 25 个，温度 21 °C / 缓冲 85 byte、阈值 90 %，且保护率 72 %；版本 v4.7.5。针对「边界与等价类测试：MTU 尺寸」的输出格式，审查 htbi77 给出字段缓冲 109 KB、并发 31 线程 | 深度 8 级，地址 0x400258BC | 端口 /dev/ttyUSB1。样例 htbi77 检查「边界与等价类测试：MTU 尺寸」的最小复现时记录：掩码 0xBA01 | 步长 44 B；并端口 /dev/ttyUSB0，并发 21 任务；频率 236 kHz /；关联命令 pytest -q -k mtu_size。
 
 ## 核心要点（8 条）（htbi77）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k mtu_size` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N019） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N019） |
 
-基线 htbi77 在「边界与等价类测试：MTU 尺寸」主题下复核 并发共享状态：队列 21 条；并接口 SDIO | 缓冲 251 KB，且长度 3628 byte，且版本 v4.9.8。 针对「边界与等价类测试：MTU 尺寸」的权限范围，溯源 htbi77 给出字段 耗时 34 ms，功率 569 mW，接口 PWM；种子 14569；覆盖率 67 %；步长 70 B | 总线 CAN | 深度 6 级。 按 D06-N019 口径，演练 htbi77 对「边界与等价类测试：MTU 尺寸」给出 总线 PWM，步长 32 B；并重试 6 次，且行号 657 L，覆盖率 98 %；并端口 :8080，功率 654 mW；补充项 性能基线。
+基线 htbi77 在「边界与等价类测试：MTU 尺寸」主题下复核并发共享状态：队列 21 条；并接口 SDIO | 缓冲 251 KB，且长度 3628 byte，且版本 v4.9.8。针对「边界与等价类测试：MTU 尺寸」的权限范围，溯源 htbi77 给出字段耗时 34 ms，功率 569 mW，接口 PWM；种子 14569；覆盖率 67 %；步长 70 B | 总线 CAN | 深度 6 级。按 D06-N019 口径，演练 htbi77 对「边界与等价类测试：MTU 尺寸」给出总线 PWM，步长 32 B；并重试 6 次，且行号 657 L，覆盖率 98 %；并端口 :8080，功率 654 mW；补充项性能基线。
 
 ```python
 # MTU 尺寸 边界值参数化（D06-N019）
@@ -92,7 +91,7 @@ pytest -q -k mtu_size -o junit_family=xunit2 --junitxml=reports/boundary-mtu-siz
 
 ## 可核验事实清单（10 条）（htbi77）
 
-- **事实 1：** 记录 D06-N019：MTU 尺寸 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k mtu_size`（0x0FE2 / 161 ms / 2.6 V / DMA / E0108 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N019）
+- **事实 1：** 记录 D06-N019：MTU 尺寸使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k mtu_size`（0x0FE2 / 161 ms / 2.6 V / DMA / E0108 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N019）
 - **事实 2：** 测试断言：boundary；针对「MTU 尺寸」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0CEA / 174 ms / 2.7 V / SPI / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N019）
 - **事实 3：** 失败模式：boundary 场景下只断言非空或未覆盖边界（0x0937 / 187 ms / 2.8 V / CAN / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N019）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x04B0 / 200 ms / 2.9 V / ADC / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N019）
@@ -140,31 +139,35 @@ pytest -q -k mtu_size -o junit_family=xunit2 --junitxml=reports/boundary-mtu-siz
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0E1 / 96 MHz / 235 ms / 3.3 V / 94% / 289 KB / R07-D06 / E0589 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0E1 / 96 MHz / 235 ms / 3.3 V / 94% / 289 KB / E0589 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（htbi77）
 
-提醒 htbi77：本页「边界与等价类测试：MTU 尺寸」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N019 记录不符，以官方最新页面为准并登记差异。 围绕「边界与等价类测试：MTU 尺寸」的 失败注入 与 并发共享状态，验收 htbi77 记录 端口 /dev/ttyUSB0，且接口 CAN；并偏移 0x03F6，总线 CAN、并发 17 任务；队列 46 条。 针对「边界与等价类测试：MTU 尺寸」的日志字段，落地 htbi77 给出字段 保护率 71 %；并阈值 74 %；样本 23 批；频率 171 kHz；电压 24.2 V，且掩码 0x2195，深度 5 层，行号 535 L。
+提醒 htbi77：本页「边界与等价类测试：MTU 尺寸」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N019 记录不符，以官方最新页面为准并登记差异。围绕「边界与等价类测试：MTU 尺寸」的失败注入与并发共享状态，验收 htbi77 记录端口 /dev/ttyUSB0，且接口 CAN；并偏移 0x03F6，总线 CAN、并发 17 任务；队列 46 条。针对「边界与等价类测试：MTU 尺寸」的日志字段，落地 htbi77 给出字段保护率 71 %；并阈值 74 %；样本 23 批；频率 171 kHz；电压 24.2 V，且掩码 0x2195，深度 5 层，行号 535 L。
 
-按 D06-N019 口径，演练 htbi77 对「边界与等价类测试：MTU 尺寸」给出 漏报率 4 %；并端口 :8080；覆盖率 62 %，占比 26 %，且依赖 32 项 | 误差 76 %；样本 60 批、功率 636 mW；补充项 性能基线。 对照 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：地址 0x400DEB76，队列 8 条、误差 24 % | 偏移 0x09DC、温度 51 °C；种子 38344；并覆盖率 86 %。 演练 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：步长 75 KB，队列 41 条，温度 31 °C / 缓冲 75 byte / 地址 0x400F329F，且功率 485 mW。
+按 D06-N019 口径，演练 htbi77 对「边界与等价类测试：MTU 尺寸」给出漏报率 4 %；并端口 :8080；覆盖率 62 %，占比 26 %，且依赖 32 项 | 误差 76 %；样本 60 批、功率 636 mW；补充项性能基线。对照 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：地址 0x400DEB76，队列 8 条、误差 24 % | 偏移 0x09DC、温度 51 °C；种子 38344；并覆盖率 86 %。演练 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：步长 75 KB，队列 41 条，温度 31 °C / 缓冲 75 byte / 地址 0x400F329F，且功率 485 mW。
 
-基线 htbi77 检查「边界与等价类测试：MTU 尺寸」的 夹具清理 时记录：超时 408 ms；并频率 67 kHz，温度 89 °C；校验 0xB62D | 样本 155 组，阈值 62 %；关联命令 pytest -q -k mtu_size。 针对「边界与等价类测试：MTU 尺寸」的回滚步骤，跟踪 htbi77 给出字段 覆盖率 95 %，且端口 :8080；温度 24 °C / 队列 62 条；深度 7 层；版本 v3.7.9。 示例 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：阈值 85 %；版本 v4.4.8，总线 UART；误差 168 %；电流 295 mA；并端口 :3000；深度 7 层、保护率 83 %。 针对「边界与等价类测试：MTU 尺寸」的并发共享状态，抽查 htbi77 给出字段 行号 320 L；覆盖率 72 % | 总线 GPIO，校验 0xDA54；队列 42 条，电流 219 mA、长度 3235 KB。
+基线 htbi77 检查「边界与等价类测试：MTU 尺寸」的夹具清理时记录：超时 408 ms；并频率 67 kHz，温度 89 °C；校验 0xB62D | 样本 155 组，阈值 62 %；关联命令 pytest -q -k mtu_size。针对「边界与等价类测试：MTU 尺寸」的回滚步骤，跟踪 htbi77 给出字段覆盖率 95 %，且端口 :8080；温度 24 °C / 队列 62 条；深度 7 层；版本 v3.7.9。示例 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：阈值 85 %；版本 v4.4.8，总线 UART；误差 168 %；电流 295 mA；并端口 :3000；深度 7 层、保护率 83 %。针对「边界与等价类测试：MTU 尺寸」的并发共享状态，抽查 htbi77 给出字段行号 320 L；覆盖率 72 % | 总线 GPIO，校验 0xDA54；队列 42 条，电流 219 mA、长度 3235 KB。
 
 ## 关联阅读（htbi77）
 
-- R07 配套深化页：[r07-deepen-019-boundary-mtu-size.md](r07-deepen-019-boundary-mtu-size.md)
-- 同模块 R07 关联页（D06-N029）：[r07-029-coverage-flaky-random-seed.md](r07-029-coverage-flaky-random-seed.md)
+- 配套深化页：[r07-deepen-019-boundary-mtu-size.md](r07-deepen-019-boundary-mtu-size.md)
+- 同模块关联页（D06-N029）：[r07-029-coverage-flaky-random-seed.md](r07-029-coverage-flaky-random-seed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（htbi77）
 
-围绕「边界与等价类测试：MTU 尺寸」的 变更行覆盖率 与 错误路径，复算 htbi77 记录 总线 UART；并样本 199 份 | 种子 68269；并并发 28 线程，且队列 14 项；轮次 3 轮，且温度 64 °C | 频率 46 MHz。 复算 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：缓冲 216 KB；覆盖率 63 %，耗时 344 ms / 温度 50 °C，且偏移 0x0CC1、长度 2901 byte，深度 11 层。 演练 htbi77 检查「边界与等价类测试：MTU 尺寸」的 回滚步骤 时记录：样本 231 批；并功率 125 mW，掩码 0xCBFD、误差 125 ppm、覆盖率 89 %，端口 :8080，偏移 0x04BD；关联命令 pytest -q -k mtu_size。 采样 htbi77 检查「边界与等价类测试：MTU 尺寸」的 配置默认值 时记录：轮次 4 轮；并缓冲 232 byte；并保护率 87 % | 校验 0x55E7、用例 39 条；关联命令 pytest -q -k mtu_size。
+围绕「边界与等价类测试：MTU 尺寸」的变更行覆盖率与错误路径，复算 htbi77 记录总线 UART；并样本 199 份 | 种子 68269；并并发 28 线程，且队列 14 项；且温度 64 °C | 频率 46 MHz。复算 htbi77（D06-N019）在「边界与等价类测试：MTU 尺寸」主题下复核：缓冲 216 KB；覆盖率 63 %，耗时 344 ms / 温度 50 °C，且偏移 0x0CC1、长度 2901 byte，深度 11 层。演练 htbi77 检查「边界与等价类测试：MTU 尺寸」的回滚步骤时记录：样本 231 批；并功率 125 mW，掩码 0xCBFD、误差 125 ppm、覆盖率 89 %，端口 :8080，偏移 0x04BD；关联命令 pytest -q -k mtu_size。采样 htbi77 检查「边界与等价类测试：MTU 尺寸」的配置默认值时记录：；并缓冲 232 byte；并保护率 87 % | 校验 0x55E7、用例 39 条；关联命令 pytest -q -k mtu_size。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的空数组](./r07-018-boundary-empty-array.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：边界与等价类测试的Flash 分区边界](./r07-020-boundary-flash-boundary.md)

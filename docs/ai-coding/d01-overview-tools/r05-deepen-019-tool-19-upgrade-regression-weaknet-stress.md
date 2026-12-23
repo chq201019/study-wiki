@@ -1,12 +1,10 @@
 ---
-title: "深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测"
-description: "弱网与并发压测：围绕 Devin 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wireshark/tcpdump 抓包与空口分析 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "packet-capture", "topic/network", "topic/capture"]
+title: "深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测"
+description: "弱网与并发压测：围绕 Devin 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wireshark/tcpdump 抓包与空口分析调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "packet-capture", "topic/network", "topic/capture"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-019-tool-19-upgrade-regression.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "Wireshark 显示过滤器参考 · https://www.wireshark.org/docs/dfref/ · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测
+# Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测
 
-「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」不假设读者已记住手册细节，因此把对象「Devin（Wireshark/tcpdump 抓包与空口分析 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-019）。 本页按 弱网与并发压测 组织：验收命令为 `在 Web 会话中 @Devin 分配任务`，通过标准为「核验 Devin 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818）。
+「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」不假设读者已记住手册细节，因此把对象「Devin（Wireshark/tcpdump 抓包与空口分析场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-019）。本页按弱网与并发压测组织：验收命令为 `在 Web 会话中 @Devin 分配任务`，通过标准为「核验 Devin 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818）。
 
 ## 本页信息卡：深化：Devin 在 Wi-Fi/BLE…（D01-deepen-019）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Devin（Wireshark/tcpdump 抓包与空口分析 场景） · 记录 D01-deepen-019 |
-| 主题焦点 | 弱网与并发压测：围绕 Devin 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wireshark/tcpdump 抓包与空口分析 调试 · 记录 D01-deepen-019 |
+| 页面对象 | Devin（Wireshark/tcpdump 抓包与空口分析场景） · 记录 D01-deepen-019 |
+| 主题焦点 | 弱网与并发压测：围绕 Devin 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wireshark/tcpdump 抓包与空口分析调试 · 记录 D01-deepen-019 |
 | 关键参数/锚点 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… · 记录 D01-deepen-019 |
 | 寄存器/环境/约束 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… · 记录 D01-deepen-019 |
 | 主验证命令 | `在 Web 会话中 @Devin 分配任务` · 记录 D01-deepen-019 |
@@ -36,7 +34,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D01-deepen-019） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D01-deepen-019） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：Web 应用 + API；连接 GitHub/GitLab、Slack、Linear、Jira；可在 IDE 中查看 Devin 会话与 PR。（D01-deepen-019）
 - **事实 7：** 命令示例：`在 Web 会话中 @Devin 分配任务；集成 Slack 用 @Devin 发起；API 通过 Devin API 创建 session（以文档为准）。`（D01-deepen-019）
 - **事实 8：** 权限与沙箱：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略；产出经 PR 人工审查后合并。（D01-deepen-019）
-- **事实 9：** 补充能力与网络调试映射：支持 Playbooks（可复用流程）、Knowledge、Machine Snapshots 与并行会话；适合边界清晰、可验收的中小任务。；本页角度 弱网与并发压测，场景 Wireshark/tcpdump 抓包与空口分析（D01-deepen-019）
+- **事实 9：** 补充能力与网络调试映射：支持 Playbooks（可复用流程）、Knowledge、Machine Snapshots 与并行会话；适合边界清晰、可验收的中小任务。；本页角度弱网与并发压测，场景 Wireshark/tcpdump 抓包与空口分析（D01-deepen-019）
 - **事实 10：** 官方来源：Devin 文档 https://docs.devin.ai/；核验日期 2026-12-16（D01-deepen-019）
 
 ## 工程边界与上下文：深化：Devin 在 Wi-Fi/BLE…（D01-deepen-019）
 
-对「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」而言（D01-deepen-019），最省时间的顺序是先核对 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，再按 弱网与并发压测 执行并保留 `在 Web 会话中 @Devin 分配任务` 的原始输出。（记录 S2865-6071/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2865-6071/2）
+对「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」而言（D01-deepen-019），最省时间的顺序是先核对 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，再按弱网与并发压测执行并保留 `在 Web 会话中 @Devin 分配任务` 的原始输出。（记录 S2865-6071/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2865-6071/2）
 
-对 D01-deepen-019 而言，tcpdump/tshark + Wireshark GUI + 可调衰减 + 测试 AP/broker + 固定信道固定频点 + NTP 时钟对齐，这是后续判定与回归的依据（S2865-6071）。 把以下内容写入 D01-deepen-019 的复现记录：典型故障现象：802.11 管理帧缺失（未开 monitor）（S2865-6071）。 本页证据要求写明：日志样例：tcpdump: verbose output suppressed, use -v or -vv for full protocol decode，并据此记录 S2865-6071。
+对 D01-deepen-019 而言，tcpdump/tshark + Wireshark GUI + 可调衰减 + 测试 AP/broker + 固定信道固定频点 + NTP 时钟对齐，这是后续判定与回归的依据（S2865-6071）。把以下内容写入 D01-deepen-019 的复现记录：典型故障现象：802.11 管理帧缺失（未开 monitor）（S2865-6071）。本页证据要求写明：日志样例：tcpdump: verbose output suppressed, use -v or -vv for full protocol decode，并据此记录 S2865-6071。
 
-从 Wireshark/tcpdump 抓包与空口分析 的观测点出发，日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)；D01-deepen-019 的复跑结果记入 S2865-6071。 在 Wireshark/tcpdump 抓包与空口分析 任务里，云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…，随后用 D01-deepen-019/S2865-6071 的记录对照预期。 示例值核对行（D01-deepen-019 / S2865-6071）：113 B、CRC16=0xE5E1、-45 dBm、退避 1 s、token 385/585、费用 USD 0.000818。
+从 Wireshark/tcpdump 抓包与空口分析的观测点出发，日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)；D01-deepen-019 的复跑结果记入 S2865-6071。在 Wireshark/tcpdump 抓包与空口分析任务里，云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…，随后用 D01-deepen-019/S2865-6071 的记录对照预期。示例值核对行（D01-deepen-019 / S2865-6071）：113 B、CRC16=0xE5E1、-45 dBm、退避 1 s、token 385/585、费用 USD 0.000818。
 
-团队复用时把本页的检查清单和模板放入 Wireshark/tcpdump 抓包与空口分析 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」）。（记录 S2865-6071/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D01-deepen-019 记录不得只留结论。（记录 S2865-6071/4）
+团队复用时把本页的检查清单和模板放入 Wireshark/tcpdump 抓包与空口分析的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」）。（记录 S2865-6071/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D01-deepen-019 记录不得只留结论。（记录 S2865-6071/4）
 
-将 未切换到 monitor mode 或信道不匹配 列为 D01-deepen-019 的必填证据（编号 S2865-6071）。 从 Wireshark/tcpdump 抓包与空口分析 的观测点出发，核验 Devin 官方价格/版本/许可/数据条款（2026-12-16）；D01-deepen-019 的复跑结果记入 S2865-6071。 本页证据要求写明：只读/写操作权限分级并测试拒绝越界，并据此记录 S2865-6071。 本页 D01-deepen-019 的种子算例（S2865-6071）：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（USD 0.000818）。
+将未切换到 monitor mode 或信道不匹配列为 D01-deepen-019 的必填证据（编号 S2865-6071）。从 Wireshark/tcpdump 抓包与空口分析的观测点出发，核验 Devin 官方价格/版本/许可/数据条款（2026-12-16）；D01-deepen-019 的复跑结果记入 S2865-6071。本页证据要求写明：只读/写操作权限分级并测试拒绝越界，并据此记录 S2865-6071。本页 D01-deepen-019 的种子算例（S2865-6071）：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（USD 0.000818）。
 
-「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」是 D01-deepen-019 的核心记录：对象 Devin（Wireshark/tcpdump 抓包与空口分析 场景），方法 弱网与并发压测，所有数值均标注来源/测试条件，种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818）。（记录 S2865-6071/5） 对 D01-deepen-019 的预算口径（S2865-6071）：输入 385 token、输出 585 token、折算 USD 0.000818；伴随 0xE5E1/113 B/-45 dBm/1 s 的复算参数。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」）。（记录 S2865-6071/6）
+「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」是 D01-deepen-019 的核心记录：对象 Devin（Wireshark/tcpdump 抓包与空口分析场景），方法弱网与并发压测，所有数值均标注来源/测试条件，种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818）。（记录 S2865-6071/5） 对 D01-deepen-019 的预算口径（S2865-6071）：输入 385 token、输出 585 token、折算 USD 0.000818；伴随 0xE5E1/113 B/-45 dBm/1 s 的复算参数。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」）。（记录 S2865-6071/6）
 
-把以下内容写入 D01-deepen-019 的复现记录：核对官方文档、版本与价格/许可字段（S2865-6071）。 在 Wireshark/tcpdump 抓包与空口分析 任务里，用网络调试任务验证命令与输出，随后用 D01-deepen-019/S2865-6071 的记录对照预期。 在 D01-deepen-019 的证据表中补一行：计费事实：按团队席位与 ACU（Agent Compute Unit）用量计费：Core/Team/Enterprise 档位与单价以官网销售页为准，通常含月付基础费加超额用量。（D01-deepen-019）（编号 S2865-6071）。
+把以下内容写入 D01-deepen-019 的复现记录：核对官方文档、版本与价格/许可字段（S2865-6071）。在 Wireshark/tcpdump 抓包与空口分析任务里，用网络调试任务验证命令与输出，随后用 D01-deepen-019/S2865-6071 的记录对照预期。在 D01-deepen-019 的证据表中补一行：计费事实：按团队席位与 ACU（Agent Compute Unit）用量计费：Core/Team/Enterprise 档位与单价以官网销售页为准，通常含月付基础费加超额用量。（D01-deepen-019）（编号 S2865-6071）。
 
 ## 核心操作要点（8 条）（D01-deepen-019）
 
-1. **范围与完成定义。** 「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」的第一约束是边界：对象 Devin（Wireshark/tcpdump 抓包与空口分析 场景），方法 弱网与并发压测，禁止把示例值当实测，任何范围外优化另立任务。 记录 D01-deepen-019：对象 Devin（Wireshark/tcpdump 抓包与空口分析 场景），方法 弱网与并发压测，验收命令 `在 Web 会话中 @Devin 分配任务`。
-2. **输入证据与上下文。** 把 Devin 文档 的适用版本、章节与本地 `在 Web 会话中 @Devin 分配任务` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-19-upgrade-regression-weaknet-stress，来源锚点 Devin 文档，算例/预算 种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818）。
-3. **事实参数与口径。** 引用官方来源 Devin 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D01-deepen-019：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D01-deepen-019：先执行 `在 Web 会话中 @Devin 分配任务` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-deepen-019）：核验 Devin 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…；次级风险：代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。。两者都应写成反例/失败注入并加入回归集。 反例记录（D01-deepen-019）：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…；次级风险 代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D01-deepen-019）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `在 Web 会话中 @Devin 分配任务` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D01-deepen-019）：下次重跑 `在 Web 会话中 @Devin 分配任务`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」的第一约束是边界：对象 Devin（Wireshark/tcpdump 抓包与空口分析场景），方法弱网与并发压测，禁止把示例值当实测，任何范围外优化另立任务。记录 D01-deepen-019：对象 Devin（Wireshark/tcpdump 抓包与空口分析场景），方法弱网与并发压测，验收命令 `在 Web 会话中 @Devin 分配任务`。
+2. **输入证据与上下文。** 把 Devin 文档的适用版本、章节与本地 `在 Web 会话中 @Devin 分配任务` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-19-upgrade-regression-weaknet-stress，来源锚点 Devin 文档，算例/预算种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818）。
+3. **事实参数与口径。** 引用官方来源 Devin 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D01-deepen-019：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D01-deepen-019：先执行 `在 Web 会话中 @Devin 分配任务` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-deepen-019）：核验 Devin 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…；次级风险：代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。两者都应写成反例/失败注入并加入回归集。反例记录（D01-deepen-019）：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…；次级风险代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D01-deepen-019）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `在 Web 会话中 @Devin 分配任务` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D01-deepen-019）：下次重跑 `在 Web 会话中 @Devin 分配任务`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D01-deepen-019）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 弱网与并发压测 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-019）（补充：见「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的 版本升级回归要点——弱网与并发压测」）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与弱网与并发压测的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-019）（补充：见「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测」）。
 
 ```bash
 在 Web 会话中 @Devin 分配任务
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D01-deepen-019）
 
-- **误区 1：** 把「云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-019）。 纠正：代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。（记录 D01-deepen-019）。
-- **误区 2：** 未核对版本与来源就引用参数：Devin 文档 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D01-deepen-019）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D01-deepen-019）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 代码在 Devin 云端工作区克隆并执行；数据留存…，必须保留失败输出与 diff（D01-deepen-019）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-019）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818） 仅作口径说明，上板需仪器与环境记录（D01-deepen-019）。 纠正：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…（记录 D01-deepen-019）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-019）。 纠正：代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。（记录 D01-deepen-019）。
+- **误区 1：** 把「云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-019）。纠正：代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。（记录 D01-deepen-019）。
+- **误区 2：** 未核对版本与来源就引用参数：Devin 文档的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D01-deepen-019）。纠正：未切换到 monitor mode 或信道不匹配（记录 D01-deepen-019）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖代码在 Devin 云端工作区克隆并执行；数据留存…，必须保留失败输出与 diff（D01-deepen-019）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-019）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2865 示例：帧长 113 B、CRC16=0xE5E1、RSSI -45 dBm、退避 1 s、输入约 385 token/输出约 585 token（示例单价折算 USD 0.000818） 仅作口径说明，上板需仪器与环境记录（D01-deepen-019）。纠正：云端 VM 沙箱按仓库权限执行；可用 Playbooks 限制操作步骤，企业需配置 secrets 管理与网络策略…（记录 D01-deepen-019）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-019）。纠正：代码在 Devin 云端工作区克隆并执行；数据留存、训练与区域由企业合同和隐私政策约定，私有仓库连接需授权。（记录 D01-deepen-019）。
 
 ## 放行检查（D01-deepen-019）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-deepen-019）
 - [ ] 团队席位/预算/退出迁移有记录（D01-deepen-019）
 - [ ] 已保存 `在 Web 会话中 @Devin 分配任务` 的原始输出、退出码与版本/日期（2026-12-16）（D01-deepen-019）
-- [ ] 已核对 Devin 文档 的适用版本/章节并标注来源（D01-deepen-019）
+- [ ] 已核对 Devin 文档的适用版本/章节并标注来源（D01-deepen-019）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-deepen-019）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-deepen-019）
 
 ## 相关页面（D01-deepen-019）
 
-- R05 基础页：[r05-019-tool-19-upgrade-regression.md](r05-019-tool-19-upgrade-regression.md)
+- 基础页：[r05-019-tool-19-upgrade-regression.md](r05-019-tool-19-upgrade-regression.md)
 - 同模块关联：[r05-deepen-022-tool-22-weaknet-stress-egress-offline.md](r05-deepen-022-tool-22-weaknet-stress-egress-offline.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D01-deepen-019）
 
-以下来源用于「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的…」R05 口径核对（记录 D01-deepen-019），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Devin 在 Wi-Fi/BLE/MQTT 项目中的…」 口径核对（记录 D01-deepen-019），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Devin 文档：[https://docs.devin.ai/](https://docs.devin.ai/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-019）
 - Devin 定价：[https://devin.ai/pricing](https://devin.ai/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-019）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-019）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-019）
+
+---
+
+**上一篇**：[OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘](./r05-deepen-018-tool-18-audit-license-failure-postmortem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与](./r05-deepen-020-tool-20-cross-tool-automation.md)

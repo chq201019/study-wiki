@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 工具链命令速查表：烧录与下载命令（ATmega4809（megaAVR 0-series） · R02-009）"
-description: "其他 AVR 工具链命令速查表：烧录与下载命令；适用 ATmega4809（megaAVR 0-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：烧录与下载命令（ATmega4809（megaAVR 0-series））"
+description: "其他 AVR 工具链命令速查表：烧录与下载命令；适用 ATmega4809（megaAVR 0-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/avr-other"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "avr-other"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega4809（megaAVR 0-series） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：烧录与下载命令（ATmega4809（megaAVR 0-series） · R02-009）
+# 其他 AVR 工具链命令速查表：烧录与下载命令（ATmega4809（megaAVR 0-series））
 
-> **适用型号/版本**：其他 AVR（代表：ATmega4809（megaAVR 0-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：其他 AVR（代表：ATmega4809（megaAVR 0-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位 · 烧录与下载命令**：avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（烧录与下载命令）**：设定前排查 avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i 的校验/回读选项；WDT 复位循环（未喂狗） 典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **烧录与下载命令｜低功耗与功耗测量命令**：ATmega4809：Idle / Standby / Power-down（SLEEPCTRL 寄存器，需设置 VREG/时钟）；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 或外接电流表测试各模式电流与唤醒周期。
-11. **烧录与下载命令 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **烧录与下载命令 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 烧录与下载命令**：核验日期 2026-12-16；参照 Microchip 8-bit AVR Errata 汇总（2026-12 核验） 与 Microchip ATmega48A/48PA/88A/88PA/168A/168PA/328/P Datasheet DS40002061；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（烧录与下载命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） | R02-009 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 构建/编译（烧录与下载命令） | `avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-009 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 烧录/下载（烧录与下载命令） | `avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-009 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 调试/寄存器查看（烧录与下载命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-009 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 日志/产物核验（烧录与下载命令） | `avr-size --format=avr --mcu=atmega1284p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-009 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 版本/环境核对（烧录与下载命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 构建/编译（烧录与下载命令） | `avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 烧录/下载（烧录与下载命令） | `avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 调试/寄存器查看（烧录与下载命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 日志/产物核验（烧录与下载命令） | `avr-size --format=avr --mcu=atmega1284p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 其他 AVR · 工具链命令 · 烧录与下载命令（R02-009）
+# 其他 AVR · 工具链命令 · 烧录与下载命令（）
 # 适用: ATmega4809（megaAVR 0-series） | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） | 核验: 2026-12-16
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
@@ -74,7 +72,7 @@ avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 
 ## 使用与核验建议
 
-处理 其他 AVR（ATmega4809（megaAVR 0-series））的「烧录与下载命令」时，把 avr-objdump -d firmware.elf / grep -A15 __vector_1 作为入口、avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理其他 AVR（ATmega4809（megaAVR 0-series））的「烧录与下载命令」时，把 avr-objdump -d firmware.elf / grep -A15 __vector_1 作为入口、avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「烧录与下载命令」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ATmega4809（megaAVR 0-series））：围绕「烧录与下载命令」在 avr-objdump -d firmware.elf / grep -A15 __vector_1 上搭建最小测试，记录 `avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c` 的输出，并比对 `DDRx/PORTx/PINx（经典 megaAVR）` 的读回值。
-- 任务 B：以 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 作交叉查验，对照 `OCR1A/B/C` 与 `TIMER0_OVF_vect` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c 作交叉查验，对照 `OCR1A/B/C` 与 `TIMER0_OVF_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「AT90USB1286 USB 不枚举（晶振/PLL/LUFA 时钟设置）」边界场景，按本页定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega4809（megaAVR 0-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 ATmega4809（megaAVR 0-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | 其他 AVR | ATmega4809（megaAVR 0-series）
+#  复核命令单 | 其他 AVR | ATmega4809（megaAVR 0-series）
 # 主题: 烧录与下载命令 | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1
 avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i
 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-avr-other-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r02-avr-other-toolchain-001.md)
+
+---
+
+**上一篇**：[其他 AVR 工具链命令速查表：构建与编译命令（ATmega1284P）](./r02-avr-other-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 模块接线速查表：光敏/LDR 与 ADC 分压（ATmega168PA](./r02-avr-other-wiring-001.md)

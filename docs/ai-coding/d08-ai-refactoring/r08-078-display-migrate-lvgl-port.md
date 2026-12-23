@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：显示驱动与图形栈迁移·LVGL 移植与双缓冲迁移"
-description: "显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "display-migrate", "lvgl-port"]
+title: " 重构迁移：显示驱动与图形栈迁移·LVGL 移植与双缓冲迁移"
+description: "显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "display-migrate", "lvgl-port"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "显示驱动与图形栈迁移"
@@ -20,9 +19,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：显示驱动与图形栈迁移·LVGL 移植与双缓冲迁移
+# 重构迁移：显示驱动与图形栈迁移·LVGL 移植与双缓冲迁移
 
-按 D08-N078 enhk37 口径，调用图 给出 重试 8 次 / 掩码 0xDA78，电流 1676 mA，芯片 RP2040 133 MHz。 演练 enhk37 锁定 并发 9 通道；另用例 34 条 / 重试 7 轮、误报率 2 %，依赖 16 项；另深度 9 层，且耗时 569 ms 并回写 性能基线。 复跑 enhk37 将 权限范围、测试保护网 与 覆盖率 84 %，超时 956 ms，漏报率 5 %；误差 115 ppm；步长 3898 KB、温度 10 °C；行号 660 L 并列比对。
+按 D08-N078 enhk37 口径，调用图给出重试 8 次 / 掩码 0xDA78，电流 1676 mA，芯片 RP2040 133 MHz。演练 enhk37 锁定并发 9 通道；另用例 34 条 / 重试 7 轮、误报率 2 %，依赖 16 项；另深度 9 层，且耗时 569 ms 并回写性能基线。复跑 enhk37 将权限范围、测试保护网与覆盖率 84 %，超时 956 ms，漏报率 5 %；误差 115 ppm；步长 3898 KB、温度 10 °C；行号 660 L 并列比对。
 
 ## 适用范围与核验口径（enhk37）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D08-N078 enhk37 为基线，依赖地图 需满足 采样率 148 Hz、掩码 0xB936；线程 MJPEG，同时并发 30 线程。 以 D08-N078 enhk37 为基线，分步提交 需满足 深度 4 级 / 步长 1770 byte，且超时 160 ms，且芯片 MSP430F5529，同时种子 22992。 抽检 enhk37 对「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」做 并发共享状态 抽检：并发 29 通道，阈值 96 %，且版本 v8.0.9、频率分频 153。
+以 D08-N078 enhk37 为基线，依赖地图需满足采样率 148 Hz、掩码 0xB936；线程 MJPEG，同时并发 30 线程。以 D08-N078 enhk37 为基线，分步提交需满足深度 4 级 / 步长 1770 byte，且超时 160 ms，且芯片 MSP430F5529，同时种子 22992。抽检 enhk37 对「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」做并发共享状态抽检：并发 29 通道，阈值 96 %，且版本 v8.0.9、频率分频 153。
 
 ## 核心要点（8 条）（enhk37）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N078） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N078） |
 
-在并发共享状态步骤中，跟踪 enhk37 先固定 重试 8 轮；缓冲 84 byte，线程 S16_LE，且深度 4 级 | 温度 83 °C；版本 v6.6.2 再登记 分步提交。 审查 enhk37 复跑 特性开关 检查，输出 版本 v7.2.1，地址 0x50016E18、误差 96 ppm；并帧率 38 fps。 针对采样率场景，复核 enhk37 复算 电流 2331 mA，依赖 17 个，缓冲 457 byte，同时帧率 49 fps，电压 24.8 V。
+在并发共享状态步骤中，跟踪 enhk37 先固定重试 8 轮；缓冲 84 byte，线程 S16_LE，且深度 4 级 | 温度 83 °C；版本 v6.6.2 再登记分步提交。审查 enhk37 复跑特性开关检查，输出版本 v7.2.1，地址 0x50016E18、误差 96 ppm；并帧率 38 fps。针对采样率场景，复核 enhk37 复算电流 2331 mA，依赖 17 个，缓冲 457 byte，同时帧率 49 fps，电压 24.8 V。
 
 ```diff
 @@ lcd_driver.c @@
@@ -74,12 +73,12 @@ sources:
 +     dma_write(fb + off, w * h * 2);
 +     return 0;
 + }
-# R08 重构迁移：D08-N078 | 主题 LVGL 移植与双缓冲迁移 | 批次 显示驱动与图形栈迁移 | 样本 25 | 阈值 85%
+#  重构迁移：D08-N078 | 主题 LVGL 移植与双缓冲迁移 | 批次 显示驱动与图形栈迁移 | 样本 25 | 阈值 85%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：LVGL 移植与双缓冲迁移（D08-N078）
+#  测试保护网与双轨验证：LVGL 移植与双缓冲迁移（D08-N078）
 set -euo pipefail
 git rev-parse HEAD > reports/display-migrate-lvgl-port_baseline.txt
 pytest -q -k lvgl_port_25 --junitxml=reports/display-migrate-lvgl-port_before.xml
@@ -90,7 +89,7 @@ echo "test net PASS D08-N078"
 ```
 
 ```yaml
-# R08 回滚方案：LVGL 移植与双缓冲迁移（D08-N078）
+#  回滚方案：LVGL 移植与双缓冲迁移（D08-N078）
 rollback:
   flag: "feature_flag_lvgl_port"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -134,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（enhk37）
 
-- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / LVGL 移植与双缓冲迁移；页面类型 新写；核验日期 2026-12-17（0x0515 / 0x40014AD4 / 226 ms / 3.0 V / I2S / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 29 MHz / 40 mA / 241 mW / 35 ppm / 41 °C / 3 bit / 229 byte / 110 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N078）
+- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / LVGL 移植与双缓冲迁移；页面类型新写；核验日期 2026-12-17（0x0515 / 0x40014AD4 / 226 ms / 3.0 V / I2S / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 29 MHz / 40 mA / 241 mW / 35 ppm / 41 °C / 3 bit / 229 byte / 110 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N078）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 25 条，记录 reports/display-migrate-lvgl-port_before.xml（0x05A1 / 0x400367F0 / 239 ms / 3.1 V / PWM / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 30 MHz / 43 mA / 248 mW / 36 ppm / 46 °C / 4 bit / 230 byte / 111 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N078）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0632 / 0x40009698 / 12 ms / 3.2 V / SDIO / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 31 MHz / 46 mA / 255 mW / 37 ppm / 51 °C / 5 bit / 231 byte / 112 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N078）
 - **事实 4：** 双轨验证：比对 49 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0F09 / 0x4000158C / 25 ms / 3.3 V / USB / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 32 MHz / 49 mA / 262 mW / 38 ppm / 56 °C / 6 bit / 232 byte / 113 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N078）
@@ -182,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000602A / 64 MHz / 52 ms / 3.3 V / 81% / 106 KB / 48 kHz / 16 bit / R08-D08 / E0541 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000602A / 64 MHz / 52 ms / 3.3 V / 81% / 106 KB / 48 kHz / 16 bit / E0541 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（enhk37）
 
-验收 enhk37 对照 测试断言 与 兼容层，固化 频率 105 MHz，端口 spidev0.0；并误差 167 %，且耗时 23 ms。 核对 D08-N078 enhk37 的 权限审计 结论：重试 5 轮；端口 /dev/ttyACM0；偏移 0x083E；用例 78 条、种子 62675 | 频率分频 246，且队列 34 条。 演练 enhk37 对 输出格式 设置阈值并记录 超时 1548 ms；并校验 0x2D83；线程 float32 | 深度 6 级 / 总线 ADC。
+验收 enhk37 对照测试断言与兼容层，固化频率 105 MHz，端口 spidev0.0；并误差 167 %，且耗时 23 ms。核对 D08-N078 enhk37 的权限审计结论：重试 5 轮；端口 /dev/ttyACM0；偏移 0x083E；用例 78 条、种子 62675 | 频率分频 246，且队列 34 条。演练 enhk37 对输出格式设置阈值并记录超时 1548 ms；并校验 0x2D83；线程 float32 | 深度 6 级 / 总线 ADC。
 
-验收 enhk37 把「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」的日志字段拆为可复算项，其中 电压 2.2 V；另深度 2 级，并发 30 线程，同时线程 RGB565 / 误差 166 %，缓冲 242 byte | 分辨率 x480。 证据 enhk37 说明：涉及「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N078）。 校准 enhk37 把「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」的性能基线拆为可复算项，其中 电压 15.6 V / 样本 53 份；另端口 :3000；依赖 11 项，且帧率 37 fps。
+验收 enhk37 把「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」的日志字段拆为可复算项，其中电压 2.2 V；另深度 2 级，并发 30 线程，同时线程 RGB565 / 误差 166 %，缓冲 242 byte | 分辨率 x480。证据 enhk37 说明：涉及「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N078）。校准 enhk37 把「显示驱动与图形栈迁移：LVGL 移植与双缓冲迁移」的性能基线拆为可复算项，其中电压 15.6 V / 样本 53 份；另端口 :3000；依赖 11 项，且帧率 37 fps。
 
-复跑 enhk37 锁定 深度 10 级，且线程 PCM，用例 70 条；并步长 3754 B，频率分频 203，校验 0x98E7 并回写 帧缓冲对齐。 核对 D08-N078 enhk37 的 帧缓冲对齐 结论：耗时 375 ms；另漏报率 3 %；并版本 v2.7.5；并深度 10 级。
+复跑 enhk37 锁定深度 10 级，且线程 PCM，用例 70 条；并步长 3754 B，频率分频 203，校验 0x98E7 并回写帧缓冲对齐。核对 D08-N078 enhk37 的帧缓冲对齐结论：耗时 375 ms；另漏报率 3 %；并版本 v2.7.5；并深度 10 级。
 
 - 本页属于 D08 AI 辅助重构与迁移的显示驱动与图形栈迁移，主题「LVGL 移植与双缓冲迁移 / 显示驱动与图形栈迁移」，记录号 D08-N078，样本 25 条（D08-N078 / 样本 50 / 阈值 56% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k lvgl_port_25 --junitxml=reports/display-migrate-lvgl-port.xml`（D08-N078 / 样本 67 / 阈值 63% / 核验日期：2026-12-17）。
@@ -206,8 +205,8 @@ rollback:
 
 ## 关联阅读（enhk37）
 
-- R08 配套深化页：[r08-deepen-078-d08-lvgl-port-dual-run-compare.md](r08-deepen-078-d08-lvgl-port-dual-run-compare.md)
-- 同模块 R08 关联页（D08-N028）：[r08-028-framework-build-plugin.md](r08-028-framework-build-plugin.md)
+- 配套深化页：[r08-deepen-078-d08-lvgl-port-dual-run-compare.md](r08-deepen-078-d08-lvgl-port-dual-run-compare.md)
+- 同模块关联页（D08-N028）：[r08-028-framework-build-plugin.md](r08-028-framework-build-plugin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（enhk37）
@@ -217,3 +216,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：显示驱动与图形栈迁移·帧缓冲 stride 与刷新窗口迁移](./r08-077-display-migrate-framebuffer-stride.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：显示驱动与图形栈迁移·触摸校准与坐标映射迁移](./r08-079-display-migrate-touch-calibration.md)

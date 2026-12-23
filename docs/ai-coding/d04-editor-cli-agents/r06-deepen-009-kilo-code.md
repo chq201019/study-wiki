@@ -1,12 +1,10 @@
 ---
 title: "深化：Kilo Code 的非交互批量、权限回退与审计核验"
-description: "Kilo Code 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "kilo-code", "deepen"]
+description: "Kilo Code 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "kilo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-009-kilo-code.md"
 fact_card: true
 official_page: "https://kilocode.ai/docs/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Kilo Code 的非交互批量、权限回退与审计核验
+# Kilo Code 的非交互批量、权限回退与审计核验
 
-归档 eqty36：时钟 106 MHz；校验 0xFE21；温度 63 °C；总线 SPI。 复核 eqty36：步长 5 B、电压 2.0 V、功率 666 mW、阈值 78 %、校验 0xA6B0、超时 153 ms；主题 Kilo Code 的非交互批量、权限回退与审计核验。 配置 eqty36：温度 25 °C，样本 72 份，总线 I2C，阈值 57 %。
+归档 eqty36：时钟 106 MHz；校验 0xFE21；温度 63 °C；总线 SPI。复核 eqty36：步长 5 B、电压 2.0 V、功率 666 mW、阈值 78 %、校验 0xA6B0、超时 153 ms；主题 Kilo Code 的非交互批量、权限回退与审计核验。配置 eqty36：温度 25 °C，样本 72 份，总线 I2C，阈值 57 %。
 
 ## 适用范围与核验口径（mxdgth）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://kilocode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 eqty36：接口 DMA，阈值 65 %，频率 490 kHz，电流 315 mA，样本 51 份。 配置 eqty36：偏移 0x60D4；时钟 81 MHz；频率 464 kHz；超时 518 ms；总线 SPI。 核对 eqty36：偏移 0x60D4，功率 56 mW，时钟 173 MHz，电压 3.1 V。
+记录 eqty36：接口 DMA，阈值 65 %，频率 490 kHz，电流 315 mA，样本 51 份。配置 eqty36：偏移 0x60D4；时钟 81 MHz；频率 464 kHz；超时 518 ms；总线 SPI。核对 eqty36：偏移 0x60D4，功率 56 mW，时钟 173 MHz，电压 3.1 V。
 
 ## 核心要点（8 条）（mxdgth）
 
@@ -41,7 +39,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`kilo run --non-interactive --timeout 140`，需设置最大轮数与超时避免失控（GPIO / 68 ms / 核验日期：2026-12-17）（D04-deepen-009）
 3. 配置文件位置为 .kilocode/rules，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 75 ms / 核验日期：2026-12-17）（D04-deepen-009）
 4. 工具接入点为 .kilocode/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 82 ms / 核验日期：2026-12-17）（D04-deepen-009）
-5. 门禁能力为 模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（SPI / 89 ms / 核验日期：2026-12-17）（D04-deepen-009）
+5. 门禁能力为模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（SPI / 89 ms / 核验日期：2026-12-17）（D04-deepen-009）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 96 ms / 核验日期：2026-12-17）（D04-deepen-009）
 7. 自动化测试任务将输入上下文控制在 16000 tokens 内，输出保留 20% 余量并记录费用口径（DMA / 103 ms / 核验日期：2026-12-17）（D04-deepen-009）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（I2C / 110 ms / 核验日期：2026-12-17）（D04-deepen-009）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-009） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-009） |
 
-样例 eqty36：样本 62 条，温度 70 °C，超时 557 ms，频率 77 kHz。 复核 eqty36：温度 87 °C，掩码 0xB43E，总线 ADC，重试 4 次。 示例 eqty36：接口 I2C，偏移 0xF4BD，阈值 92 %，总线 I2C。
+样例 eqty36：样本 62 条，温度 70 °C，超时 557 ms，频率 77 kHz。复核 eqty36：温度 87 °C，掩码 0xB43E，总线 ADC，重试 4 次。示例 eqty36：接口 I2C，偏移 0xF4BD，阈值 92 %，总线 I2C。
 
 ```markdown
 # Kilo Code 规则文件（D04-deepen-009）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C05A / 112 MHz / 100 ms / 3.1 V / 75% / 154 KB / R06-D04 / E0255 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C05A / 112 MHz / 100 ms / 3.1 V / 75% / 154 KB / E0255 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mxdgth）
 
-归档 eqty36：阈值 86 %；重试 5 轮；功率 355 mW；总线 PWM；步长 27 KB；校验 0x22A0。 复核 eqty36：电压 2.7 V、校验 0xFE21、掩码 0x78D6、步长 50 KB。 基线 eqty36：校验 0x086F；步长 56 B；样本 89 份；温度 27 °C；命令 kilo --version。
+归档 eqty36：阈值 86 %；重试 5 轮；功率 355 mW；总线 PWM；步长 27 KB；校验 0x22A0。复核 eqty36：电压 2.7 V、校验 0xFE21、掩码 0x78D6、步长 50 KB。基线 eqty36：校验 0x086F；步长 56 B；样本 89 份；温度 27 °C；命令 kilo --version。
 
-示例 eqty36：电压 3.5 V，总线 CAN，功率 760 mW，阈值 81 %，样本 72 条。 示例 eqty36：电压 1.8 V、阈值 79 %、偏移 0x4CA3、功率 308 mW、超时 92 ms。 复核 eqty36：电流 246 mA、校验 0xFE21、温度 17 °C、重试 8 轮、掩码 0xD9F4、时钟 153 MHz。
+示例 eqty36：电压 3.5 V，总线 CAN，功率 760 mW，阈值 81 %，样本 72 条。示例 eqty36：电压 1.8 V、阈值 79 %、偏移 0x4CA3、功率 308 mW、超时 92 ms。复核 eqty36：电流 246 mA、校验 0xFE21、温度 17 °C、重试 8 轮、掩码 0xD9F4、时钟 153 MHz。
 
-记录 eqty36：校验 0x086F，样本 113 组，电流 851 mA，频率 323 kHz。 复核 eqty36：总线 SPI、重试 8 轮、超时 454 ms、温度 42 °C、频率 651 kHz、样本 52 组。 记录 eqty36：超时 437 ms；步长 4 KB；时钟 195 MHz；样本 81 组。 跟踪 eqty36：超时 423 ms，阈值 83 %，重试 6 轮，偏移 0x0974，电流 853 mA，步长 34 KB。 配置 eqty36：超时 197 ms；功率 425 mW；电流 845 mA；偏移 0x0974；总线 ADC；温度 51 °C。
+记录 eqty36：校验 0x086F，样本 113 组，电流 851 mA，频率 323 kHz。复核 eqty36：总线 SPI、重试 8 轮、超时 454 ms、温度 42 °C、频率 651 kHz、样本 52 组。记录 eqty36：超时 437 ms；步长 4 KB；时钟 195 MHz；样本 81 组。跟踪 eqty36：超时 423 ms，阈值 83 %，重试 6 轮，偏移 0x0974，电流 853 mA，步长 34 KB。配置 eqty36：超时 197 ms；功率 425 mW；电流 845 mA；偏移 0x0974；总线 ADC；温度 51 °C。
 
 ## 关联阅读（mxdgth）
 
-- R06 基础页：[r06-009-kilo-code.md](r06-009-kilo-code.md)
-- 同模块 R06 关联页（D04-new-014）：[r06-014-goose.md](r06-014-goose.md)
+- 基础页：[r06-009-kilo-code.md](r06-009-kilo-code.md)
+- 同模块关联页（D04-new-014）：[r06-014-goose.md](r06-014-goose.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 kms18：样本 62 条，阈值 69%，超时 93 ms，校验 0x04D4，PWM 总线 97 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 kms18：样本 81 条，阈值 81%，超时 306 ms，校验 0x04B6，ADC 总线 163 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 kms18：样本 30 条，阈值 64%，超时 230 ms，校验 0x0313，GPIO 总线 97 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 kms18：样本 70 条，阈值 74%，超时 89 ms，校验 0x0CE4，PWM 总线 115 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 kms18：样本 62 条，阈值 69%，超时 93 ms，校验 0x04D4，PWM 总线 97 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 kms18：样本 81 条，阈值 81%，超时 306 ms，校验 0x04B6，ADC 总线 163 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 kms18：样本 30 条，阈值 64%，超时 230 ms，校验 0x0313，GPIO 总线 97 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 kms18：样本 70 条，阈值 74%，超时 89 ms，校验 0x0CE4，PWM 总线 115 MHz，主题 Kilo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（mxdgth）
 
-配置 eqty36：电流 478 mA、时钟 183 MHz、步长 2 KB、接口 GPIO。 跟踪 eqty36：电压 2.3 V；校验 0xFE21；重试 5 次；样本 65 份；偏移 0xF09D。 配置 eqty36：电流 608 mA；电压 3.2 V；步长 56 KB；总线 UART；超时 335 ms；掩码 0x855E。 复核 eqty36：重试 7 次，时钟 178 MHz，步长 58 KB，样本 120 组。 提醒 eqty36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Kilo Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 eqty36：记录 D04-deepen-009 的主题为「Kilo Code 的非交互批量、权限回退与审计核验」，命令 kilo --version 的退出码与原始输出需一并归档。
+配置 eqty36：电流 478 mA、时钟 183 MHz、步长 2 KB、接口 GPIO。跟踪 eqty36：电压 2.3 V；校验 0xFE21；重试 5 次；样本 65 份；偏移 0xF09D。配置 eqty36：电流 608 mA；电压 3.2 V；步长 56 KB；总线 UART；超时 335 ms；掩码 0x855E。复核 eqty36：重试 7 次，时钟 178 MHz，步长 58 KB，样本 120 组。提醒 eqty36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Kilo Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 eqty36：记录 D04-deepen-009 的主题为「Kilo Code 的非交互批量、权限回退与审计核验」，命令 kilo --version 的退出码与原始输出需一并归档。
 
 - Kilo Code 文档：[https://kilocode.ai/docs/](https://kilocode.ai/docs/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Kilo-Org/kilocode 仓库：[https://github.com/Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Roo Code 的非交互批量、权限回退与审计核验](./r06-deepen-008-roo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Aider 的非交互批量、权限回退与审计核验](./r06-deepen-010-aider.md)

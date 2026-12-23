@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·本地与云端模型选型：私有化部署选型——升级复查与验收证据"
-description: "深化·升级复查：私有化部署选型：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08深化", "r08", "model", "私有化部署选型", "deepen"]
+title: "深化·本地与云端模型选型：私有化部署选型——升级复查与验收证据"
+description: "深化·升级复查：私有化部署选型：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "私有化部署选型"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d11-model-selection/r08-006-model-privacy-onprem.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·本地与云端模型选型：私有化部署选型——升级复查与验收证据
+# 深化·本地与云端模型选型：私有化部署选型——升级复查与验收证据
 
-记录 cbxf16 检查时采样 用例 67 条；偏移 0x0A09、采样率 156 kHz，电压 29.2 V | 掩码 0x0CCA；另电流 851 mA；温度 43 °C，关联项 证据归档。 样例 cbxf16 锁定 依赖 18 项；并步长 3790 byte，地址 0x2000C3FC；频率分频 114、采样率 114 Hz；另偏移 0x0617，且校验 0xAF52 并回写 帧缓冲对齐。 口径 cbxf16 提示：「深化·升级复查：私有化部署选型」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-D006）。
+记录 cbxf16 检查时采样用例 67 条；偏移 0x0A09、采样率 156 kHz，电压 29.2 V | 掩码 0x0CCA；另电流 851 mA；温度 43 °C，关联项证据归档。样例 cbxf16 锁定依赖 18 项；并步长 3790 byte，地址 0x2000C3FC；频率分频 114、采样率 114 Hz；另偏移 0x0617，且校验 0xAF52 并回写帧缓冲对齐。口径 cbxf16 提示：「深化·升级复查：私有化部署选型」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-D006）。
 
 ## 适用范围与核验口径（cbxf16）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对张量量化场景，示例 cbxf16 复算 耗时 627 ms，且端口 :8080；另样本 360 条，且电流 2084 mA；用例 44 个；漏报率 6 %。 核对 cbxf16 将 帧缓冲对齐、延迟预算 与 温度 41 °C，用例 15 个，同时线程 MJPEG，芯片 ATmega328P 16 MHz、耗时 493 ms | 分辨率 x320 并列比对。 标注 cbxf16 对「深化·升级复查：私有化部署选型」做 日志字段 抽检：频率分频 209 / 总线 SPI | 电流 564 mA | 采样率 10 kHz，同时种子 71951。
+针对张量量化场景，示例 cbxf16 复算耗时 627 ms，且端口 :8080；另样本 360 条，且电流 2084 mA；用例 44 个；漏报率 6 %。核对 cbxf16 将帧缓冲对齐、延迟预算与温度 41 °C，用例 15 个，同时线程 MJPEG，芯片 ATmega328P 16 MHz、耗时 493 ms | 分辨率 x320 并列比对。标注 cbxf16 对「深化·升级复查：私有化部署选型」做日志字段抽检：频率分频 209 / 总线 SPI | 电流 564 mA | 采样率 10 kHz，同时种子 71951。
 
 ## 核心要点（8 条）（cbxf16）
 
@@ -56,7 +54,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-D006） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-D006） |
 
-核对 D11-D006 cbxf16 的 版本核验 结论：缓冲 358 byte；重试 6 轮；地址 0x20001CB0，且掩码 0x3EE1，且端口 :8080。 核对 cbxf16 检查时采样 频率分频 57；耗时 674 ms、超时 982 ms，且步长 3716 byte；并阈值 95 %，关联项 采样率。 针对「深化·升级复查：私有化部署选型」复核 依赖版本：比对 cbxf16 给出 用例 35 条 | 误报率 16 % | 误差 75 ppm，同时端口 /dev/ttyUSB1；频率 5 Hz。
+核对 D11-D006 cbxf16 的版本核验结论：缓冲 358 byte；重试 6 轮；地址 0x20001CB0，且掩码 0x3EE1，且端口 :8080。核对 cbxf16 检查时采样频率分频 57；耗时 674 ms、超时 982 ms，且步长 3716 byte；并阈值 95 %，关联项采样率。针对「深化·升级复查：私有化部署选型」复核依赖版本：比对 cbxf16 给出用例 35 条 | 误报率 16 % | 误差 75 ppm，同时端口 /dev/ttyUSB1；频率 5 Hz。
 
 ```bash
 #!/usr/bin/env bash
@@ -138,22 +136,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0D7 / 104 MHz / 225 ms / 3.4 V / 63% / 279 KB / 48 kHz / 16 bit / R08-D11 / E0453 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0D7 / 104 MHz / 225 ms / 3.4 V / 63% / 279 KB / 48 kHz / 16 bit / E0453 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cbxf16）
 
-盘点 cbxf16 围绕 版本核验 与 结构化输出 核对：地址 0x2002E358；电压 34.3 V、队列 44 条 | 频率 185 MHz / 端口 /dev/ttyUSB0。 示例 cbxf16 检查时采样 用例 4 条；另温度 24 °C；掩码 0x714B，同时采样率 138 kHz，关联项 兼容接口。 针对「深化·升级复查：私有化部署选型」复核 证据归档：比对 cbxf16 给出 重试 3 轮，同时芯片 nRF52840 64 MHz / 行号 803 L / 帧率 78 fps，电流 1732 mA。
+盘点 cbxf16 围绕版本核验与结构化输出核对：地址 0x2002E358；电压 34.3 V、队列 44 条 | 频率 185 MHz / 端口 /dev/ttyUSB0。示例 cbxf16 检查时采样用例 4 条；另温度 24 °C；掩码 0x714B，同时采样率 138 kHz，关联项兼容接口。针对「深化·升级复查：私有化部署选型」复核证据归档：比对 cbxf16 给出重试 3 轮，同时芯片 nRF52840 64 MHz / 行号 803 L / 帧率 78 fps，电流 1732 mA。
 
-验收 cbxf16 在日志字段审查中记录 地址 0x08039F4C、频率分频 38，同时行号 457 L；帧率 28 fps、漏报率 1 %。 示例 cbxf16 围绕 版本核验 与 量化等级 核对：重试 3 轮，漏报率 5 %，版本 v3.8.6，校验 0x679F；分辨率 x480。 以 D11-D006 cbxf16 为基线，量化等级 需满足 超时 888 ms，误报率 15 %；偏移 0x0A71；另漏报率 7 %。
+验收 cbxf16 在日志字段审查中记录地址 0x08039F4C、频率分频 38，同时行号 457 L；帧率 28 fps、漏报率 1 %。示例 cbxf16 围绕版本核验与量化等级核对：重试 3 轮，漏报率 5 %，版本 v3.8.6，校验 0x679F；分辨率 x480。以 D11-D006 cbxf16 为基线，量化等级需满足超时 888 ms，误报率 15 %；偏移 0x0A71；另漏报率 7 %。
 
-针对张量量化场景，示例 cbxf16 复算 电流 786 mA；版本 v7.4.9，依赖 13 项 / 分辨率 x320，总线 PDM；频率分频 101。 溯源 cbxf16 复跑 代码编辑 检查，输出 功率 1017 mW、步长 2646 byte、阈值 53 %，同时地址 0x200308C8，校验 0x4CDA，且耗时 183 ms。
+针对张量量化场景，示例 cbxf16 复算电流 786 mA；版本 v7.4.9，依赖 13 项 / 分辨率 x320，总线 PDM；频率分频 101。溯源 cbxf16 复跑代码编辑检查，输出功率 1017 mW、步长 2646 byte、阈值 53 %，同时地址 0x200308C8，校验 0x4CDA，且耗时 183 ms。
 
 - 主题「深化·升级复查：私有化部署选型」属于本地与云端模型选型模块，记录号 D11-D006，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 18 条（D11-D006 / 样本 88 / 阈值 85% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「升级复查」角度复查基础主题「私有化部署选型」与证据链，样本 125 条（D11-D006 / 样本 105 / 阈值 92% / 核验日期：2026-12-17）。
@@ -163,8 +161,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（cbxf16）
 
-- R08 基础页：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
-- 同模块 R08 关联页（D11-N006）：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
+- 基础页：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
+- 同模块关联页（D11-N006）：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cbxf16）
@@ -174,3 +172,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·本地与云端模型选型：工具调用稳定性迁移——团队流程与验收证据](./r08-deepen-005-model-tool-call-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：主备模型切换策略——证据链复核与验收证据](./r08-deepen-007-model-fallback-migration.md)

@@ -1,12 +1,6 @@
 ---
 category: software
-deepened_batch: SW-06
-deepened_from: software/sw-06-deepen/025-shenhua-obj12-asp23.md
-deepened_in: 第2层R06
 description: 平台驱动模型的可观测性与诊断：面向深化：平台驱动模型：可观测性与诊断（复盘）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R06
 sources:
 - FreeRTOS Official Documentation and Kernel Source
 - Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
@@ -17,12 +11,9 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - software
 - sw-06
 - 基座与快速上手
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -34,18 +25,17 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「任务创建与状态机」对《深化：平台驱动模型：可观测性与诊断（复盘）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-06-213）。
 
-# 深化：平台驱动模型：可观测性与诊断（复盘）
+# 平台驱动模型：可观测性与诊断（复盘）
 
 > 结论先行：针对 **平台驱动模型** 的 **可观测性与诊断**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「RTOS/并发/驱动/固件架构入门」（SW-06，基座与快速上手），平台前提为 FreeRTOS 固件环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「RTOS/并发/驱动/固件架构入门」（SW-06，基座与快速上手），平台前提为 FreeRTOS 固件环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：可观测性与诊断的结论与适用边界
 
-可观测性由日志、指标和追踪组成：日志记录事件与上下文，指标观察趋势与阈值，追踪定位跨模块延迟；诊断信息要能关联设备编号、固件版本与时间基准。 在「平台驱动模型」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+可观测性由日志、指标和追踪组成：日志记录事件与上下文，指标观察趋势与阈值，追踪定位跨模块延迟；诊断信息要能关联设备编号、固件版本与时间基准。在「平台驱动模型」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕平台驱动模型做可观测性与诊断时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「可观测性与诊断」为主线，结合 SW-06 的主题「RTOS/并发/驱动/固件架构入门」给出可复现步骤、参数对照表和常见误区。
+围绕平台驱动模型做可观测性与诊断时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「可观测性与诊断」为主线，结合 SW-06 的主题「RTOS/并发/驱动/固件架构入门」给出可复现步骤、参数对照表和常见误区。
 
 资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
 
@@ -96,7 +86,7 @@ void app_start(void) {
 }
 ```
 
-遇到不一致时不要急于更换器件，先核对Linux 平台驱动与设备树匹配，probe 获取资源并注册子系统是否与当前板卡版本和软件配置匹配。 特别要确认 `Linux 平台驱动与设备树匹配，probe 获取资源并注册子系统` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对Linux 平台驱动与设备树匹配，probe 获取资源并注册子系统是否与当前板卡版本和软件配置匹配。特别要确认 `Linux 平台驱动与设备树匹配，probe 获取资源并注册子系统` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
 
@@ -123,8 +113,8 @@ void app_start(void) {
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 平台驱动模型 参数 | Linux 平台驱动与设备树匹配，probe 获取资源并注册子系统 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 可观测性与诊断 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 平台驱动模型参数 | Linux 平台驱动与设备树匹配，probe 获取资源并注册子系统在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 可观测性与诊断实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -173,114 +163,113 @@ void app_start(void) {
 
 - [probe-rs 烧录与调试：点灯首例与GPIO验证（实战）](/docs/quickstart/r01-qs05-nrf-probe-rs/016-obj07-asp08)（快速上手·QS-05）
 - [l0 起步导学：术语表与中英对照（对照）](/docs/course/r01-cr03-level-guides/026-obj01-asp12)（课程路线·CR-03）
-- [深化：STM32 系列索引：资料来源与口径说明（复盘）](/docs/reference/rf-01-deepen/019-shenhua-obj02-asp10)（参考速查·RF-01）
+- [STM32 系列索引：资料来源与口径说明（复盘）](/docs/reference/rf-01-deepen/019-shenhua-obj02-asp10)（参考速查·RF-01）
 - 原页互链：[时间与日期](/docs/software/python/datetime)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：CAN 2.0 帧格式：流控与时钟拉伸处理（排错）](/docs/software/r03-sw-06-deepen/r03-deepen-sw-06-008)
-
----
-
-### R04 独立深化页互链
-
-- [深化：队列与传感器采样：充电状态机与 CC/CV（面试）](/docs/software/r04-sw-06-deepen/r04-deepen-sw-06-044)
+- [CAN 2.0 帧格式：流控与时钟拉伸处理（排错）](/docs/software/r03-sw-06-deepen/r03-deepen-sw-06-008)
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：Zephyr 网络线程与 workqueue：协议帧格式与字段解析（弱网）](/docs/software/r05-sw-06-deepen/r05-deepen-sw-06-016)
+- [队列与传感器采样：充电状态机与 CC/CV（面试）](/docs/software/r04-sw-06-deepen/r04-deepen-sw-06-044)
+
+---
+
+### 延伸阅读
+
+- [Zephyr 网络线程与 workqueue：协议帧格式与字段解析（弱网）](/docs/software/r05-sw-06-deepen/r05-deepen-sw-06-016)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 适用边界：R06-SW-06-213 讨论 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机，RTOS 内核 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，tick 100 Hz（10 ms）、最大优先级 7、当前任务优先级 1、栈 384 words（1536 B）、堆余 8 KB，超出边界需按新条件重算。
+> 适用边界：讨论 《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机，RTOS 内核 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，tick 100 Hz（10 ms）、最大优先级 7、当前任务优先级 1、栈 384 words（1536 B）、堆余 8 KB，超出边界需按新条件重算。
 
-## 知识点 1：R06-SW-06-213：《深化：平台驱动模型：可观测性与诊断（复盘）》与任务创建与状态机的边界
+## 知识点 1：《深化：平台驱动模型：可观测性与诊断（复盘）》与任务创建与状态机的边界
 
-若只保留一条 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 结论，R06-SW-06-213 认为是先量 IDLE_TP 与 configTICK_RATE_HZ 复位值，再谈调度参数调整。从工程判定看，《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 在 R06-SW-06-213 中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。
+若只保留一条 《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机结论，认为是先量 IDLE_TP 与 configTICK_RATE_HZ 复位值，再谈调度参数调整。从工程判定看，《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机在中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。
 
-- 记录号：R06-SW-06-213；对象：《深化：平台驱动模型：可观测性与诊断（复盘）》（SW-06 / RTOS 内核与任务）。
-- 关键约束：可观测性由日志、指标和追踪组成：日志记录事件与上下文，指标观察趋势与阈值，追踪定位跨模块延迟；诊断信息要能关联设备编号、固件版本与时间基准；在「平台驱动模型」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：平台驱动模型：可观测性与诊断（复盘）》（SW-06 / RTOS 内核与任务）。
+- 关键约束：可观测性由日志、指标和追踪组成：日志记录事件与上下文，指标观察趋势与阈值，追踪定位跨模块延迟；诊断信息要能关联设备编号、固件版本与时间基准；在「平台驱动模型」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：栈分析；主参考：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核。
-- 核心判据：IDLE_TP 波形、configTICK_RATE_HZ 读回与 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB 同时成立（R06-SW-06-213）。
+- 核心判据：IDLE_TP 波形、configTICK_RATE_HZ 读回与 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB 同时成立。
 
-- R06-SW-06-213 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：平台驱动模型：可观测性与诊断（复盘）》（SW-06）：可观测性由日志、指标和追踪组成：日志记录事件与上下文，指标观察趋势与阈值，追踪定位跨模块延迟；诊断信息要能关联设备编号、固件版本与时间基准；在「平台驱动模型」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：平台驱动模型：可观测性与诊断（复盘）》（SW-06）：可观测性由日志、指标和追踪组成：日志记录事件与上下文，指标观察趋势与阈值，追踪定位跨模块延迟；诊断信息要能关联设备编号、固件版本与时间基准；在「平台驱动模型」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，tick 100 Hz（10 ms）、最大优先级 7、当前任务优先级 1、栈 384 words（1536 B）、堆余 8 KB |
 | F3 寄存器/配置 | configTICK_RATE_HZ 与 TCB_t；接口调用 k_thread_create / k_sleep |
 | F4 引脚/通道 | IDLE_TP；中断/事件 SVC_Handler |
 | F5 异常与边界 | -EAGAIN；errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=384−64=320 words（1280 B，83.3%）；堆余 8 KB |
-| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 R06-SW-06-213 |
+| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：《深化：平台驱动模型：可观测性与诊断（复盘）》放行清单与维护要点
 
-交付 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 之前，R06-SW-06-213 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。验收记录（R06-SW-06-213）需包含失败用例与恢复时间：《深化：平台驱动模型：可观测性与诊断（复盘）》 在过载/断电/错配置下能否自恢复是稳定性关键。
+交付 《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。验收记录需包含失败用例与恢复时间：《深化：平台驱动模型：可观测性与诊断（复盘）》 在过载/断电/错配置下能否自恢复是稳定性关键。
 
-- R06-SW-06-213 交付前逐项勾选：
-- [ ] 确认 《深化：平台驱动模型：可观测性与诊断（复盘）》 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号 R06-SW-06-213 已归档。
-- [ ] 核对 R06-SW-06-213 的 IDLE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：平台驱动模型：可观测性与诊断（复盘）》 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号已归档。
+- [ ] 核对的 IDLE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 configTICK_RATE_HZ 与 TCB_t，确认 k_thread_create 调用成功且无 -EAGAIN。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-06-213 的 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 与 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB。
-- [ ] 完成 栈分析 边界测试：3.3 V 拉偏、负载 71% 与异常注入、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY 注入。
-- [ ] 保存 R06-SW-06-213 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 与 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB。
+- [ ] 完成栈分析边界测试：3.3 V 拉偏、负载 71% 与异常注入、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-06-213 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-06-213）：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：平台驱动模型：可观测性与诊断（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：平台驱动模型：可观测性与诊断（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：《深化：平台驱动模型：可观测性与诊断（复盘）》的任务创建与状态机边界与恢复
 
-在 R06-SW-06-213 的排错记录里，《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 多定位到初始化顺序、供电跌落、栈不足或优先级配置错误。排查 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 死锁时，R06-SW-06-213 记录任务等待链与持锁任务，并检查超时返回值 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY。
+在的排错记录里，《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机多定位到初始化顺序、供电跌落、栈不足或优先级配置错误。排查 《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机死锁时，记录任务等待链与持锁任务，并检查超时返回值 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY。
 
-- R06-SW-06-213 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-06-213） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | IDLE_TP 复用、时钟未起、configTICK_RATE_HZ 未使能 | 读回 configTICK_RATE_HZ 与 TCB_t，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | -EAGAIN | 优先级/栈/超时配置或远端错误 | 查 SVC_Handler 计数、IDLE_TP 波形与 k_thread_create 返回值 | 修正配置、栈大小或超时 |
 | errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-06-213 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 与 -EAGAIN / errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 与 -EAGAIN / errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-06-213）：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 -EAGAIN 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 -EAGAIN 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；修复前后写回复盘表。
 
 ## 知识点 4：《深化：平台驱动模型：可观测性与诊断（复盘）》在延迟、功耗与负载间的权衡
 
-与裸机方案相比，R06-SW-06-213 指出 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 RTOS 抽象能降低耦合，但需匹配平台优先级配置与栈预算。在 R06-SW-06-213 的 API 对照中，《深化：平台驱动模型：可观测性与诊断（复盘）》 的 k_thread_create 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。
+与裸机方案相比，指出 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 RTOS 抽象能降低耦合，但需匹配平台优先级配置与栈预算。在的 API 对照中，《深化：平台驱动模型：可观测性与诊断（复盘）》 的 k_thread_create 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。
 
-- R06-SW-06-213 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-06-213） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + k_thread_create + IDLE_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器 验证 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB |
+| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + k_thread_create + IDLE_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器验证 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | configTICK_RATE_HZ、SVC_Handler 与 k_sleep 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-06-213 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 回归 k_thread_create 与 -EAGAIN。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 回归 k_thread_create 与 -EAGAIN。
 
-- 兼容提醒（R06-SW-06-213）：核对 IDLE_TP 复用、configTICK_RATE_HZ/TCB_t 位域与 SVC_Handler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 IDLE_TP 复用、configTICK_RATE_HZ/TCB_t 位域与 SVC_Handler 语义，升级后按同一组用例重跑。
 
 ## 知识点 5：示波器/逻辑分析仪下的《深化：平台驱动模型：可观测性与诊断（复盘）》
 
-针对 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机，R06-SW-06-213 建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。在 R06-SW-06-213 的台架记录中，《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。
+针对 《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机，建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。在的台架记录中，《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。
 
-- R06-SW-06-213 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-SW-06-213） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 384 words（1536 B） | 水位 64 words，余量 1280 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -288,35 +277,35 @@ void app_start(void) {
 | 堆与分配 | 8 KB | 最低水位 ≥2 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | -EAGAIN | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-SW-06-213 的数值口径为 calculated，在 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 复核；超差时按故障树核对 IDLE_TP 与 TCB_t。
+- 的数值口径为 calculated，在 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器复核；超差时按故障树核对 IDLE_TP 与 TCB_t。
 
 ## 知识点 6：任务创建与状态机背后的时钟/调度与configTICK_RATE_HZ
 
-R06-SW-06-213 强调 《深化：平台驱动模型：可观测性与诊断（复盘）》 的 任务创建与状态机 存在共享资源竞争：IDLE_TP、configTICK_RATE_HZ 与任务栈都需在初始化阶段一次性规划。FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100；因此在 R06-SW-06-213 中检查 《深化：平台驱动模型：可观测性与诊断（复盘）》 时，IDLE_TP 的外部条件与 configTICK_RATE_HZ 状态必须一起核对。
+ 强调 《深化：平台驱动模型：可观测性与诊断（复盘）》 的任务创建与状态机存在共享资源竞争：IDLE_TP、configTICK_RATE_HZ 与任务栈都需在初始化阶段一次性规划。FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100；因此在中检查 《深化：平台驱动模型：可观测性与诊断（复盘）》 时，IDLE_TP 的外部条件与 configTICK_RATE_HZ 状态必须一起核对。
 
-- 平台事实（R06-SW-06-213）：FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。
-- 对象与接口（R06-SW-06-213）：《深化：平台驱动模型：可观测性与诊断（复盘）》 须同时核对 IDLE_TP、configTICK_RATE_HZ 与 TCB_t 的读回条件。
-- 公式展开（R06-SW-06-213）：tick 周期=1/100 s=10000 µs；栈余=384−64=320 words（1280 B，83.3%）；堆余 8 KB。
+- 平台事实：FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。
+- 对象与接口：《深化：平台驱动模型：可观测性与诊断（复盘）》 须同时核对 IDLE_TP、configTICK_RATE_HZ 与 TCB_t 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=384−64=320 words（1280 B，83.3%）；堆余 8 KB。
 
-- R06-SW-06-213 的公式口径按 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-06-213 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-06-213） | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · RTOS 内核与任务 |
+| 平台参数速查 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | TCB_t、pxReadyTasksLists、configTICK_RATE_HZ、k_thread |
 | 接口调用 | xTaskCreate、vTaskDelay、k_thread_create、k_sleep |
 | 引脚/通道 | TASK_TP、STACK_TP、IDLE_TP |
 | 中断/事件 | SysTick_Handler、PendSV_Handler、SVC_Handler |
 | 错误/边界 | errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY、pdFAIL、-EAGAIN |
-| 平台事实 | FreeRTOS V11.1 任务栈以 StackType_t 字数计（Cortex-M 4 B/word），Zephyr 栈大小以字节计。；FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。 |
+| 平台事实 | FreeRTOS V11.1 任务栈以 StackType_t 字数计（Cortex-M 4 B/word），Zephyr 栈大小以字节计。；FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。|
 | 关键数值 | 3.3 V、200 MHz、tick 100 Hz（10000 µs）、优先级 1/7、栈 384 words（1536 B）、堆 8 KB、tick 周期 10 ms、周期 50 ms、WCET 180 µs、抖动 12.5 µs、ISR 5.2 µs、切换 2.8 µs、互斥 1.2 ms、临界区 3.5 µs、队列 64×4 B、负载 71 %、看门狗 1000 ms、休眠 8.0 µA、唤醒 65 µs、续航天数 1146 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 2048 KB、RAM 256 KB、主频 200 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±20 ppm、容差 ±0.5% |
 
-- R06-SW-06-213 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-06-213） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 200 MHz 主频，tick 100 Hz（10000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 6 任务，优先级 1/7，栈 384 words，水位 64 words |
@@ -327,26 +316,26 @@ R06-SW-06-213 强调 《深化：平台驱动模型：可观测性与诊断（�
 
 ## 知识点 7：代码路径：《深化：平台驱动模型：可观测性与诊断（复盘）》的任务创建与状态机
 
-在 R06-SW-06-213 的 栈分析 版本里，参数按 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 写入，并在串口或 RTT 输出实际读数与状态字。下方主代码给出 《深化：平台驱动模型：可观测性与诊断（复盘）》 在 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 上的最小实现骨架，R06-SW-06-213 的寄存器与 API 均按该平台命名。
+在的栈分析版本里，参数按 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 写入，并在串口或 RTT 输出实际读数与状态字。下方主代码给出 《深化：平台驱动模型：可观测性与诊断（复盘）》 在 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核上的最小实现骨架，的寄存器与 API 均按该平台命名。
 
-- 可复现步骤（R06-SW-06-213）：
-1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录 R06-SW-06-213 的 SW-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录的 SW-06 基线与 2026-12-17 资料版本。
 2. 核对 IDLE_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 configTICK_RATE_HZ、TCB_t，调用 k_thread_create 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 条件触发测试，保存 IDLE_TP 波形或日志与 k_sleep 输出，按 R06-SW-06-213 记录 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB。
-5. 注入 -EAGAIN 对应异常，确认 SVC_Handler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-06-213）。
+4. 以 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 条件触发测试，保存 IDLE_TP 波形或日志与 k_sleep 输出，按记录 tick 100 Hz、优先级 1/7、栈水位 64 words、堆余 8 KB。
+5. 注入 -EAGAIN 对应异常，确认 SVC_Handler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-06-213，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-06-213 | 《深化：平台驱动模型：可观测性与诊断（复盘）》 | 任务创建与状态机 | tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B */
+/*  | 《深化：平台驱动模型：可观测性与诊断（复盘）》 | 任务创建与状态机 | tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B */
 /* 平台：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；工具链：FreeRTOS/Zephyr + RTT/SystemView + 示波器 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  384
-#define R06_PRIO_USER    1
-#define R06_PERIOD_MS    50
-#define R06_WDT_MS       1000
+#define TICK_HZ      100
+#define STACK_WORDS  384
+#define PRIO_USER    1
+#define PERIOD_MS    50
+#define WDT_MS       1000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -364,8 +353,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=1/7, stack=384 words (1536 B) */
     /* 条件：tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B；队列 64 x 4 B，临界区 3.5 us */
@@ -374,37 +363,41 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rtos cid=R06-SW-06-213 reg=configTICK_RATE_HZ pin=IDLE_TP irq=SVC_Handler */
+/* platform=rtos cid= reg=configTICK_RATE_HZ pin=IDLE_TP irq=SVC_Handler */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-06-213，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-06-213 台架/跟踪检查：《深化：平台驱动模型：可观测性与诊断（复盘）》 / 任务创建与状态机
+#  台架/跟踪检查：《深化：平台驱动模型：可观测性与诊断（复盘）》 / 任务创建与状态机
 # 期望：tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B；configTICK_RATE_HZ 读回与写入一致，IDLE_TP 波形/电平正常
 # 若失败：先查 TCB_t 状态位、-EAGAIN 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，再记录 RTOS 内核 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，tick 100 Hz（10 ms）、最大优先级 7、当前任务优先级 1、栈 384 words（1536 B）、堆余 8 KB
-echo "case=R06-SW-06-213 batch=SW-06 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
+echo "case= batch=SW-06 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
 ```
 
 
-> 调试 R06-SW-06-213：《深化：平台驱动模型：可观测性与诊断（复盘）》 在 栈分析 模式出现 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；核对时钟、优先级与 IDLE_TP 电平，读回 configTICK_RATE_HZ/TCB_t 发现 k_thread_create 配置与预期不符，改为 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 后通过。
+> 调试：《深化：平台驱动模型：可观测性与诊断（复盘）》 在栈分析模式出现 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；核对时钟、优先级与 IDLE_TP 电平，读回 configTICK_RATE_HZ/TCB_t 发现 k_thread_create 配置与预期不符，改为 tick 100 Hz（10 ms）、优先级 1/7、栈 384×4 B 后通过。
 
-## 交叉链接（R06-SW-06-213）
+## 交叉链接
 
-> 以下链接把 R06-SW-06-213 中的 《深化：平台驱动模型：可观测性与诊断（复盘）》 与 任务创建与状态机 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：平台驱动模型：可观测性与诊断（复盘）》 与任务创建与状态机放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [FOC 电机控制中断分配：中断控制器与中断优先级（跟踪）](/docs/hardware/r06-hw07-realtime-pin-irq/041-scheduling-11-02-nvic-priority-group)（硬件开发 · HW-07）
-- [深化：l6 系统级调度与多核专题：中断延迟测量实验（跟踪）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-085)（课程路线 · CR-01）
+- [l6 系统级调度与多核专题：中断延迟测量实验（跟踪）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-085)（课程路线 · CR-01）
 - [CH32V307 PLIC 与 RTOS：DMA 与中断并发（Tickless）](/docs/chips/r06-ch06-riscv-domestic-rtos/002-isr-priority-02-15-dma-irq-concurrency)（芯片专栏 · CH-06）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：三重冗余副本与投票：二进制格式与序列化落盘（排错）](/docs/software/r07-sw-06-deepen/r07-deepen-sw-06-028)
+- [三重冗余副本与投票：二进制格式与序列化落盘（排错）](/docs/software/r07-sw-06-deepen/r07-deepen-sw-06-028)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：平台驱动模型：可观测性与诊断（复盘）：预处理/后处理/NMS 与精度（压测）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-032)
+- [平台驱动模型：可观测性与诊断（复盘）：预处理/后处理/NMS 与精度（压测）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-032)
+
+---
+
+**上一篇**：[024-shenhua-obj02-asp02](./024-shenhua-obj02-asp02.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[026-shenhua-obj17-asp28](./026-shenhua-obj17-asp28.md)

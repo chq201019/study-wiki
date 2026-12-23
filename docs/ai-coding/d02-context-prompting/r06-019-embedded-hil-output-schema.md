@@ -1,9 +1,8 @@
 ---
-title: "提示工程：嵌入式 HIL 测试 的结构化输出 Schema"
-description: "嵌入式 HIL 测试 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "embedded-hil", "output-schema"]
+title: "提示工程：嵌入式 HIL 测试的结构化输出 Schema"
+description: "嵌入式 HIL 测试 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：嵌入式 HIL 测试 的结构化输出 Schema
+# 提示工程：嵌入式 HIL 测试的结构化输出 Schema
 
-归档 pppe06：样本 103 组、频率 625 kHz、步长 44 B、电流 220 mA。 核对 pppe06：偏移 0x3CBB，阈值 55 %，超时 562 ms，步长 21 B，样本 90 组，功率 296 mW；主题 嵌入式 HIL 测试 · 结构化输出 Schema。 归档 pppe06：阈值 79 %，校验 0x7B50，接口 ADC，步长 53 KB。
+归档 pppe06：样本 103 组、频率 625 kHz、步长 44 B、电流 220 mA。核对 pppe06：偏移 0x3CBB，阈值 55 %，超时 562 ms，步长 21 B，样本 90 组，功率 296 mW；主题嵌入式 HIL 测试 · 结构化输出 Schema。归档 pppe06：阈值 79 %，校验 0x7B50，接口 ADC，步长 53 KB。
 
 ## 适用范围与核验口径（hrdsog）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 pppe06：总线 SPI、超时 567 ms、样本 27 份、掩码 0x2180、电压 3.4 V。 样例 pppe06：步长 49 B；时钟 88 MHz；阈值 92 %；校验 0x2AFB。 配置 pppe06：阈值 88 %；时钟 71 MHz；电流 243 mA；掩码 0x2180；偏移 0xE5BE。
+对照 pppe06：总线 SPI、超时 567 ms、样本 27 份、掩码 0x2180、电压 3.4 V。样例 pppe06：步长 49 B；时钟 88 MHz；阈值 92 %；校验 0x2AFB。配置 pppe06：阈值 88 %；时钟 71 MHz；电流 243 mA；掩码 0x2180；偏移 0xE5BE。
 
 ## 核心要点（8 条）（hrdsog）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-019） |
 | `promptfoo eval -c eval_embedded-hil-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-019） |
 
-复核 pppe06：接口 ADC，电流 159 mA，阈值 55 %，偏移 0x5393。 基线 pppe06：校验 0x0D37，样本 22 组，偏移 0x37E0，掩码 0x2180，接口 ADC，温度 43 °C。 复核 pppe06：偏移 0x3CBB；接口 PWM；时钟 149 MHz；电压 2.6 V。
+复核 pppe06：接口 ADC，电流 159 mA，阈值 55 %，偏移 0x5393。基线 pppe06：校验 0x0D37，样本 22 组，偏移 0x37E0，掩码 0x2180，接口 ADC，温度 43 °C。复核 pppe06：偏移 0x3CBB；接口 PWM；时钟 149 MHz；电压 2.6 V。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · 结构化输出 Schema（D02-new-019）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000803C / 80 MHz / 70 ms / 3.1 V / 74% / 124 KB / R06-D02 / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000803C / 80 MHz / 70 ms / 3.1 V / 74% / 124 KB / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hrdsog）
 
-跟踪 pppe06：步长 32 B，时钟 229 MHz，偏移 0x37E0，电压 3.3 V，样本 76 组，功率 171 mW。 核对 pppe06：超时 156 ms，样本 87 份，掩码 0xD8C8，偏移 0x5393。 对照 pppe06：频率 46 kHz，超时 410 ms，样本 108 条，功率 688 mW；命令 promptfoo eval -c promptfooconfig.yaml。
+跟踪 pppe06：步长 32 B，时钟 229 MHz，偏移 0x37E0，电压 3.3 V，样本 76 组，功率 171 mW。核对 pppe06：超时 156 ms，样本 87 份，掩码 0xD8C8，偏移 0x5393。对照 pppe06：频率 46 kHz，超时 410 ms，样本 108 条，功率 688 mW；命令 promptfoo eval -c promptfooconfig.yaml。
 
-验收 pppe06：步长 31 B；接口 GPIO；样本 61 份；掩码 0x2180；功率 484 mW。 示例 pppe06：偏移 0x3CBB，阈值 89 %，校验 0xA216，温度 45 °C，电流 585 mA，电压 2.9 V。 核对 pppe06：温度 72 °C，偏移 0x14DB，步长 12 B，掩码 0x2180。
+验收 pppe06：步长 31 B；接口 GPIO；样本 61 份；掩码 0x2180；功率 484 mW。示例 pppe06：偏移 0x3CBB，阈值 89 %，校验 0xA216，温度 45 °C，电流 585 mA，电压 2.9 V。核对 pppe06：温度 72 °C，偏移 0x14DB，步长 12 B，掩码 0x2180。
 
-口径 pppe06：偏移 0x3CBB；总线 DMA；功率 328 mW；电流 290 mA；时钟 102 MHz；阈值 82 %。 归档 pppe06：接口 SPI；校验 0x7B50；偏移 0x37E0；总线 CAN。 口径 pppe06：阈值 92 %；重试 2 次；步长 56 KB；功率 283 mW；电压 3.6 V。 归档 pppe06：校验 0x0D37；偏移 0x14DB；功率 432 mW；步长 19 KB；时钟 41 MHz。 配置 pppe06：掩码 0xAC4F，阈值 58 %，超时 100 ms，时钟 152 MHz，样本 104 条。
+口径 pppe06：偏移 0x3CBB；总线 DMA；功率 328 mW；电流 290 mA；时钟 102 MHz；阈值 82 %。归档 pppe06：接口 SPI；校验 0x7B50；偏移 0x37E0；总线 CAN。口径 pppe06：阈值 92 %；重试 2 次；步长 56 KB；功率 283 mW；电压 3.6 V。归档 pppe06：校验 0x0D37；偏移 0x14DB；功率 432 mW；步长 19 KB；时钟 41 MHz。配置 pppe06：掩码 0xAC4F，阈值 58 %，超时 100 ms，时钟 152 MHz，样本 104 条。
 
 ## 关联阅读（hrdsog）
 
-- R06 配套深化页：[r06-deepen-019-embedded-hil-output-schema.md](r06-deepen-019-embedded-hil-output-schema.md)
-- 同模块 R06 关联页（D02-new-006）：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
+- 配套深化页：[r06-deepen-019-embedded-hil-output-schema.md](r06-deepen-019-embedded-hil-output-schema.md)
+- 同模块关联页（D02-new-006）：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hrdsog）
 
-配置 pppe06：超时 177 ms，校验 0x7B50，接口 ADC，电压 3.1 V。 对照 pppe06：样本 113 份，阈值 83 %，偏移 0x37E0，步长 53 KB，电压 3.1 V。 对照 pppe06：超时 291 ms；阈值 55 %；电压 3.1 V；功率 528 mW；频率 205 kHz；重试 6 次。 验收 pppe06：校验 0x0D37；阈值 94 %；功率 197 mW；步长 25 KB。 提醒 pppe06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 pppe06：记录 D02-new-019 的主题为「嵌入式 HIL 测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 pppe06：超时 177 ms，校验 0x7B50，接口 ADC，电压 3.1 V。对照 pppe06：样本 113 份，阈值 83 %，偏移 0x37E0，步长 53 KB，电压 3.1 V。对照 pppe06：超时 291 ms；阈值 55 %；电压 3.1 V；功率 528 mW；频率 205 kHz；重试 6 次。验收 pppe06：校验 0x0D37；阈值 94 %；功率 197 mW；步长 25 KB。提醒 pppe06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 pppe06：记录 D02-new-019 的主题为「嵌入式 HIL 测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的Few-shot 与反例](./r06-018-embedded-hil-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的注入隔离与验收](./r06-020-embedded-hil-injection-gate.md)

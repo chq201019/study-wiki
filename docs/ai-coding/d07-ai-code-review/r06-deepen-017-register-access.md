@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：寄存器访问与 volatile——R06 失败案例、复现验证与清单"
-description: "寄存器访问与 volatile：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "register", "deepen"]
+title: "深化：AI 辅助代码审查：寄存器访问与 volatile—— 失败案例、复现验证与清单"
+description: "寄存器访问与 volatile：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-017-register-access.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CodeQL 文档 · https://codeql.github.com/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：寄存器访问与 volatile——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：寄存器访问与 volatile—— 失败案例、复现验证与清单
 
-对照 kddj57：温度 36 °C；超时 67 ms；掩码 0x7255；校验 0x1336；阈值 84 %。 配置 kddj57：电压 2.6 V，功率 212 mW，偏移 0x2A85，频率 479 kHz，步长 57 KB，温度 85 °C；主题 寄存器访问与 volatile。 示例 kddj57：接口 UART，功率 560 mW，步长 55 B，偏移 0x8EB6，阈值 59 %，样本 19 份。
+对照 kddj57：温度 36 °C；超时 67 ms；掩码 0x7255；校验 0x1336；阈值 84 %。配置 kddj57：电压 2.6 V，功率 212 mW，偏移 0x2A85，频率 479 kHz，步长 57 KB，温度 85 °C；主题寄存器访问与 volatile。示例 kddj57：接口 UART，功率 560 mW，步长 55 B，偏移 0x8EB6，阈值 59 %，样本 19 份。
 
 ## 适用范围与核验口径（jmyukt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 kddj57：校验 0xE72F；掩码 0x315D；偏移 0x2A85；阈值 80 %。 对照 kddj57：样本 85 份，电流 482 mA，超时 287 ms，时钟 215 MHz。 验收 kddj57：温度 87 °C；电压 3.1 V；时钟 132 MHz；重试 8 次。
+对照 kddj57：校验 0xE72F；掩码 0x315D；偏移 0x2A85；阈值 80 %。对照 kddj57：样本 85 份，电流 482 mA，超时 287 ms，时钟 215 MHz。验收 kddj57：温度 87 °C；电压 3.1 V；时钟 132 MHz；重试 8 次。
 
 ## 核心要点（8 条）（jmyukt）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-017） |
 | `git diff --unified=0 -- src/ \| head -108` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-017） |
 
-跟踪 kddj57：频率 372 kHz，掩码 0x315D，样本 71 组，电压 2.4 V，接口 UART。 对照 kddj57：电流 810 mA，频率 264 kHz，温度 56 °C，时钟 155 MHz。 基线 kddj57：样本 78 组，电压 3.6 V，总线 PWM，步长 42 B，重试 7 轮，温度 41 °C。
+跟踪 kddj57：频率 372 kHz，掩码 0x315D，样本 71 组，电压 2.4 V，接口 UART。对照 kddj57：电流 810 mA，频率 264 kHz，温度 56 °C，时钟 155 MHz。基线 kddj57：样本 78 组，电压 3.6 V，总线 PWM，步长 42 B，重试 7 轮，温度 41 °C。
 
 ```python
 # 主题：寄存器访问与 volatile（D07-deepen-017）
@@ -141,27 +139,31 @@ def test_review_register_access(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0AB / 96 MHz / 181 ms / 3.3 V / 80% / 235 KB / R06-D07 / E0225 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0AB / 96 MHz / 181 ms / 3.3 V / 80% / 235 KB / E0225 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jmyukt）
 
-复核 kddj57：步长 26 B；超时 45 ms；功率 191 mW；总线 PWM；电流 331 mA；温度 76 °C。 复核 kddj57：电压 3.2 V；样本 44 条；接口 UART；功率 684 mW。 示例 kddj57：偏移 0x301B，温度 46 °C，超时 361 ms，样本 30 条，接口 DMA，掩码 0x8A78；命令 git diff --unified=0。
+复核 kddj57：步长 26 B；超时 45 ms；功率 191 mW；总线 PWM；电流 331 mA；温度 76 °C。复核 kddj57：电压 3.2 V；样本 44 条；接口 UART；功率 684 mW。示例 kddj57：偏移 0x301B，温度 46 °C，超时 361 ms，样本 30 条，接口 DMA，掩码 0x8A78；命令 git diff --unified=0。
 
-记录 kddj57：时钟 92 MHz；电流 363 mA；超时 415 ms；总线 ADC。 复核 kddj57：总线 DMA；步长 4 B；电流 580 mA；超时 99 ms。 核对 kddj57：电压 1.8 V；校验 0x03EC；电流 705 mA；样本 65 份。
+记录 kddj57：时钟 92 MHz；电流 363 mA；超时 415 ms；总线 ADC。复核 kddj57：总线 DMA；步长 4 B；电流 580 mA；超时 99 ms。核对 kddj57：电压 1.8 V；校验 0x03EC；电流 705 mA；样本 65 份。
 
-示例 kddj57：偏移 0x301B；电压 1.8 V；频率 608 kHz；功率 648 mW。 对照 kddj57：校验 0xE72F，超时 80 ms，重试 1 轮，接口 I2C，偏移 0xDF4F，电流 380 mA。 复核 kddj57：接口 PWM，重试 2 轮，超时 523 ms，电流 88 mA，总线 CAN。 跟踪 kddj57：校验 0xE72F、温度 95 °C、总线 SPI、功率 59 mW、电压 1.9 V、接口 ADC。 归档 kddj57：接口 PWM，频率 740 kHz，时钟 40 MHz，样本 16 组。
+示例 kddj57：偏移 0x301B；电压 1.8 V；频率 608 kHz；功率 648 mW。对照 kddj57：校验 0xE72F，超时 80 ms，重试 1 轮，接口 I2C，偏移 0xDF4F，电流 380 mA。复核 kddj57：接口 PWM，重试 2 轮，超时 523 ms，电流 88 mA，总线 CAN。跟踪 kddj57：校验 0xE72F、温度 95 °C、总线 SPI、功率 59 mW、电压 1.9 V、接口 ADC。归档 kddj57：接口 PWM，频率 740 kHz，时钟 40 MHz，样本 16 组。
 
 ## 关联阅读（jmyukt）
 
-- R06 基础页：[r06-017-register-access.md](r06-017-register-access.md)
-- 同模块 R06 关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
+- 基础页：[r06-017-register-access.md](r06-017-register-access.md)
+- 同模块关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jmyukt）
 
-样例 kddj57：温度 24 °C；阈值 58 %；时钟 30 MHz；频率 13 kHz；重试 3 次；电流 549 mA。 记录 kddj57：电流 47 mA；接口 ADC；校验 0x53B0；总线 GPIO。 核对 kddj57：接口 I2C；超时 169 ms；步长 15 KB；掩码 0x7513。 样例 kddj57：样本 43 份；接口 ADC；超时 325 ms；步长 19 KB；频率 558 kHz。 提醒 kddj57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器访问与 volatile」记录不符以官方最新页面为准。 核对 kddj57：记录 D07-deepen-017 的主题为「寄存器访问与 volatile」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 kddj57：温度 24 °C；阈值 58 %；时钟 30 MHz；频率 13 kHz；重试 3 次；电流 549 mA。记录 kddj57：电流 47 mA；接口 ADC；校验 0x53B0；总线 GPIO。核对 kddj57：接口 I2C；超时 169 ms；步长 15 KB；掩码 0x7513。样例 kddj57：样本 43 份；接口 ADC；超时 325 ms；步长 19 KB；频率 558 kHz。提醒 kddj57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器访问与 volatile」记录不符以官方最新页面为准。核对 kddj57：记录 D07-deepen-017 的主题为「寄存器访问与 volatile」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：C 与 ESP-IDF 内存生命周期—— 失败案例、复现验证与清](./r06-deepen-016-c-idf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：中断上下文安全—— 失败案例、复现验证与清单](./r06-deepen-018-interrupt-safety.md)

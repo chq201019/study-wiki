@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数（nRF52833-DK · R03-022）"
-description: "nRF52 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数（nRF52833-DK）"
+description: "nRF52 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52833-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数（nRF52833-DK · R03-022）
+# nRF52 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数（nRF52833-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-022
+> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 中断使能、标志清除与服务函数｜控制与命令寄存器**：TWIM_ERRORSRC、TWIM_TASKS_STARTTX；实板测试重点 TWIM_TASKS_STARTRX 的启停位、模式位与时钟使能；低功耗场景关闭未用外设时钟。
 4. **I2C 中断使能、标志清除与服务函数｜状态与错误标志**：TWIM_TASKS_STARTRX、TWIM_EVENTS_TXSTARTED；NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，防止中断风暴或丢事件。
 5. **I2C 中断使能、标志清除与服务函数｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；TWIM/SPIM/UARTE 运用 EasyDMA，TX/RX 缓冲需在 RAM 且传输完成前不可修改；P0.22–P0.27（SPI/I2C/TWIM 常用） 与 P0.26/P0.27（TWIM0 SDA/SCL 常用） 的复用编号要在初始化前锁定。
-6. **I2C 中断使能、标志清除与服务函数｜中断/DMA/过滤器设定**：TWIM_EVENTS_RXSTARTED、TWIM_ENABLE 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；i2c_transfer()（Zephyr） 与 nrfx_twim_init() 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C 中断使能、标志清除与服务函数｜中断/DMA/过滤器设定**：TWIM_EVENTS_RXSTARTED、TWIM_ENABLE 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；i2c_transfer（Zephyr） 与 nrfx_twim_init 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 中断使能、标志清除与服务函数｜四类总线寄存器交叉查验**：同页还需查验 SPI：SPIM_EVENTS_ENDRX；UART：UARTE_ENABLE；CAN：CNF2；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 中断使能、标志清除与服务函数｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 TWIM_TASKS_STARTRX 与 TWIM_EVENTS_RXSTARTED 查明写入生效。
 9. **I2C 中断使能、标志清除与服务函数｜寄存器读回与排错**：用调试器或 nrfjprog --ids 读回关键寄存器；NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） 是「I2C 中断使能、标志清除与服务函数」高发异常；对照 nRF52840 Product Specification v1.11 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-022
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: I2C 中断使能、标志清除与服务函数 | 适用: nRF52833-DK | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -83,68 +81,68 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-围绕 nRF52 的「I2C 中断使能、标志清除与服务函数」，先在实板或仿真中测试 TWIM_TASKS_STARTRX，再对照 TWIM_EVENTS_RXSTARTED 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-022 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「I2C 中断使能、标志清除与服务函数」，先在实板或仿真中测试 TWIM_TASKS_STARTRX，再对照 TWIM_EVENTS_RXSTARTED 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）。
 - NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）。
 - NRF_ERROR_BUSY（TWIM 传输执行中）。
-- 复现边界：R03-022 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「I2C 中断使能、标志清除与服务函数」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-022）
+## 总线实作任务单
 
 - 任务 A（nRF52833-DK）：围绕「I2C 中断使能、标志清除与服务函数」在 TWIM_TASKS_STARTRX 上搭建最小复验，记录 `nrfjprog --eraseall` 的输出，并查验 `TWIM_PSEL.SCL` 的读回值。
-- 任务 B：以 TWIM_EVENTS_RXSTARTED 作交叉复核，对照 `TWIM_FREQUENCY` 与 `P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）` 复核波形、电平与状态标志，记录 R03-022 实测数据。
+- 任务 B：以 TWIM_EVENTS_RXSTARTED 作交叉复核，对照 `TWIM_FREQUENCY` 与 `P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）」边界场景，按本页定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-022｜核验人/日期：______。
+- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-022 复核命令单 | nRF52 | nRF52833-DK
+#  复核命令单 | nRF52 | nRF52833-DK
 # 主题: I2C 中断使能、标志清除与服务函数 | 总线: I2C | 焦点: TWIM_TASKS_STARTRX
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
-echo 'verify R03-022 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；P0.26/P0.27（TWIM0 SDA/SCL 常用） | TWIM_TASKS_STARTRX / TWIM_EVENTS_RXSTARTED 复用与电平核对 | R03-022-P656 |
-| 寄存器与标志 | TWIM_EVENTS_TXSTARTED / TWIM_ENABLE | 示例地址 0x44；按 nRF52840 Product Specification v1.11 读回 | R03-022-R983 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-022-T979 |
-| 错误注入与恢复 | NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 轮询超时 32 ms；清标志后重试并记录波形 | R03-022-E028 |
-| 复核命令与证据 | `nrfutil device list` | nRF52833-DK；保留日志/抓包/寄存器读回 | R03-022-C775 |
+| 本页引脚组合 | P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；P0.26/P0.27（TWIM0 SDA/SCL 常用） | TWIM_TASKS_STARTRX / TWIM_EVENTS_RXSTARTED 复用与电平核对 | |
+| 寄存器与标志 | TWIM_EVENTS_TXSTARTED / TWIM_ENABLE | 示例地址 0x44；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 轮询超时 32 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfutil device list` | nRF52833-DK；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） → TWIM_EVENTS_TXSTARTED → NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） → `nrfutil device list`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-022-nrf52-i2c-6894；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x25 0x1B 0xC1 0xAA [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V852 |
-| V2 | `[S] 0x2A 0xAB 0xD2 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V850 |
-| V3 | `[S] 0x3E 0x15 0xC5 0x35 [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V860 |
-| V4 | `[S] 0x68 0xAC 0x3A 0xBC [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V497 |
-| V5 | `[S] 0x12 0x02 0x16 0x12 [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V051 |
-| V6 | `[S] 0x26 0x6C 0xF8 0xC5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V459 |
-| V7 | `[S] 0x30 0x9F 0x9E 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V175 |
-| V8 | `[S] 0x26 0xFC 0xE6 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | R03-022-V410 |
+| V1 | `[S] 0x25 0x1B 0xC1 0xAA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x2A 0xAB 0xD2 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x3E 0x15 0xC5 0x35 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x68 0xAC 0x3A 0xBC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x12 0x02 0x16 0x12 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x26 0x6C 0xF8 0xC5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x30 0x9F 0x9E 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x26 0xFC 0xE6 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-022 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x44; SPEED=200000; BITRATE=125k; SAMPLE=77; TIMEOUT_MS=32
-echo 'R03-022 i2c nrf52 350427'
+echo ' i2c nrf52 350427'
 ```
 
 ## 来源与口径
@@ -163,5 +161,9 @@ echo 'R03-022 i2c nrf52 350427'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-023（同系列同表型）](./r03-nrf52-periph-023.md)
-- [上一轮同类速查表 R02](./r02-nrf52-periph-022.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-periph-023.md)
+- [上一轮同类速查表](./r02-nrf52-periph-022.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志（nRF52832-DK](./r03-nrf52-periph-021.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器（Seeed XIA](./r03-nrf52-periph-023.md)

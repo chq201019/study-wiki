@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：CI 回归门禁 的测试计划与追踪"
-description: "CI 回归门禁 · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "ci", "test-plan"]
+title: "规格驱动：CI 回归门禁的测试计划与追踪"
+description: "CI 回归门禁 · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：CI 回归门禁 的测试计划与追踪
+# 规格驱动：CI 回归门禁的测试计划与追踪
 
-示例 wuff34：功率 536 mW，偏移 0x613D，重试 1 轮，电流 768 mA，掩码 0xADC0，频率 787 kHz。 跟踪 wuff34：偏移 0x63D3、接口 DMA、超时 593 ms、总线 ADC、电压 2.2 V、电流 530 mA；主题 CI 回归门禁 · 测试计划与追踪。 配置 wuff34：重试 8 次，超时 202 ms，功率 580 mW，电流 222 mA。
+示例 wuff34：功率 536 mW，偏移 0x613D，重试 1 轮，电流 768 mA，掩码 0xADC0，频率 787 kHz。跟踪 wuff34：偏移 0x63D3、接口 DMA、超时 593 ms、总线 ADC、电压 2.2 V、电流 530 mA；主题 CI 回归门禁 · 测试计划与追踪。配置 wuff34：重试 8 次，超时 202 ms，功率 580 mW，电流 222 mA。
 
 ## 适用范围与核验口径（lywhof）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 wuff34：功率 865 mW；温度 90 °C；电流 639 mA；接口 GPIO。 基线 wuff34：电流 569 mA，功率 858 mW，校验 0x8CA9，掩码 0xDF5C。 示例 wuff34：阈值 95 %；总线 UART；接口 CAN；样本 60 份。
+复核 wuff34：功率 865 mW；温度 90 °C；电流 639 mA；接口 GPIO。基线 wuff34：电流 569 mA，功率 858 mW，校验 0x8CA9，掩码 0xDF5C。示例 wuff34：阈值 95 %；总线 UART；接口 CAN；样本 60 份。
 
 ## 核心要点（8 条）（lywhof）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-025） |
 | `pytest -q -k ci_test_plan --junitxml=reports/ci-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-025） |
 
-复核 wuff34：步长 20 KB；超时 205 ms；电流 734 mA；掩码 0xDF5C。 记录 wuff34：总线 CAN，温度 64 °C，步长 63 B，重试 7 轮，功率 380 mW。 核对 wuff34：接口 DMA，校验 0x9FD0，功率 843 mW，重试 6 轮，超时 306 ms。
+复核 wuff34：步长 20 KB；超时 205 ms；电流 734 mA；掩码 0xDF5C。记录 wuff34：总线 CAN，温度 64 °C，步长 63 B，重试 7 轮，功率 380 mW。核对 wuff34：接口 DMA，校验 0x9FD0，功率 843 mW，重试 6 轮，超时 306 ms。
 
 ```markdown
 # 测试计划：CI 回归门禁 · 测试计划与追踪（D03-new-025）
@@ -139,27 +138,30 @@ def test_acceptance_ci_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0AB / 96 MHz / 181 ms / 3.3 V / 62% / 235 KB / R06-D03 / E01012 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0AB / 96 MHz / 181 ms / 3.3 V / 62% / 235 KB / E01012 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lywhof）
 
-样例 wuff34：掩码 0xE73C；电压 3.3 V；电流 816 mA；校验 0x3524；样本 55 份；温度 38 °C。 样例 wuff34：重试 7 次，超时 479 ms，步长 26 KB，电压 3.5 V，接口 SPI。 基线 wuff34：时钟 205 MHz，电流 413 mA，超时 62 ms，步长 29 KB，校验 0x0BA5；命令 pytest --collect-only -q。
+样例 wuff34：掩码 0xE73C；电压 3.3 V；电流 816 mA；校验 0x3524；样本 55 份；温度 38 °C。样例 wuff34：重试 7 次，超时 479 ms，步长 26 KB，电压 3.5 V，接口 SPI。基线 wuff34：时钟 205 MHz，电流 413 mA，超时 62 ms，步长 29 KB，校验 0x0BA5；命令 pytest --collect-only -q。
 
-对照 wuff34：电流 809 mA；样本 73 组；频率 132 kHz；超时 126 ms；阈值 91 %。 跟踪 wuff34：功率 368 mW、阈值 55 %、校验 0x8CA9、时钟 91 MHz、重试 3 次、接口 SPI。 记录 wuff34：电流 348 mA，时钟 65 MHz，频率 686 kHz，重试 3 轮，步长 48 KB。
+对照 wuff34：电流 809 mA；样本 73 组；频率 132 kHz；超时 126 ms；阈值 91 %。跟踪 wuff34：功率 368 mW、阈值 55 %、校验 0x8CA9、时钟 91 MHz、重试 3 次、接口 SPI。记录 wuff34：电流 348 mA，时钟 65 MHz，频率 686 kHz，重试 3 轮，步长 48 KB。
 
-跟踪 wuff34：温度 94 °C，校验 0x9FD0，重试 4 轮，功率 859 mW。 归档 wuff34：接口 DMA；掩码 0x4597；阈值 69 %；偏移 0x3EB2；频率 268 kHz。 跟踪 wuff34：功率 309 mW，总线 I2C，校验 0x8CA9，掩码 0xDF5C，样本 86 组。 口径 wuff34：样本 26 份，电流 168 mA，阈值 60 %，偏移 0x3EB2，掩码 0xADC0，校验 0xAB39。 样例 wuff34：超时 487 ms、总线 SPI、重试 7 轮、校验 0x3524、时钟 67 MHz。
+跟踪 wuff34：温度 94 °C，校验 0x9FD0，重试 4 轮，功率 859 mW。归档 wuff34：接口 DMA；掩码 0x4597；阈值 69 %；偏移 0x3EB2；频率 268 kHz。跟踪 wuff34：功率 309 mW，总线 I2C，校验 0x8CA9，掩码 0xDF5C，样本 86 组。口径 wuff34：样本 26 份，电流 168 mA，阈值 60 %，偏移 0x3EB2，掩码 0xADC0，校验 0xAB39。样例 wuff34：超时 487 ms、总线 SPI、重试 7 轮、校验 0x3524、时钟 67 MHz。
 
 ## 关联阅读（lywhof）
 
-- R06 原位补强原页：[r01-011-spec-version.md](r01-011-spec-version.md)
-- 同模块 R06 关联页（D03-new-008）：[r06-008-integration-contract.md](r06-008-integration-contract.md)
+- 同模块关联页（D03-new-008）：[r06-008-integration-contract.md](r06-008-integration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lywhof）
 
-归档 wuff34：步长 10 KB、校验 0x9FD0、总线 GPIO、时钟 77 MHz、样本 25 组、接口 GPIO。 配置 wuff34：掩码 0xE73C；电压 2.3 V；重试 1 轮；样本 17 组；接口 GPIO；偏移 0x4019。 核对 wuff34：功率 571 mW；重试 1 轮；频率 443 kHz；样本 107 组。 示例 wuff34：超时 340 ms，偏移 0x613D，总线 ADC，功率 784 mW。 提醒 wuff34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 测试计划与追踪」记录不符以官方最新页面为准。 核对 wuff34：记录 D03-new-025 的主题为「CI 回归门禁 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+归档 wuff34：步长 10 KB、校验 0x9FD0、总线 GPIO、时钟 77 MHz、样本 25 组、接口 GPIO。配置 wuff34：掩码 0xE73C；电压 2.3 V；重试 1 轮；样本 17 组；接口 GPIO；偏移 0x4019。核对 wuff34：功率 571 mW；重试 1 轮；频率 443 kHz；样本 107 组。示例 wuff34：超时 340 ms，偏移 0x613D，总线 ADC，功率 784 mW。提醒 wuff34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 测试计划与追踪」记录不符以官方最新页面为准。核对 wuff34：记录 D03-new-025 的主题为「CI 回归门禁 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CI 回归门禁的Given-When-Then 验收](./r06-024-ci-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-001-unit-prd.md)

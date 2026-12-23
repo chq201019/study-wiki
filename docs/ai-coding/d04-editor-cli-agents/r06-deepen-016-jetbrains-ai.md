@@ -1,12 +1,10 @@
 ---
 title: "深化：JetBrains AI Assistant 的非交互批量、权限回退与审计核验"
-description: "JetBrains AI Assistant 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "jetbrains-ai", "deepen"]
+description: "JetBrains AI Assistant 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-016-jetbrains-ai.md"
 fact_card: true
 official_page: "https://www.jetbrains.com/help/ai-assistant/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：JetBrains AI Assistant 的非交互批量、权限回退与审计核验
+# JetBrains AI Assistant 的非交互批量、权限回退与审计核验
 
-核对 qnsv26：样本 54 条；电流 537 mA；频率 146 kHz；温度 94 °C；接口 CAN。 记录 qnsv26：重试 8 轮；时钟 224 MHz；步长 48 KB；阈值 94 %；频率 106 kHz；主题 JetBrains AI Assistant 的非交互批量、权限回退与审计核验。 核对 qnsv26：阈值 83 %；温度 67 °C；接口 UART；样本 116 组；掩码 0xF0D1；重试 4 轮。
+核对 qnsv26：样本 54 条；电流 537 mA；频率 146 kHz；温度 94 °C；接口 CAN。记录 qnsv26：重试 8 轮；时钟 224 MHz；步长 48 KB；阈值 94 %；频率 106 kHz；主题 JetBrains AI Assistant 的非交互批量、权限回退与审计核验。核对 qnsv26：阈值 83 %；温度 67 °C；接口 UART；样本 116 组；掩码 0xF0D1；重试 4 轮。
 
 ## 适用范围与核验口径（nvskya）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 qnsv26：步长 29 KB，温度 47 °C，接口 I2C，掩码 0xEBE1，电流 749 mA，总线 PWM。 对照 qnsv26：电压 2.3 V；功率 650 mW；校验 0x1535；步长 2 KB；频率 91 kHz。 样例 qnsv26：超时 255 ms，重试 3 次，时钟 201 MHz，校验 0x5C47。
+配置 qnsv26：步长 29 KB，温度 47 °C，接口 I2C，掩码 0xEBE1，电流 749 mA，总线 PWM。对照 qnsv26：电压 2.3 V；功率 650 mW；校验 0x1535；步长 2 KB；频率 91 kHz。样例 qnsv26：超时 255 ms，重试 3 次，时钟 201 MHz，校验 0x5C47。
 
 ## 核心要点（8 条）（nvskya）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开 pytest、git diff 与必要读取路径（CAN / 71 ms / 核验日期：2026-12-17）（D04-deepen-016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 78 ms / 核验日期：2026-12-17）（D04-deepen-016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（UART / 85 ms / 核验日期：2026-12-17）（D04-deepen-016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 92 ms / 核验日期：2026-12-17）（D04-deepen-016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 92 ms / 核验日期：2026-12-17）（D04-deepen-016）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 99 ms / 核验日期：2026-12-17）（D04-deepen-016）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 106 ms / 核验日期：2026-12-17）（D04-deepen-016）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-016） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-016） |
 
-跟踪 qnsv26：偏移 0x83DD；校验 0x2C8A；电流 366 mA；时钟 85 MHz；步长 2 B。 跟踪 qnsv26：超时 178 ms，电流 598 mA，频率 772 kHz，掩码 0xEBE1。 核对 qnsv26：重试 2 次，频率 384 kHz，校验 0x1535，温度 32 °C。
+跟踪 qnsv26：偏移 0x83DD；校验 0x2C8A；电流 366 mA；时钟 85 MHz；步长 2 B。跟踪 qnsv26：超时 178 ms，电流 598 mA，频率 772 kHz，掩码 0xEBE1。核对 qnsv26：重试 2 次，频率 384 kHz，校验 0x1535，温度 32 °C。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D04-deepen-016）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000308D / 40 MHz / 151 ms / 3.4 V / 88% / 205 KB / R06-D04 / E0793 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000308D / 40 MHz / 151 ms / 3.4 V / 88% / 205 KB / E0793 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nvskya）
 
-验收 qnsv26：步长 44 KB、重试 8 轮、掩码 0xF3CA、阈值 71 %。 对照 qnsv26：掩码 0xF75D，电压 1.9 V，校验 0x1535，电流 658 mA，超时 116 ms。 验收 qnsv26：校验 0x5EC9；功率 259 mW；样本 37 份；重试 1 轮；阈值 84 %；命令 junie --version。
+验收 qnsv26：步长 44 KB、重试 8 轮、掩码 0xF3CA、阈值 71 %。对照 qnsv26：掩码 0xF75D，电压 1.9 V，校验 0x1535，电流 658 mA，超时 116 ms。验收 qnsv26：校验 0x5EC9；功率 259 mW；样本 37 份；重试 1 轮；阈值 84 %；命令 junie --version。
 
-示例 qnsv26：超时 186 ms；掩码 0x1A09；总线 CAN；校验 0x5C47。 归档 qnsv26：功率 486 mW；接口 UART；掩码 0xF3CA；频率 710 kHz。 样例 qnsv26：重试 8 次、接口 I2C、温度 37 °C、掩码 0xEBE1、校验 0xF704。
+示例 qnsv26：超时 186 ms；掩码 0x1A09；总线 CAN；校验 0x5C47。归档 qnsv26：功率 486 mW；接口 UART；掩码 0xF3CA；频率 710 kHz。样例 qnsv26：重试 8 次、接口 I2C、温度 37 °C、掩码 0xEBE1、校验 0xF704。
 
-归档 qnsv26：步长 55 KB、偏移 0xFAFC、频率 321 kHz、时钟 12 MHz、电流 229 mA。 基线 qnsv26：偏移 0x83DD；时钟 145 MHz；掩码 0xF3CA；总线 DMA。 核对 qnsv26：温度 59 °C；功率 697 mW；电压 3.1 V；样本 39 组；校验 0xF704。 基线 qnsv26：频率 42 kHz；总线 PWM；偏移 0x8295；样本 23 组。 跟踪 qnsv26：总线 SPI，超时 204 ms，步长 10 B，样本 18 条。
+归档 qnsv26：步长 55 KB、偏移 0xFAFC、频率 321 kHz、时钟 12 MHz、电流 229 mA。基线 qnsv26：偏移 0x83DD；时钟 145 MHz；掩码 0xF3CA；总线 DMA。核对 qnsv26：温度 59 °C；功率 697 mW；电压 3.1 V；样本 39 组；校验 0xF704。基线 qnsv26：频率 42 kHz；总线 PWM；偏移 0x8295；样本 23 组。跟踪 qnsv26：总线 SPI，超时 204 ms，步长 10 B，样本 18 条。
 
 ## 关联阅读（nvskya）
 
-- R06 基础页：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
-- 同模块 R06 关联页（D04-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 基础页：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
+- 同模块关联页（D04-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ywp63：样本 57 条，阈值 68%，超时 370 ms，校验 0x0E5B，ADC 总线 195 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。 记录 ywp63：样本 91 条，阈值 93%，超时 51 ms，校验 0x087F，GPIO 总线 184 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。 记录 ywp63：样本 72 条，阈值 94%，超时 415 ms，校验 0x06EF，PWM 总线 136 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。 记录 ywp63：样本 63 条，阈值 82%，超时 430 ms，校验 0x0380，PWM 总线 10 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。
+记录 ywp63：样本 57 条，阈值 68%，超时 370 ms，校验 0x0E5B，ADC 总线 195 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。记录 ywp63：样本 91 条，阈值 93%，超时 51 ms，校验 0x087F，GPIO 总线 184 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。记录 ywp63：样本 72 条，阈值 94%，超时 415 ms，校验 0x06EF，PWM 总线 136 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。记录 ywp63：样本 63 条，阈值 82%，超时 430 ms，校验 0x0380，PWM 总线 10 MHz，主题 JetBrains AI Assistant 的非交互批量、权限回退与审，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（nvskya）
 
-跟踪 qnsv26：阈值 86 %、时钟 227 MHz、接口 PWM、重试 8 轮、步长 14 KB、功率 268 mW。 跟踪 qnsv26：阈值 71 %，样本 76 条，掩码 0xF3CA，偏移 0x1D0B。 基线 qnsv26：阈值 61 %；接口 UART；重试 2 次；时钟 21 MHz。 对照 qnsv26：时钟 194 MHz、接口 DMA、电流 254 mA、重试 7 次、温度 58 °C、步长 35 B。 提醒 qnsv26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「JetBrains AI Assistant 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 qnsv26：记录 D04-deepen-016 的主题为「JetBrains AI Assistant 的非交互批量、权限回退与审计核验」，命令 junie --version 的退出码与原始输出需一并归档。
+跟踪 qnsv26：阈值 86 %、时钟 227 MHz、接口 PWM、重试 8 轮、步长 14 KB、功率 268 mW。跟踪 qnsv26：阈值 71 %，样本 76 条，掩码 0xF3CA，偏移 0x1D0B。基线 qnsv26：阈值 61 %；接口 UART；重试 2 次；时钟 21 MHz。对照 qnsv26：时钟 194 MHz、接口 DMA、电流 254 mA、重试 7 次、温度 58 °C、步长 35 B。提醒 qnsv26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「JetBrains AI Assistant 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 qnsv26：记录 D04-deepen-016 的主题为「JetBrains AI Assistant 的非交互批量、权限回退与审计核验」，命令 junie --version 的退出码与原始输出需一并归档。
 
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JetBrains Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[OpenHands 的非交互批量、权限回退与审计核验](./r06-deepen-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Zed 的非交互批量、权限回退与审计核验](./r06-deepen-017-zed.md)

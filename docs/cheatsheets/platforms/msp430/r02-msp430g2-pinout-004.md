@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 引脚映射速查表：PxSEL 复用与 SBW 调试引脚（MSP430G2231 · R02-004）"
-description: "MSP430G2 LaunchPad 引脚映射速查表：PxSEL 复用与 SBW 调试引脚；适用 MSP430G2231 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 引脚映射速查表：PxSEL 复用与 SBW 调试引脚（MSP430G2231）"
+description: "MSP430G2 LaunchPad 引脚映射速查表：PxSEL 复用与 SBW 调试引脚；适用 MSP430G2231 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
   - "series/msp430g2"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430g2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2231 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 引脚映射速查表：PxSEL 复用与 SBW 调试引脚（MSP430G2231 · R02-004）
+# MSP430G2 LaunchPad 引脚映射速查表：PxSEL 复用与 SBW 调试引脚（MSP430G2231）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2231）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2231）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（PxSEL 复用与 SBW 调试引脚）**：超声波 HC-SR04（P1.1/P1.2，注意 5V 分压）、光敏 ADC（P1.0/A0 或 P1.3/A3）、低功耗唤醒按键（P1.3 中断 + LPM3） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.8–3.6 V（LaunchPad 3.3 V） 设计电平与限流。
 9. **PxSEL 复用与 SBW 调试引脚｜低功耗与定时引脚约束**：借助 SR 的 CPUOFF/OSCOFF/SCG0/SCG1 位或 __bis_SR_register(LPM3_bits + GIE)；低功耗唤醒引脚需来自 WDTCTL 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **PxSEL 复用与 SBW 调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（MSP430G2231、MSP430G2955）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用复核 · PxSEL 复用与 SBW 调试引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **迁移与原理图复用复核 · PxSEL 复用与 SBW 调试引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源（PxSEL 复用与 SBW 调试引脚）**：核验日期 2026-12-16；基于 TI MSP-EXP430G2ET LaunchPad User's Guide SLAU772 与 TI MSP430x2xx Family User's Guide SLAU144；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · MSP430G2231 · R02-004
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · MSP430G2231 · 
  * 主题: PxSEL 复用与 SBW 调试引脚 | 焦点: XTAL1/XIN、XTAL2/XOUT（32.768 kHz 晶振） */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -78,7 +76,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 MSP430G2 LaunchPad（MSP430G2231）的「PxSEL 复用与 SBW 调试引脚」场景，先锁定焦点资源 XTAL1/XIN、XTAL2/XOUT（32.768 kHz 晶振） 与 P1.0（LED1/TA0.0/A0/普通 IO），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 MSP430G2 LaunchPad（MSP430G2231）的「PxSEL 复用与 SBW 调试引脚」场景，先锁定焦点资源 XTAL1/XIN、XTAL2/XOUT（32.768 kHz 晶振） 与 P1.0（LED1/TA0.0/A0/普通 IO），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「PxSEL 复用与 SBW 调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（MSP430G2231）：围绕「PxSEL 复用与 SBW 调试引脚」在 XTAL1/XIN、XTAL2/XOUT（32.768 kHz 晶振） 上搭建最小测试，记录 `msp430-size firmware.elf` 的输出，并比对 `CALDCO_xx/CALBC1_xx` 的读回值。
-- 任务 B：以 P1.0（LED1/TA0.0/A0/普通 IO） 作交叉排查，对照 `TA0CTL（TASSEL/ID/ MC/TACLR/TAIE）` 与 `TIMER0_A1_VECTOR（CCR1/2/TAIFG）` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 P1.0（LED1/TA0.0/A0/普通 IO） 作交叉排查，对照 `TA0CTL（TASSEL/ID/ MC/TACLR/TAIE）` 与 `TIMER0_A1_VECTOR（CCR1/2/TAIFG）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「写 WDTCTL 触发复位（未带 WDTPW=0x5A00 高字节）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'erase'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430G2231｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 MSP430G2231｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | MSP430G2 LaunchPad | MSP430G2231
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2231
 # 主题: PxSEL 复用与 SBW 调试引脚 | 焦点: XTAL1/XIN、XTAL2/XOUT（32.768 kHz 晶振）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-msp430g2-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-msp430g2-pinout-005.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 引脚映射速查表：定时器通道与 PWM 输出引脚（MSP43](./r02-msp430g2-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 引脚映射速查表：低功耗唤醒引脚（MSP430G2955](./r02-msp430g2-pinout-005.md)

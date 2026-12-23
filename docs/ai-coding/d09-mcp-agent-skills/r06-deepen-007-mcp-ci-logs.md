@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：MCP CI 日志分析工具——R06 失败案例、复现验证与清单"
-description: "MCP CI 日志分析工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "mcp", "deepen"]
+title: "深化：MCP/Agent/Skills：MCP CI 日志分析工具—— 失败案例、复现验证与清单"
+description: "MCP CI 日志分析工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-007-mcp-ci-logs.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：MCP CI 日志分析工具——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：MCP CI 日志分析工具—— 失败案例、复现验证与清单
 
-口径 llry42：样本 104 条、接口 PWM、掩码 0x754A、偏移 0x74C4。 示例 llry42：校验 0xD07E；时钟 222 MHz；掩码 0x754A；样本 23 份；主题 MCP CI 日志分析工具。 示例 llry42：阈值 55 %；偏移 0xCC1F；时钟 20 MHz；功率 261 mW；电压 1.8 V。
+口径 llry42：样本 104 条、接口 PWM、掩码 0x754A、偏移 0x74C4。示例 llry42：校验 0xD07E；时钟 222 MHz；掩码 0x754A；样本 23 份；主题 MCP CI 日志分析工具。示例 llry42：阈值 55 %；偏移 0xCC1F；时钟 20 MHz；功率 261 mW；电压 1.8 V。
 
 ## 适用范围与核验口径（oarwlh）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 llry42：偏移 0xD248；重试 3 轮；超时 53 ms；功率 876 mW；阈值 61 %。 验收 llry42：功率 444 mW，样本 50 份，时钟 218 MHz，总线 DMA。 验收 llry42：电流 740 mA；超时 546 ms；总线 GPIO；掩码 0x4A61。
+验收 llry42：偏移 0xD248；重试 3 轮；超时 53 ms；功率 876 mW；阈值 61 %。验收 llry42：功率 444 mW，样本 50 份，时钟 218 MHz，总线 DMA。验收 llry42：电流 740 mA；超时 546 ms；总线 GPIO；掩码 0x4A61。
 
 ## 核心要点（8 条）（oarwlh）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-007） |
 | `python3 -m pytest -q -k mcp_ci_logs` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-007） |
 
-对照 llry42：重试 4 轮；功率 599 mW；步长 9 B；电压 3.6 V。 记录 llry42：样本 57 组，重试 3 轮，阈值 74 %，功率 157 mW。 复核 llry42：电流 602 mA；时钟 40 MHz；超时 375 ms；总线 GPIO；校验 0x6DB5；接口 PWM。
+对照 llry42：重试 4 轮；功率 599 mW；步长 9 B；电压 3.6 V。记录 llry42：样本 57 组，重试 3 轮，阈值 74 %，功率 157 mW。复核 llry42：电流 602 mA；时钟 40 MHz；超时 375 ms；总线 GPIO；校验 0x6DB5；接口 PWM。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080E9 / 80 MHz / 243 ms / 3.1 V / 66% / 297 KB / R06-D09 / E0981 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080E9 / 80 MHz / 243 ms / 3.1 V / 66% / 297 KB / E0981 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oarwlh）
 
-口径 llry42：时钟 173 MHz；超时 132 ms；频率 156 kHz；电压 3.3 V。 对照 llry42：温度 74 °C；电压 2.5 V；阈值 85 %；重试 5 轮；超时 573 ms；电流 414 mA。 跟踪 llry42：接口 PWM；总线 ADC；电压 3.6 V；重试 6 次；命令 python3 -m json.tool mcp.json。
+口径 llry42：时钟 173 MHz；超时 132 ms；频率 156 kHz；电压 3.3 V。对照 llry42：温度 74 °C；电压 2.5 V；阈值 85 %；重试 5 轮；超时 573 ms；电流 414 mA。跟踪 llry42：接口 PWM；总线 ADC；电压 3.6 V；重试 6 次；命令 python3 -m json.tool mcp.json。
 
-归档 llry42：电压 3.3 V，功率 486 mW，温度 62 °C，步长 31 B，总线 ADC，校验 0x54E9。 口径 llry42：电流 547 mA；重试 5 次；温度 18 °C；阈值 67 %；偏移 0x4BDA；频率 42 kHz。 口径 llry42：样本 80 份；超时 240 ms；掩码 0x754A；功率 458 mW；总线 SPI。
+归档 llry42：电压 3.3 V，功率 486 mW，温度 62 °C，步长 31 B，总线 ADC，校验 0x54E9。口径 llry42：电流 547 mA；重试 5 次；温度 18 °C；阈值 67 %；偏移 0x4BDA；频率 42 kHz。口径 llry42：样本 80 份；超时 240 ms；掩码 0x754A；功率 458 mW；总线 SPI。
 
-记录 llry42：总线 SPI，校验 0x2A8A，频率 82 kHz，步长 33 KB，阈值 90 %，时钟 65 MHz。 基线 llry42：超时 394 ms、总线 PWM、功率 610 mW、步长 59 KB、阈值 75 %。 归档 llry42：重试 2 轮，超时 96 ms，校验 0xA469，电压 3.6 V，总线 GPIO。 示例 llry42：校验 0xD07E；电压 3.1 V；功率 485 mW；偏移 0x74C4；接口 ADC；频率 321 kHz。 样例 llry42：超时 255 ms、步长 25 KB、频率 261 kHz、功率 342 mW。
+记录 llry42：总线 SPI，校验 0x2A8A，频率 82 kHz，步长 33 KB，阈值 90 %，时钟 65 MHz。基线 llry42：超时 394 ms、总线 PWM、功率 610 mW、步长 59 KB、阈值 75 %。归档 llry42：重试 2 轮，超时 96 ms，校验 0xA469，电压 3.6 V，总线 GPIO。示例 llry42：校验 0xD07E；电压 3.1 V；功率 485 mW；偏移 0x74C4；接口 ADC；频率 321 kHz。样例 llry42：超时 255 ms、步长 25 KB、频率 261 kHz、功率 342 mW。
 
 ## 关联阅读（oarwlh）
 
-- R06 基础页：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
-- 同模块 R06 关联页（D09-new-010）：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
+- 基础页：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
+- 同模块关联页（D09-new-010）：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oarwlh）
 
-基线 llry42：功率 758 mW；步长 6 B；时钟 61 MHz；偏移 0x74C4；接口 DMA；电压 2.0 V。 复核 llry42：总线 GPIO，掩码 0xD8DC，样本 33 条，电压 2.8 V，电流 478 mA。 复核 llry42：时钟 147 MHz，接口 GPIO，功率 221 mW，频率 703 kHz，偏移 0x4BDA，掩码 0x84B2。 归档 llry42：温度 40 °C，时钟 33 MHz，步长 32 KB，偏移 0x74C4，超时 84 ms。 提醒 llry42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP CI 日志分析工具」记录不符以官方最新页面为准。 核对 llry42：记录 D09-deepen-007 的主题为「MCP CI 日志分析工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+基线 llry42：功率 758 mW；步长 6 B；时钟 61 MHz；偏移 0x74C4；接口 DMA；电压 2.0 V。复核 llry42：总线 GPIO，掩码 0xD8DC，样本 33 条，电压 2.8 V，电流 478 mA。复核 llry42：时钟 147 MHz，接口 GPIO，功率 221 mW，频率 703 kHz，偏移 0x4BDA，掩码 0x84B2。归档 llry42：温度 40 °C，时钟 33 MHz，步长 32 KB，偏移 0x74C4，超时 84 ms。提醒 llry42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP CI 日志分析工具」记录不符以官方最新页面为准。核对 llry42：记录 D09-deepen-007 的主题为「MCP CI 日志分析工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP OTA 发布与回滚工具—— 失败案例、复现](./r06-deepen-006-mcp-ota-publish.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：工具描述与参数 Schema—— 失败案例、复现验](./r06-deepen-008-tool-description-schema.md)

@@ -1,18 +1,16 @@
 ---
-title: "STC8 API 对照速查表：看门狗 API（STC8A8K64D4 · R02-002）"
-description: "STC8 API 对照速查表：看门狗 API；适用 STC8A8K64D4 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC8 API 对照速查表：看门狗 API（STC8A8K64D4）"
+description: "STC8 API 对照速查表：看门狗 API；适用 STC8A8K64D4 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
   - "series/stc8"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
 series: "stc8"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64D4 / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 API 对照速查表：看门狗 API（STC8A8K64D4 · R02-002）
+# STC8 API 对照速查表：看门狗 API（STC8A8K64D4）
 
-> **适用型号/版本**：STC8（代表：STC8A8K64D4）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STC8（代表：STC8A8K64D4）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **看门狗 API / ISR、RTOS 与并发模型**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **不同层/框架 API 对照 · 看门狗 API**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STC8 相应 SDK 名称，跨平台对照表单独成表防止混用。
 10. **调试与复验 API 用法（看门狗 API）**：packihx firmware.ihx > firmware.hex；结合 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **看门狗 API｜迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
-12. **看门狗 API / 来源与核验**：核验日期 2026-12-16；参照 STC8H 定时器/互补 PWM/ADC/DMA/USB 章节 与 STC-ISP v6.9x 下载与 USB 下载说明；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
+11. **看门狗 API｜迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
+12. **看门狗 API / 来源与核验**：核验日期 2026-12-16；参照 STC8H 定时器/互补 PWM/ADC/DMA/USB 章节与 STC-ISP v6.9x 下载与 USB 下载说明；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) INT · STC8 · STC8A8K64D4 · R02-002
+/* SDCC 4.4.0 (mcs51) INT · STC8 · STC8A8K64D4 · 
  * 主题: 看门狗 API | 焦点: P_SW2 /= ...;（PWM/外设引脚映射） */
 #include <8051.h>
 void int0_isr(void) __interrupt(0) { P1 ^= 0x01; }
@@ -75,7 +73,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STC8A8K64D4 的「看门狗 API」比对清单排查 P_SW2 /= ...;（PWM/外设引脚映射） 与 CCON = 0x40; CMOD = 0x02;，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STC8A8K64D4 的「看门狗 API」比对清单排查 P_SW2 /= ...;（PWM/外设引脚映射） 与 CCON = 0x40; CMOD = 0x02;，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「看门狗 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STC8A8K64D4）：围绕「看门狗 API」在 P_SW2 /= ...;（PWM/外设引脚映射） 上搭建最小复验，记录 `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` 的输出，并复核 `P_SW1/P_SW2/P_SW3（外设引脚切换）` 的读回值。
-- 任务 B：以 CCON = 0x40; CMOD = 0x02; 作交叉排查，对照 `TH1/TL1` 与 `INT0（0003H）` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 CCON = 0x40; CMOD = 0x02; 作交叉排查，对照 `TH1/TL1` 与 `INT0（0003H）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「1T 定时器初值按 12T 算导致周期错 12 倍」边界场景，按本篇定位步骤排查并用 `STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC8A8K64D4｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STC8A8K64D4｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STC8 | STC8A8K64D4
+#  复核命令单 | STC8 | STC8A8K64D4
 # 主题: 看门狗 API | 焦点: P_SW2 /= ...;（PWM/外设引脚映射）
 s51 -t 8051 firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stc8-api-003.md)
+- [相关速查表：（同系列同表型）](./r02-stc8-api-003.md)
+
+---
+
+**上一篇**：[STC8 API 对照速查表：低功耗进入与唤醒 API（STC8H8K64U](./r02-stc8-api-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 API 对照速查表：RTC/低功耗定时 API（STC8G1K08A](./r02-stc8-api-003.md)

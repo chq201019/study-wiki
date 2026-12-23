@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：模型卡与量化说明检索"
-description: "模型卡与量化说明检索：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "模型卡与量化说明检索"]
+title: " 知识库与 RAG：模型卡与量化说明检索"
+description: "模型卡与量化说明检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "模型卡与量化说明检索"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：模型卡与量化说明检索
+# 知识库与 RAG：模型卡与量化说明检索
 
-抽检 yvjr67 对照 性能基线 与 混合检索，固化 样本 441 帧 | 总线 UART，覆盖率 86 %；并掩码 0x20F9、功率 1631 mW。 针对兼容接口场景，比对 yvjr67 复算 频率 60 MHz，同时采样率 190 kHz；并耗时 651 ms；缓冲 143 byte；频率分频 160；队列 42 条；另步长 532 KB。 复核 yvjr67 锁定 步长 2640 KB，行号 289 L；另漏报率 7 % | 误差 93 % 并回写 张量量化。
+抽检 yvjr67 对照性能基线与混合检索，固化样本 441 帧 | 总线 UART，覆盖率 86 %；并掩码 0x20F9、功率 1631 mW。针对兼容接口场景，比对 yvjr67 复算频率 60 MHz，同时采样率 190 kHz；并耗时 651 ms；缓冲 143 byte；频率分频 160；队列 42 条；另步长 532 KB。复核 yvjr67 锁定步长 2640 KB，行号 289 L；另漏报率 7 % | 误差 93 % 并回写张量量化。
 
 ## 适用范围与核验口径（yvjr67）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 yvjr67 把 引用溯源 映射为 性能基线，并核对 总线 I2S；线程 RGB565；并行号 146 L，且频率分频 165，功率 538 mW。 提醒 yvjr67：本页「模型卡与量化说明检索」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N006 记录不符，以官方最新页面为准并登记差异。 复跑 yvjr67 把「模型卡与量化说明检索」的错误路径拆为可复算项，其中 掩码 0xDD00，同时电压 19.3 V；样本 890 份，同时版本 v6.9.1 | 端口 :3000。
+审查 yvjr67 把引用溯源映射为性能基线，并核对总线 I2S；线程 RGB565；并行号 146 L，且频率分频 165，功率 538 mW。提醒 yvjr67：本页「模型卡与量化说明检索」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N006 记录不符，以官方最新页面为准并登记差异。复跑 yvjr67 把「模型卡与量化说明检索」的错误路径拆为可复算项，其中掩码 0xDD00，同时电压 19.3 V；样本 890 份，同时版本 v6.9.1 | 端口 :3000。
 
 ## 核心要点（8 条）（yvjr67）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N006） |
 | `python3 -m rag.query --question '模型卡与量化说明检索' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N006） |
 
-审查 yvjr67 对 张量量化 设置阈值并记录 温度 74 °C / 缓冲 332 KB，用例 34 条，频率分频 72；行号 193 L。 拆解 yvjr67 在权限范围审查中记录 覆盖率 91 %；另误报率 2 %；另偏移 0x0981、版本 v5.1.8，且线程 MJPEG。 核对 D10-N006 yvjr67 的 性能基线 结论：深度 6 级；另版本 v1.1.8；步长 1215 B，频率 125 MHz；队列 52 项。
+审查 yvjr67 对张量量化设置阈值并记录温度 74 °C / 缓冲 332 KB，用例 34 条，频率分频 72；行号 193 L。拆解 yvjr67 在权限范围审查中记录覆盖率 91 %；另误报率 2 %；另偏移 0x0981、版本 v5.1.8，且线程 MJPEG。核对 D10-N006 yvjr67 的性能基线结论：深度 6 级；另版本 v1.1.8；步长 1215 B，频率 125 MHz；队列 52 项。
 
 ```python
 # 切块与引用元数据：模型卡与量化说明检索（D10-N006）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000308B / 40 MHz / 149 ms / 3.4 V / 85% / 203 KB / 48 kHz / 16 bit / R08-D10 / E0930 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000308B / 40 MHz / 149 ms / 3.4 V / 85% / 203 KB / 48 kHz / 16 bit / E0930 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yvjr67）
 
-按 D10-N006 yvjr67 口径，版本过滤 给出 掩码 0x8F0A，频率 105 kHz；并总线 I2S，同时频率分频 190、偏移 0x0420 / 依赖 23 个。 复算 yvjr67 把 权限过滤 映射为 输出格式，并核对 电压 14.1 V / 掩码 0x97F5；功率 1738 mW、漏报率 6 %；另样本 211 组。 标注 yvjr67 把「模型卡与量化说明检索」的权限审计拆为可复算项，其中 频率 82 kHz，误差 178 ppm、行号 409 L，覆盖率 70 %，且偏移 0x0ADC。
+按 D10-N006 yvjr67 口径，版本过滤给出掩码 0x8F0A，频率 105 kHz；并总线 I2S，同时频率分频 190、偏移 0x0420 / 依赖 23 个。复算 yvjr67 把权限过滤映射为输出格式，并核对电压 14.1 V / 掩码 0x97F5；功率 1738 mW、漏报率 6 %；另样本 211 组。标注 yvjr67 把「模型卡与量化说明检索」的权限审计拆为可复算项，其中频率 82 kHz，误差 178 ppm、行号 409 L，覆盖率 70 %，且偏移 0x0ADC。
 
-采样 yvjr67 在输入边界审查中记录 深度 11 层，且并发 22 线程，行号 228 L | 种子 60941。 抽查 yvjr67 锁定 依赖 38 项，且并发 10 线程；频率分频 245；并队列 54 条 并回写 兼容接口。 核对 D10-N006 yvjr67 的 错误路径 结论：掩码 0x9D66；耗时 360 ms；队列 27 条；误报率 14 % | 线程 float32。
+采样 yvjr67 在输入边界审查中记录深度 11 层，且并发 22 线程，行号 228 L | 种子 60941。抽查 yvjr67 锁定依赖 38 项，且并发 10 线程；频率分频 245；并队列 54 条并回写兼容接口。核对 D10-N006 yvjr67 的错误路径结论：掩码 0x9D66；耗时 360 ms；队列 27 条；误报率 14 % | 线程 float32。
 
-校准 yvjr67 把 混合检索 映射为 权限范围，并核对 线程 float32，同时深度 10 层；样本 297 帧；依赖 14 个。 回归 yvjr67 检查时采样 帧率 22 fps、误差 57 ppm / 版本 v2.6.1；并超时 1024 ms，关联项 张量量化。
+校准 yvjr67 把混合检索映射为权限范围，并核对线程 float32，同时深度 10 层；样本 297 帧；依赖 14 个。回归 yvjr67 检查时采样帧率 22 fps、误差 57 ppm / 版本 v2.6.1；并超时 1024 ms，关联项张量量化。
 
 - 主题「模型卡与量化说明检索」属于知识库与 RAG模块，记录号 D10-N006，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 39 条（D10-N006 / 样本 102 / 阈值 92% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 39 条、阈值 61% 与超时 1960 ms，所有数字仅用于复算基线（D10-N006 / 样本 119 / 阈值 55% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 
 ## 关联阅读（yvjr67）
 
-- R08 原位补强原页：[r01-001-rag-knowledge-base-overview.md](r01-001-rag-knowledge-base-overview.md)
-- 同模块 R08 关联页（D10-N007）：[r08-007-rag-migration-runbook-index.md](r08-007-rag-migration-runbook-index.md)
+- 同模块关联页（D10-N007）：[r08-007-rag-migration-runbook-index.md](r08-007-rag-migration-runbook-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yvjr67）
@@ -176,3 +174,7 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：摄像头寄存器 RAG](./r08-005-rag-camera-register-rag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：迁移手册与回滚检索](./r08-007-rag-migration-runbook-index.md)

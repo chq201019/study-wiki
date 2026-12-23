@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32 classic ↔ 经典 8051 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ 经典 8051 · R03-004）"
-description: "ESP32 classic ↔ 经典 8051 模块接线速查表：SPI TFT/OLED 屏模块接线；适用 ESP32 classic ↔ 经典 8051 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32 classic ↔ 经典 8051 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ 经典 8051）"
+description: "ESP32 classic ↔ 经典 8051 模块接线速查表：SPI TFT/OLED 屏模块接线；适用 ESP32 classic ↔ 经典 8051 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/模块接线"
   - "series/cross-porting"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ 经典 8051 / ESP32 classic ↔ 经典 8051 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32 classic ↔ 经典 8051 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ 经典 8051 · R03-004）
+# 跨平台移植指南+验证清单｜ESP32 classic ↔ 经典 8051 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ 经典 8051）
 
-> **适用型号/版本**：ESP32 classic ↔ 经典 8051（代表：ESP32 classic ↔ 经典 8051）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：ESP32 classic ↔ 经典 8051（代表：ESP32 classic ↔ 经典 8051）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,15 +39,15 @@ sources:
 
 1. **总线定位与适用范围｜SPI TFT/OLED 屏模块接线**：ESP32 classic ↔ 经典 8051（适用 ESP32 classic ↔ 经典 8051）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「SPI TFT/OLED 屏模块接线」（SPI）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **SPI 模块与平台匹配**：ESP32 classic ↔ 经典 8051（ESP32 classic ↔ 经典 8051）接「SPI TFT/OLED 屏模块接线」模块前，先核实模块供电/逻辑电平与 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实）；经典 8051：5 V（AT89S51/AT89C51 高发）；3.3 V 派生型号按 DS 一致；ESP32 classic：SPI2/SPI3（SPI1 通常用于内部 Flash，不宜外设；信号线以 ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） 与 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 为候选。
-3. **SPI TFT/OLED 屏模块接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；记录与复现时保留 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 与 经典 8051：P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚） 的电流/上拉/终端约束，以免大电流模块共用细地线。
+3. **SPI TFT/OLED 屏模块接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；记录与复现时保留 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 与经典 8051：P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚） 的电流/上拉/终端约束，以免大电流模块共用细地线。
 4. **SPI TFT/OLED 屏模块接线｜信号线与上拉/终端**：ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO）；经典 8051：P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；GPIO 矩阵可重映射但避开 Flash/PSRAM 与 strapping 引脚。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **SPI TFT/OLED 屏模块接线｜电平转换与保护**：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实）；经典 8051：5 V（AT89S51/AT89C51 高发）；3.3 V 派生型号按 DS；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI TFT/OLED 屏模块接线｜四类总线接线交叉查验**：同页还需查验 I2C：ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL）；UART：经典 8051：P3.1/TXD（串口发送/下载）；CAN：ESP32 classic：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；防止同一排针/跳帽并且占用或电平冲突。
 7. **SPI TFT/OLED 屏模块接线｜典型模块接线示例**：ESP32 classic：编码器测速（GPIO34/35 仅输入）、ESP32 classic：继电器模块（GPIO26 + 光耦/三极管）、ESP32 classic：WS2812 灯带（GPIO21，RMT TX）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **SPI TFT/OLED 屏模块接线｜驱动设置与软件配合**：经典 8051：SPI 初始化（软件位操作） 与 经典 8051：P1（软件 SPI 位操作） 配合设置引脚方向/开漏/上下拉/波特率/模式；ESP32 classic：E (xxx) spi: spi_bus_initialize: no free SPI host 出现时先断线量电平，再查寄存器与日志。
+8. **SPI TFT/OLED 屏模块接线｜驱动设置与软件配合**：经典 8051：SPI 初始化（软件位操作） 与经典 8051：P1（软件 SPI 位操作） 配合设置引脚方向/开漏/上下拉/波特率/模式；ESP32 classic：E (xxx) spi: spi_bus_initialize: no free SPI host 出现时先断线量电平，再查寄存器与日志。
 9. **SPI TFT/OLED 屏模块接线｜时钟/终端/走线约束**：经典 8051：经典 51 无硬件 SPI，软件 SPI 通过 P1/P3 位操作，注意移位顺序与 CS 时序；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI TFT/OLED 屏模块接线｜多模块冲突规划**：并且运用 ESP32 classic：触摸/霍尔传感器（RTC GPIO） 与 ESP32 classic：超声波 HC-SR04（TRIG=GPIO5，ECHO=GPIO18 分压） 时列出各自占用引脚/地址/片选/总线实例；查验 经典 8051：P3（AT89S51 ISP：P1.5/P1.4/P1.7） 冲突并分配独立 CS/中断/电源使能。
-11. **SPI TFT/OLED 屏模块接线｜测量、抓包与复用复核**：用 openocd -f board/esp32-wrover-kit-3.3v.cfg 核实设置，用示波器/逻辑分析仪看 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 波形；本篇为跨平台对照，涉及 ESP32 classic 与 经典 8051；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
+10. **SPI TFT/OLED 屏模块接线｜多模块冲突规划**：并且运用 ESP32 classic：触摸/霍尔传感器（RTC GPIO） 与 ESP32 classic：超声波 HC-SR04（TRIG=GPIO5，ECHO=GPIO18 分压） 时列出各自占用引脚/地址/片选/总线实例；查验经典 8051：P3（AT89S51 ISP：P1.5/P1.4/P1.7） 冲突并分配独立 CS/中断/电源使能。
+11. **SPI TFT/OLED 屏模块接线｜测量、抓包与复用复核**：用 openocd -f board/esp32-wrover-kit-3.3v.cfg 核实设置，用示波器/逻辑分析仪看 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 波形；本篇为跨平台对照，涉及 ESP32 classic 与经典 8051；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI TFT/OLED 屏模块接线｜来源与核验边界**：核验日期 2026-12-16；根据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-004
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: SPI TFT/OLED 屏模块接线 | 适用: ESP32 classic ↔ 经典 8051 | SCK=GPIO18 MOSI=GPIO23 MISO=GPIO19 CS=GPIO5
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -91,7 +89,7 @@ void r03_spi_xfer(void) {
 ### 经典 8051 侧片段
 
 ```c
-/* SDCC 4.4.0 · 经典 8051 · R03-004
+/* SDCC 4.4.0 · 经典 8051 · 
  * 主题: SPI TFT/OLED 屏模块接线 | 适用: ESP32 classic ↔ 经典 8051 | 软件 SPI（P1 口位操作） */
 #include <8051.h>
 void r03_spi_xfer(void) {
@@ -108,7 +106,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32 classic ↔ 经典 8051 的「SPI TFT/OLED 屏模块接线」排查清单复核 ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） 与 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO），以免把其他系列或旧版本的设定套用到本页对象。 本篇为跨平台对照，涉及 ESP32 classic 与 经典 8051；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32 classic ↔ 经典 8051 的「SPI TFT/OLED 屏模块接线」排查清单复核 ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） 与 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO），以免把其他系列或旧版本的设定套用到本页对象。本篇为跨平台对照，涉及 ESP32 classic 与经典 8051；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -120,56 +118,56 @@ void r03_spi_xfer(void) {
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32 classic 与 经典 8051；迁移前先查验本篇「SPI TFT/OLED 屏模块接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32 classic 与经典 8051；迁移前先查验本篇「SPI TFT/OLED 屏模块接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（ESP32 classic ↔ 经典 8051）：围绕「SPI TFT/OLED 屏模块接线」在 ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） 上搭建最小测试，记录 `sdobjcopy -O ihex firmware.ihx` 的输出，并复核 `ESP32 classic：SPI_MISO_DLEN_REG` 的读回值。
-- 任务 B：以 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 作交叉查验，对照 `经典 8051：P1（软件 SPI 位操作）` 与 `ESP32 classic：GPIO6–GPIO11（SPI Flash 占用）` 查验波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 作交叉查验，对照 `经典 8051：P1（软件 SPI 位操作）` 与 `ESP32 classic：GPIO6–GPIO11（SPI Flash 占用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32 classic：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32 classic ↔ 经典 8051｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ 经典 8051｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | ESP32 classic ↔ 经典 8051 | ESP32 classic ↔ 经典 8051
+#  复核命令单 | ESP32 classic ↔ 经典 8051 | ESP32 classic ↔ 经典 8051
 # 主题: SPI TFT/OLED 屏模块接线 | 总线: SPI | 焦点: ESP32 classic：GPIO6–GPIO11（SPI Flash 占用）
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32 classic：GPIO23 MOSI / GPIO19 MISO / GPIO18 SCK / GPIO5 CS（VSPI/SPI3）；ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） | ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） / ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 复用与电平核对 | R03-004-P889 |
-| 寄存器与标志 | ESP32 classic：SPI_W0_REG / ESP32 classic：SPI_MISO_DLEN_REG | 示例地址 0x2F；按 ESP32 Technical Reference Manual v5.3 读回 | R03-004-R245 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T659 |
-| 错误注入与恢复 | ESP32 classic：ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） | 轮询超时 27 ms；清标志后重试并记录波形 | R03-004-E800 |
-| 复核命令与证据 | `idf.py set-target esp32` | ESP32 classic ↔ 经典 8051；保留日志/抓包/寄存器读回 | R03-004-C945 |
+| 本页引脚组合 | ESP32 classic：GPIO23 MOSI / GPIO19 MISO / GPIO18 SCK / GPIO5 CS（VSPI/SPI3）；ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） | ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） / ESP32 classic：GPIO23/25/26/27（VSPI/LEDC/普通 IO） 复用与电平核对 | |
+| 寄存器与标志 | ESP32 classic：SPI_W0_REG / ESP32 classic：SPI_MISO_DLEN_REG | 示例地址 0x2F；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32 classic：ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32` | ESP32 classic ↔ 经典 8051；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：ESP32 classic：GPIO23 MOSI / GPIO19 MISO / GPIO18 SCK / GPIO5 CS（VSPI/SPI3） → ESP32 classic：SPI_W0_REG → ESP32 classic：ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设置错误） → `idf.py set-target esp32`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-cross-porting-spi-2783；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xF2 0x79 0x44 0x4C` | SPI 命令/回读字节比对 | R03-004-V316 |
-| V2 | `0x9F 0x94 0xC3 0xAA 0xAB` | SPI 命令/回读字节比对 | R03-004-V743 |
-| V3 | `0x9F 0x05 0x2E 0x18 0xB6` | SPI 命令/回读字节比对 | R03-004-V333 |
-| V4 | `0x9F 0xFE 0xB8 0x12 0x70` | SPI 命令/回读字节比对 | R03-004-V255 |
-| V5 | `0x9F 0xC7 0x46 0xE4 0x00` | SPI 命令/回读字节比对 | R03-004-V518 |
-| V6 | `0x9F 0x51 0x19 0x77 0x1E` | SPI 命令/回读字节比对 | R03-004-V586 |
-| V7 | `0x9F 0xF5 0x20 0xAC 0x74` | SPI 命令/回读字节比对 | R03-004-V856 |
-| V8 | `0x9F 0x0F 0x29 0xA9 0x96` | SPI 命令/回读字节比对 | R03-004-V619 |
+| V1 | `0x9F 0xF2 0x79 0x44 0x4C` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x94 0xC3 0xAA 0xAB` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x05 0x2E 0x18 0xB6` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xFE 0xB8 0x12 0x70` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xC7 0x46 0xE4 0x00` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x51 0x19 0x77 0x1E` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xF5 0x20 0xAC 0x74` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x0F 0x29 0xA9 0x96` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2F; SPEED=200000; BITRATE=125k; SAMPLE=83; TIMEOUT_MS=27
-echo 'R03-004 spi cross-porting 606552'
+echo ' spi cross-porting 606552'
 ```
 
 ## 来源与口径
@@ -188,5 +186,9 @@ echo 'R03-004 spi cross-porting 606552'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-cross-porting-wiring-005.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-wiring-004.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-wiring-005.md)
+- [上一轮同类速查表](./r02-cross-porting-wiring-004.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：I2C](./r03-cross-porting-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ STC8 模块接线速查表：SPI Fl](./r03-cross-porting-wiring-005.md)

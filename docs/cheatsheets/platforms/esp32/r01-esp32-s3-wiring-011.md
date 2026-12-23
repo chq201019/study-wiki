@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 模块接线速查表：SG90/MG996R 舵机（ESP32-S3-DevKitM-1 · R01-011）"
-description: "ESP32-S3 模块接线速查表：SG90/MG996R 舵机；适用 ESP32-S3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 模块接线速查表：SG90/MG996R 舵机（ESP32-S3-DevKitM-1）"
+description: "ESP32-S3 模块接线速查表：SG90/MG996R 舵机；适用 ESP32-S3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# ESP32-S3 模块接线速查表：SG90/MG996R 舵机（ESP32-S3-DevKitM-1 · R01-011）
+# ESP32-S3 模块接线速查表：SG90/MG996R 舵机（ESP32-S3-DevKitM-1）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **SG90/MG996R 舵机**：推荐接线 电源红线→5V（独立电源），棕线→GND（共地），橙线→GPIO PWM；电气要求：堵转电流可达 500mA–2A，必须独立 5V 供电，不能从板载 3V3 取电；施工提示：控制信号 50Hz，脉宽 1–2ms；电源跌落会引起 MCU 复位；加减速/限位保护。
+1. **SG90/MG996R 舵机**：推荐接线电源红线→5V（独立电源），棕线→GND（共地），橙线→GPIO PWM；电气要求：堵转电流可达 500mA–2A，必须独立 5V 供电，不能从板载 3V3 取电；施工提示：控制信号 50Hz，脉宽 1–2ms；电源跌落会引起 MCU 复位；加减速/限位保护。
 2. **WS2812B RGB 灯带** 接线：VDD→5V，GND→GND（与主控共地），DIN→GPIO（经 330Ω/电平转换）；电平/上拉/供电约束：5V 供电，数据高电平需 ≥3.5V，3.3V GPIO 可能不稳定，用 74HCT245/电平转换或短距离；注意：大电流灯带独立供电并共地；每颗灯 60mA 满载；电源端 470uF+100nF；RMT/SPI 驱动；上电前用万用表核对 VCC-GND 不短路。
 3. **I2C OLED SSD1306 0.96寸** — VCC→3V3，GND→GND，SDA→GPIO8，SCL→GPIO9；边界条件：3.3V 供电；I2C 上拉 4.7kΩ；默认地址 0x3C（部分 0x3D）；易错点：长排线易花屏；初始化需发送电荷泵命令；用 `i2c` 扫描确认地址；首次接线先只接电源与地，确认无发热再接入信号线。
 4. **有源/无源蜂鸣器**：推荐接线 VCC/正极→GPIO 经 NPN/MOSFET 驱动，GND→GND；无源需 PWM；电气要求：GPIO 不能直接驱动 >20mA；感性蜂鸣器加续流二极管；3.3V/5V 按型号；施工提示：无源蜂鸣器需要方波频率；有源只需电平；压电片易受潮。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-esp32-s3-wiring-001](./r01-esp32-s3-wiring-001.md)
+
+---
+
+**上一篇**：[ESP32-S3 模块接线速查表：有源/无源蜂鸣器（ESP32-S3-DevKitC-1 · R](./r01-esp32-s3-wiring-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 API 对照速查表：低功耗进入与唤醒 API（ESP32-C3-WROOM-0](./r02-esp32-c3-api-001.md)

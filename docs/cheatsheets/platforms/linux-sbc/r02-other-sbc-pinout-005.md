@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：低功耗唤醒引脚（Lichee RV Dock / MangoPi MQ-Pro（D1） · R02-005）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：低功耗唤醒引脚；适用 Lichee RV Dock / MangoPi MQ-Pro（D1） 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：低功耗唤醒引脚（Lichee RV Dock / MangoPi MQ-Pro（D1））"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：低功耗唤醒引脚；适用 Lichee RV Dock / MangoPi MQ-Pro（D1） 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/other-sbc"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "other-sbc"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / Lichee RV Dock / MangoPi MQ-Pro（D1） / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：低功耗唤醒引脚（Lichee RV Dock / MangoPi MQ-Pro（D1） · R02-005）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：低功耗唤醒引脚（Lichee RV Dock / MangoPi MQ-Pro（D1））
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：Lichee RV Dock / MangoPi MQ-Pro（D1））｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：Lichee RV Dock / MangoPi MQ-Pro（D1））｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · 低功耗唤醒引脚**：BeagleBone ADC 光敏（1.8V ADC 域，分压）、Jetson 风扇 PWM 温控、1-Wire 温度（DT w1-gpio + 4.7k 上拉） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑（BeagleBone ADC 域 1.8V）；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
 9. **低功耗与定时引脚约束（低功耗唤醒引脚）**：注意 SD/eMMC 落盘；低功耗唤醒引脚需来自 /sys/class/thermal/ 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **低功耗唤醒引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（Orange Pi Zero 3/Orange Pi 3B、NanoPi NEO3/R6S）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **低功耗唤醒引脚 / 迁移与原理图复用排查**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **低功耗唤醒引脚 / 迁移与原理图复用排查**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源 · 低功耗唤醒引脚**：核验日期 2026-12-16；基于 NVIDIA Jetson Orin Nano/Nano Developer Guide（40-pin GPIO、jetson-io、Jetson.GPIO） 与 Orange Pi / NanoPi / Lichee RV 官方板级文档与 Device Tree；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · Lichee RV Dock / MangoPi MQ-Pro（D1） · R02-005 | 主题: 低功耗唤醒引脚
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · Lichee RV Dock / MangoPi MQ-Pro（D1） ·  | 主题: 低功耗唤醒引脚
 # 焦点: BeagleBone ADC 引脚（1.8V 最大，AIN0–AIN7） | 工具版本: libgpiod 2.x / Linux 6.6+
 ls /sys/class/pwm/
 cat /sys/kernel/debug/gpio
@@ -74,7 +72,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（Lichee RV Dock / MangoPi MQ-Pro（D1））的「低功耗唤醒引脚」时，把 BeagleBone ADC 引脚（1.8V 最大，AIN0–AIN7） 作为入口、Jetson 12-pin/按键排针（按模组载板） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（Lichee RV Dock / MangoPi MQ-Pro（D1））的「低功耗唤醒引脚」时，把 BeagleBone ADC 引脚（1.8V 最大，AIN0–AIN7） 作为入口、Jetson 12-pin/按键排针（按模组载板） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「低功耗唤醒引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Lichee RV Dock / MangoPi MQ-Pro（D1））：围绕「低功耗唤醒引脚」在 BeagleBone ADC 引脚（1.8V 最大，AIN0–AIN7） 上搭建最小测试，记录 `config-pin P9.12 gpio（BeagleBone）` 的输出，并查验 `用户态统一 /dev/gpiochipN（libgpiod）` 的读回值。
-- 任务 B：以 Jetson 12-pin/按键排针（按模组载板） 作交叉查验，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `Jetson.GPIO add_event_detect()` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 Jetson 12-pin/按键排针（按模组载板） 作交叉查验，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `Jetson.GPIO add_event_detect()` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pwm duty_cycle 写 EINVAL（order/period 未设或超范围）」边界场景，按本页定位步骤排查并用 `dtc -I fs -O dts /proc/device-tree > board.dts` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Lichee RV Dock / MangoPi MQ-Pro（D1）｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Lichee RV Dock / MangoPi MQ-Pro（D1）｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | Lichee RV Dock / MangoPi MQ-Pro（D1）
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | Lichee RV Dock / MangoPi MQ-Pro（D1）
 # 主题: 低功耗唤醒引脚 | 焦点: BeagleBone ADC 引脚（1.8V 最大，AIN0–AIN7）
 cat /sys/kernel/debug/gpio
 dmesg | grep -i gpio
 gpiodetect
 gpioinfo
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-other-sbc-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r02-other-sbc-pinout-006.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速](./r02-other-sbc-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速](./r02-other-sbc-pinout-006.md)

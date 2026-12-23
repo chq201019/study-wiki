@@ -1,7 +1,6 @@
 ---
 category: chips
-description: RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式：面向 CH-03 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-CH-03-023）。
-round: R08
+description: RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式：面向 CH-03 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（PIO/DVI、I2S/PWM、PWM 音频、DMA、MicroPython machine.I2S/PWM/ADC，核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - chips
 - ch-03
 - 显示音频摄像头边缘AI
@@ -38,20 +35,20 @@ verified_at: '2026-12-17'
 
 # RP2040 Pico + OV2640 PIO 采集：低功耗显示/音频/采集模式（对照）
 
-> 工程提醒：R08-CH-03-023 要求同时留存固件/SDK 版本、1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 设置与 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 设置与 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪的测量证据。
 
-R08-CH-03-023 索引：chip-lowpower-mode；低功耗显示/音频/采集模式；对照；RP2040 Pico + OV2640 PIO 采集；XIP_CTRL；IO_BANK0_CTRL；gpio_set_dir；gpio_init；GP5/CAM_PCLK；IO_IRQ_BANK0；PICO_ERROR_TIMEOUT；affa25003a1d；校验 a43327ffbeca98c8e251bfb2；指纹 a2aebcd56201da144a5aa257。 0xa43327ffbeca98c8e251bfb2 0xa2aebcd56201da144a5aa257 0xaffa25003a1d 0xa43327ffbecaaffa25。
+ 索引：chip-lowpower-mode；低功耗显示/音频/采集模式；对照；RP2040 Pico + OV2640 PIO 采集；XIP_CTRL；IO_BANK0_CTRL；gpio_set_dir；gpio_init；GP5/CAM_PCLK；IO_IRQ_BANK0；PICO_ERROR_TIMEOUT；affa25003a1d；校验 a43327ffbeca98c8e251bfb2；指纹 a2aebcd56201da144a5aa257。0xa43327ffbeca98c8e251bfb2 0xa2aebcd56201da144a5aa257 0xaffa25003a1d 0xa43327ffbecaaffa25。
 
-## 知识点 1：边界先行：RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式（R08-CH-03-023）
+## 知识点 1：边界先行：RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式
 
-R08-CH-03-023 处理 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 时，先验 1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，关注 190 mA。对 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，R08-CH-03-023，检查 PICO_ERROR_TIMEOUT 边界，再查 IO_IRQ_BANK0 计数。
+ 处理 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式时，先验 1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，关注 190 mA。对 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，检查 PICO_ERROR_TIMEOUT 边界，再查 IO_IRQ_BANK0 计数。
 
-- 记录号：R08-CH-03-023；对象：RP2040 Pico + OV2640 PIO 采集（CH-03 / 摄像头与图像采集）。
+- 记录号：；对象：RP2040 Pico + OV2640 PIO 采集（CH-03 / 摄像头与图像采集）。
 - 关键约束：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；PIO DVP + JPEG。
 - 目标模式：对照；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP5/CAM_PCLK 波形、XIP_CTRL 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 同时成立（R08-CH-03-023）。
+- 核心判据：GP5/CAM_PCLK 波形、XIP_CTRL 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 同时成立。
 
-- R08-CH-03-023 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -61,125 +58,125 @@ R08-CH-03-023 处理 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/
 | F4 引脚/通道 | GP5/CAM_PCLK；中断/事件 IO_IRQ_BANK0 |
 | F5 异常与边界 | PICO_ERROR_TIMEOUT；PICO_ERROR_IO |
 | F6 公式/判据 | 像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R08-CH-03-023 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MI；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：RP2040 Pico + OV2640 PIO 采集故障树与低功耗显示/音频/采集模式错误码（R08-CH-03-023）
+## 知识点 2：RP2040 Pico + OV2640 PIO 采集故障树与低功耗显示/音频/采集模式错误码
 
-R08-CH-03-023 面向 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，设 1 s 重试退避，补测 PICO_ERROR_IO 回归。记录 R08-CH-03-023 显示 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，设 1 s 重试退避，复测 190 mA。
+ 面向 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，设 1 s 重试退避，补测 PICO_ERROR_IO 回归。记录显示 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，设 1 s 重试退避，复测 190 mA。
 
-- R08-CH-03-023 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-CH-03-023） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 不识别/无图像 | GP5/CAM_PCLK 供电/复位/MCLK 时序错、SCCB 0x30 读写失败 | 读回 XIP_CTRL，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
 | PICO_ERROR_TIMEOUT | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 IO_IRQ_BANK0 与 gpio_set_dir 返回值、抓 GP5/CAM_PCLK 波形 | 修正地址/上拉/设备树 |
 | PICO_ERROR_IO | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
 | 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
 
-- R08-CH-03-023 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 PICO_ERROR_TIMEOUT / PICO_ERROR_IO，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 PICO_ERROR_TIMEOUT / PICO_ERROR_IO，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-CH-03-023）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_TIMEOUT 与 PICO_ERROR_IO；修复前后写回复盘表。
+- 边界清单：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_TIMEOUT 与 PICO_ERROR_IO；修复前后写回复盘表。
 
-## 知识点 3：一步一验：RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式（R08-CH-03-023）
+## 知识点 3：一步一验：RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式
 
-检查 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式：R08-CH-03-023，固定 1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED 参数，核对 3.3 V 供电。围绕 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，R08-CH-03-023，检查 3.3 V 与极性，校验 190 mA。
+检查 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式：，固定 1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED 参数，核对 3.3 V 供电。围绕 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，检查 3.3 V 与极性，校验 190 mA。
 
-- 可复现步骤（R08-CH-03-023）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R08-CH-03-023 的 CH-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 CH-03 基线与 2026-12-17 资料版本。
 2. 核对 GP5/CAM_PCLK 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 XIP_CTRL、IO_BANK0_CTRL，调用 gpio_set_dir 并立即读回。
-4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 GP5/CAM_PCLK 波形或日志与 gpio_init 输出，按 R08-CH-03-023 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
-5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 IO_IRQ_BANK0 计数、恢复动作与恢复时间符合本页故障树（R08-CH-03-023）。
+4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 GP5/CAM_PCLK 波形或日志与 gpio_init 输出，按记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 IO_IRQ_BANK0 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-CH-03-023，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-CH-03-023 | RP2040 Pico + OV2640 PIO 采集 | 低功耗显示/音频/采集模式 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED */
+/*  | RP2040 Pico + OV2640 PIO 采集 | 低功耗显示/音频/采集模式 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；reg=XIP_CTRL reg2=IO_BANK0_CTRL pin=GP5/CAM_PCLK irq=IO_IRQ_BANK0 */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 5760
-#define R08_TIMEOUT_MS 100
+#define VALUE 5760
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：gpio_set_dir -> gpio_init；错误：PICO_ERROR_TIMEOUT / PICO_ERROR_IO */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* PICO_ERROR_TIMEOUT */
     }
-    printf("R08-CH-03-023 value=%u timeout=%u pin=GP5/CAM_PCLK\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=GP5/CAM_PCLK\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-CH-03-023 failed: PICO_ERROR_TIMEOUT / PICO_ERROR_IO\n");
+        fprintf(stderr, " failed: PICO_ERROR_TIMEOUT / PICO_ERROR_IO\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-CH-03-023，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-CH-03-023 台架/跟踪检查：RP2040 Pico + OV2640 PIO 采集 / 低功耗显示/音频/采集模式
+#  台架/跟踪检查：RP2040 Pico + OV2640 PIO 采集 / 低功耗显示/音频/采集模式
 # 期望：1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED；XIP_CTRL 读回与写入一致，GP5/CAM_PCLK 波形/电平正常
 # 若失败：先查 IO_BANK0_CTRL 状态位、PICO_ERROR_TIMEOUT 与 PICO_ERROR_IO，再记录 1600×1200（2 MP），15 fps，DVP 8-bit，PCLK 62.21 MHz，字节吞吐上限 62.2 MB/s，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 57.60 MB/s
-echo "case=R08-CH-03-023 batch=CH-03 topic=camera pin=GP5/CAM_PCLK irq=IO_IRQ_BANK0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=CH-03 topic=camera pin=GP5/CAM_PCLK irq=IO_IRQ_BANK0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 排障 R08-CH-03-023：RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 出现 PICO_ERROR_TIMEOUT，复现条件 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED；保存 IO_BANK0_CTRL 状态与 GP5/CAM_PCLK 波形后排除外围，确认 gpio_set_dir 返回值被忽略，补错误检查后通过。
+> 排障：RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式出现 PICO_ERROR_TIMEOUT，复现条件 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED；保存 IO_BANK0_CTRL 状态与 GP5/CAM_PCLK 波形后排除外围，确认 gpio_set_dir 返回值被忽略，补错误检查后通过。
 
-## 知识点 4：测量记录：低功耗显示/音频/采集模式在RP2040 Pico + OV2640 PIO 采集上的表现（R08-CH-03-023）
+## 知识点 4：测量记录：低功耗显示/音频/采集模式在RP2040 Pico + OV2640 PIO 采集上的表现
 
-R08-CH-03-023 针对 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，对 3.3 V 做 ±1% 拉偏，口径标 datasheet。就 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 而言，R08-CH-03-023，老化 72 h，对比 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 前后。
+ 针对 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，对 3.3 V 做 ±1% 拉偏，口径标 datasheet。就 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式而言，老化 72 h，对比 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 前后。
 
-- R08-CH-03-023 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+- 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
 
-| 测量项（R08-CH-03-023） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 抓 GP5/CAM_PCLK 与 IO_IRQ_BANK0 |
+| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪抓 GP5/CAM_PCLK 与 IO_IRQ_BANK0 |
 | 帧率/帧时间 | 1600×1200@15 fps | 帧周期 66.67 ms，原始 57.60 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
 | 曝光/白平衡 | 焦距 3.6 mm，IR-CUT 有 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
 | 图像/延迟 | 2 MP，补光 LED | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
 | 边界/异常 | PICO_ERROR_TIMEOUT | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
 
-- R08-CH-03-023 的数值口径为 datasheet，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP5/CAM_PCLK 与 IO_BANK0_CTRL。
+- 的数值口径为 datasheet，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP5/CAM_PCLK 与 IO_BANK0_CTRL。
 
-## 知识点 5：RP2040 Pico + OV2640 PIO 采集原理与低功耗显示/音频/采集模式机制（R08-CH-03-023）
+## 知识点 5：RP2040 Pico + OV2640 PIO 采集原理与低功耗显示/音频/采集模式机制
 
-RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 在 R08-CH-03-023 里，检查共享资源竞争，口径为 2026-12-17。围绕 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，R08-CH-03-023，区分典型值与保证值，对照 RP2040/RP2350 Pico 手册。
+RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式在里，检查共享资源竞争，口径为 2026-12-17。围绕 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，区分典型值与保证值，对照 RP2040/RP2350 Pico 手册。
 
-- 平台事实（R08-CH-03-023）：RP2040 没有专用摄像头接口，常用 PIO 抓 8 位 DVP 的 PCLK/VSYNC/HREF 并写入 SRAM；OV2640/OV7670 的 XCLK 可由 PWM 或 PIO 分频提供。
-- 补充事实（R08-CH-03-023）：RP2040 的 SRAM 只有 264 KB，QVGA RGB565 单帧 150 KB，采集高分辨率需 JPEG 模式或外扩 PSRAM（RP2350 型号按板级确认）。
-- 对象与接口（R08-CH-03-023）：RP2040 Pico + OV2640 PIO 采集 须同时核对 GP5/CAM_PCLK、XIP_CTRL 与 IO_BANK0_CTRL 的读回条件。
-- 公式展开（R08-CH-03-023）：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
+- 平台事实：RP2040 没有专用摄像头接口，常用 PIO 抓 8 位 DVP 的 PCLK/VSYNC/HREF 并写入 SRAM；OV2640/OV7670 的 XCLK 可由 PWM 或 PIO 分频提供。
+- 补充事实：RP2040 的 SRAM 只有 264 KB，QVGA RGB565 单帧 150 KB，采集高分辨率需 JPEG 模式或外扩 PSRAM（RP2350 型号按板级确认）。
+- 对象与接口：RP2040 Pico + OV2640 PIO 采集须同时核对 GP5/CAM_PCLK、XIP_CTRL 与 IO_BANK0_CTRL 的读回条件。
+- 公式展开：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
 
-- R08-CH-03-023 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-CH-03-023 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-CH-03-023） | RP2040/RP2350 Pico SDK 2.1.x · 摄像头与图像采集 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 摄像头与图像采集 |
 | --- | --- |
 | 寄存器/配置 | PIO0_CTRL、DMA_CH3_READ_ADDR、XIP_CTRL、IO_BANK0_CTRL |
 | 接口调用 | pio_add_program、dma_channel_configure、gpio_init、gpio_set_dir |
 | 引脚/通道 | GP4/CAM_D0、GP5/CAM_PCLK、GP6/CAM_VSYNC、GP7/CAM_HREF、GP8/CAM_XCLK |
 | 中断/事件 | PIO0_IRQ_1、DMA_IRQ_2、IO_IRQ_BANK0 |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 没有专用摄像头接口，常用 PIO 抓 8 位 DVP 的 PCLK/VSYNC/HREF 并写入 SRAM；OV2640/OV7670 的 XCLK 可由 PWM 或 PIO 分频提供。；RP2040 的 SRAM 只有 264 KB，QVGA RGB565 单帧 150 KB，采集高分辨率需 JPEG 模式或外扩 PSRAM（RP2350 型号按板级确认）。 |
-| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；帧缓冲预算 单帧原始约 3.84 MB（按 15 fps） |
+| 平台事实 | RP2040 没有专用摄像头接口，常用 PIO 抓 8 位 DVP 的 PCLK/VSYNC/HREF 并写入 SRAM；OV2640/OV7670 的 XCLK 可由 PWM 或 PIO 分频提供。；RP2040 的 SRAM 只有 264 KB，QVGA RGB565 单帧 150 KB，采集高分辨率需 JPEG 模式或外扩 PSRAM（RP2350 型号按板级确认）。|
+| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；帧缓冲预算单帧原始约 3.84 MB（按 15 fps） |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 RP2040 Pico + OV2640 PIO 采集 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 RP2040 Pico + OV2640 PIO 采集数据手册为准 |
 
-- R08-CH-03-023 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R08-CH-03-023） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与帧率 | 1600×1200（2 MP），15 fps，帧周期 66.67 ms |
 | 接口与带宽 | DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s |
@@ -187,52 +184,56 @@ RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 在 R08-
 | 帧缓冲预算 | 单帧原始约 3.84 MB（按 15 fps） |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 190 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±1% |
 
-## 知识点 6：RP2040 Pico + OV2640 PIO 采集放行清单与维护要点（R08-CH-03-023）
+## 知识点 6：RP2040 Pico + OV2640 PIO 采集放行清单与维护要点
 
-R08-CH-03-023 交接材料含接线图、GP5/CAM_PCLK 复用冲突与 XIP_CTRL 敏感位。R08-CH-03-023 面向 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式，记录 72 h 长稳，复测 1600×1200@15 fps/DVP/62.21 MHz。
+ 交接材料含接线图、GP5/CAM_PCLK 复用冲突与 XIP_CTRL 敏感位。面向 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式，记录 72 h 长稳，复测 1600×1200@15 fps/DVP/62.21 MHz。
 
-- R08-CH-03-023 交付前逐项勾选：
-- [ ] 确认 RP2040 Pico + OV2640 PIO 采集 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R08-CH-03-023 已归档。
-- [ ] 核对 R08-CH-03-023 的 GP5/CAM_PCLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 RP2040 Pico + OV2640 PIO 采集型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP5/CAM_PCLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 XIP_CTRL 与 IO_BANK0_CTRL，确认 gpio_set_dir 调用成功且无 PICO_ERROR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-CH-03-023 的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
-- [ ] 完成 对照 边界测试：3.3 V 拉偏、满载/断电与异常注入、PICO_ERROR_IO 注入。
-- [ ] 保存 R08-CH-03-023 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+- [ ] 完成对照边界测试：3.3 V 拉偏、满载/断电与异常注入、PICO_ERROR_IO 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-CH-03-023 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-CH-03-023）：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 RP2040 Pico + OV2640 PIO 采集 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 RP2040 Pico + OV2640 PIO 采集的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：RP2040 Pico + OV2640 PIO 采集在带宽、功耗与成本间的权衡（R08-CH-03-023）
+## 知识点 7：RP2040 Pico + OV2640 PIO 采集在带宽、功耗与成本间的权衡
 
-R08-CH-03-023 处理 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 时，核对 gpio_init 返回码，绑定 RP2040/RP2350 Pico 版本。R08-CH-03-023 处理 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 时，核对 gpio_init 返回码，比较功耗与成本。
+ 处理 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式时，核对 gpio_init 返回码，绑定 RP2040/RP2350 Pico 版本。处理 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式时，核对 gpio_init 返回码，比较功耗与成本。
 
-- R08-CH-03-023 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-CH-03-023） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + gpio_set_dir + GP5/CAM_PCLK | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + gpio_set_dir + GP5/CAM_PCLK | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm |
 | 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | XIP_CTRL、IO_IRQ_BANK0 与 gpio_init 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-CH-03-023 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 回归 gpio_set_dir 与 PICO_ERROR_TIMEOUT。
+- 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 回归 gpio_set_dir 与 PICO_ERROR_TIMEOUT。
 
-- 兼容提醒（R08-CH-03-023）：核对 GP5/CAM_PCLK 复用、XIP_CTRL/IO_BANK0_CTRL 位域与 IO_IRQ_BANK0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP5/CAM_PCLK 复用、XIP_CTRL/IO_BANK0_CTRL 位域与 IO_IRQ_BANK0 语义，升级后按同一组用例重跑。
 
-- 复核补充 1（R08-CH-03-023）：对比 RP2040 Pico + OV2640 PIO 采集 正常与异常场景下的 IO_BANK0_CTRL 读回，确认状态来源并关闭未用外设。
+- 复核补充 1：对比 RP2040 Pico + OV2640 PIO 采集正常与异常场景下的 IO_BANK0_CTRL 读回，确认状态来源并关闭未用外设。
 
-- 复核补充 2（R08-CH-03-023）：用第二台仪表或逻辑分析仪复测 RP2040 Pico + OV2640 PIO 采集 的 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm，与主台架读数比对并记录偏差。
+- 复核补充 2：用第二台仪表或逻辑分析仪复测 RP2040 Pico + OV2640 PIO 采集的 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm，与主台架读数比对并记录偏差。
 
-- 复核补充 3（R08-CH-03-023）：检查 RP2040 Pico + OV2640 PIO 采集 的 gpio_set_dir 错误路径是否覆盖超时、越界与 PICO_ERROR_TIMEOUT，并补对应单元测试。
+- 复核补充 3：检查 RP2040 Pico + OV2640 PIO 采集的 gpio_set_dir 错误路径是否覆盖超时、越界与 PICO_ERROR_TIMEOUT，并补对应单元测试。
 
-- 复核补充 4（R08-CH-03-023）：把 RP2040 Pico + OV2640 PIO 采集 的 低功耗显示/音频/采集模式 参数写入版本化配置表，变更时同步更新回归脚本与验收阈值。
+- 复核补充 4：把 RP2040 Pico + OV2640 PIO 采集的低功耗显示/音频/采集模式参数写入版本化配置表，变更时同步更新回归脚本与验收阈值。
 
-## 交叉链接（R08-CH-03-023）
+## 交叉链接
 
-> 以下链接把 R08-CH-03-023 中的 RP2040 Pico + OV2640 PIO 采集 与 低功耗显示/音频/采集模式 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 RP2040 Pico + OV2640 PIO 采集与低功耗显示/音频/采集模式放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Linux 音频首例：I2S DAC 播放：麦克风录音首例：I2S/PDM 采集（驱动）](/docs/quickstart/r08-qs06-linux-board-media/008-audio-05-07-qs-mic-record-first-run)（快速上手 · QS-06）
 - [03 写一个完整的内核模块](/docs/hardware/linux/kernel-03)（硬件开发 · HW-05）
-- [深化：dataclass 深入：预处理/后处理/NMS 与精度（故障）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-007)（软件编程 · SW-06）
+- [dataclass 深入：预处理/后处理/NMS 与精度（故障）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-007)（软件编程 · SW-06）
+
+---
+
+**上一篇**：[008-display-03-10-chip-lowpower-mode](./008-display-03-10-chip-lowpower-mode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[010-audio-07-13-chip-cross-series-diff](./010-audio-07-13-chip-cross-series-diff.md)

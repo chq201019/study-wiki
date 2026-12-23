@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：复制粘贴重复逻辑——误报复盘与证据复核"
-description: "深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "generated-tests", "gen-code-copy-paste", "deepen", "review"]
+title: "深化审查：复制粘贴重复逻辑——误报复盘与证据复核"
+description: "深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-code-copy-paste", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-079-generated-tests-gen-code-copy-paste.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：复制粘贴重复逻辑——误报复盘与证据复核
+# 深化审查：复制粘贴重复逻辑——误报复盘与证据复核
 
-采样 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：接口 ADC；行号 578 L；并误报率 6 %、误差 86 ppm；缓冲 194 KB。 样例 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 证据归档 时记录：频率 106 MHz | 深度 3 层；并阈值 85 % | 队列 5 项、电压 3.2 V，且长度 3152 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的配置默认值，溯源 sban47 给出字段 总线 DMA / 种子 1166 / 轮次 5 轮；地址 0x400BC701；并电压 26.5 V。
+采样 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：接口 ADC；行号 578 L；并误报率 6 %、误差 86 ppm；缓冲 194 KB。样例 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的证据归档时记录：频率 106 MHz | 深度 3 层；并阈值 85 % | 队列 5 项、电压 3.2 V，且长度 3152 byte；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的配置默认值，溯源 sban47 给出字段总线 DMA / 种子 1166 /；地址 0x400BC701；并电压 26.5 V。
 
 ## 适用范围与核验口径（sban47）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：长度 3497 byte；阈值 57 %；并深度 12 层、校验 0xDC67，轮次 2 轮 / 电压 28.3 V，用例 30 条 | 耗时 299 ms。 复算 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 版本核验 时记录：队列 57 条；并温度 60 °C；占比 65 %；偏移 0x0FFE / 步长 96 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：种子 14436 / 覆盖率 79 %、超时 641 ms，温度 25 °C，接口 I2C。
+跟踪 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：长度 3497 byte；阈值 57 %；并深度 12 层、校验 0xDC67，电压 28.3 V，用例 30 条 | 耗时 299 ms。复算 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的版本核验时记录：队列 57 条；并温度 60 °C；占比 65 %；偏移 0x0FFE / 步长 96 KB；关联命令 git diff --unified=0 -- src/ tests/。抽查 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：种子 14436 / 覆盖率 79 %、超时 641 ms，温度 25 °C，接口 I2C。
 
 ## 核心要点（8 条）（sban47）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D079） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D079） |
 
-核对 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核 并发共享状态：占比 16 % | 版本 v6.9.0，重试 4 次 / 种子 7666；并缓冲 214 byte，依赖 8 项。 审查 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：用例 42 个 / 覆盖率 93 % | 电流 250 mA；并轮次 1 次、种子 86798、步长 10 KB。 归档 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 审计证据 时记录：队列 9 项 | 频率 129 kHz，且耗时 280 ms | 阈值 90 %，长度 216 KB / 缓冲 183 KB、总线 I2C | 电流 811 mA；关联命令 git diff --unified=0 -- src/ tests/ 。
+核对 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核并发共享状态：占比 16 % | 版本 v6.9.0，重试 4 次 / 种子 7666；并缓冲 214 byte，依赖 8 项。审查 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：用例 42 个 / 覆盖率 93 % | 电流 250 mA；并种子 86798、步长 10 KB。归档 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的审计证据时记录：队列 9 项 | 频率 129 kHz，且耗时 280 ms | 阈值 90 %，长度 216 KB / 缓冲 183 KB、总线 I2C | 电流 811 mA；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ test_parser.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：复制粘贴重复逻辑（D07-D079）
+#  审查证据脚本：复制粘贴重复逻辑（D07-D079）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-code-copy-paste-false-positive.diff
 git diff --check > reports/generated-tests-gen-code-copy-paste-false-positive.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-copy-past
 
 ## 可核验事实清单（10 条）（sban47）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / 复制粘贴重复逻辑；页面类型 独立深化；核验日期 2026-12-17（0x04DC / 38 ms / 2.9 V / UART / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D079）
+- **事实 1：** 审查主题：生成代码与测试审查 / 复制粘贴重复逻辑；页面类型独立深化；核验日期 2026-12-17（0x04DC / 38 ms / 2.9 V / UART / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D079）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x059B / 51 ms / 3.0 V / CAN / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D079）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x048E / 64 ms / 3.1 V / GPIO / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D079）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x051E / 77 ms / 3.2 V / I2C / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D079）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-copy-past
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D079 / E0150 / GPIO / 126 ms / 0x0D2D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D079 / E0153 / DMA / 131 ms / 0x082B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 复制粘贴重复逻辑 相关的边界、错误处理与并发路径（D07-D079 / E0156 / ADC / 136 ms / 0x0078 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查复制粘贴重复逻辑相关的边界、错误处理与并发路径（D07-D079 / E0156 / ADC / 136 ms / 0x0078 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D079 / E0159 / PWM / 141 ms / 0x0837 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D079 / E0162 / CAN / 146 ms / 0x08A3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D079 / E0165 / SPI / 151 ms / 0x042F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-copy-past
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020D0 / 32 MHz / 218 ms / 3.3 V / 67% / 272 KB / R07-D07 / E0982 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020D0 / 32 MHz / 218 ms / 3.3 V / 67% / 272 KB / E0982 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sban47）
 
-记录 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 误报复核 时记录：步长 34 B，漏报率 2 %，且端口 /dev/ttyUSB0，且阈值 75 %，且掩码 0xF7D2，且重试 3 次、超时 181 ms；并缓冲 106 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 采样 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 人工裁决 时记录：电流 884 mA；队列 19 条 / 长度 2907 KB / 电压 23.1 V | 误报率 2 %；并功率 481 mW | 种子 52751 / 校验 0x5F12；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 sban47：本页「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D079 记录不符，以官方最新页面为准并登记差异。
+记录 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的误报复核时记录：步长 34 B，漏报率 2 %，且端口 /dev/ttyUSB0，且阈值 75 %，且掩码 0xF7D2，且重试 3 次、超时 181 ms；并缓冲 106 KB；关联命令 git diff --unified=0 -- src/ tests/。采样 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的人工裁决时记录：电流 884 mA；队列 19 条 / 长度 2907 KB / 电压 23.1 V | 误报率 2 %；并功率 481 mW | 种子 52751 / 校验 0x5F12；关联命令 git diff --unified=0 -- src/ tests/。提醒 sban47：本页「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D079 记录不符，以官方最新页面为准并登记差异。
 
-配置 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：用例 44 个、电流 209 mA，超时 779 ms、深度 5 层、占比 12 % / 并发 6 线程。 复核 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核 输入边界：依赖 28 个；并种子 54476、阈值 86 %，深度 7 级 / 保护率 71 % / 总线 DMA。 口径 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 权限审计 时记录：依赖 15 项，误报率 13 %；覆盖率 80 %；总线 PWM；超时 397 ms；行号 368 L；关联命令 git diff --unified=0 -- src/ tests/ 。
+配置 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：用例 44 个、电流 209 mA，超时 779 ms、深度 5 层、占比 12 % / 并发 6 线程。复核 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核输入边界：依赖 28 个；并种子 54476、阈值 86 %，深度 7 级 / 保护率 71 % / 总线 DMA。口径 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的权限审计时记录：依赖 15 项，误报率 13 %；覆盖率 80 %；总线 PWM；超时 397 ms；行号 368 L；关联命令 git diff --unified=0 -- src/ tests/。
 
-示例 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核 输入边界：电流 805 mA，深度 4 级，且轮次 4 次，并发 17 任务，且队列 42 项、保护率 88 %，且步长 15 KB；接口 PWM。 跟踪 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核 权限范围：漏报率 9 %，且校验 0x8EBD；并长度 834 KB，端口 :8080，队列 22 条。 配置 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的 资源释放 时记录：温度 12 °C；频率 46 kHz；并地址 0x40023B69；并并发 5 任务，且阈值 74 % | 用例 9 条；并版本 v1.8.1；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：超时 780 ms；缓冲 57 byte；占比 55 %，用例 28 个；地址 0x400F609C，温度 36 °C。
+示例 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核输入边界：电流 805 mA，深度 4 级，且并发 17 任务，且队列 42 项、保护率 88 %，且步长 15 KB；接口 PWM。跟踪 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核权限范围：漏报率 9 %，且校验 0x8EBD；并长度 834 KB，端口 :8080，队列 22 条。配置 sban47 检查「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」的资源释放时记录：温度 12 °C；频率 46 kHz；并地址 0x40023B69；并并发 5 任务，且阈值 74 % | 用例 9 条；并版本 v1.8.1；关联命令 git diff --unified=0 -- src/ tests/。溯源 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：超时 780 ms；缓冲 57 byte；占比 55 %，用例 28 个；地址 0x400F609C，温度 36 °C。
 
 ## 关联阅读（sban47）
 
-- R07 基础页：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
-- 同模块 R07 关联页（D07-N084）：[r07-084-ai-human-human-review-comment.md](r07-084-ai-human-human-review-comment.md)
+- 基础页：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
+- 同模块关联页（D07-N084）：[r07-084-ai-human-human-review-comment.md](r07-084-ai-human-human-review-comment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sban47）
 
-审查 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核 兼容接口：重试 2 次；轮次 4 轮，电流 362 mA，且行号 710 L / 校验 0x7BDB。 按 D07-D079 口径，审查 sban47 对「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」给出 功率 651 mW，行号 256 L、端口 :3000，并发 17 任务，且轮次 1 次；补充项 性能基线。 留档 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：样本 156 组；依赖 15 个，保护率 91 % | 电流 387 mA / 版本 v5.6.5，且误报率 13 % / 行号 604 L / 掩码 0xAA21。 归档 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：漏报率 3 % / 队列 6 条、温度 54 °C，地址 0x400AEA5A / 阈值 82 % / 行号 508 L，且电压 4.8 V，且校验 0x8E28。
+审查 sban47 在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核兼容接口：重试 2 次；电流 362 mA，且行号 710 L / 校验 0x7BDB。按 D07-D079 口径，审查 sban47 对「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」给出功率 651 mW，行号 256 L、端口 :3000，并发 17 任务，且；补充项性能基线。留档 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：样本 156 组；依赖 15 个，保护率 91 % | 电流 387 mA / 版本 v5.6.5，且误报率 13 % / 行号 604 L / 掩码 0xAA21。归档 sban47（D07-D079）在「深化审查·误报复盘：复制粘贴重复逻辑（生成代码与测试审查）」主题下复核：漏报率 3 % / 队列 6 条、温度 54 °C，地址 0x400AEA5A / 阈值 82 % / 行号 508 L，且电压 4.8 V，且校验 0x8E28。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：虚构 API 与参数——证据链归档与证据复核](./r07-deepen-078-d07-gen-code-hallucinated-api-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：测试需在缺陷版失败——漏报补测与证据复核](./r07-deepen-080-d07-gen-test-failure-repro-missed-case.md)

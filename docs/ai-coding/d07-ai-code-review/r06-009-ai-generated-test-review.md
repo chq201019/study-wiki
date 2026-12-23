@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：AI 生成测试审查"
-description: "AI 生成测试审查：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "ai"]
+description: "AI 生成测试审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：AI 生成测试审查
 
-示例 plwh81：校验 0x855C，功率 826 mW，偏移 0xAB28，样本 33 组，总线 DMA，步长 42 KB。 对照 plwh81：接口 SPI，重试 7 次，总线 GPIO，频率 183 kHz；主题 AI 生成测试审查。 配置 plwh81：频率 510 kHz，时钟 9 MHz，偏移 0xAB28，掩码 0xB2CC，超时 461 ms，步长 24 KB。
+示例 plwh81：校验 0x855C，功率 826 mW，偏移 0xAB28，样本 33 组，总线 DMA，步长 42 KB。对照 plwh81：接口 SPI，重试 7 次，总线 GPIO，频率 183 kHz；主题 AI 生成测试审查。配置 plwh81：频率 510 kHz，时钟 9 MHz，偏移 0xAB28，掩码 0xB2CC，超时 461 ms，步长 24 KB。
 
 ## 适用范围与核验口径（rtavpb）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 plwh81：总线 UART、接口 I2C、掩码 0xAFAB、温度 84 °C、时钟 80 MHz、超时 279 ms。 口径 plwh81：超时 202 ms，偏移 0x5709，总线 ADC，温度 90 °C，功率 865 mW，频率 475 kHz。 口径 plwh81：步长 46 KB，掩码 0x7CC7，总线 UART，阈值 70 %，重试 7 次，温度 93 °C。
+核对 plwh81：总线 UART、接口 I2C、掩码 0xAFAB、温度 84 °C、时钟 80 MHz、超时 279 ms。口径 plwh81：超时 202 ms，偏移 0x5709，总线 ADC，温度 90 °C，功率 865 mW，频率 475 kHz。口径 plwh81：步长 46 KB，掩码 0x7CC7，总线 UART，阈值 70 %，重试 7 次，温度 93 °C。
 
 ## 核心要点（8 条）（rtavpb）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-009） |
 | `git diff --unified=0 -- src/ \| head -121` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-009） |
 
-跟踪 plwh81：接口 PWM；功率 567 mW；超时 442 ms；电压 2.8 V。 口径 plwh81：校验 0x855C；超时 349 ms；温度 92 °C；步长 44 B；总线 CAN；偏移 0x4D39。 口径 plwh81：步长 61 KB；阈值 94 %；功率 408 mW；频率 712 kHz；超时 571 ms。
+跟踪 plwh81：接口 PWM；功率 567 mW；超时 442 ms；电压 2.8 V。口径 plwh81：校验 0x855C；超时 349 ms；温度 92 °C；步长 44 B；总线 CAN；偏移 0x4D39。口径 plwh81：步长 61 KB；阈值 94 %；功率 408 mW；频率 712 kHz；超时 571 ms。
 
 ```python
 # 主题：AI 生成测试审查（D07-new-009）
@@ -139,27 +138,31 @@ def test_review_ai_generated_test_review(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000701B / 72 MHz / 37 ms / 3.4 V / 62% / 91 KB / R06-D07 / E0347 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000701B / 72 MHz / 37 ms / 3.4 V / 62% / 91 KB / E0347 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rtavpb）
 
-样例 plwh81：超时 399 ms，偏移 0x5709，阈值 73 %，掩码 0xB2CC。 对照 plwh81：步长 34 B、偏移 0x5709、总线 CAN、电压 3.4 V、掩码 0x832B。 基线 plwh81：频率 252 kHz；时钟 227 MHz；重试 2 次；接口 CAN；命令 git diff --unified=0。
+样例 plwh81：超时 399 ms，偏移 0x5709，阈值 73 %，掩码 0xB2CC。对照 plwh81：步长 34 B、偏移 0x5709、总线 CAN、电压 3.4 V、掩码 0x832B。基线 plwh81：频率 252 kHz；时钟 227 MHz；重试 2 次；接口 CAN；命令 git diff --unified=0。
 
-基线 plwh81：样本 104 条，功率 611 mW，电压 2.9 V，总线 GPIO。 核对 plwh81：校验 0x855C；频率 715 kHz；偏移 0xAB28；功率 340 mW；电压 2.4 V；掩码 0x4213。 样例 plwh81：频率 650 kHz；阈值 91 %；校验 0xCDF7；时钟 79 MHz；电压 3.5 V。
+基线 plwh81：样本 104 条，功率 611 mW，电压 2.9 V，总线 GPIO。核对 plwh81：校验 0x855C；频率 715 kHz；偏移 0xAB28；功率 340 mW；电压 2.4 V；掩码 0x4213。样例 plwh81：频率 650 kHz；阈值 91 %；校验 0xCDF7；时钟 79 MHz；电压 3.5 V。
 
-验收 plwh81：阈值 64 %、超时 130 ms、步长 27 B、总线 PWM。 归档 plwh81：温度 15 °C；电流 275 mA；超时 132 ms；步长 35 B；频率 120 kHz。 复核 plwh81：总线 PWM；超时 98 ms；重试 7 次；功率 166 mW；电流 267 mA。 样例 plwh81：频率 473 kHz；功率 452 mW；重试 5 轮；接口 SPI；电压 2.0 V；样本 114 条。 跟踪 plwh81：步长 5 B；频率 514 kHz；重试 2 轮；偏移 0xCF9D；电压 1.9 V；校验 0xFC9F。
+验收 plwh81：阈值 64 %、超时 130 ms、步长 27 B、总线 PWM。归档 plwh81：温度 15 °C；电流 275 mA；超时 132 ms；步长 35 B；频率 120 kHz。复核 plwh81：总线 PWM；超时 98 ms；重试 7 次；功率 166 mW；电流 267 mA。样例 plwh81：频率 473 kHz；功率 452 mW；重试 5 轮；接口 SPI；电压 2.0 V；样本 114 条。跟踪 plwh81：步长 5 B；频率 514 kHz；重试 2 轮；偏移 0xCF9D；电压 1.9 V；校验 0xFC9F。
 
 ## 关联阅读（rtavpb）
 
-- R06 配套深化页：[r06-deepen-009-ai-generated-test-review.md](r06-deepen-009-ai-generated-test-review.md)
-- 同模块 R06 关联页（D07-new-016）：[r06-016-c-idf.md](r06-016-c-idf.md)
+- 配套深化页：[r06-deepen-009-ai-generated-test-review.md](r06-deepen-009-ai-generated-test-review.md)
+- 同模块关联页（D07-new-016）：[r06-016-c-idf.md](r06-016-c-idf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rtavpb）
 
-核对 plwh81：时钟 189 MHz、超时 397 ms、掩码 0xAFAB、功率 853 mW。 对照 plwh81：阈值 79 %，频率 144 kHz，掩码 0xAFAB，接口 UART。 示例 plwh81：功率 767 mW；校验 0x6182；掩码 0xAFAB；样本 83 组；阈值 61 %；步长 40 B。 跟踪 plwh81：时钟 56 MHz；功率 392 mW；超时 466 ms；步长 40 KB。 提醒 plwh81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 生成测试审查」记录不符以官方最新页面为准。 核对 plwh81：记录 D07-new-009 的主题为「AI 生成测试审查」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+核对 plwh81：时钟 189 MHz、超时 397 ms、掩码 0xAFAB、功率 853 mW。对照 plwh81：阈值 79 %，频率 144 kHz，掩码 0xAFAB，接口 UART。示例 plwh81：功率 767 mW；校验 0x6182；掩码 0xAFAB；样本 83 组；阈值 61 %；步长 40 B。跟踪 plwh81：时钟 56 MHz；功率 392 mW；超时 466 ms；步长 40 KB。提醒 plwh81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 生成测试审查」记录不符以官方最新页面为准。核对 plwh81：记录 D07-new-009 的主题为「AI 生成测试审查」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：测试断言质量](./r06-008-test-quality-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：错误码与降级](./r06-010-error-handling.md)

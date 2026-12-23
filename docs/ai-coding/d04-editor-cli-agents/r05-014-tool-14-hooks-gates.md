@@ -1,9 +1,8 @@
 ---
 title: "在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断"
-description: "围绕 opencode 的Hooks 门禁与失败阻断：在提交/保存/工具调用前后挂接 hooks，拦截密钥泄露、抓包明文凭据、未脱敏日志与越界文件，结合 CoAP 与 Thread/Matter 入网 调试给出命令、权限边界、失败回退与可复现验证（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "新写", "工具事实卡", "coap-thread", "topic/coap", "topic/thread"]
+description: "围绕 opencode 的Hooks 门禁与失败阻断：在提交/保存/工具调用前后挂接 hooks，拦截密钥泄露、抓包明文凭据、未脱敏日志与越界文件，结合 CoAP 与 Thread/Matter 入网调试给出命令、权限边界、失败回退与可复现验证（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # 在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断
 
-「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」不假设读者已记住手册细节，因此把对象「opencode（CoAP 与 Thread/Matter 入网 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-014）。 本页按 Hooks 门禁与失败阻断 组织：验收命令为 `opencode`，通过标准为「核验 opencode 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。
+「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」不假设读者已记住手册细节，因此把对象「opencode（CoAP 与 Thread/Matter 入网场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-014）。本页按 Hooks 门禁与失败阻断组织：验收命令为 `opencode`，通过标准为「核验 opencode 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。
 
 ## 工程锚点表：在CoAP 与 Thread…（D04-new-014）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | opencode（CoAP 与 Thread/Matter 入网 场景） · 记录 D04-new-014 |
-| 主题焦点 | 围绕 opencode 的Hooks 门禁与失败阻断：在提交/保存/工具调用前后挂接 hooks，拦截密钥泄露、抓包明文凭据、未脱敏日志与越界文件，结合 CoAP 与 Thread/Matter 入网 调试给出命令… · 记录 D04-new-014 |
+| 页面对象 | opencode（CoAP 与 Thread/Matter 入网场景） · 记录 D04-new-014 |
+| 主题焦点 | 围绕 opencode 的Hooks 门禁与失败阻断：在提交/保存/工具调用前后挂接 hooks，拦截密钥泄露、抓包明文凭据、未脱敏日志与越界文件，结合 CoAP 与 Thread/Matter 入网调试给出命令… · 记录 D04-new-014 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D04-new-014 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D04-new-014 |
 | 主验证命令 | `opencode` · 记录 D04-new-014 |
@@ -60,34 +59,34 @@ sources:
 
 ## 工程场景与边界条件：在CoAP 与 Thread…（D04-new-014）
 
-本页 D04-new-014 处理「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks…」，对象锁定为 opencode（CoAP 与 Thread/Matter 入网 场景），方法以 Hooks 门禁与失败阻断 为主线，先固定 种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。（记录 S5394-4156/1） 如果 opencode 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S5394-4156/2）
+本页 D04-new-014 处理「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks…」，对象锁定为 opencode（CoAP 与 Thread/Matter 入网场景），方法以 Hooks 门禁与失败阻断为主线，先固定种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。（记录 S5394-4156/1） 如果 opencode 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S5394-4156/2）
 
-工作底稿里应保留这一条：工具身份：opencode 属于终端编码代理 / 桌面端，厂商 opencode (SST 社区项目)，适用版本 2026-12 当前稳定版（D04-new-014）（D04-new-014 / S5394-4156）。 把以下内容写入 D04-new-014 的复现记录：许可事实：开源项目（许可证以官方仓库 LICENSE 为准；核验日期 2026-12-16）。（D04-new-014）（S5394-4156）。 现场核对项（D04-new-014）：上下文限制：支持 LSP 诊断、仓库文件读取与多会话；上下文窗口由模型决定，可配置 compaction 与 agent 级工具限制。（D04-new-014），同时保留 S5394-4156 的原始输出。
+工作底稿里应保留这一条：工具身份：opencode 属于终端编码代理 / 桌面端，厂商 opencode (SST 社区项目)，适用版本 2026-12 当前稳定版（D04-new-014）（D04-new-014 / S5394-4156）。把以下内容写入 D04-new-014 的复现记录：许可事实：开源项目（许可证以官方仓库 LICENSE 为准；核验日期 2026-12-16）。（D04-new-014）（S5394-4156）。现场核对项（D04-new-014）：上下文限制：支持 LSP 诊断、仓库文件读取与多会话；上下文窗口由模型决定，可配置 compaction 与 agent 级工具限制。（D04-new-014），同时保留 S5394-4156 的原始输出。
 
-从风险控制角度，平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型。（D04-new-014）；在 D04-new-014 中把它写成失败注入或回归用例（S5394-4156）（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。 从风险控制角度，权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划。（D04-new-014）；在 D04-new-014 中把它写成失败注入或回归用例（S5394-4156）（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。 本页 S5394-4156 复算样例：0x1372（CRC16）、122 B 载荷、-44 dBm、16 s、1514/234 token、USD 0.000735，记录于 D04-new-014。
+从风险控制角度，平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型。（D04-new-014）；在 D04-new-014 中把它写成失败注入或回归用例（S5394-4156）（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。从风险控制角度，权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划。（D04-new-014）；在 D04-new-014 中把它写成失败注入或回归用例（S5394-4156）（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。本页 S5394-4156 复算样例：0x1372（CRC16）、122 B 载荷、-44 dBm、16 s、1514/234 token、USD 0.000735，记录于 D04-new-014。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。（记录 S5394-4156/3） 本页 D04-new-014 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5394-4156/4）
 
-记录 D04-new-014 的关键前提：官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-new-014）；对应 S5394-4156 的证据文件。 在 CoAP 与 Thread/Matter 入网 任务里，CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26，随后用 D04-new-014/S5394-4156 的记录对照预期。 复核清单第 D04-new-014 项：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端（编号 S5394-4156）。 编号 S5394-4156（D04-new-014）的算例条件：CRC16=0x1372，帧长 122 B，信号 -44 dBm，重试退避 16 s，预算 1514+234 token（USD 0.000735）。
+记录 D04-new-014 的关键前提：官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-new-014）；对应 S5394-4156 的证据文件。在 CoAP 与 Thread/Matter 入网任务里，CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26，随后用 D04-new-014/S5394-4156 的记录对照预期。复核清单第 D04-new-014 项：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端（编号 S5394-4156）。编号 S5394-4156（D04-new-014）的算例条件：CRC16=0x1372，帧长 122 B，信号 -44 dBm，重试退避 16 s，预算 1514+234 token（USD 0.000735）。
 
-「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks…」是 D04-new-014 的核心记录：对象 opencode（CoAP 与 Thread/Matter 入网 场景），方法 Hooks 门禁与失败阻断，所有数值均标注来源/测试条件，种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。（记录 S5394-4156/5） 对 D04-new-014 的预算口径（S5394-4156）：输入 1514 token、输出 234 token、折算 USD 0.000735；伴随 0x1372/122 B/-44 dBm/16 s 的复算参数。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网 故障先读本页清单避免重复踩坑（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。（记录 S5394-4156/6）
+「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks…」是 D04-new-014 的核心记录：对象 opencode（CoAP 与 Thread/Matter 入网场景），方法 Hooks 门禁与失败阻断，所有数值均标注来源/测试条件，种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。（记录 S5394-4156/5） 对 D04-new-014 的预算口径（S5394-4156）：输入 1514 token、输出 234 token、折算 USD 0.000735；伴随 0x1372/122 B/-44 dBm/16 s 的复算参数。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网故障先读本页清单避免重复踩坑（补充：见「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks 门禁与失败阻断」）。（记录 S5394-4156/6）
 
-在 D04-new-014 的证据表中补一行：典型故障现象：CoAP 4.04 或超时无响应（编号 S5394-4156）。 在执行记录中补充：日志样例：I (2330) openthread: State: detached -> child，并由 D04-new-014 的验收清单核对（S5394-4156）。 本页证据要求写明：日志样例：W (8000) coap: retransmission #4 timeout，并据此记录 S5394-4156。
+在 D04-new-014 的证据表中补一行：典型故障现象：CoAP 4.04 或超时无响应（编号 S5394-4156）。在执行记录中补充：日志样例：I (2330) openthread: State: detached -> child，并由 D04-new-014 的验收清单核对（S5394-4156）。本页证据要求写明：日志样例：W (8000) coap: retransmission #4 timeout，并据此记录 S5394-4156。
 
 ## 关键结论与口径（8 条）（D04-new-014）
 
-1. **范围与完成定义。** 处理「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks…」时先固定完成定义：以 `opencode` 复跑并满足「核验 opencode 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 opencode（CoAP 与 Thread/Matter 入网 场景），不顺手修改无关模块。 记录 D04-new-014：对象 opencode（CoAP 与 Thread/Matter 入网 场景），方法 Hooks 门禁与失败阻断，验收命令 `opencode`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-14-hooks-gates，来源锚点 opencode 文档，算例/预算 种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D04-new-014：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `opencode` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D04-new-014：先执行 `opencode` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D04-new-014）：核验 opencode 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D04-new-014）：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则…；次级风险 会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于 provider 与账户设置…。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D04-new-014）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D04-new-014）：下次重跑 `opencode`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks…」时先固定完成定义：以 `opencode` 复跑并满足「核验 opencode 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 opencode（CoAP 与 Thread/Matter 入网场景），不顺手修改无关模块。记录 D04-new-014：对象 opencode（CoAP 与 Thread/Matter 入网场景），方法 Hooks 门禁与失败阻断，验收命令 `opencode`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-14-hooks-gates，来源锚点 opencode 文档，算例/预算种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D04-new-014：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `opencode` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D04-new-014：先执行 `opencode` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D04-new-014）：核验 opencode 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D04-new-014）：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则…；次级风险会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于 provider 与账户设置…。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D04-new-014）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D04-new-014）：下次重跑 `opencode`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D04-new-014）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 Hooks 门禁与失败阻断 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-014）。
+以下命令按 CoAP 与 Thread/Matter 入网与 Hooks 门禁与失败阻断的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-014）。
 
 ```bash
 opencode
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D04-new-014）
 
-- **误区 1：** 把「permission 可按 edit/bash/webfetch 设 ask/allow/deny…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-014）。 纠正：会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于 provider 与账户设置。（记录 D04-new-014）。
-- **误区 2：** 未核对版本与来源就引用参数：opencode 文档 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D04-new-014）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D04-new-014）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存…，必须保留失败输出与 diff（D04-new-014）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-014）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735） 仅作口径说明，上板需仪器与环境记录（D04-new-014）。 纠正：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则…（记录 D04-new-014）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-014）。 纠正：会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于 provider 与账户设置。（记录 D04-new-014）。
+- **误区 1：** 把「permission 可按 edit/bash/webfetch 设 ask/allow/deny…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-014）。纠正：会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于 provider 与账户设置。（记录 D04-new-014）。
+- **误区 2：** 未核对版本与来源就引用参数：opencode 文档的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D04-new-014）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D04-new-014）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存…，必须保留失败输出与 diff（D04-new-014）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-014）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5394 示例：帧长 122 B、CRC16=0x1372、RSSI -44 dBm、退避 16 s、输入约 1514 token/输出约 234 token（示例单价折算 USD 0.000735） 仅作口径说明，上板需仪器与环境记录（D04-new-014）。纠正：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则…（记录 D04-new-014）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-014）。纠正：会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于 provider 与账户设置。（记录 D04-new-014）。
 
 ## 验收核对表（D04-new-014）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-new-014）
 - [ ] 团队席位/预算/退出迁移有记录（D04-new-014）
 - [ ] 已保存 `opencode` 的原始输出、退出码与版本/日期（2026-12-16）（D04-new-014）
-- [ ] 已核对 opencode 文档 的适用版本/章节并标注来源（D04-new-014）
+- [ ] 已核对 opencode 文档的适用版本/章节并标注来源（D04-new-014）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-new-014）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-new-014）
 
 ## 相关条目（D04-new-014）
 
-- R05 配套深化页：[r05-deepen-014-tool-14-hooks-gates-automation.md](r05-deepen-014-tool-14-hooks-gates-automation.md)
+- 配套深化页：[r05-deepen-014-tool-14-hooks-gates-automation.md](r05-deepen-014-tool-14-hooks-gates-automation.md)
 - 同模块关联：[r05-015-tool-15-team-cost-exit.md](r05-015-tool-15-team-cost-exit.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D04-new-014）
 
-以下来源用于「在CoAP 与 Thread/Matter 入网调试中核验…」R05 口径核对（记录 D04-new-014），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「在CoAP 与 Thread/Matter 入网调试中核验…」 口径核对（记录 D04-new-014），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - opencode 文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-014）
 - opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-014）
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-014）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-014）
+
+---
+
+**上一篇**：[Continue 配置实录：非交互批量与多文件补丁（BLE GATT）](./r05-013-tool-13-noninteractive-multifile.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[dsh (DeepSeek Harness) 团队策略、成本与退出迁移拆分与验收：LwIP/TC](./r05-015-tool-15-team-cost-exit.md)

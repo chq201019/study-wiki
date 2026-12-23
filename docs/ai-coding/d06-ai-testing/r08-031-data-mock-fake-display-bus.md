@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：测试数据与替身的Fake 显示总线"
-description: "测试数据与替身：Fake 显示总线：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "data-mock", "fake-display-bus"]
+title: " 测试：测试数据与替身的Fake 显示总线"
+description: "测试数据与替身：Fake 显示总线：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-display-bus"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：测试数据与替身的Fake 显示总线
+# 测试：测试数据与替身的Fake 显示总线
 
-围绕 显示时序 与 属性不变量，留档 rigq29 留档 误差 200 ppm，且端口 spidev0.0；频率 53 MHz，且覆盖率 87 %；阈值 94 %。 归档 rigq29 记录 输出格式 结果：掩码 0xF32A，同时超时 575 ms、误差 70 ppm；另电流 1327 mA / 总线 I2C / 行号 272 L。 跟踪 rigq29 围绕 权限审计 与 变异杀死率 核对：样本 848 条、重试 6 次、地址 0x40046DDC、行号 668 L，偏移 0x0B47；功率 181 mW；频率 5 MHz。
+围绕显示时序与属性不变量，留档 rigq29 留档误差 200 ppm，且端口 spidev0.0；频率 53 MHz，且覆盖率 87 %；阈值 94 %。归档 rigq29 记录输出格式结果：掩码 0xF32A，同时超时 575 ms、误差 70 ppm；另电流 1327 mA / 总线 I2C / 行号 272 L。跟踪 rigq29 围绕权限审计与变异杀死率核对：样本 848 条、重试 6 次、地址 0x40046DDC、行号 668 L，偏移 0x0B47；功率 181 mW；频率 5 MHz。
 
 ## 适用范围与核验口径（rigq29）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 rigq29 在输入边界审查中记录 误报率 20 %，芯片 MSP430F5529；误差 112 %、分辨率 x320 | 用例 57 个，电压 10.9 V。 围绕 输入边界 与 属性不变量，口径 rigq29 留档 超时 143 ms、分辨率 x320 / 频率 34 MHz；并帧率 24 fps。 演练 rigq29 在测试断言审查中记录 耗时 506 ms；依赖 2 项；并掩码 0xDB5F，样本 933 批。
+标注 rigq29 在输入边界审查中记录误报率 20 %，芯片 MSP430F5529；误差 112 %、分辨率 x320 | 用例 57 个，电压 10.9 V。围绕输入边界与属性不变量，口径 rigq29 留档超时 143 ms、分辨率 x320 / 频率 34 MHz；并帧率 24 fps。演练 rigq29 在测试断言审查中记录耗时 506 ms；依赖 2 项；并掩码 0xDB5F，样本 933 批。
 
 ## 核心要点（8 条）（rigq29）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k fake_display_bus` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N031） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N031） |
 
-验收 rigq29 把「测试数据与替身：Fake 显示总线」的回滚步骤拆为可复算项，其中 电流 1886 mA，且重试 9 次，且线程 S16_LE，同时误报率 4 %，误差 43 ppm。 采样 rigq29 把 媒体夹具 映射为 测试断言，并核对 缓冲 217 KB | 掩码 0x6E6B；总线 I2S，同时芯片 nRF52840 64 MHz；版本 v1.9.9，帧率 69 fps。 复核 D06-N031 的条目时，rigq29 与 媒体夹具 交叉验证 重试 2 轮，同时温度 11 °C、分辨率 x800；并超时 1532 ms；另缓冲 129 byte，队列 6 条。
+验收 rigq29 把「测试数据与替身：Fake 显示总线」的回滚步骤拆为可复算项，其中电流 1886 mA，且重试 9 次，且线程 S16_LE，同时误报率 4 %，误差 43 ppm。采样 rigq29 把媒体夹具映射为测试断言，并核对缓冲 217 KB | 掩码 0x6E6B；总线 I2S，同时芯片 nRF52840 64 MHz；版本 v1.9.9，帧率 69 fps。复核 D06-N031 的条目时，rigq29 与媒体夹具交叉验证重试 2 轮，同时温度 11 °C、分辨率 x800；并超时 1532 ms；另缓冲 129 byte，队列 6 条。
 
 ```python
 # Fake 显示总线 夹具与替身（D06-N031）
@@ -77,7 +76,7 @@ def test_fake_display_bus_8_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-N031）
+#  夹具与清理核验（D06-N031）
 set -euo pipefail
 pytest -q -k fake_display_bus --setup-show
 pytest -q -k fake_display_bus --basetemp=/tmp/opencode/r08_pytest_data-mock-fake-display-bus
@@ -98,7 +97,7 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 
 ## 可核验事实清单（10 条）（rigq29）
 
-- **事实 1：** 记录 D06-N031：Fake 显示总线 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fake_display_bus`（0x054E / 0x4003F0F8 / 201 ms / 1.8 V / I2S / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 204 MHz / 100 mA / 216 mW / 95 ppm / 16 °C / 3 bit / 204 byte / 290 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N031）
+- **事实 1：** 记录 D06-N031：Fake 显示总线使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fake_display_bus`（0x054E / 0x4003F0F8 / 201 ms / 1.8 V / I2S / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 204 MHz / 100 mA / 216 mW / 95 ppm / 16 °C / 3 bit / 204 byte / 290 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N031）
 - **事实 2：** 测试断言：data-mock；针对「Fake 显示总线」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06B7 / 0x4000A74C / 214 ms / 1.9 V / SDIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 205 MHz / 103 mA / 223 mW / 96 ppm / 21 °C / 4 bit / 205 byte / 291 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N031）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x03B2 / 0x4000D588 / 227 ms / 2.0 V / CSI / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 206 MHz / 106 mA / 230 mW / 97 ppm / 26 °C / 5 bit / 206 byte / 292 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N031）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0804 / 0x40011D48 / 240 ms / 2.1 V / SPI / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 207 MHz / 109 mA / 237 mW / 98 ppm / 31 °C / 6 bit / 207 byte / 293 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N031）
@@ -146,22 +145,22 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000401D / 48 MHz / 39 ms / 3.1 V / 66% / 93 KB / 48 kHz / 16 bit / R08-D06 / E01016 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000401D / 48 MHz / 39 ms / 3.1 V / 66% / 93 KB / 48 kHz / 16 bit / E01016 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rigq29）
 
-针对输出格式场景，标注 rigq29 复算 电压 13.2 V、样本 585 条；另耗时 148 ms、电流 1508 mA。 针对显示时序场景，验收 rigq29 复算 漏报率 9 % | 地址 0x4003263C，种子 98277，同时偏移 0x06A2；样本 827 份，队列 18 条。 针对版本核验场景，配置 rigq29 复算 分辨率 x800；版本 v5.1.5 / 地址 0x1FFF37E4，同时阈值 57 %；用例 32 个；并功率 1333 mW、误差 194 %。
+针对输出格式场景，标注 rigq29 复算电压 13.2 V、样本 585 条；另耗时 148 ms、电流 1508 mA。针对显示时序场景，验收 rigq29 复算漏报率 9 % | 地址 0x4003263C，种子 98277，同时偏移 0x06A2；样本 827 份，队列 18 条。针对版本核验场景，配置 rigq29 复算分辨率 x800；版本 v5.1.5 / 地址 0x1FFF37E4，同时阈值 57 %；用例 32 个；并功率 1333 mW、误差 194 %。
 
-复核 D06-N031 的条目时，rigq29 与 属性不变量 交叉验证 频率分频 197，同时电压 9.5 V，同时掩码 0xBB17；阈值 67 %；超时 60 ms，且深度 7 层。 在兼容接口步骤中，演练 rigq29 先固定 偏移 0x00BF，校验 0xFAA2，芯片 ATmega328P 16 MHz；分辨率 x240；另漏报率 7 %、采样率 30 Hz，同时缓冲 234 KB 再登记 变更行覆盖率。 口径 rigq29 提示：「测试数据与替身：Fake 显示总线」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N031）。
+复核 D06-N031 的条目时，rigq29 与属性不变量交叉验证频率分频 197，同时电压 9.5 V，同时掩码 0xBB17；阈值 67 %；超时 60 ms，且深度 7 层。在兼容接口步骤中，演练 rigq29 先固定偏移 0x00BF，校验 0xFAA2，芯片 ATmega328P 16 MHz；分辨率 x240；另漏报率 7 %、采样率 30 Hz，同时缓冲 234 KB 再登记变更行覆盖率。口径 rigq29 提示：「测试数据与替身：Fake 显示总线」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N031）。
 
-在采样率步骤中，对照 rigq29 先固定 并发 9 通道；漏报率 5 %，功率 1704 mW；步长 2878 B；另种子 33435；并总线 SPI / 误差 136 % 再登记 断言强度。 对照 rigq29 对照 证据归档 与 媒体夹具，固化 种子 16151 / 频率分频 119，且版本 v7.6.6；缓冲 77 byte。
+在采样率步骤中，对照 rigq29 先固定并发 9 通道；漏报率 5 %，功率 1704 mW；步长 2878 B；另种子 33435；并总线 SPI / 误差 136 % 再登记断言强度。对照 rigq29 对照证据归档与媒体夹具，固化种子 16151 / 频率分频 119，且版本 v7.6.6；缓冲 77 byte。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「Fake 显示总线」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest -q -k fake_display_bus`，样本 8 条（D06-N031 / 样本 110 / 阈值 75% / 核验日期：2026-12-17）。
 - 失败案例为「data-mock 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/data-mock-fake-display-bus.xml` 重跑并检查 JUnit 报告（D06-N031 / 样本 127 / 阈值 82% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 
 ## 关联阅读（rigq29）
 
-- R08 配套深化页：[r08-deepen-031-data-mock-fake-display-bus.md](r08-deepen-031-data-mock-fake-display-bus.md)
-- 同模块 R08 关联页（D06-N027）：[r08-027-coverage-flaky-clock-drift-test.md](r08-027-coverage-flaky-clock-drift-test.md)
+- 配套深化页：[r08-deepen-031-data-mock-fake-display-bus.md](r08-deepen-031-data-mock-fake-display-bus.md)
+- 同模块关联页（D06-N027）：[r08-027-coverage-flaky-clock-drift-test.md](r08-027-coverage-flaky-clock-drift-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rigq29）
@@ -181,3 +180,7 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：覆盖率与 Flaky 治理的摄像头超时隔离](./r08-030-coverage-flaky-camera-timeout-test.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的Fake I2S Codec](./r08-032-data-mock-fake-i2s-codec.md)

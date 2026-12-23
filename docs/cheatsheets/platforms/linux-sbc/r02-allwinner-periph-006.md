@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 外设/寄存器速查表：pinctrl 设备树 pinmux 配置（Allwinner H3（Orange Pi PC/Zero） · R02-006）"
-description: "全志 H3/H6/A64/D1 外设/寄存器速查表：pinctrl 设备树 pinmux 配置；适用 Allwinner H3（Orange Pi PC/Zero） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 外设/寄存器速查表：pinctrl 设备树 pinmux 配置（Allwinner H3（Orange Pi PC/Zero））"
+description: "全志 H3/H6/A64/D1 外设/寄存器速查表：pinctrl 设备树 pinmux 配置；适用 Allwinner H3（Orange Pi PC/Zero） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/allwinner"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner H3（Orange Pi PC/Zero） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 外设/寄存器速查表：pinctrl 设备树 pinmux 配置（Allwinner H3（Orange Pi PC/Zero） · R02-006）
+# 全志 H3/H6/A64/D1 外设/寄存器速查表：pinctrl 设备树 pinmux 配置（Allwinner H3（Orange Pi PC/Zero））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H3（Orange Pi PC/Zero））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H3（Orange Pi PC/Zero））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,11 +43,11 @@ sources:
 5. **低功耗控制寄存器 · pinctrl 设备树 pinmux 设置**：AXP PMIC 管理电源与 RTC 唤醒（H3/H6/A64 板）；相关寄存器 U-Boot 环境变量、/sys/devices/system/cpu/cpu*/cpufreq/；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并校验唤醒后的时钟恢复。
 6. **时钟使能、复位与访问前提（pinctrl 设备树 pinmux 设定）**：记录与复现时保留 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 的外设时钟/复位是否已使能；xfel version（D1 HID/FEL 工具） 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **pinctrl 设备树 pinmux 设定｜寄存器设定顺序（焦点 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与 Pn_DAT（数据） 查明写入生效。
-8. **pinctrl 设备树 pinmux 设定 / 中断优先级与并发**：libgpiod gpiomon 边沿事件 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误 · pinctrl 设备树 pinmux 设置**：禁止把其他系列寄存器/位域套用到 全志 H3/H6/A64/D1；pinctrl 设置冲突导致引脚无输出（DT 中同一引脚功能重复） 是「pinctrl 设备树 pinmux 设置」高发异常；对照本篇手册与勘误表比对寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回（pinctrl 设备树 pinmux 设定）**：使用 gpiodetect、gpioinfo 或调试器读回 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与外设状态寄存器；结合 3.3V/5V/GND 排针引脚 的实测波形/电平判断是设定异常还是电气异常。
-11. **pinctrl 设备树 pinmux 设定｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 Pn_INT_CFG/INT_CTL/INT_STA/INT_DEB（中断） 等目标寄存器逐项复验。
-12. **pinctrl 设备树 pinmux 设定 / 来源与边界说明**：核验日期 2026-12-16；依据 xfel / sunxi-fel 工具与 Linux 6.6 文档 与 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+8. **pinctrl 设备树 pinmux 设定 / 中断优先级与并发**：libgpiod gpiomon 边沿事件等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+9. **高发寄存器误配与勘误 · pinctrl 设备树 pinmux 设置**：禁止把其他系列寄存器/位域套用到全志 H3/H6/A64/D1；pinctrl 设置冲突导致引脚无输出（DT 中同一引脚功能重复） 是「pinctrl 设备树 pinmux 设置」高发异常；对照本篇手册与勘误表比对寄存器复位值、保留位和写入顺序。
+10. **调试观测与读回（pinctrl 设备树 pinmux 设定）**：使用 gpiodetect、gpioinfo 或调试器读回 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与外设状态寄存器；结合 3.3V/5V/GND 排针引脚的实测波形/电平判断是设定异常还是电气异常。
+11. **pinctrl 设备树 pinmux 设定｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 Pn_INT_CFG/INT_CTL/INT_STA/INT_DEB（中断） 等目标寄存器逐项复验。
+12. **pinctrl 设备树 pinmux 设定 / 来源与边界说明**：核验日期 2026-12-16；依据 xfel / sunxi-fel 工具与 Linux 6.6 文档与 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -57,15 +55,15 @@ sources:
 | --- | --- | --- | --- |
 | Pn_INT_CFG/INT_CTL/INT_STA/INT_DEB（中断） | GPIO 模式/数据（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前校验时钟已使能；AXP PMIC 中断（H3/H6/A64 板） 标志需按手册清除 |
 | pinctrl-sunxi 设备树（allwinner,pins / function / bias） | 中断/复用设定（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前查明时钟已使能；gpio-keys 中断（DT） 标志需按手册清除 |
-| PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 定时器/PWM（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前校验时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
+| PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 定时器/PWM（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前校验时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
 | clock_gettime(CLOCK_MONOTONIC) | 低功耗/唤醒（pinctrl 设备树 pinmux 设置） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前核实时钟已使能；PIO 端口中断（PA/PC/PD/PE/PF/PG/PL） 标志需按手册清除 |
-| /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 外设时钟/状态（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前校验时钟已使能；pwm-sunxi 中断 标志需按手册清除 |
-| U-Boot 环境变量 | 看门狗/复位（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前查明时钟已使能；TWI/SPI/UART 中断 标志需按手册清除 |
+| /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 外设时钟/状态（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前校验时钟已使能；pwm-sunxi 中断标志需按手册清除 |
+| U-Boot 环境变量 | 看门狗/复位（pinctrl 设备树 pinmux 设定） | PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 写前查明时钟已使能；TWI/SPI/UART 中断标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · Allwinner H3（Orange Pi PC/Zero） · R02-006 | 主题: pinctrl 设备树 pinmux 配置
+# 全志 H3/H6/A64/D1 · Allwinner H3（Orange Pi PC/Zero） ·  | 主题: pinctrl 设备树 pinmux 配置
 # 焦点: PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） | 工具版本: libgpiod 2.x / Linux 6.6+
 xfel version（D1 HID/FEL 工具）
 gpiodetect
@@ -75,7 +73,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-阅读本页后可直接按 Allwinner H3（Orange Pi PC/Zero） 的「pinctrl 设备树 pinmux 设定」复核清单查验 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与 Pn_DAT（数据），防止把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 Allwinner H3（Orange Pi PC/Zero） 的「pinctrl 设备树 pinmux 设定」复核清单查验 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与 Pn_DAT（数据），防止把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「pinctrl 设备树 pinmux 设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（Allwinner H3（Orange Pi PC/Zero））：围绕「pinctrl 设备树 pinmux 设置」在 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 上搭建最小测试，记录 `echo 0 > /sys/class/pwm/pwmchip0/export` 的输出，并比对 `Pn_INT_CFG/INT_CTL/INT_STA/INT_DEB（中断）` 的读回值。
-- 任务 B：以 Pn_DAT（数据） 作交叉比对，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `TWI/SPI/UART 中断` 比对周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 Pn_DAT（数据） 作交叉比对，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `TWI/SPI/UART 中断` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「watchdog 重启（未喂狗或默认启用）」边界场景，按本篇定位步骤排查并用 `dmesg / grep -i sunxi` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner H3（Orange Pi PC/Zero）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 Allwinner H3（Orange Pi PC/Zero）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H3（Orange Pi PC/Zero）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H3（Orange Pi PC/Zero）
 # 主题: pinctrl 设备树 pinmux 配置 | 焦点: PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC）
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
 gpioset -c gpiochip0 6=1
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-allwinner-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-periph-007.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 外设/寄存器速查表：外设时钟使能与复位（Allwinner H6](./r02-allwinner-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 外设/寄存器速查表：gpiod 边沿计数与正交解码（Allwin](./r02-allwinner-periph-007.md)

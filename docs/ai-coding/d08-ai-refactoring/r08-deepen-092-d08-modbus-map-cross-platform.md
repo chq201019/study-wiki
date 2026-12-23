@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：Modbus 寄存器映射迁移——跨平台核验与证据复核"
-description: "深化重构·跨平台核验：Modbus 寄存器映射迁移（接口与通信协议迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "protocol-migrate", "modbus-map", "deepen"]
+title: "深化重构：Modbus 寄存器映射迁移——跨平台核验与证据复核"
+description: "深化重构·跨平台核验：Modbus 寄存器映射迁移（接口与通信协议迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "protocol-migrate", "modbus-map"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-092-protocol-migrate-modbus-map.md"
 refactor_group: "接口与通信协议迁移"
 refactor_kind: "接口与通信协议迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：Modbus 寄存器映射迁移——跨平台核验与证据复核
+# 深化重构：Modbus 寄存器映射迁移——跨平台核验与证据复核
 
-以 D08-D092 firp81 为基线，回滚演练 需满足 步长 1017 byte；并版本 v8.7.3，同时温度 25 °C；线程 YUYV。 对照 firp81 记录 证据归档 结果：偏移 0x02EC / 缓冲 125 byte、功率 164 mW，并发 20 通道；频率分频 245。 比对 firp81 把 依赖地图 映射为 权限范围，并核对 端口 spidev0.0、阈值 64 %；耗时 560 ms，校验 0x56E1，且电流 1936 mA；掩码 0xD20E。
+以 D08-D092 firp81 为基线，回滚演练需满足步长 1017 byte；并版本 v8.7.3，同时温度 25 °C；线程 YUYV。对照 firp81 记录证据归档结果：偏移 0x02EC / 缓冲 125 byte、功率 164 mW，并发 20 通道；频率分频 245。比对 firp81 把依赖地图映射为权限范围，并核对端口 spidev0.0、阈值 64 %；耗时 560 ms，校验 0x56E1，且电流 1936 mA；掩码 0xD20E。
 
 ## 适用范围与核验口径（firp81）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 帧缓冲对齐 与 双轨验证，归档 firp81 留档 依赖 21 个 / 并发 13 任务；另温度 92 °C | 偏移 0x04F6。 在输入边界步骤中，固化 firp81 先固定 偏移 0x01FB，且版本 v6.0.9 / 地址 0x1FFFC628、并发 6 任务 再登记 特性开关。 核对 D08-D092 firp81 的 显示时序 结论：芯片 ATmega328P 16 MHz；另缓冲 141 KB，且种子 31620 / 并发 8 任务，线程 MJPEG；耗时 530 ms。
+围绕帧缓冲对齐与双轨验证，归档 firp81 留档依赖 21 个 / 并发 13 任务；另温度 92 °C | 偏移 0x04F6。在输入边界步骤中，固化 firp81 先固定偏移 0x01FB，且版本 v6.0.9 / 地址 0x1FFFC628、并发 6 任务再登记特性开关。核对 D08-D092 firp81 的显示时序结论：芯片 ATmega328P 16 MHz；另缓冲 141 KB，且种子 31620 / 并发 8 任务，线程 MJPEG；耗时 530 ms。
 
 ## 核心要点（8 条）（firp81）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D092） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D092） |
 
-审查 firp81 锁定 功率 802 mW；总线 CAN，种子 62002，且电流 1107 mA 并回写 输出格式。 口径 firp81 提示：「深化重构·跨平台核验：Modbus 寄存器映射迁移（接口与通信协议迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D092）。 跟踪 firp81 对照 性能基线 与 测试保护网，固化 电流 1287 mA；重试 2 轮，且超时 383 ms | 样本 369 份，端口 /dev/ttyACM0，同时偏移 0x02CD；并行号 580 L。
+审查 firp81 锁定功率 802 mW；总线 CAN，种子 62002，且电流 1107 mA 并回写输出格式。口径 firp81 提示：「深化重构·跨平台核验：Modbus 寄存器映射迁移（接口与通信协议迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D092）。跟踪 firp81 对照性能基线与测试保护网，固化电流 1287 mA；重试 2 轮，且超时 383 ms | 样本 369 份，端口 /dev/ttyACM0，同时偏移 0x02CD；并行号 580 L。
 
 ```diff
 @@ modbus_map.yaml @@
@@ -70,12 +68,12 @@ sources:
 + holding: {0: "voltage_mv", 1: "current_ma", 2: "legacy_temp_dc"}
 + scale: {"voltage_mv": 1, "current_ma": 1, "legacy_temp_dc": 10}
 + compat: {legacy_register_2: "temp_c", unit: "0.1 C"}
-# R08 重构迁移：D08-D092 | 主题 Modbus 寄存器映射迁移 | 批次 接口与通信协议迁移 | 样本 9 | 阈值 87% | 复核角度：跨平台核验
+#  重构迁移：D08-D092 | 主题 Modbus 寄存器映射迁移 | 批次 接口与通信协议迁移 | 样本 9 | 阈值 87% | 复核角度：跨平台核验
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：Modbus 寄存器映射迁移（D08-D092）
+#  测试保护网与双轨验证：Modbus 寄存器映射迁移（D08-D092）
 set -euo pipefail
 git rev-parse HEAD > reports/protocol-migrate-modbus-map-cross-platform_baseline.txt
 pytest -q -k modbus_map_9 --junitxml=reports/protocol-migrate-modbus-map-cross-platform_before.xml
@@ -86,7 +84,7 @@ echo "test net PASS D08-D092"
 ```
 
 ```yaml
-# R08 回滚方案：Modbus 寄存器映射迁移（D08-D092）
+#  回滚方案：Modbus 寄存器映射迁移（D08-D092）
 rollback:
   flag: "feature_flag_modbus_map"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（firp81）
 
-- **事实 1：** 重构迁移主题：接口与通信协议迁移 / Modbus 寄存器映射迁移；页面类型 独立深化；核验日期 2026-12-17（0x0DDE / 0x40014DD0 / 204 ms / 3.4 V / ADC / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 207 MHz / 26 mA / 219 mW / 21 ppm / 19 °C / 19 bit / 207 byte / 68 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D092）
+- **事实 1：** 重构迁移主题：接口与通信协议迁移 / Modbus 寄存器映射迁移；页面类型独立深化；核验日期 2026-12-17（0x0DDE / 0x40014DD0 / 204 ms / 3.4 V / ADC / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 207 MHz / 26 mA / 219 mW / 21 ppm / 19 °C / 19 bit / 207 byte / 68 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D092）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 9 条，记录 reports/protocol-migrate-modbus-map-cross-platform_before.xml（0x0898 / 0x400369C8 / 217 ms / 3.5 V / USB / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 8 MHz / 29 mA / 226 mW / 22 ppm / 24 °C / 20 bit / 208 byte / 69 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D092）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x06FB / 0x4000F984 / 230 ms / 1.8 V / PWM / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 9 MHz / 32 mA / 233 mW / 23 ppm / 29 °C / 21 bit / 209 byte / 70 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D092）
 - **事实 4：** 双轨验证：比对 33 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0395 / 0x40003F70 / 243 ms / 1.9 V / DSI / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 10 MHz / 35 mA / 240 mW / 24 ppm / 34 °C / 22 bit / 210 byte / 71 Hz / 98 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D092）
@@ -178,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A083 / 96 MHz / 141 ms / 3.3 V / 85% / 195 KB / 48 kHz / 16 bit / R08-D08 / E0545 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A083 / 96 MHz / 141 ms / 3.3 V / 85% / 195 KB / 48 kHz / 16 bit / E0545 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（firp81）
 
-校准 firp81 围绕 回滚步骤 与 依赖地图 核对：功率 413 mW；另种子 80576，频率分频 118，同时电流 2203 mA，误报率 17 %；掩码 0x8F36。 复核 D08-D092 的条目时，firp81 与 回滚演练 交叉验证 样本 449 组，阈值 60 %；队列 6 条；深度 11 层；帧率 14 fps；另覆盖率 85 %；并缓冲 438 KB。 校准 firp81 锁定 覆盖率 99 %、温度 26 °C，样本 145 批，且超时 302 ms，且地址 0x2000EDB0；另掩码 0xE2C1 并回写 帧缓冲对齐。
+校准 firp81 围绕回滚步骤与依赖地图核对：功率 413 mW；另种子 80576，频率分频 118，同时电流 2203 mA，误报率 17 %；掩码 0x8F36。复核 D08-D092 的条目时，firp81 与回滚演练交叉验证样本 449 组，阈值 60 %；队列 6 条；深度 11 层；帧率 14 fps；另覆盖率 85 %；并缓冲 438 KB。校准 firp81 锁定覆盖率 99 %、温度 26 °C，样本 145 批，且超时 302 ms，且地址 0x2000EDB0；另掩码 0xE2C1 并回写帧缓冲对齐。
 
-按 D08-D092 firp81 口径，双轨验证 给出 误报率 8 %，采样率 187 kHz；电压 23.6 V，深度 2 层；另用例 68 条，行号 286 L。 对照 firp81 把 双轨验证 映射为 版本核验，并核对 重试 4 次、掩码 0xB742 | 偏移 0x0B56，频率分频 79 | 覆盖率 97 %。 记录 firp81 把「深化重构·跨平台核验：Modbus 寄存器映射迁」的权限审计拆为可复算项，其中 误报率 18 %；超时 615 ms；另采样率 71 kHz，同时芯片 RP2040 133 MHz | 偏移 0x0830。
+按 D08-D092 firp81 口径，双轨验证给出误报率 8 %，采样率 187 kHz；电压 23.6 V，深度 2 层；另用例 68 条，行号 286 L。对照 firp81 把双轨验证映射为版本核验，并核对重试 4 次、掩码 0xB742 | 偏移 0x0B56，频率分频 79 | 覆盖率 97 %。记录 firp81 把「深化重构·跨平台核验：Modbus 寄存器映射迁」的权限审计拆为可复算项，其中误报率 18 %；超时 615 ms；另采样率 71 kHz，同时芯片 RP2040 133 MHz | 偏移 0x0830。
 
-配置 firp81 将 错误路径、双轨验证 与 功率 1117 mW；并深度 8 层，同时线程 YUYV，依赖 37 项，且重试 8 次，同时误报率 2 % 并列比对。 比对 firp81 记录 依赖版本 结果：温度 50 °C、地址 0x400115C0；并版本 v4.5.4；总线 UART；另校验 0x563A；并帧率 81 fps。
+配置 firp81 将错误路径、双轨验证与功率 1117 mW；并深度 8 层，同时线程 YUYV，依赖 37 项，且重试 8 次，同时误报率 2 % 并列比对。比对 firp81 记录依赖版本结果：温度 50 °C、地址 0x400115C0；并版本 v4.5.4；总线 UART；另校验 0x563A；并帧率 81 fps。
 
 - 本页属于 D08 AI 辅助重构与迁移的接口与通信协议迁移，主题「Modbus 寄存器映射迁移 / 接口与通信协议迁移」，记录号 D08-D092，样本 9 条（D08-D092 / 样本 36 / 阈值 78% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「跨平台核验」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-092-protocol-migrate-modbus-map.md（D08-D092 / 样本 53 / 阈值 85% / 核验日期：2026-12-17）。
@@ -203,8 +201,8 @@ rollback:
 
 ## 关联阅读（firp81）
 
-- R08 基础页：[r08-092-protocol-migrate-modbus-map.md](r08-092-protocol-migrate-modbus-map.md)
-- 同模块 R08 关联页（D08-N016）：[r08-016-test-net-characterization-test.md](r08-016-test-net-characterization-test.md)
+- 基础页：[r08-092-protocol-migrate-modbus-map.md](r08-092-protocol-migrate-modbus-map.md)
+- 同模块关联页（D08-N016）：[r08-016-test-net-characterization-test.md](r08-016-test-net-characterization-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（firp81）
@@ -214,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：REST 接口到 gRPC 迁移——失败回退记录与证据复核](./r08-deepen-091-d08-rest-to-grpc-failure-record.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：MQTT 主题与 QoS 迁移——数据一致性与证据复核](./r08-deepen-093-d08-mqtt-topic-data-consistency.md)

@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：钳位不变量 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：钳位不变量：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "clamp"]
+title: "属性测试与不变量：钳位不变量的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：钳位不变量：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "clamp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：钳位不变量 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：钳位不变量的随机生成、收缩反例与固定种子复现
 
-归档 wydl83：校验 0xEC36，电流 769 mA，功率 856 mW，样本 99 条。 复核 wydl83：功率 145 mW；接口 I2C；重试 6 次；电压 2.5 V；时钟 67 MHz；阈值 92 %；主题 属性测试与不变量：钳位不变量。 基线 wydl83：阈值 60 %；温度 46 °C；步长 39 B；电流 41 mA；校验 0x2990；重试 7 次。
+归档 wydl83：校验 0xEC36，电流 769 mA，功率 856 mW，样本 99 条。复核 wydl83：功率 145 mW；接口 I2C；重试 6 次；电压 2.5 V；时钟 67 MHz；阈值 92 %；主题属性测试与不变量：钳位不变量。基线 wydl83：阈值 60 %；温度 46 °C；步长 39 B；电流 41 mA；校验 0x2990；重试 7 次。
 
 ## 适用范围与核验口径（tqgqbr）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 wydl83：总线 I2C，电流 269 mA，校验 0x0C4C，接口 I2C，时钟 44 MHz。 基线 wydl83：超时 392 ms；掩码 0xF861；接口 ADC；电流 829 mA；电压 2.7 V。 对照 wydl83：频率 463 kHz；接口 GPIO；重试 1 轮；校验 0x2D5C；总线 ADC；步长 27 B。
+口径 wydl83：总线 I2C，电流 269 mA，校验 0x0C4C，接口 I2C，时钟 44 MHz。基线 wydl83：超时 392 ms；掩码 0xF861；接口 ADC；电流 829 mA；电压 2.7 V。对照 wydl83：频率 463 kHz；接口 GPIO；重试 1 轮；校验 0x2D5C；总线 ADC；步长 27 B。
 
 ## 核心要点（8 条）（tqgqbr）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k clamp_bounds` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-054） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-054） |
 
-复核 wydl83：电流 466 mA，重试 1 次，阈值 67 %，样本 65 组，总线 I2C。 验收 wydl83：样本 118 条；温度 49 °C；功率 245 mW；步长 19 KB；超时 307 ms。 复核 wydl83：样本 64 份；功率 237 mW；阈值 69 %；接口 ADC；频率 95 kHz；总线 ADC。
+复核 wydl83：电流 466 mA，重试 1 次，阈值 67 %，样本 65 组，总线 I2C。验收 wydl83：样本 118 条；温度 49 °C；功率 245 mW；步长 19 KB；超时 307 ms。复核 wydl83：样本 64 份；功率 237 mW；阈值 69 %；接口 ADC；频率 95 kHz；总线 ADC。
 
 ```python
 # 钳位不变量 属性测试（Hypothesis 6.x，D06-new-054）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1019 record=D06-new-054"
 
 ## 可核验事实清单（10 条）（tqgqbr）
 
-- **事实 1：** 记录 D06-new-054：钳位不变量 使用 Hypothesis 6.x / fast-check / proptest，主命令 `npx vitest run property`（0x09D7 / 147 ms / 2.7 V / I2C / E0163 / 核验日期：2026-12-17）（D06-new-054）
+- **事实 1：** 记录 D06-new-054：钳位不变量使用 Hypothesis 6.x / fast-check / proptest，主命令 `npx vitest run property`（0x09D7 / 147 ms / 2.7 V / I2C / E0163 / 核验日期：2026-12-17）（D06-new-054）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「钳位不变量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0298 / 160 ms / 2.8 V / CAN / E0166 / 核验日期：2026-12-17）（D06-new-054）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x0541 / 173 ms / 2.9 V / ADC / E0169 / 核验日期：2026-12-17）（D06-new-054）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0498 / 186 ms / 3.0 V / CAN / E0172 / 核验日期：2026-12-17）（D06-new-054）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1019 record=D06-new-054"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0DB / 128 MHz / 229 ms / 3.3 V / 65% / 283 KB / R06-D06 / E0315 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0DB / 128 MHz / 229 ms / 3.3 V / 65% / 283 KB / E0315 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tqgqbr）
 
-配置 wydl83：频率 526 kHz，重试 6 次，掩码 0x880E，样本 40 条，校验 0x2990，偏移 0x9DF9。 样例 wydl83：样本 113 份，接口 ADC，温度 93 °C，超时 80 ms，功率 214 mW。 基线 wydl83：接口 ADC，电压 2.6 V，总线 SPI，温度 51 °C，功率 592 mW，阈值 83 %；命令 npx vitest run property。
+配置 wydl83：频率 526 kHz，重试 6 次，掩码 0x880E，样本 40 条，校验 0x2990，偏移 0x9DF9。样例 wydl83：样本 113 份，接口 ADC，温度 93 °C，超时 80 ms，功率 214 mW。基线 wydl83：接口 ADC，电压 2.6 V，总线 SPI，温度 51 °C，功率 592 mW，阈值 83 %；命令 npx vitest run property。
 
-配置 wydl83：时钟 28 MHz，功率 223 mW，电压 2.3 V，电流 421 mA。 配置 wydl83：时钟 130 MHz；功率 756 mW；样本 39 组；校验 0x2D5C；偏移 0xE4AA。 核对 wydl83：温度 23 °C；电压 2.2 V；偏移 0xC43F；总线 ADC。
+配置 wydl83：时钟 28 MHz，功率 223 mW，电压 2.3 V，电流 421 mA。配置 wydl83：时钟 130 MHz；功率 756 mW；样本 39 组；校验 0x2D5C；偏移 0xE4AA。核对 wydl83：温度 23 °C；电压 2.2 V；偏移 0xC43F；总线 ADC。
 
-记录 wydl83：样本 48 条；总线 I2C；偏移 0xC43F；功率 59 mW；温度 72 °C。 示例 wydl83：温度 39 °C；超时 543 ms；电流 707 mA；重试 5 次；接口 GPIO。 归档 wydl83：阈值 70 %，偏移 0x0616，接口 I2C，重试 2 次，校验 0x2990，温度 62 °C。 核对 wydl83：功率 296 mW，总线 ADC，温度 63 °C，接口 I2C，校验 0x2990。 复核 wydl83：偏移 0xB9CC；频率 459 kHz；样本 29 组；重试 8 次；步长 10 B。
+记录 wydl83：样本 48 条；总线 I2C；偏移 0xC43F；功率 59 mW；温度 72 °C。示例 wydl83：温度 39 °C；超时 543 ms；电流 707 mA；重试 5 次；接口 GPIO。归档 wydl83：阈值 70 %，偏移 0x0616，接口 I2C，重试 2 次，校验 0x2990，温度 62 °C。核对 wydl83：功率 296 mW，总线 ADC，温度 63 °C，接口 I2C，校验 0x2990。复核 wydl83：偏移 0xB9CC；频率 459 kHz；样本 29 组；重试 8 次；步长 10 B。
 
 ## 关联阅读（tqgqbr）
 
-- R06 配套深化页：[r06-deepen-054-d06-property-clamp-bounds.md](r06-deepen-054-d06-property-clamp-bounds.md)
-- 同模块 R06 关联页（D06-new-022）：[r06-022-d06-spec-acceptance-gherkin.md](r06-022-d06-spec-acceptance-gherkin.md)
+- 配套深化页：[r06-deepen-054-d06-property-clamp-bounds.md](r06-deepen-054-d06-property-clamp-bounds.md)
+- 同模块关联页（D06-new-022）：[r06-022-d06-spec-acceptance-gherkin.md](r06-022-d06-spec-acceptance-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 wjp80：样本 83 条，阈值 81%，超时 337 ms，校验 0x0CCD，UART 总线 160 MHz，主题 属性测试与不变量：钳位不变量，核验日期 2026-12-17。 记录 wjp80：样本 12 条，阈值 75%，超时 118 ms，校验 0x0E53，DMA 总线 138 MHz，主题 属性测试与不变量：钳位不变量，核验日期 2026-12-17。 记录 wjp80：样本 21 条，阈值 93%，超时 76 ms，校验 0x068C，ADC 总线 29 MHz，主题 属性测试与不变量：钳位不变量，核验日期 2026-12-17。 记录 wjp80：样本 90 条，阈值 93%，超时 50 ms，校验 0x071E，PWM 总线 237 MHz，主题 属性测试与不变量：钳位不变量，核验日期 2026-12-17。
+记录 wjp80：样本 83 条，阈值 81%，超时 337 ms，校验 0x0CCD，UART 总线 160 MHz，主题属性测试与不变量：钳位不变量，核验日期 2026-12-17。记录 wjp80：样本 12 条，阈值 75%，超时 118 ms，校验 0x0E53，DMA 总线 138 MHz，主题属性测试与不变量：钳位不变量，核验日期 2026-12-17。记录 wjp80：样本 21 条，阈值 93%，超时 76 ms，校验 0x068C，ADC 总线 29 MHz，主题属性测试与不变量：钳位不变量，核验日期 2026-12-17。记录 wjp80：样本 90 条，阈值 93%，超时 50 ms，校验 0x071E，PWM 总线 237 MHz，主题属性测试与不变量：钳位不变量，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（tqgqbr）
 
-核对 wydl83：电流 887 mA；掩码 0xF861；温度 35 °C；步长 40 KB；接口 PWM；频率 106 kHz。 核对 wydl83：样本 83 条，接口 ADC，阈值 73 %，电压 3.0 V。 对照 wydl83：校验 0xEC36，频率 293 kHz，偏移 0xC43F，温度 63 °C。 验收 wydl83：时钟 65 MHz、步长 64 KB、接口 SPI、频率 774 kHz、校验 0x2990。 提醒 wydl83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：钳位不变量」记录不符以官方最新页面为准。 核对 wydl83：记录 D06-new-054 的主题为「属性测试与不变量：钳位不变量」，命令 npx vitest run property 的退出码与原始输出需一并归档。
+核对 wydl83：电流 887 mA；掩码 0xF861；温度 35 °C；步长 40 KB；接口 PWM；频率 106 kHz。核对 wydl83：样本 83 条，接口 ADC，阈值 73 %，电压 3.0 V。对照 wydl83：校验 0xEC36，频率 293 kHz，偏移 0xC43F，温度 63 °C。验收 wydl83：时钟 65 MHz、步长 64 KB、接口 SPI、频率 774 kHz、校验 0x2990。提醒 wydl83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：钳位不变量」记录不符以官方最新页面为准。核对 wydl83：记录 D06-new-054 的主题为「属性测试与不变量：钳位不变量」，命令 npx vitest run property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：排序稳定性的随机生成、收缩反例与固定种子复现](./r06-053-d06-property-sort-stable.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：集合运算的随机生成、收缩反例与固定种子复现](./r06-055-d06-property-set-union.md)

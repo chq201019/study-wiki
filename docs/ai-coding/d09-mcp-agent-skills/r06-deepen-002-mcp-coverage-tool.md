@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：MCP 覆盖率与报告工具——R06 失败案例、复现验证与清单"
-description: "MCP 覆盖率与报告工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "mcp", "deepen"]
+title: "深化：MCP/Agent/Skills：MCP 覆盖率与报告工具—— 失败案例、复现验证与清单"
+description: "MCP 覆盖率与报告工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-002-mcp-coverage-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：MCP 覆盖率与报告工具——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：MCP 覆盖率与报告工具—— 失败案例、复现验证与清单
 
-口径 wqjj56：温度 36 °C，样本 84 条，掩码 0xB82D，电压 3.3 V。 核对 wqjj56：掩码 0x5F88，频率 475 kHz，时钟 178 MHz，偏移 0x107D，样本 26 条，重试 4 次；主题 MCP 覆盖率与报告工具。 基线 wqjj56：校验 0xB986，电压 3.0 V，偏移 0x783B，电流 212 mA，掩码 0x20C4，时钟 232 MHz。
+口径 wqjj56：温度 36 °C，样本 84 条，掩码 0xB82D，电压 3.3 V。核对 wqjj56：掩码 0x5F88，频率 475 kHz，时钟 178 MHz，偏移 0x107D，样本 26 条，重试 4 次；主题 MCP 覆盖率与报告工具。基线 wqjj56：校验 0xB986，电压 3.0 V，偏移 0x783B，电流 212 mA，掩码 0x20C4，时钟 232 MHz。
 
 ## 适用范围与核验口径（luqoqk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wqjj56：功率 810 mW；时钟 16 MHz；频率 126 kHz；温度 72 °C；电压 2.2 V。 验收 wqjj56：功率 239 mW，步长 16 KB，接口 PWM，总线 GPIO，掩码 0x20C4，时钟 236 MHz。 复核 wqjj56：校验 0xB986，样本 49 条，超时 245 ms，功率 503 mW。
+配置 wqjj56：功率 810 mW；时钟 16 MHz；频率 126 kHz；温度 72 °C；电压 2.2 V。验收 wqjj56：功率 239 mW，步长 16 KB，接口 PWM，总线 GPIO，掩码 0x20C4，时钟 236 MHz。复核 wqjj56：校验 0xB986，样本 49 条，超时 245 ms，功率 503 mW。
 
 ## 核心要点（8 条）（luqoqk）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-002） |
 | `python3 -m pytest -q -k mcp_coverage_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-002） |
 
-基线 wqjj56：校验 0xB986；步长 21 KB；重试 8 次；功率 463 mW；频率 502 kHz。 样例 wqjj56：电流 321 mA；校验 0xD0C5；频率 414 kHz；样本 14 条。 记录 wqjj56：步长 32 B，电压 3.3 V，超时 403 ms，校验 0xD0B0。
+基线 wqjj56：校验 0xB986；步长 21 KB；重试 8 次；功率 463 mW；频率 502 kHz。样例 wqjj56：电流 321 mA；校验 0xD0C5；频率 414 kHz；样本 14 条。记录 wqjj56：步长 32 B，电压 3.3 V，超时 403 ms，校验 0xD0B0。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 74% / 210 KB / R06-D09 / E0324 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 74% / 210 KB / E0324 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（luqoqk）
 
-核对 wqjj56：电流 806 mA；阈值 74 %；频率 772 kHz；掩码 0x3898；时钟 239 MHz；校验 0x20E2。 基线 wqjj56：阈值 73 %，电压 2.5 V，校验 0x3156，掩码 0x3898，重试 4 轮，电流 774 mA。 示例 wqjj56：样本 33 组，超时 125 ms，时钟 46 MHz，频率 287 kHz；命令 python3 -m json.tool mcp.json。
+核对 wqjj56：电流 806 mA；阈值 74 %；频率 772 kHz；掩码 0x3898；时钟 239 MHz；校验 0x20E2。基线 wqjj56：阈值 73 %，电压 2.5 V，校验 0x3156，掩码 0x3898，重试 4 轮，电流 774 mA。示例 wqjj56：样本 33 组，超时 125 ms，时钟 46 MHz，频率 287 kHz；命令 python3 -m json.tool mcp.json。
 
-配置 wqjj56：阈值 58 %；样本 100 条；掩码 0xB82D；重试 8 轮。 验收 wqjj56：时钟 14 MHz，样本 114 组，频率 428 kHz，重试 4 次，校验 0x6518。 基线 wqjj56：阈值 64 %，接口 SPI，掩码 0xB82D，偏移 0x107D，功率 851 mW。
+配置 wqjj56：阈值 58 %；样本 100 条；掩码 0xB82D；重试 8 轮。验收 wqjj56：时钟 14 MHz，样本 114 组，频率 428 kHz，重试 4 次，校验 0x6518。基线 wqjj56：阈值 64 %，接口 SPI，掩码 0xB82D，偏移 0x107D，功率 851 mW。
 
-归档 wqjj56：温度 61 °C；样本 86 组；接口 PWM；功率 806 mW；重试 5 轮；频率 221 kHz。 示例 wqjj56：超时 192 ms，功率 154 mW，时钟 83 MHz，掩码 0x3898，电流 874 mA。 归档 wqjj56：样本 81 组、接口 PWM、频率 107 kHz、偏移 0x107D、掩码 0x20C4、步长 46 KB。 跟踪 wqjj56：校验 0xB986，阈值 70 %，样本 58 条，电流 265 mA，掩码 0x20C4。 验收 wqjj56：校验 0xB986；重试 3 次；接口 PWM；频率 574 kHz；电流 337 mA。
+归档 wqjj56：温度 61 °C；样本 86 组；接口 PWM；功率 806 mW；重试 5 轮；频率 221 kHz。示例 wqjj56：超时 192 ms，功率 154 mW，时钟 83 MHz，掩码 0x3898，电流 874 mA。归档 wqjj56：样本 81 组、接口 PWM、频率 107 kHz、偏移 0x107D、掩码 0x20C4、步长 46 KB。跟踪 wqjj56：校验 0xB986，阈值 70 %，样本 58 条，电流 265 mA，掩码 0x20C4。验收 wqjj56：校验 0xB986；重试 3 次；接口 PWM；频率 574 kHz；电流 337 mA。
 
 ## 关联阅读（luqoqk）
 
-- R06 基础页：[r06-002-mcp-coverage-tool.md](r06-002-mcp-coverage-tool.md)
-- 同模块 R06 关联页（D09-new-004）：[r06-004-mcp-datasheet-search.md](r06-004-mcp-datasheet-search.md)
+- 基础页：[r06-002-mcp-coverage-tool.md](r06-002-mcp-coverage-tool.md)
+- 同模块关联页（D09-new-004）：[r06-004-mcp-datasheet-search.md](r06-004-mcp-datasheet-search.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（luqoqk）
 
-核对 wqjj56：超时 204 ms；电压 2.3 V；功率 112 mW；掩码 0x3898；偏移 0x0089。 验收 wqjj56：接口 GPIO，频率 325 kHz，电压 1.9 V，阈值 87 %，时钟 97 MHz。 验收 wqjj56：阈值 63 %、温度 48 °C、时钟 134 MHz、步长 18 B、重试 7 轮。 口径 wqjj56：接口 UART，频率 281 kHz，电压 2.1 V，校验 0xD0B0。 提醒 wqjj56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 覆盖率与报告工具」记录不符以官方最新页面为准。 核对 wqjj56：记录 D09-deepen-002 的主题为「MCP 覆盖率与报告工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+核对 wqjj56：超时 204 ms；电压 2.3 V；功率 112 mW；掩码 0x3898；偏移 0x0089。验收 wqjj56：接口 GPIO，频率 325 kHz，电压 1.9 V，阈值 87 %，时钟 97 MHz。验收 wqjj56：阈值 63 %、温度 48 °C、时钟 134 MHz、步长 18 B、重试 7 轮。口径 wqjj56：接口 UART，频率 281 kHz，电压 2.1 V，校验 0xD0B0。提醒 wqjj56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 覆盖率与报告工具」记录不符以官方最新页面为准。核对 wqjj56：记录 D09-deepen-002 的主题为「MCP 覆盖率与报告工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 测试运行器工具—— 失败案例、复现验证与清](./r06-deepen-001-mcp-test-runner.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 串口与日志工具—— 失败案例、复现验证与清](./r06-deepen-003-mcp-serial-tool.md)

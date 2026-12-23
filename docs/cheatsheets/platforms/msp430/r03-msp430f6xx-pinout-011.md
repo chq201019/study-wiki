@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚（MSP430F6736（100-pin） · R03-011）"
-description: "MSP430F6xx 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚（MSP430F6736（100-pin））"
+description: "MSP430F6xx 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
   - "series/msp430f6xx"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430f6xx"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736（100-pin） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚（MSP430F6736（100-pin） · R03-011）
+# MSP430F6xx 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚（MSP430F6736（100-pin））
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-011
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · R03-011
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · 
  * 主题: CAN 2.0B 收发器与 120Ω 终端引脚 | 适用: MSP430F6736（100-pin） | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -80,7 +78,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-本页面向 MSP430F6xx（MSP430F6736（100-pin））的「CAN 2.0B 收发器与 120Ω 终端引脚」场景，先锁定焦点资源 SPI TFT（USCI_A0/B0 SPI） 与 P3.0–P3.7（USCI/GPIO，按封装），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 MSP430F6xx（MSP430F6736（100-pin））的「CAN 2.0B 收发器与 120Ω 终端引脚」场景，先锁定焦点资源 SPI TFT（USCI_A0/B0 SPI） 与 P3.0–P3.7（USCI/GPIO，按封装），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,54 +92,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 2.0B 收发器与 120Ω 终端引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-011）
+## 总线实作任务单
 
 - 任务 A（MSP430F6736（100-pin））：围绕「CAN 2.0B 收发器与 120Ω 终端引脚」在 SPI TFT（USCI_A0/B0 SPI） 上搭建最小测试，记录 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 的输出，并复核 `CNF1` 的读回值。
-- 任务 B：以 P3.0–P3.7（USCI/GPIO，按封装） 作交叉查验，对照 `CNF2` 与 `SPI TFT（USCI_A0/B0 SPI）` 查验波形、电平与状态标志，记录 R03-011 实测数据。
+- 任务 B：以 P3.0–P3.7（USCI/GPIO，按封装） 作交叉查验，对照 `CNF2` 与 `SPI TFT（USCI_A0/B0 SPI）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-011｜核验人/日期：______。
+- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-011 复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
+#  复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
 # 主题: CAN 2.0B 收发器与 120Ω 终端引脚 | 总线: CAN | 焦点: SPI TFT（USCI_A0/B0 SPI）
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo 'verify R03-011 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（USCI_A0/B0 SPI）；P3.0–P3.7（USCI/GPIO，按封装） | SPI TFT（USCI_A0/B0 SPI） / P3.0–P3.7（USCI/GPIO，按封装） 复用与电平核对 | R03-011-P537 |
-| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x47；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R03-011-R641 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-011-T245 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 5 ms；清标志后重试并记录波形 | R03-011-E320 |
-| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP430F6736（100-pin）；保留日志/抓包/寄存器读回 | R03-011-C875 |
+| 本页引脚组合 | SPI TFT（USCI_A0/B0 SPI）；P3.0–P3.7（USCI/GPIO，按封装） | SPI TFT（USCI_A0/B0 SPI） / P3.0–P3.7（USCI/GPIO，按封装） 复用与电平核对 | |
+| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x47；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 5 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP430F6736（100-pin）；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：SPI TFT（USCI_A0/B0 SPI） → CNF1 → CANINTF.TX0IF/RX0IF 未清导致重复中断 → `mspdebug rf2500 'prog firmware.elf'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-011-msp430f6xx-can-8479；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x10E DLC=5 C3 33 26 57 13` | CAN 2.0B 收发抓包比对 | R03-011-V370 |
-| V2 | `ID 0x6BB DLC=2 89 A9 80 6E 62` | CAN 2.0B 收发抓包比对 | R03-011-V593 |
-| V3 | `ID 0x714 DLC=3 53 FD 8B 3C 84` | CAN 2.0B 收发抓包比对 | R03-011-V571 |
-| V4 | `ID 0x7BC DLC=4 EB FB 0C FE 10` | CAN 2.0B 收发抓包比对 | R03-011-V017 |
-| V5 | `ID 0x76D DLC=4 5F 90 7A B1 DF` | CAN 2.0B 收发抓包比对 | R03-011-V173 |
-| V6 | `ID 0x696 DLC=1 04 9C 05 EF 3C` | CAN 2.0B 收发抓包比对 | R03-011-V449 |
-| V7 | `ID 0x472 DLC=3 35 69 98 7C 1E` | CAN 2.0B 收发抓包比对 | R03-011-V562 |
-| V8 | `ID 0x2E0 DLC=5 55 A3 43 4B 92` | CAN 2.0B 收发抓包比对 | R03-011-V896 |
+| V1 | `ID 0x10E DLC=5 C3 33 26 57 13` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x6BB DLC=2 89 A9 80 6E 62` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x714 DLC=3 53 FD 8B 3C 84` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x7BC DLC=4 EB FB 0C FE 10` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x76D DLC=4 5F 90 7A B1 DF` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x696 DLC=1 04 9C 05 EF 3C` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x472 DLC=3 35 69 98 7C 1E` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x2E0 DLC=5 55 A3 43 4B 92` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-011 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x47; SPEED=100000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=5
-echo 'R03-011 can msp430f6xx 091458'
+echo ' can msp430f6xx 091458'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-011 can msp430f6xx 091458'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-msp430f6xx-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-msp430f6xx-pinout-011.md)
+- [相关速查表：（同系列同表型）](./r03-msp430f6xx-pinout-001.md)
+- [上一轮同类速查表](./r02-msp430f6xx-pinout-011.md)
+
+---
+
+**上一篇**：[MSP430F6xx 引脚映射速查表：CAN TX/RX 收发器引脚与终端电阻（MSP430F6](./r03-msp430f6xx-pinout-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx—](./r03-msp430f6xx-porting-001.md)

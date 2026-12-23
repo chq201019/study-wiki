@@ -1,6 +1,6 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：低功耗模式时钟切换（RP2040 ↔ RP2350 · R06-005）"
-description: "RP2040 ↔ RP2350 引脚映射速查表：低功耗模式时钟切换；聚焦 RTOS、中断优先级、时钟、看门狗与调度五类实时主题，含 12 个编号要点、双平台对照表与 RTOS 差异表、双侧代码、易错边界与 R05/R06 入口链接（2026-12-17 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：低功耗模式时钟切换（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 引脚映射速查表：低功耗模式时钟切换；聚焦 RTOS、中断优先级、时钟、看门狗与调度五类实时主题，含 12 个编号要点、双平台对照表与 RTOS 差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
@@ -8,7 +8,6 @@ tags:
   - "series/rp2040-rp2350-cross"
   - "topic/clock"
   - "clock"
-  - "round/r06"
   - "rtos"
   - "interrupt-priority"
   - "watchdog"
@@ -17,10 +16,9 @@ category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "引脚映射"
 series: "rp2040-rp2350-cross"
-round: "R06"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "RP2040 (Raspberry Pi Pico) ↔ RP2350 (Raspberry Pi Pico 2) / R06 跨平台"
+applies_to: "RP2040 (Raspberry Pi Pico) ↔ RP2350 (Raspberry Pi Pico 2) / 跨平台"
 sources:
   - "Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）"
   - "Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）"
@@ -28,47 +26,47 @@ sources:
   - "Raspberry Pi RP2350 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/POWMAN/TRNG）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：低功耗模式时钟切换（RP2040 ↔ RP2350 · R06-005）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：低功耗模式时钟切换（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R06-005 ｜ **本页**：R06-005-rp2040-rp2350-cross-pinout-clock
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：RP2040 ↔ RP2350（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 芯片/内核：双核 Cortex-M0+ 133 MHz（无 FPU） / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换）（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 存储与 SDK：264 KB SRAM（6 banks）+ 外部 QSPI Flash（典型 2 MB，按板卡）；无内部 Flash / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）；pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 文档版本：RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual / RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 主题范围：RTOS / 中断优先级 / 时钟 / 看门狗 / 调度；本表聚焦 时钟树与定时源：低功耗模式时钟切换（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 能力口径 A：RP2040 的 时钟树与定时源 口径：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程配置（常见 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；时钟基线 133 MHz（默认 PLL 来自 12 MHz XOSC）（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 能力口径 B：RP2350 的 时钟树与定时源 口径：FreeRTOS-Kernel RP2350 移植（Arm Cortex-M33 构建；RISC-V 构建需核对对应 RISC-V 移植）；Cortex-M33 NVIC（Arm 构建）或 RISC-V PLIC/Hazard3（RISC-V 构建）；优先级位数与中断仲裁以 RP2350 TRM 与 pico-sdk 为准；configTICK_RATE_HZ 按工程配置（常见 1000 Hz）；TIMER alarm 池、AON Timer 与看门狗各自独立；RP2350 WATCHDOG + POWMAN AON Timer + 软件看门狗任务；时钟基线 150 MHz（默认来自 12 MHz XOSC + PLL）（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 表型/平台组：引脚映射（rp2040-rp2350 / rp2040-rp2350-cross）（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 核验日期：2026-12-17（本页 R06-005-rp2040-rp2350-cross-pinout-clock）
-- 本页编号：R06-005-rp2040-rp2350-cross-pinout-clock
+- 适用型号：RP2040 ↔ RP2350（本页）
+- 芯片/内核：双核 Cortex-M0+ 133 MHz（无 FPU） / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换）（本页）
+- 存储与 SDK：264 KB SRAM（6 banks）+ 外部 QSPI Flash（典型 2 MB，按板卡）；无内部 Flash / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）；pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（本页）
+- 文档版本：RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual / RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual（本页）
+- 主题范围：RTOS / 中断优先级 / 时钟 / 看门狗 / 调度；本表聚焦时钟树与定时源：低功耗模式时钟切换（本页）
+- 能力口径 A：RP2040 的时钟树与定时源口径：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程配置（常见 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；时钟基线 133 MHz（默认 PLL 来自 12 MHz XOSC）（本页）
+- 能力口径 B：RP2350 的时钟树与定时源口径：FreeRTOS-Kernel RP2350 移植（Arm Cortex-M33 构建；RISC-V 构建需核对对应 RISC-V 移植）；Cortex-M33 NVIC（Arm 构建）或 RISC-V PLIC/Hazard3（RISC-V 构建）；优先级位数与中断仲裁以 RP2350 TRM 与 pico-sdk 为准；configTICK_RATE_HZ 按工程配置（常见 1000 Hz）；TIMER alarm 池、AON Timer 与看门狗各自独立；RP2350 WATCHDOG + POWMAN AON Timer + 软件看门狗任务；时钟基线 150 MHz（默认来自 12 MHz XOSC + PLL）（本页）
+- 表型/平台组：引脚映射（rp2040-rp2350 / rp2040-rp2350-cross）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. **跨平台对照范围｜RP2040/RP2350 跨代：RP2040 ↔ RP2350**：本页比较 RP2040 与 RP2350 在「低功耗模式时钟切换」（时钟树与定时源，关键词 时钟）上的真实差异，核验日期 2026-12-17，本表编号 R06-005-rp2040-rp2350-cross-pinout-clock；两侧 SDK/文档基线分别为 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x 与 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；同页覆盖 RTOS、中断优先级、时钟、看门狗与调度五类主题，所有对照均以两侧手册/RTOS/内核文档能力口径为准（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-2. **RTOS/中断/时钟能力口径对照**：RP2040：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程设定（典型 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；RP2350：FreeRTOS-Kernel RP2350 移植（Arm Cortex-M33 构建；RISC-V 构建需查验相应 RISC-V 移植）；Cortex-M33 NVIC（Arm 构建）或 RISC-V PLIC/Hazard3（RISC-V 构建）；优先级位数与中断仲裁以 RP2350 TRM 与 pico-sdk 为准；configTICK_RATE_HZ 按工程设定（典型 1000 Hz）；TIMER alarm 池、AON Timer 与看门狗各自独立；RP2350 WATCHDOG + POWMAN AON Timer + 软件看门狗任务；先判断两侧 RTOS 内核/调度模型、中断控制器与看门狗类型，再决定任务 API 与设定宏的迁移方式；焦点 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init() 分别来自两侧，不能混用外设实例名（本篇 R06-005-rp2040-rp2350-cross-pinout-clock）。
-3. **引脚/调试/电平与时钟约束对照**：RP2040：SWD/USB 调试（保留）；GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）；RP2350：SWD/USB 调试（保留）；GPIO0/GPIO1（UART0/I2C0 复用）；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误；对照两侧调试接口/电平/复位/BOOT 与晶振匹配，迁移时建立逐引脚对照表（本篇 R06-005-rp2040-rp2350-cross-pinout-clock）。
-4. **控制器/寄存器/中断优先级对照**：RP2040：CLOCKS_SLEEP_EN0/1；CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能）；RP2350：CLOCKS_SLEEP_EN0/1；CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能）；初始化按「时钟/复位 → 中断优先级/向量 → 定时器/时基 → 外设/接口 → 看门狗/低功耗」重排，逐项以 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual 和两侧 SDK 头文件查验复位值与保留位（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-5. **API/命令与工具链对照**：RP2040：clock_gpio_init()；sleep_run_from_xosc()；命令 `picotool info -a build/blink.uf2`；RP2350：clock_get_hz()；clock_gpio_init()；命令 `picotool info -a build/blink.uf2`；阻塞/异步/回调语义、栈单位与设定宏要分别实现，命令版本以相应 SDK/内核帮助为准（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-6. **主对照表、RTOS 差异表、双平台代码与复验方法**：主表 5 行按「低功耗模式时钟切换」维度并且列出 RP2040 与 RP2350 的引脚/寄存器/API/错误/命令事实，RTOS 差异表按 RTOS API/中断优先级/时钟与 tick/看门狗/调度设置宏逐项对照，代码片段含 RP2040 侧与 RP2350 侧两份最小示例，比对卡/快照/示例向量均带 R06-005-rp2040-rp2350-cross-pinout-clock 定位码；联调前复核 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init() 的供电、时钟、栈预算与版本差异，按两侧分别跑最小用例并记录数据（本篇 R06-005-rp2040-rp2350-cross-pinout-clock）。
-7. **五类主题跨平台交叉对照**：除本域 时钟树与定时源（时钟）外，同页还需复核 RTOS 内核与并发（RTOS）：RP2040 运行 FreeRTOS-Kernel 移植（pico-sdk 配套，支持双核 SMP 设置 configNUMBER_O…；RP2350 或双核 Hazard3（RISC-V））运行 FreeRTOS-Kernel 移植（pico-sdk 配套，支持双核 S…；中断优先级与响应（中断优先级）：RP2040 中断体系：Cortex-M0+ NVIC：32 个中断向量，4 级优先级（2 bit），GPIO 0–29 各有 4 种…；RP2350 中断体系：Cortex-M33 NVIC（RISC-V 模式采用 PLIC/CLINT）：每 GPIO 4 种中断，经 …；看门狗与复位安全（看门狗）：RP2040 看门狗：WATCHDOG 外设（WATCHDOG_CTRL 使能/触发、WATCHDOG_TICK 时钟分频、WATCH…；RP2350 看门狗：WATCHDOG 外设（WATCHDOG_CTRL 使能/触发、WATCHDOG_TICK 时钟分频、WATCH…；调度与实时性（调度）：RP2040 的 FreeRTOS 双核 SMP 调度：两核共享就绪队列，任务可绑定到指定核（xTaskCreatePinnedToC…；RP2350 的 FreeRTOS 双核 SMP 调度：两核共享就绪队列，任务可绑定到指定核（xTaskCreatePinnedToC…；两侧 RTOS、中断优先级、时钟源、看门狗与调度策略不同，改一个接口或设置时要同步复核其余主题并保留两平台回归记录（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-8. **模块接线、探针与保护对照**：RP2040：GPIO 翻转测量点（普通 GPIO + 限流电阻，避开 BOOTSEL/Flash 引脚）；按键 + LED 实验（普通 GPIO 上拉/限流，3.3V 电平）；RP2350：GPIO 翻转测量点（普通 GPIO + 限流电阻，避开 BOOTSEL/Flash 引脚）；按键 + LED 实验（普通 GPIO 上拉/限流，3.3V 电平）；按两侧电平决定电平转换/分压（5V↔3.3V 按实际）、TX/RX 交叉、SWD/调试引脚保留、共地与去耦；示波器/逻辑分析仪探头共地，比较两侧接线差异并优先选两侧都易复用的调试与测试方案（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-9. **错误码/现象与定位方法对照**：RP2040：XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容故障）；时钟切换时未等待目标时钟稳定导致外设异常；clk_peri 频率变化导致 UART 波特率/SPI 时钟错误；RP2350：XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容故障）；时钟切换时未等待目标时钟稳定导致外设异常；clk_peri 频率变化导致 UART 波特率/SPI 时钟错误；把两侧错误归类为供电/时钟/引脚、优先级/标志未清、栈/堆耗尽、看门狗/低功耗，用 RP2040 的 `picotool load -x build/blink.uf2` 与 RP2350 的 `picotool load -x build/blink.uf2` 留证（本篇 R06-005-rp2040-rp2350-cross-pinout-clock）。
-10. **边界条件、版本与低功耗/安全对照**：RP2040：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；RP2040 默认运行在片内 ROSC/PLL 设定（133 MHz（默认 PLL 来自 12 MHz XOSC）），可提升/降低 clk_sys 并采用 clk_gpout 输出到 GPIO 供示波器实测；RP2350：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；RP2350 默认运行在片内 ROSC/PLL 设定（150 MHz（默认来自 12 MHz XOSC + PLL）），可提升/降低 clk_sys 并采用 clk_gpout 输出到 GPIO 供示波器实测；低功耗需比较睡眠模式/唤醒源/调试器漏电，安全需按两侧量产要求关闭调试与默认口令；量产前以两侧 SDK/RTOS 版本复核边界条件与勘误（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-11. **从 RP2040 迁到 RP2350 的 5 步方法与复验**：步骤 1 对照引脚/调试/电平/供电与中断优先级并建立映射表；步骤 2 重写时钟树、定时器/tick、看门狗与控制器寄存器/接口；步骤 3 迁移 RTOS/线程/队列/信号量/定时器 API 与设定宏；步骤 4 对照错误码/复位标志/日志/逻辑分析仪波形定位；步骤 5 在 RP2350 上逐项复验任务周期、中断延迟、看门狗复位、低功耗与栈水位并记录版本与实测；任一步未通过都不算完成迁移，需回到对照表修订后再回归（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-12. **来源、核验日期与口径边界**：核验日期 2026-12-17，本篇编号 R06-005-rp2040-rp2350-cross-pinout-clock；RP2040 依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG），RP2350 依据 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 Raspberry Pi RP2350 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/POWMAN/TRNG）；未在两侧官方手册/RTOS/内核文档/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、供电、时钟源、固件/SDK 版本与仪器（本篇 R06-005-rp2040-rp2350-cross-pinout-clock）。
+1. **跨平台对照范围｜RP2040/RP2350 跨代：RP2040 ↔ RP2350**：本页比较 RP2040 与 RP2350 在「低功耗模式时钟切换」（时钟树与定时源，关键词时钟）上的真实差异，核验日期 2026-12-17，本表编号；两侧 SDK/文档基线分别为 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x 与 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；同页覆盖 RTOS、中断优先级、时钟、看门狗与调度五类主题，所有对照均以两侧手册/RTOS/内核文档能力口径为准（本表）。
+2. **RTOS/中断/时钟能力口径对照**：RP2040：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程设定（典型 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；RP2350：FreeRTOS-Kernel RP2350 移植（Arm Cortex-M33 构建；RISC-V 构建需查验相应 RISC-V 移植）；Cortex-M33 NVIC（Arm 构建）或 RISC-V PLIC/Hazard3（RISC-V 构建）；优先级位数与中断仲裁以 RP2350 TRM 与 pico-sdk 为准；configTICK_RATE_HZ 按工程设定（典型 1000 Hz）；TIMER alarm 池、AON Timer 与看门狗各自独立；RP2350 WATCHDOG + POWMAN AON Timer + 软件看门狗任务；先判断两侧 RTOS 内核/调度模型、中断控制器与看门狗类型，再决定任务 API 与设定宏的迁移方式；焦点 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init 分别来自两侧，不能混用外设实例名（本篇）。
+3. **引脚/调试/电平与时钟约束对照**：RP2040：SWD/USB 调试（保留）；GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）；RP2350：SWD/USB 调试（保留）；GPIO0/GPIO1（UART0/I2C0 复用）；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误；对照两侧调试接口/电平/复位/BOOT 与晶振匹配，迁移时建立逐引脚对照表（本篇）。
+4. **控制器/寄存器/中断优先级对照**：RP2040：CLOCKS_SLEEP_EN0/1；CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能）；RP2350：CLOCKS_SLEEP_EN0/1；CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能）；初始化按「时钟/复位 → 中断优先级/向量 → 定时器/时基 → 外设/接口 → 看门狗/低功耗」重排，逐项以 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual 和两侧 SDK 头文件查验复位值与保留位（本表）。
+5. **API/命令与工具链对照**：RP2040：clock_gpio_init；sleep_run_from_xosc；命令 `picotool info -a build/blink.uf2`；RP2350：clock_get_hz；clock_gpio_init；命令 `picotool info -a build/blink.uf2`；阻塞/异步/回调语义、栈单位与设定宏要分别实现，命令版本以相应 SDK/内核帮助为准（本表）。
+6. **主对照表、RTOS 差异表、双平台代码与复验方法**：主表 5 行按「低功耗模式时钟切换」维度并且列出 RP2040 与 RP2350 的引脚/寄存器/API/错误/命令事实，RTOS 差异表按 RTOS API/中断优先级/时钟与 tick/看门狗/调度设置宏逐项对照，代码片段含 RP2040 侧与 RP2350 侧两份最小示例，比对卡/快照/示例向量均带定位码；联调前复核 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init 的供电、时钟、栈预算与版本差异，按两侧分别跑最小用例并记录数据（本篇）。
+7. **五类主题跨平台交叉对照**：除本域时钟树与定时源（时钟）外，同页还需复核 RTOS 内核与并发（RTOS）：RP2040 运行 FreeRTOS-Kernel 移植（pico-sdk 配套，支持双核 SMP 设置 configNUMBER_O…；RP2350 或双核 Hazard3（RISC-V））运行 FreeRTOS-Kernel 移植（pico-sdk 配套，支持双核 S…；中断优先级与响应（中断优先级）：RP2040 中断体系：Cortex-M0+ NVIC：32 个中断向量，4 级优先级（2 bit），GPIO 0–29 各有 4 种…；RP2350 中断体系：Cortex-M33 NVIC（RISC-V 模式采用 PLIC/CLINT）：每 GPIO 4 种中断，经 …；看门狗与复位安全（看门狗）：RP2040 看门狗：WATCHDOG 外设（WATCHDOG_CTRL 使能/触发、WATCHDOG_TICK 时钟分频、WATCH…；RP2350 看门狗：WATCHDOG 外设（WATCHDOG_CTRL 使能/触发、WATCHDOG_TICK 时钟分频、WATCH…；调度与实时性（调度）：RP2040 的 FreeRTOS 双核 SMP 调度：两核共享就绪队列，任务可绑定到指定核（xTaskCreatePinnedToC…；RP2350 的 FreeRTOS 双核 SMP 调度：两核共享就绪队列，任务可绑定到指定核（xTaskCreatePinnedToC…；两侧 RTOS、中断优先级、时钟源、看门狗与调度策略不同，改一个接口或设置时要同步复核其余主题并保留两平台回归记录（本表）。
+8. **模块接线、探针与保护对照**：RP2040：GPIO 翻转测量点（普通 GPIO + 限流电阻，避开 BOOTSEL/Flash 引脚）；按键 + LED 实验（普通 GPIO 上拉/限流，3.3V 电平）；RP2350：GPIO 翻转测量点（普通 GPIO + 限流电阻，避开 BOOTSEL/Flash 引脚）；按键 + LED 实验（普通 GPIO 上拉/限流，3.3V 电平）；按两侧电平决定电平转换/分压（5V↔3.3V 按实际）、TX/RX 交叉、SWD/调试引脚保留、共地与去耦；示波器/逻辑分析仪探头共地，比较两侧接线差异并优先选两侧都易复用的调试与测试方案（本表）。
+9. **错误码/现象与定位方法对照**：RP2040：XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容故障）；时钟切换时未等待目标时钟稳定导致外设异常；clk_peri 频率变化导致 UART 波特率/SPI 时钟错误；RP2350：XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容故障）；时钟切换时未等待目标时钟稳定导致外设异常；clk_peri 频率变化导致 UART 波特率/SPI 时钟错误；把两侧错误归类为供电/时钟/引脚、优先级/标志未清、栈/堆耗尽、看门狗/低功耗，用 RP2040 的 `picotool load -x build/blink.uf2` 与 RP2350 的 `picotool load -x build/blink.uf2` 留证（本篇）。
+10. **边界条件、版本与低功耗/安全对照**：RP2040：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；RP2040 默认运行在片内 ROSC/PLL 设定（133 MHz（默认 PLL 来自 12 MHz XOSC）），可提升/降低 clk_sys 并采用 clk_gpout 输出到 GPIO 供示波器实测；RP2350：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；RP2350 默认运行在片内 ROSC/PLL 设定（150 MHz（默认来自 12 MHz XOSC + PLL）），可提升/降低 clk_sys 并采用 clk_gpout 输出到 GPIO 供示波器实测；低功耗需比较睡眠模式/唤醒源/调试器漏电，安全需按两侧量产要求关闭调试与默认口令；量产前以两侧 SDK/RTOS 版本复核边界条件与勘误（本表）。
+11. **从 RP2040 迁到 RP2350 的 5 步方法与复验**：步骤 1 对照引脚/调试/电平/供电与中断优先级并建立映射表；步骤 2 重写时钟树、定时器/tick、看门狗与控制器寄存器/接口；步骤 3 迁移 RTOS/线程/队列/信号量/定时器 API 与设定宏；步骤 4 对照错误码/复位标志/日志/逻辑分析仪波形定位；步骤 5 在 RP2350 上逐项复验任务周期、中断延迟、看门狗复位、低功耗与栈水位并记录版本与实测；任一步未通过都不算完成迁移，需回到对照表修订后再回归（本表）。
+12. **来源、核验日期与口径边界**：核验日期 2026-12-17，本篇编号；RP2040 依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG），RP2350 依据 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 Raspberry Pi RP2350 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/POWMAN/TRNG）；未在两侧官方手册/RTOS/内核文档/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、供电、时钟源、固件/SDK 版本与仪器（本篇）。
 
 ## 对照表
 
 | 对照维度 | RP2040 做法/事实 | RP2350 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| 调试/烧录与复位引脚 | RP2040：SWD/USB 调试（保留） | RP2350：SWD/USB 调试（保留） | RP2040 与 RP2350 的差异：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。 |
-| 中断/GPIO 输入与复用 | RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） | RP2350：GPIO0/GPIO1（UART0/I2C0 复用） | RP2040 与 RP2350 的差异：RP2040 默认运行在片内 ROSC/PLL 配置（133 MHz（默认 PLL 来自 12 MHz XOSC）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；RP2350 默认运行在片内 ROSC/PLL 配置（150 MHz（默认来自 12 MHz XOSC + PLL）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。 |
-| 时钟/晶振与测试点 | RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） | RP2350：GPIO2/GPIO3（I2C1/UART0） | RP2040 与 RP2350 的差异：修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。 |
-| 供电/电平/去耦 | RP2040：GPIO4/GPIO5（I2C0 SDA/SCL） | RP2350：GPIO4/GPIO5（I2C0） | RP2040 与 RP2350 的差异：XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。 |
-| 测量与验证点 | RP2040：GPIO6–GPIO9（SPI0 常用） | RP2350：GPIO6–GPIO9（SPI0） | RP2040 与 RP2350 的差异：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。 |
+| 调试/烧录与复位引脚 | RP2040：SWD/USB 调试（保留） | RP2350：SWD/USB 调试（保留） | RP2040 与 RP2350 的差异：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。|
+| 中断/GPIO 输入与复用 | RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） | RP2350：GPIO0/GPIO1（UART0/I2C0 复用） | RP2040 与 RP2350 的差异：RP2040 默认运行在片内 ROSC/PLL 配置（133 MHz（默认 PLL 来自 12 MHz XOSC）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；RP2350 默认运行在片内 ROSC/PLL 配置（150 MHz（默认来自 12 MHz XOSC + PLL）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。|
+| 时钟/晶振与测试点 | RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） | RP2350：GPIO2/GPIO3（I2C1/UART0） | RP2040 与 RP2350 的差异：修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。|
+| 供电/电平/去耦 | RP2040：GPIO4/GPIO5（I2C0 SDA/SCL） | RP2350：GPIO4/GPIO5（I2C0） | RP2040 与 RP2350 的差异：XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。|
+| 测量与验证点 | RP2040：GPIO6–GPIO9（SPI0 常用） | RP2350：GPIO6–GPIO9（SPI0） | RP2040 与 RP2350 的差异：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（低功耗模式时钟切换）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照
 
@@ -85,7 +83,7 @@ sources:
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · Raspberry Pi Pico · R06-005
+// pico-sdk 2.1.x · RP2040 · Raspberry Pi Pico · 
 // 主题: 低功耗模式时钟切换
 #include "pico/stdlib.h"
 #include "hardware/clocks.h"
@@ -100,7 +98,7 @@ void r06_clock_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · Raspberry Pi Pico 2 · R06-005
+// pico-sdk 2.1.x · RP2350 · Raspberry Pi Pico 2 · 
 // 主题: 低功耗模式时钟切换
 #include "pico/stdlib.h"
 #include "hardware/clocks.h"
@@ -114,88 +112,88 @@ void r06_clock_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可按 RP2040 ↔ RP2350 的「低功耗模式时钟切换」排查清单复核 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init()，防止把其他系列或旧版 SDK/RTOS 的优先级、时钟与看门狗设定套用到本篇对象（本篇 R06-005-rp2040-rp2350-cross-pinout-clock）。 本页为跨平台对照，涉及 RP2040 与 RP2350；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步测试；宜先按适用范围与版本复核数据手册/参考手册/RTOS 文档，随后运行命令/代码片段做最小测试；R06-005 已在 2026-12-17 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R06-005-rp2040-rp2350-cross-pinout-clock）。
+阅读本篇后可按 RP2040 ↔ RP2350 的「低功耗模式时钟切换」排查清单复核 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init，防止把其他系列或旧版 SDK/RTOS 的优先级、时钟与看门狗设定套用到本篇对象（本篇）。本页为跨平台对照，涉及 RP2040 与 RP2350；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步测试；宜先按适用范围与版本复核数据手册/参考手册/RTOS 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容异常）（本表 R06-005-rp2040-rp2350-cross-pinout-clock 观察项）。
-- 时钟切换时未等待目标时钟稳定导致外设异常（本表 R06-005-rp2040-rp2350-cross-pinout-clock 观察项）。
-- clk_peri 频率变化导致 UART 波特率/SPI 时钟错误（本篇 R06-005-rp2040-rp2350-cross-pinout-clock 观察项）。
-- 复现边界：R06-005 的结论以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 与相应版本手册为基线，升级 SDK/RTOS、换封装/板卡或改时钟源/供电后需重测并记录差异（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 版本边界：R06-005-rp2040-rp2350-cross-pinout-clock 以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为基线；寄存器/API/命令/RTOS 设置在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建/RTOS 版本记录（本表 R06-005-rp2040-rp2350-cross-pinout-clock）。
+- XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容异常）（本表观察项）。
+- 时钟切换时未等待目标时钟稳定导致外设异常（本表观察项）。
+- clk_peri 频率变化导致 UART 波特率/SPI 时钟错误（本篇观察项）。
+- 复现边界：的结论以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 与相应版本手册为基线，升级 SDK/RTOS、换封装/板卡或改时钟源/供电后需重测并记录差异（本表）。
+- 版本边界：以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为基线；寄存器/API/命令/RTOS 设置在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建/RTOS 版本记录（本表）。
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 RP2040 与 RP2350；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步验证；本页 R06-005-rp2040-rp2350-cross-pinout-clock 迁移前先核对「低功耗模式时钟切换」涉及的 RTOS/中断优先级/时钟/看门狗/调度差异（焦点 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init()），先跑最小任务/中断/定时/看门狗用例，再逐项验证周期抖动、栈水位与低功耗；差异对照见下方 5 步方法。
+- 本表为跨平台对照，涉及 RP2040 与 RP2350；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步验证；本页迁移前先核对「低功耗模式时钟切换」涉及的 RTOS/中断优先级/时钟/看门狗/调度差异（焦点 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init），先跑最小任务/中断/定时/看门狗用例，再逐项验证周期抖动、栈水位与低功耗；差异对照见下方 5 步方法。
 
 ## 从 RP2040 迁到 RP2350 的 5 步方法与验证
 
-- 步骤 1（引脚/调试/电平）：对照 RP2040 与 RP2350 的调试接口、引脚复用、电平与供电，建立逐引脚映射表并标出 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init() 的差异（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 步骤 2（时钟/中断/看门狗/寄存器）：把 RP2040 的时钟树、中断优先级与看门狗配置改写为 RP2350 对应寄存器/接口，逐项回读并测节拍（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 步骤 3（RTOS/API/配置宏）：把 RP2040 的 clock_gpio_init() 改写为 RP2350 的 clock_get_hz()，迁移任务/队列/信号量/定时器与配置宏（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 步骤 4（错误码/日志/波形）：对照两侧 XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题） 与 XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题），用 `picotool info -a build/blink.uf2` 与 `picotool info -a build/blink.uf2` 留证并定位（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 步骤 5（验证/回归）：在 RP2350 上验证任务周期、中断延迟、看门狗复位、低功耗与栈水位，记录两侧版本、实测值与失败案例，未通过则回到对照表修订（R06-005-rp2040-rp2350-cross-pinout-clock）。
+- 步骤 1（引脚/调试/电平）：对照 RP2040 与 RP2350 的调试接口、引脚复用、电平与供电，建立逐引脚映射表并标出 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 与 clock_gpio_init 的差异。
+- 步骤 2（时钟/中断/看门狗/寄存器）：把 RP2040 的时钟树、中断优先级与看门狗配置改写为 RP2350 对应寄存器/接口，逐项回读并测节拍。
+- 步骤 3（RTOS/API/配置宏）：把 RP2040 的 clock_gpio_init 改写为 RP2350 的 clock_get_hz，迁移任务/队列/信号量/定时器与配置宏。
+- 步骤 4（错误码/日志/波形）：对照两侧 XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题） 与 XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题），用 `picotool info -a build/blink.uf2` 与 `picotool info -a build/blink.uf2` 留证并定位。
+- 步骤 5（验证/回归）：在 RP2350 上验证任务周期、中断延迟、看门狗复位、低功耗与栈水位，记录两侧版本、实测值与失败案例，未通过则回到对照表修订。
 
-## R06 RTOS/中断/时钟实作任务单（R06-005）
+## RTOS/中断/时钟实作任务单
 
-- 任务 A（RP2040 ↔ RP2350）：围绕「低功耗模式时钟切换」在 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 上搭建最小复验，记录 `ninja -C build` 的输出，并比对 `POWMAN_* 控制/状态寄存器（按 TRM）` 的读回值（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 任务 B：以 clock_gpio_init() 作交叉排查，对照 `CLOCKS_SLEEP_EN0/1` 与 `GPIO10–GPIO13（SPI1/HSTX 复用）` 排查时钟/电平/中断优先级/看门狗状态标志，记录 R06-005 实测数据与日志（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 任务 C：构造「hardware_alarm_claim: no free alarms（alarm_pool 用尽）」边界场景，按本表定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志/波形截图（R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：时钟树与定时源（交叉五类）｜R06-005｜本篇 R06-005-rp2040-rp2350-cross-pinout-clock｜核验人/日期：______。
+- 任务 A（RP2040 ↔ RP2350）：围绕「低功耗模式时钟切换」在 GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） 上搭建最小复验，记录 `ninja -C build` 的输出，并比对 `POWMAN_* 控制/状态寄存器（按 TRM）` 的读回值。
+- 任务 B：以 clock_gpio_init 作交叉排查，对照 `CLOCKS_SLEEP_EN0/1` 与 `GPIO10–GPIO13（SPI1/HSTX 复用）` 排查时钟/电平/中断优先级/看门狗状态标志，记录实测数据与日志。
+- 任务 C：构造「hardware_alarm_claim: no free alarms（alarm_pool 用尽）」边界场景，按本表定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：时钟树与定时源（交叉五类）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R06-005 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: 低功耗模式时钟切换 | 域: 时钟树与定时源 | 焦点: GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表）
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
-echo 'verify R06-005 done'
+echo 'verify  done'
 ```
 
-## R06 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚/调试组合 | GPIO0/GPIO1（UART0/I2C0 复用）；GPIO4/GPIO5（I2C0） | CLOCKS_SLEEP_EN0/1 / SWD/USB 调试（保留） 的复用、电平、调试口与时钟约束 | R06-005-P476 |
-| RTOS/中断/时钟配置（示例） | 优先级示例 6；tick 示例 12 ms；超时示例 2948 ms | PLL->CS / PLL->PMS（PLL 锁定与倍频参数，按 TRM） / POWMAN_* 控制/状态寄存器（按 TRM）；示例位域 0x64，按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R06-005-R225 |
-| 看门狗/栈/参数示例（非默认值） | 看门狗超时示例 1829 ms；栈/队列深度示例 10 | 示例值仅用于记录模板，实板按目标时钟/RTOS 配置重算 | R06-005-T142 |
-| 保护/恢复与错误项 | 错误示例：clock_gpio_init 配置到非支持 GPIO 导致无输出；复位恢复/重试上限示例 3 次 | 先断电量电平与时钟，再回读寄存器与日志后重试 | R06-005-E303 |
-| 复核命令与证据 | `picotool reboot -u` | RP2040 ↔ RP2350；保留日志/波形/寄存器读回与版本 | R06-005-C731 |
+| 本页引脚/调试组合 | GPIO0/GPIO1（UART0/I2C0 复用）；GPIO4/GPIO5（I2C0） | CLOCKS_SLEEP_EN0/1 / SWD/USB 调试（保留） 的复用、电平、调试口与时钟约束 | |
+| RTOS/中断/时钟配置（示例） | 优先级示例 6；tick 示例 12 ms；超时示例 2948 ms | PLL->CS / PLL->PMS（PLL 锁定与倍频参数，按 TRM） / POWMAN_* 控制/状态寄存器（按 TRM）；示例位域 0x64，按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 看门狗/栈/参数示例（非默认值） | 看门狗超时示例 1829 ms；栈/队列深度示例 10 | 示例值仅用于记录模板，实板按目标时钟/RTOS 配置重算 | |
+| 保护/恢复与错误项 | 错误示例：clock_gpio_init 配置到非支持 GPIO 导致无输出；复位恢复/重试上限示例 3 次 | 先断电量电平与时钟，再回读寄存器与日志后重试 | |
+| 复核命令与证据 | `picotool reboot -u` | RP2040 ↔ RP2350；保留日志/波形/寄存器读回与版本 | |
 
-- 本页核对顺序：GPIO0/GPIO1（UART0/I2C0 复用） → PLL->CS / PLL->PMS（PLL 锁定与倍频参数，按 TRM） → clock_gpio_init 配置到非支持 GPIO 导致无输出 → `picotool reboot -u`；每步记录 2026-12-17 版本号、板卡/供电/时钟源与实测条件（本页 R06-005-rp2040-rp2350-cross-pinout-clock）。
-- 本页唯一编号：R06-005-rp2040-rp2350-cross-pinout-clock-6962；与同细分同表型其他页的核对卡参数不同，便于抽检定位。
-- 参数说明：表中的优先级/间隔/超时/分频/寄存器位域为记录模板示例，不是芯片或 RTOS 默认值；实际值须按官方手册、RTOS 文档与实板测量回填，本页焦点 SWD/USB 调试（保留）（本页 R06-005-rp2040-rp2350-cross-pinout-clock）。
+- 本页核对顺序：GPIO0/GPIO1（UART0/I2C0 复用） → PLL->CS / PLL->PMS（PLL 锁定与倍频参数，按 TRM） → clock_gpio_init 配置到非支持 GPIO 导致无输出 → `picotool reboot -u`；每步记录 2026-12-17 版本号、板卡/供电/时钟源与实测条件（本页）。
+- 本页唯一与同细分同表型其他页的核对卡参数不同，便于抽检定位。
+- 参数说明：表中的优先级/间隔/超时/分频/寄存器位域为记录模板示例，不是芯片或 RTOS 默认值；实际值须按官方手册、RTOS 文档与实板测量回填，本页焦点 SWD/USB 调试（保留）（本页）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 复核命令 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 快照 1（时钟树与定时源） | GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） | CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能） | set_sys_clock_khz() / set_sys_clock_pll() | clk_peri 频率变化导致 UART 波特率/SPI 时钟错误 | `ninja -C build` | R06-005-rp2040-rp2350-cross-pinout-clock-S1-9118 |
-| 快照 2（时钟树与定时源） | SWD/USB 调试（保留） | CLOCKS->CLK_REF_DIV / CLK_SYS_DIV / CLK_PERI_DIV（分频） | clock_get_hz() | PLL 配置超出手册范围/未锁定即切换导致跑飞 | `picotool info -a build/blink.uf2` | R06-005-rp2040-rp2350-cross-pinout-clock-S2-7053 |
-| 快照 3（时钟树与定时源） | GPIO0/GPIO1（UART0/I2C0 复用） | CLOCKS->CLK_REF_SELECTED / CLK_SYS_SELECTED（当前时钟源回读） | clock_gpio_init() | clock_gpio_init 配置到非支持 GPIO 导致无输出 | `picotool load -x build/blink.uf2` | R06-005-rp2040-rp2350-cross-pinout-clock-S3-9246 |
-| 快照 4（时钟树与定时源） | GPIO2/GPIO3（I2C1/UART0） | XOSC->STATUS/XOSC->STARTUP（晶振起振状态与启动延时） | sleep_run_from_xosc() | RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） | `picotool reboot -u` | R06-005-rp2040-rp2350-cross-pinout-clock-S4-1599 |
-| 快照 5（时钟树与定时源） | GPIO4/GPIO5（I2C0） | PLL->CS / PLL->PMS（PLL 锁定与倍频参数，按 TRM） | sleep_goto_dormant_until_pin() | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | R06-005-rp2040-rp2350-cross-pinout-clock-S5-1871 |
-| 快照 6（时钟树与定时源） | GPIO6–GPIO9（SPI0） | RESETS->RESET / RESET_DONE（外设复位控制） | powman_set_power_mode() | XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题） | `ninja -C build` | R06-005-rp2040-rp2350-cross-pinout-clock-S6-4089 |
-| 快照 7（时钟树与定时源） | GPIO10–GPIO13（SPI1/HSTX 复用） | POWMAN_* 控制/状态寄存器（按 TRM） | set_sys_clock_khz() / set_sys_clock_pll() | 时钟切换时未等待目标时钟稳定导致外设异常 | `picotool info -a build/blink.uf2` | R06-005-rp2040-rp2350-cross-pinout-clock-S7-9361 |
-| 快照 8（时钟树与定时源） | XOSC 晶振引脚（板载 12 MHz，按板卡原理图） | CLOCKS_SLEEP_EN0/1 | clock_get_hz() | clk_peri 频率变化导致 UART 波特率/SPI 时钟错误 | `picotool load -x build/blink.uf2` | R06-005-rp2040-rp2350-cross-pinout-clock-S8-6374 |
-| 快照 9（时钟树与定时源） | GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） | CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能） | clock_gpio_init() | PLL 配置超出手册范围/未锁定即切换导致跑飞 | `picotool reboot -u` | R06-005-rp2040-rp2350-cross-pinout-clock-S9-2796 |
-| 快照 10（时钟树与定时源） | SWD/USB 调试（保留） | CLOCKS->CLK_REF_DIV / CLK_SYS_DIV / CLK_PERI_DIV（分频） | sleep_run_from_xosc() | clock_gpio_init 配置到非支持 GPIO 导致无输出 | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | R06-005-rp2040-rp2350-cross-pinout-clock-S10-9803 |
+| 快照 1（时钟树与定时源） | GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） | CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能） | set_sys_clock_khz / set_sys_clock_pll | clk_peri 频率变化导致 UART 波特率/SPI 时钟错误 | `ninja -C build` | |
+| 快照 2（时钟树与定时源） | SWD/USB 调试（保留） | CLOCKS->CLK_REF_DIV / CLK_SYS_DIV / CLK_PERI_DIV（分频） | clock_get_hz | PLL 配置超出手册范围/未锁定即切换导致跑飞 | `picotool info -a build/blink.uf2` | |
+| 快照 3（时钟树与定时源） | GPIO0/GPIO1（UART0/I2C0 复用） | CLOCKS->CLK_REF_SELECTED / CLK_SYS_SELECTED（当前时钟源回读） | clock_gpio_init | clock_gpio_init 配置到非支持 GPIO 导致无输出 | `picotool load -x build/blink.uf2` | |
+| 快照 4（时钟树与定时源） | GPIO2/GPIO3（I2C1/UART0） | XOSC->STATUS/XOSC->STARTUP（晶振起振状态与启动延时） | sleep_run_from_xosc | RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） | `picotool reboot -u` | |
+| 快照 5（时钟树与定时源） | GPIO4/GPIO5（I2C0） | PLL->CS / PLL->PMS（PLL 锁定与倍频参数，按 TRM） | sleep_goto_dormant_until_pin | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | |
+| 快照 6（时钟树与定时源） | GPIO6–GPIO9（SPI0） | RESETS->RESET / RESET_DONE（外设复位控制） | powman_set_power_mode | XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题） | `ninja -C build` | |
+| 快照 7（时钟树与定时源） | GPIO10–GPIO13（SPI1/HSTX 复用） | POWMAN_* 控制/状态寄存器（按 TRM） | set_sys_clock_khz / set_sys_clock_pll | 时钟切换时未等待目标时钟稳定导致外设异常 | `picotool info -a build/blink.uf2` | |
+| 快照 8（时钟树与定时源） | XOSC 晶振引脚（板载 12 MHz，按板卡原理图） | CLOCKS_SLEEP_EN0/1 | clock_get_hz | clk_peri 频率变化导致 UART 波特率/SPI 时钟错误 | `picotool load -x build/blink.uf2` | |
+| 快照 9（时钟树与定时源） | GPIO 时钟输出测试点（clk_gpout0–3 复用 GPIO，按 datasheet 表） | CLOCKS->CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL（时钟源选择与使能） | clock_gpio_init | PLL 配置超出手册范围/未锁定即切换导致跑飞 | `picotool reboot -u` | |
+| 快照 10（时钟树与定时源） | SWD/USB 调试（保留） | CLOCKS->CLK_REF_DIV / CLK_SYS_DIV / CLK_PERI_DIV（分频） | sleep_run_from_xosc | clock_gpio_init 配置到非支持 GPIO 导致无输出 | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `SYSCLK=70MHz APB=27MHz TICK=521Hz PPM=-13 TRIM=0xD0` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V197 |
-| V2 | `SYSCLK=103MHz APB=73MHz TICK=767Hz PPM=2 TRIM=0xEE` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V411 |
-| V3 | `SYSCLK=69MHz APB=49MHz TICK=262Hz PPM=-4 TRIM=0x85` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V856 |
-| V4 | `SYSCLK=315MHz APB=84MHz TICK=476Hz PPM=-27 TRIM=0x41` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V838 |
-| V5 | `SYSCLK=410MHz APB=28MHz TICK=453Hz PPM=6 TRIM=0xCD` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V157 |
-| V6 | `SYSCLK=324MHz APB=95MHz TICK=226Hz PPM=-7 TRIM=0x26` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V131 |
-| V7 | `SYSCLK=301MHz APB=48MHz TICK=333Hz PPM=37 TRIM=0x9F` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V922 |
-| V8 | `SYSCLK=174MHz APB=65MHz TICK=617Hz PPM=-15 TRIM=0x19` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V487 |
-| V9 | `SYSCLK=81MHz APB=79MHz TICK=225Hz PPM=33 TRIM=0x06` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V287 |
-| V10 | `SYSCLK=365MHz APB=47MHz TICK=853Hz PPM=-21 TRIM=0x8A` | 时钟树/分频/tick/频偏/校准记录模板 | R06-005-V199 |
+| V1 | `SYSCLK=70MHz APB=27MHz TICK=521Hz PPM=-13 TRIM=0xD0` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V2 | `SYSCLK=103MHz APB=73MHz TICK=767Hz PPM=2 TRIM=0xEE` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V3 | `SYSCLK=69MHz APB=49MHz TICK=262Hz PPM=-4 TRIM=0x85` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V4 | `SYSCLK=315MHz APB=84MHz TICK=476Hz PPM=-27 TRIM=0x41` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V5 | `SYSCLK=410MHz APB=28MHz TICK=453Hz PPM=6 TRIM=0xCD` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V6 | `SYSCLK=324MHz APB=95MHz TICK=226Hz PPM=-7 TRIM=0x26` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V7 | `SYSCLK=301MHz APB=48MHz TICK=333Hz PPM=37 TRIM=0x9F` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V8 | `SYSCLK=174MHz APB=65MHz TICK=617Hz PPM=-15 TRIM=0x19` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V9 | `SYSCLK=81MHz APB=79MHz TICK=225Hz PPM=33 TRIM=0x06` | 时钟树/分频/tick/频偏/校准记录模板 | |
+| V10 | `SYSCLK=365MHz APB=47MHz TICK=853Hz PPM=-21 TRIM=0x8A` | 时钟树/分频/tick/频偏/校准记录模板 | |
 
 ## 来源与口径
 
@@ -204,7 +202,7 @@ echo 'verify R06-005 done'
 - Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）
 - Raspberry Pi RP2350 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/POWMAN/TRNG）
 
-- 口径说明（R06-005-rp2040-rp2350-cross-pinout-clock）：适用 RP2040 ↔ RP2350，主题「低功耗模式时钟切换」，域 时钟树与定时源 与交叉五类实时主题；所有寄存器/引脚/命令/API/RTOS 优先级/时钟/看门狗参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 RP2040 ↔ RP2350，主题「低功耗模式时钟切换」，域时钟树与定时源与交叉五类实时主题；所有寄存器/引脚/命令/API/RTOS 优先级/时钟/看门狗参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -213,5 +211,9 @@ echo 'verify R06-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R06-006（同系列同表型）](./r06-rp2040-rp2350-cross-pinout-006.md)
-- [上一轮同类速查表 R05](./r05-rp2040-rp2350-cross-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r06-rp2040-rp2350-cross-pinout-006.md)
+- [上一轮同类速查表](./r05-rp2040-rp2350-cross-pinout-005.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：RTOS 中断](./r06-rp2040-rp2350-cross-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：运行时看门狗托](./r06-rp2040-rp2350-cross-pinout-006.md)

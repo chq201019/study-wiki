@@ -1,15 +1,13 @@
 ---
-title: "STM32L0 引脚映射速查表：BOOT0 / NRST（Nucleo-L031K6 · R01-004）"
-description: "STM32L0 引脚映射速查表：BOOT0 / NRST；适用 Nucleo-L031K6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L0 引脚映射速查表：BOOT0 / NRST（Nucleo-L031K6）"
+description: "STM32L0 引脚映射速查表：BOOT0 / NRST；适用 Nucleo-L031K6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / Nucleo-L031K6 / STM32CubeL0 v1.13.0 / HAL v1.13.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L0 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32L0 引脚映射速查表：BOOT0 / NRST（Nucleo-L031K6 · R01-004）
+# STM32L0 引脚映射速查表：BOOT0 / NRST（Nucleo-L031K6）
 
-> **适用型号/版本**：STM32L0（代表型号：Nucleo-L031K6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L0（代表型号：Nucleo-L031K6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **BOOT0 / NRST**：复用/功能为 启动选择 / 复位（低有效）；电气与使用约束：BOOT0 通过 10k 下拉到 GND 从主 Flash 启动；NRST 10k 上拉 + 100nF 到地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **BOOT0 / NRST**：复用/功能为启动选择 / 复位（低有效）；电气与使用约束：BOOT0 通过 10k 下拉到 GND 从主 Flash 启动；NRST 10k 上拉 + 100nF 到地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **PWM/定时器资源（STM32L0）**（Cortex-M0+ 32 MHz（超低功耗） 的定时器/PWM 通道）：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **PA5** 支持 GPIOA_5 / SPI1_SCK / ADC1_IN5 / TIM2_CH1；边界条件：SPI 时钟；高速时缩短走线并配置 GPIO 速度等级；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PB1**：复用/功能为 GPIOB_1 / TIM3_CH4 / ADC1_IN9；电气与使用约束：批量 GPIO 置位用 BSRR 原子操作，避免读改写。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-l0-pinout-002](./r01-stm32-l0-pinout-002.md)
+
+---
+
+**上一篇**：[STM32L0 引脚映射速查表：引脚分配与 strapping 检查（STM32L0）（STM3](./r01-stm32-l0-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 引脚映射速查表：PB6（STM32L031G6U6）](./r01-stm32-l0-pinout-005.md)

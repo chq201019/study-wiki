@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART 回环/收发压力测试命令（ESP32-C3 ↔ MSP430F5529 · R03-009）"
-description: "ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART 回环/收发压力测试命令；适用 ESP32-C3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART 回环/收发压力测试命令（ESP32-C3 ↔ MSP430F5529）"
+description: "ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART 回环/收发压力测试命令；适用 ESP32-C3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-api"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ MSP430F5529 / ESP32-C3 ↔ MSP430F5529 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
 ---
 
-# 跨平台 API 对照｜ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART 回环/收发压力测试命令（ESP32-C3 ↔ MSP430F5529 · R03-009）
+# 跨平台 API 对照｜ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART 回环/收发压力测试命令（ESP32-C3 ↔ MSP430F5529）
 
-> **适用型号/版本**：ESP32-C3 ↔ MSP430F5529（代表：ESP32-C3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：ESP32-C3 ↔ MSP430F5529（代表：ESP32-C3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,18 +54,18 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 回环/收发压力测试命令） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x | R03-009 焦点: MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 回环/收发压力测试命令） | `openocd -f board/esp32c3-builtin.cfg` | ESP-IDF v5.5.x | R03-009 焦点: MSP430F5529：SPI TFT（USCI_A0/B0 SPI，P3.0–P3.3）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 回环/收发压力测试命令） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x | R03-009 焦点: MSP430F5529：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 回环/收发压力测试命令） | `msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c` | ESP-IDF v5.5.x | R03-009 焦点: ESP32-C3：GPIO20 RX / GPIO21 TX（UART0）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 回环/收发压力测试命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | ESP-IDF v5.5.x | R03-009 焦点: ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 回环/收发压力测试命令） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x | 焦点: MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 回环/收发压力测试命令） | `openocd -f board/esp32c3-builtin.cfg` | ESP-IDF v5.5.x | 焦点: MSP430F5529：SPI TFT（USCI_A0/B0 SPI，P3.0–P3.3）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 回环/收发压力测试命令） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x | 焦点: MSP430F5529：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 回环/收发压力测试命令） | `msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO20 RX / GPIO21 TX（UART0）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 回环/收发压力测试命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# R03-009 · ESP32-C3 · UART 工具链 | 核验日期 2026-12-16
+#  · ESP32-C3 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 idf.py --version
 idf.py set-target esp32c3
@@ -75,13 +73,13 @@ idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
-echo 'verify R03-009 UART done'
+echo 'verify  UART done'
 ```
 
 ### MSP430F5529 侧片段
 
 ```bash
-# R03-009 · MSP430F5529 · UART 工具链 | 核验日期 2026-12-16
+#  · MSP430F5529 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
@@ -89,12 +87,12 @@ mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时）
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R03-009 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ MSP430F5529（ESP32-C3 ↔ MSP430F5529）的「UART 回环/收发压力测试命令」时，把 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 作为入口、mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时） 作为交叉排查项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32-C3 与 MSP430F5529；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ MSP430F5529（ESP32-C3 ↔ MSP430F5529）的「UART 回环/收发压力测试命令」时，把 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 作为入口、mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时） 作为交叉排查项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-C3 与 MSP430F5529；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -108,54 +106,54 @@ echo 'verify R03-009 UART done'
 
 - 本页为跨平台对照，涉及 ESP32-C3 与 MSP430F5529；迁移前先查验本表「UART 回环/收发压力测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ MSP430F5529）：围绕「UART 回环/收发压力测试命令」在 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 上搭建最小复验，记录 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 的输出，并复核 `MSP430F5529：UCA0STATW` 的读回值。
-- 任务 B：以 mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时） 作交叉查验，对照 `MSP430F5529：UCA0IE` 与 `ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）` 查验波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时） 作交叉查验，对照 `MSP430F5529：UCA0IE` 与 `ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MSP430F5529：TX/RX 未交叉/未共地导致无日志」边界场景，按本页定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | ESP32-C3 ↔ MSP430F5529 | ESP32-C3 ↔ MSP430F5529
+#  复核命令单 | ESP32-C3 ↔ MSP430F5529 | ESP32-C3 ↔ MSP430F5529
 # 主题: UART 回环/收发压力测试命令 | 总线: UART | 焦点: mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）；ESP32-C3：红外接收头（GPIO3，RMT RX） | mspdebug tilib gdb（配合 msp430-gdb firmware.elf） / mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时） 复用与电平核对 | R03-009-P172 |
-| 寄存器与标志 | MSP430F5529：UCA0IE / ESP32-C3：UART_CONF1_REG | 示例地址 0x52；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-009-R913 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T407 |
-| 错误注入与恢复 | MSP430F5529：UCA0RXIFG/UCTXIFG 未清导致中断异常 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-009-E947 |
-| 复核命令与证据 | `idf.py --version` | ESP32-C3 ↔ MSP430F5529；保留日志/抓包/寄存器读回 | R03-009-C201 |
+| 本页引脚组合 | ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）；ESP32-C3：红外接收头（GPIO3，RMT RX） | mspdebug tilib gdb（配合 msp430-gdb firmware.elf） / mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时） 复用与电平核对 | |
+| 寄存器与标志 | MSP430F5529：UCA0IE / ESP32-C3：UART_CONF1_REG | 示例地址 0x52；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MSP430F5529：UCA0RXIFG/UCTXIFG 未清导致中断异常 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py --version` | ESP32-C3 ↔ MSP430F5529；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：ESP32-C3：GPIO20/GPIO21（UART0 RX/TX） → MSP430F5529：UCA0IE → MSP430F5529：UCA0RXIFG/UCTXIFG 未清导致中断异常 → `idf.py --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-009-cross-api-uart-6202；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xB2 0xA7 0x0D 0x9C 41` | UART 回显/帧解析比对 | R03-009-V203 |
-| V2 | `3F 0D 0A 0x28 0x98 0x10 0x58 41` | UART 回显/帧解析比对 | R03-009-V941 |
-| V3 | `3F 0D 0A 0x19 0xA4 0x25 0xCF 41` | UART 回显/帧解析比对 | R03-009-V465 |
-| V4 | `3F 0D 0A 0xE7 0xC1 0x86 0x50 41` | UART 回显/帧解析比对 | R03-009-V681 |
-| V5 | `3F 0D 0A 0xC2 0x73 0x17 0x24 41` | UART 回显/帧解析比对 | R03-009-V775 |
-| V6 | `3F 0D 0A 0x8A 0x00 0x1F 0xED 41` | UART 回显/帧解析比对 | R03-009-V356 |
-| V7 | `3F 0D 0A 0xE5 0x9D 0x98 0x15 41` | UART 回显/帧解析比对 | R03-009-V841 |
-| V8 | `3F 0D 0A 0x39 0x0D 0xF2 0xD4 41` | UART 回显/帧解析比对 | R03-009-V325 |
+| V1 | `3F 0D 0A 0xB2 0xA7 0x0D 0x9C 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x28 0x98 0x10 0x58 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x19 0xA4 0x25 0xCF 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xE7 0xC1 0x86 0x50 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xC2 0x73 0x17 0x24 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x8A 0x00 0x1F 0xED 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xE5 0x9D 0x98 0x15 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x39 0x0D 0xF2 0xD4 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x52; SPEED=400000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=35
-echo 'R03-009 uart cross-api 405636'
+echo ' uart cross-api 405636'
 ```
 
 ## 来源与口径
@@ -174,5 +172,9 @@ echo 'R03-009 uart cross-api 405636'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-cross-api-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-cross-api-toolchain-009.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-toolchain-001.md)
+- [上一轮同类速查表](./r02-cross-api-toolchain-009.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查](./r03-cross-api-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32 classic ↔ 经典 8051 模块接线速查表：I2C 电](./r03-cross-api-wiring-001.md)

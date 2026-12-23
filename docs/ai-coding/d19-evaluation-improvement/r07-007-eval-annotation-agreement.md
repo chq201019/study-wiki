@@ -1,9 +1,8 @@
 ---
-title: "R07 评测与持续改进：标注一致性"
-description: "标注一致性：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07新写", "r07", "eval", "标注一致性"]
+title: " 评测与持续改进：标注一致性"
+description: "标注一致性：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "标注一致性"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 评测与持续改进：标注一致性
+# 评测与持续改进：标注一致性
 
-按 D19-N007 口径，对照 klzy06 对「标注一致性」给出 温度 77 °C；并功率 270 mW，保护率 76 % | 频率 82 MHz；依赖 37 项 | 并发 4 任务；补充项 性能基线。 样例 klzy06 检查「标注一致性」的 审计证据 时记录：队列 31 条，总线 CAN；并接口 GPIO | 电流 877 mA；并超时 347 ms；关联命令 promptfoo eval -c r07_eval.yaml。 围绕「标注一致性」的 误报率 与 依赖版本，对照 klzy06 记录 误差 41 %，端口 /dev/ttyACM0；地址 0x400535B3，缓冲 39 KB；电压 1.9 V。
+按 D19-N007 口径，对照 klzy06 对「标注一致性」给出温度 77 °C；并功率 270 mW，保护率 76 % | 频率 82 MHz；依赖 37 项 | 并发 4 任务；补充项性能基线。样例 klzy06 检查「标注一致性」的审计证据时记录：队列 31 条，总线 CAN；并接口 GPIO | 电流 877 mA；并超时 347 ms；关联命令 promptfoo eval -c r07_eval.yaml。围绕「标注一致性」的误报率与依赖版本，对照 klzy06 记录误差 41 %，端口 /dev/ttyACM0；地址 0x400535B3，缓冲 39 KB；电压 1.9 V。
 
 ## 适用范围与核验口径（klzy06）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「标注一致性」的性能基线，溯源 klzy06 给出字段 用例 16 条，误报率 4 % / 频率 219 kHz | 种子 89626；并深度 6 级，且误差 99 %，并发 4 任务，依赖 6 个。 针对「标注一致性」的权限审计，演练 klzy06 给出字段 保护率 71 % / 队列 62 项；并步长 60 KB，占比 50 %，且依赖 12 个；覆盖率 64 %。 复算 klzy06（D19-N007）在「标注一致性」主题下复核：重试 4 轮 / 行号 660 L；并依赖 37 项；并总线 ADC，且校验 0x1EA5；误报率 5 %。
+针对「标注一致性」的性能基线，溯源 klzy06 给出字段用例 16 条，误报率 4 % / 频率 219 kHz | 种子 89626；并深度 6 级，且误差 99 %，并发 4 任务，依赖 6 个。针对「标注一致性」的权限审计，演练 klzy06 给出字段保护率 71 % / 队列 62 项；并步长 60 KB，占比 50 %，且依赖 12 个；覆盖率 64 %。复算 klzy06（D19-N007）在「标注一致性」主题下复核：重试 4 轮 / 行号 660 L；并依赖 37 项；并总线 ADC，且校验 0x1EA5；误报率 5 %。
 
 ## 核心要点（8 条）（klzy06）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N007） |
 | `promptfoo eval -c eval_eval-annotation-agreement.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N007） |
 
-围绕「标注一致性」的 配置差异 与 配置默认值，审查 klzy06 记录 种子 86637、并发 23 任务 | 掩码 0x2850 | 重试 3 轮；并占比 87 %，总线 GPIO | 依赖 26 个。 留档 klzy06 在「标注一致性」主题下复核 测试断言：频率 23 kHz / 误报率 5 %；长度 1818 byte，阈值 70 %，地址 0x4009E3D5；种子 89107，且耗时 118 ms，误差 99 ppm。 回归 klzy06 检查「标注一致性」的 输入边界 时记录：并发 7 线程，样本 178 份，频率 61 kHz；耗时 191 ms，超时 117 ms，总线 ADC，且电流 712 mA；关联命令 promptfoo eval -c r07_eval.yaml。
+围绕「标注一致性」的配置差异与配置默认值，审查 klzy06 记录种子 86637、并发 23 任务 | 掩码 0x2850 | 重试 3 轮；并占比 87 %，总线 GPIO | 依赖 26 个。留档 klzy06 在「标注一致性」主题下复核测试断言：频率 23 kHz / 误报率 5 %；长度 1818 byte，阈值 70 %，地址 0x4009E3D5；种子 89107，且耗时 118 ms，误差 99 ppm。回归 klzy06 检查「标注一致性」的输入边界时记录：并发 7 线程，样本 178 份，频率 61 kHz；耗时 191 ms，超时 117 ms，总线 ADC，且电流 712 mA；关联命令 promptfoo eval -c r07_eval.yaml。
 
 ```yaml
 # 评测配置：标注一致性（D19-N007）
@@ -145,31 +144,34 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C032 / 112 MHz / 60 ms / 3.1 V / 88% / 114 KB / R07-D19 / E0618 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C032 / 112 MHz / 60 ms / 3.1 V / 88% / 114 KB / E0618 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（klzy06）
 
-围绕「标注一致性」的 输入边界 与 并发共享状态，抽查 klzy06 记录 重试 3 轮，依赖 8 个；并电压 20.6 V | 轮次 4 轮，误差 197 % / 缓冲 175 KB；并端口 /dev/ttyUSB0 / 频率 34 kHz。 核对 klzy06 检查「标注一致性」的 配置默认值 时记录：地址 0x4007A497，漏报率 2 %；长度 911 KB；轮次 2 轮，用例 10 条；缓冲 204 KB、功率 794 mW；关联命令 promptfoo eval -c r07_eval.yaml。 提醒 klzy06：本页「标注一致性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N007 记录不符，以官方最新页面为准并登记差异。
+围绕「标注一致性」的输入边界与并发共享状态，抽查 klzy06 记录重试 3 轮，依赖 8 个；并电压 20.6 V | 误差 197 % / 缓冲 175 KB；并端口 /dev/ttyUSB0 / 频率 34 kHz。核对 klzy06 检查「标注一致性」的配置默认值时记录：地址 0x4007A497，漏报率 2 %；长度 911 KB；用例 10 条；缓冲 204 KB、功率 794 mW；关联命令 promptfoo eval -c r07_eval.yaml。提醒 klzy06：本页「标注一致性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N007 记录不符，以官方最新页面为准并登记差异。
 
-按 D19-N007 口径，审查 klzy06 对「标注一致性」给出 轮次 6 轮；并接口 DMA；并占比 43 %；频率 214 kHz，且样本 208 份；并行号 317 L；步长 85 KB；补充项 测试断言。 围绕「标注一致性」的 失败注入 与 错误路径，对照 klzy06 记录 队列 53 项 | 深度 11 级、样本 210 条；并行号 881 L，且校验 0x0AE1，重试 8 次；并占比 57 %，耗时 5 ms。 基线 klzy06 检查「标注一致性」的 资源释放路径 时记录：温度 28 °C，地址 0x400674CA，占比 15 %；漏报率 9 %、阈值 69 %；接口 PWM，深度 6 级；超时 775 ms；关联命令 promptfoo eval -c r07_eval.yaml。
+按 D19-N007 口径，审查 klzy06 对「标注一致性」给出；并接口 DMA；并占比 43 %；频率 214 kHz，且样本 208 份；并行号 317 L；步长 85 KB；补充项测试断言。围绕「标注一致性」的失败注入与错误路径，对照 klzy06 记录队列 53 项 | 深度 11 级、样本 210 条；并行号 881 L，且校验 0x0AE1，重试 8 次；并占比 57 %，耗时 5 ms。基线 klzy06 检查「标注一致性」的资源释放路径时记录：温度 28 °C，地址 0x400674CA，占比 15 %；漏报率 9 %、阈值 69 %；接口 PWM，深度 6 级；超时 775 ms；关联命令 promptfoo eval -c r07_eval.yaml。
 
-标注 klzy06 检查「标注一致性」的 保留集 时记录：总线 PWM、缓冲 126 KB / 电流 519 mA，步长 74 KB；轮次 7 次；关联命令 promptfoo eval -c r07_eval.yaml。 围绕「标注一致性」的 漏报率 与 日志字段，采样 klzy06 记录 步长 19 B；误报率 4 %；电压 33.8 V、超时 565 ms、长度 2834 KB；总线 GPIO。 针对「标注一致性」的性能基线，回归 klzy06 给出字段 地址 0x400813C9；偏移 0x0AE6 | 校验 0x68D9 | 掩码 0xFF09；并队列 12 项，误差 175 % / 漏报率 0 %。 拆解 klzy06（D19-N007）在「标注一致性」主题下复核：深度 9 级；并样本 104 条；长度 3519 byte、端口 :8080，且地址 0x4006AE9C，总线 DMA；误报率 11 %。
+标注 klzy06 检查「标注一致性」的保留集时记录：总线 PWM、缓冲 126 KB / 电流 519 mA，步长 74 KB；关联命令 promptfoo eval -c r07_eval.yaml。围绕「标注一致性」的漏报率与日志字段，采样 klzy06 记录步长 19 B；误报率 4 %；电压 33.8 V、超时 565 ms、长度 2834 KB；总线 GPIO。针对「标注一致性」的性能基线，回归 klzy06 给出字段地址 0x400813C9；偏移 0x0AE6 | 校验 0x68D9 | 掩码 0xFF09；并队列 12 项，误差 175 % / 漏报率 0 %。拆解 klzy06（D19-N007）在「标注一致性」主题下复核：深度 9 级；并样本 104 条；长度 3519 byte、端口 :8080，且地址 0x4006AE9C，总线 DMA；误报率 11 %。
 
 ## 关联阅读（klzy06）
 
-- R07 原位补强原页：[r06-001-eval-set-design.md](r06-001-eval-set-design.md)
-- 同模块 R07 关联页（D19-N003）：[r07-003-eval-missed-defect-rate.md](r07-003-eval-missed-defect-rate.md)
+- 同模块关联页（D19-N003）：[r07-003-eval-missed-defect-rate.md](r07-003-eval-missed-defect-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（klzy06）
 
-围绕「标注一致性」的 漏报率 与 错误路径，溯源 klzy06 记录 保护率 92 %，耗时 357 ms | 校验 0x85D5，依赖 25 项；种子 38597，且温度 17 °C。 口径 klzy06 在「标注一致性」主题下复核 性能基线：样本 43 份，偏移 0x01B3；行号 813 L，温度 20 °C；电压 25.1 V，总线 GPIO。 围绕「标注一致性」的 配置差异 与 并发共享状态，校准 klzy06 记录 校验 0x45F9，轮次 9 轮；占比 44 %，地址 0x400B8B81；并并发 26 线程、依赖 5 项；行号 669 L / 频率 38 kHz。 拆解 klzy06 检查「标注一致性」的 输入边界 时记录：深度 8 级，缓冲 175 byte / 总线 I2C，长度 2705 byte / 频率 118 kHz；关联命令 promptfoo eval -c r07_eval.yaml。
+围绕「标注一致性」的漏报率与错误路径，溯源 klzy06 记录保护率 92 %，耗时 357 ms | 校验 0x85D5，依赖 25 项；种子 38597，且温度 17 °C。口径 klzy06 在「标注一致性」主题下复核性能基线：样本 43 份，偏移 0x01B3；行号 813 L，温度 20 °C；电压 25.1 V，总线 GPIO。围绕「标注一致性」的配置差异与并发共享状态，校准 klzy06 记录校验 0x45F9，；占比 44 %，地址 0x400B8B81；并并发 26 线程、依赖 5 项；行号 669 L / 频率 38 kHz。拆解 klzy06 检查「标注一致性」的输入边界时记录：深度 8 级，缓冲 175 byte / 总线 I2C，长度 2705 byte / 频率 118 kHz；关联命令 promptfoo eval -c r07_eval.yaml。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：评测回归门禁](./r07-006-eval-regression-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：升级后再评测](./r07-008-eval-upgrade-reeval.md)

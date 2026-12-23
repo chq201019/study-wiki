@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：LRU 缓存 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：LRU 缓存：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "lru"]
+title: "TDD 红绿重构工作流：LRU 缓存的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：LRU 缓存：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "lru"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：LRU 缓存 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：LRU 缓存的先写失败测试、最小实现与重构防回归
 
-示例 viab70：掩码 0xDB3B、温度 40 °C、阈值 62 %、电流 190 mA、超时 192 ms。 配置 viab70：掩码 0xDB3B；电压 3.2 V；偏移 0x8516；功率 273 mW；步长 64 KB；频率 323 kHz；主题 TDD 红绿重构工作流：LRU 缓存。 复核 viab70：阈值 78 %，电流 256 mA，偏移 0x8516，电压 3.2 V，接口 PWM。
+示例 viab70：掩码 0xDB3B、温度 40 °C、阈值 62 %、电流 190 mA、超时 192 ms。配置 viab70：掩码 0xDB3B；电压 3.2 V；偏移 0x8516；功率 273 mW；步长 64 KB；频率 323 kHz；主题 TDD 红绿重构工作流：LRU 缓存。复核 viab70：阈值 78 %，电流 256 mA，偏移 0x8516，电压 3.2 V，接口 PWM。
 
 ## 适用范围与核验口径（itgjce）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 viab70：时钟 229 MHz，掩码 0xC2CA，偏移 0x8516，步长 57 B，温度 58 °C。 口径 viab70：掩码 0xDB3B，功率 713 mW，电流 313 mA，超时 397 ms，电压 2.7 V，接口 GPIO。 跟踪 viab70：样本 119 份；总线 I2C；偏移 0x8516；重试 6 次。
+归档 viab70：时钟 229 MHz，掩码 0xC2CA，偏移 0x8516，步长 57 B，温度 58 °C。口径 viab70：掩码 0xDB3B，功率 713 mW，电流 313 mA，超时 397 ms，电压 2.7 V，接口 GPIO。跟踪 viab70：样本 119 份；总线 I2C；偏移 0x8516；重试 6 次。
 
 ## 核心要点（8 条）（itgjce）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k lru_cache` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-046） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-046） |
 
-验收 viab70：样本 79 条；偏移 0xC34E；步长 7 B；重试 2 次。 配置 viab70：样本 47 组；超时 390 ms；时钟 83 MHz；功率 784 mW；总线 PWM。 口径 viab70：超时 505 ms；校验 0xCBBE；偏移 0x8516；步长 10 B。
+验收 viab70：样本 79 条；偏移 0xC34E；步长 7 B；重试 2 次。配置 viab70：样本 47 组；超时 390 ms；时钟 83 MHz；功率 784 mW；总线 PWM。口径 viab70：超时 505 ms；校验 0xCBBE；偏移 0x8516；步长 10 B。
 
 ```python
 # Red 阶段：LRU 缓存（D06-new-046）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k lru_cache && git diff --stat
 
 ## 可核验事实清单（10 条）（itgjce）
 
-- **事实 1：** 记录 D06-new-046：LRU 缓存 使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0208 / 145 ms / 2.1 V / GPIO / E0157 / 核验日期：2026-12-17）（D06-new-046）
+- **事实 1：** 记录 D06-new-046：LRU 缓存使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0208 / 145 ms / 2.1 V / GPIO / E0157 / 核验日期：2026-12-17）（D06-new-046）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「LRU 缓存」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x007C / 158 ms / 2.2 V / PWM / E0160 / 核验日期：2026-12-17）（D06-new-046）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x0448 / 171 ms / 2.3 V / CAN / E0163 / 核验日期：2026-12-17）（D06-new-046）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0B93 / 184 ms / 2.4 V / DMA / E0166 / 核验日期：2026-12-17）（D06-new-046）
@@ -141,31 +140,35 @@ pytest -q -k lru_cache && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020D4 / 32 MHz / 222 ms / 3.3 V / 93% / 276 KB / R06-D06 / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020D4 / 32 MHz / 222 ms / 3.3 V / 93% / 276 KB / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（itgjce）
 
-示例 viab70：频率 62 kHz；校验 0xCBBE；样本 37 份；超时 89 ms。 样例 viab70：掩码 0xDB3B；温度 74 °C；时钟 121 MHz；阈值 93 %；样本 75 份。 记录 viab70：时钟 234 MHz；接口 GPIO；校验 0x5A52；总线 UART；命令 mvn -q -Dtest=DeviceTest test。
+示例 viab70：频率 62 kHz；校验 0xCBBE；样本 37 份；超时 89 ms。样例 viab70：掩码 0xDB3B；温度 74 °C；时钟 121 MHz；阈值 93 %；样本 75 份。记录 viab70：时钟 234 MHz；接口 GPIO；校验 0x5A52；总线 UART；命令 mvn -q -Dtest=DeviceTest test。
 
-基线 viab70：重试 7 轮；电压 2.2 V；校验 0x5A52；步长 8 KB；温度 84 °C。 验收 viab70：电流 341 mA；样本 81 份；频率 437 kHz；重试 2 轮；校验 0x64B1；阈值 83 %。 归档 viab70：掩码 0xDB3B、接口 DMA、重试 4 轮、频率 605 kHz。
+基线 viab70：重试 7 轮；电压 2.2 V；校验 0x5A52；步长 8 KB；温度 84 °C。验收 viab70：电流 341 mA；样本 81 份；频率 437 kHz；重试 2 轮；校验 0x64B1；阈值 83 %。归档 viab70：掩码 0xDB3B、接口 DMA、重试 4 轮、频率 605 kHz。
 
-跟踪 viab70：电压 2.7 V；时钟 136 MHz；步长 51 KB；接口 CAN；功率 870 mW；阈值 94 %。 记录 viab70：样本 116 条；阈值 83 %；时钟 124 MHz；接口 ADC；功率 834 mW。 核对 viab70：偏移 0xA656；超时 552 ms；温度 42 °C；校验 0xBF2D；重试 5 轮；步长 45 KB。 归档 viab70：电流 704 mA，时钟 40 MHz，偏移 0x8516，电压 3.1 V，校验 0x64B1。 对照 viab70：超时 246 ms、电压 3.4 V、总线 PWM、温度 93 °C。
+跟踪 viab70：电压 2.7 V；时钟 136 MHz；步长 51 KB；接口 CAN；功率 870 mW；阈值 94 %。记录 viab70：样本 116 条；阈值 83 %；时钟 124 MHz；接口 ADC；功率 834 mW。核对 viab70：偏移 0xA656；超时 552 ms；温度 42 °C；校验 0xBF2D；重试 5 轮；步长 45 KB。归档 viab70：电流 704 mA，时钟 40 MHz，偏移 0x8516，电压 3.1 V，校验 0x64B1。对照 viab70：超时 246 ms、电压 3.4 V、总线 PWM、温度 93 °C。
 
 ## 关联阅读（itgjce）
 
-- R06 配套深化页：[r06-deepen-046-d06-tdd-lru-cache.md](r06-deepen-046-d06-tdd-lru-cache.md)
-- 同模块 R06 关联页（D06-new-081）：[r06-081-d06-flaky-random-seed.md](r06-081-d06-flaky-random-seed.md)
+- 配套深化页：[r06-deepen-046-d06-tdd-lru-cache.md](r06-deepen-046-d06-tdd-lru-cache.md)
+- 同模块关联页（D06-new-081）：[r06-081-d06-flaky-random-seed.md](r06-081-d06-flaky-random-seed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 oir38：样本 55 条，阈值 75%，超时 131 ms，校验 0x0457，PWM 总线 79 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。 记录 oir38：样本 23 条，阈值 61%，超时 289 ms，校验 0x0DDA，PWM 总线 94 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。 记录 oir38：样本 45 条，阈值 94%，超时 109 ms，校验 0x04F6，SPI 总线 232 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。 记录 oir38：样本 64 条，阈值 85%，超时 366 ms，校验 0x02DD，PWM 总线 163 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。
+记录 oir38：样本 55 条，阈值 75%，超时 131 ms，校验 0x0457，PWM 总线 79 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。记录 oir38：样本 23 条，阈值 61%，超时 289 ms，校验 0x0DDA，PWM 总线 94 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。记录 oir38：样本 45 条，阈值 94%，超时 109 ms，校验 0x04F6，SPI 总线 232 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。记录 oir38：样本 64 条，阈值 85%，超时 366 ms，校验 0x02DD，PWM 总线 163 MHz，主题 TDD 红绿重构工作流：LRU 缓存，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（itgjce）
 
-核对 viab70：电流 622 mA，接口 I2C，时钟 97 MHz，电压 3.3 V。 基线 viab70：电压 2.7 V，样本 86 份，超时 452 ms，电流 465 mA，频率 287 kHz，温度 44 °C。 样例 viab70：步长 22 B，阈值 84 %，重试 5 轮，总线 I2C，校验 0x64B1，电压 3.5 V。 基线 viab70：接口 CAN，重试 1 次，超时 162 ms，阈值 59 %，样本 116 组，温度 26 °C。 提醒 viab70：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：LRU 缓存」记录不符以官方最新页面为准。 核对 viab70：记录 D06-new-046 的主题为「TDD 红绿重构工作流：LRU 缓存」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
+核对 viab70：电流 622 mA，接口 I2C，时钟 97 MHz，电压 3.3 V。基线 viab70：电压 2.7 V，样本 86 份，超时 452 ms，电流 465 mA，频率 287 kHz，温度 44 °C。样例 viab70：步长 22 B，阈值 84 %，重试 5 轮，总线 I2C，校验 0x64B1，电压 3.5 V。基线 viab70：接口 CAN，重试 1 次，超时 162 ms，阈值 59 %，样本 116 组，温度 26 °C。提醒 viab70：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：LRU 缓存」记录不符以官方最新页面为准。核对 viab70：记录 D06-new-046 的主题为「TDD 红绿重构工作流：LRU 缓存」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：帧编解码的先写失败测试、最小实现与重构防回归](./r06-045-d06-tdd-frame-codec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：重试定时器的先写失败测试、最小实现与重构防回归](./r06-047-d06-tdd-retry-timer.md)

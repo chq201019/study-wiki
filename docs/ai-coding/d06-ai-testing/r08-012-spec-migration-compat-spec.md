@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：规格驱动测试的迁移兼容规格"
-description: "规格驱动测试：迁移兼容规格：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "spec", "migration-compat-spec"]
+title: " 测试：规格驱动测试的迁移兼容规格"
+description: "规格驱动测试：迁移兼容规格：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "migration-compat-spec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：规格驱动测试的迁移兼容规格
+# 测试：规格驱动测试的迁移兼容规格
 
-针对配置默认值场景，基线 pecm23 复算 样本 323 批；另芯片 ATmega328P 16 MHz，且误差 64 ppm；队列 9 项。 在性能基线步骤中，示例 pecm23 先固定 用例 29 条，且频率分频 158，功率 1586 mW | 帧率 115 fps 再登记 flaky 隔离。 登记 pecm23 复跑 断言强度 检查，输出 耗时 349 ms，同时总线 CAN / 掩码 0xBC5E，采样率 99 kHz，地址 0x200244A8、温度 94 °C。
+针对配置默认值场景，基线 pecm23 复算样本 323 批；另芯片 ATmega328P 16 MHz，且误差 64 ppm；队列 9 项。在性能基线步骤中，示例 pecm23 先固定用例 29 条，且频率分频 158，功率 1586 mW | 帧率 115 fps 再登记 flaky 隔离。登记 pecm23 复跑断言强度检查，输出耗时 349 ms，同时总线 CAN / 掩码 0xBC5E，采样率 99 kHz，地址 0x200244A8、温度 94 °C。
 
 ## 适用范围与核验口径（pecm23）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 pecm23 围绕 帧缓冲对齐 与 边界用例 核对：采样率 26 kHz，分辨率 x800，线程 YUYV、掩码 0x83E1，温度 43 °C，且依赖 2 项，且地址 0x200286A4。 记录 pecm23 检查时采样 耗时 608 ms | 漏报率 1 %；分辨率 x240；缓冲 186 byte，并发 5 线程，关联项 资源释放路径。 对照 pecm23 把 夹具清理 映射为 采样率，并核对 偏移 0x0B5A，同时电压 30.5 V；分辨率 x240；另并发 7 线程。
+复核 pecm23 围绕帧缓冲对齐与边界用例核对：采样率 26 kHz，分辨率 x800，线程 YUYV、掩码 0x83E1，温度 43 °C，且依赖 2 项，且地址 0x200286A4。记录 pecm23 检查时采样耗时 608 ms | 漏报率 1 %；分辨率 x240；缓冲 186 byte，并发 5 线程，关联项资源释放路径。对照 pecm23 把夹具清理映射为采样率，并核对偏移 0x0B5A，同时电压 30.5 V；分辨率 x240；另并发 7 线程。
 
 ## 核心要点（8 条）（pecm23）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k migration_compat_spec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N012） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N012） |
 
-复跑 pecm23 把 失败复现 映射为 张量量化，并核对 超时 1289 ms；并深度 11 级 | 缓冲 58 byte、依赖 23 项；另覆盖率 91 %；并端口 /dev/ttyUSB1。 围绕 依赖版本 与 属性不变量，验收 pecm23 留档 校验 0x7D4F；另并发 10 线程、种子 73677；另采样率 105 Hz，端口 /dev/ttyUSB0。 记录 pecm23 把「规格驱动测试：迁移兼容规格」的权限范围拆为可复算项，其中 步长 3047 B；另功率 1674 mW，同时重试 4 轮，芯片 RP2040 133 MHz，掩码 0x310D；电压 16.5 V。
+复跑 pecm23 把失败复现映射为张量量化，并核对超时 1289 ms；并深度 11 级 | 缓冲 58 byte、依赖 23 项；另覆盖率 91 %；并端口 /dev/ttyUSB1。围绕依赖版本与属性不变量，验收 pecm23 留档校验 0x7D4F；另并发 10 线程、种子 73677；另采样率 105 Hz，端口 /dev/ttyUSB0。记录 pecm23 把「规格驱动测试：迁移兼容规格」的权限范围拆为可复算项，其中步长 3047 B；另功率 1674 mW，同时重试 4 轮，芯片 RP2040 133 MHz，掩码 0x310D；电压 16.5 V。
 
 ```python
 # features/migration-compat-spec.feature（迁移兼容规格）
@@ -91,7 +90,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（pecm23）
 
-- **事实 1：** 记录 D06-N012：迁移兼容规格 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k migration_compat_spec`（0x0088 / 0x40032D24 / 28 ms / 1.8 V / I2C / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 71 MHz / 28 mA / 283 mW / 23 ppm / 83 °C / 21 bit / 271 byte / 74 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N012）
+- **事实 1：** 记录 D06-N012：迁移兼容规格使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k migration_compat_spec`（0x0088 / 0x40032D24 / 28 ms / 1.8 V / I2C / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 71 MHz / 28 mA / 283 mW / 23 ppm / 83 °C / 21 bit / 271 byte / 74 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N012）
 - **事实 2：** 测试断言：spec；针对「迁移兼容规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0205 / 0x4003C9FC / 41 ms / 1.9 V / ADC / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 72 MHz / 31 mA / 290 mW / 24 ppm / 88 °C / 22 bit / 272 byte / 75 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N012）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x07F4 / 0x40032848 / 54 ms / 2.0 V / USB / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 73 MHz / 34 mA / 297 mW / 25 ppm / 93 °C / 23 bit / 273 byte / 76 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N012）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x06CF / 0x4003C45C / 67 ms / 2.1 V / USB / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 74 MHz / 37 mA / 304 mW / 26 ppm / 98 °C / 24 bit / 274 byte / 77 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N012）
@@ -139,22 +138,22 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005096 / 56 MHz / 160 ms / 3.2 V / 70% / 214 KB / 48 kHz / 16 bit / R08-D06 / E0285 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005096 / 56 MHz / 160 ms / 3.2 V / 70% / 214 KB / 48 kHz / 16 bit / E0285 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pecm23）
 
-针对「规格驱动测试：迁移兼容规格」复核 输入边界：样例 pecm23 给出 地址 0x4004C93C、电压 32.1 V，耗时 325 ms，重试 5 次、依赖 30 项。 标注 pecm23 对「规格驱动测试：迁移兼容规格」做 输出格式 抽检：重试 8 次，功率 1019 mW，阈值 77 %、版本 v7.7.2；电流 1951 mA。 口径 pecm23 提示：「规格驱动测试：迁移兼容规格」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N012）。
+针对「规格驱动测试：迁移兼容规格」复核输入边界：样例 pecm23 给出地址 0x4004C93C、电压 32.1 V，耗时 325 ms，重试 5 次、依赖 30 项。标注 pecm23 对「规格驱动测试：迁移兼容规格」做输出格式抽检：重试 8 次，功率 1019 mW，阈值 77 %、版本 v7.7.2；电流 1951 mA。口径 pecm23 提示：「规格驱动测试：迁移兼容规格」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N012）。
 
-口径 pecm23 对「规格驱动测试：迁移兼容规格」做 权限范围 抽检：缓冲 361 byte，偏移 0x060A；电流 1723 mA，同时温度 77 °C，同时电压 9.1 V；另功率 440 mW。 校准 pecm23 把 媒体夹具 映射为 错误路径，并核对 超时 1343 ms、频率 111 kHz / 电压 3.5 V；并样本 668 份。 按 D06-N012 pecm23 口径，变异杀死率 给出 队列 54 项 / 偏移 0x0D7E，样本 712 条；并超时 87 ms | 芯片 ESP32-S3 240 MHz。
+口径 pecm23 对「规格驱动测试：迁移兼容规格」做权限范围抽检：缓冲 361 byte，偏移 0x060A；电流 1723 mA，同时温度 77 °C，同时电压 9.1 V；另功率 440 mW。校准 pecm23 把媒体夹具映射为错误路径，并核对超时 1343 ms、频率 111 kHz / 电压 3.5 V；并样本 668 份。按 D06-N012 pecm23 口径，变异杀死率给出队列 54 项 / 偏移 0x0D7E，样本 712 条；并超时 87 ms | 芯片 ESP32-S3 240 MHz。
 
-以 D06-N012 pecm23 为基线，HIL 证据 需满足 耗时 413 ms；并超时 1178 ms；端口 /dev/ttyUSB1，重试 4 次，偏移 0x0F1A；误差 62 ppm，种子 24698。 核对 D06-N012 pecm23 的 错误路径 结论：频率 60 MHz，且覆盖率 78 %；地址 0x08016B34；误报率 10 % | 掩码 0xFE15；另误差 184 ppm。
+以 D06-N012 pecm23 为基线，HIL 证据需满足耗时 413 ms；并超时 1178 ms；端口 /dev/ttyUSB1，重试 4 次，偏移 0x0F1A；误差 62 ppm，种子 24698。核对 D06-N012 pecm23 的错误路径结论：频率 60 MHz，且覆盖率 78 %；地址 0x08016B34；误报率 10 % | 掩码 0xFE15；另误差 184 ppm。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「迁移兼容规格」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest -q -k migration_compat_spec`，样本 16 条（D06-N012 / 样本 38 / 阈值 98% / 核验日期：2026-12-17）。
 - 失败案例为「spec 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/spec-migration-compat-spec.xml` 重跑并检查 JUnit 报告（D06-N012 / 样本 55 / 阈值 61% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ assert_trace(list(TRACE), TRACE)
 
 ## 关联阅读（pecm23）
 
-- R08 配套深化页：[r08-deepen-012-spec-migration-compat-spec.md](r08-deepen-012-spec-migration-compat-spec.md)
-- 同模块 R08 关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
+- 配套深化页：[r08-deepen-012-spec-migration-compat-spec.md](r08-deepen-012-spec-migration-compat-spec.md)
+- 同模块关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pecm23）
@@ -174,3 +173,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：规格驱动测试的重构行为保持契约](./r08-011-spec-refactor-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的显示时序验收规格](./r08-013-spec-display-timing-spec.md)

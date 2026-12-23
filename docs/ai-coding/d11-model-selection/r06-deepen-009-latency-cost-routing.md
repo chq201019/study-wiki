@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：延迟与成本路由——R06 失败案例、复现验证与清单"
-description: "延迟与成本路由：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "latency", "deepen"]
+title: "深化：模型选型：延迟与成本路由—— 失败案例、复现验证与清单"
+description: "延迟与成本路由：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "latency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-009-latency-cost-routing.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：延迟与成本路由——R06 失败案例、复现验证与清单
+# 模型选型：延迟与成本路由—— 失败案例、复现验证与清单
 
-示例 mqva17：重试 1 轮；步长 63 KB；电流 488 mA；样本 116 条。 对照 mqva17：样本 76 份，阈值 83 %，步长 38 KB，电流 183 mA；主题 延迟与成本路由。 归档 mqva17：阈值 86 %，校验 0xBBF9，重试 8 次，电压 2.9 V。
+示例 mqva17：重试 1 轮；步长 63 KB；电流 488 mA；样本 116 条。对照 mqva17：样本 76 份，阈值 83 %，步长 38 KB，电流 183 mA；主题延迟与成本路由。归档 mqva17：阈值 86 %，校验 0xBBF9，重试 8 次，电压 2.9 V。
 
 ## 适用范围与核验口径（nfurjs）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 mqva17：阈值 67 %；步长 37 B；接口 UART；功率 513 mW。 验收 mqva17：电压 1.9 V，功率 534 mW，温度 64 °C，接口 I2C。 复核 mqva17：温度 62 °C，频率 654 kHz，偏移 0xCD29，样本 27 组，时钟 16 MHz。
+复核 mqva17：阈值 67 %；步长 37 B；接口 UART；功率 513 mW。验收 mqva17：电压 1.9 V，功率 534 mW，温度 64 °C，接口 I2C。复核 mqva17：温度 62 °C，频率 654 kHz，偏移 0xCD29，样本 27 组，时钟 16 MHz。
 
 ## 核心要点（8 条）（nfurjs）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-009） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-009） |
 
-核对 mqva17：功率 243 mW，阈值 75 %，掩码 0xB0A9，温度 68 °C，接口 DMA，校验 0x6269。 记录 mqva17：阈值 60 %、频率 285 kHz、总线 DMA、偏移 0x1AB4、时钟 233 MHz。 记录 mqva17：电流 549 mA，重试 7 次，超时 233 ms，接口 SPI，功率 60 mW。
+核对 mqva17：功率 243 mW，阈值 75 %，掩码 0xB0A9，温度 68 °C，接口 DMA，校验 0x6269。记录 mqva17：阈值 60 %、频率 285 kHz、总线 DMA、偏移 0x1AB4、时钟 233 MHz。记录 mqva17：电流 549 mA，重试 7 次，超时 233 ms，接口 SPI，功率 60 mW。
 
 ```bash
 # 主题：延迟与成本路由（D11-deepen-009）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003034 / 40 MHz / 62 ms / 3.4 V / 63% / 116 KB / R06-D11 / E01083 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003034 / 40 MHz / 62 ms / 3.4 V / 63% / 116 KB / E01083 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nfurjs）
 
-验收 mqva17：阈值 76 %；接口 PWM；掩码 0xB0A9；时钟 234 MHz；步长 7 B；总线 CAN。 跟踪 mqva17：步长 52 B，频率 117 kHz，掩码 0xB0A9，阈值 92 %，电压 2.4 V，重试 8 次。 核对 mqva17：接口 DMA、电流 385 mA、步长 64 B、温度 22 °C；命令 ollama run qwen2.5:7b。
+验收 mqva17：阈值 76 %；接口 PWM；掩码 0xB0A9；时钟 234 MHz；步长 7 B；总线 CAN。跟踪 mqva17：步长 52 B，频率 117 kHz，掩码 0xB0A9，阈值 92 %，电压 2.4 V，重试 8 次。核对 mqva17：接口 DMA、电流 385 mA、步长 64 B、温度 22 °C；命令 ollama run qwen2.5:7b。
 
-示例 mqva17：电流 365 mA，总线 SPI，频率 205 kHz，温度 62 °C，阈值 66 %。 验收 mqva17：重试 1 次、频率 578 kHz、接口 PWM、步长 6 B、电流 208 mA、超时 250 ms。 对照 mqva17：校验 0xA4AE，温度 87 °C，总线 CAN，样本 110 条，掩码 0x770D，阈值 79 %。
+示例 mqva17：电流 365 mA，总线 SPI，频率 205 kHz，温度 62 °C，阈值 66 %。验收 mqva17：重试 1 次、频率 578 kHz、接口 PWM、步长 6 B、电流 208 mA、超时 250 ms。对照 mqva17：校验 0xA4AE，温度 87 °C，总线 CAN，样本 110 条，掩码 0x770D，阈值 79 %。
 
-验收 mqva17：功率 247 mW，电压 2.8 V，频率 497 kHz，校验 0x47D4。 基线 mqva17：校验 0xA4AE；温度 25 °C；重试 2 轮；样本 113 份；电压 2.2 V。 记录 mqva17：步长 29 KB、总线 CAN、电压 1.8 V、掩码 0x645B、样本 38 条、温度 25 °C。 样例 mqva17：电流 828 mA、总线 I2C、重试 5 轮、温度 23 °C、电压 3.3 V。 基线 mqva17：温度 64 °C，超时 180 ms，电流 111 mA，偏移 0x1AB4，校验 0x5E2C。
+验收 mqva17：功率 247 mW，电压 2.8 V，频率 497 kHz，校验 0x47D4。基线 mqva17：校验 0xA4AE；温度 25 °C；重试 2 轮；样本 113 份；电压 2.2 V。记录 mqva17：步长 29 KB、总线 CAN、电压 1.8 V、掩码 0x645B、样本 38 条、温度 25 °C。样例 mqva17：电流 828 mA、总线 I2C、重试 5 轮、温度 23 °C、电压 3.3 V。基线 mqva17：温度 64 °C，超时 180 ms，电流 111 mA，偏移 0x1AB4，校验 0x5E2C。
 
 ## 关联阅读（nfurjs）
 
-- R06 基础页：[r06-009-latency-cost-routing.md](r06-009-latency-cost-routing.md)
-- 同模块 R06 关联页（D11-new-009）：[r06-009-latency-cost-routing.md](r06-009-latency-cost-routing.md)
+- 基础页：[r06-009-latency-cost-routing.md](r06-009-latency-cost-routing.md)
+- 同模块关联页（D11-new-009）：[r06-009-latency-cost-routing.md](r06-009-latency-cost-routing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nfurjs）
 
-验收 mqva17：掩码 0x9267，样本 45 份，频率 212 kHz，总线 DMA，电流 81 mA，功率 597 mW。 对照 mqva17：频率 437 kHz，校验 0xBBF9，偏移 0xCD29，超时 377 ms，温度 32 °C。 复核 mqva17：阈值 67 %、超时 326 ms、温度 81 °C、总线 SPI、偏移 0x61B2、电流 611 mA。 归档 mqva17：样本 78 份；阈值 70 %；重试 7 次；接口 ADC；超时 243 ms。 提醒 mqva17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「延迟与成本路由」记录不符以官方最新页面为准。 核对 mqva17：记录 D11-deepen-009 的主题为「延迟与成本路由」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+验收 mqva17：掩码 0x9267，样本 45 份，频率 212 kHz，总线 DMA，电流 81 mA，功率 597 mW。对照 mqva17：频率 437 kHz，校验 0xBBF9，偏移 0xCD29，超时 377 ms，温度 32 °C。复核 mqva17：阈值 67 %、超时 326 ms、温度 81 °C、总线 SPI、偏移 0x61B2、电流 611 mA。归档 mqva17：样本 78 份；阈值 70 %；重试 7 次；接口 ADC；超时 243 ms。提醒 mqva17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「延迟与成本路由」记录不符以官方最新页面为准。核对 mqva17：记录 D11-deepen-009 的主题为「延迟与成本路由」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：离线内网部署—— 失败案例、复现验证与清单](./r06-deepen-008-offline-intranet.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：本地模型审查取舍](./r07-001-model-local-review-tradeoff.md)

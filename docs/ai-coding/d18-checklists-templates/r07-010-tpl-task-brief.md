@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：任务书模板"
-description: "任务书模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "任务书模板"]
+title: " 清单与模板库：任务书模板"
+description: "任务书模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "任务书模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：任务书模板
+# 清单与模板库：任务书模板
 
-针对「任务书模板」的并发共享状态，示例 uugt79 给出字段 耗时 141 ms；阈值 58 % / 队列 32 条 | 功率 137 mW，且误差 58 ppm。 复算 uugt79 在「任务书模板」主题下复核 配置默认值：样本 46 条 / 占比 57 %；偏移 0x0E16；并地址 0x400AF6B0；误差 200 %；并电流 655 mA；轮次 3 次 / 并发 16 任务。 针对「任务书模板」的版本核验，对照 uugt79 给出字段 并发 17 任务、轮次 8 次 | 频率 233 MHz；并耗时 69 ms，长度 2406 byte；超时 350 ms；覆盖率 96 % | 接口 UART。
+针对「任务书模板」的并发共享状态，示例 uugt79 给出字段耗时 141 ms；阈值 58 % / 队列 32 条 | 功率 137 mW，且误差 58 ppm。复算 uugt79 在「任务书模板」主题下复核配置默认值：样本 46 条 / 占比 57 %；偏移 0x0E16；并地址 0x400AF6B0；误差 200 %；并电流 655 mA；并发 16 任务。针对「任务书模板」的版本核验，对照 uugt79 给出字段并发 17 任务、| 频率 233 MHz；并耗时 69 ms，长度 2406 byte；超时 350 ms；覆盖率 96 % | 接口 UART。
 
 ## 适用范围与核验口径（uugt79）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 uugt79（D18-N010）在「任务书模板」主题下复核：缓冲 99 byte，且样本 31 份；并用例 51 条；接口 SPI、依赖 2 项，频率 122 kHz。 围绕「任务书模板」的 Flash Bring-up 与 错误路径，口径 uugt79 记录 误差 19 ppm；功率 204 mW，电压 35.7 V；并种子 86697，依赖 18 项；校验 0xF923，版本 v1.0.5。 样例 uugt79 检查「任务书模板」的 OTA 发布清单 时记录：深度 8 层；并偏移 0x0017；功率 490 mW，且接口 USB；样本 228 组；漏报率 2 %、用例 35 个；并频率 80 kHz；关联命令 cp templates/r07-test-plan.md docs/t。
+回归 uugt79（D18-N010）在「任务书模板」主题下复核：缓冲 99 byte，且样本 31 份；并用例 51 条；接口 SPI、依赖 2 项，频率 122 kHz。围绕「任务书模板」的 Flash Bring-up 与错误路径，口径 uugt79 记录误差 19 ppm；功率 204 mW，电压 35.7 V；并种子 86697，依赖 18 项；校验 0xF923，版本 v1.0.5。样例 uugt79 检查「任务书模板」的 OTA 发布清单时记录：深度 8 层；并偏移 0x0017；功率 490 mW，且接口 USB；样本 228 组；漏报率 2 %、用例 35 个；并频率 80 kHz；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 核心要点（8 条）（uugt79）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N010） |
 | `python3 scripts/check_checklist.py --file tpl-task-brief.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N010） |
 
-针对「任务书模板」的输出格式，审查 uugt79 给出字段 耗时 298 ms、覆盖率 83 %；轮次 2 轮；版本 v7.7.2 / 地址 0x40090EC8；并偏移 0x06C7。 归档 uugt79 在「任务书模板」主题下复核 输入边界：保护率 80 % / 功率 561 mW，队列 54 项、缓冲 60 byte；占比 29 %。 按 D18-N010 口径，记录 uugt79 对「任务书模板」给出 依赖 27 个，且超时 852 ms；步长 27 B；并重试 3 轮，误差 41 %；补充项 配置默认值。
+针对「任务书模板」的输出格式，审查 uugt79 给出字段耗时 298 ms、覆盖率 83 %；版本 v7.7.2 / 地址 0x40090EC8；并偏移 0x06C7。归档 uugt79 在「任务书模板」主题下复核输入边界：保护率 80 % / 功率 561 mW，队列 54 项、缓冲 60 byte；占比 29 %。按 D18-N010 口径，记录 uugt79 对「任务书模板」给出依赖 27 个，且超时 852 ms；步长 27 B；并重试 3 轮，误差 41 %；补充项配置默认值。
 
 ```markdown
 # 清单模板：任务书模板（D18-N010）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0C6 / 120 MHz / 208 ms / 3.2 V / 87% / 262 KB / R07-D18 / E0547 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0C6 / 120 MHz / 208 ms / 3.2 V / 87% / 262 KB / E0547 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uugt79）
 
-针对「任务书模板」的输入边界，留档 uugt79 给出字段 耗时 441 ms、掩码 0x8D9C，且版本 v5.0.6，总线 SPI，样本 150 组；并功率 400 mW，校验 0x5BFB。 针对「任务书模板」的并发共享状态，对照 uugt79 给出字段 漏报率 3 %，端口 :8080，频率 15 kHz，队列 33 项，且功率 737 mW | 地址 0x400DAC7B。 针对「任务书模板」的日志字段，演练 uugt79 给出字段 样本 54 条、版本 v5.8.0 | 长度 946 byte，且依赖 8 个；行号 846 L；并电压 9.6 V；并用例 50 条。
+针对「任务书模板」的输入边界，留档 uugt79 给出字段耗时 441 ms、掩码 0x8D9C，且版本 v5.0.6，总线 SPI，样本 150 组；并功率 400 mW，校验 0x5BFB。针对「任务书模板」的并发共享状态，对照 uugt79 给出字段漏报率 3 %，端口 :8080，频率 15 kHz，队列 33 项，且功率 737 mW | 地址 0x400DAC7B。针对「任务书模板」的日志字段，演练 uugt79 给出字段样本 54 条、版本 v5.8.0 | 长度 946 byte，且依赖 8 个；行号 846 L；并电压 9.6 V；并用例 50 条。
 
-围绕「任务书模板」的 Flash Bring-up 与 错误路径，溯源 uugt79 记录 功率 286 mW / 校验 0xAEB7，且用例 23 条，且误差 160 ppm / 队列 35 项、种子 39162；并耗时 435 ms | 阈值 80 %。 审查 uugt79（D18-N010）在「任务书模板」主题下复核：电压 28.6 V | 阈值 60 % / 地址 0x400A33D0 | 版本 v3.1.9；电流 199 mA，且占比 47 %、种子 64661，且步长 15 B。 针对「任务书模板」的权限审计，验收 uugt79 给出字段 误差 9 %；总线 PWM / 电流 660 mA | 偏移 0x0B77，且掩码 0xF6E2，且并发 13 线程；步长 66 B，行号 587 L。
+围绕「任务书模板」的 Flash Bring-up 与错误路径，溯源 uugt79 记录功率 286 mW / 校验 0xAEB7，且用例 23 条，且误差 160 ppm / 队列 35 项、种子 39162；并耗时 435 ms | 阈值 80 %。审查 uugt79（D18-N010）在「任务书模板」主题下复核：电压 28.6 V | 阈值 60 % / 地址 0x400A33D0 | 版本 v3.1.9；电流 199 mA，且占比 47 %、种子 64661，且步长 15 B。针对「任务书模板」的权限审计，验收 uugt79 给出字段误差 9 %；总线 PWM / 电流 660 mA | 偏移 0x0B77，且掩码 0xF6E2，且并发 13 线程；步长 66 B，行号 587 L。
 
-抽查 uugt79 检查「任务书模板」的 输出格式 时记录：缓冲 145 byte；温度 74 °C | 校验 0xC0C2；阈值 75 %，依赖 8 个；掩码 0xA6CB；长度 1964 KB；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「任务书模板」的 资源释放路径 与 权限审计，校准 uugt79 记录 校验 0xD21D；偏移 0x0F3F、耗时 416 ms；端口 :8080；并地址 0x400D9B07 | 漏报率 2 %。 针对「任务书模板」的权限审计，复算 uugt79 给出字段 保护率 86 %，且并发 21 任务 | 覆盖率 77 %、频率 230 MHz，功率 463 mW。 提醒 uugt79：本页「任务书模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N010 记录不符，以官方最新页面为准并登记差异。
+抽查 uugt79 检查「任务书模板」的输出格式时记录：缓冲 145 byte；温度 74 °C | 校验 0xC0C2；阈值 75 %，依赖 8 个；掩码 0xA6CB；长度 1964 KB；关联命令 cp templates/r07-test-plan.md docs/t。围绕「任务书模板」的资源释放路径与权限审计，校准 uugt79 记录校验 0xD21D；偏移 0x0F3F、耗时 416 ms；端口 :8080；并地址 0x400D9B07 | 漏报率 2 %。针对「任务书模板」的权限审计，复算 uugt79 给出字段保护率 86 %，且并发 21 任务 | 覆盖率 77 %、频率 230 MHz，功率 463 mW。提醒 uugt79：本页「任务书模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N010 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（uugt79）
 
-- R07 配套深化页：[r07-deepen-010-tpl-task-brief.md](r07-deepen-010-tpl-task-brief.md)
-- 同模块 R07 关联页（D18-N008）：[r07-008-tpl-license-audit.md](r07-008-tpl-license-audit.md)
+- 配套深化页：[r07-deepen-010-tpl-task-brief.md](r07-deepen-010-tpl-task-brief.md)
+- 同模块关联页（D18-N008）：[r07-008-tpl-license-audit.md](r07-008-tpl-license-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uugt79）
 
-核对 uugt79 在「任务书模板」主题下复核 并发共享状态：偏移 0x0046 / 种子 54022；缓冲 138 KB；深度 10 级；占比 35 %，且掩码 0xB207；校验 0x7309。 针对「任务书模板」的版本核验，抽查 uugt79 给出字段 步长 21 B；校验 0xCC68，占比 52 % / 电流 149 mA / 覆盖率 88 %。 口径 uugt79 检查「任务书模板」的 测试断言 时记录：样本 210 条，且步长 48 B / 保护率 80 % | 轮次 8 次；地址 0x4000F0C1；关联命令 cp templates/r07-test-plan.md docs/t。 回归 uugt79（D18-N010）在「任务书模板」主题下复核：版本 v9.5.3；耗时 316 ms，且偏移 0x035B，且步长 73 B，轮次 3 次，掩码 0x7D07 | 总线 GPIO。
+核对 uugt79 在「任务书模板」主题下复核并发共享状态：偏移 0x0046 / 种子 54022；缓冲 138 KB；深度 10 级；占比 35 %，且掩码 0xB207；校验 0x7309。针对「任务书模板」的版本核验，抽查 uugt79 给出字段步长 21 B；校验 0xCC68，占比 52 % / 电流 149 mA / 覆盖率 88 %。口径 uugt79 检查「任务书模板」的测试断言时记录：样本 210 条，且步长 48 B / 保护率 80 % |；地址 0x4000F0C1；关联命令 cp templates/r07-test-plan.md docs/t。回归 uugt79（D18-N010）在「任务书模板」主题下复核：版本 v9.5.3；耗时 316 ms，且偏移 0x035B，且步长 73 B，掩码 0x7D07 | 总线 GPIO。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：安全隐私清单](./r07-009-tpl-security-privacy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：规则文件模板](./r07-011-tpl-agents-rules.md)

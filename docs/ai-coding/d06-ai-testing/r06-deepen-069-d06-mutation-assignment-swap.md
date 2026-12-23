@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·赋值目标互换 的 AI 生成测试审查与失败修复——生成代码污染"
-description: "覆盖率与盲区治理·赋值目标互换 的测试审查与失败修复（生成代码污染）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·赋值目标互换的 AI 生成测试审查与失败修复——生成代码污染"
+description: "覆盖率与盲区治理·赋值目标互换的测试审查与失败修复（生成代码污染）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-069-d06-mutation-assignment-swap.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "gcov -b -c build/obj/*.gcda"
@@ -20,9 +18,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·赋值目标互换 的 AI 生成测试审查与失败修复——生成代码污染
+# 覆盖率与盲区治理·赋值目标互换的 AI 生成测试审查与失败修复——生成代码污染
 
-示例 ulol34：电流 696 mA；重试 6 轮；阈值 74 %；样本 99 组；掩码 0x9CBB；频率 122 kHz。 核对 ulol34：偏移 0x3674，频率 509 kHz，阈值 69 %，温度 47 °C，时钟 27 MHz；主题 覆盖率与盲区治理·赋值目标互换 的测试审查与失败修复生成代码污染。 样例 ulol34：温度 92 °C；时钟 232 MHz；频率 147 kHz；超时 309 ms。
+示例 ulol34：电流 696 mA；重试 6 轮；阈值 74 %；样本 99 组；掩码 0x9CBB；频率 122 kHz。核对 ulol34：偏移 0x3674，频率 509 kHz，阈值 69 %，温度 47 °C，时钟 27 MHz；主题覆盖率与盲区治理·赋值目标互换的测试审查与失败修复生成代码污染。样例 ulol34：温度 92 °C；时钟 232 MHz；频率 147 kHz；超时 309 ms。
 
 ## 适用范围与核验口径（bbipgl）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ulol34：超时 341 ms；样本 48 组；接口 ADC；频率 235 kHz；重试 8 次。 示例 ulol34：阈值 82 %，步长 39 KB，校验 0x54FD，功率 83 mW，超时 112 ms。 对照 ulol34：时钟 77 MHz，超时 438 ms，校验 0x54FD，总线 GPIO。
+配置 ulol34：超时 341 ms；样本 48 组；接口 ADC；频率 235 kHz；重试 8 次。示例 ulol34：阈值 82 %，步长 39 KB，校验 0x54FD，功率 83 mW，超时 112 ms。对照 ulol34：时钟 77 MHz，超时 438 ms，校验 0x54FD，总线 GPIO。
 
 ## 核心要点（8 条）（bbipgl）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-069） |
 | `pytest -q -k assignment_swap --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-069） |
 
-归档 ulol34：掩码 0xD74A；偏移 0xC4F6；重试 2 轮；校验 0xF3E2。 验收 ulol34：超时 322 ms，样本 74 条，电流 609 mA，总线 PWM。 验收 ulol34：总线 UART，偏移 0xC4F6，频率 465 kHz，样本 80 组。
+归档 ulol34：掩码 0xD74A；偏移 0xC4F6；重试 2 轮；校验 0xF3E2。验收 ulol34：超时 322 ms，样本 74 条，电流 609 mA，总线 PWM。验收 ulol34：总线 UART，偏移 0xC4F6，频率 465 kHz，样本 80 组。
 
 ```python
 # AI 生成测试审查与修复（赋值目标互换，问题：生成代码污染）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-069"
 
 ## 可核验事实清单（10 条）（bbipgl）
 
-- **事实 1：** 记录 D06-deepen-069：赋值目标互换 使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x0364 / 15 ms / 2.8 V / CAN / E0164 / 核验日期：2026-12-17）（D06-deepen-069）
+- **事实 1：** 记录 D06-deepen-069：赋值目标互换使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x0364 / 15 ms / 2.8 V / CAN / E0164 / 核验日期：2026-12-17）（D06-deepen-069）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「赋值目标互换」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C94 / 28 ms / 2.9 V / UART / E0167 / 核验日期：2026-12-17）（D06-deepen-069）
 - **事实 3：** 失败模式：AI 生成测试出现「生成代码污染」：总覆盖率 82% 但本次新增分支一行未测（0x0F5E / 41 ms / 3.0 V / GPIO / E0170 / 核验日期：2026-12-17）（D06-deepen-069）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0DFA / 54 ms / 3.1 V / DMA / E0173 / 核验日期：2026-12-17）（D06-deepen-069）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-069"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F061 / 136 MHz / 107 ms / 3.4 V / 87% / 161 KB / R06-D06 / E01002 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F061 / 136 MHz / 107 ms / 3.4 V / 87% / 161 KB / E01002 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bbipgl）
 
-验收 ulol34：温度 94 °C、阈值 90 %、偏移 0xA697、掩码 0xAB3D、总线 UART。 对照 ulol34：总线 GPIO、时钟 85 MHz、频率 102 kHz、步长 15 KB。 归档 ulol34：电流 165 mA；步长 59 B；重试 2 次；掩码 0xAB3D；阈值 85 %；时钟 171 MHz；命令 gcov -b -c build/obj/*.gcda。
+验收 ulol34：温度 94 °C、阈值 90 %、偏移 0xA697、掩码 0xAB3D、总线 UART。对照 ulol34：总线 GPIO、时钟 85 MHz、频率 102 kHz、步长 15 KB。归档 ulol34：电流 165 mA；步长 59 B；重试 2 次；掩码 0xAB3D；阈值 85 %；时钟 171 MHz；命令 gcov -b -c build/obj/*.gcda。
 
-复核 ulol34：总线 SPI；掩码 0xF6B8；时钟 167 MHz；电流 447 mA。 验收 ulol34：功率 670 mW；重试 5 轮；时钟 181 MHz；温度 56 °C。 样例 ulol34：功率 706 mW；频率 594 kHz；样本 72 组；电流 26 mA；步长 47 KB。
+复核 ulol34：总线 SPI；掩码 0xF6B8；时钟 167 MHz；电流 447 mA。验收 ulol34：功率 670 mW；重试 5 轮；时钟 181 MHz；温度 56 °C。样例 ulol34：功率 706 mW；频率 594 kHz；样本 72 组；电流 26 mA；步长 47 KB。
 
-归档 ulol34：温度 29 °C；掩码 0xF6B8；电流 271 mA；功率 616 mW；偏移 0xF62E。 对照 ulol34：时钟 34 MHz，功率 855 mW，阈值 60 %，温度 31 °C，电压 2.7 V，总线 DMA。 对照 ulol34：阈值 89 %；样本 114 份；频率 534 kHz；超时 591 ms；总线 CAN；掩码 0xAEC6。 核对 ulol34：接口 I2C，温度 79 °C，频率 361 kHz，时钟 72 MHz，电压 2.6 V，校验 0x7366。 跟踪 ulol34：掩码 0xD74A，温度 65 °C，校验 0x54FD，超时 93 ms。
+归档 ulol34：温度 29 °C；掩码 0xF6B8；电流 271 mA；功率 616 mW；偏移 0xF62E。对照 ulol34：时钟 34 MHz，功率 855 mW，阈值 60 %，温度 31 °C，电压 2.7 V，总线 DMA。对照 ulol34：阈值 89 %；样本 114 份；频率 534 kHz；超时 591 ms；总线 CAN；掩码 0xAEC6。核对 ulol34：接口 I2C，温度 79 °C，频率 361 kHz，时钟 72 MHz，电压 2.6 V，校验 0x7366。跟踪 ulol34：掩码 0xD74A，温度 65 °C，校验 0x54FD，超时 93 ms。
 
 ## 关联阅读（bbipgl）
 
-- R06 基础页：[r06-069-d06-mutation-assignment-swap.md](r06-069-d06-mutation-assignment-swap.md)
-- 同模块 R06 关联页（D06-new-077）：[r06-077-d06-coverage-concurrency-interleave.md](r06-077-d06-coverage-concurrency-interleave.md)
+- 基础页：[r06-069-d06-mutation-assignment-swap.md](r06-069-d06-mutation-assignment-swap.md)
+- 同模块关联页（D06-new-077）：[r06-077-d06-coverage-concurrency-interleave.md](r06-077-d06-coverage-concurrency-interleave.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bbipgl）
 
-示例 ulol34：功率 558 mW，偏移 0xC4F6，超时 511 ms，步长 16 B，时钟 88 MHz。 配置 ulol34：超时 597 ms；频率 549 kHz；接口 I2C；偏移 0xC027。 归档 ulol34：偏移 0x3674，重试 3 次，电流 814 mA，温度 15 °C，步长 26 B。 归档 ulol34：功率 447 mW，掩码 0xF6B8，阈值 80 %，电流 161 mA。 提醒 ulol34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·赋值目标互换 的测试审查与失败修复生成代码污染」记录不符以官方最新页面为准。 核对 ulol34：记录 D06-deepen-069 的主题为「覆盖率与盲区治理·赋值目标互换 的测试审查与失败修复生成代码污染」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
+示例 ulol34：功率 558 mW，偏移 0xC4F6，超时 511 ms，步长 16 B，时钟 88 MHz。配置 ulol34：超时 597 ms；频率 549 kHz；接口 I2C；偏移 0xC027。归档 ulol34：偏移 0x3674，重试 3 次，电流 814 mA，温度 15 °C，步长 26 B。归档 ulol34：功率 447 mW，掩码 0xF6B8，阈值 80 %，电流 161 mA。提醒 ulol34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·赋值目标互换的测试审查与失败修复生成代码污染」记录不符以官方最新页面为准。核对 ulol34：记录 D06-deepen-069 的主题为「覆盖率与盲区治理·赋值目标互换的测试审查与失败修复生成代码污染」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·循环边界的 AI 生成测试审查与失败修复——覆盖率作弊](./r06-deepen-068-d06-mutation-loop-bound.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·超时单位变异的 AI 生成测试审查与失败修复——盲区无清单](./r06-deepen-070-d06-mutation-timeout-unit.md)

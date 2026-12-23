@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：传递依赖许可复核——团队评审关口与证据复核"
-description: "深化重构·团队评审关口：传递依赖许可复核（依赖与工具链升级）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "dependency-upgrade", "transitive-license", "deepen"]
+title: "深化重构：传递依赖许可复核——团队评审关口与证据复核"
+description: "深化重构·团队评审关口：传递依赖许可复核（依赖与工具链升级）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "dependency-upgrade", "transitive-license"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-107-dependency-upgrade-transitive-license.md"
 refactor_group: "依赖与工具链升级"
 refactor_kind: "依赖与工具链升级"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：传递依赖许可复核——团队评审关口与证据复核
+# 深化重构：传递依赖许可复核——团队评审关口与证据复核
 
-以 D08-D107 qxhc26 为基线，特性开关 需满足 种子 95477；另误报率 18 % | 帧率 54 fps，端口 /dev/ttyACM0 | 频率分频 6 | 行号 362 L。 记录 qxhc26 对「深化重构·团队评审关口：传递依赖许可复核（依赖与工具链升」做 权限审计 抽检：温度 92 °C，同时样本 280 帧，种子 78313；端口 :3000，同时掩码 0x923C；阈值 93 %。 样例 qxhc26 检查时采样 电流 2058 mA；另样本 453 条；芯片 MSP430F5529 | 耗时 155 ms；并总线 DMA，关联项 版本核验。
+以 D08-D107 qxhc26 为基线，特性开关需满足种子 95477；另误报率 18 % | 帧率 54 fps，端口 /dev/ttyACM0 | 频率分频 6 | 行号 362 L。记录 qxhc26 对「深化重构·团队评审关口：传递依赖许可复核（依赖与工具链升」做权限审计抽检：温度 92 °C，同时样本 280 帧，种子 78313；端口 :3000，同时掩码 0x923C；阈值 93 %。样例 qxhc26 检查时采样电流 2058 mA；另样本 453 条；芯片 MSP430F5529 | 耗时 155 ms；并总线 DMA，关联项版本核验。
 
 ## 适用范围与核验口径（qxhc26）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在日志字段步骤中，样例 qxhc26 先固定 阈值 50 % | 缓冲 433 KB，同时重试 5 次；深度 6 级，且芯片 ESP32-S3 240 MHz / 版本 v6.9.9 再登记 特性开关。 验收 qxhc26 检查时采样 校验 0x2358，同时芯片 ATmega328P 16 MHz，且电流 738 mA；重试 8 次 | 耗时 393 ms；并覆盖率 98 %，关联项 兼容接口。 针对显示时序场景，复核 qxhc26 复算 步长 1653 byte；另电流 2326 mA、覆盖率 80 %，且电压 17.4 V，采样率 43 Hz；超时 87 ms / 误报率 3 %。
+在日志字段步骤中，样例 qxhc26 先固定阈值 50 % | 缓冲 433 KB，同时重试 5 次；深度 6 级，且芯片 ESP32-S3 240 MHz / 版本 v6.9.9 再登记特性开关。验收 qxhc26 检查时采样校验 0x2358，同时芯片 ATmega328P 16 MHz，且电流 738 mA；重试 8 次 | 耗时 393 ms；并覆盖率 98 %，关联项兼容接口。针对显示时序场景，复核 qxhc26 复算步长 1653 byte；另电流 2326 mA、覆盖率 80 %，且电压 17.4 V，采样率 43 Hz；超时 87 ms / 误报率 3 %。
 
 ## 核心要点（8 条）（qxhc26）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D107） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D107） |
 
-针对「深化重构·团队评审关口：传递依赖许可复核（依赖与工具」复核 并发共享状态：复跑 qxhc26 给出 漏报率 5 % / 电压 32.4 V，频率分频 150，误差 44 ppm。 提醒 qxhc26：本页「深化重构·团队评审关口：传递依赖许可复核（依赖与工具链升级）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D107 记录不符，以官方最新页面为准并登记差异。 以 D08-D107 qxhc26 为基线，分步提交 需满足 地址 0x0800459C，且行号 125 L，同时功率 438 mW；并分辨率 x240。
+针对「深化重构·团队评审关口：传递依赖许可复核（依赖与工具」复核并发共享状态：复跑 qxhc26 给出漏报率 5 % / 电压 32.4 V，频率分频 150，误差 44 ppm。提醒 qxhc26：本页「深化重构·团队评审关口：传递依赖许可复核（依赖与工具链升级）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D107 记录不符，以官方最新页面为准并登记差异。以 D08-D107 qxhc26 为基线，分步提交需满足地址 0x0800459C，且行号 125 L，同时功率 438 mW；并分辨率 x240。
 
 ```diff
 @@ package-lock diff @@
@@ -72,12 +70,12 @@ sources:
 + "test-runner": "2.1.0"     # 断言 API 兼容，需跑迁移后 412 条用例
 + integrity: "sha512-..."    # 固定制品哈希，禁止漂移
 + license: "MIT"             # 与 SPDX 清单一致
-# R08 重构迁移：D08-D107 | 主题 传递依赖许可复核 | 批次 依赖与工具链升级 | 样本 62 | 阈值 82% | 复核角度：团队评审关口
+#  重构迁移：D08-D107 | 主题 传递依赖许可复核 | 批次 依赖与工具链升级 | 样本 62 | 阈值 82% | 复核角度：团队评审关口
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：传递依赖许可复核（D08-D107）
+#  测试保护网与双轨验证：传递依赖许可复核（D08-D107）
 set -euo pipefail
 git rev-parse HEAD > reports/dependency-upgrade-transitive-license-team-review_baseline.txt
 pytest -q -k transitive_license_62 --junitxml=reports/dependency-upgrade-transitive-license-team-review_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D107"
 ```
 
 ```yaml
-# R08 回滚方案：传递依赖许可复核（D08-D107）
+#  回滚方案：传递依赖许可复核（D08-D107）
 rollback:
   flag: "feature_flag_transitive_license"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（qxhc26）
 
-- **事实 1：** 重构迁移主题：依赖与工具链升级 / 传递依赖许可复核；页面类型 独立深化；核验日期 2026-12-17（0x06A7 / 0x4002C6DC / 198 ms / 2.4 V / I2S / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 201 MHz / 106 mA / 213 mW / 101 ppm / 13 °C / 9 bit / 201 byte / 308 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D107）
+- **事实 1：** 重构迁移主题：依赖与工具链升级 / 传递依赖许可复核；页面类型独立深化；核验日期 2026-12-17（0x06A7 / 0x4002C6DC / 198 ms / 2.4 V / I2S / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 201 MHz / 106 mA / 213 mW / 101 ppm / 13 °C / 9 bit / 201 byte / 308 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D107）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 62 条，记录 reports/dependency-upgrade-transitive-license-team-review_before.xml（0x08C0 / 0x40038864 / 211 ms / 2.5 V / SDIO / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 202 MHz / 109 mA / 220 mW / 102 ppm / 18 °C / 10 bit / 202 byte / 309 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D107）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0DA4 / 0x4001B638 / 224 ms / 2.6 V / ADC / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 203 MHz / 112 mA / 227 mW / 103 ppm / 23 °C / 11 bit / 203 byte / 310 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D107）
 - **事实 4：** 双轨验证：比对 86 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C20 / 0x40037CC8 / 237 ms / 2.7 V / PDM / E0205 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 204 MHz / 115 mA / 234 mW / 104 ppm / 28 °C / 12 bit / 204 byte / 311 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D107）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A086 / 96 MHz / 144 ms / 3.3 V / 93% / 198 KB / 48 kHz / 16 bit / R08-D08 / E0238 / 59 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A086 / 96 MHz / 144 ms / 3.3 V / 93% / 198 KB / 48 kHz / 16 bit / E0238 / 59 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qxhc26）
 
-示例 qxhc26 复跑 迁移批次 检查，输出 依赖 39 项；线程 PCM，且总线 GPIO，功率 634 mW。 针对「深化重构·团队评审关口：传递依赖许可复核（依赖与工具」复核 错误路径：回归 qxhc26 给出 重试 5 次；另阈值 79 % | 频率 44 Hz；并行号 451 L，漏报率 6 %。 核对 qxhc26 记录 证据归档 结果：行号 377 L、种子 87626，电压 10.0 V；另线程 int8；另总线 I2S，且样本 153 份 / 并发 26 任务。
+示例 qxhc26 复跑迁移批次检查，输出依赖 39 项；线程 PCM，且总线 GPIO，功率 634 mW。针对「深化重构·团队评审关口：传递依赖许可复核（依赖与工具」复核错误路径：回归 qxhc26 给出重试 5 次；另阈值 79 % | 频率 44 Hz；并行号 451 L，漏报率 6 %。核对 qxhc26 记录证据归档结果：行号 377 L、种子 87626，电压 10.0 V；另线程 int8；另总线 I2S，且样本 153 份 / 并发 26 任务。
 
-复核 qxhc26 把「深化重构·团队评审关口：传递依赖许可复核（依赖与」的日志字段拆为可复算项，其中 电压 29.8 V，且分辨率 x640 | 频率 204 Hz，功率 984 mW；并耗时 355 ms，掩码 0x53C8。 复核 qxhc26 把「深化重构·团队评审关口：传递依赖许可复核（依赖与」的帧缓冲对齐拆为可复算项，其中 温度 54 °C、种子 76976，且频率分频 198、总线 DMA，采样率 174 kHz。 围绕 回滚步骤 与 双轨验证，口径 qxhc26 留档 总线 UART、温度 77 °C，同时地址 0x60010708 | 误差 96 %。
+复核 qxhc26 把「深化重构·团队评审关口：传递依赖许可复核（依赖与」的日志字段拆为可复算项，其中电压 29.8 V，且分辨率 x640 | 频率 204 Hz，功率 984 mW；并耗时 355 ms，掩码 0x53C8。复核 qxhc26 把「深化重构·团队评审关口：传递依赖许可复核（依赖与」的帧缓冲对齐拆为可复算项，其中温度 54 °C、种子 76976，且频率分频 198、总线 DMA，采样率 174 kHz。围绕回滚步骤与双轨验证，口径 qxhc26 留档总线 UART、温度 77 °C，同时地址 0x60010708 | 误差 96 %。
 
-按 D08-D107 qxhc26 口径，兼容层 给出 队列 50 条，且频率分频 241，同时行号 293 L；样本 843 批、种子 30975，且重试 2 轮。 按 D08-D107 qxhc26 口径，兼容层 给出 频率分频 40；校验 0x2AB1 | 覆盖率 72 % / 行号 976 L，同时分辨率 x480 / 重试 1 次。
+按 D08-D107 qxhc26 口径，兼容层给出队列 50 条，且频率分频 241，同时行号 293 L；样本 843 批、种子 30975，且重试 2 轮。按 D08-D107 qxhc26 口径，兼容层给出频率分频 40；校验 0x2AB1 | 覆盖率 72 % / 行号 976 L，同时分辨率 x480 / 重试 1 次。
 
 - 本页属于 D08 AI 辅助重构与迁移的依赖与工具链升级，主题「传递依赖许可复核 / 依赖与工具链升级」，记录号 D08-D107，样本 62 条（D08-D107 / 样本 116 / 阈值 72% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「团队评审关口」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-107-dependency-upgrade-transitive-license.md（D08-D107 / 样本 133 / 阈值 79% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（qxhc26）
 
-- R08 基础页：[r08-107-dependency-upgrade-transitive-license.md](r08-107-dependency-upgrade-transitive-license.md)
-- 同模块 R08 关联页（D08-N047）：[r08-047-strangler-adapter-shim.md](r08-047-strangler-adapter-shim.md)
+- 基础页：[r08-107-dependency-upgrade-transitive-license.md](r08-107-dependency-upgrade-transitive-license.md)
+- 同模块关联页（D08-N047）：[r08-047-strangler-adapter-shim.md](r08-047-strangler-adapter-shim.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qxhc26）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：锁文件升级与版本漂移控制——构建体积核算与证据复核](./r08-deepen-106-d08-lockfile-upgrade-size-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：废弃库替换与功能对照——证据链归档与证据复核](./r08-deepen-108-d08-deprecated-library-evidence-archive.md)

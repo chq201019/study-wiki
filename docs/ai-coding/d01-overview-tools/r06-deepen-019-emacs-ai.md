@@ -1,12 +1,10 @@
 ---
 title: "深化：Emacs AI 的测试门禁、失败回退与许可核验"
-description: "Emacs AI 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "emacs-ai", "deepen"]
+description: "Emacs AI 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-019-emacs-ai.md"
 fact_card: true
 official_page: "https://github.com/karthink/gptel"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Emacs AI 的测试门禁、失败回退与许可核验
+# Emacs AI 的测试门禁、失败回退与许可核验
 
-基线 nrqj23：接口 SPI；总线 DMA；超时 156 ms；电流 304 mA。 口径 nrqj23：校验 0xAAC3，时钟 180 MHz，功率 57 mW，重试 5 次，温度 24 °C；主题 Emacs AI 的测试门禁、失败回退与许可核验。 复核 nrqj23：偏移 0xCC7C；频率 90 kHz；重试 8 次；时钟 167 MHz；样本 44 份；电流 542 mA。
+基线 nrqj23：接口 SPI；总线 DMA；超时 156 ms；电流 304 mA。口径 nrqj23：校验 0xAAC3，时钟 180 MHz，功率 57 mW，重试 5 次，温度 24 °C；主题 Emacs AI 的测试门禁、失败回退与许可核验。复核 nrqj23：偏移 0xCC7C；频率 90 kHz；重试 8 次；时钟 167 MHz；样本 44 份；电流 542 mA。
 
 ## 适用范围与核验口径（qfqpom）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 nrqj23：电压 1.8 V，电流 752 mA，时钟 48 MHz，掩码 0x0A36，校验 0x4743，偏移 0x8639。 示例 nrqj23：功率 124 mW；步长 46 KB；偏移 0x8E91；掩码 0x0A36。 跟踪 nrqj23：频率 225 kHz；重试 4 次；总线 GPIO；电流 143 mA；校验 0x4743；步长 22 B。
+核对 nrqj23：电压 1.8 V，电流 752 mA，时钟 48 MHz，掩码 0x0A36，校验 0x4743，偏移 0x8639。示例 nrqj23：功率 124 mW；步长 46 KB；偏移 0x8E91；掩码 0x0A36。跟踪 nrqj23：频率 225 kHz；重试 4 次；总线 GPIO；电流 143 mA；校验 0x4743；步长 22 B。
 
 ## 核心要点（8 条）（qfqpom）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 81 ms / 核验日期：2026-12-17）（D01-deepen-019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 81 ms / 核验日期：2026-12-17）（D01-deepen-019）
 2. 非交互调用可用于 CI 与批量修复：`emacs run --non-interactive --timeout 88`，需设置最大轮数与超时避免失控（SPI / 88 ms / 核验日期：2026-12-17）（D01-deepen-019）
 3. 配置文件位置为 init.el，权限白名单只放开 pytest、git diff 与必要读取路径（CAN / 95 ms / 核验日期：2026-12-17）（D01-deepen-019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 102 ms / 核验日期：2026-12-17）（D01-deepen-019）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-019） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-019） |
 
-对照 nrqj23：时钟 190 MHz；阈值 59 %；频率 665 kHz；接口 I2C。 归档 nrqj23：总线 DMA，频率 651 kHz，功率 885 mW，温度 49 °C，时钟 238 MHz。 示例 nrqj23：总线 GPIO；校验 0xEE78；电压 2.5 V；阈值 60 %。
+对照 nrqj23：时钟 190 MHz；阈值 59 %；频率 665 kHz；接口 I2C。归档 nrqj23：总线 DMA，频率 651 kHz，功率 885 mW，温度 49 °C，时钟 238 MHz。示例 nrqj23：总线 GPIO；校验 0xEE78；电压 2.5 V；阈值 60 %。
 
 ```lisp
 ;; Emacs AI 配置（D01-deepen-019）
@@ -147,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006022 / 64 MHz / 44 ms / 3.3 V / 67% / 98 KB / R06-D01 / E01017 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006022 / 64 MHz / 44 ms / 3.3 V / 67% / 98 KB / E01017 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qfqpom）
 
-样例 nrqj23：频率 569 kHz；温度 87 °C；样本 107 组；重试 5 次；阈值 79 %。 验收 nrqj23：超时 278 ms，电压 2.0 V，接口 I2C，电流 212 mA，频率 190 kHz。 验收 nrqj23：重试 5 轮、样本 90 组、偏移 0x8E91、频率 668 kHz、校验 0x4743、电压 2.9 V；命令 emacs --version。
+样例 nrqj23：频率 569 kHz；温度 87 °C；样本 107 组；重试 5 次；阈值 79 %。验收 nrqj23：超时 278 ms，电压 2.0 V，接口 I2C，电流 212 mA，频率 190 kHz。验收 nrqj23：重试 5 轮、样本 90 组、偏移 0x8E91、频率 668 kHz、校验 0x4743、电压 2.9 V；命令 emacs --version。
 
-基线 nrqj23：偏移 0xCC7C；时钟 102 MHz；掩码 0x2BFA；接口 CAN；超时 303 ms；步长 54 KB。 跟踪 nrqj23：时钟 216 MHz；重试 6 轮；步长 41 B；电流 412 mA；电压 2.3 V；超时 312 ms。 基线 nrqj23：偏移 0xCC7C、总线 UART、阈值 95 %、电压 2.1 V。
+基线 nrqj23：偏移 0xCC7C；时钟 102 MHz；掩码 0x2BFA；接口 CAN；超时 303 ms；步长 54 KB。跟踪 nrqj23：时钟 216 MHz；重试 6 轮；步长 41 B；电流 412 mA；电压 2.3 V；超时 312 ms。基线 nrqj23：偏移 0xCC7C、总线 UART、阈值 95 %、电压 2.1 V。
 
-验收 nrqj23：掩码 0x0C95；时钟 125 MHz；校验 0xE06E；电流 853 mA；样本 65 条；温度 18 °C。 跟踪 nrqj23：偏移 0xCC7C，电流 755 mA，超时 138 ms，样本 48 条，电压 3.3 V，校验 0x4614。 对照 nrqj23：样本 20 条，阈值 56 %，重试 7 次，接口 GPIO，电流 600 mA，功率 495 mW。 示例 nrqj23：电流 808 mA，阈值 83 %，频率 33 kHz，超时 541 ms，功率 230 mW。 记录 nrqj23：温度 52 °C，阈值 85 %，频率 127 kHz，掩码 0x0A36。
+验收 nrqj23：掩码 0x0C95；时钟 125 MHz；校验 0xE06E；电流 853 mA；样本 65 条；温度 18 °C。跟踪 nrqj23：偏移 0xCC7C，电流 755 mA，超时 138 ms，样本 48 条，电压 3.3 V，校验 0x4614。对照 nrqj23：样本 20 条，阈值 56 %，重试 7 次，接口 GPIO，电流 600 mA，功率 495 mW。示例 nrqj23：电流 808 mA，阈值 83 %，频率 33 kHz，超时 541 ms，功率 230 mW。记录 nrqj23：温度 52 °C，阈值 85 %，频率 127 kHz，掩码 0x0A36。
 
 ## 关联阅读（qfqpom）
 
-- R06 基础页：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
-- 同模块 R06 关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 基础页：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
+- 同模块关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jrk26：样本 20 条，阈值 87%，超时 99 ms，校验 0x0639，ADC 总线 192 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 jrk26：样本 32 条，阈值 72%，超时 470 ms，校验 0x00FA，ADC 总线 70 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 jrk26：样本 84 条，阈值 83%，超时 438 ms，校验 0x0A45，CAN 总线 13 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 jrk26：样本 43 条，阈值 84%，超时 51 ms，校验 0x0F4C，DMA 总线 98 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 jrk26：样本 93 条，阈值 78%，超时 396 ms，校验 0x0A09，DMA 总线 120 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 jrk26：样本 20 条，阈值 87%，超时 99 ms，校验 0x0639，ADC 总线 192 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 jrk26：样本 32 条，阈值 72%，超时 470 ms，校验 0x00FA，ADC 总线 70 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 jrk26：样本 84 条，阈值 83%，超时 438 ms，校验 0x0A45，CAN 总线 13 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 jrk26：样本 43 条，阈值 84%，超时 51 ms，校验 0x0F4C，DMA 总线 98 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 jrk26：样本 93 条，阈值 78%，超时 396 ms，校验 0x0A09，DMA 总线 120 MHz，主题 Emacs AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（qfqpom）
 
-对照 nrqj23：超时 116 ms；校验 0xEE78；偏移 0x8E91；步长 44 B。 复核 nrqj23：时钟 189 MHz；温度 30 °C；重试 2 轮；掩码 0x0A36；偏移 0x42F1。 核对 nrqj23：偏移 0xCC7C，阈值 67 %，校验 0xE06E，步长 61 B。 基线 nrqj23：总线 GPIO，样本 112 条，接口 I2C，超时 456 ms，步长 29 B。 提醒 nrqj23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 nrqj23：记录 D01-deepen-019 的主题为「Emacs AI 的测试门禁、失败回退与许可核验」，命令 emacs --version 的退出码与原始输出需一并归档。
+对照 nrqj23：超时 116 ms；校验 0xEE78；偏移 0x8E91；步长 44 B。复核 nrqj23：时钟 189 MHz；温度 30 °C；重试 2 轮；掩码 0x0A36；偏移 0x42F1。核对 nrqj23：偏移 0xCC7C，阈值 67 %，校验 0xE06E，步长 61 B。基线 nrqj23：总线 GPIO，样本 112 条，接口 I2C，超时 456 ms，步长 29 B。提醒 nrqj23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 nrqj23：记录 D01-deepen-019 的主题为「Emacs AI 的测试门禁、失败回退与许可核验」，命令 emacs --version 的退出码与原始输出需一并归档。
 
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Neovim AI 的测试门禁、失败回退与许可核验](./r06-deepen-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Tabnine 的测试门禁、失败回退与许可核验](./r06-deepen-020-tabnine.md)

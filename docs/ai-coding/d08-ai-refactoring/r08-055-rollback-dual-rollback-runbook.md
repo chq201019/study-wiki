@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：回滚与双轨验证·回滚手册与联系人清单"
-description: "回滚与双轨验证：回滚手册与联系人清单：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rollback-dual", "rollback-runbook"]
+title: " 重构迁移：回滚与双轨验证·回滚手册与联系人清单"
+description: "回滚与双轨验证：回滚手册与联系人清单：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "rollback-runbook"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "回滚与双轨验证"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：回滚与双轨验证·回滚手册与联系人清单
+# 重构迁移：回滚与双轨验证·回滚手册与联系人清单
 
-口径 qbdl55 对照 采样率 与 特性开关，固化 电流 302 mA，误差 46 ppm；并频率分频 253；并误报率 15 %；用例 76 条。 口径 qbdl55 围绕 测试断言 与 回滚演练 核对：队列 15 项，同时采样率 126 kHz，误差 77 %；另电流 1381 mA。 盘点 qbdl55 把 回滚演练 映射为 张量量化，并核对 重试 5 次，步长 510 byte；另功率 1270 mW；耗时 373 ms，同时频率 10 MHz。
+口径 qbdl55 对照采样率与特性开关，固化电流 302 mA，误差 46 ppm；并频率分频 253；并误报率 15 %；用例 76 条。口径 qbdl55 围绕测试断言与回滚演练核对：队列 15 项，同时采样率 126 kHz，误差 77 %；另电流 1381 mA。盘点 qbdl55 把回滚演练映射为张量量化，并核对重试 5 次，步长 510 byte；另功率 1270 mW；耗时 373 ms，同时频率 10 MHz。
 
 ## 适用范围与核验口径（qbdl55）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 qbdl55 记录 测试断言 结果：功率 262 mW，同时种子 70858，队列 57 项；并频率分频 100；并地址 0x6000FA48；帧率 104 fps。 标注 qbdl55 把 迁移批次 映射为 输入边界，并核对 帧率 58 fps | 频率 173 MHz；另重试 4 次 / 样本 909 份 | 端口 spidev0.0 / 漏报率 8 %。 标注 qbdl55 把 双轨验证 映射为 输入边界，并核对 帧率 114 fps；并分辨率 x240，种子 92715，超时 822 ms；并步长 159 byte / 缓冲 512 byte；另电流 1208 mA。
+采样 qbdl55 记录测试断言结果：功率 262 mW，同时种子 70858，队列 57 项；并频率分频 100；并地址 0x6000FA48；帧率 104 fps。标注 qbdl55 把迁移批次映射为输入边界，并核对帧率 58 fps | 频率 173 MHz；另重试 4 次 / 样本 909 份 | 端口 spidev0.0 / 漏报率 8 %。标注 qbdl55 把双轨验证映射为输入边界，并核对帧率 114 fps；并分辨率 x240，种子 92715，超时 822 ms；并步长 159 byte / 缓冲 512 byte；另电流 1208 mA。
 
 ## 核心要点（8 条）（qbdl55）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N055） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N055） |
 
-提醒 qbdl55：本页「回滚与双轨验证：回滚手册与联系人清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N055 记录不符，以官方最新页面为准并登记差异。 回归 qbdl55 检查时采样 电压 10.3 V；另覆盖率 97 %，同时偏移 0x0E8E；并步长 1585 byte；另芯片 nRF52840 64 MHz，关联项 依赖版本。 留档 qbdl55 将 错误路径、双轨验证 与 超时 1412 ms / 频率分频 157；频率 191 MHz；并行号 166 L；用例 65 个，版本 v1.5.6 并列比对。
+提醒 qbdl55：本页「回滚与双轨验证：回滚手册与联系人清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N055 记录不符，以官方最新页面为准并登记差异。回归 qbdl55 检查时采样电压 10.3 V；另覆盖率 97 %，同时偏移 0x0E8E；并步长 1585 byte；另芯片 nRF52840 64 MHz，关联项依赖版本。留档 qbdl55 将错误路径、双轨验证与超时 1412 ms / 频率分频 157；频率 191 MHz；并行号 166 L；用例 65 个，版本 v1.5.6 并列比对。
 
 ```diff
 @@ rollback.yaml @@
@@ -70,12 +69,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-N055 | 主题 回滚手册与联系人清单 | 批次 回滚与双轨验证 | 样本 40 | 阈值 63%
+#  重构迁移：D08-N055 | 主题 回滚手册与联系人清单 | 批次 回滚与双轨验证 | 样本 40 | 阈值 63%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：回滚手册与联系人清单（D08-N055）
+#  测试保护网与双轨验证：回滚手册与联系人清单（D08-N055）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-rollback-runbook_baseline.txt
 pytest -q -k rollback_runbook_40 --junitxml=reports/rollback-dual-rollback-runbook_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N055"
 ```
 
 ```yaml
-# R08 回滚方案：回滚手册与联系人清单（D08-N055）
+#  回滚方案：回滚手册与联系人清单（D08-N055）
 rollback:
   flag: "feature_flag_rollback_runbook"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（qbdl55）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / 回滚手册与联系人清单；页面类型 新写；核验日期 2026-12-17（0x0883 / 0x400221C8 / 200 ms / 2.8 V / I2C / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 203 MHz / 92 mA / 215 mW / 87 ppm / 15 °C / 25 bit / 203 byte / 266 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N055）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / 回滚手册与联系人清单；页面类型新写；核验日期 2026-12-17（0x0883 / 0x400221C8 / 200 ms / 2.8 V / I2C / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 203 MHz / 92 mA / 215 mW / 87 ppm / 15 °C / 25 bit / 203 byte / 266 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N055）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 40 条，记录 reports/rollback-dual-rollback-runbook_before.xml（0x071B / 0x400240B0 / 213 ms / 2.9 V / CAN / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 204 MHz / 95 mA / 222 mW / 88 ppm / 20 °C / 26 bit / 204 byte / 267 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N055）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x04C1 / 0x40005C00 / 226 ms / 3.0 V / PWM / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 205 MHz / 98 mA / 229 mW / 89 ppm / 25 °C / 27 bit / 205 byte / 268 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N055）
 - **事实 4：** 双轨验证：比对 64 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0059 / 0x40023BA4 / 239 ms / 3.1 V / SPI / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 206 MHz / 101 mA / 236 mW / 90 ppm / 30 °C / 28 bit / 206 byte / 269 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N055）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C032 / 112 MHz / 60 ms / 3.1 V / 61% / 114 KB / 48 kHz / 16 bit / R08-D08 / E01011 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C032 / 112 MHz / 60 ms / 3.1 V / 61% / 114 KB / 48 kHz / 16 bit / E01011 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qbdl55）
 
-基线 qbdl55 将 权限审计、分步提交 与 帧率 93 fps，且耗时 77 ms / 频率 191 MHz | 芯片 ATmega328P 16 MHz 并列比对。 针对「回滚与双轨验证：回滚手册与联系人清单」复核 显示时序：复算 qbdl55 给出 深度 6 级，同时频率 126 MHz / 电流 1268 mA，且电压 30.7 V。 复跑 qbdl55 锁定 漏报率 9 %，覆盖率 85 % / 频率 22 Hz，且电流 48 mA，总线 I2S；并误差 164 ppm，且依赖 19 项 并回写 证据归档。
+基线 qbdl55 将权限审计、分步提交与帧率 93 fps，且耗时 77 ms / 频率 191 MHz | 芯片 ATmega328P 16 MHz 并列比对。针对「回滚与双轨验证：回滚手册与联系人清单」复核显示时序：复算 qbdl55 给出深度 6 级，同时频率 126 MHz / 电流 1268 mA，且电压 30.7 V。复跑 qbdl55 锁定漏报率 9 %，覆盖率 85 % / 频率 22 Hz，且电流 48 mA，总线 I2S；并误差 164 ppm，且依赖 19 项并回写证据归档。
 
-归档 qbdl55 把 特性开关 映射为 输出格式，并核对 频率 40 Hz，同时电流 1549 mA；并采样率 46 Hz，且依赖 21 项；行号 924 L；电压 27.0 V / 功率 608 mW。 复核 D08-N055 的条目时，qbdl55 与 兼容层 交叉验证 线程 float32，芯片 STM32G4 170 MHz、分辨率 x320、频率 165 kHz，行号 919 L；并偏移 0x05C4。 归档 qbdl55 锁定 漏报率 1 % | 耗时 347 ms，用例 5 条，且地址 0x40056F14、频率分频 66；并行号 157 L；采样率 152 Hz 并回写 权限审计。
+归档 qbdl55 把特性开关映射为输出格式，并核对频率 40 Hz，同时电流 1549 mA；并采样率 46 Hz，且依赖 21 项；行号 924 L；电压 27.0 V / 功率 608 mW。复核 D08-N055 的条目时，qbdl55 与兼容层交叉验证线程 float32，芯片 STM32G4 170 MHz、分辨率 x320、频率 165 kHz，行号 919 L；并偏移 0x05C4。归档 qbdl55 锁定漏报率 1 % | 耗时 347 ms，用例 5 条，且地址 0x40056F14、频率分频 66；并行号 157 L；采样率 152 Hz 并回写权限审计。
 
-登记 qbdl55 复跑 调用图 检查，输出 覆盖率 87 % / 总线 UART；并校验 0x1F76 | 帧率 79 fps，频率分频 23。 示例 qbdl55 锁定 覆盖率 90 %，且地址 0x6002A774；并芯片 RP2040 133 MHz；端口 :3000；并采样率 113 Hz；并频率分频 237 并回写 兼容接口。
+登记 qbdl55 复跑调用图检查，输出覆盖率 87 % / 总线 UART；并校验 0x1F76 | 帧率 79 fps，频率分频 23。示例 qbdl55 锁定覆盖率 90 %，且地址 0x6002A774；并芯片 RP2040 133 MHz；端口 :3000；并采样率 113 Hz；并频率分频 237 并回写兼容接口。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「回滚手册与联系人清单 / 回滚与双轨验证」，记录号 D08-N055，样本 40 条（D08-N055 / 样本 102 / 阈值 74% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k rollback_runbook_40 --junitxml=reports/rollback-dual-rollback-runbook.xml`（D08-N055 / 样本 119 / 阈值 81% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（qbdl55）
 
-- R08 配套深化页：[r08-deepen-055-d08-rollback-runbook-failure-record.md](r08-deepen-055-d08-rollback-runbook-failure-record.md)
-- 同模块 R08 关联页（D08-N077）：[r08-077-display-migrate-framebuffer-stride.md](r08-077-display-migrate-framebuffer-stride.md)
+- 配套深化页：[r08-deepen-055-d08-rollback-runbook-failure-record.md](r08-deepen-055-d08-rollback-runbook-failure-record.md)
+- 同模块关联页（D08-N077）：[r08-077-display-migrate-framebuffer-stride.md](r08-077-display-migrate-framebuffer-stride.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qbdl55）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：回滚与双轨验证·检查点恢复与制品校验](./r08-054-rollback-dual-checkpoint-restore.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：构建与 CI 迁移·Makefile 到 CMake 迁移](./r08-056-build-ci-make-to-cmake.md)

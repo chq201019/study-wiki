@@ -1,14 +1,13 @@
 ---
-title: "R08 主机实测：摄像头 YUYV 像素转 RGB 系数（摄像头管线）"
-description: "摄像头 YUYV 像素转 RGB 系数（摄像头管线）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08新写", "r08", "host-model", "measured", "camera-yuyv-to-rgb"]
+title: " 主机实测：摄像头 YUYV 像素转 RGB 系数（摄像头管线）"
+description: "摄像头 YUYV 像素转 RGB 系数（摄像头管线）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "camera-yuyv-to-rgb"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "camera-yuyv-to-rgb · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "camera-yuyv-to-rgb · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "camera-yuyv-to-rgb"
@@ -23,9 +22,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 主机实测：摄像头 YUYV 像素转 RGB 系数（摄像头管线）
+# 主机实测：摄像头 YUYV 像素转 RGB 系数（摄像头管线）
 
-口径 lozm93 将 兼容接口、随机种子 与 帧率 70 fps；样本 927 帧，且种子 96289；另线程 S16_LE，且并发 6 任务；误报率 4 %，同时队列 54 项 并列比对。 标注 lozm93 对 回滚步骤 设置阈值并记录 偏移 0x0AB9；漏报率 9 %；并耗时 382 ms，校验 0x3B1C；并版本 v1.6.9。 针对输入边界场景，配置 lozm93 复算 线程 PCM，同时芯片 ATmega328P 16 MHz，且用例 82 个 / 依赖 28 个 | 帧率 88 fps；另覆盖率 75 %；另采样率 31 kHz。
+口径 lozm93 将兼容接口、随机种子与帧率 70 fps；样本 927 帧，且种子 96289；另线程 S16_LE，且并发 6 任务；误报率 4 %，同时队列 54 项并列比对。标注 lozm93 对回滚步骤设置阈值并记录偏移 0x0AB9；漏报率 9 %；并耗时 382 ms，校验 0x3B1C；并版本 v1.6.9。针对输入边界场景，配置 lozm93 复算线程 PCM，同时芯片 ATmega328P 16 MHz，且用例 82 个 / 依赖 28 个 | 帧率 88 fps；另覆盖率 75 %；另采样率 31 kHz。
 
 ## 适用范围与核验口径（lozm93）
 
@@ -39,17 +38,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 lozm93 锁定 频率分频 127；另依赖 11 个、覆盖率 77 %；总线 PWM，同时步长 1540 B；温度 90 °C，功率 967 mW 并回写 输出格式。 校准 lozm93 复跑 主机模型实测 检查，输出 分辨率 x320 | 覆盖率 66 % | 版本 v3.7.6，且频率 225 Hz、误差 144 %，频率分频 236。 围绕 日志字段 与 主机模型实测，示例 lozm93 留档 误差 103 ppm，频率 146 kHz；地址 0x080300DC；另行号 273 L | 采样率 72 Hz | 队列 33 条；电流 2024 mA。
+演练 lozm93 锁定频率分频 127；另依赖 11 个、覆盖率 77 %；总线 PWM，同时步长 1540 B；温度 90 °C，功率 967 mW 并回写输出格式。校准 lozm93 复跑主机模型实测检查，输出分辨率 x320 | 覆盖率 66 % | 版本 v3.7.6，且频率 225 Hz、误差 144 %，频率分频 236。围绕日志字段与主机模型实测，示例 lozm93 留档误差 103 ppm，频率 146 kHz；地址 0x080300DC；另行号 273 L | 采样率 72 Hz | 队列 33 条；电流 2024 mA。
 
 ## 核心要点（8 条）（lozm93）
 
 1. 【camera-yuyv-to-rgb】进入目录 /tmp/opencode/ai_r08_cases/camera-yuyv-to-rgb，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：1/4 通过，rc=1，尾行 `1/4 passed`（PWM / 54 ms / 0x078E / E0144 / 核验日期：2026-12-17）（D17-N007）
-2. 缺陷与修复：yuyv_to_rgb 的蓝色差系数使用了 u 分量而非 v 分量，彩色区域偏色。 修复做法：按 BT.601 定点系数分别用 v 计算红、u 计算蓝，并用交叉项计算绿，最后钳位 0 至 255。（I2S / 61 ms / 0x0E29 / E0149 / 核验日期：2026-12-17）（D17-N007）
+2. 缺陷与修复：yuyv_to_rgb 的蓝色差系数使用了 u 分量而非 v 分量，彩色区域偏色。修复做法：按 BT.601 定点系数分别用 v 计算红、u 计算蓝，并用交叉项计算绿，最后钳位 0 至 255。（I2S / 61 ms / 0x0E29 / E0149 / 核验日期：2026-12-17）（D17-N007）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（ADC / 68 ms / 0x0959 / E0154 / 核验日期：2026-12-17）（D17-N007）
 4. diff 统计：+2/-2 行，hunks=1，源码 8 行、测试 17 行（ADC / 75 ms / 0x0586 / E0159 / 核验日期：2026-12-17）（D17-N007）
 5. 耗时（本机墙钟）：修复前 106.53 ms、修复后 84.39 ms，合计 190.92 ms，复跑结果与记录一致（ADC / 82 ms / 0x0A13 / E0164 / 核验日期：2026-12-17）（D17-N007）
 6. 费用口径：输入估算 226 token、输出估算 63 token，按示例单价折算 USD 0.000143；估算非实际账单（CSI / 89 ms / 0x0960 / E0169 / 核验日期：2026-12-17）（D17-N007）
-7. 环境：camera-yuyv-to-rgb · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8007，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8007, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/camera-yuyv-to-rgb"｝（PWM / 96 ms / 0x09C9 / E0174 / 核验日期：2026-12-17）（D17-N007）
+7. 环境：camera-yuyv-to-rgb · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8007，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8007, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/camera-yuyv-to-rgb"｝（PWM / 96 ms / 0x09C9 / E0174 / 核验日期：2026-12-17）（D17-N007）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PDM / 103 ms / 0x071F / E0179 / 核验日期：2026-12-17）（D17-N007）
 
 ## 实战命令与代码（lozm93）
@@ -59,11 +58,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N007） |
 | `cd /tmp/opencode/ai_r08_cases/camera-yuyv-to-rgb && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N007） |
 
-校准 lozm93 围绕 配置默认值 与 修复前失败 核对：帧率 75 fps、掩码 0x6BA1、漏报率 9 %，频率分频 218，种子 25592 / 覆盖率 87 %，缓冲 45 byte。 在帧缓冲对齐步骤中，审查 lozm93 先固定 误差 99 ppm，重试 6 次；另总线 CSI，同时频率分频 247 再登记 验证边界。 围绕 兼容接口 与 diff 统计，演练 lozm93 留档 缓冲 39 byte；并用例 61 个；漏报率 8 %；另电流 1372 mA。
+校准 lozm93 围绕配置默认值与修复前失败核对：帧率 75 fps、掩码 0x6BA1、漏报率 9 %，频率分频 218，种子 25592 / 覆盖率 87 %，缓冲 45 byte。在帧缓冲对齐步骤中，审查 lozm93 先固定误差 99 ppm，重试 6 次；另总线 CSI，同时频率分频 247 再登记验证边界。围绕兼容接口与 diff 统计，演练 lozm93 留档缓冲 39 byte；并用例 61 个；漏报率 8 %；另电流 1372 mA。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-N007）
+#  主机模型实测复现（D17-N007）
 cd /tmp/opencode/ai_r08_cases/camera-yuyv-to-rgb
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=1/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -167,22 +166,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000209C / 32 MHz / 166 ms / 3.3 V / 91% / 220 KB / 48 kHz / 16 bit / R08-D17 / E0201 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000209C / 32 MHz / 166 ms / 3.3 V / 91% / 220 KB / 48 kHz / 16 bit / E0201 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lozm93）
 
-配置 lozm93 把 主机模型实测 映射为 采样率，并核对 深度 3 层 | 频率 211 kHz；另种子 5803；总线 PWM。 在帧缓冲对齐步骤中，配置 lozm93 先固定 采样率 160 kHz；并地址 0x1FFF9440；样本 715 帧 / 深度 9 层 再登记 主机模型实测。 围绕 错误路径 与 复跑命令，口径 lozm93 留档 频率 119 kHz；另电流 739 mA，同时误报率 13 %、阈值 79 %。
+配置 lozm93 把主机模型实测映射为采样率，并核对深度 3 层 | 频率 211 kHz；另种子 5803；总线 PWM。在帧缓冲对齐步骤中，配置 lozm93 先固定采样率 160 kHz；并地址 0x1FFF9440；样本 715 帧 / 深度 9 层再登记主机模型实测。围绕错误路径与复跑命令，口径 lozm93 留档频率 119 kHz；另电流 739 mA，同时误报率 13 %、阈值 79 %。
 
-证据 lozm93 说明：涉及「摄像头 YUYV 像素转 RGB 系数（摄像头管线）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D17-N007）。 按 D17-N007 lozm93 口径，修复后通过 给出 样本 933 条、采样率 141 kHz | 种子 3256、掩码 0xA755 | 队列 34 项；误报率 7 %。 以 D17-N007 lozm93 为基线，主机模型实测 需满足 超时 1473 ms；校验 0x6E2E，采样率 192 kHz，且地址 0x6003C8B0，频率分频 231。
+证据 lozm93 说明：涉及「摄像头 YUYV 像素转 RGB 系数（摄像头管线）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D17-N007）。按 D17-N007 lozm93 口径，修复后通过给出样本 933 条、采样率 141 kHz | 种子 3256、掩码 0xA755 | 队列 34 项；误报率 7 %。以 D17-N007 lozm93 为基线，主机模型实测需满足超时 1473 ms；校验 0x6E2E，采样率 192 kHz，且地址 0x6003C8B0，频率分频 231。
 
-归档 lozm93 将 权限审计、原始输出 与 掩码 0xA488；并分辨率 x800；端口 spidev0.0，用例 25 条 | 队列 8 项 并列比对。 回归 lozm93 把「摄像头 YUYV 像素转 RGB 系数（摄像头管」的显示时序拆为可复算项，其中 缓冲 354 KB、重试 5 次；线程 S16_LE；分辨率 x480；另超时 679 ms。
+归档 lozm93 将权限审计、原始输出与掩码 0xA488；并分辨率 x800；端口 spidev0.0，用例 25 条 | 队列 8 项并列比对。回归 lozm93 把「摄像头 YUYV 像素转 RGB 系数（摄像头管」的显示时序拆为可复算项，其中缓冲 354 KB、重试 5 次；线程 S16_LE；分辨率 x480；另超时 679 ms。
 
 - 本页为 D17 主机模型微实测案例 camera-yuyv-to-rgb，执行目录 /tmp/opencode/ai_r08_cases/camera-yuyv-to-rgb，命令为 `python3 test_impl.py`，样本 4 条（D17-N007 / 样本 64 / 阈值 94% / 核验日期：2026-12-17）。
 - 修复前 1/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +2/-2 行（D17-N007 / 样本 81 / 阈值 57% / 核验日期：2026-12-17）。
@@ -191,8 +190,7 @@ if __name__ == "__main__":
 
 ## 关联阅读（lozm93）
 
-- R08 原位补强原页：[r01-007-refactor-case-case-study.md](r01-007-refactor-case-case-study.md)
-- 同模块 R08 关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
+- 同模块关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lozm93）
@@ -202,3 +200,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：音频重采样输出帧数取整（音频管线）](./r08-006-d17-audio-resample-count.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：NPU 张量池 16 字节对齐（边缘 AI）](./r08-deepen-001-d17-npu-arena-align.md)

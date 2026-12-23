@@ -1,18 +1,16 @@
 ---
-title: "MSP430F5529 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（MSP430F5529 USB 板 · R03-005）"
-description: "MSP430F5529 工具链命令速查表：I2C 时钟/上拉测量与波形捕获；适用 MSP430F5529 USB 板 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430F5529 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（MSP430F5529 USB 板）"
+description: "MSP430F5529 工具链命令速查表：I2C 时钟/上拉测量与波形捕获；适用 MSP430F5529 USB 板与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430f5529"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430f5529"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F5529 / MSP430F5529 USB 板 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430F5529 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（MSP430F5529 USB 板 · R03-005）
+# MSP430F5529 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（MSP430F5529 USB 板）
 
-> **适用型号/版本**：MSP430F5529（代表：MSP430F5529 USB 板）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：MSP430F5529（代表：MSP430F5529 USB 板）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 时钟/上拉测量与波形捕获） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2 | R03-005 焦点: P3.0 SCL / P3.1 SDA（UCB0 I2C，按 F5529 DS）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 时钟/上拉测量与波形捕获） | `mspdebug tilib 'prog firmware.elf'` | TI MSP430 GCC 14.2 | R03-005 焦点: P3.5/P3.4 或 P4 端口映射可选（按 DS/LaunchPad）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 时钟/上拉测量与波形捕获） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2 | R03-005 焦点: P3.0–P3.7（USCI_A0/B0 SPI/UART/I2C）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 时钟/上拉测量与波形捕获） | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | TI MSP430 GCC 14.2 | R03-005 焦点: I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 时钟/上拉测量与波形捕获） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | TI MSP430 GCC 14.2 | R03-005 焦点: SPI TFT（USCI_A0/B0 SPI，P3.0–P3.3）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 时钟/上拉测量与波形捕获） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2 | 焦点: P3.0 SCL / P3.1 SDA（UCB0 I2C，按 F5529 DS）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 时钟/上拉测量与波形捕获） | `mspdebug tilib 'prog firmware.elf'` | TI MSP430 GCC 14.2 | 焦点: P3.5/P3.4 或 P4 端口映射可选（按 DS/LaunchPad）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 时钟/上拉测量与波形捕获） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2 | 焦点: P3.0–P3.7（USCI_A0/B0 SPI/UART/I2C）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 时钟/上拉测量与波形捕获） | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | TI MSP430 GCC 14.2 | 焦点: I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 时钟/上拉测量与波形捕获） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | TI MSP430 GCC 14.2 | 焦点: SPI TFT（USCI_A0/B0 SPI，P3.0–P3.3）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-005 · MSP430F5529 · I2C 工具链 | 核验日期 2026-12-16
+#  · MSP430F5529 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
@@ -73,12 +71,12 @@ mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时）
-echo 'verify R03-005 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430F5529 USB 板 的「I2C 时钟/上拉测量与波形捕获」复核清单查验 msp430-size firmware.elf 与 mspdebug tilib 'erase'，防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430F5529 USB 板的「I2C 时钟/上拉测量与波形捕获」复核清单查验 msp430-size firmware.elf 与 mspdebug tilib 'erase'，防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-005 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 时钟/上拉测量与波形捕获」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（MSP430F5529 USB 板）：围绕「I2C 时钟/上拉测量与波形捕获」在 msp430-size firmware.elf 上搭建最小复验，记录 `mspdebug tilib 'prog firmware.elf'` 的输出，并查验 `UCB0CTLW1` 的读回值。
-- 任务 B：以 mspdebug tilib 'erase' 作交叉查验，对照 `UCB0I2CSA` 与 `串口调试（USCI_A0 P3.3/P3.4 接 USB 背板）` 查验波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 mspdebug tilib 'erase' 作交叉查验，对照 `UCB0I2CSA` 与 `串口调试（USCI_A0 P3.3/P3.4 接 USB 背板）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UCB0 I2C NACK（从机地址/上拉/引脚复用错）」边界场景，按本篇定位步骤排查并用 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F5529 USB 板｜SDK TI MSP430 GCC 14.2｜文档 MSP430F5529 Datasheet SLAS590｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 MSP430F5529 USB 板｜SDK TI MSP430 GCC 14.2｜文档 MSP430F5529 Datasheet SLAS590｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | MSP430F5529 | MSP430F5529 USB 板
+#  复核命令单 | MSP430F5529 | MSP430F5529 USB 板
 # 主题: I2C 时钟/上拉测量与波形捕获 | 总线: I2C | 焦点: msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'（外接 MSP-FET/eZ430 时）
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 串口调试（USCI_A0 P3.3/P3.4 接 USB 背板）；P3.5/P3.4 或 P4 端口映射可选（按 DS/LaunchPad） | msp430-size firmware.elf / mspdebug tilib 'erase' 复用与电平核对 | R03-005-P681 |
-| 寄存器与标志 | UCB0RXBUF / UCB0CTLW1 | 示例地址 0x61；按 MSP430F5529 Datasheet SLAS590 读回 | R03-005-R569 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T284 |
-| 错误注入与恢复 | PxSEL0/PxSEL1 未设为 USCI 功能导致无波形 | 轮询超时 29 ms；清标志后重试并记录波形 | R03-005-E996 |
-| 复核命令与证据 | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | MSP430F5529 USB 板；保留日志/抓包/寄存器读回 | R03-005-C301 |
+| 本页引脚组合 | 串口调试（USCI_A0 P3.3/P3.4 接 USB 背板）；P3.5/P3.4 或 P4 端口映射可选（按 DS/LaunchPad） | msp430-size firmware.elf / mspdebug tilib 'erase' 复用与电平核对 | |
+| 寄存器与标志 | UCB0RXBUF / UCB0CTLW1 | 示例地址 0x61；按 MSP430F5529 Datasheet SLAS590 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | PxSEL0/PxSEL1 未设为 USCI 功能导致无波形 | 轮询超时 29 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | MSP430F5529 USB 板；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板） → UCB0RXBUF → PxSEL0/PxSEL1 未设为 USCI 功能导致无波形 → `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-005-msp430f5529-i2c-6164；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x13 0xF6 0x30 0x99 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V030 |
-| V2 | `[S] 0x1F 0x82 0xCE 0xFF [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V479 |
-| V3 | `[S] 0x43 0xC6 0x5A 0x37 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V125 |
-| V4 | `[S] 0x68 0x1E 0x85 0x78 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V643 |
-| V5 | `[S] 0x41 0x35 0x4C 0xFC [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V460 |
-| V6 | `[S] 0x27 0xF9 0x1C 0xAB [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V613 |
-| V7 | `[S] 0x26 0xAD 0x10 0xD0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V043 |
-| V8 | `[S] 0x37 0xB9 0x5A 0xB5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V703 |
+| V1 | `[S] 0x13 0xF6 0x30 0x99 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x1F 0x82 0xCE 0xFF [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x43 0xC6 0x5A 0x37 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x68 0x1E 0x85 0x78 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x41 0x35 0x4C 0xFC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x27 0xF9 0x1C 0xAB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x26 0xAD 0x10 0xD0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x37 0xB9 0x5A 0xB5 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x61; SPEED=100000; BITRATE=125k; SAMPLE=79; TIMEOUT_MS=29
-echo 'R03-005 i2c msp430f5529 061663'
+echo ' i2c msp430f5529 061663'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-005 i2c msp430f5529 061663'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-msp430f5529-toolchain-006.md)
-- [上一轮同类速查表 R02](./r02-msp430f5529-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r03-msp430f5529-toolchain-006.md)
+- [上一轮同类速查表](./r02-msp430f5529-toolchain-005.md)
+
+---
+
+**上一篇**：[MSP430F5529 工具链命令速查表：I2C SDK 初始化与设备探测命令（MSP430F5](./r03-msp430f5529-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F5529 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（MSP-EXP4](./r03-msp430f5529-toolchain-006.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：上下文分层与预算——评审关口与验收证据"
-description: "深化·评审关口：接口迁移任务书 · 上下文分层与预算：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "migration-task", "context-layers", "deepen"]
+title: "深化·上下文与提示工程：上下文分层与预算——评审关口与验收证据"
+description: "深化·评审关口：接口迁移任务书 · 上下文分层与预算：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "migration-task", "context-layers"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-007-migration-task-context-layers.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：上下文分层与预算——评审关口与验收证据
+# 深化·上下文与提示工程：上下文分层与预算——评审关口与验收证据
 
-针对错误路径场景，溯源 okup67 复算 队列 33 条，采样率 130 kHz、分辨率 x240 | 温度 87 °C，同时种子 77443。 溯源 okup67 围绕 资源释放路径 与 few-shot 反例 核对：温度 72 °C，缓冲 8 byte；并偏移 0x00D1，耗时 372 ms。 针对「深化·评审关口：接口迁移任务书 · 上下文分层与预算」复核 依赖版本：配置 okup67 给出 阈值 61 %，重试 8 次；样本 893 帧、总线 CSI | 采样率 132 Hz、队列 3 条，线程 int8。
+针对错误路径场景，溯源 okup67 复算队列 33 条，采样率 130 kHz、分辨率 x240 | 温度 87 °C，同时种子 77443。溯源 okup67 围绕资源释放路径与 few-shot 反例核对：温度 72 °C，缓冲 8 byte；并偏移 0x00D1，耗时 372 ms。针对「深化·评审关口：接口迁移任务书 · 上下文分层与预算」复核依赖版本：配置 okup67 给出阈值 61 %，重试 8 次；样本 893 帧、总线 CSI | 采样率 132 Hz、队列 3 条，线程 int8。
 
 ## 适用范围与核验口径（okup67）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 权限范围 与 输出字段，固化 okup67 留档 覆盖率 92 %；并版本 v9.2.9；掩码 0x80E8 | 缓冲 439 byte。 口径 okup67 复跑 输出字段 检查，输出 总线 CAN；功率 1408 mW，样本 200 条、漏报率 6 %；并依赖 1 个 | 电压 29.1 V。 抽查 okup67 在显示时序审查中记录 地址 0x20021E40；并种子 73915，分辨率 x240 | 并发 16 任务、覆盖率 79 %；并电流 2065 mA。
+围绕权限范围与输出字段，固化 okup67 留档覆盖率 92 %；并版本 v9.2.9；掩码 0x80E8 | 缓冲 439 byte。口径 okup67 复跑输出字段检查，输出总线 CAN；功率 1408 mW，样本 200 条、漏报率 6 %；并依赖 1 个 | 电压 29.1 V。抽查 okup67 在显示时序审查中记录地址 0x20021E40；并种子 73915，分辨率 x240 | 并发 16 任务、覆盖率 79 %；并电流 2065 mA。
 
 ## 核心要点（8 条）（okup67）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·评审关口：接口迁移任务书 · 上下文分层与预算】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D007）（CAN / 71 ms / 0x0A14 / E0149 / 核验日期：2026-12-17）（D02-D007）
 8. 【深化·评审关口：接口迁移任务书 · 上下文分层与预算】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D007）（CAN / 78 ms / 0x01C6 / E0154 / 核验日期：2026-12-17）（D02-D007）
 9. 【深化·评审关口：接口迁移任务书 · 上下文分层与预算】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D007）（PDM / 85 ms / 0x0F27 / E0159 / 核验日期：2026-12-17）（D02-D007）
-10. 【深化·评审关口：接口迁移任务书 · 上下文分层与预算】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D007）（SPI / 92 ms / 0x0112 / E0164 / 核验日期：2026-12-17）（D02-D007）
+10. 【深化·评审关口：接口迁移任务书 · 上下文分层与预算】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D007）（SPI / 92 ms / 0x0112 / E0164 / 核验日期：2026-12-17）（D02-D007）
 
 ## 实战命令与代码（okup67）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D007） |
 | `promptfoo eval -c eval_migration-task-context-layers-review.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D007） |
 
-校准 okup67 在权限范围审查中记录 采样率 150 Hz，样本 724 组，同时温度 59 °C，并发 6 线程。 以 D02-D007 okup67 为基线，证据路径 需满足 地址 0x1FFFF8AC；掩码 0x2411 | 种子 56350 / 行号 954 L；依赖 35 个；队列 37 条。 针对「深化·评审关口：接口迁移任务书 · 上下文分层与预算」复核 错误路径：落地 okup67 给出 掩码 0x07B5 | 版本 v5.3.0；地址 0x08037878；并发 25 通道；频率 80 MHz，帧率 61 fps，同时采样率 107 Hz。
+校准 okup67 在权限范围审查中记录采样率 150 Hz，样本 724 组，同时温度 59 °C，并发 6 线程。以 D02-D007 okup67 为基线，证据路径需满足地址 0x1FFFF8AC；掩码 0x2411 | 种子 56350 / 行号 954 L；依赖 35 个；队列 37 条。针对「深化·评审关口：接口迁移任务书 · 上下文分层与预算」复核错误路径：落地 okup67 给出掩码 0x07B5 | 版本 v5.3.0；地址 0x08037878；并发 25 通道；频率 80 MHz，帧率 61 fps，同时采样率 107 Hz。
 
 ```markdown
-# R08 任务书：深化·评审关口：接口迁移任务书 · 上下文分层与预算（D02-D007）
+#  任务书：深化·评审关口：接口迁移任务书 · 上下文分层与预算（D02-D007）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·评审关口：接口迁移任务书 · 上下文分层与预算 生成可验收补丁并保存原始输出
 [约束] 只修改 src/migration_task_context_layers_review.py 与 tests/test_migration_task_context_layers_review.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B089 / 104 MHz / 147 ms / 3.4 V / 66% / 201 KB / 48 kHz / 16 bit / R08-D02 / E01086 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B089 / 104 MHz / 147 ms / 3.4 V / 66% / 201 KB / 48 kHz / 16 bit / E01086 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（okup67）
 
-复算 okup67 对「深化·评审关口：接口迁移任务书 · 上下文分层与预算」做 依赖版本 抽检：采样率 64 kHz，同时地址 0x60010B78；并误报率 10 %；并依赖 32 项，端口 :8080；并芯片 nRF52840 64 MHz；另深度 4 级。 复核 D02-D007 的条目时，okup67 与 模板版本 交叉验证 地址 0x08036C94；并采样率 147 kHz，队列 59 项；耗时 417 ms | 偏移 0x0057。 记录 okup67 将 并发共享状态、JSON Schema 与 版本 v6.9.6，种子 17677；另分辨率 x240，漏报率 3 % 并列比对。
+复算 okup67 对「深化·评审关口：接口迁移任务书 · 上下文分层与预算」做依赖版本抽检：采样率 64 kHz，同时地址 0x60010B78；并误报率 10 %；并依赖 32 项，端口 :8080；并芯片 nRF52840 64 MHz；另深度 4 级。复核 D02-D007 的条目时，okup67 与模板版本交叉验证地址 0x08036C94；并采样率 147 kHz，队列 59 项；耗时 417 ms | 偏移 0x0057。记录 okup67 将并发共享状态、JSON Schema 与版本 v6.9.6，种子 17677；另分辨率 x240，漏报率 3 % 并列比对。
 
-配置 okup67 复跑 验收命令 检查，输出 功率 733 mW | 用例 88 个，耗时 603 ms，深度 9 层；地址 0x40007AD8；并缓冲 374 byte；并芯片 ATmega328P 16 MHz。 对照 okup67 将 张量量化、注入隔离 与 样本 817 组 | 温度 52 °C；线程 float32，且队列 21 条，同时重试 9 次 并列比对。 跟踪 okup67 把 注入隔离 映射为 张量量化，并核对 超时 315 ms，缓冲 20 byte、并发 12 通道；另频率分频 248；地址 0x5003D2C8。
+配置 okup67 复跑验收命令检查，输出功率 733 mW | 用例 88 个，耗时 603 ms，深度 9 层；地址 0x40007AD8；并缓冲 374 byte；并芯片 ATmega328P 16 MHz。对照 okup67 将张量量化、注入隔离与样本 817 组 | 温度 52 °C；线程 float32，且队列 21 条，同时重试 9 次并列比对。跟踪 okup67 把注入隔离映射为张量量化，并核对超时 315 ms，缓冲 20 byte、并发 12 通道；另频率分频 248；地址 0x5003D2C8。
 
-溯源 okup67 在采样率审查中记录 误报率 19 %，帧率 63 fps；用例 9 个，且偏移 0x0307，漏报率 6 %。 证据 okup67 说明：涉及「深化·评审关口：接口迁移任务书 · 上下文分层与预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D007）。
+溯源 okup67 在采样率审查中记录误报率 19 %，帧率 63 fps；用例 9 个，且偏移 0x0307，漏报率 6 %。证据 okup67 说明：涉及「深化·评审关口：接口迁移任务书 · 上下文分层与预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D007）。
 
 - 主题「深化·评审关口：接口迁移任务书 · 上下文分层与预算」属于上下文与提示工程模块，记录号 D02-D007，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 8 条（D02-D007 / 样本 39 / 阈值 80% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「评审关口」角度复查基础主题「接口迁移任务书 · 上下文分层与预算」与证据链，样本 196 条（D02-D007 / 样本 56 / 阈值 87% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（okup67）
 
-- R08 基础页：[r08-007-migration-task-context-layers.md](r08-007-migration-task-context-layers.md)
-- 同模块 R08 关联页（D02-N013）：[r08-013-media-driver-task-few-shot.md](r08-013-media-driver-task-few-shot.md)
+- 基础页：[r08-007-migration-task-context-layers.md](r08-007-migration-task-context-layers.md)
+- 同模块关联页（D02-N013）：[r08-013-media-driver-task-few-shot.md](r08-013-media-driver-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（okup67）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：任务书五件套——跨平台核验与验收证据](./r08-deepen-006-migration-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：Few-shot 与反例——回滚演练与验收证据](./r08-deepen-008-migration-task-few-shot.md)

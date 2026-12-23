@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 外设/寄存器速查表：UART 控制寄存器与使能位配置（Raspberry Pi CM4 · R03-015）"
-description: "树莓派 3/4/5/Zero 外设/寄存器速查表：UART 控制寄存器与使能位配置；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 外设/寄存器速查表：UART 控制寄存器与使能位配置（Raspberry Pi CM4）"
+description: "树莓派 3/4/5/Zero 外设/寄存器速查表：UART 控制寄存器与使能位配置；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/rpi"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "rpi"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi CM4 / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 外设/寄存器速查表：UART 控制寄存器与使能位配置（Raspberry Pi CM4 · R03-015）
+# 树莓派 3/4/5/Zero 外设/寄存器速查表：UART 控制寄存器与使能位配置（Raspberry Pi CM4）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-015
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **UART 控制器与寄存器总览**：Pi 4/5 另有 UART2–5 可映射；本表聚焦「UART 控制寄存器与使能位设定」，寄存器/位域名称以 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 与 SDK 头文件为准，重点复核复位值、访问宽度与保留位。
 3. **UART 控制寄存器与使能位设置｜控制与命令寄存器**：DT aliases/serial、RS485 属性；实板测试重点 serial_core 的启停位、模式位与时钟使能；TX/RX 交叉并共地。
 4. **UART 控制寄存器与使能位设定｜状态与错误标志**：serial_core、tty/serial；蓝牙占用 PL011 导致 mini UART 时钟不稳定；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
-5. **UART 控制寄存器与使能位设定｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；UART0 默认可能被蓝牙/console 占用，需在 config.txt 关闭 console 或启用 mini UART 并复核 /dev/ttyAMA0 与 /dev/ttyS0 相应关系；物理 15：GPIO22 与 物理 16：GPIO23 的复用编号要在初始化前锁定。
+5. **UART 控制寄存器与使能位设定｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；UART0 默认可能被蓝牙/console 占用，需在 config.txt 关闭 console 或启用 mini UART 并复核 /dev/ttyAMA0 与 /dev/ttyS0 相应关系；物理 15：GPIO22 与物理 16：GPIO23 的复用编号要在初始化前锁定。
 6. **UART 控制寄存器与使能位设定｜中断/DMA/过滤器设定**：termios、DT aliases/serial 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ioctl(TIOCSRS485) 与 minicom/picocom 配合运用时注意缓冲生命周期与错误回调。
 7. **UART 控制寄存器与使能位设置｜四类总线寄存器交叉查验**：同页还需查验 I2C：DT i2c 节点；SPI：spidev_test；CAN：SocketCAN can_raw；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **UART 控制寄存器与使能位设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 serial_core 与 termios 核实写入生效。
@@ -56,16 +54,16 @@ sources:
 
 | 寄存器/接口 | 用途/关键位域 | 本表焦点 | 配置顺序与易错边界 |
 | --- | --- | --- | --- |
-| DT aliases/serial | 控制/使能寄存器（UART 控制寄存器与使能位配置） | TX/RX 交叉并共地 | 先时钟/复位再配置；查 RS485 属性 与 蓝牙占用 PL011 导致 mini UART 时钟不稳定 |
+| DT aliases/serial | 控制/使能寄存器（UART 控制寄存器与使能位配置） | TX/RX 交叉并共地 | 先时钟/复位再配置；查 RS485 属性与蓝牙占用 PL011 导致 mini UART 时钟不稳定 |
 | RS485 属性 | 状态/错误标志（UART 控制寄存器与使能位配置） | UART0 默认可能被蓝牙/console 占用，需在 config.txt 关闭 console 或启用 mini UART 并核对 /dev/ttyAMA0 与 /dev/ttyS0 对应关系 | 先时钟/复位再配置；查 serial_core 与 /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） |
-| serial_core | 数据/FIFO 寄存器（UART 控制寄存器与使能位配置） | TX/RX 交叉并共地 | 先时钟/复位再配置；查 tty/serial 与 串口乱码（波特率/时钟源或 TX/RX 接反/未共地） |
+| serial_core | 数据/FIFO 寄存器（UART 控制寄存器与使能位配置） | TX/RX 交叉并共地 | 先时钟/复位再配置；查 tty/serial 与串口乱码（波特率/时钟源或 TX/RX 接反/未共地） |
 | tty/serial | 时钟/引脚复用配置（UART 控制寄存器与使能位配置） | UART0 默认可能被蓝牙/console 占用，需在 config.txt 关闭 console 或启用 mini UART 并核对 /dev/ttyAMA0 与 /dev/ttyS0 对应关系 | 先时钟/复位再配置；查 termios 与 Permission denied（未加入 dialout 组） |
-| termios | 中断/DMA/过滤器（UART 控制寄存器与使能位配置） | TX/RX 交叉并共地 | 先时钟/复位再配置；查 DT aliases/serial 与 蓝牙占用 PL011 导致 mini UART 时钟不稳定 |
+| termios | 中断/DMA/过滤器（UART 控制寄存器与使能位配置） | TX/RX 交叉并共地 | 先时钟/复位再配置；查 DT aliases/serial 与蓝牙占用 PL011 导致 mini UART 时钟不稳定 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-015 · 树莓派 3/4/5/Zero · UART · Raspberry Pi CM4
+#  · 树莓派 3/4/5/Zero · UART · Raspberry Pi CM4
 # 主题: UART 控制寄存器与使能位配置
 stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb
 minicom -D /dev/ttyS0 -b 115200
@@ -74,73 +72,73 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-015'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-围绕 树莓派 3/4/5/Zero 的「UART 控制寄存器与使能位设定」，先在实板或仿真中测试 serial_core，再对照 termios 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-015 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕树莓派 3/4/5/Zero 的「UART 控制寄存器与使能位设定」，先在实板或仿真中测试 serial_core，再对照 termios 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - 蓝牙占用 PL011 导致 mini UART 时钟不稳定。
 - /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用）。
 - 串口乱码（波特率/时钟源或 TX/RX 接反/未共地）。
-- 复现边界：R03-015 的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「UART 控制寄存器与使能位设置」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-015）
+## 总线实作任务单
 
 - 任务 A（Raspberry Pi CM4）：围绕「UART 控制寄存器与使能位设置」在 serial_core 上搭建最小复验，记录 `gpiomon -c gpiochip0 17` 的输出，并复核 `serial_core` 的读回值。
-- 任务 B：以 termios 作交叉排查，对照 `tty/serial` 与 `物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）` 排查波形、电平与状态标志，记录 R03-015 实测数据。
+- 任务 B：以 termios 作交叉排查，对照 `tty/serial` 与 `物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「串口乱码（波特率/时钟源或 TX/RX 接反/未共地）」边界场景，按本篇定位步骤排查并用 `pinctrl get 12（Pi 5/Bookworm raspi-utils）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-015｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-015 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
 # 主题: UART 控制寄存器与使能位配置 | 总线: UART | 焦点: serial_core
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-015 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）；物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） | serial_core / termios 复用与电平核对 | R03-015-P296 |
-| 寄存器与标志 | RS485 属性 / tty/serial | 示例地址 0x35；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R03-015-R322 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-015-T915 |
-| 错误注入与恢复 | /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） | 轮询超时 6 ms；清标志后重试并记录波形 | R03-015-E159 |
-| 复核命令与证据 | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi CM4；保留日志/抓包/寄存器读回 | R03-015-C251 |
+| 本页引脚组合 | 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）；物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） | serial_core / termios 复用与电平核对 | |
+| 寄存器与标志 | RS485 属性 / tty/serial | 示例地址 0x35；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） | 轮询超时 6 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi CM4；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用） → RS485 属性 → /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） → `pinctrl get 12（Pi 5/Bookworm raspi-utils）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-015-rpi-uart-1782；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x7F 0x6D 0xD8 0xF9 41` | UART 回显/帧解析比对 | R03-015-V341 |
-| V2 | `3F 0D 0A 0x9A 0x2C 0x24 0x96 41` | UART 回显/帧解析比对 | R03-015-V364 |
-| V3 | `3F 0D 0A 0xC9 0xC8 0xC6 0xF3 41` | UART 回显/帧解析比对 | R03-015-V086 |
-| V4 | `3F 0D 0A 0xEE 0x4D 0xC5 0x85 41` | UART 回显/帧解析比对 | R03-015-V428 |
-| V5 | `3F 0D 0A 0xA0 0xFC 0x82 0x23 41` | UART 回显/帧解析比对 | R03-015-V997 |
-| V6 | `3F 0D 0A 0xB2 0x36 0x91 0xC6 41` | UART 回显/帧解析比对 | R03-015-V398 |
-| V7 | `3F 0D 0A 0xBE 0x14 0x27 0x24 41` | UART 回显/帧解析比对 | R03-015-V134 |
-| V8 | `3F 0D 0A 0x59 0xB4 0x88 0x11 41` | UART 回显/帧解析比对 | R03-015-V009 |
+| V1 | `3F 0D 0A 0x7F 0x6D 0xD8 0xF9 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x9A 0x2C 0x24 0x96 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xC9 0xC8 0xC6 0xF3 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xEE 0x4D 0xC5 0x85 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xA0 0xFC 0x82 0x23 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xB2 0x36 0x91 0xC6 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xBE 0x14 0x27 0x24 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x59 0xB4 0x88 0x11 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-015 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x35; SPEED=100000; BITRATE=375k; SAMPLE=84; TIMEOUT_MS=6
-echo 'R03-015 uart rpi 254540'
+echo ' uart rpi 254540'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-015 uart rpi 254540'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-016（同系列同表型）](./r03-rpi-periph-016.md)
-- [上一轮同类速查表 R02](./r02-rpi-periph-015.md)
+- [相关速查表：（同系列同表型）](./r03-rpi-periph-016.md)
+- [上一轮同类速查表](./r02-rpi-periph-015.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：SPI 四线 QSPI 控制与地址模式（Ras](./r03-rpi-periph-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：UART 波特率寄存器与误差计算（Raspbe](./r03-rpi-periph-016.md)

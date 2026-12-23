@@ -1,15 +1,13 @@
 ---
-title: "STM32L4/L4+ 模块接线速查表：I2C OLED SSD1306（STM32L432KC · R01-005）"
-description: "STM32L4/L4+ 模块接线速查表：I2C OLED SSD1306；适用 STM32L432KC 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L4/L4+ 模块接线速查表：I2C OLED SSD1306（STM32L432KC）"
+description: "STM32L4/L4+ 模块接线速查表：I2C OLED SSD1306；适用 STM32L432KC 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L432KC / STM32CubeL4 v1.18.1 / HAL v1.18.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L4/L4+ 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 模块接线速查表：I2C OLED SSD1306（STM32L432KC · R01-005）
+# STM32L4/L4+ 模块接线速查表：I2C OLED SSD1306（STM32L432KC）
 
-> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L432KC）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L432KC）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **I2C OLED SSD1306**：推荐接线 VCC→3V3，GND→GND，SDA→PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR），SCL→PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR）；电气要求：3.3V；4.7kΩ 上拉；地址 0x3C/0x3D；施工提示：HAL I2C 需要 pull-up；长线降速；用 HAL_I2C_IsDeviceReady 探测。
 2. **HX711 称重** 接线：VCC→3.3/5V，GND→GND，DT→GPIO，SCK→GPIO；电平/上拉/供电约束：逻辑电平按模块供电；AVDD 噪声敏感；注意：用定时器/延时控制 SCK；去噪/校准；与电机电源隔离；上电前用万用表核对 VCC-GND 不短路。
 3. **DHT22/DHT11** — VCC→3V3/5V，GND→GND，DATA→GPIO + 4.7kΩ 上拉；边界条件：5V 供电输出 5V 需分压到 3.3V；3.3V 供电更安全；易错点：读间隔 ≥2s（DHT22）/1s（DHT11）；微秒级时序需关中断或定时器；首次接线先只接电源与地，确认无发热再接入信号线。
-4. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+4. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 5. **旋转编码器/按键** 接线：A/B/按键→GPIO + 上拉，公共端→GND；电平/上拉/供电约束：机械抖动需硬件 RC 或软件消抖；3.3V 上拉；注意：EXTI 边沿+消抖；编码器正交解码可用 TIM encoder 模式；上电前用万用表核对 VCC-GND 不短路。
 6. **ESP8266/ESP-01 Wi-Fi（AT）** — VCC→3.3V（≥300mA），GND→GND，TX→RX，RX→TX，EN→3.3V；边界条件：3.3V 供电且电流大，不能接 5V；AT 串口 3.3V TTL；易错点：启动电流大需 470uF；AT 固件波特率 115200；透传/协议限制；首次接线先只接电源与地，确认无发热再接入信号线。
 7. **MAX485 RS485**：推荐接线 VCC→5V/3.3V（按型号），GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电气要求：MAX485 5V 逻辑，STM32 3.3V 需电平转换或 MAX3485；差分 A/B 双绞线；施工提示：DE/RE 切换时序；120Ω 终端；总线偏置/共地。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-l4-wiring-004](./r01-stm32-l4-wiring-004.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 模块接线速查表：GPS NEO-6M（Nucleo-L476RG · R](./r01-stm32-l4-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L5 API 对照速查表：DMA 配置（STM32L552ZET6](./r01-stm32-l5-api-001.md)

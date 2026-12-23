@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：并发竞态——R06 失败案例、复现验证与清单"
-description: "并发竞态：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "concurrency", "deepen"]
+title: "深化：AI 辅助代码审查：并发竞态—— 失败案例、复现验证与清单"
+description: "并发竞态：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "concurrency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-005-concurrency-race.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：并发竞态——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：并发竞态—— 失败案例、复现验证与清单
 
-跟踪 nufd95：步长 22 KB；超时 256 ms；电流 179 mA；温度 92 °C；时钟 218 MHz。 验收 nufd95：温度 88 °C；掩码 0x0CDE；校验 0x4D82；频率 204 kHz；功率 504 mW；电流 107 mA；主题 并发竞态。 样例 nufd95：电流 398 mA；超时 127 ms；偏移 0x2F67；频率 250 kHz。
+跟踪 nufd95：步长 22 KB；超时 256 ms；电流 179 mA；温度 92 °C；时钟 218 MHz。验收 nufd95：温度 88 °C；掩码 0x0CDE；校验 0x4D82；频率 204 kHz；功率 504 mW；电流 107 mA；主题并发竞态。样例 nufd95：电流 398 mA；超时 127 ms；偏移 0x2F67；频率 250 kHz。
 
 ## 适用范围与核验口径（kscbak）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 nufd95：样本 37 条，超时 49 ms，时钟 162 MHz，掩码 0x203A，频率 524 kHz。 跟踪 nufd95：超时 131 ms，校验 0x29CF，样本 95 份，电流 539 mA。 口径 nufd95：温度 22 °C；偏移 0xBDBD；重试 8 轮；样本 73 条；时钟 58 MHz；电压 2.7 V。
+口径 nufd95：样本 37 条，超时 49 ms，时钟 162 MHz，掩码 0x203A，频率 524 kHz。跟踪 nufd95：超时 131 ms，校验 0x29CF，样本 95 份，电流 539 mA。口径 nufd95：温度 22 °C；偏移 0xBDBD；重试 8 轮；样本 73 条；时钟 58 MHz；电压 2.7 V。
 
 ## 核心要点（8 条）（kscbak）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-005） |
 | `git diff --unified=0 -- src/ \| head -127` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-005） |
 
-样例 nufd95：电压 3.1 V，电流 339 mA，接口 UART，阈值 67 %，频率 51 kHz。 口径 nufd95：重试 6 轮；校验 0x29CF；电流 777 mA；频率 163 kHz；偏移 0xAD00。 归档 nufd95：偏移 0x8102，频率 725 kHz，接口 SPI，温度 87 °C，时钟 61 MHz，重试 2 轮。
+样例 nufd95：电压 3.1 V，电流 339 mA，接口 UART，阈值 67 %，频率 51 kHz。口径 nufd95：重试 6 轮；校验 0x29CF；电流 777 mA；频率 163 kHz；偏移 0xAD00。归档 nufd95：偏移 0x8102，频率 725 kHz，接口 SPI，温度 87 °C，时钟 61 MHz，重试 2 轮。
 
 ```python
 # 主题：并发竞态（D07-deepen-005）
@@ -141,27 +139,31 @@ def test_review_concurrency_race(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080C2 / 80 MHz / 204 ms / 3.1 V / 71% / 258 KB / R06-D07 / E0776 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080C2 / 80 MHz / 204 ms / 3.1 V / 71% / 258 KB / E0776 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kscbak）
 
-验收 nufd95：偏移 0x8102；重试 2 次；频率 535 kHz；步长 27 B；总线 CAN。 复核 nufd95：掩码 0xA43A；偏移 0xBDBD；阈值 77 %；频率 408 kHz；重试 2 次。 归档 nufd95：电压 1.8 V；阈值 62 %；偏移 0x2F67；步长 26 B；命令 git diff --unified=0。
+验收 nufd95：偏移 0x8102；重试 2 次；频率 535 kHz；步长 27 B；总线 CAN。复核 nufd95：掩码 0xA43A；偏移 0xBDBD；阈值 77 %；频率 408 kHz；重试 2 次。归档 nufd95：电压 1.8 V；阈值 62 %；偏移 0x2F67；步长 26 B；命令 git diff --unified=0。
 
-示例 nufd95：超时 208 ms；校验 0x29CF；频率 297 kHz；步长 52 KB；总线 I2C。 复核 nufd95：校验 0xD8A2，接口 CAN，频率 533 kHz，样本 105 组。 示例 nufd95：超时 41 ms，时钟 236 MHz，重试 6 轮，功率 206 mW，电流 126 mA，样本 112 份。
+示例 nufd95：超时 208 ms；校验 0x29CF；频率 297 kHz；步长 52 KB；总线 I2C。复核 nufd95：校验 0xD8A2，接口 CAN，频率 533 kHz，样本 105 组。示例 nufd95：超时 41 ms，时钟 236 MHz，重试 6 轮，功率 206 mW，电流 126 mA，样本 112 份。
 
-配置 nufd95：电压 1.9 V、样本 86 组、超时 214 ms、总线 ADC、功率 371 mW。 复核 nufd95：超时 205 ms，功率 422 mW，掩码 0x0FFE，接口 GPIO，校验 0x2ACA，电压 2.7 V。 示例 nufd95：样本 105 条，频率 415 kHz，步长 25 KB，阈值 66 %。 对照 nufd95：电流 373 mA；重试 8 轮；掩码 0x0FFE；功率 897 mW。 基线 nufd95：样本 112 组；校验 0x29CF；时钟 37 MHz；总线 UART；温度 92 °C。
+配置 nufd95：电压 1.9 V、样本 86 组、超时 214 ms、总线 ADC、功率 371 mW。复核 nufd95：超时 205 ms，功率 422 mW，掩码 0x0FFE，接口 GPIO，校验 0x2ACA，电压 2.7 V。示例 nufd95：样本 105 条，频率 415 kHz，步长 25 KB，阈值 66 %。对照 nufd95：电流 373 mA；重试 8 轮；掩码 0x0FFE；功率 897 mW。基线 nufd95：样本 112 组；校验 0x29CF；时钟 37 MHz；总线 UART；温度 92 °C。
 
 ## 关联阅读（kscbak）
 
-- R06 基础页：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
-- 同模块 R06 关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
+- 基础页：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
+- 同模块关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kscbak）
 
-对照 nufd95：总线 CAN，掩码 0x0CDE，电流 304 mA，样本 31 组，偏移 0xAD00。 基线 nufd95：温度 86 °C，频率 790 kHz，功率 120 mW，总线 CAN，电流 523 mA。 样例 nufd95：掩码 0xA43A，阈值 68 %，步长 59 B，频率 507 kHz，时钟 171 MHz。 记录 nufd95：温度 47 °C；重试 2 次；时钟 204 MHz；电压 2.1 V；总线 GPIO。 提醒 nufd95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发竞态」记录不符以官方最新页面为准。 核对 nufd95：记录 D07-deepen-005 的主题为「并发竞态」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+对照 nufd95：总线 CAN，掩码 0x0CDE，电流 304 mA，样本 31 组，偏移 0xAD00。基线 nufd95：温度 86 °C，频率 790 kHz，功率 120 mW，总线 CAN，电流 523 mA。样例 nufd95：掩码 0xA43A，阈值 68 %，步长 59 B，频率 507 kHz，时钟 171 MHz。记录 nufd95：温度 47 °C；重试 2 次；时钟 204 MHz；电压 2.1 V；总线 GPIO。提醒 nufd95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发竞态」记录不符以官方最新页面为准。核对 nufd95：记录 D07-deepen-005 的主题为「并发竞态」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：权限与注入安全—— 失败案例、复现验证与清单](./r06-deepen-004-security-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：句柄与内存泄漏—— 失败案例、复现验证与清单](./r06-deepen-006-leak-handle.md)

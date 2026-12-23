@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：调试反模式修订"
-description: "调试反模式修订：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "debug"]
+description: "调试反模式修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "debug"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：调试反模式修订
 
-配置 xaku08：功率 699 mW、掩码 0xC115、总线 GPIO、电压 2.6 V、温度 92 °C。 示例 xaku08：样本 20 组；阈值 82 %；校验 0x849D；时钟 57 MHz；重试 8 次；电压 2.9 V；主题 调试反模式修订。 归档 xaku08：功率 66 mW、总线 I2C、掩码 0x2DF2、电流 693 mA。
+配置 xaku08：功率 699 mW、掩码 0xC115、总线 GPIO、电压 2.6 V、温度 92 °C。示例 xaku08：样本 20 组；阈值 82 %；校验 0x849D；时钟 57 MHz；重试 8 次；电压 2.9 V；主题调试反模式修订。归档 xaku08：功率 66 mW、总线 I2C、掩码 0x2DF2、电流 693 mA。
 
 ## 适用范围与核验口径（idbndt）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 xaku08：接口 DMA；掩码 0xC115；电流 242 mA；总线 CAN；偏移 0xFEE5。 样例 xaku08：校验 0xBDE2，阈值 71 %，超时 494 ms，电压 2.3 V。 验收 xaku08：接口 PWM，总线 I2C，温度 86 °C，频率 707 kHz，重试 6 轮，电压 1.9 V。
+基线 xaku08：接口 DMA；掩码 0xC115；电流 242 mA；总线 CAN；偏移 0xFEE5。样例 xaku08：校验 0xBDE2，阈值 71 %，超时 494 ms，电压 2.3 V。验收 xaku08：接口 PWM，总线 I2C，温度 86 °C，频率 707 kHz，重试 6 轮，电压 1.9 V。
 
 ## 核心要点（8 条）（idbndt）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-008） |
 | `python3 scripts/linkcheck.py --page debug-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-008） |
 
-核对 xaku08：时钟 189 MHz，掩码 0xC115，功率 746 mW，偏移 0x9EEF，频率 508 kHz。 样例 xaku08：功率 507 mW，频率 159 kHz，样本 86 组，偏移 0x9EEF，阈值 88 %，电压 3.2 V。 核对 xaku08：掩码 0xCB13；总线 ADC；时钟 27 MHz；校验 0x17F7；样本 31 条；步长 32 KB。
+核对 xaku08：时钟 189 MHz，掩码 0xC115，功率 746 mW，偏移 0x9EEF，频率 508 kHz。样例 xaku08：功率 507 mW，频率 159 kHz，样本 86 组，偏移 0x9EEF，阈值 88 %，电压 3.2 V。核对 xaku08：掩码 0xCB13；总线 ADC；时钟 27 MHz；校验 0x17F7；样本 31 条；步长 32 KB。
 
 ```python
 # 主题：调试反模式修订（D20-new-008）
@@ -143,27 +142,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004032 / 48 MHz / 60 ms / 3.1 V / 72% / 114 KB / R06-D20 / E0882 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004032 / 48 MHz / 60 ms / 3.1 V / 72% / 114 KB / E0882 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（idbndt）
 
-口径 xaku08：重试 2 次、偏移 0x1FB6、步长 49 KB、总线 PWM。 记录 xaku08：样本 110 份；频率 398 kHz；电压 1.8 V；掩码 0x19DB；时钟 128 MHz。 样例 xaku08：功率 839 mW，偏移 0x1FB6，重试 7 次，频率 155 kHz，总线 ADC；命令 curl -sI https://docs.example/page。
+口径 xaku08：重试 2 次、偏移 0x1FB6、步长 49 KB、总线 PWM。记录 xaku08：样本 110 份；频率 398 kHz；电压 1.8 V；掩码 0x19DB；时钟 128 MHz。样例 xaku08：功率 839 mW，偏移 0x1FB6，重试 7 次，频率 155 kHz，总线 ADC；命令 curl -sI https://docs.example/page。
 
-记录 xaku08：掩码 0xCB13、偏移 0x1FB6、总线 GPIO、样本 12 组。 跟踪 xaku08：温度 95 °C；时钟 78 MHz；阈值 59 %；电压 3.5 V；掩码 0x5AE0。 验收 xaku08：时钟 173 MHz，样本 109 条，重试 7 轮，超时 47 ms。
+记录 xaku08：掩码 0xCB13、偏移 0x1FB6、总线 GPIO、样本 12 组。跟踪 xaku08：温度 95 °C；时钟 78 MHz；阈值 59 %；电压 3.5 V；掩码 0x5AE0。验收 xaku08：时钟 173 MHz，样本 109 条，重试 7 轮，超时 47 ms。
 
-基线 xaku08：校验 0xBDE2；样本 12 条；步长 31 KB；电压 2.0 V。 复核 xaku08：电流 112 mA、电压 2.1 V、掩码 0x2DF2、接口 ADC。 样例 xaku08：电压 2.4 V、步长 41 B、接口 GPIO、温度 67 °C、功率 561 mW、掩码 0xCAAC。 样例 xaku08：时钟 143 MHz；电压 2.8 V；超时 168 ms；电流 26 mA；掩码 0x5AE0；重试 7 次。 记录 xaku08：步长 32 B；总线 I2C；样本 40 份；掩码 0x19DB。
+基线 xaku08：校验 0xBDE2；样本 12 条；步长 31 KB；电压 2.0 V。复核 xaku08：电流 112 mA、电压 2.1 V、掩码 0x2DF2、接口 ADC。样例 xaku08：电压 2.4 V、步长 41 B、接口 GPIO、温度 67 °C、功率 561 mW、掩码 0xCAAC。样例 xaku08：时钟 143 MHz；电压 2.8 V；超时 168 ms；电流 26 mA；掩码 0x5AE0；重试 7 次。记录 xaku08：步长 32 B；总线 I2C；样本 40 份；掩码 0x19DB。
 
 ## 关联阅读（idbndt）
 
-- R06 配套深化页：[r06-deepen-008-debug-antipatterns.md](r06-deepen-008-debug-antipatterns.md)
-- 同模块 R06 关联页（D20-new-010）：[r06-010-changelog-feedback.md](r06-010-changelog-feedback.md)
+- 配套深化页：[r06-deepen-008-debug-antipatterns.md](r06-deepen-008-debug-antipatterns.md)
+- 同模块关联页（D20-new-010）：[r06-010-changelog-feedback.md](r06-010-changelog-feedback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（idbndt）
 
-核对 xaku08：阈值 84 %，接口 UART，功率 658 mW，掩码 0x19DB，温度 78 °C。 复核 xaku08：总线 I2C，步长 40 KB，重试 6 次，频率 797 kHz，校验 0x10AC，超时 473 ms。 跟踪 xaku08：频率 286 kHz；重试 3 轮；校验 0x849D；总线 ADC；超时 111 ms。 对照 xaku08：阈值 89 %、温度 93 °C、频率 777 kHz、功率 668 mW。 提醒 xaku08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「调试反模式修订」记录不符以官方最新页面为准。 核对 xaku08：记录 D20-new-008 的主题为「调试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+核对 xaku08：阈值 84 %，接口 UART，功率 658 mW，掩码 0x19DB，温度 78 °C。复核 xaku08：总线 I2C，步长 40 KB，重试 6 次，频率 797 kHz，校验 0x10AC，超时 473 ms。跟踪 xaku08：频率 286 kHz；重试 3 轮；校验 0x849D；总线 ADC；超时 111 ms。对照 xaku08：阈值 89 %、温度 93 °C、频率 777 kHz、功率 668 mW。提醒 xaku08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「调试反模式修订」记录不符以官方最新页面为准。核对 xaku08：记录 D20-new-008 的主题为「调试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：测试反模式修订](./r06-007-test-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：审查反模式修订](./r06-009-review-antipatterns.md)

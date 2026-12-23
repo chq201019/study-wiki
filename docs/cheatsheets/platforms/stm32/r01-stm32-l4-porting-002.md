@@ -1,15 +1,13 @@
 ---
-title: "STM32L4/L4+ 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L476RGT6 · R01-002）"
-description: "STM32L4/L4+ 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32L476RGT6 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L4/L4+ 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L476RGT6）"
+description: "STM32L4/L4+ 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32L476RGT6 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L476RGT6 / STM32CubeL4 v1.18.1 / HAL v1.18.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L476RGT6 · R01-002）
+# STM32L4/L4+ 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L476RGT6）
 
-> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L476RGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L476RGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,7 +35,7 @@ sources:
 
 1. **低功耗与唤醒**：源（STM32F4）STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍，按 SDK 低功耗模式配置；目标（RP2040）RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V，按 SDK 低功耗模式配置；迁移动作/验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
 2. **引脚/排针映射** — STM32F4 侧：源 STM32F4 代表引脚：PA0、PA1、PA2；RP2040 侧：目标 RP2040 代表引脚：GP0、GP1、GP2；从 STM32F4 迁到 RP2040 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Raspberry Pi RP2040 Datasheet (2024 版), Chapter 2 Pinout / Chapter 3 PIO / Chapter 4 Peripherals 复核。
-3. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（RP2040）Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码。
+3. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（RP2040）Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码。
 4. **电气与逻辑电平** — STM32F4 侧：STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；RP2040 侧：RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V；从 STM32F4 迁到 RP2040 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
 5. **串口与总线引脚**：源（STM32F4）STM32F4：I2C PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）/PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR），SPI PA7（SPI1_MOSI）/PA5（SPI1_SCK），UART PA9（USART1_TX）/PA10（USART1_RX）；目标（RP2040）RP2040：I2C GP0（I2C0_SDA）/GP1（I2C0_SCL），SPI GP3（SPI0_TX）/GP2（SPI0_SCK），UART GP0（UART0_TX）/GP1（UART0_RX）；迁移动作/验收：逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突。
 6. **串口日志与可观测性** — STM32F4 侧：STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；RP2040 侧：RP2040：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x；从 STM32F4 迁到 RP2040 时执行并验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
@@ -54,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | 低功耗与唤醒 | STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍，按 SDK 低功耗模式配置 | RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V，按 SDK 低功耗模式配置 | 列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间 |
 | 引脚/排针映射 | 源 STM32F4 代表引脚：PA0、PA1、PA2 | 目标 RP2040 代表引脚：GP0、GP1、GP2 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Raspberry Pi RP2040 Datasheet (2024 版), Chapter 2 Pinout / Chapter 3 PIO / Chapter 4 Peripherals 复核 |
-| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1) | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码 |
+| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1) | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码 |
 | 电气与逻辑电平 | STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍 | RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V | 列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地 |
 | 串口与总线引脚 | STM32F4：I2C PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）/PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR），SPI PA7（SPI1_MOSI）/PA5（SPI1_SCK），UART PA9（USART1_TX）/PA10（USART1_RX） | RP2040：I2C GP0（I2C0_SDA）/GP1（I2C0_SCL），SPI GP3（SPI0_TX）/GP2（SPI0_SCK），UART GP0（UART0_TX）/GP1（UART0_RX） | 逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突 |
 | 串口日志与可观测性 | STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x | RP2040：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x | 统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因 |
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-l4-porting-004](./r01-stm32-l4-porting-004.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5](./r01-stm32-l4-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 移植/验证速查表：从 STM32F1 迁到 STM32L4/L4+：UA](./r01-stm32-l4-porting-003.md)

@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 外设/寄存器速查表：PWM（按型号）（nRF52-DK vs nRF5340-DK vs nRF54L15-DK · R01-006）"
-description: "nRF52/53/54 跨系列 外设/寄存器速查表：PWM（按型号）；适用 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列外设/寄存器速查表：PWM（按型号）（nRF52-DK vs nRF5340-DK vs nRF54L15-DK）"
+description: "nRF52/53/54 跨系列外设/寄存器速查表：PWM（按型号）；适用 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52-DK vs nRF5340-DK vs nRF54L15-DK / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 外设/寄存器速查表：PWM（按型号）（nRF52-DK vs nRF5340-DK vs nRF54L15-DK · R01-006）
+# nRF52/53/54 跨系列外设/寄存器速查表：PWM（按型号）（nRF52-DK vs nRF5340-DK vs nRF54L15-DK）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52-DK vs nRF5340-DK vs nRF54L15-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52-DK vs nRF5340-DK vs nRF54L15-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -77,13 +75,13 @@ void board_init(void) {
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：nRF52/53/54 跨系列 的「PWM（按型号）」往往牵涉时钟、复用与电平三处约束，nRF52-DK vs nRF5340-DK vs nRF54L15-DK 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：nRF52/53/54 跨系列的「PWM（按型号）」往往牵涉时钟、复用与电平三处约束，nRF52-DK vs nRF5340-DK vs nRF54L15-DK 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：具体实例与引脚按型号；nRF54 外设命名/数量变化；Zephyr 用 pwm API。
 - 边界条件：P0.09/P0.10（按型号）作天线脚不可作 GPIO；需调谐电容与参考设计。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-nrf-cross-periph-005](./r01-nrf-cross-periph-005.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列外设/寄存器速查表：SAADC（nRF52840 vs nRF5](./r01-nrf-cross-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）（n](./r01-nrf-cross-pinout-001.md)

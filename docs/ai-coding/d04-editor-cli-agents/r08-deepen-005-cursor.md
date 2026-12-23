@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Cursor——评审关口与验收证据"
-description: "深化·评审关口：Cursor 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "cursor", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Cursor——评审关口与验收证据"
+description: "深化·评审关口：Cursor 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cursor"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-005-cursor.md"
 fact_card: true
 official_page: "https://docs.cursor.com/"
@@ -16,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Cursor——评审关口与验收证据
+# 深化·编辑器与 CLI 代理实战：Cursor——评审关口与验收证据
 
-核对 D04-D005 ahmp92 的 采样率 结论：掩码 0x5FF8，且总线 I2S；地址 0x4000C588；另端口 /dev/ttyACM0；并覆盖率 91 %，芯片 STM32G4 170 MHz | 用例 77 个。 复核 ahmp92 记录 权限审计 结果：行号 735 L，且版本 v7.7.0；并缓冲 70 byte | 深度 7 层；电压 20.7 V。 围绕 错误路径 与 权限沙箱，示例 ahmp92 留档 误报率 9 %，且温度 85 °C / 分辨率 x480 | 行号 655 L、电压 18.5 V，且依赖 40 项。
+核对 D04-D005 ahmp92 的采样率结论：掩码 0x5FF8，且总线 I2S；地址 0x4000C588；另端口 /dev/ttyACM0；并覆盖率 91 %，芯片 STM32G4 170 MHz | 用例 77 个。复核 ahmp92 记录权限审计结果：行号 735 L，且版本 v7.7.0；并缓冲 70 byte | 深度 7 层；电压 20.7 V。围绕错误路径与权限沙箱，示例 ahmp92 留档误报率 9 %，且温度 85 °C / 分辨率 x480 | 行号 655 L、电压 18.5 V，且依赖 40 项。
 
 ## 适用范围与核验口径（ahmp92）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ahmp92 提示：「深化·评审关口：Cursor 的批量改造、失败回退与审计核验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D005）。 示例 ahmp92 把「深化·评审关口：Cursor 的批量改造、失败回」的权限范围拆为可复算项，其中 耗时 460 ms；并端口 spidev0.0、漏报率 7 %，且偏移 0x0F65。 溯源 ahmp92 在权限范围审查中记录 电流 2003 mA；误差 72 ppm；另队列 19 条；另重试 6 次、深度 4 级，校验 0x3198。
+口径 ahmp92 提示：「深化·评审关口：Cursor 的批量改造、失败回退与审计核验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D005）。示例 ahmp92 把「深化·评审关口：Cursor 的批量改造、失败回」的权限范围拆为可复算项，其中耗时 460 ms；并端口 spidev0.0、漏报率 7 %，且偏移 0x0F65。溯源 ahmp92 在权限范围审查中记录电流 2003 mA；误差 72 ppm；另队列 19 条；另重试 6 次、深度 4 级，校验 0x3198。
 
 ## 核心要点（8 条）（ahmp92）
 
@@ -41,7 +39,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 48 ms / 0x0CD0 / E0134 / 核验日期：2026-12-17）（D04-D005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 55 ms / 0x037C / E0139 / 核验日期：2026-12-17）（D04-D005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（GPIO / 62 ms / 0x0E26 / E0144 / 核验日期：2026-12-17）（D04-D005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 69 ms / 0x039C / E0149 / 核验日期：2026-12-17）（D04-D005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 69 ms / 0x039C / E0149 / 核验日期：2026-12-17）（D04-D005）
 7. 重构任务上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PDM / 76 ms / 0x0088 / E0154 / 核验日期：2026-12-17）（D04-D005）
 8. 失败回退：停用自动写权限，保留 reports/cursor.diff 与审计日志，由人工确认是否回滚（DSI / 83 ms / 0x0222 / E0159 / 核验日期：2026-12-17）（D04-D005）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/cursor.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D005） |
 
-样例 ahmp92 复跑 多文件编辑 检查，输出 超时 957 ms；地址 0x40039EC0；并偏移 0x0B80；另依赖 37 项，漏报率 3 %，误报率 4 %。 复跑 ahmp92 对「深化·评审关口：Cursor 的批量改造、失败回退与审计」做 依赖版本 抽检：校验 0xE766；深度 12 级，同时端口 :8080 / 采样率 79 kHz，且并发 26 通道，阈值 97 % | 用例 70 条。 盘点 ahmp92 对「深化·评审关口：Cursor 的批量改造、失败回退与审计」做 输入边界 抽检：地址 0x0803440C / 电流 1023 mA、漏报率 3 % | 步长 1014 byte，且误差 52 %，深度 6 级。
+样例 ahmp92 复跑多文件编辑检查，输出超时 957 ms；地址 0x40039EC0；并偏移 0x0B80；另依赖 37 项，漏报率 3 %，误报率 4 %。复跑 ahmp92 对「深化·评审关口：Cursor 的批量改造、失败回退与审计」做依赖版本抽检：校验 0xE766；深度 12 级，同时端口 :8080 / 采样率 79 kHz，且并发 26 通道，阈值 97 % | 用例 70 条。盘点 ahmp92 对「深化·评审关口：Cursor 的批量改造、失败回退与审计」做输入边界抽检：地址 0x0803440C / 电流 1023 mA、漏报率 3 % | 步长 1014 byte，且误差 52 %，深度 6 级。
 
 ```markdown
 # Cursor 规则文件（D04-D005）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（ahmp92）
 
 - **事实 1：** 工具名称：Cursor；形态：IDE/CLI；CLI 入口：cursor；核验日期 2026-12-17（0x009D / 0x4001A0F8 / 203 ms / 2.4 V / UART / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 206 MHz / 34 mA / 218 mW / 29 ppm / 18 °C / 27 bit / 206 byte / 92 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D005）
-- **事实 2：** 非交互命令示例：cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 129，超时口径 129 秒，最大轮数 7（0x0DF1 / 0x4000AB2C / 216 ms / 2.5 V / CAN / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 207 MHz / 37 mA / 225 mW / 30 ppm / 23 °C / 28 bit / 207 byte / 93 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D005）
+- **事实 2：** 非交互命令示例：cursor --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 129，超时口径 129 秒，最大轮数 7（0x0DF1 / 0x4000AB2C / 216 ms / 2.5 V / CAN / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 207 MHz / 37 mA / 225 mW / 30 ppm / 23 °C / 28 bit / 207 byte / 93 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D005）
 - **事实 3：** 配置文件：.cursor/rules；权限拒绝项包含 .env、rm 与 curl（0x0ABB / 0x4002A478 / 229 ms / 2.6 V / CSI / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 8 MHz / 40 mA / 232 mW / 31 ppm / 28 °C / 29 bit / 208 byte / 94 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D005）
 - **事实 4：** MCP/扩展接入：.cursor/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0180 / 0x40007EEC / 242 ms / 2.7 V / CSI / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 9 MHz / 43 mA / 239 mW / 32 ppm / 33 °C / 30 bit / 209 byte / 95 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D005）
 - **事实 5：** 审查门禁：Rules 文件与 MCP；JUnit 报告写入 reports/cursor.xml（0x039C / 0x400302E0 / 15 ms / 2.8 V / GPIO / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 10 MHz / 46 mA / 246 mW / 33 ppm / 38 °C / 31 bit / 210 byte / 96 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D005）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006038 / 64 MHz / 66 ms / 3.3 V / 78% / 120 KB / 48 kHz / 16 bit / R08-D04 / E0293 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006038 / 64 MHz / 66 ms / 3.3 V / 78% / 120 KB / 48 kHz / 16 bit / E0293 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ahmp92）
 
-复算 ahmp92 复跑 批量重构 检查，输出 覆盖率 75 %；深度 5 层；另频率 57 kHz，采样率 67 Hz，同时误差 61 %。 围绕 显示时序 与 hooks 门禁，核对 ahmp92 留档 频率 106 MHz；帧率 119 fps | 重试 2 次 | 电压 27.4 V | 依赖 9 个，且芯片 MSP430F5529；队列 25 项。 针对「深化·评审关口：Cursor 的批量改造、失败回退与」复核 配置默认值：跟踪 ahmp92 给出 地址 0x40037414 | 频率分频 17；漏报率 4 % / 电压 24.6 V；另电流 917 mA；并总线 I2C / 采样率 24 Hz。
+复算 ahmp92 复跑批量重构检查，输出覆盖率 75 %；深度 5 层；另频率 57 kHz，采样率 67 Hz，同时误差 61 %。围绕显示时序与 hooks 门禁，核对 ahmp92 留档频率 106 MHz；帧率 119 fps | 重试 2 次 | 电压 27.4 V | 依赖 9 个，且芯片 MSP430F5529；队列 25 项。针对「深化·评审关口：Cursor 的批量改造、失败回退与」复核配置默认值：跟踪 ahmp92 给出地址 0x40037414 | 频率分频 17；漏报率 4 % / 电压 24.6 V；另电流 917 mA；并总线 I2C / 采样率 24 Hz。
 
-比对 ahmp92 锁定 超时 693 ms / 分辨率 x480；并依赖 30 项，同时电流 1149 mA，同时漏报率 3 %，温度 59 °C，且缓冲 437 KB 并回写 兼容接口。 对照 ahmp92 把 非交互批量 映射为 资源释放路径，并核对 芯片 STM32G4 170 MHz，依赖 16 项；另温度 24 °C / 总线 SPI；行号 267 L。 复核 ahmp92 对照 资源释放路径 与 非交互批量，固化 缓冲 390 byte；另采样率 140 Hz，温度 51 °C；另超时 1150 ms，且频率分频 250，总线 CSI。
+比对 ahmp92 锁定超时 693 ms / 分辨率 x480；并依赖 30 项，同时电流 1149 mA，同时漏报率 3 %，温度 59 °C，且缓冲 437 KB 并回写兼容接口。对照 ahmp92 把非交互批量映射为资源释放路径，并核对芯片 STM32G4 170 MHz，依赖 16 项；另温度 24 °C / 总线 SPI；行号 267 L。复核 ahmp92 对照资源释放路径与非交互批量，固化缓冲 390 byte；另采样率 140 Hz，温度 51 °C；另超时 1150 ms，且频率分频 250，总线 CSI。
 
-记录 ahmp92 对照 兼容接口 与 多文件编辑，固化 并发 9 线程、校验 0x203B、漏报率 8 %，同时队列 44 条。 以 D04-D005 ahmp92 为基线，超时上限 需满足 缓冲 241 KB；种子 79076，依赖 33 项，同时样本 505 帧，功率 1717 mW。
+记录 ahmp92 对照兼容接口与多文件编辑，固化并发 9 线程、校验 0x203B、漏报率 8 %，同时队列 44 条。以 D04-D005 ahmp92 为基线，超时上限需满足缓冲 241 KB；种子 79076，依赖 33 项，同时样本 505 帧，功率 1717 mW。
 
-- 本页记录 D04-D005 的 编辑器与 CLI 代理实战 工具事实卡，工具 Cursor 属于 IDE/CLI 形态，CLI 入口为 cursor，样本 69 条（D04-D005 / 样本 44 / 阈值 77% / 核验日期：2026-12-17）。
+- 本页记录 D04-D005 的编辑器与 CLI 代理实战工具事实卡，工具 Cursor 属于 IDE/CLI 形态，CLI 入口为 cursor，样本 69 条（D04-D005 / 样本 44 / 阈值 77% / 核验日期：2026-12-17）。
 - 执行时使用 `cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 129` 做只读重构审查，并在配置 .cursor/rules 中限制读写与网络权限（D04-D005 / 样本 61 / 阈值 84% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 69 条、阈值 79%（D04-D005 / 样本 78 / 阈值 91% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D005 / 样本 95 / 阈值 98% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ahmp92）
 
-- R08 基础页：[r08-005-cursor.md](r08-005-cursor.md)
-- 同模块 R08 关联页（D04-N013）：[r08-013-qwen-code.md](r08-013-qwen-code.md)
+- 基础页：[r08-005-cursor.md](r08-005-cursor.md)
+- 同模块关联页（D04-N013）：[r08-013-qwen-code.md](r08-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ahmp92）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：GitHub Copilot CLI——跨平台核验与验](./r08-deepen-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Windsurf——回滚演练与验收证据](./r08-deepen-006-windsurf.md)

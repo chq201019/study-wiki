@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜STM32F4 ↔ RP2350 错误码速查表：烧录/下载连接失败（STM32F4 ↔ RP2350 · R02-008）"
-description: "STM32F4 ↔ RP2350 错误码速查表：烧录/下载连接失败；适用 STM32F4 ↔ RP2350 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜STM32F4 ↔ RP2350 错误码速查表：烧录/下载连接失败（STM32F4 ↔ RP2350）"
+description: "STM32F4 ↔ RP2350 错误码速查表：烧录/下载连接失败；适用 STM32F4 ↔ RP2350 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-error"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ RP2350 / STM32F4 ↔ RP2350 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台错误码对照｜STM32F4 ↔ RP2350 错误码速查表：烧录/下载连接失败（STM32F4 ↔ RP2350 · R02-008）
+# 跨平台错误码对照｜STM32F4 ↔ RP2350 错误码速查表：烧录/下载连接失败（STM32F4 ↔ RP2350）
 
-> **适用型号/版本**：STM32F4 ↔ RP2350（代表：STM32F4 ↔ RP2350）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：STM32F4 ↔ RP2350（代表：STM32F4 ↔ RP2350）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界（烧录/下载连接失败）**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；唤醒失败比对唤醒源设定与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **烧录/下载连接失败｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 STM32CubeMX -q project.ioc 的构建产物与日志用于比对。
 10. **烧录/下载连接失败 / 与其他错误区分**：切勿把「烧录/下载连接失败」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 烧录/下载连接失败**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧； SDK/芯片升级后重新复验 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 烧录/下载连接失败**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；SDK/芯片升级后重新复验 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（烧录/下载连接失败）**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 烧录/下载连接失败 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；PWM_IRQ_WRAP_1 | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
-| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 烧录/下载连接失败 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；PIO0_IRQ_0 | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
-| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 烧录/下载连接失败 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；PIO1_IRQ_0 | 复核引脚复用；参考 STM32CubeMX -q project.ioc |
-| RCC 外设时钟未使能，寄存器写入无效 | 烧录/下载连接失败 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO2_IRQ_0 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH |
-| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 烧录/下载连接失败 相关现象/触发条件 | 查 STM32F4：GPIOA_IDR/ODR 与日志；EXTI0 | 对照勘误表；参考 ninja -C build |
+| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 烧录/下载连接失败相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；PWM_IRQ_WRAP_1 | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
+| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 烧录/下载连接失败相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；PIO0_IRQ_0 | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
+| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 烧录/下载连接失败相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；PIO1_IRQ_0 | 复核引脚复用；参考 STM32CubeMX -q project.ioc |
+| RCC 外设时钟未使能，寄存器写入无效 | 烧录/下载连接失败相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO2_IRQ_0 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 烧录/下载连接失败相关现象/触发条件 | 查 STM32F4：GPIOA_IDR/ODR 与日志；EXTI0 | 对照勘误表；参考 ninja -C build |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2350 · R02-008
+/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2350 · 
  * 主题: 烧录/下载连接失败 | 焦点: OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） */
 #include "stm32f4xx_hal.h"
 void r02_pwm_init(void) {
@@ -84,7 +82,7 @@ void r02_pwm_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2350 · STM32F4 ↔ RP2350 · R02-008
+// pico-sdk 2.1.x IRQ · RP2350 · STM32F4 ↔ RP2350 · 
 // 主题: 烧录/下载连接失败 | 焦点: OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试）
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -103,7 +101,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32F4 ↔ RP2350（STM32F4 ↔ RP2350）的「烧录/下载连接失败」场景，先锁定焦点资源 OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） 与 GPIO 中断不触发（INTR 未清或 PROC INTE 未使能），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32F4 ↔ RP2350（STM32F4 ↔ RP2350）的「烧录/下载连接失败」场景，先锁定焦点资源 OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） 与 GPIO 中断不触发（INTR 未清或 PROC INTE 未使能），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ int main(void) {
 
 - 本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；迁移前先比对本表「烧录/下载连接失败」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ RP2350）：围绕「烧录/下载连接失败」在 OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） 上搭建最小复验，记录 `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` 的输出，并复核 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） 作交叉比对，对照 `TIM2_ARR` 与 `EXTI1` 比对周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） 作交叉比对，对照 `TIM2_ARR` 与 `EXTI1` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 时钟偏差）」边界场景，按本篇定位步骤排查并用 `minicom -D /dev/ttyACM0 -b 115200` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ RP2350｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ RP2350｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | STM32F4 ↔ RP2350 | STM32F4 ↔ RP2350
+#  复核命令单 | STM32F4 ↔ RP2350 | STM32F4 ↔ RP2350
 # 主题: 烧录/下载连接失败 | 焦点: OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-cross-error-error-009.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-error-009.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜STM32F4 ↔ RP2040 错误码速查表：看门狗复位循环（STM32F4](./r02-cross-error-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜STM32F4 ↔ nRF52 错误码速查表：Flash/FRAM/EEPRO](./r02-cross-error-error-009.md)

@@ -1,6 +1,6 @@
 ---
-title: "ATtiny 引脚映射速查表：ADC 采样时间与输入阻抗（引脚与电气）（ATtiny3216 / ATtiny412（tinyAVR 2-series） · R04-005）"
-description: "ATtiny 引脚映射速查表：ADC 采样时间与输入阻抗（引脚与电气）；适用 ATtiny3216 / ATtiny412（tinyAVR 2-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ATtiny 引脚映射速查表：ADC 采样时间与输入阻抗（引脚与电气）（ATtiny3216 / ATtiny412（tinyAVR 2-series））"
+description: "ATtiny 引脚映射速查表：ADC 采样时间与输入阻抗（引脚与电气）；适用 ATtiny3216 / ATtiny412（tinyAVR 2-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
@@ -8,12 +8,10 @@ tags:
   - "series/attiny"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "attiny"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny3216 / ATtiny412（tinyAVR 2-series） / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -24,9 +22,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 引脚映射速查表：ADC 采样时间与输入阻抗（引脚与电气）（ATtiny3216 / ATtiny412（tinyAVR 2-series） · R04-005）
+# ATtiny 引脚映射速查表：ADC 采样时间与输入阻抗（引脚与电气）（ATtiny3216 / ATtiny412（tinyAVR 2-series））
 
-> **适用型号/版本**：ATtiny（代表：ATtiny3216 / ATtiny412（tinyAVR 2-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-005 ｜ **本页**：R04-005-attiny-pinout-adc
+> **适用型号/版本**：ATtiny（代表：ATtiny3216 / ATtiny412（tinyAVR 2-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,12 +35,12 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 ADC/模拟采样：ATtiny25/45/85：ADC0–ADC3（PB5/PB2/PB4/PB3），10 位 SAR；ATtiny 0/1/2 系列：ADC0–ADC11（按型号）；参考可选 VCC/内部 1.1V/AREF
 - 表型/平台组：引脚映射（avr / attiny）
 - 核验日期：2026-12-16
-- 本表编号：R04-005-attiny-pinout-adc
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜ADC 采样时间与输入阻抗（引脚与电气）**：ATtiny（适用 ATtiny3216 / ATtiny412（tinyAVR 2-series））以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本表聚焦「ADC 采样时间与输入阻抗（引脚与电气）」（ADC/模拟采样）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-005-attiny-pinout-adc。
-2. **ADC/模拟采样 实例与引脚总览**：ATtiny 0/1/2 系列：ADC0–ADC11（按型号）；焦点资源 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3，备用/交叉资源 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表）。先按 Microchip ATtiny25/45/85 Datasheet DS40001770 校验封装与引脚复用编号，再改原理图或板级连线。
+1. **主题定位与适用范围｜ADC 采样时间与输入阻抗（引脚与电气）**：ATtiny（适用 ATtiny3216 / ATtiny412（tinyAVR 2-series））以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本表聚焦「ADC 采样时间与输入阻抗（引脚与电气）」（ADC/模拟采样）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
+2. **ADC/模拟采样实例与引脚总览**：ATtiny 0/1/2 系列：ADC0–ADC11（按型号）；焦点资源 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3，备用/交叉资源 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表）。先按 Microchip ATtiny25/45/85 Datasheet DS40001770 校验封装与引脚复用编号，再改原理图或板级连线。
 3. **ADC 采样时间与输入阻抗（引脚与电气）｜信号分组与方向**：ATtiny85：AREF/PB0（外部参考/普通 IO）；ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表）。查验每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **ADC 采样时间与输入阻抗（引脚与电气）｜电平、量程与去耦**：ATtiny 系列差异大：ATtiny85 为 10 位 ADC、4 通道（ADC0/ADC1/ADC2/ADC3 分别在 PB5/PB2/PB4/PB3），无硬件 UART/SPI（USI 可用）；1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **ADC 采样时间与输入阻抗（引脚与电气）｜时钟与引脚复用约束**：量产签核前复核 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 的外设时钟源与复用选择；ADCSRA 与 ADCL 决定分频/模式；参考可选 VCC/内部 1.1V/AREF。
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · R04-005
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · 
  * 主题: ADC 采样时间与输入阻抗（引脚与电气） | 适用: ATtiny3216 / ATtiny412（tinyAVR 2-series） */
 #include <avr/io.h>
 void r04_adc_read(void) {
@@ -82,80 +80,80 @@ void r04_adc_read(void) {
 
 ## 使用与核验建议
 
-围绕 ATtiny 的「ADC 采样时间与输入阻抗（引脚与电气）」，先在实板或仿真中复验 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3，再对照 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-005-attiny-pinout-adc）。
+围绕 ATtiny 的「ADC 采样时间与输入阻抗（引脚与电气）」，先在实板或仿真中复验 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3，再对照 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- ADMUX 参考电压选择错误导致读数偏差（本篇 R04-005-attiny-pinout-adc 观察项）。
-- ADC 时钟预分频过低/过高导致精度下降或转换未完成（本篇 R04-005-attiny-pinout-adc 观察项）。
-- 未先读 ADCL 再读 ADCH 导致结果锁存错误（本篇 R04-005-attiny-pinout-adc 观察项）。
-- 复现边界：R04-005 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇 R04-005-attiny-pinout-adc）
-- 版本边界：R04-005-attiny-pinout-adc 以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- ADMUX 参考电压选择错误导致读数偏差（本篇观察项）。
+- ADC 时钟预分频过低/过高导致精度下降或转换未完成（本篇观察项）。
+- 未先读 ADCL 再读 ADCH 导致结果锁存错误（本篇观察项）。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇）
+- 版本边界：以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-005-attiny-pinout-adc 迁移前先复核「ADC 采样时间与输入阻抗（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 与 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先复核「ADC 采样时间与输入阻抗（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 与 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-005）
+## 模拟/功率实作任务单
 
 - 任务 A（ATtiny3216 / ATtiny412（tinyAVR 2-series））：围绕「ADC 采样时间与输入阻抗（引脚与电气）」在 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 上搭建最小复验，记录 `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` 的输出，并查验 `ADCL` 的读回值。
-- 任务 B：以 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） 作交叉复核，对照 `ADCH` 与 `ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3` 复核波形、电平与状态标志，记录 R04-005 实测数据。
+- 任务 B：以 ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） 作交叉复核，对照 `ADCH` 与 `ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ADMUX 参考电压选择错误导致读数偏差」边界场景，按本页定位步骤排查并用 `avr-size --format=avr --mcu=attiny85 firmware.elf` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ATtiny3216 / ATtiny412（tinyAVR 2-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-005｜本篇 R04-005-attiny-pinout-adc｜核验人/日期：______。
+- 验收记录：型号 ATtiny3216 / ATtiny412（tinyAVR 2-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-005 复核命令单 | ATtiny | ATtiny3216 / ATtiny412（tinyAVR 2-series）
+#  复核命令单 | ATtiny | ATtiny3216 / ATtiny412（tinyAVR 2-series）
 # 主题: ADC 采样时间与输入阻抗（引脚与电气） | 域: ADC/模拟采样 | 焦点: ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3
 avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
 avr-objdump -d firmware.elf | grep -A12 __vector_1
-echo 'verify R04-005 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3；ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） | ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 / ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） 复用与电平/量程核对 | R04-005-P607 |
-| 寄存器与标志 | ADCSRB / ADMUX | 示例配置值 0x47；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | R04-005-R512 |
-| 时序/功率参数（示例） | PWM 示例 1800 Hz；占空比 33%；采样周期 36 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-005-T558 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3065 mV；ADC 时钟预分频过低/过高导致精度下降或转换未完成 | 断电检查接线与极性后重试并记录波形 | R04-005-E415 |
-| 复核命令与证据 | `avr-size --format=avr --mcu=attiny85 firmware.elf` | ATtiny3216 / ATtiny412（tinyAVR 2-series）；保留日志/波形/寄存器读回 | R04-005-C272 |
+| 本页引脚组合 | ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3；ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） | ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 / ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） 复用与电平/量程核对 | |
+| 寄存器与标志 | ADCSRB / ADMUX | 示例配置值 0x47；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1800 Hz；占空比 33%；采样周期 36 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3065 mV；ADC 时钟预分频过低/过高导致精度下降或转换未完成 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `avr-size --format=avr --mcu=attiny85 firmware.elf` | ATtiny3216 / ATtiny412（tinyAVR 2-series）；保留日志/波形/寄存器读回 | |
 
 - 本篇复核顺序：ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 → ADCSRB → ADC 时钟预分频过低/过高导致精度下降或转换未完成 → `avr-size --format=avr --mcu=attiny85 firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-005-attiny-adc-4131；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-005-attiny-pinout-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） | ADCSRB | ADC 初始化/转换启动（ADEN、ADSC） | ADC 时钟预分频过低/过高导致精度下降或转换未完成 | R04-005-attiny-pinout-adc-S1-0187 |
-| 快照 2（ADC/模拟采样） | VCC/AVCC（2.7–5.5V 按型号，去耦 100nF） | DIDR0 | ADC 读取结果并清 ADIF（ADCH:ADCL） | 未先读 ADCL 再读 ADCH 导致结果锁存错误 | R04-005-attiny-pinout-adc-S2-5956 |
-| 快照 3（ADC/模拟采样） | GND（地，模拟地就近回流） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | R04-005-attiny-pinout-adc-S3-5474 |
-| 快照 4（ADC/模拟采样） | RESET/PB5（ATtiny85 复用为 ADC0，需 fuse 配置） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | R04-005-attiny-pinout-adc-S4-1574 |
-| 快照 5（ADC/模拟采样） | ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 | ADCL | ADC 休眠/降噪模式（ADC Noise Reduction） | ADC 读数跳动（AVCC/AREF 去耦不足或源阻抗高） | R04-005-attiny-pinout-adc-S5-2589 |
-| 快照 6（ADC/模拟采样） | ATtiny85：AREF/PB0（外部参考/普通 IO） | ADCH | ADC 校准/线性化（软件） | ADMUX 参考电压选择错误导致读数偏差 | R04-005-attiny-pinout-adc-S6-3186 |
-| 快照 7（ADC/模拟采样） | ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） | ADCSRB | ADC 初始化/转换启动（ADEN、ADSC） | ADC 时钟预分频过低/过高导致精度下降或转换未完成 | R04-005-attiny-pinout-adc-S7-2130 |
-| 快照 8（ADC/模拟采样） | VCC/AVCC（2.7–5.5V 按型号，去耦 100nF） | DIDR0 | ADC 读取结果并清 ADIF（ADCH:ADCL） | 未先读 ADCL 再读 ADCH 导致结果锁存错误 | R04-005-attiny-pinout-adc-S8-0957 |
-| 快照 9（ADC/模拟采样） | GND（地，模拟地就近回流） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | R04-005-attiny-pinout-adc-S9-7838 |
-| 快照 10（ADC/模拟采样） | RESET/PB5（ATtiny85 复用为 ADC0，需 fuse 配置） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | R04-005-attiny-pinout-adc-S10-5445 |
+| 快照 1（ADC/模拟采样） | ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） | ADCSRB | ADC 初始化/转换启动（ADEN、ADSC） | ADC 时钟预分频过低/过高导致精度下降或转换未完成 | |
+| 快照 2（ADC/模拟采样） | VCC/AVCC（2.7–5.5V 按型号，去耦 100nF） | DIDR0 | ADC 读取结果并清 ADIF（ADCH:ADCL） | 未先读 ADCL 再读 ADCH 导致结果锁存错误 | |
+| 快照 3（ADC/模拟采样） | GND（地，模拟地就近回流） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | |
+| 快照 4（ADC/模拟采样） | RESET/PB5（ATtiny85 复用为 ADC0，需 fuse 配置） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | |
+| 快照 5（ADC/模拟采样） | ATtiny85：ADC0/PB5、ADC1/PB2、ADC2/PB4、ADC3/PB3 | ADCL | ADC 休眠/降噪模式（ADC Noise Reduction） | ADC 读数跳动（AVCC/AREF 去耦不足或源阻抗高） | |
+| 快照 6（ADC/模拟采样） | ATtiny85：AREF/PB0（外部参考/普通 IO） | ADCH | ADC 校准/线性化（软件） | ADMUX 参考电压选择错误导致读数偏差 | |
+| 快照 7（ADC/模拟采样） | ATtiny1616：ADC0–ADC11（PA/PB 引脚，按 DS 表） | ADCSRB | ADC 初始化/转换启动（ADEN、ADSC） | ADC 时钟预分频过低/过高导致精度下降或转换未完成 | |
+| 快照 8（ADC/模拟采样） | VCC/AVCC（2.7–5.5V 按型号，去耦 100nF） | DIDR0 | ADC 读取结果并清 ADIF（ADCH:ADCL） | 未先读 ADCL 再读 ADCH 导致结果锁存错误 | |
+| 快照 9（ADC/模拟采样） | GND（地，模拟地就近回流） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | |
+| 快照 10（ADC/模拟采样） | RESET/PB5（ATtiny85 复用为 ADC0，需 fuse 配置） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH6 0x42 0x9B 2123mV 1.98x` | ADC 通道/原始值/换算模板 | R04-005-V550 |
-| V2 | `CH4 0x0C 0x60 836mV 1.45x` | ADC 通道/原始值/换算模板 | R04-005-V609 |
-| V3 | `CH5 0xF8 0x27 1581mV 2.52x` | ADC 通道/原始值/换算模板 | R04-005-V131 |
-| V4 | `CH6 0xE7 0x61 1024mV 2.41x` | ADC 通道/原始值/换算模板 | R04-005-V910 |
-| V5 | `CH1 0xEE 0x28 2195mV 3.34x` | ADC 通道/原始值/换算模板 | R04-005-V530 |
-| V6 | `CH4 0xA4 0x52 1404mV 1.23x` | ADC 通道/原始值/换算模板 | R04-005-V038 |
-| V7 | `CH5 0xA9 0x2D 2127mV 3.3x` | ADC 通道/原始值/换算模板 | R04-005-V415 |
-| V8 | `CH8 0xF6 0xFC 872mV 2.28x` | ADC 通道/原始值/换算模板 | R04-005-V066 |
-| V9 | `CH1 0x42 0xA5 1162mV 2.6x` | ADC 通道/原始值/换算模板 | R04-005-V575 |
-| V10 | `CH3 0xCD 0x54 1506mV 2.85x` | ADC 通道/原始值/换算模板 | R04-005-V435 |
+| V1 | `CH6 0x42 0x9B 2123mV 1.98x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH4 0x0C 0x60 836mV 1.45x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH5 0xF8 0x27 1581mV 2.52x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH6 0xE7 0x61 1024mV 2.41x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH1 0xEE 0x28 2195mV 3.34x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH4 0xA4 0x52 1404mV 1.23x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH5 0xA9 0x2D 2127mV 3.3x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH8 0xF6 0xFC 872mV 2.28x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH1 0x42 0xA5 1162mV 2.6x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH3 0xCD 0x54 1506mV 2.85x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -164,7 +162,7 @@ echo 'verify R04-005 done'
 - megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列）
 - Microchip ATtiny Silicon Errata（2026-12 核验）
 
-- 口径说明（R04-005-attiny-pinout-adc）：适用 ATtiny3216 / ATtiny412（tinyAVR 2-series），主题「ADC 采样时间与输入阻抗（引脚与电气）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ATtiny3216 / ATtiny412（tinyAVR 2-series），主题「ADC 采样时间与输入阻抗（引脚与电气）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -173,5 +171,9 @@ echo 'verify R04-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-006（同系列同表型）](./r04-attiny-pinout-006.md)
-- [上一轮同类速查表 R03](./r03-attiny-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r04-attiny-pinout-006.md)
+- [上一轮同类速查表](./r03-attiny-pinout-005.md)
+
+---
+
+**上一篇**：[ATtiny 引脚映射速查表：ADC 参考电压与去耦（引脚与电气）（ATtiny1616（tin](./r04-attiny-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 引脚映射速查表：ADC 分压采样与量程换算（引脚与电气）（ATtiny85-20P](./r04-attiny-pinout-006.md)

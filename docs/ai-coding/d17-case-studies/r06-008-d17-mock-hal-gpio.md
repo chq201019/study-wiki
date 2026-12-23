@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：HAL GPIO mock 调用序列验证（测试替身 / HAL mock）"
-description: "HAL GPIO mock 调用序列验证（测试替身 / HAL mock）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "mock-hal-gpio"]
+description: "HAL GPIO mock 调用序列验证（测试替身 / HAL mock）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "mock-hal-gpio"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：HAL GPIO mock 调用序列验证（测试替身 / HAL mock）
 
-样例 syco49：温度 18 °C；偏移 0xDA64；电流 446 mA；时钟 179 MHz。 记录 syco49：掩码 0x904B、偏移 0xDA64、校验 0xC8AC、时钟 21 MHz、功率 646 mW；主题 HAL GPIO mock 调用序列验证测试替身 / HAL mock。 配置 syco49：偏移 0x1625，重试 6 轮，掩码 0xE1DB，超时 343 ms。
+样例 syco49：温度 18 °C；偏移 0xDA64；电流 446 mA；时钟 179 MHz。记录 syco49：掩码 0x904B、偏移 0xDA64、校验 0xC8AC、时钟 21 MHz、功率 646 mW；主题 HAL GPIO mock 调用序列验证测试替身 / HAL mock。配置 syco49：偏移 0x1625，重试 6 轮，掩码 0xE1DB，超时 343 ms。
 
 ## 适用范围与核验口径（sbfhdr）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 syco49：频率 441 kHz，温度 76 °C，步长 48 B，阈值 64 %。 验收 syco49：阈值 85 %、频率 707 kHz、功率 799 mW、电压 2.2 V、接口 GPIO、校验 0x0814。 对照 syco49：总线 SPI，频率 47 kHz，温度 27 °C，功率 775 mW，偏移 0x800F。
+基线 syco49：频率 441 kHz，温度 76 °C，步长 48 B，阈值 64 %。验收 syco49：阈值 85 %、频率 707 kHz、功率 799 mW、电压 2.2 V、接口 GPIO、校验 0x0814。对照 syco49：总线 SPI，频率 47 kHz，温度 27 °C，功率 775 mW，偏移 0x800F。
 
 ## 核心要点（8 条）（sbfhdr）
 
 1. 【mock-hal-gpio】进入目录 /tmp/opencode/ai_r06_cases/mock-hal-gpio，修复前运行 `python3 test_impl.py`：1/8 通过，rc=1，尾行 `PASS 1/8`（I2C / 45 ms / 核验日期：2026-12-17）（D17-new-008）
-2. 缺陷与修复：首版 blink 少写最后一次拉低，用真实硬件只会看到灯常亮，mock 序列断言可立即捕获。 修复做法：按 [1,0]*times 写出并记录每次方向/电平，零次与负次参数做显式校验。（UART / 52 ms / 核验日期：2026-12-17）（D17-new-008）
+2. 缺陷与修复：首版 blink 少写最后一次拉低，用真实硬件只会看到灯常亮，mock 序列断言可立即捕获。修复做法：按 [1,0]*times 写出并记录每次方向/电平，零次与负次参数做显式校验。（UART / 52 ms / 核验日期：2026-12-17）（D17-new-008）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（SPI / 59 ms / 核验日期：2026-12-17）（D17-new-008）
 4. diff 统计：+5/-2 行，hunks=1，源码 8 行、测试 28 行（I2C / 66 ms / 核验日期：2026-12-17）（D17-new-008）
 5. 耗时（本机墙钟）：修复前 45.25 ms、修复后 38.74 ms，合计 84.00 ms，复跑结果与记录一致（GPIO / 73 ms / 核验日期：2026-12-17）（D17-new-008）
 6. 费用口径：输入估算 259 token、输出估算 91 token，按示例单价折算 USD 0.000187；估算非实际账单（DMA / 80 ms / 核验日期：2026-12-17）（D17-new-008）
-7. 环境：mock-hal-gpio · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · ；记录 seed=108，测试元数据 ｛"target": "blink(gpio, times)", "mock": "FakeGpio.write(log)", "sequence": "[1,0]*times+[1]"｝（UART / 87 ms / 核验日期：2026-12-17）（D17-new-008）
+7. 环境：mock-hal-gpio · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ·；记录 seed=108，测试元数据 ｛"target": "blink(gpio, times)", "mock": "FakeGpio.write(log)", "sequence": "[1,0]*times+[1]"｝（UART / 87 ms / 核验日期：2026-12-17）（D17-new-008）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PWM / 94 ms / 核验日期：2026-12-17）（D17-new-008）
 
 ## 实战命令与代码（sbfhdr）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-008） |
 | `cd /tmp/opencode/ai_r06_cases/mock-hal-gpio && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-008） |
 
-对照 syco49：样本 15 份；电流 693 mA；时钟 110 MHz；掩码 0x53C2。 配置 syco49：掩码 0x904B、温度 38 °C、重试 2 轮、校验 0xAFD5、时钟 21 MHz、电压 1.9 V。 跟踪 syco49：功率 72 mW、校验 0x0391、温度 80 °C、样本 111 份。
+对照 syco49：样本 15 份；电流 693 mA；时钟 110 MHz；掩码 0x53C2。配置 syco49：掩码 0x904B、温度 38 °C、重试 2 轮、校验 0xAFD5、时钟 21 MHz、电压 1.9 V。跟踪 syco49：功率 72 mW、校验 0x0391、温度 80 °C、样本 111 份。
 
 ```bash
 #!/usr/bin/env bash
@@ -181,32 +180,36 @@ def t_no_stale():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009050 / 88 MHz / 90 ms / 3.2 V / 86% / 144 KB / R06-D17 / E0966 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009050 / 88 MHz / 90 ms / 3.2 V / 86% / 144 KB / E0966 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sbfhdr）
 
-归档 syco49：步长 10 B；频率 35 kHz；总线 CAN；超时 331 ms；重试 6 轮。 配置 syco49：校验 0x52FD；掩码 0xE14E；电流 881 mA；超时 539 ms。 跟踪 syco49：样本 98 组，步长 28 KB，掩码 0xE1DB，电压 2.6 V，功率 107 mW，超时 486 ms；命令 python3 test_impl.py。
+归档 syco49：步长 10 B；频率 35 kHz；总线 CAN；超时 331 ms；重试 6 轮。配置 syco49：校验 0x52FD；掩码 0xE14E；电流 881 mA；超时 539 ms。跟踪 syco49：样本 98 组，步长 28 KB，掩码 0xE1DB，电压 2.6 V，功率 107 mW，超时 486 ms；命令 python3 test_impl.py。
 
-对照 syco49：掩码 0x904B；频率 796 kHz；阈值 91 %；接口 GPIO；时钟 25 MHz。 口径 syco49：电流 139 mA；掩码 0xE14E；样本 22 份；功率 885 mW；总线 GPIO。 样例 syco49：超时 121 ms，电流 375 mA，温度 77 °C，掩码 0x53C2。
+对照 syco49：掩码 0x904B；频率 796 kHz；阈值 91 %；接口 GPIO；时钟 25 MHz。口径 syco49：电流 139 mA；掩码 0xE14E；样本 22 份；功率 885 mW；总线 GPIO。样例 syco49：超时 121 ms，电流 375 mA，温度 77 °C，掩码 0x53C2。
 
-记录 syco49：功率 243 mW，阈值 82 %，总线 SPI，超时 412 ms，电压 3.1 V，电流 885 mA。 跟踪 syco49：样本 100 组，偏移 0xDA64，重试 7 次，时钟 22 MHz，电流 84 mA。 核对 syco49：时钟 33 MHz；频率 127 kHz；掩码 0xE1DB；步长 51 KB；重试 1 轮；阈值 79 %。 复核 syco49：频率 436 kHz；接口 SPI；时钟 211 MHz；掩码 0x53C2；温度 66 °C；样本 26 组。 验收 syco49：功率 301 mW；电压 3.6 V；阈值 84 %；掩码 0x53C2；样本 103 份；步长 26 KB。
+记录 syco49：功率 243 mW，阈值 82 %，总线 SPI，超时 412 ms，电压 3.1 V，电流 885 mA。跟踪 syco49：样本 100 组，偏移 0xDA64，重试 7 次，时钟 22 MHz，电流 84 mA。核对 syco49：时钟 33 MHz；频率 127 kHz；掩码 0xE1DB；步长 51 KB；重试 1 轮；阈值 79 %。复核 syco49：频率 436 kHz；接口 SPI；时钟 211 MHz；掩码 0x53C2；温度 66 °C；样本 26 组。验收 syco49：功率 301 mW；电压 3.6 V；阈值 84 %；掩码 0x53C2；样本 103 份；步长 26 KB。
 
 ## 关联阅读（sbfhdr）
 
-- R06 配套深化页：[r06-deepen-008-d17-diff-coverage-gate.md](r06-deepen-008-d17-diff-coverage-gate.md)
-- R06 配套深化页：[r06-deepen-008-d17-diff-coverage-gate.md](r06-deepen-008-d17-diff-coverage-gate.md)
-- 同模块 R06 关联页（D17-new-006）：[r06-006-d17-coverage-blindspot.md](r06-006-d17-coverage-blindspot.md)
+- 配套深化页：[r06-deepen-008-d17-diff-coverage-gate.md](r06-deepen-008-d17-diff-coverage-gate.md)
+- 配套深化页：[r06-deepen-008-d17-diff-coverage-gate.md](r06-deepen-008-d17-diff-coverage-gate.md)
+- 同模块关联页（D17-new-006）：[r06-006-d17-coverage-blindspot.md](r06-006-d17-coverage-blindspot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 nkv62：样本 11 条，阈值 90%，超时 286 ms，校验 0x0B54，SPI 总线 198 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 71 条，阈值 89%，超时 292 ms，校验 0x0ACC，DMA 总线 16 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 54 条，阈值 69%，超时 367 ms，校验 0x0F81，I2C 总线 142 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 72 条，阈值 79%，超时 498 ms，校验 0x0A9E，PWM 总线 134 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 38 条，阈值 65%，超时 259 ms，校验 0x0599，I2C 总线 139 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 20 条，阈值 61%，超时 475 ms，校验 0x073A，I2C 总线 84 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 54 条，阈值 74%，超时 189 ms，校验 0x0127，SPI 总线 192 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 89 条，阈值 95%，超时 485 ms，校验 0x0540，I2C 总线 175 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 86 条，阈值 87%，超时 478 ms，校验 0x0F84，CAN 总线 31 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。 记录 nkv62：样本 89 条，阈值 74%，超时 324 ms，校验 0x0328，UART 总线 104 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。
+记录 nkv62：样本 11 条，阈值 90%，超时 286 ms，校验 0x0B54，SPI 总线 198 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 71 条，阈值 89%，超时 292 ms，校验 0x0ACC，DMA 总线 16 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 54 条，阈值 69%，超时 367 ms，校验 0x0F81，I2C 总线 142 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 72 条，阈值 79%，超时 498 ms，校验 0x0A9E，PWM 总线 134 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 38 条，阈值 65%，超时 259 ms，校验 0x0599，I2C 总线 139 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 20 条，阈值 61%，超时 475 ms，校验 0x073A，I2C 总线 84 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 54 条，阈值 74%，超时 189 ms，校验 0x0127，SPI 总线 192 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 89 条，阈值 95%，超时 485 ms，校验 0x0540，I2C 总线 175 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 86 条，阈值 87%，超时 478 ms，校验 0x0F84，CAN 总线 31 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。记录 nkv62：样本 89 条，阈值 74%，超时 324 ms，校验 0x0328，UART 总线 104 MHz，主题 HAL GPIO mock 调用序列验证（测试替身 / HAL mock，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（sbfhdr）
 
-复核 syco49：偏移 0x1625、样本 83 份、总线 UART、温度 69 °C。 示例 syco49：电压 1.9 V，超时 195 ms，电流 396 mA，重试 2 次。 配置 syco49：阈值 88 %、接口 GPIO、频率 49 kHz、时钟 201 MHz。 验收 syco49：阈值 84 %；时钟 222 MHz；掩码 0xE1DB；校验 0xAFD5；电流 462 mA。 提醒 syco49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL GPIO mock 调用序列验证测试替身 / HAL mock」记录不符以官方最新页面为准。 核对 syco49：记录 D17-new-008 的主题为「HAL GPIO mock 调用序列验证测试替身 / HAL mock」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+复核 syco49：偏移 0x1625、样本 83 份、总线 UART、温度 69 °C。示例 syco49：电压 1.9 V，超时 195 ms，电流 396 mA，重试 2 次。配置 syco49：阈值 88 %、接口 GPIO、频率 49 kHz、时钟 201 MHz。验收 syco49：阈值 84 %；时钟 222 MHz；掩码 0xE1DB；校验 0xAFD5；电流 462 mA。提醒 syco49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL GPIO mock 调用序列验证测试替身 / HAL mock」记录不符以官方最新页面为准。核对 syco49：记录 D17-new-008 的主题为「HAL GPIO mock 调用序列验证测试替身 / HAL mock」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定）](./r06-007-d17-flaky-seed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离）](./r06-009-d17-fixture-teardown.md)

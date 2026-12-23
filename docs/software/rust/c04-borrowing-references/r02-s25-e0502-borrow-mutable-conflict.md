@@ -1,16 +1,12 @@
 ---
-title: "C04 借用与引用 r02-s25：E0502 cannot borrow as mutable 的阅读与修复"
-description: "C04 借用与引用 r02-s25：E0502 cannot borrow as mutable 的阅读与修复：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C04 借用与引用 E0502 cannot borrow as mutable 的阅读与修复"
+description: "C04 借用与引用 r02-s25：E0502 cannot borrow as mutable 的阅读与修复：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c04"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C04 借用与引用 r02-s25：E0502 cannot borrow as mutable 的阅读与修复
+# C04 借用与引用 E0502 cannot borrow as mutable 的阅读与修复
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C04 借用与引用｜类型：主章节｜节号：r02-s25
 
@@ -89,7 +85,7 @@ fn main() {
 }
 ```
 
-为验证「E0502 cannot borrow as mutable 的阅读与修复」，示例 1 保留了完整入口与输出语句，可直接保存到临时工程编译。 「E0502 cannot borrow as mutable 的阅读与修复」预期输出：`a=r02-065 borrowed=true b=r02-065_raw_value borrowed=false`。 若「E0502 cannot borrow as mutable 的阅读与修复」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
+为验证「E0502 cannot borrow as mutable 的阅读与修复」，示例 1 保留了完整入口与输出语句，可直接保存到临时工程编译。「E0502 cannot borrow as mutable 的阅读与修复」预期输出：`a=r02-065 borrowed=true b=r02-065_raw_value borrowed=false`。若「E0502 cannot borrow as mutable 的阅读与修复」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
 
 ### 示例 2：对比示例：验证「E0502 cannot borrow as mutable 的阅读与修复」的边界与输出
 
@@ -110,7 +106,7 @@ fn main() {
 }
 ```
 
-示例 2 关注「E0502 cannot borrow as mutable 的阅读与修复」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「E0502 cannot borrow as mutable 的阅读与修复」预期输出：`key_len=7 value=Some(15) trimmed=r02-065= 15`。 示例中的命名与注释都与「E0502 cannot borrow as mutable 的阅读与修复」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 2 关注「E0502 cannot borrow as mutable 的阅读与修复」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「E0502 cannot borrow as mutable 的阅读与修复」预期输出：`key_len=7 value=Some(15) trimmed=r02-065= 15`。示例中的命名与注释都与「E0502 cannot borrow as mutable 的阅读与修复」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ### 示例 3：命令行核验与复现：E0502 cannot borrow as mutable 的阅读与修复
 
@@ -120,7 +116,7 @@ rustc --edition 2024 --crate-name check_r02_065 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-下面这段示例把「E0502 cannot borrow as mutable 的阅读与修复」的关键步骤压缩到最小范围，运行后可对照预期结果检查理解。 「E0502 cannot borrow as mutable 的阅读与修复」执行提示：`「E0502 cannot borrow as mutable 的阅读与修复」的 cargo check 退出码 0，edition 2024 下无错误`。 若「E0502 cannot borrow as mutable 的阅读与修复」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
+下面这段示例把「E0502 cannot borrow as mutable 的阅读与修复」的关键步骤压缩到最小范围，运行后可对照预期结果检查理解。「E0502 cannot borrow as mutable 的阅读与修复」执行提示：`「E0502 cannot borrow as mutable 的阅读与修复」的 cargo check 退出码 0，edition 2024 下无错误`。若「E0502 cannot borrow as mutable 的阅读与修复」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
 
 ## 三、常见坑与编译错误
 
@@ -156,7 +152,7 @@ rustc --edition 2024 --crate-name check_r02_065 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-编程与调试任务：围绕「E0502 cannot borrow as mutable 的阅读与修复」编写一个最小可运行程序，要求包含两个函数或两个模块，对正常输入、边界输入与错误输入分别给出可观察输出，并用断言或测试固定至少三条行为。 参考答案与验收标准：为「E0502 cannot borrow as mutable 的阅读与修复」定义清晰的输入输出类型与错误类型，再实现核心函数与入口，检查正常、边界、错误三类用例均通过，命令输出与说明文档一致。 可参考「E0502 cannot borrow as mutable 的阅读与修复」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
+编程与调试任务：围绕「E0502 cannot borrow as mutable 的阅读与修复」编写一个最小可运行程序，要求包含两个函数或两个模块，对正常输入、边界输入与错误输入分别给出可观察输出，并用断言或测试固定至少三条行为。参考答案与验收标准：为「E0502 cannot borrow as mutable 的阅读与修复」定义清晰的输入输出类型与错误类型，再实现核心函数与入口，检查正常、边界、错误三类用例均通过，命令输出与说明文档一致。可参考「E0502 cannot borrow as mutable 的阅读与修复」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
 
 **自检清单**：(1) 写清「E0502 cannot borrow as mutable 的阅读与修复」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「E0502 cannot borrow as mutable 的阅读与修复」示例对照预期输出并记录工具链版本与命令；(3) 检查「E0502 cannot borrow as mutable 的阅读与修复」是否触发常见编译错误或运行时边界并补测试；(4) 确认「E0502 cannot borrow as mutable 的阅读与修复」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「E0502 cannot borrow as mutable 的阅读与修复」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -175,3 +171,7 @@ rustc --edition 2024 --crate-name check_r02_065 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「E0502 cannot borrow as mutable 的阅读与修复」参考 The Rust Programming Language: References and Borrowing（doc.rust-lang.org/book/ch04-02-references-and-borrowing.html，核验日期 2026-12-16）、Rust Reference: References（doc.rust-lang.org/reference/types/pointer.html，核验日期 2026-12-16）、std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）。「E0502 cannot borrow as mutable 的阅读与修复」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C04 借用与引用内部可变性预览：Cell 与 RefCell 的引入时机](./r02-s24-interior-mutability-preview.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C04 借用与引用 E0499 两个可变借用同时存活的修复](./r02-s26-e0499-two-mutable-borrows.md)

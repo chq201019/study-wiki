@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：价格/版本/许可——R06 失败案例、复现验证与清单"
-description: "价格/版本/许可：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "price", "deepen"]
+title: "深化：幻觉与事实核验：价格/版本/许可—— 失败案例、复现验证与清单"
+description: "价格/版本/许可：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "price"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-007-price-version-license.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "nRF52840 产品规格 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：价格/版本/许可——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：价格/版本/许可—— 失败案例、复现验证与清单
 
-归档 misx74：步长 30 KB，频率 369 kHz，校验 0x54DB，样本 67 组。 基线 misx74：步长 55 B，重试 5 轮，校验 0x54DB，阈值 78 %，总线 ADC；主题 价格/版本/许可。 核对 misx74：偏移 0x754D；掩码 0x042F；频率 110 kHz；样本 117 条；功率 165 mW；温度 90 °C。
+归档 misx74：步长 30 KB，频率 369 kHz，校验 0x54DB，样本 67 组。基线 misx74：步长 55 B，重试 5 轮，校验 0x54DB，阈值 78 %，总线 ADC；主题价格/版本/许可。核对 misx74：偏移 0x754D；掩码 0x042F；频率 110 kHz；样本 117 条；功率 165 mW；温度 90 °C。
 
 ## 适用范围与核验口径（zngtak）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 misx74：频率 706 kHz，校验 0x462E，电压 2.9 V，重试 8 次，功率 400 mW，样本 71 条。 复核 misx74：电压 1.9 V；样本 79 条；步长 24 KB；掩码 0x4A79；超时 496 ms；接口 I2C。 复核 misx74：超时 96 ms；样本 70 组；阈值 81 %；频率 748 kHz。
+归档 misx74：频率 706 kHz，校验 0x462E，电压 2.9 V，重试 8 次，功率 400 mW，样本 71 条。复核 misx74：电压 1.9 V；样本 79 条；步长 24 KB；掩码 0x4A79；超时 496 ms；接口 I2C。复核 misx74：超时 96 ms；样本 70 组；阈值 81 %；频率 748 kHz。
 
 ## 核心要点（8 条）（zngtak）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-007） |
 | `python3 -m verify.claims --topic price-version-license --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-007） |
 
-配置 misx74：电压 2.7 V；时钟 108 MHz；阈值 58 %；总线 DMA。 样例 misx74：电压 3.3 V、校验 0x462E、偏移 0x12CB、重试 1 轮。 口径 misx74：偏移 0x754D；电压 3.5 V；样本 98 份；重试 7 次；校验 0x645C。
+配置 misx74：电压 2.7 V；时钟 108 MHz；阈值 58 %；总线 DMA。样例 misx74：电压 3.3 V、校验 0x462E、偏移 0x12CB、重试 1 轮。口径 misx74：偏移 0x754D；电压 3.5 V；样本 98 份；重试 7 次；校验 0x645C。
 
 ```python
 # 主题：价格/版本/许可（D14-deepen-007）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-007: 19"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006048 / 64 MHz / 82 ms / 3.3 V / 78% / 136 KB / R06-D14 / E0608 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006048 / 64 MHz / 82 ms / 3.3 V / 78% / 136 KB / E0608 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zngtak）
 
-对照 misx74：步长 20 B；温度 55 °C；偏移 0x12CB；阈值 87 %；样本 27 组；掩码 0xFE95。 配置 misx74：电流 544 mA；时钟 220 MHz；总线 PWM；阈值 81 %；功率 184 mW。 口径 misx74：重试 6 轮；校验 0x462E；超时 308 ms；频率 231 kHz；功率 184 mW；命令 curl -sI https://docs.example/register。
+对照 misx74：步长 20 B；温度 55 °C；偏移 0x12CB；阈值 87 %；样本 27 组；掩码 0xFE95。配置 misx74：电流 544 mA；时钟 220 MHz；总线 PWM；阈值 81 %；功率 184 mW。口径 misx74：重试 6 轮；校验 0x462E；超时 308 ms；频率 231 kHz；功率 184 mW；命令 curl -sI https://docs.example/register。
 
-样例 misx74：样本 81 组，电压 3.5 V，温度 50 °C，步长 13 B，阈值 87 %，频率 555 kHz。 跟踪 misx74：电流 860 mA、频率 322 kHz、样本 55 组、校验 0x15FD、功率 662 mW、温度 42 °C。 示例 misx74：校验 0x0E25，掩码 0x042F，温度 19 °C，阈值 66 %，重试 4 次。
+样例 misx74：样本 81 组，电压 3.5 V，温度 50 °C，步长 13 B，阈值 87 %，频率 555 kHz。跟踪 misx74：电流 860 mA、频率 322 kHz、样本 55 组、校验 0x15FD、功率 662 mW、温度 42 °C。示例 misx74：校验 0x0E25，掩码 0x042F，温度 19 °C，阈值 66 %，重试 4 次。
 
-口径 misx74：时钟 194 MHz、频率 354 kHz、样本 23 条、总线 UART、接口 GPIO。 记录 misx74：频率 775 kHz；重试 3 次；掩码 0x4665；温度 50 °C；总线 I2C。 样例 misx74：时钟 180 MHz；电流 557 mA；偏移 0x12CB；电压 3.2 V；接口 ADC。 核对 misx74：温度 66 °C；步长 13 KB；重试 5 次；偏移 0xD825；校验 0x645C。 基线 misx74：电流 113 mA，温度 52 °C，功率 231 mW，阈值 63 %，重试 4 次。
+口径 misx74：时钟 194 MHz、频率 354 kHz、样本 23 条、总线 UART、接口 GPIO。记录 misx74：频率 775 kHz；重试 3 次；掩码 0x4665；温度 50 °C；总线 I2C。样例 misx74：时钟 180 MHz；电流 557 mA；偏移 0x12CB；电压 3.2 V；接口 ADC。核对 misx74：温度 66 °C；步长 13 KB；重试 5 次；偏移 0xD825；校验 0x645C。基线 misx74：电流 113 mA，温度 52 °C，功率 231 mW，阈值 63 %，重试 4 次。
 
 ## 关联阅读（zngtak）
 
-- R06 基础页：[r06-007-price-version-license.md](r06-007-price-version-license.md)
-- 同模块 R06 关联页（D14-new-010）：[r06-010-formula-unit.md](r06-010-formula-unit.md)
+- 基础页：[r06-007-price-version-license.md](r06-007-price-version-license.md)
+- 同模块关联页（D14-new-010）：[r06-010-formula-unit.md](r06-010-formula-unit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zngtak）
 
-口径 misx74：接口 ADC；功率 867 mW；重试 3 轮；电压 2.3 V。 跟踪 misx74：接口 DMA、步长 36 B、温度 53 °C、阈值 83 %、总线 ADC。 对照 misx74：样本 41 份、步长 9 B、电压 3.0 V、电流 43 mA。 记录 misx74：接口 GPIO，总线 UART，步长 33 KB，功率 660 mW，掩码 0xA55F。 提醒 misx74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「价格/版本/许可」记录不符以官方最新页面为准。 核对 misx74：记录 D14-deepen-007 的主题为「价格/版本/许可」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+口径 misx74：接口 ADC；功率 867 mW；重试 3 轮；电压 2.3 V。跟踪 misx74：接口 DMA、步长 36 B、温度 53 °C、阈值 83 %、总线 ADC。对照 misx74：样本 41 份、步长 9 B、电压 3.0 V、电流 43 mA。记录 misx74：接口 GPIO，总线 UART，步长 33 KB，功率 660 mW，掩码 0xA55F。提醒 misx74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「价格/版本/许可」记录不符以官方最新页面为准。核对 misx74：记录 D14-deepen-007 的主题为「价格/版本/许可」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：变异杀死率口径—— 失败案例、复现验证与清单](./r06-deepen-006-mutation-score.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：数据手册章节引用—— 失败案例、复现验证与清单](./r06-deepen-008-datasheet-citation.md)

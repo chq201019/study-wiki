@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：嵌入式 HIL 测试 的注入隔离与验收——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL 测试 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "embedded-hil", "injection-gate", "deepen"]
+title: "深化：提示工程：嵌入式 HIL 测试的注入隔离与验收—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL 测试 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-020-embedded-hil-injection-gate.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：嵌入式 HIL 测试 的注入隔离与验收——R06 失败案例、复现验证与清单
+# 提示工程：嵌入式 HIL 测试的注入隔离与验收—— 失败案例、复现验证与清单
 
-示例 isir85：时钟 103 MHz，偏移 0xAD6A，电流 343 mA，步长 44 B，功率 223 mW，校验 0x8D82。 验收 isir85：温度 51 °C，掩码 0xCDF1，频率 114 kHz，接口 CAN，校验 0x13B1；主题 嵌入式 HIL 测试 · 注入隔离与验收。 跟踪 isir85：超时 470 ms，校验 0xD32B，时钟 150 MHz，偏移 0x9ACF，总线 GPIO，电流 346 mA。
+示例 isir85：时钟 103 MHz，偏移 0xAD6A，电流 343 mA，步长 44 B，功率 223 mW，校验 0x8D82。验收 isir85：温度 51 °C，掩码 0xCDF1，频率 114 kHz，接口 CAN，校验 0x13B1；主题嵌入式 HIL 测试 · 注入隔离与验收。跟踪 isir85：超时 470 ms，校验 0xD32B，时钟 150 MHz，偏移 0x9ACF，总线 GPIO，电流 346 mA。
 
 ## 适用范围与核验口径（jwlrby）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 isir85：掩码 0xE959，重试 8 次，超时 277 ms，偏移 0x9ACF。 样例 isir85：步长 64 KB、偏移 0xAD6A、校验 0xFCF4、总线 UART。 跟踪 isir85：温度 77 °C，频率 110 kHz，阈值 72 %，偏移 0x9ACF，功率 777 mW，步长 48 B。
+样例 isir85：掩码 0xE959，重试 8 次，超时 277 ms，偏移 0x9ACF。样例 isir85：步长 64 KB、偏移 0xAD6A、校验 0xFCF4、总线 UART。跟踪 isir85：温度 77 °C，频率 110 kHz，阈值 72 %，偏移 0x9ACF，功率 777 mW，步长 48 B。
 
 ## 核心要点（8 条）（jwlrby）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-020） |
 | `promptfoo eval -c eval_embedded-hil-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-020） |
 
-基线 isir85：校验 0xD5F7，偏移 0xAD6A，接口 UART，步长 28 KB。 基线 isir85：样本 106 组；电流 27 mA；掩码 0xE3DF；步长 51 B。 跟踪 isir85：频率 271 kHz，功率 397 mW，阈值 75 %，重试 5 次。
+基线 isir85：校验 0xD5F7，偏移 0xAD6A，接口 UART，步长 28 KB。基线 isir85：样本 106 组；电流 27 mA；掩码 0xE3DF；步长 51 B。跟踪 isir85：频率 271 kHz，功率 397 mW，阈值 75 %，重试 5 次。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · 注入隔离与验收（D02-deepen-020）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000809D / 80 MHz / 167 ms / 3.1 V / 73% / 221 KB / R06-D02 / E0813 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000809D / 80 MHz / 167 ms / 3.1 V / 73% / 221 KB / E0813 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jwlrby）
 
-记录 isir85：步长 21 KB、电压 2.5 V、超时 312 ms、样本 84 份。 基线 isir85：重试 7 轮、超时 304 ms、偏移 0x3FC4、电压 3.4 V、阈值 74 %、频率 22 kHz。 配置 isir85：掩码 0xE959，温度 83 °C，电压 3.0 V，偏移 0x9ACF，电流 864 mA；命令 promptfoo eval -c promptfooconfig.yaml。
+记录 isir85：步长 21 KB、电压 2.5 V、超时 312 ms、样本 84 份。基线 isir85：重试 7 轮、超时 304 ms、偏移 0x3FC4、电压 3.4 V、阈值 74 %、频率 22 kHz。配置 isir85：掩码 0xE959，温度 83 °C，电压 3.0 V，偏移 0x9ACF，电流 864 mA；命令 promptfoo eval -c promptfooconfig.yaml。
 
-归档 isir85：时钟 92 MHz，样本 29 组，偏移 0x3FC4，功率 311 mW，步长 31 KB，重试 3 次。 基线 isir85：总线 SPI，重试 7 轮，时钟 169 MHz，接口 I2C，校验 0x13B1，阈值 65 %。 验收 isir85：时钟 192 MHz；重试 7 次；掩码 0xE3DF；温度 23 °C；电压 2.0 V。
+归档 isir85：时钟 92 MHz，样本 29 组，偏移 0x3FC4，功率 311 mW，步长 31 KB，重试 3 次。基线 isir85：总线 SPI，重试 7 轮，时钟 169 MHz，接口 I2C，校验 0x13B1，阈值 65 %。验收 isir85：时钟 192 MHz；重试 7 次；掩码 0xE3DF；温度 23 °C；电压 2.0 V。
 
-配置 isir85：步长 13 KB、偏移 0xAD6A、重试 5 次、电流 713 mA、接口 UART、总线 SPI。 核对 isir85：电流 763 mA；校验 0xD32B；功率 338 mW；频率 218 kHz；时钟 227 MHz。 口径 isir85：阈值 70 %，掩码 0xCDF1，总线 I2C，步长 64 KB。 核对 isir85：频率 252 kHz，超时 571 ms，校验 0xFCF4，接口 ADC，电压 3.5 V，重试 2 轮。 归档 isir85：功率 57 mW；温度 24 °C；接口 GPIO；电压 2.6 V。
+配置 isir85：步长 13 KB、偏移 0xAD6A、重试 5 次、电流 713 mA、接口 UART、总线 SPI。核对 isir85：电流 763 mA；校验 0xD32B；功率 338 mW；频率 218 kHz；时钟 227 MHz。口径 isir85：阈值 70 %，掩码 0xCDF1，总线 I2C，步长 64 KB。核对 isir85：频率 252 kHz，超时 571 ms，校验 0xFCF4，接口 ADC，电压 3.5 V，重试 2 轮。归档 isir85：功率 57 mW；温度 24 °C；接口 GPIO；电压 2.6 V。
 
 ## 关联阅读（jwlrby）
 
-- R06 基础页：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
-- 同模块 R06 关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
+- 基础页：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
+- 同模块关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jwlrby）
 
-配置 isir85：步长 23 B；电压 3.3 V；阈值 84 %；频率 162 kHz。 记录 isir85：掩码 0xE959，重试 8 轮，时钟 176 MHz，电压 2.4 V，功率 507 mW，频率 729 kHz。 对照 isir85：电流 476 mA；功率 193 mW；校验 0xFCF4；掩码 0x1D72；偏移 0x55C0。 口径 isir85：频率 667 kHz；接口 DMA；电流 223 mA；温度 84 °C。 提醒 isir85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 isir85：记录 D02-deepen-020 的主题为「嵌入式 HIL 测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 isir85：步长 23 B；电压 3.3 V；阈值 84 %；频率 162 kHz。记录 isir85：掩码 0xE959，重试 8 轮，时钟 176 MHz，电压 2.4 V，功率 507 mW，频率 729 kHz。对照 isir85：电流 476 mA；功率 193 mW；校验 0xFCF4；掩码 0x1D72；偏移 0x55C0。口径 isir85：频率 667 kHz；接口 DMA；电流 223 mA；温度 84 °C。提醒 isir85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 注入隔离与验收」记录不符以官方最新页面为准。核对 isir85：记录 D02-deepen-020 的主题为「嵌入式 HIL 测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的结构化输出 Schema—— 失败案例、复现验证与](./r06-deepen-019-embedded-hil-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：CI 回归门禁的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-021-ci-regression-task-brief.md)

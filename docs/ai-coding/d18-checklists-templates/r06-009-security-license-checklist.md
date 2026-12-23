@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：安全与许可清单"
-description: "安全与许可清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "security"]
+description: "安全与许可清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "security"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：安全与许可清单
 
-基线 jupq38：步长 31 KB，校验 0x142D，温度 86 °C，总线 PWM，阈值 57 %。 复核 jupq38：掩码 0x9570，时钟 138 MHz，电压 2.6 V，频率 554 kHz；主题 安全与许可清单。 验收 jupq38：温度 50 °C，阈值 69 %，时钟 204 MHz，接口 ADC，电压 3.2 V。
+基线 jupq38：步长 31 KB，校验 0x142D，温度 86 °C，总线 PWM，阈值 57 %。复核 jupq38：掩码 0x9570，时钟 138 MHz，电压 2.6 V，频率 554 kHz；主题安全与许可清单。验收 jupq38：温度 50 °C，阈值 69 %，时钟 204 MHz，接口 ADC，电压 3.2 V。
 
 ## 适用范围与核验口径（mthnbf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 jupq38：阈值 81 %，偏移 0x6363，超时 257 ms，样本 93 组。 示例 jupq38：总线 GPIO，偏移 0x6363，频率 494 kHz，电压 3.2 V，步长 6 KB，校验 0xFB06。 配置 jupq38：样本 17 份，超时 181 ms，重试 1 次，阈值 89 %，频率 371 kHz，温度 69 °C。
+归档 jupq38：阈值 81 %，偏移 0x6363，超时 257 ms，样本 93 组。示例 jupq38：总线 GPIO，偏移 0x6363，频率 494 kHz，电压 3.2 V，步长 6 KB，校验 0xFB06。配置 jupq38：样本 17 份，超时 181 ms，重试 1 次，阈值 89 %，频率 371 kHz，温度 69 °C。
 
 ## 核心要点（8 条）（mthnbf）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-009） |
 | `python3 scripts/check_checklist.py --file security-license-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-009） |
 
-样例 jupq38：电压 2.1 V，校验 0x142D，时钟 21 MHz，功率 838 mW，重试 5 轮。 示例 jupq38：温度 52 °C，掩码 0x0506，接口 DMA，总线 ADC。 跟踪 jupq38：重试 8 次；总线 SPI；接口 I2C；电流 261 mA；电压 2.7 V。
+样例 jupq38：电压 2.1 V，校验 0x142D，时钟 21 MHz，功率 838 mW，重试 5 轮。示例 jupq38：温度 52 °C，掩码 0x0506，接口 DMA，总线 ADC。跟踪 jupq38：重试 8 次；总线 SPI；接口 I2C；电流 261 mA；电压 2.7 V。
 
 ```markdown
 # 清单模板：安全与许可清单（D18-new-009）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004046 / 48 MHz / 80 ms / 3.1 V / 68% / 134 KB / R06-D18 / E0948 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004046 / 48 MHz / 80 ms / 3.1 V / 68% / 134 KB / E0948 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mthnbf）
 
-核对 jupq38：时钟 66 MHz；超时 434 ms；温度 19 °C；电流 46 mA。 记录 jupq38：重试 4 轮，阈值 92 %，频率 141 kHz，时钟 42 MHz，功率 75 mW，掩码 0x5AD7。 跟踪 jupq38：偏移 0x41B2，样本 82 份，电压 2.6 V，功率 569 mW，超时 334 ms，阈值 84 %；命令 cp templates/test-plan.md docs/test-plan.md。
+核对 jupq38：时钟 66 MHz；超时 434 ms；温度 19 °C；电流 46 mA。记录 jupq38：重试 4 轮，阈值 92 %，频率 141 kHz，时钟 42 MHz，功率 75 mW，掩码 0x5AD7。跟踪 jupq38：偏移 0x41B2，样本 82 份，电压 2.6 V，功率 569 mW，超时 334 ms，阈值 84 %；命令 cp templates/test-plan.md docs/test-plan.md。
 
-配置 jupq38：频率 705 kHz，电流 337 mA，偏移 0x0C6F，步长 29 KB，电压 3.2 V，重试 1 轮。 跟踪 jupq38：超时 567 ms；掩码 0x0506；接口 I2C；时钟 106 MHz；频率 727 kHz。 样例 jupq38：电压 2.0 V，温度 55 °C，样本 111 份，阈值 66 %，时钟 223 MHz，校验 0xFB06。
+配置 jupq38：频率 705 kHz，电流 337 mA，偏移 0x0C6F，步长 29 KB，电压 3.2 V，重试 1 轮。跟踪 jupq38：超时 567 ms；掩码 0x0506；接口 I2C；时钟 106 MHz；频率 727 kHz。样例 jupq38：电压 2.0 V，温度 55 °C，样本 111 份，阈值 66 %，时钟 223 MHz，校验 0xFB06。
 
-记录 jupq38：重试 7 轮；电流 227 mA；温度 23 °C；时钟 233 MHz；功率 103 mW；样本 27 条。 样例 jupq38：步长 39 KB，重试 1 轮，温度 86 °C，功率 525 mW。 基线 jupq38：重试 3 轮；总线 SPI；掩码 0x8F84；频率 544 kHz；阈值 78 %；接口 UART。 验收 jupq38：样本 30 条；偏移 0x6363；频率 553 kHz；校验 0xB159；功率 290 mW。 配置 jupq38：总线 DMA，重试 3 次，掩码 0x8F84，温度 70 °C。
+记录 jupq38：重试 7 轮；电流 227 mA；温度 23 °C；时钟 233 MHz；功率 103 mW；样本 27 条。样例 jupq38：步长 39 KB，重试 1 轮，温度 86 °C，功率 525 mW。基线 jupq38：重试 3 轮；总线 SPI；掩码 0x8F84；频率 544 kHz；阈值 78 %；接口 UART。验收 jupq38：样本 30 条；偏移 0x6363；频率 553 kHz；校验 0xB159；功率 290 mW。配置 jupq38：总线 DMA，重试 3 次，掩码 0x8F84，温度 70 °C。
 
 ## 关联阅读（mthnbf）
 
-- R06 配套深化页：[r06-deepen-009-security-license-checklist.md](r06-deepen-009-security-license-checklist.md)
-- 同模块 R06 关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 配套深化页：[r06-deepen-009-security-license-checklist.md](r06-deepen-009-security-license-checklist.md)
+- 同模块关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mthnbf）
 
-记录 jupq38：重试 2 次，校验 0x142D，总线 ADC，时钟 31 MHz。 对照 jupq38：时钟 73 MHz；总线 SPI；电压 3.3 V；接口 CAN；超时 209 ms；样本 79 组。 样例 jupq38：重试 3 轮；超时 321 ms；电流 676 mA；样本 103 组。 配置 jupq38：样本 26 组；接口 ADC；校验 0x5DD6；时钟 133 MHz；温度 20 °C；电压 3.3 V。 提醒 jupq38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「安全与许可清单」记录不符以官方最新页面为准。 核对 jupq38：记录 D18-new-009 的主题为「安全与许可清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+记录 jupq38：重试 2 次，校验 0x142D，总线 ADC，时钟 31 MHz。对照 jupq38：时钟 73 MHz；总线 SPI；电压 3.3 V；接口 CAN；超时 209 ms；样本 79 组。样例 jupq38：重试 3 轮；超时 321 ms；电流 676 mA；样本 103 组。配置 jupq38：样本 26 组；接口 ADC；校验 0x5DD6；时钟 133 MHz；温度 20 °C；电压 3.3 V。提醒 jupq38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「安全与许可清单」记录不符以官方最新页面为准。核对 jupq38：记录 D18-new-009 的主题为「安全与许可清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：AI 审查清单](./r06-008-ai-review-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：HIL Bring-up 清单](./r06-010-hil-bringup-checklist.md)

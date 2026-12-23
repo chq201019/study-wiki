@@ -1,15 +1,12 @@
 ---
 category: software
-description: UDP 与校验和/端口复用的重连退避与超时预算：面向 SW-03 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-SW-03-072）。
-round: R05
+description: UDP 与校验和/端口复用的重连退避与超时预算：面向 SW-03 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档（核验日期 2026-12-16）
 - IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
 - FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0（networking/net_mgmt/sockets）与 lwIP 2.2.x 文档（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - software
 - sw-03
 - 无线网络协议
@@ -27,81 +24,81 @@ verified_at: '2026-12-16'
 
 # UDP 与校验和/端口复用：重连退避与超时预算
 
-> 主题记录 R05-SW-03-072：SW-03 的 UDP 与校验和/端口复用 在 重连退避与超时预算 上涉及 MQTT/TLS 与应用协议，本文把公式、代码、测量卡与错误码放在同一页。
+> 主题记录：SW-03 的 UDP 与校验和/端口复用在重连退避与超时预算上涉及 MQTT/TLS 与应用协议，本文把公式、代码、测量卡与错误码放在同一页。
 
 ## 知识点 1：边界先行：UDP 与校验和/端口复用与重连退避与超时预算
 
-R05-SW-03-072 把 UDP 与校验和/端口复用 的 重连退避与超时预算 当作端到端链路问题处理：从 TP_RX 物理层到 mqtt_connect() 应用层逐段留证，任何单点假设都要被测量推翻。围绕 UDP 与校验和/端口复用 的 重连退避与超时预算，R05-SW-03-072 把验收条件固定为：UDP 头 8 字节（源端口/目的端口/长度/校验和），伪首部参与校验，端口 0 保留，bind 0 由系统分配临时端口；所有数值都绑定 C 语言嵌入式/主机双环境 与 2026-12-16 资料版本。
+ 把 UDP 与校验和/端口复用的重连退避与超时预算当作端到端链路问题处理：从 TP_RX 物理层到 mqtt_connect 应用层逐段留证，任何单点假设都要被测量推翻。围绕 UDP 与校验和/端口复用的重连退避与超时预算，把验收条件固定为：UDP 头 8 字节（源端口/目的端口/长度/校验和），伪首部参与校验，端口 0 保留，bind 0 由系统分配临时端口；所有数值都绑定 C 语言嵌入式/主机双环境与 2026-12-16 资料版本。
 
-R05-SW-03-072 将主题 MQTT/TLS 与应用协议 与 基础 模式绑定，所有结论都带 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
+ 将主题 MQTT/TLS 与应用协议与基础模式绑定，所有结论都带 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
-- 记录号：R05-SW-03-072；对象：UDP 与校验和/端口复用（SW-03 / MQTT/TLS 与应用协议）。
+- 记录号：；对象：UDP 与校验和/端口复用（SW-03 / MQTT/TLS 与应用协议）。
 - 关键约束：UDP 头 8 字节（源端口/目的端口/长度/校验和），伪首部参与校验，端口 0 保留，bind 0 由系统分配临时端口。
 - 目标模式：基础；主参考：C 语言嵌入式/主机双环境。
-- 核心判据：TP_RX 电平/波形、DNS_CACHE 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立（R05-SW-03-072）。
+- 核心判据：TP_RX 电平/波形、DNS_CACHE 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
-下表把 R05-SW-03-072 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
 | F1 对象与型号 | UDP 与校验和/端口复用（SW-03）：UDP 头 8 字节（源端口/目的端口/长度/校验和），伪首部参与校验，端口 0 保留，bind 0 由系统分配临时端口 |
 | F2 关键条件 | Broker broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0% |
-| F3 寄存器/配置 | DNS_CACHE 与 MQTT_FIXED_HDR；接口调用 tls_verify_cert() / mqtt_connect() |
+| F3 寄存器/配置 | DNS_CACHE 与 MQTT_FIXED_HDR；接口调用 tls_verify_cert / mqtt_connect |
 | F4 引脚/通道 | TP_RX；中断/事件 TCP_RX_IRQ |
 | F5 异常与边界 | TLS_ERR_VERIFY；MQTT_ERR_PROTOCOL |
 | F6 公式/判据 | BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s |
-| F7 工具链/平台 | C 语言嵌入式/主机双环境；GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets；记录号 R05-SW-03-072 |
+| F7 工具链/平台 | C 语言嵌入式/主机双环境；GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets；记录号 |
 | F8 资料与版本 | 器件官方数据手册、参考手册、协议规范与应用笔记；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：UDP 与校验和/端口复用的重连退避与超时预算归档与下一步
 
-在 R05-SW-03-072 的最终归档中，UDP 与校验和/端口复用 的 重连退避与超时预算 必须保留原始日志/CSV、频谱或示波器截图、寄存器转储与测试脚本。交付 UDP 与校验和/端口复用 的 重连退避与超时预算 之前，R05-SW-03-072 要求两件事可复现：同一接线/配置重复上电结果一致，换人按清单操作也能得到相同数据。
+在的最终归档中，UDP 与校验和/端口复用的重连退避与超时预算必须保留原始日志/CSV、频谱或示波器截图、寄存器转储与测试脚本。交付 UDP 与校验和/端口复用的重连退避与超时预算之前，要求两件事可复现：同一接线/配置重复上电结果一致，换人按清单操作也能得到相同数据。
 
-R05-SW-03-072 交付前逐项勾选：
-- [ ] 确认 UDP 与校验和/端口复用 型号/修订版、C 语言嵌入式/主机双环境 工具链版本（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）与记录号 R05-SW-03-072 已归档。
-- [ ] 核对 R05-SW-03-072 的 TP_RX 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
-- [ ] 读回 DNS_CACHE 与 MQTT_FIXED_HDR，确认 tls_verify_cert() 调用成功且无 TLS_ERR_VERIFY。
-- [ ] 用频谱仪/示波器/抓包实测 R05-SW-03-072 的 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
-- [ ] 完成 基础 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 MQTT_ERR_PROTOCOL 注入。
-- [ ] 保存 R05-SW-03-072 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+ 交付前逐项勾选：
+- [ ] 确认 UDP 与校验和/端口复用型号/修订版、C 语言嵌入式/主机双环境工具链版本（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）与记录号已归档。
+- [ ] 核对的 TP_RX 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回 DNS_CACHE 与 MQTT_FIXED_HDR，确认 tls_verify_cert 调用成功且无 TLS_ERR_VERIFY。
+- [ ] 用频谱仪/示波器/抓包实测的 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
+- [ ] 完成基础边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 MQTT_ERR_PROTOCOL 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-SW-03-072 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-SW-03-072）：器件官方数据手册、参考手册、协议规范与应用笔记；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；寄存器、引脚、射频/协议参数均为面向 UDP 与校验和/端口复用 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：器件官方数据手册、参考手册、协议规范与应用笔记；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；寄存器、引脚、射频/协议参数均为面向 UDP 与校验和/端口复用的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 3：UDP 与校验和/端口复用的基础版本差异与兼容
 
-若把 UDP 与校验和/端口复用 迁移到其他平台，R05-SW-03-072 要求复用同一组 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 用例，比较 TP_RX 时序与 TLS_ERR_VERIFY 处理差异。在 R05-SW-03-072 的方案对比中，UDP 与校验和/端口复用 的 重连退避与超时预算 以 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 为共同基准，比较吞吐、功耗、成本与认证难度。
+若把 UDP 与校验和/端口复用迁移到其他平台，要求复用同一组 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 用例，比较 TP_RX 时序与 TLS_ERR_VERIFY 处理差异。在的方案对比中，UDP 与校验和/端口复用的重连退避与超时预算以 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 为共同基准，比较吞吐、功耗、成本与认证难度。
 
-R05-SW-03-072 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-SW-03-072） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言嵌入式/主机双环境 + tls_verify_cert() + TP_RX | GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 验证 |
+| 本页方案 | C 语言嵌入式/主机双环境 + tls_verify_cert + TP_RX | GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
-| 移植注意 | DNS_CACHE、TCP_RX_IRQ 与 mqtt_connect() 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | DNS_CACHE、TCP_RX_IRQ 与 mqtt_connect 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-SW-03-072 所引 器件官方数据手册、参考手册、协议规范与应用笔记；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 回归 tls_verify_cert() 与 TLS_ERR_VERIFY。
+ 所引器件官方数据手册、参考手册、协议规范与应用笔记；ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 回归 tls_verify_cert 与 TLS_ERR_VERIFY。
 
-- 兼容提醒（R05-SW-03-072）：核对 TP_RX 复用、DNS_CACHE/MQTT_FIXED_HDR 位域与 TCP_RX_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 TP_RX 复用、DNS_CACHE/MQTT_FIXED_HDR 位域与 TCP_RX_IRQ 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：可复现步骤：UDP 与校验和/端口复用的重连退避与超时预算
 
-R05-SW-03-072 的复现环境固定为 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets，按 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 配置后执行 tls_verify_cert()，并保存 TP_RX 与日志。复现 UDP 与校验和/端口复用 的 重连退避与超时预算 时，R05-SW-03-072 先断网/断开对端验证本地状态机，再接入 broker5.example.net 或网关复测重连。
+ 的复现环境固定为 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets，按 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 配置后执行 tls_verify_cert，并保存 TP_RX 与日志。复现 UDP 与校验和/端口复用的重连退避与超时预算时，先断网/断开对端验证本地状态机，再接入 broker5.example.net 或网关复测重连。
 
-可复现步骤（R05-SW-03-072）：
-1. 确认 C 语言嵌入式/主机双环境 工具链（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）版本与目标型号，记录 R05-SW-03-072 的 SW-03 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 C 语言嵌入式/主机双环境工具链（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）版本与目标型号，记录的 SW-03 基线与 2026-12-16 资料版本。
 2. 核对 TP_RX 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
-3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 DNS_CACHE、MQTT_FIXED_HDR，调用 tls_verify_cert() 并立即读回。
-4. 以 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 TP_RX 波形或抓包与 mqtt_connect() 输出，按 R05-SW-03-072 记录延迟/吞吐/误差。
-5. 注入 TLS_ERR_VERIFY 对应异常，确认 TCP_RX_IRQ 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-03-072）。
+3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 DNS_CACHE、MQTT_FIXED_HDR，调用 tls_verify_cert 并立即读回。
+4. 以 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 TP_RX 波形或抓包与 mqtt_connect 输出，按记录延迟/吞吐/误差。
+5. 注入 TLS_ERR_VERIFY 对应异常，确认 TCP_RX_IRQ 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-SW-03-072，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-// R05-SW-03-072 | UDP 与校验和/端口复用 | broker broker5.example.net:1883 | 关闭（明文 1883） | QoS 0
+//  | UDP 与校验和/端口复用 | broker broker5.example.net:1883 | 关闭（明文 1883） | QoS 0
 /* 目标：连接、发布 dev/node-100/telemetry、保持 keepalive 30 s；记录 DNS_CACHE/MQTT_FIXED_HDR */
 int r05_mqtt_publish(const char *payload) {
     /* 1) 打开 TCP/TLS 连接 broker5.example.net:1883，校验 CA/SNI，超时 1000 ms */
@@ -110,34 +107,34 @@ int r05_mqtt_publish(const char *payload) {
     /* 4) 断线指数退避：1 s 起，总重试约 15 s，再调 mqtt_connect() */
     return 0;
 }
-/* platform=c cid=R05-SW-03-072 obj=UDP 与校验和/端口复用 api=tls_verify_cert() reg=DNS_CACHE pin=TP_RX */
+/* platform=c cid= obj=UDP 与校验和/端口复用 api=tls_verify_cert() reg=DNS_CACHE pin=TP_RX */
 ```
 
-配套台架/网络检查命令（R05-SW-03-072，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-SW-03-072 台架/网络检查：UDP 与校验和/端口复用 / 重连退避与超时预算
+#  台架/网络检查：UDP 与校验和/端口复用 / 重连退避与超时预算
 # 期望：broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0%；DNS_CACHE 读回与写入一致，TP_RX 电平/波形正常
 # 若失败：先查 MQTT_FIXED_HDR 状态位、TLS_ERR_VERIFY 与 MQTT_ERR_PROTOCOL，再记录 Broker broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0%
-echo "case=R05-SW-03-072 batch=SW-03 topic=mqtt pin=TP_RX tool=GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets"
+echo "case= batch=SW-03 topic=mqtt pin=TP_RX tool=GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets"
 ```
 
 
-调试记录 R05-SW-03-072：UDP 与校验和/端口复用 连接 broker5.example.net 时出现 MQTT_ERR_PROTOCOL；先核对系统时间、证书链与 TP_RX 电平，再读回 DNS_CACHE/MQTT_FIXED_HDR，发现 tls_verify_cert() 配置与对端不匹配；修改后复测通过并留下抓包证据。
+调试记录：UDP 与校验和/端口复用连接 broker5.example.net 时出现 MQTT_ERR_PROTOCOL；先核对系统时间、证书链与 TP_RX 电平，再读回 DNS_CACHE/MQTT_FIXED_HDR，发现 tls_verify_cert 配置与对端不匹配；修改后复测通过并留下抓包证据。
 
 ## 知识点 5：从DNS_CACHE看UDP 与校验和/端口复用的重连退避与超时预算
 
-协议与硬件共享同一时间基准时，R05-SW-03-072 要求计算时序预算：BDP 625.0 B、TLS 握手 18 ms。在 基础 场景，R05-SW-03-072 还把 UDP 与校验和/端口复用 的 重连退避与超时预算 与环境联系起来：温度与供电波动会改变晶振频偏、发射功率与误包率，需要留出 37.8 dB 以上余量。
+协议与硬件共享同一时间基准时，要求计算时序预算：BDP 625.0 B、TLS 握手 18 ms。在基础场景，还把 UDP 与校验和/端口复用的重连退避与超时预算与环境联系起来：温度与供电波动会改变晶振频偏、发射功率与误包率，需要留出 37.8 dB 以上余量。
 
-- 平台事实（R05-SW-03-072）：MQTT 3.1.1 CONNECT 变量头含协议名 'MQTT'、级别 4、连接标志、keepalive；QoS 1 需 PUBACK 确认并带报文 ID。
-- 对象与接口（R05-SW-03-072）：UDP 与校验和/端口复用 必须同时核对 TP_RX、DNS_CACHE 与 MQTT_FIXED_HDR 的实测/读回条件。
-- 公式展开（R05-SW-03-072）：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
+- 平台事实：MQTT 3.1.1 CONNECT 变量头含协议名 'MQTT'、级别 4、连接标志、keepalive；QoS 1 需 PUBACK 确认并带报文 ID。
+- 对象与接口：UDP 与校验和/端口复用必须同时核对 TP_RX、DNS_CACHE 与 MQTT_FIXED_HDR 的实测/读回条件。
+- 公式展开：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
 
-R05-SW-03-072 的公式口径按 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-SW-03-072 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 资料口径）：
+ 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 资料口径）：
 
-| 基线项（R05-SW-03-072） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 240 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -148,11 +145,11 @@ R05-SW-03-072 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 �
 
 ## 知识点 6：UDP 与校验和/端口复用的重连退避与超时预算数据表与误差
 
-R05-SW-03-072 对 UDP 与校验和/端口复用 做拉偏：供电 ±10%、距离/负载按 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 扩展 1.5 倍，确认仍满足容差与恢复时间。复核 UDP 与校验和/端口复用 的 重连退避与超时预算（R05-SW-03-072）需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
+ 对 UDP 与校验和/端口复用做拉偏：供电 ±10%、距离/负载按 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 扩展 1.5 倍，确认仍满足容差与恢复时间。复核 UDP 与校验和/端口复用的重连退避与超时预算需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
 
-R05-SW-03-072 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
+ 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
 
-| 测量项（R05-SW-03-072） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker5.example.net:1883 | 关闭（明文 1883） / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -160,29 +157,33 @@ R05-SW-03-072 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C�
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | TLS_ERR_VERIFY | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-SW-03-072 的数值口径为 calculated，在 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 复核；超差时按故障树核对 TP_RX 与 MQTT_FIXED_HDR。
+ 的数值口径为 calculated，在 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 复核；超差时按故障树核对 TP_RX 与 MQTT_FIXED_HDR。
 
 ## 知识点 7：UDP 与校验和/端口复用故障树与重连退避与超时预算错误码
 
-处理 UDP 与校验和/端口复用 的 重连退避与超时预算 故障时，R05-SW-03-072 要求先把重连退避与保护阈值留出，避免反复重启或 Join 风暴掩盖真实问题。R05-SW-03-072 提醒：UDP 与校验和/端口复用 的 MQTT_ERR_PROTOCOL 可能是上游问题的下游表现，例如供电跌落触发复位、时间跳变导致证书校验失败。
+处理 UDP 与校验和/端口复用的重连退避与超时预算故障时，要求先把重连退避与保护阈值留出，避免反复重启或 Join 风暴掩盖真实问题。提醒：UDP 与校验和/端口复用的 MQTT_ERR_PROTOCOL 可能是上游问题的下游表现，例如供电跌落触发复位、时间跳变导致证书校验失败。
 
-R05-SW-03-072 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-SW-03-072） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | TP_RX 复用、时钟/供电、DNS_CACHE 未使能 | 读回 DNS_CACHE 与 MQTT_FIXED_HDR，量供电 3.3 V | 按初始化顺序修复并回归 |
 | TLS_ERR_VERIFY | 配置错误/天线匹配/远端不可达/证书问题 | 查 TCP_RX_IRQ 计数、TP_RX 波形与抓包 | 修正配置、匹配或证书后重试 |
 | MQTT_ERR_PROTOCOL | 信号弱/信道干扰/时序或超时不匹配 | 记录 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-SW-03-072 的边界测试覆盖 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 TLS_ERR_VERIFY / MQTT_ERR_PROTOCOL，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 broker5.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 TLS_ERR_VERIFY / MQTT_ERR_PROTOCOL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-SW-03-072）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 TLS_ERR_VERIFY 与 MQTT_ERR_PROTOCOL；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 TLS_ERR_VERIFY 与 MQTT_ERR_PROTOCOL；修复前后写回复盘表。
 
-## 交叉链接（R05-SW-03-072）
+## 交叉链接
 
-以下链接用于把 R05-SW-03-072 中的 UDP 与校验和/端口复用 与 重连退避与超时预算 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 UDP 与校验和/端口复用与重连退避与超时预算放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
-- [深化：Wi-Fi 抓包与空口分析：时钟/晶振频偏与载波（进阶）](/docs/hardware/r05-hw-09-deepen/r05-deepen-hw-09-024)（硬件开发 · HW-09）
+- [Wi-Fi 抓包与空口分析：时钟/晶振频偏与载波（进阶）](/docs/hardware/r05-hw-09-deepen/r05-deepen-hw-09-024)（硬件开发 · HW-09）
 - [带宽/隐私/云端协议阶段：常见卡点与突破（实战）](/docs/course/r05-cr08-edge-ai-network-route/026-mqtt-03-15-stuck-points)（课程路线 · CR-08）
 - [nRF5340 双核无线 SoC：低功耗域与唤醒源（弱网）](/docs/chips/r05-ch04-nrf-wireless/018-ble-02-08-lowpower-wake)（芯片专栏 · CH-04）
+
+---
+
+**上一篇**：[ICMP 与网络排错工具：协议帧格式与字段解析（抓包）](./024-mqtt-13-03-frame-parse.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TCP 状态机与异常状态：内存/栈/缓冲核算（清单）](./026-mqtt-04-19-memory-budget.md)

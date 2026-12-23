@@ -1,15 +1,13 @@
 ---
-title: "Linux pinmux/设备树/工具 引脚映射速查表：SPI 设备（Orange Pi (Allwinner H3/H6) · R01-003）"
-description: "Linux pinmux/设备树/工具 引脚映射速查表：SPI 设备；适用 Orange Pi (Allwinner H3/H6) 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具引脚映射速查表：SPI 设备（Orange Pi (Allwinner H3/H6)）"
+description: "Linux pinmux/设备树/工具引脚映射速查表：SPI 设备；适用 Orange Pi (Allwinner H3/H6) 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Orange Pi (Allwinner H3/H6) / libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x"
@@ -20,9 +18,9 @@ sources:
   - "Linux pinmux/设备树/工具 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 引脚映射速查表：SPI 设备（Orange Pi (Allwinner H3/H6) · R01-003）
+# Linux pinmux/设备树/工具引脚映射速查表：SPI 设备（Orange Pi (Allwinner H3/H6)）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Orange Pi (Allwinner H3/H6)）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Orange Pi (Allwinner H3/H6)）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| SPI 设备 | /dev/spidev0.0、'spidev_test -D /dev/spidev0.0 -s 1000000' | 确认 'dtparam=spi=on'/overlay、引脚复用与 CS 数量；回环测试 MOSI-MISO | 按 Linux pinmux/设备树/工具 数据手册确认默认功能/上下拉后使用 |
-| PWM/定时器资源（Linux pinmux/设备树/工具） | ARM64/ARM32/RISC-V Linux 单板机（统一 libgpiod/设备树生态） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 Linux pinmux/设备树/工具 数据手册确认默认功能/上下拉后使用 |
-| GPIO 10 / 9 / 11 / 8 / 7 | SPI0 MOSI/MISO/SCLK/CE0/CE1 | 启用 'dtparam=spi=on' 或 overlay；'/dev/spidev0.0'；4 线模式注意 CS 数量 | 按 Linux pinmux/设备树/工具 数据手册确认默认功能/上下拉后使用 |
-| I2C 设备 | /dev/i2c-1、'i2cdetect -y 1'、'i2ctransfer' | 启用 overlay/设备树节点；上拉与地址冲突先排查；'i2cget/set' 调试寄存器 | 按 Linux pinmux/设备树/工具 数据手册确认默认功能/上下拉后使用 |
-| GPIO 2 (I2C1 SDA) | RPi / 类树莓派排针常用 I2C1 SDA | 3.3V 逻辑；上拉 4.7kΩ；'gpioinfo' 查看 line 占用；libgpiod v2 用 'gpioset' 注意参数格式 | 按 Linux pinmux/设备树/工具 数据手册确认默认功能/上下拉后使用 |
-| sysfs GPIO（旧） | /sys/class/gpio/export、direction、value | 已弃用，新内核可能需 'gpio-sysfs' 兼容；不要在新项目中使用，迁移到 libgpiod | 按 Linux pinmux/设备树/工具 数据手册确认默认功能/上下拉后使用 |
+| SPI 设备 | /dev/spidev0.0、'spidev_test -D /dev/spidev0.0 -s 1000000' | 确认 'dtparam=spi=on'/overlay、引脚复用与 CS 数量；回环测试 MOSI-MISO | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| PWM/定时器资源（Linux pinmux/设备树/工具） | ARM64/ARM32/RISC-V Linux 单板机（统一 libgpiod/设备树生态） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| GPIO 10 / 9 / 11 / 8 / 7 | SPI0 MOSI/MISO/SCLK/CE0/CE1 | 启用 'dtparam=spi=on' 或 overlay；'/dev/spidev0.0'；4 线模式注意 CS 数量 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| I2C 设备 | /dev/i2c-1、'i2cdetect -y 1'、'i2ctransfer' | 启用 overlay/设备树节点；上拉与地址冲突先排查；'i2cget/set' 调试寄存器 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| GPIO 2 (I2C1 SDA) | RPi / 类树莓派排针常用 I2C1 SDA | 3.3V 逻辑；上拉 4.7kΩ；'gpioinfo' 查看 line 占用；libgpiod v2 用 'gpioset' 注意参数格式 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| sysfs GPIO（旧） | /sys/class/gpio/export、direction、value | 已弃用，新内核可能需 'gpio-sysfs' 兼容；不要在新项目中使用，迁移到 libgpiod | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 引脚与总线排查片段（R01）
+# Linux pinmux/设备树/工具 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-本表用于 Linux pinmux/设备树/工具 的「SPI 设备」核对：先确认供电/共地与 Orange Pi (Allwinner H3/H6) 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于 Linux pinmux/设备树/工具的「SPI 设备」核对：先确认供电/共地与 Orange Pi (Allwinner H3/H6) 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：确认 `dtparam=spi=on`/overlay、引脚复用与 CS 数量；回环测试 MOSI-MISO。
 - 边界条件：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「SPI 设备」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「SPI 设备」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「SPI 设备」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-linux-tools-pinout-007](./r01-linux-tools-pinout-007.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具引脚映射速查表：ADC / IIO（Radxa Rock](./r01-linux-tools-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具引脚映射速查表：下载与调试接口（Linux pinmux](./r01-linux-tools-pinout-004.md)

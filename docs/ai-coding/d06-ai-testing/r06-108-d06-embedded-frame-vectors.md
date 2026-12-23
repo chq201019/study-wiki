@@ -1,9 +1,8 @@
 ---
-title: "嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
-description: "嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "embedded", "frame"]
+title: "嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
+description: "嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "frame"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
+# 嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
 
-基线 wzes41：校验 0x9E3D，重试 3 轮，接口 DMA，总线 CAN。 核对 wzes41：偏移 0xB8A3、总线 ADC、电压 2.9 V、重试 4 轮；主题 嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量。 配置 wzes41：步长 17 B，阈值 88 %，电流 465 mA，时钟 232 MHz，掩码 0x1F60。
+基线 wzes41：校验 0x9E3D，重试 3 轮，接口 DMA，总线 CAN。核对 wzes41：偏移 0xB8A3、总线 ADC、电压 2.9 V、重试 4 轮；主题嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量。配置 wzes41：步长 17 B，阈值 88 %，电流 465 mA，时钟 232 MHz，掩码 0x1F60。
 
 ## 适用范围与核验口径（eqbigj）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wzes41：样本 50 条，总线 DMA，电流 281 mA，偏移 0xA390。 示例 wzes41：频率 321 kHz；时钟 74 MHz；电压 2.0 V；接口 DMA。 跟踪 wzes41：样本 113 份、校验 0x0281、温度 95 °C、偏移 0xA390、电流 891 mA、掩码 0x8F53。
+配置 wzes41：样本 50 条，总线 DMA，电流 281 mA，偏移 0xA390。示例 wzes41：频率 321 kHz；时钟 74 MHz；电压 2.0 V；接口 DMA。跟踪 wzes41：样本 113 份、校验 0x0281、温度 95 °C、偏移 0xA390、电流 891 mA、掩码 0x8F53。
 
 ## 核心要点（8 条）（eqbigj）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k frame_vectors` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-108） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-108） |
 
-配置 wzes41：总线 I2C，重试 8 轮，接口 CAN，电压 2.7 V。 对照 wzes41：功率 671 mW，接口 GPIO，偏移 0xA67C，校验 0x1B68，掩码 0x1F60，重试 1 次。 跟踪 wzes41：接口 UART；电压 3.3 V；校验 0x7FB1；样本 54 条。
+配置 wzes41：总线 I2C，重试 8 轮，接口 CAN，电压 2.7 V。对照 wzes41：功率 671 mW，接口 GPIO，偏移 0xA67C，校验 0x1B68，掩码 0x1F60，重试 1 次。跟踪 wzes41：接口 UART；电压 3.3 V；校验 0x7FB1；样本 54 条。
 
 ```c
 #include <stdint.h>
@@ -96,7 +95,7 @@ python3 scripts/ci_gate.py --min-tests 31 --diff-coverage 0.87 --report reports/
 
 ## 可核验事实清单（10 条）（eqbigj）
 
-- **事实 1：** 记录 D06-new-108：协议分帧测试向量 使用 Unity + CMock / pytest-embedded / Renode，主命令 `ceedling test:all`（0x09FC / 63 ms / 2.2 V / SPI / E0194 / 核验日期：2026-12-17）（D06-new-108）
+- **事实 1：** 记录 D06-new-108：协议分帧测试向量使用 Unity + CMock / pytest-embedded / Renode，主命令 `ceedling test:all`（0x09FC / 63 ms / 2.2 V / SPI / E0194 / 核验日期：2026-12-17）（D06-new-108）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「协议分帧测试向量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B92 / 76 ms / 2.3 V / ADC / E0197 / 核验日期：2026-12-17）（D06-new-108）
 - **事实 3：** 失败模式：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x0092 / 89 ms / 2.4 V / SPI / E0200 / 核验日期：2026-12-17）（D06-new-108）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0603 / 102 ms / 2.5 V / UART / E0203 / 核验日期：2026-12-17）（D06-new-108）
@@ -144,31 +143,34 @@ python3 scripts/ci_gate.py --min-tests 31 --diff-coverage 0.87 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004048 / 48 MHz / 82 ms / 3.1 V / 91% / 136 KB / R06-D06 / E0796 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004048 / 48 MHz / 82 ms / 3.1 V / 91% / 136 KB / E0796 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eqbigj）
 
-复核 wzes41：时钟 24 MHz，偏移 0x2F1D，样本 51 条，频率 511 kHz，阈值 61 %。 核对 wzes41：电压 2.9 V；超时 102 ms；阈值 57 %；时钟 123 MHz；接口 DMA。 样例 wzes41：步长 3 B；电流 389 mA；电压 2.1 V；功率 121 mW；命令 ceedling test:all。
+复核 wzes41：时钟 24 MHz，偏移 0x2F1D，样本 51 条，频率 511 kHz，阈值 61 %。核对 wzes41：电压 2.9 V；超时 102 ms；阈值 57 %；时钟 123 MHz；接口 DMA。样例 wzes41：步长 3 B；电流 389 mA；电压 2.1 V；功率 121 mW；命令 ceedling test:all。
 
-对照 wzes41：电流 558 mA；重试 2 轮；校验 0x7FB1；样本 56 条；功率 87 mW。 验收 wzes41：温度 45 °C；电流 137 mA；样本 87 组；时钟 156 MHz；掩码 0x1F60。 基线 wzes41：时钟 140 MHz；电流 511 mA；接口 DMA；电压 2.5 V。
+对照 wzes41：电流 558 mA；重试 2 轮；校验 0x7FB1；样本 56 条；功率 87 mW。验收 wzes41：温度 45 °C；电流 137 mA；样本 87 组；时钟 156 MHz；掩码 0x1F60。基线 wzes41：时钟 140 MHz；电流 511 mA；接口 DMA；电压 2.5 V。
 
-跟踪 wzes41：阈值 61 %；重试 4 次；接口 SPI；校验 0x1B68；步长 63 KB；电压 1.9 V。 配置 wzes41：阈值 91 %，样本 45 条，总线 UART，电流 662 mA，校验 0x3F9A。 核对 wzes41：接口 SPI；超时 351 ms；功率 460 mW；重试 7 次；频率 470 kHz。 对照 wzes41：重试 6 轮；时钟 206 MHz；温度 48 °C；频率 441 kHz；步长 64 B。 验收 wzes41：频率 155 kHz；校验 0x0281；电压 2.3 V；接口 ADC。
+跟踪 wzes41：阈值 61 %；重试 4 次；接口 SPI；校验 0x1B68；步长 63 KB；电压 1.9 V。配置 wzes41：阈值 91 %，样本 45 条，总线 UART，电流 662 mA，校验 0x3F9A。核对 wzes41：接口 SPI；超时 351 ms；功率 460 mW；重试 7 次；频率 470 kHz。对照 wzes41：重试 6 轮；时钟 206 MHz；温度 48 °C；频率 441 kHz；步长 64 B。验收 wzes41：频率 155 kHz；校验 0x0281；电压 2.3 V；接口 ADC。
 
 ## 关联阅读（eqbigj）
 
-- R06 原位补强原页：[r01-004-testing-hardware.md](r01-004-testing-hardware.md)
-- 同模块 R06 关联页（D06-new-010）：[r06-010-d06-unit-fixed-point.md](r06-010-d06-unit-fixed-point.md)
+- 同模块关联页（D06-new-010）：[r06-010-d06-unit-fixed-point.md](r06-010-d06-unit-fixed-point.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 fem80：样本 12 条，阈值 89%，超时 291 ms，校验 0x0811，GPIO 总线 213 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量，核验日期 2026-12-17。 记录 fem80：样本 92 条，阈值 83%，超时 423 ms，校验 0x00A2，SPI 总线 193 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量，核验日期 2026-12-17。
+记录 fem80：样本 12 条，阈值 89%，超时 291 ms，校验 0x0811，GPIO 总线 213 MHz，主题嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量，核验日期 2026-12-17。记录 fem80：样本 92 条，阈值 83%，超时 423 ms，校验 0x00A2，SPI 总线 193 MHz，主题嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（eqbigj）
 
-基线 wzes41：样本 95 条，功率 322 mW，掩码 0xC78C，频率 399 kHz。 样例 wzes41：阈值 58 %，掩码 0xD421，电压 3.6 V，偏移 0xA390，频率 775 kHz。 样例 wzes41：超时 148 ms，步长 22 B，阈值 55 %，功率 529 mW，电流 180 mA。 样例 wzes41：时钟 114 MHz；偏移 0x2F1D；超时 199 ms；总线 DMA。 提醒 wzes41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量」记录不符以官方最新页面为准。 核对 wzes41：记录 D06-new-108 的主题为「嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+基线 wzes41：样本 95 条，功率 322 mW，掩码 0xC78C，频率 399 kHz。样例 wzes41：阈值 58 %，掩码 0xD421，电压 3.6 V，偏移 0xA390，频率 775 kHz。样例 wzes41：超时 148 ms，步长 22 B，阈值 55 %，功率 529 mW，电流 180 mA。样例 wzes41：时钟 114 MHz；偏移 0x2F1D；超时 199 ms；总线 DMA。提醒 wzes41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量」记录不符以官方最新页面为准。核对 wzes41：记录 D06-new-108 的主题为「嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试：窗口看门狗的寄存器位域、DMA/定时器、RTOS](./r06-107-d06-embedded-watchdog-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试：优先级天花板的寄存器位域、DMA/定时器、RTO](./r06-109-d06-embedded-priority-ceiling.md)

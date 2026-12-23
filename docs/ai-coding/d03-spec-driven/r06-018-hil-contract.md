@@ -1,9 +1,8 @@
 ---
 title: "规格驱动：嵌入式 HIL 的接口契约"
-description: "嵌入式 HIL · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "hil", "contract"]
+description: "嵌入式 HIL · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 规格驱动：嵌入式 HIL 的接口契约
 
-复核 fstt48：样本 78 条，时钟 32 MHz，超时 250 ms，偏移 0x23FC。 跟踪 fstt48：超时 303 ms；重试 5 轮；总线 GPIO；掩码 0x6CDA；温度 27 °C；偏移 0x4492；主题 嵌入式 HIL · 接口契约。 基线 fstt48：超时 475 ms；时钟 191 MHz；步长 41 KB；阈值 55 %；掩码 0x37D1。
+复核 fstt48：样本 78 条，时钟 32 MHz，超时 250 ms，偏移 0x23FC。跟踪 fstt48：超时 303 ms；重试 5 轮；总线 GPIO；掩码 0x6CDA；温度 27 °C；偏移 0x4492；主题嵌入式 HIL · 接口契约。基线 fstt48：超时 475 ms；时钟 191 MHz；步长 41 KB；阈值 55 %；掩码 0x37D1。
 
 ## 适用范围与核验口径（zmmlkv）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 fstt48：校验 0x680D；总线 PWM；时钟 200 MHz；重试 5 次。 配置 fstt48：步长 35 B、温度 88 °C、时钟 169 MHz、接口 GPIO。 口径 fstt48：总线 I2C，功率 390 mW，样本 74 份，接口 CAN，温度 34 °C，阈值 76 %。
+复核 fstt48：校验 0x680D；总线 PWM；时钟 200 MHz；重试 5 次。配置 fstt48：步长 35 B、温度 88 °C、时钟 169 MHz、接口 GPIO。口径 fstt48：总线 I2C，功率 390 mW，样本 74 份，接口 CAN，温度 34 °C，阈值 76 %。
 
 ## 核心要点（8 条）（zmmlkv）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-018） |
 | `pytest -q -k hil_contract --junitxml=reports/hil-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-018） |
 
-记录 fstt48：接口 CAN，总线 UART，电流 665 mA，步长 40 KB，重试 1 次，掩码 0x2785。 归档 fstt48：功率 826 mW，偏移 0xA5D6，电流 124 mA，时钟 190 MHz，接口 GPIO，超时 445 ms。 样例 fstt48：电流 668 mA、接口 GPIO、温度 36 °C、电压 3.5 V。
+记录 fstt48：接口 CAN，总线 UART，电流 665 mA，步长 40 KB，重试 1 次，掩码 0x2785。归档 fstt48：功率 826 mW，偏移 0xA5D6，电流 124 mA，时钟 190 MHz，接口 GPIO，超时 445 ms。样例 fstt48：电流 668 mA、接口 GPIO、温度 36 °C、电压 3.5 V。
 
 ```yaml
 # openapi.yaml（D03-new-018）
@@ -142,27 +141,31 @@ def test_acceptance_hil_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007014 / 72 MHz / 30 ms / 3.4 V / 74% / 84 KB / R06-D03 / E0464 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007014 / 72 MHz / 30 ms / 3.4 V / 74% / 84 KB / E0464 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zmmlkv）
 
-对照 fstt48：接口 PWM、掩码 0xC8C6、样本 77 条、步长 64 KB、偏移 0x053D。 示例 fstt48：频率 273 kHz；温度 86 °C；重试 3 轮；阈值 93 %。 配置 fstt48：超时 95 ms，总线 PWM，温度 81 °C，频率 644 kHz；命令 pytest --collect-only -q。
+对照 fstt48：接口 PWM、掩码 0xC8C6、样本 77 条、步长 64 KB、偏移 0x053D。示例 fstt48：频率 273 kHz；温度 86 °C；重试 3 轮；阈值 93 %。配置 fstt48：超时 95 ms，总线 PWM，温度 81 °C，频率 644 kHz；命令 pytest --collect-only -q。
 
-核对 fstt48：频率 478 kHz；样本 108 条；电流 645 mA；校验 0xC51E；阈值 56 %。 复核 fstt48：频率 612 kHz；接口 CAN；校验 0x25E6；步长 29 B；电流 810 mA。 基线 fstt48：频率 734 kHz；时钟 160 MHz；电流 498 mA；重试 1 次；总线 PWM。
+核对 fstt48：频率 478 kHz；样本 108 条；电流 645 mA；校验 0xC51E；阈值 56 %。复核 fstt48：频率 612 kHz；接口 CAN；校验 0x25E6；步长 29 B；电流 810 mA。基线 fstt48：频率 734 kHz；时钟 160 MHz；电流 498 mA；重试 1 次；总线 PWM。
 
-口径 fstt48：样本 56 条；步长 5 KB；时钟 217 MHz；功率 518 mW；校验 0xABD0。 记录 fstt48：掩码 0x9AFE；样本 38 份；功率 797 mW；总线 UART；重试 3 次；电流 94 mA。 对照 fstt48：掩码 0x9AFE，校验 0x41DB，重试 4 轮，温度 90 °C。 验收 fstt48：电压 3.4 V，校验 0x41DB，时钟 220 MHz，样本 99 条，偏移 0x053D。 跟踪 fstt48：步长 59 B；总线 UART；掩码 0xC350；温度 15 °C；电流 493 mA；电压 2.2 V。
+口径 fstt48：样本 56 条；步长 5 KB；时钟 217 MHz；功率 518 mW；校验 0xABD0。记录 fstt48：掩码 0x9AFE；样本 38 份；功率 797 mW；总线 UART；重试 3 次；电流 94 mA。对照 fstt48：掩码 0x9AFE，校验 0x41DB，重试 4 轮，温度 90 °C。验收 fstt48：电压 3.4 V，校验 0x41DB，时钟 220 MHz，样本 99 条，偏移 0x053D。跟踪 fstt48：步长 59 B；总线 UART；掩码 0xC350；温度 15 °C；电流 493 mA；电压 2.2 V。
 
 ## 关联阅读（zmmlkv）
 
-- R06 配套深化页：[r06-deepen-018-hil-contract.md](r06-deepen-018-hil-contract.md)
-- 同模块 R06 关联页（D03-new-003）：[r06-003-unit-contract.md](r06-003-unit-contract.md)
+- 配套深化页：[r06-deepen-018-hil-contract.md](r06-deepen-018-hil-contract.md)
+- 同模块关联页（D03-new-003）：[r06-003-unit-contract.md](r06-003-unit-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zmmlkv）
 
-基线 fstt48：重试 2 次、电压 2.2 V、校验 0x25E6、电流 858 mA、偏移 0x053D、步长 3 KB。 样例 fstt48：电压 3.3 V；总线 DMA；频率 229 kHz；重试 7 轮；接口 GPIO；功率 190 mW。 基线 fstt48：样本 49 份、温度 66 °C、偏移 0xB6B4、功率 725 mW、步长 10 B。 基线 fstt48：频率 304 kHz；阈值 90 %；接口 ADC；电压 3.5 V。 提醒 fstt48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 接口契约」记录不符以官方最新页面为准。 核对 fstt48：记录 D03-new-018 的主题为「嵌入式 HIL · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+基线 fstt48：重试 2 次、电压 2.2 V、校验 0x25E6、电流 858 mA、偏移 0x053D、步长 3 KB。样例 fstt48：电压 3.3 V；总线 DMA；频率 229 kHz；重试 7 轮；接口 GPIO；功率 190 mW。基线 fstt48：样本 49 份、温度 66 °C、偏移 0xB6B4、功率 725 mW、步长 10 B。基线 fstt48：频率 304 kHz；阈值 90 %；接口 ADC；电压 3.5 V。提醒 fstt48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 接口契约」记录不符以官方最新页面为准。核对 fstt48：记录 D03-new-018 的主题为「嵌入式 HIL · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的ADR 决策记录](./r06-017-hil-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的Given-When-Then 验收](./r06-019-hil-gherkin.md)

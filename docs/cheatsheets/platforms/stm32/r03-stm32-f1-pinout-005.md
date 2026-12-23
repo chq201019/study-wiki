@@ -1,18 +1,16 @@
 ---
-title: "STM32F1 引脚映射速查表：CAN 隔离收发器与共模电感引脚（Nucleo-F103RB · R03-005）"
-description: "STM32F1 引脚映射速查表：CAN 隔离收发器与共模电感引脚；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F1 引脚映射速查表：CAN 隔离收发器与共模电感引脚（Nucleo-F103RB）"
+description: "STM32F1 引脚映射速查表：CAN 隔离收发器与共模电感引脚；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f1"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f1"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Nucleo-F103RB / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F103 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F1 引脚映射速查表：CAN 隔离收发器与共模电感引脚（Nucleo-F103RB · R03-005）
+# STM32F1 引脚映射速查表：CAN 隔离收发器与共模电感引脚（Nucleo-F103RB）
 
-> **适用型号/版本**：STM32F1（代表：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32F1（代表：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 隔离收发器与共模电感引脚｜启动、调试与下载避让**：AFIO 重映射可迁移的 TIM/UART 引脚（查 RM0008 表）、PA0（WKUP/EXTI0/TIM2_CH1/ADC_IN0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 arm-none-eabi-size build/firmware.elf。
 7. **CAN 隔离收发器与共模电感引脚｜四类总线交叉复核**：同页还需复核 I2C：I2C1/I2C2；SPI：SPI1/SPI2/SPI3（按封装）；UART：USART1/USART2/USART3（按封装；以免同一引脚被多总线/多外设占用。
 8. **CAN 隔离收发器与共模电感引脚｜典型模块引脚选择**：低功耗唤醒按键（EXTI + Stop）、ADC 光敏（PA1 ADC12_IN1） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 隔离收发器与共模电感引脚｜中断/DMA 引脚限制**：HAL_CAN_ConfigFilter() 与 CAN_MCR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 隔离收发器与共模电感引脚｜中断/DMA 引脚限制**：HAL_CAN_ConfigFilter 与 CAN_MCR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 隔离收发器与共模电感引脚｜封装/板卡差异**：同系列不同封装或板卡（Blue Pill F103C8T6 等）排针引出不同；以板级原理图和 ST RM0008 STM32F101/102/103/105/107 Reference Manual 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **CAN 隔离收发器与共模电感引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 隔离收发器与共模电感引脚｜来源与核验边界**：核验日期 2026-12-16；根据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 ST STM32F103 系列 Errata（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试根据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F1 bxCAN · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-005
+/* STM32Cube STM32F1 bxCAN · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: CAN 隔离收发器与共模电感引脚 | 适用: Nucleo-F103RB | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f1xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -88,7 +86,7 @@ void r03_can_tx(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 Nucleo-F103RB 的「CAN 隔离收发器与共模电感引脚」比对清单比对 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 与 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表），以免把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 Nucleo-F103RB 的「CAN 隔离收发器与共模电感引脚」比对清单比对 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 与 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表），以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,54 +100,54 @@ void r03_can_tx(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「CAN 隔离收发器与共模电感引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（Nucleo-F103RB）：围绕「CAN 隔离收发器与共模电感引脚」在 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 上搭建最小测试，记录 `STM32CubeMX -q project.ioc` 的输出，并查验 `CAN_IER` 的读回值。
-- 任务 B：以 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 作交叉排查，对照 `CAN_BTR` 与 `PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）` 排查波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 作交叉排查，对照 `CAN_BTR` 与 `PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_CAN_ERROR_ACK（无节点 ACK）」边界场景，按本页定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Nucleo-F103RB｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 Nucleo-F103RB｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32F1 | Nucleo-F103RB
+#  复核命令单 | STM32F1 | Nucleo-F103RB
 # 主题: CAN 隔离收发器与共模电感引脚 | 总线: CAN | 焦点: PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）；PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） | PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） / PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 复用与电平核对 | R03-005-P083 |
-| 寄存器与标志 | CAN_IER / CAN_MCR | 示例地址 0x1E；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-005-R392 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T568 |
-| 错误注入与恢复 | HAL_CAN_ERROR_EWG（错误警告） | 轮询超时 8 ms；清标志后重试并记录波形 | R03-005-E462 |
-| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | Nucleo-F103RB；保留日志/抓包/寄存器读回 | R03-005-C391 |
+| 本页引脚组合 | PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）；PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） | PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） / PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） 复用与电平核对 | |
+| 寄存器与标志 | CAN_IER / CAN_MCR | 示例地址 0x1E；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_CAN_ERROR_EWG（错误警告） | 轮询超时 8 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | Nucleo-F103RB；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） → CAN_IER → HAL_CAN_ERROR_EWG（错误警告） → `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-005-stm32-f1-can-2378；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x1E1 DLC=1 14 39 FD 4F D8` | CAN 2.0B 收发抓包比对 | R03-005-V008 |
-| V2 | `ID 0x712 DLC=2 B1 DE CF 0C 15` | CAN 2.0B 收发抓包比对 | R03-005-V388 |
-| V3 | `ID 0x1A3 DLC=6 AA 42 3B E8 E1` | CAN 2.0B 收发抓包比对 | R03-005-V187 |
-| V4 | `ID 0x360 DLC=5 91 77 D8 F6 43` | CAN 2.0B 收发抓包比对 | R03-005-V347 |
-| V5 | `ID 0x41C DLC=3 71 82 0B 5D 20` | CAN 2.0B 收发抓包比对 | R03-005-V335 |
-| V6 | `ID 0x5B7 DLC=6 62 4D AE 51 B2` | CAN 2.0B 收发抓包比对 | R03-005-V089 |
-| V7 | `ID 0x5AD DLC=1 56 10 C8 22 EA` | CAN 2.0B 收发抓包比对 | R03-005-V947 |
-| V8 | `ID 0x69A DLC=5 68 68 63 E2 CE` | CAN 2.0B 收发抓包比对 | R03-005-V780 |
+| V1 | `ID 0x1E1 DLC=1 14 39 FD 4F D8` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x712 DLC=2 B1 DE CF 0C 15` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x1A3 DLC=6 AA 42 3B E8 E1` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x360 DLC=5 91 77 D8 F6 43` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x41C DLC=3 71 82 0B 5D 20` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x5B7 DLC=6 62 4D AE 51 B2` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x5AD DLC=1 56 10 C8 22 EA` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x69A DLC=5 68 68 63 E2 CE` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1E; SPEED=300000; BITRATE=125k; SAMPLE=78; TIMEOUT_MS=8
-echo 'R03-005 can stm32-f1 169252'
+echo ' can stm32-f1 169252'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-005 can stm32-f1 169252'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-stm32-f1-pinout-006.md)
-- [上一轮同类速查表 R02](./r02-stm32-f1-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f1-pinout-006.md)
+- [上一轮同类速查表](./r02-stm32-f1-pinout-005.md)
+
+---
+
+**上一篇**：[STM32F1 引脚映射速查表：CAN 2.0B 收发器与 120Ω 终端引脚（Blue Pil](./r03-stm32-f1-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 引脚映射速查表：CAN 位定时与采样点时钟源引脚（STM32F103C8T6](./r03-stm32-f1-pinout-006.md)

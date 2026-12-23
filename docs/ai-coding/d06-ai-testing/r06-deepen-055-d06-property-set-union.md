@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·集合运算 的 AI 生成测试审查与失败修复——收缩失败"
-description: "属性测试与不变量·集合运算 的测试审查与失败修复（收缩失败）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·集合运算的 AI 生成测试审查与失败修复——收缩失败"
+description: "属性测试与不变量·集合运算的测试审查与失败修复（收缩失败）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-055-d06-property-set-union.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "cargo test property_"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·集合运算 的 AI 生成测试审查与失败修复——收缩失败
+# 属性测试与不变量·集合运算的 AI 生成测试审查与失败修复——收缩失败
 
-归档 xaag93：电压 3.5 V，阈值 72 %，步长 62 KB，总线 I2C。 配置 xaag93：温度 55 °C，样本 13 组，校验 0xAEF3，阈值 72 %；主题 属性测试与不变量·集合运算 的测试审查与失败修复收缩失败。 对照 xaag93：超时 571 ms，电压 2.3 V，掩码 0x029B，功率 466 mW，偏移 0xDF83，总线 GPIO。
+归档 xaag93：电压 3.5 V，阈值 72 %，步长 62 KB，总线 I2C。配置 xaag93：温度 55 °C，样本 13 组，校验 0xAEF3，阈值 72 %；主题属性测试与不变量·集合运算的测试审查与失败修复收缩失败。对照 xaag93：超时 571 ms，电压 2.3 V，掩码 0x029B，功率 466 mW，偏移 0xDF83，总线 GPIO。
 
 ## 适用范围与核验口径（riecay）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 xaag93：掩码 0x0355、重试 6 轮、电流 750 mA、阈值 61 %、总线 GPIO。 口径 xaag93：功率 728 mW；校验 0x6951；步长 57 KB；温度 92 °C；频率 33 kHz；掩码 0x5A3F。 示例 xaag93：重试 2 次，校验 0x6951，阈值 81 %，温度 47 °C，频率 134 kHz。
+配置 xaag93：掩码 0x0355、重试 6 轮、电流 750 mA、阈值 61 %、总线 GPIO。口径 xaag93：功率 728 mW；校验 0x6951；步长 57 KB；温度 92 °C；频率 33 kHz；掩码 0x5A3F。示例 xaag93：重试 2 次，校验 0x6951，阈值 81 %，温度 47 °C，频率 134 kHz。
 
 ## 核心要点（8 条）（riecay）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-055） |
 | `pytest -q -k set_union --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-055） |
 
-记录 xaag93：电压 1.9 V，总线 UART，时钟 70 MHz，温度 80 °C，样本 32 份，掩码 0x5A3F。 跟踪 xaag93：总线 DMA；步长 24 KB；时钟 85 MHz；电流 182 mA；接口 SPI；校验 0xFF5D。 样例 xaag93：偏移 0xB254；电压 3.5 V；温度 75 °C；步长 16 B；掩码 0xB06B。
+记录 xaag93：电压 1.9 V，总线 UART，时钟 70 MHz，温度 80 °C，样本 32 份，掩码 0x5A3F。跟踪 xaag93：总线 DMA；步长 24 KB；时钟 85 MHz；电流 182 mA；接口 SPI；校验 0xFF5D。样例 xaag93：偏移 0xB254；电压 3.5 V；温度 75 °C；步长 16 B；掩码 0xB06B。
 
 ```python
 # AI 生成测试审查与修复（集合运算，问题：收缩失败）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-055"
 
 ## 可核验事实清单（10 条）（riecay）
 
-- **事实 1：** 记录 D06-deepen-055：集合运算 使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x05D8 / 239 ms / 2.3 V / SPI / E0123 / 核验日期：2026-12-17）（D06-deepen-055）
+- **事实 1：** 记录 D06-deepen-055：集合运算使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x05D8 / 239 ms / 2.3 V / SPI / E0123 / 核验日期：2026-12-17）（D06-deepen-055）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「集合运算」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x03B5 / 12 ms / 2.4 V / I2C / E0126 / 核验日期：2026-12-17）（D06-deepen-055）
 - **事实 3：** 失败模式：AI 生成测试出现「收缩失败」：随机种子未固定且失败用例不可复现（0x06C7 / 25 ms / 2.5 V / DMA / E0129 / 核验日期：2026-12-17）（D06-deepen-055）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0952 / 38 ms / 2.6 V / DMA / E0132 / 核验日期：2026-12-17）（D06-deepen-055）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-055"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A094 / 96 MHz / 158 ms / 3.3 V / 84% / 212 KB / R06-D06 / E01034 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A094 / 96 MHz / 158 ms / 3.3 V / 84% / 212 KB / E01034 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（riecay）
 
-样例 xaag93：掩码 0x0355、偏移 0x9D4F、校验 0xAEF3、电压 2.4 V、步长 45 KB、总线 ADC。 基线 xaag93：超时 182 ms，频率 86 kHz，接口 SPI，温度 49 °C，步长 6 KB。 对照 xaag93：频率 426 kHz，功率 729 mW，电压 2.6 V，电流 556 mA，偏移 0xDF83，总线 GPIO；命令 cargo test property_。
+样例 xaag93：掩码 0x0355、偏移 0x9D4F、校验 0xAEF3、电压 2.4 V、步长 45 KB、总线 ADC。基线 xaag93：超时 182 ms，频率 86 kHz，接口 SPI，温度 49 °C，步长 6 KB。对照 xaag93：频率 426 kHz，功率 729 mW，电压 2.6 V，电流 556 mA，偏移 0xDF83，总线 GPIO；命令 cargo test property_。
 
-验收 xaag93：超时 173 ms，掩码 0x2ED2，偏移 0xD3C7，时钟 27 MHz，步长 57 KB，阈值 80 %。 基线 xaag93：总线 GPIO；阈值 94 %；样本 45 条；校验 0x8278；重试 7 次；电压 2.7 V。 跟踪 xaag93：温度 42 °C、功率 509 mW、校验 0xAEF3、电流 58 mA、超时 402 ms。
+验收 xaag93：超时 173 ms，掩码 0x2ED2，偏移 0xD3C7，时钟 27 MHz，步长 57 KB，阈值 80 %。基线 xaag93：总线 GPIO；阈值 94 %；样本 45 条；校验 0x8278；重试 7 次；电压 2.7 V。跟踪 xaag93：温度 42 °C、功率 509 mW、校验 0xAEF3、电流 58 mA、超时 402 ms。
 
-口径 xaag93：电压 2.1 V、掩码 0x2ED2、超时 395 ms、阈值 87 %、步长 9 B。 样例 xaag93：时钟 230 MHz，偏移 0x9D4F，温度 51 °C，阈值 81 %。 基线 xaag93：偏移 0xB254；接口 CAN；功率 745 mW；时钟 89 MHz；频率 720 kHz。 配置 xaag93：样本 18 条，电压 3.4 V，电流 315 mA，阈值 58 %，校验 0xD211。 样例 xaag93：重试 2 轮、功率 453 mW、样本 91 组、超时 323 ms。
+口径 xaag93：电压 2.1 V、掩码 0x2ED2、超时 395 ms、阈值 87 %、步长 9 B。样例 xaag93：时钟 230 MHz，偏移 0x9D4F，温度 51 °C，阈值 81 %。基线 xaag93：偏移 0xB254；接口 CAN；功率 745 mW；时钟 89 MHz；频率 720 kHz。配置 xaag93：样本 18 条，电压 3.4 V，电流 315 mA，阈值 58 %，校验 0xD211。样例 xaag93：重试 2 轮、功率 453 mW、样本 91 组、超时 323 ms。
 
 ## 关联阅读（riecay）
 
-- R06 基础页：[r06-055-d06-property-set-union.md](r06-055-d06-property-set-union.md)
-- 同模块 R06 关联页（D06-new-069）：[r06-069-d06-mutation-assignment-swap.md](r06-069-d06-mutation-assignment-swap.md)
+- 基础页：[r06-055-d06-property-set-union.md](r06-055-d06-property-set-union.md)
+- 同模块关联页（D06-new-069）：[r06-069-d06-mutation-assignment-swap.md](r06-069-d06-mutation-assignment-swap.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（riecay）
 
-对照 xaag93：总线 CAN、偏移 0x9D4F、重试 3 次、温度 29 °C、阈值 86 %。 核对 xaag93：偏移 0xB254，时钟 186 MHz，超时 341 ms，频率 576 kHz。 归档 xaag93：步长 19 KB；样本 56 份；偏移 0xD3C7；总线 CAN。 复核 xaag93：接口 PWM，时钟 60 MHz，掩码 0x029B，步长 60 B，重试 4 次，功率 162 mW。 提醒 xaag93：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·集合运算 的测试审查与失败修复收缩失败」记录不符以官方最新页面为准。 核对 xaag93：记录 D06-deepen-055 的主题为「属性测试与不变量·集合运算 的测试审查与失败修复收缩失败」，命令 cargo test property_ 的退出码与原始输出需一并归档。
+对照 xaag93：总线 CAN、偏移 0x9D4F、重试 3 次、温度 29 °C、阈值 86 %。核对 xaag93：偏移 0xB254，时钟 186 MHz，超时 341 ms，频率 576 kHz。归档 xaag93：步长 19 KB；样本 56 份；偏移 0xD3C7；总线 CAN。复核 xaag93：接口 PWM，时钟 60 MHz，掩码 0x029B，步长 60 B，重试 4 次，功率 162 mW。提醒 xaag93：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·集合运算的测试审查与失败修复收缩失败」记录不符以官方最新页面为准。核对 xaag93：记录 D06-deepen-055 的主题为「属性测试与不变量·集合运算的测试审查与失败修复收缩失败」，命令 cargo test property_ 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·钳位不变量的 AI 生成测试审查与失败修复——慢测试](./r06-deepen-054-d06-property-clamp-bounds.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·解析幂等的 AI 生成测试审查与失败修复——等价变异](./r06-deepen-056-d06-property-parser-idempotent.md)

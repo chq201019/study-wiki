@@ -1,9 +1,8 @@
 ---
 title: "权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错"
-description: "围绕 Goose 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 串口 AT 模组与 UART 日志排错 调试给出命令、权限边界、失败回退与可复现验证（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "新写", "工具事实卡", "at-uart", "topic/uart"]
+description: "围绕 Goose 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合串口 AT 模组与 UART 日志排错调试给出命令、权限边界、失败回退与可复现验证（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # 权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错
 
-「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」不假设读者已记住手册细节，因此把对象「Goose（串口 AT 模组与 UART 日志排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-017）。 本页按 权限审批与网络沙箱 组织：验收命令为 `goose session`，通过标准为「核验 Goose 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751）。
+「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」不假设读者已记住手册细节，因此把对象「Goose（串口 AT 模组与 UART 日志排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-017）。本页按权限审批与网络沙箱组织：验收命令为 `goose session`，通过标准为「核验 Goose 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751）。
 
 ## 场景事实卡：权限审批与网络沙箱手册：Goose ×…（D04-new-017）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Goose（串口 AT 模组与 UART 日志排错 场景） · 记录 D04-new-017 |
-| 主题焦点 | 围绕 Goose 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 串口 AT 模组与 UART 日志排错 调试给出命令、权限边界、失败回退与可复现验证 · 记录 D04-new-017 |
+| 页面对象 | Goose（串口 AT 模组与 UART 日志排错场景） · 记录 D04-new-017 |
+| 主题焦点 | 围绕 Goose 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合串口 AT 模组与 UART 日志排错调试给出命令、权限边界、失败回退与可复现验证 · 记录 D04-new-017 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D04-new-017 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D04-new-017 |
 | 主验证命令 | `goose session` · 记录 D04-new-017 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；桌面应用与 CLI；支持 Anthropic、OpenAI、Google、Ollama、OpenRouter、Bedrock 等。（D04-new-017）
 - **事实 7：** 命令示例：`goose session；goose run -t "任务"；goose configure 选择 provider；扩展用 goose mcp 或内置扩展命令。`（D04-new-017）
 - **事实 8：** 权限与沙箱：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。（D04-new-017）
-- **事实 9：** 补充能力与网络调试映射：使用 Recipe（YAML）封装可复用任务与参数，支持子代理、MCP 扩展与本地模型；适合离线/隐私敏感团队。；本页角度 权限审批与网络沙箱，场景 串口 AT 模组与 UART 日志排错（D04-new-017）
+- **事实 9：** 补充能力与网络调试映射：使用 Recipe（YAML）封装可复用任务与参数，支持子代理、MCP 扩展与本地模型；适合离线/隐私敏感团队。；本页角度权限审批与网络沙箱，场景串口 AT 模组与 UART 日志排错（D04-new-017）
 - **事实 10：** 官方来源：Goose 文档 https://block.github.io/goose/；核验日期 2026-12-16（D04-new-017）
 
 ## 场景说明与限制条件：权限审批与网络沙箱手册：Goose ×…（D04-new-017）
 
-阅读「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」（D04-new-017）前先确认 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按 权限审批与网络沙箱 收集证据并运行 `goose session`。（记录 S5685-6552/1） 操作时先读 Goose 文档 的版本与章节，再对照本地 `goose session` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S5685-6552/2）
+阅读「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」（D04-new-017）前先确认 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按权限审批与网络沙箱收集证据并运行 `goose session`。（记录 S5685-6552/1） 操作时先读 Goose 文档的版本与章节，再对照本地 `goose session` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S5685-6552/2）
 
-记录 D04-new-017 的关键前提：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；对应 S5685-6552 的证据文件。 将 典型故障现象：AT 无响应/乱码 列为 D04-new-017 的必填证据（编号 S5685-6552）。 对 D04-new-017 的验收而言，典型故障现象：AT+CIPSEND 后无 SEND OK；核对通过后登记 S5685-6552。
+记录 D04-new-017 的关键前提：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；对应 S5685-6552 的证据文件。将典型故障现象：AT 无响应/乱码列为 D04-new-017 的必填证据（编号 S5685-6552）。对 D04-new-017 的验收而言，典型故障现象：AT+CIPSEND 后无 SEND OK；核对通过后登记 S5685-6552。
 
-把上述事实落到 串口 AT 模组与 UART 日志排错 场景：日志样例：AT+CWMODE=1 OK，最终以 `goose session` 输出复核（D04-new-017 / S5685-6552）（补充：见「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」）。 面向 串口 AT 模组与 UART 日志排错，日志样例：AT+CIPSEND=5 OK > hello SEND OK；若偏差超阈值，按 D04-new-017 的步骤回退（S5685-6552）。 示例值核对行（D04-new-017 / S5685-6552）：53 B、CRC16=0x67A5、-60 dBm、退避 1 s、token 405/525、费用 USD 0.000751。
+把上述事实落到串口 AT 模组与 UART 日志排错场景：日志样例：AT+CWMODE=1 OK，最终以 `goose session` 输出复核（D04-new-017 / S5685-6552）（补充：见「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」）。面向串口 AT 模组与 UART 日志排错，日志样例：AT+CIPSEND=5 OK > hello SEND OK；若偏差超阈值，按 D04-new-017 的步骤回退（S5685-6552）。示例值核对行（D04-new-017 / S5685-6552）：53 B、CRC16=0x67A5、-60 dBm、退避 1 s、token 405/525、费用 USD 0.000751。
 
-团队复用时把本页的检查清单和模板放入 串口 AT 模组与 UART 日志排错 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」）。（记录 S5685-6552/3） 完成后把本页 D04-new-017 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S5685-6552/4）
+团队复用时把本页的检查清单和模板放入串口 AT 模组与 UART 日志排错的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」）。（记录 S5685-6552/3） 完成后把本页 D04-new-017 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S5685-6552/4）
 
-工作底稿里应保留这一条：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限（D04-new-017 / S5685-6552）。 从 串口 AT 模组与 UART 日志排错 的观测点出发，把工具默认权限当最小授权，未审查外发与记录；D04-new-017 的复跑结果记入 S5685-6552。 复核清单第 D04-new-017 项：规则文件/配置与当前版本字段一致（编号 S5685-6552）。 本页 D04-new-017 的种子算例（S5685-6552）：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（USD 0.000751）。
+工作底稿里应保留这一条：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限（D04-new-017 / S5685-6552）。从串口 AT 模组与 UART 日志排错的观测点出发，把工具默认权限当最小授权，未审查外发与记录；D04-new-017 的复跑结果记入 S5685-6552。复核清单第 D04-new-017 项：规则文件/配置与当前版本字段一致（编号 S5685-6552）。本页 D04-new-017 的种子算例（S5685-6552）：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（USD 0.000751）。
 
-本页 D04-new-017 处理「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」，对象锁定为 Goose（串口 AT 模组与 UART 日志排错 场景），方法以 权限审批与网络沙箱 为主线，先固定 种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751）。（记录 S5685-6552/5） 本页 D04-new-017 的种子算例（S5685-6552）：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（USD 0.000751）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」）。（记录 S5685-6552/6）
+本页 D04-new-017 处理「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」，对象锁定为 Goose（串口 AT 模组与 UART 日志排错场景），方法以权限审批与网络沙箱为主线，先固定种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751）。（记录 S5685-6552/5） 本页 D04-new-017 的种子算例（S5685-6552）：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（USD 0.000751）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」）。（记录 S5685-6552/6）
 
-对 D04-new-017 的验收而言，抓包/日志输出脱敏且不含 token 或密码；核对通过后登记 S5685-6552。 从 串口 AT 模组与 UART 日志排错 的观测点出发，按最小权限配置规则/沙箱并测试越界；D04-new-017 的复跑结果记入 S5685-6552。 对 D04-new-017 的验收而言，工具身份：Goose 属于本地开源 AI 代理，厂商 Block，适用版本 2026-12 当前稳定版（D04-new-017）；核对通过后登记 S5685-6552。
+对 D04-new-017 的验收而言，抓包/日志输出脱敏且不含 token 或密码；核对通过后登记 S5685-6552。从串口 AT 模组与 UART 日志排错的观测点出发，按最小权限配置规则/沙箱并测试越界；D04-new-017 的复跑结果记入 S5685-6552。对 D04-new-017 的验收而言，工具身份：Goose 属于本地开源 AI 代理，厂商 Block，适用版本 2026-12 当前稳定版（D04-new-017）；核对通过后登记 S5685-6552。
 
 ## 实践要点速览（8 条）（D04-new-017）
 
-1. **范围与完成定义。** 「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」的第一约束是边界：对象 Goose（串口 AT 模组与 UART 日志排错 场景），方法 权限审批与网络沙箱，禁止把示例值当实测，任何范围外优化另立任务。 记录 D04-new-017：对象 Goose（串口 AT 模组与 UART 日志排错 场景），方法 权限审批与网络沙箱，验收命令 `goose session`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Goose 文档，噪声日志先裁剪并保留行号。 本页输入标识 tool-17-permission-sandbox，来源锚点 Goose 文档，算例/预算 种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751）。
-3. **事实参数与口径。** 参数与寄存器以 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 为准，写清单位、位宽与条件（如 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…）；涉及写 1 清除/只读位需回读确认。 核验口径 D04-new-017：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D04-new-017：先执行 `goose session` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 核验 Goose 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `goose session` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D04-new-017）：核验 Goose 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。；次级风险：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。。两者都应写成反例/失败注入并加入回归集。 反例记录（D04-new-017）：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。；次级风险 本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751） 记录。 边界记录（D04-new-017）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `goose session` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D04-new-017）：下次重跑 `goose session`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「权限审批与网络沙箱手册：Goose × 串口 AT 模组与 UART 日志排错」的第一约束是边界：对象 Goose（串口 AT 模组与 UART 日志排错场景），方法权限审批与网络沙箱，禁止把示例值当实测，任何范围外优化另立任务。记录 D04-new-017：对象 Goose（串口 AT 模组与 UART 日志排错场景），方法权限审批与网络沙箱，验收命令 `goose session`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Goose 文档，噪声日志先裁剪并保留行号。本页输入标识 tool-17-permission-sandbox，来源锚点 Goose 文档，算例/预算种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751）。
+3. **事实参数与口径。** 参数与寄存器以 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 为准，写清单位、位宽与条件（如 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…）；涉及写 1 清除/只读位需回读确认。核验口径 D04-new-017：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D04-new-017：先执行 `goose session` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖核验 Goose 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `goose session` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D04-new-017）：核验 Goose 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。；次级风险：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。两者都应写成反例/失败注入并加入回归集。反例记录（D04-new-017）：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。；次级风险本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751） 记录。边界记录（D04-new-017）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `goose session` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D04-new-017）：下次重跑 `goose session`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D04-new-017）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 权限审批与网络沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-017）。
+以下命令按串口 AT 模组与 UART 日志排错与权限审批与网络沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-017）。
 
 ```bash
 goose session
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D04-new-017）
 
-- **误区 1：** 把「扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-017）。 纠正：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。（记录 D04-new-017）。
-- **误区 2：** 未核对版本与来源就引用参数：Goose 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D04-new-017）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D04-new-017）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测…，必须保留失败输出与 diff（D04-new-017）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-017）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751） 仅作口径说明，上板需仪器与环境记录（D04-new-017）。 纠正：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。（记录 D04-new-017）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-017）。 纠正：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。（记录 D04-new-017）。
+- **误区 1：** 把「扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-017）。纠正：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。（记录 D04-new-017）。
+- **误区 2：** 未核对版本与来源就引用参数：Goose 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D04-new-017）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D04-new-017）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测…，必须保留失败输出与 diff（D04-new-017）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-017）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5685 示例：帧长 53 B、CRC16=0x67A5、RSSI -60 dBm、退避 1 s、输入约 405 token/输出约 525 token（示例单价折算 USD 0.000751） 仅作口径说明，上板需仪器与环境记录（D04-new-017）。纠正：扩展工具调用可按需授权；建议在容器/临时目录运行并限制文件系统与网络；支持扩展白名单与 recipe 固定步骤。（记录 D04-new-017）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-017）。纠正：本地桌面/CLI 代理，数据发往用户配置的模型与扩展；可配置本地模型与禁用遥测，企业需审查扩展权限。（记录 D04-new-017）。
 
 ## 放行检查（D04-new-017）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-new-017）
 - [ ] 团队席位/预算/退出迁移有记录（D04-new-017）
 - [ ] 已保存 `goose session` 的原始输出、退出码与版本/日期（2026-12-16）（D04-new-017）
-- [ ] 已核对 Goose 文档 的适用版本/章节并标注来源（D04-new-017）
+- [ ] 已核对 Goose 文档的适用版本/章节并标注来源（D04-new-017）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-new-017）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-new-017）
 
 ## 延伸阅读（D04-new-017）
 
-- R05 配套深化页：[r05-deepen-017-tool-17-permission-sandbox-capture-perm.md](r05-deepen-017-tool-17-permission-sandbox-capture-perm.md)
+- 配套深化页：[r05-deepen-017-tool-17-permission-sandbox-capture-perm.md](r05-deepen-017-tool-17-permission-sandbox-capture-perm.md)
 - 同模块关联：[r05-024-tool-24-hooks-gates.md](r05-024-tool-24-hooks-gates.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D04-new-017）
 
-以下来源用于「权限审批与网络沙箱手册：Goose × 串口 AT 模组与…」R05 口径核对（记录 D04-new-017），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「权限审批与网络沙箱手册：Goose × 串口 AT 模组与…」 口径核对（记录 D04-new-017），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-017）
 - Goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-017）
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-017）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-017）
+
+---
+
+**上一篇**：[Qwen Code 配置与规则文件：以太网 PHY/RJ45 链路与 RMII项目落地](./r05-016-tool-16-config-rule.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenHands 配置实录：非交互批量与多文件补丁（GNSS/NFC/ESP-NOW）](./r05-018-tool-18-noninteractive-multifile.md)

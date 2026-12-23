@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 工具链命令速查表：查看产物/信息（RP2040 vs RP2350A/B · R01-005）"
-description: "RP2040/RP2350 跨代 工具链命令速查表：查看产物/信息；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代工具链命令速查表：查看产物/信息（RP2040 vs RP2350A/B）"
+description: "RP2040/RP2350 跨代工具链命令速查表：查看产物/信息；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / RP2040 vs RP2350A/B / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 工具链命令速查表：查看产物/信息（RP2040 vs RP2350A/B · R01-005）
+# RP2040/RP2350 跨代工具链命令速查表：查看产物/信息（RP2040 vs RP2350A/B）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -83,7 +81,7 @@ arduino-cli core install rp2040:rp2040 && arduino-cli compile --fqbn rp2040:rp20
 
 - 易错点：查看 UF2 family ID、程序名、二进制大小；family ID 不匹配会拒刷。
 - 边界条件：platformio.ini 配置 board = pico / pico2 / rpipicow；UF2/OpenOCD 上传。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ arduino-cli core install rp2040:rp2040 && arduino-cli compile --fqbn rp2040:rp20
 - Raspberry Pi RP2040 Datasheet 与 RP2350 Datasheet 对照（2026-12 核验）
 - Raspberry Pi Pico / Pico 2 Datasheet 与 Pinout 对照
 - Raspberry Pi pico-sdk v2.1.x Migration Guide RP2040→RP2350
-- RP2040/RP2350 跨代 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- RP2040/RP2350 跨代官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ arduino-cli core install rp2040:rp2040 && arduino-cli compile --fqbn rp2040:rp20
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rp2040-rp2350-cross-toolchain-002](./r01-rp2040-rp2350-cross-toolchain-002.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代工具链命令速查表：复制到 RPI-RP2（Raspberry](./r01-rp2040-rp2350-cross-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代工具链命令速查表：CMake 清理重配（Pico W vs P](./r01-rp2040-rp2350-cross-toolchain-006.md)

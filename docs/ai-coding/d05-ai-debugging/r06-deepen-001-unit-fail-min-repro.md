@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：单元测试失败定位 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "单元测试失败定位 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "unit-fail", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：单元测试失败定位的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "单元测试失败定位 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-001-unit-fail-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：单元测试失败定位 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：单元测试失败定位的最小复现已观测证据—— 失败案例、复现验证与清单
 
-复核 niml83：时钟 119 MHz，阈值 72 %，步长 52 KB，偏移 0x5573，总线 GPIO。 记录 niml83：总线 I2C，接口 CAN，掩码 0xD9D5，电压 2.4 V，超时 279 ms；主题 单元测试失败定位 · 最小复现已观测证据。 跟踪 niml83：时钟 190 MHz、阈值 87 %、超时 556 ms、接口 SPI、电流 62 mA、温度 40 °C。
+复核 niml83：时钟 119 MHz，阈值 72 %，步长 52 KB，偏移 0x5573，总线 GPIO。记录 niml83：总线 I2C，接口 CAN，掩码 0xD9D5，电压 2.4 V，超时 279 ms；主题单元测试失败定位 · 最小复现已观测证据。跟踪 niml83：时钟 190 MHz、阈值 87 %、超时 556 ms、接口 SPI、电流 62 mA、温度 40 °C。
 
 ## 适用范围与核验口径（uezirk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 niml83：步长 58 KB、超时 227 ms、阈值 78 %、偏移 0x5573、功率 754 mW、总线 GPIO。 复核 niml83：温度 49 °C，超时 128 ms，总线 ADC，电压 1.9 V，功率 560 mW，时钟 144 MHz。 记录 niml83：掩码 0xC194，重试 1 次，总线 ADC，校验 0x5578，接口 DMA，偏移 0xDEFC。
+对照 niml83：步长 58 KB、超时 227 ms、阈值 78 %、偏移 0x5573、功率 754 mW、总线 GPIO。复核 niml83：温度 49 °C，超时 128 ms，总线 ADC，电压 1.9 V，功率 560 mW，时钟 144 MHz。记录 niml83：掩码 0xC194，重试 1 次，总线 ADC，校验 0x5578，接口 DMA，偏移 0xDEFC。
 
 ## 核心要点（8 条）（uezirk）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-001） |
 | `pytest -q -k unit_fail_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-001） |
 
-样例 niml83：总线 UART、接口 CAN、功率 876 mW、掩码 0x3F8D。 跟踪 niml83：重试 6 次；超时 557 ms；电压 3.2 V；温度 43 °C。 跟踪 niml83：频率 325 kHz、重试 6 轮、步长 6 KB、时钟 8 MHz、总线 PWM、温度 81 °C。
+样例 niml83：总线 UART、接口 CAN、功率 876 mW、掩码 0x3F8D。跟踪 niml83：重试 6 次；超时 557 ms；电压 3.2 V；温度 43 °C。跟踪 niml83：频率 325 kHz、重试 6 轮、步长 6 KB、时钟 8 MHz、总线 PWM、温度 81 °C。
 
 ```python
 # 主题：单元测试失败定位 · 最小复现已观测证据（D05-deepen-001）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008028 / 80 MHz / 50 ms / 3.1 V / 71% / 104 KB / R06-D05 / E0986 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008028 / 80 MHz / 50 ms / 3.1 V / 71% / 104 KB / E0986 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uezirk）
 
-归档 niml83：总线 UART，步长 42 B，温度 34 °C，时钟 128 MHz，样本 37 组，电压 2.9 V。 对照 niml83：频率 452 kHz，阈值 75 %，功率 500 mW，接口 PWM。 跟踪 niml83：接口 PWM，偏移 0x8B6D，电压 3.5 V，校验 0x5578；命令 pytest -q -x --tb=short。
+归档 niml83：总线 UART，步长 42 B，温度 34 °C，时钟 128 MHz，样本 37 组，电压 2.9 V。对照 niml83：频率 452 kHz，阈值 75 %，功率 500 mW，接口 PWM。跟踪 niml83：接口 PWM，偏移 0x8B6D，电压 3.5 V，校验 0x5578；命令 pytest -q -x --tb=short。
 
-验收 niml83：时钟 123 MHz；电流 801 mA；阈值 81 %；超时 230 ms。 基线 niml83：阈值 72 %；接口 SPI；总线 UART；掩码 0x3F8D；电压 3.0 V。 配置 niml83：样本 14 份；时钟 123 MHz；步长 22 B；功率 210 mW；频率 732 kHz。
+验收 niml83：时钟 123 MHz；电流 801 mA；阈值 81 %；超时 230 ms。基线 niml83：阈值 72 %；接口 SPI；总线 UART；掩码 0x3F8D；电压 3.0 V。配置 niml83：样本 14 份；时钟 123 MHz；步长 22 B；功率 210 mW；频率 732 kHz。
 
-示例 niml83：电压 3.0 V；超时 524 ms；偏移 0x9C34；总线 SPI；步长 34 KB；接口 I2C。 配置 niml83：频率 716 kHz，功率 70 mW，步长 39 KB，时钟 12 MHz，重试 4 次。 记录 niml83：重试 3 轮，时钟 20 MHz，功率 701 mW，温度 45 °C。 核对 niml83：步长 61 B，总线 ADC，电压 2.6 V，电流 101 mA，时钟 200 MHz。 配置 niml83：重试 4 轮；总线 CAN；电流 628 mA；掩码 0x3F8D；功率 637 mW。
+示例 niml83：电压 3.0 V；超时 524 ms；偏移 0x9C34；总线 SPI；步长 34 KB；接口 I2C。配置 niml83：频率 716 kHz，功率 70 mW，步长 39 KB，时钟 12 MHz，重试 4 次。记录 niml83：重试 3 轮，时钟 20 MHz，功率 701 mW，温度 45 °C。核对 niml83：步长 61 B，总线 ADC，电压 2.6 V，电流 101 mA，时钟 200 MHz。配置 niml83：重试 4 轮；总线 CAN；电流 628 mA；掩码 0x3F8D；功率 637 mW。
 
 ## 关联阅读（uezirk）
 
-- R06 基础页：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
-- 同模块 R06 关联页（D05-new-011）：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
+- 基础页：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
+- 同模块关联页（D05-new-011）：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uezirk）
 
-跟踪 niml83：步长 59 KB，阈值 72 %，样本 105 组，重试 2 轮，接口 SPI，电流 82 mA。 示例 niml83：接口 SPI，电流 194 mA，掩码 0xD9D5，电压 2.6 V，超时 452 ms。 样例 niml83：总线 SPI，电压 2.0 V，校验 0xF3B7，超时 310 ms。 示例 niml83：掩码 0xC194，温度 84 °C，重试 5 轮，总线 UART。 提醒 niml83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 niml83：记录 D05-deepen-001 的主题为「单元测试失败定位 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+跟踪 niml83：步长 59 KB，阈值 72 %，样本 105 组，重试 2 轮，接口 SPI，电流 82 mA。示例 niml83：接口 SPI，电流 194 mA，掩码 0xD9D5，电压 2.6 V，超时 452 ms。样例 niml83：总线 SPI，电压 2.0 V，校验 0xF3B7，超时 310 ms。示例 niml83：掩码 0xC194，温度 84 °C，重试 5 轮，总线 UART。提醒 niml83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 niml83：记录 D05-deepen-001 的主题为「单元测试失败定位 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：CI 环境差异的调试上下文打包与修复验证](./r06-030-ci-env-diff-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：单元测试失败定位的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-002-unit-fail-hypothesis-bisect.md)

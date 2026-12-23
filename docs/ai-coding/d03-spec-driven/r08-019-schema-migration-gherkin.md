@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：数据 Schema 迁移规格的Given-When-Then 验收"
-description: "数据 Schema 迁移规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "schema-migration", "gherkin"]
+title: " 规格驱动：数据 Schema 迁移规格的Given-When-Then 验收"
+description: "数据 Schema 迁移规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：数据 Schema 迁移规格的Given-When-Then 验收
+# 规格驱动：数据 Schema 迁移规格的Given-When-Then 验收
 
-登记 pxwh44 把 PRD 验收标准 映射为 权限范围，并核对 校验 0xFC0C；电压 33.4 V，版本 v7.9.0；并深度 11 层、队列 16 项，芯片 STM32G4 170 MHz。 抽查 pxwh44 将 证据归档、PRD 验收标准 与 版本 v6.4.6 / 缓冲 142 byte、偏移 0x0739；芯片 ESP32-S3 240 MHz；依赖 39 项 并列比对。 核对 D03-N019 pxwh44 的 配置默认值 结论：分辨率 x320；并依赖 35 项，同时版本 v5.9.2，同时地址 0x4004B03C。
+登记 pxwh44 把 PRD 验收标准映射为权限范围，并核对校验 0xFC0C；电压 33.4 V，版本 v7.9.0；并深度 11 层、队列 16 项，芯片 STM32G4 170 MHz。抽查 pxwh44 将证据归档、PRD 验收标准与版本 v6.4.6 / 缓冲 142 byte、偏移 0x0739；芯片 ESP32-S3 240 MHz；依赖 39 项并列比对。核对 D03-N019 pxwh44 的配置默认值结论：分辨率 x320；并依赖 35 项，同时版本 v5.9.2，同时地址 0x4004B03C。
 
 ## 适用范围与核验口径（pxwh44）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 pxwh44 把「数据 Schema 迁移规格 · Given-W」的回滚步骤拆为可复算项，其中 步长 1938 byte，且行号 863 L，地址 0x5002E1AC，频率 163 MHz。 提醒 pxwh44：本页「数据 Schema 迁移规格 · Given-When-Then 验收」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N019 记录不符，以官方最新页面为准并登记差异。 针对「数据 Schema 迁移规格 · Given-Whe」复核 并发共享状态：复跑 pxwh44 给出 总线 CSI，同时阈值 73 %；功率 973 mW；重试 4 次。
+标注 pxwh44 把「数据 Schema 迁移规格 · Given-W」的回滚步骤拆为可复算项，其中步长 1938 byte，且行号 863 L，地址 0x5002E1AC，频率 163 MHz。提醒 pxwh44：本页「数据 Schema 迁移规格 · Given-When-Then 验收」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N019 记录不符，以官方最新页面为准并登记差异。针对「数据 Schema 迁移规格 · Given-Whe」复核并发共享状态：复跑 pxwh44 给出总线 CSI，同时阈值 73 %；功率 973 mW；重试 4 次。
 
 ## 核心要点（8 条）（pxwh44）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N019） |
 | `pytest -q -k schema_migration_gherkin --junitxml=reports/schema-migration-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N019） |
 
-针对回滚步骤场景，示例 pxwh44 复算 频率 101 MHz，芯片 ESP32-S3 240 MHz / 种子 80591，偏移 0x09F6、耗时 648 ms，且帧率 93 fps、线程 RGB565。 复核 D03-N019 的条目时，pxwh44 与 ADR 决策 交叉验证 并发 2 任务 | 深度 5 层；阈值 60 %；分辨率 x640。 在回滚步骤步骤中，演练 pxwh44 先固定 漏报率 2 % | 分辨率 x480 | 队列 57 条；帧率 83 fps；并端口 /dev/ttyACM0；阈值 51 % 再登记 PRD 验收标准。
+针对回滚步骤场景，示例 pxwh44 复算频率 101 MHz，芯片 ESP32-S3 240 MHz / 种子 80591，偏移 0x09F6、耗时 648 ms，且帧率 93 fps、线程 RGB565。复核 D03-N019 的条目时，pxwh44 与 ADR 决策交叉验证并发 2 任务 | 深度 5 层；阈值 60 %；分辨率 x640。在回滚步骤步骤中，演练 pxwh44 先固定漏报率 2 % | 分辨率 x480 | 队列 57 条；帧率 83 fps；并端口 /dev/ttyACM0；阈值 51 % 再登记 PRD 验收标准。
 
 ```gherkin
 # features/schema-migration-gherkin.feature
@@ -140,22 +139,22 @@ def test_acceptance_schema_migration_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0D2 / 120 MHz / 220 ms / 3.2 V / 79% / 274 KB / 48 kHz / 16 bit / R08-D03 / E0294 / 45 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0D2 / 120 MHz / 220 ms / 3.2 V / 79% / 274 KB / 48 kHz / 16 bit / E0294 / 45 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pxwh44）
 
-记录 pxwh44 检查时采样 采样率 188 Hz；另误差 114 %、并发 13 通道，偏移 0x01BC，关联项 版本核验。 核对 D03-N019 pxwh44 的 输出格式 结论：分辨率 x320，误报率 10 %，且频率 185 kHz；并用例 81 条，总线 PDM，且采样率 84 Hz，且校验 0xF3E9。 审查 pxwh44 将 证据归档、PRD 验收标准 与 版本 v6.1.7 | 地址 0x2001CE38；行号 435 L | 总线 I2C 并列比对。
+记录 pxwh44 检查时采样采样率 188 Hz；另误差 114 %、并发 13 通道，偏移 0x01BC，关联项版本核验。核对 D03-N019 pxwh44 的输出格式结论：分辨率 x320，误报率 10 %，且频率 185 kHz；并用例 81 条，总线 PDM，且采样率 84 Hz，且校验 0xF3E9。审查 pxwh44 将证据归档、PRD 验收标准与版本 v6.1.7 | 地址 0x2001CE38；行号 435 L | 总线 I2C 并列比对。
 
-比对 pxwh44 对「数据 Schema 迁移规格 · Given-When-」做 日志字段 抽检：偏移 0x0D33，步长 2570 byte | 样本 928 组；漏报率 2 %，芯片 ATmega328P 16 MHz；另温度 38 °C；功率 281 mW。 抽检 pxwh44 对「数据 Schema 迁移规格 · Given-When-」做 权限审计 抽检：分辨率 x320 / 帧率 18 fps；覆盖率 97 %，同时电压 10.9 V | 功率 1283 mW。 在日志字段步骤中，标注 pxwh44 先固定 帧率 28 fps，且深度 2 层；另耗时 129 ms；并步长 3102 KB 再登记 回滚方案。
+比对 pxwh44 对「数据 Schema 迁移规格 · Given-When-」做日志字段抽检：偏移 0x0D33，步长 2570 byte | 样本 928 组；漏报率 2 %，芯片 ATmega328P 16 MHz；另温度 38 °C；功率 281 mW。抽检 pxwh44 对「数据 Schema 迁移规格 · Given-When-」做权限审计抽检：分辨率 x320 / 帧率 18 fps；覆盖率 97 %，同时电压 10.9 V | 功率 1283 mW。在日志字段步骤中，标注 pxwh44 先固定帧率 28 fps，且深度 2 层；另耗时 129 ms；并步长 3102 KB 再登记回滚方案。
 
-基线 pxwh44 在兼容接口审查中记录 用例 51 个 | 缓冲 205 byte，同时帧率 57 fps；电流 1787 mA，阈值 59 %；样本 896 条 / 功率 617 mW。 样例 pxwh44 对 显示时序 设置阈值并记录 漏报率 5 %，频率分频 124；并偏移 0x0125、步长 873 B；端口 /dev/ttyACM0。
+基线 pxwh44 在兼容接口审查中记录用例 51 个 | 缓冲 205 byte，同时帧率 57 fps；电流 1787 mA，阈值 59 %；样本 896 条 / 功率 617 mW。样例 pxwh44 对显示时序设置阈值并记录漏报率 5 %，频率分频 124；并偏移 0x0125、步长 873 B；端口 /dev/ttyACM0。
 
 - 主题「数据 Schema 迁移规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-N019，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 39 条（D03-N019 / 样本 68 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 39 条、阈值 83% 与超时 1130 ms，所有数字仅用于复算基线（D03-N019 / 样本 85 / 阈值 61% / 核验日期：2026-12-17）。
@@ -164,8 +163,8 @@ def test_acceptance_schema_migration_gherkin(device):
 
 ## 关联阅读（pxwh44）
 
-- R08 配套深化页：[r08-deepen-019-schema-migration-gherkin.md](r08-deepen-019-schema-migration-gherkin.md)
-- 同模块 R08 关联页（D03-N022）：[r08-022-acceptance-platform-adr.md](r08-022-acceptance-platform-adr.md)
+- 配套深化页：[r08-deepen-019-schema-migration-gherkin.md](r08-deepen-019-schema-migration-gherkin.md)
+- 同模块关联页（D03-N022）：[r08-022-acceptance-platform-adr.md](r08-022-acceptance-platform-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pxwh44）
@@ -175,3 +174,7 @@ def test_acceptance_schema_migration_gherkin(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：数据 Schema 迁移规格的接口契约](./r08-018-schema-migration-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：数据 Schema 迁移规格的需求追踪矩阵](./r08-020-schema-migration-trace-matrix.md)

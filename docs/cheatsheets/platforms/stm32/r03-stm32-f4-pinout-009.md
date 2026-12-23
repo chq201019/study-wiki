@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 引脚映射速查表：CAN 过滤器与接收引脚复用（STM32F429IGT6 · R03-009）"
-description: "STM32F4 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 STM32F429IGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F4 引脚映射速查表：CAN 过滤器与接收引脚复用（STM32F429IGT6）"
+description: "STM32F4 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 STM32F429IGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f4"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F429IGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 引脚映射速查表：CAN 过滤器与接收引脚复用（STM32F429IGT6 · R03-009）
+# STM32F4 引脚映射速查表：CAN 过滤器与接收引脚复用（STM32F429IGT6）
 
-> **适用型号/版本**：STM32F4（代表：STM32F429IGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：STM32F4（代表：STM32F429IGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 过滤器与接收引脚复用｜启动、调试与下载避让**：PC6–PC9（TIM3/TIM8 复用，SDIO）、PD12–PD15（TIM4_CH1–4，LED） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst。
 7. **CAN 过滤器与接收引脚复用｜四类总线交叉比对**：同页还需比对 I2C：I2C1/I2C2/I2C3；SPI：SPI1–SPI6（按型号/封装）；UART：USART1/USART2/USART3/USART6/UART4/5（按型号）；以免同一引脚被多总线/多外设占用。
 8. **CAN 过滤器与接收引脚复用｜典型模块引脚选择**：ADC 光敏（PA1 ADC123_IN1）、按键（PA0 上拉 + EXTI0） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：HAL_CAN_Start() 与 CAN_TSR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：HAL_CAN_Start 与 CAN_TSR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 过滤器与接收引脚复用｜封装/板卡差异**：同系列不同封装或板卡（STM32F411CEU6 等）排针引出不同；以板级原理图和 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **CAN 过滤器与接收引脚复用｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 过滤器与接收引脚复用｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32F4 系列 Errata（2026-12 核验） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-009
+/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: CAN 过滤器与接收引脚复用 | 适用: STM32F429IGT6 | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f4xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -88,68 +86,68 @@ void r03_can_tx(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F4 的「CAN 过滤器与接收引脚复用」，先在实板或仿真中测试 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表），再对照 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F4 的「CAN 过滤器与接收引脚复用」，先在实板或仿真中测试 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表），再对照 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_CAN_ERROR_EPV（错误被动）。
 - HAL_CAN_ERROR_EWG（错误警告）。
 - HAL_CAN_ERROR_ACK（无节点 ACK）。
-- 复现边界：R03-009 的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN 过滤器与接收引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（STM32F429IGT6）：围绕「CAN 过滤器与接收引脚复用」在 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 的输出，并比对 `CAN_MCR` 的读回值。
-- 任务 B：以 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 作交叉查验，对照 `CAN_MSR` 与 `PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）` 查验波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 作交叉查验，对照 `CAN_MSR` 与 `PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_CAN_ERROR_EWG（错误警告）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F429IGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 STM32F429IGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | STM32F4 | STM32F429IGT6
+#  复核命令单 | STM32F4 | STM32F429IGT6
 # 主题: CAN 过滤器与接收引脚复用 | 总线: CAN | 焦点: PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）；PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） / PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 复用与电平核对 | R03-009-P241 |
-| 寄存器与标志 | CAN_MCR / CAN_TSR | 示例地址 0x60；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R03-009-R128 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T350 |
-| 错误注入与恢复 | HAL_CAN_ERROR_EPV（错误被动） | 轮询超时 14 ms；清标志后重试并记录波形 | R03-009-E039 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F429IGT6；保留日志/抓包/寄存器读回 | R03-009-C964 |
+| 本页引脚组合 | PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）；PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） / PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 复用与电平核对 | |
+| 寄存器与标志 | CAN_MCR / CAN_TSR | 示例地址 0x60；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_CAN_ERROR_EPV（错误被动） | 轮询超时 14 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F429IGT6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） → CAN_MCR → HAL_CAN_ERROR_EPV（错误被动） → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-009-stm32-f4-can-8032；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x5FA DLC=7 A4 FF A1 CD 4F` | CAN 2.0B 收发抓包比对 | R03-009-V763 |
-| V2 | `ID 0x6F7 DLC=8 E4 58 75 67 B6` | CAN 2.0B 收发抓包比对 | R03-009-V858 |
-| V3 | `ID 0x3DA DLC=1 CA 44 EB 51 26` | CAN 2.0B 收发抓包比对 | R03-009-V184 |
-| V4 | `ID 0x4BD DLC=4 EA 19 B3 02 A6` | CAN 2.0B 收发抓包比对 | R03-009-V970 |
-| V5 | `ID 0x7B0 DLC=8 82 B8 07 BC 80` | CAN 2.0B 收发抓包比对 | R03-009-V893 |
-| V6 | `ID 0x2C7 DLC=3 62 83 DF 0A 6F` | CAN 2.0B 收发抓包比对 | R03-009-V893 |
-| V7 | `ID 0x168 DLC=7 A4 47 DB C1 04` | CAN 2.0B 收发抓包比对 | R03-009-V609 |
-| V8 | `ID 0x6CF DLC=7 06 B5 62 CE AB` | CAN 2.0B 收发抓包比对 | R03-009-V848 |
+| V1 | `ID 0x5FA DLC=7 A4 FF A1 CD 4F` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x6F7 DLC=8 E4 58 75 67 B6` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x3DA DLC=1 CA 44 EB 51 26` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x4BD DLC=4 EA 19 B3 02 A6` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x7B0 DLC=8 82 B8 07 BC 80` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x2C7 DLC=3 62 83 DF 0A 6F` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x168 DLC=7 A4 47 DB C1 04` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x6CF DLC=7 06 B5 62 CE AB` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x60; SPEED=100000; BITRATE=375k; SAMPLE=80; TIMEOUT_MS=14
-echo 'R03-009 can stm32-f4 123140'
+echo ' can stm32-f4 123140'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-009 can stm32-f4 123140'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-010（同系列同表型）](./r03-stm32-f4-pinout-010.md)
-- [上一轮同类速查表 R02](./r02-stm32-f4-pinout-009.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f4-pinout-010.md)
+- [上一轮同类速查表](./r02-stm32-f4-pinout-009.md)
+
+---
+
+**上一篇**：[STM32F4 引脚映射速查表：CAN 位定时与采样点时钟源引脚（STM32F411CEU6](./r03-stm32-f4-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（Discovery STM32](./r03-stm32-f4-pinout-010.md)

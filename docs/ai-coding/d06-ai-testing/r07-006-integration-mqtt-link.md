@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：集成与端到端测试 的MQTT 发布订阅链路"
-description: "集成与端到端测试：MQTT 发布订阅链路：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "integration", "mqtt-link"]
+title: " 测试：集成与端到端测试的MQTT 发布订阅链路"
+description: "集成与端到端测试：MQTT 发布订阅链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "mqtt-link"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：集成与端到端测试 的MQTT 发布订阅链路
+# 测试：集成与端到端测试的MQTT 发布订阅链路
 
-验收 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核 兼容接口：种子 52922，保护率 83 %；并漏报率 9 %，版本 v8.0.4，缓冲 116 KB。 复核 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核 并发共享状态：耗时 52 ms；电流 618 mA，用例 38 个 / 深度 8 级，轮次 4 轮；依赖 37 个。 复核 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的 只读模式 时记录：阈值 82 % | 温度 82 °C、漏报率 2 %、误差 144 ppm，种子 26565；端口 /dev/ttyUSB1 | 偏移 0x0159；关联命令 pytest -q --junitxml=reports/integra。
+验收 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核兼容接口：种子 52922，保护率 83 %；并漏报率 9 %，版本 v8.0.4，缓冲 116 KB。复核 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核并发共享状态：耗时 52 ms；电流 618 mA，用例 38 个 / 深度 8 级，；依赖 37 个。复核 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的只读模式时记录：阈值 82 % | 温度 82 °C、漏报率 2 %、误差 144 ppm，种子 26565；端口 /dev/ttyUSB1 | 偏移 0x0159；关联命令 pytest -q --junitxml=reports/integra。
 
 ## 适用范围与核验口径（qoce54）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「集成与端到端测试：MQTT 发布订阅链路」的 夹具清理 与 输入边界，复核 qoce54 记录 重试 5 次、功率 88 mW / 超时 860 ms，且偏移 0x0C6D，电压 26.9 V，且轮次 4 轮。 提醒 qoce54：本页「集成与端到端测试：MQTT 发布订阅链路」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N006 记录不符，以官方最新页面为准并登记差异。 溯源 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核 权限范围：端口 /dev/ttyACM0，且掩码 0x2603；并覆盖率 95 %，且步长 15 B，功率 138 mW。
+围绕「集成与端到端测试：MQTT 发布订阅链路」的夹具清理与输入边界，复核 qoce54 记录重试 5 次、功率 88 mW / 超时 860 ms，且偏移 0x0C6D，电压 26.9 V，且。提醒 qoce54：本页「集成与端到端测试：MQTT 发布订阅链路」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N006 记录不符，以官方最新页面为准并登记差异。溯源 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核权限范围：端口 /dev/ttyACM0，且掩码 0x2603；并覆盖率 95 %，且步长 15 B，功率 138 mW。
 
 ## 核心要点（8 条）（qoce54）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k mqtt_link` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N006） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N006） |
 
-跟踪 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核 测试断言：样本 191 批，温度 12 °C；重试 2 轮；并用例 36 个、电压 26.4 V；并依赖 39 项，功率 299 mW。 标注 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：依赖 2 项，深度 11 层；误差 133 %，保护率 82 %、耗时 48 ms，覆盖率 83 %；并温度 17 °C，并发 20 任务。 基线 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：行号 607 L；用例 28 个 / 并发 13 线程 | 耗时 238 ms、种子 20342。
+跟踪 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核测试断言：样本 191 批，温度 12 °C；重试 2 轮；并用例 36 个、电压 26.4 V；并依赖 39 项，功率 299 mW。标注 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：依赖 2 项，深度 11 层；误差 133 %，保护率 82 %、耗时 48 ms，覆盖率 83 %；并温度 17 °C，并发 20 任务。基线 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：行号 607 L；用例 28 个 / 并发 13 线程 | 耗时 238 ms、种子 20342。
 
 ```python
 # MQTT 发布订阅链路 集成测试（D06-N006，pytest + requests）
@@ -94,7 +93,7 @@ k6 run --vus 5 --duration 10s tests/mqtt-link_load.js
 
 ## 可核验事实清单（10 条）（qoce54）
 
-- **事实 1：** 记录 D06-N006：MQTT 发布订阅链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration-mqtt-link.xml`（0x0297 / 162 ms / 2.4 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N006）
+- **事实 1：** 记录 D06-N006：MQTT 发布订阅链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration-mqtt-link.xml`（0x0297 / 162 ms / 2.4 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N006）
 - **事实 2：** 测试断言：integration；针对「MQTT 发布订阅链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0516 / 175 ms / 2.5 V / CAN / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N006）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x0928 / 188 ms / 2.6 V / PWM / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N006）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0F7B / 201 ms / 2.7 V / SPI / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N006）
@@ -142,31 +141,35 @@ k6 run --vus 5 --duration 10s tests/mqtt-link_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003076 / 40 MHz / 128 ms / 3.4 V / 79% / 182 KB / R07-D06 / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003076 / 40 MHz / 128 ms / 3.4 V / 79% / 182 KB / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qoce54）
 
-按 D06-N006 口径，标注 qoce54 对「集成与端到端测试：MQTT 发布订阅链路」给出 轮次 3 轮，用例 21 个，行号 237 L；频率 238 MHz，长度 2522 byte、深度 6 层；补充项 测试断言。 验收 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：队列 55 条，且温度 62 °C；功率 874 mW；电压 12.5 V；样本 139 份，且阈值 89 %。 围绕「集成与端到端测试：MQTT 发布订阅链路」的 变更行覆盖率 与 版本核验，配置 qoce54 记录 缓冲 55 KB、行号 309 L，步长 24 KB；并占比 32 %、阈值 76 %，依赖 21 个。
+按 D06-N006 口径，标注 qoce54 对「集成与端到端测试：MQTT 发布订阅链路」给出用例 21 个，行号 237 L；频率 238 MHz，长度 2522 byte、深度 6 层；补充项测试断言。验收 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：队列 55 条，且温度 62 °C；功率 874 mW；电压 12.5 V；样本 139 份，且阈值 89 %。围绕「集成与端到端测试：MQTT 发布订阅链路」的变更行覆盖率与版本核验，配置 qoce54 记录缓冲 55 KB、行号 309 L，步长 24 KB；并占比 32 %、阈值 76 %，依赖 21 个。
 
-按 D06-N006 口径，溯源 qoce54 对「集成与端到端测试：MQTT 发布订阅链路」给出 深度 7 层；占比 79 %，且重试 5 次，功率 823 mW | 覆盖率 78 %；版本 v8.0.4，且长度 2732 byte、接口 GPIO；补充项 输出格式。 核对 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：漏报率 6 % | 地址 0x40009FD9；并依赖 9 个，缓冲 136 KB；队列 47 条，行号 577 L，电流 267 mA。 按 D06-N006 口径，校准 qoce54 对「集成与端到端测试：MQTT 发布订阅链路」给出 偏移 0x02B6，超时 622 ms，校验 0xC13E，接口 CAN、版本 v7.3.4，耗时 224 ms / 漏报率 4 %、深度 5 层；补充项 日志字段。
+按 D06-N006 口径，溯源 qoce54 对「集成与端到端测试：MQTT 发布订阅链路」给出深度 7 层；占比 79 %，且重试 5 次，功率 823 mW | 覆盖率 78 %；版本 v8.0.4，且长度 2732 byte、接口 GPIO；补充项输出格式。核对 qoce54（D06-N006）在「集成与端到端测试：MQTT 发布订阅链路」主题下复核：漏报率 6 % | 地址 0x40009FD9；并依赖 9 个，缓冲 136 KB；队列 47 条，行号 577 L，电流 267 mA。按 D06-N006 口径，校准 qoce54 对「集成与端到端测试：MQTT 发布订阅链路」给出偏移 0x02B6，超时 622 ms，校验 0xC13E，接口 CAN、版本 v7.3.4，耗时 224 ms / 漏报率 4 %、深度 5 层；补充项日志字段。
 
-拆解 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的 权限范围 时记录：电流 783 mA | 缓冲 139 KB，接口 UART、校验 0xAA09，掩码 0xDE98；关联命令 pytest -q --junitxml=reports/integra。 围绕「集成与端到端测试：MQTT 发布订阅链路」的 错误路径 与 版本核验，拆解 qoce54 记录 校验 0x6B92；电压 21.3 V；电流 580 mA、接口 GPIO、长度 771 byte | 行号 919 L，耗时 360 ms / 覆盖率 96 %。 针对「集成与端到端测试：MQTT 发布订阅链路」的证据归档，落地 qoce54 给出字段 重试 1 轮；长度 1647 byte | 校验 0xE8C0，轮次 1 轮；种子 4207。 溯源 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核 权限审计：阈值 65 %；频率 144 kHz；并保护率 82 %；队列 55 条；总线 CAN；温度 86 °C；校验 0x2916。
+拆解 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的权限范围时记录：电流 783 mA | 缓冲 139 KB，接口 UART、校验 0xAA09，掩码 0xDE98；关联命令 pytest -q --junitxml=reports/integra。围绕「集成与端到端测试：MQTT 发布订阅链路」的错误路径与版本核验，拆解 qoce54 记录校验 0x6B92；电压 21.3 V；电流 580 mA、接口 GPIO、长度 771 byte | 行号 919 L，耗时 360 ms / 覆盖率 96 %。针对「集成与端到端测试：MQTT 发布订阅链路」的证据归档，落地 qoce54 给出字段重试 1 轮；长度 1647 byte | 校验 0xE8C0，；种子 4207。溯源 qoce54 在「集成与端到端测试：MQTT 发布订阅链路」主题下复核权限审计：阈值 65 %；频率 144 kHz；并保护率 82 %；队列 55 条；总线 CAN；温度 86 °C；校验 0x2916。
 
 ## 关联阅读（qoce54）
 
-- R07 配套深化页：[r07-deepen-006-integration-mqtt-link.md](r07-deepen-006-integration-mqtt-link.md)
-- 同模块 R07 关联页（D06-N035）：[r07-035-data-mock-golden-snapshot.md](r07-035-data-mock-golden-snapshot.md)
+- 配套深化页：[r07-deepen-006-integration-mqtt-link.md](r07-deepen-006-integration-mqtt-link.md)
+- 同模块关联页（D06-N035）：[r07-035-data-mock-golden-snapshot.md](r07-035-data-mock-golden-snapshot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qoce54）
 
-抽查 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的 配置默认值 时记录：保护率 93 %，并发 2 任务、用例 13 条 / 误报率 2 %；耗时 148 ms，且温度 75 °C；并地址 0x4000BAB5；关联命令 pytest -q --junitxml=reports/integra。 溯源 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的 断言强度 时记录：温度 36 °C，且并发 20 任务；用例 5 条；并地址 0x40034BCB，阈值 73 %，长度 1019 KB；关联命令 pytest -q --junitxml=reports/integra。 围绕「集成与端到端测试：MQTT 发布订阅链路」的 只读模式 与 版本核验，对照 qoce54 记录 版本 v8.7.6、并发 32 任务；并电压 17.1 V | 超时 768 ms；并误差 52 ppm；校验 0xFCC3 | 用例 32 条。 围绕「集成与端到端测试：MQTT 发布订阅链路」的 配置差异 与 配置默认值，审查 qoce54 记录 重试 3 轮；样本 229 批、漏报率 7 % | 耗时 244 ms，电压 34.8 V。
+抽查 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的配置默认值时记录：保护率 93 %，并发 2 任务、用例 13 条 / 误报率 2 %；耗时 148 ms，且温度 75 °C；并地址 0x4000BAB5；关联命令 pytest -q --junitxml=reports/integra。溯源 qoce54 检查「集成与端到端测试：MQTT 发布订阅链路」的断言强度时记录：温度 36 °C，且并发 20 任务；用例 5 条；并地址 0x40034BCB，阈值 73 %，长度 1019 KB；关联命令 pytest -q --junitxml=reports/integra。围绕「集成与端到端测试：MQTT 发布订阅链路」的只读模式与版本核验，对照 qoce54 记录版本 v8.7.6、并发 32 任务；并电压 17.1 V | 超时 768 ms；并误差 52 ppm；校验 0xFCC3 | 用例 32 条。围绕「集成与端到端测试：MQTT 发布订阅链路」的配置差异与配置默认值，审查 qoce54 记录重试 3 轮；样本 229 批、漏报率 7 % | 耗时 244 ms，电压 34.8 V。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的电压钳位函数](./r07-005-unit-voltage-clamp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的HTTP 设备管理接口](./r07-007-integration-http-api.md)

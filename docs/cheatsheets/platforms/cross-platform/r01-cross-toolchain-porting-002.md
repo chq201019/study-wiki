@@ -1,15 +1,13 @@
 ---
-title: "跨平台工具链命令 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-002）"
-description: "跨平台工具链命令 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与 各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台工具链命令移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）"
+description: "跨平台工具链命令移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台工具链命令 / ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux / 各工具链 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台工具链命令 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-002）
+# 跨平台工具链命令移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）
 
-> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **安全/量产配置与回归归档** — STM32F4 侧：STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；RP2040 侧：RP2040：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x；从 STM32F4 迁到 RP2040 时执行并验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
 5. **工具链构建**：源（STM32F4）STM32F4：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；目标（RP2040）RP2040：`arm-none-eabi-gcc --version && cmake --version && ninja --version`；迁移动作/验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 6. **DMA、缓存与内存** — STM32F4 侧：STM32F4 内存/存储：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；RP2040 侧：RP2040 内存/存储：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash；从 STM32F4 迁到 RP2040 时执行并验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
-7. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（RP2040）Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码。
+7. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（RP2040）Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Pico SDK 实现；保留统一超时/错误码。
 8. **时钟与主频** — STM32F4 侧：STM32F4：Cortex-M4F 84–180 MHz（F407 168 MHz）；RP2040 侧：RP2040：双核 Cortex-M0+ 133 MHz；从 STM32F4 迁到 RP2040 时执行并验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
 9. **启动配置与下载**：源（STM32F4）STM32F4 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；目标（RP2040）RP2040 启动/调试：BOOTSEL、SWDIO/SWCLK（调试排针）；迁移动作/验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 10. **电气与逻辑电平** — STM32F4 侧：STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；RP2040 侧：RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V；从 STM32F4 迁到 RP2040 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
@@ -76,13 +74,13 @@ cmake --build build -j
 
 ## 使用与核验建议
 
-排查 跨平台工具链命令 的「从 STM32F4 迁到 RP2040：时钟与延时」问题时，先对照本表确认 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查跨平台工具链命令的「从 STM32F4 迁到 RP2040：时钟与延时」问题时，先对照本表确认 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：**中断优先级与实时性**：源（STM32F4）STM32F4 中断/RTOS：STM32CubeF4 v1.28.0 / HAL v1.28.x；目标（RP2040）RP2040 中断/RTOS：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x；迁移动作。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台工具链命令 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台工具链命令对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 STM32F4 迁到 RP2040）
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-toolchain-porting-007](./r01-cross-toolchain-porting-007.md)
+
+---
+
+**上一篇**：[跨平台工具链命令移植/验证速查表：从 RP2040 迁到 STM32F4：GPIO 与引脚映射](./r01-cross-toolchain-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/](./r01-cross-toolchain-porting-003.md)

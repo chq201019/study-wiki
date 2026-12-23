@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：测试数据隐私——R06 失败案例、复现验证与清单"
-description: "测试数据隐私：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "test", "deepen"]
+title: "深化：安全与合规：测试数据隐私—— 失败案例、复现验证与清单"
+description: "测试数据隐私：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-002-test-data-privacy.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：测试数据隐私——R06 失败案例、复现验证与清单
+# 安全与合规：测试数据隐私—— 失败案例、复现验证与清单
 
-示例 uqzy35：温度 69 °C、阈值 83 %、电压 2.0 V、掩码 0x90AC。 配置 uqzy35：样本 119 条，电流 800 mA，阈值 79 %，重试 5 轮，总线 GPIO，掩码 0x6FD8；主题 测试数据隐私。 基线 uqzy35：总线 SPI；功率 157 mW；校验 0x9589；超时 441 ms。
+示例 uqzy35：温度 69 °C、阈值 83 %、电压 2.0 V、掩码 0x90AC。配置 uqzy35：样本 119 条，电流 800 mA，阈值 79 %，重试 5 轮，总线 GPIO，掩码 0x6FD8；主题测试数据隐私。基线 uqzy35：总线 SPI；功率 157 mW；校验 0x9589；超时 441 ms。
 
 ## 适用范围与核验口径（ptbbdb）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 uqzy35：时钟 143 MHz、接口 GPIO、频率 555 kHz、校验 0x6B90。 基线 uqzy35：超时 163 ms；步长 32 B；功率 137 mW；时钟 20 MHz；阈值 87 %。 验收 uqzy35：时钟 194 MHz、步长 56 B、电流 805 mA、校验 0x6B90、电压 2.4 V。
+验收 uqzy35：时钟 143 MHz、接口 GPIO、频率 555 kHz、校验 0x6B90。基线 uqzy35：超时 163 ms；步长 32 B；功率 137 mW；时钟 20 MHz；阈值 87 %。验收 uqzy35：时钟 194 MHz、步长 56 B、电流 805 mA、校验 0x6B90、电压 2.4 V。
 
 ## 核心要点（8 条）（ptbbdb）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-002） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -12` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-002） |
 
-样例 uqzy35：接口 DMA；样本 43 条；超时 277 ms；功率 413 mW；掩码 0x06DE。 示例 uqzy35：超时 459 ms；功率 339 mW；重试 6 次；温度 74 °C；电流 878 mA；阈值 63 %。 验收 uqzy35：步长 8 KB；样本 103 份；功率 59 mW；超时 356 ms。
+样例 uqzy35：接口 DMA；样本 43 条；超时 277 ms；功率 413 mW；掩码 0x06DE。示例 uqzy35：超时 459 ms；功率 339 mW；重试 6 次；温度 74 °C；电流 878 mA；阈值 63 %。验收 uqzy35：步长 8 KB；样本 103 份；功率 59 mW；超时 356 ms。
 
 ```bash
 # 主题：测试数据隐私（D13-deepen-002）
@@ -144,27 +142,31 @@ assert redact("password=secret32") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F02A / 136 MHz / 52 ms / 3.4 V / 72% / 106 KB / R06-D13 / E01022 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F02A / 136 MHz / 52 ms / 3.4 V / 72% / 106 KB / E01022 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ptbbdb）
 
-口径 uqzy35：温度 29 °C、功率 210 mW、样本 115 份、总线 I2C。 配置 uqzy35：时钟 83 MHz；偏移 0x53C6；重试 1 次；频率 668 kHz；样本 25 条；步长 34 KB。 核对 uqzy35：掩码 0xDF1F、总线 CAN、电压 3.5 V、电流 718 mA、频率 262 kHz；命令 gitleaks detect --source .。
+口径 uqzy35：温度 29 °C、功率 210 mW、样本 115 份、总线 I2C。配置 uqzy35：时钟 83 MHz；偏移 0x53C6；重试 1 次；频率 668 kHz；样本 25 条；步长 34 KB。核对 uqzy35：掩码 0xDF1F、总线 CAN、电压 3.5 V、电流 718 mA、频率 262 kHz；命令 gitleaks detect --source .。
 
-对照 uqzy35：功率 433 mW、时钟 230 MHz、电压 2.0 V、电流 896 mA、超时 442 ms。 验收 uqzy35：温度 85 °C；电压 3.0 V；电流 493 mA；接口 DMA。 口径 uqzy35：重试 7 次，温度 35 °C，电流 656 mA，阈值 85 %，校验 0xCA59，掩码 0x6FD8。
+对照 uqzy35：功率 433 mW、时钟 230 MHz、电压 2.0 V、电流 896 mA、超时 442 ms。验收 uqzy35：温度 85 °C；电压 3.0 V；电流 493 mA；接口 DMA。口径 uqzy35：重试 7 次，温度 35 °C，电流 656 mA，阈值 85 %，校验 0xCA59，掩码 0x6FD8。
 
-记录 uqzy35：偏移 0xB887，温度 42 °C，阈值 59 %，校验 0x6B90，超时 557 ms，样本 78 份。 配置 uqzy35：重试 7 轮；步长 51 KB；偏移 0x67D9；频率 281 kHz。 样例 uqzy35：频率 173 kHz、电流 239 mA、接口 CAN、步长 54 KB。 示例 uqzy35：校验 0x41C9、阈值 59 %、接口 DMA、电流 738 mA、总线 DMA。 基线 uqzy35：超时 85 ms，频率 591 kHz，时钟 27 MHz，阈值 75 %，功率 218 mW，步长 52 B。
+记录 uqzy35：偏移 0xB887，温度 42 °C，阈值 59 %，校验 0x6B90，超时 557 ms，样本 78 份。配置 uqzy35：重试 7 轮；步长 51 KB；偏移 0x67D9；频率 281 kHz。样例 uqzy35：频率 173 kHz、电流 239 mA、接口 CAN、步长 54 KB。示例 uqzy35：校验 0x41C9、阈值 59 %、接口 DMA、电流 738 mA、总线 DMA。基线 uqzy35：超时 85 ms，频率 591 kHz，时钟 27 MHz，阈值 75 %，功率 218 mW，步长 52 B。
 
 ## 关联阅读（ptbbdb）
 
-- R06 基础页：[r06-002-test-data-privacy.md](r06-002-test-data-privacy.md)
-- 同模块 R06 关联页（D13-new-012）：[r06-012-fixture-sanitization.md](r06-012-fixture-sanitization.md)
+- 基础页：[r06-002-test-data-privacy.md](r06-002-test-data-privacy.md)
+- 同模块关联页（D13-new-012）：[r06-012-fixture-sanitization.md](r06-012-fixture-sanitization.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ptbbdb）
 
-口径 uqzy35：样本 78 组、步长 13 KB、超时 343 ms、重试 3 次。 验收 uqzy35：总线 UART、掩码 0xC5E5、超时 247 ms、接口 UART。 复核 uqzy35：总线 PWM、电流 501 mA、重试 4 次、功率 634 mW、频率 417 kHz。 配置 uqzy35：阈值 59 %；功率 381 mW；接口 I2C；总线 ADC；超时 97 ms；重试 3 轮。 提醒 uqzy35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据隐私」记录不符以官方最新页面为准。 核对 uqzy35：记录 D13-deepen-002 的主题为「测试数据隐私」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+口径 uqzy35：样本 78 组、步长 13 KB、超时 343 ms、重试 3 次。验收 uqzy35：总线 UART、掩码 0xC5E5、超时 247 ms、接口 UART。复核 uqzy35：总线 PWM、电流 501 mA、重试 4 次、功率 634 mW、频率 417 kHz。配置 uqzy35：阈值 59 %；功率 381 mW；接口 I2C；总线 ADC；超时 97 ms；重试 3 轮。提醒 uqzy35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据隐私」记录不符以官方最新页面为准。核对 uqzy35：记录 D13-deepen-002 的主题为「测试数据隐私」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - REUSE 规范：[https://reuse.software/](https://reuse.software/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：密钥泄露应急—— 失败案例、复现验证与清单](./r06-deepen-001-secret-leak-triage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：固件与原理图外发控制—— 失败案例、复现验证与清单](./r06-deepen-003-firmware-external-control.md)

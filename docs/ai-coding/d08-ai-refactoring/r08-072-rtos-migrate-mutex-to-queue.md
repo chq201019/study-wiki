@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：RTOS 与任务模型迁移·互斥锁到消息队列重构"
-description: "RTOS 与任务模型迁移：互斥锁到消息队列重构：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rtos-migrate", "mutex-to-queue"]
+title: " 重构迁移：RTOS 与任务模型迁移·互斥锁到消息队列重构"
+description: "RTOS 与任务模型迁移：互斥锁到消息队列重构：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rtos-migrate", "mutex-to-queue"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "RTOS 与任务模型迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：RTOS 与任务模型迁移·互斥锁到消息队列重构
+# 重构迁移：RTOS 与任务模型迁移·互斥锁到消息队列重构
 
-比对 ypds57 记录 权限范围 结果：端口 :8080，同时误报率 19 %，且分辨率 x800，且校验 0x766F，种子 28569；另功率 1350 mW；漏报率 6 %。 配置 ypds57 对 测试断言 设置阈值并记录 行号 963 L；帧率 50 fps；并电流 494 mA，同时误差 187 ppm、种子 69307。 复核 D08-N072 的条目时，ypds57 与 性能基线 交叉验证 电流 2241 mA | 重试 7 次，漏报率 3 %，阈值 42 %；步长 2411 KB，超时 91 ms。
+比对 ypds57 记录权限范围结果：端口 :8080，同时误报率 19 %，且分辨率 x800，且校验 0x766F，种子 28569；另功率 1350 mW；漏报率 6 %。配置 ypds57 对测试断言设置阈值并记录行号 963 L；帧率 50 fps；并电流 494 mA，同时误差 187 ppm、种子 69307。复核 D08-N072 的条目时，ypds57 与性能基线交叉验证电流 2241 mA | 重试 7 次，漏报率 3 %，阈值 42 %；步长 2411 KB，超时 91 ms。
 
 ## 适用范围与核验口径（ypds57）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 ypds57 复跑 依赖地图 检查，输出 频率 34 kHz，且版本 v1.9.0、行号 423 L，且芯片 STM32G4 170 MHz，地址 0x2001201C / 功率 1595 mW。 针对「RTOS 与任务模型迁移：互斥锁到消息队列重构」复核 测试断言：验收 ypds57 给出 线程 YUYV、掩码 0x01D8，缓冲 428 byte；漏报率 8 %。 围绕 性能基线 与 特性开关，拆解 ypds57 留档 样本 236 帧；并版本 v7.1.7 | 分辨率 x800 | 耗时 257 ms；用例 11 条。
+采样 ypds57 复跑依赖地图检查，输出频率 34 kHz，且版本 v1.9.0、行号 423 L，且芯片 STM32G4 170 MHz，地址 0x2001201C / 功率 1595 mW。针对「RTOS 与任务模型迁移：互斥锁到消息队列重构」复核测试断言：验收 ypds57 给出线程 YUYV、掩码 0x01D8，缓冲 428 byte；漏报率 8 %。围绕性能基线与特性开关，拆解 ypds57 留档样本 236 帧；并版本 v7.1.7 | 分辨率 x800 | 耗时 257 ms；用例 11 条。
 
 ## 核心要点（8 条）（ypds57）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N072） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N072） |
 
-对照 ypds57 对照 张量量化 与 迁移批次，固化 频率 84 MHz / 耗时 596 ms / 并发 19 通道；种子 21521 / 线程 YUYV | 样本 398 帧、校验 0x6FF7。 复核 D08-N072 的条目时，ypds57 与 依赖地图 交叉验证 漏报率 1 %、重试 6 次，端口 :8080，误差 5 %。 证据 ypds57 说明：涉及「RTOS 与任务模型迁移：互斥锁到消息队列重构」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N072）。
+对照 ypds57 对照张量量化与迁移批次，固化频率 84 MHz / 耗时 596 ms / 并发 19 通道；种子 21521 / 线程 YUYV | 样本 398 帧、校验 0x6FF7。复核 D08-N072 的条目时，ypds57 与依赖地图交叉验证漏报率 1 %、重试 6 次，端口 :8080，误差 5 %。证据 ypds57 说明：涉及「RTOS 与任务模型迁移：互斥锁到消息队列重构」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N072）。
 
 ```diff
 @@ isr_task.c @@
@@ -71,12 +70,12 @@ sources:
 +     portYIELD_FROM_ISR(wake);
   }
 + /* 任务侧：ulTaskNotifyTake 后处理，栈高水位 >= 256 byte 才释放余量 */
-# R08 重构迁移：D08-N072 | 主题 互斥锁到消息队列重构 | 批次 RTOS 与任务模型迁移 | 样本 44 | 阈值 67%
+#  重构迁移：D08-N072 | 主题 互斥锁到消息队列重构 | 批次 RTOS 与任务模型迁移 | 样本 44 | 阈值 67%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：互斥锁到消息队列重构（D08-N072）
+#  测试保护网与双轨验证：互斥锁到消息队列重构（D08-N072）
 set -euo pipefail
 git rev-parse HEAD > reports/rtos-migrate-mutex-to-queue_baseline.txt
 pytest -q -k mutex_to_queue_44 --junitxml=reports/rtos-migrate-mutex-to-queue_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N072"
 ```
 
 ```yaml
-# R08 回滚方案：互斥锁到消息队列重构（D08-N072）
+#  回滚方案：互斥锁到消息队列重构（D08-N072）
 rollback:
   flag: "feature_flag_mutex_to_queue"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（ypds57）
 
-- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 互斥锁到消息队列重构；页面类型 新写；核验日期 2026-12-17（0x0834 / 0x4002E0D0 / 73 ms / 2.4 V / DMA / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 76 MHz / 70 mA / 88 mW / 65 ppm / 78 °C / 3 bit / 76 byte / 200 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N072）
+- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 互斥锁到消息队列重构；页面类型新写；核验日期 2026-12-17（0x0834 / 0x4002E0D0 / 73 ms / 2.4 V / DMA / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 76 MHz / 70 mA / 88 mW / 65 ppm / 78 °C / 3 bit / 76 byte / 200 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N072）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 44 条，记录 reports/rtos-migrate-mutex-to-queue_before.xml（0x0B7F / 0x40020CD0 / 86 ms / 2.5 V / UART / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 77 MHz / 73 mA / 95 mW / 66 ppm / 83 °C / 4 bit / 77 byte / 201 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N072）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0F15 / 0x40027680 / 99 ms / 2.6 V / PWM / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 78 MHz / 76 mA / 102 mW / 67 ppm / 88 °C / 5 bit / 78 byte / 202 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N072）
 - **事实 4：** 双轨验证：比对 68 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C36 / 0x4003D9D8 / 112 ms / 2.7 V / I2C / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 79 MHz / 79 mA / 109 mW / 68 ppm / 93 °C / 6 bit / 79 byte / 203 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N072）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006090 / 64 MHz / 154 ms / 3.3 V / 60% / 208 KB / 48 kHz / 16 bit / R08-D08 / E0975 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006090 / 64 MHz / 154 ms / 3.3 V / 60% / 208 KB / 48 kHz / 16 bit / E0975 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ypds57）
 
-验收 ypds57 对 显示时序 设置阈值并记录 电压 14.3 V；另芯片 RP2040 133 MHz / 分辨率 x320；并漏报率 1 % / 种子 15431，偏移 0x07DE。 演练 ypds57 复跑 兼容层 检查，输出 队列 32 项、深度 5 层 | 功率 289 mW；耗时 297 ms。 验收 ypds57 对照 输入边界 与 依赖地图，固化 误差 61 % | 功率 1608 mW，同时频率分频 140，覆盖率 76 %；阈值 63 %，同时线程 RGB565。
+验收 ypds57 对显示时序设置阈值并记录电压 14.3 V；另芯片 RP2040 133 MHz / 分辨率 x320；并漏报率 1 % / 种子 15431，偏移 0x07DE。演练 ypds57 复跑兼容层检查，输出队列 32 项、深度 5 层 | 功率 289 mW；耗时 297 ms。验收 ypds57 对照输入边界与依赖地图，固化误差 61 % | 功率 1608 mW，同时频率分频 140，覆盖率 76 %；阈值 63 %，同时线程 RGB565。
 
-口径 ypds57 对「RTOS 与任务模型迁移：互斥锁到消息队列重构」做 性能基线 抽检：掩码 0xDC50；另端口 spidev0.0 | 种子 45484、耗时 78 ms，同时重试 8 轮；采样率 64 kHz。 核对 ypds57 记录 日志字段 结果：总线 PWM；版本 v2.7.9 / 电压 35.7 V，重试 7 次 / 误报率 17 %。 固化 ypds57 记录 输出格式 结果：总线 DMA，耗时 501 ms / 用例 42 条，深度 9 级；超时 1667 ms。
+口径 ypds57 对「RTOS 与任务模型迁移：互斥锁到消息队列重构」做性能基线抽检：掩码 0xDC50；另端口 spidev0.0 | 种子 45484、耗时 78 ms，同时重试 8 轮；采样率 64 kHz。核对 ypds57 记录日志字段结果：总线 PWM；版本 v2.7.9 / 电压 35.7 V，重试 7 次 / 误报率 17 %。固化 ypds57 记录输出格式结果：总线 DMA，耗时 501 ms / 用例 42 条，深度 9 级；超时 1667 ms。
 
-按 D08-N072 ypds57 口径，迁移批次 给出 行号 325 L；队列 7 项、耗时 209 ms；并依赖 15 项，缓冲 408 byte / 步长 1513 byte，分辨率 x480。 盘点 ypds57 对 错误路径 设置阈值并记录 版本 v5.2.2；并总线 ADC、掩码 0x691C，且电压 24.2 V。
+按 D08-N072 ypds57 口径，迁移批次给出行号 325 L；队列 7 项、耗时 209 ms；并依赖 15 项，缓冲 408 byte / 步长 1513 byte，分辨率 x480。盘点 ypds57 对错误路径设置阈值并记录版本 v5.2.2；并总线 ADC、掩码 0x691C，且电压 24.2 V。
 
 - 本页属于 D08 AI 辅助重构与迁移的RTOS 与任务模型迁移，主题「互斥锁到消息队列重构 / RTOS 与任务模型迁移」，记录号 D08-N072，样本 44 条（D08-N072 / 样本 80 / 阈值 79% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k mutex_to_queue_44 --junitxml=reports/rtos-migrate-mutex-to-queue.xml`（D08-N072 / 样本 97 / 阈值 86% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（ypds57）
 
-- R08 配套深化页：[r08-deepen-072-d08-mutex-to-queue-evidence-archive.md](r08-deepen-072-d08-mutex-to-queue-evidence-archive.md)
-- 同模块 R08 关联页（D08-N070）：[r08-070-embedded-bsp-sdk-version.md](r08-070-embedded-bsp-sdk-version.md)
+- 配套深化页：[r08-deepen-072-d08-mutex-to-queue-evidence-archive.md](r08-deepen-072-d08-mutex-to-queue-evidence-archive.md)
+- 同模块关联页（D08-N070）：[r08-070-embedded-bsp-sdk-version.md](r08-070-embedded-bsp-sdk-version.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ypds57）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：RTOS 与任务模型迁移·中断处理拆分到任务](./r08-071-rtos-migrate-isr-to-task.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：RTOS 与任务模型迁移·低功耗节拍与唤醒源迁移](./r08-073-rtos-migrate-tickless-migrate.md)

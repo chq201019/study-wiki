@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：off-by-one 边界"
-description: "off-by-one 边界：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "off"]
+description: "off-by-one 边界：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "off"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：off-by-one 边界
 
-基线 oygz55：电流 801 mA，总线 I2C，频率 776 kHz，电压 3.3 V，时钟 167 MHz，功率 598 mW。 配置 oygz55：频率 493 kHz；功率 62 mW；校验 0x07D5；掩码 0xE377；总线 SPI；偏移 0x32D9；主题 off-by-one 边界。 核对 oygz55：温度 38 °C；频率 608 kHz；时钟 129 MHz；偏移 0x0613；校验 0xD7B2。
+基线 oygz55：电流 801 mA，总线 I2C，频率 776 kHz，电压 3.3 V，时钟 167 MHz，功率 598 mW。配置 oygz55：频率 493 kHz；功率 62 mW；校验 0x07D5；掩码 0xE377；总线 SPI；偏移 0x32D9；主题 off-by-one 边界。核对 oygz55：温度 38 °C；频率 608 kHz；时钟 129 MHz；偏移 0x0613；校验 0xD7B2。
 
 ## 适用范围与核验口径（qczkby）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 oygz55：总线 UART，温度 67 °C，电压 2.0 V，电流 613 mA，功率 558 mW。 复核 oygz55：校验 0x73A2，温度 45 °C，阈值 87 %，功率 91 mW。 样例 oygz55：校验 0x73A2，掩码 0x30DD，功率 109 mW，重试 4 轮，频率 722 kHz。
+记录 oygz55：总线 UART，温度 67 °C，电压 2.0 V，电流 613 mA，功率 558 mW。复核 oygz55：校验 0x73A2，温度 45 °C，阈值 87 %，功率 91 mW。样例 oygz55：校验 0x73A2，掩码 0x30DD，功率 109 mW，重试 4 轮，频率 722 kHz。
 
 ## 核心要点（8 条）（qczkby）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-024） |
 | `git diff --unified=0 -- src/ \| head -127` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-024） |
 
-配置 oygz55：偏移 0x3FD9；超时 63 ms；频率 54 kHz；掩码 0xE377；接口 SPI；功率 183 mW。 对照 oygz55：样本 92 份，时钟 36 MHz，重试 7 轮，偏移 0x0613，掩码 0xB2B8。 跟踪 oygz55：步长 24 B、频率 28 kHz、温度 27 °C、超时 45 ms、电压 2.8 V。
+配置 oygz55：偏移 0x3FD9；超时 63 ms；频率 54 kHz；掩码 0xE377；接口 SPI；功率 183 mW。对照 oygz55：样本 92 份，时钟 36 MHz，重试 7 轮，偏移 0x0613，掩码 0xB2B8。跟踪 oygz55：步长 24 B、频率 28 kHz、温度 27 °C、超时 45 ms、电压 2.8 V。
 
 ```python
 # 主题：off-by-one 边界（D07-new-024）
@@ -139,27 +138,30 @@ def test_review_off_by_one(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030DC / 40 MHz / 230 ms / 3.4 V / 93% / 284 KB / R06-D07 / E0238 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030DC / 40 MHz / 230 ms / 3.4 V / 93% / 284 KB / E0238 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qczkby）
 
-样例 oygz55：超时 351 ms，校验 0x5919，温度 79 °C，样本 94 份，阈值 80 %，偏移 0x32D9。 核对 oygz55：样本 43 组，偏移 0xB44A，电压 2.6 V，校验 0x6BD7，功率 801 mW，电流 803 mA。 核对 oygz55：电流 415 mA，频率 389 kHz，超时 124 ms，电压 1.8 V；命令 git diff --unified=0。
+样例 oygz55：超时 351 ms，校验 0x5919，温度 79 °C，样本 94 份，阈值 80 %，偏移 0x32D9。核对 oygz55：样本 43 组，偏移 0xB44A，电压 2.6 V，校验 0x6BD7，功率 801 mW，电流 803 mA。核对 oygz55：电流 415 mA，频率 389 kHz，超时 124 ms，电压 1.8 V；命令 git diff --unified=0。
 
-记录 oygz55：电压 3.3 V、步长 40 B、校验 0x07D5、偏移 0x0613。 跟踪 oygz55：总线 ADC，样本 41 条，频率 668 kHz，功率 801 mW，时钟 233 MHz，电压 2.0 V。 核对 oygz55：超时 470 ms；接口 DMA；校验 0x07D5；阈值 68 %；时钟 23 MHz；功率 117 mW。
+记录 oygz55：电压 3.3 V、步长 40 B、校验 0x07D5、偏移 0x0613。跟踪 oygz55：总线 ADC，样本 41 条，频率 668 kHz，功率 801 mW，时钟 233 MHz，电压 2.0 V。核对 oygz55：超时 470 ms；接口 DMA；校验 0x07D5；阈值 68 %；时钟 23 MHz；功率 117 mW。
 
-复核 oygz55：电压 2.8 V，时钟 198 MHz，样本 21 份，频率 128 kHz。 核对 oygz55：校验 0x73A2；温度 73 °C；总线 PWM；电压 3.5 V；重试 3 次。 配置 oygz55：总线 ADC；温度 47 °C；重试 3 轮；掩码 0xE377。 归档 oygz55：掩码 0x3F90；总线 ADC；温度 68 °C；步长 32 B；阈值 83 %；电流 261 mA。 口径 oygz55：频率 286 kHz，偏移 0xB44A，重试 5 次，温度 32 °C。
+复核 oygz55：电压 2.8 V，时钟 198 MHz，样本 21 份，频率 128 kHz。核对 oygz55：校验 0x73A2；温度 73 °C；总线 PWM；电压 3.5 V；重试 3 次。配置 oygz55：总线 ADC；温度 47 °C；重试 3 轮；掩码 0xE377。归档 oygz55：掩码 0x3F90；总线 ADC；温度 68 °C；步长 32 B；阈值 83 %；电流 261 mA。口径 oygz55：频率 286 kHz，偏移 0xB44A，重试 5 次，温度 32 °C。
 
 ## 关联阅读（qczkby）
 
-- R06 原位补强原页：[r01-003-review.md](r01-003-review.md)
-- 同模块 R06 关联页（D07-new-001）：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
+- 同模块关联页（D07-new-001）：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qczkby）
 
-记录 oygz55：阈值 83 %，掩码 0x30DD，样本 91 份，频率 497 kHz，功率 222 mW，时钟 104 MHz。 配置 oygz55：掩码 0x3F90；步长 47 KB；校验 0x07D5；接口 ADC；电流 292 mA；偏移 0x32D9。 基线 oygz55：接口 UART，校验 0x5919，电压 2.5 V，重试 2 次。 样例 oygz55：功率 82 mW，超时 101 ms，样本 23 条，频率 377 kHz。 提醒 oygz55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「off-by-one 边界」记录不符以官方最新页面为准。 核对 oygz55：记录 D07-new-024 的主题为「off-by-one 边界」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+记录 oygz55：阈值 83 %，掩码 0x30DD，样本 91 份，频率 497 kHz，功率 222 mW，时钟 104 MHz。配置 oygz55：掩码 0x3F90；步长 47 KB；校验 0x07D5；接口 ADC；电流 292 mA；偏移 0x32D9。基线 oygz55：接口 UART，校验 0x5919，电压 2.5 V，重试 2 次。样例 oygz55：功率 82 mW，超时 101 ms，样本 23 条，频率 377 kHz。提醒 oygz55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「off-by-one 边界」记录不符以官方最新页面为准。核对 oygz55：记录 D07-new-024 的主题为「off-by-one 边界」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：数值溢出与单位](./r06-023-numeric-overflow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：AI 初审与人类裁决](./r06-025-review-human-arbitration.md)

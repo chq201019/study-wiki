@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：HIL 跟踪与仪器证据"
-description: "HIL 跟踪与仪器证据：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "hil"]
+description: "HIL 跟踪与仪器证据：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "hil"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 嵌入式与硬件场景：HIL 跟踪与仪器证据
 
-记录 ipwg89：电流 38 mA，偏移 0x4F8C，掩码 0xF073，样本 26 份，阈值 81 %，重试 3 次。 基线 ipwg89：总线 UART、掩码 0x93FF、校验 0x7F63、样本 56 条、功率 128 mW；主题 HIL 跟踪与仪器证据。 验收 ipwg89：电压 2.5 V，总线 UART，阈值 95 %，时钟 119 MHz。
+记录 ipwg89：电流 38 mA，偏移 0x4F8C，掩码 0xF073，样本 26 份，阈值 81 %，重试 3 次。基线 ipwg89：总线 UART、掩码 0x93FF、校验 0x7F63、样本 56 条、功率 128 mW；主题 HIL 跟踪与仪器证据。验收 ipwg89：电压 2.5 V，总线 UART，阈值 95 %，时钟 119 MHz。
 
 ## 适用范围与核验口径（ubdmkd）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ipwg89：功率 320 mW；接口 I2C；总线 PWM；掩码 0xA4EA；阈值 71 %；温度 61 °C。 核对 ipwg89：掩码 0x7BA8、偏移 0x4F8C、频率 667 kHz、重试 2 轮、电流 155 mA、步长 50 KB。 归档 ipwg89：偏移 0x6561、校验 0xD679、频率 754 kHz、温度 32 °C、时钟 177 MHz、重试 3 次。
+核对 ipwg89：功率 320 mW；接口 I2C；总线 PWM；掩码 0xA4EA；阈值 71 %；温度 61 °C。核对 ipwg89：掩码 0x7BA8、偏移 0x4F8C、频率 667 kHz、重试 2 轮、电流 155 mA、步长 50 KB。归档 ipwg89：偏移 0x6561、校验 0xD679、频率 754 kHz、温度 32 °C、时钟 177 MHz、重试 3 次。
 
 ## 核心要点（8 条）（ubdmkd）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-010） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 hil-trace` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-010） |
 
-示例 ipwg89：时钟 71 MHz；超时 597 ms；阈值 90 %；步长 46 KB；校验 0xF1C2；接口 GPIO。 复核 ipwg89：电压 2.4 V，时钟 68 MHz，偏移 0xA38B，校验 0x130D，接口 UART。 样例 ipwg89：校验 0x2B37、阈值 77 %、掩码 0xF073、频率 717 kHz、偏移 0x982E。
+示例 ipwg89：时钟 71 MHz；超时 597 ms；阈值 90 %；步长 46 KB；校验 0xF1C2；接口 GPIO。复核 ipwg89：电压 2.4 V，时钟 68 MHz，偏移 0xA38B，校验 0x130D，接口 UART。样例 ipwg89：校验 0x2B37、阈值 77 %、掩码 0xF073、频率 717 kHz、偏移 0x982E。
 
 ```c
 /* 外设配置示例：HIL 跟踪与仪器证据（D15-new-010） */
@@ -146,27 +145,30 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k hil_trace
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000301E / 40 MHz / 40 ms / 3.4 V / 68% / 94 KB / R06-D15 / E01053 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000301E / 40 MHz / 40 ms / 3.4 V / 68% / 94 KB / E01053 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ubdmkd）
 
-配置 ipwg89：掩码 0x7BA8，接口 UART，步长 35 B，功率 529 mW。 记录 ipwg89：总线 UART，接口 PWM，时钟 170 MHz，阈值 72 %，校验 0xF1C2，重试 6 轮。 示例 ipwg89：步长 2 KB；重试 1 轮；频率 348 kHz；掩码 0xA4EA；命令 idf.py set-target esp32s3 && idf.py build。
+配置 ipwg89：掩码 0x7BA8，接口 UART，步长 35 B，功率 529 mW。记录 ipwg89：总线 UART，接口 PWM，时钟 170 MHz，阈值 72 %，校验 0xF1C2，重试 6 轮。示例 ipwg89：步长 2 KB；重试 1 轮；频率 348 kHz；掩码 0xA4EA；命令 idf.py set-target esp32s3 && idf.py build。
 
-跟踪 ipwg89：接口 ADC；掩码 0x93FF；温度 67 °C；步长 23 B；阈值 89 %；重试 7 轮。 基线 ipwg89：重试 4 次；样本 83 组；超时 427 ms；总线 CAN。 基线 ipwg89：频率 325 kHz，温度 36 °C，校验 0x7F63，样本 74 份，步长 38 KB，电流 344 mA。
+跟踪 ipwg89：接口 ADC；掩码 0x93FF；温度 67 °C；步长 23 B；阈值 89 %；重试 7 轮。基线 ipwg89：重试 4 次；样本 83 组；超时 427 ms；总线 CAN。基线 ipwg89：频率 325 kHz，温度 36 °C，校验 0x7F63，样本 74 份，步长 38 KB，电流 344 mA。
 
-复核 ipwg89：超时 240 ms，频率 242 kHz，电流 219 mA，掩码 0xA4EA，阈值 73 %。 归档 ipwg89：频率 520 kHz、电流 498 mA、超时 235 ms、时钟 87 MHz、样本 28 组。 样例 ipwg89：电流 690 mA；掩码 0x93FF；时钟 157 MHz；温度 21 °C；频率 19 kHz。 示例 ipwg89：时钟 16 MHz、功率 146 mW、超时 501 ms、总线 I2C。 验收 ipwg89：样本 85 条，接口 PWM，功率 51 mW，总线 ADC。
+复核 ipwg89：超时 240 ms，频率 242 kHz，电流 219 mA，掩码 0xA4EA，阈值 73 %。归档 ipwg89：频率 520 kHz、电流 498 mA、超时 235 ms、时钟 87 MHz、样本 28 组。样例 ipwg89：电流 690 mA；掩码 0x93FF；时钟 157 MHz；温度 21 °C；频率 19 kHz。示例 ipwg89：时钟 16 MHz、功率 146 mW、超时 501 ms、总线 I2C。验收 ipwg89：样本 85 条，接口 PWM，功率 51 mW，总线 ADC。
 
 ## 关联阅读（ubdmkd）
 
-- R06 原位补强原页：[r01-009-testing-firmware-production.md](r01-009-testing-firmware-production.md)
-- 同模块 R06 关联页（D15-new-007）：[r06-007-uart-logic-analyzer.md](r06-007-uart-logic-analyzer.md)
+- 同模块关联页（D15-new-007）：[r06-007-uart-logic-analyzer.md](r06-007-uart-logic-analyzer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ubdmkd）
 
-归档 ipwg89：电压 2.8 V；温度 17 °C；频率 85 kHz；阈值 77 %。 配置 ipwg89：样本 99 份；功率 314 mW；掩码 0xF073；温度 92 °C；电流 587 mA。 基线 ipwg89：温度 25 °C、超时 361 ms、偏移 0xA38B、时钟 12 MHz、阈值 95 %。 验收 ipwg89：电压 2.2 V、样本 84 份、电流 820 mA、重试 1 次。 提醒 ipwg89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HIL 跟踪与仪器证据」记录不符以官方最新页面为准。 核对 ipwg89：记录 D15-new-010 的主题为「HIL 跟踪与仪器证据」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+归档 ipwg89：电压 2.8 V；温度 17 °C；频率 85 kHz；阈值 77 %。配置 ipwg89：样本 99 份；功率 314 mW；掩码 0xF073；温度 92 °C；电流 587 mA。基线 ipwg89：温度 25 °C、超时 361 ms、偏移 0xA38B、时钟 12 MHz、阈值 95 %。验收 ipwg89：电压 2.2 V、样本 84 份、电流 820 mA、重试 1 次。提醒 ipwg89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HIL 跟踪与仪器证据」记录不符以官方最新页面为准。核对 ipwg89：记录 D15-new-010 的主题为「HIL 跟踪与仪器证据」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：量产测试夹具与固件](./r06-009-production-test.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：固件与驱动生成—— 失败案例、复现验证与清单](./r06-deepen-001-firmware-driver-gen.md)

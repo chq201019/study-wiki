@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：opencode 的审查任务、权限沙箱与批量门禁"
-description: "opencode 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "opencode"]
+title: " 代理实战：opencode 的审查任务、权限沙箱与批量门禁"
+description: "opencode 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "opencode"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：opencode 的审查任务、权限沙箱与批量门禁
+# 代理实战：opencode 的审查任务、权限沙箱与批量门禁
 
-针对「opencode 的审查任务、权限沙箱与批量门禁」的输入边界，核对 obfs86 给出字段 频率 97 kHz，且长度 1897 KB；并地址 0x400E9890 / 掩码 0x575D，且行号 983 L / 偏移 0x07B0，温度 14 °C。 基线 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x00B9，重试 7 次，电流 478 mA、温度 73 °C，版本 v7.3.5 / 轮次 6 次，校验 0x5852；种子 67823。 口径 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：电流 459 mA / 掩码 0x3FAF，功率 878 mW、依赖 29 项，且种子 71529，且覆盖率 82 %、并发 21 任务；耗时 198 ms。
+针对「opencode 的审查任务、权限沙箱与批量门禁」的输入边界，核对 obfs86 给出字段频率 97 kHz，且长度 1897 KB；并地址 0x400E9890 / 掩码 0x575D，且行号 983 L / 偏移 0x07B0，温度 14 °C。基线 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x00B9，重试 7 次，电流 478 mA、温度 73 °C，版本 v7.3.5 / 校验 0x5852；种子 67823。口径 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：电流 459 mA / 掩码 0x3FAF，功率 878 mW、依赖 29 项，且种子 71529，且覆盖率 82 %、并发 21 任务；耗时 198 ms。
 
 ## 适用范围与核验口径（obfs86）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：种子 30472，用例 44 条；并地址 0x4009B69E、并发 14 任务；并版本 v6.3.2；电压 8.5 V。 针对「opencode 的审查任务、权限沙箱与批量门禁」的证据归档，口径 obfs86 给出字段 电压 34.5 V；队列 17 条，并发 29 线程、依赖 32 项；保护率 78 %。 对照 obfs86 在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核 回滚步骤：漏报率 9 %，掩码 0x8F40 | 样本 57 份；误报率 1 %、队列 43 项，功率 512 mW，且用例 39 条。
+落地 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：种子 30472，用例 44 条；并地址 0x4009B69E、并发 14 任务；并版本 v6.3.2；电压 8.5 V。针对「opencode 的审查任务、权限沙箱与批量门禁」的证据归档，口径 obfs86 给出字段电压 34.5 V；队列 17 条，并发 29 线程、依赖 32 项；保护率 78 %。对照 obfs86 在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核回滚步骤：漏报率 9 %，掩码 0x8F40 | 样本 57 份；误报率 1 %、队列 43 项，功率 512 mW，且用例 39 条。
 
 ## 核心要点（8 条）（obfs86）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（UART / 20 ms / 0x0670 / E0110 / 核验日期：2026-12-17）（D04-N012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（UART / 20 ms / 0x0670 / E0110 / 核验日期：2026-12-17）（D04-N012）
 2. 非交互审查需限制轮数与超时：`opencode run "在只读模式审查 diff 并输出证据" --model provider/model-id`，输出只写入 reports/ 目录（CAN / 27 ms / 0x0666 / E0115 / 核验日期：2026-12-17）（D04-N012）
 3. 配置文件位置为 opencode.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 34 ms / 0x060A / E0120 / 核验日期：2026-12-17）（D04-N012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置设置为只读并限制参数范围（I2C / 41 ms / 0x0DDE / E0125 / 核验日期：2026-12-17）（D04-N012）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/opencode.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N012） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N012） |
 
-回归 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的 基线对比 时记录：阈值 59 % / 接口 DMA；并缓冲 10 KB；总线 DMA，频率 100 MHz / 漏报率 0 %；并偏移 0x02F8，端口 /dev/ttyUSB0；关联命令 opencode --version。 审查 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：地址 0x40071687，且占比 85 %，且频率 159 kHz，依赖 33 个 | 缓冲 79 byte。 校准 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的 人工裁决 时记录：并发 10 任务，地址 0x400FF604、温度 60 °C | 队列 37 项，超时 863 ms；步长 5 B；并轮次 4 次；关联命令 opencode --version。
+回归 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的基线对比时记录：阈值 59 % / 接口 DMA；并缓冲 10 KB；总线 DMA，频率 100 MHz / 漏报率 0 %；并偏移 0x02F8，端口 /dev/ttyUSB0；关联命令 opencode --version。审查 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：地址 0x40071687，且占比 85 %，且频率 159 kHz，依赖 33 个 | 缓冲 79 byte。校准 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的人工裁决时记录：并发 10 任务，地址 0x400FF604、温度 60 °C | 队列 37 项，超时 863 ms；步长 5 B；并；关联命令 opencode --version。
 
 ```json
 {
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F09B / 136 MHz / 165 ms / 3.4 V / 92% / 219 KB / R07-D04 / E0587 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F09B / 136 MHz / 165 ms / 3.4 V / 92% / 219 KB / E0587 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（obfs86）
 
-复核 obfs86 在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核 测试断言：行号 698 L，超时 260 ms，队列 29 条 | 缓冲 140 KB、占比 94 % | 种子 11320、轮次 3 次；总线 ADC。 提醒 obfs86：本页「opencode 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N012 记录不符，以官方最新页面为准并登记差异。 针对「opencode 的审查任务、权限沙箱与批量门禁」的证据归档，采样 obfs86 给出字段 频率 18 kHz | 队列 54 项，且并发 11 线程 | 端口 /dev/ttyUSB1 | 行号 42 L。
+复核 obfs86 在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核测试断言：行号 698 L，超时 260 ms，队列 29 条 | 缓冲 140 KB、占比 94 % | 种子 11320；总线 ADC。提醒 obfs86：本页「opencode 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N012 记录不符，以官方最新页面为准并登记差异。针对「opencode 的审查任务、权限沙箱与批量门禁」的证据归档，采样 obfs86 给出字段频率 18 kHz | 队列 54 项，且并发 11 线程 | 端口 /dev/ttyUSB1 | 行号 42 L。
 
-针对「opencode 的审查任务、权限沙箱与批量门禁」的性能基线，跟踪 obfs86 给出字段 掩码 0x1D15；校验 0xFA8A / 误报率 14 %，缓冲 49 byte，重试 7 轮 | 种子 46237，漏报率 0 %，且总线 GPIO。 复核 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的 依赖版本 时记录：种子 27419 / 频率 29 MHz / 覆盖率 92 % / 依赖 34 个 / 漏报率 3 %，且总线 DMA；队列 47 项；关联命令 opencode --version。 按 D04-N012 口径，配置 obfs86 对「opencode 的审查任务、权限沙箱与批量门禁」给出 频率 210 kHz | 种子 92136，缓冲 171 KB，且电流 351 mA，且样本 124 组 | 重试 5 次，偏移 0x0685，温度 81 °C；补充项 兼容接口。
+针对「opencode 的审查任务、权限沙箱与批量门禁」的性能基线，跟踪 obfs86 给出字段掩码 0x1D15；校验 0xFA8A / 误报率 14 %，缓冲 49 byte，重试 7 轮 | 种子 46237，漏报率 0 %，且总线 GPIO。复核 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的依赖版本时记录：种子 27419 / 频率 29 MHz / 覆盖率 92 % / 依赖 34 个 / 漏报率 3 %，且总线 DMA；队列 47 项；关联命令 opencode --version。按 D04-N012 口径，配置 obfs86 对「opencode 的审查任务、权限沙箱与批量门禁」给出频率 210 kHz | 种子 92136，缓冲 171 KB，且电流 351 mA，且样本 124 组 | 重试 5 次，偏移 0x0685，温度 81 °C；补充项兼容接口。
 
-针对「opencode 的审查任务、权限沙箱与批量门禁」的权限审计，样例 obfs86 给出字段 耗时 70 ms，且轮次 2 次，且误差 89 ppm、接口 PWM / 漏报率 3 %；误报率 19 % / 总线 GPIO。 复核 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的 资源释放路径 时记录：误报率 1 %；并发 3 线程；总线 GPIO；版本 v8.3.6；并依赖 12 项；关联命令 opencode --version。 归档 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的 配置默认值 时记录：深度 3 级、队列 54 条，版本 v9.4.6 | 覆盖率 95 %、用例 47 个；关联命令 opencode --version。 围绕「opencode 的审查任务、权限沙箱与批量门禁」的 最小复现 与 输出格式，样例 obfs86 记录 覆盖率 98 % | 行号 955 L，温度 83 °C；依赖 26 项；功率 563 mW、并发 30 任务。
+针对「opencode 的审查任务、权限沙箱与批量门禁」的权限审计，样例 obfs86 给出字段耗时 70 ms，且且误差 89 ppm、接口 PWM / 漏报率 3 %；误报率 19 % / 总线 GPIO。复核 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的资源释放路径时记录：误报率 1 %；并发 3 线程；总线 GPIO；版本 v8.3.6；并依赖 12 项；关联命令 opencode --version。归档 obfs86 检查「opencode 的审查任务、权限沙箱与批量门禁」的配置默认值时记录：深度 3 级、队列 54 条，版本 v9.4.6 | 覆盖率 95 %、用例 47 个；关联命令 opencode --version。围绕「opencode 的审查任务、权限沙箱与批量门禁」的最小复现与输出格式，样例 obfs86 记录覆盖率 98 % | 行号 955 L，温度 83 °C；依赖 26 项；功率 563 mW、并发 30 任务。
 
 ## 关联阅读（obfs86）
 
-- R07 配套深化页：[r07-deepen-012-opencode.md](r07-deepen-012-opencode.md)
-- 同模块 R07 关联页（D04-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
+- 配套深化页：[r07-deepen-012-opencode.md](r07-deepen-012-opencode.md)
+- 同模块关联页（D04-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（obfs86）
 
-按 D04-N012 口径，跟踪 obfs86 对「opencode 的审查任务、权限沙箱与批量门禁」给出 重试 4 次，且阈值 65 %；并误报率 3 %，误差 143 ppm / 种子 36048；并样本 224 组；补充项 依赖版本。 针对「opencode 的审查任务、权限沙箱与批量门禁」的错误路径，配置 obfs86 给出字段 耗时 84 ms，阈值 85 %，种子 2937；并漏报率 9 %，误报率 10 %；并样本 211 份。 复算 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：占比 17 %，电流 156 mA、总线 ADC，端口 :3000，重试 4 次 / 步长 36 B。 针对「opencode 的审查任务、权限沙箱与批量门禁」的权限审计，配置 obfs86 给出字段 保护率 98 %；并接口 CAN / 偏移 0x005A | 漏报率 7 %；并校验 0x5F6F，且覆盖率 62 %，重试 7 次；并依赖 31 个。
+按 D04-N012 口径，跟踪 obfs86 对「opencode 的审查任务、权限沙箱与批量门禁」给出重试 4 次，且阈值 65 %；并误报率 3 %，误差 143 ppm / 种子 36048；并样本 224 组；补充项依赖版本。针对「opencode 的审查任务、权限沙箱与批量门禁」的错误路径，配置 obfs86 给出字段耗时 84 ms，阈值 85 %，种子 2937；并漏报率 9 %，误报率 10 %；并样本 211 份。复算 obfs86（D04-N012）在「opencode 的审查任务、权限沙箱与批量门禁」主题下复核：占比 17 %，电流 156 mA、总线 ADC，端口 :3000，重试 4 次 / 步长 36 B。针对「opencode 的审查任务、权限沙箱与批量门禁」的权限审计，配置 obfs86 给出字段保护率 98 %；并接口 CAN / 偏移 0x005A | 漏报率 7 %；并校验 0x5F6F，且覆盖率 62 %，重试 7 次；并依赖 31 个。
 
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Continue 的审查任务、权限沙箱与批量门禁](./r07-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Qwen Code 的审查任务、权限沙箱与批量门禁](./r07-013-qwen-code.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32F3 外设/寄存器速查表：GPIO 复用与电气（STM32F334C8T6 · R01-007）"
-description: "STM32F3 外设/寄存器速查表：GPIO 复用与电气；适用 STM32F334C8T6 与 STM32CubeF3 v1.11.5 / HAL v1.11.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F3 外设/寄存器速查表：GPIO 复用与电气（STM32F334C8T6）"
+description: "STM32F3 外设/寄存器速查表：GPIO 复用与电气；适用 STM32F334C8T6 与 STM32CubeF3 v1.11.5 / HAL v1.11.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F3 / STM32F334C8T6 / STM32CubeF3 v1.11.5 / HAL v1.11.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F3 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32F3 外设/寄存器速查表：GPIO 复用与电气（STM32F334C8T6 · R01-007）
+# STM32F3 外设/寄存器速查表：GPIO 复用与电气（STM32F334C8T6）
 
-> **适用型号/版本**：STM32F3（代表型号：STM32F334C8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.5 / HAL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F3（代表型号：STM32F334C8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.5 / HAL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **SPI** — 配置入口 SPI_CR1 / SPI_CR2 / SPI_SR / SPI_DR / SPI_CRCPR；主/从模式、CPOL/CPHA、数据宽度 8/16-bit、NSS 软件/硬件管理、DMA 请求；边界条件：NSS 管理与片选时序；SPI 时钟频率 ≤ PCLK/2；F4/H7 有 SPI/I2S 复用与 FIFO；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **RCC 时钟树**：关键寄存器/接口 RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（F4+ 有 PLLM/N/P/Q；F1 PLLMUL）；配置与用法：CubeMX 时钟图核对 HSE/HSI、PLL、总线分频与 Flash latency；HSE 起振超时先查晶振负载电容；易错/边界：Flash latency 未随主频调整会导致取指错误/HardFault；F7/H7 还需 Cache 配置。
 5. **TIM（通用/高级）** 寄存器组：TIMx_CR1 / PSC / ARR / CCRx / CCMRx / BDTR（高级）；编码器接口；使用要点：定时/PWM/输入捕获/输出比较/编码器/死区互补输出；16/32-bit 按系列；限制条件：高级定时器需使能 BDTR.MOE 才有输出；APB 定时器时钟可能 2×PCLK；PSC/ARR 为 16-bit 需注意溢出；初始化前先确认外设时钟/引脚复用与复位值。
-6. **系列专属外设/特性** — 配置入口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；F3 模拟外设强：OPAMP、比较器、快速 ADC（5MSPS）、F3 无 CORDIC（G4/H7 有）；先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；边界条件：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+6. **系列专属外设/特性** — 配置入口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；F3 模拟外设强：OPAMP、比较器、快速 ADC（5MSPS）、F3 无 CORDIC（G4/H7 有）；先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；边界条件：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **低功耗模式**：关键寄存器/接口 PWR_CR/CSR（F1/F4）或 PWR_CR1/CR2/SR2（L4/H7 等）；WFI/WFE；RTC 唤醒；配置与用法：Sleep/Stop/Standby 模式时钟与 SRAM 保持不同；唤醒后需重新配置时钟/外设（Standby 相当于复位）；易错/边界：进入 Stop 前未清标志或未配置唤醒源会无法唤醒；调试器连接时低功耗电流不可信。
 8. **USART / UART** 寄存器组：USART_SR / USART_BRR / USART_CR1–3 / USART_DR（新系列 ISR/ICR/RDR/TDR）；使用要点：波特率 BRR 计算、过采样 8/16、校验/停止位、DMA/中断收发、RS485 DE 控制（部分）；限制条件：HAL_UART 回调需清 ORE 错误标志；时钟源配置影响波特率；F1 与 F4 寄存器命名不同；初始化前先确认外设时钟/引脚复用与复位值。
 9. **SYSCFG / AFIO / 封装** — 配置入口 SYSCFG_MEMRMP/CFGR/EXTICR；F1 AFIO_MAPR/AFIO_EVCR；引脚重映射、外部中断路由、内存映射/位带（F1/F3/F4 有 bit-band region）；边界条件：F1 重映射影响多个外设引脚，需统一规划；配置前开 SYSCFG/AFIO 时钟；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F3 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F3 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-f3-periph-006](./r01-stm32-f3-periph-006.md)
+
+---
+
+**上一篇**：[STM32F3 外设/寄存器速查表：DMA / DMAMUX（STM32F302R8T6 · R](./r01-stm32-f3-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F3 引脚映射速查表：低功耗/唤醒（STM32F3）（STM32F303CCT6](./r01-stm32-f3-pinout-001.md)

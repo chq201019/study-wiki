@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器（Arduino Leonardo · R02-006）"
-description: "ATmega32U4 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器（Arduino Leonardo）"
+description: "ATmega32U4 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/atmega32u4"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega32u4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Leonardo / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器（Arduino Leonardo · R02-006）
+# ATmega32U4 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器（Arduino Leonardo）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **DDRx/PORTx 方向与上拉寄存器 / 中断优先级与并发**：INT2_vect 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · DDRx/PORTx 方向与上拉寄存器**：禁止把其他系列寄存器/位域套用到 ATmega32U4；WDT 复位循环（未喂狗） 是「DDRx/PORTx 方向与上拉寄存器」高发异常；对照本页手册与勘误表比对寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（DDRx/PORTx 方向与上拉寄存器）**：使用 avr-objdump -d firmware.elf | grep -A15 __vector_1、avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 或调试器读回 DDRB/DDRC/DDRD/DDRE/DDRF 与外设状态寄存器；结合 D1/TX（PD3，USB 复用） 的实测波形/电平判断是设置故障还是电气故障。
-11. **DDRx/PORTx 方向与上拉寄存器｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 EIMSK 等目标寄存器逐项复验。
-12. **DDRx/PORTx 方向与上拉寄存器 / 来源与边界说明**：核验日期 2026-12-16；基于 avr-libc 2.2.0 User Manual 与 LUFA 文档 与 Microchip ATmega32U4 Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **DDRx/PORTx 方向与上拉寄存器｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 EIMSK 等目标寄存器逐项复验。
+12. **DDRx/PORTx 方向与上拉寄存器 / 来源与边界说明**：核验日期 2026-12-16；基于 avr-libc 2.2.0 User Manual 与 LUFA 文档与 Microchip ATmega32U4 Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 SLEEP · ATmega32U4 · Arduino Leonardo · R02-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 SLEEP · ATmega32U4 · Arduino Leonardo · 
  * 主题: DDRx/PORTx 方向与上拉寄存器 | 焦点: DDRB/DDRC/DDRD/DDRE/DDRF */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -81,13 +79,13 @@ void r02_lowpower_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Leonardo 的「DDRx/PORTx 方向与上拉寄存器」比对清单排查 DDRB/DDRC/DDRD/DDRE/DDRF 与 PINB/PINC/PIND/PINE/PINF，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Leonardo 的「DDRx/PORTx 方向与上拉寄存器」比对清单排查 DDRB/DDRC/DDRD/DDRE/DDRF 与 PINB/PINC/PIND/PINE/PINF，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - WDT 复位循环（未喂狗）。
 - D0/D1 被 USB 占用导致 Serial1 异常。
-- avrdude: butterfly_recv(): programmer is not responding（USB bootloader 未进入/1200bps touch 失败）。
+- avrdude: butterfly_recv: programmer is not responding（USB bootloader 未进入/1200bps touch 失败）。
 - 设定边界：DDRB/DDRC/DDRD/DDRE/DDRF 与 PINB/PINC/PIND/PINE/PINF 不可直接照搬其他型号的复用/时钟/中断设置，需按 Microchip ATmega32U4 Datasheet DS40002166 对照复位值与保留位。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
@@ -95,21 +93,21 @@ void r02_lowpower_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「DDRx/PORTx 方向与上拉寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（Arduino Leonardo）：围绕「DDRx/PORTx 方向与上拉寄存器」在 DDRB/DDRC/DDRD/DDRE/DDRF 上搭建最小测试，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并复核 `EICRA` 的读回值。
-- 任务 B：以 PINB/PINC/PIND/PINE/PINF 作交叉复核，对照 `TCCR0A/TCCR0B` 与 `PCINT0_vect` 复核周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 PINB/PINC/PIND/PINE/PINF 作交叉复核，对照 `TCCR0A/TCCR0B` 与 `PCINT0_vect` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「INT0–INT3 不触发（EICRA/EIMSK 设置错）」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ATmega32U4 | Arduino Leonardo
+#  复核命令单 | ATmega32U4 | Arduino Leonardo
 # 主题: DDRx/PORTx 方向与上拉寄存器 | 焦点: DDRB/DDRC/DDRD/DDRE/DDRF
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:leonardo
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-atmega32u4-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-atmega32u4-periph-007.md)
+
+---
+
+**上一篇**：[ATmega32U4 外设/寄存器速查表：外设时钟使能与复位（ATmega32U4-MU（QFN](./r02-atmega32u4-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（Arduino](./r02-atmega32u4-periph-007.md)

@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C3 引脚映射速查表：GPIO7（ESP32-C3-SuperMini · R01-003）"
-description: "ESP32-C3 引脚映射速查表：GPIO7；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C3 引脚映射速查表：GPIO7（ESP32-C3-SuperMini）"
+description: "ESP32-C3 引脚映射速查表：GPIO7；适用 ESP32-C3-SuperMini 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-SuperMini / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C3 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C3 引脚映射速查表：GPIO7（ESP32-C3-SuperMini · R01-003）
+# ESP32-C3 引脚映射速查表：GPIO7（ESP32-C3-SuperMini）
 
-> **适用型号/版本**：ESP32-C3（代表型号：ESP32-C3-SuperMini）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C3（代表型号：ESP32-C3-SuperMini）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,8 +35,8 @@ sources:
 
 1. **GPIO7**：复用/功能为 FSPID / SPI MOSI；电气与使用约束：SPI 主出从入；默认 SPI 复用需在 GPIO 矩阵配置。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **ADC/模拟输入（ESP32-C3）**（12-bit SAR ADC1(5 通道：GPIO0–GPIO4)，无 DAC；USB Serial/JTAG（GPIO18/19））：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **EN / 3V3 / 5V / GND** 支持 复位与电源；边界条件：EN 10k 上拉 + 1uF 到地；板载 LDO 余量有限，大电流外设独立供电共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **GPIO10**：复用/功能为 通用 GPIO / SPI CS 自定义；电气与使用约束：可用于片选；上电默认高阻。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+3. **EN / 3V3 / 5V / GND** 支持复位与电源；边界条件：EN 10k 上拉 + 1uF 到地；板载 LDO 余量有限，大电流外设独立供电共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+4. **GPIO10**：复用/功能为通用 GPIO / SPI CS 自定义；电气与使用约束：可用于片选；上电默认高阻。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **GPIO20**（U0RXD / RTC_GPIO）：UART0 默认 RX；与 USB-TTL TX 交叉连接；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **串口/总线默认引脚（ESP32-C3）** 支持 UART TX=GPIO21、RX=GPIO20；I2C SDA=GPIO4、SCL=GPIO5；SPI MOSI=GPIO6、SCK=GPIO2；边界条件：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **电源与去耦（ESP32-C3）**：复用/功能为 VDD/GND/VDDA/IO 电压域与去耦；电气与使用约束：3.3V 逻辑，GPIO 非 5V 容忍；RTC 域 GPIO0–GPIO5；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C3 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C3 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-c3-pinout-012](./r01-esp32-c3-pinout-012.md)
+
+---
+
+**上一篇**：[ESP32-C3 引脚映射速查表：GPIO0–GPIO5（ESP32-C3-DevKitM-1](./r01-esp32-c3-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 引脚映射速查表：PWM/定时器资源（ESP32-C3）（ESP32-C3-MI](./r01-esp32-c3-pinout-004.md)

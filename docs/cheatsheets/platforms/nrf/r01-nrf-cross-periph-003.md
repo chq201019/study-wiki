@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 外设/寄存器速查表：GPIO（nRF52840 vs nRF5340 vs nRF54L15 · R01-003）"
-description: "nRF52/53/54 跨系列 外设/寄存器速查表：GPIO；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列外设/寄存器速查表：GPIO（nRF52840 vs nRF5340 vs nRF54L15）"
+description: "nRF52/53/54 跨系列外设/寄存器速查表：GPIO；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52840 vs nRF5340 vs nRF54L15 / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 外设/寄存器速查表：GPIO（nRF52840 vs nRF5340 vs nRF54L15 · R01-003）
+# nRF52/53/54 跨系列外设/寄存器速查表：GPIO（nRF52840 vs nRF5340 vs nRF54L15）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -77,13 +75,13 @@ void board_init(void) {
 
 ## 使用与核验建议
 
-用于 nRF52/53/54 跨系列 项目评审时，可按「GPIO」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 nRF52840 vs nRF5340 vs nRF54L15 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 nRF52/53/54 跨系列项目评审时，可按「GPIO」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 nRF52840 vs nRF5340 vs nRF54L15 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：复位默认输入断开；驱动高电流负载需外部 MOSFET；引脚复用见 PS pin assignments。
 - 边界条件：缓冲区需在 RAM；TXD/RXD 引脚由 PSEL 选择；nRF5340/54 引脚映射按型号。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-nrf-cross-periph-005](./r01-nrf-cross-periph-005.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列外设/寄存器速查表：SAADC（nRF52-DK vs nRF5](./r01-nrf-cross-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列外设/寄存器速查表：SAADC（nRF52-DK vs nRF5](./r01-nrf-cross-periph-004.md)

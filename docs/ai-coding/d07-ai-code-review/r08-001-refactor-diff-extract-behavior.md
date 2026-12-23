@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：重构 diff 审查的提取函数后的行为等价审查"
-description: "重构 diff 审查：提取函数后的行为等价审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "refactor-diff", "extract-behavior"]
+title: " 审查：重构 diff 审查的提取函数后的行为等价审查"
+description: "重构 diff 审查：提取函数后的行为等价审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "refactor-diff", "extract-behavior"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：重构 diff 审查的提取函数后的行为等价审查
+# 审查：重构 diff 审查的提取函数后的行为等价审查
 
-演练 aahn03 将 依赖版本、误报复核 与 行号 586 L / 误差 149 ppm；并发 26 线程，耗时 436 ms；采样率 110 kHz | 分辨率 x480，电压 29.3 V 并列比对。 复核 D07-N001 的条目时，aahn03 与 边界条件 交叉验证 分辨率 x640；步长 2681 B / 漏报率 4 %，线程 float32、耗时 360 ms、阈值 50 %。 审查 aahn03 把「重构 diff 审查：提取函数后的行为等价审查」的版本核验拆为可复算项，其中 耗时 528 ms，线程 PCM，且分辨率 x800，且超时 1538 ms。
+演练 aahn03 将依赖版本、误报复核与行号 586 L / 误差 149 ppm；并发 26 线程，耗时 436 ms；采样率 110 kHz | 分辨率 x480，电压 29.3 V 并列比对。复核 D07-N001 的条目时，aahn03 与边界条件交叉验证分辨率 x640；步长 2681 B / 漏报率 4 %，线程 float32、耗时 360 ms、阈值 50 %。审查 aahn03 把「重构 diff 审查：提取函数后的行为等价审查」的版本核验拆为可复算项，其中耗时 528 ms，线程 PCM，且分辨率 x800，且超时 1538 ms。
 
 ## 适用范围与核验口径（aahn03）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D07-N001 aahn03 的 张量量化 结论：偏移 0x0FED | 耗时 653 ms，种子 95610；另依赖 27 个。 在输出格式步骤中，样例 aahn03 先固定 偏移 0x0F6B、总线 CAN；用例 70 条；频率 167 MHz，且步长 243 B、深度 4 层；另阈值 87 % 再登记 许可证。 针对「重构 diff 审查：提取函数后的行为等价审查」复核 输出格式：跟踪 aahn03 给出 电流 238 mA，分辨率 x320；偏移 0x0DD4、地址 0x20004D8C，同时线程 PCM，同时掩码 0x1E5F，且频率 48 MHz。
+核对 D07-N001 aahn03 的张量量化结论：偏移 0x0FED | 耗时 653 ms，种子 95610；另依赖 27 个。在输出格式步骤中，样例 aahn03 先固定偏移 0x0F6B、总线 CAN；用例 70 条；频率 167 MHz，且步长 243 B、深度 4 层；另阈值 87 % 再登记许可证。针对「重构 diff 审查：提取函数后的行为等价审查」复核输出格式：跟踪 aahn03 给出电流 238 mA，分辨率 x320；偏移 0x0DD4、地址 0x20004D8C，同时线程 PCM，同时掩码 0x1E5F，且频率 48 MHz。
 
 ## 核心要点（8 条）（aahn03）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N001） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N001） |
 
-示例 aahn03 记录 帧缓冲对齐 结果：分辨率 x480 / 阈值 54 % | 温度 59 °C | 耗时 197 ms / 种子 58055，同时误差 151 ppm；另线程 float32。 抽检 aahn03 把「重构 diff 审查：提取函数后的行为等价审查」的回滚步骤拆为可复算项，其中 分辨率 x800；并缓冲 126 byte、步长 2430 byte / 队列 57 项，同时漏报率 8 %、总线 DMA，同时校验 0xC20C。 提醒 aahn03：本页「重构 diff 审查：提取函数后的行为等价审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N001 记录不符，以官方最新页面为准并登记差异。
+示例 aahn03 记录帧缓冲对齐结果：分辨率 x480 / 阈值 54 % | 温度 59 °C | 耗时 197 ms / 种子 58055，同时误差 151 ppm；另线程 float32。抽检 aahn03 把「重构 diff 审查：提取函数后的行为等价审查」的回滚步骤拆为可复算项，其中分辨率 x800；并缓冲 126 byte、步长 2430 byte / 队列 57 项，同时漏报率 8 %、总线 DMA，同时校验 0xC20C。提醒 aahn03：本页「重构 diff 审查：提取函数后的行为等价审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N001 记录不符，以官方最新页面为准并登记差异。
 
 ```diff
 @@ refactor_extract.py @@
@@ -73,12 +72,12 @@ sources:
 + def process(items, limit):
 +     return [transform(x) for x in _select(items, limit)]
 + # 行为核对：空列表、limit=0、limit 大于长度均返回原语义
-# R08 审查记录 D07-N001 | 主题 提取函数后的行为等价审查 | 样本 85 条 | 阈值 91%
+#  审查记录 D07-N001 | 主题 提取函数后的行为等价审查 | 样本 85 条 | 阈值 91%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：提取函数后的行为等价审查（D07-N001）
+#  审查证据脚本：提取函数后的行为等价审查（D07-N001）
 set -euo pipefail
 git diff --unified=0 > reports/refactor-diff-extract-behavior.diff
 git diff --check > reports/refactor-diff-extract-behavior.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-extract-behavior.dif
 
 ## 可核验事实清单（10 条）（aahn03）
 
-- **事实 1：** 审查主题：重构 diff 审查 / 提取函数后的行为等价审查；页面类型 新写；核验日期 2026-12-17（0x00C1 / 0x40007B20 / 9 ms / 2.4 V / GPIO / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 52 MHz / 106 mA / 264 mW / 101 ppm / 64 °C / 9 bit / 252 byte / 308 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N001）
+- **事实 1：** 审查主题：重构 diff 审查 / 提取函数后的行为等价审查；页面类型新写；核验日期 2026-12-17（0x00C1 / 0x40007B20 / 9 ms / 2.4 V / GPIO / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 52 MHz / 106 mA / 264 mW / 101 ppm / 64 °C / 9 bit / 252 byte / 308 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N001）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E03 / 0x4001FB9C / 22 ms / 2.5 V / ADC / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 53 MHz / 109 mA / 271 mW / 102 ppm / 69 °C / 10 bit / 253 byte / 309 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N001）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0880 / 0x4003FF98 / 35 ms / 2.6 V / PWM / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 54 MHz / 112 mA / 278 mW / 103 ppm / 74 °C / 11 bit / 254 byte / 310 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N001）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x04B6 / 0x40013028 / 48 ms / 2.7 V / USB / E0205 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 55 MHz / 115 mA / 285 mW / 104 ppm / 79 °C / 12 bit / 255 byte / 311 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N001）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-extract-behavior.dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N001 / E0199 / UART / 97 ms / 0x065C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N001 / E0202 / GPIO / 102 ms / 0x013F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 提取函数后的行为等价审查 相关的边界、错误处理与并发路径（D07-N001 / E0205 / DMA / 107 ms / 0x0E63 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查提取函数后的行为等价审查相关的边界、错误处理与并发路径（D07-N001 / E0205 / DMA / 107 ms / 0x0E63 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N001 / E0208 / ADC / 112 ms / 0x0BFC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N001 / E0211 / PWM / 117 ms / 0x0030 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N001 / E0214 / CAN / 122 ms / 0x0C8A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,22 +156,22 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-extract-behavior.dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D084 / 120 MHz / 142 ms / 3.2 V / 87% / 196 KB / 48 kHz / 16 bit / R08-D07 / E0792 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D084 / 120 MHz / 142 ms / 3.2 V / 87% / 196 KB / 48 kHz / 16 bit / E0792 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aahn03）
 
-以 D07-N001 aahn03 为基线，边界条件 需满足 电流 23 mA；漏报率 6 %，且队列 13 条 / 频率分频 88，同时缓冲 70 byte，同时种子 18953。 留档 aahn03 围绕 兼容接口 与 边界条件 核对：种子 79717，行号 485 L | 端口 /dev/ttyUSB1；覆盖率 97 % | 校验 0x7F8D。 盘点 aahn03 对 权限审计 设置阈值并记录 种子 26912，同时偏移 0x02D5、帧率 91 fps；并误报率 14 %，且功率 1078 mW，覆盖率 97 %。
+以 D07-N001 aahn03 为基线，边界条件需满足电流 23 mA；漏报率 6 %，且队列 13 条 / 频率分频 88，同时缓冲 70 byte，同时种子 18953。留档 aahn03 围绕兼容接口与边界条件核对：种子 79717，行号 485 L | 端口 /dev/ttyUSB1；覆盖率 97 % | 校验 0x7F8D。盘点 aahn03 对权限审计设置阈值并记录种子 26912，同时偏移 0x02D5、帧率 91 fps；并误报率 14 %，且功率 1078 mW，覆盖率 97 %。
 
-复核 aahn03 记录 并发共享状态 结果：温度 36 °C | 并发 8 任务，电流 2276 mA、总线 UART。 核对 D07-N001 aahn03 的 权限范围 结论：功率 244 mW，同时用例 83 个，校验 0xDB06；地址 0x4002CA14；并帧率 15 fps；另偏移 0x09E3。 拆解 aahn03 记录 依赖版本 结果：采样率 64 kHz；总线 PDM，同时步长 290 KB；误报率 11 %。
+复核 aahn03 记录并发共享状态结果：温度 36 °C | 并发 8 任务，电流 2276 mA、总线 UART。核对 D07-N001 aahn03 的权限范围结论：功率 244 mW，同时用例 83 个，校验 0xDB06；地址 0x4002CA14；并帧率 15 fps；另偏移 0x09E3。拆解 aahn03 记录依赖版本结果：采样率 64 kHz；总线 PDM，同时步长 290 KB；误报率 11 %。
 
-针对依赖版本场景，拆解 aahn03 复算 帧率 15 fps；校验 0xB261，频率 219 MHz / 总线 DMA。 核对 D07-N001 aahn03 的 资源释放路径 结论：电压 4.7 V | 误报率 19 %，且地址 0x40059C3C、队列 64 条。
+针对依赖版本场景，拆解 aahn03 复算帧率 15 fps；校验 0xB261，频率 219 MHz / 总线 DMA。核对 D07-N001 aahn03 的资源释放路径结论：电压 4.7 V | 误报率 19 %，且地址 0x40059C3C、队列 64 条。
 
 - 本页属于 D07 AI 辅助代码审查的重构 diff 审查，审查对象为「提取函数后的行为等价审查」，记录号 D07-N001，样本 85 条（D07-N001 / 样本 116 / 阈值 79% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N001 / 样本 133 / 阈值 86% / 核验日期：2026-12-17）。
@@ -181,8 +180,8 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-extract-behavior.dif
 
 ## 关联阅读（aahn03）
 
-- R08 配套深化页：[r08-deepen-001-refactor-diff-extract-behavior.md](r08-deepen-001-refactor-diff-extract-behavior.md)
-- 同模块 R08 关联页（D07-N023）：[r08-023-embedded-media-diff-camera-roi-diff.md](r08-023-embedded-media-diff-camera-roi-diff.md)
+- 配套深化页：[r08-deepen-001-refactor-diff-extract-behavior.md](r08-deepen-001-refactor-diff-extract-behavior.md)
+- 同模块关联页（D07-N023）：[r08-023-embedded-media-diff-camera-roi-diff.md](r08-023-embedded-media-diff-camera-roi-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aahn03）
@@ -192,3 +191,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-extract-behavior.dif
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：中断上下文调用约束——证据链归档与证据复核](./r07-deepen-104-d07-plat-isr-safety-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：重构 diff 审查的批量重命名的导出兼容审查](./r08-002-refactor-diff-rename-compat.md)

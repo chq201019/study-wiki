@@ -1,18 +1,16 @@
 ---
-title: "STM32L4/L4+ 外设/寄存器速查表：TIMx 输入捕获/编码器模式（STM32L476VGT6 · R02-007）"
-description: "STM32L4/L4+ 外设/寄存器速查表：TIMx 输入捕获/编码器模式；适用 STM32L476VGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L4/L4+ 外设/寄存器速查表：TIMx 输入捕获/编码器模式（STM32L476VGT6）"
+description: "STM32L4/L4+ 外设/寄存器速查表：TIMx 输入捕获/编码器模式；适用 STM32L476VGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-l4"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L476VGT6 / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4/L4+ 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 外设/寄存器速查表：TIMx 输入捕获/编码器模式（STM32L476VGT6 · R02-007）
+# STM32L4/L4+ 外设/寄存器速查表：TIMx 输入捕获/编码器模式（STM32L476VGT6）
 
-> **适用型号/版本**：STM32L4/L4+（代表：STM32L476VGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：STM32L4/L4+（代表：STM32L476VGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提 · TIMx 输入捕获/编码器模式**：量产签核前复核 EXTI_IMR1/RTSR1/FTSR1/PR1 的外设时钟/复位是否已使能；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设置顺序（焦点 EXTI_IMR1/RTSR1/FTSR1/PR1）（TIMx 输入捕获/编码器模式）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 EXTI_IMR1/RTSR1/FTSR1/PR1 与 GPIOA_OTYPER 校验写入生效。
 8. **TIMx 输入捕获/编码器模式｜中断优先级与并发**：EXTI15_10 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **TIMx 输入捕获/编码器模式 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32L4/L4+；RCC 外设时钟未使能，寄存器写入无效 是「TIMx 输入捕获/编码器模式」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **TIMx 输入捕获/编码器模式 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32L4/L4+；RCC 外设时钟未使能，寄存器写入无效是「TIMx 输入捕获/编码器模式」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · TIMx 输入捕获/编码器模式**：运用 arm-none-eabi-size build/firmware.elf、STM32CubeMX -q project.ioc 或调试器读回 EXTI_IMR1/RTSR1/FTSR1/PR1 与外设状态寄存器；结合 PB12–PB15（SPI2/TIM1_BKIN） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性复核（TIMx 输入捕获/编码器模式）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_BSRR/BRR 等目标寄存器逐项复验。
+11. **迁移与兼容性复核（TIMx 输入捕获/编码器模式）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_BSRR/BRR 等目标寄存器逐项复验。
 12. **TIMx 输入捕获/编码器模式｜来源与边界说明**：核验日期 2026-12-16；依据 ST RM0394 STM32L41x/42x/43x Reference Manual（L4+ 含 DMA2D/GFXMMU） 与 ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32L476VGT6 · R02-007
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32L476VGT6 · 
  * 主题: TIMx 输入捕获/编码器模式 | 焦点: EXTI_IMR1/RTSR1/FTSR1/PR1 */
 #include "stm32l4xx_hal.h"
 void r02_gpio_init(void) {
@@ -81,35 +79,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-围绕 STM32L4/L4+ 的「TIMx 输入捕获/编码器模式」，先在实板或仿真中复验 EXTI_IMR1/RTSR1/FTSR1/PR1，再对照 GPIOA_OTYPER 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32L4/L4+ 的「TIMx 输入捕获/编码器模式」，先在实板或仿真中复验 EXTI_IMR1/RTSR1/FTSR1/PR1，再对照 GPIOA_OTYPER 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - RCC 外设时钟未使能，寄存器写入无效。
 - IWDG 复位（喂狗超时）。
 - 低功耗电流偏高（未用 GPIO 悬空/调试器连接）。
-- 复现边界：R02-007 的结论以 STM32CubeL4 v1.18.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeL4 v1.18.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeL4 v1.18.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「TIMx 输入捕获/编码器模式」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（STM32L476VGT6）：围绕「TIMx 输入捕获/编码器模式」在 EXTI_IMR1/RTSR1/FTSR1/PR1 上搭建最小复验，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并复核 `GPIOA_IDR/ODR` 的读回值。
-- 任务 B：以 GPIOA_OTYPER 作交叉复核，对照 `TIM2_CR1` 与 `EXTI0` 复核周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 GPIOA_OTYPER 作交叉复核，对照 `TIM2_CR1` 与 `EXTI0` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LPTIM 不计数（LSE/LSI/HSI 时钟源未就绪）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32L476VGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 STM32L476VGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | STM32L4/L4+ | STM32L476VGT6
+#  复核命令单 | STM32L4/L4+ | STM32L476VGT6
 # 主题: TIMx 输入捕获/编码器模式 | 焦点: EXTI_IMR1/RTSR1/FTSR1/PR1
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-stm32-l4-periph-008.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l4-periph-008.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L476RGT6](./r02-stm32-l4-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 外设/寄存器速查表：ADC/比较器触发与采样寄存器（STM32L431R](./r02-stm32-l4-periph-008.md)

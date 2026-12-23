@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32 classic ↔ RP2350 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ RP2350 · R02-008）"
-description: "ESP32 classic ↔ RP2350 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ESP32 classic ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32 classic ↔ RP2350 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ RP2350）"
+description: "ESP32 classic ↔ RP2350 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ESP32 classic ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-porting"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ RP2350 / ESP32 classic ↔ RP2350 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32 classic ↔ RP2350 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ RP2350 · R02-008）
+# 跨平台移植指南+验证清单｜ESP32 classic ↔ RP2350 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ RP2350）
 
-> **适用型号/版本**：ESP32 classic ↔ RP2350（代表：ESP32 classic ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ESP32 classic ↔ RP2350（代表：ESP32 classic ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **ADC/比较器触发与采样寄存器 / 时钟使能、复位与访问前提**：先查验 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 的外设时钟/复位是否已使能；idf.py size-components 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设置顺序（焦点 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX） · ADC/比较器触发与采样寄存器**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 校验写入生效。
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：RTC WDT 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **ADC/比较器触发与采样寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ RP2350；OTP 写保护/安全启动设定错误导致无法启动或无法调试 是「ADC/比较器触发与采样寄存器」高发故障；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
+9. **ADC/比较器触发与采样寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ RP2350；OTP 写保护/安全启动设定错误导致无法启动或无法调试是「ADC/比较器触发与采样寄存器」高发故障；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
 10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：使用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH、ninja -C build 或调试器读回 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与外设状态寄存器；结合 GPIO4/GPIO5（I2C0） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性复核 · ADC/比较器触发与采样寄存器**：本篇为跨平台对照，涉及 ESP32 classic 与 RP2350 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：GPIO_ENABLE_REG 等目标寄存器逐项复验。
+11. **迁移与兼容性复核 · ADC/比较器触发与采样寄存器**：本篇为跨平台对照，涉及 ESP32 classic 与 RP2350 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：GPIO_ENABLE_REG 等目标寄存器逐项复验。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；基于 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -56,9 +54,9 @@ sources:
 | 寄存器/接口 | 用途/关键位域 | 本篇焦点 | 易错边界 |
 | --- | --- | --- | --- |
 | ESP32 classic：GPIO_ENABLE_REG | GPIO 模式/数据（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前核实时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| RP2350：IO_BANK0_GPIOx_CTRL（FUNCSEL 扩展） | 中断/复用设定（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前校验时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| RP2350：IO_BANK0_GPIOx_CTRL（FUNCSEL 扩展） | 中断/复用设定（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前校验时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 定时器/PWM（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前查明时钟已使能；RTC WDT 标志需按手册清除 |
-| TIMG_T0CONFIG_REG | 低功耗/唤醒（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前查明时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| TIMG_T0CONFIG_REG | 低功耗/唤醒（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前查明时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 外设时钟/状态（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前核实时钟已使能；IO_IRQ_BANK0 标志需按手册清除 |
 | RTC_CNTL_STATE0_REG | 看门狗/复位（ADC/比较器触发与采样寄存器） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前查明时钟已使能；IO_IRQ_BANK0_NS 标志需按手册清除 |
 
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ RP2350 · R02-008
+// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ RP2350 · 
 // 主题: ADC/比较器触发与采样寄存器 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -91,7 +89,7 @@ void r02_pwm_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2350 · ESP32 classic ↔ RP2350 · R02-008
+// pico-sdk 2.1.x IRQ · RP2350 · ESP32 classic ↔ RP2350 · 
 // 主题: ADC/比较器触发与采样寄存器 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -110,7 +108,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic ↔ RP2350（ESP32 classic ↔ RP2350）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO，再用下方对照表规划引脚/寄存器/命令。 本表为跨平台对照，涉及 ESP32 classic 与 RP2350 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic ↔ RP2350（ESP32 classic ↔ RP2350）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO，再用下方对照表规划引脚/寄存器/命令。本表为跨平台对照，涉及 ESP32 classic 与 RP2350 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -124,21 +122,21 @@ int main(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 RP2350 两侧；迁移前先查验本表「ADC/比较器触发与采样寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ RP2350）：围绕「ADC/比较器触发与采样寄存器」在 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 上搭建最小复验，记录 `minicom -D /dev/ttyACM0 -b 115200` 的输出，并查验 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉比对，对照 `TIMER_ALARM0–3` 与 `IO_IRQ_BANK0_NS` 比对周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉比对，对照 `TIMER_ALARM0–3` 与 `IO_IRQ_BANK0_NS` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) ledc: ledc_set_duty: channel not configured」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ESP32 classic ↔ RP2350 | ESP32 classic ↔ RP2350
+#  复核命令单 | ESP32 classic ↔ RP2350 | ESP32 classic ↔ RP2350
 # 主题: ADC/比较器触发与采样寄存器 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -157,4 +155,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-cross-porting-periph-009.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-periph-009.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ RP2040 外设/寄存器速查表：跨平](./r02-cross-porting-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC](./r02-cross-porting-periph-009.md)

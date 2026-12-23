@@ -1,15 +1,13 @@
 ---
-title: "STC8 工具链命令速查表：stcgal 下载（STC8H8K64U · R01-005）"
-description: "STC8 工具链命令速查表：stcgal 下载；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 工具链命令速查表：stcgal 下载（STC8H8K64U）"
+description: "STC8 工具链命令速查表：stcgal 下载；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC8 工具链命令速查表：stcgal 下载（STC8H8K64U · R01-005）
+# STC8 工具链命令速查表：stcgal 下载（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc8-toolchain-010](./r01-stc8-toolchain-010.md)
+
+---
+
+**上一篇**：[STC8 工具链命令速查表：STC8 USB 下载检查（STC8H4K64TL](./r01-stc8-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 工具链命令速查表：固件校验/备份（STC8G1K08A）](./r01-stc8-toolchain-006.md)

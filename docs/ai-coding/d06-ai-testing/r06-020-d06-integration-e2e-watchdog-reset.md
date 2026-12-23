@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：看门狗复位流程 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：看门狗复位流程：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "watchdog"]
+title: "集成与端到端测试生成：看门狗复位流程的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：看门狗复位流程：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "watchdog"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：看门狗复位流程 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：看门狗复位流程的契约、外部服务替身与真实链路验证
 
-核对 jxem01：步长 17 KB；阈值 70 %；重试 2 轮；样本 55 组；功率 882 mW；温度 22 °C。 复核 jxem01：总线 UART、电流 329 mA、样本 79 份、阈值 89 %、步长 34 KB、电压 2.4 V；主题 集成与端到端测试生成：看门狗复位流程。 口径 jxem01：步长 25 KB；掩码 0xD37E；超时 101 ms；温度 41 °C。
+核对 jxem01：步长 17 KB；阈值 70 %；重试 2 轮；样本 55 组；功率 882 mW；温度 22 °C。复核 jxem01：总线 UART、电流 329 mA、样本 79 份、阈值 89 %、步长 34 KB、电压 2.4 V；主题集成与端到端测试生成：看门狗复位流程。口径 jxem01：步长 25 KB；掩码 0xD37E；超时 101 ms；温度 41 °C。
 
 ## 适用范围与核验口径（kqsrkw）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 jxem01：时钟 156 MHz，样本 36 组，步长 30 KB，掩码 0xE39D，偏移 0x8ABB。 基线 jxem01：电流 698 mA，阈值 56 %，频率 344 kHz，步长 30 KB，重试 7 轮，掩码 0xEF18。 归档 jxem01：总线 CAN；重试 2 次；掩码 0x3289；时钟 154 MHz。
+口径 jxem01：时钟 156 MHz，样本 36 组，步长 30 KB，掩码 0xE39D，偏移 0x8ABB。基线 jxem01：电流 698 mA，阈值 56 %，频率 344 kHz，步长 30 KB，重试 7 轮，掩码 0xEF18。归档 jxem01：总线 CAN；重试 2 次；掩码 0x3289；时钟 154 MHz。
 
 ## 核心要点（8 条）（kqsrkw）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k watchdog_reset` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-020） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-020） |
 
-归档 jxem01：电压 2.3 V、总线 CAN、掩码 0x3289、接口 I2C、偏移 0x8ABB。 跟踪 jxem01：电压 2.5 V、频率 737 kHz、功率 129 mW、校验 0x2498、偏移 0x8ABB、超时 319 ms。 跟踪 jxem01：样本 72 份，步长 9 KB，电流 321 mA，温度 28 °C，超时 437 ms，总线 I2C。
+归档 jxem01：电压 2.3 V、总线 CAN、掩码 0x3289、接口 I2C、偏移 0x8ABB。跟踪 jxem01：电压 2.5 V、频率 737 kHz、功率 129 mW、校验 0x2498、偏移 0x8ABB、超时 319 ms。跟踪 jxem01：样本 72 份，步长 9 KB，电流 321 mA，温度 28 °C，超时 437 ms，总线 I2C。
 
 ```python
 # 看门狗复位流程 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-watchdog-reset_load.js
 
 ## 可核验事实清单（10 条）（kqsrkw）
 
-- **事实 1：** 记录 D06-new-020：看门狗复位流程 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x0910 / 201 ms / 2.4 V / I2C / E0160 / 核验日期：2026-12-17）（D06-new-020）
+- **事实 1：** 记录 D06-new-020：看门狗复位流程使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x0910 / 201 ms / 2.4 V / I2C / E0160 / 核验日期：2026-12-17）（D06-new-020）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「看门狗复位流程」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EAA / 214 ms / 2.5 V / SPI / E0163 / 核验日期：2026-12-17）（D06-new-020）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x01F4 / 227 ms / 2.6 V / CAN / E0166 / 核验日期：2026-12-17）（D06-new-020）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x07B6 / 240 ms / 2.7 V / PWM / E0169 / 核验日期：2026-12-17）（D06-new-020）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-watchdog-reset_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002040 / 32 MHz / 74 ms / 3.3 V / 66% / 128 KB / R06-D06 / E0246 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002040 / 32 MHz / 74 ms / 3.3 V / 66% / 128 KB / E0246 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kqsrkw）
 
-复核 jxem01：步长 17 KB，超时 187 ms，偏移 0x6FED，样本 103 份，温度 15 °C，接口 SPI。 示例 jxem01：超时 378 ms；掩码 0xD37E；温度 59 °C；校验 0x2498。 记录 jxem01：温度 53 °C；步长 36 B；频率 89 kHz；电流 724 mA；命令 pytest -q -m integration。
+复核 jxem01：步长 17 KB，超时 187 ms，偏移 0x6FED，样本 103 份，温度 15 °C，接口 SPI。示例 jxem01：超时 378 ms；掩码 0xD37E；温度 59 °C；校验 0x2498。记录 jxem01：温度 53 °C；步长 36 B；频率 89 kHz；电流 724 mA；命令 pytest -q -m integration。
 
-跟踪 jxem01：阈值 79 %；重试 5 次；温度 40 °C；时钟 136 MHz。 口径 jxem01：电压 2.3 V；阈值 62 %；总线 UART；校验 0x2498；样本 60 份；频率 541 kHz。 跟踪 jxem01：接口 UART，步长 2 B，样本 55 条，电流 39 mA，频率 276 kHz，阈值 70 %。
+跟踪 jxem01：阈值 79 %；重试 5 次；温度 40 °C；时钟 136 MHz。口径 jxem01：电压 2.3 V；阈值 62 %；总线 UART；校验 0x2498；样本 60 份；频率 541 kHz。跟踪 jxem01：接口 UART，步长 2 B，样本 55 条，电流 39 mA，频率 276 kHz，阈值 70 %。
 
-口径 jxem01：步长 39 B；时钟 195 MHz；电压 3.1 V；温度 85 °C；阈值 86 %；接口 DMA。 归档 jxem01：偏移 0x8AB1；样本 15 条；频率 684 kHz；接口 PWM。 跟踪 jxem01：电压 3.2 V，电流 590 mA，时钟 141 MHz，重试 1 轮，步长 40 B，频率 470 kHz。 对照 jxem01：温度 91 °C；电压 2.7 V；偏移 0x6FED；阈值 77 %；接口 I2C；超时 153 ms。 归档 jxem01：频率 145 kHz；电压 3.6 V；温度 85 °C；接口 I2C。
+口径 jxem01：步长 39 B；时钟 195 MHz；电压 3.1 V；温度 85 °C；阈值 86 %；接口 DMA。归档 jxem01：偏移 0x8AB1；样本 15 条；频率 684 kHz；接口 PWM。跟踪 jxem01：电压 3.2 V，电流 590 mA，时钟 141 MHz，重试 1 轮，步长 40 B，频率 470 kHz。对照 jxem01：温度 91 °C；电压 2.7 V；偏移 0x6FED；阈值 77 %；接口 I2C；超时 153 ms。归档 jxem01：频率 145 kHz；电压 3.6 V；温度 85 °C；接口 I2C。
 
 ## 关联阅读（kqsrkw）
 
-- R06 配套深化页：[r06-deepen-020-d06-integration-e2e-watchdog-reset.md](r06-deepen-020-d06-integration-e2e-watchdog-reset.md)
-- 同模块 R06 关联页（D06-new-086）：[r06-086-d06-flaky-order-dependency.md](r06-086-d06-flaky-order-dependency.md)
+- 配套深化页：[r06-deepen-020-d06-integration-e2e-watchdog-reset.md](r06-deepen-020-d06-integration-e2e-watchdog-reset.md)
+- 同模块关联页（D06-new-086）：[r06-086-d06-flaky-order-dependency.md](r06-086-d06-flaky-order-dependency.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vmk62：样本 70 条，阈值 95%，超时 333 ms，校验 0x0456，UART 总线 51 MHz，主题 集成与端到端测试生成：看门狗复位流程，核验日期 2026-12-17。 记录 vmk62：样本 77 条，阈值 64%，超时 338 ms，校验 0x0384，CAN 总线 225 MHz，主题 集成与端到端测试生成：看门狗复位流程，核验日期 2026-12-17。
+记录 vmk62：样本 70 条，阈值 95%，超时 333 ms，校验 0x0456，UART 总线 51 MHz，主题集成与端到端测试生成：看门狗复位流程，核验日期 2026-12-17。记录 vmk62：样本 77 条，阈值 64%，超时 338 ms，校验 0x0384，CAN 总线 225 MHz，主题集成与端到端测试生成：看门狗复位流程，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kqsrkw）
 
-归档 jxem01：掩码 0xE575，步长 14 B，校验 0xA058，超时 368 ms，电流 195 mA。 记录 jxem01：接口 SPI，电流 616 mA，样本 59 条，校验 0x2498，阈值 92 %。 验收 jxem01：掩码 0xE575，电压 2.7 V，频率 686 kHz，温度 40 °C，重试 8 次。 基线 jxem01：时钟 24 MHz、频率 719 kHz、样本 63 份、总线 CAN、接口 PWM。 提醒 jxem01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：看门狗复位流程」记录不符以官方最新页面为准。 核对 jxem01：记录 D06-new-020 的主题为「集成与端到端测试生成：看门狗复位流程」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
+归档 jxem01：掩码 0xE575，步长 14 B，校验 0xA058，超时 368 ms，电流 195 mA。记录 jxem01：接口 SPI，电流 616 mA，样本 59 条，校验 0x2498，阈值 92 %。验收 jxem01：掩码 0xE575，电压 2.7 V，频率 686 kHz，温度 40 °C，重试 8 次。基线 jxem01：时钟 24 MHz、频率 719 kHz、样本 63 份、总线 CAN、接口 PWM。提醒 jxem01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：看门狗复位流程」记录不符以官方最新页面为准。核对 jxem01：记录 D06-new-020 的主题为「集成与端到端测试生成：看门狗复位流程」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：CAN 帧收发的契约、外部服务替身与真实链路验证](./r06-019-d06-integration-e2e-can-frame.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：需求追踪的从需求条目到可执行断言与追踪矩阵](./r06-021-d06-spec-requirements-trace.md)

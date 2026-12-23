@@ -1,9 +1,8 @@
 ---
 title: "Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流"
-description: "核验 Gemini CLI 在模型路由、上下文窗口与长日志上的事实与边界，并映射到 CoAP 与 Thread/Matter 入网 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "新写", "工具事实卡", "coap-thread", "topic/coap", "topic/thread"]
+description: "核验 Gemini CLI 在模型路由、上下文窗口与长日志上的事实与边界，并映射到 CoAP 与 Thread/Matter 入网调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流
 
-「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」不假设读者已记住手册细节，因此把对象「Gemini CLI（CoAP 与 Thread/Matter 入网 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-004）。 本页按 模型路由、上下文窗口与长日志 组织：验收命令为 `gemini --version`，通过标准为「核验 Gemini CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。
+「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」不假设读者已记住手册细节，因此把对象「Gemini CLI（CoAP 与 Thread/Matter 入网场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-004）。本页按模型路由、上下文窗口与长日志组织：验收命令为 `gemini --version`，通过标准为「核验 Gemini CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。
 
 ## 事实速查与参数表：Gemini CLI 选型速查：模型路由…（D01-new-004）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Gemini CLI（CoAP 与 Thread/Matter 入网 场景） · 记录 D01-new-004 |
-| 主题焦点 | 核验 Gemini CLI 在模型路由、上下文窗口与长日志上的事实与边界，并映射到 CoAP 与 Thread/Matter 入网 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期… · 记录 D01-new-004 |
+| 页面对象 | Gemini CLI（CoAP 与 Thread/Matter 入网场景） · 记录 D01-new-004 |
+| 主题焦点 | 核验 Gemini CLI 在模型路由、上下文窗口与长日志上的事实与边界，并映射到 CoAP 与 Thread/Matter 入网调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期… · 记录 D01-new-004 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D01-new-004 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D01-new-004 |
 | 主验证命令 | `gemini --version` · 记录 D01-new-004 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows（Node.js 环境）；支持 Google 登录、GEMINI_API_KEY、Vertex AI；可在 VS Code 侧栏使用。（D01-new-004）
 - **事实 7：** 命令示例：`gemini --version；gemini -p "解释构建失败"；gemini --approval-mode plan；/memory show；/compress。`（D01-new-004）
 - **事实 8：** 权限与沙箱：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式（容器/Podman/macOS Seatbelt）与 GEMINI.md 规则。（D01-new-004）
-- **事实 9：** 补充能力与网络调试映射：支持 MCP 服务器、GEMINI.md 分层上下文、内置 Google Search 与文件读取工具；--sandbox 指定隔离运行。；本页角度 模型路由、上下文窗口与长日志，场景 CoAP 与 Thread/Matter 入网（D01-new-004）
+- **事实 9：** 补充能力与网络调试映射：支持 MCP 服务器、GEMINI.md 分层上下文、内置 Google Search 与文件读取工具；--sandbox 指定隔离运行。；本页角度模型路由、上下文窗口与长日志，场景 CoAP 与 Thread/Matter 入网（D01-new-004）
 - **事实 10：** 官方来源：Gemini CLI 文档 https://google-gemini.github.io/gemini-cli/；核验日期 2026-12-16（D01-new-004）
 
 ## 对象拆解与边界：Gemini CLI 选型速查：模型路由…（D01-new-004）
 
-围绕「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」（记录 D01-new-004），工程对象是 Gemini CLI（CoAP 与 Thread/Matter 入网 场景），本轮用 模型路由、上下文窗口与长日志 把现象、证据与验收拆成可复跑步骤，种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。（记录 S1397-5915/1） 团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S1397-5915/2）
+围绕「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」（记录 D01-new-004），工程对象是 Gemini CLI（CoAP 与 Thread/Matter 入网场景），本轮用模型路由、上下文窗口与长日志把现象、证据与验收拆成可复跑步骤，种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。（记录 S1397-5915/1） 团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S1397-5915/2）
 
-记录 D01-new-004 的关键前提：许可事实：Apache-2.0 开源（google-gemini/gemini-cli 仓库为准）；Gemini 模型为专有服务。（D01-new-004）；对应 S1397-5915 的证据文件。 工作底稿里应保留这一条：上下文限制：上下文窗口取决于所选 Gemini 模型（以模型卡为准），支持大窗口但按 token 计费；长会话可用 /compress。（D01-new-004）（D01-new-004 / S1397-5915）。 在 D01-new-004 的证据表中补一行：命令示例：`gemini --version；gemini -p "解释构建失败"；gemini --approval-mode plan；/memory show；/compress。`（D01-new-004）（编号 S1397-5915）。
+记录 D01-new-004 的关键前提：许可事实：Apache-2.0 开源（google-gemini/gemini-cli 仓库为准）；Gemini 模型为专有服务。（D01-new-004）；对应 S1397-5915 的证据文件。工作底稿里应保留这一条：上下文限制：上下文窗口取决于所选 Gemini 模型（以模型卡为准），支持大窗口但按 token 计费；长会话可用 /compress。（D01-new-004）（D01-new-004 / S1397-5915）。在 D01-new-004 的证据表中补一行：命令示例：`gemini --version；gemini -p "解释构建失败"；gemini --approval-mode plan；/memory show；/compress。`（D01-new-004）（编号 S1397-5915）。
 
-另一条可核验信息：权限与沙箱：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式（容器/Podman/macOS Seatbelt）与 GEMINI.md 规则。（D01-new-004）；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D01-new-004 / S1397-5915）（补充：见「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」）。 执行 模型路由、上下文窗口与长日志 时注意：官方来源：Gemini CLI 文档 https://google-gemini.github.io/gemini-cli/；核验日期 2026-12-16（D01-new-004）；最终由 D01-new-004 的清单核验（S1397-5915）。 对 D01-new-004 的预算口径（S1397-5915）：输入 1717 token、输出 557 token、折算 USD 0.001184；伴随 0x12E5/85 B/-62 dBm/4 s 的复算参数。
+另一条可核验信息：权限与沙箱：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式（容器/Podman/macOS Seatbelt）与 GEMINI.md 规则。（D01-new-004）；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D01-new-004 / S1397-5915）（补充：见「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」）。执行模型路由、上下文窗口与长日志时注意：官方来源：Gemini CLI 文档 https://google-gemini.github.io/gemini-cli/；核验日期 2026-12-16（D01-new-004）；最终由 D01-new-004 的清单核验（S1397-5915）。对 D01-new-004 的预算口径（S1397-5915）：输入 1717 token、输出 557 token、折算 USD 0.001184；伴随 0x12E5/85 B/-62 dBm/4 s 的复算参数。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Gemini CLI 文档 的版本与访问日期。（记录 S1397-5915/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S1397-5915/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Gemini CLI 文档的版本与访问日期。（记录 S1397-5915/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S1397-5915/4）
 
-对 D01-new-004 的验收而言，CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；核对通过后登记 S1397-5915。 结合 CoAP 与 Thread/Matter 入网 的现场条件，OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；在 D01-new-004 中以 `gemini --version` 复验并登记 S1397-5915。 本页证据要求写明：典型故障现象：CoAP 4.04 或超时无响应，并据此记录 S1397-5915。 记录 D01-new-004/S1397-5915 的示例参数：85 B 帧、0x12E5 校验、-62 dBm、4 s 退避、1717/557 token（USD 0.001184）。
+对 D01-new-004 的验收而言，CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；核对通过后登记 S1397-5915。结合 CoAP 与 Thread/Matter 入网的现场条件，OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；在 D01-new-004 中以 `gemini --version` 复验并登记 S1397-5915。本页证据要求写明：典型故障现象：CoAP 4.04 或超时无响应，并据此记录 S1397-5915。记录 D01-new-004/S1397-5915 的示例参数：85 B 帧、0x12E5 校验、-62 dBm、4 s 退避、1717/557 token（USD 0.001184）。
 
-页面 D01-new-004 以 Gemini CLI（CoAP 与 Thread/Matter 入网 场景） 为中心，不做范围外改动；主线 模型路由、上下文窗口与长日志，种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。（记录 S1397-5915/5） 本页 S1397-5915 复算样例：0x12E5（CRC16）、85 B 载荷、-62 dBm、4 s、1717/557 token、USD 0.001184，记录于 D01-new-004。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」）。（记录 S1397-5915/6）
+页面 D01-new-004 以 Gemini CLI（CoAP 与 Thread/Matter 入网场景） 为中心，不做范围外改动；主线模型路由、上下文窗口与长日志，种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。（记录 S1397-5915/5） 本页 S1397-5915 复算样例：0x12E5（CRC16）、85 B 载荷、-62 dBm、4 s、1717/557 token、USD 0.001184，记录于 D01-new-004。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」）。（记录 S1397-5915/6）
 
-检查 D01-new-004 时不要漏掉：日志样例：I (2330) openthread: State: detached -> child；把它对应到编号 S1397-5915 的命令输出。 结合 模型路由、上下文窗口与长日志，日志样例：W (8000) coap: retransmission #4 timeout；若与预期不符，按 S1397-5915 回到原始证据定位（D01-new-004）。 记录 D01-new-004 的关键前提：免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google Cloud…；对应 S1397-5915 的证据文件。
+检查 D01-new-004 时不要漏掉：日志样例：I (2330) openthread: State: detached -> child；把它对应到编号 S1397-5915 的命令输出。结合模型路由、上下文窗口与长日志，日志样例：W (8000) coap: retransmission #4 timeout；若与预期不符，按 S1397-5915 回到原始证据定位（D01-new-004）。记录 D01-new-004 的关键前提：免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google Cloud…；对应 S1397-5915 的证据文件。
 
 ## 核心操作要点（8 条）（D01-new-004）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `gemini --version` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-new-004：对象 Gemini CLI（CoAP 与 Thread/Matter 入网 场景），方法 模型路由、上下文窗口与长日志，验收命令 `gemini --version`。
-2. **输入证据与上下文。** 把 Gemini CLI 文档 的适用版本、章节与本地 `gemini --version` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-04-routing-context，来源锚点 Gemini CLI 文档，算例/预算 种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。
-3. **事实参数与口径。** 引用官方来源 Gemini CLI 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D01-new-004：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `gemini --version` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D01-new-004：先执行 `gemini --version` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-new-004）：核验 Gemini CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D01-new-004）：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式…；次级风险 免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google…。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D01-new-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-new-004）：下次重跑 `gemini --version`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `gemini --version` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-new-004：对象 Gemini CLI（CoAP 与 Thread/Matter 入网场景），方法模型路由、上下文窗口与长日志，验收命令 `gemini --version`。
+2. **输入证据与上下文。** 把 Gemini CLI 文档的适用版本、章节与本地 `gemini --version` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-04-routing-context，来源锚点 Gemini CLI 文档，算例/预算种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184）。
+3. **事实参数与口径。** 引用官方来源 Gemini CLI 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D01-new-004：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `gemini --version` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D01-new-004：先执行 `gemini --version` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-new-004）：核验 Gemini CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D01-new-004）：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式…；次级风险免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google…。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D01-new-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D01-new-004）：下次重跑 `gemini --version`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D01-new-004）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 模型路由、上下文窗口与长日志 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-004）（补充：见「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」）。
+以下命令按 CoAP 与 Thread/Matter 入网与模型路由、上下文窗口与长日志的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-004）（补充：见「Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流」）。
 
 ```bash
 gemini --version
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D01-new-004）
 
-- **误区 1：** 把「approval-mode 含 default/auto_edit/yolo/plan，默认询问…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-004）。 纠正：免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google Cloud…（记录 D01-new-004）。
-- **误区 2：** 未核对版本与来源就引用参数：Gemini CLI 文档 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D01-new-004）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D01-new-004）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费…，必须保留失败输出与 diff（D01-new-004）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-004）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184） 仅作口径说明，上板需仪器与环境记录（D01-new-004）。 纠正：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式（容器…（记录 D01-new-004）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-004）。 纠正：免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google Cloud…（记录 D01-new-004）。
+- **误区 1：** 把「approval-mode 含 default/auto_edit/yolo/plan，默认询问…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-004）。纠正：免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google Cloud…（记录 D01-new-004）。
+- **误区 2：** 未核对版本与来源就引用参数：Gemini CLI 文档的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D01-new-004）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D01-new-004）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费…，必须保留失败输出与 diff（D01-new-004）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-004）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1397 示例：帧长 85 B、CRC16=0x12E5、RSSI -62 dBm、退避 4 s、输入约 1717 token/输出约 557 token（示例单价折算 USD 0.001184） 仅作口径说明，上板需仪器与环境记录（D01-new-004）。纠正：approval-mode 含 default/auto_edit/yolo/plan，默认询问；支持沙箱模式（容器…（记录 D01-new-004）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-004）。纠正：免费层与付费 API 的数据处理条款不同：免费层可能用于改进产品，付费/Vertex 需按 Google Cloud…（记录 D01-new-004）。
 
 ## 交付前自查（D01-new-004）
 
@@ -152,14 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-new-004）
 - [ ] 团队席位/预算/退出迁移有记录（D01-new-004）
 - [ ] 已保存 `gemini --version` 的原始输出、退出码与版本/日期（2026-12-16）（D01-new-004）
-- [ ] 已核对 Gemini CLI 文档 的适用版本/章节并标注来源（D01-new-004）
+- [ ] 已核对 Gemini CLI 文档的适用版本/章节并标注来源（D01-new-004）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-new-004）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-new-004）
 
 ## 关联阅读（D01-new-004）
 
-- R05 配套深化页：[r05-deepen-004-tool-04-routing-context-upgrade-regression.md](r05-deepen-004-tool-04-routing-context-upgrade-regression.md)
-- R05 原位补强原页：[r01-017-rules-skills.md](r01-017-rules-skills.md)
+- 配套深化页：[r05-deepen-004-tool-04-routing-context-upgrade-regression.md](r05-deepen-004-tool-04-routing-context-upgrade-regression.md)
 - 同模块关联：[r05-012-tool-12-handoff.md](r05-012-tool-12-handoff.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -168,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D01-new-004）
 
-以下来源用于「Gemini CLI 选型速查：模型路由…」R05 口径核对（记录 D01-new-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Gemini CLI 选型速查：模型路由…」 口径核对（记录 D01-new-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-004）
 - Gemini API 定价：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-004）
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-004）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-004）
+
+---
+
+**上一篇**：[面向联网固件团队的 OpenAI Codex Cloud MCP 工具权限与数据外发核对](./r05-003-tool-03-mcp-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁](./r05-005-tool-05-team-seat.md)

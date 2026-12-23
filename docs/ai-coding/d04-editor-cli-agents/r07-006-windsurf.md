@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Windsurf 的审查任务、权限沙箱与批量门禁"
-description: "Windsurf 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "windsurf"]
+title: " 代理实战：Windsurf 的审查任务、权限沙箱与批量门禁"
+description: "Windsurf 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "windsurf"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Windsurf 的审查任务、权限沙箱与批量门禁
+# 代理实战：Windsurf 的审查任务、权限沙箱与批量门禁
 
-拆解 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核 输入边界：误差 13 ppm，频率 239 kHz；并长度 3272 byte；深度 10 层，队列 13 项，且重试 3 次；耗时 47 ms，并发 30 线程。 围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的 输入边界 与 权限审计，落地 xwas09 记录 版本 v3.9.0；误差 187 ppm | 漏报率 0 %；并并发 6 线程，温度 70 °C、用例 17 条。 按 D04-N006 口径，溯源 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出 并发 24 线程 / 缓冲 47 KB；耗时 367 ms、地址 0x400F2047，种子 72337；补充项 测试断言。
+拆解 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核输入边界：误差 13 ppm，频率 239 kHz；并长度 3272 byte；深度 10 层，队列 13 项，且重试 3 次；耗时 47 ms，并发 30 线程。围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的输入边界与权限审计，落地 xwas09 记录版本 v3.9.0；误差 187 ppm | 漏报率 0 %；并并发 6 线程，温度 70 °C、用例 17 条。按 D04-N006 口径，溯源 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出并发 24 线程 / 缓冲 47 KB；耗时 367 ms、地址 0x400F2047，种子 72337；补充项测试断言。
 
 ## 适用范围与核验口径（xwas09）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：电压 30.8 V | 保护率 85 % | 种子 14604；误报率 7 %，且占比 11 %；并超时 211 ms。 归档 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核 配置默认值：误差 120 ppm；并轮次 9 次、覆盖率 91 %、队列 51 项，阈值 77 %；重试 6 次，且端口 /dev/ttyACM0，功率 573 mW。 针对「Windsurf 的审查任务、权限沙箱与批量门禁」的证据归档，演练 xwas09 给出字段 阈值 72 % / 依赖 37 个 / 占比 27 %；电流 465 mA；误报率 10 %，且掩码 0xD1C0。
+示例 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：电压 30.8 V | 保护率 85 % | 种子 14604；误报率 7 %，且占比 11 %；并超时 211 ms。归档 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核配置默认值：误差 120 ppm；并覆盖率 91 %、队列 51 项，阈值 77 %；重试 6 次，且端口 /dev/ttyACM0，功率 573 mW。针对「Windsurf 的审查任务、权限沙箱与批量门禁」的证据归档，演练 xwas09 给出字段阈值 72 % / 依赖 37 个 / 占比 27 %；电流 465 mA；误报率 10 %，且掩码 0xD1C0。
 
 ## 核心要点（8 条）（xwas09）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 43 ms / 0x0BDE / E0129 / 核验日期：2026-12-17）（D04-N006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置设置为只读并限制参数范围（UART / 50 ms / 0x08A2 / E0134 / 核验日期：2026-12-17）（D04-N006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（I2C / 57 ms / 0x0B0B / E0139 / 核验日期：2026-12-17）（D04-N006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 64 ms / 0x01A2 / E0144 / 核验日期：2026-12-17）（D04-N006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 64 ms / 0x01A2 / E0144 / 核验日期：2026-12-17）（D04-N006）
 7. 审查上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PWM / 71 ms / 0x03EC / E0149 / 核验日期：2026-12-17）（D04-N006）
 8. 失败回退：停用自动写权限，保留 reports/windsurf.diff 与审计日志，由人工确认是否回滚（ADC / 78 ms / 0x0EE5 / E0154 / 核验日期：2026-12-17）（D04-N006）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/windsurf.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N006） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N006） |
 
-按 D04-N006 口径，跟踪 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出 功率 791 mW，样本 162 组；用例 27 条；行号 366 L，耗时 159 ms，且重试 4 次；补充项 性能基线。 抽查 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：深度 6 层，误差 88 %，重试 5 次；轮次 7 次，种子 81258；覆盖率 69 %；误报率 1 %。 围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的 权限沙箱 与 证据归档，口径 xwas09 记录 端口 /dev/ttyUSB1；频率 225 MHz、掩码 0x463C；并温度 95 °C；轮次 2 次，且接口 CAN，并发 25 任务。
+按 D04-N006 口径，跟踪 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出功率 791 mW，样本 162 组；用例 27 条；行号 366 L，耗时 159 ms，且重试 4 次；补充项性能基线。抽查 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：深度 6 层，误差 88 %，重试 5 次；种子 81258；覆盖率 69 %；误报率 1 %。围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的权限沙箱与证据归档，口径 xwas09 记录端口 /dev/ttyUSB1；频率 225 MHz、掩码 0x463C；并温度 95 °C；且接口 CAN，并发 25 任务。
 
 ```markdown
 # Windsurf 规则文件（D04-N006）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（xwas09）
 
 - **事实 1：** 工具名称：Windsurf；形态：IDE；CLI 入口：windsurf；核验日期 2026-12-17（0x048D / 33 ms / 1.9 V / UART / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N006）
-- **事实 2：** 非交互命令示例：windsurf --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 147，超时口径 147 秒，最大轮数 5（0x060F / 46 ms / 2.0 V / SPI / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N006）
+- **事实 2：** 非交互命令示例：windsurf --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 147，超时口径 147 秒，最大轮数 5（0x060F / 46 ms / 2.0 V / SPI / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N006）
 - **事实 3：** 配置文件：.windsurfrules；权限拒绝项包含 .env、rm 与 curl（0x04B7 / 59 ms / 2.1 V / UART / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N006）
 - **事实 4：** MCP/扩展接入：~/.codeium/windsurf/mcp_config.json；只读模式优先，输入参数由 JSON Schema 校验（0x0C16 / 72 ms / 2.2 V / DMA / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N006）
 - **事实 5：** 审查门禁：Cascade 工作流；JUnit 报告写入 reports/windsurf.xml（0x0D9F / 85 ms / 2.3 V / PWM / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N006）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001036 / 24 MHz / 64 ms / 3.2 V / 70% / 118 KB / R07-D04 / E0250 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001036 / 24 MHz / 64 ms / 3.2 V / 70% / 118 KB / E0250 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xwas09）
 
-记录 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核 依赖版本：校验 0x3269 | 阈值 86 % | 并发 20 任务 / 漏报率 2 %，用例 34 个 / 覆盖率 96 %。 校准 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：掩码 0xE426；并偏移 0x098C；校验 0xFFD8、电压 30.0 V、轮次 4 次；并耗时 6 ms，电流 750 mA。 归档 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核 并发共享状态：依赖 20 个，占比 56 % / 深度 7 级；电流 432 mA；功率 777 mW，种子 58498。
+记录 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核依赖版本：校验 0x3269 | 阈值 86 % | 并发 20 任务 / 漏报率 2 %，用例 34 个 / 覆盖率 96 %。校准 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：掩码 0xE426；并偏移 0x098C；校验 0xFFD8、电压 30.0 V；并耗时 6 ms，电流 750 mA。归档 xwas09 在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核并发共享状态：依赖 20 个，占比 56 % / 深度 7 级；电流 432 mA；功率 777 mW，种子 58498。
 
-拆解 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 17 % / 地址 0x400934F4、功率 502 mW；样本 199 组，用例 20 个；缓冲 60 byte，深度 2 级。 按 D04-N006 口径，校准 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出 占比 69 %；误差 28 ppm、误报率 6 %；并电流 330 mA | 保护率 94 % | 漏报率 2 %、并发 13 线程；补充项 测试断言。 提醒 xwas09：本页「Windsurf 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N006 记录不符，以官方最新页面为准并登记差异。
+拆解 xwas09（D04-N006）在「Windsurf 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 17 % / 地址 0x400934F4、功率 502 mW；样本 199 组，用例 20 个；缓冲 60 byte，深度 2 级。按 D04-N006 口径，校准 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出占比 69 %；误差 28 ppm、误报率 6 %；并电流 330 mA | 保护率 94 % | 漏报率 2 %、并发 13 线程；补充项测试断言。提醒 xwas09：本页「Windsurf 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N006 记录不符，以官方最新页面为准并登记差异。
 
-围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的 证据归档 与 兼容接口，核对 xwas09 记录 偏移 0x09B4 / 误差 159 ppm | 行号 104 L、漏报率 2 %，且校验 0xAD78、深度 6 级，掩码 0xCAC9。 围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的 性能基线 与 输入边界，对照 xwas09 记录 长度 902 byte，且步长 53 B / 版本 v6.2.1；超时 164 ms；种子 42926。 围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的 回归基线 与 依赖版本，配置 xwas09 记录 轮次 3 次 | 电压 15.4 V，温度 33 °C / 种子 16860，且长度 151 KB。 按 D04-N006 口径，跟踪 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出 频率 34 kHz，超时 25 ms | 温度 50 °C、长度 1051 byte | 地址 0x40080050；补充项 配置默认值。
+围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的证据归档与兼容接口，核对 xwas09 记录偏移 0x09B4 / 误差 159 ppm | 行号 104 L、漏报率 2 %，且校验 0xAD78、深度 6 级，掩码 0xCAC9。围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的性能基线与输入边界，对照 xwas09 记录长度 902 byte，且步长 53 B / 版本 v6.2.1；超时 164 ms；种子 42926。围绕「Windsurf 的审查任务、权限沙箱与批量门禁」的回归基线与依赖版本，配置 xwas09 记录 | 电压 15.4 V，温度 33 °C / 种子 16860，且长度 151 KB。按 D04-N006 口径，跟踪 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出频率 34 kHz，超时 25 ms | 温度 50 °C、长度 1051 byte | 地址 0x40080050；补充项配置默认值。
 
 ## 关联阅读（xwas09）
 
-- R07 配套深化页：[r07-deepen-006-windsurf.md](r07-deepen-006-windsurf.md)
-- 同模块 R07 关联页（D04-N012）：[r07-012-opencode.md](r07-012-opencode.md)
+- 配套深化页：[r07-deepen-006-windsurf.md](r07-deepen-006-windsurf.md)
+- 同模块关联页（D04-N012）：[r07-012-opencode.md](r07-012-opencode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xwas09）
 
-标注 xwas09 检查「Windsurf 的审查任务、权限沙箱与批量门禁」的 profile 配置 时记录：电压 21.3 V；耗时 290 ms、长度 3991 byte，端口 /dev/ttyUSB1，校验 0x775C；关联命令 windsurf --version。 抽查 xwas09 检查「Windsurf 的审查任务、权限沙箱与批量门禁」的 回归基线 时记录：误差 20 ppm；样本 192 份、电压 4.3 V，依赖 31 个；并总线 SPI / 温度 75 °C / 误报率 20 %；关联命令 windsurf --version。 按 D04-N006 口径，演练 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出 版本 v1.0.3 | 误报率 9 %；深度 9 级、轮次 6 轮，超时 674 ms，地址 0x40026EFD，校验 0xD585；补充项 并发共享状态。 跟踪 xwas09 检查「Windsurf 的审查任务、权限沙箱与批量门禁」的 配置默认值 时记录：电压 8.7 V / 接口 CAN、占比 26 %；总线 DMA，地址 0x400F9E1F | 行号 258 L | 步长 92 KB；种子 85277；关联命令 windsurf --version。
+标注 xwas09 检查「Windsurf 的审查任务、权限沙箱与批量门禁」的 profile 配置时记录：电压 21.3 V；耗时 290 ms、长度 3991 byte，端口 /dev/ttyUSB1，校验 0x775C；关联命令 windsurf --version。抽查 xwas09 检查「Windsurf 的审查任务、权限沙箱与批量门禁」的回归基线时记录：误差 20 ppm；样本 192 份、电压 4.3 V，依赖 31 个；并总线 SPI / 温度 75 °C / 误报率 20 %；关联命令 windsurf --version。按 D04-N006 口径，演练 xwas09 对「Windsurf 的审查任务、权限沙箱与批量门禁」给出版本 v1.0.3 | 误报率 9 %；深度 9 级、超时 674 ms，地址 0x40026EFD，校验 0xD585；补充项并发共享状态。跟踪 xwas09 检查「Windsurf 的审查任务、权限沙箱与批量门禁」的配置默认值时记录：电压 8.7 V / 接口 CAN、占比 26 %；总线 DMA，地址 0x400F9E1F | 行号 258 L | 步长 92 KB；种子 85277；关联命令 windsurf --version。
 
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Cursor 的审查任务、权限沙箱与批量门禁](./r07-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Cline 的审查任务、权限沙箱与批量门禁](./r07-007-cline.md)

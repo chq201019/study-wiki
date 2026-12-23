@@ -1,12 +1,10 @@
 ---
 title: "深化：面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发"
-description: "MCP 工具权限与数据外发：围绕 Neovim AI 插件（avante.nvim / CodeCompanion） 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 GNSS/NFC/ESP-NOW 外设联调 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "gnss-nfc", "topic/gnss", "topic/nfc"]
+description: "MCP 工具权限与数据外发：围绕 Neovim AI 插件（avante.nvim / CodeCompanion） 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 GNSS/NFC/ESP-NOW 外设联调调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-024-tool-24-handoff.md"
 fact_card: true
 sources:
@@ -16,9 +14,9 @@ sources:
   - "Android NFC NDEF 开发文档 · https://developer.android.com/develop/connectivity/nfc/nfc · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发
+# 面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发
 
-「深化：面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「Neovim AI 插件（avante.nvim / CodeCompanion）（GNSS/NFC…」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-024）。 本页按 MCP 工具权限与数据外发 组织：验收命令为 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`，通过标准为「核验 Neovim AI 插件（avante.nvim / CodeCompanion） 官方价格/版本/许可…」，核验日期 2026-12-16；算例口径 种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969）。
+「深化：面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「Neovim AI 插件（avante.nvim / CodeCompanion）（GNSS/NFC…」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-024）。本页按 MCP 工具权限与数据外发组织：验收命令为 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`，通过标准为「核验 Neovim AI 插件（avante.nvim / CodeCompanion） 官方价格/版本/许可…」，核验日期 2026-12-16；算例口径种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969）。
 
 ## 对象、参数与验收锚点：深化：面向联网固件团队的 Neovim…（D01-deepen-024）
 
@@ -49,7 +47,7 @@ sources:
 
 ## 事实与参数记录（D01-deepen-024）
 
-- **事实 1：** 工具身份：Neovim AI 插件（avante.nvim / CodeCompanion） 属于Neovim 编辑器的 AI 插件生态，厂商 社区开源，适用版本 2026-12 社区当前稳定提交（D01-deepen-024）
+- **事实 1：** 工具身份：Neovim AI 插件（avante.nvim / CodeCompanion） 属于Neovim 编辑器的 AI 插件生态，厂商社区开源，适用版本 2026-12 社区当前稳定提交（D01-deepen-024）
 - **事实 2：** 计费事实：插件开源免费（Apache-2.0/MIT 等以各自仓库为准）；模型费用由用户配置的 API key 或本地模型承担。（D01-deepen-024）
 - **事实 3：** 许可事实：开源插件生态，许可证随插件仓库；无统一商业订阅。（D01-deepen-024）
 - **事实 4：** 数据条款：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。（D01-deepen-024）
@@ -62,34 +60,34 @@ sources:
 
 ## 场景拆解与工程边界：深化：面向联网固件团队的 Neovim…（D01-deepen-024）
 
-阅读「深化：面向联网固件团队的 Neovim AI 插件（avante.nvim /…」（D01-deepen-024）前先确认 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…，再按 MCP 工具权限与数据外发 收集证据并运行 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`。（记录 S3350-2532/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S3350-2532/2）
+阅读「深化：面向联网固件团队的 Neovim AI 插件（avante.nvim /…」（D01-deepen-024）前先确认 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…，再按 MCP 工具权限与数据外发收集证据并运行 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`。（记录 S3350-2532/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S3350-2532/2）
 
-复核清单第 D01-deepen-024 项：许可事实：开源插件生态，许可证随插件仓库；无统一商业订阅。（D01-deepen-024）（编号 S3350-2532）。 在 D01-deepen-024 的核查（编号 S3350-2532）中，上下文限制：上下文由当前 buffer、选择区、文件树引用与 LSP 诊断组成；需手动控制 @ 引用与 token 预算，避免整文件倾倒。（D01-deepen-024）。 检查 D01-deepen-024 时不要漏掉：命令示例：`avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit；CodeCompanion：:CodeCompanionChat…`（D01-deepen-024）；把它对应到编号 S3350-2532 的命令输出。
+复核清单第 D01-deepen-024 项：许可事实：开源插件生态，许可证随插件仓库；无统一商业订阅。（D01-deepen-024）（编号 S3350-2532）。在 D01-deepen-024 的核查（编号 S3350-2532）中，上下文限制：上下文由当前 buffer、选择区、文件树引用与 LSP 诊断组成；需手动控制 @ 引用与 token 预算，避免整文件倾倒。（D01-deepen-024）。检查 D01-deepen-024 时不要漏掉：命令示例：`avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit；CodeCompanion：:CodeCompanionChat…`（D01-deepen-024）；把它对应到编号 S3350-2532 的命令输出。
 
-面向 GNSS/NFC/ESP-NOW 外设联调 的交叉验证：权限与沙箱：编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。（D01-deepen-024），与 S3350-2532 对应的日志/抓包时间窗一并归档（D01-deepen-024）。 把上述事实落到 GNSS/NFC/ESP-NOW 外设联调 场景：官方来源：avante.nvim https://github.com/yetone/avante.nvim；核验日期 2026-12-16（D01-deepen-024），最终以 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 输出复核（D01-deepen-024 / S3350-2532）。 对 D01-deepen-024 的预算口径（S3350-2532）：输入 870 token、输出 590 token、折算 USD 0.000969；伴随 0x7236/118 B/-90 dBm/1 s 的复算参数。
+面向 GNSS/NFC/ESP-NOW 外设联调的交叉验证：权限与沙箱：编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。（D01-deepen-024），与 S3350-2532 对应的日志/抓包时间窗一并归档（D01-deepen-024）。把上述事实落到 GNSS/NFC/ESP-NOW 外设联调场景：官方来源：avante.nvim https://github.com/yetone/avante.nvim；核验日期 2026-12-16（D01-deepen-024），最终以 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 输出复核（D01-deepen-024 / S3350-2532）。对 D01-deepen-024 的预算口径（S3350-2532）：输入 870 token、输出 590 token、折算 USD 0.000969；伴随 0x7236/118 B/-90 dBm/1 s 的复算参数。
 
-操作时先读 avante.nvim 的版本与章节，再对照本地 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 输出；若结果不符，回到 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 检查配置差异。（记录 S3350-2532/3） 记录 D01-deepen-024 的下一步：按 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 复跑并保存输出；若仍失败，把 编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。 写成最小反例。（记录 S3350-2532/4）
+操作时先读 avante.nvim 的版本与章节，再对照本地 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 输出；若结果不符，回到 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 检查配置差异。（记录 S3350-2532/3） 记录 D01-deepen-024 的下一步：按 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 复跑并保存输出；若仍失败，把编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。写成最小反例。（记录 S3350-2532/4）
 
-检查 D01-deepen-024 时不要漏掉：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t；把它对应到编号 S3350-2532 的命令输出。 结合 GNSS/NFC/ESP-NOW 外设联调 的现场条件，GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端；在 D01-deepen-024 中以 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 复验并登记 S3350-2532。 把以下内容写入 D01-deepen-024 的复现记录：典型故障现象：NMEA 校验和错误被丢弃（S3350-2532）。 记录 D01-deepen-024/S3350-2532 的示例参数：118 B 帧、0x7236 校验、-90 dBm、1 s 退避、870/590 token（USD 0.000969）。
+检查 D01-deepen-024 时不要漏掉：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t；把它对应到编号 S3350-2532 的命令输出。结合 GNSS/NFC/ESP-NOW 外设联调的现场条件，GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端；在 D01-deepen-024 中以 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 复验并登记 S3350-2532。把以下内容写入 D01-deepen-024 的复现记录：典型故障现象：NMEA 校验和错误被丢弃（S3350-2532）。记录 D01-deepen-024/S3350-2532 的示例参数：118 B 帧、0x7236 校验、-90 dBm、1 s 退避、870/590 token（USD 0.000969）。
 
-页面 D01-deepen-024 以 Neovim AI 插件（avante.nvim / CodeCompanion）（GNSS/NFC… 为中心，不做范围外改动；主线 MCP 工具权限与数据外发，种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969）。（记录 S3350-2532/5） 编号 S3350-2532（D01-deepen-024）的算例条件：CRC16=0x7236，帧长 118 B，信号 -90 dBm，重试退避 1 s，预算 870+590 token（USD 0.000969）。 完成后把本页 D01-deepen-024 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S3350-2532/6）
+页面 D01-deepen-024 以 Neovim AI 插件（avante.nvim / CodeCompanion）（GNSS/NFC… 为中心，不做范围外改动；主线 MCP 工具权限与数据外发，种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969）。（记录 S3350-2532/5） 编号 S3350-2532（D01-deepen-024）的算例条件：CRC16=0x7236，帧长 118 B，信号 -90 dBm，重试退避 1 s，预算 870+590 token（USD 0.000969）。完成后把本页 D01-deepen-024 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S3350-2532/6）
 
-现场记录要点：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47；填写时附上 D01-deepen-024 与编号 S3350-2532。 结合 GNSS/NFC/ESP-NOW 外设联调 的现场条件，日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47；在 D01-deepen-024 中以 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 复验并登记 S3350-2532。 记录 D01-deepen-024 的关键前提：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型；对应 S3350-2532 的证据文件。
+现场记录要点：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47；填写时附上 D01-deepen-024 与编号 S3350-2532。结合 GNSS/NFC/ESP-NOW 外设联调的现场条件，日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47；在 D01-deepen-024 中以 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 复验并登记 S3350-2532。记录 D01-deepen-024 的关键前提：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型；对应 S3350-2532 的证据文件。
 
 ## 核心操作要点（8 条）（D01-deepen-024）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-deepen-024：对象 Neovim AI 插件（avante.nvim / CodeCompanion）（GNSS/NFC…，方法 MCP 工具权限与数据外发，验收命令 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`。
-2. **输入证据与上下文。** 把 avante.nvim 的适用版本、章节与本地 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-24-handoff-mcp-perm，来源锚点 avante.nvim，算例/预算 种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969） 仅用于说明计算口径。 核验口径 D01-deepen-024：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D01-deepen-024：先执行 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D01-deepen-024）：核验 Neovim AI 插件（avante.nvim / CodeCompanion） 官方价格/版本/许可…；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D01-deepen-024）：编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。；次级风险 插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969） 记录。 边界记录（D01-deepen-024）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D01-deepen-024）：下次重跑 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-deepen-024：对象 Neovim AI 插件（avante.nvim / CodeCompanion）（GNSS/NFC…，方法 MCP 工具权限与数据外发，验收命令 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`。
+2. **输入证据与上下文。** 把 avante.nvim 的适用版本、章节与本地 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-24-handoff-mcp-perm，来源锚点 avante.nvim，算例/预算种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969） 仅用于说明计算口径。核验口径 D01-deepen-024：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D01-deepen-024：先执行 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D01-deepen-024）：核验 Neovim AI 插件（avante.nvim / CodeCompanion） 官方价格/版本/许可…；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D01-deepen-024）：编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。；次级风险插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969） 记录。边界记录（D01-deepen-024）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D01-deepen-024）：下次重跑 `avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D01-deepen-024）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 MCP 工具权限与数据外发 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-024）（补充：见「深化：面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发」）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与 MCP 工具权限与数据外发的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-024）（补充：见「深化：面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeCompanion） 团队交接与知识沉淀核对——MCP 工具权限与数据外发」）。
 
 ```bash
 avante.nvim：:AvanteAsk、:AvanteChat、:AvanteEdit
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D01-deepen-024）
 
-- **误区 1：** 把「编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-024）。 纠正：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。（记录 D01-deepen-024）。
-- **误区 2：** 未核对版本与来源就引用参数：avante.nvim 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D01-deepen-024）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D01-deepen-024）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 插件将请求发往用户配置的 provider；Neovim 本身不做云端存储…，必须保留失败输出与 diff（D01-deepen-024）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-024）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969） 仅作口径说明，上板需仪器与环境记录（D01-deepen-024）。 纠正：编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。（记录 D01-deepen-024）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-024）。 纠正：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。（记录 D01-deepen-024）。
+- **误区 1：** 把「编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-024）。纠正：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。（记录 D01-deepen-024）。
+- **误区 2：** 未核对版本与来源就引用参数：avante.nvim 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D01-deepen-024）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D01-deepen-024）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖插件将请求发往用户配置的 provider；Neovim 本身不做云端存储…，必须保留失败输出与 diff（D01-deepen-024）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-024）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3350 示例：帧长 118 B、CRC16=0x7236、RSSI -90 dBm、退避 1 s、输入约 870 token/输出约 590 token（示例单价折算 USD 0.000969） 仅作口径说明，上板需仪器与环境记录（D01-deepen-024）。纠正：编辑提案以 diff 缓冲展示，需用户接受后才写入；终端工具调用默认禁用或需确认；可限制允许的工具与工作目录。（记录 D01-deepen-024）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-024）。纠正：插件将请求发往用户配置的 provider；Neovim 本身不做云端存储，数据条款取决于所选 API 或本地模型。（记录 D01-deepen-024）。
 
 ## 核对清单（D01-deepen-024）
 
@@ -160,7 +158,7 @@ git diff --stat && git diff --check
 
 ## 参考与互链（D01-deepen-024）
 
-- R05 基础页：[r05-024-tool-24-handoff.md](r05-024-tool-24-handoff.md)
+- 基础页：[r05-024-tool-24-handoff.md](r05-024-tool-24-handoff.md)
 - 同模块关联：[r05-deepen-011-tool-11-automation-capture-perm.md](r05-deepen-011-tool-11-automation-capture-perm.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D01-deepen-024）
 
-以下来源用于「深化：面向联网固件团队的 Neovim AI 插件…」R05 口径核对（记录 D01-deepen-024），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：面向联网固件团队的 Neovim AI 插件…」 口径核对（记录 D01-deepen-024），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - avante.nvim：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-024）
 - CodeCompanion.nvim：[https://github.com/olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-024）
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-024）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-024）
+
+---
+
+**上一篇**：[Zed 自动化脚本与批处理评估：从官方来源到无线项目验收——抓包/串口命令审批与沙箱](./r05-deepen-023-tool-23-automation-capture-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退](./r05-deepen-025-tool-25-egress-offline-routing-context.md)

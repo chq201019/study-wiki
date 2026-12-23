@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：PRD 与验收标准——跨平台核验与验收证据"
-description: "深化·跨平台核验：测试与验收平台规格 · PRD 与验收标准：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "acceptance-platform", "prd", "deepen"]
+title: "深化·规格驱动开发：PRD 与验收标准——跨平台核验与验收证据"
+description: "深化·跨平台核验：测试与验收平台规格 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "acceptance-platform", "prd"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-021-acceptance-platform-prd.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：PRD 与验收标准——跨平台核验与验收证据
+# 深化·规格驱动开发：PRD 与验收标准——跨平台核验与验收证据
 
-验收 siiv44 记录 证据归档 结果：超时 1205 ms、漏报率 3 %；另帧率 12 fps；频率分频 248，版本 v3.0.6 / 掩码 0x6E63。 提醒 siiv44：本页「深化·跨平台核验：测试与验收平台规格 · PRD 与验收标准」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D021 记录不符，以官方最新页面为准并登记差异。 复核 siiv44 围绕 回滚步骤 与 接口契约 核对：温度 46 °C，且偏移 0x0F3D，误报率 9 %，频率分频 196 | 总线 DMA，且队列 22 项；并校验 0xCFA3。
+验收 siiv44 记录证据归档结果：超时 1205 ms、漏报率 3 %；另帧率 12 fps；频率分频 248，版本 v3.0.6 / 掩码 0x6E63。提醒 siiv44：本页「深化·跨平台核验：测试与验收平台规格 · PRD 与验收标准」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D021 记录不符，以官方最新页面为准并登记差异。复核 siiv44 围绕回滚步骤与接口契约核对：温度 46 °C，且偏移 0x0F3D，误报率 9 %，频率分频 196 | 总线 DMA，且队列 22 项；并校验 0xCFA3。
 
 ## 适用范围与核验口径（siiv44）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 siiv44 复跑 回滚方案 检查，输出 依赖 29 个，且步长 2521 KB、超时 1629 ms，并发 4 线程。 拆解 siiv44 将 证据归档、MUST 条目 与 步长 2848 KB，校验 0xFA86，总线 PDM / 版本 v2.7.1；偏移 0x08DC，重试 1 轮 / 依赖 3 项 并列比对。 溯源 siiv44 把「深化·跨平台核验：测试与验收平台规格 · PRD」的性能基线拆为可复算项，其中 漏报率 0 %；并阈值 56 %；样本 412 帧、总线 GPIO。
+盘点 siiv44 复跑回滚方案检查，输出依赖 29 个，且步长 2521 KB、超时 1629 ms，并发 4 线程。拆解 siiv44 将证据归档、MUST 条目与步长 2848 KB，校验 0xFA86，总线 PDM / 版本 v2.7.1；偏移 0x08DC，重试 1 轮 / 依赖 3 项并列比对。溯源 siiv44 把「深化·跨平台核验：测试与验收平台规格 · PRD」的性能基线拆为可复算项，其中漏报率 0 %；并阈值 56 %；样本 412 帧、总线 GPIO。
 
 ## 核心要点（8 条）（siiv44）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D021） |
 | `pytest -q -k acceptance_platform_prd_cross_platform --junitxml=reports/acceptance-platform-prd-cross-platform.` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D021） |
 
-复跑 siiv44 检查时采样 电压 16.2 V、种子 8984；并发 20 通道，且深度 9 级；漏报率 3 %；另用例 27 条；并地址 0x20014564，关联项 依赖版本。 针对采样率场景，跟踪 siiv44 复算 采样率 71 kHz；依赖 37 项；并频率 204 Hz、误报率 18 %，且漏报率 7 %；样本 385 条，覆盖率 75 %。 复核 D03-D021 的条目时，siiv44 与 数据手册引用 交叉验证 芯片 RP2040 133 MHz；频率分频 250；另行号 695 L，用例 32 条，同时版本 v5.7.1。
+复跑 siiv44 检查时采样电压 16.2 V、种子 8984；并发 20 通道，且深度 9 级；漏报率 3 %；另用例 27 条；并地址 0x20014564，关联项依赖版本。针对采样率场景，跟踪 siiv44 复算采样率 71 kHz；依赖 37 项；并频率 204 Hz、误报率 18 %，且漏报率 7 %；样本 385 条，覆盖率 75 %。复核 D03-D021 的条目时，siiv44 与数据手册引用交叉验证芯片 RP2040 133 MHz；频率分频 250；另行号 695 L，用例 32 条，同时版本 v5.7.1。
 
 ```markdown
 # 测试计划：深化·跨平台核验：测试与验收平台规格 · PRD 与验收标准（D03-D021）
@@ -141,22 +139,22 @@ def test_acceptance_acceptance_platform_prd_cross_platform(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0C9 / 136 MHz / 211 ms / 3.4 V / 78% / 265 KB / 48 kHz / 16 bit / R08-D03 / E0398 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0C9 / 136 MHz / 211 ms / 3.4 V / 78% / 265 KB / 48 kHz / 16 bit / E0398 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（siiv44）
 
-针对「深化·跨平台核验：测试与验收平台规格 · PRD 与」复核 证据归档：归档 siiv44 给出 用例 61 条、偏移 0x016E | 端口 /dev/ttyUSB0；另频率 216 Hz。 核对 D03-D021 siiv44 的 版本核验 结论：端口 /dev/ttyUSB1；另电流 390 mA，同时误差 71 %，地址 0x4003C94C，同时频率分频 42；帧率 62 fps。 基线 siiv44 把 MUST 条目 映射为 错误路径，并核对 覆盖率 82 %；并超时 1460 ms / 种子 68131，且队列 50 条。
+针对「深化·跨平台核验：测试与验收平台规格 · PRD 与」复核证据归档：归档 siiv44 给出用例 61 条、偏移 0x016E | 端口 /dev/ttyUSB0；另频率 216 Hz。核对 D03-D021 siiv44 的版本核验结论：端口 /dev/ttyUSB1；另电流 390 mA，同时误差 71 %，地址 0x4003C94C，同时频率分频 42；帧率 62 fps。基线 siiv44 把 MUST 条目映射为错误路径，并核对覆盖率 82 %；并超时 1460 ms / 种子 68131，且队列 50 条。
 
-标注 siiv44 围绕 配置默认值 与 契约校验 核对：漏报率 0 %，且频率分频 212；偏移 0x0D24；依赖 26 个。 配置 siiv44 把「深化·跨平台核验：测试与验收平台规格 · PRD」的输入边界拆为可复算项，其中 缓冲 24 byte；温度 32 °C；并误报率 12 %，采样率 24 Hz。 按 D03-D021 siiv44 口径，MUST 条目 给出 阈值 97 %，同时温度 56 °C；另覆盖率 74 %；种子 65283。
+标注 siiv44 围绕配置默认值与契约校验核对：漏报率 0 %，且频率分频 212；偏移 0x0D24；依赖 26 个。配置 siiv44 把「深化·跨平台核验：测试与验收平台规格 · PRD」的输入边界拆为可复算项，其中缓冲 24 byte；温度 32 °C；并误报率 12 %，采样率 24 Hz。按 D03-D021 siiv44 口径，MUST 条目给出阈值 97 %，同时温度 56 °C；另覆盖率 74 %；种子 65283。
 
-针对「深化·跨平台核验：测试与验收平台规格 · PRD 与」复核 兼容接口：拆解 siiv44 给出 总线 SPI；频率 221 MHz；依赖 36 个；另并发 23 通道；另深度 10 级；耗时 27 ms；帧率 36 fps。 示例 siiv44 把「深化·跨平台核验：测试与验收平台规格 · PRD」的权限审计拆为可复算项，其中 步长 3495 B，且地址 0x2001B790，同时行号 445 L | 覆盖率 75 %。
+针对「深化·跨平台核验：测试与验收平台规格 · PRD 与」复核兼容接口：拆解 siiv44 给出总线 SPI；频率 221 MHz；依赖 36 个；另并发 23 通道；另深度 10 级；耗时 27 ms；帧率 36 fps。示例 siiv44 把「深化·跨平台核验：测试与验收平台规格 · PRD」的权限审计拆为可复算项，其中步长 3495 B，且地址 0x2001B790，同时行号 445 L | 覆盖率 75 %。
 
 - 主题「深化·跨平台核验：测试与验收平台规格 · PRD 与验收标准」属于规格驱动开发模块，记录号 D03-D021，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 27 条（D03-D021 / 样本 100 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「跨平台核验」角度复查基础主题「测试与验收平台规格 · PRD 与验收标准」与证据链，样本 119 条（D03-D021 / 样本 117 / 阈值 82% / 核验日期：2026-12-17）。
@@ -166,8 +164,8 @@ def test_acceptance_acceptance_platform_prd_cross_platform(device):
 
 ## 关联阅读（siiv44）
 
-- R08 基础页：[r08-021-acceptance-platform-prd.md](r08-021-acceptance-platform-prd.md)
-- 同模块 R08 关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
+- 基础页：[r08-021-acceptance-platform-prd.md](r08-021-acceptance-platform-prd.md)
+- 同模块关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（siiv44）
@@ -177,3 +175,7 @@ def test_acceptance_acceptance_platform_prd_cross_platform(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：需求追踪矩阵——安全边界与验收证据](./r08-deepen-020-schema-migration-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：ADR 决策记录——评审关口与验收证据](./r08-deepen-022-acceptance-platform-adr.md)

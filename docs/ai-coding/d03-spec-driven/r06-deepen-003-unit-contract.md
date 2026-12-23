@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：单元测试策略 的接口契约——R06 失败案例、复现验证与清单"
-description: "单元测试策略 · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "unit", "contract", "deepen"]
+title: "深化：规格驱动：单元测试策略的接口契约—— 失败案例、复现验证与清单"
+description: "单元测试策略 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-003-unit-contract.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：单元测试策略 的接口契约——R06 失败案例、复现验证与清单
+# 规格驱动：单元测试策略的接口契约—— 失败案例、复现验证与清单
 
-复核 qpuz67：接口 UART，频率 203 kHz，校验 0xFCD5，总线 PWM。 记录 qpuz67：校验 0xA2CC、样本 100 份、频率 119 kHz、超时 125 ms、接口 I2C；主题 单元测试策略 · 接口契约。 配置 qpuz67：阈值 58 %、偏移 0x7DCA、时钟 172 MHz、频率 506 kHz、超时 354 ms、重试 1 轮。
+复核 qpuz67：接口 UART，频率 203 kHz，校验 0xFCD5，总线 PWM。记录 qpuz67：校验 0xA2CC、样本 100 份、频率 119 kHz、超时 125 ms、接口 I2C；主题单元测试策略 · 接口契约。配置 qpuz67：阈值 58 %、偏移 0x7DCA、时钟 172 MHz、频率 506 kHz、超时 354 ms、重试 1 轮。
 
 ## 适用范围与核验口径（mkgwnb）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 qpuz67：频率 597 kHz；总线 DMA；时钟 46 MHz；重试 8 轮；功率 806 mW；接口 GPIO。 记录 qpuz67：电流 216 mA、样本 44 组、超时 500 ms、频率 263 kHz。 示例 qpuz67：总线 ADC，步长 49 B，时钟 122 MHz，阈值 71 %。
+核对 qpuz67：频率 597 kHz；总线 DMA；时钟 46 MHz；重试 8 轮；功率 806 mW；接口 GPIO。记录 qpuz67：电流 216 mA、样本 44 组、超时 500 ms、频率 263 kHz。示例 qpuz67：总线 ADC，步长 49 B，时钟 122 MHz，阈值 71 %。
 
 ## 核心要点（8 条）（mkgwnb）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-003） |
 | `pytest -q -k unit_contract --junitxml=reports/unit-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-003） |
 
-样例 qpuz67：掩码 0x4C29，功率 754 mW，总线 ADC，电流 71 mA，频率 728 kHz。 记录 qpuz67：电压 2.5 V，掩码 0xE871，电流 149 mA，校验 0xCAE1。 示例 qpuz67：频率 454 kHz，电压 2.9 V，功率 869 mW，总线 PWM，时钟 230 MHz。
+样例 qpuz67：掩码 0x4C29，功率 754 mW，总线 ADC，电流 71 mA，频率 728 kHz。记录 qpuz67：电压 2.5 V，掩码 0xE871，电流 149 mA，校验 0xCAE1。示例 qpuz67：频率 454 kHz，电压 2.9 V，功率 869 mW，总线 PWM，时钟 230 MHz。
 
 ```yaml
 # openapi.yaml（D03-deepen-003）
@@ -144,27 +142,31 @@ def test_acceptance_unit_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000501C / 56 MHz / 38 ms / 3.2 V / 84% / 92 KB / R06-D03 / E0334 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000501C / 56 MHz / 38 ms / 3.2 V / 84% / 92 KB / E0334 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mkgwnb）
 
-跟踪 qpuz67：重试 1 轮；温度 28 °C；功率 452 mW；步长 57 B；超时 453 ms。 样例 qpuz67：偏移 0x08A3；校验 0x02E2；重试 1 次；时钟 177 MHz。 核对 qpuz67：样本 76 条、阈值 81 %、频率 100 kHz、功率 503 mW、超时 142 ms；命令 pytest --collect-only -q。
+跟踪 qpuz67：重试 1 轮；温度 28 °C；功率 452 mW；步长 57 B；超时 453 ms。样例 qpuz67：偏移 0x08A3；校验 0x02E2；重试 1 次；时钟 177 MHz。核对 qpuz67：样本 76 条、阈值 81 %、频率 100 kHz、功率 503 mW、超时 142 ms；命令 pytest --collect-only -q。
 
-示例 qpuz67：阈值 64 %，电流 223 mA，温度 19 °C，电压 2.2 V。 验收 qpuz67：校验 0xA2CC，频率 287 kHz，电流 888 mA，偏移 0xBF59，功率 273 mW。 记录 qpuz67：校验 0xA2CC；阈值 68 %；接口 DMA；重试 7 次。
+示例 qpuz67：阈值 64 %，电流 223 mA，温度 19 °C，电压 2.2 V。验收 qpuz67：校验 0xA2CC，频率 287 kHz，电流 888 mA，偏移 0xBF59，功率 273 mW。记录 qpuz67：校验 0xA2CC；阈值 68 %；接口 DMA；重试 7 次。
 
-记录 qpuz67：掩码 0x4C29，频率 138 kHz，校验 0xFCD5，重试 4 轮，时钟 201 MHz。 记录 qpuz67：校验 0xA2CC、电压 2.5 V、总线 ADC、接口 UART。 记录 qpuz67：频率 441 kHz，温度 75 °C，功率 84 mW，掩码 0x969B，阈值 75 %。 复核 qpuz67：样本 21 份，校验 0x02E2，接口 PWM，功率 84 mW，频率 492 kHz。 配置 qpuz67：校验 0xA2CC，时钟 183 MHz，超时 246 ms，总线 ADC，电流 773 mA，电压 2.0 V。
+记录 qpuz67：掩码 0x4C29，频率 138 kHz，校验 0xFCD5，重试 4 轮，时钟 201 MHz。记录 qpuz67：校验 0xA2CC、电压 2.5 V、总线 ADC、接口 UART。记录 qpuz67：频率 441 kHz，温度 75 °C，功率 84 mW，掩码 0x969B，阈值 75 %。复核 qpuz67：样本 21 份，校验 0x02E2，接口 PWM，功率 84 mW，频率 492 kHz。配置 qpuz67：校验 0xA2CC，时钟 183 MHz，超时 246 ms，总线 ADC，电流 773 mA，电压 2.0 V。
 
 ## 关联阅读（mkgwnb）
 
-- R06 基础页：[r06-003-unit-contract.md](r06-003-unit-contract.md)
-- 同模块 R06 关联页（D03-new-007）：[r06-007-integration-adr.md](r06-007-integration-adr.md)
+- 基础页：[r06-003-unit-contract.md](r06-003-unit-contract.md)
+- 同模块关联页（D03-new-007）：[r06-007-integration-adr.md](r06-007-integration-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mkgwnb）
 
-基线 qpuz67：时钟 225 MHz，功率 196 mW，接口 GPIO，重试 1 轮，阈值 91 %，电流 621 mA。 跟踪 qpuz67：电压 2.0 V；掩码 0xE871；接口 UART；温度 63 °C；样本 119 份；校验 0x24ED。 配置 qpuz67：步长 45 KB；频率 672 kHz；总线 DMA；样本 43 条；电压 2.5 V。 复核 qpuz67：偏移 0x08A3；样本 88 份；时钟 25 MHz；阈值 58 %；掩码 0x9884。 提醒 qpuz67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · 接口契约」记录不符以官方最新页面为准。 核对 qpuz67：记录 D03-deepen-003 的主题为「单元测试策略 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+基线 qpuz67：时钟 225 MHz，功率 196 mW，接口 GPIO，重试 1 轮，阈值 91 %，电流 621 mA。跟踪 qpuz67：电压 2.0 V；掩码 0xE871；接口 UART；温度 63 °C；样本 119 份；校验 0x24ED。配置 qpuz67：步长 45 KB；频率 672 kHz；总线 DMA；样本 43 条；电压 2.5 V。复核 qpuz67：偏移 0x08A3；样本 88 份；时钟 25 MHz；阈值 58 %；掩码 0x9884。提醒 qpuz67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · 接口契约」记录不符以官方最新页面为准。核对 qpuz67：记录 D03-deepen-003 的主题为「单元测试策略 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-002-unit-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的Given-When-Then 验收—— 失败案例、复现验](./r06-deepen-004-unit-gherkin.md)

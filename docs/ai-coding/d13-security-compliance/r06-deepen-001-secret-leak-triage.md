@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：密钥泄露应急——R06 失败案例、复现验证与清单"
-description: "密钥泄露应急：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "secret", "deepen"]
+title: "深化：安全与合规：密钥泄露应急—— 失败案例、复现验证与清单"
+description: "密钥泄露应急：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "secret"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-001-secret-leak-triage.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：密钥泄露应急——R06 失败案例、复现验证与清单
+# 安全与合规：密钥泄露应急—— 失败案例、复现验证与清单
 
-核对 zaop53：温度 73 °C、频率 565 kHz、偏移 0xCEFB、总线 PWM、接口 SPI、时钟 93 MHz。 记录 zaop53：样本 117 条；温度 23 °C；电流 847 mA；阈值 71 %；主题 密钥泄露应急。 口径 zaop53：电压 3.0 V；超时 528 ms；接口 I2C；温度 50 °C；频率 631 kHz。
+核对 zaop53：温度 73 °C、频率 565 kHz、偏移 0xCEFB、总线 PWM、接口 SPI、时钟 93 MHz。记录 zaop53：样本 117 条；温度 23 °C；电流 847 mA；阈值 71 %；主题密钥泄露应急。口径 zaop53：电压 3.0 V；超时 528 ms；接口 I2C；温度 50 °C；频率 631 kHz。
 
 ## 适用范围与核验口径（bflthz）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 zaop53：电压 2.8 V，掩码 0x2A2F，偏移 0xCEFB，样本 68 份，阈值 86 %。 基线 zaop53：接口 DMA，样本 53 条，总线 CAN，超时 165 ms。 样例 zaop53：阈值 81 %，总线 UART，步长 25 B，超时 344 ms，重试 5 轮。
+配置 zaop53：电压 2.8 V，掩码 0x2A2F，偏移 0xCEFB，样本 68 份，阈值 86 %。基线 zaop53：接口 DMA，样本 53 条，总线 CAN，超时 165 ms。样例 zaop53：阈值 81 %，总线 UART，步长 25 B，超时 344 ms，重试 5 轮。
 
 ## 核心要点（8 条）（bflthz）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-001） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -21` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-001） |
 
-归档 zaop53：接口 SPI，时钟 132 MHz，掩码 0x4D22，总线 I2C。 复核 zaop53：阈值 90 %，样本 88 份，掩码 0x4D22，频率 370 kHz，总线 I2C，接口 GPIO。 对照 zaop53：总线 I2C，掩码 0x2A2F，样本 89 份，功率 160 mW，校验 0xE27E。
+归档 zaop53：接口 SPI，时钟 132 MHz，掩码 0x4D22，总线 I2C。复核 zaop53：阈值 90 %，样本 88 份，掩码 0x4D22，频率 370 kHz，总线 I2C，接口 GPIO。对照 zaop53：总线 I2C，掩码 0x2A2F，样本 89 份，功率 160 mW，校验 0xE27E。
 
 ```bash
 # 主题：密钥泄露应急（D13-deepen-001）
@@ -144,27 +142,31 @@ assert redact("password=secret11") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0AA / 128 MHz / 180 ms / 3.3 V / 72% / 234 KB / R06-D13 / E0812 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0AA / 128 MHz / 180 ms / 3.3 V / 72% / 234 KB / E0812 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bflthz）
 
-对照 zaop53：校验 0xC25E，电压 2.3 V，电流 498 mA，阈值 73 %，样本 35 组，掩码 0xE69F。 记录 zaop53：温度 72 °C；超时 208 ms；偏移 0xCEFB；时钟 228 MHz；接口 DMA。 复核 zaop53：时钟 154 MHz，温度 74 °C，频率 315 kHz，超时 336 ms，重试 1 次，总线 I2C；命令 gitleaks detect --source .。
+对照 zaop53：校验 0xC25E，电压 2.3 V，电流 498 mA，阈值 73 %，样本 35 组，掩码 0xE69F。记录 zaop53：温度 72 °C；超时 208 ms；偏移 0xCEFB；时钟 228 MHz；接口 DMA。复核 zaop53：时钟 154 MHz，温度 74 °C，频率 315 kHz，超时 336 ms，重试 1 次，总线 I2C；命令 gitleaks detect --source .。
 
-验收 zaop53：掩码 0x8932；时钟 209 MHz；功率 837 mW；偏移 0x7F3B。 记录 zaop53：时钟 217 MHz；偏移 0xB9A3；频率 731 kHz；样本 16 组。 记录 zaop53：接口 DMA，电压 3.0 V，偏移 0xCEFB，频率 472 kHz。
+验收 zaop53：掩码 0x8932；时钟 209 MHz；功率 837 mW；偏移 0x7F3B。记录 zaop53：时钟 217 MHz；偏移 0xB9A3；频率 731 kHz；样本 16 组。记录 zaop53：接口 DMA，电压 3.0 V，偏移 0xCEFB，频率 472 kHz。
 
-复核 zaop53：时钟 19 MHz，步长 53 KB，掩码 0x4D22，阈值 90 %。 口径 zaop53：偏移 0x3C36；重试 8 次；时钟 30 MHz；频率 111 kHz；超时 333 ms；电流 215 mA。 配置 zaop53：偏移 0x3C36；温度 24 °C；校验 0x7B81；阈值 72 %；超时 296 ms。 口径 zaop53：样本 84 条；功率 84 mW；阈值 87 %；总线 GPIO。 归档 zaop53：阈值 65 %、时钟 151 MHz、总线 ADC、样本 56 份、频率 504 kHz。
+复核 zaop53：时钟 19 MHz，步长 53 KB，掩码 0x4D22，阈值 90 %。口径 zaop53：偏移 0x3C36；重试 8 次；时钟 30 MHz；频率 111 kHz；超时 333 ms；电流 215 mA。配置 zaop53：偏移 0x3C36；温度 24 °C；校验 0x7B81；阈值 72 %；超时 296 ms。口径 zaop53：样本 84 条；功率 84 mW；阈值 87 %；总线 GPIO。归档 zaop53：阈值 65 %、时钟 151 MHz、总线 ADC、样本 56 份、频率 504 kHz。
 
 ## 关联阅读（bflthz）
 
-- R06 基础页：[r06-001-secret-leak-triage.md](r06-001-secret-leak-triage.md)
-- 同模块 R06 关联页（D13-new-006）：[r06-006-sbom-supply-chain.md](r06-006-sbom-supply-chain.md)
+- 基础页：[r06-001-secret-leak-triage.md](r06-001-secret-leak-triage.md)
+- 同模块关联页（D13-new-006）：[r06-006-sbom-supply-chain.md](r06-006-sbom-supply-chain.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bflthz）
 
-跟踪 zaop53：电压 3.5 V；样本 98 条；温度 54 °C；电流 321 mA；总线 GPIO。 样例 zaop53：时钟 236 MHz，步长 14 KB，温度 28 °C，电压 3.1 V，总线 CAN。 记录 zaop53：总线 UART、阈值 69 %、接口 GPIO、重试 1 次、样本 112 条。 口径 zaop53：步长 7 KB；重试 7 轮；接口 ADC；样本 28 份；掩码 0x577A；时钟 52 MHz。 提醒 zaop53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥泄露应急」记录不符以官方最新页面为准。 核对 zaop53：记录 D13-deepen-001 的主题为「密钥泄露应急」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+跟踪 zaop53：电压 3.5 V；样本 98 条；温度 54 °C；电流 321 mA；总线 GPIO。样例 zaop53：时钟 236 MHz，步长 14 KB，温度 28 °C，电压 3.1 V，总线 CAN。记录 zaop53：总线 UART、阈值 69 %、接口 GPIO、重试 1 次、样本 112 条。口径 zaop53：步长 7 KB；重试 7 轮；接口 ADC；样本 28 份；掩码 0x577A；时钟 52 MHz。提醒 zaop53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥泄露应急」记录不符以官方最新页面为准。核对 zaop53：记录 D13-deepen-001 的主题为「密钥泄露应急」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：夹具与快照脱敏](./r06-012-fixture-sanitization.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：测试数据隐私—— 失败案例、复现验证与清单](./r06-deepen-002-test-data-privacy.md)

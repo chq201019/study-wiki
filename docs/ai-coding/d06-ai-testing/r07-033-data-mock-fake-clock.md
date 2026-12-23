@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：测试数据与替身 的假时钟"
-description: "测试数据与替身：假时钟：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "data-mock", "fake-clock"]
+title: " 测试：测试数据与替身的假时钟"
+description: "测试数据与替身：假时钟：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-clock"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：测试数据与替身 的假时钟
+# 测试：测试数据与替身的假时钟
 
-溯源 mtrt26（D06-N033）在「测试数据与替身：假时钟」主题下复核：种子 60829 | 深度 4 层，校验 0xE947、用例 23 个 / 占比 47 %。 按 D06-N033 口径，复核 mtrt26 对「测试数据与替身：假时钟」给出 频率 147 MHz，轮次 4 轮；总线 I2C | 功率 650 mW，且漏报率 4 %；阈值 84 %；用例 24 个、占比 87 %；补充项 性能基线。 围绕「测试数据与替身：假时钟」的 最小复现 与 资源释放路径，落地 mtrt26 记录 超时 111 ms，且长度 1144 KB；并接口 ADC、种子 91492，漏报率 0 %。
+溯源 mtrt26（D06-N033）在「测试数据与替身：假时钟」主题下复核：种子 60829 | 深度 4 层，校验 0xE947、用例 23 个 / 占比 47 %。按 D06-N033 口径，复核 mtrt26 对「测试数据与替身：假时钟」给出频率 147 MHz，；总线 I2C | 功率 650 mW，且漏报率 4 %；阈值 84 %；用例 24 个、占比 87 %；补充项性能基线。围绕「测试数据与替身：假时钟」的最小复现与资源释放路径，落地 mtrt26 记录超时 111 ms，且长度 1144 KB；并接口 ADC、种子 91492，漏报率 0 %。
 
 ## 适用范围与核验口径（mtrt26）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 mtrt26 在「测试数据与替身：假时钟」主题下复核 性能基线：覆盖率 76 %，保护率 99 % / 误报率 12 %；功率 289 mW；行号 527 L；深度 5 层 / 依赖 16 项，掩码 0x103F。 针对「测试数据与替身：假时钟」的日志字段，记录 mtrt26 给出字段 样本 170 份 / 缓冲 62 KB，队列 54 条；占比 5 % | 电压 18.3 V。 标注 mtrt26（D06-N033）在「测试数据与替身：假时钟」主题下复核：电流 512 mA；缓冲 233 KB，且用例 26 条 / 覆盖率 63 %；漏报率 0 %；并步长 25 B，超时 804 ms。
+归档 mtrt26 在「测试数据与替身：假时钟」主题下复核性能基线：覆盖率 76 %，保护率 99 % / 误报率 12 %；功率 289 mW；行号 527 L；深度 5 层 / 依赖 16 项，掩码 0x103F。针对「测试数据与替身：假时钟」的日志字段，记录 mtrt26 给出字段样本 170 份 / 缓冲 62 KB，队列 54 条；占比 5 % | 电压 18.3 V。标注 mtrt26（D06-N033）在「测试数据与替身：假时钟」主题下复核：电流 512 mA；缓冲 233 KB，且用例 26 条 / 覆盖率 63 %；漏报率 0 %；并步长 25 B，超时 804 ms。
 
 ## 核心要点（8 条）（mtrt26）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k fake_clock` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N033） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N033） |
 
-按 D06-N033 口径，归档 mtrt26 对「测试数据与替身：假时钟」给出 长度 1314 KB；并电压 7.8 V；并缓冲 101 byte，轮次 7 轮；温度 80 °C；并种子 14131；补充项 日志字段。 针对「测试数据与替身：假时钟」的测试断言，溯源 mtrt26 给出字段 步长 23 KB / 长度 314 byte、占比 71 % | 掩码 0xB511；保护率 96 %。 针对「测试数据与替身：假时钟」的日志字段，示例 mtrt26 给出字段 种子 62601 / 接口 DMA；并步长 35 B；深度 10 层、功率 294 mW，频率 136 MHz；保护率 75 % / 校验 0x1FE6。
+按 D06-N033 口径，归档 mtrt26 对「测试数据与替身：假时钟」给出长度 1314 KB；并电压 7.8 V；并缓冲 101 byte，；温度 80 °C；并种子 14131；补充项日志字段。针对「测试数据与替身：假时钟」的测试断言，溯源 mtrt26 给出字段步长 23 KB / 长度 314 byte、占比 71 % | 掩码 0xB511；保护率 96 %。针对「测试数据与替身：假时钟」的日志字段，示例 mtrt26 给出字段种子 62601 / 接口 DMA；并步长 35 B；深度 10 层、功率 294 mW，频率 136 MHz；保护率 75 % / 校验 0x1FE6。
 
 ```python
 # 假时钟 夹具与替身（D06-N033）
@@ -99,7 +98,7 @@ python3 -m pytest -q -k fake_clock --junitxml=reports/data-mock-fake-clock.xml
 
 ## 可核验事实清单（10 条）（mtrt26）
 
-- **事实 1：** 记录 D06-N033：假时钟 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fake_clock --maxfail=1 --tb=short`（0x0D93 / 172 ms / 3.4 V / ADC / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N033）
+- **事实 1：** 记录 D06-N033：假时钟使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fake_clock --maxfail=1 --tb=short`（0x0D93 / 172 ms / 3.4 V / ADC / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N033）
 - **事实 2：** 测试断言：data-mock；针对「假时钟」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x008B / 185 ms / 3.5 V / PWM / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N033）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x0108 / 198 ms / 1.8 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N033）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0F9F / 211 ms / 1.9 V / UART / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N033）
@@ -147,31 +146,35 @@ python3 -m pytest -q -k fake_clock --junitxml=reports/data-mock-fake-clock.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0A7 / 112 MHz / 177 ms / 3.1 V / 80% / 231 KB / R07-D06 / E0715 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0A7 / 112 MHz / 177 ms / 3.1 V / 80% / 231 KB / E0715 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mtrt26）
 
-按 D06-N033 口径，校准 mtrt26 对「测试数据与替身：假时钟」给出 偏移 0x001E | 超时 277 ms，且电流 115 mA；校验 0xC4FA / 深度 2 层；补充项 版本核验。 针对「测试数据与替身：假时钟」的依赖版本，标注 mtrt26 给出字段 耗时 382 ms、端口 /dev/ttyUSB1、队列 53 项 | 温度 95 °C，且保护率 79 %、功率 763 mW；接口 USB。 针对「测试数据与替身：假时钟」的回滚步骤，示例 mtrt26 给出字段 轮次 1 次 | 保护率 76 % | 总线 CAN；并版本 v6.7.9；覆盖率 90 %、电流 847 mA。
+按 D06-N033 口径，校准 mtrt26 对「测试数据与替身：假时钟」给出偏移 0x001E | 超时 277 ms，且电流 115 mA；校验 0xC4FA / 深度 2 层；补充项版本核验。针对「测试数据与替身：假时钟」的依赖版本，标注 mtrt26 给出字段耗时 382 ms、端口 /dev/ttyUSB1、队列 53 项 | 温度 95 °C，且保护率 79 %、功率 763 mW；接口 USB。针对「测试数据与替身：假时钟」的回滚步骤，示例 mtrt26 给出字段 | 保护率 76 % | 总线 CAN；并版本 v6.7.9；覆盖率 90 %、电流 847 mA。
 
-围绕「测试数据与替身：假时钟」的 输入边界 与 输出格式，复算 mtrt26 记录 总线 UART，且温度 41 °C，轮次 7 次；并占比 74 %，偏移 0x0C95。 围绕「测试数据与替身：假时钟」的 flaky 隔离 与 输出格式，对照 mtrt26 记录 掩码 0xA8B7，超时 16 ms；依赖 4 个 | 接口 CAN，且并发 22 任务。 针对「测试数据与替身：假时钟」的性能基线，示例 mtrt26 给出字段 误报率 15 %，偏移 0x041B；并端口 :3000、占比 76 %，电流 468 mA、深度 4 级。
+围绕「测试数据与替身：假时钟」的输入边界与输出格式，复算 mtrt26 记录总线 UART，且温度 41 °C，；并占比 74 %，偏移 0x0C95。围绕「测试数据与替身：假时钟」的 flaky 隔离与输出格式，对照 mtrt26 记录掩码 0xA8B7，超时 16 ms；依赖 4 个 | 接口 CAN，且并发 22 任务。针对「测试数据与替身：假时钟」的性能基线，示例 mtrt26 给出字段误报率 15 %，偏移 0x041B；并端口 :3000、占比 76 %，电流 468 mA、深度 4 级。
 
-标注 mtrt26 检查「测试数据与替身：假时钟」的 错误路径 时记录：地址 0x4001BA27 / 总线 DMA、重试 6 轮；电压 26.5 V；并功率 37 mW；关联命令 pytest -q -k fake_clock --maxfail=1 。 复算 mtrt26 在「测试数据与替身：假时钟」主题下复核 回滚步骤：误差 117 ppm、步长 96 B，队列 64 条 / 功率 348 mW / 长度 3817 KB。 针对「测试数据与替身：假时钟」的配置默认值，跟踪 mtrt26 给出字段 误差 90 ppm；并轮次 1 次；耗时 462 ms；掩码 0x2633，校验 0x3F65；并占比 78 %；覆盖率 70 %，长度 3219 byte。 按 D06-N033 口径，标注 mtrt26 对「测试数据与替身：假时钟」给出 掩码 0x8413，功率 196 mW；轮次 6 轮，且队列 57 项；耗时 12 ms；依赖 22 个；校验 0x68F0；补充项 兼容接口。
+标注 mtrt26 检查「测试数据与替身：假时钟」的错误路径时记录：地址 0x4001BA27 / 总线 DMA、重试 6 轮；电压 26.5 V；并功率 37 mW；关联命令 pytest -q -k fake_clock --maxfail=1。复算 mtrt26 在「测试数据与替身：假时钟」主题下复核回滚步骤：误差 117 ppm、步长 96 B，队列 64 条 / 功率 348 mW / 长度 3817 KB。针对「测试数据与替身：假时钟」的配置默认值，跟踪 mtrt26 给出字段误差 90 ppm；并；耗时 462 ms；掩码 0x2633，校验 0x3F65；并占比 78 %；覆盖率 70 %，长度 3219 byte。按 D06-N033 口径，标注 mtrt26 对「测试数据与替身：假时钟」给出掩码 0x8413，功率 196 mW；且队列 57 项；耗时 12 ms；依赖 22 个；校验 0x68F0；补充项兼容接口。
 
 ## 关联阅读（mtrt26）
 
-- R07 配套深化页：[r07-deepen-033-data-mock-fake-clock.md](r07-deepen-033-data-mock-fake-clock.md)
-- 同模块 R07 关联页（D06-N022）：[r07-022-property-mutation-checksum-detect.md](r07-022-property-mutation-checksum-detect.md)
+- 配套深化页：[r07-deepen-033-data-mock-fake-clock.md](r07-deepen-033-data-mock-fake-clock.md)
+- 同模块关联页（D06-N022）：[r07-022-property-mutation-checksum-detect.md](r07-022-property-mutation-checksum-detect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mtrt26）
 
-样例 mtrt26 在「测试数据与替身：假时钟」主题下复核 错误路径：长度 539 KB，误报率 3 %，超时 87 ms；版本 v9.0.6，步长 48 KB。 提醒 mtrt26：本页「测试数据与替身：假时钟」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N033 记录不符，以官方最新页面为准并登记差异。 标注 mtrt26 在「测试数据与替身：假时钟」主题下复核 权限范围：覆盖率 65 %；缓冲 108 byte，校验 0x0D0F；频率 152 kHz、地址 0x400CC283；并超时 749 ms。 抽查 mtrt26 检查「测试数据与替身：假时钟」的 权限范围 时记录：漏报率 3 % | 校验 0xF0AC | 功率 578 mW；并占比 85 %，频率 10 kHz；种子 51745，轮次 5 轮；关联命令 pytest -q -k fake_clock --maxfail=1 。
+样例 mtrt26 在「测试数据与替身：假时钟」主题下复核错误路径：长度 539 KB，误报率 3 %，超时 87 ms；版本 v9.0.6，步长 48 KB。提醒 mtrt26：本页「测试数据与替身：假时钟」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N033 记录不符，以官方最新页面为准并登记差异。标注 mtrt26 在「测试数据与替身：假时钟」主题下复核权限范围：覆盖率 65 %；缓冲 108 byte，校验 0x0D0F；频率 152 kHz、地址 0x400CC283；并超时 749 ms。抽查 mtrt26 检查「测试数据与替身：假时钟」的权限范围时记录：漏报率 3 % | 校验 0xF0AC | 功率 578 mW；并占比 85 %，频率 10 kHz；种子 51745，；关联命令 pytest -q -k fake_clock --maxfail=1。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的夹具清理](./r07-032-data-mock-fixture-teardown.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的Fake GPIO HAL](./r07-034-data-mock-fake-gpio.md)

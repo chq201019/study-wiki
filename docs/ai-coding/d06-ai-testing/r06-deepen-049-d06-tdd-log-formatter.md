@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·日志格式化 的 AI 生成测试审查与失败修复——跳过测试"
-description: "TDD 红绿重构工作流·日志格式化 的测试审查与失败修复（跳过测试）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·日志格式化的 AI 生成测试审查与失败修复——跳过测试"
+description: "TDD 红绿重构工作流·日志格式化的测试审查与失败修复（跳过测试）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-049-d06-tdd-log-formatter.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "cargo test -- --nocapture"
@@ -20,9 +18,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·日志格式化 的 AI 生成测试审查与失败修复——跳过测试
+# TDD 红绿重构工作流·日志格式化的 AI 生成测试审查与失败修复——跳过测试
 
-配置 rwab39：步长 36 B，功率 275 mW，掩码 0x97AE，校验 0xED8D。 跟踪 rwab39：电流 608 mA、超时 498 ms、频率 421 kHz、重试 2 轮、偏移 0x4073、掩码 0x7DA4；主题 TDD 红绿重构工作流·日志格式化 的测试审查与失败修复跳过测试。 基线 rwab39：校验 0xF1E6；超时 417 ms；重试 1 次；总线 CAN；步长 52 KB。
+配置 rwab39：步长 36 B，功率 275 mW，掩码 0x97AE，校验 0xED8D。跟踪 rwab39：电流 608 mA、超时 498 ms、频率 421 kHz、重试 2 轮、偏移 0x4073、掩码 0x7DA4；主题 TDD 红绿重构工作流·日志格式化的测试审查与失败修复跳过测试。基线 rwab39：校验 0xF1E6；超时 417 ms；重试 1 次；总线 CAN；步长 52 KB。
 
 ## 适用范围与核验口径（djrwir）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 rwab39：时钟 27 MHz，电压 2.7 V，阈值 61 %，温度 38 °C，电流 807 mA，总线 UART。 对照 rwab39：掩码 0x6E8B，电流 407 mA，校验 0x1A7F，步长 20 B，样本 48 组，电压 3.6 V。 复核 rwab39：偏移 0xD688；步长 5 B；电流 749 mA；频率 72 kHz；时钟 209 MHz。
+跟踪 rwab39：时钟 27 MHz，电压 2.7 V，阈值 61 %，温度 38 °C，电流 807 mA，总线 UART。对照 rwab39：掩码 0x6E8B，电流 407 mA，校验 0x1A7F，步长 20 B，样本 48 组，电压 3.6 V。复核 rwab39：偏移 0xD688；步长 5 B；电流 749 mA；频率 72 kHz；时钟 209 MHz。
 
 ## 核心要点（8 条）（djrwir）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-049） |
 | `pytest -q -k log_formatter --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-049） |
 
-归档 rwab39：步长 48 B、接口 SPI、总线 I2C、校验 0xED8D、功率 152 mW。 对照 rwab39：接口 PWM，电流 488 mA，功率 111 mW，时钟 81 MHz，总线 DMA。 记录 rwab39：样本 35 组；偏移 0x7E48；总线 ADC；频率 210 kHz；校验 0xCA15；电流 277 mA。
+归档 rwab39：步长 48 B、接口 SPI、总线 I2C、校验 0xED8D、功率 152 mW。对照 rwab39：接口 PWM，电流 488 mA，功率 111 mW，时钟 81 MHz，总线 DMA。记录 rwab39：样本 35 组；偏移 0x7E48；总线 ADC；频率 210 kHz；校验 0xCA15；电流 277 mA。
 
 ```python
 # AI 生成测试审查与修复（日志格式化，问题：跳过测试）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-049"
 
 ## 可核验事实清单（10 条）（djrwir）
 
-- **事实 1：** 记录 D06-deepen-049：日志格式化 使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0EA7 / 155 ms / 2.4 V / GPIO / E0196 / 核验日期：2026-12-17）（D06-deepen-049）
+- **事实 1：** 记录 D06-deepen-049：日志格式化使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0EA7 / 155 ms / 2.4 V / GPIO / E0196 / 核验日期：2026-12-17）（D06-deepen-049）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「日志格式化」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x00BA / 168 ms / 2.5 V / PWM / E0199 / 核验日期：2026-12-17）（D06-deepen-049）
 - **事实 3：** 失败模式：AI 生成测试出现「跳过测试」：先写实现再补测试，测试从未在缺陷版本上失败过（0x03C6 / 181 ms / 2.6 V / I2C / E0202 / 核验日期：2026-12-17）（D06-deepen-049）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0FBB / 194 ms / 2.7 V / CAN / E0205 / 核验日期：2026-12-17）（D06-deepen-049）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-049"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060EF / 64 MHz / 249 ms / 3.3 V / 60% / 303 KB / R06-D06 / E0380 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060EF / 64 MHz / 249 ms / 3.3 V / 60% / 303 KB / E0380 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（djrwir）
 
-配置 rwab39：样本 106 组，电流 388 mA，温度 79 °C，阈值 69 %，校验 0xCA15。 复核 rwab39：温度 69 °C，电压 2.0 V，校验 0x1A7F，阈值 90 %，时钟 235 MHz，掩码 0x7DA4。 记录 rwab39：总线 SPI；阈值 81 %；超时 121 ms；接口 PWM；命令 cargo test -- --nocapture。
+配置 rwab39：样本 106 组，电流 388 mA，温度 79 °C，阈值 69 %，校验 0xCA15。复核 rwab39：温度 69 °C，电压 2.0 V，校验 0x1A7F，阈值 90 %，时钟 235 MHz，掩码 0x7DA4。记录 rwab39：总线 SPI；阈值 81 %；超时 121 ms；接口 PWM；命令 cargo test -- --nocapture。
 
-样例 rwab39：接口 CAN，频率 386 kHz，超时 138 ms，掩码 0x3BED。 复核 rwab39：时钟 68 MHz、温度 34 °C、电压 2.4 V、超时 580 ms、频率 674 kHz、电流 686 mA。 口径 rwab39：接口 SPI；阈值 83 %；电压 1.9 V；掩码 0x3BED；温度 95 °C。
+样例 rwab39：接口 CAN，频率 386 kHz，超时 138 ms，掩码 0x3BED。复核 rwab39：时钟 68 MHz、温度 34 °C、电压 2.4 V、超时 580 ms、频率 674 kHz、电流 686 mA。口径 rwab39：接口 SPI；阈值 83 %；电压 1.9 V；掩码 0x3BED；温度 95 °C。
 
-基线 rwab39：样本 96 份，重试 4 轮，校验 0x1A7F，偏移 0x2BB9，时钟 192 MHz。 归档 rwab39：校验 0xF1E6、电压 3.5 V、样本 71 份、超时 569 ms、阈值 71 %、频率 88 kHz。 口径 rwab39：超时 366 ms，重试 8 次，总线 GPIO，温度 46 °C。 验收 rwab39：样本 112 条；掩码 0x4588；校验 0x1A7F；偏移 0x2BB9；频率 51 kHz；功率 78 mW。 记录 rwab39：电流 863 mA，电压 3.3 V，总线 DMA，超时 406 ms，重试 6 轮，时钟 225 MHz。
+基线 rwab39：样本 96 份，重试 4 轮，校验 0x1A7F，偏移 0x2BB9，时钟 192 MHz。归档 rwab39：校验 0xF1E6、电压 3.5 V、样本 71 份、超时 569 ms、阈值 71 %、频率 88 kHz。口径 rwab39：超时 366 ms，重试 8 次，总线 GPIO，温度 46 °C。验收 rwab39：样本 112 条；掩码 0x4588；校验 0x1A7F；偏移 0x2BB9；频率 51 kHz；功率 78 mW。记录 rwab39：电流 863 mA，电压 3.3 V，总线 DMA，超时 406 ms，重试 6 轮，时钟 225 MHz。
 
 ## 关联阅读（djrwir）
 
-- R06 基础页：[r06-049-d06-tdd-log-formatter.md](r06-049-d06-tdd-log-formatter.md)
-- 同模块 R06 关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
+- 基础页：[r06-049-d06-tdd-log-formatter.md](r06-049-d06-tdd-log-formatter.md)
+- 同模块关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（djrwir）
 
-记录 rwab39：样本 85 条、步长 42 B、校验 0x1A7F、阈值 90 %、电压 3.3 V、超时 131 ms。 跟踪 rwab39：时钟 43 MHz；步长 23 B；偏移 0x8E19；超时 477 ms；重试 1 次。 基线 rwab39：步长 3 KB；总线 GPIO；阈值 88 %；样本 42 份；功率 768 mW；重试 8 次。 示例 rwab39：电压 2.3 V，频率 612 kHz，校验 0x1A7F，超时 370 ms，总线 UART，重试 7 次。 提醒 rwab39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·日志格式化 的测试审查与失败修复跳过测试」记录不符以官方最新页面为准。 核对 rwab39：记录 D06-deepen-049 的主题为「TDD 红绿重构工作流·日志格式化 的测试审查与失败修复跳过测试」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
+记录 rwab39：样本 85 条、步长 42 B、校验 0x1A7F、阈值 90 %、电压 3.3 V、超时 131 ms。跟踪 rwab39：时钟 43 MHz；步长 23 B；偏移 0x8E19；超时 477 ms；重试 1 次。基线 rwab39：步长 3 KB；总线 GPIO；阈值 88 %；样本 42 份；功率 768 mW；重试 8 次。示例 rwab39：电压 2.3 V，频率 612 kHz，校验 0x1A7F，超时 370 ms，总线 UART，重试 7 次。提醒 rwab39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·日志格式化的测试审查与失败修复跳过测试」记录不符以官方最新页面为准。核对 rwab39：记录 D06-deepen-049 的主题为「TDD 红绿重构工作流·日志格式化的测试审查与失败修复跳过测试」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·配置校验的 AI 生成测试审查与失败修复——快照滥用](./r06-deepen-048-d06-tdd-config-validator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·GPIO 驱动的 AI 生成测试审查与失败修复——回滚未验证](./r06-deepen-050-d06-tdd-gpio-driver.md)

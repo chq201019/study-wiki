@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-S2-MINI-1 · R02-009）"
-description: "ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-S2-MINI-1）"
+description: "ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s2"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-S2-MINI-1 · R02-009）
+# ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-S2-MINI-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · RTC/LP 定时器寄存器**：GPIO_INTR_NEGEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（RTC/LP 定时器寄存器）**：禁止把其他系列寄存器/位域套用到 ESP32-S2；ESP_ERR_INVALID_ARG（GPIO 编号超出 S2 范围） 是「RTC/LP 定时器寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **RTC/LP 定时器寄存器｜调试观测与读回**：运用 idf.py build、idf.py -p /dev/ttyUSB0 flash monitor 或调试器读回 GPIO_OUT_W1TS_REG 与外设状态寄存器；结合 GPIO21（RMT/I2C 常用） 的实测波形/电平判断是设定故障还是电气故障。
-11. **RTC/LP 定时器寄存器 / 迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项复验。
+11. **RTC/LP 定时器寄存器 / 迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项复验。
 12. **来源与边界说明 · RTC/LP 定时器寄存器**：核验日期 2026-12-16；依据 Espressif ESP32-S2 Technical Reference Manual v1.5（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-S2 Series Datasheet v1.5 Pin Definitions；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -60,12 +58,12 @@ sources:
 | GPIO_OUT_W1TS_REG | 定时器/PWM（RTC/LP 定时器寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 低功耗/唤醒（RTC/LP 定时器寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 外设时钟/状态（RTC/LP 定时器寄存器） | GPIO_OUT_W1TS_REG | 写前校验时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| RTC_CNTL_STATE0_REG | 看门狗/复位（RTC/LP 定时器寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| RTC_CNTL_STATE0_REG | 看门狗/复位（RTC/LP 定时器寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S2 · ESP32-S2-MINI-1 · R02-009
+// ESP-IDF v5.5.x GPTimer · ESP32-S2 · ESP32-S2-MINI-1 · 
 // 主题: RTC/LP 定时器寄存器 | 焦点: GPIO_OUT_W1TS_REG
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -84,7 +82,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S2（ESP32-S2-MINI-1）的「RTC/LP 定时器寄存器」时，把 GPIO_OUT_W1TS_REG 作为入口、GPIO_IN_REG 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S2（ESP32-S2-MINI-1）的「RTC/LP 定时器寄存器」时，把 GPIO_OUT_W1TS_REG 作为入口、GPIO_IN_REG 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「RTC/LP 定时器寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ESP32-S2-MINI-1）：围绕「RTC/LP 定时器寄存器」在 GPIO_OUT_W1TS_REG 上搭建最小测试，记录 `idf.py set-target esp32s2` 的输出，并复核 `RTC_GPIO_OUT/ENABLE/STATUS` 的读回值。
-- 任务 B：以 GPIO_IN_REG 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 GPIO_IN_REG 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) usb_otg: USB PHY 未初始化」边界场景，按本篇定位步骤排查并用 `idf.py -p /dev/ttyUSB0 flash monitor` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
 # 主题: RTC/LP 定时器寄存器 | 焦点: GPIO_OUT_W1TS_REG
 esptool.py --chip esp32s2 read_mac
 openocd -f board/esp32s2-kaluga-1.cfg
 xtensa-esp32s2-elf-gdb build/app.elf
 idf.py size
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-esp32-s2-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s2-periph-001.md)
+
+---
+
+**上一篇**：[ESP32-S2 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32-S2-DevK](./r02-esp32-s2-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S2-WROVER](./r02-esp32-s2-pinout-001.md)

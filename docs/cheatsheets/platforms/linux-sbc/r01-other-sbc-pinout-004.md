@@ -1,15 +1,13 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：电源/复位/按键（LicheeRV Dock (D1) · R01-004）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：电源/复位/按键；适用 LicheeRV Dock (D1) 与 Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：电源/复位/按键（LicheeRV Dock (D1)）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：电源/复位/按键；适用 LicheeRV Dock (D1) 与 Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / LicheeRV Dock (D1) / Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO"
@@ -20,9 +18,9 @@ sources:
   - "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：电源/复位/按键（LicheeRV Dock (D1) · R01-004）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：电源/复位/按键（LicheeRV Dock (D1)）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表型号：LicheeRV Dock (D1)）｜ **SDK/工具链**：Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表型号：LicheeRV Dock (D1)）｜ **SDK/工具链**：Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **Jetson Orin Nano 40-pin**：复用/功能为 40-pin 扩展头（3.3V 逻辑，兼容树莓派物理排列）；电气与使用约束：载板差异导致映射不同；用 Jetson.GPIO/gpioinfo，不要直接套树莓派 overlay。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **Jetson UART/I2C**（40-pin UART1/I2C2 等（按载板））：需 pinmux 选择对应功能；串口 console 在载板调试口；USB-TTL 3.3V；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **LicheeRV Dock D1** 支持 RISC-V D1 的 40-pin GPIO/I2C/SPI/UART（按载板）；边界条件：3.3V 逻辑；Tina Linux/OpenWrt 与主线 Linux 设备树引脚命名/编号可能不同；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **SSH / 串口**：复用/功能为 默认用户名/密码或串口 console 按厂商文档；电气与使用约束：首次启动可能需要串口或 HDMI 配置 Wi-Fi；修改密码与 SSH 密钥前注意安全。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+7. **SSH / 串口**：复用/功能为默认用户名/密码或串口 console 按厂商文档；电气与使用约束：首次启动可能需要串口或 HDMI 配置 Wi-Fi；修改密码与 SSH 密钥前注意安全。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **BeagleBone P9_23 / P9_24**（GPIO1_17 / UART1 TXD（按 SRM））：复用配置看 config-pin；用户组/udev 权限；排针丝印与 P9/P8 编号核对；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **BeagleBone I2C/UART/SPI** 支持 P9_19/P9_20 I2C、P9_24/P9_26 UART1、P9_28–P9_31 SPI1；边界条件：复用密集；使用 `config-pin -q` 查当前功能；同一引脚不能同时给多个外设；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **BeagleBone ADC P9_39–P9_33**：复用/功能为 AIN0–AIN7（IIO ADC，1.8V 最大输入）；电气与使用约束：模拟输入上限 1.8V，超出会损坏 SoC；接 3.3V/5V 传感器必须分压/运放。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚与总线排查片段（R01）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -83,7 +81,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「电源/复位/按键」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「电源/复位/按键」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「电源/复位/按键」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-other-sbc-pinout-022](./r01-other-sbc-pinout-022.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速](./r01-other-sbc-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速](./r01-other-sbc-pinout-005.md)

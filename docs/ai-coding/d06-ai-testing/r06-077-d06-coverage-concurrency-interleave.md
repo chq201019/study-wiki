@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：并发交错 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：并发交错：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "concurrency"]
+title: "覆盖率与盲区治理：并发交错的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：并发交错：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "concurrency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：并发交错 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：并发交错的分支、条件、状态迁移与异常路径覆盖
 
-记录 lpsk01：电压 2.0 V；超时 146 ms；校验 0xA250；步长 30 B。 验收 lpsk01：温度 31 °C；频率 443 kHz；校验 0xA250；重试 8 次；超时 257 ms；接口 GPIO；主题 覆盖率与盲区治理：并发交错。 跟踪 lpsk01：功率 197 mW；温度 88 °C；校验 0xA250；总线 CAN；阈值 80 %；电压 2.8 V。
+记录 lpsk01：电压 2.0 V；超时 146 ms；校验 0xA250；步长 30 B。验收 lpsk01：温度 31 °C；频率 443 kHz；校验 0xA250；重试 8 次；超时 257 ms；接口 GPIO；主题覆盖率与盲区治理：并发交错。跟踪 lpsk01：功率 197 mW；温度 88 °C；校验 0xA250；总线 CAN；阈值 80 %；电压 2.8 V。
 
 ## 适用范围与核验口径（ovwdkk）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 lpsk01：阈值 72 %，接口 UART，频率 795 kHz，功率 517 mW，总线 PWM。 示例 lpsk01：功率 523 mW；温度 48 °C；超时 524 ms；总线 CAN；电压 2.8 V。 示例 lpsk01：功率 885 mW；频率 397 kHz；阈值 71 %；时钟 32 MHz；电流 793 mA。
+记录 lpsk01：阈值 72 %，接口 UART，频率 795 kHz，功率 517 mW，总线 PWM。示例 lpsk01：功率 523 mW；温度 48 °C；超时 524 ms；总线 CAN；电压 2.8 V。示例 lpsk01：功率 885 mW；频率 397 kHz；阈值 71 %；时钟 32 MHz；电流 793 mA。
 
 ## 核心要点（8 条）（ovwdkk）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k concurrency_interleave` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-077） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-077） |
 
-配置 lpsk01：校验 0x832C、重试 6 轮、超时 484 ms、电流 133 mA、样本 91 组。 验收 lpsk01：电压 2.7 V；接口 SPI；重试 1 次；偏移 0x5E5B；频率 143 kHz；阈值 79 %。 样例 lpsk01：超时 467 ms；温度 88 °C；总线 ADC；接口 UART。
+配置 lpsk01：校验 0x832C、重试 6 轮、超时 484 ms、电流 133 mA、样本 91 组。验收 lpsk01：电压 2.7 V；接口 SPI；重试 1 次；偏移 0x5E5B；频率 143 kHz；阈值 79 %。样例 lpsk01：超时 467 ms；温度 88 °C；总线 ADC；接口 UART。
 
 ```python
 # 并发交错 分支覆盖（D06-new-077）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 83 --report reports/coverage-concurrency-
 
 ## 可核验事实清单（10 条）（ovwdkk）
 
-- **事实 1：** 记录 D06-new-077：并发交错 使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x0807 / 110 ms / 3.4 V / SPI / E0134 / 核验日期：2026-12-17）（D06-new-077）
+- **事实 1：** 记录 D06-new-077：并发交错使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x0807 / 110 ms / 3.4 V / SPI / E0134 / 核验日期：2026-12-17）（D06-new-077）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「并发交错」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D52 / 123 ms / 3.5 V / PWM / E0137 / 核验日期：2026-12-17）（D06-new-077）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x08D2 / 136 ms / 1.8 V / UART / E0140 / 核验日期：2026-12-17）（D06-new-077）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0B80 / 149 ms / 1.9 V / SPI / E0143 / 核验日期：2026-12-17）（D06-new-077）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 83 --report reports/coverage-concurrency-
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 77% / 285 KB / R06-D06 / E0502 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 77% / 285 KB / E0502 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ovwdkk）
 
-验收 lpsk01：掩码 0xCBC2；校验 0x5210；阈值 60 %；温度 66 °C。 配置 lpsk01：步长 29 B、总线 ADC、电流 245 mA、掩码 0xF1FC。 验收 lpsk01：步长 43 B、样本 48 组、偏移 0x2142、功率 296 mW、温度 25 °C；命令 gcov -b -c build/obj/*.gcda。
+验收 lpsk01：掩码 0xCBC2；校验 0x5210；阈值 60 %；温度 66 °C。配置 lpsk01：步长 29 B、总线 ADC、电流 245 mA、掩码 0xF1FC。验收 lpsk01：步长 43 B、样本 48 组、偏移 0x2142、功率 296 mW、温度 25 °C；命令 gcov -b -c build/obj/*.gcda。
 
-核对 lpsk01：超时 224 ms、样本 92 组、总线 UART、阈值 71 %。 归档 lpsk01：校验 0x832C；超时 211 ms；偏移 0x2142；电压 3.3 V。 对照 lpsk01：时钟 61 MHz；偏移 0x5E0E；电流 364 mA；功率 265 mW；掩码 0x2318；步长 53 KB。
+核对 lpsk01：超时 224 ms、样本 92 组、总线 UART、阈值 71 %。归档 lpsk01：校验 0x832C；超时 211 ms；偏移 0x2142；电压 3.3 V。对照 lpsk01：时钟 61 MHz；偏移 0x5E0E；电流 364 mA；功率 265 mW；掩码 0x2318；步长 53 KB。
 
-样例 lpsk01：接口 I2C、功率 461 mW、超时 57 ms、时钟 220 MHz、掩码 0x2318、阈值 95 %。 跟踪 lpsk01：电压 2.7 V，温度 79 °C，掩码 0xBFE9，电流 765 mA。 记录 lpsk01：样本 94 份、电压 2.9 V、时钟 161 MHz、掩码 0xF1FC、功率 661 mW、校验 0x9DA6。 归档 lpsk01：偏移 0x0D14、超时 376 ms、接口 PWM、掩码 0xF1FC、重试 6 轮、样本 26 份。 基线 lpsk01：电压 2.6 V；频率 433 kHz；接口 DMA；时钟 126 MHz；阈值 64 %。
+样例 lpsk01：接口 I2C、功率 461 mW、超时 57 ms、时钟 220 MHz、掩码 0x2318、阈值 95 %。跟踪 lpsk01：电压 2.7 V，温度 79 °C，掩码 0xBFE9，电流 765 mA。记录 lpsk01：样本 94 份、电压 2.9 V、时钟 161 MHz、掩码 0xF1FC、功率 661 mW、校验 0x9DA6。归档 lpsk01：偏移 0x0D14、超时 376 ms、接口 PWM、掩码 0xF1FC、重试 6 轮、样本 26 份。基线 lpsk01：电压 2.6 V；频率 433 kHz；接口 DMA；时钟 126 MHz；阈值 64 %。
 
 ## 关联阅读（ovwdkk）
 
-- R06 配套深化页：[r06-deepen-077-d06-coverage-concurrency-interleave.md](r06-deepen-077-d06-coverage-concurrency-interleave.md)
-- 同模块 R06 关联页（D06-new-011）：[r06-011-d06-integration-e2e-mqtt-publish.md](r06-011-d06-integration-e2e-mqtt-publish.md)
+- 配套深化页：[r06-deepen-077-d06-coverage-concurrency-interleave.md](r06-deepen-077-d06-coverage-concurrency-interleave.md)
+- 同模块关联页（D06-new-011）：[r06-011-d06-integration-e2e-mqtt-publish.md](r06-011-d06-integration-e2e-mqtt-publish.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jre52：样本 54 条，阈值 73%，超时 141 ms，校验 0x029B，UART 总线 65 MHz，主题 覆盖率与盲区治理：并发交错，核验日期 2026-12-17。 记录 jre52：样本 93 条，阈值 62%，超时 259 ms，校验 0x015E，DMA 总线 158 MHz，主题 覆盖率与盲区治理：并发交错，核验日期 2026-12-17。 记录 jre52：样本 80 条，阈值 82%，超时 93 ms，校验 0x07CE，UART 总线 90 MHz，主题 覆盖率与盲区治理：并发交错，核验日期 2026-12-17。 记录 jre52：样本 92 条，阈值 78%，超时 370 ms，校验 0x01D4，ADC 总线 91 MHz，主题 覆盖率与盲区治理：并发交错，核验日期 2026-12-17。
+记录 jre52：样本 54 条，阈值 73%，超时 141 ms，校验 0x029B，UART 总线 65 MHz，主题覆盖率与盲区治理：并发交错，核验日期 2026-12-17。记录 jre52：样本 93 条，阈值 62%，超时 259 ms，校验 0x015E，DMA 总线 158 MHz，主题覆盖率与盲区治理：并发交错，核验日期 2026-12-17。记录 jre52：样本 80 条，阈值 82%，超时 93 ms，校验 0x07CE，UART 总线 90 MHz，主题覆盖率与盲区治理：并发交错，核验日期 2026-12-17。记录 jre52：样本 92 条，阈值 78%，超时 370 ms，校验 0x01D4，ADC 总线 91 MHz，主题覆盖率与盲区治理：并发交错，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ovwdkk）
 
-核对 lpsk01：电压 2.5 V；频率 285 kHz；温度 30 °C；样本 34 组。 基线 lpsk01：掩码 0xCBC2，校验 0x5210，阈值 92 %，电流 482 mA。 基线 lpsk01：接口 SPI；电流 379 mA；重试 1 次；电压 1.8 V；偏移 0x8C2F。 基线 lpsk01：重试 5 轮，时钟 223 MHz，功率 419 mW，校验 0x3D8A，温度 44 °C，阈值 91 %。 提醒 lpsk01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：并发交错」记录不符以官方最新页面为准。 核对 lpsk01：记录 D06-new-077 的主题为「覆盖率与盲区治理：并发交错」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
+核对 lpsk01：电压 2.5 V；频率 285 kHz；温度 30 °C；样本 34 组。基线 lpsk01：掩码 0xCBC2，校验 0x5210，阈值 92 %，电流 482 mA。基线 lpsk01：接口 SPI；电流 379 mA；重试 1 次；电压 1.8 V；偏移 0x8C2F。基线 lpsk01：重试 5 轮，时钟 223 MHz，功率 419 mW，校验 0x3D8A，温度 44 °C，阈值 91 %。提醒 lpsk01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：并发交错」记录不符以官方最新页面为准。核对 lpsk01：记录 D06-new-077 的主题为「覆盖率与盲区治理：并发交错」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：中断路径的分支、条件、状态迁移与异常路径覆盖](./r06-076-d06-coverage-interrupt-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：配置矩阵的分支、条件、状态迁移与异常路径覆盖](./r06-078-d06-coverage-config-matrix.md)

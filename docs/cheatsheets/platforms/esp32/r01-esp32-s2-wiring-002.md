@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S2 模块接线速查表：HC-SR04 超声波测距（ESP32-S2-Saola-1 · R01-002）"
-description: "ESP32-S2 模块接线速查表：HC-SR04 超声波测距；适用 ESP32-S2-Saola-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S2 模块接线速查表：HC-SR04 超声波测距（ESP32-S2-Saola-1）"
+description: "ESP32-S2 模块接线速查表：HC-SR04 超声波测距；适用 ESP32-S2-Saola-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-Saola-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S2 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# ESP32-S2 模块接线速查表：HC-SR04 超声波测距（ESP32-S2-Saola-1 · R01-002）
+# ESP32-S2 模块接线速查表：HC-SR04 超声波测距（ESP32-S2-Saola-1）
 
-> **适用型号/版本**：ESP32-S2（代表型号：ESP32-S2-Saola-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S2（代表型号：ESP32-S2-Saola-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-S2 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-S2 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-esp32-s2-wiring-004](./r01-esp32-s2-wiring-004.md)
+
+---
+
+**上一篇**：[ESP32-S2 模块接线速查表：继电器模块（1/2/4 路）（ESP32-S2-WROOM](./r01-esp32-s2-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 模块接线速查表：INA219 电流/电压监测（ESP32-S2-DevKitM](./r01-esp32-s2-wiring-003.md)

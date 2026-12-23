@@ -1,18 +1,14 @@
 ---
-title: "C10 错误处理 r05-s25：catch_unwind 与线程边界 panic"
-description: "C10 错误处理 r05-s25：catch_unwind 与线程边界 panic：catch_unwind 与线程边界 panic（R05 第 2 层，智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C10 错误处理 catch_unwind 与线程边界 panic"
+description: "C10 错误处理 r05-s25：catch_unwind 与线程边界 panic：catch_unwind 与线程边界 panic（智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r05"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r05"
   - "chapter/c10"
   - "main-section"
   - "topic/error"
   - "topic/result"
 category: "Rust 教程"
-round: "R05"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -26,7 +22,7 @@ sources:
   - "Rust 1.85.0 标准库文档：std::sync、std::cell、std::error、std::net（doc.rust-lang.org/1.85.0/std/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C10 错误处理 r05-s25：catch_unwind 与线程边界 panic
+# C10 错误处理 catch_unwind 与线程边界 panic
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C10 错误处理｜类型：主章节｜节号：r05-s25｜主题：catch_unwind 与线程边界 panic
 
@@ -42,7 +38,7 @@ verified_at: "2026-12-16"
 
 ## 概念与模型
 
-「catch_unwind 与线程边界 panic」聚焦于错误处理 的「catch_unwind 与线程边界 panic」相关规则，复现「catch_unwind 与线程边界 panic」失败时，本节不罗列所有 API，而是把常用写法与边界讲透。「catch_unwind 与线程边界 panic」涉及错误处理 的「catch_unwind 与线程边界 panic」相关规则的常见决策点，回到「catch_unwind 与线程边界 panic」，理解它有助于写出更稳定的 Rust 代码。把「catch_unwind 与线程边界 panic」的失败样例、修复差异与回归测试放在同一提交里，对「catch_unwind 与线程边界 panic」来说，便于评审追溯。围绕「catch_unwind 与线程边界 panic」的讨论以官方文档与本机 rustc 输出为准，分析「catch_unwind 与线程边界 panic」数据流时，版本号与核验日期写在页首。把「catch_unwind 与线程边界 panic」的示例输出保存为快照，整理「catch_unwind 与线程边界 panic」笔记时，下次改动工具链或依赖时可直接比较差异。
+「catch_unwind 与线程边界 panic」聚焦于错误处理的「catch_unwind 与线程边界 panic」相关规则，复现「catch_unwind 与线程边界 panic」失败时，本节不罗列所有 API，而是把常用写法与边界讲透。「catch_unwind 与线程边界 panic」涉及错误处理的「catch_unwind 与线程边界 panic」相关规则的常见决策点，回到「catch_unwind 与线程边界 panic」，理解它有助于写出更稳定的 Rust 代码。把「catch_unwind 与线程边界 panic」的失败样例、修复差异与回归测试放在同一提交里，对「catch_unwind 与线程边界 panic」来说，便于评审追溯。围绕「catch_unwind 与线程边界 panic」的讨论以官方文档与本机 rustc 输出为准，分析「catch_unwind 与线程边界 panic」数据流时，版本号与核验日期写在页首。把「catch_unwind 与线程边界 panic」的示例输出保存为快照，整理「catch_unwind 与线程边界 panic」笔记时，下次改动工具链或依赖时可直接比较差异。
 
 #### 机制概览：catch_unwind 与线程边界 panic 的类型与错误模型
 
@@ -159,13 +155,13 @@ cargo test --all-targets
 
 #### 诊断路径：从 catch_unwind 与线程边界 panic 的报错出发
 
-1. 写「catch_unwind 与线程边界 panic」的测试时，若忽略：自定义错误类型只保存字符串而丢失底层错误码与 source 链，日志无法定位根因 错误分支可能被成功用例完全掩盖。
+1. 写「catch_unwind 与线程边界 panic」的测试时，若忽略：自定义错误类型只保存字符串而丢失底层错误码与 source 链，日志无法定位根因错误分支可能被成功用例完全掩盖。
 
-2. 评审「catch_unwind 与线程边界 panic」代码时要留意：在库公开 API 中返回 Box dyn Error 或 anyhow 风格错误，让调用方无法按错误分类做匹配与重试 不要只改表面报错，要同时检查类型与所有权约束。
+2. 评审「catch_unwind 与线程边界 panic」代码时要留意：在库公开 API 中返回 Box dyn Error 或 anyhow 风格错误，让调用方无法按错误分类做匹配与重试不要只改表面报错，要同时检查类型与所有权约束。
 
-3. 在处理「catch_unwind 与线程边界 panic」时，请特别警惕：在 panic=abort 的固件目标依赖 catch_unwind 恢复错误，或捕获 panic 后继续使用可能已损坏的共享状态 修改后重跑同一组命令确认现象消失。
+3. 在处理「catch_unwind 与线程边界 panic」时，请特别警惕：在 panic=abort 的固件目标依赖 catch_unwind 恢复错误，或捕获 panic 后继续使用可能已损坏的共享状态修改后重跑同一组命令确认现象消失。
 
-4. 把「catch_unwind 与线程边界 panic」的失败案例整理进笔记时，请重点记录：在 Drop 或 panic 展开期间再次触发 panic，导致进程或固件直接中止 这比只抄结论更有复习价值。
+4. 把「catch_unwind 与线程边界 panic」的失败案例整理进笔记时，请重点记录：在 Drop 或 panic 展开期间再次触发 panic，导致进程或固件直接中止这比只抄结论更有复习价值。
 
 围绕「catch_unwind 与线程边界 panic」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -225,3 +221,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：围绕「catch_unwind 与线程边界 panic」，本节参考页首 sources 所列的官方文档与标准库说明（核验日期 2026-12-16）。「catch_unwind 与线程边界 panic」的命令以 rustc 1.85 与 edition 2024 为准，涉及「catch_unwind 与线程边界 panic」目标板寄存器、引脚或时钟时，请另核对「catch_unwind 与线程边界 panic」对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C10 错误处理 unwrap expect 使用边界审查](./r05-s24-unwrap-expect-boundary-review.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C10 错误处理 panic abort 与嵌入式错误策略](./r05-s26-panic-abort-embedded-policy.md)

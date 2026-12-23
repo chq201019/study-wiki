@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表：从 STM32F1 迁到 RK3568/RK3566/RK3588——I2C 驱动分层与测试迁移（STM32F1 ↔ RK3568/RK3566/RK3588 · R03-005）"
-description: "STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表：I2C 驱动分层与测试迁移；适用 STM32F1 ↔ RK3568/RK3566/RK3588 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表：从 STM32F1 迁到 RK3568/RK3566/RK3588——I2C 驱动分层与测试迁移（STM32F1 ↔ RK3568/RK3566/RK3588）"
+description: "STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表：I2C 驱动分层与测试迁移；适用 STM32F1 ↔ RK3568/RK3566/RK3588 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
   - "series/cross-api"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ RK3568/RK3566/RK3588 / STM32F1 ↔ RK3568/RK3566/RK3588 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图"
 ---
 
-# 跨平台 API 对照｜STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表：从 STM32F1 迁到 RK3568/RK3566/RK3588——I2C 驱动分层与测试迁移（STM32F1 ↔ RK3568/RK3566/RK3588 · R03-005）
+# 跨平台 API 对照｜STM32F1 ↔ RK3568/RK3566/RK3588 移植/验证速查表：从 STM32F1 迁到 RK3568/RK3566/RK3588——I2C 驱动分层与测试迁移（STM32F1 ↔ RK3568/RK3566/RK3588）
 
-> **适用型号/版本**：STM32F1 ↔ RK3568/RK3566/RK3588（代表：STM32F1 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32F1 ↔ RK3568/RK3566/RK3588（代表：STM32F1 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜核心差异总览**：源 I2C 控制器：I2C1/I2C2；目标：I2C0–I2C5（RK3568）/ I2C0–I2C9（RK3588），按 SoC TRM 与板级 DT 启用。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜引脚/电平/终端复核**：源侧 PB6 SCL / PB7 SDA（I2C1）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 i2cX_SDA/SCL 按 RK3568/RK3588 pinctrl 表与板级 DT（3.3V 逻辑；5V 仅供电；GPIO 不耐 5V）。建立引脚对照表，复核启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜控制器实例与寄存器改写**：源侧 I2C_SR2；目标侧 i2c-dev；用户态用 i2c-dev，先 i2cdetect -l 查实际总线号，禁止照搬其他平台总线号。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设定。
-5. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜API/驱动调用对照**：源侧 HAL_I2C_Mem_Read()；目标侧 ioctl(I2C_RDWR)/I2C_SMBUS；RK3568/RK3588 的 I2C 引脚经 pinctrl 复用，DT 中需并且启用 i2cX 节点并设定 pinctrl。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜API/驱动调用对照**：源侧 HAL_I2C_Mem_Read；目标侧 ioctl(I2C_RDWR)/I2C_SMBUS；RK3568/RK3588 的 I2C 引脚经 pinctrl 复用，DT 中需并且启用 i2cX 节点并设定 pinctrl。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜时钟/波特率/位定时与采样点**：源侧 I2C_DR 的参数按源时钟计算；目标侧按 i2c-core 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）；目标侧 i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜工具链/构建/烧录迁移**：源侧 arm-none-eabi-gcc --version；目标侧 gpiodetect；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,18 +54,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32F1：PB6 SCL / PB7 SDA（I2C1） | RK3568/RK3566/RK3588：i2cX_SDA/SCL 按 RK3568/RK3588 pinctrl 表与板级 DT | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-005 |
-| 控制器实例/寄存器 | STM32F1：I2C_SR2 | RK3568/RK3566/RK3588：i2c-dev | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-005 |
-| API/驱动调用 | STM32F1：HAL_I2C_Mem_Read() | RK3568/RK3566/RK3588：ioctl(I2C_RDWR)/I2C_SMBUS | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-005 |
-| 中断/DMA/错误处理 | STM32F1：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | RK3568/RK3566/RK3588：i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突） | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-005 |
-| 工具链/测试/验证 | STM32F1：arm-none-eabi-gcc --version | RK3568/RK3566/RK3588：gpiodetect | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-005 |
+| 引脚/电平/上拉终端 | STM32F1：PB6 SCL / PB7 SDA（I2C1） | RK3568/RK3566/RK3588：i2cX_SDA/SCL 按 RK3568/RK3588 pinctrl 表与板级 DT | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32F1：I2C_SR2 | RK3568/RK3566/RK3588：i2c-dev | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| API/驱动调用 | STM32F1：HAL_I2C_Mem_Read | RK3568/RK3566/RK3588：ioctl(I2C_RDWR)/I2C_SMBUS | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32F1：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | RK3568/RK3566/RK3588：i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突） | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F1：arm-none-eabi-gcc --version | RK3568/RK3566/RK3588：gpiodetect | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-005
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: I2C 驱动分层与测试迁移 | 适用: STM32F1 ↔ RK3568/RK3566/RK3588 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f1xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -84,7 +82,7 @@ void r03_i2c_read(void) {
 ### RK3568/RK3566/RK3588 侧片段
 
 ```bash
-# R03-005 · RK3568/RK3566/RK3588 · I2C · STM32F1 ↔ RK3568/RK3566/RK3588
+#  · RK3568/RK3566/RK3588 · I2C · STM32F1 ↔ RK3568/RK3566/RK3588
 # 主题: I2C 驱动分层与测试迁移
 i2cdetect -l
 i2cdetect -y 1
@@ -93,12 +91,12 @@ i2cset -y 1 0x3c 0x00 0xAE
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R03-005'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-本篇面向 STM32F1 ↔ RK3568/RK3566/RK3588（STM32F1 ↔ RK3568/RK3566/RK3588）的「I2C 驱动分层与测试迁移」场景，先锁定焦点资源 RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） 与 RK3568/RK3566/RK3588：I2C OLED（Linux i2c-dev / i2cdetect），再用对照表规划引脚/电平/寄存器/命令。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F1 ↔ RK3568/RK3566/RK3588（STM32F1 ↔ RK3568/RK3566/RK3588）的「I2C 驱动分层与测试迁移」场景，先锁定焦点资源 RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） 与 RK3568/RK3566/RK3588：I2C OLED（Linux i2c-dev / i2cdetect），再用对照表规划引脚/电平/寄存器/命令。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -112,58 +110,58 @@ echo 'verify R03-005'
 
 - 步骤 1（引脚与电气）：复核 STM32F1 与 RK3568/RK3566/RK3588 的 I2C 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 I2C_SR2 改写为目标侧 i2c-dev，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_I2C_Mem_Read() 改写为目标侧 ioctl(I2C_RDWR)/I2C_SMBUS，按目标平台重写中断/DMA/过滤器与 i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_I2C_Mem_Read 改写为目标侧 ioctl(I2C_RDWR)/I2C_SMBUS，按目标平台重写中断/DMA/过滤器与 i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突） 的错误恢复。
 - 步骤 4（工具链与实测）：按 gpiodetect 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（STM32F1 ↔ RK3568/RK3566/RK3588）：围绕「I2C 驱动分层与测试迁移」在 RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `STM32F1：I2C_SR2` 的读回值。
-- 任务 B：以 RK3568/RK3566/RK3588：I2C OLED（Linux i2c-dev / i2cdetect） 作交叉查验，对照 `STM32F1：I2C_DR` 与 `RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准）` 查验波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 RK3568/RK3566/RK3588：I2C OLED（Linux i2c-dev / i2cdetect） 作交叉查验，对照 `STM32F1：I2C_DR` 与 `RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RK3568/RK3566/RK3588：i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F1 ↔ RK3568/RK3566/RK3588｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ RK3568/RK3566/RK3588｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32F1 ↔ RK3568/RK3566/RK3588 | STM32F1 ↔ RK3568/RK3566/RK3588
+#  复核命令单 | STM32F1 ↔ RK3568/RK3566/RK3588 | STM32F1 ↔ RK3568/RK3566/RK3588
 # 主题: I2C 驱动分层与测试迁移 | 总线: I2C | 焦点: RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准）
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 gpiodetect
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F1：PB10 SCL / PB11 SDA（I2C2）；STM32F1：I2C OLED（PB6 SCL / PB7 SDA） | RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） / RK3568/RK3566/RK3588：I2C OLED（Linux i2c-dev / i2cdetect） 复用与电平核对 | R03-005-P047 |
-| 寄存器与标志 | STM32F1：I2C_CCR / RK3568/RK3566/RK3588：i2c-dev | 示例地址 0x45；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-005-R509 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T295 |
-| 错误注入与恢复 | RK3568/RK3566/RK3588：Remote I/O error/NACK（从机地址错/上拉缺失/未供电） | 轮询超时 34 ms；清标志后重试并记录波形 | R03-005-E215 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32F1 ↔ RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | R03-005-C108 |
+| 本页引脚组合 | STM32F1：PB10 SCL / PB11 SDA（I2C2）；STM32F1：I2C OLED（PB6 SCL / PB7 SDA） | RK3568/RK3566/RK3588：常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） / RK3568/RK3566/RK3588：I2C OLED（Linux i2c-dev / i2cdetect） 复用与电平核对 | |
+| 寄存器与标志 | STM32F1：I2C_CCR / RK3568/RK3566/RK3588：i2c-dev | 示例地址 0x45；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RK3568/RK3566/RK3588：Remote I/O error/NACK（从机地址错/上拉缺失/未供电） | 轮询超时 34 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32F1 ↔ RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：STM32F1：PB10 SCL / PB11 SDA（I2C2） → STM32F1：I2C_CCR → RK3568/RK3566/RK3588：Remote I/O error/NACK（从机地址错/上拉缺失/未供电） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-005-cross-api-i2c-2319；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x29 0x13 0x92 0xD8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V404 |
-| V2 | `[S] 0x2E 0x48 0xA8 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V197 |
-| V3 | `[S] 0x18 0x4E 0x23 0xB5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V802 |
-| V4 | `[S] 0x48 0xAE 0xF7 0x31 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V382 |
-| V5 | `[S] 0x67 0xD6 0x47 0xB0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V365 |
-| V6 | `[S] 0x3F 0x6C 0x25 0xD1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V213 |
-| V7 | `[S] 0x12 0xFC 0x98 0x79 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V221 |
-| V8 | `[S] 0x22 0x95 0x32 0xE2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V708 |
+| V1 | `[S] 0x29 0x13 0x92 0xD8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x2E 0x48 0xA8 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x18 0x4E 0x23 0xB5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x48 0xAE 0xF7 0x31 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x67 0xD6 0x47 0xB0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3F 0x6C 0x25 0xD1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x12 0xFC 0x98 0x79 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x22 0x95 0x32 0xE2 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x45; SPEED=200000; BITRATE=375k; SAMPLE=78; TIMEOUT_MS=34
-echo 'R03-005 i2c cross-api 866469'
+echo ' i2c cross-api 866469'
 ```
 
 ## 来源与口径
@@ -182,5 +180,9 @@ echo 'R03-005 i2c cross-api 866469'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-cross-api-porting-006.md)
-- [上一轮同类速查表 R02](./r02-cross-api-porting-005.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-porting-006.md)
+- [上一轮同类速查表](./r02-cross-api-porting-005.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32F1 ↔ 树莓派 3/4/5/Zero 移植/验证速查表：从 S](./r03-cross-api-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜STM32F1 ↔ 全志 H3/H6/A64/D1 移植/验证速查表：从](./r03-cross-api-porting-006.md)

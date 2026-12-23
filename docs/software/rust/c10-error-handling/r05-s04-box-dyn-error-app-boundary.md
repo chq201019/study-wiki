@@ -1,19 +1,15 @@
 ---
-title: "C10 错误处理 r05-s04：Box dyn Error 边界与应用错误"
-description: "C10 错误处理 r05-s04：Box dyn Error 边界与应用错误：Box dyn Error 边界与应用错误（R05 第 2 层，智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C10 错误处理 Box dyn Error 边界与应用错误"
+description: "C10 错误处理 r05-s04：Box dyn Error 边界与应用错误：Box dyn Error 边界与应用错误（智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r05"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r05"
   - "chapter/c10"
   - "main-section"
   - "topic/error"
   - "topic/result"
   - "topic/smart-pointer"
 category: "Rust 教程"
-round: "R05"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -27,7 +23,7 @@ sources:
   - "Rust 1.85.0 标准库文档：std::sync、std::cell、std::error、std::net（doc.rust-lang.org/1.85.0/std/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C10 错误处理 r05-s04：Box dyn Error 边界与应用错误
+# C10 错误处理 Box dyn Error 边界与应用错误
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C10 错误处理｜类型：主章节｜节号：r05-s04｜主题：Box dyn Error 边界与应用错误
 
@@ -43,33 +39,33 @@ verified_at: "2026-12-16"
 
 ## 规则说明
 
-「Box dyn Error 边界与应用错误」聚焦于错误处理 的「Box dyn Error 边界与应用错误」相关规则，复盘「Box dyn Error 边界与应用错误」时，本节不罗列所有 API，而是把常用写法与边界讲透。「Box dyn Error 边界与应用错误」涉及错误处理 的「Box dyn Error 边界与应用错误」相关规则的常见决策点，就「Box dyn Error 边界与应用错误」而言，理解它有助于写出更稳定的 Rust 代码。「Box dyn Error 边界与应用错误」的验证应留一条失败用例，回到「Box dyn Error 边界与应用错误」，否则无法证明错误处理逻辑真的在起作用。针对「Box dyn Error 边界与应用错误」的每一条要点都配一个可观察输出或诊断信号，整理「Box dyn Error 边界与应用错误」笔记时，避免只记抽象口号。「Box dyn Error 边界与应用错误」的实验结论要标明是主机模型还是目标板实测，定位「Box dyn Error 边界与应用错误」诊断时，涉及外设时序时两者不能互相替代。
+「Box dyn Error 边界与应用错误」聚焦于错误处理的「Box dyn Error 边界与应用错误」相关规则，复盘「Box dyn Error 边界与应用错误」时，本节不罗列所有 API，而是把常用写法与边界讲透。「Box dyn Error 边界与应用错误」涉及错误处理的「Box dyn Error 边界与应用错误」相关规则的常见决策点，就「Box dyn Error 边界与应用错误」而言，理解它有助于写出更稳定的 Rust 代码。「Box dyn Error 边界与应用错误」的验证应留一条失败用例，回到「Box dyn Error 边界与应用错误」，否则无法证明错误处理逻辑真的在起作用。针对「Box dyn Error 边界与应用错误」的每一条要点都配一个可观察输出或诊断信号，整理「Box dyn Error 边界与应用错误」笔记时，避免只记抽象口号。「Box dyn Error 边界与应用错误」的实验结论要标明是主机模型还是目标板实测，定位「Box dyn Error 边界与应用错误」诊断时，涉及外设时序时两者不能互相替代。
 
-#### 机制概览：Box dyn Error 边界与应用错误 的类型与错误模型
+#### 机制概览：Box dyn Error 边界与应用错误的类型与错误模型
 
-### 要点 1：Box dyn Error 边界与应用错误 的控制流
+### 要点 1：Box dyn Error 边界与应用错误的控制流
 
-用一个小实验观察「Box dyn Error 边界与应用错误」在「Box dyn Error 边界与应用错误 的控制流」下的行为，定位「Box dyn Error 边界与应用错误」诊断时，再把结论补充到笔记。核对「Box dyn Error 边界与应用错误」时请记住，讲清「Box dyn Error 边界与应用错误」时，CAN 控制器具有错误主动、被动与总线关闭状态，驱动错误类型应能表达错误帧与状态迁移。「Box dyn Error 边界与应用错误」的结论应能在另一台安装相同工具链的机器复现，验证「Box dyn Error 边界与应用错误」输出时，命令与版本都要写进笔记。把「Box dyn Error 边界与应用错误」与本章下一节的概念连接起来，讨论「Box dyn Error 边界与应用错误」时，可形成完整知识路径。
+用一个小实验观察「Box dyn Error 边界与应用错误」在「Box dyn Error 边界与应用错误的控制流」下的行为，定位「Box dyn Error 边界与应用错误」诊断时，再把结论补充到笔记。核对「Box dyn Error 边界与应用错误」时请记住，讲清「Box dyn Error 边界与应用错误」时，CAN 控制器具有错误主动、被动与总线关闭状态，驱动错误类型应能表达错误帧与状态迁移。「Box dyn Error 边界与应用错误」的结论应能在另一台安装相同工具链的机器复现，验证「Box dyn Error 边界与应用错误」输出时，命令与版本都要写进笔记。把「Box dyn Error 边界与应用错误」与本章下一节的概念连接起来，讨论「Box dyn Error 边界与应用错误」时，可形成完整知识路径。
 
-### 要点 2：Box dyn Error 边界与应用错误 的最小示例
+### 要点 2：Box dyn Error 边界与应用错误的最小示例
 
-把「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误 的最小示例」交给静态检查与运行时断言，复盘「Box dyn Error 边界与应用错误」时，两道防线缺一不可。调试「Box dyn Error 边界与应用错误」时可用这条事实判断输出是否合理，讲清「Box dyn Error 边界与应用错误」时，实现 std::error::Error 时正确返回 source 链能让调用方逐层打印根因，而不是丢失底层原因。把「Box dyn Error 边界与应用错误」的代码模式整理成可搜索片段，讲清「Box dyn Error 边界与应用错误」时，团队遇到同类问题可直接复用。「Box dyn Error 边界与应用错误」的讲解重点是规则与边界，结合「Box dyn Error 边界与应用错误」，不要在生产代码中直接复制演示用常量。
+把「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误的最小示例」交给静态检查与运行时断言，复盘「Box dyn Error 边界与应用错误」时，两道防线缺一不可。调试「Box dyn Error 边界与应用错误」时可用这条事实判断输出是否合理，讲清「Box dyn Error 边界与应用错误」时，实现 std::error::Error 时正确返回 source 链能让调用方逐层打印根因，而不是丢失底层原因。把「Box dyn Error 边界与应用错误」的代码模式整理成可搜索片段，讲清「Box dyn Error 边界与应用错误」时，团队遇到同类问题可直接复用。「Box dyn Error 边界与应用错误」的讲解重点是规则与边界，结合「Box dyn Error 边界与应用错误」，不要在生产代码中直接复制演示用常量。
 
-### 要点 3：Box dyn Error 边界与应用错误 与类型系统
+### 要点 3：Box dyn Error 边界与应用错误与类型系统
 
-面对「Box dyn Error 边界与应用错误 与类型系统」，观察「Box dyn Error 边界与应用错误」的行为，不要只背「Box dyn Error 边界与应用错误」的结论，要追问规则设计与编译器提示。与「Box dyn Error 边界与应用错误」相关的一条基础事实是，对照「Box dyn Error 边界与应用错误」要点时，panic感叹号 在默认 panic=unwind 下展开栈，在 panic=abort 或 no_std 下通常直接陷入陷阱或复位。在「Box dyn Error 边界与应用错误」的实验中记录失败输入与修复 diff，理解「Box dyn Error 边界与应用错误」后，比只保留最终代码更有复习价值。把「Box dyn Error 边界与应用错误」的边界用例写成表格，按「Box dyn Error 边界与应用错误」的规则，输入、期望输出与错误分支会一目了然。
+面对「Box dyn Error 边界与应用错误与类型系统」，观察「Box dyn Error 边界与应用错误」的行为，不要只背「Box dyn Error 边界与应用错误」的结论，要追问规则设计与编译器提示。与「Box dyn Error 边界与应用错误」相关的一条基础事实是，对照「Box dyn Error 边界与应用错误」要点时，panic感叹号在默认 panic=unwind 下展开栈，在 panic=abort 或 no_std 下通常直接陷入陷阱或复位。在「Box dyn Error 边界与应用错误」的实验中记录失败输入与修复 diff，理解「Box dyn Error 边界与应用错误」后，比只保留最终代码更有复习价值。把「Box dyn Error 边界与应用错误」的边界用例写成表格，按「Box dyn Error 边界与应用错误」的规则，输入、期望输出与错误分支会一目了然。
 
-### 要点 4：Box dyn Error 边界与应用错误 的抽象层次
+### 要点 4：Box dyn Error 边界与应用错误的抽象层次
 
-在「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误 的抽象层次」里，分析「Box dyn Error 边界与应用错误」数据流时，最易出错的是把编译期保证与运行期检查混为一谈。只要涉及「Box dyn Error 边界与应用错误」，理解「Box dyn Error 边界与应用错误」后，就需要把这条规则放在心上：thiserror 的 #[error("...")] 与 #[from] 属性在编译期生成 Display 与 From 实现，适合库错误定义。把「Box dyn Error 边界与应用错误」的结论放回真实输入规模再检查一次，从「Box dyn Error 边界与应用错误」出发，避免只在小样例上成立。完成「Box dyn Error 边界与应用错误」后把仍不确定的假设列成清单，评审「Box dyn Error 边界与应用错误」改动时，下一节或目标板实验中逐项验证。
+在「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误的抽象层次」里，分析「Box dyn Error 边界与应用错误」数据流时，最易出错的是把编译期保证与运行期检查混为一谈。只要涉及「Box dyn Error 边界与应用错误」，理解「Box dyn Error 边界与应用错误」后，就需要把这条规则放在心上：thiserror 的 #[error("...")] 与 #[from] 属性在编译期生成 Display 与 From 实现，适合库错误定义。把「Box dyn Error 边界与应用错误」的结论放回真实输入规模再检查一次，从「Box dyn Error 边界与应用错误」出发，避免只在小样例上成立。完成「Box dyn Error 边界与应用错误」后把仍不确定的假设列成清单，评审「Box dyn Error 边界与应用错误」改动时，下一节或目标板实验中逐项验证。
 
-### 要点 5：Box dyn Error 边界与应用错误 的约束传递
+### 要点 5：Box dyn Error 边界与应用错误的约束传递
 
-针对「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误 的约束传递」，评审「Box dyn Error 边界与应用错误」改动时，准备一个正确样例与一个反例，对照编译器反馈即可。在「Box dyn Error 边界与应用错误」的实验记录里，记录「Box dyn Error 边界与应用错误」结论时，应把这条依据写清楚：Box&lt;dyn Error> 依赖 'static 与 Debug 约束，可把不同错误统一装箱，但在库公开 API 中通常保留具体错误枚举。把「Box dyn Error 边界与应用错误」与错误处理 的「Box dyn Error 边界与应用错误」相关规则中的相邻知识点对照，提示「Box dyn Error 边界与应用错误」的实现，可更清楚看到适用场景与替代方案。在「Box dyn Error 边界与应用错误」的验收步骤中保留一条失败用例，回到「Box dyn Error 边界与应用错误」，能证明校验逻辑确实在起作用。
+针对「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误的约束传递」，评审「Box dyn Error 边界与应用错误」改动时，准备一个正确样例与一个反例，对照编译器反馈即可。在「Box dyn Error 边界与应用错误」的实验记录里，记录「Box dyn Error 边界与应用错误」结论时，应把这条依据写清楚：Box&lt;dyn Error> 依赖 'static 与 Debug 约束，可把不同错误统一装箱，但在库公开 API 中通常保留具体错误枚举。把「Box dyn Error 边界与应用错误」与错误处理的「Box dyn Error 边界与应用错误」相关规则中的相邻知识点对照，提示「Box dyn Error 边界与应用错误」的实现，可更清楚看到适用场景与替代方案。在「Box dyn Error 边界与应用错误」的验收步骤中保留一条失败用例，回到「Box dyn Error 边界与应用错误」，能证明校验逻辑确实在起作用。
 
-### 要点 6：Box dyn Error 边界与应用错误 的工程落点
+### 要点 6：Box dyn Error 边界与应用错误的工程落点
 
-「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误 的工程落点」常出现在真实固件或工具代码里，评估「Box dyn Error 边界与应用错误」边界时，值得反复练习。「Box dyn Error 边界与应用错误」的正确行为依赖这条事实，评审「Box dyn Error 边界与应用错误」改动时，From&lt;io::Error> 转换时应保留 ErrorKind 或 error source，把可重试的 WouldBlock、TimedOut 与不可恢复错误区分开。围绕「Box dyn Error 边界与应用错误」做性能评估前，结合「Box dyn Error 边界与应用错误」，先固定编译器配置与输入规模，避免把噪声当成收益。「Box dyn Error 边界与应用错误」的示例输出可作为回归基线，分析「Box dyn Error 边界与应用错误」数据流时，任何改动后先跑同一命令再比较差异。
+「Box dyn Error 边界与应用错误」的「Box dyn Error 边界与应用错误的工程落点」常出现在真实固件或工具代码里，评估「Box dyn Error 边界与应用错误」边界时，值得反复练习。「Box dyn Error 边界与应用错误」的正确行为依赖这条事实，评审「Box dyn Error 边界与应用错误」改动时，From&lt;io::Error> 转换时应保留 ErrorKind 或 error source，把可重试的 WouldBlock、TimedOut 与不可恢复错误区分开。围绕「Box dyn Error 边界与应用错误」做性能评估前，结合「Box dyn Error 边界与应用错误」，先固定编译器配置与输入规模，避免把噪声当成收益。「Box dyn Error 边界与应用错误」的示例输出可作为回归基线，分析「Box dyn Error 边界与应用错误」数据流时，任何改动后先跑同一命令再比较差异。
 
 ### 本节关键事实核对（Box dyn Error 边界与应用错误）
 
@@ -80,7 +76,7 @@ verified_at: "2026-12-16"
 
 ## 验证示例
 
-#### 代码 1：Box dyn Error 边界与应用错误 的主机程序验证
+#### 代码 1：Box dyn Error 边界与应用错误的主机程序验证
 
 ```rust
 // 主题：Box dyn Error 边界与应用错误（r05-044 示例 · edition 2024 · rustc 1.85）
@@ -102,7 +98,7 @@ fn main() {
 
 这段代码围绕「Box dyn Error 边界与应用错误」给出可直接保存到临时文件编译的完整入口，无第三方依赖。核对「Box dyn Error 边界与应用错误」程序输出：`tag=r05-044 parent=r05-044-root strong_root=1`。
 
-#### 实作 2：Box dyn Error 边界与应用错误 的主机程序记录
+#### 实作 2：Box dyn Error 边界与应用错误的主机程序记录
 
 ```rust
 // 主题：Box dyn Error 边界与应用错误（r05-044 示例 · edition 2024 · rustc 1.85）
@@ -134,7 +130,7 @@ fn main() {
 
 示例 2 把「Box dyn Error 边界与应用错误」拆成初始化、核心操作与结果输出三段，便于逐段验证假设。在「Box dyn Error 边界与应用错误」示例中应打印：`tag=r05-044 d=8 l=r05-044-12`。
 
-#### 实作 3：Box dyn Error 边界与应用错误 的命令核验记录
+#### 实作 3：Box dyn Error 边界与应用错误的命令核验记录
 
 ```bash
 # 核验命令（r05-044 · Box dyn Error 边界与应用错误 · edition 2024 / rustc 1.85）
@@ -148,13 +144,13 @@ cargo test --all-targets
 
 ## 错误与边界
 
-1. 在处理「Box dyn Error 边界与应用错误」时，请特别警惕：在驱动热路径随意使用 unwrap 或 expect，遇到一次 NACK 就让整个固件 panic 复位 修改后重跑同一组命令确认现象消失。
+1. 在处理「Box dyn Error 边界与应用错误」时，请特别警惕：在驱动热路径随意使用 unwrap 或 expect，遇到一次 NACK 就让整个固件 panic 复位修改后重跑同一组命令确认现象消失。
 
-2. 把「Box dyn Error 边界与应用错误」的失败案例整理进笔记时，请重点记录：自定义错误类型实现了 Display 却没有实现 Error 的 source，错误链打印在中间断掉 这比只抄结论更有复习价值。
+2. 把「Box dyn Error 边界与应用错误」的失败案例整理进笔记时，请重点记录：自定义错误类型实现了 Display 却没有实现 Error 的 source，错误链打印在中间断掉这比只抄结论更有复习价值。
 
 3. 如果「Box dyn Error 边界与应用错误」的实验结果异常，先检查是否踩中：在 Drop 或 panic 处理路径中再次 panic，导致进程直接 abort 记录完整报错再决定修复方式。
 
-4. 「Box dyn Error 边界与应用错误」的示例一旦改动输入，就要检查是否触发：用 unwrap 处理网络、IO 与配置输入这类可失败操作，导致单次异常直接终止服务且丢失上下文 别只验证原有成功路径。
+4. 「Box dyn Error 边界与应用错误」的示例一旦改动输入，就要检查是否触发：用 unwrap 处理网络、IO 与配置输入这类可失败操作，导致单次异常直接终止服务且丢失上下文别只验证原有成功路径。
 
 围绕「Box dyn Error 边界与应用错误」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -180,13 +176,13 @@ cargo test --all-targets
 
 参考答案：「Box dyn Error 边界与应用错误」在主机上验证逻辑与类型，嵌入式目标还要核对时钟、引脚、内存布局与探针输出，不能互相替代。记录「Box dyn Error 边界与应用错误」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：Box dyn Error 边界与应用错误 的代码审查
+### 练习 4（代码阅读与找错）：Box dyn Error 边界与应用错误的代码审查
 
 找错题：为「Box dyn Error 边界与应用错误」写一个触发临时值提前释放的变体，记录错误码并改成先绑定变量的写法。
 
 参考答案：为「Box dyn Error 边界与应用错误」设计数据结构时先确定所有权与生命周期，再选择借用、智能指针或内部可变性方案。
 
-### 练习 5（编程与调试）：Box dyn Error 边界与应用错误 的落地任务
+### 练习 5（编程与调试）：Box dyn Error 边界与应用错误的落地任务
 
 协议任务：用「Box dyn Error 边界与应用错误」解析一段固定字节序列，覆盖正常帧、截断帧与校验失败帧，输出结构化结果并断言错误分支。
 
@@ -207,7 +203,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 下一步：Box dyn Error 边界与应用错误 与相邻主题
+#### 下一步：Box dyn Error 边界与应用错误与相邻主题
 
 想把「Box dyn Error 边界与应用错误」学得更扎实，可以继续追问它在更大项目中的边界、性能与错误处理方式。把「Box dyn Error 边界与应用错误」的结论与下一节主题联系起来，能够形成更完整的知识网络。
 
@@ -218,3 +214,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：围绕「Box dyn Error 边界与应用错误」，本节参考页首 sources 所列的官方文档与标准库说明（核验日期 2026-12-16）。「Box dyn Error 边界与应用错误」的命令以 rustc 1.85 与 edition 2024 为准，涉及「Box dyn Error 边界与应用错误」目标板寄存器、引脚或时钟时，请另核对「Box dyn Error 边界与应用错误」对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C10 错误处理 From 错误自动转换与实现约定](./r05-s03-from-error-auto-conversion.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C10 错误处理 std::error::Error trait 实现](./r05-s05-std-error-trait-impl.md)

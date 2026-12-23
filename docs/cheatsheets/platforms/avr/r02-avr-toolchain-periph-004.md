@@ -1,18 +1,16 @@
 ---
-title: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：WDTCSR 看门狗寄存器（USBasp / Arduino as ISP · R02-004）"
-description: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：WDTCSR 看门狗寄存器；适用 USBasp / Arduino as ISP 与 avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：WDTCSR 看门狗寄存器（USBasp / Arduino as ISP）"
+description: "AVR 工具链/熔丝/ISP 外设/寄存器速查表：WDTCSR 看门狗寄存器；适用 USBasp / Arduino as ISP 与 avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/avr-toolchain"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "avr-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / USBasp / Arduino as ISP / avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x"
@@ -23,9 +21,9 @@ sources:
   - "Arduino CLI 1.2.x / PlatformIO 6.x Documentation（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 外设/寄存器速查表：WDTCSR 看门狗寄存器（USBasp / Arduino as ISP · R02-004）
+# AVR 工具链/熔丝/ISP 外设/寄存器速查表：WDTCSR 看门狗寄存器（USBasp / Arduino as ISP）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表：USBasp / Arduino as ISP）｜ **SDK/工具链**：avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表：USBasp / Arduino as ISP）｜ **SDK/工具链**：avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（WDTCSR 看门狗寄存器）**：WDT_vect 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **WDTCSR 看门狗寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 AVR 工具链/熔丝/ISP；avr-gcc: error: device 'atmega328p' not supported（-mmcu 拼写/型号错误） 是「WDTCSR 看门狗寄存器」高发故障；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **WDTCSR 看门狗寄存器 / 调试观测与读回**：运用 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h、avrdude -c usbasp -p m328p -U flash:r:backup.hex:i 或调试器读回 lock bits 与外设状态寄存器；结合 ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性复核 · WDTCSR 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6） 等目标寄存器逐项测试。
+11. **迁移与兼容性复核 · WDTCSR 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6） 等目标寄存器逐项测试。
 12. **来源与边界说明（WDTCSR 看门狗寄存器）**：核验日期 2026-12-16；基于 GNU avr-gcc 14.2 Manual（AVR Options / mmcu / F_CPU） 与 avrdude 8.1 Documentation（Programmer/ISP/UPDI/fuse 读写）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · AVR 工具链/熔丝/ISP · USBasp / Arduino as ISP · R02-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · AVR 工具链/熔丝/ISP · USBasp / Arduino as ISP · 
  * 主题: WDTCSR 看门狗寄存器 | 焦点: lock bits */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,7 +78,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本页面向 AVR 工具链/熔丝/ISP（USBasp / Arduino as ISP）的「WDTCSR 看门狗寄存器」场景，先锁定焦点资源 lock bits 与 SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 AVR 工具链/熔丝/ISP（USBasp / Arduino as ISP）的「WDTCSR 看门狗寄存器」场景，先锁定焦点资源 lock bits 与 SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「WDTCSR 看门狗寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（USBasp / Arduino as ISP）：围绕「WDTCSR 看门狗寄存器」在 lock bits 上搭建最小复验，记录 `avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i` 的输出，并查验 `UPDI 引脚（单线，按型号引脚表）` 的读回值。
-- 任务 B：以 SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6） 作交叉复核，对照 `TCCR0A/TCCR0B` 与 `TWI_vect` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6） 作交叉复核，对照 `TCCR0A/TCCR0B` 与 `TWI_vect` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「avrdude: expected signature for ATmega328P is 1E 95 0F（型号选错/芯片损坏）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 USBasp / Arduino as ISP｜SDK avr-gcc 14.2｜文档 GNU avr-gcc 14.2 Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 USBasp / Arduino as ISP｜SDK avr-gcc 14.2｜文档 GNU avr-gcc 14.2 Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | AVR 工具链/熔丝/ISP | USBasp / Arduino as ISP
+#  复核命令单 | AVR 工具链/熔丝/ISP | USBasp / Arduino as ISP
 # 主题: WDTCSR 看门狗寄存器 | 焦点: lock bits
 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 arduino-cli compile --fqbn arduino:avr:uno
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-avr-toolchain-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-avr-toolchain-periph-005.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 外设/寄存器速查表：低功耗模式与唤醒寄存器（PlatformIO](./r02-avr-toolchain-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 外设/寄存器速查表：外设时钟使能与复位（Atmel-ICE / U](./r02-avr-toolchain-periph-005.md)

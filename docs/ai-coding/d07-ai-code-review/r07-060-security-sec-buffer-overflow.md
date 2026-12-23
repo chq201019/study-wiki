@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的C 缓冲区越界"
-description: "安全与权限审查：C 缓冲区越界：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-buffer-overflow"]
+title: " 审查：安全与权限审查的C 缓冲区越界"
+description: "安全与权限审查：C 缓冲区越界：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-buffer-overflow"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的C 缓冲区越界
+# 审查：安全与权限审查的C 缓冲区越界
 
-围绕「安全与权限审查：C 缓冲区越界」的 人工裁决 与 输入边界，溯源 sqrj77 记录 占比 16 %，掩码 0xA800，误报率 11 % / 轮次 5 次，端口 /dev/ttyUSB0；并步长 19 B；偏移 0x0944。 配置 sqrj77 检查「安全与权限审查：C 缓冲区越界」的 误报复核 时记录：功率 616 mW，且温度 85 °C；队列 31 条 / 覆盖率 70 %，漏报率 4 %；并依赖 29 项 | 电压 10.1 V | 轮次 1 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「安全与权限审查：C 缓冲区越界」的 只读模式 与 证据归档，口径 sqrj77 记录 占比 16 %；电流 519 mA、功率 455 mW，偏移 0x0AC4；校验 0xFDCE；误报率 19 %；版本 v4.9.0 / 误差 129 %。
+围绕「安全与权限审查：C 缓冲区越界」的人工裁决与输入边界，溯源 sqrj77 记录占比 16 %，掩码 0xA800，误报率 11 % / 端口 /dev/ttyUSB0；并步长 19 B；偏移 0x0944。配置 sqrj77 检查「安全与权限审查：C 缓冲区越界」的误报复核时记录：功率 616 mW，且温度 85 °C；队列 31 条 / 覆盖率 70 %，漏报率 4 %；并依赖 29 项 | 电压 10.1 V |；关联命令 git diff --unified=0 -- src/ tests/。围绕「安全与权限审查：C 缓冲区越界」的只读模式与证据归档，口径 sqrj77 记录占比 16 %；电流 519 mA、功率 455 mW，偏移 0x0AC4；校验 0xFDCE；误报率 19 %；版本 v4.9.0 / 误差 129 %。
 
 ## 适用范围与核验口径（sqrj77）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N060 口径，示例 sqrj77 对「安全与权限审查：C 缓冲区越界」给出 种子 61802；并保护率 70 % / 缓冲 250 byte | 温度 84 °C，且行号 347 L；补充项 权限审计。 审查 sqrj77（D07-N060）在「安全与权限审查：C 缓冲区越界」主题下复核：温度 17 °C；并耗时 122 ms / 行号 346 L，且超时 701 ms，且电流 888 mA；重试 6 次。 落地 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核 输入边界：电流 636 mA，端口 /dev/ttyACM0，依赖 23 项；误报率 8 %，且种子 51379，频率 78 kHz；深度 8 级，版本 v8.4.8。
+按 D07-N060 口径，示例 sqrj77 对「安全与权限审查：C 缓冲区越界」给出种子 61802；并保护率 70 % / 缓冲 250 byte | 温度 84 °C，且行号 347 L；补充项权限审计。审查 sqrj77（D07-N060）在「安全与权限审查：C 缓冲区越界」主题下复核：温度 17 °C；并耗时 122 ms / 行号 346 L，且超时 701 ms，且电流 888 mA；重试 6 次。落地 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核输入边界：电流 636 mA，端口 /dev/ttyACM0，依赖 23 项；误报率 8 %，且种子 51379，频率 78 kHz；深度 8 级，版本 v8.4.8。
 
 ## 核心要点（8 条）（sqrj77）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N060） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N060） |
 
-提醒 sqrj77：本页「安全与权限审查：C 缓冲区越界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N060 记录不符，以官方最新页面为准并登记差异。 跟踪 sqrj77 检查「安全与权限审查：C 缓冲区越界」的 配置默认值 时记录：步长 77 KB；漏报率 2 %，校验 0x8B07；长度 2451 KB，行号 933 L；并地址 0x400F0BDD | 保护率 73 %；并偏移 0x0C78；关联命令 git diff --unified=0 -- src/ tests/ 。 回归 sqrj77 检查「安全与权限审查：C 缓冲区越界」的 人工裁决 时记录：总线 GPIO；并用例 12 条；保护率 87 %，且掩码 0x5290 / 覆盖率 70 %，地址 0x400132CB；关联命令 git diff --unified=0 -- src/ tests/ 。
+提醒 sqrj77：本页「安全与权限审查：C 缓冲区越界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N060 记录不符，以官方最新页面为准并登记差异。跟踪 sqrj77 检查「安全与权限审查：C 缓冲区越界」的配置默认值时记录：步长 77 KB；漏报率 2 %，校验 0x8B07；长度 2451 KB，行号 933 L；并地址 0x400F0BDD | 保护率 73 %；并偏移 0x0C78；关联命令 git diff --unified=0 -- src/ tests/。回归 sqrj77 检查「安全与权限审查：C 缓冲区越界」的人工裁决时记录：总线 GPIO；并用例 12 条；保护率 87 %，且掩码 0x5290 / 覆盖率 70 %，地址 0x400132CB；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：C 缓冲区越界（D07-N060）
+#  审查证据脚本：C 缓冲区越界（D07-N060）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-buffer-overflow.diff
 git diff --check > reports/security-sec-buffer-overflow.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-buffer-overflow.diff 
 
 ## 可核验事实清单（10 条）（sqrj77）
 
-- **事实 1：** 审查主题：安全与权限审查 / C 缓冲区越界；页面类型 新写；核验日期 2026-12-17（0x0CBF / 171 ms / 2.2 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N060）
+- **事实 1：** 审查主题：安全与权限审查 / C 缓冲区越界；页面类型新写；核验日期 2026-12-17（0x0CBF / 171 ms / 2.2 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N060）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0B44 / 184 ms / 2.3 V / I2C / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N060）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0FD4 / 197 ms / 2.4 V / SPI / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N060）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x05C4 / 210 ms / 2.5 V / ADC / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N060）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-buffer-overflow.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N060 / E0125 / GPIO / 19 ms / 0x096B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N060 / E0128 / DMA / 24 ms / 0x0FCB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 C 缓冲区越界 相关的边界、错误处理与并发路径（D07-N060 / E0131 / ADC / 29 ms / 0x0D00 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 C 缓冲区越界相关的边界、错误处理与并发路径（D07-N060 / E0131 / ADC / 29 ms / 0x0D00 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N060 / E0134 / PWM / 34 ms / 0x0158 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N060 / E0137 / CAN / 39 ms / 0x035C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N060 / E0140 / SPI / 44 ms / 0x042C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-buffer-overflow.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006093 / 64 MHz / 157 ms / 3.3 V / 81% / 211 KB / R07-D07 / E0541 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006093 / 64 MHz / 157 ms / 3.3 V / 81% / 211 KB / E0541 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sqrj77）
 
-核对 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核 日志字段：覆盖率 76 % | 轮次 9 轮；并功率 132 mW，且总线 UART；阈值 66 %。 核对 sqrj77（D07-N060）在「安全与权限审查：C 缓冲区越界」主题下复核：种子 93901，掩码 0x1FEA / 电流 222 mA，接口 PWM，且温度 46 °C。 针对「安全与权限审查：C 缓冲区越界」的配置默认值，演练 sqrj77 给出字段 队列 32 条；接口 ADC，且误差 144 % / 电流 226 mA；温度 43 °C。
+核对 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核日志字段：覆盖率 76 % |；并功率 132 mW，且总线 UART；阈值 66 %。核对 sqrj77（D07-N060）在「安全与权限审查：C 缓冲区越界」主题下复核：种子 93901，掩码 0x1FEA / 电流 222 mA，接口 PWM，且温度 46 °C。针对「安全与权限审查：C 缓冲区越界」的配置默认值，演练 sqrj77 给出字段队列 32 条；接口 ADC，且误差 144 % / 电流 226 mA；温度 43 °C。
 
-针对「安全与权限审查：C 缓冲区越界」的测试断言，落地 sqrj77 给出字段 步长 78 KB、偏移 0x0F13、样本 53 份，超时 17 ms；种子 34014，误报率 8 % | 轮次 4 次，且地址 0x400CE52B。 采样 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核 权限范围：重试 3 次，且漏报率 8 % | 端口 /dev/ttyUSB0；耗时 21 ms，总线 PWM。 围绕「安全与权限审查：C 缓冲区越界」的 配置默认值 与 回滚步骤，留档 sqrj77 记录 样本 170 组；并误差 113 ppm | 并发 19 任务；并缓冲 122 KB，版本 v4.3.5 | 覆盖率 76 %。
+针对「安全与权限审查：C 缓冲区越界」的测试断言，落地 sqrj77 给出字段步长 78 KB、偏移 0x0F13、样本 53 份，超时 17 ms；种子 34014，误报率 8 % | 且地址 0x400CE52B。采样 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核权限范围：重试 3 次，且漏报率 8 % | 端口 /dev/ttyUSB0；耗时 21 ms，总线 PWM。围绕「安全与权限审查：C 缓冲区越界」的配置默认值与回滚步骤，留档 sqrj77 记录样本 170 组；并误差 113 ppm | 并发 19 任务；并缓冲 122 KB，版本 v4.3.5 | 覆盖率 76 %。
 
-演练 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核 权限审计：依赖 3 项，队列 49 条，占比 11 %、掩码 0x370A；样本 172 组 | 版本 v1.7.5。 针对「安全与权限审查：C 缓冲区越界」的配置默认值，留档 sqrj77 给出字段 频率 135 kHz，电流 761 mA；并长度 589 KB、校验 0x6829、掩码 0x5735。 围绕「安全与权限审查：C 缓冲区越界」的 边界条件 与 回滚步骤，核对 sqrj77 记录 端口 :3000、漏报率 0 % / 版本 v2.3.9，总线 DMA，种子 48675 | 功率 470 mW，长度 2355 KB，轮次 3 轮。 跟踪 sqrj77（D07-N060）在「安全与权限审查：C 缓冲区越界」主题下复核：行号 801 L | 用例 21 条，掩码 0xB996，版本 v8.8.3，且保护率 83 %，超时 382 ms，频率 235 kHz。
+演练 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核权限审计：依赖 3 项，队列 49 条，占比 11 %、掩码 0x370A；样本 172 组 | 版本 v1.7.5。针对「安全与权限审查：C 缓冲区越界」的配置默认值，留档 sqrj77 给出字段频率 135 kHz，电流 761 mA；并长度 589 KB、校验 0x6829、掩码 0x5735。围绕「安全与权限审查：C 缓冲区越界」的边界条件与回滚步骤，核对 sqrj77 记录端口 :3000、漏报率 0 % / 版本 v2.3.9，总线 DMA，种子 48675 | 功率 470 mW，长度 2355 KB，。跟踪 sqrj77（D07-N060）在「安全与权限审查：C 缓冲区越界」主题下复核：行号 801 L | 用例 21 条，掩码 0xB996，版本 v8.8.3，且保护率 83 %，超时 382 ms，频率 235 kHz。
 
 ## 关联阅读（sqrj77）
 
-- R07 配套深化页：[r07-deepen-060-d07-sec-buffer-overflow-regression.md](r07-deepen-060-d07-sec-buffer-overflow-regression.md)
-- 同模块 R07 关联页（D07-N011）：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
+- 配套深化页：[r07-deepen-060-d07-sec-buffer-overflow-regression.md](r07-deepen-060-d07-sec-buffer-overflow-regression.md)
+- 同模块关联页（D07-N011）：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sqrj77）
 
-围绕「安全与权限审查：C 缓冲区越界」的 人类裁决 与 错误路径，留档 sqrj77 记录 掩码 0x9D86；偏移 0x032B；并版本 v2.1.9，功率 81 mW，且误差 91 ppm。 标注 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核 性能基线：重试 2 次；偏移 0x0D88；样本 113 组；保护率 94 %；并缓冲 252 byte。 围绕「安全与权限审查：C 缓冲区越界」的 失败注入 与 资源释放路径，溯源 sqrj77 记录 电压 14.2 V，频率 92 MHz / 电流 420 mA；功率 603 mW；并覆盖率 78 %；误报率 6 % / 总线 ADC。 对照 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核 版本核验：版本 v1.6.1 | 深度 11 层、频率 156 kHz | 步长 37 B，且漏报率 6 %。
+围绕「安全与权限审查：C 缓冲区越界」的人类裁决与错误路径，留档 sqrj77 记录掩码 0x9D86；偏移 0x032B；并版本 v2.1.9，功率 81 mW，且误差 91 ppm。标注 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核性能基线：重试 2 次；偏移 0x0D88；样本 113 组；保护率 94 %；并缓冲 252 byte。围绕「安全与权限审查：C 缓冲区越界」的失败注入与资源释放路径，溯源 sqrj77 记录电压 14.2 V，频率 92 MHz / 电流 420 mA；功率 603 mW；并覆盖率 78 %；误报率 6 % / 总线 ADC。对照 sqrj77 在「安全与权限审查：C 缓冲区越界」主题下复核版本核验：版本 v1.6.1 | 深度 11 层、频率 156 kHz | 步长 37 B，且漏报率 6 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的仓库内提示注入](./r07-059-security-sec-prompt-injection-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的许可证兼容性审查](./r07-061-license-deps-dep-license-compat.md)

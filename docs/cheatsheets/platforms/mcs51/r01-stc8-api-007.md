@@ -1,15 +1,13 @@
 ---
-title: "STC8 API 对照速查表：定时器/计数器外部计数（STC8A8K64S4A12 · R01-007）"
-description: "STC8 API 对照速查表：定时器/计数器外部计数；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 API 对照速查表：定时器/计数器外部计数（STC8A8K64S4A12）"
+description: "STC8 API 对照速查表：定时器/计数器外部计数；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64S4A12 / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# STC8 API 对照速查表：定时器/计数器外部计数（STC8A8K64S4A12 · R01-007）
+# STC8 API 对照速查表：定时器/计数器外部计数（STC8A8K64S4A12）
 
-> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,8 +37,8 @@ sources:
 2. **UART 初始化/发送** — Keil C51 写法：Keil: SCON = 0x50; TMOD |= 0x20; TH1 = 0xFD; TR1 = 1; TI = 1; SBUF = ch; while(!TI); TI = 0;；SDCC 写法：SDCC: 相同；STC15/8 多串口 S2CON/SADDR/IE2/ES2 等；迁移边界：SMOD 波特率加倍位 PCON；11.0592MHz 常用；STC15/8 1T/多串口寄存器不同；中断方式收发；注意初始化顺序/时钟与错误返回。
 3. **外部中断配置**：Keil C51 → Keil: IT0=1; EX0=1; EA=1; void int0_isr(void) interrupt 0；SDCC → SDCC: IT0=1; EX0=1; EA=1; void int0_isr(void) __interrupt(0)；关键差异：INT0=P3.2 中断号 0，INT1=P3.3 中断号 2；下降沿 ITx=1/低电平 ITx=0；INT0/1 标志 IE0/IE1 自动清除；封装时保留统一错误码与超时。
 4. **定时器初始化**：Keil C51：`Keil: TMOD = 0x01; TH0 = 0xFC; TL0 = 0x18; TR0 = 1; ET0 = 1;`；SDCC：`SDCC: 相同 SFR 名（REG51.H）；STC: AUXR / T4T3M 等扩展`；差异/注意：12T 与 STC 1T 模式时钟不同；初值重算；中断需 EA=1；STC15/8 需查 AUXR 分频。
-5. **看门狗** — Keil C51 写法：Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR |= 0x10; // 喂狗；SDCC 写法：SDCC: 相同；经典 8051 无内置 WDT；迁移边界：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；注意初始化顺序/时钟与错误返回。
-6. **低功耗/空闲模式**：Keil C51 → Keil: PCON |= 0x01; // IDL 空闲；PCON |= 0x02; // PD 掉电；SDCC → SDCC: 相同；STC8 可能有 PCON2/额外控制；关键差异：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数；封装时保留统一错误码与超时。
+5. **看门狗** — Keil C51 写法：Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR |= 0x10; / 喂狗；SDCC 写法：SDCC: 相同；经典 8051 无内置 WDT；迁移边界：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；注意初始化顺序/时钟与错误返回。
+6. **低功耗/空闲模式**：Keil C51 → Keil: PCON |= 0x01; / IDL 空闲；PCON |= 0x02; / PD 掉电；SDCC → SDCC: 相同；STC8 可能有 PCON2/额外控制；关键差异：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数；封装时保留统一错误码与超时。
 7. **UART 接收中断**：Keil C51：`Keil: void uart_isr(void) interrupt 4 { if(RI){ RI=0; data=SBUF; } }`；SDCC：`SDCC: void uart_isr(void) __interrupt(4) { if(RI){ RI=0; data=SBUF; } }`；差异/注意：RI/TI 共用中断 4，需分别判断/清除；接收中断中处理/缓冲；波特率误差。
 8. **I2C 主机（软件模拟）** — Keil C51 写法：Keil: sbit SDA=P2^1; sbit SCL=P2^0; 延时+SDA/SCL 时序；SDCC 写法：SDCC: __sbit 定义；或 STC8 硬件 I2C（I2CCFG/I2CMSCR/...）；迁移边界：需上拉 4.7kΩ；软件 I2C 需准确延时/应答；STC8 硬件 I2C 寄存器复杂但省 CPU；注意初始化顺序/时钟与错误返回。
 9. **EEPROM/IAP 读写**：Keil C51 → Keil (STC8): IAP_DATA/ADDRH/L/CMD/TRIG/CONTR；触发 0x46→0xB9；SDCC → SDCC: 相同 SFR；查对应 STC 头文件；关键差异：IAP 操作期间关中断/清狗；扇区擦除/字节写；不同型号 EEPROM 大小/寄存器不同；掉电保护；封装时保留统一错误码与超时。
@@ -56,13 +54,13 @@ sources:
 | UART 初始化/发送 | Keil: SCON = 0x50; TMOD \|= 0x20; TH1 = 0xFD; TR1 = 1; TI = 1; SBUF = ch; while(!TI); TI = 0; | SDCC: 相同；STC15/8 多串口 S2CON/SADDR/IE2/ES2 等 | SMOD 波特率加倍位 PCON；11.0592MHz 常用；STC15/8 1T/多串口寄存器不同；中断方式收发 |
 | 外部中断配置 | Keil: IT0=1; EX0=1; EA=1; void int0_isr(void) interrupt 0 | SDCC: IT0=1; EX0=1; EA=1; void int0_isr(void) __interrupt(0) | INT0=P3.2 中断号 0，INT1=P3.3 中断号 2；下降沿 ITx=1/低电平 ITx=0；INT0/1 标志 IE0/IE1 自动清除 |
 | 定时器初始化 | Keil: TMOD = 0x01; TH0 = 0xFC; TL0 = 0x18; TR0 = 1; ET0 = 1; | SDCC: 相同 SFR 名（REG51.H）；STC: AUXR / T4T3M 等扩展 | 12T 与 STC 1T 模式时钟不同；初值重算；中断需 EA=1；STC15/8 需查 AUXR 分频 |
-| 看门狗 | Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR \|= 0x10; // 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
-| 低功耗/空闲模式 | Keil: PCON \|= 0x01; // IDL 空闲；PCON \|= 0x02; // PD 掉电 | SDCC: 相同；STC8 可能有 PCON2/额外控制 | 进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数 |
+| 看门狗 | Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR \|= 0x10; / 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
+| 低功耗/空闲模式 | Keil: PCON \|= 0x01; / IDL 空闲；PCON \|= 0x02; / PD 掉电 | SDCC: 相同；STC8 可能有 PCON2/额外控制 | 进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数 |
 
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-stc8-api-006](./r01-stc8-api-006.md)
+
+---
+
+**上一篇**：[STC8 API 对照速查表：8051 与 STC 扩展外设对照（STC8G1K08A · R0](./r01-stc8-api-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 错误码速查表：STC89/经典 8051 程序超 64KB 或 XDATA 溢出（ST](./r01-stc8-error-001.md)

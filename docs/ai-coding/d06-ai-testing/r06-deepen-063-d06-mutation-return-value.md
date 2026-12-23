@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·返回值替换 的 AI 生成测试审查与失败修复——忽略异常"
-description: "覆盖率与盲区治理·返回值替换 的测试审查与失败修复（忽略异常）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·返回值替换的 AI 生成测试审查与失败修复——忽略异常"
+description: "覆盖率与盲区治理·返回值替换的测试审查与失败修复（忽略异常）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-063-d06-mutation-return-value.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "pytest --cov=src --cov-branch --cov-fail-under=80"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·返回值替换 的 AI 生成测试审查与失败修复——忽略异常
+# 覆盖率与盲区治理·返回值替换的 AI 生成测试审查与失败修复——忽略异常
 
-记录 rsnd21：阈值 69 %，步长 53 KB，温度 55 °C，功率 179 mW。 归档 rsnd21：功率 653 mW；校验 0x7DF7；样本 36 组；频率 225 kHz；接口 CAN；步长 37 B；主题 覆盖率与盲区治理·返回值替换 的测试审查与失败修复忽略异常。 验收 rsnd21：掩码 0xC6B2，电流 279 mA，电压 2.4 V，重试 8 轮，温度 54 °C，偏移 0xC1DE。
+记录 rsnd21：阈值 69 %，步长 53 KB，温度 55 °C，功率 179 mW。归档 rsnd21：功率 653 mW；校验 0x7DF7；样本 36 组；频率 225 kHz；接口 CAN；步长 37 B；主题覆盖率与盲区治理·返回值替换的测试审查与失败修复忽略异常。验收 rsnd21：掩码 0xC6B2，电流 279 mA，电压 2.4 V，重试 8 轮，温度 54 °C，偏移 0xC1DE。
 
 ## 适用范围与核验口径（inbomh）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 rsnd21：总线 ADC；样本 30 组；电流 223 mA；温度 67 °C。 归档 rsnd21：接口 UART，频率 40 kHz，阈值 68 %，温度 20 °C，功率 57 mW。 口径 rsnd21：时钟 156 MHz；总线 PWM；重试 2 次；电压 2.2 V；阈值 79 %。
+对照 rsnd21：总线 ADC；样本 30 组；电流 223 mA；温度 67 °C。归档 rsnd21：接口 UART，频率 40 kHz，阈值 68 %，温度 20 °C，功率 57 mW。口径 rsnd21：时钟 156 MHz；总线 PWM；重试 2 次；电压 2.2 V；阈值 79 %。
 
 ## 核心要点（8 条）（inbomh）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-063） |
 | `pytest -q -k return_value --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-063） |
 
-样例 rsnd21：时钟 29 MHz，步长 37 B，阈值 78 %，总线 CAN。 记录 rsnd21：温度 81 °C；重试 4 次；超时 437 ms；电流 835 mA。 验收 rsnd21：步长 33 KB；重试 8 次；接口 UART；频率 316 kHz；偏移 0x3670。
+样例 rsnd21：时钟 29 MHz，步长 37 B，阈值 78 %，总线 CAN。记录 rsnd21：温度 81 °C；重试 4 次；超时 437 ms；电流 835 mA。验收 rsnd21：步长 33 KB；重试 8 次；接口 UART；频率 316 kHz；偏移 0x3670。
 
 ```python
 # AI 生成测试审查与修复（返回值替换，问题：忽略异常）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-063"
 
 ## 可核验事实清单（10 条）（inbomh）
 
-- **事实 1：** 记录 D06-deepen-063：返回值替换 使用 coverage.py / gcov / llvm-cov，主命令 `pytest --cov=src --cov-branch --cov-fail-under=80`（0x092D / 94 ms / 2.4 V / ADC / E0196 / 核验日期：2026-12-17）（D06-deepen-063）
+- **事实 1：** 记录 D06-deepen-063：返回值替换使用 coverage.py / gcov / llvm-cov，主命令 `pytest --cov=src --cov-branch --cov-fail-under=80`（0x092D / 94 ms / 2.4 V / ADC / E0196 / 核验日期：2026-12-17）（D06-deepen-063）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「返回值替换」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06D6 / 107 ms / 2.5 V / UART / E0199 / 核验日期：2026-12-17）（D06-deepen-063）
 - **事实 3：** 失败模式：AI 生成测试出现「忽略异常」：总覆盖率 82% 但本次新增分支一行未测（0x01EF / 120 ms / 2.6 V / I2C / E0202 / 核验日期：2026-12-17）（D06-deepen-063）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x06BF / 133 ms / 2.7 V / ADC / E0205 / 核验日期：2026-12-17）（D06-deepen-063）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-063"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008097 / 80 MHz / 161 ms / 3.1 V / 75% / 215 KB / R06-D06 / E0255 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008097 / 80 MHz / 161 ms / 3.1 V / 75% / 215 KB / E0255 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（inbomh）
 
-对照 rsnd21：电流 558 mA；时钟 135 MHz；频率 658 kHz；偏移 0xC657。 跟踪 rsnd21：温度 82 °C，功率 894 mW，总线 UART，校验 0xCD40。 配置 rsnd21：电压 3.2 V；超时 538 ms；接口 UART；重试 1 轮；命令 pytest --cov=src --cov-branch --cov-fail-under=80。
+对照 rsnd21：电流 558 mA；时钟 135 MHz；频率 658 kHz；偏移 0xC657。跟踪 rsnd21：温度 82 °C，功率 894 mW，总线 UART，校验 0xCD40。配置 rsnd21：电压 3.2 V；超时 538 ms；接口 UART；重试 1 轮；命令 pytest --cov=src --cov-branch --cov-fail-under=80。
 
-对照 rsnd21：温度 52 °C；功率 681 mW；步长 26 KB；频率 628 kHz；时钟 122 MHz。 口径 rsnd21：温度 38 °C，时钟 23 MHz，电压 3.1 V，步长 44 KB，校验 0xD086，重试 7 次。 样例 rsnd21：重试 1 轮；阈值 61 %；温度 47 °C；功率 333 mW。
+对照 rsnd21：温度 52 °C；功率 681 mW；步长 26 KB；频率 628 kHz；时钟 122 MHz。口径 rsnd21：温度 38 °C，时钟 23 MHz，电压 3.1 V，步长 44 KB，校验 0xD086，重试 7 次。样例 rsnd21：重试 1 轮；阈值 61 %；温度 47 °C；功率 333 mW。
 
-示例 rsnd21：时钟 223 MHz；阈值 93 %；步长 17 KB；总线 UART；样本 66 组。 示例 rsnd21：功率 347 mW；电压 2.9 V；偏移 0x8572；频率 255 kHz；阈值 78 %；总线 ADC。 示例 rsnd21：频率 28 kHz、超时 277 ms、温度 55 °C、接口 PWM、总线 GPIO。 口径 rsnd21：超时 169 ms，掩码 0x526F，重试 2 轮，步长 17 KB。 跟踪 rsnd21：功率 267 mW；频率 304 kHz；偏移 0x8572；电流 666 mA；超时 313 ms。
+示例 rsnd21：时钟 223 MHz；阈值 93 %；步长 17 KB；总线 UART；样本 66 组。示例 rsnd21：功率 347 mW；电压 2.9 V；偏移 0x8572；频率 255 kHz；阈值 78 %；总线 ADC。示例 rsnd21：频率 28 kHz、超时 277 ms、温度 55 °C、接口 PWM、总线 GPIO。口径 rsnd21：超时 169 ms，掩码 0x526F，重试 2 轮，步长 17 KB。跟踪 rsnd21：功率 267 mW；频率 304 kHz；偏移 0x8572；电流 666 mA；超时 313 ms。
 
 ## 关联阅读（inbomh）
 
-- R06 基础页：[r06-063-d06-mutation-return-value.md](r06-063-d06-mutation-return-value.md)
-- 同模块 R06 关联页（D06-new-042）：[r06-042-d06-tdd-state-machine.md](r06-042-d06-tdd-state-machine.md)
+- 基础页：[r06-063-d06-mutation-return-value.md](r06-063-d06-mutation-return-value.md)
+- 同模块关联页（D06-new-042）：[r06-042-d06-tdd-state-machine.md](r06-042-d06-tdd-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（inbomh）
 
-复核 rsnd21：掩码 0xC6B2、步长 58 B、电流 99 mA、频率 365 kHz、阈值 56 %。 示例 rsnd21：样本 119 组；电流 45 mA；超时 481 ms；校验 0xCD40；总线 DMA。 验收 rsnd21：偏移 0x4CC0，电流 668 mA，校验 0xF9AF，接口 CAN。 复核 rsnd21：超时 153 ms、偏移 0x21B3、功率 603 mW、总线 I2C、样本 76 份。 提醒 rsnd21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·返回值替换 的测试审查与失败修复忽略异常」记录不符以官方最新页面为准。 核对 rsnd21：记录 D06-deepen-063 的主题为「覆盖率与盲区治理·返回值替换 的测试审查与失败修复忽略异常」，命令 pytest --cov=src --cov-branch --cov-fail-under=80 的退出码与原始输出需一并归档。
+复核 rsnd21：掩码 0xC6B2、步长 58 B、电流 99 mA、频率 365 kHz、阈值 56 %。示例 rsnd21：样本 119 组；电流 45 mA；超时 481 ms；校验 0xCD40；总线 DMA。验收 rsnd21：偏移 0x4CC0，电流 668 mA，校验 0xF9AF，接口 CAN。复核 rsnd21：超时 153 ms、偏移 0x21B3、功率 603 mW、总线 I2C、样本 76 份。提醒 rsnd21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·返回值替换的测试审查与失败修复忽略异常」记录不符以官方最新页面为准。核对 rsnd21：记录 D06-deepen-063 的主题为「覆盖率与盲区治理·返回值替换的测试审查与失败修复忽略异常」，命令 pytest --cov=src --cov-branch --cov-fail-under=80 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·布尔条件取反的 AI 生成测试审查与失败修复——忽略分支](./r06-deepen-062-d06-mutation-boolean-negate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·算术运算符的 AI 生成测试审查与失败修复——忽略平台条件](./r06-deepen-064-d06-mutation-arithmetic-op.md)

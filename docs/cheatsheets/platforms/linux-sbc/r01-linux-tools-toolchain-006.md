@@ -1,15 +1,13 @@
 ---
-title: "Linux pinmux/设备树/工具 工具链命令速查表：设置 GPIO 输出（Raspberry Pi 4B/5 · R01-006）"
-description: "Linux pinmux/设备树/工具 工具链命令速查表：设置 GPIO 输出；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具工具链命令速查表：设置 GPIO 输出（Raspberry Pi 4B/5）"
+description: "Linux pinmux/设备树/工具工具链命令速查表：设置 GPIO 输出；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Raspberry Pi 4B/5 / libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x"
@@ -20,9 +18,9 @@ sources:
   - "Linux pinmux/设备树/工具 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 工具链命令速查表：设置 GPIO 输出（Raspberry Pi 4B/5 · R01-006）
+# Linux pinmux/设备树/工具工具链命令速查表：设置 GPIO 输出（Raspberry Pi 4B/5）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ ls /dev/spidev* && dmesg | grep -i spi
 
 ## 使用与核验建议
 
-排查 Linux pinmux/设备树/工具 的「设置 GPIO 输出」问题时，先对照本表确认 Raspberry Pi 4B/5 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 Linux pinmux/设备树/工具的「设置 GPIO 输出」问题时，先对照本表确认 Raspberry Pi 4B/5 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：v2 语法可能为 `gpioset -c gpiochip0 17=1`；输出高阻/上下拉用 `-b pull-up` 等选项按版本。
 - 边界条件：检查 overlay/引脚复用/GPIO 极性；修改后重新编译部署并重启。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「设置 GPIO 输出」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「设置 GPIO 输出」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「设置 GPIO 输出」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -95,7 +93,7 @@ ls /dev/spidev* && dmesg | grep -i spi
 - Linux kernel Documentation: gpio, pinctrl, devicetree, i2c, spi, serial（2026-12 核验）
 - Raspberry Pi / Rockchip / Allwinner / BeagleBone / Jetson 官方文档（2026-12 核验）
 - libgpiod v2.x Documentation & man pages (gpioinfo/gpioget/gpioset)
-- Linux pinmux/设备树/工具 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- Linux pinmux/设备树/工具官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ ls /dev/spidev* && dmesg | grep -i spi
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-linux-tools-toolchain-005](./r01-linux-tools-toolchain-005.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具工具链命令速查表：Jetson 引脚配置（Jetson](./r01-linux-tools-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具工具链命令速查表：RK 烧录（rkdeveloptool](./r01-linux-tools-toolchain-007.md)

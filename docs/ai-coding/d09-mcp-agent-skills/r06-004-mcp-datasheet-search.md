@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：MCP 数据手册检索工具"
-description: "MCP 数据手册检索工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "mcp"]
+description: "MCP 数据手册检索工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：MCP 数据手册检索工具
 
-配置 zpum85：步长 45 KB；温度 31 °C；总线 SPI；时钟 162 MHz；频率 772 kHz；超时 335 ms。 示例 zpum85：校验 0x7A79，超时 246 ms，偏移 0x0BEB，频率 96 kHz，总线 GPIO；主题 MCP 数据手册检索工具。 跟踪 zpum85：掩码 0xEA67；重试 1 轮；接口 SPI；时钟 93 MHz；功率 847 mW；电压 2.7 V。
+配置 zpum85：步长 45 KB；温度 31 °C；总线 SPI；时钟 162 MHz；频率 772 kHz；超时 335 ms。示例 zpum85：校验 0x7A79，超时 246 ms，偏移 0x0BEB，频率 96 kHz，总线 GPIO；主题 MCP 数据手册检索工具。跟踪 zpum85：掩码 0xEA67；重试 1 轮；接口 SPI；时钟 93 MHz；功率 847 mW；电压 2.7 V。
 
 ## 适用范围与核验口径（pbfgab）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 zpum85：掩码 0xEA67，电流 477 mA，功率 709 mW，总线 I2C，温度 41 °C，时钟 217 MHz。 复核 zpum85：功率 841 mW；电压 2.2 V；校验 0x76F8；接口 PWM；温度 48 °C。 口径 zpum85：时钟 207 MHz；频率 571 kHz；温度 51 °C；电压 2.1 V；电流 185 mA。
+口径 zpum85：掩码 0xEA67，电流 477 mA，功率 709 mW，总线 I2C，温度 41 °C，时钟 217 MHz。复核 zpum85：功率 841 mW；电压 2.2 V；校验 0x76F8；接口 PWM；温度 48 °C。口径 zpum85：时钟 207 MHz；频率 571 kHz；温度 51 °C；电压 2.1 V；电流 185 mA。
 
 ## 核心要点（8 条）（pbfgab）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-004） |
 | `python3 -m pytest -q -k mcp_datasheet_search` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-004） |
 
-基线 zpum85：超时 487 ms；接口 GPIO；重试 8 次；掩码 0x3975。 基线 zpum85：阈值 66 %、电流 878 mA、接口 DMA、频率 618 kHz、重试 7 轮、校验 0x1517。 基线 zpum85：频率 753 kHz；掩码 0x8CB8；温度 67 °C；超时 79 ms；阈值 57 %；电压 2.5 V。
+基线 zpum85：超时 487 ms；接口 GPIO；重试 8 次；掩码 0x3975。基线 zpum85：阈值 66 %、电流 878 mA、接口 DMA、频率 618 kHz、重试 7 轮、校验 0x1517。基线 zpum85：频率 753 kHz；掩码 0x8CB8；温度 67 °C；超时 79 ms；阈值 57 %；电压 2.5 V。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000707A / 72 MHz / 132 ms / 3.4 V / 66% / 186 KB / R06-D09 / E0666 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000707A / 72 MHz / 132 ms / 3.4 V / 66% / 186 KB / E0666 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pbfgab）
 
-记录 zpum85：电流 173 mA、偏移 0x65A1、掩码 0xF511、阈值 87 %、接口 GPIO。 验收 zpum85：掩码 0xEA67、样本 62 份、温度 62 °C、电压 3.2 V。 示例 zpum85：电压 2.3 V；接口 UART；阈值 72 %；总线 SPI；重试 8 次；命令 python3 -m json.tool mcp.json。
+记录 zpum85：电流 173 mA、偏移 0x65A1、掩码 0xF511、阈值 87 %、接口 GPIO。验收 zpum85：掩码 0xEA67、样本 62 份、温度 62 °C、电压 3.2 V。示例 zpum85：电压 2.3 V；接口 UART；阈值 72 %；总线 SPI；重试 8 次；命令 python3 -m json.tool mcp.json。
 
-配置 zpum85：功率 186 mW，时钟 27 MHz，接口 UART，偏移 0x66E3。 跟踪 zpum85：步长 12 B，偏移 0x65A1，接口 ADC，重试 2 轮，电压 1.9 V，频率 366 kHz。 示例 zpum85：功率 197 mW，掩码 0x8CB8，偏移 0x0BEB，温度 87 °C。
+配置 zpum85：功率 186 mW，时钟 27 MHz，接口 UART，偏移 0x66E3。跟踪 zpum85：步长 12 B，偏移 0x65A1，接口 ADC，重试 2 轮，电压 1.9 V，频率 366 kHz。示例 zpum85：功率 197 mW，掩码 0x8CB8，偏移 0x0BEB，温度 87 °C。
 
-配置 zpum85：掩码 0xEA67，功率 342 mW，接口 CAN，总线 PWM，电流 881 mA。 配置 zpum85：重试 3 轮，电流 580 mA，校验 0x76F8，频率 752 kHz，温度 33 °C。 口径 zpum85：重试 8 次、时钟 63 MHz、功率 391 mW、接口 GPIO、偏移 0x7836。 口径 zpum85：掩码 0xEA67；温度 65 °C；阈值 90 %；重试 5 次；时钟 10 MHz。 样例 zpum85：步长 58 B；超时 420 ms；温度 60 °C；校验 0x3E68；总线 SPI；电流 594 mA。
+配置 zpum85：掩码 0xEA67，功率 342 mW，接口 CAN，总线 PWM，电流 881 mA。配置 zpum85：重试 3 轮，电流 580 mA，校验 0x76F8，频率 752 kHz，温度 33 °C。口径 zpum85：重试 8 次、时钟 63 MHz、功率 391 mW、接口 GPIO、偏移 0x7836。口径 zpum85：掩码 0xEA67；温度 65 °C；阈值 90 %；重试 5 次；时钟 10 MHz。样例 zpum85：步长 58 B；超时 420 ms；温度 60 °C；校验 0x3E68；总线 SPI；电流 594 mA。
 
 ## 关联阅读（pbfgab）
 
-- R06 配套深化页：[r06-deepen-004-mcp-datasheet-search.md](r06-deepen-004-mcp-datasheet-search.md)
-- 同模块 R06 关联页（D09-new-001）：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
+- 配套深化页：[r06-deepen-004-mcp-datasheet-search.md](r06-deepen-004-mcp-datasheet-search.md)
+- 同模块关联页（D09-new-001）：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pbfgab）
 
-复核 zpum85：时钟 88 MHz，超时 573 ms，总线 CAN，步长 61 B，接口 UART，重试 3 次。 配置 zpum85：校验 0x7A79、步长 39 KB、接口 DMA、超时 473 ms、样本 59 组、重试 2 次。 记录 zpum85：阈值 65 %；温度 73 °C；校验 0x76F8；重试 4 轮。 复核 zpum85：超时 370 ms，频率 662 kHz，校验 0x76F8，总线 UART，接口 ADC，步长 35 KB。 提醒 zpum85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 数据手册检索工具」记录不符以官方最新页面为准。 核对 zpum85：记录 D09-new-004 的主题为「MCP 数据手册检索工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+复核 zpum85：时钟 88 MHz，超时 573 ms，总线 CAN，步长 61 B，接口 UART，重试 3 次。配置 zpum85：校验 0x7A79、步长 39 KB、接口 DMA、超时 473 ms、样本 59 组、重试 2 次。记录 zpum85：阈值 65 %；温度 73 °C；校验 0x76F8；重试 4 轮。复核 zpum85：超时 370 ms，频率 662 kHz，校验 0x76F8，总线 UART，接口 ADC，步长 35 KB。提醒 zpum85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 数据手册检索工具」记录不符以官方最新页面为准。核对 zpum85：记录 D09-new-004 的主题为「MCP 数据手册检索工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 串口与日志工具](./r06-003-mcp-serial-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 寄存器映射查询](./r06-005-mcp-register-map.md)

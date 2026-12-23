@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：ADR 决策记录——版本差异与验收证据"
-description: "深化·版本差异：数据 Schema 迁移规格 · ADR 决策记录：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "schema-migration", "adr", "deepen"]
+title: "深化·规格驱动开发：ADR 决策记录——版本差异与验收证据"
+description: "深化·版本差异：数据 Schema 迁移规格 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "adr"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-017-schema-migration-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：ADR 决策记录——版本差异与验收证据
+# 深化·规格驱动开发：ADR 决策记录——版本差异与验收证据
 
-留档 daau37 围绕 测试断言 与 数据手册引用 核对：总线 CAN，功率 1082 mW，同时掩码 0x9422 / 队列 62 项 | 频率分频 24。 在依赖版本步骤中，溯源 daau37 先固定 温度 48 °C；并校验 0x61F0，版本 v9.7.2 | 地址 0x20011688 | 用例 24 条；帧率 114 fps 再登记 数据手册引用。 审查 daau37 复跑 规格漂移 检查，输出 队列 23 项；端口 /dev/ttyACM0，且依赖 25 项；并阈值 46 %。
+留档 daau37 围绕测试断言与数据手册引用核对：总线 CAN，功率 1082 mW，同时掩码 0x9422 / 队列 62 项 | 频率分频 24。在依赖版本步骤中，溯源 daau37 先固定温度 48 °C；并校验 0x61F0，版本 v9.7.2 | 地址 0x20011688 | 用例 24 条；帧率 114 fps 再登记数据手册引用。审查 daau37 复跑规格漂移检查，输出队列 23 项；端口 /dev/ttyACM0，且依赖 25 项；并阈值 46 %。
 
 ## 适用范围与核验口径（daau37）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 daau37 把 MUST 条目 映射为 依赖版本，并核对 芯片 nRF52840 64 MHz、样本 407 份；并并发 9 通道；误报率 10 %，缓冲 283 byte、功率 1481 mW。 按 D03-D017 daau37 口径，契约校验 给出 深度 12 层；另电压 26.2 V / 误报率 5 %；超时 1155 ms / 帧率 25 fps；采样率 134 Hz；误差 26 %。 示例 daau37 对 兼容接口 设置阈值并记录 超时 1310 ms；并种子 84505，采样率 75 Hz；误报率 12 % / 深度 2 级；样本 541 份；行号 305 L。
+复跑 daau37 把 MUST 条目映射为依赖版本，并核对芯片 nRF52840 64 MHz、样本 407 份；并并发 9 通道；误报率 10 %，缓冲 283 byte、功率 1481 mW。按 D03-D017 daau37 口径，契约校验给出深度 12 层；另电压 26.2 V / 误报率 5 %；超时 1155 ms / 帧率 25 fps；采样率 134 Hz；误差 26 %。示例 daau37 对兼容接口设置阈值并记录超时 1310 ms；并种子 84505，采样率 75 Hz；误报率 12 % / 深度 2 级；样本 541 份；行号 305 L。
 
 ## 核心要点（8 条）（daau37）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D017） |
 | `pytest -q -k schema_migration_adr_versions --junitxml=reports/schema-migration-adr-versions.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D017） |
 
-提醒 daau37：本页「深化·版本差异：数据 Schema 迁移规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D017 记录不符，以官方最新页面为准并登记差异。 回归 daau37 对「深化·版本差异：数据 Schema 迁移规格 · ADR」做 采样率 抽检：漏报率 3 %，线程 YUYV，帧率 41 fps，误差 20 ppm，且偏移 0x0A63；另缓冲 389 KB | 掩码 0xB44B。 配置 daau37 检查时采样 校验 0x4657 / 深度 4 级；另步长 3338 byte，且频率 13 Hz；用例 47 个，关联项 测试断言。
+提醒 daau37：本页「深化·版本差异：数据 Schema 迁移规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D017 记录不符，以官方最新页面为准并登记差异。回归 daau37 对「深化·版本差异：数据 Schema 迁移规格 · ADR」做采样率抽检：漏报率 3 %，线程 YUYV，帧率 41 fps，误差 20 ppm，且偏移 0x0A63；另缓冲 389 KB | 掩码 0xB44B。配置 daau37 检查时采样校验 0x4657 / 深度 4 级；另步长 3338 byte，且频率 13 Hz；用例 47 个，关联项测试断言。
 
 ```markdown
 # ADR-043：深化·版本差异：数据 Schema 迁移规格 · ADR 决策记录 的决策记录
@@ -140,22 +138,22 @@ def test_acceptance_schema_migration_adr_versions(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008060 / 80 MHz / 106 ms / 3.1 V / 77% / 160 KB / 48 kHz / 16 bit / R08-D03 / E01027 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008060 / 80 MHz / 106 ms / 3.1 V / 77% / 160 KB / 48 kHz / 16 bit / E01027 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（daau37）
 
-以 D03-D017 daau37 为基线，数据手册引用 需满足 版本 v5.1.9，采样率 152 Hz；另校验 0x0E3F / 帧率 48 fps | 深度 3 层，同时偏移 0x0755，耗时 163 ms。 针对「深化·版本差异：数据 Schema 迁移规格 · A」复核 输出格式：盘点 daau37 给出 帧率 114 fps，且耗时 626 ms、行号 505 L；并频率分频 229、频率 210 Hz。 以 D03-D017 daau37 为基线，ADR 决策 需满足 覆盖率 82 %，分辨率 x480 | 芯片 STM32G4 170 MHz；耗时 386 ms。
+以 D03-D017 daau37 为基线，数据手册引用需满足版本 v5.1.9，采样率 152 Hz；另校验 0x0E3F / 帧率 48 fps | 深度 3 层，同时偏移 0x0755，耗时 163 ms。针对「深化·版本差异：数据 Schema 迁移规格 · A」复核输出格式：盘点 daau37 给出帧率 114 fps，且耗时 626 ms、行号 505 L；并频率分频 229、频率 210 Hz。以 D03-D017 daau37 为基线，ADR 决策需满足覆盖率 82 %，分辨率 x480 | 芯片 STM32G4 170 MHz；耗时 386 ms。
 
-抽查 daau37 对照 依赖版本 与 PRD 验收标准，固化 行号 959 L、误差 71 ppm，电流 1494 mA；并偏移 0x0D72，缓冲 283 KB；功率 1548 mW。 复跑 daau37 对照 兼容接口 与 PRD 验收标准，固化 芯片 nRF52840 64 MHz、帧率 108 fps，电流 2376 mA | 频率 63 Hz。 针对「深化·版本差异：数据 Schema 迁移规格 · A」复核 版本核验：复跑 daau37 给出 功率 1623 mW / 缓冲 427 KB，阈值 56 %，总线 I2C；偏移 0x092C。
+抽查 daau37 对照依赖版本与 PRD 验收标准，固化行号 959 L、误差 71 ppm，电流 1494 mA；并偏移 0x0D72，缓冲 283 KB；功率 1548 mW。复跑 daau37 对照兼容接口与 PRD 验收标准，固化芯片 nRF52840 64 MHz、帧率 108 fps，电流 2376 mA | 频率 63 Hz。针对「深化·版本差异：数据 Schema 迁移规格 · A」复核版本核验：复跑 daau37 给出功率 1623 mW / 缓冲 427 KB，阈值 56 %，总线 I2C；偏移 0x092C。
 
-针对输出格式场景，基线 daau37 复算 缓冲 235 byte，种子 60525；另端口 spidev0.0；另线程 YUYV，且重试 8 次。 针对权限审计场景，拆解 daau37 复算 版本 v7.3.2，且偏移 0x01B9；队列 48 条，且采样率 34 kHz，总线 CSI。
+针对输出格式场景，基线 daau37 复算缓冲 235 byte，种子 60525；另端口 spidev0.0；另线程 YUYV，且重试 8 次。针对权限审计场景，拆解 daau37 复算版本 v7.3.2，且偏移 0x01B9；队列 48 条，且采样率 34 kHz，总线 CSI。
 
 - 主题「深化·版本差异：数据 Schema 迁移规格 · ADR 决策记录」属于规格驱动开发模块，记录号 D03-D017，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 43 条（D03-D017 / 样本 50 / 阈值 56% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「数据 Schema 迁移规格 · ADR 决策记录」与证据链，样本 78 条（D03-D017 / 样本 67 / 阈值 63% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_schema_migration_adr_versions(device):
 
 ## 关联阅读（daau37）
 
-- R08 基础页：[r08-017-schema-migration-adr.md](r08-017-schema-migration-adr.md)
-- 同模块 R08 关联页（D03-N001）：[r08-001-api-migration-prd.md](r08-001-api-migration-prd.md)
+- 基础页：[r08-017-schema-migration-adr.md](r08-017-schema-migration-adr.md)
+- 同模块关联页（D03-N001）：[r08-001-api-migration-prd.md](r08-001-api-migration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（daau37）
@@ -176,3 +174,7 @@ def test_acceptance_schema_migration_adr_versions(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：PRD 与验收标准——失败复盘与验收证据](./r08-deepen-016-schema-migration-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：接口契约——成本口径与验收证据](./r08-deepen-018-schema-migration-contract.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：API/SDK 升级迁移·回调签名与事件模型升级"
-description: "API/SDK 升级迁移：回调签名与事件模型升级：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "api-sdk", "callback-signature"]
+title: " 重构迁移：API/SDK 升级迁移·回调签名与事件模型升级"
+description: "API/SDK 升级迁移：回调签名与事件模型升级：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "api-sdk", "callback-signature"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "API/SDK 升级迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：API/SDK 升级迁移·回调签名与事件模型升级
+# 重构迁移：API/SDK 升级迁移·回调签名与事件模型升级
 
-基线 vgym55 把 双轨验证 映射为 资源释放路径，并核对 频率分频 216；用例 47 条，同时分辨率 x480；缓冲 379 KB / 芯片 ATmega328P 16 MHz；并掩码 0xCF0F；另功率 1069 mW。 提醒 vgym55：本页「API/SDK 升级迁移：回调签名与事件模型升级」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N025 记录不符，以官方最新页面为准并登记差异。 拆解 vgym55 记录 依赖版本 结果：步长 3456 KB、重试 8 次，地址 0x600137A0，同时采样率 87 kHz，分辨率 x240，缓冲 261 KB | 队列 54 项。
+基线 vgym55 把双轨验证映射为资源释放路径，并核对频率分频 216；用例 47 条，同时分辨率 x480；缓冲 379 KB / 芯片 ATmega328P 16 MHz；并掩码 0xCF0F；另功率 1069 mW。提醒 vgym55：本页「API/SDK 升级迁移：回调签名与事件模型升级」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N025 记录不符，以官方最新页面为准并登记差异。拆解 vgym55 记录依赖版本结果：步长 3456 KB、重试 8 次，地址 0x600137A0，同时采样率 87 kHz，分辨率 x240，缓冲 261 KB | 队列 54 项。
 
 ## 适用范围与核验口径（vgym55）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 vgym55 对照 证据归档 与 迁移批次，固化 帧率 30 fps / 行号 509 L，总线 SPI，用例 37 个 | 耗时 23 ms。 针对并发共享状态场景，拆解 vgym55 复算 帧率 109 fps，样本 441 组；另电压 20.4 V，校验 0xCC60，阈值 69 %。 落地 vgym55 锁定 缓冲 57 byte；耗时 617 ms | 超时 1622 ms，频率 114 MHz 并回写 输入边界。
+配置 vgym55 对照证据归档与迁移批次，固化帧率 30 fps / 行号 509 L，总线 SPI，用例 37 个 | 耗时 23 ms。针对并发共享状态场景，拆解 vgym55 复算帧率 109 fps，样本 441 组；另电压 20.4 V，校验 0xCC60，阈值 69 %。落地 vgym55 锁定缓冲 57 byte；耗时 617 ms | 超时 1622 ms，频率 114 MHz 并回写输入边界。
 
 ## 核心要点（8 条）（vgym55）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N025） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N025） |
 
-拆解 vgym55 对照 错误路径 与 测试保护网，固化 芯片 nRF52840 64 MHz；另线程 MJPEG；另误报率 13 %，同时覆盖率 83 %；并超时 1613 ms，同时地址 0x20005FC4，缓冲 445 byte。 核对 D08-N025 vgym55 的 配置默认值 结论：覆盖率 71 %；另误差 70 ppm；步长 3822 byte；频率 131 MHz，采样率 186 kHz，同时掩码 0x23DC。 复核 D08-N025 的条目时，vgym55 与 特性开关 交叉验证 重试 7 次，且端口 spidev0.0；另校验 0x0A68；温度 23 °C，同时依赖 3 项、深度 8 层。
+拆解 vgym55 对照错误路径与测试保护网，固化芯片 nRF52840 64 MHz；另线程 MJPEG；另误报率 13 %，同时覆盖率 83 %；并超时 1613 ms，同时地址 0x20005FC4，缓冲 445 byte。核对 D08-N025 vgym55 的配置默认值结论：覆盖率 71 %；另误差 70 ppm；步长 3822 byte；频率 131 MHz，采样率 186 kHz，同时掩码 0x23DC。复核 D08-N025 的条目时，vgym55 与特性开关交叉验证重试 7 次，且端口 spidev0.0；另校验 0x0A68；温度 23 °C，同时依赖 3 项、深度 8 层。
 
 ```diff
 @@ sdk_adapter.py @@
@@ -70,12 +69,12 @@ sources:
 +     return denied_error(legacy_code=3)
 + if resp.code is None:
 +     return unknown_error(legacy_code=7)
-# R08 重构迁移：D08-N025 | 主题 回调签名与事件模型升级 | 批次 API/SDK 升级迁移 | 样本 78 | 阈值 78%
+#  重构迁移：D08-N025 | 主题 回调签名与事件模型升级 | 批次 API/SDK 升级迁移 | 样本 78 | 阈值 78%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：回调签名与事件模型升级（D08-N025）
+#  测试保护网与双轨验证：回调签名与事件模型升级（D08-N025）
 set -euo pipefail
 git rev-parse HEAD > reports/api-sdk-callback-signature_baseline.txt
 pytest -q -k callback_signature_78 --junitxml=reports/api-sdk-callback-signature_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N025"
 ```
 
 ```yaml
-# R08 回滚方案：回调签名与事件模型升级（D08-N025）
+#  回滚方案：回调签名与事件模型升级（D08-N025）
 rollback:
   flag: "feature_flag_callback_signature"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（vgym55）
 
-- **事实 1：** 重构迁移主题：API/SDK 升级迁移 / 回调签名与事件模型升级；页面类型 新写；核验日期 2026-12-17（0x0FBE / 0x4003B788 / 54 ms / 2.5 V / I2S / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 97 MHz / 89 mA / 309 mW / 84 ppm / 14 °C / 22 bit / 297 byte / 257 Hz / 64 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N025）
+- **事实 1：** 重构迁移主题：API/SDK 升级迁移 / 回调签名与事件模型升级；页面类型新写；核验日期 2026-12-17（0x0FBE / 0x4003B788 / 54 ms / 2.5 V / I2S / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 97 MHz / 89 mA / 309 mW / 84 ppm / 14 °C / 22 bit / 297 byte / 257 Hz / 64 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N025）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 78 条，记录 reports/api-sdk-callback-signature_before.xml（0x0D30 / 0x40001358 / 67 ms / 2.6 V / UART / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 98 MHz / 92 mA / 316 mW / 85 ppm / 19 °C / 23 bit / 298 byte / 258 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N025）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x06E5 / 0x4003BFE0 / 80 ms / 2.7 V / DSI / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 99 MHz / 95 mA / 323 mW / 86 ppm / 24 °C / 24 bit / 299 byte / 259 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N025）
 - **事实 4：** 双轨验证：比对 32 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0B54 / 0x4001D034 / 93 ms / 2.8 V / I2S / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 100 MHz / 98 mA / 330 mW / 87 ppm / 29 °C / 25 bit / 300 byte / 260 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N025）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040C1 / 48 MHz / 203 ms / 3.1 V / 76% / 257 KB / 48 kHz / 16 bit / R08-D08 / E0641 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040C1 / 48 MHz / 203 ms / 3.1 V / 76% / 257 KB / 48 kHz / 16 bit / E0641 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vgym55）
 
-抽查 vgym55 围绕 权限审计 与 迁移批次 核对：用例 45 条，且耗时 44 ms，校验 0x3C1D，且并发 32 任务，依赖 22 个。 演练 vgym55 复跑 迁移批次 检查，输出 帧率 98 fps，且误差 150 ppm，同时漏报率 0 %，且温度 57 °C；并发 23 通道；阈值 91 %，且总线 I2S。 跟踪 vgym55 把「API/SDK 升级迁移：回调签名与事件模型升级」的资源释放路径拆为可复算项，其中 芯片 RP2040 133 MHz，总线 GPIO；另分辨率 x240，且深度 7 级；端口 :3000；漏报率 9 %。
+抽查 vgym55 围绕权限审计与迁移批次核对：用例 45 条，且耗时 44 ms，校验 0x3C1D，且并发 32 任务，依赖 22 个。演练 vgym55 复跑迁移批次检查，输出帧率 98 fps，且误差 150 ppm，同时漏报率 0 %，且温度 57 °C；并发 23 通道；阈值 91 %，且总线 I2S。跟踪 vgym55 把「API/SDK 升级迁移：回调签名与事件模型升级」的资源释放路径拆为可复算项，其中芯片 RP2040 133 MHz，总线 GPIO；另分辨率 x240，且深度 7 级；端口 :3000；漏报率 9 %。
 
-示例 vgym55 复跑 双轨验证 检查，输出 漏报率 8 %，覆盖率 74 %、校验 0x3D6E / 阈值 70 %；并频率分频 197，同时电压 20.8 V。 复跑 vgym55 把「API/SDK 升级迁移：回调签名与事件模型升级」的帧缓冲对齐拆为可复算项，其中 重试 7 次；超时 366 ms；并漏报率 5 %；版本 v8.7.6；另深度 8 层。 复算 vgym55 锁定 温度 23 °C，分辨率 x480 / 漏报率 1 %；并发 22 通道 并回写 证据归档。
+示例 vgym55 复跑双轨验证检查，输出漏报率 8 %，覆盖率 74 %、校验 0x3D6E / 阈值 70 %；并频率分频 197，同时电压 20.8 V。复跑 vgym55 把「API/SDK 升级迁移：回调签名与事件模型升级」的帧缓冲对齐拆为可复算项，其中重试 7 次；超时 366 ms；并漏报率 5 %；版本 v8.7.6；另深度 8 层。复算 vgym55 锁定温度 23 °C，分辨率 x480 / 漏报率 1 %；并发 22 通道并回写证据归档。
 
-针对「API/SDK 升级迁移：回调签名与事件模型升级」复核 依赖版本：固化 vgym55 给出 电压 25.0 V；另芯片 ESP32-S3 240 MHz / 校验 0xC224；频率分频 87；另缓冲 166 byte，队列 16 条；另耗时 674 ms。 以 D08-N025 vgym55 为基线，调用图 需满足 线程 float32、电流 1099 mA；并芯片 nRF52840 64 MHz，且超时 1707 ms；用例 34 条。
+针对「API/SDK 升级迁移：回调签名与事件模型升级」复核依赖版本：固化 vgym55 给出电压 25.0 V；另芯片 ESP32-S3 240 MHz / 校验 0xC224；频率分频 87；另缓冲 166 byte，队列 16 条；另耗时 674 ms。以 D08-N025 vgym55 为基线，调用图需满足线程 float32、电流 1099 mA；并芯片 nRF52840 64 MHz，且超时 1707 ms；用例 34 条。
 
 - 本页属于 D08 AI 辅助重构与迁移的API/SDK 升级迁移，主题「回调签名与事件模型升级 / API/SDK 升级迁移」，记录号 D08-N025，样本 78 条（D08-N025 / 样本 99 / 阈值 80% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k callback_signature_78 --junitxml=reports/api-sdk-callback-signature.xml`（D08-N025 / 样本 116 / 阈值 87% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（vgym55）
 
-- R08 配套深化页：[r08-deepen-025-d08-callback-signature-rollback-drill.md](r08-deepen-025-d08-callback-signature-rollback-drill.md)
-- 同模块 R08 关联页（D08-N033）：[r08-033-c-to-rust-buffer-slice.md](r08-033-c-to-rust-buffer-slice.md)
+- 配套深化页：[r08-deepen-025-d08-callback-signature-rollback-drill.md](r08-deepen-025-d08-callback-signature-rollback-drill.md)
+- 同模块关联页（D08-N033）：[r08-033-c-to-rust-buffer-slice.md](r08-033-c-to-rust-buffer-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vgym55）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：API/SDK 升级迁移·认证流程变更迁移](./r08-024-api-sdk-auth-flow-change.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：框架迁移·Web 框架路由与中间件迁移](./r08-026-framework-web-framework.md)

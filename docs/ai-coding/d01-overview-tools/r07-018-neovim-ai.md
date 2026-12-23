@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Neovim AI 的代码审查、审计与核验边界"
-description: "Neovim AI 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "neovim-ai"]
+title: " 工具事实卡：Neovim AI 的代码审查、审计与核验边界"
+description: "Neovim AI 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Neovim AI 的代码审查、审计与核验边界
+# 工具事实卡：Neovim AI 的代码审查、审计与核验边界
 
-采样 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核 版本核验：校验 0xF351，端口 /dev/ttyUSB0，且频率 113 kHz；并步长 67 B，功率 333 mW / 总线 I2C。 按 D01-N018 口径，复核 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出 误报率 9 %；校验 0xB059；接口 DMA / 用例 14 个；缓冲 226 KB，步长 33 B、轮次 4 轮；电压 18.1 V；补充项 兼容接口。 按 D01-N018 口径，验收 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出 温度 14 °C，长度 970 byte，校验 0x234A，且占比 12 % | 用例 48 条，误差 70 ppm，阈值 68 %；补充项 性能基线。
+采样 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核版本核验：校验 0xF351，端口 /dev/ttyUSB0，且频率 113 kHz；并步长 67 B，功率 333 mW / 总线 I2C。按 D01-N018 口径，复核 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出误报率 9 %；校验 0xB059；接口 DMA / 用例 14 个；缓冲 226 KB，步长 33 B；电压 18.1 V；补充项兼容接口。按 D01-N018 口径，验收 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出温度 14 °C，长度 970 byte，校验 0x234A，且占比 12 % | 用例 48 条，误差 70 ppm，阈值 68 %；补充项性能基线。
 
 ## 适用范围与核验口径（rugl93）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 rugl93：本页「Neovim AI 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N018 记录不符，以官方最新页面为准并登记差异。 针对「Neovim AI 的审查、审计与核验事实卡」的依赖版本，溯源 rugl93 给出字段 样本 130 组；并接口 USB、漏报率 4 %、版本 v8.5.2 / 端口 /dev/ttyUSB1。 针对「Neovim AI 的审查、审计与核验事实卡」的输入边界，复算 rugl93 给出字段 端口 /dev/ttyUSB0，且总线 CAN，种子 44186 | 队列 56 条 / 缓冲 75 KB、温度 85 °C。
+提醒 rugl93：本页「Neovim AI 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N018 记录不符，以官方最新页面为准并登记差异。针对「Neovim AI 的审查、审计与核验事实卡」的依赖版本，溯源 rugl93 给出字段样本 130 组；并接口 USB、漏报率 4 %、版本 v8.5.2 / 端口 /dev/ttyUSB1。针对「Neovim AI 的审查、审计与核验事实卡」的输入边界，复算 rugl93 给出字段端口 /dev/ttyUSB0，且总线 CAN，种子 44186 | 队列 56 条 / 缓冲 75 KB、温度 85 °C。
 
 ## 核心要点（8 条）（rugl93）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（PWM / 37 ms / 0x0ED3 / E0127 / 核验日期：2026-12-17）（D01-N018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（PWM / 37 ms / 0x0ED3 / E0127 / 核验日期：2026-12-17）（D01-N018）
 2. 非交互审查需限制轮数与超时：`nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91`，输出只写入 reports/ 目录（SPI / 44 ms / 0x0B0F / E0132 / 核验日期：2026-12-17）（D01-N018）
 3. 配置文件位置为 init.lua，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（SPI / 51 ms / 0x0EF9 / E0137 / 核验日期：2026-12-17）（D01-N018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置设置为只读并限制参数范围（UART / 58 ms / 0x0AE6 / E0142 / 核验日期：2026-12-17）（D01-N018）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/neovim-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N018） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N018） |
 
-配置 rugl93（D01-N018）在「Neovim AI 的审查、审计与核验事实卡」主题下复核：温度 24 °C | 步长 1 B；并用例 17 条，且版本 v3.3.6；偏移 0x03C6；总线 DMA。 围绕「Neovim AI 的审查、审计与核验事实卡」的 MCP 接入 与 资源释放路径，留档 rugl93 记录 频率 9 kHz、版本 v4.5.3，长度 958 byte，功率 321 mW | 偏移 0x0E38 / 重试 7 次，轮次 1 次。 校准 rugl93（D01-N018）在「Neovim AI 的审查、审计与核验事实卡」主题下复核：种子 12933 | 深度 2 级 / 重试 3 次；阈值 61 %；并发 29 线程，频率 44 MHz，且缓冲 87 KB / 行号 332 L。
+配置 rugl93（D01-N018）在「Neovim AI 的审查、审计与核验事实卡」主题下复核：温度 24 °C | 步长 1 B；并用例 17 条，且版本 v3.3.6；偏移 0x03C6；总线 DMA。围绕「Neovim AI 的审查、审计与核验事实卡」的 MCP 接入与资源释放路径，留档 rugl93 记录频率 9 kHz、版本 v4.5.3，长度 958 byte，功率 321 mW | 偏移 0x0E38 / 重试 7 次，。校准 rugl93（D01-N018）在「Neovim AI 的审查、审计与核验事实卡」主题下复核：种子 12933 | 深度 2 级 / 重试 3 次；阈值 61 %；并发 29 线程，频率 44 MHz，且缓冲 87 KB / 行号 332 L。
 
 ```lua
 -- Neovim AI 配置（D01-N018）
@@ -102,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（rugl93）
 
 - **事实 1：** 工具名称：Neovim AI；形态：编辑器插件；CLI 入口：nvim；核验日期 2026-12-17（0x0E1A / 97 ms / 2.7 V / CAN / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N018）
-- **事实 2：** 非交互命令示例：nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91，超时口径 91 秒，最大轮数 4（0x0FAC / 110 ms / 2.8 V / ADC / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N018）
+- **事实 2：** 非交互命令示例：nvim --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 91，超时口径 91 秒，最大轮数 4（0x0FAC / 110 ms / 2.8 V / ADC / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N018）
 - **事实 3：** 配置文件：init.lua；权限拒绝项包含 .env、rm 与 curl（0x042F / 123 ms / 2.9 V / ADC / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N018）
 - **事实 4：** MCP/扩展接入：avante/codecompanion MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0CCD / 136 ms / 3.0 V / SPI / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N018）
 - **事实 5：** 审查门禁：Lua 配置与快捷键；JUnit 报告写入 reports/neovim-ai.xml（0x0A61 / 149 ms / 3.1 V / GPIO / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N018）
@@ -149,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000606B / 64 MHz / 117 ms / 3.3 V / 69% / 171 KB / R07-D01 / E0284 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000606B / 64 MHz / 117 ms / 3.3 V / 69% / 171 KB / E0284 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rugl93）
 
-配置 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核 证据归档：长度 3164 byte；并误差 193 %，误报率 10 %；样本 151 份，且掩码 0x2561 / 步长 84 B。 按 D01-N018 口径，审查 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出 队列 5 项，总线 I2C，误差 135 ppm，掩码 0x4CAE | 并发 14 线程；补充项 测试断言。 针对「Neovim AI 的审查、审计与核验事实卡」的资源释放路径，回归 rugl93 给出字段 队列 47 项，耗时 316 ms、轮次 9 次；阈值 96 %，且频率 175 MHz | 误报率 4 % / 占比 70 %，且电压 6.7 V。
+配置 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核证据归档：长度 3164 byte；并误差 193 %，误报率 10 %；样本 151 份，且掩码 0x2561 / 步长 84 B。按 D01-N018 口径，审查 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出队列 5 项，总线 I2C，误差 135 ppm，掩码 0x4CAE | 并发 14 线程；补充项测试断言。针对「Neovim AI 的审查、审计与核验事实卡」的资源释放路径，回归 rugl93 给出字段队列 47 项，耗时 316 ms；阈值 96 %，且频率 175 MHz | 误报率 4 % / 占比 70 %，且电压 6.7 V。
 
-围绕「Neovim AI 的审查、审计与核验事实卡」的 最小复现 与 性能基线，对照 rugl93 记录 重试 8 次 / 漏报率 8 %，超时 745 ms；并耗时 36 ms，且版本 v5.7.6。 针对「Neovim AI 的审查、审计与核验事实卡」的并发共享状态，归档 rugl93 给出字段 接口 SDIO；频率 166 kHz，温度 94 °C / 误报率 13 %、电流 261 mA，功率 662 mW；缓冲 250 byte；电压 17.4 V。 围绕「Neovim AI 的审查、审计与核验事实卡」的 人工裁决 与 版本核验，拆解 rugl93 记录 种子 8919；并依赖 10 项 | 频率 210 kHz，温度 36 °C | 长度 287 byte。
+围绕「Neovim AI 的审查、审计与核验事实卡」的最小复现与性能基线，对照 rugl93 记录重试 8 次 / 漏报率 8 %，超时 745 ms；并耗时 36 ms，且版本 v5.7.6。针对「Neovim AI 的审查、审计与核验事实卡」的并发共享状态，归档 rugl93 给出字段接口 SDIO；频率 166 kHz，温度 94 °C / 误报率 13 %、电流 261 mA，功率 662 mW；缓冲 250 byte；电压 17.4 V。围绕「Neovim AI 的审查、审计与核验事实卡」的人工裁决与版本核验，拆解 rugl93 记录种子 8919；并依赖 10 项 | 频率 210 kHz，温度 36 °C | 长度 287 byte。
 
-采样 rugl93（D01-N018）在「Neovim AI 的审查、审计与核验事实卡」主题下复核：行号 277 L，且电流 441 mA；并温度 56 °C、队列 32 条、耗时 56 ms。 按 D01-N018 口径，演练 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出 样本 151 份、步长 96 KB、并发 8 线程，且覆盖率 62 %；轮次 6 次；端口 /dev/ttyACM0 / 队列 48 项，掩码 0x5505；补充项 输出格式。 样例 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核 资源释放路径：漏报率 8 %，重试 1 次，地址 0x40010F9C，温度 93 °C | 占比 40 %。 口径 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核 输出格式：并发 17 任务；并保护率 89 % | 误差 5 ppm，且覆盖率 94 % / 深度 9 层，偏移 0x00B6；并耗时 389 ms，温度 17 °C。
+采样 rugl93（D01-N018）在「Neovim AI 的审查、审计与核验事实卡」主题下复核：行号 277 L，且电流 441 mA；并温度 56 °C、队列 32 条、耗时 56 ms。按 D01-N018 口径，演练 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出样本 151 份、步长 96 KB、并发 8 线程，且覆盖率 62 %；端口 /dev/ttyACM0 / 队列 48 项，掩码 0x5505；补充项输出格式。样例 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核资源释放路径：漏报率 8 %，重试 1 次，地址 0x40010F9C，温度 93 °C | 占比 40 %。口径 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核输出格式：并发 17 任务；并保护率 89 % | 误差 5 ppm，且覆盖率 94 % / 深度 9 层，偏移 0x00B6；并耗时 389 ms，温度 17 °C。
 
 ## 关联阅读（rugl93）
 
-- R07 配套深化页：[r07-deepen-018-neovim-ai.md](r07-deepen-018-neovim-ai.md)
-- 同模块 R07 关联页（D01-N005）：[r07-005-cursor.md](r07-005-cursor.md)
+- 配套深化页：[r07-deepen-018-neovim-ai.md](r07-deepen-018-neovim-ai.md)
+- 同模块关联页（D01-N005）：[r07-005-cursor.md](r07-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rugl93）
 
-围绕「Neovim AI 的审查、审计与核验事实卡」的 配置差异 与 权限范围，拆解 rugl93 记录 版本 v3.0.6 / 保护率 90 %；依赖 35 项；漏报率 2 % / 频率 97 kHz / 重试 7 次。 按 D01-N018 口径，示例 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出 版本 v3.9.6、长度 1168 byte / 轮次 9 轮，功率 424 mW / 保护率 86 %；补充项 兼容接口。 针对「Neovim AI 的审查、审计与核验事实卡」的配置默认值，留档 rugl93 给出字段 漏报率 7 % | 地址 0x40024BA6 | 缓冲 36 byte；并频率 177 kHz；并依赖 19 个 | 超时 430 ms。 口径 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核 配置默认值：行号 453 L；种子 79904，且总线 GPIO；并发 30 任务 | 端口 /dev/ttyUSB0，且误报率 12 %。
+围绕「Neovim AI 的审查、审计与核验事实卡」的配置差异与权限范围，拆解 rugl93 记录版本 v3.0.6 / 保护率 90 %；依赖 35 项；漏报率 2 % / 频率 97 kHz / 重试 7 次。按 D01-N018 口径，示例 rugl93 对「Neovim AI 的审查、审计与核验事实卡」给出版本 v3.9.6、长度 1168 byte / 功率 424 mW / 保护率 86 %；补充项兼容接口。针对「Neovim AI 的审查、审计与核验事实卡」的配置默认值，留档 rugl93 给出字段漏报率 7 % | 地址 0x40024BA6 | 缓冲 36 byte；并频率 177 kHz；并依赖 19 个 | 超时 430 ms。口径 rugl93 在「Neovim AI 的审查、审计与核验事实卡」主题下复核配置默认值：行号 453 L；种子 79904，且总线 GPIO；并发 30 任务 | 端口 /dev/ttyUSB0，且误报率 12 %。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - codecompanion.nvim 仓库：[https://github.com/olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Zed 的代码审查、审计与核验边界](./r07-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Emacs AI 的代码审查、审计与核验边界](./r07-019-emacs-ai.md)

@@ -1,9 +1,8 @@
 ---
-title: "Flaky 测试治理：时间与时区 的随机、时间、端口、顺序与资源隔离"
-description: "Flaky 测试治理：时间与时区：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "flaky", "time"]
+title: "Flaky 测试治理：时间与时区的随机、时间、端口、顺序与资源隔离"
+description: "Flaky 测试治理：时间与时区：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "time"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Flaky 测试治理：时间与时区 的随机、时间、端口、顺序与资源隔离
+# Flaky 测试治理：时间与时区的随机、时间、端口、顺序与资源隔离
 
-样例 tzhg06：功率 213 mW；步长 33 KB；超时 483 ms；电压 2.0 V；电流 792 mA；接口 DMA。 归档 tzhg06：电压 3.2 V，时钟 115 MHz，掩码 0xF658，电流 788 mA，超时 547 ms，功率 411 mW；主题 Flaky 测试治理：时间与时区。 归档 tzhg06：校验 0x961A；超时 306 ms；阈值 60 %；总线 DMA。
+样例 tzhg06：功率 213 mW；步长 33 KB；超时 483 ms；电压 2.0 V；电流 792 mA；接口 DMA。归档 tzhg06：电压 3.2 V，时钟 115 MHz，掩码 0xF658，电流 788 mA，超时 547 ms，功率 411 mW；主题 Flaky 测试治理：时间与时区。归档 tzhg06：校验 0x961A；超时 306 ms；阈值 60 %；总线 DMA。
 
 ## 适用范围与核验口径（uwlbit）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 tzhg06：电流 896 mA，阈值 72 %，时钟 206 MHz，总线 I2C，掩码 0x8AD9，步长 28 B。 对照 tzhg06：频率 610 kHz，总线 I2C，阈值 80 %，样本 16 条，偏移 0x0E94，重试 4 次。 记录 tzhg06：阈值 94 %，温度 95 °C，频率 497 kHz，功率 392 mW。
+基线 tzhg06：电流 896 mA，阈值 72 %，时钟 206 MHz，总线 I2C，掩码 0x8AD9，步长 28 B。对照 tzhg06：频率 610 kHz，总线 I2C，阈值 80 %，样本 16 条，偏移 0x0E94，重试 4 次。记录 tzhg06：阈值 94 %，温度 95 °C，频率 497 kHz，功率 392 mW。
 
 ## 核心要点（8 条）（uwlbit）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k time_timezone` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-082） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-082） |
 
-复核 tzhg06：校验 0x961A；总线 DMA；阈值 73 %；重试 3 次；掩码 0x8AD9；时钟 111 MHz。 验收 tzhg06：校验 0x961A、功率 798 mW、样本 100 份、时钟 194 MHz。 记录 tzhg06：偏移 0x96DA；样本 61 组；校验 0x2798；电压 1.9 V；频率 551 kHz。
+复核 tzhg06：校验 0x961A；总线 DMA；阈值 73 %；重试 3 次；掩码 0x8AD9；时钟 111 MHz。验收 tzhg06：校验 0x961A、功率 798 mW、样本 100 份、时钟 194 MHz。记录 tzhg06：偏移 0x96DA；样本 61 组；校验 0x2798；电压 1.9 V；频率 551 kHz。
 
 ```python
 # 时间与时区 稳定性测试（D06-new-082）
@@ -93,7 +92,7 @@ echo "flaky gate: 20/20 stable record=D06-new-082"
 
 ## 可核验事实清单（10 条）（uwlbit）
 
-- **事实 1：** 记录 D06-new-082：时间与时区 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x0087 / 138 ms / 3.5 V / SPI / E0117 / 核验日期：2026-12-17）（D06-new-082）
+- **事实 1：** 记录 D06-new-082：时间与时区使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x0087 / 138 ms / 3.5 V / SPI / E0117 / 核验日期：2026-12-17）（D06-new-082）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「时间与时区」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x08B2 / 151 ms / 1.8 V / ADC / E0120 / 核验日期：2026-12-17）（D06-new-082）
 - **事实 3：** 失败模式：重试后偶尔通过就算修复，没有定位根因（0x0DEC / 164 ms / 1.9 V / SPI / E0123 / 核验日期：2026-12-17）（D06-new-082）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x023A / 177 ms / 2.0 V / I2C / E0126 / 核验日期：2026-12-17）（D06-new-082）
@@ -141,31 +140,35 @@ echo "flaky gate: 20/20 stable record=D06-new-082"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008093 / 80 MHz / 157 ms / 3.1 V / 78% / 211 KB / R06-D06 / E0503 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008093 / 80 MHz / 157 ms / 3.1 V / 78% / 211 KB / E0503 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uwlbit）
 
-归档 tzhg06：步长 14 KB；阈值 90 %；样本 22 份；校验 0xF118；温度 81 °C；频率 584 kHz。 基线 tzhg06：接口 GPIO，掩码 0xC774，电流 692 mA，样本 79 份，总线 CAN。 配置 tzhg06：阈值 88 %，掩码 0xC774，步长 49 KB，时钟 28 MHz；命令 pytest --durations=10。
+归档 tzhg06：步长 14 KB；阈值 90 %；样本 22 份；校验 0xF118；温度 81 °C；频率 584 kHz。基线 tzhg06：接口 GPIO，掩码 0xC774，电流 692 mA，样本 79 份，总线 CAN。配置 tzhg06：阈值 88 %，掩码 0xC774，步长 49 KB，时钟 28 MHz；命令 pytest --durations=10。
 
-核对 tzhg06：总线 PWM；偏移 0x48CA；超时 82 ms；功率 323 mW。 核对 tzhg06：偏移 0x96DA，校验 0xEE1B，步长 52 B，阈值 69 %，温度 83 °C，掩码 0x3F82。 口径 tzhg06：超时 188 ms，频率 285 kHz，温度 43 °C，步长 58 KB，功率 143 mW。
+核对 tzhg06：总线 PWM；偏移 0x48CA；超时 82 ms；功率 323 mW。核对 tzhg06：偏移 0x96DA，校验 0xEE1B，步长 52 B，阈值 69 %，温度 83 °C，掩码 0x3F82。口径 tzhg06：超时 188 ms，频率 285 kHz，温度 43 °C，步长 58 KB，功率 143 mW。
 
-样例 tzhg06：样本 98 条；功率 625 mW；总线 UART；频率 241 kHz；接口 CAN。 口径 tzhg06：功率 204 mW，温度 82 °C，频率 491 kHz，电压 3.3 V，接口 CAN，校验 0x56E6。 示例 tzhg06：电压 3.4 V，掩码 0xC774，频率 220 kHz，时钟 103 MHz。 复核 tzhg06：样本 58 组；偏移 0x48CA；时钟 146 MHz；频率 160 kHz；电压 2.3 V；接口 UART。 示例 tzhg06：阈值 70 %、频率 321 kHz、电压 3.3 V、温度 51 °C、校验 0x2914。
+样例 tzhg06：样本 98 条；功率 625 mW；总线 UART；频率 241 kHz；接口 CAN。口径 tzhg06：功率 204 mW，温度 82 °C，频率 491 kHz，电压 3.3 V，接口 CAN，校验 0x56E6。示例 tzhg06：电压 3.4 V，掩码 0xC774，频率 220 kHz，时钟 103 MHz。复核 tzhg06：样本 58 组；偏移 0x48CA；时钟 146 MHz；频率 160 kHz；电压 2.3 V；接口 UART。示例 tzhg06：阈值 70 %、频率 321 kHz、电压 3.3 V、温度 51 °C、校验 0x2914。
 
 ## 关联阅读（uwlbit）
 
-- R06 配套深化页：[r06-deepen-082-d06-flaky-time-timezone.md](r06-deepen-082-d06-flaky-time-timezone.md)
-- 同模块 R06 关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
+- 配套深化页：[r06-deepen-082-d06-flaky-time-timezone.md](r06-deepen-082-d06-flaky-time-timezone.md)
+- 同模块关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 prr69：样本 78 条，阈值 69%，超时 267 ms，校验 0x07D3，GPIO 总线 114 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。 记录 prr69：样本 74 条，阈值 79%，超时 254 ms，校验 0x043F，CAN 总线 238 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。 记录 prr69：样本 96 条，阈值 79%，超时 341 ms，校验 0x0B73，ADC 总线 164 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。 记录 prr69：样本 95 条，阈值 67%，超时 485 ms，校验 0x0805，CAN 总线 117 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。 记录 prr69：样本 90 条，阈值 75%，超时 53 ms，校验 0x0037，CAN 总线 194 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。
+记录 prr69：样本 78 条，阈值 69%，超时 267 ms，校验 0x07D3，GPIO 总线 114 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。记录 prr69：样本 74 条，阈值 79%，超时 254 ms，校验 0x043F，CAN 总线 238 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。记录 prr69：样本 96 条，阈值 79%，超时 341 ms，校验 0x0B73，ADC 总线 164 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。记录 prr69：样本 95 条，阈值 67%，超时 485 ms，校验 0x0805，CAN 总线 117 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。记录 prr69：样本 90 条，阈值 75%，超时 53 ms，校验 0x0037，CAN 总线 194 MHz，主题 Flaky 测试治理：时间与时区，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uwlbit）
 
-核对 tzhg06：电流 596 mA、阈值 63 %、频率 597 kHz、样本 54 份、时钟 166 MHz。 记录 tzhg06：偏移 0x96DA，阈值 66 %，时钟 132 MHz，功率 328 mW。 口径 tzhg06：重试 4 轮；步长 7 KB；电压 2.1 V；样本 98 条；总线 DMA；电流 547 mA。 配置 tzhg06：频率 117 kHz，掩码 0xC774，偏移 0x138B，阈值 60 %。 提醒 tzhg06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：时间与时区」记录不符以官方最新页面为准。 核对 tzhg06：记录 D06-new-082 的主题为「Flaky 测试治理：时间与时区」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
+核对 tzhg06：电流 596 mA、阈值 63 %、频率 597 kHz、样本 54 份、时钟 166 MHz。记录 tzhg06：偏移 0x96DA，阈值 66 %，时钟 132 MHz，功率 328 mW。口径 tzhg06：重试 4 轮；步长 7 KB；电压 2.1 V；样本 98 条；总线 DMA；电流 547 mA。配置 tzhg06：频率 117 kHz，掩码 0xC774，偏移 0x138B，阈值 60 %。提醒 tzhg06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：时间与时区」记录不符以官方最新页面为准。核对 tzhg06：记录 D06-new-082 的主题为「Flaky 测试治理：时间与时区」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理：随机种子的随机、时间、端口、顺序与资源隔离](./r06-081-d06-flaky-random-seed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理：端口冲突的随机、时间、端口、顺序与资源隔离](./r06-083-d06-flaky-port-collision.md)

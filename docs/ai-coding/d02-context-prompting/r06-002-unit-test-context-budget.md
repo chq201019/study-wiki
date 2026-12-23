@@ -1,9 +1,8 @@
 ---
-title: "提示工程：单元测试任务书 的上下文预算与分层"
-description: "单元测试任务书 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "unit-test", "context-budget"]
+title: "提示工程：单元测试任务书的上下文预算与分层"
+description: "单元测试任务书 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：单元测试任务书 的上下文预算与分层
+# 提示工程：单元测试任务书的上下文预算与分层
 
-样例 ofai74：校验 0x305D，电压 2.8 V，步长 22 B，频率 464 kHz。 基线 ofai74：步长 61 KB；时钟 217 MHz；校验 0xEA19；频率 49 kHz；温度 84 °C；主题 单元测试任务书 · 上下文预算与分层。 跟踪 ofai74：电压 3.1 V，温度 92 °C，样本 78 条，校验 0x712F，阈值 66 %。
+样例 ofai74：校验 0x305D，电压 2.8 V，步长 22 B，频率 464 kHz。基线 ofai74：步长 61 KB；时钟 217 MHz；校验 0xEA19；频率 49 kHz；温度 84 °C；主题单元测试任务书 · 上下文预算与分层。跟踪 ofai74：电压 3.1 V，温度 92 °C，样本 78 条，校验 0x712F，阈值 66 %。
 
 ## 适用范围与核验口径（brklmc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ofai74：掩码 0x5189，步长 22 B，功率 165 mW，温度 45 °C，阈值 59 %，频率 269 kHz。 示例 ofai74：校验 0x305D，步长 19 KB，接口 ADC，频率 498 kHz，掩码 0x34DA，偏移 0xD8EC。 归档 ofai74：总线 GPIO，步长 5 B，重试 5 轮，超时 484 ms，接口 UART。
+记录 ofai74：掩码 0x5189，步长 22 B，功率 165 mW，温度 45 °C，阈值 59 %，频率 269 kHz。示例 ofai74：校验 0x305D，步长 19 KB，接口 ADC，频率 498 kHz，掩码 0x34DA，偏移 0xD8EC。归档 ofai74：总线 GPIO，步长 5 B，重试 5 轮，超时 484 ms，接口 UART。
 
 ## 核心要点（8 条）（brklmc）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-002） |
 | `promptfoo eval -c eval_unit-test-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-002） |
 
-配置 ofai74：功率 217 mW；频率 89 kHz；样本 67 条；电压 2.7 V；阈值 57 %。 验收 ofai74：总线 UART，接口 CAN，样本 92 组，功率 200 mW，偏移 0x4F6B。 记录 ofai74：重试 2 次；步长 48 B；时钟 101 MHz；样本 116 份；偏移 0x4F6B。
+配置 ofai74：功率 217 mW；频率 89 kHz；样本 67 条；电压 2.7 V；阈值 57 %。验收 ofai74：总线 UART，接口 CAN，样本 92 组，功率 200 mW，偏移 0x4F6B。记录 ofai74：重试 2 次；步长 48 B；时钟 101 MHz；样本 116 份；偏移 0x4F6B。
 
 ```markdown
 # 任务书模板：单元测试任务书 · 上下文预算与分层（D02-new-002）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F06B / 136 MHz / 117 ms / 3.4 V / 86% / 171 KB / R06-D02 / E0756 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F06B / 136 MHz / 117 ms / 3.4 V / 86% / 171 KB / E0756 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（brklmc）
 
-归档 ofai74：重试 5 次，偏移 0xEA2F，总线 GPIO，校验 0x712F，掩码 0x34DA，步长 39 B。 口径 ofai74：总线 CAN，步长 18 B，偏移 0x0299，频率 304 kHz。 配置 ofai74：频率 768 kHz，样本 91 份，超时 167 ms，步长 22 KB，阈值 57 %；命令 promptfoo eval -c promptfooconfig.yaml。
+归档 ofai74：重试 5 次，偏移 0xEA2F，总线 GPIO，校验 0x712F，掩码 0x34DA，步长 39 B。口径 ofai74：总线 CAN，步长 18 B，偏移 0x0299，频率 304 kHz。配置 ofai74：频率 768 kHz，样本 91 份，超时 167 ms，步长 22 KB，阈值 57 %；命令 promptfoo eval -c promptfooconfig.yaml。
 
-口径 ofai74：步长 31 KB、频率 705 kHz、时钟 95 MHz、重试 2 轮。 样例 ofai74：电流 268 mA、频率 202 kHz、阈值 85 %、超时 346 ms、功率 529 mW、接口 PWM。 示例 ofai74：时钟 168 MHz；接口 SPI；校验 0xEA19；阈值 94 %；掩码 0x34DA；频率 436 kHz。
+口径 ofai74：步长 31 KB、频率 705 kHz、时钟 95 MHz、重试 2 轮。样例 ofai74：电流 268 mA、频率 202 kHz、阈值 85 %、超时 346 ms、功率 529 mW、接口 PWM。示例 ofai74：时钟 168 MHz；接口 SPI；校验 0xEA19；阈值 94 %；掩码 0x34DA；频率 436 kHz。
 
-示例 ofai74：掩码 0x5189，频率 458 kHz，偏移 0x0299，温度 25 °C。 记录 ofai74：掩码 0x5189，功率 786 mW，电流 553 mA，温度 89 °C，接口 UART。 对照 ofai74：超时 591 ms，时钟 207 MHz，步长 59 KB，掩码 0x52D3。 基线 ofai74：样本 64 份，频率 598 kHz，时钟 195 MHz，校验 0x712F。 配置 ofai74：重试 4 轮；掩码 0x0D0D；电压 2.7 V；电流 276 mA；功率 775 mW；温度 74 °C。
+示例 ofai74：掩码 0x5189，频率 458 kHz，偏移 0x0299，温度 25 °C。记录 ofai74：掩码 0x5189，功率 786 mW，电流 553 mA，温度 89 °C，接口 UART。对照 ofai74：超时 591 ms，时钟 207 MHz，步长 59 KB，掩码 0x52D3。基线 ofai74：样本 64 份，频率 598 kHz，时钟 195 MHz，校验 0x712F。配置 ofai74：重试 4 轮；掩码 0x0D0D；电压 2.7 V；电流 276 mA；功率 775 mW；温度 74 °C。
 
 ## 关联阅读（brklmc）
 
-- R06 配套深化页：[r06-deepen-002-unit-test-context-budget.md](r06-deepen-002-unit-test-context-budget.md)
-- 同模块 R06 关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
+- 配套深化页：[r06-deepen-002-unit-test-context-budget.md](r06-deepen-002-unit-test-context-budget.md)
+- 同模块关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（brklmc）
 
-核对 ofai74：重试 2 次；步长 11 KB；样本 113 组；校验 0x712F。 样例 ofai74：频率 394 kHz；阈值 80 %；样本 66 份；时钟 86 MHz；功率 366 mW；温度 83 °C。 归档 ofai74：样本 113 组、超时 74 ms、接口 SPI、功率 441 mW、掩码 0x34DA。 核对 ofai74：步长 42 KB；阈值 60 %；电压 2.9 V；接口 PWM；温度 39 °C；超时 496 ms。 提醒 ofai74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 ofai74：记录 D02-new-002 的主题为「单元测试任务书 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+核对 ofai74：重试 2 次；步长 11 KB；样本 113 组；校验 0x712F。样例 ofai74：频率 394 kHz；阈值 80 %；样本 66 份；时钟 86 MHz；功率 366 mW；温度 83 °C。归档 ofai74：样本 113 组、超时 74 ms、接口 SPI、功率 441 mW、掩码 0x34DA。核对 ofai74：步长 42 KB；阈值 60 %；电压 2.9 V；接口 PWM；温度 39 °C；超时 496 ms。提醒 ofai74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 上下文预算与分层」记录不符以官方最新页面为准。核对 ofai74：记录 D02-new-002 的主题为「单元测试任务书 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-001-unit-test-task-brief](./r06-001-unit-test-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-003-unit-test-few-shot](./r06-003-unit-test-few-shot.md)

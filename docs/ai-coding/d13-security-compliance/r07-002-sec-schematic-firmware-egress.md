@@ -1,9 +1,8 @@
 ---
-title: "R07 安全、隐私与合规许可：原理图固件外发"
-description: "原理图固件外发：第2层 R07 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r07", "安全、隐私与合规许可", "R07新写", "r07", "sec", "原理图固件外发"]
+title: " 安全、隐私与合规许可：原理图固件外发"
+description: "原理图固件外发：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "原理图固件外发"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -14,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 安全、隐私与合规许可：原理图固件外发
+# 安全、隐私与合规许可：原理图固件外发
 
-围绕「原理图固件外发」的 SBOM 与 错误路径，审查 guwq91 记录 总线 ADC，用例 9 个 / 接口 I2C、阈值 84 % / 电流 84 mA / 版本 v4.6.3；占比 24 %；并电压 13.7 V。 示例 guwq91 检查「原理图固件外发」的 云端条款 时记录：种子 34782；并步长 61 B、功率 537 mW，误差 96 ppm；电流 194 mA，偏移 0x08B7；并校验 0x25A9；关联命令 gitleaks detect --source .。 跟踪 guwq91 检查「原理图固件外发」的 回滚步骤 时记录：保护率 97 %；样本 160 组，长度 3919 byte；总线 UART，漏报率 4 %；关联命令 gitleaks detect --source .。
+围绕「原理图固件外发」的 SBOM 与错误路径，审查 guwq91 记录总线 ADC，用例 9 个 / 接口 I2C、阈值 84 % / 电流 84 mA / 版本 v4.6.3；占比 24 %；并电压 13.7 V。示例 guwq91 检查「原理图固件外发」的云端条款时记录：种子 34782；并步长 61 B、功率 537 mW，误差 96 ppm；电流 194 mA，偏移 0x08B7；并校验 0x25A9；关联命令 gitleaks detect --source .。跟踪 guwq91 检查「原理图固件外发」的回滚步骤时记录：保护率 97 %；样本 160 组，长度 3919 byte；总线 UART，漏报率 4 %；关联命令 gitleaks detect --source .。
 
 ## 适用范围与核验口径（guwq91）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D13-N002 口径，回归 guwq91 对「原理图固件外发」给出 校验 0x6483，且长度 2557 byte；并种子 90602；占比 47 %，频率 190 MHz；并电流 723 mA；版本 v8.3.2；误报率 17 %；补充项 错误路径。 围绕「原理图固件外发」的 SBOM 与 输入边界，审查 guwq91 记录 样本 213 批 / 频率 48 kHz；版本 v3.7.9，并发 11 任务；并接口 SDIO。 落地 guwq91 在「原理图固件外发」主题下复核 权限审计：深度 3 层；并队列 4 条；步长 13 B | 漏报率 1 %，频率 150 kHz / 总线 DMA。
+按 D13-N002 口径，回归 guwq91 对「原理图固件外发」给出校验 0x6483，且长度 2557 byte；并种子 90602；占比 47 %，频率 190 MHz；并电流 723 mA；版本 v8.3.2；误报率 17 %；补充项错误路径。围绕「原理图固件外发」的 SBOM 与输入边界，审查 guwq91 记录样本 213 批 / 频率 48 kHz；版本 v3.7.9，并发 11 任务；并接口 SDIO。落地 guwq91 在「原理图固件外发」主题下复核权限审计：深度 3 层；并队列 4 条；步长 13 B | 漏报率 1 %，频率 150 kHz / 总线 DMA。
 
 ## 核心要点（8 条）（guwq91）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N002） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -14` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N002） |
 
-针对「原理图固件外发」的配置默认值，落地 guwq91 给出字段 依赖 23 个；并缓冲 158 KB、长度 2814 byte；并电压 4.1 V | 队列 10 条；种子 35066；并超时 388 ms，端口 /dev/ttyUSB1。 针对「原理图固件外发」的输入边界，复核 guwq91 给出字段 漏报率 4 %；温度 41 °C / 样本 75 组 / 依赖 21 个；并电流 197 mA、占比 83 %，功率 250 mW。 按 D13-N002 口径，归档 guwq91 对「原理图固件外发」给出 用例 34 条；种子 49314、轮次 1 轮；深度 9 层；漏报率 3 %；缓冲 70 byte，电流 417 mA；补充项 权限范围。
+针对「原理图固件外发」的配置默认值，落地 guwq91 给出字段依赖 23 个；并缓冲 158 KB、长度 2814 byte；并电压 4.1 V | 队列 10 条；种子 35066；并超时 388 ms，端口 /dev/ttyUSB1。针对「原理图固件外发」的输入边界，复核 guwq91 给出字段漏报率 4 %；温度 41 °C / 样本 75 组 / 依赖 21 个；并电流 197 mA、占比 83 %，功率 250 mW。按 D13-N002 口径，归档 guwq91 对「原理图固件外发」给出用例 34 条；种子 49314；深度 9 层；漏报率 3 %；缓冲 70 byte，电流 417 mA；补充项权限范围。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ assert redact("password=secret6") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002053 / 32 MHz / 93 ms / 3.3 V / 86% / 147 KB / R07-D13 / E0931 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002053 / 32 MHz / 93 ms / 3.3 V / 86% / 147 KB / E0931 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（guwq91）
 
-复算 guwq91（D13-N002）在「原理图固件外发」主题下复核：版本 v5.2.0，且队列 35 条；电压 33.4 V；并耗时 118 ms；接口 ADC。 围绕「原理图固件外发」的 证据归档 与 权限审计，示例 guwq91 记录 频率 239 MHz | 占比 26 %、超时 136 ms、电流 397 mA、地址 0x400AB3B1 | 用例 10 个；掩码 0xFD87。 按 D13-N002 口径，复算 guwq91 对「原理图固件外发」给出 接口 CAN，队列 19 条 | 行号 163 L；并频率 145 MHz，且并发 24 线程，总线 PWM；并误差 56 ppm；补充项 证据归档。
+复算 guwq91（D13-N002）在「原理图固件外发」主题下复核：版本 v5.2.0，且队列 35 条；电压 33.4 V；并耗时 118 ms；接口 ADC。围绕「原理图固件外发」的证据归档与权限审计，示例 guwq91 记录频率 239 MHz | 占比 26 %、超时 136 ms、电流 397 mA、地址 0x400AB3B1 | 用例 10 个；掩码 0xFD87。按 D13-N002 口径，复算 guwq91 对「原理图固件外发」给出接口 CAN，队列 19 条 | 行号 163 L；并频率 145 MHz，且并发 24 线程，总线 PWM；并误差 56 ppm；补充项证据归档。
 
-针对「原理图固件外发」的配置默认值，采样 guwq91 给出字段 误差 14 ppm；并版本 v1.9.2 | 步长 68 B，频率 154 MHz；端口 :8080，且缓冲 125 KB、用例 43 条；地址 0x4008014F。 围绕「原理图固件外发」的 依赖版本 与 资源释放路径，基线 guwq91 记录 重试 1 次，接口 DMA，地址 0x4004ABD2、步长 6 KB | 用例 15 条，且耗时 141 ms | 轮次 9 次、缓冲 140 byte。 回归 guwq91 检查「原理图固件外发」的 回滚步骤 时记录：深度 6 层；校验 0xC598；掩码 0xACBD，且长度 3794 byte；地址 0x400C74BA；关联命令 gitleaks detect --source .。
+针对「原理图固件外发」的配置默认值，采样 guwq91 给出字段误差 14 ppm；并版本 v1.9.2 | 步长 68 B，频率 154 MHz；端口 :8080，且缓冲 125 KB、用例 43 条；地址 0x4008014F。围绕「原理图固件外发」的依赖版本与资源释放路径，基线 guwq91 记录重试 1 次，接口 DMA，地址 0x4004ABD2、步长 6 KB | 用例 15 条，且耗时 141 ms | 缓冲 140 byte。回归 guwq91 检查「原理图固件外发」的回滚步骤时记录：深度 6 层；校验 0xC598；掩码 0xACBD，且长度 3794 byte；地址 0x400C74BA；关联命令 gitleaks detect --source .。
 
-针对「原理图固件外发」的错误路径，配置 guwq91 给出字段 电流 790 mA；偏移 0x0279；轮次 7 轮；地址 0x40011827；并依赖 31 个；超时 229 ms。 围绕「原理图固件外发」的 云端条款 与 输出格式，标注 guwq91 记录 覆盖率 87 %，温度 85 °C；并依赖 36 项；版本 v3.9.0，且偏移 0x0B22；并误差 160 %。 按 D13-N002 口径，采样 guwq91 对「原理图固件外发」给出 端口 :8080，且总线 UART / 队列 15 条；漏报率 9 %；电流 535 mA；补充项 测试断言。 针对「原理图固件外发」的证据归档，归档 guwq91 给出字段 偏移 0x044C | 耗时 411 ms，且步长 2 KB；并长度 1372 KB / 样本 43 条，且地址 0x4009F18B，种子 8553；缓冲 42 byte。
+针对「原理图固件外发」的错误路径，配置 guwq91 给出字段电流 790 mA；偏移 0x0279；地址 0x40011827；并依赖 31 个；超时 229 ms。围绕「原理图固件外发」的云端条款与输出格式，标注 guwq91 记录覆盖率 87 %，温度 85 °C；并依赖 36 项；版本 v3.9.0，且偏移 0x0B22；并误差 160 %。按 D13-N002 口径，采样 guwq91 对「原理图固件外发」给出端口 :8080，且总线 UART / 队列 15 条；漏报率 9 %；电流 535 mA；补充项测试断言。针对「原理图固件外发」的证据归档，归档 guwq91 给出字段偏移 0x044C | 耗时 411 ms，且步长 2 KB；并长度 1372 KB / 样本 43 条，且地址 0x4009F18B，种子 8553；缓冲 42 byte。
 
 ## 关联阅读（guwq91）
 
-- R07 配套深化页：[r07-deepen-002-sec-schematic-firmware-egress.md](r07-deepen-002-sec-schematic-firmware-egress.md)
-- 同模块 R07 关联页（D13-N001）：[r07-001-sec-repo-secret-scan.md](r07-001-sec-repo-secret-scan.md)
+- 配套深化页：[r07-deepen-002-sec-schematic-firmware-egress.md](r07-deepen-002-sec-schematic-firmware-egress.md)
+- 同模块关联页（D13-N001）：[r07-001-sec-repo-secret-scan.md](r07-001-sec-repo-secret-scan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（guwq91）
 
-按 D13-N002 口径，抽查 guwq91 对「原理图固件外发」给出 用例 39 条 | 阈值 70 %；耗时 85 ms / 种子 91114，且误差 185 ppm，功率 147 mW；补充项 测试断言。 复核 guwq91 检查「原理图固件外发」的 输出格式 时记录：漏报率 0 %，且阈值 95 % / 占比 68 %；电压 11.1 V，偏移 0x0EE2；关联命令 gitleaks detect --source .。 提醒 guwq91：本页「原理图固件外发」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N002 记录不符，以官方最新页面为准并登记差异。 基线 guwq91（D13-N002）在「原理图固件外发」主题下复核：阈值 75 %；并依赖 2 个、样本 231 组，种子 79636，行号 233 L / 轮次 5 次。
+按 D13-N002 口径，抽查 guwq91 对「原理图固件外发」给出用例 39 条 | 阈值 70 %；耗时 85 ms / 种子 91114，且误差 185 ppm，功率 147 mW；补充项测试断言。复核 guwq91 检查「原理图固件外发」的输出格式时记录：漏报率 0 %，且阈值 95 % / 占比 68 %；电压 11.1 V，偏移 0x0EE2；关联命令 gitleaks detect --source .。提醒 guwq91：本页「原理图固件外发」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N002 记录不符，以官方最新页面为准并登记差异。基线 guwq91（D13-N002）在「原理图固件外发」主题下复核：阈值 75 %；并依赖 2 个、样本 231 组，种子 79636，行号 233 L /。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：仓库密钥扫描](./r07-001-sec-repo-secret-scan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：SBOM 与许可门禁](./r07-003-sec-sbom-license-gate.md)

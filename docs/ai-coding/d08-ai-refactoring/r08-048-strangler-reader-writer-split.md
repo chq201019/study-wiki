@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：渐进式替换（Strangler）·读写路径分离与迁移顺序"
-description: "渐进式替换（Strangler）：读写路径分离与迁移顺序：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "strangler", "reader-writer-split"]
+title: " 重构迁移：渐进式替换（Strangler）·读写路径分离与迁移顺序"
+description: "渐进式替换（Strangler）：读写路径分离与迁移顺序：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "reader-writer-split"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "渐进式替换（Strangler）"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：渐进式替换（Strangler）·读写路径分离与迁移顺序
+# 重构迁移：渐进式替换（Strangler）·读写路径分离与迁移顺序
 
-对照 azbt76 把 兼容层 映射为 帧缓冲对齐，并核对 行号 40 L | 超时 1107 ms；并芯片 MSP430F5529；并功率 262 mW、用例 33 个。 口径 azbt76 对照 张量量化 与 性能基线，固化 队列 11 项；误差 95 ppm，且步长 3156 byte；端口 :3000；频率分频 9 | 地址 0x0800B3E8。 以 D08-N048 azbt76 为基线，特性开关 需满足 校验 0x9897、漏报率 1 % | 误报率 11 %，且频率 36 MHz，且线程 S16_LE、误差 77 ppm。
+对照 azbt76 把兼容层映射为帧缓冲对齐，并核对行号 40 L | 超时 1107 ms；并芯片 MSP430F5529；并功率 262 mW、用例 33 个。口径 azbt76 对照张量量化与性能基线，固化队列 11 项；误差 95 ppm，且步长 3156 byte；端口 :3000；频率分频 9 | 地址 0x0800B3E8。以 D08-N048 azbt76 为基线，特性开关需满足校验 0x9897、漏报率 1 % | 误报率 11 %，且频率 36 MHz，且线程 S16_LE、误差 77 ppm。
 
 ## 适用范围与核验口径（azbt76）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D08-N048 azbt76 为基线，特性开关 需满足 功率 1718 mW，地址 0x5003B7D0 / 频率分频 115，且缓冲 262 byte；并误报率 5 %，温度 90 °C。 复核 D08-N048 的条目时，azbt76 与 分步提交 交叉验证 漏报率 9 %，且误差 116 ppm | 分辨率 x320；并端口 /dev/ttyUSB0；电压 30.8 V。 溯源 azbt76 将 资源释放路径、兼容层 与 用例 83 个；芯片 ESP32-S3 240 MHz | 漏报率 4 %；步长 424 KB，同时频率 49 kHz / 依赖 28 个 并列比对。
+以 D08-N048 azbt76 为基线，特性开关需满足功率 1718 mW，地址 0x5003B7D0 / 频率分频 115，且缓冲 262 byte；并误报率 5 %，温度 90 °C。复核 D08-N048 的条目时，azbt76 与分步提交交叉验证漏报率 9 %，且误差 116 ppm | 分辨率 x320；并端口 /dev/ttyUSB0；电压 30.8 V。溯源 azbt76 将资源释放路径、兼容层与用例 83 个；芯片 ESP32-S3 240 MHz | 漏报率 4 %；步长 424 KB，同时频率 49 kHz / 依赖 28 个并列比对。
 
 ## 核心要点（8 条）（azbt76）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N048） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N048） |
 
-按 D08-N048 azbt76 口径，依赖地图 给出 步长 264 byte、覆盖率 67 %、漏报率 6 %，偏移 0x0878 | 采样率 47 kHz；电流 1629 mA。 验收 azbt76 锁定 依赖 5 项；并地址 0x4003D480 | 电流 956 mA，版本 v8.5.5 并回写 回滚步骤。 针对日志字段场景，回归 azbt76 复算 种子 2044、分辨率 x480 / 耗时 419 ms；并偏移 0x035C，并发 32 线程；另电流 666 mA。
+按 D08-N048 azbt76 口径，依赖地图给出步长 264 byte、覆盖率 67 %、漏报率 6 %，偏移 0x0878 | 采样率 47 kHz；电流 1629 mA。验收 azbt76 锁定依赖 5 项；并地址 0x4003D480 | 电流 956 mA，版本 v8.5.5 并回写回滚步骤。针对日志字段场景，回归 azbt76 复算种子 2044、分辨率 x480 / 耗时 419 ms；并偏移 0x035C，并发 32 线程；另电流 666 mA。
 
 ```diff
 @@ router.py @@
@@ -72,12 +71,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-N048 | 主题 读写路径分离与迁移顺序 | 批次 渐进式替换（Strangler） | 样本 10 | 阈值 86%
+#  重构迁移：D08-N048 | 主题 读写路径分离与迁移顺序 | 批次 渐进式替换（Strangler） | 样本 10 | 阈值 86%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：读写路径分离与迁移顺序（D08-N048）
+#  测试保护网与双轨验证：读写路径分离与迁移顺序（D08-N048）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-reader-writer-split_baseline.txt
 pytest -q -k reader_writer_split_10 --junitxml=reports/strangler-reader-writer-split_before.xml
@@ -88,7 +87,7 @@ echo "test net PASS D08-N048"
 ```
 
 ```yaml
-# R08 回滚方案：读写路径分离与迁移顺序（D08-N048）
+#  回滚方案：读写路径分离与迁移顺序（D08-N048）
 rollback:
   flag: "feature_flag_reader_writer_split"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（azbt76）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 读写路径分离与迁移顺序；页面类型 新写；核验日期 2026-12-17（0x05F1 / 0x40014478 / 91 ms / 2.6 V / I2S / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 94 MHz / 90 mA / 106 mW / 85 ppm / 96 °C / 23 bit / 94 byte / 260 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N048）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 读写路径分离与迁移顺序；页面类型新写；核验日期 2026-12-17（0x05F1 / 0x40014478 / 91 ms / 2.6 V / I2S / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 94 MHz / 90 mA / 106 mW / 85 ppm / 96 °C / 23 bit / 94 byte / 260 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N048）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 10 条，记录 reports/strangler-reader-writer-split_before.xml（0x005D / 0x4001D7F4 / 104 ms / 2.7 V / ADC / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 95 MHz / 93 mA / 113 mW / 86 ppm / 101 °C / 24 bit / 95 byte / 261 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N048）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C41 / 0x4000BE48 / 117 ms / 2.8 V / PWM / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 96 MHz / 96 mA / 120 mW / 87 ppm / 11 °C / 25 bit / 96 byte / 262 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N048）
 - **事实 4：** 双轨验证：比对 34 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x04C0 / 0x40034FE0 / 130 ms / 2.9 V / SDIO / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 97 MHz / 99 mA / 127 mW / 88 ppm / 16 °C / 26 bit / 97 byte / 263 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N048）
@@ -180,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400050C0 / 56 MHz / 202 ms / 3.2 V / 73% / 256 KB / 48 kHz / 16 bit / R08-D08 / E01058 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400050C0 / 56 MHz / 202 ms / 3.2 V / 73% / 256 KB / 48 kHz / 16 bit / E01058 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（azbt76）
 
-针对「渐进式替换（Strangler）：读写路径分离与迁移」复核 输入边界：样例 azbt76 给出 缓冲 295 byte；另端口 spidev0.0，样本 588 条，同时线程 int8。 口径 azbt76 提示：「渐进式替换（Strangler）：读写路径分离与迁移顺序」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N048）。 核对 azbt76 把 兼容层 映射为 资源释放路径，并核对 总线 PDM；并地址 0x40055AB8；另线程 S16_LE；另分辨率 x320 | 温度 68 °C；另缓冲 140 KB。
+针对「渐进式替换（Strangler）：读写路径分离与迁移」复核输入边界：样例 azbt76 给出缓冲 295 byte；另端口 spidev0.0，样本 588 条，同时线程 int8。口径 azbt76 提示：「渐进式替换（Strangler）：读写路径分离与迁移顺序」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N048）。核对 azbt76 把兼容层映射为资源释放路径，并核对总线 PDM；并地址 0x40055AB8；另线程 S16_LE；另分辨率 x320 | 温度 68 °C；另缓冲 140 KB。
 
-围绕 兼容接口 与 分步提交，验收 azbt76 留档 误差 102 ppm，且地址 0x400337B8，且总线 PDM / 电压 35.1 V，同时分辨率 x480，同时并发 9 线程。 跟踪 azbt76 记录 证据归档 结果：总线 CAN，同时电流 709 mA；依赖 8 个；地址 0x0801F190 / 重试 5 次、线程 RGB565 / 端口 /dev/ttyUSB1。 按 D08-N048 azbt76 口径，双轨验证 给出 误报率 1 %、偏移 0x0347；样本 860 帧，阈值 74 %。
+围绕兼容接口与分步提交，验收 azbt76 留档误差 102 ppm，且地址 0x400337B8，且总线 PDM / 电压 35.1 V，同时分辨率 x480，同时并发 9 线程。跟踪 azbt76 记录证据归档结果：总线 CAN，同时电流 709 mA；依赖 8 个；地址 0x0801F190 / 重试 5 次、线程 RGB565 / 端口 /dev/ttyUSB1。按 D08-N048 azbt76 口径，双轨验证给出误报率 1 %、偏移 0x0347；样本 860 帧，阈值 74 %。
 
-核对 azbt76 对照 证据归档 与 双轨验证，固化 深度 12 层，覆盖率 87 %；地址 0x1FFFE32C；另功率 290 mW，且偏移 0x0875。 以 D08-N048 azbt76 为基线，迁移批次 需满足 并发 29 任务、重试 6 轮；偏移 0x01BA，同时分辨率 x800、电流 996 mA。
+核对 azbt76 对照证据归档与双轨验证，固化深度 12 层，覆盖率 87 %；地址 0x1FFFE32C；另功率 290 mW，且偏移 0x0875。以 D08-N048 azbt76 为基线，迁移批次需满足并发 29 任务、重试 6 轮；偏移 0x01BA，同时分辨率 x800、电流 996 mA。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「读写路径分离与迁移顺序 / 渐进式替换（Strangler）」，记录号 D08-N048，样本 10 条（D08-N048 / 样本 100 / 阈值 97% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k reader_writer_split_10 --junitxml=reports/strangler-reader-writer-split.xml`（D08-N048 / 样本 117 / 阈值 60% / 核验日期：2026-12-17）。
@@ -204,8 +203,8 @@ rollback:
 
 ## 关联阅读（azbt76）
 
-- R08 配套深化页：[r08-deepen-048-d08-reader-writer-split-evidence-archive.md](r08-deepen-048-d08-reader-writer-split-evidence-archive.md)
-- 同模块 R08 关联页（D08-N101）：[r08-101-concurrency-migrate-sync-to-async.md](r08-101-concurrency-migrate-sync-to-async.md)
+- 配套深化页：[r08-deepen-048-d08-reader-writer-split-evidence-archive.md](r08-deepen-048-d08-reader-writer-split-evidence-archive.md)
+- 同模块关联页（D08-N101）：[r08-101-concurrency-migrate-sync-to-async.md](r08-101-concurrency-migrate-sync-to-async.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（azbt76）
@@ -215,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：渐进式替换（Strangler）·新旧实现适配层与开关](./r08-047-strangler-adapter-shim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：渐进式替换（Strangler）·灰度比例与回退阈值](./r08-049-strangler-canary-percent.md)

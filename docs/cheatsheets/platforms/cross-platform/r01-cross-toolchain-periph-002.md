@@ -1,15 +1,13 @@
 ---
-title: "跨平台工具链命令 外设/寄存器速查表：DAC / 模拟输出（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-002）"
-description: "跨平台工具链命令 外设/寄存器速查表：DAC / 模拟输出；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与 各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台工具链命令外设/寄存器速查表：DAC / 模拟输出（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）"
+description: "跨平台工具链命令外设/寄存器速查表：DAC / 模拟输出；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台工具链命令 / ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux / 各工具链 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "跨平台工具链命令 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台工具链命令 外设/寄存器速查表：DAC / 模拟输出（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-002）
+# 跨平台工具链命令外设/寄存器速查表：DAC / 模拟输出（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）
 
-> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台工具链命令（R01）
+# 跨平台检查片段：跨平台工具链命令
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：DAC / 模拟输出
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 跨平台工具链命令「DAC / 模拟输出」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立跨平台工具链命令「DAC / 模拟输出」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压。
 - 边界条件：地址错/工具选错/权限不足；统一 CI 脚本与版本记录。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台工具链命令 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台工具链命令对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-toolchain-periph-006](./r01-cross-toolchain-periph-006.md)
+
+---
+
+**上一篇**：[跨平台工具链命令外设/寄存器速查表：跨平台 DMA（ESP-IDF / STM32CubeID](./r01-cross-toolchain-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令外设/寄存器速查表：跨平台 Flash/NVS（ESP-IDF / STM32](./r01-cross-toolchain-periph-003.md)

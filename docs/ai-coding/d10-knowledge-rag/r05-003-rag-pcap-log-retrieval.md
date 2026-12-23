@@ -1,9 +1,8 @@
 ---
 title: "抓包与日志检索——面向LoRaWAN的操作与验收"
-description: "把 pcap 摘要与串口日志转成可检索片段，支持按时间/错误码/流检索；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r05", "知识库与 RAG", "新写", "lorawan", "topic/lorawan"]
+description: "把 pcap 摘要与串口日志转成可检索片段，支持按时间/错误码/流检索；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # 抓包与日志检索——面向LoRaWAN的操作与验收
 
-「抓包与日志检索——面向LoRaWAN的操作与验收」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-new-003）。 本页按 抓包与日志检索 组织：验收命令为 `tshark -r cap.pcap -q -z conv,tcp`，通过标准为「查询返回原始文件/行号」，核验日期 2026-12-16；算例口径 种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）。
+「抓包与日志检索——面向LoRaWAN的操作与验收」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-new-003）。本页按抓包与日志检索组织：验收命令为 `tshark -r cap.pcap -q -z conv,tcp`，通过标准为「查询返回原始文件/行号」，核验日期 2026-12-16；算例口径种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）。
 
 ## 场景锚点与输入事实：抓包与日志检索——面向LoRaWAN的操…（D10-new-003）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-new-003）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D10-new-003）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D10-new-003）
-- **事实 9：** 把 pcap 摘要与串口日志转成可检索片段，支持按时间/错误码/流检索：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D10-new-003）
+- **事实 9：** 把 pcap 摘要与串口日志转成可检索片段，支持按时间/错误码/流检索：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D10-new-003）
 - **事实 10：** 种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）（D10-new-003）
 
 ## 工程场景与边界条件：抓包与日志检索——面向LoRaWAN的操…（D10-new-003）
 
-「抓包与日志检索——面向LoRaWAN的操作与验收」（D10-new-003）不假设读者记住手册细节，先把 LoRa/LoRaWAN 入网与距离排错 的寄存器/协议字段与 抓包与日志检索 的观测点放到同一证据目录。（记录 S0408-2165/1） 操作时先读 Semtech SX1276 产品页 的版本与章节，再对照本地 `tshark -r cap.pcap -q -z conv,tcp` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异。（记录 S0408-2165/2）
+「抓包与日志检索——面向LoRaWAN的操作与验收」（D10-new-003）不假设读者记住手册细节，先把 LoRa/LoRaWAN 入网与距离排错的寄存器/协议字段与抓包与日志检索的观测点放到同一证据目录。（记录 S0408-2165/1） 操作时先读 Semtech SX1276 产品页的版本与章节，再对照本地 `tshark -r cap.pcap -q -z conv,tcp` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异。（记录 S0408-2165/2）
 
-把以下内容写入 D10-new-003 的复现记录：日志按时间窗与请求 ID 切段，保留原始行号与时间戳，避免无界长文本。（D10-new-003）（S0408-2165）。 本页证据要求写明：同一故障的日志/抓包用时间对齐后建立关联键，便于联合检索。（D10-new-003），并据此记录 S0408-2165。 把以下内容写入 D10-new-003 的复现记录：LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D10-new-003）（S0408-2165）。
+把以下内容写入 D10-new-003 的复现记录：日志按时间窗与请求 ID 切段，保留原始行号与时间戳，避免无界长文本。（D10-new-003）（S0408-2165）。本页证据要求写明：同一故障的日志/抓包用时间对齐后建立关联键，便于联合检索。（D10-new-003），并据此记录 S0408-2165。把以下内容写入 D10-new-003 的复现记录：LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D10-new-003）（S0408-2165）。
 
-另一条可核验信息：SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-new-003）；它决定 LoRa/LoRaWAN 入网与距离排错 的排错顺序与回退点（D10-new-003 / S0408-2165）（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。 结合 LoRa/LoRaWAN 入网与距离排错 的现场条件，LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。（D10-new-003）；在 D10-new-003 中以 `tshark -r cap.pcap -q -z conv,tcp` 复验并登记 S0408-2165。 示例值核对行（D10-new-003 / S0408-2165）：56 B、CRC16=0xF218、-63 dBm、退避 8 s、token 728/528、费用 USD 0.000852。
+另一条可核验信息：SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-new-003）；它决定 LoRa/LoRaWAN 入网与距离排错的排错顺序与回退点（D10-new-003 / S0408-2165）（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。结合 LoRa/LoRaWAN 入网与距离排错的现场条件，LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。（D10-new-003）；在 D10-new-003 中以 `tshark -r cap.pcap -q -z conv,tcp` 复验并登记 S0408-2165。示例值核对行（D10-new-003 / S0408-2165）：56 B、CRC16=0xF218、-63 dBm、退避 8 s、token 728/528、费用 USD 0.000852。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。（记录 S0408-2165/3） 最终交付包含：证据包、命令记录、种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852） 的预算说明、风险清单与验收签字。（记录 S0408-2165/4）
 
-检查 D10-new-003 时不要漏掉：种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）（D10-new-003）；把它对应到编号 S0408-2165 的命令输出。 把上述事实落到 LoRa/LoRaWAN 入网与距离排错 场景：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00，最终以 `tshark -r cap.pcap -q -z conv,tcp` 输出复核（D10-new-003 / S0408-2165）。 围绕 D10-new-003，SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；该条对应记录编号 S0408-2165。 记录 D10-new-003/S0408-2165 的示例参数：56 B 帧、0xF218 校验、-63 dBm、8 s 退避、728/528 token（USD 0.000852）。
+检查 D10-new-003 时不要漏掉：种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）（D10-new-003）；把它对应到编号 S0408-2165 的命令输出。把上述事实落到 LoRa/LoRaWAN 入网与距离排错场景：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00，最终以 `tshark -r cap.pcap -q -z conv,tcp` 输出复核（D10-new-003 / S0408-2165）。围绕 D10-new-003，SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；该条对应记录编号 S0408-2165。记录 D10-new-003/S0408-2165 的示例参数：56 B 帧、0xF218 校验、-63 dBm、8 s 退避、728/528 token（USD 0.000852）。
 
-D10-new-003 记录的对象为 LoRa/LoRaWAN 入网与距离排错，主验证命令 `tshark -r cap.pcap -q -z conv,tcp`；本文用 抓包与日志检索 组织事实、操作与反例，种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）。（记录 S0408-2165/5） 编号 S0408-2165（D10-new-003）的算例条件：CRC16=0xF218，帧长 56 B，信号 -63 dBm，重试退避 8 s，预算 728+528 token（USD 0.000852）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。（记录 S0408-2165/6）
+D10-new-003 记录的对象为 LoRa/LoRaWAN 入网与距离排错，主验证命令 `tshark -r cap.pcap -q -z conv,tcp`；本文用抓包与日志检索组织事实、操作与反例，种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）。（记录 S0408-2165/5） 编号 S0408-2165（D10-new-003）的算例条件：CRC16=0xF218，帧长 56 B，信号 -63 dBm，重试退避 8 s，预算 728+528 token（USD 0.000852）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「抓包与日志检索——面向LoRaWAN的操作与验收」）。（记录 S0408-2165/6）
 
-围绕 D10-new-003，典型故障现象：上报距离只有 200 m；该条对应记录编号 S0408-2165。 针对 抓包与日志检索 的落地：日志样例：I (1200) lorawan: JoinRequest DevEUI=... DevNonce=0x1A2B；把 D10-new-003 的判定结果写入 S0408-2165。 检查 D10-new-003 时不要漏掉：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)；把它对应到编号 S0408-2165 的命令输出。
+围绕 D10-new-003，典型故障现象：上报距离只有 200 m；该条对应记录编号 S0408-2165。针对抓包与日志检索的落地：日志样例：I (1200) lorawan: JoinRequest DevEUI=... DevNonce=0x1A2B；把 D10-new-003 的判定结果写入 S0408-2165。检查 D10-new-003 时不要漏掉：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)；把它对应到编号 S0408-2165 的命令输出。
 
 ## 交付要点（8 条）（D10-new-003）
 
-1. **范围与完成定义。** 「抓包与日志检索——面向LoRaWAN的操作与验收」的第一约束是边界：对象 LoRa/LoRaWAN 入网与距离排错，方法 抓包与日志检索，禁止把示例值当实测，任何范围外优化另立任务。 记录 D10-new-003：对象 LoRa/LoRaWAN 入网与距离排错，方法 抓包与日志检索，验收命令 `tshark -r cap.pcap -q -z conv,tcp`。
-2. **输入证据与上下文。** 把 Semtech SX1276 产品页 的适用版本、章节与本地 `tshark -r cap.pcap -q -z conv,tcp` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 rag-pcap-log-retrieval，来源锚点 Semtech SX1276 产品页，算例/预算 种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852） 仅用于说明计算口径。 核验口径 D10-new-003：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tshark -r cap.pcap -q -z conv,tcp` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D10-new-003：先执行 `tshark -r cap.pcap -q -z conv,tcp` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 查询返回原始文件/行号 与异常路径；保留 `tshark -r cap.pcap -q -z conv,tcp` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D10-new-003）：查询返回原始文件/行号；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：整份 pcap 二进制入库不可检索；次级风险：日志无行号无法定位原文。两者都应写成反例/失败注入并加入回归集。 反例记录（D10-new-003）：整份 pcap 二进制入库不可检索；次级风险 日志无行号无法定位原文。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D10-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D10-new-003）：下次重跑 `tshark -r cap.pcap -q -z conv,tcp`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「抓包与日志检索——面向LoRaWAN的操作与验收」的第一约束是边界：对象 LoRa/LoRaWAN 入网与距离排错，方法抓包与日志检索，禁止把示例值当实测，任何范围外优化另立任务。记录 D10-new-003：对象 LoRa/LoRaWAN 入网与距离排错，方法抓包与日志检索，验收命令 `tshark -r cap.pcap -q -z conv,tcp`。
+2. **输入证据与上下文。** 把 Semtech SX1276 产品页的适用版本、章节与本地 `tshark -r cap.pcap -q -z conv,tcp` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 rag-pcap-log-retrieval，来源锚点 Semtech SX1276 产品页，算例/预算种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852） 仅用于说明计算口径。核验口径 D10-new-003：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tshark -r cap.pcap -q -z conv,tcp` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D10-new-003：先执行 `tshark -r cap.pcap -q -z conv,tcp` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖查询返回原始文件/行号与异常路径；保留 `tshark -r cap.pcap -q -z conv,tcp` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D10-new-003）：查询返回原始文件/行号；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：整份 pcap 二进制入库不可检索；次级风险：日志无行号无法定位原文。两者都应写成反例/失败注入并加入回归集。反例记录（D10-new-003）：整份 pcap 二进制入库不可检索；次级风险日志无行号无法定位原文。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D10-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D10-new-003）：下次重跑 `tshark -r cap.pcap -q -z conv,tcp`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D10-new-003）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 抓包与日志检索 的路径改写后执行，输出与版本需保存到证据目录（记录 D10-new-003）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与抓包与日志检索的路径改写后执行，输出与版本需保存到证据目录（记录 D10-new-003）。
 
 ```bash
 tshark -r cap.pcap -q -z conv,tcp
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D10-new-003）
 
-- **误区 1：** 把「整份 pcap 二进制入库不可检索」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-new-003）。 纠正：日志无行号无法定位原文（记录 D10-new-003）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D10-new-003）。 纠正：脱敏遗漏凭据（记录 D10-new-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 日志无行号无法定位原文，必须保留失败输出与 diff（D10-new-003）。 纠正：时间戳未统一导致对齐失败（记录 D10-new-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852） 仅作口径说明，上板需仪器与环境记录（D10-new-003）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D10-new-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-new-003）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D10-new-003）。
+- **误区 1：** 把「整份 pcap 二进制入库不可检索」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-new-003）。纠正：日志无行号无法定位原文（记录 D10-new-003）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D10-new-003）。纠正：脱敏遗漏凭据（记录 D10-new-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖日志无行号无法定位原文，必须保留失败输出与 diff（D10-new-003）。纠正：时间戳未统一导致对齐失败（记录 D10-new-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 408 示例：帧长 56 B、CRC16=0xF218、RSSI -63 dBm、退避 8 s、输入约 728 token/输出约 528 token（示例单价折算 USD 0.000852） 仅作口径说明，上板需仪器与环境记录（D10-new-003）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D10-new-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-new-003）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D10-new-003）。
 
 ## 核对清单（D10-new-003）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D10-new-003）
 - [ ] 连续 100 帧上报丢包 <2%（D10-new-003）
 - [ ] 已保存 `tshark -r cap.pcap -q -z conv,tcp` 的原始输出、退出码与版本/日期（2026-12-16）（D10-new-003）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D10-new-003）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D10-new-003）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D10-new-003）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D10-new-003）
 
 ## 相关页面（D10-new-003）
 
-- R05 配套深化页：[r05-deepen-003-rag-pcap-log-retrieval-egress-offline.md](r05-deepen-003-rag-pcap-log-retrieval-egress-offline.md)
+- 配套深化页：[r05-deepen-003-rag-pcap-log-retrieval-egress-offline.md](r05-deepen-003-rag-pcap-log-retrieval-egress-offline.md)
 - 同模块关联：[r05-009-rag-rerank.md](r05-009-rag-rerank.md)
 - 跨模块阅读 D13：[r05-001-secret-leak-triage.md](../d13-security-compliance/r05-001-secret-leak-triage.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D10-new-003）
 
-以下来源用于「抓包与日志检索——面向LoRaWAN的操作与验收」R05 口径核对（记录 D10-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「抓包与日志检索——面向LoRaWAN的操作与验收」 口径核对（记录 D10-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-003）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-003）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-003）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-003）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-003）
+
+---
+
+**上一篇**：[BLE GATT/GAP 连接与通知场景下的寄存器手册索引](./r05-002-rag-register-manual-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：错误码知识库（以太网 PHY）](./r05-004-rag-error-code-kb.md)

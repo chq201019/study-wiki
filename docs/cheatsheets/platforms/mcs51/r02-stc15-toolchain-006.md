@@ -1,18 +1,16 @@
 ---
-title: "STC15 工具链命令速查表：SDK 安装与版本检查（STC15F2K60S2 · R02-006）"
-description: "STC15 工具链命令速查表：SDK 安装与版本检查；适用 STC15F2K60S2 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC15 工具链命令速查表：SDK 安装与版本检查（STC15F2K60S2）"
+description: "STC15 工具链命令速查表：SDK 安装与版本检查；适用 STC15F2K60S2 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
   - "series/stc15"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
 series: "stc15"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15F2K60S2 / STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC15 协议支持）"
 ---
 
-# STC15 工具链命令速查表：SDK 安装与版本检查（STC15F2K60S2 · R02-006）
+# STC15 工具链命令速查表：SDK 安装与版本检查（STC15F2K60S2）
 
-> **适用型号/版本**：STC15（代表：STC15F2K60S2）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STC15（代表：STC15F2K60S2）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **SDK 安装与版本排查 / 日志、串口与错误定位**：stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · SDK 安装与版本查验**：记录与复现时保留 makebin -p firmware.ihx firmware.bin 的校验/回读选项；STC-ISP 下载失败（需冷启动/波特率过高/COM 口选错） 高发于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（SDK 安装与版本比对）**：可关闭未用外设时钟；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex 或外接电流表测试各模式电流与唤醒周期。
-11. **SDK 安装与版本比对｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **SDK 安装与版本比对｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **SDK 安装与版本排查 / 来源与核验**：核验日期 2026-12-16；参照 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验） 与 STC-ISP v6.9x 下载说明与时钟/选项设定；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（SDK 安装与版本查验） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） | R02-006 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 构建/编译（SDK 安装与版本查验） | `packihx firmware.ihx > firmware.hex` | STC-ISP v6.9x（按本篇版本） | R02-006 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 烧录/下载（SDK 安装与版本核对） | `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` | STC-ISP v6.9x（按本表版本） | R02-006 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 调试/寄存器查看（SDK 安装与版本排查） | `stcgal -P stc15 -p /dev/ttyUSB0 firmware.hex` | STC-ISP v6.9x（按本表版本） | R02-006 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 日志/产物核验（SDK 安装与版本核对） | `STC-ISP GUI：选择 STC15 型号/IRC 频率/PCA/PWM 选项/冷启动下载` | STC-ISP v6.9x（按本表版本） | R02-006 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 版本/环境查验（SDK 安装与版本查验） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 构建/编译（SDK 安装与版本查验） | `packihx firmware.ihx > firmware.hex` | STC-ISP v6.9x（按本篇版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 烧录/下载（SDK 安装与版本核对） | `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` | STC-ISP v6.9x（按本表版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 调试/寄存器查看（SDK 安装与版本排查） | `stcgal -P stc15 -p /dev/ttyUSB0 firmware.hex` | STC-ISP v6.9x（按本表版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 日志/产物核验（SDK 安装与版本核对） | `STC-ISP GUI：选择 STC15 型号/IRC 频率/PCA/PWM 选项/冷启动下载` | STC-ISP v6.9x（按本表版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STC15 · 工具链命令 · SDK 安装与版本检查（R02-006）
+# STC15 · 工具链命令 · SDK 安装与版本检查（）
 # 适用: STC15F2K60S2 | SDK: STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） | 核验: 2026-12-16
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex
 stcgal -P stc15 -p /dev/ttyUSB0 firmware.hex
-echo 'R02-006 | SDK 安装与版本检查 | sdcc -mmcs51 --model-large -o '
+echo ' | SDK 安装与版本检查 | sdcc -mmcs51 --model-large -o '
 ```
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STC15F2K60S2 的「SDK 安装与版本排查」复核清单排查 sdcc -mmcs51 --model-large -o firmware.ihx main.c 与 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex，防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STC15F2K60S2 的「SDK 安装与版本排查」复核清单排查 sdcc -mmcs51 --model-large -o firmware.ihx main.c 与 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex，防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-006 | SDK 安装与版本检查 | sdcc -mmcs51 --model-large -o '
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「SDK 安装与版本查验」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STC15F2K60S2）：围绕「SDK 安装与版本排查」在 sdcc -mmcs51 --model-large -o firmware.ihx main.c 上搭建最小复验，记录 `packihx firmware.ihx > firmware.hex` 的输出，并比对 `P_SW1/P_SW2（外设引脚切换，按型号）` 的读回值。
-- 任务 B：以 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex 作交叉排查，对照 `T2CON（按型号）` 与 `Timer1（001BH）` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex 作交叉排查，对照 `T2CON（按型号）` 与 `Timer1（001BH）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「看门狗复位循环（WDT_CONTR 未喂狗）」边界场景，按本篇定位步骤排查并用 `stcgal -P stc15 -p /dev/ttyUSB0 firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC15F2K60S2｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STC15F2K60S2｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STC15 | STC15F2K60S2
+#  复核命令单 | STC15 | STC15F2K60S2
 # 主题: SDK 安装与版本检查 | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-stc15-toolchain-007.md)
+- [相关速查表：（同系列同表型）](./r02-stc15-toolchain-007.md)
+
+---
+
+**上一篇**：[STC15 工具链命令速查表：迁移后的工具链切换（STC15W204S）](./r02-stc15-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 工具链命令速查表：目标芯片/板级选择（STC15W4K58S4）](./r02-stc15-toolchain-007.md)

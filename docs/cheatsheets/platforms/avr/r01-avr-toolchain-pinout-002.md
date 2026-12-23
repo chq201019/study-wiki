@@ -1,15 +1,13 @@
 ---
-title: "AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电（Arduino UNO / Nano / Mega / Pro Micro · R01-002）"
-description: "AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电；适用 Arduino UNO / Nano / Mega / Pro Micro 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电（Arduino UNO / Nano / Mega / Pro Micro）"
+description: "AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电；适用 Arduino UNO / Nano / Mega / Pro Micro 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / Arduino UNO / Nano / Mega / Pro Micro / avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x"
@@ -20,9 +18,9 @@ sources:
   - "AVR 工具链/熔丝/ISP Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电（Arduino UNO / Nano / Mega / Pro Micro · R01-002）
+# AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电（Arduino UNO / Nano / Mega / Pro Micro）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：Arduino UNO / Nano / Mega / Pro Micro）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：Arduino UNO / Nano / Mega / Pro Micro）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,15 +33,15 @@ sources:
 
 ## 12 个核心要点
 
-1. **VCC 供电**：复用/功能为 编程器供电或目标板独立供电；电气与使用约束：双电源同时供电可能倒灌；接目标板 VCC 检测线前确认电压。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **VCC 供电**：复用/功能为编程器供电或目标板独立供电；电气与使用约束：双电源同时供电可能倒灌；接目标板 VCC 检测线前确认电压。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **Lock bits**（读写保护与 bootloader 区保护）：误设 lock 位可能禁止读写；需解锁/擦除芯片（可能丢失内容）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **Python/avrdude** 支持 avrdude 8.0 与 Arduino CLI 1.x；边界条件：avrdude 配置文件指定 programmer 与 MCU；新版本默认 57600/115200 需匹配 bootloader；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **Flash/PSRAM/存储占用（AVR 工具链/熔丝/ISP）**：复用/功能为 按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **Flash/PSRAM/存储占用（AVR 工具链/熔丝/ISP）**：复用/功能为按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **BOOTLOADER**（Optiboot / Caterina / Arduino bootloader）：ATmega32U4 用 USB bootloader（Caterina）；UNO 用 Optiboot；Mega 用 STK500；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **高压编程** 支持 HVPP/HVSP 恢复被锁芯片；边界条件：仅 RSTDISBL/DWEN/SPIEN 误烧时使用；普通 USBasp 不支持；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **Bootloader 恢复**：复用/功能为 Arduino as ISP 或 USBasp 重烧 bootloader；电气与使用约束：另需目标板晶振/时钟；熔丝先配置正确再烧 bootloader。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **3.3V 目标**（3.3V 供电的 AVR（8MHz））：ISP 电平与时钟需降低；USBasp 5V 直接接 3.3V 目标可能过压；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **引脚分配与 strapping 检查（AVR 工具链/熔丝/ISP）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809；ISP 编程电压 5V；3.3V 目标需注意 ISP 时钟与电平匹配；按 Microchip AVR Instruction Set Manual DS40002198 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **引脚分配与 strapping 检查（AVR 工具链/熔丝/ISP）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809；ISP 编程电压 5V；3.3V 目标需注意 ISP 时钟与电平匹配；按 Microchip AVR Instruction Set Manual DS40002198 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **下载与调试接口（AVR 工具链/熔丝/ISP）**：复用/功能为 RESET / ISP: MOSI/MISO/SCK；电气与使用约束：记录 AVR 工具链/熔丝/ISP 下载/调试引脚、电平与工具链（avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Ardu）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **复位电路**（RESET 10k 上拉 + 100nF 到地（Arduino 另加 DTR 电容））：串口下载失败常因复位电容/自动复位时序；可手动按 RESET；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **电源与去耦（AVR 工具链/熔丝/ISP）** 支持 VDD/GND/VDDA/IO 电压域与去耦；边界条件：ISP 编程电压 5V；3.3V 目标需注意 ISP 时钟与电平匹配；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-avr-toolchain-pinout-009](./r01-avr-toolchain-pinout-009.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 引脚映射速查表：UPDI（ATmega328P / ATmega2](./r01-avr-toolchain-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 引脚映射速查表：VCC 供电（ATmega328P / ATmeg](./r01-avr-toolchain-pinout-003.md)

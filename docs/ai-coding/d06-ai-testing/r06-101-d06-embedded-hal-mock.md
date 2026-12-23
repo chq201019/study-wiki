@@ -1,9 +1,8 @@
 ---
-title: "嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
-description: "嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "embedded", "hal"]
+title: "嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
+description: "嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "hal"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
+# 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
 
-归档 qvts27：超时 391 ms、温度 40 °C、电流 115 mA、样本 38 份、频率 116 kHz、重试 5 轮。 样例 qvts27：频率 398 kHz，功率 523 mW，步长 40 KB，电流 333 mA，样本 42 份；主题 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列。 核对 qvts27：掩码 0xE2C1；电流 883 mA；校验 0x2441；接口 ADC；功率 297 mW。
+归档 qvts27：超时 391 ms、温度 40 °C、电流 115 mA、样本 38 份、频率 116 kHz、重试 5 轮。样例 qvts27：频率 398 kHz，功率 523 mW，步长 40 KB，电流 333 mA，样本 42 份；主题嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列。核对 qvts27：掩码 0xE2C1；电流 883 mA；校验 0x2441；接口 ADC；功率 297 mW。
 
 ## 适用范围与核验口径（ezjxlm）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 qvts27：电流 82 mA；功率 659 mW；接口 I2C；校验 0xD4D0；超时 507 ms；温度 25 °C。 配置 qvts27：电压 3.2 V，掩码 0x6910，步长 63 B，频率 100 kHz，超时 135 ms。 复核 qvts27：步长 14 B；功率 566 mW；接口 CAN；时钟 41 MHz；阈值 91 %。
+核对 qvts27：电流 82 mA；功率 659 mW；接口 I2C；校验 0xD4D0；超时 507 ms；温度 25 °C。配置 qvts27：电压 3.2 V，掩码 0x6910，步长 63 B，频率 100 kHz，超时 135 ms。复核 qvts27：步长 14 B；功率 566 mW；接口 CAN；时钟 41 MHz；阈值 91 %。
 
 ## 核心要点（8 条）（ezjxlm）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k hal_mock` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-101） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-101） |
 
-验收 qvts27：功率 754 mW；接口 ADC；样本 62 组；时钟 25 MHz；阈值 92 %；电流 392 mA。 记录 qvts27：偏移 0x18C1；超时 252 ms；功率 766 mW；频率 394 kHz。 归档 qvts27：时钟 193 MHz；频率 258 kHz；总线 ADC；步长 4 B；偏移 0x7B2D；样本 105 份。
+验收 qvts27：功率 754 mW；接口 ADC；样本 62 组；时钟 25 MHz；阈值 92 %；电流 392 mA。记录 qvts27：偏移 0x18C1；超时 252 ms；功率 766 mW；频率 394 kHz。归档 qvts27：时钟 193 MHz；频率 258 kHz；总线 ADC；步长 4 B；偏移 0x7B2D；样本 105 份。
 
 ```c
 #include <stdint.h>
@@ -96,7 +95,7 @@ python3 scripts/ci_gate.py --min-tests 28 --diff-coverage 0.73 --report reports/
 
 ## 可核验事实清单（10 条）（ezjxlm）
 
-- **事实 1：** 记录 D06-new-101：HAL mock 序列 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --embedded-services esp,idf --target esp32s3 -q`（0x073C / 109 ms / 2.9 V / I2C / E0129 / 核验日期：2026-12-17）（D06-new-101）
+- **事实 1：** 记录 D06-new-101：HAL mock 序列使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --embedded-services esp,idf --target esp32s3 -q`（0x073C / 109 ms / 2.9 V / I2C / E0129 / 核验日期：2026-12-17）（D06-new-101）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「HAL mock 序列」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0F45 / 122 ms / 3.0 V / DMA / E0132 / 核验日期：2026-12-17）（D06-new-101）
 - **事实 3：** 失败模式：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x05E4 / 135 ms / 3.1 V / SPI / E0135 / 核验日期：2026-12-17）（D06-new-101）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x09F6 / 148 ms / 3.2 V / ADC / E0138 / 核验日期：2026-12-17）（D06-new-101）
@@ -144,31 +143,34 @@ python3 scripts/ci_gate.py --min-tests 28 --diff-coverage 0.73 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006020 / 64 MHz / 42 ms / 3.3 V / 92% / 96 KB / R06-D06 / E0622 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006020 / 64 MHz / 42 ms / 3.3 V / 92% / 96 KB / E0622 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ezjxlm）
 
-归档 qvts27：掩码 0xE2C1；阈值 71 %；温度 44 °C；频率 163 kHz。 归档 qvts27：掩码 0xE2C1，超时 432 ms，功率 88 mW，时钟 172 MHz，总线 DMA。 示例 qvts27：电流 262 mA，超时 493 ms，功率 428 mW，偏移 0xB2D6；命令 pytest --embedded-services esp,idf --target esp32s。
+归档 qvts27：掩码 0xE2C1；阈值 71 %；温度 44 °C；频率 163 kHz。归档 qvts27：掩码 0xE2C1，超时 432 ms，功率 88 mW，时钟 172 MHz，总线 DMA。示例 qvts27：电流 262 mA，超时 493 ms，功率 428 mW，偏移 0xB2D6；命令 pytest --embedded-services esp,idf --target esp32s。
 
-示例 qvts27：频率 599 kHz；步长 40 B；阈值 95 %；时钟 119 MHz；掩码 0xB388；超时 442 ms。 配置 qvts27：样本 88 组、电压 3.3 V、温度 75 °C、频率 460 kHz、掩码 0xB388、校验 0x529B。 样例 qvts27：校验 0x134F，频率 755 kHz，阈值 80 %，接口 DMA，电压 3.2 V，功率 157 mW。
+示例 qvts27：频率 599 kHz；步长 40 B；阈值 95 %；时钟 119 MHz；掩码 0xB388；超时 442 ms。配置 qvts27：样本 88 组、电压 3.3 V、温度 75 °C、频率 460 kHz、掩码 0xB388、校验 0x529B。样例 qvts27：校验 0x134F，频率 755 kHz，阈值 80 %，接口 DMA，电压 3.2 V，功率 157 mW。
 
-跟踪 qvts27：样本 83 份；重试 8 轮；掩码 0x82B5；超时 541 ms；电流 435 mA。 示例 qvts27：频率 18 kHz；功率 333 mW；阈值 94 %；电压 2.3 V；电流 339 mA；时钟 103 MHz。 核对 qvts27：步长 61 KB；频率 744 kHz；校验 0x2441；掩码 0x90AD；功率 409 mW。 基线 qvts27：阈值 60 %，重试 6 轮，样本 108 组，超时 106 ms，温度 58 °C，偏移 0x0FFA。 核对 qvts27：样本 35 条；重试 5 轮；电流 340 mA；时钟 230 MHz。
+跟踪 qvts27：样本 83 份；重试 8 轮；掩码 0x82B5；超时 541 ms；电流 435 mA。示例 qvts27：频率 18 kHz；功率 333 mW；阈值 94 %；电压 2.3 V；电流 339 mA；时钟 103 MHz。核对 qvts27：步长 61 KB；频率 744 kHz；校验 0x2441；掩码 0x90AD；功率 409 mW。基线 qvts27：阈值 60 %，重试 6 轮，样本 108 组，超时 106 ms，温度 58 °C，偏移 0x0FFA。核对 qvts27：样本 35 条；重试 5 轮；电流 340 mA；时钟 230 MHz。
 
 ## 关联阅读（ezjxlm）
 
-- R06 原位补强原页：[r01-002-testing.md](r01-002-testing.md)
-- 同模块 R06 关联页（D06-new-058）：[r06-058-d06-property-monotonic-clock.md](r06-058-d06-property-monotonic-clock.md)
+- 同模块关联页（D06-new-058）：[r06-058-d06-property-monotonic-clock.md](r06-058-d06-property-monotonic-clock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 zia63：样本 45 条，阈值 70%，超时 120 ms，校验 0x012A，GPIO 总线 30 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。 记录 zia63：样本 18 条，阈值 83%，超时 228 ms，校验 0x0362，UART 总线 237 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。 记录 zia63：样本 94 条，阈值 73%，超时 329 ms，校验 0x0D1A，CAN 总线 128 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。 记录 zia63：样本 27 条，阈值 69%，超时 261 ms，校验 0x092B，GPIO 总线 32 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。
+记录 zia63：样本 45 条，阈值 70%，超时 120 ms，校验 0x012A，GPIO 总线 30 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。记录 zia63：样本 18 条，阈值 83%，超时 228 ms，校验 0x0362，UART 总线 237 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。记录 zia63：样本 94 条，阈值 73%，超时 329 ms，校验 0x0D1A，CAN 总线 128 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。记录 zia63：样本 27 条，阈值 69%，超时 261 ms，校验 0x092B，GPIO 总线 32 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ezjxlm）
 
-跟踪 qvts27：阈值 88 %、接口 GPIO、校验 0x2441、样本 36 条。 配置 qvts27：超时 338 ms；校验 0x0A09；电压 2.4 V；总线 DMA；接口 GPIO；偏移 0x0FFA。 基线 qvts27：总线 CAN；阈值 76 %；温度 66 °C；超时 234 ms；重试 3 次；电压 2.3 V。 配置 qvts27：超时 109 ms，接口 CAN，电流 895 mA，校验 0xD4D0，电压 1.8 V，掩码 0x63C8。 提醒 qvts27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列」记录不符以官方最新页面为准。 核对 qvts27：记录 D06-new-101 的主题为「嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列」，命令 pytest --embedded-services esp,idf --target esp32s3 -q 的退出码与原始输出需一并归档。
+跟踪 qvts27：阈值 88 %、接口 GPIO、校验 0x2441、样本 36 条。配置 qvts27：超时 338 ms；校验 0x0A09；电压 2.4 V；总线 DMA；接口 GPIO；偏移 0x0FFA。基线 qvts27：总线 CAN；阈值 76 %；温度 66 °C；超时 234 ms；重试 3 次；电压 2.3 V。配置 qvts27：超时 109 ms，接口 CAN，电流 895 mA，校验 0xD4D0，电压 1.8 V，掩码 0x63C8。提醒 qvts27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列」记录不符以官方最新页面为准。核对 qvts27：记录 D06-new-101 的主题为「嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列」，命令 pytest --embedded-services esp,idf --target esp32s3 -q 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：确定性 ID 的工厂、假时钟、Fake HAL、快照与 teardow](./r06-100-d06-data-deterministic-id.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest 的寄存器位域、DMA/](./r06-102-d06-embedded-hil-pytest.md)

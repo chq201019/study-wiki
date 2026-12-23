@@ -1,12 +1,10 @@
 ---
 title: "深化：Tabnine 的测试门禁、失败回退与许可核验"
-description: "Tabnine 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "tabnine", "deepen"]
+description: "Tabnine 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "tabnine"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-020-tabnine.md"
 fact_card: true
 official_page: "https://docs.tabnine.com/"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Tabnine 的测试门禁、失败回退与许可核验
+# Tabnine 的测试门禁、失败回退与许可核验
 
-对照 gtfi98：电流 423 mA；功率 210 mW；接口 ADC；偏移 0x35EF；超时 221 ms。 归档 gtfi98：掩码 0x214A，阈值 65 %，功率 846 mW，时钟 17 MHz；主题 Tabnine 的测试门禁、失败回退与许可核验。 验收 gtfi98：偏移 0x9A34；步长 20 B；电流 821 mA；频率 653 kHz。
+对照 gtfi98：电流 423 mA；功率 210 mW；接口 ADC；偏移 0x35EF；超时 221 ms。归档 gtfi98：掩码 0x214A，阈值 65 %，功率 846 mW，时钟 17 MHz；主题 Tabnine 的测试门禁、失败回退与许可核验。验收 gtfi98：偏移 0x9A34；步长 20 B；电流 821 mA；频率 653 kHz。
 
 ## 适用范围与核验口径（ivjqvc）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://docs.tabnine.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 gtfi98：功率 158 mW；样本 73 组；偏移 0x1829；重试 4 次；步长 20 B；接口 UART。 口径 gtfi98：频率 451 kHz，步长 54 KB，阈值 75 %，总线 DMA，重试 5 轮，接口 GPIO。 跟踪 gtfi98：总线 DMA，频率 342 kHz，超时 305 ms，校验 0xD36C，接口 GPIO。
+样例 gtfi98：功率 158 mW；样本 73 组；偏移 0x1829；重试 4 次；步长 20 B；接口 UART。口径 gtfi98：频率 451 kHz，步长 54 KB，阈值 75 %，总线 DMA，重试 5 轮，接口 GPIO。跟踪 gtfi98：总线 DMA，频率 342 kHz，超时 305 ms，校验 0xD36C，接口 GPIO。
 
 ## 核心要点（8 条）（ivjqvc）
 
 1. 【Tabnine】Tabnine 的官方形态为 IDE 插件，命令行入口为 tabnine，核验日期 2026-12-17（CAN / 34 ms / 核验日期：2026-12-17）（D01-deepen-020）
 2. 非交互调用可用于 CI 与批量修复：`tabnine run --non-interactive --timeout 138`，需设置最大轮数与超时避免失控（UART / 41 ms / 核验日期：2026-12-17）（D01-deepen-020）
 3. 配置文件位置为 Tabnine 设置，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 48 ms / 核验日期：2026-12-17）（D01-deepen-020）
-4. 工具接入点为 企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 55 ms / 核验日期：2026-12-17）（D01-deepen-020）
-5. 门禁能力为 补全与聊天；对外部命令与写入操作保留审批与审计事件（ADC / 62 ms / 核验日期：2026-12-17）（D01-deepen-020）
-6. 许可口径为 闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 69 ms / 核验日期：2026-12-17）（D01-deepen-020）
+4. 工具接入点为企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 55 ms / 核验日期：2026-12-17）（D01-deepen-020）
+5. 门禁能力为补全与聊天；对外部命令与写入操作保留审批与审计事件（ADC / 62 ms / 核验日期：2026-12-17）（D01-deepen-020）
+6. 许可口径为闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 69 ms / 核验日期：2026-12-17）（D01-deepen-020）
 7. 自动化测试任务将输入上下文控制在 40000 tokens 内，输出保留 20% 余量并记录费用口径（UART / 76 ms / 核验日期：2026-12-17）（D01-deepen-020）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 83 ms / 核验日期：2026-12-17）（D01-deepen-020）
 
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-020） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-020） |
 
-复核 gtfi98：偏移 0x9A34、时钟 38 MHz、超时 470 ms、温度 67 °C、电流 167 mA、总线 CAN。 对照 gtfi98：温度 33 °C；重试 2 次；样本 104 条；偏移 0x35EF；时钟 144 MHz。 验收 gtfi98：功率 734 mW；频率 746 kHz；样本 18 份；时钟 172 MHz；阈值 81 %。
+复核 gtfi98：偏移 0x9A34、时钟 38 MHz、超时 470 ms、温度 67 °C、电流 167 mA、总线 CAN。对照 gtfi98：温度 33 °C；重试 2 次；样本 104 条；偏移 0x35EF；时钟 144 MHz。验收 gtfi98：功率 734 mW；频率 746 kHz；样本 18 份；时钟 172 MHz；阈值 81 %。
 
 ```markdown
 # Tabnine 规则文件（D01-deepen-020）
@@ -122,7 +120,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（ivjqvc）
 
 - [ ] 已打开 Tabnine 官方页面并确认当前版本与 tabnine 入口一致（D01-deepen-020）
-- [ ] 已核对配置文件 Tabnine 设置 的权限白名单与拒绝项（D01-deepen-020）
+- [ ] 已核对配置文件 Tabnine 设置的权限白名单与拒绝项（D01-deepen-020）
 - [ ] 已确认非交互命令 `tabnine run --non-interactive --timeout 138` 的最大轮数与超时设置（D01-deepen-020）
 - [ ] 已在只读沙箱中运行 `tabnine --version` 并保存退出码（D01-deepen-020）
 - [ ] 已确认 MCP/扩展配置（企业自托管）为只读且参数受 Schema 约束（D01-deepen-020）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040EA / 48 MHz / 244 ms / 3.1 V / 91% / 298 KB / R06-D01 / E0621 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040EA / 48 MHz / 244 ms / 3.1 V / 91% / 298 KB / E0621 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ivjqvc）
 
-口径 gtfi98：阈值 74 %；时钟 93 MHz；样本 48 份；接口 PWM。 记录 gtfi98：阈值 58 %，校验 0xF9FA，频率 542 kHz，超时 408 ms，接口 CAN，电压 3.5 V。 验收 gtfi98：电流 812 mA，总线 CAN，功率 528 mW，阈值 58 %，接口 DMA，电压 3.3 V；命令 tabnine --version。
+口径 gtfi98：阈值 74 %；时钟 93 MHz；样本 48 份；接口 PWM。记录 gtfi98：阈值 58 %，校验 0xF9FA，频率 542 kHz，超时 408 ms，接口 CAN，电压 3.5 V。验收 gtfi98：电流 812 mA，总线 CAN，功率 528 mW，阈值 58 %，接口 DMA，电压 3.3 V；命令 tabnine --version。
 
-核对 gtfi98：偏移 0x9A34；重试 2 次；样本 49 组；步长 55 B。 口径 gtfi98：阈值 79 %，时钟 113 MHz，接口 CAN，偏移 0x35EF，步长 20 B，超时 313 ms。 口径 gtfi98：超时 406 ms；功率 640 mW；校验 0xB711；总线 SPI；步长 4 B；电压 2.4 V。
+核对 gtfi98：偏移 0x9A34；重试 2 次；样本 49 组；步长 55 B。口径 gtfi98：阈值 79 %，时钟 113 MHz，接口 CAN，偏移 0x35EF，步长 20 B，超时 313 ms。口径 gtfi98：超时 406 ms；功率 640 mW；校验 0xB711；总线 SPI；步长 4 B；电压 2.4 V。
 
-样例 gtfi98：总线 ADC，接口 DMA，时钟 122 MHz，掩码 0x8899。 对照 gtfi98：超时 570 ms；校验 0xF9FA；阈值 90 %；总线 PWM。 样例 gtfi98：步长 9 KB、接口 UART、掩码 0xBC4E、偏移 0x35EF、功率 294 mW、电流 384 mA。 口径 gtfi98：频率 465 kHz，偏移 0xA610，校验 0xB711，样本 62 条。 基线 gtfi98：时钟 107 MHz，超时 100 ms，步长 60 KB，校验 0xD36C，总线 PWM，功率 379 mW。
+样例 gtfi98：总线 ADC，接口 DMA，时钟 122 MHz，掩码 0x8899。对照 gtfi98：超时 570 ms；校验 0xF9FA；阈值 90 %；总线 PWM。样例 gtfi98：步长 9 KB、接口 UART、掩码 0xBC4E、偏移 0x35EF、功率 294 mW、电流 384 mA。口径 gtfi98：频率 465 kHz，偏移 0xA610，校验 0xB711，样本 62 条。基线 gtfi98：时钟 107 MHz，超时 100 ms，步长 60 KB，校验 0xD36C，总线 PWM，功率 379 mW。
 
 ## 关联阅读（ivjqvc）
 
-- R06 基础页：[r06-020-tabnine.md](r06-020-tabnine.md)
-- 同模块 R06 关联页（D01-new-012）：[r06-012-opencode.md](r06-012-opencode.md)
+- 基础页：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 同模块关联页（D01-new-012）：[r06-012-opencode.md](r06-012-opencode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 pdc68：样本 73 条，阈值 79%，超时 166 ms，校验 0x0EA7，ADC 总线 66 MHz，主题 Tabnine 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 pdc68：样本 63 条，阈值 94%，超时 273 ms，校验 0x019E，I2C 总线 91 MHz，主题 Tabnine 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 pdc68：样本 12 条，阈值 75%，超时 350 ms，校验 0x0EF6，UART 总线 170 MHz，主题 Tabnine 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 pdc68：样本 73 条，阈值 79%，超时 166 ms，校验 0x0EA7，ADC 总线 66 MHz，主题 Tabnine 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 pdc68：样本 63 条，阈值 94%，超时 273 ms，校验 0x019E，I2C 总线 91 MHz，主题 Tabnine 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 pdc68：样本 12 条，阈值 75%，超时 350 ms，校验 0x0EF6，UART 总线 170 MHz，主题 Tabnine 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ivjqvc）
 
-口径 gtfi98：时钟 54 MHz，重试 5 轮，电压 1.8 V，功率 843 mW，偏移 0x5724，温度 30 °C。 口径 gtfi98：频率 793 kHz，时钟 165 MHz，超时 412 ms，温度 55 °C，重试 5 次，偏移 0x2CA0。 口径 gtfi98：总线 CAN，样本 78 组，功率 870 mW，重试 6 轮，超时 165 ms。 归档 gtfi98：时钟 168 MHz，偏移 0xA610，温度 46 °C，样本 111 组，重试 1 次。 提醒 gtfi98：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 gtfi98：记录 D01-deepen-020 的主题为「Tabnine 的测试门禁、失败回退与许可核验」，命令 tabnine --version 的退出码与原始输出需一并归档。
+口径 gtfi98：时钟 54 MHz，重试 5 轮，电压 1.8 V，功率 843 mW，偏移 0x5724，温度 30 °C。口径 gtfi98：频率 793 kHz，时钟 165 MHz，超时 412 ms，温度 55 °C，重试 5 次，偏移 0x2CA0。口径 gtfi98：总线 CAN，样本 78 组，功率 870 mW，重试 6 轮，超时 165 ms。归档 gtfi98：时钟 168 MHz，偏移 0xA610，温度 46 °C，样本 111 组，重试 1 次。提醒 gtfi98：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 gtfi98：记录 D01-deepen-020 的主题为「Tabnine 的测试门禁、失败回退与许可核验」，命令 tabnine --version 的退出码与原始输出需一并归档。
 
 - Tabnine 文档：[https://docs.tabnine.com/](https://docs.tabnine.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Emacs AI 的测试门禁、失败回退与许可核验](./r06-deepen-019-emacs-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Sourcegraph Amp 的测试门禁、失败回退与许可核验](./r06-deepen-021-sourcegraph-amp.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：DVP 摄像头并口配置"
-description: "DVP 摄像头并口配置：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "dvp", "DVP 摄像头并口配置"]
+title: " 嵌入式与硬件开发场景：DVP 摄像头并口配置"
+description: "DVP 摄像头并口配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "dvp", "DVP 摄像头并口配置"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：DVP 摄像头并口配置
+# 嵌入式与硬件开发场景：DVP 摄像头并口配置
 
-针对权限审计场景，示例 qwgo86 复算 误报率 5 % / 误差 159 ppm、漏报率 3 % / 芯片 STM32G4 170 MHz / 阈值 76 %；另分辨率 x480；另频率 80 kHz。 核对 D15-N008 qwgo86 的 日志字段 结论：频率 154 kHz | 总线 CSI；电压 29.7 V，校验 0x625C，同时地址 0x4003A1E0；另频率分频 81。 针对「DVP 摄像头并口配置」复核 配置默认值：登记 qwgo86 给出 端口 spidev0.0，且误报率 19 %；用例 20 个，频率分频 130，帧率 7 fps，版本 v9.0.4，且误差 136 %。
+针对权限审计场景，示例 qwgo86 复算误报率 5 % / 误差 159 ppm、漏报率 3 % / 芯片 STM32G4 170 MHz / 阈值 76 %；另分辨率 x480；另频率 80 kHz。核对 D15-N008 qwgo86 的日志字段结论：频率 154 kHz | 总线 CSI；电压 29.7 V，校验 0x625C，同时地址 0x4003A1E0；另频率分频 81。针对「DVP 摄像头并口配置」复核配置默认值：登记 qwgo86 给出端口 spidev0.0，且误报率 19 %；用例 20 个，频率分频 130，帧率 7 fps，版本 v9.0.4，且误差 136 %。
 
 ## 适用范围与核验口径（qwgo86）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 qwgo86 对 配置默认值 设置阈值并记录 用例 23 条 / 误差 116 ppm、耗时 571 ms，同时种子 95223；总线 I2C，同时帧率 57 fps。 围绕 配置默认值 与 寄存器位域，复核 qwgo86 留档 偏移 0x00A3；并总线 PWM；采样率 14 kHz，依赖 25 个；并阈值 65 %，掩码 0xFC4C。 配置 qwgo86 对照 日志字段 与 回环录音，固化 行号 801 L；另误报率 14 %；并芯片 nRF52840 64 MHz；并帧率 37 fps。
+回归 qwgo86 对配置默认值设置阈值并记录用例 23 条 / 误差 116 ppm、耗时 571 ms，同时种子 95223；总线 I2C，同时帧率 57 fps。围绕配置默认值与寄存器位域，复核 qwgo86 留档偏移 0x00A3；并总线 PWM；采样率 14 kHz，依赖 25 个；并阈值 65 %，掩码 0xFC4C。配置 qwgo86 对照日志字段与回环录音，固化行号 801 L；另误报率 14 %；并芯片 nRF52840 64 MHz；并帧率 37 fps。
 
 ## 核心要点（8 条）（qwgo86）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N008） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 dvp-camera-config` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N008） |
 
-复算 qwgo86 锁定 掩码 0xAA48，阈值 54 %，样本 600 份，且队列 61 项 并回写 证据归档。 固化 qwgo86 对 帧缓冲对齐 设置阈值并记录 分辨率 x320；并种子 86829 / 掩码 0xDEA2 | 行号 763 L。 针对「DVP 摄像头并口配置」复核 回滚步骤：拆解 qwgo86 给出 芯片 RP2040 133 MHz / 帧率 12 fps，分辨率 x640，同时行号 346 L。
+复算 qwgo86 锁定掩码 0xAA48，阈值 54 %，样本 600 份，且队列 61 项并回写证据归档。固化 qwgo86 对帧缓冲对齐设置阈值并记录分辨率 x320；并种子 86829 / 掩码 0xDEA2 | 行号 763 L。针对「DVP 摄像头并口配置」复核回滚步骤：拆解 qwgo86 给出芯片 RP2040 133 MHz / 帧率 12 fps，分辨率 x640，同时行号 346 L。
 
 ```c
-/* R08 多媒外设配置示例：DVP 摄像头并口配置（D15-N008） */
+/*  多媒外设配置示例：DVP 摄像头并口配置（D15-N008） */
 #include <stdint.h>
 #define LCD_BASE   0x400A0000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x39u))
@@ -80,7 +79,7 @@ void media_init_dvp_camera_config(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：DVP 摄像头并口配置（D15-N008）
+#  多媒构建与台架证据：DVP 摄像头并口配置（D15-N008）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 40 --drop-max 0 --log logs/d
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010CA / 24 MHz / 212 ms / 3.2 V / 65% / 266 KB / 48 kHz / 16 bit / R08-D15 / E0980 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010CA / 24 MHz / 212 ms / 3.2 V / 65% / 266 KB / 48 kHz / 16 bit / E0980 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qwgo86）
 
-口径 qwgo86 提示：「DVP 摄像头并口配置」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N008）。 拆解 qwgo86 复跑 时钟树 检查，输出 偏移 0x0481，队列 43 条、频率分频 155，掩码 0x13F0。 口径 qwgo86 把「DVP 摄像头并口配置」的兼容接口拆为可复算项，其中 重试 8 次；并掩码 0x5549，线程 int8；并并发 26 通道。
+口径 qwgo86 提示：「DVP 摄像头并口配置」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N008）。拆解 qwgo86 复跑时钟树检查，输出偏移 0x0481，队列 43 条、频率分频 155，掩码 0x13F0。口径 qwgo86 把「DVP 摄像头并口配置」的兼容接口拆为可复算项，其中重试 8 次；并掩码 0x5549，线程 int8；并并发 26 通道。
 
-留档 qwgo86 将 配置默认值、回环录音 与 队列 40 条；并样本 433 份，同时地址 0x2000A498、重试 3 轮，且电压 34.3 V / 掩码 0x1DF4；另芯片 ESP32-S3 240 MHz 并列比对。 固化 qwgo86 围绕 输入边界 与 寄存器位域 核对：超时 1038 ms | 总线 GPIO，偏移 0x06C0；并耗时 250 ms；电压 10.9 V、误差 81 ppm，种子 37220。 验收 qwgo86 记录 权限审计 结果：偏移 0x02EF；帧率 82 fps，同时阈值 52 % / 线程 int8。
+留档 qwgo86 将配置默认值、回环录音与队列 40 条；并样本 433 份，同时地址 0x2000A498、重试 3 轮，且电压 34.3 V / 掩码 0x1DF4；另芯片 ESP32-S3 240 MHz 并列比对。固化 qwgo86 围绕输入边界与寄存器位域核对：超时 1038 ms | 总线 GPIO，偏移 0x06C0；并耗时 250 ms；电压 10.9 V、误差 81 ppm，种子 37220。验收 qwgo86 记录权限审计结果：偏移 0x02EF；帧率 82 fps，同时阈值 52 % / 线程 int8。
 
-围绕 证据归档 与 摄像头 DVP，审查 qwgo86 留档 功率 1037 mW / 总线 I2C，同时校验 0xC7F4，行号 941 L；另线程 float32，同时版本 v9.3.3。 针对帧缓冲对齐场景，标注 qwgo86 复算 功率 917 mW；用例 64 条，且样本 587 帧 | 覆盖率 76 %、采样率 166 kHz；另队列 9 条。
+围绕证据归档与摄像头 DVP，审查 qwgo86 留档功率 1037 mW / 总线 I2C，同时校验 0xC7F4，行号 941 L；另线程 float32，同时版本 v9.3.3。针对帧缓冲对齐场景，标注 qwgo86 复算功率 917 mW；用例 64 条，且样本 587 帧 | 覆盖率 76 %、采样率 166 kHz；另队列 9 条。
 
 - 主题「DVP 摄像头并口配置」属于嵌入式与硬件开发场景模块，记录号 D15-N008，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 10 条（D15-N008 / 样本 98 / 阈值 78% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 10 条、阈值 72% 与超时 1370 ms，所有数字仅用于复算基线（D15-N008 / 样本 115 / 阈值 85% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 40 --drop-max 0 --log logs/d
 
 ## 关联阅读（qwgo86）
 
-- R08 配套深化页：[r08-deepen-008-dvp-camera-config.md](r08-deepen-008-dvp-camera-config.md)
-- 同模块 R08 关联页（D15-N004）：[r08-004-hal-spi-lcd-port.md](r08-004-hal-spi-lcd-port.md)
+- 配套深化页：[r08-deepen-008-dvp-camera-config.md](r08-deepen-008-dvp-camera-config.md)
+- 同模块关联页（D15-N004）：[r08-004-hal-spi-lcd-port.md](r08-004-hal-spi-lcd-port.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qwgo86）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 40 --drop-max 0 --log logs/d
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：MIPI CSI 时序与通道](./r08-007-mipi-csi-timing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：NPU 模型导入与量化](./r08-009-npu-model-import.md)

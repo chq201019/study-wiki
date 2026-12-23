@@ -1,15 +1,13 @@
 ---
-title: "跨平台移植指南+验证清单 外设/寄存器速查表：触摸 / 电容传感（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-003）"
-description: "跨平台移植指南+验证清单 外设/寄存器速查表：触摸 / 电容传感；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 与 源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单外设/寄存器速查表：触摸 / 电容传感（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）"
+description: "跨平台移植指南+验证清单外设/寄存器速查表：触摸 / 电容传感；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号与源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台移植指南+验证清单 / ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 / 源/目标平台官方 SDK 与工具链 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台移植指南+验证清单 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台移植指南+验证清单 外设/寄存器速查表：触摸 / 电容传感（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-003）
+# 跨平台移植指南+验证清单外设/寄存器速查表：触摸 / 电容传感（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）
 
-> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **跨平台调试/烧录** — 配置入口 ESP32 USB-UART/JTAG/OpenOCD；STM32 ST-LINK/SWD；RP2040 SWD+UF2；nRF J-Link/nrfjprog；AVR ISP；8051 UART ISP；MSP430 SBW；Linux SSH/串口；调试接口/工具链不同；保留恢复/擦除手段（Maskrom/BOOT/BOOT0/BSL）；边界条件：驱动/权限/线序/目标供电；APPROTECT/RDP/熔丝锁死风险；调试器与逻辑分析仪共地；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **内存架构 / DMA 可达性**：关键寄存器/接口 ESP32 SRAM/PSRAM（DMA 能力受限）；STM32 SRAM/CCM/TCM（DMA 可达性不同）；RP2040 SRAM（统一）；nRF RAM（EasyDMA 区域）；AVR SRAM 小；8051 DATA/XDATA/CODE 分离；MSP430 RAM 小；Linux 系统内存/CMA；配置与用法：明确 DMA 可访问的内存区域、对齐、缓存一致性与生命周期；易错/边界：把 PSRAM/CCM 缓冲交给 DMA 会失败或变慢；Cache 一致性需 clean/invalidate；栈/堆大小与溢出。
 5. **跨平台 GPIO 寄存器/API 对照** 寄存器组：ESP32 GPIO_OUT/ENABLE；STM32 MODER/ODR/BSRR；RP2040 SIO_GPIO_OUT/OE；nRF OUT/DIR；AVR PORT/DDR；8051 P0–P3；MSP430 PxDIR/PxOUT；Linux libgpiod；使用要点：统一抽象为 pin_mode/pin_write/pin_read；注意上电默认态与上下拉；限制条件：跨平台移植不要直接照抄寄存器；先建引脚映射表与默认态表，再写板级适配层；初始化前先确认外设时钟/引脚复用与复位值。
-6. **引脚电气 / 上下拉 / 开漏** — 配置入口 各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；建立引脚电气表：电平、方向、上下拉、最大电流、耐压；边界条件：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+6. **引脚电气 / 上下拉 / 开漏** — 配置入口各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；建立引脚电气表：电平、方向、上下拉、最大电流、耐压；边界条件：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **GPIO 矩阵 / 复用功能（AF）**：关键寄存器/接口 ESP32 IO_MUX+GPIO 矩阵；STM32 MODER+AFR（F1 AFIO_MAPR）；RP2040 GPIO_CTRL F0–F8；nRF PSEL/设备树 pinctrl；AVR 固定引脚功能；8051 固定端口+STC 模式寄存器；MSP430 PxSEL；Linux pinctrl/设备树；配置与用法：迁移前建立引脚→功能映射表；确认复用功能是否可任意映射还是固定引脚；易错/边界：很多外设只在特定引脚组可用；复用冲突/strapping 冲突先查表；面包板接线前核对目标板丝印。
 8. **跨平台 Flash/NVS** 寄存器组：ESP32 NVS/partition/OTA；STM32 Flash/EEPROM 模拟；RP2040 QSPI Flash/LittleFS；nRF NVS/settings；AVR EEPROM；STC IAP/EEPROM；MSP430 FRAM/Flash；Linux 文件系统；使用要点：擦除粒度、写寿命、掉电保护与容量规划；推荐带版本/CRC 的数据结构；限制条件：写 Flash 时阻塞/掉电丢数据；FRAM/EEPROM 寿命；双分区/日志式存储；初始化前先确认外设时钟/引脚复用与复位值。
 9. **CAN / CAN-FD 控制器** — 配置入口 ESP32 TWAI（CAN 2.0）；STM32 bxCAN/FDCAN；RP2040 无内置 CAN（需 SPI MCP2515/2518）；nRF 无内置 CAN（需 SPI）；AVR/8051/MSP430 无内置 CAN（SPI 扩展）；Linux SocketCAN；统一上层 CAN 帧接口；确认是否支持 CAN-FD/过滤器数量/仲裁；边界条件：需外部收发器（3.3V/5V）与 120Ω 终端；总线共地/隔离；波特率时钟计算；bus-off 恢复；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台移植指南+验证清单（R01）
+# 跨平台检查片段：跨平台移植指南+验证清单
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：触摸 / 电容传感
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-把本表当作 跨平台移植指南+验证清单 的「触摸 / 电容传感」检查单：硬件上先查 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作跨平台移植指南+验证清单的「触摸 / 电容传感」检查单：硬件上先查 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：需基线校准/防误触/EMC；专用控制器比软件 ADC 方案稳定；低功耗唤醒配置。
 - 边界条件：模式不匹配导致数据错位；CS 上拉防误选；长线降频；回环 MOSI-MISO 测试。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台移植指南+验证清单 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台移植指南+验证清单对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-porting-periph-001](./r01-cross-porting-periph-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单外设/寄存器速查表：DAC / 模拟输出（ESP32 ↔ STM32](./r01-cross-porting-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单外设/寄存器速查表：调试 / Trace 接口（ESP32 ↔ STM](./r01-cross-porting-periph-004.md)

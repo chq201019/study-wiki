@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：配置与数据迁移"
-description: "配置与数据迁移：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "config"]
+description: "配置与数据迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "config"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：配置与数据迁移
 
-配置 mdqs36：超时 263 ms；阈值 81 %；电流 892 mA；时钟 168 MHz；功率 723 mW。 口径 mdqs36：温度 29 °C，时钟 172 MHz，接口 ADC，超时 248 ms，样本 16 组；主题 配置与数据迁移。 复核 mdqs36：重试 4 次；步长 39 KB；频率 782 kHz；阈值 95 %。
+配置 mdqs36：超时 263 ms；阈值 81 %；电流 892 mA；时钟 168 MHz；功率 723 mW。口径 mdqs36：温度 29 °C，时钟 172 MHz，接口 ADC，超时 248 ms，样本 16 组；主题配置与数据迁移。复核 mdqs36：重试 4 次；步长 39 KB；频率 782 kHz；阈值 95 %。
 
 ## 适用范围与核验口径（ssaqar）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 mdqs36：样本 54 份；时钟 56 MHz；阈值 92 %；温度 50 °C。 核对 mdqs36：总线 DMA，重试 4 轮，时钟 57 MHz，接口 DMA，偏移 0xB82A，步长 43 B。 示例 mdqs36：偏移 0xDD5F；电流 486 mA；阈值 82 %；掩码 0x74AC；超时 507 ms；样本 91 份。
+跟踪 mdqs36：样本 54 份；时钟 56 MHz；阈值 92 %；温度 50 °C。核对 mdqs36：总线 DMA，重试 4 轮，时钟 57 MHz，接口 DMA，偏移 0xB82A，步长 43 B。示例 mdqs36：偏移 0xDD5F；电流 486 mA；阈值 82 %；掩码 0x74AC；超时 507 ms；样本 91 份。
 
 ## 核心要点（8 条）（ssaqar）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-009） |
 | `pytest -q tests/test_config_migration.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-009） |
 
-跟踪 mdqs36：校验 0x88E2，总线 SPI，功率 656 mW，接口 PWM，超时 240 ms，频率 587 kHz。 基线 mdqs36：电压 1.9 V，样本 48 组，超时 354 ms，阈值 68 %，步长 21 KB。 核对 mdqs36：电压 1.9 V，接口 SPI，步长 12 B，功率 354 mW。
+跟踪 mdqs36：校验 0x88E2，总线 SPI，功率 656 mW，接口 PWM，超时 240 ms，频率 587 kHz。基线 mdqs36：电压 1.9 V，样本 48 组，超时 354 ms，阈值 68 %，步长 21 KB。核对 mdqs36：电压 1.9 V，接口 SPI，步长 12 B，功率 354 mW。
 
 ```bash
 # 主题：配置与数据迁移（D08-new-009）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A06F / 96 MHz / 121 ms / 3.3 V / 89% / 175 KB / R06-D08 / E0304 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A06F / 96 MHz / 121 ms / 3.3 V / 89% / 175 KB / E0304 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ssaqar）
 
-样例 mdqs36：阈值 91 %；偏移 0x47BE；步长 29 B；电流 279 mA。 复核 mdqs36：电流 344 mA，温度 34 °C，频率 412 kHz，步长 51 KB，超时 161 ms，阈值 78 %。 样例 mdqs36：阈值 70 %；偏移 0x47BE；电压 2.7 V；电流 700 mA；命令 pytest -q。
+样例 mdqs36：阈值 91 %；偏移 0x47BE；步长 29 B；电流 279 mA。复核 mdqs36：电流 344 mA，温度 34 °C，频率 412 kHz，步长 51 KB，超时 161 ms，阈值 78 %。样例 mdqs36：阈值 70 %；偏移 0x47BE；电压 2.7 V；电流 700 mA；命令 pytest -q。
 
-示例 mdqs36：重试 1 轮；步长 60 B；超时 101 ms；频率 509 kHz。 核对 mdqs36：电压 2.1 V，偏移 0x47BE，步长 14 B，频率 96 kHz，阈值 81 %。 核对 mdqs36：温度 32 °C；掩码 0xEABC；步长 63 KB；超时 511 ms；阈值 95 %；总线 I2C。
+示例 mdqs36：重试 1 轮；步长 60 B；超时 101 ms；频率 509 kHz。核对 mdqs36：电压 2.1 V，偏移 0x47BE，步长 14 B，频率 96 kHz，阈值 81 %。核对 mdqs36：温度 32 °C；掩码 0xEABC；步长 63 KB；超时 511 ms；阈值 95 %；总线 I2C。
 
-样例 mdqs36：功率 778 mW；样本 55 份；超时 455 ms；总线 PWM；重试 5 轮。 跟踪 mdqs36：时钟 52 MHz，频率 87 kHz，样本 12 份，超时 42 ms，步长 42 KB。 样例 mdqs36：时钟 119 MHz，超时 544 ms，样本 105 份，功率 674 mW，步长 23 B，总线 UART。 验收 mdqs36：重试 6 次，温度 72 °C，偏移 0x890B，校验 0xBF6C，电流 414 mA，阈值 94 %。 核对 mdqs36：样本 13 条；时钟 49 MHz；掩码 0x1355；电流 699 mA；接口 GPIO。
+样例 mdqs36：功率 778 mW；样本 55 份；超时 455 ms；总线 PWM；重试 5 轮。跟踪 mdqs36：时钟 52 MHz，频率 87 kHz，样本 12 份，超时 42 ms，步长 42 KB。样例 mdqs36：时钟 119 MHz，超时 544 ms，样本 105 份，功率 674 mW，步长 23 B，总线 UART。验收 mdqs36：重试 6 次，温度 72 °C，偏移 0x890B，校验 0xBF6C，电流 414 mA，阈值 94 %。核对 mdqs36：样本 13 条；时钟 49 MHz；掩码 0x1355；电流 699 mA；接口 GPIO。
 
 ## 关联阅读（ssaqar）
 
-- R06 配套深化页：[r06-deepen-009-config-migration.md](r06-deepen-009-config-migration.md)
-- 同模块 R06 关联页（D08-new-007）：[r06-007-rollback-feature-flag.md](r06-007-rollback-feature-flag.md)
+- 配套深化页：[r06-deepen-009-config-migration.md](r06-deepen-009-config-migration.md)
+- 同模块关联页（D08-new-007）：[r06-007-rollback-feature-flag.md](r06-007-rollback-feature-flag.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ssaqar）
 
-基线 mdqs36：频率 503 kHz；阈值 74 %；接口 PWM；温度 20 °C；电流 779 mA。 基线 mdqs36：偏移 0xDD5F，超时 199 ms，校验 0x3BA8，温度 19 °C，阈值 64 %，频率 91 kHz。 基线 mdqs36：掩码 0x1073、电压 2.2 V、电流 34 mA、功率 767 mW。 配置 mdqs36：校验 0x88E2；温度 21 °C；重试 2 次；时钟 171 MHz；步长 28 B。 提醒 mdqs36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「配置与数据迁移」记录不符以官方最新页面为准。 核对 mdqs36：记录 D08-new-009 的主题为「配置与数据迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
+基线 mdqs36：频率 503 kHz；阈值 74 %；接口 PWM；温度 20 °C；电流 779 mA。基线 mdqs36：偏移 0xDD5F，超时 199 ms，校验 0x3BA8，温度 19 °C，阈值 64 %，频率 91 kHz。基线 mdqs36：掩码 0x1073、电压 2.2 V、电流 34 mA、功率 767 mW。配置 mdqs36：校验 0x88E2；温度 21 °C；重试 2 次；时钟 171 MHz；步长 28 B。提醒 mdqs36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「配置与数据迁移」记录不符以官方最新页面为准。核对 mdqs36：记录 D08-new-009 的主题为「配置与数据迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：死代码与重复逻辑清理](./r06-008-dead-code-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：性能回归验收](./r06-010-performance-regression.md)

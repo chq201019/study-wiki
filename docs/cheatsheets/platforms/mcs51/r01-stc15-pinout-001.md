@@ -1,15 +1,13 @@
 ---
-title: "STC15 引脚映射速查表：ADC/模拟输入（STC15）（STC15W408AS · R01-001）"
-description: "STC15 引脚映射速查表：ADC/模拟输入（STC15）；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 引脚映射速查表：ADC/模拟输入（STC15）（STC15W408AS）"
+description: "STC15 引脚映射速查表：ADC/模拟输入（STC15）；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W408AS / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC15 引脚映射速查表：ADC/模拟输入（STC15）（STC15W408AS · R01-001）
+# STC15 引脚映射速查表：ADC/模拟输入（STC15）（STC15W408AS）
 
-> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,9 +33,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **ADC/模拟输入（STC15）**：复用/功能为 按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **ADC/模拟输入（STC15）**：复用/功能为按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **P1.0–P1.7**（P1 端口 / ADC0–ADC7（部分封装）/ CCP / 通用 IO）：STC15 10-bit ADC 通道；可用 P1ASF 配置模拟功能；5V 逻辑；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **IRC 时钟 / XTAL** 支持 内部 IRC 5–35MHz 可配，或外部晶振；边界条件：STC-ISP 可设置 IRC 频率；串口波特率依赖时钟精度，建议选已校准频率；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **IRC 时钟 / XTAL** 支持内部 IRC 5–35MHz 可配，或外部晶振；边界条件：STC-ISP 可设置 IRC 频率；串口波特率依赖时钟精度，建议选已校准频率；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **P5 端口**：复用/功能为 P5.0–P5.5 扩展 IO / 比较器输出等；电气与使用约束：部分引脚为晶振脚或复位复用；核对型号引脚表。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **电气与驱动能力（STC15）**（GPIO 电平/驱动电流/上下拉/开漏/耐压）：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **低功耗/唤醒（STC15）** 支持 2.5–5.5V（按型号）；多数 5V 逻辑，P0 可配置推挽/开漏；边界条件：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc15-pinout-003](./r01-stc15-pinout-003.md)
+
+---
+
+**上一篇**：[STC15 外设/寄存器速查表：定时器/串口扩展（STC15/8）（STC15W204S · R](./r01-stc15-periph-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 引脚映射速查表：VCC / GND（STC15F2K60S2）](./r01-stc15-pinout-002.md)

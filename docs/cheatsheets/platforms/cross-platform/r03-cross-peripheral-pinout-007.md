@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源引脚（ESP32-S3 ↔ RP2350 · R03-007）"
-description: "ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源引脚；适用 ESP32-S3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源引脚（ESP32-S3 ↔ RP2350）"
+description: "ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源引脚；适用 ESP32-S3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-peripheral"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-peripheral"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2350 / ESP32-S3 ↔ RP2350 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源引脚（ESP32-S3 ↔ RP2350 · R03-007）
+# 跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源引脚（ESP32-S3 ↔ RP2350）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2350（代表：ESP32-S3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：ESP32-S3 ↔ RP2350（代表：ESP32-S3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 位定时与采样点时钟源引脚｜启动、调试与下载避让**：RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）、RP2350：GPIO14/GPIO15（UART1/I2C1/PWM） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py set-target esp32s3。
 7. **CAN 位定时与采样点时钟源引脚｜四类总线交叉比对**：同页还需比对 I2C：RP2350：I2C0/I2C1（两组控制器，GPIO 可映射到多组引脚）；SPI：ESP32-S3：SPI2/SPI3（SPI1 通常用于内部 Flash，不宜外设；UART：UART0 常作下载/日志）；防止同一引脚被多总线/多外设占用。
 8. **CAN 位定时与采样点时钟源引脚｜典型模块引脚选择**：RP2350：WS2812 灯带（GPIO22，PIO0 程序）、RP2350：HSTX 数字视频输出（GPIO12–19 复用，按板级） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 位定时与采样点时钟源引脚｜中断/DMA 引脚限制**：ESP32-S3：twai_initiate_recovery() 与 RP2350：CNF3 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 位定时与采样点时钟源引脚｜中断/DMA 引脚限制**：ESP32-S3：twai_initiate_recovery 与 RP2350：CNF3 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 位定时与采样点时钟源引脚｜封装/板卡差异**：同系列不同封装或板卡（ESP32 GPIO/LEDC ↔ STM32 TIM 等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN 位定时与采样点时钟源引脚｜迁移与原理图复核**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2350；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 位定时与采样点时钟源引脚｜来源与核验边界**：核验日期 2026-12-16；根据 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试根据。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-S3 · R03-007
+// ESP-IDF v5.5.x TWAI · ESP32-S3 · 
 // 主题: CAN 位定时与采样点时钟源引脚 | 适用: ESP32-S3 ↔ RP2350 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -84,7 +82,7 @@ void r03_twai_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · SPI + MCP2515 · RP2350 · R03-007
+// pico-sdk 2.1.x · SPI + MCP2515 · RP2350 · 
 // 主题: CAN 位定时与采样点时钟源引脚 | 适用: ESP32-S3 ↔ RP2350 | 无内置 CAN，SPI0 外接 MCP2515 + 收发器
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
@@ -101,7 +99,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ RP2350（ESP32-S3 ↔ RP2350）的「CAN 位定时与采样点时钟源引脚」时，把 ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作为入口、ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2350；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ RP2350（ESP32-S3 ↔ RP2350）的「CAN 位定时与采样点时钟源引脚」时，把 ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作为入口、ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-S3 与 RP2350；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -115,54 +113,54 @@ void r03_mcp2515_cfg(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 RP2350；迁移前先比对本篇「CAN 位定时与采样点时钟源引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2350）：围绕「CAN 位定时与采样点时钟源引脚」在 ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 上搭建最小测试，记录 `picotool info -a build/blink.uf2` 的输出，并比对 `ESP32-S3：TWAI_BUS_TIMING_0_REG` 的读回值。
-- 任务 B：以 ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作交叉排查，对照 `ESP32-S3：TWAI_BUS_TIMING_1_REG` 与 `ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作交叉排查，对照 `ESP32-S3：TWAI_BUS_TIMING_1_REG` 与 `ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2350：INT 引脚未接或未设定边沿中断导致丢帧」边界场景，按本篇定位步骤排查并用 `picotool reboot -u` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | ESP32-S3 ↔ RP2350 | ESP32-S3 ↔ RP2350
+#  复核命令单 | ESP32-S3 ↔ RP2350 | ESP32-S3 ↔ RP2350
 # 主题: CAN 位定时与采样点时钟源引脚 | 总线: CAN | 焦点: ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
 idf.py --version
 idf.py set-target esp32s3
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） / ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 复用与电平核对 | R03-007-P968 |
-| 寄存器与标志 | ESP32-S3：TWAI_BUS_TIMING_1_REG / ESP32-S3：TWAI_INT_RAW_REG | 示例地址 0x3C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-007-R171 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T597 |
-| 错误注入与恢复 | RP2350：SPI CPOL/CPHA 或 CS 时序不匹配导致配置寄存器写不进 | 轮询超时 22 ms；清标志后重试并记录波形 | R03-007-E787 |
-| 复核命令与证据 | `picotool reboot -u` | ESP32-S3 ↔ RP2350；保留日志/抓包/寄存器读回 | R03-007-C016 |
+| 本页引脚组合 | ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） / ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 复用与电平核对 | |
+| 寄存器与标志 | ESP32-S3：TWAI_BUS_TIMING_1_REG / ESP32-S3：TWAI_INT_RAW_REG | 示例地址 0x3C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RP2350：SPI CPOL/CPHA 或 CS 时序不匹配导致配置寄存器写不进 | 轮询超时 22 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `picotool reboot -u` | ESP32-S3 ↔ RP2350；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：ESP32-S3：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） → ESP32-S3：TWAI_BUS_TIMING_1_REG → RP2350：SPI CPOL/CPHA 或 CS 时序不匹配导致设定寄存器写不进 → `picotool reboot -u`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-cross-peripheral-can-3142；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x5A2 DLC=2 C1 BA D5 07 73` | CAN 2.0B 收发抓包比对 | R03-007-V490 |
-| V2 | `ID 0x3B7 DLC=5 01 99 C2 05 76` | CAN 2.0B 收发抓包比对 | R03-007-V018 |
-| V3 | `ID 0x633 DLC=2 CE 52 1F 7D 73` | CAN 2.0B 收发抓包比对 | R03-007-V498 |
-| V4 | `ID 0x2C6 DLC=8 B3 67 A6 2E 8D` | CAN 2.0B 收发抓包比对 | R03-007-V087 |
-| V5 | `ID 0x3CD DLC=4 38 17 CB E1 B4` | CAN 2.0B 收发抓包比对 | R03-007-V656 |
-| V6 | `ID 0x2B7 DLC=6 B7 B6 05 22 56` | CAN 2.0B 收发抓包比对 | R03-007-V500 |
-| V7 | `ID 0x7BA DLC=5 C9 0C 78 80 82` | CAN 2.0B 收发抓包比对 | R03-007-V107 |
-| V8 | `ID 0x436 DLC=2 03 80 1A 1F 5F` | CAN 2.0B 收发抓包比对 | R03-007-V291 |
+| V1 | `ID 0x5A2 DLC=2 C1 BA D5 07 73` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x3B7 DLC=5 01 99 C2 05 76` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x633 DLC=2 CE 52 1F 7D 73` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x2C6 DLC=8 B3 67 A6 2E 8D` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x3CD DLC=4 38 17 CB E1 B4` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x2B7 DLC=6 B7 B6 05 22 56` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x7BA DLC=5 C9 0C 78 80 82` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x436 DLC=2 03 80 1A 1F 5F` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3C; SPEED=400000; BITRATE=500k; SAMPLE=82; TIMEOUT_MS=22
-echo 'R03-007 can cross-peripheral 267093'
+echo ' can cross-peripheral 267093'
 ```
 
 ## 来源与口径
@@ -181,5 +179,9 @@ echo 'R03-007 can cross-peripheral 267093'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-cross-peripheral-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-cross-peripheral-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r03-cross-peripheral-pinout-001.md)
+- [上一轮同类速查表](./r02-cross-peripheral-pinout-007.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：CAN 隔离收发器与](./r03-cross-peripheral-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜STM32F1 ↔ nRF5340 移植/验证速查表：从 STM32F1](./r03-cross-peripheral-porting-001.md)

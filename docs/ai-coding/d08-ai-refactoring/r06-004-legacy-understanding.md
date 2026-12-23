@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：遗留代码依赖地图"
-description: "遗留代码依赖地图：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "legacy"]
+description: "遗留代码依赖地图：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "legacy"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：遗留代码依赖地图
 
-核对 hsnq61：接口 UART；样本 47 条；校验 0x9ED1；掩码 0x1B1B；偏移 0x478C；阈值 74 %。 记录 hsnq61：总线 GPIO；样本 49 份；偏移 0x493D；温度 74 °C；阈值 94 %；主题 遗留代码依赖地图。 复核 hsnq61：样本 59 份、时钟 42 MHz、总线 UART、电流 497 mA、偏移 0x478C。
+核对 hsnq61：接口 UART；样本 47 条；校验 0x9ED1；掩码 0x1B1B；偏移 0x478C；阈值 74 %。记录 hsnq61：总线 GPIO；样本 49 份；偏移 0x493D；温度 74 °C；阈值 94 %；主题遗留代码依赖地图。复核 hsnq61：样本 59 份、时钟 42 MHz、总线 UART、电流 497 mA、偏移 0x478C。
 
 ## 适用范围与核验口径（uakmbl）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 hsnq61：功率 273 mW，电压 2.0 V，频率 32 kHz，时钟 182 MHz，电流 722 mA，接口 DMA。 口径 hsnq61：偏移 0x7D91、时钟 18 MHz、接口 GPIO、温度 30 °C、功率 55 mW、掩码 0xED62。 核对 hsnq61：步长 61 KB；频率 235 kHz；时钟 105 MHz；超时 486 ms；重试 8 轮。
+验收 hsnq61：功率 273 mW，电压 2.0 V，频率 32 kHz，时钟 182 MHz，电流 722 mA，接口 DMA。口径 hsnq61：偏移 0x7D91、时钟 18 MHz、接口 GPIO、温度 30 °C、功率 55 mW、掩码 0xED62。核对 hsnq61：步长 61 KB；频率 235 kHz；时钟 105 MHz；超时 486 ms；重试 8 轮。
 
 ## 核心要点（8 条）（uakmbl）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-004） |
 | `pytest -q tests/test_legacy_understanding.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-004） |
 
-归档 hsnq61：重试 8 轮、总线 CAN、校验 0x9ED1、功率 857 mW。 复核 hsnq61：接口 ADC；温度 85 °C；电压 2.1 V；总线 SPI；掩码 0x57B7。 记录 hsnq61：总线 SPI，阈值 57 %，样本 38 组，重试 2 次，接口 PWM。
+归档 hsnq61：重试 8 轮、总线 CAN、校验 0x9ED1、功率 857 mW。复核 hsnq61：接口 ADC；温度 85 °C；电压 2.1 V；总线 SPI；掩码 0x57B7。记录 hsnq61：总线 SPI，阈值 57 %，样本 38 组，重试 2 次，接口 PWM。
 
 ```bash
 # 主题：遗留代码依赖地图（D08-new-004）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000503C / 56 MHz / 70 ms / 3.2 V / 84% / 124 KB / R06-D08 / E0614 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000503C / 56 MHz / 70 ms / 3.2 V / 84% / 124 KB / E0614 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uakmbl）
 
-核对 hsnq61：温度 86 °C；掩码 0xCF38；偏移 0x493D；接口 UART。 核对 hsnq61：校验 0x9165，功率 411 mW，阈值 57 %，频率 781 kHz，重试 3 轮。 记录 hsnq61：频率 766 kHz；时钟 165 MHz；电流 758 mA；总线 I2C；命令 pytest -q。
+核对 hsnq61：温度 86 °C；掩码 0xCF38；偏移 0x493D；接口 UART。核对 hsnq61：校验 0x9165，功率 411 mW，阈值 57 %，频率 781 kHz，重试 3 轮。记录 hsnq61：频率 766 kHz；时钟 165 MHz；电流 758 mA；总线 I2C；命令 pytest -q。
 
-核对 hsnq61：样本 111 条，超时 490 ms，电压 2.7 V，温度 55 °C，频率 367 kHz。 配置 hsnq61：温度 35 °C；重试 6 次；总线 PWM；步长 26 B；频率 42 kHz；接口 DMA。 基线 hsnq61：校验 0x9165、接口 CAN、时钟 168 MHz、频率 495 kHz。
+核对 hsnq61：样本 111 条，超时 490 ms，电压 2.7 V，温度 55 °C，频率 367 kHz。配置 hsnq61：温度 35 °C；重试 6 次；总线 PWM；步长 26 B；频率 42 kHz；接口 DMA。基线 hsnq61：校验 0x9165、接口 CAN、时钟 168 MHz、频率 495 kHz。
 
-口径 hsnq61：接口 PWM，功率 452 mW，超时 568 ms，电流 734 mA。 记录 hsnq61：步长 2 KB；时钟 49 MHz；频率 610 kHz；接口 I2C；超时 108 ms；电流 607 mA。 验收 hsnq61：频率 434 kHz、阈值 84 %、功率 184 mW、步长 29 KB。 归档 hsnq61：超时 121 ms；总线 UART；频率 650 kHz；偏移 0x76E8。 跟踪 hsnq61：功率 428 mW，电压 2.8 V，步长 46 KB，校验 0x65CA，超时 152 ms。
+口径 hsnq61：接口 PWM，功率 452 mW，超时 568 ms，电流 734 mA。记录 hsnq61：步长 2 KB；时钟 49 MHz；频率 610 kHz；接口 I2C；超时 108 ms；电流 607 mA。验收 hsnq61：频率 434 kHz、阈值 84 %、功率 184 mW、步长 29 KB。归档 hsnq61：超时 121 ms；总线 UART；频率 650 kHz；偏移 0x76E8。跟踪 hsnq61：功率 428 mW，电压 2.8 V，步长 46 KB，校验 0x65CA，超时 152 ms。
 
 ## 关联阅读（uakmbl）
 
-- R06 配套深化页：[r06-deepen-004-legacy-understanding.md](r06-deepen-004-legacy-understanding.md)
-- 同模块 R06 关联页（D08-new-002）：[r06-002-api-migration.md](r06-002-api-migration.md)
+- 配套深化页：[r06-deepen-004-legacy-understanding.md](r06-deepen-004-legacy-understanding.md)
+- 同模块关联页（D08-new-002）：[r06-002-api-migration.md](r06-002-api-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uakmbl）
 
-核对 hsnq61：偏移 0x7D91、超时 96 ms、重试 7 轮、接口 PWM、总线 PWM、校验 0x1B5F。 验收 hsnq61：电流 183 mA、阈值 62 %、步长 60 KB、接口 DMA。 口径 hsnq61：掩码 0xD49C；温度 80 °C；接口 UART；重试 5 次；频率 759 kHz；电流 590 mA。 对照 hsnq61：电流 730 mA；偏移 0xF342；温度 89 °C；阈值 57 %；步长 2 KB。 提醒 hsnq61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「遗留代码依赖地图」记录不符以官方最新页面为准。 核对 hsnq61：记录 D08-new-004 的主题为「遗留代码依赖地图」，命令 pytest -q 的退出码与原始输出需一并归档。
+核对 hsnq61：偏移 0x7D91、超时 96 ms、重试 7 轮、接口 PWM、总线 PWM、校验 0x1B5F。验收 hsnq61：电流 183 mA、阈值 62 %、步长 60 KB、接口 DMA。口径 hsnq61：掩码 0xD49C；温度 80 °C；接口 UART；重试 5 次；频率 759 kHz；电流 590 mA。对照 hsnq61：电流 730 mA；偏移 0xF342；温度 89 °C；阈值 57 %；步长 2 KB。提醒 hsnq61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「遗留代码依赖地图」记录不符以官方最新页面为准。核对 hsnq61：记录 D08-new-004 的主题为「遗留代码依赖地图」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：框架/SDK 迁移](./r06-003-framework-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：C 到 Rust 迁移](./r06-005-c-to-rust.md)

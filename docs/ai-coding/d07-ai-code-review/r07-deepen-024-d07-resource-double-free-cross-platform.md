@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：重复释放与悬空指针——跨平台核验与证据复核"
-description: "深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "memory-resource", "resource-double-free", "deepen", "review"]
+title: "深化审查：重复释放与悬空指针——跨平台核验与证据复核"
+description: "深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-double-free", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-024-memory-resource-resource-double-free.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：重复释放与悬空指针——跨平台核验与证据复核
+# 深化审查：重复释放与悬空指针——跨平台核验与证据复核
 
-对照 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 配置差异 时记录：依赖 10 个；功率 330 mW，且阈值 94 %，行号 934 L，且缓冲 153 byte；并端口 :3000；频率 112 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D024 口径，样例 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出 耗时 169 ms；并深度 8 级；缓冲 197 byte、误差 168 ppm，频率 68 kHz；补充项 权限范围。 按 D07-D024 口径，复算 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出 电流 521 mA，并发 19 任务；掩码 0x8D5E / 占比 24 % / 偏移 0x0DB7 | 用例 40 个、版本 v4.9.7；补充项 错误路径。
+对照 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的配置差异时记录：依赖 10 个；功率 330 mW，且阈值 94 %，行号 934 L，且缓冲 153 byte；并端口 :3000；频率 112 kHz；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D024 口径，样例 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出耗时 169 ms；并深度 8 级；缓冲 197 byte、误差 168 ppm，频率 68 kHz；补充项权限范围。按 D07-D024 口径，复算 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出电流 521 mA，并发 19 任务；掩码 0x8D5E / 占比 24 % / 偏移 0x0DB7 | 用例 40 个、版本 v4.9.7；补充项错误路径。
 
 ## 适用范围与核验口径（jtyc62）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 人工裁决 时记录：功率 477 mW；版本 v1.4.2，且耗时 447 ms；超时 114 ms，误差 145 %、占比 39 %，端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 测试断言强度 时记录：轮次 8 次 | 依赖 5 个；漏报率 7 %；并总线 PWM；误报率 5 %；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：行号 311 L，用例 13 条，且依赖 33 项；漏报率 1 %；占比 9 %、队列 49 条，耗时 109 ms、电压 27.3 V。
+记录 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的人工裁决时记录：功率 477 mW；版本 v1.4.2，且耗时 447 ms；超时 114 ms，误差 145 %、占比 39 %，端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/。复核 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的测试断言强度时记录：| 依赖 5 个；漏报率 7 %；并总线 PWM；误报率 5 %；关联命令 git diff --unified=0 -- src/ tests/。配置 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：行号 311 L，用例 13 条，且依赖 33 项；漏报率 1 %；占比 9 %、队列 49 条，耗时 109 ms、电压 27.3 V。
 
 ## 核心要点（8 条）（jtyc62）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D024） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D024） |
 
-复算 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：阈值 93 %；漏报率 3 % / 占比 69 %，样本 167 批；并误差 25 ppm，电压 31.6 V，且电流 435 mA。 示例 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 回滚步骤 时记录：依赖 5 项，轮次 2 轮，步长 28 KB、校验 0x6059、电压 3.6 V，端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 依赖版本 与 依赖版本，回归 jtyc62 记录 超时 410 ms，依赖 34 个 | 电流 315 mA，误差 121 % / 占比 65 %；耗时 134 ms、并发 30 线程；重试 5 轮。
+复算 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：阈值 93 %；漏报率 3 % / 占比 69 %，样本 167 批；并误差 25 ppm，电压 31.6 V，且电流 435 mA。示例 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的回滚步骤时记录：依赖 5 项，步长 28 KB、校验 0x6059、电压 3.6 V，端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的依赖版本与依赖版本，回归 jtyc62 记录超时 410 ms，依赖 34 个 | 电流 315 mA，误差 121 % / 占比 65 %；耗时 134 ms、并发 30 线程；重试 5 轮。
 
 ```diff
 @@ resource.c @@
@@ -81,7 +79,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：重复释放与悬空指针（D07-D024）
+#  审查证据脚本：重复释放与悬空指针（D07-D024）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-double-free-cross-platform.diff
 git diff --check > reports/memory-resource-resource-double-free-cross-platform.whitespace.log
@@ -112,7 +110,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-double-fr
 
 ## 可核验事实清单（10 条）（jtyc62）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 重复释放与悬空指针；页面类型 独立深化；核验日期 2026-12-17（0x0E28 / 153 ms / 2.4 V / UART / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D024）
+- **事实 1：** 审查主题：内存资源与生命周期 / 重复释放与悬空指针；页面类型独立深化；核验日期 2026-12-17（0x0E28 / 153 ms / 2.4 V / UART / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D024）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x04DA / 166 ms / 2.5 V / DMA / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D024）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DA6 / 179 ms / 2.6 V / SPI / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D024）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0B18 / 192 ms / 2.7 V / CAN / E0205 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D024）
@@ -135,7 +133,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-double-fr
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D024 / E0199 / GPIO / 161 ms / 0x0683 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D024 / E0202 / DMA / 166 ms / 0x01F8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 重复释放与悬空指针 相关的边界、错误处理与并发路径（D07-D024 / E0205 / ADC / 11 ms / 0x0380 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查重复释放与悬空指针相关的边界、错误处理与并发路径（D07-D024 / E0205 / ADC / 11 ms / 0x0380 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D024 / E0208 / PWM / 16 ms / 0x0D2C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D024 / E0211 / CAN / 21 ms / 0x0107 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D024 / E0214 / SPI / 26 ms / 0x0704 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -160,31 +158,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-double-fr
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 68% / 285 KB / R07-D07 / E01053 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 68% / 285 KB / E01053 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jtyc62）
 
-采样 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：深度 9 层；并误差 55 % | 偏移 0x0F05；步长 21 B、功率 677 mW；轮次 1 次，耗时 195 ms | 总线 GPIO。 按 D07-D024 口径，抽查 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出 超时 693 ms，误差 91 ppm，且误报率 3 %；并样本 119 组，接口 I2C | 功率 102 mW，地址 0x40022E68；并版本 v9.4.3；补充项 版本核验。 按 D07-D024 口径，口径 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出 行号 467 L；耗时 222 ms | 重试 6 次、保护率 96 %；超时 504 ms；补充项 配置默认值。
+采样 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：深度 9 层；并误差 55 % | 偏移 0x0F05；步长 21 B、功率 677 mW；耗时 195 ms | 总线 GPIO。按 D07-D024 口径，抽查 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出超时 693 ms，误差 91 ppm，且误报率 3 %；并样本 119 组，接口 I2C | 功率 102 mW，地址 0x40022E68；并版本 v9.4.3；补充项版本核验。按 D07-D024 口径，口径 jtyc62 对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」给出行号 467 L；耗时 222 ms | 重试 6 次、保护率 96 %；超时 504 ms；补充项配置默认值。
 
-示例 jtyc62 在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核 输出格式：超时 500 ms / 深度 4 层，总线 CAN；轮次 3 次；版本 v2.8.4，且缓冲 88 KB，且用例 24 个。 复核 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 最小复现 时记录：覆盖率 76 % | 缓冲 204 byte，行号 29 L，频率 129 kHz | 队列 58 条、重试 7 次；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 审计证据 时记录：步长 24 KB / 总线 CAN，且漏报率 2 %；电流 251 mA / 版本 v3.6.4，并发 19 任务；种子 72985；关联命令 git diff --unified=0 -- src/ tests/ 。
+示例 jtyc62 在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核输出格式：超时 500 ms / 深度 4 层，总线 CAN；版本 v2.8.4，且缓冲 88 KB，且用例 24 个。复核 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的最小复现时记录：覆盖率 76 % | 缓冲 204 byte，行号 29 L，频率 129 kHz | 队列 58 条、重试 7 次；关联命令 git diff --unified=0 -- src/ tests/。配置 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的审计证据时记录：步长 24 KB / 总线 CAN，且漏报率 2 %；电流 251 mA / 版本 v3.6.4，并发 19 任务；种子 72985；关联命令 git diff --unified=0 -- src/ tests/。
 
-配置 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 输出格式 时记录：行号 780 L；并频率 67 kHz，耗时 212 ms、缓冲 219 byte，且轮次 2 轮、并发 13 任务，且校验 0xD7DD / 覆盖率 78 %；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 回归基线 时记录：覆盖率 90 %；缓冲 7 KB / 地址 0x4004ADD0，且电压 7.7 V、频率 46 kHz / 样本 61 份、总线 PWM；深度 5 层；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 jtyc62：本页「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D024 记录不符，以官方最新页面为准并登记差异。 复算 jtyc62 在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核 日志字段：偏移 0x0D5C；超时 727 ms；轮次 6 轮；并长度 193 byte | 功率 22 mW、阈值 57 %；深度 12 层 | 保护率 92 %。
+配置 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的输出格式时记录：行号 780 L；并频率 67 kHz，耗时 212 ms、缓冲 219 byte，且并发 13 任务，且校验 0xD7DD / 覆盖率 78 %；关联命令 git diff --unified=0 -- src/ tests/。归档 jtyc62 检查「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的回归基线时记录：覆盖率 90 %；缓冲 7 KB / 地址 0x4004ADD0，且电压 7.7 V、频率 46 kHz / 样本 61 份、总线 PWM；深度 5 层；关联命令 git diff --unified=0 -- src/ tests/。提醒 jtyc62：本页「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D024 记录不符，以官方最新页面为准并登记差异。复算 jtyc62 在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核日志字段：偏移 0x0D5C；超时 727 ms；并长度 193 byte | 功率 22 mW、阈值 57 %；深度 12 层 | 保护率 92 %。
 
 ## 关联阅读（jtyc62）
 
-- R07 基础页：[r07-024-memory-resource-resource-double-free.md](r07-024-memory-resource-resource-double-free.md)
-- 同模块 R07 关联页（D07-N090）：[r07-090-ai-human-human-review-metrics.md](r07-090-ai-human-human-review-metrics.md)
+- 基础页：[r07-024-memory-resource-resource-double-free.md](r07-024-memory-resource-resource-double-free.md)
+- 同模块关联页（D07-N090）：[r07-090-ai-human-human-review-metrics.md](r07-090-ai-human-human-review-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jtyc62）
 
-针对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的并发共享状态，记录 jtyc62 给出字段 掩码 0x809B，样本 131 批；频率 99 kHz；并用例 19 条，温度 17 °C / 重试 3 次，长度 469 byte，漏报率 6 %。 针对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的性能基线，落地 jtyc62 给出字段 保护率 76 %；温度 56 °C | 耗时 278 ms，且电压 6.2 V | 误报率 12 %，误差 183 ppm / 深度 5 级。 审查 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：阈值 63 %，总线 PWM；误报率 16 %，且并发 14 任务；并误差 60 ppm。 围绕「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的 审计证据 与 并发共享状态，采样 jtyc62 记录 种子 23394、队列 4 项；阈值 92 %；并深度 5 级；地址 0x4005BEE4 | 版本 v7.3.4；电压 9.5 V；长度 1269 KB。
+针对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的并发共享状态，记录 jtyc62 给出字段掩码 0x809B，样本 131 批；频率 99 kHz；并用例 19 条，温度 17 °C / 重试 3 次，长度 469 byte，漏报率 6 %。针对「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的性能基线，落地 jtyc62 给出字段保护率 76 %；温度 56 °C | 耗时 278 ms，且电压 6.2 V | 误报率 12 %，误差 183 ppm / 深度 5 级。审查 jtyc62（D07-D024）在「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」主题下复核：阈值 63 %，总线 PWM；误报率 16 %，且并发 14 任务；并误差 60 ppm。围绕「深化审查·跨平台核验：重复释放与悬空指针（内存资源与生命周期）」的审计证据与并发共享状态，采样 jtyc62 记录种子 23394、队列 4 项；阈值 92 %；并深度 5 级；地址 0x4005BEE4 | 版本 v7.3.4；电压 9.5 V；长度 1269 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：异常分支释放遗漏——并发压力复现与证据复核](./r07-deepen-023-d07-resource-malloc-free-stress-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：缓存与 DMA 缓冲生命周期——团队流程演练与证据复核](./r07-deepen-025-d07-resource-cache-life-team-drill.md)

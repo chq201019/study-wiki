@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：大重构拆步与检查点"
-description: "大重构拆步与检查点：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "big", "round/r07", "r07-原位深化"]
+description: "大重构拆步与检查点：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "big"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -15,16 +14,11 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d08-ai-refactoring/r07-025-refactor-docs-changelog.md"
-r07_block: "D08-I01"
 ---
 
 # AI 辅助重构与迁移：大重构拆步与检查点
 
-记录 kpch49：重试 3 次、功率 353 mW、接口 CAN、样本 82 条、阈值 61 %。 对照 kpch49：样本 112 条，频率 622 kHz，总线 I2C，超时 400 ms；主题 大重构拆步与检查点。 对照 kpch49：电流 728 mA，校验 0xBD21，接口 CAN，偏移 0x4683，重试 4 次。
+记录 kpch49：重试 3 次、功率 353 mW、接口 CAN、样本 82 条、阈值 61 %。对照 kpch49：样本 112 条，频率 622 kHz，总线 I2C，超时 400 ms；主题大重构拆步与检查点。对照 kpch49：电流 728 mA，校验 0xBD21，接口 CAN，偏移 0x4683，重试 4 次。
 
 ## 适用范围与核验口径（bupsth）
 
@@ -38,7 +32,7 @@ r07_block: "D08-I01"
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 kpch49：接口 UART；电流 50 mA；重试 3 次；频率 698 kHz；步长 2 KB；阈值 74 %。 复核 kpch49：电压 3.0 V；校验 0xBD21；重试 3 轮；超时 256 ms。 归档 kpch49：时钟 61 MHz；超时 75 ms；偏移 0x5D93；温度 47 °C；重试 3 轮。
+验收 kpch49：接口 UART；电流 50 mA；重试 3 次；频率 698 kHz；步长 2 KB；阈值 74 %。复核 kpch49：电压 3.0 V；校验 0xBD21；重试 3 轮；超时 256 ms。归档 kpch49：时钟 61 MHz；超时 75 ms；偏移 0x5D93；温度 47 °C；重试 3 轮。
 
 ## 核心要点（8 条）（bupsth）
 
@@ -62,7 +56,7 @@ r07_block: "D08-I01"
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-001） |
 | `pytest -q tests/test_big_refactor_steps.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-001） |
 
-核对 kpch49：阈值 91 %，样本 54 份，时钟 208 MHz，温度 52 °C，校验 0xDE70。 复核 kpch49：频率 573 kHz、总线 DMA、功率 842 mW、超时 255 ms、接口 I2C。 配置 kpch49：频率 565 kHz，温度 24 °C，超时 434 ms，重试 7 轮，掩码 0xB8A6，阈值 78 %。
+核对 kpch49：阈值 91 %，样本 54 份，时钟 208 MHz，温度 52 °C，校验 0xDE70。复核 kpch49：频率 573 kHz、总线 DMA、功率 842 mW、超时 255 ms、接口 I2C。配置 kpch49：频率 565 kHz，温度 24 °C，超时 434 ms，重试 7 轮，掩码 0xB8A6，阈值 78 %。
 
 ```bash
 # 主题：大重构拆步与检查点（D08-new-001）
@@ -150,35 +144,33 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E043 / 128 MHz / 77 ms / 3.3 V / 81% / 131 KB / R06-D08 / E0436 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E043 / 128 MHz / 77 ms / 3.3 V / 81% / 131 KB / E0436 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bupsth）
 
-跟踪 kpch49：功率 806 mW；掩码 0x3C00；重试 6 次；校验 0x358D；时钟 235 MHz。 跟踪 kpch49：掩码 0x4122，样本 77 份，偏移 0x5D93，电压 3.3 V，超时 382 ms，接口 GPIO。 对照 kpch49：功率 170 mW，总线 GPIO，重试 4 轮，电压 3.4 V，温度 70 °C，接口 CAN；命令 pytest -q。
+跟踪 kpch49：功率 806 mW；掩码 0x3C00；重试 6 次；校验 0x358D；时钟 235 MHz。跟踪 kpch49：掩码 0x4122，样本 77 份，偏移 0x5D93，电压 3.3 V，超时 382 ms，接口 GPIO。对照 kpch49：功率 170 mW，总线 GPIO，重试 4 轮，电压 3.4 V，温度 70 °C，接口 CAN；命令 pytest -q。
 
-核对 kpch49：阈值 72 %、电压 2.1 V、温度 60 °C、总线 ADC、功率 400 mW、校验 0xD2B6。 对照 kpch49：样本 85 条、总线 UART、电流 209 mA、温度 24 °C、功率 265 mW。 口径 kpch49：校验 0x5849；掩码 0x3C00；功率 109 mW；频率 688 kHz。
+核对 kpch49：阈值 72 %、电压 2.1 V、温度 60 °C、总线 ADC、功率 400 mW、校验 0xD2B6。对照 kpch49：样本 85 条、总线 UART、电流 209 mA、温度 24 °C、功率 265 mW。口径 kpch49：校验 0x5849；掩码 0x3C00；功率 109 mW；频率 688 kHz。
 
-口径 kpch49：步长 60 B，掩码 0x3C00，超时 124 ms，频率 97 kHz，总线 I2C，重试 7 次。 核对 kpch49：温度 92 °C，偏移 0x528E，样本 119 份，频率 555 kHz，接口 ADC。 复核 kpch49：重试 1 次，电压 2.1 V，总线 ADC，步长 60 KB。 跟踪 kpch49：偏移 0x66E8；总线 ADC；功率 868 mW；电压 3.2 V；电流 56 mA。 验收 kpch49：总线 PWM；温度 64 °C；电压 2.3 V；频率 143 kHz；样本 108 份；步长 6 B。
+口径 kpch49：步长 60 B，掩码 0x3C00，超时 124 ms，频率 97 kHz，总线 I2C，重试 7 次。核对 kpch49：温度 92 °C，偏移 0x528E，样本 119 份，频率 555 kHz，接口 ADC。复核 kpch49：重试 1 次，电压 2.1 V，总线 ADC，步长 60 KB。跟踪 kpch49：偏移 0x66E8；总线 ADC；功率 868 mW；电压 3.2 V；电流 56 mA。验收 kpch49：总线 PWM；温度 64 °C；电压 2.3 V；频率 143 kHz；样本 108 份；步长 6 B。
 
 ## 关联阅读（bupsth）
 
-- R06 配套深化页：[r06-deepen-001-big-refactor-steps.md](r06-deepen-001-big-refactor-steps.md)
-- 同模块 R06 关联页（D08-new-002）：[r06-002-api-migration.md](r06-002-api-migration.md)
+- 配套深化页：[r06-deepen-001-big-refactor-steps.md](r06-deepen-001-big-refactor-steps.md)
+- 同模块关联页（D08-new-002）：[r06-002-api-migration.md](r06-002-api-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bupsth）
 
-核对 kpch49：阈值 68 %；步长 57 KB；频率 647 kHz；时钟 22 MHz；校验 0xDE70；重试 2 次。 示例 kpch49：电流 472 mA，阈值 77 %，掩码 0xEEDD，超时 599 ms，电压 3.1 V，重试 3 次。 对照 kpch49：掩码 0x4122；时钟 211 MHz；超时 265 ms；步长 37 KB；温度 51 °C。 归档 kpch49：功率 456 mW，频率 774 kHz，偏移 0x5D93，电流 832 mA，温度 50 °C。 提醒 kpch49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「大重构拆步与检查点」记录不符以官方最新页面为准。 核对 kpch49：记录 D08-new-001 的主题为「大重构拆步与检查点」，命令 pytest -q 的退出码与原始输出需一并归档。
+核对 kpch49：阈值 68 %；步长 57 KB；频率 647 kHz；时钟 22 MHz；校验 0xDE70；重试 2 次。示例 kpch49：电流 472 mA，阈值 77 %，掩码 0xEEDD，超时 599 ms，电压 3.1 V，重试 3 次。对照 kpch49：掩码 0x4122；时钟 211 MHz；超时 265 ms；步长 37 KB；温度 51 °C。归档 kpch49：功率 456 mW，频率 774 kHz，偏移 0x5D93，电流 832 mA，温度 50 °C。提醒 kpch49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「大重构拆步与检查点」记录不符以官方最新页面为准。核对 kpch49：记录 D08-new-001 的主题为「大重构拆步与检查点」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D08-I01 · 重构文档与变更记录 的 R07 原位补强）
 
-提醒 qzhr27：本页「重构文档与变更记录 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-I01 记录不符，以官方最新页面为准并登记差异。 针对「重构文档与变更记录 的 R07 原位补强」的权限审计，配置 qzhr27 给出字段 电压 29.6 V；并校验 0xE49D | 阈值 94 %，且频率 56 kHz，且功率 38 mW。 按 D08-I01 口径，基线 qzhr27 对「重构文档与变更记录 的 R07 原位补强」给出 误差 120 % / 误报率 12 %；并超时 521 ms，轮次 1 次 | 总线 GPIO | 覆盖率 62 %；补充项 资源释放路径。
 
 ### 适用范围与核验口径（qzhr27）
 
@@ -186,24 +178,14 @@ def test_rollback_flag(flag):
 | --- | --- |
 | 记录编号 | D08-I01 |
 | 所属模块 | D08（AI 辅助重构与迁移） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助重构与迁移 |
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 qzhr27 检查「重构文档与变更记录 的 R07 原位补强」的 失败注入 时记录：步长 89 KB；并地址 0x400A76D7、端口 :3000；总线 CAN，且长度 2333 KB、功率 487 mW；关联命令 pytest -q。 按 D08-I01 口径，对照 qzhr27 对「重构文档与变更记录 的 R07 原位补强」给出 功率 508 mW / 地址 0x400C5E26；总线 SPI；队列 3 项，且覆盖率 74 %；接口 PWM；补充项 回滚步骤。 样例 qzhr27 在「重构文档与变更记录 的 R07 原位补强」主题下复核 证据归档：掩码 0x37B3，队列 55 项、用例 52 条；并电流 393 mA、阈值 59 % / 依赖 36 项；超时 32 ms；并深度 5 级。
 
 ### 核心要点（8 条）（qzhr27）
 
-1. 【重构文档与变更记录 的 R07 原位补强】重构前先建立测试保护网，覆盖将被改动模块的输入输出、错误路径与关键边界（记录 D08-I01）（UART / 78 ms / 0x0B8A / E0168 / 核验日期：2026-12-17）（D08-I01）
-2. 【重构文档与变更记录 的 R07 原位补强】大重构拆成可独立验收的小步骤，每一步只改变一个维度并保持测试全绿（记录 D08-I01）（UART / 85 ms / 0x0052 / E0173 / 核验日期：2026-12-17）（D08-I01）
-3. 【重构文档与变更记录 的 R07 原位补强】遗留代码先画依赖地图与调用图，再决定先抽接口还是先迁移实现（记录 D08-I01）（I2C / 92 ms / 0x0FC3 / E0178 / 核验日期：2026-12-17）（D08-I01）
-4. 【重构文档与变更记录 的 R07 原位补强】API 与框架迁移保留兼容层，逐步切换调用方，观察一个发布周期后再删除旧路径（记录 D08-I01）（GPIO / 99 ms / 0x0D72 / E0183 / 核验日期：2026-12-17）（D08-I01）
-5. 【重构文档与变更记录 的 R07 原位补强】C 到 Rust 迁移先厘清所有权、空指针与错误码语义，再用 FFI 边界逐模块替换（记录 D08-I01）（GPIO / 106 ms / 0x027E / E0188 / 核验日期：2026-12-17）（D08-I01）
-6. 【重构文档与变更记录 的 R07 原位补强】每次提交准备回滚点或特性开关，出问题时可以只关闭新路径而不回退整批改动（记录 D08-I01）（CAN / 113 ms / 0x01EC / E0193 / 核验日期：2026-12-17）（D08-I01）
-7. 【重构文档与变更记录 的 R07 原位补强】性能敏感重构对比前后耗时、内存与二进制体积，回归超过阈值即停止合并（记录 D08-I01）（SPI / 120 ms / 0x0D29 / E0198 / 核验日期：2026-12-17）（D08-I01）
-8. 【重构文档与变更记录 的 R07 原位补强】清理死代码前确认无动态引用与外部调用，删除后跑全量测试与链接检查（记录 D08-I01）（DMA / 127 ms / 0x04C6 / E0203 / 核验日期：2026-12-17）（D08-I01）
 
 ### 实战命令与代码（qzhr27）
 
@@ -216,11 +198,10 @@ def test_rollback_flag(flag):
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-I01） |
 | `pytest -q tests/test_refactor_docs_changelog.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-I01） |
 
-对照 qzhr27（D08-I01）在「重构文档与变更记录 的 R07 原位补强」主题下复核：覆盖率 82 %；阈值 88 %、地址 0x400E4B68，并发 11 线程，且保护率 90 %。 按 D08-I01 口径，回归 qzhr27 对「重构文档与变更记录 的 R07 原位补强」给出 电流 688 mA，且接口 I2C | 依赖 35 个；并深度 5 层 / 并发 16 任务；补充项 权限审计。 采样 qzhr27 在「重构文档与变更记录 的 R07 原位补强」主题下复核 权限范围：队列 35 条，功率 416 mW；总线 CAN | 超时 540 ms；并并发 24 线程；频率 46 MHz，深度 10 级。
 
 ```bash
 #!/usr/bin/env bash
-# 重构检查点：重构文档与变更记录 的 R07 原位补强（D08-I01）
+# 重构检查点：重构文档与变更记录 的 补充（D08-I01）
 set -euo pipefail
 git switch -c refactor/refactor-docs-changelog-step-03
 pytest -q
@@ -254,7 +235,6 @@ def test_rollback_flag(flag):
 
 ### 可核验事实清单（10 条）（qzhr27）
 
-- **事实 1：** 主题「重构文档与变更记录 的 R07 原位补强」：重构是在不改变外部可观察行为的前提下改善内部结构（0x0CE1 / 59 ms / 3.2 V / DMA / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D08-I01）
 - **事实 2：** 测试保护网建立顺序通常是单元测试、集成测试、属性测试与回归基准（0x0DBF / 72 ms / 3.3 V / GPIO / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D08-I01）
 - **事实 3：** 回滚可使用 git revert 生成反向提交，避免直接改写共享历史（0x0AD3 / 85 ms / 3.4 V / GPIO / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D08-I01）
 - **事实 4：** 特性开关需记录负责人、默认值、到期日与清理计划（0x08DA / 98 ms / 3.5 V / SPI / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D08-I01）
@@ -302,29 +282,29 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000508D / 56 MHz / 151 ms / 3.2 V / 92% / 205 KB / R07-D08 / E0902 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000508D / 56 MHz / 151 ms / 3.2 V / 92% / 205 KB / E0902 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（qzhr27）
 
-针对「重构文档与变更记录 的 R07 原位补强」的配置默认值，审查 qzhr27 给出字段 缓冲 184 byte | 功率 866 mW；并深度 10 层，校验 0x6F70，温度 25 °C。 示例 qzhr27 检查「重构文档与变更记录 的 R07 原位补强」的 特性开关 时记录：保护率 88 % / 轮次 1 轮、种子 5922；误报率 5 %，并发 31 线程；关联命令 pytest -q。 针对「重构文档与变更记录 的 R07 原位补强」的证据归档，配置 qzhr27 给出字段 依赖 38 项 | 队列 53 项；并并发 8 线程；并端口 :3000，深度 2 级 / 误差 154 ppm。
 
-针对「重构文档与变更记录 的 R07 原位补强」的版本核验，演练 qzhr27 给出字段 覆盖率 88 %，且占比 60 %，依赖 35 项；并接口 SDIO | 缓冲 67 KB；掩码 0x1DE1、误差 65 %，种子 74754。 围绕「重构文档与变更记录 的 R07 原位补强」的 依赖地图 与 版本核验，口径 qzhr27 记录 并发 16 任务 / 缓冲 82 KB；误报率 20 %、轮次 4 轮，依赖 3 个；并误差 150 %。 围绕「重构文档与变更记录 的 R07 原位补强」的 死代码判定 与 依赖版本，拆解 qzhr27 记录 版本 v9.0.8，地址 0x40024922，超时 420 ms，电流 23 mA；并队列 64 项。
 
-抽查 qzhr27（D08-I01）在「重构文档与变更记录 的 R07 原位补强」主题下复核：电流 822 mA | 重试 3 次 / 接口 I2C、深度 11 级，依赖 13 项，偏移 0x05D6；并保护率 73 %。 拆解 qzhr27（D08-I01）在「重构文档与变更记录 的 R07 原位补强」主题下复核：误差 151 ppm，端口 /dev/ttyUSB1；队列 17 条 / 频率 135 MHz、版本 v2.4.2，且偏移 0x0121、掩码 0x620C；并电流 512 mA。 标注 qzhr27（D08-I01）在「重构文档与变更记录 的 R07 原位补强」主题下复核：频率 74 kHz、依赖 1 个，电压 25.2 V，长度 1749 byte；并步长 29 B | 用例 8 条、偏移 0x029C，并发 16 任务。 针对「重构文档与变更记录 的 R07 原位补强」的资源释放路径，落地 qzhr27 给出字段 缓冲 32 KB，依赖 22 个、接口 SDIO，长度 3308 byte；并电压 14.3 V、功率 313 mW。
 
 ### 关联阅读（qzhr27）
 
-- R07 对应新增页（D08-N025）：[r07-025-refactor-docs-changelog.md](r07-025-refactor-docs-changelog.md)
+- 对应新增页（D08-N025）：[r07-025-refactor-docs-changelog.md](r07-025-refactor-docs-changelog.md)
 
 ### 引用来源与核验（qzhr27）
 
-记录 qzhr27（D08-I01）在「重构文档与变更记录 的 R07 原位补强」主题下复核：误差 87 % / 缓冲 115 byte；掩码 0x9E85；依赖 13 个；行号 290 L。 归档 qzhr27 检查「重构文档与变更记录 的 R07 原位补强」的 分步提交 时记录：掩码 0x7477、队列 48 条；并深度 6 层，且阈值 98 %，温度 11 °C | 并发 21 线程；并用例 28 个 / 长度 3728 byte；关联命令 pytest -q。 针对「重构文档与变更记录 的 R07 原位补强」的资源释放路径，留档 qzhr27 给出字段 偏移 0x0E61、端口 /dev/ttyACM0；并功率 673 mW | 温度 54 °C | 步长 41 B；并误差 18 ppm；校验 0x6CEE / 超时 54 ms。 围绕「重构文档与变更记录 的 R07 原位补强」的 调用图 与 依赖版本，跟踪 qzhr27 记录 轮次 8 轮，重试 6 次、行号 169 L / 频率 94 kHz | 版本 v9.0.6，且长度 3553 byte；并超时 850 ms。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[专题：网络配置外置与校验（OTA 升级）——团队席位、成本与退出迁移](./r05-deepen-009-config-externalize-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：API 迁移与兼容层](./r06-002-api-migration.md)

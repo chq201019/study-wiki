@@ -1,15 +1,12 @@
 ---
 category: chips
-description: RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验：面向 CH-03 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-CH-03-049）。
-round: R07
+description: RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验：面向 CH-03 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
 - LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - chips
 - ch-03
 - 存储文件系统OTA
@@ -29,20 +26,20 @@ verified_at: '2026-12-17'
 
 # RP2350 A/B 安全启动与签名：安全启动/eFuse/签名校验（满盘）
 
-> 实测导向（R07-CH-03-049）：RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验 采用 datasheet 口径，数值条件为 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，禁止把计算值当实测。
+> 实测导向：RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验采用 datasheet 口径，数值条件为 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，禁止把计算值当实测。
 
-R07-CH-03-049 索引：secureboot-efuse-map；安全启动/eFuse/签名校验；满盘；RP2350 A/B 安全启动与签名；BOOTROM_CFG；WATCHDOG_CTRL；flash_do_cmd；flash_range_program；GP1/QSPI_SS；IO_IRQ_BANK0；PICO_ERROR_INVALID_ARG；46a51118e467；校验 25236d8c1e48bc1faaf9d86e；指纹 f9e91efb0a505ac4eff7c495。 0x25236d8c1e48bc1faaf9d86e 0xf9e91efb0a505ac4eff7c495 0x46a51118e467 0x25236d8c1e4846a511。
+ 索引：secureboot-efuse-map；安全启动/eFuse/签名校验；满盘；RP2350 A/B 安全启动与签名；BOOTROM_CFG；WATCHDOG_CTRL；flash_do_cmd；flash_range_program；GP1/QSPI_SS；IO_IRQ_BANK0；PICO_ERROR_INVALID_ARG；46a51118e467；校验 25236d8c1e48bc1faaf9d86e；指纹 f9e91efb0a505ac4eff7c495。0x25236d8c1e48bc1faaf9d86e 0xf9e91efb0a505ac4eff7c495 0x46a51118e467 0x25236d8c1e4846a511。
 
-## 知识点 1：R07-CH-03-049：RP2350 A/B 安全启动与签名与安全启动/eFuse/签名校验的边界
+## 知识点 1：RP2350 A/B 安全启动与签名与安全启动/eFuse/签名校验的边界
 
-RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验 在 R07-CH-03-049 里，先核对 RP2350 内置 SHA-256 启动校验，OTP 存签名密钥 32 B，boot partition 1.75 MB，防回滚版本号，超出条件需要重新计算 300 KB、0.200664 MB/s、校验 20 ms、回滚 3 次。在 R07-CH-03-049 中，RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验，以 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 作为验收边界，未满足边界时不得进入下一阶段。
+RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验在里，先核对 RP2350 内置 SHA-256 启动校验，OTP 存签名密钥 32 B，boot partition 1.75 MB，防回滚版本号，超出条件需要重新计算 300 KB、0.200664 MB/s、校验 20 ms、回滚 3 次。在中，RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验，以 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次作为验收边界，未满足边界时不得进入下一阶段。
 
-- 记录号：R07-CH-03-049；对象：RP2350 A/B 安全启动与签名（CH-03 / 分区表、Bootloader 与 OTA）。
+- 记录号：；对象：RP2350 A/B 安全启动与签名（CH-03 / 分区表、Bootloader 与 OTA）。
 - 关键约束：RP2350 内置 SHA-256 启动校验，OTP 存签名密钥 32 B，boot partition 1.75 MB，防回滚版本号。
 - 目标模式：满盘；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP1/QSPI_SS 波形、BOOTROM_CFG 读回与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 同时成立（R07-CH-03-049）。
+- 核心判据：GP1/QSPI_SS 波形、BOOTROM_CFG 读回与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次同时成立。
 
-- R07-CH-03-049 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -52,50 +49,50 @@ RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验 在 R07-CH-
 | F4 引脚/通道 | GP1/QSPI_SS；中断/事件 IO_IRQ_BANK0 |
 | F5 异常与边界 | PICO_ERROR_INVALID_ARG；PICO_ERROR_IO |
 | F6 公式/判据 | 镜像 300 KB÷0.200664 MB/s≈1.46 s；SHA-256 校验 20 ms；双槽占用 600 KB；续传位图 100 B；回滚计数 3 |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R07-CH-03-049 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：从BOOTROM_CFG看RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验（R07-CH-03-049）
+## 知识点 2：从BOOTROM_CFG看RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验
 
-R07-CH-03-049 针对 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验，按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 估算余量与耗时，避免把典型值当作保证值。R07-CH-03-049 面向 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验，依据 RP2040/RP2350 Pico SDK 2.1.x 手册核对位域与复位值，这样能解释 PICO_ERROR_INVALID_ARG 的出现条件。
+ 针对 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验，按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次估算余量与耗时，避免把典型值当作保证值。面向 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验，依据 RP2040/RP2350 Pico SDK 2.1.x 手册核对位域与复位值，这样能解释 PICO_ERROR_INVALID_ARG 的出现条件。
 
-- 平台事实（R07-CH-03-049）：RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。
-- 对象与接口（R07-CH-03-049）：RP2350 A/B 安全启动与签名 须同时核对 GP1/QSPI_SS、BOOTROM_CFG 与 WATCHDOG_CTRL 的读回条件。
-- 公式展开（R07-CH-03-049）：镜像 300 KB÷0.200664 MB/s≈1.46 s；SHA-256 校验 20 ms；双槽占用 600 KB；续传位图 100 B；回滚计数 3。
+- 平台事实：RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。
+- 对象与接口：RP2350 A/B 安全启动与签名须同时核对 GP1/QSPI_SS、BOOTROM_CFG 与 WATCHDOG_CTRL 的读回条件。
+- 公式展开：镜像 300 KB÷0.200664 MB/s≈1.46 s；SHA-256 校验 20 ms；双槽占用 600 KB；续传位图 100 B；回滚计数 3。
 
-- R07-CH-03-049 的公式口径按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-CH-03-049 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-CH-03-049） | RP2040/RP2350 Pico SDK 2.1.x · 分区表、Bootloader 与 OTA |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 分区表、Bootloader 与 OTA |
 | --- | --- |
 | 寄存器/配置 | FLASH_QSPI_CTRL、XIP_CTRL、BOOTROM_CFG、WATCHDOG_CTRL |
 | 接口调用 | flash_range_erase、flash_range_program、flash_do_cmd、multicore_fifo_push_blocking |
 | 引脚/通道 | GP1/QSPI_SS、GP16/SD_MISO、GP17/SD_CS |
 | 中断/事件 | TIMER_IRQ_0、IO_IRQ_BANK0、USBCTRL_IRQ |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。；RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。 |
-| 关键数值 | 镜像与分区 OTA 镜像 300 KB，A/B 双槽，偏移 4 KB 对齐；下载与校验 下载 0.200664 MB/s 约 1.46 s，SHA-256 校验 20 ms；回滚策略 启动确认 3 次，未确认自动回滚旧槽，断电可续传 |
+| 平台事实 | RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。；RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。|
+| 关键数值 | 镜像与分区 OTA 镜像 300 KB，A/B 双槽，偏移 4 KB 对齐；下载与校验下载 0.200664 MB/s 约 1.46 s，SHA-256 校验 20 ms；回滚策略启动确认 3 次，未确认自动回滚旧槽，断电可续传 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 RP2350 A/B 安全启动与签名 数据手册为准 |
+| 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 RP2350 A/B 安全启动与签名数据手册为准 |
 
-- R07-CH-03-049 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R07-CH-03-049） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 镜像与分区 | OTA 镜像 300 KB，A/B 双槽，偏移 4 KB 对齐 |
 | 下载与校验 | 下载 0.200664 MB/s 约 1.46 s，SHA-256 校验 20 ms |
 | 回滚策略 | 启动确认 3 次，未确认自动回滚旧槽，断电可续传 |
 | 环境/验收 | 供电 1.8 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±1% |
 
-## 知识点 3：RP2350 A/B 安全启动与签名的满盘台架与判据（R07-CH-03-049）
+## 知识点 3：RP2350 A/B 安全启动与签名的满盘台架与判据
 
-检查 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验 时，R07-CH-03-049 用电流探头或源表测峰值与平均电流，偏差超过 5% 查零点与采样率。R07-CH-03-049 的测量顺序是：静态电压与共地，再 GP1/QSPI_SS 波形与 IO_IRQ_BANK0 计数，然后带载测 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，最后做掉电与恢复。
+检查 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验时，用电流探头或源表测峰值与平均电流，偏差超过 5% 查零点与采样率。的测量顺序是：静态电压与共地，再 GP1/QSPI_SS 波形与 IO_IRQ_BANK0 计数，然后带载测 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，最后做掉电与恢复。
 
-- R07-CH-03-049 的测量/复核表（分区表、Bootloader 与 OTA，环境 25±2°C）：
+- 的测量/复核表（分区表、Bootloader 与 OTA，环境 25±2°C）：
 
-| 测量项（R07-CH-03-049） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 镜像与分区 | 300 KB，A/B 双槽 | slot 大小 ≥镜像 + 头，偏移 4 KB 对齐 | 分区不重叠 | 分区表解析 + 串口打印 |
 | 下载与校验 | 0.200664 MB/s 约 1.46 s | SHA-256 校验 20 ms | 校验失败拒绝升级 | 限速/断网 + hash 比对 |
@@ -103,48 +100,48 @@ R07-CH-03-049 针对 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签
 | 断电续传 | 下载位图持久化 | 50% 断电后重连续传完成 | 重复块丢弃 | 断网/断电 10 次测试 |
 | 边界/异常 | PICO_ERROR_INVALID_ARG | 签名错/空间不足/版本降级可检出 | 恢复后旧版本可启动 | 错误包注入 + 日志 |
 
-- R07-CH-03-049 的数值口径为 datasheet，在 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP1/QSPI_SS 与 WATCHDOG_CTRL。
+- 的数值口径为 datasheet，在 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP1/QSPI_SS 与 WATCHDOG_CTRL。
 
-## 知识点 4：异常定位：RP2350 A/B 安全启动与签名的PICO_ERROR_INVALID_ARG（R07-CH-03-049）
+## 知识点 4：异常定位：RP2350 A/B 安全启动与签名的PICO_ERROR_INVALID_ARG
 
-遇到 RP2350 A/B 安全启动与签名 的 PICO_ERROR_IO，R07-CH-03-049 用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。R07-CH-03-049 针对 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验，对比正常与失败现场的 BOOTROM_CFG 读回，确认 IO_IRQ_BANK0 计数与事件数一致。
+遇到 RP2350 A/B 安全启动与签名的 PICO_ERROR_IO，用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。针对 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验，对比正常与失败现场的 BOOTROM_CFG 读回，确认 IO_IRQ_BANK0 计数与事件数一致。
 
-- R07-CH-03-049 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-CH-03-049） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | GP1/QSPI_SS 复用、供电未起、BOOTROM_CFG 未使能 | 读回 BOOTROM_CFG 与 WATCHDOG_CTRL，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | PICO_ERROR_INVALID_ARG | 页边界/写保护/超时配置或介质错误 | 查 IO_IRQ_BANK0 事件计数、GP1/QSPI_SS 波形与 flash_do_cmd 返回值 | 修正配置、擦除对齐或超时 |
-| PICO_ERROR_IO | 空间不足/校验失败/负载过高 | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| PICO_ERROR_IO | 空间不足/校验失败/负载过高 | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-CH-03-049 的边界测试覆盖 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与 PICO_ERROR_INVALID_ARG / PICO_ERROR_IO，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与 PICO_ERROR_INVALID_ARG / PICO_ERROR_IO，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-CH-03-049）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PICO_ERROR_INVALID_ARG 与 PICO_ERROR_IO；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PICO_ERROR_INVALID_ARG 与 PICO_ERROR_IO；修复前后写回复盘表。
 
-## 知识点 5：可复现步骤：RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验（R07-CH-03-049）
+## 知识点 5：可复现步骤：RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验
 
-就 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验 而言，R07-CH-03-049，把块大小 512 B 与页 2048 B 对齐，完成后用 PICO_ERROR_IO 注入边界测试。在 满盘 实现中，R07-CH-03-049 把 RP2350 A/B 安全启动与签名 的关键参数写成配置常量，禁止把 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 散落在多个文件。
+就 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验而言，把块大小 512 B 与页 2048 B 对齐，完成后用 PICO_ERROR_IO 注入边界测试。在满盘实现中，把 RP2350 A/B 安全启动与签名的关键参数写成配置常量，禁止把 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次散落在多个文件。
 
-- 可复现步骤（R07-CH-03-049）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R07-CH-03-049 的 CH-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 CH-03 基线与 2026-12-17 资料版本。
 2. 核对 GP1/QSPI_SS 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 BOOTROM_CFG、WATCHDOG_CTRL，调用 flash_do_cmd 并立即读回。
-4. 以 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 条件触发读写/挂载/升级测试，保存 GP1/QSPI_SS 波形或日志与 flash_range_program 输出，按 R07-CH-03-049 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
-5. 注入 PICO_ERROR_INVALID_ARG 对应异常，确认 IO_IRQ_BANK0 计数、恢复动作与恢复时间符合本页故障树（R07-CH-03-049）。
+4. 以 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次条件触发读写/挂载/升级测试，保存 GP1/QSPI_SS 波形或日志与 flash_range_program 输出，按记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
+5. 注入 PICO_ERROR_INVALID_ARG 对应异常，确认 IO_IRQ_BANK0 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-CH-03-049，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-CH-03-049 | RP2350 A/B 安全启动与签名 | 安全启动/eFuse/签名校验 | 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 */
+/*  | RP2350 A/B 安全启动与签名 | 安全启动/eFuse/签名校验 | 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     300
-#define R07_PAGE_B     4096
-#define R07_BLOCK_B    4096
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     300
+#define PAGE_B     4096
+#define BLOCK_B    4096
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -164,8 +161,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* PICO_ERROR_INVALID_ARG / PICO_ERROR_IO */
     }
@@ -173,60 +170,64 @@ int r07_storage_selftest(void) {
     /* 条件：300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次；页 4096 B、块 4096 B、容量 300 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=rp topic=ota cid=R07-CH-03-049 pin=GP1/QSPI_SS reg=BOOTROM_CFG irq=IO_IRQ_BANK0 */
+/* platform=rp topic=ota cid= pin=GP1/QSPI_SS reg=BOOTROM_CFG irq=IO_IRQ_BANK0 */
 /* OTA：镜像 300 KB、A/B 槽、SHA-256、回滚 3 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-CH-03-049，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-CH-03-049 台架/跟踪检查：RP2350 A/B 安全启动与签名 / 安全启动/eFuse/签名校验
+#  台架/跟踪检查：RP2350 A/B 安全启动与签名 / 安全启动/eFuse/签名校验
 # 期望：300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次；BOOTROM_CFG 读回与写入一致，GP1/QSPI_SS 波形/电平正常
 # 若失败：先查 WATCHDOG_CTRL 状态位、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_IO，再记录 OTA 镜像 300 KB，A/B 双槽，下载 0.200664 MB/s 约 1.46 s，校验 20 ms，启动确认 3 次，回滚 3 次
-echo "case=R07-CH-03-049 batch=CH-03 topic=ota pin=GP1/QSPI_SS irq=IO_IRQ_BANK0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=CH-03 topic=ota pin=GP1/QSPI_SS irq=IO_IRQ_BANK0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 复盘 R07-CH-03-049：RP2350 A/B 安全启动与签名 在 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 下偶发失败，错误 PICO_ERROR_INVALID_ARG；日志对齐定位到 WATCHDOG_CTRL 状态位未清，清理后重试 1 s 恢复。
+> 复盘：RP2350 A/B 安全启动与签名在 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次下偶发失败，错误 PICO_ERROR_INVALID_ARG；日志对齐定位到 WATCHDOG_CTRL 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 6：RP2350 A/B 安全启动与签名放行清单与维护要点（R07-CH-03-049）
+## 知识点 6：RP2350 A/B 安全启动与签名放行清单与维护要点
 
-对 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验，R07-CH-03-049，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。就 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验 而言，R07-CH-03-049，确认跨栏目链接与来源可达，交接时同时移交测试脚本。
+对 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。就 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验而言，确认跨栏目链接与来源可达，交接时同时移交测试脚本。
 
-- R07-CH-03-049 交付前逐项勾选：
-- [ ] 确认 RP2350 A/B 安全启动与签名 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R07-CH-03-049 已归档。
-- [ ] 核对 R07-CH-03-049 的 GP1/QSPI_SS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 RP2350 A/B 安全启动与签名型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP1/QSPI_SS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 BOOTROM_CFG 与 WATCHDOG_CTRL，确认 flash_do_cmd 调用成功且无 PICO_ERROR_INVALID_ARG。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-CH-03-049 的 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
-- [ ] 完成 满盘 边界测试：1.8 V 拉偏、满盘/断电与异常注入、PICO_ERROR_IO 注入。
-- [ ] 保存 R07-CH-03-049 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
+- [ ] 完成满盘边界测试：1.8 V 拉偏、满盘/断电与异常注入、PICO_ERROR_IO 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-CH-03-049 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-CH-03-049）：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 RP2350 A/B 安全启动与签名 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 RP2350 A/B 安全启动与签名的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：移植视角：安全启动/eFuse/签名校验的另一种实现（R07-CH-03-049）
+## 知识点 7：移植视角：安全启动/eFuse/签名校验的另一种实现
 
-在 R07-CH-03-049 的 满盘 取舍中，优先保证供电与掉电保持的物理裕量，再考虑更高频率换取吞吐。R07-CH-03-049 针对 RP2350 A/B 安全启动与签名 的 安全启动/eFuse/签名校验，评估 满盘 场景下的供电与掉电裕量，把差异写入迁移检查表。
+在的满盘取舍中，优先保证供电与掉电保持的物理裕量，再考虑更高频率换取吞吐。针对 RP2350 A/B 安全启动与签名的安全启动/eFuse/签名校验，评估满盘场景下的供电与掉电裕量，把差异写入迁移检查表。
 
-- R07-CH-03-049 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-CH-03-049） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + flash_do_cmd + GP1/QSPI_SS | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + flash_do_cmd + GP1/QSPI_SS | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | BOOTROM_CFG、IO_IRQ_BANK0 与 flash_range_program 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-CH-03-049 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 回归 flash_do_cmd 与 PICO_ERROR_INVALID_ARG。
+- 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次回归 flash_do_cmd 与 PICO_ERROR_INVALID_ARG。
 
-- 兼容提醒（R07-CH-03-049）：核对 GP1/QSPI_SS 复用、BOOTROM_CFG/WATCHDOG_CTRL 位域与 IO_IRQ_BANK0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP1/QSPI_SS 复用、BOOTROM_CFG/WATCHDOG_CTRL 位域与 IO_IRQ_BANK0 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R07-CH-03-049）
+## 交叉链接
 
-> 以下链接把 R07-CH-03-049 中的 RP2350 A/B 安全启动与签名 与 安全启动/eFuse/签名校验 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 RP2350 A/B 安全启动与签名与安全启动/eFuse/签名校验放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [STM32CubeIDE SD 卡 FATFS 首例：串口/RTT 日志验证（满盘）](/docs/quickstart/r07-qs03-stm32cubeide-storage/060-sdcard-05-14-uart-rtt-check)（快速上手 · QS-03）
 - [USB Hub 与多存储设备：存储写入/擦除功耗与热（验收）](/docs/hardware/r07-hw07-external-usb-storage/150-filesystem-11-15-storage-write-power-thermal)（硬件开发 · HW-07）
-- [深化：nRF MCUboot 串口 DFU 与 BLE OTA：HTTP/MQTT OTA 下载与断点续传（清单）](/docs/software/r07-sw-08-deepen/r07-deepen-sw-08-016)（软件编程 · SW-08）
+- [nRF MCUboot 串口 DFU 与 BLE OTA：HTTP/MQTT OTA 下载与断点续传（清单）](/docs/software/r07-sw-08-deepen/r07-deepen-sw-08-016)（软件编程 · SW-08）
+
+---
+
+**上一篇**：[RP2040 固件大小与链接脚本：LittleFS/FATFS/SPIFFS 支持（加密）](./034-ota-11-07-fs-support-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 MicroPython 存储：MTD/UBI/UBIFS/ext4 支持（低功耗）](./036-filesystem-05-13-linux-mtd-fs-map.md)

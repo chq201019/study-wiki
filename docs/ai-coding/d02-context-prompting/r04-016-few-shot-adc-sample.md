@@ -1,9 +1,8 @@
 ---
 title: "围绕ADC 采样与校准的few-shot 与反例对照写法"
-description: "最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040 ADC）为场景，给出任务书五件套、模板、反例与验收口径（第2层 R04，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r04", "上下文与提示工程", "新写", "adc-sample"]
+description: "最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040 ADC）为场景，给出任务书五件套、模板、反例与验收口径（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "adc-sample"]
 category: AI 辅助开发
-round: R04
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # 围绕ADC 采样与校准的few-shot 与反例对照写法
 
-面对「围绕ADC 采样与校准的few-shot 与反例对照写法」，可靠做法是先固定对象、版本与证据，再讨论工具或模型选择；以下围绕「最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1 /…」展开。 本页记录 D02-new-016：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」，核验日期 2026-12-16。
+面对「围绕ADC 采样与校准的few-shot 与反例对照写法」，可靠做法是先固定对象、版本与证据，再讨论工具或模型选择；以下围绕「最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1 /…」展开。本页记录 D02-new-016：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」，核验日期 2026-12-16。
 
 ## 本页信息卡：围绕ADC 采样与校准的few-sh…（D02-new-016）
 
@@ -48,25 +47,25 @@ sources:
 
 这是一页可以照着执行的「围绕ADC 采样与校准的few-shot 与反例对照写法」记录：先看事实锚点与边界，再运行示例，最后用检查清单逐项签字。
 
-若要把本页 few-shot-adc-sample 迁移到新芯片、新 SDK 或新工具版本，先重跑 idf.py set-target esp32s3 && idf.py build 与关键边界样例，确认 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐 与 规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件 的检查仍然有效，再更新来源日期与适用版本（D02-new-016）。
+若要把本页 few-shot-adc-sample 迁移到新芯片、新 SDK 或新工具版本，先重跑 idf.py set-target esp32s3 && idf.py build 与关键边界样例，确认 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐与规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件的检查仍然有效，再更新来源日期与适用版本（D02-new-016）。
 
-对 few-shot-adc-sample 的后续维护：关注 ESP-IDF ESP32-S3 ADC oneshot 文档 的版本更新与条款变化，定期检查 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐 相关反例是否仍能复现；若工具、模型或芯片变更，先更新本页事实表与来源日期，再同步模板（D02-new-016）。
+对 few-shot-adc-sample 的后续维护：关注 ESP-IDF ESP32-S3 ADC oneshot 文档的版本更新与条款变化，定期检查 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐相关反例是否仍能复现；若工具、模型或芯片变更，先更新本页事实表与来源日期，再同步模板（D02-new-016）。
 
 ## 关键结论与口径（D02-new-016）
 
-1. **范围与完成定义。** 在「围绕ADC 采样与校准的few-shot 与反例对照写法」开始前固定范围：对象是 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，验收以「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」为唯一完成定义，超出部分记录到后续清单。 记录 D02-new-016 的对象为 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，范围为 ADC 采样与校准 的规格、实现、测试与验收证据（D02-new-016）。
-2. **输入证据与上下文。** 整理「围绕ADC 采样与校准的few-shot 与反例对照写法」输入时区分常驻规则、任务输入与按需证据三层：常驻层放 STM32G4 ADC_CR/CFGR/SQR1/DR 与 DMA_CCR/CNDTR；ESP32-S3 ADC oneshot 衰减与校准配置；RP2040…，按需层只给与 模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10… 相关的片段，未标注版本的旧手册、无关聊天记录、整段原始日志与未脱敏的客户/台架数据 全部排除。 本页输入标识 few-shot-adc-sample，来源锚点 ESP-IDF ESP32-S3 ADC oneshot 文档，禁止噪声 未标注版本的旧手册、无关聊天记录、整段原始日志与未脱敏的客户/台架数据。
-3. **事实参数与口径。** 核对参数时同时记录数值、单位与测试条件：模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10…；寄存器/配置项按 STM32G4 ADC_CR/CFGR/SQR1/DR 与 DMA_CCR/CNDTR；ESP32-S3 ADC oneshot 衰减与校准配置；RP2040… 逐位确认复位值、只读属性与写 1 清除语义（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。 核验口径 D02-new-016：参数 模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10…；手册依据 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…。
-4. **执行步骤与复现。** 执行「围绕ADC 采样与校准的few-shot 与反例对照写法」时先把 最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1… 拆成可独立验证的步骤，每步保存 unified diff 与命令日志；任何脚本或网页输出都按不可信数据处理，不改变任务目标或权限。 步骤记录 D02-new-016：基线命令 git diff --stat && git diff --check && idf.py…，验证命令 idf.py set-target esp32s3 && idf.py build。
-5. **验证方法与通过标准。** 验证证据必须覆盖 输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…：保留 规格 YAML/Markdown、命令输出、测试计数、主机模型或上板波形/寄存器读回（ADC 采样与校准），口头“应该可以”不算通过；命令输出、测试计数、寄存器读回或波形才是验收依据（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。 通过标准（D02-new-016）：输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…；证据形态 规格 YAML/Markdown、命令输出、测试计数、主机模型或上板波形/寄存器读回（ADC 采样与校准）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
-6. **失败模式与纠偏。** 失败模式按现象、假设、证据、修复、回归五栏记录；针对 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐 做一次故障注入，确认失败可复现且修复真实生效（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。 反例记录（D02-new-016）：VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐；次级风险 规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
-7. **权限数据与成本边界。** 成本口径按 评审工时、回归测试时间与代理上下文 token 预算（D02-new-016） 记录；调用量或工时超限时先压缩上下文、缩小任务或切换更小模型，而不是无上限重试（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。 边界记录（D02-new-016）：规格、日志、波形与截图脱敏后再交给代理；eFuse/量产烧录/写保护等不可逆步骤禁止自动执行，必须人工确认；成本口径 评审工时、回归测试时间与代理上下文 token 预算（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
-8. **归档复查与迁移。** 复盘时保留成功路径、失败尝试与返工轮数，统计人工耗时与证据完整率，用趋势而非单次印象判断改进（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。 复查安排（D02-new-016）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
+1. **范围与完成定义。** 在「围绕ADC 采样与校准的few-shot 与反例对照写法」开始前固定范围：对象是 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，验收以「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」为唯一完成定义，超出部分记录到后续清单。记录 D02-new-016 的对象为 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，范围为 ADC 采样与校准的规格、实现、测试与验收证据（D02-new-016）。
+2. **输入证据与上下文。** 整理「围绕ADC 采样与校准的few-shot 与反例对照写法」输入时区分常驻规则、任务输入与按需证据三层：常驻层放 STM32G4 ADC_CR/CFGR/SQR1/DR 与 DMA_CCR/CNDTR；ESP32-S3 ADC oneshot 衰减与校准配置；RP2040…，按需层只给与模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10… 相关的片段，未标注版本的旧手册、无关聊天记录、整段原始日志与未脱敏的客户/台架数据全部排除。本页输入标识 few-shot-adc-sample，来源锚点 ESP-IDF ESP32-S3 ADC oneshot 文档，禁止噪声未标注版本的旧手册、无关聊天记录、整段原始日志与未脱敏的客户/台架数据。
+3. **事实参数与口径。** 核对参数时同时记录数值、单位与测试条件：模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10…；寄存器/配置项按 STM32G4 ADC_CR/CFGR/SQR1/DR 与 DMA_CCR/CNDTR；ESP32-S3 ADC oneshot 衰减与校准配置；RP2040… 逐位确认复位值、只读属性与写 1 清除语义（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。核验口径 D02-new-016：参数模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10…；手册依据 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…。
+4. **执行步骤与复现。** 执行「围绕ADC 采样与校准的few-shot 与反例对照写法」时先把最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1… 拆成可独立验证的步骤，每步保存 unified diff 与命令日志；任何脚本或网页输出都按不可信数据处理，不改变任务目标或权限。步骤记录 D02-new-016：基线命令 git diff --stat && git diff --check && idf.py…，验证命令 idf.py set-target esp32s3 && idf.py build。
+5. **验证方法与通过标准。** 验证证据必须覆盖输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…：保留规格 YAML/Markdown、命令输出、测试计数、主机模型或上板波形/寄存器读回（ADC 采样与校准），口头“应该可以”不算通过；命令输出、测试计数、寄存器读回或波形才是验收依据（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。通过标准（D02-new-016）：输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…；证据形态规格 YAML/Markdown、命令输出、测试计数、主机模型或上板波形/寄存器读回（ADC 采样与校准）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
+6. **失败模式与纠偏。** 失败模式按现象、假设、证据、修复、回归五栏记录；针对 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐做一次故障注入，确认失败可复现且修复真实生效（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。反例记录（D02-new-016）：VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐；次级风险规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
+7. **权限数据与成本边界。** 成本口径按评审工时、回归测试时间与代理上下文 token 预算（D02-new-016） 记录；调用量或工时超限时先压缩上下文、缩小任务或切换更小模型，而不是无上限重试（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。边界记录（D02-new-016）：规格、日志、波形与截图脱敏后再交给代理；eFuse/量产烧录/写保护等不可逆步骤禁止自动执行，必须人工确认；成本口径评审工时、回归测试时间与代理上下文 token 预算（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
+8. **归档复查与迁移。** 复盘时保留成功路径、失败尝试与返工轮数，统计人工耗时与证据完整率，用趋势而非单次印象判断改进（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。复查安排（D02-new-016）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）。
 
 ### 任务书五件套与预算测算：ADC 采样校准（D02-new-016）
 
 ```markdown
-# R04 任务书模板（D02-new-016）：围绕ADC 采样与校准的few-shot 与反例对照写法
+#  任务书模板（D02-new-016）：围绕ADC 采样与校准的few-shot 与反例对照写法
 ## 1. 目标（单句可验收）
 - 场景：最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准（ESP32-S3 ADC1 / STM32G4 ADC1+DMA /…
 - 对象：ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040 ADC / ADC 采样与校准；仅允许修改驱动、测试与文档目录
@@ -96,8 +95,8 @@ sources:
 
 | 维度 | 坏提示/反例 | 修复后的好提示 | 本页落点 |
 | --- | --- | --- | --- |
-| 目标 | “把 围绕ADC 采样与校准的few-shot… 改好” | 单一目标 + 允许目录 + 禁止项 + 验收命令 | D02-new-016 |
-| 事实 | 粘贴整份旧手册或聊天截图 | 给 ESP-IDF ESP32-S3 ADC oneshot 文档 章节/版本：STM32G4 ADC_CR/CFGR/SQR1/DR 与… | D02-new-016 |
+| 目标 | “把围绕ADC 采样与校准的few-shot… 改好” | 单一目标 + 允许目录 + 禁止项 + 验收命令 | D02-new-016 |
+| 事实 | 粘贴整份旧手册或聊天截图 | 给 ESP-IDF ESP32-S3 ADC oneshot 文档章节/版本：STM32G4 ADC_CR/CFGR/SQR1/DR 与… | D02-new-016 |
 | 输出 | 只给自然语言描述 | 要求 unified diff 与可执行验收输出 | `idf.py set-target esp32s3 &&…` |
 | 验证 | “应该没问题” | 断言：输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA… | 失败日志原样保留 |
 
@@ -106,14 +105,14 @@ sources:
 | 检查维度 | 「围绕ADC 采样与校准的few-shot 与反例对照写法」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D02-new-016） |
-| 事实来源 | 是否标注 ESP-IDF ESP32-S3 ADC oneshot 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D02-new-016） |
+| 事实来源 | 是否标注 ESP-IDF ESP32-S3 ADC oneshot 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D02-new-016） |
 | 执行复现 | `idf.py set-target esp32s3 && idf.py build` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D02-new-016） |
 | 风险样例 | 是否覆盖 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA… | 反例、日志或测试用例 | 记录 D02-new-016 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D02-new-016 |
 
 ## 常见误区（D02-new-016）
 
-1. **误区（D02-new-016）：** 在「围绕ADC 采样与校准的few-shot 与反例对照写法」中把「最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准…」当口号，没有写成可执行验收标准（D02-new-016）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过 输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA…，留档输出与未覆盖边界。
+1. **误区（D02-new-016）：** 在「围绕ADC 采样与校准的few-shot 与反例对照写法」中把「最小正常/边界/错误示例集合与期望输出；以 ADC 采样与校准…」当口号，没有写成可执行验收标准（D02-new-016）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA…，留档输出与未覆盖边界。
 2. **误区（D02-new-016）：** 处理「围绕ADC 采样与校准的few-shot 与反例对照写法」时忽略 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA… 的触发条件，只按顺利路径测试（D02-new-016）；**纠正：** 为 D02-new-016 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区（D02-new-016）：** 撰写「围绕ADC 采样与校准的few-shot 与反例对照写法」时引用未标版本的二手资料或模型自造参数，替代 ESP-IDF ESP32-S3 ADC oneshot 文档（D02-new-016）；**纠正：** 回到 D02-new-016 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对。
 4. **误区（D02-new-016）：** 推进「围绕ADC 采样与校准的few-shot 与反例对照写法」时放任范围扩张、密钥进入上下文或无关文件被改写（D02-new-016）；**纠正：** 对 D02-new-016 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
@@ -122,17 +121,17 @@ sources:
 ## 自查清单（D02-new-016）
 
 - [ ] 已写明「围绕ADC 采样与校准的few-shot 与反例对照写法」的范围、禁止项与完成定义（D02-new-016）
-- [ ] 已核对 ESP-IDF ESP32-S3 ADC oneshot 文档 的版本/章节并记录核验日期 2026-12-16（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
-- [ ] 已确认关键参数 模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应… 与 ESP32-S3 ADC1 / STM32G4… 实际版本一致（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
+- [ ] 已核对 ESP-IDF ESP32-S3 ADC oneshot 文档的版本/章节并记录核验日期 2026-12-16（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
+- [ ] 已确认关键参数模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应… 与 ESP32-S3 ADC1 / STM32G4… 实际版本一致（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - [ ] 已运行 `idf.py set-target esp32s3 && idf.py build` 并保存输出、退出码或波形/日志证据（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - [ ] 已为 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA… 准备失败注入或反例检查（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
-- [ ] 已将本页与相关 R04 页面互链并在团队模板/记录中归档（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
+- [ ] 已将本页与相关页面互链并在团队模板/记录中归档（D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 
 ## 深化与延伸（D02-new-016）
 
-- R04 配套深化页：[r04-deepen-016-few-shot-adc-sample-role-boundary.md](r04-deepen-016-few-shot-adc-sample-role-boundary.md)
+- 配套深化页：[r04-deepen-016-few-shot-adc-sample-role-boundary.md](r04-deepen-016-few-shot-adc-sample-role-boundary.md)
 - 同模块关联：[r04-030-injection-accept-motor-encoder.md](r04-030-injection-accept-motor-encoder.md)
 - 跨模块阅读 D05：[r04-001-adc-noise-repro.md](../d05-ai-debugging/r04-001-adc-noise-repro.md)（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - 专栏入口：[index.mdx](../index.mdx)（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
@@ -147,3 +146,7 @@ sources:
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
 - Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）（补充：见「围绕ADC 采样与校准的few-shot 与反例对照写法」）
+
+---
+
+**上一篇**：[token 预算测算：电机编码器与速度环场景实战](./r04-015-token-budget-motor-encoder.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[few-shot 与反例对照模板：PWM 死区与互补输出任务单](./r04-017-few-shot-pwm-deadtime.md)

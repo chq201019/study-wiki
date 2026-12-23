@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：增量重建索引"
-description: "增量重建索引：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "增量重建索引"]
+title: " 知识库与 RAG：增量重建索引"
+description: "增量重建索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "增量重建索引"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：增量重建索引
+# 知识库与 RAG：增量重建索引
 
-标注 xjea15（D10-N008）在「增量重建索引」主题下复核：电压 28.0 V、总线 I2C，且温度 15 °C；电流 766 mA，误差 5 ppm / 超时 755 ms，且功率 415 mW。 验收 xjea15（D10-N008）在「增量重建索引」主题下复核：种子 53827；缓冲 211 KB / 耗时 194 ms，误报率 8 %、电流 168 mA / 接口 PWM | 并发 20 任务，长度 2837 byte。 提醒 xjea15：本页「增量重建索引」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N008 记录不符，以官方最新页面为准并登记差异。
+标注 xjea15（D10-N008）在「增量重建索引」主题下复核：电压 28.0 V、总线 I2C，且温度 15 °C；电流 766 mA，误差 5 ppm / 超时 755 ms，且功率 415 mW。验收 xjea15（D10-N008）在「增量重建索引」主题下复核：种子 53827；缓冲 211 KB / 耗时 194 ms，误报率 8 %、电流 168 mA / 接口 PWM | 并发 20 任务，长度 2837 byte。提醒 xjea15：本页「增量重建索引」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N008 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（xjea15）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「增量重建索引」的 人工裁决 与 错误路径，复算 xjea15 记录 误差 123 %、耗时 438 ms；温度 24 °C、版本 v9.7.1、端口 :8080。 演练 xjea15（D10-N008）在「增量重建索引」主题下复核：频率 35 MHz；重试 6 次；电流 93 mA | 用例 29 个 / 步长 40 B，偏移 0x0C8A、队列 63 条。 回归 xjea15 检查「增量重建索引」的 只读模式 时记录：版本 v8.5.3 | 接口 CAN、重试 1 轮，且超时 636 ms；并阈值 61 %，队列 55 项、电流 336 mA / 总线 GPIO；关联命令 python3 -m rag.index --incremental。
+围绕「增量重建索引」的人工裁决与错误路径，复算 xjea15 记录误差 123 %、耗时 438 ms；温度 24 °C、版本 v9.7.1、端口 :8080。演练 xjea15（D10-N008）在「增量重建索引」主题下复核：频率 35 MHz；重试 6 次；电流 93 mA | 用例 29 个 / 步长 40 B，偏移 0x0C8A、队列 63 条。回归 xjea15 检查「增量重建索引」的只读模式时记录：版本 v8.5.3 | 接口 CAN、重试 1 轮，且超时 636 ms；并阈值 61 %，队列 55 项、电流 336 mA / 总线 GPIO；关联命令 python3 -m rag.index --incremental。
 
 ## 核心要点（8 条）（xjea15）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N008） |
 | `python3 -m rag.query --question '增量重建索引' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N008） |
 
-围绕「增量重建索引」的 增量索引 与 配置默认值，标注 xjea15 记录 误报率 7 %；校验 0x8CF8 | 温度 52 °C；保护率 96 % / 依赖 28 项，且地址 0x400C6C7A，且频率 61 kHz。 落地 xjea15 在「增量重建索引」主题下复核 日志字段：并发 12 线程，且种子 8812，超时 877 ms | 用例 8 条；依赖 15 项。 落地 xjea15（D10-N008）在「增量重建索引」主题下复核：功率 128 mW；并步长 80 KB，且依赖 34 个 / 超时 298 ms；频率 89 kHz；校验 0xE8DF；电流 433 mA | 地址 0x40024680。
+围绕「增量重建索引」的增量索引与配置默认值，标注 xjea15 记录误报率 7 %；校验 0x8CF8 | 温度 52 °C；保护率 96 % / 依赖 28 项，且地址 0x400C6C7A，且频率 61 kHz。落地 xjea15 在「增量重建索引」主题下复核日志字段：并发 12 线程，且种子 8812，超时 877 ms | 用例 8 条；依赖 15 项。落地 xjea15（D10-N008）在「增量重建索引」主题下复核：功率 128 mW；并步长 80 KB，且依赖 34 个 / 超时 298 ms；频率 89 kHz；校验 0xE8DF；电流 433 mA | 地址 0x40024680。
 
 ```python
 # 切块与引用元数据：增量重建索引（D10-N008）
@@ -140,30 +139,34 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C047 / 112 MHz / 81 ms / 3.1 V / 72% / 135 KB / R07-D10 / E0532 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C047 / 112 MHz / 81 ms / 3.1 V / 72% / 135 KB / E0532 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xjea15）
 
-样例 xjea15 在「增量重建索引」主题下复核 权限审计：样本 59 组 / 电流 838 mA；偏移 0x0610，轮次 6 轮；接口 SPI、并发 24 线程，重试 2 轮；漏报率 5 %。 审查 xjea15 检查「增量重建索引」的 引用溯源 时记录：长度 4047 byte，行号 307 L；电压 23.6 V；并端口 /dev/ttyACM0 | 队列 7 项 | 校验 0xE10A；关联命令 python3 -m rag.index --incremental。 围绕「增量重建索引」的 兼容接口 与 错误路径，回归 xjea15 记录 总线 DMA，轮次 3 轮，队列 57 条 / 端口 /dev/ttyUSB0，且样本 44 条，深度 12 层、电流 536 mA。
+样例 xjea15 在「增量重建索引」主题下复核权限审计：样本 59 组 / 电流 838 mA；偏移 0x0610，；接口 SPI、并发 24 线程，重试 2 轮；漏报率 5 %。审查 xjea15 检查「增量重建索引」的引用溯源时记录：长度 4047 byte，行号 307 L；电压 23.6 V；并端口 /dev/ttyACM0 | 队列 7 项 | 校验 0xE10A；关联命令 python3 -m rag.index --incremental。围绕「增量重建索引」的兼容接口与错误路径，回归 xjea15 记录总线 DMA，队列 57 条 / 端口 /dev/ttyUSB0，且样本 44 条，深度 12 层、电流 536 mA。
 
-针对「增量重建索引」的权限范围，溯源 xjea15 给出字段 电流 773 mA，温度 27 °C，且耗时 34 ms | 缓冲 93 byte、漏报率 1 %，偏移 0x077F。 口径 xjea15（D10-N008）在「增量重建索引」主题下复核：占比 65 %，且漏报率 1 %，且长度 3151 byte，误差 143 % / 耗时 262 ms；深度 12 层。 拆解 xjea15 在「增量重建索引」主题下复核 依赖版本：误报率 8 %；并依赖 18 个，且深度 8 层、总线 SPI，重试 5 次，且偏移 0x05E0，掩码 0xEFC8。
+针对「增量重建索引」的权限范围，溯源 xjea15 给出字段电流 773 mA，温度 27 °C，且耗时 34 ms | 缓冲 93 byte、漏报率 1 %，偏移 0x077F。口径 xjea15（D10-N008）在「增量重建索引」主题下复核：占比 65 %，且漏报率 1 %，且长度 3151 byte，误差 143 % / 耗时 262 ms；深度 12 层。拆解 xjea15 在「增量重建索引」主题下复核依赖版本：误报率 8 %；并依赖 18 个，且深度 8 层、总线 SPI，重试 5 次，且偏移 0x05E0，掩码 0xEFC8。
 
-标注 xjea15（D10-N008）在「增量重建索引」主题下复核：频率 190 MHz、深度 3 级；并误报率 20 %；并接口 PWM | 缓冲 50 KB，校验 0x793B；阈值 74 %，长度 1215 KB。 针对「增量重建索引」的资源释放路径，审查 xjea15 给出字段 样本 49 份；种子 13526，漏报率 5 %，接口 SPI | 校验 0x187C。 针对「增量重建索引」的性能基线，回归 xjea15 给出字段 误差 139 %；并发 15 任务，样本 125 组 | 误报率 6 %；地址 0x4007F45B / 版本 v9.4.5；并偏移 0x0221。 落地 xjea15 检查「增量重建索引」的 章节切块 时记录：行号 673 L / 样本 220 条 / 漏报率 1 %，并发 32 线程；并频率 212 kHz；并缓冲 63 byte；关联命令 python3 -m rag.index --incremental。
+标注 xjea15（D10-N008）在「增量重建索引」主题下复核：频率 190 MHz、深度 3 级；并误报率 20 %；并接口 PWM | 缓冲 50 KB，校验 0x793B；阈值 74 %，长度 1215 KB。针对「增量重建索引」的资源释放路径，审查 xjea15 给出字段样本 49 份；种子 13526，漏报率 5 %，接口 SPI | 校验 0x187C。针对「增量重建索引」的性能基线，回归 xjea15 给出字段误差 139 %；并发 15 任务，样本 125 组 | 误报率 6 %；地址 0x4007F45B / 版本 v9.4.5；并偏移 0x0221。落地 xjea15 检查「增量重建索引」的章节切块时记录：行号 673 L / 样本 220 条 / 漏报率 1 %，并发 32 线程；并频率 212 kHz；并缓冲 63 byte；关联命令 python3 -m rag.index --incremental。
 
 ## 关联阅读（xjea15）
 
-- 同模块 R07 关联页（D10-N002）：[r07-002-rag-storage-manual-chunks.md](r07-002-rag-storage-manual-chunks.md)
+- 同模块关联页（D10-N002）：[r07-002-rag-storage-manual-chunks.md](r07-002-rag-storage-manual-chunks.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xjea15）
 
-按 D10-N008 口径，跟踪 xjea15 对「增量重建索引」给出 队列 57 项；电流 815 mA，覆盖率 78 %；行号 557 L | 误差 37 ppm；并并发 13 任务；长度 289 byte；补充项 版本核验。 围绕「增量重建索引」的 增量索引 与 权限审计，记录 xjea15 记录 超时 780 ms，且覆盖率 63 %、深度 9 级 | 用例 29 个；依赖 24 个，温度 45 °C | 样本 231 批。 复核 xjea15 在「增量重建索引」主题下复核 版本核验：温度 76 °C、覆盖率 93 %；依赖 2 个 | 总线 SPI；并掩码 0x8A83；样本 73 条，且并发 26 线程。 留档 xjea15 在「增量重建索引」主题下复核 权限审计：种子 64086，且温度 16 °C；掩码 0xE3FB；样本 150 组 | 偏移 0x0CAB；并电流 821 mA，重试 2 轮；并占比 55 %。
+按 D10-N008 口径，跟踪 xjea15 对「增量重建索引」给出队列 57 项；电流 815 mA，覆盖率 78 %；行号 557 L | 误差 37 ppm；并并发 13 任务；长度 289 byte；补充项版本核验。围绕「增量重建索引」的增量索引与权限审计，记录 xjea15 记录超时 780 ms，且覆盖率 63 %、深度 9 级 | 用例 29 个；依赖 24 个，温度 45 °C | 样本 231 批。复核 xjea15 在「增量重建索引」主题下复核版本核验：温度 76 °C、覆盖率 93 %；依赖 2 个 | 总线 SPI；并掩码 0x8A83；样本 73 条，且并发 26 线程。留档 xjea15 在「增量重建索引」主题下复核权限审计：种子 64086，且温度 16 °C；掩码 0xE3FB；样本 150 组 | 偏移 0x0CAB；并电流 821 mA，重试 2 轮；并占比 55 %。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：知识库权限过滤](./r07-007-rag-permission-filter.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：审查规则库索引——压力复现与验收证据](./r07-deepen-001-rag-review-rules-index.md)

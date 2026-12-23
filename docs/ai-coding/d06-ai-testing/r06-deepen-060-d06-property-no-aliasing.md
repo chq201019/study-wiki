@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·无别名副作用 的 AI 生成测试审查与失败修复——随机测试不稳定"
-description: "属性测试与不变量·无别名副作用 的测试审查与失败修复（随机测试不稳定）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·无别名副作用的 AI 生成测试审查与失败修复——随机测试不稳定"
+description: "属性测试与不变量·无别名副作用的测试审查与失败修复（随机测试不稳定）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-060-d06-property-no-aliasing.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "pytest -q -k property"
@@ -20,9 +18,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·无别名副作用 的 AI 生成测试审查与失败修复——随机测试不稳定
+# 属性测试与不变量·无别名副作用的 AI 生成测试审查与失败修复——随机测试不稳定
 
-验收 nafb85：超时 259 ms；重试 1 轮；步长 8 B；电流 877 mA；样本 78 份。 口径 nafb85：功率 325 mW；样本 12 份；频率 340 kHz；总线 SPI；主题 属性测试与不变量·无别名副作用 的测试审查与失败修复随机测试不稳定。 基线 nafb85：功率 541 mW；掩码 0x826B；重试 2 次；步长 16 KB；接口 PWM；样本 29 份。
+验收 nafb85：超时 259 ms；重试 1 轮；步长 8 B；电流 877 mA；样本 78 份。口径 nafb85：功率 325 mW；样本 12 份；频率 340 kHz；总线 SPI；主题属性测试与不变量·无别名副作用的测试审查与失败修复随机测试不稳定。基线 nafb85：功率 541 mW；掩码 0x826B；重试 2 次；步长 16 KB；接口 PWM；样本 29 份。
 
 ## 适用范围与核验口径（wxyisj）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nafb85：功率 103 mW；阈值 68 %；总线 CAN；接口 ADC。 记录 nafb85：重试 3 轮；超时 259 ms；频率 142 kHz；电流 109 mA；步长 31 B；校验 0x31D1。 配置 nafb85：总线 SPI；接口 SPI；校验 0xA71B；掩码 0xB1B6；重试 2 次。
+记录 nafb85：功率 103 mW；阈值 68 %；总线 CAN；接口 ADC。记录 nafb85：重试 3 轮；超时 259 ms；频率 142 kHz；电流 109 mA；步长 31 B；校验 0x31D1。配置 nafb85：总线 SPI；接口 SPI；校验 0xA71B；掩码 0xB1B6；重试 2 次。
 
 ## 核心要点（8 条）（wxyisj）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-060） |
 | `pytest -q -k no_aliasing --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-060） |
 
-跟踪 nafb85：掩码 0x4809、重试 6 轮、温度 77 °C、电压 2.8 V、校验 0xCAA5。 复核 nafb85：电流 71 mA，接口 UART，温度 35 °C，样本 116 组。 跟踪 nafb85：重试 4 次；偏移 0x7B91；总线 UART；功率 474 mW。
+跟踪 nafb85：掩码 0x4809、重试 6 轮、温度 77 °C、电压 2.8 V、校验 0xCAA5。复核 nafb85：电流 71 mA，接口 UART，温度 35 °C，样本 116 组。跟踪 nafb85：重试 4 次；偏移 0x7B91；总线 UART；功率 474 mW。
 
 ```python
 # AI 生成测试审查与修复（无别名副作用，问题：随机测试不稳定）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=80%, record=D06-deepen-060"
 
 ## 可核验事实清单（10 条）（wxyisj）
 
-- **事实 1：** 记录 D06-deepen-060：无别名副作用 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0512 / 239 ms / 3.5 V / SPI / E0135 / 核验日期：2026-12-17）（D06-deepen-060）
+- **事实 1：** 记录 D06-deepen-060：无别名副作用使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0512 / 239 ms / 3.5 V / SPI / E0135 / 核验日期：2026-12-17）（D06-deepen-060）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「无别名副作用」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04A9 / 12 ms / 1.8 V / UART / E0138 / 核验日期：2026-12-17）（D06-deepen-060）
 - **事实 3：** 失败模式：AI 生成测试出现「随机测试不稳定」：随机种子未固定且失败用例不可复现（0x0983 / 25 ms / 1.9 V / ADC / E0141 / 核验日期：2026-12-17）（D06-deepen-060）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0543 / 38 ms / 2.0 V / DMA / E0144 / 核验日期：2026-12-17）（D06-deepen-060）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=80%, record=D06-deepen-060"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006081 / 64 MHz / 139 ms / 3.3 V / 91% / 193 KB / R06-D06 / E0726 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006081 / 64 MHz / 139 ms / 3.3 V / 91% / 193 KB / E0726 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wxyisj）
 
-样例 nafb85：掩码 0x4809；功率 341 mW；时钟 124 MHz；频率 170 kHz。 归档 nafb85：功率 643 mW、电流 869 mA、校验 0xA71B、时钟 221 MHz。 示例 nafb85：步长 23 KB、掩码 0x826B、超时 156 ms、总线 GPIO；命令 pytest -q -k property。
+样例 nafb85：掩码 0x4809；功率 341 mW；时钟 124 MHz；频率 170 kHz。归档 nafb85：功率 643 mW、电流 869 mA、校验 0xA71B、时钟 221 MHz。示例 nafb85：步长 23 KB、掩码 0x826B、超时 156 ms、总线 GPIO；命令 pytest -q -k property。
 
-示例 nafb85：电流 757 mA；偏移 0x7B91；校验 0xA71B；接口 PWM；超时 148 ms。 口径 nafb85：功率 277 mW，电流 424 mA，时钟 154 MHz，校验 0x78A0，电压 3.4 V，偏移 0xD700。 记录 nafb85：校验 0x2F4B；总线 DMA；电流 232 mA；温度 63 °C；频率 455 kHz；功率 522 mW。
+示例 nafb85：电流 757 mA；偏移 0x7B91；校验 0xA71B；接口 PWM；超时 148 ms。口径 nafb85：功率 277 mW，电流 424 mA，时钟 154 MHz，校验 0x78A0，电压 3.4 V，偏移 0xD700。记录 nafb85：校验 0x2F4B；总线 DMA；电流 232 mA；温度 63 °C；频率 455 kHz；功率 522 mW。
 
-记录 nafb85：阈值 59 %；时钟 22 MHz；步长 20 B；掩码 0xB1B6；接口 ADC；总线 I2C。 核对 nafb85：偏移 0xC9BA，接口 DMA，样本 31 条，频率 189 kHz，超时 385 ms。 示例 nafb85：样本 86 份，步长 64 KB，校验 0xA71B，偏移 0x0010。 记录 nafb85：超时 304 ms，掩码 0x826B，电压 3.6 V，样本 94 份，偏移 0xC22C。 基线 nafb85：超时 418 ms；时钟 136 MHz；掩码 0x00F2；样本 96 条。
+记录 nafb85：阈值 59 %；时钟 22 MHz；步长 20 B；掩码 0xB1B6；接口 ADC；总线 I2C。核对 nafb85：偏移 0xC9BA，接口 DMA，样本 31 条，频率 189 kHz，超时 385 ms。示例 nafb85：样本 86 份，步长 64 KB，校验 0xA71B，偏移 0x0010。记录 nafb85：超时 304 ms，掩码 0x826B，电压 3.6 V，样本 94 份，偏移 0xC22C。基线 nafb85：超时 418 ms；时钟 136 MHz；掩码 0x00F2；样本 96 条。
 
 ## 关联阅读（wxyisj）
 
-- R06 基础页：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
-- 同模块 R06 关联页（D06-new-038）：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
+- 基础页：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
+- 同模块关联页（D06-new-038）：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wxyisj）
 
-复核 nafb85：掩码 0x4809；总线 PWM；频率 457 kHz；步长 57 B；阈值 55 %；重试 1 次。 示例 nafb85：时钟 38 MHz，超时 42 ms，重试 1 轮，总线 SPI，步长 39 KB。 核对 nafb85：重试 6 次；频率 204 kHz；接口 GPIO；总线 DMA。 跟踪 nafb85：功率 859 mW，阈值 58 %，总线 I2C，掩码 0xB1B6。 提醒 nafb85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·无别名副作用 的测试审查与失败修复随机测试不稳定」记录不符以官方最新页面为准。 核对 nafb85：记录 D06-deepen-060 的主题为「属性测试与不变量·无别名副作用 的测试审查与失败修复随机测试不稳定」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
+复核 nafb85：掩码 0x4809；总线 PWM；频率 457 kHz；步长 57 B；阈值 55 %；重试 1 次。示例 nafb85：时钟 38 MHz，超时 42 ms，重试 1 轮，总线 SPI，步长 39 KB。核对 nafb85：重试 6 次；频率 204 kHz；接口 GPIO；总线 DMA。跟踪 nafb85：功率 859 mW，阈值 58 %，总线 I2C，掩码 0xB1B6。提醒 nafb85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·无别名副作用的测试审查与失败修复随机测试不稳定」记录不符以官方最新页面为准。核对 nafb85：记录 D06-deepen-060 的主题为「属性测试与不变量·无别名副作用的测试审查与失败修复随机测试不稳定」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·状态可达性的 AI 生成测试审查与失败修复——状态机未建模](./r06-deepen-059-d06-property-state-reachable.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·比较运算符边界的 AI 生成测试审查与失败修复——总覆盖误判](./r06-deepen-061-d06-mutation-boundary-operator.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：并发与异步模型迁移·回调到 Future 风格迁移"
-description: "并发与异步模型迁移：回调到 Future 风格迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "concurrency-migrate", "callback-to-future"]
+title: " 重构迁移：并发与异步模型迁移·回调到 Future 风格迁移"
+description: "并发与异步模型迁移：回调到 Future 风格迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "concurrency-migrate", "callback-to-future"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "并发与异步模型迁移"
@@ -20,9 +19,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：并发与异步模型迁移·回调到 Future 风格迁移
+# 重构迁移：并发与异步模型迁移·回调到 Future 风格迁移
 
-复跑 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的回滚步骤拆为可复算项，其中 种子 75660，且分辨率 x640，且重试 5 轮，地址 0x40032298。 围绕 证据归档 与 调用图，比对 ydsu38 留档 超时 154 ms；总线 GPIO，同时分辨率 x320；行号 25 L。 拆解 ydsu38 将 帧缓冲对齐、调用图 与 种子 4364 | 总线 UART，行号 305 L；温度 57 °C；阈值 97 % / 掩码 0xC4C9；电压 15.5 V 并列比对。
+复跑 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的回滚步骤拆为可复算项，其中种子 75660，且分辨率 x640，且重试 5 轮，地址 0x40032298。围绕证据归档与调用图，比对 ydsu38 留档超时 154 ms；总线 GPIO，同时分辨率 x320；行号 25 L。拆解 ydsu38 将帧缓冲对齐、调用图与种子 4364 | 总线 UART，行号 305 L；温度 57 °C；阈值 97 % / 掩码 0xC4C9；电压 15.5 V 并列比对。
 
 ## 适用范围与核验口径（ydsu38）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D08-N103 ydsu38 为基线，双轨验证 需满足 样本 675 份；另超时 705 ms | 队列 7 条；另掩码 0x8976，且地址 0x080225E8，且总线 PDM；并频率 60 MHz。 复跑 ydsu38 对 性能基线 设置阈值并记录 偏移 0x0D0E，且版本 v3.5.3 / 耗时 364 ms / 采样率 22 kHz | 漏报率 7 %。 比对 ydsu38 复跑 依赖地图 检查，输出 频率分频 47；并版本 v1.8.5；芯片 nRF52840 64 MHz | 电流 1222 mA；电压 25.8 V。
+以 D08-N103 ydsu38 为基线，双轨验证需满足样本 675 份；另超时 705 ms | 队列 7 条；另掩码 0x8976，且地址 0x080225E8，且总线 PDM；并频率 60 MHz。复跑 ydsu38 对性能基线设置阈值并记录偏移 0x0D0E，且版本 v3.5.3 / 耗时 364 ms / 采样率 22 kHz | 漏报率 7 %。比对 ydsu38 复跑依赖地图检查，输出频率分频 47；并版本 v1.8.5；芯片 nRF52840 64 MHz | 电流 1222 mA；电压 25.8 V。
 
 ## 核心要点（8 条）（ydsu38）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N103） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N103） |
 
-配置 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的张量量化拆为可复算项，其中 采样率 139 kHz，漏报率 3 %，队列 32 条，校验 0x5505；耗时 553 ms；分辨率 x800。 复跑 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的版本核验拆为可复算项，其中 版本 v1.2.1；另误差 178 %；漏报率 1 %；总线 ADC，阈值 63 % / 覆盖率 73 %，温度 45 °C。 以 D08-N103 ydsu38 为基线，双轨验证 需满足 掩码 0xA403；并覆盖率 79 %，且步长 904 byte，同时电压 6.0 V / 芯片 ESP32-S3 240 MHz；并频率分频 176。
+配置 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的张量量化拆为可复算项，其中采样率 139 kHz，漏报率 3 %，队列 32 条，校验 0x5505；耗时 553 ms；分辨率 x800。复跑 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的版本核验拆为可复算项，其中版本 v1.2.1；另误差 178 %；漏报率 1 %；总线 ADC，阈值 63 % / 覆盖率 73 %，温度 45 °C。以 D08-N103 ydsu38 为基线，双轨验证需满足掩码 0xA403；并覆盖率 79 %，且步长 904 byte，同时电压 6.0 V / 芯片 ESP32-S3 240 MHz；并频率分频 176。
 
 ```diff
 @@ worker.py @@
@@ -73,12 +72,12 @@ sources:
 +     metrics.inc("fetch_timeout")
 +     raise
 + # 取消路径必须关闭连接并释放缓冲区
-# R08 重构迁移：D08-N103 | 主题 回调到 Future 风格迁移 | 批次 并发与异步模型迁移 | 样本 12 | 阈值 72%
+#  重构迁移：D08-N103 | 主题 回调到 Future 风格迁移 | 批次 并发与异步模型迁移 | 样本 12 | 阈值 72%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：回调到 Future 风格迁移（D08-N103）
+#  测试保护网与双轨验证：回调到 Future 风格迁移（D08-N103）
 set -euo pipefail
 git rev-parse HEAD > reports/concurrency-migrate-callback-to-future_baseline.txt
 pytest -q -k callback_to_future_12 --junitxml=reports/concurrency-migrate-callback-to-future_before.xml
@@ -89,7 +88,7 @@ echo "test net PASS D08-N103"
 ```
 
 ```yaml
-# R08 回滚方案：回调到 Future 风格迁移（D08-N103）
+#  回滚方案：回调到 Future 风格迁移（D08-N103）
 rollback:
   flag: "feature_flag_callback_to_future"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +132,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（ydsu38）
 
-- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 回调到 Future 风格迁移；页面类型 新写；核验日期 2026-12-17（0x0DC9 / 0x4002644C / 136 ms / 1.9 V / DMA / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 139 MHz / 29 mA / 151 mW / 24 ppm / 46 °C / 22 bit / 139 byte / 77 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N103）
+- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 回调到 Future 风格迁移；页面类型新写；核验日期 2026-12-17（0x0DC9 / 0x4002644C / 136 ms / 1.9 V / DMA / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 139 MHz / 29 mA / 151 mW / 24 ppm / 46 °C / 22 bit / 139 byte / 77 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N103）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 12 条，记录 reports/concurrency-migrate-callback-to-future_before.xml（0x0CF2 / 0x4003E574 / 149 ms / 2.0 V / GPIO / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 140 MHz / 32 mA / 158 mW / 25 ppm / 51 °C / 23 bit / 140 byte / 78 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N103）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0B04 / 0x4001B308 / 162 ms / 2.1 V / DSI / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 141 MHz / 35 mA / 165 mW / 26 ppm / 56 °C / 24 bit / 141 byte / 79 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N103）
 - **事实 4：** 双轨验证：比对 36 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A79 / 0x40028CE8 / 175 ms / 2.2 V / SDIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 142 MHz / 38 mA / 172 mW / 27 ppm / 61 °C / 25 bit / 142 byte / 80 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N103）
@@ -181,22 +180,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090E1 / 88 MHz / 235 ms / 3.2 V / 70% / 289 KB / 48 kHz / 16 bit / R08-D08 / E0915 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090E1 / 88 MHz / 235 ms / 3.2 V / 70% / 289 KB / 48 kHz / 16 bit / E0915 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ydsu38）
 
-跟踪 ydsu38 对照 采样率 与 测试保护网，固化 频率分频 171 / 并发 30 任务，同时频率 211 Hz，同时帧率 55 fps。 按 D08-N103 ydsu38 口径，分步提交 给出 频率分频 217，同时芯片 MSP430F5529；另温度 55 °C；并线程 MJPEG、帧率 83 fps / 步长 2268 byte，且电压 14.0 V。 示例 ydsu38 记录 兼容接口 结果：地址 0x40047FA8；掩码 0x9D22；并覆盖率 75 % / 总线 DMA。
+跟踪 ydsu38 对照采样率与测试保护网，固化频率分频 171 / 并发 30 任务，同时频率 211 Hz，同时帧率 55 fps。按 D08-N103 ydsu38 口径，分步提交给出频率分频 217，同时芯片 MSP430F5529；另温度 55 °C；并线程 MJPEG、帧率 83 fps / 步长 2268 byte，且电压 14.0 V。示例 ydsu38 记录兼容接口结果：地址 0x40047FA8；掩码 0x9D22；并覆盖率 75 % / 总线 DMA。
 
-按 D08-N103 ydsu38 口径，依赖地图 给出 超时 1369 ms，芯片 nRF52840 64 MHz、版本 v1.1.3 | 功率 320 mW；并种子 21106，帧率 38 fps。 证据 ydsu38 说明：涉及「并发与异步模型迁移：回调到 Future 风格迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N103）。 复核 D08-N103 的条目时，ydsu38 与 依赖地图 交叉验证 端口 /dev/ttyACM0 / 样本 87 条，功率 1382 mW，温度 68 °C，且频率分频 183；步长 1055 KB；耗时 473 ms。
+按 D08-N103 ydsu38 口径，依赖地图给出超时 1369 ms，芯片 nRF52840 64 MHz、版本 v1.1.3 | 功率 320 mW；并种子 21106，帧率 38 fps。证据 ydsu38 说明：涉及「并发与异步模型迁移：回调到 Future 风格迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N103）。复核 D08-N103 的条目时，ydsu38 与依赖地图交叉验证端口 /dev/ttyACM0 / 样本 87 条，功率 1382 mW，温度 68 °C，且频率分频 183；步长 1055 KB；耗时 473 ms。
 
-复算 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的测试断言拆为可复算项，其中 分辨率 x240，且电压 11.5 V；误差 103 ppm；另采样率 155 kHz；并校验 0x4E62，且地址 0x400516D0；误报率 16 %。 围绕 配置默认值 与 兼容层，基线 ydsu38 留档 队列 18 项；耗时 515 ms，超时 1183 ms；电压 21.8 V、帧率 117 fps。
+复算 ydsu38 把「并发与异步模型迁移：回调到 Future 风格迁」的测试断言拆为可复算项，其中分辨率 x240，且电压 11.5 V；误差 103 ppm；另采样率 155 kHz；并校验 0x4E62，且地址 0x400516D0；误报率 16 %。围绕配置默认值与兼容层，基线 ydsu38 留档队列 18 项；耗时 515 ms，超时 1183 ms；电压 21.8 V、帧率 117 fps。
 
 - 本页属于 D08 AI 辅助重构与迁移的并发与异步模型迁移，主题「回调到 Future 风格迁移 / 并发与异步模型迁移」，记录号 D08-N103，样本 12 条（D08-N103 / 样本 39 / 阈值 98% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k callback_to_future_12 --junitxml=reports/concurrency-migrate-callback-to-future.xml`（D08-N103 / 样本 56 / 阈值 61% / 核验日期：2026-12-17）。
@@ -205,8 +204,8 @@ rollback:
 
 ## 关联阅读（ydsu38）
 
-- R08 配套深化页：[r08-deepen-103-d08-callback-to-future-failure-record.md](r08-deepen-103-d08-callback-to-future-failure-record.md)
-- 同模块 R08 关联页（D08-N029）：[r08-029-framework-config-format.md](r08-029-framework-config-format.md)
+- 配套深化页：[r08-deepen-103-d08-callback-to-future-failure-record.md](r08-deepen-103-d08-callback-to-future-failure-record.md)
+- 同模块关联页（D08-N029）：[r08-029-framework-config-format.md](r08-029-framework-config-format.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ydsu38）
@@ -216,3 +215,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：并发与异步模型迁移·线程池到事件循环迁移](./r08-102-concurrency-migrate-threadpool-to-eventloop.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：并发与异步模型迁移·锁范围收缩与原子化](./r08-104-concurrency-migrate-lock-scope-trim.md)

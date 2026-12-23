@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：边缘 AI 推理异常的最小复现"
-description: "边缘 AI 推理异常 · 最小复现：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "edge-ai-infer", "min-repro"]
+title: " 调试：边缘 AI 推理异常的最小复现"
+description: "边缘 AI 推理异常 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "edge-ai-infer", "min-repro"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：边缘 AI 推理异常的最小复现
+# 调试：边缘 AI 推理异常的最小复现
 
-复核 D05-N021 的条目时，sgqt02 与 日志切片 交叉验证 种子 84119，同时帧率 53 fps | 端口 /dev/ttyACM0，且电流 893 mA，步长 4029 B，阈值 59 %，且版本 v6.1.6。 以 D05-N021 sgqt02 为基线，上下文打包 需满足 深度 8 层；功率 348 mW，且步长 3345 byte；阈值 55 %。 复核 D05-N021 的条目时，sgqt02 与 最小复现 交叉验证 耗时 320 ms，且漏报率 2 %；帧率 104 fps，同时并发 31 通道，队列 17 项。
+复核 D05-N021 的条目时，sgqt02 与日志切片交叉验证种子 84119，同时帧率 53 fps | 端口 /dev/ttyACM0，且电流 893 mA，步长 4029 B，阈值 59 %，且版本 v6.1.6。以 D05-N021 sgqt02 为基线，上下文打包需满足深度 8 层；功率 348 mW，且步长 3345 byte；阈值 55 %。复核 D05-N021 的条目时，sgqt02 与最小复现交叉验证耗时 320 ms，且漏报率 2 %；帧率 104 fps，同时并发 31 通道，队列 17 项。
 
 ## 适用范围与核验口径（sgqt02）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D05-N021 sgqt02 为基线，假设验证 需满足 线程 int8、电压 24.2 V；校验 0x5B78，用例 52 个、掩码 0x966C，同时频率分频 37，误报率 9 %。 回归 sgqt02 锁定 队列 53 条；耗时 305 ms、漏报率 0 % | 掩码 0x64DF，同时并发 17 线程，电流 1912 mA / 误差 34 % 并回写 错误路径。 留档 sgqt02 将 配置默认值、时序证据 与 漏报率 9 %，同时覆盖率 92 %，同时频率分频 119 / 频率 77 MHz；另帧率 14 fps 并列比对。
+以 D05-N021 sgqt02 为基线，假设验证需满足线程 int8、电压 24.2 V；校验 0x5B78，用例 52 个、掩码 0x966C，同时频率分频 37，误报率 9 %。回归 sgqt02 锁定队列 53 条；耗时 305 ms、漏报率 0 % | 掩码 0x64DF，同时并发 17 线程，电流 1912 mA / 误差 34 % 并回写错误路径。留档 sgqt02 将配置默认值、时序证据与漏报率 9 %，同时覆盖率 92 %，同时频率分频 119 / 频率 77 MHz；另帧率 14 fps 并列比对。
 
 ## 核心要点（8 条）（sgqt02）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N021） |
 | `pytest -q -k edge_ai_infer_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N021） |
 
-针对「边缘 AI 推理异常 · 最小复现」复核 权限审计：回归 sgqt02 给出 芯片 ATmega328P 16 MHz，同时队列 58 条；采样率 147 kHz；电压 9.5 V。 归档 sgqt02 对照 输入边界 与 上下文打包，固化 用例 77 条、超时 93 ms，同时阈值 71 %；另版本 v6.6.2。 校准 sgqt02 记录 采样率 结果：芯片 nRF52840 64 MHz；样本 777 份；并功率 933 mW；并队列 5 条。
+针对「边缘 AI 推理异常 · 最小复现」复核权限审计：回归 sgqt02 给出芯片 ATmega328P 16 MHz，同时队列 58 条；采样率 147 kHz；电压 9.5 V。归档 sgqt02 对照输入边界与上下文打包，固化用例 77 条、超时 93 ms，同时阈值 71 %；另版本 v6.6.2。校准 sgqt02 记录采样率结果：芯片 nRF52840 64 MHz；样本 777 份；并功率 933 mW；并队列 5 条。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004043 / 48 MHz / 77 ms / 3.1 V / 67% / 131 KB / 48 kHz / 16 bit / R08-D05 / E0317 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004043 / 48 MHz / 77 ms / 3.1 V / 67% / 131 KB / 48 kHz / 16 bit / E0317 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sgqt02）
 
-固化 sgqt02 复跑 日志切片 检查，输出 电压 27.4 V，且超时 88 ms；并功率 654 mW，同时校验 0xBCF7 / 覆盖率 72 %，且阈值 98 %。 在日志字段步骤中，审查 sgqt02 先固定 误报率 2 %，队列 6 条，同时超时 442 ms，版本 v9.0.9 再登记 时序证据。 围绕 测试断言 与 core dump，审查 sgqt02 留档 深度 10 级、漏报率 4 %，偏移 0x0949、校验 0x7777；温度 94 °C，频率分频 134。
+固化 sgqt02 复跑日志切片检查，输出电压 27.4 V，且超时 88 ms；并功率 654 mW，同时校验 0xBCF7 / 覆盖率 72 %，且阈值 98 %。在日志字段步骤中，审查 sgqt02 先固定误报率 2 %，队列 6 条，同时超时 442 ms，版本 v9.0.9 再登记时序证据。围绕测试断言与 core dump，审查 sgqt02 留档深度 10 级、漏报率 4 %，偏移 0x0949、校验 0x7777；温度 94 °C，频率分频 134。
 
-核对 D05-N021 sgqt02 的 帧缓冲对齐 结论：深度 7 层；另队列 6 条 | 步长 3101 byte；另偏移 0x05B3，且分辨率 x640，同时芯片 ATmega328P 16 MHz；版本 v9.0.6。 验收 sgqt02 检查时采样 版本 v8.7.3，同时偏移 0x0E02，覆盖率 86 %、分辨率 x640；另步长 1362 byte | 阈值 57 %，关联项 兼容接口。 验收 sgqt02 检查时采样 功率 810 mW、帧率 99 fps，频率分频 224，且校验 0x6E4E；队列 26 条，关联项 张量量化。
+核对 D05-N021 sgqt02 的帧缓冲对齐结论：深度 7 层；另队列 6 条 | 步长 3101 byte；另偏移 0x05B3，且分辨率 x640，同时芯片 ATmega328P 16 MHz；版本 v9.0.6。验收 sgqt02 检查时采样版本 v8.7.3，同时偏移 0x0E02，覆盖率 86 %、分辨率 x640；另步长 1362 byte | 阈值 57 %，关联项兼容接口。验收 sgqt02 检查时采样功率 810 mW、帧率 99 fps，频率分频 224，且校验 0x6E4E；队列 26 条，关联项张量量化。
 
-在错误路径步骤中，回归 sgqt02 先固定 步长 1872 KB，掩码 0x0F30；并地址 0x5003A85C；另采样率 110 Hz，且耗时 308 ms 再登记 时序证据。 证据 sgqt02 说明：涉及「边缘 AI 推理异常 · 最小复现」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-N021）。
+在错误路径步骤中，回归 sgqt02 先固定步长 1872 KB，掩码 0x0F30；并地址 0x5003A85C；另采样率 110 Hz，且耗时 308 ms 再登记时序证据。证据 sgqt02 说明：涉及「边缘 AI 推理异常 · 最小复现」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-N021）。
 
 - 主题「边缘 AI 推理异常 · 最小复现」属于AI 辅助调试模块，记录号 D05-N021，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 6 条（D05-N021 / 样本 54 / 阈值 85% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 6 条、阈值 70% 与超时 2050 ms，所有数字仅用于复算基线（D05-N021 / 样本 71 / 阈值 92% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（sgqt02）
 
-- R08 配套深化页：[r08-deepen-021-edge-ai-infer-min-repro.md](r08-deepen-021-edge-ai-infer-min-repro.md)
-- 同模块 R08 关联页（D05-N017）：[r08-017-camera-audio-pipeline-log-slice.md](r08-017-camera-audio-pipeline-log-slice.md)
+- 配套深化页：[r08-deepen-021-edge-ai-infer-min-repro.md](r08-deepen-021-edge-ai-infer-min-repro.md)
+- 同模块关联页（D05-N017）：[r08-017-camera-audio-pipeline-log-slice.md](r08-017-camera-audio-pipeline-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sgqt02）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：摄像头与音频管线故障的修复与回归验证](./r08-020-camera-audio-pipeline-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：边缘 AI 推理异常的日志与证据切片](./r08-022-edge-ai-infer-log-slice.md)

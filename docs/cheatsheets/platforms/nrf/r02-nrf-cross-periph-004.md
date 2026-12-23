@@ -1,18 +1,16 @@
 ---
-title: "nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF5340 ↔ nRF54 · R02-004）"
-description: "nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器；适用 nRF5340 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF5340 ↔ nRF54）"
+description: "nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器；适用 nRF5340 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf-cross"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 ↔ nRF54 / nRF5340 ↔ nRF54 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF5340 ↔ nRF54 · R02-004）
+# nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF5340 ↔ nRF54）
 
-> **适用型号/版本**：nRF5340 ↔ nRF54（代表：nRF5340 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：nRF5340 ↔ nRF54（代表：nRF5340 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（WDT RREN/CRV/CONFIG 寄存器）**：GRTC_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **WDT RREN/CRV/CONFIG 寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF5340 ↔ nRF54；NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同） 是「WDT RREN/CRV/CONFIG 寄存器」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **WDT RREN/CRV/CONFIG 寄存器 / 调试观测与读回**：运用 west --version、west build -b nrf54l15dk/nrf54l15/cpuapp -p 或调试器读回 GPIO_PIN_CNF[n]（52/53） 与外设状态寄存器；结合 UARTE TX/RX（按 DK） 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性查验 · WDT RREN/CRV/CONFIG 寄存器**：本表为跨平台对照，涉及 nRF5340 与 nRF54 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF5340：GPIOTE 网络核实例（按 network core 设定） 等目标寄存器逐项复验。
+11. **迁移与兼容性查验 · WDT RREN/CRV/CONFIG 寄存器**：本表为跨平台对照，涉及 nRF5340 与 nRF54 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF5340：GPIOTE 网络核实例（按 network core 设定） 等目标寄存器逐项复验。
 12. **来源与边界说明（WDT RREN/CRV/CONFIG 寄存器）**：核验日期 2026-12-16；依据 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK） 与 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### nRF5340 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 ↔ nRF54 · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 ↔ nRF54 · 
  * 主题: WDT RREN/CRV/CONFIG 寄存器 | 焦点: GPIO_PIN_CNF[n]（52/53） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -82,7 +80,7 @@ void r02_gpio_init(void) {
 ### nRF54 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF5340 ↔ nRF54 · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF5340 ↔ nRF54 · 
  * 主题: WDT RREN/CRV/CONFIG 寄存器 | 焦点: GPIO_PIN_CNF[n]（52/53） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -96,7 +94,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF5340 ↔ nRF54（nRF5340 ↔ nRF54）的「WDT RREN/CRV/CONFIG 寄存器」场景，先锁定焦点资源 GPIO_PIN_CNF[n]（52/53） 与 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR，再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 nRF5340 与 nRF54 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF5340 ↔ nRF54（nRF5340 ↔ nRF54）的「WDT RREN/CRV/CONFIG 寄存器」场景，先锁定焦点资源 GPIO_PIN_CNF[n]（52/53） 与 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR，再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 nRF5340 与 nRF54 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -110,21 +108,21 @@ void r02_gpio_init(void) {
 
 - 本页为跨平台对照，涉及 nRF5340 与 nRF54 两侧；迁移前先查验本表「WDT RREN/CRV/CONFIG 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（nRF5340 ↔ nRF54）：围绕「WDT RREN/CRV/CONFIG 寄存器」在 GPIO_PIN_CNF[n]（52/53） 上搭建最小复验，记录 `west --version` 的输出，并复核 `nRF54：GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
-- 任务 B：以 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 作交叉比对，对照 `TIMER_MODE` 与 `DPPIC_IRQn` 比对周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 作交叉比对，对照 `TIMER_MODE` 与 `DPPIC_IRQn` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TrustZone 非安全访问安全外设触发 SecureFault」边界场景，按本篇定位步骤排查并用 `west build -b nrf5340dk/nrf5340/cpunet -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF5340 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 nRF5340 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | nRF5340 ↔ nRF54 | nRF5340 ↔ nRF54
+#  复核命令单 | nRF5340 ↔ nRF54 | nRF5340 ↔ nRF54
 # 主题: WDT RREN/CRV/CONFIG 寄存器 | 焦点: GPIO_PIN_CNF[n]（52/53）
 nrfjprog --ids
 nrfjprog --recover --family NRF53
 nrfutil device list
 west build -t menuconfig
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -143,4 +141,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-nrf-cross-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-nrf-cross-periph-005.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒](./r02-nrf-cross-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 外设/寄存器速查表：外设时钟使能](./r02-nrf-cross-periph-005.md)

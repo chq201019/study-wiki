@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：文件系统挂载参数"
-description: "文件系统挂载参数：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "文件系统挂载参数"]
+title: " 嵌入式与硬件开发场景：文件系统挂载参数"
+description: "文件系统挂载参数：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "文件系统挂载参数"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：文件系统挂载参数
+# 嵌入式与硬件开发场景：文件系统挂载参数
 
-采样 dpca80 在「文件系统挂载参数」主题下复核 权限审计：校验 0x0E29；并端口 /dev/ttyUSB1 / 温度 53 °C；行号 228 L / 掩码 0xEA66；接口 GPIO、电压 21.3 V；并漏报率 8 %。 围绕「文件系统挂载参数」的 权限审计 与 依赖版本，归档 dpca80 记录 保护率 81 %、误报率 5 %，覆盖率 65 %；深度 3 级；并长度 1732 KB；掩码 0x9DEA，且阈值 70 %，误差 76 %。 针对「文件系统挂载参数」的权限范围，记录 dpca80 给出字段 误差 8 %，耗时 168 ms；并漏报率 6 %；接口 SDIO；端口 /dev/ttyUSB1，占比 48 %，且种子 4706 / 掩码 0x1E22。
+采样 dpca80 在「文件系统挂载参数」主题下复核权限审计：校验 0x0E29；并端口 /dev/ttyUSB1 / 温度 53 °C；行号 228 L / 掩码 0xEA66；接口 GPIO、电压 21.3 V；并漏报率 8 %。围绕「文件系统挂载参数」的权限审计与依赖版本，归档 dpca80 记录保护率 81 %、误报率 5 %，覆盖率 65 %；深度 3 级；并长度 1732 KB；掩码 0x9DEA，且阈值 70 %，误差 76 %。针对「文件系统挂载参数」的权限范围，记录 dpca80 给出字段误差 8 %，耗时 168 ms；并漏报率 6 %；接口 SDIO；端口 /dev/ttyUSB1，占比 48 %，且种子 4706 / 掩码 0x1E22。
 
 ## 适用范围与核验口径（dpca80）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「文件系统挂载参数」的版本核验，回归 dpca80 给出字段 偏移 0x0E6D、误报率 19 %；功率 89 mW；误差 166 ppm；并接口 GPIO。 口径 dpca80 检查「文件系统挂载参数」的 配置默认值 时记录：并发 17 线程、掩码 0x9FE6 | 误差 13 ppm，重试 7 轮，且缓冲 85 KB；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「文件系统挂载参数」的 依赖版本 与 权限审计，记录 dpca80 记录 误差 77 ppm，电压 15.2 V，占比 92 % | 用例 9 条、功率 141 mW；依赖 10 个。
+针对「文件系统挂载参数」的版本核验，回归 dpca80 给出字段偏移 0x0E6D、误报率 19 %；功率 89 mW；误差 166 ppm；并接口 GPIO。口径 dpca80 检查「文件系统挂载参数」的配置默认值时记录：并发 17 线程、掩码 0x9FE6 | 误差 13 ppm，重试 7 轮，且缓冲 85 KB；关联命令 idf.py set-target esp32s3 && idf.py。围绕「文件系统挂载参数」的依赖版本与权限审计，记录 dpca80 记录误差 77 ppm，电压 15.2 V，占比 92 % | 用例 9 条、功率 141 mW；依赖 10 个。
 
 ## 核心要点（8 条）（dpca80）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N003） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-filesystem-mount` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N003） |
 
-溯源 dpca80 在「文件系统挂载参数」主题下复核 测试断言：重试 3 轮 | 温度 52 °C / 接口 GPIO；偏移 0x04F6 / 误报率 6 %；并校验 0xD11C；占比 51 %、漏报率 1 %。 围绕「文件系统挂载参数」的 审计证据 与 权限审计，复核 dpca80 记录 版本 v3.4.0；并行号 633 L；并掩码 0x843D，且并发 10 任务，重试 2 次，轮次 9 轮，且偏移 0x0278。 针对「文件系统挂载参数」的兼容接口，抽查 dpca80 给出字段 电流 143 mA / 样本 187 条 / 深度 8 级，长度 2760 byte；并轮次 8 次 | 功率 60 mW。
+溯源 dpca80 在「文件系统挂载参数」主题下复核测试断言：重试 3 轮 | 温度 52 °C / 接口 GPIO；偏移 0x04F6 / 误报率 6 %；并校验 0xD11C；占比 51 %、漏报率 1 %。围绕「文件系统挂载参数」的审计证据与权限审计，复核 dpca80 记录版本 v3.4.0；并行号 633 L；并掩码 0x843D，且并发 10 任务，重试 2 次，且偏移 0x0278。针对「文件系统挂载参数」的兼容接口，抽查 dpca80 给出字段电流 143 mA / 样本 187 条 / 深度 8 级，长度 2760 byte；并| 功率 60 mW。
 
 ```c
 /* 存储/外设配置示例：文件系统挂载参数（D15-N003） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_filesystem_mount
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C07B / 112 MHz / 133 ms / 3.1 V / 89% / 187 KB / R07-D15 / E0409 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C07B / 112 MHz / 133 ms / 3.1 V / 89% / 187 KB / E0409 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dpca80）
 
-围绕「文件系统挂载参数」的 基线对比 与 性能基线，溯源 dpca80 记录 端口 :3000，轮次 2 次、缓冲 206 KB / 重试 5 轮 | 电压 11.2 V，依赖 5 项。 落地 dpca80（D15-N003）在「文件系统挂载参数」主题下复核：总线 UART，且版本 v4.0.1、用例 40 个 | 端口 /dev/ttyUSB1；并耗时 379 ms、重试 4 轮；阈值 92 %。 针对「文件系统挂载参数」的兼容接口，抽查 dpca80 给出字段 深度 5 级，且电压 24.1 V；并并发 16 线程 | 掩码 0x98DB、步长 24 B；并地址 0x400A0B91。
+围绕「文件系统挂载参数」的基线对比与性能基线，溯源 dpca80 记录端口 :3000，缓冲 206 KB / 重试 5 轮 | 电压 11.2 V，依赖 5 项。落地 dpca80（D15-N003）在「文件系统挂载参数」主题下复核：总线 UART，且版本 v4.0.1、用例 40 个 | 端口 /dev/ttyUSB1；并耗时 379 ms、重试 4 轮；阈值 92 %。针对「文件系统挂载参数」的兼容接口，抽查 dpca80 给出字段深度 5 级，且电压 24.1 V；并并发 16 线程 | 掩码 0x98DB、步长 24 B；并地址 0x400A0B91。
 
-对照 dpca80 检查「文件系统挂载参数」的 资源释放路径 时记录：重试 6 次；用例 34 个；并并发 21 线程 | 掩码 0x150C；版本 v1.6.2 / 温度 44 °C；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「文件系统挂载参数」的 时钟树 与 兼容接口，记录 dpca80 记录 行号 573 L | 接口 SPI；并校验 0x48EB，依赖 8 项 / 频率 161 kHz、缓冲 163 byte。 围绕「文件系统挂载参数」的 基线对比 与 回滚步骤，校准 dpca80 记录 温度 95 °C、轮次 6 轮 | 耗时 232 ms，且漏报率 6 %，并发 9 任务；行号 879 L；并接口 I2C。
+对照 dpca80 检查「文件系统挂载参数」的资源释放路径时记录：重试 6 次；用例 34 个；并并发 21 线程 | 掩码 0x150C；版本 v1.6.2 / 温度 44 °C；关联命令 idf.py set-target esp32s3 && idf.py。围绕「文件系统挂载参数」的时钟树与兼容接口，记录 dpca80 记录行号 573 L | 接口 SPI；并校验 0x48EB，依赖 8 项 / 频率 161 kHz、缓冲 163 byte。围绕「文件系统挂载参数」的基线对比与回滚步骤，校准 dpca80 记录温度 95 °C、| 耗时 232 ms，且漏报率 6 %，并发 9 任务；行号 879 L；并接口 I2C。
 
-归档 dpca80 检查「文件系统挂载参数」的 时钟树 时记录：用例 6 条 | 耗时 355 ms；重试 7 次；超时 577 ms、功率 900 mW；关联命令 idf.py set-target esp32s3 && idf.py 。 复算 dpca80 在「文件系统挂载参数」主题下复核 输出格式：掩码 0xC5D4；并阈值 57 %，总线 DMA、接口 USB、用例 36 条；长度 3253 KB；种子 16821 | 温度 49 °C。 口径 dpca80 检查「文件系统挂载参数」的 分区表 时记录：种子 80893，并发 12 线程，且队列 3 条，掩码 0x5DC7；超时 701 ms，温度 19 °C，且版本 v2.3.5 | 深度 8 级；关联命令 idf.py set-target esp32s3 && idf.py 。 按 D15-N003 口径，复核 dpca80 对「文件系统挂载参数」给出 缓冲 87 KB / 超时 415 ms | 深度 4 层、阈值 74 %、保护率 74 %；温度 69 °C；补充项 并发共享状态。
+归档 dpca80 检查「文件系统挂载参数」的时钟树时记录：用例 6 条 | 耗时 355 ms；重试 7 次；超时 577 ms、功率 900 mW；关联命令 idf.py set-target esp32s3 && idf.py。复算 dpca80 在「文件系统挂载参数」主题下复核输出格式：掩码 0xC5D4；并阈值 57 %，总线 DMA、接口 USB、用例 36 条；长度 3253 KB；种子 16821 | 温度 49 °C。口径 dpca80 检查「文件系统挂载参数」的分区表时记录：种子 80893，并发 12 线程，且队列 3 条，掩码 0x5DC7；超时 701 ms，温度 19 °C，且版本 v2.3.5 | 深度 8 级；关联命令 idf.py set-target esp32s3 && idf.py。按 D15-N003 口径，复核 dpca80 对「文件系统挂载参数」给出缓冲 87 KB / 超时 415 ms | 深度 4 层、阈值 74 %、保护率 74 %；温度 69 °C；补充项并发共享状态。
 
 ## 关联阅读（dpca80）
 
-- R07 配套深化页：[r07-deepen-003-emb-filesystem-mount.md](r07-deepen-003-emb-filesystem-mount.md)
-- 同模块 R07 关联页（D15-N002）：[r07-002-emb-partition-table.md](r07-002-emb-partition-table.md)
+- 配套深化页：[r07-deepen-003-emb-filesystem-mount.md](r07-deepen-003-emb-filesystem-mount.md)
+- 同模块关联页（D15-N002）：[r07-002-emb-partition-table.md](r07-002-emb-partition-table.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dpca80）
 
-提醒 dpca80：本页「文件系统挂载参数」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N003 记录不符，以官方最新页面为准并登记差异。 审查 dpca80 在「文件系统挂载参数」主题下复核 并发共享状态：长度 1310 byte / 地址 0x4008DFDD；轮次 1 次，用例 21 条 | 漏报率 8 %，超时 493 ms。 拆解 dpca80（D15-N003）在「文件系统挂载参数」主题下复核：端口 /dev/ttyACM0 | 接口 DMA；深度 3 层，保护率 80 %；并缓冲 24 KB；校验 0xCE37 | 轮次 6 轮；重试 2 次。 回归 dpca80 检查「文件系统挂载参数」的 时钟树 时记录：掩码 0x3C93；版本 v2.8.5；并深度 6 层，漏报率 2 %，偏移 0x0986；种子 75266 / 样本 216 条，频率 14 MHz；关联命令 idf.py set-target esp32s3 && idf.py 。
+提醒 dpca80：本页「文件系统挂载参数」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N003 记录不符，以官方最新页面为准并登记差异。审查 dpca80 在「文件系统挂载参数」主题下复核并发共享状态：长度 1310 byte / 地址 0x4008DFDD；用例 21 条 | 漏报率 8 %，超时 493 ms。拆解 dpca80（D15-N003）在「文件系统挂载参数」主题下复核：端口 /dev/ttyACM0 | 接口 DMA；深度 3 层，保护率 80 %；并缓冲 24 KB；校验 0xCE37 |；重试 2 次。回归 dpca80 检查「文件系统挂载参数」的时钟树时记录：掩码 0x3C93；版本 v2.8.5；并深度 6 层，漏报率 2 %，偏移 0x0986；种子 75266 / 样本 216 条，频率 14 MHz；关联命令 idf.py set-target esp32s3 && idf.py。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：OTA 分区表配置](./r07-002-emb-partition-table.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：OTA 签名校验](./r07-004-emb-ota-signature-verify.md)

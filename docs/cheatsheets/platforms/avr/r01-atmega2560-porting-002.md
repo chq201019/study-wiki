@@ -1,15 +1,13 @@
 ---
-title: "ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时钟与延时（ATmega2560-16AU · R01-002）"
-description: "ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时钟与延时；适用 ATmega2560-16AU 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时钟与延时（ATmega2560-16AU）"
+description: "ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时钟与延时；适用 ATmega2560-16AU 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / ATmega2560-16AU / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时钟与延时（ATmega2560-16AU · R01-002）
+# ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时钟与延时（ATmega2560-16AU）
 
-> **适用型号/版本**：ATmega2560（代表型号：ATmega2560-16AU）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega2560（代表型号：ATmega2560-16AU）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 5. **启动配置与下载**：源（ATmega32U4）ATmega32U4 启动/调试：RESET、USB 原生 / ICSP；目标（ATmega328P）ATmega328P 启动/调试：RESET、ISP: MOSI/MISO/SCK；迁移动作/验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 6. **引脚/排针映射** — ATmega32U4 侧：源 ATmega32U4 代表引脚：D0 (PD2)、D1 (PD3)、D2 (PD1)；ATmega328P 侧：目标 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2)；从 ATmega32U4 迁到 ATmega328P 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC 复核。
 7. **存储与配置迁移**：源（ATmega32U4）ATmega32U4：32 KB Flash，2.5 KB SRAM，1 KB EEPROM；目标（ATmega328P）ATmega328P：32 KB Flash，2 KB SRAM，1 KB EEPROM；迁移动作/验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
-8. **错误码与诊断** — ATmega32U4 侧：ATmega32U4 示例：avrdude: stk500_recv(): programmer is not responding；ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；从 ATmega32U4 迁到 ATmega328P 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+8. **错误码与诊断** — ATmega32U4 侧：ATmega32U4 示例：avrdude: stk500_recv: programmer is not responding；ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；从 ATmega32U4 迁到 ATmega328P 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 9. **回归验证与验收**：源（ATmega32U4）源平台基线：ATmega32U4；目标（ATmega328P）目标平台：ATmega328P；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 10. **GPIO 与外设 API** — ATmega32U4 侧：Arduino AVR：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；ATmega328P 侧：Arduino AVR：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；从 ATmega32U4 迁到 ATmega328P 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Arduino AVR 实现；保留统一超时/错误码。
 11. **电气与逻辑电平**：源（ATmega32U4）ATmega32U4：5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；目标（ATmega328P）ATmega328P：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；迁移动作/验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
@@ -109,3 +107,7 @@ pio run -e uno -t upload && pio device monitor -b 115200
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-atmega2560-porting-004](./r01-atmega2560-porting-004.md)
+
+---
+
+**上一篇**：[ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：G](./r01-atmega2560-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：U](./r01-atmega2560-porting-003.md)

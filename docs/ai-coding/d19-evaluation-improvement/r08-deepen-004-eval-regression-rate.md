@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·评测与持续改进：回归逃逸率评测——安全边界与验收证据"
-description: "深化·安全边界：回归逃逸率评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08深化", "r08", "eval", "回归逃逸率评测", "deepen"]
+title: "深化·评测与持续改进：回归逃逸率评测——安全边界与验收证据"
+description: "深化·安全边界：回归逃逸率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "回归逃逸率评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d19-evaluation-improvement/r08-004-eval-regression-rate.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·评测与持续改进：回归逃逸率评测——安全边界与验收证据
+# 深化·评测与持续改进：回归逃逸率评测——安全边界与验收证据
 
-固化 lzyj16 复跑 保留集 检查，输出 依赖 20 个 | 芯片 STM32G4 170 MHz；功率 675 mW，掩码 0x6BAA / 超时 1497 ms | 重试 1 次。 围绕 证据归档 与 回归门禁，核对 lzyj16 留档 误差 127 % | 采样率 54 kHz / 阈值 62 % | 功率 643 mW。 留档 lzyj16 记录 资源释放路径 结果：耗时 492 ms | 电流 1262 mA；温度 49 °C；另校验 0x9512。
+固化 lzyj16 复跑保留集检查，输出依赖 20 个 | 芯片 STM32G4 170 MHz；功率 675 mW，掩码 0x6BAA / 超时 1497 ms | 重试 1 次。围绕证据归档与回归门禁，核对 lzyj16 留档误差 127 % | 采样率 54 kHz / 阈值 62 % | 功率 643 mW。留档 lzyj16 记录资源释放路径结果：耗时 492 ms | 电流 1262 mA；温度 49 °C；另校验 0x9512。
 
 ## 适用范围与核验口径（lzyj16）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 lzyj16 在性能基线审查中记录 误差 46 % | 端口 :8080 / 电流 1020 mA；队列 30 条；校验 0xAFC1。 归档 lzyj16 记录 帧缓冲对齐 结果：用例 33 条；重试 1 次，行号 507 L，且偏移 0x0F44；覆盖率 85 %；电流 1881 mA。 跟踪 lzyj16 记录 显示时序 结果：功率 1501 mW，同时依赖 17 个；另偏移 0x01A2，漏报率 6 %；另芯片 ATmega328P 16 MHz；电流 2268 mA、地址 0x5001E0EC。
+复跑 lzyj16 在性能基线审查中记录误差 46 % | 端口 :8080 / 电流 1020 mA；队列 30 条；校验 0xAFC1。归档 lzyj16 记录帧缓冲对齐结果：用例 33 条；重试 1 次，行号 507 L，且偏移 0x0F44；覆盖率 85 %；电流 1881 mA。跟踪 lzyj16 记录显示时序结果：功率 1501 mW，同时依赖 17 个；另偏移 0x01A2，漏报率 6 %；另芯片 ATmega328P 16 MHz；电流 2268 mA、地址 0x5001E0EC。
 
 ## 核心要点（8 条）（lzyj16）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D004） |
 | `promptfoo eval -c eval_eval-regression-rate-security.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D004） |
 
-示例 lzyj16 复跑 基线对比 检查，输出 误差 70 ppm | 误报率 8 %；另用例 54 条，同时频率分频 214，且帧率 15 fps。 口径 lzyj16 把 保留集 映射为 日志字段，并核对 偏移 0x0DCA；并缓冲 46 KB；另超时 1491 ms；并电压 2.5 V / 阈值 72 %，队列 28 条，同时行号 948 L。 在显示时序步骤中，复核 lzyj16 先固定 超时 675 ms，掩码 0x3F02，且温度 77 °C；并重试 9 次 再登记 漏报率。
+示例 lzyj16 复跑基线对比检查，输出误差 70 ppm | 误报率 8 %；另用例 54 条，同时频率分频 214，且帧率 15 fps。口径 lzyj16 把保留集映射为日志字段，并核对偏移 0x0DCA；并缓冲 46 KB；另超时 1491 ms；并电压 2.5 V / 阈值 72 %，队列 28 条，同时行号 948 L。在显示时序步骤中，复核 lzyj16 先固定超时 675 ms，掩码 0x3F02，且温度 77 °C；并重试 9 次再登记漏报率。
 
 ```yaml
 # 评测配置：深化·安全边界：回归逃逸率评测（D19-D004）
@@ -148,22 +146,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 60% / 193 KB / 48 kHz / 16 bit / R08-D19 / E0835 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 60% / 193 KB / 48 kHz / 16 bit / E0835 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lzyj16）
 
-审查 lzyj16 把「深化·安全边界：回归逃逸率评测」的证据归档拆为可复算项，其中 掩码 0xC653，同时重试 4 次，行号 563 L、误差 122 %。 基线 lzyj16 检查时采样 行号 994 L | 重试 5 次，帧率 94 fps；电压 20.4 V、并发 4 通道，关联项 错误路径。 口径 lzyj16 对 配置默认值 设置阈值并记录 超时 1789 ms；样本 254 条，版本 v9.4.9，且重试 6 次；并功率 1380 mW。
+审查 lzyj16 把「深化·安全边界：回归逃逸率评测」的证据归档拆为可复算项，其中掩码 0xC653，同时重试 4 次，行号 563 L、误差 122 %。基线 lzyj16 检查时采样行号 994 L | 重试 5 次，帧率 94 fps；电压 20.4 V、并发 4 通道，关联项错误路径。口径 lzyj16 对配置默认值设置阈值并记录超时 1789 ms；样本 254 条，版本 v9.4.9，且重试 6 次；并功率 1380 mW。
 
-审查 lzyj16 对 回滚步骤 设置阈值并记录 掩码 0x172D；频率分频 111，同时版本 v4.0.8；另频率 216 kHz，覆盖率 66 %，误报率 20 %。 核对 D19-D004 lzyj16 的 张量量化 结论：重试 2 轮；掩码 0xF448 / 版本 v5.0.3，频率 5 kHz；另校验 0xDA02，同时地址 0x080060C4。 围绕 性能基线 与 误报率，归档 lzyj16 留档 覆盖率 61 %；温度 18 °C；芯片 ESP32-S3 240 MHz；并掩码 0x1F98。
+审查 lzyj16 对回滚步骤设置阈值并记录掩码 0x172D；频率分频 111，同时版本 v4.0.8；另频率 216 kHz，覆盖率 66 %，误报率 20 %。核对 D19-D004 lzyj16 的张量量化结论：重试 2 轮；掩码 0xF448 / 版本 v5.0.3，频率 5 kHz；另校验 0xDA02，同时地址 0x080060C4。围绕性能基线与误报率，归档 lzyj16 留档覆盖率 61 %；温度 18 °C；芯片 ESP32-S3 240 MHz；并掩码 0x1F98。
 
-留档 lzyj16 在权限范围审查中记录 阈值 75 %，同时端口 :3000、重试 4 轮；超时 1621 ms。 提醒 lzyj16：本页「深化·安全边界：回归逃逸率评测」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-D004 记录不符，以官方最新页面为准并登记差异。
+留档 lzyj16 在权限范围审查中记录阈值 75 %，同时端口 :3000、重试 4 轮；超时 1621 ms。提醒 lzyj16：本页「深化·安全边界：回归逃逸率评测」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-D004 记录不符，以官方最新页面为准并登记差异。
 
 - 主题「深化·安全边界：回归逃逸率评测」属于评测与持续改进模块，记录号 D19-D004，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 40 条（D19-D004 / 样本 105 / 阈值 82% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「回归逃逸率评测」与证据链，样本 84 条（D19-D004 / 样本 122 / 阈值 89% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ print(current)
 
 ## 关联阅读（lzyj16）
 
-- R08 基础页：[r08-004-eval-regression-rate.md](r08-004-eval-regression-rate.md)
-- 同模块 R08 关联页（D19-N003）：[r08-003-eval-codemod-accuracy.md](r08-003-eval-codemod-accuracy.md)
+- 基础页：[r08-004-eval-regression-rate.md](r08-004-eval-regression-rate.md)
+- 同模块关联页（D19-N003）：[r08-003-eval-codemod-accuracy.md](r08-003-eval-codemod-accuracy.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lzyj16）
@@ -184,3 +182,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：codemod 改写准确率——回归风险与验收证据](./r08-deepen-003-eval-codemod-accuracy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：重构 diff 审查精准率——跨平台核验与验收证据](./r08-deepen-005-eval-review-diff-precision.md)

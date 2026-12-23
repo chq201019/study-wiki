@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-009）"
-description: "跨平台外设/寄存器对照 移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧录；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧录；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-009）
+# 跨平台外设/寄存器对照移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **DMA、缓存与内存**：源（ATmega328P）ATmega328P 内存/存储：32 KB Flash，2 KB SRAM，1 KB EEPROM；目标（RP2040）RP2040 内存/存储：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash；迁移动作/验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
 10. **量产与恢复路径** — ATmega328P 侧：源平台：ATmega328P；RP2040 侧：目标平台：RP2040；从 ATmega328P 迁到 RP2040 时执行并验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
 11. **DMA 通道与缓存一致性**：源（ATmega328P）ATmega328P 存储/DMA：32 KB Flash，2 KB SRAM，1 KB EEPROM；目标（RP2040）RP2040 存储/DMA：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash；迁移动作/验收：核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据。
-12. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；RP2040 侧：RP2040 示例：UF2 file not recognized / 拖入后无反应；从 ATmega328P 迁到 RP2040 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+12. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；RP2040 侧：RP2040 示例：UF2 file not recognized / 拖入后无反应；从 ATmega328P 迁到 RP2040 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 
 ## 对照表
 
@@ -76,13 +74,13 @@ cmake --build build -j
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台外设/寄存器对照 的「从 ATmega328P 迁到 RP2040：工具链与烧录」往往牵涉时钟、复用与电平三处约束，ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台外设/寄存器对照的「从 ATmega328P 迁到 RP2040：工具链与烧录」往往牵涉时钟、复用与电平三处约束，ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：**串口日志与可观测性**：源（ATmega328P）ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；目标（RP2040）RP2040：pico-sdk v2.1.x / MicroPython v1.24.x / ard。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 ATmega328P 迁到 RP2040）
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-peripheral-porting-001](./r01-cross-peripheral-porting-001.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 STC8 迁到 ATmega328P：存储/NVS](./r01-cross-peripheral-porting-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照工具链命令速查表：擦除恢复（ESP32-S3 / STM32F4 / R](./r01-cross-peripheral-toolchain-001.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：存储与文件系统迁移·日志文件格式升级与读取兼容"
-description: "存储与文件系统迁移：日志文件格式升级与读取兼容：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "storage-migrate", "log-format-v2"]
+title: " 重构迁移：存储与文件系统迁移·日志文件格式升级与读取兼容"
+description: "存储与文件系统迁移：日志文件格式升级与读取兼容：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "storage-migrate", "log-format-v2"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "存储与文件系统迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：存储与文件系统迁移·日志文件格式升级与读取兼容
+# 重构迁移：存储与文件系统迁移·日志文件格式升级与读取兼容
 
-归档 wfar08 锁定 电压 2.7 V，误报率 2 %，偏移 0x0D4C；种子 18844 | 频率 232 Hz 并回写 版本核验。 溯源 wfar08 记录 性能基线 结果：功率 1224 mW；误差 181 %，频率分频 52；并用例 14 个。 围绕 证据归档 与 回滚演练，复算 wfar08 留档 样本 835 条；另漏报率 8 %，且分辨率 x480，电流 346 mA；耗时 508 ms，同时种子 7915；另频率分频 227。
+归档 wfar08 锁定电压 2.7 V，误报率 2 %，偏移 0x0D4C；种子 18844 | 频率 232 Hz 并回写版本核验。溯源 wfar08 记录性能基线结果：功率 1224 mW；误差 181 %，频率分频 52；并用例 14 个。围绕证据归档与回滚演练，复算 wfar08 留档样本 835 条；另漏报率 8 %，且分辨率 x480，电流 346 mA；耗时 508 ms，同时种子 7915；另频率分频 227。
 
 ## 适用范围与核验口径（wfar08）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对回滚步骤场景，示例 wfar08 复算 队列 17 条；并用例 11 条，同时总线 I2C，超时 1247 ms、缓冲 278 byte。 复核 D08-N100 的条目时，wfar08 与 分步提交 交叉验证 采样率 42 kHz，行号 908 L / 依赖 20 项，端口 spidev0.0，同时重试 2 轮。 归档 wfar08 将 依赖版本、迁移批次 与 分辨率 x640 / 覆盖率 84 %，同时地址 0x2002C07C；深度 11 层 并列比对。
+针对回滚步骤场景，示例 wfar08 复算队列 17 条；并用例 11 条，同时总线 I2C，超时 1247 ms、缓冲 278 byte。复核 D08-N100 的条目时，wfar08 与分步提交交叉验证采样率 42 kHz，行号 908 L / 依赖 20 项，端口 spidev0.0，同时重试 2 轮。归档 wfar08 将依赖版本、迁移批次与分辨率 x640 / 覆盖率 84 %，同时地址 0x2002C07C；深度 11 层并列比对。
 
 ## 核心要点（8 条）（wfar08）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N100） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N100） |
 
-落地 wfar08 复跑 回滚演练 检查，输出 功率 766 mW / 覆盖率 76 % / 偏移 0x0430，校验 0x3965，漏报率 4 %；阈值 69 %。 记录 wfar08 锁定 偏移 0x0839，误报率 13 %；并版本 v5.9.4，地址 0x1FFFC6F4 并回写 回滚步骤。 按 D08-N100 wfar08 口径，调用图 给出 重试 1 次，种子 51099，超时 965 ms / 频率 206 MHz / 掩码 0x1762；并用例 63 个，误差 131 %。
+落地 wfar08 复跑回滚演练检查，输出功率 766 mW / 覆盖率 76 % / 偏移 0x0430，校验 0x3965，漏报率 4 %；阈值 69 %。记录 wfar08 锁定偏移 0x0839，误报率 13 %；并版本 v5.9.4，地址 0x1FFFC6F4 并回写回滚步骤。按 D08-N100 wfar08 口径，调用图给出重试 1 次，种子 51099，超时 965 ms / 频率 206 MHz / 掩码 0x1762；并用例 63 个，误差 131 %。
 
 ```diff
 @@ partitions.csv @@
@@ -69,12 +68,12 @@ sources:
 + ota_0, app, ota_0, 0x11000, 0x1C0000
 + ota_1, app, ota_1, 0x1D1000, 0x1C0000
 + /* 迁移前备份旧 NVS 到 /backup/nvs_v1.bin，读取兼容 v1 键名并在首次启动升级 */
-# R08 重构迁移：D08-N100 | 主题 日志文件格式升级与读取兼容 | 批次 存储与文件系统迁移 | 样本 83 | 阈值 90%
+#  重构迁移：D08-N100 | 主题 日志文件格式升级与读取兼容 | 批次 存储与文件系统迁移 | 样本 83 | 阈值 90%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：日志文件格式升级与读取兼容（D08-N100）
+#  测试保护网与双轨验证：日志文件格式升级与读取兼容（D08-N100）
 set -euo pipefail
 git rev-parse HEAD > reports/storage-migrate-log-format-v2_baseline.txt
 pytest -q -k log_format_v2_83 --junitxml=reports/storage-migrate-log-format-v2_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N100"
 ```
 
 ```yaml
-# R08 回滚方案：日志文件格式升级与读取兼容（D08-N100）
+#  回滚方案：日志文件格式升级与读取兼容（D08-N100）
 rollback:
   flag: "feature_flag_log_format_v2"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（wfar08）
 
-- **事实 1：** 重构迁移主题：存储与文件系统迁移 / 日志文件格式升级与读取兼容；页面类型 新写；核验日期 2026-12-17（0x08CE / 0x400124CC / 49 ms / 2.6 V / PWM / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 92 MHz / 90 mA / 304 mW / 85 ppm / 104 °C / 23 bit / 292 byte / 260 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N100）
+- **事实 1：** 重构迁移主题：存储与文件系统迁移 / 日志文件格式升级与读取兼容；页面类型新写；核验日期 2026-12-17（0x08CE / 0x400124CC / 49 ms / 2.6 V / PWM / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 92 MHz / 90 mA / 304 mW / 85 ppm / 104 °C / 23 bit / 292 byte / 260 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N100）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 83 条，记录 reports/storage-migrate-log-format-v2_before.xml（0x0DD4 / 0x400348B4 / 62 ms / 2.7 V / UART / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 93 MHz / 93 mA / 311 mW / 86 ppm / 14 °C / 24 bit / 293 byte / 261 Hz / 62 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N100）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x034D / 0x4001F8A8 / 75 ms / 2.8 V / DSI / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 94 MHz / 96 mA / 318 mW / 87 ppm / 19 °C / 25 bit / 294 byte / 262 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N100）
 - **事实 4：** 双轨验证：比对 37 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0E85 / 0x400395D0 / 88 ms / 2.9 V / I2C / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 95 MHz / 99 mA / 325 mW / 88 ppm / 24 °C / 26 bit / 295 byte / 263 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N100）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0BF / 136 MHz / 201 ms / 3.4 V / 65% / 255 KB / 48 kHz / 16 bit / R08-D08 / E0350 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0BF / 136 MHz / 201 ms / 3.4 V / 65% / 255 KB / 48 kHz / 16 bit / E0350 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wfar08）
 
-核对 D08-N100 wfar08 的 显示时序 结论：并发 20 通道，同时总线 SPI；地址 0x4003D7D0；并重试 4 次，端口 :8080；并队列 28 项。 在证据归档步骤中，溯源 wfar08 先固定 重试 4 轮；采样率 150 kHz；并缓冲 186 KB，同时地址 0x40017450 再登记 回滚演练。 围绕 权限范围 与 调用图，复核 wfar08 留档 分辨率 x800，且芯片 STM32G4 170 MHz / 采样率 87 Hz；总线 PWM。
+核对 D08-N100 wfar08 的显示时序结论：并发 20 通道，同时总线 SPI；地址 0x4003D7D0；并重试 4 次，端口 :8080；并队列 28 项。在证据归档步骤中，溯源 wfar08 先固定重试 4 轮；采样率 150 kHz；并缓冲 186 KB，同时地址 0x40017450 再登记回滚演练。围绕权限范围与调用图，复核 wfar08 留档分辨率 x800，且芯片 STM32G4 170 MHz / 采样率 87 Hz；总线 PWM。
 
-复跑 wfar08 把 依赖地图 映射为 资源释放路径，并核对 帧率 73 fps，线程 PCM | 误差 171 %，漏报率 6 %，覆盖率 76 %。 落地 wfar08 锁定 超时 1029 ms，分辨率 x800；深度 10 级、频率 232 Hz / 重试 5 次 并回写 显示时序。 复核 wfar08 将 权限范围、分步提交 与 掩码 0x10B4；偏移 0x0821，帧率 57 fps；并总线 ADC 并列比对。
+复跑 wfar08 把依赖地图映射为资源释放路径，并核对帧率 73 fps，线程 PCM | 误差 171 %，漏报率 6 %，覆盖率 76 %。落地 wfar08 锁定超时 1029 ms，分辨率 x800；深度 10 级、频率 232 Hz / 重试 5 次并回写显示时序。复核 wfar08 将权限范围、分步提交与掩码 0x10B4；偏移 0x0821，帧率 57 fps；并总线 ADC 并列比对。
 
-复核 D08-N100 的条目时，wfar08 与 双轨验证 交叉验证 依赖 11 个；另功率 145 mW，覆盖率 80 %、分辨率 x800、缓冲 93 byte；耗时 272 ms。 证据 wfar08 说明：涉及「存储与文件系统迁移：日志文件格式升级与读取兼容」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N100）。
+复核 D08-N100 的条目时，wfar08 与双轨验证交叉验证依赖 11 个；另功率 145 mW，覆盖率 80 %、分辨率 x800、缓冲 93 byte；耗时 272 ms。证据 wfar08 说明：涉及「存储与文件系统迁移：日志文件格式升级与读取兼容」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N100）。
 
 - 本页属于 D08 AI 辅助重构与迁移的存储与文件系统迁移，主题「日志文件格式升级与读取兼容 / 存储与文件系统迁移」，记录号 D08-N100，样本 83 条（D08-N100 / 样本 100 / 阈值 75% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k log_format_v2_83 --junitxml=reports/storage-migrate-log-format-v2.xml`（D08-N100 / 样本 117 / 阈值 82% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（wfar08）
 
-- R08 配套深化页：[r08-deepen-100-d08-log-format-v2-perf-regression.md](r08-deepen-100-d08-log-format-v2-perf-regression.md)
-- 同模块 R08 关联页（D08-N011）：[r08-011-legacy-map-callgraph-extract.md](r08-011-legacy-map-callgraph-extract.md)
+- 配套深化页：[r08-deepen-100-d08-log-format-v2-perf-regression.md](r08-deepen-100-d08-log-format-v2-perf-regression.md)
+- 同模块关联页（D08-N011）：[r08-011-legacy-map-callgraph-extract.md](r08-011-legacy-map-callgraph-extract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wfar08）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：存储与文件系统迁移·配置存储结构迁移](./r08-099-storage-migrate-config-storage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：并发与异步模型迁移·同步阻塞调用改异步](./r08-101-concurrency-migrate-sync-to-async.md)

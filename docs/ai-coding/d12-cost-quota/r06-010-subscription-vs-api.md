@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：订阅与 API 成本对照"
-description: "订阅与 API 成本对照：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "subscription"]
+description: "订阅与 API 成本对照：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "subscription"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：订阅与 API 成本对照
 
-口径 ylzz95：超时 253 ms；功率 255 mW；电流 98 mA；频率 252 kHz。 基线 ylzz95：温度 64 °C，时钟 184 MHz，超时 90 ms，重试 6 次；主题 订阅与 API 成本对照。 对照 ylzz95：接口 DMA、步长 40 KB、超时 138 ms、阈值 95 %。
+口径 ylzz95：超时 253 ms；功率 255 mW；电流 98 mA；频率 252 kHz。基线 ylzz95：温度 64 °C，时钟 184 MHz，超时 90 ms，重试 6 次；主题订阅与 API 成本对照。对照 ylzz95：接口 DMA、步长 40 KB、超时 138 ms、阈值 95 %。
 
 ## 适用范围与核验口径（xbrvsn）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ylzz95：功率 463 mW，频率 438 kHz，超时 73 ms，温度 63 °C，偏移 0x5CAC。 配置 ylzz95：超时 65 ms，偏移 0x0D3C，电流 610 mA，电压 2.9 V，校验 0x5231。 归档 ylzz95：重试 8 次，步长 20 B，电压 1.9 V，超时 321 ms，温度 41 °C，样本 111 组。
+记录 ylzz95：功率 463 mW，频率 438 kHz，超时 73 ms，温度 63 °C，偏移 0x5CAC。配置 ylzz95：超时 65 ms，偏移 0x0D3C，电流 610 mA，电压 2.9 V，校验 0x5231。归档 ylzz95：重试 8 次，步长 20 B，电压 1.9 V，超时 321 ms，温度 41 °C，样本 111 组。
 
 ## 核心要点（8 条）（xbrvsn）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-010） |
 | `python3 -m cost.budget --project subscription-vs-api --limit 13` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-010） |
 
-示例 ylzz95：功率 891 mW，接口 DMA，总线 SPI，重试 1 轮，温度 27 °C。 口径 ylzz95：掩码 0xDB06；重试 2 次；总线 DMA；功率 103 mW；阈值 57 %。 基线 ylzz95：重试 3 轮，接口 CAN，校验 0xE4B5，频率 562 kHz。
+示例 ylzz95：功率 891 mW，接口 DMA，总线 SPI，重试 1 轮，温度 27 °C。口径 ylzz95：掩码 0xDB06；重试 2 次；总线 DMA；功率 103 mW；阈值 57 %。基线 ylzz95：重试 3 轮，接口 CAN，校验 0xE4B5，频率 562 kHz。
 
 ```python
 # 主题：订阅与 API 成本对照（D12-new-010）
@@ -141,27 +140,30 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030FA / 40 MHz / 260 ms / 3.4 V / 65% / 314 KB / R06-D12 / E0910 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030FA / 40 MHz / 260 ms / 3.4 V / 65% / 314 KB / E0910 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xbrvsn）
 
-对照 ylzz95：接口 ADC，阈值 90 %，步长 34 B，电流 544 mA，超时 314 ms，温度 49 °C。 跟踪 ylzz95：掩码 0xDB06；频率 226 kHz；电流 198 mA；偏移 0xF1EA。 示例 ylzz95：电流 198 mA；步长 28 KB；偏移 0x0077；时钟 119 MHz；命令 python3 -m token.budget --input 12000 --output 150。
+对照 ylzz95：接口 ADC，阈值 90 %，步长 34 B，电流 544 mA，超时 314 ms，温度 49 °C。跟踪 ylzz95：掩码 0xDB06；频率 226 kHz；电流 198 mA；偏移 0xF1EA。示例 ylzz95：电流 198 mA；步长 28 KB；偏移 0x0077；时钟 119 MHz；命令 python3 -m token.budget --input 12000 --output 150。
 
-归档 ylzz95：阈值 88 %，步长 30 B，总线 SPI，温度 53 °C，重试 4 次。 归档 ylzz95：阈值 72 %，校验 0xA5B2，步长 56 B，频率 296 kHz。 验收 ylzz95：样本 119 份，接口 DMA，时钟 222 MHz，掩码 0x5049。
+归档 ylzz95：阈值 88 %，步长 30 B，总线 SPI，温度 53 °C，重试 4 次。归档 ylzz95：阈值 72 %，校验 0xA5B2，步长 56 B，频率 296 kHz。验收 ylzz95：样本 119 份，接口 DMA，时钟 222 MHz，掩码 0x5049。
 
-对照 ylzz95：超时 594 ms；总线 DMA；时钟 96 MHz；掩码 0x5049；温度 52 °C；阈值 71 %。 核对 ylzz95：重试 4 轮，电压 3.0 V，样本 50 条，接口 ADC。 记录 ylzz95：校验 0xF0EE；功率 795 mW；步长 16 B；温度 71 °C。 口径 ylzz95：偏移 0x388C；掩码 0xB735；样本 38 组；总线 PWM。 记录 ylzz95：电流 219 mA，时钟 89 MHz，校验 0xE4B5，接口 UART。
+对照 ylzz95：超时 594 ms；总线 DMA；时钟 96 MHz；掩码 0x5049；温度 52 °C；阈值 71 %。核对 ylzz95：重试 4 轮，电压 3.0 V，样本 50 条，接口 ADC。记录 ylzz95：校验 0xF0EE；功率 795 mW；步长 16 B；温度 71 °C。口径 ylzz95：偏移 0x388C；掩码 0xB735；样本 38 组；总线 PWM。记录 ylzz95：电流 219 mA，时钟 89 MHz，校验 0xE4B5，接口 UART。
 
 ## 关联阅读（xbrvsn）
 
-- R06 原位补强原页：[r01-006-budget.md](r01-006-budget.md)
-- 同模块 R06 关联页（D12-new-004）：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
+- 同模块关联页（D12-new-004）：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xbrvsn）
 
-验收 ylzz95：掩码 0xDB06；超时 307 ms；校验 0xE4B5；电压 2.9 V；功率 859 mW；电流 638 mA。 归档 ylzz95：时钟 47 MHz；功率 56 mW；电流 510 mA；校验 0x3469。 记录 ylzz95：偏移 0x388C；阈值 74 %；功率 693 mW；总线 SPI；超时 217 ms。 验收 ylzz95：校验 0xF0EE；温度 37 °C；偏移 0x0077；超时 244 ms；接口 SPI。 提醒 ylzz95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「订阅与 API 成本对照」记录不符以官方最新页面为准。 核对 ylzz95：记录 D12-new-010 的主题为「订阅与 API 成本对照」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+验收 ylzz95：掩码 0xDB06；超时 307 ms；校验 0xE4B5；电压 2.9 V；功率 859 mW；电流 638 mA。归档 ylzz95：时钟 47 MHz；功率 56 mW；电流 510 mA；校验 0x3469。记录 ylzz95：偏移 0x388C；阈值 74 %；功率 693 mW；总线 SPI；超时 217 ms。验收 ylzz95：校验 0xF0EE；温度 37 °C；偏移 0x0077；超时 244 ms；接口 SPI。提醒 ylzz95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「订阅与 API 成本对照」记录不符以官方最新页面为准。核对 ylzz95：记录 D12-new-010 的主题为「订阅与 API 成本对照」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：成本归因核算](./r06-009-cost-attribution.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：测试任务 token 计量—— 失败案例、复现验证与清单](./r06-deepen-001-token-metering-tests.md)

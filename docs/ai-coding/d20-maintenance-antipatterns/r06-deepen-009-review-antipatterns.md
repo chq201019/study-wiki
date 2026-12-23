@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：审查反模式修订——R06 失败案例、复现验证与清单"
-description: "审查反模式修订：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "review", "deepen"]
+title: "深化：维护与误区：审查反模式修订—— 失败案例、复现验证与清单"
+description: "审查反模式修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "review"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-009-review-antipatterns.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "Hugging Face 模型许可文档 · https://huggingface.co/docs/hub/repositories-licenses · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：审查反模式修订——R06 失败案例、复现验证与清单
+# 维护与误区：审查反模式修订—— 失败案例、复现验证与清单
 
-基线 meao99：总线 GPIO；功率 346 mW；时钟 225 MHz；超时 376 ms；样本 61 份；步长 53 B。 口径 meao99：重试 1 轮；电流 621 mA；总线 SPI；接口 CAN；步长 39 KB；频率 164 kHz；主题 审查反模式修订。 记录 meao99：阈值 81 %；电流 300 mA；时钟 31 MHz；电压 2.5 V。
+基线 meao99：总线 GPIO；功率 346 mW；时钟 225 MHz；超时 376 ms；样本 61 份；步长 53 B。口径 meao99：重试 1 轮；电流 621 mA；总线 SPI；接口 CAN；步长 39 KB；频率 164 kHz；主题审查反模式修订。记录 meao99：阈值 81 %；电流 300 mA；时钟 31 MHz；电压 2.5 V。
 
 ## 适用范围与核验口径（wpgdmu）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 meao99：阈值 78 %、时钟 140 MHz、接口 DMA、掩码 0xF456、样本 26 组、重试 7 次。 基线 meao99：接口 I2C，时钟 52 MHz，阈值 91 %，频率 735 kHz，总线 CAN，电压 3.0 V。 示例 meao99：样本 63 份；超时 367 ms；接口 UART；频率 396 kHz；温度 69 °C；掩码 0xD3C6。
+样例 meao99：阈值 78 %、时钟 140 MHz、接口 DMA、掩码 0xF456、样本 26 组、重试 7 次。基线 meao99：接口 I2C，时钟 52 MHz，阈值 91 %，频率 735 kHz，总线 CAN，电压 3.0 V。示例 meao99：样本 63 份；超时 367 ms；接口 UART；频率 396 kHz；温度 69 °C；掩码 0xD3C6。
 
 ## 核心要点（8 条）（wpgdmu）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-009） |
 | `python3 scripts/linkcheck.py --page review-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-009） |
 
-配置 meao99：时钟 98 MHz，温度 94 °C，步长 13 KB，重试 2 轮，超时 599 ms。 核对 meao99：总线 SPI；接口 CAN；温度 49 °C；重试 5 轮；步长 18 B；频率 571 kHz。 基线 meao99：步长 36 KB，电流 109 mA，掩码 0x2AB2，功率 684 mW，阈值 58 %，偏移 0x88AE。
+配置 meao99：时钟 98 MHz，温度 94 °C，步长 13 KB，重试 2 轮，超时 599 ms。核对 meao99：总线 SPI；接口 CAN；温度 49 °C；重试 5 轮；步长 18 B；频率 571 kHz。基线 meao99：步长 36 KB，电流 109 mA，掩码 0x2AB2，功率 684 mW，阈值 58 %，偏移 0x88AE。
 
 ```python
 # 主题：审查反模式修订（D20-deepen-009）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005019 / 56 MHz / 35 ms / 3.2 V / 71% / 89 KB / R06-D20 / E0706 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005019 / 56 MHz / 35 ms / 3.2 V / 71% / 89 KB / E0706 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wpgdmu）
 
-配置 meao99：步长 42 B，接口 ADC，时钟 86 MHz，超时 152 ms，样本 92 条。 示例 meao99：掩码 0x8957，校验 0xC6DE，温度 20 °C，重试 7 轮。 记录 meao99：超时 135 ms；频率 266 kHz；阈值 82 %；校验 0x62AF；功率 836 mW；命令 curl -sI https://docs.example/page。
+配置 meao99：步长 42 B，接口 ADC，时钟 86 MHz，超时 152 ms，样本 92 条。示例 meao99：掩码 0x8957，校验 0xC6DE，温度 20 °C，重试 7 轮。记录 meao99：超时 135 ms；频率 266 kHz；阈值 82 %；校验 0x62AF；功率 836 mW；命令 curl -sI https://docs.example/page。
 
-示例 meao99：校验 0x276F，温度 81 °C，频率 327 kHz，偏移 0x1281。 验收 meao99：电流 176 mA，偏移 0x7992，样本 26 份，掩码 0xF456。 口径 meao99：阈值 61 %，步长 52 KB，频率 307 kHz，校验 0x62AF，电流 269 mA，接口 ADC。
+示例 meao99：校验 0x276F，温度 81 °C，频率 327 kHz，偏移 0x1281。验收 meao99：电流 176 mA，偏移 0x7992，样本 26 份，掩码 0xF456。口径 meao99：阈值 61 %，步长 52 KB，频率 307 kHz，校验 0x62AF，电流 269 mA，接口 ADC。
 
-跟踪 meao99：样本 51 条，重试 7 轮，温度 63 °C，接口 I2C。 复核 meao99：温度 42 °C，校验 0xC6DE，重试 7 次，接口 I2C。 基线 meao99：温度 38 °C，样本 118 组，频率 767 kHz，重试 1 轮。 对照 meao99：电压 2.6 V，校验 0xC6DE，温度 17 °C，功率 168 mW，掩码 0x412C。 记录 meao99：校验 0x276F；步长 40 B；超时 589 ms；总线 GPIO。
+跟踪 meao99：样本 51 条，重试 7 轮，温度 63 °C，接口 I2C。复核 meao99：温度 42 °C，校验 0xC6DE，重试 7 次，接口 I2C。基线 meao99：温度 38 °C，样本 118 组，频率 767 kHz，重试 1 轮。对照 meao99：电压 2.6 V，校验 0xC6DE，温度 17 °C，功率 168 mW，掩码 0x412C。记录 meao99：校验 0x276F；步长 40 B；超时 589 ms；总线 GPIO。
 
 ## 关联阅读（wpgdmu）
 
-- R06 基础页：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
-- 同模块 R06 关联页（D20-new-004）：[r06-004-api-deprecation.md](r06-004-api-deprecation.md)
+- 基础页：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
+- 同模块关联页（D20-new-004）：[r06-004-api-deprecation.md](r06-004-api-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wpgdmu）
 
-口径 meao99：重试 7 次，功率 793 mW，电压 3.1 V，偏移 0x1281。 核对 meao99：超时 444 ms；电流 874 mA；电压 3.5 V；功率 654 mW；温度 30 °C；阈值 89 %。 记录 meao99：温度 71 °C；校验 0xC6DE；接口 ADC；时钟 11 MHz；阈值 87 %。 跟踪 meao99：温度 53 °C、步长 43 B、偏移 0x13D4、接口 UART、电流 486 mA。 提醒 meao99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审查反模式修订」记录不符以官方最新页面为准。 核对 meao99：记录 D20-deepen-009 的主题为「审查反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+口径 meao99：重试 7 次，功率 793 mW，电压 3.1 V，偏移 0x1281。核对 meao99：超时 444 ms；电流 874 mA；电压 3.5 V；功率 654 mW；温度 30 °C；阈值 89 %。记录 meao99：温度 71 °C；校验 0xC6DE；接口 ADC；时钟 11 MHz；阈值 87 %。跟踪 meao99：温度 53 °C、步长 43 B、偏移 0x13D4、接口 UART、电流 486 mA。提醒 meao99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审查反模式修订」记录不符以官方最新页面为准。核对 meao99：记录 D20-deepen-009 的主题为「审查反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：调试反模式修订—— 失败案例、复现验证与清单](./r06-deepen-008-debug-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：易变信息巡查](./r07-001-maint-volatile-patrol.md)

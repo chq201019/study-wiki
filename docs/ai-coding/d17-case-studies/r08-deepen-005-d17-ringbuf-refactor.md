@@ -1,16 +1,14 @@
 ---
-title: "R08 深化实测：环形缓冲区重构保持丢弃语义（并发/数据结构重构）"
-description: "深化实测·回归风险：环形缓冲区重构保持丢弃语义（并发/数据结构重构）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08深化", "r08", "host-model", "measured", "deepen", "ringbuf-refactor"]
+title: "深化实测：环形缓冲区重构保持丢弃语义（并发/数据结构重构）"
+description: "深化实测·回归风险：环形缓冲区重构保持丢弃语义（并发/数据结构重构）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "ringbuf-refactor"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d17-case-studies/r08-005-d17-framebuffer-stride.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "ringbuf-refactor · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "ringbuf-refactor · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "ringbuf-refactor"
@@ -25,9 +23,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化实测：环形缓冲区重构保持丢弃语义（并发/数据结构重构）
+# 深化实测：环形缓冲区重构保持丢弃语义（并发/数据结构重构）
 
-拆解 svtd00 检查时采样 误差 13 %，同时耗时 47 ms；步长 532 byte、依赖 36 项；重试 4 轮，用例 83 条，关联项 采样率。 按 D17-D005 svtd00 口径，token 估算 给出 总线 UART；电流 334 mA，同时深度 5 级、帧率 53 fps；另重试 4 次；超时 787 ms；另温度 59 °C。 复核 D17-D005 的条目时，svtd00 与 验证边界 交叉验证 依赖 10 个；另行号 763 L / 重试 6 次，功率 1073 mW。
+拆解 svtd00 检查时采样误差 13 %，同时耗时 47 ms；步长 532 byte、依赖 36 项；重试 4 轮，用例 83 条，关联项采样率。按 D17-D005 svtd00 口径，token 估算给出总线 UART；电流 334 mA，同时深度 5 级、帧率 53 fps；另重试 4 次；超时 787 ms；另温度 59 °C。复核 D17-D005 的条目时，svtd00 与验证边界交叉验证依赖 10 个；另行号 763 L / 重试 6 次，功率 1073 mW。
 
 ## 适用范围与核验口径（svtd00）
 
@@ -41,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 svtd00 在测试断言审查中记录 样本 682 批、分辨率 x320，且误差 193 %；并深度 9 层；掩码 0x2B5A；并误报率 16 %。 回归 svtd00 围绕 张量量化 与 token 估算 核对：行号 763 L；另功率 875 mW，频率分频 166；端口 spidev0.0；分辨率 x320；另线程 int8。 留档 svtd00 记录 输出格式 结果：芯片 RP2040 133 MHz，地址 0x50016AC0 / 步长 1018 byte、线程 int8；并超时 411 ms；并覆盖率 61 %，同时帧率 115 fps。
+演练 svtd00 在测试断言审查中记录样本 682 批、分辨率 x320，且误差 193 %；并深度 9 层；掩码 0x2B5A；并误报率 16 %。回归 svtd00 围绕张量量化与 token 估算核对：行号 763 L；另功率 875 mW，频率分频 166；端口 spidev0.0；分辨率 x320；另线程 int8。留档 svtd00 记录输出格式结果：芯片 RP2040 133 MHz，地址 0x50016AC0 / 步长 1018 byte、线程 int8；并超时 411 ms；并覆盖率 61 %，同时帧率 115 fps。
 
 ## 核心要点（8 条）（svtd00）
 
 1. 【ringbuf-refactor】进入目录 /tmp/opencode/ai_r08_cases/ringbuf-refactor，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/3 通过，rc=1，尾行 `2/3 passed`（I2S / 28 ms / 0x0643 / E0118 / 核验日期：2026-12-17）（D17-D005）
-2. 缺陷与修复：重构后的 RingBuffer 满时覆盖元素却未移动队头，pop 顺序错乱且长度溢出。 修复做法：满时保留最旧元素并返回 False，push/pop 正确维护 head、tail 与 count。（DMA / 35 ms / 0x0449 / E0123 / 核验日期：2026-12-17）（D17-D005）
+2. 缺陷与修复：重构后的 RingBuffer 满时覆盖元素却未移动队头，pop 顺序错乱且长度溢出。修复做法：满时保留最旧元素并返回 False，push/pop 正确维护 head、tail 与 count。（DMA / 35 ms / 0x0449 / E0123 / 核验日期：2026-12-17）（D17-D005）
 3. 修复后重跑同一命令：3/3 通过，rc=0，尾行 `3/3 passed`，说明修复覆盖全部断言（UART / 42 ms / 0x086F / E0128 / 核验日期：2026-12-17）（D17-D005）
 4. diff 统计：+3/-4 行，hunks=1，源码 13 行、测试 25 行（GPIO / 49 ms / 0x089C / E0133 / 核验日期：2026-12-17）（D17-D005）
 5. 耗时（本机墙钟）：修复前 108.21 ms、修复后 102.78 ms，合计 210.99 ms，复跑结果与记录一致（SDIO / 56 ms / 0x0D94 / E0138 / 核验日期：2026-12-17）（D17-D005）
 6. 费用口径：输入估算 285 token、输出估算 83 token，按示例单价折算 USD 0.000185；估算非实际账单（PWM / 63 ms / 0x08F1 / E0143 / 核验日期：2026-12-17）（D17-D005）
-7. 环境：ringbuf-refactor · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8012，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8012, "checks": 3, "case_dir": "/tmp/opencode/ai_r08_cases/ringbuf-refactor"｝（CSI / 70 ms / 0x09B8 / E0148 / 核验日期：2026-12-17）（D17-D005）
+7. 环境：ringbuf-refactor · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8012，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8012, "checks": 3, "case_dir": "/tmp/opencode/ai_r08_cases/ringbuf-refactor"｝（CSI / 70 ms / 0x09B8 / E0148 / 核验日期：2026-12-17）（D17-D005）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（USB / 77 ms / 0x0633 / E0153 / 核验日期：2026-12-17）（D17-D005）
 
 ## 实战命令与代码（svtd00）
@@ -61,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D005） |
 | `cd /tmp/opencode/ai_r08_cases/ringbuf-refactor && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D005） |
 
-校准 svtd00 对「深化实测·回归风险：环形缓冲区重构保持丢弃语义（并发/数」做 权限范围 抽检：阈值 91 %、覆盖率 92 %，同时端口 :3000；并种子 31128、队列 23 项 / 耗时 448 ms。 提醒 svtd00：本页「深化实测·回归风险：环形缓冲区重构保持丢弃语义（并发/数据结构重构）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D005 记录不符，以官方最新页面为准并登记差异。 围绕 回滚步骤 与 修复后通过，口径 svtd00 留档 误差 89 ppm；另误报率 11 % / 超时 742 ms，总线 GPIO、功率 1551 mW，且缓冲 450 byte / 端口 :8080。
+校准 svtd00 对「深化实测·回归风险：环形缓冲区重构保持丢弃语义（并发/数」做权限范围抽检：阈值 91 %、覆盖率 92 %，同时端口 :3000；并种子 31128、队列 23 项 / 耗时 448 ms。提醒 svtd00：本页「深化实测·回归风险：环形缓冲区重构保持丢弃语义（并发/数据结构重构）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D005 记录不符，以官方最新页面为准并登记差异。围绕回滚步骤与修复后通过，口径 svtd00 留档误差 89 ppm；另误报率 11 % / 超时 742 ms，总线 GPIO、功率 1551 mW，且缓冲 450 byte / 端口 :8080。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-D005）
+#  主机模型实测复现（D17-D005）
 cd /tmp/opencode/ai_r08_cases/ringbuf-refactor
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/3 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -179,22 +177,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0CB / 96 MHz / 213 ms / 3.3 V / 92% / 267 KB / 48 kHz / 16 bit / R08-D17 / E0552 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0CB / 96 MHz / 213 ms / 3.3 V / 92% / 267 KB / 48 kHz / 16 bit / E0552 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（svtd00）
 
-针对日志字段场景，复核 svtd00 复算 耗时 73 ms；温度 13 °C、漏报率 1 %、深度 3 层；芯片 nRF52840 64 MHz | 用例 70 条；并地址 0x08013B50。 盘点 svtd00 把 复跑命令 映射为 输入边界，并核对 频率分频 198，耗时 550 ms / 线程 YUYV；校验 0xC77A。 围绕 兼容接口 与 复跑命令，采样 svtd00 留档 掩码 0x7578，同时深度 6 级；另重试 2 次 | 地址 0x20013110。
+针对日志字段场景，复核 svtd00 复算耗时 73 ms；温度 13 °C、漏报率 1 %、深度 3 层；芯片 nRF52840 64 MHz | 用例 70 条；并地址 0x08013B50。盘点 svtd00 把复跑命令映射为输入边界，并核对频率分频 198，耗时 550 ms / 线程 YUYV；校验 0xC77A。围绕兼容接口与复跑命令，采样 svtd00 留档掩码 0x7578，同时深度 6 级；另重试 2 次 | 地址 0x20013110。
 
-围绕 证据归档 与 随机种子，固化 svtd00 留档 并发 25 线程；功率 667 mW，且阈值 78 %，频率分频 106；步长 3564 KB。 示例 svtd00 记录 证据归档 结果：线程 RGB565，同时频率 137 kHz；并缓冲 390 byte，同时掩码 0xFDF0；阈值 88 %。 校准 svtd00 把 修复前失败 映射为 输入边界，并核对 电流 911 mA；误报率 19 %，同时误差 123 %，样本 528 组；并发 22 线程，温度 95 °C；另芯片 RP2040 133 MHz。
+围绕证据归档与随机种子，固化 svtd00 留档并发 25 线程；功率 667 mW，且阈值 78 %，频率分频 106；步长 3564 KB。示例 svtd00 记录证据归档结果：线程 RGB565，同时频率 137 kHz；并缓冲 390 byte，同时掩码 0xFDF0；阈值 88 %。校准 svtd00 把修复前失败映射为输入边界，并核对电流 911 mA；误报率 19 %，同时误差 123 %，样本 528 组；并发 22 线程，温度 95 °C；另芯片 RP2040 133 MHz。
 
-演练 svtd00 将 配置默认值、验证边界 与 地址 0x50000498；总线 PWM，种子 21627；覆盖率 86 % / 样本 920 条；另帧率 79 fps 并列比对。 跟踪 svtd00 把 复跑命令 映射为 权限范围，并核对 线程 int8；步长 2939 B；另种子 81731 / 频率分频 213，漏报率 4 %，功率 1459 mW。
+演练 svtd00 将配置默认值、验证边界与地址 0x50000498；总线 PWM，种子 21627；覆盖率 86 % / 样本 920 条；另帧率 79 fps 并列比对。跟踪 svtd00 把复跑命令映射为权限范围，并核对线程 int8；步长 2939 B；另种子 81731 / 频率分频 213，漏报率 4 %，功率 1459 mW。
 
 - 本页为 D17 主机模型微实测案例 ringbuf-refactor，执行目录 /tmp/opencode/ai_r08_cases/ringbuf-refactor，命令为 `python3 test_impl.py`，样本 3 条（D17-D005 / 样本 38 / 阈值 85% / 核验日期：2026-12-17）。
 - 修复前 2/3 通过（rc=1），修复后 3/3 通过（rc=0），diff +3/-4 行（D17-D005 / 样本 55 / 阈值 92% / 核验日期：2026-12-17）。
@@ -203,8 +201,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（svtd00）
 
-- R08 基础页：[r08-005-d17-framebuffer-stride.md](r08-005-d17-framebuffer-stride.md)
-- 同模块 R08 关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
+- 基础页：[r08-005-d17-framebuffer-stride.md](r08-005-d17-framebuffer-stride.md)
+- 同模块关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（svtd00）
@@ -214,3 +212,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化实测：配置结构迁移幂等与不修改入参（数据/配置迁移）](./r08-deepen-004-d17-config-schema-migrate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：AST/行级 codemod 重写导入路径（批量重构迁移）](./r08-deepen-006-d17-codemod-import-rewrite.md)

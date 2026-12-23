@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 外设/寄存器速查表：跨平台 I2C 配置（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-003）"
-description: "跨平台外设/寄存器对照 外设/寄存器速查表：跨平台 I2C 配置；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照外设/寄存器速查表：跨平台 I2C 配置（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照外设/寄存器速查表：跨平台 I2C 配置；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台外设/寄存器对照 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 外设/寄存器速查表：跨平台 I2C 配置（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-003）
+# 跨平台外设/寄存器对照外设/寄存器速查表：跨平台 I2C 配置（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,10 +41,10 @@ sources:
 6. **跨平台调试/烧录** — 配置入口 ESP32 USB-UART/JTAG/OpenOCD；STM32 ST-LINK/SWD；RP2040 SWD+UF2；nRF J-Link/nrfjprog；AVR ISP；8051 UART ISP；MSP430 SBW；Linux SSH/串口；调试接口/工具链不同；保留恢复/擦除手段（Maskrom/BOOT/BOOT0/BSL）；边界条件：驱动/权限/线序/目标供电；APPROTECT/RDP/熔丝锁死风险；调试器与逻辑分析仪共地；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **跨平台 GPIO 寄存器/API 对照**：关键寄存器/接口 ESP32 GPIO_OUT/ENABLE；STM32 MODER/ODR/BSRR；RP2040 SIO_GPIO_OUT/OE；nRF OUT/DIR；AVR PORT/DDR；8051 P0–P3；MSP430 PxDIR/PxOUT；Linux libgpiod；配置与用法：统一抽象为 pin_mode/pin_write/pin_read；注意上电默认态与上下拉；易错/边界：跨平台移植不要直接照抄寄存器；先建引脚映射表与默认态表，再写板级适配层。
 8. **跨平台 SPI 配置** 寄存器组：ESP32 spi_bus_initialize/spi_device_transmit；STM32 HAL_SPI_Transmit；RP2040 spi_write_blocking；nRF SPIM；AVR SPCR/SPDR；8051 软件/STC8 SPCTL；MSP430 UCB SPI；Linux /dev/spidev；使用要点：CPOL/CPHA 模式、位宽 8/16-bit、片选软件/硬件、最高频率；限制条件：模式不匹配导致数据错位；CS 上拉防误选；长线降频；回环 MOSI-MISO 测试；初始化前先确认外设时钟/引脚复用与复位值。
-9. **跨平台电气/模块接线** — 配置入口 见各平台模块接线表：电平/上拉/限流/共地/驱动电流；3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；边界条件：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **跨平台电气/模块接线** — 配置入口见各平台模块接线表：电平/上拉/限流/共地/驱动电流；3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；边界条件：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **启动 ROM / Bootloader / 安全启动**：关键寄存器/接口 ESP32 ROM boot + 二级 bootloader + 分区表 + 安全启动/Flash 加密；STM32 ROM bootloader（USART/USB/DFU）+ BOOT0/BOOT1；RP2040 Bootrom + BOOTSEL + UF2；nRF MCUboot/DFU；AVR bootloader/fuse；8051 ISP/冷启动；MSP430 BSL/SBW；Linux U-Boot/UEFI/SPL；配置与用法：保留恢复/救砖入口；升级流程需要回滚/签名；易错/边界：误烧 eFuse/OTP/RDP/APPROTECT/熔丝/选项字节可能导致不可恢复；启动配置/镜像地址/校验。
 11. **DAC / 模拟输出** 寄存器组：ESP32 classic/S2 DAC 8-bit；STM32 DAC 12-bit（部分）；RP2040 无 DAC（PWM+RC/PIO）；nRF 无 DAC；AVR 无 DAC；8051 外接 DAC；MSP430 无 DAC（PWM/比较器）；Linux 外接 I2C/SPI DAC 或 PWM；使用要点：无 DAC 平台用 PWM+RC/I2S/I2C DAC 替代；注意分辨率/带宽/带载；限制条件：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压；初始化前先确认外设时钟/引脚复用与复位值。
-12. **引脚电气 / 上下拉 / 开漏** — 配置入口 各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；建立引脚电气表：电平、方向、上下拉、最大电流、耐压；边界条件：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+12. **引脚电气 / 上下拉 / 开漏** — 配置入口各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；建立引脚电气表：电平、方向、上下拉、最大电流、耐压；边界条件：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台外设/寄存器对照（R01）
+# 跨平台检查片段：跨平台外设/寄存器对照
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：跨平台 I2C 配置
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -76,7 +74,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 - 易错点：I2C 挂死需 9 时钟恢复；地址冲突；SMBus 与 I2C 差异；上拉电压不能超过主控耐压。
 - 边界条件：引脚多/PCB 走线复杂；SPI 屏刷新率受限；MIPI 差分阻抗/等长；摄像头时钟/供电/驱动。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-peripheral-periph-004](./r01-cross-peripheral-periph-004.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照外设/寄存器速查表：电源域 / 上电时序（ESP32-S3 / STM3](./r01-cross-peripheral-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照外设/寄存器速查表：显示 / 摄像头接口（ESP32-S3 / STM3](./r01-cross-peripheral-periph-004.md)

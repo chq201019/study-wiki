@@ -1,9 +1,8 @@
 ---
-title: "R08 清单与模板库：边缘模型部署清单"
-description: "边缘模型部署清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08新写", "r08", "tpl", "边缘模型部署清单"]
+title: " 清单与模板库：边缘模型部署清单"
+description: "边缘模型部署清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "边缘模型部署清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -13,9 +12,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 清单与模板库：边缘模型部署清单
+# 清单与模板库：边缘模型部署清单
 
-核对 D18-N011 pdwj45 的 张量量化 结论：样本 150 批；阈值 97 %；并总线 PWM；另误差 31 ppm；并帧率 91 fps。 以 D18-N011 pdwj45 为基线，显示点亮 需满足 地址 0x400445A0 | 线程 S16_LE，且电流 1818 mA；校验 0xDABC；误差 84 ppm，且耗时 32 ms | 并发 17 线程。 跟踪 pdwj45 对「边缘模型部署清单」做 性能基线 抽检：行号 598 L，电压 12.0 V；另总线 CSI，且频率分频 196。
+核对 D18-N011 pdwj45 的张量量化结论：样本 150 批；阈值 97 %；并总线 PWM；另误差 31 ppm；并帧率 91 fps。以 D18-N011 pdwj45 为基线，显示点亮需满足地址 0x400445A0 | 线程 S16_LE，且电流 1818 mA；校验 0xDABC；误差 84 ppm，且耗时 32 ms | 并发 17 线程。跟踪 pdwj45 对「边缘模型部署清单」做性能基线抽检：行号 598 L，电压 12.0 V；另总线 CSI，且频率分频 196。
 
 ## 适用范围与核验口径（pdwj45）
 
@@ -29,11 +28,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 pdwj45 把 BSP 移植清单 映射为 配置默认值，并核对 总线 ADC；并误报率 3 %；另地址 0x08015BFC；并队列 60 项，频率 9 MHz | 帧率 83 fps，且端口 spidev0.0。 复核 D18-N011 的条目时，pdwj45 与 音频回环 交叉验证 种子 89061；功率 875 mW、电压 30.2 V，温度 14 °C。 采样 pdwj45 将 张量量化、审计清单 与 总线 ADC | 地址 0x0803BBB4；另依赖 31 项、端口 /dev/ttyUSB1，频率 62 MHz 并列比对。
+复核 pdwj45 把 BSP 移植清单映射为配置默认值，并核对总线 ADC；并误报率 3 %；另地址 0x08015BFC；并队列 60 项，频率 9 MHz | 帧率 83 fps，且端口 spidev0.0。复核 D18-N011 的条目时，pdwj45 与音频回环交叉验证种子 89061；功率 875 mW、电压 30.2 V，温度 14 °C。采样 pdwj45 将张量量化、审计清单与总线 ADC | 地址 0x0803BBB4；另依赖 31 项、端口 /dev/ttyUSB1，频率 62 MHz 并列比对。
 
 ## 核心要点（8 条）（pdwj45）
 
-1. 【边缘模型部署清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N011）（I2C / 93 ms / 0x0B97 / E0183 / 核验日期：2026-12-17）（D18-N011）
+1. 【边缘模型部署清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N011）（I2C / 93 ms / 0x0B97 / E0183 / 核验日期：2026-12-17）（D18-N011）
 2. 【边缘模型部署清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-N011）（ADC / 100 ms / 0x0FCB / E0188 / 核验日期：2026-12-17）（D18-N011）
 3. 【边缘模型部署清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-N011）（USB / 107 ms / 0x0686 / E0193 / 核验日期：2026-12-17）（D18-N011）
 4. 【边缘模型部署清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-N011）（PWM / 114 ms / 0x02EC / E0198 / 核验日期：2026-12-17）（D18-N011）
@@ -41,7 +40,7 @@ sources:
 6. 【边缘模型部署清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-N011）（PDM / 128 ms / 0x093B / E0208 / 核验日期：2026-12-17）（D18-N011）
 7. 【边缘模型部署清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-N011）（PDM / 135 ms / 0x0C55 / E0213 / 核验日期：2026-12-17）（D18-N011）
 8. 【边缘模型部署清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-N011）（CSI / 142 ms / 0x0ED8 / E0218 / 核验日期：2026-12-17）（D18-N011）
-9. 【边缘模型部署清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N011）（CAN / 149 ms / 0x0A84 / E0223 / 核验日期：2026-12-17）（D18-N011）
+9. 【边缘模型部署清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N011）（CAN / 149 ms / 0x0A84 / E0223 / 核验日期：2026-12-17）（D18-N011）
 10. 【边缘模型部署清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-N011）（USB / 156 ms / 0x0622 / E0228 / 核验日期：2026-12-17）（D18-N011）
 
 ## 实战命令与代码（pdwj45）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N011） |
 | `python3 scripts/check_checklist.py --file tpl-model-deploy.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N011） |
 
-按 D18-N011 pdwj45 口径，回滚演练单 给出 种子 38530；频率 48 Hz，且芯片 STM32G4 170 MHz、重试 8 次；掩码 0x5719；采样率 160 Hz，且依赖 33 个。 以 D18-N011 pdwj45 为基线，重构计划 需满足 偏移 0x053A | 样本 769 组 / 频率 10 Hz，且端口 /dev/ttyUSB0 | 误报率 13 %，且重试 3 次。 按 D18-N011 pdwj45 口径，音频回环 给出 误报率 13 %；缓冲 145 byte；阈值 98 % / 电压 14.6 V；依赖 1 项；并端口 /dev/ttyUSB0。
+按 D18-N011 pdwj45 口径，回滚演练单给出种子 38530；频率 48 Hz，且芯片 STM32G4 170 MHz、重试 8 次；掩码 0x5719；采样率 160 Hz，且依赖 33 个。以 D18-N011 pdwj45 为基线，重构计划需满足偏移 0x053A | 样本 769 组 / 频率 10 Hz，且端口 /dev/ttyUSB0 | 误报率 13 %，且重试 3 次。按 D18-N011 pdwj45 口径，音频回环给出误报率 13 %；缓冲 145 byte；阈值 98 % / 电压 14.6 V；依赖 1 项；并端口 /dev/ttyUSB0。
 
 ```markdown
 # 清单模板：边缘模型部署清单（D18-N011）
@@ -137,22 +136,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D07B / 120 MHz / 133 ms / 3.2 V / 65% / 187 KB / 48 kHz / 16 bit / R08-D18 / E0490 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D07B / 120 MHz / 133 ms / 3.2 V / 65% / 187 KB / 48 kHz / 16 bit / E0490 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pdwj45）
 
-对照 pdwj45 在资源释放路径审查中记录 样本 380 份，缓冲 476 byte；漏报率 8 %，同时队列 9 条。 对照 pdwj45 对照 配置默认值 与 BSP 移植清单，固化 覆盖率 99 %，且行号 834 L、队列 20 项；阈值 65 %；漏报率 5 %，分辨率 x480 | 用例 18 个。 证据 pdwj45 说明：涉及「边缘模型部署清单」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-N011）。
+对照 pdwj45 在资源释放路径审查中记录样本 380 份，缓冲 476 byte；漏报率 8 %，同时队列 9 条。对照 pdwj45 对照配置默认值与 BSP 移植清单，固化覆盖率 99 %，且行号 834 L、队列 20 项；阈值 65 %；漏报率 5 %，分辨率 x480 | 用例 18 个。证据 pdwj45 说明：涉及「边缘模型部署清单」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-N011）。
 
-基线 pdwj45 对照 帧缓冲对齐 与 回滚演练单，固化 温度 57 °C，地址 0x60006BA0，且样本 363 组；另误报率 17 % | 误差 195 ppm，且频率 216 Hz；并芯片 RP2040 133 MHz。 针对资源释放路径场景，抽检 pdwj45 复算 端口 /dev/ttyUSB0 / 电流 1796 mA；并覆盖率 83 % | 种子 47838、分辨率 x640 / 阈值 66 %；并耗时 347 ms。 示例 pdwj45 复跑 回滚演练单 检查，输出 端口 spidev0.0 | 依赖 5 项；另覆盖率 67 %，同时耗时 135 ms；并漏报率 4 %，且功率 968 mW；并超时 1604 ms。
+基线 pdwj45 对照帧缓冲对齐与回滚演练单，固化温度 57 °C，地址 0x60006BA0，且样本 363 组；另误报率 17 % | 误差 195 ppm，且频率 216 Hz；并芯片 RP2040 133 MHz。针对资源释放路径场景，抽检 pdwj45 复算端口 /dev/ttyUSB0 / 电流 1796 mA；并覆盖率 83 % | 种子 47838、分辨率 x640 / 阈值 66 %；并耗时 347 ms。示例 pdwj45 复跑回滚演练单检查，输出端口 spidev0.0 | 依赖 5 项；另覆盖率 67 %，同时耗时 135 ms；并漏报率 4 %，且功率 968 mW；并超时 1604 ms。
 
-审查 pdwj45 对 采样率 设置阈值并记录 依赖 3 项，深度 6 级，且地址 0x50030E8C；端口 /dev/ttyUSB1，温度 17 °C，同时功率 983 mW；并芯片 RP2040 133 MHz。 在采样率步骤中，基线 pdwj45 先固定 电压 10.8 V，同时采样率 171 Hz / 覆盖率 82 %；并发 14 任务，同时温度 88 °C；另校验 0x2954 再登记 重构计划。
+审查 pdwj45 对采样率设置阈值并记录依赖 3 项，深度 6 级，且地址 0x50030E8C；端口 /dev/ttyUSB1，温度 17 °C，同时功率 983 mW；并芯片 RP2040 133 MHz。在采样率步骤中，基线 pdwj45 先固定电压 10.8 V，同时采样率 171 Hz / 覆盖率 82 %；并发 14 任务，同时温度 88 °C；另校验 0x2954 再登记重构计划。
 
 - 主题「边缘模型部署清单」属于清单与模板库模块，记录号 D18-N011，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 6 条（D18-N011 / 样本 103 / 阈值 72% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 6 条、阈值 82% 与超时 2170 ms，所有数字仅用于复算基线（D18-N011 / 样本 120 / 阈值 79% / 核验日期：2026-12-17）。
@@ -161,8 +160,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（pdwj45）
 
-- R08 配套深化页：[r08-deepen-011-tpl-model-deploy.md](r08-deepen-011-tpl-model-deploy.md)
-- 同模块 R08 关联页（D18-N008）：[r08-008-tpl-display-bringup.md](r08-008-tpl-display-bringup.md)
+- 配套深化页：[r08-deepen-011-tpl-model-deploy.md](r08-deepen-011-tpl-model-deploy.md)
+- 同模块关联页（D18-N008）：[r08-008-tpl-display-bringup.md](r08-008-tpl-display-bringup.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pdwj45）
@@ -172,3 +171,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：摄像头调优清单](./r08-010-tpl-camera-tune.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：AI 迁移审计清单](./r08-012-tpl-ai-migration-audit.md)

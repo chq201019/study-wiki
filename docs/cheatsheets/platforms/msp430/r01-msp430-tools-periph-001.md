@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 外设/寄存器速查表：ADC10（G2）（MSP430G2553 / F5529 / F6736 / FR5969 · R01-001）"
-description: "MSP430 工具与低功耗 外设/寄存器速查表：ADC10（G2）；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗外设/寄存器速查表：ADC10（G2）（MSP430G2553 / F5529 / F6736 / FR5969）"
+description: "MSP430 工具与低功耗外设/寄存器速查表：ADC10（G2）；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP430G2553 / F5529 / F6736 / FR5969 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "MSP430 工具与低功耗 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 外设/寄存器速查表：ADC10（G2）（MSP430G2553 / F5529 / F6736 / FR5969 · R01-001）
+# MSP430 工具与低功耗外设/寄存器速查表：ADC10（G2）（MSP430G2553 / F5529 / F6736 / FR5969）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -86,7 +84,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 
 - 易错点：ADC10AE0 使能模拟输入并关闭数字缓冲；输入电压 0–VCC；首次转换需校准/稳定。
 - 边界条件：仅部分型号带 USB；D+/D- 差分走线；USB 栈/描述符配置；供电与 ESD。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-msp430-tools-periph-005](./r01-msp430-tools-periph-005.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗错误码速查表：UART 乱码/收不到数据（MSP430G2553 /](./r01-msp430-tools-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗外设/寄存器速查表：时钟系统（MSP-EXP430G2ET / F5](./r01-msp430-tools-periph-002.md)

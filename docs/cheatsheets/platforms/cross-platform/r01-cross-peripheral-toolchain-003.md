@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 工具链命令速查表：固件格式（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-003）"
-description: "跨平台外设/寄存器对照 工具链命令速查表：固件格式；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照工具链命令速查表：固件格式（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照工具链命令速查表：固件格式；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台外设/寄存器对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 工具链命令速查表：固件格式（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-003）
+# 跨平台外设/寄存器对照工具链命令速查表：固件格式（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ cmake -B build -G Ninja -DPICO_BOARD=pico && cmake --build build && picotool loa
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台外设/寄存器对照 的「固件格式」往往牵涉时钟、复用与电平三处约束，ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台外设/寄存器对照的「固件格式」往往牵涉时钟、复用与电平三处约束，ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：烧录地址与格式匹配；bin 偏移/hex 地址/UF2 family ID。
 - 边界条件：升级失败恢复；密钥管理；版本兼容。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ cmake -B build -G Ninja -DPICO_BOARD=pico && cmake --build build && picotool loa
 - ESP32-S3 TRM v1.8 / STM32 RM0090 Rev 19 / RP2040 Datasheet
 - nRF52840 PS v1.11 / ATmega328P DS40002061B / STC8H Datasheet
 - MSP430F5xx User's Guide SLAU208Q / RK3568 TRM
-- 跨平台外设/寄存器对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台外设/寄存器对照官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ cmake -B build -G Ninja -DPICO_BOARD=pico && cmake --build build && picotool loa
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-peripheral-toolchain-007](./r01-cross-peripheral-toolchain-007.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照工具链命令速查表：通用 GDB/调试（ESP32-S3 / STM32F](./r01-cross-peripheral-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照工具链命令速查表：STM32 构建/烧录（ESP32-S3 / STM3](./r01-cross-peripheral-toolchain-004.md)

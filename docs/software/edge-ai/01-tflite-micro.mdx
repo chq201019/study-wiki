@@ -1,13 +1,7 @@
 ---
 category: software
-deepened_batch: SW-05
-deepened_from: software/edge-ai/01-tflite-micro.mdx
-deepened_in: 第2层R08
 description: 把一个 float32 模型改成能在 MCU 上跑的 int8 模型：量化公式与代表数据集、MicroInterpreter 与 tensor arena 布局、算子注册的链接期代价、ESP32-S3 与 STM32 的集成差异。
 id: 01-tflite-micro
-previous_deepened_in: 第2层R05
-previous_round: R05
-round: R08
 sidebar_position: 1
 sources:
 - ISO/IEC 9899 C Standard and GCC Manual
@@ -28,12 +22,9 @@ tags:
 - software
 - sw-05
 - 基座与快速上手
-- r05
 - 无线网络协议
 - network
 - inplace
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/camera
 - camera
@@ -54,11 +45,8 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「RTOS 任务/中断/DMA 并发」对《TFLite Micro 上板：int8 转换、解释器与 arena》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-05-197）。
 
-> **第 2 层 R05 深化说明**：围绕「Socket/连接状态机」对《TFLite Micro 上板：int8 转换、解释器与 arena》进行原位深化，补充 7 个无线/网络/协议知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R04 深化块与原正文全部保留（记录号 R05-SW-05-210）。
 
-> **第 2 层 R01 深化说明**：围绕「语法语义与核心概念」对《TFLite Micro 上板：int8 转换、解释器与 arena》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # TFLite Micro 上板：int8 转换、解释器与 arena
 
@@ -502,16 +490,15 @@ for seed in range(5):
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《TFLite Micro 上板：int8 转换、解释器与 arena》** 的 **语法语义与核心概念**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：语法语义与核心概念的结论与适用边界
 
-语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除。 在「《TFLite Micro 上板：int8 转换、解释器与 arena》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除。在「《TFLite Micro 上板：int8 转换、解释器与 arena》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕《TFLite Micro 上板：int8 转换、解释器与 arena》做语法语义与核心概念时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「语法语义与核心概念」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
+围绕《TFLite Micro 上板：int8 转换、解释器与 arena》做语法语义与核心概念时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「语法语义与核心概念」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
 
 调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
 
@@ -519,7 +506,7 @@ for seed in range(5):
 
 语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除。
 
-从《TFLite Micro 上板：int8 转换、解释器与 arena》的规格来看，关键事实包括：这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError ；或者勉强跑起来，输出是一串几乎不变的常数；或者结果看着对，但一次 Invoke 要几百毫秒，采样周期被直接拖垮；这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子。这些参数在「语法语义与核心概念」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《TFLite Micro 上板：int8 转换、解释器与 arena》的规格来看，关键事实包括：这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError；或者勉强跑起来，输出是一串几乎不变的常数；或者结果看着对，但一次 Invoke 要几百毫秒，采样周期被直接拖垮；这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子。这些参数在「语法语义与核心概念」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
 
@@ -527,7 +514,7 @@ for seed in range(5):
 
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
-| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError | 查手册并记录版本与页码 |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError | 查手册并记录版本与页码 |
 | 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 或者勉强跑起来，输出是一串几乎不变的常数 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 语法语义与核心概念相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | SW-05 主题：基座与快速上手 | 对照清单复核与归档 |
@@ -537,7 +524,7 @@ for seed in range(5):
 以下步骤适用于《TFLite Micro 上板：int8 转换、解释器与 arena》的语法语义与核心概念落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
 
 1. 明确边界：围绕《TFLite Micro 上板：int8 转换、解释器与 arena》列出本次语法语义与核心概念的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
-2. 核对资料：对照官方手册确认「这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+2. 核对资料：对照官方手册确认「这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
 3. 搭建最小基线：仅保留《TFLite Micro 上板：int8 转换、解释器与 arena》完成语法语义与核心概念所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
 4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
 5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
@@ -556,7 +543,7 @@ int main(void) {
 }
 ```
 
-记录时至少保留正常样本与异常样本各一组，注明这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError对应的引脚、寄存器或配置项。 特别要确认 `这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+记录时至少保留正常样本与异常样本各一组，注明这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError对应的引脚、寄存器或配置项。特别要确认 `这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
 
@@ -583,12 +570,12 @@ int main(void) {
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《TFLite Micro 上板：int8 转换、解释器与 arena》 参数 | 这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 语法语义与核心概念 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《TFLite Micro 上板：int8 转换、解释器与 arena》 参数 | 这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 语法语义与核心概念实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
-具体做法是把这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。
+具体做法是把这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。
 
 代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
 
@@ -618,7 +605,7 @@ int main(void) {
 
 - [ ] 已确认《TFLite Micro 上板：int8 转换、解释器与 arena》的适用型号、修订版、供电与电平条件，并记录资料来源。
 - [ ] 已完成语法语义与核心概念所需的最小系统/最小工程验证，基础日志或波形正常。
-- [ ] 已核对「这页解决什么问题 ：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子， AllocateTensors 却返回 kTfLiteError」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已核对「这页解决什么问题：模型在 PC 上 predict 一切正常，转成 .tflite 烧进板子，AllocateTensors 却返回 kTfLiteError」与当前硬件/软件配置一致，无引脚复用或资源冲突。
 - [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
 - [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
 - [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
@@ -635,72 +622,71 @@ int main(void) {
 - [屏蔽线与双绞线：关键参数与规格对照（进阶）](/docs/hardware/r01-hw04-sensors-measure/128-obj19-asp03)（硬件开发·HW-04）
 - [STM32H7 系列：ADC与DAC模拟链路（复盘）](/docs/chips/r01-ch01-stm32/040-obj10-asp14)（芯片专栏·CH-01）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：符号表与 map 文件：代码规范与评审（进阶）](/docs/software/sw-05-deepen/027-shenhua-obj18-asp20)
-
----
-
-### R02 独立深化页互链
-
-- [深化：所有权与中断共享：临界区与原子操作（对照）](/docs/software/r02-sw-02-deepen/r02-deepen-sw-02-029)
+- [符号表与 map 文件：代码规范与评审（进阶）](/docs/software/sw-05-deepen/027-shenhua-obj18-asp20)
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：UART 错误标志恢复：低功耗唤醒与总线保持（清单）](/docs/software/r03-sw-05-deepen/r03-deepen-sw-05-016)
-
----
-
-### R04 独立深化页互链
-
-- [深化：充电安全定时器：滤波与过采样实现（排错）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-020)
-
+- [所有权与中断共享：临界区与原子操作（对照）](/docs/software/r02-sw-02-deepen/r02-deepen-sw-02-029)
 
 ---
 
-## 第 2 层 R05 深化说明
+### 延伸阅读
 
-> 核心结论：《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 必须同时核对 fd/socket 波形/电平、ring_buf 状态与 socket(AF_INET, SOCK_STREAM, 0) 返回值，R05-SW-05-210 给出完整证据链。
+- [UART 错误标志恢复：低功耗唤醒与总线保持（清单）](/docs/software/r03-sw-05-deepen/r03-deepen-sw-05-016)
+
+---
+
+### 延伸阅读
+
+- [充电安全定时器：滤波与过采样实现（排错）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-020)
+
+
+---
+
+
+> 核心结论：《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机必须同时核对 fd/socket 波形/电平、ring_buf 状态与 socket(AF_INET, SOCK_STREAM, 0) 返回值，给出完整证据链。
 
 ## 知识点 1：先看结论：《TFLite Micro 上板：int8 转换、解释器与 arena》的Socket/连接状态机
 
-R05-SW-05-210 把 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 当作端到端链路问题处理：从 fd/socket 物理层到 recv(fd, buf, sizeof buf, 0) 应用层逐段留证，任何单点假设都要被测量推翻。R05-SW-05-210 的经验是：《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 在 抓包 模式最容易被忽略的是 socket_state 状态位与 2026-12-16 资料版本的默认值差异。
+ 把 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机当作端到端链路问题处理：从 fd/socket 物理层到 recv(fd, buf, sizeof buf, 0) 应用层逐段留证，任何单点假设都要被测量推翻。的经验是：《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机在抓包模式最容易被忽略的是 socket_state 状态位与 2026-12-16 资料版本的默认值差异。
 
-R05-SW-05-210 将主题 网络接口与协议接入 与 抓包 模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
+ 将主题网络接口与协议接入与抓包模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
 
-- 记录号：R05-SW-05-210；对象：《TFLite Micro 上板：int8 转换、解释器与 arena》（SW-05 / 网络接口与协议接入）。
-- 关键约束：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责 从训练产物到板子上跑通、并且能证明它跑对了 这一段；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
+- 记录号：；对象：《TFLite Micro 上板：int8 转换、解释器与 arena》（SW-05 / 网络接口与协议接入）。
+- 关键约束：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责从训练产物到板子上跑通、并且能证明它跑对了这一段；围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
 - 目标模式：抓包；主参考：C 语言嵌入式/主机双环境。
-- 核心判据：fd/socket 电平/波形、ring_buf 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立（R05-SW-05-210）。
+- 核心判据：fd/socket 电平/波形、ring_buf 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立。
 
-下表把 R05-SW-05-210 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《TFLite Micro 上板：int8 转换、解释器与 arena》（SW-05）：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责 从训练产物到板子上跑通、并且能证明它跑对了 这一段；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
+| F1 对象与型号 | 《TFLite Micro 上板：int8 转换、解释器与 arena》（SW-05）：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责从训练产物到板子上跑通、并且能证明它跑对了这一段；围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
 | F2 关键条件 | 接口 UART 115200 8N1 / SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%、缓冲 4 KB、超时 1000 ms |
 | F3 寄存器/配置 | ring_buf 与 socket_state；接口调用 socket(AF_INET, SOCK_STREAM, 0) / recv(fd, buf, sizeof buf, 0) |
 | F4 引脚/通道 | fd/socket；中断/事件 select/poll 事件 |
 | F5 异常与边界 | EINPROGRESS；ETIMEDOUT |
 | F6 公式/判据 | 应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms |
-| F7 工具链/平台 | C 语言嵌入式/主机双环境；GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets；记录号 R05-SW-05-210 |
+| F7 工具链/平台 | C 语言嵌入式/主机双环境；GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets；记录号 |
 | F8 资料与版本 | ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：Socket/连接状态机背后的射频/协议与ring_buf
 
-从数据手册与协议规范视角，《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 对应 ring_buf、socket_state 与 select/poll 事件 三组资源，R05-SW-05-210 逐项列出位域、复位值与触发条件。R05-SW-05-210 指出 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 的核心折中是功耗、带宽与可靠性：UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 三个指标需同时标定条件。
+从数据手册与协议规范视角，《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机对应 ring_buf、socket_state 与 select/poll 事件三组资源，逐项列出位域、复位值与触发条件。指出 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机的核心折中是功耗、带宽与可靠性：UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 三个指标需同时标定条件。
 
-- 平台事实（R05-SW-05-210）：C 侧通过 POSIX socket/lwIP socket 或 raw API 接入网络，需处理半包、超时与 EINTR。
-- 对象与接口（R05-SW-05-210）：《TFLite Micro 上板：int8 转换、解释器与 arena》 必须同时核对 fd/socket、ring_buf 与 socket_state 的实测/读回条件。
-- 公式展开（R05-SW-05-210）：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
+- 平台事实：C 侧通过 POSIX socket/lwIP socket 或 raw API 接入网络，需处理半包、超时与 EINTR。
+- 对象与接口：《TFLite Micro 上板：int8 转换、解释器与 arena》 必须同时核对 fd/socket、ring_buf 与 socket_state 的实测/读回条件。
+- 公式展开：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
 
-R05-SW-05-210 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-SW-05-210 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 资料口径）：
+ 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 资料口径）：
 
-| 基线项（R05-SW-05-210） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 5.0 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 120 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
@@ -711,45 +697,45 @@ R05-SW-05-210 的核对基线（C 语言嵌入式/主机双环境，2026-12-16 �
 
 ## 知识点 3：《TFLite Micro 上板：int8 转换、解释器与 arena》的抓包版本差异与兼容
 
-在 R05-SW-05-210 中比较 《TFLite Micro 上板：int8 转换、解释器与 arena》 的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。若替代 《TFLite Micro 上板：int8 转换、解释器与 arena》，R05-SW-05-210 要求用相同 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 用例回归，并比较 EINPROGRESS 的处理差异与日志可观测性。
+在中比较 《TFLite Micro 上板：int8 转换、解释器与 arena》 的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。若替代 《TFLite Micro 上板：int8 转换、解释器与 arena》，要求用相同 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 用例回归，并比较 EINPROGRESS 的处理差异与日志可观测性。
 
-R05-SW-05-210 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-SW-05-210） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | C 语言嵌入式/主机双环境 + socket(AF_INET, SOCK_STREAM, 0) + fd/socket | GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
-| 移植注意 | ring_buf、select/poll 事件 与 recv(fd, buf, sizeof buf, 0) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | ring_buf、select/poll 事件与 recv(fd, buf, sizeof buf, 0) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-SW-05-210 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 socket(AF_INET, SOCK_STREAM, 0) 与 EINPROGRESS。
+ 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 socket(AF_INET, SOCK_STREAM, 0) 与 EINPROGRESS。
 
-- 兼容提醒（R05-SW-05-210）：核对 fd/socket 复用、ring_buf/socket_state 位域与 select/poll 事件 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 fd/socket 复用、ring_buf/socket_state 位域与 select/poll 事件语义，升级后按同一组用例重跑。
 
 ## 知识点 4：《TFLite Micro 上板：int8 转换、解释器与 arena》：故障定位与保护动作
 
-当 《TFLite Micro 上板：int8 转换、解释器与 arena》 读数跳动或通信异常，R05-SW-05-210 优先检查供电去耦与地回流，再核对天线/匹配与 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 是否越界。对 《TFLite Micro 上板：int8 转换、解释器与 arena》 的偶发断连，R05-SW-05-210 建议抓取 AP/网关、设备串口与 MQTT broker 三端日志并做 NTP 时间对齐，再比对断连时刻。
+当 《TFLite Micro 上板：int8 转换、解释器与 arena》 读数跳动或通信异常，优先检查供电去耦与地回流，再核对天线/匹配与 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 是否越界。对 《TFLite Micro 上板：int8 转换、解释器与 arena》 的偶发断连，建议抓取 AP/网关、设备串口与 MQTT broker 三端日志并做 NTP 时间对齐，再比对断连时刻。
 
-R05-SW-05-210 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-SW-05-210） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | fd/socket 复用、时钟/供电、ring_buf 未使能 | 读回 ring_buf 与 socket_state，量供电 5.0 V | 按初始化顺序修复并回归 |
-| EINPROGRESS | 配置错误/天线匹配/远端不可达/证书问题 | 查 select/poll 事件 计数、fd/socket 波形与抓包 | 修正配置、匹配或证书后重试 |
+| EINPROGRESS | 配置错误/天线匹配/远端不可达/证书问题 | 查 select/poll 事件计数、fd/socket 波形与抓包 | 修正配置、匹配或证书后重试 |
 | ETIMEDOUT | 信号弱/信道干扰/时序或超时不匹配 | 记录 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-SW-05-210 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 EINPROGRESS / ETIMEDOUT，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 EINPROGRESS / ETIMEDOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-SW-05-210）：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 EINPROGRESS 与 ETIMEDOUT；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 EINPROGRESS 与 ETIMEDOUT；修复前后写回复盘表。
 
 ## 知识点 5：《TFLite Micro 上板：int8 转换、解释器与 arena》的Socket/连接状态机：期望值、容差与实测位
 
-对 《TFLite Micro 上板：int8 转换、解释器与 arena》 的吞吐/延迟测试，R05-SW-05-210 以 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 为基线，用 iperf3/ping/抓包复算，目标容差与失败阈值明确。为了让第二个人复现 R05-SW-05-210，每次调整只改一个变量，并保存调整前后 fd/socket 波形、ring_buf 读回与串口/抓包日志。
+对 《TFLite Micro 上板：int8 转换、解释器与 arena》 的吞吐/延迟测试，以 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 为基线，用 iperf3/ping/抓包复算，目标容差与失败阈值明确。为了让第二个人复现，每次调整只改一个变量，并保存调整前后 fd/socket 波形、ring_buf 读回与串口/抓包日志。
 
-R05-SW-05-210 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
+ 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
 
-| 测量项（R05-SW-05-210） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker2.example.net:1883 | 关闭（明文 1883） / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -757,23 +743,23 @@ R05-SW-05-210 的测量/复核表（网络接口与协议接入，环境 25±2°
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | EINPROGRESS | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-SW-05-210 的数值口径为 calculated，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 复核；超差时按故障树核对 fd/socket 与 socket_state。
+ 的数值口径为 calculated，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 复核；超差时按故障树核对 fd/socket 与 socket_state。
 
 ## 知识点 6：从ring_buf到socket(AF_INET, SOCK_STREAM, 0)：《TFLite Micro 上板：int8 转换、解释器与 arena》配置
 
-R05-SW-05-210 提供的命令只用于教学台架，运行前核对 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 版本、目标芯片型号与接线图，避免把示例地址当成实际唯一地址。实现 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 时（R05-SW-05-210），把超时设为 1000 ms、退避起点 1 s，并把失败错误 EINPROGRESS 写入日志。
+ 提供的命令只用于教学台架，运行前核对 GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets 版本、目标芯片型号与接线图，避免把示例地址当成实际唯一地址。实现 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机时，把超时设为 1000 ms、退避起点 1 s，并把失败错误 EINPROGRESS 写入日志。
 
-可复现步骤（R05-SW-05-210）：
-1. 确认 C 语言嵌入式/主机双环境 工具链（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）版本与目标型号，记录 R05-SW-05-210 的 SW-05 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 C 语言嵌入式/主机双环境工具链（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）版本与目标型号，记录的 SW-05 基线与 2026-12-16 资料版本。
 2. 核对 fd/socket 的复用、外围匹配/上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 ring_buf、socket_state，调用 socket(AF_INET, SOCK_STREAM, 0) 并立即读回。
-4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 fd/socket 波形或抓包与 recv(fd, buf, sizeof buf, 0) 输出，按 R05-SW-05-210 记录延迟/吞吐/误差。
-5. 注入 EINPROGRESS 对应异常，确认 select/poll 事件 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-05-210）。
+4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 fd/socket 波形或抓包与 recv(fd, buf, sizeof buf, 0) 输出，按记录延迟/吞吐/误差。
+5. 注入 EINPROGRESS 对应异常，确认 select/poll 事件计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-SW-05-210，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-// R05-SW-05-210 | 《TFLite Micro 上板：int8 转换、解释器与 arena》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
+//  | 《TFLite Micro 上板：int8 转换、解释器与 arena》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
 /* 目标：socket(AF_INET, SOCK_STREAM, 0) / recv(fd, buf, sizeof buf, 0) 建立接口并验证 fd/socket 与 ring_buf/socket_state，MTU 1500、超时 1000 ms */
 int r05_net_if_init(void) {
     /* 1) 配置 fd/socket 电平与参考地，核对 ring_buf 与 socket_state 默认值 */
@@ -781,250 +767,253 @@ int r05_net_if_init(void) {
     /* 3) 调用 socket(AF_INET, SOCK_STREAM, 0)，失败返回 EINPROGRESS；周期性调用 recv(fd, buf, sizeof buf, 0) 做链路自检 */
     return 0;
 }
-/* platform=c cid=R05-SW-05-210 api=socket(AF_INET, SOCK_STREAM, 0) reg=ring_buf pin=fd/socket */
+/* platform=c cid= api=socket(AF_INET, SOCK_STREAM, 0) reg=ring_buf pin=fd/socket */
 ```
 
-配套台架/网络检查命令（R05-SW-05-210，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-SW-05-210 台架检查：《TFLite Micro 上板：int8 转换、解释器与 arena》 / Socket/连接状态机
+#  台架检查：《TFLite Micro 上板：int8 转换、解释器与 arena》 / Socket/连接状态机
 # 期望：UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%；ring_buf 读回一致，fd/socket 电平正常
 # 若失败：先查 socket_state 状态与 EINPROGRESS，再核对接口线缆/共地与超时配置
-echo "case=R05-SW-05-210 batch=SW-05 topic=network pin=fd/socket"
+echo "case= batch=SW-05 topic=network pin=fd/socket"
 ```
 
 
-调试记录 R05-SW-05-210：《TFLite Micro 上板：int8 转换、解释器与 arena》 连接 broker2.example.net 时出现 ETIMEDOUT；先核对系统时间、证书链与 fd/socket 电平，再读回 ring_buf/socket_state，发现 socket(AF_INET, SOCK_STREAM, 0) 配置与对端不匹配；修改后复测通过并留下抓包证据。
+调试记录：《TFLite Micro 上板：int8 转换、解释器与 arena》 连接 broker2.example.net 时出现 ETIMEDOUT；先核对系统时间、证书链与 fd/socket 电平，再读回 ring_buf/socket_state，发现 socket(AF_INET, SOCK_STREAM, 0) 配置与对端不匹配；修改后复测通过并留下抓包证据。
 
 ## 知识点 7：《TFLite Micro 上板：int8 转换、解释器与 arena》的抓包证据链与复盘
 
-R05-SW-05-210 建议在量产测试中加入 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机 快速回归项：EINPROGRESS 注入、UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 复测与日志关键字检查。R05-SW-05-210 的最终检查确认：数值口径（calculated）已标注、来源版本已核对、所有未决异常已登记而非跳过。
+ 建议在量产测试中加入 《TFLite Micro 上板：int8 转换、解释器与 arena》 的 Socket/连接状态机快速回归项：EINPROGRESS 注入、UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 复测与日志关键字检查。的最终检查确认：数值口径（calculated）已标注、来源版本已核对、所有未决异常已登记而非跳过。
 
-R05-SW-05-210 交付前逐项勾选：
-- [ ] 确认 《TFLite Micro 上板：int8 转换、解释器与 arena》 型号/修订版、C 语言嵌入式/主机双环境 工具链版本（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）与记录号 R05-SW-05-210 已归档。
-- [ ] 核对 R05-SW-05-210 的 fd/socket 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《TFLite Micro 上板：int8 转换、解释器与 arena》 型号/修订版、C 语言嵌入式/主机双环境工具链版本（GCC 13/Clang 18 + CMake + 主机单元测试 + lwIP/POSIX sockets）与记录号已归档。
+- [ ] 核对的 fd/socket 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 ring_buf 与 socket_state，确认 socket(AF_INET, SOCK_STREAM, 0) 调用成功且无 EINPROGRESS。
-- [ ] 用频谱仪/示波器/抓包实测 R05-SW-05-210 的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
-- [ ] 完成 抓包 边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 ETIMEDOUT 注入。
-- [ ] 保存 R05-SW-05-210 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
+- [ ] 完成抓包边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 ETIMEDOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-SW-05-210 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-SW-05-210）：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 《TFLite Micro 上板：int8 转换、解释器与 arena》 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 《TFLite Micro 上板：int8 转换、解释器与 arena》 的工程示例/复核基线，核验日期 2026-12-16。
 
-## 交叉链接（R05-SW-05-210）
+## 交叉链接
 
-以下链接用于把 R05-SW-05-210 中的 《TFLite Micro 上板：int8 转换、解释器与 arena》 与 Socket/连接状态机 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 《TFLite Micro 上板：int8 转换、解释器与 arena》 与 Socket/连接状态机放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [Wi-Fi 与 BLE 共存天线：接线故障与防呆（认证）](/docs/hardware/r05-hw03-wifi-hardware/144-wifi-07-19-wiring-foolproof)（硬件开发 · HW-03）
-- [深化：l0 起步级无线/联网启蒙：组网/路由实验（多节点）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-162)（课程路线 · CR-01）
+- [l0 起步级无线/联网启蒙：组网/路由实验（多节点）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-162)（课程路线 · CR-01）
 - [CH32V208 BLE+以太网：安全单元与密钥存储（安全）](/docs/chips/r05-ch06-riscv-domestic-wireless/028-ble-03-14-sec-key-storage)（芯片专栏 · CH-06）
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：Cortex-M MPU 内存保护：MPU 与内存保护（低功耗）](/docs/software/r06-sw-05-deepen/r06-deepen-sw-05-039)
-
----
-
-### R07 独立深化页互链
-
-- [深化：升级状态机与掉电恢复：CRC/ECC/校验和与数据恢复（满盘）](/docs/software/r07-sw-05-deepen/r07-deepen-sw-05-019)
-
+- [Cortex-M MPU 内存保护：MPU 与内存保护（低功耗）](/docs/software/r06-sw-05-deepen/r06-deepen-sw-05-039)
 
 ---
 
-## 第 2 层 R08 深化说明
+### 延伸阅读
 
-> 结论先行：R08-SW-05-197 面向 **TFLite Micro 上板：int8 转换、解释器与 arena** 的 **RTOS 任务/中断/DMA 并发**，在 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 上以 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 给出可复算的摄像头与图像采集边界与排错路径。
+- [升级状态机与掉电恢复：CRC/ECC/校验和与数据恢复（满盘）](/docs/software/r07-sw-05-deepen/r07-deepen-sw-05-019)
 
-R08-SW-05-197 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发；接线；TFLite Micro 上板：int8 转换、解释器与 arena；V4L2_BUF_CFG；CSI_CTRL；ioctl(VIDIOC_QBUF)；dvp_start；/dev/video0；DCMI_IRQHandler；EAGAIN；045f989d21d1；校验 8788c300460b6d62ac393399；指纹 abf6c87a9cb5691c79f2d1ed。 0x8788c300460b6d62ac393399 0xabf6c87a9cb5691c79f2d1ed 0x045f989d21d1 0x8788c300460b045f98。
 
-## 知识点 1：TFLite Micro 上板：int8 转换、解释器与 arena的RTOS 任务/中断/DMA 并发：接线适用条件（R08-SW-05-197）
+---
 
-检查 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发：R08-SW-05-197，区分手册值与台架值，绑定 ioctl(VIDIOC_QBUF) 返回。R08-SW-05-197 面向 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，检查 EAGAIN 边界，绑定 ioctl(VIDIOC_QBUF) 返回。
 
-- 记录号：R08-SW-05-197；对象：TFLite Micro 上板：int8 转换、解释器与 arena（SW-05 / 摄像头与图像采集）。
-- 关键约束：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责 从训练产物到板子上跑通、并且能证明它跑对了 这一段；R08 参照模块：1920×1080（2 MP），30 fps，USB UVC 1 路 480 Mbps，像素时钟 74.94 MHz，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光 无；USB 2.0 UVC 免驱；Qt + V4L2 时间戳。
+> 结论先行：面向 **TFLite Micro 上板：int8 转换、解释器与 arena** 的 **RTOS 任务/中断/DMA 并发**，在 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 上以 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无给出可复算的摄像头与图像采集边界与排错路径。
+
+ 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发；接线；TFLite Micro 上板：int8 转换、解释器与 arena；V4L2_BUF_CFG；CSI_CTRL；ioctl(VIDIOC_QBUF)；dvp_start；/dev/video0；DCMI_IRQHandler；EAGAIN；045f989d21d1；校验 8788c300460b6d62ac393399；指纹 abf6c87a9cb5691c79f2d1ed。0x8788c300460b6d62ac393399 0xabf6c87a9cb5691c79f2d1ed 0x045f989d21d1 0x8788c300460b045f98。
+
+## 知识点 1：TFLite Micro 上板：int8 转换、解释器与 arena的RTOS 任务/中断/DMA 并发：接线适用条件
+
+检查 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发：，区分手册值与台架值，绑定 ioctl(VIDIOC_QBUF) 返回。面向 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，检查 EAGAIN 边界，绑定 ioctl(VIDIOC_QBUF) 返回。
+
+- 记录号：；对象：TFLite Micro 上板：int8 转换、解释器与 arena（SW-05 / 摄像头与图像采集）。
+- 关键约束：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责从训练产物到板子上跑通、并且能证明它跑对了这一段；参照模块：1920×1080（2 MP），30 fps，USB UVC 1 路 480 Mbps，像素时钟 74.94 MHz，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光无；USB 2.0 UVC 免驱；Qt + V4L2 时间戳。
 - 目标模式：接线；主参考：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）。
-- 核心判据：/dev/video0 波形、V4L2_BUF_CFG 读回与 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm 同时成立（R08-SW-05-197）。
+- 核心判据：/dev/video0 波形、V4L2_BUF_CFG 读回与 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm 同时成立。
 
-- R08-SW-05-197 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | TFLite Micro 上板：int8 转换、解释器与 arena（SW-05）：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责 从训练产物到板子上跑通、并且能证明它跑对了 这一段；R08 参照模块：1920×1080（2 MP），30 fps，USB UVC 1 路 480 Mbps，像素时钟 74.94 MHz，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光 无；USB 2.0 UVC 免驱；Qt + V4L2 时间戳 |
-| F2 关键条件 | 1920×1080（2 MP），30 fps，USB UVC 480 Mbps，80% 有效带宽 48.0 MB/s；YUYV 原始率 124.4 MB/s 需 MJPEG/H.264 或 USB 3.0，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光 无，帧周期 33.33 ms，原始数据率 124.42 MB/s |
+| F1 对象与型号 | TFLite Micro 上板：int8 转换、解释器与 arena（SW-05）：这三种症状看起来都是"模型不对"，实际分别落在三个不同的层上—— 转换、内存、算子；本页只负责从训练产物到板子上跑通、并且能证明它跑对了这一段；参照模块：1920×1080（2 MP），30 fps，USB UVC 1 路 480 Mbps，像素时钟 74.94 MHz，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光无；USB 2.0 UVC 免驱；Qt + V4L2 时间戳 |
+| F2 关键条件 | 1920×1080（2 MP），30 fps，USB UVC 480 Mbps，80% 有效带宽 48.0 MB/s；YUYV 原始率 124.4 MB/s 需 MJPEG/H.264 或 USB 3.0，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光无，帧周期 33.33 ms，原始数据率 124.42 MB/s |
 | F3 寄存器/配置 | V4L2_BUF_CFG 与 CSI_CTRL；接口调用 ioctl(VIDIOC_QBUF) / dvp_start |
 | F4 引脚/通道 | /dev/video0；中断/事件 DCMI_IRQHandler |
 | F5 异常与边界 | EAGAIN；EINVAL |
 | F6 公式/判据 | 像素=1920×1080=2073600；帧周期=1000/30=33.33 ms；YUYV 2 B/px 原始率=124.4 MB/s；USB 2.0 480 Mbps 有效带宽 48.0 MB/s，故 1080p30 采用 MJPEG 压缩码流（约 8–12 MB/s） |
-| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 R08-SW-05-197 |
+| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 |
 | F8 资料与版本 | OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：TFLite Micro 上板：int8 转换、解释器与 arena的接线版本差异与兼容（R08-SW-05-197）
+## 知识点 2：TFLite Micro 上板：int8 转换、解释器与 arena的接线版本差异与兼容
 
-R08-SW-05-197 用同一组 1920×1080@30 fps/USB/74.94 MHz 用例回归 ioctl(VIDIOC_QBUF) 与 dvp_start。围绕 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，R08-SW-05-197，核对 V4L2_BUF_CFG 位域差异，复核 帧 33.33 ms、原始 124.42 MB/s、接口上限 48.0 MB/s。
+ 用同一组 1920×1080@30 fps/USB/74.94 MHz 用例回归 ioctl(VIDIOC_QBUF) 与 dvp_start。围绕 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，核对 V4L2_BUF_CFG 位域差异，复核帧 33.33 ms、原始 124.42 MB/s、接口上限 48.0 MB/s。
 
-- R08-SW-05-197 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-SW-05-197） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + ioctl(VIDIOC_QBUF) + /dev/video0 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 验证 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm |
+| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + ioctl(VIDIOC_QBUF) + /dev/video0 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪验证 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm |
 | 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | V4L2_BUF_CFG、DCMI_IRQHandler 与 dvp_start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-SW-05-197 所引 OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 回归 ioctl(VIDIOC_QBUF) 与 EAGAIN。
+- 所引 OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无回归 ioctl(VIDIOC_QBUF) 与 EAGAIN。
 
-- 兼容提醒（R08-SW-05-197）：核对 /dev/video0 复用、V4L2_BUF_CFG/CSI_CTRL 位域与 DCMI_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/video0 复用、V4L2_BUF_CFG/CSI_CTRL 位域与 DCMI_IRQHandler 语义，升级后按同一组用例重跑。
 
-## 知识点 3：异常定位：TFLite Micro 上板：int8 转换、解释器与 arena的EAGAIN（R08-SW-05-197）
+## 知识点 3：异常定位：TFLite Micro 上板：int8 转换、解释器与 arena的EAGAIN
 
-TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发 在 R08-SW-05-197 里，回溯 DCMI_IRQHandler 抢占，查 ioctl(VIDIOC_QBUF) 返回码。就 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-05-197，记录恢复时间，确认 3.3 V 稳定。
+TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发在里，回溯 DCMI_IRQHandler 抢占，查 ioctl(VIDIOC_QBUF) 返回码。就 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发而言，记录恢复时间，确认 3.3 V 稳定。
 
-- R08-SW-05-197 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-SW-05-197） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 不识别/无图像 | /dev/video0 供电/复位/MCLK 时序错、UVC 端点 0x81 读写失败 | 读回 V4L2_BUF_CFG，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
 | EAGAIN | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 DCMI_IRQHandler 与 ioctl(VIDIOC_QBUF) 返回值、抓 /dev/video0 波形 | 修正地址/上拉/设备树 |
 | EINVAL | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
-| 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
+| 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
 
-- R08-SW-05-197 的边界测试覆盖 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 与 EAGAIN / EINVAL，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无与 EAGAIN / EINVAL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-SW-05-197）：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 EAGAIN 与 EINVAL；修复前后写回复盘表。
+- 边界清单：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 EAGAIN 与 EINVAL；修复前后写回复盘表。
 
-## 知识点 4：代码路径：TFLite Micro 上板：int8 转换、解释器与 arena的RTOS 任务/中断/DMA 并发（R08-SW-05-197）
+## 知识点 4：代码路径：TFLite Micro 上板：int8 转换、解释器与 arena的RTOS 任务/中断/DMA 并发
 
-对 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，R08-SW-05-197，检查 3.3 V 与极性，输出 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm 比对。就 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-05-197，保留 GCC 13 日志，超时 100 ms。
+对 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，检查 3.3 V 与极性，输出 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm 比对。就 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发而言，保留 GCC 13 日志，超时 100 ms。
 
-- 可复现步骤（R08-SW-05-197）：
-1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录 R08-SW-05-197 的 SW-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录的 SW-05 基线与 2026-12-17 资料版本。
 2. 核对 /dev/video0 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 V4L2_BUF_CFG、CSI_CTRL，调用 ioctl(VIDIOC_QBUF) 并立即读回。
-4. 以 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 条件触发数据流/采集/推理测试，保存 /dev/video0 波形或日志与 dvp_start 输出，按 R08-SW-05-197 记录 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm。
-5. 注入 EAGAIN 对应异常，确认 DCMI_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R08-SW-05-197）。
+4. 以 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无条件触发数据流/采集/推理测试，保存 /dev/video0 波形或日志与 dvp_start 输出，按记录 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm。
+5. 注入 EAGAIN 对应异常，确认 DCMI_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-SW-05-197，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-SW-05-197 | TFLite Micro 上板：int8 转换、解释器与 arena | RTOS 任务/中断/DMA 并发 | 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 */
+/*  | TFLite Micro 上板：int8 转换、解释器与 arena | RTOS 任务/中断/DMA 并发 | 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 */
 /* 平台：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；工具链：GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；reg=V4L2_BUF_CFG reg2=CSI_CTRL pin=/dev/video0 irq=DCMI_IRQHandler */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 12442
-#define R08_TIMEOUT_MS 100
+#define VALUE 12442
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：ioctl(VIDIOC_QBUF) -> dvp_start；错误：EAGAIN / EINVAL */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* EAGAIN */
     }
-    printf("R08-SW-05-197 value=%u timeout=%u pin=/dev/video0\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=/dev/video0\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-SW-05-197 failed: EAGAIN / EINVAL\n");
+        fprintf(stderr, " failed: EAGAIN / EINVAL\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-SW-05-197，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-SW-05-197 台架/跟踪检查：TFLite Micro 上板：int8 转换、解释器与 arena / RTOS 任务/中断/DMA 并发
+#  台架/跟踪检查：TFLite Micro 上板：int8 转换、解释器与 arena / RTOS 任务/中断/DMA 并发
 # 期望：1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无；V4L2_BUF_CFG 读回与写入一致，/dev/video0 波形/电平正常
 # 若失败：先查 CSI_CTRL 状态位、EAGAIN 与 EINVAL，再记录 1920×1080（2 MP），30 fps，USB UVC 480 Mbps，80% 有效带宽 48.0 MB/s；YUYV 原始率 124.4 MB/s 需 MJPEG/H.264 或 USB 3.0，UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光 无，帧周期 33.33 ms，原始数据率 124.42 MB/s
-echo "case=R08-SW-05-197 batch=SW-05 topic=camera pin=/dev/video0 irq=DCMI_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
+echo "case= batch=SW-05 topic=camera pin=/dev/video0 irq=DCMI_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
 ```
 
 
-> 调试 R08-SW-05-197：TFLite Micro 上板：int8 转换、解释器与 arena 在 接线 模式出现 EINVAL；核对供电、时钟与 /dev/video0 电平，读回 V4L2_BUF_CFG/CSI_CTRL 发现 ioctl(VIDIOC_QBUF) 配置与预期不符，改为 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 后通过。
+> 调试：TFLite Micro 上板：int8 转换、解释器与 arena 在接线模式出现 EINVAL；核对供电、时钟与 /dev/video0 电平，读回 V4L2_BUF_CFG/CSI_CTRL 发现 ioctl(VIDIOC_QBUF) 配置与预期不符，改为 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无后通过。
 
-## 知识点 5：RTOS 任务/中断/DMA 并发最终检查：TFLite Micro 上板：int8 转换、解释器与 arena（R08-SW-05-197）
+## 知识点 5：RTOS 任务/中断/DMA 并发最终检查：TFLite Micro 上板：int8 转换、解释器与 arena
 
-R08-SW-05-197 处理 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发 时，写明 V4L2_BUF_CFG 敏感位，追加 72 h 压测。R08-SW-05-197 面向 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，记录 48 h 长稳，复测 1920×1080@30 fps/USB/74.94 MHz。
+ 处理 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发时，写明 V4L2_BUF_CFG 敏感位，追加 72 h 压测。面向 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，记录 48 h 长稳，复测 1920×1080@30 fps/USB/74.94 MHz。
 
-- R08-SW-05-197 交付前逐项勾选：
-- [ ] 确认 TFLite Micro 上板：int8 转换、解释器与 arena 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号 R08-SW-05-197 已归档。
-- [ ] 核对 R08-SW-05-197 的 /dev/video0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 TFLite Micro 上板：int8 转换、解释器与 arena 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 /dev/video0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 V4L2_BUF_CFG 与 CSI_CTRL，确认 ioctl(VIDIOC_QBUF) 调用成功且无 EAGAIN。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-05-197 的 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 与 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm。
-- [ ] 完成 接线 边界测试：3.3 V 拉偏、满载/断电与异常注入、EINVAL 注入。
-- [ ] 保存 R08-SW-05-197 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无与 1920×1080@30 fps、帧 33.33 ms、原始 124.42 MB/s、上限 48.0 MB/s、焦距 3.7 mm。
+- [ ] 完成接线边界测试：3.3 V 拉偏、满载/断电与异常注入、EINVAL 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-SW-05-197 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-SW-05-197）：OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 TFLite Micro 上板：int8 转换、解释器与 arena 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 TFLite Micro 上板：int8 转换、解释器与 arena 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：测量记录：RTOS 任务/中断/DMA 并发在TFLite Micro 上板：int8 转换、解释器与 arena上的表现（R08-SW-05-197）
+## 知识点 6：测量记录：RTOS 任务/中断/DMA 并发在TFLite Micro 上板：int8 转换、解释器与 arena上的表现
 
-就 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-05-197，做 30 min 稳定性，对照 2026-12-17 版本。R08-SW-05-197 针对 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，记录 25±2°C 环境，记录 GCC 13 设置。
+就 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发而言，做 30 min 稳定性，对照 2026-12-17 版本。针对 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，记录 25±2°C 环境，记录 GCC 13 设置。
 
-- R08-SW-05-197 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+- 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
 
-| 测量项（R08-SW-05-197） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 枚举/ID | UVC 端点 0x81，USB 1 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 抓 /dev/video0 与 DCMI_IRQHandler |
+| 枚举/ID | UVC 端点 0x81，USB 1 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪抓 /dev/video0 与 DCMI_IRQHandler |
 | 帧率/帧时间 | 1920×1080@30 fps | 帧周期 33.33 ms，原始 124.42 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
 | 曝光/白平衡 | 焦距 3.7 mm，IR-CUT 无 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
-| 图像/延迟 | 2 MP，补光 无 | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
+| 图像/延迟 | 2 MP，补光无 | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
 | 边界/异常 | EAGAIN | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
 
-- R08-SW-05-197 的数值口径为 calculated，在 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 复核；超差时按故障树核对 /dev/video0 与 CSI_CTRL。
+- 的数值口径为 calculated，在 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪复核；超差时按故障树核对 /dev/video0 与 CSI_CTRL。
 
-## 知识点 7：TFLite Micro 上板：int8 转换、解释器与 arena原理与RTOS 任务/中断/DMA 并发机制（R08-SW-05-197）
+## 知识点 7：TFLite Micro 上板：int8 转换、解释器与 arena原理与RTOS 任务/中断/DMA 并发机制
 
-按 R08-SW-05-197 的复核，TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，检查时钟分频，对应 本页只负责 从训练产物到板子上跑通、并且能证明它跑对了 这一段 条款。围绕 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，R08-SW-05-197，检查共享资源竞争，受 1920×1080@30 fps/USB/74.94 MHz 限制。
+按的复核，TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，检查时钟分频，对应本页只负责从训练产物到板子上跑通、并且能证明它跑对了这一段条款。围绕 TFLite Micro 上板：int8 转换、解释器与 arena 的 RTOS 任务/中断/DMA 并发，检查共享资源竞争，受 1920×1080@30 fps/USB/74.94 MHz 限制。
 
-- 平台事实（R08-SW-05-197）：V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。
-- 补充事实（R08-SW-05-197）：DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。
-- 对象与接口（R08-SW-05-197）：TFLite Micro 上板：int8 转换、解释器与 arena 须同时核对 /dev/video0、V4L2_BUF_CFG 与 CSI_CTRL 的读回条件。
-- 公式展开（R08-SW-05-197）：像素=1920×1080=2073600；帧周期=1000/30=33.33 ms；YUYV 2 B/px 原始率=124.4 MB/s；USB 2.0 480 Mbps 有效带宽 48.0 MB/s，故 1080p30 采用 MJPEG 压缩码流（约 8–12 MB/s）。
+- 平台事实：V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。
+- 补充事实：DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。
+- 对象与接口：TFLite Micro 上板：int8 转换、解释器与 arena 须同时核对 /dev/video0、V4L2_BUF_CFG 与 CSI_CTRL 的读回条件。
+- 公式展开：像素=1920×1080=2073600；帧周期=1000/30=33.33 ms；YUYV 2 B/px 原始率=124.4 MB/s；USB 2.0 480 Mbps 有效带宽 48.0 MB/s，故 1080p30 采用 MJPEG 压缩码流（约 8–12 MB/s）。
 
-- R08-SW-05-197 的公式口径按 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光 无 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 1920×1080、30 fps、USB 1-lane/480 Mbps、PCLK 74.94 MHz、UVC 端点 0x81、焦距 3.7 mm、IR-CUT 无、补光无记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-SW-05-197 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+- 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-SW-05-197） | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 摄像头与图像采集 |
+| 平台参数速查 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 摄像头与图像采集 |
 | --- | --- |
 | 寄存器/配置 | CSI_CTRL、DVP_SR、DMA_NDTR、V4L2_BUF_CFG |
 | 接口调用 | ioctl(VIDIOC_QBUF)、ioctl(VIDIOC_DQBUF)、select、dvp_start |
 | 引脚/通道 | /dev/video0、CAM_VSYNC、CAM_PCLK |
 | 中断/事件 | DCMI_IRQHandler、DMA_IRQHandler、TIM2_IRQHandler |
 | 错误/边界 | EAGAIN、EINVAL、EIO |
-| 平台事实 | V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。；DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。 |
-| 关键数值 | 分辨率与帧率 1920×1080（2 MP），30 fps，帧周期 33.33 ms；接口与带宽 USB 1-lane/480 Mbps，PCLK 74.94 MHz，原始 124.42 MB/s；控制与光学 UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光 无；帧缓冲预算 单帧原始约 4.15 MB（按 30 fps） |
+| 平台事实 | V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。；DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。|
+| 关键数值 | 分辨率与帧率 1920×1080（2 MP），30 fps，帧周期 33.33 ms；接口与带宽 USB 1-lane/480 Mbps，PCLK 74.94 MHz，原始 124.42 MB/s；控制与光学 UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光无；帧缓冲预算单帧原始约 4.15 MB（按 30 fps） |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 120 mA；具体资源以 TFLite Micro 上板：int8 转换、解释器与 arena 数据手册为准 |
 
-- R08-SW-05-197 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+- 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
 
-| 基线项（R08-SW-05-197） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与帧率 | 1920×1080（2 MP），30 fps，帧周期 33.33 ms |
 | 接口与带宽 | USB 1-lane/480 Mbps，PCLK 74.94 MHz，原始 124.42 MB/s |
-| 控制与光学 | UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光 无 |
+| 控制与光学 | UVC 端点 0x81，焦距 3.7 mm，IR-CUT 无，补光无 |
 | 帧缓冲预算 | 单帧原始约 4.15 MB（按 30 fps） |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 120 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±2% |
 
-## 交叉链接（R08-SW-05-197）
+## 交叉链接
 
-> 以下链接把 R08-SW-05-197 中的 TFLite Micro 上板：int8 转换、解释器与 arena 与 RTOS 任务/中断/DMA 并发 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 TFLite Micro 上板：int8 转换、解释器与 arena 与 RTOS 任务/中断/DMA 并发放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [PAM8302 2.5 W D 类功放模块：跨平台接口选型与替代（故障）](/docs/hardware/r08-hw03-audio-hardware/143-audio-03-20-hw-cross-platform-selection)（硬件开发 · HW-03）
-- [深化：l0 起步阶段：错误排查与调试训练（复盘）：接口接线与电平检查实验（移植）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-162)（课程路线 · CR-01）
+- [l0 起步阶段：错误排查与调试训练（复盘）：接口接线与电平检查实验（移植）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-162)（课程路线 · CR-01）
 - [GD32H759 + RGB 屏与 JPEG 解码：跨系列能力差异对照（量化）](/docs/chips/r08-ch06-riscv-domestic/028-display-03-13-chip-cross-series-diff)（芯片专栏 · CH-06）
+
+---
+
+**返回目录**：[目录](./index.mdx) ｜ **下一篇**：[02-cmsis-nn](./02-cmsis-nn.mdx)

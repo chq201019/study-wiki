@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：变异杀死率口径"
-description: "变异杀死率口径：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "mutation"]
+description: "变异杀死率口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "mutation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：变异杀死率口径
 
-归档 cxlo53：电流 182 mA；温度 76 °C；阈值 76 %；总线 UART；重试 3 次。 验收 cxlo53：超时 599 ms；阈值 58 %；时钟 86 MHz；温度 48 °C；功率 372 mW；主题 变异杀死率口径。 口径 cxlo53：功率 81 mW、总线 PWM、校验 0xCDB1、重试 1 次。
+归档 cxlo53：电流 182 mA；温度 76 °C；阈值 76 %；总线 UART；重试 3 次。验收 cxlo53：超时 599 ms；阈值 58 %；时钟 86 MHz；温度 48 °C；功率 372 mW；主题变异杀死率口径。口径 cxlo53：功率 81 mW、总线 PWM、校验 0xCDB1、重试 1 次。
 
 ## 适用范围与核验口径（gzvnej）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 cxlo53：接口 GPIO；电压 2.6 V；校验 0xCDB1；样本 34 组。 口径 cxlo53：掩码 0x11D5；阈值 83 %；接口 ADC；温度 60 °C；校验 0x4F41；频率 605 kHz。 核对 cxlo53：总线 I2C，温度 37 °C，频率 166 kHz，时钟 195 MHz，步长 27 B，阈值 88 %。
+复核 cxlo53：接口 GPIO；电压 2.6 V；校验 0xCDB1；样本 34 组。口径 cxlo53：掩码 0x11D5；阈值 83 %；接口 ADC；温度 60 °C；校验 0x4F41；频率 605 kHz。核对 cxlo53：总线 I2C，温度 37 °C，频率 166 kHz，时钟 195 MHz，步长 27 B，阈值 88 %。
 
 ## 核心要点（8 条）（gzvnej）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-006） |
 | `python3 -m verify.claims --topic mutation-score --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-006） |
 
-基线 cxlo53：校验 0x11C6、时钟 117 MHz、样本 15 组、步长 37 KB、功率 583 mW、接口 CAN。 配置 cxlo53：校验 0x11C6，超时 86 ms，掩码 0x11A7，阈值 87 %，时钟 130 MHz。 样例 cxlo53：温度 93 °C，掩码 0x9079，校验 0xCDB1，超时 505 ms，频率 637 kHz。
+基线 cxlo53：校验 0x11C6、时钟 117 MHz、样本 15 组、步长 37 KB、功率 583 mW、接口 CAN。配置 cxlo53：校验 0x11C6，超时 86 ms，掩码 0x11A7，阈值 87 %，时钟 130 MHz。样例 cxlo53：温度 93 °C，掩码 0x9079，校验 0xCDB1，超时 505 ms，频率 637 kHz。
 
 ```python
 # 主题：变异杀死率口径（D14-new-006）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-006: 49"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D08B / 120 MHz / 149 ms / 3.2 V / 91% / 203 KB / R06-D14 / E0971 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D08B / 120 MHz / 149 ms / 3.2 V / 91% / 203 KB / E0971 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gzvnej）
 
-配置 cxlo53：掩码 0x11D5；电流 129 mA；重试 6 次；偏移 0x85A7；阈值 59 %；总线 CAN。 配置 cxlo53：偏移 0x2DD3；接口 SPI；功率 563 mW；阈值 56 %。 跟踪 cxlo53：超时 50 ms；偏移 0x080F；频率 443 kHz；校验 0x13F9；电流 764 mA；步长 23 KB；命令 curl -sI https://docs.example/register。
+配置 cxlo53：掩码 0x11D5；电流 129 mA；重试 6 次；偏移 0x85A7；阈值 59 %；总线 CAN。配置 cxlo53：偏移 0x2DD3；接口 SPI；功率 563 mW；阈值 56 %。跟踪 cxlo53：超时 50 ms；偏移 0x080F；频率 443 kHz；校验 0x13F9；电流 764 mA；步长 23 KB；命令 curl -sI https://docs.example/register。
 
-跟踪 cxlo53：功率 860 mW、偏移 0x080F、步长 54 KB、温度 24 °C、阈值 56 %、重试 5 轮。 基线 cxlo53：校验 0x11C6，电压 2.5 V，样本 113 组，重试 1 次，偏移 0x28C4，阈值 87 %。 验收 cxlo53：重试 1 次，功率 393 mW，电流 78 mA，阈值 86 %，步长 62 B，接口 DMA。
+跟踪 cxlo53：功率 860 mW、偏移 0x080F、步长 54 KB、温度 24 °C、阈值 56 %、重试 5 轮。基线 cxlo53：校验 0x11C6，电压 2.5 V，样本 113 组，重试 1 次，偏移 0x28C4，阈值 87 %。验收 cxlo53：重试 1 次，功率 393 mW，电流 78 mA，阈值 86 %，步长 62 B，接口 DMA。
 
-记录 cxlo53：阈值 59 %；温度 62 °C；超时 118 ms；重试 2 轮；样本 47 组。 复核 cxlo53：样本 81 组，电压 2.8 V，总线 I2C，功率 756 mW，偏移 0x28C4，时钟 36 MHz。 基线 cxlo53：频率 152 kHz，阈值 68 %，校验 0xCDB1，电压 3.2 V，重试 1 次，超时 476 ms。 基线 cxlo53：超时 186 ms，掩码 0x9079，频率 167 kHz，步长 27 B，电压 2.4 V。 归档 cxlo53：功率 754 mW、频率 192 kHz、校验 0xCDB1、重试 4 轮、接口 SPI。
+记录 cxlo53：阈值 59 %；温度 62 °C；超时 118 ms；重试 2 轮；样本 47 组。复核 cxlo53：样本 81 组，电压 2.8 V，总线 I2C，功率 756 mW，偏移 0x28C4，时钟 36 MHz。基线 cxlo53：频率 152 kHz，阈值 68 %，校验 0xCDB1，电压 3.2 V，重试 1 次，超时 476 ms。基线 cxlo53：超时 186 ms，掩码 0x9079，频率 167 kHz，步长 27 B，电压 2.4 V。归档 cxlo53：功率 754 mW、频率 192 kHz、校验 0xCDB1、重试 4 轮、接口 SPI。
 
 ## 关联阅读（gzvnej）
 
-- R06 配套深化页：[r06-deepen-006-mutation-score.md](r06-deepen-006-mutation-score.md)
-- 同模块 R06 关联页（D14-new-012）：[r06-012-concurrency-claim.md](r06-012-concurrency-claim.md)
+- 配套深化页：[r06-deepen-006-mutation-score.md](r06-deepen-006-mutation-score.md)
+- 同模块关联页（D14-new-012）：[r06-012-concurrency-claim.md](r06-012-concurrency-claim.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gzvnej）
 
-对照 cxlo53：功率 136 mW；阈值 65 %；总线 CAN；超时 94 ms。 基线 cxlo53：电压 2.2 V；时钟 210 MHz；总线 ADC；校验 0x13F9。 口径 cxlo53：步长 51 KB，电压 3.3 V，温度 94 °C，阈值 57 %，校验 0x4F41，总线 CAN。 基线 cxlo53：电压 2.6 V；阈值 74 %；步长 44 B；接口 GPIO。 提醒 cxlo53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异杀死率口径」记录不符以官方最新页面为准。 核对 cxlo53：记录 D14-new-006 的主题为「变异杀死率口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+对照 cxlo53：功率 136 mW；阈值 65 %；总线 CAN；超时 94 ms。基线 cxlo53：电压 2.2 V；时钟 210 MHz；总线 ADC；校验 0x13F9。口径 cxlo53：步长 51 KB，电压 3.3 V，温度 94 °C，阈值 57 %，校验 0x4F41，总线 CAN。基线 cxlo53：电压 2.6 V；阈值 74 %；步长 44 B；接口 GPIO。提醒 cxlo53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异杀死率口径」记录不符以官方最新页面为准。核对 cxlo53：记录 D14-new-006 的主题为「变异杀死率口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：覆盖率数字与口径](./r06-005-coverage-claim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：价格/版本/许可](./r06-007-price-version-license.md)

@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离）"
-description: "临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "fixture-teardown"]
+description: "临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "fixture-teardown"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离）
 
-样例 cgxf79：阈值 90 %、总线 DMA、掩码 0x7C28、重试 8 轮、超时 93 ms、频率 56 kHz。 记录 cgxf79：掩码 0xF2B5；频率 228 kHz；温度 30 °C；功率 343 mW；主题 临时目录 fixture 清理与残留检查夹具治理 / 文件系统隔离。 核对 cgxf79：校验 0x48EE、时钟 144 MHz、阈值 69 %、步长 36 KB、温度 24 °C、接口 I2C。
+样例 cgxf79：阈值 90 %、总线 DMA、掩码 0x7C28、重试 8 轮、超时 93 ms、频率 56 kHz。记录 cgxf79：掩码 0xF2B5；频率 228 kHz；温度 30 °C；功率 343 mW；主题临时目录 fixture 清理与残留检查夹具治理 / 文件系统隔离。核对 cgxf79：校验 0x48EE、时钟 144 MHz、阈值 69 %、步长 36 KB、温度 24 °C、接口 I2C。
 
 ## 适用范围与核验口径（uuygdc）
 
@@ -40,12 +39,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 cgxf79：电压 3.5 V、接口 GPIO、校验 0xC867、电流 498 mA、步长 18 KB、超时 302 ms。 核对 cgxf79：电流 141 mA；频率 541 kHz；电压 2.9 V；掩码 0xF148。 样例 cgxf79：频率 464 kHz、温度 19 °C、电压 2.5 V、功率 350 mW。
+示例 cgxf79：电压 3.5 V、接口 GPIO、校验 0xC867、电流 498 mA、步长 18 KB、超时 302 ms。核对 cgxf79：电流 141 mA；频率 541 kHz；电压 2.9 V；掩码 0xF148。样例 cgxf79：频率 464 kHz、温度 19 °C、电压 2.5 V、功率 350 mW。
 
 ## 核心要点（8 条）（uuygdc）
 
 1. 【fixture-teardown】进入目录 /tmp/opencode/ai_r06_cases/fixture-teardown，修复前运行 `python3 test_impl.py`：4/8 通过，rc=1，尾行 `PASS 4/8`（CAN / 29 ms / 核验日期：2026-12-17）（D17-new-009）
-2. 缺陷与修复：首版 cleanup 只删数据文件却残留 .lock 与子目录，下一用例读到脏状态。 修复做法：用 shutil.rmtree 清理整个临时根并把父目录存在性纳入 teardown 断言。（I2C / 36 ms / 核验日期：2026-12-17）（D17-new-009）
+2. 缺陷与修复：首版 cleanup 只删数据文件却残留 .lock 与子目录，下一用例读到脏状态。修复做法：用 shutil.rmtree 清理整个临时根并把父目录存在性纳入 teardown 断言。（I2C / 36 ms / 核验日期：2026-12-17）（D17-new-009）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（PWM / 43 ms / 核验日期：2026-12-17）（D17-new-009）
 4. diff 统计：+4/-4 行，hunks=1，源码 10 行、测试 28 行（I2C / 50 ms / 核验日期：2026-12-17）（D17-new-009）
 5. 耗时（本机墙钟）：修复前 63.26 ms、修复后 61.30 ms，合计 124.57 ms，复跑结果与记录一致（UART / 57 ms / 核验日期：2026-12-17）（D17-new-009）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-009） |
 | `cd /tmp/opencode/ai_r06_cases/fixture-teardown && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-009） |
 
-口径 cgxf79：电流 752 mA、时钟 217 MHz、阈值 80 %、重试 7 轮、超时 424 ms、接口 UART。 记录 cgxf79：校验 0x48EE；功率 846 mW；频率 201 kHz；接口 DMA；温度 26 °C；电压 1.9 V。 口径 cgxf79：电流 847 mA，电压 3.5 V，超时 356 ms，温度 92 °C，时钟 215 MHz。
+口径 cgxf79：电流 752 mA、时钟 217 MHz、阈值 80 %、重试 7 轮、超时 424 ms、接口 UART。记录 cgxf79：校验 0x48EE；功率 846 mW；频率 201 kHz；接口 DMA；温度 26 °C；电压 1.9 V。口径 cgxf79：电流 847 mA，电压 3.5 V，超时 356 ms，温度 92 °C，时钟 215 MHz。
 
 ```bash
 #!/usr/bin/env bash
@@ -182,32 +181,36 @@ def t_no_sibling_touch():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030BB / 40 MHz / 197 ms / 3.4 V / 74% / 251 KB / R06-D17 / E0814 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030BB / 40 MHz / 197 ms / 3.4 V / 74% / 251 KB / E0814 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uuygdc）
 
-基线 cgxf79：重试 1 次，校验 0x42A2，总线 PWM，功率 323 mW，频率 21 kHz，掩码 0xA542。 跟踪 cgxf79：频率 575 kHz；步长 47 B；重试 2 次；电流 619 mA；阈值 67 %；总线 DMA。 口径 cgxf79：样本 90 条，总线 CAN，掩码 0x7C28，温度 27 °C；命令 python3 test_impl.py。
+基线 cgxf79：重试 1 次，校验 0x42A2，总线 PWM，功率 323 mW，频率 21 kHz，掩码 0xA542。跟踪 cgxf79：频率 575 kHz；步长 47 B；重试 2 次；电流 619 mA；阈值 67 %；总线 DMA。口径 cgxf79：样本 90 条，总线 CAN，掩码 0x7C28，温度 27 °C；命令 python3 test_impl.py。
 
-基线 cgxf79：样本 39 组，步长 51 B，频率 617 kHz，偏移 0xDB4E，接口 CAN，时钟 239 MHz。 复核 cgxf79：掩码 0xF2B5；偏移 0x2EC9；步长 43 B；重试 6 轮；温度 47 °C；电流 572 mA。 基线 cgxf79：偏移 0xA271；步长 11 B；时钟 178 MHz；重试 3 轮。
+基线 cgxf79：样本 39 组，步长 51 B，频率 617 kHz，偏移 0xDB4E，接口 CAN，时钟 239 MHz。复核 cgxf79：掩码 0xF2B5；偏移 0x2EC9；步长 43 B；重试 6 轮；温度 47 °C；电流 572 mA。基线 cgxf79：偏移 0xA271；步长 11 B；时钟 178 MHz；重试 3 轮。
 
-示例 cgxf79：阈值 91 %、电流 465 mA、偏移 0xDD4D、频率 698 kHz。 对照 cgxf79：电流 242 mA；频率 380 kHz；功率 56 mW；电压 3.1 V；阈值 69 %。 验收 cgxf79：偏移 0xA271，时钟 37 MHz，电流 527 mA，重试 6 次，阈值 69 %。 验收 cgxf79：掩码 0xF2B5、超时 190 ms、偏移 0xDD4D、接口 SPI、频率 332 kHz、电流 342 mA。 复核 cgxf79：接口 I2C；重试 6 次；功率 127 mW；校验 0xACC4。
+示例 cgxf79：阈值 91 %、电流 465 mA、偏移 0xDD4D、频率 698 kHz。对照 cgxf79：电流 242 mA；频率 380 kHz；功率 56 mW；电压 3.1 V；阈值 69 %。验收 cgxf79：偏移 0xA271，时钟 37 MHz，电流 527 mA，重试 6 次，阈值 69 %。验收 cgxf79：掩码 0xF2B5、超时 190 ms、偏移 0xDD4D、接口 SPI、频率 332 kHz、电流 342 mA。复核 cgxf79：接口 I2C；重试 6 次；功率 127 mW；校验 0xACC4。
 
 ## 关联阅读（uuygdc）
 
-- R06 配套深化页：[r06-deepen-009-d17-mutation-operators.md](r06-deepen-009-d17-mutation-operators.md)
-- R06 配套深化页：[r06-deepen-009-d17-mutation-operators.md](r06-deepen-009-d17-mutation-operators.md)
-- 同模块 R06 关联页（D17-new-003）：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
+- 配套深化页：[r06-deepen-009-d17-mutation-operators.md](r06-deepen-009-d17-mutation-operators.md)
+- 配套深化页：[r06-deepen-009-d17-mutation-operators.md](r06-deepen-009-d17-mutation-operators.md)
+- 同模块关联页（D17-new-003）：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mbs92：样本 40 条，阈值 66%，超时 266 ms，校验 0x0E96，PWM 总线 228 MHz，主题 临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。 记录 mbs92：样本 57 条，阈值 90%，超时 92 ms，校验 0x0811，GPIO 总线 62 MHz，主题 临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。 记录 mbs92：样本 71 条，阈值 90%，超时 435 ms，校验 0x0DCA，ADC 总线 74 MHz，主题 临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。 记录 mbs92：样本 94 条，阈值 89%，超时 109 ms，校验 0x0902，CAN 总线 231 MHz，主题 临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。 记录 mbs92：样本 60 条，阈值 88%，超时 229 ms，校验 0x01ED，DMA 总线 164 MHz，主题 临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。 记录 mbs92：样本 76 条，阈值 78%，超时 459 ms，校验 0x0CD0，I2C 总线 95 MHz，主题 临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。
+记录 mbs92：样本 40 条，阈值 66%，超时 266 ms，校验 0x0E96，PWM 总线 228 MHz，主题临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。记录 mbs92：样本 57 条，阈值 90%，超时 92 ms，校验 0x0811，GPIO 总线 62 MHz，主题临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。记录 mbs92：样本 71 条，阈值 90%，超时 435 ms，校验 0x0DCA，ADC 总线 74 MHz，主题临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。记录 mbs92：样本 94 条，阈值 89%，超时 109 ms，校验 0x0902，CAN 总线 231 MHz，主题临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。记录 mbs92：样本 60 条，阈值 88%，超时 229 ms，校验 0x01ED，DMA 总线 164 MHz，主题临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。记录 mbs92：样本 76 条，阈值 78%，超时 459 ms，校验 0x0CD0，I2C 总线 95 MHz，主题临时目录 fixture 清理与残留检查（夹具治理 / 文件系统隔离），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uuygdc）
 
-核对 cgxf79：时钟 113 MHz，总线 UART，电压 3.1 V，接口 I2C，步长 13 B，超时 360 ms。 对照 cgxf79：偏移 0xA271，步长 54 B，样本 91 条，时钟 38 MHz，阈值 75 %。 示例 cgxf79：掩码 0xF2B5，步长 58 B，总线 SPI，重试 8 轮。 复核 cgxf79：阈值 76 %；温度 88 °C；时钟 113 MHz；接口 DMA。 提醒 cgxf79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「临时目录 fixture 清理与残留检查夹具治理 / 文件系统隔离」记录不符以官方最新页面为准。 核对 cgxf79：记录 D17-new-009 的主题为「临时目录 fixture 清理与残留检查夹具治理 / 文件系统隔离」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+核对 cgxf79：时钟 113 MHz，总线 UART，电压 3.1 V，接口 I2C，步长 13 B，超时 360 ms。对照 cgxf79：偏移 0xA271，步长 54 B，样本 91 条，时钟 38 MHz，阈值 75 %。示例 cgxf79：掩码 0xF2B5，步长 58 B，总线 SPI，重试 8 轮。复核 cgxf79：阈值 76 %；温度 88 °C；时钟 113 MHz；接口 DMA。提醒 cgxf79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「临时目录 fixture 清理与残留检查夹具治理 / 文件系统隔离」记录不符以官方最新页面为准。核对 cgxf79：记录 D17-new-009 的主题为「临时目录 fixture 清理与残留检查夹具治理 / 文件系统隔离」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：HAL GPIO mock 调用序列验证（测试替身 / HAL mock）](./r06-008-d17-mock-hal-gpio.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：传感器测试数据工厂的确定性与唯一性（测试数据 / 工厂函数）](./r06-010-d17-test-data-factory.md)

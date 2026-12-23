@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：变异杀死率门槛函数与零样本保护（变异测试 / 度量口径）"
-description: "变异杀死率门槛函数与零样本保护（变异测试 / 度量口径）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "mutation-gate"]
+description: "变异杀死率门槛函数与零样本保护（变异测试 / 度量口径）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "mutation-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：变异杀死率门槛函数与零样本保护（变异测试 / 度量口径）
 
-核对 ixoa04：超时 255 ms，校验 0xB384，掩码 0x2723，温度 56 °C。 配置 ixoa04：超时 257 ms；电压 3.0 V；时钟 71 MHz；重试 7 轮；步长 8 KB；主题 变异杀死率门槛函数与零样本保护变异测试 / 度量口径。 核对 ixoa04：偏移 0x4550，电流 26 mA，频率 228 kHz，总线 DMA。
+核对 ixoa04：超时 255 ms，校验 0xB384，掩码 0x2723，温度 56 °C。配置 ixoa04：超时 257 ms；电压 3.0 V；时钟 71 MHz；重试 7 轮；步长 8 KB；主题变异杀死率门槛函数与零样本保护变异测试 / 度量口径。核对 ixoa04：偏移 0x4550，电流 26 mA，频率 228 kHz，总线 DMA。
 
 ## 适用范围与核验口径（zxsynh）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ixoa04：时钟 86 MHz，温度 31 °C，掩码 0x2723，样本 41 条。 口径 ixoa04：温度 37 °C，频率 773 kHz，重试 1 轮，掩码 0xA53B。 配置 ixoa04：样本 29 份，接口 SPI，功率 357 mW，时钟 106 MHz，超时 521 ms，偏移 0x9A2C。
+配置 ixoa04：时钟 86 MHz，温度 31 °C，掩码 0x2723，样本 41 条。口径 ixoa04：温度 37 °C，频率 773 kHz，重试 1 轮，掩码 0xA53B。配置 ixoa04：样本 29 份，接口 SPI，功率 357 mW，时钟 106 MHz，超时 521 ms，偏移 0x9A2C。
 
 ## 核心要点（8 条）（zxsynh）
 
 1. 【mutation-gate】进入目录 /tmp/opencode/ai_r06_cases/mutation-gate，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（ADC / 54 ms / 核验日期：2026-12-17）（D17-new-005）
-2. 缺陷与修复：首版返回百分数 75 而非比值 0.75，且 total=0 时 ZeroDivisionError 未被合同化。 修复做法：统一返回 0..1 浮点比值，total＜=0 抛 ValueError，killed 越界抛 ValueError。（CAN / 61 ms / 核验日期：2026-12-17）（D17-new-005）
+2. 缺陷与修复：首版返回百分数 75 而非比值 0.75，且 total=0 时 ZeroDivisionError 未被合同化。修复做法：统一返回 0..1 浮点比值，total＜=0 抛 ValueError，killed 越界抛 ValueError。（CAN / 61 ms / 核验日期：2026-12-17）（D17-new-005）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（I2C / 68 ms / 核验日期：2026-12-17）（D17-new-005）
 4. diff 统计：+5/-1 行，hunks=1，源码 6 行、测试 24 行（SPI / 75 ms / 核验日期：2026-12-17）（D17-new-005）
 5. 耗时（本机墙钟）：修复前 46.13 ms、修复后 48.78 ms，合计 94.91 ms，复跑结果与记录一致（SPI / 82 ms / 核验日期：2026-12-17）（D17-new-005）
 6. 费用口径：输入估算 209 token、输出估算 105 token，按示例单价折算 USD 0.000188；估算非实际账单（SPI / 89 ms / 核验日期：2026-12-17）（D17-new-005）
-7. 环境：mutation-gate · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · ；记录 seed=105，测试元数据 ｛"target": "mutation_score(killed, total)", "threshold": "0.60", "sample": "9/12=0.75"｝（SPI / 96 ms / 核验日期：2026-12-17）（D17-new-005）
+7. 环境：mutation-gate · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ·；记录 seed=105，测试元数据 ｛"target": "mutation_score(killed, total)", "threshold": "0.60", "sample": "9/12=0.75"｝（SPI / 96 ms / 核验日期：2026-12-17）（D17-new-005）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（SPI / 103 ms / 核验日期：2026-12-17）（D17-new-005）
 
 ## 实战命令与代码（zxsynh）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-005） |
 | `cd /tmp/opencode/ai_r06_cases/mutation-gate && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-005） |
 
-核对 ixoa04：频率 270 kHz；偏移 0xA9B7；重试 5 轮；电流 699 mA；阈值 69 %。 示例 ixoa04：偏移 0x4550、掩码 0x3251、阈值 70 %、电压 1.9 V。 示例 ixoa04：功率 183 mW；电压 2.0 V；阈值 74 %；掩码 0xA53B；接口 UART。
+核对 ixoa04：频率 270 kHz；偏移 0xA9B7；重试 5 轮；电流 699 mA；阈值 69 %。示例 ixoa04：偏移 0x4550、掩码 0x3251、阈值 70 %、电压 1.9 V。示例 ixoa04：功率 183 mW；电压 2.0 V；阈值 74 %；掩码 0xA53B；接口 UART。
 
 ```bash
 #!/usr/bin/env bash
@@ -174,32 +173,36 @@ def t_fraction(): assert abs(impl.mutation_score(1, 3) - 1/3.0) < 1e-9
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010EF / 24 MHz / 249 ms / 3.2 V / 79% / 303 KB / R06-D17 / E0924 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010EF / 24 MHz / 249 ms / 3.2 V / 79% / 303 KB / E0924 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zxsynh）
 
-跟踪 ixoa04：电流 655 mA；总线 GPIO；步长 56 KB；掩码 0xA53B。 示例 ixoa04：功率 879 mW；总线 PWM；样本 13 条；时钟 183 MHz；电流 603 mA。 归档 ixoa04：电压 3.3 V，重试 5 轮，超时 163 ms，接口 GPIO，掩码 0x4CED，频率 362 kHz；命令 python3 test_impl.py。
+跟踪 ixoa04：电流 655 mA；总线 GPIO；步长 56 KB；掩码 0xA53B。示例 ixoa04：功率 879 mW；总线 PWM；样本 13 条；时钟 183 MHz；电流 603 mA。归档 ixoa04：电压 3.3 V，重试 5 轮，超时 163 ms，接口 GPIO，掩码 0x4CED，频率 362 kHz；命令 python3 test_impl.py。
 
-样例 ixoa04：超时 518 ms；电压 3.0 V；时钟 192 MHz；阈值 95 %；温度 59 °C；偏移 0x9A2C。 口径 ixoa04：接口 PWM，温度 69 °C，总线 I2C，掩码 0xA53B，电流 142 mA，重试 2 轮。 样例 ixoa04：校验 0xFA61；功率 710 mW；时钟 155 MHz；超时 301 ms；掩码 0x4CED。
+样例 ixoa04：超时 518 ms；电压 3.0 V；时钟 192 MHz；阈值 95 %；温度 59 °C；偏移 0x9A2C。口径 ixoa04：接口 PWM，温度 69 °C，总线 I2C，掩码 0xA53B，电流 142 mA，重试 2 轮。样例 ixoa04：校验 0xFA61；功率 710 mW；时钟 155 MHz；超时 301 ms；掩码 0x4CED。
 
-验收 ixoa04：时钟 206 MHz；功率 561 mW；电流 821 mA；超时 252 ms；步长 44 B；重试 6 次。 口径 ixoa04：电压 3.3 V；偏移 0xA9B7；步长 20 KB；电流 692 mA；样本 36 组；重试 4 次。 样例 ixoa04：掩码 0x1578；频率 127 kHz；超时 260 ms；时钟 185 MHz；温度 29 °C；功率 405 mW。 对照 ixoa04：样本 41 份；校验 0xB384；时钟 57 MHz；阈值 70 %；步长 33 B。 核对 ixoa04：校验 0xFA61，电压 3.6 V，重试 3 轮，接口 CAN，功率 257 mW。
+验收 ixoa04：时钟 206 MHz；功率 561 mW；电流 821 mA；超时 252 ms；步长 44 B；重试 6 次。口径 ixoa04：电压 3.3 V；偏移 0xA9B7；步长 20 KB；电流 692 mA；样本 36 组；重试 4 次。样例 ixoa04：掩码 0x1578；频率 127 kHz；超时 260 ms；时钟 185 MHz；温度 29 °C；功率 405 mW。对照 ixoa04：样本 41 份；校验 0xB384；时钟 57 MHz；阈值 70 %；步长 33 B。核对 ixoa04：校验 0xFA61，电压 3.6 V，重试 3 轮，接口 CAN，功率 257 mW。
 
 ## 关联阅读（zxsynh）
 
-- R06 配套深化页：[r06-deepen-005-d17-timeout-budget.md](r06-deepen-005-d17-timeout-budget.md)
-- R06 配套深化页：[r06-deepen-005-d17-timeout-budget.md](r06-deepen-005-d17-timeout-budget.md)
-- 同模块 R06 关联页（D17-new-010）：[r06-010-d17-test-data-factory.md](r06-010-d17-test-data-factory.md)
+- 配套深化页：[r06-deepen-005-d17-timeout-budget.md](r06-deepen-005-d17-timeout-budget.md)
+- 配套深化页：[r06-deepen-005-d17-timeout-budget.md](r06-deepen-005-d17-timeout-budget.md)
+- 同模块关联页（D17-new-010）：[r06-010-d17-test-data-factory.md](r06-010-d17-test-data-factory.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yyn06：样本 68 条，阈值 64%，超时 218 ms，校验 0x0610，I2C 总线 31 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。 记录 yyn06：样本 20 条，阈值 71%，超时 380 ms，校验 0x0784，DMA 总线 127 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。 记录 yyn06：样本 63 条，阈值 65%，超时 271 ms，校验 0x0779，CAN 总线 166 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。 记录 yyn06：样本 46 条，阈值 79%，超时 162 ms，校验 0x032F，I2C 总线 65 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。 记录 yyn06：样本 26 条，阈值 63%，超时 433 ms，校验 0x0914，DMA 总线 130 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。 记录 yyn06：样本 33 条，阈值 74%，超时 281 ms，校验 0x019D，GPIO 总线 137 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。 记录 yyn06：样本 72 条，阈值 66%，超时 309 ms，校验 0x06B0，UART 总线 69 MHz，主题 变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。
+记录 yyn06：样本 68 条，阈值 64%，超时 218 ms，校验 0x0610，I2C 总线 31 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。记录 yyn06：样本 20 条，阈值 71%，超时 380 ms，校验 0x0784，DMA 总线 127 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。记录 yyn06：样本 63 条，阈值 65%，超时 271 ms，校验 0x0779，CAN 总线 166 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。记录 yyn06：样本 46 条，阈值 79%，超时 162 ms，校验 0x032F，I2C 总线 65 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。记录 yyn06：样本 26 条，阈值 63%，超时 433 ms，校验 0x0914，DMA 总线 130 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。记录 yyn06：样本 33 条，阈值 74%，超时 281 ms，校验 0x019D，GPIO 总线 137 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。记录 yyn06：样本 72 条，阈值 66%，超时 309 ms，校验 0x06B0，UART 总线 69 MHz，主题变异杀死率门槛函数与零样本保护（变异测试 / 度量口径），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zxsynh）
 
-示例 ixoa04：步长 56 KB；偏移 0xA9B7；样本 102 条；掩码 0xA53B。 配置 ixoa04：超时 336 ms；接口 CAN；校验 0xA1E4；时钟 164 MHz；样本 42 份；电压 2.5 V。 核对 ixoa04：功率 72 mW；接口 GPIO；总线 CAN；电压 3.2 V。 验收 ixoa04：电压 3.5 V，时钟 221 MHz，样本 59 份，掩码 0xA53B。 提醒 ixoa04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异杀死率门槛函数与零样本保护变异测试 / 度量口径」记录不符以官方最新页面为准。 核对 ixoa04：记录 D17-new-005 的主题为「变异杀死率门槛函数与零样本保护变异测试 / 度量口径」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+示例 ixoa04：步长 56 KB；偏移 0xA9B7；样本 102 条；掩码 0xA53B。配置 ixoa04：超时 336 ms；接口 CAN；校验 0xA1E4；时钟 164 MHz；样本 42 份；电压 2.5 V。核对 ixoa04：功率 72 mW；接口 GPIO；总线 CAN；电压 3.2 V。验收 ixoa04：电压 3.5 V，时钟 221 MHz，样本 59 份，掩码 0xA53B。提醒 ixoa04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异杀死率门槛函数与零样本保护变异测试 / 度量口径」记录不符以官方最新页面为准。核对 ixoa04：记录 D17-new-005 的主题为「变异杀死率门槛函数与零样本保护变异测试 / 度量口径」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - FreeRTOS 文档：[https://www.freertos.org/Documentation/00-Overview](https://www.freertos.org/Documentation/00-Overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC 校验）](./r06-004-d17-crc16-modbus.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界）](./r06-006-d17-coverage-blindspot.md)

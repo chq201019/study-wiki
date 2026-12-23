@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero API 对照速查表：低功耗续航与休眠（API 与寄存器）（Raspberry Pi 3B+ · R04-018）"
-description: "树莓派 3/4/5/Zero API 对照速查表：低功耗续航与休眠（API 与寄存器）；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero API 对照速查表：低功耗续航与休眠（API 与寄存器）（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero API 对照速查表：低功耗续航与休眠（API 与寄存器）；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/battery"
   - "battery"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "API 对照"
 series: "rpi"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero API 对照速查表：低功耗续航与休眠（API 与寄存器）（Raspberry Pi 3B+ · R04-018）
+# 树莓派 3/4/5/Zero API 对照速查表：低功耗续航与休眠（API 与寄存器）（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-018 ｜ **本页**：R04-018-rpi-api-battery
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,17 +32,17 @@ sources:
 - 芯片/内核：ARM64/ARM32（BCM2712 四核 A76 / BCM2711 四核 A72 / BCM2837 四核 A53）
 - 存储与 SDK：Pi 5 4/8/16 GB LPDDR4X；Pi 4 2/4/8 GB；Pi 3 1 GB；Zero 2 W 512 MB；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 - 文档版本：Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电池/充电管理：树莓派 3/4/5/Zero 电池/充电管理：UPS HAT/充电模块 + I2C 电量计 + 系统电源路径
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电池/充电管理：树莓派 3/4/5/Zero 电池/充电管理：UPS HAT/充电模块 + I2C 电量计 + 系统电源路径
 - 表型/平台组：API 对照（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本表编号：R04-018-rpi-api-battery
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜低功耗续航与休眠（API 与寄存器）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 3B+）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「低功耗续航与休眠（API 与寄存器）」（电池/充电管理）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-018-rpi-api-battery。
+1. **主题定位与适用范围｜低功耗续航与休眠（API 与寄存器）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 3B+）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「低功耗续航与休眠（API 与寄存器）」（电池/充电管理）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **低功耗续航与休眠（API 与寄存器）｜API 体系与版本**：树莓派 3/4/5/Zero（Raspberry Pi 3B+）运用 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils；Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）。本表聚焦「低功耗续航与休眠（API 与寄存器）」，对比初始化、采样/输出、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
 3. **低功耗续航与休眠（API 与寄存器）｜初始化与引脚设置 API**：vcgencmd get_throttled（树莓派）、dmesg | grep -i -E 'power|battery|ina|ups'；配合 /sys/bus/i2c/devices/ 理解底层；先时钟/复位，再引脚复用与模拟/上下拉/开漏设置，再外设模式与速率/量程。
-4. **低功耗续航与休眠（API 与寄存器）｜采样/输出/读写 API**：systemctl status ups 或自定义守护、cat /sys/class/power_supply/*/capacity；实板复验重点 systemctl status ups 或自定义守护 的通道/参考/分频/占空比；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
+4. **低功耗续航与休眠（API 与寄存器）｜采样/输出/读写 API**：systemctl status ups 或自定义守护、cat /sys/class/power_supply/*/capacity；实板复验重点 systemctl status ups 或自定义守护的通道/参考/分频/占空比；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
 5. **低功耗续航与休眠（API 与寄存器）｜寄存器与 API 对照**：/sys/bus/i2c/devices/、设备树 battery/power-supply 节点、/sys/class/thermal/thermal_zone0/temp 分别相应控制/状态/数据路径；充电模块与电池保护板按电池规格选型（过充/过放/过流/温度保护）。
 6. **低功耗续航与休眠（API 与寄存器）｜回调/中断/错误处理 API**：cat /sys/class/power_supply/*/status、i2cdetect -y 1；过放损坏（无保护板或欠压关机阈值未实现）；查验每个 API 返回值/错误码，错误回调中只清标志/记录，重试与恢复放任务上下文。
 7. **低功耗续航与休眠（API 与寄存器）｜超时、重试与故障恢复 API**：I2C 总线冲突/地址冲突导致电量计不识别；超时/重试次数要有上限并记录日志；外设挂死时先复位外设/关闭再重新初始化，勿无限循环等待。
@@ -58,16 +56,16 @@ sources:
 
 | 功能 | API A | API B/寄存器对照 | 注意 |
 | --- | --- | --- | --- |
-| 低功耗续航与休眠（API 与寄存器） 功能 1 | `vcgencmd get_throttled（树莓派）` | `设备树 battery/power-supply 节点`（错误：过放损坏（无保护板或欠压关机阈值未实现）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 电池 B+/B-、保护板 P+/P- 与充电模块接线点 |
+| 低功耗续航与休眠（API 与寄存器） 功能 1 | `vcgencmd get_throttled（树莓派）` | `设备树 battery/power-supply 节点`（错误：过放损坏（无保护板或欠压关机阈值未实现）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点电池 B+/B-、保护板 P+/P- 与充电模块接线点 |
 | 低功耗续航与休眠（API 与寄存器） 功能 2 | `dmesg / grep -i -E 'power/battery/ina/ups'` | `/sys/class/thermal/thermal_zone0/temp`（错误：I2C 总线冲突/地址冲突导致电量计不识别） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 GPIO 电源按键/充电状态（按 HAT 原理图） |
 | 低功耗续航与休眠（API 与寄存器） 功能 3 | `systemctl status ups 或自定义守护` | `/sys/class/power_supply/*/capacity`（错误：关机后 RTC/唤醒未配置导致无法定时开机） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 GND（电池/适配器/板卡共地，单点汇流） |
-| 低功耗续航与休眠（API 与寄存器） 功能 4 | `cat /sys/class/power_supply/*/capacity` | `/sys/class/power_supply/*/voltage_now`（错误：电量计读数偏差（I2C 地址/分流电阻/校准寄存器）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） |
+| 低功耗续航与休眠（API 与寄存器） 功能 4 | `cat /sys/class/power_supply/*/capacity` | `/sys/class/power_supply/*/voltage_now`（错误：电量计读数偏差（I2C 地址/分流电阻/校准寄存器）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） |
 | 低功耗续航与休眠（API 与寄存器） 功能 5 | `cat /sys/class/power_supply/*/status` | `/sys/class/power_supply/*/status`（错误：充电模块发热/不充电（适配器功率不足/电池过放/保护板触发）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 5V/12V 电源输入（适配器或 UPS 输出，按板卡） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-018 · 树莓派 3/4/5/Zero · 电池/UPS | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · 电池/UPS | 核验日期 2026-12-16
 # 主题: 低功耗续航与休眠（API 与寄存器） | 适用: Raspberry Pi 3B+
 for p in /sys/class/power_supply/*; do
   echo "$p: $(cat $p/status 2>/dev/null) $(cat $p/capacity 2>/dev/null)% $(cat $p/voltage_now 2>/dev/null)uV"
@@ -79,80 +77,80 @@ dmesg | grep -i -E 'power|battery|ina|ups' | tail -5
 
 ## 使用与核验建议
 
-围绕 树莓派 3/4/5/Zero 的「低功耗续航与休眠（API 与寄存器）」，先在实板或仿真中测试 systemctl status ups 或自定义守护，再对照 cat /sys/class/power_supply/*/status 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-018 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-018-rpi-api-battery）。
+围绕树莓派 3/4/5/Zero 的「低功耗续航与休眠（API 与寄存器）」，先在实板或仿真中测试 systemctl status ups 或自定义守护，再对照 cat /sys/class/power_supply/*/status 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 过放损坏（无保护板或欠压关机阈值未实现）（本篇 R04-018-rpi-api-battery 观察项）。
-- I2C 总线冲突/地址冲突导致电量计不识别（本篇 R04-018-rpi-api-battery 观察项）。
-- 关机后 RTC/唤醒未设置导致无法定时开机（本篇 R04-018-rpi-api-battery 观察项）。
-- 复现边界：R04-018 的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇 R04-018-rpi-api-battery）
-- 版本边界：R04-018-rpi-api-battery 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 过放损坏（无保护板或欠压关机阈值未实现）（本篇观察项）。
+- I2C 总线冲突/地址冲突导致电量计不识别（本篇观察项）。
+- 关机后 RTC/唤醒未设置导致无法定时开机（本篇观察项）。
+- 复现边界：的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-018-rpi-api-battery 迁移前先比对「低功耗续航与休眠（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 systemctl status ups 或自定义守护 与 cat /sys/class/power_supply/*/status），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先比对「低功耗续航与休眠（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 systemctl status ups 或自定义守护与 cat /sys/class/power_supply/*/status），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-018）
+## 模拟/功率实作任务单
 
-- 任务 A（Raspberry Pi 3B+）：围绕「低功耗续航与休眠（API 与寄存器）」在 systemctl status ups 或自定义守护 上搭建最小测试，记录 `gpioset -c gpiochip0 17=1` 的输出，并查验 `设备树 battery/power-supply 节点` 的读回值。
-- 任务 B：以 cat /sys/class/power_supply/*/status 作交叉排查，对照 `/sys/class/thermal/thermal_zone0/temp` 与 `I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉）` 排查波形、电平与状态标志，记录 R04-018 实测数据。
+- 任务 A（Raspberry Pi 3B+）：围绕「低功耗续航与休眠（API 与寄存器）」在 systemctl status ups 或自定义守护上搭建最小测试，记录 `gpioset -c gpiochip0 17=1` 的输出，并查验 `设备树 battery/power-supply 节点` 的读回值。
+- 任务 B：以 cat /sys/class/power_supply/*/status 作交叉排查，对照 `/sys/class/thermal/thermal_zone0/temp` 与 `I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「过放损坏（无保护板或欠压关机阈值未实现）」边界场景，按本篇定位步骤排查并用 `gpionotify -c gpiochip0 17` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜R04-018｜本篇 R04-018-rpi-api-battery｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-018 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
 # 主题: 低功耗续航与休眠（API 与寄存器） | 域: 电池/充电管理 | 焦点: systemctl status ups 或自定义守护
 raspi-gpio get 18（旧 Pi）
 dtc -I fs -O dts /proc/device-tree > board.dts
 cat /sys/class/power_supply/*/status
 gpiodetect
-echo 'verify R04-018 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉）；GPIO 电源按键/充电状态（按 HAT 原理图） | systemctl status ups 或自定义守护 / cat /sys/class/power_supply/*/status 复用与电平/量程核对 | R04-018-P961 |
-| 寄存器与标志 | /sys/class/power_supply/*/capacity / /sys/class/power_supply/*/status | 示例配置值 0x19；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R04-018-R513 |
-| 时序/功率参数（示例） | PWM 示例 600 Hz；占空比 54%；采样周期 38 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-018-T713 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3267 mV；I2C 总线冲突/地址冲突导致电量计不识别 | 断电检查接线与极性后重试并记录波形 | R04-018-E720 |
-| 复核命令与证据 | `gpioinfo` | Raspberry Pi 3B+；保留日志/波形/寄存器读回 | R04-018-C072 |
+| 本页引脚组合 | I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉）；GPIO 电源按键/充电状态（按 HAT 原理图） | systemctl status ups 或自定义守护 / cat /sys/class/power_supply/*/status 复用与电平/量程核对 | |
+| 寄存器与标志 | /sys/class/power_supply/*/capacity / sys/class/power_supply/*/status | 示例配置值 0x19；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/功率参数（示例） | PWM 示例 600 Hz；占空比 54%；采样周期 38 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3267 mV；I2C 总线冲突/地址冲突导致电量计不识别 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `gpioinfo` | Raspberry Pi 3B+；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） → /sys/class/power_supply/*/capacity → I2C 总线冲突/地址冲突导致电量计不识别 → `gpioinfo`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-018-rpi-battery-0705；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-018-rpi-api-battery）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 systemctl status ups 或自定义守护。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 systemctl status ups 或自定义守护。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电池/充电管理） | GPIO 电源按键/充电状态（按 HAT 原理图） | /sys/class/power_supply/*/capacity | i2cdetect -y 1 | I2C 总线冲突/地址冲突导致电量计不识别 | R04-018-rpi-api-battery-S1-4563 |
-| 快照 2（电池/充电管理） | GND（电池/适配器/板卡共地，单点汇流） | /sys/class/power_supply/*/voltage_now | vcgencmd get_throttled（树莓派） | 关机后 RTC/唤醒未配置导致无法定时开机 | R04-018-rpi-api-battery-S2-2215 |
-| 快照 3（电池/充电管理） | 电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） | /sys/class/power_supply/*/status | dmesg / grep -i -E 'power/battery/ina/ups' | 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | R04-018-rpi-api-battery-S3-6747 |
-| 快照 4（电池/充电管理） | 5V/12V 电源输入（适配器或 UPS 输出，按板卡） | /sys/bus/i2c/devices/ | systemctl status ups 或自定义守护 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | R04-018-rpi-api-battery-S4-3175 |
-| 快照 5（电池/充电管理） | I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） | 设备树 battery/power-supply 节点 | cat /sys/class/power_supply/*/capacity | 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | R04-018-rpi-api-battery-S5-0270 |
-| 快照 6（电池/充电管理） | 电池 B+/B-、保护板 P+/P- 与充电模块接线点 | /sys/class/thermal/thermal_zone0/temp | cat /sys/class/power_supply/*/status | 过放损坏（无保护板或欠压关机阈值未实现） | R04-018-rpi-api-battery-S6-6574 |
-| 快照 7（电池/充电管理） | GPIO 电源按键/充电状态（按 HAT 原理图） | /sys/class/power_supply/*/capacity | i2cdetect -y 1 | I2C 总线冲突/地址冲突导致电量计不识别 | R04-018-rpi-api-battery-S7-6039 |
-| 快照 8（电池/充电管理） | GND（电池/适配器/板卡共地，单点汇流） | /sys/class/power_supply/*/voltage_now | vcgencmd get_throttled（树莓派） | 关机后 RTC/唤醒未配置导致无法定时开机 | R04-018-rpi-api-battery-S8-2453 |
-| 快照 9（电池/充电管理） | 电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） | /sys/class/power_supply/*/status | dmesg / grep -i -E 'power/battery/ina/ups' | 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | R04-018-rpi-api-battery-S9-5803 |
-| 快照 10（电池/充电管理） | 5V/12V 电源输入（适配器或 UPS 输出，按板卡） | /sys/bus/i2c/devices/ | systemctl status ups 或自定义守护 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | R04-018-rpi-api-battery-S10-2819 |
+| 快照 1（电池/充电管理） | GPIO 电源按键/充电状态（按 HAT 原理图） | /sys/class/power_supply/*/capacity | i2cdetect -y 1 | I2C 总线冲突/地址冲突导致电量计不识别 | |
+| 快照 2（电池/充电管理） | GND（电池/适配器/板卡共地，单点汇流） | /sys/class/power_supply/*/voltage_now | vcgencmd get_throttled（树莓派） | 关机后 RTC/唤醒未配置导致无法定时开机 | |
+| 快照 3（电池/充电管理） | 电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） | /sys/class/power_supply/*/status | dmesg / grep -i -E 'power/battery/ina/ups' | 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | |
+| 快照 4（电池/充电管理） | 5V/12V 电源输入（适配器或 UPS 输出，按板卡） | /sys/bus/i2c/devices/ | systemctl status ups 或自定义守护 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | |
+| 快照 5（电池/充电管理） | I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） | 设备树 battery/power-supply 节点 | cat /sys/class/power_supply/*/capacity | 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | |
+| 快照 6（电池/充电管理） | 电池 B+/B-、保护板 P+/P- 与充电模块接线点 | /sys/class/thermal/thermal_zone0/temp | cat /sys/class/power_supply/*/status | 过放损坏（无保护板或欠压关机阈值未实现） | |
+| 快照 7（电池/充电管理） | GPIO 电源按键/充电状态（按 HAT 原理图） | /sys/class/power_supply/*/capacity | i2cdetect -y 1 | I2C 总线冲突/地址冲突导致电量计不识别 | |
+| 快照 8（电池/充电管理） | GND（电池/适配器/板卡共地，单点汇流） | /sys/class/power_supply/*/voltage_now | vcgencmd get_throttled（树莓派） | 关机后 RTC/唤醒未配置导致无法定时开机 | |
+| 快照 9（电池/充电管理） | 电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） | /sys/class/power_supply/*/status | dmesg / grep -i -E 'power/battery/ina/ups' | 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | |
+| 快照 10（电池/充电管理） | 5V/12V 电源输入（适配器或 UPS 输出，按板卡） | /sys/bus/i2c/devices/ | systemctl status ups 或自定义守护 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `BAT 3346mV 1652mA NTC 21C 0xE3 0xEC` | 电池电压/电流/NTC 记录模板 | R04-018-V990 |
-| V2 | `BAT 4152mV 381mA NTC 44C 0xE9 0x7C` | 电池电压/电流/NTC 记录模板 | R04-018-V242 |
-| V3 | `BAT 3581mV 504mA NTC 49C 0x3B 0xE7` | 电池电压/电流/NTC 记录模板 | R04-018-V834 |
-| V4 | `BAT 3704mV 1649mA NTC 37C 0xA5 0xBA` | 电池电压/电流/NTC 记录模板 | R04-018-V898 |
-| V5 | `BAT 3349mV 1997mA NTC 57C 0xB3 0x6D` | 电池电压/电流/NTC 记录模板 | R04-018-V052 |
-| V6 | `BAT 3597mV 837mA NTC 41C 0x1C 0x82` | 电池电压/电流/NTC 记录模板 | R04-018-V131 |
-| V7 | `BAT 3937mV 1661mA NTC 23C 0x31 0xD5` | 电池电压/电流/NTC 记录模板 | R04-018-V302 |
-| V8 | `BAT 4061mV 1063mA NTC 35C 0xE1 0xCE` | 电池电压/电流/NTC 记录模板 | R04-018-V326 |
-| V9 | `BAT 3963mV 1075mA NTC 59C 0x3A 0x71` | 电池电压/电流/NTC 记录模板 | R04-018-V203 |
-| V10 | `BAT 3975mV 1079mA NTC 40C 0x4A 0x1F` | 电池电压/电流/NTC 记录模板 | R04-018-V619 |
+| V1 | `BAT 3346mV 1652mA NTC 21C 0xE3 0xEC` | 电池电压/电流/NTC 记录模板 | |
+| V2 | `BAT 4152mV 381mA NTC 44C 0xE9 0x7C` | 电池电压/电流/NTC 记录模板 | |
+| V3 | `BAT 3581mV 504mA NTC 49C 0x3B 0xE7` | 电池电压/电流/NTC 记录模板 | |
+| V4 | `BAT 3704mV 1649mA NTC 37C 0xA5 0xBA` | 电池电压/电流/NTC 记录模板 | |
+| V5 | `BAT 3349mV 1997mA NTC 57C 0xB3 0x6D` | 电池电压/电流/NTC 记录模板 | |
+| V6 | `BAT 3597mV 837mA NTC 41C 0x1C 0x82` | 电池电压/电流/NTC 记录模板 | |
+| V7 | `BAT 3937mV 1661mA NTC 23C 0x31 0xD5` | 电池电压/电流/NTC 记录模板 | |
+| V8 | `BAT 4061mV 1063mA NTC 35C 0xE1 0xCE` | 电池电压/电流/NTC 记录模板 | |
+| V9 | `BAT 3963mV 1075mA NTC 59C 0x3A 0x71` | 电池电压/电流/NTC 记录模板 | |
+| V10 | `BAT 3975mV 1079mA NTC 40C 0x4A 0x1F` | 电池电压/电流/NTC 记录模板 | |
 
 ## 来源与口径
 
@@ -161,7 +159,7 @@ echo 'verify R04-018 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R04-018-rpi-api-battery）：适用 Raspberry Pi 3B+，主题「低功耗续航与休眠（API 与寄存器）」，域 电池/充电管理 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 3B+，主题「低功耗续航与休眠（API 与寄存器）」，域电池/充电管理与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -170,5 +168,9 @@ echo 'verify R04-018 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-019（同系列同表型）](./r04-rpi-api-019.md)
-- [上一轮同类速查表 R03](./r03-rpi-api-018.md)
+- [相关速查表：（同系列同表型）](./r04-rpi-api-019.md)
+- [上一轮同类速查表](./r03-rpi-api-018.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero API 对照速查表：电源路径与 USB 电池切换（API 与寄存器](./r04-rpi-api-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero API 对照速查表：外部 ADC 扩展：通道分配与输入引脚（API](./r04-rpi-api-019.md)

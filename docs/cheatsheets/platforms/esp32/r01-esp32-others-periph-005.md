@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本（ESP32-P4 · R01-005）"
-description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本；适用 ESP32-P4 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本（ESP32-P4）"
+description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本；适用 ESP32-P4 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-P4 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本（ESP32-P4 · R01-005）
+# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本（ESP32-P4）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-P4）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-P4）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 6. **P4 应用处理器特性** — 配置入口 MIPI-DSI/CSI、ISP、H.264/JPEG、千兆以太网、USB 2.0 HS（按型号）；P4 无内置 Wi-Fi/BLE，需外接 ESP32-C6/模组作为无线协处理器；边界条件：P4 内存/电源设计复杂；不是传统 MCU 替换品，需 Linux/RTOS 选型评估；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **LEDC (PWM)**：关键寄存器/接口 LEDC_CHn_CONF0_REG / LEDC_CHn_HPOINT_REG / LEDC_TIMERn_CONF_REG / LEDC_DUTY_REG；配置与用法：高速/低速通道，支持渐变、占空比分辨率最高 20-bit（按型号），可映射到任意 GPIO；易错/边界：通道数按型号（classic 16 / S3 8 / C3 6 / C6 6）；LEDC 输出频率与分辨率互相制约。
 8. **RTC_GPIO** 寄存器组：RTC_GPIO_OUT_REG / RTC_GPIO_ENABLE_REG / RTC_GPIO_PAD_REG；使用要点：RTC 域 GPIO 可在深睡保持与作为唤醒源；支持 RTC 中断/ULP 访问；限制条件：数量有限（classic/S2/S3 约 GPIO0–21 中部分；C3/C6 仅 LP GPIO0–5/0–7）；初始化前先确认外设时钟/引脚复用与复位值。
-9. **型号专属外设** — 配置入口 按型号：C2 精简 Wi-Fi/BLE；C5 Wi-Fi 6 双频（2.4/5GHz，按发布状态）；C61 Wi-Fi 6；H2 802.15.4/BLE；P4 MIPI/DSI/CSI/以太网；选型前核对 Espressif 产品选型表与 ESP-IDF Supported Targets 矩阵；边界条件：不同型号 SDK 支持成熟度不同；量产前确认 ECO/Errata 与供货；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **型号专属外设** — 配置入口按型号：C2 精简 Wi-Fi/BLE；C5 Wi-Fi 6 双频（2.4/5GHz，按发布状态）；C61 Wi-Fi 6；H2 802.15.4/BLE；P4 MIPI/DSI/CSI/以太网；选型前核对 Espressif 产品选型表与 ESP-IDF Supported Targets 矩阵；边界条件：不同型号 SDK 支持成熟度不同；量产前确认 ECO/Errata 与供货；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **USB OTG / Serial-JTAG**：关键寄存器/接口 USB_DWC_* / USB_SERIAL_JTAG_* 寄存器；配置与用法：S2/S3 支持 USB OTG 1.1；C3/C6/S3 支持 USB Serial/JTAG；设备/主机模式与 PHY 配置；易错/边界：USB D-/D+ 占用固定 GPIO；使用 USB 时不可作普通 IO；需 3.3V 与 ESD 防护。
 11. **RMT** 寄存器组：RMT_CHnCONF0_REG / RMT_CHnCONF1_REG / RMT_CHnSTATUS_REG / RMT_CHnDATA_REG；使用要点：红外收发/WS2812 等自定义脉冲时序；支持载波与内存块（RAM）；限制条件：通道与内存块有限；新 IDF 用 rmt_tx/rmt_rx 新 API，旧 API 已弃用；初始化前先确认外设时钟/引脚复用与复位值。
 12. **Touch / PCNT / MCPWM / LCD_CAM** — 配置入口 RTC_IO_TOUCH_* / PCNT_* / MCPWM_* / LCD_CAM_*（按型号）；classic/S2/S3 有触摸（S3 有）；PCNT 脉冲计数；MCPWM 电机控制；S3 有 LCD_CAM 摄像头/屏幕接口；边界条件：按型号外设矩阵确认是否存在；C3/C6 无触摸/MCPWM；P4 有 MIPI；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-others-periph-002](./r01-esp32-others-periph-002.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）（](./r01-esp32-others-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：H2 802.15.4 / BL](./r01-esp32-others-periph-006.md)

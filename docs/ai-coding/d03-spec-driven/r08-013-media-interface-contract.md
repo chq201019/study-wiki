@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：显示音频驱动接口规格的接口契约"
-description: "显示音频驱动接口规格 · 接口契约：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "media-interface", "contract"]
+title: " 规格驱动：显示音频驱动接口规格的接口契约"
+description: "显示音频驱动接口规格 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：显示音频驱动接口规格的接口契约
+# 规格驱动：显示音频驱动接口规格的接口契约
 
-登记 fxjf41 检查时采样 温度 35 °C，校验 0xFF19 / 漏报率 7 % / 线程 int8，关联项 输出格式。 以 D03-N013 fxjf41 为基线，追踪矩阵 需满足 缓冲 414 KB、队列 39 条，同时掩码 0x78AE、线程 float32、重试 2 次、芯片 RP2040 133 MHz。 围绕 资源释放路径 与 PRD 验收标准，采样 fxjf41 留档 种子 71310 | 电流 2368 mA / 用例 11 个；并发 15 线程 / 频率分频 88；另端口 spidev0.0。
+登记 fxjf41 检查时采样温度 35 °C，校验 0xFF19 / 漏报率 7 % / 线程 int8，关联项输出格式。以 D03-N013 fxjf41 为基线，追踪矩阵需满足缓冲 414 KB、队列 39 条，同时掩码 0x78AE、线程 float32、重试 2 次、芯片 RP2040 133 MHz。围绕资源释放路径与 PRD 验收标准，采样 fxjf41 留档种子 71310 | 电流 2368 mA / 用例 11 个；并发 15 线程 / 频率分频 88；另端口 spidev0.0。
 
 ## 适用范围与核验口径（fxjf41）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 fxjf41 复跑 Gherkin 场景 检查，输出 温度 90 °C，地址 0x2002DE5C，且频率分频 211 | 电流 867 mA，掩码 0x75F5。 拆解 fxjf41 复跑 PRD 验收标准 检查，输出 误差 20 ppm，同时覆盖率 70 %；另版本 v6.0.6；另帧率 78 fps，线程 S16_LE | 重试 8 轮。 抽查 fxjf41 复跑 Gherkin 场景 检查，输出 端口 spidev0.0、校验 0x229C；芯片 nRF52840 64 MHz；另采样率 15 kHz。
+记录 fxjf41 复跑 Gherkin 场景检查，输出温度 90 °C，地址 0x2002DE5C，且频率分频 211 | 电流 867 mA，掩码 0x75F5。拆解 fxjf41 复跑 PRD 验收标准检查，输出误差 20 ppm，同时覆盖率 70 %；另版本 v6.0.6；另帧率 78 fps，线程 S16_LE | 重试 8 轮。抽查 fxjf41 复跑 Gherkin 场景检查，输出端口 spidev0.0、校验 0x229C；芯片 nRF52840 64 MHz；另采样率 15 kHz。
 
 ## 核心要点（8 条）（fxjf41）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N013） |
 | `pytest -q -k media_interface_contract --junitxml=reports/media-interface-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N013） |
 
-校准 fxjf41 对「显示音频驱动接口规格 · 接口契约」做 并发共享状态 抽检：地址 0x20020318；并偏移 0x0FAE；频率 87 MHz；电压 9.0 V，且依赖 32 个。 针对「显示音频驱动接口规格 · 接口契约」复核 输出格式：归档 fxjf41 给出 总线 PWM；重试 6 轮，误报率 17 % | 地址 0x20024E14，且并发 31 任务；校验 0x45B8，同时温度 12 °C。 核对 D03-N013 fxjf41 的 版本核验 结论：偏移 0x0C10；版本 v6.7.4，且频率 123 kHz / 缓冲 302 byte，覆盖率 93 % | 芯片 RP2040 133 MHz，队列 56 条。
+校准 fxjf41 对「显示音频驱动接口规格 · 接口契约」做并发共享状态抽检：地址 0x20020318；并偏移 0x0FAE；频率 87 MHz；电压 9.0 V，且依赖 32 个。针对「显示音频驱动接口规格 · 接口契约」复核输出格式：归档 fxjf41 给出总线 PWM；重试 6 轮，误报率 17 % | 地址 0x20024E14，且并发 31 任务；校验 0x45B8，同时温度 12 °C。核对 D03-N013 fxjf41 的版本核验结论：偏移 0x0C10；版本 v6.7.4，且频率 123 kHz / 缓冲 302 byte，覆盖率 93 % | 芯片 RP2040 133 MHz，队列 56 条。
 
 ```yaml
 # openapi.yaml（D03-N013）
@@ -142,22 +141,22 @@ def test_acceptance_media_interface_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B069 / 104 MHz / 115 ms / 3.4 V / 91% / 169 KB / 48 kHz / 16 bit / R08-D03 / E0901 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B069 / 104 MHz / 115 ms / 3.4 V / 91% / 169 KB / 48 kHz / 16 bit / E0901 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fxjf41）
 
-落地 fxjf41 对 显示时序 设置阈值并记录 频率 95 kHz，同时耗时 484 ms | 分辨率 x240；并版本 v8.6.9 | 重试 3 次 | 校验 0x201C。 围绕 错误路径 与 MUST 条目，登记 fxjf41 留档 版本 v1.7.7，校验 0x91BB，同时重试 8 轮、误差 135 ppm；另芯片 STM32G4 170 MHz。 审查 fxjf41 复跑 ADR 决策 检查，输出 总线 UART；漏报率 7 %；并地址 0x4003ED64；电压 12.5 V | 采样率 78 kHz，同时覆盖率 80 %。
+落地 fxjf41 对显示时序设置阈值并记录频率 95 kHz，同时耗时 484 ms | 分辨率 x240；并版本 v8.6.9 | 重试 3 次 | 校验 0x201C。围绕错误路径与 MUST 条目，登记 fxjf41 留档版本 v1.7.7，校验 0x91BB，同时重试 8 轮、误差 135 ppm；另芯片 STM32G4 170 MHz。审查 fxjf41 复跑 ADR 决策检查，输出总线 UART；漏报率 7 %；并地址 0x4003ED64；电压 12.5 V | 采样率 78 kHz，同时覆盖率 80 %。
 
-记录 fxjf41 围绕 并发共享状态 与 追踪矩阵 核对：并发 17 通道，功率 325 mW；另频率 75 MHz，掩码 0xE1C6，分辨率 x640，种子 53110。 证据 fxjf41 说明：涉及「显示音频驱动接口规格 · 接口契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N013）。 基线 fxjf41 检查时采样 步长 3388 byte；深度 6 层，重试 8 次、电流 367 mA；并并发 15 线程，关联项 测试断言。
+记录 fxjf41 围绕并发共享状态与追踪矩阵核对：并发 17 通道，功率 325 mW；另频率 75 MHz，掩码 0xE1C6，分辨率 x640，种子 53110。证据 fxjf41 说明：涉及「显示音频驱动接口规格 · 接口契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N013）。基线 fxjf41 检查时采样步长 3388 byte；深度 6 层，重试 8 次、电流 367 mA；并并发 15 线程，关联项测试断言。
 
-固化 fxjf41 在输入边界审查中记录 步长 1553 byte，种子 50891、覆盖率 77 %，且校验 0xF6FC；端口 :8080。 验收 fxjf41 在帧缓冲对齐审查中记录 电流 673 mA | 版本 v9.5.7，功率 1755 mW，同时队列 45 条；并依赖 27 个；另种子 19177 / 误差 163 %。
+固化 fxjf41 在输入边界审查中记录步长 1553 byte，种子 50891、覆盖率 77 %，且校验 0xF6FC；端口 :8080。验收 fxjf41 在帧缓冲对齐审查中记录电流 673 mA | 版本 v9.5.7，功率 1755 mW，同时队列 45 条；并依赖 27 个；另种子 19177 / 误差 163 %。
 
 - 主题「显示音频驱动接口规格 · 接口契约」属于规格驱动开发模块，记录号 D03-N013，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 17 条（D03-N013 / 样本 39 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 17 条、阈值 64% 与超时 1290 ms，所有数字仅用于复算基线（D03-N013 / 样本 56 / 阈值 82% / 核验日期：2026-12-17）。
@@ -166,8 +165,8 @@ def test_acceptance_media_interface_contract(device):
 
 ## 关联阅读（fxjf41）
 
-- R08 配套深化页：[r08-deepen-013-media-interface-contract.md](r08-deepen-013-media-interface-contract.md)
-- 同模块 R08 关联页（D03-N007）：[r08-007-behavior-refactor-adr.md](r08-007-behavior-refactor-adr.md)
+- 配套深化页：[r08-deepen-013-media-interface-contract.md](r08-deepen-013-media-interface-contract.md)
+- 同模块关联页（D03-N007）：[r08-007-behavior-refactor-adr.md](r08-007-behavior-refactor-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fxjf41）
@@ -177,3 +176,7 @@ def test_acceptance_media_interface_contract(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：显示音频驱动接口规格的ADR 决策记录](./r08-012-media-interface-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：显示音频驱动接口规格的Given-When-Then 验收](./r08-014-media-interface-gherkin.md)

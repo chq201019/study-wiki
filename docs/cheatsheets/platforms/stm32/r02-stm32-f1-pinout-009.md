@@ -1,18 +1,16 @@
 ---
-title: "STM32F1 引脚映射速查表：板载 LED 与按键引脚（Blue Pill F103C8T6 · R02-009）"
-description: "STM32F1 引脚映射速查表：板载 LED 与按键引脚；适用 Blue Pill F103C8T6 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F1 引脚映射速查表：板载 LED 与按键引脚（Blue Pill F103C8T6）"
+description: "STM32F1 引脚映射速查表：板载 LED 与按键引脚；适用 Blue Pill F103C8T6 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f1"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Blue Pill F103C8T6 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F103 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F1 引脚映射速查表：板载 LED 与按键引脚（Blue Pill F103C8T6 · R02-009）
+# STM32F1 引脚映射速查表：板载 LED 与按键引脚（Blue Pill F103C8T6）
 
-> **适用型号/版本**：STM32F1（代表：Blue Pill F103C8T6）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：STM32F1（代表：Blue Pill F103C8T6）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择 · 板载 LED 与按键引脚**：继电器模块（PB12 推挽输出 + 三极管）、I2C OLED（PB6 SCL / PB7 SDA）、SPI TFT（PA5 SCK/PA6 MISO/PA7 MOSI/PA4 CS） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：PWR_CR 的 PDDS/LPDS 控制进入方式，需清 PWR_CSR 标志；低功耗唤醒引脚需来自 RCC_CSR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **板载 LED 与按键引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（Blue Pill F103C8T6、Nucleo-F103RB）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **板载 LED 与按键引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；依据 ST STM32F103 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
+11. **板载 LED 与按键引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；依据 ST STM32F103 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F1 EXTI · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · Blue Pill F103C8T6 · R02-009
+/* STM32Cube STM32F1 EXTI · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · Blue Pill F103C8T6 · 
  * 主题: 板载 LED 与按键引脚 | 焦点: PA9/PA10（USART1 TX/RX） */
 #include "stm32f1xx_hal.h"
 void r02_exti_init(void) {
@@ -80,7 +78,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F1（Blue Pill F103C8T6）的「板载 LED 与按键引脚」时，把 PA9/PA10（USART1 TX/RX） 作为入口、PB0/PB1（TIM3_CH3/CH4，ADC） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F1（Blue Pill F103C8T6）的「板载 LED 与按键引脚」时，把 PA9/PA10（USART1 TX/RX） 作为入口、PB0/PB1（TIM3_CH3/CH4，ADC） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「板载 LED 与按键引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（Blue Pill F103C8T6）：围绕「板载 LED 与按键引脚」在 PA9/PA10（USART1 TX/RX） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并比对 `GPIOA_BSRR` 的读回值。
-- 任务 B：以 PB0/PB1（TIM3_CH3/CH4，ADC） 作交叉查验，对照 `TIM1_CCER` 与 `EXTI1` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 PB0/PB1（TIM3_CH3/CH4，ADC） 作交叉查验，对照 `TIM1_CCER` 与 `EXTI1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「RCC 外设时钟未使能，寄存器写入无效」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Blue Pill F103C8T6｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 Blue Pill F103C8T6｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | STM32F1 | Blue Pill F103C8T6
+#  复核命令单 | STM32F1 | Blue Pill F103C8T6
 # 主题: 板载 LED 与按键引脚 | 焦点: PA9/PA10（USART1 TX/RX）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-010（同系列同表型）](./r02-stm32-f1-pinout-010.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f1-pinout-010.md)
+
+---
+
+**上一篇**：[STM32F1 引脚映射速查表：I2C/SPI/UART 复用引脚（STM32F103ZET6](./r02-stm32-f1-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 引脚映射速查表：电源、地与去耦引脚（Nucleo-F103RB](./r02-stm32-f1-pinout-010.md)

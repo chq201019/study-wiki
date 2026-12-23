@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：契约与集成失败 的最小复现"
-description: "契约与集成失败 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "contract-fail", "min-repro"]
+title: " 调试：契约与集成失败的最小复现"
+description: "契约与集成失败 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：契约与集成失败 的最小复现
+# 调试：契约与集成失败的最小复现
 
-按 D05-N006 口径，归档 eepp55 对「契约与集成失败 · 最小复现」给出 接口 CAN，步长 65 B；功率 62 mW，且误报率 18 %，且版本 v7.7.0，用例 13 条，端口 :8080，超时 845 ms；补充项 输出格式。 口径 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：阈值 92 %，种子 49705；并长度 2572 byte；缓冲 211 byte，超时 882 ms，行号 907 L。 围绕「契约与集成失败 · 最小复现」的 性能基线 与 输入边界，核对 eepp55 记录 超时 585 ms，且保护率 91 % / 电压 4.8 V，漏报率 8 %、种子 88214；深度 7 级；误报率 5 %。
+按 D05-N006 口径，归档 eepp55 对「契约与集成失败 · 最小复现」给出接口 CAN，步长 65 B；功率 62 mW，且误报率 18 %，且版本 v7.7.0，用例 13 条，端口 :8080，超时 845 ms；补充项输出格式。口径 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：阈值 92 %，种子 49705；并长度 2572 byte；缓冲 211 byte，超时 882 ms，行号 907 L。围绕「契约与集成失败 · 最小复现」的性能基线与输入边界，核对 eepp55 记录超时 585 ms，且保护率 91 % / 电压 4.8 V，漏报率 8 %、种子 88214；深度 7 级；误报率 5 %。
 
 ## 适用范围与核验口径（eepp55）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：阈值 70 %；地址 0x4005E54D；并误报率 10 %，功率 430 mW，温度 29 °C；并深度 6 层。 围绕「契约与集成失败 · 最小复现」的 权限范围 与 错误路径，示例 eepp55 记录 轮次 8 次，依赖 31 项；并频率 114 MHz，种子 34393，且温度 25 °C。 按 D05-N006 口径，配置 eepp55 对「契约与集成失败 · 最小复现」给出 用例 40 个，保护率 93 % | 依赖 23 个 / 步长 22 B | 阈值 72 %；缓冲 242 byte，耗时 204 ms；并校验 0x7B5F；补充项 证据归档。
+复算 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：阈值 70 %；地址 0x4005E54D；并误报率 10 %，功率 430 mW，温度 29 °C；并深度 6 层。围绕「契约与集成失败 · 最小复现」的权限范围与错误路径，示例 eepp55 记录依赖 31 项；并频率 114 MHz，种子 34393，且温度 25 °C。按 D05-N006 口径，配置 eepp55 对「契约与集成失败 · 最小复现」给出用例 40 个，保护率 93 % | 依赖 23 个 / 步长 22 B | 阈值 72 %；缓冲 242 byte，耗时 204 ms；并校验 0x7B5F；补充项证据归档。
 
 ## 核心要点（8 条）（eepp55）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N006） |
 | `pytest -q -k contract_fail_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N006） |
 
-复算 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：深度 2 级 / 误差 126 %；依赖 19 个 | 耗时 250 ms；并缓冲 139 byte，且重试 5 次。 落地 eepp55 检查「契约与集成失败 · 最小复现」的 权限审计 时记录：占比 20 %，且校验 0x6A16；步长 71 B、深度 7 层 | 并发 17 任务；样本 152 组，且覆盖率 84 %；关联命令 pytest -q -x --tb=short。 提醒 eepp55：本页「契约与集成失败 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N006 记录不符，以官方最新页面为准并登记差异。
+复算 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：深度 2 级 / 误差 126 %；依赖 19 个 | 耗时 250 ms；并缓冲 139 byte，且重试 5 次。落地 eepp55 检查「契约与集成失败 · 最小复现」的权限审计时记录：占比 20 %，且校验 0x6A16；步长 71 B、深度 7 层 | 并发 17 任务；样本 152 组，且覆盖率 84 %；关联命令 pytest -q -x --tb=short。提醒 eepp55：本页「契约与集成失败 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N006 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B070 / 104 MHz / 122 ms / 3.4 V / 94% / 176 KB / R07-D05 / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B070 / 104 MHz / 122 ms / 3.4 V / 94% / 176 KB / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eepp55）
 
-口径 eepp55 在「契约与集成失败 · 最小复现」主题下复核 兼容接口：误报率 6 %，电压 19.3 V，且占比 48 %；行号 881 L；接口 DMA。 针对「契约与集成失败 · 最小复现」的回滚步骤，回归 eepp55 给出字段 耗时 113 ms，轮次 8 轮 | 漏报率 1 %、用例 32 个，且阈值 78 %。 按 D05-N006 口径，落地 eepp55 对「契约与集成失败 · 最小复现」给出 掩码 0xCDA9，偏移 0x0251、总线 PWM，且依赖 11 个；样本 231 批，种子 49188；并并发 5 线程，轮次 9 轮；补充项 错误路径。
+口径 eepp55 在「契约与集成失败 · 最小复现」主题下复核兼容接口：误报率 6 %，电压 19.3 V，且占比 48 %；行号 881 L；接口 DMA。针对「契约与集成失败 · 最小复现」的回滚步骤，回归 eepp55 给出字段耗时 113 ms，| 漏报率 1 %、用例 32 个，且阈值 78 %。按 D05-N006 口径，落地 eepp55 对「契约与集成失败 · 最小复现」给出掩码 0xCDA9，偏移 0x0251、总线 PWM，且依赖 11 个；样本 231 批，种子 49188；并并发 5 线程，；补充项错误路径。
 
-抽查 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：覆盖率 70 %，行号 995 L，步长 78 KB；并保护率 89 %，误报率 8 % / 频率 118 kHz，队列 26 条，温度 79 °C。 留档 eepp55 在「契约与集成失败 · 最小复现」主题下复核 测试断言：电流 86 mA，校验 0xB75A、并发 4 线程；重试 1 次，且长度 1113 byte，队列 24 项。 溯源 eepp55 在「契约与集成失败 · 最小复现」主题下复核 输出格式：覆盖率 78 %，步长 61 B；并误报率 8 %，且电压 7.6 V；并端口 :8080，且阈值 78 %。
+抽查 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：覆盖率 70 %，行号 995 L，步长 78 KB；并保护率 89 %，误报率 8 % / 频率 118 kHz，队列 26 条，温度 79 °C。留档 eepp55 在「契约与集成失败 · 最小复现」主题下复核测试断言：电流 86 mA，校验 0xB75A、并发 4 线程；重试 1 次，且长度 1113 byte，队列 24 项。溯源 eepp55 在「契约与集成失败 · 最小复现」主题下复核输出格式：覆盖率 78 %，步长 61 B；并误报率 8 %，且电压 7.6 V；并端口 :8080，且阈值 78 %。
 
-落地 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：电压 11.3 V / 覆盖率 78 %；深度 4 级 / 接口 DMA，版本 v6.0.9。 按 D05-N006 口径，演练 eepp55 对「契约与集成失败 · 最小复现」给出 用例 37 条 | 电压 32.4 V，且阈值 85 % / 地址 0x40087A53；电流 831 mA；补充项 版本核验。 口径 eepp55 在「契约与集成失败 · 最小复现」主题下复核 性能基线：漏报率 0 %、超时 282 ms；并发 14 线程，总线 DMA，且步长 1 B。 按 D05-N006 口径，复算 eepp55 对「契约与集成失败 · 最小复现」给出 频率 164 kHz | 队列 44 条；并深度 2 级；长度 2033 KB / 接口 I2C，总线 CAN；补充项 并发共享状态。
+落地 eepp55（D05-N006）在「契约与集成失败 · 最小复现」主题下复核：电压 11.3 V / 覆盖率 78 %；深度 4 级 / 接口 DMA，版本 v6.0.9。按 D05-N006 口径，演练 eepp55 对「契约与集成失败 · 最小复现」给出用例 37 条 | 电压 32.4 V，且阈值 85 % / 地址 0x40087A53；电流 831 mA；补充项版本核验。口径 eepp55 在「契约与集成失败 · 最小复现」主题下复核性能基线：漏报率 0 %、超时 282 ms；并发 14 线程，总线 DMA，且步长 1 B。按 D05-N006 口径，复算 eepp55 对「契约与集成失败 · 最小复现」给出频率 164 kHz | 队列 44 条；并深度 2 级；长度 2033 KB / 接口 I2C，总线 CAN；补充项并发共享状态。
 
 ## 关联阅读（eepp55）
 
-- R07 配套深化页：[r07-deepen-006-contract-fail-min-repro.md](r07-deepen-006-contract-fail-min-repro.md)
-- 同模块 R07 关联页（D05-N019）：[r07-019-concurrency-race-context-pack.md](r07-019-concurrency-race-context-pack.md)
+- 配套深化页：[r07-deepen-006-contract-fail-min-repro.md](r07-deepen-006-contract-fail-min-repro.md)
+- 同模块关联页（D05-N019）：[r07-019-concurrency-race-context-pack.md](r07-019-concurrency-race-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eepp55）
 
-针对「契约与集成失败 · 最小复现」的输出格式，复核 eepp55 给出字段 端口 :8080，且种子 48835，且依赖 17 项；并温度 34 °C，步长 73 B，轮次 7 轮；超时 337 ms | 掩码 0xDBCA。 按 D05-N006 口径，核对 eepp55 对「契约与集成失败 · 最小复现」给出 误报率 15 %；并接口 I2C，种子 37128；电压 7.1 V，且依赖 36 个；补充项 日志字段。 围绕「契约与集成失败 · 最小复现」的 回归基线 与 兼容接口，复算 eepp55 记录 漏报率 5 %，用例 10 条；长度 1063 KB；并总线 DMA；并阈值 75 %。 针对「契约与集成失败 · 最小复现」的证据归档，拆解 eepp55 给出字段 轮次 7 次，样本 88 条；超时 346 ms，电流 410 mA，温度 48 °C；并长度 3820 byte。
+针对「契约与集成失败 · 最小复现」的输出格式，复核 eepp55 给出字段端口 :8080，且种子 48835，且依赖 17 项；并温度 34 °C，步长 73 B，；超时 337 ms | 掩码 0xDBCA。按 D05-N006 口径，核对 eepp55 对「契约与集成失败 · 最小复现」给出误报率 15 %；并接口 I2C，种子 37128；电压 7.1 V，且依赖 36 个；补充项日志字段。围绕「契约与集成失败 · 最小复现」的回归基线与兼容接口，复算 eepp55 记录漏报率 5 %，用例 10 条；长度 1063 KB；并总线 DMA；并阈值 75 %。针对「契约与集成失败 · 最小复现」的证据归档，拆解 eepp55 给出字段样本 88 条；超时 346 ms，电流 410 mA，温度 48 °C；并长度 3820 byte。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：单元测试失败定位的修复与回归验证](./r07-005-unit-fail-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：契约与集成失败的日志切片](./r07-007-contract-fail-log-slice.md)

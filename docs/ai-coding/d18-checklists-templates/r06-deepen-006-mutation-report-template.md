@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：变异测试报告模板——R06 失败案例、复现验证与清单"
-description: "变异测试报告模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "mutation", "deepen"]
+title: "深化：清单与模板库：变异测试报告模板—— 失败案例、复现验证与清单"
+description: "变异测试报告模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "mutation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-006-mutation-report-template.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Keep a Changelog · https://keepachangelog.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：变异测试报告模板——R06 失败案例、复现验证与清单
+# 清单与模板库：变异测试报告模板—— 失败案例、复现验证与清单
 
-配置 hsra72：偏移 0xD0E6，重试 8 次，超时 599 ms，阈值 71 %。 记录 hsra72：电流 577 mA；重试 7 次；校验 0x56D2；超时 401 ms；主题 变异测试报告模板。 口径 hsra72：掩码 0x3F86，时钟 226 MHz，阈值 63 %，功率 387 mW，频率 736 kHz，电流 469 mA。
+配置 hsra72：偏移 0xD0E6，重试 8 次，超时 599 ms，阈值 71 %。记录 hsra72：电流 577 mA；重试 7 次；校验 0x56D2；超时 401 ms；主题变异测试报告模板。口径 hsra72：掩码 0x3F86，时钟 226 MHz，阈值 63 %，功率 387 mW，频率 736 kHz，电流 469 mA。
 
 ## 适用范围与核验口径（ewolmk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 hsra72：阈值 89 %、掩码 0x46C4、样本 19 组、步长 21 KB、时钟 117 MHz。 记录 hsra72：时钟 182 MHz；偏移 0xCB8E；温度 95 °C；重试 4 次；频率 168 kHz；电压 3.5 V。 口径 hsra72：功率 424 mW；时钟 180 MHz；频率 236 kHz；接口 UART；样本 86 组；偏移 0x91F5。
+配置 hsra72：阈值 89 %、掩码 0x46C4、样本 19 组、步长 21 KB、时钟 117 MHz。记录 hsra72：时钟 182 MHz；偏移 0xCB8E；温度 95 °C；重试 4 次；频率 168 kHz；电压 3.5 V。口径 hsra72：功率 424 mW；时钟 180 MHz；频率 236 kHz；接口 UART；样本 86 组；偏移 0x91F5。
 
 ## 核心要点（8 条）（ewolmk）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-006） |
 | `python3 scripts/check_checklist.py --file mutation-report-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-006） |
 
-口径 hsra72：接口 CAN、总线 DMA、校验 0x56D2、电流 254 mA、偏移 0xDA9F、阈值 92 %。 口径 hsra72：样本 54 份；偏移 0xCB8E；总线 I2C；接口 I2C；频率 551 kHz；校验 0x462D。 示例 hsra72：总线 PWM、校验 0x6878、接口 CAN、频率 121 kHz、时钟 145 MHz。
+口径 hsra72：接口 CAN、总线 DMA、校验 0x56D2、电流 254 mA、偏移 0xDA9F、阈值 92 %。口径 hsra72：样本 54 份；偏移 0xCB8E；总线 I2C；接口 I2C；频率 551 kHz；校验 0x462D。示例 hsra72：总线 PWM、校验 0x6878、接口 CAN、频率 121 kHz、时钟 145 MHz。
 
 ```markdown
 # 清单模板：变异测试报告模板（D18-deepen-006）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010EF / 24 MHz / 249 ms / 3.2 V / 73% / 303 KB / R06-D18 / E0603 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010EF / 24 MHz / 249 ms / 3.2 V / 73% / 303 KB / E0603 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ewolmk）
 
-归档 hsra72：校验 0x8C3D；总线 UART；频率 351 kHz；电压 3.5 V；偏移 0xDA9F。 复核 hsra72：功率 254 mW、电压 3.4 V、温度 30 °C、掩码 0x71DC。 基线 hsra72：功率 409 mW；总线 I2C；掩码 0x288F；校验 0x867B；时钟 230 MHz；样本 98 组；命令 cp templates/test-plan.md docs/test-plan.md。
+归档 hsra72：校验 0x8C3D；总线 UART；频率 351 kHz；电压 3.5 V；偏移 0xDA9F。复核 hsra72：功率 254 mW、电压 3.4 V、温度 30 °C、掩码 0x71DC。基线 hsra72：功率 409 mW；总线 I2C；掩码 0x288F；校验 0x867B；时钟 230 MHz；样本 98 组；命令 cp templates/test-plan.md docs/test-plan.md。
 
-基线 hsra72：总线 SPI，超时 417 ms，重试 4 轮，掩码 0x71DC。 配置 hsra72：校验 0x8C3D；总线 UART；阈值 71 %；超时 447 ms；温度 81 °C；功率 404 mW。 配置 hsra72：校验 0x8C3D，电压 2.2 V，阈值 82 %，掩码 0x71DC。
+基线 hsra72：总线 SPI，超时 417 ms，重试 4 轮，掩码 0x71DC。配置 hsra72：校验 0x8C3D；总线 UART；阈值 71 %；超时 447 ms；温度 81 °C；功率 404 mW。配置 hsra72：校验 0x8C3D，电压 2.2 V，阈值 82 %，掩码 0x71DC。
 
-跟踪 hsra72：电压 1.9 V，时钟 117 MHz，电流 105 mA，超时 595 ms。 对照 hsra72：校验 0x8C3D；温度 86 °C；掩码 0x288F；偏移 0xC4FF；阈值 86 %；功率 505 mW。 示例 hsra72：接口 GPIO，重试 4 次，频率 594 kHz，偏移 0xC4FF，总线 GPIO。 基线 hsra72：掩码 0x3F86，阈值 68 %，超时 274 ms，接口 DMA，频率 313 kHz，温度 20 °C。 验收 hsra72：掩码 0x3F86；步长 14 B；校验 0x56D2；超时 317 ms。
+跟踪 hsra72：电压 1.9 V，时钟 117 MHz，电流 105 mA，超时 595 ms。对照 hsra72：校验 0x8C3D；温度 86 °C；掩码 0x288F；偏移 0xC4FF；阈值 86 %；功率 505 mW。示例 hsra72：接口 GPIO，重试 4 次，频率 594 kHz，偏移 0xC4FF，总线 GPIO。基线 hsra72：掩码 0x3F86，阈值 68 %，超时 274 ms，接口 DMA，频率 313 kHz，温度 20 °C。验收 hsra72：掩码 0x3F86；步长 14 B；校验 0x56D2；超时 317 ms。
 
 ## 关联阅读（ewolmk）
 
-- R06 基础页：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
-- 同模块 R06 关联页（D18-new-007）：[r06-007-flaky-triage-template.md](r06-007-flaky-triage-template.md)
+- 基础页：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
+- 同模块关联页（D18-new-007）：[r06-007-flaky-triage-template.md](r06-007-flaky-triage-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ewolmk）
 
-样例 hsra72：频率 399 kHz，步长 27 KB，接口 CAN，重试 1 次，校验 0xE5D0。 样例 hsra72：接口 ADC；超时 497 ms；功率 687 mW；阈值 70 %；温度 66 °C。 复核 hsra72：超时 255 ms，接口 ADC，样本 42 条，总线 GPIO，电流 521 mA，步长 51 B。 验收 hsra72：总线 CAN，电压 2.5 V，接口 I2C，电流 403 mA。 提醒 hsra72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试报告模板」记录不符以官方最新页面为准。 核对 hsra72：记录 D18-deepen-006 的主题为「变异测试报告模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+样例 hsra72：频率 399 kHz，步长 27 KB，接口 CAN，重试 1 次，校验 0xE5D0。样例 hsra72：接口 ADC；超时 497 ms；功率 687 mW；阈值 70 %；温度 66 °C。复核 hsra72：超时 255 ms，接口 ADC，样本 42 条，总线 GPIO，电流 521 mA，步长 51 B。验收 hsra72：总线 CAN，电压 2.5 V，接口 I2C，电流 403 mA。提醒 hsra72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试报告模板」记录不符以官方最新页面为准。核对 hsra72：记录 D18-deepen-006 的主题为「变异测试报告模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：属性测试模板—— 失败案例、复现验证与清单](./r06-deepen-005-property-test-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：Flaky 排查单—— 失败案例、复现验证与清单](./r06-deepen-007-flaky-triage-template.md)

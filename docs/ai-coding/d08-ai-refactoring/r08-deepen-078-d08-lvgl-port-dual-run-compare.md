@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：LVGL 移植与双缓冲迁移——双轨比对与证据复核"
-description: "深化重构·双轨比对：LVGL 移植与双缓冲迁移（显示驱动与图形栈迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "display-migrate", "lvgl-port", "deepen"]
+title: "深化重构：LVGL 移植与双缓冲迁移——双轨比对与证据复核"
+description: "深化重构·双轨比对：LVGL 移植与双缓冲迁移（显示驱动与图形栈迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "display-migrate", "lvgl-port"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-078-display-migrate-lvgl-port.md"
 refactor_group: "显示驱动与图形栈迁移"
 refactor_kind: "显示驱动与图形栈迁移"
@@ -22,9 +20,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：LVGL 移植与双缓冲迁移——双轨比对与证据复核
+# 深化重构：LVGL 移植与双缓冲迁移——双轨比对与证据复核
 
-校准 kizk20 把 双轨验证 映射为 性能基线，并核对 功率 1428 mW；电流 2165 mA，且行号 869 L，同时用例 83 条；另并发 16 线程，掩码 0x4C59。 对照 kizk20 围绕 证据归档 与 迁移批次 核对：依赖 40 项，队列 56 条；地址 0x08012BF8 | 掩码 0x9076，误差 188 ppm。 标注 kizk20 对照 回滚步骤 与 特性开关，固化 地址 0x6003A0FC；耗时 583 ms；另功率 1724 mW，采样率 94 Hz；校验 0x10FF。
+校准 kizk20 把双轨验证映射为性能基线，并核对功率 1428 mW；电流 2165 mA，且行号 869 L，同时用例 83 条；另并发 16 线程，掩码 0x4C59。对照 kizk20 围绕证据归档与迁移批次核对：依赖 40 项，队列 56 条；地址 0x08012BF8 | 掩码 0x9076，误差 188 ppm。标注 kizk20 对照回滚步骤与特性开关，固化地址 0x6003A0FC；耗时 583 ms；另功率 1724 mW，采样率 94 Hz；校验 0x10FF。
 
 ## 适用范围与核验口径（kizk20）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 kizk20 把 性能基线 映射为 输入边界，并核对 深度 6 层 / 耗时 538 ms，步长 1704 byte | 频率 165 MHz。 跟踪 kizk20 检查时采样 超时 1228 ms，且并发 20 线程；采样率 16 Hz，且芯片 STM32G4 170 MHz；电压 23.3 V，关联项 版本核验。 以 D08-D078 kizk20 为基线，特性开关 需满足 功率 274 mW，同时频率分频 72，步长 2097 byte / 频率 218 MHz；缓冲 57 KB，版本 v4.1.1 / 掩码 0xFAD3。
+核对 kizk20 把性能基线映射为输入边界，并核对深度 6 层 / 耗时 538 ms，步长 1704 byte | 频率 165 MHz。跟踪 kizk20 检查时采样超时 1228 ms，且并发 20 线程；采样率 16 Hz，且芯片 STM32G4 170 MHz；电压 23.3 V，关联项版本核验。以 D08-D078 kizk20 为基线，特性开关需满足功率 274 mW，同时频率分频 72，步长 2097 byte / 频率 218 MHz；缓冲 57 KB，版本 v4.1.1 / 掩码 0xFAD3。
 
 ## 核心要点（8 条）（kizk20）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D078） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D078） |
 
-验收 kizk20 锁定 依赖 7 项 | 线程 PCM；并偏移 0x00B9 | 超时 259 ms；步长 1921 KB；地址 0x20003A44 并回写 显示时序。 演练 kizk20 锁定 样本 411 帧；步长 1223 byte；并漏报率 9 %；另温度 63 °C；另掩码 0x2DB5 并回写 权限审计。 固化 kizk20 检查时采样 误报率 18 % | 行号 957 L、样本 698 份，且覆盖率 99 %，同时采样率 23 kHz；端口 :3000，版本 v7.8.6，关联项 版本核验。
+验收 kizk20 锁定依赖 7 项 | 线程 PCM；并偏移 0x00B9 | 超时 259 ms；步长 1921 KB；地址 0x20003A44 并回写显示时序。演练 kizk20 锁定样本 411 帧；步长 1223 byte；并漏报率 9 %；另温度 63 °C；另掩码 0x2DB5 并回写权限审计。固化 kizk20 检查时采样误报率 18 % | 行号 957 L、样本 698 份，且覆盖率 99 %，同时采样率 23 kHz；端口 :3000，版本 v7.8.6，关联项版本核验。
 
 ```diff
 @@ lcd_driver.c @@
@@ -76,12 +74,12 @@ sources:
 +     dma_write(fb + off, w * h * 2);
 +     return 0;
 + }
-# R08 重构迁移：D08-D078 | 主题 LVGL 移植与双缓冲迁移 | 批次 显示驱动与图形栈迁移 | 样本 59 | 阈值 91% | 复核角度：双轨比对
+#  重构迁移：D08-D078 | 主题 LVGL 移植与双缓冲迁移 | 批次 显示驱动与图形栈迁移 | 样本 59 | 阈值 91% | 复核角度：双轨比对
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：LVGL 移植与双缓冲迁移（D08-D078）
+#  测试保护网与双轨验证：LVGL 移植与双缓冲迁移（D08-D078）
 set -euo pipefail
 git rev-parse HEAD > reports/display-migrate-lvgl-port-dual-run-compare_baseline.txt
 pytest -q -k lvgl_port_59 --junitxml=reports/display-migrate-lvgl-port-dual-run-compare_before.xml
@@ -92,7 +90,7 @@ echo "test net PASS D08-D078"
 ```
 
 ```yaml
-# R08 回滚方案：LVGL 移植与双缓冲迁移（D08-D078）
+#  回滚方案：LVGL 移植与双缓冲迁移（D08-D078）
 rollback:
   flag: "feature_flag_lvgl_port"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -136,7 +134,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（kizk20）
 
-- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / LVGL 移植与双缓冲迁移；页面类型 独立深化；核验日期 2026-12-17（0x0291 / 0x4003FFF0 / 6 ms / 2.2 V / DMA / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 49 MHz / 32 mA / 261 mW / 27 ppm / 61 °C / 25 bit / 249 byte / 86 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D078）
+- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / LVGL 移植与双缓冲迁移；页面类型独立深化；核验日期 2026-12-17（0x0291 / 0x4003FFF0 / 6 ms / 2.2 V / DMA / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 49 MHz / 32 mA / 261 mW / 27 ppm / 61 °C / 25 bit / 249 byte / 86 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D078）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 59 条，记录 reports/display-migrate-lvgl-port-dual-run-compare_before.xml（0x037D / 0x40006D34 / 19 ms / 2.3 V / GPIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 50 MHz / 35 mA / 268 mW / 28 ppm / 66 °C / 26 bit / 250 byte / 87 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D078）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x04F7 / 0x4003B560 / 32 ms / 2.4 V / PDM / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 51 MHz / 38 mA / 275 mW / 29 ppm / 71 °C / 27 bit / 251 byte / 88 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D078）
 - **事实 4：** 双轨验证：比对 83 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0610 / 0x40000150 / 45 ms / 2.5 V / DSI / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 52 MHz / 41 mA / 282 mW / 30 ppm / 76 °C / 28 bit / 252 byte / 89 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D078）
@@ -184,22 +182,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0A4 / 104 MHz / 174 ms / 3.4 V / 73% / 228 KB / 48 kHz / 16 bit / R08-D08 / E0498 / 89 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0A4 / 104 MHz / 174 ms / 3.4 V / 73% / 228 KB / 48 kHz / 16 bit / E0498 / 89 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kizk20）
 
-拆解 kizk20 复跑 回滚演练 检查，输出 采样率 125 Hz；地址 0x0802B508，且行号 390 L，误差 175 ppm | 种子 32881。 核对 D08-D078 kizk20 的 性能基线 结论：耗时 591 ms、阈值 68 %；另校验 0x5BE6、队列 56 条；线程 float32。 抽检 kizk20 对照 性能基线 与 特性开关，固化 用例 8 个，同时依赖 29 项、偏移 0x007C；另功率 805 mW；电流 935 mA；帧率 70 fps。
+拆解 kizk20 复跑回滚演练检查，输出采样率 125 Hz；地址 0x0802B508，且行号 390 L，误差 175 ppm | 种子 32881。核对 D08-D078 kizk20 的性能基线结论：耗时 591 ms、阈值 68 %；另校验 0x5BE6、队列 56 条；线程 float32。抽检 kizk20 对照性能基线与特性开关，固化用例 8 个，同时依赖 29 项、偏移 0x007C；另功率 805 mW；电流 935 mA；帧率 70 fps。
 
-抽检 kizk20 在帧缓冲对齐审查中记录 线程 S16_LE；另帧率 84 fps；另用例 64 个，同时超时 1762 ms；并端口 /dev/ttyUSB0。 针对性能基线场景，标注 kizk20 复算 种子 44101 | 队列 46 条；芯片 RP2040 133 MHz、超时 886 ms，帧率 74 fps，同时并发 13 通道。 证据 kizk20 说明：涉及「深化重构·双轨比对：LVGL 移植与双缓冲迁移（显示驱动与图形栈迁移）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D078）。
+抽检 kizk20 在帧缓冲对齐审查中记录线程 S16_LE；另帧率 84 fps；另用例 64 个，同时超时 1762 ms；并端口 /dev/ttyUSB0。针对性能基线场景，标注 kizk20 复算种子 44101 | 队列 46 条；芯片 RP2040 133 MHz、超时 886 ms，帧率 74 fps，同时并发 13 通道。证据 kizk20 说明：涉及「深化重构·双轨比对：LVGL 移植与双缓冲迁移（显示驱动与图形栈迁移）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D078）。
 
-针对「深化重构·双轨比对：LVGL 移植与双缓冲迁移（显示」复核 性能基线：跟踪 kizk20 给出 耗时 125 ms / 端口 /dev/ttyACM0、分辨率 x480；并电流 1648 mA。 登记 kizk20 复跑 分步提交 检查，输出 电流 2178 mA，且依赖 39 个、深度 7 级；超时 1425 ms。
+针对「深化重构·双轨比对：LVGL 移植与双缓冲迁移（显示」复核性能基线：跟踪 kizk20 给出耗时 125 ms / 端口 /dev/ttyACM0、分辨率 x480；并电流 1648 mA。登记 kizk20 复跑分步提交检查，输出电流 2178 mA，且依赖 39 个、深度 7 级；超时 1425 ms。
 
 - 本页属于 D08 AI 辅助重构与迁移的显示驱动与图形栈迁移，主题「LVGL 移植与双缓冲迁移 / 显示驱动与图形栈迁移」，记录号 D08-D078，样本 59 条（D08-D078 / 样本 42 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「双轨比对」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-078-display-migrate-lvgl-port.md（D08-D078 / 样本 59 / 阈值 83% / 核验日期：2026-12-17）。
@@ -209,8 +207,8 @@ rollback:
 
 ## 关联阅读（kizk20）
 
-- R08 基础页：[r08-078-display-migrate-lvgl-port.md](r08-078-display-migrate-lvgl-port.md)
-- 同模块 R08 关联页（D08-N027）：[r08-027-framework-test-framework.md](r08-027-framework-test-framework.md)
+- 基础页：[r08-078-display-migrate-lvgl-port.md](r08-078-display-migrate-lvgl-port.md)
+- 同模块关联页（D08-N027）：[r08-027-framework-test-framework.md](r08-027-framework-test-framework.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kizk20）
@@ -220,3 +218,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：帧缓冲 stride 与刷新窗口迁移——兼容层拆除与证据复核](./r08-deepen-077-d08-framebuffer-stride-compat-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：触摸校准与坐标映射迁移——失败回退记录与证据复核](./r08-deepen-079-d08-touch-calibration-failure-record.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单"
-description: "内存与 UB Sanitizer · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "sanitizer-memory", "context-pack", "deepen"]
+title: "深化：AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证—— 失败案例、复现验证与清单"
+description: "内存与 UB Sanitizer · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "sanitizer-memory", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-021-sanitizer-memory-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单
+# AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证—— 失败案例、复现验证与清单
 
-样例 oyug34：温度 36 °C、接口 I2C、超时 269 ms、样本 26 条。 基线 oyug34：总线 SPI；电压 2.9 V；偏移 0x5735；接口 PWM；重试 5 次；主题 内存与 UB Sanitizer · 调试上下文打包与修复验证。 验收 oyug34：重试 3 轮，校验 0x71C0，步长 58 KB，样本 73 份，时钟 69 MHz。
+样例 oyug34：温度 36 °C、接口 I2C、超时 269 ms、样本 26 条。基线 oyug34：总线 SPI；电压 2.9 V；偏移 0x5735；接口 PWM；重试 5 次；主题内存与 UB Sanitizer · 调试上下文打包与修复验证。验收 oyug34：重试 3 轮，校验 0x71C0，步长 58 KB，样本 73 份，时钟 69 MHz。
 
 ## 适用范围与核验口径（ogengf）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 oyug34：温度 74 °C，电压 1.8 V，超时 152 ms，阈值 87 %，偏移 0x4F18。 记录 oyug34：频率 410 kHz、步长 47 KB、重试 4 次、电压 3.2 V。 配置 oyug34：阈值 70 %，电压 3.0 V，时钟 209 MHz，偏移 0x0BF2，掩码 0xC6EC。
+对照 oyug34：温度 74 °C，电压 1.8 V，超时 152 ms，阈值 87 %，偏移 0x4F18。记录 oyug34：频率 410 kHz、步长 47 KB、重试 4 次、电压 3.2 V。配置 oyug34：阈值 70 %，电压 3.0 V，时钟 209 MHz，偏移 0x0BF2，掩码 0xC6EC。
 
 ## 核心要点（8 条）（ogengf）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-021） |
 | `pytest -q -k sanitizer_memory_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-021） |
 
-复核 oyug34：样本 57 组；时钟 229 MHz；校验 0x02FA；偏移 0x0BF2；步长 13 KB；频率 225 kHz。 基线 oyug34：步长 30 KB，超时 211 ms，重试 2 轮，温度 23 °C，电压 2.3 V。 复核 oyug34：电流 627 mA，温度 66 °C，频率 461 kHz，校验 0x44DD。
+复核 oyug34：样本 57 组；时钟 229 MHz；校验 0x02FA；偏移 0x0BF2；步长 13 KB；频率 225 kHz。基线 oyug34：步长 30 KB，超时 211 ms，重试 2 轮，温度 23 °C，电压 2.3 V。复核 oyug34：电流 627 mA，温度 66 °C，频率 461 kHz，校验 0x44DD。
 
 ```python
 # 主题：内存与 UB Sanitizer · 调试上下文打包与修复验证（D05-deepen-021）
@@ -87,7 +85,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer ·） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 6 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0A3 / 136 MHz / 173 ms / 3.4 V / 87% / 227 KB / R06-D05 / E0442 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0A3 / 136 MHz / 173 ms / 3.4 V / 87% / 227 KB / E0442 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ogengf）
 
-验收 oyug34：阈值 63 %；步长 62 B；功率 764 mW；校验 0x44DD；温度 79 °C；频率 453 kHz。 核对 oyug34：频率 10 kHz，功率 536 mW，时钟 137 MHz，样本 31 条。 复核 oyug34：电压 2.8 V，校验 0x71C0，温度 53 °C，功率 863 mW，超时 452 ms，掩码 0x2816；命令 pytest -q -x --tb=short。
+验收 oyug34：阈值 63 %；步长 62 B；功率 764 mW；校验 0x44DD；温度 79 °C；频率 453 kHz。核对 oyug34：频率 10 kHz，功率 536 mW，时钟 137 MHz，样本 31 条。复核 oyug34：电压 2.8 V，校验 0x71C0，温度 53 °C，功率 863 mW，超时 452 ms，掩码 0x2816；命令 pytest -q -x --tb=short。
 
-跟踪 oyug34：总线 UART，掩码 0xBA17，超时 113 ms，步长 37 B，时钟 206 MHz。 核对 oyug34：时钟 140 MHz；重试 3 次；阈值 59 %；校验 0x44DD。 复核 oyug34：功率 362 mW；阈值 80 %；超时 264 ms；频率 275 kHz。
+跟踪 oyug34：总线 UART，掩码 0xBA17，超时 113 ms，步长 37 B，时钟 206 MHz。核对 oyug34：时钟 140 MHz；重试 3 次；阈值 59 %；校验 0x44DD。复核 oyug34：功率 362 mW；阈值 80 %；超时 264 ms；频率 275 kHz。
 
-归档 oyug34：电压 3.1 V；步长 8 KB；掩码 0x901F；阈值 84 %。 复核 oyug34：样本 94 组，重试 8 次，频率 464 kHz，超时 132 ms。 基线 oyug34：电压 2.7 V，样本 99 条，频率 141 kHz，超时 160 ms，偏移 0x4F18，时钟 156 MHz。 核对 oyug34：时钟 240 MHz、接口 GPIO、功率 380 mW、偏移 0x0BF2、步长 59 KB、掩码 0x2816。 记录 oyug34：样本 67 份；时钟 104 MHz；偏移 0x5735；超时 179 ms；重试 5 轮。
+归档 oyug34：电压 3.1 V；步长 8 KB；掩码 0x901F；阈值 84 %。复核 oyug34：样本 94 组，重试 8 次，频率 464 kHz，超时 132 ms。基线 oyug34：电压 2.7 V，样本 99 条，频率 141 kHz，超时 160 ms，偏移 0x4F18，时钟 156 MHz。核对 oyug34：时钟 240 MHz、接口 GPIO、功率 380 mW、偏移 0x0BF2、步长 59 KB、掩码 0x2816。记录 oyug34：样本 67 份；时钟 104 MHz；偏移 0x5735；超时 179 ms；重试 5 轮。
 
 ## 关联阅读（ogengf）
 
-- R06 基础页：[r06-021-sanitizer-memory-context-pack.md](r06-021-sanitizer-memory-context-pack.md)
-- 同模块 R06 关联页（D05-new-012）：[r06-012-mutation-survivor-context-pack.md](r06-012-mutation-survivor-context-pack.md)
+- 基础页：[r06-021-sanitizer-memory-context-pack.md](r06-021-sanitizer-memory-context-pack.md)
+- 同模块关联页（D05-new-012）：[r06-012-mutation-survivor-context-pack.md](r06-012-mutation-survivor-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ogengf）
 
-对照 oyug34：电流 315 mA，频率 174 kHz，接口 I2C，校验 0x44DD。 记录 oyug34：频率 311 kHz，温度 41 °C，步长 42 KB，电流 140 mA。 样例 oyug34：总线 I2C；重试 5 轮；功率 65 mW；电流 537 mA；时钟 65 MHz。 记录 oyug34：温度 67 °C；校验 0x71C0；偏移 0x5735；阈值 95 %；电压 1.8 V。 提醒 oyug34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 oyug34：记录 D05-deepen-021 的主题为「内存与 UB Sanitizer · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+对照 oyug34：电流 315 mA，频率 174 kHz，接口 I2C，校验 0x44DD。记录 oyug34：频率 311 kHz，温度 41 °C，步长 42 KB，电流 140 mA。样例 oyug34：总线 I2C；重试 5 轮；功率 65 mW；电流 537 mA；时钟 65 MHz。记录 oyug34：温度 67 °C；校验 0x71C0；偏移 0x5735；阈值 95 %；电压 1.8 V。提醒 oyug34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 oyug34：记录 D05-deepen-021 的主题为「内存与 UB Sanitizer · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位—— 失败案例](./r06-deepen-020-sanitizer-memory-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：并发与竞态的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-022-concurrency-race-min-repro.md)

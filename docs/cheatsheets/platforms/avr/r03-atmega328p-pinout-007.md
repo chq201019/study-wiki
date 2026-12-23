@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让（Arduino Nano V3 · R03-007）"
-description: "ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让（Arduino Nano V3）"
+description: "ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega328p"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Nano V3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让（Arduino Nano V3 · R03-007）
+# ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让（Arduino Nano V3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-007
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: SPI Flash/存储启动占用引脚避让 | 适用: Arduino Nano V3 | SPI 主机模式 0，F_CPU/16 */
 #include <avr/io.h>
 void r03_spi_xfer(void) {
@@ -81,7 +79,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（Arduino Nano V3）的「SPI Flash/存储启动占用引脚避让」时，把 D11（PB3/OC2A/MOSI/PWM） 作为入口、D13（PB5/SCK/板载 LED） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（Arduino Nano V3）的「SPI Flash/存储启动占用引脚避让」时，把 D11（PB3/OC2A/MOSI/PWM） 作为入口、D13（PB5/SCK/板载 LED） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI Flash/存储启动占用引脚避让」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（Arduino Nano V3）：围绕「SPI Flash/存储启动占用引脚避让」在 D11（PB3/OC2A/MOSI/PWM） 上搭建最小测试，记录 `arduino-cli compile --fqbn arduino:avr:uno` 的输出，并查验 `SPCR` 的读回值。
-- 任务 B：以 D13（PB5/SCK/板载 LED） 作交叉查验，对照 `SPSR` 与 `D12（PB4/MISO）` 查验波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 D13（PB5/SCK/板载 LED） 作交叉查验，对照 `SPSR` 与 `D12（PB4/MISO）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 时钟超过从机上限或走线过长」边界场景，按本篇定位步骤排查并用 `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | ATmega328P | Arduino Nano V3
+#  复核命令单 | ATmega328P | Arduino Nano V3
 # 主题: SPI Flash/存储启动占用引脚避让 | 总线: SPI | 焦点: D11（PB3/OC2A/MOSI/PWM）
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI 移位寄存器 74HC595（D13/D11/D12）；D11（PB3/OC2A/MOSI/PWM） | D11（PB3/OC2A/MOSI/PWM） / D13（PB5/SCK/板载 LED） 复用与电平核对 | R03-007-P855 |
-| 寄存器与标志 | SPDR / SPSR | 示例地址 0x2B；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-007-R611 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T851 |
-| 错误注入与恢复 | CPOL/CPHA 与从机不一致导致读回 0x00/0xFF | 轮询超时 44 ms；清标志后重试并记录波形 | R03-007-E875 |
-| 复核命令与证据 | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | Arduino Nano V3；保留日志/抓包/寄存器读回 | R03-007-C075 |
+| 本页引脚组合 | SPI 移位寄存器 74HC595（D13/D11/D12）；D11（PB3/OC2A/MOSI/PWM） | D11（PB3/OC2A/MOSI/PWM） / D13（PB5/SCK/板载 LED） 复用与电平核对 | |
+| 寄存器与标志 | SPDR / SPSR | 示例地址 0x2B；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CPOL/CPHA 与从机不一致导致读回 0x00/0xFF | 轮询超时 44 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | Arduino Nano V3；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：SPI 移位寄存器 74HC595（D13/D11/D12） → SPDR → CPOL/CPHA 与从机不一致导致读回 0x00/0xFF → `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-atmega328p-spi-0063；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x1A 0x92 0xA2 0xEB` | SPI 命令/回读字节比对 | R03-007-V105 |
-| V2 | `0x9F 0xEC 0xAD 0x93 0xC5` | SPI 命令/回读字节比对 | R03-007-V786 |
-| V3 | `0x9F 0xC4 0xE4 0x3E 0x27` | SPI 命令/回读字节比对 | R03-007-V048 |
-| V4 | `0x9F 0x90 0xDD 0x5B 0x5D` | SPI 命令/回读字节比对 | R03-007-V064 |
-| V5 | `0x9F 0x06 0xAB 0xAF 0x86` | SPI 命令/回读字节比对 | R03-007-V328 |
-| V6 | `0x9F 0x6C 0x40 0x10 0xD0` | SPI 命令/回读字节比对 | R03-007-V802 |
-| V7 | `0x9F 0x1A 0xDF 0xCA 0x9E` | SPI 命令/回读字节比对 | R03-007-V193 |
-| V8 | `0x9F 0xA4 0xDC 0x29 0x8C` | SPI 命令/回读字节比对 | R03-007-V110 |
+| V1 | `0x9F 0x1A 0x92 0xA2 0xEB` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xEC 0xAD 0x93 0xC5` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xC4 0xE4 0x3E 0x27` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x90 0xDD 0x5B 0x5D` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x06 0xAB 0xAF 0x86` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x6C 0x40 0x10 0xD0` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x1A 0xDF 0xCA 0x9E` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xA4 0xDC 0x29 0x8C` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2B; SPEED=300000; BITRATE=125k; SAMPLE=85; TIMEOUT_MS=44
-echo 'R03-007 spi atmega328p 478702'
+echo ' spi atmega328p 478702'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-007 spi atmega328p 478702'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-atmega328p-pinout-008.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-pinout-008.md)
+- [上一轮同类速查表](./r02-atmega328p-pinout-007.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用（Arduino Uno R](./r03-atmega328p-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：SPI 串联电阻与电平转换引脚（ATmega328P-PU](./r03-atmega328p-pinout-008.md)

@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：长度守恒 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：长度守恒：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "length"]
+title: "属性测试与不变量：长度守恒的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：长度守恒：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "length"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：长度守恒 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：长度守恒的随机生成、收缩反例与固定种子复现
 
-口径 npcg69：阈值 91 %；重试 8 次；步长 53 KB；掩码 0x6C0C。 归档 npcg69：功率 434 mW；接口 I2C；阈值 64 %；步长 28 KB；超时 84 ms；样本 96 条；主题 属性测试与不变量：长度守恒。 样例 npcg69：步长 59 B；电流 579 mA；功率 531 mW；温度 26 °C；时钟 121 MHz。
+口径 npcg69：阈值 91 %；重试 8 次；步长 53 KB；掩码 0x6C0C。归档 npcg69：功率 434 mW；接口 I2C；阈值 64 %；步长 28 KB；超时 84 ms；样本 96 条；主题属性测试与不变量：长度守恒。样例 npcg69：步长 59 B；电流 579 mA；功率 531 mW；温度 26 °C；时钟 121 MHz。
 
 ## 适用范围与核验口径（zzlvcx）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 npcg69：步长 64 B、频率 734 kHz、接口 ADC、掩码 0x6C0C、超时 191 ms。 对照 npcg69：重试 4 次，样本 41 份，电压 3.3 V，偏移 0xAEE5。 样例 npcg69：频率 84 kHz；总线 UART；时钟 36 MHz；偏移 0xAEE5；电流 179 mA；阈值 60 %。
+核对 npcg69：步长 64 B、频率 734 kHz、接口 ADC、掩码 0x6C0C、超时 191 ms。对照 npcg69：重试 4 次，样本 41 份，电压 3.3 V，偏移 0xAEE5。样例 npcg69：频率 84 kHz；总线 UART；时钟 36 MHz；偏移 0xAEE5；电流 179 mA；阈值 60 %。
 
 ## 核心要点（8 条）（zzlvcx）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k length_conservation` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-057） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-057） |
 
-核对 npcg69：电流 227 mA，重试 6 次，掩码 0xD6FC，电压 2.9 V，偏移 0x6DBB。 基线 npcg69：超时 538 ms，总线 I2C，时钟 67 MHz，频率 512 kHz，电流 569 mA。 配置 npcg69：阈值 86 %、温度 69 °C、样本 44 条、步长 2 B、掩码 0x5362。
+核对 npcg69：电流 227 mA，重试 6 次，掩码 0xD6FC，电压 2.9 V，偏移 0x6DBB。基线 npcg69：超时 538 ms，总线 I2C，时钟 67 MHz，频率 512 kHz，电流 569 mA。配置 npcg69：阈值 86 %、温度 69 °C、样本 44 条、步长 2 B、掩码 0x5362。
 
 ```python
 # 长度守恒 属性测试（Hypothesis 6.x，D06-new-057）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1021 record=D06-new-057"
 
 ## 可核验事实清单（10 条）（zzlvcx）
 
-- **事实 1：** 记录 D06-new-057：长度守恒 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest --hypothesis-show-statistics`（0x04C8 / 219 ms / 2.0 V / ADC / E0156 / 核验日期：2026-12-17）（D06-new-057）
+- **事实 1：** 记录 D06-new-057：长度守恒使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest --hypothesis-show-statistics`（0x04C8 / 219 ms / 2.0 V / ADC / E0156 / 核验日期：2026-12-17）（D06-new-057）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「长度守恒」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0962 / 232 ms / 2.1 V / SPI / E0159 / 核验日期：2026-12-17）（D06-new-057）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x0DE8 / 5 ms / 2.2 V / DMA / E0162 / 核验日期：2026-12-17）（D06-new-057）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0169 / 18 ms / 2.3 V / SPI / E0165 / 核验日期：2026-12-17）（D06-new-057）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1021 record=D06-new-057"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E062 / 128 MHz / 108 ms / 3.3 V / 76% / 162 KB / R06-D06 / E0431 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E062 / 128 MHz / 108 ms / 3.3 V / 76% / 162 KB / E0431 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zzlvcx）
 
-口径 npcg69：掩码 0x8329，总线 DMA，样本 86 组，接口 I2C，阈值 55 %，超时 95 ms。 示例 npcg69：频率 526 kHz；时钟 56 MHz；功率 747 mW；接口 ADC；步长 12 KB；样本 47 组。 对照 npcg69：超时 132 ms；步长 7 KB；校验 0x4A9A；偏移 0xAEE5；频率 376 kHz；阈值 66 %；命令 pytest --hypothesis-show-statistics。
+口径 npcg69：掩码 0x8329，总线 DMA，样本 86 组，接口 I2C，阈值 55 %，超时 95 ms。示例 npcg69：频率 526 kHz；时钟 56 MHz；功率 747 mW；接口 ADC；步长 12 KB；样本 47 组。对照 npcg69：超时 132 ms；步长 7 KB；校验 0x4A9A；偏移 0xAEE5；频率 376 kHz；阈值 66 %；命令 pytest --hypothesis-show-statistics。
 
-对照 npcg69：频率 185 kHz，重试 7 轮，掩码 0xD6FC，温度 76 °C，功率 419 mW，校验 0x3358。 示例 npcg69：频率 359 kHz；接口 DMA；总线 PWM；样本 94 条。 归档 npcg69：功率 729 mW，电流 866 mA，样本 105 条，重试 5 次。
+对照 npcg69：频率 185 kHz，重试 7 轮，掩码 0xD6FC，温度 76 °C，功率 419 mW，校验 0x3358。示例 npcg69：频率 359 kHz；接口 DMA；总线 PWM；样本 94 条。归档 npcg69：功率 729 mW，电流 866 mA，样本 105 条，重试 5 次。
 
-基线 npcg69：重试 2 次，阈值 58 %，步长 37 KB，功率 730 mW。 验收 npcg69：样本 32 组，重试 1 次，偏移 0x02C0，电流 792 mA，阈值 70 %，电压 2.4 V。 复核 npcg69：校验 0x0F80，接口 SPI，功率 225 mW，阈值 94 %。 样例 npcg69：重试 5 轮；掩码 0x8623；时钟 229 MHz；偏移 0xAEE5。 对照 npcg69：频率 256 kHz、校验 0x8F32、电流 106 mA、总线 I2C、阈值 85 %。
+基线 npcg69：重试 2 次，阈值 58 %，步长 37 KB，功率 730 mW。验收 npcg69：样本 32 组，重试 1 次，偏移 0x02C0，电流 792 mA，阈值 70 %，电压 2.4 V。复核 npcg69：校验 0x0F80，接口 SPI，功率 225 mW，阈值 94 %。样例 npcg69：重试 5 轮；掩码 0x8623；时钟 229 MHz；偏移 0xAEE5。对照 npcg69：频率 256 kHz、校验 0x8F32、电流 106 mA、总线 I2C、阈值 85 %。
 
 ## 关联阅读（zzlvcx）
 
-- R06 配套深化页：[r06-deepen-057-d06-property-length-conservation.md](r06-deepen-057-d06-property-length-conservation.md)
-- 同模块 R06 关联页（D06-new-085）：[r06-085-d06-flaky-network-race.md](r06-085-d06-flaky-network-race.md)
+- 配套深化页：[r06-deepen-057-d06-property-length-conservation.md](r06-deepen-057-d06-property-length-conservation.md)
+- 同模块关联页（D06-new-085）：[r06-085-d06-flaky-network-race.md](r06-085-d06-flaky-network-race.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 omo53：样本 17 条，阈值 74%，超时 265 ms，校验 0x0688，I2C 总线 35 MHz，主题 属性测试与不变量：长度守恒，核验日期 2026-12-17。 记录 omo53：样本 35 条，阈值 74%，超时 244 ms，校验 0x062E，DMA 总线 210 MHz，主题 属性测试与不变量：长度守恒，核验日期 2026-12-17。 记录 omo53：样本 67 条，阈值 69%，超时 491 ms，校验 0x05AD，UART 总线 236 MHz，主题 属性测试与不变量：长度守恒，核验日期 2026-12-17。 记录 omo53：样本 12 条，阈值 87%，超时 326 ms，校验 0x0442，CAN 总线 83 MHz，主题 属性测试与不变量：长度守恒，核验日期 2026-12-17。
+记录 omo53：样本 17 条，阈值 74%，超时 265 ms，校验 0x0688，I2C 总线 35 MHz，主题属性测试与不变量：长度守恒，核验日期 2026-12-17。记录 omo53：样本 35 条，阈值 74%，超时 244 ms，校验 0x062E，DMA 总线 210 MHz，主题属性测试与不变量：长度守恒，核验日期 2026-12-17。记录 omo53：样本 67 条，阈值 69%，超时 491 ms，校验 0x05AD，UART 总线 236 MHz，主题属性测试与不变量：长度守恒，核验日期 2026-12-17。记录 omo53：样本 12 条，阈值 87%，超时 326 ms，校验 0x0442，CAN 总线 83 MHz，主题属性测试与不变量：长度守恒，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zzlvcx）
 
-样例 npcg69：总线 PWM；样本 35 份；频率 597 kHz；阈值 80 %；重试 6 轮；功率 868 mW。 基线 npcg69：接口 GPIO、功率 655 mW、样本 94 条、校验 0x4E25。 对照 npcg69：超时 317 ms，阈值 88 %，掩码 0xD6FC，功率 822 mW，电流 788 mA，接口 ADC。 记录 npcg69：掩码 0x8329，时钟 225 MHz，偏移 0x02C0，频率 11 kHz，功率 619 mW，温度 56 °C。 提醒 npcg69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：长度守恒」记录不符以官方最新页面为准。 核对 npcg69：记录 D06-new-057 的主题为「属性测试与不变量：长度守恒」，命令 pytest --hypothesis-show-statistics 的退出码与原始输出需一并归档。
+样例 npcg69：总线 PWM；样本 35 份；频率 597 kHz；阈值 80 %；重试 6 轮；功率 868 mW。基线 npcg69：接口 GPIO、功率 655 mW、样本 94 条、校验 0x4E25。对照 npcg69：超时 317 ms，阈值 88 %，掩码 0xD6FC，功率 822 mW，电流 788 mA，接口 ADC。记录 npcg69：掩码 0x8329，时钟 225 MHz，偏移 0x02C0，频率 11 kHz，功率 619 mW，温度 56 °C。提醒 npcg69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：长度守恒」记录不符以官方最新页面为准。核对 npcg69：记录 D06-new-057 的主题为「属性测试与不变量：长度守恒」，命令 pytest --hypothesis-show-statistics 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：解析幂等的随机生成、收缩反例与固定种子复现](./r06-056-d06-property-parser-idempotent.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：单调时钟的随机生成、收缩反例与固定种子复现](./r06-058-d06-property-monotonic-clock.md)

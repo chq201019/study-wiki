@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 工具链命令速查表：CMake/Kconfig 配置（STM32F407VGT6 · R02-001）"
-description: "STM32F4 工具链命令速查表：CMake/Kconfig 配置；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F4 工具链命令速查表：CMake/Kconfig 配置（STM32F407VGT6）"
+description: "STM32F4 工具链命令速查表：CMake/Kconfig 配置；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-f4"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-f4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F407VGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 工具链命令速查表：CMake/Kconfig 配置（STM32F407VGT6 · R02-001）
+# STM32F4 工具链命令速查表：CMake/Kconfig 配置（STM32F407VGT6）
 
-> **适用型号/版本**：STM32F4（代表：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32F4（代表：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · CMake/Kconfig 设置**：cmake --build build --target firmware；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（CMake/Kconfig 设定）**：设定前查验 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler 的校验/回读选项；HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） 典型于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **CMake/Kconfig 设置｜低功耗与功耗测量命令**：唤醒后 HSE 需重新起振；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 cmake --build build --target firmware 或外接电流表测试各模式电流与唤醒周期。
-11. **CMake/Kconfig 设置 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **CMake/Kconfig 设置 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · CMake/Kconfig 设定**：核验日期 2026-12-16；依据 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（CMake/Kconfig 设定） | `arm-none-eabi-gcc --version` | STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x | R02-001 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 构建/编译（CMake/Kconfig 设定） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeF4 v1.28.x（按本表版本） | R02-001 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 烧录/下载（CMake/Kconfig 设置） | `cmake --build build --target firmware` | STM32CubeF4 v1.28.x（按本篇版本） | R02-001 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 调试/寄存器查看（CMake/Kconfig 设置） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF4 v1.28.x（按本篇版本） | R02-001 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 日志/产物核验（CMake/Kconfig 设置） | `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` | STM32CubeF4 v1.28.x（按本篇版本） | R02-001 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 版本/环境排查（CMake/Kconfig 设定） | `arm-none-eabi-gcc --version` | STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 构建/编译（CMake/Kconfig 设定） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeF4 v1.28.x（按本表版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 烧录/下载（CMake/Kconfig 设置） | `cmake --build build --target firmware` | STM32CubeF4 v1.28.x（按本篇版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 调试/寄存器查看（CMake/Kconfig 设置） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF4 v1.28.x（按本篇版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 日志/产物核验（CMake/Kconfig 设置） | `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` | STM32CubeF4 v1.28.x（按本篇版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32F4 · 工具链命令 · CMake/Kconfig 配置（R02-001）
+# STM32F4 · 工具链命令 · CMake/Kconfig 配置（）
 # 适用: STM32F407VGT6 | SDK: STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x | 核验: 2026-12-16
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'R02-001 | CMake/Kconfig 配置 | arm-none-eabi-gcc --version'
+echo ' | CMake/Kconfig 配置 | arm-none-eabi-gcc --version'
 ```
 
 ## 使用与核验建议
 
-处理 STM32F4（STM32F407VGT6）的「CMake/Kconfig 设定」时，把 arm-none-eabi-gcc --version 作为入口、cmake --build build --target firmware 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4（STM32F407VGT6）的「CMake/Kconfig 设定」时，把 arm-none-eabi-gcc --version 作为入口、cmake --build build --target firmware 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-001 | CMake/Kconfig 配置 | arm-none-eabi-gcc --version'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「CMake/Kconfig 设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32F407VGT6）：围绕「CMake/Kconfig 设置」在 arm-none-eabi-gcc --version 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并查验 `SYSCFG_EXTICR1–4` 的读回值。
-- 任务 B：以 cmake --build build --target firmware 作交叉复核，对照 `TIM1_CR1` 与 `EXTI0` 复核周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 cmake --build build --target firmware 作交叉复核，对照 `TIM1_CR1` 与 `EXTI0` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 时钟偏差）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F407VGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F407VGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32F4 | STM32F407VGT6
+#  复核命令单 | STM32F4 | STM32F407VGT6
 # 主题: CMake/Kconfig 配置 | 焦点: arm-none-eabi-gcc --version
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-f4-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f4-toolchain-002.md)
+
+---
+
+**上一篇**：[STM32F4 移植/验证速查表：从 STM32L5 迁到 STM32F4——ADC/比较器迁移](./r02-stm32-f4-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 工具链命令速查表：OpenOCD/GDB 脚本（STM32F405RGT6](./r02-stm32-f4-toolchain-002.md)

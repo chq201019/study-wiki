@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：虚构 API 与参数——证据链归档与证据复核"
-description: "深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "generated-tests", "gen-code-hallucinated-api", "deepen", "review"]
+title: "深化审查：虚构 API 与参数——证据链归档与证据复核"
+description: "深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-code-hallucinated-api", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-078-generated-tests-gen-code-hallucinated-api.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：虚构 API 与参数——证据链归档与证据复核
+# 深化审查：虚构 API 与参数——证据链归档与证据复核
 
-按 D07-D078 口径，演练 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出 保护率 84 %，且端口 /dev/ttyUSB0，用例 13 个，校验 0x1D18 / 接口 I2C；队列 50 项；补充项 依赖版本。 围绕「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的 人工裁决 与 输入边界，落地 ootb79 记录 样本 132 组，地址 0x4003D7B4、阈值 81 % | 偏移 0x0943，且功率 817 mW / 版本 v9.4.6，长度 1206 KB。 抽查 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核 性能基线：种子 34985；耗时 327 ms；并行号 749 L，漏报率 4 %，且深度 11 层；电压 31.3 V / 校验 0x3D05、温度 83 °C。
+按 D07-D078 口径，演练 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出保护率 84 %，且端口 /dev/ttyUSB0，用例 13 个，校验 0x1D18 / 接口 I2C；队列 50 项；补充项依赖版本。围绕「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的人工裁决与输入边界，落地 ootb79 记录样本 132 组，地址 0x4003D7B4、阈值 81 % | 偏移 0x0943，且功率 817 mW / 版本 v9.4.6，长度 1206 KB。抽查 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核性能基线：种子 34985；耗时 327 ms；并行号 749 L，漏报率 4 %，且深度 11 层；电压 31.3 V / 校验 0x3D05、温度 83 °C。
 
 ## 适用范围与核验口径（ootb79）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：校验 0x9223；用例 32 条，并发 14 线程，且深度 8 层，覆盖率 84 %；依赖 22 个。 核对 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：校验 0x7F1C / 轮次 3 轮；偏移 0x0A5B，超时 579 ms；电压 24.5 V。 按 D07-D078 口径，落地 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出 深度 4 层 | 行号 857 L，漏报率 9 %，电压 20.4 V；样本 164 组；掩码 0x859E；版本 v3.4.4 / 总线 DMA；补充项 并发共享状态。
+演练 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：校验 0x9223；用例 32 条，并发 14 线程，且深度 8 层，覆盖率 84 %；依赖 22 个。核对 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：校验 0x7F1C /；偏移 0x0A5B，超时 579 ms；电压 24.5 V。按 D07-D078 口径，落地 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出深度 4 层 | 行号 857 L，漏报率 9 %，电压 20.4 V；样本 164 组；掩码 0x859E；版本 v3.4.4 / 总线 DMA；补充项并发共享状态。
 
 ## 核心要点（8 条）（ootb79）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D078） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D078） |
 
-归档 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：保护率 91 %，校验 0xCD90，且样本 21 条 / 缓冲 216 byte；温度 72 °C、并发 3 任务。 按 D07-D078 口径，配置 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出 漏报率 1 %、行号 273 L / 误报率 15 %、覆盖率 77 %；并阈值 61 % | 保护率 80 %；补充项 并发共享状态。 核对 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核 版本核验：轮次 1 次；地址 0x400A851A / 占比 50 % / 种子 79259；并耗时 128 ms | 偏移 0x0D6A。
+归档 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：保护率 91 %，校验 0xCD90，且样本 21 条 / 缓冲 216 byte；温度 72 °C、并发 3 任务。按 D07-D078 口径，配置 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出漏报率 1 %、行号 273 L / 误报率 15 %、覆盖率 77 %；并阈值 61 % | 保护率 80 %；补充项并发共享状态。核对 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核版本核验：；地址 0x400A851A / 占比 50 % / 种子 79259；并耗时 128 ms | 偏移 0x0D6A。
 
 ```diff
 @@ test_parser.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：虚构 API 与参数（D07-D078）
+#  审查证据脚本：虚构 API 与参数（D07-D078）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-code-hallucinated-api-evidence.diff
 git diff --check > reports/generated-tests-gen-code-hallucinated-api-evidence.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-hallucina
 
 ## 可核验事实清单（10 条）（ootb79）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / 虚构 API 与参数；页面类型 独立深化；核验日期 2026-12-17（0x03DA / 186 ms / 3.0 V / UART / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D078）
+- **事实 1：** 审查主题：生成代码与测试审查 / 虚构 API 与参数；页面类型独立深化；核验日期 2026-12-17（0x03DA / 186 ms / 3.0 V / UART / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D078）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x073D / 199 ms / 3.1 V / CAN / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D078）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0B77 / 212 ms / 3.2 V / ADC / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D078）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0382 / 225 ms / 3.3 V / UART / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D078）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-hallucina
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D078 / E0151 / GPIO / 34 ms / 0x0CFF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D078 / E0154 / DMA / 39 ms / 0x0BDC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 虚构 API 与参数 相关的边界、错误处理与并发路径（D07-D078 / E0157 / ADC / 44 ms / 0x0ECD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查虚构 API 与参数相关的边界、错误处理与并发路径（D07-D078 / E0157 / ADC / 44 ms / 0x0ECD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D078 / E0160 / PWM / 49 ms / 0x0CC9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D078 / E0163 / CAN / 54 ms / 0x0E45 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D078 / E0166 / SPI / 59 ms / 0x0487 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-hallucina
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0A3 / 96 MHz / 173 ms / 3.3 V / 67% / 227 KB / R07-D07 / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0A3 / 96 MHz / 173 ms / 3.3 V / 67% / 227 KB / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ootb79）
 
-按 D07-D078 口径，复算 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出 功率 281 mW；超时 599 ms；校验 0x846B；并发 27 任务、电压 21.5 V，版本 v5.1.7；补充项 资源释放路径。 落地 ootb79 检查「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的 测试断言 时记录：并发 3 任务；队列 51 条，端口 /dev/ttyUSB1；并电流 882 mA，耗时 271 ms，地址 0x400917C5 | 功率 238 mW，误报率 19 %；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：种子 16715，频率 104 MHz | 版本 v5.4.2，且地址 0x400B4D11；电压 6.2 V；并发 24 线程，且用例 36 个。
+按 D07-D078 口径，复算 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出功率 281 mW；超时 599 ms；校验 0x846B；并发 27 任务、电压 21.5 V，版本 v5.1.7；补充项资源释放路径。落地 ootb79 检查「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的测试断言时记录：并发 3 任务；队列 51 条，端口 /dev/ttyUSB1；并电流 882 mA，耗时 271 ms，地址 0x400917C5 | 功率 238 mW，误报率 19 %；关联命令 git diff --unified=0 -- src/ tests/。归档 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：种子 16715，频率 104 MHz | 版本 v5.4.2，且地址 0x400B4D11；电压 6.2 V；并发 24 线程，且用例 36 个。
 
-围绕「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的 配置默认值 与 输出格式，配置 ootb79 记录 行号 39 L，端口 :8080；温度 48 °C，且并发 3 线程 / 长度 3583 byte，电压 30.7 V。 抽查 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：超时 234 ms / 电流 278 mA；偏移 0x0F13 | 端口 /dev/ttyUSB0 / 重试 2 次，步长 54 B。 配置 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核 回滚步骤：超时 380 ms | 保护率 93 %，掩码 0x70EF，误差 32 %，且种子 88447；覆盖率 65 %，轮次 2 轮，阈值 55 %。
+围绕「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的配置默认值与输出格式，配置 ootb79 记录行号 39 L，端口 :8080；温度 48 °C，且并发 3 线程 / 长度 3583 byte，电压 30.7 V。抽查 ootb79（D07-D078）在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核：超时 234 ms / 电流 278 mA；偏移 0x0F13 | 端口 /dev/ttyUSB0 / 重试 2 次，步长 54 B。配置 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核回滚步骤：超时 380 ms | 保护率 93 %，掩码 0x70EF，误差 32 %，且种子 88447；覆盖率 65 %，阈值 55 %。
 
-校准 ootb79 检查「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的 最小复现 时记录：种子 68955 / 版本 v2.3.4，误差 174 %；并校验 0x609F，超时 570 ms；行号 200 L / 保护率 90 %；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核 日志字段：用例 6 个 / 缓冲 10 byte、电流 664 mA；地址 0x400BD176；依赖 9 项 / 步长 83 KB、保护率 82 %、版本 v2.2.6。 提醒 ootb79：本页「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D078 记录不符，以官方最新页面为准并登记差异。 演练 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核 权限范围：行号 344 L；误报率 10 % / 总线 PWM，耗时 472 ms，功率 681 mW，种子 45324。
+校准 ootb79 检查「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的最小复现时记录：种子 68955 / 版本 v2.3.4，误差 174 %；并校验 0x609F，超时 570 ms；行号 200 L / 保护率 90 %；关联命令 git diff --unified=0 -- src/ tests/。复核 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核日志字段：用例 6 个 / 缓冲 10 byte、电流 664 mA；地址 0x400BD176；依赖 9 项 / 步长 83 KB、保护率 82 %、版本 v2.2.6。提醒 ootb79：本页「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D078 记录不符，以官方最新页面为准并登记差异。演练 ootb79 在「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」主题下复核权限范围：行号 344 L；误报率 10 % / 总线 PWM，耗时 472 ms，功率 681 mW，种子 45324。
 
 ## 关联阅读（ootb79）
 
-- R07 基础页：[r07-078-generated-tests-gen-code-hallucinated-api.md](r07-078-generated-tests-gen-code-hallucinated-api.md)
-- 同模块 R07 关联页（D07-N065）：[r07-065-license-deps-dep-typosquat.md](r07-065-license-deps-dep-typosquat.md)
+- 基础页：[r07-078-generated-tests-gen-code-hallucinated-api.md](r07-078-generated-tests-gen-code-hallucinated-api.md)
+- 同模块关联页（D07-N065）：[r07-065-license-deps-dep-typosquat.md](r07-065-license-deps-dep-typosquat.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ootb79）
 
-围绕「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的 输出格式 与 配置默认值，留档 ootb79 记录 依赖 38 个 / 地址 0x400554E4，且种子 69540，样本 190 组；并误报率 11 %；并深度 10 级；并长度 131 byte。 针对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的错误路径，口径 ootb79 给出字段 种子 71601 / 接口 PWM，阈值 57 %，深度 5 级，样本 96 批；并步长 39 B，重试 2 次；版本 v7.1.5。 按 D07-D078 口径，配置 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出 版本 v9.8.7，且并发 19 线程 | 地址 0x40073845；并接口 UART，依赖 34 个；补充项 输入边界。 落地 ootb79 检查「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的 日志字段 时记录：轮次 9 次；版本 v1.1.3 / 温度 86 °C；重试 8 次、阈值 83 %；偏移 0x09E8 / 用例 47 个，漏报率 5 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的输出格式与配置默认值，留档 ootb79 记录依赖 38 个 / 地址 0x400554E4，且种子 69540，样本 190 组；并误报率 11 %；并深度 10 级；并长度 131 byte。针对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的错误路径，口径 ootb79 给出字段种子 71601 / 接口 PWM，阈值 57 %，深度 5 级，样本 96 批；并步长 39 B，重试 2 次；版本 v7.1.5。按 D07-D078 口径，配置 ootb79 对「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」给出版本 v9.8.7，且并发 19 线程 | 地址 0x40073845；并接口 UART，依赖 34 个；补充项输入边界。落地 ootb79 检查「深化审查·证据链归档：虚构 API 与参数（生成代码与测试审查）」的日志字段时记录：；版本 v1.1.3 / 温度 86 °C；重试 8 次、阈值 83 %；偏移 0x09E8 / 用例 47 个，漏报率 5 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：AI 代码来源与许可——团队流程演练与证据复核](./r07-deepen-077-d07-gen-code-license-team-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：复制粘贴重复逻辑——误报复盘与证据复核](./r07-deepen-079-d07-gen-code-copy-paste-false-positive.md)

@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 外设/寄存器速查表：跨平台寄存器抽象（ATmega328P-PU (Arduino UNO R3) · R01-013）"
-description: "ATmega328P 外设/寄存器速查表：跨平台寄存器抽象；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 外设/寄存器速查表：跨平台寄存器抽象（ATmega328P-PU (Arduino UNO R3)）"
+description: "ATmega328P 外设/寄存器速查表：跨平台寄存器抽象；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-PU (Arduino UNO R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATmega328P 外设/寄存器速查表：跨平台寄存器抽象（ATmega328P-PU (Arduino UNO R3) · R01-013）
+# ATmega328P 外设/寄存器速查表：跨平台寄存器抽象（ATmega328P-PU (Arduino UNO R3)）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **跨平台寄存器抽象**：关键寄存器/接口 各平台 GPIO/PWM/ADC/TIMER/UART 寄存器命名/基址不同；建议用 HAL/SDK 抽象；配置与用法：对照外设寄存器需同时记录基址、位域、时钟使能、复用选择、复位状态；易错/边界：直接照搬寄存器地址/位定义是移植失败主因；先查目标 TRM/Reference Manual 并做最小点灯验证。
+1. **跨平台寄存器抽象**：关键寄存器/接口各平台 GPIO/PWM/ADC/TIMER/UART 寄存器命名/基址不同；建议用 HAL/SDK 抽象；配置与用法：对照外设寄存器需同时记录基址、位域、时钟使能、复用选择、复位状态；易错/边界：直接照搬寄存器地址/位定义是移植失败主因；先查目标 TRM/Reference Manual 并做最小点灯验证。
 2. **引脚变化中断/引脚复用** 寄存器组：PCINT / ADC / Timer / USART 共用；使用要点：ATmega328P 引脚少而复用密集；使用外设前查引脚功能表；限制条件：同时使用 I2C/ADC/GPIO 可能引脚冲突；UNO A4/A5 既是 ADC 又是 I2C；初始化前先确认外设时钟/引脚复用与复位值。
 3. **跨平台 Flash/NVS** — 配置入口 ESP32 NVS/partition；STM32 Flash/EEPROM 模拟；RP2040 QSPI Flash；nRF NVS/settings；AVR EEPROM；FRAM；Flash 需擦除/写保护/掉电保护；EEPROM/FRAM 可字节写但寿命/容量不同；边界条件：Flash 写期间可能阻塞取指（XIP）；掉电保护与版本化数据结构是量产必备；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **模拟比较器 / 基准**：关键寄存器/接口 ACSR / DIDR1；配置与用法：比较 AIN0/AIN1；可触发定时器输入捕获/中断；ACIC 配置；易错/边界：输入共模范围；迟滞/噪声；可关闭比较器省电。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-atmega328p-periph-007](./r01-atmega328p-periph-007.md)
+
+---
+
+**上一篇**：[ATmega328P 外设/寄存器速查表：跨平台低功耗（ATmega328PB](./r01-atmega328p-periph-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 外设/寄存器速查表：模拟外设/内部资源（ATmega328P-AU (Ar](./r01-atmega328p-periph-014.md)

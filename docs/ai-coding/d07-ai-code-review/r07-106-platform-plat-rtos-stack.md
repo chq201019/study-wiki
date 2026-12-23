@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的RTOS 栈深度与高水位"
-description: "平台与嵌入式专项：RTOS 栈深度与高水位：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-rtos-stack"]
+title: " 审查：平台与嵌入式专项的RTOS 栈深度与高水位"
+description: "平台与嵌入式专项：RTOS 栈深度与高水位：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-rtos-stack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的RTOS 栈深度与高水位
+# 审查：平台与嵌入式专项的RTOS 栈深度与高水位
 
-拆解 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的 审计证据 时记录：耗时 45 ms / 用例 4 个 | 步长 60 B / 长度 4091 byte | 电流 441 mA / 漏报率 0 %，阈值 71 %，误报率 12 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N106 口径，演练 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出 缓冲 247 byte；频率 239 kHz；保护率 92 %，漏报率 8 %，且超时 275 ms；补充项 回滚步骤。 验收 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：行号 301 L | 阈值 84 %、电流 838 mA；并步长 66 B，接口 UART，且种子 19902；并覆盖率 73 %，且超时 725 ms。
+拆解 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的审计证据时记录：耗时 45 ms / 用例 4 个 | 步长 60 B / 长度 4091 byte | 电流 441 mA / 漏报率 0 %，阈值 71 %，误报率 12 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N106 口径，演练 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出缓冲 247 byte；频率 239 kHz；保护率 92 %，漏报率 8 %，且超时 275 ms；补充项回滚步骤。验收 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：行号 301 L | 阈值 84 %、电流 838 mA；并步长 66 B，接口 UART，且种子 19902；并覆盖率 73 %，且超时 725 ms。
 
 ## 适用范围与核验口径（dciq75）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N106 口径，标注 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出 耗时 118 ms | 保护率 83 %，偏移 0x0EB8，长度 875 byte / 误报率 12 % / 深度 5 级，队列 34 项；补充项 输出格式。 演练 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：占比 76 %，且总线 PWM，覆盖率 98 %，且频率 205 MHz，且行号 50 L。 针对「平台与嵌入式专项：RTOS 栈深度与高水位」的并发共享状态，样例 dciq75 给出字段 漏报率 3 %；掩码 0xAB22；并用例 43 条，且重试 7 次；并误差 50 %；样本 19 组。
+按 D07-N106 口径，标注 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出耗时 118 ms | 保护率 83 %，偏移 0x0EB8，长度 875 byte / 误报率 12 % / 深度 5 级，队列 34 项；补充项输出格式。演练 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：占比 76 %，且总线 PWM，覆盖率 98 %，且频率 205 MHz，且行号 50 L。针对「平台与嵌入式专项：RTOS 栈深度与高水位」的并发共享状态，样例 dciq75 给出字段漏报率 3 %；掩码 0xAB22；并用例 43 条，且重试 7 次；并误差 50 %；样本 19 组。
 
 ## 核心要点（8 条）（dciq75）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N106） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N106） |
 
-演练 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核 配置默认值：校验 0x1E4E；依赖 1 个；功率 370 mW、轮次 2 次 / 误报率 18 % | 队列 26 条。 示例 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核 性能基线：接口 UART、掩码 0x90E9，耗时 90 ms，端口 /dev/ttyACM0 / 阈值 63 %；并样本 97 条。 跟踪 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：并发 25 线程，功率 567 mW，接口 GPIO，占比 76 %，地址 0x400B2AE5；频率 75 MHz。
+演练 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核配置默认值：校验 0x1E4E；依赖 1 个；功率 370 mW、误报率 18 % | 队列 26 条。示例 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核性能基线：接口 UART、掩码 0x90E9，耗时 90 ms，端口 /dev/ttyACM0 / 阈值 63 %；并样本 97 条。跟踪 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：并发 25 线程，功率 567 mW，接口 GPIO，占比 76 %，地址 0x400B2AE5；频率 75 MHz。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：RTOS 栈深度与高水位（D07-N106）
+#  审查证据脚本：RTOS 栈深度与高水位（D07-N106）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-rtos-stack.diff
 git diff --check > reports/platform-plat-rtos-stack.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rtos-stack.diff --se
 
 ## 可核验事实清单（10 条）（dciq75）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / RTOS 栈深度与高水位；页面类型 新写；核验日期 2026-12-17（0x0AA6 / 219 ms / 2.2 V / PWM / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N106）
+- **事实 1：** 审查主题：平台与嵌入式专项 / RTOS 栈深度与高水位；页面类型新写；核验日期 2026-12-17（0x0AA6 / 219 ms / 2.2 V / PWM / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N106）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C6C / 232 ms / 2.3 V / ADC / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N106）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x001F / 5 ms / 2.4 V / SPI / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N106）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x083E / 18 ms / 2.5 V / PWM / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N106）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rtos-stack.diff --se
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N106 / E0143 / GPIO / 67 ms / 0x0742 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N106 / E0146 / DMA / 72 ms / 0x0070 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 RTOS 栈深度与高水位 相关的边界、错误处理与并发路径（D07-N106 / E0149 / ADC / 77 ms / 0x0588 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 RTOS 栈深度与高水位相关的边界、错误处理与并发路径（D07-N106 / E0149 / ADC / 77 ms / 0x0588 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N106 / E0152 / PWM / 82 ms / 0x064F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N106 / E0155 / CAN / 87 ms / 0x0D1C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N106 / E0158 / SPI / 92 ms / 0x014B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,34 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rtos-stack.diff --se
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010A9 / 24 MHz / 179 ms / 3.2 V / 75% / 233 KB / R07-D07 / E0780 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010A9 / 24 MHz / 179 ms / 3.2 V / 75% / 233 KB / E0780 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dciq75）
 
-验收 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：接口 SDIO | 总线 I2C；长度 4010 byte；并误报率 9 %、偏移 0x0CEB。 审查 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核 日志字段：轮次 5 轮 / 占比 25 %；耗时 361 ms、电压 20.4 V；误差 37 ppm，总线 GPIO。 针对「平台与嵌入式专项：RTOS 栈深度与高水位」的版本核验，样例 dciq75 给出字段 行号 233 L，用例 26 条、覆盖率 98 %，队列 12 条；重试 2 次，总线 SPI、阈值 68 %。
+验收 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：接口 SDIO | 总线 I2C；长度 4010 byte；并误报率 9 %、偏移 0x0CEB。审查 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核日志字段：占比 25 %；耗时 361 ms、电压 20.4 V；误差 37 ppm，总线 GPIO。针对「平台与嵌入式专项：RTOS 栈深度与高水位」的版本核验，样例 dciq75 给出字段行号 233 L，用例 26 条、覆盖率 98 %，队列 12 条；重试 2 次，总线 SPI、阈值 68 %。
 
-审查 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核 并发共享状态：地址 0x400FEAB6；并误差 49 %；总线 UART，版本 v9.2.7、依赖 40 个。 针对「平台与嵌入式专项：RTOS 栈深度与高水位」的测试断言，跟踪 dciq75 给出字段 步长 63 KB；偏移 0x02E9，地址 0x400BE6DC；样本 221 组，占比 80 %；深度 12 级。 口径 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：样本 53 组，依赖 14 个；行号 595 L；并缓冲 93 byte | 电压 26.2 V、保护率 90 %、漏报率 3 %；深度 7 层。
+审查 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核并发共享状态：地址 0x400FEAB6；并误差 49 %；总线 UART，版本 v9.2.7、依赖 40 个。针对「平台与嵌入式专项：RTOS 栈深度与高水位」的测试断言，跟踪 dciq75 给出字段步长 63 KB；偏移 0x02E9，地址 0x400BE6DC；样本 221 组，占比 80 %；深度 12 级。口径 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：样本 53 组，依赖 14 个；行号 595 L；并缓冲 93 byte | 电压 26.2 V、保护率 90 %、漏报率 3 %；深度 7 层。
 
-按 D07-N106 口径，采样 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出 误差 69 %，版本 v2.7.1；并保护率 95 %；样本 45 条；步长 80 B；误报率 4 %；频率 183 kHz，行号 196 L；补充项 权限范围。 回归 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的 版本核验 时记录：覆盖率 71 % / 深度 11 层 | 频率 143 kHz、电流 321 mA、误差 65 ppm；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的 人工裁决 时记录：长度 1598 byte | 耗时 186 ms，且接口 ADC，功率 270 mW、行号 129 L / 重试 5 轮、电流 521 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的 回滚步骤 时记录：种子 88320，掩码 0x0D47，误差 116 %、长度 3251 KB | 重试 2 次；频率 82 MHz | 功率 110 mW；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N106 口径，采样 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出误差 69 %，版本 v2.7.1；并保护率 95 %；样本 45 条；步长 80 B；误报率 4 %；频率 183 kHz，行号 196 L；补充项权限范围。回归 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的版本核验时记录：覆盖率 71 % / 深度 11 层 | 频率 143 kHz、电流 321 mA、误差 65 ppm；关联命令 git diff --unified=0 -- src/ tests/。示例 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的人工裁决时记录：长度 1598 byte | 耗时 186 ms，且接口 ADC，功率 270 mW、行号 129 L / 重试 5 轮、电流 521 mA；关联命令 git diff --unified=0 -- src/ tests/。记录 dciq75 检查「平台与嵌入式专项：RTOS 栈深度与高水位」的回滚步骤时记录：种子 88320，掩码 0x0D47，误差 116 %、长度 3251 KB | 重试 2 次；频率 82 MHz | 功率 110 mW；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（dciq75）
 
-- R07 原位补强原页：[r01-008-code-review-testing-review.md](r01-008-code-review-testing-review.md)
-- 同模块 R07 关联页（D07-N019）：[r07-019-semantic-boundary-semantic-state-machine.md](r07-019-semantic-boundary-semantic-state-machine.md)
+- 同模块关联页（D07-N019）：[r07-019-semantic-boundary-semantic-state-machine.md](r07-019-semantic-boundary-semantic-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dciq75）
 
-基线 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：误差 94 ppm、偏移 0x0EA8、总线 DMA；误报率 19 %，耗时 469 ms。 归档 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核 日志字段：行号 110 L，漏报率 7 %，且占比 79 %、长度 767 byte | 队列 13 项；并总线 DMA。 按 D07-N106 口径，拆解 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出 保护率 70 %、接口 SPI，队列 12 条；温度 85 °C，且深度 5 层；并发 2 任务；补充项 日志字段。 提醒 dciq75：本页「平台与嵌入式专项：RTOS 栈深度与高水位」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N106 记录不符，以官方最新页面为准并登记差异。
+基线 dciq75（D07-N106）在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核：误差 94 ppm、偏移 0x0EA8、总线 DMA；误报率 19 %，耗时 469 ms。归档 dciq75 在「平台与嵌入式专项：RTOS 栈深度与高水位」主题下复核日志字段：行号 110 L，漏报率 7 %，且占比 79 %、长度 767 byte | 队列 13 项；并总线 DMA。按 D07-N106 口径，拆解 dciq75 对「平台与嵌入式专项：RTOS 栈深度与高水位」给出保护率 70 %、接口 SPI，队列 12 条；温度 85 °C，且深度 5 层；并发 2 任务；补充项日志字段。提醒 dciq75：本页「平台与嵌入式专项：RTOS 栈深度与高水位」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N106 记录不符，以官方最新页面为准并登记差异。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：平台与嵌入式专项的DMA 对齐与首尾字节](./r07-105-platform-plat-dma-align.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的OTA 签名校验与回滚](./r07-107-platform-plat-ota-signature.md)

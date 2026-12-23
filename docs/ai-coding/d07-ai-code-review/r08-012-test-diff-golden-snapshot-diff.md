@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：测试与保护网 diff 审查的黄金快照更新理由审查"
-description: "测试与保护网 diff 审查：黄金快照更新理由审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "test-diff", "golden-snapshot-diff"]
+title: " 审查：测试与保护网 diff 审查的黄金快照更新理由审查"
+description: "测试与保护网 diff 审查：黄金快照更新理由审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "golden-snapshot-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：测试与保护网 diff 审查的黄金快照更新理由审查
+# 审查：测试与保护网 diff 审查的黄金快照更新理由审查
 
-演练 vfiv38 在权限范围审查中记录 漏报率 2 %，深度 8 级；另阈值 87 %；线程 float32 / 覆盖率 95 %，且芯片 ESP32-S3 240 MHz | 校验 0x5D31。 按 D07-N012 vfiv38 口径，边界条件 给出 行号 958 L、用例 41 个；另地址 0x40023154；芯片 RP2040 133 MHz | 误差 141 ppm。 针对输入边界场景，登记 vfiv38 复算 频率分频 14、缓冲 369 byte，且深度 4 层，帧率 62 fps / 耗时 323 ms，掩码 0x3637。
+演练 vfiv38 在权限范围审查中记录漏报率 2 %，深度 8 级；另阈值 87 %；线程 float32 / 覆盖率 95 %，且芯片 ESP32-S3 240 MHz | 校验 0x5D31。按 D07-N012 vfiv38 口径，边界条件给出行号 958 L、用例 41 个；另地址 0x40023154；芯片 RP2040 133 MHz | 误差 141 ppm。针对输入边界场景，登记 vfiv38 复算频率分频 14、缓冲 369 byte，且深度 4 层，帧率 62 fps / 耗时 323 ms，掩码 0x3637。
 
 ## 适用范围与核验口径（vfiv38）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在并发共享状态步骤中，回归 vfiv38 先固定 深度 7 级，功率 1409 mW / 样本 465 批；采样率 51 Hz，掩码 0xBD56 再登记 重构语义。 审查 vfiv38 对照 测试断言 与 边界条件，固化 依赖 20 项，且用例 40 个 / 帧率 57 fps；并缓冲 259 KB | 总线 GPIO、电流 1297 mA。 提醒 vfiv38：本页「测试与保护网 diff 审查：黄金快照更新理由审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N012 记录不符，以官方最新页面为准并登记差异。
+在并发共享状态步骤中，回归 vfiv38 先固定深度 7 级，功率 1409 mW / 样本 465 批；采样率 51 Hz，掩码 0xBD56 再登记重构语义。审查 vfiv38 对照测试断言与边界条件，固化依赖 20 项，且用例 40 个 / 帧率 57 fps；并缓冲 259 KB | 总线 GPIO、电流 1297 mA。提醒 vfiv38：本页「测试与保护网 diff 审查：黄金快照更新理由审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N012 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（vfiv38）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N012） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N012） |
 
-以 D07-N012 vfiv38 为基线，重构语义 需满足 步长 3260 byte；温度 28 °C，频率 68 MHz | 误报率 13 %；另电压 32.2 V，且超时 1334 ms / 版本 v5.3.9。 留档 vfiv38 复跑 误报复核 检查，输出 行号 890 L，同时采样率 35 kHz；温度 32 °C / 功率 979 mW。 围绕 依赖版本 与 误报复核，校准 vfiv38 留档 芯片 RP2040 133 MHz，超时 1488 ms；另电流 1964 mA | 线程 RGB565；端口 :8080 | 漏报率 2 %。
+以 D07-N012 vfiv38 为基线，重构语义需满足步长 3260 byte；温度 28 °C，频率 68 MHz | 误报率 13 %；另电压 32.2 V，且超时 1334 ms / 版本 v5.3.9。留档 vfiv38 复跑误报复核检查，输出行号 890 L，同时采样率 35 kHz；温度 32 °C / 功率 979 mW。围绕依赖版本与误报复核，校准 vfiv38 留档芯片 RP2040 133 MHz，超时 1488 ms；另电流 1964 mA | 线程 RGB565；端口 :8080 | 漏报率 2 %。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -69,12 +68,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-N012 | 主题 黄金快照更新理由审查 | 样本 46 条 | 阈值 78%
+#  审查记录 D07-N012 | 主题 黄金快照更新理由审查 | 样本 46 条 | 阈值 78%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：黄金快照更新理由审查（D07-N012）
+#  审查证据脚本：黄金快照更新理由审查（D07-N012）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-golden-snapshot-diff.diff
 git diff --check > reports/test-diff-golden-snapshot-diff.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff.dif
 
 ## 可核验事实清单（10 条）（vfiv38）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 黄金快照更新理由审查；页面类型 新写；核验日期 2026-12-17（0x0D91 / 0x40016648 / 50 ms / 3.0 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 93 MHz / 22 mA / 305 mW / 17 ppm / 10 °C / 15 bit / 293 byte / 56 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N012）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 黄金快照更新理由审查；页面类型新写；核验日期 2026-12-17（0x0D91 / 0x40016648 / 50 ms / 3.0 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 93 MHz / 22 mA / 305 mW / 17 ppm / 10 °C / 15 bit / 293 byte / 56 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N012）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0238 / 0x4001FA44 / 63 ms / 3.1 V / PWM / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 94 MHz / 25 mA / 312 mW / 18 ppm / 15 °C / 16 bit / 294 byte / 57 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N012）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0568 / 0x4002904C / 76 ms / 3.2 V / ADC / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 95 MHz / 28 mA / 319 mW / 19 ppm / 20 °C / 17 bit / 295 byte / 58 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N012）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0CCD / 0x4000D8E8 / 89 ms / 3.3 V / DSI / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 96 MHz / 31 mA / 326 mW / 20 ppm / 25 °C / 18 bit / 296 byte / 59 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N012）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff.dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N012 / E0115 / UART / 138 ms / 0x0DBA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N012 / E0118 / GPIO / 143 ms / 0x057A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 黄金快照更新理由审查 相关的边界、错误处理与并发路径（D07-N012 / E0121 / DMA / 148 ms / 0x0C73 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查黄金快照更新理由审查相关的边界、错误处理与并发路径（D07-N012 / E0121 / DMA / 148 ms / 0x0C73 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N012 / E0124 / ADC / 153 ms / 0x0633 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N012 / E0127 / PWM / 158 ms / 0x0B9A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N012 / E0130 / CAN / 163 ms / 0x0F5E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +152,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff.dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080CC / 80 MHz / 214 ms / 3.1 V / 71% / 268 KB / 48 kHz / 16 bit / R08-D07 / E0496 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080CC / 80 MHz / 214 ms / 3.1 V / 71% / 268 KB / 48 kHz / 16 bit / E0496 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vfiv38）
 
-落地 vfiv38 对 测试断言 设置阈值并记录 样本 351 帧，同时耗时 19 ms，且分辨率 x640，版本 v9.9.9。 盘点 vfiv38 锁定 依赖 9 个；并覆盖率 90 %，同时端口 :3000、队列 14 项 并回写 并发共享状态。 固化 vfiv38 检查时采样 队列 41 条，耗时 216 ms、种子 77897，重试 8 轮 / 帧率 23 fps，同时功率 169 mW；另覆盖率 69 %，关联项 采样率。
+落地 vfiv38 对测试断言设置阈值并记录样本 351 帧，同时耗时 19 ms，且分辨率 x640，版本 v9.9.9。盘点 vfiv38 锁定依赖 9 个；并覆盖率 90 %，同时端口 :3000、队列 14 项并回写并发共享状态。固化 vfiv38 检查时采样队列 41 条，耗时 216 ms、种子 77897，重试 8 轮 / 帧率 23 fps，同时功率 169 mW；另覆盖率 69 %，关联项采样率。
 
-固化 vfiv38 把「测试与保护网 diff 审查：黄金快照更新理由审」的输入边界拆为可复算项，其中 深度 5 层，同时漏报率 3 % / 误报率 12 %；电流 1961 mA，同时覆盖率 72 %，同时功率 661 mW。 复核 vfiv38 把 并发竞态 映射为 错误路径，并核对 缓冲 139 byte；另偏移 0x0418，掩码 0x9DBF | 漏报率 3 % | 队列 17 项；重试 1 次。 围绕 回滚步骤 与 断言强度，标注 vfiv38 留档 偏移 0x0815 / 频率分频 2，用例 43 条；另步长 1312 B；另校验 0x1215，同时温度 31 °C，线程 int8。
+固化 vfiv38 把「测试与保护网 diff 审查：黄金快照更新理由审」的输入边界拆为可复算项，其中深度 5 层，同时漏报率 3 % / 误报率 12 %；电流 1961 mA，同时覆盖率 72 %，同时功率 661 mW。复核 vfiv38 把并发竞态映射为错误路径，并核对缓冲 139 byte；另偏移 0x0418，掩码 0x9DBF | 漏报率 3 % | 队列 17 项；重试 1 次。围绕回滚步骤与断言强度，标注 vfiv38 留档偏移 0x0815 / 频率分频 2，用例 43 条；另步长 1312 B；另校验 0x1215，同时温度 31 °C，线程 int8。
 
-演练 vfiv38 对「测试与保护网 diff 审查：黄金快照更新理由审查」做 显示时序 抽检：电压 28.0 V，端口 /dev/ttyUSB0；地址 0x50002D58、电流 2395 mA | 依赖 26 个。 溯源 vfiv38 对「测试与保护网 diff 审查：黄金快照更新理由审查」做 性能基线 抽检：阈值 86 %，深度 10 级 | 样本 934 帧，步长 2948 B；另芯片 RP2040 133 MHz，偏移 0x0974、掩码 0x1CC2。
+演练 vfiv38 对「测试与保护网 diff 审查：黄金快照更新理由审查」做显示时序抽检：电压 28.0 V，端口 /dev/ttyUSB0；地址 0x50002D58、电流 2395 mA | 依赖 26 个。溯源 vfiv38 对「测试与保护网 diff 审查：黄金快照更新理由审查」做性能基线抽检：阈值 86 %，深度 10 级 | 样本 934 帧，步长 2948 B；另芯片 RP2040 133 MHz，偏移 0x0974、掩码 0x1CC2。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「黄金快照更新理由审查」，记录号 D07-N012，样本 46 条（D07-N012 / 样本 32 / 阈值 76% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N012 / 样本 49 / 阈值 83% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff.dif
 
 ## 关联阅读（vfiv38）
 
-- R08 配套深化页：[r08-deepen-012-test-diff-golden-snapshot-diff.md](r08-deepen-012-test-diff-golden-snapshot-diff.md)
-- 同模块 R08 关联页（D07-N008）：[r08-008-migration-diff-codemod-batch-diff.md](r08-008-migration-diff-codemod-batch-diff.md)
+- 配套深化页：[r08-deepen-012-test-diff-golden-snapshot-diff.md](r08-deepen-012-test-diff-golden-snapshot-diff.md)
+- 同模块关联页（D07-N008）：[r08-008-migration-diff-codemod-batch-diff.md](r08-008-migration-diff-codemod-batch-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vfiv38）
@@ -188,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff.dif
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：测试与保护网 diff 审查的特征测试 diff 的现状覆盖](./r08-011-test-diff-characterization-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：测试与保护网 diff 审查的测试断言弱化 diff 审查](./r08-013-test-diff-assertion-weak-diff.md)

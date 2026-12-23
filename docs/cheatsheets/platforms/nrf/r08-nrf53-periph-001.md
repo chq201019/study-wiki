@@ -1,6 +1,6 @@
 ---
-title: "nRF5340 外设/寄存器速查表：摄像头模块时钟与帧同步（nRF5340 Audio DK · R08-001）"
-description: "nRF5340 外设/寄存器速查表：摄像头模块时钟与帧同步；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "nRF5340 外设/寄存器速查表：摄像头模块时钟与帧同步（nRF5340 Audio DK）"
+description: "nRF5340 外设/寄存器速查表：摄像头模块时钟与帧同步；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
@@ -8,7 +8,6 @@ tags:
   - "series/nrf53"
   - "camera"
   - "topic/camera"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -18,7 +17,6 @@ category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf53"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "nRF5340 / nRF5340 Audio DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -29,36 +27,36 @@ sources:
   - "nRF5340 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
 ---
 
-# nRF5340 外设/寄存器速查表：摄像头模块时钟与帧同步（nRF5340 Audio DK · R08-001）
+# nRF5340 外设/寄存器速查表：摄像头模块时钟与帧同步（nRF5340 Audio DK）
 
-> **适用型号/版本**：nRF5340（代表：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-001 ｜ **本页**：R08-001-nrf53-peripheral-camera
+> **适用型号/版本**：nRF5340（代表：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：nRF5340 Audio DK（本页 R08-001-nrf53-peripheral-camera）
-- 芯片/内核：应用核 Cortex-M33 128 MHz（TrustZone + FPU/DSP）+ 网络核 Cortex-M33 64 MHz（本页 R08-001-nrf53-peripheral-camera）
-- 内存与 SDK：应用核 1 MB Flash/512 KB RAM；网络核 256 KB Flash/64 KB RAM；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本页 R08-001-nrf53-peripheral-camera）
-- 文档版本：nRF5340 Product Specification v1.8 / nRF5340 Errata（本页 R08-001-nrf53-peripheral-camera）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 摄像头采集与接口：摄像头模块时钟与帧同步（本页 R08-001-nrf53-peripheral-camera）
-- 能力口径：nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束（本页 R08-001-nrf53-peripheral-camera）
-- 表型/平台组：外设/寄存器（nrf / nrf53）（本页 R08-001-nrf53-peripheral-camera）
-- 核验日期：2026-12-17（本页 R08-001-nrf53-peripheral-camera）
-- 本页编号：R08-001-nrf53-peripheral-camera
+- 适用型号：nRF5340 Audio DK（本页）
+- 芯片/内核：应用核 Cortex-M33 128 MHz（TrustZone + FPU/DSP）+ 网络核 Cortex-M33 64 MHz（本页）
+- 内存与 SDK：应用核 1 MB Flash/512 KB RAM；网络核 256 KB Flash/64 KB RAM；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本页）
+- 文档版本：nRF5340 Product Specification v1.8 / nRF5340 Errata（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦摄像头采集与接口：摄像头模块时钟与帧同步（本页）
+- 能力口径：nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束（本页）
+- 表型/平台组：外设/寄存器（nrf / nrf53）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「摄像头模块时钟与帧同步」，本表聚焦 nRF5340 的 摄像头采集与接口：nRF5340 无摄像头专用接口，视觉方案运用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 获取，受 RAM 与连云功耗约束；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本表 R08-001-nrf53-peripheral-camera）。
-2. SPI 屏/触摸要点：低功耗显示需在休眠前关闭外设时钟并保存屏状态；复核 TWIM0_ADDRESS 与 nrfx_twim_rx()，首先查 I2C 触摸无应答（地址/上拉/pinctrl）（本表 R08-001-nrf53-peripheral-camera）。
-3. 音频要点：PDM 采样率与增益按 PS/相应项 时钟复核；设置 PDM_SAMPLE_PTR 与 nrfx_saadc_init()，排除 底噪大（麦克风偏置/PWM 地回路）（本篇 R08-001-nrf53-peripheral-camera）。
-4. 摄像头要点：nRF5340 无摄像头专用接口，视觉方案运用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 获取，受 RAM 与连云功耗约束；查验 GPIO_PIN_CNF[n] 与 nrf_gpio_cfg_output()，警惕 帧缓冲不足（RAM 不足）（本表 R08-001-nrf53-peripheral-camera） 复现向量：SPI 时钟 12938 kHz，I2C 地址 0x6F。（本页 R08-001-nrf53-peripheral-camera）。
-5. 显示要点：休眠时需保存屏幕状态并按需局部刷新；重点 GPIO_OUT 与 nrfx_pwm_init()，排查 刷新慢（全屏重绘未局部刷新）（本表 R08-001-nrf53-peripheral-camera）。
-6. 边缘 AI 要点：nRF5340 边缘 AI 运用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），应用核处理模型推理、网络核负责无线传输，核间经 IPC 共享特征与结果；校验 PDM_MODE 与 nrfx_saadc_sample_convert()，关注 推理耗时超标（FPU 未启用或未量化）（本表 R08-001-nrf53-peripheral-camera）。
-7. 寄存器/控制器焦点：GPIO_PIN_CNF[n] 与 SPIM0_RXD_PTR；配合 nrf_gpio_cfg_output() 完成初始化与读回校验（本篇 R08-001-nrf53-peripheral-camera） 复现向量：分辨率 1024×512，帧率目标 14 fps。（本页 R08-001-nrf53-peripheral-camera）。
-8. 命令/API 入口：`nrf_delay_ms()` 配合 `nrfjprog --ids`；留存 SDK 版本、参数与返回状态，便于复现「摄像头模块时钟与帧同步」（本表 R08-001-nrf53-peripheral-camera） 复现向量：音频采样 8000 Hz，重试 5 次。（本页 R08-001-nrf53-peripheral-camera）。
-9. 错误码与边界：帧缓冲不足（RAM 不足）、帧头校验失败（丢字节或波特率偏差）；优先比对 SAADC_ENABLE 与供电/接线，再按日志定位（本篇 R08-001-nrf53-peripheral-camera）。
-10. 接线/引脚约束：P0.20–P0.23（DK 按键/LED，按板级）；模块示例 I2C OLED（P0.26/P0.27 或 DK 扩展口 TWIM1）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表 R08-001-nrf53-peripheral-camera） 复现向量：张量池 256 KB，超时 262 ms，标签 689351。（本页 R08-001-nrf53-peripheral-camera）。
-11. 迁移提示：nRF5340 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小测试用例与版本留存（本篇 R08-001-nrf53-peripheral-camera）。
-12. 验收：在 nRF5340 Audio DK 上完成 摄像头采集与接口 相应的「摄像头模块时钟与帧同步」最小用例，留存 nRF5340 Product Specification v1.8 版本、命令输出与波形/图像/音频证据（本篇 R08-001-nrf53-peripheral-camera）。
+1. 围绕「摄像头模块时钟与帧同步」，本表聚焦 nRF5340 的摄像头采集与接口：nRF5340 无摄像头专用接口，视觉方案运用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 获取，受 RAM 与连云功耗约束；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本表）。
+2. SPI 屏/触摸要点：低功耗显示需在休眠前关闭外设时钟并保存屏状态；复核 TWIM0_ADDRESS 与 nrfx_twim_rx，首先查 I2C 触摸无应答（地址/上拉/pinctrl）（本表）。
+3. 音频要点：PDM 采样率与增益按 PS/相应项时钟复核；设置 PDM_SAMPLE_PTR 与 nrfx_saadc_init，排除底噪大（麦克风偏置/PWM 地回路）（本篇）。
+4. 摄像头要点：nRF5340 无摄像头专用接口，视觉方案运用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 获取，受 RAM 与连云功耗约束；查验 GPIO_PIN_CNF[n] 与 nrf_gpio_cfg_output，警惕帧缓冲不足（RAM 不足）（本表） 复现向量：SPI 时钟 12938 kHz，I2C 地址 0x6F。（本页）。
+5. 显示要点：休眠时需保存屏幕状态并按需局部刷新；重点 GPIO_OUT 与 nrfx_pwm_init，排查刷新慢（全屏重绘未局部刷新）（本表）。
+6. 边缘 AI 要点：nRF5340 边缘 AI 运用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），应用核处理模型推理、网络核负责无线传输，核间经 IPC 共享特征与结果；校验 PDM_MODE 与 nrfx_saadc_sample_convert，关注推理耗时超标（FPU 未启用或未量化）（本表）。
+7. 寄存器/控制器焦点：GPIO_PIN_CNF[n] 与 SPIM0_RXD_PTR；配合 nrf_gpio_cfg_output 完成初始化与读回校验（本篇） 复现向量：分辨率 1024×512，帧率目标 14 fps。（本页）。
+8. 命令/API 入口：`nrf_delay_ms()` 配合 `nrfjprog --ids`；留存 SDK 版本、参数与返回状态，便于复现「摄像头模块时钟与帧同步」（本表） 复现向量：音频采样 8000 Hz，重试 5 次。（本页）。
+9. 错误码与边界：帧缓冲不足（RAM 不足）、帧头校验失败（丢字节或波特率偏差）；优先比对 SAADC_ENABLE 与供电/接线，再按日志定位（本篇）。
+10. 接线/引脚约束：P0.20–P0.23（DK 按键/LED，按板级）；模块示例 I2C OLED（P0.26/P0.27 或 DK 扩展口 TWIM1）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表） 复现向量：张量池 256 KB，超时 262 ms，标签 689351。（本页）。
+11. 迁移提示：nRF5340 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小测试用例与版本留存（本篇）。
+12. 验收：在 nRF5340 Audio DK 上完成摄像头采集与接口相应的「摄像头模块时钟与帧同步」最小用例，留存 nRF5340 Product Specification v1.8 版本、命令输出与波形/图像/音频证据（本篇）。
 
 ## 对照表
 
@@ -66,15 +64,15 @@ sources:
 | --- | --- | --- | --- |
 | GPIO_PIN_CNF[n] | 摄像头采集与接口（摄像头模块时钟与帧同步） | nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | 先解锁/使能再写；查 SPIM0_RXD_PTR |
 | PWM0_PSEL_OUT | SPI 屏/触摸控制器 | 低功耗显示需在休眠前关闭外设时钟并保存屏状态 | 错误 I2C 触摸无应答（地址/上拉/pinctrl）；先确认 CS/DC 与时钟 |
-| SAADC_ENABLE | 音频控制器/时钟/缓冲 | PDM 采样率与增益按 PS/对应项 时钟核对 | 错误 底噪大（麦克风偏置/PWM 地回路）；先确认采样率与位深 |
-| SPIM0_RXD_PTR | 摄像头接口/时钟/缓冲 | nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | 错误 帧缓冲不足（RAM 不足）；先确认时钟与电源 |
-| GPIO_PIN_CNF[n] | 显示控制器/背光/帧缓冲 | 休眠时需保存屏幕状态并按需局部刷新 | 错误 刷新慢（全屏重绘未局部刷新）；先确认时序与分辨率 |
-| TIMER0_MODE | 边缘 AI 张量内存/加速器配置 | nRF5340 边缘 AI 采用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），应用核处理模型推理、网络核负责无线传输，核间经 IPC 共享特征与结果 | 错误 推理耗时超标（FPU 未启用或未量化）；先确认模型输入与算子 |
+| SAADC_ENABLE | 音频控制器/时钟/缓冲 | PDM 采样率与增益按 PS/对应项时钟核对 | 错误底噪大（麦克风偏置/PWM 地回路）；先确认采样率与位深 |
+| SPIM0_RXD_PTR | 摄像头接口/时钟/缓冲 | nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | 错误帧缓冲不足（RAM 不足）；先确认时钟与电源 |
+| GPIO_PIN_CNF[n] | 显示控制器/背光/帧缓冲 | 休眠时需保存屏幕状态并按需局部刷新 | 错误刷新慢（全屏重绘未局部刷新）；先确认时序与分辨率 |
+| TIMER0_MODE | 边缘 AI 张量内存/加速器配置 | nRF5340 边缘 AI 采用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），应用核处理模型推理、网络核负责无线传输，核间经 IPC 共享特征与结果 | 错误推理耗时超标（FPU 未启用或未量化）；先确认模型输入与算子 |
 
 ## 命令 / 代码片段
 
 ```c
-/* R08-001-nrf53-peripheral-camera | 摄像头模块时钟与帧同步 */
+/*  | 摄像头模块时钟与帧同步 */
 #include "nrfx_spim.h"
 void r08_cam_read(void) {
   uint8_t rx[32] = {0};
@@ -86,45 +84,45 @@ void r08_cam_read(void) {
 ```
 
 ```bash
-# R08-001 | nRF5340 | camera | 摄像头模块时钟与帧同步
+#  | nRF5340 | camera | 摄像头模块时钟与帧同步
 nrfjprog --ids
 nrfjprog --eraseall
-echo "R08-001 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可按 nRF5340 Audio DK 的「摄像头模块时钟与帧同步」核对清单比对 P0.25–P0.29（TWIM/SPI/PWM 常用） 与 nrf_delay_ms()，防止把其他系列或旧版 SDK 的音频时钟、SPI 屏时序、摄像头接口与模型运行时设定套用到本篇对象（本篇 R08-001-nrf53-peripheral-camera）。 迁移到同系列相邻型号或其他平台前，首先比对 nRF5340 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R08-001 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R08-001-nrf53-peripheral-camera）。
+阅读本篇后可按 nRF5340 Audio DK 的「摄像头模块时钟与帧同步」核对清单比对 P0.25–P0.29（TWIM/SPI/PWM 常用） 与 nrf_delay_ms，防止把其他系列或旧版 SDK 的音频时钟、SPI 屏时序、摄像头接口与模型运行时设定套用到本篇对象（本篇）。迁移到同系列相邻型号或其他平台前，首先比对 nRF5340 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 帧缓冲不足（RAM 不足）（本表 R08-001-nrf53-peripheral-camera 观察项）
-- 帧头校验失败（丢字节或波特率偏差）（本表 R08-001-nrf53-peripheral-camera 观察项）
-- 图像撕裂（单缓冲）（本表 R08-001-nrf53-peripheral-camera 观察项）
-- 复现边界：R08-001 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK、换屏/摄像头模组或改分辨率/采样率/模型后需重测并留存差异（本篇 R08-001-nrf53-peripheral-camera）
-- 版本边界：R08-001-nrf53-peripheral-camera 以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇 R08-001-nrf53-peripheral-camera）
+- 帧缓冲不足（RAM 不足）（本表观察项）
+- 帧头校验失败（丢字节或波特率偏差）（本表观察项）
+- 图像撕裂（单缓冲）（本表观察项）
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK、换屏/摄像头模组或改分辨率/采样率/模型后需重测并留存差异（本篇）
+- 版本边界：以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 nRF5340 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-001-nrf53-peripheral-camera 迁移前先核对「摄像头模块时钟与帧同步」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 P0.25–P0.29（TWIM/SPI/PWM 常用） 与 nrf_delay_ms()），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 nRF5340 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「摄像头模块时钟与帧同步」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 P0.25–P0.29（TWIM/SPI/PWM 常用） 与 nrf_delay_ms），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
 
-## R08 媒体实作任务单（R08-001）
+## 媒体实作任务单
 
-- 任务 A（nRF5340 Audio DK）：围绕「摄像头模块时钟与帧同步」在 P0.25–P0.29（TWIM/SPI/PWM 常用） 上搭建最小测试，记下 `west --version` 的输出，并回读 `SPIM0_RXD_PTR`（R08-001-nrf53-peripheral-camera）。
-- 任务 B：以 nrf_delay_ms() 作交叉核对，对照 `SAADC_ENABLE` 与 `网络核调试/烧录接口（DK 上独立或共用）` 核对电平/上拉/时钟/分辨率/采样率，留存 R08-001 实测数据与日志（R08-001-nrf53-peripheral-camera）。
-- 任务 C：构造「帧头校验失败（丢字节或波特率偏差）」边界场景，按本表定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-001-nrf53-peripheral-camera）。
-- 验收留存：型号 nRF5340 Audio DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜主题：摄像头采集与接口（交叉五类媒体主题）｜R08-001｜本表 R08-001-nrf53-peripheral-camera｜核验人/日期：______。
+- 任务 A（nRF5340 Audio DK）：围绕「摄像头模块时钟与帧同步」在 P0.25–P0.29（TWIM/SPI/PWM 常用） 上搭建最小测试，记下 `west --version` 的输出，并回读 `SPIM0_RXD_PTR`。
+- 任务 B：以 nrf_delay_ms 作交叉核对，对照 `SAADC_ENABLE` 与 `网络核调试/烧录接口（DK 上独立或共用）` 核对电平/上拉/时钟/分辨率/采样率，留存实测数据与日志。
+- 任务 C：构造「帧头校验失败（丢字节或波特率偏差）」边界场景，按本表定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收留存：型号 nRF5340 Audio DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜主题：摄像头采集与接口（交叉五类媒体主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R08-001 复核命令单 | nRF5340 | nRF5340 Audio DK
+#  复核命令单 | nRF5340 | nRF5340 Audio DK
 # 主题: 摄像头模块时钟与帧同步 | 域: 摄像头采集与接口 | 焦点: P0.25–P0.29（TWIM/SPI/PWM 常用）
 # 复现向量: sclk=12938kHz addr=0x6F 1024x512 fps=14 rate=8000Hz arena=256KB tag=689351
 nrfjprog --eraseall
 west build -b nrf5340dk/nrf5340/cpunet -p
 west --version
 west build -b nrf5340dk/nrf5340/cpuapp -p
-echo 'verify R08-001 689351 done'
+echo 'verify  689351 done'
 ```
 
 ## 媒体核对卡与快照
@@ -132,19 +130,19 @@ echo 'verify R08-001 689351 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | nRF5340 Audio DK | 按 nRF5340 Product Specification v1.8 核对 |
-| 主题焦点 | 摄像头采集与接口：摄像头模块时钟与帧同步 | 页编号 R08-001-nrf53-peripheral-camera |
+| 主题焦点 | 摄像头采集与接口：摄像头模块时钟与帧同步 | 页编号 |
 | 关键寄存器/接口 | GPIO_PIN_CNF[n] | 读回 SPIM0_RXD_PTR |
-| 关键 API/命令 | nrf_gpio_cfg_output() | 对应命令 nrfjprog --ids |
-| 错误码/边界 | 帧缓冲不足（RAM 不足） | 复核 帧头校验失败（丢字节或波特率偏差） |
-| 来源版本 | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验日期 2026-12-17（R08-001-nrf53-peripheral-camera） |
+| 关键 API/命令 | nrf_gpio_cfg_output | 对应命令 nrfjprog --ids |
+| 错误码/边界 | 帧缓冲不足（RAM 不足） | 复核帧头校验失败（丢字节或波特率偏差） |
+| 来源版本 | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | 低功耗显示需在休眠前关闭外设时钟并保存屏状态 | R08-001 快照 1｜R08-001-nrf53-peripheral-camera |
-| 音频接口与采集 | nRF5340 音频通路以 PDM 数字麦克风与 SAADC 模拟采样为主（不依赖 PWM/ADC 音频 实例），播放可用 PWM 或外接 PWM/ADC 音频 Codec 由主控经 TWIM 配置 | R08-001 快照 2｜R08-001-nrf53-peripheral-camera |
-| 摄像头采集与接口 | nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | R08-001 快照 3｜R08-001-nrf53-peripheral-camera |
-| 显示接口与图形 | nRF5340 显示方案以 SPI/I2C 小屏与低功耗段码/电子纸为主，图形刷新由 CPU 计算后经 SPIM/TWIM 写出，背光用 PWM 调光 | R08-001 快照 4｜R08-001-nrf53-peripheral-camera |
-| 边缘 AI 推理与加速 | nRF5340 边缘 AI 采用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），应用核处理模型推理、网络核负责无线传输，核间经 IPC 共享特征与结果 | R08-001 快照 5｜R08-001-nrf53-peripheral-camera |
+| SPI/I2C 屏与触摸 | 低功耗显示需在休眠前关闭外设时钟并保存屏状态 | 快照 1｜ |
+| 音频接口与采集 | nRF5340 音频通路以 PDM 数字麦克风与 SAADC 模拟采样为主（不依赖 PWM/ADC 音频实例），播放可用 PWM 或外接 PWM/ADC 音频 Codec 由主控经 TWIM 配置 | 快照 2｜ |
+| 摄像头采集与接口 | nRF5340 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | 快照 3｜ |
+| 显示接口与图形 | nRF5340 显示方案以 SPI/I2C 小屏与低功耗段码/电子纸为主，图形刷新由 CPU 计算后经 SPIM/TWIM 写出，背光用 PWM 调光 | 快照 4｜ |
+| 边缘 AI 推理与加速 | nRF5340 边缘 AI 采用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），应用核处理模型推理、网络核负责无线传输，核间经 IPC 共享特征与结果 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -156,11 +154,11 @@ echo 'verify R08-001 689351 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 44cfdff93344b258141e55d4e9089d5933e7de8329881512335427e6bc3b847a | 校验 R08-001-nrf53-peripheral-camera 的页面指纹与 R08-001 记录 |
-| 向量指纹 | 99d6aafb6ad52491b646c3c600edcd0d0e6bfec5bad7835f92c8bc0ffb5ccc5e | 校验 R08-001-nrf53-peripheral-camera 的向量指纹与 R08-001 记录 |
-| 参数指纹 | 4f5ef2c1bae681cdb1acfd4bb74069317612575108266a1c74766ba97f9b311e | 校验 R08-001-nrf53-peripheral-camera 的参数指纹与 R08-001 记录 |
-| 命令指纹 | 093d3e7c3087e0009aa3da18431887b84d2ecc2cf973105d8c8207b19d1bc31b | 校验 R08-001-nrf53-peripheral-camera 的命令指纹与 R08-001 记录 |
-| 来源指纹 | 651429254ab7aab65d7900ff17545390fe86726b2ea3d791993365943acd7b66 | 校验 R08-001-nrf53-peripheral-camera 的来源指纹与 R08-001 记录 |
+| 页面指纹 | 44cfdff93344b258141e55d4e9089d5933e7de8329881512335427e6bc3b847a | 校验的页面指纹与记录 |
+| 向量指纹 | 99d6aafb6ad52491b646c3c600edcd0d0e6bfec5bad7835f92c8bc0ffb5ccc5e | 校验的向量指纹与记录 |
+| 参数指纹 | 4f5ef2c1bae681cdb1acfd4bb74069317612575108266a1c74766ba97f9b311e | 校验的参数指纹与记录 |
+| 命令指纹 | 093d3e7c3087e0009aa3da18431887b84d2ecc2cf973105d8c8207b19d1bc31b | 校验的命令指纹与记录 |
+| 来源指纹 | 651429254ab7aab65d7900ff17545390fe86726b2ea3d791993365943acd7b66 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -169,7 +167,7 @@ echo 'verify R08-001 689351 done'
 - nRF5340 板级原理图、引脚图与勘误表（nRF5340 Audio DK，2026-12-17 核验）
 - nRF5340 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
 
-- 口径说明（R08-001-nrf53-peripheral-camera）：适用 nRF5340 Audio DK，主题「摄像头模块时钟与帧同步」，域 摄像头采集与接口 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 nRF5340 Audio DK，主题「摄像头模块时钟与帧同步」，域摄像头采集与接口与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -178,5 +176,9 @@ echo 'verify R08-001 689351 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-002（同系列同表型）](./r08-nrf53-periph-002.md)
-- [上一轮同类速查表 R07](./r07-nrf53-periph-001.md)
+- [相关速查表：（同系列同表型）](./r08-nrf53-periph-002.md)
+- [上一轮同类速查表](./r07-nrf53-periph-001.md)
+
+---
+
+**上一篇**：[nRF5340 错误码速查表：显示色彩格式与色深（nRF5340 SoC（QKAA）](./r08-nrf53-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 外设/寄存器速查表：小屏显示输出配置（nRF5340 Dongle ·](./r08-nrf53-periph-002.md)

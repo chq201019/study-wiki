@@ -1,15 +1,13 @@
 ---
-title: "Linux pinmux/设备树/工具 外设/寄存器速查表：温度/供电/时钟（Raspberry Pi 4B/5 · R01-001）"
-description: "Linux pinmux/设备树/工具 外设/寄存器速查表：温度/供电/时钟；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具外设/寄存器速查表：温度/供电/时钟（Raspberry Pi 4B/5）"
+description: "Linux pinmux/设备树/工具外设/寄存器速查表：温度/供电/时钟；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Raspberry Pi 4B/5 / libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x"
@@ -20,9 +18,9 @@ sources:
   - "Linux pinmux/设备树/工具 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 外设/寄存器速查表：温度/供电/时钟（Raspberry Pi 4B/5 · R01-001）
+# Linux pinmux/设备树/工具外设/寄存器速查表：温度/供电/时钟（Raspberry Pi 4B/5）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 引脚与总线排查片段（R01）
+# Linux pinmux/设备树/工具 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-本页聚焦 Linux pinmux/设备树/工具 的「温度/供电/时钟」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Raspberry Pi 4B/5 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦 Linux pinmux/设备树/工具的「温度/供电/时钟」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Raspberry Pi 4B/5 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：非树莓派无 vcgencmd；供电不足/过热导致 throttle；RTC 无电池时时间丢失。
 - 边界条件：同一引脚多个功能同时启用会冲突；dts 修改未生效先查实际加载 dtb 与 /proc/device-tree。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「温度/供电/时钟」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「温度/供电/时钟」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「温度/供电/时钟」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-linux-tools-periph-007](./r01-linux-tools-periph-007.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具错误码速查表：dtc: command not foun](./r01-linux-tools-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：ADC / IIO（Radxa Ro](./r01-linux-tools-periph-002.md)

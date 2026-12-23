@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：集成测试 的测试计划与追踪——R06 失败案例、复现验证与清单"
-description: "集成测试 · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "integration", "test-plan", "deepen"]
+title: "深化：规格驱动：集成测试的测试计划与追踪—— 失败案例、复现验证与清单"
+description: "集成测试 · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-010-integration-test-plan.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：集成测试 的测试计划与追踪——R06 失败案例、复现验证与清单
+# 规格驱动：集成测试的测试计划与追踪—— 失败案例、复现验证与清单
 
-复核 aret85：功率 427 mW，样本 98 组，电压 2.1 V，频率 488 kHz。 配置 aret85：偏移 0xF7D9、温度 63 °C、频率 558 kHz、电压 2.6 V、超时 369 ms；主题 集成测试 · 测试计划与追踪。 示例 aret85：超时 53 ms；功率 688 mW；样本 80 条；电压 3.2 V。
+复核 aret85：功率 427 mW，样本 98 组，电压 2.1 V，频率 488 kHz。配置 aret85：偏移 0xF7D9、温度 63 °C、频率 558 kHz、电压 2.6 V、超时 369 ms；主题集成测试 · 测试计划与追踪。示例 aret85：超时 53 ms；功率 688 mW；样本 80 条；电压 3.2 V。
 
 ## 适用范围与核验口径（luuaoy）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 aret85：掩码 0x0A71；功率 512 mW；频率 700 kHz；校验 0x004A。 记录 aret85：功率 844 mW，总线 SPI，电压 2.4 V，样本 54 组，超时 420 ms，校验 0xB75C。 记录 aret85：步长 32 KB，功率 71 mW，温度 56 °C，校验 0x004A，重试 2 次。
+样例 aret85：掩码 0x0A71；功率 512 mW；频率 700 kHz；校验 0x004A。记录 aret85：功率 844 mW，总线 SPI，电压 2.4 V，样本 54 组，超时 420 ms，校验 0xB75C。记录 aret85：步长 32 KB，功率 71 mW，温度 56 °C，校验 0x004A，重试 2 次。
 
 ## 核心要点（8 条）（luuaoy）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-010） |
 | `pytest -q -k integration_test_plan --junitxml=reports/integration-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-010） |
 
-示例 aret85：接口 UART，频率 43 kHz，样本 77 条，掩码 0xB832，电流 663 mA，电压 3.5 V。 验收 aret85：电流 686 mA，掩码 0x2FFB，重试 8 轮，频率 251 kHz，超时 453 ms，电压 1.8 V。 复核 aret85：重试 8 轮；超时 444 ms；总线 CAN；频率 94 kHz。
+示例 aret85：接口 UART，频率 43 kHz，样本 77 条，掩码 0xB832，电流 663 mA，电压 3.5 V。验收 aret85：电流 686 mA，掩码 0x2FFB，重试 8 轮，频率 251 kHz，超时 453 ms，电压 1.8 V。复核 aret85：重试 8 轮；超时 444 ms；总线 CAN；频率 94 kHz。
 
 ```markdown
 # 测试计划：集成测试 · 测试计划与追踪（D03-deepen-010）
@@ -141,27 +139,31 @@ def test_acceptance_integration_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C07B / 112 MHz / 133 ms / 3.1 V / 79% / 187 KB / R06-D03 / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C07B / 112 MHz / 133 ms / 3.1 V / 79% / 187 KB / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（luuaoy）
 
-核对 aret85：掩码 0x0A71，样本 88 组，阈值 86 %，电流 522 mA，接口 DMA。 验收 aret85：电压 2.9 V；样本 74 份；接口 ADC；掩码 0xB832；时钟 69 MHz；阈值 63 %。 样例 aret85：温度 71 °C、校验 0x6A37、频率 469 kHz、超时 205 ms；命令 pytest --collect-only -q。
+核对 aret85：掩码 0x0A71，样本 88 组，阈值 86 %，电流 522 mA，接口 DMA。验收 aret85：电压 2.9 V；样本 74 份；接口 ADC；掩码 0xB832；时钟 69 MHz；阈值 63 %。样例 aret85：温度 71 °C、校验 0x6A37、频率 469 kHz、超时 205 ms；命令 pytest --collect-only -q。
 
-样例 aret85：校验 0x1DA6、总线 DMA、步长 21 B、电流 141 mA、时钟 76 MHz。 示例 aret85：接口 ADC、功率 493 mW、重试 5 轮、总线 PWM。 示例 aret85：偏移 0xF7D9；校验 0x6A37；频率 451 kHz；功率 285 mW；重试 8 轮。
+样例 aret85：校验 0x1DA6、总线 DMA、步长 21 B、电流 141 mA、时钟 76 MHz。示例 aret85：接口 ADC、功率 493 mW、重试 5 轮、总线 PWM。示例 aret85：偏移 0xF7D9；校验 0x6A37；频率 451 kHz；功率 285 mW；重试 8 轮。
 
-归档 aret85：阈值 85 %，样本 38 组，总线 SPI，掩码 0xB832，温度 34 °C，功率 462 mW。 配置 aret85：总线 SPI；接口 SPI；偏移 0x58AB；功率 216 mW；电压 3.2 V。 跟踪 aret85：温度 15 °C；阈值 90 %；功率 319 mW；接口 I2C；超时 349 ms。 基线 aret85：时钟 165 MHz；功率 843 mW；接口 UART；掩码 0xB832；电流 830 mA。 对照 aret85：重试 6 次，样本 35 份，总线 I2C，时钟 166 MHz，步长 32 B，偏移 0xB0F5。
+归档 aret85：阈值 85 %，样本 38 组，总线 SPI，掩码 0xB832，温度 34 °C，功率 462 mW。配置 aret85：总线 SPI；接口 SPI；偏移 0x58AB；功率 216 mW；电压 3.2 V。跟踪 aret85：温度 15 °C；阈值 90 %；功率 319 mW；接口 I2C；超时 349 ms。基线 aret85：时钟 165 MHz；功率 843 mW；接口 UART；掩码 0xB832；电流 830 mA。对照 aret85：重试 6 次，样本 35 份，总线 I2C，时钟 166 MHz，步长 32 B，偏移 0xB0F5。
 
 ## 关联阅读（luuaoy）
 
-- R06 基础页：[r06-010-integration-test-plan.md](r06-010-integration-test-plan.md)
-- 同模块 R06 关联页（D03-new-025）：[r06-025-ci-test-plan.md](r06-025-ci-test-plan.md)
+- 基础页：[r06-010-integration-test-plan.md](r06-010-integration-test-plan.md)
+- 同模块关联页（D03-new-025）：[r06-025-ci-test-plan.md](r06-025-ci-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（luuaoy）
 
-配置 aret85：电流 745 mA；温度 47 °C；重试 3 轮；步长 47 B。 复核 aret85：阈值 95 %；电流 724 mA；掩码 0x15CD；总线 PWM；重试 5 次；时钟 14 MHz。 样例 aret85：掩码 0x0A71，阈值 85 %，频率 272 kHz，温度 39 °C，功率 299 mW，时钟 17 MHz。 记录 aret85：电压 2.2 V；超时 163 ms；接口 I2C；偏移 0x2B0B。 提醒 aret85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 测试计划与追踪」记录不符以官方最新页面为准。 核对 aret85：记录 D03-deepen-010 的主题为「集成测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+配置 aret85：电流 745 mA；温度 47 °C；重试 3 轮；步长 47 B。复核 aret85：阈值 95 %；电流 724 mA；掩码 0x15CD；总线 PWM；重试 5 次；时钟 14 MHz。样例 aret85：掩码 0x0A71，阈值 85 %，频率 272 kHz，温度 39 °C，功率 299 mW，时钟 17 MHz。记录 aret85：电压 2.2 V；超时 163 ms；接口 I2C；偏移 0x2B0B。提醒 aret85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 测试计划与追踪」记录不符以官方最新页面为准。核对 aret85：记录 D03-deepen-010 的主题为「集成测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的Given-When-Then 验收—— 失败案例、复现验证与](./r06-deepen-009-integration-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-011-property-prd.md)

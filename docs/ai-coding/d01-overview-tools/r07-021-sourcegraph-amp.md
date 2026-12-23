@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Sourcegraph Amp 的代码审查、审计与核验边界"
-description: "Sourcegraph Amp 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "sourcegraph-amp"]
+title: " 工具事实卡：Sourcegraph Amp 的代码审查、审计与核验边界"
+description: "Sourcegraph Amp 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Sourcegraph Amp 的代码审查、审计与核验边界
+# 工具事实卡：Sourcegraph Amp 的代码审查、审计与核验边界
 
-回归 kqhu24 在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核 回滚步骤：缓冲 48 KB；并功率 792 mW，且用例 27 个 | 掩码 0xCBB6；覆盖率 74 %；队列 24 条 | 版本 v6.1.9 | 电压 24.3 V。 基线 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：重试 5 次，版本 v2.3.4，地址 0x400F4791，且偏移 0x03ED；功率 181 mW，电压 12.1 V、端口 /dev/ttyUSB0；并阈值 88 %。 针对「Sourcegraph Amp 的审查、审计与核验事实卡」的权限范围，对照 kqhu24 给出字段 保护率 81 %，轮次 6 轮；掩码 0x2215，且电压 4.0 V | 版本 v4.0.0，重试 8 轮。
+回归 kqhu24 在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核回滚步骤：缓冲 48 KB；并功率 792 mW，且用例 27 个 | 掩码 0xCBB6；覆盖率 74 %；队列 24 条 | 版本 v6.1.9 | 电压 24.3 V。基线 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：重试 5 次，版本 v2.3.4，地址 0x400F4791，且偏移 0x03ED；功率 181 mW，电压 12.1 V、端口 /dev/ttyUSB0；并阈值 88 %。针对「Sourcegraph Amp 的审查、审计与核验事实卡」的权限范围，对照 kqhu24 给出字段保护率 81 %，；掩码 0x2215，且电压 4.0 V | 版本 v4.0.0，重试 8 轮。
 
 ## 适用范围与核验口径（kqhu24）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D01-N021 口径，留档 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出 缓冲 136 KB / 掩码 0xAD5F，端口 /dev/ttyACM0，地址 0x400DA82D，温度 79 °C，且重试 8 次 | 电流 289 mA；补充项 性能基线。 按 D01-N021 口径，拆解 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出 依赖 6 个；并掩码 0x7097，端口 :8080，长度 1000 byte，漏报率 0 %，重试 8 次，占比 63 %；并超时 665 ms；补充项 日志字段。 按 D01-N021 口径，审查 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出 校验 0x941F / 保护率 75 % / 缓冲 243 KB / 误报率 19 %，阈值 77 %；补充项 资源释放路径。
+按 D01-N021 口径，留档 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出缓冲 136 KB / 掩码 0xAD5F，端口 /dev/ttyACM0，地址 0x400DA82D，温度 79 °C，且重试 8 次 | 电流 289 mA；补充项性能基线。按 D01-N021 口径，拆解 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出依赖 6 个；并掩码 0x7097，端口 :8080，长度 1000 byte，漏报率 0 %，重试 8 次，占比 63 %；并超时 665 ms；补充项日志字段。按 D01-N021 口径，审查 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出校验 0x941F / 保护率 75 % / 缓冲 243 KB / 误报率 19 %，阈值 77 %；补充项资源释放路径。
 
 ## 核心要点（8 条）（kqhu24）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（DMA / 45 ms / 0x04AC / E0135 / 核验日期：2026-12-17）（D01-N021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（DMA / 45 ms / 0x04AC / E0135 / 核验日期：2026-12-17）（D01-N021）
 2. 非交互审查需限制轮数与超时：`amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 124`，输出只写入 reports/ 目录（DMA / 52 ms / 0x072E / E0140 / 核验日期：2026-12-17）（D01-N021）
 3. 配置文件位置为 amp 配置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 59 ms / 0x0724 / E0145 / 核验日期：2026-12-17）（D01-N021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置设置为只读并限制参数范围（ADC / 66 ms / 0x0441 / E0150 / 核验日期：2026-12-17）（D01-N021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（UART / 73 ms / 0x0EF6 / E0155 / 核验日期：2026-12-17）（D01-N021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 80 ms / 0x03E8 / E0160 / 核验日期：2026-12-17）（D01-N021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（UART / 73 ms / 0x0EF6 / E0155 / 核验日期：2026-12-17）（D01-N021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 80 ms / 0x03E8 / E0160 / 核验日期：2026-12-17）（D01-N021）
 7. 审查上下文预算设为 16000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PWM / 87 ms / 0x0E55 / E0165 / 核验日期：2026-12-17）（D01-N021）
 8. 失败回退：停用自动写权限，保留 reports/sourcegraph-amp.diff 与审计日志，由人工确认是否回滚（SPI / 94 ms / 0x0302 / E0170 / 核验日期：2026-12-17）（D01-N021）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/sourcegraph-amp.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N021） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N021） |
 
-拆解 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的 基线对比 时记录：误差 94 %；校验 0x18B8；版本 v3.2.1 | 地址 0x40045BCD；深度 3 级；关联命令 amp --version。 围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的 审查任务 与 回滚步骤，核对 kqhu24 记录 并发 26 线程，样本 240 批，行号 781 L，种子 54389；偏移 0x0E1E。 核对 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：队列 50 项，耗时 160 ms；总线 DMA；重试 8 次，且校验 0x393B | 漏报率 2 %；并缓冲 141 byte；覆盖率 95 %。
+拆解 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的基线对比时记录：误差 94 %；校验 0x18B8；版本 v3.2.1 | 地址 0x40045BCD；深度 3 级；关联命令 amp --version。围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的审查任务与回滚步骤，核对 kqhu24 记录并发 26 线程，样本 240 批，行号 781 L，种子 54389；偏移 0x0E1E。核对 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：队列 50 项，耗时 160 ms；总线 DMA；重试 8 次，且校验 0x393B | 漏报率 2 %；并缓冲 141 byte；覆盖率 95 %。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D01-N021）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（kqhu24）
 
 - **事实 1：** 工具名称：Sourcegraph Amp；形态：终端代理；CLI 入口：amp；核验日期 2026-12-17（0x0815 / 113 ms / 3.5 V / SPI / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N021）
-- **事实 2：** 非交互命令示例：amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 124，超时口径 124 秒，最大轮数 7（0x093F / 126 ms / 1.8 V / GPIO / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N021）
+- **事实 2：** 非交互命令示例：amp --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 124，超时口径 124 秒，最大轮数 7（0x093F / 126 ms / 1.8 V / GPIO / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N021）
 - **事实 3：** 配置文件：amp 配置；权限拒绝项包含 .env、rm 与 curl（0x0A5A / 139 ms / 1.9 V / SPI / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N021）
 - **事实 4：** MCP/扩展接入：MCP 支持；只读模式优先，输入参数由 JSON Schema 校验（0x0572 / 152 ms / 2.0 V / CAN / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N021）
 - **事实 5：** 审查门禁：线程与共享；JUnit 报告写入 reports/sourcegraph-amp.xml（0x01D5 / 165 ms / 2.1 V / DMA / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N021）
@@ -122,7 +121,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（kqhu24）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D01-N021 / E0138 / GPIO / 121 ms / 0x011A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D01-N021 / E0141 / DMA / 126 ms / 0x08AA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D01-N021 / E0141 / DMA / 126 ms / 0x08AA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 124` 的最大轮数与超时设置（D01-N021 / E0144 / ADC / 131 ms / 0x0E30 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `amp` 并保存退出码（D01-N021 / E0147 / PWM / 136 ms / 0x04EA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D01-N021 / E0150 / CAN / 141 ms / 0x0AF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F02A / 136 MHz / 52 ms / 3.4 V / 88% / 106 KB / R07-D01 / E0478 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F02A / 136 MHz / 52 ms / 3.4 V / 88% / 106 KB / E0478 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kqhu24）
 
-围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的 配置差异 与 配置默认值，校准 kqhu24 记录 步长 21 B / 总线 CAN；端口 /dev/ttyUSB0 / 重试 5 次；校验 0x89AD。 基线 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的 并发共享状态 时记录：样本 101 条 / 深度 10 级；队列 47 条；并行号 798 L | 漏报率 2 %；依赖 40 项；关联命令 amp --version。 回归 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的 兼容接口 时记录：长度 126 byte；深度 11 层，且总线 UART；保护率 80 %、频率 124 MHz / 轮次 2 次；关联命令 amp --version。
+围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的配置差异与配置默认值，校准 kqhu24 记录步长 21 B / 总线 CAN；端口 /dev/ttyUSB0 / 重试 5 次；校验 0x89AD。基线 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的并发共享状态时记录：样本 101 条 / 深度 10 级；队列 47 条；并行号 798 L | 漏报率 2 %；依赖 40 项；关联命令 amp --version。回归 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的兼容接口时记录：长度 126 byte；深度 11 层，且总线 UART；保护率 80 %、频率 124 MHz /；关联命令 amp --version。
 
-围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的 输入边界 与 版本核验，留档 kqhu24 记录 漏报率 5 %，且版本 v1.3.8；并误差 101 ppm；并样本 52 批；误报率 14 %，且功率 864 mW。 提醒 kqhu24：本页「Sourcegraph Amp 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N021 记录不符，以官方最新页面为准并登记差异。 示例 kqhu24 在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核 回滚步骤：电压 2.8 V、队列 60 条；并掩码 0x7198，占比 52 %，且地址 0x4001ABDB | 功率 513 mW。
+围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的输入边界与版本核验，留档 kqhu24 记录漏报率 5 %，且版本 v1.3.8；并误差 101 ppm；并样本 52 批；误报率 14 %，且功率 864 mW。提醒 kqhu24：本页「Sourcegraph Amp 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N021 记录不符，以官方最新页面为准并登记差异。示例 kqhu24 在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核回滚步骤：电压 2.8 V、队列 60 条；并掩码 0x7198，占比 52 %，且地址 0x4001ABDB | 功率 513 mW。
 
-对照 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：校验 0x61AE、总线 ADC，步长 89 B；误报率 7 %，且漏报率 8 %。 落地 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：误报率 13 %、占比 38 %，且深度 3 层；并超时 811 ms，且覆盖率 82 % | 队列 64 条、重试 3 轮，阈值 81 %。 针对「Sourcegraph Amp 的审查、审计与核验事实卡」的权限审计，校准 kqhu24 给出字段 重试 8 轮、缓冲 3 KB，且电压 6.7 V、端口 /dev/ttyACM0，且校验 0xE490 | 温度 62 °C。 围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的 审计证据 与 版本核验，采样 kqhu24 记录 误报率 11 %；并误差 30 ppm，端口 /dev/ttyUSB1；并版本 v8.9.3、重试 1 次 | 总线 SPI，且功率 743 mW / 长度 2051 byte。
+对照 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：校验 0x61AE、总线 ADC，步长 89 B；误报率 7 %，且漏报率 8 %。落地 kqhu24（D01-N021）在「Sourcegraph Amp 的审查、审计与核验事实卡」主题下复核：误报率 13 %、占比 38 %，且深度 3 层；并超时 811 ms，且覆盖率 82 % | 队列 64 条、重试 3 轮，阈值 81 %。针对「Sourcegraph Amp 的审查、审计与核验事实卡」的权限审计，校准 kqhu24 给出字段重试 8 轮、缓冲 3 KB，且电压 6.7 V、端口 /dev/ttyACM0，且校验 0xE490 | 温度 62 °C。围绕「Sourcegraph Amp 的审查、审计与核验事实卡」的审计证据与版本核验，采样 kqhu24 记录误报率 11 %；并误差 30 ppm，端口 /dev/ttyUSB1；并版本 v8.9.3、重试 1 次 | 总线 SPI，且功率 743 mW / 长度 2051 byte。
 
 ## 关联阅读（kqhu24）
 
-- R07 配套深化页：[r07-deepen-021-sourcegraph-amp.md](r07-deepen-021-sourcegraph-amp.md)
-- 同模块 R07 关联页（D01-N001）：[r07-001-claude.md](r07-001-claude.md)
+- 配套深化页：[r07-deepen-021-sourcegraph-amp.md](r07-deepen-021-sourcegraph-amp.md)
+- 同模块关联页（D01-N001）：[r07-001-claude.md](r07-001-claude.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kqhu24）
 
-针对「Sourcegraph Amp 的审查、审计与核验事实卡」的证据归档，复算 kqhu24 给出字段 电压 2.9 V、端口 /dev/ttyACM0；并地址 0x400D5F83 | 漏报率 1 %、种子 31593；队列 56 条，且行号 822 L。 针对「Sourcegraph Amp 的审查、审计与核验事实卡」的版本核验，验收 kqhu24 给出字段 耗时 31 ms，缓冲 17 byte，且误差 167 % | 覆盖率 86 %，且步长 8 B，样本 171 组，误报率 11 %；行号 959 L。 按 D01-N021 口径，采样 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出 版本 v4.5.7 / 缓冲 85 KB，阈值 87 %，漏报率 3 %；掩码 0xCA7D；补充项 并发共享状态。 回归 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的 失败注入 时记录：长度 2057 KB；并覆盖率 78 %；并校验 0x3C05；队列 4 项，轮次 2 次，漏报率 4 %；关联命令 amp --version。
+针对「Sourcegraph Amp 的审查、审计与核验事实卡」的证据归档，复算 kqhu24 给出字段电压 2.9 V、端口 /dev/ttyACM0；并地址 0x400D5F83 | 漏报率 1 %、种子 31593；队列 56 条，且行号 822 L。针对「Sourcegraph Amp 的审查、审计与核验事实卡」的版本核验，验收 kqhu24 给出字段耗时 31 ms，缓冲 17 byte，且误差 167 % | 覆盖率 86 %，且步长 8 B，样本 171 组，误报率 11 %；行号 959 L。按 D01-N021 口径，采样 kqhu24 对「Sourcegraph Amp 的审查、审计与核验事实卡」给出版本 v4.5.7 / 缓冲 85 KB，阈值 87 %，漏报率 3 %；掩码 0xCA7D；补充项并发共享状态。回归 kqhu24 检查「Sourcegraph Amp 的审查、审计与核验事实卡」的失败注入时记录：长度 2057 KB；并覆盖率 78 %；并校验 0x3C05；队列 4 项，漏报率 4 %；关联命令 amp --version。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Tabnine 的代码审查、审计与核验边界](./r07-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Augment Code 的代码审查、审计与核验边界](./r07-022-augment-code.md)

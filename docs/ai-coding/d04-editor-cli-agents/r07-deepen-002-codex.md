@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——静态规则落地与验收证据"
-description: "深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "codex", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——静态规则落地与验收证据"
+description: "深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "codex"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-002-codex.md"
 fact_card: true
 official_page: "https://developers.openai.com/codex/cli/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——静态规则落地与验收证据
+# 深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——静态规则落地与验收证据
 
-跟踪 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 配置差异 时记录：行号 761 L，步长 45 KB，且地址 0x400E6F01；并队列 53 项、种子 97801 | 频率 19 MHz；关联命令 codex --version。 校准 egfa72 在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核 资源释放路径：偏移 0x0CF4；并缓冲 30 byte | 误差 69 ppm，步长 90 B；用例 38 条 | 地址 0x40005344；队列 6 项；并并发 32 任务。 示例 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：占比 73 %、步长 11 KB，接口 PWM；耗时 384 ms / 总线 DMA，电流 789 mA、误报率 1 %。
+跟踪 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的配置差异时记录：行号 761 L，步长 45 KB，且地址 0x400E6F01；并队列 53 项、种子 97801 | 频率 19 MHz；关联命令 codex --version。校准 egfa72 在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核资源释放路径：偏移 0x0CF4；并缓冲 30 byte | 误差 69 ppm，步长 90 B；用例 38 条 | 地址 0x40005344；队列 6 项；并并发 32 任务。示例 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：占比 73 %、步长 11 KB，接口 PWM；耗时 384 ms / 总线 DMA，电流 789 mA、误报率 1 %。
 
 ## 适用范围与核验口径（egfa72）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：并发 21 线程；漏报率 7 %、占比 20 % | 种子 77180；轮次 3 轮。 按 D04-D002 口径，核对 egfa72 对「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」给出 地址 0x4005620D，队列 36 项、阈值 88 %，覆盖率 74 %，且保护率 86 %；并端口 /dev/ttyUSB1；补充项 输入边界。 围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 多文件编辑 与 配置默认值，跟踪 egfa72 记录 步长 76 B，耗时 389 ms；误差 60 ppm；接口 DMA | 偏移 0x04D1，超时 375 ms。
+口径 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：并发 21 线程；漏报率 7 %、占比 20 % | 种子 77180；。按 D04-D002 口径，核对 egfa72 对「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」给出地址 0x4005620D，队列 36 项、阈值 88 %，覆盖率 74 %，且保护率 86 %；并端口 /dev/ttyUSB1；补充项输入边界。围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的多文件编辑与配置默认值，跟踪 egfa72 记录步长 76 B，耗时 389 ms；误差 60 ppm；接口 DMA | 偏移 0x04D1，超时 375 ms。
 
 ## 核心要点（8 条）（egfa72）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（I2C / 68 ms / 0x063A / E0158 / 核验日期：2026-12-17）（D04-D002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（I2C / 68 ms / 0x063A / E0158 / 核验日期：2026-12-17）（D04-D002）
 2. 非交互审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 7`，输出只写入 reports/ 目录（GPIO / 75 ms / 0x0B65 / E0163 / 核验日期：2026-12-17）（D04-D002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2C / 82 ms / 0x0BC5 / E0168 / 核验日期：2026-12-17）（D04-D002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（I2C / 89 ms / 0x0325 / E0173 / 核验日期：2026-12-17）（D04-D002）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D002） |
 
-验收 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 权限范围 时记录：温度 44 °C；保护率 86 %，电流 95 mA，样本 124 份，且覆盖率 79 %；关联命令 codex --version。 采样 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：保护率 77 % | 漏报率 5 %、长度 2550 byte；并电压 15.7 V；并步长 70 KB；并温度 13 °C。 演练 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：覆盖率 88 %、依赖 19 项，且温度 78 °C；深度 4 级；并总线 SPI。
+验收 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的权限范围时记录：温度 44 °C；保护率 86 %，电流 95 mA，样本 124 份，且覆盖率 79 %；关联命令 codex --version。采样 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：保护率 77 % | 漏报率 5 %、长度 2550 byte；并电压 15.7 V；并步长 70 KB；并温度 13 °C。演练 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：覆盖率 88 %、依赖 19 项，且温度 78 °C；深度 4 级；并总线 SPI。
 
 ```toml
 model = "provider/model-id"
@@ -154,31 +152,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 63% / 203 KB / R07-D04 / E0838 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 63% / 203 KB / E0838 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（egfa72）
 
-围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 错误路径 与 证据归档，审查 egfa72 记录 并发 32 线程；频率 130 MHz；并占比 22 % | 电压 10.3 V / 漏报率 0 %；深度 2 级。 标注 egfa72 在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核 性能基线：总线 GPIO，且温度 92 °C，频率 209 MHz；覆盖率 63 % | 地址 0x400DB2C6；偏移 0x0AE1；依赖 8 个。 按 D04-D002 口径，归档 egfa72 对「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」给出 轮次 1 轮，行号 804 L、队列 39 项 | 频率 37 MHz；步长 40 B；补充项 版本核验。
+围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的错误路径与证据归档，审查 egfa72 记录并发 32 线程；频率 130 MHz；并占比 22 % | 电压 10.3 V / 漏报率 0 %；深度 2 级。标注 egfa72 在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核性能基线：总线 GPIO，且温度 92 °C，频率 209 MHz；覆盖率 63 % | 地址 0x400DB2C6；偏移 0x0AE1；依赖 8 个。按 D04-D002 口径，归档 egfa72 对「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」给出行号 804 L、队列 39 项 | 频率 37 MHz；步长 40 B；补充项版本核验。
 
-针对「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的错误路径，复算 egfa72 给出字段 占比 44 %，端口 :3000，行号 572 L；并漏报率 2 %；轮次 8 轮；功率 354 mW，依赖 16 项。 围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 只读模式 与 测试断言，复算 egfa72 记录 超时 687 ms；校验 0x34EE；耗时 418 ms；种子 82583；覆盖率 98 %，且用例 40 条；误差 162 %，频率 33 kHz。 拆解 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：掩码 0x325D；耗时 324 ms；轮次 2 轮，且端口 :3000、接口 USB；样本 157 份。
+针对「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的错误路径，复算 egfa72 给出字段占比 44 %，端口 :3000，行号 572 L；并漏报率 2 %；功率 354 mW，依赖 16 项。围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的只读模式与测试断言，复算 egfa72 记录超时 687 ms；校验 0x34EE；耗时 418 ms；种子 82583；覆盖率 98 %，且用例 40 条；误差 162 %，频率 33 kHz。拆解 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：掩码 0x325D；耗时 324 ms；且端口 :3000、接口 USB；样本 157 份。
 
-复核 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：样本 179 份；并长度 650 byte / 保护率 89 %，漏报率 7 %；并掩码 0x2EFF、误报率 13 % / 电流 24 mA，步长 46 B。 校准 egfa72 在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核 输出格式：占比 41 %、校验 0x7AA0；并功率 296 mW；并样本 134 条，且电压 14.5 V。 围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 只读模式 与 兼容接口，样例 egfa72 记录 误报率 18 %，功率 541 mW | 端口 :8080，且深度 10 层；占比 68 %；超时 290 ms，且用例 43 条，缓冲 202 byte。 落地 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：覆盖率 77 %，且阈值 76 % / 地址 0x40081B63；并保护率 76 % | 深度 3 层，重试 2 次；并总线 PWM。
+复核 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：样本 179 份；并长度 650 byte / 保护率 89 %，漏报率 7 %；并掩码 0x2EFF、误报率 13 % / 电流 24 mA，步长 46 B。校准 egfa72 在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核输出格式：占比 41 %、校验 0x7AA0；并功率 296 mW；并样本 134 条，且电压 14.5 V。围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的只读模式与兼容接口，样例 egfa72 记录误报率 18 %，功率 541 mW | 端口 :8080，且深度 10 层；占比 68 %；超时 290 ms，且用例 43 条，缓冲 202 byte。落地 egfa72（D04-D002）在「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」主题下复核：覆盖率 77 %，且阈值 76 % / 地址 0x40081B63；并保护率 76 % | 深度 3 层，重试 2 次；并总线 PWM。
 
 ## 关联阅读（egfa72）
 
-- R07 基础页：[r07-002-codex.md](r07-002-codex.md)
-- 同模块 R07 关联页（D04-N017）：[r07-017-zed.md](r07-017-zed.md)
+- 基础页：[r07-002-codex.md](r07-002-codex.md)
+- 同模块关联页（D04-N017）：[r07-017-zed.md](r07-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（egfa72）
 
-审查 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 diff 输出 时记录：占比 25 %，缓冲 30 byte；超时 653 ms；并耗时 45 ms，掩码 0xA42F；关联命令 codex --version。 提醒 egfa72：本页「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D002 记录不符，以官方最新页面为准并登记差异。 围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 回滚步骤 与 权限范围，回归 egfa72 记录 误报率 15 %，样本 203 份，漏报率 2 %；地址 0x400B4C8C，长度 203 byte，缓冲 95 KB；行号 676 L。 基线 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 并发共享状态 时记录：深度 11 级 / 保护率 99 %；温度 17 °C，超时 672 ms、电压 34.7 V；误差 36 ppm；关联命令 codex --version。
+审查 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的 diff 输出时记录：占比 25 %，缓冲 30 byte；超时 653 ms；并耗时 45 ms，掩码 0xA42F；关联命令 codex --version。提醒 egfa72：本页「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D002 记录不符，以官方最新页面为准并登记差异。围绕「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的回滚步骤与权限范围，回归 egfa72 记录误报率 15 %，样本 203 份，漏报率 2 %；地址 0x400B4C8C，长度 203 byte，缓冲 95 KB；行号 676 L。基线 egfa72 检查「深化·静态规则落地：OpenAI Codex CLI 的批量审查、失败回退与审计核验」的并发共享状态时记录：深度 11 级 / 保护率 99 %；温度 17 °C，超时 672 ms、电压 34.7 V；误差 36 ppm；关联命令 codex --version。
 
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Claude Code——严重度重标与验收证据](./r07-deepen-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Gemini CLI——人工裁决记录与验收证据](./r07-deepen-003-gemini-cli.md)

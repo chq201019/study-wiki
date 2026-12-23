@@ -1,15 +1,13 @@
 ---
-title: "STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）（STM32L031G6U6 · R01-001）"
-description: "STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）；适用 STM32L031G6U6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）（STM32L031G6U6）"
+description: "STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）；适用 STM32L031G6U6 与 STM32CubeL0 v1.13.0 / HAL v1.13.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / STM32L031G6U6 / STM32CubeL0 v1.13.0 / HAL v1.13.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L0 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）（STM32L031G6U6 · R01-001）
+# STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）（STM32L031G6U6）
 
-> **适用型号/版本**：STM32L0（代表型号：STM32L031G6U6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L0（代表型号：STM32L031G6U6）｜ **SDK/工具链**：STM32CubeL0 v1.13.0 / HAL v1.13.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L0 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-l0-wiring-003](./r01-stm32-l0-wiring-003.md)
+
+---
+
+**上一篇**：[STM32L0 工具链命令速查表：STM32CubeProgrammer DFU/UART（Nu](./r01-stm32-l0-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 模块接线速查表：microSD 卡（SDIO/SPI）（STM32L053R8T](./r01-stm32-l0-wiring-002.md)

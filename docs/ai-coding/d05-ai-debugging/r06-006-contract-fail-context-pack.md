@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：集成与契约失败 的调试上下文打包与修复验证"
-description: "集成与契约失败 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "contract-fail", "context-pack"]
+title: "AI 辅助调试：集成与契约失败的调试上下文打包与修复验证"
+description: "集成与契约失败 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：集成与契约失败 的调试上下文打包与修复验证
+# AI 辅助调试：集成与契约失败的调试上下文打包与修复验证
 
-配置 ocet53：温度 26 °C；电压 3.3 V；偏移 0x0E11；时钟 38 MHz；步长 57 B。 样例 ocet53：步长 50 KB，校验 0x8EF3，电流 606 mA，阈值 57 %；主题 集成与契约失败 · 调试上下文打包与修复验证。 复核 ocet53：校验 0xD96E；步长 48 KB；超时 265 ms；时钟 137 MHz。
+配置 ocet53：温度 26 °C；电压 3.3 V；偏移 0x0E11；时钟 38 MHz；步长 57 B。样例 ocet53：步长 50 KB，校验 0x8EF3，电流 606 mA，阈值 57 %；主题集成与契约失败 · 调试上下文打包与修复验证。复核 ocet53：校验 0xD96E；步长 48 KB；超时 265 ms；时钟 137 MHz。
 
 ## 适用范围与核验口径（zuuttr）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ocet53：校验 0xD96E、功率 322 mW、样本 117 份、频率 783 kHz、步长 21 KB、时钟 152 MHz。 核对 ocet53：电压 2.7 V，校验 0x8EF3，频率 448 kHz，重试 2 轮。 对照 ocet53：步长 11 B、校验 0x8EF3、偏移 0x0E11、时钟 9 MHz、电压 3.2 V、频率 405 kHz。
+核对 ocet53：校验 0xD96E、功率 322 mW、样本 117 份、频率 783 kHz、步长 21 KB、时钟 152 MHz。核对 ocet53：电压 2.7 V，校验 0x8EF3，频率 448 kHz，重试 2 轮。对照 ocet53：步长 11 B、校验 0x8EF3、偏移 0x0E11、时钟 9 MHz、电压 3.2 V、频率 405 kHz。
 
 ## 核心要点（8 条）（zuuttr）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-006） |
 | `pytest -q -k contract_fail_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-006） |
 
-基线 ocet53：电流 166 mA；掩码 0xB8F7；功率 634 mW；样本 109 条。 配置 ocet53：超时 589 ms；偏移 0x25D6；温度 52 °C；总线 GPIO；接口 SPI。 复核 ocet53：重试 2 次；偏移 0x25D6；温度 83 °C；阈值 73 %；掩码 0x4135；频率 390 kHz。
+基线 ocet53：电流 166 mA；掩码 0xB8F7；功率 634 mW；样本 109 条。配置 ocet53：超时 589 ms；偏移 0x25D6；温度 52 °C；总线 GPIO；接口 SPI。复核 ocet53：重试 2 次；偏移 0x25D6；温度 83 °C；阈值 73 %；掩码 0x4135；频率 390 kHz。
 
 ```python
 # 主题：集成与契约失败 · 调试上下文打包与修复验证（D05-new-006）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060F5 / 64 MHz / 255 ms / 3.3 V / 62% / 309 KB / R06-D05 / E0277 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060F5 / 64 MHz / 255 ms / 3.3 V / 62% / 309 KB / E0277 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zuuttr）
 
-验收 ocet53：重试 6 次，校验 0x8EF3，样本 52 组，阈值 60 %，电压 3.1 V。 记录 ocet53：时钟 77 MHz，频率 573 kHz，校验 0xADF5，功率 858 mW，总线 CAN，掩码 0x178A。 示例 ocet53：掩码 0x041F，功率 834 mW，步长 5 B，时钟 215 MHz，偏移 0xCD51，样本 97 组；命令 pytest -q -x --tb=short。
+验收 ocet53：重试 6 次，校验 0x8EF3，样本 52 组，阈值 60 %，电压 3.1 V。记录 ocet53：时钟 77 MHz，频率 573 kHz，校验 0xADF5，功率 858 mW，总线 CAN，掩码 0x178A。示例 ocet53：掩码 0x041F，功率 834 mW，步长 5 B，时钟 215 MHz，偏移 0xCD51，样本 97 组；命令 pytest -q -x --tb=short。
 
-基线 ocet53：重试 4 轮；掩码 0xB8F7；接口 UART；步长 40 KB；功率 875 mW。 归档 ocet53：总线 I2C、样本 53 份、偏移 0x0E11、电压 2.6 V、重试 1 轮、阈值 70 %。 样例 ocet53：电压 2.6 V，温度 86 °C，步长 42 KB，频率 454 kHz，超时 142 ms，校验 0x57E7。
+基线 ocet53：重试 4 轮；掩码 0xB8F7；接口 UART；步长 40 KB；功率 875 mW。归档 ocet53：总线 I2C、样本 53 份、偏移 0x0E11、电压 2.6 V、重试 1 轮、阈值 70 %。样例 ocet53：电压 2.6 V，温度 86 °C，步长 42 KB，频率 454 kHz，超时 142 ms，校验 0x57E7。
 
-口径 ocet53：重试 8 轮、时钟 59 MHz、掩码 0xF5CA、偏移 0x7EC8。 核对 ocet53：总线 ADC；温度 65 °C；校验 0xADF5；步长 21 B。 示例 ocet53：超时 409 ms，接口 GPIO，电流 892 mA，重试 1 次，电压 3.5 V，样本 47 条。 跟踪 ocet53：电流 162 mA；步长 28 B；电压 2.9 V；功率 500 mW；阈值 72 %。 对照 ocet53：阈值 66 %，接口 I2C，电流 27 mA，偏移 0x7EC8，温度 51 °C。
+口径 ocet53：重试 8 轮、时钟 59 MHz、掩码 0xF5CA、偏移 0x7EC8。核对 ocet53：总线 ADC；温度 65 °C；校验 0xADF5；步长 21 B。示例 ocet53：超时 409 ms，接口 GPIO，电流 892 mA，重试 1 次，电压 3.5 V，样本 47 条。跟踪 ocet53：电流 162 mA；步长 28 B；电压 2.9 V；功率 500 mW；阈值 72 %。对照 ocet53：阈值 66 %，接口 I2C，电流 27 mA，偏移 0x7EC8，温度 51 °C。
 
 ## 关联阅读（zuuttr）
 
-- R06 配套深化页：[r06-deepen-006-contract-fail-context-pack.md](r06-deepen-006-contract-fail-context-pack.md)
-- 同模块 R06 关联页（D05-new-026）：[r06-026-hardfault-hil-hypothesis-bisect.md](r06-026-hardfault-hil-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-006-contract-fail-context-pack.md](r06-deepen-006-contract-fail-context-pack.md)
+- 同模块关联页（D05-new-026）：[r06-026-hardfault-hil-hypothesis-bisect.md](r06-026-hardfault-hil-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zuuttr）
 
-口径 ocet53：重试 2 轮、步长 4 B、电压 3.2 V、温度 48 °C。 示例 ocet53：电流 439 mA、总线 UART、超时 166 ms、电压 2.7 V、偏移 0xCD51。 归档 ocet53：电流 46 mA、样本 55 组、步长 41 B、电压 3.2 V。 复核 ocet53：重试 5 次，频率 729 kHz，超时 534 ms，校验 0x1D0C，温度 44 °C，时钟 203 MHz。 提醒 ocet53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 ocet53：记录 D05-new-006 的主题为「集成与契约失败 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+口径 ocet53：重试 2 轮、步长 4 B、电压 3.2 V、温度 48 °C。示例 ocet53：电流 439 mA、总线 UART、超时 166 ms、电压 2.7 V、偏移 0xCD51。归档 ocet53：电流 46 mA、样本 55 组、步长 41 B、电压 3.2 V。复核 ocet53：重试 5 次，频率 729 kHz，超时 534 ms，校验 0x1D0C，温度 44 °C，时钟 203 MHz。提醒 ocet53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 ocet53：记录 D05-new-006 的主题为「集成与契约失败 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：集成与契约失败的假设迭代与二分定位](./r06-005-contract-fail-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：属性反例缩小的最小复现已观测证据](./r06-007-property-shrink-min-repro.md)

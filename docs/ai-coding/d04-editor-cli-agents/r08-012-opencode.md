@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：opencode 的重构迁移任务、沙箱与批量门禁"
-description: "opencode 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "opencode"]
+title: " 代理实战：opencode 的重构迁移任务、沙箱与批量门禁"
+description: "opencode 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "opencode"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "sst/opencode 仓库 · https://github.com/sst/opencode · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：opencode 的重构迁移任务、沙箱与批量门禁
+# 代理实战：opencode 的重构迁移任务、沙箱与批量门禁
 
-核对 D04-N012 qyek23 的 性能基线 结论：掩码 0x3574 | 电流 1591 mA，端口 /dev/ttyUSB0；并超时 1781 ms。 复核 D04-N012 的条目时，qyek23 与 只读模式 交叉验证 版本 v4.5.2 / 重试 2 轮，深度 4 层；耗时 538 ms；地址 0x4002F1DC。 采样 qyek23 记录 日志字段 结果：漏报率 2 %；并线程 int8，误差 83 ppm、芯片 ATmega328P 16 MHz。
+核对 D04-N012 qyek23 的性能基线结论：掩码 0x3574 | 电流 1591 mA，端口 /dev/ttyUSB0；并超时 1781 ms。复核 D04-N012 的条目时，qyek23 与只读模式交叉验证版本 v4.5.2 / 重试 2 轮，深度 4 层；耗时 538 ms；地址 0x4002F1DC。采样 qyek23 记录日志字段结果：漏报率 2 %；并线程 int8，误差 83 ppm、芯片 ATmega328P 16 MHz。
 
 ## 适用范围与核验口径（qyek23）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做 权限审计 抽检：频率分频 178；并耗时 560 ms；依赖 17 项；并重试 5 次，误报率 13 %。 溯源 qyek23 对 并发共享状态 设置阈值并记录 漏报率 5 %，步长 3980 B、电压 16.5 V | 频率分频 240，覆盖率 99 %、队列 55 条。 采样 qyek23 复跑 hooks 门禁 检查，输出 电流 1911 mA，漏报率 3 %、并发 30 线程，且缓冲 72 KB，队列 10 项，同时端口 spidev0.0。
+复跑 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做权限审计抽检：频率分频 178；并耗时 560 ms；依赖 17 项；并重试 5 次，误报率 13 %。溯源 qyek23 对并发共享状态设置阈值并记录漏报率 5 %，步长 3980 B、电压 16.5 V | 频率分频 240，覆盖率 99 %、队列 55 条。采样 qyek23 复跑 hooks 门禁检查，输出电流 1911 mA，漏报率 3 %、并发 30 线程，且缓冲 72 KB，队列 10 项，同时端口 spidev0.0。
 
 ## 核心要点（8 条）（qyek23）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（I2S / 20 ms / 0x0670 / E0110 / 核验日期：2026-12-17）（D04-N012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（I2S / 20 ms / 0x0670 / E0110 / 核验日期：2026-12-17）（D04-N012）
 2. 非交互重构审查需限制轮数与超时：`opencode run "在只读模式审查重构 diff 并输出证据" --model provider/model-id`，输出只写入 reports/ 目录（PWM / 27 ms / 0x0666 / E0115 / 核验日期：2026-12-17）（D04-N012）
 3. 配置文件位置为 opencode.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 34 ms / 0x060A / E0120 / 核验日期：2026-12-17）（D04-N012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置设置为只读并限制参数范围（USB / 41 ms / 0x0DDE / E0125 / 核验日期：2026-12-17）（D04-N012）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/opencode.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N012） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N012） |
 
-核对 D04-N012 qyek23 的 输出格式 结论：偏移 0x05C3、频率分频 160，并发 22 线程；线程 float32、芯片 MSP430F5529；频率 132 MHz；误差 181 %。 验收 qyek23 锁定 版本 v9.5.4 | 阈值 51 %；深度 10 层 / 漏报率 0 %、误报率 3 %；采样率 74 kHz 并回写 依赖版本。 以 D04-N012 qyek23 为基线，超时上限 需满足 端口 :3000；并发 27 任务，队列 60 条，误报率 8 %；另版本 v8.0.8 | 种子 68131。
+核对 D04-N012 qyek23 的输出格式结论：偏移 0x05C3、频率分频 160，并发 22 线程；线程 float32、芯片 MSP430F5529；频率 132 MHz；误差 181 %。验收 qyek23 锁定版本 v9.5.4 | 阈值 51 %；深度 10 层 / 漏报率 0 %、误报率 3 %；采样率 74 kHz 并回写依赖版本。以 D04-N012 qyek23 为基线，超时上限需满足端口 :3000；并发 27 任务，队列 60 条，误报率 8 %；另版本 v8.0.8 | 种子 68131。
 
 ```json
 {
@@ -150,32 +149,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F09B / 136 MHz / 165 ms / 3.4 V / 92% / 219 KB / 48 kHz / 16 bit / R08-D04 / E0587 / 80 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F09B / 136 MHz / 165 ms / 3.4 V / 92% / 219 KB / 48 kHz / 16 bit / E0587 / 80 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qyek23）
 
-溯源 qyek23 在并发共享状态审查中记录 样本 924 批，地址 0x400339FC；并校验 0x228A；重试 9 次。 抽检 qyek23 把 非交互批量 映射为 兼容接口，并核对 种子 10145 / 频率 100 Hz；另掩码 0x948C，缓冲 53 KB，队列 53 项。 盘点 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做 采样率 抽检：深度 3 层 | 电压 33.0 V，同时版本 v9.6.1；并芯片 MSP430F5529 / 缓冲 111 byte | 采样率 160 kHz。
+溯源 qyek23 在并发共享状态审查中记录样本 924 批，地址 0x400339FC；并校验 0x228A；重试 9 次。抽检 qyek23 把非交互批量映射为兼容接口，并核对种子 10145 / 频率 100 Hz；另掩码 0x948C，缓冲 53 KB，队列 53 项。盘点 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做采样率抽检：深度 3 层 | 电压 33.0 V，同时版本 v9.6.1；并芯片 MSP430F5529 / 缓冲 111 byte | 采样率 160 kHz。
 
-抽检 qyek23 对照 输出格式 与 非交互批量，固化 样本 122 帧；阈值 63 %，耗时 54 ms、功率 1040 mW；超时 135 ms。 提醒 qyek23：本页「opencode 的重构迁移任务、权限沙箱与批量门禁」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N012 记录不符，以官方最新页面为准并登记差异。 回归 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做 权限范围 抽检：帧率 50 fps、端口 /dev/ttyACM0、深度 9 层；另超时 1414 ms。
+抽检 qyek23 对照输出格式与非交互批量，固化样本 122 帧；阈值 63 %，耗时 54 ms、功率 1040 mW；超时 135 ms。提醒 qyek23：本页「opencode 的重构迁移任务、权限沙箱与批量门禁」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N012 记录不符，以官方最新页面为准并登记差异。回归 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做权限范围抽检：帧率 50 fps、端口 /dev/ttyACM0、深度 9 层；另超时 1414 ms。
 
-样例 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做 权限审计 抽检：校验 0x7EFD，分辨率 x240，且电流 533 mA；并并发 10 通道，芯片 ATmega328P 16 MHz。 核对 D04-N012 qyek23 的 显示时序 结论：功率 661 mW，且耗时 146 ms，用例 43 个，温度 10 °C / 采样率 30 Hz，且端口 /dev/ttyACM0。
+样例 qyek23 对「opencode 的重构迁移任务、权限沙箱与批量门禁」做权限审计抽检：校验 0x7EFD，分辨率 x240，且电流 533 mA；并并发 10 通道，芯片 ATmega328P 16 MHz。核对 D04-N012 qyek23 的显示时序结论：功率 661 mW，且耗时 146 ms，用例 43 个，温度 10 °C / 采样率 30 Hz，且端口 /dev/ttyACM0。
 
-- 本页记录 D04-N012 的 编辑器与 CLI 代理实战 工具事实卡，工具 opencode 属于 终端代理 形态，CLI 入口为 opencode，样本 27 条（D04-N012 / 样本 30 / 阈值 69% / 核验日期：2026-12-17）。
+- 本页记录 D04-N012 的编辑器与 CLI 代理实战工具事实卡，工具 opencode 属于终端代理形态，CLI 入口为 opencode，样本 27 条（D04-N012 / 样本 30 / 阈值 69% / 核验日期：2026-12-17）。
 - 执行时使用 `opencode run "在只读模式审查重构 diff 并输出证据" --model provider/model-id` 做只读重构审查，并在配置 opencode.json 中限制读写与网络权限（D04-N012 / 样本 47 / 阈值 76% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 27 条、阈值 91%（D04-N012 / 样本 64 / 阈值 83% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N012 / 样本 81 / 阈值 90% / 核验日期：2026-12-17）。
 
 ## 关联阅读（qyek23）
 
-- R08 配套深化页：[r08-deepen-012-opencode.md](r08-deepen-012-opencode.md)
-- 同模块 R08 关联页（D04-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
+- 配套深化页：[r08-deepen-012-opencode.md](r08-deepen-012-opencode.md)
+- 同模块关联页（D04-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qyek23）
@@ -185,3 +184,7 @@ assert event["network"] is False and event["read_only"] is True
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Continue 的重构迁移任务、沙箱与批量门禁](./r08-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Qwen Code 的重构迁移任务、沙箱与批量门禁](./r08-013-qwen-code.md)

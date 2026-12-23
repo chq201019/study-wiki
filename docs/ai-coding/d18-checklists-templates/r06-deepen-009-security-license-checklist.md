@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：安全与许可清单——R06 失败案例、复现验证与清单"
-description: "安全与许可清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "security", "deepen"]
+title: "深化：清单与模板库：安全与许可清单—— 失败案例、复现验证与清单"
+description: "安全与许可清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "security"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-009-security-license-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：安全与许可清单——R06 失败案例、复现验证与清单
+# 清单与模板库：安全与许可清单—— 失败案例、复现验证与清单
 
-跟踪 jovr27：功率 109 mW；频率 497 kHz；步长 13 B；接口 SPI。 基线 jovr27：接口 PWM，功率 840 mW，校验 0xC5F3，温度 23 °C，偏移 0xCDB2；主题 安全与许可清单。 复核 jovr27：温度 39 °C、校验 0x0313、功率 566 mW、电压 1.9 V。
+跟踪 jovr27：功率 109 mW；频率 497 kHz；步长 13 B；接口 SPI。基线 jovr27：接口 PWM，功率 840 mW，校验 0xC5F3，温度 23 °C，偏移 0xCDB2；主题安全与许可清单。复核 jovr27：温度 39 °C、校验 0x0313、功率 566 mW、电压 1.9 V。
 
 ## 适用范围与核验口径（lcnofd）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 jovr27：掩码 0xA74E；电压 3.3 V；重试 7 轮；温度 77 °C；超时 527 ms。 归档 jovr27：掩码 0xA74E；温度 15 °C；阈值 88 %；超时 548 ms；校验 0x222D。 记录 jovr27：温度 27 °C；校验 0x0313；阈值 73 %；掩码 0x93A3；总线 PWM。
+基线 jovr27：掩码 0xA74E；电压 3.3 V；重试 7 轮；温度 77 °C；超时 527 ms。归档 jovr27：掩码 0xA74E；温度 15 °C；阈值 88 %；超时 548 ms；校验 0x222D。记录 jovr27：温度 27 °C；校验 0x0313；阈值 73 %；掩码 0x93A3；总线 PWM。
 
 ## 核心要点（8 条）（lcnofd）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-009） |
 | `python3 scripts/check_checklist.py --file security-license-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-009） |
 
-配置 jovr27：步长 25 KB；电压 1.8 V；阈值 67 %；掩码 0x93A3；总线 SPI。 复核 jovr27：电流 631 mA，校验 0x0313，温度 55 °C，阈值 91 %。 对照 jovr27：时钟 83 MHz，总线 UART，电流 622 mA，电压 2.9 V。
+配置 jovr27：步长 25 KB；电压 1.8 V；阈值 67 %；掩码 0x93A3；总线 SPI。复核 jovr27：电流 631 mA，校验 0x0313，温度 55 °C，阈值 91 %。对照 jovr27：时钟 83 MHz，总线 UART，电流 622 mA，电压 2.9 V。
 
 ```markdown
 # 清单模板：安全与许可清单（D18-deepen-009）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0F3 / 104 MHz / 253 ms / 3.4 V / 66% / 307 KB / R06-D18 / E0316 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0F3 / 104 MHz / 253 ms / 3.4 V / 66% / 307 KB / E0316 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lcnofd）
 
-配置 jovr27：超时 273 ms，校验 0x0313，偏移 0x94CC，阈值 80 %。 口径 jovr27：总线 I2C；电压 1.9 V；校验 0xC5F3；重试 6 轮；掩码 0xDB51；时钟 146 MHz。 验收 jovr27：步长 38 B；功率 408 mW；接口 PWM；样本 22 份；命令 cp templates/test-plan.md docs/test-plan.md。
+配置 jovr27：超时 273 ms，校验 0x0313，偏移 0x94CC，阈值 80 %。口径 jovr27：总线 I2C；电压 1.9 V；校验 0xC5F3；重试 6 轮；掩码 0xDB51；时钟 146 MHz。验收 jovr27：步长 38 B；功率 408 mW；接口 PWM；样本 22 份；命令 cp templates/test-plan.md docs/test-plan.md。
 
-归档 jovr27：校验 0x4996，接口 PWM，电压 2.6 V，偏移 0x4889，超时 418 ms。 基线 jovr27：时钟 129 MHz、偏移 0x96B9、频率 176 kHz、步长 9 B、总线 UART、温度 50 °C。 跟踪 jovr27：掩码 0xA74E；温度 70 °C；超时 149 ms；偏移 0x4889。
+归档 jovr27：校验 0x4996，接口 PWM，电压 2.6 V，偏移 0x4889，超时 418 ms。基线 jovr27：时钟 129 MHz、偏移 0x96B9、频率 176 kHz、步长 9 B、总线 UART、温度 50 °C。跟踪 jovr27：掩码 0xA74E；温度 70 °C；超时 149 ms；偏移 0x4889。
 
-归档 jovr27：总线 ADC；步长 24 B；阈值 83 %；温度 19 °C；接口 PWM。 归档 jovr27：偏移 0xFE16、重试 8 轮、电流 254 mA、样本 95 组、阈值 82 %。 核对 jovr27：电流 527 mA，时钟 119 MHz，功率 813 mW，频率 506 kHz。 核对 jovr27：功率 494 mW，校验 0x0313，电流 735 mA，频率 218 kHz，重试 3 次，步长 61 KB。 复核 jovr27：步长 35 KB、阈值 89 %、频率 379 kHz、温度 64 °C。
+归档 jovr27：总线 ADC；步长 24 B；阈值 83 %；温度 19 °C；接口 PWM。归档 jovr27：偏移 0xFE16、重试 8 轮、电流 254 mA、样本 95 组、阈值 82 %。核对 jovr27：电流 527 mA，时钟 119 MHz，功率 813 mW，频率 506 kHz。核对 jovr27：功率 494 mW，校验 0x0313，电流 735 mA，频率 218 kHz，重试 3 次，步长 61 KB。复核 jovr27：步长 35 KB、阈值 89 %、频率 379 kHz、温度 64 °C。
 
 ## 关联阅读（lcnofd）
 
-- R06 基础页：[r06-009-security-license-checklist.md](r06-009-security-license-checklist.md)
-- 同模块 R06 关联页（D18-new-002）：[r06-002-regression-suite-checklist.md](r06-002-regression-suite-checklist.md)
+- 基础页：[r06-009-security-license-checklist.md](r06-009-security-license-checklist.md)
+- 同模块关联页（D18-new-002）：[r06-002-regression-suite-checklist.md](r06-002-regression-suite-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lcnofd）
 
-样例 jovr27：步长 24 KB、重试 4 次、时钟 134 MHz、电流 35 mA、样本 26 条、功率 839 mW。 跟踪 jovr27：频率 799 kHz；功率 821 mW；偏移 0x94CC；重试 2 轮；校验 0x222D；总线 GPIO。 基线 jovr27：校验 0x4996；总线 ADC；电流 80 mA；功率 234 mW；电压 2.9 V；温度 91 °C。 记录 jovr27：样本 116 份、偏移 0x96B9、步长 61 KB、掩码 0x93A3。 提醒 jovr27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「安全与许可清单」记录不符以官方最新页面为准。 核对 jovr27：记录 D18-deepen-009 的主题为「安全与许可清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+样例 jovr27：步长 24 KB、重试 4 次、时钟 134 MHz、电流 35 mA、样本 26 条、功率 839 mW。跟踪 jovr27：频率 799 kHz；功率 821 mW；偏移 0x94CC；重试 2 轮；校验 0x222D；总线 GPIO。基线 jovr27：校验 0x4996；总线 ADC；电流 80 mA；功率 234 mW；电压 2.9 V；温度 91 °C。记录 jovr27：样本 116 份、偏移 0x96B9、步长 61 KB、掩码 0x93A3。提醒 jovr27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「安全与许可清单」记录不符以官方最新页面为准。核对 jovr27：记录 D18-deepen-009 的主题为「安全与许可清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：AI 审查清单—— 失败案例、复现验证与清单](./r06-deepen-008-ai-review-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：HIL Bring-up 清单—— 失败案例、复现验证与清单](./r06-deepen-010-hil-bringup-checklist.md)

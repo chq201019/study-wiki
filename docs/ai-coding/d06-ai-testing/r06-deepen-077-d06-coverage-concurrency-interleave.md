@@ -1,12 +1,10 @@
 ---
-title: "深化：Flaky 测试治理·并发交错 的 AI 生成测试审查与失败修复——并发数据竞争"
-description: "Flaky 测试治理·并发交错 的测试审查与失败修复（并发数据竞争）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+title: "深化：Flaky 测试治理·并发交错的 AI 生成测试审查与失败修复——并发数据竞争"
+description: "Flaky 测试治理·并发交错的测试审查与失败修复（并发数据竞争）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-077-d06-coverage-concurrency-interleave.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest -q -p randomly --randomly-seed=1234"
@@ -20,9 +18,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·并发交错 的 AI 生成测试审查与失败修复——并发数据竞争
+# Flaky 测试治理·并发交错的 AI 生成测试审查与失败修复——并发数据竞争
 
-口径 zuwf89：偏移 0x565B；温度 29 °C；功率 129 mW；样本 105 份；超时 421 ms。 配置 zuwf89：时钟 99 MHz；超时 521 ms；功率 158 mW；阈值 95 %；主题 Flaky 测试治理·并发交错 的测试审查与失败修复并发数据竞争。 记录 zuwf89：温度 82 °C、超时 126 ms、重试 3 次、校验 0x33DF。
+口径 zuwf89：偏移 0x565B；温度 29 °C；功率 129 mW；样本 105 份；超时 421 ms。配置 zuwf89：时钟 99 MHz；超时 521 ms；功率 158 mW；阈值 95 %；主题 Flaky 测试治理·并发交错的测试审查与失败修复并发数据竞争。记录 zuwf89：温度 82 °C、超时 126 ms、重试 3 次、校验 0x33DF。
 
 ## 适用范围与核验口径（qavdcr）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 zuwf89：电流 719 mA，超时 157 ms，频率 232 kHz，功率 324 mW，总线 GPIO，电压 3.5 V。 记录 zuwf89：总线 UART、阈值 92 %、频率 777 kHz、接口 DMA、电压 3.1 V。 口径 zuwf89：功率 629 mW；样本 28 条；电压 3.3 V；接口 ADC；总线 DMA。
+复核 zuwf89：电流 719 mA，超时 157 ms，频率 232 kHz，功率 324 mW，总线 GPIO，电压 3.5 V。记录 zuwf89：总线 UART、阈值 92 %、频率 777 kHz、接口 DMA、电压 3.1 V。口径 zuwf89：功率 629 mW；样本 28 条；电压 3.3 V；接口 ADC；总线 DMA。
 
 ## 核心要点（8 条）（qavdcr）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-077） |
 | `pytest -q -k concurrency_interleave --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-077） |
 
-跟踪 zuwf89：样本 69 条；功率 180 mW；重试 4 次；总线 SPI；电流 63 mA。 记录 zuwf89：接口 PWM；阈值 86 %；超时 165 ms；温度 16 °C。 基线 zuwf89：功率 458 mW，校验 0x48D3，阈值 76 %，偏移 0x8D05。
+跟踪 zuwf89：样本 69 条；功率 180 mW；重试 4 次；总线 SPI；电流 63 mA。记录 zuwf89：接口 PWM；阈值 86 %；超时 165 ms；温度 16 °C。基线 zuwf89：功率 458 mW，校验 0x48D3，阈值 76 %，偏移 0x8D05。
 
 ```python
 # AI 生成测试审查与修复（并发交错，问题：并发数据竞争）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=64%, record=D06-deepen-077"
 
 ## 可核验事实清单（10 条）（qavdcr）
 
-- **事实 1：** 记录 D06-deepen-077：并发交错 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q -p randomly --randomly-seed=1234`（0x0462 / 29 ms / 2.3 V / DMA / E0159 / 核验日期：2026-12-17）（D06-deepen-077）
+- **事实 1：** 记录 D06-deepen-077：并发交错使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q -p randomly --randomly-seed=1234`（0x0462 / 29 ms / 2.3 V / DMA / E0159 / 核验日期：2026-12-17）（D06-deepen-077）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「并发交错」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C24 / 42 ms / 2.4 V / UART / E0162 / 核验日期：2026-12-17）（D06-deepen-077）
 - **事实 3：** 失败模式：AI 生成测试出现「并发数据竞争」：重试后偶尔通过就算修复，没有定位根因（0x0090 / 55 ms / 2.5 V / GPIO / E0165 / 核验日期：2026-12-17）（D06-deepen-077）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x073C / 68 ms / 2.6 V / PWM / E0168 / 核验日期：2026-12-17）（D06-deepen-077）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=64%, record=D06-deepen-077"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080F4 / 80 MHz / 254 ms / 3.1 V / 63% / 308 KB / R06-D06 / E0908 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080F4 / 80 MHz / 254 ms / 3.1 V / 63% / 308 KB / E0908 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qavdcr）
 
-记录 zuwf89：掩码 0xAF2B；超时 129 ms；时钟 160 MHz；接口 GPIO。 口径 zuwf89：电压 2.6 V；接口 SPI；步长 42 B；阈值 71 %；偏移 0x9623；样本 23 份。 归档 zuwf89：重试 5 轮，掩码 0x9D56，接口 DMA，温度 58 °C；命令 pytest -q -p randomly --randomly-seed=1234。
+记录 zuwf89：掩码 0xAF2B；超时 129 ms；时钟 160 MHz；接口 GPIO。口径 zuwf89：电压 2.6 V；接口 SPI；步长 42 B；阈值 71 %；偏移 0x9623；样本 23 份。归档 zuwf89：重试 5 轮，掩码 0x9D56，接口 DMA，温度 58 °C；命令 pytest -q -p randomly --randomly-seed=1234。
 
-核对 zuwf89：样本 86 组，频率 416 kHz，温度 32 °C，时钟 216 MHz，阈值 90 %。 跟踪 zuwf89：总线 PWM，时钟 106 MHz，功率 589 mW，样本 82 组，阈值 60 %，重试 2 轮。 配置 zuwf89：时钟 117 MHz，阈值 86 %，功率 88 mW，电流 238 mA，接口 CAN。
+核对 zuwf89：样本 86 组，频率 416 kHz，温度 32 °C，时钟 216 MHz，阈值 90 %。跟踪 zuwf89：总线 PWM，时钟 106 MHz，功率 589 mW，样本 82 组，阈值 60 %，重试 2 轮。配置 zuwf89：时钟 117 MHz，阈值 86 %，功率 88 mW，电流 238 mA，接口 CAN。
 
-验收 zuwf89：掩码 0xAF2B，电压 3.4 V，功率 346 mW，偏移 0x8D05，温度 20 °C，电流 633 mA。 复核 zuwf89：样本 94 组、阈值 71 %、校验 0x1FAC、步长 45 B、温度 75 °C、偏移 0xD134。 核对 zuwf89：偏移 0x565B；功率 872 mW；阈值 60 %；重试 1 次；掩码 0x0158。 示例 zuwf89：校验 0x7FCF，接口 ADC，频率 114 kHz，样本 65 条。 配置 zuwf89：偏移 0x565B，阈值 55 %，步长 16 B，温度 62 °C，校验 0x908D，频率 652 kHz。
+验收 zuwf89：掩码 0xAF2B，电压 3.4 V，功率 346 mW，偏移 0x8D05，温度 20 °C，电流 633 mA。复核 zuwf89：样本 94 组、阈值 71 %、校验 0x1FAC、步长 45 B、温度 75 °C、偏移 0xD134。核对 zuwf89：偏移 0x565B；功率 872 mW；阈值 60 %；重试 1 次；掩码 0x0158。示例 zuwf89：校验 0x7FCF，接口 ADC，频率 114 kHz，样本 65 条。配置 zuwf89：偏移 0x565B，阈值 55 %，步长 16 B，温度 62 °C，校验 0x908D，频率 652 kHz。
 
 ## 关联阅读（qavdcr）
 
-- R06 基础页：[r06-077-d06-coverage-concurrency-interleave.md](r06-077-d06-coverage-concurrency-interleave.md)
-- 同模块 R06 关联页（D06-new-042）：[r06-042-d06-tdd-state-machine.md](r06-042-d06-tdd-state-machine.md)
+- 基础页：[r06-077-d06-coverage-concurrency-interleave.md](r06-077-d06-coverage-concurrency-interleave.md)
+- 同模块关联页（D06-new-042）：[r06-042-d06-tdd-state-machine.md](r06-042-d06-tdd-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qavdcr）
 
-核对 zuwf89：步长 8 B；接口 GPIO；电流 506 mA；电压 3.1 V。 归档 zuwf89：重试 1 次、校验 0x48D3、接口 I2C、偏移 0x8D05、步长 64 B。 归档 zuwf89：掩码 0xAF2B；样本 73 份；步长 43 B；重试 1 次；电流 185 mA。 复核 zuwf89：功率 865 mW、阈值 82 %、偏移 0xC368、样本 61 组、电流 345 mA。 提醒 zuwf89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·并发交错 的测试审查与失败修复并发数据竞争」记录不符以官方最新页面为准。 核对 zuwf89：记录 D06-deepen-077 的主题为「Flaky 测试治理·并发交错 的测试审查与失败修复并发数据竞争」，命令 pytest -q -p randomly --randomly-seed=1234 的退出码与原始输出需一并归档。
+核对 zuwf89：步长 8 B；接口 GPIO；电流 506 mA；电压 3.1 V。归档 zuwf89：重试 1 次、校验 0x48D3、接口 I2C、偏移 0x8D05、步长 64 B。归档 zuwf89：掩码 0xAF2B；样本 73 份；步长 43 B；重试 1 次；电流 185 mA。复核 zuwf89：功率 865 mW、阈值 82 %、偏移 0xC368、样本 61 组、电流 345 mA。提醒 zuwf89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·并发交错的测试审查与失败修复并发数据竞争」记录不符以官方最新页面为准。核对 zuwf89：记录 D06-deepen-077 的主题为「Flaky 测试治理·并发交错的测试审查与失败修复并发数据竞争」，命令 pytest -q -p randomly --randomly-seed=1234 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·中断路径的 AI 生成测试审查与失败修复——共享全局态](./r06-deepen-076-d06-coverage-interrupt-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·配置矩阵的 AI 生成测试审查与失败修复——外部网络依赖](./r06-deepen-078-d06-coverage-config-matrix.md)

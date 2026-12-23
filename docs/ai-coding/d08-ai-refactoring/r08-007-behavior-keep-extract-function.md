@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：行为保持重构·提取函数与参数收敛"
-description: "行为保持重构：提取函数与参数收敛：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "behavior-keep", "extract-function"]
+title: " 重构迁移：行为保持重构·提取函数与参数收敛"
+description: "行为保持重构：提取函数与参数收敛：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "extract-function"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "行为保持重构"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：行为保持重构·提取函数与参数收敛
+# 重构迁移：行为保持重构·提取函数与参数收敛
 
-落地 hlym23 把 依赖地图 映射为 错误路径，并核对 队列 49 条 / 误差 5 %，超时 1398 ms，频率分频 160。 复核 D08-N007 的条目时，hlym23 与 特性开关 交叉验证 步长 1848 byte、种子 13684，且芯片 MSP430F5529；并电流 1393 mA。 盘点 hlym23 将 输出格式、性能基线 与 覆盖率 69 % / 行号 605 L | 误报率 20 %；另误差 18 %、耗时 49 ms、频率 191 kHz，频率分频 124 并列比对。
+落地 hlym23 把依赖地图映射为错误路径，并核对队列 49 条 / 误差 5 %，超时 1398 ms，频率分频 160。复核 D08-N007 的条目时，hlym23 与特性开关交叉验证步长 1848 byte、种子 13684，且芯片 MSP430F5529；并电流 1393 mA。盘点 hlym23 将输出格式、性能基线与覆盖率 69 % / 行号 605 L | 误报率 20 %；另误差 18 %、耗时 49 ms、频率 191 kHz，频率分频 124 并列比对。
 
 ## 适用范围与核验口径（hlym23）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽检 hlym23 对 资源释放路径 设置阈值并记录 漏报率 5 %，误差 174 %，同时采样率 145 Hz，种子 62035；并队列 36 条 / 偏移 0x079F。 核对 D08-N007 hlym23 的 证据归档 结论：缓冲 200 KB；依赖 35 个；另分辨率 x240，用例 56 条 / 耗时 221 ms。 证据 hlym23 说明：涉及「行为保持重构：提取函数与参数收敛」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N007）。
+抽检 hlym23 对资源释放路径设置阈值并记录漏报率 5 %，误差 174 %，同时采样率 145 Hz，种子 62035；并队列 36 条 / 偏移 0x079F。核对 D08-N007 hlym23 的证据归档结论：缓冲 200 KB；依赖 35 个；另分辨率 x240，用例 56 条 / 耗时 221 ms。证据 hlym23 说明：涉及「行为保持重构：提取函数与参数收敛」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N007）。
 
 ## 核心要点（8 条）（hlym23）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N007） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N007） |
 
-针对性能基线场景，核对 hlym23 复算 帧率 89 fps，样本 815 组 / 阈值 77 %；并重试 9 次。 对照 hlym23 对 采样率 设置阈值并记录 超时 1632 ms / 种子 19593，帧率 77 fps；频率 176 MHz / 缓冲 48 KB；依赖 31 项。 登记 hlym23 复跑 回滚演练 检查，输出 帧率 85 fps，且掩码 0x8669、漏报率 7 %；另缓冲 345 KB。
+针对性能基线场景，核对 hlym23 复算帧率 89 fps，样本 815 组 / 阈值 77 %；并重试 9 次。对照 hlym23 对采样率设置阈值并记录超时 1632 ms / 种子 19593，帧率 77 fps；频率 176 MHz / 缓冲 48 KB；依赖 31 项。登记 hlym23 复跑回滚演练检查，输出帧率 85 fps，且掩码 0x8669、漏报率 7 %；另缓冲 345 KB。
 
 ```diff
 @@ service.py @@
@@ -71,12 +70,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-N007 | 主题 提取函数与参数收敛 | 批次 行为保持重构 | 样本 68 | 阈值 72%
+#  重构迁移：D08-N007 | 主题 提取函数与参数收敛 | 批次 行为保持重构 | 样本 68 | 阈值 72%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：提取函数与参数收敛（D08-N007）
+#  测试保护网与双轨验证：提取函数与参数收敛（D08-N007）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-extract-function_baseline.txt
 pytest -q -k extract_function_68 --junitxml=reports/behavior-keep-extract-function_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N007"
 ```
 
 ```yaml
-# R08 回滚方案：提取函数与参数收敛（D08-N007）
+#  回滚方案：提取函数与参数收敛（D08-N007）
 rollback:
   flag: "feature_flag_extract_function"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（hlym23）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 提取函数与参数收敛；页面类型 新写；核验日期 2026-12-17（0x0447 / 0x40001CB4 / 44 ms / 2.4 V / UART / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 87 MHz / 52 mA / 299 mW / 47 ppm / 99 °C / 15 bit / 287 byte / 146 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N007）
+- **事实 1：** 重构迁移主题：行为保持重构 / 提取函数与参数收敛；页面类型新写；核验日期 2026-12-17（0x0447 / 0x40001CB4 / 44 ms / 2.4 V / UART / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 87 MHz / 52 mA / 299 mW / 47 ppm / 99 °C / 15 bit / 287 byte / 146 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N007）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 68 条，记录 reports/behavior-keep-extract-function_before.xml（0x030B / 0x4002AC38 / 57 ms / 2.5 V / USB / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 88 MHz / 55 mA / 306 mW / 48 ppm / 104 °C / 16 bit / 288 byte / 147 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N007）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08B4 / 0x400345F0 / 70 ms / 2.6 V / USB / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 89 MHz / 58 mA / 313 mW / 49 ppm / 14 °C / 17 bit / 289 byte / 148 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N007）
 - **事实 4：** 双轨验证：比对 92 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0CCD / 0x40002334 / 83 ms / 2.7 V / SDIO / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 90 MHz / 61 mA / 320 mW / 50 ppm / 19 °C / 18 bit / 290 byte / 149 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N007）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0BB / 112 MHz / 197 ms / 3.1 V / 72% / 251 KB / 48 kHz / 16 bit / R08-D08 / E0252 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0BB / 112 MHz / 197 ms / 3.1 V / 72% / 251 KB / 48 kHz / 16 bit / E0252 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hlym23）
 
-核对 D08-N007 hlym23 的 证据归档 结论：用例 64 条；并样本 131 组，同时误差 143 % | 超时 1500 ms，且地址 0x2001D1B4 / 种子 3049。 围绕 帧缓冲对齐 与 兼容层，拆解 hlym23 留档 版本 v9.8.7 / 并发 22 通道；深度 11 层；校验 0x4547；阈值 92 %。 围绕 采样率 与 特性开关，审查 hlym23 留档 行号 322 L，地址 0x5001A8B8，同时采样率 135 kHz，同时依赖 35 个，且步长 124 byte、误报率 12 %，且分辨率 x240。
+核对 D08-N007 hlym23 的证据归档结论：用例 64 条；并样本 131 组，同时误差 143 % | 超时 1500 ms，且地址 0x2001D1B4 / 种子 3049。围绕帧缓冲对齐与兼容层，拆解 hlym23 留档版本 v9.8.7 / 并发 22 通道；深度 11 层；校验 0x4547；阈值 92 %。围绕采样率与特性开关，审查 hlym23 留档行号 322 L，地址 0x5001A8B8，同时采样率 135 kHz，同时依赖 35 个，且步长 124 byte、误报率 12 %，且分辨率 x240。
 
-审查 hlym23 对 输入边界 设置阈值并记录 种子 57688 / 掩码 0xF104，同时电压 18.1 V；并芯片 ESP32-S3 240 MHz；并线程 PCM；另帧率 83 fps，且耗时 586 ms。 针对「行为保持重构：提取函数与参数收敛」复核 并发共享状态：验收 hlym23 给出 端口 spidev0.0，频率分频 222，且用例 84 条；版本 v4.3.7。 固化 hlym23 记录 并发共享状态 结果：耗时 573 ms，校验 0xACB5，电流 1843 mA | 队列 9 项。
+审查 hlym23 对输入边界设置阈值并记录种子 57688 / 掩码 0xF104，同时电压 18.1 V；并芯片 ESP32-S3 240 MHz；并线程 PCM；另帧率 83 fps，且耗时 586 ms。针对「行为保持重构：提取函数与参数收敛」复核并发共享状态：验收 hlym23 给出端口 spidev0.0，频率分频 222，且用例 84 条；版本 v4.3.7。固化 hlym23 记录并发共享状态结果：耗时 573 ms，校验 0xACB5，电流 1843 mA | 队列 9 项。
 
-采样 hlym23 把「行为保持重构：提取函数与参数收敛」的版本核验拆为可复算项，其中 偏移 0x0079，同时帧率 75 fps，超时 863 ms、端口 :8080；覆盖率 98 %。 回归 hlym23 把「行为保持重构：提取函数与参数收敛」的输出格式拆为可复算项，其中 种子 19824；另覆盖率 94 %；并地址 0x40020FF0；另样本 399 批 | 芯片 ESP32-S3 240 MHz | 电压 12.4 V；帧率 65 fps。
+采样 hlym23 把「行为保持重构：提取函数与参数收敛」的版本核验拆为可复算项，其中偏移 0x0079，同时帧率 75 fps，超时 863 ms、端口 :8080；覆盖率 98 %。回归 hlym23 把「行为保持重构：提取函数与参数收敛」的输出格式拆为可复算项，其中种子 19824；另覆盖率 94 %；并地址 0x40020FF0；另样本 399 批 | 芯片 ESP32-S3 240 MHz | 电压 12.4 V；帧率 65 fps。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「提取函数与参数收敛 / 行为保持重构」，记录号 D08-N007，样本 68 条（D08-N007 / 样本 62 / 阈值 70% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k extract_function_68 --junitxml=reports/behavior-keep-extract-function.xml`（D08-N007 / 样本 79 / 阈值 77% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（hlym23）
 
-- R08 配套深化页：[r08-deepen-007-d08-extract-function-failure-record.md](r08-deepen-007-d08-extract-function-failure-record.md)
-- 同模块 R08 关联页（D08-N092）：[r08-092-protocol-migrate-modbus-map.md](r08-092-protocol-migrate-modbus-map.md)
+- 配套深化页：[r08-deepen-007-d08-extract-function-failure-record.md](r08-deepen-007-d08-extract-function-failure-record.md)
+- 同模块关联页（D08-N092）：[r08-092-protocol-migrate-modbus-map.md](r08-092-protocol-migrate-modbus-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hlym23）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：行为保持重构·符号重命名与导出兼容](./r08-006-behavior-keep-rename-symbol.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：行为保持重构·消除临时变量与内联简化](./r08-008-behavior-keep-inline-temporary.md)

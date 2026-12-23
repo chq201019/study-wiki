@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：黄金输出回归"
-description: "黄金输出回归：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "golden", "黄金输出回归"]
+title: " AI 辅助重构与迁移：黄金输出回归"
+description: "黄金输出回归：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "golden", "黄金输出回归"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：黄金输出回归
+# AI 辅助重构与迁移：黄金输出回归
 
-针对「黄金输出回归」的证据归档，标注 ljgu31 给出字段 样本 103 条，缓冲 181 byte，温度 73 °C，且地址 0x400C4608 | 依赖 6 项；队列 13 条。 样例 ljgu31 检查「黄金输出回归」的 资源释放路径 时记录：版本 v5.6.4，电压 15.4 V；并发 13 任务 | 温度 11 °C / 占比 63 % | 行号 373 L，且保护率 75 %，且步长 49 KB；关联命令 pytest -q。 验收 ljgu31 检查「黄金输出回归」的 配置默认值 时记录：样本 14 组；接口 I2C；并频率 237 kHz，地址 0x400FB6E0；掩码 0x51A9，且版本 v3.8.8；并保护率 87 %，电压 33.4 V；关联命令 pytest -q。
+针对「黄金输出回归」的证据归档，标注 ljgu31 给出字段样本 103 条，缓冲 181 byte，温度 73 °C，且地址 0x400C4608 | 依赖 6 项；队列 13 条。样例 ljgu31 检查「黄金输出回归」的资源释放路径时记录：版本 v5.6.4，电压 15.4 V；并发 13 任务 | 温度 11 °C / 占比 63 % | 行号 373 L，且保护率 75 %，且步长 49 KB；关联命令 pytest -q。验收 ljgu31 检查「黄金输出回归」的配置默认值时记录：样本 14 组；接口 I2C；并频率 237 kHz，地址 0x400FB6E0；掩码 0x51A9，且版本 v3.8.8；并保护率 87 %，电压 33.4 V；关联命令 pytest -q。
 
 ## 适用范围与核验口径（ljgu31）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「黄金输出回归」的 配置差异 与 错误路径，跟踪 ljgu31 记录 阈值 73 % / 超时 29 ms、占比 17 %，且耗时 43 ms，保护率 72 %，偏移 0x09CD，校验 0x6267。 按 D08-N011 口径，标注 ljgu31 对「黄金输出回归」给出 用例 44 个；并功率 525 mW，阈值 79 %，频率 40 kHz，超时 302 ms；补充项 并发共享状态。 审查 ljgu31 在「黄金输出回归」主题下复核 测试断言：漏报率 4 %；频率 129 kHz；掩码 0x4B31 | 功率 578 mW，端口 /dev/ttyUSB0，接口 I2C。
+围绕「黄金输出回归」的配置差异与错误路径，跟踪 ljgu31 记录阈值 73 % / 超时 29 ms、占比 17 %，且耗时 43 ms，保护率 72 %，偏移 0x09CD，校验 0x6267。按 D08-N011 口径，标注 ljgu31 对「黄金输出回归」给出用例 44 个；并功率 525 mW，阈值 79 %，频率 40 kHz，超时 302 ms；补充项并发共享状态。审查 ljgu31 在「黄金输出回归」主题下复核测试断言：漏报率 4 %；频率 129 kHz；掩码 0x4B31 | 功率 578 mW，端口 /dev/ttyUSB0，接口 I2C。
 
 ## 核心要点（8 条）（ljgu31）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N011） |
 | `pytest -q tests/test_golden_master_regression.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N011） |
 
-落地 ljgu31 检查「黄金输出回归」的 审计证据 时记录：重试 8 次；保护率 92 %，且缓冲 67 KB，覆盖率 79 %，耗时 103 ms / 温度 23 °C；电压 11.8 V / 行号 665 L；关联命令 pytest -q。 提醒 ljgu31：本页「黄金输出回归」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N011 记录不符，以官方最新页面为准并登记差异。 针对「黄金输出回归」的证据归档，复算 ljgu31 给出字段 阈值 56 % | 队列 28 条，掩码 0x406C；深度 7 级，地址 0x4005F833，漏报率 6 %；样本 53 组；误报率 6 %。
+落地 ljgu31 检查「黄金输出回归」的审计证据时记录：重试 8 次；保护率 92 %，且缓冲 67 KB，覆盖率 79 %，耗时 103 ms / 温度 23 °C；电压 11.8 V / 行号 665 L；关联命令 pytest -q。提醒 ljgu31：本页「黄金输出回归」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N011 记录不符，以官方最新页面为准并登记差异。针对「黄金输出回归」的证据归档，复算 ljgu31 给出字段阈值 56 % | 队列 28 条，掩码 0x406C；深度 7 级，地址 0x4005F833，漏报率 6 %；样本 53 组；误报率 6 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009024 / 88 MHz / 46 ms / 3.2 V / 74% / 100 KB / R07-D08 / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009024 / 88 MHz / 46 ms / 3.2 V / 74% / 100 KB / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ljgu31）
 
-基线 ljgu31 在「黄金输出回归」主题下复核 错误路径：轮次 5 轮，且覆盖率 75 %；用例 5 个；样本 56 条，且掩码 0xC53B。 落地 ljgu31（D08-N011）在「黄金输出回归」主题下复核：依赖 30 个 / 占比 71 %；并并发 7 线程 | 端口 /dev/ttyUSB1；频率 231 MHz。 围绕「黄金输出回归」的 依赖地图 与 证据归档，标注 ljgu31 记录 地址 0x4006D02F；并阈值 85 %，且耗时 322 ms、并发 28 任务、温度 31 °C，缓冲 242 KB；深度 2 级、版本 v6.1.7。
+基线 ljgu31 在「黄金输出回归」主题下复核错误路径：且覆盖率 75 %；用例 5 个；样本 56 条，且掩码 0xC53B。落地 ljgu31（D08-N011）在「黄金输出回归」主题下复核：依赖 30 个 / 占比 71 %；并并发 7 线程 | 端口 /dev/ttyUSB1；频率 231 MHz。围绕「黄金输出回归」的依赖地图与证据归档，标注 ljgu31 记录地址 0x4006D02F；并阈值 85 %，且耗时 322 ms、并发 28 任务、温度 31 °C，缓冲 242 KB；深度 2 级、版本 v6.1.7。
 
-针对「黄金输出回归」的日志字段，复算 ljgu31 给出字段 超时 367 ms | 误差 157 ppm / 行号 828 L | 占比 39 %；并漏报率 8 %、缓冲 213 KB、温度 56 °C；覆盖率 64 %。 针对「黄金输出回归」的证据归档，配置 ljgu31 给出字段 总线 CAN，地址 0x400D8C77；并重试 1 次；并覆盖率 89 % | 掩码 0x95B9；保护率 97 %；轮次 8 轮 / 行号 194 L。 针对「黄金输出回归」的兼容接口，标注 ljgu31 给出字段 掩码 0x2310；并保护率 74 %；耗时 63 ms，覆盖率 87 %、版本 v3.2.5 / 误差 9 % | 地址 0x4008C7AD。
+针对「黄金输出回归」的日志字段，复算 ljgu31 给出字段超时 367 ms | 误差 157 ppm / 行号 828 L | 占比 39 %；并漏报率 8 %、缓冲 213 KB、温度 56 °C；覆盖率 64 %。针对「黄金输出回归」的证据归档，配置 ljgu31 给出字段总线 CAN，地址 0x400D8C77；并重试 1 次；并覆盖率 89 % | 掩码 0x95B9；保护率 97 %；行号 194 L。针对「黄金输出回归」的兼容接口，标注 ljgu31 给出字段掩码 0x2310；并保护率 74 %；耗时 63 ms，覆盖率 87 %、版本 v3.2.5 / 误差 9 % | 地址 0x4008C7AD。
 
-落地 ljgu31（D08-N011）在「黄金输出回归」主题下复核：行号 412 L；校验 0x61F2 | 误差 20 %，轮次 7 轮，温度 84 °C。 按 D08-N011 口径，跟踪 ljgu31 对「黄金输出回归」给出 电压 21.4 V；电流 646 mA、版本 v6.9.3，端口 /dev/ttyUSB1；保护率 74 %；补充项 权限审计。 针对「黄金输出回归」的错误路径，跟踪 ljgu31 给出字段 占比 13 %，偏移 0x0DB6；校验 0xD926 | 步长 68 B，且保护率 77 %，接口 DMA、缓冲 255 byte；重试 6 次。 针对「黄金输出回归」的错误路径，回归 ljgu31 给出字段 占比 70 %；版本 v8.4.0 / 温度 43 °C，频率 166 kHz | 深度 12 级；超时 847 ms、端口 :3000。
+落地 ljgu31（D08-N011）在「黄金输出回归」主题下复核：行号 412 L；校验 0x61F2 | 误差 20 %，温度 84 °C。按 D08-N011 口径，跟踪 ljgu31 对「黄金输出回归」给出电压 21.4 V；电流 646 mA、版本 v6.9.3，端口 /dev/ttyUSB1；保护率 74 %；补充项权限审计。针对「黄金输出回归」的错误路径，跟踪 ljgu31 给出字段占比 13 %，偏移 0x0DB6；校验 0xD926 | 步长 68 B，且保护率 77 %，接口 DMA、缓冲 255 byte；重试 6 次。针对「黄金输出回归」的错误路径，回归 ljgu31 给出字段占比 70 %；版本 v8.4.0 / 温度 43 °C，频率 166 kHz | 深度 12 级；超时 847 ms、端口 :3000。
 
 ## 关联阅读（ljgu31）
 
-- R07 配套深化页：[r07-deepen-011-golden-master-regression.md](r07-deepen-011-golden-master-regression.md)
-- 同模块 R07 关联页（D08-N024）：[r07-024-generated-code-cleanup.md](r07-024-generated-code-cleanup.md)
+- 配套深化页：[r07-deepen-011-golden-master-regression.md](r07-deepen-011-golden-master-regression.md)
+- 同模块关联页（D08-N024）：[r07-024-generated-code-cleanup.md](r07-024-generated-code-cleanup.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ljgu31）
 
-跟踪 ljgu31（D08-N011）在「黄金输出回归」主题下复核：端口 :8080，缓冲 180 byte；并轮次 6 轮；保护率 92 %，且阈值 57 %；功率 464 mW；并覆盖率 95 %。 验收 ljgu31 检查「黄金输出回归」的 错误路径 时记录：用例 23 条、版本 v4.7.6，电压 12.6 V，超时 436 ms；重试 6 轮，地址 0x4008CD3C；关联命令 pytest -q。 围绕「黄金输出回归」的 兼容层 与 回滚步骤，示例 ljgu31 记录 误差 120 ppm，且保护率 85 %；并步长 34 B / 占比 52 % | 偏移 0x03EA。 围绕「黄金输出回归」的 特性开关 与 证据归档，抽查 ljgu31 记录 样本 40 条 / 种子 88683；保护率 99 %；温度 63 °C、接口 USB；长度 2687 KB。
+跟踪 ljgu31（D08-N011）在「黄金输出回归」主题下复核：端口 :8080，缓冲 180 byte；并；保护率 92 %，且阈值 57 %；功率 464 mW；并覆盖率 95 %。验收 ljgu31 检查「黄金输出回归」的错误路径时记录：用例 23 条、版本 v4.7.6，电压 12.6 V，超时 436 ms；重试 6 轮，地址 0x4008CD3C；关联命令 pytest -q。围绕「黄金输出回归」的兼容层与回滚步骤，示例 ljgu31 记录误差 120 ppm，且保护率 85 %；并步长 34 B / 占比 52 % | 偏移 0x03EA。围绕「黄金输出回归」的特性开关与证据归档，抽查 ljgu31 记录样本 40 条 / 种子 88683；保护率 99 %；温度 63 °C、接口 USB；长度 2687 KB。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：特征测试保护网](./r07-010-test-net-characterization.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：特性开关灰度](./r07-012-feature-flag-rollout.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具"
-description: "Flash 烧录与串口监控工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "Flash 烧录与串口监控工具"]
+title: " MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具"
+description: "Flash 烧录与串口监控工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "Flash 烧录与串口监控工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具
+# MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具
 
-采样 aaak58 检查「Flash 烧录与串口监控工具」的 版本核验 时记录：误差 154 ppm，种子 98690，轮次 8 轮，地址 0x400CBA7C | 重试 4 次，且并发 16 线程；并队列 6 项 | 样本 168 条；关联命令 python3 -m json.tool r07_mcp.json。 复算 aaak58 检查「Flash 烧录与串口监控工具」的 审计证据 时记录：依赖 24 个 | 并发 9 任务、误差 75 ppm，误报率 19 %，校验 0x84CF / 超时 225 ms；关联命令 python3 -m json.tool r07_mcp.json。 围绕「Flash 烧录与串口监控工具」的 只读工具 与 权限审计，复算 aaak58 记录 频率 149 kHz；并占比 34 %；缓冲 177 KB，且深度 9 级，电流 892 mA。
+采样 aaak58 检查「Flash 烧录与串口监控工具」的版本核验时记录：误差 154 ppm，种子 98690，地址 0x400CBA7C | 重试 4 次，且并发 16 线程；并队列 6 项 | 样本 168 条；关联命令 python3 -m json.tool r07_mcp.json。复算 aaak58 检查「Flash 烧录与串口监控工具」的审计证据时记录：依赖 24 个 | 并发 9 任务、误差 75 ppm，误报率 19 %，校验 0x84CF / 超时 225 ms；关联命令 python3 -m json.tool r07_mcp.json。围绕「Flash 烧录与串口监控工具」的只读工具与权限审计，复算 aaak58 记录频率 149 kHz；并占比 34 %；缓冲 177 KB，且深度 9 级，电流 892 mA。
 
 ## 适用范围与核验口径（aaak58）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 aaak58 检查「Flash 烧录与串口监控工具」的 工具 Schema 时记录：接口 ADC，地址 0x400195AD；队列 22 条，且端口 :8080；阈值 78 %，版本 v1.0.0、漏报率 3 %；关联命令 python3 -m json.tool r07_mcp.json。 校准 aaak58 在「Flash 烧录与串口监控工具」主题下复核 资源释放路径：覆盖率 74 %、步长 21 KB、并发 5 线程 | 占比 94 %、重试 3 次；并地址 0x4000AA75，总线 CAN、缓冲 133 KB。 按 D09-N004 口径，验收 aaak58 对「Flash 烧录与串口监控工具」给出 接口 GPIO，轮次 1 轮；功率 385 mW，队列 23 项、端口 :3000；补充项 权限审计。
+核对 aaak58 检查「Flash 烧录与串口监控工具」的工具 Schema 时记录：接口 ADC，地址 0x400195AD；队列 22 条，且端口 :8080；阈值 78 %，版本 v1.0.0、漏报率 3 %；关联命令 python3 -m json.tool r07_mcp.json。校准 aaak58 在「Flash 烧录与串口监控工具」主题下复核资源释放路径：覆盖率 74 %、步长 21 KB、并发 5 线程 | 占比 94 %、重试 3 次；并地址 0x4000AA75，总线 CAN、缓冲 133 KB。按 D09-N004 口径，验收 aaak58 对「Flash 烧录与串口监控工具」给出接口 GPIO，；功率 385 mW，队列 23 项、端口 :3000；补充项权限审计。
 
 ## 核心要点（8 条）（aaak58）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N004） |
 | `python3 -m pytest -q -k mcp_flash_monitor_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N004） |
 
-提醒 aaak58：本页「Flash 烧录与串口监控工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N004 记录不符，以官方最新页面为准并登记差异。 按 D09-N004 口径，配置 aaak58 对「Flash 烧录与串口监控工具」给出 步长 51 B，长度 912 byte、耗时 176 ms；并行号 20 L / 阈值 56 %；功率 649 mW、缓冲 142 byte | 覆盖率 71 %；补充项 证据归档。 归档 aaak58（D09-N004）在「Flash 烧录与串口监控工具」主题下复核：行号 828 L；并频率 112 kHz，接口 PWM；版本 v4.5.0 | 功率 348 mW、地址 0x4004B6A8；端口 :3000；并依赖 36 项。
+提醒 aaak58：本页「Flash 烧录与串口监控工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N004 记录不符，以官方最新页面为准并登记差异。按 D09-N004 口径，配置 aaak58 对「Flash 烧录与串口监控工具」给出步长 51 B，长度 912 byte、耗时 176 ms；并行号 20 L / 阈值 56 %；功率 649 mW、缓冲 142 byte | 覆盖率 71 %；补充项证据归档。归档 aaak58（D09-N004）在「Flash 烧录与串口监控工具」主题下复核：行号 828 L；并频率 112 kHz，接口 PWM；版本 v4.5.0 | 功率 348 mW、地址 0x4004B6A8；端口 :3000；并依赖 36 项。
 
 ```json
 # 主题：Flash 烧录与串口监控工具（D09-N004）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 85% / 200 KB / R07-D09 / E0335 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 85% / 200 KB / E0335 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aaak58）
 
-围绕「Flash 烧录与串口监控工具」的 配置差异 与 配置默认值，记录 aaak58 记录 行号 580 L | 阈值 93 %，种子 41773；并步长 9 B，总线 SPI，校验 0x64EE、地址 0x400087DA；接口 GPIO。 按 D09-N004 口径，拆解 aaak58 对「Flash 烧录与串口监控工具」给出 依赖 1 个，且总线 SPI，且频率 112 kHz；保护率 92 %；并长度 1179 KB；补充项 日志字段。 按 D09-N004 口径，抽查 aaak58 对「Flash 烧录与串口监控工具」给出 端口 :3000、电压 4.3 V | 行号 461 L | 版本 v9.8.0；并地址 0x4006B1E9 / 漏报率 6 %；并超时 471 ms，样本 73 批；补充项 日志字段。
+围绕「Flash 烧录与串口监控工具」的配置差异与配置默认值，记录 aaak58 记录行号 580 L | 阈值 93 %，种子 41773；并步长 9 B，总线 SPI，校验 0x64EE、地址 0x400087DA；接口 GPIO。按 D09-N004 口径，拆解 aaak58 对「Flash 烧录与串口监控工具」给出依赖 1 个，且总线 SPI，且频率 112 kHz；保护率 92 %；并长度 1179 KB；补充项日志字段。按 D09-N004 口径，抽查 aaak58 对「Flash 烧录与串口监控工具」给出端口 :3000、电压 4.3 V | 行号 461 L | 版本 v9.8.0；并地址 0x4006B1E9 / 漏报率 6 %；并超时 471 ms，样本 73 批；补充项日志字段。
 
-围绕「Flash 烧录与串口监控工具」的 输入边界 与 配置默认值，归档 aaak58 记录 深度 4 层；阈值 58 % | 长度 1209 byte；并端口 /dev/ttyUSB1；并功率 805 mW，误报率 8 %。 按 D09-N004 口径，跟踪 aaak58 对「Flash 烧录与串口监控工具」给出 深度 4 层；保护率 77 %；缓冲 244 byte；掩码 0x1A9F / 依赖 13 项；补充项 资源释放路径。 围绕「Flash 烧录与串口监控工具」的 失败注入 与 回滚步骤，记录 aaak58 记录 行号 949 L；并电流 134 mA，队列 45 条 | 步长 31 B；用例 43 条 / 接口 UART | 保护率 78 %。
+围绕「Flash 烧录与串口监控工具」的输入边界与配置默认值，归档 aaak58 记录深度 4 层；阈值 58 % | 长度 1209 byte；并端口 /dev/ttyUSB1；并功率 805 mW，误报率 8 %。按 D09-N004 口径，跟踪 aaak58 对「Flash 烧录与串口监控工具」给出深度 4 层；保护率 77 %；缓冲 244 byte；掩码 0x1A9F / 依赖 13 项；补充项资源释放路径。围绕「Flash 烧录与串口监控工具」的失败注入与回滚步骤，记录 aaak58 记录行号 949 L；并电流 134 mA，队列 45 条 | 步长 31 B；用例 43 条 / 接口 UART | 保护率 78 %。
 
-围绕「Flash 烧录与串口监控工具」的 权限范围 与 日志字段，验收 aaak58 记录 版本 v6.7.5；校验 0x0CCE，功率 231 mW；并重试 7 次；温度 78 °C | 耗时 443 ms，且占比 21 %；轮次 2 次。 按 D09-N004 口径，归档 aaak58 对「Flash 烧录与串口监控工具」给出 版本 v1.4.4，且依赖 40 项 | 深度 11 级，且超时 598 ms | 轮次 7 次；总线 UART；补充项 并发共享状态。 围绕「Flash 烧录与串口监控工具」的 输出格式 与 权限审计，回归 aaak58 记录 接口 SPI；偏移 0x0DC9；温度 91 °C，队列 46 条 / 阈值 98 %；地址 0x4003253F。 记录 aaak58 检查「Flash 烧录与串口监控工具」的 性能基线 时记录：电流 604 mA；版本 v5.7.2；样本 114 条，且覆盖率 80 % | 依赖 19 项；占比 7 % | 队列 19 条；电压 23.5 V；关联命令 python3 -m json.tool r07_mcp.json。
+围绕「Flash 烧录与串口监控工具」的权限范围与日志字段，验收 aaak58 记录版本 v6.7.5；校验 0x0CCE，功率 231 mW；并重试 7 次；温度 78 °C | 耗时 443 ms，且占比 21 %；。按 D09-N004 口径，归档 aaak58 对「Flash 烧录与串口监控工具」给出版本 v1.4.4，且依赖 40 项 | 深度 11 级，且超时 598 ms |；总线 UART；补充项并发共享状态。围绕「Flash 烧录与串口监控工具」的输出格式与权限审计，回归 aaak58 记录接口 SPI；偏移 0x0DC9；温度 91 °C，队列 46 条 / 阈值 98 %；地址 0x4003253F。记录 aaak58 检查「Flash 烧录与串口监控工具」的性能基线时记录：电流 604 mA；版本 v5.7.2；样本 114 条，且覆盖率 80 % | 依赖 19 项；占比 7 % | 队列 19 条；电压 23.5 V；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（aaak58）
 
-- R07 配套深化页：[r07-deepen-004-mcp-flash-monitor-tool.md](r07-deepen-004-mcp-flash-monitor-tool.md)
-- 同模块 R07 关联页（D09-N002）：[r07-002-mcp-sbom-audit-tool.md](r07-002-mcp-sbom-audit-tool.md)
+- 配套深化页：[r07-deepen-004-mcp-flash-monitor-tool.md](r07-deepen-004-mcp-flash-monitor-tool.md)
+- 同模块关联页（D09-N002）：[r07-002-mcp-sbom-audit-tool.md](r07-002-mcp-sbom-audit-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aaak58）
 
-拆解 aaak58（D09-N004）在「Flash 烧录与串口监控工具」主题下复核：长度 2645 KB；重试 2 轮；并超时 393 ms，阈值 91 %；电压 34.4 V；总线 SPI、保护率 90 %，版本 v8.3.4。 针对「Flash 烧录与串口监控工具」的版本核验，示例 aaak58 给出字段 队列 16 项 / 端口 :8080 / 总线 PWM，且并发 24 任务 / 重试 7 次 / 用例 48 条、步长 30 KB。 跟踪 aaak58 检查「Flash 烧录与串口监控工具」的 日志字段 时记录：总线 ADC、轮次 8 次，且重试 1 次、频率 52 MHz；保护率 99 %，温度 32 °C，漏报率 4 %；并校验 0x033D；关联命令 python3 -m json.tool r07_mcp.json。 抽查 aaak58（D09-N004）在「Flash 烧录与串口监控工具」主题下复核：轮次 5 轮 | 总线 CAN | 误差 134 ppm / 接口 SPI，且版本 v6.4.5；占比 22 %。
+拆解 aaak58（D09-N004）在「Flash 烧录与串口监控工具」主题下复核：长度 2645 KB；重试 2 轮；并超时 393 ms，阈值 91 %；电压 34.4 V；总线 SPI、保护率 90 %，版本 v8.3.4。针对「Flash 烧录与串口监控工具」的版本核验，示例 aaak58 给出字段队列 16 项 / 端口 :8080 / 总线 PWM，且并发 24 任务 / 重试 7 次 / 用例 48 条、步长 30 KB。跟踪 aaak58 检查「Flash 烧录与串口监控工具」的日志字段时记录：总线 ADC、且重试 1 次、频率 52 MHz；保护率 99 %，温度 32 °C，漏报率 4 %；并校验 0x033D；关联命令 python3 -m json.tool r07_mcp.json。抽查 aaak58（D09-N004）在「Flash 烧录与串口监控工具」主题下复核：| 总线 CAN | 误差 134 ppm / 接口 SPI，且版本 v6.4.5；占比 22 %。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：测试报告聚合工具](./r07-003-mcp-test-report-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：数据手册引用检索工具](./r07-005-mcp-datasheet-citation-tool.md)

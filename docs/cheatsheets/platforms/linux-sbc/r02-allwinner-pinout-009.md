@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） · R02-009）"
-description: "全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚；适用 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））"
+description: "全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚；适用 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/allwinner"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） · R02-009）
+# 全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,10 +44,10 @@ sources:
 6. **板载 LED 与按键引脚｜调试、烧录与启动复用**：调试/烧录接口条件见 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts；D1：PB/PC/PD/PE/PF/PG 分组（引脚复用按 D1 User Manual） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前查明 Linux 6.1/6.6 mainline（pinctrl-sunxi 的目标设定。
 7. **板载 LED 与按键引脚 / 焦点引脚/资源细查**：PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **典型模块引脚选择 · 板载 LED 与按键引脚**：继电器模块（GPIO + 三极管/光耦）、I2C OLED（i2c-dev 与 DT i2c 节点）、SPI TFT（spidev + GPIO 控制） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
-9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：深度 suspend 支持因板/内核而异，先 `cat /sys/power/state` 校验；低功耗唤醒引脚需来自 U-Boot 环境变量 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
+9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：深度 suspend 支持因板/内核而异，先 `cat /sys/power/state` 校验；低功耗唤醒引脚需来自 U-Boot 环境变量相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **板载 LED 与按键引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（Allwinner H6（Orange Pi 3/One Plus）、Allwinner A64（Pine64/Orange Pi Win））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **板载 LED 与按键引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
-12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定 与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
+11. **板载 LED 与按键引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） · R02-009 | 主题: 板载 LED 与按键引脚
+# 全志 H3/H6/A64/D1 · Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） ·  | 主题: 板载 LED 与按键引脚
 # 焦点: PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） | 工具版本: libgpiod 2.x / Linux 6.6+
 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/*/pinmux-pins
@@ -74,7 +72,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-处理 全志 H3/H6/A64/D1（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））的「板载 LED 与按键引脚」时，把 PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） 作为入口、PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理全志 H3/H6/A64/D1（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））的「板载 LED 与按键引脚」时，把 PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） 作为入口、PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「板载 LED 与按键引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））：围绕「板载 LED 与按键引脚」在 PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） 上搭建最小测试，记录 `gpioget -c gpiochip0 6` 的输出，并复核 `Pn_PULL0–1（上下拉）` 的读回值。
-- 任务 B：以 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作交叉排查，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `timerfd（用户态定时）` 排查周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作交叉排查，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `timerfd（用户态定时）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「watchdog 重启（未喂狗或默认启用）」边界场景，按本篇定位步骤排查并用 `gpiomon -c gpiochip0 6` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）
 # 主题: 板载 LED 与按键引脚 | 焦点: PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用）
 cat /sys/kernel/debug/pinctrl/*/pinmux-pins
 ls /sys/class/pwm/
 echo 0 > /sys/class/pwm/pwmchip0/export
 cat /sys/class/thermal/thermal_zone0/temp
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-010（同系列同表型）](./r02-allwinner-pinout-010.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-pinout-010.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚（Allwin](./r02-allwinner-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：电源、地与去耦引脚（Allwinner H616](./r02-allwinner-pinout-010.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：Aider 的测试门禁、失败回退与许可核验"
-description: "Aider 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "aider", "deepen"]
+description: "Aider 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "aider"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-010-aider.md"
 fact_card: true
 official_page: "https://aider.chat/docs/"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Aider 的测试门禁、失败回退与许可核验
+# Aider 的测试门禁、失败回退与许可核验
 
-复核 ugtb30：样本 41 组；时钟 146 MHz；温度 35 °C；步长 33 B；频率 640 kHz。 跟踪 ugtb30：时钟 27 MHz，温度 21 °C，电压 1.8 V，重试 1 轮，功率 556 mW；主题 Aider 的测试门禁、失败回退与许可核验。 验收 ugtb30：重试 5 轮，接口 I2C，超时 311 ms，电压 2.9 V。
+复核 ugtb30：样本 41 组；时钟 146 MHz；温度 35 °C；步长 33 B；频率 640 kHz。跟踪 ugtb30：时钟 27 MHz，温度 21 °C，电压 1.8 V，重试 1 轮，功率 556 mW；主题 Aider 的测试门禁、失败回退与许可核验。验收 ugtb30：重试 5 轮，接口 I2C，超时 311 ms，电压 2.9 V。
 
 ## 适用范围与核验口径（roxknk）
 
@@ -33,14 +31,14 @@ sources:
 | 官方页面 | https://aider.chat/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ugtb30：阈值 94 %，接口 CAN，时钟 40 MHz，校验 0xD507。 复核 ugtb30：接口 CAN，样本 86 份，温度 20 °C，偏移 0xFF7E，电压 3.6 V。 归档 ugtb30：频率 247 kHz；时钟 106 MHz；电流 696 mA；步长 12 B。
+示例 ugtb30：阈值 94 %，接口 CAN，时钟 40 MHz，校验 0xD507。复核 ugtb30：接口 CAN，样本 86 份，温度 20 °C，偏移 0xFF7E，电压 3.6 V。归档 ugtb30：频率 247 kHz；时钟 106 MHz；电流 696 mA；步长 12 B。
 
 ## 核心要点（8 条）（roxknk）
 
-1. 【Aider】Aider 的官方形态为 终端代理，命令行入口为 aider，核验日期 2026-12-17（UART / 105 ms / 核验日期：2026-12-17）（D01-deepen-010）
+1. 【Aider】Aider 的官方形态为终端代理，命令行入口为 aider，核验日期 2026-12-17（UART / 105 ms / 核验日期：2026-12-17）（D01-deepen-010）
 2. 非交互调用可用于 CI 与批量修复：`aider -p "修复失败测试并运行 pytest -q" --max-turns 6`，需设置最大轮数与超时避免失控（PWM / 112 ms / 核验日期：2026-12-17）（D01-deepen-010）
 3. 配置文件位置为 .aider.conf.yml，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 119 ms / 核验日期：2026-12-17）（D01-deepen-010）
-4. 工具接入点为 不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 126 ms / 核验日期：2026-12-17）（D01-deepen-010）
+4. 工具接入点为不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 126 ms / 核验日期：2026-12-17）（D01-deepen-010）
 5. 门禁能力为 --test-cmd / --auto-test；对外部命令与写入操作保留审批与审计事件（CAN / 133 ms / 核验日期：2026-12-17）（D01-deepen-010）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 140 ms / 核验日期：2026-12-17）（D01-deepen-010）
 7. 自动化测试任务将输入上下文控制在 44000 tokens 内，输出保留 20% 余量并记录费用口径（PWM / 147 ms / 核验日期：2026-12-17）（D01-deepen-010）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-010） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-010） |
 
-基线 ugtb30：偏移 0x3E54；电流 875 mA；频率 475 kHz；电压 2.4 V。 基线 ugtb30：重试 3 次，电流 416 mA，阈值 94 %，温度 48 °C，校验 0x8CEC。 配置 ugtb30：偏移 0x3E54，接口 ADC，掩码 0x5554，超时 505 ms，样本 74 组，阈值 89 %。
+基线 ugtb30：偏移 0x3E54；电流 875 mA；频率 475 kHz；电压 2.4 V。基线 ugtb30：重试 3 次，电流 416 mA，阈值 94 %，温度 48 °C，校验 0x8CEC。配置 ugtb30：偏移 0x3E54，接口 ADC，掩码 0x5554，超时 505 ms，样本 74 组，阈值 89 %。
 
 ```yaml
 model: provider/model-id
@@ -152,31 +150,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 93% / 220 KB / R06-D01 / E0658 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 93% / 220 KB / E0658 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（roxknk）
 
-跟踪 ugtb30：偏移 0x3E54，掩码 0xCDCC，步长 49 KB，电压 2.2 V，时钟 85 MHz，频率 555 kHz。 配置 ugtb30：时钟 198 MHz，频率 431 kHz，校验 0x2F77，总线 DMA，阈值 92 %，重试 4 轮。 配置 ugtb30：偏移 0x3E54；掩码 0xCDCC；时钟 210 MHz；电流 476 mA；功率 331 mW；电压 3.4 V；命令 aider --version。
+跟踪 ugtb30：偏移 0x3E54，掩码 0xCDCC，步长 49 KB，电压 2.2 V，时钟 85 MHz，频率 555 kHz。配置 ugtb30：时钟 198 MHz，频率 431 kHz，校验 0x2F77，总线 DMA，阈值 92 %，重试 4 轮。配置 ugtb30：偏移 0x3E54；掩码 0xCDCC；时钟 210 MHz；电流 476 mA；功率 331 mW；电压 3.4 V；命令 aider --version。
 
-对照 ugtb30：电压 1.9 V；频率 769 kHz；电流 214 mA；校验 0xD507；阈值 56 %；时钟 66 MHz。 样例 ugtb30：偏移 0x3E54，接口 SPI，功率 468 mW，步长 8 B。 对照 ugtb30：样本 41 份、时钟 61 MHz、频率 626 kHz、温度 41 °C、校验 0x8CEC。
+对照 ugtb30：电压 1.9 V；频率 769 kHz；电流 214 mA；校验 0xD507；阈值 56 %；时钟 66 MHz。样例 ugtb30：偏移 0x3E54，接口 SPI，功率 468 mW，步长 8 B。对照 ugtb30：样本 41 份、时钟 61 MHz、频率 626 kHz、温度 41 °C、校验 0x8CEC。
 
-核对 ugtb30：电压 2.9 V，重试 7 次，掩码 0x5554，功率 728 mW。 验收 ugtb30：频率 116 kHz，阈值 70 %，校验 0x2F77，超时 194 ms，温度 35 °C，接口 DMA。 配置 ugtb30：时钟 170 MHz，频率 201 kHz，接口 ADC，样本 116 份，偏移 0x7676。 对照 ugtb30：电流 784 mA，样本 77 条，温度 89 °C，重试 2 轮，超时 76 ms，接口 UART。 示例 ugtb30：接口 ADC；重试 1 次；频率 76 kHz；超时 447 ms。
+核对 ugtb30：电压 2.9 V，重试 7 次，掩码 0x5554，功率 728 mW。验收 ugtb30：频率 116 kHz，阈值 70 %，校验 0x2F77，超时 194 ms，温度 35 °C，接口 DMA。配置 ugtb30：时钟 170 MHz，频率 201 kHz，接口 ADC，样本 116 份，偏移 0x7676。对照 ugtb30：电流 784 mA，样本 77 条，温度 89 °C，重试 2 轮，超时 76 ms，接口 UART。示例 ugtb30：接口 ADC；重试 1 次；频率 76 kHz；超时 447 ms。
 
 ## 关联阅读（roxknk）
 
-- R06 基础页：[r06-010-aider.md](r06-010-aider.md)
-- 同模块 R06 关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
+- 基础页：[r06-010-aider.md](r06-010-aider.md)
+- 同模块关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 idi72：样本 80 条，阈值 92%，超时 459 ms，校验 0x06F9，CAN 总线 101 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 idi72：样本 44 条，阈值 94%，超时 117 ms，校验 0x03B5，PWM 总线 191 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 idi72：样本 95 条，阈值 80%，超时 64 ms，校验 0x082D，ADC 总线 111 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 idi72：样本 64 条，阈值 81%，超时 121 ms，校验 0x086E，PWM 总线 123 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 idi72：样本 80 条，阈值 92%，超时 459 ms，校验 0x06F9，CAN 总线 101 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 idi72：样本 44 条，阈值 94%，超时 117 ms，校验 0x03B5，PWM 总线 191 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 idi72：样本 95 条，阈值 80%，超时 64 ms，校验 0x082D，ADC 总线 111 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 idi72：样本 64 条，阈值 81%，超时 121 ms，校验 0x086E，PWM 总线 123 MHz，主题 Aider 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（roxknk）
 
-核对 ugtb30：超时 431 ms、功率 82 mW、电流 676 mA、重试 1 轮、样本 48 条。 示例 ugtb30：重试 4 次；总线 UART；接口 I2C；掩码 0x7335。 基线 ugtb30：功率 94 mW、电流 187 mA、校验 0x2F77、重试 5 轮、样本 65 组。 核对 ugtb30：掩码 0xD58A；频率 713 kHz；校验 0x2F77；接口 PWM；功率 665 mW；电流 86 mA。 提醒 ugtb30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 ugtb30：记录 D01-deepen-010 的主题为「Aider 的测试门禁、失败回退与许可核验」，命令 aider --version 的退出码与原始输出需一并归档。
+核对 ugtb30：超时 431 ms、功率 82 mW、电流 676 mA、重试 1 轮、样本 48 条。示例 ugtb30：重试 4 次；总线 UART；接口 I2C；掩码 0x7335。基线 ugtb30：功率 94 mW、电流 187 mA、校验 0x2F77、重试 5 轮、样本 65 组。核对 ugtb30：掩码 0xD58A；频率 713 kHz；校验 0x2F77；接口 PWM；功率 665 mW；电流 86 mA。提醒 ugtb30：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 ugtb30：记录 D01-deepen-010 的主题为「Aider 的测试门禁、失败回退与许可核验」，命令 aider --version 的退出码与原始输出需一并归档。
 
 - Aider 文档：[https://aider.chat/docs/](https://aider.chat/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Kilo Code 的测试门禁、失败回退与许可核验](./r06-deepen-009-kilo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Continue 的测试门禁、失败回退与许可核验](./r06-deepen-011-continue.md)

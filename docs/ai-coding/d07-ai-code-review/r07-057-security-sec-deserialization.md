@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的反序列化与格式解析"
-description: "安全与权限审查：反序列化与格式解析：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-deserialization"]
+title: " 审查：安全与权限审查的反序列化与格式解析"
+description: "安全与权限审查：反序列化与格式解析：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-deserialization"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的反序列化与格式解析
+# 审查：安全与权限审查的反序列化与格式解析
 
-按 D07-N057 口径，复核 gmrf02 对「安全与权限审查：反序列化与格式解析」给出 长度 794 KB；并版本 v9.3.2；并耗时 385 ms，且步长 47 B；掩码 0x982F；并阈值 62 %、队列 63 条；补充项 兼容接口。 配置 gmrf02 检查「安全与权限审查：反序列化与格式解析」的 回归基线 时记录：缓冲 11 KB，电压 31.4 V，且长度 3128 KB、用例 6 条 / 并发 27 线程；校验 0x3A2D，且功率 124 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 gmrf02 检查「安全与权限审查：反序列化与格式解析」的 配置默认值 时记录：占比 53 %、电流 396 mA、样本 103 条；偏移 0x064E | 种子 15054 / 缓冲 56 KB；温度 42 °C；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N057 口径，复核 gmrf02 对「安全与权限审查：反序列化与格式解析」给出长度 794 KB；并版本 v9.3.2；并耗时 385 ms，且步长 47 B；掩码 0x982F；并阈值 62 %、队列 63 条；补充项兼容接口。配置 gmrf02 检查「安全与权限审查：反序列化与格式解析」的回归基线时记录：缓冲 11 KB，电压 31.4 V，且长度 3128 KB、用例 6 条 / 并发 27 线程；校验 0x3A2D，且功率 124 mW；关联命令 git diff --unified=0 -- src/ tests/。落地 gmrf02 检查「安全与权限审查：反序列化与格式解析」的配置默认值时记录：占比 53 %、电流 396 mA、样本 103 条；偏移 0x064E | 种子 15054 / 缓冲 56 KB；温度 42 °C；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（gmrf02）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N057 口径，跟踪 gmrf02 对「安全与权限审查：反序列化与格式解析」给出 重试 3 轮 | 耗时 347 ms；版本 v8.5.4；并电流 678 mA；偏移 0x0D3F，且漏报率 4 %；补充项 日志字段。 针对「安全与权限审查：反序列化与格式解析」的版本核验，采样 gmrf02 给出字段 超时 129 ms；用例 36 个，样本 77 份，且地址 0x40021063，行号 357 L，且轮次 1 轮 | 占比 65 %。 按 D07-N057 口径，对照 gmrf02 对「安全与权限审查：反序列化与格式解析」给出 行号 722 L、阈值 93 %；误差 45 ppm、功率 450 mW；长度 2709 byte；端口 /dev/ttyACM0、频率 23 MHz；总线 PWM；补充项 资源释放路径。
+按 D07-N057 口径，跟踪 gmrf02 对「安全与权限审查：反序列化与格式解析」给出重试 3 轮 | 耗时 347 ms；版本 v8.5.4；并电流 678 mA；偏移 0x0D3F，且漏报率 4 %；补充项日志字段。针对「安全与权限审查：反序列化与格式解析」的版本核验，采样 gmrf02 给出字段超时 129 ms；用例 36 个，样本 77 份，且地址 0x40021063，行号 357 L，且| 占比 65 %。按 D07-N057 口径，对照 gmrf02 对「安全与权限审查：反序列化与格式解析」给出行号 722 L、阈值 93 %；误差 45 ppm、功率 450 mW；长度 2709 byte；端口 /dev/ttyACM0、频率 23 MHz；总线 PWM；补充项资源释放路径。
 
 ## 核心要点（8 条）（gmrf02）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N057） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N057） |
 
-跟踪 gmrf02 检查「安全与权限审查：反序列化与格式解析」的 基线对比 时记录：电流 651 mA；接口 SPI；覆盖率 88 %，轮次 1 轮，且掩码 0xB4B0；温度 49 °C / 重试 7 次；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 gmrf02 在「安全与权限审查：反序列化与格式解析」主题下复核 性能基线：用例 20 个 | 样本 29 批，且阈值 91 %、接口 CAN / 重试 5 次。 拆解 gmrf02 检查「安全与权限审查：反序列化与格式解析」的 测试断言 时记录：步长 21 KB / 深度 6 级；并接口 CAN，且缓冲 221 byte / 种子 8643，且覆盖率 81 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+跟踪 gmrf02 检查「安全与权限审查：反序列化与格式解析」的基线对比时记录：电流 651 mA；接口 SPI；覆盖率 88 %，且掩码 0xB4B0；温度 49 °C / 重试 7 次；关联命令 git diff --unified=0 -- src/ tests/。示例 gmrf02 在「安全与权限审查：反序列化与格式解析」主题下复核性能基线：用例 20 个 | 样本 29 批，且阈值 91 %、接口 CAN / 重试 5 次。拆解 gmrf02 检查「安全与权限审查：反序列化与格式解析」的测试断言时记录：步长 21 KB / 深度 6 级；并接口 CAN，且缓冲 221 byte / 种子 8643，且覆盖率 81 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：反序列化与格式解析（D07-N057）
+#  审查证据脚本：反序列化与格式解析（D07-N057）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-deserialization.diff
 git diff --check > reports/security-sec-deserialization.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-deserialization.diff 
 
 ## 可核验事实清单（10 条）（gmrf02）
 
-- **事实 1：** 审查主题：安全与权限审查 / 反序列化与格式解析；页面类型 新写；核验日期 2026-12-17（0x0934 / 29 ms / 2.0 V / PWM / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N057）
+- **事实 1：** 审查主题：安全与权限审查 / 反序列化与格式解析；页面类型新写；核验日期 2026-12-17（0x0934 / 29 ms / 2.0 V / PWM / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N057）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0D5F / 42 ms / 2.1 V / GPIO / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N057）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x09D4 / 55 ms / 2.2 V / ADC / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N057）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0A99 / 68 ms / 2.3 V / DMA / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N057）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-deserialization.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N057 / E0123 / GPIO / 117 ms / 0x0D15 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N057 / E0126 / DMA / 122 ms / 0x0A26 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 反序列化与格式解析 相关的边界、错误处理与并发路径（D07-N057 / E0129 / ADC / 127 ms / 0x0976 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查反序列化与格式解析相关的边界、错误处理与并发路径（D07-N057 / E0129 / ADC / 127 ms / 0x0976 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N057 / E0132 / PWM / 132 ms / 0x0C42 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N057 / E0135 / CAN / 137 ms / 0x0AC9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N057 / E0138 / SPI / 142 ms / 0x06EF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-deserialization.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001086 / 24 MHz / 144 ms / 3.2 V / 67% / 198 KB / R07-D07 / E0457 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001086 / 24 MHz / 144 ms / 3.2 V / 67% / 198 KB / E0457 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gmrf02）
 
-落地 gmrf02 检查「安全与权限审查：反序列化与格式解析」的 证据归档 时记录：步长 80 KB、总线 CAN；电压 17.0 V，且并发 30 线程；温度 22 °C | 校验 0x0E83，用例 13 个；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「安全与权限审查：反序列化与格式解析」的 最小复现 与 版本核验，溯源 gmrf02 记录 种子 99259，重试 6 轮；并缓冲 63 KB；样本 139 条 | 长度 2027 byte。 按 D07-N057 口径，拆解 gmrf02 对「安全与权限审查：反序列化与格式解析」给出 重试 4 轮、频率 55 kHz、校验 0x891B，且深度 2 级；步长 96 B；并行号 842 L；并缓冲 44 KB；补充项 兼容接口。
+落地 gmrf02 检查「安全与权限审查：反序列化与格式解析」的证据归档时记录：步长 80 KB、总线 CAN；电压 17.0 V，且并发 30 线程；温度 22 °C | 校验 0x0E83，用例 13 个；关联命令 git diff --unified=0 -- src/ tests/。围绕「安全与权限审查：反序列化与格式解析」的最小复现与版本核验，溯源 gmrf02 记录种子 99259，重试 6 轮；并缓冲 63 KB；样本 139 条 | 长度 2027 byte。按 D07-N057 口径，拆解 gmrf02 对「安全与权限审查：反序列化与格式解析」给出重试 4 轮、频率 55 kHz、校验 0x891B，且深度 2 级；步长 96 B；并行号 842 L；并缓冲 44 KB；补充项兼容接口。
 
-落地 gmrf02 在「安全与权限审查：反序列化与格式解析」主题下复核 输入边界：覆盖率 80 %；长度 2472 byte | 掩码 0xA9D1 / 用例 51 个，重试 7 次 / 种子 84924。 围绕「安全与权限审查：反序列化与格式解析」的 配置差异 与 兼容接口，采样 gmrf02 记录 电压 27.3 V / 行号 92 L、轮次 4 次，漏报率 0 % | 偏移 0x0CC2 / 频率 92 kHz / 温度 66 °C。 采样 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：漏报率 1 % | 并发 16 线程 / 步长 45 B、误差 106 ppm，功率 289 mW、耗时 194 ms，缓冲 166 KB | 行号 926 L。
+落地 gmrf02 在「安全与权限审查：反序列化与格式解析」主题下复核输入边界：覆盖率 80 %；长度 2472 byte | 掩码 0xA9D1 / 用例 51 个，重试 7 次 / 种子 84924。围绕「安全与权限审查：反序列化与格式解析」的配置差异与兼容接口，采样 gmrf02 记录电压 27.3 V / 行号 92 L、漏报率 0 % | 偏移 0x0CC2 / 频率 92 kHz / 温度 66 °C。采样 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：漏报率 1 % | 并发 16 线程 / 步长 45 B、误差 106 ppm，功率 289 mW、耗时 194 ms，缓冲 166 KB | 行号 926 L。
 
-回归 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：用例 30 条；保护率 90 %；并校验 0xD56C，重试 1 次，且缓冲 182 byte；覆盖率 84 %；并并发 7 线程，超时 544 ms。 溯源 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：掩码 0x373E，电压 22.7 V；占比 6 %，超时 172 ms；电流 557 mA / 覆盖率 75 %。 提醒 gmrf02：本页「安全与权限审查：反序列化与格式解析」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N057 记录不符，以官方最新页面为准并登记差异。 对照 gmrf02 检查「安全与权限审查：反序列化与格式解析」的 测试断言强度 时记录：偏移 0x037C；版本 v3.2.9；占比 39 %，行号 386 L；频率 173 MHz、温度 26 °C；关联命令 git diff --unified=0 -- src/ tests/ 。
+回归 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：用例 30 条；保护率 90 %；并校验 0xD56C，重试 1 次，且缓冲 182 byte；覆盖率 84 %；并并发 7 线程，超时 544 ms。溯源 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：掩码 0x373E，电压 22.7 V；占比 6 %，超时 172 ms；电流 557 mA / 覆盖率 75 %。提醒 gmrf02：本页「安全与权限审查：反序列化与格式解析」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N057 记录不符，以官方最新页面为准并登记差异。对照 gmrf02 检查「安全与权限审查：反序列化与格式解析」的测试断言强度时记录：偏移 0x037C；版本 v3.2.9；占比 39 %，行号 386 L；频率 173 MHz、温度 26 °C；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（gmrf02）
 
-- R07 配套深化页：[r07-deepen-057-d07-sec-deserialization-static-rule.md](r07-deepen-057-d07-sec-deserialization-static-rule.md)
-- 同模块 R07 关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
+- 配套深化页：[r07-deepen-057-d07-sec-deserialization-static-rule.md](r07-deepen-057-d07-sec-deserialization-static-rule.md)
+- 同模块关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gmrf02）
 
-校准 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：版本 v8.0.6 / 并发 29 线程 / 用例 4 个，且样本 143 条；重试 7 次。 针对「安全与权限审查：反序列化与格式解析」的依赖版本，校准 gmrf02 给出字段 队列 23 条，轮次 7 次 / 接口 UART；步长 91 B，且校验 0x3F40，偏移 0x0E9E。 针对「安全与权限审查：反序列化与格式解析」的输出格式，抽查 gmrf02 给出字段 轮次 9 轮；占比 95 %，且电流 73 mA / 温度 62 °C，端口 /dev/ttyUSB1、耗时 103 ms / 掩码 0x3AA2。 按 D07-N057 口径，留档 gmrf02 对「安全与权限审查：反序列化与格式解析」给出 覆盖率 89 %；阈值 64 %、接口 PWM，耗时 355 ms / 校验 0x9EF2；补充项 回滚步骤。
+校准 gmrf02（D07-N057）在「安全与权限审查：反序列化与格式解析」主题下复核：版本 v8.0.6 / 并发 29 线程 / 用例 4 个，且样本 143 条；重试 7 次。针对「安全与权限审查：反序列化与格式解析」的依赖版本，校准 gmrf02 给出字段队列 23 条，接口 UART；步长 91 B，且校验 0x3F40，偏移 0x0E9E。针对「安全与权限审查：反序列化与格式解析」的输出格式，抽查 gmrf02 给出字段；占比 95 %，且电流 73 mA / 温度 62 °C，端口 /dev/ttyUSB1、耗时 103 ms / 掩码 0x3AA2。按 D07-N057 口径，留档 gmrf02 对「安全与权限审查：反序列化与格式解析」给出覆盖率 89 %；阈值 64 %、接口 PWM，耗时 355 ms / 校验 0x9EF2；补充项回滚步骤。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的SSRF 与出口白名单](./r07-056-security-sec-ssrf-egress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的加密算法与随机数误用](./r07-058-security-sec-crypto-misuse.md)

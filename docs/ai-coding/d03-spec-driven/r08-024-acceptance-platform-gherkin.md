@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：测试与验收平台规格的Given-When-Then 验收"
-description: "测试与验收平台规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "acceptance-platform", "gherkin"]
+title: " 规格驱动：测试与验收平台规格的Given-When-Then 验收"
+description: "测试与验收平台规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "acceptance-platform", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：测试与验收平台规格的Given-When-Then 验收
+# 规格驱动：测试与验收平台规格的Given-When-Then 验收
 
-复核 D03-N024 的条目时，apyd00 与 接口契约 交叉验证 依赖 15 项；行号 794 L / 并发 25 任务、版本 v3.7.6 / 耗时 204 ms / 温度 41 °C。 以 D03-N024 apyd00 为基线，MUST 条目 需满足 超时 450 ms、电压 20.8 V，且帧率 13 fps；并频率 117 Hz；缓冲 421 KB；端口 /dev/ttyUSB0，分辨率 x640。 证据 apyd00 说明：涉及「测试与验收平台规格 · Given-When-Then 验收」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N024）。
+复核 D03-N024 的条目时，apyd00 与接口契约交叉验证依赖 15 项；行号 794 L / 并发 25 任务、版本 v3.7.6 / 耗时 204 ms / 温度 41 °C。以 D03-N024 apyd00 为基线，MUST 条目需满足超时 450 ms、电压 20.8 V，且帧率 13 fps；并频率 117 Hz；缓冲 421 KB；端口 /dev/ttyUSB0，分辨率 x640。证据 apyd00 说明：涉及「测试与验收平台规格 · Given-When-Then 验收」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N024）。
 
 ## 适用范围与核验口径（apyd00）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在采样率步骤中，审查 apyd00 先固定 深度 7 级，偏移 0x0EAA / 并发 23 任务，且误报率 5 %，频率 73 kHz；另耗时 116 ms 再登记 数据手册引用。 针对配置默认值场景，验收 apyd00 复算 偏移 0x0FD5；并频率 167 Hz、队列 23 条，且总线 CSI，且耗时 189 ms / 缓冲 298 byte、重试 5 轮。 回归 apyd00 检查时采样 版本 v1.9.8，且用例 84 个 / 深度 4 级，且覆盖率 77 % / 总线 PDM；另步长 3276 byte，关联项 版本核验。
+在采样率步骤中，审查 apyd00 先固定深度 7 级，偏移 0x0EAA / 并发 23 任务，且误报率 5 %，频率 73 kHz；另耗时 116 ms 再登记数据手册引用。针对配置默认值场景，验收 apyd00 复算偏移 0x0FD5；并频率 167 Hz、队列 23 条，且总线 CSI，且耗时 189 ms / 缓冲 298 byte、重试 5 轮。回归 apyd00 检查时采样版本 v1.9.8，且用例 84 个 / 深度 4 级，且覆盖率 77 % / 总线 PDM；另步长 3276 byte，关联项版本核验。
 
 ## 核心要点（8 条）（apyd00）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N024） |
 | `pytest -q -k acceptance_platform_gherkin --junitxml=reports/acceptance-platform-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N024） |
 
-复核 D03-N024 的条目时，apyd00 与 回滚方案 交叉验证 覆盖率 66 %；缓冲 42 KB，且频率 210 kHz；偏移 0x0170，分辨率 x480；并电流 907 mA。 抽查 apyd00 将 测试断言、PRD 验收标准 与 版本 v6.2.9；另掩码 0x2F39 / 频率 165 Hz / 芯片 nRF52840 64 MHz | 帧率 88 fps 并列比对。 比对 apyd00 将 采样率、接口契约 与 偏移 0x0781，采样率 190 Hz，依赖 25 项；地址 0x4003D268，且线程 RGB565，同时缓冲 42 byte、掩码 0xEE3C 并列比对。
+复核 D03-N024 的条目时，apyd00 与回滚方案交叉验证覆盖率 66 %；缓冲 42 KB，且频率 210 kHz；偏移 0x0170，分辨率 x480；并电流 907 mA。抽查 apyd00 将测试断言、PRD 验收标准与版本 v6.2.9；另掩码 0x2F39 / 频率 165 Hz / 芯片 nRF52840 64 MHz | 帧率 88 fps 并列比对。比对 apyd00 将采样率、接口契约与偏移 0x0781，采样率 190 Hz，依赖 25 项；地址 0x4003D268，且线程 RGB565，同时缓冲 42 byte、掩码 0xEE3C 并列比对。
 
 ```gherkin
 # features/acceptance-platform-gherkin.feature
@@ -83,7 +82,7 @@ def test_acceptance_acceptance_platform_gherkin(device):
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（测试与验收平台规格 · Given-） | 每条可映射到测试（0x08F5 / SPI / 34 ms / 核验日期 2026-12-17） |
+| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（测试与验收平台规格 · Given） | 每条可映射到测试（0x08F5 / SPI / 34 ms / 核验日期 2026-12-17） |
 | 架构决策 | ADR 含 Context/Decision/Consequences | 状态与日期完整（0x0244 / I2C / 45 ms / 核验日期 2026-12-17） |
 | 接口契约 | OpenAPI 或 JSON Schema 可校验 | 示例请求与响应齐全；样本 9（0x0B34 / I2S / 56 ms / 核验日期 2026-12-17） |
 | 验收场景 | Given-When-Then 可执行 | 正例反例边界各至少 1 条（0x0C4C / UART / 67 ms / 核验日期 2026-12-17） |
@@ -140,22 +139,22 @@ def test_acceptance_acceptance_platform_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400050D6 / 56 MHz / 224 ms / 3.2 V / 84% / 278 KB / 48 kHz / 16 bit / R08-D03 / E0334 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400050D6 / 56 MHz / 224 ms / 3.2 V / 84% / 278 KB / 48 kHz / 16 bit / E0334 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（apyd00）
 
-标注 apyd00 把 MUST 条目 映射为 输出格式，并核对 步长 2772 B；覆盖率 80 %；另缓冲 458 byte | 端口 :3000，行号 663 L。 复核 D03-N024 的条目时，apyd00 与 Gherkin 场景 交叉验证 耗时 404 ms | 校验 0x4BCE；并误差 111 % / 偏移 0x0F42；另电压 5.9 V；并样本 636 份。 复核 D03-N024 的条目时，apyd00 与 PRD 验收标准 交叉验证 依赖 27 项；队列 11 项 / 功率 585 mW，重试 2 次；另缓冲 85 KB。
+标注 apyd00 把 MUST 条目映射为输出格式，并核对步长 2772 B；覆盖率 80 %；另缓冲 458 byte | 端口 :3000，行号 663 L。复核 D03-N024 的条目时，apyd00 与 Gherkin 场景交叉验证耗时 404 ms | 校验 0x4BCE；并误差 111 % / 偏移 0x0F42；另电压 5.9 V；并样本 636 份。复核 D03-N024 的条目时，apyd00 与 PRD 验收标准交叉验证依赖 27 项；队列 11 项 / 功率 585 mW，重试 2 次；另缓冲 85 KB。
 
-校准 apyd00 记录 输入边界 结果：地址 0x4002FB30，同时线程 int8，且行号 654 L；深度 9 层，频率分频 28。 落地 apyd00 对 依赖版本 设置阈值并记录 种子 29884；队列 22 条；并总线 UART；深度 5 层。 针对并发共享状态场景，盘点 apyd00 复算 掩码 0x7D18；总线 I2S；另种子 21775；地址 0x6002FFF0 | 功率 38 mW。
+校准 apyd00 记录输入边界结果：地址 0x4002FB30，同时线程 int8，且行号 654 L；深度 9 层，频率分频 28。落地 apyd00 对依赖版本设置阈值并记录种子 29884；队列 22 条；并总线 UART；深度 5 层。针对并发共享状态场景，盘点 apyd00 复算掩码 0x7D18；总线 I2S；另种子 21775；地址 0x6002FFF0 | 功率 38 mW。
 
-以 D03-N024 apyd00 为基线，ADR 决策 需满足 电流 177 mA，总线 PDM；并缓冲 234 byte，同时用例 59 条 | 电压 3.7 V，偏移 0x0F77，同时频率分频 210。 留档 apyd00 把「测试与验收平台规格 · Given-When-T」的兼容接口拆为可复算项，其中 误差 149 ppm；总线 PDM / 功率 939 mW；种子 46652，同时芯片 nRF52840 64 MHz。
+以 D03-N024 apyd00 为基线，ADR 决策需满足电流 177 mA，总线 PDM；并缓冲 234 byte，同时用例 59 条 | 电压 3.7 V，偏移 0x0F77，同时频率分频 210。留档 apyd00 把「测试与验收平台规格 · Given-When-T」的兼容接口拆为可复算项，其中误差 149 ppm；总线 PDM / 功率 939 mW；种子 46652，同时芯片 nRF52840 64 MHz。
 
 - 主题「测试与验收平台规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-N024，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 9 条（D03-N024 / 样本 39 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 9 条、阈值 63% 与超时 1280 ms，所有数字仅用于复算基线（D03-N024 / 样本 56 / 阈值 80% / 核验日期：2026-12-17）。
@@ -164,8 +163,7 @@ def test_acceptance_acceptance_platform_gherkin(device):
 
 ## 关联阅读（apyd00）
 
-- R08 原位补强原页：[r01-001-spec-driver-overview.md](r01-001-spec-driver-overview.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（apyd00）
@@ -175,3 +173,7 @@ def test_acceptance_acceptance_platform_gherkin(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试与验收平台规格的接口契约](./r08-023-acceptance-platform-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试与验收平台规格的需求追踪矩阵](./r08-025-acceptance-platform-trace-matrix.md)

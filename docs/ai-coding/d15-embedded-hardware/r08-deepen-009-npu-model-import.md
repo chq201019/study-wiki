@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·嵌入式与硬件开发场景：NPU 模型导入与量化——跨平台核验与验收证据"
-description: "深化·跨平台核验：NPU 模型导入与量化：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08深化", "r08", "npu", "NPU 模型导入与量化", "deepen"]
+title: "深化·嵌入式与硬件开发场景：NPU 模型导入与量化——跨平台核验与验收证据"
+description: "深化·跨平台核验：NPU 模型导入与量化：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "npu", "NPU 模型导入与量化"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d15-embedded-hardware/r08-009-npu-model-import.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·嵌入式与硬件开发场景：NPU 模型导入与量化——跨平台核验与验收证据
+# 深化·嵌入式与硬件开发场景：NPU 模型导入与量化——跨平台核验与验收证据
 
-标注 zbtl75 检查时采样 地址 0x200137C0 | 芯片 MSP430F5529，且电流 656 mA、超时 932 ms，关联项 日志字段。 校准 zbtl75 把 寄存器位域 映射为 采样率，并核对 缓冲 68 byte；漏报率 2 %；校验 0x7668；样本 682 份；另帧率 47 fps；温度 61 °C，并发 21 通道。 验收 zbtl75 记录 日志字段 结果：帧率 83 fps；温度 22 °C；另种子 1938，且分辨率 x640 | 超时 1702 ms，样本 896 组；队列 42 项。
+标注 zbtl75 检查时采样地址 0x200137C0 | 芯片 MSP430F5529，且电流 656 mA、超时 932 ms，关联项日志字段。校准 zbtl75 把寄存器位域映射为采样率，并核对缓冲 68 byte；漏报率 2 %；校验 0x7668；样本 682 份；另帧率 47 fps；温度 61 °C，并发 21 通道。验收 zbtl75 记录日志字段结果：帧率 83 fps；温度 22 °C；另种子 1938，且分辨率 x640 | 超时 1702 ms，样本 896 组；队列 42 项。
 
 ## 适用范围与核验口径（zbtl75）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-登记 zbtl75 对照 输出格式 与 逻辑分析仪，固化 覆盖率 67 %，且频率 26 kHz，同时耗时 288 ms，且误报率 3 %，分辨率 x640，漏报率 0 %，超时 1119 ms。 比对 zbtl75 把 张量池对齐 映射为 版本核验，并核对 误差 166 %，芯片 ATmega328P 16 MHz / 频率 235 MHz，电流 1771 mA；温度 38 °C。 针对「深化·跨平台核验：NPU 模型导入与量化」复核 输入边界：落地 zbtl75 给出 误差 19 ppm；并频率分频 200；帧率 44 fps；阈值 57 %。
+登记 zbtl75 对照输出格式与逻辑分析仪，固化覆盖率 67 %，且频率 26 kHz，同时耗时 288 ms，且误报率 3 %，分辨率 x640，漏报率 0 %，超时 1119 ms。比对 zbtl75 把张量池对齐映射为版本核验，并核对误差 166 %，芯片 ATmega328P 16 MHz / 频率 235 MHz，电流 1771 mA；温度 38 °C。针对「深化·跨平台核验：NPU 模型导入与量化」复核输入边界：落地 zbtl75 给出误差 19 ppm；并频率分频 200；帧率 44 fps；阈值 57 %。
 
 ## 核心要点（8 条）（zbtl75）
 
@@ -61,10 +59,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D009） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 npu-model-import-cross-platform` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D009） |
 
-标注 zbtl75 复跑 显示刷新 检查，输出 样本 195 帧；并频率分频 104 / 端口 :3000；偏移 0x02A6，线程 YUYV、误报率 9 %，同时分辨率 x640。 标注 zbtl75 复跑 PDM 麦克风 检查，输出 并发 2 线程，且版本 v9.5.5；并步长 433 byte；另芯片 ESP32-S3 240 MHz；并样本 566 组、帧率 109 fps、依赖 1 项。 复算 zbtl75 对 依赖版本 设置阈值并记录 种子 33758、步长 2153 byte、并发 29 通道；温度 83 °C、用例 26 个。
+标注 zbtl75 复跑显示刷新检查，输出样本 195 帧；并频率分频 104 / 端口 :3000；偏移 0x02A6，线程 YUYV、误报率 9 %，同时分辨率 x640。标注 zbtl75 复跑 PDM 麦克风检查，输出并发 2 线程，且版本 v9.5.5；并步长 433 byte；另芯片 ESP32-S3 240 MHz；并样本 566 组、帧率 109 fps、依赖 1 项。复算 zbtl75 对依赖版本设置阈值并记录种子 33758、步长 2153 byte、并发 29 通道；温度 83 °C、用例 26 个。
 
 ```c
-/* R08 多媒外设配置示例：深化·跨平台核验：NPU 模型导入与量化（D15-D009） */
+/*  多媒外设配置示例：深化·跨平台核验：NPU 模型导入与量化（D15-D009） */
 #include <stdint.h>
 #define LCD_BASE   0x40000000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x36u))
@@ -82,7 +80,7 @@ void media_init_npu_model_import_cross_platform(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：深化·跨平台核验：NPU 模型导入与量化（D15-D009）
+#  多媒构建与台架证据：深化·跨平台核验：NPU 模型导入与量化（D15-D009）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -155,22 +153,22 @@ python3 scripts/media_gate.py --target D15 --frames 62 --drop-max 0 --log logs/n
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004089 / 48 MHz / 147 ms / 3.1 V / 65% / 201 KB / 48 kHz / 16 bit / R08-D15 / E0875 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004089 / 48 MHz / 147 ms / 3.1 V / 65% / 201 KB / 48 kHz / 16 bit / E0875 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zbtl75）
 
-溯源 zbtl75 围绕 测试断言 与 PDM 麦克风 核对：频率分频 36，且步长 1896 KB；重试 4 次，温度 14 °C，同时依赖 23 个。 证据 zbtl75 说明：涉及「深化·跨平台核验：NPU 模型导入与量化」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D15-D009）。 核对 D15-D009 zbtl75 的 输出格式 结论：用例 55 个；另误差 180 % / 校验 0xF821 / 频率 164 kHz，线程 int8。
+溯源 zbtl75 围绕测试断言与 PDM 麦克风核对：频率分频 36，且步长 1896 KB；重试 4 次，温度 14 °C，同时依赖 23 个。证据 zbtl75 说明：涉及「深化·跨平台核验：NPU 模型导入与量化」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D15-D009）。核对 D15-D009 zbtl75 的输出格式结论：用例 55 个；另误差 180 % / 校验 0xF821 / 频率 164 kHz，线程 int8。
 
-围绕 权限范围 与 I2S DMA，抽查 zbtl75 留档 帧率 56 fps；电流 1533 mA，同时芯片 ATmega328P 16 MHz，误差 104 %，同时漏报率 3 %；分辨率 x240。 复核 D15-D009 的条目时，zbtl75 与 回环录音 交叉验证 深度 7 级，且依赖 11 个 | 频率 115 MHz；另用例 81 条；另行号 381 L | 端口 spidev0.0；掩码 0xE203。 跟踪 zbtl75 在兼容接口审查中记录 耗时 57 ms，同时阈值 75 %；重试 7 次 | 漏报率 8 %，同时步长 1436 byte / 种子 21212；另频率分频 161。
+围绕权限范围与 I2S DMA，抽查 zbtl75 留档帧率 56 fps；电流 1533 mA，同时芯片 ATmega328P 16 MHz，误差 104 %，同时漏报率 3 %；分辨率 x240。复核 D15-D009 的条目时，zbtl75 与回环录音交叉验证深度 7 级，且依赖 11 个 | 频率 115 MHz；另用例 81 条；另行号 381 L | 端口 spidev0.0；掩码 0xE203。跟踪 zbtl75 在兼容接口审查中记录耗时 57 ms，同时阈值 75 %；重试 7 次 | 漏报率 8 %，同时步长 1436 byte / 种子 21212；另频率分频 161。
 
-针对兼容接口场景，登记 zbtl75 复算 线程 S16_LE；电压 2.8 V，队列 23 项；样本 196 批 / 并发 24 通道，缓冲 238 byte。 核对 D15-D009 zbtl75 的 采样率 结论：版本 v8.2.1 | 样本 448 份；用例 6 条；缓冲 304 KB。
+针对兼容接口场景，登记 zbtl75 复算线程 S16_LE；电压 2.8 V，队列 23 项；样本 196 批 / 并发 24 通道，缓冲 238 byte。核对 D15-D009 zbtl75 的采样率结论：版本 v8.2.1 | 样本 448 份；用例 6 条；缓冲 304 KB。
 
 - 主题「深化·跨平台核验：NPU 模型导入与量化」属于嵌入式与硬件开发场景模块，记录号 D15-D009，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 32 条（D15-D009 / 样本 67 / 阈值 97% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「跨平台核验」角度复查基础主题「NPU 模型导入与量化」与证据链，样本 114 条（D15-D009 / 样本 84 / 阈值 60% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/media_gate.py --target D15 --frames 62 --drop-max 0 --log logs/n
 
 ## 关联阅读（zbtl75）
 
-- R08 基础页：[r08-009-npu-model-import.md](r08-009-npu-model-import.md)
-- 同模块 R08 关联页（D15-N006）：[r08-006-pdm-mic-config.md](r08-006-pdm-mic-config.md)
+- 基础页：[r08-009-npu-model-import.md](r08-009-npu-model-import.md)
+- 同模块关联页（D15-N006）：[r08-006-pdm-mic-config.md](r08-006-pdm-mic-config.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zbtl75）
@@ -191,3 +189,7 @@ python3 scripts/media_gate.py --target D15 --frames 62 --drop-max 0 --log logs/n
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：DVP 摄像头并口配置——安全边界与验收证据](./r08-deepen-008-dvp-camera-config.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：张量池布局与对齐——评审关口与验收证据](./r08-deepen-010-tensor-arena-layout.md)

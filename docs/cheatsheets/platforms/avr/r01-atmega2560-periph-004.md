@@ -1,15 +1,13 @@
 ---
-title: "ATmega2560 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega2560 (Arduino Mega 2560 R3) · R01-004）"
-description: "ATmega2560 外设/寄存器速查表：引脚变化中断/引脚复用；适用 ATmega2560 (Arduino Mega 2560 R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega2560 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega2560 (Arduino Mega 2560 R3)）"
+description: "ATmega2560 外设/寄存器速查表：引脚变化中断/引脚复用；适用 ATmega2560 (Arduino Mega 2560 R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / ATmega2560 (Arduino Mega 2560 R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega2560 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATmega2560 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega2560 (Arduino Mega 2560 R3) · R01-004）
+# ATmega2560 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega2560 (Arduino Mega 2560 R3)）
 
-> **适用型号/版本**：ATmega2560（代表型号：ATmega2560 (Arduino Mega 2560 R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega2560（代表型号：ATmega2560 (Arduino Mega 2560 R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 5. **Fuse / Lock** 寄存器组：LOW / HIGH / EXTENDED fuse；Lock bits；使用要点：CKDIV8、CKOUT、SUT、CKSEL、BOOTRST、BOOTSZ、EESAVE、WDTON、RSTDISBL、DWEN、SPIEN；限制条件：误烧 RSTDISBL/DWEN 会导致 ISP 失效需高压编程；先读备份并核对熔丝计算器；初始化前先确认外设时钟/引脚复用与复位值。
 6. **USART0（/USART1 等）** — 配置入口 UCSR0A / UCSR0B / UCSR0C / UBRR0H/L / UDR0；异步/同步串口；波特率 = F_CPU/(16*(UBRR+1))（U2X 可 /8）；中断/DMA 无；边界条件：波特率误差需 <2–3%；高波特率选 11.0592MHz 或启用 U2X；接收中断需读 UDR 清 RXC；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **跨平台 Flash/NVS**：关键寄存器/接口 ESP32 NVS/partition；STM32 Flash/EEPROM 模拟；RP2040 QSPI Flash；nRF NVS/settings；AVR EEPROM；FRAM；配置与用法：Flash 需擦除/写保护/掉电保护；EEPROM/FRAM 可字节写但寿命/容量不同；易错/边界：Flash 写期间可能阻塞取指（XIP）；掉电保护与版本化数据结构是量产必备。
-8. **睡眠模式** 寄存器组：SMCR（SE/SM2–0）；sleep_mode()/sleep_cpu()；使用要点：Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；限制条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；初始化前先确认外设时钟/引脚复用与复位值。
+8. **睡眠模式** 寄存器组：SMCR（SE/SM2–0）；sleep_mode/sleep_cpu；使用要点：Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；限制条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；初始化前先确认外设时钟/引脚复用与复位值。
 9. **SPI** — 配置入口 SPCR / SPSR / SPDR；主机/从机；CPOL/CPHA；时钟分频 /2–/128；传输完成标志 SPIF；边界条件：SS 引脚作从机片选或主机冲突需配置 DDR；高速长线信号完整性；SPDR 读写需按序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **看门狗**：关键寄存器/接口 WDTCSR（含 WDCE/WDE 写时序）；配置与用法：独立看门狗，超时复位；可配中断/系统复位模式；预分频 2k–1024k 周期；易错/边界：修改预分频需在 4 周期内同时置 WDCE/WDE；深睡/烧录可能复位。
 11. **跨平台低功耗** 寄存器组：ESP32 RTC/deep-sleep；STM32 Sleep/Stop/Standby；RP2040 dormant；nRF System OFF；AVR power-down；MSP430 LPM；Linux suspend；使用要点：低功耗模式可关闭的时钟/内存域不同；唤醒源与恢复时间不同；限制条件：外设漏电（上拉/未用引脚/稳压器）常比 MCU 本身耗电大；必须实测 µA 级电流；初始化前先确认外设时钟/引脚复用与复位值。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega2560 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega2560 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -88,7 +86,7 @@ int main(void) {
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「引脚变化中断/引脚复用」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「引脚变化中断/引脚复用」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「引脚变化中断/引脚复用」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-atmega2560-periph-002](./r01-atmega2560-periph-002.md)
+
+---
+
+**上一篇**：[ATmega2560 外设/寄存器速查表：跨平台工具链构建（Arduino Mega 2560](./r01-atmega2560-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 外设/寄存器速查表：Timer0 / Timer1 / Timer2（AT](./r01-atmega2560-periph-005.md)

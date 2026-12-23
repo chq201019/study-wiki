@@ -1,52 +1,52 @@
 ---
 title: "C17 no_std 与嵌入式基础 · 章节索引"
-description: "C17 no_std 与嵌入式基础 章节索引：从 core 与 panic_handler、链接脚本与 cortex-m-rt，到 PAC/HAL 点灯、defmt 日志与 probe-rs 烧录"
-tags:
-  - "round/r01"
-  - "branch/b"
-  - "rust"
-  - "rust-tutorial"
-  - "c17-no-std-embedded"
-category: "Rust 教程"
-round: "R01"
-updated: "2026-12-16"
-edition: "2024"
-toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+description: "C17 no_std 与嵌入式基础章节索引：从 core 与 panic_handler、链接脚本与 cortex-m-rt，到 PAC/HAL 点灯、defmt 日志与 probe-rs 烧录"
+sidebar_label: "章节索引"
+sidebar_position: 1
 ---
 
 # C17 no_std 与嵌入式基础
 
-> 本章共 **25 节**。从 core 与 panic_handler、链接脚本与 cortex-m-rt，到 PAC/HAL 点灯、defmt 日志与 probe-rs 烧录。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
 
-返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
 
-## 本章节目
+## 实验（12 节）
 
-1. [C17 no_std 与嵌入式基础 实验 01：no_std 最小 crate](./r01-lab-01.md) — `r01-lab-01`
-2. [C17 no_std 与嵌入式基础 实验 02：panic_handler 实现](./r01-lab-02.md) — `r01-lab-02`
-3. [C17 no_std 与嵌入式基础 实验 03：memory.x 链接脚本](./r01-lab-03.md) — `r01-lab-03`
-4. [C17 no_std 与嵌入式基础 实验 04：cortex-m-rt 入口](./r01-lab-04.md) — `r01-lab-04`
-5. [C17 no_std 与嵌入式基础 实验 05：PAC GPIO 点灯](./r01-lab-05.md) — `r01-lab-05`
-6. [C17 no_std 与嵌入式基础 实验 06：时钟初始化](./r01-lab-06.md) — `r01-lab-06`
-7. [C17 no_std 与嵌入式基础 实验 07：defmt 日志输出](./r01-lab-07.md) — `r01-lab-07`
-8. [C17 no_std 与嵌入式基础 实验 08：probe-rs 烧录](./r01-lab-08.md) — `r01-lab-08`
-9. [C17 no_std 与嵌入式基础 实验 09：RTT 输出实验](./r01-lab-09.md) — `r01-lab-09`
-10. [C17 no_std 与嵌入式基础 实验 10：定时器中断](./r01-lab-10.md) — `r01-lab-10`
-11. [C17 no_std 与嵌入式基础 实验 11：heapless 静态容器](./r01-lab-11.md) — `r01-lab-11`
-12. [C17 no_std 与嵌入式基础 实验 12：栈使用测量](./r01-lab-12.md) — `r01-lab-12`
-13. [C17 no_std 与嵌入式基础 错误案例 01：E0152 duplicate lang item panic_impl](./r01-err-01.md) — `r01-err-01`
-14. [C17 no_std 与嵌入式基础 错误案例 02：E0463 cannot find crate core](./r01-err-02.md) — `r01-err-02`
-15. [C17 no_std 与嵌入式基础 错误案例 03：E0562 impl Trait 限制](./r01-err-03.md) — `r01-err-03`
-16. [C17 no_std 与嵌入式基础 错误案例 04：链接错误 memory region overflow](./r01-err-04.md) — `r01-err-04`
-17. [C17 no_std 与嵌入式基础 错误案例 05：HardFault 向量表错误](./r01-err-05.md) — `r01-err-05`
-18. [C17 no_std 与嵌入式基础 错误案例 06：probe-rs 找不到芯片](./r01-err-06.md) — `r01-err-06`
-19. [C17 no_std 与嵌入式基础 API 与工具链 01：cortex_m peripheral API](./r01-api-01.md) — `r01-api-01`
-20. [C17 no_std 与嵌入式基础 API 与工具链 02：defmt 格式串用法](./r01-api-02.md) — `r01-api-02`
-21. [C17 no_std 与嵌入式基础 API 与工具链 03：heapless Vec 与 String](./r01-api-03.md) — `r01-api-03`
-22. [C17 no_std 与嵌入式基础 API 与工具链 04：embedded-alloc 全局分配器](./r01-api-04.md) — `r01-api-04`
-23. [C17 no_std 与嵌入式基础 习题讲解 01：概念：core 与 std 差异](./r01-ex-01.md) — `r01-ex-01`
-24. [C17 no_std 与嵌入式基础 习题讲解 02：找错：缺少 panic_handler](./r01-ex-02.md) — `r01-ex-02`
-25. [C17 no_std 与嵌入式基础 习题讲解 03：编程题：蓝板定时闪灯](./r01-ex-03.md) — `r01-ex-03`
+1. [实验 01 · C17 no_std 与嵌入式基础 core/alloc 与 no_std 显示驱动裁剪实验](./r08-lab-01.md)
+2. [实验 02 · C17 no_std 与嵌入式基础 panic_handler 与 defmt 日志体积实验](./r08-lab-02.md)
+3. [实验 03 · C17 no_std 与嵌入式基础链接脚本 FLASH RAM 区域与帧缓冲布局实验](./r08-lab-03.md)
+4. [实验 04 · C17 no_std 与嵌入式基础 cortex-m-rt 启动与内存初始化实验](./r08-lab-04.md)
+5. [实验 05 · C17 no_std 与嵌入式基础 probe-rs 烧录与 RTT 日志实验](./r08-lab-05.md)
+6. [实验 06 · C17 no_std 与嵌入式基础 memory.x 对齐与只读数据放置实验](./r08-lab-06.md)
+7. [实验 07 · C17 no_std 与嵌入式基础 global_allocator 与静态帧缓冲实验](./r08-lab-07.md)
+8. [实验 08 · C17 no_std 与嵌入式基础中断向量表与显示刷新中断实验](./r08-lab-08.md)
+9. [实验 09 · C17 no_std 与嵌入式基础 critical-section 临界区保护共享缓冲实验](./r08-lab-09.md)
+10. [实验 10 · C17 no_std 与嵌入式基础编译期常量与寄存器布局检查实验](./r08-lab-10.md)
+11. [实验 11 · C17 no_std 与嵌入式基础缺少 panic_handler 链接错误排查实验](./r08-lab-11.md)
+12. [实验 12 · C17 no_std 与嵌入式基础固件镜像 section 大小统计实验](./r08-lab-12.md)
+
+## 错误案例（6 节）
+
+1. [错误案例 01 · cortex-m-rt 入口符号重复](./r08-err-01.md)
+2. [错误案例 02 · 链接区域流出 FLASH 溢出](./r08-err-02.md)
+3. [错误案例 03 · 目标缺少 core crate 构建失败](./r08-err-03.md)
+4. [错误案例 04 · global_allocator 缺失堆分配崩溃](./r08-err-04.md)
+5. [错误案例 05 · defmt 日志缓冲溢出丢帧](./r08-err-05.md)
+6. [错误案例 06 · probe-rs 芯片名不匹配连接失败](./r08-err-06.md)
+
+## API 与工具链（4 节）
+
+1. [API 与工具链 01 · C17 no_std 与嵌入式基础 core::panic PanicInfo 与 panic_handler 接口](./r08-api-01.md)
+2. [API 与工具链 02 · C17 no_std 与嵌入式基础 cortex-m-rt entry interrupt memory 接口](./r08-api-02.md)
+3. [API 与工具链 03 · C17 no_std 与嵌入式基础 probe-rs run attach info 命令接口](./r08-api-03.md)
+4. [API 与工具链 04 · C17 no_std 与嵌入式基础 defmt 日志宏与时间戳接口](./r08-api-04.md)
+
+## 习题讲解（3 节）
+
+1. [习题讲解 01 · no_std 与 core alloc std 边界](./r08-ex-01.md)
+2. [习题讲解 02 · panic_handler 重复定义与条件编译](./r08-ex-02.md)
+3. [习题讲解 03 · 静态帧缓冲与段布局校验](./r08-ex-03.md)
 
 ## 本章要点
 
@@ -66,324 +66,6 @@ toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
 - 把依赖 std 的类型误带入 no_std 编译，出现 can't find crate for std。
 - 中断处理函数未清除标志位导致反复进入中断，主循环看起来像卡死。
 
-[//]: # (R02_CHAPTER_START)
-## R02 新增节目（第 2 层 R02）
+---
 
-> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
-
-### R02 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r02-lab-01：no_std 最小固件与 panic_handler](./r02-lab-01.md) — `r02-lab-01`
-2. [C17 no_std 与嵌入式基础 r02-lab-02：memory.x 链接脚本布局实验](./r02-lab-02.md) — `r02-lab-02`
-3. [C17 no_std 与嵌入式基础 r02-lab-03：cortex-m-rt 入口与向量表观察](./r02-lab-03.md) — `r02-lab-03`
-4. [C17 no_std 与嵌入式基础 r02-lab-04：PAC 寄存器级点灯](./r02-lab-04.md) — `r02-lab-04`
-5. [C17 no_std 与嵌入式基础 r02-lab-05：HAL 点灯与引脚类型对比](./r02-lab-05.md) — `r02-lab-05`
-6. [C17 no_std 与嵌入式基础 r02-lab-06：defmt 日志与 RTT 输出](./r02-lab-06.md) — `r02-lab-06`
-7. [C17 no_std 与嵌入式基础 r02-lab-07：probe-rs 烧录与调试命令](./r02-lab-07.md) — `r02-lab-07`
-8. [C17 no_std 与嵌入式基础 r02-lab-08：主机测试与目标测试拆分](./r02-lab-08.md) — `r02-lab-08`
-9. [C17 no_std 与嵌入式基础 r02-lab-09：静态内存占用与堆栈估算](./r02-lab-09.md) — `r02-lab-09`
-10. [C17 no_std 与嵌入式基础 r02-lab-10：中断向量与优先级配置实验](./r02-lab-10.md) — `r02-lab-10`
-11. [C17 no_std 与嵌入式基础 r02-lab-11：定时器滴答中断实验准备](./r02-lab-11.md) — `r02-lab-11`
-12. [C17 no_std 与嵌入式基础 r02-lab-12：无分配器下 heapless 容器使用](./r02-lab-12.md) — `r02-lab-12`
-13. [C17 no_std 与嵌入式基础 r02-err-01：链接错误 memory.x 区域溢出](./r02-err-01.md) — `r02-err-01`
-14. [C17 no_std 与嵌入式基础 r02-err-02：缺少 panic_handler 链接失败](./r02-err-02.md) — `r02-err-02`
-15. [C17 no_std 与嵌入式基础 r02-err-03：E0463 目标三元组标准库未安装](./r02-err-03.md) — `r02-err-03`
-16. [C17 no_std 与嵌入式基础 r02-err-04：E0433 no_std 中误用 std 导入](./r02-err-04.md) — `r02-err-04`
-17. [C17 no_std 与嵌入式基础 r02-err-05：HardFault 因向量表偏移配置错误](./r02-err-05.md) — `r02-err-05`
-18. [C17 no_std 与嵌入式基础 r02-err-06：E0277 缺少 embedded-hal trait 实现](./r02-err-06.md) — `r02-err-06`
-19. [C17 no_std 与嵌入式基础 r02-api-01：cortex-m-rt #[entry] 与 #[interrupt]](./r02-api-01.md) — `r02-api-01`
-20. [C17 no_std 与嵌入式基础 r02-api-02：probe-rs run 与 cargo embed 命令](./r02-api-02.md) — `r02-api-02`
-21. [C17 no_std 与嵌入式基础 r02-api-03：defmt info 与 panic 宏用法](./r02-api-03.md) — `r02-api-03`
-22. [C17 no_std 与嵌入式基础 r02-api-04：cargo size 与 llvm-size 体积分析](./r02-api-04.md) — `r02-api-04`
-23. [C17 no_std 与嵌入式基础 r02-ex-01：概念题：core 与 std 的能力差异](./r02-ex-01.md) — `r02-ex-01`
-24. [C17 no_std 与嵌入式基础 r02-ex-02：找错题：中断中阻塞延时](./r02-ex-02.md) — `r02-ex-02`
-25. [C17 no_std 与嵌入式基础 r02-ex-03：编程题：no_std 按键计数固件框架](./r02-ex-03.md) — `r02-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 本轮新建 `r02-*` 页面 |
-| 合计 | 50 | 不含本索引页与目录页 |
-
-[//]: # (R02_CHAPTER_END)
-
-[//]: # (R03_CHAPTER_START)
-## R03 新增节目（第 2 层 R03）
-
-> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
-
-### R03 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r03-lab-01：no_std 总线驱动 crate 骨架搭建](./r03-lab-01.md) — `r03-lab-01`
-2. [C17 no_std 与嵌入式基础 r03-lab-02：core 固定缓冲 UART 接收实现](./r03-lab-02.md) — `r03-lab-02`
-3. [C17 no_std 与嵌入式基础 r03-lab-03：panic_handler 与错误上报策略](./r03-lab-03.md) — `r03-lab-03`
-4. [C17 no_std 与嵌入式基础 r03-lab-04：memory.x 链接脚本与总线缓冲布局](./r03-lab-04.md) — `r03-lab-04`
-5. [C17 no_std 与嵌入式基础 r03-lab-05：cortex-m-rt 向量表与入口检查](./r03-lab-05.md) — `r03-lab-05`
-6. [C17 no_std 与嵌入式基础 r03-lab-06：PAC 级 I2C 寄存器初始化流程](./r03-lab-06.md) — `r03-lab-06`
-7. [C17 no_std 与嵌入式基础 r03-lab-07：HAL 级 SPI 初始化与片选](./r03-lab-07.md) — `r03-lab-07`
-8. [C17 no_std 与嵌入式基础 r03-lab-08：defmt 日志输出与 RTT 缓冲配置](./r03-lab-08.md) — `r03-lab-08`
-9. [C17 no_std 与嵌入式基础 r03-lab-09：probe-rs 下载与日志查看流程](./r03-lab-09.md) — `r03-lab-09`
-10. [C17 no_std 与嵌入式基础 r03-lab-10：静态堆栈占用与总线缓冲估算](./r03-lab-10.md) — `r03-lab-10`
-11. [C17 no_std 与嵌入式基础 r03-lab-11：中断优先级分组与外设中断使能](./r03-lab-11.md) — `r03-lab-11`
-12. [C17 no_std 与嵌入式基础 r03-lab-12：heapless 队列承载 bus 事件](./r03-lab-12.md) — `r03-lab-12`
-13. [C17 no_std 与嵌入式基础 r03-err-01：链接脚本 FLASH 段溢出导致链接失败](./r03-err-01.md) — `r03-err-01`
-14. [C17 no_std 与嵌入式基础 r03-err-02：缺少 panic_handler 符号链接失败](./r03-err-02.md) — `r03-err-02`
-15. [C17 no_std 与嵌入式基础 r03-err-03：E0463 thumbv7m 目标 core 未安装](./r03-err-03.md) — `r03-err-03`
-16. [C17 no_std 与嵌入式基础 r03-err-04：E0433 no_std 下误用 std 导入](./r03-err-04.md) — `r03-err-04`
-17. [C17 no_std 与嵌入式基础 r03-err-05：HardFault 因向量表偏移未对齐](./r03-err-05.md) — `r03-err-05`
-18. [C17 no_std 与嵌入式基础 r03-err-06：E0277 驱动类型缺少 embedded-hal 实现](./r03-err-06.md) — `r03-err-06`
-19. [C17 no_std 与嵌入式基础 r03-api-01：cortex-m-rt entry 与 interrupt 属性](./r03-api-01.md) — `r03-api-01`
-20. [C17 no_std 与嵌入式基础 r03-api-02：probe-rs run attach 与 info 子命令](./r03-api-02.md) — `r03-api-02`
-21. [C17 no_std 与嵌入式基础 r03-api-03：defmt info warn error 宏格式](./r03-api-03.md) — `r03-api-03`
-22. [C17 no_std 与嵌入式基础 r03-api-04：cargo size nm objdump 固件段体积命令](./r03-api-04.md) — `r03-api-04`
-23. [C17 no_std 与嵌入式基础 r03-ex-01：概念题：core 与 std 的能力边界](./r03-ex-01.md) — `r03-ex-01`
-24. [C17 no_std 与嵌入式基础 r03-ex-02：找错题：中断处理函数中忙等延时](./r03-ex-02.md) — `r03-ex-02`
-25. [C17 no_std 与嵌入式基础 r03-ex-03：编程题：no_std I2C 扫描固件框架](./r03-ex-03.md) — `r03-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 本轮新建 `r03-*` 页面 |
-| 合计 | 75 | 不含本索引页与目录页 |
-
-[//]: # (R03_CHAPTER_END)
-
-[//]: # (R04_CHAPTER_START)
-## R04 新增节目（第 2 层 R04）
-
-> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **25** 节（模拟/电源/电机/电池与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 = 累计 **100** 节正文（本索引页不计入）。
-
-### R04 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r04-lab-01：no_std nostd_main 最小固件骨架](./r04-lab-01.md) — `r04-lab-01`
-2. [C17 no_std 与嵌入式基础 r04-lab-02：panic_handler 与 panic_halt 选择](./r04-lab-02.md) — `r04-lab-02`
-3. [C17 no_std 与嵌入式基础 r04-lab-03：memory.x 链接脚本 FLASH RAM 布局](./r04-lab-03.md) — `r04-lab-03`
-4. [C17 no_std 与嵌入式基础 r04-lab-04：cortex_m_rt 入口与向量表](./r04-lab-04.md) — `r04-lab-04`
-5. [C17 no_std 与嵌入式基础 r04-lab-05：defmt 日志宏与 defmt_rtt 输出](./r04-lab-05.md) — `r04-lab-05`
-6. [C17 no_std 与嵌入式基础 r04-lab-06：probe-rs 烧录与 attach 调试](./r04-lab-06.md) — `r04-lab-06`
-7. [C17 no_std 与嵌入式基础 r04-lab-07：静态分配 heapless Vec 队列](./r04-lab-07.md) — `r04-lab-07`
-8. [C17 no_std 与嵌入式基础 r04-lab-08：临界区 critical_section 保护](./r04-lab-08.md) — `r04-lab-08`
-9. [C17 no_std 与嵌入式基础 r04-lab-09：时钟树初始化与延时循环](./r04-lab-09.md) — `r04-lab-09`
-10. [C17 no_std 与嵌入式基础 r04-lab-10：ADC 单次采样轮询驱动](./r04-lab-10.md) — `r04-lab-10`
-11. [C17 no_std 与嵌入式基础 r04-lab-11：PWM 定时器分频与占空比](./r04-lab-11.md) — `r04-lab-11`
-12. [C17 no_std 与嵌入式基础 r04-lab-12：低功耗睡眠与唤醒源配置](./r04-lab-12.md) — `r04-lab-12`
-13. [C17 no_std 与嵌入式基础 r04-err-01：E0463 目标缺少 core crate](./r04-err-01.md) — `r04-err-01`
-14. [C17 no_std 与嵌入式基础 r04-err-02：链接错误 FLASH 区域溢出](./r04-err-02.md) — `r04-err-02`
-15. [C17 no_std 与嵌入式基础 r04-err-03：链接错误 RAM 区域溢出](./r04-err-03.md) — `r04-err-03`
-16. [C17 no_std 与嵌入式基础 r04-err-04：链接错误缺少 panic_handler](./r04-err-04.md) — `r04-err-04`
-17. [C17 no_std 与嵌入式基础 r04-err-05：HardFault 向量表地址未对齐](./r04-err-05.md) — `r04-err-05`
-18. [C17 no_std 与嵌入式基础 r04-err-06：Exec format error 产物架构不符](./r04-err-06.md) — `r04-err-06`
-19. [C17 no_std 与嵌入式基础 r04-api-01：cortex_m peripheral take 与 NVIC 接口](./r04-api-01.md) — `r04-api-01`
-20. [C17 no_std 与嵌入式基础 r04-api-02：defmt info warn error 日志宏](./r04-api-02.md) — `r04-api-02`
-21. [C17 no_std 与嵌入式基础 r04-api-03：probe-rs run attach info 命令](./r04-api-03.md) — `r04-api-03`
-22. [C17 no_std 与嵌入式基础 r04-api-04：embedded_hal digital InputPin OutputPin](./r04-api-04.md) — `r04-api-04`
-23. [C17 no_std 与嵌入式基础 r04-ex-01：概念题：no_std 与 std 的能力差异](./r04-ex-01.md) — `r04-ex-01`
-24. [C17 no_std 与嵌入式基础 r04-ex-02：找错题：memory.x 区域大小配置错误](./r04-ex-02.md) — `r04-ex-02`
-25. [C17 no_std 与嵌入式基础 r04-ex-03：编程题：最小 LED 闪烁 PWM 固件框架](./r04-ex-03.md) — `r04-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 25 | 本轮新建 `r04-*` 页面 |
-| 合计 | 100 | 不含本索引页与目录页 |
-
-[//]: # (R04_CHAPTER_END)
-
-[//]: # (R05_CHAPTER_START)
-## R05 新增节目（第 2 层 R05）
-
-> 保留 R01/R02/R03/R04 原有内容与链接；本目录 R05 新建 **25** 节（智能指针/错误处理与无线网络协议工程新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 = 累计 **125** 节正文（本索引页不计入）。
-
-### R05 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r05-lab-01：no_std core 基础计数器实验](./r05-lab-01.md) — `r05-lab-01`
-2. [C17 no_std 与嵌入式基础 r05-lab-02：alloc 全局分配器 Box 使用模型实验](./r05-lab-02.md) — `r05-lab-02`
-3. [C17 no_std 与嵌入式基础 r05-lab-03：panic_handler 最小实现实验](./r05-lab-03.md) — `r05-lab-03`
-4. [C17 no_std 与嵌入式基础 r05-lab-04：memory.x FLASH RAM 区域配置实验](./r05-lab-04.md) — `r05-lab-04`
-5. [C17 no_std 与嵌入式基础 r05-lab-05：cortex-m-rt 复位入口模型实验](./r05-lab-05.md) — `r05-lab-05`
-6. [C17 no_std 与嵌入式基础 r05-lab-06：critical-section 临界区互斥实验](./r05-lab-06.md) — `r05-lab-06`
-7. [C17 no_std 与嵌入式基础 r05-lab-07：Peripherals take 单例所有权实验](./r05-lab-07.md) — `r05-lab-07`
-8. [C17 no_std 与嵌入式基础 r05-lab-08：heapless Vec 固定容量队列实验](./r05-lab-08.md) — `r05-lab-08`
-9. [C17 no_std 与嵌入式基础 r05-lab-09：defmt 日志字段与格式实验](./r05-lab-09.md) — `r05-lab-09`
-10. [C17 no_std 与嵌入式基础 r05-lab-10：probe-rs 烧录与 RTT 读取流程实验](./r05-lab-10.md) — `r05-lab-10`
-11. [C17 no_std 与嵌入式基础 r05-lab-11：目标三元组交叉编译检查实验](./r05-lab-11.md) — `r05-lab-11`
-12. [C17 no_std 与嵌入式基础 r05-lab-12：静态分配到动态分配的边界评估实验](./r05-lab-12.md) — `r05-lab-12`
-13. [C17 no_std 与嵌入式基础 r05-err-01：E0463 缺少 core 目标库修复](./r05-err-01.md) — `r05-err-01`
-14. [C17 no_std 与嵌入式基础 r05-err-02：链接错误 FLASH 区域溢出定位修复](./r05-err-02.md) — `r05-err-02`
-15. [C17 no_std 与嵌入式基础 r05-err-03：链接错误 RAM 区域溢出定位修复](./r05-err-03.md) — `r05-err-03`
-16. [C17 no_std 与嵌入式基础 r05-err-04：重复 panic_handler 链接冲突修复](./r05-err-04.md) — `r05-err-04`
-17. [C17 no_std 与嵌入式基础 r05-err-05：缺少 rust_begin_unwind 符号修复](./r05-err-05.md) — `r05-err-05`
-18. [C17 no_std 与嵌入式基础 r05-err-06：Exec format error 架构三元组不匹配修复](./r05-err-06.md) — `r05-err-06`
-19. [C17 no_std 与嵌入式基础 r05-api-01：core ptr Option 与 no_std 基础接口](./r05-api-01.md) — `r05-api-01`
-20. [C17 no_std 与嵌入式基础 r05-api-02：alloc::boxed::Box 与 GlobalAlloc 接口](./r05-api-02.md) — `r05-api-02`
-21. [C17 no_std 与嵌入式基础 r05-api-03：cortex-m Peripherals 与 critical_section 接口](./r05-api-03.md) — `r05-api-03`
-22. [C17 no_std 与嵌入式基础 r05-api-04：probe-rs info run attach 命令接口](./r05-api-04.md) — `r05-api-04`
-23. [C17 no_std 与嵌入式基础 r05-ex-01：概念题：no_std 与 alloc 能力边界](./r05-ex-01.md) — `r05-ex-01`
-24. [C17 no_std 与嵌入式基础 r05-ex-02：找错题：链接脚本区域尺寸与芯片不符](./r05-ex-02.md) — `r05-ex-02`
-25. [C17 no_std 与嵌入式基础 r05-ex-03：编程题：无堆固件环形日志缓冲](./r05-ex-03.md) — `r05-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 25 | 保留 `r04-*` 页面与计数 |
-| R05 | 25 | 本轮新建 `r05-*` 页面 |
-| 合计 | 125 | 不含本索引页与目录页 |
-
-[//]: # (R05_CHAPTER_END)
-
-[//]: # (R06_CHAPTER_START)
-## R06 新增节目（第 2 层 R06）
-
-> 保留 R01–R05 原有内容与链接；本目录 R06 新建 **25** 节（RTOS/并发/调度与工程化新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 = 累计 **150** 节正文（本索引页不计入）。
-
-### R06 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r06-lab-01：cortex-m-rt entry 与中断向量模型实验](./r06-lab-01.md) — `r06-lab-01`
-2. [C17 no_std 与嵌入式基础 r06-lab-02：NVIC 优先级位数与分组模型实验](./r06-lab-02.md) — `r06-lab-02`
-3. [C17 no_std 与嵌入式基础 r06-lab-03：SysTick 节拍与 wrap 计算实验](./r06-lab-03.md) — `r06-lab-03`
-4. [C17 no_std 与嵌入式基础 r06-lab-04：critical_section 临界区嵌套计数实验](./r06-lab-04.md) — `r06-lab-04`
-5. [C17 no_std 与嵌入式基础 r06-lab-05：heapless 固定容量环形队列实验](./r06-lab-05.md) — `r06-lab-05`
-6. [C17 no_std 与嵌入式基础 r06-lab-06：defmt 日志字段与级别过滤实验](./r06-lab-06.md) — `r06-lab-06`
-7. [C17 no_std 与嵌入式基础 r06-lab-07：probe-rs attach 与 RTT 读取流程实验](./r06-lab-07.md) — `r06-lab-07`
-8. [C17 no_std 与嵌入式基础 r06-lab-08：memory.x 区段与栈顶地址核对实验](./r06-lab-08.md) — `r06-lab-08`
-9. [C17 no_std 与嵌入式基础 r06-lab-09：thumbv7em hard-float ABI 检查实验](./r06-lab-09.md) — `r06-lab-09`
-10. [C17 no_std 与嵌入式基础 r06-lab-10：静态内存预算与堆边界实验](./r06-lab-10.md) — `r06-lab-10`
-11. [C17 no_std 与嵌入式基础 r06-lab-11：外设寄存器 ownership take 实验](./r06-lab-11.md) — `r06-lab-11`
-12. [C17 no_std 与嵌入式基础 r06-lab-12：低功耗睡眠唤醒源清单实验](./r06-lab-12.md) — `r06-lab-12`
-13. [C17 no_std 与嵌入式基础 r06-err-01：E0463 thumbv7em rust-std 缺失修复](./r06-err-01.md) — `r06-err-01`
-14. [C17 no_std 与嵌入式基础 r06-err-02：错误案例：链接脚本 FLASH 溢出定位](./r06-err-02.md) — `r06-err-02`
-15. [C17 no_std 与嵌入式基础 r06-err-03：错误案例：memory.x 未找到路径修复](./r06-err-03.md) — `r06-err-03`
-16. [C17 no_std 与嵌入式基础 r06-err-04：调试案例：重复定义 panic_handler 链接失败](./r06-err-04.md) — `r06-err-04`
-17. [C17 no_std 与嵌入式基础 r06-err-05：调试案例：中断优先级数值配置错误](./r06-err-05.md) — `r06-err-05`
-18. [C17 no_std 与嵌入式基础 r06-err-06：调试案例：硬浮点与软浮点 ABI 混用](./r06-err-06.md) — `r06-err-06`
-19. [C17 no_std 与嵌入式基础 r06-api-01：cortex_m NVIC SysTick 寄存器接口](./r06-api-01.md) — `r06-api-01`
-20. [C17 no_std 与嵌入式基础 r06-api-02：critical_section with 与 bare_metal 模式接口](./r06-api-02.md) — `r06-api-02`
-21. [C17 no_std 与嵌入式基础 r06-api-03：heapless Vec Deque RingBuffer 接口](./r06-api-03.md) — `r06-api-03`
-22. [C17 no_std 与嵌入式基础 r06-api-04：probe-rs run attach 与 defmt RTT 接口](./r06-api-04.md) — `r06-api-04`
-23. [C17 no_std 与嵌入式基础 r06-ex-01：概念题：中断上下文与临界区边界](./r06-ex-01.md) — `r06-ex-01`
-24. [C17 no_std 与嵌入式基础 r06-ex-02：找错题：优先级数值越大越高误解](./r06-ex-02.md) — `r06-ex-02`
-25. [C17 no_std 与嵌入式基础 r06-ex-03：编程题：固定容量调度定时任务队列](./r06-ex-03.md) — `r06-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 25 | 保留 `r04-*` 页面与计数 |
-| R05 | 25 | 保留 `r05-*` 页面与计数 |
-| R06 | 25 | 本轮新建 `r06-*` 页面 |
-| 合计 | 150 | 不含本索引页与目录页 |
-
-[//]: # (R06_CHAPTER_END)
-
-[//]: # (R07_CHAPTER_START)
-## R07 新增节目（第 2 层 R07）
-
-> 保留 R01–R06 原有内容与链接；本目录 R07 新建 **25** 节（并发/异步/存储与 OTA 新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 25 节 = 累计 **175** 节正文（本索引页不计入）。
-
-### R07 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r07-lab-01：memory.x 分区布局与链接校验实验](./r07-lab-01.md) — `r07-lab-01`
-2. [C17 no_std 与嵌入式基础 r07-lab-02：panic_handler 与最小 no_std 入口实验](./r07-lab-02.md) — `r07-lab-02`
-3. [C17 no_std 与嵌入式基础 r07-lab-03：cortex-m-rt entry 与向量表观察实验](./r07-lab-03.md) — `r07-lab-03`
-4. [C17 no_std 与嵌入式基础 r07-lab-04：critical_section 临界区耗时观测实验](./r07-lab-04.md) — `r07-lab-04`
-5. [C17 no_std 与嵌入式基础 r07-lab-05：defmt 日志格式与二进制体积实验](./r07-lab-05.md) — `r07-lab-05`
-6. [C17 no_std 与嵌入式基础 r07-lab-06：probe-rs 烧录与 RTT 日志实验](./r07-lab-06.md) — `r07-lab-06`
-7. [C17 no_std 与嵌入式基础 r07-lab-07：静态 Flash 布局常量 bootloader 偏移实验](./r07-lab-07.md) — `r07-lab-07`
-8. [C17 no_std 与嵌入式基础 r07-lab-08：embedded-storage NorFlash mock 实验](./r07-lab-08.md) — `r07-lab-08`
-9. [C17 no_std 与嵌入式基础 r07-lab-09：heapless 固定容量日志缓冲实验](./r07-lab-09.md) — `r07-lab-09`
-10. [C17 no_std 与嵌入式基础 r07-lab-10：PanicInfo 消息提取与失败码实验](./r07-lab-10.md) — `r07-lab-10`
-11. [C17 no_std 与嵌入式基础 r07-lab-11：启动阶段 RAM 初始化与 .bss 清零说明实验](./r07-lab-11.md) — `r07-lab-11`
-12. [C17 no_std 与嵌入式基础 r07-lab-12：release profile panic abort 与 strip 实验](./r07-lab-12.md) — `r07-lab-12`
-13. [C17 no_std 与嵌入式基础 r07-err-01：调试案例：固件链接脚本 FLASH 区域溢出](./r07-err-01.md) — `r07-err-01`
-14. [C17 no_std 与嵌入式基础 r07-err-02：调试案例：固件缺少 panic_handler 链接失败](./r07-err-02.md) — `r07-err-02`
-15. [C17 no_std 与嵌入式基础 r07-err-03：错误案例：E0463 目标固件缺少 core crate](./r07-err-03.md) — `r07-err-03`
-16. [C17 no_std 与嵌入式基础 r07-err-04：错误案例：E0599 存储 HAL trait 方法未导入](./r07-err-04.md) — `r07-err-04`
-17. [C17 no_std 与嵌入式基础 r07-err-05：调试案例：启动入口符号重复定义冲突](./r07-err-05.md) — `r07-err-05`
-18. [C17 no_std 与嵌入式基础 r07-err-06：调试案例：probe-rs 芯片型号配置错误](./r07-err-06.md) — `r07-err-06`
-19. [C17 no_std 与嵌入式基础 r07-api-01：cortex-m-rt entry interrupt 属性接口](./r07-api-01.md) — `r07-api-01`
-20. [C17 no_std 与嵌入式基础 r07-api-02：critical-section with 与 cortex-m 实现接口](./r07-api-02.md) — `r07-api-02`
-21. [C17 no_std 与嵌入式基础 r07-api-03：probe-rs info run attach 命令接口](./r07-api-03.md) — `r07-api-03`
-22. [C17 no_std 与嵌入式基础 r07-api-04：embedded-storage NorFlash trait 接口](./r07-api-04.md) — `r07-api-04`
-23. [C17 no_std 与嵌入式基础 r07-ex-01：概念题：no_std 二进制启动到 main 的流程](./r07-ex-01.md) — `r07-ex-01`
-24. [C17 no_std 与嵌入式基础 r07-ex-02：找错题：memory.x 与链接脚本地址不一致](./r07-ex-02.md) — `r07-ex-02`
-25. [C17 no_std 与嵌入式基础 r07-ex-03：编程题：最小 no_std Flash 布局检查器](./r07-ex-03.md) — `r07-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 25 | 保留 `r04-*` 页面与计数 |
-| R05 | 25 | 保留 `r05-*` 页面与计数 |
-| R06 | 25 | 保留 `r06-*` 页面与计数 |
-| R07 | 25 | 本轮新建 `r07-*` 页面 |
-| 合计 | 175 | 不含本索引页与目录页 |
-
-[//]: # (R07_CHAPTER_END)
-
-[//]: # (R08_CHAPTER_START)
-## R08 新增节目（第 2 层 R08）
-
-> 保留 R01–R07 原有内容与链接；本目录 R08 新建 **25** 节（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 新角度 25 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 25 节 + R05 25 节 + R06 25 节 + R07 25 节 + R08 25 节 = 累计 **200** 节正文（本索引页不计入）。
-
-### R08 新增列表（25 节）
-
-1. [C17 no_std 与嵌入式基础 r08-lab-01：core/alloc 与 no_std 显示驱动裁剪实验](./r08-lab-01.md) — `r08-lab-01`
-2. [C17 no_std 与嵌入式基础 r08-lab-02：panic_handler 与 defmt 日志体积实验](./r08-lab-02.md) — `r08-lab-02`
-3. [C17 no_std 与嵌入式基础 r08-lab-03：链接脚本 FLASH RAM 区域与帧缓冲布局实验](./r08-lab-03.md) — `r08-lab-03`
-4. [C17 no_std 与嵌入式基础 r08-lab-04：cortex-m-rt 启动与内存初始化实验](./r08-lab-04.md) — `r08-lab-04`
-5. [C17 no_std 与嵌入式基础 r08-lab-05：probe-rs 烧录与 RTT 日志实验](./r08-lab-05.md) — `r08-lab-05`
-6. [C17 no_std 与嵌入式基础 r08-lab-06：memory.x 对齐与只读数据放置实验](./r08-lab-06.md) — `r08-lab-06`
-7. [C17 no_std 与嵌入式基础 r08-lab-07：global_allocator 与静态帧缓冲实验](./r08-lab-07.md) — `r08-lab-07`
-8. [C17 no_std 与嵌入式基础 r08-lab-08：中断向量表与显示刷新中断实验](./r08-lab-08.md) — `r08-lab-08`
-9. [C17 no_std 与嵌入式基础 r08-lab-09：critical-section 临界区保护共享缓冲实验](./r08-lab-09.md) — `r08-lab-09`
-10. [C17 no_std 与嵌入式基础 r08-lab-10：编译期常量与寄存器布局检查实验](./r08-lab-10.md) — `r08-lab-10`
-11. [C17 no_std 与嵌入式基础 r08-lab-11：缺少 panic_handler 链接错误排查实验](./r08-lab-11.md) — `r08-lab-11`
-12. [C17 no_std 与嵌入式基础 r08-lab-12：固件镜像 section 大小统计实验](./r08-lab-12.md) — `r08-lab-12`
-13. [C17 no_std 与嵌入式基础 r08-err-01：调试案例：cortex-m-rt 入口符号重复](./r08-err-01.md) — `r08-err-01`
-14. [C17 no_std 与嵌入式基础 r08-err-02：调试案例：链接区域流出 FLASH 溢出](./r08-err-02.md) — `r08-err-02`
-15. [C17 no_std 与嵌入式基础 r08-err-03：调试案例：目标缺少 core crate 构建失败](./r08-err-03.md) — `r08-err-03`
-16. [C17 no_std 与嵌入式基础 r08-err-04：调试案例：global_allocator 缺失堆分配崩溃](./r08-err-04.md) — `r08-err-04`
-17. [C17 no_std 与嵌入式基础 r08-err-05：调试案例：defmt 日志缓冲溢出丢帧](./r08-err-05.md) — `r08-err-05`
-18. [C17 no_std 与嵌入式基础 r08-err-06：调试案例：probe-rs 芯片名不匹配连接失败](./r08-err-06.md) — `r08-err-06`
-19. [C17 no_std 与嵌入式基础 r08-api-01：core::panic PanicInfo 与 panic_handler 接口](./r08-api-01.md) — `r08-api-01`
-20. [C17 no_std 与嵌入式基础 r08-api-02：cortex-m-rt entry interrupt memory 接口](./r08-api-02.md) — `r08-api-02`
-21. [C17 no_std 与嵌入式基础 r08-api-03：probe-rs run attach info 命令接口](./r08-api-03.md) — `r08-api-03`
-22. [C17 no_std 与嵌入式基础 r08-api-04：defmt 日志宏与时间戳接口](./r08-api-04.md) — `r08-api-04`
-23. [C17 no_std 与嵌入式基础 r08-ex-01：概念题：no_std 与 core alloc std 边界](./r08-ex-01.md) — `r08-ex-01`
-24. [C17 no_std 与嵌入式基础 r08-ex-02：找错题：panic_handler 重复定义与条件编译](./r08-ex-02.md) — `r08-ex-02`
-25. [C17 no_std 与嵌入式基础 r08-ex-03：编程题：静态帧缓冲与段布局校验](./r08-ex-03.md) — `r08-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 25 | 保留 `r04-*` 页面与计数 |
-| R05 | 25 | 保留 `r05-*` 页面与计数 |
-| R06 | 25 | 保留 `r06-*` 页面与计数 |
-| R07 | 25 | 保留 `r07-*` 页面与计数 |
-| R08 | 25 | 本轮新建 `r08-*` 页面 |
-| 合计 | 200 | 不含本索引页与目录页 |
-
-[//]: # (R08_CHAPTER_END)
+**上一章**：[C16 Unsafe 与 FFI · 章节索引](../c16-unsafe-ffi/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C18 Embassy 与异步嵌入式 · 章节索引](../c18-embassy-async-embedded/index.mdx)

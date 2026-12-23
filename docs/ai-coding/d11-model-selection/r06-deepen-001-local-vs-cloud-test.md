@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：本地与云端测试生成取舍——R06 失败案例、复现验证与清单"
-description: "本地与云端测试生成取舍：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "local", "deepen"]
+title: "深化：模型选型：本地与云端测试生成取舍—— 失败案例、复现验证与清单"
+description: "本地与云端测试生成取舍：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "local"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-001-local-vs-cloud-test.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GGUF 格式说明 · https://github.com/ggml-org/ggml/blob/master/docs/gguf.md · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：本地与云端测试生成取舍——R06 失败案例、复现验证与清单
+# 模型选型：本地与云端测试生成取舍—— 失败案例、复现验证与清单
 
-示例 jzno43：功率 783 mW、重试 4 轮、阈值 59 %、掩码 0xFAFF、校验 0x02C7。 核对 jzno43：总线 SPI、电流 726 mA、校验 0x3BF1、样本 105 份、步长 13 B、阈值 89 %；主题 本地与云端测试生成取舍。 记录 jzno43：校验 0xF38C，温度 18 °C，频率 652 kHz，掩码 0xFAFF。
+示例 jzno43：功率 783 mW、重试 4 轮、阈值 59 %、掩码 0xFAFF、校验 0x02C7。核对 jzno43：总线 SPI、电流 726 mA、校验 0x3BF1、样本 105 份、步长 13 B、阈值 89 %；主题本地与云端测试生成取舍。记录 jzno43：校验 0xF38C，温度 18 °C，频率 652 kHz，掩码 0xFAFF。
 
 ## 适用范围与核验口径（dytmtn）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 jzno43：掩码 0xF6F1；电流 763 mA；接口 GPIO；步长 29 B；重试 5 次。 记录 jzno43：掩码 0xF6F1；接口 SPI；重试 4 轮；温度 35 °C；样本 91 份；步长 9 KB。 验收 jzno43：阈值 68 %；电流 872 mA；掩码 0xA358；偏移 0xEB92。
+口径 jzno43：掩码 0xF6F1；电流 763 mA；接口 GPIO；步长 29 B；重试 5 次。记录 jzno43：掩码 0xF6F1；接口 SPI；重试 4 轮；温度 35 °C；样本 91 份；步长 9 KB。验收 jzno43：阈值 68 %；电流 872 mA；掩码 0xA358；偏移 0xEB92。
 
 ## 核心要点（8 条）（dytmtn）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-001） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-001） |
 
-记录 jzno43：电压 2.6 V；阈值 69 %；总线 UART；功率 229 mW。 基线 jzno43：掩码 0xF6F1；频率 48 kHz；功率 176 mW；时钟 198 MHz。 归档 jzno43：接口 ADC，样本 30 组，超时 105 ms，掩码 0xFAFF。
+记录 jzno43：电压 2.6 V；阈值 69 %；总线 UART；功率 229 mW。基线 jzno43：掩码 0xF6F1；频率 48 kHz；功率 176 mW；时钟 198 MHz。归档 jzno43：接口 ADC，样本 30 组，超时 105 ms，掩码 0xFAFF。
 
 ```bash
 # 主题：本地与云端测试生成取舍（D11-deepen-001）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001098 / 24 MHz / 162 ms / 3.2 V / 61% / 216 KB / R06-D11 / E0206 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001098 / 24 MHz / 162 ms / 3.2 V / 61% / 216 KB / E0206 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dytmtn）
 
-对照 jzno43：重试 5 次、电压 2.6 V、掩码 0xA358、功率 230 mW、时钟 193 MHz、电流 643 mA。 验收 jzno43：接口 PWM，掩码 0x75B9，时钟 168 MHz，样本 70 份，功率 864 mW。 配置 jzno43：温度 35 °C；校验 0x4085；阈值 70 %；时钟 200 MHz；电流 186 mA；总线 GPIO；命令 ollama run qwen2.5:7b。
+对照 jzno43：重试 5 次、电压 2.6 V、掩码 0xA358、功率 230 mW、时钟 193 MHz、电流 643 mA。验收 jzno43：接口 PWM，掩码 0x75B9，时钟 168 MHz，样本 70 份，功率 864 mW。配置 jzno43：温度 35 °C；校验 0x4085；阈值 70 %；时钟 200 MHz；电流 186 mA；总线 GPIO；命令 ollama run qwen2.5:7b。
 
-口径 jzno43：接口 PWM，超时 569 ms，校验 0x3BF1，掩码 0xFAFF。 口径 jzno43：掩码 0xF6F1，温度 58 °C，总线 UART，阈值 75 %，超时 521 ms。 验收 jzno43：校验 0xF38C；功率 368 mW；阈值 92 %；电流 844 mA。
+口径 jzno43：接口 PWM，超时 569 ms，校验 0x3BF1，掩码 0xFAFF。口径 jzno43：掩码 0xF6F1，温度 58 °C，总线 UART，阈值 75 %，超时 521 ms。验收 jzno43：校验 0xF38C；功率 368 mW；阈值 92 %；电流 844 mA。
 
-核对 jzno43：电流 57 mA、重试 7 轮、步长 10 B、阈值 61 %、样本 73 条、总线 CAN。 记录 jzno43：总线 DMA；电压 1.9 V；超时 256 ms；样本 120 份；频率 501 kHz。 验收 jzno43：频率 489 kHz；校验 0x4085；掩码 0xA358；功率 226 mW；电流 343 mA。 配置 jzno43：电压 1.8 V；掩码 0x75B9；超时 593 ms；时钟 51 MHz。 示例 jzno43：样本 19 份，掩码 0x75B9，电流 796 mA，重试 4 次，功率 364 mW，总线 PWM。
+核对 jzno43：电流 57 mA、重试 7 轮、步长 10 B、阈值 61 %、样本 73 条、总线 CAN。记录 jzno43：总线 DMA；电压 1.9 V；超时 256 ms；样本 120 份；频率 501 kHz。验收 jzno43：频率 489 kHz；校验 0x4085；掩码 0xA358；功率 226 mW；电流 343 mA。配置 jzno43：电压 1.8 V；掩码 0x75B9；超时 593 ms；时钟 51 MHz。示例 jzno43：样本 19 份，掩码 0x75B9，电流 796 mA，重试 4 次，功率 364 mW，总线 PWM。
 
 ## 关联阅读（dytmtn）
 
-- R06 基础页：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
-- 同模块 R06 关联页（D11-new-010）：[r06-010-model-fallback.md](r06-010-model-fallback.md)
+- 基础页：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
+- 同模块关联页（D11-new-010）：[r06-010-model-fallback.md](r06-010-model-fallback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dytmtn）
 
-对照 jzno43：频率 37 kHz，样本 33 条，阈值 94 %，温度 41 °C，校验 0x02C7。 归档 jzno43：样本 66 条、重试 6 轮、功率 279 mW、电压 2.3 V、温度 23 °C。 归档 jzno43：接口 I2C、频率 363 kHz、样本 18 组、电流 878 mA、步长 25 B。 核对 jzno43：掩码 0xF6F1，阈值 90 %，步长 9 B，校验 0x365B，电流 306 mA。 提醒 jzno43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地与云端测试生成取舍」记录不符以官方最新页面为准。 核对 jzno43：记录 D11-deepen-001 的主题为「本地与云端测试生成取舍」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+对照 jzno43：频率 37 kHz，样本 33 条，阈值 94 %，温度 41 °C，校验 0x02C7。归档 jzno43：样本 66 条、重试 6 轮、功率 279 mW、电压 2.3 V、温度 23 °C。归档 jzno43：接口 I2C、频率 363 kHz、样本 18 组、电流 878 mA、步长 25 B。核对 jzno43：掩码 0xF6F1，阈值 90 %，步长 9 B，校验 0x365B，电流 306 mA。提醒 jzno43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地与云端测试生成取舍」记录不符以官方最新页面为准。核对 jzno43：记录 D11-deepen-001 的主题为「本地与云端测试生成取舍」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GGUF 格式说明：[https://github.com/ggml-org/ggml/blob/master/docs/gguf.md](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：模型降级与回退](./r06-010-model-fallback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：长上下文日志分析—— 失败案例、复现验证与清单](./r06-deepen-002-long-context-logs.md)

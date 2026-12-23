@@ -1,9 +1,8 @@
 ---
 title: "联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测"
-description: "评测 AI 代理在 Wi-Fi/BLE 排错任务上的诊断与修复成功率；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r05", "评测与持续改进", "新写", "rtos-net-crash", "topic/rtos"]
+description: "评测 AI 代理在 Wi-Fi/BLE 排错任务上的诊断与修复成功率；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "rtos-net-crash", "topic/rtos"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,14 +16,14 @@ sources:
 
 # 联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测
 
-「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-new-002）。 本页按 无线调试代理评测 组织：验收命令为 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…`，通过标准为「指标与轨迹完整」，核验日期 2026-12-16；算例口径 种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。
+「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-new-002）。本页按无线调试代理评测组织：验收命令为 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…`，通过标准为「指标与轨迹完整」，核验日期 2026-12-16；算例口径种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。
 
 ## 事实与参数锚点：联网任务 HardFault/竞态…（D19-new-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 联网任务 HardFault/竞态/栈溢出 · 记录 D19-new-002 |
-| 主题焦点 | 评测 AI 代理在 Wi-Fi/BLE 排错任务上的诊断与修复成功率；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4… · 记录 D19-new-002 |
+| 主题焦点 | 评测 AI 代理在 Wi-Fi/BLE 排错任务上的诊断与修复成功率；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4… · 记录 D19-new-002 |
 | 关键参数/锚点 | 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… · 记录 D19-new-002 |
 | 寄存器/环境/约束 | Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED… · 记录 D19-new-002 |
 | 主验证命令 | `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` · 记录 D19-new-002 |
@@ -55,40 +54,40 @@ sources:
 - **事实 5：** Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D19-new-002）
 - **事实 6：** Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D19-new-002）
 - **事实 7：** CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D19-new-002）
-- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D19-new-002）
-- **事实 9：** 评测 AI 代理在 Wi-Fi/BLE 排错任务上的诊断与修复成功率：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D19-new-002）
+- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D19-new-002）
+- **事实 9：** 评测 AI 代理在 Wi-Fi/BLE 排错任务上的诊断与修复成功率：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D19-new-002）
 - **事实 10：** 种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）（D19-new-002）
 
 ## 问题背景与适用边界：联网任务 HardFault/竞态…（D19-new-002）
 
-页面 D19-new-002 面向需要交付结果的读者：核心是 联网任务 HardFault/竞态/栈溢出 的 无线调试代理评测，参数按 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 核对，种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。（记录 S9392-5118/1） 事实依据来自 ESP-IDF Fatal Errors 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…。（记录 S9392-5118/2）
+页面 D19-new-002 面向需要交付结果的读者：核心是联网任务 HardFault/竞态/栈溢出的无线调试代理评测，参数按任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 核对，种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。（记录 S9392-5118/1） 事实依据来自 ESP-IDF Fatal Errors 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…。（记录 S9392-5118/2）
 
-具体到 D19-new-002：Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D19-new-002）。 对 D19-new-002 的验收而言，FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D19-new-002）；核对通过后登记 S9392-5118。 现场记录要点：种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）（D19-new-002）；填写时附上 D19-new-002 与编号 S9392-5118。
+具体到 D19-new-002：Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D19-new-002）。对 D19-new-002 的验收而言，FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D19-new-002）；核对通过后登记 S9392-5118。现场记录要点：种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）（D19-new-002）；填写时附上 D19-new-002 与编号 S9392-5118。
 
-从 联网任务 HardFault/竞态/栈溢出 的观测点出发，任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP tcpip_thread；socket 句柄所有权单线程；D19-new-002 的复跑结果记入 S9392-5118。 在 联网任务 HardFault/竞态/栈溢出 任务里，panic 输出 <100 ms、coredump 写入 flash 1–5 s；看门狗 5 s；DHCP/TLS 等长阻塞需拆分或异步；ISR 执行 <10 µs，随后用 D19-new-002/S9392-5118 的记录对照预期。 对 D19-new-002 的预算口径（S9392-5118）：输入 1312 token、输出 392 token、折算 USD 0.000864；伴随 0x8DB0/40 B/-82 dBm/4 s 的复算参数。
+从联网任务 HardFault/竞态/栈溢出的观测点出发，任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP tcpip_thread；socket 句柄所有权单线程；D19-new-002 的复跑结果记入 S9392-5118。在联网任务 HardFault/竞态/栈溢出任务里，panic 输出 <100 ms、coredump 写入 flash 1–5 s；看门狗 5 s；DHCP/TLS 等长阻塞需拆分或异步；ISR 执行 <10 µs，随后用 D19-new-002/S9392-5118 的记录对照预期。对 D19-new-002 的预算口径（S9392-5118）：输入 1312 token、输出 392 token、折算 USD 0.000864；伴随 0x8DB0/40 B/-82 dBm/4 s 的复算参数。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测」）。（记录 S9392-5118/3） 本页算例/预算口径：种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S9392-5118/4）
 
-复核清单第 D19-new-002 项：典型故障现象：HardFault 随机出现（网络负载高时）（编号 S9392-5118）。 结合 联网任务 HardFault/竞态/栈溢出 的现场条件，典型故障现象：栈溢出覆盖相邻任务；在 D19-new-002 中以 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 复验并登记 S9392-5118。 现场记录要点：日志样例：Core 0 register dump: PC : 0x42012345 PS : 0x00060033；填写时附上 D19-new-002 与编号 S9392-5118。 本页 D19-new-002 的种子算例（S9392-5118）：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（USD 0.000864）。
+复核清单第 D19-new-002 项：典型故障现象：HardFault 随机出现（网络负载高时）（编号 S9392-5118）。结合联网任务 HardFault/竞态/栈溢出的现场条件，典型故障现象：栈溢出覆盖相邻任务；在 D19-new-002 中以 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 复验并登记 S9392-5118。现场记录要点：日志样例：Core 0 register dump: PC : 0x42012345 PS : 0x00060033；填写时附上 D19-new-002 与编号 S9392-5118。本页 D19-new-002 的种子算例（S9392-5118）：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（USD 0.000864）。
 
-页面 D19-new-002 以 联网任务 HardFault/竞态/栈溢出 为中心，不做范围外改动；主线 无线调试代理评测，种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。（记录 S9392-5118/5） 示例值核对行（D19-new-002 / S9392-5118）：40 B、CRC16=0x8DB0、-82 dBm、退避 4 s、token 1312/392、费用 USD 0.000864。 最终交付包含：证据包、命令记录、种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864） 的预算说明、风险清单与验收签字。（记录 S9392-5118/6）
+页面 D19-new-002 以联网任务 HardFault/竞态/栈溢出为中心，不做范围外改动；主线无线调试代理评测，种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。（记录 S9392-5118/5） 示例值核对行（D19-new-002 / S9392-5118）：40 B、CRC16=0x8DB0、-82 dBm、退避 4 s、token 1312/392、费用 USD 0.000864。最终交付包含：证据包、命令记录、种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864） 的预算说明、风险清单与验收签字。（记录 S9392-5118/6）
 
-对 D19-new-002 的验收而言，跑代理并记录轨迹/token/耗时；核对通过后登记 S9392-5118。 在 联网任务 HardFault/竞态/栈溢出 任务里，任务在隔离环境执行，隐藏标准答案，记录完整轨迹与命令。（D19-new-002），随后用 D19-new-002/S9392-5118 的记录对照预期。 围绕 D19-new-002，人工抽检 ≥20% 轨迹确认无造假/越权。（D19-new-002）；该条对应记录编号 S9392-5118。
+对 D19-new-002 的验收而言，跑代理并记录轨迹/token/耗时；核对通过后登记 S9392-5118。在联网任务 HardFault/竞态/栈溢出任务里，任务在隔离环境执行，隐藏标准答案，记录完整轨迹与命令。（D19-new-002），随后用 D19-new-002/S9392-5118 的记录对照预期。围绕 D19-new-002，人工抽检 ≥20% 轨迹确认无造假/越权。（D19-new-002）；该条对应记录编号 S9392-5118。
 
 ## 核心操作要点（8 条）（D19-new-002）
 
-1. **范围与完成定义。** 处理「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测」时先固定完成定义：以 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 复跑并满足「指标与轨迹完整」，改动范围限定在 联网任务 HardFault/竞态/栈溢出，不顺手修改无关模块。 记录 D19-new-002：对象 联网任务 HardFault/竞态/栈溢出，方法 无线调试代理评测，验收命令 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 eval-wireless-agent，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算 种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。
-3. **事实参数与口径。** 参数与寄存器以 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 为准，写清单位、位宽与条件（如 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…）；涉及写 1 清除/只读位需回读确认。 核验口径 D19-new-002：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D19-new-002：先执行 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D19-new-002）：指标与轨迹完整；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D19-new-002）：只看最终答案不看轨迹；次级风险 评分标准不可复现。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D19-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D19-new-002）：下次重跑 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评测」时先固定完成定义：以 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 复跑并满足「指标与轨迹完整」，改动范围限定在联网任务 HardFault/竞态/栈溢出，不顺手修改无关模块。记录 D19-new-002：对象联网任务 HardFault/竞态/栈溢出，方法无线调试代理评测，验收命令 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 eval-wireless-agent，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864）。
+3. **事实参数与口径。** 参数与寄存器以 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 为准，写清单位、位宽与条件（如任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…）；涉及写 1 清除/只读位需回读确认。核验口径 D19-new-002：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D19-new-002：先执行 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D19-new-002）：指标与轨迹完整；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D19-new-002）：只看最终答案不看轨迹；次级风险评分标准不可复现。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D19-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D19-new-002）：下次重跑 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D19-new-002）
 
-以下命令按 联网任务 HardFault/竞态/栈溢出 与 无线调试代理评测 的路径改写后执行，输出与版本需保存到证据目录（记录 D19-new-002）。
+以下命令按联网任务 HardFault/竞态/栈溢出与无线调试代理评测的路径改写后执行，输出与版本需保存到证据目录（记录 D19-new-002）。
 
 ```bash
 python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-steps 20
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D19-new-002）
 
-- **误区 1：** 把「只看最终答案不看轨迹」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-new-002）。 纠正：评分标准不可复现（记录 D19-new-002）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档 的适用版本/章节需与 联网任务 HardFault/竞态/栈溢出 匹配（D19-new-002）。 纠正：未检查越权/泄露（记录 D19-new-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 评分标准不可复现，必须保留失败输出与 diff（D19-new-002）。 纠正：任务环境泄漏答案（记录 D19-new-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864） 仅作口径说明，上板需仪器与环境记录（D19-new-002）。 纠正：网络回调中阻塞/递归导致栈溢出（记录 D19-new-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-new-002）。 纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D19-new-002）。
+- **误区 1：** 把「只看最终答案不看轨迹」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-new-002）。纠正：评分标准不可复现（记录 D19-new-002）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档的适用版本/章节需与联网任务 HardFault/竞态/栈溢出匹配（D19-new-002）。纠正：未检查越权/泄露（记录 D19-new-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖评分标准不可复现，必须保留失败输出与 diff（D19-new-002）。纠正：任务环境泄漏答案（记录 D19-new-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9392 示例：帧长 40 B、CRC16=0x8DB0、RSSI -82 dBm、退避 4 s、输入约 1312 token/输出约 392 token（示例单价折算 USD 0.000864） 仅作口径说明，上板需仪器与环境记录（D19-new-002）。纠正：网络回调中阻塞/递归导致栈溢出（记录 D19-new-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-new-002）。纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D19-new-002）。
 
 ## 放行检查（D19-new-002）
 
@@ -158,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 24 h 压力测试 0 HardFault（D19-new-002）
 - [ ] 所有任务水线 ≥25%（D19-new-002）
 - [ ] 已保存 `python3 tools/eval_agent.py --suite env_tasks/wifi.json --max-…` 的原始输出、退出码与版本/日期（2026-12-16…（D19-new-002）
-- [ ] 已核对 ESP-IDF Fatal Errors 文档 的适用版本/章节并标注来源（D19-new-002）
+- [ ] 已核对 ESP-IDF Fatal Errors 文档的适用版本/章节并标注来源（D19-new-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D19-new-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D19-new-002）
 
 ## 延伸阅读（D19-new-002）
 
-- R05 配套深化页：[r05-deepen-002-eval-wireless-agent-failure-postmortem.md](r05-deepen-002-eval-wireless-agent-failure-postmortem.md)
+- 配套深化页：[r05-deepen-002-eval-wireless-agent-failure-postmortem.md](r05-deepen-002-eval-wireless-agent-failure-postmortem.md)
 - 同模块关联：[r05-006-eval-regression.md](r05-006-eval-regression.md)
 - 跨模块阅读 D02：[r05-001-task-brief-wifi-provision.md](../d02-context-prompting/r05-001-task-brief-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D19-new-002）
 
-以下来源用于「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评…」R05 口径核对（记录 D19-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「联网任务 HardFault/竞态/栈溢出场景下的无线调试代理评…」 口径核对（记录 D19-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Fatal Errors 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-002）
 - ESP-IDF Core Dump 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-002）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - ESP-IDF 看门狗文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-002）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-002）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-002）
+
+---
+
+**上一篇**：[评测集设计：以太网 PHY 实战](./r05-001-eval-set-design.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[抓包分析准确率评测——面向BLE GATT的操作与验收](./r05-003-eval-pcap-accuracy.md)

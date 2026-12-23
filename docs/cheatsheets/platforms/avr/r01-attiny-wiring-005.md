@@ -1,15 +1,13 @@
 ---
-title: "ATtiny 模块接线速查表：NRF24L01+（ATtiny13A · R01-005）"
-description: "ATtiny 模块接线速查表：NRF24L01+；适用 ATtiny13A 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATtiny 模块接线速查表：NRF24L01+（ATtiny13A）"
+description: "ATtiny 模块接线速查表：NRF24L01+；适用 ATtiny13A 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny13A / Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x"
@@ -20,9 +18,9 @@ sources:
   - "ATtiny 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# ATtiny 模块接线速查表：NRF24L01+（ATtiny13A · R01-005）
+# ATtiny 模块接线速查表：NRF24L01+（ATtiny13A）
 
-> **适用型号/版本**：ATtiny（代表型号：ATtiny13A）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATtiny（代表型号：ATtiny13A）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **NRF24L01+**：推荐接线 VCC→3.3V（必须 3.3V，不可 5V），GND→GND，CE→GPIO，CSN→PB4（按型号），SCK→PB2，MOSI→PB0，MISO→PB1；电气要求：3.3V 供电与逻辑；AVR 5V SPI 信号需分压到 3.3V（或选带电平转换底板）；施工提示：5V 直接接 VCC 烧模块；VCC 加 10uF+100nF；SPI 分压电阻/MOSFET。
 2. **INA219 / ADS1115（3.3V 模块）** 接线：VCC→3.3V/5V（按模块），GND→GND，SDA→PB0 (SDA/MOSI)，SCL→PB2 (SCL/SCK)；电平/上拉/供电约束：3.3V 逻辑模块接 5V I2C 需电平转换；部分模块带电平转换；注意：先确认模块是否 5V 容忍；地址配置；输入量程；上电前用万用表核对 VCC-GND 不短路。
 3. **ESP8266 ESP-01（AT）** — VCC→3.3V（≥300mA），GND→GND，TX/RX 经电平转换，EN→3.3V；边界条件：3.3V 供电与逻辑；AVR 5V TX 必须分压到 3.3V；电流峰值大；易错点：供电不足会重启/乱码；AT 波特率 115200；可用 ESP-01 模块自带电平转换底板；首次接线先只接电源与地，确认无发热再接入信号线。
-4. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→5V/3.3V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机大电流；L298N 5V 逻辑兼容 AVR；施工提示：PWM 频率与 Timer 冲突（Servo/analogWrite）；电源去耦与保护。
+4. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→5V/3.3V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机大电流；L298N 5V 逻辑兼容 AVR；施工提示：PWM 频率与 Timer 冲突（Servo/analogWrite）；电源去耦与保护。
 5. **继电器模块** 接线：VCC→5V，GND→GND，IN→GPIO（确认高/低触发）；电平/上拉/供电约束：5V 继电器模块可直接由 AVR 逻辑驱动（模块带三极管/光耦）；注意：强电隔离；感性负载吸收；不要用 GPIO 直接驱动裸继电器线圈；上电前用万用表核对 VCC-GND 不短路。
 6. **microSD（SPI）** — VCC→5V（模块带 LDO）或 3.3V，GND→GND，CS→PB4（按型号），MOSI→PB0，MISO→PB1，SCK→PB2；边界条件：3.3V SD 卡逻辑，5V Arduino 必须用带电平转换/LDO 的模块或分压；SD 电流峰值大；易错点：直接 5V 供电给裸 SD 卡会损坏；SPI 模式 CD/CS 上拉；长线降速；首次接线先只接电源与地，确认无发热再接入信号线。
 7. **MAX485 RS485**：推荐接线 VCC→5V，GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电气要求：5V 逻辑与 MAX485 直接兼容；差分 A/B 双绞线；施工提示：DE/RE 切换；120Ω 终端；长线浪涌保护/共地。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-attiny-wiring-001](./r01-attiny-wiring-001.md)
+
+---
+
+**上一篇**：[ATtiny 模块接线速查表：SX1278 LoRa（ATtiny1614 (tinyAVR 1](./r01-attiny-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR API 对照速查表：延时/毫秒计时（ATmega16/32）](./r01-avr-other-api-001.md)

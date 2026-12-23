@@ -1,6 +1,6 @@
 ---
-title: "跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：栈水位与任务栈规划（ESP32 classic ↔ STM32F4 · R06-003）"
-description: "ESP32 classic ↔ STM32F4 外设/寄存器速查表：栈水位与任务栈规划；聚焦 RTOS、中断优先级、时钟、看门狗与调度五类实时主题，含 12 个编号要点、双平台对照表与 RTOS 差异表、双侧代码、易错边界与 R05/R06 入口链接（2026-12-17 核验）。"
+title: "跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：栈水位与任务栈规划（ESP32 classic ↔ STM32F4）"
+description: "ESP32 classic ↔ STM32F4 外设/寄存器速查表：栈水位与任务栈规划；聚焦 RTOS、中断优先级、时钟、看门狗与调度五类实时主题，含 12 个编号要点、双平台对照表与 RTOS 差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-api"
   - "topic/scheduling"
   - "scheduling"
-  - "round/r06"
   - "rtos"
   - "interrupt-priority"
   - "clock"
@@ -17,10 +16,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-api"
-round: "R06"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "ESP32 classic (ESP32-WROOM-32E) ↔ STM32F4 (STM32F407VGT6) / R06 跨平台"
+applies_to: "ESP32 classic (ESP32-WROOM-32E) ↔ STM32F4 (STM32F407VGT6) / 跨平台"
 sources:
   - "Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）"
   - "ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）"
@@ -28,47 +26,47 @@ sources:
   - "ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions"
 ---
 
-# 跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：栈水位与任务栈规划（ESP32 classic ↔ STM32F4 · R06-003）
+# 跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：栈水位与任务栈规划（ESP32 classic ↔ STM32F4）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F4（代表：ESP32 classic ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R06-003 ｜ **本页**：R06-003-cross-api-peripheral-scheduling
+> **适用型号/版本**：ESP32 classic ↔ STM32F4（代表：ESP32 classic ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32 classic ↔ STM32F4（本页 R06-003-cross-api-peripheral-scheduling）
-- 芯片/内核：Xtensa LX6 双核 240 MHz / Cortex-M4F 84–180 MHz（F407 168 MHz）（本页 R06-003-cross-api-peripheral-scheduling）
-- 存储与 SDK：520 KB SRAM；典型 4 MB SPI Flash（WROVER 含 PSRAM） / 128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x（本页 R06-003-cross-api-peripheral-scheduling）
-- 文档版本：ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册（本页 R06-003-cross-api-peripheral-scheduling）
-- 主题范围：RTOS / 中断优先级 / 时钟 / 看门狗 / 调度；本表聚焦 调度与实时性：栈水位与任务栈规划（本页 R06-003-cross-api-peripheral-scheduling）
-- 能力口径 A：ESP32 classic 的 调度与实时性 口径：ESP-IDF FreeRTOS（SMP 双核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；时钟基线 80/160/240 MHz（CPU）+ APB 80 MHz（本页 R06-003-cross-api-peripheral-scheduling）
-- 能力口径 B：STM32F4 的 调度与实时性 口径：FreeRTOS-Kernel（CMSIS-FreeRTOS / CMSIS-RTOS2 封装，按 FreeRTOSConfig.h）；Cortex-M NVIC 实现 4 bit 优先级 = 16 级（数值越小优先级越高）；NVIC_SetPriorityGrouping 配置抢占/子优先级划分；configTICK_RATE_HZ 按 FreeRTOSConfig.h（常见 1000 Hz）；HAL 时基与 FreeRTOS SysTick 需二选一或改 TIM6/TIM7；IWDG（独立看门狗，LSI 时钟）+ WWDG（窗口看门狗，PCLK1）+ 调试冻结/复位标志；时钟基线 HSI 16 MHz / HSE 4–26 MHz + PLL 最高 180 MHz（按型号）（本页 R06-003-cross-api-peripheral-scheduling）
-- 表型/平台组：外设/寄存器（cross-platform / cross-api）（本页 R06-003-cross-api-peripheral-scheduling）
-- 核验日期：2026-12-17（本页 R06-003-cross-api-peripheral-scheduling）
-- 本页编号：R06-003-cross-api-peripheral-scheduling
+- 适用型号：ESP32 classic ↔ STM32F4（本页）
+- 芯片/内核：Xtensa LX6 双核 240 MHz / Cortex-M4F 84–180 MHz（F407 168 MHz）（本页）
+- 存储与 SDK：520 KB SRAM；典型 4 MB SPI Flash（WROVER 含 PSRAM） / 128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x（本页）
+- 文档版本：ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册（本页）
+- 主题范围：RTOS / 中断优先级 / 时钟 / 看门狗 / 调度；本表聚焦调度与实时性：栈水位与任务栈规划（本页）
+- 能力口径 A：ESP32 classic 的调度与实时性口径：ESP-IDF FreeRTOS（SMP 双核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；时钟基线 80/160/240 MHz（CPU）+ APB 80 MHz（本页）
+- 能力口径 B：STM32F4 的调度与实时性口径：FreeRTOS-Kernel（CMSIS-FreeRTOS / CMSIS-RTOS2 封装，按 FreeRTOSConfig.h）；Cortex-M NVIC 实现 4 bit 优先级 = 16 级（数值越小优先级越高）；NVIC_SetPriorityGrouping 配置抢占/子优先级划分；configTICK_RATE_HZ 按 FreeRTOSConfig.h（常见 1000 Hz）；HAL 时基与 FreeRTOS SysTick 需二选一或改 TIM6/TIM7；IWDG（独立看门狗，LSI 时钟）+ WWDG（窗口看门狗，PCLK1）+ 调试冻结/复位标志；时钟基线 HSI 16 MHz / HSE 4–26 MHz + PLL 最高 180 MHz（按型号）（本页）
+- 表型/平台组：外设/寄存器（cross-platform / cross-api）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. **跨平台对照范围｜跨平台 API 对照：ESP32 classic ↔ STM32F4**：本页比较 ESP32 classic 与 STM32F4 在「栈水位与任务栈规划」（调度与实时性，关键词 调度）上的真实差异，核验日期 2026-12-17，本表编号 R06-003-cross-api-peripheral-scheduling；两侧 SDK/文档基线分别为 ESP-IDF v5.5.x / arduino-esp32 3.3.x 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x；同页覆盖 RTOS、中断优先级、时钟、看门狗与调度五类主题，所有对照均以两侧手册/RTOS/内核文档能力口径为准（本表 R06-003-cross-api-peripheral-scheduling）。
-2. **RTOS/中断/时钟能力口径对照**：ESP32 classic：ESP-IDF FreeRTOS（SMP 双核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；STM32F4：FreeRTOS-Kernel（CMSIS-FreeRTOS / CMSIS-RTOS2 封装，按 FreeRTOSConfig.h）；Cortex-M NVIC 实现 4 bit 优先级 = 16 级（数值越小优先级越高）；NVIC_SetPriorityGrouping 设置抢占/子优先级划分；configTICK_RATE_HZ 按 FreeRTOSConfig.h（典型 1000 Hz）；HAL 时基与 FreeRTOS SysTick 需二选一或改 TIM6/TIM7；IWDG（独立看门狗，LSI 时钟）+ WWDG（窗口看门狗，PCLK1）+ 调试冻结/复位标志；先判断两侧 RTOS 内核/调度模型、中断控制器与看门狗类型，再决定任务 API 与设置宏的迁移方式；焦点 esp_timer / esp_cpu_get_cycle_count()（微秒与周期计数） 与 xTaskGetTickCount() 分别来自两侧，不能混用外设实例名（本表 R06-003-cross-api-peripheral-scheduling）。
-3. **引脚/调试/电平与时钟约束对照**：ESP32 classic：GPIO35（仅输入 ADC1_CH7）；普通 GPIO 任务心跳测试点（高优先级任务翻转，逻辑分析仪测周期抖动）；STM32F4：SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪；USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList）；ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；对照两侧调试接口/电平/复位/BOOT 与晶振匹配，迁移时建立逐引脚对照表（本篇 R06-003-cross-api-peripheral-scheduling）。
-4. **控制器/寄存器/中断优先级对照**：ESP32 classic：CONFIG_FREERTOS_IDLE_TIME_CORRECTION / CONFIG_FREERTOS_MAX_TASK_NAME_LEN（按 sdkconfig）；esp_timer / esp_cpu_get_cycle_count()（微秒与周期计数）；STM32F4：DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用）；ITM/TIM 或 SWO 设置（M3/M4/M7 的跟踪输出）；初始化按「时钟/复位 → 中断优先级/向量 → 定时器/时基 → 外设/接口 → 看门狗/低功耗」重排，逐项以 ESP32 Technical Reference Manual v5.3 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 和两侧 SDK 头文件复核复位值与保留位（本篇 R06-003-cross-api-peripheral-scheduling）。
-5. **API/命令与工具链对照**：ESP32 classic：xTaskGetTickCountFromISR()；uxTaskGetStackHighWaterMark()；命令 `idf.py size-components`；STM32F4：HAL_GPIO_WritePin()（任务心跳引脚）；DWT->CYCCNT（周期计数，按内核支持）；命令 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；阻塞/异步/回调语义、栈单位与设置宏要分别实现，命令版本以相应 SDK/内核帮助为准（本篇 R06-003-cross-api-peripheral-scheduling）。
-6. **主对照表、RTOS 差异表、双平台代码与测试方法**：主表 5 行按「栈水位与任务栈规划」维度并列出 ESP32 classic 与 STM32F4 的引脚/寄存器/API/错误/命令事实，RTOS 差异表按 RTOS API/中断优先级/时钟与 tick/看门狗/调度设定宏逐项对照，代码片段含 ESP32 classic 侧与 STM32F4 侧两份最小示例，复核卡/快照/示例向量均带 R06-003-cross-api-peripheral-scheduling 定位码；先复核 esp_timer / esp_cpu_get_cycle_count()（微秒与周期计数） 与 xTaskGetTickCount() 的供电、时钟、栈预算与版本差异，按两侧分别跑最小用例并记录数据（本篇 R06-003-cross-api-peripheral-scheduling）。
-7. **五类主题跨平台交叉对照**：除本域 调度与实时性（调度）外，同页还需复核 RTOS 内核与并发（RTOS）：ESP32 classic 运行 ESP-IDF v5.5.x 自带的 FreeRTOS，ESP32 classic 采用 ESP-IDF Free…；STM32F4 ）采用 FreeRTOS-Kernel（高发经 CMSIS-FreeRTOS/CMSIS-RTOS2 封装或 CubeM…；中断优先级与响应（中断优先级）：ESP32 classic 中断体系：GPIO 中断矩阵（GPIO_PINn_REG.INT_ENA + GPIO_STATUS），32 个 GPI…；STM32F4 中断控制器与优先级：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU 自动压栈、尾链，EXTI…；时钟树与定时源（时钟）：ESP32 classic 时钟树：80/160/240 MHz（CPU）+ APB 80 MHz，主晶振经 PLL 倍频产生 CPU 时钟，APB…；STM32F4 时钟树：HSI 16 MHz / HSE 4–26 MHz + PLL 最高 180 MHz（按型号），系统时钟 SYS…；看门狗与复位安全（看门狗）：ESP32 classic 看门狗体系：Task Watchdog（TWDT，esp_task_wdt）监控一个或多个任务（涵盖 IDLE 任务，配…；STM32F4 看门狗：IWDG（独立看门狗，由 LSI 驱动，12-bit 递减计数器 + 预分频，超时≈(Reload+1)×Pre…；两侧 RTOS、中断优先级、时钟源、看门狗与调度策略不同，改一个接口或设定时要同步复核其余主题并保留两平台回归记录（本篇 R06-003-cross-api-peripheral-scheduling）。
-8. **模块接线、探针与保护对照**：ESP32 classic：按键中断实验（普通 GPIO + 10k 上拉 + 100nF 去抖，避开 strapping 引脚）；状态指示 LED（普通 GPIO + 330 Ω–1 kΩ 限流电阻）；STM32F4：USB-TTL 串口（USART1 TX/RX 交叉 + 共地，或板载 ST-Link VCP）；SWO/ITM 调试引脚（M3/M4/M7 支持，接 ST-Link SWO 或逻辑分析仪）；按两侧电平决定电平转换/分压（5V↔3.3V 按实际）、TX/RX 交叉、SWD/调试引脚保留、共地与去耦；示波器/逻辑分析仪探头共地，比较两侧接线差异并优先选两侧都易复用的调试与测试方案（本表 R06-003-cross-api-peripheral-scheduling）。
-9. **错误码/现象与定位方法对照**：ESP32 classic：vTaskDelayUntil 的周期参数在任务被抢占过久后需处理 catch-up/丢周期；双核绑核不当导致单核过载/优先级反转或共享总线争用；栈水位不足导致打印/浮点/中断嵌套时栈溢出；STM32F4：栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault）；浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号）；HAL_Delay 在 ISR 或调度器启动前调用依赖 SysTick 导致卡死；把两侧错误归类为供电/时钟/引脚、优先级/标志未清、栈/堆耗尽、看门狗/低功耗，用 ESP32 classic 的 `idf.py --version` 与 STM32F4 的 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 留证（本表 R06-003-cross-api-peripheral-scheduling）。
-10. **边界条件、版本与低功耗/安全对照**：ESP32 classic：ESP32 classic 的调度分析以 tick、任务优先级与阻塞原因为核心：通过 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS + vTaskGetRunTimeStats 观察 CPU 占比，用 uxTaskGetStackHighWaterMark 查栈余量，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动；关闭/开启 Tickless Idle 会改变 tick 与唤醒行为，需重新测量功耗与定时误差；STM32F4：M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；M3/M4/M7 可用 DWT/SWO；低功耗需比较睡眠模式/唤醒源/调试器漏电，安全需按两侧量产要求关闭调试与默认口令；量产前以两侧 SDK/RTOS 版本复核边界条件与勘误（本篇 R06-003-cross-api-peripheral-scheduling）。
-11. **从 ESP32 classic 迁到 STM32F4 的 5 步方法与复验**：步骤 1 对照引脚/调试/电平/供电与中断优先级并建立映射表；步骤 2 重写时钟树、定时器/tick、看门狗与控制器寄存器/接口；步骤 3 迁移 RTOS/线程/队列/信号量/定时器 API 与设定宏；步骤 4 对照错误码/复位标志/日志/逻辑分析仪波形定位；步骤 5 在 STM32F4 上逐项复验任务周期、中断延迟、看门狗复位、低功耗与栈水位并记录版本与实测；任一步未通过都不算完成迁移，需回到对照表修订后再回归（本表 R06-003-cross-api-peripheral-scheduling）。
-12. **来源、核验日期与口径边界**：核验日期 2026-12-17，本篇编号 R06-003-cross-api-peripheral-scheduling；ESP32 classic 依据 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32 Series Datasheet v4.6 Pin Definitions，STM32F4 依据 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions；未在两侧官方手册/RTOS/内核文档/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、供电、时钟源、固件/SDK 版本与仪器（本篇 R06-003-cross-api-peripheral-scheduling）。
+1. **跨平台对照范围｜跨平台 API 对照：ESP32 classic ↔ STM32F4**：本页比较 ESP32 classic 与 STM32F4 在「栈水位与任务栈规划」（调度与实时性，关键词调度）上的真实差异，核验日期 2026-12-17，本表编号；两侧 SDK/文档基线分别为 ESP-IDF v5.5.x / arduino-esp32 3.3.x 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x；同页覆盖 RTOS、中断优先级、时钟、看门狗与调度五类主题，所有对照均以两侧手册/RTOS/内核文档能力口径为准（本表）。
+2. **RTOS/中断/时钟能力口径对照**：ESP32 classic：ESP-IDF FreeRTOS（SMP 双核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；STM32F4：FreeRTOS-Kernel（CMSIS-FreeRTOS / CMSIS-RTOS2 封装，按 FreeRTOSConfig.h）；Cortex-M NVIC 实现 4 bit 优先级 = 16 级（数值越小优先级越高）；NVIC_SetPriorityGrouping 设置抢占/子优先级划分；configTICK_RATE_HZ 按 FreeRTOSConfig.h（典型 1000 Hz）；HAL 时基与 FreeRTOS SysTick 需二选一或改 TIM6/TIM7；IWDG（独立看门狗，LSI 时钟）+ WWDG（窗口看门狗，PCLK1）+ 调试冻结/复位标志；先判断两侧 RTOS 内核/调度模型、中断控制器与看门狗类型，再决定任务 API 与设置宏的迁移方式；焦点 esp_timer / esp_cpu_get_cycle_count（微秒与周期计数） 与 xTaskGetTickCount 分别来自两侧，不能混用外设实例名（本表）。
+3. **引脚/调试/电平与时钟约束对照**：ESP32 classic：GPIO35（仅输入 ADC1_CH7）；普通 GPIO 任务心跳测试点（高优先级任务翻转，逻辑分析仪测周期抖动）；STM32F4：SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪；USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList）；ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；对照两侧调试接口/电平/复位/BOOT 与晶振匹配，迁移时建立逐引脚对照表（本篇）。
+4. **控制器/寄存器/中断优先级对照**：ESP32 classic：CONFIG_FREERTOS_IDLE_TIME_CORRECTION / CONFIG_FREERTOS_MAX_TASK_NAME_LEN（按 sdkconfig）；esp_timer / esp_cpu_get_cycle_count（微秒与周期计数）；STM32F4：DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用）；ITM/TIM 或 SWO 设置（M3/M4/M7 的跟踪输出）；初始化按「时钟/复位 → 中断优先级/向量 → 定时器/时基 → 外设/接口 → 看门狗/低功耗」重排，逐项以 ESP32 Technical Reference Manual v5.3 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 和两侧 SDK 头文件复核复位值与保留位（本篇）。
+5. **API/命令与工具链对照**：ESP32 classic：xTaskGetTickCountFromISR；uxTaskGetStackHighWaterMark；命令 `idf.py size-components`；STM32F4：HAL_GPIO_WritePin（任务心跳引脚）；DWT->CYCCNT（周期计数，按内核支持）；命令 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；阻塞/异步/回调语义、栈单位与设置宏要分别实现，命令版本以相应 SDK/内核帮助为准（本篇）。
+6. **主对照表、RTOS 差异表、双平台代码与测试方法**：主表 5 行按「栈水位与任务栈规划」维度并列出 ESP32 classic 与 STM32F4 的引脚/寄存器/API/错误/命令事实，RTOS 差异表按 RTOS API/中断优先级/时钟与 tick/看门狗/调度设定宏逐项对照，代码片段含 ESP32 classic 侧与 STM32F4 侧两份最小示例，复核卡/快照/示例向量均带定位码；先复核 esp_timer / esp_cpu_get_cycle_count（微秒与周期计数） 与 xTaskGetTickCount 的供电、时钟、栈预算与版本差异，按两侧分别跑最小用例并记录数据（本篇）。
+7. **五类主题跨平台交叉对照**：除本域调度与实时性（调度）外，同页还需复核 RTOS 内核与并发（RTOS）：ESP32 classic 运行 ESP-IDF v5.5.x 自带的 FreeRTOS，ESP32 classic 采用 ESP-IDF Free…；STM32F4）采用 FreeRTOS-Kernel（高发经 CMSIS-FreeRTOS/CMSIS-RTOS2 封装或 CubeM…；中断优先级与响应（中断优先级）：ESP32 classic 中断体系：GPIO 中断矩阵（GPIO_PINn_REG.INT_ENA + GPIO_STATUS），32 个 GPI…；STM32F4 中断控制器与优先级：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU 自动压栈、尾链，EXTI…；时钟树与定时源（时钟）：ESP32 classic 时钟树：80/160/240 MHz（CPU）+ APB 80 MHz，主晶振经 PLL 倍频产生 CPU 时钟，APB…；STM32F4 时钟树：HSI 16 MHz / HSE 4–26 MHz + PLL 最高 180 MHz（按型号），系统时钟 SYS…；看门狗与复位安全（看门狗）：ESP32 classic 看门狗体系：Task Watchdog（TWDT，esp_task_wdt）监控一个或多个任务（涵盖 IDLE 任务，配…；STM32F4 看门狗：IWDG（独立看门狗，由 LSI 驱动，12-bit 递减计数器 + 预分频，超时≈(Reload+1)×Pre…；两侧 RTOS、中断优先级、时钟源、看门狗与调度策略不同，改一个接口或设定时要同步复核其余主题并保留两平台回归记录（本篇）。
+8. **模块接线、探针与保护对照**：ESP32 classic：按键中断实验（普通 GPIO + 10k 上拉 + 100nF 去抖，避开 strapping 引脚）；状态指示 LED（普通 GPIO + 330 Ω–1 kΩ 限流电阻）；STM32F4：USB-TTL 串口（USART1 TX/RX 交叉 + 共地，或板载 ST-Link VCP）；SWO/ITM 调试引脚（M3/M4/M7 支持，接 ST-Link SWO 或逻辑分析仪）；按两侧电平决定电平转换/分压（5V↔3.3V 按实际）、TX/RX 交叉、SWD/调试引脚保留、共地与去耦；示波器/逻辑分析仪探头共地，比较两侧接线差异并优先选两侧都易复用的调试与测试方案（本表）。
+9. **错误码/现象与定位方法对照**：ESP32 classic：vTaskDelayUntil 的周期参数在任务被抢占过久后需处理 catch-up/丢周期；双核绑核不当导致单核过载/优先级反转或共享总线争用；栈水位不足导致打印/浮点/中断嵌套时栈溢出；STM32F4：栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault）；浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号）；HAL_Delay 在 ISR 或调度器启动前调用依赖 SysTick 导致卡死；把两侧错误归类为供电/时钟/引脚、优先级/标志未清、栈/堆耗尽、看门狗/低功耗，用 ESP32 classic 的 `idf.py --version` 与 STM32F4 的 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 留证（本表）。
+10. **边界条件、版本与低功耗/安全对照**：ESP32 classic：ESP32 classic 的调度分析以 tick、任务优先级与阻塞原因为核心：通过 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS + vTaskGetRunTimeStats 观察 CPU 占比，用 uxTaskGetStackHighWaterMark 查栈余量，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动；关闭/开启 Tickless Idle 会改变 tick 与唤醒行为，需重新测量功耗与定时误差；STM32F4：M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；M3/M4/M7 可用 DWT/SWO；低功耗需比较睡眠模式/唤醒源/调试器漏电，安全需按两侧量产要求关闭调试与默认口令；量产前以两侧 SDK/RTOS 版本复核边界条件与勘误（本篇）。
+11. **从 ESP32 classic 迁到 STM32F4 的 5 步方法与复验**：步骤 1 对照引脚/调试/电平/供电与中断优先级并建立映射表；步骤 2 重写时钟树、定时器/tick、看门狗与控制器寄存器/接口；步骤 3 迁移 RTOS/线程/队列/信号量/定时器 API 与设定宏；步骤 4 对照错误码/复位标志/日志/逻辑分析仪波形定位；步骤 5 在 STM32F4 上逐项复验任务周期、中断延迟、看门狗复位、低功耗与栈水位并记录版本与实测；任一步未通过都不算完成迁移，需回到对照表修订后再回归（本表）。
+12. **来源、核验日期与口径边界**：核验日期 2026-12-17，本篇编号；ESP32 classic 依据 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32 Series Datasheet v4.6 Pin Definitions，STM32F4 依据 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions；未在两侧官方手册/RTOS/内核文档/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、供电、时钟源、固件/SDK 版本与仪器（本篇）。
 
 ## 对照表
 
 | 对照维度 | ESP32 classic 做法/事实 | STM32F4 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| RTOS/中断控制器寄存器 | ESP32 classic：CONFIG_FREERTOS_IDLE_TIME_CORRECTION / CONFIG_FREERTOS_MAX_TASK_NAME_LEN（按 sdkconfig） | STM32F4：DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） | ESP32 classic 与 STM32F4 的差异：ESP32 classic 的调度分析以 tick、任务优先级与阻塞原因为核心：通过 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS + vTaskGetRunTimeStats 观察 CPU 占比，用 uxTaskGetStackHighWaterMark 查栈余量，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动；M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。 |
-| 时钟/复位/定时器寄存器 | ESP32 classic：esp_timer / esp_cpu_get_cycle_count()（微秒与周期计数） | STM32F4：ITM/TIM 或 SWO 配置（M3/M4/M7 的跟踪输出） | ESP32 classic 与 STM32F4 的差异：关闭/开启 Tickless Idle 会改变 tick 与唤醒行为，需重新测量功耗与定时误差；M3/M4/M7 可用 DWT/SWO；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。 |
-| 看门狗/低功耗寄存器 | ESP32 classic：RTC_CNTL_STATE0_REG（低功耗调度与唤醒） | STM32F4：RCC_AHB1ENR | ESP32 classic 与 STM32F4 的差异：高优先级实时任务应使用 vTaskDelayUntil 保持周期并避免动态内存分配；实时控制任务采用固定周期 vTaskDelayUntil、避免动态分配与阻塞等待，长耗时工作拆分或下调优先级；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。 |
-| 状态/错误标志 | ESP32 classic：ESP_ERR_INVALID_ARG（gpio_config 参数越界） | STM32F4：HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | ESP32 classic 与 STM32F4 的差异：ESP32 classic 的调度分析以 tick、任务优先级与阻塞原因为核心：通过 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS + vTaskGetRunTimeStats 观察 CPU 占比，用 uxTaskGetStackHighWaterMark 查栈余量，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动；STM32F4 的调度分析：用 vTaskGetRunTimeStats（需 configGENERATE_RUN_TIME_STATS 与周期计数器）估算 CPU 占用，用 uxTaskGetStackHighWaterMark 做栈预算，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动与中断延迟；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。 |
-| 配置顺序与回读 | ESP32 classic：FreeRTOS 配置：CONFIG_FREERTOS_HZ / CONFIG_FREERTOS_USE_TICKLESS_IDLE / CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS | STM32F4：FreeRTOSConfig.h：configTICK_RATE_HZ / configUSE_PREEMPTION / configUSE_TIME_SLICING / configUSE_TICKLESS_IDLE | ESP32 classic 与 STM32F4 的差异：关闭/开启 Tickless Idle 会改变 tick 与唤醒行为，需重新测量功耗与定时误差；M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。 |
+| RTOS/中断控制器寄存器 | ESP32 classic：CONFIG_FREERTOS_IDLE_TIME_CORRECTION / CONFIG_FREERTOS_MAX_TASK_NAME_LEN（按 sdkconfig） | STM32F4：DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） | ESP32 classic 与 STM32F4 的差异：ESP32 classic 的调度分析以 tick、任务优先级与阻塞原因为核心：通过 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS + vTaskGetRunTimeStats 观察 CPU 占比，用 uxTaskGetStackHighWaterMark 查栈余量，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动；M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。|
+| 时钟/复位/定时器寄存器 | ESP32 classic：esp_timer / esp_cpu_get_cycle_count（微秒与周期计数） | STM32F4：ITM/TIM 或 SWO 配置（M3/M4/M7 的跟踪输出） | ESP32 classic 与 STM32F4 的差异：关闭/开启 Tickless Idle 会改变 tick 与唤醒行为，需重新测量功耗与定时误差；M3/M4/M7 可用 DWT/SWO；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。|
+| 看门狗/低功耗寄存器 | ESP32 classic：RTC_CNTL_STATE0_REG（低功耗调度与唤醒） | STM32F4：RCC_AHB1ENR | ESP32 classic 与 STM32F4 的差异：高优先级实时任务应使用 vTaskDelayUntil 保持周期并避免动态内存分配；实时控制任务采用固定周期 vTaskDelayUntil、避免动态分配与阻塞等待，长耗时工作拆分或下调优先级；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。|
+| 状态/错误标志 | ESP32 classic：ESP_ERR_INVALID_ARG（gpio_config 参数越界） | STM32F4：HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | ESP32 classic 与 STM32F4 的差异：ESP32 classic 的调度分析以 tick、任务优先级与阻塞原因为核心：通过 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS + vTaskGetRunTimeStats 观察 CPU 占比，用 uxTaskGetStackHighWaterMark 查栈余量，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动；STM32F4 的调度分析：用 vTaskGetRunTimeStats（需 configGENERATE_RUN_TIME_STATS 与周期计数器）估算 CPU 占用，用 uxTaskGetStackHighWaterMark 做栈预算，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动与中断延迟；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。|
+| 配置顺序与回读 | ESP32 classic：FreeRTOS 配置：CONFIG_FREERTOS_HZ / CONFIG_FREERTOS_USE_TICKLESS_IDLE / CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS | STM32F4：FreeRTOSConfig.h：configTICK_RATE_HZ / configUSE_PREEMPTION / configUSE_TIME_SLICING / configUSE_TICKLESS_IDLE | ESP32 classic 与 STM32F4 的差异：关闭/开启 Tickless Idle 会改变 tick 与唤醒行为，需重新测量功耗与定时误差；M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；对照两侧寄存器/接口/命令后再在 STM32F4 侧跑最小验证（栈水位与任务栈规划）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照
 
@@ -85,7 +83,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32-WROOM-32E · R06-003
+// ESP-IDF v5.5.x · ESP32 classic · ESP32-WROOM-32E · 
 // 主题: 栈水位与任务栈规划
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -107,7 +105,7 @@ void r06_sched_init(void) {
 ### STM32F4 侧片段
 
 ```c
-// STM32F4 · STM32F407VGT6 · R06-003 | SDK: STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x
+// STM32F4 · STM32F407VGT6 ·  | SDK: STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x
 // 主题: 栈水位与任务栈规划
 #include "stm32f4xx_hal.h"
 static void periodic_task(void *arg) {
@@ -126,88 +124,88 @@ void r06_sched_start(void) {
 
 ## 使用与核验建议
 
-处理 ESP32 classic ↔ STM32F4（ESP32 classic ↔ STM32F4）的「栈水位与任务栈规划」时，把 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 作为入口、xTaskGetTickCount() 作为交叉核对项，按对照表与代码片段做最小 RTOS/实时性联调（本表 R06-003-cross-api-peripheral-scheduling）。 本页为跨平台对照，涉及 ESP32 classic 与 STM32F4；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步复验；宜先按适用范围与版本复核数据手册/参考手册/RTOS 文档，随后运行命令/代码片段做最小复验；R06-003 已在 2026-12-17 按官方文档口径复核，实板结果请记录测试条件与版本（本表编号 R06-003-cross-api-peripheral-scheduling）。
+处理 ESP32 classic ↔ STM32F4（ESP32 classic ↔ STM32F4）的「栈水位与任务栈规划」时，把 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪作为入口、xTaskGetTickCount 作为交叉核对项，按对照表与代码片段做最小 RTOS/实时性联调（本表）。本页为跨平台对照，涉及 ESP32 classic 与 STM32F4；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步复验；宜先按适用范围与版本复核数据手册/参考手册/RTOS 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记录测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault）（本篇 R06-003-cross-api-peripheral-scheduling 观察项）。
-- 浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号）（本篇 R06-003-cross-api-peripheral-scheduling 观察项）。
-- HAL_Delay 在 ISR 或调度器启动前调用依赖 SysTick 导致卡死（本篇 R06-003-cross-api-peripheral-scheduling 观察项）。
-- 电气边界：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准），焦点 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 的驱动能力、上下拉、耐压与复位/启动约束按本表数据手册复核，实板异常先断电量测再上电（本表 R06-003-cross-api-peripheral-scheduling）。
-- 版本边界：R06-003-cross-api-peripheral-scheduling 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/RTOS 设置在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建/RTOS 版本记录（本表 R06-003-cross-api-peripheral-scheduling）。
+- 栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault）（本篇观察项）。
+- 浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号）（本篇观察项）。
+- HAL_Delay 在 ISR 或调度器启动前调用依赖 SysTick 导致卡死（本篇观察项）。
+- 电气边界：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准），焦点 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪的驱动能力、上下拉、耐压与复位/启动约束按本表数据手册复核，实板异常先断电量测再上电（本表）。
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/RTOS 设置在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建/RTOS 版本记录（本表）。
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32 classic 与 STM32F4；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步验证；本页 R06-003-cross-api-peripheral-scheduling 迁移前先核对「栈水位与任务栈规划」涉及的 RTOS/中断优先级/时钟/看门狗/调度差异（焦点 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 与 xTaskGetTickCount()），先跑最小任务/中断/定时/看门狗用例，再逐项验证周期抖动、栈水位与低功耗；差异对照见下方 5 步方法。
+- 本表为跨平台对照，涉及 ESP32 classic 与 STM32F4；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步验证；本页迁移前先核对「栈水位与任务栈规划」涉及的 RTOS/中断优先级/时钟/看门狗/调度差异（焦点 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪与 xTaskGetTickCount），先跑最小任务/中断/定时/看门狗用例，再逐项验证周期抖动、栈水位与低功耗；差异对照见下方 5 步方法。
 
 ## 从 ESP32 classic 迁到 STM32F4 的 5 步方法与验证
 
-- 步骤 1（引脚/调试/电平）：对照 ESP32 classic 与 STM32F4 的调试接口、引脚复用、电平与供电，建立逐引脚映射表并标出 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 与 xTaskGetTickCount() 的差异（R06-003-cross-api-peripheral-scheduling）。
-- 步骤 2（时钟/中断/看门狗/寄存器）：把 ESP32 classic 的时钟树、中断优先级与看门狗配置改写为 STM32F4 对应寄存器/接口，逐项回读并测节拍（R06-003-cross-api-peripheral-scheduling）。
-- 步骤 3（RTOS/API/配置宏）：把 ESP32 classic 的 xTaskGetTickCountFromISR() 改写为 STM32F4 的 HAL_GPIO_WritePin()（任务心跳引脚），迁移任务/队列/信号量/定时器与配置宏（R06-003-cross-api-peripheral-scheduling）。
-- 步骤 4（错误码/日志/波形）：对照两侧 vTaskDelayUntil 的周期参数在任务被抢占过久后需处理 catch-up/丢周期 与 栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault），用 `idf.py size-components` 与 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 留证并定位（R06-003-cross-api-peripheral-scheduling）。
-- 步骤 5（验证/回归）：在 STM32F4 上验证任务周期、中断延迟、看门狗复位、低功耗与栈水位，记录两侧版本、实测值与失败案例，未通过则回到对照表修订（R06-003-cross-api-peripheral-scheduling）。
+- 步骤 1（引脚/调试/电平）：对照 ESP32 classic 与 STM32F4 的调试接口、引脚复用、电平与供电，建立逐引脚映射表并标出 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪与 xTaskGetTickCount 的差异。
+- 步骤 2（时钟/中断/看门狗/寄存器）：把 ESP32 classic 的时钟树、中断优先级与看门狗配置改写为 STM32F4 对应寄存器/接口，逐项回读并测节拍。
+- 步骤 3（RTOS/API/配置宏）：把 ESP32 classic 的 xTaskGetTickCountFromISR 改写为 STM32F4 的 HAL_GPIO_WritePin（任务心跳引脚），迁移任务/队列/信号量/定时器与配置宏。
+- 步骤 4（错误码/日志/波形）：对照两侧 vTaskDelayUntil 的周期参数在任务被抢占过久后需处理 catch-up/丢周期与栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault），用 `idf.py size-components` 与 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 留证并定位。
+- 步骤 5（验证/回归）：在 STM32F4 上验证任务周期、中断延迟、看门狗复位、低功耗与栈水位，记录两侧版本、实测值与失败案例，未通过则回到对照表修订。
 
-## R06 RTOS/中断/时钟实作任务单（R06-003）
+## RTOS/中断/时钟实作任务单
 
-- 任务 A（ESP32 classic ↔ STM32F4）：围绕「栈水位与任务栈规划」在 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并复核 `DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用）` 的读回值（R06-003-cross-api-peripheral-scheduling）。
-- 任务 B：以 xTaskGetTickCount() 作交叉核对，对照 `ITM/TIM 或 SWO 设置（M3/M4/M7 的跟踪输出）` 与 `PA13/PA14（SWDIO/SWCLK）` 核对时钟/电平/中断优先级/看门狗状态标志，记录 R06-003 实测数据与日志（R06-003-cross-api-peripheral-scheduling）。
-- 任务 C：构造「vTaskDelayUntil 周期落后未处理导致任务堆积或丢周期」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/波形截图（R06-003-cross-api-peripheral-scheduling）。
-- 验收记录：型号 ESP32 classic ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：调度与实时性（交叉五类）｜R06-003｜本表 R06-003-cross-api-peripheral-scheduling｜核验人/日期：______。
+- 任务 A（ESP32 classic ↔ STM32F4）：围绕「栈水位与任务栈规划」在 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并复核 `DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用）` 的读回值。
+- 任务 B：以 xTaskGetTickCount 作交叉核对，对照 `ITM/TIM 或 SWO 设置（M3/M4/M7 的跟踪输出）` 与 `PA13/PA14（SWDIO/SWCLK）` 核对时钟/电平/中断优先级/看门狗状态标志，记录实测数据与日志。
+- 任务 C：构造「vTaskDelayUntil 周期落后未处理导致任务堆积或丢周期」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记录：型号 ESP32 classic ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：调度与实时性（交叉五类）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R06-003 复核命令单 | ESP32 classic ↔ STM32F4 | ESP32 classic ↔ STM32F4
+#  复核命令单 | ESP32 classic ↔ STM32F4 | ESP32 classic ↔ STM32F4
 # 主题: 栈水位与任务栈规划 | 域: 调度与实时性 | 焦点: SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler
-echo 'verify R06-003 done'
+echo 'verify  done'
 ```
 
-## R06 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚/调试组合 | USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList）；PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1） | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） / SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 的复用、电平、调试口与时钟约束 | R06-003-P847 |
-| RTOS/中断/时钟配置（示例） | 优先级示例 10；tick 示例 3 ms；超时示例 2192 ms | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） / RCC_AHB1ENR；示例位域 0x2E，按 ESP32 Technical Reference Manual v5.3 读回 | R06-003-R613 |
-| 看门狗/栈/参数示例（非默认值） | 看门狗超时示例 2568 ms；栈/队列深度示例 4 | 示例值仅用于记录模板，实板按目标时钟/RTOS 配置重算 | R06-003-T292 |
-| 保护/恢复与错误项 | 错误示例：浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号）；复位恢复/重试上限示例 3 次 | 先断电量电平与时钟，再回读寄存器与日志后重试 | R06-003-E790 |
-| 复核命令与证据 | `cmake --build build --target firmware` | ESP32 classic ↔ STM32F4；保留日志/波形/寄存器读回与版本 | R06-003-C525 |
+| 本页引脚/调试组合 | USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList）；PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1） | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） / SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪的复用、电平、调试口与时钟约束 | |
+| RTOS/中断/时钟配置（示例） | 优先级示例 10；tick 示例 3 ms；超时示例 2192 ms | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） / RCC_AHB1ENR；示例位域 0x2E，按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 看门狗/栈/参数示例（非默认值） | 看门狗超时示例 2568 ms；栈/队列深度示例 4 | 示例值仅用于记录模板，实板按目标时钟/RTOS 配置重算 | |
+| 保护/恢复与错误项 | 错误示例：浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号）；复位恢复/重试上限示例 3 次 | 先断电量电平与时钟，再回读寄存器与日志后重试 | |
+| 复核命令与证据 | `cmake --build build --target firmware` | ESP32 classic ↔ STM32F4；保留日志/波形/寄存器读回与版本 | |
 
-- 本页核对顺序：USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList） → DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） → 浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号） → `cmake --build build --target firmware`；每步记录 2026-12-17 版本号、板卡/供电/时钟源与实测条件（本页 R06-003-cross-api-peripheral-scheduling）。
-- 本页唯一编号：R06-003-cross-api-peripheral-scheduling-8277；与同细分同表型其他页的核对卡参数不同，便于抽检定位。
-- 参数说明：表中的优先级/间隔/超时/分频/寄存器位域为记录模板示例，不是芯片或 RTOS 默认值；实际值须按官方手册、RTOS 文档与实板测量回填，本页焦点 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪（本页 R06-003-cross-api-peripheral-scheduling）。
+- 本页核对顺序：USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList） → DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） → 浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号） → `cmake --build build --target firmware`；每步记录 2026-12-17 版本号、板卡/供电/时钟源与实测条件（本页）。
+- 本页唯一与同细分同表型其他页的核对卡参数不同，便于抽检定位。
+- 参数说明：表中的优先级/间隔/超时/分频/寄存器位域为记录模板示例，不是芯片或 RTOS 默认值；实际值须按官方手册、RTOS 文档与实板测量回填，本页焦点 SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪（本页）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 复核命令 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 快照 1（调度与实时性） | 普通 GPIO 任务心跳/周期测量点（逻辑分析仪或示波器） | configGENERATE_RUN_TIME_STATS / configUSE_TRACE_FACILITY / configCHECK_FOR_STACK_OVERFLOW | osDelay() / osThreadGetCount() | TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | `arm-none-eabi-gcc --version` | R06-003-cross-api-peripheral-scheduling-S1-1622 |
-| 快照 2（调度与实时性） | SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 | SysTick（RTOS tick）与 TIMx（HAL 时基/高精度计时） | HAL_GPIO_WritePin()（任务心跳引脚） | vTaskDelayUntil 周期落后未处理导致任务堆积或丢周期 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | R06-003-cross-api-peripheral-scheduling-S2-9922 |
-| 快照 3（调度与实时性） | USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList） | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） | DWT->CYCCNT（周期计数，按内核支持） | 高优先级任务忙等导致低优先级任务/IDLE 饥饿（含看门狗复位） | `cmake --build build --target firmware` | R06-003-cross-api-peripheral-scheduling-S3-8279 |
-| 快照 4（调度与实时性） | 3V3 电源去耦（高主频/双核瞬态） | ITM/TIM 或 SWO 配置（M3/M4/M7 的跟踪输出） | HAL_SuspendTick() / HAL_ResumeTick() | 栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | R06-003-cross-api-peripheral-scheduling-S4-6640 |
-| 快照 5（调度与实时性） | PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1） | RCC_AHB1ENR | vTaskDelay() | 浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号） | `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` | R06-003-cross-api-peripheral-scheduling-S5-3749 |
-| 快照 6（调度与实时性） | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） | RCC_APB1ENR | vTaskDelayUntil() | HAL_Delay 在 ISR 或调度器启动前调用依赖 SysTick 导致卡死 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | R06-003-cross-api-peripheral-scheduling-S6-9961 |
-| 快照 7（调度与实时性） | PA13/PA14（SWDIO/SWCLK） | FreeRTOSConfig.h：configTICK_RATE_HZ / configUSE_PREEMPTION / configUSE_TIME_SLICING / configUSE_TICKLESS_IDLE | xTaskGetTickCount() | HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A8 vTaskDelay` | R06-003-cross-api-peripheral-scheduling-S7-4145 |
-| 快照 8（调度与实时性） | PD12–PD15（TIM4_CH1–4，LED） | configGENERATE_RUN_TIME_STATS / configUSE_TRACE_FACILITY / configCHECK_FOR_STACK_OVERFLOW | uxTaskGetStackHighWaterMark() | EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | `arm-none-eabi-gcc --version` | R06-003-cross-api-peripheral-scheduling-S8-7238 |
-| 快照 9（调度与实时性） | 普通 GPIO 任务心跳/周期测量点（逻辑分析仪或示波器） | SysTick（RTOS tick）与 TIMx（HAL 时基/高精度计时） | vTaskGetRunTimeStats() | TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | R06-003-cross-api-peripheral-scheduling-S9-4242 |
-| 快照 10（调度与实时性） | SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） | vTaskList() | vTaskDelayUntil 周期落后未处理导致任务堆积或丢周期 | `cmake --build build --target firmware` | R06-003-cross-api-peripheral-scheduling-S10-8920 |
+| 快照 1（调度与实时性） | 普通 GPIO 任务心跳/周期测量点（逻辑分析仪或示波器） | configGENERATE_RUN_TIME_STATS / configUSE_TRACE_FACILITY / configCHECK_FOR_STACK_OVERFLOW | osDelay / osThreadGetCount | TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | `arm-none-eabi-gcc --version` | |
+| 快照 2（调度与实时性） | SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 | SysTick（RTOS tick）与 TIMx（HAL 时基/高精度计时） | HAL_GPIO_WritePin（任务心跳引脚） | vTaskDelayUntil 周期落后未处理导致任务堆积或丢周期 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | |
+| 快照 3（调度与实时性） | USART1/VCP 日志输出（vTaskGetRunTimeStats/vTaskList） | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） | DWT->CYCCNT（周期计数，按内核支持） | 高优先级任务忙等导致低优先级任务/IDLE 饥饿（含看门狗复位） | `cmake --build build --target firmware` | |
+| 快照 4（调度与实时性） | 3V3 电源去耦（高主频/双核瞬态） | ITM/TIM 或 SWO 配置（M3/M4/M7 的跟踪输出） | HAL_SuspendTick / HAL_ResumeTick | 栈溢出（configCHECK_FOR_STACK_OVERFLOW=2 触发钩子或 HardFault） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | |
+| 快照 5（调度与实时性） | PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1） | RCC_AHB1ENR | vTaskDelay | 浮点上下文保存/FPU 栈增长未计入任务栈导致溢出（M4F/M7/M33 带 FPU 型号） | `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` | |
+| 快照 6（调度与实时性） | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） | RCC_APB1ENR | vTaskDelayUntil | HAL_Delay 在 ISR 或调度器启动前调用依赖 SysTick 导致卡死 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | |
+| 快照 7（调度与实时性） | PA13/PA14（SWDIO/SWCLK） | FreeRTOSConfig.h：configTICK_RATE_HZ / configUSE_PREEMPTION / configUSE_TIME_SLICING / configUSE_TICKLESS_IDLE | xTaskGetTickCount | HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A8 vTaskDelay` | |
+| 快照 8（调度与实时性） | PD12–PD15（TIM4_CH1–4，LED） | configGENERATE_RUN_TIME_STATS / configUSE_TRACE_FACILITY / configCHECK_FOR_STACK_OVERFLOW | uxTaskGetStackHighWaterMark | EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | `arm-none-eabi-gcc --version` | |
+| 快照 9（调度与实时性） | 普通 GPIO 任务心跳/周期测量点（逻辑分析仪或示波器） | SysTick（RTOS tick）与 TIMx（HAL 时基/高精度计时） | vTaskGetRunTimeStats | TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | |
+| 快照 10（调度与实时性） | SWO/ITM 或 GPIO 翻转测量点用于任务切换/中断追踪 | DWT->CYCCNT / CoreDebug->DEMCR（周期计数与跟踪，M3/M4/M7 支持；M0/M0+ 不可用） | vTaskList | vTaskDelayUntil 周期落后未处理导致任务堆积或丢周期 | `cmake --build build --target firmware` | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PERIOD=27ms JITTER=27us LOAD=64% SWITCH=9us DL=0x07` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V302 |
-| V2 | `PERIOD=27ms JITTER=130us LOAD=13% SWITCH=11us DL=0x1C` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V830 |
-| V3 | `PERIOD=30ms JITTER=59us LOAD=15% SWITCH=18us DL=0x2F` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V320 |
-| V4 | `PERIOD=9ms JITTER=181us LOAD=82% SWITCH=26us DL=0x87` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V051 |
-| V5 | `PERIOD=31ms JITTER=148us LOAD=90% SWITCH=1us DL=0xE8` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V166 |
-| V6 | `PERIOD=48ms JITTER=76us LOAD=35% SWITCH=20us DL=0x32` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V454 |
-| V7 | `PERIOD=26ms JITTER=151us LOAD=84% SWITCH=3us DL=0x96` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V358 |
-| V8 | `PERIOD=1ms JITTER=70us LOAD=37% SWITCH=30us DL=0x3F` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V160 |
-| V9 | `PERIOD=20ms JITTER=173us LOAD=64% SWITCH=6us DL=0x50` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V508 |
-| V10 | `PERIOD=23ms JITTER=90us LOAD=70% SWITCH=3us DL=0x41` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | R06-003-V113 |
+| V1 | `PERIOD=27ms JITTER=27us LOAD=64% SWITCH=9us DL=0x07` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V2 | `PERIOD=27ms JITTER=130us LOAD=13% SWITCH=11us DL=0x1C` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V3 | `PERIOD=30ms JITTER=59us LOAD=15% SWITCH=18us DL=0x2F` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V4 | `PERIOD=9ms JITTER=181us LOAD=82% SWITCH=26us DL=0x87` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V5 | `PERIOD=31ms JITTER=148us LOAD=90% SWITCH=1us DL=0xE8` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V6 | `PERIOD=48ms JITTER=76us LOAD=35% SWITCH=20us DL=0x32` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V7 | `PERIOD=26ms JITTER=151us LOAD=84% SWITCH=3us DL=0x96` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V8 | `PERIOD=1ms JITTER=70us LOAD=37% SWITCH=30us DL=0x3F` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V9 | `PERIOD=20ms JITTER=173us LOAD=64% SWITCH=6us DL=0x50` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
+| V10 | `PERIOD=23ms JITTER=90us LOAD=70% SWITCH=3us DL=0x41` | 任务周期/抖动/CPU 负载/切换耗时记录模板 | |
 
 ## 来源与口径
 
@@ -216,7 +214,7 @@ echo 'verify R06-003 done'
 - Espressif ESP32 Series Datasheet v4.6 Pin Definitions
 - ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions
 
-- 口径说明（R06-003-cross-api-peripheral-scheduling）：适用 ESP32 classic ↔ STM32F4，主题「栈水位与任务栈规划」，域 调度与实时性 与交叉五类实时主题；所有寄存器/引脚/命令/API/RTOS 优先级/时钟/看门狗参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32 classic ↔ STM32F4，主题「栈水位与任务栈规划」，域调度与实时性与交叉五类实时主题；所有寄存器/引脚/命令/API/RTOS 优先级/时钟/看门狗参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -225,5 +223,9 @@ echo 'verify R06-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R06-004（同系列同表型）](./r06-cross-api-periph-004.md)
-- [上一轮同类速查表 R05](./r05-cross-api-periph-003.md)
+- [相关速查表：（同系列同表型）](./r06-cross-api-periph-004.md)
+- [上一轮同类速查表](./r05-cross-api-periph-003.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：看门](./r06-cross-api-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：RTO](./r06-cross-api-periph-004.md)

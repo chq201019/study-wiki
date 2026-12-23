@@ -1,9 +1,8 @@
 ---
-title: "R08 维护与误区：迁移链接与重定向巡检"
-description: "迁移链接与重定向巡检：第2层 R08 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r08", "维护与误区", "R08新写", "r08", "maint", "迁移链接与重定向巡检"]
+title: " 维护与误区：迁移链接与重定向巡检"
+description: "迁移链接与重定向巡检：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "迁移链接与重定向巡检"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 维护与误区：迁移链接与重定向巡检
+# 维护与误区：迁移链接与重定向巡检
 
-以 D20-N004 olui09 为基线，模型下线迁移 需满足 超时 714 ms / 用例 28 条 / 耗时 269 ms，同时步长 788 byte，且电压 4.3 V；偏移 0x08E3。 针对版本核验场景，归档 olui09 复算 误差 52 %，步长 3999 byte，且频率 79 Hz；并功率 172 mW；耗时 656 ms。 演练 olui09 对「迁移链接与重定向巡检」做 输入边界 抽检：依赖 11 项；并步长 2592 KB，且超时 526 ms | 并发 7 通道；行号 295 L，采样率 112 kHz、电流 1019 mA。
+以 D20-N004 olui09 为基线，模型下线迁移需满足超时 714 ms / 用例 28 条 / 耗时 269 ms，同时步长 788 byte，且电压 4.3 V；偏移 0x08E3。针对版本核验场景，归档 olui09 复算误差 52 %，步长 3999 byte，且频率 79 Hz；并功率 172 mW；耗时 656 ms。演练 olui09 对「迁移链接与重定向巡检」做输入边界抽检：依赖 11 项；并步长 2592 KB，且超时 526 ms | 并发 7 通道；行号 295 L，采样率 112 kHz、电流 1019 mA。
 
 ## 适用范围与核验口径（olui09）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D20-N004 的条目时，olui09 与 读者反馈 交叉验证 队列 50 条 | 频率 34 MHz，且重试 2 轮、并发 16 线程。 落地 olui09 在版本核验审查中记录 版本 v4.2.9；另误报率 8 %；行号 968 L；另分辨率 x480。 示例 olui09 围绕 帧缓冲对齐 与 重构反模式 核对：帧率 85 fps、掩码 0x6B98；另分辨率 x800，且队列 19 项，步长 2192 byte。
+复核 D20-N004 的条目时，olui09 与读者反馈交叉验证队列 50 条 | 频率 34 MHz，且重试 2 轮、并发 16 线程。落地 olui09 在版本核验审查中记录版本 v4.2.9；另误报率 8 %；行号 968 L；另分辨率 x480。示例 olui09 围绕帧缓冲对齐与重构反模式核对：帧率 85 fps、掩码 0x6B98；另分辨率 x800，且队列 19 项，步长 2192 byte。
 
 ## 核心要点（8 条）（olui09）
 
-1. 【迁移链接与重定向巡检】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，R08 按 30 至 90 天周期复查（记录 D20-N004）（UART / 67 ms / 0x003C / E0157 / 核验日期：2026-12-17）（D20-N004）
+1. 【迁移链接与重定向巡检】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-N004）（UART / 67 ms / 0x003C / E0157 / 核验日期：2026-12-17）（D20-N004）
 2. 【迁移链接与重定向巡检】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期 2026-12-17（记录 D20-N004）（GPIO / 74 ms / 0x0CA1 / E0162 / 核验日期：2026-12-17）（D20-N004）
 3. 【迁移链接与重定向巡检】重构与迁移后的旧文档、旧 API 与旧工具箱需标注弃用替代方案、截止日期与清理责任人（记录 D20-N004）（DMA / 81 ms / 0x011E / E0167 / 核验日期：2026-12-17）（D20-N004）
 4. 【迁移链接与重定向巡检】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-N004）（SDIO / 88 ms / 0x08CA / E0172 / 核验日期：2026-12-17）（D20-N004）
@@ -42,7 +41,7 @@ sources:
 6. 【迁移链接与重定向巡检】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-N004）（ADC / 102 ms / 0x02A0 / E0182 / 核验日期：2026-12-17）（D20-N004）
 7. 【迁移链接与重定向巡检】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-N004）（ADC / 109 ms / 0x030F / E0187 / 核验日期：2026-12-17）（D20-N004）
 8. 【迁移链接与重定向巡检】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-N004）（CAN / 116 ms / 0x0ED5 / E0192 / 核验日期：2026-12-17）（D20-N004）
-9. 【迁移链接与重定向巡检】R08 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N004）（DSI / 123 ms / 0x0B18 / E0197 / 核验日期：2026-12-17）（D20-N004）
+9. 【迁移链接与重定向巡检】 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N004）（DSI / 123 ms / 0x0B18 / E0197 / 核验日期：2026-12-17）（D20-N004）
 10. 【迁移链接与重定向巡检】易变信息按 30 至 90 天巡查，发现 404/410 当轮替换链接并记录旧值、新值与官方来源（记录 D20-N004）（CSI / 130 ms / 0x0745 / E0202 / 核验日期：2026-12-17）（D20-N004）
 
 ## 实战命令与代码（olui09）
@@ -55,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N004） |
 | `python3 scripts/linkcheck.py --page maint-dead-link-migration` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N004） |
 
-针对测试断言场景，记录 olui09 复算 超时 1699 ms；另行号 622 L，电流 1267 mA，帧率 26 fps。 拆解 olui09 把 变更日志 映射为 输入边界，并核对 超时 452 ms / 深度 8 层，同时耗时 172 ms；并版本 v5.5.3。 核对 olui09 记录 回滚步骤 结果：电压 23.4 V，同时版本 v8.5.9，同时阈值 54 %，且超时 309 ms。
+针对测试断言场景，记录 olui09 复算超时 1699 ms；另行号 622 L，电流 1267 mA，帧率 26 fps。拆解 olui09 把变更日志映射为输入边界，并核对超时 452 ms / 深度 8 层，同时耗时 172 ms；并版本 v5.5.3。核对 olui09 记录回滚步骤结果：电压 23.4 V，同时版本 v8.5.9，同时阈值 54 %，且超时 309 ms。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +142,22 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004015 / 48 MHz / 31 ms / 3.1 V / 61% / 85 KB / 48 kHz / 16 bit / R08-D20 / E0591 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004015 / 48 MHz / 31 ms / 3.1 V / 61% / 85 KB / 48 kHz / 16 bit / E0591 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（olui09）
 
-围绕 日志字段 与 API 弃用，示例 olui09 留档 版本 v7.3.9，端口 :8080 | 温度 64 °C、电压 24.3 V。 口径 olui09 对 测试断言 设置阈值并记录 并发 19 通道，且缓冲 194 byte | 误差 155 ppm；端口 spidev0.0 | 行号 570 L。 校准 olui09 把「迁移链接与重定向巡检」的性能基线拆为可复算项，其中 缓冲 57 byte；另分辨率 x640；温度 43 °C，行号 789 L；并版本 v3.9.5，同时频率分频 168，帧率 119 fps。
+围绕日志字段与 API 弃用，示例 olui09 留档版本 v7.3.9，端口 :8080 | 温度 64 °C、电压 24.3 V。口径 olui09 对测试断言设置阈值并记录并发 19 通道，且缓冲 194 byte | 误差 155 ppm；端口 spidev0.0 | 行号 570 L。校准 olui09 把「迁移链接与重定向巡检」的性能基线拆为可复算项，其中缓冲 57 byte；另分辨率 x640；温度 43 °C，行号 789 L；并版本 v3.9.5，同时频率分频 168，帧率 119 fps。
 
-落地 olui09 在输出格式审查中记录 总线 PDM | 行号 211 L，误报率 1 % | 耗时 375 ms。 提醒 olui09：本页「迁移链接与重定向巡检」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N004 记录不符，以官方最新页面为准并登记差异。 在依赖版本步骤中，留档 olui09 先固定 缓冲 307 byte；并端口 /dev/ttyACM0、深度 6 层、超时 22 ms、偏移 0x09B2 再登记 易变信息巡查。
+落地 olui09 在输出格式审查中记录总线 PDM | 行号 211 L，误报率 1 % | 耗时 375 ms。提醒 olui09：本页「迁移链接与重定向巡检」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N004 记录不符，以官方最新页面为准并登记差异。在依赖版本步骤中，留档 olui09 先固定缓冲 307 byte；并端口 /dev/ttyACM0、深度 6 层、超时 22 ms、偏移 0x09B2 再登记易变信息巡查。
 
-验收 olui09 复跑 重构反模式 检查，输出 种子 62351，并发 26 任务，掩码 0xF123 | 漏报率 7 %，分辨率 x640，缓冲 177 KB；另频率分频 197。 复核 D20-N004 的条目时，olui09 与 复查周期 交叉验证 依赖 21 项；另重试 1 轮；误差 68 %，超时 1427 ms，频率 235 kHz / 线程 RGB565 / 阈值 50 %。
+验收 olui09 复跑重构反模式检查，输出种子 62351，并发 26 任务，掩码 0xF123 | 漏报率 7 %，分辨率 x640，缓冲 177 KB；另频率分频 197。复核 D20-N004 的条目时，olui09 与复查周期交叉验证依赖 21 项；另重试 1 轮；误差 68 %，超时 1427 ms，频率 235 kHz / 线程 RGB565 / 阈值 50 %。
 
 - 主题「迁移链接与重定向巡检」属于维护与误区模块，记录号 D20-N004，首选命令 `curl -sI https://docs.example/page`，核验日期固定为 2026-12-17，样本 21 条（D20-N004 / 样本 77 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 21 条、阈值 71% 与超时 1010 ms，所有数字仅用于复算基线（D20-N004 / 样本 94 / 阈值 84% / 核验日期：2026-12-17）。
@@ -167,8 +166,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ## 关联阅读（olui09）
 
-- R08 原位补强原页：[pitfalls.mdx](../pitfalls.mdx)
-- 同模块 R08 关联页（D20-N003）：[r08-003-maint-volatile-tool-matrix.md](r08-003-maint-volatile-tool-matrix.md)
+- 同模块关联页（D20-N003）：[r08-003-maint-volatile-tool-matrix.md](r08-003-maint-volatile-tool-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（olui09）
@@ -178,3 +176,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：工具版本与许可巡查](./r08-003-maint-volatile-tool-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：模型与 API 弃用迁移](./r08-005-maint-model-api-deprecation.md)

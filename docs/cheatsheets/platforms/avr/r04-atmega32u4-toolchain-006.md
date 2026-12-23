@@ -1,6 +1,6 @@
 ---
-title: "ATmega32U4 工具链命令速查表：ADC 校准与线性化（命令与验证）（Arduino Leonardo · R04-006）"
-description: "ATmega32U4 工具链命令速查表：ADC 校准与线性化（命令与验证）；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 工具链命令速查表：ADC 校准与线性化（命令与验证）（Arduino Leonardo）"
+description: "ATmega32U4 工具链命令速查表：ADC 校准与线性化（命令与验证）；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
@@ -8,12 +8,10 @@ tags:
   - "series/atmega32u4"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega32u4"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Leonardo / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -24,9 +22,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 工具链命令速查表：ADC 校准与线性化（命令与验证）（Arduino Leonardo · R04-006）
+# ATmega32U4 工具链命令速查表：ADC 校准与线性化（命令与验证）（Arduino Leonardo）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-006 ｜ **本页**：R04-006-atmega32u4-toolchain-adc
+> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,14 +35,14 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 ADC/模拟采样：ADC0–ADC12（PF0–PF1、PF4–PF7、PK0–PK4 等，按封装），10 位 SAR；参考可选 AVCC/内部 1.1V/AREF
 - 表型/平台组：工具链命令（avr / atmega32u4）
 - 核验日期：2026-12-16
-- 本表编号：R04-006-atmega32u4-toolchain-adc
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜ADC 校准与线性化（命令与测试）**：ATmega32U4（适用 Arduino Leonardo）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「ADC 校准与线性化（命令与测试）」（ADC/模拟采样）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-006-atmega32u4-toolchain-adc。
+1. **主题定位与适用范围｜ADC 校准与线性化（命令与测试）**：ATmega32U4（适用 Arduino Leonardo）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「ADC 校准与线性化（命令与测试）」（ADC/模拟采样）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **ADC 校准与线性化（命令与复验）｜工具链与版本基线**：ATmega32U4 运用 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA；8-bit AVR + 片上 USB 控制器，32 KB Flash（USB Bootloader 占约 4 KB）、2.5 KB SRAM、1 KB EEPROM。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **ADC 校准与线性化（命令与测试）｜安装与版本查验**：avr-objdump -d firmware.elf | grep -A15 __vector_1；avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **ADC 校准与线性化（命令与测试）｜目标/外设设定**：量产签核前复核 avr-objdump -d firmware.elf | grep -A15 __vector_1 相应的 ADC/模拟采样 外设启用、引脚与时钟设定；ADCH、DIDR0 在菜单/设备树/初始化代码中校验。
+4. **ADC 校准与线性化（命令与测试）｜目标/外设设定**：量产签核前复核 avr-objdump -d firmware.elf | grep -A15 __vector_1 相应的 ADC/模拟采样外设启用、引脚与时钟设定；ADCH、DIDR0 在菜单/设备树/初始化代码中校验。
 5. **ADC 校准与线性化（命令与测试）｜构建与烧录命令**：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；avr-size --format=avr --mcu=atmega32u4 firmware.elf。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **ADC 校准与线性化（命令与复验）｜调试与寄存器查看**：avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i；用调试器 halt 后读 ADCH 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **ADC 校准与线性化（命令与测试）｜波形与日志测试**：参考可选 AVCC/内部 1.1V/AREF，AVCC 加 100nF+10uF，AREF 加 100nF；用示波器/万用表/逻辑分析仪复核 A3/PF4（ADC4） 与 A4/PF1（ADC1，I2C SDA 复用） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
@@ -58,16 +56,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（ADC 校准与线性化（命令与验证）） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-006 焦点: A3/PF4（ADC4）；版本 2026-12-16 核验 |
-| 目标配置/编译（ADC 校准与线性化（命令与验证）） | `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-006 焦点: A4/PF1（ADC1，I2C SDA 复用）；版本 2026-12-16 核验 |
-| 烧录/下载（ADC 校准与线性化（命令与验证）） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-006 焦点: A5/PF0（ADC0，I2C SCL 复用）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（ADC 校准与线性化（命令与验证）） | `avr-size --format=avr --mcu=atmega32u4 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-006 焦点: A0/PF7（ADC7）；版本 2026-12-16 核验 |
-| 波形/日志验证（ADC 校准与线性化（命令与验证）） | `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R04-006 焦点: A1/PF6（ADC6）；版本 2026-12-16 核验 |
+| 版本/环境检查（ADC 校准与线性化（命令与验证）） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A3/PF4（ADC4）；版本 2026-12-16 核验 |
+| 目标配置/编译（ADC 校准与线性化（命令与验证）） | `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A4/PF1（ADC1，I2C SDA 复用）；版本 2026-12-16 核验 |
+| 烧录/下载（ADC 校准与线性化（命令与验证）） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A5/PF0（ADC0，I2C SCL 复用）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（ADC 校准与线性化（命令与验证）） | `avr-size --format=avr --mcu=atmega32u4 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A0/PF7（ADC7）；版本 2026-12-16 核验 |
+| 波形/日志验证（ADC 校准与线性化（命令与验证）） | `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A1/PF6（ADC6）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-006 · ATmega32U4 · ADC/模拟采样 工具链 | 核验日期 2026-12-16
+#  · ATmega32U4 · ADC/模拟采样 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA
 # 主题: ADC 校准与线性化（命令与验证） | 适用: Arduino Leonardo
 avr-objdump -d firmware.elf | grep -A15 __vector_1
@@ -76,85 +74,85 @@ avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
-echo 'verify R04-006 adc atmega32u4 done'
+echo 'verify  adc atmega32u4 done'
 ```
 
 ## 使用与核验建议
 
-围绕 ATmega32U4 的「ADC 校准与线性化（命令与复验）」，先在实板或仿真中复验 avr-objdump -d firmware.elf / grep -A15 __vector_1，再对照 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-006-atmega32u4-toolchain-adc）。
+围绕 ATmega32U4 的「ADC 校准与线性化（命令与复验）」，先在实板或仿真中复验 avr-objdump -d firmware.elf / grep -A15 __vector_1，再对照 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- 未先读 ADCL 再读 ADCH 导致结果锁存错误（本篇 R04-006-atmega32u4-toolchain-adc 观察项）。
-- 模拟引脚输入超过 VCC/AREF 损坏（本篇 R04-006-atmega32u4-toolchain-adc 观察项）。
-- ADC 中断标志 ADIF 未清导致重复进中断（本页 R04-006-atmega32u4-toolchain-adc 观察项）。
-- 复现边界：R04-006 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇 R04-006-atmega32u4-toolchain-adc）
-- 版本边界：R04-006-atmega32u4-toolchain-adc 以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 未先读 ADCL 再读 ADCH 导致结果锁存错误（本篇观察项）。
+- 模拟引脚输入超过 VCC/AREF 损坏（本篇观察项）。
+- ADC 中断标志 ADIF 未清导致重复进中断（本页观察项）。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇）
+- 版本边界：以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-006-atmega32u4-toolchain-adc 迁移前先查验「ADC 校准与线性化（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 avr-objdump -d firmware.elf | grep -A15 __vector_1 与 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「ADC 校准与线性化（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 avr-objdump -d firmware.elf | grep -A15 __vector_1 与 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-006）
+## 模拟/功率实作任务单
 
 - 任务 A（Arduino Leonardo）：围绕「ADC 校准与线性化（命令与复验）」在 avr-objdump -d firmware.elf / grep -A15 __vector_1 上搭建最小复验，记录 `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 的输出，并查验 `DIDR0` 的读回值。
-- 任务 B：以 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作交叉查验，对照 `ADCSRB` 与 `A2/PF5（ADC5）` 查验波形、电平与状态标志，记录 R04-006 实测数据。
+- 任务 B：以 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作交叉查验，对照 `ADCSRB` 与 `A2/PF5（ADC5）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「未先读 ADCL 再读 ADCH 导致结果锁存错误」边界场景，按本页定位步骤排查并用 `avr-size --format=avr --mcu=atmega32u4 firmware.elf` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-006｜本篇 R04-006-atmega32u4-toolchain-adc｜核验人/日期：______。
+- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-006 复核命令单 | ATmega32U4 | Arduino Leonardo
+#  复核命令单 | ATmega32U4 | Arduino Leonardo
 # 主题: ADC 校准与线性化（命令与验证） | 域: ADC/模拟采样 | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:leonardo
 avr-objdump -d firmware.elf | grep -A15 __vector_1
-echo 'verify R04-006 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | A2/PF5（ADC5）；A4/PF1（ADC1，I2C SDA 复用） | avr-objdump -d firmware.elf / grep -A15 __vector_1 / avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 复用与电平/量程核对 | R04-006-P242 |
-| 寄存器与标志 | ADMUX / ADCL | 示例配置值 0x32；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R04-006-R742 |
-| 时序/功率参数（示例） | PWM 示例 1700 Hz；占空比 71%；采样周期 5 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-006-T772 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3100 mV；模拟引脚输入超过 VCC/AREF 损坏 | 断电检查接线与极性后重试并记录波形 | R04-006-E883 |
-| 复核命令与证据 | `avr-size --format=avr --mcu=atmega32u4 firmware.elf` | Arduino Leonardo；保留日志/波形/寄存器读回 | R04-006-C163 |
+| 本页引脚组合 | A2/PF5（ADC5）；A4/PF1（ADC1，I2C SDA 复用） | avr-objdump -d firmware.elf / grep -A15 __vector_1 / avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 复用与电平/量程核对 | |
+| 寄存器与标志 | ADMUX / ADCL | 示例配置值 0x32；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1700 Hz；占空比 71%；采样周期 5 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3100 mV；模拟引脚输入超过 VCC/AREF 损坏 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `avr-size --format=avr --mcu=atmega32u4 firmware.elf` | Arduino Leonardo；保留日志/波形/寄存器读回 | |
 
 - 本表复核顺序：A2/PF5（ADC5） → ADMUX → 模拟引脚输入超过 VCC/AREF 损坏 → `avr-size --format=avr --mcu=atmega32u4 firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-006-atmega32u4-adc-2198；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-006-atmega32u4-toolchain-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 avr-objdump -d firmware.elf / grep -A15 __vector_1。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 avr-objdump -d firmware.elf / grep -A15 __vector_1。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | A4/PF1（ADC1，I2C SDA 复用） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | R04-006-atmega32u4-toolchain-adc-S1-9025 |
-| 快照 2（ADC/模拟采样） | A5/PF0（ADC0，I2C SCL 复用） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | R04-006-atmega32u4-toolchain-adc-S2-6942 |
-| 快照 3（ADC/模拟采样） | A0/PF7（ADC7） | ADCL | ADC 休眠/降噪模式（ADC Noise Reduction） | ADC 读数跳动（AVCC/AREF 去耦不足或源阻抗高） | R04-006-atmega32u4-toolchain-adc-S3-3029 |
-| 快照 4（ADC/模拟采样） | A1/PF6（ADC6） | ADCH | ADC 校准/线性化（软件） | ADMUX 参考电压选择错误导致读数偏差 | R04-006-atmega32u4-toolchain-adc-S4-0362 |
-| 快照 5（ADC/模拟采样） | A2/PF5（ADC5） | DIDR0 | ADC 初始化/转换启动（ADEN、ADSC） | ADC 时钟预分频过低/过高导致精度下降或转换未完成 | R04-006-atmega32u4-toolchain-adc-S5-3709 |
-| 快照 6（ADC/模拟采样） | A3/PF4（ADC4） | ADCSRB | ADC 读取结果并清 ADIF（ADCH:ADCL） | 未先读 ADCL 再读 ADCH 导致结果锁存错误 | R04-006-atmega32u4-toolchain-adc-S6-0444 |
-| 快照 7（ADC/模拟采样） | A4/PF1（ADC1，I2C SDA 复用） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | R04-006-atmega32u4-toolchain-adc-S7-2733 |
-| 快照 8（ADC/模拟采样） | A5/PF0（ADC0，I2C SCL 复用） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | R04-006-atmega32u4-toolchain-adc-S8-5631 |
-| 快照 9（ADC/模拟采样） | A0/PF7（ADC7） | ADCL | ADC 休眠/降噪模式（ADC Noise Reduction） | ADC 读数跳动（AVCC/AREF 去耦不足或源阻抗高） | R04-006-atmega32u4-toolchain-adc-S9-8361 |
-| 快照 10（ADC/模拟采样） | A1/PF6（ADC6） | ADCH | ADC 校准/线性化（软件） | ADMUX 参考电压选择错误导致读数偏差 | R04-006-atmega32u4-toolchain-adc-S10-6874 |
+| 快照 1（ADC/模拟采样） | A4/PF1（ADC1，I2C SDA 复用） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | |
+| 快照 2（ADC/模拟采样） | A5/PF0（ADC0，I2C SCL 复用） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | |
+| 快照 3（ADC/模拟采样） | A0/PF7（ADC7） | ADCL | ADC 休眠/降噪模式（ADC Noise Reduction） | ADC 读数跳动（AVCC/AREF 去耦不足或源阻抗高） | |
+| 快照 4（ADC/模拟采样） | A1/PF6（ADC6） | ADCH | ADC 校准/线性化（软件） | ADMUX 参考电压选择错误导致读数偏差 | |
+| 快照 5（ADC/模拟采样） | A2/PF5（ADC5） | DIDR0 | ADC 初始化/转换启动（ADEN、ADSC） | ADC 时钟预分频过低/过高导致精度下降或转换未完成 | |
+| 快照 6（ADC/模拟采样） | A3/PF4（ADC4） | ADCSRB | ADC 读取结果并清 ADIF（ADCH:ADCL） | 未先读 ADCL 再读 ADCH 导致结果锁存错误 | |
+| 快照 7（ADC/模拟采样） | A4/PF1（ADC1，I2C SDA 复用） | ADMUX | ADC 参考电压与通道选择（REFS/ADMUX） | 模拟引脚输入超过 VCC/AREF 损坏 | |
+| 快照 8（ADC/模拟采样） | A5/PF0（ADC0，I2C SCL 复用） | ADCSRA | ADC 预分频与自动触发配置 | ADC 中断标志 ADIF 未清导致重复进中断 | |
+| 快照 9（ADC/模拟采样） | A0/PF7（ADC7） | ADCL | ADC 休眠/降噪模式（ADC Noise Reduction） | ADC 读数跳动（AVCC/AREF 去耦不足或源阻抗高） | |
+| 快照 10（ADC/模拟采样） | A1/PF6（ADC6） | ADCH | ADC 校准/线性化（软件） | ADMUX 参考电压选择错误导致读数偏差 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH5 0x3E 0xAE 1017mV 1.13x` | ADC 通道/原始值/换算模板 | R04-006-V907 |
-| V2 | `CH2 0x9F 0x43 1809mV 1.48x` | ADC 通道/原始值/换算模板 | R04-006-V591 |
-| V3 | `CH2 0x05 0xE7 838mV 2.4x` | ADC 通道/原始值/换算模板 | R04-006-V293 |
-| V4 | `CH7 0xD1 0xE8 1454mV 1.2x` | ADC 通道/原始值/换算模板 | R04-006-V079 |
-| V5 | `CH7 0x44 0xA7 1396mV 2.5x` | ADC 通道/原始值/换算模板 | R04-006-V595 |
-| V6 | `CH5 0xA8 0xFD 1630mV 2.86x` | ADC 通道/原始值/换算模板 | R04-006-V882 |
-| V7 | `CH7 0x77 0xA2 2032mV 3.03x` | ADC 通道/原始值/换算模板 | R04-006-V200 |
-| V8 | `CH1 0xC6 0x36 2077mV 1.41x` | ADC 通道/原始值/换算模板 | R04-006-V828 |
-| V9 | `CH6 0xC1 0x47 885mV 1.39x` | ADC 通道/原始值/换算模板 | R04-006-V149 |
-| V10 | `CH6 0x60 0xE9 1437mV 1.67x` | ADC 通道/原始值/换算模板 | R04-006-V911 |
+| V1 | `CH5 0x3E 0xAE 1017mV 1.13x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH2 0x9F 0x43 1809mV 1.48x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH2 0x05 0xE7 838mV 2.4x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH7 0xD1 0xE8 1454mV 1.2x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH7 0x44 0xA7 1396mV 2.5x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH5 0xA8 0xFD 1630mV 2.86x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH7 0x77 0xA2 2032mV 3.03x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH1 0xC6 0x36 2077mV 1.41x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH6 0xC1 0x47 885mV 1.39x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH6 0x60 0xE9 1437mV 1.67x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-006 done'
 - avr-libc 2.2.0 User Manual 与 LUFA 文档
 - Microchip ATmega32U4 Errata（2026-12 核验）
 
-- 口径说明（R04-006-atmega32u4-toolchain-adc）：适用 Arduino Leonardo，主题「ADC 校准与线性化（命令与测试）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Arduino Leonardo，主题「ADC 校准与线性化（命令与测试）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-001（同系列同表型）](./r04-atmega32u4-toolchain-001.md)
-- [上一轮同类速查表 R03](./r03-atmega32u4-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r04-atmega32u4-toolchain-001.md)
+- [上一轮同类速查表](./r03-atmega32u4-toolchain-006.md)
+
+---
+
+**上一篇**：[ATmega32U4 工具链命令速查表：ADC 多通道扫描与 DMA（命令与验证）（ATmega](./r04-atmega32u4-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 模块接线速查表：舵机供电与 PWM（接线与保护）（Arduino Leon](./r04-atmega32u4-wiring-001.md)

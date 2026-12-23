@@ -1,15 +1,13 @@
 ---
-title: "ESP32 家族跨型号 外设/寄存器速查表：模组/封装差异（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-005）"
-description: "ESP32 家族跨型号 外设/寄存器速查表：模组/封装差异；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 家族跨型号外设/寄存器速查表：模组/封装差异（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）"
+description: "ESP32 家族跨型号外设/寄存器速查表：模组/封装差异；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 家族跨型号 / ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 / ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 家族跨型号 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32 家族跨型号 外设/寄存器速查表：模组/封装差异（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-005）
+# ESP32 家族跨型号外设/寄存器速查表：模组/封装差异（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）
 
-> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 家族跨型号 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 家族跨型号 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -81,13 +79,13 @@ void board_pin_init(void) {
 
 ## 使用与核验建议
 
-排查 ESP32 家族跨型号 的「模组/封装差异」问题时，先对照本表确认 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 ESP32 家族跨型号的「模组/封装差异」问题时，先对照本表确认 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：S3 N16R8 的 GPIO33–37 被 Octal PSRAM 占用，不能照搬裸片引脚表。
 - 边界条件：ADC2 与 Wi-Fi 共用约束（classic）；C3/C6 仅 ADC1；输入 0–VDD33 且需衰减配置。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-cross-periph-003](./r01-esp32-cross-periph-003.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号外设/寄存器速查表：ESP-IDF 目标配置（ESP32 classic](./r01-esp32-cross-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号外设/寄存器速查表：SYSTIMER / TIMG（ESP32 clas](./r01-esp32-cross-periph-006.md)

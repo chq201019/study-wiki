@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：变异体存活分析 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "变异体存活分析 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "mutation-survivor", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：变异体存活分析的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "变异体存活分析 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "mutation-survivor", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-010-mutation-survivor-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：变异体存活分析 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：变异体存活分析的最小复现已观测证据—— 失败案例、复现验证与清单
 
-验收 gylu61：功率 502 mW，电压 3.6 V，重试 1 轮，步长 59 KB。 跟踪 gylu61：步长 51 KB、样本 35 条、频率 732 kHz、时钟 157 MHz、偏移 0x0D9C、电压 3.4 V；主题 变异体存活分析 · 最小复现已观测证据。 复核 gylu61：步长 46 B，阈值 65 %，电压 3.0 V，样本 47 份。
+验收 gylu61：功率 502 mW，电压 3.6 V，重试 1 轮，步长 59 KB。跟踪 gylu61：步长 51 KB、样本 35 条、频率 732 kHz、时钟 157 MHz、偏移 0x0D9C、电压 3.4 V；主题变异体存活分析 · 最小复现已观测证据。复核 gylu61：步长 46 B，阈值 65 %，电压 3.0 V，样本 47 份。
 
 ## 适用范围与核验口径（gwodpk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 gylu61：电流 200 mA，接口 ADC，重试 4 轮，频率 214 kHz，偏移 0x0D9C。 配置 gylu61：样本 25 组；频率 796 kHz；掩码 0xEBAE；接口 SPI；时钟 104 MHz；校验 0x9199。 样例 gylu61：超时 531 ms、校验 0x082C、电压 1.8 V、频率 594 kHz、样本 118 条。
+基线 gylu61：电流 200 mA，接口 ADC，重试 4 轮，频率 214 kHz，偏移 0x0D9C。配置 gylu61：样本 25 组；频率 796 kHz；掩码 0xEBAE；接口 SPI；时钟 104 MHz；校验 0x9199。样例 gylu61：超时 531 ms、校验 0x082C、电压 1.8 V、频率 594 kHz、样本 118 条。
 
 ## 核心要点（8 条）（gwodpk）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-010） |
 | `pytest -q -k mutation_survivor_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-010） |
 
-核对 gylu61：时钟 127 MHz、电流 878 mA、重试 1 次、总线 ADC。 对照 gylu61：频率 216 kHz，电流 788 mA，电压 2.4 V，掩码 0xB3D1，步长 58 KB。 基线 gylu61：偏移 0x07DD，时钟 74 MHz，样本 33 份，掩码 0xB3D1，步长 17 B，电压 1.9 V。
+核对 gylu61：时钟 127 MHz、电流 878 mA、重试 1 次、总线 ADC。对照 gylu61：频率 216 kHz，电流 788 mA，电压 2.4 V，掩码 0xB3D1，步长 58 KB。基线 gylu61：偏移 0x07DD，时钟 74 MHz，样本 33 份，掩码 0xB3D1，步长 17 B，电压 1.9 V。
 
 ```python
 # 主题：变异体存活分析 · 最小复现已观测证据（D05-deepen-010）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D053 / 120 MHz / 93 ms / 3.2 V / 62% / 147 KB / R06-D05 / E0872 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D053 / 120 MHz / 93 ms / 3.2 V / 62% / 147 KB / E0872 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gwodpk）
 
-配置 gylu61：时钟 205 MHz，电压 2.6 V，超时 544 ms，温度 93 °C。 口径 gylu61：温度 24 °C；电流 605 mA；阈值 92 %；接口 ADC；偏移 0x0D9C。 验收 gylu61：校验 0xDBFA，样本 15 条，温度 35 °C，接口 SPI，时钟 89 MHz，频率 51 kHz；命令 pytest -q -x --tb=short。
+配置 gylu61：时钟 205 MHz，电压 2.6 V，超时 544 ms，温度 93 °C。口径 gylu61：温度 24 °C；电流 605 mA；阈值 92 %；接口 ADC；偏移 0x0D9C。验收 gylu61：校验 0xDBFA，样本 15 条，温度 35 °C，接口 SPI，时钟 89 MHz，频率 51 kHz；命令 pytest -q -x --tb=short。
 
-口径 gylu61：掩码 0x1E3C，偏移 0x83F6，重试 7 轮，温度 87 °C，超时 375 ms。 对照 gylu61：接口 GPIO；校验 0x082C；步长 64 KB；超时 337 ms。 核对 gylu61：偏移 0x07DD、电流 864 mA、校验 0x3B28、掩码 0xB3D1、温度 75 °C、总线 DMA。
+口径 gylu61：掩码 0x1E3C，偏移 0x83F6，重试 7 轮，温度 87 °C，超时 375 ms。对照 gylu61：接口 GPIO；校验 0x082C；步长 64 KB；超时 337 ms。核对 gylu61：偏移 0x07DD、电流 864 mA、校验 0x3B28、掩码 0xB3D1、温度 75 °C、总线 DMA。
 
-核对 gylu61：超时 385 ms，校验 0x082C，电流 301 mA，时钟 40 MHz，频率 584 kHz，步长 36 B。 记录 gylu61：接口 GPIO，掩码 0xA5F6，超时 410 ms，总线 DMA，阈值 70 %，温度 39 °C。 记录 gylu61：偏移 0x07DD；频率 362 kHz；校验 0x3B28；温度 88 °C；步长 46 B；功率 105 mW。 口径 gylu61：步长 13 KB；样本 38 份；掩码 0xEBAE；接口 ADC。 配置 gylu61：总线 I2C；校验 0x082C；温度 57 °C；偏移 0x4740；重试 4 次。
+核对 gylu61：超时 385 ms，校验 0x082C，电流 301 mA，时钟 40 MHz，频率 584 kHz，步长 36 B。记录 gylu61：接口 GPIO，掩码 0xA5F6，超时 410 ms，总线 DMA，阈值 70 %，温度 39 °C。记录 gylu61：偏移 0x07DD；频率 362 kHz；校验 0x3B28；温度 88 °C；步长 46 B；功率 105 mW。口径 gylu61：步长 13 KB；样本 38 份；掩码 0xEBAE；接口 ADC。配置 gylu61：总线 I2C；校验 0x082C；温度 57 °C；偏移 0x4740；重试 4 次。
 
 ## 关联阅读（gwodpk）
 
-- R06 基础页：[r06-010-mutation-survivor-min-repro.md](r06-010-mutation-survivor-min-repro.md)
-- 同模块 R06 关联页（D05-new-018）：[r06-018-flaky-repro-context-pack.md](r06-018-flaky-repro-context-pack.md)
+- 基础页：[r06-010-mutation-survivor-min-repro.md](r06-010-mutation-survivor-min-repro.md)
+- 同模块关联页（D05-new-018）：[r06-018-flaky-repro-context-pack.md](r06-018-flaky-repro-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gwodpk）
 
-配置 gylu61：接口 GPIO、重试 8 轮、步长 26 KB、阈值 87 %、总线 SPI。 验收 gylu61：阈值 60 %、重试 3 次、接口 SPI、总线 ADC、温度 29 °C、频率 739 kHz。 示例 gylu61：重试 3 轮、偏移 0x83F6、步长 44 KB、频率 732 kHz。 跟踪 gylu61：时钟 222 MHz；偏移 0x83F6；频率 108 kHz；电压 2.5 V。 提醒 gylu61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 gylu61：记录 D05-deepen-010 的主题为「变异体存活分析 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+配置 gylu61：接口 GPIO、重试 8 轮、步长 26 KB、阈值 87 %、总线 SPI。验收 gylu61：阈值 60 %、重试 3 次、接口 SPI、总线 ADC、温度 29 °C、频率 739 kHz。示例 gylu61：重试 3 轮、偏移 0x83F6、步长 44 KB、频率 732 kHz。跟踪 gylu61：时钟 222 MHz；偏移 0x83F6；频率 108 kHz；电压 2.5 V。提醒 gylu61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 gylu61：记录 D05-deepen-010 的主题为「变异体存活分析 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：属性反例缩小的调试上下文打包与修复验证—— 失败案例、复现验证与清](./r06-deepen-009-property-shrink-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：变异体存活分析的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-011-mutation-survivor-hypothesis-bisect.md)

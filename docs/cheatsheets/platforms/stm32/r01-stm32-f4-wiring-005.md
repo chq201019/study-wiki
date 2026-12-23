@@ -1,15 +1,13 @@
 ---
-title: "STM32F4 模块接线速查表：SG90/MG996R 舵机（Nucleo-F401RE · R01-005）"
-description: "STM32F4 模块接线速查表：SG90/MG996R 舵机；适用 Nucleo-F401RE 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F4 模块接线速查表：SG90/MG996R 舵机（Nucleo-F401RE）"
+description: "STM32F4 模块接线速查表：SG90/MG996R 舵机；适用 Nucleo-F401RE 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / Nucleo-F401RE / STM32CubeF4 v1.28.0 / HAL v1.28.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F4 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32F4 模块接线速查表：SG90/MG996R 舵机（Nucleo-F401RE · R01-005）
+# STM32F4 模块接线速查表：SG90/MG996R 舵机（Nucleo-F401RE）
 
-> **适用型号/版本**：STM32F4（代表型号：Nucleo-F401RE）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F4（代表型号：Nucleo-F401RE）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **MAX485 RS485**：推荐接线 VCC→5V/3.3V（按型号），GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电气要求：MAX485 5V 逻辑，STM32 3.3V 需电平转换或 MAX3485；差分 A/B 双绞线；施工提示：DE/RE 切换时序；120Ω 终端；总线偏置/共地。
 8. **SN65HVD230 CAN** 接线：VCC→3.3V，GND→GND，CTX→CAN_TX，CRX→CAN_RX，CANH/L 总线；电平/上拉/供电约束：3.3V 收发器；120Ω 终端；CANH/CANL 双绞线；注意：STM32 bxCAN/FDCAN 引脚复用；波特率计算；bus-off 处理；上电前用万用表核对 VCC-GND 不短路。
 9. **NRF24L01+** — VCC→3V3，GND→GND，CE→GPIO，CSN→PA4（SPI1_NSS），SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），MISO→PA6（SPI1_MISO）；边界条件：3.3V；VCC 并 10uF+100nF；逻辑 3.3V；易错点：SPI 配置与重发；电源纹波导致通信失败；天线/频道；首次接线先只接电源与地，确认无发热再接入信号线。
-10. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+10. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 11. **HX711 称重** 接线：VCC→3.3/5V，GND→GND，DT→GPIO，SCK→GPIO；电平/上拉/供电约束：逻辑电平按模块供电；AVDD 噪声敏感；注意：用定时器/延时控制 SCK；去噪/校准；与电机电源隔离；上电前用万用表核对 VCC-GND 不短路。
 12. **microSD 卡（SDIO/SPI）** — VCC→3V3，GND→GND，CS/DAT3→PA4（SPI1_NSS），MOSI/CMD→PA7（SPI1_MOSI），MISO/DAT0→PA6（SPI1_MISO），SCK/CLK→PA5（SPI1_SCK）；边界条件：3.3V；SDIO 4-bit 需更多引脚与上拉；SPI 模式简单低速；易错点：FATFS 挂载失败先查供电/卡格式；热插拔风险；DMA 与 512B 对齐；首次接线先只接电源与地，确认无发热再接入信号线。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F4 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F4 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-f4-wiring-003](./r01-stm32-f4-wiring-003.md)
+
+---
+
+**上一篇**：[STM32F4 模块接线速查表：SN65HVD230 CAN（STM32F446RET6 · R](./r01-stm32-f4-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 模块接线速查表：ESP8266/ESP-01 Wi-Fi（AT）（STM32F4](./r01-stm32-f4-wiring-006.md)

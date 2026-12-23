@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：并发与竞态 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单"
-description: "并发与竞态 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "concurrency-race", "context-pack", "deepen"]
+title: "深化：AI 辅助调试：并发与竞态的调试上下文打包与修复验证—— 失败案例、复现验证与清单"
+description: "并发与竞态 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-024-concurrency-race-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：并发与竞态 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单
+# AI 辅助调试：并发与竞态的调试上下文打包与修复验证—— 失败案例、复现验证与清单
 
-样例 blba06：电压 2.0 V，校验 0xA8C6，步长 55 KB，掩码 0x64DB。 归档 blba06：步长 17 KB，重试 3 次，时钟 103 MHz，样本 69 条；主题 并发与竞态 · 调试上下文打包与修复验证。 口径 blba06：重试 6 轮、步长 57 KB、总线 PWM、温度 80 °C。
+样例 blba06：电压 2.0 V，校验 0xA8C6，步长 55 KB，掩码 0x64DB。归档 blba06：步长 17 KB，重试 3 次，时钟 103 MHz，样本 69 条；主题并发与竞态 · 调试上下文打包与修复验证。口径 blba06：重试 6 轮、步长 57 KB、总线 PWM、温度 80 °C。
 
 ## 适用范围与核验口径（dymrjk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 blba06：阈值 80 %，频率 216 kHz，总线 I2C，偏移 0xC673，超时 257 ms。 归档 blba06：阈值 56 %，校验 0xA8C6，时钟 225 MHz，功率 561 mW，重试 6 次。 配置 blba06：时钟 134 MHz，电流 449 mA，总线 SPI，阈值 62 %。
+配置 blba06：阈值 80 %，频率 216 kHz，总线 I2C，偏移 0xC673，超时 257 ms。归档 blba06：阈值 56 %，校验 0xA8C6，时钟 225 MHz，功率 561 mW，重试 6 次。配置 blba06：时钟 134 MHz，电流 449 mA，总线 SPI，阈值 62 %。
 
 ## 核心要点（8 条）（dymrjk）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-024） |
 | `pytest -q -k concurrency_race_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-024） |
 
-基线 blba06：偏移 0xE70C；电流 884 mA；校验 0x25E4；样本 34 条；总线 UART；频率 783 kHz。 复核 blba06：频率 326 kHz，超时 63 ms，温度 51 °C，接口 CAN，样本 97 条。 归档 blba06：掩码 0xDB7D，总线 GPIO，步长 23 KB，重试 2 轮，频率 714 kHz，电流 23 mA。
+基线 blba06：偏移 0xE70C；电流 884 mA；校验 0x25E4；样本 34 条；总线 UART；频率 783 kHz。复核 blba06：频率 326 kHz，超时 63 ms，温度 51 °C，接口 CAN，样本 97 条。归档 blba06：掩码 0xDB7D，总线 GPIO，步长 23 KB，重试 2 轮，频率 714 kHz，电流 23 mA。
 
 ```python
 # 主题：并发与竞态 · 调试上下文打包与修复验证（D05-deepen-024）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010A3 / 24 MHz / 173 ms / 3.2 V / 83% / 227 KB / R06-D05 / E0333 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010A3 / 24 MHz / 173 ms / 3.2 V / 83% / 227 KB / E0333 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dymrjk）
 
-验收 blba06：校验 0xAED7；阈值 61 %；电压 2.6 V；接口 GPIO；时钟 231 MHz。 口径 blba06：偏移 0xE70C、阈值 71 %、温度 41 °C、掩码 0x64DB、电压 2.2 V、样本 90 份。 跟踪 blba06：重试 1 轮，超时 279 ms，校验 0x25E4，步长 38 KB，偏移 0xBEE8；命令 pytest -q -x --tb=short。
+验收 blba06：校验 0xAED7；阈值 61 %；电压 2.6 V；接口 GPIO；时钟 231 MHz。口径 blba06：偏移 0xE70C、阈值 71 %、温度 41 °C、掩码 0x64DB、电压 2.2 V、样本 90 份。跟踪 blba06：重试 1 轮，超时 279 ms，校验 0x25E4，步长 38 KB，偏移 0xBEE8；命令 pytest -q -x --tb=short。
 
-口径 blba06：总线 CAN，功率 334 mW，时钟 112 MHz，电流 385 mA。 基线 blba06：温度 76 °C；功率 882 mW；总线 PWM；频率 303 kHz。 示例 blba06：电流 853 mA，超时 107 ms，阈值 62 %，总线 DMA。
+口径 blba06：总线 CAN，功率 334 mW，时钟 112 MHz，电流 385 mA。基线 blba06：温度 76 °C；功率 882 mW；总线 PWM；频率 303 kHz。示例 blba06：电流 853 mA，超时 107 ms，阈值 62 %，总线 DMA。
 
-配置 blba06：电流 141 mA；频率 339 kHz；时钟 23 MHz；阈值 91 %。 基线 blba06：频率 88 kHz；超时 278 ms；功率 436 mW；总线 GPIO。 复核 blba06：样本 18 份，接口 CAN，重试 7 次，温度 17 °C，校验 0xCE21。 跟踪 blba06：时钟 185 MHz；校验 0xA8C6；总线 ADC；频率 275 kHz；超时 69 ms；阈值 74 %。 对照 blba06：掩码 0xDB7D；校验 0xA8C6；超时 114 ms；功率 485 mW。
+配置 blba06：电流 141 mA；频率 339 kHz；时钟 23 MHz；阈值 91 %。基线 blba06：频率 88 kHz；超时 278 ms；功率 436 mW；总线 GPIO。复核 blba06：样本 18 份，接口 CAN，重试 7 次，温度 17 °C，校验 0xCE21。跟踪 blba06：时钟 185 MHz；校验 0xA8C6；总线 ADC；频率 275 kHz；超时 69 ms；阈值 74 %。对照 blba06：掩码 0xDB7D；校验 0xA8C6；超时 114 ms；功率 485 mW。
 
 ## 关联阅读（dymrjk）
 
-- R06 基础页：[r06-024-concurrency-race-context-pack.md](r06-024-concurrency-race-context-pack.md)
-- 同模块 R06 关联页（D05-new-007）：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
+- 基础页：[r06-024-concurrency-race-context-pack.md](r06-024-concurrency-race-context-pack.md)
+- 同模块关联页（D05-new-007）：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dymrjk）
 
-记录 blba06：频率 617 kHz、掩码 0x66F0、电压 3.3 V、阈值 68 %、样本 52 组、超时 247 ms。 跟踪 blba06：功率 895 mW，偏移 0x5E7A，超时 571 ms，校验 0x7C1B，时钟 130 MHz。 跟踪 blba06：超时 262 ms；时钟 187 MHz；校验 0x25E4；掩码 0x64DB；重试 8 轮；步长 12 KB。 对照 blba06：时钟 80 MHz，超时 130 ms，电流 429 mA，阈值 72 %。 提醒 blba06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 blba06：记录 D05-deepen-024 的主题为「并发与竞态 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+记录 blba06：频率 617 kHz、掩码 0x66F0、电压 3.3 V、阈值 68 %、样本 52 组、超时 247 ms。跟踪 blba06：功率 895 mW，偏移 0x5E7A，超时 571 ms，校验 0x7C1B，时钟 130 MHz。跟踪 blba06：超时 262 ms；时钟 187 MHz；校验 0x25E4；掩码 0x64DB；重试 8 轮；步长 12 KB。对照 blba06：时钟 80 MHz，超时 130 ms，电流 429 mA，阈值 72 %。提醒 blba06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 blba06：记录 D05-deepen-024 的主题为「并发与竞态 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：并发与竞态的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-023-concurrency-race-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据—— 失败案例、](./r06-deepen-025-hardfault-hil-min-repro.md)

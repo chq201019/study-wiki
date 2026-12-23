@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：入口路由门面与流量切分——构建体积核算与证据复核"
-description: "深化重构·构建体积核算：入口路由门面与流量切分（渐进式替换（Strangler））：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "strangler", "route-facade", "deepen"]
+title: "深化重构：入口路由门面与流量切分——构建体积核算与证据复核"
+description: "深化重构·构建体积核算：入口路由门面与流量切分（渐进式替换（Strangler））：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "route-facade"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-046-strangler-route-facade.md"
 refactor_group: "渐进式替换（Strangler）"
 refactor_kind: "渐进式替换（Strangler）"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：入口路由门面与流量切分——构建体积核算与证据复核
+# 深化重构：入口路由门面与流量切分——构建体积核算与证据复核
 
-抽检 aqas04 对「深化重构·构建体积核算：入口路由门面与流量切分（渐进式替」做 采样率 抽检：误差 82 %；并采样率 183 kHz，同时耗时 270 ms；偏移 0x020A / 分辨率 x240；另温度 26 °C。 标注 aqas04 锁定 芯片 ATmega328P 16 MHz，频率分频 61 | 覆盖率 98 %；线程 float32；步长 2804 byte，深度 4 层；行号 808 L 并回写 配置默认值。 登记 aqas04 将 显示时序、双轨验证 与 掩码 0x5F89；另电流 2328 mA / 功率 564 mW / 分辨率 x320；并帧率 91 fps / 频率分频 47 并列比对。
+抽检 aqas04 对「深化重构·构建体积核算：入口路由门面与流量切分（渐进式替」做采样率抽检：误差 82 %；并采样率 183 kHz，同时耗时 270 ms；偏移 0x020A / 分辨率 x240；另温度 26 °C。标注 aqas04 锁定芯片 ATmega328P 16 MHz，频率分频 61 | 覆盖率 98 %；线程 float32；步长 2804 byte，深度 4 层；行号 808 L 并回写配置默认值。登记 aqas04 将显示时序、双轨验证与掩码 0x5F89；另电流 2328 mA / 功率 564 mW / 分辨率 x320；并帧率 91 fps / 频率分频 47 并列比对。
 
 ## 适用范围与核验口径（aqas04）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-D046 aqas04 口径，兼容层 给出 种子 60988；频率 141 Hz，地址 0x400332BC；用例 11 条；并发 15 任务，同时误差 124 ppm；误报率 3 %。 审查 aqas04 对「深化重构·构建体积核算：入口路由门面与流量切分（渐进式替」做 版本核验 抽检：温度 95 °C，超时 1727 ms；另频率 128 Hz；功率 893 mW / 步长 850 byte；另深度 3 层、偏移 0x084E。 复核 D08-D046 的条目时，aqas04 与 迁移批次 交叉验证 掩码 0xE1BF / 版本 v3.5.9；分辨率 x240，同时频率 146 MHz。
+按 D08-D046 aqas04 口径，兼容层给出种子 60988；频率 141 Hz，地址 0x400332BC；用例 11 条；并发 15 任务，同时误差 124 ppm；误报率 3 %。审查 aqas04 对「深化重构·构建体积核算：入口路由门面与流量切分（渐进式替」做版本核验抽检：温度 95 °C，超时 1727 ms；另频率 128 Hz；功率 893 mW / 步长 850 byte；另深度 3 层、偏移 0x084E。复核 D08-D046 的条目时，aqas04 与迁移批次交叉验证掩码 0xE1BF / 版本 v3.5.9；分辨率 x240，同时频率 146 MHz。
 
 ## 核心要点（8 条）（aqas04）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D046） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D046） |
 
-提醒 aqas04：本页「深化重构·构建体积核算：入口路由门面与流量切分（渐进式替换（Strang」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D046 记录不符，以官方最新页面为准并登记差异。 在输入边界步骤中，配置 aqas04 先固定 依赖 31 项；误报率 16 %，且误差 45 % / 漏报率 9 %；并频率 220 kHz，电压 23.0 V 再登记 测试保护网。 以 D08-D046 aqas04 为基线，性能基线 需满足 覆盖率 88 %，同时温度 42 °C；偏移 0x01A9 | 耗时 121 ms。
+提醒 aqas04：本页「深化重构·构建体积核算：入口路由门面与流量切分（渐进式替换（Strang」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D046 记录不符，以官方最新页面为准并登记差异。在输入边界步骤中，配置 aqas04 先固定依赖 31 项；误报率 16 %，且误差 45 % / 漏报率 9 %；并频率 220 kHz，电压 23.0 V 再登记测试保护网。以 D08-D046 aqas04 为基线，性能基线需满足覆盖率 88 %，同时温度 42 °C；偏移 0x01A9 | 耗时 121 ms。
 
 ```diff
 @@ router.py @@
@@ -74,12 +72,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-D046 | 主题 入口路由门面与流量切分 | 批次 渐进式替换（Strangler） | 样本 38 | 阈值 73% | 复核角度：构建体积核算
+#  重构迁移：D08-D046 | 主题 入口路由门面与流量切分 | 批次 渐进式替换（Strangler） | 样本 38 | 阈值 73% | 复核角度：构建体积核算
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：入口路由门面与流量切分（D08-D046）
+#  测试保护网与双轨验证：入口路由门面与流量切分（D08-D046）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-route-facade-size-budget_baseline.txt
 pytest -q -k route_facade_38 --junitxml=reports/strangler-route-facade-size-budget_before.xml
@@ -90,7 +88,7 @@ echo "test net PASS D08-D046"
 ```
 
 ```yaml
-# R08 回滚方案：入口路由门面与流量切分（D08-D046）
+#  回滚方案：入口路由门面与流量切分（D08-D046）
 rollback:
   flag: "feature_flag_route_facade"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -134,7 +132,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（aqas04）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 入口路由门面与流量切分；页面类型 独立深化；核验日期 2026-12-17（0x07EA / 0x4003D6F0 / 136 ms / 2.8 V / SPI / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 139 MHz / 92 mA / 151 mW / 87 ppm / 46 °C / 25 bit / 139 byte / 266 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D046）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 入口路由门面与流量切分；页面类型独立深化；核验日期 2026-12-17（0x07EA / 0x4003D6F0 / 136 ms / 2.8 V / SPI / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 139 MHz / 92 mA / 151 mW / 87 ppm / 46 °C / 25 bit / 139 byte / 266 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D046）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 38 条，记录 reports/strangler-route-facade-size-budget_before.xml（0x086D / 0x4002D1D4 / 149 ms / 2.9 V / PWM / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 140 MHz / 95 mA / 158 mW / 88 ppm / 51 °C / 26 bit / 140 byte / 267 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D046）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x029E / 0x4002F2DC / 162 ms / 3.0 V / CAN / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 141 MHz / 98 mA / 165 mW / 89 ppm / 56 °C / 27 bit / 141 byte / 268 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D046）
 - **事实 4：** 双轨验证：比对 62 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x01B8 / 0x4003DC80 / 175 ms / 3.1 V / I2S / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 142 MHz / 101 mA / 172 mW / 90 ppm / 61 °C / 28 bit / 142 byte / 269 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D046）
@@ -182,22 +180,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0A4 / 104 MHz / 174 ms / 3.4 V / 89% / 228 KB / 48 kHz / 16 bit / R08-D08 / E0549 / 89 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0A4 / 104 MHz / 174 ms / 3.4 V / 89% / 228 KB / 48 kHz / 16 bit / E0549 / 89 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aqas04）
 
-按 D08-D046 aqas04 口径，兼容层 给出 种子 34347、版本 v3.7.6；帧率 20 fps；并步长 3109 byte；另覆盖率 95 %，且频率 113 kHz，且偏移 0x0E24。 针对采样率场景，审查 aqas04 复算 超时 1662 ms，同时频率 91 MHz、采样率 173 Hz；并步长 1872 byte；重试 5 轮；偏移 0x04E6。 跟踪 aqas04 复跑 分步提交 检查，输出 漏报率 3 %，且分辨率 x240 | 功率 1734 mW；并温度 75 °C / 线程 MJPEG | 耗时 214 ms；校验 0xA894。
+按 D08-D046 aqas04 口径，兼容层给出种子 34347、版本 v3.7.6；帧率 20 fps；并步长 3109 byte；另覆盖率 95 %，且频率 113 kHz，且偏移 0x0E24。针对采样率场景，审查 aqas04 复算超时 1662 ms，同时频率 91 MHz、采样率 173 Hz；并步长 1872 byte；重试 5 轮；偏移 0x04E6。跟踪 aqas04 复跑分步提交检查，输出漏报率 3 %，且分辨率 x240 | 功率 1734 mW；并温度 75 °C / 线程 MJPEG | 耗时 214 ms；校验 0xA894。
 
-围绕 配置默认值 与 特性开关，溯源 aqas04 留档 分辨率 x240 / 误报率 15 %，同时校验 0x1C4A，种子 81338，且重试 5 轮，依赖 28 项；另功率 1452 mW。 围绕 显示时序 与 调用图，回归 aqas04 留档 行号 92 L，同时漏报率 6 %；另地址 0x40020864，同时深度 6 层，校验 0x6459，队列 40 项。 核对 aqas04 对 权限范围 设置阈值并记录 深度 4 层 / 采样率 105 Hz，偏移 0x066B，并发 29 通道。
+围绕配置默认值与特性开关，溯源 aqas04 留档分辨率 x240 / 误报率 15 %，同时校验 0x1C4A，种子 81338，且重试 5 轮，依赖 28 项；另功率 1452 mW。围绕显示时序与调用图，回归 aqas04 留档行号 92 L，同时漏报率 6 %；另地址 0x40020864，同时深度 6 层，校验 0x6459，队列 40 项。核对 aqas04 对权限范围设置阈值并记录深度 4 层 / 采样率 105 Hz，偏移 0x066B，并发 29 通道。
 
-以 D08-D046 aqas04 为基线，分步提交 需满足 超时 162 ms，步长 1465 B，掩码 0x33C3，且版本 v3.5.7；另端口 :8080 | 温度 82 °C。 抽查 aqas04 将 权限范围、依赖地图 与 总线 CSI；并漏报率 2 %；样本 506 份、掩码 0xD67C、依赖 35 个，且功率 44 mW，电压 28.1 V 并列比对。
+以 D08-D046 aqas04 为基线，分步提交需满足超时 162 ms，步长 1465 B，掩码 0x33C3，且版本 v3.5.7；另端口 :8080 | 温度 82 °C。抽查 aqas04 将权限范围、依赖地图与总线 CSI；并漏报率 2 %；样本 506 份、掩码 0xD67C、依赖 35 个，且功率 44 mW，电压 28.1 V 并列比对。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「入口路由门面与流量切分 / 渐进式替换（Strangler）」，记录号 D08-D046，样本 38 条（D08-D046 / 样本 102 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「构建体积核算」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-046-strangler-route-facade.md（D08-D046 / 样本 119 / 阈值 61% / 核验日期：2026-12-17）。
@@ -207,8 +205,8 @@ rollback:
 
 ## 关联阅读（aqas04）
 
-- R08 基础页：[r08-046-strangler-route-facade.md](r08-046-strangler-route-facade.md)
-- 同模块 R08 关联页（D08-N071）：[r08-071-rtos-migrate-isr-to-task.md](r08-071-rtos-migrate-isr-to-task.md)
+- 基础页：[r08-046-strangler-route-facade.md](r08-046-strangler-route-facade.md)
+- 同模块关联页（D08-N071）：[r08-071-rtos-migrate-isr-to-task.md](r08-071-rtos-migrate-isr-to-task.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aqas04）
@@ -218,3 +216,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：批量改写 diff 抽检与回退——数据一致性与证据复核](./r08-deepen-045-d08-codemod-review-data-consistency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：新旧实现适配层与开关——团队评审关口与证据复核](./r08-deepen-047-d08-adapter-shim-team-review.md)

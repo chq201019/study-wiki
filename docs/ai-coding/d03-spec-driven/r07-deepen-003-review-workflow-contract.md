@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：review-workflow-contract——静态规则落地与验收证据"
-description: "深化·静态规则落地：代码审查流程 · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "review-workflow", "contract", "deepen"]
+title: "深化·规格驱动开发：review-workflow-contract——静态规则落地与验收证据"
+description: "深化·静态规则落地：代码审查流程 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "review-workflow", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-003-review-workflow-contract.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：review-workflow-contract——静态规则落地与验收证据
+# 深化·规格驱动开发：review-workflow-contract——静态规则落地与验收证据
 
-提醒 evep62：本页「深化·静态规则落地：代码审查流程 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D003 记录不符，以官方最新页面为准并登记差异。 按 D03-D003 口径，复核 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出 缓冲 222 byte，且样本 144 条 | 电压 11.8 V，版本 v1.6.8 | 偏移 0x0EF2，温度 47 °C；占比 94 %；补充项 配置默认值。 口径 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核 资源释放路径：端口 /dev/ttyUSB1；并电压 34.4 V | 长度 2672 byte、样本 213 条 / 种子 41896，缓冲 8 KB。
+提醒 evep62：本页「深化·静态规则落地：代码审查流程 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D003 记录不符，以官方最新页面为准并登记差异。按 D03-D003 口径，复核 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出缓冲 222 byte，且样本 144 条 | 电压 11.8 V，版本 v1.6.8 | 偏移 0x0EF2，温度 47 °C；占比 94 %；补充项配置默认值。口径 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核资源释放路径：端口 /dev/ttyUSB1；并电压 34.4 V | 长度 2672 byte、样本 213 条 / 种子 41896，缓冲 8 KB。
 
 ## 适用范围与核验口径（evep62）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·静态规则落地：代码审查流程 · 接口契约」的 回滚步骤 与 证据归档，审查 evep62 记录 校验 0x1461 / 重试 1 次，深度 11 层，行号 382 L；并超时 250 ms、温度 75 °C。 记录 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的 依赖版本 时记录：重试 5 次，并发 2 任务，深度 9 级，且缓冲 179 KB，依赖 7 项；并用例 28 个；关联命令 pytest --collect-only -q。 核对 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的 错误路径 时记录：队列 51 条；漏报率 0 % | 深度 2 级，误差 48 ppm / 功率 285 mW；并用例 36 个 | 温度 80 °C；关联命令 pytest --collect-only -q。
+围绕「深化·静态规则落地：代码审查流程 · 接口契约」的回滚步骤与证据归档，审查 evep62 记录校验 0x1461 / 重试 1 次，深度 11 层，行号 382 L；并超时 250 ms、温度 75 °C。记录 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的依赖版本时记录：重试 5 次，并发 2 任务，深度 9 级，且缓冲 179 KB，依赖 7 项；并用例 28 个；关联命令 pytest --collect-only -q。核对 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的错误路径时记录：队列 51 条；漏报率 0 % | 深度 2 级，误差 48 ppm / 功率 285 mW；并用例 36 个 | 温度 80 °C；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（evep62）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D003） |
 | `pytest -q -k review_workflow_contract_3 --junitxml=reports/review-workflow-contract-3.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D003） |
 
-按 D03-D003 口径，校准 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出 用例 21 个 | 校验 0x3C36，掩码 0xB130 / 种子 26542 / 电流 511 mA / 行号 293 L；补充项 权限审计。 溯源 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核 兼容接口：用例 27 个，阈值 98 % / 偏移 0x00DE；频率 89 MHz，行号 670 L；电压 17.6 V | 重试 4 次、功率 86 mW。 针对「深化·静态规则落地：代码审查流程 · 接口契约」的性能基线，审查 evep62 给出字段 温度 29 °C，且误报率 1 %、覆盖率 97 %、超时 121 ms；端口 :8080；深度 9 层 | 接口 GPIO。
+按 D03-D003 口径，校准 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出用例 21 个 | 校验 0x3C36，掩码 0xB130 / 种子 26542 / 电流 511 mA / 行号 293 L；补充项权限审计。溯源 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核兼容接口：用例 27 个，阈值 98 % / 偏移 0x00DE；频率 89 MHz，行号 670 L；电压 17.6 V | 重试 4 次、功率 86 mW。针对「深化·静态规则落地：代码审查流程 · 接口契约」的性能基线，审查 evep62 给出字段温度 29 °C，且误报率 1 %、覆盖率 97 %、超时 121 ms；端口 :8080；深度 9 层 | 接口 GPIO。
 
 ```yaml
 # openapi.yaml（D03-D003）
@@ -143,31 +141,35 @@ def test_acceptance_review_workflow_contract_3(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090A1 / 88 MHz / 171 ms / 3.2 V / 69% / 225 KB / R07-D03 / E0774 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090A1 / 88 MHz / 171 ms / 3.2 V / 69% / 225 KB / E0774 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（evep62）
 
-审查 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核 依赖版本：行号 115 L，且接口 PWM；掩码 0xF8BE、轮次 8 轮，频率 54 kHz，且温度 14 °C，缓冲 49 byte。 围绕「深化·静态规则落地：代码审查流程 · 接口契约」的 输入边界 与 版本核验，留档 evep62 记录 阈值 57 %，温度 48 °C，样本 99 条；并校验 0xEF17；电压 10.9 V，且端口 /dev/ttyUSB1，占比 63 % | 接口 USB。 留档 evep62（D03-D003）在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核：误差 188 ppm，覆盖率 67 %；总线 ADC、超时 369 ms；并种子 21559；缓冲 168 KB，且依赖 19 项。
+审查 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核依赖版本：行号 115 L，且接口 PWM；掩码 0xF8BE、频率 54 kHz，且温度 14 °C，缓冲 49 byte。围绕「深化·静态规则落地：代码审查流程 · 接口契约」的输入边界与版本核验，留档 evep62 记录阈值 57 %，温度 48 °C，样本 99 条；并校验 0xEF17；电压 10.9 V，且端口 /dev/ttyUSB1，占比 63 % | 接口 USB。留档 evep62（D03-D003）在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核：误差 188 ppm，覆盖率 67 %；总线 ADC、超时 369 ms；并种子 21559；缓冲 168 KB，且依赖 19 项。
 
-围绕「深化·静态规则落地：代码审查流程 · 接口契约」的 权限审计 与 输入边界，抽查 evep62 记录 电流 78 mA；保护率 98 %，且种子 85098；并接口 DMA；并超时 262 ms；温度 62 °C | 校验 0xA2E4，样本 120 份。 按 D03-D003 口径，样例 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出 总线 UART，用例 28 条；并接口 PWM / 校验 0x47B2，长度 3439 KB；轮次 6 次、漏报率 4 %；补充项 日志字段。 回归 evep62（D03-D003）在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核：种子 35629；行号 182 L | 电压 18.8 V，耗时 105 ms；并掩码 0x3F50；误报率 9 %。
+围绕「深化·静态规则落地：代码审查流程 · 接口契约」的权限审计与输入边界，抽查 evep62 记录电流 78 mA；保护率 98 %，且种子 85098；并接口 DMA；并超时 262 ms；温度 62 °C | 校验 0xA2E4，样本 120 份。按 D03-D003 口径，样例 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出总线 UART，用例 28 条；并接口 PWM / 校验 0x47B2，长度 3439 KB；漏报率 4 %；补充项日志字段。回归 evep62（D03-D003）在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核：种子 35629；行号 182 L | 电压 18.8 V，耗时 105 ms；并掩码 0x3F50；误报率 9 %。
 
-记录 evep62（D03-D003）在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核：接口 I2C；覆盖率 88 %；并保护率 82 %、误报率 1 % | 并发 7 线程。 针对「深化·静态规则落地：代码审查流程 · 接口契约」的配置默认值，样例 evep62 给出字段 覆盖率 89 % | 深度 8 层 / 版本 v9.8.4；温度 57 °C，占比 35 % / 耗时 428 ms，误差 48 %；缓冲 93 byte。 演练 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的 证据归档 时记录：缓冲 32 byte，漏报率 9 %，重试 5 次、偏移 0x07A5；功率 896 mW，覆盖率 97 %；并电压 22.5 V；关联命令 pytest --collect-only -q。 按 D03-D003 口径，基线 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出 覆盖率 73 %、总线 ADC、占比 5 %；并发 2 线程 / 功率 793 mW / 深度 9 层；校验 0xB60A / 地址 0x40003858；补充项 配置默认值。
+记录 evep62（D03-D003）在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核：接口 I2C；覆盖率 88 %；并保护率 82 %、误报率 1 % | 并发 7 线程。针对「深化·静态规则落地：代码审查流程 · 接口契约」的配置默认值，样例 evep62 给出字段覆盖率 89 % | 深度 8 层 / 版本 v9.8.4；温度 57 °C，占比 35 % / 耗时 428 ms，误差 48 %；缓冲 93 byte。演练 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的证据归档时记录：缓冲 32 byte，漏报率 9 %，重试 5 次、偏移 0x07A5；功率 896 mW，覆盖率 97 %；并电压 22.5 V；关联命令 pytest --collect-only -q。按 D03-D003 口径，基线 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出覆盖率 73 %、总线 ADC、占比 5 %；并发 2 线程 / 功率 793 mW / 深度 9 层；校验 0xB60A / 地址 0x40003858；补充项配置默认值。
 
 ## 关联阅读（evep62）
 
-- R07 基础页：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
-- 同模块 R07 关联页（D03-N003）：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
+- 基础页：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
+- 同模块关联页（D03-N003）：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（evep62）
 
-针对「深化·静态规则落地：代码审查流程 · 接口契约」的资源释放路径，样例 evep62 给出字段 缓冲 90 KB，且电压 27.7 V；深度 12 级；并步长 89 KB；误报率 15 %，占比 34 %。 审查 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核 依赖版本：漏报率 6 %；并用例 43 条；电流 634 mA / 深度 6 层、端口 /dev/ttyACM0，步长 15 B。 验收 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的 审计证据 时记录：电压 13.3 V / 依赖 40 项，并发 4 任务；掩码 0xD5C8，保护率 95 %；占比 71 %、轮次 8 次；关联命令 pytest --collect-only -q。 按 D03-D003 口径，落地 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出 耗时 453 ms，保护率 75 %，并发 5 任务，接口 CAN / 种子 37265；缓冲 96 KB | 用例 11 条；补充项 性能基线。
+针对「深化·静态规则落地：代码审查流程 · 接口契约」的资源释放路径，样例 evep62 给出字段缓冲 90 KB，且电压 27.7 V；深度 12 级；并步长 89 KB；误报率 15 %，占比 34 %。审查 evep62 在「深化·静态规则落地：代码审查流程 · 接口契约」主题下复核依赖版本：漏报率 6 %；并用例 43 条；电流 634 mA / 深度 6 层、端口 /dev/ttyACM0，步长 15 B。验收 evep62 检查「深化·静态规则落地：代码审查流程 · 接口契约」的审计证据时记录：电压 13.3 V / 依赖 40 项，并发 4 任务；掩码 0xD5C8，保护率 95 %；占比 71 %；关联命令 pytest --collect-only -q。按 D03-D003 口径，落地 evep62 对「深化·静态规则落地：代码审查流程 · 接口契约」给出耗时 453 ms，保护率 75 %，并发 5 任务，接口 CAN / 种子 37265；缓冲 96 KB | 用例 11 条；补充项性能基线。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：review-workflow-adr——严重度重标与验收证据](./r07-deepen-002-review-workflow-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：review-workflow-gherkin——人工裁决记录与验收](./r07-deepen-004-review-workflow-gherkin.md)

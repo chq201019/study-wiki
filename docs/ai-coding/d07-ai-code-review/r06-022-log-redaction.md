@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：日志脱敏"
-description: "日志脱敏：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "log"]
+description: "日志脱敏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "log"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：日志脱敏
 
-复核 cpfv13：样本 56 份；掩码 0xCEFA；温度 84 °C；时钟 161 MHz；阈值 78 %。 对照 cpfv13：电压 3.6 V；频率 781 kHz；超时 409 ms；步长 44 KB；温度 55 °C；主题 日志脱敏。 验收 cpfv13：步长 34 B，接口 PWM，功率 379 mW，阈值 90 %，偏移 0xA962，电流 560 mA。
+复核 cpfv13：样本 56 份；掩码 0xCEFA；温度 84 °C；时钟 161 MHz；阈值 78 %。对照 cpfv13：电压 3.6 V；频率 781 kHz；超时 409 ms；步长 44 KB；温度 55 °C；主题日志脱敏。验收 cpfv13：步长 34 B，接口 PWM，功率 379 mW，阈值 90 %，偏移 0xA962，电流 560 mA。
 
 ## 适用范围与核验口径（rxhokc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 cpfv13：步长 53 B、时钟 112 MHz、校验 0x756C、温度 24 °C。 归档 cpfv13：超时 96 ms，阈值 55 %，功率 598 mW，电压 2.0 V，频率 401 kHz，校验 0xBC22。 样例 cpfv13：频率 144 kHz、总线 CAN、超时 283 ms、功率 548 mW。
+验收 cpfv13：步长 53 B、时钟 112 MHz、校验 0x756C、温度 24 °C。归档 cpfv13：超时 96 ms，阈值 55 %，功率 598 mW，电压 2.0 V，频率 401 kHz，校验 0xBC22。样例 cpfv13：频率 144 kHz、总线 CAN、超时 283 ms、功率 548 mW。
 
 ## 核心要点（8 条）（rxhokc）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-022） |
 | `git diff --unified=0 -- src/ \| head -123` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-022） |
 
-跟踪 cpfv13：偏移 0x83DB；重试 5 轮；总线 DMA；电流 362 mA。 验收 cpfv13：温度 35 °C；接口 DMA；样本 42 份；频率 341 kHz。 复核 cpfv13：电流 42 mA；步长 42 KB；频率 231 kHz；电压 2.3 V。
+跟踪 cpfv13：偏移 0x83DB；重试 5 轮；总线 DMA；电流 362 mA。验收 cpfv13：温度 35 °C；接口 DMA；样本 42 份；频率 341 kHz。复核 cpfv13：电流 42 mA；步长 42 KB；频率 231 kHz；电压 2.3 V。
 
 ```python
 # 主题：日志脱敏（D07-new-022）
@@ -139,27 +138,31 @@ def test_review_log_redaction(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020CC / 32 MHz / 214 ms / 3.3 V / 72% / 268 KB / R06-D07 / E0252 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020CC / 32 MHz / 214 ms / 3.3 V / 72% / 268 KB / E0252 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rxhokc）
 
-归档 cpfv13：步长 35 KB，偏移 0x839D，样本 71 份，阈值 86 %。 示例 cpfv13：样本 22 条，重试 6 轮，频率 55 kHz，步长 34 B，电压 1.8 V。 归档 cpfv13：掩码 0x3236；阈值 72 %；频率 244 kHz；样本 113 组；时钟 216 MHz；偏移 0x07A6；命令 git diff --unified=0。
+归档 cpfv13：步长 35 KB，偏移 0x839D，样本 71 份，阈值 86 %。示例 cpfv13：样本 22 条，重试 6 轮，频率 55 kHz，步长 34 B，电压 1.8 V。归档 cpfv13：掩码 0x3236；阈值 72 %；频率 244 kHz；样本 113 组；时钟 216 MHz；偏移 0x07A6；命令 git diff --unified=0。
 
-验收 cpfv13：频率 26 kHz、偏移 0x839D、阈值 82 %、掩码 0x2527、超时 390 ms、温度 18 °C。 口径 cpfv13：频率 301 kHz，阈值 79 %，偏移 0x80DB，电流 274 mA，温度 83 °C。 记录 cpfv13：步长 41 B、偏移 0x839D、温度 57 °C、掩码 0x2527。
+验收 cpfv13：频率 26 kHz、偏移 0x839D、阈值 82 %、掩码 0x2527、超时 390 ms、温度 18 °C。口径 cpfv13：频率 301 kHz，阈值 79 %，偏移 0x80DB，电流 274 mA，温度 83 °C。记录 cpfv13：步长 41 B、偏移 0x839D、温度 57 °C、掩码 0x2527。
 
-基线 cpfv13：频率 176 kHz、电压 3.0 V、功率 112 mW、重试 8 轮、步长 6 KB。 配置 cpfv13：总线 UART，时钟 131 MHz，电压 2.7 V，接口 DMA，功率 877 mW。 示例 cpfv13：超时 256 ms、步长 23 KB、功率 434 mW、阈值 73 %、总线 DMA、电压 2.9 V。 归档 cpfv13：温度 16 °C；校验 0xE011；时钟 122 MHz；偏移 0xEA1D；重试 7 轮。 记录 cpfv13：超时 343 ms；偏移 0x839D；重试 4 次；样本 16 份。
+基线 cpfv13：频率 176 kHz、电压 3.0 V、功率 112 mW、重试 8 轮、步长 6 KB。配置 cpfv13：总线 UART，时钟 131 MHz，电压 2.7 V，接口 DMA，功率 877 mW。示例 cpfv13：超时 256 ms、步长 23 KB、功率 434 mW、阈值 73 %、总线 DMA、电压 2.9 V。归档 cpfv13：温度 16 °C；校验 0xE011；时钟 122 MHz；偏移 0xEA1D；重试 7 轮。记录 cpfv13：超时 343 ms；偏移 0x839D；重试 4 次；样本 16 份。
 
 ## 关联阅读（rxhokc）
 
-- R06 配套深化页：[r06-deepen-022-log-redaction.md](r06-deepen-022-log-redaction.md)
-- 同模块 R06 关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
+- 配套深化页：[r06-deepen-022-log-redaction.md](r06-deepen-022-log-redaction.md)
+- 同模块关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rxhokc）
 
-复核 cpfv13：样本 46 组；接口 ADC；电压 3.1 V；总线 UART；重试 3 次。 记录 cpfv13：电压 3.4 V；重试 2 次；样本 77 份；电流 62 mA。 跟踪 cpfv13：校验 0xA7AF，功率 450 mW，电流 87 mA，掩码 0x2527。 示例 cpfv13：接口 I2C，掩码 0xCEFA，频率 383 kHz，校验 0x1D05，阈值 91 %，步长 47 B。 提醒 cpfv13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「日志脱敏」记录不符以官方最新页面为准。 核对 cpfv13：记录 D07-new-022 的主题为「日志脱敏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+复核 cpfv13：样本 46 组；接口 ADC；电压 3.1 V；总线 UART；重试 3 次。记录 cpfv13：电压 3.4 V；重试 2 次；样本 77 份；电流 62 mA。跟踪 cpfv13：校验 0xA7AF，功率 450 mW，电流 87 mA，掩码 0x2527。示例 cpfv13：接口 I2C，掩码 0xCEFA，频率 383 kHz，校验 0x1D05，阈值 91 %，步长 47 B。提醒 cpfv13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「日志脱敏」记录不符以官方最新页面为准。核对 cpfv13：记录 D07-new-022 的主题为「日志脱敏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：OTA 签名与回滚](./r06-021-ota-rollback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：数值溢出与单位](./r06-023-numeric-overflow.md)

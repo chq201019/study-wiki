@@ -1,12 +1,10 @@
 ---
 title: "深化：Emacs AI 的非交互批量、权限回退与审计核验"
-description: "Emacs AI 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "emacs-ai", "deepen"]
+description: "Emacs AI 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-019-emacs-ai.md"
 fact_card: true
 official_page: "https://github.com/karthink/gptel"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Emacs AI 的非交互批量、权限回退与审计核验
+# Emacs AI 的非交互批量、权限回退与审计核验
 
-示例 gfvv33：步长 34 KB；电压 2.4 V；接口 PWM；掩码 0xC037；偏移 0x15BA。 口径 gfvv33：校验 0xB395；总线 PWM；电流 37 mA；重试 7 次；样本 78 条；主题 Emacs AI 的非交互批量、权限回退与审计核验。 对照 gfvv33：电压 3.0 V、时钟 238 MHz、掩码 0x0A63、阈值 83 %、步长 38 KB。
+示例 gfvv33：步长 34 KB；电压 2.4 V；接口 PWM；掩码 0xC037；偏移 0x15BA。口径 gfvv33：校验 0xB395；总线 PWM；电流 37 mA；重试 7 次；样本 78 条；主题 Emacs AI 的非交互批量、权限回退与审计核验。对照 gfvv33：电压 3.0 V、时钟 238 MHz、掩码 0x0A63、阈值 83 %、步长 38 KB。
 
 ## 适用范围与核验口径（fsycuh）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 gfvv33：校验 0xB395；时钟 21 MHz；电压 3.6 V；总线 ADC；温度 38 °C。 复核 gfvv33：样本 107 份；频率 413 kHz；温度 21 °C；电压 3.3 V；步长 3 KB。 复核 gfvv33：温度 64 °C；电压 2.0 V；校验 0x968D；总线 ADC；频率 543 kHz；掩码 0x05FC。
+跟踪 gfvv33：校验 0xB395；时钟 21 MHz；电压 3.6 V；总线 ADC；温度 38 °C。复核 gfvv33：样本 107 份；频率 413 kHz；温度 21 °C；电压 3.3 V；步长 3 KB。复核 gfvv33：温度 64 °C；电压 2.0 V；校验 0x968D；总线 ADC；频率 543 kHz；掩码 0x05FC。
 
 ## 核心要点（8 条）（fsycuh）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（UART / 102 ms / 核验日期：2026-12-17）（D04-deepen-019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（UART / 102 ms / 核验日期：2026-12-17）（D04-deepen-019）
 2. 非交互调用可用于 CI 与批量修复：`emacs run --non-interactive --timeout 108`，需设置最大轮数与超时避免失控（UART / 109 ms / 核验日期：2026-12-17）（D04-deepen-019）
 3. 配置文件位置为 init.el，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 116 ms / 核验日期：2026-12-17）（D04-deepen-019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 123 ms / 核验日期：2026-12-17）（D04-deepen-019）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-019） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-019） |
 
-复核 gfvv33：偏移 0x902A，接口 I2C，功率 665 mW，校验 0x1907，电压 3.0 V，总线 UART。 核对 gfvv33：温度 81 °C；步长 13 KB；重试 5 轮；样本 35 条；电压 3.5 V；掩码 0x05FC。 样例 gfvv33：功率 365 mW，电流 431 mA，温度 94 °C，超时 350 ms，重试 3 轮，掩码 0x05FC。
+复核 gfvv33：偏移 0x902A，接口 I2C，功率 665 mW，校验 0x1907，电压 3.0 V，总线 UART。核对 gfvv33：温度 81 °C；步长 13 KB；重试 5 轮；样本 35 条；电压 3.5 V；掩码 0x05FC。样例 gfvv33：功率 365 mW，电流 431 mA，温度 94 °C，超时 350 ms，重试 3 轮，掩码 0x05FC。
 
 ```lisp
 ;; Emacs AI 配置（D04-deepen-019）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E062 / 128 MHz / 108 ms / 3.3 V / 82% / 162 KB / R06-D04 / E01032 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E062 / 128 MHz / 108 ms / 3.3 V / 82% / 162 KB / E01032 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fsycuh）
 
-配置 gfvv33：偏移 0x902A；超时 152 ms；接口 ADC；电流 527 mA；电压 2.6 V；温度 84 °C。 核对 gfvv33：阈值 68 %；功率 443 mW；温度 30 °C；超时 408 ms；频率 581 kHz；步长 18 B。 跟踪 gfvv33：样本 101 组，重试 4 次，步长 44 B，温度 16 °C，阈值 88 %，校验 0x6C13；命令 emacs --version。
+配置 gfvv33：偏移 0x902A；超时 152 ms；接口 ADC；电流 527 mA；电压 2.6 V；温度 84 °C。核对 gfvv33：阈值 68 %；功率 443 mW；温度 30 °C；超时 408 ms；频率 581 kHz；步长 18 B。跟踪 gfvv33：样本 101 组，重试 4 次，步长 44 B，温度 16 °C，阈值 88 %，校验 0x6C13；命令 emacs --version。
 
-基线 gfvv33：阈值 84 %、偏移 0xE5CF、超时 541 ms、样本 66 份。 记录 gfvv33：样本 111 组、偏移 0xE5CF、时钟 60 MHz、频率 100 kHz。 验收 gfvv33：温度 87 °C；步长 40 B；接口 PWM；偏移 0x5A4C。
+基线 gfvv33：阈值 84 %、偏移 0xE5CF、超时 541 ms、样本 66 份。记录 gfvv33：样本 111 组、偏移 0xE5CF、时钟 60 MHz、频率 100 kHz。验收 gfvv33：温度 87 °C；步长 40 B；接口 PWM；偏移 0x5A4C。
 
-样例 gfvv33：功率 286 mW，频率 471 kHz，步长 31 KB，时钟 87 MHz，电流 645 mA，温度 25 °C。 示例 gfvv33：总线 DMA、阈值 94 %、电压 3.1 V、样本 39 份、时钟 38 MHz、重试 3 轮。 验收 gfvv33：偏移 0x902A，超时 419 ms，温度 67 °C，电流 635 mA，频率 36 kHz。 配置 gfvv33：步长 23 B，总线 GPIO，校验 0x968D，功率 371 mW，电压 2.9 V，样本 71 份。 样例 gfvv33：时钟 44 MHz；功率 121 mW；超时 148 ms；重试 5 轮。
+样例 gfvv33：功率 286 mW，频率 471 kHz，步长 31 KB，时钟 87 MHz，电流 645 mA，温度 25 °C。示例 gfvv33：总线 DMA、阈值 94 %、电压 3.1 V、样本 39 份、时钟 38 MHz、重试 3 轮。验收 gfvv33：偏移 0x902A，超时 419 ms，温度 67 °C，电流 635 mA，频率 36 kHz。配置 gfvv33：步长 23 B，总线 GPIO，校验 0x968D，功率 371 mW，电压 2.9 V，样本 71 份。样例 gfvv33：时钟 44 MHz；功率 121 mW；超时 148 ms；重试 5 轮。
 
 ## 关联阅读（fsycuh）
 
-- R06 基础页：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
-- 同模块 R06 关联页（D04-new-009）：[r06-009-kilo-code.md](r06-009-kilo-code.md)
+- 基础页：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
+- 同模块关联页（D04-new-009）：[r06-009-kilo-code.md](r06-009-kilo-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 wcc38：样本 66 条，阈值 79%，超时 55 ms，校验 0x0696，PWM 总线 111 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 wcc38：样本 33 条，阈值 77%，超时 307 ms，校验 0x0E99，CAN 总线 12 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 wcc38：样本 32 条，阈值 86%，超时 364 ms，校验 0x072B，GPIO 总线 11 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 wcc38：样本 62 条，阈值 91%，超时 327 ms，校验 0x0AE4，CAN 总线 206 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 wcc38：样本 66 条，阈值 79%，超时 55 ms，校验 0x0696，PWM 总线 111 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 wcc38：样本 33 条，阈值 77%，超时 307 ms，校验 0x0E99，CAN 总线 12 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 wcc38：样本 32 条，阈值 86%，超时 364 ms，校验 0x072B，GPIO 总线 11 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 wcc38：样本 62 条，阈值 91%，超时 327 ms，校验 0x0AE4，CAN 总线 206 MHz，主题 Emacs AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（fsycuh）
 
-核对 gfvv33：时钟 103 MHz；接口 SPI；阈值 89 %；功率 611 mW。 复核 gfvv33：超时 58 ms；功率 567 mW；校验 0x968D；电压 2.3 V；重试 2 轮。 归档 gfvv33：温度 89 °C；功率 378 mW；接口 PWM；总线 DMA。 配置 gfvv33：总线 UART，掩码 0x942F，电压 2.2 V，超时 439 ms，偏移 0x15BA，接口 UART。 提醒 gfvv33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 gfvv33：记录 D04-deepen-019 的主题为「Emacs AI 的非交互批量、权限回退与审计核验」，命令 emacs --version 的退出码与原始输出需一并归档。
+核对 gfvv33：时钟 103 MHz；接口 SPI；阈值 89 %；功率 611 mW。复核 gfvv33：超时 58 ms；功率 567 mW；校验 0x968D；电压 2.3 V；重试 2 轮。归档 gfvv33：温度 89 °C；功率 378 mW；接口 PWM；总线 DMA。配置 gfvv33：总线 UART，掩码 0x942F，电压 2.2 V，超时 439 ms，偏移 0x15BA，接口 UART。提醒 gfvv33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Emacs AI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 gfvv33：记录 D04-deepen-019 的主题为「Emacs AI 的非交互批量、权限回退与审计核验」，命令 emacs --version 的退出码与原始输出需一并归档。
 
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Neovim AI 的非交互批量、权限回退与审计核验](./r06-deepen-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Tabnine 的非交互批量、权限回退与审计核验](./r06-deepen-020-tabnine.md)

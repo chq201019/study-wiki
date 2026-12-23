@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 引脚映射速查表：GPIO16（ESP32-WROVER-E · R01-010）"
-description: "ESP32 classic 引脚映射速查表：GPIO16；适用 ESP32-WROVER-E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 引脚映射速查表：GPIO16（ESP32-WROVER-E）"
+description: "ESP32 classic 引脚映射速查表：GPIO16；适用 ESP32-WROVER-E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-WROVER-E / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 classic Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32 classic 引脚映射速查表：GPIO16（ESP32-WROVER-E · R01-010）
+# ESP32 classic 引脚映射速查表：GPIO16（ESP32-WROVER-E）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROVER-E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROVER-E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **GPIO15** 支持 ADC2_CH3 / XTAL_32K_P / JTAG MTDO / strapping；边界条件：strapping 引脚，需核对启动模式与日志输出；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **GPIO25**：复用/功能为 DAC1 / ADC2_CH8 / RTC GPIO；电气与使用约束：8-bit DAC 输出；高阻负载外接运放缓冲。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **3V3 / VIN / GND**（电源与地）：3V3 来自板载 LDO（典型 600mA）；外设大电流从 5V/VIN 取电并共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **EN** 支持 芯片使能（高有效，内部/外部上拉）；边界条件：复位引脚，外部 10k 上拉 + 100nF 到地；拉低复位；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **EN** 支持芯片使能（高有效，内部/外部上拉）；边界条件：复位引脚，外部 10k 上拉 + 100nF 到地；拉低复位；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **GPIO1**：复用/功能为 U0TXD / CLK_OUT3；电气与使用约束：默认下载/日志串口 TX；烧录时不要外接强驱动。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **GPIO22**（I2C1 SCL（默认））：与 GPIO21 配套；线与电容过大时需降低速率；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **下载与调试接口（ESP32 classic）** 支持 GPIO0 / GPIO12–15（JTAG）；边界条件：记录 ESP32 classic 下载/调试引脚、电平与工具链（ESP-IDF v5.5.x / arduino-esp32 3.3.x）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-classic-pinout-005](./r01-esp32-classic-pinout-005.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：GPIO21（ESP32-WROOM-32E · R](./r01-esp32-classic-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 引脚映射速查表：GPIO22（ESP32-DevKitC V4](./r01-esp32-classic-pinout-011.md)

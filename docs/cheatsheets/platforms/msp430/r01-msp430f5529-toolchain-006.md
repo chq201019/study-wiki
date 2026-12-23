@@ -1,15 +1,13 @@
 ---
-title: "MSP430F5529 工具链命令速查表：反汇编（MSP430F5529IPN · R01-006）"
-description: "MSP430F5529 工具链命令速查表：反汇编；适用 MSP430F5529IPN 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F5529 工具链命令速查表：反汇编（MSP430F5529IPN）"
+description: "MSP430F5529 工具链命令速查表：反汇编；适用 MSP430F5529IPN 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F5529 / MSP430F5529IPN / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
@@ -20,9 +18,9 @@ sources:
   - "MSP430F5529 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# MSP430F5529 工具链命令速查表：反汇编（MSP430F5529IPN · R01-006）
+# MSP430F5529 工具链命令速查表：反汇编（MSP430F5529IPN）
 
-> **适用型号/版本**：MSP430F5529（代表型号：MSP430F5529IPN）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F5529（代表型号：MSP430F5529IPN）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ msp430-elf-objcopy -O ihex main.elf main.hex
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-msp430f5529-toolchain-001](./r01-msp430f5529-toolchain-001.md)
+
+---
+
+**上一篇**：[MSP430F5529 工具链命令速查表：生成 HEX（MSP-EXP430F5529LP](./r01-msp430f5529-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F5529 模块接线速查表：I2C OLED SSD1306（MSP-EXP430F](./r01-msp430f5529-wiring-001.md)

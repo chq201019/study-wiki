@@ -1,12 +1,10 @@
 ---
 title: "深化：嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的 AI 生成测试审查与失败修复——并行端口冲突"
-description: "嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复（并行端口冲突）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+description: "嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复（并行端口冲突）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-096-d06-data-spy-logger.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的 AI 生成测试审查与失败修复——并行端口冲突
+# 嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的 AI 生成测试审查与失败修复——并行端口冲突
 
-归档 vmiu79：掩码 0xEBB4，重试 2 次，样本 47 条，校验 0x8164，功率 888 mW。 记录 vmiu79：校验 0x0076，掩码 0xA78E，样本 41 份，超时 242 ms，温度 39 °C，总线 DMA；主题 嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复并行。 验收 vmiu79：阈值 79 %，掩码 0xA78E，步长 42 KB，偏移 0xB6F3。
+归档 vmiu79：掩码 0xEBB4，重试 2 次，样本 47 条，校验 0x8164，功率 888 mW。记录 vmiu79：校验 0x0076，掩码 0xA78E，样本 41 份，超时 242 ms，温度 39 °C，总线 DMA；主题嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复并行。验收 vmiu79：阈值 79 %，掩码 0xA78E，步长 42 KB，偏移 0xB6F3。
 
 ## 适用范围与核验口径（joenjn）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 vmiu79：步长 40 B；校验 0x0426；接口 ADC；总线 SPI。 基线 vmiu79：电压 2.1 V，掩码 0xA78E，总线 I2C，电流 628 mA。 基线 vmiu79：阈值 66 %、步长 33 KB、温度 67 °C、电压 3.1 V、掩码 0xB8DE。
+样例 vmiu79：步长 40 B；校验 0x0426；接口 ADC；总线 SPI。基线 vmiu79：电压 2.1 V，掩码 0xA78E，总线 I2C，电流 628 mA。基线 vmiu79：阈值 66 %、步长 33 KB、温度 67 °C、电压 3.1 V、掩码 0xB8DE。
 
 ## 核心要点（8 条）（joenjn）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-096） |
 | `pytest -q -k spy_logger --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-096） |
 
-对照 vmiu79：频率 91 kHz；电流 98 mA；步长 33 KB；样本 42 条。 归档 vmiu79：步长 6 KB、掩码 0xA78E、电流 407 mA、温度 41 °C、重试 2 轮、总线 ADC。 跟踪 vmiu79：样本 83 组；电压 2.3 V；电流 729 mA；接口 UART；阈值 68 %。
+对照 vmiu79：频率 91 kHz；电流 98 mA；步长 33 KB；样本 42 条。归档 vmiu79：步长 6 KB、掩码 0xA78E、电流 407 mA、温度 41 °C、重试 2 轮、总线 ADC。跟踪 vmiu79：样本 83 组；电压 2.3 V；电流 729 mA；接口 UART；阈值 68 %。
 
 ```python
 # AI 生成测试审查与修复（日志 Spy，问题：并行端口冲突）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-096"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002039 / 32 MHz / 67 ms / 3.3 V / 60% / 121 KB / R06-D06 / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002039 / 32 MHz / 67 ms / 3.3 V / 60% / 121 KB / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（joenjn）
 
-核对 vmiu79：样本 79 条，接口 PWM，电压 3.1 V，阈值 83 %，温度 89 °C。 基线 vmiu79：总线 CAN；超时 258 ms；电流 476 mA；温度 57 °C；功率 547 mW。 配置 vmiu79：电压 3.4 V、频率 401 kHz、校验 0x066D、接口 CAN；命令 ceedling test:all。
+核对 vmiu79：样本 79 条，接口 PWM，电压 3.1 V，阈值 83 %，温度 89 °C。基线 vmiu79：总线 CAN；超时 258 ms；电流 476 mA；温度 57 °C；功率 547 mW。配置 vmiu79：电压 3.4 V、频率 401 kHz、校验 0x066D、接口 CAN；命令 ceedling test:all。
 
-复核 vmiu79：阈值 57 %；温度 71 °C；样本 94 条；时钟 84 MHz。 基线 vmiu79：偏移 0x08B8；温度 77 °C；样本 14 份；阈值 74 %；重试 3 轮；电压 1.9 V。 对照 vmiu79：步长 14 KB；频率 564 kHz；阈值 66 %；重试 7 轮。
+复核 vmiu79：阈值 57 %；温度 71 °C；样本 94 条；时钟 84 MHz。基线 vmiu79：偏移 0x08B8；温度 77 °C；样本 14 份；阈值 74 %；重试 3 轮；电压 1.9 V。对照 vmiu79：步长 14 KB；频率 564 kHz；阈值 66 %；重试 7 轮。
 
-样例 vmiu79：重试 8 轮；时钟 28 MHz；接口 I2C；超时 157 ms；总线 ADC。 口径 vmiu79：步长 51 B、重试 2 轮、接口 GPIO、频率 274 kHz、偏移 0x614C。 样例 vmiu79：电流 199 mA；偏移 0x2C25；掩码 0xC99C；时钟 59 MHz；总线 CAN。 验收 vmiu79：接口 UART、功率 627 mW、温度 55 °C、步长 16 B。 归档 vmiu79：偏移 0x08B8；功率 380 mW；步长 47 KB；温度 48 °C。
+样例 vmiu79：重试 8 轮；时钟 28 MHz；接口 I2C；超时 157 ms；总线 ADC。口径 vmiu79：步长 51 B、重试 2 轮、接口 GPIO、频率 274 kHz、偏移 0x614C。样例 vmiu79：电流 199 mA；偏移 0x2C25；掩码 0xC99C；时钟 59 MHz；总线 CAN。验收 vmiu79：接口 UART、功率 627 mW、温度 55 °C、步长 16 B。归档 vmiu79：偏移 0x08B8；功率 380 mW；步长 47 KB；温度 48 °C。
 
 ## 关联阅读（joenjn）
 
-- R06 基础页：[r06-096-d06-data-spy-logger.md](r06-096-d06-data-spy-logger.md)
-- 同模块 R06 关联页（D06-new-039）：[r06-039-d06-boundary-flash-boundary.md](r06-039-d06-boundary-flash-boundary.md)
+- 基础页：[r06-096-d06-data-spy-logger.md](r06-096-d06-data-spy-logger.md)
+- 同模块关联页（D06-new-039）：[r06-039-d06-boundary-flash-boundary.md](r06-039-d06-boundary-flash-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（joenjn）
 
-跟踪 vmiu79：温度 81 °C；校验 0x0426；接口 I2C；样本 48 条；步长 15 B。 配置 vmiu79：掩码 0xEBB4，接口 CAN，总线 DMA，功率 338 mW。 复核 vmiu79：阈值 72 %，功率 204 mW，样本 76 份，总线 SPI。 示例 vmiu79：时钟 227 MHz；步长 41 B；总线 DMA；电压 2.0 V。 提醒 vmiu79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复」记录不符以官方最新页面为准。 核对 vmiu79：记录 D06-deepen-096 的主题为「嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+跟踪 vmiu79：温度 81 °C；校验 0x0426；接口 I2C；样本 48 条；步长 15 B。配置 vmiu79：掩码 0xEBB4，接口 CAN，总线 DMA，功率 338 mW。复核 vmiu79：阈值 72 %，功率 204 mW，样本 76 份，总线 SPI。示例 vmiu79：时钟 227 MHz；步长 41 B；总线 DMA；电压 2.0 V。提醒 vmiu79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复」记录不符以官方最新页面为准。核对 vmiu79：记录 D06-deepen-096 的主题为「嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的测试审查与失败修复」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的 AI 生成测试审查与失败](./r06-deepen-095-d06-data-stub-network.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·黄金快照的 AI 生成测试审查与失败修复](./r06-deepen-097-d06-data-golden-snapshot.md)

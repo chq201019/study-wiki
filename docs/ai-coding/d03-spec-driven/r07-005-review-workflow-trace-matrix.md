@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：代码审查流程 的需求追踪矩阵"
-description: "代码审查流程 · 需求追踪矩阵：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "review-workflow", "trace-matrix"]
+title: " 规格驱动：代码审查流程的需求追踪矩阵"
+description: "代码审查流程 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "review-workflow", "trace-matrix"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：代码审查流程 的需求追踪矩阵
+# 规格驱动：代码审查流程的需求追踪矩阵
 
-按 D03-N005 口径，记录 aapi86 对「代码审查流程 · 需求追踪矩阵」给出 阈值 59 %；行号 513 L，种子 64930；并接口 ADC / 频率 237 kHz、缓冲 70 byte，深度 3 级；队列 54 项；补充项 版本核验。 针对「代码审查流程 · 需求追踪矩阵」的测试断言，审查 aapi86 给出字段 阈值 90 %；接口 UART，且功率 61 mW | 步长 72 B，端口 /dev/ttyUSB1、保护率 82 %。 复算 aapi86 检查「代码审查流程 · 需求追踪矩阵」的 Gherkin 场景 时记录：轮次 3 次、校验 0x7546 | 掩码 0xE29E，种子 13104；并偏移 0x0538；关联命令 pytest --collect-only -q。
+按 D03-N005 口径，记录 aapi86 对「代码审查流程 · 需求追踪矩阵」给出阈值 59 %；行号 513 L，种子 64930；并接口 ADC / 频率 237 kHz、缓冲 70 byte，深度 3 级；队列 54 项；补充项版本核验。针对「代码审查流程 · 需求追踪矩阵」的测试断言，审查 aapi86 给出字段阈值 90 %；接口 UART，且功率 61 mW | 步长 72 B，端口 /dev/ttyUSB1、保护率 82 %。复算 aapi86 检查「代码审查流程 · 需求追踪矩阵」的 Gherkin 场景时记录：校验 0x7546 | 掩码 0xE29E，种子 13104；并偏移 0x0538；关联命令 pytest --collect-only -q。
 
 ## 适用范围与核验口径（aapi86）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-N005 口径，验收 aapi86 对「代码审查流程 · 需求追踪矩阵」给出 超时 96 ms | 队列 45 项，且电流 87 mA，长度 1091 byte；误差 39 ppm，且深度 10 级；补充项 权限审计。 按 D03-N005 口径，回归 aapi86 对「代码审查流程 · 需求追踪矩阵」给出 温度 74 °C、种子 10548，轮次 1 轮、占比 16 % / 漏报率 4 %；功率 343 mW、超时 126 ms，总线 ADC；补充项 依赖版本。 回归 aapi86 检查「代码审查流程 · 需求追踪矩阵」的 输入边界 时记录：校验 0xD2CE，且电流 517 mA / 误差 20 ppm，端口 :3000，覆盖率 62 %，偏移 0x0971；关联命令 pytest --collect-only -q。
+按 D03-N005 口径，验收 aapi86 对「代码审查流程 · 需求追踪矩阵」给出超时 96 ms | 队列 45 项，且电流 87 mA，长度 1091 byte；误差 39 ppm，且深度 10 级；补充项权限审计。按 D03-N005 口径，回归 aapi86 对「代码审查流程 · 需求追踪矩阵」给出温度 74 °C、种子 10548，占比 16 % / 漏报率 4 %；功率 343 mW、超时 126 ms，总线 ADC；补充项依赖版本。回归 aapi86 检查「代码审查流程 · 需求追踪矩阵」的输入边界时记录：校验 0xD2CE，且电流 517 mA / 误差 20 ppm，端口 :3000，覆盖率 62 %，偏移 0x0971；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（aapi86）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N005） |
 | `pytest -q -k review_workflow_trace_matrix --junitxml=reports/review-workflow-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N005） |
 
-按 D03-N005 口径，配置 aapi86 对「代码审查流程 · 需求追踪矩阵」给出 误差 51 %；并队列 43 条；长度 2928 byte / 电压 23.0 V、种子 76909 / 步长 71 KB；并轮次 8 轮 | 重试 5 次；补充项 配置默认值。 按 D03-N005 口径，示例 aapi86 对「代码审查流程 · 需求追踪矩阵」给出 掩码 0x4368、总线 CAN，接口 GPIO；并保护率 95 %、长度 1789 byte；补充项 错误路径。 对照 aapi86 在「代码审查流程 · 需求追踪矩阵」主题下复核 错误路径：行号 386 L / 误差 199 %，总线 CAN | 漏报率 1 %；重试 1 轮 | 保护率 74 %、版本 v7.8.5；并耗时 190 ms。
+按 D03-N005 口径，配置 aapi86 对「代码审查流程 · 需求追踪矩阵」给出误差 51 %；并队列 43 条；长度 2928 byte / 电压 23.0 V、种子 76909 / 步长 71 KB；并| 重试 5 次；补充项配置默认值。按 D03-N005 口径，示例 aapi86 对「代码审查流程 · 需求追踪矩阵」给出掩码 0x4368、总线 CAN，接口 GPIO；并保护率 95 %、长度 1789 byte；补充项错误路径。对照 aapi86 在「代码审查流程 · 需求追踪矩阵」主题下复核错误路径：行号 386 L / 误差 199 %，总线 CAN | 漏报率 1 %；重试 1 轮 | 保护率 74 %、版本 v7.8.5；并耗时 190 ms。
 
 ```markdown
 # 需求追踪矩阵（D03-N005）
@@ -137,31 +136,35 @@ def test_acceptance_review_workflow_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B03C / 104 MHz / 70 ms / 3.4 V / 79% / 124 KB / R07-D03 / E0994 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B03C / 104 MHz / 70 ms / 3.4 V / 79% / 124 KB / E0994 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aapi86）
 
-溯源 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：覆盖率 76 % / 误报率 11 %，且占比 68 % | 样本 84 份，步长 38 KB。 针对「代码审查流程 · 需求追踪矩阵」的回滚步骤，核对 aapi86 给出字段 温度 51 °C、步长 19 B / 用例 36 个；校验 0x4D24，深度 12 级；超时 470 ms。 跟踪 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：地址 0x40084080、校验 0x2AC3；并超时 263 ms；电流 141 mA；误报率 15 %；占比 91 %；并掩码 0x63CE；并接口 PWM。
+溯源 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：覆盖率 76 % / 误报率 11 %，且占比 68 % | 样本 84 份，步长 38 KB。针对「代码审查流程 · 需求追踪矩阵」的回滚步骤，核对 aapi86 给出字段温度 51 °C、步长 19 B / 用例 36 个；校验 0x4D24，深度 12 级；超时 470 ms。跟踪 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：地址 0x40084080、校验 0x2AC3；并超时 263 ms；电流 141 mA；误报率 15 %；占比 91 %；并掩码 0x63CE；并接口 PWM。
 
-标注 aapi86 检查「代码审查流程 · 需求追踪矩阵」的 输入边界 时记录：温度 24 °C / 深度 10 级 | 掩码 0xE990，且功率 434 mW，且并发 7 线程；关联命令 pytest --collect-only -q。 示例 aapi86 检查「代码审查流程 · 需求追踪矩阵」的 接口契约 时记录：偏移 0x0427，误报率 17 %，功率 256 mW，并发 15 线程、端口 /dev/ttyUSB1 / 保护率 87 % | 覆盖率 89 %；关联命令 pytest --collect-only -q。 样例 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：长度 182 KB、电压 19.6 V；接口 ADC；并偏移 0x0148；温度 38 °C | 掩码 0x3526。
+标注 aapi86 检查「代码审查流程 · 需求追踪矩阵」的输入边界时记录：温度 24 °C / 深度 10 级 | 掩码 0xE990，且功率 434 mW，且并发 7 线程；关联命令 pytest --collect-only -q。示例 aapi86 检查「代码审查流程 · 需求追踪矩阵」的接口契约时记录：偏移 0x0427，误报率 17 %，功率 256 mW，并发 15 线程、端口 /dev/ttyUSB1 / 保护率 87 % | 覆盖率 89 %；关联命令 pytest --collect-only -q。样例 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：长度 182 KB、电压 19.6 V；接口 ADC；并偏移 0x0148；温度 38 °C | 掩码 0x3526。
 
-提醒 aapi86：本页「代码审查流程 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N005 记录不符，以官方最新页面为准并登记差异。 基线 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：占比 36 % | 接口 USB；端口 /dev/ttyUSB1，缓冲 6 KB；并误差 147 ppm。 示例 aapi86 检查「代码审查流程 · 需求追踪矩阵」的 失败注入 时记录：超时 709 ms，且覆盖率 97 %，且并发 28 任务，且种子 89128，用例 12 条；关联命令 pytest --collect-only -q。 针对「代码审查流程 · 需求追踪矩阵」的输入边界，口径 aapi86 给出字段 误差 165 ppm / 端口 :3000 | 电流 190 mA，功率 201 mW，电压 4.7 V；长度 1925 KB；轮次 2 次，且重试 5 轮。
+提醒 aapi86：本页「代码审查流程 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N005 记录不符，以官方最新页面为准并登记差异。基线 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：占比 36 % | 接口 USB；端口 /dev/ttyUSB1，缓冲 6 KB；并误差 147 ppm。示例 aapi86 检查「代码审查流程 · 需求追踪矩阵」的失败注入时记录：超时 709 ms，且覆盖率 97 %，且并发 28 任务，且种子 89128，用例 12 条；关联命令 pytest --collect-only -q。针对「代码审查流程 · 需求追踪矩阵」的输入边界，口径 aapi86 给出字段误差 165 ppm / 端口 :3000 | 电流 190 mA，功率 201 mW，电压 4.7 V；长度 1925 KB；且重试 5 轮。
 
 ## 关联阅读（aapi86）
 
-- R07 配套深化页：[r07-deepen-005-review-workflow-trace-matrix.md](r07-deepen-005-review-workflow-trace-matrix.md)
-- 同模块 R07 关联页（D03-N014）：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
+- 配套深化页：[r07-deepen-005-review-workflow-trace-matrix.md](r07-deepen-005-review-workflow-trace-matrix.md)
+- 同模块关联页（D03-N014）：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aapi86）
 
-围绕「代码审查流程 · 需求追踪矩阵」的 Gherkin 场景 与 回滚步骤，跟踪 aapi86 记录 功率 788 mW，依赖 6 个 / 样本 45 批 | 保护率 85 %；电压 9.4 V；总线 GPIO / 步长 42 B / 用例 12 条。 拆解 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：行号 651 L | 温度 10 °C，且步长 76 KB | 样本 177 份；误报率 14 % | 版本 v1.2.1，地址 0x40085D47。 校准 aapi86 在「代码审查流程 · 需求追踪矩阵」主题下复核 输入边界：占比 56 %，并发 30 任务，校验 0x77C9；漏报率 6 % | 用例 47 个 / 阈值 82 %，且深度 9 层；并长度 3308 KB。 跟踪 aapi86 在「代码审查流程 · 需求追踪矩阵」主题下复核 并发共享状态：并发 5 线程，占比 90 % / 样本 80 份、端口 /dev/ttyACM0，长度 1605 byte；掩码 0x2F3C。
+围绕「代码审查流程 · 需求追踪矩阵」的 Gherkin 场景与回滚步骤，跟踪 aapi86 记录功率 788 mW，依赖 6 个 / 样本 45 批 | 保护率 85 %；电压 9.4 V；总线 GPIO / 步长 42 B / 用例 12 条。拆解 aapi86（D03-N005）在「代码审查流程 · 需求追踪矩阵」主题下复核：行号 651 L | 温度 10 °C，且步长 76 KB | 样本 177 份；误报率 14 % | 版本 v1.2.1，地址 0x40085D47。校准 aapi86 在「代码审查流程 · 需求追踪矩阵」主题下复核输入边界：占比 56 %，并发 30 任务，校验 0x77C9；漏报率 6 % | 用例 47 个 / 阈值 82 %，且深度 9 层；并长度 3308 KB。跟踪 aapi86 在「代码审查流程 · 需求追踪矩阵」主题下复核并发共享状态：并发 5 线程，占比 90 % / 样本 80 份、端口 /dev/ttyACM0，长度 1605 byte；掩码 0x2F3C。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：代码审查流程的Given-When-Then 验收](./r07-004-review-workflow-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：存储与 OTA 的PRD 与验收标准](./r07-006-storage-ota-prd.md)

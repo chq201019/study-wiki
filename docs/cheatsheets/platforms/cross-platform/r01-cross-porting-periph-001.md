@@ -1,15 +1,13 @@
 ---
-title: "跨平台移植指南+验证清单 外设/寄存器速查表：以太网 MAC / PHY（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-001）"
-description: "跨平台移植指南+验证清单 外设/寄存器速查表：以太网 MAC / PHY；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 与 源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单外设/寄存器速查表：以太网 MAC / PHY（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）"
+description: "跨平台移植指南+验证清单外设/寄存器速查表：以太网 MAC / PHY；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号与源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台移植指南+验证清单 / ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 / 源/目标平台官方 SDK 与工具链 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台移植指南+验证清单 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台移植指南+验证清单 外设/寄存器速查表：以太网 MAC / PHY（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-001）
+# 跨平台移植指南+验证清单外设/寄存器速查表：以太网 MAC / PHY（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）
 
-> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **以太网 MAC / PHY**：关键寄存器/接口 ESP32 无内置 Ethernet（部分模组/外部 PHY）；STM32 ETH MAC（部分系列）；RP2040 无（PIO/SPI ENC28J60/W5500）；nRF 无（外接）；AVR/8051 外接 W5100/W5500；MSP430 无；Linux 原生以太网 PHY；配置与用法：高速接口差异大：RMII/MII/SPI；PHY 时钟/复位/中断；易错/边界：PCB 差分走线/RJ45 变压器；PHY 地址/MDIO；链路自协商；SPI 以太网吞吐受限。
 2. **跨平台 I2C 配置** 寄存器组：ESP32 i2c_master_bus_config/i2c_master_transmit；STM32 HAL_I2C_Mem_Read/Write；RP2040 i2c_write_blocking；nRF TWIM；AVR TWI 状态机；8051 软件 I2C；MSP430 UCB I2C；Linux /dev/i2c-N；使用要点：上拉电阻 1.8k–10k 到 3.3V；时钟 100k/400k；从机地址 7-bit 左移；限制条件：I2C 挂死需 9 时钟恢复；地址冲突；SMBus 与 I2C 差异；上拉电压不能超过主控耐压；初始化前先确认外设时钟/引脚复用与复位值。
 3. **USB 控制器** — 配置入口 ESP32-S2/S3 OTG + C3/C6/S3 Serial-JTAG；STM32 USB FS/HS（按系列）；RP2040 USB 1.1 FS；nRF52840/5340 USB FS；AVR ATmega32U4 USB；8051 STC8H USB（部分）；MSP430F5529 USB；Linux USB 主/设备控制器；统一使用 TinyUSB/设备栈或厂商库；注意时钟/端点/描述符/枚举；边界条件：D+/D- 差分走线/ESD/供电；USB 时钟精度；不同芯片控制器版本/端点数量不同；使用 USB 时相关 GPIO 被占用；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-4. **跨平台电气/模块接线**：关键寄存器/接口 见各平台模块接线表：电平/上拉/限流/共地/驱动电流；配置与用法：3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；易错/边界：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证。
+4. **跨平台电气/模块接线**：关键寄存器/接口见各平台模块接线表：电平/上拉/限流/共地/驱动电流；配置与用法：3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；易错/边界：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证。
 5. **比较器 / 运放 / 模拟前端** 寄存器组：ESP32 无独立运放/比较器（部分型号）；STM32 COMP/OPAMP/PGA（部分）；RP2040 无（ADC 外部）；nRF COMP/LPCOMP；AVR ACSR；8051 部分 STC 比较器；MSP430 COMP_E/OA；Linux 外置模拟前端；使用要点：用于阈值检测/过零检测/传感器放大/低功耗唤醒；限制条件：输入共模范围/滞回/失调；电源噪声；低功耗比较器唤醒；配置寄存器按手册；初始化前先确认外设时钟/引脚复用与复位值。
 6. **跨平台 Flash/NVS** — 配置入口 ESP32 NVS/partition/OTA；STM32 Flash/EEPROM 模拟；RP2040 QSPI Flash/LittleFS；nRF NVS/settings；AVR EEPROM；STC IAP/EEPROM；MSP430 FRAM/Flash；Linux 文件系统；擦除粒度、写寿命、掉电保护与容量规划；推荐带版本/CRC 的数据结构；边界条件：写 Flash 时阻塞/掉电丢数据；FRAM/EEPROM 寿命；双分区/日志式存储；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **时钟源 / 晶振 / RC**：关键寄存器/接口 ESP32 40MHz 晶振 + 32.768k（可选）；STM32 HSE 4–26MHz + LSE 32.768k；RP2040 12MHz XOSC；nRF 32MHz + 32.768k；AVR 16MHz/内部 RC；8051 11.0592/12MHz/IRC；MSP430 32.768k + DCO；Linux 晶振/SoC PMIC；配置与用法：时钟精度影响 UART/CAN/USB/RF；低功耗用低频时钟；易错/边界：负载电容 CL 匹配/ESR/起振时间；晶振脚不可作 GPIO 或需配置；内部 RC 精度有限。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台移植指南+验证清单（R01）
+# 跨平台检查片段：跨平台移植指南+验证清单
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：以太网 MAC / PHY
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台移植指南+验证清单 的「以太网 MAC / PHY」往往牵涉时钟、复用与电平三处约束，ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台移植指南+验证清单的「以太网 MAC / PHY」往往牵涉时钟、复用与电平三处约束，ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：PCB 差分走线/RJ45 变压器；PHY 地址/MDIO；链路自协商；SPI 以太网吞吐受限。
 - 边界条件：I2C 挂死需 9 时钟恢复；地址冲突；SMBus 与 I2C 差异；上拉电压不能超过主控耐压。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台移植指南+验证清单 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台移植指南+验证清单对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-porting-periph-006](./r01-cross-porting-periph-006.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单错误码速查表：跨平台移植后外设不工作（高频根因）（ESP32 ↔ ST](./r01-cross-porting-error-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单外设/寄存器速查表：DAC / 模拟输出（ESP32 ↔ STM32](./r01-cross-porting-periph-002.md)

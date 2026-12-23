@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·重试定时器 的 AI 生成测试审查与失败修复——重复测试"
-description: "TDD 红绿重构工作流·重试定时器 的测试审查与失败修复（重复测试）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·重试定时器的 AI 生成测试审查与失败修复——重复测试"
+description: "TDD 红绿重构工作流·重试定时器的测试审查与失败修复（重复测试）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-047-d06-tdd-retry-timer.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "git diff --stat"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·重试定时器 的 AI 生成测试审查与失败修复——重复测试
+# TDD 红绿重构工作流·重试定时器的 AI 生成测试审查与失败修复——重复测试
 
-口径 cehy25：超时 500 ms，阈值 84 %，总线 SPI，样本 109 份，校验 0x96CE，温度 36 °C。 归档 cehy25：频率 114 kHz，步长 53 KB，偏移 0xB0F1，掩码 0x52B8，时钟 63 MHz；主题 TDD 红绿重构工作流·重试定时器 的测试审查与失败修复重复测试。 示例 cehy25：总线 UART、电压 2.6 V、偏移 0xB0F1、温度 32 °C。
+口径 cehy25：超时 500 ms，阈值 84 %，总线 SPI，样本 109 份，校验 0x96CE，温度 36 °C。归档 cehy25：频率 114 kHz，步长 53 KB，偏移 0xB0F1，掩码 0x52B8，时钟 63 MHz；主题 TDD 红绿重构工作流·重试定时器的测试审查与失败修复重复测试。示例 cehy25：总线 UART、电压 2.6 V、偏移 0xB0F1、温度 32 °C。
 
 ## 适用范围与核验口径（xzsuud）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 cehy25：阈值 83 %，接口 I2C，步长 44 KB，电流 648 mA，超时 260 ms，掩码 0x9022。 验收 cehy25：电流 507 mA，接口 DMA，掩码 0x5AFF，功率 743 mW。 口径 cehy25：接口 CAN；电流 291 mA；掩码 0x5AFF；频率 545 kHz。
+样例 cehy25：阈值 83 %，接口 I2C，步长 44 KB，电流 648 mA，超时 260 ms，掩码 0x9022。验收 cehy25：电流 507 mA，接口 DMA，掩码 0x5AFF，功率 743 mW。口径 cehy25：接口 CAN；电流 291 mA；掩码 0x5AFF；频率 545 kHz。
 
 ## 核心要点（8 条）（xzsuud）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-047） |
 | `pytest -q -k retry_timer --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-047） |
 
-样例 cehy25：样本 104 组、时钟 57 MHz、重试 1 轮、接口 DMA、掩码 0x4EA5。 对照 cehy25：偏移 0x45C3；功率 724 mW；电流 161 mA；总线 UART；步长 55 B；样本 60 组。 配置 cehy25：样本 24 份；时钟 121 MHz；掩码 0x5AFF；接口 SPI。
+样例 cehy25：样本 104 组、时钟 57 MHz、重试 1 轮、接口 DMA、掩码 0x4EA5。对照 cehy25：偏移 0x45C3；功率 724 mW；电流 161 mA；总线 UART；步长 55 B；样本 60 组。配置 cehy25：样本 24 份；时钟 121 MHz；掩码 0x5AFF；接口 SPI。
 
 ```python
 # AI 生成测试审查与修复（重试定时器，问题：重复测试）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-047"
 
 ## 可核验事实清单（10 条）（xzsuud）
 
-- **事实 1：** 记录 D06-deepen-047：重试定时器 使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x0921 / 226 ms / 3.2 V / UART / E0168 / 核验日期：2026-12-17）（D06-deepen-047）
+- **事实 1：** 记录 D06-deepen-047：重试定时器使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x0921 / 226 ms / 3.2 V / UART / E0168 / 核验日期：2026-12-17）（D06-deepen-047）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「重试定时器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x073D / 239 ms / 3.3 V / DMA / E0171 / 核验日期：2026-12-17）（D06-deepen-047）
 - **事实 3：** 失败模式：AI 生成测试出现「重复测试」：先写实现再补测试，测试从未在缺陷版本上失败过（0x0FFD / 12 ms / 3.4 V / DMA / E0174 / 核验日期：2026-12-17）（D06-deepen-047）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x036D / 25 ms / 3.5 V / UART / E0177 / 核验日期：2026-12-17）（D06-deepen-047）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-047"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0BB / 136 MHz / 197 ms / 3.4 V / 83% / 251 KB / R06-D06 / E0543 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0BB / 136 MHz / 197 ms / 3.4 V / 83% / 251 KB / E0543 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xzsuud）
 
-验收 cehy25：时钟 231 MHz、接口 DMA、总线 DMA、频率 377 kHz、掩码 0x4EA5。 记录 cehy25：功率 252 mW，时钟 131 MHz，电流 772 mA，接口 PWM。 样例 cehy25：电流 242 mA；功率 451 mW；阈值 63 %；重试 2 轮；频率 783 kHz；总线 ADC；命令 git diff --stat。
+验收 cehy25：时钟 231 MHz、接口 DMA、总线 DMA、频率 377 kHz、掩码 0x4EA5。记录 cehy25：功率 252 mW，时钟 131 MHz，电流 772 mA，接口 PWM。样例 cehy25：电流 242 mA；功率 451 mW；阈值 63 %；重试 2 轮；频率 783 kHz；总线 ADC；命令 git diff --stat。
 
-核对 cehy25：重试 2 轮，电流 573 mA，样本 26 份，超时 117 ms。 样例 cehy25：校验 0xB5A9、功率 400 mW、总线 ADC、电压 3.6 V、步长 9 B、时钟 20 MHz。 对照 cehy25：时钟 193 MHz；总线 PWM；阈值 63 %；温度 71 °C；超时 220 ms。
+核对 cehy25：重试 2 轮，电流 573 mA，样本 26 份，超时 117 ms。样例 cehy25：校验 0xB5A9、功率 400 mW、总线 ADC、电压 3.6 V、步长 9 B、时钟 20 MHz。对照 cehy25：时钟 193 MHz；总线 PWM；阈值 63 %；温度 71 °C；超时 220 ms。
 
-跟踪 cehy25：样本 58 条，总线 DMA，偏移 0xB0F1，时钟 103 MHz，电压 2.6 V。 记录 cehy25：频率 329 kHz、掩码 0x4198、样本 112 条、超时 293 ms、接口 SPI。 对照 cehy25：偏移 0x45C3，总线 GPIO，频率 585 kHz，重试 8 轮，接口 I2C。 核对 cehy25：步长 17 KB；电压 3.4 V；偏移 0xB0F1；校验 0x3B9D。 记录 cehy25：时钟 19 MHz；电流 780 mA；温度 76 °C；超时 85 ms。
+跟踪 cehy25：样本 58 条，总线 DMA，偏移 0xB0F1，时钟 103 MHz，电压 2.6 V。记录 cehy25：频率 329 kHz、掩码 0x4198、样本 112 条、超时 293 ms、接口 SPI。对照 cehy25：偏移 0x45C3，总线 GPIO，频率 585 kHz，重试 8 轮，接口 I2C。核对 cehy25：步长 17 KB；电压 3.4 V；偏移 0xB0F1；校验 0x3B9D。记录 cehy25：时钟 19 MHz；电流 780 mA；温度 76 °C；超时 85 ms。
 
 ## 关联阅读（xzsuud）
 
-- R06 基础页：[r06-047-d06-tdd-retry-timer.md](r06-047-d06-tdd-retry-timer.md)
-- 同模块 R06 关联页（D06-new-060）：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
+- 基础页：[r06-047-d06-tdd-retry-timer.md](r06-047-d06-tdd-retry-timer.md)
+- 同模块关联页（D06-new-060）：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xzsuud）
 
-验收 cehy25：总线 I2C；阈值 80 %；功率 151 mW；接口 CAN；时钟 215 MHz；频率 205 kHz。 复核 cehy25：总线 PWM；时钟 177 MHz；重试 8 轮；偏移 0x4792。 记录 cehy25：功率 784 mW、样本 52 份、频率 152 kHz、超时 550 ms、接口 GPIO。 口径 cehy25：校验 0xB5A9，电压 3.5 V，功率 648 mW，阈值 59 %，超时 247 ms。 提醒 cehy25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·重试定时器 的测试审查与失败修复重复测试」记录不符以官方最新页面为准。 核对 cehy25：记录 D06-deepen-047 的主题为「TDD 红绿重构工作流·重试定时器 的测试审查与失败修复重复测试」，命令 git diff --stat 的退出码与原始输出需一并归档。
+验收 cehy25：总线 I2C；阈值 80 %；功率 151 mW；接口 CAN；时钟 215 MHz；频率 205 kHz。复核 cehy25：总线 PWM；时钟 177 MHz；重试 8 轮；偏移 0x4792。记录 cehy25：功率 784 mW、样本 52 份、频率 152 kHz、超时 550 ms、接口 GPIO。口径 cehy25：校验 0xB5A9，电压 3.5 V，功率 648 mW，阈值 59 %，超时 247 ms。提醒 cehy25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·重试定时器的测试审查与失败修复重复测试」记录不符以官方最新页面为准。核对 cehy25：记录 D06-deepen-047 的主题为「TDD 红绿重构工作流·重试定时器的测试审查与失败修复重复测试」，命令 git diff --stat 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·LRU 缓存的 AI 生成测试审查与失败修复——提交粒度过大](./r06-deepen-046-d06-tdd-lru-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·配置校验的 AI 生成测试审查与失败修复——快照滥用](./r06-deepen-048-d06-tdd-config-validator.md)

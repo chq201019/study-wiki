@@ -1,16 +1,12 @@
 ---
-title: "C04 借用与引用 r02-s14：split、parse、trim 的借用返回值"
-description: "C04 借用与引用 r02-s14：split、parse、trim 的借用返回值：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C04 借用与引用 split、parse、trim 的借用返回值"
+description: "C04 借用与引用 r02-s14：split、parse、trim 的借用返回值：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c04"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C04 借用与引用 r02-s14：split、parse、trim 的借用返回值
+# C04 借用与引用 split、parse、trim 的借用返回值
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C04 借用与引用｜类型：主章节｜节号：r02-s14
 
@@ -89,7 +85,7 @@ fn main() {
 }
 ```
 
-示例 1 关注「split、parse、trim 的借用返回值」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「split、parse、trim 的借用返回值」预期输出：`a=r02-054 borrowed=true b=r02-054_raw_value borrowed=false`。 你可以尝试改动「split、parse、trim 的借用返回值」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
+示例 1 关注「split、parse、trim 的借用返回值」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「split、parse、trim 的借用返回值」预期输出：`a=r02-054 borrowed=true b=r02-054_raw_value borrowed=false`。你可以尝试改动「split、parse、trim 的借用返回值」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
 
 ### 示例 2：对比示例：验证「split、parse、trim 的借用返回值」的边界与输出
 
@@ -104,7 +100,7 @@ fn main() {
 }
 ```
 
-下面这段示例把「split、parse、trim 的借用返回值」的关键步骤压缩到最小范围，运行后可对照预期结果检查理解。 「split、parse、trim 的借用返回值」预期输出：`tag=r02-054 values=[] missing=true`。 若「split、parse、trim 的借用返回值」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
+下面这段示例把「split、parse、trim 的借用返回值」的关键步骤压缩到最小范围，运行后可对照预期结果检查理解。「split、parse、trim 的借用返回值」预期输出：`tag=r02-054 values=[] missing=true`。若「split、parse、trim 的借用返回值」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
 
 ### 示例 3：命令行核验与复现：split、parse、trim 的借用返回值
 
@@ -114,7 +110,7 @@ rustc --edition 2024 --crate-name check_r02_054 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 采用依赖精简的写法展示「split、parse、trim 的借用返回值」，便于把注意力集中在规则本身与输出变化上。 「split、parse、trim 的借用返回值」执行提示：`「split、parse、trim 的借用返回值」的 cargo check 退出码 0，edition 2024 下无错误`。 示例中的命名与注释都与「split、parse、trim 的借用返回值」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 3 采用依赖精简的写法展示「split、parse、trim 的借用返回值」，便于把注意力集中在规则本身与输出变化上。「split、parse、trim 的借用返回值」执行提示：`「split、parse、trim 的借用返回值」的 cargo check 退出码 0，edition 2024 下无错误`。示例中的命名与注释都与「split、parse、trim 的借用返回值」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ## 三、常见坑与编译错误
 
@@ -150,7 +146,7 @@ rustc --edition 2024 --crate-name check_r02_054 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-综合任务：把「split、parse、trim 的借用返回值」融入一个命令行小工具或固件状态模块，要求输出结构化结果、至少处理一种错误输入，并提供可以重复执行的验收命令。 参考答案与验收标准：先为「split、parse、trim 的借用返回值」写失败复现并保留报错文本，再小步修复问题，通过标准包括错误消失、行为符合预期、没有引入额外不安全代码，且原因说明可以复述。 可参考「split、parse、trim 的借用返回值」的事实：NLL 按最后一次使用位置计算借用区间，先借用后修改在顺序不重叠时可以通过借用检查。
+综合任务：把「split、parse、trim 的借用返回值」融入一个命令行小工具或固件状态模块，要求输出结构化结果、至少处理一种错误输入，并提供可以重复执行的验收命令。参考答案与验收标准：先为「split、parse、trim 的借用返回值」写失败复现并保留报错文本，再小步修复问题，通过标准包括错误消失、行为符合预期、没有引入额外不安全代码，且原因说明可以复述。可参考「split、parse、trim 的借用返回值」的事实：NLL 按最后一次使用位置计算借用区间，先借用后修改在顺序不重叠时可以通过借用检查。
 
 **自检清单**：(1) 写清「split、parse、trim 的借用返回值」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「split、parse、trim 的借用返回值」示例对照预期输出并记录工具链版本与命令；(3) 检查「split、parse、trim 的借用返回值」是否触发常见编译错误或运行时边界并补测试；(4) 确认「split、parse、trim 的借用返回值」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「split、parse、trim 的借用返回值」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -169,3 +165,7 @@ rustc --edition 2024 --crate-name check_r02_054 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「split、parse、trim 的借用返回值」参考 The Rust Programming Language: References and Borrowing（doc.rust-lang.org/book/ch04-02-references-and-borrowing.html，核验日期 2026-12-16）、Rust Reference: References（doc.rust-lang.org/reference/types/pointer.html，核验日期 2026-12-16）、std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）。「split、parse、trim 的借用返回值」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C04 借用与引用字符串切片 &str 与字节边界](./r02-s13-str-slice-utf8-boundary.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C04 借用与引用迭代器对集合的借用与所有权](./r02-s15-iterator-borrow-ownership.md)

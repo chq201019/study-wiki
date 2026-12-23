@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-C2-DevKitM-1 · R02-001）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-C2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-C2-DevKitM-1）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-C2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-others"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-others"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C2-DevKitM-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-C2-DevKitM-1 · R02-001）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-C2-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,13 +40,13 @@ sources:
 2. **GPIO 输入输出与上下拉｜复用与方向设置机制**：GPIO_PINn_REG（INT_ENA/WAKEUP）、IO_MUX_GPIOx_REG 决定引脚方向与复用；C2 为成本型 Wi-Fi/BLE；H2 为 BLE/802.15.4 无 Wi-Fi。本篇焦点资源为 H2/C5 射频 ANT 引脚，需与 BOOT/strapping 引脚（按型号 DS 表） 一并查验是否共享同一端口/定时器/中断组。
 3. **GPIO 输入输出与上下拉 / 中断/定时器/PWM 引脚**：LP GPIO 支持低功耗唤醒；定时器资源：C5/C6 类带 LP 定时器；PWM 资源：C5/C61 6 路低速通道。常用向量/通道参考 LP_GPIO 唤醒中断、TWDT 任务看门狗，输出引脚以复用表与板级图为准。
 4. **电源、复位与启动边界 · GPIO 输入输出与上下拉**：3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连）；重点引脚（含复位/启动相关）UART0 TX/RX（默认下载日志）、USB Serial/JTAG D-/D+（C5/C6 类）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「GPIO 输入输出与上下拉」的首要排查项。
-5. **GPIO 电气与驱动能力（GPIO 输入输出与上下拉）**：设定前查验 H2/C5 射频 ANT 引脚 的输入阈值/输出电流/上下拉设定；C61 为 C6 精简版；P4 为高性能应用处理器（含 MIPI/USB/以太网，无 Wi-Fi 需外挂）；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
+5. **GPIO 电气与驱动能力（GPIO 输入输出与上下拉）**：设定前查验 H2/C5 射频 ANT 引脚的输入阈值/输出电流/上下拉设定；C61 为 C6 精简版；P4 为高性能应用处理器（含 MIPI/USB/以太网，无 Wi-Fi 需外挂）；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
 6. **GPIO 输入输出与上下拉｜调试、烧录与启动复用**：调试/烧录接口条件见 riscv32-esp-elf-gdb build/app.elf；SPI Flash 占用引脚（按模组规格书） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） 的目标设定。
 7. **GPIO 输入输出与上下拉 / 焦点引脚/资源细查**：H2/C5 射频 ANT 引脚 —— 对照本篇版本手册查验其复用编号、上下拉、封装引脚号与可路由的外设；与 BOOT/strapping 引脚（按型号 DS 表） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：H2 802.15.4/BLE 传感器（射频匹配）、C5 双频 Wi-Fi 天线（50 Ω 匹配）、LP 唤醒按键（低功耗域） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连） 设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：各型号低功耗电流与保持域不同，须按相应 DS/TRM；低功耗唤醒引脚需来自 RTC_CNTL_WAKEUP_STATE_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（ESP32-C2-DevKitM-1、ESP32-C5-DevKitC-1）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；参照 Espressif ESP32-C2 / C5 / C61 / H2 / P4 Series Datasheet Pin Definitions（2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · ESP32-C2-DevKitM-1 · R02-001
+// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · ESP32-C2-DevKitM-1 · 
 // 主题: GPIO 输入输出与上下拉 | 焦点: H2/C5 射频 ANT 引脚 | 参考: P4 大电流核心供电引脚
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -84,35 +82,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-C2/C5/C61/H2/P4（ESP32-C2-DevKitM-1）的「GPIO 输入输出与上下拉」时，把 H2/C5 射频 ANT 引脚 作为入口、BOOT/strapping 引脚（按型号 DS 表） 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C2/C5/C61/H2/P4（ESP32-C2-DevKitM-1）的「GPIO 输入输出与上下拉」时，把 H2/C5 射频 ANT 引脚作为入口、BOOT/strapping 引脚（按型号 DS 表） 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - Brownout detector was triggered（射频/大电流瞬态跌落）。
 - ESP_ERR_NOT_SUPPORTED（该型号不支持所选无线模式）。
 - idf.py: Target 'esp32c5' not found（IDF 版本过旧）。
-- 电气边界：3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连），焦点 H2/C5 射频 ANT 引脚 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
+- 电气边界：3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连），焦点 H2/C5 射频 ANT 引脚的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
 - 版本边界：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
-- 任务 A（ESP32-C2-DevKitM-1）：围绕「GPIO 输入输出与上下拉」在 H2/C5 射频 ANT 引脚 上搭建最小复验，记录 `esptool.py --chip esp32h2 read_mac` 的输出，并查验 `GPIO_IN_REG` 的读回值。
-- 任务 B：以 BOOT/strapping 引脚（按型号 DS 表） 作交叉查验，对照 `LP_TIMER 寄存器（C5/P4 等按 TRM）` 与 `GPIO_INTR_NEGEDGE` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 A（ESP32-C2-DevKitM-1）：围绕「GPIO 输入输出与上下拉」在 H2/C5 射频 ANT 引脚上搭建最小复验，记录 `esptool.py --chip esp32h2 read_mac` 的输出，并查验 `GPIO_IN_REG` 的读回值。
+- 任务 B：以 BOOT/strapping 引脚（按型号 DS 表） 作交叉查验，对照 `LP_TIMER 寄存器（C5/P4 等按 TRM）` 与 `GPIO_INTR_NEGEDGE` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: no free RMT channel」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-C2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C2-DevKitM-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C2-DevKitM-1
 # 主题: GPIO 输入输出与上下拉 | 焦点: H2/C5 射频 ANT 引脚
 idf.py set-target esp32c5
 idf.py set-target esp32h2
 idf.py set-target esp32p4
 idf.py build
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-esp32-others-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-others-pinout-002.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：GPIO 中断使能与标志清除（E](./r02-esp32-others-periph-018.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：中断引脚与边沿触发映射（ESP32](./r02-esp32-others-pinout-002.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理"
-description: "自动化脚本与批处理：围绕「嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r05", "嵌入式与硬件开发场景", "深化", "r05-独立深化", "wifi-provision", "topic/wifi"]
+description: "自动化脚本与批处理：围绕「嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d15-embedded-hardware/r05-008-fw-eth-link.md"
 manual_ref: "ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()"
 sources:
@@ -17,16 +15,16 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理
+# 嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理
 
-「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-deepen-008）。 本页按 自动化脚本与批处理 组织：验收命令为 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'`，通过标准为「上电 3 s 内 link up」，核验日期 2026-12-16；算例口径 种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）。
+「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-deepen-008）。本页按自动化脚本与批处理组织：验收命令为 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'`，通过标准为「上电 3 s 内 link up」，核验日期 2026-12-16；算例口径种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）。
 
 ## 输入与约束锚点：深化：嵌入式以太网 PHY…（D15-deepen-008）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wi-Fi STA/AP 配网与断连 · 记录 D15-deepen-008 |
-| 主题焦点 | 自动化脚本与批处理：围绕「嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D15-deepen-008 |
+| 主题焦点 | 自动化脚本与批处理：围绕「嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D15-deepen-008 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D15-deepen-008 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D15-deepen-008 |
 | 主验证命令 | `ethtool eth0 \| grep -E 'Speed\|Duplex\|Link detected'` · 记录 D15-deepen-008 |
@@ -58,39 +56,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D15-deepen-008）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D15-deepen-008）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D15-deepen-008）
-- **事实 9：** 实现/调试 ESP-IDF/STM32 以太网初始化、PHY 地址、RMII 时钟与链路事件：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D15-deepen-008）
+- **事实 9：** 实现/调试 ESP-IDF/STM32 以太网初始化、PHY 地址、RMII 时钟与链路事件：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D15-deepen-008）
 - **事实 10：** 种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）（D15-deepen-008）
 
 ## 工程边界与上下文：深化：嵌入式以太网 PHY…（D15-deepen-008）
 
-面向 Wi-Fi STA/AP 配网与断连 的「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」（D15-deepen-008）：先列 自动化脚本与批处理 的输入/输出与判定阈值，再运行 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 对照结果。（记录 S5951-2132/1） 如果 ESP-IDF ESP32-S3 Wi-Fi 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S5951-2132/2）
+面向 Wi-Fi STA/AP 配网与断连的「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」（D15-deepen-008）：先列自动化脚本与批处理的输入/输出与判定阈值，再运行 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 对照结果。（记录 S5951-2132/1） 如果 ESP-IDF ESP32-S3 Wi-Fi 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S5951-2132/2）
 
-对 D15-deepen-008 而言，典型故障现象：拿到 IP 后 DNS 解析失败，这是后续判定与回归的依据（S5951-2132）。 复核清单第 D15-deepen-008 项：日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1（编号 S5951-2132）。 对 D15-deepen-008 的验收而言，日志样例：W (3200) wifi:reason 204 handshake timeout；核对通过后登记 S5951-2132。
+对 D15-deepen-008 而言，典型故障现象：拿到 IP 后 DNS 解析失败，这是后续判定与回归的依据（S5951-2132）。复核清单第 D15-deepen-008 项：日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1（编号 S5951-2132）。对 D15-deepen-008 的验收而言，日志样例：W (3200) wifi:reason 204 handshake timeout；核对通过后登记 S5951-2132。
 
-执行 自动化脚本与批处理 时注意：RMII 时钟未启用/频率不对；最终由 D15-deepen-008 的清单核验（S5951-2132）。 面向 Wi-Fi STA/AP 配网与断连 的交叉验证：上电 3 s 内 link up，与 S5951-2132 对应的日志/抓包时间窗一并归档（D15-deepen-008）。 本页 S5951-2132 复算样例：0xD98F（CRC16）、79 B 载荷、-51 dBm、2 s、671/311 token、USD 0.000575，记录于 D15-deepen-008（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
+执行自动化脚本与批处理时注意：RMII 时钟未启用/频率不对；最终由 D15-deepen-008 的清单核验（S5951-2132）。面向 Wi-Fi STA/AP 配网与断连的交叉验证：上电 3 s 内 link up，与 S5951-2132 对应的日志/抓包时间窗一并归档（D15-deepen-008）。本页 S5951-2132 复算样例：0xD98F（CRC16）、79 B 载荷、-51 dBm、2 s、671/311 token、USD 0.000575，记录于 D15-deepen-008（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
 
-团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。（记录 S5951-2132/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S5951-2132/4）
+团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。（记录 S5951-2132/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S5951-2132/4）
 
-围绕 D15-deepen-008，1 h 无 CRC 增长；该条对应记录编号 S5951-2132。 另一条可核验信息：配置 RMII 引脚与时钟，启用链路事件；它决定 Wi-Fi STA/AP 配网与断连 的排错顺序与回退点（D15-deepen-008 / S5951-2132）。 复核 D15-deepen-008 时逐字确认：确认 PHY 地址 strap、RMII 50 MHz 时钟来源（PHY 输出/外部晶振）与 MDIO 读写。（D15-deepen-008）（S5951-2132）。 本页 S5951-2132 复算样例：0xD98F（CRC16）、79 B 载荷、-51 dBm、2 s、671/311 token、USD 0.000575，记录于 D15-deepen-008（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
+围绕 D15-deepen-008，1 h 无 CRC 增长；该条对应记录编号 S5951-2132。另一条可核验信息：配置 RMII 引脚与时钟，启用链路事件；它决定 Wi-Fi STA/AP 配网与断连的排错顺序与回退点（D15-deepen-008 / S5951-2132）。复核 D15-deepen-008 时逐字确认：确认 PHY 地址 strap、RMII 50 MHz 时钟来源（PHY 输出/外部晶振）与 MDIO 读写。（D15-deepen-008）（S5951-2132）。本页 S5951-2132 复算样例：0xD98F（CRC16）、79 B 载荷、-51 dBm、2 s、671/311 token、USD 0.000575，记录于 D15-deepen-008（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
 
-页面 D15-deepen-008 以 Wi-Fi STA/AP 配网与断连 为中心，不做范围外改动；主线 自动化脚本与批处理，种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）。（记录 S5951-2132/5） 对 D15-deepen-008 的预算口径（S5951-2132）：输入 671 token、输出 311 token、折算 USD 0.000575；伴随 0xD98F/79 B/-51 dBm/2 s 的复算参数。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。（记录 S5951-2132/6）
+页面 D15-deepen-008 以 Wi-Fi STA/AP 配网与断连为中心，不做范围外改动；主线自动化脚本与批处理，种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）。（记录 S5951-2132/5） 对 D15-deepen-008 的预算口径（S5951-2132）：输入 671 token、输出 311 token、折算 USD 0.000575；伴随 0xD98F/79 B/-51 dBm/2 s 的复算参数。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。（记录 S5951-2132/6）
 
-现场核对项（D15-deepen-008）：核对 TX/RX descriptor、DMA 缓冲与内存对齐要求。（D15-deepen-008），同时保留 S5951-2132 的原始输出（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D15-deepen-008）；D15-deepen-008 的复跑结果记入 S5951-2132。 现场核对项（D15-deepen-008）：2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。（D15-deepen-008），同时保留 S5951-2132 的原始输出（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
+现场核对项（D15-deepen-008）：核对 TX/RX descriptor、DMA 缓冲与内存对齐要求。（D15-deepen-008），同时保留 S5951-2132 的原始输出（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。从 Wi-Fi STA/AP 配网与断连的观测点出发，ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D15-deepen-008）；D15-deepen-008 的复跑结果记入 S5951-2132。现场核对项（D15-deepen-008）：2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。（D15-deepen-008），同时保留 S5951-2132 的原始输出（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
 
 ## 方法要点（8 条）（D15-deepen-008）
 
-1. **范围与完成定义。** 处理「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」时先固定完成定义：以 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 复跑并满足「上电 3 s 内 link up」，改动范围限定在 Wi-Fi STA/AP 配网与断连，不顺手修改无关模块。 记录 D15-deepen-008：对象 Wi-Fi STA/AP 配网与断连，方法 自动化脚本与批处理，验收命令 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 fw-eth-link-automation，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575） 仅用于说明计算口径。 核验口径 D15-deepen-008：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D15-deepen-008：先执行 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 上电 3 s 内 link up 与异常路径；保留 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D15-deepen-008）：上电 3 s 内 link up；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D15-deepen-008）：RMII 时钟未启用/频率不对；次级风险 PHY 地址冲突。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D15-deepen-008）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D15-deepen-008）：下次重跑 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」时先固定完成定义：以 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 复跑并满足「上电 3 s 内 link up」，改动范围限定在 Wi-Fi STA/AP 配网与断连，不顺手修改无关模块。记录 D15-deepen-008：对象 Wi-Fi STA/AP 配网与断连，方法自动化脚本与批处理，验收命令 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 fw-eth-link-automation，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575） 仅用于说明计算口径。核验口径 D15-deepen-008：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D15-deepen-008：先执行 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖上电 3 s 内 link up 与异常路径；保留 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D15-deepen-008）：上电 3 s 内 link up；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D15-deepen-008）：RMII 时钟未启用/频率不对；次级风险 PHY 地址冲突。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D15-deepen-008）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D15-deepen-008）：下次重跑 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D15-deepen-008）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 自动化脚本与批处理 的路径改写后执行，输出与版本需保存到证据目录（记录 D15-deepen-008）（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与自动化脚本与批处理的路径改写后执行，输出与版本需保存到证据目录（记录 D15-deepen-008）（补充：见「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理」）。
 
 ```bash
 ethtool eth0 | grep -E 'Speed|Duplex|Link detected'
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D15-deepen-008）
 
-- **误区 1：** 把「RMII 时钟未启用/频率不对」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-008）。 纠正：PHY 地址冲突（记录 D15-deepen-008）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D15-deepen-008）。 纠正：复位时序/电源噪声（记录 D15-deepen-008）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 PHY 地址冲突，必须保留失败输出与 diff（D15-deepen-008）。 纠正：DMA 描述符对齐/缓冲不足（记录 D15-deepen-008）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575） 仅作口径说明，上板需仪器与环境记录（D15-deepen-008）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D15-deepen-008）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-deepen-008）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D15-deepen-008）。
+- **误区 1：** 把「RMII 时钟未启用/频率不对」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-008）。纠正：PHY 地址冲突（记录 D15-deepen-008）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D15-deepen-008）。纠正：复位时序/电源噪声（记录 D15-deepen-008）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 PHY 地址冲突，必须保留失败输出与 diff（D15-deepen-008）。纠正：DMA 描述符对齐/缓冲不足（记录 D15-deepen-008）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5951 示例：帧长 79 B、CRC16=0xD98F、RSSI -51 dBm、退避 2 s、输入约 671 token/输出约 311 token（示例单价折算 USD 0.000575） 仅作口径说明，上板需仪器与环境记录（D15-deepen-008）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D15-deepen-008）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-deepen-008）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D15-deepen-008）。
 
 ## 核对清单（D15-deepen-008）
 
@@ -160,13 +158,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D15-deepen-008）
 - [ ] 日志无 reason 201/202 连续刷屏（D15-deepen-008）
 - [ ] 已保存 `ethtool eth0 | grep -E 'Speed|Duplex|Link detected'` 的原始输出、退出码与版本/日期（2026-12-16）（D15-deepen-008）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D15-deepen-008）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D15-deepen-008）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D15-deepen-008）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D15-deepen-008）
 
 ## 延伸阅读（D15-deepen-008）
 
-- R05 基础页：[r05-008-fw-eth-link.md](r05-008-fw-eth-link.md)
+- 基础页：[r05-008-fw-eth-link.md](r05-008-fw-eth-link.md)
 - 同模块关联：[r05-deepen-009-fw-lorawan-node-handoff.md](r05-deepen-009-fw-lorawan-node-handoff.md)
 - 跨模块阅读 D18：[r05-001-checklist-wifi-provision.md](../d18-checklists-templates/r05-001-checklist-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,10 +173,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D15-deepen-008）
 
-以下来源用于「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi…」R05 口径核对（记录 D15-deepen-008），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：嵌入式以太网 PHY 驱动与链路——面向Wi-Fi…」 口径核对（记录 D15-deepen-008），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-008）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-008）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-008）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-008）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-008）
+
+---
+
+**上一篇**：[r05-deepen-007-fw-tls-cert-weaknet-stress](./r05-deepen-007-fw-tls-cert-weaknet-stress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r05-deepen-009-fw-lorawan-node-handoff](./r05-deepen-009-fw-lorawan-node-handoff.md)

@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 引脚映射速查表：pinctrl 引脚复用与调试串口（RK3588S（Orange Pi 5 / Radxa Rock 5A） · R02-024）"
-description: "RK3568/RK3566/RK3588 引脚映射速查表：pinctrl 引脚复用与调试串口；适用 RK3588S（Orange Pi 5 / Radxa Rock 5A） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 引脚映射速查表：pinctrl 引脚复用与调试串口（RK3588S（Orange Pi 5 / Radxa Rock 5A））"
+description: "RK3568/RK3566/RK3588 引脚映射速查表：pinctrl 引脚复用与调试串口；适用 RK3588S（Orange Pi 5 / Radxa Rock 5A） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/rockchip"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3588S（Orange Pi 5 / Radxa Rock 5A） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 引脚映射速查表：pinctrl 引脚复用与调试串口（RK3588S（Orange Pi 5 / Radxa Rock 5A） · R02-024）
+# RK3568/RK3566/RK3588 引脚映射速查表：pinctrl 引脚复用与调试串口（RK3588S（Orange Pi 5 / Radxa Rock 5A））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588S（Orange Pi 5 / Radxa Rock 5A））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-024
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588S（Orange Pi 5 / Radxa Rock 5A））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择（pinctrl 引脚复用与调试串口）**：舵机 SG90（50 Hz PWM，需外部 5V 供电共地）、无源蜂鸣器（PWM 通道）、继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
 9. **pinctrl 引脚复用与调试串口｜低功耗与定时引脚约束**：注意 eMMC/SD 数据落盘；低功耗唤醒引脚需来自 /sys/power/state（mem/disk 若支持） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **pinctrl 引脚复用与调试串口 / 封装/板卡/版本差异**：同系列不同封装或板卡（RK3568 EVB、RK3568（Rock 3A / 泰山派））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用排查 · pinctrl 引脚复用与调试串口**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
-12. **核验与来源（pinctrl 引脚复用与调试串口）**：核验日期 2026-12-16；参照 libgpiod 2.1.x / Linux gpio+pwm 子系统文档 与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
+11. **迁移与原理图复用排查 · pinctrl 引脚复用与调试串口**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+12. **核验与来源（pinctrl 引脚复用与调试串口）**：核验日期 2026-12-16；参照 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · RK3588S（Orange Pi 5 / Radxa Rock 5A） · R02-024 | 主题: pinctrl 引脚复用与调试串口
+# RK3568/RK3566/RK3588 · RK3588S（Orange Pi 5 / Radxa Rock 5A） ·  | 主题: pinctrl 引脚复用与调试串口
 # 焦点: GPIO2_A0–GPIO2_D7（bank2） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioset -c gpiochip0 42=1
 gpiomon -c gpiochip0 42
@@ -74,7 +72,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-本篇面向 RK3568/RK3566/RK3588（RK3588S（Orange Pi 5 / Radxa Rock 5A））的「pinctrl 引脚复用与调试串口」场景，先锁定焦点资源 GPIO2_A0–GPIO2_D7（bank2） 与 GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-024 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RK3568/RK3566/RK3588（RK3588S（Orange Pi 5 / Radxa Rock 5A））的「pinctrl 引脚复用与调试串口」场景，先锁定焦点资源 GPIO2_A0–GPIO2_D7（bank2） 与 GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「pinctrl 引脚复用与调试串口」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-024）
+## 实作任务单
 
 - 任务 A（RK3588S（Orange Pi 5 / Radxa Rock 5A））：围绕「pinctrl 引脚复用与调试串口」在 GPIO2_A0–GPIO2_D7（bank2） 上搭建最小复验，记录 `gpiodetect` 的输出，并查验 `GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM）` 的读回值。
-- 任务 B：以 GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有） 作交叉排查，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `gpio-keys 中断（设备树）` 排查周期、触发沿与标志清除，记录 R02-024 实测波形。
+- 任务 B：以 GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有） 作交叉排查，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `gpio-keys 中断（设备树）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「设备树编译失败（dtc: ERROR (phandle_references)）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 42` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RK3588S（Orange Pi 5 / Radxa Rock 5A）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-024｜核验人/日期：______。
+- 验收记录：型号 RK3588S（Orange Pi 5 / Radxa Rock 5A）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-024 复核命令单 | RK3568/RK3566/RK3588 | RK3588S（Orange Pi 5 / Radxa Rock 5A）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3588S（Orange Pi 5 / Radxa Rock 5A）
 # 主题: pinctrl 引脚复用与调试串口 | 焦点: GPIO2_A0–GPIO2_D7（bank2）
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
-echo 'verify R02-024 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-024 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-rockchip-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-pinout-001.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：定时器通道与 PWM 输出引脚（RK3](./r02-rockchip-pinout-023.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 移植/验证速查表：从 STM32F4 迁到 RK356](./r02-rockchip-porting-001.md)

@@ -1,15 +1,13 @@
 ---
-title: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89LE52RC (3.3V) · R01-012）"
-description: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）；适用 STC89LE52RC (3.3V) 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89LE52RC (3.3V)）"
+description: "STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）；适用 STC89LE52RC (3.3V) 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89LE52RC (3.3V) / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89LE52RC (3.3V) · R01-012）
+# STC89 外设/寄存器速查表：硬件 USB（STC8H8K64U 等）（STC89LE52RC (3.3V)）
 
-> **适用型号/版本**：STC89（代表型号：STC89LE52RC (3.3V)）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89LE52RC (3.3V)）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **电源管理 / 时钟**：关键寄存器/接口 PCON（IDL/PD/GF0-2）；STC8 PCON2；IRC_TRIM/CLKDIV（STC15/8）；配置与用法：空闲/掉电模式；STC15/8 内部 IRC 可配频率并省晶振；低电压复位 LVD；易错/边界：掉电唤醒仅特定中断/复位；内部 IRC 精度影响串口/定时；STC-ISP 选项设置 IRC 频率。
 5. **EEPROM / IAP** 寄存器组：IAP_DATA / IAP_ADDRH/L / IAP_CMD / IAP_TRIG / IAP_CONTR（STC8 等）；使用要点：STC 内部 EEPROM 按扇区擦写；IAP 操作期间关中断/清狗；部分 STC89 RD+ 支持；限制条件：不同型号 EEPROM 大小/寄存器不同；IAP 触发序列错误会失败或跑飞；初始化前先确认外设时钟/引脚复用与复位值。
 6. **中断系统** — 配置入口 IE（EA/ES/ET1/EX1/ET0/EX0）/ IP / IPH（STC）/ TCON / SCON；5 个基本中断源 + 扩展中断；2 级优先级（STC15/8 4 级）；向量地址固定；边界条件：中断函数需手写中断号；低 RAM 需注意压栈溢出；中断标志需清除；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-7. **比较器 / LVD / 复位**：关键寄存器/接口 比较器控制寄存器（按型号）；RST 高有效；LVD 寄存器；配置与用法：STC 部分型号有比较器/低压检测；复位脚可配置为 IO（慎用）；易错/边界：复位脚作 GPIO 后无法常规下载；LVD 阈值/中断需配置。
+7. **比较器 / LVD / 复位**：关键寄存器/接口比较器控制寄存器（按型号）；RST 高有效；LVD 寄存器；配置与用法：STC 部分型号有比较器/低压检测；复位脚可配置为 IO（慎用）；易错/边界：复位脚作 GPIO 后无法常规下载；LVD 阈值/中断需配置。
 8. **UART 串口** 寄存器组：SCON / SBUF / PCON(SMOD) / T2CON；STC15/8：SxCON/SxADDR/SxDADR 等；使用要点：模式 1（8-bit 可变波特率）常用；模式 0 同步移位；中断向量 0x0023；限制条件：定时器初值/时钟/ SMOD 计算错误导致乱码；STC 多串口用 S2CON/S3CON/S4CON；初始化前先确认外设时钟/引脚复用与复位值。
 9. **EEPROM/IAP** — 配置入口 IAP_DATA / IAP_ADDRH/L / IAP_CMD / IAP_TRIG / IAP_CONTR（STC8 等）；STC 内部 EEPROM 按扇区擦写；IAP 过程关中断/清看门狗；边界条件：型号不同 EEPROM 大小与寄存器有差异；STC89 基础型号不一定有内部 EEPROM；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **SFR 寻址与位操作**：关键寄存器/接口 SFR 0x80–0xFF、sfr/sbit、直接/间接寻址；配置与用法：Keil C51 用 sfr/sbit 定义；SDCC 用 __sfr/__sbit；位寻址寄存器（P0–P3、TCON、SCON 等）；易错/边界：访问 P0 前需先写 1 到锁存器；不同头文件寄存器名/位定义不同。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stc89-periph-001](./r01-stc89-periph-001.md)
+
+---
+
+**上一篇**：[STC89 外设/寄存器速查表：定时器/串口扩展（STC15/8）（STC90C516RD+](./r01-stc89-periph-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 引脚映射速查表：低功耗/唤醒（STC89）（STC89C52RC](./r01-stc89-pinout-001.md)

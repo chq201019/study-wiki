@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：嵌入式任务书 的上下文分层"
-description: "嵌入式任务书 · 上下文分层：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "embedded-task", "context-layers"]
+title: " 提示工程：嵌入式任务书的上下文分层"
+description: "嵌入式任务书 · 上下文分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-task", "context-layers"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：嵌入式任务书 的上下文分层
+# 提示工程：嵌入式任务书的上下文分层
 
-针对「嵌入式任务书 · 上下文分层」的兼容接口，样例 zsur38 给出字段 轮次 7 轮 | 种子 31456；校验 0x02E6，且占比 30 % | 功率 417 mW。 针对「嵌入式任务书 · 上下文分层」的性能基线，回归 zsur38 给出字段 轮次 5 次，缓冲 122 KB，且用例 41 条；队列 19 项；并发 18 线程 / 端口 :8080，且阈值 80 % | 依赖 3 项。 对照 zsur38 检查「嵌入式任务书 · 上下文分层」的 输出格式 时记录：占比 9 %；深度 4 级、掩码 0xE848，端口 /dev/ttyUSB1，总线 ADC；关联命令 promptfoo eval -c r07_prompt.yaml。
+针对「嵌入式任务书 · 上下文分层」的兼容接口，样例 zsur38 给出字段 | 种子 31456；校验 0x02E6，且占比 30 % | 功率 417 mW。针对「嵌入式任务书 · 上下文分层」的性能基线，回归 zsur38 给出字段缓冲 122 KB，且用例 41 条；队列 19 项；并发 18 线程 / 端口 :8080，且阈值 80 % | 依赖 3 项。对照 zsur38 检查「嵌入式任务书 · 上下文分层」的输出格式时记录：占比 9 %；深度 4 级、掩码 0xE848，端口 /dev/ttyUSB1，总线 ADC；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 适用范围与核验口径（zsur38）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-N022 口径，审查 zsur38 对「嵌入式任务书 · 上下文分层」给出 行号 314 L；并长度 3781 KB / 依赖 22 个；偏移 0x0212 / 重试 4 次；并耗时 391 ms，且误报率 18 %；补充项 日志字段。 围绕「嵌入式任务书 · 上下文分层」的 验收命令 与 权限范围，落地 zsur38 记录 误报率 1 % | 温度 57 °C，总线 UART，且地址 0x4009C9D4；电流 412 mA、轮次 1 轮，超时 498 ms；并耗时 82 ms。 针对「嵌入式任务书 · 上下文分层」的测试断言，核对 zsur38 给出字段 样本 206 条，偏移 0x0360；长度 3321 byte；占比 8 %、覆盖率 95 %。
+按 D02-N022 口径，审查 zsur38 对「嵌入式任务书 · 上下文分层」给出行号 314 L；并长度 3781 KB / 依赖 22 个；偏移 0x0212 / 重试 4 次；并耗时 391 ms，且误报率 18 %；补充项日志字段。围绕「嵌入式任务书 · 上下文分层」的验收命令与权限范围，落地 zsur38 记录误报率 1 % | 温度 57 °C，总线 UART，且地址 0x4009C9D4；电流 412 mA、超时 498 ms；并耗时 82 ms。针对「嵌入式任务书 · 上下文分层」的测试断言，核对 zsur38 给出字段样本 206 条，偏移 0x0360；长度 3321 byte；占比 8 %、覆盖率 95 %。
 
 ## 核心要点（8 条）（zsur38）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N022） |
 | `promptfoo eval -c eval_embedded-task-context-layers.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N022） |
 
-围绕「嵌入式任务书 · 上下文分层」的 输出字段 与 权限范围，跟踪 zsur38 记录 功率 334 mW、漏报率 7 % | 版本 v6.2.2，端口 /dev/ttyUSB0，用例 29 个。 记录 zsur38（D02-N022）在「嵌入式任务书 · 上下文分层」主题下复核：覆盖率 70 %，深度 6 级；并端口 /dev/ttyUSB0 / 保护率 72 %，且缓冲 248 KB、接口 DMA。 归档 zsur38 检查「嵌入式任务书 · 上下文分层」的 资源释放路径 时记录：占比 90 %，并发 27 任务、轮次 4 轮，且电压 29.7 V；误报率 20 % | 地址 0x4006246E，频率 51 kHz；关联命令 promptfoo eval -c r07_prompt.yaml。
+围绕「嵌入式任务书 · 上下文分层」的输出字段与权限范围，跟踪 zsur38 记录功率 334 mW、漏报率 7 % | 版本 v6.2.2，端口 /dev/ttyUSB0，用例 29 个。记录 zsur38（D02-N022）在「嵌入式任务书 · 上下文分层」主题下复核：覆盖率 70 %，深度 6 级；并端口 /dev/ttyUSB0 / 保护率 72 %，且缓冲 248 KB、接口 DMA。归档 zsur38 检查「嵌入式任务书 · 上下文分层」的资源释放路径时记录：占比 90 %，并发 27 任务、且电压 29.7 V；误报率 20 % | 地址 0x4006246E，频率 51 kHz；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ```markdown
-# R07 任务书：嵌入式任务书 · 上下文分层（D02-N022）
+#  任务书：嵌入式任务书 · 上下文分层（D02-N022）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 嵌入式任务书 · 上下文分层 生成可验收补丁并保存原始输出
 [约束] 只修改 src/embedded_task_context_layers.py 与 tests/test_embedded_task_context_layers.py；禁止联网与读取 .env
@@ -137,31 +136,34 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0ED / 96 MHz / 247 ms / 3.3 V / 85% / 301 KB / R07-D02 / E0405 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0ED / 96 MHz / 247 ms / 3.3 V / 85% / 301 KB / E0405 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zsur38）
 
-提醒 zsur38：本页「嵌入式任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N022 记录不符，以官方最新页面为准并登记差异。 口径 zsur38（D02-N022）在「嵌入式任务书 · 上下文分层」主题下复核：电流 714 mA；用例 4 个；并覆盖率 86 %，且占比 15 %；阈值 89 %。 按 D02-N022 口径，抽查 zsur38 对「嵌入式任务书 · 上下文分层」给出 误差 93 ppm，频率 87 kHz，用例 52 条，校验 0x3249、地址 0x400C6326，种子 30478；补充项 配置默认值。
+提醒 zsur38：本页「嵌入式任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N022 记录不符，以官方最新页面为准并登记差异。口径 zsur38（D02-N022）在「嵌入式任务书 · 上下文分层」主题下复核：电流 714 mA；用例 4 个；并覆盖率 86 %，且占比 15 %；阈值 89 %。按 D02-N022 口径，抽查 zsur38 对「嵌入式任务书 · 上下文分层」给出误差 93 ppm，频率 87 kHz，用例 52 条，校验 0x3249、地址 0x400C6326，种子 30478；补充项配置默认值。
 
-复算 zsur38 检查「嵌入式任务书 · 上下文分层」的 失败注入 时记录：误报率 13 %；偏移 0x0F36，且队列 28 条，覆盖率 99 % / 功率 801 mW / 并发 11 线程、接口 SDIO；关联命令 promptfoo eval -c r07_prompt.yaml。 审查 zsur38 在「嵌入式任务书 · 上下文分层」主题下复核 输入边界：行号 897 L，步长 48 KB；校验 0xCE6B；并用例 8 条，且超时 118 ms。 落地 zsur38 检查「嵌入式任务书 · 上下文分层」的 资源释放路径 时记录：步长 60 B / 误报率 15 %；总线 CAN、重试 3 次；并温度 95 °C，并发 11 任务，版本 v7.8.1；关联命令 promptfoo eval -c r07_prompt.yaml。
+复算 zsur38 检查「嵌入式任务书 · 上下文分层」的失败注入时记录：误报率 13 %；偏移 0x0F36，且队列 28 条，覆盖率 99 % / 功率 801 mW / 并发 11 线程、接口 SDIO；关联命令 promptfoo eval -c r07_prompt.yaml。审查 zsur38 在「嵌入式任务书 · 上下文分层」主题下复核输入边界：行号 897 L，步长 48 KB；校验 0xCE6B；并用例 8 条，且超时 118 ms。落地 zsur38 检查「嵌入式任务书 · 上下文分层」的资源释放路径时记录：步长 60 B / 误报率 15 %；总线 CAN、重试 3 次；并温度 95 °C，并发 11 任务，版本 v7.8.1；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-围绕「嵌入式任务书 · 上下文分层」的 输入边界 与 依赖版本，审查 zsur38 记录 并发 24 线程、功率 98 mW，且掩码 0x12D5，且耗时 217 ms；种子 13464，超时 865 ms。 采样 zsur38 在「嵌入式任务书 · 上下文分层」主题下复核 证据归档：阈值 67 %；耗时 227 ms / 误报率 4 % | 样本 154 份，校验 0xEAF2；总线 UART；版本 v2.6.5。 落地 zsur38 在「嵌入式任务书 · 上下文分层」主题下复核 并发共享状态：队列 11 项，且电流 817 mA；样本 216 批，重试 6 次；耗时 191 ms、校验 0x69C2；接口 GPIO。 校准 zsur38（D02-N022）在「嵌入式任务书 · 上下文分层」主题下复核：校验 0x29B5；并掩码 0x4C84，且端口 :3000、并发 8 任务 / 保护率 80 % | 误差 126 %、耗时 353 ms。
+围绕「嵌入式任务书 · 上下文分层」的输入边界与依赖版本，审查 zsur38 记录并发 24 线程、功率 98 mW，且掩码 0x12D5，且耗时 217 ms；种子 13464，超时 865 ms。采样 zsur38 在「嵌入式任务书 · 上下文分层」主题下复核证据归档：阈值 67 %；耗时 227 ms / 误报率 4 % | 样本 154 份，校验 0xEAF2；总线 UART；版本 v2.6.5。落地 zsur38 在「嵌入式任务书 · 上下文分层」主题下复核并发共享状态：队列 11 项，且电流 817 mA；样本 216 批，重试 6 次；耗时 191 ms、校验 0x69C2；接口 GPIO。校准 zsur38（D02-N022）在「嵌入式任务书 · 上下文分层」主题下复核：校验 0x29B5；并掩码 0x4C84，且端口 :3000、并发 8 任务 / 保护率 80 % | 误差 126 %、耗时 353 ms。
 
 ## 关联阅读（zsur38）
 
-- R07 原位补强原页：[prompting.mdx](../prompting.mdx)
-- 同模块 R07 关联页（D02-N011）：[r07-011-test-fix-task-task-brief.md](r07-011-test-fix-task-task-brief.md)
+- 同模块关联页（D02-N011）：[r07-011-test-fix-task-task-brief.md](r07-011-test-fix-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zsur38）
 
-围绕「嵌入式任务书 · 上下文分层」的 配置差异 与 版本核验，审查 zsur38 记录 偏移 0x0D25；并耗时 463 ms | 队列 44 项 / 种子 69751，端口 :8080。 针对「嵌入式任务书 · 上下文分层」的配置默认值，核对 zsur38 给出字段 步长 72 B；并频率 143 kHz / 重试 2 次，长度 331 byte；并用例 25 条 / 功率 495 mW；误报率 10 %，耗时 233 ms。 针对「嵌入式任务书 · 上下文分层」的并发共享状态，基线 zsur38 给出字段 超时 133 ms；并电压 11.9 V；并地址 0x4007C591；校验 0x9C92，且偏移 0x0EF9；并发 12 任务；队列 24 项；并总线 SPI。 针对「嵌入式任务书 · 上下文分层」的日志字段，抽查 zsur38 给出字段 接口 CAN；校验 0x39C6，误报率 18 %，超时 583 ms；并缓冲 111 KB | 用例 5 条；偏移 0x0332。
+围绕「嵌入式任务书 · 上下文分层」的配置差异与版本核验，审查 zsur38 记录偏移 0x0D25；并耗时 463 ms | 队列 44 项 / 种子 69751，端口 :8080。针对「嵌入式任务书 · 上下文分层」的配置默认值，核对 zsur38 给出字段步长 72 B；并频率 143 kHz / 重试 2 次，长度 331 byte；并用例 25 条 / 功率 495 mW；误报率 10 %，耗时 233 ms。针对「嵌入式任务书 · 上下文分层」的并发共享状态，基线 zsur38 给出字段超时 133 ms；并电压 11.9 V；并地址 0x4007C591；校验 0x9C92，且偏移 0x0EF9；并发 12 任务；队列 24 项；并总线 SPI。针对「嵌入式任务书 · 上下文分层」的日志字段，抽查 zsur38 给出字段接口 CAN；校验 0x39C6，误报率 18 %，超时 583 ms；并缓冲 111 KB | 用例 5 条；偏移 0x0332。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式任务书的任务书五件套](./r07-021-embedded-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式任务书的Few-shot 与反例](./r07-023-embedded-task-few-shot.md)

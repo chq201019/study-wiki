@@ -1,18 +1,12 @@
 ---
 category: chips
-deepened_batch: CH-05
-deepened_from: chips/ch-05-deepen/006-shenhua-obj16-asp05.md
-deepened_in: 第2层R04
-description: ATmega328P ADC 与 PWM的ADC 校准与偏移：面向 CH-05 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R04-CH-05-003）。
-round: R04
+description: ATmega328P ADC 与 PWM的ADC 校准与偏移：面向 CH-05 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Microchip ATmega328P/ATmega2560 Datasheet（ADC、Timer0/1/2、PWM 章节）与 avr-libc Reference Manual
 - STC8H 系列 Technical Reference Manual（ADC、PWM、时钟与低功耗章节）与 Keil C51 / SDCC 用户指南
 - Texas Instruments MSP430x2xx Family User's Guide SLAU144 与 MSP430G2553 Datasheet（ADC10、Timer_A、DTC、低功耗章节）
 - 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r04
-- r04
 - chips
 - ch-05
 - 模拟电源电机电池
@@ -28,21 +22,21 @@ values_source: datasheet
 verified_at: '2026-12-16'
 ---
 
-# 深化：ATmega328P ADC 与 PWM：ADC 校准与偏移（安全）
+# ATmega328P ADC 与 PWM：ADC 校准与偏移（安全）
 
-> 先看结论：ATmega328P ADC 与 PWM 在 安全 场景下做 ADC 校准与偏移，关键不是单次读数，而是 TCCR2A、PB1/OC1A 与 TIMER1_COMPA_vect 三者同时可复现（R04-CH-05-003）。
+> 先看结论：ATmega328P ADC 与 PWM 在安全场景下做 ADC 校准与偏移，关键不是单次读数，而是 TCCR2A、PB1/OC1A 与 TIMER1_COMPA_vect 三者同时可复现。
 
 ## 知识点 1：ADC 校准与偏移落点：ATmega328P ADC 与 PWM判定口径
 
-把 ATmega328P ADC 与 PWM 用于 安全 场景前，R04-CH-05-003 先界定安全边界：供电不得超过 AVR/ATmega328P 与 avr-libc 允许上限，模拟输入不得高于参考电压域。在 R04-CH-05-003 的 安全 记录里，ATmega328P ADC 与 PWM 的 ADC 校准与偏移 先被拆成供电与参考、引脚/通道、控制与保护三层，任一层不满足就判失败。
+把 ATmega328P ADC 与 PWM 用于安全场景前，先界定安全边界：供电不得超过 AVR/ATmega328P 与 avr-libc 允许上限，模拟输入不得高于参考电压域。在的安全记录里，ATmega328P ADC 与 PWM 的 ADC 校准与偏移先被拆成供电与参考、引脚/通道、控制与保护三层，任一层不满足就判失败。
 
-记录号 R04-CH-05-003 中，本页对象「ATmega328P ADC 与 PWM」在 CH-05 的关键约束为：10 位 ADC 6 通道 A0–A5、AVCC 参考，ADC 时钟推荐 50–200 kHz；Timer0/2 为 8 位 PWM 约 490/980 Hz，Timer1 16 位可设 1–20 kHz。R04-CH-05-003 将主题 PWM 与定时 与 安全 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「ATmega328P ADC 与 PWM」在 CH-05 的关键约束为：10 位 ADC 6 通道 A0–A5、AVCC 参考，ADC 时钟推荐 50–200 kHz；Timer0/2 为 8 位 PWM 约 490/980 Hz，Timer1 16 位可设 1–20 kHz。将主题 PWM 与定时与安全模式绑定，所有结论都带适用条件。
 
 - 适用对象：ATmega328P ADC 与 PWM（CH-05 / PWM 与定时）。
 - 目标模式：安全；主参考：AVR/ATmega328P 与 avr-libc。
-- 核心判据：PB1/OC1A 波形、TCCR2A 读回与 86.2% 效率/误差目标同时成立（R04-CH-05-003）。
+- 核心判据：PB1/OC1A 波形、TCCR2A 读回与 86.2% 效率/误差目标同时成立。
 
-下表把 R04-CH-05-003 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -52,31 +46,31 @@ verified_at: '2026-12-16'
 | F4 引脚/通道 | PB1/OC1A；中断/事件 TIMER1_COMPA_vect |
 | F5 异常与边界 | ADCSRA 未等待 ADSC 清零；模拟输入高于 VCC |
 | F6 公式/判据 | 周期 T=1/5 kHz=200.0 µs；高电平约 100.0 µs，死区占比 0.1% |
-| F7 工具链/平台 | AVR/ATmega328P 与 avr-libc；avr-gcc + avrdude + USBasp/Arduino IDE；记录号 R04-CH-05-003 |
+| F7 工具链/平台 | AVR/ATmega328P 与 avr-libc；avr-gcc + avrdude + USBasp/Arduino IDE；记录号 |
 | F8 资料与版本 | Microchip ATmega328P/ATmega2560 Datasheet；STC8H 系列 Technical Reference Manual；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：对照与取舍：ATmega328P ADC 与 PWM的ADC 校准与偏移
 
-在 R04-CH-05-003 的兼容矩阵中，ATmega328P ADC 与 PWM 的寄存器位域、TIMER1_COMPA_vect 语义与 TCCR1A |= (1＜＜COM1A1)|(1＜＜WGM11) 返回码是迁移时最容易出错的三处。版本对照提醒（R04-CH-05-003）：ATmega328P ADC 与 PWM 涉及的 SDK/手册在 2026-12-16 已核对，但勘误表与芯片修订版仍可能改变默认值与时序。
+在的兼容矩阵中，ATmega328P ADC 与 PWM 的寄存器位域、TIMER1_COMPA_vect 语义与 TCCR1A |= (1＜＜COM1A1)|(1＜＜WGM11) 返回码是迁移时最容易出错的三处。版本对照提醒：ATmega328P ADC 与 PWM 涉及的 SDK/手册在 2026-12-16 已核对，但勘误表与芯片修订版仍可能改变默认值与时序。
 
-R04-CH-05-003 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-CH-05-003） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | AVR/ATmega328P 与 avr-libc + OCR1A = 0x03E7 + PB1/OC1A | avr-gcc + avrdude + USBasp/Arduino IDE 验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | TCCR2A、TIMER1_COMPA_vect 与 TCCR1A ｜= (1＜＜COM1A1)｜(1＜＜WGM11) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-CH-05-003）：本页所引 Microchip ATmega328P/ATmega2560 Datasheet；STC8H 系列 Technical Reference Manual 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PB1/OC1A 后，R04-CH-05-003 要求用同一组 3.3 V / 5 kHz / 20 kSPS 用例重跑，确认 OCR1A = 0x03E7 行为与 ADCSRA 未等待 ADSC 清零 处理不变。
+版本与兼容提醒：本页所引 Microchip ATmega328P/ATmega2560 Datasheet；STC8H 系列 Technical Reference Manual 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PB1/OC1A 后，要求用同一组 3.3 V / 5 kHz / 20 kSPS 用例重跑，确认 OCR1A = 0x03E7 行为与 ADCSRA 未等待 ADSC 清零处理不变。
 
 ## 知识点 3：测量记录：ADC 校准与偏移在ATmega328P ADC 与 PWM上的表现
 
-验收 ATmega328P ADC 与 PWM 的 ADC 校准与偏移 时，R04-CH-05-003 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。在 R04-CH-05-003 的复核表中，ATmega328P ADC 与 PWM 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。
+验收 ATmega328P ADC 与 PWM 的 ADC 校准与偏移时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。在的复核表中，ATmega328P ADC 与 PWM 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。
 
-R04-CH-05-003 的测量/复核表（PWM 与定时，环境 25±2°C）：
+ 的测量/复核表（PWM 与定时，环境 25±2°C）：
 
-| 测量项（R04-CH-05-003） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 频率/周期 | 5 kHz | T=200.00 µs | ±1% 内 | 示波器测 10 个周期 |
 | 占空比 | 50% | 高电平 100.00 µs | ±1 µs | 逻辑分析仪 10 MS/s 统计 |
@@ -84,61 +78,61 @@ R04-CH-05-003 的测量/复核表（PWM 与定时，环境 25±2°C）：
 | 极性与引脚 | PB1/OC1A | 空闲电平按模式 | 边沿单调 | ×10 探头看振铃 |
 | 错误保护 | ADCSRA 未等待 ADSC 清零 | OCR1B 标志可见 | 关断/恢复可复现 | 注入故障并复位 |
 
-数值口径说明（R04-CH-05-003）：datasheet。本页表格中的期望值按 CH-05 对象说明与公式计算，在 R04-CH-05-003 中实际测试需在 9 V 输入、0.5 A 负载、25±2°C 环境下用 avr-gcc + avrdude + USBasp/Arduino IDE 复核；若 R04-CH-05-003 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 CH-05 对象说明与公式计算，在中实际测试需在 9 V 输入、0.5 A 负载、25±2°C 环境下用 avr-gcc + avrdude + USBasp/Arduino IDE 复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 4：机制拆解：ADC 校准与偏移如何作用于ATmega328P ADC 与 PWM
 
-若把 ATmega328P ADC 与 PWM 的 ADC 校准与偏移 写成初始化序列，R04-CH-05-003 的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。对于 ATmega328P ADC 与 PWM，R04-CH-05-003 提醒模式与量程是两件事：OCR1A = 0x03E7 的配置参数需与 PB1/OC1A 的硬件分压/增益匹配，否则满量程会被误判。
+若把 ATmega328P ADC 与 PWM 的 ADC 校准与偏移写成初始化序列，的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。对于 ATmega328P ADC 与 PWM，提醒模式与量程是两件事：OCR1A = 0x03E7 的配置参数需与 PB1/OC1A 的硬件分压/增益匹配，否则满量程会被误判。
 
-平台事实（R04-CH-05-003）：ATmega328P 的 Timer1 支持 16 位快速/相位修正 PWM，OCR1A/OCR1B 控制占空比，ICR1 可设定 TOP。本页对象 ATmega328P ADC 与 PWM（R04-CH-05-003）的 ADC 校准与偏移 因此必须同时核对 PB1/OC1A、TCCR2A 与 OCR1B 的实测/读回条件。
+平台事实：ATmega328P 的 Timer1 支持 16 位快速/相位修正 PWM，OCR1A/OCR1B 控制占空比，ICR1 可设定 TOP。本页对象 ATmega328P ADC 与 PWM的 ADC 校准与偏移因此必须同时核对 PB1/OC1A、TCCR2A 与 OCR1B 的实测/读回条件。
 
-公式与口径（R04-CH-05-003）：PWM 与定时 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：PWM 与定时的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 5：从TIMER1_COMPA_vect查ATmega328P ADC 与 PWM的ADC 校准与偏移异常
 
-处理 ATmega328P ADC 与 PWM 的 ADC 校准与偏移 故障时，R04-CH-05-003 要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。面对 ATmega328P ADC 与 PWM 的异常，R04-CH-05-003 按“供电 9 V→共地→参考/引脚复用→TCCR2A 配置→TIMER1_COMPA_vect 计数→保护动作”六层排查。
+处理 ATmega328P ADC 与 PWM 的 ADC 校准与偏移故障时，要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。面对 ATmega328P ADC 与 PWM 的异常，按“供电 9 V→共地→参考/引脚复用→TCCR2A 配置→TIMER1_COMPA_vect 计数→保护动作”六层排查。
 
-R04-CH-05-003 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-CH-05-003） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | PB1/OC1A 复用、时钟门控、TCCR2A 未使能 | 读回 TCCR2A 与 OCR1B，量供电 9 V | 按初始化顺序修复并回归 |
 | ADCSRA 未等待 ADSC 清零 | 标志未清/模式不匹配/外围过载 | 查 TIMER1_COMPA_vect 计数与 PB1/OC1A 波形 | 清标志、降额或重配 |
 | 模拟输入高于 VCC | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 32°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-CH-05-003）：至少覆盖 9 V ±10%、5.0 V 负载 0.5 A、环境 25°C 至 105°C、ADCSRA 未等待 ADSC 清零 与 模拟输入高于 VCC 两类异常；每次只改一个变量，并把修复前后 PB1/OC1A 波形与 TCCR2A 读回写入复盘表。
+边界条件：至少覆盖 9 V ±10%、5.0 V 负载 0.5 A、环境 25°C 至 105°C、ADCSRA 未等待 ADSC 清零与模拟输入高于 VCC 两类异常；每次只改一个变量，并把修复前后 PB1/OC1A 波形与 TCCR2A 读回写入复盘表。
 
 ## 知识点 6：ATmega328P ADC 与 PWM的安全证据链与复盘
 
-完成 ATmega328P ADC 与 PWM 的 ADC 校准与偏移 后，R04-CH-05-003 复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。验收 ATmega328P ADC 与 PWM 时，R04-CH-05-003 至少检查 PB1/OC1A 电压/波形、TCCR2A 读回、TIMER1_COMPA_vect 计数、保护动作与温升五项。
+完成 ATmega328P ADC 与 PWM 的 ADC 校准与偏移后，复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。验收 ATmega328P ADC 与 PWM 时，至少检查 PB1/OC1A 电压/波形、TCCR2A 读回、TIMER1_COMPA_vect 计数、保护动作与温升五项。
 
-R04-CH-05-003 交付前逐项勾选：
-- [ ] 确认 ATmega328P ADC 与 PWM 型号/修订版、AVR/ATmega328P 与 avr-libc 工具链版本（avr-gcc + avrdude + USBasp/Arduino IDE）与记录号 R04-CH-05-003 已归档。
-- [ ] 核对 R04-CH-05-003 的 PB1/OC1A 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 ATmega328P ADC 与 PWM 型号/修订版、AVR/ATmega328P 与 avr-libc 工具链版本（avr-gcc + avrdude + USBasp/Arduino IDE）与记录号已归档。
+- [ ] 核对的 PB1/OC1A 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 TCCR2A 与 OCR1B，确认 OCR1A = 0x03E7 调用成功且无 ADCSRA 未等待 ADSC 清零。
-- [ ] 用示波器/万用表实测 R04-CH-05-003 的 5 kHz、50%、200 ns 死区与 80 mVpp 纹波条件。
-- [ ] 完成 安全 边界测试：9 V 拉偏、0.5 A 负载、105°C 过温与 模拟输入高于 VCC 注入。
-- [ ] 保存 R04-CH-05-003 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 5 kHz、50%、200 ns 死区与 80 mVpp 纹波条件。
+- [ ] 完成安全边界测试：9 V 拉偏、0.5 A 负载、105°C 过温与模拟输入高于 VCC 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-CH-05-003）：Microchip ATmega328P/ATmega2560 Datasheet；STC8H 系列 Technical Reference Manual；本页全部寄存器、引脚、电气参数与数值均为面向 ATmega328P ADC 与 PWM 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Microchip ATmega328P/ATmega2560 Datasheet；STC8H 系列 Technical Reference Manual；本页全部寄存器、引脚、电气参数与数值均为面向 ATmega328P ADC 与 PWM 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 7：ATmega328P ADC 与 PWM的安全实现与代码
 
-为避免把配置错误误判为硬件故障，R04-CH-05-003 先用 avr-gcc + avrdude + USBasp/Arduino IDE 检查时钟、复位与引脚复用，再观察 PB1/OC1A 的输出。为了复现 ATmega328P ADC 与 PWM 的 ADC 校准与偏移，R04-CH-05-003 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 OCR1B 状态变化。
+为避免把配置错误误判为硬件故障，先用 avr-gcc + avrdude + USBasp/Arduino IDE 检查时钟、复位与引脚复用，再观察 PB1/OC1A 的输出。为了复现 ATmega328P ADC 与 PWM 的 ADC 校准与偏移，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 OCR1B 状态变化。
 
-可复现步骤（R04-CH-05-003）：
-1. 确认 AVR/ATmega328P 与 avr-libc 工具链（avr-gcc + avrdude + USBasp/Arduino IDE）版本与目标型号，记录 R04-CH-05-003 的 CH-05 基线。
+可复现步骤：
+1. 确认 AVR/ATmega328P 与 avr-libc 工具链（avr-gcc + avrdude + USBasp/Arduino IDE）版本与目标型号，记录的 CH-05 基线。
 2. 核对 PB1/OC1A 的复用、外围分压/上拉与共地，先测 9 V 输入与 3.3 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 TCCR2A、OCR1B，调用 OCR1A = 0x03E7 并立即读回。
-4. 以 5 kHz / 20 kSPS 条件触发测试，保存 PB1/OC1A 波形与 TCCR1A |= (1＜＜COM1A1)|(1＜＜WGM11) 输出，按 R04-CH-05-003 记录偏差。
-5. 注入 ADCSRA 未等待 ADSC 清零 对应异常，确认 TIMER1_COMPA_vect 计数、保护动作与恢复时间符合本页故障树（R04-CH-05-003）。
+4. 以 5 kHz / 20 kSPS 条件触发测试，保存 PB1/OC1A 波形与 TCCR1A |= (1＜＜COM1A1)|(1＜＜WGM11) 输出，按记录偏差。
+5. 注入 ADCSRA 未等待 ADSC 清零对应异常，确认 TIMER1_COMPA_vect 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-CH-05-003，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-CH-05-003 | ATmega328P ADC 与 PWM | PWM 5 kHz 50% */
+/*  | ATmega328P ADC 与 PWM | PWM 5 kHz 50% */
 TCCR1A = (1<<COM1A1)|(1<<WGM11);
 TCCR1B = (1<<WGM13)|(1<<WGM12)|(1<<CS10); /* 相位修正, 16MHz */
 ICR1 = 3199;
@@ -147,29 +141,33 @@ DDRB |= (1<<PB1);                  /* OC1A */
 /* ADCSRA 未等待 ADSC 清零: 检查 TCCR1A 与 PB1 复用 */
 ```
 
-配套台架检查命令（R04-CH-05-003，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-CH-05-003 台架检查：ATmega328P ADC 与 PWM / ADC 校准与偏移
+#  台架检查：ATmega328P ADC 与 PWM / ADC 校准与偏移
 # 期望：PB1/OC1A 满足 3.3 V 参考、5 kHz / 20 kSPS 条件，TCCR2A 读回与写入一致
 # 若失败：先查 OCR1B 状态位、ADCSRA 未等待 ADSC 清零 与 模拟输入高于 VCC，再记录输入 9 V / 负载 0.5 A
-echo "case=R04-CH-05-003 batch=CH-05 topic=pwm pin=PB1/OC1A tool=avr-gcc + avrdude + USBasp/Arduino IDE"
+echo "case= batch=CH-05 topic=pwm pin=PB1/OC1A tool=avr-gcc + avrdude + USBasp/Arduino IDE"
 ```
 
 
-案例记录 R04-CH-05-003：在某次 安全 验证中，ATmega328P ADC 与 PWM 出现“ADCSRA 未等待 ADSC 清零”。在 R04-CH-05-003 现场，工程师先测量 9 V 供电与 PB1/OC1A 对地阻抗，再用 avr-gcc + avrdude + USBasp/Arduino IDE 观察 TIMER1_COMPA_vect 是否有边沿/错误帧，随后读回 TCCR2A 发现目标位未按预期生效。该 R04-CH-05-003 案例的根因是初始化顺序与 OCR1A = 0x03E7 的调用时机冲突；修正后恢复到 5 kHz/50% 设定，误差降至容差内，温升 32°C。
+案例记录：在某次安全验证中，ATmega328P ADC 与 PWM 出现“ADCSRA 未等待 ADSC 清零”。在现场，工程师先测量 9 V 供电与 PB1/OC1A 对地阻抗，再用 avr-gcc + avrdude + USBasp/Arduino IDE 观察 TIMER1_COMPA_vect 是否有边沿/错误帧，随后读回 TCCR2A 发现目标位未按预期生效。该案例的根因是初始化顺序与 OCR1A = 0x03E7 的调用时机冲突；修正后恢复到 5 kHz/50% 设定，误差降至容差内，温升 32°C。
 
-复核补充 1（R04-CH-05-003）：为 ATmega328P ADC 与 PWM 建立最小复现台架，只保留 PB1/OC1A、电源地与串口日志，排除外围电路干扰后再逐项加回。
+复核补充 1：为 ATmega328P ADC 与 PWM 建立最小复现台架，只保留 PB1/OC1A、电源地与串口日志，排除外围电路干扰后再逐项加回。
 
-复核补充 2（R04-CH-05-003）：在 ATmega328P ADC 与 PWM 记录中写明仪器带宽、探头衰减、固件版本与测试温度，确保 5 kHz 与 3.3 V 条件下的结论可重复。
+复核补充 2：在 ATmega328P ADC 与 PWM 记录中写明仪器带宽、探头衰减、固件版本与测试温度，确保 5 kHz 与 3.3 V 条件下的结论可重复。
 
-复核补充 3（R04-CH-05-003）：对比 ATmega328P ADC 与 PWM 在运行与休眠下的 OCR1B 读回值，确认静态电流来源并关闭未用外设与上拉。
+复核补充 3：对比 ATmega328P ADC 与 PWM 在运行与休眠下的 OCR1B 读回值，确认静态电流来源并关闭未用外设与上拉。
 
-## 交叉链接（R04-CH-05-003）
+## 交叉链接
 
-以下链接用于把 R04-CH-05-003 中的 ATmega328P ADC 与 PWM 与 ADC 校准与偏移 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 ATmega328P ADC 与 PWM 与 ADC 校准与偏移放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
-- [深化：DAPLink 使用：环境准备与前置检查](/docs/quickstart/qs-05-deepen/009-shenhua-obj10-asp01)（快速上手 · QS-05）
+- [DAPLink 使用：环境准备与前置检查](/docs/quickstart/qs-05-deepen/009-shenhua-obj10-asp01)（快速上手 · QS-05）
 - [ADS1115 16 位 I2C ADC：分辨率、LSB 与量化噪声（清单）](/docs/hardware/r04-hw04-adc-dac-afe/069-adc-02-04-lsb-noise)（硬件开发 · HW-04）
 - [DMA 双缓冲采样：故障注入与边界测试（排错）](/docs/software/r04-sw03-adc-sampling-dsp/017-pwm-08-15-fault-injection)（软件编程 · SW-03）
-- 原页互链：[深化：MSP430G2553：复位源与启动模式（清单）](/docs/chips/ch-05-deepen/006-shenhua-obj16-asp05)（同栏目基础页，R04 独立深化对应原页）
+- 原页互链：[MSP430G2553：复位源与启动模式（清单）](/docs/chips/ch-05-deepen/006-shenhua-obj16-asp05)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[MSP430FR2355 模拟：模拟输出与滤波缓冲（低功耗）](./r04-deepen-ch-05-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P ADC 与 PWM：稳压器/PMIC 配置（验收）](./r04-deepen-ch-05-004.md)

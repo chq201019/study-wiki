@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：任务调度器 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：任务调度器：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "scheduler"]
+title: "TDD 红绿重构工作流：任务调度器的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：任务调度器：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "scheduler"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：任务调度器 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：任务调度器的先写失败测试、最小实现与重构防回归
 
-样例 ayej11：频率 380 kHz；电流 299 mA；掩码 0x4177；时钟 137 MHz；电压 2.7 V。 基线 ayej11：时钟 188 MHz、校验 0x62B8、掩码 0x4177、阈值 55 %；主题 TDD 红绿重构工作流：任务调度器。 对照 ayej11：重试 7 轮；超时 466 ms；阈值 59 %；功率 375 mW；掩码 0xF76E；电流 698 mA。
+样例 ayej11：频率 380 kHz；电流 299 mA；掩码 0x4177；时钟 137 MHz；电压 2.7 V。基线 ayej11：时钟 188 MHz、校验 0x62B8、掩码 0x4177、阈值 55 %；主题 TDD 红绿重构工作流：任务调度器。对照 ayej11：重试 7 轮；超时 466 ms；阈值 59 %；功率 375 mW；掩码 0xF76E；电流 698 mA。
 
 ## 适用范围与核验口径（zxuuxy）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ayej11：超时 93 ms，电流 351 mA，阈值 89 %，校验 0x25DC，步长 5 KB。 口径 ayej11：步长 50 KB，偏移 0x8B75，电流 198 mA，校验 0x25DC，阈值 81 %。 核对 ayej11：时钟 190 MHz，功率 188 mW，接口 CAN，掩码 0x6FEB，电压 1.8 V，频率 206 kHz。
+复核 ayej11：超时 93 ms，电流 351 mA，阈值 89 %，校验 0x25DC，步长 5 KB。口径 ayej11：步长 50 KB，偏移 0x8B75，电流 198 mA，校验 0x25DC，阈值 81 %。核对 ayej11：时钟 190 MHz，功率 188 mW，接口 CAN，掩码 0x6FEB，电压 1.8 V，频率 206 kHz。
 
 ## 核心要点（8 条）（zxuuxy）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k scheduler` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-043） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-043） |
 
-口径 ayej11：步长 35 B、频率 418 kHz、电流 872 mA、重试 5 次、电压 3.2 V。 配置 ayej11：电流 350 mA、功率 119 mW、接口 UART、阈值 88 %。 基线 ayej11：掩码 0x5CE0，接口 UART，时钟 66 MHz，偏移 0xF4DB。
+口径 ayej11：步长 35 B、频率 418 kHz、电流 872 mA、重试 5 次、电压 3.2 V。配置 ayej11：电流 350 mA、功率 119 mW、接口 UART、阈值 88 %。基线 ayej11：掩码 0x5CE0，接口 UART，时钟 66 MHz，偏移 0xF4DB。
 
 ```python
 # Red 阶段：任务调度器（D06-new-043）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k scheduler && git diff --stat
 
 ## 可核验事实清单（10 条）（zxuuxy）
 
-- **事实 1：** 记录 D06-new-043：任务调度器 使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x06FB / 74 ms / 2.9 V / GPIO / E0111 / 核验日期：2026-12-17）（D06-new-043）
+- **事实 1：** 记录 D06-new-043：任务调度器使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x06FB / 74 ms / 2.9 V / GPIO / E0111 / 核验日期：2026-12-17）（D06-new-043）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「任务调度器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EF9 / 87 ms / 3.0 V / DMA / E0114 / 核验日期：2026-12-17）（D06-new-043）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x05F4 / 100 ms / 3.1 V / CAN / E0117 / 核验日期：2026-12-17）（D06-new-043）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x02EC / 113 ms / 3.2 V / CAN / E0120 / 核验日期：2026-12-17）（D06-new-043）
@@ -141,31 +140,35 @@ pytest -q -k scheduler && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000503B / 56 MHz / 69 ms / 3.2 V / 91% / 123 KB / R06-D06 / E0586 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000503B / 56 MHz / 69 ms / 3.2 V / 91% / 123 KB / E0586 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zxuuxy）
 
-口径 ayej11：功率 554 mW，样本 63 份，步长 11 B，掩码 0x6FEB，阈值 67 %，总线 I2C。 跟踪 ayej11：掩码 0x5CE0、频率 104 kHz、功率 681 mW、电流 560 mA、接口 UART。 跟踪 ayej11：偏移 0x7D74；温度 80 °C；频率 327 kHz；总线 ADC；功率 74 mW；命令 git diff --stat。
+口径 ayej11：功率 554 mW，样本 63 份，步长 11 B，掩码 0x6FEB，阈值 67 %，总线 I2C。跟踪 ayej11：掩码 0x5CE0、频率 104 kHz、功率 681 mW、电流 560 mA、接口 UART。跟踪 ayej11：偏移 0x7D74；温度 80 °C；频率 327 kHz；总线 ADC；功率 74 mW；命令 git diff --stat。
 
-跟踪 ayej11：功率 762 mW；样本 29 条；超时 576 ms；温度 75 °C；频率 499 kHz。 基线 ayej11：时钟 70 MHz、阈值 91 %、接口 UART、偏移 0xF4DB。 核对 ayej11：校验 0x5EFD；超时 347 ms；频率 38 kHz；阈值 72 %；接口 GPIO；电压 2.5 V。
+跟踪 ayej11：功率 762 mW；样本 29 条；超时 576 ms；温度 75 °C；频率 499 kHz。基线 ayej11：时钟 70 MHz、阈值 91 %、接口 UART、偏移 0xF4DB。核对 ayej11：校验 0x5EFD；超时 347 ms；频率 38 kHz；阈值 72 %；接口 GPIO；电压 2.5 V。
 
-口径 ayej11：偏移 0x7D74、校验 0x62B8、掩码 0x4177、温度 72 °C、时钟 47 MHz、样本 78 条。 核对 ayej11：电流 891 mA，频率 227 kHz，功率 198 mW，电压 1.8 V，阈值 94 %。 对照 ayej11：电流 267 mA，功率 733 mW，校验 0x3C95，频率 120 kHz，时钟 190 MHz。 验收 ayej11：掩码 0x5CE0，温度 94 °C，接口 PWM，步长 64 KB。 示例 ayej11：接口 I2C，阈值 57 %，超时 237 ms，掩码 0x6FEB，步长 46 KB，样本 80 条。
+口径 ayej11：偏移 0x7D74、校验 0x62B8、掩码 0x4177、温度 72 °C、时钟 47 MHz、样本 78 条。核对 ayej11：电流 891 mA，频率 227 kHz，功率 198 mW，电压 1.8 V，阈值 94 %。对照 ayej11：电流 267 mA，功率 733 mW，校验 0x3C95，频率 120 kHz，时钟 190 MHz。验收 ayej11：掩码 0x5CE0，温度 94 °C，接口 PWM，步长 64 KB。示例 ayej11：接口 I2C，阈值 57 %，超时 237 ms，掩码 0x6FEB，步长 46 KB，样本 80 条。
 
 ## 关联阅读（zxuuxy）
 
-- R06 配套深化页：[r06-deepen-043-d06-tdd-scheduler.md](r06-deepen-043-d06-tdd-scheduler.md)
-- 同模块 R06 关联页（D06-new-053）：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
+- 配套深化页：[r06-deepen-043-d06-tdd-scheduler.md](r06-deepen-043-d06-tdd-scheduler.md)
+- 同模块关联页（D06-new-053）：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 gkn32：样本 77 条，阈值 74%，超时 357 ms，校验 0x0583，SPI 总线 136 MHz，主题 TDD 红绿重构工作流：任务调度器，核验日期 2026-12-17。 记录 gkn32：样本 92 条，阈值 83%，超时 190 ms，校验 0x0365，UART 总线 154 MHz，主题 TDD 红绿重构工作流：任务调度器，核验日期 2026-12-17。 记录 gkn32：样本 46 条，阈值 62%，超时 476 ms，校验 0x021F，GPIO 总线 226 MHz，主题 TDD 红绿重构工作流：任务调度器，核验日期 2026-12-17。
+记录 gkn32：样本 77 条，阈值 74%，超时 357 ms，校验 0x0583，SPI 总线 136 MHz，主题 TDD 红绿重构工作流：任务调度器，核验日期 2026-12-17。记录 gkn32：样本 92 条，阈值 83%，超时 190 ms，校验 0x0365，UART 总线 154 MHz，主题 TDD 红绿重构工作流：任务调度器，核验日期 2026-12-17。记录 gkn32：样本 46 条，阈值 62%，超时 476 ms，校验 0x021F，GPIO 总线 226 MHz，主题 TDD 红绿重构工作流：任务调度器，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zxuuxy）
 
-验收 ayej11：时钟 165 MHz，重试 8 轮，电压 2.7 V，偏移 0xF4DB，校验 0x88B4，步长 54 KB。 记录 ayej11：频率 684 kHz；步长 63 KB；电压 2.6 V；校验 0x25DC；功率 53 mW。 样例 ayej11：电压 3.3 V；步长 6 B；功率 553 mW；掩码 0x6FEB。 复核 ayej11：总线 PWM，接口 SPI，重试 7 次，频率 717 kHz，温度 50 °C，校验 0xE7E2。 提醒 ayej11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：任务调度器」记录不符以官方最新页面为准。 核对 ayej11：记录 D06-new-043 的主题为「TDD 红绿重构工作流：任务调度器」，命令 git diff --stat 的退出码与原始输出需一并归档。
+验收 ayej11：时钟 165 MHz，重试 8 轮，电压 2.7 V，偏移 0xF4DB，校验 0x88B4，步长 54 KB。记录 ayej11：频率 684 kHz；步长 63 KB；电压 2.6 V；校验 0x25DC；功率 53 mW。样例 ayej11：电压 3.3 V；步长 6 B；功率 553 mW；掩码 0x6FEB。复核 ayej11：总线 PWM，接口 SPI，重试 7 次，频率 717 kHz，温度 50 °C，校验 0xE7E2。提醒 ayej11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：任务调度器」记录不符以官方最新页面为准。核对 ayej11：记录 D06-new-043 的主题为「TDD 红绿重构工作流：任务调度器」，命令 git diff --stat 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：连接状态机的先写失败测试、最小实现与重构防回归](./r06-042-d06-tdd-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：固定块分配器的先写失败测试、最小实现与重构防回归](./r06-044-d06-tdd-pool-allocator.md)

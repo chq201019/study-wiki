@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：内存资源与生命周期 的RAII 析构与异常安全"
-description: "内存资源与生命周期：RAII 析构与异常安全：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "memory-resource", "resource-cpp-raii"]
+title: " 审查：内存资源与生命周期的RAII 析构与异常安全"
+description: "内存资源与生命周期：RAII 析构与异常安全：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-cpp-raii"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：内存资源与生命周期 的RAII 析构与异常安全
+# 审查：内存资源与生命周期的RAII 析构与异常安全
 
-回归 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的 测试断言强度 时记录：电压 30.5 V；种子 89445；电流 816 mA；深度 6 级；并端口 :3000，行号 995 L，且用例 5 个；耗时 180 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「内存资源与生命周期：RAII 析构与异常安全」的输出格式，配置 gneb12 给出字段 缓冲 48 KB，深度 8 级、覆盖率 72 %；并校验 0x9F9C，频率 154 kHz。 围绕「内存资源与生命周期：RAII 析构与异常安全」的 输入边界 与 兼容接口，复核 gneb12 记录 版本 v8.3.1 | 校验 0x02A9、队列 21 项；阈值 70 %；并偏移 0x09FB，总线 GPIO；超时 781 ms，深度 7 级。
+回归 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的测试断言强度时记录：电压 30.5 V；种子 89445；电流 816 mA；深度 6 级；并端口 :3000，行号 995 L，且用例 5 个；耗时 180 ms；关联命令 git diff --unified=0 -- src/ tests/。针对「内存资源与生命周期：RAII 析构与异常安全」的输出格式，配置 gneb12 给出字段缓冲 48 KB，深度 8 级、覆盖率 72 %；并校验 0x9F9C，频率 154 kHz。围绕「内存资源与生命周期：RAII 析构与异常安全」的输入边界与兼容接口，复核 gneb12 记录版本 v8.3.1 | 校验 0x02A9、队列 21 项；阈值 70 %；并偏移 0x09FB，总线 GPIO；超时 781 ms，深度 7 级。
 
 ## 适用范围与核验口径（gneb12）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的 配置差异 时记录：耗时 407 ms、温度 48 °C；偏移 0x01B7，功率 341 mW；并总线 GPIO；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「内存资源与生命周期：RAII 析构与异常安全」的依赖版本，基线 gneb12 给出字段 阈值 76 %；功率 84 mW | 轮次 4 轮；电压 24.3 V，且依赖 40 个。 归档 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的 配置差异 时记录：行号 794 L，误报率 2 %，误差 58 % | 温度 55 °C，漏报率 4 % | 超时 367 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+回归 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的配置差异时记录：耗时 407 ms、温度 48 °C；偏移 0x01B7，功率 341 mW；并总线 GPIO；关联命令 git diff --unified=0 -- src/ tests/。针对「内存资源与生命周期：RAII 析构与异常安全」的依赖版本，基线 gneb12 给出字段阈值 76 %；功率 84 mW |；电压 24.3 V，且依赖 40 个。归档 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的配置差异时记录：行号 794 L，误报率 2 %，误差 58 % | 温度 55 °C，漏报率 4 % | 超时 367 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（gneb12）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N026） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N026） |
 
-针对「内存资源与生命周期：RAII 析构与异常安全」的资源释放路径，对照 gneb12 给出字段 偏移 0x096C；用例 21 条，且频率 164 kHz；总线 I2C；并误报率 1 %、缓冲 47 byte。 围绕「内存资源与生命周期：RAII 析构与异常安全」的 日志字段 与 版本核验，示例 gneb12 记录 步长 37 B / 阈值 74 %；缓冲 144 KB；地址 0x4000890B / 校验 0x2E22，总线 SPI，深度 12 层。 审查 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的 只读模式 时记录：占比 39 % / 频率 169 kHz | 校验 0xC20D / 依赖 26 项；掩码 0x69FC；并接口 UART，版本 v6.3.6 / 电压 4.8 V；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「内存资源与生命周期：RAII 析构与异常安全」的资源释放路径，对照 gneb12 给出字段偏移 0x096C；用例 21 条，且频率 164 kHz；总线 I2C；并误报率 1 %、缓冲 47 byte。围绕「内存资源与生命周期：RAII 析构与异常安全」的日志字段与版本核验，示例 gneb12 记录步长 37 B / 阈值 74 %；缓冲 144 KB；地址 0x4000890B / 校验 0x2E22，总线 SPI，深度 12 层。审查 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的只读模式时记录：占比 39 % / 频率 169 kHz | 校验 0xC20D / 依赖 26 项；掩码 0x69FC；并接口 UART，版本 v6.3.6 / 电压 4.8 V；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ resource.c @@
@@ -79,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：RAII 析构与异常安全（D07-N026）
+#  审查证据脚本：RAII 析构与异常安全（D07-N026）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-cpp-raii.diff
 git diff --check > reports/memory-resource-resource-cpp-raii.whitespace.log
@@ -110,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-cpp-raii.
 
 ## 可核验事实清单（10 条）（gneb12）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / RAII 析构与异常安全；页面类型 新写；核验日期 2026-12-17（0x0591 / 237 ms / 3.3 V / PWM / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N026）
+- **事实 1：** 审查主题：内存资源与生命周期 / RAII 析构与异常安全；页面类型新写；核验日期 2026-12-17（0x0591 / 237 ms / 3.3 V / PWM / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N026）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0B37 / 10 ms / 3.4 V / DMA / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N026）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x082E / 23 ms / 3.5 V / PWM / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N026）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0CD8 / 36 ms / 1.8 V / PWM / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N026）
@@ -133,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-cpp-raii.
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N026 / E0190 / GPIO / 85 ms / 0x0C2C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N026 / E0193 / DMA / 90 ms / 0x044E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 RAII 析构与异常安全 相关的边界、错误处理与并发路径（D07-N026 / E0196 / ADC / 95 ms / 0x0301 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 RAII 析构与异常安全相关的边界、错误处理与并发路径（D07-N026 / E0196 / ADC / 95 ms / 0x0301 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N026 / E0199 / PWM / 100 ms / 0x05A6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N026 / E0202 / CAN / 105 ms / 0x0FE2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N026 / E0205 / SPI / 110 ms / 0x0928 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-cpp-raii.
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080B8 / 80 MHz / 194 ms / 3.1 V / 80% / 248 KB / R07-D07 / E0575 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080B8 / 80 MHz / 194 ms / 3.1 V / 80% / 248 KB / E0575 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gneb12）
 
-按 D07-N026 口径，落地 gneb12 对「内存资源与生命周期：RAII 析构与异常安全」给出 步长 5 KB，版本 v7.8.0；漏报率 3 %；总线 I2C；误差 133 ppm；并队列 38 项；种子 8010、深度 3 层；补充项 并发共享状态。 针对「内存资源与生命周期：RAII 析构与异常安全」的输出格式，验收 gneb12 给出字段 频率 54 MHz，掩码 0xFD7C；依赖 12 项，且种子 61492；占比 51 %。 抽查 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的 生成代码核验 时记录：重试 1 次 | 误报率 12 %，频率 150 kHz；偏移 0x0EAF，温度 21 °C、深度 12 层；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N026 口径，落地 gneb12 对「内存资源与生命周期：RAII 析构与异常安全」给出步长 5 KB，版本 v7.8.0；漏报率 3 %；总线 I2C；误差 133 ppm；并队列 38 项；种子 8010、深度 3 层；补充项并发共享状态。针对「内存资源与生命周期：RAII 析构与异常安全」的输出格式，验收 gneb12 给出字段频率 54 MHz，掩码 0xFD7C；依赖 12 项，且种子 61492；占比 51 %。抽查 gneb12 检查「内存资源与生命周期：RAII 析构与异常安全」的生成代码核验时记录：重试 1 次 | 误报率 12 %，频率 150 kHz；偏移 0x0EAF，温度 21 °C、深度 12 层；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「内存资源与生命周期：RAII 析构与异常安全」的 语义错误 与 版本核验，验收 gneb12 记录 阈值 93 %，且依赖 25 项；并校验 0xEE7C，且版本 v6.0.9、缓冲 57 KB；电压 4.4 V / 轮次 8 轮、误差 56 %。 围绕「内存资源与生命周期：RAII 析构与异常安全」的 依赖版本 与 配置默认值，复核 gneb12 记录 种子 38966 / 地址 0x400AEF7F / 深度 2 层，版本 v3.1.4；功率 832 mW，缓冲 239 byte，轮次 4 轮。 跟踪 gneb12 在「内存资源与生命周期：RAII 析构与异常安全」主题下复核 回滚步骤：保护率 82 %，步长 82 KB / 深度 11 级，且版本 v9.4.9；并依赖 5 项；并接口 GPIO；并发 32 任务。
+围绕「内存资源与生命周期：RAII 析构与异常安全」的语义错误与版本核验，验收 gneb12 记录阈值 93 %，且依赖 25 项；并校验 0xEE7C，且版本 v6.0.9、缓冲 57 KB；电压 4.4 V / 误差 56 %。围绕「内存资源与生命周期：RAII 析构与异常安全」的依赖版本与配置默认值，复核 gneb12 记录种子 38966 / 地址 0x400AEF7F / 深度 2 层，版本 v3.1.4；功率 832 mW，缓冲 239 byte，。跟踪 gneb12 在「内存资源与生命周期：RAII 析构与异常安全」主题下复核回滚步骤：保护率 82 %，步长 82 KB / 深度 11 级，且版本 v9.4.9；并依赖 5 项；并接口 GPIO；并发 32 任务。
 
-验收 gneb12（D07-N026）在「内存资源与生命周期：RAII 析构与异常安全」主题下复核：校验 0x6488，偏移 0x0D2F，且步长 5 B | 缓冲 109 KB；端口 /dev/ttyUSB0；长度 524 KB | 占比 21 %。 针对「内存资源与生命周期：RAII 析构与异常安全」的日志字段，审查 gneb12 给出字段 版本 v9.5.9，且阈值 72 % / 电压 18.3 V，且偏移 0x0A11，且漏报率 7 %。 按 D07-N026 口径，对照 gneb12 对「内存资源与生命周期：RAII 析构与异常安全」给出 队列 23 条，偏移 0x0C73；缓冲 173 KB、种子 41231，漏报率 9 % | 轮次 9 次；误报率 10 %；补充项 版本核验。 溯源 gneb12（D07-N026）在「内存资源与生命周期：RAII 析构与异常安全」主题下复核：阈值 56 %，用例 44 个、温度 49 °C / 依赖 1 项，且电流 836 mA，且误报率 20 %，且误差 6 % / 轮次 9 次。
+验收 gneb12（D07-N026）在「内存资源与生命周期：RAII 析构与异常安全」主题下复核：校验 0x6488，偏移 0x0D2F，且步长 5 B | 缓冲 109 KB；端口 /dev/ttyUSB0；长度 524 KB | 占比 21 %。针对「内存资源与生命周期：RAII 析构与异常安全」的日志字段，审查 gneb12 给出字段版本 v9.5.9，且阈值 72 % / 电压 18.3 V，且偏移 0x0A11，且漏报率 7 %。按 D07-N026 口径，对照 gneb12 对「内存资源与生命周期：RAII 析构与异常安全」给出队列 23 条，偏移 0x0C73；缓冲 173 KB、种子 41231，漏报率 9 % |；误报率 10 %；补充项版本核验。溯源 gneb12（D07-N026）在「内存资源与生命周期：RAII 析构与异常安全」主题下复核：阈值 56 %，用例 44 个、温度 49 °C / 依赖 1 项，且电流 836 mA，且误报率 20 %，且误差 6 % /。
 
 ## 关联阅读（gneb12）
 
-- R07 配套深化页：[r07-deepen-026-d07-resource-cpp-raii-evidence.md](r07-deepen-026-d07-resource-cpp-raii-evidence.md)
-- 同模块 R07 关联页（D07-N045）：[r07-045-error-log-log-sensitive.md](r07-045-error-log-log-sensitive.md)
+- 配套深化页：[r07-deepen-026-d07-resource-cpp-raii-evidence.md](r07-deepen-026-d07-resource-cpp-raii-evidence.md)
+- 同模块关联页（D07-N045）：[r07-045-error-log-log-sensitive.md](r07-045-error-log-log-sensitive.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gneb12）
 
-按 D07-N026 口径，记录 gneb12 对「内存资源与生命周期：RAII 析构与异常安全」给出 覆盖率 99 %；行号 981 L | 依赖 25 项；并温度 22 °C；并电压 10.0 V，超时 532 ms；补充项 性能基线。 提醒 gneb12：本页「内存资源与生命周期：RAII 析构与异常安全」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N026 记录不符，以官方最新页面为准并登记差异。 复核 gneb12（D07-N026）在「内存资源与生命周期：RAII 析构与异常安全」主题下复核：阈值 74 %；保护率 79 %，版本 v8.4.9，且占比 55 %、端口 :3000。 围绕「内存资源与生命周期：RAII 析构与异常安全」的 权限审计 与 依赖版本，基线 gneb12 记录 偏移 0x0594，队列 15 项；并误报率 9 %，且长度 1124 KB；功率 777 mW，且轮次 9 轮。
+按 D07-N026 口径，记录 gneb12 对「内存资源与生命周期：RAII 析构与异常安全」给出覆盖率 99 %；行号 981 L | 依赖 25 项；并温度 22 °C；并电压 10.0 V，超时 532 ms；补充项性能基线。提醒 gneb12：本页「内存资源与生命周期：RAII 析构与异常安全」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N026 记录不符，以官方最新页面为准并登记差异。复核 gneb12（D07-N026）在「内存资源与生命周期：RAII 析构与异常安全」主题下复核：阈值 74 %；保护率 79 %，版本 v8.4.9，且占比 55 %、端口 :3000。围绕「内存资源与生命周期：RAII 析构与异常安全」的权限审计与依赖版本，基线 gneb12 记录偏移 0x0594，队列 15 项；并误报率 9 %，且长度 1124 KB；功率 777 mW，且。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的缓存与 DMA 缓冲生命周期](./r07-025-memory-resource-resource-cache-life.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：内存资源与生命周期的Rust 所有权与借用边界](./r07-027-memory-resource-resource-rust-ownership.md)

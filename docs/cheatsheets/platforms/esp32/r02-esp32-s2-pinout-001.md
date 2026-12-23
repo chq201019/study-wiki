@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S2-WROVER · R02-001）"
-description: "ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-S2-WROVER 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S2-WROVER）"
+description: "ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-S2-WROVER 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-s2"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-s2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-WROVER / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S2-WROVER · R02-001）
+# ESP32-S2 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S2-WROVER）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-WROVER）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-WROVER）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **GPIO 电气与驱动能力（GPIO 输入输出与上下拉）**：设置前复核 GPIO0（BOOT/strapping） 的输入阈值/输出电流/上下拉设置；GPIO46 上电电平固定为输入且为 strapping；RTC GPIO 支持超低功耗唤醒；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
 6. **GPIO 输入输出与上下拉｜调试、烧录与启动复用**：调试/烧录接口条件见 esptool.py --chip esp32s2 chip_id；GPIO38–GPIO42（RTC GPIO，常用于低功耗） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前校验 ESP-IDF v5.5.x 的目标设置。
 7. **GPIO 输入输出与上下拉 / 焦点引脚/资源细查**：GPIO0（BOOT/strapping） —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO19/GPIO20（USB D-/D+） 组合运用时，比对是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：继电器模块（GPIO7，经三极管驱动）、USB OTG 外设（GPIO19/20 D-/D+）、超声波 HC-SR04（TRIG=GPIO5，ECHO=GPIO6 分压） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压 设计电平与限流。
+8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：继电器模块（GPIO7，经三极管驱动）、USB OTG 外设（GPIO19/20 D-/D+）、超声波 HC-SR04（TRIG=GPIO5，ECHO=GPIO6 分压） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：支持 RTC 定时器、ext0/ext1/GPIO 唤醒；低功耗唤醒引脚需来自 RTC_GPIO_ENABLE_W1TS_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（ESP32-S2-DevKitM-1、ESP32-S2-MINI-1）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；参照 Espressif ESP32-S2 Errata List（2026-12 核验） 与 Espressif ESP32-S2 Technical Reference Manual v1.5（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · ESP32-S2-WROVER · R02-001
+// ESP-IDF v5.5.x · ESP32-S2 · ESP32-S2-WROVER · 
 // 主题: GPIO 输入输出与上下拉 | 焦点: GPIO0（BOOT/strapping） | 参考: GPIO1/GPIO3（UART0 TX/RX）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -84,7 +82,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S2（ESP32-S2-WROVER）的「GPIO 输入输出与上下拉」时，把 GPIO0（BOOT/strapping） 作为入口、GPIO19/GPIO20（USB D-/D+） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S2（ESP32-S2-WROVER）的「GPIO 输入输出与上下拉」时，把 GPIO0（BOOT/strapping） 作为入口、GPIO19/GPIO20（USB D-/D+） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-S2-WROVER）：围绕「GPIO 输入输出与上下拉」在 GPIO0（BOOT/strapping） 上搭建最小复验，记录 `esptool.py --chip esp32s2 chip_id` 的输出，并查验 `IO_MUX_GPIOx_REG` 的读回值。
-- 任务 B：以 GPIO19/GPIO20（USB D-/D+） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `GPIO_INTR_HIGH_LEVEL` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 GPIO19/GPIO20（USB D-/D+） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `GPIO_INTR_HIGH_LEVEL` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（USB 供电不足）」边界场景，按本篇定位步骤排查并用 `openocd -f board/esp32s2-kaluga-1.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S2-WROVER｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-WROVER｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-S2 | ESP32-S2-WROVER
+#  复核命令单 | ESP32-S2 | ESP32-S2-WROVER
 # 主题: GPIO 输入输出与上下拉 | 焦点: GPIO0（BOOT/strapping）
 idf.py size
 idf.py --version
 idf.py set-target esp32s2
 idf.py build
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-esp32-s2-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s2-pinout-002.md)
+
+---
+
+**上一篇**：[ESP32-S2 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-S2-MINI-1](./r02-esp32-s2-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 引脚映射速查表：中断引脚与边沿触发映射（ESP32-S2-Saola-1](./r02-esp32-s2-pinout-002.md)

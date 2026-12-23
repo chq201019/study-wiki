@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO27 (pin 13)（Raspberry Pi 5 (4/8GB) · R01-023）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO27 (pin 13)；适用 Raspberry Pi 5 (4/8GB) 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO27 (pin 13)（Raspberry Pi 5 (4/8GB)）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO27 (pin 13)；适用 Raspberry Pi 5 (4/8GB) 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 5 (4/8GB) / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：GPIO27 (pin 13)（Raspberry Pi 5 (4/8GB) · R01-023）
+# 树莓派 3/4/5/Zero 引脚映射速查表：GPIO27 (pin 13)（Raspberry Pi 5 (4/8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 5 (4/8GB)）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 5 (4/8GB)）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| GPIO27 (pin 13) | GPIO / 通用 | 3.3V；可作为 HAT 自定义信号 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO4 (pin 7) | GP1010 GPCLK0 / GPIO / 1-Wire（dtoverlay=w1-gpio） | 支持 PWM/GPCLK；非 5V 容忍；默认启动日志可能拉低，可用 dtoverlay 禁用 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO7 (pin 26) | SPI0 CE1 / GPIO | SPI 片选 1；与 CE0 同总线；配置 dtoverlay=spi0-1cs/2cs 时注意占用 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO17 (pin 11) | GPIO / 3.3V 电平 | 通用；Pi 4/Pi 5 均可通过 gpiozero/libgpiod 控制 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO11 (pin 23) | SPI0 SCLK / GPIO | SPI 时钟；配置 dtoverlay=spi0-0cs/1cs 等注意 CE 引脚释放 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO16 (pin 36) | GPIO / UART / SPI 备用 | 通用；3.3V；内部无强上下拉，外接建议 10k | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO27 (pin 13) | GPIO / 通用 | 3.3V；可作为 HAT 自定义信号 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO4 (pin 7) | GP1010 GPCLK0 / GPIO / 1-Wire（dtoverlay=w1-gpio） | 支持 PWM/GPCLK；非 5V 容忍；默认启动日志可能拉低，可用 dtoverlay 禁用 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO7 (pin 26) | SPI0 CE1 / GPIO | SPI 片选 1；与 CE0 同总线；配置 dtoverlay=spi0-1cs/2cs 时注意占用 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO17 (pin 11) | GPIO / 3.3V 电平 | 通用；Pi 4/Pi 5 均可通过 gpiozero/libgpiod 控制 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO11 (pin 23) | SPI0 SCLK / GPIO | SPI 时钟；配置 dtoverlay=spi0-0cs/1cs 等注意 CE 引脚释放 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO16 (pin 36) | GPIO / UART / SPI 备用 | 通用；3.3V；内部无强上下拉，外接建议 10k | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero 引脚与总线排查片段（R01）
+# 树莓派 3/4/5/Zero 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-把本表当作 树莓派 3/4/5/Zero 的「GPIO27 (pin 13)」检查单：硬件上先查 Raspberry Pi 5 (4/8GB) 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作树莓派 3/4/5/Zero 的「GPIO27 (pin 13)」检查单：硬件上先查 Raspberry Pi 5 (4/8GB) 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：3.3V；可作为 HAT 自定义信号。
 - 边界条件：支持 PWM/GPCLK；非 5V 容忍；默认启动日志可能拉低，可用 dtoverlay 禁用。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「GPIO27 (pin 13)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「GPIO27 (pin 13)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「GPIO27 (pin 13)」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rpi-pinout-010](./r01-rpi-pinout-010.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：下载与调试接口（树莓派 3/4/5/Zero）（R](./r01-rpi-pinout-022.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：GPIO6 (pin 31)（Raspberry](./r01-rpi-pinout-024.md)

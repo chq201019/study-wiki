@@ -1,18 +1,16 @@
 ---
-title: "8051 工具链与下载 API 对照速查表：SPI DMA/中断传输 API（SDCC 4.4.0 + stcgal 1.6 · R03-001）"
-description: "8051 工具链与下载 API 对照速查表：SPI DMA/中断传输 API；适用 SDCC 4.4.0 + stcgal 1.6 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "8051 工具链与下载 API 对照速查表：SPI DMA/中断传输 API（SDCC 4.4.0 + stcgal 1.6）"
+description: "8051 工具链与下载 API 对照速查表：SPI DMA/中断传输 API；适用 SDCC 4.4.0 + stcgal 1.6 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
   - "series/mcs51-toolchain"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
 series: "mcs51-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / SDCC 4.4.0 + stcgal 1.6 / SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）"
 ---
 
-# 8051 工具链与下载 API 对照速查表：SPI DMA/中断传输 API（SDCC 4.4.0 + stcgal 1.6 · R03-001）
+# 8051 工具链与下载 API 对照速查表：SPI DMA/中断传输 API（SDCC 4.4.0 + stcgal 1.6）
 
-> **适用型号/版本**：8051 工具链与下载（代表：SDCC 4.4.0 + stcgal 1.6）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：8051 工具链与下载（代表：SDCC 4.4.0 + stcgal 1.6）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 1. **总线定位与适用范围｜SPI DMA/中断传输 API**：8051 工具链与下载（适用 SDCC 4.4.0 + stcgal 1.6）以 SDCC 4.4.0 为工具链，本篇聚焦「SPI DMA/中断传输 API」（SPI）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **SPI DMA/中断传输 API｜API 体系与版本**：8051 工具链与下载（SDCC 4.4.0 + stcgal 1.6）使用 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim；SDCC 4.4.0 User Manual。本篇聚焦「SPI DMA/中断传输 API」，对比初始化、传输、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
 3. **SPI DMA/中断传输 API｜初始化与引脚设定 API**：sdcc -mmcs51 --model-large、packihx；配合 SPCTL 理解底层；先时钟/复位，再引脚复用与上下拉/开漏/终端，再外设模式与速率。
-4. **SPI DMA/中断传输 API｜传输/读写 API**：stcgal -P stc8、STC-ISP GUI；记录与复现时保留 SPI 软件位操作函数 的设备地址/寄存器/帧格式；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
+4. **SPI DMA/中断传输 API｜传输/读写 API**：stcgal -P stc8、STC-ISP GUI；记录与复现时保留 SPI 软件位操作函数的设备地址/寄存器/帧格式；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
 5. **SPI DMA/中断传输 API｜寄存器与 API 对照**：SPCTL、SPSTAT、SPDAT 分别相应控制/状态/数据路径；ISP 下载与目标 SPI 外设共用引脚时要以免外围电路拉偏电平。
 6. **SPI DMA/中断传输 API｜回调/中断/错误处理 API**：SPI 软件位操作函数、sdcc -mmcs51 --model-large；AT89S51 ISP 接线/供电异常导致 signature 0x000000；查验每个 API 返回值/错误码，错误回调中只清标志/记录，重试与恢复放任务上下文。
 7. **SPI DMA/中断传输 API｜超时、重试与总线恢复 API**：目标 SPI 引脚被 P_SW 重映射到预期之外；超时/重试次数要有上限并记录日志；总线挂死时先复位外设/发恢复时钟，再重新初始化，勿无限循环等待。
@@ -50,7 +48,7 @@ sources:
 9. **SPI DMA/中断传输 API｜ISR/RTOS 与并发模型**：裸机用 volatile 标志/环形缓冲；RTOS 用信号量/队列/任务通知，ISR 中不得调用阻塞 API；共享总线访问加互斥，临界区尽量短，DMA 缓冲用静态/对齐内存。
 10. **SPI DMA/中断传输 API｜调试与复验 API 用法**：stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex；uv4 -b project.uvproj -o build.log（Keil C51）；对 I2C/SPI/UART/CAN 分别用地址扫描、回环、回显/抓包与错误注入复验。
 11. **SPI DMA/中断传输 API｜迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；替换 SDK/平台时列出本篇 API 与寄存器相应关系，逐项重写初始化、回调注册、超时与错误处理，并保留最小回归用例。
-12. **SPI DMA/中断传输 API｜来源与核验**：核验日期 2026-12-16；依据 STC-ISP v6.9x User Guide 与 STC-ISP 下载协议 与 stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
+12. **SPI DMA/中断传输 API｜来源与核验**：核验日期 2026-12-16；依据 STC-ISP v6.9x User Guide 与 STC-ISP 下载协议与 stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-001 · 8051 工具链与下载 · SPI 工具链 | 核验日期 2026-12-16
+#  · 8051 工具链与下载 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
@@ -73,73 +71,73 @@ packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex
-echo 'verify R03-001 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 SDCC 4.4.0 + stcgal 1.6 的「SPI DMA/中断传输 API」查验清单复核 SPI 软件位操作函数 与 packihx，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 SDCC 4.4.0 + stcgal 1.6 的「SPI DMA/中断传输 API」查验清单复核 SPI 软件位操作函数与 packihx，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - AT89S51 ISP 接线/供电异常导致 signature 0x000000。
 - 目标 SPI 引脚被 P_SW 重映射到预期之外。
 - stcgal: No response, check wiring（P3.0/P3.1 接反或未共地）。
-- 设置边界：SPI 软件位操作函数 与 packihx 不可直接照搬其他型号的复用/时钟/中断设置，需按 SDCC 4.4.0 User Manual 对照复位值与保留位。
+- 设置边界：SPI 软件位操作函数与 packihx 不可直接照搬其他型号的复用/时钟/中断设置，需按 SDCC 4.4.0 User Manual 对照复位值与保留位。
 - 版本边界：SDCC 4.4.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI DMA/中断传输 API」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
-- 任务 A（SDCC 4.4.0 + stcgal 1.6）：围绕「SPI DMA/中断传输 API」在 SPI 软件位操作函数 上搭建最小测试，记录 `uv4 -b project.uvproj -o build.log（Keil C51）` 的输出，并复核 `SPDAT` 的读回值。
-- 任务 B：以 packihx 作交叉复核，对照 `P_SW1/P_SW2（STC 重映射）` 与 `STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）` 复核波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 A（SDCC 4.4.0 + stcgal 1.6）：围绕「SPI DMA/中断传输 API」在 SPI 软件位操作函数上搭建最小测试，记录 `uv4 -b project.uvproj -o build.log（Keil C51）` 的输出，并复核 `SPDAT` 的读回值。
+- 任务 B：以 packihx 作交叉复核，对照 `P_SW1/P_SW2（STC 重映射）` 与 `STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「stcgal: No response, check wiring（P3.0/P3.1 接反或未共地）」边界场景，按本篇定位步骤排查并用 `sdcc -mmcs51 --model-large -o firmware.ihx main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 SDCC 4.4.0 + stcgal 1.6｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 SDCC 4.4.0 + stcgal 1.6｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | 8051 工具链与下载 | SDCC 4.4.0 + stcgal 1.6
+#  复核命令单 | 8051 工具链与下载 | SDCC 4.4.0 + stcgal 1.6
 # 主题: SPI DMA/中断传输 API | 总线: SPI | 焦点: SPI 软件位操作函数
 makebin -p firmware.ihx firmware.bin
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）；STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号） | SPI 软件位操作函数 / packihx 复用与电平核对 | R03-001-P129 |
-| 寄存器与标志 | SPSTAT / P_SW1/P_SW2（STC 重映射） | 示例地址 0x5B；按 SDCC 4.4.0 User Manual 读回 | R03-001-R032 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T158 |
-| 错误注入与恢复 | 目标 SPI 引脚被 P_SW 重映射到预期之外 | 轮询超时 23 ms；清标志后重试并记录波形 | R03-001-E776 |
-| 复核命令与证据 | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | SDCC 4.4.0 + stcgal 1.6；保留日志/抓包/寄存器读回 | R03-001-C087 |
+| 本页引脚组合 | STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号）；STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号） | SPI 软件位操作函数 / packihx 复用与电平核对 | |
+| 寄存器与标志 | SPSTAT / P_SW1/P_SW2（STC 重映射） | 示例地址 0x5B；按 SDCC 4.4.0 User Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | 目标 SPI 引脚被 P_SW 重映射到预期之外 | 轮询超时 23 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | SDCC 4.4.0 + stcgal 1.6；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：STC15/STC8 硬件 SPI：P1.2–P1.5 或 P_SW 重映射（按型号） → SPSTAT → 目标 SPI 引脚被 P_SW 重映射到预期之外 → `sdcc -mmcs51 --model-large -o firmware.ihx main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-mcs51-toolchain-spi-0274；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xEF 0x79 0x06 0xB4` | SPI 命令/回读字节比对 | R03-001-V823 |
-| V2 | `0x9F 0x11 0xBE 0xA8 0x05` | SPI 命令/回读字节比对 | R03-001-V223 |
-| V3 | `0x9F 0x17 0x83 0x04 0x7B` | SPI 命令/回读字节比对 | R03-001-V760 |
-| V4 | `0x9F 0x9D 0xC4 0x5A 0xD7` | SPI 命令/回读字节比对 | R03-001-V059 |
-| V5 | `0x9F 0xCF 0xC3 0x4D 0xC4` | SPI 命令/回读字节比对 | R03-001-V225 |
-| V6 | `0x9F 0xF5 0xA6 0x3E 0x85` | SPI 命令/回读字节比对 | R03-001-V610 |
-| V7 | `0x9F 0x0C 0x11 0xBB 0x9B` | SPI 命令/回读字节比对 | R03-001-V764 |
-| V8 | `0x9F 0x40 0x7D 0xC5 0xBB` | SPI 命令/回读字节比对 | R03-001-V803 |
+| V1 | `0x9F 0xEF 0x79 0x06 0xB4` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x11 0xBE 0xA8 0x05` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x17 0x83 0x04 0x7B` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x9D 0xC4 0x5A 0xD7` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xCF 0xC3 0x4D 0xC4` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xF5 0xA6 0x3E 0x85` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x0C 0x11 0xBB 0x9B` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x40 0x7D 0xC5 0xBB` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5B; SPEED=100000; BITRATE=500k; SAMPLE=84; TIMEOUT_MS=23
-echo 'R03-001 spi mcs51-toolchain 156889'
+echo ' spi mcs51-toolchain 156889'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 spi mcs51-toolchain 156889'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-mcs51-toolchain-api-002.md)
-- [上一轮同类速查表 R02](./r02-mcs51-toolchain-api-001.md)
+- [相关速查表：（同系列同表型）](./r03-mcs51-toolchain-api-002.md)
+- [上一轮同类速查表](./r02-mcs51-toolchain-api-001.md)
+
+---
+
+**上一篇**：[经典 8051 模块接线速查表：I2C 上拉电阻选型与总线电容（AT89S8253 ·](./r03-classic51-wiring-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载 API 对照速查表：SPI 多从机设备添加/片选 API（Keil C5](./r03-mcs51-toolchain-api-002.md)

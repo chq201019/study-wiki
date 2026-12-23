@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·时间与时区 的 AI 生成测试审查与失败修复——mock 过宽"
-description: "测试数据、夹具与测试替身·时间与时区 的测试审查与失败修复（mock 过宽）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·时间与时区的 AI 生成测试审查与失败修复——mock 过宽"
+description: "测试数据、夹具与测试替身·时间与时区的测试审查与失败修复（mock 过宽）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-082-d06-flaky-time-timezone.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·时间与时区 的 AI 生成测试审查与失败修复——mock 过宽
+# 测试数据、夹具与测试替身·时间与时区的 AI 生成测试审查与失败修复——mock 过宽
 
-记录 xpgk03：温度 29 °C；电流 62 mA；超时 547 ms；校验 0x69CE；步长 54 B。 核对 xpgk03：电压 2.9 V；时钟 130 MHz；样本 21 份；总线 PWM；主题 测试数据、夹具与测试替身·时间与时区 的测试审查与失败修复mock 过宽。 样例 xpgk03：样本 17 份，超时 323 ms，步长 39 KB，阈值 77 %，频率 327 kHz，电流 779 mA。
+记录 xpgk03：温度 29 °C；电流 62 mA；超时 547 ms；校验 0x69CE；步长 54 B。核对 xpgk03：电压 2.9 V；时钟 130 MHz；样本 21 份；总线 PWM；主题测试数据、夹具与测试替身·时间与时区的测试审查与失败修复mock 过宽。样例 xpgk03：样本 17 份，超时 323 ms，步长 39 KB，阈值 77 %，频率 327 kHz，电流 779 mA。
 
 ## 适用范围与核验口径（xxacxj）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 xpgk03：时钟 19 MHz，接口 PWM，功率 235 mW，重试 1 次，步长 18 KB，电压 2.4 V。 样例 xpgk03：掩码 0xB28E；总线 CAN；电流 742 mA；温度 28 °C；频率 478 kHz；时钟 14 MHz。 验收 xpgk03：接口 SPI、电压 2.4 V、温度 42 °C、超时 509 ms、重试 1 轮、掩码 0xFE57。
+基线 xpgk03：时钟 19 MHz，接口 PWM，功率 235 mW，重试 1 次，步长 18 KB，电压 2.4 V。样例 xpgk03：掩码 0xB28E；总线 CAN；电流 742 mA；温度 28 °C；频率 478 kHz；时钟 14 MHz。验收 xpgk03：接口 SPI、电压 2.4 V、温度 42 °C、超时 509 ms、重试 1 轮、掩码 0xFE57。
 
 ## 核心要点（8 条）（xxacxj）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-082） |
 | `pytest -q -k time_timezone --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-082） |
 
-口径 xpgk03：温度 41 °C，校验 0x6694，超时 381 ms，样本 117 份，接口 I2C。 复核 xpgk03：重试 6 轮、频率 364 kHz、偏移 0x9B2E、温度 80 °C、校验 0x30AD、电流 188 mA。 样例 xpgk03：时钟 114 MHz；电流 255 mA；功率 219 mW；电压 2.7 V；掩码 0x7DD2。
+口径 xpgk03：温度 41 °C，校验 0x6694，超时 381 ms，样本 117 份，接口 I2C。复核 xpgk03：重试 6 轮、频率 364 kHz、偏移 0x9B2E、温度 80 °C、校验 0x30AD、电流 188 mA。样例 xpgk03：时钟 114 MHz；电流 255 mA；功率 219 mW；电压 2.7 V；掩码 0x7DD2。
 
 ```python
 # AI 生成测试审查与修复（时间与时区，问题：mock 过宽）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-082"
 
 ## 可核验事实清单（10 条）（xxacxj）
 
-- **事实 1：** 记录 D06-deepen-082：时间与时区 使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x0A3B / 235 ms / 1.8 V / UART / E0172 / 核验日期：2026-12-17）（D06-deepen-082）
+- **事实 1：** 记录 D06-deepen-082：时间与时区使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x0A3B / 235 ms / 1.8 V / UART / E0172 / 核验日期：2026-12-17）（D06-deepen-082）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「时间与时区」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AE4 / 8 ms / 1.9 V / DMA / E0175 / 核验日期：2026-12-17）（D06-deepen-082）
 - **事实 3：** 失败模式：AI 生成测试出现「mock 过宽」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x013D / 21 ms / 2.0 V / I2C / E0178 / 核验日期：2026-12-17）（D06-deepen-082）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x07EF / 34 ms / 2.1 V / CAN / E0181 / 核验日期：2026-12-17）（D06-deepen-082）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-082"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0C0 / 120 MHz / 202 ms / 3.2 V / 61% / 256 KB / R06-D06 / E0731 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0C0 / 120 MHz / 202 ms / 3.2 V / 61% / 256 KB / E0731 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xxacxj）
 
-记录 xpgk03：步长 4 KB，样本 89 组，温度 53 °C，频率 693 kHz，总线 DMA。 样例 xpgk03：电压 3.0 V；功率 317 mW；接口 I2C；频率 66 kHz。 配置 xpgk03：接口 GPIO，温度 55 °C，超时 310 ms，总线 I2C，样本 45 份；命令 ceedling test:all。
+记录 xpgk03：步长 4 KB，样本 89 组，温度 53 °C，频率 693 kHz，总线 DMA。样例 xpgk03：电压 3.0 V；功率 317 mW；接口 I2C；频率 66 kHz。配置 xpgk03：接口 GPIO，温度 55 °C，超时 310 ms，总线 I2C，样本 45 份；命令 ceedling test:all。
 
-归档 xpgk03：功率 259 mW，总线 DMA，电压 2.1 V，偏移 0x875E，超时 513 ms，时钟 53 MHz。 示例 xpgk03：电流 400 mA；步长 8 KB；温度 81 °C；掩码 0x250C。 配置 xpgk03：校验 0x6DB7；重试 4 次；超时 102 ms；温度 44 °C。
+归档 xpgk03：功率 259 mW，总线 DMA，电压 2.1 V，偏移 0x875E，超时 513 ms，时钟 53 MHz。示例 xpgk03：电流 400 mA；步长 8 KB；温度 81 °C；掩码 0x250C。配置 xpgk03：校验 0x6DB7；重试 4 次；超时 102 ms；温度 44 °C。
 
-记录 xpgk03：频率 760 kHz；重试 7 轮；总线 I2C；样本 93 组；偏移 0x4AE8；电压 2.2 V。 核对 xpgk03：接口 GPIO，功率 885 mW，校验 0x6576，掩码 0x250C。 口径 xpgk03：样本 64 组；时钟 40 MHz；步长 26 B；阈值 72 %；温度 47 °C。 记录 xpgk03：功率 836 mW，校验 0x6694，电压 1.9 V，重试 7 轮，频率 382 kHz。 核对 xpgk03：电流 471 mA；超时 91 ms；重试 2 次；掩码 0x250C；频率 602 kHz。
+记录 xpgk03：频率 760 kHz；重试 7 轮；总线 I2C；样本 93 组；偏移 0x4AE8；电压 2.2 V。核对 xpgk03：接口 GPIO，功率 885 mW，校验 0x6576，掩码 0x250C。口径 xpgk03：样本 64 组；时钟 40 MHz；步长 26 B；阈值 72 %；温度 47 °C。记录 xpgk03：功率 836 mW，校验 0x6694，电压 1.9 V，重试 7 轮，频率 382 kHz。核对 xpgk03：电流 471 mA；超时 91 ms；重试 2 次；掩码 0x250C；频率 602 kHz。
 
 ## 关联阅读（xxacxj）
 
-- R06 基础页：[r06-082-d06-flaky-time-timezone.md](r06-082-d06-flaky-time-timezone.md)
-- 同模块 R06 关联页（D06-new-040）：[r06-040-d06-boundary-ring-capacity.md](r06-040-d06-boundary-ring-capacity.md)
+- 基础页：[r06-082-d06-flaky-time-timezone.md](r06-082-d06-flaky-time-timezone.md)
+- 同模块关联页（D06-new-040）：[r06-040-d06-boundary-ring-capacity.md](r06-040-d06-boundary-ring-capacity.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xxacxj）
 
-基线 xpgk03：样本 29 组；接口 SPI；电压 3.2 V；功率 111 mW；步长 63 B；温度 20 °C。 基线 xpgk03：总线 GPIO；步长 5 B；接口 DMA；阈值 86 %；频率 727 kHz。 样例 xpgk03：重试 5 轮；电流 337 mA；阈值 59 %；样本 18 条；频率 140 kHz。 基线 xpgk03：电流 201 mA，温度 49 °C，电压 1.9 V，样本 62 组，功率 315 mW，偏移 0x6859。 提醒 xpgk03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·时间与时区 的测试审查与失败修复mock 过宽」记录不符以官方最新页面为准。 核对 xpgk03：记录 D06-deepen-082 的主题为「测试数据、夹具与测试替身·时间与时区 的测试审查与失败修复mock 过宽」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+基线 xpgk03：样本 29 组；接口 SPI；电压 3.2 V；功率 111 mW；步长 63 B；温度 20 °C。基线 xpgk03：总线 GPIO；步长 5 B；接口 DMA；阈值 86 %；频率 727 kHz。样例 xpgk03：重试 5 轮；电流 337 mA；阈值 59 %；样本 18 条；频率 140 kHz。基线 xpgk03：电流 201 mA，温度 49 °C，电压 1.9 V，样本 62 组，功率 315 mW，偏移 0x6859。提醒 xpgk03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·时间与时区的测试审查与失败修复mock 过宽」记录不符以官方最新页面为准。核对 xpgk03：记录 D06-deepen-082 的主题为「测试数据、夹具与测试替身·时间与时区的测试审查与失败修复mock 过宽」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·随机种子的 AI 生成测试审查与失败修复——假数据过真](./r06-deepen-081-d06-flaky-random-seed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·端口冲突的 AI 生成测试审查与失败修复——teardown](./r06-deepen-083-d06-flaky-port-collision.md)

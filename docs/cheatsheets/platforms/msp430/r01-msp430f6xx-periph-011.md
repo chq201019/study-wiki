@@ -1,15 +1,13 @@
 ---
-title: "MSP430F6xx 外设/寄存器速查表：ADC10（G2）（MSP430F6638 · R01-011）"
-description: "MSP430F6xx 外设/寄存器速查表：ADC10（G2）；适用 MSP430F6638 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F6xx 外设/寄存器速查表：ADC10（G2）（MSP430F6638）"
+description: "MSP430F6xx 外设/寄存器速查表：ADC10（G2）；适用 MSP430F6638 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6638 / TI CCS v12.x / MSP430-GCC 9.3.1.11"
@@ -20,9 +18,9 @@ sources:
   - "MSP430F6xx Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# MSP430F6xx 外设/寄存器速查表：ADC10（G2）（MSP430F6638 · R01-011）
+# MSP430F6xx 外设/寄存器速查表：ADC10（G2）（MSP430F6638）
 
-> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6638）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6638）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-msp430f6xx-periph-010](./r01-msp430f6xx-periph-010.md)
+
+---
+
+**上一篇**：[MSP430F6xx 外设/寄存器速查表：USCI / eUSCI SPI（MSP430F677](./r01-msp430f6xx-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 引脚映射速查表：P2.0–P2.7（MSP430F6736](./r01-msp430f6xx-pinout-001.md)

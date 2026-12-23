@@ -1,12 +1,10 @@
 ---
 title: "深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理"
-description: "自动化脚本与批处理：围绕「Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "深化", "r05-独立深化", "AI辅助调试", "coap-thread", "topic/coap", "topic/thread"]
+description: "自动化脚本与批处理：围绕「Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d05-ai-debugging/r05-033-core-dump-coap-thread.md"
 sources:
   - "RFC 7252 CoAP · https://www.rfc-editor.org/rfc/rfc7252.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,20 +15,20 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理
+# Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理
 
-「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-033）。 本页按 Core Dump 与回溯分析 组织：验收命令为 `ot-ctl state`，通过标准为「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。」，核验日期 2026-12-16；算例口径 种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。
+「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-033）。本页按 Core Dump 与回溯分析组织：验收命令为 `ot-ctl state`，通过标准为「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。」，核验日期 2026-12-16；算例口径种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。
 
 ## 对象、参数与验收锚点：深化：Core Dump 与回溯分析…（D05-deepen-033）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | CoAP 与 Thread/Matter 入网 · 记录 D05-deepen-033 |
-| 主题焦点 | 自动化脚本与批处理：围绕「Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网 的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-033 |
+| 主题焦点 | 自动化脚本与批处理：围绕「Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收」补充 CoAP 与 Thread/Matter 入网的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-033 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D05-deepen-033 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D05-deepen-033 |
 | 主验证命令 | `ot-ctl state` · 记录 D05-deepen-033 |
-| 验收指标 | 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。 · 记录 D05-deepen-033 |
+| 验收指标 | 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。· 记录 D05-deepen-033 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D05-deepen-033 |
 
 ## 寄存器与命令速查：深化：Core Dump 与回溯分析…（D05-deepen-033）
@@ -63,34 +61,34 @@ sources:
 
 ## 场景拆解与工程边界：深化：Core Dump 与回溯分析…（D05-deepen-033）
 
-D05-deepen-033 记录的对象为 CoAP 与 Thread/Matter 入网，主验证命令 `ot-ctl state`；本文用 Core Dump 与回溯分析 组织事实、操作与反例，种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。（记录 S8259-0458/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期。（记录 S8259-0458/2）
+D05-deepen-033 记录的对象为 CoAP 与 Thread/Matter 入网，主验证命令 `ot-ctl state`；本文用 Core Dump 与回溯分析组织事实、操作与反例，种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。（记录 S8259-0458/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期。（记录 S8259-0458/2）
 
-复核清单第 D05-deepen-033 项：修复后用同一压力用例回归并确认不再产生新的 coredump（编号 S8259-0458）。 把以下内容写入 D05-deepen-033 的复现记录：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D05-deepen-033）（S8259-0458）。 在 D05-deepen-033 的证据表中补一行：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D05-deepen-033）（编号 S8259-0458）。
+复核清单第 D05-deepen-033 项：修复后用同一压力用例回归并确认不再产生新的 coredump（编号 S8259-0458）。把以下内容写入 D05-deepen-033 的复现记录：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D05-deepen-033）（S8259-0458）。在 D05-deepen-033 的证据表中补一行：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D05-deepen-033）（编号 S8259-0458）。
 
-在执行记录中补充：CoAP 默认 ACK_TIMEOUT=2 s、ACK_RANDOM_FACTOR=1.5、MAX_RETRANSMIT=4，推导 EXCHANGE_LIFETIME=247 s。（D05-deepen-033），并由 D05-deepen-033 的验收清单核对（S8259-0458）。 针对 Core Dump 与回溯分析 的落地：espcoredump.py info_corefile -t b64 -c coredump.b64 build/app.elf 可还原任务栈、寄存器与回溯。（D05-deepen-033）；把 D05-deepen-033 的判定结果写入 S8259-0458。 本页 S8259-0458 复算样例：0xF953（CRC16）、107 B 载荷、-49 dBm、16 s、1579/219 token、USD 0.000736，记录于 D05-deepen-033（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。
+在执行记录中补充：CoAP 默认 ACK_TIMEOUT=2 s、ACK_RANDOM_FACTOR=1.5、MAX_RETRANSMIT=4，推导 EXCHANGE_LIFETIME=247 s。（D05-deepen-033），并由 D05-deepen-033 的验收清单核对（S8259-0458）。针对 Core Dump 与回溯分析的落地：espcoredump.py info_corefile -t b64 -c coredump.b64 build/app.elf 可还原任务栈、寄存器与回溯。（D05-deepen-033）；把 D05-deepen-033 的判定结果写入 S8259-0458。本页 S8259-0458 复算样例：0xF953（CRC16）、107 B 载荷、-49 dBm、16 s、1579/219 token、USD 0.000736，记录于 D05-deepen-033（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。
 
 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。（记录 S8259-0458/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S8259-0458/4）
 
-在 D05-deepen-033 的核查（编号 S8259-0458）中，addr2line 需要与固件完全一致的 ELF（同一次构建），否则行号与函数名错误。（D05-deepen-033）。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，与 S8259-0458 对应的日志/抓包时间窗一并归档（D05-deepen-033）。 把以下内容写入 D05-deepen-033 的复现记录：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（S8259-0458）。 本页 S8259-0458 复算样例：0xF953（CRC16）、107 B 载荷、-49 dBm、16 s、1579/219 token、USD 0.000736，记录于 D05-deepen-033（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。
+在 D05-deepen-033 的核查（编号 S8259-0458）中，addr2line 需要与固件完全一致的 ELF（同一次构建），否则行号与函数名错误。（D05-deepen-033）。面向 CoAP 与 Thread/Matter 入网的交叉验证：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，与 S8259-0458 对应的日志/抓包时间窗一并归档（D05-deepen-033）。把以下内容写入 D05-deepen-033 的复现记录：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（S8259-0458）。本页 S8259-0458 复算样例：0xF953（CRC16）、107 B 载荷、-49 dBm、16 s、1579/219 token、USD 0.000736，记录于 D05-deepen-033（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。
 
-「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter…」是 D05-deepen-033 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 Core Dump 与回溯分析，所有数值均标注来源/测试条件，种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。（记录 S8259-0458/5） 编号 S8259-0458（D05-deepen-033）的算例条件：CRC16=0xF953，帧长 107 B，信号 -49 dBm，重试退避 16 s，预算 1579+219 token（USD 0.000736）。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。（记录 S8259-0458/6）
+「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter…」是 D05-deepen-033 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 Core Dump 与回溯分析，所有数值均标注来源/测试条件，种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。（记录 S8259-0458/5） 编号 S8259-0458（D05-deepen-033）的算例条件：CRC16=0xF953，帧长 107 B，信号 -49 dBm，重试退避 16 s，预算 1579+219 token（USD 0.000736）。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。（记录 S8259-0458/6）
 
-对 D05-deepen-033 而言，典型故障现象：ot-ctl state 一直是 detached，这是后续判定与回归的依据（S8259-0458）。 针对 Core Dump 与回溯分析 的落地：典型故障现象：节点加入后 1 min 内掉线；把 D05-deepen-033 的判定结果写入 S8259-0458。 现场核对项（D05-deepen-033）：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b，同时保留 S8259-0458 的原始输出。
+对 D05-deepen-033 而言，典型故障现象：ot-ctl state 一直是 detached，这是后续判定与回归的依据（S8259-0458）。针对 Core Dump 与回溯分析的落地：典型故障现象：节点加入后 1 min 内掉线；把 D05-deepen-033 的判定结果写入 S8259-0458。现场核对项（D05-deepen-033）：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b，同时保留 S8259-0458 的原始输出。
 
 ## 核心操作要点（8 条）（D05-deepen-033）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ot-ctl state` 的退出码/摘要，再决定是否修改配置或代码。 记录 D05-deepen-033：对象 CoAP 与 Thread/Matter 入网，方法 Core Dump 与回溯分析，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 core-dump-coap-thread-automation，来源锚点 RFC 7252 CoAP，算例/预算 种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736） 仅用于说明计算口径。 核验口径 D05-deepen-033：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-deepen-033：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。 与异常路径；保留 `ot-ctl state` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-deepen-033）：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险：CoAP 选项 delta 编码错误导致解析失败。两者都应写成反例/失败注入并加入回归集。 反例记录（D05-deepen-033）：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险 CoAP 选项 delta 编码错误导致解析失败。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D05-deepen-033）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D05-deepen-033）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ot-ctl state` 的退出码/摘要，再决定是否修改配置或代码。记录 D05-deepen-033：对象 CoAP 与 Thread/Matter 入网，方法 Core Dump 与回溯分析，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 core-dump-coap-thread-automation，来源锚点 RFC 7252 CoAP，算例/预算种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736） 仅用于说明计算口径。核验口径 D05-deepen-033：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-deepen-033：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。与异常路径；保留 `ot-ctl state` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-deepen-033）：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险：CoAP 选项 delta 编码错误导致解析失败。两者都应写成反例/失败注入并加入回归集。反例记录（D05-deepen-033）：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险 CoAP 选项 delta 编码错误导致解析失败。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D05-deepen-033）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D05-deepen-033）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D05-deepen-033）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 Core Dump 与回溯分析 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-033）（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。
+以下命令按 CoAP 与 Thread/Matter 入网与 Core Dump 与回溯分析的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-033）（补充：见「深化：Core Dump 与回溯分析：CoAP 与 Thread/Matter 入网场景的操作与验收——自动化脚本与批处理」）。
 
 ```bash
 ot-ctl state
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D05-deepen-033）
 
-- **误区 1：** 把「Thread 数据集（信道/PAN ID/网络密钥）不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-033）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-033）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D05-deepen-033）。 纠正：UDP 5683 被防火墙或 NAT 阻断（记录 D05-deepen-033）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CoAP 选项 delta 编码错误导致解析失败，必须保留失败输出与 diff（D05-deepen-033）。 纠正：用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单（记录 D05-deepen-033）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736） 仅作口径说明，上板需仪器与环境记录（D05-deepen-033）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D05-deepen-033）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-033）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-033）。
+- **误区 1：** 把「Thread 数据集（信道/PAN ID/网络密钥）不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-033）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-033）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D05-deepen-033）。纠正：UDP 5683 被防火墙或 NAT 阻断（记录 D05-deepen-033）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CoAP 选项 delta 编码错误导致解析失败，必须保留失败输出与 diff（D05-deepen-033）。纠正：用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单（记录 D05-deepen-033）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8259 示例：帧长 107 B、CRC16=0xF953、RSSI -49 dBm、退避 16 s、输入约 1579 token/输出约 219 token（示例单价折算 USD 0.000736） 仅作口径说明，上板需仪器与环境记录（D05-deepen-033）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D05-deepen-033）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-033）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-deepen-033）。
 
 ## 交付前自查（D05-deepen-033）
 
@@ -160,7 +158,7 @@ git diff --stat && git diff --check
 
 ## 关联页面（D05-deepen-033）
 
-- R05 基础页：[r05-033-core-dump-coap-thread.md](r05-033-core-dump-coap-thread.md)
+- 基础页：[r05-033-core-dump-coap-thread.md](r05-033-core-dump-coap-thread.md)
 - 同模块关联：[r05-deepen-054-git-bisect-lwip-tcp-cross-tool.md](r05-deepen-054-git-bisect-lwip-tcp-cross-tool.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +167,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D05-deepen-033）
 
-以下来源用于「深化：Core Dump 与回溯分析：CoAP 与 Thread…」R05 口径核对（记录 D05-deepen-033），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Core Dump 与回溯分析：CoAP 与 Thread…」 口径核对（记录 D05-deepen-033），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-033）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-033）
@@ -177,3 +175,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-033）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-033）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-033）
+
+---
+
+**上一篇**：[CoAP 与 Thread/Matter 入网：日志分级与断点调试排错手册——弱网与并发压](./r05-deepen-032-logs-breakpoints-coap-thread-weaknet-stress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试——CoAP 与 Thread/Matter 入网×Git Bisect 二](./r05-deepen-034-git-bisect-coap-thread-handoff.md)

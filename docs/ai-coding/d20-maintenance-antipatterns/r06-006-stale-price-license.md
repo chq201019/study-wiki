@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：过期价格与许可清理"
-description: "过期价格与许可清理：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "stale"]
+description: "过期价格与许可清理：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "stale"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：过期价格与许可清理
 
-归档 hfhs22：电压 3.4 V，温度 37 °C，样本 16 份，重试 2 次，掩码 0x9404。 复核 hfhs22：阈值 67 %；温度 55 °C；电流 772 mA；电压 2.5 V；主题 过期价格与许可清理。 对照 hfhs22：电流 413 mA，频率 776 kHz，步长 31 B，电压 3.4 V。
+归档 hfhs22：电压 3.4 V，温度 37 °C，样本 16 份，重试 2 次，掩码 0x9404。复核 hfhs22：阈值 67 %；温度 55 °C；电流 772 mA；电压 2.5 V；主题过期价格与许可清理。对照 hfhs22：电流 413 mA，频率 776 kHz，步长 31 B，电压 3.4 V。
 
 ## 适用范围与核验口径（qohqkm）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 hfhs22：重试 1 次；超时 231 ms；总线 ADC；校验 0x8AC6。 基线 hfhs22：校验 0xABA1，重试 3 轮，步长 47 KB，掩码 0x13C5。 示例 hfhs22：电压 3.1 V，电流 615 mA，重试 2 次，功率 750 mW。
+复核 hfhs22：重试 1 次；超时 231 ms；总线 ADC；校验 0x8AC6。基线 hfhs22：校验 0xABA1，重试 3 轮，步长 47 KB，掩码 0x13C5。示例 hfhs22：电压 3.1 V，电流 615 mA，重试 2 次，功率 750 mW。
 
 ## 核心要点（8 条）（qohqkm）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-006） |
 | `python3 scripts/linkcheck.py --page stale-price-license` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-006） |
 
-示例 hfhs22：掩码 0x5A30、偏移 0xFD0B、阈值 61 %、重试 4 次、电流 317 mA、时钟 184 MHz。 对照 hfhs22：重试 4 轮、样本 116 条、温度 20 °C、功率 534 mW。 核对 hfhs22：步长 35 B，时钟 92 MHz，接口 PWM，温度 40 °C，阈值 95 %。
+示例 hfhs22：掩码 0x5A30、偏移 0xFD0B、阈值 61 %、重试 4 次、电流 317 mA、时钟 184 MHz。对照 hfhs22：重试 4 轮、样本 116 条、温度 20 °C、功率 534 mW。核对 hfhs22：步长 35 B，时钟 92 MHz，接口 PWM，温度 40 °C，阈值 95 %。
 
 ```python
 # 主题：过期价格与许可清理（D20-new-006）
@@ -143,27 +142,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A080 / 96 MHz / 138 ms / 3.3 V / 83% / 192 KB / R06-D20 / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A080 / 96 MHz / 138 ms / 3.3 V / 83% / 192 KB / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qohqkm）
 
-记录 hfhs22：功率 835 mW，电流 421 mA，时钟 212 MHz，掩码 0x13C5，阈值 66 %。 归档 hfhs22：电流 225 mA，功率 333 mW，时钟 106 MHz，频率 361 kHz，偏移 0x7453。 归档 hfhs22：功率 831 mW；阈值 83 %；总线 GPIO；校验 0x8AC6；命令 curl -sI https://docs.example/page。
+记录 hfhs22：功率 835 mW，电流 421 mA，时钟 212 MHz，掩码 0x13C5，阈值 66 %。归档 hfhs22：电流 225 mA，功率 333 mW，时钟 106 MHz，频率 361 kHz，偏移 0x7453。归档 hfhs22：功率 831 mW；阈值 83 %；总线 GPIO；校验 0x8AC6；命令 curl -sI https://docs.example/page。
 
-样例 hfhs22：偏移 0xE345，总线 DMA，电压 3.5 V，时钟 29 MHz，温度 49 °C，校验 0xE74F。 记录 hfhs22：重试 2 轮、超时 399 ms、电流 536 mA、样本 93 组。 记录 hfhs22：步长 9 B；偏移 0xFD0B；超时 455 ms；电压 3.0 V。
+样例 hfhs22：偏移 0xE345，总线 DMA，电压 3.5 V，时钟 29 MHz，温度 49 °C，校验 0xE74F。记录 hfhs22：重试 2 轮、超时 399 ms、电流 536 mA、样本 93 组。记录 hfhs22：步长 9 B；偏移 0xFD0B；超时 455 ms；电压 3.0 V。
 
-基线 hfhs22：偏移 0xE345；掩码 0x5A0A；接口 DMA；阈值 62 %。 基线 hfhs22：电流 868 mA、偏移 0xFD0B、温度 34 °C、总线 CAN、时钟 135 MHz。 口径 hfhs22：频率 176 kHz、偏移 0xFD0B、步长 62 B、电压 2.7 V、总线 ADC、超时 443 ms。 对照 hfhs22：电流 322 mA；重试 4 轮；频率 118 kHz；阈值 62 %。 样例 hfhs22：超时 556 ms，电流 624 mA，时钟 66 MHz，电压 2.7 V。
+基线 hfhs22：偏移 0xE345；掩码 0x5A0A；接口 DMA；阈值 62 %。基线 hfhs22：电流 868 mA、偏移 0xFD0B、温度 34 °C、总线 CAN、时钟 135 MHz。口径 hfhs22：频率 176 kHz、偏移 0xFD0B、步长 62 B、电压 2.7 V、总线 ADC、超时 443 ms。对照 hfhs22：电流 322 mA；重试 4 轮；频率 118 kHz；阈值 62 %。样例 hfhs22：超时 556 ms，电流 624 mA，时钟 66 MHz，电压 2.7 V。
 
 ## 关联阅读（qohqkm）
 
-- R06 配套深化页：[r06-deepen-006-stale-price-license.md](r06-deepen-006-stale-price-license.md)
-- 同模块 R06 关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
+- 配套深化页：[r06-deepen-006-stale-price-license.md](r06-deepen-006-stale-price-license.md)
+- 同模块关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qohqkm）
 
-跟踪 hfhs22：功率 638 mW、电流 530 mA、步长 34 B、样本 58 组、温度 27 °C、重试 6 轮。 基线 hfhs22：校验 0xABA1，温度 94 °C，偏移 0xC3B0，掩码 0x13C5，电压 2.5 V，阈值 56 %。 核对 hfhs22：电压 2.1 V，超时 250 ms，温度 78 °C，偏移 0xCE6F。 验收 hfhs22：时钟 224 MHz、偏移 0xFD0B、超时 464 ms、样本 84 条。 提醒 hfhs22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「过期价格与许可清理」记录不符以官方最新页面为准。 核对 hfhs22：记录 D20-new-006 的主题为「过期价格与许可清理」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+跟踪 hfhs22：功率 638 mW、电流 530 mA、步长 34 B、样本 58 组、温度 27 °C、重试 6 轮。基线 hfhs22：校验 0xABA1，温度 94 °C，偏移 0xC3B0，掩码 0x13C5，电压 2.5 V，阈值 56 %。核对 hfhs22：电压 2.1 V，超时 250 ms，温度 78 °C，偏移 0xCE6F。验收 hfhs22：时钟 224 MHz、偏移 0xFD0B、超时 464 ms、样本 84 条。提醒 hfhs22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「过期价格与许可清理」记录不符以官方最新页面为准。核对 hfhs22：记录 D20-new-006 的主题为「过期价格与许可清理」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：死链巡检](./r06-005-dead-link-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：测试反模式修订](./r06-007-test-antipatterns.md)

@@ -1,10 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-07
-deepened_from: hardware/hw-07-deepen/039-shenhua-obj01-asp11.md
-deepened_in: 第2层R06
-description: 编码器与霍尔中断抖动的热设计对时钟与实时性：面向 HW-07 的RTOS/并发/调度专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-HW-07-042）。
-round: R06
+description: 编码器与霍尔中断抖动的热设计对时钟与实时性：面向 HW-07 的RTOS/并发/调度专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
 - Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
@@ -13,8 +9,6 @@ sources:
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 - STC8H 系列 Technical Reference Manual（中断优先级 IP/IPH、Timer0-2、WDT、RTC、低功耗）与 Keil C51/SDCC 用户指南（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - hardware
 - hw-07
 - RTOS并发调度
@@ -32,20 +26,20 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-# 深化：编码器与霍尔中断抖动：热设计对时钟与实时性（嵌套中断）
+# 编码器与霍尔中断抖动：热设计对时钟与实时性（嵌套中断）
 
-> 核心结论：编码器与霍尔中断抖动 的 热设计对时钟与实时性 需同时核对 TRIG_IN 波形、IRQ_CFG_REG 读回与 EXTI_IRQHandler 计数（R06-HW-07-042），缺一不可。
+> 核心结论：编码器与霍尔中断抖动的热设计对时钟与实时性需同时核对 TRIG_IN 波形、IRQ_CFG_REG 读回与 EXTI_IRQHandler 计数，缺一不可。
 
 ## 知识点 1：编码器与霍尔中断抖动：嵌套中断场景下的热设计对时钟与实时性结论
 
-记录号 R06-HW-07-042 把 编码器与霍尔中断抖动 的 热设计对时钟与实时性 与 HW-07 绑定，要求每个结论可追溯到型号、固件版本与 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms。面向 编码器与霍尔中断抖动 的 热设计对时钟与实时性，R06-HW-07-042 不用“应该能跑”判断，而要求 TRIG_IN 波形、IRQ_CFG_REG 读回与日志三类证据。
+记录号把编码器与霍尔中断抖动的热设计对时钟与实时性与 HW-07 绑定，要求每个结论可追溯到型号、固件版本与优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms。面向编码器与霍尔中断抖动的热设计对时钟与实时性，不用“应该能跑”判断，而要求 TRIG_IN 波形、IRQ_CFG_REG 读回与日志三类证据。
 
-- 记录号：R06-HW-07-042；对象：编码器与霍尔中断抖动（HW-07 / 中断优先级与异常）。
+- 记录号：；对象：编码器与霍尔中断抖动（HW-07 / 中断优先级与异常）。
 - 关键约束：霍尔换相抖动 ±2°，硬件滤波 1 µs，软件消抖 50 µs，捕获计数校验。
 - 目标模式：嵌套中断；主参考：通用 RTOS 硬件/板级与实时设计。
-- 核心判据：TRIG_IN 波形、IRQ_CFG_REG 读回与 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz 同时成立（R06-HW-07-042）。
+- 核心判据：TRIG_IN 波形、IRQ_CFG_REG 读回与 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz 同时成立。
 
-- R06-HW-07-042 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -55,31 +49,31 @@ verified_at: '2026-12-17'
 | F4 引脚/通道 | TRIG_IN；中断/事件 EXTI_IRQHandler |
 | F5 异常与边界 | IRQ_NOT_CLEARED；HARDFAULT |
 | F6 公式/判据 | 中断响应=ISR 2.4 µs+切换 2.8 µs=5.2 µs；调度延迟上限 7.2 µs；tick 10000 µs；通用板级对象按所配芯片手册配置中断优先级/分组，不跨平台假定 NVIC PRIGROUP |
-| F7 工具链/平台 | 通用 RTOS 硬件/板级与实时设计；板级调试 + 示波器/逻辑分析仪 + 手册复核；记录号 R06-HW-07-042 |
+| F7 工具链/平台 | 通用 RTOS 硬件/板级与实时设计；板级调试 + 示波器/逻辑分析仪 + 手册复核；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Espressif ESP-IDF Programming Guide v5.5；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：一步一验：编码器与霍尔中断抖动的热设计对时钟与实时性
 
-R06-HW-07-042 提供的命令仅用于教学台架，运行前核对 板级调试 + 示波器/逻辑分析仪 + 手册复核 版本、目标型号与接线图，避免地址误用。面向 编码器与霍尔中断抖动 的 热设计对时钟与实时性，R06-HW-07-042 按下面 嵌套中断 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
+ 提供的命令仅用于教学台架，运行前核对板级调试 + 示波器/逻辑分析仪 + 手册复核版本、目标型号与接线图，避免地址误用。面向编码器与霍尔中断抖动的热设计对时钟与实时性，按下面嵌套中断步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
 
-- 可复现步骤（R06-HW-07-042）：
-1. 确认 通用 RTOS 硬件/板级与实时设计 工具链（板级调试 + 示波器/逻辑分析仪 + 手册复核）版本与目标型号，记录 R06-HW-07-042 的 HW-07 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认通用 RTOS 硬件/板级与实时设计工具链（板级调试 + 示波器/逻辑分析仪 + 手册复核）版本与目标型号，记录的 HW-07 基线与 2026-12-17 资料版本。
 2. 核对 TRIG_IN 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 IRQ_CFG_REG、EXTI_CFG_REG，调用 vector_table_relocate 并立即读回。
-4. 以 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 条件触发测试，保存 TRIG_IN 波形或日志与 isr_enter_mark 输出，按 R06-HW-07-042 记录 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz。
-5. 注入 IRQ_NOT_CLEARED 对应异常，确认 EXTI_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R06-HW-07-042）。
+4. 以优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 条件触发测试，保存 TRIG_IN 波形或日志与 isr_enter_mark 输出，按记录 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz。
+5. 注入 IRQ_NOT_CLEARED 对应异常，确认 EXTI_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-07-042，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-07-042 | 编码器与霍尔中断抖动 | 热设计对时钟与实时性 | 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms */
+/*  | 编码器与霍尔中断抖动 | 热设计对时钟与实时性 | 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms */
 /* 平台：通用 RTOS 硬件/板级与实时设计；工具链：板级调试 + 示波器/逻辑分析仪 + 手册复核 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    4
-#define R06_PERIOD_MS    1
-#define R06_WDT_MS       1000
+#define TICK_HZ      100
+#define STACK_WORDS  192
+#define PRIO_USER    4
+#define PERIOD_MS    1
+#define WDT_MS       1000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -97,8 +91,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=4/5, stack=192 words (768 B) */
     /* 条件：优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms；队列 16 x 8 B，临界区 3.5 us */
@@ -107,63 +101,63 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=hwgen cid=R06-HW-07-042 reg=IRQ_CFG_REG pin=TRIG_IN irq=EXTI_IRQHandler */
+/* platform=hwgen cid= reg=IRQ_CFG_REG pin=TRIG_IN irq=EXTI_IRQHandler */
 /* 中断：vector_table_relocate 配置 TRIG_IN，EXTI_IRQHandler 优先级 1/5，ISR 延迟 2.4 us */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-07-042，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-07-042 台架/跟踪检查：编码器与霍尔中断抖动 / 热设计对时钟与实时性
+#  台架/跟踪检查：编码器与霍尔中断抖动 / 热设计对时钟与实时性
 # 期望：优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms；IRQ_CFG_REG 读回与写入一致，TRIG_IN 波形/电平正常
 # 若失败：先查 EXTI_CFG_REG 状态位、IRQ_NOT_CLEARED 与 HARDFAULT，再记录 中断优先级 1/5（按芯片手册配置，不假定 PRIGROUP 分组）、ISR 延迟 2.4 µs、抖动 2.0 µs、tick 100 Hz（10 ms）
-echo "case=R06-HW-07-042 batch=HW-07 topic=isr-priority pin=TRIG_IN irq=EXTI_IRQHandler tool=板级调试 + 示波器/逻辑分析仪 + 手册复核"
+echo "case= batch=HW-07 topic=isr-priority pin=TRIG_IN irq=EXTI_IRQHandler tool=板级调试 + 示波器/逻辑分析仪 + 手册复核"
 ```
 
 
-> 现场 R06-HW-07-042：编码器与霍尔中断抖动 的 嵌套中断 版本首次运行报 IRQ_NOT_CLEARED；检查发现 TRIG_IN 复用与默认配置冲突、IRQ_CFG_REG 写入顺序错误，按 isr_enter_mark→vector_table_relocate 修正并复测。
+> 现场：编码器与霍尔中断抖动的嵌套中断版本首次运行报 IRQ_NOT_CLEARED；检查发现 TRIG_IN 复用与默认配置冲突、IRQ_CFG_REG 写入顺序错误，按 isr_enter_mark→vector_table_relocate 修正并复测。
 
 ## 知识点 3：热设计对时钟与实时性选型：编码器与霍尔中断抖动的替代与边界
 
-若将 编码器与霍尔中断抖动 用于量产，R06-HW-07-042 提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。在 R06-HW-07-042 中比较 编码器与霍尔中断抖动 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
+若将编码器与霍尔中断抖动用于量产，提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。在中比较编码器与霍尔中断抖动的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
 
-- R06-HW-07-042 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-07-042） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用 RTOS 硬件/板级与实时设计 + vector_table_relocate + TRIG_IN | 板级调试 + 示波器/逻辑分析仪 + 手册复核 验证 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz |
+| 本页方案 | 通用 RTOS 硬件/板级与实时设计 + vector_table_relocate + TRIG_IN | 板级调试 + 示波器/逻辑分析仪 + 手册复核验证 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | IRQ_CFG_REG、EXTI_IRQHandler 与 isr_enter_mark 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-07-042 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Espressif ESP-IDF Programming Guide v5.5 以 2026-12-17 核验；升级 SDK 或更换修订版后用 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 回归 vector_table_relocate 与 IRQ_NOT_CLEARED。
+- 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Espressif ESP-IDF Programming Guide v5.5 以 2026-12-17 核验；升级 SDK 或更换修订版后用优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 回归 vector_table_relocate 与 IRQ_NOT_CLEARED。
 
-- 兼容提醒（R06-HW-07-042）：核对 TRIG_IN 复用、IRQ_CFG_REG/EXTI_CFG_REG 位域与 EXTI_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 TRIG_IN 复用、IRQ_CFG_REG/EXTI_CFG_REG 位域与 EXTI_IRQHandler 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：异常定位：编码器与霍尔中断抖动的IRQ_NOT_CLEARED
 
-在 R06-HW-07-042 的故障树中，编码器与霍尔中断抖动 的 热设计对时钟与实时性 失败分为无响应、超时、抖动超限、栈溢出与保护误触发五类。R06-HW-07-042 提醒：错误码 IRQ_NOT_CLEARED 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。
+在的故障树中，编码器与霍尔中断抖动的热设计对时钟与实时性失败分为无响应、超时、抖动超限、栈溢出与保护误触发五类。提醒：错误码 IRQ_NOT_CLEARED 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。
 
-- R06-HW-07-042 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-07-042） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | TRIG_IN 复用、时钟未起、IRQ_CFG_REG 未使能 | 读回 IRQ_CFG_REG 与 EXTI_CFG_REG，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | IRQ_NOT_CLEARED | 优先级/栈/超时配置或远端错误 | 查 EXTI_IRQHandler 计数、TRIG_IN 波形与 vector_table_relocate 返回值 | 修正配置、栈大小或超时 |
-| HARDFAULT | 负载过高/互斥竞争/时序抖动 | 记录 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 与日志时间戳 | 调优先级、队列深度与临界区 |
+| HARDFAULT | 负载过高/互斥竞争/时序抖动 | 记录优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-07-042 的边界测试覆盖 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 与 IRQ_NOT_CLEARED / HARDFAULT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 与 IRQ_NOT_CLEARED / HARDFAULT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-07-042）：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 IRQ_NOT_CLEARED 与 HARDFAULT；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 IRQ_NOT_CLEARED 与 HARDFAULT；修复前后写回复盘表。
 
 ## 知识点 5：编码器与霍尔中断抖动的热设计对时钟与实时性数据表与误差
 
-R06-HW-07-042 的测量顺序是：静态电压与共地，再 TRIG_IN 波形与 EXTI_IRQHandler 计数，然后带载测 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz，最后做异常与恢复。R06-HW-07-042 把 编码器与霍尔中断抖动 的 热设计对时钟与实时性 实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
+ 的测量顺序是：静态电压与共地，再 TRIG_IN 波形与 EXTI_IRQHandler 计数，然后带载测 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz，最后做异常与恢复。把编码器与霍尔中断抖动的热设计对时钟与实时性实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
 
-- R06-HW-07-042 的测量/复核表（中断优先级与异常，环境 25±2°C）：
+- 的测量/复核表（中断优先级与异常，环境 25±2°C）：
 
-| 测量项（R06-HW-07-042） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 中断优先级 | 中断优先级 1/5（按手册） | 按芯片手册分组/优先级配置 | 按手册配置 | 中断控制器寄存器读回 |
 | ISR 延迟 | ISR 2.4 µs | 中断响应 5.2 µs | ＜10 µs | GPIO 翻转 + 示波器 |
@@ -171,52 +165,52 @@ R06-HW-07-042 的测量顺序是：静态电压与共地，再 TRIG_IN 波形与
 | 向量与标志 | EXTI_IRQHandler | ISR 进入次数与事件一致 | 标志清零无重入 | ISR 计数 vs 激励数 |
 | 边界/异常 | IRQ_NOT_CLEARED | 中断饿死/未清标志可复现 | 修复后计数稳定 | 高频触发注入 |
 
-- R06-HW-07-042 的数值口径为 datasheet，在 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 条件下用 板级调试 + 示波器/逻辑分析仪 + 手册复核 复核；超差时按故障树核对 TRIG_IN 与 EXTI_CFG_REG。
+- 的数值口径为 datasheet，在优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 条件下用板级调试 + 示波器/逻辑分析仪 + 手册复核复核；超差时按故障树核对 TRIG_IN 与 EXTI_CFG_REG。
 
 ## 知识点 6：编码器与霍尔中断抖动放行清单与维护要点
 
-对 编码器与霍尔中断抖动 的 热设计对时钟与实时性 签署验收时，R06-HW-07-042 要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。量产前复核 编码器与霍尔中断抖动，R06-HW-07-042 建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
+对编码器与霍尔中断抖动的热设计对时钟与实时性签署验收时，要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。量产前复核编码器与霍尔中断抖动，建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
 
-- R06-HW-07-042 交付前逐项勾选：
-- [ ] 确认 编码器与霍尔中断抖动 型号/修订版、通用 RTOS 硬件/板级与实时设计 工具链版本（板级调试 + 示波器/逻辑分析仪 + 手册复核）与记录号 R06-HW-07-042 已归档。
-- [ ] 核对 R06-HW-07-042 的 TRIG_IN 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认编码器与霍尔中断抖动型号/修订版、通用 RTOS 硬件/板级与实时设计工具链版本（板级调试 + 示波器/逻辑分析仪 + 手册复核）与记录号已归档。
+- [ ] 核对的 TRIG_IN 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 IRQ_CFG_REG 与 EXTI_CFG_REG，确认 vector_table_relocate 调用成功且无 IRQ_NOT_CLEARED。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-07-042 的 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 与 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz。
-- [ ] 完成 嵌套中断 边界测试：3.3 V 拉偏、负载 71% 与异常注入、HARDFAULT 注入。
-- [ ] 保存 R06-HW-07-042 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 与 ISR 延迟 2.4 µs、抖动 ±2.0 µs、优先级 1/5、tick 100 Hz。
+- [ ] 完成嵌套中断边界测试：3.3 V 拉偏、负载 71% 与异常注入、HARDFAULT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-07-042 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-07-042）：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Espressif ESP-IDF Programming Guide v5.5；寄存器、引脚、RTOS 参数均为面向 编码器与霍尔中断抖动 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Espressif ESP-IDF Programming Guide v5.5；寄存器、引脚、RTOS 参数均为面向编码器与霍尔中断抖动的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 7：编码器与霍尔中断抖动原理与热设计对时钟与实时性机制
 
-R06-HW-07-042 强调 编码器与霍尔中断抖动 的 热设计对时钟与实时性 存在共享资源竞争：TRIG_IN、IRQ_CFG_REG 与任务栈都需在初始化阶段一次性规划。从手册视角，编码器与霍尔中断抖动 的 热设计对时钟与实时性 对应 IRQ_CFG_REG、EXTI_CFG_REG 与 EXTI_IRQHandler 三组资源，R06-HW-07-042 逐项核对位域与复位值。
+ 强调编码器与霍尔中断抖动的热设计对时钟与实时性存在共享资源竞争：TRIG_IN、IRQ_CFG_REG 与任务栈都需在初始化阶段一次性规划。从手册视角，编码器与霍尔中断抖动的热设计对时钟与实时性对应 IRQ_CFG_REG、EXTI_CFG_REG 与 EXTI_IRQHandler 三组资源，逐项核对位域与复位值。
 
-- 平台事实（R06-HW-07-042）：ISR 进入拉高 GPIO、退出拉低，示波器测得中断延迟 1.2 µs；ISR 内清标志并只发送 FromISR 通知。
-- 对象与接口（R06-HW-07-042）：编码器与霍尔中断抖动 须同时核对 TRIG_IN、IRQ_CFG_REG 与 EXTI_CFG_REG 的读回条件。
-- 公式展开（R06-HW-07-042）：中断响应=ISR 2.4 µs+切换 2.8 µs=5.2 µs；调度延迟上限 7.2 µs；tick 10000 µs；通用板级对象按所配芯片手册配置中断优先级/分组，不跨平台假定 NVIC PRIGROUP。
+- 平台事实：ISR 进入拉高 GPIO、退出拉低，示波器测得中断延迟 1.2 µs；ISR 内清标志并只发送 FromISR 通知。
+- 对象与接口：编码器与霍尔中断抖动须同时核对 TRIG_IN、IRQ_CFG_REG 与 EXTI_CFG_REG 的读回条件。
+- 公式展开：中断响应=ISR 2.4 µs+切换 2.8 µs=5.2 µs；调度延迟上限 7.2 µs；tick 10000 µs；通用板级对象按所配芯片手册配置中断优先级/分组，不跨平台假定 NVIC PRIGROUP。
 
-- R06-HW-07-042 的公式口径按 优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按优先级 1/5、ISR 2.4 µs、抖动 2.0 µs、tick 10 ms 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-07-042 的平台参数速查（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
+- 的平台参数速查（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-07-042） | 通用 RTOS 硬件/板级与实时设计 · 中断优先级与异常 |
+| 平台参数速查 | 通用 RTOS 硬件/板级与实时设计 · 中断优先级与异常 |
 | --- | --- |
 | 寄存器/配置 | NVIC_PRIO_REG、IRQ_CFG_REG、VECTOR_BASE_REG、EXTI_CFG_REG |
 | 接口调用 | irq_priority_set、vector_table_relocate、isr_enter_mark、irq_flag_clear |
 | 引脚/通道 | IRQ_TP、ISR_LED、TRIG_IN |
 | 中断/事件 | EXTI_IRQHandler、SysTick_Handler、DMA_IRQHandler |
 | 错误/边界 | IRQ_NOT_CLEARED、PRIORITY_GROUP_ERR、HARDFAULT |
-| 平台事实 | 中断优先级分组需在创建 RTOS 任务前完成，configMAX_SYSCALL_INTERRUPT_PRIORITY 与分组一致。；ISR 进入拉高 GPIO、退出拉低，示波器测得中断延迟 1.2 µs；ISR 内清标志并只发送 FromISR 通知。 |
+| 平台事实 | 中断优先级分组需在创建 RTOS 任务前完成，configMAX_SYSCALL_INTERRUPT_PRIORITY 与分组一致。；ISR 进入拉高 GPIO、退出拉低，示波器测得中断延迟 1.2 µs；ISR 内清标志并只发送 FromISR 通知。|
 | 关键数值 | 3.3 V、400 MHz、tick 100 Hz（10000 µs）、优先级 4/5、栈 192 words（768 B）、堆 32 KB、tick 周期 10 ms、周期 1 ms、WCET 80 µs、抖动 2.0 µs、ISR 2.4 µs、切换 2.8 µs、互斥 18.0 ms、临界区 3.5 µs、队列 16×8 B、负载 71 %、看门狗 1000 ms、休眠 3.0 µA、唤醒 120 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 16 KB、主频 400 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±30 ppm、容差 ±0.5% |
 
-- R06-HW-07-042 的核对基线（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
+- 的核对基线（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-07-042） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 400 MHz 主频，tick 100 Hz（10000 µs），晶振 ±30 ppm |
 | 任务与优先级 | 4 任务，优先级 4/5，栈 192 words，水位 32 words |
@@ -225,11 +219,15 @@ R06-HW-07-042 强调 编码器与霍尔中断抖动 的 热设计对时钟与实
 | 供电/低功耗 | 3.3 V ±5%，峰值 12 mA，休眠 3.0 µA，唤醒 120 µs，看门狗 1000 ms |
 | 存储/环境/验收 | Flash 1024 KB，RAM 16 KB，25±2°C，连续采样 1000 次误差 ≤0.5%，老化 24 h |
 
-## 交叉链接（R06-HW-07-042）
+## 交叉链接
 
-> 以下链接把 R06-HW-07-042 中的 编码器与霍尔中断抖动 与 热设计对时钟与实时性 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的编码器与霍尔中断抖动与热设计对时钟与实时性放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Zephyr 线程与 k_thread：就绪队列与调度器钩子（负载）](/docs/software/r06-sw03-kernel-scheduler/112-rtos-kernel-06-04-readyq-hooks)（软件编程 · SW-03）
-- [深化：课程实验规范与安全操作：中断延迟测量实验（嵌套中断）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-071)（课程路线 · CR-01）
+- [课程实验规范与安全操作：中断延迟测量实验（嵌套中断）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-071)（课程路线 · CR-01）
 - [ESP32-H2/P4 中断与多核：内核与中断控制器实例（优先级）](/docs/chips/r06-ch02-esp-freertos/014-isr-priority-05-01-core-nvic-instances)（芯片专栏 · CH-02）
-- 原页互链：[深化：2.4GHz PCB 天线：驱动配置与寄存器（对照）](/docs/hardware/hw-07-deepen/039-shenhua-obj01-asp11)（同栏目基础页，R06 独立深化对应原页）
+- 原页互链：[2.4GHz PCB 天线：驱动配置与寄存器（对照）](/docs/hardware/hw-07-deepen/039-shenhua-obj01-asp11)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[r06-deepen-hw-07-041](./r06-deepen-hw-07-041.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-hw-07-043](./r06-deepen-hw-07-043.md)

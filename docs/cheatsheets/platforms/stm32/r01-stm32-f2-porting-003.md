@@ -1,15 +1,13 @@
 ---
-title: "STM32F2 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/SPI 外设（STM32F217ZGT6 · R01-003）"
-description: "STM32F2 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/SPI 外设；适用 STM32F217ZGT6 与 STM32CubeF2 v1.9.0 / HAL v1.9.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F2 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/SPI 外设（STM32F217ZGT6）"
+description: "STM32F2 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/SPI 外设；适用 STM32F217ZGT6 与 STM32CubeF2 v1.9.0 / HAL v1.9.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F217ZGT6 / STM32CubeF2 v1.9.0 / HAL v1.9.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32F2 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/SPI 外设（STM32F217ZGT6 · R01-003）
+# STM32F2 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/SPI 外设（STM32F217ZGT6）
 
-> **适用型号/版本**：STM32F2（代表型号：STM32F217ZGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.0 / HAL v1.9.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F2（代表型号：STM32F217ZGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.0 / HAL v1.9.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 5. **存储与配置迁移**：源（STM32F4）STM32F4：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；目标（ESP32-S3）ESP32-S3：8 MB Flash / 8 MB Octal PSRAM（N16R8）；N8R2 为 8 MB Flash / 2 MB Quad PSRAM；迁移动作/验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 6. **启动配置与下载** — STM32F4 侧：STM32F4 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；ESP32-S3 侧：ESP32-S3 启动/调试：GPIO0、GPIO39–42（JTAG）；从 STM32F4 迁到 ESP32-S3 时执行并验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 7. **RTC/低功耗时钟**：源（STM32F4）STM32F4：Cortex-M4F 84–180 MHz（F407 168 MHz）；目标（ESP32-S3）ESP32-S3：Xtensa LX7 双核 240 MHz，向量指令 PIE；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
-8. **GPIO 与外设 API** — STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；ESP32-S3 侧：Arduino-ESP32：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；从 STM32F4 迁到 ESP32-S3 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Arduino-ESP32 实现；保留统一超时/错误码。
+8. **GPIO 与外设 API** — STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；ESP32-S3 侧：Arduino-ESP32：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；从 STM32F4 迁到 ESP32-S3 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Arduino-ESP32 实现；保留统一超时/错误码。
 9. **安全/量产配置与回归归档**：源（STM32F4）STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；目标（ESP32-S3）ESP32-S3：ESP-IDF v5.5.x / arduino-esp32 3.3.x；迁移动作/验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
 10. **UART/I2C/SPI 外设参数** — STM32F4 侧：STM32F4 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；ESP32-S3 侧：ESP32-S3 外设示例：GPIO / IO_MUX（GPIO_OUT_REG / GPIO_ENABLE_REG / IO_MUX_GPIOn_REG / GPIO_PINn_REG）；RTC_GPIO（RTC_GPIO_OUT_REG / RTC_GPIO_ENABLE_REG / RTC_GPIO_PAD_REG）；从 STM32F4 迁到 ESP32-S3 时执行并验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
 11. **时钟与主频**：源（STM32F4）STM32F4：Cortex-M4F 84–180 MHz（F407 168 MHz）；目标（ESP32-S3）ESP32-S3：Xtensa LX7 双核 240 MHz，向量指令 PIE；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
@@ -109,3 +107,7 @@ idf.py save-defconfig && idf.py menuconfig
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-f2-porting-001](./r01-stm32-f2-porting-001.md)
+
+---
+
+**上一篇**：[STM32F2 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32](./r01-stm32-f2-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 工具链命令速查表：OpenOCD 连接诊断（STM32F205RET6 · R0](./r01-stm32-f2-toolchain-001.md)

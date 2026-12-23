@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：长度前缀分帧 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：长度前缀分帧：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "frame"]
+title: "TDD 红绿重构工作流：长度前缀分帧的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：长度前缀分帧：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "frame"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：长度前缀分帧 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：长度前缀分帧的先写失败测试、最小实现与重构防回归
 
-复核 qnxi10：样本 55 条；功率 100 mW；超时 478 ms；步长 30 KB；总线 PWM。 核对 qnxi10：校验 0xBF82，功率 369 mW，掩码 0x352E，重试 2 次，时钟 120 MHz；主题 TDD 红绿重构工作流：长度前缀分帧。 配置 qnxi10：温度 62 °C、校验 0xAD5E、接口 GPIO、样本 21 组、步长 46 KB、时钟 48 MHz。
+复核 qnxi10：样本 55 条；功率 100 mW；超时 478 ms；步长 30 KB；总线 PWM。核对 qnxi10：校验 0xBF82，功率 369 mW，掩码 0x352E，重试 2 次，时钟 120 MHz；主题 TDD 红绿重构工作流：长度前缀分帧。配置 qnxi10：温度 62 °C、校验 0xAD5E、接口 GPIO、样本 21 组、步长 46 KB、时钟 48 MHz。
 
 ## 适用范围与核验口径（jusnht）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 qnxi10：温度 20 °C；功率 650 mW；样本 115 组；超时 329 ms；电流 840 mA；时钟 191 MHz。 配置 qnxi10：超时 417 ms，重试 5 次，校验 0x6E57，频率 313 kHz，接口 UART，功率 66 mW。 配置 qnxi10：电压 3.0 V，样本 49 组，频率 775 kHz，温度 65 °C，阈值 86 %。
+示例 qnxi10：温度 20 °C；功率 650 mW；样本 115 组；超时 329 ms；电流 840 mA；时钟 191 MHz。配置 qnxi10：超时 417 ms，重试 5 次，校验 0x6E57，频率 313 kHz，接口 UART，功率 66 mW。配置 qnxi10：电压 3.0 V，样本 49 组，频率 775 kHz，温度 65 °C，阈值 86 %。
 
 ## 核心要点（8 条）（jusnht）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k frame_parser` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-041） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-041） |
 
-复核 qnxi10：电压 3.2 V；阈值 91 %；频率 83 kHz；步长 22 KB。 对照 qnxi10：总线 GPIO；电压 3.0 V；频率 421 kHz；电流 474 mA。 示例 qnxi10：掩码 0x76B9，样本 48 条，阈值 70 %，功率 216 mW，校验 0x29FA，接口 GPIO。
+复核 qnxi10：电压 3.2 V；阈值 91 %；频率 83 kHz；步长 22 KB。对照 qnxi10：总线 GPIO；电压 3.0 V；频率 421 kHz；电流 474 mA。示例 qnxi10：掩码 0x76B9，样本 48 条，阈值 70 %，功率 216 mW，校验 0x29FA，接口 GPIO。
 
 ```python
 # Red 阶段：长度前缀分帧（D06-new-041）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k frame_parser && git diff --stat
 
 ## 可核验事实清单（10 条）（jusnht）
 
-- **事实 1：** 记录 D06-new-041：长度前缀分帧 使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0048 / 136 ms / 2.0 V / ADC / E0192 / 核验日期：2026-12-17）（D06-new-041）
+- **事实 1：** 记录 D06-new-041：长度前缀分帧使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0048 / 136 ms / 2.0 V / ADC / E0192 / 核验日期：2026-12-17）（D06-new-041）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「长度前缀分帧」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06E4 / 149 ms / 2.1 V / SPI / E0195 / 核验日期：2026-12-17）（D06-new-041）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x0BA1 / 162 ms / 2.2 V / SPI / E0198 / 核验日期：2026-12-17）（D06-new-041）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0565 / 175 ms / 2.3 V / ADC / E0201 / 核验日期：2026-12-17）（D06-new-041）
@@ -141,31 +140,35 @@ pytest -q -k frame_parser && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C083 / 112 MHz / 141 ms / 3.1 V / 78% / 195 KB / R06-D06 / E01098 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C083 / 112 MHz / 141 ms / 3.1 V / 78% / 195 KB / E01098 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jusnht）
 
-基线 qnxi10：超时 295 ms，电流 198 mA，样本 29 组，步长 4 B，重试 7 轮，频率 79 kHz。 口径 qnxi10：掩码 0x76B9；接口 CAN；校验 0x6E57；频率 357 kHz。 示例 qnxi10：接口 DMA，电压 1.9 V，功率 669 mW，掩码 0xF99D，步长 3 B，温度 88 °C；命令 cargo test -- --nocapture。
+基线 qnxi10：超时 295 ms，电流 198 mA，样本 29 组，步长 4 B，重试 7 轮，频率 79 kHz。口径 qnxi10：掩码 0x76B9；接口 CAN；校验 0x6E57；频率 357 kHz。示例 qnxi10：接口 DMA，电压 1.9 V，功率 669 mW，掩码 0xF99D，步长 3 B，温度 88 °C；命令 cargo test -- --nocapture。
 
-口径 qnxi10：掩码 0x76B9、接口 CAN、超时 238 ms、重试 6 轮、阈值 84 %、电流 677 mA。 对照 qnxi10：温度 32 °C、功率 432 mW、偏移 0xEC82、掩码 0xF99D。 配置 qnxi10：功率 728 mW，掩码 0x0D3E，频率 50 kHz，接口 UART，超时 332 ms，温度 60 °C。
+口径 qnxi10：掩码 0x76B9、接口 CAN、超时 238 ms、重试 6 轮、阈值 84 %、电流 677 mA。对照 qnxi10：温度 32 °C、功率 432 mW、偏移 0xEC82、掩码 0xF99D。配置 qnxi10：功率 728 mW，掩码 0x0D3E，频率 50 kHz，接口 UART，超时 332 ms，温度 60 °C。
 
-跟踪 qnxi10：电压 2.6 V、温度 58 °C、总线 SPI、掩码 0xF99D。 基线 qnxi10：功率 872 mW，超时 105 ms，阈值 58 %，电压 3.5 V。 样例 qnxi10：接口 ADC、温度 26 °C、样本 43 组、掩码 0xF99D。 跟踪 qnxi10：阈值 78 %、电流 842 mA、频率 609 kHz、校验 0xC268、时钟 215 MHz。 复核 qnxi10：超时 99 ms；校验 0xAD5E；重试 6 轮；温度 54 °C。
+跟踪 qnxi10：电压 2.6 V、温度 58 °C、总线 SPI、掩码 0xF99D。基线 qnxi10：功率 872 mW，超时 105 ms，阈值 58 %，电压 3.5 V。样例 qnxi10：接口 ADC、温度 26 °C、样本 43 组、掩码 0xF99D。跟踪 qnxi10：阈值 78 %、电流 842 mA、频率 609 kHz、校验 0xC268、时钟 215 MHz。复核 qnxi10：超时 99 ms；校验 0xAD5E；重试 6 轮；温度 54 °C。
 
 ## 关联阅读（jusnht）
 
-- R06 配套深化页：[r06-deepen-041-d06-tdd-frame-parser.md](r06-deepen-041-d06-tdd-frame-parser.md)
-- 同模块 R06 关联页（D06-new-060）：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
+- 配套深化页：[r06-deepen-041-d06-tdd-frame-parser.md](r06-deepen-041-d06-tdd-frame-parser.md)
+- 同模块关联页（D06-new-060）：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ddl90：样本 72 条，阈值 60%，超时 392 ms，校验 0x0F41，CAN 总线 213 MHz，主题 TDD 红绿重构工作流：长度前缀分帧，核验日期 2026-12-17。 记录 ddl90：样本 53 条，阈值 61%，超时 71 ms，校验 0x0A3A，I2C 总线 238 MHz，主题 TDD 红绿重构工作流：长度前缀分帧，核验日期 2026-12-17。
+记录 ddl90：样本 72 条，阈值 60%，超时 392 ms，校验 0x0F41，CAN 总线 213 MHz，主题 TDD 红绿重构工作流：长度前缀分帧，核验日期 2026-12-17。记录 ddl90：样本 53 条，阈值 61%，超时 71 ms，校验 0x0A3A，I2C 总线 238 MHz，主题 TDD 红绿重构工作流：长度前缀分帧，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jusnht）
 
-样例 qnxi10：偏移 0x1219，样本 44 份，掩码 0x352E，时钟 20 MHz，电压 2.6 V，总线 DMA。 基线 qnxi10：阈值 67 %，功率 171 mW，接口 ADC，电流 95 mA，时钟 106 MHz。 归档 qnxi10：样本 82 条；掩码 0x0D3E；偏移 0xEC82；功率 693 mW。 对照 qnxi10：接口 SPI；温度 25 °C；样本 33 组；步长 15 B；频率 87 kHz。 提醒 qnxi10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：长度前缀分帧」记录不符以官方最新页面为准。 核对 qnxi10：记录 D06-new-041 的主题为「TDD 红绿重构工作流：长度前缀分帧」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
+样例 qnxi10：偏移 0x1219，样本 44 份，掩码 0x352E，时钟 20 MHz，电压 2.6 V，总线 DMA。基线 qnxi10：阈值 67 %，功率 171 mW，接口 ADC，电流 95 mA，时钟 106 MHz。归档 qnxi10：样本 82 条；掩码 0x0D3E；偏移 0xEC82；功率 693 mW。对照 qnxi10：接口 SPI；温度 25 °C；样本 33 组；步长 15 B；频率 87 kHz。提醒 qnxi10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：长度前缀分帧」记录不符以官方最新页面为准。核对 qnxi10：记录 D06-new-041 的主题为「TDD 红绿重构工作流：长度前缀分帧」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试：环形缓冲区容量的闭区间端点、字节宽度与资源上限](./r06-040-d06-boundary-ring-capacity.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：连接状态机的先写失败测试、最小实现与重构防回归](./r06-042-d06-tdd-state-machine.md)

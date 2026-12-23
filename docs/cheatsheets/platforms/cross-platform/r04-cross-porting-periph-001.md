@@ -1,6 +1,6 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：舵机供电与 PWM（寄存器与配置）（ESP32-S3 ↔ MSP430F5529 · R04-001）"
-description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：舵机供电与 PWM（寄存器与配置）；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：舵机供电与 PWM（寄存器与配置）（ESP32-S3 ↔ MSP430F5529）"
+description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：舵机供电与 PWM（寄存器与配置）；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,12 +8,10 @@ tags:
   - "series/cross-porting"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-porting"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ MSP430F5529 / ESP32-S3 ↔ MSP430F5529 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -24,9 +22,9 @@ sources:
   - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：舵机供电与 PWM（寄存器与配置）（ESP32-S3 ↔ MSP430F5529 · R04-001）
+# 跨平台移植指南+验证清单｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：舵机供电与 PWM（寄存器与配置）（ESP32-S3 ↔ MSP430F5529）
 
-> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-001 ｜ **本页**：R04-001-cross-porting-peripheral-motor
+> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,19 +32,19 @@ sources:
 - 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / 16-bit RISC MSP430（5xx 系列，含 USB 2.0 全速控制器）
 - 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / 128 KB Flash，8 KB RAM（F5529）；F5528 为 128 KB/8 KB（USB 引脚数不同）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x
 - 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / MSP430F5529 Datasheet SLAS590 / MSP-EXP430F5529LP User's Guide SLAU533 / MSP430x5xx/6xx Family User's Guide SLAU208
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电机/执行器：ESP32-S3 ↔ MSP430F5529：MCPWM0/MCPWM1（互补、死区、刹车、捕获）或 LEDC + 外置 H 桥/步进驱动器（DRV8825/TMC2209）；MSP430F5529：MSP430F5529 电机/执行器驱动：Timer_A/B PWM + 外置 H 桥（DRV8833/TB6612）或舵机/L298N
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电机/执行器：ESP32-S3 ↔ MSP430F5529：MCPWM0/MCPWM1（互补、死区、刹车、捕获）或 LEDC + 外置 H 桥/步进驱动器（DRV8825/TMC2209）；MSP430F5529：MSP430F5529 电机/执行器驱动：Timer_A/B PWM + 外置 H 桥（DRV8833/TB6612）或舵机/L298N
 - 表型/平台组：外设/寄存器（cross-platform / cross-porting）
 - 核验日期：2026-12-16
-- 本表编号：R04-001-cross-porting-peripheral-motor
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜舵机供电与 PWM（寄存器与设定）**：ESP32-S3 ↔ MSP430F5529（适用 ESP32-S3 ↔ MSP430F5529）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「舵机供电与 PWM（寄存器与设定）」（电机/执行器）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-001-cross-porting-peripheral-motor。
-2. **电机/执行器 控制器与寄存器总览**：MSP430F5529：MSP430F5529 电机/执行器驱动：Timer_A/B PWM + 外置 H 桥（DRV8833/TB6612）或舵机/L298N；本表聚焦「舵机供电与 PWM（寄存器与设置）」，寄存器/位域名称以 ESP32-S3 Technical Reference Manual v1.7 与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
+1. **主题定位与适用范围｜舵机供电与 PWM（寄存器与设定）**：ESP32-S3 ↔ MSP430F5529（适用 ESP32-S3 ↔ MSP430F5529）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「舵机供电与 PWM（寄存器与设定）」（电机/执行器）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
+2. **电机/执行器控制器与寄存器总览**：MSP430F5529：MSP430F5529 电机/执行器驱动：Timer_A/B PWM + 外置 H 桥（DRV8833/TB6612）或舵机/L298N；本表聚焦「舵机供电与 PWM（寄存器与设置）」，寄存器/位域名称以 ESP32-S3 Technical Reference Manual v1.7 与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
 3. **舵机供电与 PWM（寄存器与设置）｜控制与命令寄存器**：ESP32-S3：MCPWM0_OPERATOR0_CFG0_REG、ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG；设置前查验 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 的启停位、模式位与时钟使能；相电流采样用 ADC1 并与 PWM 触发同步。
 4. **舵机供电与 PWM（寄存器与设置）｜状态与错误标志**：ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG、MSP430F5529：TA0CTL；MSP430F5529：MCU 复位（电机启动电流拉低 3.3V）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，以免中断风暴或丢事件。
 5. **舵机供电与 PWM（寄存器与设定）｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气/模拟模式；避开 Flash/PSRAM 引脚与 strapping；ESP32-S3：GPIO10–GPIO14（SPI2 常用） 与 ESP32-S3：GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） 的复用编号要在初始化前锁定。
-6. **舵机供电与 PWM（寄存器与设置）｜中断/DMA/触发器设置**：MSP430F5529：TA0CCTL0、MSP430F5529：TA0CCR0 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ESP32-S3：mcpwm_new_operator() 与 ESP32-S3：mcpwm_new_comparator() 配合运用时注意缓冲生命周期与错误回调。
+6. **舵机供电与 PWM（寄存器与设置）｜中断/DMA/触发器设置**：MSP430F5529：TA0CCTL0、MSP430F5529：TA0CCR0 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ESP32-S3：mcpwm_new_operator 与 ESP32-S3：mcpwm_new_comparator 配合运用时注意缓冲生命周期与错误回调。
 7. **舵机供电与 PWM（寄存器与设置）｜五类主题寄存器交叉比对**：同页还需比对 ADC/模拟采样：ESP32-S3：SENS_SAR_READ_CTRL_REG2；PWM/定时输出：ESP32-S3：LEDC_HSCH0_DUTY_REG；电源/低功耗：ESP32-S3：RTC_CNTL_WAKEUP_STATE_REG；电池/充电管理：MSP430F5529：ADC12CTL0；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **舵机供电与 PWM（寄存器与设定）｜推荐设定顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 与 MSP430F5529：TA0CCTL0 查明写入生效。
 9. **舵机供电与 PWM（寄存器与设定）｜寄存器读回与排错**：用调试器或 msp430-size firmware.elf 读回关键寄存器；ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） 是「舵机供电与 PWM（寄存器与设定）」高发异常；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
@@ -69,11 +67,11 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R04-001
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: 舵机供电与 PWM（寄存器与配置） | 适用: ESP32-S3 ↔ MSP430F5529
 #include "driver/ledc.h"
 #include "driver/gpio.h"
-#define R04_DIR_GPIO 7
+#define DIR_GPIO 7
 void r04_motor_drive(int duty) {
     ledc_timer_config_t tcfg = { .speed_mode = LEDC_LOW_SPEED_MODE,
         .timer_num = LEDC_TIMER_0, .duty_resolution = LEDC_TIMER_13_BIT,
@@ -82,8 +80,8 @@ void r04_motor_drive(int duty) {
     ledc_channel_config_t ccfg = { .gpio_num = 4, .speed_mode = LEDC_LOW_SPEED_MODE,
         .channel = LEDC_CHANNEL_0, .timer_sel = LEDC_TIMER_0, .duty = duty };
     ledc_channel_config(&ccfg);
-    gpio_config_t io = { .pin_bit_mask = 1ULL << R04_DIR_GPIO, .mode = GPIO_MODE_OUTPUT };
-    gpio_config(&io); gpio_set_level(R04_DIR_GPIO, 1);
+    gpio_config_t io = { .pin_bit_mask = 1ULL << DIR_GPIO, .mode = GPIO_MODE_OUTPUT };
+    gpio_config(&io); gpio_set_level(DIR_GPIO, 1);
     // 经外置 H 桥驱动电机；MCPWM0_TIMER0_CFG0_REG 为底层寄存器示例
 }
 ```
@@ -91,7 +89,7 @@ void r04_motor_drive(int duty) {
 ### MSP430F5529 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · R04-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · 
  * 主题: 舵机供电与 PWM（寄存器与配置） | 适用: ESP32-S3 ↔ MSP430F5529 | Timer_A PWM + 外置 H 桥 */
 #include <msp430.h>
 void r04_motor_drive(void) {
@@ -106,80 +104,80 @@ void r04_motor_drive(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「舵机供电与 PWM（寄存器与设置）」时，把 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 作为入口、MSP430F5529：TA0CCTL0 作为交叉排查项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-001-cross-porting-peripheral-motor）。
+处理 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「舵机供电与 PWM（寄存器与设置）」时，把 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 作为入口、MSP430F5529：TA0CCTL0 作为交叉排查项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- MSP430F5529：MCU 复位（电机启动电流拉低 3.3V）（本篇 R04-001-cross-porting-peripheral-motor 观察项）。
-- ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0）（本篇 R04-001-cross-porting-peripheral-motor 观察项）。
-- ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱）（本页 R04-001-cross-porting-peripheral-motor 观察项）。
-- 电气边界：ESP32-S3：3.3 V；GPIO 非 5 V 耐压；MSP430F5529：1.8–3.6 V（LaunchPad 3.3 V），焦点 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。（本篇 R04-001-cross-porting-peripheral-motor）
-- 版本边界：R04-001-cross-porting-peripheral-motor 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- MSP430F5529：MCU 复位（电机启动电流拉低 3.3V）（本篇观察项）。
+- ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0）（本篇观察项）。
+- ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱）（本页观察项）。
+- 电气边界：ESP32-S3：3.3 V；GPIO 非 5 V 耐压；MSP430F5529：1.8–3.6 V（LaunchPad 3.3 V），焦点 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；本篇 R04-001-cross-porting-peripheral-motor 迁移前先比对「舵机供电与 PWM（寄存器与设置）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 与 MSP430F5529：TA0CCTL0），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；本篇迁移前先比对「舵机供电与 PWM（寄存器与设置）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 与 MSP430F5529：TA0CCTL0），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-001）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32-S3 ↔ MSP430F5529）：围绕「舵机供电与 PWM（寄存器与设定）」在 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG 上搭建最小复验，记录 `idf.py --version` 的输出，并比对 `ESP32-S3：MCPWM0_TIMER0_CFG0_REG` 的读回值。
-- 任务 B：以 MSP430F5529：TA0CCTL0 作交叉复核，对照 `ESP32-S3：MCPWM0_OPERATOR0_CFG0_REG` 与 `MSP430F5529：编码器 A/B 输入（P1/P2 中断引脚）` 复核波形、电平与状态标志，记录 R04-001 实测数据。
+- 任务 B：以 MSP430F5529：TA0CCTL0 作交叉复核，对照 `ESP32-S3：MCPWM0_OPERATOR0_CFG0_REG` 与 `MSP430F5529：编码器 A/B 输入（P1/P2 中断引脚）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MSP430F5529：MCU 复位（电机启动电流拉低 3.3V）」边界场景，按本页定位步骤排查并用 `msp430-objcopy -O ihex firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-001｜本篇 R04-001-cross-porting-peripheral-motor｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-001 复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
+#  复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
 # 主题: 舵机供电与 PWM（寄存器与配置） | 域: 电机/执行器 | 焦点: ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG
 idf.py menuconfig  # Component config -> MCPWM / PCNT
 idf.py -p /dev/ttyACM0 flash monitor
 idf.py --version
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
-echo 'verify R04-001 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-S3：GPIO40/GPIO41（编码器 A/B，注意 JTAG 复用）；MSP430F5529：Timer_A/B PWM 输出引脚（如 P1.2/P1.6/P2.1 等，按型号） | ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG / MSP430F5529：TA0CCTL0 复用与电平/量程核对 | R04-001-P675 |
-| 寄存器与标志 | MSP430F5529：TA0CCR0 / ESP32-S3：MCPWM0_TIMER0_CFG0_REG | 示例配置值 0x47；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R04-001-R634 |
-| 时序/功率参数（示例） | PWM 示例 950 Hz；占空比 32%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-001-T369 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2713 mV；ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） | 断电检查接线与极性后重试并记录波形 | R04-001-E803 |
-| 复核命令与证据 | `idf.py --version` | ESP32-S3 ↔ MSP430F5529；保留日志/波形/寄存器读回 | R04-001-C311 |
+| 本页引脚组合 | ESP32-S3：GPIO40/GPIO41（编码器 A/B，注意 JTAG 复用）；MSP430F5529：Timer_A/B PWM 输出引脚（如 P1.2/P1.6/P2.1 等，按型号） | ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG / MSP430F5529：TA0CCTL0 复用与电平/量程核对 | |
+| 寄存器与标志 | MSP430F5529：TA0CCR0 / ESP32-S3：MCPWM0_TIMER0_CFG0_REG | 示例配置值 0x47；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序/功率参数（示例） | PWM 示例 950 Hz；占空比 32%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2713 mV；ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `idf.py --version` | ESP32-S3 ↔ MSP430F5529；保留日志/波形/寄存器读回 | |
 
 - 本表查验顺序：ESP32-S3：GPIO40/GPIO41（编码器 A/B，注意 JTAG 复用） → MSP430F5529：TA0CCR0 → ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） → `idf.py --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-001-cross-porting-motor-7640；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-001-cross-porting-peripheral-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（MCPWM/LEDC PWM） | ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG | MSP430F5529：Timer_A 初始化（TA0CTL/TASSEL） | ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） | R04-001-cross-porting-peripheral-motor-S1-0959 |
-| 快照 2（电机/执行器） | ESP32-S3：GPIO15/GPIO16/GPIO17（舵机/步进脉冲） | ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG | MSP430F5529：设置 TA0CCR0 周期与 TA0CCRx 占空比 | ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱） | R04-001-cross-porting-peripheral-motor-S2-8847 |
-| 快照 3（电机/执行器） | ESP32-S3：GPIO40/GPIO41（编码器 A/B，注意 JTAG 复用） | MSP430F5529：TA0CTL | MSP430F5529：配置 P1SEL/P2SEL 输出 | ESP32-S3：Brownout/复位（电机启动电流拉低 5V/3.3V） | R04-001-cross-porting-peripheral-motor-S3-1026 |
-| 快照 4（电机/执行器） | ESP32-S3：GPIO1/GPIO2（ADC1 相电流/母线电流采样） | MSP430F5529：TA0CCTL0 | MSP430F5529：P1/P2 中断配置（编码器/限位） | MSP430F5529：电机不转（H 桥使能/方向错或 PWM 占空比为 0） | R04-001-cross-porting-peripheral-motor-S4-0317 |
-| 快照 5（电机/执行器） | MSP430F5529：Timer_A/B PWM 输出引脚（如 P1.2/P1.6/P2.1 等，按型号） | MSP430F5529：TA0CCR0 | ESP32-S3：mcpwm_new_timer() | MSP430F5529：H 桥发烫（无死区/续流或电流超限） | R04-001-cross-porting-peripheral-motor-S5-7061 |
-| 快照 6（电机/执行器） | MSP430F5529：方向/使能 GPIO（H 桥 IN1/IN2/EN） | MSP430F5529：TA0CCTL1 | ESP32-S3：mcpwm_new_operator() | MSP430F5529：MCU 复位（电机启动电流拉低 3.3V） | R04-001-cross-porting-peripheral-motor-S6-9642 |
-| 快照 7（电机/执行器） | MSP430F5529：编码器 A/B 输入（P1/P2 中断引脚） | ESP32-S3：MCPWM0_TIMER0_CFG0_REG | ESP32-S3：mcpwm_new_comparator() | ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） | R04-001-cross-porting-peripheral-motor-S7-4689 |
-| 快照 8（电机/执行器） | MSP430F5529：限位/急停输入（上拉 + 去抖） | ESP32-S3：MCPWM0_OPERATOR0_CFG0_REG | ESP32-S3：mcpwm_new_generator() | ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱） | R04-001-cross-porting-peripheral-motor-S8-0614 |
-| 快照 9（电机/执行器） | ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（MCPWM/LEDC PWM） | ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG | MSP430F5529：Timer_A 初始化（TA0CTL/TASSEL） | ESP32-S3：Brownout/复位（电机启动电流拉低 5V/3.3V） | R04-001-cross-porting-peripheral-motor-S9-2314 |
-| 快照 10（电机/执行器） | ESP32-S3：GPIO15/GPIO16/GPIO17（舵机/步进脉冲） | ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG | MSP430F5529：设置 TA0CCR0 周期与 TA0CCRx 占空比 | MSP430F5529：电机不转（H 桥使能/方向错或 PWM 占空比为 0） | R04-001-cross-porting-peripheral-motor-S10-9556 |
+| 快照 1（电机/执行器） | ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（MCPWM/LEDC PWM） | ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG | MSP430F5529：Timer_A 初始化（TA0CTL/TASSEL） | ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） | |
+| 快照 2（电机/执行器） | ESP32-S3：GPIO15/GPIO16/GPIO17（舵机/步进脉冲） | ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG | MSP430F5529：设置 TA0CCR0 周期与 TA0CCRx 占空比 | ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱） | |
+| 快照 3（电机/执行器） | ESP32-S3：GPIO40/GPIO41（编码器 A/B，注意 JTAG 复用） | MSP430F5529：TA0CTL | MSP430F5529：配置 P1SEL/P2SEL 输出 | ESP32-S3：Brownout/复位（电机启动电流拉低 5V/3.3V） | |
+| 快照 4（电机/执行器） | ESP32-S3：GPIO1/GPIO2（ADC1 相电流/母线电流采样） | MSP430F5529：TA0CCTL0 | MSP430F5529：P1/P2 中断配置（编码器/限位） | MSP430F5529：电机不转（H 桥使能/方向错或 PWM 占空比为 0） | |
+| 快照 5（电机/执行器） | MSP430F5529：Timer_A/B PWM 输出引脚（如 P1.2/P1.6/P2.1 等，按型号） | MSP430F5529：TA0CCR0 | ESP32-S3：mcpwm_new_timer | MSP430F5529：H 桥发烫（无死区/续流或电流超限） | |
+| 快照 6（电机/执行器） | MSP430F5529：方向/使能 GPIO（H 桥 IN1/IN2/EN） | MSP430F5529：TA0CCTL1 | ESP32-S3：mcpwm_new_operator | MSP430F5529：MCU 复位（电机启动电流拉低 3.3V） | |
+| 快照 7（电机/执行器） | MSP430F5529：编码器 A/B 输入（P1/P2 中断引脚） | ESP32-S3：MCPWM0_TIMER0_CFG0_REG | ESP32-S3：mcpwm_new_comparator | ESP32-S3：电机不转（H 桥使能/方向错或占空比为 0） | |
+| 快照 8（电机/执行器） | MSP430F5529：限位/急停输入（上拉 + 去抖） | ESP32-S3：MCPWM0_OPERATOR0_CFG0_REG | ESP32-S3：mcpwm_new_generator | ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱） | |
+| 快照 9（电机/执行器） | ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（MCPWM/LEDC PWM） | ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG | MSP430F5529：Timer_A 初始化（TA0CTL/TASSEL） | ESP32-S3：Brownout/复位（电机启动电流拉低 5V/3.3V） | |
+| 快照 10（电机/执行器） | ESP32-S3：GPIO15/GPIO16/GPIO17（舵机/步进脉冲） | ESP32-S3：MCPWM0_DEAD_TIME_CFG0_REG | MSP430F5529：设置 TA0CCR0 周期与 TA0CCRx 占空比 | MSP430F5529：电机不转（H 桥使能/方向错或 PWM 占空比为 0） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 16800Hz DUTY 18% I 1096mA 0xD9` | 电机 PWM/占空比/电流记录模板 | R04-001-V149 |
-| V2 | `PWM 8463Hz DUTY 51% I 1211mA 0xFD` | 电机 PWM/占空比/电流记录模板 | R04-001-V318 |
-| V3 | `PWM 12696Hz DUTY 26% I 1293mA 0xCD` | 电机 PWM/占空比/电流记录模板 | R04-001-V762 |
-| V4 | `PWM 14711Hz DUTY 38% I 2493mA 0x87` | 电机 PWM/占空比/电流记录模板 | R04-001-V582 |
-| V5 | `PWM 2693Hz DUTY 88% I 1236mA 0x2B` | 电机 PWM/占空比/电流记录模板 | R04-001-V951 |
-| V6 | `PWM 11893Hz DUTY 81% I 1369mA 0x3C` | 电机 PWM/占空比/电流记录模板 | R04-001-V142 |
-| V7 | `PWM 17436Hz DUTY 14% I 1673mA 0xDD` | 电机 PWM/占空比/电流记录模板 | R04-001-V120 |
-| V8 | `PWM 14369Hz DUTY 28% I 291mA 0x75` | 电机 PWM/占空比/电流记录模板 | R04-001-V584 |
-| V9 | `PWM 10273Hz DUTY 36% I 2493mA 0x0C` | 电机 PWM/占空比/电流记录模板 | R04-001-V189 |
-| V10 | `PWM 4791Hz DUTY 28% I 2264mA 0x3D` | 电机 PWM/占空比/电流记录模板 | R04-001-V929 |
+| V1 | `PWM 16800Hz DUTY 18% I 1096mA 0xD9` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 8463Hz DUTY 51% I 1211mA 0xFD` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 12696Hz DUTY 26% I 1293mA 0xCD` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 14711Hz DUTY 38% I 2493mA 0x87` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 2693Hz DUTY 88% I 1236mA 0x2B` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 11893Hz DUTY 81% I 1369mA 0x3C` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 17436Hz DUTY 14% I 1673mA 0xDD` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 14369Hz DUTY 28% I 291mA 0x75` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 10273Hz DUTY 36% I 2493mA 0x0C` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 4791Hz DUTY 28% I 2264mA 0x3D` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -188,7 +186,7 @@ echo 'verify R04-001 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
 - TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208
 
-- 口径说明（R04-001-cross-porting-peripheral-motor）：适用 ESP32-S3 ↔ MSP430F5529，主题「舵机供电与 PWM（寄存器与设置）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S3 ↔ MSP430F5529，主题「舵机供电与 PWM（寄存器与设置）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -197,5 +195,9 @@ echo 'verify R04-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-002（同系列同表型）](./r04-cross-porting-periph-002.md)
-- [上一轮同类速查表 R03](./r03-cross-porting-periph-001.md)
+- [相关速查表：（同系列同表型）](./r04-cross-porting-periph-002.md)
+- [上一轮同类速查表](./r03-cross-porting-periph-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ nRF5340 错误码速查表：PWM 定时器与输出](./r04-cross-porting-error-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ 树莓派 3/4/5/Zero 外设/寄存器速查表](./r04-cross-porting-periph-002.md)

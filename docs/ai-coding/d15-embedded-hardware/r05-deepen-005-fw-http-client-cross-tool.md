@@ -1,12 +1,10 @@
 ---
 title: "深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照"
-description: "跨工具同任务对照：围绕「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」补充 CoAP 与 Thread/Matter 入网 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r05", "嵌入式与硬件开发场景", "深化", "r05-独立深化", "coap-thread", "topic/coap", "topic/thread"]
+description: "跨工具同任务对照：围绕「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」补充 CoAP 与 Thread/Matter 入网场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d15-embedded-hardware/r05-005-fw-http-client.md"
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
 sources:
@@ -18,16 +16,16 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照
+# CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照
 
-「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-deepen-005）。 本页按 跨工具同任务对照 组织：验收命令为 `curl -v --max-time 10 https://httpbin.org/status/500`，通过标准为「状态码/超时/重试处理完整」，核验日期 2026-12-16；算例口径 种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）。
+「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-deepen-005）。本页按跨工具同任务对照组织：验收命令为 `curl -v --max-time 10 https://httpbin.org/status/500`，通过标准为「状态码/超时/重试处理完整」，核验日期 2026-12-16；算例口径种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）。
 
 ## 场景事实卡：深化：CoAP/Thread项目固件…（D15-deepen-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | CoAP 与 Thread/Matter 入网 · 记录 D15-deepen-005 |
-| 主题焦点 | 跨工具同任务对照：围绕「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」补充 CoAP 与 Thread/Matter 入网 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D15-deepen-005 |
+| 主题焦点 | 跨工具同任务对照：围绕「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」补充 CoAP 与 Thread/Matter 入网场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D15-deepen-005 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D15-deepen-005 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D15-deepen-005 |
 | 主验证命令 | `curl -v --max-time 10 https://httpbin.org/status/500` · 记录 D15-deepen-005 |
@@ -59,39 +57,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D15-deepen-005）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D15-deepen-005）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D15-deepen-005）
-- **事实 9：** 实现 esp_http_client/curl 风格请求：TLS、超时、重试、分块与错误处理：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D15-deepen-005）
+- **事实 9：** 实现 esp_http_client/curl 风格请求：TLS、超时、重试、分块与错误处理：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D15-deepen-005）
 - **事实 10：** 种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（D15-deepen-005）
 
 ## 工程场景与边界条件：深化：CoAP/Thread项目固件…（D15-deepen-005）
 
-「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」是 D15-deepen-005 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 跨工具同任务对照，所有数值均标注来源/测试条件，种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（补充：见「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」）。（记录 S5660-6239/1） 操作时先读 RFC 7252 CoAP 的版本与章节，再对照本地 `curl -v --max-time 10 https://httpbin.org/status/500` 输出；若结果不符，回到 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 检查配置差异。（记录 S5660-6239/2）
+「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」是 D15-deepen-005 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法跨工具同任务对照，所有数值均标注来源/测试条件，种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（补充：见「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」）。（记录 S5660-6239/1） 操作时先读 RFC 7252 CoAP 的版本与章节，再对照本地 `curl -v --max-time 10 https://httpbin.org/status/500` 输出；若结果不符，回到 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 检查配置差异。（记录 S5660-6239/2）
 
-具体到 D15-deepen-005：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b。 对 D15-deepen-005 的验收而言，TLS 未校验证书/未同步时间；核对通过后登记 S5660-6239。 对 D15-deepen-005 的验收而言，状态码/超时/重试处理完整；核对通过后登记 S5660-6239。
+具体到 D15-deepen-005：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b。对 D15-deepen-005 的验收而言，TLS 未校验证书/未同步时间；核对通过后登记 S5660-6239。对 D15-deepen-005 的验收而言，状态码/超时/重试处理完整；核对通过后登记 S5660-6239。
 
-面向 CoAP 与 Thread/Matter 入网 的交叉验证：配置客户端与 TLS（esp_crt_bundle_attach），与 S5660-6239 对应的日志/抓包时间窗一并归档（D15-deepen-005）。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：测试 200/404/500、慢响应与证书错误，与 S5660-6239 对应的日志/抓包时间窗一并归档（D15-deepen-005）。 记录 D15-deepen-005/S5660-6239 的示例参数：28 B 帧、0x855C 校验、-90 dBm、1 s 退避、380/500 token（USD 0.000714）。
+面向 CoAP 与 Thread/Matter 入网的交叉验证：配置客户端与 TLS（esp_crt_bundle_attach），与 S5660-6239 对应的日志/抓包时间窗一并归档（D15-deepen-005）。面向 CoAP 与 Thread/Matter 入网的交叉验证：测试 200/404/500、慢响应与证书错误，与 S5660-6239 对应的日志/抓包时间窗一并归档（D15-deepen-005）。记录 D15-deepen-005/S5660-6239 的示例参数：28 B 帧、0x855C 校验、-90 dBm、1 s 退避、380/500 token（USD 0.000714）。
 
 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」）。（记录 S5660-6239/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S5660-6239/4）
 
-工作底稿里应保留这一条：处理分块/大响应（流式写入或限长），设置最大响应体防止内存耗尽。（D15-deepen-005）（D15-deepen-005 / S5660-6239）。 针对 跨工具同任务对照 的落地：HTTP 状态码、Content-Length 与错误日志记录，禁止把 token 打日志。（D15-deepen-005）；把 D15-deepen-005 的判定结果写入 S5660-6239。 把以下内容写入 D15-deepen-005 的复现记录：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D15-deepen-005）（S5660-6239）。 本页 S5660-6239 复算样例：0x855C（CRC16）、28 B 载荷、-90 dBm、1 s、380/500 token、USD 0.000714，记录于 D15-deepen-005。
+工作底稿里应保留这一条：处理分块/大响应（流式写入或限长），设置最大响应体防止内存耗尽。（D15-deepen-005）（D15-deepen-005 / S5660-6239）。针对跨工具同任务对照的落地：HTTP 状态码、Content-Length 与错误日志记录，禁止把 token 打日志。（D15-deepen-005）；把 D15-deepen-005 的判定结果写入 S5660-6239。把以下内容写入 D15-deepen-005 的复现记录：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D15-deepen-005）（S5660-6239）。本页 S5660-6239 复算样例：0x855C（CRC16）、28 B 载荷、-90 dBm、1 s、380/500 token、USD 0.000714，记录于 D15-deepen-005。
 
-「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」是 D15-deepen-005 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 跨工具同任务对照，所有数值均标注来源/测试条件，种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（补充：见「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」）。（记录 S5660-6239/5） 对 D15-deepen-005 的预算口径（S5660-6239）：输入 380 token、输出 500 token、折算 USD 0.000714；伴随 0x855C/28 B/-90 dBm/1 s 的复算参数。 最终交付包含：证据包、命令记录、种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714） 的预算说明、风险清单与验收签字。（记录 S5660-6239/6）
+「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」是 D15-deepen-005 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法跨工具同任务对照，所有数值均标注来源/测试条件，种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（补充：见「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」）。（记录 S5660-6239/5） 对 D15-deepen-005 的预算口径（S5660-6239）：输入 380 token、输出 500 token、折算 USD 0.000714；伴随 0x855C/28 B/-90 dBm/1 s 的复算参数。最终交付包含：证据包、命令记录、种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714） 的预算说明、风险清单与验收签字。（记录 S5660-6239/6）
 
-具体到 D15-deepen-005：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D15-deepen-005）。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（D15-deepen-005），与 S5660-6239 对应的日志/抓包时间窗一并归档（D15-deepen-005）。 检查 D15-deepen-005 时不要漏掉：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；把它对应到编号 S5660-6239 的命令输出。
+具体到 D15-deepen-005：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D15-deepen-005）。面向 CoAP 与 Thread/Matter 入网的交叉验证：种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）（D15-deepen-005），与 S5660-6239 对应的日志/抓包时间窗一并归档（D15-deepen-005）。检查 D15-deepen-005 时不要漏掉：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；把它对应到编号 S5660-6239 的命令输出。
 
 ## 操作要点（8 条）（D15-deepen-005）
 
-1. **范围与完成定义。** 处理「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」时先固定完成定义：以 `curl -v --max-time 10 https://httpbin.org/status/500` 复跑并满足「状态码/超时/重试处理完整」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D15-deepen-005：对象 CoAP 与 Thread/Matter 入网，方法 跨工具同任务对照，验收命令 `curl -v --max-time 10 https://httpbin.org/status/500`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 fw-http-client-cross-tool，来源锚点 RFC 7252 CoAP，算例/预算 种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D15-deepen-005：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D15-deepen-005：先执行 `curl -v --max-time 10 https://httpbin.org/status/500` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D15-deepen-005）：状态码/超时/重试处理完整；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D15-deepen-005）：响应无限大撑爆内存；次级风险 TLS 未校验证书/未同步时间。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D15-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D15-deepen-005）：下次重跑 `curl -v --max-time 10 https://httpbin.org/status/500`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：CoAP/Thread项目固件 HTTP/HTTPS 客户端指南——跨工具同任务对照」时先固定完成定义：以 `curl -v --max-time 10 https://httpbin.org/status/500` 复跑并满足「状态码/超时/重试处理完整」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D15-deepen-005：对象 CoAP 与 Thread/Matter 入网，方法跨工具同任务对照，验收命令 `curl -v --max-time 10 https://httpbin.org/status/500`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 fw-http-client-cross-tool，来源锚点 RFC 7252 CoAP，算例/预算种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D15-deepen-005：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D15-deepen-005：先执行 `curl -v --max-time 10 https://httpbin.org/status/500` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D15-deepen-005）：状态码/超时/重试处理完整；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D15-deepen-005）：响应无限大撑爆内存；次级风险 TLS 未校验证书/未同步时间。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D15-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D15-deepen-005）：下次重跑 `curl -v --max-time 10 https://httpbin.org/status/500`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D15-deepen-005）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 跨工具同任务对照 的路径改写后执行，输出与版本需保存到证据目录（记录 D15-deepen-005）。
+以下命令按 CoAP 与 Thread/Matter 入网与跨工具同任务对照的路径改写后执行，输出与版本需保存到证据目录（记录 D15-deepen-005）。
 
 ```bash
 curl -v --max-time 10 https://httpbin.org/status/500
@@ -146,11 +144,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D15-deepen-005）
 
-- **误区 1：** 把「响应无限大撑爆内存」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-005）。 纠正：TLS 未校验证书/未同步时间（记录 D15-deepen-005）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D15-deepen-005）。 纠正：4xx 也无限重试（记录 D15-deepen-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 TLS 未校验证书/未同步时间，必须保留失败输出与 diff（D15-deepen-005）。 纠正：请求头打印 Authorization（记录 D15-deepen-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714） 仅作口径说明，上板需仪器与环境记录（D15-deepen-005）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D15-deepen-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-deepen-005）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D15-deepen-005）。
+- **误区 1：** 把「响应无限大撑爆内存」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-005）。纠正：TLS 未校验证书/未同步时间（记录 D15-deepen-005）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D15-deepen-005）。纠正：4xx 也无限重试（记录 D15-deepen-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 TLS 未校验证书/未同步时间，必须保留失败输出与 diff（D15-deepen-005）。纠正：请求头打印 Authorization（记录 D15-deepen-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5660 示例：帧长 28 B、CRC16=0x855C、RSSI -90 dBm、退避 1 s、输入约 380 token/输出约 500 token（示例单价折算 USD 0.000714） 仅作口径说明，上板需仪器与环境记录（D15-deepen-005）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D15-deepen-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-deepen-005）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D15-deepen-005）。
 
 ## 放行检查（D15-deepen-005）
 
@@ -167,7 +165,7 @@ git diff --stat && git diff --check
 
 ## 关联页面（D15-deepen-005）
 
-- R05 基础页：[r05-005-fw-http-client.md](r05-005-fw-http-client.md)
+- 基础页：[r05-005-fw-http-client.md](r05-005-fw-http-client.md)
 - 同模块关联：[r05-deepen-009-fw-lorawan-node-handoff.md](r05-deepen-009-fw-lorawan-node-handoff.md)
 - 跨模块阅读 D18：[r05-001-checklist-wifi-provision.md](../d18-checklists-templates/r05-001-checklist-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -176,7 +174,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D15-deepen-005）
 
-以下来源用于「深化：CoAP/Thread项目固件 HTTP/HTTPS…」R05 口径核对（记录 D15-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：CoAP/Thread项目固件 HTTP/HTTPS…」 口径核对（记录 D15-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-005）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-005）
@@ -184,3 +182,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-005）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-005）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-005）
+
+---
+
+**上一篇**：[专题：固件 LwIP Socket 服务（Wi-Fi 配网）——版本升级回归](./r05-deepen-004-fw-lwip-socket-upgrade-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[固件 OTA 升级实现：抓包分析实战——失败案例复盘](./r05-deepen-006-fw-ota-update-failure-postmortem.md)

@@ -1,15 +1,13 @@
 ---
-title: "跨平台工具链命令 工具链命令速查表：调试接口对比（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-006）"
-description: "跨平台工具链命令 工具链命令速查表：调试接口对比；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与 各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台工具链命令工具链命令速查表：调试接口对比（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）"
+description: "跨平台工具链命令工具链命令速查表：调试接口对比；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台工具链命令 / ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux / 各工具链 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "跨平台工具链命令 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台工具链命令 工具链命令速查表：调试接口对比（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-006）
+# 跨平台工具链命令工具链命令速查表：调试接口对比（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）
 
-> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ west build -b nrf52840dk/nrf52840 app && west flash
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台工具链命令 的「调试接口对比」往往牵涉时钟、复用与电平三处约束，ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：跨平台工具链命令的「调试接口对比」往往牵涉时钟、复用与电平三处约束，ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：接线/电平/驱动/权限/目标供电；先共地再接信号。
 - 边界条件：各平台交叉工具前缀不同；查看 Flash/RAM/符号/崩溃地址。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台工具链命令 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台工具链命令对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ west build -b nrf52840dk/nrf52840 app && west flash
 - ESP-IDF v5.5 / STM32CubeIDE v1.19 / pico-sdk v2.1 / nRF Connect SDK v3.0 Docs
 - Arduino CLI 1.x / avrdude 8.0 / Keil C51 v9.61 / TI CCS v12 Docs
 - probe-rs / OpenOCD / J-Link / ST-LINK / nrfjprog 命令参考
-- 跨平台工具链命令 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台工具链命令官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ west build -b nrf52840dk/nrf52840 app && west flash
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-toolchain-toolchain-004](./r01-cross-toolchain-toolchain-004.md)
+
+---
+
+**上一篇**：[跨平台工具链命令工具链命令速查表：8051 编译下载（ESP-IDF / STM32CubeI](./r01-cross-toolchain-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令模块接线速查表：BTS7960/DRV8871 直流电机驱动（跨平台）（ESP](./r01-cross-toolchain-wiring-001.md)

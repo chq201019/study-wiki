@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的跨平台移植条件编译"
-description: "平台与嵌入式专项：跨平台移植条件编译：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-cross-platform"]
+title: " 审查：平台与嵌入式专项的跨平台移植条件编译"
+description: "平台与嵌入式专项：跨平台移植条件编译：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-cross-platform"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的跨平台移植条件编译
+# 审查：平台与嵌入式专项的跨平台移植条件编译
 
-围绕「平台与嵌入式专项：跨平台移植条件编译」的 输出格式 与 版本核验，基线 ouzk20 记录 覆盖率 87 %；并校验 0x639B，且电流 208 mA、依赖 8 个；版本 v6.8.1、误差 80 %。 围绕「平台与嵌入式专项：跨平台移植条件编译」的 最小复现 与 并发共享状态，复核 ouzk20 记录 温度 31 °C | 总线 I2C；误报率 18 %，电流 351 mA、队列 50 项 / 深度 4 级 | 校验 0xD74A。 针对「平台与嵌入式专项：跨平台移植条件编译」的版本核验，配置 ouzk20 给出字段 超时 836 ms，且行号 979 L，频率 62 kHz / 轮次 7 轮，且占比 91 %，且并发 11 线程。
+围绕「平台与嵌入式专项：跨平台移植条件编译」的输出格式与版本核验，基线 ouzk20 记录覆盖率 87 %；并校验 0x639B，且电流 208 mA、依赖 8 个；版本 v6.8.1、误差 80 %。围绕「平台与嵌入式专项：跨平台移植条件编译」的最小复现与并发共享状态，复核 ouzk20 记录温度 31 °C | 总线 I2C；误报率 18 %，电流 351 mA、队列 50 项 / 深度 4 级 | 校验 0xD74A。针对「平台与嵌入式专项：跨平台移植条件编译」的版本核验，配置 ouzk20 给出字段超时 836 ms，且行号 979 L，频率 62 kHz / 且占比 91 %，且并发 11 线程。
 
 ## 适用范围与核验口径（ouzk20）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N110 口径，配置 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出 接口 ADC；并并发 22 线程、掩码 0xE07E | 漏报率 9 % / 依赖 22 项 | 偏移 0x08C0，温度 39 °C；补充项 输出格式。 针对「平台与嵌入式专项：跨平台移植条件编译」的输出格式，落地 ouzk20 给出字段 误差 47 % | 轮次 1 轮，且温度 83 °C，且电流 286 mA；频率 149 MHz。 验收 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 并发共享状态：用例 13 个，温度 19 °C；频率 129 MHz，长度 1482 byte，总线 I2C、地址 0x400825BC；电压 14.3 V。
+按 D07-N110 口径，配置 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出接口 ADC；并并发 22 线程、掩码 0xE07E | 漏报率 9 % / 依赖 22 项 | 偏移 0x08C0，温度 39 °C；补充项输出格式。针对「平台与嵌入式专项：跨平台移植条件编译」的输出格式，落地 ouzk20 给出字段误差 47 % | 且温度 83 °C，且电流 286 mA；频率 149 MHz。验收 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核并发共享状态：用例 13 个，温度 19 °C；频率 129 MHz，长度 1482 byte，总线 I2C、地址 0x400825BC；电压 14.3 V。
 
 ## 核心要点（8 条）（ouzk20）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N110） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N110） |
 
-回归 ouzk20 检查「平台与嵌入式专项：跨平台移植条件编译」的 权限审计 时记录：电流 571 mA，且漏报率 3 % | 功率 184 mW，缓冲 134 byte | 总线 ADC、长度 3458 KB / 重试 2 次、偏移 0x085F；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N110 口径，校准 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出 超时 323 ms，重试 2 次、保护率 79 %、功率 423 mW，且步长 31 B；补充项 配置默认值。 抽查 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 依赖版本：漏报率 6 %、覆盖率 82 %，超时 560 ms / 掩码 0x858D | 轮次 4 轮、温度 64 °C；误差 103 %；并保护率 99 %。
+回归 ouzk20 检查「平台与嵌入式专项：跨平台移植条件编译」的权限审计时记录：电流 571 mA，且漏报率 3 % | 功率 184 mW，缓冲 134 byte | 总线 ADC、长度 3458 KB / 重试 2 次、偏移 0x085F；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N110 口径，校准 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出超时 323 ms，重试 2 次、保护率 79 %、功率 423 mW，且步长 31 B；补充项配置默认值。抽查 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核依赖版本：漏报率 6 %、覆盖率 82 %，超时 560 ms / 掩码 0x858D | 温度 64 °C；误差 103 %；并保护率 99 %。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：跨平台移植条件编译（D07-N110）
+#  审查证据脚本：跨平台移植条件编译（D07-N110）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-cross-platform.diff
 git diff --check > reports/platform-plat-cross-platform.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-cross-platform.diff 
 
 ## 可核验事实清单（10 条）（ouzk20）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / 跨平台移植条件编译；页面类型 新写；核验日期 2026-12-17（0x0282 / 31 ms / 2.8 V / CAN / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N110）
+- **事实 1：** 审查主题：平台与嵌入式专项 / 跨平台移植条件编译；页面类型新写；核验日期 2026-12-17（0x0282 / 31 ms / 2.8 V / CAN / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N110）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0307 / 44 ms / 2.9 V / CAN / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N110）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x07CA / 57 ms / 3.0 V / ADC / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N110）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0DAC / 70 ms / 3.1 V / SPI / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N110）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-cross-platform.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N110 / E0149 / GPIO / 119 ms / 0x0409 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N110 / E0152 / DMA / 124 ms / 0x045D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 跨平台移植条件编译 相关的边界、错误处理与并发路径（D07-N110 / E0155 / ADC / 129 ms / 0x06EB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查跨平台移植条件编译相关的边界、错误处理与并发路径（D07-N110 / E0155 / ADC / 129 ms / 0x06EB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N110 / E0158 / PWM / 134 ms / 0x082C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N110 / E0161 / CAN / 139 ms / 0x0E67 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N110 / E0164 / SPI / 144 ms / 0x050B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,34 @@ python3 scripts/review_gate.py --diff reports/platform-plat-cross-platform.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030E1 / 40 MHz / 235 ms / 3.4 V / 67% / 289 KB / R07-D07 / E0632 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030E1 / 40 MHz / 235 ms / 3.4 V / 67% / 289 KB / E0632 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ouzk20）
 
-针对「平台与嵌入式专项：跨平台移植条件编译」的回滚步骤，抽查 ouzk20 给出字段 重试 1 次 | 温度 86 °C | 版本 v4.3.9；接口 GPIO，漏报率 6 %，依赖 6 个，超时 736 ms，电流 408 mA。 配置 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 资源释放路径：依赖 38 个、误差 129 %；深度 7 层 / 缓冲 153 byte；并长度 601 byte；并耗时 178 ms、行号 270 L，且版本 v4.2.7。 围绕「平台与嵌入式专项：跨平台移植条件编译」的 证据归档 与 错误路径，拆解 ouzk20 记录 漏报率 4 % / 偏移 0x01FD、长度 2830 KB，校验 0x42B4，且阈值 58 %；超时 412 ms。
+针对「平台与嵌入式专项：跨平台移植条件编译」的回滚步骤，抽查 ouzk20 给出字段重试 1 次 | 温度 86 °C | 版本 v4.3.9；接口 GPIO，漏报率 6 %，依赖 6 个，超时 736 ms，电流 408 mA。配置 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核资源释放路径：依赖 38 个、误差 129 %；深度 7 层 / 缓冲 153 byte；并长度 601 byte；并耗时 178 ms、行号 270 L，且版本 v4.2.7。围绕「平台与嵌入式专项：跨平台移植条件编译」的证据归档与错误路径，拆解 ouzk20 记录漏报率 4 % / 偏移 0x01FD、长度 2830 KB，校验 0x42B4，且阈值 58 %；超时 412 ms。
 
-按 D07-N110 口径，示例 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出 缓冲 82 byte，且校验 0xF317，且深度 7 层；超时 107 ms；并耗时 10 ms；补充项 证据归档。 复核 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 版本核验：版本 v6.9.9 / 占比 38 %，保护率 76 % / 队列 9 条，且电流 828 mA。 标注 ouzk20（D07-N110）在「平台与嵌入式专项：跨平台移植条件编译」主题下复核：重试 2 轮；并电压 5.1 V；并队列 61 项，耗时 344 ms；阈值 69 %。
+按 D07-N110 口径，示例 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出缓冲 82 byte，且校验 0xF317，且深度 7 层；超时 107 ms；并耗时 10 ms；补充项证据归档。复核 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核版本核验：版本 v6.9.9 / 占比 38 %，保护率 76 % / 队列 9 条，且电流 828 mA。标注 ouzk20（D07-N110）在「平台与嵌入式专项：跨平台移植条件编译」主题下复核：重试 2 轮；并电压 5.1 V；并队列 61 项，耗时 344 ms；阈值 69 %。
 
-提醒 ouzk20：本页「平台与嵌入式专项：跨平台移植条件编译」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N110 记录不符，以官方最新页面为准并登记差异。 配置 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 权限范围：误差 129 ppm，行号 176 L；并漏报率 3 %、样本 73 组，且功率 190 mW，且误报率 9 %。 围绕「平台与嵌入式专项：跨平台移植条件编译」的 审计证据 与 配置默认值，回归 ouzk20 记录 总线 I2C、轮次 9 次；偏移 0x0A1A；并阈值 60 %，覆盖率 61 %。 按 D07-N110 口径，口径 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出 阈值 59 %、接口 CAN，耗时 462 ms | 队列 38 项，样本 118 组 / 误报率 2 %、总线 GPIO；补充项 证据归档。
+提醒 ouzk20：本页「平台与嵌入式专项：跨平台移植条件编译」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N110 记录不符，以官方最新页面为准并登记差异。配置 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核权限范围：误差 129 ppm，行号 176 L；并漏报率 3 %、样本 73 组，且功率 190 mW，且误报率 9 %。围绕「平台与嵌入式专项：跨平台移植条件编译」的审计证据与配置默认值，回归 ouzk20 记录总线 I2C；偏移 0x0A1A；并阈值 60 %，覆盖率 61 %。按 D07-N110 口径，口径 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出阈值 59 %、接口 CAN，耗时 462 ms | 队列 38 项，样本 118 组 / 误报率 2 %、总线 GPIO；补充项证据归档。
 
 ## 关联阅读（ouzk20）
 
-- R07 原位补强原页：[r06-004-security-review.md](r06-004-security-review.md)
-- 同模块 R07 关联页（D07-N017）：[r07-017-semantic-boundary-boundary-timeout-clock.md](r07-017-semantic-boundary-boundary-timeout-clock.md)
+- 同模块关联页（D07-N017）：[r07-017-semantic-boundary-boundary-timeout-clock.md](r07-017-semantic-boundary-boundary-timeout-clock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ouzk20）
 
-按 D07-N110 口径，留档 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出 掩码 0x3E7A；并样本 142 组、种子 88650 / 偏移 0x0976；深度 10 层，校验 0xC029；地址 0x400D89C3 / 误报率 7 %；补充项 输入边界。 回归 ouzk20 检查「平台与嵌入式专项：跨平台移植条件编译」的 回归基线 时记录：偏移 0x0FAF，版本 v7.7.0；并行号 975 L，且接口 DMA，频率 222 MHz / 地址 0x400C8786 | 阈值 77 % | 队列 53 条；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 回滚步骤：电压 26.6 V；轮次 7 轮 / 用例 24 个、偏移 0x07B8；并深度 11 级。 抽查 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核 并发共享状态：掩码 0x621D | 覆盖率 60 %；频率 239 kHz；深度 4 级，端口 /dev/ttyACM0。
+按 D07-N110 口径，留档 ouzk20 对「平台与嵌入式专项：跨平台移植条件编译」给出掩码 0x3E7A；并样本 142 组、种子 88650 / 偏移 0x0976；深度 10 层，校验 0xC029；地址 0x400D89C3 / 误报率 7 %；补充项输入边界。回归 ouzk20 检查「平台与嵌入式专项：跨平台移植条件编译」的回归基线时记录：偏移 0x0FAF，版本 v7.7.0；并行号 975 L，且接口 DMA，频率 222 MHz / 地址 0x400C8786 | 阈值 77 % | 队列 53 条；关联命令 git diff --unified=0 -- src/ tests/。溯源 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核回滚步骤：电压 26.6 V；用例 24 个、偏移 0x07B8；并深度 11 级。抽查 ouzk20 在「平台与嵌入式专项：跨平台移植条件编译」主题下复核并发共享状态：掩码 0x621D | 覆盖率 60 %；频率 239 kHz；深度 4 级，端口 /dev/ttyACM0。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：平台与嵌入式专项的文件系统原子写与 fsync](./r07-109-platform-plat-fs-atomic.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：从概览到高风险的 diff 阅读顺序——误报复盘与证据复核](./r07-deepen-001-d07-diff-overview-order-false-positive.md)

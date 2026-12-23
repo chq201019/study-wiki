@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：集成与契约失败 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "集成与契约失败 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "contract-fail", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：集成与契约失败的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "集成与契约失败 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-005-contract-fail-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：集成与契约失败 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：集成与契约失败的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-记录 jsjh16：接口 CAN；校验 0x80C6；功率 347 mW；样本 45 组；掩码 0x9742；偏移 0x52DD。 对照 jsjh16：样本 117 份，电流 241 mA，接口 CAN，电压 2.9 V，重试 4 次；主题 集成与契约失败 · 假设迭代与二分定位。 核对 jsjh16：样本 32 份、电流 62 mA、电压 3.0 V、接口 UART、超时 584 ms、重试 4 轮。
+记录 jsjh16：接口 CAN；校验 0x80C6；功率 347 mW；样本 45 组；掩码 0x9742；偏移 0x52DD。对照 jsjh16：样本 117 份，电流 241 mA，接口 CAN，电压 2.9 V，重试 4 次；主题集成与契约失败 · 假设迭代与二分定位。核对 jsjh16：样本 32 份、电流 62 mA、电压 3.0 V、接口 UART、超时 584 ms、重试 4 轮。
 
 ## 适用范围与核验口径（bxmizi）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 jsjh16：总线 DMA；步长 10 KB；掩码 0xE8CC；功率 313 mW；重试 2 次；接口 GPIO。 核对 jsjh16：校验 0x02ED；温度 95 °C；频率 120 kHz；电压 2.9 V；掩码 0x9742；接口 I2C。 口径 jsjh16：超时 353 ms，时钟 127 MHz，偏移 0xFB00，功率 581 mW。
+验收 jsjh16：总线 DMA；步长 10 KB；掩码 0xE8CC；功率 313 mW；重试 2 次；接口 GPIO。核对 jsjh16：校验 0x02ED；温度 95 °C；频率 120 kHz；电压 2.9 V；掩码 0x9742；接口 I2C。口径 jsjh16：超时 353 ms，时钟 127 MHz，偏移 0xFB00，功率 581 mW。
 
 ## 核心要点（8 条）（bxmizi）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-005） |
 | `pytest -q -k contract_fail_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-005） |
 
-基线 jsjh16：电压 3.5 V，温度 18 °C，步长 24 KB，接口 SPI，频率 281 kHz。 复核 jsjh16：频率 436 kHz，接口 DMA，步长 41 B，样本 50 份。 核对 jsjh16：时钟 36 MHz；重试 6 次；超时 139 ms；总线 UART。
+基线 jsjh16：电压 3.5 V，温度 18 °C，步长 24 KB，接口 SPI，频率 281 kHz。复核 jsjh16：频率 436 kHz，接口 DMA，步长 41 B，样本 50 份。核对 jsjh16：时钟 36 MHz；重试 6 次；超时 139 ms；总线 UART。
 
 ```python
 # 主题：集成与契约失败 · 假设迭代与二分定位（D05-deepen-005）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000704D / 72 MHz / 87 ms / 3.4 V / 86% / 141 KB / R06-D05 / E0791 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000704D / 72 MHz / 87 ms / 3.4 V / 86% / 141 KB / E0791 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bxmizi）
 
-复核 jsjh16：频率 169 kHz，样本 99 组，电压 3.1 V，阈值 84 %，掩码 0x9742。 示例 jsjh16：时钟 74 MHz；校验 0x80C6；重试 7 轮；功率 684 mW；电流 242 mA。 配置 jsjh16：步长 56 KB、时钟 223 MHz、重试 2 次、电压 2.3 V、频率 395 kHz；命令 pytest -q -x --tb=short。
+复核 jsjh16：频率 169 kHz，样本 99 组，电压 3.1 V，阈值 84 %，掩码 0x9742。示例 jsjh16：时钟 74 MHz；校验 0x80C6；重试 7 轮；功率 684 mW；电流 242 mA。配置 jsjh16：步长 56 KB、时钟 223 MHz、重试 2 次、电压 2.3 V、频率 395 kHz；命令 pytest -q -x --tb=short。
 
-跟踪 jsjh16：时钟 164 MHz、总线 PWM、掩码 0xE8CC、功率 380 mW。 示例 jsjh16：样本 52 组，重试 6 轮，时钟 146 MHz，校验 0x383A，总线 CAN。 复核 jsjh16：偏移 0xEACD、功率 210 mW、超时 298 ms、电流 177 mA、时钟 92 MHz、校验 0xCB44。
+跟踪 jsjh16：时钟 164 MHz、总线 PWM、掩码 0xE8CC、功率 380 mW。示例 jsjh16：样本 52 组，重试 6 轮，时钟 146 MHz，校验 0x383A，总线 CAN。复核 jsjh16：偏移 0xEACD、功率 210 mW、超时 298 ms、电流 177 mA、时钟 92 MHz、校验 0xCB44。
 
-样例 jsjh16：电压 3.3 V，电流 877 mA，温度 89 °C，校验 0x383A，总线 GPIO。 口径 jsjh16：电流 789 mA，温度 55 °C，总线 GPIO，功率 607 mW，样本 69 组。 口径 jsjh16：样本 64 条，总线 UART，时钟 102 MHz，功率 541 mW，频率 283 kHz。 记录 jsjh16：时钟 29 MHz；电压 3.6 V；接口 UART；校验 0x383A；功率 865 mW。 基线 jsjh16：时钟 53 MHz；频率 795 kHz；校验 0x4485；阈值 68 %。
+样例 jsjh16：电压 3.3 V，电流 877 mA，温度 89 °C，校验 0x383A，总线 GPIO。口径 jsjh16：电流 789 mA，温度 55 °C，总线 GPIO，功率 607 mW，样本 69 组。口径 jsjh16：样本 64 条，总线 UART，时钟 102 MHz，功率 541 mW，频率 283 kHz。记录 jsjh16：时钟 29 MHz；电压 3.6 V；接口 UART；校验 0x383A；功率 865 mW。基线 jsjh16：时钟 53 MHz；频率 795 kHz；校验 0x4485；阈值 68 %。
 
 ## 关联阅读（bxmizi）
 
-- R06 基础页：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-022）：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
+- 基础页：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-new-022）：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bxmizi）
 
-核对 jsjh16：超时 192 ms，阈值 90 %，掩码 0xE8CC，重试 8 轮，偏移 0x15B3，频率 744 kHz。 验收 jsjh16：接口 GPIO，总线 PWM，掩码 0xE8CC，重试 3 轮，频率 17 kHz，温度 53 °C。 口径 jsjh16：重试 2 次，温度 44 °C，电流 885 mA，功率 712 mW，时钟 179 MHz。 核对 jsjh16：校验 0x02ED；电流 384 mA；超时 254 ms；频率 748 kHz。 提醒 jsjh16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 jsjh16：记录 D05-deepen-005 的主题为「集成与契约失败 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+核对 jsjh16：超时 192 ms，阈值 90 %，掩码 0xE8CC，重试 8 轮，偏移 0x15B3，频率 744 kHz。验收 jsjh16：接口 GPIO，总线 PWM，掩码 0xE8CC，重试 3 轮，频率 17 kHz，温度 53 °C。口径 jsjh16：重试 2 次，温度 44 °C，电流 885 mA，功率 712 mW，时钟 179 MHz。核对 jsjh16：校验 0x02ED；电流 384 mA；超时 254 ms；频率 748 kHz。提醒 jsjh16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 jsjh16：记录 D05-deepen-005 的主题为「集成与契约失败 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：集成与契约失败的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-004-contract-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：集成与契约失败的调试上下文打包与修复验证—— 失败案例、复现验证与](./r06-deepen-006-contract-fail-context-pack.md)

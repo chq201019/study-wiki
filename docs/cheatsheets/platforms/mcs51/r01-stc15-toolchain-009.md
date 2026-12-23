@@ -1,15 +1,13 @@
 ---
-title: "STC15 工具链命令速查表：SDCC 编译（STC15W408AS · R01-009）"
-description: "STC15 工具链命令速查表：SDCC 编译；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 工具链命令速查表：SDCC 编译（STC15W408AS）"
+description: "STC15 工具链命令速查表：SDCC 编译；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W408AS / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC15 工具链命令速查表：SDCC 编译（STC15W408AS · R01-009）
+# STC15 工具链命令速查表：SDCC 编译（STC15W408AS）
 
-> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -54,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | SDCC 编译 | sdcc -mmcs51 --model-large main.c | SDCC 4.4.0 | 开源跨平台；语法与 Keil 不同；--model-large 使用 XDATA |
 | 串口监控 | minicom -D /dev/ttyUSB0 -b 9600 | minicom 2.9 | 5V TTL；确认单片机发送格式与波特率；退出 Ctrl+A Ctrl+Q |
-| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
+| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
 | 固件下载排错流程 | 确认供电→TX/RX 交叉→GND→选型号→冷启动→降波特率→更新 STC-ISP/stcgal | STC-ISP v6.92 / stcgal 1.6 | 按顺序排查，不要同时改多个变量；用示波器/逻辑分析仪看 P3.0/P3.1 波形 |
 | Keil 头文件配置 | 在工程中包含 STC8H.H / STC15.H / REG51.H 对应头文件 | Keil C51 v9.61 | 头文件/器件不匹配会导致 SFR 未定义或地址错误；查具体型号手册 |
 | printf/串口调试 | Keil: 重定向 putchar 到 SBUF；SDCC: 实现 putchar 或自行发送 | Keil C51 / SDCC | 8051 栈小，printf 可能占大量 Flash/RAM；量产日志精简 |
@@ -107,3 +105,7 @@ Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc15-toolchain-005](./r01-stc15-toolchain-005.md)
+
+---
+
+**上一篇**：[STC15 工具链命令速查表：选项字节/熔丝（STC15W204S）](./r01-stc15-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 模块接线速查表：SX1278 LoRa（STC15W408AS）](./r01-stc15-wiring-001.md)

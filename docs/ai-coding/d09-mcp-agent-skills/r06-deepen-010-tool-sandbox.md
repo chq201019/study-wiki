@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：工具沙箱与网络出口——R06 失败案例、复现验证与清单"
-description: "工具沙箱与网络出口：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "tool", "deepen"]
+title: "深化：MCP/Agent/Skills：工具沙箱与网络出口—— 失败案例、复现验证与清单"
+description: "工具沙箱与网络出口：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-010-tool-sandbox.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：工具沙箱与网络出口——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：工具沙箱与网络出口—— 失败案例、复现验证与清单
 
-归档 iyid14：超时 319 ms，电流 704 mA，偏移 0x3B43，频率 221 kHz，总线 ADC。 口径 iyid14：步长 22 KB；功率 407 mW；重试 4 轮；超时 178 ms；掩码 0xD359；主题 工具沙箱与网络出口。 样例 iyid14：校验 0x6777，超时 376 ms，样本 67 份，电压 2.7 V，电流 599 mA，重试 1 次。
+归档 iyid14：超时 319 ms，电流 704 mA，偏移 0x3B43，频率 221 kHz，总线 ADC。口径 iyid14：步长 22 KB；功率 407 mW；重试 4 轮；超时 178 ms；掩码 0xD359；主题工具沙箱与网络出口。样例 iyid14：校验 0x6777，超时 376 ms，样本 67 份，电压 2.7 V，电流 599 mA，重试 1 次。
 
 ## 适用范围与核验口径（cwbsds）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 iyid14：阈值 68 %，电流 744 mA，电压 3.4 V，总线 GPIO，时钟 64 MHz。 对照 iyid14：功率 266 mW；电流 867 mA；校验 0x5791；超时 550 ms；重试 2 轮；偏移 0x01ED。 配置 iyid14：接口 CAN，掩码 0xA157，样本 118 条，步长 52 KB。
+对照 iyid14：阈值 68 %，电流 744 mA，电压 3.4 V，总线 GPIO，时钟 64 MHz。对照 iyid14：功率 266 mW；电流 867 mA；校验 0x5791；超时 550 ms；重试 2 轮；偏移 0x01ED。配置 iyid14：接口 CAN，掩码 0xA157，样本 118 条，步长 52 KB。
 
 ## 核心要点（8 条）（cwbsds）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-010） |
 | `python3 -m pytest -q -k tool_sandbox` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-010） |
 
-验收 iyid14：频率 588 kHz；偏移 0x4720；时钟 131 MHz；重试 7 轮；功率 205 mW；校验 0x7201。 记录 iyid14：掩码 0x84C0；偏移 0x4720；超时 432 ms；重试 4 轮。 配置 iyid14：校验 0x6777、温度 43 °C、重试 2 轮、电流 718 mA、电压 3.4 V。
+验收 iyid14：频率 588 kHz；偏移 0x4720；时钟 131 MHz；重试 7 轮；功率 205 mW；校验 0x7201。记录 iyid14：掩码 0x84C0；偏移 0x4720；超时 432 ms；重试 4 轮。配置 iyid14：校验 0x6777、温度 43 °C、重试 2 轮、电流 718 mA、电压 3.4 V。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008024 / 80 MHz / 46 ms / 3.1 V / 69% / 100 KB / R06-D09 / E0704 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008024 / 80 MHz / 46 ms / 3.1 V / 69% / 100 KB / E0704 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cwbsds）
 
-验收 iyid14：步长 38 KB，时钟 203 MHz，电流 232 mA，掩码 0xB87F，偏移 0x5295，校验 0x7201。 跟踪 iyid14：电流 713 mA、频率 34 kHz、重试 2 轮、阈值 69 %、功率 857 mW。 口径 iyid14：接口 ADC，总线 UART，校验 0x5791，步长 39 KB，阈值 58 %；命令 python3 -m json.tool mcp.json。
+验收 iyid14：步长 38 KB，时钟 203 MHz，电流 232 mA，掩码 0xB87F，偏移 0x5295，校验 0x7201。跟踪 iyid14：电流 713 mA、频率 34 kHz、重试 2 轮、阈值 69 %、功率 857 mW。口径 iyid14：接口 ADC，总线 UART，校验 0x5791，步长 39 KB，阈值 58 %；命令 python3 -m json.tool mcp.json。
 
-核对 iyid14：偏移 0xF93D，功率 602 mW，超时 483 ms，步长 30 KB。 跟踪 iyid14：电压 2.8 V，温度 85 °C，频率 230 kHz，步长 58 B，电流 173 mA。 配置 iyid14：掩码 0x84C0；重试 2 轮；阈值 64 %；步长 34 B。
+核对 iyid14：偏移 0xF93D，功率 602 mW，超时 483 ms，步长 30 KB。跟踪 iyid14：电压 2.8 V，温度 85 °C，频率 230 kHz，步长 58 B，电流 173 mA。配置 iyid14：掩码 0x84C0；重试 2 轮；阈值 64 %；步长 34 B。
 
-对照 iyid14：温度 78 °C、步长 32 KB、功率 168 mW、电流 116 mA、阈值 67 %、校验 0x7201。 记录 iyid14：频率 435 kHz，掩码 0xA157，时钟 189 MHz，接口 PWM，阈值 75 %。 示例 iyid14：步长 40 B，总线 SPI，接口 I2C，重试 5 轮，校验 0x2FEF。 核对 iyid14：总线 ADC，样本 13 条，偏移 0x3B43，频率 62 kHz。 样例 iyid14：校验 0x6777，电压 2.9 V，阈值 70 %，总线 ADC。
+对照 iyid14：温度 78 °C、步长 32 KB、功率 168 mW、电流 116 mA、阈值 67 %、校验 0x7201。记录 iyid14：频率 435 kHz，掩码 0xA157，时钟 189 MHz，接口 PWM，阈值 75 %。示例 iyid14：步长 40 B，总线 SPI，接口 I2C，重试 5 轮，校验 0x2FEF。核对 iyid14：总线 ADC，样本 13 条，偏移 0x3B43，频率 62 kHz。样例 iyid14：校验 0x6777，电压 2.9 V，阈值 70 %，总线 ADC。
 
 ## 关联阅读（cwbsds）
 
-- R06 基础页：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
-- 同模块 R06 关联页（D09-new-007）：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
+- 基础页：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
+- 同模块关联页（D09-new-007）：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cwbsds）
 
-验收 iyid14：超时 272 ms，掩码 0xA157，校验 0x5791，步长 56 B，时钟 32 MHz。 对照 iyid14：掩码 0x84C0，频率 386 kHz，校验 0x5791，接口 CAN，偏移 0x5295。 跟踪 iyid14：校验 0x6777、总线 SPI、重试 4 轮、时钟 176 MHz、偏移 0x5295。 口径 iyid14：接口 SPI；电流 595 mA；重试 6 轮；时钟 120 MHz。 提醒 iyid14：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具沙箱与网络出口」记录不符以官方最新页面为准。 核对 iyid14：记录 D09-deepen-010 的主题为「工具沙箱与网络出口」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+验收 iyid14：超时 272 ms，掩码 0xA157，校验 0x5791，步长 56 B，时钟 32 MHz。对照 iyid14：掩码 0x84C0，频率 386 kHz，校验 0x5791，接口 CAN，偏移 0x5295。跟踪 iyid14：校验 0x6777、总线 SPI、重试 4 轮、时钟 176 MHz、偏移 0x5295。口径 iyid14：接口 SPI；电流 595 mA；重试 6 轮；时钟 120 MHz。提醒 iyid14：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具沙箱与网络出口」记录不符以官方最新页面为准。核对 iyid14：记录 D09-deepen-010 的主题为「工具沙箱与网络出口」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：工具最小授权—— 失败案例、复现验证与清单](./r06-deepen-009-tool-min-privilege.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：代码审查 diff 工具](./r07-001-mcp-review-diff-tool.md)

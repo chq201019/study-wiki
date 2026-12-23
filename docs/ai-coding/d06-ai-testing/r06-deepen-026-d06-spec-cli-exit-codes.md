@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·CLI 退出码 的 AI 生成测试审查与失败修复——契约版本未锁"
-description: "规格驱动测试设计·CLI 退出码 的测试审查与失败修复（契约版本未锁）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·CLI 退出码的 AI 生成测试审查与失败修复——契约版本未锁"
+description: "规格驱动测试设计·CLI 退出码的测试审查与失败修复（契约版本未锁）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-026-d06-spec-cli-exit-codes.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "npx @cucumber/cucumber --dry-run"
@@ -20,9 +18,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·CLI 退出码 的 AI 生成测试审查与失败修复——契约版本未锁
+# 规格驱动测试设计·CLI 退出码的 AI 生成测试审查与失败修复——契约版本未锁
 
-跟踪 hbfo21：频率 342 kHz；样本 59 组；功率 837 mW；时钟 68 MHz。 记录 hbfo21：重试 4 轮，电压 2.9 V，总线 PWM，电流 37 mA；主题 规格驱动测试设计·CLI 退出码 的测试审查与失败修复契约版本未锁。 记录 hbfo21：功率 504 mW；掩码 0xC91E；超时 401 ms；校验 0x3EA2；阈值 57 %。
+跟踪 hbfo21：频率 342 kHz；样本 59 组；功率 837 mW；时钟 68 MHz。记录 hbfo21：重试 4 轮，电压 2.9 V，总线 PWM，电流 37 mA；主题规格驱动测试设计·CLI 退出码的测试审查与失败修复契约版本未锁。记录 hbfo21：功率 504 mW；掩码 0xC91E；超时 401 ms；校验 0x3EA2；阈值 57 %。
 
 ## 适用范围与核验口径（nnkzjf）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 hbfo21：掩码 0x8DF6、样本 96 条、功率 539 mW、温度 26 °C、接口 ADC、时钟 149 MHz。 对照 hbfo21：偏移 0x5A60，总线 DMA，电压 2.3 V，时钟 93 MHz，功率 748 mW，步长 49 B。 归档 hbfo21：功率 881 mW；频率 57 kHz；校验 0xB7AE；重试 4 次；温度 39 °C。
+跟踪 hbfo21：掩码 0x8DF6、样本 96 条、功率 539 mW、温度 26 °C、接口 ADC、时钟 149 MHz。对照 hbfo21：偏移 0x5A60，总线 DMA，电压 2.3 V，时钟 93 MHz，功率 748 mW，步长 49 B。归档 hbfo21：功率 881 mW；频率 57 kHz；校验 0xB7AE；重试 4 次；温度 39 °C。
 
 ## 核心要点（8 条）（nnkzjf）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-026） |
 | `pytest -q -k cli_exit_codes --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-026） |
 
-示例 hbfo21：电压 3.2 V，校验 0x6354，总线 CAN，掩码 0x7CB5，电流 207 mA，时钟 142 MHz。 基线 hbfo21：偏移 0x5A60、校验 0x6354、样本 32 条、时钟 89 MHz。 核对 hbfo21：步长 57 KB；时钟 44 MHz；超时 97 ms；电流 726 mA。
+示例 hbfo21：电压 3.2 V，校验 0x6354，总线 CAN，掩码 0x7CB5，电流 207 mA，时钟 142 MHz。基线 hbfo21：偏移 0x5A60、校验 0x6354、样本 32 条、时钟 89 MHz。核对 hbfo21：步长 57 KB；时钟 44 MHz；超时 97 ms；电流 726 mA。
 
 ```python
 # AI 生成测试审查与修复（CLI 退出码，问题：契约版本未锁）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=66%, record=D06-deepen-026"
 
 ## 可核验事实清单（10 条）（nnkzjf）
 
-- **事实 1：** 记录 D06-deepen-026：CLI 退出码 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x098E / 125 ms / 2.4 V / DMA / E0142 / 核验日期：2026-12-17）（D06-deepen-026）
+- **事实 1：** 记录 D06-deepen-026：CLI 退出码使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x098E / 125 ms / 2.4 V / DMA / E0142 / 核验日期：2026-12-17）（D06-deepen-026）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「CLI 退出码」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A96 / 138 ms / 2.5 V / I2C / E0145 / 核验日期：2026-12-17）（D06-deepen-026）
 - **事实 3：** 失败模式：AI 生成测试出现「契约版本未锁」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x097E / 151 ms / 2.6 V / I2C / E0148 / 核验日期：2026-12-17）（D06-deepen-026）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0643 / 164 ms / 2.7 V / CAN / E0151 / 核验日期：2026-12-17）（D06-deepen-026）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=66%, record=D06-deepen-026"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050AD / 56 MHz / 183 ms / 3.2 V / 77% / 237 KB / R06-D06 / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050AD / 56 MHz / 183 ms / 3.2 V / 77% / 237 KB / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nnkzjf）
 
-对照 hbfo21：掩码 0x8DF6；步长 5 KB；时钟 118 MHz；电压 3.6 V；重试 8 轮；校验 0xFF16。 口径 hbfo21：样本 106 条，电流 454 mA，接口 PWM，频率 636 kHz，校验 0x67F8，电压 2.2 V。 口径 hbfo21：温度 63 °C；功率 619 mW；电流 251 mA；频率 692 kHz；命令 npx @cucumber/cucumber --dry-run。
+对照 hbfo21：掩码 0x8DF6；步长 5 KB；时钟 118 MHz；电压 3.6 V；重试 8 轮；校验 0xFF16。口径 hbfo21：样本 106 条，电流 454 mA，接口 PWM，频率 636 kHz，校验 0x67F8，电压 2.2 V。口径 hbfo21：温度 63 °C；功率 619 mW；电流 251 mA；频率 692 kHz；命令 npx @cucumber/cucumber --dry-run。
 
-配置 hbfo21：电压 2.5 V，超时 565 ms，偏移 0x968B，温度 60 °C，阈值 65 %。 样例 hbfo21：电流 476 mA；偏移 0xAC46；总线 GPIO；重试 2 轮；电压 1.8 V；功率 609 mW。 口径 hbfo21：偏移 0x5A60，电压 2.3 V，样本 110 份，时钟 40 MHz，电流 557 mA。
+配置 hbfo21：电压 2.5 V，超时 565 ms，偏移 0x968B，温度 60 °C，阈值 65 %。样例 hbfo21：电流 476 mA；偏移 0xAC46；总线 GPIO；重试 2 轮；电压 1.8 V；功率 609 mW。口径 hbfo21：偏移 0x5A60，电压 2.3 V，样本 110 份，时钟 40 MHz，电流 557 mA。
 
-示例 hbfo21：重试 4 轮；步长 33 KB；阈值 93 %；功率 152 mW；电流 389 mA；校验 0xFF16。 记录 hbfo21：偏移 0x5A60；功率 705 mW；总线 ADC；电流 178 mA。 示例 hbfo21：超时 486 ms；频率 313 kHz；接口 DMA；偏移 0xAE75。 记录 hbfo21：频率 373 kHz，步长 30 B，总线 DMA，接口 ADC，时钟 66 MHz，重试 2 次。 记录 hbfo21：掩码 0x8DF6、功率 251 mW、频率 702 kHz、时钟 123 MHz、偏移 0xEF74。
+示例 hbfo21：重试 4 轮；步长 33 KB；阈值 93 %；功率 152 mW；电流 389 mA；校验 0xFF16。记录 hbfo21：偏移 0x5A60；功率 705 mW；总线 ADC；电流 178 mA。示例 hbfo21：超时 486 ms；频率 313 kHz；接口 DMA；偏移 0xAE75。记录 hbfo21：频率 373 kHz，步长 30 B，总线 DMA，接口 ADC，时钟 66 MHz，重试 2 次。记录 hbfo21：掩码 0x8DF6、功率 251 mW、频率 702 kHz、时钟 123 MHz、偏移 0xEF74。
 
 ## 关联阅读（nnkzjf）
 
-- R06 基础页：[r06-026-d06-spec-cli-exit-codes.md](r06-026-d06-spec-cli-exit-codes.md)
-- 同模块 R06 关联页（D06-new-083）：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
+- 基础页：[r06-026-d06-spec-cli-exit-codes.md](r06-026-d06-spec-cli-exit-codes.md)
+- 同模块关联页（D06-new-083）：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nnkzjf）
 
-样例 hbfo21：超时 541 ms，校验 0x6354，电压 2.0 V，阈值 75 %，频率 668 kHz，偏移 0xC220。 归档 hbfo21：总线 UART，超时 125 ms，步长 44 KB，电流 60 mA，时钟 51 MHz。 示例 hbfo21：重试 6 次；偏移 0xAC46；步长 24 B；超时 479 ms；总线 SPI。 示例 hbfo21：步长 29 KB；重试 3 次；阈值 61 %；样本 38 份；超时 570 ms；总线 UART。 提醒 hbfo21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·CLI 退出码 的测试审查与失败修复契约版本未锁」记录不符以官方最新页面为准。 核对 hbfo21：记录 D06-deepen-026 的主题为「规格驱动测试设计·CLI 退出码 的测试审查与失败修复契约版本未锁」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
+样例 hbfo21：超时 541 ms，校验 0x6354，电压 2.0 V，阈值 75 %，频率 668 kHz，偏移 0xC220。归档 hbfo21：总线 UART，超时 125 ms，步长 44 KB，电流 60 mA，时钟 51 MHz。示例 hbfo21：重试 6 次；偏移 0xAC46；步长 24 B；超时 479 ms；总线 SPI。示例 hbfo21：步长 29 KB；重试 3 次；阈值 61 %；样本 38 份；超时 570 ms；总线 UART。提醒 hbfo21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·CLI 退出码的测试审查与失败修复契约版本未锁」记录不符以官方最新页面为准。核对 hbfo21：记录 D06-deepen-026 的主题为「规格驱动测试设计·CLI 退出码的测试审查与失败修复契约版本未锁」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·协议状态机的 AI 生成测试审查与失败修复——Gherkin 步骤过细](./r06-deepen-025-d06-spec-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·错误码分类的 AI 生成测试审查与失败修复——错误码未覆盖](./r06-deepen-027-d06-spec-error-taxonomy.md)

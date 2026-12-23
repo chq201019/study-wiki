@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：JetBrains AI Assistant 的重构迁移任务、沙箱与批量门禁"
-description: "JetBrains AI Assistant 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "jetbrains-ai"]
+title: " 代理实战：JetBrains AI Assistant 的重构迁移任务、沙箱与批量门禁"
+description: "JetBrains AI Assistant 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "JetBrains Junie 文档 · https://www.jetbrains.com/help/junie/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：JetBrains AI Assistant 的重构迁移任务、沙箱与批量门禁
+# 代理实战：JetBrains AI Assistant 的重构迁移任务、沙箱与批量门禁
 
-示例 qgni57 记录 依赖版本 结果：覆盖率 90 %，且电压 29.7 V，同时掩码 0x9BD6，同时线程 RGB565，且帧率 104 fps。 针对日志字段场景，溯源 qgni57 复算 电压 14.3 V；温度 89 °C，且总线 DMA，功率 1741 mW；采样率 189 Hz / 依赖 14 项。 拆解 qgni57 对 配置默认值 设置阈值并记录 校验 0xE762；帧率 7 fps，同时端口 :8080，版本 v5.2.7，同时行号 373 L。
+示例 qgni57 记录依赖版本结果：覆盖率 90 %，且电压 29.7 V，同时掩码 0x9BD6，同时线程 RGB565，且帧率 104 fps。针对日志字段场景，溯源 qgni57 复算电压 14.3 V；温度 89 °C，且总线 DMA，功率 1741 mW；采样率 189 Hz / 依赖 14 项。拆解 qgni57 对配置默认值设置阈值并记录校验 0xE762；帧率 7 fps，同时端口 :8080，版本 v5.2.7，同时行号 373 L。
 
 ## 适用范围与核验口径（qgni57）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D04-N016 qgni57 为基线，只读模式 需满足 采样率 148 kHz | 版本 v7.7.6 / 总线 GPIO | 深度 8 层，线程 MJPEG。 溯源 qgni57 把 profile 配置 映射为 采样率，并核对 功率 1213 mW，端口 /dev/ttyACM0，且线程 PCM，同时总线 I2C；并误差 191 %。 拆解 qgni57 把「JetBrains AI Assistant 的」的错误路径拆为可复算项，其中 深度 10 级，漏报率 2 % / 功率 1605 mW；采样率 63 kHz / 样本 645 组、误报率 12 %；掩码 0x885A。
+以 D04-N016 qgni57 为基线，只读模式需满足采样率 148 kHz | 版本 v7.7.6 / 总线 GPIO | 深度 8 层，线程 MJPEG。溯源 qgni57 把 profile 配置映射为采样率，并核对功率 1213 mW，端口 /dev/ttyACM0，且线程 PCM，同时总线 I2C；并误差 191 %。拆解 qgni57 把「JetBrains AI Assistant 的」的错误路径拆为可复算项，其中深度 10 级，漏报率 2 % / 功率 1605 mW；采样率 63 kHz / 样本 645 组、误报率 12 %；掩码 0x885A。
 
 ## 核心要点（8 条）（qgni57）
 
@@ -39,7 +38,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 47 ms / 0x0AF0 / E0133 / 核验日期：2026-12-17）（D04-N016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 54 ms / 0x0336 / E0138 / 核验日期：2026-12-17）（D04-N016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（PWM / 61 ms / 0x03A9 / E0143 / 核验日期：2026-12-17）（D04-N016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 68 ms / 0x039C / E0148 / 核验日期：2026-12-17）（D04-N016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 68 ms / 0x039C / E0148 / 核验日期：2026-12-17）（D04-N016）
 7. 重构任务上下文预算设为 20000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PDM / 75 ms / 0x0FAA / E0153 / 核验日期：2026-12-17）（D04-N016）
 8. 失败回退：停用自动写权限，保留 reports/jetbrains-ai.diff 与审计日志，由人工确认是否回滚（PWM / 82 ms / 0x026F / E0158 / 核验日期：2026-12-17）（D04-N016）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/jetbrains-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N016） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N016） |
 
-演练 qgni57 对 权限审计 设置阈值并记录 电压 34.4 V | 芯片 RP2040 133 MHz / 阈值 46 %；并步长 1373 byte；深度 8 层，功率 686 mW。 记录 qgni57 锁定 重试 8 次，同时步长 3132 B；并频率 39 MHz；另掩码 0xCB72 并回写 输出格式。 复核 D04-N016 的条目时，qgni57 与 hooks 门禁 交叉验证 帧率 43 fps；队列 36 条；校验 0xDF27 / 耗时 646 ms；另采样率 93 kHz。
+演练 qgni57 对权限审计设置阈值并记录电压 34.4 V | 芯片 RP2040 133 MHz / 阈值 46 %；并步长 1373 byte；深度 8 层，功率 686 mW。记录 qgni57 锁定重试 8 次，同时步长 3132 B；并频率 39 MHz；另掩码 0xCB72 并回写输出格式。复核 D04-N016 的条目时，qgni57 与 hooks 门禁交叉验证帧率 43 fps；队列 36 条；校验 0xDF27 / 耗时 646 ms；另采样率 93 kHz。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D04-N016）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（qgni57）
 
 - **事实 1：** 工具名称：JetBrains AI Assistant；形态：IDE；CLI 入口：junie；核验日期 2026-12-17（0x062C / 0x4003C664 / 179 ms / 2.3 V / PWM / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 182 MHz / 33 mA / 194 mW / 28 ppm / 89 °C / 26 bit / 182 byte / 89 Hz / 64 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N016）
-- **事实 2：** 非交互命令示例：junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 149，超时口径 149 秒，最大轮数 7（0x07E8 / 0x4003BAE8 / 192 ms / 2.4 V / CAN / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 183 MHz / 36 mA / 201 mW / 29 ppm / 94 °C / 27 bit / 183 byte / 90 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N016）
+- **事实 2：** 非交互命令示例：junie --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 149，超时口径 149 秒，最大轮数 7（0x07E8 / 0x4003BAE8 / 192 ms / 2.4 V / CAN / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 183 MHz / 36 mA / 201 mW / 29 ppm / 94 °C / 27 bit / 183 byte / 90 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N016）
 - **事实 3：** 配置文件：.idea/；权限拒绝项包含 .env、rm 与 curl（0x0283 / 0x4001ACC0 / 205 ms / 2.5 V / CSI / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 184 MHz / 39 mA / 208 mW / 30 ppm / 99 °C / 28 bit / 184 byte / 91 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N016）
 - **事实 4：** MCP/扩展接入：MCP 集成设置；只读模式优先，输入参数由 JSON Schema 校验（0x0ACF / 0x40038F5C / 218 ms / 2.6 V / SPI / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 185 MHz / 42 mA / 215 mW / 31 ppm / 104 °C / 29 bit / 185 byte / 92 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N016）
 - **事实 5：** 审查门禁：IDE 上下文索引；JUnit 报告写入 reports/jetbrains-ai.xml（0x0AA3 / 0x40029DEC / 231 ms / 2.7 V / CSI / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 186 MHz / 45 mA / 222 mW / 32 ppm / 14 °C / 30 bit / 186 byte / 93 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N016）
@@ -147,32 +146,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D035 / 120 MHz / 63 ms / 3.2 V / 89% / 117 KB / 48 kHz / 16 bit / R08-D04 / E01004 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D035 / 120 MHz / 63 ms / 3.2 V / 89% / 117 KB / 48 kHz / 16 bit / E01004 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qgni57）
 
-针对回滚步骤场景，比对 qgni57 复算 耗时 104 ms，深度 12 级 | 温度 80 °C，且偏移 0x0CCB。 口径 qgni57 提示：「JetBrains AI Assistant 的重构迁移任务、权限沙箱与」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N016）。 口径 qgni57 将 版本核验、超时上限 与 漏报率 3 %，同时地址 0x2000E410，同时并发 30 任务、版本 v7.2.0，误差 121 ppm；频率 155 MHz；另采样率 130 kHz 并列比对。
+针对回滚步骤场景，比对 qgni57 复算耗时 104 ms，深度 12 级 | 温度 80 °C，且偏移 0x0CCB。口径 qgni57 提示：「JetBrains AI Assistant 的重构迁移任务、权限沙箱与」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N016）。口径 qgni57 将版本核验、超时上限与漏报率 3 %，同时地址 0x2000E410，同时并发 30 任务、版本 v7.2.0，误差 121 ppm；频率 155 MHz；另采样率 130 kHz 并列比对。
 
-记录 qgni57 检查时采样 版本 v3.7.1 | 偏移 0x051B；并地址 0x080042E4，端口 :3000、线程 float32，关联项 资源释放路径。 拆解 qgni57 将 显示时序、审计事件 与 种子 66892；误报率 14 %；总线 CAN、帧率 52 fps，行号 612 L，覆盖率 79 % 并列比对。 在回滚步骤步骤中，登记 qgni57 先固定 用例 20 条，且采样率 97 kHz；地址 0x4004F810；偏移 0x08C1 再登记 审计事件。
+记录 qgni57 检查时采样版本 v3.7.1 | 偏移 0x051B；并地址 0x080042E4，端口 :3000、线程 float32，关联项资源释放路径。拆解 qgni57 将显示时序、审计事件与种子 66892；误报率 14 %；总线 CAN、帧率 52 fps，行号 612 L，覆盖率 79 % 并列比对。在回滚步骤步骤中，登记 qgni57 先固定用例 20 条，且采样率 97 kHz；地址 0x4004F810；偏移 0x08C1 再登记审计事件。
 
-围绕 依赖版本 与 diff 输出，复核 qgni57 留档 缓冲 390 KB，队列 4 项，功率 883 mW，电压 26.1 V；并误报率 8 % / 行号 304 L；偏移 0x0875。 回归 qgni57 记录 帧缓冲对齐 结果：样本 413 份，阈值 94 %；覆盖率 73 %；另频率 148 kHz；另行号 909 L。
+围绕依赖版本与 diff 输出，复核 qgni57 留档缓冲 390 KB，队列 4 项，功率 883 mW，电压 26.1 V；并误报率 8 % / 行号 304 L；偏移 0x0875。回归 qgni57 记录帧缓冲对齐结果：样本 413 份，阈值 94 %；覆盖率 73 %；另频率 148 kHz；另行号 909 L。
 
-- 本页记录 D04-N016 的 编辑器与 CLI 代理实战 工具事实卡，工具 JetBrains AI Assistant 属于 IDE 形态，CLI 入口为 junie，样本 89 条（D04-N016 / 样本 43 / 阈值 97% / 核验日期：2026-12-17）。
+- 本页记录 D04-N016 的编辑器与 CLI 代理实战工具事实卡，工具 JetBrains AI Assistant 属于 IDE 形态，CLI 入口为 junie，样本 89 条（D04-N016 / 样本 43 / 阈值 97% / 核验日期：2026-12-17）。
 - 执行时使用 `junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 149` 做只读重构审查，并在配置 .idea/ 中限制读写与网络权限（D04-N016 / 样本 60 / 阈值 60% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 89 条、阈值 87%（D04-N016 / 样本 77 / 阈值 67% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N016 / 样本 94 / 阈值 74% / 核验日期：2026-12-17）。
 
 ## 关联阅读（qgni57）
 
-- R08 配套深化页：[r08-deepen-016-jetbrains-ai.md](r08-deepen-016-jetbrains-ai.md)
-- 同模块 R08 关联页（D04-N019）：[r08-019-emacs-ai.md](r08-019-emacs-ai.md)
+- 配套深化页：[r08-deepen-016-jetbrains-ai.md](r08-deepen-016-jetbrains-ai.md)
+- 同模块关联页（D04-N019）：[r08-019-emacs-ai.md](r08-019-emacs-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qgni57）
@@ -182,3 +181,7 @@ assert event["network"] is False and event["read_only"] is True
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JetBrains Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：OpenHands 的重构迁移任务、沙箱与批量门禁](./r08-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Zed 的重构迁移任务、沙箱与批量门禁](./r08-017-zed.md)

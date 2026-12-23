@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令（Arduino Nano V3 · R03-002）"
-description: "ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令（Arduino Nano V3）"
+description: "ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega328p"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Nano V3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令（Arduino Nano V3 · R03-002）
+# ATmega328P 工具链命令速查表：I2C 扫描与寄存器读写命令（Arduino Nano V3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 扫描与寄存器读写命令） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-002 焦点: A4/A5（PC4/PC5，I2C SDA/SCL）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 扫描与寄存器读写命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-002 焦点: I2C OLED（A4/PC4 SDA，A5/PC5 SCL）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 扫描与寄存器读写命令） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-002 焦点: A4/PC4 SDA / A5/PC5 SCL（TWI 硬件 I2C，需上拉）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 扫描与寄存器读写命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-002 焦点: 可选软件 I2C：任意 GPIO 位操作；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 扫描与寄存器读写命令） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-002 焦点: A4/A5（PC4/PC5，I2C SDA/SCL）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 扫描与寄存器读写命令） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A4/A5（PC4/PC5，I2C SDA/SCL）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 扫描与寄存器读写命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: I2C OLED（A4/PC4 SDA，A5/PC5 SCL）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 扫描与寄存器读写命令） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A4/PC4 SDA / A5/PC5 SCL（TWI 硬件 I2C，需上拉）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 扫描与寄存器读写命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: 可选软件 I2C：任意 GPIO 位操作；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 扫描与寄存器读写命令） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: A4/A5（PC4/PC5，I2C SDA/SCL）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · ATmega328P · I2C 工具链 | 核验日期 2026-12-16
+#  · ATmega328P · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
@@ -73,12 +71,12 @@ avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
-echo 'verify R03-002 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Nano V3 的「I2C 扫描与寄存器读写命令」排查清单查验 arduino-cli compile --fqbn arduino:avr:uno 与 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Nano V3 的「I2C 扫描与寄存器读写命令」排查清单查验 arduino-cli compile --fqbn arduino:avr:uno 与 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 扫描与寄存器读写命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（Arduino Nano V3）：围绕「I2C 扫描与寄存器读写命令」在 arduino-cli compile --fqbn arduino:avr:uno 上搭建最小复验，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并查验 `TWDR` 的读回值。
-- 任务 B：以 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 作交叉排查，对照 `TWCR` 与 `I2C OLED（A4/PC4 SDA，A5/PC5 SCL）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 作交叉排查，对照 `TWCR` 与 `I2C OLED（A4/PC4 SDA，A5/PC5 SCL）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWSR 状态 0x38：多主仲裁丢失」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ATmega328P | Arduino Nano V3
+#  复核命令单 | ATmega328P | Arduino Nano V3
 # 主题: I2C 扫描与寄存器读写命令 | 总线: I2C | 焦点: arduino-cli compile --fqbn arduino:avr:uno
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（A4/PC4 SDA，A5/PC5 SCL）；可选软件 I2C：任意 GPIO 位操作 | arduino-cli compile --fqbn arduino:avr:uno / avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 复用与电平核对 | R03-002-P892 |
-| 寄存器与标志 | TWAMR / TWSR | 示例地址 0x54；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-002-R579 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T051 |
-| 错误注入与恢复 | TWSR 状态 0x48：SLA+R 收到 NACK | 轮询超时 21 ms；清标志后重试并记录波形 | R03-002-E843 |
-| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Nano V3；保留日志/抓包/寄存器读回 | R03-002-C340 |
+| 本页引脚组合 | I2C OLED（A4/PC4 SDA，A5/PC5 SCL）；可选软件 I2C：任意 GPIO 位操作 | arduino-cli compile --fqbn arduino:avr:uno / avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 复用与电平核对 | |
+| 寄存器与标志 | TWAMR / TWSR | 示例地址 0x54；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWSR 状态 0x48：SLA+R 收到 NACK | 轮询超时 21 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Nano V3；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：I2C OLED（A4/PC4 SDA，A5/PC5 SCL） → TWAMR → TWSR 状态 0x48：SLA+R 收到 NACK → `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-atmega328p-i2c-7619；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x5C 0x91 0xB9 0x9B [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V107 |
-| V2 | `[S] 0x58 0x2D 0x16 0xA7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V992 |
-| V3 | `[S] 0x33 0xC4 0x30 0xED [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V165 |
-| V4 | `[S] 0x37 0xF0 0x08 0x10 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V014 |
-| V5 | `[S] 0x4B 0xB1 0x00 0xD8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V394 |
-| V6 | `[S] 0x1D 0xE3 0xF5 0x85 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V543 |
-| V7 | `[S] 0x35 0x84 0x3F 0xF0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V504 |
-| V8 | `[S] 0x61 0x67 0x08 0x70 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V009 |
+| V1 | `[S] 0x5C 0x91 0xB9 0x9B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x58 0x2D 0x16 0xA7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x33 0xC4 0x30 0xED [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x37 0xF0 0x08 0x10 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x4B 0xB1 0x00 0xD8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x1D 0xE3 0xF5 0x85 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x35 0x84 0x3F 0xF0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x61 0x67 0x08 0x70 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x54; SPEED=300000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=21
-echo 'R03-002 i2c atmega328p 302248'
+echo ' i2c atmega328p 302248'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 i2c atmega328p 302248'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-atmega328p-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-toolchain-003.md)
+- [上一轮同类速查表](./r02-atmega328p-toolchain-002.md)
+
+---
+
+**上一篇**：[ATmega328P 工具链命令速查表：CAN 固件烧录与回环测试命令（Arduino Uno](./r03-atmega328p-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 工具链命令速查表：I2C SDK 初始化与设备探测命令（ATmega328](./r03-atmega328p-toolchain-003.md)

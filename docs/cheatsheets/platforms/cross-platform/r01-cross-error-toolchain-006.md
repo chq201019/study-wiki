@@ -1,15 +1,13 @@
 ---
-title: "跨平台错误码对照 工具链命令速查表：烧录前检查（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-006）"
-description: "跨平台错误码对照 工具链命令速查表：烧录前检查；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与 各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台错误码对照工具链命令速查表：烧录前检查（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）"
+description: "跨平台错误码对照工具链命令速查表：烧录前检查；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台错误码对照 / ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC / 各平台官方工具链与 SDK 文档 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台错误码对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台错误码对照 工具链命令速查表：烧录前检查（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-006）
+# 跨平台错误码对照工具链命令速查表：烧录前检查（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）
 
-> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 
 ## 使用与核验建议
 
-本表用于 跨平台错误码对照 的「烧录前检查」核对：先确认供电/共地与 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于跨平台错误码对照的「烧录前检查」核对：先确认供电/共地与 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：防止烧错板/覆盖校准/安全位；量产记录。
 - 边界条件：升级失败恢复；密钥管理；版本兼容。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台错误码对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台错误码对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 - 各平台官方文档错误码 / Troubleshooting 章节（2026-12 核验）
 - ESP-IDF Troubleshooting / STM32CubeProgrammer UM2237 / pico-sdk FAQ
 - nRF Connect SDK Troubleshooting / avrdude 8.0 Manual / Keil C51 & SDCC Errors
-- 跨平台错误码对照 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台错误码对照官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ idf.py set-target esp32s3 && idf.py build && idf.py -p /dev/ttyACM0 flash monito
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-error-toolchain-005](./r01-cross-error-toolchain-005.md)
+
+---
+
+**上一篇**：[跨平台错误码对照工具链命令速查表：反汇编/尺寸（ESP32 / STM32 / RP2040](./r01-cross-error-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照工具链命令速查表：云台/OTA 发布（ESP32 / STM32 / RP20](./r01-cross-error-toolchain-007.md)

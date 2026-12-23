@@ -1,16 +1,12 @@
 ---
-title: "C04 借用与引用 r02-s22：结构体方法中的 &self 与 &mut self"
-description: "C04 借用与引用 r02-s22：结构体方法中的 &self 与 &mut self：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C04 借用与引用结构体方法中的 &self 与 &mut self"
+description: "C04 借用与引用 r02-s22：结构体方法中的 &self 与 &mut self：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c04"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C04 借用与引用 r02-s22：结构体方法中的 &self 与 &mut self
+# C04 借用与引用结构体方法中的 &self 与 &mut self
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C04 借用与引用｜类型：主章节｜节号：r02-s22
 
@@ -89,7 +85,7 @@ fn main() {
 }
 ```
 
-示例 1 为「结构体方法中的 &self 与 &mut self」构造了一个可直接运行的验证场景，先读代码预测输出再执行对照。 「结构体方法中的 &self 与 &mut self」预期输出：`a=r02-062 borrowed=true b=r02-062_raw_value borrowed=false`。 把这段代码迁移到自己的工程时，请为「结构体方法中的 &self 与 &mut self」补一条断言或单元测试固定当前行为。
+示例 1 为「结构体方法中的 &self 与 &mut self」构造了一个可直接运行的验证场景，先读代码预测输出再执行对照。「结构体方法中的 &self 与 &mut self」预期输出：`a=r02-062 borrowed=true b=r02-062_raw_value borrowed=false`。把这段代码迁移到自己的工程时，请为「结构体方法中的 &self 与 &mut self」补一条断言或单元测试固定当前行为。
 
 ### 示例 2：对比示例：验证「结构体方法中的 &self 与 &mut self」的边界与输出
 
@@ -104,7 +100,7 @@ fn main() {
 }
 ```
 
-示例 2 把「结构体方法中的 &self 与 &mut self」拆成初始化、核心操作与结果输出三段，逐段修改可以验证不同假设。 「结构体方法中的 &self 与 &mut self」预期输出：`tag=r02-062 values=[5, 11, 15] missing=false`。 你可以尝试改动「结构体方法中的 &self 与 &mut self」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
+示例 2 把「结构体方法中的 &self 与 &mut self」拆成初始化、核心操作与结果输出三段，逐段修改可以验证不同假设。「结构体方法中的 &self 与 &mut self」预期输出：`tag=r02-062 values=[5, 11, 15] missing=false`。你可以尝试改动「结构体方法中的 &self 与 &mut self」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
 
 ### 示例 3：命令行核验与复现：结构体方法中的 &self 与 &mut self
 
@@ -114,7 +110,7 @@ rustc --edition 2024 --crate-name check_r02_062 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-这段关于「结构体方法中的 &self 与 &mut self」的代码刻意避免外部依赖，方便在任意安装 1.85 工具链的机器上复现。 「结构体方法中的 &self 与 &mut self」执行提示：`「结构体方法中的 &self 与 &mut self」的 cargo check 退出码 0，edition 2024 下无错误`。 若「结构体方法中的 &self 与 &mut self」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
+这段关于「结构体方法中的 &self 与 &mut self」的代码刻意避免外部依赖，方便在任意安装 1.85 工具链的机器上复现。「结构体方法中的 &self 与 &mut self」执行提示：`「结构体方法中的 &self 与 &mut self」的 cargo check 退出码 0，edition 2024 下无错误`。若「结构体方法中的 &self 与 &mut self」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
 
 ## 三、常见坑与编译错误
 
@@ -144,13 +140,13 @@ rustc --edition 2024 --crate-name check_r02_062 --emit=metadata -
 
 ### 练习 3（概念）
 
-概念题：判断下列说法是否正确并说明理由——「只要记住语法就能安全使用 结构体方法中的 &self 与 &mut self」。
+概念题：判断下列说法是否正确并说明理由——「只要记住语法就能安全使用结构体方法中的 &self 与 &mut self」。
 
 参考答案：该说法不完整，结构体方法中的 &self 与 &mut self 需要结合编译期规则、运行时行为与工具链版本判断，iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择，只背语法容易忽略边界与报错线索。
 
 ### 练习 4（编程与调试）
 
-编程与调试任务：围绕「结构体方法中的 &self 与 &mut self」编写一个最小可运行程序，要求包含两个函数或两个模块，对正常输入、边界输入与错误输入分别给出可观察输出，并用断言或测试固定至少三条行为。 参考答案与验收标准：为「结构体方法中的 &self 与 &mut self」定义清晰的输入输出类型与错误类型，再实现核心函数与入口，检查正常、边界、错误三类用例均通过，命令输出与说明文档一致。 可参考「结构体方法中的 &self 与 &mut self」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
+编程与调试任务：围绕「结构体方法中的 &self 与 &mut self」编写一个最小可运行程序，要求包含两个函数或两个模块，对正常输入、边界输入与错误输入分别给出可观察输出，并用断言或测试固定至少三条行为。参考答案与验收标准：为「结构体方法中的 &self 与 &mut self」定义清晰的输入输出类型与错误类型，再实现核心函数与入口，检查正常、边界、错误三类用例均通过，命令输出与说明文档一致。可参考「结构体方法中的 &self 与 &mut self」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
 
 **自检清单**：(1) 写清「结构体方法中的 &self 与 &mut self」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「结构体方法中的 &self 与 &mut self」示例对照预期输出并记录工具链版本与命令；(3) 检查「结构体方法中的 &self 与 &mut self」是否触发常见编译错误或运行时边界并补测试；(4) 确认「结构体方法中的 &self 与 &mut self」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「结构体方法中的 &self 与 &mut self」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -169,3 +165,7 @@ rustc --edition 2024 --crate-name check_r02_062 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「结构体方法中的 &self 与 &mut self」参考 The Rust Programming Language: References and Borrowing（doc.rust-lang.org/book/ch04-02-references-and-borrowing.html，核验日期 2026-12-16）、Rust Reference: References（doc.rust-lang.org/reference/types/pointer.html，核验日期 2026-12-16）、std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）。「结构体方法中的 &self 与 &mut self」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C04 借用与引用借用冲突实战：遍历时修改集合](./r02-s21-borrow-conflict-iterate-modify.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C04 借用与引用字段级借用拆分：同一结构体多字段同时借用](./r02-s23-field-split-borrow.md)

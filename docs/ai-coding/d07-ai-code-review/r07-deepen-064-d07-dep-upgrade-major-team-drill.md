@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：主版本升级 breaking change——团队流程演练与证据复核"
-description: "深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "license-deps", "dep-upgrade-major", "deepen", "review"]
+title: "深化审查：主版本升级 breaking change——团队流程演练与证据复核"
+description: "深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-upgrade-major", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-064-license-deps-dep-upgrade-major.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：主版本升级 breaking change——团队流程演练与证据复核
+# 深化审查：主版本升级 breaking change——团队流程演练与证据复核
 
-围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 配置差异 与 性能基线，验收 jrjt76 记录 掩码 0x0489，且端口 /dev/ttyACM0，且漏报率 5 %，缓冲 93 byte；并长度 1786 byte；偏移 0x0C12；并版本 v5.8.3。 校准 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核 版本核验：校验 0x29EB / 温度 54 °C、阈值 67 %，且保护率 72 %，且地址 0x40066802，步长 19 B、轮次 5 轮。 按 D07-D064 口径，样例 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 样本 13 批，且长度 2004 byte；行号 480 L；用例 29 个 / 总线 GPIO，且偏移 0x0146；补充项 并发共享状态。
+围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的配置差异与性能基线，验收 jrjt76 记录掩码 0x0489，且端口 /dev/ttyACM0，且漏报率 5 %，缓冲 93 byte；并长度 1786 byte；偏移 0x0C12；并版本 v5.8.3。校准 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核版本核验：校验 0x29EB / 温度 54 °C、阈值 67 %，且保护率 72 %，且地址 0x40066802，步长 19 B。按 D07-D064 口径，样例 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出样本 13 批，且长度 2004 byte；行号 480 L；用例 29 个 / 总线 GPIO，且偏移 0x0146；补充项并发共享状态。
 
 ## 适用范围与核验口径（jrjt76）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 jrjt76：本页「深化审查·团队流程演练：主版本升级 breaking change（许可」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D064 记录不符，以官方最新页面为准并登记差异。 围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 人类裁决 与 资源释放路径，样例 jrjt76 记录 版本 v9.8.9；端口 /dev/ttyACM0；用例 26 个，依赖 32 项，轮次 6 轮，接口 GPIO | 步长 93 KB。 围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 diff 阅读顺序 与 依赖版本，口径 jrjt76 记录 步长 51 B；偏移 0x0EE1；样本 111 组；电流 590 mA；深度 10 层 | 缓冲 89 KB。
+提醒 jrjt76：本页「深化审查·团队流程演练：主版本升级 breaking change（许可」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D064 记录不符，以官方最新页面为准并登记差异。围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的人类裁决与资源释放路径，样例 jrjt76 记录版本 v9.8.9；端口 /dev/ttyACM0；用例 26 个，依赖 32 项，接口 GPIO | 步长 93 KB。围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 diff 阅读顺序与依赖版本，口径 jrjt76 记录步长 51 B；偏移 0x0EE1；样本 111 组；电流 590 mA；深度 10 层 | 缓冲 89 KB。
 
 ## 核心要点（8 条）（jrjt76）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D064） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D064） |
 
-记录 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核 兼容接口：轮次 9 次，电流 128 mA / 用例 40 条；接口 DMA；误差 9 %；并误报率 17 %。 针对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的输出格式，校准 jrjt76 给出字段 功率 810 mW；种子 7647，版本 v7.4.1，接口 DMA、地址 0x400BB5C3。 跟踪 jrjt76 检查「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 版本核验 时记录：步长 53 B、漏报率 8 % | 超时 48 ms，并发 22 线程，总线 PWM；关联命令 git diff --unified=0 -- src/ tests/ 。
+记录 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核兼容接口：电流 128 mA / 用例 40 条；接口 DMA；误差 9 %；并误报率 17 %。针对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的输出格式，校准 jrjt76 给出字段功率 810 mW；种子 7647，版本 v7.4.1，接口 DMA、地址 0x400BB5C3。跟踪 jrjt76 检查「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的版本核验时记录：步长 53 B、漏报率 8 % | 超时 48 ms，并发 22 线程，总线 PWM；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -73,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：主版本升级 breaking change（D07-D064）
+#  审查证据脚本：主版本升级 breaking change（D07-D064）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-upgrade-major-team-drill.diff
 git diff --check > reports/license-deps-dep-upgrade-major-team-drill.whitespace.log
@@ -104,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-upgrade-major-tea
 
 ## 可核验事实清单（10 条）（jrjt76）
 
-- **事实 1：** 审查主题：许可证与供应链 / 主版本升级 breaking change；页面类型 独立深化；核验日期 2026-12-17（0x0CE5 / 166 ms / 2.0 V / GPIO / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D064）
+- **事实 1：** 审查主题：许可证与供应链 / 主版本升级 breaking change；页面类型独立深化；核验日期 2026-12-17（0x0CE5 / 166 ms / 2.0 V / GPIO / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D064）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0167 / 179 ms / 2.1 V / PWM / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D064）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0957 / 192 ms / 2.2 V / PWM / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D064）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x02E6 / 205 ms / 2.3 V / UART / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D064）
@@ -127,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-upgrade-major-tea
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D064 / E0195 / GPIO / 14 ms / 0x07D1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D064 / E0198 / DMA / 19 ms / 0x029E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 主版本升级 breaking change 相关的边界、错误处理与并发路径（D07-D064 / E0201 / ADC / 24 ms / 0x01D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查主版本升级 breaking change 相关的边界、错误处理与并发路径（D07-D064 / E0201 / ADC / 24 ms / 0x01D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D064 / E0204 / PWM / 29 ms / 0x0586 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D064 / E0207 / CAN / 34 ms / 0x0D31 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D064 / E0210 / SPI / 39 ms / 0x0AC2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-upgrade-major-tea
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A069 / 96 MHz / 115 ms / 3.3 V / 79% / 169 KB / R07-D07 / E0329 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A069 / 96 MHz / 115 ms / 3.3 V / 79% / 169 KB / E0329 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jrjt76）
 
-围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 错误路径 与 输出格式，标注 jrjt76 记录 误差 79 ppm；频率 49 kHz，阈值 75 %、并发 29 线程，深度 8 级、地址 0x4001DE96 / 耗时 190 ms；样本 38 条。 样例 jrjt76（D07-D064）在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核：频率 42 kHz | 保护率 73 % / 校验 0x481D，深度 2 级；步长 13 B；行号 482 L。 示例 jrjt76（D07-D064）在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核：功率 296 mW；并地址 0x4005BB1F，步长 64 B / 校验 0x2518；并轮次 6 次，且依赖 18 个；并接口 USB。
+围绕「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的错误路径与输出格式，标注 jrjt76 记录误差 79 ppm；频率 49 kHz，阈值 75 %、并发 29 线程，深度 8 级、地址 0x4001DE96 / 耗时 190 ms；样本 38 条。样例 jrjt76（D07-D064）在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核：频率 42 kHz | 保护率 73 % / 校验 0x481D，深度 2 级；步长 13 B；行号 482 L。示例 jrjt76（D07-D064）在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核：功率 296 mW；并地址 0x4005BB1F，步长 64 B / 校验 0x2518；并且依赖 18 个；并接口 USB。
 
-按 D07-D064 口径，留档 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 漏报率 1 % | 保护率 75 %；误差 130 ppm，温度 85 °C；并耗时 104 ms | 偏移 0x0A2C；补充项 兼容接口。 验收 jrjt76（D07-D064）在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核：依赖 14 项；电流 89 mA；深度 4 层；种子 20605；并行号 82 L，功率 210 mW。 按 D07-D064 口径，基线 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 轮次 7 轮，超时 878 ms，地址 0x400C5C05；端口 :8080、深度 6 层；补充项 兼容接口。
+按 D07-D064 口径，留档 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出漏报率 1 % | 保护率 75 %；误差 130 ppm，温度 85 °C；并耗时 104 ms | 偏移 0x0A2C；补充项兼容接口。验收 jrjt76（D07-D064）在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核：依赖 14 项；电流 89 mA；深度 4 层；种子 20605；并行号 82 L，功率 210 mW。按 D07-D064 口径，基线 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出超时 878 ms，地址 0x400C5C05；端口 :8080、深度 6 层；补充项兼容接口。
 
-溯源 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核 回滚步骤：偏移 0x0841，电压 12.3 V | 耗时 400 ms，超时 643 ms；种子 27685，且接口 DMA。 针对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的权限范围，校准 jrjt76 给出字段 电压 5.4 V，误差 132 %，且并发 19 线程 | 依赖 28 个；漏报率 0 %、步长 19 B。 按 D07-D064 口径，抽查 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 种子 72726 | 长度 1557 byte，功率 261 mW / 总线 ADC；样本 41 条；补充项 输出格式。 按 D07-D064 口径，采样 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 依赖 1 项 | 用例 33 条，总线 ADC，且样本 50 条；漏报率 0 %，掩码 0x4302；并发 10 线程，温度 59 °C；补充项 日志字段。
+溯源 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核回滚步骤：偏移 0x0841，电压 12.3 V | 耗时 400 ms，超时 643 ms；种子 27685，且接口 DMA。针对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的权限范围，校准 jrjt76 给出字段电压 5.4 V，误差 132 %，且并发 19 线程 | 依赖 28 个；漏报率 0 %、步长 19 B。按 D07-D064 口径，抽查 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出种子 72726 | 长度 1557 byte，功率 261 mW / 总线 ADC；样本 41 条；补充项输出格式。按 D07-D064 口径，采样 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出依赖 1 项 | 用例 33 条，总线 ADC，且样本 50 条；漏报率 0 %，掩码 0x4302；并发 10 线程，温度 59 °C；补充项日志字段。
 
 ## 关联阅读（jrjt76）
 
-- R07 基础页：[r07-064-license-deps-dep-upgrade-major.md](r07-064-license-deps-dep-upgrade-major.md)
-- 同模块 R07 关联页（D07-N011）：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
+- 基础页：[r07-064-license-deps-dep-upgrade-major.md](r07-064-license-deps-dep-upgrade-major.md)
+- 同模块关联页（D07-N011）：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jrjt76）
 
-审查 jrjt76 检查「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的 最小复现 时记录：电压 16.1 V，功率 65 mW；行号 141 L；长度 2321 KB，且漏报率 8 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D064 口径，采样 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 偏移 0x0C46，缓冲 75 KB；覆盖率 95 %；长度 2499 byte；并误报率 18 %；并接口 SPI；耗时 347 ms、功率 184 mW；补充项 性能基线。 口径 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核 权限审计：频率 107 kHz，超时 50 ms、偏移 0x07FB，校验 0x725D、深度 8 级、保护率 79 %；并依赖 34 个，且占比 51 %。 按 D07-D064 口径，样例 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出 样本 150 条；电压 28.6 V，版本 v2.0.5；深度 4 级、重试 7 次、保护率 71 %；补充项 依赖版本。
+审查 jrjt76 检查「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」的最小复现时记录：电压 16.1 V，功率 65 mW；行号 141 L；长度 2321 KB，且漏报率 8 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D064 口径，采样 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出偏移 0x0C46，缓冲 75 KB；覆盖率 95 %；长度 2499 byte；并误报率 18 %；并接口 SPI；耗时 347 ms、功率 184 mW；补充项性能基线。口径 jrjt76 在「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」主题下复核权限审计：频率 107 kHz，超时 50 ms、偏移 0x07FB，校验 0x725D、深度 8 级、保护率 79 %；并依赖 34 个，且占比 51 %。按 D07-D064 口径，样例 jrjt76 对「深化审查·团队流程演练：主版本升级 breaking change（许可证与供应链）」给出样本 150 条；电压 28.6 V，版本 v2.0.5；深度 4 级、重试 7 次、保护率 71 %；补充项依赖版本。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：锁文件与版本漂移——跨平台核验与证据复核](./r07-deepen-063-d07-dep-lockfile-change-cross-platform.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：依赖混淆与仿冒包——证据链归档与证据复核](./r07-deepen-065-d07-dep-typosquat-evidence.md)

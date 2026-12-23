@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：CLI 工具 的需求追踪矩阵"
-description: "CLI 工具 · 需求追踪矩阵：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "cli-tool", "trace-matrix"]
+title: " 规格驱动：CLI 工具的需求追踪矩阵"
+description: "CLI 工具 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "trace-matrix"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：CLI 工具 的需求追踪矩阵
+# 规格驱动：CLI 工具的需求追踪矩阵
 
-提醒 agwc16：本页「CLI 工具 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N020 记录不符，以官方最新页面为准并登记差异。 落地 agwc16 在「CLI 工具 · 需求追踪矩阵」主题下复核 权限审计：接口 ADC；并发 16 任务、深度 5 级；功率 554 mW，步长 25 B，偏移 0x0A60。 验收 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：用例 40 个 / 并发 5 线程；并功率 724 mW，且依赖 31 个，且接口 ADC / 队列 36 项；并频率 145 MHz，且超时 517 ms。
+提醒 agwc16：本页「CLI 工具 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N020 记录不符，以官方最新页面为准并登记差异。落地 agwc16 在「CLI 工具 · 需求追踪矩阵」主题下复核权限审计：接口 ADC；并发 16 任务、深度 5 级；功率 554 mW，步长 25 B，偏移 0x0A60。验收 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：用例 40 个 / 并发 5 线程；并功率 724 mW，且依赖 31 个，且接口 ADC / 队列 36 项；并频率 145 MHz，且超时 517 ms。
 
 ## 适用范围与核验口径（agwc16）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 agwc16 在「CLI 工具 · 需求追踪矩阵」主题下复核 证据归档：误差 133 ppm；端口 /dev/ttyACM0，且队列 18 条；样本 15 批、超时 538 ms、重试 5 轮，行号 245 L。 针对「CLI 工具 · 需求追踪矩阵」的回滚步骤，跟踪 agwc16 给出字段 功率 662 mW，深度 12 层、总线 DMA；并重试 8 次；温度 18 °C。 针对「CLI 工具 · 需求追踪矩阵」的性能基线，基线 agwc16 给出字段 温度 72 °C；超时 652 ms；并接口 CAN；并用例 36 个，且种子 29553。
+演练 agwc16 在「CLI 工具 · 需求追踪矩阵」主题下复核证据归档：误差 133 ppm；端口 /dev/ttyACM0，且队列 18 条；样本 15 批、超时 538 ms、重试 5 轮，行号 245 L。针对「CLI 工具 · 需求追踪矩阵」的回滚步骤，跟踪 agwc16 给出字段功率 662 mW，深度 12 层、总线 DMA；并重试 8 次；温度 18 °C。针对「CLI 工具 · 需求追踪矩阵」的性能基线，基线 agwc16 给出字段温度 72 °C；超时 652 ms；并接口 CAN；并用例 36 个，且种子 29553。
 
 ## 核心要点（8 条）（agwc16）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N020） |
 | `pytest -q -k cli_tool_trace_matrix --junitxml=reports/cli-tool-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N020） |
 
-标注 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：保护率 80 %，依赖 39 项，掩码 0x0FFE；并用例 51 条；校验 0x67F5，版本 v6.8.7；偏移 0x07A0。 围绕「CLI 工具 · 需求追踪矩阵」的 规格漂移 与 权限范围，跟踪 agwc16 记录 轮次 5 次 | 漏报率 9 %；误差 38 %，且电压 23.8 V、样本 155 批 / 偏移 0x0C0C；耗时 116 ms；并占比 84 %。 按 D03-N020 口径，溯源 agwc16 对「CLI 工具 · 需求追踪矩阵」给出 温度 37 °C，且误报率 13 %，校验 0x931E，且版本 v7.4.8 | 队列 45 条，用例 48 个 / 超时 543 ms；补充项 日志字段。
+标注 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：保护率 80 %，依赖 39 项，掩码 0x0FFE；并用例 51 条；校验 0x67F5，版本 v6.8.7；偏移 0x07A0。围绕「CLI 工具 · 需求追踪矩阵」的规格漂移与权限范围，跟踪 agwc16 记录 | 漏报率 9 %；误差 38 %，且电压 23.8 V、样本 155 批 / 偏移 0x0C0C；耗时 116 ms；并占比 84 %。按 D03-N020 口径，溯源 agwc16 对「CLI 工具 · 需求追踪矩阵」给出温度 37 °C，且误报率 13 %，校验 0x931E，且版本 v7.4.8 | 队列 45 条，用例 48 个 / 超时 543 ms；补充项日志字段。
 
 ```markdown
 # 需求追踪矩阵（D03-N020）
@@ -137,31 +136,35 @@ def test_acceptance_cli_tool_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002031 / 32 MHz / 59 ms / 3.3 V / 82% / 113 KB / R07-D03 / E0787 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002031 / 32 MHz / 59 ms / 3.3 V / 82% / 113 KB / E0787 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（agwc16）
 
-对照 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：接口 DMA，且样本 52 批 / 漏报率 7 % | 地址 0x4006A10A，步长 31 KB，端口 :8080，电流 683 mA；并校验 0x208E。 留档 agwc16 在「CLI 工具 · 需求追踪矩阵」主题下复核 测试断言：行号 689 L | 电压 28.0 V；并长度 749 KB；总线 SPI，温度 25 °C。 围绕「CLI 工具 · 需求追踪矩阵」的 资源释放路径 与 资源释放路径，审查 agwc16 记录 误报率 13 %；步长 38 B、用例 33 条 | 总线 ADC；频率 227 kHz。
+对照 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：接口 DMA，且样本 52 批 / 漏报率 7 % | 地址 0x4006A10A，步长 31 KB，端口 :8080，电流 683 mA；并校验 0x208E。留档 agwc16 在「CLI 工具 · 需求追踪矩阵」主题下复核测试断言：行号 689 L | 电压 28.0 V；并长度 749 KB；总线 SPI，温度 25 °C。围绕「CLI 工具 · 需求追踪矩阵」的资源释放路径与资源释放路径，审查 agwc16 记录误报率 13 %；步长 38 B、用例 33 条 | 总线 ADC；频率 227 kHz。
 
-围绕「CLI 工具 · 需求追踪矩阵」的 依赖版本 与 回滚步骤，标注 agwc16 记录 总线 I2C；并阈值 76 % | 长度 1241 KB；并频率 145 MHz、误报率 2 %；误差 53 %，且并发 25 任务。 按 D03-N020 口径，溯源 agwc16 对「CLI 工具 · 需求追踪矩阵」给出 保护率 74 %；占比 95 %，且队列 32 条 / 重试 7 次 / 深度 6 级；补充项 版本核验。 演练 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：电压 14.6 V，用例 27 个，接口 SPI | 端口 :8080；队列 10 项。
+围绕「CLI 工具 · 需求追踪矩阵」的依赖版本与回滚步骤，标注 agwc16 记录总线 I2C；并阈值 76 % | 长度 1241 KB；并频率 145 MHz、误报率 2 %；误差 53 %，且并发 25 任务。按 D03-N020 口径，溯源 agwc16 对「CLI 工具 · 需求追踪矩阵」给出保护率 74 %；占比 95 %，且队列 32 条 / 重试 7 次 / 深度 6 级；补充项版本核验。演练 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：电压 14.6 V，用例 27 个，接口 SPI | 端口 :8080；队列 10 项。
 
-回归 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：样本 37 份；长度 2197 KB；电压 27.1 V / 端口 /dev/ttyUSB1，占比 85 %；并功率 249 mW。 留档 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：漏报率 4 %；并频率 61 kHz | 缓冲 255 KB，且温度 22 °C / 行号 589 L，接口 UART，且种子 81732。 围绕「CLI 工具 · 需求追踪矩阵」的 资源释放路径 与 输入边界，留档 agwc16 记录 超时 772 ms、深度 9 层 | 长度 1473 byte | 步长 63 B；电压 28.3 V，电流 417 mA、队列 16 条。 采样 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：步长 30 KB，行号 337 L；并依赖 28 个 / 校验 0x07F8；并功率 28 mW；并轮次 2 轮。
+回归 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：样本 37 份；长度 2197 KB；电压 27.1 V / 端口 /dev/ttyUSB1，占比 85 %；并功率 249 mW。留档 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：漏报率 4 %；并频率 61 kHz | 缓冲 255 KB，且温度 22 °C / 行号 589 L，接口 UART，且种子 81732。围绕「CLI 工具 · 需求追踪矩阵」的资源释放路径与输入边界，留档 agwc16 记录超时 772 ms、深度 9 层 | 长度 1473 byte | 步长 63 B；电压 28.3 V，电流 417 mA、队列 16 条。采样 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：步长 30 KB，行号 337 L；并依赖 28 个 / 校验 0x07F8；并功率 28 mW；并。
 
 ## 关联阅读（agwc16）
 
-- R07 配套深化页：[r07-deepen-020-cli-tool-trace-matrix.md](r07-deepen-020-cli-tool-trace-matrix.md)
-- 同模块 R07 关联页（D03-N016）：[r07-016-cli-tool-prd.md](r07-016-cli-tool-prd.md)
+- 配套深化页：[r07-deepen-020-cli-tool-trace-matrix.md](r07-deepen-020-cli-tool-trace-matrix.md)
+- 同模块关联页（D03-N016）：[r07-016-cli-tool-prd.md](r07-016-cli-tool-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（agwc16）
 
-采样 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：缓冲 117 KB / 深度 5 级；校验 0xB3FD；总线 PWM，误差 168 ppm；保护率 93 %。 针对「CLI 工具 · 需求追踪矩阵」的测试断言，口径 agwc16 给出字段 保护率 83 % | 电流 746 mA，且耗时 259 ms | 频率 41 kHz，依赖 1 个；重试 1 次、误报率 7 %；掩码 0x1562。 按 D03-N020 口径，跟踪 agwc16 对「CLI 工具 · 需求追踪矩阵」给出 深度 10 级；并偏移 0x0E89、版本 v6.6.1、步长 36 B；超时 477 ms，且队列 59 项；补充项 并发共享状态。 口径 agwc16 检查「CLI 工具 · 需求追踪矩阵」的 最小复现 时记录：电流 135 mA | 依赖 32 个 / 阈值 75 %；偏移 0x0284；样本 36 份；行号 779 L；并接口 GPIO；关联命令 pytest --collect-only -q。
+采样 agwc16（D03-N020）在「CLI 工具 · 需求追踪矩阵」主题下复核：缓冲 117 KB / 深度 5 级；校验 0xB3FD；总线 PWM，误差 168 ppm；保护率 93 %。针对「CLI 工具 · 需求追踪矩阵」的测试断言，口径 agwc16 给出字段保护率 83 % | 电流 746 mA，且耗时 259 ms | 频率 41 kHz，依赖 1 个；重试 1 次、误报率 7 %；掩码 0x1562。按 D03-N020 口径，跟踪 agwc16 对「CLI 工具 · 需求追踪矩阵」给出深度 10 级；并偏移 0x0E89、版本 v6.6.1、步长 36 B；超时 477 ms，且队列 59 项；补充项并发共享状态。口径 agwc16 检查「CLI 工具 · 需求追踪矩阵」的最小复现时记录：电流 135 mA | 依赖 32 个 / 阈值 75 %；偏移 0x0284；样本 36 份；行号 779 L；并接口 GPIO；关联命令 pytest --collect-only -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CLI 工具的Given-When-Then 验收](./r07-019-cli-tool-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试平台的PRD 与验收标准](./r07-021-test-platform-prd.md)

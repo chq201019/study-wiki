@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 引脚映射速查表：PG0–PG7（Allwinner D1 · R01-005）"
-description: "全志 H3/H6/A64/D1 引脚映射速查表：PG0–PG7；适用 Allwinner D1 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 引脚映射速查表：PG0–PG7（Allwinner D1）"
+description: "全志 H3/H6/A64/D1 引脚映射速查表：PG0–PG7；适用 Allwinner D1 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner D1 / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 引脚映射速查表：PG0–PG7（Allwinner D1 · R01-005）
+# 全志 H3/H6/A64/D1 引脚映射速查表：PG0–PG7（Allwinner D1）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Allwinner D1）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Allwinner D1）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| PG0–PG7 | GPIOG 组（bank6）/ 外设（H3/H6 等） | H3/H6 有 PG 组；D1 端口表不同；全局编号按 bank 顺序计算 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| microSD / eMMC | 启动介质（按板卡） | 写卡用 dd 时确认 /dev/sdX 设备名，避免覆盖系统盘；'sync' 后拔卡 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| PA4 / PA5 | UART0 TX/RX（调试串口 /dev/ttyS0 常见） | 控制台默认占用；要作普通 UART 需改 cmdline 去掉 console；3.3V TTL | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| PC0–PC3 | SPI0 MOSI/MISO/CLK/CS | 启用 spidev 节点；SPI 模式/速率匹配从机；CS 上拉 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| PB0–PB7 | GPIOB 组（bank1）/ I2C / SPI / UART（按型号） | H3/H6/A64 的 PB 组功能不同；D1 的 PB 组用于外设复用 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| PF2 / PF4 | SDC0 数据/时钟（SD 卡） | SD 卡启动介质；使用 SDIO 时不可作 GPIO；上拉/走线按 SoC 设计指南 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PG0–PG7 | GPIOG 组（bank6）/ 外设（H3/H6 等） | H3/H6 有 PG 组；D1 端口表不同；全局编号按 bank 顺序计算 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| microSD / eMMC | 启动介质（按板卡） | 写卡用 dd 时确认 /dev/sdX 设备名，避免覆盖系统盘；'sync' 后拔卡 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PA4 / PA5 | UART0 TX/RX（调试串口 /dev/ttyS0 常见） | 控制台默认占用；要作普通 UART 需改 cmdline 去掉 console；3.3V TTL | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PC0–PC3 | SPI0 MOSI/MISO/CLK/CS | 启用 spidev 节点；SPI 模式/速率匹配从机；CS 上拉 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PB0–PB7 | GPIOB 组（bank1）/ I2C / SPI / UART（按型号） | H3/H6/A64 的 PB 组功能不同；D1 的 PB 组用于外设复用 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PF2 / PF4 | SDC0 数据/时钟（SD 卡） | SD 卡启动介质；使用 SDIO 时不可作 GPIO；上拉/走线按 SoC 设计指南 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 引脚与总线排查片段（R01）
+# 全志 H3/H6/A64/D1 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-本表用于 全志 H3/H6/A64/D1 的「PG0–PG7」核对：先确认供电/共地与 Allwinner D1 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于全志 H3/H6/A64/D1 的「PG0–PG7」核对：先确认供电/共地与 Allwinner D1 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：H3/H6 有 PG 组；D1 端口表不同；全局编号按 bank 顺序计算。
 - 边界条件：写卡用 dd 时确认 /dev/sdX 设备名，避免覆盖系统盘；`sync` 后拔卡。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「PG0–PG7」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「PG0–PG7」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「PG0–PG7」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-allwinner-pinout-010](./r01-allwinner-pinout-010.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：PC0–PC3（MangoPi MQ-R (D1](./r01-allwinner-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：PA0–PA7（Orange Pi PC (H3](./r01-allwinner-pinout-006.md)

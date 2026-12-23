@@ -1,15 +1,13 @@
 ---
-title: "经典 8051 API 对照速查表：UART 初始化/发送（AT89C51 · R01-001）"
-description: "经典 8051 API 对照速查表：UART 初始化/发送；适用 AT89C51 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "经典 8051 API 对照速查表：UART 初始化/发送（AT89C51）"
+description: "经典 8051 API 对照速查表：UART 初始化/发送；适用 AT89C51 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "经典 8051 / AT89C51 / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92"
@@ -20,9 +18,9 @@ sources:
   - "经典 8051 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# 经典 8051 API 对照速查表：UART 初始化/发送（AT89C51 · R01-001）
+# 经典 8051 API 对照速查表：UART 初始化/发送（AT89C51）
 
-> **适用型号/版本**：经典 8051（代表型号：AT89C51）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：经典 8051（代表型号：AT89C51）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **低功耗/空闲模式**：Keil C51：`Keil: PCON |= 0x01; // IDL 空闲；PCON |= 0x02; // PD 掉电`；SDCC：`SDCC: 相同；STC8 可能有 PCON2/额外控制`；差异/注意：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数。
 8. **I2C 主机（软件模拟）** — Keil C51 写法：Keil: sbit SDA=P2^1; sbit SCL=P2^0; 延时+SDA/SCL 时序；SDCC 写法：SDCC: __sbit 定义；或 STC8 硬件 I2C（I2CCFG/I2CMSCR/...）；迁移边界：需上拉 4.7kΩ；软件 I2C 需准确延时/应答；STC8 硬件 I2C 寄存器复杂但省 CPU；注意初始化顺序/时钟与错误返回。
 9. **定时器初始化**：Keil C51 → Keil: TMOD = 0x01; TH0 = 0xFC; TL0 = 0x18; TR0 = 1; ET0 = 1;；SDCC → SDCC: 相同 SFR 名（REG51.H）；STC: AUXR / T4T3M 等扩展；关键差异：12T 与 STC 1T 模式时钟不同；初值重算；中断需 EA=1；STC15/8 需查 AUXR 分频；封装时保留统一错误码与超时。
-10. **编译器差异（Keil vs SDCC）**：Keil C51：`Keil: `sfr`/`sbit`/`interrupt n`/`using n`/`_nop_()`/`bit`；`<reg51.h>``；SDCC：`SDCC: `__sfr __at`/`__sbit __at`/`__interrupt(n)`/`__using(n)`/`__asm nop __endasm`；`<8051.h>``；差异/注意：代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对。
+10. **编译器差异（Keil vs SDCC）**：Keil C51：`Keil: `sfr`/`sbit`/`interrupt n`/`using n`/`_nop_`/`bit`；`<reg51.h>``；SDCC：`SDCC: `__sfr __at`/`__sbit __at`/`__interrupt(n)`/`__using(n)`/`__asm nop __endasm`；`<8051.h>``；差异/注意：代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对。
 11. **ADC 读取** — Keil C51 写法：Keil (STC8): ADC_CONTR = ...; while(!(ADC_CONTR & 0x20)); result = (ADC_RES<<4)|(ADC_RESL);；SDCC 写法：SDCC: 同 SFR 名（使用 STC8 头文件）；STC15 用 P1ASF/ADC_CONTR/10-bit；迁移边界：STC15 10-bit、STC8 12-bit；通道/速度/输入高阻配置；经典 8051 无内置 ADC，需外接 ADC0832 等；注意初始化顺序/时钟与错误返回。
 12. **端口定义/输出**：Keil C51 → Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；SDCC → SDCC: __sfr __at(0x90) P1; __sbit __at(0x90) LED; LED = 0; / <8051.h>/<STC8H.H>；关键差异：Keil 与 SDCC 关键字/头文件不同；8051 P0 开漏；位数/位寻址地址；STC 端口模式寄存器；封装时保留统一错误码与超时。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* 经典 8051 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* 经典 8051 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -84,17 +82,17 @@ void timer0_isr(void) interrupt 1 {
 
 ## 使用与核验建议
 
-本页聚焦 经典 8051 的「UART 初始化/发送」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 AT89C51 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦经典 8051 的「UART 初始化/发送」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 AT89C51 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：SMOD 波特率加倍位 PCON；11.0592MHz 常用；STC15/8 1T/多串口寄存器不同；中断方式收发。
 - 边界条件：外部脉冲频率上限/最小脉宽；GATE 门控；计数溢出中断；施密特/电平兼容。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「UART 初始化/发送」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「UART 初始化/发送」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「UART 初始化/发送」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-classic51-api-003](./r01-classic51-api-003.md)
+
+---
+
+**返回目录**：[目录](./index.md) ｜ **下一篇**：[经典 8051 API 对照速查表：端口定义/输出（AT89S52）](./r01-classic51-api-002.md)

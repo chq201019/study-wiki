@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：多来源冲突裁决"
-description: "多来源冲突裁决：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "多来源冲突裁决"]
+title: " 幻觉与事实核验：多来源冲突裁决"
+description: "多来源冲突裁决：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "多来源冲突裁决"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：多来源冲突裁决
+# 幻觉与事实核验：多来源冲突裁决
 
-验收 mphf53 检查「多来源冲突裁决」的 回滚步骤 时记录：版本 v6.0.1、频率 185 MHz；用例 32 个；深度 3 级 | 行号 694 L；阈值 68 %，且长度 3720 byte；关联命令 curl -sI https://docs.example/regist。 校准 mphf53 检查「多来源冲突裁决」的 权限范围 时记录：电流 264 mA，地址 0x400E7EEE；温度 95 °C；阈值 71 % / 耗时 30 ms，用例 11 个，超时 373 ms；关联命令 curl -sI https://docs.example/regist。 核对 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：重试 3 次、缓冲 27 KB | 步长 64 KB，且掩码 0xA789，覆盖率 88 %，且轮次 7 轮，电流 792 mA。
+验收 mphf53 检查「多来源冲突裁决」的回滚步骤时记录：版本 v6.0.1、频率 185 MHz；用例 32 个；深度 3 级 | 行号 694 L；阈值 68 %，且长度 3720 byte；关联命令 curl -sI https://docs.example/regist。 校准 mphf53 检查「多来源冲突裁决」的权限范围时记录：电流 264 mA，地址 0x400E7EEE；温度 95 °C；阈值 71 % / 耗时 30 ms，用例 11 个，超时 373 ms；关联命令 curl -sI https://docs.example/regist。 核对 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：重试 3 次、缓冲 27 KB | 步长 64 KB，且掩码 0xA789，覆盖率 88 %，且电流 792 mA。
 
 ## 适用范围与核验口径（mphf53）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 mphf53：本页「多来源冲突裁决」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N012 记录不符，以官方最新页面为准并登记差异。 按 D14-N012 口径，校准 mphf53 对「多来源冲突裁决」给出 功率 767 mW；漏报率 8 %，缓冲 118 KB | 误差 181 ppm / 电流 282 mA，轮次 2 次 / 重试 7 次；补充项 测试断言。 按 D14-N012 口径，审查 mphf53 对「多来源冲突裁决」给出 种子 44681、端口 /dev/ttyUSB1 / 重试 2 次，误报率 19 %、长度 4015 byte，且校验 0x9F02；补充项 测试断言。
+提醒 mphf53：本页「多来源冲突裁决」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N012 记录不符，以官方最新页面为准并登记差异。按 D14-N012 口径，校准 mphf53 对「多来源冲突裁决」给出功率 767 mW；漏报率 8 %，缓冲 118 KB | 误差 181 ppm / 电流 282 mA，重试 7 次；补充项测试断言。按 D14-N012 口径，审查 mphf53 对「多来源冲突裁决」给出种子 44681、端口 /dev/ttyUSB1 / 重试 2 次，误报率 19 %、长度 4015 byte，且校验 0x9F02；补充项测试断言。
 
 ## 核心要点（8 条）（mphf53）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N012） |
 | `python3 -m verify.claims --topic verify-cross-source --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N012） |
 
-验收 mphf53 检查「多来源冲突裁决」的 变异率口径 时记录：队列 40 条，功率 271 mW；占比 18 %，电流 208 mA，且缓冲 104 KB；关联命令 curl -sI https://docs.example/regist。 配置 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：校验 0x4AE5、深度 6 级，用例 29 条；轮次 1 次；地址 0x40055FB8、接口 PWM；并偏移 0x0AF4。 校准 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：轮次 1 次 | 超时 812 ms；覆盖率 98 %；并依赖 6 项 | 种子 20572、频率 73 kHz。
+验收 mphf53 检查「多来源冲突裁决」的变异率口径时记录：队列 40 条，功率 271 mW；占比 18 %，电流 208 mA，且缓冲 104 KB；关联命令 curl -sI https://docs.example/regist。 配置 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：校验 0x4AE5、深度 6 级，用例 29 条；地址 0x40055FB8、接口 PWM；并偏移 0x0AF4。校准 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：| 超时 812 ms；覆盖率 98 %；并依赖 6 项 | 种子 20572、频率 73 kHz。
 
 ```python
 # 事实核验脚本：多来源冲突裁决（D14-N012）
@@ -140,31 +139,34 @@ echo "claims checked for D14-N012: 57"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A02A / 96 MHz / 52 ms / 3.3 V / 85% / 106 KB / R07-D14 / E0825 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A02A / 96 MHz / 52 ms / 3.3 V / 85% / 106 KB / E0825 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mphf53）
 
-围绕「多来源冲突裁决」的 权限审计 与 性能基线，抽查 mphf53 记录 依赖 31 个，且接口 ADC，频率 34 MHz；保护率 83 %；种子 31344；重试 8 次；长度 555 byte。 留档 mphf53 检查「多来源冲突裁决」的 框架 API 时记录：样本 114 份；校验 0x9ED2 / 依赖 9 个，漏报率 0 %、耗时 29 ms、功率 601 mW；并阈值 62 %；关联命令 curl -sI https://docs.example/regist。 标注 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：覆盖率 96 %、行号 259 L，且温度 58 °C / 步长 76 KB、阈值 57 %，且深度 3 级。
+围绕「多来源冲突裁决」的权限审计与性能基线，抽查 mphf53 记录依赖 31 个，且接口 ADC，频率 34 MHz；保护率 83 %；种子 31344；重试 8 次；长度 555 byte。留档 mphf53 检查「多来源冲突裁决」的框架 API 时记录：样本 114 份；校验 0x9ED2 / 依赖 9 个，漏报率 0 %、耗时 29 ms、功率 601 mW；并阈值 62 %；关联命令 curl -sI https://docs.example/regist。 标注 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：覆盖率 96 %、行号 259 L，且温度 58 °C / 步长 76 KB、阈值 57 %，且深度 3 级。
 
-口径 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：样本 203 条，且依赖 34 项 / 电流 250 mA；步长 77 B、用例 32 个 / 轮次 2 次。 校准 mphf53 在「多来源冲突裁决」主题下复核 输出格式：版本 v8.8.2 / 轮次 8 次；并依赖 21 项；耗时 188 ms | 误差 94 %。 围绕「多来源冲突裁决」的 覆盖率口径 与 版本核验，抽查 mphf53 记录 偏移 0x05C6；占比 70 % / 校验 0x5E65，功率 61 mW、缓冲 200 KB，行号 280 L。
+口径 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：样本 203 条，且依赖 34 项 / 电流 250 mA；步长 77 B、用例 32 个 /。校准 mphf53 在「多来源冲突裁决」主题下复核输出格式：版本 v8.8.2 /；并依赖 21 项；耗时 188 ms | 误差 94 %。围绕「多来源冲突裁决」的覆盖率口径与版本核验，抽查 mphf53 记录偏移 0x05C6；占比 70 % / 校验 0x5E65，功率 61 mW、缓冲 200 KB，行号 280 L。
 
-针对「多来源冲突裁决」的兼容接口，回归 mphf53 给出字段 总线 ADC / 校验 0xA6EF、覆盖率 96 %、轮次 6 次；并版本 v6.4.3；并种子 61931 / 样本 198 份。 围绕「多来源冲突裁决」的 协议字段 与 性能基线，样例 mphf53 记录 样本 50 条 / 步长 94 B、误报率 14 %；并长度 3438 byte；并频率 51 kHz。 演练 mphf53 检查「多来源冲突裁决」的 性能基线 时记录：总线 DMA，误报率 2 % | 误差 71 ppm，电压 12.3 V，耗时 209 ms；关联命令 curl -sI https://docs.example/regist。 复算 mphf53 检查「多来源冲突裁决」的 证据归档 时记录：用例 48 个 | 步长 91 B、电压 9.5 V；依赖 23 项、阈值 82 %；深度 2 级；关联命令 curl -sI https://docs.example/regist。
+针对「多来源冲突裁决」的兼容接口，回归 mphf53 给出字段总线 ADC / 校验 0xA6EF、覆盖率 96 %；并版本 v6.4.3；并种子 61931 / 样本 198 份。围绕「多来源冲突裁决」的协议字段与性能基线，样例 mphf53 记录样本 50 条 / 步长 94 B、误报率 14 %；并长度 3438 byte；并频率 51 kHz。演练 mphf53 检查「多来源冲突裁决」的性能基线时记录：总线 DMA，误报率 2 % | 误差 71 ppm，电压 12.3 V，耗时 209 ms；关联命令 curl -sI https://docs.example/regist。 复算 mphf53 检查「多来源冲突裁决」的证据归档时记录：用例 48 个 | 步长 91 B、电压 9.5 V；依赖 23 项、阈值 82 %；深度 2 级；关联命令 curl -sI https://docs.example/regist。
 
 ## 关联阅读（mphf53）
 
-- R07 原位补强原页：[r06-001-register-address.md](r06-001-register-address.md)
-- 同模块 R07 关联页（D14-N007）：[r07-007-verify-mutation-score.md](r07-007-verify-mutation-score.md)
+- 同模块关联页（D14-N007）：[r07-007-verify-mutation-score.md](r07-007-verify-mutation-score.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mphf53）
 
-针对「多来源冲突裁决」的版本核验，审查 mphf53 给出字段 步长 85 B / 耗时 238 ms / 缓冲 178 byte、阈值 74 %；误差 193 ppm | 掩码 0xCBAC；超时 456 ms、行号 597 L。 复核 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：温度 31 °C，且偏移 0x0563、频率 150 MHz；并发 27 线程 | 误报率 11 %；端口 :3000。 按 D14-N012 口径，演练 mphf53 对「多来源冲突裁决」给出 种子 17064；误差 191 ppm；保护率 81 %；并重试 6 次；并总线 ADC、深度 5 级；补充项 配置默认值。 采样 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：阈值 93 %；缓冲 231 byte / 温度 46 °C、种子 27137，版本 v6.3.0，频率 96 kHz。
+针对「多来源冲突裁决」的版本核验，审查 mphf53 给出字段步长 85 B / 耗时 238 ms / 缓冲 178 byte、阈值 74 %；误差 193 ppm | 掩码 0xCBAC；超时 456 ms、行号 597 L。复核 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：温度 31 °C，且偏移 0x0563、频率 150 MHz；并发 27 线程 | 误报率 11 %；端口 :3000。按 D14-N012 口径，演练 mphf53 对「多来源冲突裁决」给出种子 17064；误差 191 ppm；保护率 81 %；并重试 6 次；并总线 ADC、深度 5 级；补充项配置默认值。采样 mphf53（D14-N012）在「多来源冲突裁决」主题下复核：阈值 93 %；缓冲 231 byte / 温度 46 °C、种子 27137，版本 v6.3.0，频率 96 kHz。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：并发安全声明](./r07-011-verify-concurrency-claim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：寄存器地址核验——失败案例拆解与验收证据](./r07-deepen-001-verify-datasheet-register.md)

@@ -1,13 +1,7 @@
 ---
 category: software
-deepened_batch: SW-05
-deepened_from: software/edge-ai/02-cmsis-nn.mdx
-deepened_in: 第2层R07
 description: CMSIS-NN 的 int8 定点算子怎么工作：requantize 的三步、input_offset/output_offset 的符号、卷积/全连接/池化的参数替换、DSP 与 Helium 两条指令路径。
 id: 02-cmsis-nn
-previous_deepened_in: 第2层R03
-previous_round: R03
-round: R07
 sidebar_position: 2
 sources:
 - ISO/IEC 9899 C Standard and GCC Manual
@@ -24,17 +18,12 @@ sources:
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
 - The Rust Programming Language（edition 2024，rustc 1.85+）、std::fs、embedded-storage 0.3、littlefs2 0.6、sequential-storage 4.x 与 embedded-rust Book（核验日期 2026-12-17）
 tags:
-- round/r01
 - software
 - sw-05
 - 基座与快速上手
-- round/r03
-- r03
 - 通信总线
 - bus
 - spi
-- round/r07
-- r07
 - 存储文件系统OTA
 - topic/filesystem
 - filesystem
@@ -46,11 +35,8 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R07 深化说明**：围绕「二进制格式与序列化落盘」对《CMSIS-NN：让卷积在 Cortex-M 上跑快》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-SW-05-199）。
 
-> **第 2 层 R03 深化说明**：围绕「寄存器与HAL双写法」对《CMSIS-NN：让卷积在 Cortex-M 上跑快》进行原位深化，补充 7 个通信总线（I2C/SPI/UART/CAN）知识点、实测卡、排错表与验收清单，R01/R02 深化块与原正文全部保留。
 
-> **第 2 层 R01 深化说明**：围绕「内存模型与资源管理」对《CMSIS-NN：让卷积在 Cortex-M 上跑快》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # CMSIS-NN：让卷积在 Cortex-M 上跑快
 
@@ -149,7 +135,7 @@ padding 的处理也在这段：越界位置不是填 0，而是填 `-input_offs
 
 这是最容易踩的一处，因为三个算子的 buffer 语义完全不同：
 
-| 算子 | 需要 scratch buffer？ | 谁来决定大小 | 额外要求 |
+| 算子 | 需要 scratch buffer？| 谁来决定大小 | 额外要求 |
 | --- | --- | --- | --- |
 | `arm_convolve_s8` | **必须非空** | `arm_convolve_s8_get_buffer_size(input_dims, filter_dims)` | `ctx.buf == NULL` 直接返回 `ARM_CMSIS_NN_ARG_ERROR` |
 | `arm_fully_connected_s8` | 可能为 0 | `arm_fully_connected_s8_get_buffer_size(filter_dims)` | 只要大小 > 0，**必须先调 `arm_vector_sum_s8` 把权重行和算进去** |
@@ -572,16 +558,15 @@ static void ref_conv_s8(const int8_t *in_q, int H, int W, int C_IN,
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《CMSIS-NN：让卷积在 Cortex-M 上跑快》** 的 **内存模型与资源管理**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：内存模型与资源管理的结论与适用边界
 
-内存管理要明确栈、堆、静态区和外设缓冲区的归属与上限，所有分配都有对应释放路径，嵌入式场景尽量使用静态分配和环形缓冲，并监控峰值水位。 在「《CMSIS-NN：让卷积在 Cortex-M 上跑快》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+内存管理要明确栈、堆、静态区和外设缓冲区的归属与上限，所有分配都有对应释放路径，嵌入式场景尽量使用静态分配和环形缓冲，并监控峰值水位。在「《CMSIS-NN：让卷积在 Cortex-M 上跑快》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的内存模型与资源管理落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。 本文以「内存模型与资源管理」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
+把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的内存模型与资源管理落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。本文以「内存模型与资源管理」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
 
 代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
 
@@ -589,7 +574,7 @@ static void ref_conv_s8(const int8_t *in_q, int H, int W, int C_IN,
 
 内存管理要明确栈、堆、静态区和外设缓冲区的归属与上限，所有分配都有对应释放路径，嵌入式场景尽量使用静态分配和环形缓冲，并监控峰值水位。
 
-从《CMSIS-NN：让卷积在 Cortex-M 上跑快》的规格来看，关键事实包括：模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加；换成 CMSIS NN 之后，通常会撞上三种新麻烦： 接不上 ： arm fully connected wrapper s8 。这些参数在「内存模型与资源管理」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《CMSIS-NN：让卷积在 Cortex-M 上跑快》的规格来看，关键事实包括：模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加；换成 CMSIS NN 之后，通常会撞上三种新麻烦：接不上：arm fully connected wrapper s8。这些参数在「内存模型与资源管理」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
 
@@ -597,8 +582,8 @@ static void ref_conv_s8(const int8_t *in_q, int H, int W, int C_IN,
 
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
-| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加 | 查手册并记录版本与页码 |
-| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 换成 CMSIS NN 之后，通常会撞上三种新麻烦： 接不上 ： arm fully connected wrapper s8 | 查手册并与最小系统/工程配置比对 |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 换成 CMSIS NN 之后，通常会撞上三种新麻烦：接不上：arm fully connected wrapper s8 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 内存模型与资源管理相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | SW-05 主题：基座与快速上手 | 对照清单复核与归档 |
 
@@ -607,7 +592,7 @@ static void ref_conv_s8(const int8_t *in_q, int H, int W, int C_IN,
 以下步骤适用于《CMSIS-NN：让卷积在 Cortex-M 上跑快》的内存模型与资源管理落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
 
 1. 明确边界：围绕《CMSIS-NN：让卷积在 Cortex-M 上跑快》列出本次内存模型与资源管理的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
-2. 核对资料：对照官方手册确认「模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+2. 核对资料：对照官方手册确认「模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
 3. 搭建最小基线：仅保留《CMSIS-NN：让卷积在 Cortex-M 上跑快》完成内存模型与资源管理所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
 4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
 5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
@@ -626,7 +611,7 @@ int main(void) {
 }
 ```
 
-具体做法是把模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。 特别要确认 `模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+具体做法是把模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。特别要确认 `模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 编写与《CMSIS-NN：让卷积在 Cortex-M 上跑快》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
 
@@ -653,12 +638,12 @@ int main(void) {
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 参数 | 模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 内存模型与资源管理 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 参数 | 模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 内存模型与资源管理实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
-记录时至少保留正常样本与异常样本各一组，注明模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加对应的引脚、寄存器或配置项。
+记录时至少保留正常样本与异常样本各一组，注明模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加对应的引脚、寄存器或配置项。
 
 资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
 
@@ -688,7 +673,7 @@ int main(void) {
 
 - [ ] 已确认《CMSIS-NN：让卷积在 Cortex-M 上跑快》的适用型号、修订版、供电与电平条件，并记录资料来源。
 - [ ] 已完成内存模型与资源管理所需的最小系统/最小工程验证，基础日志或波形正常。
-- [ ] 已核对「模型已经在 TFLM 里跑通了（ 上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已核对「模型已经在 TFLM 里跑通了（上一页 ./01 tflite micro 负责那一段），但 Invoke 的时间几乎全花在卷积和全连接上——因为跑的是 TFLM 自带的 reference kernel，纯 C、一次算一个乘加」与当前硬件/软件配置一致，无引脚复用或资源冲突。
 - [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
 - [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
 - [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
@@ -702,135 +687,134 @@ int main(void) {
 ## 交叉链接
 
 - [开发板管理器：硬件接线与共地检查（清单）](/docs/quickstart/r01-qs02-arduino-platformio-mixly/017-obj02-asp27)（快速上手·QS-02）
-- [深化：l1 硬件阶段：导学与第一课（清单）](/docs/course/cr-01-deepen/071-shenhua-obj02-asp31)（课程路线·CR-01）
+- [l1 硬件阶段：导学与第一课（清单）](/docs/course/cr-01-deepen/071-shenhua-obj02-asp31)（课程路线·CR-01）
 - [网络连接错误：常见误区与易错点（复盘）](/docs/reference/r01-rf05-error-codes/041-obj16-asp04)（参考速查·RF-05）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：静态库与动态库：标准库与生态选型（进阶）](/docs/software/sw-05-deepen/028-shenhua-obj05-asp09)
+- [静态库与动态库：标准库与生态选型（进阶）](/docs/software/sw-05-deepen/028-shenhua-obj05-asp09)
 
 
 
 ---
 
-## 第 2 层 R03 深化说明
 
-> 结论先行：本文面向 **《CMSIS-NN：让卷积在 Cortex-M 上跑快》** 的 **寄存器与HAL双写法**，以 R03-SW-05-193 为可复现案例，给出 C 语言与寄存器/库双写法环境 下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
-> 主题归属：软件编程 · SW-05「UART 与串口协议：帧格式、环形缓冲、Modbus 与日志」，专题 通信总线I2C/SPI/UART/CAN，模式：排错，编号 R03-SW-05-193。
+> 结论先行：本文面向 **《CMSIS-NN：让卷积在 Cortex-M 上跑快》** 的 **寄存器与HAL双写法**，给出 C 语言与寄存器/库双写法环境下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
+> 主题归属：软件编程 · SW-05「UART 与串口协议：帧格式、环形缓冲、Modbus 与日志」，专题通信总线I2C/SPI/UART/CAN，模式：排错，编号。
 
 ## 知识点 1：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 · 寄存器与HAL双写法：结论与边界
 
-围绕《CMSIS-NN：让卷积在 Cortex-M 上跑快》开展寄存器与HAL双写法时，R03-SW-05-193 采用 C 语言与寄存器/库双写法环境 平台、3.3 V 供电与 MOSI/MISO 引脚，速率 10000 kHz、负载 100 pF，所有结论绑定这组条件。把《CMSIS-NN：让卷积在 Cortex-M 上跑快》用于排错场景的寄存器与HAL双写法之前，先明确哪些引脚可复用为 SPI、哪些被调试口或启动配置占用，R03-SW-05-193 已把它们列入核对表。面向《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法，这篇排错记录把平台前提固定为 C 语言与寄存器/库双写法环境，并把最容易被忽略的 超时计数未递减 作为必测异常。
+围绕《CMSIS-NN：让卷积在 Cortex-M 上跑快》开展寄存器与HAL双写法时，采用 C 语言与寄存器/库双写法环境平台、3.3 V 供电与 MOSI/MISO 引脚，速率 10000 kHz、负载 100 pF，所有结论绑定这组条件。把《CMSIS-NN：让卷积在 Cortex-M 上跑快》用于排错场景的寄存器与HAL双写法之前，先明确哪些引脚可复用为 SPI、哪些被调试口或启动配置占用，已把它们列入核对表。面向《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法，这篇排错记录把平台前提固定为 C 语言与寄存器/库双写法环境，并把最容易被忽略的超时计数未递减作为必测异常。
 
-对象「《CMSIS-NN：让卷积在 Cortex-M 上跑快》」在 R03-SW-05-193 中的关键约束为：这不是你写错了，是 CMSIS NN 与 TFLM 的版本对不上，接上了但结果错 ：输出整体偏一个常数、某一层开始崩、或者只有边界一圈错。围绕寄存器与HAL双写法的排错记录统一使用编号 R03-SW-05-193，便于与 SW-05 同批次页面交叉核对。
+对象「《CMSIS-NN：让卷积在 Cortex-M 上跑快》」在中的关键约束为：这不是你写错了，是 CMSIS NN 与 TFLM 的版本对不上，接上了但结果错：输出整体偏一个常数、某一层开始崩、或者只有边界一圈错。围绕寄存器与HAL双写法的排错记录统一使用编号，便于与 SW-05 同批次页面交叉核对。
 
-- 适用对象：《CMSIS-NN：让卷积在 Cortex-M 上跑快》（SW-05，通信总线I2C/SPI/UART/CAN，记录 R03-SW-05-193）。
-- 目标主题：寄存器与HAL双写法，模式：排错，总线侧重：SPI，记录 R03-SW-05-193。
-- 验收判据：MOSI/MISO 波形与协议帧正确、SPI1_IRQHandler 计数可复现、速率 10000 kHz 下抖动不超过 60 ns（R03-SW-05-193）。
+- 适用对象：《CMSIS-NN：让卷积在 Cortex-M 上跑快》（SW-05，通信总线I2C/SPI/UART/CAN，记录）。
+- 目标主题：寄存器与HAL双写法，模式：排错，总线侧重：SPI，记录。
+- 验收判据：MOSI/MISO 波形与协议帧正确、SPI1_IRQHandler 计数可复现、速率 10000 kHz 下抖动不超过 60 ns。
 
-## 知识点 2：交付前检查：寄存器与HAL双写法 的证据链
+## 知识点 2：交付前检查：寄存器与HAL双写法的证据链
 
-面向后续维护，《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法文档应写清 SPI1_IRQHandler 优先级、spi_xfer 调用限制与 975 µA 功耗预算，避免新人误改。对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法做复盘，不只记录最终配置，还要保存失败版本、超时计数未递减 现场日志与修改前后 DR 的差异。
+面向后续维护，《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法文档应写清 SPI1_IRQHandler 优先级、spi_xfer 调用限制与 975 µA 功耗预算，避免新人误改。对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法做复盘，不只记录最终配置，还要保存失败版本、超时计数未递减现场日志与修改前后 DR 的差异。
 
-R03-SW-05-193 交付前逐项勾选：
-- [ ] 确认 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的型号/修订版、C 语言与寄存器/库双写法环境 版本与 R03-SW-05-193 基线已记录。
-- [ ] 核对 R03-SW-05-193 的 MOSI/MISO 复用、上下拉/终端、电平与 3.3 V 供电，未用引脚处理完毕。
-- [ ] 读回 DR 与 RXNE，确认 R03-SW-05-193 的 spi_xfer 调用成功且无 超时计数未递减。
-- [ ] 示波器/逻辑分析仪实测 R03-SW-05-193 的 10000 kHz/460800 时序与 6800 Ω 上拉或 100 Ω 终端，保存《CMSIS-NN：让卷积在 Cortex-M 上跑快》的原始截图。
-- [ ] 验证《CMSIS-NN：让卷积在 Cortex-M 上跑快》的 SPI1_IRQHandler 触发次数、边界输入与 NULL 指针访问 恢复路径（R03-SW-05-193）。
-- [ ] 记录 R03-SW-05-193 的休眠电流 975 µA、唤醒延迟 105 µs 与《CMSIS-NN：让卷积在 Cortex-M 上跑快》的看门狗复位行为。
-- [ ] 完成《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法回归与跨平台对照，归档 R03-SW-05-193 的代码、日志、资料版本与回滚方案。
+ 交付前逐项勾选：
+- [ ] 确认 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的型号/修订版、C 语言与寄存器/库双写法环境版本与基线已记录。
+- [ ] 核对的 MOSI/MISO 复用、上下拉/终端、电平与 3.3 V 供电，未用引脚处理完毕。
+- [ ] 读回 DR 与 RXNE，确认的 spi_xfer 调用成功且无超时计数未递减。
+- [ ] 示波器/逻辑分析仪实测的 10000 kHz/460800 时序与 6800 Ω 上拉或 100 Ω 终端，保存《CMSIS-NN：让卷积在 Cortex-M 上跑快》的原始截图。
+- [ ] 验证《CMSIS-NN：让卷积在 Cortex-M 上跑快》的 SPI1_IRQHandler 触发次数、边界输入与 NULL 指针访问恢复路径。
+- [ ] 记录的休眠电流 975 µA、唤醒延迟 105 µs 与《CMSIS-NN：让卷积在 Cortex-M 上跑快》的看门狗复位行为。
+- [ ] 完成《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法回归与跨平台对照，归档的代码、日志、资料版本与回滚方案。
 
-资料与版本口径（R03-SW-05-193，《CMSIS-NN：让卷积在 Cortex-M 上跑快》）：SW-05 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 C 语言与寄存器/库双写法环境 的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
+资料与版本口径（《CMSIS-NN：让卷积在 Cortex-M 上跑快》）：SW-05 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 C 语言与寄存器/库双写法环境的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
 
 ## 知识点 3：《CMSIS-NN：让卷积在 Cortex-M 上跑快》在速率、功耗与版本间的权衡
 
 把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法迁移到新平台后，用同一组 10000 kHz 事务与 460800 波特率用例回归，比较 SPI1_IRQHandler 延迟与 DR 初始化差异。如果《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法需要跨平台复用，记录 RXNE 的位域差异、SPI1_IRQHandler 优先级位数与低功耗唤醒源限制，再决定是否引入 RTOS 或 HAL。
 
-跨平台与版本对照（以 R03-SW-05-193 为准）：
+跨平台与版本对照（以为准）：
 
 | 对照维度 | 本页方案 | 备选/相邻平台做法 | 取舍结论 |
 | --- | --- | --- | --- |
 | 触发与收发 | DR + SPI1_IRQHandler | 软件轮询或另一平台 spi_xfer | 实时性优先硬件外设 |
 | 速率与精度 | 目标 10000 kHz / 460800 bit/s，抖动 60 ns | 软件模拟或低速兼容档 | 抖动敏感时改用硬件外设 |
 | 功耗 | 休眠 975 µA，唤醒 105 µs | 常开时钟或高频轮询 | 按占空比核算平均电流 |
-| 移植成本 | C 语言与寄存器/库双写法环境 的 spi_xfer | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
+| 移植成本 | C 语言与寄存器/库双写法环境的 spi_xfer | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
 
-升级 SDK、切换芯片修订版或更换 MOSI/MISO 后，重新执行 R03-SW-05-193 的同一组 10000 kHz/460800 用例，若 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 寄存器与HAL双写法 涉及低功耗唤醒，还需复测 105 µs 唤醒延迟与静态电流。
+升级 SDK、切换芯片修订版或更换 MOSI/MISO 后，重新执行的同一组 10000 kHz/460800 用例，若 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的寄存器与HAL双写法涉及低功耗唤醒，还需复测 105 µs 唤醒延迟与静态电流。
 
-案例记录 R03-SW-05-193：在某次排错验证中，《CMSIS-NN：让卷积在 Cortex-M 上跑快》出现“超时计数未递减”。现场先测量 3.3 V 供电与 MOSI/MISO 对地阻抗，按 R03-SW-05-193 流程再用逻辑分析仪确认《CMSIS-NN：让卷积在 Cortex-M 上跑快》的 SPI1_IRQHandler 是否有边沿或错误帧，随后读回 DR 发现目标位未生效，原因是初始化顺序与 spi_xfer 的调用时机冲突。修正 R03-SW-05-193 后速率恢复到 10000 kHz、波特率 460800 bit/s，抖动降至 60 ns，休眠电流回到 975 µA。
+案例记录：在某次排错验证中，《CMSIS-NN：让卷积在 Cortex-M 上跑快》出现“超时计数未递减”。现场先测量 3.3 V 供电与 MOSI/MISO 对地阻抗，按流程再用逻辑分析仪确认《CMSIS-NN：让卷积在 Cortex-M 上跑快》的 SPI1_IRQHandler 是否有边沿或错误帧，随后读回 DR 发现目标位未生效，原因是初始化顺序与 spi_xfer 的调用时机冲突。修正后速率恢复到 10000 kHz、波特率 460800 bit/s，抖动降至 60 ns，休眠电流回到 975 µA。
 
-## 知识点 4：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的原理与 寄存器与HAL双写法 机制
+## 知识点 4：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的原理与寄存器与HAL双写法机制
 
-把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法写成初始化序列时，关键顺序是：使能外设时钟、设置引脚复用与电平、配置速率与地址、最后打开中断与收发使能。对于《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法，硬件上要关注 MOSI/MISO 的上拉或终端与回流路径，软件上则核对 spi_xfer 的返回值并处理 NULL 指针访问 这类边界。结合平台资料与 R03-SW-05-193 的检查项，I2C/SPI/UART 驱动的错误码应区分无应答、超时、校验错误与溢出，调用方根据错误类型决定重试或上报，因此检查《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法时必须把 DR 读回值与外部 MOSI/MISO 波形放在同一时间轴核对。
+把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法写成初始化序列时，关键顺序是：使能外设时钟、设置引脚复用与电平、配置速率与地址、最后打开中断与收发使能。对于《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法，硬件上要关注 MOSI/MISO 的上拉或终端与回流路径，软件上则核对 spi_xfer 的返回值并处理 NULL 指针访问这类边界。结合平台资料与的检查项，I2C/SPI/UART 驱动的错误码应区分无应答、超时、校验错误与溢出，调用方根据错误类型决定重试或上报，因此检查《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法时必须把 DR 读回值与外部 MOSI/MISO 波形放在同一时间轴核对。
 
-寄存器与接口速查（R03-SW-05-193）：DR、RXNE 负责配置与状态，spi_xfer 与 spi_xfer 用于初始化或收发刷新。本页 R03-SW-05-193 针对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法示例速率 10000 kHz、波特率 460800 bit/s、上拉 6800 Ω 与终端 100 Ω，理论值与实测值需分别记录。
+寄存器与接口速查：DR、RXNE 负责配置与状态，spi_xfer 与 spi_xfer 用于初始化或收发刷新。本页针对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法示例速率 10000 kHz、波特率 460800 bit/s、上拉 6800 Ω 与终端 100 Ω，理论值与实测值需分别记录。
 
-在信号链路上，R03-SW-05-193 所示《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法先由 MOSI/MISO 完成电平转换或复用选择，再由 DR 采样或移位，最终触发 SPI1_IRQHandler 或置状态标志。若《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法在排错场景遇到长线或高阻节点，应在 MOSI/MISO 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
+在信号链路上，所示《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法先由 MOSI/MISO 完成电平转换或复用选择，再由 DR 采样或移位，最终触发 SPI1_IRQHandler 或置状态标志。若《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法在排错场景遇到长线或高阻节点，应在 MOSI/MISO 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
 
 ## 知识点 5：从寄存器到帧：《CMSIS-NN：让卷积在 Cortex-M 上跑快》
 
-面向《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法，按以下 排错 步骤执行（编号 R03-SW-05-193，顺序可按板卡调整，但不得跳过读回与波形验证）：
-1. 确认 C 语言与寄存器/库双写法环境 工具链版本与目标芯片型号，记录 R03-SW-05-193 的 SW-05 基线，先做 MOSI/MISO 最小扫描或回环验证。
-2. 向《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法注入 超时计数未递减 对应异常（断线、地址错误、从机忙或标志未清），确认 R03-SW-05-193 的错误码与恢复路径符合预期。
-3. 核对 R03-SW-05-193 对应 DR 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
+面向《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法，按以下排错步骤执行（编号，顺序可按板卡调整，但不得跳过读回与波形验证）：
+1. 确认 C 语言与寄存器/库双写法环境工具链版本与目标芯片型号，记录的 SW-05 基线，先做 MOSI/MISO 最小扫描或回环验证。
+2. 向《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法注入超时计数未递减对应异常（断线、地址错误、从机忙或标志未清），确认的错误码与恢复路径符合预期。
+3. 核对对应 DR 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
 4. 为《CMSIS-NN：让卷积在 Cortex-M 上跑快》配置 10000 kHz 或 460800 bit/s 与地址 0x6B，调用 spi_xfer 启动收发并立即读回 RXNE 确认生效。
 
-代码示例（编号 R03-SW-05-193，平台 C 语言与寄存器/库双写法环境，对象 《CMSIS-NN：让卷积在 Cortex-M 上跑快》）：
+代码示例（编号，平台 C 语言与寄存器/库双写法环境，对象 《CMSIS-NN：让卷积在 Cortex-M 上跑快》）：
 
 ```c
-/* R03-SW-05-193 | 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 | 寄存器与HAL双写法 | MOSI/MISO */
+/*  | 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 | 寄存器与HAL双写法 | MOSI/MISO */
 uint8_t tx[3] = {0x9F, 0x00, 0x00}, rx[3] = {0};
 spi_cs_low();
 int st = spi_xfer(tx, rx, 3, 10000);
 spi_cs_high();
-printf("case=R03-SW-05-193 st=%d id=%02X%02X%02X (超时计数未递减)
+printf("case= st=%d id=%02X%02X%02X (超时计数未递减)
 ", st, rx[0], rx[1], rx[2]);
 ```
 
-配套检查命令（编号 R03-SW-05-193，对象 《CMSIS-NN：让卷积在 Cortex-M 上跑快》，输出仅作教学示例，需按实物复核）：
+配套检查命令（编号，对象 《CMSIS-NN：让卷积在 Cortex-M 上跑快》，输出仅作教学示例，需按实物复核）：
 
 ```bash
-# R03-SW-05-193 对照检查：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 / 寄存器与HAL双写法
+#  对照检查：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 / 寄存器与HAL双写法
 # 期望：MOSI/MISO 以 10000 kHz 或 460800 bit/s 通信，SPI1_IRQHandler 正常触发，DR 读回与写入一致
 # 若失败：先查 RXNE 状态位、上拉 6800 ohm/终端 100 ohm、共地与 超时计数未递减
-echo "case=R03-SW-05-193 bus=spi vdd=3.3V load=100pF addr=0x6B"
+echo "case= bus=spi vdd=3.3V load=100pF addr=0x6B"
 ```
 
-## 知识点 6：测量记录：寄存器与HAL双写法 在 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 上的表现
+## 知识点 6：测量记录：寄存器与HAL双写法在 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 上的表现
 
-在 R03-SW-05-193 的台架上，《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法通过逻辑分析仪与电流探头交叉验证，排除探头接地环路与阈值设置造成的假象。对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法进行拉偏测试时，把 3.3 V 调低 10% 并提高总线电容到 100 pF，观察 SPI1_IRQHandler 是否丢事件以及 MOSI/MISO 电平是否满足阈值。
+在的台架上，《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法通过逻辑分析仪与电流探头交叉验证，排除探头接地环路与阈值设置造成的假象。对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法进行拉偏测试时，把 3.3 V 调低 10% 并提高总线电容到 100 pF，观察 SPI1_IRQHandler 是否丢事件以及 MOSI/MISO 电平是否满足阈值。
 
-下表为 R03-SW-05-193 的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
+下表为的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
 
 | 记录项 | 设定/期望 | 实测/读回示例 | 判定 |
 | --- | --- | --- | --- |
-| 速率/位宽 R03-SW-05-193 | 10000 kHz / 460800 bit/s（位宽约 2170 ns） | 偏差 2% 以内 | 同时看采样点与逻辑分析仪阈值 |
+| 速率/位宽 | 10000 kHz / 460800 bit/s（位宽约 2170 ns） | 偏差 2% 以内 | 同时看采样点与逻辑分析仪阈值 |
 | 上拉/终端 | 6800 Ω 上拉 / 100 Ω 终端 | 断电实测接近标称值 | 核对总线电容 100 pF |
 | 响应/抖动 | ≤ 60 ns（示例上限） | 60 ns（SPI1_IRQHandler 标记） | 连续 100 帧统计 |
-| 帧错误/NACK 率 | 0 次（示例目标） | 2 次/1000 帧 | 核对 超时计数未递减 日志 |
+| 帧错误/NACK 率 | 0 次（示例目标） | 2 次/1000 帧 | 核对超时计数未递减日志 |
 | 休眠/静态电流 | 预算 975 µA | 976 µA | 核对收发器与上拉漏电 |
 
-判定 R03-SW-05-193 时把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 MOSI/MISO 波形正常但 SPI1_IRQHandler 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 RXNE。
+判定时把《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 MOSI/MISO 波形正常但 SPI1_IRQHandler 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 RXNE。
 
 ## 知识点 7：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的边界条件与恢复
 
-对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法做边界验证时，要覆盖 3.3 V 上下 10%、总线电容 100 pF、连续错误帧与队列满，记录 NULL 指针访问 的触发条件。当《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法表现异常，按“供电 3.3 V → 共地 → 引脚复用 → 上拉/终端 → 地址/模式 → 错误标志”六层排查，不要直接更换芯片。
+对《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法做边界验证时，要覆盖 3.3 V 上下 10%、总线电容 100 pF、连续错误帧与队列满，记录 NULL 指针访问的触发条件。当《CMSIS-NN：让卷积在 Cortex-M 上跑快》的寄存器与HAL双写法表现异常，按“供电 3.3 V → 共地 → 引脚复用 → 上拉/终端 → 地址/模式 → 错误标志”六层排查，不要直接更换芯片。
 
-下面给出《CMSIS-NN：让卷积在 Cortex-M 上跑快》在寄存器与HAL双写法上的高频故障对照表，表中数值与编号 R03-SW-05-193 绑定，便于在日志中检索：
+下面给出《CMSIS-NN：让卷积在 Cortex-M 上跑快》在寄存器与HAL双写法上的高频故障对照表，表中数值与编号绑定，便于在日志中检索：
 
 | 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
-| 超时计数未递减 | 时钟门控、MOSI/MISO 复用或 DR 配置 | 读回 DR，量 3.3 V 与共地 | 修正初始化顺序并回归 R03-SW-05-193 |
+| 超时计数未递减 | 时钟门控、MOSI/MISO 复用或 DR 配置 | 读回 DR，量 3.3 V 与共地 | 修正初始化顺序并回归 |
 | NULL 指针访问 | 标志未清、SPI1_IRQHandler 屏蔽或地址/模式错 | 逻辑分析仪抓帧并计中断次数 | 缩短 ISR、按序清挂起位 |
 | 位宽漂移或偶发错帧 | 时钟源、波特率分频或高优先级抢占 | 对照 10000 kHz / 460800 理论值 | 固定时钟源、测最大抖动 |
 | 功耗高于 975 µA | 未用引脚悬空、上拉或收发器漏电 | 逐脚断开并设模拟输入测电流 | 关闭无用外设与上拉，复测唤醒 |
 
-边界条件方面，R03-SW-05-193 至少覆盖 3.3 V 的 ±10%、总线电容 100 pF、连续错误帧与重复上电，每次只改变一个变量，并把 超时计数未递减 的处理结果写回 SW-05 复盘记录。
+边界条件方面，至少覆盖 3.3 V 的 ±10%、总线电容 100 pF、连续错误帧与重复上电，每次只改变一个变量，并把超时计数未递减的处理结果写回 SW-05 复盘记录。
 
 ## 交叉链接
 
-以下链接用于把 R03-SW-05-193 中的《CMSIS-NN：让卷积在 Cortex-M 上跑快》与寄存器与HAL双写法放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
+以下链接用于把中的《CMSIS-NN：让卷积在 Cortex-M 上跑快》与寄存器与HAL双写法放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
 
 - [I2C 多主仲裁机制：时序与建立保持核验](/docs/hardware/r03-hw02-i2c-phy/136-hw-02-05-07)（硬件开发 · HW-02）
 - [Cargo 与交叉编译环境：能力自评与差距分析](/docs/course/r03-cr06-rust-bus-route/063-cr-06-02-14)（课程路线 · CR-06）
@@ -838,60 +822,59 @@ echo "case=R03-SW-05-193 bus=spi vdd=3.3V load=100pF addr=0x6B"
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：充电安全定时器：PWM 占空比与死区配置（成本）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-019)
-
----
-
-### R05 独立深化页互链
-
-- [深化：Matter 配网与集群模型：协议帧格式与字段解析](/docs/software/r05-sw-05-deepen/r05-deepen-sw-05-036)
+- [充电安全定时器：PWM 占空比与死区配置（成本）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-019)
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：堆耗尽排查：优先级继承与反转规避（看门狗）](/docs/software/r06-sw-05-deepen/r06-deepen-sw-05-027)
+- [Matter 配网与集群模型：协议帧格式与字段解析](/docs/software/r05-sw-05-deepen/r05-deepen-sw-05-036)
+
+---
+
+### 延伸阅读
+
+- [堆耗尽排查：优先级继承与反转规避（看门狗）](/docs/software/r06-sw-05-deepen/r06-deepen-sw-05-027)
 
 
 ---
 
-## 第 2 层 R07 深化说明
 
-> 阅读提示：R07-SW-05-199 属于 软件编程 · SW-05「OTA 固件升级：分区表、A/B 双分区、差分/压缩、签名验证、回滚、断点续传、升级状态机、断电保护」，聚焦 文件系统与掉电一致性，资料口径 2026-12-17。
+> 阅读提示：属于软件编程 · SW-05「OTA 固件升级：分区表、A/B 双分区、差分/压缩、签名验证、回滚、断点续传、升级状态机、断电保护」，聚焦文件系统与掉电一致性，资料口径 2026-12-17。
 
-R07-SW-05-199 索引：binary-format-persist；二进制格式与序列化落盘；压测；《CMSIS-NN：让卷积在 Cortex-M 上跑快》；CRC_DR；FS_CFG；lfs_file_sync；f_sync；SPI_MISO；UART_IRQHandler；FR_DISK_ERR；3762d23aa7c6；校验 fee63b2b42ee1e033285db60；指纹 816ee3e7eb24ccf433a6aaee。 0xfee63b2b42ee1e033285db60 0x816ee3e7eb24ccf433a6aaee 0x3762d23aa7c6 0xfee63b2b42ee3762d2。
+ 索引：binary-format-persist；二进制格式与序列化落盘；压测；《CMSIS-NN：让卷积在 Cortex-M 上跑快》；CRC_DR；FS_CFG；lfs_file_sync；f_sync；SPI_MISO；UART_IRQHandler；FR_DISK_ERR；3762d23aa7c6；校验 fee63b2b42ee1e033285db60；指纹 816ee3e7eb24ccf433a6aaee。0xfee63b2b42ee1e033285db60 0x816ee3e7eb24ccf433a6aaee 0x3762d23aa7c6 0xfee63b2b42ee3762d2。
 
-## 知识点 1：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 · 二进制格式与序列化落盘：压测结论与边界（R07-SW-05-199）
+## 知识点 1：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 · 二进制格式与序列化落盘：压测结论与边界
 
-开始 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 之前，R07-SW-05-199 先列出会被误占用的引脚、复用外设与启动引脚，避免与下载口冲突。R07-SW-05-199 对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的验收条件固定为 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16，并绑定 C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） 与 2026-12-17 资料版本。
+开始 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘之前，先列出会被误占用的引脚、复用外设与启动引脚，避免与下载口冲突。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的验收条件固定为块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16，并绑定 C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） 与 2026-12-17 资料版本。
 
-- 记录号：R07-SW-05-199；对象：《CMSIS-NN：让卷积在 Cortex-M 上跑快》（SW-05 / 文件系统与掉电一致性）。
-- 关键约束：bias 是 int32，在 requantize 之前直接加进累加器；把浮点 bias 折算到这个整数域，是转换器的活；multiplier 是 Q31 量级的定点乘子， shift 的合法区间是 31, 30 ——正数左移、负数右移；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 记录号：；对象：《CMSIS-NN：让卷积在 Cortex-M 上跑快》（SW-05 / 文件系统与掉电一致性）。
+- 关键约束：bias 是 int32，在 requantize 之前直接加进累加器；把浮点 bias 折算到这个整数域，是转换器的活；multiplier 是 Q31 量级的定点乘子，shift 的合法区间是 31, 30 ——正数左移、负数右移；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：压测；主参考：C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS）。
-- 核心判据：SPI_MISO 波形、CRC_DR 读回与 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 同时成立（R07-SW-05-199）。
+- 核心判据：SPI_MISO 波形、CRC_DR 读回与块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 同时成立。
 
-- R07-SW-05-199 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《CMSIS-NN：让卷积在 Cortex-M 上跑快》（SW-05）：bias 是 int32，在 requantize 之前直接加进累加器；把浮点 bias 折算到这个整数域，是转换器的活；multiplier 是 Q31 量级的定点乘子， shift 的合法区间是 31, 30 ——正数左移、负数右移；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《CMSIS-NN：让卷积在 Cortex-M 上跑快》（SW-05）：bias 是 int32，在 requantize 之前直接加进累加器；把浮点 bias 折算到这个整数域，是转换器的活；multiplier 是 Q31 量级的定点乘子，shift 的合法区间是 31, 30 ——正数左移、负数右移；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 512 B×64 块，挂载 12 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC16 |
 | F3 寄存器/配置 | CRC_DR 与 FS_CFG；接口调用 lfs_file_sync / f_sync |
 | F4 引脚/通道 | SPI_MISO；中断/事件 UART_IRQHandler |
 | F5 异常与边界 | FR_DISK_ERR；ENOSPC |
 | F6 公式/判据 | 容量=512×64/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s |
-| F7 工具链/平台 | C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS）；GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪；记录号 R07-SW-05-199 |
+| F7 工具链/平台 | C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS）；GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪；记录号 |
 | F8 资料与版本 | ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altb；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘：期望值、容差与读数（R07-SW-05-199）
+## 知识点 2：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘：期望值、容差与读数
 
-对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘，R07-SW-05-199，对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 做空载与带载 A/B 对照，结果对着 FS_CFG 与 UART_IRQHandler 计数解释。R07-SW-05-199 把 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
+对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘，对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 做空载与带载 A/B 对照，结果对着 FS_CFG 与 UART_IRQHandler 计数解释。把 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
 
-- R07-SW-05-199 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-SW-05-199） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 512 B×64 | 容量 0.03 MB，挂载 12 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 3.0 ms | CRC16 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -899,65 +882,65 @@ R07-SW-05-199 索引：binary-format-persist；二进制格式与序列化落盘
 | 空间与 GC | 64 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | FR_DISK_ERR | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-SW-05-199 的数值口径为 calculated，在 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 条件下用 GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪 复核；超差时按故障树核对 SPI_MISO 与 FS_CFG。
+- 的数值口径为 calculated，在块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 条件下用 GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪复核；超差时按故障树核对 SPI_MISO 与 FS_CFG。
 
-## 知识点 3：对照与取舍：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘（R07-SW-05-199）
+## 知识点 3：对照与取舍：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘
 
-《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 在 R07-SW-05-199 里，检查 lfs_file_sync 与 f_sync 的超时单位与返回码，避免只凭典型值做选型结论。把 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 与其他方案对照时，R07-SW-05-199 比较容量、页大小、接口、寿命与物料成本，而非只看引脚数。
+《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘在里，检查 lfs_file_sync 与 f_sync 的超时单位与返回码，避免只凭典型值做选型结论。把 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘与其他方案对照时，比较容量、页大小、接口、寿命与物料成本，而非只看引脚数。
 
-- R07-SW-05-199 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-SW-05-199） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） + lfs_file_sync + SPI_MISO | GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪 验证 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 |
+| 本页方案 | C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） + lfs_file_sync + SPI_MISO | GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪验证块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | CRC_DR、UART_IRQHandler 与 f_sync 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-SW-05-199 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 回归 lfs_file_sync 与 FR_DISK_ERR。
+- 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 回归 lfs_file_sync 与 FR_DISK_ERR。
 
-- 兼容提醒（R07-SW-05-199）：核对 SPI_MISO 复用、CRC_DR/FS_CFG 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 SPI_MISO 复用、CRC_DR/FS_CFG 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
 
-## 知识点 4：排错路径：二进制格式与序列化落盘与FS_CFG（R07-SW-05-199）
+## 知识点 4：排错路径：二进制格式与序列化落盘与FS_CFG
 
-在 R07-SW-05-199 的故障树中，《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 失败分为无响应、超时、校验失败、空间不足与保护误触发五类。若 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 触发 HardFault，R07-SW-05-199 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
+在的故障树中，《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘失败分为无响应、超时、校验失败、空间不足与保护误触发五类。若 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘触发 HardFault，读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
 
-- R07-SW-05-199 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-SW-05-199） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | SPI_MISO 复用、供电未起、CRC_DR 未使能 | 读回 CRC_DR 与 FS_CFG，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | FR_DISK_ERR | 页边界/写保护/超时配置或介质错误 | 查 UART_IRQHandler 事件计数、SPI_MISO 波形与 lfs_file_sync 返回值 | 修正配置、擦除对齐或超时 |
-| ENOSPC | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| ENOSPC | 空间不足/校验失败/负载过高 | 记录块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-SW-05-199 的边界测试覆盖 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 FR_DISK_ERR / ENOSPC，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 FR_DISK_ERR / ENOSPC，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-SW-05-199）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FR_DISK_ERR 与 ENOSPC；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FR_DISK_ERR 与 ENOSPC；修复前后写回复盘表。
 
-## 知识点 5：代码路径：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘（R07-SW-05-199）
+## 知识点 5：代码路径：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘
 
-按 R07-SW-05-199 的记录，《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘，调用 f_sync 并立即读回状态，参考主代码围栏中的画像命名。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘，R07-SW-05-199，调用 f_sync 并立即读回状态，过程中不得跳过读回校验。
+按的记录，《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘，调用 f_sync 并立即读回状态，参考主代码围栏中的画像命名。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘，调用 f_sync 并立即读回状态，过程中不得跳过读回校验。
 
-- 可复现步骤（R07-SW-05-199）：
-1. 确认 C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） 工具链（GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪）版本与目标型号，记录 R07-SW-05-199 的 SW-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） 工具链（GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪）版本与目标型号，记录的 SW-05 基线与 2026-12-17 资料版本。
 2. 核对 SPI_MISO 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 CRC_DR、FS_CFG，调用 lfs_file_sync 并立即读回。
-4. 以 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 SPI_MISO 波形或日志与 f_sync 输出，按 R07-SW-05-199 记录 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16。
-5. 注入 FR_DISK_ERR 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R07-SW-05-199）。
+4. 以块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 SPI_MISO 波形或日志与 f_sync 输出，按记录块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16。
+5. 注入 FR_DISK_ERR 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-SW-05-199，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R07-SW-05-199 | 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 | 二进制格式与序列化落盘 | 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 */
+/*  | 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 | 二进制格式与序列化落盘 | 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 */
 /* 平台：C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS）；工具链：GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     32
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     32
+#define PAGE_B     512
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -977,8 +960,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* FR_DISK_ERR / ENOSPC */
     }
@@ -986,83 +969,87 @@ int r07_storage_selftest(void) {
     /* 条件：块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16；页 512 B、块 512 B、容量 32 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=c topic=filesystem cid=R07-SW-05-199 pin=SPI_MISO reg=CRC_DR irq=UART_IRQHandler */
+/* platform=c topic=filesystem cid= pin=SPI_MISO reg=CRC_DR irq=UART_IRQHandler */
 /* 文件系统：块 512 B×64、fsync 3.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-SW-05-199，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-SW-05-199 台架/跟踪检查：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 / 二进制格式与序列化落盘
+#  台架/跟踪检查：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 / 二进制格式与序列化落盘
 # 期望：块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16；CRC_DR 读回与写入一致，SPI_MISO 波形/电平正常
 # 若失败：先查 FS_CFG 状态位、FR_DISK_ERR 与 ENOSPC，再记录 块 512 B×64 块，挂载 12 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC16
-echo "case=R07-SW-05-199 batch=SW-05 topic=filesystem pin=SPI_MISO irq=UART_IRQHandler tool=GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪"
+echo "case= batch=SW-05 topic=filesystem pin=SPI_MISO irq=UART_IRQHandler tool=GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪"
 ```
 
 
-> 现场 R07-SW-05-199：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 压测 版本首次运行报 FR_DISK_ERR；检查发现 SPI_MISO 复用与默认配置冲突、CRC_DR 写入顺序错误，按 f_sync→lfs_file_sync 修正并复测。
+> 现场：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的压测版本首次运行报 FR_DISK_ERR；检查发现 SPI_MISO 复用与默认配置冲突、CRC_DR 写入顺序错误，按 f_sync→lfs_file_sync 修正并复测。
 
-## 知识点 6：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的压测证据链与复盘（R07-SW-05-199）
+## 知识点 6：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的压测证据链与复盘
 
-《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 在 R07-SW-05-199 里，归档固件版本、配置表与仪器序列号，交接时同时移交测试脚本。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘，R07-SW-05-199，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。
+《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘在里，归档固件版本、配置表与仪器序列号，交接时同时移交测试脚本。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。
 
-- R07-SW-05-199 交付前逐项勾选：
-- [ ] 确认 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 型号/修订版、C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） 工具链版本（GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪）与记录号 R07-SW-05-199 已归档。
-- [ ] 核对 R07-SW-05-199 的 SPI_MISO 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 型号/修订版、C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） 工具链版本（GCC 13 + CMake + FatFs/LittleFS + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 SPI_MISO 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 CRC_DR 与 FS_CFG，确认 lfs_file_sync 调用成功且无 FR_DISK_ERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-05-199 的 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16。
-- [ ] 完成 压测 边界测试：3.3 V 拉偏、满盘/断电与异常注入、ENOSPC 注入。
-- [ ] 保存 R07-SW-05-199 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 与块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16。
+- [ ] 完成压测边界测试：3.3 V 拉偏、满盘/断电与异常注入、ENOSPC 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-SW-05-199 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-SW-05-199）：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；寄存器、引脚、存储参数均为面向 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；寄存器、引脚、存储参数均为面向 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘：手册口径（R07-SW-05-199）
+## 知识点 7：《CMSIS-NN：让卷积在 Cortex-M 上跑快》的二进制格式与序列化落盘：手册口径
 
-R07-SW-05-199 强调 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘 存在共享资源竞争：SPI_MISO、CRC_DR 与缓冲区都需在初始化阶段一次性规划。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的 二进制格式与序列化落盘，R07-SW-05-199，按 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 估算余量与耗时，并保留 3.3 V 与 25±2°C 条件。
+ 强调 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘存在共享资源竞争：SPI_MISO、CRC_DR 与缓冲区都需在初始化阶段一次性规划。对 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 的二进制格式与序列化落盘，按块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 估算余量与耗时，并保留 3.3 V 与 25±2°C 条件。
 
-- 平台事实（R07-SW-05-199）：LittleFS 2.9 元数据双块 4 KB，prog_size 256 B，block_count 512 对应 2 MB，掉电回退旧 revision。
-- 对象与接口（R07-SW-05-199）：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 须同时核对 SPI_MISO、CRC_DR 与 FS_CFG 的读回条件。
-- 公式展开（R07-SW-05-199）：容量=512×64/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
+- 平台事实：LittleFS 2.9 元数据双块 4 KB，prog_size 256 B，block_count 512 对应 2 MB，掉电回退旧 revision。
+- 对象与接口：《CMSIS-NN：让卷积在 Cortex-M 上跑快》 须同时核对 SPI_MISO、CRC_DR 与 FS_CFG 的读回条件。
+- 公式展开：容量=512×64/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
 
-- R07-SW-05-199 的公式口径按 块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按块 512 B、挂载 12 ms、fsync 3.0 ms、掉电 500 次、CRC16 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-SW-05-199 的平台参数速查（C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS），2026-12-17 资料口径）：
+- 的平台参数速查（C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS），2026-12-17 资料口径）：
 
-| 平台参数速查（R07-SW-05-199） | C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） · 文件系统与掉电一致性 |
+| 平台参数速查 | C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS） · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | FLASH_CR、SPI_SR、CRC_DR、FS_CFG |
 | 接口调用 | posix_fsync、f_sync、lfs_file_sync、spi_flash_write |
 | 引脚/通道 | SPI_CS、SPI_SCK、SPI_MISO |
 | 中断/事件 | DMA_IRQHandler、TIM2_IRQHandler、UART_IRQHandler |
 | 错误/边界 | ENOSPC、EIO、FR_DISK_ERR |
-| 平台事实 | POSIX 原子写流程：写同目录临时文件 fsync 后 rename，再 fsync 目录；掉电后旧文件或新文件完整。；LittleFS 2.9 元数据双块 4 KB，prog_size 256 B，block_count 512 对应 2 MB，掉电回退旧 revision。 |
-| 关键数值 | 容量与块 块 512 B×64，容量 0.03 MB；挂载与同步 挂载 12 ms，fsync/commit 3.0 ms，CRC16；掉电测试 随机掉电 500 次 |
+| 平台事实 | POSIX 原子写流程：写同目录临时文件 fsync 后 rename，再 fsync 目录；掉电后旧文件或新文件完整。；LittleFS 2.9 元数据双块 4 KB，prog_size 256 B，block_count 512 对应 2 MB，掉电回退旧 revision。|
+| 关键数值 | 容量与块块 512 B×64，容量 0.03 MB；挂载与同步挂载 12 ms，fsync/commit 3.0 ms，CRC16；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 数据手册为准 |
 
-- R07-SW-05-199 的核对基线（C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS），2026-12-17 资料口径）：
+- 的核对基线（C 语言 POSIX/嵌入式双环境（POSIX/FatFs/LittleFS），2026-12-17 资料口径）：
 
-| 基线项（R07-SW-05-199） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 512 B×64，容量 0.03 MB |
 | 挂载与同步 | 挂载 12 ms，fsync/commit 3.0 ms，CRC16 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±5% |
 
-## 交叉链接（R07-SW-05-199）
+## 交叉链接
 
-> 以下链接把 R07-SW-05-199 中的 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 与 二进制格式与序列化落盘 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《CMSIS-NN：让卷积在 Cortex-M 上跑快》 与二进制格式与序列化落盘放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [ESP32-S3 SDMMC 与 SPI SD：存储写入/擦除功耗与热（校验）](/docs/hardware/r07-hw04-sd-emmc-hardware/053-sdcard-13-15-storage-write-power-thermal)（硬件开发 · HW-04）
-- [深化：l4 外设存储专题：常见卡点与突破（校验）](/docs/course/r07-cr-01-deepen/r07-deepen-cr-01-127)（课程路线 · CR-01）
+- [l4 外设存储专题：常见卡点与突破（校验）](/docs/course/r07-cr-01-deepen/r07-deepen-cr-01-127)（课程路线 · CR-01）
 - [CH32V307 内部 Flash 与选项字节：内部 Flash 映射与页/扇区（加密）](/docs/chips/r07-ch06-riscv-domestic-storage/005-spi-flash-01-01-internal-flash-map)（芯片专栏 · CH-06）
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：CMSIS-NN：让卷积在 Cortex-M 上跑快：音视频流/网络与协议（移植）](/docs/software/r08-sw-05-deepen/r08-deepen-sw-05-002)
+- [CMSIS-NN：让卷积在 Cortex-M 上跑快：音视频流/网络与协议（移植）](/docs/software/r08-sw-05-deepen/r08-deepen-sw-05-002)
+
+---
+
+**上一篇**：[01-tflite-micro](./01-tflite-micro.mdx) ｜ **返回目录**：[目录](./index.mdx)

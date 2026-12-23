@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：仓库提示注入——R06 失败案例、复现验证与清单"
-description: "仓库提示注入：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "prompt", "deepen"]
+title: "深化：AI 辅助代码审查：仓库提示注入—— 失败案例、复现验证与清单"
+description: "仓库提示注入：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "prompt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-012-prompt-injection-code.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：仓库提示注入——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：仓库提示注入—— 失败案例、复现验证与清单
 
-对照 tcuq94：温度 22 °C，校验 0x7C1B，重试 6 轮，电压 3.2 V，总线 CAN，接口 DMA。 验收 tcuq94：步长 35 KB、电压 2.1 V、校验 0xCD80、功率 148 mW；主题 仓库提示注入。 配置 tcuq94：电流 496 mA、步长 61 B、校验 0xCD80、电压 3.0 V、样本 34 份、阈值 87 %。
+对照 tcuq94：温度 22 °C，校验 0x7C1B，重试 6 轮，电压 3.2 V，总线 CAN，接口 DMA。验收 tcuq94：步长 35 KB、电压 2.1 V、校验 0xCD80、功率 148 mW；主题仓库提示注入。配置 tcuq94：电流 496 mA、步长 61 B、校验 0xCD80、电压 3.0 V、样本 34 份、阈值 87 %。
 
 ## 适用范围与核验口径（triprw）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 tcuq94：电压 2.8 V、时钟 198 MHz、阈值 71 %、温度 72 °C、超时 197 ms。 验收 tcuq94：频率 476 kHz；重试 6 次；阈值 59 %；电流 664 mA；步长 10 KB；电压 2.8 V。 样例 tcuq94：功率 529 mW；校验 0x7C1B；时钟 123 MHz；阈值 63 %；温度 67 °C；偏移 0xAA1C。
+核对 tcuq94：电压 2.8 V、时钟 198 MHz、阈值 71 %、温度 72 °C、超时 197 ms。验收 tcuq94：频率 476 kHz；重试 6 次；阈值 59 %；电流 664 mA；步长 10 KB；电压 2.8 V。样例 tcuq94：功率 529 mW；校验 0x7C1B；时钟 123 MHz；阈值 63 %；温度 67 °C；偏移 0xAA1C。
 
 ## 核心要点（8 条）（triprw）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-012） |
 | `git diff --unified=0 -- src/ \| head -111` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-012） |
 
-配置 tcuq94：阈值 94 %，功率 407 mW，接口 PWM，温度 18 °C，偏移 0xD6AC，电压 2.7 V。 验收 tcuq94：电压 2.8 V，功率 849 mW，掩码 0x584D，时钟 38 MHz。 记录 tcuq94：电压 2.1 V，校验 0x7C1B，步长 40 KB，温度 91 °C，频率 488 kHz，时钟 220 MHz。
+配置 tcuq94：阈值 94 %，功率 407 mW，接口 PWM，温度 18 °C，偏移 0xD6AC，电压 2.7 V。验收 tcuq94：电压 2.8 V，功率 849 mW，掩码 0x584D，时钟 38 MHz。记录 tcuq94：电压 2.1 V，校验 0x7C1B，步长 40 KB，温度 91 °C，频率 488 kHz，时钟 220 MHz。
 
 ```python
 # 主题：仓库提示注入（D07-deepen-012）
@@ -141,27 +139,31 @@ def test_review_prompt_injection_code(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090CD / 88 MHz / 215 ms / 3.2 V / 60% / 269 KB / R06-D07 / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090CD / 88 MHz / 215 ms / 3.2 V / 60% / 269 KB / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（triprw）
 
-口径 tcuq94：超时 280 ms；重试 4 轮；电压 3.5 V；偏移 0x52A7。 配置 tcuq94：频率 12 kHz；电压 3.3 V；阈值 70 %；功率 187 mW；偏移 0xD6AC；重试 2 轮。 核对 tcuq94：样本 47 条；阈值 85 %；功率 714 mW；步长 5 B；校验 0xFA95；命令 git diff --unified=0。
+口径 tcuq94：超时 280 ms；重试 4 轮；电压 3.5 V；偏移 0x52A7。配置 tcuq94：频率 12 kHz；电压 3.3 V；阈值 70 %；功率 187 mW；偏移 0xD6AC；重试 2 轮。核对 tcuq94：样本 47 条；阈值 85 %；功率 714 mW；步长 5 B；校验 0xFA95；命令 git diff --unified=0。
 
-样例 tcuq94：频率 643 kHz；电压 1.9 V；电流 544 mA；校验 0x155A；重试 2 轮；阈值 83 %。 对照 tcuq94：重试 7 次，偏移 0xD53E，超时 189 ms，接口 CAN，频率 343 kHz。 口径 tcuq94：步长 9 KB、重试 4 次、时钟 205 MHz、电压 2.2 V。
+样例 tcuq94：频率 643 kHz；电压 1.9 V；电流 544 mA；校验 0x155A；重试 2 轮；阈值 83 %。对照 tcuq94：重试 7 次，偏移 0xD53E，超时 189 ms，接口 CAN，频率 343 kHz。口径 tcuq94：步长 9 KB、重试 4 次、时钟 205 MHz、电压 2.2 V。
 
-归档 tcuq94：温度 95 °C，步长 47 B，阈值 58 %，校验 0x155A，样本 93 份，超时 422 ms。 基线 tcuq94：电流 210 mA，校验 0x7C1B，温度 22 °C，重试 3 轮。 复核 tcuq94：频率 66 kHz，时钟 25 MHz，总线 CAN，掩码 0xE536。 核对 tcuq94：总线 CAN、接口 I2C、频率 469 kHz、校验 0x155A。 验收 tcuq94：电流 184 mA，电压 3.3 V，时钟 216 MHz，阈值 91 %，偏移 0xD6AC。
+归档 tcuq94：温度 95 °C，步长 47 B，阈值 58 %，校验 0x155A，样本 93 份，超时 422 ms。基线 tcuq94：电流 210 mA，校验 0x7C1B，温度 22 °C，重试 3 轮。复核 tcuq94：频率 66 kHz，时钟 25 MHz，总线 CAN，掩码 0xE536。核对 tcuq94：总线 CAN、接口 I2C、频率 469 kHz、校验 0x155A。验收 tcuq94：电流 184 mA，电压 3.3 V，时钟 216 MHz，阈值 91 %，偏移 0xD6AC。
 
 ## 关联阅读（triprw）
 
-- R06 基础页：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
-- 同模块 R06 关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
+- 基础页：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
+- 同模块关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（triprw）
 
-口径 tcuq94：重试 8 次，阈值 93 %，电压 2.7 V，掩码 0xE536，超时 587 ms。 样例 tcuq94：掩码 0x568D；步长 14 KB；频率 229 kHz；总线 UART。 归档 tcuq94：重试 4 次、掩码 0x9B46、偏移 0x7215、步长 22 KB。 对照 tcuq94：重试 5 轮；电流 676 mA；电压 2.3 V；偏移 0x52A7。 提醒 tcuq94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「仓库提示注入」记录不符以官方最新页面为准。 核对 tcuq94：记录 D07-deepen-012 的主题为「仓库提示注入」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 tcuq94：重试 8 次，阈值 93 %，电压 2.7 V，掩码 0xE536，超时 587 ms。样例 tcuq94：掩码 0x568D；步长 14 KB；频率 229 kHz；总线 UART。归档 tcuq94：重试 4 次、掩码 0x9B46、偏移 0x7215、步长 22 KB。对照 tcuq94：重试 5 轮；电流 676 mA；电压 2.3 V；偏移 0x52A7。提醒 tcuq94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「仓库提示注入」记录不符以官方最新页面为准。核对 tcuq94：记录 D07-deepen-012 的主题为「仓库提示注入」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：API 兼容性—— 失败案例、复现验证与清单](./r06-deepen-011-api-compat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：密钥与日志泄露—— 失败案例、复现验证与清单](./r06-deepen-013-secret-leak.md)

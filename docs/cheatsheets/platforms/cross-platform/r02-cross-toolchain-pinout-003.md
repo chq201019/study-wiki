@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜ESP32-S3 ↔ RP2040 引脚映射速查表：定时器通道与 PWM 输出引脚（ESP32-S3 ↔ RP2040 · R02-003）"
-description: "ESP32-S3 ↔ RP2040 引脚映射速查表：定时器通道与 PWM 输出引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜ESP32-S3 ↔ RP2040 引脚映射速查表：定时器通道与 PWM 输出引脚（ESP32-S3 ↔ RP2040）"
+description: "ESP32-S3 ↔ RP2040 引脚映射速查表：定时器通道与 PWM 输出引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-toolchain"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2040 / ESP32-S3 ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台工具链命令｜ESP32-S3 ↔ RP2040 引脚映射速查表：定时器通道与 PWM 输出引脚（ESP32-S3 ↔ RP2040 · R02-003）
+# 跨平台工具链命令｜ESP32-S3 ↔ RP2040 引脚映射速查表：定时器通道与 PWM 输出引脚（ESP32-S3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **定时器通道与 PWM 输出引脚｜典型模块引脚选择**：按键（GPIO15 上拉 + 边沿中断）、旋转编码器 EC11（GPIO18/19 + 中断/PIO）、PWM 调光 LED（GPIO16，slice0 或 4 通道） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V） 设计电平与限流。
 9. **定时器通道与 PWM 输出引脚 / 低功耗与定时引脚约束**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；低功耗唤醒引脚需来自 RTC_CNTL_STATE0_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异 · 定时器通道与 PWM 输出引脚**：同系列不同封装或板卡（avr-gcc/avrdude ↔ SDCC/stcgal、MSP430 GCC/mspdebug ↔ 嵌入式 Linux 交叉编译）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对（定时器通道与 PWM 输出引脚）**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **迁移与原理图复用比对（定时器通道与 PWM 输出引脚）**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **定时器通道与 PWM 输出引脚｜核验与来源**：核验日期 2026-12-16；基于 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ RP2040 · R02-003
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ RP2040 · 
 // 主题: 定时器通道与 PWM 输出引脚 | 焦点: GPIO45/GPIO46（strapping，供电/启动）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -86,7 +84,7 @@ void r02_timer_init(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x TIMER · RP2040 · ESP32-S3 ↔ RP2040 · R02-003
+// pico-sdk 2.1.x TIMER · RP2040 · ESP32-S3 ↔ RP2040 · 
 // 主题: 定时器通道与 PWM 输出引脚 | 焦点: GPIO45/GPIO46（strapping，供电/启动）
 #include "pico/stdlib.h"
 #include "hardware/timer.h"
@@ -103,35 +101,35 @@ int main(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-S3 ↔ RP2040 的「定时器通道与 PWM 输出引脚」，先在实板或仿真中测试 GPIO45/GPIO46（strapping，供电/启动），再对照 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S3 ↔ RP2040 的「定时器通道与 PWM 输出引脚」，先在实板或仿真中测试 GPIO45/GPIO46（strapping，供电/启动），再对照 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE）。
 - PWM 无输出（slice 未使能或 TOP=0）。
 - XOSC_STARTUP_TIMEOUT（外部晶振未起振）。
-- 复现边界：R02-003 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；迁移前先比对本表「定时器通道与 PWM 输出引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2040）：围绕「定时器通道与 PWM 输出引脚」在 GPIO45/GPIO46（strapping，供电/启动） 上搭建最小测试，记录 `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` 的输出，并复核 `RP2040：SIO_GPIO_OUT_SET/CLEAR/XOR` 的读回值。
-- 任务 B：以 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 作交叉查验，对照 `TIMG_T0CONFIG_REG` 与 `PIO1_IRQ_1` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 作交叉查验，对照 `TIMG_T0CONFIG_REG` 与 `PIO1_IRQ_1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) ledc: ledc_set_duty: channel not configured」边界场景，按本篇定位步骤排查并用 `picotool info -a build/blink.uf2` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
+#  复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
 # 主题: 定时器通道与 PWM 输出引脚 | 焦点: GPIO45/GPIO46（strapping，供电/启动）
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-cross-toolchain-pinout-004.md)
+- [相关速查表：（同系列同表型）](./r02-cross-toolchain-pinout-004.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：中断引脚与边沿触](./r02-cross-toolchain-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜ESP32-S3 ↔ RP2350 引脚映射速查表：跨平台引脚复用与调试接口（](./r02-cross-toolchain-pinout-004.md)

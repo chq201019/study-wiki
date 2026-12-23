@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2040 · R02-005）"
-description: "ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2040）"
+description: "ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-peripheral"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2040 / ESP32-S3 ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2040 · R02-005）
+# 跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · 低功耗唤醒引脚**：超声波 HC-SR04（TRIG=5，ECHO=6 分压）、USB-HID 按键（GPIO19/20 保留 USB）、按键（GPIO15 上拉 + 边沿中断） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V） 设计电平与限流。
 9. **低功耗与定时引脚约束（低功耗唤醒引脚）**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；低功耗唤醒引脚需来自 CLOCKS_CLK_SYS_CTRL 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **低功耗唤醒引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（Linux pinctrl/pwm ↔ MCU 寄存器、ESP32 GPIO/LEDC ↔ STM32 TIM）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **低功耗唤醒引脚 / 迁移与原理图复用排查**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **低功耗唤醒引脚 / 迁移与原理图复用排查**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **核验与来源 · 低功耗唤醒引脚**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ RP2040 · R02-005
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ RP2040 · 
 // 主题: 低功耗唤醒引脚 | 焦点: GPIO2/GPIO3（I2C1 SDA/SCL/UART0）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -90,7 +88,7 @@ void r02_pwm_init(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2040 · ESP32-S3 ↔ RP2040 · R02-005
+// pico-sdk 2.1.x IRQ · RP2040 · ESP32-S3 ↔ RP2040 · 
 // 主题: 低功耗唤醒引脚 | 焦点: GPIO2/GPIO3（I2C1 SDA/SCL/UART0）
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -109,7 +107,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ RP2040（ESP32-S3 ↔ RP2040）的「低功耗唤醒引脚」时，把 GPIO2/GPIO3（I2C1 SDA/SCL/UART0） 作为入口、GPIO6–GPIO9（SPI0 常用） 作为交叉排查项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ RP2040（ESP32-S3 ↔ RP2040）的「低功耗唤醒引脚」时，把 GPIO2/GPIO3（I2C1 SDA/SCL/UART0） 作为入口、GPIO6–GPIO9（SPI0 常用） 作为交叉排查项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -123,21 +121,21 @@ int main(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 RP2040 两侧；迁移前先查验本篇「低功耗唤醒引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2040）：围绕「低功耗唤醒引脚」在 GPIO2/GPIO3（I2C1 SDA/SCL/UART0） 上搭建最小测试，记录 `picotool reboot -u` 的输出，并比对 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 GPIO6–GPIO9（SPI0 常用） 作交叉复核，对照 `TIMG_T0ALARMHI_REG` 与 `TWDT 任务看门狗` 复核周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 GPIO6–GPIO9（SPI0 常用） 作交叉复核，对照 `TIMG_T0ALARMHI_REG` 与 `TWDT 任务看门狗` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash）」边界场景，按本篇定位步骤排查并用 `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
+#  复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
 # 主题: 低功耗唤醒引脚 | 焦点: GPIO2/GPIO3（I2C1 SDA/SCL/UART0）
 minicom -D /dev/ttyACM0 -b 115200
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -156,4 +154,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-peripheral-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-pinout-006.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：跨平台引脚](./r02-cross-peripheral-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strappi](./r02-cross-peripheral-pinout-006.md)

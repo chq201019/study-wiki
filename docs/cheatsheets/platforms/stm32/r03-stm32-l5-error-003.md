@@ -1,18 +1,16 @@
 ---
-title: "STM32L5 错误码速查表：SPI 多从机冲突与 MISO 争用（STM32L552CET6 · R03-003）"
-description: "STM32L5 错误码速查表：SPI 多从机冲突与 MISO 争用；适用 STM32L552CET6 与 STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L5 错误码速查表：SPI 多从机冲突与 MISO 争用（STM32L552CET6）"
+description: "STM32L5 错误码速查表：SPI 多从机冲突与 MISO 争用；适用 STM32L552CET6 与 STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-l5"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-l5"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L5 / STM32L552CET6 / STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L5 错误码速查表：SPI 多从机冲突与 MISO 争用（STM32L552CET6 · R03-003）
+# STM32L5 错误码速查表：SPI 多从机冲突与 MISO 争用（STM32L552CET6）
 
-> **适用型号/版本**：STM32L5（代表：STM32L552CET6）｜ **SDK/工具链**：STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STM32L5（代表：STM32L552CET6）｜ **SDK/工具链**：STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 多从机冲突与 MISO 争用｜典型错误与触发条件**：HAL_SPI_ERROR_CRC（CRC 校验失败）；HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **SPI 多从机冲突与 MISO 争用｜状态与寄存器定位**：先比对 HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） 与 HAL_SPI_ERROR_OVR（接收溢出未及时读） 的状态/错误标志；SPI_CR1、SPI_CR2 需回读；HAL_TIMEOUT（DMA/轮询超时）。
 5. **SPI 多从机冲突与 MISO 争用｜电气与接线排查**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；长线/高频加串联电阻并查信号完整性。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 多从机冲突与 MISO 争用｜时钟/波特率/位定时比对**：SPI_SR 与 HAL_SPI_ErrorCallback() 相应的时钟源/分频/采样点按数据手册重算；HAL_TIMEOUT（DMA/轮询超时） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 多从机冲突与 MISO 争用｜时钟/波特率/位定时比对**：SPI_SR 与 HAL_SPI_ErrorCallback 相应的时钟源/分频/采样点按数据手册重算；HAL_TIMEOUT（DMA/轮询超时） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 多从机冲突与 MISO 争用｜中断/DMA/标志清除边界**：HAL_SPI_ERROR_OVR（接收溢出未及时读）；复核中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 多从机冲突与 MISO 争用｜四类总线错误交叉区分**：同页还需区分 I2C：HAL_I2C_ERROR_ARLO（多主仲裁丢失）；UART：HAL_UART_ERROR_PE（校验错误）；CAN：HAL_TIMEOUT（Tx FIFO 无空闲或总线无 ACK）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 多从机冲突与 MISO 争用｜定位命令与日志**：arm-none-eabi-gcc --version；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L5 HAL · STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x · R03-003
+/* STM32Cube STM32L5 HAL · STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x · 
  * 主题: SPI 多从机冲突与 MISO 争用 | 适用: STM32L552CET6 | SPI 模式 0 */
 #include "stm32l5xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32L5（STM32L552CET6）的「SPI 多从机冲突与 MISO 争用」场景，先锁定焦点资源 HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） 与 HAL_SPI_ERROR_OVR（接收溢出未及时读），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32L5（STM32L552CET6）的「SPI 多从机冲突与 MISO 争用」场景，先锁定焦点资源 HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） 与 HAL_SPI_ERROR_OVR（接收溢出未及时读），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI 多从机冲突与 MISO 争用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（STM32L552CET6）：围绕「SPI 多从机冲突与 MISO 争用」在 HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并查验 `SPI_DR` 的读回值。
-- 任务 B：以 HAL_SPI_ERROR_OVR（接收溢出未及时读） 作交叉比对，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）` 比对波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 HAL_SPI_ERROR_OVR（接收溢出未及时读） 作交叉比对，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）」边界场景，按本页定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L552CET6｜SDK STM32CubeL5 v1.6.x｜文档 ST STM32L552xx/L562xx Reference Manual（RM0434 系列文档，GPIO/EXTI/NVIC/TIM/RCC/PWR）/ STM32L5 系列数据手册｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 STM32L552CET6｜SDK STM32CubeL5 v1.6.x｜文档 ST STM32L552xx/L562xx Reference Manual（RM0434 系列文档，GPIO/EXTI/NVIC/TIM/RCC/PWR）/ STM32L5 系列数据手册｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STM32L5 | STM32L552CET6
+#  复核命令单 | STM32L5 | STM32L552CET6
 # 主题: SPI 多从机冲突与 MISO 争用 | 总线: SPI | 焦点: HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）；SPI TFT（PA5/PA6/PA7） | HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） / HAL_SPI_ERROR_OVR（接收溢出未及时读） 复用与电平核对 | R03-003-P819 |
-| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x29；按 ST STM32L552xx/L562xx Reference Manual（RM0434 系列文档，GPIO/EXTI/NVIC/TIM/RCC/PWR）/ STM32L5 系列数据手册 读回 | R03-003-R219 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T445 |
-| 错误注入与恢复 | HAL_SPI_ERROR_CRC（CRC 校验失败） | 轮询超时 47 ms；清标志后重试并记录波形 | R03-003-E928 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32L552CET6；保留日志/抓包/寄存器读回 | R03-003-C677 |
+| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）；SPI TFT（PA5/PA6/PA7） | HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） / HAL_SPI_ERROR_OVR（接收溢出未及时读） 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x29；按 ST STM32L552xx/L562xx Reference Manual（RM0434 系列文档，GPIO/EXTI/NVIC/TIM/RCC/PWR）/ STM32L5 系列数据手册读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_CRC（CRC 校验失败） | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32L552CET6；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） → SPI_CR2 → HAL_SPI_ERROR_CRC（CRC 校验失败） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-stm32-l5-spi-9593；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x73 0x7C 0xDC 0xCE` | SPI 命令/回读字节比对 | R03-003-V253 |
-| V2 | `0x9F 0x47 0x94 0xE1 0x40` | SPI 命令/回读字节比对 | R03-003-V652 |
-| V3 | `0x9F 0x2A 0xB2 0xCC 0x34` | SPI 命令/回读字节比对 | R03-003-V315 |
-| V4 | `0x9F 0x10 0xD4 0xCD 0x0A` | SPI 命令/回读字节比对 | R03-003-V668 |
-| V5 | `0x9F 0x10 0x4D 0x6D 0xCA` | SPI 命令/回读字节比对 | R03-003-V942 |
-| V6 | `0x9F 0x85 0x34 0x50 0x12` | SPI 命令/回读字节比对 | R03-003-V105 |
-| V7 | `0x9F 0x4B 0x08 0xF9 0x76` | SPI 命令/回读字节比对 | R03-003-V869 |
-| V8 | `0x9F 0x6F 0xA9 0xBE 0x2B` | SPI 命令/回读字节比对 | R03-003-V471 |
+| V1 | `0x9F 0x73 0x7C 0xDC 0xCE` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x47 0x94 0xE1 0x40` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x2A 0xB2 0xCC 0x34` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x10 0xD4 0xCD 0x0A` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x10 0x4D 0x6D 0xCA` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x85 0x34 0x50 0x12` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x4B 0x08 0xF9 0x76` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x6F 0xA9 0xBE 0x2B` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x29; SPEED=200000; BITRATE=500k; SAMPLE=78; TIMEOUT_MS=47
-echo 'R03-003 spi stm32-l5 584849'
+echo ' spi stm32-l5 584849'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-003 spi stm32-l5 584849'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-stm32-l5-error-004.md)
-- [上一轮同类速查表 R02](./r02-stm32-l5-error-003.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l5-error-004.md)
+- [上一轮同类速查表](./r02-stm32-l5-error-003.md)
+
+---
+
+**上一篇**：[STM32L5 错误码速查表：SPI DMA 缓冲/缓存一致性错误（STM32L562QEI6](./r03-stm32-l5-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L5 错误码速查表：SPI Flash/屏初始化失败错误（Nucleo-L552ZE](./r03-stm32-l5-error-004.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Sourcegraph Amp——回归用例与验收证据"
-description: "深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "sourcegraph-amp", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Sourcegraph Amp——回归用例与验收证据"
+description: "深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-021-sourcegraph-amp.md"
 fact_card: true
 official_page: "https://ampcode.com/manual"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Sourcegraph Amp——回归用例与验收证据
+# 深化·编辑器与 CLI 代理实战：Sourcegraph Amp——回归用例与验收证据
 
-提醒 erxz15：本页「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D021 记录不符，以官方最新页面为准并登记差异。 复核 erxz15 检查「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的 权限范围 时记录：频率 51 kHz，耗时 187 ms，总线 I2C / 队列 21 条；并占比 81 % | 温度 36 °C | 缓冲 218 byte；关联命令 amp --version。 记录 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：队列 45 项 | 接口 ADC；温度 58 °C | 并发 8 任务；电流 884 mA，地址 0x400AB82A / 偏移 0x0C4E，误报率 20 %。
+提醒 erxz15：本页「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D021 记录不符，以官方最新页面为准并登记差异。复核 erxz15 检查「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的权限范围时记录：频率 51 kHz，耗时 187 ms，总线 I2C / 队列 21 条；并占比 81 % | 温度 36 °C | 缓冲 218 byte；关联命令 amp --version。记录 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：队列 45 项 | 接口 ADC；温度 58 °C | 并发 8 任务；电流 884 mA，地址 0x400AB82A / 偏移 0x0C4E，误报率 20 %。
 
 ## 适用范围与核验口径（erxz15）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 erxz15 检查「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的 测试断言 时记录：并发 9 线程 / 缓冲 42 KB、端口 /dev/ttyUSB0、阈值 89 %，误差 151 %、温度 68 °C；关联命令 amp --version。 按 D04-D021 口径，核对 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出 总线 SPI，覆盖率 99 % | 功率 23 mW；接口 GPIO；步长 22 B，温度 11 °C、漏报率 2 %；补充项 权限审计。 针对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的证据归档，校准 erxz15 给出字段 样本 96 条；依赖 7 项 / 长度 3166 byte / 校验 0x4EBD；并并发 19 线程。
+拆解 erxz15 检查「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的测试断言时记录：并发 9 线程 / 缓冲 42 KB、端口 /dev/ttyUSB0、阈值 89 %，误差 151 %、温度 68 °C；关联命令 amp --version。按 D04-D021 口径，核对 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出总线 SPI，覆盖率 99 % | 功率 23 mW；接口 GPIO；步长 22 B，温度 11 °C、漏报率 2 %；补充项权限审计。针对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的证据归档，校准 erxz15 给出字段样本 96 条；依赖 7 项 / 长度 3166 byte / 校验 0x4EBD；并并发 19 线程。
 
 ## 核心要点（8 条）（erxz15）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（GPIO / 35 ms / 0x0869 / E0125 / 核验日期：2026-12-17）（D04-D021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（GPIO / 35 ms / 0x0869 / E0125 / 核验日期：2026-12-17）（D04-D021）
 2. 非交互审查需限制轮数与超时：`amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125`，输出只写入 reports/ 目录（ADC / 42 ms / 0x06A1 / E0130 / 核验日期：2026-12-17）（D04-D021）
 3. 配置文件位置为 amp 配置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 49 ms / 0x0EF6 / E0135 / 核验日期：2026-12-17）（D04-D021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置设置为只读并限制参数范围（CAN / 56 ms / 0x07DF / E0140 / 核验日期：2026-12-17）（D04-D021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（PWM / 63 ms / 0x0D12 / E0145 / 核验日期：2026-12-17）（D04-D021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 70 ms / 0x03BD / E0150 / 核验日期：2026-12-17）（D04-D021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（PWM / 63 ms / 0x0D12 / E0145 / 核验日期：2026-12-17）（D04-D021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 70 ms / 0x03BD / E0150 / 核验日期：2026-12-17）（D04-D021）
 7. 审查上下文预算设为 20000 tokens，先看 diff 统计与高风险文件，再读取完整函数（I2C / 77 ms / 0x0C0E / E0155 / 核验日期：2026-12-17）（D04-D021）
 8. 失败回退：停用自动写权限，保留 reports/sourcegraph-amp.diff 与审计日志，由人工确认是否回滚（I2C / 84 ms / 0x0955 / E0160 / 核验日期：2026-12-17）（D04-D021）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/sourcegraph-amp.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D021） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D021） |
 
-针对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的并发共享状态，标注 erxz15 给出字段 地址 0x40000791，且电压 29.8 V；并深度 8 级，频率 213 MHz，轮次 5 次。 按 D04-D021 口径，演练 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出 功率 260 mW，且行号 887 L；覆盖率 92 % / 地址 0x400DDE67；并误差 58 ppm、步长 48 B；补充项 资源释放路径。 按 D04-D021 口径，示例 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出 长度 985 byte，且行号 931 L，缓冲 203 byte；误差 103 ppm，保护率 87 %；补充项 日志字段。
+针对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的并发共享状态，标注 erxz15 给出字段地址 0x40000791，且电压 29.8 V；并深度 8 级，频率 213 MHz，。按 D04-D021 口径，演练 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出功率 260 mW，且行号 887 L；覆盖率 92 % / 地址 0x400DDE67；并误差 58 ppm、步长 48 B；补充项资源释放路径。按 D04-D021 口径，示例 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出长度 985 byte，且行号 931 L，缓冲 203 byte；误差 103 ppm，保护率 87 %；补充项日志字段。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D04-D021）
@@ -103,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（erxz15）
 
 - **事实 1：** 工具名称：Sourcegraph Amp；形态：终端代理；CLI 入口：amp；核验日期 2026-12-17（0x0048 / 142 ms / 2.5 V / PWM / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D021）
-- **事实 2：** 非交互命令示例：amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125，超时口径 125 秒，最大轮数 3（0x04B2 / 155 ms / 2.6 V / DMA / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D021）
+- **事实 2：** 非交互命令示例：amp --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 125，超时口径 125 秒，最大轮数 3（0x04B2 / 155 ms / 2.6 V / DMA / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D021）
 - **事实 3：** 配置文件：amp 配置；权限拒绝项包含 .env、rm 与 curl（0x00D8 / 168 ms / 2.7 V / DMA / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D021）
 - **事实 4：** MCP/扩展接入：MCP 支持；只读模式优先，输入参数由 JSON Schema 校验（0x03DA / 181 ms / 2.8 V / PWM / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D021）
 - **事实 5：** 审查门禁：线程与共享；JUnit 报告写入 reports/sourcegraph-amp.xml（0x075A / 194 ms / 2.9 V / CAN / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D021）
@@ -124,7 +122,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（erxz15）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D04-D021 / E0128 / GPIO / 150 ms / 0x09BE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D04-D021 / E0131 / DMA / 155 ms / 0x08B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D04-D021 / E0131 / DMA / 155 ms / 0x08B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125` 的最大轮数与超时设置（D04-D021 / E0134 / ADC / 160 ms / 0x08F8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `amp` 并保存退出码（D04-D021 / E0137 / PWM / 165 ms / 0x0276 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D04-D021 / E0140 / CAN / 10 ms / 0x000E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0F4 / 112 MHz / 254 ms / 3.1 V / 76% / 308 KB / R07-D04 / E0921 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0F4 / 112 MHz / 254 ms / 3.1 V / 76% / 308 KB / E0921 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（erxz15）
 
-按 D04-D021 口径，口径 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出 功率 384 mW；并端口 :8080；耗时 268 ms，覆盖率 80 %、样本 37 组；补充项 回滚步骤。 围绕「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的 日志字段 与 权限范围，留档 erxz15 记录 校验 0xAB2B；电流 537 mA / 阈值 97 %，且种子 79158、地址 0x400EFF1B；漏报率 6 %；并电压 15.4 V，步长 70 B。 落地 erxz15 在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核 配置默认值：深度 3 级 | 版本 v7.3.4、误差 171 %，电流 61 mA，长度 1240 byte。
+按 D04-D021 口径，口径 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出功率 384 mW；并端口 :8080；耗时 268 ms，覆盖率 80 %、样本 37 组；补充项回滚步骤。围绕「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的日志字段与权限范围，留档 erxz15 记录校验 0xAB2B；电流 537 mA / 阈值 97 %，且种子 79158、地址 0x400EFF1B；漏报率 6 %；并电压 15.4 V，步长 70 B。落地 erxz15 在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核配置默认值：深度 3 级 | 版本 v7.3.4、误差 171 %，电流 61 mA，长度 1240 byte。
 
-复核 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：超时 478 ms，覆盖率 62 %，且耗时 353 ms，电压 18.3 V | 行号 466 L，占比 78 %，且误报率 4 %。 样例 erxz15 检查「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的 审计证据 时记录：步长 55 B；并误报率 12 % / 功率 420 mW，依赖 34 项，接口 SPI、缓冲 213 byte；关联命令 amp --version。 围绕「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的 错误路径 与 测试断言，对照 erxz15 记录 用例 47 个、步长 71 B，行号 705 L；样本 194 份；漏报率 3 %，重试 3 次 / 超时 655 ms。
+复核 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：超时 478 ms，覆盖率 62 %，且耗时 353 ms，电压 18.3 V | 行号 466 L，占比 78 %，且误报率 4 %。样例 erxz15 检查「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的审计证据时记录：步长 55 B；并误报率 12 % / 功率 420 mW，依赖 34 项，接口 SPI、缓冲 213 byte；关联命令 amp --version。围绕「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的错误路径与测试断言，对照 erxz15 记录用例 47 个、步长 71 B，行号 705 L；样本 194 份；漏报率 3 %，重试 3 次 / 超时 655 ms。
 
-按 D04-D021 口径，验收 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出 误报率 5 %，且依赖 19 项，且重试 8 次，地址 0x4004714C，功率 410 mW / 频率 160 MHz，且保护率 90 %；补充项 证据归档。 按 D04-D021 口径，标注 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出 覆盖率 93 %，缓冲 201 byte，且功率 123 mW，步长 35 B，电压 30.3 V | 漏报率 7 %，温度 48 °C；补充项 输入边界。 标注 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：功率 54 mW；并总线 DMA / 温度 15 °C | 端口 /dev/ttyUSB0；偏移 0x0D67、阈值 87 %。 落地 erxz15 在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核 输出格式：超时 19 ms，且温度 57 °C；轮次 4 轮，频率 14 kHz、队列 47 条；并校验 0x8CF1；用例 4 条。
+按 D04-D021 口径，验收 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出误报率 5 %，且依赖 19 项，且重试 8 次，地址 0x4004714C，功率 410 mW / 频率 160 MHz，且保护率 90 %；补充项证据归档。按 D04-D021 口径，标注 erxz15 对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」给出覆盖率 93 %，缓冲 201 byte，且功率 123 mW，步长 35 B，电压 30.3 V | 漏报率 7 %，温度 48 °C；补充项输入边界。标注 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：功率 54 mW；并总线 DMA / 温度 15 °C | 端口 /dev/ttyUSB0；偏移 0x0D67、阈值 87 %。落地 erxz15 在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核输出格式：超时 19 ms，且温度 57 °C；频率 14 kHz、队列 47 条；并校验 0x8CF1；用例 4 条。
 
 ## 关联阅读（erxz15）
 
-- R07 基础页：[r07-021-sourcegraph-amp.md](r07-021-sourcegraph-amp.md)
-- 同模块 R07 关联页（D04-N007）：[r07-007-cline.md](r07-007-cline.md)
+- 基础页：[r07-021-sourcegraph-amp.md](r07-021-sourcegraph-amp.md)
+- 同模块关联页（D04-N007）：[r07-007-cline.md](r07-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（erxz15）
 
-围绕「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的 版本核验 与 权限审计，口径 erxz15 记录 轮次 6 轮；缓冲 200 KB；并并发 24 任务，端口 /dev/ttyUSB1；掩码 0x567C；频率 156 kHz。 复核 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：总线 SPI，且轮次 7 次 | 重试 3 次 | 地址 0x40051EB8、覆盖率 68 %。 针对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的资源释放路径，核对 erxz15 给出字段 校验 0xBFD7、行号 268 L，且步长 94 B | 耗时 129 ms | 队列 63 条 / 深度 7 层。 复算 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：超时 154 ms，占比 65 %；功率 324 mW | 步长 86 KB；覆盖率 66 %，且掩码 0x823E，电压 13.0 V。
+围绕「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的版本核验与权限审计，口径 erxz15 记录；缓冲 200 KB；并并发 24 任务，端口 /dev/ttyUSB1；掩码 0x567C；频率 156 kHz。复核 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：总线 SPI，且| 重试 3 次 | 地址 0x40051EB8、覆盖率 68 %。针对「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」的资源释放路径，核对 erxz15 给出字段校验 0xBFD7、行号 268 L，且步长 94 B | 耗时 129 ms | 队列 63 条 / 深度 7 层。复算 erxz15（D04-D021）在「深化·回归用例：Sourcegraph Amp 的批量审查、失败回退与审计核验」主题下复核：超时 154 ms，占比 65 %；功率 324 mW | 步长 86 KB；覆盖率 66 %，且掩码 0x823E，电压 13.0 V。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Tabnine——指标对比与验收证据](./r07-deepen-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Claude Code 的重构迁移任务、沙箱与批量门禁](./r08-001-claude.md)

@@ -1,18 +1,16 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：定时器/PWM 无输出（RP2040 ↔ RP2350 · R02-004）"
-description: "RP2040 ↔ RP2350 错误码速查表：定时器/PWM 无输出；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：定时器/PWM 无输出（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 错误码速查表：定时器/PWM 无输出；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/错误码"
   - "series/rp2040-rp2350-cross"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "错误码"
 series: "rp2040-rp2350-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：定时器/PWM 无输出（RP2040 ↔ RP2350 · R02-004）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：定时器/PWM 无输出（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；唤醒失败复核唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本表为跨平台对照，涉及 RP2040 与 RP2350 两侧； SDK/芯片升级后重新测试 picotool: no RP2350 found in BOOTSEL mode 是否仍存在、gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本表为跨平台对照，涉及 RP2040 与 RP2350 两侧；SDK/芯片升级后重新测试 picotool: no RP2350 found in BOOTSEL mode 是否仍存在、gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 定时器/PWM 无输出 相关现象/触发条件 | 查 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 与日志；PWM_IRQ_WRAP_0 | 先复核时钟/复位；参考 picotool load -x build/blink.uf2 |
-| picotool: no RP2350 found in BOOTSEL mode | 定时器/PWM 无输出 相关现象/触发条件 | 查 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与日志；PWM_IRQ_WRAP_1 | 回读状态寄存器；参考 picotool reboot -u |
-| OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） | 定时器/PWM 无输出 相关现象/触发条件 | 查 POWMAN 低功耗寄存器（仅 RP2350） 与日志；PIO0_IRQ_0 | 复核引脚复用；参考 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg |
-| OTP 写保护/安全启动设定错误导致无法启动或无法调试 | 定时器/PWM 无输出 相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT_SET/CLEAR/XOR 与日志；PIO0_IRQ_1 | 清标志后重测；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
-| GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） | 定时器/PWM 无输出 相关现象/触发条件 | 查 RP2350：POWMAN_* 低功耗寄存器（按 TRM） 与日志；PIO1_IRQ_0 | 对照勘误表；参考 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ |
+| hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 定时器/PWM 无输出相关现象/触发条件 | 查 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 与日志；PWM_IRQ_WRAP_0 | 先复核时钟/复位；参考 picotool load -x build/blink.uf2 |
+| picotool: no RP2350 found in BOOTSEL mode | 定时器/PWM 无输出相关现象/触发条件 | 查 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与日志；PWM_IRQ_WRAP_1 | 回读状态寄存器；参考 picotool reboot -u |
+| OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） | 定时器/PWM 无输出相关现象/触发条件 | 查 POWMAN 低功耗寄存器（仅 RP2350） 与日志；PIO0_IRQ_0 | 复核引脚复用；参考 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg |
+| OTP 写保护/安全启动设定错误导致无法启动或无法调试 | 定时器/PWM 无输出相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT_SET/CLEAR/XOR 与日志；PIO0_IRQ_1 | 清标志后重测；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
+| GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） | 定时器/PWM 无输出相关现象/触发条件 | 查 RP2350：POWMAN_* 低功耗寄存器（按 TRM） 与日志；PIO1_IRQ_0 | 对照勘误表；参考 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ |
 
 ## 命令 / 代码片段
 
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · RP2040 ↔ RP2350 · R02-004
+// pico-sdk 2.1.x · RP2040 · RP2040 ↔ RP2350 · 
 // 主题: 定时器/PWM 无输出 | 焦点: GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
@@ -83,7 +81,7 @@ int main(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · RP2040 ↔ RP2350 · R02-004
+// pico-sdk 2.1.x · RP2350 · RP2040 ↔ RP2350 · 
 // 主题: 定时器/PWM 无输出 | 焦点: GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） | PICO_BOARD=pico2
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
@@ -99,7 +97,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-本篇面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「定时器/PWM 无输出」场景，先锁定焦点资源 GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 与 XOSC_STARTUP_TIMEOUT（外部晶振未起振），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「定时器/PWM 无输出」场景，先锁定焦点资源 GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 与 XOSC_STARTUP_TIMEOUT（外部晶振未起振），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,21 +111,21 @@ int main(void) {
 
 - 本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；迁移前先查验本篇「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「定时器/PWM 无输出」在 GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 上搭建最小测试，记录 `picotool load -x build/blink.uf2` 的输出，并查验 `SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致）` 的读回值。
-- 任务 B：以 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 作交叉查验，对照 `TIMER_INTF` 与 `PIO1_IRQ_1` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 作交叉查验，对照 `TIMER_INTF` 与 `PIO1_IRQ_1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: 定时器/PWM 无输出 | 焦点: GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE）
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
 minicom -D /dev/ttyACM0 -b 115200
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -146,4 +144,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-rp2040-rp2350-cross-error-005.md)
+- [相关速查表：（同系列同表型）](./r02-rp2040-rp2350-cross-error-005.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：中断不进与中断风](./r02-rp2040-rp2350-cross-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：时钟/波特率偏差](./r02-rp2040-rp2350-cross-error-005.md)

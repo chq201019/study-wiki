@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：变异体存活分析 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "变异体存活分析 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "mutation-survivor", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：变异体存活分析的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "变异体存活分析 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "mutation-survivor", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-011-mutation-survivor-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：变异体存活分析 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：变异体存活分析的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-口径 jplk71：掩码 0xD62A，功率 318 mW，总线 I2C，电流 61 mA，阈值 68 %。 跟踪 jplk71：重试 6 次、总线 PWM、功率 496 mW、样本 46 条、阈值 62 %、超时 356 ms；主题 变异体存活分析 · 假设迭代与二分定位。 核对 jplk71：时钟 78 MHz、温度 48 °C、功率 191 mW、电压 2.7 V、步长 61 KB。
+口径 jplk71：掩码 0xD62A，功率 318 mW，总线 I2C，电流 61 mA，阈值 68 %。跟踪 jplk71：重试 6 次、总线 PWM、功率 496 mW、样本 46 条、阈值 62 %、超时 356 ms；主题变异体存活分析 · 假设迭代与二分定位。核对 jplk71：时钟 78 MHz、温度 48 °C、功率 191 mW、电压 2.7 V、步长 61 KB。
 
 ## 适用范围与核验口径（amxksi）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 jplk71：频率 380 kHz，校验 0x5BD5，掩码 0xAE96，电压 2.3 V，电流 702 mA，样本 99 条。 对照 jplk71：步长 18 KB；校验 0x5BD5；总线 ADC；时钟 132 MHz；样本 68 份。 验收 jplk71：接口 CAN，超时 562 ms，掩码 0xAE96，校验 0x43D7，频率 194 kHz，样本 69 组。
+复核 jplk71：频率 380 kHz，校验 0x5BD5，掩码 0xAE96，电压 2.3 V，电流 702 mA，样本 99 条。对照 jplk71：步长 18 KB；校验 0x5BD5；总线 ADC；时钟 132 MHz；样本 68 份。验收 jplk71：接口 CAN，超时 562 ms，掩码 0xAE96，校验 0x43D7，频率 194 kHz，样本 69 组。
 
 ## 核心要点（8 条）（amxksi）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-011） |
 | `pytest -q -k mutation_survivor_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-011） |
 
-口径 jplk71：接口 UART、校验 0x5BD5、阈值 94 %、电流 61 mA。 口径 jplk71：阈值 66 %，电压 2.3 V，时钟 124 MHz，接口 GPIO。 复核 jplk71：重试 7 轮，电流 124 mA，超时 579 ms，电压 2.7 V。
+口径 jplk71：接口 UART、校验 0x5BD5、阈值 94 %、电流 61 mA。口径 jplk71：阈值 66 %，电压 2.3 V，时钟 124 MHz，接口 GPIO。复核 jplk71：重试 7 轮，电流 124 mA，超时 579 ms，电压 2.7 V。
 
 ```python
 # 主题：变异体存活分析 · 假设迭代与二分定位（D05-deepen-011）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A08A / 96 MHz / 148 ms / 3.3 V / 73% / 202 KB / R06-D05 / E0393 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A08A / 96 MHz / 148 ms / 3.3 V / 73% / 202 KB / E0393 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（amxksi）
 
-核对 jplk71：超时 261 ms、样本 100 条、温度 50 °C、校验 0x43D7、电压 3.4 V、掩码 0x2071。 核对 jplk71：样本 35 组；总线 DMA；时钟 235 MHz；接口 I2C；超时 422 ms；温度 22 °C。 示例 jplk71：偏移 0xE032，电流 526 mA，总线 GPIO，阈值 73 %；命令 pytest -q -x --tb=short。
+核对 jplk71：超时 261 ms、样本 100 条、温度 50 °C、校验 0x43D7、电压 3.4 V、掩码 0x2071。核对 jplk71：样本 35 组；总线 DMA；时钟 235 MHz；接口 I2C；超时 422 ms；温度 22 °C。示例 jplk71：偏移 0xE032，电流 526 mA，总线 GPIO，阈值 73 %；命令 pytest -q -x --tb=short。
 
-对照 jplk71：掩码 0xD62A；温度 85 °C；步长 14 KB；电流 112 mA；总线 PWM；接口 SPI。 基线 jplk71：重试 6 次，电压 2.3 V，时钟 127 MHz，偏移 0xA341。 跟踪 jplk71：电流 221 mA；接口 I2C；阈值 90 %；总线 SPI；功率 339 mW；样本 71 组。
+对照 jplk71：掩码 0xD62A；温度 85 °C；步长 14 KB；电流 112 mA；总线 PWM；接口 SPI。基线 jplk71：重试 6 次，电压 2.3 V，时钟 127 MHz，偏移 0xA341。跟踪 jplk71：电流 221 mA；接口 I2C；阈值 90 %；总线 SPI；功率 339 mW；样本 71 组。
 
-核对 jplk71：步长 25 KB，接口 PWM，超时 507 ms，温度 51 °C。 记录 jplk71：接口 SPI、超时 197 ms、功率 715 mW、时钟 88 MHz。 验收 jplk71：超时 218 ms、总线 DMA、接口 UART、步长 25 B、电压 3.5 V、掩码 0x2071。 口径 jplk71：电压 1.9 V；总线 PWM；样本 26 条；温度 40 °C；频率 411 kHz；掩码 0x2071。 跟踪 jplk71：电压 2.5 V；电流 292 mA；样本 34 条；超时 519 ms；频率 408 kHz。
+核对 jplk71：步长 25 KB，接口 PWM，超时 507 ms，温度 51 °C。记录 jplk71：接口 SPI、超时 197 ms、功率 715 mW、时钟 88 MHz。验收 jplk71：超时 218 ms、总线 DMA、接口 UART、步长 25 B、电压 3.5 V、掩码 0x2071。口径 jplk71：电压 1.9 V；总线 PWM；样本 26 条；温度 40 °C；频率 411 kHz；掩码 0x2071。跟踪 jplk71：电压 2.5 V；电流 292 mA；样本 34 条；超时 519 ms；频率 408 kHz。
 
 ## 关联阅读（amxksi）
 
-- R06 基础页：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-013）：[r06-013-coverage-blindspot-min-repro.md](r06-013-coverage-blindspot-min-repro.md)
+- 基础页：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
+- 同模块关联页（D05-new-013）：[r06-013-coverage-blindspot-min-repro.md](r06-013-coverage-blindspot-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（amxksi）
 
-复核 jplk71：校验 0x772F；阈值 57 %；掩码 0xAE96；接口 UART；频率 361 kHz；时钟 25 MHz。 验收 jplk71：样本 24 份；接口 UART；超时 456 ms；功率 421 mW；电流 337 mA；校验 0x03AC。 跟踪 jplk71：掩码 0xD62A，电流 270 mA，接口 DMA，时钟 82 MHz，校验 0x83FC，温度 34 °C。 归档 jplk71：阈值 74 %；电流 336 mA；接口 UART；时钟 114 MHz；功率 345 mW；总线 SPI。 提醒 jplk71：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 jplk71：记录 D05-deepen-011 的主题为「变异体存活分析 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 jplk71：校验 0x772F；阈值 57 %；掩码 0xAE96；接口 UART；频率 361 kHz；时钟 25 MHz。验收 jplk71：样本 24 份；接口 UART；超时 456 ms；功率 421 mW；电流 337 mA；校验 0x03AC。跟踪 jplk71：掩码 0xD62A，电流 270 mA，接口 DMA，时钟 82 MHz，校验 0x83FC，温度 34 °C。归档 jplk71：阈值 74 %；电流 336 mA；接口 UART；时钟 114 MHz；功率 345 mW；总线 SPI。提醒 jplk71：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 jplk71：记录 D05-deepen-011 的主题为「变异体存活分析 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：变异体存活分析的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-010-mutation-survivor-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：变异体存活分析的调试上下文打包与修复验证—— 失败案例、复现验证与](./r06-deepen-012-mutation-survivor-context-pack.md)

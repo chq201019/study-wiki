@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·解析幂等 的 AI 生成测试审查与失败修复——等价变异"
-description: "属性测试与不变量·解析幂等 的测试审查与失败修复（等价变异）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·解析幂等的 AI 生成测试审查与失败修复——等价变异"
+description: "属性测试与不变量·解析幂等的测试审查与失败修复（等价变异）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-056-d06-property-parser-idempotent.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "pytest -q -k property"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·解析幂等 的 AI 生成测试审查与失败修复——等价变异
+# 属性测试与不变量·解析幂等的 AI 生成测试审查与失败修复——等价变异
 
-复核 hcmx96：偏移 0xDBEB；样本 94 条；总线 GPIO；时钟 42 MHz；温度 29 °C；超时 163 ms。 示例 hcmx96：温度 90 °C；时钟 118 MHz；校验 0x9BD8；总线 I2C；偏移 0xCB57；主题 属性测试与不变量·解析幂等 的测试审查与失败修复等价变异。 配置 hcmx96：偏移 0xDBEB，接口 CAN，掩码 0x9731，温度 47 °C，电压 2.5 V。
+复核 hcmx96：偏移 0xDBEB；样本 94 条；总线 GPIO；时钟 42 MHz；温度 29 °C；超时 163 ms。示例 hcmx96：温度 90 °C；时钟 118 MHz；校验 0x9BD8；总线 I2C；偏移 0xCB57；主题属性测试与不变量·解析幂等的测试审查与失败修复等价变异。配置 hcmx96：偏移 0xDBEB，接口 CAN，掩码 0x9731，温度 47 °C，电压 2.5 V。
 
 ## 适用范围与核验口径（rleguk）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 hcmx96：步长 43 KB、样本 106 份、掩码 0x9731、超时 380 ms。 样例 hcmx96：时钟 200 MHz，电压 3.6 V，重试 1 次，功率 521 mW，样本 17 份，超时 583 ms。 记录 hcmx96：超时 453 ms；校验 0x08F3；样本 89 组；电流 177 mA。
+口径 hcmx96：步长 43 KB、样本 106 份、掩码 0x9731、超时 380 ms。样例 hcmx96：时钟 200 MHz，电压 3.6 V，重试 1 次，功率 521 mW，样本 17 份，超时 583 ms。记录 hcmx96：超时 453 ms；校验 0x08F3；样本 89 组；电流 177 mA。
 
 ## 核心要点（8 条）（rleguk）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-056） |
 | `pytest -q -k parser_idempotent --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-056） |
 
-基线 hcmx96：接口 I2C，温度 75 °C，时钟 100 MHz，掩码 0xF9EB，电压 3.1 V，总线 DMA。 记录 hcmx96：样本 107 条，温度 56 °C，步长 51 B，掩码 0xF9EB，频率 366 kHz。 配置 hcmx96：掩码 0xAEEE，温度 82 °C，样本 24 条，频率 159 kHz，电流 43 mA。
+基线 hcmx96：接口 I2C，温度 75 °C，时钟 100 MHz，掩码 0xF9EB，电压 3.1 V，总线 DMA。记录 hcmx96：样本 107 条，温度 56 °C，步长 51 B，掩码 0xF9EB，频率 366 kHz。配置 hcmx96：掩码 0xAEEE，温度 82 °C，样本 24 条，频率 159 kHz，电流 43 mA。
 
 ```python
 # AI 生成测试审查与修复（解析幂等，问题：等价变异）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-056"
 
 ## 可核验事实清单（10 条）（rleguk）
 
-- **事实 1：** 记录 D06-deepen-056：解析幂等 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0C52 / 167 ms / 2.4 V / I2C / E0196 / 核验日期：2026-12-17）（D06-deepen-056）
+- **事实 1：** 记录 D06-deepen-056：解析幂等使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0C52 / 167 ms / 2.4 V / I2C / E0196 / 核验日期：2026-12-17）（D06-deepen-056）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「解析幂等」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x011C / 180 ms / 2.5 V / SPI / E0199 / 核验日期：2026-12-17）（D06-deepen-056）
 - **事实 3：** 失败模式：AI 生成测试出现「等价变异」：随机种子未固定且失败用例不可复现（0x09FB / 193 ms / 2.6 V / ADC / E0202 / 核验日期：2026-12-17）（D06-deepen-056）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0550 / 206 ms / 2.7 V / GPIO / E0205 / 核验日期：2026-12-17）（D06-deepen-056）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-056"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A072 / 96 MHz / 124 ms / 3.3 V / 74% / 178 KB / R06-D06 / E0674 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A072 / 96 MHz / 124 ms / 3.3 V / 74% / 178 KB / E0674 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rleguk）
 
-口径 hcmx96：接口 SPI，电流 511 mA，时钟 50 MHz，偏移 0xD3A5。 核对 hcmx96：超时 564 ms，电压 2.8 V，功率 634 mW，重试 5 次，阈值 57 %。 核对 hcmx96：总线 I2C，功率 780 mW，阈值 84 %，校验 0xC1C0；命令 pytest -q -k property。
+口径 hcmx96：接口 SPI，电流 511 mA，时钟 50 MHz，偏移 0xD3A5。核对 hcmx96：超时 564 ms，电压 2.8 V，功率 634 mW，重试 5 次，阈值 57 %。核对 hcmx96：总线 I2C，功率 780 mW，阈值 84 %，校验 0xC1C0；命令 pytest -q -k property。
 
-基线 hcmx96：重试 7 轮；电流 345 mA；步长 15 KB；功率 141 mW。 对照 hcmx96：功率 812 mW，频率 583 kHz，步长 23 KB，重试 2 轮，偏移 0xCB57。 归档 hcmx96：电流 80 mA；重试 3 次；总线 ADC；温度 88 °C；接口 UART；时钟 97 MHz。
+基线 hcmx96：重试 7 轮；电流 345 mA；步长 15 KB；功率 141 mW。对照 hcmx96：功率 812 mW，频率 583 kHz，步长 23 KB，重试 2 轮，偏移 0xCB57。归档 hcmx96：电流 80 mA；重试 3 次；总线 ADC；温度 88 °C；接口 UART；时钟 97 MHz。
 
-核对 hcmx96：超时 361 ms；步长 13 B；重试 4 轮；总线 DMA；频率 299 kHz；接口 SPI。 复核 hcmx96：步长 12 KB，温度 72 °C，总线 GPIO，样本 44 条，超时 475 ms。 口径 hcmx96：电流 176 mA，超时 89 ms，掩码 0x9731，样本 100 条，阈值 55 %，步长 57 KB。 基线 hcmx96：偏移 0xDBEB；掩码 0xAD94；功率 706 mW；接口 GPIO；频率 280 kHz。 样例 hcmx96：样本 19 组，校验 0x08F3，超时 485 ms，偏移 0xD3A5。
+核对 hcmx96：超时 361 ms；步长 13 B；重试 4 轮；总线 DMA；频率 299 kHz；接口 SPI。复核 hcmx96：步长 12 KB，温度 72 °C，总线 GPIO，样本 44 条，超时 475 ms。口径 hcmx96：电流 176 mA，超时 89 ms，掩码 0x9731，样本 100 条，阈值 55 %，步长 57 KB。基线 hcmx96：偏移 0xDBEB；掩码 0xAD94；功率 706 mW；接口 GPIO；频率 280 kHz。样例 hcmx96：样本 19 组，校验 0x08F3，超时 485 ms，偏移 0xD3A5。
 
 ## 关联阅读（rleguk）
 
-- R06 基础页：[r06-056-d06-property-parser-idempotent.md](r06-056-d06-property-parser-idempotent.md)
-- 同模块 R06 关联页（D06-new-087）：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
+- 基础页：[r06-056-d06-property-parser-idempotent.md](r06-056-d06-property-parser-idempotent.md)
+- 同模块关联页（D06-new-087）：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rleguk）
 
-跟踪 hcmx96：时钟 161 MHz，偏移 0x535E，步长 55 KB，掩码 0xF9EB，重试 3 次。 归档 hcmx96：步长 51 B；时钟 110 MHz；校验 0x9BD8；功率 458 mW。 核对 hcmx96：时钟 99 MHz、温度 17 °C、超时 453 ms、偏移 0xD3A5、重试 8 次、功率 664 mW。 记录 hcmx96：功率 443 mW；阈值 58 %；时钟 12 MHz；电流 194 mA；电压 2.7 V；超时 171 ms。 提醒 hcmx96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·解析幂等 的测试审查与失败修复等价变异」记录不符以官方最新页面为准。 核对 hcmx96：记录 D06-deepen-056 的主题为「属性测试与不变量·解析幂等 的测试审查与失败修复等价变异」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
+跟踪 hcmx96：时钟 161 MHz，偏移 0x535E，步长 55 KB，掩码 0xF9EB，重试 3 次。归档 hcmx96：步长 51 B；时钟 110 MHz；校验 0x9BD8；功率 458 mW。核对 hcmx96：时钟 99 MHz、温度 17 °C、超时 453 ms、偏移 0xD3A5、重试 8 次、功率 664 mW。记录 hcmx96：功率 443 mW；阈值 58 %；时钟 12 MHz；电流 194 mA；电压 2.7 V；超时 171 ms。提醒 hcmx96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·解析幂等的测试审查与失败修复等价变异」记录不符以官方最新页面为准。核对 hcmx96：记录 D06-deepen-056 的主题为「属性测试与不变量·解析幂等的测试审查与失败修复等价变异」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·集合运算的 AI 生成测试审查与失败修复——收缩失败](./r06-deepen-055-d06-property-set-union.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·长度守恒的 AI 生成测试审查与失败修复——变异分母失真](./r06-deepen-057-d06-property-length-conservation.md)

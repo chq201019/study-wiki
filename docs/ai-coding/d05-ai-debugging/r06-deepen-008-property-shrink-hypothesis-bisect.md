@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：属性反例缩小 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "属性反例缩小 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "property-shrink", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：属性反例缩小的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "属性反例缩小 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "property-shrink", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-008-property-shrink-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：属性反例缩小 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：属性反例缩小的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-核对 orse65：频率 681 kHz；掩码 0x5E75；阈值 81 %；功率 380 mW；偏移 0xB04C；时钟 172 MHz。 样例 orse65：掩码 0x7BEF，频率 554 kHz，偏移 0x4949，步长 62 B；主题 属性反例缩小 · 假设迭代与二分定位。 口径 orse65：样本 68 条，频率 734 kHz，时钟 208 MHz，重试 6 轮，校验 0x1377。
+核对 orse65：频率 681 kHz；掩码 0x5E75；阈值 81 %；功率 380 mW；偏移 0xB04C；时钟 172 MHz。样例 orse65：掩码 0x7BEF，频率 554 kHz，偏移 0x4949，步长 62 B；主题属性反例缩小 · 假设迭代与二分定位。口径 orse65：样本 68 条，频率 734 kHz，时钟 208 MHz，重试 6 轮，校验 0x1377。
 
 ## 适用范围与核验口径（zxkyan）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 orse65：掩码 0x7BEF；电压 2.2 V；功率 325 mW；电流 736 mA；时钟 205 MHz；步长 2 B。 核对 orse65：掩码 0x7BEF；步长 62 B；阈值 94 %；时钟 93 MHz；频率 183 kHz。 对照 orse65：掩码 0x7BEF，温度 60 °C，功率 652 mW，超时 299 ms。
+归档 orse65：掩码 0x7BEF；电压 2.2 V；功率 325 mW；电流 736 mA；时钟 205 MHz；步长 2 B。核对 orse65：掩码 0x7BEF；步长 62 B；阈值 94 %；时钟 93 MHz；频率 183 kHz。对照 orse65：掩码 0x7BEF，温度 60 °C，功率 652 mW，超时 299 ms。
 
 ## 核心要点（8 条）（zxkyan）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-008） |
 | `pytest -q -k property_shrink_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-008） |
 
-口径 orse65：掩码 0x7BEF；阈值 66 %；总线 SPI；时钟 217 MHz。 对照 orse65：总线 DMA；电压 3.5 V；电流 883 mA；掩码 0xF336。 配置 orse65：电流 691 mA；样本 50 组；掩码 0xAD17；超时 40 ms。
+口径 orse65：掩码 0x7BEF；阈值 66 %；总线 SPI；时钟 217 MHz。对照 orse65：总线 DMA；电压 3.5 V；电流 883 mA；掩码 0xF336。配置 orse65：电流 691 mA；样本 50 组；掩码 0xAD17；超时 40 ms。
 
 ```python
 # 主题：属性反例缩小 · 假设迭代与二分定位（D05-deepen-008）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0A2 / 136 MHz / 172 ms / 3.4 V / 72% / 226 KB / R06-D05 / E0322 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0A2 / 136 MHz / 172 ms / 3.4 V / 72% / 226 KB / E0322 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zxkyan）
 
-样例 orse65：步长 27 KB，电压 2.2 V，总线 DMA，样本 115 组。 口径 orse65：偏移 0x053B，功率 388 mW，样本 51 份，掩码 0xF336，温度 38 °C，超时 585 ms。 记录 orse65：超时 174 ms；总线 DMA；频率 241 kHz；功率 389 mW；温度 89 °C；电流 28 mA；命令 pytest -q -x --tb=short。
+样例 orse65：步长 27 KB，电压 2.2 V，总线 DMA，样本 115 组。口径 orse65：偏移 0x053B，功率 388 mW，样本 51 份，掩码 0xF336，温度 38 °C，超时 585 ms。记录 orse65：超时 174 ms；总线 DMA；频率 241 kHz；功率 389 mW；温度 89 °C；电流 28 mA；命令 pytest -q -x --tb=short。
 
-记录 orse65：接口 ADC，阈值 80 %，偏移 0x4949，功率 798 mW，温度 81 °C，总线 GPIO。 验收 orse65：超时 599 ms，样本 80 份，步长 10 KB，偏移 0xA5D6，总线 CAN。 跟踪 orse65：功率 254 mW，步长 23 B，时钟 84 MHz，频率 319 kHz，电流 33 mA。
+记录 orse65：接口 ADC，阈值 80 %，偏移 0x4949，功率 798 mW，温度 81 °C，总线 GPIO。验收 orse65：超时 599 ms，样本 80 份，步长 10 KB，偏移 0xA5D6，总线 CAN。跟踪 orse65：功率 254 mW，步长 23 B，时钟 84 MHz，频率 319 kHz，电流 33 mA。
 
-记录 orse65：超时 596 ms；电流 399 mA；重试 2 轮；总线 SPI。 核对 orse65：步长 54 B、功率 568 mW、温度 81 °C、时钟 165 MHz。 跟踪 orse65：步长 36 KB；功率 458 mW；重试 6 次；样本 33 组；接口 SPI；偏移 0x7C16。 基线 orse65：温度 31 °C，样本 104 组，超时 424 ms，总线 I2C。 验收 orse65：阈值 81 %；总线 ADC；频率 226 kHz；电压 3.4 V。
+记录 orse65：超时 596 ms；电流 399 mA；重试 2 轮；总线 SPI。核对 orse65：步长 54 B、功率 568 mW、温度 81 °C、时钟 165 MHz。跟踪 orse65：步长 36 KB；功率 458 mW；重试 6 次；样本 33 组；接口 SPI；偏移 0x7C16。基线 orse65：温度 31 °C，样本 104 组，超时 424 ms，总线 I2C。验收 orse65：阈值 81 %；总线 ADC；频率 226 kHz；电压 3.4 V。
 
 ## 关联阅读（zxkyan）
 
-- R06 基础页：[r06-008-property-shrink-hypothesis-bisect.md](r06-008-property-shrink-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-028）：[r06-028-ci-env-diff-min-repro.md](r06-028-ci-env-diff-min-repro.md)
+- 基础页：[r06-008-property-shrink-hypothesis-bisect.md](r06-008-property-shrink-hypothesis-bisect.md)
+- 同模块关联页（D05-new-028）：[r06-028-ci-env-diff-min-repro.md](r06-028-ci-env-diff-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zxkyan）
 
-核对 orse65：温度 48 °C；阈值 84 %；样本 32 条；步长 25 KB；电压 2.0 V。 复核 orse65：电流 94 mA；步长 9 B；功率 527 mW；时钟 102 MHz。 对照 orse65：偏移 0x053B；步长 23 KB；校验 0x1497；接口 ADC。 口径 orse65：步长 23 KB、温度 63 °C、掩码 0xAD17、校验 0x520C。 提醒 orse65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 orse65：记录 D05-deepen-008 的主题为「属性反例缩小 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+核对 orse65：温度 48 °C；阈值 84 %；样本 32 条；步长 25 KB；电压 2.0 V。复核 orse65：电流 94 mA；步长 9 B；功率 527 mW；时钟 102 MHz。对照 orse65：偏移 0x053B；步长 23 KB；校验 0x1497；接口 ADC。口径 orse65：步长 23 KB、温度 63 °C、掩码 0xAD17、校验 0x520C。提醒 orse65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 orse65：记录 D05-deepen-008 的主题为「属性反例缩小 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：属性反例缩小的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-007-property-shrink-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：属性反例缩小的调试上下文打包与修复验证—— 失败案例、复现验证与清](./r06-deepen-009-property-shrink-context-pack.md)

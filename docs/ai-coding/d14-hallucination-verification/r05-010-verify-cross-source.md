@@ -1,9 +1,8 @@
 ---
 title: "LwIP/TCP项目多来源交叉核验指南"
-description: "用官方手册、SDK 源码/头文件、实测抓包三方交叉核验结论；结合 LwIP/TCP 协议栈与 Socket 排错（ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r05", "幻觉与事实核验", "新写", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "用官方手册、SDK 源码/头文件、实测抓包三方交叉核验结论；结合 LwIP/TCP 协议栈与 Socket 排错（ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # LwIP/TCP项目多来源交叉核验指南
 
-「LwIP/TCP项目多来源交叉核验指南」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D14-new-010）。 本页按 多来源交叉核验 组织：验收命令为 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD`，通过标准为「来源分级明确」，核验日期 2026-12-16；算例口径 种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）。
+「LwIP/TCP项目多来源交叉核验指南」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D14-new-010）。本页按多来源交叉核验组织：验收命令为 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD`，通过标准为「来源分级明确」，核验日期 2026-12-16；算例口径种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）。
 
 ## 工程锚点表：LwIP/TCP项目多来源交叉核验指南（D14-new-010）
 
@@ -54,41 +53,41 @@ sources:
 - **事实 4：** 记录核验证据路径/命令与日期，便于复查。（D14-new-010）
 - **事实 5：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D14-new-010）
 - **事实 6：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D14-new-010）
-- **事实 7：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D14-new-010）
+- **事实 7：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D14-new-010）
 - **事实 8：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D14-new-010）
-- **事实 9：** 用官方手册、SDK 源码/头文件、实测抓包三方交叉核验结论：本页采用 LwIP/TCP 协议栈与 Socket 排错 作为落地对象，示例值均标注条件（D14-new-010）
+- **事实 9：** 用官方手册、SDK 源码/头文件、实测抓包三方交叉核验结论：本页采用 LwIP/TCP 协议栈与 Socket 排错作为落地对象，示例值均标注条件（D14-new-010）
 - **事实 10：** 种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）（D14-new-010）
 
 ## 问题背景与适用边界：LwIP/TCP项目多来源交叉核验指南（D14-new-010）
 
-「LwIP/TCP项目多来源交叉核验指南」（D14-new-010）不假设读者记住手册细节，先把 LwIP/TCP 协议栈与 Socket 排错 的寄存器/协议字段与 多来源交叉核验 的观测点放到同一证据目录。（记录 S5123-1836/1） 风险前置检查：只信博客/模型记忆；同时避免 忽略版本差异。两项都要写成失败注入或回归用例（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（记录 S5123-1836/2）
+「LwIP/TCP项目多来源交叉核验指南」（D14-new-010）不假设读者记住手册细节，先把 LwIP/TCP 协议栈与 Socket 排错的寄存器/协议字段与多来源交叉核验的观测点放到同一证据目录。（记录 S5123-1836/1） 风险前置检查：只信博客/模型记忆；同时避免忽略版本差异。两项都要写成失败注入或回归用例（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（记录 S5123-1836/2）
 
-复核 D14-new-010 时逐字确认：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（S5123-1836）。 在 D14-new-010 的核查（编号 S5123-1836）中，对同一事实找 ≥2 个独立来源。 复核 D14-new-010 时逐字确认：来源冲突时列出差异、版本与适用条件，不能简单挑一个。（D14-new-010）（S5123-1836）。
+复核 D14-new-010 时逐字确认：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（S5123-1836）。在 D14-new-010 的核查（编号 S5123-1836）中，对同一事实找 ≥2 个独立来源。复核 D14-new-010 时逐字确认：来源冲突时列出差异、版本与适用条件，不能简单挑一个。（D14-new-010）（S5123-1836）。
 
-执行 多来源交叉核验 时注意：至少两方一致才作为高置信结论；单方结论标注待复核。（D14-new-010）；最终由 D14-new-010 的清单核验（S5123-1836）。 面向 LwIP/TCP 协议栈与 Socket 排错，IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（D14-new-010）；若偏差超阈值，按 D14-new-010 的步骤回退（S5123-1836）。 本页 S5123-1836 复算样例：0x4113（CRC16）、91 B 载荷、-48 dBm、8 s、1243/443 token、USD 0.000904，记录于 D14-new-010（补充：见「LwIP/TCP项目多来源交叉核验指南」）。
+执行多来源交叉核验时注意：至少两方一致才作为高置信结论；单方结论标注待复核。（D14-new-010）；最终由 D14-new-010 的清单核验（S5123-1836）。面向 LwIP/TCP 协议栈与 Socket 排错，IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（D14-new-010）；若偏差超阈值，按 D14-new-010 的步骤回退（S5123-1836）。本页 S5123-1836 复算样例：0x4113（CRC16）、91 B 载荷、-48 dBm、8 s、1243/443 token、USD 0.000904，记录于 D14-new-010（补充：见「LwIP/TCP项目多来源交叉核验指南」）。
 
-如果 lwIP 2.1.x 官方文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（记录 S5123-1836/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LwIP/TCP 协议栈与 Socket 排错 故障先读本页清单避免重复踩坑。（记录 S5123-1836/4）
+如果 lwIP 2.1.x 官方文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（记录 S5123-1836/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LwIP/TCP 协议栈与 Socket 排错故障先读本页清单避免重复踩坑。（记录 S5123-1836/4）
 
-围绕 D14-new-010，recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D14-new-010）；该条对应记录编号 S5123-1836。 从风险控制角度，用官方手册、SDK 源码/头文件、实测抓包三方交叉核验结论：本页采用 LwIP/TCP 协议栈与 Socket 排错 作为落地对象，示例值均标注条件（D14-new-010）；在 D14-new-010 中把它写成失败注入或回归用例（S5123-1836）。 复核清单第 D14-new-010 项：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B（编号 S5123-1836）。 本页 S5123-1836 复算样例：0x4113（CRC16）、91 B 载荷、-48 dBm、8 s、1243/443 token、USD 0.000904，记录于 D14-new-010（补充：见「LwIP/TCP项目多来源交叉核验指南」）。
+围绕 D14-new-010，recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D14-new-010）；该条对应记录编号 S5123-1836。从风险控制角度，用官方手册、SDK 源码/头文件、实测抓包三方交叉核验结论：本页采用 LwIP/TCP 协议栈与 Socket 排错作为落地对象，示例值均标注条件（D14-new-010）；在 D14-new-010 中把它写成失败注入或回归用例（S5123-1836）。复核清单第 D14-new-010 项：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B（编号 S5123-1836）。本页 S5123-1836 复算样例：0x4113（CRC16）、91 B 载荷、-48 dBm、8 s、1243/443 token、USD 0.000904，记录于 D14-new-010（补充：见「LwIP/TCP项目多来源交叉核验指南」）。
 
-本页 D14-new-010 的讨论边界限定在 LwIP/TCP 协议栈与 Socket 排错：不做无关 refactor，只围绕 多来源交叉核验 收集可验证证据，种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）。（记录 S5123-1836/5） 本页 D14-new-010 的种子算例（S5123-1836）：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（USD 0.000904）。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（记录 S5123-1836/6）
+本页 D14-new-010 的讨论边界限定在 LwIP/TCP 协议栈与 Socket 排错：不做无关 refactor，只围绕多来源交叉核验收集可验证证据，种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）。（记录 S5123-1836/5） 本页 D14-new-010 的种子算例（S5123-1836）：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（USD 0.000904）。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「LwIP/TCP项目多来源交叉核验指南」）。（记录 S5123-1836/6）
 
-在 D14-new-010 的核查（编号 S5123-1836）中，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms。 从风险控制角度，典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED；在 D14-new-010 中把它写成失败注入或回归用例（S5123-1836）。 具体到 D14-new-010：典型故障现象：大包发送卡住/半包解析错。
+在 D14-new-010 的核查（编号 S5123-1836）中，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms。从风险控制角度，典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED；在 D14-new-010 中把它写成失败注入或回归用例（S5123-1836）。具体到 D14-new-010：典型故障现象：大包发送卡住/半包解析错。
 
 ## 实践要点速览（8 条）（D14-new-010）
 
-1. **范围与完成定义。** 处理「LwIP/TCP项目多来源交叉核验指南」时先固定完成定义：以 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` 复跑并满足「来源分级明确」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。 记录 D14-new-010：对象 LwIP/TCP 协议栈与 Socket 排错，方法 多来源交叉核验，验收命令 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 verify-cross-source，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）。
-3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D14-new-010：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D14-new-010：先执行 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D14-new-010）：来源分级明确；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D14-new-010）：只信博客/模型记忆；次级风险 忽略版本差异。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D14-new-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D14-new-010）：下次重跑 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「LwIP/TCP项目多来源交叉核验指南」时先固定完成定义：以 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` 复跑并满足「来源分级明确」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。记录 D14-new-010：对象 LwIP/TCP 协议栈与 Socket 排错，方法多来源交叉核验，验收命令 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 verify-cross-source，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904）。
+3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D14-new-010：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D14-new-010：先执行 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D14-new-010）：来源分级明确；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D14-new-010）：只信博客/模型记忆；次级风险忽略版本差异。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D14-new-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D14-new-010）：下次重跑 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D14-new-010）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 多来源交叉核验 的路径改写后执行，输出与版本需保存到证据目录（记录 D14-new-010）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与多来源交叉核验的路径改写后执行，输出与版本需保存到证据目录（记录 D14-new-010）。
 
 ```bash
 sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D14-new-010）
 
-- **误区 1：** 把「只信博客/模型记忆」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D14-new-010）。 纠正：忽略版本差异（记录 D14-new-010）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D14-new-010）。 纠正：冲突未说明（记录 D14-new-010）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 忽略版本差异，必须保留失败输出与 diff（D14-new-010）。 纠正：证据不可复查（记录 D14-new-010）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904） 仅作口径说明，上板需仪器与环境记录（D14-new-010）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D14-new-010）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D14-new-010）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D14-new-010）。
+- **误区 1：** 把「只信博客/模型记忆」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D14-new-010）。纠正：忽略版本差异（记录 D14-new-010）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D14-new-010）。纠正：冲突未说明（记录 D14-new-010）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖忽略版本差异，必须保留失败输出与 diff（D14-new-010）。纠正：证据不可复查（记录 D14-new-010）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5123 示例：帧长 91 B、CRC16=0x4113、RSSI -48 dBm、退避 8 s、输入约 1243 token/输出约 443 token（示例单价折算 USD 0.000904） 仅作口径说明，上板需仪器与环境记录（D14-new-010）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D14-new-010）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D14-new-010）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D14-new-010）。
 
 ## 放行检查（D14-new-010）
 
@@ -158,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 10% 丢包下重连/重试成功（D14-new-010）
 - [ ] 任意分片下协议解析 100% 通过（D14-new-010）
 - [ ] 已保存 `sha256sum manual.pdf && git -C $IDF_PATH rev-parse --short HEAD` 的原始输出、退出码与版本/日期（2026-12-16…（D14-new-010）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D14-new-010）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D14-new-010）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D14-new-010）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D14-new-010）
 
 ## 关联阅读（D14-new-010）
 
-- R05 配套深化页：[r05-deepen-010-verify-cross-source-handoff.md](r05-deepen-010-verify-cross-source-handoff.md)
+- 配套深化页：[r05-deepen-010-verify-cross-source-handoff.md](r05-deepen-010-verify-cross-source-handoff.md)
 - 同模块关联：[r05-007-verify-pcap-decode.md](r05-007-verify-pcap-decode.md)
 - 跨模块阅读 D17：[r05-001-mqtt-remlen.md](../d17-case-studies/r05-001-mqtt-remlen.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D14-new-010）
 
-以下来源用于「LwIP/TCP项目多来源交叉核验指南」R05 口径核对（记录 D14-new-010），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「LwIP/TCP项目多来源交叉核验指南」 口径核对（记录 D14-new-010），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D14-new-010）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D14-new-010）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D14-new-010）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D14-new-010）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D14-new-010）
+
+---
+
+**上一篇**：[专题：公式/单位与算例核验（MQTT/TLS）](./r05-009-verify-formula-unit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[来源可信度分级：OTA 升级实战](./r05-011-source-grading.md)

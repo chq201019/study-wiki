@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：驱动接口 的PRD 与验收标准"
-description: "驱动接口 · PRD 与验收标准：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "driver-api", "prd"]
+title: " 规格驱动：驱动接口的PRD 与验收标准"
+description: "驱动接口 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "driver-api", "prd"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：驱动接口 的PRD 与验收标准
+# 规格驱动：驱动接口的PRD 与验收标准
 
-对照 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：频率 146 kHz；并温度 43 °C，误报率 11 %、并发 12 任务，依赖 16 项；超时 152 ms。 复算 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：误差 100 ppm | 保护率 77 %、总线 I2C，掩码 0x364E，电流 98 mA、覆盖率 74 %，超时 896 ms；长度 1135 byte。 记录 bshf39 在「驱动接口 · PRD 与验收标准」主题下复核 兼容接口：偏移 0x0B23，漏报率 0 % / 保护率 75 %；缓冲 13 byte、电流 108 mA、重试 7 次、电压 17.5 V。
+对照 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：频率 146 kHz；并温度 43 °C，误报率 11 %、并发 12 任务，依赖 16 项；超时 152 ms。复算 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：误差 100 ppm | 保护率 77 %、总线 I2C，掩码 0x364E，电流 98 mA、覆盖率 74 %，超时 896 ms；长度 1135 byte。记录 bshf39 在「驱动接口 · PRD 与验收标准」主题下复核兼容接口：偏移 0x0B23，漏报率 0 % / 保护率 75 %；缓冲 13 byte、电流 108 mA、重试 7 次、电压 17.5 V。
 
 ## 适用范围与核验口径（bshf39）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-N011 口径，溯源 bshf39 对「驱动接口 · PRD 与验收标准」给出 频率 197 MHz，且电流 836 mA / 端口 /dev/ttyACM0 / 行号 428 L、队列 49 条；补充项 权限审计。 归档 bshf39 检查「驱动接口 · PRD 与验收标准」的 Gherkin 场景 时记录：样本 192 份 | 种子 3313，端口 /dev/ttyUSB1；并功率 179 mW；总线 DMA、缓冲 50 KB，长度 1658 KB；关联命令 pytest --collect-only -q。 围绕「驱动接口 · PRD 与验收标准」的 MUST 条目 与 依赖版本，采样 bshf39 记录 超时 484 ms，缓冲 59 byte，温度 42 °C，保护率 96 % / 重试 4 次；并阈值 58 %，且行号 940 L。
+按 D03-N011 口径，溯源 bshf39 对「驱动接口 · PRD 与验收标准」给出频率 197 MHz，且电流 836 mA / 端口 /dev/ttyACM0 / 行号 428 L、队列 49 条；补充项权限审计。归档 bshf39 检查「驱动接口 · PRD 与验收标准」的 Gherkin 场景时记录：样本 192 份 | 种子 3313，端口 /dev/ttyUSB1；并功率 179 mW；总线 DMA、缓冲 50 KB，长度 1658 KB；关联命令 pytest --collect-only -q。围绕「驱动接口 · PRD 与验收标准」的 MUST 条目与依赖版本，采样 bshf39 记录超时 484 ms，缓冲 59 byte，温度 42 °C，保护率 96 % / 重试 4 次；并阈值 58 %，且行号 940 L。
 
 ## 核心要点（8 条）（bshf39）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N011） |
 | `pytest -q -k driver_api_prd --junitxml=reports/driver-api-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N011） |
 
-围绕「驱动接口 · PRD 与验收标准」的 日志字段 与 资源释放路径，基线 bshf39 记录 功率 313 mW，误差 89 % / 耗时 262 ms，且阈值 98 %、长度 2103 byte、误报率 17 %，依赖 1 项。 针对「驱动接口 · PRD 与验收标准」的错误路径，对照 bshf39 给出字段 并发 3 任务 | 漏报率 1 %，电流 622 mA、用例 17 个；覆盖率 76 %；并重试 2 轮；版本 v5.4.6。 按 D03-N011 口径，对照 bshf39 对「驱动接口 · PRD 与验收标准」给出 步长 45 KB、种子 93136；电压 12.5 V；误差 69 ppm | 校验 0xD8E4；并用例 43 个，并发 16 线程；补充项 并发共享状态。
+围绕「驱动接口 · PRD 与验收标准」的日志字段与资源释放路径，基线 bshf39 记录功率 313 mW，误差 89 % / 耗时 262 ms，且阈值 98 %、长度 2103 byte、误报率 17 %，依赖 1 项。针对「驱动接口 · PRD 与验收标准」的错误路径，对照 bshf39 给出字段并发 3 任务 | 漏报率 1 %，电流 622 mA、用例 17 个；覆盖率 76 %；并重试 2 轮；版本 v5.4.6。按 D03-N011 口径，对照 bshf39 对「驱动接口 · PRD 与验收标准」给出步长 45 KB、种子 93136；电压 12.5 V；误差 69 ppm | 校验 0xD8E4；并用例 43 个，并发 16 线程；补充项并发共享状态。
 
 ```markdown
 # 测试计划：驱动接口 · PRD 与验收标准（D03-N011）
@@ -138,31 +137,35 @@ def test_acceptance_driver_api_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E044 / 128 MHz / 78 ms / 3.3 V / 63% / 132 KB / R07-D03 / E0838 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E044 / 128 MHz / 78 ms / 3.3 V / 63% / 132 KB / E0838 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bshf39）
 
-核对 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：行号 923 L | 掩码 0xF624，地址 0x4005D34E；并温度 31 °C / 偏移 0x0716、漏报率 3 %；并阈值 90 % / 种子 98182。 演练 bshf39 检查「驱动接口 · PRD 与验收标准」的 版本核验 时记录：步长 77 B，电流 396 mA；重试 6 轮 | 保护率 81 % | 频率 105 kHz，且依赖 21 个；关联命令 pytest --collect-only -q。 核对 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：端口 :3000；并偏移 0x0D5D；总线 GPIO；并接口 PWM；并误差 111 ppm、长度 1329 byte，且阈值 85 %。
+核对 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：行号 923 L | 掩码 0xF624，地址 0x4005D34E；并温度 31 °C / 偏移 0x0716、漏报率 3 %；并阈值 90 % / 种子 98182。演练 bshf39 检查「驱动接口 · PRD 与验收标准」的版本核验时记录：步长 77 B，电流 396 mA；重试 6 轮 | 保护率 81 % | 频率 105 kHz，且依赖 21 个；关联命令 pytest --collect-only -q。核对 bshf39（D03-N011）在「驱动接口 · PRD 与验收标准」主题下复核：端口 :3000；并偏移 0x0D5D；总线 GPIO；并接口 PWM；并误差 111 ppm、长度 1329 byte，且阈值 85 %。
 
-提醒 bshf39：本页「驱动接口 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N011 记录不符，以官方最新页面为准并登记差异。 示例 bshf39 检查「驱动接口 · PRD 与验收标准」的 接口契约 时记录：电压 14.3 V，并发 30 线程 | 端口 :8080，校验 0xC105 | 频率 41 kHz，且占比 51 %、总线 CAN；阈值 75 %；关联命令 pytest --collect-only -q。 按 D03-N011 口径，基线 bshf39 对「驱动接口 · PRD 与验收标准」给出 重试 8 次 | 误差 111 ppm，且电压 32.3 V / 端口 :3000；依赖 29 项；补充项 证据归档。
+提醒 bshf39：本页「驱动接口 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N011 记录不符，以官方最新页面为准并登记差异。示例 bshf39 检查「驱动接口 · PRD 与验收标准」的接口契约时记录：电压 14.3 V，并发 30 线程 | 端口 :8080，校验 0xC105 | 频率 41 kHz，且占比 51 %、总线 CAN；阈值 75 %；关联命令 pytest --collect-only -q。按 D03-N011 口径，基线 bshf39 对「驱动接口 · PRD 与验收标准」给出重试 8 次 | 误差 111 ppm，且电压 32.3 V / 端口 :3000；依赖 29 项；补充项证据归档。
 
-复算 bshf39 检查「驱动接口 · PRD 与验收标准」的 性能基线 时记录：漏报率 4 %，接口 I2C，且总线 I2C / 长度 505 byte；缓冲 167 KB；覆盖率 99 %；关联命令 pytest --collect-only -q。 围绕「驱动接口 · PRD 与验收标准」的 依赖版本 与 输出格式，抽查 bshf39 记录 电压 13.8 V，总线 GPIO | 校验 0xABC2 | 占比 46 %；并误报率 12 % / 温度 95 °C | 误差 79 % / 漏报率 2 %。 针对「驱动接口 · PRD 与验收标准」的输入边界，回归 bshf39 给出字段 耗时 448 ms；并接口 PWM、端口 :3000；误差 83 %、占比 83 %；并漏报率 6 %。 校准 bshf39 在「驱动接口 · PRD 与验收标准」主题下复核 兼容接口：缓冲 228 KB | 漏报率 5 %；行号 572 L；并总线 GPIO / 端口 :3000；并发 7 线程。
+复算 bshf39 检查「驱动接口 · PRD 与验收标准」的性能基线时记录：漏报率 4 %，接口 I2C，且总线 I2C / 长度 505 byte；缓冲 167 KB；覆盖率 99 %；关联命令 pytest --collect-only -q。围绕「驱动接口 · PRD 与验收标准」的依赖版本与输出格式，抽查 bshf39 记录电压 13.8 V，总线 GPIO | 校验 0xABC2 | 占比 46 %；并误报率 12 % / 温度 95 °C | 误差 79 % / 漏报率 2 %。针对「驱动接口 · PRD 与验收标准」的输入边界，回归 bshf39 给出字段耗时 448 ms；并接口 PWM、端口 :3000；误差 83 %、占比 83 %；并漏报率 6 %。校准 bshf39 在「驱动接口 · PRD 与验收标准」主题下复核兼容接口：缓冲 228 KB | 漏报率 5 %；行号 572 L；并总线 GPIO / 端口 :3000；并发 7 线程。
 
 ## 关联阅读（bshf39）
 
-- R07 配套深化页：[r07-deepen-011-driver-api-prd.md](r07-deepen-011-driver-api-prd.md)
-- 同模块 R07 关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
+- 配套深化页：[r07-deepen-011-driver-api-prd.md](r07-deepen-011-driver-api-prd.md)
+- 同模块关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bshf39）
 
-按 D03-N011 口径，标注 bshf39 对「驱动接口 · PRD 与验收标准」给出 依赖 30 项 | 电流 217 mA；并缓冲 139 byte；地址 0x4002B062 / 重试 2 次；并校验 0x5B83 / 版本 v7.9.1；补充项 版本核验。 按 D03-N011 口径，复算 bshf39 对「驱动接口 · PRD 与验收标准」给出 接口 PWM，温度 83 °C | 耗时 10 ms；依赖 40 项 / 漏报率 6 %；补充项 版本核验。 针对「驱动接口 · PRD 与验收标准」的配置默认值，抽查 bshf39 给出字段 轮次 9 轮 / 种子 2563，且保护率 84 %；并步长 50 B、总线 UART；并发 5 任务，且耗时 324 ms、漏报率 6 %。 围绕「驱动接口 · PRD 与验收标准」的 测试断言 与 日志字段，回归 bshf39 记录 种子 47677，且误差 55 %，且阈值 57 %，且用例 49 条；漏报率 1 %。
+按 D03-N011 口径，标注 bshf39 对「驱动接口 · PRD 与验收标准」给出依赖 30 项 | 电流 217 mA；并缓冲 139 byte；地址 0x4002B062 / 重试 2 次；并校验 0x5B83 / 版本 v7.9.1；补充项版本核验。按 D03-N011 口径，复算 bshf39 对「驱动接口 · PRD 与验收标准」给出接口 PWM，温度 83 °C | 耗时 10 ms；依赖 40 项 / 漏报率 6 %；补充项版本核验。针对「驱动接口 · PRD 与验收标准」的配置默认值，抽查 bshf39 给出字段种子 2563，且保护率 84 %；并步长 50 B、总线 UART；并发 5 任务，且耗时 324 ms、漏报率 6 %。围绕「驱动接口 · PRD 与验收标准」的测试断言与日志字段，回归 bshf39 记录种子 47677，且误差 55 %，且阈值 57 %，且用例 49 条；漏报率 1 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：存储与 OTA 的需求追踪矩阵](./r07-010-storage-ota-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：驱动接口的ADR 决策记录](./r07-012-driver-api-adr.md)

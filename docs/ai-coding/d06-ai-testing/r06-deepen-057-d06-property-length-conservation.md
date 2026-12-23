@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·长度守恒 的 AI 生成测试审查与失败修复——变异分母失真"
-description: "属性测试与不变量·长度守恒 的测试审查与失败修复（变异分母失真）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·长度守恒的 AI 生成测试审查与失败修复——变异分母失真"
+description: "属性测试与不变量·长度守恒的测试审查与失败修复（变异分母失真）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-057-d06-property-length-conservation.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "pytest --hypothesis-show-statistics"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·长度守恒 的 AI 生成测试审查与失败修复——变异分母失真
+# 属性测试与不变量·长度守恒的 AI 生成测试审查与失败修复——变异分母失真
 
-口径 cios11：功率 414 mW；步长 64 KB；电流 688 mA；温度 92 °C。 归档 cios11：步长 33 B；电压 3.0 V；偏移 0x54D1；校验 0x6283；主题 属性测试与不变量·长度守恒 的测试审查与失败修复变异分母失真。 记录 cios11：总线 PWM；样本 87 条；功率 219 mW；电流 241 mA；频率 656 kHz；校验 0x0396。
+口径 cios11：功率 414 mW；步长 64 KB；电流 688 mA；温度 92 °C。归档 cios11：步长 33 B；电压 3.0 V；偏移 0x54D1；校验 0x6283；主题属性测试与不变量·长度守恒的测试审查与失败修复变异分母失真。记录 cios11：总线 PWM；样本 87 条；功率 219 mW；电流 241 mA；频率 656 kHz；校验 0x0396。
 
 ## 适用范围与核验口径（cuvece）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 cios11：重试 1 次，步长 44 B，时钟 158 MHz，偏移 0x5528，阈值 74 %。 记录 cios11：功率 559 mW，重试 3 次，接口 UART，频率 48 kHz，步长 16 KB。 归档 cios11：温度 87 °C，重试 4 轮，超时 379 ms，总线 ADC，阈值 95 %，功率 748 mW。
+样例 cios11：重试 1 次，步长 44 B，时钟 158 MHz，偏移 0x5528，阈值 74 %。记录 cios11：功率 559 mW，重试 3 次，接口 UART，频率 48 kHz，步长 16 KB。归档 cios11：温度 87 °C，重试 4 轮，超时 379 ms，总线 ADC，阈值 95 %，功率 748 mW。
 
 ## 核心要点（8 条）（cuvece）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-057） |
 | `pytest -q -k length_conservation --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-057） |
 
-示例 cios11：样本 94 组；频率 463 kHz；步长 56 KB；超时 307 ms；掩码 0xA7C9；总线 CAN。 复核 cios11：超时 444 ms；温度 80 °C；电流 648 mA；校验 0x6283；阈值 79 %；频率 120 kHz。 复核 cios11：阈值 63 %；样本 95 份；校验 0x2C96；重试 1 轮；总线 I2C。
+示例 cios11：样本 94 组；频率 463 kHz；步长 56 KB；超时 307 ms；掩码 0xA7C9；总线 CAN。复核 cios11：超时 444 ms；温度 80 °C；电流 648 mA；校验 0x6283；阈值 79 %；频率 120 kHz。复核 cios11：阈值 63 %；样本 95 份；校验 0x2C96；重试 1 轮；总线 I2C。
 
 ```python
 # AI 生成测试审查与修复（长度守恒，问题：变异分母失真）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-057"
 
 ## 可核验事实清单（10 条）（cuvece）
 
-- **事实 1：** 记录 D06-deepen-057：长度守恒 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest --hypothesis-show-statistics`（0x06BF / 208 ms / 2.3 V / GPIO / E0159 / 核验日期：2026-12-17）（D06-deepen-057）
+- **事实 1：** 记录 D06-deepen-057：长度守恒使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest --hypothesis-show-statistics`（0x06BF / 208 ms / 2.3 V / GPIO / E0159 / 核验日期：2026-12-17）（D06-deepen-057）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「长度守恒」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x03A7 / 221 ms / 2.4 V / UART / E0162 / 核验日期：2026-12-17）（D06-deepen-057）
 - **事实 3：** 失败模式：AI 生成测试出现「变异分母失真」：随机种子未固定且失败用例不可复现（0x0867 / 234 ms / 2.5 V / UART / E0165 / 核验日期：2026-12-17）（D06-deepen-057）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0FE6 / 7 ms / 2.6 V / DMA / E0168 / 核验日期：2026-12-17）（D06-deepen-057）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-057"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C031 / 112 MHz / 59 ms / 3.1 V / 86% / 113 KB / R06-D06 / E0686 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C031 / 112 MHz / 59 ms / 3.1 V / 86% / 113 KB / E0686 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cuvece）
 
-核对 cios11：超时 580 ms，频率 99 kHz，电流 246 mA，时钟 187 MHz。 归档 cios11：步长 9 B；阈值 78 %；电压 2.0 V；频率 58 kHz；重试 3 次。 跟踪 cios11：频率 32 kHz，校验 0x43DB，步长 10 KB，接口 DMA，样本 113 份，掩码 0x75A2；命令 pytest --hypothesis-show-statistics。
+核对 cios11：超时 580 ms，频率 99 kHz，电流 246 mA，时钟 187 MHz。归档 cios11：步长 9 B；阈值 78 %；电压 2.0 V；频率 58 kHz；重试 3 次。跟踪 cios11：频率 32 kHz，校验 0x43DB，步长 10 KB，接口 DMA，样本 113 份，掩码 0x75A2；命令 pytest --hypothesis-show-statistics。
 
-样例 cios11：温度 38 °C，功率 604 mW，步长 42 KB，时钟 222 MHz，频率 394 kHz。 基线 cios11：接口 I2C，电流 45 mA，超时 403 ms，温度 85 °C。 归档 cios11：接口 UART，阈值 65 %，电压 3.3 V，频率 762 kHz，温度 56 °C，步长 59 KB。
+样例 cios11：温度 38 °C，功率 604 mW，步长 42 KB，时钟 222 MHz，频率 394 kHz。基线 cios11：接口 I2C，电流 45 mA，超时 403 ms，温度 85 °C。归档 cios11：接口 UART，阈值 65 %，电压 3.3 V，频率 762 kHz，温度 56 °C，步长 59 KB。
 
-复核 cios11：电流 132 mA，样本 90 组，电压 3.2 V，接口 SPI，超时 182 ms，偏移 0x6D1E。 记录 cios11：超时 382 ms，掩码 0xA988，电压 2.9 V，接口 SPI，电流 840 mA。 示例 cios11：步长 55 KB；电压 2.7 V；校验 0x2C96；重试 3 轮。 跟踪 cios11：校验 0x9F61、频率 753 kHz、超时 200 ms、步长 30 KB、电压 3.2 V、偏移 0x6D1E。 验收 cios11：功率 808 mW，重试 3 轮，电压 3.6 V，超时 377 ms。
+复核 cios11：电流 132 mA，样本 90 组，电压 3.2 V，接口 SPI，超时 182 ms，偏移 0x6D1E。记录 cios11：超时 382 ms，掩码 0xA988，电压 2.9 V，接口 SPI，电流 840 mA。示例 cios11：步长 55 KB；电压 2.7 V；校验 0x2C96；重试 3 轮。跟踪 cios11：校验 0x9F61、频率 753 kHz、超时 200 ms、步长 30 KB、电压 3.2 V、偏移 0x6D1E。验收 cios11：功率 808 mW，重试 3 轮，电压 3.6 V，超时 377 ms。
 
 ## 关联阅读（cuvece）
 
-- R06 基础页：[r06-057-d06-property-length-conservation.md](r06-057-d06-property-length-conservation.md)
-- 同模块 R06 关联页（D06-new-088）：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
+- 基础页：[r06-057-d06-property-length-conservation.md](r06-057-d06-property-length-conservation.md)
+- 同模块关联页（D06-new-088）：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cuvece）
 
-基线 cios11：校验 0x9F61、频率 331 kHz、重试 3 次、超时 475 ms、接口 PWM。 归档 cios11：超时 80 ms；频率 426 kHz；校验 0x2C96；总线 CAN；掩码 0xA7C9；电压 3.1 V。 配置 cios11：重试 1 轮；功率 342 mW；超时 442 ms；样本 110 份；频率 533 kHz。 配置 cios11：掩码 0xA6BF，频率 599 kHz，温度 34 °C，超时 197 ms，接口 I2C。 提醒 cios11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·长度守恒 的测试审查与失败修复变异分母失真」记录不符以官方最新页面为准。 核对 cios11：记录 D06-deepen-057 的主题为「属性测试与不变量·长度守恒 的测试审查与失败修复变异分母失真」，命令 pytest --hypothesis-show-statistics 的退出码与原始输出需一并归档。
+基线 cios11：校验 0x9F61、频率 331 kHz、重试 3 次、超时 475 ms、接口 PWM。归档 cios11：超时 80 ms；频率 426 kHz；校验 0x2C96；总线 CAN；掩码 0xA7C9；电压 3.1 V。配置 cios11：重试 1 轮；功率 342 mW；超时 442 ms；样本 110 份；频率 533 kHz。配置 cios11：掩码 0xA6BF，频率 599 kHz，温度 34 °C，超时 197 ms，接口 I2C。提醒 cios11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·长度守恒的测试审查与失败修复变异分母失真」记录不符以官方最新页面为准。核对 cios11：记录 D06-deepen-057 的主题为「属性测试与不变量·长度守恒的测试审查与失败修复变异分母失真」，命令 pytest --hypothesis-show-statistics 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·解析幂等的 AI 生成测试审查与失败修复——等价变异](./r06-deepen-056-d06-property-parser-idempotent.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·单调时钟的 AI 生成测试审查与失败修复——只测纯函数](./r06-deepen-058-d06-property-monotonic-clock.md)

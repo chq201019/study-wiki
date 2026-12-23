@@ -1,18 +1,16 @@
 ---
-title: "8051 工具链与下载 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（Keil C51 + STC-ISP · R03-002）"
-description: "8051 工具链与下载 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令；适用 Keil C51 + STC-ISP 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "8051 工具链与下载工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（Keil C51 + STC-ISP）"
+description: "8051 工具链与下载工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令；适用 Keil C51 + STC-ISP 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
   - "series/mcs51-toolchain"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
 series: "mcs51-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / Keil C51 + STC-ISP / SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）"
 ---
 
-# 8051 工具链与下载 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（Keil C51 + STC-ISP · R03-002）
+# 8051 工具链与下载工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（Keil C51 + STC-ISP）
 
-> **适用型号/版本**：8051 工具链与下载（代表：Keil C51 + STC-ISP）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：8051 工具链与下载（代表：Keil C51 + STC-ISP）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,12 +38,12 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜CAN 2.0B 设定与 mtu 设置命令**：8051 工具链与下载（适用 Keil C51 + STC-ISP）以 SDCC 4.4.0 为工具链，本篇聚焦「CAN 2.0B 设定与 mtu 设置命令」（CAN）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **CAN 2.0B 设置与 mtu 设置命令｜工具链与版本基线**：8051 工具链与下载 运用 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim；经典 8051 / STC89 / STC15 / STC8，按目标芯片 Flash/SRAM/EEPROM。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
+2. **CAN 2.0B 设置与 mtu 设置命令｜工具链与版本基线**：8051 工具链与下载运用 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim；经典 8051 / STC89 / STC15 / STC8，按目标芯片 Flash/SRAM/EEPROM。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **CAN 2.0B 设置与 mtu 设置命令｜安装与版本查验**：stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex；stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **CAN 2.0B 设定与 mtu 设置命令｜目标/总线设定**：写代码前先锁定 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex 相应的 CAN 外设启用、引脚与时钟设定；TXB0CTRL、RXB0CTRL 在菜单/设备树/初始化代码中查明。
 5. **CAN 2.0B 设置与 mtu 设置命令｜构建与烧录命令**：stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex；uv4 -b project.uvproj -o build.log（Keil C51）。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **CAN 2.0B 设置与 mtu 设置命令｜调试与寄存器查看**：sdcc --version；用调试器 halt 后读 TXB0CTRL 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **CAN 2.0B 设置与 mtu 设置命令｜抓包与波形复验**：工具链层面先用 stcgal/STC-ISP 烧录支持 MCP2515 的固件，再用 CAN 分析仪查明 500 kbit/s 报文；用示波器/逻辑分析仪/SDK 监视器复核 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） 与 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **CAN 2.0B 设置与 mtu 设置命令｜抓包与波形复验**：工具链层面先用 stcgal/STC-ISP 烧录支持 MCP2515 的固件，再用 CAN 分析仪查明 500 kbit/s 报文；用示波器/逻辑分析仪/SDK 监视器复核目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） 与目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **CAN 2.0B 设置与 mtu 设置命令｜日志与错误定位**：MCP2515 SPI 读回 0xFF（接线/供电/晶振）；CANINTF.TX0IF/RX0IF 未清导致重复中断；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **CAN 2.0B 设置与 mtu 设置命令｜四类总线命令交叉排查**：同页还需查验 I2C：stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex；SPI：stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex；UART：stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex；切换总线时核实引脚复用、时钟与电源域无冲突。
 10. **CAN 2.0B 设置与 mtu 设置命令｜批量复现与回归**：把 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 与设置版本写入脚本/CI，保存 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 2.0B 配置与 mtu 设置命令） | `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex` | SDCC 4.4.0 | R03-002 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 2.0B 配置与 mtu 设置命令） | `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` | SDCC 4.4.0 | R03-002 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 2.0B 配置与 mtu 设置命令） | `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` | SDCC 4.4.0 | R03-002 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 2.0B 配置与 mtu 设置命令） | `uv4 -b project.uvproj -o build.log（Keil C51）` | SDCC 4.4.0 | R03-002 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 2.0B 配置与 mtu 设置命令） | `sdcc --version` | SDCC 4.4.0 | R03-002 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 2.0B 配置与 mtu 设置命令） | `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex` | SDCC 4.4.0 | 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 2.0B 配置与 mtu 设置命令） | `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` | SDCC 4.4.0 | 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 2.0B 配置与 mtu 设置命令） | `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` | SDCC 4.4.0 | 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 2.0B 配置与 mtu 设置命令） | `uv4 -b project.uvproj -o build.log（Keil C51）` | SDCC 4.4.0 | 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 2.0B 配置与 mtu 设置命令） | `sdcc --version` | SDCC 4.4.0 | 焦点: 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · 8051 工具链与下载 · CAN 工具链 | 核验日期 2026-12-16
+#  · 8051 工具链与下载 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim
 s51 -t 8051 firmware.ihx（uCsim 仿真）
 sdobjcopy -O ihex firmware.ihx
@@ -73,12 +71,12 @@ sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
-echo 'verify R03-002 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-本页面向 8051 工具链与下载（Keil C51 + STC-ISP）的「CAN 2.0B 设定与 mtu 设置命令」场景，先锁定焦点资源 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex 与 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 8051 工具链与下载（Keil C51 + STC-ISP）的「CAN 2.0B 设定与 mtu 设置命令」场景，先锁定焦点资源 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex 与 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 2.0B 设置与 mtu 设置命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（Keil C51 + STC-ISP）：围绕「CAN 2.0B 设置与 mtu 设置命令」在 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex 上搭建最小复验，记录 `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` 的输出，并比对 `TXB0CTRL` 的读回值。
-- 任务 B：以 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 作交叉查验，对照 `RXB0CTRL` 与 `目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 作交叉查验，对照 `RXB0CTRL` 与 `目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `uv4 -b project.uvproj -o build.log（Keil C51）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Keil C51 + STC-ISP｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 Keil C51 + STC-ISP｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | 8051 工具链与下载 | Keil C51 + STC-ISP
+#  复核命令单 | 8051 工具链与下载 | Keil C51 + STC-ISP
 # 主题: CAN 2.0B 配置与 mtu 设置命令 | 总线: CAN | 焦点: stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） | stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex / stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 复用与电平核对 | R03-002-P535 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x34；按 SDCC 4.4.0 User Manual 读回 | R03-002-R822 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T987 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 34 ms；清标志后重试并记录波形 | R03-002-E346 |
-| 复核命令与证据 | `uv4 -b project.uvproj -o build.log（Keil C51）` | Keil C51 + STC-ISP；保留日志/抓包/寄存器读回 | R03-002-C365 |
+| 本页引脚组合 | 目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配）；目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） | stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex / stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x34；按 SDCC 4.4.0 User Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 34 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `uv4 -b project.uvproj -o build.log（Keil C51）` | Keil C51 + STC-ISP；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：目标 SPI 外接 MCP2515 + CAN 收发器（8051 无内置 CAN 标配） → TXB0CTRL → CANINTF.TX0IF/RX0IF 未清导致重复中断 → `uv4 -b project.uvproj -o build.log（Keil C51）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-mcs51-toolchain-can-9049；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x7A8 DLC=8 10 E1 7F 74 13` | CAN 2.0B 收发抓包比对 | R03-002-V506 |
-| V2 | `ID 0x537 DLC=6 F9 B0 26 3C A7` | CAN 2.0B 收发抓包比对 | R03-002-V424 |
-| V3 | `ID 0x662 DLC=5 4C 5C D0 9B CF` | CAN 2.0B 收发抓包比对 | R03-002-V135 |
-| V4 | `ID 0x68F DLC=1 B1 06 E0 AD 9E` | CAN 2.0B 收发抓包比对 | R03-002-V003 |
-| V5 | `ID 0x38D DLC=8 30 20 34 B1 B6` | CAN 2.0B 收发抓包比对 | R03-002-V859 |
-| V6 | `ID 0x352 DLC=4 19 E6 D9 6B C2` | CAN 2.0B 收发抓包比对 | R03-002-V607 |
-| V7 | `ID 0x702 DLC=4 F1 51 9E A4 7C` | CAN 2.0B 收发抓包比对 | R03-002-V198 |
-| V8 | `ID 0x7AB DLC=5 82 24 B7 00 87` | CAN 2.0B 收发抓包比对 | R03-002-V953 |
+| V1 | `ID 0x7A8 DLC=8 10 E1 7F 74 13` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x537 DLC=6 F9 B0 26 3C A7` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x662 DLC=5 4C 5C D0 9B CF` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x68F DLC=1 B1 06 E0 AD 9E` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x38D DLC=8 30 20 34 B1 B6` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x352 DLC=4 19 E6 D9 6B C2` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x702 DLC=4 F1 51 9E A4 7C` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x7AB DLC=5 82 24 B7 00 87` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x34; SPEED=100000; BITRATE=250k; SAMPLE=77; TIMEOUT_MS=34
-echo 'R03-002 can mcs51-toolchain 860098'
+echo ' can mcs51-toolchain 860098'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 can mcs51-toolchain 860098'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-mcs51-toolchain-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-mcs51-toolchain-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-mcs51-toolchain-toolchain-003.md)
+- [上一轮同类速查表](./r02-mcs51-toolchain-toolchain-002.md)
+
+---
+
+**上一篇**：[8051 工具链与下载工具链命令速查表：CAN 错误计数与状态查询命令（SDCC 4.4.0](./r03-mcs51-toolchain-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载工具链命令速查表：CAN 位定时/采样点计算命令（STC-ISP v6.](./r03-mcs51-toolchain-toolchain-003.md)

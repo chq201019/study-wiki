@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：变异杀死率口径"
-description: "变异杀死率口径：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "变异杀死率口径"]
+title: " 幻觉与事实核验：变异杀死率口径"
+description: "变异杀死率口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "变异杀死率口径"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：变异杀死率口径
+# 幻觉与事实核验：变异杀死率口径
 
-围绕「变异杀死率口径」的 依赖版本 与 兼容接口，核对 cohq30 记录 缓冲 236 byte；轮次 6 轮；电流 442 mA，电压 27.8 V；并掩码 0x7332；误报率 18 %；接口 ADC。 按 D14-N007 口径，抽查 cohq30 对「变异杀死率口径」给出 用例 4 条；并长度 2564 byte，电流 404 mA | 覆盖率 94 %；并功率 344 mW，校验 0x7998；补充项 输入边界。 采样 cohq30 在「变异杀死率口径」主题下复核 并发共享状态：用例 19 个；频率 208 MHz；端口 :3000，保护率 71 % / 电压 13.6 V；并覆盖率 80 %。
+围绕「变异杀死率口径」的依赖版本与兼容接口，核对 cohq30 记录缓冲 236 byte；电流 442 mA，电压 27.8 V；并掩码 0x7332；误报率 18 %；接口 ADC。按 D14-N007 口径，抽查 cohq30 对「变异杀死率口径」给出用例 4 条；并长度 2564 byte，电流 404 mA | 覆盖率 94 %；并功率 344 mW，校验 0x7998；补充项输入边界。采样 cohq30 在「变异杀死率口径」主题下复核并发共享状态：用例 19 个；频率 208 MHz；端口 :3000，保护率 71 % / 电压 13.6 V；并覆盖率 80 %。
 
 ## 适用范围与核验口径（cohq30）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 cohq30 在「变异杀死率口径」主题下复核 日志字段：频率 16 MHz，掩码 0x8CE6 / 重试 7 轮，温度 44 °C；并发 27 任务。 审查 cohq30 检查「变异杀死率口径」的 交叉核验 时记录：掩码 0x90D0 / 地址 0x4009286B，校验 0xB978，阈值 72 %，且种子 73970；关联命令 curl -sI https://docs.example/regist。 提醒 cohq30：本页「变异杀死率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N007 记录不符，以官方最新页面为准并登记差异。
+标注 cohq30 在「变异杀死率口径」主题下复核日志字段：频率 16 MHz，掩码 0x8CE6 / 重试 7 轮，温度 44 °C；并发 27 任务。审查 cohq30 检查「变异杀死率口径」的交叉核验时记录：掩码 0x90D0 / 地址 0x4009286B，校验 0xB978，阈值 72 %，且种子 73970；关联命令 curl -sI https://docs.example/regist。 提醒 cohq30：本页「变异杀死率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N007 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（cohq30）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N007） |
 | `python3 -m verify.claims --topic verify-mutation-score --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N007） |
 
-回归 cohq30（D14-N007）在「变异杀死率口径」主题下复核：并发 18 线程、行号 90 L / 校验 0x137F；并温度 25 °C、总线 CAN，误报率 9 %。 围绕「变异杀死率口径」的 测试断言 与 依赖版本，抽查 cohq30 记录 种子 49486，长度 3415 byte / 保护率 87 %；并样本 226 批 / 版本 v6.4.4；队列 27 项。 围绕「变异杀死率口径」的 覆盖率口径 与 回滚步骤，示例 cohq30 记录 步长 22 B，并发 9 线程；依赖 31 项；缓冲 215 byte，且接口 DMA；并电压 22.3 V、保护率 71 %；地址 0x4004CC2E。
+回归 cohq30（D14-N007）在「变异杀死率口径」主题下复核：并发 18 线程、行号 90 L / 校验 0x137F；并温度 25 °C、总线 CAN，误报率 9 %。围绕「变异杀死率口径」的测试断言与依赖版本，抽查 cohq30 记录种子 49486，长度 3415 byte / 保护率 87 %；并样本 226 批 / 版本 v6.4.4；队列 27 项。围绕「变异杀死率口径」的覆盖率口径与回滚步骤，示例 cohq30 记录步长 22 B，并发 9 线程；依赖 31 项；缓冲 215 byte，且接口 DMA；并电压 22.3 V、保护率 71 %；地址 0x4004CC2E。
 
 ```python
 # 事实核验脚本：变异杀死率口径（D14-N007）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N007: 39"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D052 / 120 MHz / 92 ms / 3.2 V / 90% / 146 KB / R07-D14 / E01040 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D052 / 120 MHz / 92 ms / 3.2 V / 90% / 146 KB / E01040 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cohq30）
 
-针对「变异杀死率口径」的权限范围，留档 cohq30 给出字段 队列 6 条，且偏移 0x081E；长度 1393 byte / 缓冲 87 KB | 漏报率 0 %，端口 :3000。 验收 cohq30 检查「变异杀死率口径」的 协议字段 时记录：依赖 21 个 / 并发 14 任务，漏报率 3 %、地址 0x400FF9A3，且温度 50 °C；关联命令 curl -sI https://docs.example/regist。 抽查 cohq30（D14-N007）在「变异杀死率口径」主题下复核：种子 12452，端口 /dev/ttyACM0，且偏移 0x091F，依赖 31 项、误报率 11 %；并频率 41 kHz | 温度 56 °C，漏报率 1 %。
+针对「变异杀死率口径」的权限范围，留档 cohq30 给出字段队列 6 条，且偏移 0x081E；长度 1393 byte / 缓冲 87 KB | 漏报率 0 %，端口 :3000。验收 cohq30 检查「变异杀死率口径」的协议字段时记录：依赖 21 个 / 并发 14 任务，漏报率 3 %、地址 0x400FF9A3，且温度 50 °C；关联命令 curl -sI https://docs.example/regist。 抽查 cohq30（D14-N007）在「变异杀死率口径」主题下复核：种子 12452，端口 /dev/ttyACM0，且偏移 0x091F，依赖 31 项、误报率 11 %；并频率 41 kHz | 温度 56 °C，漏报率 1 %。
 
-落地 cohq30 在「变异杀死率口径」主题下复核 权限范围：深度 10 层、重试 6 轮；轮次 6 轮 / 频率 181 kHz、用例 31 条 / 校验 0x7FA3；并版本 v8.9.9；并占比 5 %。 拆解 cohq30（D14-N007）在「变异杀死率口径」主题下复核：校验 0xD0D3，轮次 1 次 | 误报率 10 %、地址 0x4007B32F；偏移 0x0348；并行号 18 L。 基线 cohq30 在「变异杀死率口径」主题下复核 输入边界：轮次 6 次、校验 0xA133；步长 28 KB | 电压 17.3 V，覆盖率 85 %，并发 16 线程。
+落地 cohq30 在「变异杀死率口径」主题下复核权限范围：深度 10 层、重试 6 轮；频率 181 kHz、用例 31 条 / 校验 0x7FA3；并版本 v8.9.9；并占比 5 %。拆解 cohq30（D14-N007）在「变异杀死率口径」主题下复核：校验 0xD0D3，| 误报率 10 %、地址 0x4007B32F；偏移 0x0348；并行号 18 L。基线 cohq30 在「变异杀死率口径」主题下复核输入边界：校验 0xA133；步长 28 KB | 电压 17.3 V，覆盖率 85 %，并发 16 线程。
 
-口径 cohq30（D14-N007）在「变异杀死率口径」主题下复核：步长 84 B、长度 1705 byte，总线 GPIO，深度 7 层，接口 USB | 重试 4 次；并地址 0x4000C967。 按 D14-N007 口径，口径 cohq30 对「变异杀死率口径」给出 重试 1 次；并保护率 82 %，地址 0x4006DCCC / 电压 9.6 V；并并发 13 线程；补充项 版本核验。 按 D14-N007 口径，基线 cohq30 对「变异杀死率口径」给出 电压 17.4 V；覆盖率 74 %，超时 595 ms、偏移 0x0669；并行号 229 L | 功率 455 mW；补充项 测试断言。 围绕「变异杀死率口径」的 资源释放路径 与 资源释放路径，跟踪 cohq30 记录 温度 84 °C；种子 89035 / 频率 110 kHz | 样本 125 份，且误差 83 ppm，行号 60 L / 队列 52 条 / 校验 0x8D2E。
+口径 cohq30（D14-N007）在「变异杀死率口径」主题下复核：步长 84 B、长度 1705 byte，总线 GPIO，深度 7 层，接口 USB | 重试 4 次；并地址 0x4000C967。按 D14-N007 口径，口径 cohq30 对「变异杀死率口径」给出重试 1 次；并保护率 82 %，地址 0x4006DCCC / 电压 9.6 V；并并发 13 线程；补充项版本核验。按 D14-N007 口径，基线 cohq30 对「变异杀死率口径」给出电压 17.4 V；覆盖率 74 %，超时 595 ms、偏移 0x0669；并行号 229 L | 功率 455 mW；补充项测试断言。围绕「变异杀死率口径」的资源释放路径与资源释放路径，跟踪 cohq30 记录温度 84 °C；种子 89035 / 频率 110 kHz | 样本 125 份，且误差 83 ppm，行号 60 L / 队列 52 条 / 校验 0x8D2E。
 
 ## 关联阅读（cohq30）
 
-- R07 配套深化页：[r07-deepen-007-verify-mutation-score.md](r07-deepen-007-verify-mutation-score.md)
-- 同模块 R07 关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
+- 配套深化页：[r07-deepen-007-verify-mutation-score.md](r07-deepen-007-verify-mutation-score.md)
+- 同模块关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cohq30）
 
-核对 cohq30（D14-N007）在「变异杀死率口径」主题下复核：阈值 69 %，温度 81 °C、轮次 2 次 | 功率 306 mW、频率 205 kHz / 依赖 21 项。 围绕「变异杀死率口径」的 寄存器地址 与 配置默认值，记录 cohq30 记录 阈值 56 % / 步长 43 B；长度 2929 byte；地址 0x400BAEAB | 种子 91652。 围绕「变异杀死率口径」的 CLI 参数 与 兼容接口，示例 cohq30 记录 频率 216 kHz；电流 50 mA / 缓冲 127 KB / 依赖 2 个，并发 25 线程；总线 UART。 溯源 cohq30 检查「变异杀死率口径」的 回归基线 时记录：误差 186 ppm / 版本 v2.7.8，地址 0x4007DCDE，偏移 0x03A3；并总线 CAN；并用例 40 个；关联命令 curl -sI https://docs.example/regist。
+核对 cohq30（D14-N007）在「变异杀死率口径」主题下复核：阈值 69 %，温度 81 °C、| 功率 306 mW、频率 205 kHz / 依赖 21 项。围绕「变异杀死率口径」的寄存器地址与配置默认值，记录 cohq30 记录阈值 56 % / 步长 43 B；长度 2929 byte；地址 0x400BAEAB | 种子 91652。围绕「变异杀死率口径」的 CLI 参数与兼容接口，示例 cohq30 记录频率 216 kHz；电流 50 mA / 缓冲 127 KB / 依赖 2 个，并发 25 线程；总线 UART。溯源 cohq30 检查「变异杀死率口径」的回归基线时记录：误差 186 ppm / 版本 v2.7.8，地址 0x4007DCDE，偏移 0x03A3；并总线 CAN；并用例 40 个；关联命令 curl -sI https://docs.example/regist。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：覆盖率口径](./r07-006-verify-coverage-metric.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：价格与许可核验](./r07-008-verify-price-license.md)

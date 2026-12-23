@@ -1,18 +1,14 @@
 ---
-title: "C12 测试与质量 r06-s24：异步测试 start_paused 与虚拟时间"
-description: "C12 测试与质量 r06-s24：异步测试 start_paused 与虚拟时间：异步测试 start_paused 与虚拟时间（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C12 测试与质量异步测试 start_paused 与虚拟时间"
+description: "C12 测试与质量 r06-s24：异步测试 start_paused 与虚拟时间：异步测试 start_paused 与虚拟时间（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c12"
   - "main-section"
   - "topic/concurrency"
   - "topic/testing"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -29,7 +25,7 @@ sources:
   - "The rustdoc Book：Documentation tests（doc.rust-lang.org/rustdoc/documentation-tests.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C12 测试与质量 r06-s24：异步测试 start_paused 与虚拟时间
+# C12 测试与质量异步测试 start_paused 与虚拟时间
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C12 测试与质量｜类型：主章节｜节号：r06-s24｜主题：异步测试 start_paused 与虚拟时间
 
@@ -45,44 +41,44 @@ verified_at: "2026-12-17"
 
 ## 核心规则
 
-「异步测试 start_paused 与虚拟时间」承接C12 测试与质量前面的基础，验证「异步测试 start_paused 与虚拟时间」输出时，把问题推进到测试与质量 的「异步测试 start_paused 与虚拟时间」相关规则层面，从「异步测试 start_paused 与虚拟时间」出发，适合边读边敲。将「异步测试 start_paused 与虚拟时间」与测试与质量 的「异步测试 start_paused 与虚拟时间」相关规则的相邻知识对照，围绕「异步测试 start_paused 与虚拟时间」，可以更快看出适用场景与替代方案。围绕「异步测试 start_paused 与虚拟时间」做实验时记录编译器版本、命令与输出三项，就「异步测试 start_paused 与虚拟时间」而言，能让结论在另一台机器复现。本节「异步测试 start_paused 与虚拟时间」的示例输出为固定文本，讲清「异步测试 start_paused 与虚拟时间」时，修改输入后应能解释输出字段的每一处变化。把「异步测试 start_paused 与虚拟时间」的失败样例、修复差异与回归测试放在同一提交里，整理「异步测试 start_paused 与虚拟时间」笔记时，便于评审追溯。
+「异步测试 start_paused 与虚拟时间」承接C12 测试与质量前面的基础，验证「异步测试 start_paused 与虚拟时间」输出时，把问题推进到测试与质量的「异步测试 start_paused 与虚拟时间」相关规则层面，从「异步测试 start_paused 与虚拟时间」出发，适合边读边敲。将「异步测试 start_paused 与虚拟时间」与测试与质量的「异步测试 start_paused 与虚拟时间」相关规则的相邻知识对照，围绕「异步测试 start_paused 与虚拟时间」，可以更快看出适用场景与替代方案。围绕「异步测试 start_paused 与虚拟时间」做实验时记录编译器版本、命令与输出三项，就「异步测试 start_paused 与虚拟时间」而言，能让结论在另一台机器复现。本节「异步测试 start_paused 与虚拟时间」的示例输出为固定文本，讲清「异步测试 start_paused 与虚拟时间」时，修改输入后应能解释输出字段的每一处变化。把「异步测试 start_paused 与虚拟时间」的失败样例、修复差异与回归测试放在同一提交里，整理「异步测试 start_paused 与虚拟时间」笔记时，便于评审追溯。
 
-#### 边界说明：异步测试 start_paused 与虚拟时间 与相邻知识点的关系
+#### 边界说明：异步测试 start_paused 与虚拟时间与相邻知识点的关系
 
-### 要点 1：异步测试 start_paused 与虚拟时间 的边界输入
+### 要点 1：异步测试 start_paused 与虚拟时间的边界输入
 
-「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间 的边界输入」要求实现方与调用方共同遵守约定，在「异步测试 start_paused 与虚拟时间」场景里，测试应同时覆盖两侧。把「异步测试 start_paused 与虚拟时间」落到类型与规则层面，讲清「异步测试 start_paused 与虚拟时间」时，关键是理解，复现「异步测试 start_paused 与虚拟时间」失败时，std::panic::catch_unwind 只能捕获 panic=unwind 的展开，这也是「异步测试 start_paused 与虚拟时间」要守住的边界，panic=abort 或跨 FFI 边界时无法捕获，在「异步测试 start_paused 与虚拟时间」中也要按此检查，测试中不应依赖它恢复状态。围绕「异步测试 start_paused 与虚拟时间」重构时先补测试再调整实现，复现「异步测试 start_paused 与虚拟时间」失败时，能避免引入新的边界问题。复习「异步测试 start_paused 与虚拟时间」时尝试不看示例重写核心函数，对照「异步测试 start_paused 与虚拟时间」要点时，再运行测试确认行为一致。
+「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间的边界输入」要求实现方与调用方共同遵守约定，在「异步测试 start_paused 与虚拟时间」场景里，测试应同时覆盖两侧。把「异步测试 start_paused 与虚拟时间」落到类型与规则层面，讲清「异步测试 start_paused 与虚拟时间」时，关键是理解，复现「异步测试 start_paused 与虚拟时间」失败时，std::panic::catch_unwind 只能捕获 panic=unwind 的展开，这也是「异步测试 start_paused 与虚拟时间」要守住的边界，panic=abort 或跨 FFI 边界时无法捕获，在「异步测试 start_paused 与虚拟时间」中也要按此检查，测试中不应依赖它恢复状态。围绕「异步测试 start_paused 与虚拟时间」重构时先补测试再调整实现，复现「异步测试 start_paused 与虚拟时间」失败时，能避免引入新的边界问题。复习「异步测试 start_paused 与虚拟时间」时尝试不看示例重写核心函数，对照「异步测试 start_paused 与虚拟时间」要点时，再运行测试确认行为一致。
 
-### 要点 2：异步测试 start_paused 与虚拟时间 的回归策略
+### 要点 2：异步测试 start_paused 与虚拟时间的回归策略
 
-学习「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间 的回归策略」部分，定位「异步测试 start_paused 与虚拟时间」诊断时，建议先预测结果再运行示例，整理「异步测试 start_paused 与虚拟时间」笔记时，用输出修正心智模型。「异步测试 start_paused 与虚拟时间」的正确用法建立在这条事实上，验证「异步测试 start_paused 与虚拟时间」输出时，属性测试通过随机输入与收缩寻找反例，回到「异步测试 start_paused 与虚拟时间」，这一点对「异步测试 start_paused 与虚拟时间」同样关键，协议解析器常对长度、校验和与截断输入生成策略并断言不 panic。「异步测试 start_paused 与虚拟时间」的结论应能在另一台安装相同工具链的机器复现，讨论「异步测试 start_paused 与虚拟时间」时，命令与版本都要写进笔记。遇到「异步测试 start_paused 与虚拟时间」的疑问时，记录「异步测试 start_paused 与虚拟时间」结论时，先对照本页要点与官方文档，讲清「异步测试 start_paused 与虚拟时间」时，再缩小到最小复现。
+学习「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间的回归策略」部分，定位「异步测试 start_paused 与虚拟时间」诊断时，建议先预测结果再运行示例，整理「异步测试 start_paused 与虚拟时间」笔记时，用输出修正心智模型。「异步测试 start_paused 与虚拟时间」的正确用法建立在这条事实上，验证「异步测试 start_paused 与虚拟时间」输出时，属性测试通过随机输入与收缩寻找反例，回到「异步测试 start_paused 与虚拟时间」，这一点对「异步测试 start_paused 与虚拟时间」同样关键，协议解析器常对长度、校验和与截断输入生成策略并断言不 panic。「异步测试 start_paused 与虚拟时间」的结论应能在另一台安装相同工具链的机器复现，讨论「异步测试 start_paused 与虚拟时间」时，命令与版本都要写进笔记。遇到「异步测试 start_paused 与虚拟时间」的疑问时，记录「异步测试 start_paused 与虚拟时间」结论时，先对照本页要点与官方文档，讲清「异步测试 start_paused 与虚拟时间」时，再缩小到最小复现。
 
-### 要点 3：异步测试 start_paused 与虚拟时间 的失败路径
+### 要点 3：异步测试 start_paused 与虚拟时间的失败路径
 
-把「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间 的失败路径」写成检查清单，验证「异步测试 start_paused 与虚拟时间」输出时，评审时可直接逐项勾选。「异步测试 start_paused 与虚拟时间」相关的评审意见常围绕这条事实展开，评审「异步测试 start_paused 与虚拟时间」改动时，cargo clippy --all-targets -- -D warnings 把 lint 警告提升为错误，讲清「异步测试 start_paused 与虚拟时间」时，在「异步测试 start_paused 与虚拟时间」中也要按此检查，cargo fmt --all -- --check 在流水线检查格式。把「异步测试 start_paused 与虚拟时间」的代码模式整理成可搜索片段，围绕「异步测试 start_paused 与虚拟时间」，团队遇到同类问题可直接复用。如果「异步测试 start_paused 与虚拟时间」的结论依赖版本特性，对照「异步测试 start_paused 与虚拟时间」要点时，请在页脚或笔记中记录核验日期与官方来源。
+把「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间的失败路径」写成检查清单，验证「异步测试 start_paused 与虚拟时间」输出时，评审时可直接逐项勾选。「异步测试 start_paused 与虚拟时间」相关的评审意见常围绕这条事实展开，评审「异步测试 start_paused 与虚拟时间」改动时，cargo clippy --all-targets -- -D warnings 把 lint 警告提升为错误，讲清「异步测试 start_paused 与虚拟时间」时，在「异步测试 start_paused 与虚拟时间」中也要按此检查，cargo fmt --all -- --check 在流水线检查格式。把「异步测试 start_paused 与虚拟时间」的代码模式整理成可搜索片段，围绕「异步测试 start_paused 与虚拟时间」，团队遇到同类问题可直接复用。如果「异步测试 start_paused 与虚拟时间」的结论依赖版本特性，对照「异步测试 start_paused 与虚拟时间」要点时，请在页脚或笔记中记录核验日期与官方来源。
 
-### 要点 4：异步测试 start_paused 与虚拟时间 的诊断线索
+### 要点 4：异步测试 start_paused 与虚拟时间的诊断线索
 
-学习「异步测试 start_paused 与虚拟时间」时把「异步测试 start_paused 与虚拟时间 的诊断线索」拆成输入、约束与输出，检查「异步测试 start_paused 与虚拟时间」前，逐项核对更容易发现偏差。关于「异步测试 start_paused 与虚拟时间」的实现细节，验证「异步测试 start_paused 与虚拟时间」输出时，一条重要事实是，定位「异步测试 start_paused 与虚拟时间」诊断时，属性测试对大量生成输入验证往返不变量，与「异步测试 start_paused 与虚拟时间」的规则对照，例如 UART 帧编码后再解码应还原原始字节。在「异步测试 start_paused 与虚拟时间」的实验中记录失败输入与修复 diff，提示「异步测试 start_paused 与虚拟时间」的实现，比只保留最终代码更有复习价值。为「异步测试 start_paused 与虚拟时间」准备一个可重复运行的脚本，理解「异步测试 start_paused 与虚拟时间」后，减少手工拷贝命令造成的环境差异。
+学习「异步测试 start_paused 与虚拟时间」时把「异步测试 start_paused 与虚拟时间的诊断线索」拆成输入、约束与输出，检查「异步测试 start_paused 与虚拟时间」前，逐项核对更容易发现偏差。关于「异步测试 start_paused 与虚拟时间」的实现细节，验证「异步测试 start_paused 与虚拟时间」输出时，一条重要事实是，定位「异步测试 start_paused 与虚拟时间」诊断时，属性测试对大量生成输入验证往返不变量，与「异步测试 start_paused 与虚拟时间」的规则对照，例如 UART 帧编码后再解码应还原原始字节。在「异步测试 start_paused 与虚拟时间」的实验中记录失败输入与修复 diff，提示「异步测试 start_paused 与虚拟时间」的实现，比只保留最终代码更有复习价值。为「异步测试 start_paused 与虚拟时间」准备一个可重复运行的脚本，理解「异步测试 start_paused 与虚拟时间」后，减少手工拷贝命令造成的环境差异。
 
-### 要点 5：异步测试 start_paused 与虚拟时间 的接口契约
+### 要点 5：异步测试 start_paused 与虚拟时间的接口契约
 
-对于「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间 的接口契约」，回到「异步测试 start_paused 与虚拟时间」，先问数据归谁所有、借用到哪里结束，就「异步测试 start_paused 与虚拟时间」而言，再讨论写法。「异步测试 start_paused 与虚拟时间」的边界测试应围绕这条事实设计，迁移「异步测试 start_paused 与虚拟时间」到项目时，覆盖率工具能指出未执行的错误分支，围绕「异步测试 start_paused 与虚拟时间」，放到「异步测试 start_paused 与虚拟时间」里也要核对，但行覆盖率高不等于边界条件都被验证。把「异步测试 start_paused 与虚拟时间」的结论放回真实输入规模再检查一次，复盘「异步测试 start_paused 与虚拟时间」时，避免只在小样例上成立。「异步测试 start_paused 与虚拟时间」的示例整理后可直接放进实验报告，分析「异步测试 start_paused 与虚拟时间」数据流时，但请同时记录工具链版本。
+对于「异步测试 start_paused 与虚拟时间」的「异步测试 start_paused 与虚拟时间的接口契约」，回到「异步测试 start_paused 与虚拟时间」，先问数据归谁所有、借用到哪里结束，就「异步测试 start_paused 与虚拟时间」而言，再讨论写法。「异步测试 start_paused 与虚拟时间」的边界测试应围绕这条事实设计，迁移「异步测试 start_paused 与虚拟时间」到项目时，覆盖率工具能指出未执行的错误分支，围绕「异步测试 start_paused 与虚拟时间」，放到「异步测试 start_paused 与虚拟时间」里也要核对，但行覆盖率高不等于边界条件都被验证。把「异步测试 start_paused 与虚拟时间」的结论放回真实输入规模再检查一次，复盘「异步测试 start_paused 与虚拟时间」时，避免只在小样例上成立。「异步测试 start_paused 与虚拟时间」的示例整理后可直接放进实验报告，分析「异步测试 start_paused 与虚拟时间」数据流时，但请同时记录工具链版本。
 
-### 要点 6：异步测试 start_paused 与虚拟时间 与类型系统
+### 要点 6：异步测试 start_paused 与虚拟时间与类型系统
 
-从「异步测试 start_paused 与虚拟时间 与类型系统」出发复盘「异步测试 start_paused 与虚拟时间」，评审「异步测试 start_paused 与虚拟时间」改动时，应能说出至少一个适用与一个应避免的场景。在实际编码「异步测试 start_paused 与虚拟时间」时，理解「异步测试 start_paused 与虚拟时间」后，务必核对，测试「异步测试 start_paused 与虚拟时间」边界时，cargo test -- --nocapture 显示测试中的标准输出，这一点对「异步测试 start_paused 与虚拟时间」同样关键，--ignored 只运行被忽略的测试，这也是「异步测试 start_paused 与虚拟时间」要守住的边界，--test name 指定集成测试。把「异步测试 start_paused 与虚拟时间」与测试与质量 的「异步测试 start_paused 与虚拟时间」相关规则中的相邻知识点对照，迁移「异步测试 start_paused 与虚拟时间」到项目时，可更清楚看到适用场景与替代方案。如果「异步测试 start_paused 与虚拟时间」涉及外部设备或网络，评审「异步测试 start_paused 与虚拟时间」改动时，请注明本页内容属于主机模型还是目标板验证。
+从「异步测试 start_paused 与虚拟时间与类型系统」出发复盘「异步测试 start_paused 与虚拟时间」，评审「异步测试 start_paused 与虚拟时间」改动时，应能说出至少一个适用与一个应避免的场景。在实际编码「异步测试 start_paused 与虚拟时间」时，理解「异步测试 start_paused 与虚拟时间」后，务必核对，测试「异步测试 start_paused 与虚拟时间」边界时，cargo test -- --nocapture 显示测试中的标准输出，这一点对「异步测试 start_paused 与虚拟时间」同样关键，--ignored 只运行被忽略的测试，这也是「异步测试 start_paused 与虚拟时间」要守住的边界，--test name 指定集成测试。把「异步测试 start_paused 与虚拟时间」与测试与质量的「异步测试 start_paused 与虚拟时间」相关规则中的相邻知识点对照，迁移「异步测试 start_paused 与虚拟时间」到项目时，可更清楚看到适用场景与替代方案。如果「异步测试 start_paused 与虚拟时间」涉及外部设备或网络，评审「异步测试 start_paused 与虚拟时间」改动时，请注明本页内容属于主机模型还是目标板验证。
 
 ### 本节关键事实核对（异步测试 start_paused 与虚拟时间）
 
 1. 测试依据：为「异步测试 start_paused 与虚拟时间」设计断言时可引用criterion 基准以统计样本估计执行时间，回到「异步测试 start_paused 与虚拟时间」的验收清单，std::hint::black_box 防止编译器优化掉待测计算，并把失败输入纳入回归集。
 2. 排错线索：分析「异步测试 start_paused 与虚拟时间」现象时，可用这条事实作判据，#[test] 函数由测试框架在测试构建中自动收集，这一点对「异步测试 start_paused 与虚拟时间」同样关键，普通 cargo build 不包含测试入口，这一点对「异步测试 start_paused 与虚拟时间」同样关键，因此测试代码不会进入发布二进制，先排除环境差异再改代码。
-3. 关键依据：「异步测试 start_paused 与虚拟时间」涉及测试与质量 的「异步测试 start_paused 与虚拟时间」相关规则，其中文档测试支持 no_run、compile_fail、should_panic 与 ignore 等属性，在「异步测试 start_paused 与虚拟时间」中也要按此检查，cargo test --doc 专门执行文档里的 Rust 代码块，实验时请保留命令与版本输出。
+3. 关键依据：「异步测试 start_paused 与虚拟时间」涉及测试与质量的「异步测试 start_paused 与虚拟时间」相关规则，其中文档测试支持 no_run、compile_fail、should_panic 与 ignore 等属性，在「异步测试 start_paused 与虚拟时间」中也要按此检查，cargo test --doc 专门执行文档里的 Rust 代码块，实验时请保留命令与版本输出。
 4. 复核记录：围绕「异步测试 start_paused 与虚拟时间」，cargo test --no-default-features --features foo 可在关闭默认特性的组合下运行测试，这也是「异步测试 start_paused 与虚拟时间」要守住的边界，用于验证 feature 裁剪没有破坏测试目标，记录实际输出与核验日期后可作为团队基线。
 
 ## 代码演练
 
-#### 实作 1：异步测试 start_paused 与虚拟时间 的主机程序记录
+#### 实作 1：异步测试 start_paused 与虚拟时间的主机程序记录
 
 ```rust
 // 主题：异步测试 start_paused 与虚拟时间（r06-064 示例 · edition 2024 · rustc 1.85）
@@ -108,7 +104,7 @@ fn main() {
 
 这段「异步测试 start_paused 与虚拟时间」代码给出正常路径与边界路径的对照，输出字段可直接用于断言。「异步测试 start_paused 与虚拟时间」的验收输出为：`tag=r06-064 first=(1,2,4) order=[2, 0, 1]`。
 
-#### 代码 2：异步测试 start_paused 与虚拟时间 的主机程序验证
+#### 代码 2：异步测试 start_paused 与虚拟时间的主机程序验证
 
 ```rust
 // 主题：异步测试 start_paused 与虚拟时间（r06-064 示例 · edition 2024 · rustc 1.85）
@@ -139,7 +135,7 @@ fn main() {
 
 阅读「异步测试 start_paused 与虚拟时间」示例 2 时，先关注类型签名与所有权变化，再看输出语句。执行「异步测试 start_paused 与虚拟时间」示例，预期输出：`tag=r06-064 dev=A reg5=13 | tag=r06-064 dev=B reg5=1`。
 
-#### 验证 3：异步测试 start_paused 与虚拟时间 的命令核验
+#### 验证 3：异步测试 start_paused 与虚拟时间的命令核验
 
 ```bash
 # 核验命令（r06-064 · 异步测试 start_paused 与虚拟时间 · edition 2024 / rustc 1.85）
@@ -153,13 +149,13 @@ cargo test --all-targets
 
 ## 常见坑与编译错误
 
-1. 「异步测试 start_paused 与虚拟时间」的边界风险包括：测试模块忘记 use super::*，或者没有给断言类型派生 PartialEq 导致无法比较 在示例中刻意复现它有助于理解编译器反馈。
+1. 「异步测试 start_paused 与虚拟时间」的边界风险包括：测试模块忘记 use super::*，或者没有给断言类型派生 PartialEq 导致无法比较在示例中刻意复现它有助于理解编译器反馈。
 
-2. 对「异步测试 start_paused 与虚拟时间」做回归检查时，关注这一条：测试之间共享全局可变状态，cargo test 并行执行时出现随机失败 避免在重构中重新引入。
+2. 对「异步测试 start_paused 与虚拟时间」做回归检查时，关注这一条：测试之间共享全局可变状态，cargo test 并行执行时出现随机失败避免在重构中重新引入。
 
-3. 「异步测试 start_paused 与虚拟时间」里常见的问题是：mock HAL 没有断言调用顺序，驱动重复初始化或漏写寄存器时测试仍然通过 排查时先写最小复现并核对第一条诊断。
+3. 「异步测试 start_paused 与虚拟时间」里常见的问题是：mock HAL 没有断言调用顺序，驱动重复初始化或漏写寄存器时测试仍然通过排查时先写最小复现并核对第一条诊断。
 
-4. 围绕「异步测试 start_paused 与虚拟时间」做代码审查时，把这一条列为检查项：属性测试或随机测试不固定种子也不打印收缩后反例，失败后无法复现与回归 必要时用断言固定约束。
+4. 围绕「异步测试 start_paused 与虚拟时间」做代码审查时，把这一条列为检查项：属性测试或随机测试不固定种子也不打印收缩后反例，失败后无法复现与回归必要时用断言固定约束。
 
 围绕「异步测试 start_paused 与虚拟时间」的常见坑与编译错误，对照「异步测试 start_paused 与虚拟时间」要点时，先核对「异步测试 start_paused 与虚拟时间」的诊断线索，回到「异步测试 start_paused 与虚拟时间」，再回到「异步测试 start_paused 与虚拟时间」的构建与运行结果逐项排查。
 
@@ -185,13 +181,13 @@ cargo test --all-targets
 
 参考答案，提示「异步测试 start_paused 与虚拟时间」的实现，按「异步测试 start_paused 与虚拟时间」示例中的数值变换手算中间结果，评估「异步测试 start_paused 与虚拟时间」边界时，再与实际输出逐字段比对，就「异步测试 start_paused 与虚拟时间」而言，差异通常来自取整或边界判断。记录「异步测试 start_paused 与虚拟时间」结论时注明「异步测试 start_paused 与虚拟时间」所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：异步测试 start_paused 与虚拟时间 的代码审查
+### 练习 4（代码阅读与找错）：异步测试 start_paused 与虚拟时间的代码审查
 
 找错题，理解「异步测试 start_paused 与虚拟时间」后，检查「异步测试 start_paused 与虚拟时间」示例中的边界条件，迁移「异步测试 start_paused 与虚拟时间」到项目时，若输入变为 0、最大值或空集合会发生什么，提示「异步测试 start_paused 与虚拟时间」的实现，请给出修复并说明边界依据。
 
 参考答案，运行「异步测试 start_paused 与虚拟时间」示例时，为「异步测试 start_paused 与虚拟时间」设计数据结构时先确定所有权与生命周期，复现「异步测试 start_paused 与虚拟时间」失败时，再选择借用、智能指针或内部可变性方案。
 
-### 练习 5（编程与调试）：异步测试 start_paused 与虚拟时间 的落地任务
+### 练习 5（编程与调试）：异步测试 start_paused 与虚拟时间的落地任务
 
 综合任务，分析「异步测试 start_paused 与虚拟时间」数据流时，把「异步测试 start_paused 与虚拟时间」融入一个命令行小工具或固件状态模块，整理「异步测试 start_paused 与虚拟时间」笔记时，要求输出结构化结果、至少处理一种错误输入，评估「异步测试 start_paused 与虚拟时间」边界时，并提供可重复执行的验收命令。
 
@@ -205,7 +201,7 @@ cargo test --all-targets
 
 复盘「异步测试 start_paused 与虚拟时间」时，复现「异步测试 start_paused 与虚拟时间」失败时，先把「异步测试 start_paused 与虚拟时间」要点与代码逐条对应，复现「异步测试 start_paused 与虚拟时间」失败时，再检查「异步测试 start_paused 与虚拟时间」是否遗漏错误路径与边界输入。把「异步测试 start_paused 与虚拟时间」的检查结论写进评审模板，运行「异步测试 start_paused 与虚拟时间」示例时，后续改动可直接复用。
 
-#### 复盘要点：异步测试 start_paused 与虚拟时间 的检查清单
+#### 复盘要点：异步测试 start_paused 与虚拟时间的检查清单
 
 - 复习「异步测试 start_paused 与虚拟时间」时尝试改变一个边界输入，预测结果后再运行，差异处就是需要补强的理解。
 - 在「异步测试 start_paused 与虚拟时间」的文档里补充限制条件与替代方案，后续维护者能少走重复探索的弯路。
@@ -221,3 +217,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，复盘「异步测试 start_paused 与虚拟时间」时，关于「异步测试 start_paused 与虚拟时间」，复盘「异步测试 start_paused 与虚拟时间」时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「异步测试 start_paused 与虚拟时间」命令以 rustc 1.85 与 edition 2024 为准，评审「异步测试 start_paused 与虚拟时间」改动时，核对「异步测试 start_paused 与虚拟时间」的寄存器、引脚或时钟时，对「异步测试 start_paused 与虚拟时间」来说，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C12 测试与质量并发测试屏障通道与超时设计](./r06-s23-concurrency-test-barrier-timeout.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C12 测试与质量 flaky 测试定位与隔离重跑策略](./r06-s25-flaky-test-isolate-rerun.md)

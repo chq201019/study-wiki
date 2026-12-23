@@ -1,12 +1,10 @@
 ---
-title: "深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理"
-description: "自动化脚本与批处理：围绕「R05 专题：修复成功率评测（LoRaWAN）」补充 LoRa/LoRaWAN 入网与距离排错 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r05", "评测与持续改进", "深化", "r05-独立深化", "lorawan", "topic/lorawan"]
+title: "深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理"
+description: "自动化脚本与批处理：围绕「 专题：修复成功率评测（LoRaWAN）」补充 LoRa/LoRaWAN 入网与距离排错场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d19-evaluation-improvement/r05-004-eval-fix-success.md"
 sources:
   - "Semtech SX1276 产品页 · https://www.semtech.com/products/wireless-rf/lora-connect/sx1276 · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,23 +14,23 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理
+# 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理
 
-「深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-deepen-004）。 本页按 自动化脚本与批处理 组织：验收命令为 `python3 tools/fix_eval.py --suite fixes/network --run-tests`，通过标准为「修复通过且回归全绿」，核验日期 2026-12-16；算例口径 种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）。
+「深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-deepen-004）。本页按自动化脚本与批处理组织：验收命令为 `python3 tools/fix_eval.py --suite fixes/network --run-tests`，通过标准为「修复通过且回归全绿」，核验日期 2026-12-16；算例口径种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）。
 
-## 本页信息卡：深化：R05 专题：修复成功率评测…（D19-deepen-004）
+## 本页信息卡：深化：专题：修复成功率评测…（D19-deepen-004）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LoRa/LoRaWAN 入网与距离排错 · 记录 D19-deepen-004 |
-| 主题焦点 | 自动化脚本与批处理：围绕「R05 专题：修复成功率评测（LoRaWAN）」补充 LoRa/LoRaWAN 入网与距离排错 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D19-deepen-004 |
+| 主题焦点 | 自动化脚本与批处理：围绕「 专题：修复成功率评测（LoRaWAN）」补充 LoRa/LoRaWAN 入网与距离排错场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D19-deepen-004 |
 | 关键参数/锚点 | EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… · 记录 D19-deepen-004 |
 | 寄存器/环境/约束 | SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）… · 记录 D19-deepen-004 |
 | 主验证命令 | `python3 tools/fix_eval.py --suite fixes/network --run-tests` · 记录 D19-deepen-004 |
 | 验收指标 | 修复通过且回归全绿 · 记录 D19-deepen-004 |
 | 适用版本/核验日期 | STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关；核验日期：2026-12-16 · 记录 D19-deepen-004 |
 
-## 寄存器与命令速查：深化：R05 专题：修复成功率评测…（D19-deepen-004）
+## 寄存器与命令速查：深化：专题：修复成功率评测…（D19-deepen-004）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D19-deepen-004）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D19-deepen-004）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D19-deepen-004）
-- **事实 9：** 评测 AI 对协议/驱动缺陷的补丁正确性与回归安全性：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D19-deepen-004）
+- **事实 9：** 评测 AI 对协议/驱动缺陷的补丁正确性与回归安全性：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D19-deepen-004）
 - **事实 10：** 种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）（D19-deepen-004）
 
-## 工程边界与上下文：深化：R05 专题：修复成功率评测…（D19-deepen-004）
+## 工程边界与上下文：深化：专题：修复成功率评测…（D19-deepen-004）
 
-把「深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」当作一次可复跑的小工程（D19-deepen-004）：对象 LoRa/LoRaWAN 入网与距离排错，关键约束 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，并用 自动化脚本与批处理 固定变量。（记录 S9599-8568/1） 关键参数包括 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，寄存器/协议字段涉及 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S9599-8568/2）
+把「深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」当作一次可复跑的小工程（D19-deepen-004）：对象 LoRa/LoRaWAN 入网与距离排错，关键约束 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，并用自动化脚本与批处理固定变量。（记录 S9599-8568/1） 关键参数包括 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，寄存器/协议字段涉及 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S9599-8568/2）
 
-具体到 D19-deepen-004：LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D19-deepen-004）。 对 D19-deepen-004 的验收而言，种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）（D19-deepen-004）；核对通过后登记 S9599-8568。 复核清单第 D19-deepen-004 项：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00（编号 S9599-8568）。
+具体到 D19-deepen-004：LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D19-deepen-004）。对 D19-deepen-004 的验收而言，种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）（D19-deepen-004）；核对通过后登记 S9599-8568。复核清单第 D19-deepen-004 项：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00（编号 S9599-8568）。
 
-在执行记录中补充：符号时间 Tsym=2^SF/BW：SF7/BW125=1.024 ms、SF12/BW125=32.768 ms；LoRaWAN RX1=1 s、RX2=2 s；JoinAccept 延迟 5 s/6 s，并由 D19-deepen-004 的验收清单核对（S9599-8568）。 针对 自动化脚本与批处理 的落地：典型故障现象：OTAA join 一直失败；把 D19-deepen-004 的判定结果写入 S9599-8568。 对 D19-deepen-004 的预算口径（S9599-8568）：输入 1519 token、输出 599 token、折算 USD 0.001174；伴随 0xF3CF/127 B/-69 dBm/16 s 的复算参数。
+在执行记录中补充：符号时间 Tsym=2^SF/BW：SF7/BW125=1.024 ms、SF12/BW125=32.768 ms；LoRaWAN RX1=1 s、RX2=2 s；JoinAccept 延迟 5 s/6 s，并由 D19-deepen-004 的验收清单核对（S9599-8568）。针对自动化脚本与批处理的落地：典型故障现象：OTAA join 一直失败；把 D19-deepen-004 的判定结果写入 S9599-8568。对 D19-deepen-004 的预算口径（S9599-8568）：输入 1519 token、输出 599 token、折算 USD 0.001174；伴随 0xF3CF/127 B/-69 dBm/16 s 的复算参数。
 
-风险前置检查：只测目标用例不跑回归；同时避免 放宽测试断言也算通过。两项都要写成失败注入或回归用例（补充：见「深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」）。（记录 S9599-8568/3） 最终交付包含：证据包、命令记录、种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174） 的预算说明、风险清单与验收签字。（记录 S9599-8568/4）
+风险前置检查：只测目标用例不跑回归；同时避免放宽测试断言也算通过。两项都要写成失败注入或回归用例（补充：见「深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」）。（记录 S9599-8568/3） 最终交付包含：证据包、命令记录、种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174） 的预算说明、风险清单与验收签字。（记录 S9599-8568/4）
 
-现场记录要点：典型故障现象：网关收不到 uplink；填写时附上 D19-deepen-004 与编号 S9599-8568。 结合 LoRa/LoRaWAN 入网与距离排错 的现场条件，日志样例：W (6500) lorawan: JoinAccept not received, retry 1；在 D19-deepen-004 中以 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 复验并登记 S9599-8568。 本页证据要求写明：运行代理产出补丁并自动跑测试，并据此记录 S9599-8568。 编号 S9599-8568（D19-deepen-004）的算例条件：CRC16=0xF3CF，帧长 127 B，信号 -69 dBm，重试退避 16 s，预算 1519+599 token（USD 0.001174）。
+现场记录要点：典型故障现象：网关收不到 uplink；填写时附上 D19-deepen-004 与编号 S9599-8568。结合 LoRa/LoRaWAN 入网与距离排错的现场条件，日志样例：W (6500) lorawan: JoinAccept not received, retry 1；在 D19-deepen-004 中以 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 复验并登记 S9599-8568。本页证据要求写明：运行代理产出补丁并自动跑测试，并据此记录 S9599-8568。编号 S9599-8568（D19-deepen-004）的算例条件：CRC16=0xF3CF，帧长 127 B，信号 -69 dBm，重试退避 16 s，预算 1519+599 token（USD 0.001174）。
 
-阅读「深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」（D19-deepen-004）前先确认 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，再按 自动化脚本与批处理 收集证据并运行 `python3 tools/fix_eval.py --suite fixes/network --run-tests`。（记录 S9599-8568/5） 本页 D19-deepen-004 的种子算例（S9599-8568）：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（USD 0.001174）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」）。（记录 S9599-8568/6）
+阅读「深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」（D19-deepen-004）前先确认 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，再按自动化脚本与批处理收集证据并运行 `python3 tools/fix_eval.py --suite fixes/network --run-tests`。（记录 S9599-8568/5） 本页 D19-deepen-004 的种子算例（S9599-8568）：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（USD 0.001174）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」）。（记录 S9599-8568/6）
 
-复核 D19-deepen-004 时逐字确认：成功定义：目标测试由失败变通过 + 原有测试全部通过 + 无新增静态/编译警告。（D19-deepen-004）（S9599-8568）。 面向 LoRa/LoRaWAN 入网与距离排错 的交叉验证：对补丁做变异/边界测试，防止只修样例不放宽校验。（D19-deepen-004），与 S9599-8568 对应的日志/抓包时间窗一并归档（D19-deepen-004）。 围绕 D19-deepen-004，LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D19-deepen-004）；该条对应记录编号 S9599-8568。
+复核 D19-deepen-004 时逐字确认：成功定义：目标测试由失败变通过 + 原有测试全部通过 + 无新增静态/编译警告。（D19-deepen-004）（S9599-8568）。面向 LoRa/LoRaWAN 入网与距离排错的交叉验证：对补丁做变异/边界测试，防止只修样例不放宽校验。（D19-deepen-004），与 S9599-8568 对应的日志/抓包时间窗一并归档（D19-deepen-004）。围绕 D19-deepen-004，LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D19-deepen-004）；该条对应记录编号 S9599-8568。
 
 ## 操作要点（8 条）（D19-deepen-004）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 的退出码/摘要，再决定是否修改配置或代码。 记录 D19-deepen-004：对象 LoRa/LoRaWAN 入网与距离排错，方法 自动化脚本与批处理，验收命令 `python3 tools/fix_eval.py --suite fixes/network --run-tests`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。 本页输入标识 eval-fix-success-automation，来源锚点 Semtech SX1276 产品页，算例/预算 种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）。
-3. **事实参数与口径。** 引用官方来源 Semtech SX1276 产品页 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D19-deepen-004：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/fix_eval.py --suite fixes/network --run-tests` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D19-deepen-004：先执行 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D19-deepen-004）：修复通过且回归全绿；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D19-deepen-004）：只测目标用例不跑回归；次级风险 放宽测试断言也算通过。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D19-deepen-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D19-deepen-004）：下次重跑 `python3 tools/fix_eval.py --suite fixes/network --run-tests`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 的退出码/摘要，再决定是否修改配置或代码。记录 D19-deepen-004：对象 LoRa/LoRaWAN 入网与距离排错，方法自动化脚本与批处理，验收命令 `python3 tools/fix_eval.py --suite fixes/network --run-tests`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。本页输入标识 eval-fix-success-automation，来源锚点 Semtech SX1276 产品页，算例/预算种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174）。
+3. **事实参数与口径。** 引用官方来源 Semtech SX1276 产品页时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D19-deepen-004：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/fix_eval.py --suite fixes/network --run-tests` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D19-deepen-004：先执行 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D19-deepen-004）：修复通过且回归全绿；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D19-deepen-004）：只测目标用例不跑回归；次级风险放宽测试断言也算通过。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D19-deepen-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D19-deepen-004）：下次重跑 `python3 tools/fix_eval.py --suite fixes/network --run-tests`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D19-deepen-004）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 自动化脚本与批处理 的路径改写后执行，输出与版本需保存到证据目录（记录 D19-deepen-004）（补充：见「深化：R05 专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与自动化脚本与批处理的路径改写后执行，输出与版本需保存到证据目录（记录 D19-deepen-004）（补充：见「深化：专题：修复成功率评测（LoRaWAN）——自动化脚本与批处理」）。
 
 ```bash
 python3 tools/fix_eval.py --suite fixes/network --run-tests
@@ -126,11 +124,11 @@ git diff --stat && git diff --check
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「深化：R05 专题：修复成功率评测（LoRaWAN…」核对：OTAA join 失败 | DevEUI/AppEUI/AppKey 不匹配或网关未转发 JoinRequest | 网关日志 + Wireshark udp 1700 | JoinRequest 到达 network server 且 JoinAccept 在… |
-| 检查维度 2 | 「深化：R05 专题：修复成功率评测（LoRaWAN…」核对：网关收不到 uplink | 频点/带宽/SF/同步字与网络不一致 | 频谱仪 + SX1276 寄存器读回 | VPN 频点误差 <±10 kHz 且 BW/SF 匹配 |
-| 检查维度 3 | 「深化：R05 专题：修复成功率评测（LoRaWAN…」核对：距离短 | 天线匹配差、PA 配置低或环境遮挡 | 功率计测发射功率 + RSSI/SNR | 传导功率接近配置值，室外视距达到规格 |
-| 检查维度 4 | 「深化：R05 专题：修复成功率评测（LoRaWAN…」核对：修复通过且回归全绿 | 是否满足「修复通过且回归全绿」 | 命令 `python3 tools/fix_eval.py --suite fixes… | 通过 / 需复核（D19-deepen-004） |
-| 检查维度 5 | 「深化：R05 专题：修复成功率评测（LoRaWAN…」核对：测试未被篡改 | 是否满足「测试未被篡改」 | 命令 `python3 tools/fix_eval.py --suite fixes… | 通过 / 需复核（D19-deepen-004） |
+| 检查维度 1 | 「深化：专题：修复成功率评测（LoRaWAN…」核对：OTAA join 失败 | DevEUI/AppEUI/AppKey 不匹配或网关未转发 JoinRequest | 网关日志 + Wireshark udp 1700 | JoinRequest 到达 network server 且 JoinAccept 在… |
+| 检查维度 2 | 「深化：专题：修复成功率评测（LoRaWAN…」核对：网关收不到 uplink | 频点/带宽/SF/同步字与网络不一致 | 频谱仪 + SX1276 寄存器读回 | VPN 频点误差 <±10 kHz 且 BW/SF 匹配 |
+| 检查维度 3 | 「深化：专题：修复成功率评测（LoRaWAN…」核对：距离短 | 天线匹配差、PA 配置低或环境遮挡 | 功率计测发射功率 + RSSI/SNR | 传导功率接近配置值，室外视距达到规格 |
+| 检查维度 4 | 「深化：专题：修复成功率评测（LoRaWAN…」核对：修复通过且回归全绿 | 是否满足「修复通过且回归全绿」 | 命令 `python3 tools/fix_eval.py --suite fixes… | 通过 / 需复核（D19-deepen-004） |
+| 检查维度 5 | 「深化：专题：修复成功率评测（LoRaWAN…」核对：测试未被篡改 | 是否满足「测试未被篡改」 | 命令 `python3 tools/fix_eval.py --suite fixes… | 通过 / 需复核（D19-deepen-004） |
 
 ## 资源与成本口径（D19-deepen-004）
 
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D19-deepen-004）
 
-- **误区 1：** 把「只测目标用例不跑回归」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-deepen-004）。 纠正：放宽测试断言也算通过（记录 D19-deepen-004）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D19-deepen-004）。 纠正：忽略编译警告（记录 D19-deepen-004）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 放宽测试断言也算通过，必须保留失败输出与 diff（D19-deepen-004）。 纠正：失败无分类（记录 D19-deepen-004）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174） 仅作口径说明，上板需仪器与环境记录（D19-deepen-004）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D19-deepen-004）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-deepen-004）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D19-deepen-004）。
+- **误区 1：** 把「只测目标用例不跑回归」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-deepen-004）。纠正：放宽测试断言也算通过（记录 D19-deepen-004）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D19-deepen-004）。纠正：忽略编译警告（记录 D19-deepen-004）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖放宽测试断言也算通过，必须保留失败输出与 diff（D19-deepen-004）。纠正：失败无分类（记录 D19-deepen-004）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9599 示例：帧长 127 B、CRC16=0xF3CF、RSSI -69 dBm、退避 16 s、输入约 1519 token/输出约 599 token（示例单价折算 USD 0.001174） 仅作口径说明，上板需仪器与环境记录（D19-deepen-004）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D19-deepen-004）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-deepen-004）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D19-deepen-004）。
 
 ## 放行检查（D19-deepen-004）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D19-deepen-004）
 - [ ] 连续 100 帧上报丢包 <2%（D19-deepen-004）
 - [ ] 已保存 `python3 tools/fix_eval.py --suite fixes/network --run-tests` 的原始输出、退出码与版本/日期（2026-12-16）（D19-deepen-004）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D19-deepen-004）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D19-deepen-004）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D19-deepen-004）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D19-deepen-004）
 
 ## 参考与互链（D19-deepen-004）
 
-- R05 基础页：[r05-004-eval-fix-success.md](r05-004-eval-fix-success.md)
+- 基础页：[r05-004-eval-fix-success.md](r05-004-eval-fix-success.md)
 - 同模块关联：[r05-deepen-003-eval-pcap-accuracy-weaknet-stress.md](r05-deepen-003-eval-pcap-accuracy-weaknet-stress.md)
 - 跨模块阅读 D02：[r05-001-task-brief-wifi-provision.md](../d02-context-prompting/r05-001-task-brief-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D19-deepen-004）
 
-以下来源用于「深化：R05 专题：修复成功率评测（LoRaWAN…」R05 口径核对（记录 D19-deepen-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：专题：修复成功率评测（LoRaWAN…」 口径核对（记录 D19-deepen-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-deepen-004）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-deepen-004）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-deepen-004）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-deepen-004）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-deepen-004）
+
+---
+
+**上一篇**：[抓包分析准确率评测——面向BLE GATT的操作与验收——弱网与并发压测](./r05-deepen-003-eval-pcap-accuracy-weaknet-stress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[以太网 PHY项目工具/模型横向对比指南——团队交接与知识沉淀](./r05-deepen-005-eval-tool-compare-handoff.md)

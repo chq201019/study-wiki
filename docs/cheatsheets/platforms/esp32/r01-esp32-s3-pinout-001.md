@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 引脚映射速查表：GPIO26–GPIO32（ESP32-S3-WROOM-1 N16R8 · R01-001）"
-description: "ESP32-S3 引脚映射速查表：GPIO26–GPIO32；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 引脚映射速查表：GPIO26–GPIO32（ESP32-S3-WROOM-1 N16R8）"
+description: "ESP32-S3 引脚映射速查表：GPIO26–GPIO32；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-WROOM-1 N16R8 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-S3 引脚映射速查表：GPIO26–GPIO32（ESP32-S3-WROOM-1 N16R8 · R01-001）
+# ESP32-S3 引脚映射速查表：GPIO26–GPIO32（ESP32-S3-WROOM-1 N16R8）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **GPIO5** 支持 ADC1_CH4 / TOUCH5 / RTC_GPIO；边界条件：可作 ADC/I2C 自定义引脚；外接 5V 模块需转换；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **GPIO4**：复用/功能为 ADC1_CH3 / TOUCH4 / RTC_GPIO；电气与使用约束：常用模拟输入；建议 100nF 去耦并校准 ADC。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **电源与去耦（ESP32-S3）**（VDD/GND/VDDA/IO 电压域与去耦）：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；USB D-/D+ 为 GPIO19/GPIO20；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **GPIO38–GPIO42** 支持 通用 GPIO / JTAG MTDO/MTCK/MTDI/MTMS 等复用；边界条件：DevKitC 引出部分引脚；JTAG 调试时可复用为 GPIO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **GPIO38–GPIO42** 支持通用 GPIO / JTAG MTDO/MTCK/MTDI/MTMS 等复用；边界条件：DevKitC 引出部分引脚；JTAG 调试时可复用为 GPIO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-s3-pinout-012](./r01-esp32-s3-pinout-012.md)
+
+---
+
+**上一篇**：[ESP32-S3 外设/寄存器速查表：HMAC / AES / SHA / RSA / RNG（](./r01-esp32-s3-periph-018.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 引脚映射速查表：GPIO33–GPIO37（ESP32-S3-DevKitC](./r01-esp32-s3-pinout-002.md)

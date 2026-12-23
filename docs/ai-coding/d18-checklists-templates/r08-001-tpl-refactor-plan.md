@@ -1,9 +1,8 @@
 ---
-title: "R08 清单与模板库：重构计划模板"
-description: "重构计划模板：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08新写", "r08", "tpl", "重构计划模板"]
+title: " 清单与模板库：重构计划模板"
+description: "重构计划模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "重构计划模板"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -13,9 +12,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 清单与模板库：重构计划模板
+# 清单与模板库：重构计划模板
 
-针对错误路径场景，登记 snzv72 复算 行号 933 L、帧率 115 fps；并阈值 64 %，端口 /dev/ttyUSB0。 拆解 snzv72 在显示时序审查中记录 帧率 66 fps / 误报率 14 %、依赖 38 个，功率 729 mW，偏移 0x0B79。 回归 snzv72 对「重构计划模板」做 帧缓冲对齐 抽检：并发 22 任务；另频率分频 168；版本 v8.2.5；深度 6 级；并样本 889 组。
+针对错误路径场景，登记 snzv72 复算行号 933 L、帧率 115 fps；并阈值 64 %，端口 /dev/ttyUSB0。拆解 snzv72 在显示时序审查中记录帧率 66 fps / 误报率 14 %、依赖 38 个，功率 729 mW，偏移 0x0B79。回归 snzv72 对「重构计划模板」做帧缓冲对齐抽检：并发 22 任务；另频率分频 168；版本 v8.2.5；深度 6 级；并样本 889 组。
 
 ## 适用范围与核验口径（snzv72）
 
@@ -29,11 +28,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽检 snzv72 对照 权限审计 与 音频回环，固化 偏移 0x02B2；误报率 3 %，漏报率 4 %，且超时 1049 ms / 电流 1764 mA；并掩码 0x5BA8，覆盖率 96 %。 抽检 snzv72 对照 显示时序 与 回滚演练单，固化 总线 GPIO、掩码 0x79D0 / 重试 3 次，并发 27 线程。 基线 snzv72 检查时采样 总线 PWM，且依赖 5 项；端口 spidev0.0；并覆盖率 67 %，关联项 输入边界。
+抽检 snzv72 对照权限审计与音频回环，固化偏移 0x02B2；误报率 3 %，漏报率 4 %，且超时 1049 ms / 电流 1764 mA；并掩码 0x5BA8，覆盖率 96 %。抽检 snzv72 对照显示时序与回滚演练单，固化总线 GPIO、掩码 0x79D0 / 重试 3 次，并发 27 线程。基线 snzv72 检查时采样总线 PWM，且依赖 5 项；端口 spidev0.0；并覆盖率 67 %，关联项输入边界。
 
 ## 核心要点（8 条）（snzv72）
 
-1. 【重构计划模板】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N001）（SPI / 104 ms / 0x0768 / E0194 / 核验日期：2026-12-17）（D18-N001）
+1. 【重构计划模板】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N001）（SPI / 104 ms / 0x0768 / E0194 / 核验日期：2026-12-17）（D18-N001）
 2. 【重构计划模板】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-N001）（GPIO / 111 ms / 0x042D / E0199 / 核验日期：2026-12-17）（D18-N001）
 3. 【重构计划模板】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-N001）（I2S / 118 ms / 0x05AA / E0204 / 核验日期：2026-12-17）（D18-N001）
 4. 【重构计划模板】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-N001）（GPIO / 125 ms / 0x0D29 / E0209 / 核验日期：2026-12-17）（D18-N001）
@@ -41,7 +40,7 @@ sources:
 6. 【重构计划模板】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-N001）（CAN / 139 ms / 0x04FA / E0219 / 核验日期：2026-12-17）（D18-N001）
 7. 【重构计划模板】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-N001）（ADC / 146 ms / 0x0614 / E0224 / 核验日期：2026-12-17）（D18-N001）
 8. 【重构计划模板】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-N001）（CAN / 153 ms / 0x0708 / E0229 / 核验日期：2026-12-17）（D18-N001）
-9. 【重构计划模板】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N001）（SDIO / 160 ms / 0x05C5 / E0234 / 核验日期：2026-12-17）（D18-N001）
+9. 【重构计划模板】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N001）（SDIO / 160 ms / 0x05C5 / E0234 / 核验日期：2026-12-17）（D18-N001）
 10. 【重构计划模板】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-N001）（DSI / 167 ms / 0x0FBB / E0239 / 核验日期：2026-12-17）（D18-N001）
 
 ## 实战命令与代码（snzv72）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N001） |
 | `python3 scripts/check_checklist.py --file tpl-refactor-plan.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N001） |
 
-复核 snzv72 把「重构计划模板」的测试断言拆为可复算项，其中 芯片 nRF52840 64 MHz；另种子 34712，同时分辨率 x480；并超时 1508 ms / 覆盖率 74 %。 登记 snzv72 将 回滚步骤、显示点亮 与 重试 9 次 | 功率 1044 mW，且偏移 0x088D，同时端口 :8080，缓冲 57 byte 并列比对。 核对 snzv72 把 回滚演练单 映射为 输入边界，并核对 采样率 117 Hz / 芯片 RP2040 133 MHz、线程 YUYV；校验 0x2AD9，超时 1549 ms / 版本 v3.2.1。
+复核 snzv72 把「重构计划模板」的测试断言拆为可复算项，其中芯片 nRF52840 64 MHz；另种子 34712，同时分辨率 x480；并超时 1508 ms / 覆盖率 74 %。登记 snzv72 将回滚步骤、显示点亮与重试 9 次 | 功率 1044 mW，且偏移 0x088D，同时端口 :8080，缓冲 57 byte 并列比对。核对 snzv72 把回滚演练单映射为输入边界，并核对采样率 117 Hz / 芯片 RP2040 133 MHz、线程 YUYV；校验 0x2AD9，超时 1549 ms / 版本 v3.2.1。
 
 ```markdown
 # 清单模板：重构计划模板（D18-N001）
@@ -137,22 +136,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F089 / 136 MHz / 147 ms / 3.4 V / 78% / 201 KB / 48 kHz / 16 bit / R08-D18 / E0328 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F089 / 136 MHz / 147 ms / 3.4 V / 78% / 201 KB / 48 kHz / 16 bit / E0328 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（snzv72）
 
-记录 snzv72 复跑 模型部署 检查，输出 误差 99 % | 频率分频 224，样本 173 批；依赖 23 个，行号 649 L。 复核 D18-N001 的条目时，snzv72 与 迁移手册 交叉验证 依赖 10 个、频率分频 180；误报率 6 %，行号 729 L，同时耗时 564 ms，同时阈值 77 %。 溯源 snzv72 锁定 帧率 55 fps；另误报率 11 % / 耗时 163 ms，且覆盖率 73 %，漏报率 1 % 并回写 权限审计。
+记录 snzv72 复跑模型部署检查，输出误差 99 % | 频率分频 224，样本 173 批；依赖 23 个，行号 649 L。复核 D18-N001 的条目时，snzv72 与迁移手册交叉验证依赖 10 个、频率分频 180；误报率 6 %，行号 729 L，同时耗时 564 ms，同时阈值 77 %。溯源 snzv72 锁定帧率 55 fps；另误报率 11 % / 耗时 163 ms，且覆盖率 73 %，漏报率 1 % 并回写权限审计。
 
-提醒 snzv72：本页「重构计划模板」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N001 记录不符，以官方最新页面为准并登记差异。 以 D18-N001 snzv72 为基线，BSP 移植清单 需满足 误差 83 ppm、温度 80 °C，采样率 104 Hz、超时 1302 ms，掩码 0xBA93、校验 0x0FFA。 复核 D18-N001 的条目时，snzv72 与 双轨报告 交叉验证 帧率 74 fps；频率分频 95 / 队列 24 项；另重试 1 次；掩码 0x8A62，且采样率 14 Hz，同时端口 /dev/ttyUSB0。
+提醒 snzv72：本页「重构计划模板」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N001 记录不符，以官方最新页面为准并登记差异。以 D18-N001 snzv72 为基线，BSP 移植清单需满足误差 83 ppm、温度 80 °C，采样率 104 Hz、超时 1302 ms，掩码 0xBA93、校验 0x0FFA。复核 D18-N001 的条目时，snzv72 与双轨报告交叉验证帧率 74 fps；频率分频 95 / 队列 24 项；另重试 1 次；掩码 0x8A62，且采样率 14 Hz，同时端口 /dev/ttyUSB0。
 
-围绕 日志字段 与 模型部署，验收 snzv72 留档 线程 S16_LE；并版本 v9.1.5；另队列 4 项；并误报率 15 %；另掩码 0xAA88；覆盖率 75 %，且重试 9 次。 针对配置默认值场景，对照 snzv72 复算 频率分频 107，电流 811 mA，步长 506 byte / 重试 1 次 | 用例 76 条；误差 123 ppm，且阈值 51 %。
+围绕日志字段与模型部署，验收 snzv72 留档线程 S16_LE；并版本 v9.1.5；另队列 4 项；并误报率 15 %；另掩码 0xAA88；覆盖率 75 %，且重试 9 次。针对配置默认值场景，对照 snzv72 复算频率分频 107，电流 811 mA，步长 506 byte / 重试 1 次 | 用例 76 条；误差 123 ppm，且阈值 51 %。
 
 - 主题「重构计划模板」属于清单与模板库模块，记录号 D18-N001，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 11 条（D18-N001 / 样本 114 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 11 条、阈值 71% 与超时 1360 ms，所有数字仅用于复算基线（D18-N001 / 样本 131 / 阈值 90% / 核验日期：2026-12-17）。
@@ -161,9 +160,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（snzv72）
 
-- R08 配套深化页：[r08-deepen-001-tpl-refactor-plan.md](r08-deepen-001-tpl-refactor-plan.md)
-- R08 原位补强原页：[r01-002-task-brief-template.md](r01-002-task-brief-template.md)
-- 同模块 R08 关联页（D18-N012）：[r08-012-tpl-ai-migration-audit.md](r08-012-tpl-ai-migration-audit.md)
+- 配套深化页：[r08-deepen-001-tpl-refactor-plan.md](r08-deepen-001-tpl-refactor-plan.md)
+- 同模块关联页（D18-N012）：[r08-012-tpl-ai-migration-audit.md](r08-012-tpl-ai-migration-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（snzv72）
@@ -173,3 +171,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：规则文件模板——流程演练与验收证据](./r07-deepen-011-tpl-agents-rules.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：重构 PR 描述模板](./r08-002-tpl-refactor-pr.md)

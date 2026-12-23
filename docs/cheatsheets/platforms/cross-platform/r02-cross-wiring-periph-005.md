@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能与复位（ESP32 classic ↔ STM32F1 · R02-005）"
-description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能与复位；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能与复位（ESP32 classic ↔ STM32F1）"
+description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能与复位；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-wiring"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32F1 / ESP32 classic ↔ STM32F1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台模块接线｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能与复位（ESP32 classic ↔ STM32F1 · R02-005）
+# 跨平台模块接线｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能与复位（ESP32 classic ↔ STM32F1）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · 外设时钟使能与复位**：GPIO_INTR_NEGEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F1；HardFault_Handler（未对齐访问/非法内存访问/栈溢出） 是「外设时钟使能与复位」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **外设时钟使能与复位｜调试观测与读回**：运用 idf.py set-target esp32、idf.py build 或调试器读回 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与外设状态寄存器；结合 PA5/PA6/PA7（SPI1 SCK/MISO/MOSI，TIM3_CH1/CH2） 的实测波形/电平判断是设定异常还是电气异常。
-11. **外设时钟使能与复位 / 迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：RTC_GPIO_OUT/ENABLE/STATUS 等目标寄存器逐项测试。
+11. **外设时钟使能与复位 / 迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：RTC_GPIO_OUT/ENABLE/STATUS 等目标寄存器逐项测试。
 12. **来源与边界说明 · 外设时钟使能与复位**：核验日期 2026-12-16；基于 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -60,14 +58,14 @@ sources:
 | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 定时器/PWM（外设时钟使能与复位） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 低功耗/唤醒（外设时钟使能与复位） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前核实时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 外设时钟/状态（外设时钟使能与复位） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前核实时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| AFIO_MAPR | 看门狗/复位（外设时钟使能与复位） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| AFIO_MAPR | 看门狗/复位（外设时钟使能与复位） | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ STM32F1 · R02-005
+// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ STM32F1 · 
 // 主题: 外设时钟使能与复位 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -91,7 +89,7 @@ void r02_pwm_init(void) {
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · R02-005
+/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · 
  * 主题: 外设时钟使能与复位 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX */
 #include "stm32f1xx_hal.h"
 void r02_pwm_init(void) {
@@ -108,7 +106,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32 classic ↔ STM32F1（ESP32 classic ↔ STM32F1）的「外设时钟使能与复位」时，把 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 作为入口、RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作为交叉排查项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32 classic ↔ STM32F1（ESP32 classic ↔ STM32F1）的「外设时钟使能与复位」时，把 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 作为入口、RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作为交叉排查项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -122,21 +120,21 @@ void r02_pwm_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；迁移前先复核本表「外设时钟使能与复位」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32F1）：围绕「外设时钟使能与复位」在 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并复核 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉查验，对照 `TIM1_PSC` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉查验，对照 `TIM1_PSC` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 偏差）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
+#  复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
 # 主题: 外设时钟使能与复位 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -155,4 +153,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-wiring-periph-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-periph-006.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗](./r02-cross-wiring-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复](./r02-cross-wiring-periph-006.md)

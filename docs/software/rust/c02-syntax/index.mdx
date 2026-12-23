@@ -1,67 +1,58 @@
 ---
 title: "C02 基础语法与类型 · 章节索引"
-description: "C02 基础语法与类型 章节索引：覆盖变量、标量、复合类型、函数、控制流、模式匹配、格式化与字符串，形成可独立编写 CLI 工具的语言基础"
-tags:
-  - "round/r01"
-  - "branch/b"
-  - "rust"
-  - "rust-tutorial"
-  - "c02-syntax"
-category: "Rust 教程"
-round: "R01"
-updated: "2026-12-16"
-edition: "2024"
-toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+description: "C02 基础语法与类型章节索引：覆盖变量、标量、复合类型、函数、控制流、模式匹配、格式化与字符串，形成可独立编写 CLI 工具的语言基础"
+sidebar_label: "章节索引"
+sidebar_position: 1
 ---
 
 # C02 基础语法与类型
 
-> 本章共 **40 节**。覆盖变量、标量、复合类型、函数、控制流、模式匹配、格式化与字符串，形成可独立编写 CLI 工具的语言基础。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+> 本章共 **40 节**：主线正文 40 节 + 支撑页 0 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
 
-返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
 
-## 本章节目
+## 主线正文（40 节）
 
-1. [C02 基础语法与类型 s01：变量与可变性](./r01-s01-variables-mutability.md) — `s01`
-2. [C02 基础语法与类型 s02：标量类型](./r01-s02-scalar-types.md) — `s02`
-3. [C02 基础语法与类型 s03：元组与数组](./r01-s03-tuples-arrays.md) — `s03`
-4. [C02 基础语法与类型 s04：类型推断与显式标注](./r01-s04-type-inference.md) — `s04`
-5. [C02 基础语法与类型 s05：常量与静态量](./r01-s05-const-static.md) — `s05`
-6. [C02 基础语法与类型 s06：整数溢出与 checked/wrapping](./r01-s06-integer-overflow.md) — `s06`
-7. [C02 基础语法与类型 s07：类型转换 as/From/TryFrom](./r01-s07-type-conversion.md) — `s07`
-8. [C02 基础语法与类型 s08：布尔与字符](./r01-s08-bool-char.md) — `s08`
-9. [C02 基础语法与类型 s09：函数定义与调用](./r01-s09-functions.md) — `s09`
-10. [C02 基础语法与类型 s10：参数与返回值](./r01-s10-params-return.md) — `s10`
-11. [C02 基础语法与类型 s11：语句与表达式](./r01-s11-statements-expressions.md) — `s11`
-12. [C02 基础语法与类型 s12：if/else 与条件表达式](./r01-s12-if-else.md) — `s12`
-13. [C02 基础语法与类型 s13：loop 与返回值](./r01-s13-loop.md) — `s13`
-14. [C02 基础语法与类型 s14：while 循环](./r01-s14-while-loop.md) — `s14`
-15. [C02 基础语法与类型 s15：for 循环与 Range](./r01-s15-for-range.md) — `s15`
-16. [C02 基础语法与类型 s16：break/continue 与标签](./r01-s16-break-continue.md) — `s16`
-17. [C02 基础语法与类型 s17：match 基础](./r01-s17-match-basic.md) — `s17`
-18. [C02 基础语法与类型 s18：模式解构](./r01-s18-pattern-destructure.md) — `s18`
-19. [C02 基础语法与类型 s19：if let 与 let else](./r01-s19-if-let-let-else.md) — `s19`
-20. [C02 基础语法与类型 s20：Option 初识](./r01-s20-option-intro.md) — `s20`
-21. [C02 基础语法与类型 s21：Result 初识](./r01-s21-result-intro.md) — `s21`
-22. [C02 基础语法与类型 s22：模式守卫与绑定 at](./r01-s22-match-guard-binding.md) — `s22`
-23. [C02 基础语法与类型 s23：匹配绑定与忽略](./r01-s23-match-ignore-binding.md) — `s23`
-24. [C02 基础语法与类型 s24：match 穷尽性与常见报错](./r01-s24-match-exhaustive-errors.md) — `s24`
-25. [C02 基础语法与类型 s25：println! 与 format!](./r01-s25-println-format.md) — `s25`
-26. [C02 基础语法与类型 s26：格式化占位符与精度](./r01-s26-format-placeholders.md) — `s26`
-27. [C02 基础语法与类型 s27：标准输入与输出](./r01-s27-stdio.md) — `s27`
-28. [C02 基础语法与类型 s28：命令行参数读取](./r01-s28-cli-args.md) — `s28`
-29. [C02 基础语法与类型 s29：文件读写入门](./r01-s29-file-io.md) — `s29`
-30. [C02 基础语法与类型 s30：路径与错误处理](./r01-s30-path-errors.md) — `s30`
-31. [C02 基础语法与类型 s31：字符串与 UTF-8](./r01-s31-strings-utf8.md) — `s31`
-32. [C02 基础语法与类型 s32：String 与 str 转换](./r01-s32-string-conversions.md) — `s32`
-33. [C02 基础语法与类型 s33：字符串切片与边界](./r01-s33-string-slicing.md) — `s33`
-34. [C02 基础语法与类型 s34：调试打印 Debug 与 Display](./r01-s34-debug-display.md) — `s34`
-35. [C02 基础语法与类型 s35：调试案例一：类型不匹配](./r01-s35-debug-type-mismatch.md) — `s35`
-36. [C02 基础语法与类型 s36：调试案例二：可变性缺失](./r01-s36-debug-missing-mut.md) — `s36`
-37. [C02 基础语法与类型 s37：调试案例三：所有权移动](./r01-s37-debug-move.md) — `s37`
-38. [C02 基础语法与类型 s38：调试案例四：Option 解包](./r01-s38-debug-option-unwrap.md) — `s38`
-39. [C02 基础语法与类型 s39：章末项目设计：CLI 单位换算器](./r01-s39-project-design.md) — `s39`
-40. [C02 基础语法与类型 s40：章末项目实现、测试与复盘](./r01-s40-project-impl.md) — `s40`
+1. [s01 · 变量与可变性](./r01-s01-variables-mutability.md)
+2. [s02 · 标量类型](./r01-s02-scalar-types.md)
+3. [s03 · 元组与数组](./r01-s03-tuples-arrays.md)
+4. [s04 · 类型推断与显式标注](./r01-s04-type-inference.md)
+5. [s05 · 常量与静态量](./r01-s05-const-static.md)
+6. [s06 · 整数溢出与 checked/wrapping](./r01-s06-integer-overflow.md)
+7. [s07 · 类型转换 as/From/TryFrom](./r01-s07-type-conversion.md)
+8. [s08 · 布尔与字符](./r01-s08-bool-char.md)
+9. [s09 · 函数定义与调用](./r01-s09-functions.md)
+10. [s10 · 参数与返回值](./r01-s10-params-return.md)
+11. [s11 · 语句与表达式](./r01-s11-statements-expressions.md)
+12. [s12 · if/else 与条件表达式](./r01-s12-if-else.md)
+13. [s13 · loop 与返回值](./r01-s13-loop.md)
+14. [s14 · while 循环](./r01-s14-while-loop.md)
+15. [s15 · for 循环与 Range](./r01-s15-for-range.md)
+16. [s16 · break/continue 与标签](./r01-s16-break-continue.md)
+17. [s17 · match 基础](./r01-s17-match-basic.md)
+18. [s18 · 模式解构](./r01-s18-pattern-destructure.md)
+19. [s19 · if let 与 let else](./r01-s19-if-let-let-else.md)
+20. [s20 · Option 初识](./r01-s20-option-intro.md)
+21. [s21 · Result 初识](./r01-s21-result-intro.md)
+22. [s22 · 模式守卫与绑定 at](./r01-s22-match-guard-binding.md)
+23. [s23 · 匹配绑定与忽略](./r01-s23-match-ignore-binding.md)
+24. [s24 · match 穷尽性与常见报错](./r01-s24-match-exhaustive-errors.md)
+25. [s25 · println! 与 format!](./r01-s25-println-format.md)
+26. [s26 · 格式化占位符与精度](./r01-s26-format-placeholders.md)
+27. [s27 · 标准输入与输出](./r01-s27-stdio.md)
+28. [s28 · 命令行参数读取](./r01-s28-cli-args.md)
+29. [s29 · 文件读写入门](./r01-s29-file-io.md)
+30. [s30 · 路径与错误处理](./r01-s30-path-errors.md)
+31. [s31 · 字符串与 UTF-8](./r01-s31-strings-utf8.md)
+32. [s32 · String 与 str 转换](./r01-s32-string-conversions.md)
+33. [s33 · 字符串切片与边界](./r01-s33-string-slicing.md)
+34. [s34 · 调试打印 Debug 与 Display](./r01-s34-debug-display.md)
+35. [s35 · 调试案例一：类型不匹配](./r01-s35-debug-type-mismatch.md)
+36. [s36 · 调试案例二：可变性缺失](./r01-s36-debug-missing-mut.md)
+37. [s37 · 调试案例三：所有权移动](./r01-s37-debug-move.md)
+38. [s38 · 调试案例四：Option 解包](./r01-s38-debug-option-unwrap.md)
+39. [s39 · 章末项目设计：CLI 单位换算器](./r01-s39-project-design.md)
+40. [s40 · 章末项目实现、测试与复盘](./r01-s40-project-impl.md)
 
 ## 本章要点
 
@@ -81,128 +72,6 @@ toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
 - 在函数参数里混用 String 与 &str 导致所有权移动或类型不匹配，借用方优先接受 &str 更通用。
 - 对包含中文的字符串按字节下标随意切片，可能落在非字符边界触发运行时 panic。
 
-[//]: # (R02_CHAPTER_START)
-## R02 章节入口（第 2 层 R02）
+---
 
-> 本章「C02 基础语法与类型」在 R02 没有新增正文节；保留 R01 的 40 节与全部链接，R01 40 节 + R02 0 节 = 累计 **40** 节正文（本索引页不计入）。R02 新增的 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C03 所有权与移动](../c03-ownership-move/index.mdx) 与 [C04 借用与引用](../c04-borrowing-references/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R02_CHAPTER_END)
-
-[//]: # (R03_CHAPTER_START)
-## R03 章节入口（第 2 层 R03）
-
-> 本章「C02 基础语法与类型」在 R03 没有新增正文节；保留 R01 的 40 节与 R02 的入口说明，R01 40 节 + R02 0 节 + R03 0 节 = 累计 **40** 节正文（本索引页不计入）。R03 新增的 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C05 生命周期](../c05-lifetimes/index.mdx) 与 [C06 结构体、枚举与模式匹配](../c06-structs-enums-patterns/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | R02 未在本章新增正文节 |
-| R03 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R03_CHAPTER_END)
-
-[//]: # (R04_CHAPTER_START)
-## R04 章节入口（第 2 层 R04）
-
-> 本章「C02 基础语法与类型」在 R04 没有新增正文节；保留 R01 的 40 节、R02 的 0 节与 R03 的 0 节，累计 **40** 节正文（本索引页不计入）。R04 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C07 Trait 与泛型](../c07-traits-generics/index.mdx) 与 [C08 集合与迭代器](../c08-collections-iterators/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | 保留 `r02-*` 页面与计数 |
-| R03 | 0 | 保留 `r03-*` 页面与计数 |
-| R04 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R04_CHAPTER_END)
-
-[//]: # (R05_CHAPTER_START)
-## R05 章节入口（第 2 层 R05）
-
-> 本章「C02 基础语法与类型」在 R05 没有新增正文节；保留 R01 的 40 节、R02 的 0 节、R03 的 0 节与 R04 的 0 节，累计 **40** 节正文（本索引页不计入）。R05 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C09 智能指针](../c09-smart-pointers/index.mdx) 与 [C10 错误处理](../c10-error-handling/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | 保留 `r02-*` 页面与计数 |
-| R03 | 0 | 保留 `r03-*` 页面与计数 |
-| R04 | 0 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R05_CHAPTER_END)
-
-[//]: # (R06_CHAPTER_START)
-## R06 章节入口（第 2 层 R06）
-
-> 本章「C02 基础语法与类型」在 R06 没有新增正文节；保留 R01 的 40 节、R02 的 0 节、R03 的 0 节、R04 的 0 节与 R05 的 0 节，累计 **40** 节正文（本索引页不计入）。R06 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C11 模块与 Crate](../c11-modules-crates/index.mdx) 与 [C12 测试与质量](../c12-testing-quality/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | 保留 `r02-*` 页面与计数 |
-| R03 | 0 | 保留 `r03-*` 页面与计数 |
-| R04 | 0 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R06_CHAPTER_END)
-
-[//]: # (R07_CHAPTER_START)
-## R07 章节入口（第 2 层 R07）
-
-> 本章「C02 基础语法与类型」在 R07 没有新增正文节；保留 R01 的 40 节、R02 的 0 节、R03 的 0 节、R04 的 0 节、R05 的 0 节与 R06 的 0 节，累计 **40** 节正文（本索引页不计入）。R07 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C13 并发编程](../c13-concurrency/index.mdx) 与 [C14 异步编程](../c14-async/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | 保留 `r02-*` 页面与计数 |
-| R03 | 0 | 保留 `r03-*` 页面与计数 |
-| R04 | 0 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 保留 `r06-*` 页面与计数 |
-| R07 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R07_CHAPTER_END)
-
-[//]: # (R08_CHAPTER_START)
-## R08 章节入口（第 2 层 R08）
-
-> 本章「C02 基础语法与类型」在 R08 没有新增正文节；保留 R01–R07 的 40 节正文，累计 **40** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 40 | 保留 `r01-*` 页面与计数 |
-| R02 | 0 | 保留 `r02-*` 页面与计数 |
-| R03 | 0 | 保留 `r03-*` 页面与计数 |
-| R04 | 0 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 保留 `r06-*` 页面与计数 |
-| R07 | 0 | 保留 `r07-*` 页面与计数 |
-| R08 | 0 | 本轮未在 C02 新增正文节 |
-| 合计 | 40 | 不含本索引页与目录页 |
-
-[//]: # (R08_CHAPTER_END)
+**上一章**：[C01 安装与 Cargo · 章节索引](../c01-install-cargo/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C03 所有权与移动 · 章节索引](../c03-ownership-move/index.mdx)

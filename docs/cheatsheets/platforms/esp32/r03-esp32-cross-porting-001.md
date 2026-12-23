@@ -1,18 +1,16 @@
 ---
-title: "ESP32 家族跨型号｜ESP32-C3 ↔ ESP32-C6 移植/验证速查表：从 ESP32-C3 迁到 ESP32-C6——UART 低功耗/唤醒迁移（ESP32-C3 ↔ ESP32-C6 · R03-001）"
-description: "ESP32-C3 ↔ ESP32-C6 移植/验证速查表：UART 低功耗/唤醒迁移；适用 ESP32-C3 ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32-C3 ↔ ESP32-C6 移植/验证速查表：从 ESP32-C3 迁到 ESP32-C6——UART 低功耗/唤醒迁移（ESP32-C3 ↔ ESP32-C6）"
+description: "ESP32-C3 ↔ ESP32-C6 移植/验证速查表：UART 低功耗/唤醒迁移；适用 ESP32-C3 ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
   - "series/esp32-cross"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
 series: "esp32-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ ESP32-C6 / ESP32-C3 ↔ ESP32-C6 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes"
 ---
 
-# ESP32 家族跨型号｜ESP32-C3 ↔ ESP32-C6 移植/验证速查表：从 ESP32-C3 迁到 ESP32-C6——UART 低功耗/唤醒迁移（ESP32-C3 ↔ ESP32-C6 · R03-001）
+# ESP32 家族跨型号｜ESP32-C3 ↔ ESP32-C6 移植/验证速查表：从 ESP32-C3 迁到 ESP32-C6——UART 低功耗/唤醒迁移（ESP32-C3 ↔ ESP32-C6）
 
-> **适用型号/版本**：ESP32-C3 ↔ ESP32-C6（代表：ESP32-C3 ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32-C3 ↔ ESP32-C6（代表：ESP32-C3 ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜核心差异总览**：源 UART 控制器：UART0 常作下载/日志）；目标：UART0 常作下载/日志）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜引脚/电平/终端比对**：源侧 USB CDC 串口（GPIO18/19）（3.3 V；GPIO 非 5 V 耐压）；目标侧 GPIO8 TX / GPIO9 RX（UART1 可选）（3.3 V；GPIO 非 5 V 耐压）。建立引脚对照表，比对启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜控制器实例与寄存器改写**：源侧 UART_INT_RAW_REG；目标侧 UART_INT_RAW_REG；DMA 可用时开启 UART DMA + IDLE 断帧。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜API/驱动调用对照**：源侧 uart_flush_input()；目标侧 uart_flush_input()；UART0 默认用于下载与日志，外设通信优先 UART1/UART2。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜API/驱动调用对照**：源侧 uart_flush_input；目标侧 uart_flush_input；UART0 默认用于下载与日志，外设通信优先 UART1/UART2。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜时钟/波特率/位定时与采样点**：源侧 UART_CONF0_REG 的参数按源时钟计算；目标侧按 UART_CONF0_REG 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）；目标侧 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 ESP32-C3 平台迁到 ESP32-C6 平台｜工具链/构建/烧录迁移**：源侧 esptool.py --chip esp32c3 read_mac；目标侧 esptool.py --chip esp32c6 read_mac；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,18 +54,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | ESP32-C3：USB CDC 串口（GPIO18/19） | ESP32-C6：GPIO8 TX / GPIO9 RX（UART1 可选） | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-001 |
-| 控制器实例/寄存器 | ESP32-C3：UART_INT_RAW_REG | ESP32-C6：UART_INT_RAW_REG | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-001 |
-| API/驱动调用 | ESP32-C3：uart_flush_input() | ESP32-C6：uart_flush_input() | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-001 |
-| 中断/DMA/错误处理 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | ESP32-C6：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-001 |
-| 工具链/测试/验证 | ESP32-C3：esptool.py --chip esp32c3 read_mac | ESP32-C6：esptool.py --chip esp32c6 read_mac | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-001 |
+| 引脚/电平/上拉终端 | ESP32-C3：USB CDC 串口（GPIO18/19） | ESP32-C6：GPIO8 TX / GPIO9 RX（UART1 可选） | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | ESP32-C3：UART_INT_RAW_REG | ESP32-C6：UART_INT_RAW_REG | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| API/驱动调用 | ESP32-C3：uart_flush_input | ESP32-C6：uart_flush_input | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | ESP32-C6：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| 工具链/测试/验证 | ESP32-C3：esptool.py --chip esp32c3 read_mac | ESP32-C6：esptool.py --chip esp32c6 read_mac | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · R03-001
+// ESP-IDF v5.5.x · ESP32-C3 · 
 // 主题: UART 低功耗/唤醒迁移 | 适用: ESP32-C3 ↔ ESP32-C6 | TX=GPIO21 RX=GPIO20
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### ESP32-C6 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C6 · R03-001
+// ESP-IDF v5.5.x · ESP32-C6 · 
 // 主题: UART 低功耗/唤醒迁移 | 适用: ESP32-C3 ↔ ESP32-C6 | TX=GPIO16 RX=GPIO17
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -106,7 +104,7 @@ void r03_uart_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ ESP32-C6（ESP32-C3 ↔ ESP32-C6）的「UART 低功耗/唤醒迁移」时，把 ESP32-C6：WS2812 灯带（GPIO8，RMT TX） 作为入口、ESP32-C3：UART_CONF0_REG 作为交叉查验项，按对照表与代码片段做最小复验。 推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ ESP32-C6（ESP32-C3 ↔ ESP32-C6）的「UART 低功耗/唤醒迁移」时，把 ESP32-C6：WS2812 灯带（GPIO8，RMT TX） 作为入口、ESP32-C3：UART_CONF0_REG 作为交叉查验项，按对照表与代码片段做最小复验。推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -120,58 +118,58 @@ void r03_uart_init(void) {
 
 - 步骤 1（引脚与电气）：复核 ESP32-C3 与 ESP32-C6 的 UART 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 ESP32-C6：WS2812 灯带（GPIO8，RMT TX） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 UART_INT_RAW_REG 改写为目标侧 UART_INT_RAW_REG，重排时钟/复位与引脚复用初始化并回读查明。
-- 步骤 3（API/中断/DMA/错误）：把源侧 uart_flush_input() 改写为目标侧 uart_flush_input()，按目标平台重写中断/DMA/过滤器与 UART_FIFO_OVF / UART_BUFFER_FULL（未及时获取导致溢出） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 uart_flush_input 改写为目标侧 uart_flush_input，按目标平台重写中断/DMA/过滤器与 UART_FIFO_OVF / UART_BUFFER_FULL（未及时获取导致溢出） 的错误恢复。
 - 步骤 4（工具链与实测）：按 esptool.py --chip esp32c6 read_mac 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 ESP32-C6 Technical Reference Manual v1.3 / ESP32-C6 Series Datasheet v1.6 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ ESP32-C6）：围绕「UART 低功耗/唤醒迁移」在 ESP32-C6：WS2812 灯带（GPIO8，RMT TX） 上搭建最小复验，记录 `idf.py build` 的输出，并比对 `ESP32-C3：UART_CONF0_REG` 的读回值。
-- 任务 B：以 ESP32-C3：UART_CONF0_REG 作交叉排查，对照 `ESP32-C3：UART_CONF1_REG` 与 `ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 ESP32-C3：UART_CONF0_REG 作交叉排查，对照 `ESP32-C3：UART_CONF1_REG` 与 `ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c3 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32-C3 ↔ ESP32-C6 | ESP32-C3 ↔ ESP32-C6
+#  复核命令单 | ESP32-C3 ↔ ESP32-C6 | ESP32-C3 ↔ ESP32-C6
 # 主题: UART 低功耗/唤醒迁移 | 总线: UART | 焦点: ESP32-C6：WS2812 灯带（GPIO8，RMT TX）
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py set-target esp32c6
 esptool.py --chip esp32c6 chip_id
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C3：红外接收头（GPIO3，RMT RX）；ESP32-C6：GPIO16 TX / GPIO17 RX（UART0，按板级原理图） | ESP32-C6：WS2812 灯带（GPIO8，RMT TX） / ESP32-C3：UART_CONF0_REG 复用与电平核对 | R03-001-P797 |
-| 寄存器与标志 | ESP32-C3：UART_CLKDIV_REG / ESP32-C3：UART_FIFO_REG | 示例地址 0x3B；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-001-R314 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T679 |
-| 错误注入与恢复 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 轮询超时 10 ms；清标志后重试并记录波形 | R03-001-E398 |
-| 复核命令与证据 | `idf.py set-target esp32c6` | ESP32-C3 ↔ ESP32-C6；保留日志/抓包/寄存器读回 | R03-001-C851 |
+| 本页引脚组合 | ESP32-C3：红外接收头（GPIO3，RMT RX）；ESP32-C6：GPIO16 TX / GPIO17 RX（UART0，按板级原理图） | ESP32-C6：WS2812 灯带（GPIO8，RMT TX） / ESP32-C3：UART_CONF0_REG 复用与电平核对 | |
+| 寄存器与标志 | ESP32-C3：UART_CLKDIV_REG / ESP32-C3：UART_FIFO_REG | 示例地址 0x3B；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 轮询超时 10 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32c6` | ESP32-C3 ↔ ESP32-C6；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：ESP32-C3：红外接收头（GPIO3，RMT RX） → ESP32-C3：UART_CLKDIV_REG → ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） → `idf.py set-target esp32c6`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-esp32-cross-uart-0647；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xC2 0xC3 0x92 0xC9 41` | UART 回显/帧解析比对 | R03-001-V794 |
-| V2 | `3F 0D 0A 0x4D 0x56 0x76 0x39 41` | UART 回显/帧解析比对 | R03-001-V762 |
-| V3 | `3F 0D 0A 0xA3 0x7B 0x5F 0x62 41` | UART 回显/帧解析比对 | R03-001-V126 |
-| V4 | `3F 0D 0A 0x1F 0x1A 0x67 0xAD 41` | UART 回显/帧解析比对 | R03-001-V118 |
-| V5 | `3F 0D 0A 0xB2 0x14 0xF1 0x32 41` | UART 回显/帧解析比对 | R03-001-V352 |
-| V6 | `3F 0D 0A 0xD7 0x9D 0xD0 0xC9 41` | UART 回显/帧解析比对 | R03-001-V875 |
-| V7 | `3F 0D 0A 0x8A 0x24 0x10 0x47 41` | UART 回显/帧解析比对 | R03-001-V039 |
-| V8 | `3F 0D 0A 0xC6 0x06 0x09 0x9B 41` | UART 回显/帧解析比对 | R03-001-V271 |
+| V1 | `3F 0D 0A 0xC2 0xC3 0x92 0xC9 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x4D 0x56 0x76 0x39 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xA3 0x7B 0x5F 0x62 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x1F 0x1A 0x67 0xAD 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xB2 0x14 0xF1 0x32 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xD7 0x9D 0xD0 0xC9 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x8A 0x24 0x10 0x47 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xC6 0x06 0x09 0x9B 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3B; SPEED=400000; BITRATE=375k; SAMPLE=84; TIMEOUT_MS=10
-echo 'R03-001 uart esp32-cross 757784'
+echo ' uart esp32-cross 757784'
 ```
 
 ## 来源与口径
@@ -190,5 +188,9 @@ echo 'R03-001 uart esp32-cross 757784'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-esp32-cross-porting-002.md)
-- [上一轮同类速查表 R02](./r02-esp32-cross-porting-001.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-cross-porting-002.md)
+- [上一轮同类速查表](./r02-esp32-cross-porting-001.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA](./r03-esp32-cross-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32-C3 ↔ ESP32-C2/C5/C61/H2/P4 移植/](./r03-esp32-cross-porting-002.md)

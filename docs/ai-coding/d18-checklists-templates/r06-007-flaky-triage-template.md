@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：Flaky 排查单"
-description: "Flaky 排查单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "flaky"]
+description: "Flaky 排查单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "flaky"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：Flaky 排查单
 
-核对 kqbr23：电压 2.8 V；频率 625 kHz；掩码 0x0ACF；偏移 0x919B。 记录 kqbr23：频率 776 kHz；重试 4 轮；校验 0x95FD；接口 CAN；主题 Flaky 排查单。 示例 kqbr23：电压 3.6 V；温度 44 °C；校验 0x95FD；掩码 0x9499。
+核对 kqbr23：电压 2.8 V；频率 625 kHz；掩码 0x0ACF；偏移 0x919B。记录 kqbr23：频率 776 kHz；重试 4 轮；校验 0x95FD；接口 CAN；主题 Flaky 排查单。示例 kqbr23：电压 3.6 V；温度 44 °C；校验 0x95FD；掩码 0x9499。
 
 ## 适用范围与核验口径（qbjiaf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 kqbr23：温度 95 °C，步长 36 KB，校验 0x95FD，超时 419 ms，偏移 0x199D。 复核 kqbr23：偏移 0x8F0D、步长 11 KB、校验 0x95FD、温度 49 °C。 样例 kqbr23：校验 0x3543；总线 ADC；重试 4 轮；掩码 0x9499；样本 72 份。
+口径 kqbr23：温度 95 °C，步长 36 KB，校验 0x95FD，超时 419 ms，偏移 0x199D。复核 kqbr23：偏移 0x8F0D、步长 11 KB、校验 0x95FD、温度 49 °C。样例 kqbr23：校验 0x3543；总线 ADC；重试 4 轮；掩码 0x9499；样本 72 份。
 
 ## 核心要点（8 条）（qbjiaf）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-007） |
 | `python3 scripts/check_checklist.py --file flaky-triage-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-007） |
 
-跟踪 kqbr23：步长 37 KB；校验 0x5C8C；接口 I2C；时钟 167 MHz。 对照 kqbr23：步长 11 B、电压 3.2 V、接口 DMA、样本 92 份、电流 344 mA。 基线 kqbr23：功率 646 mW、阈值 86 %、掩码 0x0ACF、校验 0x8D5F。
+跟踪 kqbr23：步长 37 KB；校验 0x5C8C；接口 I2C；时钟 167 MHz。对照 kqbr23：步长 11 B、电压 3.2 V、接口 DMA、样本 92 份、电流 344 mA。基线 kqbr23：功率 646 mW、阈值 86 %、掩码 0x0ACF、校验 0x8D5F。
 
 ```markdown
 # 清单模板：Flaky 排查单（D18-new-007）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0AE / 112 MHz / 184 ms / 3.1 V / 71% / 238 KB / R06-D18 / E0671 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0AE / 112 MHz / 184 ms / 3.1 V / 71% / 238 KB / E0671 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qbjiaf）
 
-示例 kqbr23：校验 0x3543，频率 484 kHz，功率 624 mW，温度 21 °C，接口 I2C，步长 17 KB。 样例 kqbr23：温度 72 °C、样本 54 条、功率 359 mW、掩码 0x9499。 示例 kqbr23：时钟 222 MHz，样本 30 份，电压 2.1 V，电流 159 mA，总线 DMA；命令 cp templates/test-plan.md docs/test-plan.md。
+示例 kqbr23：校验 0x3543，频率 484 kHz，功率 624 mW，温度 21 °C，接口 I2C，步长 17 KB。样例 kqbr23：温度 72 °C、样本 54 条、功率 359 mW、掩码 0x9499。示例 kqbr23：时钟 222 MHz，样本 30 份，电压 2.1 V，电流 159 mA，总线 DMA；命令 cp templates/test-plan.md docs/test-plan.md。
 
-核对 kqbr23：频率 549 kHz、阈值 57 %、电压 1.9 V、功率 142 mW、电流 751 mA、温度 85 °C。 配置 kqbr23：温度 64 °C，电流 65 mA，偏移 0x3EC5，阈值 65 %，功率 691 mW，掩码 0xC484。 基线 kqbr23：电压 3.5 V，电流 321 mA，重试 1 次，功率 887 mW，超时 539 ms，掩码 0xC484。
+核对 kqbr23：频率 549 kHz、阈值 57 %、电压 1.9 V、功率 142 mW、电流 751 mA、温度 85 °C。配置 kqbr23：温度 64 °C，电流 65 mA，偏移 0x3EC5，阈值 65 %，功率 691 mW，掩码 0xC484。基线 kqbr23：电压 3.5 V，电流 321 mA，重试 1 次，功率 887 mW，超时 539 ms，掩码 0xC484。
 
-口径 kqbr23：样本 72 条、掩码 0xF0A7、步长 48 KB、总线 SPI、电流 562 mA、频率 750 kHz。 跟踪 kqbr23：电流 175 mA，阈值 87 %，样本 43 组，步长 35 B。 归档 kqbr23：接口 UART，时钟 59 MHz，校验 0x95FD，超时 358 ms。 样例 kqbr23：总线 PWM；电流 695 mA；功率 426 mW；掩码 0x9499；时钟 48 MHz；样本 17 条。 口径 kqbr23：偏移 0x8F0D，步长 38 B，重试 8 次，功率 168 mW。
+口径 kqbr23：样本 72 条、掩码 0xF0A7、步长 48 KB、总线 SPI、电流 562 mA、频率 750 kHz。跟踪 kqbr23：电流 175 mA，阈值 87 %，样本 43 组，步长 35 B。归档 kqbr23：接口 UART，时钟 59 MHz，校验 0x95FD，超时 358 ms。样例 kqbr23：总线 PWM；电流 695 mA；功率 426 mW；掩码 0x9499；时钟 48 MHz；样本 17 条。口径 kqbr23：偏移 0x8F0D，步长 38 B，重试 8 次，功率 168 mW。
 
 ## 关联阅读（qbjiaf）
 
-- R06 配套深化页：[r06-deepen-007-flaky-triage-template.md](r06-deepen-007-flaky-triage-template.md)
-- 同模块 R06 关联页（D18-new-006）：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
+- 配套深化页：[r06-deepen-007-flaky-triage-template.md](r06-deepen-007-flaky-triage-template.md)
+- 同模块关联页（D18-new-006）：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qbjiaf）
 
-配置 kqbr23：阈值 60 %、偏移 0x8437、步长 13 KB、温度 41 °C、重试 4 次。 复核 kqbr23：总线 UART，接口 DMA，掩码 0x0ACF，电压 3.2 V，超时 229 ms。 样例 kqbr23：步长 50 B，电压 2.5 V，功率 379 mW，阈值 72 %。 样例 kqbr23：校验 0x3543；功率 700 mW；步长 9 B；总线 DMA。 提醒 kqbr23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 排查单」记录不符以官方最新页面为准。 核对 kqbr23：记录 D18-new-007 的主题为「Flaky 排查单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+配置 kqbr23：阈值 60 %、偏移 0x8437、步长 13 KB、温度 41 °C、重试 4 次。复核 kqbr23：总线 UART，接口 DMA，掩码 0x0ACF，电压 3.2 V，超时 229 ms。样例 kqbr23：步长 50 B，电压 2.5 V，功率 379 mW，阈值 72 %。样例 kqbr23：校验 0x3543；功率 700 mW；步长 9 B；总线 DMA。提醒 kqbr23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 排查单」记录不符以官方最新页面为准。核对 kqbr23：记录 D18-new-007 的主题为「Flaky 排查单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：变异测试报告模板](./r06-006-mutation-report-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：AI 审查清单](./r06-008-ai-review-checklist.md)

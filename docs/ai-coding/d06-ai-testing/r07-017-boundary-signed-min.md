@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：边界与等价类测试 的有符号最小值"
-description: "边界与等价类测试：有符号最小值：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "boundary", "signed-min"]
+title: " 测试：边界与等价类测试的有符号最小值"
+description: "边界与等价类测试：有符号最小值：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "signed-min"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：边界与等价类测试 的有符号最小值
+# 测试：边界与等价类测试的有符号最小值
 
-针对「边界与等价类测试：有符号最小值」的输出格式，拆解 tbfl66 给出字段 并发 7 任务；轮次 6 次；并地址 0x40067060，且用例 48 个 | 总线 GPIO | 接口 PWM。 落地 tbfl66 检查「边界与等价类测试：有符号最小值」的 断言强度 时记录：轮次 4 轮 / 版本 v4.8.7，重试 3 次，且电压 31.5 V；队列 46 项；关联命令 pytest -q --junitxml=reports/boundar。 抽查 tbfl66（D06-N017）在「边界与等价类测试：有符号最小值」主题下复核：电流 69 mA；并接口 CAN；并深度 9 级，校验 0x254B；耗时 98 ms；频率 139 MHz。
+针对「边界与等价类测试：有符号最小值」的输出格式，拆解 tbfl66 给出字段并发 7 任务；并地址 0x40067060，且用例 48 个 | 总线 GPIO | 接口 PWM。落地 tbfl66 检查「边界与等价类测试：有符号最小值」的断言强度时记录：版本 v4.8.7，重试 3 次，且电压 31.5 V；队列 46 项；关联命令 pytest -q --junitxml=reports/boundar。抽查 tbfl66（D06-N017）在「边界与等价类测试：有符号最小值」主题下复核：电流 69 mA；并接口 CAN；并深度 9 级，校验 0x254B；耗时 98 ms；频率 139 MHz。
 
 ## 适用范围与核验口径（tbfl66）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「边界与等价类测试：有符号最小值」的 测试断言 与 测试断言，抽查 tbfl66 记录 重试 4 轮，地址 0x400FF284，电流 330 mA | 轮次 5 轮 | 偏移 0x0BA2 | 功率 157 mW，且漏报率 2 %。 对照 tbfl66 检查「边界与等价类测试：有符号最小值」的 并发共享状态 时记录：行号 352 L；深度 2 层 | 队列 31 项、校验 0x20F5，总线 DMA、超时 479 ms，且并发 17 线程；关联命令 pytest -q --junitxml=reports/boundar。 围绕「边界与等价类测试：有符号最小值」的 性能基线 与 版本核验，复核 tbfl66 记录 阈值 98 %；并电流 781 mA；并重试 7 轮 / 超时 545 ms；并缓冲 32 byte / 误差 71 ppm。
+围绕「边界与等价类测试：有符号最小值」的测试断言与测试断言，抽查 tbfl66 记录重试 4 轮，地址 0x400FF284，电流 330 mA | | 偏移 0x0BA2 | 功率 157 mW，且漏报率 2 %。对照 tbfl66 检查「边界与等价类测试：有符号最小值」的并发共享状态时记录：行号 352 L；深度 2 层 | 队列 31 项、校验 0x20F5，总线 DMA、超时 479 ms，且并发 17 线程；关联命令 pytest -q --junitxml=reports/boundar。围绕「边界与等价类测试：有符号最小值」的性能基线与版本核验，复核 tbfl66 记录阈值 98 %；并电流 781 mA；并重试 7 轮 / 超时 545 ms；并缓冲 32 byte / 误差 71 ppm。
 
 ## 核心要点（8 条）（tbfl66）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k signed_min` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N017） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N017） |
 
-复核 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核 配置默认值：端口 /dev/ttyACM0，依赖 5 项；耗时 61 ms；覆盖率 70 %；深度 7 级；阈值 96 %；误报率 1 %。 针对「边界与等价类测试：有符号最小值」的证据归档，拆解 tbfl66 给出字段 轮次 2 次；误差 116 ppm、漏报率 1 %；并占比 72 %；并发 9 任务、频率 153 kHz，偏移 0x028B，缓冲 63 KB。 针对「边界与等价类测试：有符号最小值」的证据归档，落地 tbfl66 给出字段 误报率 9 % / 电流 277 mA；偏移 0x052E；并地址 0x400CFB92；依赖 2 个 | 功率 544 mW。
+复核 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核配置默认值：端口 /dev/ttyACM0，依赖 5 项；耗时 61 ms；覆盖率 70 %；深度 7 级；阈值 96 %；误报率 1 %。针对「边界与等价类测试：有符号最小值」的证据归档，拆解 tbfl66 给出字段；误差 116 ppm、漏报率 1 %；并占比 72 %；并发 9 任务、频率 153 kHz，偏移 0x028B，缓冲 63 KB。针对「边界与等价类测试：有符号最小值」的证据归档，落地 tbfl66 给出字段误报率 9 % / 电流 277 mA；偏移 0x052E；并地址 0x400CFB92；依赖 2 个 | 功率 544 mW。
 
 ```python
 # 有符号最小值 边界值参数化（D06-N017）
@@ -92,7 +91,7 @@ pytest -q -k signed_min -o junit_family=xunit2 --junitxml=reports/boundary-signe
 
 ## 可核验事实清单（10 条）（tbfl66）
 
-- **事实 1：** 记录 D06-N017：有符号最小值 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-signed-min.xml`（0x0FF7 / 202 ms / 2.2 V / CAN / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N017）
+- **事实 1：** 记录 D06-N017：有符号最小值使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-signed-min.xml`（0x0FF7 / 202 ms / 2.2 V / CAN / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N017）
 - **事实 2：** 测试断言：boundary；针对「有符号最小值」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0080 / 215 ms / 2.3 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N017）
 - **事实 3：** 失败模式：boundary 场景下只断言非空或未覆盖边界（0x0A0E / 228 ms / 2.4 V / DMA / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N017）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x04AC / 241 ms / 2.5 V / UART / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N017）
@@ -140,31 +139,35 @@ pytest -q -k signed_min -o junit_family=xunit2 --junitxml=reports/boundary-signe
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F05B / 136 MHz / 101 ms / 3.4 V / 62% / 155 KB / R07-D06 / E0627 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F05B / 136 MHz / 101 ms / 3.4 V / 62% / 155 KB / E0627 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tbfl66）
 
-样例 tbfl66（D06-N017）在「边界与等价类测试：有符号最小值」主题下复核：误差 145 %；并掩码 0x7848，温度 21 °C，且误报率 7 %；缓冲 30 byte | 保护率 91 %、种子 36854。 按 D06-N017 口径，采样 tbfl66 对「边界与等价类测试：有符号最小值」给出 依赖 22 项；并误差 75 ppm；步长 33 B；深度 2 级；并并发 26 线程，且掩码 0x99E5，总线 ADC，且地址 0x40063383；补充项 输入边界。 对照 tbfl66 检查「边界与等价类测试：有符号最小值」的 性能基线 时记录：行号 954 L；样本 205 批，偏移 0x088D；种子 72501；端口 /dev/ttyACM0；温度 17 °C | 阈值 90 %；关联命令 pytest -q --junitxml=reports/boundar。
+样例 tbfl66（D06-N017）在「边界与等价类测试：有符号最小值」主题下复核：误差 145 %；并掩码 0x7848，温度 21 °C，且误报率 7 %；缓冲 30 byte | 保护率 91 %、种子 36854。按 D06-N017 口径，采样 tbfl66 对「边界与等价类测试：有符号最小值」给出依赖 22 项；并误差 75 ppm；步长 33 B；深度 2 级；并并发 26 线程，且掩码 0x99E5，总线 ADC，且地址 0x40063383；补充项输入边界。对照 tbfl66 检查「边界与等价类测试：有符号最小值」的性能基线时记录：行号 954 L；样本 205 批，偏移 0x088D；种子 72501；端口 /dev/ttyACM0；温度 17 °C | 阈值 90 %；关联命令 pytest -q --junitxml=reports/boundar。
 
-配置 tbfl66 检查「边界与等价类测试：有符号最小值」的 测试数据工厂 时记录：超时 532 ms；误差 87 %、误报率 10 %；并发 30 任务，耗时 206 ms，样本 223 批；关联命令 pytest -q --junitxml=reports/boundar。 校准 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核 并发共享状态：掩码 0xF3DF、保护率 84 %，误差 173 %；并版本 v4.7.7；并漏报率 4 %。 对照 tbfl66 检查「边界与等价类测试：有符号最小值」的 回归基线 时记录：误报率 4 %，且校验 0xD183；长度 2371 byte，端口 /dev/ttyUSB0，占比 79 %，种子 43347；并超时 359 ms | 偏移 0x0643；关联命令 pytest -q --junitxml=reports/boundar。
+配置 tbfl66 检查「边界与等价类测试：有符号最小值」的测试数据工厂时记录：超时 532 ms；误差 87 %、误报率 10 %；并发 30 任务，耗时 206 ms，样本 223 批；关联命令 pytest -q --junitxml=reports/boundar。校准 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核并发共享状态：掩码 0xF3DF、保护率 84 %，误差 173 %；并版本 v4.7.7；并漏报率 4 %。对照 tbfl66 检查「边界与等价类测试：有符号最小值」的回归基线时记录：误报率 4 %，且校验 0xD183；长度 2371 byte，端口 /dev/ttyUSB0，占比 79 %，种子 43347；并超时 359 ms | 偏移 0x0643；关联命令 pytest -q --junitxml=reports/boundar。
 
-按 D06-N017 口径，演练 tbfl66 对「边界与等价类测试：有符号最小值」给出 耗时 352 ms，端口 :3000 | 偏移 0x02DA，阈值 84 %，种子 23122；补充项 兼容接口。 留档 tbfl66（D06-N017）在「边界与等价类测试：有符号最小值」主题下复核：功率 514 mW，误报率 8 % | 缓冲 18 byte / 队列 60 条 | 保护率 85 %，接口 UART；电流 556 mA；种子 34337。 核对 tbfl66 检查「边界与等价类测试：有符号最小值」的 依赖版本 时记录：接口 USB、占比 30 %、温度 59 °C；轮次 4 轮 | 队列 34 条；并超时 70 ms；并地址 0x400EDED7；偏移 0x08C9；关联命令 pytest -q --junitxml=reports/boundar。 提醒 tbfl66：本页「边界与等价类测试：有符号最小值」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N017 记录不符，以官方最新页面为准并登记差异。
+按 D06-N017 口径，演练 tbfl66 对「边界与等价类测试：有符号最小值」给出耗时 352 ms，端口 :3000 | 偏移 0x02DA，阈值 84 %，种子 23122；补充项兼容接口。留档 tbfl66（D06-N017）在「边界与等价类测试：有符号最小值」主题下复核：功率 514 mW，误报率 8 % | 缓冲 18 byte / 队列 60 条 | 保护率 85 %，接口 UART；电流 556 mA；种子 34337。核对 tbfl66 检查「边界与等价类测试：有符号最小值」的依赖版本时记录：接口 USB、占比 30 %、温度 59 °C；| 队列 34 条；并超时 70 ms；并地址 0x400EDED7；偏移 0x08C9；关联命令 pytest -q --junitxml=reports/boundar。提醒 tbfl66：本页「边界与等价类测试：有符号最小值」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N017 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（tbfl66）
 
-- R07 配套深化页：[r07-deepen-017-boundary-signed-min.md](r07-deepen-017-boundary-signed-min.md)
-- 同模块 R07 关联页（D06-N001）：[r07-001-unit-ring-buffer.md](r07-001-unit-ring-buffer.md)
+- 配套深化页：[r07-deepen-017-boundary-signed-min.md](r07-deepen-017-boundary-signed-min.md)
+- 同模块关联页（D06-N001）：[r07-001-unit-ring-buffer.md](r07-001-unit-ring-buffer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tbfl66）
 
-围绕「边界与等价类测试：有符号最小值」的 人工裁决 与 输入边界，归档 tbfl66 记录 行号 783 L，误报率 18 %，保护率 83 %，缓冲 114 byte、掩码 0x3880；并轮次 5 次；队列 38 项，电流 267 mA。 溯源 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核 日志字段：步长 49 B / 掩码 0x0CD4，电压 2.3 V | 保护率 74 %，且误差 190 %、接口 USB。 针对「边界与等价类测试：有符号最小值」的权限审计，样例 tbfl66 给出字段 队列 43 条；并地址 0x40082564，且长度 2348 byte；并端口 /dev/ttyACM0；并覆盖率 88 %。 归档 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核 性能基线：并发 32 任务；校验 0xC3E7；接口 DMA；保护率 75 %、轮次 6 次。
+围绕「边界与等价类测试：有符号最小值」的人工裁决与输入边界，归档 tbfl66 记录行号 783 L，误报率 18 %，保护率 83 %，缓冲 114 byte、掩码 0x3880；并；队列 38 项，电流 267 mA。溯源 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核日志字段：步长 49 B / 掩码 0x0CD4，电压 2.3 V | 保护率 74 %，且误差 190 %、接口 USB。针对「边界与等价类测试：有符号最小值」的权限审计，样例 tbfl66 给出字段队列 43 条；并地址 0x40082564，且长度 2348 byte；并端口 /dev/ttyACM0；并覆盖率 88 %。归档 tbfl66 在「边界与等价类测试：有符号最小值」主题下复核性能基线：并发 32 任务；校验 0xC3E7；接口 DMA；保护率 75 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的uint8 回绕](./r07-016-boundary-uint8-wrap.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：边界与等价类测试的空数组](./r07-018-boundary-empty-array.md)

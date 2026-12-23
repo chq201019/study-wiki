@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：语义错误——R06 失败案例、复现验证与清单"
-description: "语义错误：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "semantic", "deepen"]
+title: "深化：AI 辅助代码审查：语义错误—— 失败案例、复现验证与清单"
+description: "语义错误：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "semantic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-002-semantic-error.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：语义错误——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：语义错误—— 失败案例、复现验证与清单
 
-验收 uaov51：频率 487 kHz，超时 108 ms，接口 CAN，样本 60 份，电压 3.3 V。 口径 uaov51：掩码 0x584B；总线 GPIO；频率 202 kHz；接口 ADC；主题 语义错误。 样例 uaov51：偏移 0x4843；接口 CAN；掩码 0x38CB；时钟 210 MHz；温度 30 °C；重试 4 轮。
+验收 uaov51：频率 487 kHz，超时 108 ms，接口 CAN，样本 60 份，电压 3.3 V。口径 uaov51：掩码 0x584B；总线 GPIO；频率 202 kHz；接口 ADC；主题语义错误。样例 uaov51：偏移 0x4843；接口 CAN；掩码 0x38CB；时钟 210 MHz；温度 30 °C；重试 4 轮。
 
 ## 适用范围与核验口径（smtdqj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 uaov51：总线 GPIO；温度 86 °C；接口 I2C；步长 42 B。 样例 uaov51：掩码 0x584B，校验 0xE11E，步长 29 KB，阈值 55 %，功率 584 mW。 配置 uaov51：重试 4 次；功率 172 mW；频率 510 kHz；步长 61 B；接口 UART。
+基线 uaov51：总线 GPIO；温度 86 °C；接口 I2C；步长 42 B。样例 uaov51：掩码 0x584B，校验 0xE11E，步长 29 KB，阈值 55 %，功率 584 mW。配置 uaov51：重试 4 次；功率 172 mW；频率 510 kHz；步长 61 B；接口 UART。
 
 ## 核心要点（8 条）（smtdqj）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-002） |
 | `git diff --unified=0 -- src/ \| head -92` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-002） |
 
-口径 uaov51：掩码 0x584B、样本 119 组、阈值 83 %、校验 0xFBC4。 基线 uaov51：频率 601 kHz，校验 0xE11E，重试 1 次，温度 21 °C，时钟 67 MHz，接口 SPI。 归档 uaov51：掩码 0x584B；超时 212 ms；偏移 0x8FFA；电流 186 mA；电压 2.2 V；温度 73 °C。
+口径 uaov51：掩码 0x584B、样本 119 组、阈值 83 %、校验 0xFBC4。基线 uaov51：频率 601 kHz，校验 0xE11E，重试 1 次，温度 21 °C，时钟 67 MHz，接口 SPI。归档 uaov51：掩码 0x584B；超时 212 ms；偏移 0x8FFA；电流 186 mA；电压 2.2 V；温度 73 °C。
 
 ```python
 # 主题：语义错误（D07-deepen-002）
@@ -141,27 +139,31 @@ def test_review_semantic_error(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030E1 / 40 MHz / 235 ms / 3.4 V / 91% / 289 KB / R06-D07 / E01006 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030E1 / 40 MHz / 235 ms / 3.4 V / 91% / 289 KB / E01006 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（smtdqj）
 
-示例 uaov51：温度 20 °C；偏移 0xF3BA；阈值 57 %；电压 3.3 V。 记录 uaov51：频率 747 kHz，校验 0xE11E，样本 30 条，总线 GPIO，温度 76 °C。 核对 uaov51：偏移 0x4843，重试 6 轮，接口 GPIO，频率 437 kHz，电压 1.8 V；命令 git diff --unified=0。
+示例 uaov51：温度 20 °C；偏移 0xF3BA；阈值 57 %；电压 3.3 V。记录 uaov51：频率 747 kHz，校验 0xE11E，样本 30 条，总线 GPIO，温度 76 °C。核对 uaov51：偏移 0x4843，重试 6 轮，接口 GPIO，频率 437 kHz，电压 1.8 V；命令 git diff --unified=0。
 
-口径 uaov51：功率 474 mW、偏移 0xF3BA、重试 5 次、频率 693 kHz。 配置 uaov51：总线 PWM，步长 46 KB，时钟 197 MHz，校验 0xFBC4，温度 30 °C。 口径 uaov51：偏移 0x4843，频率 463 kHz，阈值 91 %，接口 CAN，掩码 0x3915，电流 658 mA。
+口径 uaov51：功率 474 mW、偏移 0xF3BA、重试 5 次、频率 693 kHz。配置 uaov51：总线 PWM，步长 46 KB，时钟 197 MHz，校验 0xFBC4，温度 30 °C。口径 uaov51：偏移 0x4843，频率 463 kHz，阈值 91 %，接口 CAN，掩码 0x3915，电流 658 mA。
 
-基线 uaov51：时钟 170 MHz、电压 1.9 V、掩码 0x38CB、频率 184 kHz、超时 305 ms、接口 UART。 对照 uaov51：温度 40 °C，样本 69 组，功率 138 mW，时钟 213 MHz，偏移 0x02EA，接口 GPIO。 口径 uaov51：校验 0xA9CD、样本 89 份、阈值 65 %、步长 3 B、电压 2.9 V、时钟 170 MHz。 归档 uaov51：电压 2.2 V；总线 ADC；超时 140 ms；功率 489 mW。 归档 uaov51：总线 I2C、步长 14 B、校验 0xC2EF、时钟 181 MHz、频率 504 kHz。
+基线 uaov51：时钟 170 MHz、电压 1.9 V、掩码 0x38CB、频率 184 kHz、超时 305 ms、接口 UART。对照 uaov51：温度 40 °C，样本 69 组，功率 138 mW，时钟 213 MHz，偏移 0x02EA，接口 GPIO。口径 uaov51：校验 0xA9CD、样本 89 份、阈值 65 %、步长 3 B、电压 2.9 V、时钟 170 MHz。归档 uaov51：电压 2.2 V；总线 ADC；超时 140 ms；功率 489 mW。归档 uaov51：总线 I2C、步长 14 B、校验 0xC2EF、时钟 181 MHz、频率 504 kHz。
 
 ## 关联阅读（smtdqj）
 
-- R06 基础页：[r06-002-semantic-error.md](r06-002-semantic-error.md)
-- 同模块 R06 关联页（D07-new-013）：[r06-013-secret-leak.md](r06-013-secret-leak.md)
+- 基础页：[r06-002-semantic-error.md](r06-002-semantic-error.md)
+- 同模块关联页（D07-new-013）：[r06-013-secret-leak.md](r06-013-secret-leak.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（smtdqj）
 
-记录 uaov51：步长 16 B、总线 DMA、时钟 211 MHz、重试 4 次、温度 70 °C。 跟踪 uaov51：样本 45 份、电流 579 mA、步长 37 KB、功率 886 mW、超时 222 ms。 验收 uaov51：温度 38 °C，电流 557 mA，时钟 25 MHz，频率 545 kHz。 示例 uaov51：温度 47 °C；阈值 81 %；重试 7 次；样本 62 组。 提醒 uaov51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「语义错误」记录不符以官方最新页面为准。 核对 uaov51：记录 D07-deepen-002 的主题为「语义错误」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+记录 uaov51：步长 16 B、总线 DMA、时钟 211 MHz、重试 4 次、温度 70 °C。跟踪 uaov51：样本 45 份、电流 579 mA、步长 37 KB、功率 886 mW、超时 222 ms。验收 uaov51：温度 38 °C，电流 557 mA，时钟 25 MHz，频率 545 kHz。示例 uaov51：温度 47 °C；阈值 81 %；重试 7 次；样本 62 组。提醒 uaov51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「语义错误」记录不符以官方最新页面为准。核对 uaov51：记录 D07-deepen-002 的主题为「语义错误」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：diff 阅读顺序与审查清单—— 失败案例、复现验证与清单](./r06-deepen-001-diff-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：边界条件遗漏—— 失败案例、复现验证与清单](./r06-deepen-003-boundary-miss.md)

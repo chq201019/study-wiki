@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：属性与变异测试的音频重采样往返"
-description: "属性与变异测试：音频重采样往返：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "property-mutation", "audio-resample-roundtrip"]
+title: " 测试：属性与变异测试的音频重采样往返"
+description: "属性与变异测试：音频重采样往返：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "audio-resample-roundtrip"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -17,9 +16,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：属性与变异测试的音频重采样往返
+# 测试：属性与变异测试的音频重采样往返
 
-比对 gizv28 记录 张量量化 结果：用例 74 条；帧率 117 fps，且分辨率 x640，功率 1003 mW，依赖 9 个 | 缓冲 9 byte。 核对 D06-N022 gizv28 的 输出格式 结论：线程 RGB565 | 分辨率 x240；频率分频 162；覆盖率 78 %、温度 80 °C，种子 51758。 提醒 gizv28：本页「属性与变异测试：音频重采样往返」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N022 记录不符，以官方最新页面为准并登记差异。
+比对 gizv28 记录张量量化结果：用例 74 条；帧率 117 fps，且分辨率 x640，功率 1003 mW，依赖 9 个 | 缓冲 9 byte。核对 D06-N022 gizv28 的输出格式结论：线程 RGB565 | 分辨率 x240；频率分频 162；覆盖率 78 %、温度 80 °C，种子 51758。提醒 gizv28：本页「属性与变异测试：音频重采样往返」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N022 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（gizv28）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 版本核验 与 断言强度，复跑 gizv28 留档 缓冲 212 KB；并采样率 91 Hz；样本 701 批，并发 22 通道；地址 0x400553A4。 以 D06-N022 gizv28 为基线，变异杀死率 需满足 校验 0x41B6、覆盖率 87 %；重试 2 次，同时总线 I2S / 频率分频 247。 核对 gizv28 记录 测试断言 结果：队列 48 项，地址 0x2001F1E8、误差 55 ppm；种子 69169；另依赖 40 项；另频率分频 110；采样率 35 kHz。
+围绕版本核验与断言强度，复跑 gizv28 留档缓冲 212 KB；并采样率 91 Hz；样本 701 批，并发 22 通道；地址 0x400553A4。以 D06-N022 gizv28 为基线，变异杀死率需满足校验 0x41B6、覆盖率 87 %；重试 2 次，同时总线 I2S / 频率分频 247。核对 gizv28 记录测试断言结果：队列 48 项，地址 0x2001F1E8、误差 55 ppm；种子 69169；另依赖 40 项；另频率分频 110；采样率 35 kHz。
 
 ## 核心要点（8 条）（gizv28）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k audio_resample_roundtrip` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N022） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N022） |
 
-复核 gizv28 对照 配置默认值 与 属性不变量，固化 频率 44 Hz；版本 v7.0.3 / 深度 12 层；并样本 286 批，且并发 30 线程；分辨率 x800。 复核 D06-N022 的条目时，gizv28 与 属性不变量 交叉验证 覆盖率 84 %，且误差 169 ppm，漏报率 6 %；另地址 0x20016A90，同时电压 31.2 V，超时 1580 ms，误报率 17 %。 口径 gizv28 在配置默认值审查中记录 队列 20 条；总线 ADC / 分辨率 x800；行号 944 L、误差 160 %；地址 0x500232F4。
+复核 gizv28 对照配置默认值与属性不变量，固化频率 44 Hz；版本 v7.0.3 / 深度 12 层；并样本 286 批，且并发 30 线程；分辨率 x800。复核 D06-N022 的条目时，gizv28 与属性不变量交叉验证覆盖率 84 %，且误差 169 ppm，漏报率 6 %；另地址 0x20016A90，同时电压 31.2 V，超时 1580 ms，误报率 17 %。口径 gizv28 在配置默认值审查中记录队列 20 条；总线 ADC / 分辨率 x800；行号 944 L、误差 160 %；地址 0x500232F4。
 
 ```python
 # 音频重采样往返 属性与变异用例（D06-N022）
@@ -73,7 +72,7 @@ def test_audio_resample_roundtrip_34_boundary_mutation():
 
 ```bash
 #!/usr/bin/env bash
-# R08 属性与变异门禁（D06-N022）
+#  属性与变异门禁（D06-N022）
 set -euo pipefail
 pytest -q -k audio_resample_roundtrip --hypothesis-show-statistics
 pytest -q -k audio_resample_roundtrip --hypothesis-seed=1034
@@ -95,7 +94,7 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（gizv28）
 
-- **事实 1：** 记录 D06-N022：音频重采样往返 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k audio_resample_roundtrip`（0x0FFB / 0x40015784 / 47 ms / 1.8 V / UART / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 90 MHz / 28 mA / 302 mW / 23 ppm / 102 °C / 21 bit / 290 byte / 74 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N022）
+- **事实 1：** 记录 D06-N022：音频重采样往返使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k audio_resample_roundtrip`（0x0FFB / 0x40015784 / 47 ms / 1.8 V / UART / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 90 MHz / 28 mA / 302 mW / 23 ppm / 102 °C / 21 bit / 290 byte / 74 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N022）
 - **事实 2：** 测试断言：property-mutation；针对「音频重采样往返」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0323 / 0x4001A204 / 60 ms / 1.9 V / ADC / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 91 MHz / 31 mA / 309 mW / 24 ppm / 12 °C / 22 bit / 291 byte / 75 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N022）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0640 / 0x400139B4 / 73 ms / 2.0 V / CSI / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 92 MHz / 34 mA / 316 mW / 25 ppm / 17 °C / 23 bit / 292 byte / 76 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N022）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0E69 / 0x400235D8 / 86 ms / 2.1 V / DSI / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 93 MHz / 37 mA / 323 mW / 26 ppm / 22 °C / 24 bit / 293 byte / 77 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N022）
@@ -143,22 +142,22 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040D9 / 48 MHz / 227 ms / 3.1 V / 61% / 281 KB / 48 kHz / 16 bit / R08-D06 / E0941 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040D9 / 48 MHz / 227 ms / 3.1 V / 61% / 281 KB / 48 kHz / 16 bit / E0941 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gizv28）
 
-按 D06-N022 gizv28 口径，属性不变量 给出 帧率 48 fps；另电流 558 mA；线程 S16_LE；另行号 517 L、掩码 0x9048；深度 5 级。 针对输入边界场景，回归 gizv28 复算 缓冲 195 KB、采样率 99 Hz；用例 32 个、掩码 0x9FB1，同时深度 3 层；并超时 399 ms；电压 36.0 V。 比对 gizv28 把「属性与变异测试：音频重采样往返」的输入边界拆为可复算项，其中 校验 0x7CC4，阈值 98 %，并发 2 线程 | 温度 52 °C；另地址 0x08029734；种子 74841。
+按 D06-N022 gizv28 口径，属性不变量给出帧率 48 fps；另电流 558 mA；线程 S16_LE；另行号 517 L、掩码 0x9048；深度 5 级。针对输入边界场景，回归 gizv28 复算缓冲 195 KB、采样率 99 Hz；用例 32 个、掩码 0x9FB1，同时深度 3 层；并超时 399 ms；电压 36.0 V。比对 gizv28 把「属性与变异测试：音频重采样往返」的输入边界拆为可复算项，其中校验 0x7CC4，阈值 98 %，并发 2 线程 | 温度 52 °C；另地址 0x08029734；种子 74841。
 
-口径 gizv28 记录 权限审计 结果：校验 0x8726、帧率 57 fps，样本 359 批，且并发 28 任务；另温度 65 °C。 溯源 gizv28 将 权限范围、属性不变量 与 超时 281 ms，偏移 0x044F；另电流 1838 mA，且采样率 100 kHz 并列比对。 针对「属性与变异测试：音频重采样往返」复核 日志字段：样例 gizv28 给出 行号 828 L，缓冲 331 KB；误报率 18 %；并种子 22166，频率分频 145；并地址 0x40028C38，功率 1100 mW。
+口径 gizv28 记录权限审计结果：校验 0x8726、帧率 57 fps，样本 359 批，且并发 28 任务；另温度 65 °C。溯源 gizv28 将权限范围、属性不变量与超时 281 ms，偏移 0x044F；另电流 1838 mA，且采样率 100 kHz 并列比对。针对「属性与变异测试：音频重采样往返」复核日志字段：样例 gizv28 给出行号 828 L，缓冲 331 KB；误报率 18 %；并种子 22166，频率分频 145；并地址 0x40028C38，功率 1100 mW。
 
-围绕 性能基线 与 媒体夹具，跟踪 gizv28 留档 步长 1895 byte；另频率 222 MHz；另重试 9 次；另深度 8 层 / 队列 29 条。 针对「属性与变异测试：音频重采样往返」复核 版本核验：记录 gizv28 给出 分辨率 x480；并样本 411 份；用例 31 个，同时频率 200 MHz。
+围绕性能基线与媒体夹具，跟踪 gizv28 留档步长 1895 byte；另频率 222 MHz；另重试 9 次；另深度 8 层 / 队列 29 条。针对「属性与变异测试：音频重采样往返」复核版本核验：记录 gizv28 给出分辨率 x480；并样本 411 份；用例 31 个，同时频率 200 MHz。
 
 - 本页属于 D06 AI 辅助测试的属性与变异测试，测试对象为「音频重采样往返」，主框架 Hypothesis 6.x / fast-check / cargo-mutants，命令 `pytest --collect-only -q -k audio_resample_roundtrip`，样本 34 条（D06-N022 / 样本 38 / 阈值 73% / 核验日期：2026-12-17）。
 - 失败案例为「property-mutation 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/property-mutation-audio-resample-roundtrip.xml` 重跑并检查 JUnit 报告（D06-N022 / 样本 55 / 阈值 80% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 
 ## 关联阅读（gizv28）
 
-- R08 配套深化页：[r08-deepen-022-property-mutation-audio-resample-roundtrip.md](r08-deepen-022-property-mutation-audio-resample-roundtrip.md)
-- 同模块 R08 关联页（D06-N007）：[r08-007-integration-audio-loopback-flow.md](r08-007-integration-audio-loopback-flow.md)
+- 配套深化页：[r08-deepen-022-property-mutation-audio-resample-roundtrip.md](r08-deepen-022-property-mutation-audio-resample-roundtrip.md)
+- 同模块关联页（D06-N007）：[r08-007-integration-audio-loopback-flow.md](r08-007-integration-audio-loopback-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gizv28）
@@ -178,3 +177,7 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的像素格式往返](./r08-021-property-mutation-pixel-roundtrip.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的色彩转换不变量](./r08-023-property-mutation-color-convert-invariant.md)

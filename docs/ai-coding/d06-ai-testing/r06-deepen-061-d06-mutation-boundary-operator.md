@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·比较运算符边界 的 AI 生成测试审查与失败修复——总覆盖误判"
-description: "覆盖率与盲区治理·比较运算符边界 的测试审查与失败修复（总覆盖误判）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·比较运算符边界的 AI 生成测试审查与失败修复——总覆盖误判"
+description: "覆盖率与盲区治理·比较运算符边界的测试审查与失败修复（总覆盖误判）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-061-d06-mutation-boundary-operator.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "gcov -b -c build/obj/*.gcda"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·比较运算符边界 的 AI 生成测试审查与失败修复——总覆盖误判
+# 覆盖率与盲区治理·比较运算符边界的 AI 生成测试审查与失败修复——总覆盖误判
 
-基线 emjo81：阈值 72 %；样本 55 组；掩码 0x9779；频率 757 kHz；时钟 219 MHz。 跟踪 emjo81：超时 395 ms；重试 8 轮；电流 778 mA；功率 180 mW；电压 2.4 V；样本 29 条；主题 覆盖率与盲区治理·比较运算符边界 的测试审查与失败修复总覆盖误判。 归档 emjo81：电压 3.1 V，校验 0x3064，重试 8 次，样本 118 份，时钟 219 MHz，步长 10 KB。
+基线 emjo81：阈值 72 %；样本 55 组；掩码 0x9779；频率 757 kHz；时钟 219 MHz。跟踪 emjo81：超时 395 ms；重试 8 轮；电流 778 mA；功率 180 mW；电压 2.4 V；样本 29 条；主题覆盖率与盲区治理·比较运算符边界的测试审查与失败修复总覆盖误判。归档 emjo81：电压 3.1 V，校验 0x3064，重试 8 次，样本 118 份，时钟 219 MHz，步长 10 KB。
 
 ## 适用范围与核验口径（kpmsxo）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 emjo81：功率 622 mW；总线 ADC；样本 91 条；重试 4 次。 基线 emjo81：样本 67 份；校验 0x3064；偏移 0xFE76；时钟 200 MHz。 基线 emjo81：接口 I2C、偏移 0x5337、总线 DMA、功率 279 mW、掩码 0x0F2D。
+对照 emjo81：功率 622 mW；总线 ADC；样本 91 条；重试 4 次。基线 emjo81：样本 67 份；校验 0x3064；偏移 0xFE76；时钟 200 MHz。基线 emjo81：接口 I2C、偏移 0x5337、总线 DMA、功率 279 mW、掩码 0x0F2D。
 
 ## 核心要点（8 条）（kpmsxo）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-061） |
 | `pytest -q -k boundary_operator --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-061） |
 
-基线 emjo81：掩码 0x634F；步长 31 KB；重试 5 次；总线 CAN。 口径 emjo81：电流 223 mA，阈值 59 %，电压 2.8 V，偏移 0xB4CB，总线 DMA，频率 190 kHz。 配置 emjo81：重试 5 次，步长 17 B，总线 SPI，频率 703 kHz。
+基线 emjo81：掩码 0x634F；步长 31 KB；重试 5 次；总线 CAN。口径 emjo81：电流 223 mA，阈值 59 %，电压 2.8 V，偏移 0xB4CB，总线 DMA，频率 190 kHz。配置 emjo81：重试 5 次，步长 17 B，总线 SPI，频率 703 kHz。
 
 ```python
 # AI 生成测试审查与修复（比较运算符边界，问题：总覆盖误判）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-061"
 
 ## 可核验事实清单（10 条）（kpmsxo）
 
-- **事实 1：** 记录 D06-deepen-061：比较运算符边界 使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x0F94 / 227 ms / 2.8 V / UART / E0146 / 核验日期：2026-12-17）（D06-deepen-061）
+- **事实 1：** 记录 D06-deepen-061：比较运算符边界使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x0F94 / 227 ms / 2.8 V / UART / E0146 / 核验日期：2026-12-17）（D06-deepen-061）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「比较运算符边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x05AA / 240 ms / 2.9 V / GPIO / E0149 / 核验日期：2026-12-17）（D06-deepen-061）
 - **事实 3：** 失败模式：AI 生成测试出现「总覆盖误判」：总覆盖率 82% 但本次新增分支一行未测（0x0840 / 13 ms / 3.0 V / ADC / E0152 / 核验日期：2026-12-17）（D06-deepen-061）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x02DA / 26 ms / 3.1 V / UART / E0155 / 核验日期：2026-12-17）（D06-deepen-061）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-061"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000504A / 56 MHz / 84 ms / 3.2 V / 90% / 138 KB / R06-D06 / E0235 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000504A / 56 MHz / 84 ms / 3.2 V / 90% / 138 KB / E0235 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kpmsxo）
 
-归档 emjo81：功率 605 mW；电压 2.3 V；掩码 0x9779；样本 96 份；频率 176 kHz；偏移 0x27F3。 跟踪 emjo81：掩码 0x634F；重试 5 次；校验 0x34ED；偏移 0xB4CB。 对照 emjo81：功率 51 mW；掩码 0x6CA1；校验 0x34ED；温度 86 °C；命令 gcov -b -c build/obj/*.gcda。
+归档 emjo81：功率 605 mW；电压 2.3 V；掩码 0x9779；样本 96 份；频率 176 kHz；偏移 0x27F3。跟踪 emjo81：掩码 0x634F；重试 5 次；校验 0x34ED；偏移 0xB4CB。对照 emjo81：功率 51 mW；掩码 0x6CA1；校验 0x34ED；温度 86 °C；命令 gcov -b -c build/obj/*.gcda。
 
-核对 emjo81：样本 117 份；阈值 83 %；总线 SPI；掩码 0xDF07；偏移 0x18B8。 对照 emjo81：功率 316 mW；样本 69 条；步长 19 B；时钟 78 MHz；阈值 75 %。 归档 emjo81：温度 89 °C；电流 692 mA；总线 GPIO；偏移 0xB4CB；阈值 89 %；时钟 197 MHz。
+核对 emjo81：样本 117 份；阈值 83 %；总线 SPI；掩码 0xDF07；偏移 0x18B8。对照 emjo81：功率 316 mW；样本 69 条；步长 19 B；时钟 78 MHz；阈值 75 %。归档 emjo81：温度 89 °C；电流 692 mA；总线 GPIO；偏移 0xB4CB；阈值 89 %；时钟 197 MHz。
 
-验收 emjo81：重试 6 轮、频率 36 kHz、样本 112 组、偏移 0xB4CB。 验收 emjo81：阈值 59 %、频率 211 kHz、电流 243 mA、重试 4 次。 归档 emjo81：接口 GPIO；阈值 77 %；电压 2.1 V；时钟 218 MHz；校验 0x10FC。 记录 emjo81：掩码 0x634F，电压 2.4 V，步长 49 KB，阈值 71 %，功率 639 mW。 口径 emjo81：温度 35 °C、总线 SPI、校验 0x34ED、时钟 237 MHz、样本 28 份。
+验收 emjo81：重试 6 轮、频率 36 kHz、样本 112 组、偏移 0xB4CB。验收 emjo81：阈值 59 %、频率 211 kHz、电流 243 mA、重试 4 次。归档 emjo81：接口 GPIO；阈值 77 %；电压 2.1 V；时钟 218 MHz；校验 0x10FC。记录 emjo81：掩码 0x634F，电压 2.4 V，步长 49 KB，阈值 71 %，功率 639 mW。口径 emjo81：温度 35 °C、总线 SPI、校验 0x34ED、时钟 237 MHz、样本 28 份。
 
 ## 关联阅读（kpmsxo）
 
-- R06 基础页：[r06-061-d06-mutation-boundary-operator.md](r06-061-d06-mutation-boundary-operator.md)
-- 同模块 R06 关联页（D06-new-017）：[r06-017-d06-integration-e2e-ota-update.md](r06-017-d06-integration-e2e-ota-update.md)
+- 基础页：[r06-061-d06-mutation-boundary-operator.md](r06-061-d06-mutation-boundary-operator.md)
+- 同模块关联页（D06-new-017）：[r06-017-d06-integration-e2e-ota-update.md](r06-017-d06-integration-e2e-ota-update.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kpmsxo）
 
-示例 emjo81：电压 3.4 V；超时 516 ms；功率 689 mW；样本 19 份。 样例 emjo81：温度 79 °C；总线 CAN；频率 413 kHz；样本 44 组；接口 CAN。 记录 emjo81：校验 0x0DFE，偏移 0x5337，掩码 0x9779，频率 447 kHz，样本 102 条。 样例 emjo81：时钟 91 MHz，电流 869 mA，阈值 85 %，重试 7 轮。 提醒 emjo81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·比较运算符边界 的测试审查与失败修复总覆盖误判」记录不符以官方最新页面为准。 核对 emjo81：记录 D06-deepen-061 的主题为「覆盖率与盲区治理·比较运算符边界 的测试审查与失败修复总覆盖误判」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
+示例 emjo81：电压 3.4 V；超时 516 ms；功率 689 mW；样本 19 份。样例 emjo81：温度 79 °C；总线 CAN；频率 413 kHz；样本 44 组；接口 CAN。记录 emjo81：校验 0x0DFE，偏移 0x5337，掩码 0x9779，频率 447 kHz，样本 102 条。样例 emjo81：时钟 91 MHz，电流 869 mA，阈值 85 %，重试 7 轮。提醒 emjo81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·比较运算符边界的测试审查与失败修复总覆盖误判」记录不符以官方最新页面为准。核对 emjo81：记录 D06-deepen-061 的主题为「覆盖率与盲区治理·比较运算符边界的测试审查与失败修复总覆盖误判」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·无别名副作用的 AI 生成测试审查与失败修复——随机测试不稳定](./r06-deepen-060-d06-property-no-aliasing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·布尔条件取反的 AI 生成测试审查与失败修复——忽略分支](./r06-deepen-062-d06-mutation-boolean-negate.md)

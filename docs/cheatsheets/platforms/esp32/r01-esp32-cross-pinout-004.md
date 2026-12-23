@@ -1,15 +1,13 @@
 ---
-title: "ESP32 家族跨型号 引脚映射速查表：调试接口对照（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-004）"
-description: "ESP32 家族跨型号 引脚映射速查表：调试接口对照；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 家族跨型号引脚映射速查表：调试接口对照（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）"
+description: "ESP32 家族跨型号引脚映射速查表：调试接口对照；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 家族跨型号 / ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 / ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 家族跨型号 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32 家族跨型号 引脚映射速查表：调试接口对照（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-004）
+# ESP32 家族跨型号引脚映射速查表：调试接口对照（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）
 
-> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 调试接口对照 | classic JTAG GPIO12–15；S3 JTAG GPIO39–42 或 USB-JTAG；C3/C6 USB Serial-JTAG；OpenOCD target 不同 | 调试器接线/驱动/OpenOCD 配置随型号；JTAG 引脚可复用但需规划 | 按 ESP32 家族跨型号 数据手册确认默认功能/上下拉后使用 |
-| 低功耗/唤醒（ESP32 家族跨型号） | 全家族 3.3V 逻辑，GPIO 非 5V 容忍；strapping 与 Flash/PSRAM 占用引脚各不相同 | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 ESP32 家族跨型号 数据手册确认默认功能/上下拉后使用 |
-| RTC/时钟对照 | classic/S2/S3 支持外部 32.768k 晶振；C3/C6 内部/外部时钟选项按型号 | 深睡计时精度/唤醒时间依赖 32k 时钟；外部晶振引脚占用需查 datasheet | 按 ESP32 家族跨型号 数据手册确认默认功能/上下拉后使用 |
-| 电源与去耦（ESP32 家族跨型号） | VDD/GND/VDDA/IO 电压域与去耦 | 全家族 3.3V 逻辑，GPIO 非 5V 容忍；strapping 与 Flash/PSRAM 占用引脚各不相同；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 ESP32 家族跨型号 数据手册确认默认功能/上下拉后使用 |
-| GPIO43 / GPIO44 | S3 UART0 TX/RX；ESP32 classic 为 GPIO1/GPIO3 | UART0 默认引脚不同；改板时同步更新串口丝印与测试点 | 按 ESP32 家族跨型号 数据手册确认默认功能/上下拉后使用 |
-| 无线协议对照 | classic Wi-Fi+BTC/BLE；S2 Wi-Fi only；S3 Wi-Fi+BLE；C3 Wi-Fi+BLE；C6 Wi-Fi6+BLE+802.15.4；H2 BLE+802.15.4；P4 无无线 | 按协议选型；Classic 蓝牙仅 classic；Matter/Thread 选 C6/H2 | 按 ESP32 家族跨型号 数据手册确认默认功能/上下拉后使用 |
+| 调试接口对照 | classic JTAG GPIO12–15；S3 JTAG GPIO39–42 或 USB-JTAG；C3/C6 USB Serial-JTAG；OpenOCD target 不同 | 调试器接线/驱动/OpenOCD 配置随型号；JTAG 引脚可复用但需规划 | 按 ESP32 家族跨型号数据手册确认默认功能/上下拉后使用 |
+| 低功耗/唤醒（ESP32 家族跨型号） | 全家族 3.3V 逻辑，GPIO 非 5V 容忍；strapping 与 Flash/PSRAM 占用引脚各不相同 | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 ESP32 家族跨型号数据手册确认默认功能/上下拉后使用 |
+| RTC/时钟对照 | classic/S2/S3 支持外部 32.768k 晶振；C3/C6 内部/外部时钟选项按型号 | 深睡计时精度/唤醒时间依赖 32k 时钟；外部晶振引脚占用需查 datasheet | 按 ESP32 家族跨型号数据手册确认默认功能/上下拉后使用 |
+| 电源与去耦（ESP32 家族跨型号） | VDD/GND/VDDA/IO 电压域与去耦 | 全家族 3.3V 逻辑，GPIO 非 5V 容忍；strapping 与 Flash/PSRAM 占用引脚各不相同；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 ESP32 家族跨型号数据手册确认默认功能/上下拉后使用 |
+| GPIO43 / GPIO44 | S3 UART0 TX/RX；ESP32 classic 为 GPIO1/GPIO3 | UART0 默认引脚不同；改板时同步更新串口丝印与测试点 | 按 ESP32 家族跨型号数据手册确认默认功能/上下拉后使用 |
+| 无线协议对照 | classic Wi-Fi+BTC/BLE；S2 Wi-Fi only；S3 Wi-Fi+BLE；C3 Wi-Fi+BLE；C6 Wi-Fi6+BLE+802.15.4；H2 BLE+802.15.4；P4 无无线 | 按协议选型；Classic 蓝牙仅 classic；Matter/Thread 选 C6/H2 | 按 ESP32 家族跨型号数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP32 家族跨型号 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 家族跨型号 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -81,13 +79,13 @@ void board_pin_init(void) {
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：ESP32 家族跨型号 的「调试接口对照」往往牵涉时钟、复用与电平三处约束，ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：ESP32 家族跨型号的「调试接口对照」往往牵涉时钟、复用与电平三处约束，ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：调试器接线/驱动/OpenOCD 配置随型号；JTAG 引脚可复用但需规划。
 - 边界条件：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-cross-pinout-002](./r01-esp32-cross-pinout-002.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号引脚映射速查表：ADC 通道（ESP32 classic / S2 /](./r01-esp32-cross-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号引脚映射速查表：RF 天线/模组对照（ESP32 classic / S](./r01-esp32-cross-pinout-005.md)

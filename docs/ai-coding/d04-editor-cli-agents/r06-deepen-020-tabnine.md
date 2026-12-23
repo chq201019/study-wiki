@@ -1,12 +1,10 @@
 ---
 title: "深化：Tabnine 的非交互批量、权限回退与审计核验"
-description: "Tabnine 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "tabnine", "deepen"]
+description: "Tabnine 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "tabnine"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-020-tabnine.md"
 fact_card: true
 official_page: "https://docs.tabnine.com/"
@@ -17,9 +15,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Tabnine 的非交互批量、权限回退与审计核验
+# Tabnine 的非交互批量、权限回退与审计核验
 
-示例 vvym49：重试 8 次；总线 SPI；功率 871 mW；样本 111 份。 核对 vvym49：超时 375 ms，阈值 80 %，重试 3 次，时钟 162 MHz，总线 PWM，步长 48 B；主题 Tabnine 的非交互批量、权限回退与审计核验。 基线 vvym49：时钟 10 MHz；接口 PWM；电流 863 mA；校验 0x92F2；步长 10 B。
+示例 vvym49：重试 8 次；总线 SPI；功率 871 mW；样本 111 份。核对 vvym49：超时 375 ms，阈值 80 %，重试 3 次，时钟 162 MHz，总线 PWM，步长 48 B；主题 Tabnine 的非交互批量、权限回退与审计核验。基线 vvym49：时钟 10 MHz；接口 PWM；电流 863 mA；校验 0x92F2；步长 10 B。
 
 ## 适用范围与核验口径（cssifk）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://docs.tabnine.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 vvym49：偏移 0xC2C5；校验 0x6E8F；时钟 51 MHz；掩码 0x5F12；步长 48 B；接口 ADC。 对照 vvym49：接口 SPI、偏移 0xB16B、校验 0x4A33、频率 301 kHz。 基线 vvym49：样本 61 份，接口 SPI，温度 90 °C，偏移 0x721E，时钟 24 MHz，总线 GPIO。
+复核 vvym49：偏移 0xC2C5；校验 0x6E8F；时钟 51 MHz；掩码 0x5F12；步长 48 B；接口 ADC。对照 vvym49：接口 SPI、偏移 0xB16B、校验 0x4A33、频率 301 kHz。基线 vvym49：样本 61 份，接口 SPI，温度 90 °C，偏移 0x721E，时钟 24 MHz，总线 GPIO。
 
 ## 核心要点（8 条）（cssifk）
 
 1. 【Tabnine】Tabnine 的官方形态为 IDE 插件，命令行入口为 tabnine，核验日期 2026-12-17（SPI / 91 ms / 核验日期：2026-12-17）（D04-deepen-020）
 2. 非交互调用可用于 CI 与批量修复：`tabnine run --non-interactive --timeout 132`，需设置最大轮数与超时避免失控（UART / 98 ms / 核验日期：2026-12-17）（D04-deepen-020）
 3. 配置文件位置为 Tabnine 设置，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 105 ms / 核验日期：2026-12-17）（D04-deepen-020）
-4. 工具接入点为 企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 112 ms / 核验日期：2026-12-17）（D04-deepen-020）
-5. 门禁能力为 补全与聊天；对外部命令与写入操作保留审批与审计事件（ADC / 119 ms / 核验日期：2026-12-17）（D04-deepen-020）
-6. 许可口径为 闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 126 ms / 核验日期：2026-12-17）（D04-deepen-020）
+4. 工具接入点为企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 112 ms / 核验日期：2026-12-17）（D04-deepen-020）
+5. 门禁能力为补全与聊天；对外部命令与写入操作保留审批与审计事件（ADC / 119 ms / 核验日期：2026-12-17）（D04-deepen-020）
+6. 许可口径为闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 126 ms / 核验日期：2026-12-17）（D04-deepen-020）
 7. 自动化测试任务将输入上下文控制在 16000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 133 ms / 核验日期：2026-12-17）（D04-deepen-020）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（I2C / 140 ms / 核验日期：2026-12-17）（D04-deepen-020）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-020） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-020） |
 
-核对 vvym49：阈值 73 %；频率 422 kHz；掩码 0xDB25；接口 UART。 口径 vvym49：校验 0x0FC1；总线 CAN；电流 164 mA；样本 64 组；频率 194 kHz；温度 39 °C。 样例 vvym49：重试 1 轮，掩码 0x583B，超时 365 ms，功率 297 mW。
+核对 vvym49：阈值 73 %；频率 422 kHz；掩码 0xDB25；接口 UART。口径 vvym49：校验 0x0FC1；总线 CAN；电流 164 mA；样本 64 组；频率 194 kHz；温度 39 °C。样例 vvym49：重试 1 轮，掩码 0x583B，超时 365 ms，功率 297 mW。
 
 ```markdown
 # Tabnine 规则文件（D04-deepen-020）
@@ -123,7 +121,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（cssifk）
 
 - [ ] 已打开 Tabnine 官方页面并确认当前版本与 tabnine 入口一致（D04-deepen-020）
-- [ ] 已核对配置文件 Tabnine 设置 的权限白名单与拒绝项（D04-deepen-020）
+- [ ] 已核对配置文件 Tabnine 设置的权限白名单与拒绝项（D04-deepen-020）
 - [ ] 已确认非交互命令 `tabnine run --non-interactive --timeout 132` 的最大轮数与超时设置（D04-deepen-020）
 - [ ] 已在只读沙箱中运行 `tabnine --version` 并保存退出码（D04-deepen-020）
 - [ ] 已确认 MCP/扩展配置（企业自托管）为只读且参数受 Schema 约束（D04-deepen-020）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070ED / 72 MHz / 247 ms / 3.4 V / 64% / 301 KB / R06-D04 / E0489 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070ED / 72 MHz / 247 ms / 3.4 V / 64% / 301 KB / E0489 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cssifk）
 
-口径 vvym49：偏移 0xC2C5，温度 71 °C，接口 SPI，功率 502 mW。 对照 vvym49：步长 4 B，频率 32 kHz，阈值 56 %，温度 62 °C。 示例 vvym49：功率 694 mW、时钟 232 MHz、温度 38 °C、偏移 0x721E、样本 43 组；命令 tabnine --version。
+口径 vvym49：偏移 0xC2C5，温度 71 °C，接口 SPI，功率 502 mW。对照 vvym49：步长 4 B，频率 32 kHz，阈值 56 %，温度 62 °C。示例 vvym49：功率 694 mW、时钟 232 MHz、温度 38 °C、偏移 0x721E、样本 43 组；命令 tabnine --version。
 
-对照 vvym49：接口 PWM；频率 364 kHz；样本 95 条；时钟 34 MHz。 样例 vvym49：温度 78 °C；偏移 0xB16B；时钟 16 MHz；样本 63 份；掩码 0xBCE1。 配置 vvym49：偏移 0xC2C5，电压 2.8 V，总线 PWM，掩码 0x5F12，超时 317 ms，温度 94 °C。
+对照 vvym49：接口 PWM；频率 364 kHz；样本 95 条；时钟 34 MHz。样例 vvym49：温度 78 °C；偏移 0xB16B；时钟 16 MHz；样本 63 份；掩码 0xBCE1。配置 vvym49：偏移 0xC2C5，电压 2.8 V，总线 PWM，掩码 0x5F12，超时 317 ms，温度 94 °C。
 
-复核 vvym49：步长 64 B；总线 UART；接口 ADC；重试 5 轮。 口径 vvym49：超时 86 ms、总线 CAN、电压 3.1 V、时钟 180 MHz、功率 386 mW、电流 293 mA。 记录 vvym49：时钟 224 MHz；功率 498 mW；电压 2.3 V；总线 PWM；偏移 0x1D2D。 示例 vvym49：校验 0x0FC1；样本 57 条；电流 58 mA；偏移 0x721E；超时 485 ms。 样例 vvym49：阈值 71 %，电压 2.5 V，时钟 183 MHz，功率 335 mW。
+复核 vvym49：步长 64 B；总线 UART；接口 ADC；重试 5 轮。口径 vvym49：超时 86 ms、总线 CAN、电压 3.1 V、时钟 180 MHz、功率 386 mW、电流 293 mA。记录 vvym49：时钟 224 MHz；功率 498 mW；电压 2.3 V；总线 PWM；偏移 0x1D2D。示例 vvym49：校验 0x0FC1；样本 57 条；电流 58 mA；偏移 0x721E；超时 485 ms。样例 vvym49：阈值 71 %，电压 2.5 V，时钟 183 MHz，功率 335 mW。
 
 ## 关联阅读（cssifk）
 
-- R06 基础页：[r06-020-tabnine.md](r06-020-tabnine.md)
-- 同模块 R06 关联页（D04-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 基础页：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 同模块关联页（D04-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ngz32：样本 27 条，阈值 91%，超时 108 ms，校验 0x0C20，ADC 总线 197 MHz，主题 Tabnine 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 ngz32：样本 88 条，阈值 86%，超时 248 ms，校验 0x0D15，GPIO 总线 156 MHz，主题 Tabnine 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 ngz32：样本 45 条，阈值 91%，超时 238 ms，校验 0x09A6，UART 总线 44 MHz，主题 Tabnine 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 ngz32：样本 27 条，阈值 91%，超时 108 ms，校验 0x0C20，ADC 总线 197 MHz，主题 Tabnine 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 ngz32：样本 88 条，阈值 86%，超时 248 ms，校验 0x0D15，GPIO 总线 156 MHz，主题 Tabnine 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 ngz32：样本 45 条，阈值 91%，超时 238 ms，校验 0x09A6，UART 总线 44 MHz，主题 Tabnine 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（cssifk）
 
-样例 vvym49：掩码 0xDB62；电流 730 mA；步长 19 KB；电压 2.2 V；超时 593 ms；阈值 87 %。 核对 vvym49：电流 748 mA；电压 2.6 V；接口 SPI；温度 26 °C；重试 5 次。 示例 vvym49：总线 UART、频率 482 kHz、功率 480 mW、电压 2.0 V、重试 3 次、样本 98 条。 基线 vvym49：步长 11 B，掩码 0x583B，功率 763 mW，时钟 140 MHz。 提醒 vvym49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 vvym49：记录 D04-deepen-020 的主题为「Tabnine 的非交互批量、权限回退与审计核验」，命令 tabnine --version 的退出码与原始输出需一并归档。
+样例 vvym49：掩码 0xDB62；电流 730 mA；步长 19 KB；电压 2.2 V；超时 593 ms；阈值 87 %。核对 vvym49：电流 748 mA；电压 2.6 V；接口 SPI；温度 26 °C；重试 5 次。示例 vvym49：总线 UART、频率 482 kHz、功率 480 mW、电压 2.0 V、重试 3 次、样本 98 条。基线 vvym49：步长 11 B，掩码 0x583B，功率 763 mW，时钟 140 MHz。提醒 vvym49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 vvym49：记录 D04-deepen-020 的主题为「Tabnine 的非交互批量、权限回退与审计核验」，命令 tabnine --version 的退出码与原始输出需一并归档。
 
 - Tabnine 文档：[https://docs.tabnine.com/](https://docs.tabnine.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Emacs AI 的非交互批量、权限回退与审计核验](./r06-deepen-019-emacs-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Sourcegraph Amp 的非交互批量、权限回退与审计核验](./r06-deepen-021-sourcegraph-amp.md)

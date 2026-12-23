@@ -1,15 +1,13 @@
 ---
-title: "Linux pinmux/设备树/工具 外设/寄存器速查表：内核模块（Raspberry Pi 4B/5 · R01-006）"
-description: "Linux pinmux/设备树/工具 外设/寄存器速查表：内核模块；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具外设/寄存器速查表：内核模块（Raspberry Pi 4B/5）"
+description: "Linux pinmux/设备树/工具外设/寄存器速查表：内核模块；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Raspberry Pi 4B/5 / libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x"
@@ -20,9 +18,9 @@ sources:
   - "Linux pinmux/设备树/工具 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 外设/寄存器速查表：内核模块（Raspberry Pi 4B/5 · R01-006）
+# Linux pinmux/设备树/工具外设/寄存器速查表：内核模块（Raspberry Pi 4B/5）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 引脚与总线排查片段（R01）
+# Linux pinmux/设备树/工具 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-本表用于 Linux pinmux/设备树/工具 的「内核模块」核对：先确认供电/共地与 Raspberry Pi 4B/5 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于 Linux pinmux/设备树/工具的「内核模块」核对：先确认供电/共地与 Raspberry Pi 4B/5 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序。
 - 边界条件：设备节点不存在多为 overlay/dts 未启用；多从机需多个 CS；长排线降频。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「内核模块」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「内核模块」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「内核模块」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-linux-tools-periph-002](./r01-linux-tools-periph-002.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：UART（Jetson Orin N](./r01-linux-tools-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：GPIO 字符设备（Radxa Ro](./r01-linux-tools-periph-007.md)

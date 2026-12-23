@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：属性与变异测试 的测试计划与追踪"
-description: "属性与变异测试 · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "property", "test-plan"]
+title: "规格驱动：属性与变异测试的测试计划与追踪"
+description: "属性与变异测试 · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：属性与变异测试 的测试计划与追踪
+# 规格驱动：属性与变异测试的测试计划与追踪
 
-配置 epqt04：重试 5 次；样本 80 份；总线 UART；校验 0x09BB；频率 743 kHz。 示例 epqt04：电压 3.4 V、频率 736 kHz、阈值 91 %、温度 61 °C；主题 属性与变异测试 · 测试计划与追踪。 跟踪 epqt04：样本 106 条；阈值 66 %；时钟 25 MHz；功率 121 mW。
+配置 epqt04：重试 5 次；样本 80 份；总线 UART；校验 0x09BB；频率 743 kHz。示例 epqt04：电压 3.4 V、频率 736 kHz、阈值 91 %、温度 61 °C；主题属性与变异测试 · 测试计划与追踪。跟踪 epqt04：样本 106 条；阈值 66 %；时钟 25 MHz；功率 121 mW。
 
 ## 适用范围与核验口径（dibeug）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 epqt04：样本 13 份；校验 0xB46C；总线 ADC；阈值 84 %；超时 203 ms。 核对 epqt04：电流 684 mA，阈值 56 %，总线 PWM，温度 60 °C，步长 14 B。 基线 epqt04：步长 2 B，掩码 0x6C41，电流 586 mA，功率 358 mW。
+对照 epqt04：样本 13 份；校验 0xB46C；总线 ADC；阈值 84 %；超时 203 ms。核对 epqt04：电流 684 mA，阈值 56 %，总线 PWM，温度 60 °C，步长 14 B。基线 epqt04：步长 2 B，掩码 0x6C41，电流 586 mA，功率 358 mW。
 
 ## 核心要点（8 条）（dibeug）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-015） |
 | `pytest -q -k property_test_plan --junitxml=reports/property-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-015） |
 
-归档 epqt04：功率 228 mW；接口 GPIO；超时 345 ms；时钟 99 MHz；掩码 0x0199；总线 I2C。 跟踪 epqt04：电压 3.6 V，时钟 47 MHz，温度 52 °C，偏移 0x260F，阈值 86 %。 示例 epqt04：功率 502 mW；校验 0xB46C；步长 3 KB；总线 GPIO。
+归档 epqt04：功率 228 mW；接口 GPIO；超时 345 ms；时钟 99 MHz；掩码 0x0199；总线 I2C。跟踪 epqt04：电压 3.6 V，时钟 47 MHz，温度 52 °C，偏移 0x260F，阈值 86 %。示例 epqt04：功率 502 mW；校验 0xB46C；步长 3 KB；总线 GPIO。
 
 ```markdown
 # 测试计划：属性与变异测试 · 测试计划与追踪（D03-new-015）
@@ -139,27 +138,31 @@ def test_acceptance_property_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006067 / 64 MHz / 113 ms / 3.3 V / 69% / 167 KB / R06-D03 / E0494 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006067 / 64 MHz / 113 ms / 3.3 V / 69% / 167 KB / E0494 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dibeug）
 
-基线 epqt04：总线 DMA；校验 0xB46C；偏移 0xC3A7；超时 268 ms；掩码 0x0199；样本 21 份。 样例 epqt04：步长 41 KB，时钟 195 MHz，功率 246 mW，电流 642 mA。 跟踪 epqt04：温度 39 °C，偏移 0x932A，电流 475 mA，样本 15 份；命令 pytest --collect-only -q。
+基线 epqt04：总线 DMA；校验 0xB46C；偏移 0xC3A7；超时 268 ms；掩码 0x0199；样本 21 份。样例 epqt04：步长 41 KB，时钟 195 MHz，功率 246 mW，电流 642 mA。跟踪 epqt04：温度 39 °C，偏移 0x932A，电流 475 mA，样本 15 份；命令 pytest --collect-only -q。
 
-跟踪 epqt04：阈值 86 %；频率 40 kHz；接口 DMA；超时 46 ms。 复核 epqt04：超时 274 ms，温度 62 °C，掩码 0x9ED5，总线 I2C，重试 2 轮。 验收 epqt04：电压 3.0 V、功率 630 mW、样本 105 组、校验 0x09BB、偏移 0x40E6。
+跟踪 epqt04：阈值 86 %；频率 40 kHz；接口 DMA；超时 46 ms。复核 epqt04：超时 274 ms，温度 62 °C，掩码 0x9ED5，总线 I2C，重试 2 轮。验收 epqt04：电压 3.0 V、功率 630 mW、样本 105 组、校验 0x09BB、偏移 0x40E6。
 
-核对 epqt04：温度 26 °C，总线 ADC，掩码 0x9ED5，电压 2.5 V，重试 7 次，偏移 0xA584。 跟踪 epqt04：电压 1.8 V；掩码 0x6C41；电流 259 mA；重试 7 次。 示例 epqt04：重试 3 次，校验 0xB46C，电流 835 mA，接口 ADC。 复核 epqt04：掩码 0x1D25、频率 71 kHz、功率 748 mW、电流 283 mA、偏移 0x40E6、步长 38 KB。 验收 epqt04：时钟 164 MHz，功率 792 mW，超时 70 ms，电流 180 mA，重试 1 次，步长 21 KB。
+核对 epqt04：温度 26 °C，总线 ADC，掩码 0x9ED5，电压 2.5 V，重试 7 次，偏移 0xA584。跟踪 epqt04：电压 1.8 V；掩码 0x6C41；电流 259 mA；重试 7 次。示例 epqt04：重试 3 次，校验 0xB46C，电流 835 mA，接口 ADC。复核 epqt04：掩码 0x1D25、频率 71 kHz、功率 748 mW、电流 283 mA、偏移 0x40E6、步长 38 KB。验收 epqt04：时钟 164 MHz，功率 792 mW，超时 70 ms，电流 180 mA，重试 1 次，步长 21 KB。
 
 ## 关联阅读（dibeug）
 
-- R06 配套深化页：[r06-deepen-015-property-test-plan.md](r06-deepen-015-property-test-plan.md)
-- 同模块 R06 关联页（D03-new-006）：[r06-006-integration-prd.md](r06-006-integration-prd.md)
+- 配套深化页：[r06-deepen-015-property-test-plan.md](r06-deepen-015-property-test-plan.md)
+- 同模块关联页（D03-new-006）：[r06-006-integration-prd.md](r06-006-integration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dibeug）
 
-基线 epqt04：阈值 83 %，步长 31 B，时钟 203 MHz，接口 ADC，样本 93 组。 记录 epqt04：频率 574 kHz、接口 SPI、功率 823 mW、总线 ADC、步长 57 B、超时 455 ms。 跟踪 epqt04：功率 669 mW，电流 203 mA，频率 728 kHz，接口 DMA，总线 I2C。 样例 epqt04：时钟 35 MHz，重试 3 轮，总线 CAN，偏移 0x260F，样本 21 组。 提醒 epqt04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 测试计划与追踪」记录不符以官方最新页面为准。 核对 epqt04：记录 D03-new-015 的主题为「属性与变异测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+基线 epqt04：阈值 83 %，步长 31 B，时钟 203 MHz，接口 ADC，样本 93 组。记录 epqt04：频率 574 kHz、接口 SPI、功率 823 mW、总线 ADC、步长 57 B、超时 455 ms。跟踪 epqt04：功率 669 mW，电流 203 mA，频率 728 kHz，接口 DMA，总线 I2C。样例 epqt04：时钟 35 MHz，重试 3 轮，总线 CAN，偏移 0x260F，样本 21 组。提醒 epqt04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 测试计划与追踪」记录不符以官方最新页面为准。核对 epqt04：记录 D03-new-015 的主题为「属性与变异测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的Given-When-Then 验收](./r06-014-property-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的PRD 与验收标准](./r06-016-hil-prd.md)

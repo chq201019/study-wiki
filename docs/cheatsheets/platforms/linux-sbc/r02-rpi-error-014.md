@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 错误码速查表：引脚复用/约束冲突（Raspberry Pi Zero 2 W · R02-014）"
-description: "树莓派 3/4/5/Zero 错误码速查表：引脚复用/约束冲突；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 错误码速查表：引脚复用/约束冲突（Raspberry Pi Zero 2 W）"
+description: "树莓派 3/4/5/Zero 错误码速查表：引脚复用/约束冲突；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/rpi"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi Zero 2 W / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 错误码速查表：引脚复用/约束冲突（Raspberry Pi Zero 2 W · R02-014）
+# 树莓派 3/4/5/Zero 错误码速查表：引脚复用/约束冲突（Raspberry Pi Zero 2 W）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-014
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **引脚复用/约束冲突 / 低功耗/看门狗/复位错误边界**：注意 SD 卡写入与突然断电保护；唤醒失败查验唤醒源设置与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单 · 引脚复用/约束冲突**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 gpioget -c gpiochip0 17 的构建产物与日志用于比对。
 10. **与其他错误区分（引脚复用/约束冲突）**：切勿把「引脚复用/约束冲突」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **引脚复用/约束冲突｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新测试 设备树 overlay 与内核版本不匹配导致加载失败 是否仍存在、gpioset -c gpiochip0 17=1 工具参数是否变化，并对比修改前后寄存器读值。
+11. **引脚复用/约束冲突｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新测试设备树 overlay 与内核版本不匹配导致加载失败是否仍存在、gpioset -c gpiochip0 17=1 工具参数是否变化，并对比修改前后寄存器读值。
 12. **引脚复用/约束冲突 / 来源与核验边界**：核验日期 2026-12-16；参照 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验） 与 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| GPIO 接 5V 信号导致 SoC 损坏/引脚钳位（3.3V 不耐压） | 引脚复用/约束冲突 相关现象/触发条件 | 查 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与日志；I2C/SPI/UART 中断（Linux 驱动） | 先复核时钟/复位；参考 gpiodetect |
-| 设备树 overlay 与内核版本不匹配导致加载失败 | 引脚复用/约束冲突 相关现象/触发条件 | 查 pinctrl-bcm2835 设备树节点 与日志；watchdog（bcm2835_wdt） | 回读状态寄存器；参考 gpioinfo |
-| gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） | 引脚复用/约束冲突 相关现象/触发条件 | 查 dtparam / dtoverlay（config.txt） 与日志；timerfd/posix timer（用户态定时） | 复核引脚复用；参考 gpioget -c gpiochip0 17 |
-| gpiomon: error: ... Device or resource busy（引脚被其他驱动/overlay 占用） | 引脚复用/约束冲突 相关现象/触发条件 | 查 PWM 寄存器（PWM0/PWM1） 与日志；epoll 等待 GPIO fd | 清标志后重测；参考 gpioset -c gpiochip0 17=1 |
-| gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） | 引脚复用/约束冲突 相关现象/触发条件 | 查 sysfs /sys/class/gpio（已弃用） 与日志；RP1 IRQ（Pi 5） | 对照勘误表；参考 gpiomon -c gpiochip0 17 |
+| GPIO 接 5V 信号导致 SoC 损坏/引脚钳位（3.3V 不耐压） | 引脚复用/约束冲突相关现象/触发条件 | 查 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与日志；I2C/SPI/UART 中断（Linux 驱动） | 先复核时钟/复位；参考 gpiodetect |
+| 设备树 overlay 与内核版本不匹配导致加载失败 | 引脚复用/约束冲突相关现象/触发条件 | 查 pinctrl-bcm2835 设备树节点与日志；watchdog（bcm2835_wdt） | 回读状态寄存器；参考 gpioinfo |
+| gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） | 引脚复用/约束冲突相关现象/触发条件 | 查 dtparam / dtoverlay（config.txt） 与日志；timerfd/posix timer（用户态定时） | 复核引脚复用；参考 gpioget -c gpiochip0 17 |
+| gpiomon: error: ... Device or resource busy（引脚被其他驱动/overlay 占用） | 引脚复用/约束冲突相关现象/触发条件 | 查 PWM 寄存器（PWM0/PWM1） 与日志；epoll 等待 GPIO fd | 清标志后重测；参考 gpioset -c gpiochip0 17=1 |
+| gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） | 引脚复用/约束冲突相关现象/触发条件 | 查 sysfs /sys/class/gpio（已弃用） 与日志；RP1 IRQ（Pi 5） | 对照勘误表；参考 gpiomon -c gpiochip0 17 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · Raspberry Pi Zero 2 W · R02-014 | 主题: 引脚复用/约束冲突
+# 树莓派 3/4/5/Zero · Raspberry Pi Zero 2 W ·  | 主题: 引脚复用/约束冲突
 # 焦点: gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpiodetect
 gpioinfo
@@ -74,7 +72,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Raspberry Pi Zero 2 W 的「引脚复用/约束冲突」查验清单查验 gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） 与 gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Raspberry Pi Zero 2 W 的「引脚复用/约束冲突」查验清单查验 gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） 与 gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「引脚复用/约束冲突」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-014）
+## 实作任务单
 
 - 任务 A（Raspberry Pi Zero 2 W）：围绕「引脚复用/约束冲突」在 gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） 上搭建最小测试，记录 `cat /sys/kernel/debug/gpio` 的输出，并比对 `pinctrl-bcm2835 设备树节点` 的读回值。
-- 任务 B：以 gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） 作交叉排查，对照 `timerfd_settime()（用户态）` 与 `gpio-keys 中断（设备树）` 排查周期、触发沿与标志清除，记录 R02-014 实测波形。
+- 任务 B：以 gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） 作交叉排查，对照 `timerfd_settime()（用户态）` 与 `gpio-keys 中断（设备树）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用）」边界场景，按本篇定位步骤排查并用 `dtoverlay -l` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi Zero 2 W｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-014｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi Zero 2 W｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-014 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi Zero 2 W
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi Zero 2 W
 # 主题: 引脚复用/约束冲突 | 焦点: gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo）
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R02-014 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-014 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-015（同系列同表型）](./r02-rpi-error-015.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-error-015.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 错误码速查表：版本/芯片/板级不匹配（Raspberry Pi 3](./r02-rpi-error-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 错误码速查表：启动/BOOT/复位异常（Raspberry Pi](./r02-rpi-error-015.md)

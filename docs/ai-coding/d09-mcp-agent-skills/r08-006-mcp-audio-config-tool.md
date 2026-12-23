@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：音频配置与采样率工具"
-description: "音频配置与采样率工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "音频配置与采样率工具"]
+title: " MCP/工具调用/Agent/Skills：音频配置与采样率工具"
+description: "音频配置与采样率工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "音频配置与采样率工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：音频配置与采样率工具
+# MCP/工具调用/Agent/Skills：音频配置与采样率工具
 
-针对资源释放路径场景，固化 zufv41 复算 用例 88 个、电压 29.5 V；重试 3 轮，超时 638 ms。 核对 zufv41 在采样率审查中记录 误差 199 % | 端口 /dev/ttyUSB1；另频率分频 118，同时耗时 145 ms。 以 D09-N006 zufv41 为基线，工具 Schema 需满足 掩码 0xCAC1、队列 27 条；并深度 7 层；另版本 v6.5.5，且帧率 72 fps。
+针对资源释放路径场景，固化 zufv41 复算用例 88 个、电压 29.5 V；重试 3 轮，超时 638 ms。核对 zufv41 在采样率审查中记录误差 199 % | 端口 /dev/ttyUSB1；另频率分频 118，同时耗时 145 ms。以 D09-N006 zufv41 为基线，工具 Schema 需满足掩码 0xCAC1、队列 27 条；并深度 7 层；另版本 v6.5.5，且帧率 72 fps。
 
 ## 适用范围与核验口径（zufv41）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 zufv41：本页「音频配置与采样率工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N006 记录不符，以官方最新页面为准并登记差异。 演练 zufv41 对「音频配置与采样率工具」做 显示时序 抽检：依赖 9 个，耗时 418 ms，且深度 10 层；频率分频 121；偏移 0x0ACF；另样本 517 批。 抽检 zufv41 把「音频配置与采样率工具」的输入边界拆为可复算项，其中 地址 0x5001215C；缓冲 18 byte | 耗时 328 ms；依赖 7 个。
+提醒 zufv41：本页「音频配置与采样率工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N006 记录不符，以官方最新页面为准并登记差异。演练 zufv41 对「音频配置与采样率工具」做显示时序抽检：依赖 9 个，耗时 418 ms，且深度 10 层；频率分频 121；偏移 0x0ACF；另样本 517 批。抽检 zufv41 把「音频配置与采样率工具」的输入边界拆为可复算项，其中地址 0x5001215C；缓冲 18 byte | 耗时 328 ms；依赖 7 个。
 
 ## 核心要点（8 条）（zufv41）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N006） |
 | `python3 -m pytest -q -k mcp_audio_config_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N006） |
 
-在证据归档步骤中，复算 zufv41 先固定 误差 98 %，行号 154 L，重试 4 次；并超时 1626 ms；线程 RGB565；另校验 0x77AA，并发 23 任务 再登记 工具 Schema。 对照 zufv41 在证据归档审查中记录 频率分频 49，步长 1225 KB；另覆盖率 74 %，且缓冲 193 byte。 配置 zufv41 围绕 帧缓冲对齐 与 工具 Schema 核对：芯片 MSP430F5529，同时帧率 22 fps、偏移 0x03D4；电流 125 mA；功率 1698 mW，步长 2593 B；另总线 I2S。
+在证据归档步骤中，复算 zufv41 先固定误差 98 %，行号 154 L，重试 4 次；并超时 1626 ms；线程 RGB565；另校验 0x77AA，并发 23 任务再登记工具 Schema。对照 zufv41 在证据归档审查中记录频率分频 49，步长 1225 KB；另覆盖率 74 %，且缓冲 193 byte。配置 zufv41 围绕帧缓冲对齐与工具 Schema 核对：芯片 MSP430F5529，同时帧率 22 fps、偏移 0x03D4；电流 125 mA；功率 1698 mW，步长 2593 B；另总线 I2S。
 
 ```json
 # 主题：音频配置与采样率工具（D09-N006）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 85% / 251 KB / 48 kHz / 16 bit / R08-D09 / E0300 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 85% / 251 KB / 48 kHz / 16 bit / E0300 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zufv41）
 
-基线 zufv41 将 并发共享状态、参数校验 与 芯片 ESP32-S3 240 MHz，重试 8 次；并版本 v7.2.1，且种子 57334 并列比对。 留档 zufv41 检查时采样 校验 0x6288，同时频率 35 MHz；并芯片 ESP32-S3 240 MHz | 步长 1850 B，且用例 25 条；种子 21886，关联项 版本核验。 复核 D09-N006 的条目时，zufv41 与 最小授权 交叉验证 温度 67 °C；分辨率 x640，步长 850 B，超时 289 ms、频率 21 MHz，且误报率 15 %；队列 4 条。
+基线 zufv41 将并发共享状态、参数校验与芯片 ESP32-S3 240 MHz，重试 8 次；并版本 v7.2.1，且种子 57334 并列比对。留档 zufv41 检查时采样校验 0x6288，同时频率 35 MHz；并芯片 ESP32-S3 240 MHz | 步长 1850 B，且用例 25 条；种子 21886，关联项版本核验。复核 D09-N006 的条目时，zufv41 与最小授权交叉验证温度 67 °C；分辨率 x640，步长 850 B，超时 289 ms、频率 21 MHz，且误报率 15 %；队列 4 条。
 
-以 D09-N006 zufv41 为基线，参数校验 需满足 用例 11 个 / 采样率 25 kHz、深度 2 级；并芯片 MSP430F5529。 复核 zufv41 复跑 Agent 交接 检查，输出 采样率 96 Hz；依赖 21 项 / 深度 9 层，地址 0x2001283C；并频率 14 MHz。 针对「音频配置与采样率工具」复核 输入边界：配置 zufv41 给出 端口 /dev/ttyUSB0；另线程 YUYV；耗时 76 ms | 校验 0x9258。
+以 D09-N006 zufv41 为基线，参数校验需满足用例 11 个 / 采样率 25 kHz、深度 2 级；并芯片 MSP430F5529。复核 zufv41 复跑 Agent 交接检查，输出采样率 96 Hz；依赖 21 项 / 深度 9 层，地址 0x2001283C；并频率 14 MHz。针对「音频配置与采样率工具」复核输入边界：配置 zufv41 给出端口 /dev/ttyUSB0；另线程 YUYV；耗时 76 ms | 校验 0x9258。
 
-以 D09-N006 zufv41 为基线，审计日志 需满足 偏移 0x0B14，温度 56 °C、覆盖率 65 %；另总线 PWM；并误差 45 % | 掩码 0x8DD4。 复核 zufv41 把「音频配置与采样率工具」的证据归档拆为可复算项，其中 频率 80 Hz，依赖 34 项，用例 32 个 | 芯片 STM32G4 170 MHz。
+以 D09-N006 zufv41 为基线，审计日志需满足偏移 0x0B14，温度 56 °C、覆盖率 65 %；另总线 PWM；并误差 45 % | 掩码 0x8DD4。复核 zufv41 把「音频配置与采样率工具」的证据归档拆为可复算项，其中频率 80 Hz，依赖 34 项，用例 32 个 | 芯片 STM32G4 170 MHz。
 
 - 主题「音频配置与采样率工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N006，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 19 条（D09-N006 / 样本 44 / 阈值 85% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 19 条、阈值 70% 与超时 1700 ms，所有数字仅用于复算基线（D09-N006 / 样本 61 / 阈值 92% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（zufv41）
 
-- R08 配套深化页：[r08-deepen-006-mcp-audio-config-tool.md](r08-deepen-006-mcp-audio-config-tool.md)
-- 同模块 R08 关联页（D09-N009）：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
+- 配套深化页：[r08-deepen-006-mcp-audio-config-tool.md](r08-deepen-006-mcp-audio-config-tool.md)
+- 同模块关联页（D09-N009）：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zufv41）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：显示时序计算工具](./r08-005-mcp-display-timing-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：摄像头寄存器解码工具](./r08-007-mcp-camera-reg-tool.md)

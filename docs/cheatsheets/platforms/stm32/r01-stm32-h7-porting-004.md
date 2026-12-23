@@ -1,15 +1,13 @@
 ---
-title: "STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-H743ZI2 · R01-004）"
-description: "STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器；适用 Nucleo-H743ZI2 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-H743ZI2）"
+description: "STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器；适用 Nucleo-H743ZI2 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 / Nucleo-H743ZI2 / STM32CubeH7 v1.12.1 / HAL v1.12.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-H743ZI2 · R01-004）
+# STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-H743ZI2）
 
-> **适用型号/版本**：STM32H7（代表型号：Nucleo-H743ZI2）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H7（代表型号：Nucleo-H743ZI2）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **量产与恢复路径**：源（STM32F0）源平台：STM32F0；目标（STM32G0）目标平台：STM32G0；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
 2. **引脚/排针映射** — STM32F0 侧：源 STM32F0 代表引脚：PA0、PA1、PA2；STM32G0 侧：目标 STM32G0 代表引脚：PA0、PA1、PA2；从 STM32F0 迁到 STM32G0 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual Rev 6 复核。
 3. **启动配置与下载**：源（STM32F0）STM32F0 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；目标（STM32G0）STM32G0 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；迁移动作/验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
-4. **GPIO 与外设 API** — STM32F0 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；STM32G0 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 STM32F0 迁到 STM32G0 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+4. **GPIO 与外设 API** — STM32F0 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；STM32G0 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；从 STM32F0 迁到 STM32G0 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 5. **错误码与诊断**：源（STM32F0）STM32F0 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；目标（STM32G0）STM32G0 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 6. **引脚复用表与原理图核对** — STM32F0 侧：STM32F0 引脚示例：PA0、PA1、PA2；STM32G0 侧：STM32G0 引脚示例：PA0、PA1、PA2；从 STM32F0 迁到 STM32G0 时执行并验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
 7. **UART/I2C/SPI 外设参数**：源（STM32F0）STM32F0 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；目标（STM32G0）STM32G0 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
@@ -55,7 +53,7 @@ sources:
 | 量产与恢复路径 | 源平台：STM32F0 | 目标平台：STM32G0 | 锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具 |
 | 引脚/排针映射 | 源 STM32F0 代表引脚：PA0、PA1、PA2 | 目标 STM32G0 代表引脚：PA0、PA1、PA2 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual Rev 6 复核 |
 | 启动配置与下载 | STM32F0 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK | STM32G0 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK | 迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式 |
-| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
+| GPIO 与外设 API | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
 | 错误码与诊断 | STM32F0 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target | STM32G0 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 | 引脚复用表与原理图核对 | STM32F0 引脚示例：PA0、PA1、PA2 | STM32G0 引脚示例：PA0、PA1、PA2 | 在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接 |
 
@@ -80,7 +78,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 
 ## 易错点与边界条件
 
-- 易错点：**量产与恢复路径**：源（STM32F0）源平台：STM32F0；目标（STM32G0）目标平台：STM32G0；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。。
+- 易错点：**量产与恢复路径**：源（STM32F0）源平台：STM32F0；目标（STM32G0）目标平台：STM32G0；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32H7 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-h7-porting-002](./r01-stm32-h7-porting-002.md)
+
+---
+
+**上一篇**：[STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/S](./r01-stm32-h7-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：ADC/PWM 模拟](./r01-stm32-h7-porting-005.md)

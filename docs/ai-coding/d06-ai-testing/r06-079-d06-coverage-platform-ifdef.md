@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：平台条件编译 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：平台条件编译：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "platform"]
+title: "覆盖率与盲区治理：平台条件编译的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：平台条件编译：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "platform"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：平台条件编译 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：平台条件编译的分支、条件、状态迁移与异常路径覆盖
 
-示例 ayuj34：掩码 0xE94E；步长 2 B；功率 506 mW；超时 273 ms；校验 0x574C。 核对 ayuj34：样本 57 条，总线 PWM，阈值 71 %，步长 59 KB，偏移 0x2FB7；主题 覆盖率与盲区治理：平台条件编译。 对照 ayuj34：掩码 0xE94E，接口 CAN，温度 18 °C，阈值 93 %，步长 46 B，样本 115 条。
+示例 ayuj34：掩码 0xE94E；步长 2 B；功率 506 mW；超时 273 ms；校验 0x574C。核对 ayuj34：样本 57 条，总线 PWM，阈值 71 %，步长 59 KB，偏移 0x2FB7；主题覆盖率与盲区治理：平台条件编译。对照 ayuj34：掩码 0xE94E，接口 CAN，温度 18 °C，阈值 93 %，步长 46 B，样本 115 条。
 
 ## 适用范围与核验口径（nijdsg）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 ayuj34：接口 DMA，阈值 88 %，电压 2.5 V，总线 ADC，频率 472 kHz。 示例 ayuj34：电压 3.5 V，重试 1 轮，电流 388 mA，步长 43 B，掩码 0x22DF，功率 392 mW。 跟踪 ayuj34：重试 3 轮、偏移 0x041A、阈值 67 %、功率 748 mW、电流 371 mA。
+验收 ayuj34：接口 DMA，阈值 88 %，电压 2.5 V，总线 ADC，频率 472 kHz。示例 ayuj34：电压 3.5 V，重试 1 轮，电流 388 mA，步长 43 B，掩码 0x22DF，功率 392 mW。跟踪 ayuj34：重试 3 轮、偏移 0x041A、阈值 67 %、功率 748 mW、电流 371 mA。
 
 ## 核心要点（8 条）（nijdsg）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k platform_ifdef` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-079） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-079） |
 
-归档 ayuj34：步长 30 KB，接口 UART，频率 567 kHz，总线 UART，重试 1 次。 跟踪 ayuj34：温度 46 °C，功率 162 mW，总线 GPIO，接口 SPI，掩码 0x22DF。 示例 ayuj34：频率 98 kHz、掩码 0xE503、温度 31 °C、超时 132 ms、重试 8 次、电流 713 mA。
+归档 ayuj34：步长 30 KB，接口 UART，频率 567 kHz，总线 UART，重试 1 次。跟踪 ayuj34：温度 46 °C，功率 162 mW，总线 GPIO，接口 SPI，掩码 0x22DF。示例 ayuj34：频率 98 kHz、掩码 0xE503、温度 31 °C、超时 132 ms、重试 8 次、电流 713 mA。
 
 ```python
 # 平台条件编译 分支覆盖（D06-new-079）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 76 --report reports/coverage-platform-ifd
 
 ## 可核验事实清单（10 条）（nijdsg）
 
-- **事实 1：** 记录 D06-new-079：平台条件编译 使用 coverage.py / gcov / llvm-cov，主命令 `pytest --cov=src --cov-branch --cov-fail-under=80`（0x01C5 / 74 ms / 2.8 V / GPIO / E0164 / 核验日期：2026-12-17）（D06-new-079）
+- **事实 1：** 记录 D06-new-079：平台条件编译使用 coverage.py / gcov / llvm-cov，主命令 `pytest --cov=src --cov-branch --cov-fail-under=80`（0x01C5 / 74 ms / 2.8 V / GPIO / E0164 / 核验日期：2026-12-17）（D06-new-079）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「平台条件编译」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x01D9 / 87 ms / 2.9 V / SPI / E0167 / 核验日期：2026-12-17）（D06-new-079）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x0ACE / 100 ms / 3.0 V / ADC / E0170 / 核验日期：2026-12-17）（D06-new-079）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x06CC / 113 ms / 3.1 V / PWM / E0173 / 核验日期：2026-12-17）（D06-new-079）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 76 --report reports/coverage-platform-ifd
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B016 / 104 MHz / 32 ms / 3.4 V / 87% / 86 KB / R06-D06 / E0582 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B016 / 104 MHz / 32 ms / 3.4 V / 87% / 86 KB / E0582 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nijdsg）
 
-配置 ayuj34：掩码 0xE94E，功率 871 mW，接口 UART，电压 2.8 V，总线 UART，步长 59 KB。 复核 ayuj34：频率 682 kHz，温度 43 °C，总线 DMA，偏移 0x8A92，步长 59 B。 跟踪 ayuj34：功率 108 mW、电压 2.3 V、偏移 0x0685、重试 2 轮、时钟 70 MHz；命令 pytest --cov=src --cov-branch --cov-fail-under=80。
+配置 ayuj34：掩码 0xE94E，功率 871 mW，接口 UART，电压 2.8 V，总线 UART，步长 59 KB。复核 ayuj34：频率 682 kHz，温度 43 °C，总线 DMA，偏移 0x8A92，步长 59 B。跟踪 ayuj34：功率 108 mW、电压 2.3 V、偏移 0x0685、重试 2 轮、时钟 70 MHz；命令 pytest --cov=src --cov-branch --cov-fail-under=80。
 
-样例 ayuj34：总线 UART；阈值 60 %；校验 0xAE5B；偏移 0x8A92；重试 6 轮。 基线 ayuj34：频率 174 kHz、超时 105 ms、阈值 81 %、功率 96 mW。 样例 ayuj34：电流 552 mA，时钟 88 MHz，阈值 62 %，频率 54 kHz。
+样例 ayuj34：总线 UART；阈值 60 %；校验 0xAE5B；偏移 0x8A92；重试 6 轮。基线 ayuj34：频率 174 kHz、超时 105 ms、阈值 81 %、功率 96 mW。样例 ayuj34：电流 552 mA，时钟 88 MHz，阈值 62 %，频率 54 kHz。
 
-记录 ayuj34：阈值 89 %，功率 596 mW，步长 8 B，校验 0x90AB，总线 CAN。 核对 ayuj34：电流 319 mA，样本 61 条，超时 279 ms，总线 I2C。 记录 ayuj34：超时 367 ms，掩码 0xE503，电压 2.4 V，温度 64 °C，功率 126 mW。 示例 ayuj34：阈值 62 %，校验 0xFD6A，偏移 0x0685，总线 DMA。 核对 ayuj34：重试 8 轮、接口 SPI、频率 399 kHz、电压 3.2 V。
+记录 ayuj34：阈值 89 %，功率 596 mW，步长 8 B，校验 0x90AB，总线 CAN。核对 ayuj34：电流 319 mA，样本 61 条，超时 279 ms，总线 I2C。记录 ayuj34：超时 367 ms，掩码 0xE503，电压 2.4 V，温度 64 °C，功率 126 mW。示例 ayuj34：阈值 62 %，校验 0xFD6A，偏移 0x0685，总线 DMA。核对 ayuj34：重试 8 轮、接口 SPI、频率 399 kHz、电压 3.2 V。
 
 ## 关联阅读（nijdsg）
 
-- R06 配套深化页：[r06-deepen-079-d06-coverage-platform-ifdef.md](r06-deepen-079-d06-coverage-platform-ifdef.md)
-- 同模块 R06 关联页（D06-new-011）：[r06-011-d06-integration-e2e-mqtt-publish.md](r06-011-d06-integration-e2e-mqtt-publish.md)
+- 配套深化页：[r06-deepen-079-d06-coverage-platform-ifdef.md](r06-deepen-079-d06-coverage-platform-ifdef.md)
+- 同模块关联页（D06-new-011）：[r06-011-d06-integration-e2e-mqtt-publish.md](r06-011-d06-integration-e2e-mqtt-publish.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 tnj02：样本 79 条，阈值 69%，超时 378 ms，校验 0x06F0，I2C 总线 65 MHz，主题 覆盖率与盲区治理：平台条件编译，核验日期 2026-12-17。 记录 tnj02：样本 29 条，阈值 64%，超时 191 ms，校验 0x0EFB，I2C 总线 57 MHz，主题 覆盖率与盲区治理：平台条件编译，核验日期 2026-12-17。 记录 tnj02：样本 15 条，阈值 91%，超时 342 ms，校验 0x0F1B，GPIO 总线 74 MHz，主题 覆盖率与盲区治理：平台条件编译，核验日期 2026-12-17。
+记录 tnj02：样本 79 条，阈值 69%，超时 378 ms，校验 0x06F0，I2C 总线 65 MHz，主题覆盖率与盲区治理：平台条件编译，核验日期 2026-12-17。记录 tnj02：样本 29 条，阈值 64%，超时 191 ms，校验 0x0EFB，I2C 总线 57 MHz，主题覆盖率与盲区治理：平台条件编译，核验日期 2026-12-17。记录 tnj02：样本 15 条，阈值 91%，超时 342 ms，校验 0x0F1B，GPIO 总线 74 MHz，主题覆盖率与盲区治理：平台条件编译，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（nijdsg）
 
-配置 ayuj34：阈值 78 %；掩码 0xE503；总线 CAN；时钟 142 MHz；样本 54 份。 口径 ayuj34：频率 709 kHz，校验 0xFD6A，掩码 0x1347，样本 14 条，接口 DMA。 记录 ayuj34：温度 43 °C，电流 727 mA，步长 63 KB，重试 2 轮。 基线 ayuj34：功率 841 mW，温度 38 °C，时钟 95 MHz，步长 56 B。 提醒 ayuj34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：平台条件编译」记录不符以官方最新页面为准。 核对 ayuj34：记录 D06-new-079 的主题为「覆盖率与盲区治理：平台条件编译」，命令 pytest --cov=src --cov-branch --cov-fail-under=80 的退出码与原始输出需一并归档。
+配置 ayuj34：阈值 78 %；掩码 0xE503；总线 CAN；时钟 142 MHz；样本 54 份。口径 ayuj34：频率 709 kHz，校验 0xFD6A，掩码 0x1347，样本 14 条，接口 DMA。记录 ayuj34：温度 43 °C，电流 727 mA，步长 63 KB，重试 2 轮。基线 ayuj34：功率 841 mW，温度 38 °C，时钟 95 MHz，步长 56 B。提醒 ayuj34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：平台条件编译」记录不符以官方最新页面为准。核对 ayuj34：记录 D06-new-079 的主题为「覆盖率与盲区治理：平台条件编译」，命令 pytest --cov=src --cov-branch --cov-fail-under=80 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：配置矩阵的分支、条件、状态迁移与异常路径覆盖](./r06-078-d06-coverage-config-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：故障恢复路径的分支、条件、状态迁移与异常路径覆盖](./r06-080-d06-coverage-recovery-path.md)

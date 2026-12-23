@@ -1,9 +1,8 @@
 ---
 title: "以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战"
-description: "以太网 PHY/RJ45 链路与 RMII 场景下的Core Dump 与回溯分析：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "eth-phy", "topic/ethernet"]
+description: "以太网 PHY/RJ45 链路与 RMII 场景下的Core Dump 与回溯分析：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # 以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战
 
-「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-073）。 本页按 Core Dump 与回溯分析 组织：验收命令为 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，通过标准为「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。」，核验日期 2026-12-16；算例口径 种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745）。
+「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-073）。本页按 Core Dump 与回溯分析组织：验收命令为 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，通过标准为「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。」，核验日期 2026-12-16；算例口径种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745）。
 
 ## 工程锚点表：以太网 PHY/RJ45 链路与…（D05-new-073）
 
@@ -27,14 +26,14 @@ sources:
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D05-new-073 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D05-new-073 |
 | 主验证命令 | `ip link show eth0 && cat /sys/class/net/eth0/carrier` · 记录 D05-new-073 |
-| 验收指标 | 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。 · 记录 D05-new-073 |
+| 验收指标 | 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。· 记录 D05-new-073 |
 | 适用版本/核验日期 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) /…；核验日期：2026-12-16 · 记录 D05-new-073 |
 
 ## 硬件/网络参数速查：以太网 PHY/RJ45 链路与…（D05-new-073）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D05-new-073） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D05-new-073） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -60,34 +59,34 @@ sources:
 
 ## 适用场景与风险边界：以太网 PHY/RJ45 链路与…（D05-new-073）
 
-围绕「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」（记录 D05-new-073），工程对象是 以太网 PHY/RJ45 链路与 RMII，本轮用 Core Dump 与回溯分析 把现象、证据与验收拆成可复跑步骤，种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745）。（记录 S2153-3288/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2153-3288/2）
+围绕「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」（记录 D05-new-073），工程对象是以太网 PHY/RJ45 链路与 RMII，本轮用 Core Dump 与回溯分析把现象、证据与验收拆成可复跑步骤，种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745）。（记录 S2153-3288/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2153-3288/2）
 
-将 确认 ELF 与固件版本哈希一致，运行 espcoredump/gdb 解析回溯 列为 D05-new-073 的必填证据（编号 S2153-3288）。 具体到 D05-new-073：修复后用同一压力用例回归并确认不再产生新的 coredump。 将 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（D05-new-073） 列为 D05-new-073 的必填证据（编号 S2153-3288）。
+将确认 ELF 与固件版本哈希一致，运行 espcoredump/gdb 解析回溯列为 D05-new-073 的必填证据（编号 S2153-3288）。具体到 D05-new-073：修复后用同一压力用例回归并确认不再产生新的 coredump。将 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（D05-new-073） 列为 D05-new-073 的必填证据（编号 S2153-3288）。
 
-结合 以太网 PHY/RJ45 链路与 RMII 的现场条件，PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D05-new-073）；在 D05-new-073 中以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 复验并登记 S2153-3288。 在 以太网 PHY/RJ45 链路与 RMII 任务里，以太网 FCS 使用 CRC-32 多项式 0x04C11DB7（反射形式 0xEDB88320），初值 0xFFFFFFFF，结果取反并低字节先发送（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（D05-new-073），随后用 D05-new-073/S2153-3288 的记录对照预期。 编号 S2153-3288（D05-new-073）的算例条件：CRC16=0x7199，帧长 121 B，信号 -48 dBm，重试退避 8 s，预算 1073+353 token（USD 0.000745）。
+结合以太网 PHY/RJ45 链路与 RMII 的现场条件，PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D05-new-073）；在 D05-new-073 中以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 复验并登记 S2153-3288。在以太网 PHY/RJ45 链路与 RMII 任务里，以太网 FCS 使用 CRC-32 多项式 0x04C11DB7（反射形式 0xEDB88320），初值 0xFFFFFFFF，结果取反并低字节先发送（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（D05-new-073），随后用 D05-new-073/S2153-3288 的记录对照预期。编号 S2153-3288（D05-new-073）的算例条件：CRC16=0x7199，帧长 121 B，信号 -48 dBm，重试退避 8 s，预算 1073+353 token（USD 0.000745）。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（记录 S2153-3288/3） 本页 D05-new-073 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S2153-3288/4）
 
-在 D05-new-073 的证据表中补一行：espcoredump.py info_corefile -t b64 -c coredump.b64 build/app.elf 可还原任务栈、寄存器与回溯。（D05-new-073）（编号 S2153-3288）。 从风险控制角度，addr2line 需要与固件完全一致的 ELF（同一次构建），否则行号与函数名错误。（D05-new-073）；在 D05-new-073 中把它写成失败注入或回归用例（S2153-3288）。 对 D05-new-073 的验收而言，10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B）；核对通过后登记 S2153-3288。 本页 S2153-3288 复算样例：0x7199（CRC16）、121 B 载荷、-48 dBm、8 s、1073/353 token、USD 0.000745，记录于 D05-new-073。
+在 D05-new-073 的证据表中补一行：espcoredump.py info_corefile -t b64 -c coredump.b64 build/app.elf 可还原任务栈、寄存器与回溯。（D05-new-073）（编号 S2153-3288）。从风险控制角度，addr2line 需要与固件完全一致的 ELF（同一次构建），否则行号与函数名错误。（D05-new-073）；在 D05-new-073 中把它写成失败注入或回归用例（S2153-3288）。对 D05-new-073 的验收而言，10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B）；核对通过后登记 S2153-3288。本页 S2153-3288 复算样例：0x7199（CRC16）、121 B 载荷、-48 dBm、8 s、1073/353 token、USD 0.000745，记录于 D05-new-073。
 
-面向 以太网 PHY/RJ45 链路与 RMII 的「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」（D05-new-073）：先列 Core Dump 与回溯分析 的输入/输出与判定阈值，再运行 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 对照结果。（记录 S2153-3288/5） 示例值核对行（D05-new-073 / S2153-3288）：121 B、CRC16=0x7199、-48 dBm、退避 8 s、token 1073/353、费用 USD 0.000745。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（记录 S2153-3288/6）
+面向以太网 PHY/RJ45 链路与 RMII 的「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」（D05-new-073）：先列 Core Dump 与回溯分析的输入/输出与判定阈值，再运行 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 对照结果。（记录 S2153-3288/5） 示例值核对行（D05-new-073 / S2153-3288）：121 B、CRC16=0x7199、-48 dBm、退避 8 s、token 1073/353、费用 USD 0.000745。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。（记录 S2153-3288/6）
 
-把以下内容写入 D05-new-073 的复现记录：RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms（S2153-3288）。 把上述事实落到 以太网 PHY/RJ45 链路与 RMII 场景：典型故障现象：link down（carrier=0），最终以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 输出复核（D05-new-073 / S2153-3288）。 在 D05-new-073 的证据表中补一行：典型故障现象：高速丢包/CRC 错误增长（编号 S2153-3288）。
+把以下内容写入 D05-new-073 的复现记录：RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms（S2153-3288）。把上述事实落到以太网 PHY/RJ45 链路与 RMII 场景：典型故障现象：link down（carrier=0），最终以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 输出复核（D05-new-073 / S2153-3288）。在 D05-new-073 的证据表中补一行：典型故障现象：高速丢包/CRC 错误增长（编号 S2153-3288）。
 
 ## 交付要点（8 条）（D05-new-073）
 
-1. **范围与完成定义。** 处理「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」时先固定完成定义：以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 复跑并满足「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。」，改动范围限定在 以太网 PHY/RJ45 链路与 RMII，不顺手修改无关模块。 记录 D05-new-073：对象 以太网 PHY/RJ45 链路与 RMII，方法 Core Dump 与回溯分析，验收命令 `ip link show eth0 && cat /sys/class/net/eth0/carrier`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。 本页输入标识 core-dump-eth-phy，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D05-new-073：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D05-new-073：先执行 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。 与异常路径；保留 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-new-073）：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D05-new-073）：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大；次级风险 PHY 地址 strap 冲突。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745） 记录。 边界记录（D05-new-073）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D05-new-073）：下次重跑 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」时先固定完成定义：以 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 复跑并满足「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。」，改动范围限定在以太网 PHY/RJ45 链路与 RMII，不顺手修改无关模块。记录 D05-new-073：对象以太网 PHY/RJ45 链路与 RMII，方法 Core Dump 与回溯分析，验收命令 `ip link show eth0 && cat /sys/class/net/eth0/carrier`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。本页输入标识 core-dump-eth-phy，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D05-new-073：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D05-new-073：先执行 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。与异常路径；保留 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-new-073）：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D05-new-073）：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大；次级风险 PHY 地址 strap 冲突。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745） 记录。边界记录（D05-new-073）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D05-new-073）：下次重跑 `ip link show eth0 && cat /sys/class/net/eth0/carrier`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D05-new-073）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 Core Dump 与回溯分析 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-073）（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与 Core Dump 与回溯分析的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-073）（补充：见「以太网 PHY/RJ45 链路与 RMII的Core Dump 与回溯分析：AI 辅助调试实战」）。
 
 ```bash
 ip link show eth0 && cat /sys/class/net/eth0/carrier
@@ -136,11 +135,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D05-new-073）
 
-- **误区 1：** 把「RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-073）。 纠正：PHY 地址 strap 冲突（记录 D05-new-073）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D05-new-073）。 纠正：网络变压器中心抽头未正确去耦或差分对反接（记录 D05-new-073）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 PHY 地址 strap 冲突，必须保留失败输出与 diff（D05-new-073）。 纠正：用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单（记录 D05-new-073）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745） 仅作口径说明，上板需仪器与环境记录（D05-new-073）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D05-new-073）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-073）。 纠正：PHY 地址 strap 冲突（记录 D05-new-073）。
+- **误区 1：** 把「RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-073）。纠正：PHY 地址 strap 冲突（记录 D05-new-073）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D05-new-073）。纠正：网络变压器中心抽头未正确去耦或差分对反接（记录 D05-new-073）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 PHY 地址 strap 冲突，必须保留失败输出与 diff（D05-new-073）。纠正：用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单（记录 D05-new-073）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2153 示例：帧长 121 B、CRC16=0x7199、RSSI -48 dBm、退避 8 s、输入约 1073 token/输出约 353 token（示例单价折算 USD 0.000745） 仅作口径说明，上板需仪器与环境记录（D05-new-073）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D05-new-073）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-073）。纠正：PHY 地址 strap 冲突（记录 D05-new-073）。
 
 ## 验收检查清单（D05-new-073）
 
@@ -151,13 +150,13 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D05-new-073）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D05-new-073）
 - [ ] 已保存 `ip link show eth0 && cat /sys/class/net/eth0/carrier` 的原始输出、退出码与版本/日期（2026-12-16）（D05-new-073）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D05-new-073）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D05-new-073）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-073）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-073）
 
 ## 相关条目（D05-new-073）
 
-- R05 配套深化页：[r05-deepen-073-core-dump-eth-phy-mcp-perm.md](r05-deepen-073-core-dump-eth-phy-mcp-perm.md)
+- 配套深化页：[r05-deepen-073-core-dump-eth-phy-mcp-perm.md](r05-deepen-073-core-dump-eth-phy-mcp-perm.md)
 - 同模块关联：[r05-070-fix-regression-packet-capture.md](r05-070-fix-regression-packet-capture.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -166,10 +165,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D05-new-073）
 
-以下来源用于「以太网 PHY/RJ45 链路与 RMII的Core Dump…」R05 口径核对（记录 D05-new-073），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「以太网 PHY/RJ45 链路与 RMII的Core Dump…」 口径核对（记录 D05-new-073），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-073）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-073）
 - RFC 894 IP over Ethernet：[https://www.rfc-editor.org/rfc/rfc894.html](https://www.rfc-editor.org/rfc/rfc894.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-073）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-073）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-073）
+
+---
+
+**上一篇**：[面向以太网 PHY的日志分级与断点调试全流程](./r05-072-logs-breakpoints-eth-phy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[以太网 PHY/RJ45 链路与 RMII：Git Bisect 二分定位排错手册](./r05-074-git-bisect-eth-phy.md)

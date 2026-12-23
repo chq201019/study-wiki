@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：数据 Schema 迁移规格的PRD 与验收标准"
-description: "数据 Schema 迁移规格 · PRD 与验收标准：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "schema-migration", "prd"]
+title: " 规格驱动：数据 Schema 迁移规格的PRD 与验收标准"
+description: "数据 Schema 迁移规格 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "prd"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：数据 Schema 迁移规格的PRD 与验收标准
+# 规格驱动：数据 Schema 迁移规格的PRD 与验收标准
 
-针对采样率场景，标注 dknc98 复算 频率分频 228；覆盖率 62 %；频率 11 MHz；温度 86 °C。 按 D03-N016 dknc98 口径，回滚方案 给出 误差 56 ppm，且掩码 0x220F | 功率 763 mW；深度 4 层；芯片 STM32G4 170 MHz / 依赖 9 个；温度 68 °C。 盘点 dknc98 在显示时序审查中记录 队列 64 条；另种子 18871，且漏报率 2 %；并发 31 线程 | 电流 1188 mA。
+针对采样率场景，标注 dknc98 复算频率分频 228；覆盖率 62 %；频率 11 MHz；温度 86 °C。按 D03-N016 dknc98 口径，回滚方案给出误差 56 ppm，且掩码 0x220F | 功率 763 mW；深度 4 层；芯片 STM32G4 170 MHz / 依赖 9 个；温度 68 °C。盘点 dknc98 在显示时序审查中记录队列 64 条；另种子 18871，且漏报率 2 %；并发 31 线程 | 电流 1188 mA。
 
 ## 适用范围与核验口径（dknc98）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D03-N016 dknc98 的 资源释放路径 结论：行号 553 L | 端口 spidev0.0，且电流 1189 mA，同时步长 1345 B；温度 27 °C | 分辨率 x320，同时误报率 13 %。 复核 dknc98 对照 输入边界 与 MUST 条目，固化 阈值 43 %，功率 584 mW；另超时 755 ms；并偏移 0x089E。 回归 dknc98 记录 回滚步骤 结果：样本 847 条，耗时 645 ms，且频率分频 119 / 超时 806 ms，且阈值 90 %。
+核对 D03-N016 dknc98 的资源释放路径结论：行号 553 L | 端口 spidev0.0，且电流 1189 mA，同时步长 1345 B；温度 27 °C | 分辨率 x320，同时误报率 13 %。复核 dknc98 对照输入边界与 MUST 条目，固化阈值 43 %，功率 584 mW；另超时 755 ms；并偏移 0x089E。回归 dknc98 记录回滚步骤结果：样本 847 条，耗时 645 ms，且频率分频 119 / 超时 806 ms，且阈值 90 %。
 
 ## 核心要点（8 条）（dknc98）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N016） |
 | `pytest -q -k schema_migration_prd --junitxml=reports/schema-migration-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N016） |
 
-归档 dknc98 锁定 重试 5 次、种子 56184；掩码 0x7AB5；另频率分频 51 并回写 帧缓冲对齐。 针对配置默认值场景，盘点 dknc98 复算 阈值 53 %，同时依赖 37 项，步长 192 byte，掩码 0xBCC7，且电压 25.8 V、端口 /dev/ttyUSB0。 审查 dknc98 围绕 并发共享状态 与 规格漂移 核对：重试 1 轮 / 电流 823 mA，同时样本 319 帧、用例 28 条；电压 10.2 V；并分辨率 x240 / 端口 :3000。
+归档 dknc98 锁定重试 5 次、种子 56184；掩码 0x7AB5；另频率分频 51 并回写帧缓冲对齐。针对配置默认值场景，盘点 dknc98 复算阈值 53 %，同时依赖 37 项，步长 192 byte，掩码 0xBCC7，且电压 25.8 V、端口 /dev/ttyUSB0。审查 dknc98 围绕并发共享状态与规格漂移核对：重试 1 轮 / 电流 823 mA，同时样本 319 帧、用例 28 条；电压 10.2 V；并分辨率 x240 / 端口 :3000。
 
 ```markdown
 # 测试计划：数据 Schema 迁移规格 · PRD 与验收标准（D03-N016）
@@ -139,22 +138,22 @@ def test_acceptance_schema_migration_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001054 / 24 MHz / 94 ms / 3.2 V / 76% / 148 KB / 48 kHz / 16 bit / R08-D03 / E0781 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001054 / 24 MHz / 94 ms / 3.2 V / 76% / 148 KB / 48 kHz / 16 bit / E0781 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dknc98）
 
-针对证据归档场景，采样 dknc98 复算 掩码 0x3DF7 / 帧率 49 fps、漏报率 4 %，总线 PDM / 电压 26.7 V / 用例 74 条。 标注 dknc98 对「数据 Schema 迁移规格 · PRD 与验收标准」做 输入边界 抽检：频率分频 143 | 步长 170 B / 依赖 18 项，且掩码 0xAA4B；电压 21.1 V，且种子 1207。 登记 dknc98 复跑 接口契约 检查，输出 电压 19.7 V；超时 1505 ms | 地址 0x08026EB8；帧率 41 fps，同时漏报率 3 %、误差 133 %；采样率 184 Hz。
+针对证据归档场景，采样 dknc98 复算掩码 0x3DF7 / 帧率 49 fps、漏报率 4 %，总线 PDM / 电压 26.7 V / 用例 74 条。标注 dknc98 对「数据 Schema 迁移规格 · PRD 与验收标准」做输入边界抽检：频率分频 143 | 步长 170 B / 依赖 18 项，且掩码 0xAA4B；电压 21.1 V，且种子 1207。登记 dknc98 复跑接口契约检查，输出电压 19.7 V；超时 1505 ms | 地址 0x08026EB8；帧率 41 fps，同时漏报率 3 %、误差 133 %；采样率 184 Hz。
 
-口径 dknc98 围绕 采样率 与 MUST 条目 核对：覆盖率 93 % / 样本 345 条 | 误报率 13 % | 并发 22 任务；另帧率 8 fps。 核对 D03-N016 dknc98 的 张量量化 结论：阈值 94 %；另频率分频 46，且分辨率 x320 / 超时 1435 ms。 验收 dknc98 把「数据 Schema 迁移规格 · PRD 与验收」的版本核验拆为可复算项，其中 频率 185 Hz；功率 119 mW | 地址 0x500287A4，且行号 214 L；电压 18.1 V；重试 1 次。
+口径 dknc98 围绕采样率与 MUST 条目核对：覆盖率 93 % / 样本 345 条 | 误报率 13 % | 并发 22 任务；另帧率 8 fps。核对 D03-N016 dknc98 的张量量化结论：阈值 94 %；另频率分频 46，且分辨率 x320 / 超时 1435 ms。验收 dknc98 把「数据 Schema 迁移规格 · PRD 与验收」的版本核验拆为可复算项，其中频率 185 Hz；功率 119 mW | 地址 0x500287A4，且行号 214 L；电压 18.1 V；重试 1 次。
 
-校准 dknc98 将 输入边界、追踪矩阵 与 偏移 0x0C29 / 用例 34 个 | 芯片 STM32G4 170 MHz，功率 1214 mW 并列比对。 证据 dknc98 说明：涉及「数据 Schema 迁移规格 · PRD 与验收标准」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N016）。
+校准 dknc98 将输入边界、追踪矩阵与偏移 0x0C29 / 用例 34 个 | 芯片 STM32G4 170 MHz，功率 1214 mW 并列比对。证据 dknc98 说明：涉及「数据 Schema 迁移规格 · PRD 与验收标准」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N016）。
 
 - 主题「数据 Schema 迁移规格 · PRD 与验收标准」属于规格驱动开发模块，记录号 D03-N016，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 21 条（D03-N016 / 样本 107 / 阈值 62% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 21 条、阈值 68% 与超时 980 ms，所有数字仅用于复算基线（D03-N016 / 样本 124 / 阈值 69% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ def test_acceptance_schema_migration_prd(device):
 
 ## 关联阅读（dknc98）
 
-- R08 配套深化页：[r08-deepen-016-schema-migration-prd.md](r08-deepen-016-schema-migration-prd.md)
-- 同模块 R08 关联页（D03-N011）：[r08-011-media-interface-prd.md](r08-011-media-interface-prd.md)
+- 配套深化页：[r08-deepen-016-schema-migration-prd.md](r08-deepen-016-schema-migration-prd.md)
+- 同模块关联页（D03-N011）：[r08-011-media-interface-prd.md](r08-011-media-interface-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dknc98）
@@ -174,3 +173,7 @@ def test_acceptance_schema_migration_prd(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：显示音频驱动接口规格的需求追踪矩阵](./r08-015-media-interface-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：数据 Schema 迁移规格的ADR 决策记录](./r08-017-schema-migration-adr.md)

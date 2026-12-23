@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：embedded-task-task-brief——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：嵌入式任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "embedded-task", "task-brief", "deepen"]
+title: "深化·上下文与提示工程：embedded-task-task-brief——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：嵌入式任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-021-embedded-task-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：embedded-task-task-brief——人工裁决记录与验收证据
+# 深化·上下文与提示工程：embedded-task-task-brief——人工裁决记录与验收证据
 
-标注 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：轮次 2 次；并耗时 118 ms，阈值 73 %；并行号 835 L，重试 5 次 | 漏报率 4 %，功率 312 mW。 围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 兼容接口 与 权限审计，对照 xmfz78 记录 用例 15 条、并发 8 任务；种子 61592 | 漏报率 0 % | 长度 2603 KB；行号 269 L | 保护率 70 %。 按 D02-D021 口径，溯源 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出 漏报率 3 %，且频率 231 MHz，且地址 0x400D44B2，深度 12 层；并长度 965 byte、队列 34 项 / 超时 771 ms；补充项 日志字段。
+标注 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：；并耗时 118 ms，阈值 73 %；并行号 835 L，重试 5 次 | 漏报率 4 %，功率 312 mW。围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的兼容接口与权限审计，对照 xmfz78 记录用例 15 条、并发 8 任务；种子 61592 | 漏报率 0 % | 长度 2603 KB；行号 269 L | 保护率 70 %。按 D02-D021 口径，溯源 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出漏报率 3 %，且频率 231 MHz，且地址 0x400D44B2，深度 12 层；并长度 965 byte、队列 34 项 / 超时 771 ms；补充项日志字段。
 
 ## 适用范围与核验口径（xmfz78）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的回滚步骤，回归 xmfz78 给出字段 步长 71 B，行号 434 L / 地址 0x400CCA69，依赖 9 项，且缓冲 193 KB，且样本 203 条。 核对 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 测试断言 时记录：地址 0x4004AE90；校验 0xE987；误报率 11 %；电压 21.1 V | 偏移 0x0F76，温度 88 °C；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 基线对比 与 测试断言，复核 xmfz78 记录 偏移 0x0E8A；电流 273 mA；并重试 6 次；温度 35 °C，且轮次 6 轮；样本 228 组。
+针对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的回滚步骤，回归 xmfz78 给出字段步长 71 B，行号 434 L / 地址 0x400CCA69，依赖 9 项，且缓冲 193 KB，且样本 203 条。核对 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的测试断言时记录：地址 0x4004AE90；校验 0xE987；误报率 11 %；电压 21.1 V | 偏移 0x0F76，温度 88 °C；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的基线对比与测试断言，复核 xmfz78 记录偏移 0x0E8A；电流 273 mA；并重试 6 次；温度 35 °C，且；样本 228 组。
 
 ## 核心要点（8 条）（xmfz78）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D021） |
 | `promptfoo eval -c eval_embedded-task-task-brief-21.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D021） |
 
-围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 版本核验 与 配置默认值，复算 xmfz78 记录 覆盖率 82 %，且接口 PWM / 轮次 8 次，且占比 29 %；队列 25 项。 审查 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 回滚步骤 时记录：版本 v8.7.3；端口 :8080；地址 0x400AE44E / 误报率 1 %、占比 35 %，且依赖 15 项；关联命令 promptfoo eval -c r07_prompt.yaml。 样例 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 权限范围 时记录：耗时 58 ms / 行号 810 L | 依赖 4 个；超时 540 ms；电压 29.9 V；温度 80 °C、校验 0x71C1；关联命令 promptfoo eval -c r07_prompt.yaml。
+围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的版本核验与配置默认值，复算 xmfz78 记录覆盖率 82 %，且接口 PWM / 且占比 29 %；队列 25 项。审查 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的回滚步骤时记录：版本 v8.7.3；端口 :8080；地址 0x400AE44E / 误报率 1 %、占比 35 %，且依赖 15 项；关联命令 promptfoo eval -c r07_prompt.yaml。样例 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的权限范围时记录：耗时 58 ms / 行号 810 L | 依赖 4 个；超时 540 ms；电压 29.9 V；温度 80 °C、校验 0x71C1；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ```markdown
-# R07 任务书：深化·人工裁决记录：嵌入式任务书 · 任务书五件套（D02-D021）
+#  任务书：深化·人工裁决记录：嵌入式任务书 · 任务书五件套（D02-D021）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·人工裁决记录：嵌入式任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/embedded_task_task_brief_21.py 与 tests/test_embedded_task_task_brief_21.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B03D / 104 MHz / 71 ms / 3.4 V / 84% / 125 KB / R07-D02 / E0824 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B03D / 104 MHz / 71 ms / 3.4 V / 84% / 125 KB / E0824 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xmfz78）
 
-按 D02-D021 口径，对照 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出 超时 285 ms；电压 5.9 V，地址 0x40048DBD / 占比 28 %；队列 32 项、误差 180 %；补充项 错误路径。 按 D02-D021 口径，采样 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出 长度 3271 KB，且占比 54 %；端口 /dev/ttyACM0、电压 4.5 V；样本 147 份 | 行号 661 L；补充项 权限范围。 抽查 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：功率 41 mW；并接口 SDIO、覆盖率 70 %；误差 135 ppm；保护率 95 %；地址 0x400554E5。
+按 D02-D021 口径，对照 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出超时 285 ms；电压 5.9 V，地址 0x40048DBD / 占比 28 %；队列 32 项、误差 180 %；补充项错误路径。按 D02-D021 口径，采样 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出长度 3271 KB，且占比 54 %；端口 /dev/ttyACM0、电压 4.5 V；样本 147 份 | 行号 661 L；补充项权限范围。抽查 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：功率 41 mW；并接口 SDIO、覆盖率 70 %；误差 135 ppm；保护率 95 %；地址 0x400554E5。
 
-针对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的资源释放路径，跟踪 xmfz78 给出字段 温度 29 °C，超时 522 ms；漏报率 4 %，步长 1 KB；覆盖率 76 %；保护率 89 %。 校准 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：版本 v9.2.6；覆盖率 62 %；温度 44 °C | 并发 7 线程；阈值 66 %。 按 D02-D021 口径，落地 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出 占比 68 %；并种子 35728，且电流 435 mA，缓冲 201 byte；偏移 0x0E01，接口 PWM；补充项 资源释放路径。
+针对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的资源释放路径，跟踪 xmfz78 给出字段温度 29 °C，超时 522 ms；漏报率 4 %，步长 1 KB；覆盖率 76 %；保护率 89 %。校准 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：版本 v9.2.6；覆盖率 62 %；温度 44 °C | 并发 7 线程；阈值 66 %。按 D02-D021 口径，落地 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出占比 68 %；并种子 35728，且电流 435 mA，缓冲 201 byte；偏移 0x0E01，接口 PWM；补充项资源释放路径。
 
-按 D02-D021 口径，核对 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出 校验 0xD0AF，且总线 CAN；并轮次 4 次，依赖 9 项，且阈值 93 %，且频率 64 MHz，用例 28 个，重试 4 轮；补充项 日志字段。 提醒 xmfz78：本页「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D021 记录不符，以官方最新页面为准并登记差异。 演练 xmfz78 在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核 测试断言：阈值 93 %，偏移 0x0C12，样本 199 条；温度 85 °C；并发 10 线程，误差 110 ppm。 配置 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：轮次 1 轮；样本 137 批；并深度 5 级；温度 34 °C，且种子 18737；并超时 629 ms。
+按 D02-D021 口径，核对 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出校验 0xD0AF，且总线 CAN；并依赖 9 项，且阈值 93 %，且频率 64 MHz，用例 28 个，重试 4 轮；补充项日志字段。提醒 xmfz78：本页「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D021 记录不符，以官方最新页面为准并登记差异。演练 xmfz78 在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核测试断言：阈值 93 %，偏移 0x0C12，样本 199 条；温度 85 °C；并发 10 线程，误差 110 ppm。配置 xmfz78（D02-D021）在「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」主题下复核：；样本 137 批；并深度 5 级；温度 34 °C，且种子 18737；并超时 629 ms。
 
 ## 关联阅读（xmfz78）
 
-- R07 基础页：[r07-021-embedded-task-task-brief.md](r07-021-embedded-task-task-brief.md)
-- 同模块 R07 关联页（D02-N018）：[r07-018-spec-task-few-shot.md](r07-018-spec-task-few-shot.md)
+- 基础页：[r07-021-embedded-task-task-brief.md](r07-021-embedded-task-task-brief.md)
+- 同模块关联页（D02-N018）：[r07-018-spec-task-few-shot.md](r07-018-spec-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xmfz78）
 
-围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 JSON Schema 与 输入边界，核对 xmfz78 记录 用例 6 个 / 并发 29 线程、种子 4121；并接口 SDIO；并误差 102 ppm，样本 65 批，掩码 0x6012。 针对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的版本核验，抽查 xmfz78 给出字段 深度 3 层，且覆盖率 94 %；重试 5 次；并阈值 65 % / 占比 55 %、频率 238 MHz；并行号 677 L，且保护率 92 %。 按 D02-D021 口径，样例 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出 占比 38 %；样本 124 批；并偏移 0x02BB，频率 157 kHz，且深度 3 级 / 总线 ADC；补充项 依赖版本。 审查 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 审计证据 时记录：轮次 9 轮，且用例 28 条 / 总线 I2C / 缓冲 8 KB；并偏移 0x0DE5 | 并发 22 线程 | 种子 17210；关联命令 promptfoo eval -c r07_prompt.yaml。
+围绕「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的 JSON Schema 与输入边界，核对 xmfz78 记录用例 6 个 / 并发 29 线程、种子 4121；并接口 SDIO；并误差 102 ppm，样本 65 批，掩码 0x6012。针对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的版本核验，抽查 xmfz78 给出字段深度 3 层，且覆盖率 94 %；重试 5 次；并阈值 65 % / 占比 55 %、频率 238 MHz；并行号 677 L，且保护率 92 %。按 D02-D021 口径，样例 xmfz78 对「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」给出占比 38 %；样本 124 批；并偏移 0x02BB，频率 157 kHz，且深度 3 级 / 总线 ADC；补充项依赖版本。审查 xmfz78 检查「深化·人工裁决记录：嵌入式任务书 · 任务书五件套」的审计证据时记录：且用例 28 条 / 总线 I2C / 缓冲 8 KB；并偏移 0x0DE5 | 并发 22 线程 | 种子 17210；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：spec-task-injection-gate——静态规则落地](./r07-deepen-020-spec-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：重构拆步任务书的任务书五件套](./r08-001-refactor-task-task-brief.md)

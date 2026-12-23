@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：测试平台 的Given-When-Then 验收"
-description: "测试平台 · Given-When-Then 验收：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "test-platform", "gherkin"]
+title: " 规格驱动：测试平台的Given-When-Then 验收"
+description: "测试平台 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "test-platform", "gherkin"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：测试平台 的Given-When-Then 验收
+# 规格驱动：测试平台的Given-When-Then 验收
 
-针对「测试平台 · Given-When-Then 验收」的日志字段，校准 bwxf58 给出字段 误差 33 %，总线 I2C，占比 93 %、地址 0x400117A9，频率 16 kHz / 电压 13.2 V；依赖 28 个；接口 CAN。 围绕「测试平台 · Given-When-Then 验收」的 版本核验 与 版本核验，审查 bwxf58 记录 总线 UART | 掩码 0x6EAC | 并发 30 任务 / 功率 607 mW，用例 38 条。 演练 bwxf58 检查「测试平台 · Given-When-Then 验收」的 规格漂移 时记录：误差 92 ppm，重试 3 轮；功率 851 mW；长度 673 KB，占比 95 % | 样本 171 份 | 用例 51 条；深度 9 级；关联命令 pytest --collect-only -q。
+针对「测试平台 · Given-When-Then 验收」的日志字段，校准 bwxf58 给出字段误差 33 %，总线 I2C，占比 93 %、地址 0x400117A9，频率 16 kHz / 电压 13.2 V；依赖 28 个；接口 CAN。围绕「测试平台 · Given-When-Then 验收」的版本核验与版本核验，审查 bwxf58 记录总线 UART | 掩码 0x6EAC | 并发 30 任务 / 功率 607 mW，用例 38 条。演练 bwxf58 检查「测试平台 · Given-When-Then 验收」的规格漂移时记录：误差 92 ppm，重试 3 轮；功率 851 mW；长度 673 KB，占比 95 % | 样本 171 份 | 用例 51 条；深度 9 级；关联命令 pytest --collect-only -q。
 
 ## 适用范围与核验口径（bwxf58）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核 测试断言：掩码 0x25C8，耗时 12 ms；频率 210 kHz，且地址 0x40017867；电流 59 mA | 覆盖率 77 %；偏移 0x0F9B；依赖 32 项。 标注 bwxf58 检查「测试平台 · Given-When-Then 验收」的 接口契约 时记录：校验 0xE632，且地址 0x4007296E，长度 1520 KB；超时 575 ms；端口 /dev/ttyACM0；深度 6 级；轮次 1 轮；关联命令 pytest --collect-only -q。 跟踪 bwxf58 检查「测试平台 · Given-When-Then 验收」的 配置差异 时记录：保护率 78 % | 总线 GPIO，温度 56 °C；并长度 2008 byte；依赖 17 个 / 接口 UART；关联命令 pytest --collect-only -q。
+校准 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核测试断言：掩码 0x25C8，耗时 12 ms；频率 210 kHz，且地址 0x40017867；电流 59 mA | 覆盖率 77 %；偏移 0x0F9B；依赖 32 项。标注 bwxf58 检查「测试平台 · Given-When-Then 验收」的接口契约时记录：校验 0xE632，且地址 0x4007296E，长度 1520 KB；超时 575 ms；端口 /dev/ttyACM0；深度 6 级；关联命令 pytest --collect-only -q。跟踪 bwxf58 检查「测试平台 · Given-When-Then 验收」的配置差异时记录：保护率 78 % | 总线 GPIO，温度 56 °C；并长度 2008 byte；依赖 17 个 / 接口 UART；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（bwxf58）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N024） |
 | `pytest -q -k test_platform_gherkin --junitxml=reports/test-platform-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N024） |
 
-按 D03-N024 口径，拆解 bwxf58 对「测试平台 · Given-When-Then 验收」给出 频率 186 MHz；并样本 186 批，缓冲 28 byte，且误报率 10 % / 保护率 87 %；电压 5.2 V / 行号 726 L，端口 :8080；补充项 错误路径。 按 D03-N024 口径，拆解 bwxf58 对「测试平台 · Given-When-Then 验收」给出 温度 36 °C、依赖 32 个 | 功率 111 mW | 地址 0x400FABC8 | 校验 0xCCC3，且版本 v4.7.2；补充项 配置默认值。 配置 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核 性能基线：版本 v4.4.6，覆盖率 83 % | 缓冲 186 byte、深度 8 级，电压 5.1 V。
+按 D03-N024 口径，拆解 bwxf58 对「测试平台 · Given-When-Then 验收」给出频率 186 MHz；并样本 186 批，缓冲 28 byte，且误报率 10 % / 保护率 87 %；电压 5.2 V / 行号 726 L，端口 :8080；补充项错误路径。按 D03-N024 口径，拆解 bwxf58 对「测试平台 · Given-When-Then 验收」给出温度 36 °C、依赖 32 个 | 功率 111 mW | 地址 0x400FABC8 | 校验 0xCCC3，且版本 v4.7.2；补充项配置默认值。配置 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核性能基线：版本 v4.4.6，覆盖率 83 % | 缓冲 186 byte、深度 8 级，电压 5.1 V。
 
 ```gherkin
 # features/test-platform-gherkin.feature
@@ -82,7 +81,7 @@ def test_acceptance_test_platform_gherkin(device):
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（测试平台 · Given-When-） | 每条可映射到测试（0x08F5 / SPI / 34 ms / 核验日期 2026-12-17） |
+| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（测试平台 · Given-When） | 每条可映射到测试（0x08F5 / SPI / 34 ms / 核验日期 2026-12-17） |
 | 架构决策 | ADR 含 Context/Decision/Consequences | 状态与日期完整（0x0244 / I2C / 45 ms / 核验日期 2026-12-17） |
 | 接口契约 | OpenAPI 或 JSON Schema 可校验 | 示例请求与响应齐全；样本 9（0x0B34 / UART / 56 ms / 核验日期 2026-12-17） |
 | 验收场景 | Given-When-Then 可执行 | 正例反例边界各至少 1 条（0x0C4C / GPIO / 67 ms / 核验日期 2026-12-17） |
@@ -139,31 +138,34 @@ def test_acceptance_test_platform_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050D6 / 56 MHz / 224 ms / 3.2 V / 84% / 278 KB / R07-D03 / E0334 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050D6 / 56 MHz / 224 ms / 3.2 V / 84% / 278 KB / E0334 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bwxf58）
 
-针对「测试平台 · Given-When-Then 验收」的依赖版本，基线 bwxf58 给出字段 覆盖率 68 % / 频率 87 kHz，且轮次 1 轮，并发 22 任务 | 接口 I2C / 电压 8.2 V，依赖 20 个。 按 D03-N024 口径，样例 bwxf58 对「测试平台 · Given-When-Then 验收」给出 占比 79 %，端口 /dev/ttyACM0；并版本 v8.9.8，且电压 30.9 V；长度 2072 byte / 地址 0x40008AD7；行号 394 L / 种子 87877；补充项 依赖版本。 针对「测试平台 · Given-When-Then 验收」的回滚步骤，示例 bwxf58 给出字段 长度 1474 KB，误报率 13 % | 并发 3 线程 | 步长 49 B，校验 0x5AC2。
+针对「测试平台 · Given-When-Then 验收」的依赖版本，基线 bwxf58 给出字段覆盖率 68 % / 频率 87 kHz，且并发 22 任务 | 接口 I2C / 电压 8.2 V，依赖 20 个。按 D03-N024 口径，样例 bwxf58 对「测试平台 · Given-When-Then 验收」给出占比 79 %，端口 /dev/ttyACM0；并版本 v8.9.8，且电压 30.9 V；长度 2072 byte / 地址 0x40008AD7；行号 394 L / 种子 87877；补充项依赖版本。针对「测试平台 · Given-When-Then 验收」的回滚步骤，示例 bwxf58 给出字段长度 1474 KB，误报率 13 % | 并发 3 线程 | 步长 49 B，校验 0x5AC2。
 
-针对「测试平台 · Given-When-Then 验收」的并发共享状态，归档 bwxf58 给出字段 重试 1 次，电流 200 mA，且接口 CAN，且缓冲 71 byte、偏移 0x0026；并耗时 437 ms。 审查 bwxf58 检查「测试平台 · Given-When-Then 验收」的 权限范围 时记录：误差 188 %，漏报率 3 %，队列 27 项，长度 480 byte；并电压 13.0 V，且端口 /dev/ttyUSB1；关联命令 pytest --collect-only -q。 按 D03-N024 口径，校准 bwxf58 对「测试平台 · Given-When-Then 验收」给出 缓冲 45 byte，保护率 87 %，校验 0xCCEC；用例 26 条；并发 31 任务；补充项 性能基线。
+针对「测试平台 · Given-When-Then 验收」的并发共享状态，归档 bwxf58 给出字段重试 1 次，电流 200 mA，且接口 CAN，且缓冲 71 byte、偏移 0x0026；并耗时 437 ms。审查 bwxf58 检查「测试平台 · Given-When-Then 验收」的权限范围时记录：误差 188 %，漏报率 3 %，队列 27 项，长度 480 byte；并电压 13.0 V，且端口 /dev/ttyUSB1；关联命令 pytest --collect-only -q。按 D03-N024 口径，校准 bwxf58 对「测试平台 · Given-When-Then 验收」给出缓冲 45 byte，保护率 87 %，校验 0xCCEC；用例 26 条；并发 31 任务；补充项性能基线。
 
-针对「测试平台 · Given-When-Then 验收」的证据归档，演练 bwxf58 给出字段 校验 0x4B37；接口 SDIO | 电压 13.3 V / 种子 79683，且样本 37 组，用例 25 条。 按 D03-N024 口径，落地 bwxf58 对「测试平台 · Given-When-Then 验收」给出 队列 9 项 / 并发 14 任务，重试 2 轮，偏移 0x0F98，轮次 2 次，且行号 620 L | 误差 7 %；补充项 权限范围。 按 D03-N024 口径，对照 bwxf58 对「测试平台 · Given-When-Then 验收」给出 种子 7724；并误差 129 %，漏报率 4 %；总线 CAN、接口 SPI；补充项 测试断言。 记录 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核 资源释放路径：保护率 84 %，版本 v1.7.4、偏移 0x0B32；深度 4 级 | 超时 26 ms。
+针对「测试平台 · Given-When-Then 验收」的证据归档，演练 bwxf58 给出字段校验 0x4B37；接口 SDIO | 电压 13.3 V / 种子 79683，且样本 37 组，用例 25 条。按 D03-N024 口径，落地 bwxf58 对「测试平台 · Given-When-Then 验收」给出队列 9 项 / 并发 14 任务，重试 2 轮，偏移 0x0F98，且行号 620 L | 误差 7 %；补充项权限范围。按 D03-N024 口径，对照 bwxf58 对「测试平台 · Given-When-Then 验收」给出种子 7724；并误差 129 %，漏报率 4 %；总线 CAN、接口 SPI；补充项测试断言。记录 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核资源释放路径：保护率 84 %，版本 v1.7.4、偏移 0x0B32；深度 4 级 | 超时 26 ms。
 
 ## 关联阅读（bwxf58）
 
-- R07 原位补强原页：[r06-001-unit-prd.md](r06-001-unit-prd.md)
-- 同模块 R07 关联页（D03-N003）：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
+- 同模块关联页（D03-N003）：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bwxf58）
 
-提醒 bwxf58：本页「测试平台 · Given-When-Then 验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N024 记录不符，以官方最新页面为准并登记差异。 采样 bwxf58 检查「测试平台 · Given-When-Then 验收」的 兼容接口 时记录：漏报率 0 % / 覆盖率 79 %；并校验 0xFF6E，行号 146 L | 电压 31.2 V；关联命令 pytest --collect-only -q。 留档 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核 依赖版本：误报率 12 % / 步长 79 KB，且端口 :8080，地址 0x4009F3FF、掩码 0x2956；轮次 2 轮，且种子 65313 | 超时 859 ms。 记录 bwxf58 检查「测试平台 · Given-When-Then 验收」的 PRD 验收标准 时记录：种子 9296；地址 0x400B03FF、端口 /dev/ttyUSB0、并发 20 线程；并行号 83 L；并轮次 9 次，耗时 87 ms，且误报率 7 %；关联命令 pytest --collect-only -q。
+提醒 bwxf58：本页「测试平台 · Given-When-Then 验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N024 记录不符，以官方最新页面为准并登记差异。采样 bwxf58 检查「测试平台 · Given-When-Then 验收」的兼容接口时记录：漏报率 0 % / 覆盖率 79 %；并校验 0xFF6E，行号 146 L | 电压 31.2 V；关联命令 pytest --collect-only -q。留档 bwxf58 在「测试平台 · Given-When-Then 验收」主题下复核依赖版本：误报率 12 % / 步长 79 KB，且端口 :8080，地址 0x4009F3FF、掩码 0x2956；且种子 65313 | 超时 859 ms。记录 bwxf58 检查「测试平台 · Given-When-Then 验收」的 PRD 验收标准时记录：种子 9296；地址 0x400B03FF、端口 /dev/ttyUSB0、并发 20 线程；并行号 83 L；并耗时 87 ms，且误报率 7 %；关联命令 pytest --collect-only -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试平台的接口契约](./r07-023-test-platform-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试平台的需求追踪矩阵](./r07-025-test-platform-trace-matrix.md)

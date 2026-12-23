@@ -1,16 +1,12 @@
 ---
-title: "C11 模块与 Crate r06-s22：cargo package 文件清单与 include exclude"
-description: "C11 模块与 Crate r06-s22：cargo package 文件清单与 include exclude：cargo package 文件清单与 include exclude（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate cargo package 文件清单与 include exclude"
+description: "C11 模块与 Crate r06-s22：cargo package 文件清单与 include exclude：cargo package 文件清单与 include exclude（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -27,7 +23,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s22：cargo package 文件清单与 include exclude
+# C11 模块与 Crate cargo package 文件清单与 include exclude
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s22｜主题：cargo package 文件清单与 include exclude
 
@@ -77,7 +73,7 @@ verified_at: "2026-12-17"
 
 ### 本节关键事实核对（cargo package 文件清单与 include exclude）
 
-1. 事实核对：围绕「cargo package 文件清单与 include exclude」，build.rs 打印 cargo:rustc-link-search=native=路径 可追加原生库搜索目录，与「cargo package 文件清单与 include exclude」的规则对照，打印 cargo:rerun-if-env-changed=VAR 监听环境变量，该结论已在 rustc 1.85.0 与 edition 2024 环境核对。
+1. 事实核对：围绕「cargo package 文件清单与 include exclude」，build.rs 打印 cargo:rustc-link-search=native=路径可追加原生库搜索目录，与「cargo package 文件清单与 include exclude」的规则对照，打印 cargo:rerun-if-env-changed=VAR 监听环境变量，该结论已在 rustc 1.85.0 与 edition 2024 环境核对。
 2. 边界说明：对「cargo package 文件清单与 include exclude」做测试应覆盖以下规则，workspace.dependencies 声明公共版本，这一点对「cargo package 文件清单与 include exclude」同样关键，成员用 dep.workspace = true 继承，回到「cargo package 文件清单与 include exclude」的验收清单，可避免多 crate 依赖版本漂移，失败样例要保留为回归用例。
 3. 可核验要点：学习「cargo package 文件清单与 include exclude」需要记住lib 目标适合被测试与二进制复用，这也是「cargo package 文件清单与 include exclude」要守住的边界，src/bin 或 [[bin]] 定义入口，回到「cargo package 文件清单与 include exclude」的验收清单，cargo build --bin 只构建指定可执行文件，若行为不符先检查工具链与输入边界。
 4. 教学要点：讲「cargo package 文件清单与 include exclude」时先说明cargo publish --dry-run 会打包并检查清单字段与路径，回到「cargo package 文件清单与 include exclude」的验收清单，不实际发布到 crates.io，这也是「cargo package 文件清单与 include exclude」要守住的边界，适合发布前本地验收，再让学习者用一个反例验证边界。
@@ -149,13 +145,13 @@ fn main() {
 
 ## 常见错误与排查
 
-1. 「cargo package 文件清单与 include exclude」的调试经验表明：模块私有项没有通过 pub use 暴露，外部调用方只能写又长又脆的内部路径 先缩小复现范围，再判断是规则误用还是逻辑错误。
+1. 「cargo package 文件清单与 include exclude」的调试经验表明：模块私有项没有通过 pub use 暴露，外部调用方只能写又长又脆的内部路径先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-2. 运行「cargo package 文件清单与 include exclude」相关命令前，先确认没有：workspace 成员之间版本约束不一致，cargo tree 中出现同一内部 crate 的多个版本 否则本机输出无法代表目标结论。
+2. 运行「cargo package 文件清单与 include exclude」相关命令前，先确认没有：workspace 成员之间版本约束不一致，cargo tree 中出现同一内部 crate 的多个版本否则本机输出无法代表目标结论。
 
-3. 「cargo package 文件清单与 include exclude」的边界风险包括：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译 在示例中刻意复现它有助于理解编译器反馈。
+3. 「cargo package 文件清单与 include exclude」的边界风险包括：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译在示例中刻意复现它有助于理解编译器反馈。
 
-4. 对「cargo package 文件清单与 include exclude」做回归检查时，关注这一条：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致 避免在重构中重新引入。
+4. 对「cargo package 文件清单与 include exclude」做回归检查时，关注这一条：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致避免在重构中重新引入。
 
 围绕「cargo package 文件清单与 include exclude」的常见坑与编译错误，对照「cargo package 文件清单与 include exclude」要点时，先核对「cargo package 文件清单与 include exclude」的诊断线索，在「cargo package 文件清单与 include exclude」场景里，再回到「cargo package 文件清单与 include exclude」的构建与运行结果逐项排查。
 
@@ -223,3 +219,7 @@ fn main() {
 ---
 
 **资料来源与核验**，测试「cargo package 文件清单与 include exclude」边界时，关于「cargo package 文件清单与 include exclude」，整理「cargo package 文件清单与 include exclude」笔记时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「cargo package 文件清单与 include exclude」命令以 rustc 1.85 与 edition 2024 为准，复盘「cargo package 文件清单与 include exclude」时，核对「cargo package 文件清单与 include exclude」的寄存器、引脚或时钟时，讲清「cargo package 文件清单与 include exclude」时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s21-semver-breaking-major-policy](./r06-s21-semver-breaking-major-policy.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s23-cargo-publish-dry-run-accept](./r06-s23-cargo-publish-dry-run-accept.md)

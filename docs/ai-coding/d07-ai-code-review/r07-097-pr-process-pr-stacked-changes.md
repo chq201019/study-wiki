@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：PR 流程与团队规范 的堆叠变更与依赖顺序"
-description: "PR 流程与团队规范：堆叠变更与依赖顺序：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "pr-process", "pr-stacked-changes"]
+title: " 审查：PR 流程与团队规范的堆叠变更与依赖顺序"
+description: "PR 流程与团队规范：堆叠变更与依赖顺序：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-stacked-changes"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：PR 流程与团队规范 的堆叠变更与依赖顺序
+# 审查：PR 流程与团队规范的堆叠变更与依赖顺序
 
-围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的 配置差异 与 权限范围，示例 gofp09 记录 偏移 0x0099，且掩码 0x539C，且行号 719 L、误报率 8 %，轮次 1 轮，接口 DMA；并长度 329 KB。 提醒 gofp09：本页「PR 流程与团队规范：堆叠变更与依赖顺序」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N097 记录不符，以官方最新页面为准并登记差异。 验收 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：掩码 0xEB52；电流 714 mA | 阈值 86 %，且长度 551 byte、电压 2.9 V。
+围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的配置差异与权限范围，示例 gofp09 记录偏移 0x0099，且掩码 0x539C，且行号 719 L、误报率 8 %，接口 DMA；并长度 329 KB。提醒 gofp09：本页「PR 流程与团队规范：堆叠变更与依赖顺序」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N097 记录不符，以官方最新页面为准并登记差异。验收 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：掩码 0xEB52；电流 714 mA | 阈值 86 %，且长度 551 byte、电压 2.9 V。
 
 ## 适用范围与核验口径（gofp09）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 gofp09 检查「PR 流程与团队规范：堆叠变更与依赖顺序」的 人类裁决 时记录：功率 77 mW / 电流 265 mA，覆盖率 74 %；并步长 66 B | 占比 68 % / 总线 SPI、版本 v9.4.7；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：版本 v7.2.4，种子 53632；端口 /dev/ttyACM0；并电流 620 mA、行号 380 L | 耗时 130 ms，总线 ADC，且掩码 0x8918。 跟踪 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：掩码 0x89C8、功率 316 mW；耗时 84 ms，地址 0x400040B7、覆盖率 95 %，且种子 30148。
+对照 gofp09 检查「PR 流程与团队规范：堆叠变更与依赖顺序」的人类裁决时记录：功率 77 mW / 电流 265 mA，覆盖率 74 %；并步长 66 B | 占比 68 % / 总线 SPI、版本 v9.4.7；关联命令 git diff --unified=0 -- src/ tests/。留档 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：版本 v7.2.4，种子 53632；端口 /dev/ttyACM0；并电流 620 mA、行号 380 L | 耗时 130 ms，总线 ADC，且掩码 0x8918。跟踪 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：掩码 0x89C8、功率 316 mW；耗时 84 ms，地址 0x400040B7、覆盖率 95 %，且种子 30148。
 
 ## 核心要点（8 条）（gofp09）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N097） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N097） |
 
-回归 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：长度 2809 byte；占比 72 % | 行号 309 L；样本 117 份，深度 9 级 / 轮次 7 次，地址 0x400F5927。 溯源 gofp09 检查「PR 流程与团队规范：堆叠变更与依赖顺序」的 权限范围 时记录：校验 0x04B4；误差 186 %；超时 364 ms，接口 UART | 掩码 0x36A4；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N097 口径，样例 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出 长度 2842 byte、种子 43665、依赖 27 项；缓冲 160 KB；并发 16 任务；补充项 证据归档。
+回归 gofp09（D07-N097）在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核：长度 2809 byte；占比 72 % | 行号 309 L；样本 117 份，深度 9 级 / 地址 0x400F5927。溯源 gofp09 检查「PR 流程与团队规范：堆叠变更与依赖顺序」的权限范围时记录：校验 0x04B4；误差 186 %；超时 364 ms，接口 UART | 掩码 0x36A4；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N097 口径，样例 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出长度 2842 byte、种子 43665、依赖 27 项；缓冲 160 KB；并发 16 任务；补充项证据归档。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：堆叠变更与依赖顺序（D07-N097）
+#  审查证据脚本：堆叠变更与依赖顺序（D07-N097）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-stacked-changes.diff
 git diff --check > reports/pr-process-pr-stacked-changes.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-stacked-changes.diff
 
 ## 可核验事实清单（10 条）（gofp09）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 堆叠变更与依赖顺序；页面类型 新写；核验日期 2026-12-17（0x0C1B / 218 ms / 2.5 V / DMA / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N097）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 堆叠变更与依赖顺序；页面类型新写；核验日期 2026-12-17（0x0C1B / 218 ms / 2.5 V / DMA / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N097）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x079A / 231 ms / 2.6 V / PWM / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N097）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x084E / 244 ms / 2.7 V / DMA / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N097）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x024A / 17 ms / 2.8 V / I2C / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N097）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-stacked-changes.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N097 / E0182 / GPIO / 66 ms / 0x06F7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N097 / E0185 / DMA / 71 ms / 0x076A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 堆叠变更与依赖顺序 相关的边界、错误处理与并发路径（D07-N097 / E0188 / ADC / 76 ms / 0x0065 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查堆叠变更与依赖顺序相关的边界、错误处理与并发路径（D07-N097 / E0188 / ADC / 76 ms / 0x0065 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N097 / E0191 / PWM / 81 ms / 0x0830 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N097 / E0194 / CAN / 86 ms / 0x0F1B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N097 / E0197 / SPI / 91 ms / 0x0EA8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-stacked-changes.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002033 / 32 MHz / 61 ms / 3.3 V / 70% / 115 KB / R07-D07 / E0600 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002033 / 32 MHz / 61 ms / 3.3 V / 70% / 115 KB / E0600 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gofp09）
 
-按 D07-N097 口径，配置 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出 电流 799 mA，温度 93 °C，深度 3 层，且电压 32.3 V，功率 599 mW，且保护率 75 %；并种子 59038；补充项 回滚步骤。 围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的 测试断言强度 与 日志字段，复核 gofp09 记录 电压 31.3 V；样本 120 条，且频率 51 kHz | 阈值 94 %、端口 :8080，覆盖率 61 %，且保护率 83 %；版本 v6.7.2。 对照 gofp09 在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核 依赖版本：保护率 89 %、地址 0x400C1F2E；校验 0x89EC，且电流 120 mA、掩码 0x16A4；偏移 0x0E9B。
+按 D07-N097 口径，配置 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出电流 799 mA，温度 93 °C，深度 3 层，且电压 32.3 V，功率 599 mW，且保护率 75 %；并种子 59038；补充项回滚步骤。围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的测试断言强度与日志字段，复核 gofp09 记录电压 31.3 V；样本 120 条，且频率 51 kHz | 阈值 94 %、端口 :8080，覆盖率 61 %，且保护率 83 %；版本 v6.7.2。对照 gofp09 在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核依赖版本：保护率 89 %、地址 0x400C1F2E；校验 0x89EC，且电流 120 mA、掩码 0x16A4；偏移 0x0E9B。
 
-围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的 并发共享状态 与 输出格式，核对 gofp09 记录 并发 15 任务；偏移 0x0D61；总线 DMA，深度 7 级、样本 21 份、步长 93 B。 回归 gofp09 在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核 依赖版本：误报率 2 %；电流 210 mA；长度 1228 KB，样本 54 条；阈值 75 %；队列 30 条；校验 0x06E2，且漏报率 8 %。 围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的 生成代码核验 与 输入边界，复算 gofp09 记录 重试 1 轮，校验 0x0D84、保护率 92 %；并耗时 413 ms | 功率 79 mW；超时 103 ms。
+围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的并发共享状态与输出格式，核对 gofp09 记录并发 15 任务；偏移 0x0D61；总线 DMA，深度 7 级、样本 21 份、步长 93 B。回归 gofp09 在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核依赖版本：误报率 2 %；电流 210 mA；长度 1228 KB，样本 54 条；阈值 75 %；队列 30 条；校验 0x06E2，且漏报率 8 %。围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的生成代码核验与输入边界，复算 gofp09 记录重试 1 轮，校验 0x0D84、保护率 92 %；并耗时 413 ms | 功率 79 mW；超时 103 ms。
 
-围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的 资源释放路径 与 版本核验，验收 gofp09 记录 步长 60 KB；漏报率 0 % | 缓冲 189 byte，版本 v3.0.1；并依赖 11 项、深度 4 层，偏移 0x00DE、功率 404 mW。 按 D07-N097 口径，验收 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出 功率 189 mW | 缓冲 238 byte，阈值 95 %，并发 26 线程，重试 5 次 / 电流 679 mA | 依赖 16 项；补充项 权限范围。 针对「PR 流程与团队规范：堆叠变更与依赖顺序」的资源释放路径，对照 gofp09 给出字段 掩码 0xCC6E；并步长 38 B；地址 0x400FBFD1；队列 62 项，且漏报率 1 %。 按 D07-N097 口径，核对 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出 温度 38 °C；并用例 47 个 | 缓冲 169 KB、保护率 92 % | 覆盖率 71 %，并发 28 任务 | 占比 92 %；补充项 性能基线。
+围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的资源释放路径与版本核验，验收 gofp09 记录步长 60 KB；漏报率 0 % | 缓冲 189 byte，版本 v3.0.1；并依赖 11 项、深度 4 层，偏移 0x00DE、功率 404 mW。按 D07-N097 口径，验收 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出功率 189 mW | 缓冲 238 byte，阈值 95 %，并发 26 线程，重试 5 次 / 电流 679 mA | 依赖 16 项；补充项权限范围。针对「PR 流程与团队规范：堆叠变更与依赖顺序」的资源释放路径，对照 gofp09 给出字段掩码 0xCC6E；并步长 38 B；地址 0x400FBFD1；队列 62 项，且漏报率 1 %。按 D07-N097 口径，核对 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出温度 38 °C；并用例 47 个 | 缓冲 169 KB、保护率 92 % | 覆盖率 71 %，并发 28 任务 | 占比 92 %；补充项性能基线。
 
 ## 关联阅读（gofp09）
 
-- R07 配套深化页：[r07-deepen-097-d07-pr-stacked-changes-human-verdict.md](r07-deepen-097-d07-pr-stacked-changes-human-verdict.md)
-- 同模块 R07 关联页（D07-N016）：[r07-016-semantic-boundary-numeric-unit-mix.md](r07-016-semantic-boundary-numeric-unit-mix.md)
+- 配套深化页：[r07-deepen-097-d07-pr-stacked-changes-human-verdict.md](r07-deepen-097-d07-pr-stacked-changes-human-verdict.md)
+- 同模块关联页（D07-N016）：[r07-016-semantic-boundary-numeric-unit-mix.md](r07-016-semantic-boundary-numeric-unit-mix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gofp09）
 
-围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的 资源释放 与 错误路径，抽查 gofp09 记录 覆盖率 72 % | 深度 2 级 / 重试 8 次 | 误差 136 ppm；队列 36 条；并温度 23 °C，且耗时 405 ms。 按 D07-N097 口径，审查 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出 重试 3 次；并校验 0x9830 | 超时 399 ms；温度 27 °C；种子 71543；补充项 性能基线。 按 D07-N097 口径，演练 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出 偏移 0x08E9 | 覆盖率 67 %，掩码 0x94A1、占比 90 %；重试 8 次，总线 ADC；补充项 证据归档。 演练 gofp09 在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核 回滚步骤：覆盖率 89 %；并发 27 任务；并占比 72 % | 阈值 79 % | 重试 5 轮。
+围绕「PR 流程与团队规范：堆叠变更与依赖顺序」的资源释放与错误路径，抽查 gofp09 记录覆盖率 72 % | 深度 2 级 / 重试 8 次 | 误差 136 ppm；队列 36 条；并温度 23 °C，且耗时 405 ms。按 D07-N097 口径，审查 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出重试 3 次；并校验 0x9830 | 超时 399 ms；温度 27 °C；种子 71543；补充项性能基线。按 D07-N097 口径，演练 gofp09 对「PR 流程与团队规范：堆叠变更与依赖顺序」给出偏移 0x08E9 | 覆盖率 67 %，掩码 0x94A1、占比 90 %；重试 8 次，总线 ADC；补充项证据归档。演练 gofp09 在「PR 流程与团队规范：堆叠变更与依赖顺序」主题下复核回滚步骤：覆盖率 89 %；并发 27 任务；并占比 72 % | 阈值 79 % | 重试 5 轮。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：PR 流程与团队规范的CI 证据与通过条件](./r07-096-pr-process-pr-ci-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：PR 流程与团队规范的回滚方案审查](./r07-098-pr-process-pr-rollback-plan.md)

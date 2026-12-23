@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：并发与竞态 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "并发与竞态 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "concurrency-race", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：并发与竞态的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "并发与竞态 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-023-concurrency-race-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：并发与竞态 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：并发与竞态的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-核对 nunn07：电压 1.9 V，重试 6 轮，校验 0x0F0D，总线 DMA。 记录 nunn07：频率 218 kHz；功率 199 mW；校验 0x0F0D；电流 514 mA；温度 26 °C；主题 并发与竞态 · 假设迭代与二分定位。 复核 nunn07：时钟 26 MHz；校验 0x5C25；掩码 0xB384；功率 840 mW。
+核对 nunn07：电压 1.9 V，重试 6 轮，校验 0x0F0D，总线 DMA。记录 nunn07：频率 218 kHz；功率 199 mW；校验 0x0F0D；电流 514 mA；温度 26 °C；主题并发与竞态 · 假设迭代与二分定位。复核 nunn07：时钟 26 MHz；校验 0x5C25；掩码 0xB384；功率 840 mW。
 
 ## 适用范围与核验口径（afkgpk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 nunn07：频率 544 kHz；偏移 0x4D1D；总线 UART；样本 92 组；温度 23 °C；步长 52 KB。 样例 nunn07：超时 600 ms；温度 45 °C；电压 2.9 V；重试 2 次；阈值 63 %；频率 525 kHz。 配置 nunn07：电压 2.0 V；步长 10 KB；样本 119 组；电流 481 mA；温度 62 °C。
+验收 nunn07：频率 544 kHz；偏移 0x4D1D；总线 UART；样本 92 组；温度 23 °C；步长 52 KB。样例 nunn07：超时 600 ms；温度 45 °C；电压 2.9 V；重试 2 次；阈值 63 %；频率 525 kHz。配置 nunn07：电压 2.0 V；步长 10 KB；样本 119 组；电流 481 mA；温度 62 °C。
 
 ## 核心要点（8 条）（afkgpk）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-023） |
 | `pytest -q -k concurrency_race_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-023） |
 
-记录 nunn07：总线 I2C、步长 38 B、电压 3.5 V、样本 91 份、温度 74 °C、超时 520 ms。 样例 nunn07：超时 441 ms；校验 0x5C25；步长 37 KB；时钟 219 MHz；频率 228 kHz；功率 686 mW。 跟踪 nunn07：电流 29 mA；接口 I2C；总线 UART；阈值 79 %；样本 50 份；掩码 0x4D36。
+记录 nunn07：总线 I2C、步长 38 B、电压 3.5 V、样本 91 份、温度 74 °C、超时 520 ms。样例 nunn07：超时 441 ms；校验 0x5C25；步长 37 KB；时钟 219 MHz；频率 228 kHz；功率 686 mW。跟踪 nunn07：电流 29 mA；接口 I2C；总线 UART；阈值 79 %；样本 50 份；掩码 0x4D36。
 
 ```python
 # 主题：并发与竞态 · 假设迭代与二分定位（D05-deepen-023）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0DD / 128 MHz / 231 ms / 3.3 V / 69% / 285 KB / R06-D05 / E0669 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0DD / 128 MHz / 231 ms / 3.3 V / 69% / 285 KB / E0669 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（afkgpk）
 
-对照 nunn07：温度 47 °C；掩码 0x1D61；重试 8 次；总线 PWM；频率 368 kHz；电压 2.3 V。 配置 nunn07：重试 7 次；电压 3.1 V；频率 705 kHz；校验 0xBDB2。 复核 nunn07：功率 305 mW；校验 0x5C25；温度 78 °C；电压 3.4 V；偏移 0xC478；样本 108 条；命令 pytest -q -x --tb=short。
+对照 nunn07：温度 47 °C；掩码 0x1D61；重试 8 次；总线 PWM；频率 368 kHz；电压 2.3 V。配置 nunn07：重试 7 次；电压 3.1 V；频率 705 kHz；校验 0xBDB2。复核 nunn07：功率 305 mW；校验 0x5C25；温度 78 °C；电压 3.4 V；偏移 0xC478；样本 108 条；命令 pytest -q -x --tb=short。
 
-对照 nunn07：总线 ADC；偏移 0x4D1D；重试 2 轮；接口 SPI；步长 33 B；阈值 95 %。 样例 nunn07：样本 26 条，时钟 67 MHz，重试 7 次，校验 0xBDB2。 口径 nunn07：偏移 0xFCB7；接口 I2C；温度 68 °C；频率 58 kHz；功率 336 mW；阈值 57 %。
+对照 nunn07：总线 ADC；偏移 0x4D1D；重试 2 轮；接口 SPI；步长 33 B；阈值 95 %。样例 nunn07：样本 26 条，时钟 67 MHz，重试 7 次，校验 0xBDB2。口径 nunn07：偏移 0xFCB7；接口 I2C；温度 68 °C；频率 58 kHz；功率 336 mW；阈值 57 %。
 
-样例 nunn07：重试 4 次、样本 98 组、掩码 0xB384、温度 49 °C。 口径 nunn07：功率 60 mW；校验 0x5C25；样本 32 条；步长 30 B；温度 60 °C。 示例 nunn07：重试 1 次、时钟 22 MHz、功率 595 mW、温度 77 °C、阈值 87 %。 核对 nunn07：样本 25 份；电压 3.4 V；温度 34 °C；功率 713 mW；总线 SPI；超时 476 ms。 口径 nunn07：校验 0xC4AA，功率 581 mW，超时 99 ms，掩码 0xB6C9，时钟 59 MHz。
+样例 nunn07：重试 4 次、样本 98 组、掩码 0xB384、温度 49 °C。口径 nunn07：功率 60 mW；校验 0x5C25；样本 32 条；步长 30 B；温度 60 °C。示例 nunn07：重试 1 次、时钟 22 MHz、功率 595 mW、温度 77 °C、阈值 87 %。核对 nunn07：样本 25 份；电压 3.4 V；温度 34 °C；功率 713 mW；总线 SPI；超时 476 ms。口径 nunn07：校验 0xC4AA，功率 581 mW，超时 99 ms，掩码 0xB6C9，时钟 59 MHz。
 
 ## 关联阅读（afkgpk）
 
-- R06 基础页：[r06-023-concurrency-race-hypothesis-bisect.md](r06-023-concurrency-race-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-018）：[r06-018-flaky-repro-context-pack.md](r06-018-flaky-repro-context-pack.md)
+- 基础页：[r06-023-concurrency-race-hypothesis-bisect.md](r06-023-concurrency-race-hypothesis-bisect.md)
+- 同模块关联页（D05-new-018）：[r06-018-flaky-repro-context-pack.md](r06-018-flaky-repro-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（afkgpk）
 
-归档 nunn07：温度 74 °C，阈值 59 %，样本 25 组，步长 26 B，重试 4 轮。 配置 nunn07：超时 199 ms，掩码 0x1D61，阈值 77 %，频率 776 kHz，电压 2.2 V，功率 118 mW。 核对 nunn07：重试 6 轮、校验 0x5C25、电流 44 mA、频率 96 kHz、电压 2.9 V、步长 62 B。 核对 nunn07：样本 12 份；功率 415 mW；掩码 0xB384；超时 519 ms。 提醒 nunn07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 nunn07：记录 D05-deepen-023 的主题为「并发与竞态 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+归档 nunn07：温度 74 °C，阈值 59 %，样本 25 组，步长 26 B，重试 4 轮。配置 nunn07：超时 199 ms，掩码 0x1D61，阈值 77 %，频率 776 kHz，电压 2.2 V，功率 118 mW。核对 nunn07：重试 6 轮、校验 0x5C25、电流 44 mA、频率 96 kHz、电压 2.9 V、步长 62 B。核对 nunn07：样本 12 份；功率 415 mW；掩码 0xB384；超时 519 ms。提醒 nunn07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 nunn07：记录 D05-deepen-023 的主题为「并发与竞态 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：并发与竞态的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-022-concurrency-race-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：并发与竞态的调试上下文打包与修复验证—— 失败案例、复现验证与清单](./r06-deepen-024-concurrency-race-context-pack.md)

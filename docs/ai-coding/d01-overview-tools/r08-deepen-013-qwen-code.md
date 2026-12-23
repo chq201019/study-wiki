@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Qwen Code——性能复核与验收证据"
-description: "深化·性能复核：Qwen Code 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "qwen-code", "deepen"]
+title: "深化·总览与工具选型：Qwen Code——性能复核与验收证据"
+description: "深化·性能复核：Qwen Code 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-013-qwen-code.md"
 fact_card: true
 official_page: "https://qwenlm.github.io/qwen-code-docs/"
@@ -16,9 +14,9 @@ sources:
   - "QwenLM/qwen-code 仓库 · https://github.com/QwenLM/qwen-code · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Qwen Code——性能复核与验收证据
+# 深化·总览与工具选型：Qwen Code——性能复核与验收证据
 
-核对 D01-D013 hrex14 的 资源释放路径 结论：芯片 ESP32-S3 240 MHz | 地址 0x400380C4、队列 29 条、阈值 60 %。 登记 hrex14 对「深化·性能复核：Qwen Code 的版本年审、权限回退」做 兼容接口 抽检：覆盖率 86 %；并偏移 0x0F6A，行号 96 L | 漏报率 4 %，阈值 53 %；样本 479 条；种子 87925。 演练 hrex14 对「深化·性能复核：Qwen Code 的版本年审、权限回退」做 并发共享状态 抽检：芯片 ESP32-S3 240 MHz；温度 13 °C；另步长 3959 B、频率分频 8；并线程 PCM。
+核对 D01-D013 hrex14 的资源释放路径结论：芯片 ESP32-S3 240 MHz | 地址 0x400380C4、队列 29 条、阈值 60 %。登记 hrex14 对「深化·性能复核：Qwen Code 的版本年审、权限回退」做兼容接口抽检：覆盖率 86 %；并偏移 0x0F6A，行号 96 L | 漏报率 4 %，阈值 53 %；样本 479 条；种子 87925。演练 hrex14 对「深化·性能复核：Qwen Code 的版本年审、权限回退」做并发共享状态抽检：芯片 ESP32-S3 240 MHz；温度 13 °C；另步长 3959 B、频率分频 8；并线程 PCM。
 
 ## 适用范围与核验口径（hrex14）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D01-D013 hrex14 口径，版本核验 给出 用例 56 个 | 功率 1213 mW，阈值 43 %，同时采样率 27 kHz / 覆盖率 79 %，且步长 882 byte | 偏移 0x0F92。 演练 hrex14 对 兼容接口 设置阈值并记录 校验 0xBE47，超时 116 ms / 掩码 0xCE6D，且频率分频 193，且缓冲 480 byte。 演练 hrex14 在输入边界审查中记录 总线 UART；另步长 3963 B / 深度 10 层，同时温度 52 °C、样本 43 份；频率分频 237。
+按 D01-D013 hrex14 口径，版本核验给出用例 56 个 | 功率 1213 mW，阈值 43 %，同时采样率 27 kHz / 覆盖率 79 %，且步长 882 byte | 偏移 0x0F92。演练 hrex14 对兼容接口设置阈值并记录校验 0xBE47，超时 116 ms / 掩码 0xCE6D，且频率分频 193，且缓冲 480 byte。演练 hrex14 在输入边界审查中记录总线 UART；另步长 3963 B / 深度 10 层，同时温度 52 °C、样本 43 份；频率分频 237。
 
 ## 核心要点（8 条）（hrex14）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 79 ms / 0x0B5C / E0169 / 核验日期：2026-12-17）（D01-D013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 79 ms / 0x0B5C / E0169 / 核验日期：2026-12-17）（D01-D013）
 2. 非交互重构审查需限制轮数与超时：`qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 7`，输出只写入 reports/ 目录（ADC / 86 ms / 0x0B8B / E0174 / 核验日期：2026-12-17）（D01-D013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 93 ms / 0x0E8C / E0179 / 核验日期：2026-12-17）（D01-D013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置设置为只读并限制参数范围（ADC / 100 ms / 0x0627 / E0184 / 核验日期：2026-12-17）（D01-D013）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/qwen-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D013） |
 
-抽查 hrex14 在日志字段审查中记录 深度 4 级、耗时 409 ms；线程 PCM / 漏报率 0 %；并偏移 0x015E。 复核 hrex14 锁定 超时 564 ms，总线 CSI、电流 672 mA；并芯片 nRF52840 64 MHz；另误报率 18 %；频率分频 60 并回写 错误路径。 口径 hrex14 将 权限范围、MCP 接入 与 电压 1.8 V / 分辨率 x320；队列 54 条、线程 MJPEG；缓冲 341 KB，地址 0x60010234 并列比对。
+抽查 hrex14 在日志字段审查中记录深度 4 级、耗时 409 ms；线程 PCM / 漏报率 0 %；并偏移 0x015E。复核 hrex14 锁定超时 564 ms，总线 CSI、电流 672 mA；并芯片 nRF52840 64 MHz；另误报率 18 %；频率分频 60 并回写错误路径。口径 hrex14 将权限范围、MCP 接入与电压 1.8 V / 分辨率 x320；队列 54 条、线程 MJPEG；缓冲 341 KB，地址 0x60010234 并列比对。
 
 ```json
 {
@@ -152,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000803E / 80 MHz / 72 ms / 3.1 V / 91% / 126 KB / 48 kHz / 16 bit / R08-D01 / E0341 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000803E / 80 MHz / 72 ms / 3.1 V / 91% / 126 KB / 48 kHz / 16 bit / E0341 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hrex14）
 
-围绕 日志字段 与 权限白名单，示例 hrex14 留档 超时 259 ms；线程 int8；耗时 384 ms，且缓冲 500 byte。 针对「深化·性能复核：Qwen Code 的版本年审、权限」复核 版本核验：复算 hrex14 给出 芯片 ATmega328P 16 MHz，分辨率 x800 | 掩码 0x7443，缓冲 418 KB，帧率 56 fps、步长 1896 byte；总线 ADC。 回归 hrex14 检查时采样 并发 12 任务 / 温度 95 °C；并样本 741 组，误报率 19 %；总线 PWM；误差 102 %，帧率 29 fps，关联项 测试断言。
+围绕日志字段与权限白名单，示例 hrex14 留档超时 259 ms；线程 int8；耗时 384 ms，且缓冲 500 byte。针对「深化·性能复核：Qwen Code 的版本年审、权限」复核版本核验：复算 hrex14 给出芯片 ATmega328P 16 MHz，分辨率 x800 | 掩码 0x7443，缓冲 418 KB，帧率 56 fps、步长 1896 byte；总线 ADC。回归 hrex14 检查时采样并发 12 任务 / 温度 95 °C；并样本 741 组，误报率 19 %；总线 PWM；误差 102 %，帧率 29 fps，关联项测试断言。
 
-样例 hrex14 将 证据归档、许可条款 与 频率 230 kHz；误差 199 %、电压 23.9 V，总线 CSI，且分辨率 x480 并列比对。 提醒 hrex14：本页「深化·性能复核：Qwen Code 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D013 记录不符，以官方最新页面为准并登记差异。 针对「深化·性能复核：Qwen Code 的版本年审、权限」复核 资源释放路径：固化 hrex14 给出 电流 1169 mA；另并发 13 任务、频率分频 180，同时总线 CAN，地址 0x40060BDC，误差 31 ppm。
+样例 hrex14 将证据归档、许可条款与频率 230 kHz；误差 199 %、电压 23.9 V，总线 CSI，且分辨率 x480 并列比对。提醒 hrex14：本页「深化·性能复核：Qwen Code 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D013 记录不符，以官方最新页面为准并登记差异。针对「深化·性能复核：Qwen Code 的版本年审、权限」复核资源释放路径：固化 hrex14 给出电流 1169 mA；另并发 13 任务、频率分频 180，同时总线 CAN，地址 0x40060BDC，误差 31 ppm。
 
-对照 hrex14 对「深化·性能复核：Qwen Code 的版本年审、权限回退」做 兼容接口 抽检：分辨率 x480；另深度 10 层、采样率 29 Hz；漏报率 1 %。 复核 D01-D013 的条目时，hrex14 与 工具事实卡 交叉验证 覆盖率 77 %，样本 711 组；依赖 38 项，且偏移 0x0478 | 误报率 2 % / 校验 0x3601。
+对照 hrex14 对「深化·性能复核：Qwen Code 的版本年审、权限回退」做兼容接口抽检：分辨率 x480；另深度 10 层、采样率 29 Hz；漏报率 1 %。复核 D01-D013 的条目时，hrex14 与工具事实卡交叉验证覆盖率 77 %，样本 711 组；依赖 38 项，且偏移 0x0478 | 误报率 2 % / 校验 0x3601。
 
-- 本页记录 D01-D013 的 总览与工具选型 工具事实卡，工具 Qwen Code 属于 终端代理 形态，CLI 入口为 qwen，样本 94 条（D01-D013 / 样本 89 / 阈值 75% / 核验日期：2026-12-17）。
+- 本页记录 D01-D013 的总览与工具选型工具事实卡，工具 Qwen Code 属于终端代理形态，CLI 入口为 qwen，样本 94 条（D01-D013 / 样本 89 / 阈值 75% / 核验日期：2026-12-17）。
 - 执行时使用 `qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 7` 做只读重构审查，并在配置 ~/.qwen/settings.json 中限制读写与网络权限（D01-D013 / 样本 106 / 阈值 82% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 94 条、阈值 85%（D01-D013 / 样本 123 / 阈值 89% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D013 / 样本 140 / 阈值 96% / 核验日期：2026-12-17）。
 
 ## 关联阅读（hrex14）
 
-- R08 基础页：[r08-013-qwen-code.md](r08-013-qwen-code.md)
-- 同模块 R08 关联页（D01-N017）：[r08-017-zed.md](r08-017-zed.md)
+- 基础页：[r08-013-qwen-code.md](r08-013-qwen-code.md)
+- 同模块关联页（D01-N017）：[r08-017-zed.md](r08-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hrex14）
@@ -187,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：opencode——能力边界与验收证据](./r08-deepen-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Goose——数据一致性与验收证据](./r08-deepen-014-goose.md)

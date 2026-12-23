@@ -1,15 +1,13 @@
 ---
-title: "nRF52 模块接线速查表：microSD（SPI）（nRF52840 Dongle (PCA10059) · R01-002）"
-description: "nRF52 模块接线速查表：microSD（SPI）；适用 nRF52840 Dongle (PCA10059) 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52 模块接线速查表：microSD（SPI）（nRF52840 Dongle (PCA10059)）"
+description: "nRF52 模块接线速查表：microSD（SPI）；适用 nRF52840 Dongle (PCA10059) 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle (PCA10059) / nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF52 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# nRF52 模块接线速查表：microSD（SPI）（nRF52840 Dongle (PCA10059) · R01-002）
+# nRF52 模块接线速查表：microSD（SPI）（nRF52840 Dongle (PCA10059)）
 
-> **适用型号/版本**：nRF52（代表型号：nRF52840 Dongle (PCA10059)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52（代表型号：nRF52840 Dongle (PCA10059)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **NFC 天线/标签**：推荐接线 P0.09/P0.10→NFC 线圈（按型号），并联调谐电容；电气要求：NFC-A 13.56MHz；线圈电感/电容匹配按参考设计；施工提示：使用 NFCT 时引脚不可 GPIO；Zephyr NFC API；天线远离金属。
 5. **HX711 称重** 接线：VCC→3.3/5V，GND→GND，DT→GPIO，SCK→GPIO；电平/上拉/供电约束：模块逻辑按供电；AVDD 噪声；注意：GPIO 位操作/超采样；去噪校准；低功耗设备注意唤醒；上电前用万用表核对 VCC-GND 不短路。
 6. **DHT22/DHT11** — VCC→3V3/5V，GND→GND，DATA→GPIO + 4.7kΩ 上拉；边界条件：3.3V 更安全；5V 输出需分压；易错点：软件时序/定时器；读间隔；Zephyr sensor 自定义；首次接线先只接电源与地，确认无发热再接入信号线。
-7. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声；施工提示：Zephyr PWM/GPIO；nRF52 PWM 实例；电池供电电流预算。
+7. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声；施工提示：Zephyr PWM/GPIO；nRF52 PWM 实例；电池供电电流预算。
 8. **MPU6050** 接线：VCC→3V3，GND→GND，SDA→P0.26，SCL→P0.27；INT→GPIO；电平/上拉/供电约束：3.3V；地址 0x68/0x69；注意：TWIM 读写与中断；nRF52 供电 3.3V 逻辑非 5V；上电前用万用表核对 VCC-GND 不短路。
 9. **INA219 / ADS1115** — VCC→3V3，GND→GND，SDA→P0.26，SCL→P0.27；边界条件：3.3V；地址可配；易错点：TWIM 读写；Zephyr sensor；输入量程；首次接线先只接电源与地，确认无发热再接入信号线。
 10. **BME280/BMP280**：推荐接线 VCC→3V3，GND→GND，SDA→P0.26，SCL→P0.27；电气要求：3.3V；地址 0x76/0x77；施工提示：Zephyr sensor API 或自定义 TWIM 驱动；注意 DK 上 P0.26/27 是否有其他占用。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF52 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-nrf52-wiring-008](./r01-nrf52-wiring-008.md)
+
+---
+
+**上一篇**：[nRF52 模块接线速查表：GPS NEO-6M（nRF52840-DK (PCA10056)](./r01-nrf52-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 模块接线速查表：MPU6050（nRF52-DK (PCA10040) ·](./r01-nrf52-wiring-003.md)

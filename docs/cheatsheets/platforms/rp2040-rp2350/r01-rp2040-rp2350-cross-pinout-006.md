@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 引脚映射速查表：GP26–GP28（Pico W vs Pico 2 W · R01-006）"
-description: "RP2040/RP2350 跨代 引脚映射速查表：GP26–GP28；适用 Pico W vs Pico 2 W 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代引脚映射速查表：GP26–GP28（Pico W vs Pico 2 W）"
+description: "RP2040/RP2350 跨代引脚映射速查表：GP26–GP28；适用 Pico W vs Pico 2 W 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / Pico W vs Pico 2 W / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 引脚映射速查表：GP26–GP28（Pico W vs Pico 2 W · R01-006）
+# RP2040/RP2350 跨代引脚映射速查表：GP26–GP28（Pico W vs Pico 2 W）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Pico W vs Pico 2 W）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Pico W vs Pico 2 W）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| GP26–GP28 | ADC0–ADC2（两代 12-bit SAR） | 模拟输入仍为 0–3.3V；RP2350 ADC 通道/配置寄存器有差异，使用 SDK 抽象 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| PIO 资源 | RP2040: PIO0/PIO1（8 状态机）；RP2350: PIO0/PIO1/PIO2（12 状态机） | 指令内存仍每 PIO 32 条；迁移时检查 PIO 实例/状态机与引脚映射；RP2350 支持更多 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| HSTX（仅 RP2350） | RP2350 高速串行输出（DVI/数据输出） | 专用引脚/时钟配置；Pico 2 是否引出按板卡；RP2040 无 HSTX，PIO DVI 方案不同 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| 时钟 | RP2040 133MHz / RP2350 150MHz（Arm 或 RISC-V） | 延时循环、PIO 时钟分频与 UART 波特率需按主频重新计算 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| BOOTSEL / RUN / SWD | UF2 下载 / 复位 / 调试接口 | 两代调试排针兼容；RP2350 支持 Arm/RISC-V 双架构与 TrustZone 安全启动 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| SDK 兼容 | pico-sdk v2.x 同时支持 RP2040/RP2350 | 使用 'pico_set_platform'/board 选择目标；检查第三方库是否支持 RP2350 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
+| GP26–GP28 | ADC0–ADC2（两代 12-bit SAR） | 模拟输入仍为 0–3.3V；RP2350 ADC 通道/配置寄存器有差异，使用 SDK 抽象 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| PIO 资源 | RP2040: PIO0/PIO1（8 状态机）；RP2350: PIO0/PIO1/PIO2（12 状态机） | 指令内存仍每 PIO 32 条；迁移时检查 PIO 实例/状态机与引脚映射；RP2350 支持更多 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| HSTX（仅 RP2350） | RP2350 高速串行输出（DVI/数据输出） | 专用引脚/时钟配置；Pico 2 是否引出按板卡；RP2040 无 HSTX，PIO DVI 方案不同 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| 时钟 | RP2040 133MHz / RP2350 150MHz（Arm 或 RISC-V） | 延时循环、PIO 时钟分频与 UART 波特率需按主频重新计算 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| BOOTSEL / RUN / SWD | UF2 下载 / 复位 / 调试接口 | 两代调试排针兼容；RP2350 支持 Arm/RISC-V 双架构与 TrustZone 安全启动 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| SDK 兼容 | pico-sdk v2.x 同时支持 RP2040/RP2350 | 使用 'pico_set_platform'/board 选择目标；检查第三方库是否支持 RP2350 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，R01）
+// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，）
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
 int main(void) {
@@ -82,13 +80,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-排查 RP2040/RP2350 跨代 的「GP26–GP28」问题时，先对照本表确认 Pico W vs Pico 2 W 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 RP2040/RP2350 跨代的「GP26–GP28」问题时，先对照本表确认 Pico W vs Pico 2 W 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：模拟输入仍为 0–3.3V；RP2350 ADC 通道/配置寄存器有差异，使用 SDK 抽象。
 - 边界条件：指令内存仍每 PIO 32 条；迁移时检查 PIO 实例/状态机与引脚映射；RP2350 支持更多。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -112,3 +110,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rp2040-rp2350-cross-pinout-001](./r01-rp2040-rp2350-cross-pinout-001.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代引脚映射速查表：BOOTSEL / RUN / SWD（RP2](./r01-rp2040-rp2350-cross-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代引脚映射速查表：电气与驱动能力（RP2040/RP2350 跨](./r01-rp2040-rp2350-cross-pinout-007.md)

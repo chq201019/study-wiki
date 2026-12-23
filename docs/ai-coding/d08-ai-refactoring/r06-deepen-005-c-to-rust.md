@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：C 到 Rust 迁移——R06 失败案例、复现验证与清单"
-description: "C 到 Rust 迁移：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "c", "deepen"]
+title: "深化：AI 辅助重构与迁移：C 到 Rust 迁移—— 失败案例、复现验证与清单"
+description: "C 到 Rust 迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "c"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-005-c-to-rust.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：C 到 Rust 迁移——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：C 到 Rust 迁移—— 失败案例、复现验证与清单
 
-基线 uvin79：阈值 87 %；校验 0xDC15；功率 822 mW；时钟 33 MHz。 验收 uvin79：时钟 119 MHz；温度 94 °C；接口 PWM；掩码 0xDB86；阈值 78 %；主题 C 到 Rust 迁移。 配置 uvin79：校验 0x1BFA、功率 442 mW、温度 47 °C、总线 PWM、掩码 0x00CE、电压 1.8 V。
+基线 uvin79：阈值 87 %；校验 0xDC15；功率 822 mW；时钟 33 MHz。验收 uvin79：时钟 119 MHz；温度 94 °C；接口 PWM；掩码 0xDB86；阈值 78 %；主题 C 到 Rust 迁移。配置 uvin79：校验 0x1BFA、功率 442 mW、温度 47 °C、总线 PWM、掩码 0x00CE、电压 1.8 V。
 
 ## 适用范围与核验口径（fozitm）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 uvin79：阈值 75 %；超时 131 ms；掩码 0x37E4；总线 GPIO；接口 UART；电流 740 mA。 口径 uvin79：功率 170 mW；接口 DMA；掩码 0x37E4；偏移 0x5DBE；总线 ADC。 口径 uvin79：电流 587 mA，接口 GPIO，掩码 0x37E4，总线 ADC，功率 548 mW，重试 6 轮。
+口径 uvin79：阈值 75 %；超时 131 ms；掩码 0x37E4；总线 GPIO；接口 UART；电流 740 mA。口径 uvin79：功率 170 mW；接口 DMA；掩码 0x37E4；偏移 0x5DBE；总线 ADC。口径 uvin79：电流 587 mA，接口 GPIO，掩码 0x37E4，总线 ADC，功率 548 mW，重试 6 轮。
 
 ## 核心要点（8 条）（fozitm）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-005） |
 | `pytest -q tests/test_c_to_rust.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-005） |
 
-示例 uvin79：接口 SPI；电流 862 mA；温度 71 °C；总线 GPIO；电压 2.8 V。 基线 uvin79：阈值 66 %；温度 91 °C；超时 133 ms；步长 44 KB；校验 0xAFC3；样本 81 份。 核对 uvin79：步长 44 B；接口 PWM；时钟 48 MHz；频率 691 kHz；重试 6 轮；阈值 80 %。
+示例 uvin79：接口 SPI；电流 862 mA；温度 71 °C；总线 GPIO；电压 2.8 V。基线 uvin79：阈值 66 %；温度 91 °C；超时 133 ms；步长 44 KB；校验 0xAFC3；样本 81 份。核对 uvin79：步长 44 B；接口 PWM；时钟 48 MHz；频率 691 kHz；重试 6 轮；阈值 80 %。
 
 ```bash
 # 主题：C 到 Rust 迁移（D08-deepen-005）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050E0 / 56 MHz / 234 ms / 3.2 V / 80% / 288 KB / R06-D08 / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050E0 / 56 MHz / 234 ms / 3.2 V / 80% / 288 KB / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fozitm）
 
-配置 uvin79：偏移 0x8AF8、总线 PWM、时钟 208 MHz、阈值 77 %、校验 0xAFC3。 口径 uvin79：步长 11 KB；时钟 62 MHz；重试 5 次；掩码 0xDB86；电压 2.3 V。 示例 uvin79：频率 263 kHz，样本 63 组，温度 65 °C，时钟 22 MHz；命令 pytest -q。
+配置 uvin79：偏移 0x8AF8、总线 PWM、时钟 208 MHz、阈值 77 %、校验 0xAFC3。口径 uvin79：步长 11 KB；时钟 62 MHz；重试 5 次；掩码 0xDB86；电压 2.3 V。示例 uvin79：频率 263 kHz，样本 63 组，温度 65 °C，时钟 22 MHz；命令 pytest -q。
 
-复核 uvin79：校验 0x1BFA、总线 DMA、偏移 0xECD9、电压 2.1 V。 核对 uvin79：频率 322 kHz、校验 0xDC15、温度 58 °C、偏移 0x5DBE、时钟 73 MHz、样本 56 条。 复核 uvin79：时钟 101 MHz、步长 60 KB、接口 DMA、总线 SPI、阈值 89 %。
+复核 uvin79：校验 0x1BFA、总线 DMA、偏移 0xECD9、电压 2.1 V。核对 uvin79：频率 322 kHz、校验 0xDC15、温度 58 °C、偏移 0x5DBE、时钟 73 MHz、样本 56 条。复核 uvin79：时钟 101 MHz、步长 60 KB、接口 DMA、总线 SPI、阈值 89 %。
 
-口径 uvin79：阈值 89 %，接口 SPI，校验 0x69D5，电压 3.3 V，掩码 0x00CE，电流 150 mA。 验收 uvin79：步长 49 KB，校验 0xDC15，偏移 0xECD9，功率 306 mW，掩码 0x00CE，频率 198 kHz。 配置 uvin79：总线 GPIO；步长 12 KB；频率 791 kHz；时钟 239 MHz；校验 0xAFC3；偏移 0x84FB。 验收 uvin79：样本 78 组，偏移 0x652A，电流 681 mA，超时 138 ms，频率 413 kHz，阈值 68 %。 样例 uvin79：功率 531 mW，校验 0xDC15，时钟 128 MHz，温度 44 °C，阈值 72 %。
+口径 uvin79：阈值 89 %，接口 SPI，校验 0x69D5，电压 3.3 V，掩码 0x00CE，电流 150 mA。验收 uvin79：步长 49 KB，校验 0xDC15，偏移 0xECD9，功率 306 mW，掩码 0x00CE，频率 198 kHz。配置 uvin79：总线 GPIO；步长 12 KB；频率 791 kHz；时钟 239 MHz；校验 0xAFC3；偏移 0x84FB。验收 uvin79：样本 78 组，偏移 0x652A，电流 681 mA，超时 138 ms，频率 413 kHz，阈值 68 %。样例 uvin79：功率 531 mW，校验 0xDC15，时钟 128 MHz，温度 44 °C，阈值 72 %。
 
 ## 关联阅读（fozitm）
 
-- R06 基础页：[r06-005-c-to-rust.md](r06-005-c-to-rust.md)
-- 同模块 R06 关联页（D08-new-005）：[r06-005-c-to-rust.md](r06-005-c-to-rust.md)
+- 基础页：[r06-005-c-to-rust.md](r06-005-c-to-rust.md)
+- 同模块关联页（D08-new-005）：[r06-005-c-to-rust.md](r06-005-c-to-rust.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fozitm）
 
-配置 uvin79：偏移 0x8AF8、频率 631 kHz、功率 57 mW、电压 2.6 V。 样例 uvin79：重试 2 次；校验 0xDC15；样本 59 组；接口 DMA；频率 507 kHz。 核对 uvin79：掩码 0x72F2，样本 48 条，功率 569 mW，超时 398 ms，校验 0xAFC3。 记录 uvin79：接口 I2C；偏移 0x652A；电压 2.8 V；电流 363 mA。 提醒 uvin79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「C 到 Rust 迁移」记录不符以官方最新页面为准。 核对 uvin79：记录 D08-deepen-005 的主题为「C 到 Rust 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
+配置 uvin79：偏移 0x8AF8、频率 631 kHz、功率 57 mW、电压 2.6 V。样例 uvin79：重试 2 次；校验 0xDC15；样本 59 组；接口 DMA；频率 507 kHz。核对 uvin79：掩码 0x72F2，样本 48 条，功率 569 mW，超时 398 ms，校验 0xAFC3。记录 uvin79：接口 I2C；偏移 0x652A；电压 2.8 V；电流 363 mA。提醒 uvin79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「C 到 Rust 迁移」记录不符以官方最新页面为准。核对 uvin79：记录 D08-deepen-005 的主题为「C 到 Rust 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：遗留代码依赖地图—— 失败案例、复现验证与清单](./r06-deepen-004-legacy-understanding.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：测试保护网建立—— 失败案例、复现验证与清单](./r06-deepen-006-test-protection-net.md)

@@ -1,15 +1,13 @@
 ---
-title: "STC15 模块接线速查表：L298N/TB6612 电机驱动（STC15W204S · R01-004）"
-description: "STC15 模块接线速查表：L298N/TB6612 电机驱动；适用 STC15W204S 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 模块接线速查表：L298N/TB6612 电机驱动（STC15W204S）"
+description: "STC15 模块接线速查表：L298N/TB6612 电机驱动；适用 STC15W204S 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W204S / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STC15 模块接线速查表：L298N/TB6612 电机驱动（STC15W204S · R01-004）
+# STC15 模块接线速查表：L298N/TB6612 电机驱动（STC15W204S）
 
-> **适用型号/版本**：STC15（代表型号：STC15W204S）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W204S）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；8051 5V GPIO 兼容 L298N；TB6612 逻辑 3.3V/5V 按型号；施工提示：8051 无硬件 PWM 时用软件 PWM/定时器；电机噪声与电源去耦。
+1. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；8051 5V GPIO 兼容 L298N；TB6612 逻辑 3.3V/5V 按型号；施工提示：8051 无硬件 PWM 时用软件 PWM/定时器；电机噪声与电源去耦。
 2. **DS1302 RTC** 接线：VCC→3.3/5V，GND→GND，RST/SCLK/IO→GPIO；备用电池→VBAT；电平/上拉/供电约束：3.3V/5V 按模块；三线接口；主电源断电由纽扣电池维持；注意：晶振 32.768kHz；读写时序/寄存器 BCD 转换；掉电时间保持；上电前用万用表核对 VCC-GND 不短路。
 3. **XPT2046 触摸屏** — VCC→3.3V/5V，GND→GND，CS/CLK/DIN/DOUT/IRQ→GPIO；边界条件：SPI 逻辑电平按模块（3.3V 常见）；8051 5V 需分压/确认；易错点：SPI 时序；ADC 坐标校准；触摸抖动滤波；首次接线先只接电源与地，确认无发热再接入信号线。
 4. **DHT11/DHT22**：推荐接线 VCC→5V，GND→GND，DATA→GPIO + 4.7kΩ 上拉；电气要求：5V 逻辑与 8051 兼容；施工提示：时序严格；中断会破坏时序；读间隔 ≥1/2s。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stc15-wiring-002](./r01-stc15-wiring-002.md)
+
+---
+
+**上一篇**：[STC15 模块接线速查表：DS18B20 温度（STC15W4K56S4）](./r01-stc15-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 模块接线速查表：ULN2003 步进电机（STC15W408AS](./r01-stc15-wiring-005.md)

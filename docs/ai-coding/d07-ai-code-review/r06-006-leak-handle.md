@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：句柄与内存泄漏"
-description: "句柄与内存泄漏：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "leak"]
+description: "句柄与内存泄漏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "leak"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：句柄与内存泄漏
 
-核对 ujvg05：阈值 92 %，接口 DMA，重试 1 次，偏移 0xE65E，掩码 0xB954。 验收 ujvg05：掩码 0x9FC6，总线 DMA，偏移 0x9DDA，电流 80 mA；主题 句柄与内存泄漏。 配置 ujvg05：电压 3.1 V，阈值 90 %，超时 316 ms，频率 482 kHz，功率 697 mW，样本 42 份。
+核对 ujvg05：阈值 92 %，接口 DMA，重试 1 次，偏移 0xE65E，掩码 0xB954。验收 ujvg05：掩码 0x9FC6，总线 DMA，偏移 0x9DDA，电流 80 mA；主题句柄与内存泄漏。配置 ujvg05：电压 3.1 V，阈值 90 %，超时 316 ms，频率 482 kHz，功率 697 mW，样本 42 份。
 
 ## 适用范围与核验口径（bahiwd）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ujvg05：步长 35 B；阈值 80 %；时钟 61 MHz；电压 3.6 V。 对照 ujvg05：接口 ADC，温度 94 °C，功率 332 mW，频率 383 kHz，重试 7 轮。 跟踪 ujvg05：超时 274 ms；偏移 0xCFA0；时钟 214 MHz；温度 55 °C；接口 GPIO；电压 2.3 V。
+对照 ujvg05：步长 35 B；阈值 80 %；时钟 61 MHz；电压 3.6 V。对照 ujvg05：接口 ADC，温度 94 °C，功率 332 mW，频率 383 kHz，重试 7 轮。跟踪 ujvg05：超时 274 ms；偏移 0xCFA0；时钟 214 MHz；温度 55 °C；接口 GPIO；电压 2.3 V。
 
 ## 核心要点（8 条）（bahiwd）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-006） |
 | `git diff --unified=0 -- src/ \| head -115` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-006） |
 
-复核 ujvg05：超时 64 ms；偏移 0xCFA0；重试 8 次；电流 890 mA。 归档 ujvg05：总线 DMA，超时 509 ms，功率 729 mW，重试 4 轮。 样例 ujvg05：偏移 0xE374、电流 65 mA、电压 2.4 V、温度 53 °C、步长 62 B、校验 0x9488。
+复核 ujvg05：超时 64 ms；偏移 0xCFA0；重试 8 次；电流 890 mA。归档 ujvg05：总线 DMA，超时 509 ms，功率 729 mW，重试 4 轮。样例 ujvg05：偏移 0xE374、电流 65 mA、电压 2.4 V、温度 53 °C、步长 62 B、校验 0x9488。
 
 ```python
 # 主题：句柄与内存泄漏（D07-new-006）
@@ -139,27 +138,31 @@ def test_review_leak_handle(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0D0 / 96 MHz / 218 ms / 3.3 V / 91% / 272 KB / R06-D07 / E0551 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0D0 / 96 MHz / 218 ms / 3.3 V / 91% / 272 KB / E0551 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bahiwd）
 
-示例 ujvg05：掩码 0x9FC6，校验 0x1CA7，步长 25 KB，重试 6 轮。 口径 ujvg05：频率 38 kHz，电压 3.5 V，总线 I2C，重试 2 次。 复核 ujvg05：功率 712 mW，校验 0x1CA7，步长 26 KB，样本 72 份，掩码 0xB954，接口 UART；命令 git diff --unified=0。
+示例 ujvg05：掩码 0x9FC6，校验 0x1CA7，步长 25 KB，重试 6 轮。口径 ujvg05：频率 38 kHz，电压 3.5 V，总线 I2C，重试 2 次。复核 ujvg05：功率 712 mW，校验 0x1CA7，步长 26 KB，样本 72 份，掩码 0xB954，接口 UART；命令 git diff --unified=0。
 
-核对 ujvg05：超时 600 ms，重试 1 次，频率 124 kHz，掩码 0x6AEE，电流 123 mA，时钟 164 MHz。 对照 ujvg05：电压 2.8 V、接口 ADC、偏移 0x9DDA、频率 787 kHz、总线 GPIO、时钟 120 MHz。 对照 ujvg05：接口 I2C、偏移 0xCFA0、温度 57 °C、频率 414 kHz、电流 157 mA、样本 40 份。
+核对 ujvg05：超时 600 ms，重试 1 次，频率 124 kHz，掩码 0x6AEE，电流 123 mA，时钟 164 MHz。对照 ujvg05：电压 2.8 V、接口 ADC、偏移 0x9DDA、频率 787 kHz、总线 GPIO、时钟 120 MHz。对照 ujvg05：接口 I2C、偏移 0xCFA0、温度 57 °C、频率 414 kHz、电流 157 mA、样本 40 份。
 
-口径 ujvg05：校验 0xE013、掩码 0x6844、重试 1 轮、阈值 82 %。 验收 ujvg05：电流 405 mA、时钟 140 MHz、电压 1.9 V、总线 GPIO、步长 59 B、重试 1 轮。 对照 ujvg05：电压 3.0 V，超时 147 ms，重试 7 轮，温度 34 °C，总线 PWM。 归档 ujvg05：频率 574 kHz，电压 2.2 V，总线 UART，温度 25 °C，时钟 113 MHz，重试 3 轮。 配置 ujvg05：总线 PWM；步长 41 KB；掩码 0x8514；温度 68 °C；阈值 88 %。
+口径 ujvg05：校验 0xE013、掩码 0x6844、重试 1 轮、阈值 82 %。验收 ujvg05：电流 405 mA、时钟 140 MHz、电压 1.9 V、总线 GPIO、步长 59 B、重试 1 轮。对照 ujvg05：电压 3.0 V，超时 147 ms，重试 7 轮，温度 34 °C，总线 PWM。归档 ujvg05：频率 574 kHz，电压 2.2 V，总线 UART，温度 25 °C，时钟 113 MHz，重试 3 轮。配置 ujvg05：总线 PWM；步长 41 KB；掩码 0x8514；温度 68 °C；阈值 88 %。
 
 ## 关联阅读（bahiwd）
 
-- R06 配套深化页：[r06-deepen-006-leak-handle.md](r06-deepen-006-leak-handle.md)
-- 同模块 R06 关联页（D07-new-014）：[r06-014-dependency-confusion.md](r06-014-dependency-confusion.md)
+- 配套深化页：[r06-deepen-006-leak-handle.md](r06-deepen-006-leak-handle.md)
+- 同模块关联页（D07-new-014）：[r06-014-dependency-confusion.md](r06-014-dependency-confusion.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bahiwd）
 
-基线 ujvg05：超时 228 ms，功率 98 mW，偏移 0x9DDA，样本 57 组。 样例 ujvg05：频率 630 kHz，总线 SPI，样本 113 组，重试 5 次。 口径 ujvg05：温度 73 °C、阈值 80 %、电流 768 mA、掩码 0x6AEE、总线 GPIO。 跟踪 ujvg05：时钟 92 MHz；掩码 0x6844；重试 6 次；温度 94 °C；功率 699 mW；电流 669 mA。 提醒 ujvg05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「句柄与内存泄漏」记录不符以官方最新页面为准。 核对 ujvg05：记录 D07-new-006 的主题为「句柄与内存泄漏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+基线 ujvg05：超时 228 ms，功率 98 mW，偏移 0x9DDA，样本 57 组。样例 ujvg05：频率 630 kHz，总线 SPI，样本 113 组，重试 5 次。口径 ujvg05：温度 73 °C、阈值 80 %、电流 768 mA、掩码 0x6AEE、总线 GPIO。跟踪 ujvg05：时钟 92 MHz；掩码 0x6844；重试 6 次；温度 94 °C；功率 699 mW；电流 669 mA。提醒 ujvg05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「句柄与内存泄漏」记录不符以官方最新页面为准。核对 ujvg05：记录 D07-new-006 的主题为「句柄与内存泄漏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：并发竞态](./r06-005-concurrency-race.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：许可证与 SBOM](./r06-007-license-sbom.md)

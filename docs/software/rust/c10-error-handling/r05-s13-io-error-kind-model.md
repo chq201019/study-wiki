@@ -1,18 +1,14 @@
 ---
-title: "C10 错误处理 r05-s13：IO 读写错误建模与 ErrorKind"
-description: "C10 错误处理 r05-s13：IO 读写错误建模与 ErrorKind：IO 读写错误建模与 ErrorKind（R05 第 2 层，智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C10 错误处理 IO 读写错误建模与 ErrorKind"
+description: "C10 错误处理 r05-s13：IO 读写错误建模与 ErrorKind：IO 读写错误建模与 ErrorKind（智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r05"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r05"
   - "chapter/c10"
   - "main-section"
   - "topic/error"
   - "topic/result"
 category: "Rust 教程"
-round: "R05"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -26,7 +22,7 @@ sources:
   - "Rust 1.85.0 标准库文档：std::sync、std::cell、std::error、std::net（doc.rust-lang.org/1.85.0/std/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C10 错误处理 r05-s13：IO 读写错误建模与 ErrorKind
+# C10 错误处理 IO 读写错误建模与 ErrorKind
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C10 错误处理｜类型：主章节｜节号：r05-s13｜主题：IO 读写错误建模与 ErrorKind
 
@@ -42,7 +38,7 @@ verified_at: "2026-12-16"
 
 ## 规则说明
 
-如果曾在错误处理 的「IO 读写错误建模与 ErrorKind」相关规则相关代码里卡住，检查「IO 读写错误建模与 ErrorKind」前，「IO 读写错误建模与 ErrorKind」值得逐行实验。本节主题「IO 读写错误建模与 ErrorKind」来自错误处理 的「IO 读写错误建模与 ErrorKind」相关规则的典型场景，检查「IO 读写错误建模与 ErrorKind」前，下面从概念边界开始拆解。「IO 读写错误建模与 ErrorKind」的工程价值在于把隐式约定写成类型签名或断言，评估「IO 读写错误建模与 ErrorKind」边界时，让后续修改可被自动检查。本页「IO 读写错误建模与 ErrorKind」示例保持自包含与确定性，理解「IO 读写错误建模与 ErrorKind」后，不依赖随机数、时间或外部服务，便于逐字核对输出。分析「IO 读写错误建模与 ErrorKind」时先问数据在哪里分配、谁负责释放、错误如何向上传递，迁移「IO 读写错误建模与 ErrorKind」到项目时，再读具体 API。
+如果曾在错误处理的「IO 读写错误建模与 ErrorKind」相关规则相关代码里卡住，检查「IO 读写错误建模与 ErrorKind」前，「IO 读写错误建模与 ErrorKind」值得逐行实验。本节主题「IO 读写错误建模与 ErrorKind」来自错误处理的「IO 读写错误建模与 ErrorKind」相关规则的典型场景，检查「IO 读写错误建模与 ErrorKind」前，下面从概念边界开始拆解。「IO 读写错误建模与 ErrorKind」的工程价值在于把隐式约定写成类型签名或断言，评估「IO 读写错误建模与 ErrorKind」边界时，让后续修改可被自动检查。本页「IO 读写错误建模与 ErrorKind」示例保持自包含与确定性，理解「IO 读写错误建模与 ErrorKind」后，不依赖随机数、时间或外部服务，便于逐字核对输出。分析「IO 读写错误建模与 ErrorKind」时先问数据在哪里分配、谁负责释放、错误如何向上传递，迁移「IO 读写错误建模与 ErrorKind」到项目时，再读具体 API。
 
 #### 机制概览：IO 读写错误建模与 ErrorKind 的类型与错误模型
 
@@ -52,7 +48,7 @@ verified_at: "2026-12-16"
 
 ### 要点 2：IO 读写错误建模与 ErrorKind 的诊断线索
 
-「IO 读写错误建模与 ErrorKind」的「IO 读写错误建模与 ErrorKind 的诊断线索」适合用三行最小代码验证，从「IO 读写错误建模与 ErrorKind」出发，通过后再扩展成完整函数。评审「IO 读写错误建模与 ErrorKind」相关代码时请核对，提示「IO 读写错误建模与 ErrorKind」的实现，panic感叹号 在默认 panic=unwind 下展开栈，在 panic=abort 或 no_std 下通常直接陷入陷阱或复位。完成「IO 读写错误建模与 ErrorKind」示例后尝试删去一处关键行，梳理「IO 读写错误建模与 ErrorKind」的约束，记录诊断变化以确认该行职责。「IO 读写错误建模与 ErrorKind」的示例常量应标注为演示数据，核对「IO 读写错误建模与 ErrorKind」时，真实部署前按硬件或协议规范重新取值。
+「IO 读写错误建模与 ErrorKind」的「IO 读写错误建模与 ErrorKind 的诊断线索」适合用三行最小代码验证，从「IO 读写错误建模与 ErrorKind」出发，通过后再扩展成完整函数。评审「IO 读写错误建模与 ErrorKind」相关代码时请核对，提示「IO 读写错误建模与 ErrorKind」的实现，panic感叹号在默认 panic=unwind 下展开栈，在 panic=abort 或 no_std 下通常直接陷入陷阱或复位。完成「IO 读写错误建模与 ErrorKind」示例后尝试删去一处关键行，梳理「IO 读写错误建模与 ErrorKind」的约束，记录诊断变化以确认该行职责。「IO 读写错误建模与 ErrorKind」的示例常量应标注为演示数据，核对「IO 读写错误建模与 ErrorKind」时，真实部署前按硬件或协议规范重新取值。
 
 ### 要点 3：IO 读写错误建模与 ErrorKind 的接口契约
 
@@ -73,7 +69,7 @@ verified_at: "2026-12-16"
 ### 本节关键事实核对（IO 读写错误建模与 ErrorKind）
 
 1. 排错线索：分析「IO 读写错误建模与 ErrorKind」现象时，可用这条事实作判据，库代码适合用具体错误枚举表达可恢复失败，应用入口可以用上下文包装串联调用链，先排除环境差异再改代码。
-2. 关键依据：「IO 读写错误建模与 ErrorKind」涉及错误处理 的「IO 读写错误建模与 ErrorKind」相关规则，其中问号运算符要求实现 From&lt;Error> 用于转换，Result&lt;T, E> 在 E 不匹配时编译器报告 E0277 并建议实现 From，实验时请保留命令与版本输出。
+2. 关键依据：「IO 读写错误建模与 ErrorKind」涉及错误处理的「IO 读写错误建模与 ErrorKind」相关规则，其中问号运算符要求实现 From&lt;Error> 用于转换，Result&lt;T, E> 在 E 不匹配时编译器报告 E0277 并建议实现 From，实验时请保留命令与版本输出。
 3. 复核记录：围绕「IO 读写错误建模与 ErrorKind」，驱动错误枚举行通常区分 Timeout、Nack、Busy、InvalidConfig 与 HardwareFault，并保留底层错误码字段，记录实际输出与核验日期后可作为团队基线。
 4. 规则摘要：在「IO 读写错误建模与 ErrorKind」的练习中，anyhow::Context 为 Result 添加上下文字符串，适合应用层入口，但库接口不应暴露 anyhow::Error，这条事实可直接用于代码评审与测试设计。
 
@@ -147,13 +143,13 @@ cargo test --all-targets
 
 ## 错误与边界
 
-1. 对「IO 读写错误建模与 ErrorKind」做回归检查时，关注这一条：在 Drop 或 panic 展开期间再次触发 panic，导致进程或固件直接中止 避免在重构中重新引入。
+1. 对「IO 读写错误建模与 ErrorKind」做回归检查时，关注这一条：在 Drop 或 panic 展开期间再次触发 panic，导致进程或固件直接中止避免在重构中重新引入。
 
-2. 「IO 读写错误建模与 ErrorKind」里常见的问题是：自定义错误类型只保存字符串而丢失底层错误码与 source 链，日志无法定位根因 排查时先写最小复现并核对第一条诊断。
+2. 「IO 读写错误建模与 ErrorKind」里常见的问题是：自定义错误类型只保存字符串而丢失底层错误码与 source 链，日志无法定位根因排查时先写最小复现并核对第一条诊断。
 
-3. 围绕「IO 读写错误建模与 ErrorKind」做代码审查时，把这一条列为检查项：在库公开 API 中返回 Box dyn Error 或 anyhow 风格错误，让调用方无法按错误分类做匹配与重试 必要时用断言固定约束。
+3. 围绕「IO 读写错误建模与 ErrorKind」做代码审查时，把这一条列为检查项：在库公开 API 中返回 Box dyn Error 或 anyhow 风格错误，让调用方无法按错误分类做匹配与重试必要时用断言固定约束。
 
-4. 在「IO 读写错误建模与 ErrorKind」的评审中，出现：在 panic=abort 的固件目标依赖 catch_unwind 恢复错误，或捕获 panic 后继续使用可能已损坏的共享状态 通常说明实现者没有核对类型签名或运行期前提。
+4. 在「IO 读写错误建模与 ErrorKind」的评审中，出现：在 panic=abort 的固件目标依赖 catch_unwind 恢复错误，或捕获 panic 后继续使用可能已损坏的共享状态通常说明实现者没有核对类型签名或运行期前提。
 
 围绕「IO 读写错误建模与 ErrorKind」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -217,3 +213,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：围绕「IO 读写错误建模与 ErrorKind」，本节参考页首 sources 所列的官方文档与标准库说明（核验日期 2026-12-16）。「IO 读写错误建模与 ErrorKind」的命令以 rustc 1.85 与 edition 2024 为准，涉及「IO 读写错误建模与 ErrorKind」目标板寄存器、引脚或时钟时，请另核对「IO 读写错误建模与 ErrorKind」对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C10 错误处理错误链与 cause 遍历记录](./r05-s12-error-chain-cause-loop.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C10 错误处理解析错误与位置范围标注](./r05-s14-parse-error-position-span.md)

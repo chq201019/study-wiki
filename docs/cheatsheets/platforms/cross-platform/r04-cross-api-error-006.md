@@ -1,6 +1,6 @@
 ---
-title: "跨平台 API 对照｜STM32F4 ↔ nRF5340 错误码速查表：限位开关与急停输入（定位与恢复）（STM32F4 ↔ nRF5340 · R04-006）"
-description: "STM32F4 ↔ nRF5340 错误码速查表：限位开关与急停输入（定位与恢复）；适用 STM32F4 ↔ nRF5340 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜STM32F4 ↔ nRF5340 错误码速查表：限位开关与急停输入（定位与恢复）（STM32F4 ↔ nRF5340）"
+description: "STM32F4 ↔ nRF5340 错误码速查表：限位开关与急停输入（定位与恢复）；适用 STM32F4 ↔ nRF5340 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,12 +8,10 @@ tags:
   - "series/cross-api"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-api"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ nRF5340 / STM32F4 ↔ nRF5340 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -24,9 +22,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档"
 ---
 
-# 跨平台 API 对照｜STM32F4 ↔ nRF5340 错误码速查表：限位开关与急停输入（定位与恢复）（STM32F4 ↔ nRF5340 · R04-006）
+# 跨平台 API 对照｜STM32F4 ↔ nRF5340 错误码速查表：限位开关与急停输入（定位与恢复）（STM32F4 ↔ nRF5340）
 
-> **适用型号/版本**：STM32F4 ↔ nRF5340（代表：STM32F4 ↔ nRF5340）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-006 ｜ **本页**：R04-006-cross-api-error-motor
+> **适用型号/版本**：STM32F4 ↔ nRF5340（代表：STM32F4 ↔ nRF5340）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,19 +32,19 @@ sources:
 - 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz） / 应用核 Cortex-M33 128 MHz（TrustZone + FPU/DSP）+ 网络核 Cortex-M33 64 MHz
 - 存储与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） / 应用核 1 MB Flash/512 KB RAM；网络核 256 KB Flash/64 KB RAM；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x
 - 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册 / nRF5340 Product Specification v1.8 / nRF5340 Errata
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电机/执行器：STM32F4 ↔ nRF5340：STM32F4 电机/执行器驱动：高级/通用定时器 PWM、死区刹车、编码器与 ADC 电流采样；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电机/执行器：STM32F4 ↔ nRF5340：STM32F4 电机/执行器驱动：高级/通用定时器 PWM、死区刹车、编码器与 ADC 电流采样；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机
 - 表型/平台组：错误码（cross-platform / cross-api）
 - 核验日期：2026-12-16
-- 本篇编号：R04-006-cross-api-error-motor
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜限位开关与急停输入（定位与恢复）**：STM32F4 ↔ nRF5340（适用 STM32F4 ↔ nRF5340）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「限位开关与急停输入（定位与恢复）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-006-cross-api-error-motor。
+1. **主题定位与适用范围｜限位开关与急停输入（定位与恢复）**：STM32F4 ↔ nRF5340（适用 STM32F4 ↔ nRF5340）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「限位开关与急停输入（定位与恢复）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **限位开关与急停输入（定位与恢复）｜错误域与排查总览**：STM32F4 ↔ nRF5340（STM32F4 ↔ nRF5340）在 STM32CubeF4 v1.28.x 下排查「限位开关与急停输入（定位与恢复）」时，先区分硬件接线/电平、设定寄存器、时钟/分频、中断/DMA 与软件算法五类；nRF5340：nRF5340 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机；入口错误：STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）。
 3. **限位开关与急停输入（定位与恢复）｜典型错误与触发条件**：STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）；STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **限位开关与急停输入（定位与恢复）｜状态与寄存器定位**：评审与测试时重点看 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 与 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 的状态/错误标志；nRF5340：PWM_MODE、nRF5340：PWM_PRESCALER 需回读；nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0）。
 5. **限位开关与急停输入（定位与恢复）｜电气与接线排查**：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（典型 3.0/3.3 V）；电流采样用应用核 SAADC 与定时/PWM 同步。先断电查短路/断路/上拉/续流/共地，再上电量测 ADC 输入、PWM 输出、电源轨与电机端波形。
-6. **限位开关与急停输入（定位与恢复）｜时钟/分频/采样时间比对**：nRF5340：PWM_COUNTERTOP 与 nRF5340：nrfx_pwm_simple_playback() 相应的时钟源/分频/量程按数据手册重算；nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） 常由时钟误差、预分频或晶振负载电容引起。
+6. **限位开关与急停输入（定位与恢复）｜时钟/分频/采样时间比对**：nRF5340：PWM_COUNTERTOP 与 nRF5340：nrfx_pwm_simple_playback 相应的时钟源/分频/量程按数据手册重算；nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） 常由时钟误差、预分频或晶振负载电容引起。
 7. **限位开关与急停输入（定位与恢复）｜中断/DMA/标志清除边界**：nRF5340：H 桥发烫（无死区/续流或电机超流）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **限位开关与急停输入（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）；PWM/定时输出：STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）；电源/低功耗：nRF5340：系统 OFF 后无法唤醒（需复位或 NFC 场唤醒，按型号）；电池/充电管理：nRF5340：充电板发热/不充电（5V 不足/过放/保护板触发）；勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **限位开关与急停输入（定位与恢复）｜定位命令与日志**：arm-none-eabi-gcc --version；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -69,7 +67,7 @@ sources:
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL 电机 PWM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R04-006
+/* STM32Cube STM32F4 HAL 电机 PWM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: 限位开关与急停输入（定位与恢复） | 适用: STM32F4 ↔ nRF5340 | 互补 PWM + 死区 + 刹车 */
 #include "stm32f4xx_hal.h"
 TIM_HandleTypeDef htim1;
@@ -98,7 +96,7 @@ void r04_motor_pwm(void) {
 ### nRF5340 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x · nRF5340 · R04-006
+/* nRF Connect SDK v3.0.x · nRF5340 · 
  * 主题: 限位开关与急停输入（定位与恢复） | 适用: STM32F4 ↔ nRF5340 | PWM + 外置 H 桥 */
 #include "nrfx_pwm.h"
 #include "nrf_gpio.h"
@@ -117,80 +115,80 @@ void r04_motor_drive(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ nRF5340（STM32F4 ↔ nRF5340）的「限位开关与急停输入（定位与恢复）」时，把 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 作为入口、STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 STM32F4 与 nRF5340；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-006-cross-api-error-motor）。
+处理 STM32F4 ↔ nRF5340（STM32F4 ↔ nRF5340）的「限位开关与急停输入（定位与恢复）」时，把 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 作为入口、STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 STM32F4 与 nRF5340；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）（本篇 R04-006-cross-api-error-motor 观察项）。
-- STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）（本页 R04-006-cross-api-error-motor 观察项）。
-- nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0）（本篇 R04-006-cross-api-error-motor 观察项）。
-- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（高发 3.0/3.3 V），焦点 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 的驱动能力/上下拉/耐压按本页数据手册比对，实板异常先断开负载量测。（本页 R04-006-cross-api-error-motor）
-- 版本边界：R04-006-cross-api-error-motor 以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）（本篇观察项）。
+- STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）（本页观察项）。
+- nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0）（本篇观察项）。
+- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（高发 3.0/3.3 V），焦点 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 的驱动能力/上下拉/耐压按本页数据手册比对，实板异常先断开负载量测。（本页）
+- 版本边界：以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 STM32F4 与 nRF5340；本表 R04-006-cross-api-error-motor 迁移前先查验「限位开关与急停输入（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 与 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 STM32F4 与 nRF5340；本表迁移前先查验「限位开关与急停输入（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 与 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-006）
+## 模拟/功率实作任务单
 
 - 任务 A（STM32F4 ↔ nRF5340）：围绕「限位开关与急停输入（定位与恢复）」在 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 上搭建最小复验，记录 `west flash` 的输出，并比对 `nRF5340：PWM_ENABLE` 的读回值。
-- 任务 B：以 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 作交叉查验，对照 `nRF5340：PWM_MODE` 与 `STM32F4：PA0–PA3（TIM2/TIM5_CH1–4）` 查验波形、电平与状态标志，记录 R04-006 实测数据。
+- 任务 B：以 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 作交叉查验，对照 `nRF5340：PWM_MODE` 与 `STM32F4：PA0–PA3（TIM2/TIM5_CH1–4）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc  # TIM 互补 PWM/编码器` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 STM32F4 ↔ nRF5340｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-006｜本页 R04-006-cross-api-error-motor｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ nRF5340｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-006 复核命令单 | STM32F4 ↔ nRF5340 | STM32F4 ↔ nRF5340
+#  复核命令单 | STM32F4 ↔ nRF5340 | STM32F4 ↔ nRF5340
 # 主题: 限位开关与急停输入（定位与恢复） | 域: 电机/执行器 | 焦点: STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 west build -b <board> -p always
 west flash
 west --version
-echo 'verify R04-006 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | nRF5340：P0.08/P0.09（编码器 A/B 输入）；STM32F4：PA8–PA11（TIM1_CH1–4） | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） / STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 复用与电平/量程核对 | R04-006-P533 |
-| 寄存器与标志 | STM32F4：TIM1_CCER / nRF5340：PWM_ENABLE | 示例配置值 0x3A；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R04-006-R557 |
-| 时序/功率参数（示例） | PWM 示例 1900 Hz；占空比 83%；采样周期 31 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-006-T692 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3167 mV；STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | 断电检查接线与极性后重试并记录波形 | R04-006-E123 |
-| 复核命令与证据 | `west flash` | STM32F4 ↔ nRF5340；保留日志/波形/寄存器读回 | R04-006-C749 |
+| 本页引脚组合 | nRF5340：P0.08/P0.09（编码器 A/B 输入）；STM32F4：PA8–PA11（TIM1_CH1–4） | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） / STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 复用与电平/量程核对 | |
+| 寄存器与标志 | STM32F4：TIM1_CCER / nRF5340：PWM_ENABLE | 示例配置值 0x3A；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1900 Hz；占空比 83%；采样周期 31 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3167 mV；STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `west flash` | STM32F4 ↔ nRF5340；保留日志/波形/寄存器读回 | |
 
 - 本表查验顺序：nRF5340：P0.08/P0.09（编码器 A/B 输入） → STM32F4：TIM1_CCER → STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） → `west flash`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-006-cross-api-motor-1275；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-006-cross-api-error-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） | nRF5340：PWM_PRESCALER | STM32F4：HAL_TIM_PWM_Start() | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-006-cross-api-error-motor-S1-4755 |
-| 快照 2（电机/执行器） | nRF5340：P0.05/P0.06（使能/方向控制） | nRF5340：PWM_COUNTERTOP | STM32F4：HAL_TIMEx_PWMN_Start() | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | R04-006-cross-api-error-motor-S2-2508 |
-| 快照 3（电机/执行器） | nRF5340：P0.08/P0.09（编码器 A/B 输入） | STM32F4：TIM1_CR1 | STM32F4：HAL_TIMEx_ConfigBreakDeadTime() | nRF5340：H 桥发烫（无死区/续流或电机超流） | R04-006-cross-api-error-motor-S3-5510 |
-| 快照 4（电机/执行器） | nRF5340：P0.10（限位/急停输入） | STM32F4：TIM1_CCMR1 | STM32F4：HAL_TIM_Encoder_Start() | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | R04-006-cross-api-error-motor-S4-7532 |
-| 快照 5（电机/执行器） | STM32F4：PA8–PA11（TIM1_CH1–4） | STM32F4：TIM1_CCER | nRF5340：nrfx_pwm_init() | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | R04-006-cross-api-error-motor-S5-1239 |
-| 快照 6（电机/执行器） | STM32F4：PB13–PB15（TIM1_CH1N–3N） | STM32F4：TIM1_CCR1 | nRF5340：nrfx_pwm_simple_playback() | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-006-cross-api-error-motor-S6-1955 |
-| 快照 7（电机/执行器） | STM32F4：PA0–PA3（TIM2/TIM5_CH1–4） | nRF5340：PWM_ENABLE | nRF5340：nrfx_pwm_stop() | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-006-cross-api-error-motor-S7-3008 |
-| 快照 8（电机/执行器） | STM32F4：PA6/PA7（TIM3_CH1/2） | nRF5340：PWM_MODE | nRF5340：nrfx_gpiote_out_config() | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | R04-006-cross-api-error-motor-S8-6244 |
-| 快照 9（电机/执行器） | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） | nRF5340：PWM_PRESCALER | STM32F4：HAL_TIM_PWM_Start() | nRF5340：H 桥发烫（无死区/续流或电机超流） | R04-006-cross-api-error-motor-S9-1605 |
-| 快照 10（电机/执行器） | nRF5340：P0.05/P0.06（使能/方向控制） | nRF5340：PWM_COUNTERTOP | STM32F4：HAL_TIMEx_PWMN_Start() | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | R04-006-cross-api-error-motor-S10-2065 |
+| 快照 1（电机/执行器） | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） | nRF5340：PWM_PRESCALER | STM32F4：HAL_TIM_PWM_Start | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 2（电机/执行器） | nRF5340：P0.05/P0.06（使能/方向控制） | nRF5340：PWM_COUNTERTOP | STM32F4：HAL_TIMEx_PWMN_Start | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | |
+| 快照 3（电机/执行器） | nRF5340：P0.08/P0.09（编码器 A/B 输入） | STM32F4：TIM1_CR1 | STM32F4：HAL_TIMEx_ConfigBreakDeadTime | nRF5340：H 桥发烫（无死区/续流或电机超流） | |
+| 快照 4（电机/执行器） | nRF5340：P0.10（限位/急停输入） | STM32F4：TIM1_CCMR1 | STM32F4：HAL_TIM_Encoder_Start | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | |
+| 快照 5（电机/执行器） | STM32F4：PA8–PA11（TIM1_CH1–4） | STM32F4：TIM1_CCER | nRF5340：nrfx_pwm_init | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | |
+| 快照 6（电机/执行器） | STM32F4：PB13–PB15（TIM1_CH1N–3N） | STM32F4：TIM1_CCR1 | nRF5340：nrfx_pwm_simple_playback | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 7（电机/执行器） | STM32F4：PA0–PA3（TIM2/TIM5_CH1–4） | nRF5340：PWM_ENABLE | nRF5340：nrfx_pwm_stop | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 8（电机/执行器） | STM32F4：PA6/PA7（TIM3_CH1/2） | nRF5340：PWM_MODE | nRF5340：nrfx_gpiote_out_config | nRF5340：电机不转（H 桥使能/方向错或 PWM sequence 为 0） | |
+| 快照 9（电机/执行器） | nRF5340：P0.02/P0.03/P0.04（PWM 输出到 H 桥示例） | nRF5340：PWM_PRESCALER | STM32F4：HAL_TIM_PWM_Start | nRF5340：H 桥发烫（无死区/续流或电机超流） | |
+| 快照 10（电机/执行器） | nRF5340：P0.05/P0.06（使能/方向控制） | nRF5340：PWM_COUNTERTOP | STM32F4：HAL_TIMEx_PWMN_Start | nRF5340：系统复位/Brownout（电机启动电流拉低 VDD） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 3138Hz DUTY 8% I 2235mA 0xEB` | 电机 PWM/占空比/电流记录模板 | R04-006-V361 |
-| V2 | `PWM 7073Hz DUTY 10% I 177mA 0xE1` | 电机 PWM/占空比/电流记录模板 | R04-006-V969 |
-| V3 | `PWM 4735Hz DUTY 42% I 180mA 0x08` | 电机 PWM/占空比/电流记录模板 | R04-006-V669 |
-| V4 | `PWM 16077Hz DUTY 65% I 2493mA 0xF0` | 电机 PWM/占空比/电流记录模板 | R04-006-V733 |
-| V5 | `PWM 11780Hz DUTY 8% I 2810mA 0x88` | 电机 PWM/占空比/电流记录模板 | R04-006-V685 |
-| V6 | `PWM 17693Hz DUTY 25% I 1391mA 0xFC` | 电机 PWM/占空比/电流记录模板 | R04-006-V795 |
-| V7 | `PWM 15010Hz DUTY 76% I 2631mA 0x94` | 电机 PWM/占空比/电流记录模板 | R04-006-V723 |
-| V8 | `PWM 19291Hz DUTY 6% I 1607mA 0x60` | 电机 PWM/占空比/电流记录模板 | R04-006-V620 |
-| V9 | `PWM 8331Hz DUTY 92% I 1282mA 0x65` | 电机 PWM/占空比/电流记录模板 | R04-006-V047 |
-| V10 | `PWM 16907Hz DUTY 87% I 2604mA 0xBC` | 电机 PWM/占空比/电流记录模板 | R04-006-V692 |
+| V1 | `PWM 3138Hz DUTY 8% I 2235mA 0xEB` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 7073Hz DUTY 10% I 177mA 0xE1` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 4735Hz DUTY 42% I 180mA 0x08` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 16077Hz DUTY 65% I 2493mA 0xF0` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 11780Hz DUTY 8% I 2810mA 0x88` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 17693Hz DUTY 25% I 1391mA 0xFC` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 15010Hz DUTY 76% I 2631mA 0x94` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 19291Hz DUTY 6% I 1607mA 0x60` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 8331Hz DUTY 92% I 1282mA 0x65` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 16907Hz DUTY 87% I 2604mA 0xBC` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -199,7 +197,7 @@ echo 'verify R04-006 done'
 - ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation
 - nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档
 
-- 口径说明（R04-006-cross-api-error-motor）：适用 STM32F4 ↔ nRF5340，主题「限位开关与急停输入（定位与恢复）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32F4 ↔ nRF5340，主题「限位开关与急停输入（定位与恢复）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -208,5 +206,9 @@ echo 'verify R04-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-007（同系列同表型）](./r04-cross-api-error-007.md)
-- [上一轮同类速查表 R03](./r03-cross-api-error-006.md)
+- [相关速查表：（同系列同表型）](./r04-cross-api-error-007.md)
+- [上一轮同类速查表](./r03-cross-api-error-006.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32F4 ↔ nRF52 错误码速查表：电机电流采样（定位与恢复）（](./r04-cross-api-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜STM32F4 ↔ nRF54 错误码速查表：舵机供电与 PWM（定位与恢](./r04-cross-api-error-007.md)

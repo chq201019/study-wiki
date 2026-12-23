@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 模块接线速查表：继电器/电磁阀驱动与续流（Raspberry Pi 5 (8GB) · R02-016）"
-description: "树莓派 3/4/5/Zero 模块接线速查表：继电器/电磁阀驱动与续流；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 模块接线速查表：继电器/电磁阀驱动与续流（Raspberry Pi 5 (8GB)）"
+description: "树莓派 3/4/5/Zero 模块接线速查表：继电器/电磁阀驱动与续流；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/rpi"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 5 (8GB) / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 模块接线速查表：继电器/电磁阀驱动与续流（Raspberry Pi 5 (8GB) · R02-016）
+# 树莓派 3/4/5/Zero 模块接线速查表：继电器/电磁阀驱动与续流（Raspberry Pi 5 (8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-016
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,23 +37,23 @@ sources:
 ## 12 个核心要点
 
 1. **继电器/电磁阀驱动与续流｜模块与平台匹配**：树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）接「继电器/电磁阀驱动与续流」模块前，先核实模块供电/逻辑电平与 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 一致；本表以 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 作为信号/控制资源示例，接线以板级原理图和本页数据手册为准。
-2. **继电器/电磁阀驱动与续流 / 信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 或 无源蜂鸣器（GPIO12 硬件/软件 PWM）；以免占用启动/程序存储/USB/调试引脚；物理 36/37/40：GPIO16/GPIO26/GPIO21、物理 6/9/14/20/25/30/34/39：GND 可作候选但需比对复用。
+2. **继电器/电磁阀驱动与续流 / 信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 或无源蜂鸣器（GPIO12 硬件/软件 PWM）；以免占用启动/程序存储/USB/调试引脚；物理 36/37/40：GPIO16/GPIO26/GPIO21、物理 6/9/14/20/25/30/34/39：GND 可作候选但需比对复用。
 3. **GPIO 设置与驱动方式 · 继电器/电磁阀驱动与续流**：dtparam / dtoverlay（config.txt） 设置方向/上下拉/开漏/推挽；Pi 5 运用 RP1 I/O 控制器，`pinctrl` 命令替代 `raspi-gpio`（raspi-gpio 在 Bookworm 旧 Pi 仍可用，Pi 5 用 pinctrl），设备树路径 `/boot/firmware/config.txt`（Pi 5/Bookworm）而非 `/boot/config.txt`；GPIO 编号为 BCM 编号而非物理引脚号。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
 4. **中断与去抖接线（继电器/电磁阀驱动与续流）**：用户态用 libgpiod 边沿事件（gpiomon/gpionotify）或 sysfs（已弃用） 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚防止长线悬浮；典型中断源 libgpiod gpiomon 边沿事件，ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **继电器/电磁阀驱动与续流｜定时器/PWM 接线**：用户态用 clock_gettime(CLOCK_MONOTONIC)、timerfd_create/ timerfd_settime、nanosleep；需 config.txt 启用 dtoverlay=pwm-2chan 或 pwm；将模块控制脚接到相应定时器/PWM 通道，复核频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **继电器/电磁阀驱动与续流 / 电平转换与保护电路**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
 7. **低功耗与唤醒接线 · 继电器/电磁阀驱动与续流**：注意 SD 卡写入与突然断电保护；须低功耗唤醒的按键/传感器接到可唤醒引脚（参考 systemctl poweroff / halt），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
-8. **多模块引脚冲突规划（继电器/电磁阀驱动与续流）**：1-Wire DS18B20（GPIO4 + 4.7k 上拉） 与 光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；无源蜂鸣器（GPIO12 硬件/软件 PWM） 与 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
-9. **继电器/电磁阀驱动与续流｜上电与复位行为排查**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；40-pin 引脚非 5V 耐压 等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
-10. **继电器/电磁阀驱动与续流 / 调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 dtc -I fs -O dts /proc/device-tree > board.dts 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 timerfd_settime()（用户态） 设置与实测频率。
-11. **迁移与替换模块查验 · 继电器/电磁阀驱动与续流**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+8. **多模块引脚冲突规划（继电器/电磁阀驱动与续流）**：1-Wire DS18B20（GPIO4 + 4.7k 上拉） 与光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；无源蜂鸣器（GPIO12 硬件/软件 PWM） 与 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
+9. **继电器/电磁阀驱动与续流｜上电与复位行为排查**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；40-pin 引脚非 5V 耐压等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
+10. **继电器/电磁阀驱动与续流 / 调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 dtc -I fs -O dts /proc/device-tree > board.dts 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 timerfd_settime（用户态） 设置与实测频率。
+11. **迁移与替换模块查验 · 继电器/电磁阀驱动与续流**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **来源与核验边界（继电器/电磁阀驱动与续流）**：核验日期 2026-12-16；基于 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节） 与 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
 | 模块/场景 | 信号/引脚选择 | 电气与设置 | 注意事项 |
 | --- | --- | --- | --- |
-| 1-Wire DS18B20（GPIO4 + 4.7k 上拉） | PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） | 上拉/限流/去抖 | Raspberry Pi 5 (8GB)：复核引脚复用与 libgpiod gpiomon 边沿事件 边界 |
+| 1-Wire DS18B20（GPIO4 + 4.7k 上拉） | PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） | 上拉/限流/去抖 | Raspberry Pi 5 (8GB)：复核引脚复用与 libgpiod gpiomon 边沿事件边界 |
 | 光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C） | PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） | PWM 通道与频率 | Raspberry Pi 5 (8GB)：查验引脚复用与 pwm 中断（PWM0/PWM1） 边界 |
 | 低功耗唤醒按键（GPIO3/17 中断 + 事件循环） | PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） | 独立供电共地 | Raspberry Pi 5 (8GB)：比对引脚复用与 I2C/SPI/UART 中断（Linux 驱动） 边界 |
 | 按键（GPIO17 上拉 + gpiomon 边沿） | PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） | 续流/电平转换 | Raspberry Pi 5 (8GB)：比对引脚复用与 watchdog（bcm2835_wdt） 边界 |
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · Raspberry Pi 5 (8GB) · R02-016 | 主题: 继电器/电磁阀驱动与续流
+# 树莓派 3/4/5/Zero · Raspberry Pi 5 (8GB) ·  | 主题: 继电器/电磁阀驱动与续流
 # 焦点: PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） | 工具版本: libgpiod 2.x / Linux 6.6+
 dtc -I fs -O dts /proc/device-tree > board.dts
 cat /sys/kernel/debug/gpio
@@ -74,7 +72,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-本页面向 树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）的「继电器/电磁阀驱动与续流」场景，先锁定焦点资源 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 与 无源蜂鸣器（GPIO12 硬件/软件 PWM），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-016 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）的「继电器/电磁阀驱动与续流」场景，先锁定焦点资源 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 与无源蜂鸣器（GPIO12 硬件/软件 PWM），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「继电器/电磁阀驱动与续流」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-016）
+## 实作任务单
 
 - 任务 A（Raspberry Pi 5 (8GB)）：围绕「继电器/电磁阀驱动与续流」在 PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan） 上搭建最小测试，记录 `gpiomon -c gpiochip0 17` 的输出，并比对 `PWM 寄存器（PWM0/PWM1）` 的读回值。
-- 任务 B：以 无源蜂鸣器（GPIO12 硬件/软件 PWM） 作交叉查验，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `epoll 等待 GPIO fd` 查验周期、触发沿与标志清除，记录 R02-016 实测波形。
+- 任务 B：以无源蜂鸣器（GPIO12 硬件/软件 PWM） 作交叉查验，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `epoll 等待 GPIO fd` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级）」边界场景，按本页定位步骤排查并用 `pinctrl get 12（Pi 5/Bookworm raspi-utils）` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-016｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-016 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
 # 主题: 继电器/电磁阀驱动与续流 | 焦点: PWM 调光 LED（GPIO12/18 + dtoverlay=pwm-2chan）
 dtc -I fs -O dts /proc/device-tree > board.dts
 cat /sys/kernel/debug/gpio
 ls /sys/class/pwm/pwmchip0/
 dtoverlay -l
-echo 'verify R02-016 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-016 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-rpi-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-wiring-001.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 模块接线速查表：无源/有源蜂鸣器驱动（Raspberry Pi C](./r02-rpi-wiring-015.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 API 对照速查表：UART 低功耗唤醒 API（Allwinn](./r03-allwinner-api-001.md)

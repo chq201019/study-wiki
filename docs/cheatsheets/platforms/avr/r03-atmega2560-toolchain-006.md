@@ -1,18 +1,16 @@
 ---
-title: "ATmega2560 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（Arduino Mega 2560 R3 · R03-006）"
-description: "ATmega2560 工具链命令速查表：CAN 接口配置与 bitrate 设置命令；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega2560 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（Arduino Mega 2560 R3）"
+description: "ATmega2560 工具链命令速查表：CAN 接口配置与 bitrate 设置命令；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega2560"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega2560"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / Arduino Mega 2560 R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega2560 Errata（2026-12 核验）"
 ---
 
-# ATmega2560 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（Arduino Mega 2560 R3 · R03-006）
+# ATmega2560 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（Arduino Mega 2560 R3）
 
-> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 接口配置与 bitrate 设置命令） | `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-006 焦点: D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 接口配置与 bitrate 设置命令） | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-006 焦点: ICSP（MOSI/MISO/SCK/RESET）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 接口配置与 bitrate 设置命令） | `arduino-cli compile --fqbn arduino:avr:mega` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-006 焦点: SPI TFT（D50–D53）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 接口配置与 bitrate 设置命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-006 焦点: SPI（D52/D51/D50）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 接口配置与 bitrate 设置命令） | `avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-006 焦点: D10–D13（PB4–PB7，SPI）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 接口配置与 bitrate 设置命令） | `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 接口配置与 bitrate 设置命令） | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ICSP（MOSI/MISO/SCK/RESET）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 接口配置与 bitrate 设置命令） | `arduino-cli compile --fqbn arduino:avr:mega` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: SPI TFT（D50–D53）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 接口配置与 bitrate 设置命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: SPI（D52/D51/D50）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 接口配置与 bitrate 设置命令） | `avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D10–D13（PB4–PB7，SPI）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · ATmega2560 · CAN 工具链 | 核验日期 2026-12-16
+#  · ATmega2560 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x
 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
@@ -73,12 +71,12 @@ arduino-cli compile --fqbn arduino:avr:mega
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R03-006 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-本页面向 ATmega2560（Arduino Mega 2560 R3）的「CAN 接口设置与 bitrate 设置命令」场景，先锁定焦点资源 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:mega，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ATmega2560（Arduino Mega 2560 R3）的「CAN 接口设置与 bitrate 设置命令」场景，先锁定焦点资源 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:mega，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-006 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 接口设定与 bitrate 设置命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（Arduino Mega 2560 R3）：围绕「CAN 接口设定与 bitrate 设置命令」在 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i 上搭建最小测试，记录 `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 的输出，并比对 `TXB0CTRL` 的读回值。
-- 任务 B：以 arduino-cli compile --fqbn arduino:avr:mega 作交叉排查，对照 `RXB0CTRL` 与 `D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 arduino-cli compile --fqbn arduino:avr:mega 作交叉排查，对照 `RXB0CTRL` 与 `D50–D53（PB3–PB0，SPI MISO/MOSI/SCK/SS）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ATmega2560 | Arduino Mega 2560 R3
+#  复核命令单 | ATmega2560 | Arduino Mega 2560 R3
 # 主题: CAN 接口配置与 bitrate 设置命令 | 总线: CAN | 焦点: avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega2560 firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（D50–D53）；D10–D13（PB4–PB7，SPI） | avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i / arduino-cli compile --fqbn arduino:avr:mega 复用与电平核对 | R03-006-P341 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x5F；按 Microchip ATmega2560 Datasheet DS40002200 读回 | R03-006-R172 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T468 |
-| 错误注入与恢复 | EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） | 轮询超时 42 ms；清标志后重试并记录波形 | R03-006-E956 |
-| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Arduino Mega 2560 R3；保留日志/抓包/寄存器读回 | R03-006-C498 |
+| 本页引脚组合 | SPI TFT（D50–D53）；D10–D13（PB4–PB7，SPI） | avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i / arduino-cli compile --fqbn arduino:avr:mega 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x5F；按 Microchip ATmega2560 Datasheet DS40002200 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） | 轮询超时 42 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Arduino Mega 2560 R3；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：SPI TFT（D50–D53） → TXB0CTRL → EFLG.TXBO/TXEP/RXEP（无节点 ACK/终端缺失/位定时错） → `avr-objdump -d firmware.elf / grep -A15 __vector_1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-atmega2560-can-6321；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x413 DLC=5 0A 9D 2B 43 13` | CAN 2.0B 收发抓包比对 | R03-006-V216 |
-| V2 | `ID 0x737 DLC=8 D8 1E E3 92 0E` | CAN 2.0B 收发抓包比对 | R03-006-V021 |
-| V3 | `ID 0x1ED DLC=8 26 8F 2D 99 2B` | CAN 2.0B 收发抓包比对 | R03-006-V316 |
-| V4 | `ID 0x284 DLC=7 86 29 21 22 E9` | CAN 2.0B 收发抓包比对 | R03-006-V148 |
-| V5 | `ID 0x769 DLC=8 05 97 2E 26 BF` | CAN 2.0B 收发抓包比对 | R03-006-V230 |
-| V6 | `ID 0x5AB DLC=7 B1 9F 30 F8 EC` | CAN 2.0B 收发抓包比对 | R03-006-V806 |
-| V7 | `ID 0x7D1 DLC=1 ED 28 A6 AA FB` | CAN 2.0B 收发抓包比对 | R03-006-V407 |
-| V8 | `ID 0x44C DLC=2 BA 98 02 51 93` | CAN 2.0B 收发抓包比对 | R03-006-V120 |
+| V1 | `ID 0x413 DLC=5 0A 9D 2B 43 13` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x737 DLC=8 D8 1E E3 92 0E` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x1ED DLC=8 26 8F 2D 99 2B` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x284 DLC=7 86 29 21 22 E9` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x769 DLC=8 05 97 2E 26 BF` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x5AB DLC=7 B1 9F 30 F8 EC` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x7D1 DLC=1 ED 28 A6 AA FB` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x44C DLC=2 BA 98 02 51 93` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5F; SPEED=200000; BITRATE=125k; SAMPLE=84; TIMEOUT_MS=42
-echo 'R03-006 can atmega2560 508045'
+echo ' can atmega2560 508045'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-006 can atmega2560 508045'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-atmega2560-toolchain-007.md)
-- [上一轮同类速查表 R02](./r02-atmega2560-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r03-atmega2560-toolchain-007.md)
+- [上一轮同类速查表](./r02-atmega2560-toolchain-006.md)
+
+---
+
+**上一篇**：[ATmega2560 工具链命令速查表：UART 协议解析与校验脚本命令（RAMPS 1.4 控](./r03-atmega2560-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 工具链命令速查表：CAN 报文收发 candump/cansend 命令（](./r03-atmega2560-toolchain-007.md)

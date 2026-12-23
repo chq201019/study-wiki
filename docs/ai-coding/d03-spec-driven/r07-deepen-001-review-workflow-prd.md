@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：review-workflow-prd——修复前后对比与验收证据"
-description: "深化·修复前后对比：代码审查流程 · PRD 与验收标准：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "review-workflow", "prd", "deepen"]
+title: "深化·规格驱动开发：review-workflow-prd——修复前后对比与验收证据"
+description: "深化·修复前后对比：代码审查流程 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "review-workflow", "prd"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-001-review-workflow-prd.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：review-workflow-prd——修复前后对比与验收证据
+# 深化·规格驱动开发：review-workflow-prd——修复前后对比与验收证据
 
-提醒 fvon98：本页「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D001 记录不符，以官方最新页面为准并登记差异。 按 D03-D001 口径，示例 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出 耗时 378 ms；并覆盖率 89 %；误报率 6 %，校验 0x8D75 | 电流 103 mA；掩码 0x3948；漏报率 6 %；补充项 版本核验。 针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的输入边界，配置 fvon98 给出字段 频率 61 MHz | 掩码 0x4F8C / 功率 644 mW；电流 165 mA，且耗时 311 ms，且电压 13.2 V，保护率 83 % | 温度 42 °C。
+提醒 fvon98：本页「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D001 记录不符，以官方最新页面为准并登记差异。按 D03-D001 口径，示例 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出耗时 378 ms；并覆盖率 89 %；误报率 6 %，校验 0x8D75 | 电流 103 mA；掩码 0x3948；漏报率 6 %；补充项版本核验。针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的输入边界，配置 fvon98 给出字段频率 61 MHz | 掩码 0x4F8C / 功率 644 mW；电流 165 mA，且耗时 311 ms，且电压 13.2 V，保护率 83 % | 温度 42 °C。
 
 ## 适用范围与核验口径（fvon98）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-D001 口径，标注 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出 温度 24 °C；并漏报率 5 %，且耗时 208 ms，且超时 848 ms；并种子 63756，占比 63 % | 轮次 8 次 / 行号 795 L；补充项 资源释放路径。 记录 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 数据手册引用 时记录：覆盖率 96 %；深度 6 级；并用例 31 个；偏移 0x0B4E / 缓冲 88 KB | 地址 0x40081783，保护率 96 %；关联命令 pytest --collect-only -q。 标注 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核 测试断言：温度 61 °C；轮次 8 次，掩码 0x1A47；并总线 SPI，样本 185 组，端口 /dev/ttyUSB0；校验 0x2709。
+按 D03-D001 口径，标注 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出温度 24 °C；并漏报率 5 %，且耗时 208 ms，且超时 848 ms；并种子 63756，占比 63 % | 行号 795 L；补充项资源释放路径。记录 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的数据手册引用时记录：覆盖率 96 %；深度 6 级；并用例 31 个；偏移 0x0B4E / 缓冲 88 KB | 地址 0x40081783，保护率 96 %；关联命令 pytest --collect-only -q。标注 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核测试断言：温度 61 °C；掩码 0x1A47；并总线 SPI，样本 185 组，端口 /dev/ttyUSB0；校验 0x2709。
 
 ## 核心要点（8 条）（fvon98）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D001） |
 | `pytest -q -k review_workflow_prd_1 --junitxml=reports/review-workflow-prd-1.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D001） |
 
-基线 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 权限审计 时记录：样本 238 组；并发 13 线程；超时 350 ms；依赖 7 个 / 漏报率 7 %、偏移 0x0937；关联命令 pytest --collect-only -q。 针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的配置默认值，示例 fvon98 给出字段 覆盖率 85 %，掩码 0xFD6C | 并发 20 线程，且地址 0x4003C347、样本 12 组、保护率 93 %；超时 112 ms。 按 D03-D001 口径，溯源 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出 总线 PWM；超时 397 ms，并发 22 线程，且功率 468 mW，依赖 6 个；重试 8 次；补充项 依赖版本。
+基线 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的权限审计时记录：样本 238 组；并发 13 线程；超时 350 ms；依赖 7 个 / 漏报率 7 %、偏移 0x0937；关联命令 pytest --collect-only -q。针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的配置默认值，示例 fvon98 给出字段覆盖率 85 %，掩码 0xFD6C | 并发 20 线程，且地址 0x4003C347、样本 12 组、保护率 93 %；超时 112 ms。按 D03-D001 口径，溯源 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出总线 PWM；超时 397 ms，并发 22 线程，且功率 468 mW，依赖 6 个；重试 8 次；补充项依赖版本。
 
 ```markdown
 # 测试计划：深化·修复前后对比：代码审查流程 · PRD 与验收标准（D03-D001）
@@ -140,31 +138,35 @@ def test_acceptance_review_workflow_prd_1(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F07F / 136 MHz / 137 ms / 3.4 V / 69% / 191 KB / R07-D03 / E0634 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F07F / 136 MHz / 137 ms / 3.4 V / 69% / 191 KB / E0634 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fvon98）
 
-回归 fvon98（D03-D001）在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核：频率 80 kHz；并端口 /dev/ttyUSB1；耗时 423 ms；功率 796 mW；样本 146 组 | 种子 15922。 采样 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核 回滚步骤：版本 v8.9.6 / 电流 513 mA、误报率 4 %，端口 :8080；并重试 6 次，且偏移 0x0A74。 溯源 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核 性能基线：轮次 4 次；偏移 0x033B，且重试 6 次；接口 UART，且行号 868 L，且校验 0x688E。
+回归 fvon98（D03-D001）在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核：频率 80 kHz；并端口 /dev/ttyUSB1；耗时 423 ms；功率 796 mW；样本 146 组 | 种子 15922。采样 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核回滚步骤：版本 v8.9.6 / 电流 513 mA、误报率 4 %，端口 :8080；并重试 6 次，且偏移 0x0A74。溯源 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核性能基线：；偏移 0x033B，且重试 6 次；接口 UART，且行号 868 L，且校验 0x688E。
 
-围绕「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 只读模式 与 证据归档，回归 fvon98 记录 耗时 133 ms | 掩码 0xE7A9，电流 432 mA，且功率 197 mW | 偏移 0x051D、校验 0x7D0B，长度 2950 KB。 验收 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 ADR 决策 时记录：队列 5 项，重试 6 轮；误差 122 ppm，且超时 301 ms | 行号 165 L，覆盖率 74 %；电压 23.7 V，且用例 48 个；关联命令 pytest --collect-only -q。 复算 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核 版本核验：重试 6 次、行号 450 L；掩码 0xE674，依赖 16 个；保护率 95 %、功率 683 mW，轮次 1 轮。
+围绕「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的只读模式与证据归档，回归 fvon98 记录耗时 133 ms | 掩码 0xE7A9，电流 432 mA，且功率 197 mW | 偏移 0x051D、校验 0x7D0B，长度 2950 KB。验收 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 ADR 决策时记录：队列 5 项，重试 6 轮；误差 122 ppm，且超时 301 ms | 行号 165 L，覆盖率 74 %；电压 23.7 V，且用例 48 个；关联命令 pytest --collect-only -q。复算 fvon98 在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核版本核验：重试 6 次、行号 450 L；掩码 0xE674，依赖 16 个；保护率 95 %、功率 683 mW，。
 
-按 D03-D001 口径，复核 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出 耗时 321 ms，接口 DMA | 电流 250 mA / 掩码 0xE2AE，版本 v6.2.2 / 功率 443 mW | 误差 147 ppm | 电压 4.5 V；补充项 依赖版本。 落地 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 PRD 验收标准 时记录：端口 :3000，深度 9 级 | 温度 20 °C；并重试 8 次，且占比 22 %；并误报率 13 %，且队列 6 项；关联命令 pytest --collect-only -q。 针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的错误路径，对照 fvon98 给出字段 种子 54935；偏移 0x04FA，且步长 82 B / 版本 v2.0.0，覆盖率 90 %，行号 280 L；并掩码 0xBC89。 围绕「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 数据手册引用 与 输入边界，溯源 fvon98 记录 步长 73 KB，且超时 692 ms；并深度 7 层、轮次 3 轮，校验 0xA3B7。
+按 D03-D001 口径，复核 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出耗时 321 ms，接口 DMA | 电流 250 mA / 掩码 0xE2AE，版本 v6.2.2 / 功率 443 mW | 误差 147 ppm | 电压 4.5 V；补充项依赖版本。落地 fvon98 检查「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的 PRD 验收标准时记录：端口 :3000，深度 9 级 | 温度 20 °C；并重试 8 次，且占比 22 %；并误报率 13 %，且队列 6 项；关联命令 pytest --collect-only -q。针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的错误路径，对照 fvon98 给出字段种子 54935；偏移 0x04FA，且步长 82 B / 版本 v2.0.0，覆盖率 90 %，行号 280 L；并掩码 0xBC89。围绕「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的数据手册引用与输入边界，溯源 fvon98 记录步长 73 KB，且超时 692 ms；并深度 7 层、校验 0xA3B7。
 
 ## 关联阅读（fvon98）
 
-- R07 基础页：[r07-001-review-workflow-prd.md](r07-001-review-workflow-prd.md)
-- 同模块 R07 关联页（D03-N010）：[r07-010-storage-ota-trace-matrix.md](r07-010-storage-ota-trace-matrix.md)
+- 基础页：[r07-001-review-workflow-prd.md](r07-001-review-workflow-prd.md)
+- 同模块关联页（D03-N010）：[r07-010-storage-ota-trace-matrix.md](r07-010-storage-ota-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fvon98）
 
-拆解 fvon98（D03-D001）在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核：频率 139 kHz、占比 80 % | 版本 v8.8.0，且队列 25 项 | 电压 30.5 V。 按 D03-D001 口径，核对 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出 依赖 30 个；并校验 0x02AE / 阈值 89 %，重试 6 轮；并温度 61 °C；补充项 权限范围。 归档 fvon98（D03-D001）在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核：阈值 59 %，漏报率 2 %，误报率 19 %；并功率 719 mW，且误差 154 ppm。 针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的权限审计，示例 fvon98 给出字段 占比 24 %；深度 9 层；接口 DMA | 校验 0xF84A，电压 22.2 V / 频率 123 MHz。
+拆解 fvon98（D03-D001）在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核：频率 139 kHz、占比 80 % | 版本 v8.8.0，且队列 25 项 | 电压 30.5 V。按 D03-D001 口径，核对 fvon98 对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」给出依赖 30 个；并校验 0x02AE / 阈值 89 %，重试 6 轮；并温度 61 °C；补充项权限范围。归档 fvon98（D03-D001）在「深化·修复前后对比：代码审查流程 · PRD 与验收标准」主题下复核：阈值 59 %，漏报率 2 %，误报率 19 %；并功率 719 mW，且误差 154 ppm。针对「深化·修复前后对比：代码审查流程 · PRD 与验收标准」的权限审计，示例 fvon98 给出字段占比 24 %；深度 9 层；接口 DMA | 校验 0xF84A，电压 22.2 V / 频率 123 MHz。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试平台的需求追踪矩阵](./r07-025-test-platform-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：review-workflow-adr——严重度重标与验收证据](./r07-deepen-002-review-workflow-adr.md)

@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-01
-deepened_from: chips/ch-01-deepen/013-shenhua-obj18-asp03.md
-deepened_in: 第2层R06
 description: STM32WL 系列的存储映射与Flash组织：面向深化：STM32WL 系列：存储映射与Flash组织（复盘）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R06
 sources:
 - STMicroelectronics STM32 Reference Manual (RM0008 / RM0351 / RM0433)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -15,12 +9,9 @@ sources:
 - Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - chips
 - ch-01
 - 基座与快速上手
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -32,18 +23,17 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「实测基线与验收」对《深化：STM32WL 系列：存储映射与Flash组织（复盘）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-CH-01-137）。
 
-# 深化：STM32WL 系列：存储映射与Flash组织（复盘）
+# STM32WL 系列：存储映射与Flash组织（复盘）
 
 > 结论先行：针对 **STM32WL 系列** 的 **存储映射与Flash组织**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「STM32 全系深度导览」（CH-01，基座与快速上手），平台前提为 STM32Cube 生态与 STM32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「STM32 全系深度导览」（CH-01，基座与快速上手），平台前提为 STM32Cube 生态与 STM32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：存储映射与Flash组织的结论与适用边界
 
-存储映射要区分 Flash、SRAM、外设寄存器和系统存储区，核对链接脚本、扇区大小、擦写粒度和启动别名映射，Bootloader 与应用程序必须避免地址重叠。 在「STM32WL 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+存储映射要区分 Flash、SRAM、外设寄存器和系统存储区，核对链接脚本、扇区大小、擦写粒度和启动别名映射，Bootloader 与应用程序必须避免地址重叠。在「STM32WL 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理STM32WL 系列的存储映射与Flash组织问题，最忌讳的是只背结论不看适用条件。 本文以「存储映射与Flash组织」为主线，结合 CH-01 的主题「STM32 全系深度导览」给出可复现步骤、参数对照表和常见误区。
+工程上处理STM32WL 系列的存储映射与Flash组织问题，最忌讳的是只背结论不看适用条件。本文以「存储映射与Flash组织」为主线，结合 CH-01 的主题「STM32 全系深度导览」给出可复现步骤、参数对照表和常见误区。
 
 启动与烧录前核对 BOOT 引脚、复位电路、调试口连接与 Flash 保护状态，先烧录官方最小例程验证工具链和硬件，再逐步加入业务代码。
 
@@ -85,7 +75,7 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
   -c "program build/app.elf verify reset exit"
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证内置 Sub-GHz LoRa 收发器的无线系列，避免单一测量工具带来误判。 特别要确认 `内置 Sub-GHz LoRa 收发器的无线系列` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证内置 Sub-GHz LoRa 收发器的无线系列，避免单一测量工具带来误判。特别要确认 `内置 Sub-GHz LoRa 收发器的无线系列` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 遇到疑似芯片问题时，先排除供电、复位、时钟、焊接与配置五类常见外因，再查勘误表与状态寄存器，避免直接判定芯片损坏。
 
@@ -112,8 +102,8 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| STM32WL 系列 参数 | 内置 Sub-GHz LoRa 收发器的无线系列 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 存储映射与Flash组织 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| STM32WL 系列参数 | 内置 Sub-GHz LoRa 收发器的无线系列在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 存储映射与Flash组织实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -161,70 +151,69 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 ## 交叉链接
 
 - [Linux 基础与命令行：术语表与中英对照（清单）](/docs/course/r01-cr07-linux-driver-roadmap/027-obj01-asp12)（课程路线·CR-07）
-- [深化：日志与错误处理：备份恢复与回滚（复盘）](/docs/quickstart/qs-01-deepen/015-shenhua-obj16-asp24)（快速上手·QS-01）
+- [日志与错误处理：备份恢复与回滚（复盘）](/docs/quickstart/qs-01-deepen/015-shenhua-obj16-asp24)（快速上手·QS-01）
 - [02 竞态：GIL 不保护你的逻辑](/docs/software/python/concurrency-02)（软件编程·SW-06）
 - 原页互链：[国产平替与特色选手](/docs/chips/others/domestic-special)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：STC8H 定时器与 PWM：调试接口与烧录（排错）](/docs/chips/r02-ch-05-deepen/r02-deepen-ch-05-006)
-
----
-
-### R03 独立深化页互链
-
-- [深化：STM32F1 SPI1/SPI2 外设：FIFO深度与缓冲策略（低功耗）](/docs/chips/r03-ch-01-deepen/r03-deepen-ch-01-019)
+- [STC8H 定时器与 PWM：调试接口与烧录（排错）](/docs/chips/r02-ch-05-deepen/r02-deepen-ch-05-006)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32H7 高解析定时器：寄存器位域与初始化](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-033)
-
----
-
-### R05 独立深化页互链
-
-- [深化：STM32U5/H5 低功耗与安全：中断/DMA 与收发描述符（清单）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-030)
-
+- [STM32F1 SPI1/SPI2 外设：FIFO深度与缓冲策略（低功耗）](/docs/chips/r03-ch-01-deepen/r03-deepen-ch-01-019)
 
 ---
 
-## 第 2 层 R06 深化说明
+### 延伸阅读
 
-> 记录 R06-CH-01-137：CH-01 的 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 在 实测基线与验收 上围绕 RTOS 内核与任务 展开，公式、代码、复核表与故障树同页可查。
+- [STM32H7 高解析定时器：寄存器位域与初始化](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-033)
+
+---
+
+### 延伸阅读
+
+- [STM32U5/H5 低功耗与安全：中断/DMA 与收发描述符（清单）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-030)
+
+
+---
+
+
+> 记录：CH-01 的 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 在实测基线与验收上围绕 RTOS 内核与任务展开，公式、代码、复核表与故障树同页可查。
 
 ## 知识点 1：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》的实测基线与验收：验收适用条件
 
-R06-CH-01-137 把 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 拆成时钟、PA1/STACK_TP 电平、NVIC_IPR 状态与 SysTick_IRQn 计数四层，任一层不吻合即判失败。在 R06-CH-01-137 中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 被量化为 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB，并按 calculated 口径分开记录。
+ 把 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收拆成时钟、PA1/STACK_TP 电平、NVIC_IPR 状态与 SysTick_IRQn 计数四层，任一层不吻合即判失败。在中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收被量化为 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB，并按 calculated 口径分开记录。
 
-- 记录号：R06-CH-01-137；对象：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》（CH-01 / RTOS 内核与任务）。
-- 关键约束：在「STM32WL 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；工程上处理STM32WL 系列的存储映射与Flash组织问题，最忌讳的是只背结论不看适用条件；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》（CH-01 / RTOS 内核与任务）。
+- 关键约束：在「STM32WL 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；工程上处理STM32WL 系列的存储映射与Flash组织问题，最忌讳的是只背结论不看适用条件；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：验收；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
-- 核心判据：PA1/STACK_TP 波形、NVIC_IPR 读回与 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB 同时成立（R06-CH-01-137）。
+- 核心判据：PA1/STACK_TP 波形、NVIC_IPR 读回与 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB 同时成立。
 
-- R06-CH-01-137 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》（CH-01）：在「STM32WL 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；工程上处理STM32WL 系列的存储映射与Flash组织问题，最忌讳的是只背结论不看适用条件；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》（CH-01）：在「STM32WL 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；工程上处理STM32WL 系列的存储映射与Flash组织问题，最忌讳的是只背结论不看适用条件；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 100 Hz（10 ms）、最大优先级 7、当前任务优先级 1、栈 192 words（768 B）、堆余 12 KB |
 | F3 寄存器/配置 | NVIC_IPR 与 SysTick_LOAD；接口调用 HAL_InitTick / HAL_ResumeTick |
 | F4 引脚/通道 | PA1/STACK_TP；中断/事件 SysTick_IRQn |
 | F5 异常与边界 | HAL_ERROR；HAL_BUSY |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-CH-01-137 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》的验收台架与判据
 
-复核 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 时，R06-CH-01-137 对照 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码 核对版本与测试条件，确认数值适用于 2026-12-17。在 R06-CH-01-137 的复核表里，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的台架读数与理论值并列，误差按相对值或 µs 给出，超差须可追溯。
+复核 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收时，对照 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码核对版本与测试条件，确认数值适用于 2026-12-17。在的复核表里，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的台架读数与理论值并列，误差按相对值或 µs 给出，超差须可追溯。
 
-- R06-CH-01-137 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-CH-01-137） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 96 words，余量 384 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -232,30 +221,30 @@ R06-CH-01-137 把 《深化：STM32WL 系列：存储映射与Flash组织（复�
 | 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | HAL_ERROR | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-CH-01-137 的数值口径为 calculated，在 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA1/STACK_TP 与 SysTick_LOAD。
+- 的数值口径为 calculated，在 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪复核；超差时按故障树核对 PA1/STACK_TP 与 SysTick_LOAD。
 
 ## 知识点 3：从NVIC_IPR到HAL_InitTick：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》配置
 
-R06-CH-01-137 将 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。面向 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收，R06-CH-01-137 按下面 验收 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
+ 将 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。面向 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收，按下面验收步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
 
-- 可复现步骤（R06-CH-01-137）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-CH-01-137 的 CH-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录的 CH-01 基线与 2026-12-17 资料版本。
 2. 核对 PA1/STACK_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 NVIC_IPR、SysTick_LOAD，调用 HAL_InitTick 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 条件触发测试，保存 PA1/STACK_TP 波形或日志与 HAL_ResumeTick 输出，按 R06-CH-01-137 记录 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB。
-5. 注入 HAL_ERROR 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-CH-01-137）。
+4. 以 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 条件触发测试，保存 PA1/STACK_TP 波形或日志与 HAL_ResumeTick 输出，按记录 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB。
+5. 注入 HAL_ERROR 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-CH-01-137，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-CH-01-137 | 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 | 实测基线与验收 | tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B */
+/*  | 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 | 实测基线与验收 | tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    1
-#define R06_PERIOD_MS    1
-#define R06_WDT_MS       200
+#define TICK_HZ      100
+#define STACK_WORDS  192
+#define PRIO_USER    1
+#define PERIOD_MS    1
+#define WDT_MS       200
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -273,8 +262,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=1/7, stack=192 words (768 B) */
     /* 条件：tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B；队列 8 x 4 B，临界区 5.0 us */
@@ -283,48 +272,48 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=stm cid=R06-CH-01-137 reg=NVIC_IPR pin=PA1/STACK_TP irq=SysTick_IRQn */
+/* platform=stm cid= reg=NVIC_IPR pin=PA1/STACK_TP irq=SysTick_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-CH-01-137，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-CH-01-137 台架/跟踪检查：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 / 实测基线与验收
+#  台架/跟踪检查：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 / 实测基线与验收
 # 期望：tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B；NVIC_IPR 读回与写入一致，PA1/STACK_TP 波形/电平正常
 # 若失败：先查 SysTick_LOAD 状态位、HAL_ERROR 与 HAL_BUSY，再记录 RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 100 Hz（10 ms）、最大优先级 7、当前任务优先级 1、栈 192 words（768 B）、堆余 12 KB
-echo "case=R06-CH-01-137 batch=CH-01 topic=rtos-kernel pin=PA1/STACK_TP irq=SysTick_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+echo "case= batch=CH-01 topic=rtos-kernel pin=PA1/STACK_TP irq=SysTick_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
 ```
 
 
-> 调试 R06-CH-01-137：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 在 验收 模式出现 HAL_BUSY；核对时钟、优先级与 PA1/STACK_TP 电平，读回 NVIC_IPR/SysTick_LOAD 发现 HAL_InitTick 配置与预期不符，改为 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 后通过。
+> 调试：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 在验收模式出现 HAL_BUSY；核对时钟、优先级与 PA1/STACK_TP 电平，读回 NVIC_IPR/SysTick_LOAD 发现 HAL_InitTick 配置与预期不符，改为 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 后通过。
 
 ## 知识点 4：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》原理：实测基线与验收与SysTick_LOAD
 
-在 R06-CH-01-137 中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 依赖 HAL_InitTick 与 HAL_ResumeTick 的协作，任一返回错误都会让 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB 偏离预期。R06-CH-01-137 强调 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 存在共享资源竞争：PA1/STACK_TP、NVIC_IPR 与任务栈都需在初始化阶段一次性规划。
+在中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收依赖 HAL_InitTick 与 HAL_ResumeTick 的协作，任一返回错误都会让 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB 偏离预期。强调 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收存在共享资源竞争：PA1/STACK_TP、NVIC_IPR 与任务栈都需在初始化阶段一次性规划。
 
-- 平台事实（R06-CH-01-137）：STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。
-- 对象与接口（R06-CH-01-137）：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 须同时核对 PA1/STACK_TP、NVIC_IPR 与 SysTick_LOAD 的读回条件。
-- 公式展开（R06-CH-01-137）：tick 周期=1/100 s=10000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB。
+- 平台事实：STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。
+- 对象与接口：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 须同时核对 PA1/STACK_TP、NVIC_IPR 与 SysTick_LOAD 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB。
 
-- R06-CH-01-137 的公式口径按 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-CH-01-137 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-CH-01-137） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | SysTick_CTRL、SysTick_LOAD、NVIC_IPR、SCB_VTOR |
 | 接口调用 | HAL_InitTick、HAL_SuspendTick、HAL_ResumeTick、vTaskStartScheduler |
 | 引脚/通道 | PA0/TASK_TP、PA1/STACK_TP、PA2/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
-| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。 |
+| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。|
 | 关键数值 | 3.3 V、16 MHz、tick 100 Hz（10000 µs）、优先级 1/7、栈 192 words（768 B）、堆 12 KB、tick 周期 10 ms、周期 1 ms、WCET 250 µs、抖动 1.2 µs、ISR 1.2 µs、切换 10.2 µs、互斥 18.0 ms、临界区 5.0 µs、队列 8×4 B、负载 18 %、看门狗 200 ms、休眠 2.5 µA、唤醒 12 µs、续航天数 3667 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 256 KB、RAM 8 KB、主频 16 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±10 ppm、容差 ±5% |
 
-- R06-CH-01-137 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 基线项（R06-CH-01-137） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 16 MHz 主频，tick 100 Hz（10000 µs），晶振 ±10 ppm |
 | 任务与优先级 | 5 任务，优先级 1/7，栈 192 words，水位 96 words |
@@ -335,71 +324,75 @@ echo "case=R06-CH-01-137 batch=CH-01 topic=rtos-kernel pin=PA1/STACK_TP irq=SysT
 
 ## 知识点 5：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》与相邻方案对照
 
-对 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收，R06-CH-01-137 对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。在 R06-CH-01-137 的兼容矩阵中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的寄存器位域、SysTick_IRQn 语义与 HAL_ResumeTick 返回码是迁移最易错的三处。
+对 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收，对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。在的兼容矩阵中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的寄存器位域、SysTick_IRQn 语义与 HAL_ResumeTick 返回码是迁移最易错的三处。
 
-- R06-CH-01-137 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-CH-01-137） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_InitTick + PA1/STACK_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_InitTick + PA1/STACK_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪验证 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | NVIC_IPR、SysTick_IRQn 与 HAL_ResumeTick 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-CH-01-137 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 回归 HAL_InitTick 与 HAL_ERROR。
+- 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 回归 HAL_InitTick 与 HAL_ERROR。
 
-- 兼容提醒（R06-CH-01-137）：核对 PA1/STACK_TP 复用、NVIC_IPR/SysTick_LOAD 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA1/STACK_TP 复用、NVIC_IPR/SysTick_LOAD 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 6：排错路径：实测基线与验收与SysTick_LOAD
 
-对 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的偶发失败，R06-CH-01-137 建议抓取设备日志与仪器波形并做时间对齐，再比对失败时刻。R06-CH-01-137 提醒：错误码 HAL_ERROR 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。
+对 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的偶发失败，建议抓取设备日志与仪器波形并做时间对齐，再比对失败时刻。提醒：错误码 HAL_ERROR 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。
 
-- R06-CH-01-137 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-CH-01-137） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA1/STACK_TP 复用、时钟未起、NVIC_IPR 未使能 | 读回 NVIC_IPR 与 SysTick_LOAD，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | HAL_ERROR | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、PA1/STACK_TP 波形与 HAL_InitTick 返回值 | 修正配置、栈大小或超时 |
 | HAL_BUSY | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-CH-01-137 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 与 HAL_ERROR / HAL_BUSY，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 与 HAL_ERROR / HAL_BUSY，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-CH-01-137）：3.3 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 HAL_ERROR 与 HAL_BUSY；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 HAL_ERROR 与 HAL_BUSY；修复前后写回复盘表。
 
 ## 知识点 7：验收与来源：《深化：STM32WL 系列：存储映射与Flash组织（复盘）》的实测基线与验收
 
-维护窗口内复核 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收，R06-CH-01-137 建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。在 R06-CH-01-137 的最终归档中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的 实测基线与验收 必须保留原始日志/CSV、波形截图、寄存器转储与测试脚本。
+维护窗口内复核 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收，建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。在的最终归档中，《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的实测基线与验收必须保留原始日志/CSV、波形截图、寄存器转储与测试脚本。
 
-- R06-CH-01-137 交付前逐项勾选：
-- [ ] 确认 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-CH-01-137 已归档。
-- [ ] 核对 R06-CH-01-137 的 PA1/STACK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA1/STACK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 NVIC_IPR 与 SysTick_LOAD，确认 HAL_InitTick 调用成功且无 HAL_ERROR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-CH-01-137 的 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 与 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、负载 18% 与异常注入、HAL_BUSY 注入。
-- [ ] 保存 R06-CH-01-137 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 1/7、栈 192×4 B 与 tick 100 Hz、优先级 1/7、栈水位 96 words、堆余 12 KB。
+- [ ] 完成验收边界测试：3.3 V 拉偏、负载 18% 与异常注入、HAL_BUSY 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-CH-01-137 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-CH-01-137）：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-CH-01-137）
+## 交叉链接
 
-> 以下链接把 R06-CH-01-137 中的 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 与 实测基线与验收 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：STM32WL 系列：存储映射与Flash组织（复盘）》 与实测基线与验收放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：STM32 优先级反转与死锁排错：离线依赖与工程结构（量产）](/docs/quickstart/r06-qs-07-deepen/r06-deepen-qs-07-002)（快速上手 · QS-07）
+- [STM32 优先级反转与死锁排错：离线依赖与工程结构（量产）](/docs/quickstart/r06-qs-07-deepen/r06-deepen-qs-07-002)（快速上手 · QS-07）
 - [调试暂停看门狗误复位案例：晶振频偏与时钟抖动](/docs/hardware/r06-hw10-rtos-fault-cases/063-rtos-14-09-xtal-jitter-budget)（硬件开发 · HW-10）
 - [事件组多条件等待：跟踪/日志与断言定位（Tickless）](/docs/software/r06-sw04-sync-comm/010-concurrency-05-19-trace-assert-log)（软件编程 · SW-04）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32L4/L5 Flash 与 SDMMC：MTD/UBI/UBIFS/ext4 支持（清单）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-035)
+- [STM32L4/L5 Flash 与 SDMMC：MTD/UBI/UBIFS/ext4 支持（清单）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-035)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32WL 系列：存储映射与Flash组织（复盘）：时钟树与像素/音频时钟（首例）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-026)
+- [STM32WL 系列：存储映射与Flash组织（复盘）：时钟树与像素/音频时钟（首例）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-026)
+
+---
+
+**上一篇**：[012-shenhua-obj10-asp19](./012-shenhua-obj10-asp19.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[014-shenhua-obj02-asp24](./014-shenhua-obj02-asp24.md)

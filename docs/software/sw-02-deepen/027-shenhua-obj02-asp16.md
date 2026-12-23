@@ -1,12 +1,6 @@
 ---
 category: software
-deepened_batch: SW-02
-deepened_from: software/sw-02-deepen/027-shenhua-obj02-asp16.md
-deepened_in: 第2层R04
 description: cargo check 快速检查的抽象设计与接口隔离：面向深化：cargo check 快速检查：抽象设计与接口隔离（进阶）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R04
 sources:
 - The Rust Programming Language / Cargo Book / docs.rust-lang.org
 - ISO/IEC 9899 C Standard and GCC Manual
@@ -14,12 +8,9 @@ sources:
 - Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
 tags:
-- round/r01
 - software
 - sw-02
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/motor
 - motor
@@ -35,18 +26,17 @@ values_source: calculated
 verified_at: '2026-12-16'
 ---
 
-> **第 2 层 R04 深化说明**：围绕「RTOS 任务与中断分层」对《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-02-219）。
 
-# 深化：cargo check 快速检查：抽象设计与接口隔离（进阶）
+# cargo check 快速检查：抽象设计与接口隔离（进阶）
 
 > 结论先行：针对 **cargo check 快速检查** 的 **抽象设计与接口隔离**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「Rust 基础与 Cargo 工程化」（SW-02，基座与快速上手），平台前提为 Rust/Cargo 工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「Rust 基础与 Cargo 工程化」（SW-02，基座与快速上手），平台前提为 Rust/Cargo 工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：抽象设计与接口隔离的结论与适用边界
 
-抽象的目的不是增加层数，而是隔离变化：把硬件访问、存储、网络和业务逻辑拆成可替换接口，测试时可用假实现替代，接口粒度以调用方需求为准。 在「cargo check 快速检查」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+抽象的目的不是增加层数，而是隔离变化：把硬件访问、存储、网络和业务逻辑拆成可替换接口，测试时可用假实现替代，接口粒度以调用方需求为准。在「cargo check 快速检查」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-对cargo check 快速检查而言，抽象设计与接口隔离不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。 本文以「抽象设计与接口隔离」为主线，结合 SW-02 的主题「Rust 基础与 Cargo 工程化」给出可复现步骤、参数对照表和常见误区。
+对cargo check 快速检查而言，抽象设计与接口隔离不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。本文以「抽象设计与接口隔离」为主线，结合 SW-02 的主题「Rust 基础与 Cargo 工程化」给出可复现步骤、参数对照表和常见误区。
 
 工程中先建立最小可复现示例和自动化测试，再做重构或优化；每次修改后运行测试并检查内存、日志与边界条件，确保新功能不破坏旧路径。
 
@@ -88,7 +78,7 @@ cargo test
 cargo run
 ```
 
-具体做法是把cargo check 只做类型检查不生成最终机器码，速度明显快于完整构建转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。 特别要确认 `cargo check 只做类型检查不生成最终机器码，速度明显快于完整构建` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+具体做法是把cargo check 只做类型检查不生成最终机器码，速度明显快于完整构建转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。特别要确认 `cargo check 只做类型检查不生成最终机器码，速度明显快于完整构建` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
 
@@ -115,8 +105,8 @@ cargo run
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| cargo check 快速检查 参数 | cargo check 只做类型检查不生成最终机器码，速度明显快于完整构建 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 抽象设计与接口隔离 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| cargo check 快速检查参数 | cargo check 只做类型检查不生成最终机器码，速度明显快于完整构建在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 抽象设计与接口隔离实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -164,82 +154,81 @@ cargo run
 ## 交叉链接
 
 - [RTOS 任务阶段：第一周计划与日程（清单）](/docs/course/r01-cr04-embedded-roadmap/069-obj05-asp13)（课程路线·CR-04）
-- [深化：Arduino UNO R3 排针：实测校验与回归验证](/docs/reference/rf-02-deepen/020-shenhua-obj08-asp12)（参考速查·RF-02）
+- [Arduino UNO R3 排针：实测校验与回归验证](/docs/reference/rf-02-deepen/020-shenhua-obj08-asp12)（参考速查·RF-02）
 - [内部 RC 时钟：信号完整性与PCB布局（排错）](/docs/hardware/r01-hw02-min-system/092-obj03-asp09)（硬件开发·HW-02）
 - 原页互链：[11 循环 for / while](/docs/software/c-basics/11-loops)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：nRF HAL GPIOTE：可观测性与日志追踪（边界与异常）](/docs/software/r02-sw-02-deepen/r02-deepen-sw-02-030)
-
----
-
-### R03 独立深化页互链
-
-- [深化：Embassy 异步 I2C：错误码与恢复策略（验收）](/docs/software/r03-sw-02-deepen/r03-deepen-sw-02-004)
-
+- [nRF HAL GPIOTE：可观测性与日志追踪（边界与异常）](/docs/software/r02-sw-02-deepen/r02-deepen-sw-02-030)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 结论先行：R04-SW-02-219 面向 **《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》** 的 **RTOS 任务与中断分层**，在 Rust 2024/embedded-hal 1.0/Embassy 下给出 电机与执行器 的原理边界、可复现步骤、台架记录与故障树。
+- [Embassy 异步 I2C：错误码与恢复策略（验收）](/docs/software/r03-sw-02-deepen/r03-deepen-sw-02-004)
+
+
+---
+
+
+> 结论先行：面向 **《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》** 的 **RTOS 任务与中断分层**，在 Rust 2024/embedded-hal 1.0/Embassy 下给出电机与执行器的原理边界、可复现步骤、台架记录与故障树。
 
 ## 知识点 1：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 · RTOS 任务与中断分层：进阶结论与边界
 
-如果只保留一条关于 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的结论，R04-SW-02-219 认为是先把 PA8/TIM1_CH1 的物理条件量清楚，再读回 PWM_COUNTERTOP，不要直接在软件里反复改参数。R04-SW-02-219 关注的不是孤立读数，而是 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 从 PA8/TIM1_CH1 激励到 PWM_COUNTERTOP 状态再到 embassy_time::Timer::after 返回值的完整闭环。
+如果只保留一条关于 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的结论，认为是先把 PA8/TIM1_CH1 的物理条件量清楚，再读回 PWM_COUNTERTOP，不要直接在软件里反复改参数。关注的不是孤立读数，而是 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 从 PA8/TIM1_CH1 激励到 PWM_COUNTERTOP 状态再到 embassy_time::Timer::after 返回值的完整闭环。
 
-记录号 R04-SW-02-219 中，本页对象「《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》」在 SW-02 的关键约束为：抽象的目的不是增加层数，而是隔离变化：把硬件访问、存储、网络和业务逻辑拆成可替换接口，测试时可用假实现替代，接口粒度以调用方需求为准；对cargo check 快速检查而言，抽象设计与接口隔离不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-02-219 将主题 电机与执行器 与 进阶 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》」在 SW-02 的关键约束为：抽象的目的不是增加层数，而是隔离变化：把硬件访问、存储、网络和业务逻辑拆成可替换接口，测试时可用假实现替代，接口粒度以调用方需求为准；对cargo check 快速检查而言，抽象设计与接口隔离不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电机与执行器与进阶模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》（SW-02 / 电机与执行器）。
 - 目标模式：进阶；主参考：Rust 2024/embedded-hal 1.0/Embassy。
-- 核心判据：PA8/TIM1_CH1 波形、PWM_COUNTERTOP 读回与 87.6% 效率/误差目标同时成立（R04-SW-02-219）。
+- 核心判据：PA8/TIM1_CH1 波形、PWM_COUNTERTOP 读回与 87.6% 效率/误差目标同时成立。
 
-下表把 R04-SW-02-219 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》（SW-02）：抽象的目的不是增加层数，而是隔离变化：把硬件访问、存储、网络和业务逻辑拆成可替换接口，测试时可用假实现替代，接口粒度以调用方需求为准；对cargo check 快速检查而言，抽象设计与接口隔离不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》（SW-02）：抽象的目的不是增加层数，而是隔离变化：把硬件访问、存储、网络和业务逻辑拆成可替换接口，测试时可用假实现替代，接口粒度以调用方需求为准；对cargo check 快速检查而言，抽象设计与接口隔离不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 母线 12 V、600 rpm、电流 0.5 A、编码器 100 CPR、PWM 5 kHz、死区 200 ns |
 | F3 寄存器/配置 | PWM_COUNTERTOP 与 TIM1_BDTR；接口调用 embassy_time::Timer::after / embedded_hal::pwm::SetDutyCycle::set_duty_cycle |
 | F4 引脚/通道 | PA8/TIM1_CH1；中断/事件 DMA1_CH1_IRQ |
 | F5 异常与边界 | DMA 缓冲对齐错误；no_std panic |
 | F6 公式/判据 | 四倍频计数/圈=400；1 ms 采到 N 脉冲时 rpm=N×60/(400×0.001)；死区 200 ns 对应周期占比 0.1% |
-| F7 工具链/平台 | Rust 2024/embedded-hal 1.0/Embassy；rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy；记录号 R04-SW-02-219 |
+| F7 工具链/平台 | Rust 2024/embedded-hal 1.0/Embassy；rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy；记录号 |
 | F8 资料与版本 | The Rust Programming Language；Raspberry Pi RP2040 Datasheet；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》原理：RTOS 任务与中断分层与TIM1_BDTR
 
-若把 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层 写成初始化序列，R04-SW-02-219 的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。对 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层，R04-SW-02-219 把信号链拆成前端调理、PWM_COUNTERTOP 采样/定时与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 数据处理三段，任何一段饱和都会让后级失真。
+若把 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层写成初始化序列，的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。对 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层，把信号链拆成前端调理、PWM_COUNTERTOP 采样/定时与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 数据处理三段，任何一段饱和都会让后级失真。
 
-平台事实（R04-SW-02-219）：Embassy 提供异步执行器与定时器，with_timeout 防止总线/ADC 永久等待，取消后需保证外设状态可恢复。本页对象 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》（R04-SW-02-219）的 RTOS 任务与中断分层 因此必须同时核对 PA8/TIM1_CH1、PWM_COUNTERTOP 与 TIM1_BDTR 的实测/读回条件。
+平台事实：Embassy 提供异步执行器与定时器，with_timeout 防止总线/ADC 永久等待，取消后需保证外设状态可恢复。本页对象 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》的 RTOS 任务与中断分层因此必须同时核对 PA8/TIM1_CH1、PWM_COUNTERTOP 与 TIM1_BDTR 的实测/读回条件。
 
-公式与口径（R04-SW-02-219）：电机与执行器 的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电机与执行器的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 3：RTOS 任务与中断分层选型：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》的替代与边界
 
-在 R04-SW-02-219 的对照表中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。在 R04-SW-02-219 的兼容矩阵中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的寄存器位域、DMA1_CH1_IRQ 语义与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 返回码是迁移时最容易出错的三处。
+在的对照表中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。在的兼容矩阵中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的寄存器位域、DMA1_CH1_IRQ 语义与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 返回码是迁移时最容易出错的三处。
 
-R04-SW-02-219 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-SW-02-219） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Rust 2024/embedded-hal 1.0/Embassy + embassy_time::Timer::after + PA8/TIM1_CH1 | rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | PWM_COUNTERTOP、DMA1_CH1_IRQ 与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-SW-02-219）：本页所引 The Rust Programming Language；Raspberry Pi RP2040 Datasheet 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA8/TIM1_CH1 后，R04-SW-02-219 要求用同一组 2.5 V / 5 kHz / 100 kSPS 用例重跑，确认 embassy_time::Timer::after 行为与 DMA 缓冲对齐错误 处理不变。
+版本与兼容提醒：本页所引 The Rust Programming Language；Raspberry Pi RP2040 Datasheet 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA8/TIM1_CH1 后，要求用同一组 2.5 V / 5 kHz / 100 kSPS 用例重跑，确认 embassy_time::Timer::after 行为与 DMA 缓冲对齐错误处理不变。
 
 ## 知识点 4：示波器/万用表下的《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》
 
-在 R04-SW-02-219 的复核表中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。测量 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层 时，R04-SW-02-219 记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。
+在的复核表中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。测量 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层时，记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。
 
-R04-SW-02-219 的测量/复核表（电机与执行器，环境 25±2°C）：
+ 的测量/复核表（电机与执行器，环境 25±2°C）：
 
-| 测量项（R04-SW-02-219） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 转速/编码器 | 600 rpm / 100 CPR | 四倍频 400 计数/圈 | 稳态误差 ＜2% | 1 ms 测速并与转速计比对 |
 | PWM/死区 | 5 kHz / 200 ns | T=200.0 µs | 上下桥无直通 | 双通道栅极波形 |
@@ -247,53 +236,53 @@ R04-SW-02-219 的测量/复核表（电机与执行器，环境 25±2°C）：
 | 启动/负载 | 母线 12 V | 限流斜坡 ≤600 rpm | 无失步/堵转 | 突加负载观察恢复 |
 | 温升/保护 | 目标 54°C 温升 | 堵转 ＜2 s 动作 | 保护后需人工复位 | 堵转试验与热成像 |
 
-数值口径说明（R04-SW-02-219）：calculated。本页表格中的期望值按 SW-02 对象说明与公式计算，在 R04-SW-02-219 中实际测试需在 12 V 输入、0.5 A 负载、25±2°C 环境下用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 复核；若 R04-SW-02-219 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：calculated。本页表格中的期望值按 SW-02 对象说明与公式计算，在中实际测试需在 12 V 输入、0.5 A 负载、25±2°C 环境下用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 5：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》：故障定位与保护动作
 
-当 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 读数跳动或通信异常，R04-SW-02-219 优先检查参考去耦与地回流，再核对采样时间 10.0 µs 与源阻抗 100 Ω。如果 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 在低功耗唤醒后失效，R04-SW-02-219 检查 PWM_COUNTERTOP 是否掉电复位、时钟是否稳定以及 PA8/TIM1_CH1 是否保持模拟高阻。
+当 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 读数跳动或通信异常，优先检查参考去耦与地回流，再核对采样时间 10.0 µs 与源阻抗 100 Ω。如果 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 在低功耗唤醒后失效，检查 PWM_COUNTERTOP 是否掉电复位、时钟是否稳定以及 PA8/TIM1_CH1 是否保持模拟高阻。
 
-R04-SW-02-219 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-SW-02-219） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | PA8/TIM1_CH1 复用、时钟门控、PWM_COUNTERTOP 未使能 | 读回 PWM_COUNTERTOP 与 TIM1_BDTR，量供电 12 V | 按初始化顺序修复并回归 |
 | DMA 缓冲对齐错误 | 标志未清/模式不匹配/外围过载 | 查 DMA1_CH1_IRQ 计数与 PA8/TIM1_CH1 波形 | 清标志、降额或重配 |
 | no_std panic | 参考/共地/采样时序偏差 | 测 VREF、地与 10.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 54°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-SW-02-219）：至少覆盖 12 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 100°C、DMA 缓冲对齐错误 与 no_std panic 两类异常；每次只改一个变量，并把修复前后 PA8/TIM1_CH1 波形与 PWM_COUNTERTOP 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 100°C、DMA 缓冲对齐错误与 no_std panic 两类异常；每次只改一个变量，并把修复前后 PA8/TIM1_CH1 波形与 PWM_COUNTERTOP 读回写入复盘表。
 
 ## 知识点 6：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》的RTOS 任务与中断分层归档与下一步
 
-完成 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层 后，R04-SW-02-219 复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。如果 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 涉及电池或电机，R04-SW-02-219 放行前额外确认保护板、急停、保险丝与温升测试记录齐全。
+完成 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的 RTOS 任务与中断分层后，复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。如果 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 涉及电池或电机，放行前额外确认保护板、急停、保险丝与温升测试记录齐全。
 
-R04-SW-02-219 交付前逐项勾选：
-- [ ] 确认 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 型号/修订版、Rust 2024/embedded-hal 1.0/Embassy 工具链版本（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）与记录号 R04-SW-02-219 已归档。
-- [ ] 核对 R04-SW-02-219 的 PA8/TIM1_CH1 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 型号/修订版、Rust 2024/embedded-hal 1.0/Embassy 工具链版本（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）与记录号已归档。
+- [ ] 核对的 PA8/TIM1_CH1 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
 - [ ] 读回 PWM_COUNTERTOP 与 TIM1_BDTR，确认 embassy_time::Timer::after 调用成功且无 DMA 缓冲对齐错误。
-- [ ] 用示波器/万用表实测 R04-SW-02-219 的 5 kHz、50%、200 ns 死区与 20 mVpp 纹波条件。
-- [ ] 完成 进阶 边界测试：12 V 拉偏、0.5 A 负载、100°C 过温与 no_std panic 注入。
-- [ ] 保存 R04-SW-02-219 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/万用表实测的 5 kHz、50%、200 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成进阶边界测试：12 V 拉偏、0.5 A 负载、100°C 过温与 no_std panic 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-SW-02-219）：The Rust Programming Language；Raspberry Pi RP2040 Datasheet；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
+资料与版本口径：The Rust Programming Language；Raspberry Pi RP2040 Datasheet；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
 
 ## 知识点 7：RTOS 任务与中断分层实操：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》接线与初始化
 
-在 R04-SW-02-219 的 进阶 版本里，参数按 12 V 输入、3.3 V 输出、0.5 A 负载写入，并在串口输出中打印实际读数。代码层面按 Rust 2024/embedded-hal 1.0/Embassy 的 embassy_time::Timer::after 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑（R04-SW-02-219）。
+在的进阶版本里，参数按 12 V 输入、3.3 V 输出、0.5 A 负载写入，并在串口输出中打印实际读数。代码层面按 Rust 2024/embedded-hal 1.0/Embassy 的 embassy_time::Timer::after 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑。
 
-可复现步骤（R04-SW-02-219）：
-1. 确认 Rust 2024/embedded-hal 1.0/Embassy 工具链（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）版本与目标型号，记录 R04-SW-02-219 的 SW-02 基线。
+可复现步骤：
+1. 确认 Rust 2024/embedded-hal 1.0/Embassy 工具链（rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy）版本与目标型号，记录的 SW-02 基线。
 2. 核对 PA8/TIM1_CH1 的复用、外围分压/上拉与共地，先测 12 V 输入与 2.5 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 PWM_COUNTERTOP、TIM1_BDTR，调用 embassy_time::Timer::after 并立即读回。
-4. 以 5 kHz / 100 kSPS 条件触发测试，保存 PA8/TIM1_CH1 波形与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 输出，按 R04-SW-02-219 记录偏差。
-5. 注入 DMA 缓冲对齐错误 对应异常，确认 DMA1_CH1_IRQ 计数、保护动作与恢复时间符合本页故障树（R04-SW-02-219）。
+4. 以 5 kHz / 100 kSPS 条件触发测试，保存 PA8/TIM1_CH1 波形与 embedded_hal::pwm::SetDutyCycle::set_duty_cycle 输出，按记录偏差。
+5. 注入 DMA 缓冲对齐错误对应异常，确认 DMA1_CH1_IRQ 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-SW-02-219，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```rust
-// R04-SW-02-219 | 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 | 600 rpm | 100 CPR | PWM 5 kHz
+//  | 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 | 600 rpm | 100 CPR | PWM 5 kHz
 use embedded_hal::pwm::SetDutyCycle;
 fn ramp<P: SetDutyCycle>(pwm: &mut P, target_pct: u8, step: u16) -> Result<(), P::Error> {
     let limit = pwm.max_duty_cycle() as u16 * target_pct as u16 / 100;
@@ -307,21 +296,21 @@ fn ramp<P: SetDutyCycle>(pwm: &mut P, target_pct: u8, step: u16) -> Result<(), P
 // 1 ms 控制周期，死区 200 ns；DMA 缓冲对齐错误 进入 FAULT
 ```
 
-配套台架检查命令（R04-SW-02-219，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-SW-02-219 台架检查：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 / RTOS 任务与中断分层
+#  台架检查：《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 / RTOS 任务与中断分层
 # 期望：PA8/TIM1_CH1 满足 2.5 V 参考、5 kHz / 100 kSPS 条件，PWM_COUNTERTOP 读回与写入一致
 # 若失败：先查 TIM1_BDTR 状态位、DMA 缓冲对齐错误 与 no_std panic，再记录输入 12 V / 负载 0.5 A
-echo "case=R04-SW-02-219 batch=SW-02 topic=motor pin=PA8/TIM1_CH1 tool=rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy"
+echo "case= batch=SW-02 topic=motor pin=PA8/TIM1_CH1 tool=rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy"
 ```
 
 
-案例记录 R04-SW-02-219：在某次 进阶 验证中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 出现“DMA 缓冲对齐错误”。在 R04-SW-02-219 现场，工程师先测量 12 V 供电与 PA8/TIM1_CH1 对地阻抗，再用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 观察 DMA1_CH1_IRQ 是否有边沿/错误帧，随后读回 PWM_COUNTERTOP 发现目标位未按预期生效。该 R04-SW-02-219 案例的根因是初始化顺序与 embassy_time::Timer::after 的调用时机冲突；修正后恢复到 5 kHz/50% 设定，误差降至容差内，温升 54°C。
+案例记录：在某次进阶验证中，《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 出现“DMA 缓冲对齐错误”。在现场，工程师先测量 12 V 供电与 PA8/TIM1_CH1 对地阻抗，再用 rustc/cargo 1.85+ + probe-rs + embedded-hal 1.0 + Embassy 观察 DMA1_CH1_IRQ 是否有边沿/错误帧，随后读回 PWM_COUNTERTOP 发现目标位未按预期生效。该案例的根因是初始化顺序与 embassy_time::Timer::after 的调用时机冲突；修正后恢复到 5 kHz/50% 设定，误差降至容差内，温升 54°C。
 
-## 交叉链接（R04-SW-02-219）
+## 交叉链接
 
-以下链接用于把 R04-SW-02-219 中的 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 与 RTOS 任务与中断分层 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：cargo check 快速检查：抽象设计与接口隔离（进阶）》 与 RTOS 任务与中断分层放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [TP4056 线性充电电路：采样率、带宽与混叠（验收）](/docs/hardware/r04-hw03-battery-bms/071-battery-04-05-sampling-alias)（硬件开发 · HW-03）
 - [功率环路与 PCB 布局：分步实验与接线（低功耗）](/docs/course/r04-cr05-hardware-power-route/058-power-03-05-lab-wiring)（课程路线 · CR-05）
@@ -329,24 +318,28 @@ echo "case=R04-SW-02-219 batch=SW-02 topic=motor pin=PA8/TIM1_CH1 tool=rustc/car
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：Rust 串口转网络桥接：鉴权/ACL 与访问控制（实战）](/docs/software/r05-sw-02-deepen/r05-deepen-sw-02-014)
-
----
-
-### R06 独立深化页互链
-
-- [深化：Rust 栈大小与链接脚本：看门狗与故障安全（对照）](/docs/software/r06-sw-02-deepen/r06-deepen-sw-02-034)
+- [Rust 串口转网络桥接：鉴权/ACL 与访问控制（实战）](/docs/software/r05-sw-02-deepen/r05-deepen-sw-02-014)
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：Rust nRF QSPI 读写 MX25R6435F：Flash 驱动：JEDEC ID/擦写/校验（验收）](/docs/software/r07-sw-02-deepen/r07-deepen-sw-02-024)
+- [Rust 栈大小与链接脚本：看门狗与故障安全（对照）](/docs/software/r06-sw-02-deepen/r06-deepen-sw-02-034)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：cargo check 快速检查：抽象设计与接口隔离（进阶）：帧率/延迟/内存/功耗剖析（干扰）](/docs/software/r08-sw-02-deepen/r08-deepen-sw-02-033)
+- [Rust nRF QSPI 读写 MX25R6435F：Flash 驱动：JEDEC ID/擦写/校验（验收）](/docs/software/r07-sw-02-deepen/r07-deepen-sw-02-024)
+
+---
+
+### 延伸阅读
+
+- [cargo check 快速检查：抽象设计与接口隔离（进阶）：帧率/延迟/内存/功耗剖析（干扰）](/docs/software/r08-sw-02-deepen/r08-deepen-sw-02-033)
+
+---
+
+**上一篇**：[026-shenhua-obj07-asp09](./026-shenhua-obj07-asp09.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[028-shenhua-obj09-asp15](./028-shenhua-obj09-asp15.md)

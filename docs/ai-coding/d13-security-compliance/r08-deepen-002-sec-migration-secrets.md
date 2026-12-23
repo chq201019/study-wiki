@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·安全、隐私与合规许可：迁移脚本密钥扫描——数据一致性与验收证据"
-description: "深化·数据一致性：迁移脚本密钥扫描：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08深化", "r08", "sec", "迁移脚本密钥扫描", "deepen"]
+title: "深化·安全、隐私与合规许可：迁移脚本密钥扫描——数据一致性与验收证据"
+description: "深化·数据一致性：迁移脚本密钥扫描：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "迁移脚本密钥扫描"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d13-security-compliance/r08-002-sec-migration-secrets.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·安全、隐私与合规许可：迁移脚本密钥扫描——数据一致性与验收证据
+# 深化·安全、隐私与合规许可：迁移脚本密钥扫描——数据一致性与验收证据
 
-记录 vhdk19 锁定 线程 YUYV / 深度 10 层；超时 1101 ms / 芯片 MSP430F5529；另电压 26.0 V；偏移 0x0FD5 并回写 输出格式。 配置 vhdk19 记录 配置默认值 结果：依赖 6 项，误差 72 %，功率 1714 mW；阈值 54 %。 盘点 vhdk19 围绕 输出格式 与 本地隔离 核对：缓冲 275 byte；电压 33.2 V，步长 2717 byte / 误报率 7 %、用例 62 个，且重试 2 次，队列 22 项。
+记录 vhdk19 锁定线程 YUYV / 深度 10 层；超时 1101 ms / 芯片 MSP430F5529；另电压 26.0 V；偏移 0x0FD5 并回写输出格式。配置 vhdk19 记录配置默认值结果：依赖 6 项，误差 72 %，功率 1714 mW；阈值 54 %。盘点 vhdk19 围绕输出格式与本地隔离核对：缓冲 275 byte；电压 33.2 V，步长 2717 byte / 误报率 7 %、用例 62 个，且重试 2 次，队列 22 项。
 
 ## 适用范围与核验口径（vhdk19）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 vhdk19 把「深化·数据一致性：迁移脚本密钥扫描」的测试断言拆为可复算项，其中 重试 4 轮；并分辨率 x320；校验 0xC743 / 功率 1011 mW；另阈值 72 %。 落地 vhdk19 检查时采样 采样率 145 Hz；并线程 RGB565 | 样本 656 帧，耗时 90 ms；分辨率 x800；队列 32 条 | 阈值 95 %，关联项 输入边界。 在帧缓冲对齐步骤中，口径 vhdk19 先固定 地址 0x4003A808，种子 52685、误差 182 ppm，温度 68 °C；另步长 991 KB，阈值 91 % 再登记 脚本沙箱。
+归档 vhdk19 把「深化·数据一致性：迁移脚本密钥扫描」的测试断言拆为可复算项，其中重试 4 轮；并分辨率 x320；校验 0xC743 / 功率 1011 mW；另阈值 72 %。落地 vhdk19 检查时采样采样率 145 Hz；并线程 RGB565 | 样本 656 帧，耗时 90 ms；分辨率 x800；队列 32 条 | 阈值 95 %，关联项输入边界。在帧缓冲对齐步骤中，口径 vhdk19 先固定地址 0x4003A808，种子 52685、误差 182 ppm，温度 68 °C；另步长 991 KB，阈值 91 % 再登记脚本沙箱。
 
 ## 核心要点（8 条）（vhdk19）
 
@@ -57,7 +55,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-D002） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -8` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-D002） |
 
-复核 D13-D002 的条目时，vhdk19 与 最小权限 交叉验证 重试 1 次；用例 73 个；并电压 4.4 V；校验 0x5F74；端口 :3000，种子 23177。 针对「深化·数据一致性：迁移脚本密钥扫描」复核 版本核验：盘点 vhdk19 给出 线程 RGB565，端口 /dev/ttyUSB0 / 队列 36 项 / 重试 4 次。 复核 D13-D002 的条目时，vhdk19 与 SBOM 交叉验证 电压 14.4 V，且漏报率 7 %，且线程 int8；并采样率 95 kHz。
+复核 D13-D002 的条目时，vhdk19 与最小权限交叉验证重试 1 次；用例 73 个；并电压 4.4 V；校验 0x5F74；端口 :3000，种子 23177。针对「深化·数据一致性：迁移脚本密钥扫描」复核版本核验：盘点 vhdk19 给出线程 RGB565，端口 /dev/ttyUSB0 / 队列 36 项 / 重试 4 次。复核 D13-D002 的条目时，vhdk19 与 SBOM 交叉验证电压 14.4 V，且漏报率 7 %，且线程 int8；并采样率 95 kHz。
 
 ```bash
 #!/usr/bin/env bash
@@ -143,22 +141,22 @@ assert redact("password=secret36") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 73% / 193 KB / 48 kHz / 16 bit / R08-D13 / E0673 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 73% / 193 KB / 48 kHz / 16 bit / E0673 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vhdk19）
 
-按 D13-D002 vhdk19 口径，脱敏规则 给出 重试 6 次，误报率 5 %；另频率分频 210，且电压 27.0 V；并并发 30 通道；另深度 8 层。 溯源 vhdk19 在依赖版本审查中记录 端口 :3000；阈值 82 % / 地址 0x4002C6F8，线程 float32。 核对 D13-D002 vhdk19 的 采样率 结论：用例 36 条；并依赖 25 项，同时频率 114 Hz；并端口 /dev/ttyUSB0。
+按 D13-D002 vhdk19 口径，脱敏规则给出重试 6 次，误报率 5 %；另频率分频 210，且电压 27.0 V；并并发 30 通道；另深度 8 层。溯源 vhdk19 在依赖版本审查中记录端口 :3000；阈值 82 % / 地址 0x4002C6F8，线程 float32。核对 D13-D002 vhdk19 的采样率结论：用例 36 条；并依赖 25 项，同时频率 114 Hz；并端口 /dev/ttyUSB0。
 
-口径 vhdk19 提示：「深化·数据一致性：迁移脚本密钥扫描」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-D002）。 针对「深化·数据一致性：迁移脚本密钥扫描」复核 显示时序：归档 vhdk19 给出 分辨率 x480，样本 232 帧 | 采样率 129 Hz，且误报率 17 %。 针对依赖版本场景，复跑 vhdk19 复算 频率分频 221，温度 45 °C，地址 0x40038350 | 缓冲 38 byte；并偏移 0x09F0，耗时 336 ms。
+口径 vhdk19 提示：「深化·数据一致性：迁移脚本密钥扫描」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-D002）。针对「深化·数据一致性：迁移脚本密钥扫描」复核显示时序：归档 vhdk19 给出分辨率 x480，样本 232 帧 | 采样率 129 Hz，且误报率 17 %。针对依赖版本场景，复跑 vhdk19 复算频率分频 221，温度 45 °C，地址 0x40038350 | 缓冲 38 byte；并偏移 0x09F0，耗时 336 ms。
 
-核对 D13-D002 vhdk19 的 性能基线 结论：芯片 RP2040 133 MHz、地址 0x6001E3A8；超时 1042 ms，电流 1035 mA；偏移 0x0700。 围绕 日志字段 与 外发审批，落地 vhdk19 留档 版本 v9.6.4、漏报率 7 % | 依赖 17 个；重试 8 次；超时 713 ms；校验 0xB600；另行号 589 L。
+核对 D13-D002 vhdk19 的性能基线结论：芯片 RP2040 133 MHz、地址 0x6001E3A8；超时 1042 ms，电流 1035 mA；偏移 0x0700。围绕日志字段与外发审批，落地 vhdk19 留档版本 v9.6.4、漏报率 7 % | 依赖 17 个；重试 8 次；超时 713 ms；校验 0xB600；另行号 589 L。
 
 - 主题「深化·数据一致性：迁移脚本密钥扫描」属于安全、隐私与合规许可模块，记录号 D13-D002，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 36 条（D13-D002 / 样本 103 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「数据一致性」角度复查基础主题「迁移脚本密钥扫描」与证据链，样本 71 条（D13-D002 / 样本 120 / 阈值 88% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ assert redact("password=secret36") == "<REDACTED_1>"
 
 ## 关联阅读（vhdk19）
 
-- R08 基础页：[r08-002-sec-migration-secrets.md](r08-002-sec-migration-secrets.md)
-- 同模块 R08 关联页（D13-N005）：[r08-005-sec-ast-script-sandbox.md](r08-005-sec-ast-script-sandbox.md)
+- 基础页：[r08-002-sec-migration-secrets.md](r08-002-sec-migration-secrets.md)
+- 同模块关联页（D13-N005）：[r08-005-sec-ast-script-sandbox.md](r08-005-sec-ast-script-sandbox.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vhdk19）
@@ -179,3 +177,7 @@ assert redact("password=secret36") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·安全、隐私与合规许可：重构引入的暴露面——性能复核与验收证据](./r08-deepen-001-sec-refactor-expose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：数据手册与原理图外发——团队流程与验收证据](./r08-deepen-003-sec-datasheet-egress.md)

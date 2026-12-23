@@ -1,18 +1,16 @@
 ---
-title: "STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32F4 ↔ STM32L4/L4+ · R03-006）"
-description: "STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32F4 ↔ STM32L4/L4+）"
+description: "STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-cross"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ STM32L4/L4+ / STM32F4 ↔ STM32L4/L4+ / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表"
 ---
 
-# STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32F4 ↔ STM32L4/L4+ · R03-006）
+# STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32F4 ↔ STM32L4/L4+）
 
-> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI DMA 发送/接收与中断标志｜控制与命令寄存器**：STM32F4：SPI_CR2、STM32F4：SPI_SR；设置前排查 STM32F4：SPI_DR 的启停位、模式位与时钟使能；长线/高频加串联电阻并查信号完整性。
 4. **SPI DMA 发送/接收与中断标志｜状态与错误标志**：STM32F4：SPI_DR、STM32L4/L4+：SPI_CR1；STM32L4/L4+：HAL_TIMEOUT（DMA/轮询超时）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
 5. **SPI DMA 发送/接收与中断标志｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；STM32F4：SPI 需按从机手册设置 CPOL/CPHA（模式 0–3）、数据宽度与波特率预分频；STM32L4/L4+：PG0–PG15（FMC/LCD 复用，按封装） 与 STM32L4/L4+：NRST/BOOT0 的复用编号要在初始化前锁定。
-6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：STM32L4/L4+：SPI_CR2、STM32L4/L4+：SPI_SR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；STM32F4：LL_SPI_TransmitData8() 与 STM32L4/L4+：HAL_SPI_Transmit() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：STM32L4/L4+：SPI_CR2、STM32L4/L4+：SPI_SR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；STM32F4：LL_SPI_TransmitData8 与 STM32L4/L4+：HAL_SPI_Transmit 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI DMA 发送/接收与中断标志｜四类总线寄存器交叉复核**：同页还需复核 I2C：STM32L4/L4+：I2C_ICR；UART：STM32F4：USART_CR2；CAN：STM32L4/L4+：CAN_BTR；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI DMA 发送/接收与中断标志｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 STM32F4：SPI_DR 与 STM32L4/L4+：SPI_CR2 核实写入生效。
 9. **SPI DMA 发送/接收与中断标志｜寄存器读回与排错**：用调试器或 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler 读回关键寄存器；STM32F4：HAL_SPI_ERROR_OVR（接收溢出未及时读） 是「SPI DMA 发送/接收与中断标志」高发异常；对照 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 的复位值与勘误表排查。
@@ -67,7 +65,7 @@ sources:
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-006
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: SPI DMA 发送/接收与中断标志 | 适用: STM32F4 ↔ STM32L4/L4+ | SPI 模式 1 */
 #include "stm32f4xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -90,7 +88,7 @@ void r03_spi_xfer(void) {
 ### STM32L4/L4+ 侧片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · R03-006
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · 
  * 主题: SPI DMA 发送/接收与中断标志 | 适用: STM32F4 ↔ STM32L4/L4+ | SPI 模式 1 */
 #include "stm32l4xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -112,7 +110,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ STM32L4/L4+（STM32F4 ↔ STM32L4/L4+）的「SPI DMA 发送/接收与中断标志」时，把 STM32F4：SPI_DR 作为入口、STM32L4/L4+：SPI_CR2 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ STM32L4/L4+（STM32F4 ↔ STM32L4/L4+）的「SPI DMA 发送/接收与中断标志」时，把 STM32F4：SPI_DR 作为入口、STM32L4/L4+：SPI_CR2 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -126,54 +124,54 @@ void r03_spi_xfer(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 STM32L4/L4+；迁移前先复核本表「SPI DMA 发送/接收与中断标志」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（STM32F4 ↔ STM32L4/L4+）：围绕「SPI DMA 发送/接收与中断标志」在 STM32F4：SPI_DR 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` 的输出，并查验 `STM32F4：SPI_CR1` 的读回值。
-- 任务 B：以 STM32L4/L4+：SPI_CR2 作交叉查验，对照 `STM32F4：SPI_CR2` 与 `STM32F4：SPI TFT（PA5/PA6/PA7）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 STM32L4/L4+：SPI_CR2 作交叉查验，对照 `STM32F4：SPI_CR2` 与 `STM32F4：SPI TFT（PA5/PA6/PA7）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STM32L4/L4+：HAL_SPI_ERROR_OVR（接收溢出未及时读）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
+#  复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
 # 主题: SPI DMA 发送/接收与中断标志 | 总线: SPI | 焦点: STM32F4：SPI_DR
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32L4/L4+：PB12–PB15（SPI2/TIM1_BKIN）；STM32F4：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | STM32F4：SPI_DR / STM32L4/L4+：SPI_CR2 复用与电平核对 | R03-006-P504 |
-| 寄存器与标志 | STM32L4/L4+：SPI_SR / STM32F4：SPI_CR1 | 示例地址 0x40；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R03-006-R290 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T045 |
-| 错误注入与恢复 | STM32F4：HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 40 ms；清标志后重试并记录波形 | R03-006-E203 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F4 ↔ STM32L4/L4+；保留日志/抓包/寄存器读回 | R03-006-C910 |
+| 本页引脚组合 | STM32L4/L4+：PB12–PB15（SPI2/TIM1_BKIN）；STM32F4：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | STM32F4：SPI_DR / STM32L4/L4+：SPI_CR2 复用与电平核对 | |
+| 寄存器与标志 | STM32L4/L4+：SPI_SR / STM32F4：SPI_CR1 | 示例地址 0x40；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | STM32F4：HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 40 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F4 ↔ STM32L4/L4+；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：STM32L4/L4+：PB12–PB15（SPI2/TIM1_BKIN） → STM32L4/L4+：SPI_SR → STM32F4：HAL_TIMEOUT（DMA/轮询超时） → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-stm32-cross-spi-7662；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xF0 0xFA 0x1B 0x0D` | SPI 命令/回读字节比对 | R03-006-V512 |
-| V2 | `0x9F 0x05 0x09 0x36 0x3F` | SPI 命令/回读字节比对 | R03-006-V572 |
-| V3 | `0x9F 0x90 0x80 0x7C 0x9B` | SPI 命令/回读字节比对 | R03-006-V810 |
-| V4 | `0x9F 0x4F 0x30 0x65 0x50` | SPI 命令/回读字节比对 | R03-006-V490 |
-| V5 | `0x9F 0x91 0x14 0x56 0x8D` | SPI 命令/回读字节比对 | R03-006-V485 |
-| V6 | `0x9F 0xAB 0xE4 0xAA 0x95` | SPI 命令/回读字节比对 | R03-006-V552 |
-| V7 | `0x9F 0x12 0x9D 0xE5 0x57` | SPI 命令/回读字节比对 | R03-006-V040 |
-| V8 | `0x9F 0x1A 0x15 0xC0 0xC6` | SPI 命令/回读字节比对 | R03-006-V069 |
+| V1 | `0x9F 0xF0 0xFA 0x1B 0x0D` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x05 0x09 0x36 0x3F` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x90 0x80 0x7C 0x9B` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x4F 0x30 0x65 0x50` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x91 0x14 0x56 0x8D` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xAB 0xE4 0xAA 0x95` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x12 0x9D 0xE5 0x57` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x1A 0x15 0xC0 0xC6` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x40; SPEED=400000; BITRATE=125k; SAMPLE=82; TIMEOUT_MS=40
-echo 'R03-006 spi stm32-cross 976553'
+echo ' spi stm32-cross 976553'
 ```
 
 ## 来源与口径
@@ -192,5 +190,9 @@ echo 'R03-006 spi stm32-cross 976553'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-stm32-cross-periph-001.md)
-- [上一轮同类速查表 R02](./r02-stm32-cross-periph-006.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-cross-periph-001.md)
+- [上一轮同类速查表](./r02-stm32-cross-periph-006.md)
+
+---
+
+**上一篇**：[STM32 跨系列｜STM32F4 ↔ STM32H7 外设/寄存器速查表：SPI 数据寄存器与](./r03-stm32-cross-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 跨系列｜STM32F1 ↔ STM32F4 引脚映射速查表：CAN 错误帧与总线故障](./r03-stm32-cross-pinout-001.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32H5 外设/寄存器速查表：系列专属外设/特性（STM32H503CBU6 · R01-005）"
-description: "STM32H5 外设/寄存器速查表：系列专属外设/特性；适用 STM32H503CBU6 与 STM32CubeH5 v1.3.0 / HAL v1.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H5 外设/寄存器速查表：系列专属外设/特性（STM32H503CBU6）"
+description: "STM32H5 外设/寄存器速查表：系列专属外设/特性；适用 STM32H503CBU6 与 STM32CubeH5 v1.3.0 / HAL v1.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H503CBU6 / STM32CubeH5 v1.3.0 / HAL v1.3.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32H5 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32H5 外设/寄存器速查表：系列专属外设/特性（STM32H503CBU6 · R01-005）
+# STM32H5 外设/寄存器速查表：系列专属外设/特性（STM32H503CBU6）
 
-> **适用型号/版本**：STM32H5（代表型号：STM32H503CBU6）｜ **SDK/工具链**：STM32CubeH5 v1.3.0 / HAL v1.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H5（代表型号：STM32H503CBU6）｜ **SDK/工具链**：STM32CubeH5 v1.3.0 / HAL v1.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **系列专属外设/特性**：关键寄存器/接口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；H5 有 Cortex-M33 TrustZone、以太网、USB、FDCAN、ADC；安全启动/调试认证；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
+1. **系列专属外设/特性**：关键寄存器/接口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；H5 有 Cortex-M33 TrustZone、以太网、USB、FDCAN、ADC；安全启动/调试认证；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
 2. **TIM（通用/高级）** 寄存器组：TIMx_CR1 / PSC / ARR / CCRx / CCMRx / BDTR（高级）；编码器接口；使用要点：定时/PWM/输入捕获/输出比较/编码器/死区互补输出；16/32-bit 按系列；限制条件：高级定时器需使能 BDTR.MOE 才有输出；APB 定时器时钟可能 2×PCLK；PSC/ARR 为 16-bit 需注意溢出；初始化前先确认外设时钟/引脚复用与复位值。
 3. **RTC / 备份域** — 配置入口 RTC_TR / RTC_DR / RTC_CR / RTC_PRER / RTC_ISR；RCC_BDCR；日历/闹钟/周期唤醒/时间戳；LSE 32.768kHz；备份寄存器与防篡改（部分）；边界条件：备份域写保护需解除 DBP；LSE 起振与负载电容；VBAT 供电与电池切换；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **Flash / 选项字节**：关键寄存器/接口 FLASH_ACR / FLASH_KEYR / FLASH_SR / FLASH_CR；FLASH_OPTKEYR/OPTCR/OPTR；配置与用法：等待周期/预取/Cache；页/扇区擦除、编程、写保护、读出保护 RDP、BOR/复位选项；易错/边界：不同系列页/扇区大小不同；误开 RDP Level 2 永久锁定调试；Flash 写期间中断取指可能停顿。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32H5 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32H5 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-h5-periph-004](./r01-stm32-h5-periph-004.md)
+
+---
+
+**上一篇**：[STM32H5 外设/寄存器速查表：USART / UART（Nucleo-H563ZI · R](./r01-stm32-h5-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 外设/寄存器速查表：ADC（STM32H563ZIT6）](./r01-stm32-h5-periph-006.md)

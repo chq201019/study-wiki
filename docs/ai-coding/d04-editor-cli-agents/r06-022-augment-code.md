@@ -1,9 +1,8 @@
 ---
-title: "Augment Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Augment Code 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "augment-code"]
+title: "Augment Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Augment Code 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "augment-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Augment Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Augment Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-配置 fgto46：时钟 173 MHz；接口 DMA；样本 19 组；重试 2 次；频率 503 kHz；功率 861 mW。 记录 fgto46：校验 0xEF18；偏移 0x0868；频率 659 kHz；掩码 0x67DE；样本 99 份；接口 CAN；主题 Augment Code 的非交互配置、权限沙箱与测试门禁。 配置 fgto46：超时 412 ms；掩码 0xAE2B；步长 60 B；阈值 65 %；总线 I2C；偏移 0x36EA。
+配置 fgto46：时钟 173 MHz；接口 DMA；样本 19 组；重试 2 次；频率 503 kHz；功率 861 mW。记录 fgto46：校验 0xEF18；偏移 0x0868；频率 659 kHz；掩码 0x67DE；样本 99 份；接口 CAN；主题 Augment Code 的非交互配置、权限沙箱与测试门禁。配置 fgto46：超时 412 ms；掩码 0xAE2B；步长 60 B；阈值 65 %；总线 I2C；偏移 0x36EA。
 
 ## 适用范围与核验口径（yqnove）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.augmentcode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 fgto46：总线 DMA、超时 577 ms、样本 77 份、功率 741 mW、校验 0x260E。 示例 fgto46：接口 SPI，功率 374 mW，样本 38 份，时钟 131 MHz。 基线 fgto46：偏移 0x4FEE，校验 0xA5BF，重试 1 轮，总线 ADC。
+记录 fgto46：总线 DMA、超时 577 ms、样本 77 份、功率 741 mW、校验 0x260E。示例 fgto46：接口 SPI，功率 374 mW，样本 38 份，时钟 131 MHz。基线 fgto46：偏移 0x4FEE，校验 0xA5BF，重试 1 轮，总线 ADC。
 
 ## 核心要点（8 条）（yqnove）
 
@@ -39,8 +38,8 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`augment run --non-interactive --timeout 113`，需设置最大轮数与超时避免失控（PWM / 110 ms / 核验日期：2026-12-17）（D04-new-022）
 3. 配置文件位置为 .augment/rules，权限白名单只放开 pytest、git diff 与必要读取路径（CAN / 117 ms / 核验日期：2026-12-17）（D04-new-022）
 4. 工具接入点为 MCP 集成；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 124 ms / 核验日期：2026-12-17）（D04-new-022）
-5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（I2C / 131 ms / 核验日期：2026-12-17）（D04-new-022）
-6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 138 ms / 核验日期：2026-12-17）（D04-new-022）
+5. 门禁能力为上下文引擎；对外部命令与写入操作保留审批与审计事件（I2C / 131 ms / 核验日期：2026-12-17）（D04-new-022）
+6. 许可口径为闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 138 ms / 核验日期：2026-12-17）（D04-new-022）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 145 ms / 核验日期：2026-12-17）（D04-new-022）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 152 ms / 核验日期：2026-12-17）（D04-new-022）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-022） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-022） |
 
-示例 fgto46：阈值 86 %、校验 0xA5BF、重试 1 次、掩码 0x67DE。 跟踪 fgto46：掩码 0x5465；接口 CAN；频率 260 kHz；总线 UART；样本 52 组。 配置 fgto46：电压 2.8 V；阈值 75 %；步长 61 B；校验 0xDECC；偏移 0x5713。
+示例 fgto46：阈值 86 %、校验 0xA5BF、重试 1 次、掩码 0x67DE。跟踪 fgto46：掩码 0x5465；接口 CAN；频率 260 kHz；总线 UART；样本 52 组。配置 fgto46：电压 2.8 V；阈值 75 %；步长 61 B；校验 0xDECC；偏移 0x5713。
 
 ```markdown
 # Augment Code 规则文件（D04-new-022）
@@ -147,31 +146,34 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0E1 / 120 MHz / 235 ms / 3.2 V / 94% / 289 KB / R06-D04 / E0449 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0E1 / 120 MHz / 235 ms / 3.2 V / 94% / 289 KB / E0449 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yqnove）
 
-验收 fgto46：超时 436 ms；步长 16 B；样本 112 组；接口 ADC；温度 40 °C。 样例 fgto46：频率 15 kHz，重试 8 次，步长 64 B，样本 45 组，掩码 0x2F6F，接口 I2C。 口径 fgto46：电流 632 mA，样本 95 份，时钟 189 MHz，阈值 72 %；命令 augment --version。
+验收 fgto46：超时 436 ms；步长 16 B；样本 112 组；接口 ADC；温度 40 °C。样例 fgto46：频率 15 kHz，重试 8 次，步长 64 B，样本 45 组，掩码 0x2F6F，接口 I2C。口径 fgto46：电流 632 mA，样本 95 份，时钟 189 MHz，阈值 72 %；命令 augment --version。
 
-示例 fgto46：步长 4 B；功率 644 mW；掩码 0xEC7C；电流 825 mA。 配置 fgto46：重试 8 次、步长 25 B、电压 3.2 V、样本 75 组、频率 380 kHz。 基线 fgto46：时钟 39 MHz，电压 2.7 V，接口 CAN，电流 360 mA，温度 24 °C。
+示例 fgto46：步长 4 B；功率 644 mW；掩码 0xEC7C；电流 825 mA。配置 fgto46：重试 8 次、步长 25 B、电压 3.2 V、样本 75 组、频率 380 kHz。基线 fgto46：时钟 39 MHz，电压 2.7 V，接口 CAN，电流 360 mA，温度 24 °C。
 
-对照 fgto46：步长 8 KB、校验 0xA5BF、电压 2.7 V、样本 41 份。 样例 fgto46：校验 0xEF18，样本 101 份，总线 DMA，接口 CAN，温度 63 °C。 复核 fgto46：温度 70 °C，时钟 97 MHz，频率 220 kHz，重试 2 次。 配置 fgto46：电压 2.9 V，样本 29 份，掩码 0xEC7C，频率 334 kHz，步长 26 B。 核对 fgto46：频率 415 kHz；阈值 87 %；电流 205 mA；步长 56 B。
+对照 fgto46：步长 8 KB、校验 0xA5BF、电压 2.7 V、样本 41 份。样例 fgto46：校验 0xEF18，样本 101 份，总线 DMA，接口 CAN，温度 63 °C。复核 fgto46：温度 70 °C，时钟 97 MHz，频率 220 kHz，重试 2 次。配置 fgto46：电压 2.9 V，样本 29 份，掩码 0xEC7C，频率 334 kHz，步长 26 B。核对 fgto46：频率 415 kHz；阈值 87 %；电流 205 mA；步长 56 B。
 
 ## 关联阅读（yqnove）
 
-- R06 原位补强原页：[workflow.mdx](../workflow.mdx)
-- 同模块 R06 关联页（D04-new-003）：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
+- 同模块关联页（D04-new-003）：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 sca42：样本 82 条，阈值 80%，超时 251 ms，校验 0x0C01，SPI 总线 175 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 sca42：样本 20 条，阈值 77%，超时 371 ms，校验 0x06F9，GPIO 总线 145 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 sca42：样本 15 条，阈值 81%，超时 317 ms，校验 0x0EC6，ADC 总线 106 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 sca42：样本 14 条，阈值 75%，超时 366 ms，校验 0x0E9E，ADC 总线 93 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 sca42：样本 82 条，阈值 80%，超时 251 ms，校验 0x0C01，SPI 总线 175 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 sca42：样本 20 条，阈值 77%，超时 371 ms，校验 0x06F9，GPIO 总线 145 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 sca42：样本 15 条，阈值 81%，超时 317 ms，校验 0x0EC6，ADC 总线 106 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 sca42：样本 14 条，阈值 75%，超时 366 ms，校验 0x0E9E，ADC 总线 93 MHz，主题 Augment Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（yqnove）
 
-对照 fgto46：频率 189 kHz，重试 4 次，接口 PWM，电流 136 mA，校验 0x260E。 配置 fgto46：样本 44 份；掩码 0xAE2B；重试 3 次；接口 ADC；偏移 0x5713。 口径 fgto46：重试 6 轮，接口 UART，偏移 0xAC14，频率 97 kHz。 复核 fgto46：频率 575 kHz；电压 2.2 V；偏移 0xAC14；阈值 61 %。 提醒 fgto46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Augment Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 fgto46：记录 D04-new-022 的主题为「Augment Code 的非交互配置、权限沙箱与测试门禁」，命令 augment --version 的退出码与原始输出需一并归档。
+对照 fgto46：频率 189 kHz，重试 4 次，接口 PWM，电流 136 mA，校验 0x260E。配置 fgto46：样本 44 份；掩码 0xAE2B；重试 3 次；接口 ADC；偏移 0x5713。口径 fgto46：重试 6 轮，接口 UART，偏移 0xAC14，频率 97 kHz。复核 fgto46：频率 575 kHz；电压 2.2 V；偏移 0xAC14；阈值 61 %。提醒 fgto46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Augment Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 fgto46：记录 D04-new-022 的主题为「Augment Code 的非交互配置、权限沙箱与测试门禁」，命令 augment --version 的退出码与原始输出需一并归档。
 
 - Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Sourcegraph Amp：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-021-sourcegraph-amp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Trae：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-023-trae.md)

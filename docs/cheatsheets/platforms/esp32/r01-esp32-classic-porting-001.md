@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040：GPIO 与引脚映射（ESP32-WROOM-32E · R01-001）"
-description: "ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040：GPIO 与引脚映射；适用 ESP32-WROOM-32E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040：GPIO 与引脚映射（ESP32-WROOM-32E）"
+description: "ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040：GPIO 与引脚映射；适用 ESP32-WROOM-32E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-WROOM-32E / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040：GPIO 与引脚映射（ESP32-WROOM-32E · R01-001）
+# ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040：GPIO 与引脚映射（ESP32-WROOM-32E）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROOM-32E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-WROOM-32E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-esp32-classic-porting-006](./r01-esp32-classic-porting-006.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：GPIO21（ESP32-PICO-D4](./r01-esp32-classic-pinout-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 移植/验证速查表：从 ESP32 classic 迁到 RP2040](./r01-esp32-classic-porting-002.md)

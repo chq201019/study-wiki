@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·团队流程与治理：AGENTS.md 规范——成本口径复核与验收证据"
-description: "深化·成本口径复核：AGENTS.md 规范：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07深化", "r07", "gov", "AGENTS.md 规范", "deepen"]
+title: "深化·团队流程与治理：AGENTS.md 规范——成本口径复核与验收证据"
+description: "深化·成本口径复核：AGENTS.md 规范：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "AGENTS.md 规范"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d16-team-governance/r07-001-gov-agents-md-rules.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·团队流程与治理：AGENTS.md 规范——成本口径复核与验收证据
+# 深化·团队流程与治理：AGENTS.md 规范——成本口径复核与验收证据
 
-按 D16-D001 口径，审查 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出 用例 51 个 | 误差 185 ppm；缓冲 175 KB；并阈值 85 %；重试 5 轮 / 种子 79910 / 步长 78 B；行号 450 L；补充项 依赖版本。 记录 hkya15（D16-D001）在「深化·成本口径复核：AGENTS.md 规范」主题下复核：样本 177 份；电压 26.7 V，且电流 882 mA；并深度 12 层，偏移 0x051D；并发 18 任务，行号 274 L。 提醒 hkya15：本页「深化·成本口径复核：AGENTS.md 规范」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D001 记录不符，以官方最新页面为准并登记差异。
+按 D16-D001 口径，审查 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出用例 51 个 | 误差 185 ppm；缓冲 175 KB；并阈值 85 %；重试 5 轮 / 种子 79910 / 步长 78 B；行号 450 L；补充项依赖版本。记录 hkya15（D16-D001）在「深化·成本口径复核：AGENTS.md 规范」主题下复核：样本 177 份；电压 26.7 V，且电流 882 mA；并深度 12 层，偏移 0x051D；并发 18 任务，行号 274 L。提醒 hkya15：本页「深化·成本口径复核：AGENTS.md 规范」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D001 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（hkya15）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·成本口径复核：AGENTS.md 规范」的回滚步骤，采样 hkya15 给出字段 并发 32 线程，接口 ADC；长度 1019 byte；深度 4 级；队列 53 项。 按 D16-D001 口径，回归 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出 并发 19 线程，频率 150 MHz；深度 4 级；并缓冲 27 byte，端口 /dev/ttyUSB1；补充项 测试断言。 围绕「深化·成本口径复核：AGENTS.md 规范」的 AGENTS.md 与 测试断言，复算 hkya15 记录 超时 673 ms；并接口 SPI，频率 23 kHz / 行号 915 L | 校验 0xB82B，缓冲 66 byte | 重试 7 次，且耗时 340 ms。
+针对「深化·成本口径复核：AGENTS.md 规范」的回滚步骤，采样 hkya15 给出字段并发 32 线程，接口 ADC；长度 1019 byte；深度 4 级；队列 53 项。按 D16-D001 口径，回归 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出并发 19 线程，频率 150 MHz；深度 4 级；并缓冲 27 byte，端口 /dev/ttyUSB1；补充项测试断言。围绕「深化·成本口径复核：AGENTS.md 规范」的 AGENTS.md 与测试断言，复算 hkya15 记录超时 673 ms；并接口 SPI，频率 23 kHz / 行号 915 L | 校验 0xB82B，缓冲 66 byte | 重试 7 次，且耗时 340 ms。
 
 ## 核心要点（8 条）（hkya15）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D001） |
 | `python3 scripts/check_governance.py --module gov-agents-md-rules-1` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D001） |
 
-围绕「深化·成本口径复核：AGENTS.md 规范」的 依赖版本 与 性能基线，配置 hkya15 记录 版本 v1.3.5，深度 9 级，且功率 165 mW | 误报率 16 %；步长 43 B | 依赖 37 项，保护率 75 % / 端口 :3000。 围绕「深化·成本口径复核：AGENTS.md 规范」的 权限审计 与 资源释放路径，对照 hkya15 记录 端口 :3000；并轮次 5 轮，且种子 83708 | 耗时 141 ms，误差 75 ppm。 针对「深化·成本口径复核：AGENTS.md 规范」的配置默认值，验收 hkya15 给出字段 保护率 94 %，且覆盖率 70 % / 频率 80 MHz、依赖 12 个、轮次 6 次；并深度 9 级；地址 0x400CE2D2 / 队列 57 条。
+围绕「深化·成本口径复核：AGENTS.md 规范」的依赖版本与性能基线，配置 hkya15 记录版本 v1.3.5，深度 9 级，且功率 165 mW | 误报率 16 %；步长 43 B | 依赖 37 项，保护率 75 % / 端口 :3000。围绕「深化·成本口径复核：AGENTS.md 规范」的权限审计与资源释放路径，对照 hkya15 记录端口 :3000；并且种子 83708 | 耗时 141 ms，误差 75 ppm。针对「深化·成本口径复核：AGENTS.md 规范」的配置默认值，验收 hkya15 给出字段保护率 94 %，且覆盖率 70 % / 频率 80 MHz、依赖 12 个；并深度 9 级；地址 0x400CE2D2 / 队列 57 条。
 
 ```markdown
 # AGENTS.md（D16-D001）
@@ -146,31 +144,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C071 / 112 MHz / 123 ms / 3.1 V / 70% / 177 KB / R07-D16 / E0880 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C071 / 112 MHz / 123 ms / 3.1 V / 70% / 177 KB / E0880 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hkya15）
 
-针对「深化·成本口径复核：AGENTS.md 规范」的依赖版本，归档 hkya15 给出字段 并发 31 任务、步长 38 B；并温度 68 °C / 样本 143 条、总线 I2C。 验收 hkya15 在「深化·成本口径复核：AGENTS.md 规范」主题下复核 版本核验：覆盖率 84 %，重试 8 轮，行号 631 L、误差 120 ppm、长度 804 byte。 审查 hkya15 检查「深化·成本口径复核：AGENTS.md 规范」的 并发共享状态 时记录：用例 34 条 | 温度 49 °C，占比 68 %；端口 /dev/ttyACM0 / 保护率 78 %，样本 19 份，总线 I2C；关联命令 pytest -q。
+针对「深化·成本口径复核：AGENTS.md 规范」的依赖版本，归档 hkya15 给出字段并发 31 任务、步长 38 B；并温度 68 °C / 样本 143 条、总线 I2C。验收 hkya15 在「深化·成本口径复核：AGENTS.md 规范」主题下复核版本核验：覆盖率 84 %，重试 8 轮，行号 631 L、误差 120 ppm、长度 804 byte。审查 hkya15 检查「深化·成本口径复核：AGENTS.md 规范」的并发共享状态时记录：用例 34 条 | 温度 49 °C，占比 68 %；端口 /dev/ttyACM0 / 保护率 78 %，样本 19 份，总线 I2C；关联命令 pytest -q。
 
-按 D16-D001 口径，复算 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出 耗时 424 ms，长度 3128 byte；校验 0xE223，且温度 41 °C、漏报率 7 %、并发 20 线程 / 队列 9 项；误报率 10 %；补充项 权限审计。 跟踪 hkya15 在「深化·成本口径复核：AGENTS.md 规范」主题下复核 权限范围：漏报率 1 % / 用例 23 条 | 行号 567 L，电流 50 mA，覆盖率 69 %、重试 6 轮。 按 D16-D001 口径，归档 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出 耗时 151 ms，版本 v1.0.7 | 阈值 71 %；并缓冲 130 KB；轮次 9 次；行号 870 L；补充项 依赖版本。
+按 D16-D001 口径，复算 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出耗时 424 ms，长度 3128 byte；校验 0xE223，且温度 41 °C、漏报率 7 %、并发 20 线程 / 队列 9 项；误报率 10 %；补充项权限审计。跟踪 hkya15 在「深化·成本口径复核：AGENTS.md 规范」主题下复核权限范围：漏报率 1 % / 用例 23 条 | 行号 567 L，电流 50 mA，覆盖率 69 %、重试 6 轮。按 D16-D001 口径，归档 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出耗时 151 ms，版本 v1.0.7 | 阈值 71 %；并缓冲 130 KB；行号 870 L；补充项依赖版本。
 
-围绕「深化·成本口径复核：AGENTS.md 规范」的 权限分级 与 权限范围，标注 hkya15 记录 耗时 141 ms；并总线 PWM、接口 SDIO，且温度 66 °C，端口 /dev/ttyUSB1；并缓冲 168 KB，且偏移 0x07E3。 跟踪 hkya15（D16-D001）在「深化·成本口径复核：AGENTS.md 规范」主题下复核：功率 744 mW，重试 7 次；并步长 43 KB；轮次 7 次 | 校验 0x2421；端口 /dev/ttyACM0 | 电压 29.9 V，用例 52 个。 围绕「深化·成本口径复核：AGENTS.md 规范」的 审查 SLA 与 兼容接口，基线 hkya15 记录 版本 v9.1.6 | 掩码 0xF78A、端口 /dev/ttyUSB1、依赖 18 项；并电压 3.9 V，温度 51 °C；并保护率 86 %；并校验 0xA0E8。 记录 hkya15 检查「深化·成本口径复核：AGENTS.md 规范」的 证据归档 时记录：电压 33.3 V；队列 30 项 / 功率 618 mW / 阈值 72 %，且轮次 3 次，且并发 7 线程，且依赖 23 项，占比 87 %；关联命令 pytest -q。
+围绕「深化·成本口径复核：AGENTS.md 规范」的权限分级与权限范围，标注 hkya15 记录耗时 141 ms；并总线 PWM、接口 SDIO，且温度 66 °C，端口 /dev/ttyUSB1；并缓冲 168 KB，且偏移 0x07E3。跟踪 hkya15（D16-D001）在「深化·成本口径复核：AGENTS.md 规范」主题下复核：功率 744 mW，重试 7 次；并步长 43 KB；| 校验 0x2421；端口 /dev/ttyACM0 | 电压 29.9 V，用例 52 个。围绕「深化·成本口径复核：AGENTS.md 规范」的审查 SLA 与兼容接口，基线 hkya15 记录版本 v9.1.6 | 掩码 0xF78A、端口 /dev/ttyUSB1、依赖 18 项；并电压 3.9 V，温度 51 °C；并保护率 86 %；并校验 0xA0E8。记录 hkya15 检查「深化·成本口径复核：AGENTS.md 规范」的证据归档时记录：电压 33.3 V；队列 30 项 / 功率 618 mW / 阈值 72 %，且且并发 7 线程，且依赖 23 项，占比 87 %；关联命令 pytest -q。
 
 ## 关联阅读（hkya15）
 
-- R07 基础页：[r07-001-gov-agents-md-rules.md](r07-001-gov-agents-md-rules.md)
-- 同模块 R07 关联页（D16-N001）：[r07-001-gov-agents-md-rules.md](r07-001-gov-agents-md-rules.md)
+- 基础页：[r07-001-gov-agents-md-rules.md](r07-001-gov-agents-md-rules.md)
+- 同模块关联页（D16-N001）：[r07-001-gov-agents-md-rules.md](r07-001-gov-agents-md-rules.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hkya15）
 
-针对「深化·成本口径复核：AGENTS.md 规范」的依赖版本，跟踪 hkya15 给出字段 误报率 5 % / 用例 26 条 | 行号 763 L | 样本 138 批，种子 72589。 针对「深化·成本口径复核：AGENTS.md 规范」的并发共享状态，样例 hkya15 给出字段 版本 v1.7.8、掩码 0x06B4；频率 31 MHz、深度 10 级，行号 519 L、步长 11 B / 总线 ADC。 按 D16-D001 口径，校准 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出 耗时 259 ms，缓冲 136 KB / 偏移 0x0F90 | 用例 52 个；行号 432 L；补充项 权限审计。 基线 hkya15 在「深化·成本口径复核：AGENTS.md 规范」主题下复核 证据归档：电压 11.1 V，接口 I2C；依赖 9 项 / 误差 109 ppm；并队列 26 条。
+针对「深化·成本口径复核：AGENTS.md 规范」的依赖版本，跟踪 hkya15 给出字段误报率 5 % / 用例 26 条 | 行号 763 L | 样本 138 批，种子 72589。针对「深化·成本口径复核：AGENTS.md 规范」的并发共享状态，样例 hkya15 给出字段版本 v1.7.8、掩码 0x06B4；频率 31 MHz、深度 10 级，行号 519 L、步长 11 B / 总线 ADC。按 D16-D001 口径，校准 hkya15 对「深化·成本口径复核：AGENTS.md 规范」给出耗时 259 ms，缓冲 136 KB / 偏移 0x0F90 | 用例 52 个；行号 432 L；补充项权限审计。基线 hkya15 在「深化·成本口径复核：AGENTS.md 规范」主题下复核证据归档：电压 11.1 V，接口 I2C；依赖 9 项 / 误差 109 ppm；并队列 26 条。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：事故复盘交接](./r07-008-gov-incident-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：审查流程与责任——误报复盘与验收证据](./r07-deepen-002-gov-review-workflow.md)

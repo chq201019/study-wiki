@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ ATtiny · R03-001）"
-description: "ESP32 classic ↔ ATtiny 模块接线速查表：SPI TFT/OLED 屏模块接线；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ ATtiny）"
+description: "ESP32 classic ↔ ATtiny 模块接线速查表：SPI TFT/OLED 屏模块接线；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/模块接线"
   - "series/cross-error"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-error"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ATtiny / ESP32 classic ↔ ATtiny / ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列）"
 ---
 
-# 跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ ATtiny · R03-001）
+# 跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI TFT/OLED 屏模块接线（ESP32 classic ↔ ATtiny）
 
-> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 5. **SPI TFT/OLED 屏模块接线｜电平转换与保护**：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI TFT/OLED 屏模块接线｜四类总线接线交叉查验**：同页还需查验 I2C：ATtiny：ATtiny1616：PC2 SDA / PC3 SCL（TWI0，按 DS）；UART：ESP32 classic：WS2812 灯带（GPIO21，RMT TX）；CAN：ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0）；防止同一排针/跳帽并占用或电平冲突。
 7. **SPI TFT/OLED 屏模块接线｜典型模块接线示例**：ATtiny：按键（PB2 上拉 + INT0）、ATtiny：旋转编码器 EC11（PB0/PB1 PCINT，资源紧张）、ATtiny：PWM 调光 LED（PB0/OC0A）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **SPI TFT/OLED 屏模块接线｜驱动设定与软件配合**：ESP32 classic：spi_bus_initialize() 与 ESP32 classic：SPI_CMD_REG 配合设定引脚方向/开漏/上下拉/波特率/模式；ESP32 classic：SPI_TRANS_FAIL_NO_START（总线未正确初始化） 出现时先断线量电平，再查寄存器与日志。
+8. **SPI TFT/OLED 屏模块接线｜驱动设定与软件配合**：ESP32 classic：spi_bus_initialize 与 ESP32 classic：SPI_CMD_REG 配合设定引脚方向/开漏/上下拉/波特率/模式；ESP32 classic：SPI_TRANS_FAIL_NO_START（总线未正确初始化） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI TFT/OLED 屏模块接线｜时钟/终端/走线约束**：DMA 模式下缓冲需 DMA 可用内存；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
 10. **SPI TFT/OLED 屏模块接线｜多模块冲突规划**：并使用 ATtiny：舵机 SG90（Timer1 50 Hz，PB1） 与 ATtiny：无源蜂鸣器（PB1 PWM） 时列出各自占用引脚/地址/片选/总线实例；复核 ESP32 classic：SPI_CLKDIV_REG 冲突并分配独立 CS/中断/电源使能。
 11. **SPI TFT/OLED 屏模块接线｜测量、抓包与复用查验**：用 esptool.py --chip esp32 chip_id 查明设定，用示波器/逻辑分析仪看 ESP32 classic：GPIO23 MOSI / GPIO19 MISO / GPIO18 SCK / GPIO5 CS（VSPI/SPI3） 波形；本表为跨平台对照，涉及 ESP32 classic 与 ATtiny；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-001
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: SPI TFT/OLED 屏模块接线 | 适用: ESP32 classic ↔ ATtiny | SCK=GPIO18 MOSI=GPIO23 MISO=GPIO19 CS=GPIO5
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -91,7 +89,7 @@ void r03_spi_xfer(void) {
 ### ATtiny 侧片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · R03-001
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · 
  * 主题: SPI TFT/OLED 屏模块接线 | 适用: ESP32 classic ↔ ATtiny | USI SPI 示例（按具体 ATtiny 型号） */
 #include <avr/io.h>
 void r03_usi_spi(void) {
@@ -105,7 +103,7 @@ void r03_usi_spi(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）的「SPI TFT/OLED 屏模块接线」场景，先锁定焦点资源 ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI） 与 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0），再用对照表规划引脚/电平/寄存器/命令。 本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）的「SPI TFT/OLED 屏模块接线」场景，先锁定焦点资源 ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI） 与 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0），再用对照表规划引脚/电平/寄存器/命令。本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -119,54 +117,54 @@ void r03_usi_spi(void) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 ATtiny；迁移前先复核本篇「SPI TFT/OLED 屏模块接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32 classic ↔ ATtiny）：围绕「SPI TFT/OLED 屏模块接线」在 ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI） 上搭建最小测试，记录 `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` 的输出，并比对 `ATtiny：USISR` 的读回值。
-- 任务 B：以 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 作交叉查验，对照 `ATtiny：USIDR` 与 `ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 作交叉查验，对照 `ATtiny：USIDR` 与 `ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32 classic：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A12 __vector_1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
+#  复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
 # 主题: SPI TFT/OLED 屏模块接线 | 总线: SPI | 焦点: ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI）
 idf.py set-target esp32
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATtiny：ATtiny1616：PA1 MOSI / PA2 MISO / PA3 SCK / PA4 SS（SPI0，按 DS）；ATtiny：ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） | ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI） / ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 复用与电平核对 | R03-001-P327 |
-| 寄存器与标志 | ATtiny：PORTB / ESP32 classic：SPI_CLKDIV_REG | 示例地址 0x1A；按 ESP32 Technical Reference Manual v5.3 读回 | R03-001-R973 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T242 |
-| 错误注入与恢复 | ATtiny：多从机 CS 未独立控制导致数据冲突 | 轮询超时 20 ms；清标志后重试并记录波形 | R03-001-E647 |
-| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A12 __vector_1` | ESP32 classic ↔ ATtiny；保留日志/抓包/寄存器读回 | R03-001-C594 |
+| 本页引脚组合 | ATtiny：ATtiny1616：PA1 MOSI / PA2 MISO / PA3 SCK / PA4 SS（SPI0，按 DS）；ATtiny：ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） | ATtiny：ATtiny85：PB2 SCK / PB0 MOSI / PB1 MISO（USI SPI） / ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 复用与电平核对 | |
+| 寄存器与标志 | ATtiny：PORTB / ESP32 classic：SPI_CLKDIV_REG | 示例地址 0x1A；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ATtiny：多从机 CS 未独立控制导致数据冲突 | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A12 __vector_1` | ESP32 classic ↔ ATtiny；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：ATtiny：ATtiny1616：PA1 MOSI / PA2 MISO / PA3 SCK / PA4 SS（SPI0，按 DS） → ATtiny：PORTB → ATtiny：多从机 CS 未独立控制导致数据冲突 → `avr-objdump -d firmware.elf / grep -A12 __vector_1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-cross-error-spi-3916；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xC9 0x1B 0x49 0x41` | SPI 命令/回读字节比对 | R03-001-V206 |
-| V2 | `0x9F 0x37 0xDA 0x7B 0x6A` | SPI 命令/回读字节比对 | R03-001-V567 |
-| V3 | `0x9F 0x71 0x8E 0x65 0x29` | SPI 命令/回读字节比对 | R03-001-V984 |
-| V4 | `0x9F 0x1A 0xCF 0x41 0x07` | SPI 命令/回读字节比对 | R03-001-V204 |
-| V5 | `0x9F 0xBA 0x77 0xB2 0x08` | SPI 命令/回读字节比对 | R03-001-V530 |
-| V6 | `0x9F 0x3E 0x95 0x32 0xB9` | SPI 命令/回读字节比对 | R03-001-V841 |
-| V7 | `0x9F 0xAC 0xB8 0x0B 0xE0` | SPI 命令/回读字节比对 | R03-001-V683 |
-| V8 | `0x9F 0xD0 0x68 0x13 0x2D` | SPI 命令/回读字节比对 | R03-001-V777 |
+| V1 | `0x9F 0xC9 0x1B 0x49 0x41` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x37 0xDA 0x7B 0x6A` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x71 0x8E 0x65 0x29` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x1A 0xCF 0x41 0x07` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xBA 0x77 0xB2 0x08` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x3E 0x95 0x32 0xB9` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xAC 0xB8 0x0B 0xE0` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xD0 0x68 0x13 0x2D` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1A; SPEED=200000; BITRATE=500k; SAMPLE=82; TIMEOUT_MS=20
-echo 'R03-001 spi cross-error 873409'
+echo ' spi cross-error 873409'
 ```
 
 ## 来源与口径
@@ -185,5 +183,9 @@ echo 'R03-001 spi cross-error 873409'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-error-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-cross-error-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-error-wiring-002.md)
+- [上一轮同类速查表](./r02-cross-error-wiring-001.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32-C3 ↔ 经典 8051 工具链命令速查表：UART 线序/电平测](./r03-cross-error-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32 classic ↔ 经典 8051 模块接线速查表：SPI Fla](./r03-cross-error-wiring-002.md)

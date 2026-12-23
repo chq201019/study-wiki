@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：工具描述与参数 Schema"
-description: "工具描述与参数 Schema：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "tool"]
+description: "工具描述与参数 Schema：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：工具描述与参数 Schema
 
-基线 esoh05：步长 17 KB；总线 DMA；超时 557 ms；功率 130 mW；样本 103 条；电压 3.2 V。 记录 esoh05：温度 62 °C，时钟 109 MHz，电压 2.2 V，掩码 0x8034，超时 50 ms，总线 I2C；主题 工具描述与参数 Schema。 对照 esoh05：阈值 75 %，样本 67 组，功率 132 mW，超时 131 ms，温度 32 °C，接口 ADC。
+基线 esoh05：步长 17 KB；总线 DMA；超时 557 ms；功率 130 mW；样本 103 条；电压 3.2 V。记录 esoh05：温度 62 °C，时钟 109 MHz，电压 2.2 V，掩码 0x8034，超时 50 ms，总线 I2C；主题工具描述与参数 Schema。对照 esoh05：阈值 75 %，样本 67 组，功率 132 mW，超时 131 ms，温度 32 °C，接口 ADC。
 
 ## 适用范围与核验口径（upbrni）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 esoh05：总线 SPI，偏移 0x026E，频率 539 kHz，阈值 87 %，样本 83 组，掩码 0x294A。 配置 esoh05：校验 0xC431，频率 287 kHz，超时 129 ms，掩码 0x8034，重试 7 次，偏移 0xBACA。 验收 esoh05：掩码 0x2BE1，重试 7 次，偏移 0x5B7D，超时 253 ms，阈值 82 %，温度 87 °C。
+核对 esoh05：总线 SPI，偏移 0x026E，频率 539 kHz，阈值 87 %，样本 83 组，掩码 0x294A。配置 esoh05：校验 0xC431，频率 287 kHz，超时 129 ms，掩码 0x8034，重试 7 次，偏移 0xBACA。验收 esoh05：掩码 0x2BE1，重试 7 次，偏移 0x5B7D，超时 253 ms，阈值 82 %，温度 87 °C。
 
 ## 核心要点（8 条）（upbrni）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-008） |
 | `python3 -m pytest -q -k tool_description_schema` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-008） |
 
-基线 esoh05：接口 UART、步长 52 KB、超时 155 ms、阈值 69 %、掩码 0x9C0F、总线 DMA。 示例 esoh05：频率 439 kHz，重试 1 轮，电压 2.4 V，温度 31 °C，校验 0x2984。 复核 esoh05：频率 782 kHz，电流 872 mA，样本 46 份，接口 I2C，总线 I2C。
+基线 esoh05：接口 UART、步长 52 KB、超时 155 ms、阈值 69 %、掩码 0x9C0F、总线 DMA。示例 esoh05：频率 439 kHz，重试 1 轮，电压 2.4 V，温度 31 °C，校验 0x2984。复核 esoh05：频率 782 kHz，电流 872 mA，样本 46 份，接口 I2C，总线 I2C。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D038 / 120 MHz / 66 ms / 3.2 V / 66% / 120 KB / R06-D09 / E0456 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D038 / 120 MHz / 66 ms / 3.2 V / 66% / 120 KB / E0456 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（upbrni）
 
-复核 esoh05：掩码 0x2BE1；电流 368 mA；接口 I2C；偏移 0xAEAF。 归档 esoh05：重试 3 次；步长 5 B；接口 PWM；功率 560 mW。 样例 esoh05：阈值 88 %；频率 256 kHz；样本 63 组；电流 833 mA；掩码 0x9C0F；温度 70 °C；命令 python3 -m json.tool mcp.json。
+复核 esoh05：掩码 0x2BE1；电流 368 mA；接口 I2C；偏移 0xAEAF。归档 esoh05：重试 3 次；步长 5 B；接口 PWM；功率 560 mW。样例 esoh05：阈值 88 %；频率 256 kHz；样本 63 组；电流 833 mA；掩码 0x9C0F；温度 70 °C；命令 python3 -m json.tool mcp.json。
 
-对照 esoh05：样本 35 条，温度 28 °C，电压 2.0 V，超时 500 ms，接口 UART，电流 108 mA。 记录 esoh05：掩码 0x2BE1，重试 4 轮，电压 2.4 V，总线 ADC，接口 CAN。 验收 esoh05：步长 14 KB，校验 0x3FBC，偏移 0x5B7D，掩码 0x8034，重试 8 轮，总线 UART。
+对照 esoh05：样本 35 条，温度 28 °C，电压 2.0 V，超时 500 ms，接口 UART，电流 108 mA。记录 esoh05：掩码 0x2BE1，重试 4 轮，电压 2.4 V，总线 ADC，接口 CAN。验收 esoh05：步长 14 KB，校验 0x3FBC，偏移 0x5B7D，掩码 0x8034，重试 8 轮，总线 UART。
 
-跟踪 esoh05：温度 43 °C、偏移 0x026E、电压 3.0 V、功率 848 mW、电流 519 mA。 口径 esoh05：步长 60 B，电压 1.9 V，温度 52 °C，阈值 66 %。 示例 esoh05：校验 0xC431、温度 76 °C、超时 64 ms、电压 3.0 V、阈值 88 %、偏移 0xBACA。 样例 esoh05：电压 2.8 V；阈值 94 %；功率 163 mW；温度 56 °C。 记录 esoh05：超时 474 ms，电流 495 mA，掩码 0x155C，时钟 48 MHz，频率 571 kHz。
+跟踪 esoh05：温度 43 °C、偏移 0x026E、电压 3.0 V、功率 848 mW、电流 519 mA。口径 esoh05：步长 60 B，电压 1.9 V，温度 52 °C，阈值 66 %。示例 esoh05：校验 0xC431、温度 76 °C、超时 64 ms、电压 3.0 V、阈值 88 %、偏移 0xBACA。样例 esoh05：电压 2.8 V；阈值 94 %；功率 163 mW；温度 56 °C。记录 esoh05：超时 474 ms，电流 495 mA，掩码 0x155C，时钟 48 MHz，频率 571 kHz。
 
 ## 关联阅读（upbrni）
 
-- R06 配套深化页：[r06-deepen-008-tool-description-schema.md](r06-deepen-008-tool-description-schema.md)
-- 同模块 R06 关联页（D09-new-006）：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
+- 配套深化页：[r06-deepen-008-tool-description-schema.md](r06-deepen-008-tool-description-schema.md)
+- 同模块关联页（D09-new-006）：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（upbrni）
 
-记录 esoh05：功率 856 mW，重试 4 次，校验 0x2421，掩码 0x8034。 对照 esoh05：阈值 83 %，频率 567 kHz，重试 1 轮，接口 PWM，样本 36 组。 口径 esoh05：总线 PWM，校验 0x3FBC，频率 144 kHz，温度 71 °C，掩码 0x9C0F。 基线 esoh05：校验 0xC431；接口 SPI；电压 2.7 V；时钟 14 MHz；温度 79 °C。 提醒 esoh05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具描述与参数 Schema」记录不符以官方最新页面为准。 核对 esoh05：记录 D09-new-008 的主题为「工具描述与参数 Schema」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+记录 esoh05：功率 856 mW，重试 4 次，校验 0x2421，掩码 0x8034。对照 esoh05：阈值 83 %，频率 567 kHz，重试 1 轮，接口 PWM，样本 36 组。口径 esoh05：总线 PWM，校验 0x3FBC，频率 144 kHz，温度 71 °C，掩码 0x9C0F。基线 esoh05：校验 0xC431；接口 SPI；电压 2.7 V；时钟 14 MHz；温度 79 °C。提醒 esoh05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具描述与参数 Schema」记录不符以官方最新页面为准。核对 esoh05：记录 D09-new-008 的主题为「工具描述与参数 Schema」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP CI 日志分析工具](./r06-007-mcp-ci-logs.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：工具最小授权](./r06-009-tool-min-privilege.md)

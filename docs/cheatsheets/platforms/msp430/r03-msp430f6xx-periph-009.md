@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（MSP430F6779 · R03-009）"
-description: "MSP430F6xx 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器；适用 MSP430F6779 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（MSP430F6779）"
+description: "MSP430F6xx 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器；适用 MSP430F6779 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430f6xx"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430f6xx"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6779 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（MSP430F6779 · R03-009）
+# MSP430F6xx 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（MSP430F6779）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6779）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6779）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 收发器待机/使能与唤醒寄存器｜控制与命令寄存器**：TXB0CTRL、RXB0CTRL；实板复验重点 CANINTF 的启停位、模式位与时钟使能；经 3.3V CAN 收发器接总线，两端 120Ω 终端、共地。
 4. **CAN 收发器待机/使能与唤醒寄存器｜状态与错误标志**：CANINTF、CANCTRL；PxSEL0/PxSEL1 未配 SPI 引脚导致无波形；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **CAN 收发器待机/使能与唤醒寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；外置 MCP2515 通过目标 USCI/eUSCI SPI 驱动（8 MHz 晶振），INT 接 GPIO 中断；VCC/DVCC/AVCC/GND 与 P1.0–P1.7（PORT1 中断/GPIO） 的复用编号要在初始化前锁定。
-6. **CAN 收发器待机/使能与唤醒寄存器｜中断/DMA/过滤器设定**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_send_message()（自写驱动） 与 SPI 读写 MCP2515 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 收发器待机/使能与唤醒寄存器｜中断/DMA/过滤器设定**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_send_message（自写驱动） 与 SPI 读写 MCP2515 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 收发器待机/使能与唤醒寄存器｜四类总线寄存器交叉查验**：同页还需查验 I2C：UCB0I2COA0；SPI：UCB0CTLW0；UART：UCA0IE；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 收发器待机/使能与唤醒寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CANINTF 与 CNF1 查明写入生效。
 9. **CAN 收发器待机/使能与唤醒寄存器｜寄存器读回与排错**：用调试器或 mspdebug tilib 'prog firmware.elf' 读回关键寄存器；MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振） 是「CAN 收发器待机/使能与唤醒寄存器」高发故障；对照 MSP430F673x/F672x Datasheet SLAS731 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · R03-009
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · 
  * 主题: CAN 收发器待机/使能与唤醒寄存器 | 适用: MSP430F6779 | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -80,68 +78,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430F6xx 的「CAN 收发器待机/使能与唤醒寄存器」，先在实板或仿真中测试 CANINTF，再对照 CNF1 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430F6xx 的「CAN 收发器待机/使能与唤醒寄存器」，先在实板或仿真中测试 CANINTF，再对照 CNF1 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - PxSEL0/PxSEL1 未配 SPI 引脚导致无波形。
 - MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振）。
 - CANINTF.TX0IF/RX0IF 未清导致重复中断。
-- 复现边界：R03-009 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 收发器待机/使能与唤醒寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（MSP430F6779）：围绕「CAN 收发器待机/使能与唤醒寄存器」在 CANINTF 上搭建最小测试，记录 `mspdebug tilib 'erase'` 的输出，并查验 `TXB0CTRL` 的读回值。
-- 任务 B：以 CNF1 作交叉查验，对照 `RXB0CTRL` 与 `I2C OLED（USCI_B0/B1）` 查验波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 CNF1 作交叉查验，对照 `RXB0CTRL` 与 `I2C OLED（USCI_B0/B1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CANINTF.TX0IF/RX0IF 未清导致重复中断」边界场景，按本篇定位步骤排查并用 `msp430-objdump -d firmware.elf / grep -A12 SD24` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F6779｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 MSP430F6779｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | MSP430F6xx | MSP430F6779
+#  复核命令单 | MSP430F6xx | MSP430F6779
 # 主题: CAN 收发器待机/使能与唤醒寄存器 | 总线: CAN | 焦点: CANINTF
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（USCI_B0/B1）；USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 | CANINTF / CNF1 复用与电平核对 | R03-009-P756 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x16；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R03-009-R560 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T309 |
-| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） | 轮询超时 33 ms；清标志后重试并记录波形 | R03-009-E903 |
-| 复核命令与证据 | `msp430-objdump -d firmware.elf / grep -A12 SD24` | MSP430F6779；保留日志/抓包/寄存器读回 | R03-009-C312 |
+| 本页引脚组合 | I2C OLED（USCI_B0/B1）；USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 | CANINTF / CNF1 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x16；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） | 轮询超时 33 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-objdump -d firmware.elf / grep -A12 SD24` | MSP430F6779；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：I2C OLED（USCI_B0/B1） → TXB0CTRL → MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） → `msp430-objdump -d firmware.elf / grep -A12 SD24`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-009-msp430f6xx-can-0624；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x57E DLC=5 49 1F 21 36 A9` | CAN 2.0B 收发抓包比对 | R03-009-V894 |
-| V2 | `ID 0x231 DLC=8 46 68 61 02 AE` | CAN 2.0B 收发抓包比对 | R03-009-V065 |
-| V3 | `ID 0x75A DLC=5 41 80 63 16 3B` | CAN 2.0B 收发抓包比对 | R03-009-V474 |
-| V4 | `ID 0x42E DLC=3 88 4F F7 E0 8B` | CAN 2.0B 收发抓包比对 | R03-009-V759 |
-| V5 | `ID 0x2BE DLC=3 CA E9 50 B9 50` | CAN 2.0B 收发抓包比对 | R03-009-V215 |
-| V6 | `ID 0x3B2 DLC=7 9B AC 2D 62 13` | CAN 2.0B 收发抓包比对 | R03-009-V774 |
-| V7 | `ID 0x760 DLC=3 EB C9 7E 1E C9` | CAN 2.0B 收发抓包比对 | R03-009-V022 |
-| V8 | `ID 0x2E8 DLC=3 AE CC B7 56 AD` | CAN 2.0B 收发抓包比对 | R03-009-V899 |
+| V1 | `ID 0x57E DLC=5 49 1F 21 36 A9` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x231 DLC=8 46 68 61 02 AE` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x75A DLC=5 41 80 63 16 3B` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x42E DLC=3 88 4F F7 E0 8B` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x2BE DLC=3 CA E9 50 B9 50` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x3B2 DLC=7 9B AC 2D 62 13` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x760 DLC=3 EB C9 7E 1E C9` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x2E8 DLC=3 AE CC B7 56 AD` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x16; SPEED=100000; BITRATE=500k; SAMPLE=75; TIMEOUT_MS=33
-echo 'R03-009 can msp430f6xx 101876'
+echo ' can msp430f6xx 101876'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-009 can msp430f6xx 101876'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-010（同系列同表型）](./r03-msp430f6xx-periph-010.md)
-- [上一轮同类速查表 R02](./r02-msp430f6xx-periph-009.md)
+- [相关速查表：（同系列同表型）](./r03-msp430f6xx-periph-010.md)
+- [上一轮同类速查表](./r02-msp430f6xx-periph-009.md)
+
+---
+
+**上一篇**：[MSP430F6xx 外设/寄存器速查表：CAN 2.0B 位定时与帧格式（MSP430F676](./r03-msp430f6xx-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 外设/寄存器速查表：I2C 控制寄存器与 START/STOP 命令序列（](./r03-msp430f6xx-periph-010.md)

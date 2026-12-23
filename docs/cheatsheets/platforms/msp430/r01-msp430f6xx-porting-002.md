@@ -1,15 +1,13 @@
 ---
-title: "MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP430F6779 · R01-002）"
-description: "MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时；适用 MSP430F6779 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP430F6779）"
+description: "MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时；适用 MSP430F6779 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6779 / TI CCS v12.x / MSP430-GCC 9.3.1.11"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP430F6779 · R01-002）
+# MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP430F6779）
 
-> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6779）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6779）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,7 +37,7 @@ sources:
 2. **串口与总线引脚** — MSP430F5529 侧：MSP430F5529：I2C P4.2（UCB1SDA）/P4.1（UCB1SCL），SPI P3.0（UCB0SIMO）/P3.2（UCB0CLK），UART P4.4（UCA1TXD）/P4.5（UCA1RXD）；MSP430FR59xx 侧：MSP430FR59xx：I2C P1.6（UCB0SDA）/P1.7（UCB0SCL），SPI P1.6（UCB0SIMO）/P2.0（UCB0CLK），UART P2.1（UCA0TXD）/P2.0（UCA0RXD）；从 MSP430F5529 迁到 MSP430FR59xx 时执行并验收：逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突。
 3. **存储与配置迁移**：源（MSP430F5529）MSP430F5529：128 KB Flash / 8 KB RAM（F5529）；目标（MSP430FR59xx）MSP430FR59xx：64 KB FRAM / 2 KB SRAM（FR5969）；256 KB FRAM / 8 KB SRAM（FR5994）；迁移动作/验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 4. **UART/I2C/SPI 外设参数** — MSP430F5529 侧：MSP430F5529 外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / BCSCTL2 / BCSCTL3；CALDCO_xMHZ / CALBC1_xMHZ）；MSP430FR59xx 侧：MSP430FR59xx 外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / BCSCTL2 / BCSCTL3；CALDCO_xMHZ / CALBC1_xMHZ）；从 MSP430F5529 迁到 MSP430FR59xx 时执行并验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
-5. **中断与定时器**：源（MSP430F5529）MSP430F5529：16-bit RISC 25 MHz，USB 2.0 Full-Speed 的中断/定时器体系；目标（MSP430FR59xx）MSP430FR59xx：16-bit RISC 16 MHz，FRAM 非易失存储 的中断/定时器体系；迁移动作/验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
+5. **中断与定时器**：源（MSP430F5529）MSP430F5529：16-bit RISC 25 MHz，USB 2.0 Full-Speed 的中断/定时器体系；目标（MSP430FR59xx）MSP430FR59xx：16-bit RISC 16 MHz，FRAM 非易失存储的中断/定时器体系；迁移动作/验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
 6. **引脚/排针映射** — MSP430F5529 侧：源 MSP430F5529 代表引脚：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7；MSP430FR59xx 侧：目标 MSP430FR59xx 代表引脚：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7；从 MSP430F5529 迁到 MSP430FR59xx 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 TI MSP430FR5969 Datasheet SLAS704F, Pin Functions / FRAM / eUSCI / ADC12 复核。
 7. **启动配置与下载**：源（MSP430F5529）MSP430F5529 启动/调试：RST/NMI（SBW）、SBW: TEST + RST/NMI；目标（MSP430FR59xx）MSP430FR59xx 启动/调试：RST/NMI（SBW）、SBW: TEST + RST/NMI；迁移动作/验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 8. **回归验证与验收** — MSP430F5529 侧：源平台基线：MSP430F5529；MSP430FR59xx 侧：目标平台：MSP430FR59xx；从 MSP430F5529 迁到 MSP430FR59xx 时执行并验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
@@ -56,7 +54,7 @@ sources:
 | 串口与总线引脚 | MSP430F5529：I2C P4.2（UCB1SDA）/P4.1（UCB1SCL），SPI P3.0（UCB0SIMO）/P3.2（UCB0CLK），UART P4.4（UCA1TXD）/P4.5（UCA1RXD） | MSP430FR59xx：I2C P1.6（UCB0SDA）/P1.7（UCB0SCL），SPI P1.6（UCB0SIMO）/P2.0（UCB0CLK），UART P2.1（UCA0TXD）/P2.0（UCA0RXD） | 逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突 |
 | 存储与配置迁移 | MSP430F5529：128 KB Flash / 8 KB RAM（F5529） | MSP430FR59xx：64 KB FRAM / 2 KB SRAM（FR5969）；256 KB FRAM / 8 KB SRAM（FR5994） | 迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份 |
 | UART/I2C/SPI 外设参数 | MSP430F5529 外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / BCSCTL2 / BCSCTL3；CALDCO_xMHZ / CALBC1_xMHZ） | MSP430FR59xx 外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / BCSCTL2 / BCSCTL3；CALDCO_xMHZ / CALBC1_xMHZ） | 逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块 |
-| 中断与定时器 | MSP430F5529：16-bit RISC 25 MHz，USB 2.0 Full-Speed 的中断/定时器体系 | MSP430FR59xx：16-bit RISC 16 MHz，FRAM 非易失存储 的中断/定时器体系 | 重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语 |
+| 中断与定时器 | MSP430F5529：16-bit RISC 25 MHz，USB 2.0 Full-Speed 的中断/定时器体系 | MSP430FR59xx：16-bit RISC 16 MHz，FRAM 非易失存储的中断/定时器体系 | 重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语 |
 | 引脚/排针映射 | 源 MSP430F5529 代表引脚：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7 | 目标 MSP430FR59xx 代表引脚：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 TI MSP430FR5969 Datasheet SLAS704F, Pin Functions / FRAM / eUSCI / ADC12 复核 |
 
 ## 命令 / 代码片段
@@ -109,3 +107,7 @@ mspdebug tilib "prog main.hex"
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-msp430f6xx-porting-003](./r01-msp430f6xx-porting-003.md)
+
+---
+
+**上一篇**：[MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx](./r01-msp430f6xx-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx](./r01-msp430f6xx-porting-003.md)

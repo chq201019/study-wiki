@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（ESP32-S3 ↔ MSP430F5529 · R03-002）"
-description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（ESP32-S3 ↔ MSP430F5529）"
+description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-wiring"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ MSP430F5529 / ESP32-S3 ↔ MSP430F5529 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
 ---
 
-# 跨平台模块接线｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（ESP32-S3 ↔ MSP430F5529 · R03-002）
+# 跨平台模块接线｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（ESP32-S3 ↔ MSP430F5529）
 
-> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 收发器待机/使能与唤醒寄存器｜控制与命令寄存器**：MSP430F5529：CNF1、MSP430F5529：CNF2；写代码前先锁定 MSP430F5529：CNF3 的启停位、模式位与时钟使能；ESP32-S3：TWAI 经 3.3V CAN 收发器接总线，GPIO4/GPIO5 为示例。
 4. **CAN 收发器待机/使能与唤醒寄存器｜状态与错误标志**：MSP430F5529：CNF3、MSP430F5529：TXB0CTRL；ESP32-S3：TWAI_STATE_BUS_OFF（错误计数超限，需 twai_initiate_recovery）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
 5. **CAN 收发器待机/使能与唤醒寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；避开 GPIO26–32（SPI Flash/PSRAM）与 Octal PSRAM 的 GPIO33–37；MSP430F5529：TEST/SBWTCK（SBW 调试时钟，按板载 eZ-FET 接线） 与 MSP430F5529：XTAL1/XTAL2（低频晶振） 的复用编号要在初始化前锁定。
-6. **CAN 收发器待机/使能与唤醒寄存器｜中断/DMA/过滤器设置**：MSP430F5529：RXB0CTRL、MSP430F5529：CANINTF 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32-S3：twai_read_alerts() 与 ESP32-S3：twai_initiate_recovery() 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 收发器待机/使能与唤醒寄存器｜中断/DMA/过滤器设置**：MSP430F5529：RXB0CTRL、MSP430F5529：CANINTF 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32-S3：twai_read_alerts 与 ESP32-S3：twai_initiate_recovery 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 收发器待机/使能与唤醒寄存器｜四类总线寄存器交叉复核**：同页还需复核 I2C：MSP430F5529：UCB0STATW；SPI：MSP430F5529：UCA0MCTLW；UART：MSP430F5529：UCA0TXBUF；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 收发器待机/使能与唤醒寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 MSP430F5529：CNF3 与 MSP430F5529：RXB0CTRL 查明写入生效。
 9. **CAN 收发器待机/使能与唤醒寄存器｜寄存器读回与排错**：用调试器或 mspdebug tilib 'erase' 读回关键寄存器；ESP32-S3：TWAI_ALERT_ARB_LOST / TWAI_ALERT_ERR_PASSIVE（仲裁丢失/错误被动） 是「CAN 收发器待机/使能与唤醒寄存器」高发故障；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-S3 · R03-002
+// ESP-IDF v5.5.x TWAI · ESP32-S3 · 
 // 主题: CAN 收发器待机/使能与唤醒寄存器 | 适用: ESP32-S3 ↔ MSP430F5529 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -84,7 +82,7 @@ void r03_twai_init(void) {
 ### MSP430F5529 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · R03-002
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · 
  * 主题: CAN 收发器待机/使能与唤醒寄存器 | 适用: ESP32-S3 ↔ MSP430F5529 | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -99,7 +97,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-本页面向 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「CAN 收发器待机/使能与唤醒寄存器」场景，先锁定焦点资源 MSP430F5529：CNF3 与 MSP430F5529：RXB0CTRL，再用对照表规划引脚/电平/寄存器/命令。 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-S3 ↔ MSP430F5529（ESP32-S3 ↔ MSP430F5529）的「CAN 收发器待机/使能与唤醒寄存器」场景，先锁定焦点资源 MSP430F5529：CNF3 与 MSP430F5529：RXB0CTRL，再用对照表规划引脚/电平/寄存器/命令。本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,54 +111,54 @@ void r03_mcp2515_spi(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529；迁移前先查验本篇「CAN 收发器待机/使能与唤醒寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ MSP430F5529）：围绕「CAN 收发器待机/使能与唤醒寄存器」在 MSP430F5529：CNF3 上搭建最小测试，记录 `esptool.py --chip esp32s3 read_mac` 的输出，并复核 `ESP32-S3：TWAI_BUS_TIMING_0_REG` 的读回值。
-- 任务 B：以 MSP430F5529：RXB0CTRL 作交叉复核，对照 `ESP32-S3：TWAI_BUS_TIMING_1_REG` 与 `MSP430F5529：P3/P5 USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 复核波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 MSP430F5529：RXB0CTRL 作交叉复核，对照 `ESP32-S3：TWAI_BUS_TIMING_1_REG` 与 `MSP430F5529：P3/P5 USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MSP430F5529：PxSEL0/PxSEL1 未配 SPI 引脚导致无波形」边界场景，按本篇定位步骤排查并用 `xtensa-esp32s3-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
+#  复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
 # 主题: CAN 收发器待机/使能与唤醒寄存器 | 总线: CAN | 焦点: MSP430F5529：CNF3
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；MSP430F5529：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板） | MSP430F5529：CNF3 / MSP430F5529：RXB0CTRL 复用与电平核对 | R03-002-P184 |
-| 寄存器与标志 | ESP32-S3：TWAI_BUS_TIMING_1_REG / ESP32-S3：TWAI_INT_RAW_REG | 示例地址 0x6E；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-002-R755 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T943 |
-| 错误注入与恢复 | ESP32-S3：ESP_ERR_TIMEOUT（twai_transmit 等待总线空闲或 ACK 超时） | 轮询超时 20 ms；清标志后重试并记录波形 | R03-002-E946 |
-| 复核命令与证据 | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP32-S3 ↔ MSP430F5529；保留日志/抓包/寄存器读回 | R03-002-C361 |
+| 本页引脚组合 | MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射）；MSP430F5529：串口调试（USCI_A0 P3.3/P3.4 接 USB 背板） | MSP430F5529：CNF3 / MSP430F5529：RXB0CTRL 复用与电平核对 | |
+| 寄存器与标志 | ESP32-S3：TWAI_BUS_TIMING_1_REG / ESP32-S3：TWAI_INT_RAW_REG | 示例地址 0x6E；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：ESP_ERR_TIMEOUT（twai_transmit 等待总线空闲或 ACK 超时） | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP32-S3 ↔ MSP430F5529；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：MSP430F5529：I2C OLED（USCI_B0：P3.5/P3.4 或 P4 映射） → ESP32-S3：TWAI_BUS_TIMING_1_REG → ESP32-S3：ESP_ERR_TIMEOUT（twai_transmit 等待总线空闲或 ACK 超时） → `xtensa-esp32s3-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-cross-wiring-can-6855；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x27C DLC=7 F0 36 74 8C 5A` | CAN 2.0B 收发抓包比对 | R03-002-V697 |
-| V2 | `ID 0x753 DLC=1 0A 27 98 91 C8` | CAN 2.0B 收发抓包比对 | R03-002-V930 |
-| V3 | `ID 0x647 DLC=3 02 CB 08 EF 52` | CAN 2.0B 收发抓包比对 | R03-002-V409 |
-| V4 | `ID 0x383 DLC=1 4A 3E 71 10 15` | CAN 2.0B 收发抓包比对 | R03-002-V087 |
-| V5 | `ID 0x1FA DLC=6 04 2A 03 EC 15` | CAN 2.0B 收发抓包比对 | R03-002-V548 |
-| V6 | `ID 0x414 DLC=2 FA EF 0E 49 DE` | CAN 2.0B 收发抓包比对 | R03-002-V235 |
-| V7 | `ID 0x7F3 DLC=8 1E 3D FD 49 AA` | CAN 2.0B 收发抓包比对 | R03-002-V451 |
-| V8 | `ID 0x73D DLC=7 F4 39 FB 35 BB` | CAN 2.0B 收发抓包比对 | R03-002-V751 |
+| V1 | `ID 0x27C DLC=7 F0 36 74 8C 5A` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x753 DLC=1 0A 27 98 91 C8` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x647 DLC=3 02 CB 08 EF 52` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x383 DLC=1 4A 3E 71 10 15` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x1FA DLC=6 04 2A 03 EC 15` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x414 DLC=2 FA EF 0E 49 DE` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x7F3 DLC=8 1E 3D FD 49 AA` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x73D DLC=7 F4 39 FB 35 BB` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6E; SPEED=300000; BITRATE=125k; SAMPLE=77; TIMEOUT_MS=20
-echo 'R03-002 can cross-wiring 636573'
+echo ' can cross-wiring 636573'
 ```
 
 ## 来源与口径
@@ -179,5 +177,9 @@ echo 'R03-002 can cross-wiring 636573'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-cross-wiring-periph-003.md)
-- [上一轮同类速查表 R02](./r02-cross-wiring-periph-002.md)
+- [相关速查表：（同系列同表型）](./r03-cross-wiring-periph-003.md)
+- [上一轮同类速查表](./r02-cross-wiring-periph-002.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表](./r03-cross-wiring-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32-S3 ↔ 树莓派 3/4/5/Zero 外设/寄存器速查表：I2C](./r03-cross-wiring-periph-003.md)

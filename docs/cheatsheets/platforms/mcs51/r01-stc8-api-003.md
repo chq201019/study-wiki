@@ -1,15 +1,13 @@
 ---
-title: "STC8 API 对照速查表：端口定义/输出（STC8A8K64S4A12 · R01-003）"
-description: "STC8 API 对照速查表：端口定义/输出；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 API 对照速查表：端口定义/输出（STC8A8K64S4A12）"
+description: "STC8 API 对照速查表：端口定义/输出；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64S4A12 / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# STC8 API 对照速查表：端口定义/输出（STC8A8K64S4A12 · R01-003）
+# STC8 API 对照速查表：端口定义/输出（STC8A8K64S4A12）
 
-> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,7 +35,7 @@ sources:
 
 1. **端口定义/输出**：Keil C51：`Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;`；SDCC：`SDCC: __sfr __at(0x90) P1; __sbit __at(0x90) LED; LED = 0; / <8051.h>/<STC8H.H>`；差异/注意：Keil 与 SDCC 关键字/头文件不同；8051 P0 开漏；位数/位寻址地址；STC 端口模式寄存器。
 2. **SPI 收发** — Keil C51 写法：Keil (STC8): SPCTL/SPSTAT/SPDAT 配置与读写；经典用软件 SPI；SDCC 写法：SDCC: 同 SFR 名；软件 SPI GPIO 模拟；迁移边界：STC8 硬件 SPI 主机/从机；CPOL/CPHA/SSIG；CS 软件控制；软件 SPI 注意 SCK 相位；注意初始化顺序/时钟与错误返回。
-3. **低功耗/空闲模式**：Keil C51 → Keil: PCON |= 0x01; // IDL 空闲；PCON |= 0x02; // PD 掉电；SDCC → SDCC: 相同；STC8 可能有 PCON2/额外控制；关键差异：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数；封装时保留统一错误码与超时。
+3. **低功耗/空闲模式**：Keil C51 → Keil: PCON |= 0x01; / IDL 空闲；PCON |= 0x02; / PD 掉电；SDCC → SDCC: 相同；STC8 可能有 PCON2/额外控制；关键差异：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数；封装时保留统一错误码与超时。
 4. **SDCC 内存空间修饰**：Keil C51：`Keil: data/idata/xdata/pdata/code 关键字；指针存储类型`；SDCC：`SDCC: __data/__idata/__xdata/__pdata/__code；__near/__far 指针`；差异/注意：大数组/字库放 code；大缓冲放 xdata；8051 内部 RAM 极小注意 DATA 溢出；SDCC/Keil 语法需转换。
 5. **编译器差异（Keil vs SDCC）** — Keil C51 写法：Keil: `sfr`/`sbit`/`interrupt n`/`using n`/`_nop_()`/`bit`；`<reg51.h>`；SDCC 写法：SDCC: `__sfr __at`/`__sbit __at`/`__interrupt(n)`/`__using(n)`/`__asm nop __endasm`；`<8051.h>`；迁移边界：代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对；注意初始化顺序/时钟与错误返回。
 6. **UART 接收中断**：Keil C51 → Keil: void uart_isr(void) interrupt 4 { if(RI){ RI=0; data=SBUF; } }；SDCC → SDCC: void uart_isr(void) __interrupt(4) { if(RI){ RI=0; data=SBUF; } }；关键差异：RI/TI 共用中断 4，需分别判断/清除；接收中断中处理/缓冲；波特率误差；封装时保留统一错误码与超时。
@@ -46,7 +44,7 @@ sources:
 9. **STC8 硬件 USB（部分型号）**：Keil C51 → Keil (STC8H8K64U): USB 相关 SFR/中断/端点配置；STC USB 库/例程；SDCC → SDCC: 对应头文件/寄存器；需确认支持；关键差异：仅部分型号带 USB；3.3V 供电/D+/D- 走线；下载/CDC 协议与 STC-ISP 版本匹配；封装时保留统一错误码与超时。
 10. **Keil 中断嵌套/优先级**：Keil C51：`Keil: IP/IE；`using 1` 切换寄存器组；void isr() interrupt 1 using 1`；SDCC：`SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC）`；差异/注意：8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用。
 11. **增强 PWM** — Keil C51 写法：Keil C51: PWMCFG/PWMCR/PWMCKS/PWMxT1/PWMxT2/PWMxCR 配置；SDCC 写法：SDCC: 同 SFR；软件 PWM 备选；迁移边界：15-bit PWM/多通道/死区/刹车；时钟源/分频；引脚映射按型号；注意初始化顺序/时钟与错误返回。
-12. **看门狗**：Keil C51 → Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR |= 0x10; // 喂狗；SDCC → SDCC: 相同；经典 8051 无内置 WDT；关键差异：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；封装时保留统一错误码与超时。
+12. **看门狗**：Keil C51 → Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR |= 0x10; / 喂狗；SDCC → SDCC: 相同；经典 8051 无内置 WDT；关键差异：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；封装时保留统一错误码与超时。
 
 ## 对照表
 
@@ -54,15 +52,15 @@ sources:
 | --- | --- | --- | --- |
 | 端口定义/输出 | Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | SDCC: __sfr __at(0x90) P1; __sbit __at(0x90) LED; LED = 0; / <8051.h>/<STC8H.H> | Keil 与 SDCC 关键字/头文件不同；8051 P0 开漏；位数/位寻址地址；STC 端口模式寄存器 |
 | SPI 收发 | Keil (STC8): SPCTL/SPSTAT/SPDAT 配置与读写；经典用软件 SPI | SDCC: 同 SFR 名；软件 SPI GPIO 模拟 | STC8 硬件 SPI 主机/从机；CPOL/CPHA/SSIG；CS 软件控制；软件 SPI 注意 SCK 相位 |
-| 低功耗/空闲模式 | Keil: PCON \|= 0x01; // IDL 空闲；PCON \|= 0x02; // PD 掉电 | SDCC: 相同；STC8 可能有 PCON2/额外控制 | 进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数 |
+| 低功耗/空闲模式 | Keil: PCON \|= 0x01; / IDL 空闲；PCON \|= 0x02; / PD 掉电 | SDCC: 相同；STC8 可能有 PCON2/额外控制 | 进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数 |
 | SDCC 内存空间修饰 | Keil: data/idata/xdata/pdata/code 关键字；指针存储类型 | SDCC: __data/__idata/__xdata/__pdata/__code；__near/__far 指针 | 大数组/字库放 code；大缓冲放 xdata；8051 内部 RAM 极小注意 DATA 溢出；SDCC/Keil 语法需转换 |
-| 编译器差异（Keil vs SDCC） | Keil: 'sfr'/'sbit'/'interrupt n'/'using n'/'_nop_()'/'bit'；'<reg51.h>' | SDCC: '__sfr __at'/'__sbit __at'/'__interrupt(n)'/'__using(n)'/'__asm nop __endasm'；'<8051.h>' | 代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对 |
+| 编译器差异（Keil vs SDCC） | Keil: 'sfr'/'sbit'/'interrupt n'/'using n'/'_nop_'/'bit'；'<reg51.h>' | SDCC: '__sfr __at'/'__sbit __at'/'__interrupt(n)'/'__using(n)'/'__asm nop __endasm'；'<8051.h>' | 代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对 |
 | UART 接收中断 | Keil: void uart_isr(void) interrupt 4 { if(RI){ RI=0; data=SBUF; } } | SDCC: void uart_isr(void) __interrupt(4) { if(RI){ RI=0; data=SBUF; } } | RI/TI 共用中断 4，需分别判断/清除；接收中断中处理/缓冲；波特率误差 |
 
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-stc8-api-005](./r01-stc8-api-005.md)
+
+---
+
+**上一篇**：[STC8 API 对照速查表：硬件 I2C 主机（STC8G1K08A）](./r01-stc8-api-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 API 对照速查表：Keil 中断嵌套/优先级（STC8H4K64TL](./r01-stc8-api-004.md)

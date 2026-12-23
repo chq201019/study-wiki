@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：迁移后的工具链切换（ESP32-C3 ↔ nRF52 · R02-005）"
-description: "ESP32-C3 ↔ nRF52 工具链命令速查表：迁移后的工具链切换；适用 ESP32-C3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：迁移后的工具链切换（ESP32-C3 ↔ nRF52）"
+description: "ESP32-C3 ↔ nRF52 工具链命令速查表：迁移后的工具链切换；适用 ESP32-C3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-peripheral"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ nRF52 / ESP32-C3 ↔ nRF52 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：迁移后的工具链切换（ESP32-C3 ↔ nRF52 · R02-005）
+# 跨平台外设/寄存器对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：迁移后的工具链切换（ESP32-C3 ↔ nRF52）
 
-> **适用型号/版本**：ESP32-C3 ↔ nRF52（代表：ESP32-C3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：ESP32-C3 ↔ nRF52（代表：ESP32-C3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,48 +46,48 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：idf.py build；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 esptool.py --chip esp32c3 read_mac 的校验/回读选项；NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） 典型于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设定需按 TRM 设置；nRF52：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；CONSTLAT/DCDC 设定；低频时钟可切 LFXO/LFRC 或合成时钟；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；使用 idf.py build 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：本篇为跨平台对照，涉及 ESP32-C3 与 nRF52 两侧； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移后的工具链切换 / 迁移与复现构建**：本篇为跨平台对照，涉及 ESP32-C3 与 nRF52 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；基于 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（迁移后的工具链切换） | `idf.py --version` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | R02-005 焦点: idf.py size；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x（按本篇版本） | R02-005 焦点: idf.py size；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `idf.py build` | ESP-IDF v5.5.x（按本表版本） | R02-005 焦点: idf.py size；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本篇版本） | R02-005 焦点: idf.py size；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本表版本） | R02-005 焦点: idf.py size；接线按板级原理图 |
+| 版本/环境核对（迁移后的工具链切换） | `idf.py --version` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 焦点: idf.py size；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x（按本篇版本） | 焦点: idf.py size；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `idf.py build` | ESP-IDF v5.5.x（按本表版本） | 焦点: idf.py size；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本篇版本） | 焦点: idf.py size；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本表版本） | 焦点: idf.py size；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# ESP32-C3 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# ESP32-C3 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: ESP32-C3 ↔ nRF52 | SDK: ESP-IDF v5.5.x / arduino-esp32 3.3.x | 核验: 2026-12-16
 idf.py --version
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'R02-005 | 迁移后的工具链切换 | idf.py size'
+echo ' | 迁移后的工具链切换 | idf.py size'
 ```
 
 ### nRF52 侧片段
 
 ```bash
-# nRF52 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# nRF52 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: ESP32-C3 ↔ nRF52 | SDK: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 核验: 2026-12-16
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
-echo 'R02-005 | 迁移后的工具链切换 | idf.py size'
+echo ' | 迁移后的工具链切换 | idf.py size'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ nRF52（ESP32-C3 ↔ nRF52）的「迁移后的工具链切换」时，把 idf.py size 作为入口、west build -b nrf52840dk/nrf52840 -p 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-C3 与 nRF52 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ nRF52（ESP32-C3 ↔ nRF52）的「迁移后的工具链切换」时，把 idf.py size 作为入口、west build -b nrf52840dk/nrf52840 -p 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-C3 与 nRF52 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -103,21 +101,21 @@ echo 'R02-005 | 迁移后的工具链切换 | idf.py size'
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 nRF52 两侧；迁移前先比对本篇「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ nRF52）：围绕「迁移后的工具链切换」在 idf.py size 上搭建最小复验，记录 `west --version` 的输出，并比对 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 west build -b nrf52840dk/nrf52840 -p 作交叉比对，对照 `RTC_TASKS_START/STOP/CLEAR` 与 `TWDT 任务看门狗` 比对周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 west build -b nrf52840dk/nrf52840 -p 作交叉比对，对照 `RTC_TASKS_START/STOP/CLEAR` 与 `TWDT 任务看门狗` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（GPIO 大于 21 或 GPIO11–17 为 Flash）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | ESP32-C3 ↔ nRF52 | ESP32-C3 ↔ nRF52
+#  复核命令单 | ESP32-C3 ↔ nRF52 | ESP32-C3 ↔ nRF52
 # 主题: 迁移后的工具链切换 | 焦点: idf.py size
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -136,4 +134,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-peripheral-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-toolchain-006.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32-C3 ↔ RP2350 工具链命令速查表：批量编译与复现构建](./r02-cross-peripheral-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜ESP32-C3 ↔ nRF5340 工具链命令速查表：SDK 安装与版](./r02-cross-peripheral-toolchain-006.md)

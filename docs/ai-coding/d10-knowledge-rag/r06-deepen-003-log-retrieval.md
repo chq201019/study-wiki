@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：日志与抓包检索——R06 失败案例、复现验证与清单"
-description: "日志与抓包检索：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "log", "deepen"]
+title: "深化：知识库与 RAG：日志与抓包检索—— 失败案例、复现验证与清单"
+description: "日志与抓包检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "log"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-003-log-retrieval.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Hugging Face 模型许可文档 · https://huggingface.co/docs/hub/repositories-licenses · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：日志与抓包检索——R06 失败案例、复现验证与清单
+# 知识库与 RAG：日志与抓包检索—— 失败案例、复现验证与清单
 
-跟踪 vkpm58：阈值 59 %、校验 0x9496、功率 344 mW、样本 92 份、时钟 32 MHz、频率 365 kHz。 记录 vkpm58：时钟 94 MHz，阈值 92 %，功率 631 mW，温度 22 °C，样本 14 条；主题 日志与抓包检索。 对照 vkpm58：重试 6 轮，掩码 0x1CB3，电流 776 mA，时钟 217 MHz，功率 798 mW。
+跟踪 vkpm58：阈值 59 %、校验 0x9496、功率 344 mW、样本 92 份、时钟 32 MHz、频率 365 kHz。记录 vkpm58：时钟 94 MHz，阈值 92 %，功率 631 mW，温度 22 °C，样本 14 条；主题日志与抓包检索。对照 vkpm58：重试 6 轮，掩码 0x1CB3，电流 776 mA，时钟 217 MHz，功率 798 mW。
 
 ## 适用范围与核验口径（ohcwoa）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 vkpm58：样本 47 份；电压 1.9 V；超时 194 ms；功率 396 mW；掩码 0x112C。 样例 vkpm58：接口 ADC，阈值 64 %，电压 1.8 V，重试 4 次，总线 UART，功率 562 mW。 跟踪 vkpm58：功率 380 mW，校验 0x9496，步长 48 B，电流 98 mA，掩码 0x112C，频率 456 kHz。
+样例 vkpm58：样本 47 份；电压 1.9 V；超时 194 ms；功率 396 mW；掩码 0x112C。样例 vkpm58：接口 ADC，阈值 64 %，电压 1.8 V，重试 4 次，总线 UART，功率 562 mW。跟踪 vkpm58：功率 380 mW，校验 0x9496，步长 48 B，电流 98 mA，掩码 0x112C，频率 456 kHz。
 
 ## 核心要点（8 条）（ohcwoa）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-003） |
 | `python3 -m rag.query --question '日志与抓包检索' --top-k 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-003） |
 
-跟踪 vkpm58：时钟 133 MHz，总线 CAN，掩码 0x3B50，偏移 0x63EF，频率 691 kHz，电流 87 mA。 配置 vkpm58：阈值 70 %；重试 5 轮；时钟 166 MHz；功率 210 mW；温度 15 °C。 基线 vkpm58：掩码 0xEB3A，校验 0x9496，总线 I2C，样本 74 组，偏移 0x4894，超时 581 ms。
+跟踪 vkpm58：时钟 133 MHz，总线 CAN，掩码 0x3B50，偏移 0x63EF，频率 691 kHz，电流 87 mA。配置 vkpm58：阈值 70 %；重试 5 轮；时钟 166 MHz；功率 210 mW；温度 15 °C。基线 vkpm58：掩码 0xEB3A，校验 0x9496，总线 I2C，样本 74 组，偏移 0x4894，超时 581 ms。
 
 ```python
 # 主题：日志与抓包检索（D10-deepen-003）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 10, vector_k: 15, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000301C / 40 MHz / 38 ms / 3.4 V / 65% / 92 KB / R06-D10 / E0945 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000301C / 40 MHz / 38 ms / 3.4 V / 65% / 92 KB / E0945 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ohcwoa）
 
-记录 vkpm58：温度 57 °C；接口 DMA；功率 412 mW；掩码 0x602F；样本 44 份。 口径 vkpm58：时钟 9 MHz；温度 76 °C；频率 181 kHz；功率 782 mW；超时 216 ms。 对照 vkpm58：频率 746 kHz；样本 74 组；掩码 0x3B50；温度 38 °C；电压 3.4 V；命令 python3 -m rag.index --incremental。
+记录 vkpm58：温度 57 °C；接口 DMA；功率 412 mW；掩码 0x602F；样本 44 份。口径 vkpm58：时钟 9 MHz；温度 76 °C；频率 181 kHz；功率 782 mW；超时 216 ms。对照 vkpm58：频率 746 kHz；样本 74 组；掩码 0x3B50；温度 38 °C；电压 3.4 V；命令 python3 -m rag.index --incremental。
 
-对照 vkpm58：总线 ADC，偏移 0xDC8B，电流 212 mA，步长 25 KB，掩码 0x112C。 基线 vkpm58：温度 37 °C，功率 142 mW，阈值 60 %，样本 62 份，掩码 0x112C，电流 776 mA。 核对 vkpm58：频率 57 kHz；超时 91 ms；步长 27 B；校验 0x3205。
+对照 vkpm58：总线 ADC，偏移 0xDC8B，电流 212 mA，步长 25 KB，掩码 0x112C。基线 vkpm58：温度 37 °C，功率 142 mW，阈值 60 %，样本 62 份，掩码 0x112C，电流 776 mA。核对 vkpm58：频率 57 kHz；超时 91 ms；步长 27 B；校验 0x3205。
 
-基线 vkpm58：接口 PWM、掩码 0x1CB3、样本 110 组、步长 59 KB、电流 291 mA。 口径 vkpm58：阈值 82 %；温度 34 °C；重试 2 轮；步长 19 B；样本 68 条；电流 130 mA。 记录 vkpm58：偏移 0x1A19；阈值 67 %；总线 CAN；电压 2.3 V；时钟 106 MHz；重试 7 次。 对照 vkpm58：重试 6 轮；总线 UART；频率 772 kHz；超时 341 ms；步长 55 B；样本 82 份。 记录 vkpm58：总线 UART，接口 CAN，时钟 175 MHz，电压 2.1 V，校验 0xA045。
+基线 vkpm58：接口 PWM、掩码 0x1CB3、样本 110 组、步长 59 KB、电流 291 mA。口径 vkpm58：阈值 82 %；温度 34 °C；重试 2 轮；步长 19 B；样本 68 条；电流 130 mA。记录 vkpm58：偏移 0x1A19；阈值 67 %；总线 CAN；电压 2.3 V；时钟 106 MHz；重试 7 次。对照 vkpm58：重试 6 轮；总线 UART；频率 772 kHz；超时 341 ms；步长 55 B；样本 82 份。记录 vkpm58：总线 UART，接口 CAN，时钟 175 MHz，电压 2.1 V，校验 0xA045。
 
 ## 关联阅读（ohcwoa）
 
-- R06 基础页：[r06-003-log-retrieval.md](r06-003-log-retrieval.md)
-- 同模块 R06 关联页（D10-new-010）：[r06-010-offline-incremental.md](r06-010-offline-incremental.md)
+- 基础页：[r06-003-log-retrieval.md](r06-003-log-retrieval.md)
+- 同模块关联页（D10-new-010）：[r06-010-offline-incremental.md](r06-010-offline-incremental.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ohcwoa）
 
-复核 vkpm58：阈值 82 %；校验 0x9496；功率 672 mW；掩码 0x602F。 验收 vkpm58：超时 226 ms，掩码 0x1CB3，频率 551 kHz，电压 2.0 V，电流 385 mA，总线 ADC。 示例 vkpm58：温度 87 °C；重试 3 轮；频率 690 kHz；阈值 57 %；总线 UART；校验 0x99D3。 记录 vkpm58：时钟 87 MHz，电流 393 mA，阈值 94 %，重试 6 次。 提醒 vkpm58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「日志与抓包检索」记录不符以官方最新页面为准。 核对 vkpm58：记录 D10-deepen-003 的主题为「日志与抓包检索」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+复核 vkpm58：阈值 82 %；校验 0x9496；功率 672 mW；掩码 0x602F。验收 vkpm58：超时 226 ms，掩码 0x1CB3，频率 551 kHz，电压 2.0 V，电流 385 mA，总线 ADC。示例 vkpm58：温度 87 °C；重试 3 轮；频率 690 kHz；阈值 57 %；总线 UART；校验 0x99D3。记录 vkpm58：时钟 87 MHz，电流 393 mA，阈值 94 %，重试 6 次。提醒 vkpm58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「日志与抓包检索」记录不符以官方最新页面为准。核对 vkpm58：记录 D10-deepen-003 的主题为「日志与抓包检索」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：寄存器手册索引—— 失败案例、复现验证与清单](./r06-deepen-002-register-manual-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：错误码知识库—— 失败案例、复现验证与清单](./r06-deepen-004-error-code-kb.md)

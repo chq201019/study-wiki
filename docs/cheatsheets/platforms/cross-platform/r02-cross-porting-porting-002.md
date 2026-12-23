@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速查表：从 STM32F1 迁到 MSP430G2 LaunchPad——RTOS/SDK 适配迁移（STM32F1 ↔ MSP430G2 LaunchPad · R02-002）"
-description: "STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速查表：RTOS/SDK 适配迁移；适用 STM32F1 ↔ MSP430G2 LaunchPad 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速查表：从 STM32F1 迁到 MSP430G2 LaunchPad——RTOS/SDK 适配迁移（STM32F1 ↔ MSP430G2 LaunchPad）"
+description: "STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速查表：RTOS/SDK 适配迁移；适用 STM32F1 ↔ MSP430G2 LaunchPad 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
   - "series/cross-porting"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ MSP430G2 LaunchPad / STM32F1 ↔ MSP430G2 LaunchPad / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x2xx Family User's Guide SLAU144"
 ---
 
-# 跨平台移植指南+验证清单｜STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速查表：从 STM32F1 迁到 MSP430G2 LaunchPad——RTOS/SDK 适配迁移（STM32F1 ↔ MSP430G2 LaunchPad · R02-002）
+# 跨平台移植指南+验证清单｜STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速查表：从 STM32F1 迁到 MSP430G2 LaunchPad——RTOS/SDK 适配迁移（STM32F1 ↔ MSP430G2 LaunchPad）
 
-> **适用型号/版本**：STM32F1 ↔ MSP430G2 LaunchPad（代表：STM32F1 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32F1 ↔ MSP430G2 LaunchPad（代表：STM32F1 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **迁移范围与版本基线 · 从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台**：目标为 MSP430G2 LaunchPad（STM32F1 ↔ MSP430G2 LaunchPad），目标 SDK 为 TI MSP430 GCC 14.2；源平台为 STM32F1（STM32CubeF1 v1.8.x）。本篇围绕「RTOS/SDK 适配迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **核心差异总览（从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台）**：源 GPIO 模型 GPIOA_IDR；目标 GPIO 模型 BCSCTL1/BCSCTL2/BCSCTL3；源中断：中断向量名 EXTI0_IRQn、EXTI9_5_IRQn、EXTI15_10_IRQn；目标中断：MSP430 向量中断：P1 端口中断（P1IFG 8 位组合到 P1 向量）、P2 端口中断。重点标记不能直接映射的引脚、寄存器与 API。
 3. **从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台｜引脚/封装/电气比对**：源引脚条件 PA9/PA10（USART1 TX/RX），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 P1.4（按键 S1/UCA0RXD/UCA0SOMI/A4），电平 1.8–3.6 V（LaunchPad 3.3 V）。先建立引脚对照表并比对启动/调试/复用/驱动能力，必要时加电平转换。
-4. **从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台 / GPIO 初始化改写**：把源侧 HAL_GPIO_EXTI_Callback() 改写为目标侧 P1IE |= BIT3; P1IES |= BIT3; P1IFG &= ~BIT3;，并按 BCSCTL1/BCSCTL2/BCSCTL3 设定方向/上下拉/复用；目标侧 供电与调试经由 eZ430/板载仿真器 SBW
+4. **从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台 / GPIO 初始化改写**：把源侧 HAL_GPIO_EXTI_Callback 改写为目标侧 P1IE |= BIT3; P1IES |= BIT3; P1IFG &= ~BIT3;，并按 BCSCTL1/BCSCTL2/BCSCTL3 设定方向/上下拉/复用；目标侧供电与调试经由 eZ430/板载仿真器 SBW
 5. **中断与回调改写 · 从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台**：源运用 EXTI0，目标运用 ADC10_VECTOR；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
 6. **定时器/PWM/时钟改写（从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台）**：源定时器 TIM1（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM3/TIM4/TIM5（通用，TIM2/TIM5 在部分型号 32-bit）、TIM6/TIM7（基本秒级时基）、TIM8（高级，高密度型号）；目标定时器 Timer0_A3（16-bit，3 个捕获/比较 CCR0–CCR2，支持定时/捕获/PWM）；将源寄存器 TIM2_PSC 与目标 TA0EX0（分频扩展） 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
 7. **从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台｜低功耗/看门狗改写**：源低功耗 PWR_CR 的 PDDS/LPDS 控制进入方式，需清 PWR_CSR 标志；目标低功耗 Active / LPM0（CPU 关，MCLK 停）/ LPM1 / LPM2 / LPM3（仅 ACLK 活动）/ LPM4（所有时钟停）；重写唤醒源、时钟门控与状态保存，复核看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,18 +53,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_IDR | BCSCTL1/BCSCTL2/BCSCTL3 | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430G2 LaunchPad |
-| 中断与回调 | EXTI0 | ADC10_VECTOR | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430G2 LaunchPad |
-| 定时器/PWM | TIM2_PSC | TA0EX0（分频扩展） | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 MSP430G2 LaunchPad |
-| 低功耗/唤醒 | RCC_AHBENR | P2IE/P2IES/P2IFG | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 MSP430G2 LaunchPad |
-| 工具链/烧录 | cmake --build build --target firmware | msp430-size firmware.elf | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430G2 LaunchPad |
+| GPIO 引脚/复用 | GPIOA_IDR | BCSCTL1/BCSCTL2/BCSCTL3 | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430G2 LaunchPad |
+| 中断与回调 | EXTI0 | ADC10_VECTOR | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430G2 LaunchPad |
+| 定时器/PWM | TIM2_PSC | TA0EX0（分频扩展） | 按 RTOS/SDK 适配迁移改写并回归测试；目标 MSP430G2 LaunchPad |
+| 低功耗/唤醒 | RCC_AHBENR | P2IE/P2IES/P2IFG | 按 RTOS/SDK 适配迁移改写并回归测试；目标 MSP430G2 LaunchPad |
+| 工具链/烧录 | cmake --build build --target firmware | msp430-size firmware.elf | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430G2 LaunchPad |
 
 ## 命令 / 代码片段
 
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F1 ↔ MSP430G2 LaunchPad · R02-002
+/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F1 ↔ MSP430G2 LaunchPad · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） */
 #include "stm32f1xx_hal.h"
 void r02_pwm_init(void) {
@@ -84,7 +82,7 @@ void r02_pwm_init(void) {
 ### MSP430G2 LaunchPad 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430G2 LaunchPad · STM32F1 ↔ MSP430G2 LaunchPad · R02-002
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430G2 LaunchPad · STM32F1 ↔ MSP430G2 LaunchPad · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -101,7 +99,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32F1 ↔ MSP430G2 LaunchPad 的「RTOS/SDK 适配迁移」复核清单查验 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） 与 PC13（LED/侵入检测，驱动弱），防止把其他系列或旧版本的设定套用到本页对象。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STM32F1 ↔ MSP430G2 LaunchPad 的「RTOS/SDK 适配迁移」复核清单查验 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） 与 PC13（LED/侵入检测，驱动弱），防止把其他系列或旧版本的设定套用到本页对象。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -114,26 +112,26 @@ void r02_exti_init(void) {
 ## 从 STM32F1 平台迁到 MSP430G2 LaunchPad 平台（5 步）
 
 - 步骤 1（引脚与电气）：查验 STM32F1 与 MSP430G2 LaunchPad 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_IDR / HAL_GPIO_EXTI_Callback() 改为目标侧 BCSCTL1/BCSCTL2/BCSCTL3 / P1IE |= BIT3; P1IES |= BIT3; P1IFG &= ~BIT3;，并复验上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_IDR / HAL_GPIO_EXTI_Callback 改为目标侧 BCSCTL1/BCSCTL2/BCSCTL3 / P1IE |= BIT3; P1IES |= BIT3; P1IFG &= ~BIT3;，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI0 到 ADC10_VECTOR、TIM2_PSC 到 TA0EX0（分频扩展），按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 P2IE/P2IES/P2IFG 设定低功耗与唤醒，按 msp430-size firmware.elf 构建/烧录/调试，复核看门狗与复位行为。
 - 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 MSP430G2553 Datasheet SLAS735 / MSP430G2 LaunchPad User's Guide SLAU772 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32F1 ↔ MSP430G2 LaunchPad）：围绕「RTOS/SDK 适配迁移」在 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并查验 `nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC` 的读回值。
-- 任务 B：以 PC13（LED/侵入检测，驱动弱） 作交叉查验，对照 `TIM2_PSC` 与 `EXTI3` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 PC13（LED/侵入检测，驱动弱） 作交叉查验，对照 `TIM2_PSC` 与 `EXTI3` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 偏差）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F1 ↔ MSP430G2 LaunchPad｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ MSP430G2 LaunchPad｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32F1 ↔ MSP430G2 LaunchPad | STM32F1 ↔ MSP430G2 LaunchPad
+#  复核命令单 | STM32F1 ↔ MSP430G2 LaunchPad | STM32F1 ↔ MSP430G2 LaunchPad
 # 主题: RTOS/SDK 适配迁移 | 焦点: PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2）
 STM32CubeMX -q project.ioc
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -152,4 +150,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-porting-porting-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-porting-003.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁](./r02-cross-porting-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F1 ↔ MSP430F5529 移植/验证速查表：从 ST](./r02-cross-porting-porting-003.md)

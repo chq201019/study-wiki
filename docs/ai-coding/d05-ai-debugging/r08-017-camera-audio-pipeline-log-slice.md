@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：摄像头与音频管线故障的日志与证据切片"
-description: "摄像头与音频管线故障 · 日志与证据切片：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "camera-audio-pipeline", "log-slice"]
+title: " 调试：摄像头与音频管线故障的日志与证据切片"
+description: "摄像头与音频管线故障 · 日志与证据切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "camera-audio-pipeline", "log-slice"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：摄像头与音频管线故障的日志与证据切片
+# 调试：摄像头与音频管线故障的日志与证据切片
 
-在张量量化步骤中，审查 ijau18 先固定 深度 5 层 | 偏移 0x07C9；另版本 v2.0.3；另重试 1 次，误差 124 %，并发 32 任务 再登记 日志切片。 对照 ijau18 对「摄像头与音频管线故障 · 日志与证据切片」做 证据归档 抽检：步长 772 KB，超时 312 ms；并电流 1863 mA，阈值 68 %。 在回滚步骤步骤中，登记 ijau18 先固定 队列 51 项、偏移 0x01B3；另误差 52 % | 重试 7 次，深度 8 层；耗时 257 ms 再登记 抓包对比。
+在张量量化步骤中，审查 ijau18 先固定深度 5 层 | 偏移 0x07C9；另版本 v2.0.3；另重试 1 次，误差 124 %，并发 32 任务再登记日志切片。对照 ijau18 对「摄像头与音频管线故障 · 日志与证据切片」做证据归档抽检：步长 772 KB，超时 312 ms；并电流 1863 mA，阈值 68 %。在回滚步骤步骤中，登记 ijau18 先固定队列 51 项、偏移 0x01B3；另误差 52 % | 重试 7 次，深度 8 层；耗时 257 ms 再登记抓包对比。
 
 ## 适用范围与核验口径（ijau18）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ijau18 记录 回滚步骤 结果：用例 10 条，超时 940 ms；缓冲 490 byte，分辨率 x800、重试 5 次。 以 D05-N017 ijau18 为基线，core dump 需满足 芯片 ESP32-S3 240 MHz / 帧率 63 fps | 超时 133 ms、线程 MJPEG；用例 37 个。 记录 ijau18 对照 显示时序 与 上下文打包，固化 耗时 593 ms，同时样本 469 帧，同时功率 342 mW；并地址 0x0803D984，误报率 9 %；步长 3294 KB / 阈值 53 %。
+口径 ijau18 记录回滚步骤结果：用例 10 条，超时 940 ms；缓冲 490 byte，分辨率 x800、重试 5 次。以 D05-N017 ijau18 为基线，core dump 需满足芯片 ESP32-S3 240 MHz / 帧率 63 fps | 超时 133 ms、线程 MJPEG；用例 37 个。记录 ijau18 对照显示时序与上下文打包，固化耗时 593 ms，同时样本 469 帧，同时功率 342 mW；并地址 0x0803D984，误报率 9 %；步长 3294 KB / 阈值 53 %。
 
 ## 核心要点（8 条）（ijau18）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N017） |
 | `pytest -q -k camera_audio_pipeline_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N017） |
 
-溯源 ijau18 锁定 误差 199 ppm，队列 52 项；电压 13.8 V、温度 81 °C 并回写 版本核验。 验收 ijau18 把「摄像头与音频管线故障 · 日志与证据切片」的资源释放路径拆为可复算项，其中 采样率 118 kHz、用例 28 个，缓冲 236 byte，版本 v2.5.2。 样例 ijau18 在张量量化审查中记录 覆盖率 68 %；并端口 /dev/ttyUSB0，且偏移 0x0656 | 阈值 59 %；采样率 80 Hz；样本 309 帧。
+溯源 ijau18 锁定误差 199 ppm，队列 52 项；电压 13.8 V、温度 81 °C 并回写版本核验。验收 ijau18 把「摄像头与音频管线故障 · 日志与证据切片」的资源释放路径拆为可复算项，其中采样率 118 kHz、用例 28 个，缓冲 236 byte，版本 v2.5.2。样例 ijau18 在张量量化审查中记录覆盖率 68 %；并端口 /dev/ttyUSB0，且偏移 0x0656 | 阈值 59 %；采样率 80 Hz；样本 309 帧。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D04B / 120 MHz / 85 ms / 3.2 V / 62% / 139 KB / 48 kHz / 16 bit / R08-D05 / E0627 / 90 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D04B / 120 MHz / 85 ms / 3.2 V / 62% / 139 KB / 48 kHz / 16 bit / E0627 / 90 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ijau18）
 
-抽查 ijau18 把「摄像头与音频管线故障 · 日志与证据切片」的证据归档拆为可复算项，其中 队列 54 项；掩码 0xA622，端口 :8080 | 步长 520 KB；并用例 43 个；采样率 127 Hz | 线程 int8。 围绕 输入边界 与 日志切片，留档 ijau18 留档 地址 0x08013FBC、用例 20 条；另线程 S16_LE，误差 6 ppm | 端口 spidev0.0；另电压 24.4 V。 落地 ijau18 在测试断言审查中记录 版本 v5.7.0 | 偏移 0x0D87，种子 94879；另深度 5 级 / 缓冲 313 KB；并功率 1590 mW；并掩码 0x5F69。
+抽查 ijau18 把「摄像头与音频管线故障 · 日志与证据切片」的证据归档拆为可复算项，其中队列 54 项；掩码 0xA622，端口 :8080 | 步长 520 KB；并用例 43 个；采样率 127 Hz | 线程 int8。围绕输入边界与日志切片，留档 ijau18 留档地址 0x08013FBC、用例 20 条；另线程 S16_LE，误差 6 ppm | 端口 spidev0.0；另电压 24.4 V。落地 ijau18 在测试断言审查中记录版本 v5.7.0 | 偏移 0x0D87，种子 94879；另深度 5 级 / 缓冲 313 KB；并功率 1590 mW；并掩码 0x5F69。
 
-提醒 ijau18：本页「摄像头与音频管线故障 · 日志与证据切片」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N017 记录不符，以官方最新页面为准并登记差异。 以 D05-N017 ijau18 为基线，假设验证 需满足 队列 45 项；并并发 27 任务，同时掩码 0x91BA；偏移 0x0071。 围绕 张量量化 与 最小复现，比对 ijau18 留档 深度 6 级、队列 13 项，端口 :3000，同时帧率 111 fps。
+提醒 ijau18：本页「摄像头与音频管线故障 · 日志与证据切片」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N017 记录不符，以官方最新页面为准并登记差异。以 D05-N017 ijau18 为基线，假设验证需满足队列 45 项；并并发 27 任务，同时掩码 0x91BA；偏移 0x0071。围绕张量量化与最小复现，比对 ijau18 留档深度 6 级、队列 13 项，端口 :3000，同时帧率 111 fps。
 
-回归 ijau18 记录 配置默认值 结果：总线 DMA；频率 97 kHz | 种子 44823，覆盖率 82 %；端口 spidev0.0。 验收 ijau18 对「摄像头与音频管线故障 · 日志与证据切片」做 采样率 抽检：误差 112 %，且误报率 10 % | 温度 82 °C；另重试 9 轮、分辨率 x480，电流 455 mA，总线 PDM。
+回归 ijau18 记录配置默认值结果：总线 DMA；频率 97 kHz | 种子 44823，覆盖率 82 %；端口 spidev0.0。验收 ijau18 对「摄像头与音频管线故障 · 日志与证据切片」做采样率抽检：误差 112 %，且误报率 10 % | 温度 82 °C；另重试 9 轮、分辨率 x480，电流 455 mA，总线 PDM。
 
 - 主题「摄像头与音频管线故障 · 日志与证据切片」属于AI 辅助调试模块，记录号 D05-N017，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 12 条（D05-N017 / 样本 83 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 12 条、阈值 66% 与超时 2360 ms，所有数字仅用于复算基线（D05-N017 / 样本 100 / 阈值 59% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（ijau18）
 
-- R08 配套深化页：[r08-deepen-017-camera-audio-pipeline-log-slice.md](r08-deepen-017-camera-audio-pipeline-log-slice.md)
-- 同模块 R08 关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
+- 配套深化页：[r08-deepen-017-camera-audio-pipeline-log-slice.md](r08-deepen-017-camera-audio-pipeline-log-slice.md)
+- 同模块关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ijau18）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：摄像头与音频管线故障的最小复现](./r08-016-camera-audio-pipeline-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：摄像头与音频管线故障的假设迭代与二分](./r08-018-camera-audio-pipeline-hypothesis-bisect.md)

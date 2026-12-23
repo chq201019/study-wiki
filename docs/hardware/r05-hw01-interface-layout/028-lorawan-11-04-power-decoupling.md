@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: MSP430G2553 LaunchPad + SX1276 LoRa的供电去耦与峰值电流：面向 HW-01 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-HW-01-076）。
-round: R05
+description: MSP430G2553 LaunchPad + SX1276 LoRa的供电去耦与峰值电流：面向 HW-01 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
@@ -10,8 +9,6 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
 - IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - hardware
 - hw-01
 - 无线网络协议
@@ -27,20 +24,20 @@ verified_at: '2026-12-16'
 
 # MSP430G2553 LaunchPad + SX1276 LoRa：供电去耦与峰值电流
 
-> 实测导向（R05-HW-01-076）：MSP430G2553 LaunchPad + SX1276 LoRa 的 供电去耦与峰值电流 在 MSP430 与 DriverLib/CCS 上以 LabNet-476 / 192.168.154.141 为示例网络参数，所有读数需按 calculated 口径复核。
+> 实测导向：MSP430G2553 LaunchPad + SX1276 LoRa 的供电去耦与峰值电流在 MSP430 与 DriverLib/CCS 上以 LabNet-476 / 192.168.154.141 为示例网络参数，所有读数需按 calculated 口径复核。
 
 ## 知识点 1：供电去耦与峰值电流落点：MSP430G2553 LaunchPad + SX1276 LoRa判定口径
 
-从工程判定看，MSP430G2553 LaunchPad + SX1276 LoRa 的 供电去耦与峰值电流 在 R05-HW-01-076 里必须同时满足功能、稳定与合规三条线：能连通、能持续、能通过认证限值。若只能保留一项验收证据，R05-HW-01-076 选择 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
+从工程判定看，MSP430G2553 LaunchPad + SX1276 LoRa 的供电去耦与峰值电流在里必须同时满足功能、稳定与合规三条线：能连通、能持续、能通过认证限值。若只能保留一项验收证据，选择 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
 
-R05-HW-01-076 将主题 LoRaWAN 远距离无线 与 基础 模式绑定，所有结论都带 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 的适用条件。
+ 将主题 LoRaWAN 远距离无线与基础模式绑定，所有结论都带 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 的适用条件。
 
-- 记录号：R05-HW-01-076；对象：MSP430G2553 LaunchPad + SX1276 LoRa（HW-01 / LoRaWAN 远距离无线）。
+- 记录号：；对象：MSP430G2553 LaunchPad + SX1276 LoRa（HW-01 / LoRaWAN 远距离无线）。
 - 关键约束：USCI_A0 P1.1/P1.2 接 AT 模组，或 USCI_B0 P1.4/P1.5 SPI 接 SX1276；LaunchPad 跳线断开 LED 负载后测低功耗。
 - 目标模式：基础；主参考：MSP430 与 DriverLib/CCS。
-- 核心判据：P1.4/SPI_CLK 电平/波形、UCA0BRW 读回与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 同时成立（R05-HW-01-076）。
+- 核心判据：P1.4/SPI_CLK 电平/波形、UCA0BRW 读回与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 同时成立。
 
-下表把 R05-HW-01-076 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -50,41 +47,41 @@ R05-HW-01-076 将主题 LoRaWAN 远距离无线 与 基础 模式绑定，所有
 | F4 引脚/通道 | P1.4/SPI_CLK；中断/事件 USCIAB0RX_VECTOR |
 | F5 异常与边界 | JOIN_FAIL；LORA_BUSY_TIMEOUT |
 | F6 公式/判据 | Ts=2^7/125 kHz=1.024 ms，12 B 载荷空中时间≈36.9 ms；占空比 0.1% 时最小间隔≈36.9 s |
-| F7 工具链/平台 | MSP430 与 DriverLib/CCS；MSP430 GCC/CCS + UniFlash + 示波器；记录号 R05-HW-01-076 |
+| F7 工具链/平台 | MSP430 与 DriverLib/CCS；MSP430 GCC/CCS + UniFlash + 示波器；记录号 |
 | F8 资料与版本 | Texas Instruments MSP430x2xx Family User's Guide SLAU144、MSP430G2553 Datasheet；器件官方数据手册、参考手册、协议规范与应用笔记；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：供电去耦与峰值电流最终检查：MSP430G2553 LaunchPad + SX1276 LoRa
 
-归档 MSP430G2553 LaunchPad + SX1276 LoRa 的 供电去耦与峰值电流（R05-HW-01-076）时，把 P1.4/SPI_CLK 波形、UCA0BRW 转储、抓包文件、仪器序列号与 2026-12-16 资料版本一并保存。交接 MSP430G2553 LaunchPad + SX1276 LoRa 的 供电去耦与峰值电流（R05-HW-01-076）需写明 UCA0BRW/UCA0CTL1 的易错位、P1.4/SPI_CLK 复用限制与重连/回滚步骤。
+归档 MSP430G2553 LaunchPad + SX1276 LoRa 的供电去耦与峰值电流时，把 P1.4/SPI_CLK 波形、UCA0BRW 转储、抓包文件、仪器序列号与 2026-12-16 资料版本一并保存。交接 MSP430G2553 LaunchPad + SX1276 LoRa 的供电去耦与峰值电流需写明 UCA0BRW/UCA0CTL1 的易错位、P1.4/SPI_CLK 复用限制与重连/回滚步骤。
 
-R05-HW-01-076 交付前逐项勾选：
-- [ ] 确认 MSP430G2553 LaunchPad + SX1276 LoRa 型号/修订版、MSP430 与 DriverLib/CCS 工具链版本（MSP430 GCC/CCS + UniFlash + 示波器）与记录号 R05-HW-01-076 已归档。
-- [ ] 核对 R05-HW-01-076 的 P1.4/SPI_CLK 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 MSP430G2553 LaunchPad + SX1276 LoRa 型号/修订版、MSP430 与 DriverLib/CCS 工具链版本（MSP430 GCC/CCS + UniFlash + 示波器）与记录号已归档。
+- [ ] 核对的 P1.4/SPI_CLK 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 UCA0BRW 与 UCA0CTL1，确认 UCA0TXBUF = 0x55 调用成功且无 JOIN_FAIL。
-- [ ] 用频谱仪/示波器/抓包实测 R05-HW-01-076 的 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm。
-- [ ] 完成 基础 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 LORA_BUSY_TIMEOUT 注入。
-- [ ] 保存 R05-HW-01-076 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm。
+- [ ] 完成基础边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 LORA_BUSY_TIMEOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-HW-01-076 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-HW-01-076）：Texas Instruments MSP430x2xx Family User's Guide SLAU144、MSP430G2553 Datasheet；器件官方数据手册、参考手册、协议规范与应用笔记；寄存器、引脚、射频/协议参数均为面向 MSP430G2553 LaunchPad + SX1276 LoRa 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Texas Instruments MSP430x2xx Family User's Guide SLAU144、MSP430G2553 Datasheet；器件官方数据手册、参考手册、协议规范与应用笔记；寄存器、引脚、射频/协议参数均为面向 MSP430G2553 LaunchPad + SX1276 LoRa 的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 3：代码路径：MSP430G2553 LaunchPad + SX1276 LoRa的供电去耦与峰值电流
 
-R05-HW-01-076 建议用 P1OUT &= ~BIT0 做旁路观测，对照 UCA0BRW 读回值判断是硬件电平、驱动配置还是会话层问题。为避免把配置错误误判为硬件故障，R05-HW-01-076 先用 MSP430 GCC/CCS + UniFlash + 示波器 检查时钟、复位与引脚复用，再观察 P1.4/SPI_CLK 的电平/波形。
+ 建议用 P1OUT &= ~BIT0 做旁路观测，对照 UCA0BRW 读回值判断是硬件电平、驱动配置还是会话层问题。为避免把配置错误误判为硬件故障，先用 MSP430 GCC/CCS + UniFlash + 示波器检查时钟、复位与引脚复用，再观察 P1.4/SPI_CLK 的电平/波形。
 
-可复现步骤（R05-HW-01-076）：
-1. 确认 MSP430 与 DriverLib/CCS 工具链（MSP430 GCC/CCS + UniFlash + 示波器）版本与目标型号，记录 R05-HW-01-076 的 HW-01 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 MSP430 与 DriverLib/CCS 工具链（MSP430 GCC/CCS + UniFlash + 示波器）版本与目标型号，记录的 HW-01 基线与 2026-12-16 资料版本。
 2. 核对 P1.4/SPI_CLK 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 UCA0BRW、UCA0CTL1，调用 UCA0TXBUF = 0x55 并立即读回。
-4. 以 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件触发测试，保存 P1.4/SPI_CLK 波形或抓包与 P1OUT &= ~BIT0 输出，按 R05-HW-01-076 记录延迟/吞吐/误差。
-5. 注入 JOIN_FAIL 对应异常，确认 USCIAB0RX_VECTOR 计数、重连/保护动作与恢复时间符合本页故障树（R05-HW-01-076）。
+4. 以 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件触发测试，保存 P1.4/SPI_CLK 波形或抓包与 P1OUT &= ~BIT0 输出，按记录延迟/吞吐/误差。
+5. 注入 JOIN_FAIL 对应异常，确认 USCIAB0RX_VECTOR 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-HW-01-076，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-// R05-HW-01-076 | MSP430G2553 LaunchPad + SX1276 LoRa | EU868 868.1 MHz | SF7/BW125 | 12 B | ToA 36.9 ms
+//  | MSP430G2553 LaunchPad + SX1276 LoRa | EU868 868.1 MHz | SF7/BW125 | 12 B | ToA 36.9 ms
 /* 目标：UCA0TXBUF = 0x55 初始化射频，P1OUT &= ~BIT0 发送/接收；检查 UCA0BRW/UCA0CTL1 与 JOIN_FAIL */
 int r05_lora_tx(void) {
     /* 1) 设置频率 868.1 MHz、SF7、BW125 kHz、CR 4/5、TX 2 dBm */
@@ -92,51 +89,51 @@ int r05_lora_tx(void) {
     /* 3) 发送后打开 RX1(+1s)/RX2(+2s)，记录 DIO1/ USCIAB0RX_VECTOR 与 RSSI */
     return (int)36.9;
 }
-/* platform=msp cid=R05-HW-01-076 obj=MSP430G2553 LaunchPad + SX1276 LoRa api=UCA0TXBUF = 0x55 reg=UCA0BRW pin=P1.4/SPI_CLK */
+/* platform=msp cid= obj=MSP430G2553 LaunchPad + SX1276 LoRa api=UCA0TXBUF = 0x55 reg=UCA0BRW pin=P1.4/SPI_CLK */
 ```
 
-配套台架/网络检查命令（R05-HW-01-076，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-HW-01-076 台架/网络检查：MSP430G2553 LaunchPad + SX1276 LoRa / 供电去耦与峰值电流
+#  台架/网络检查：MSP430G2553 LaunchPad + SX1276 LoRa / 供电去耦与峰值电流
 # 期望：EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms；UCA0BRW 读回与写入一致，P1.4/SPI_CLK 电平/波形正常
 # 若失败：先查 UCA0CTL1 状态位、JOIN_FAIL 与 LORA_BUSY_TIMEOUT，再记录 EU868 868.1 MHz、SF7/BW125 kHz、12 B、发射 2 dBm、占空比 0.1%、DR0、空中时间 36.9 ms
-echo "case=R05-HW-01-076 batch=HW-01 topic=lorawan pin=P1.4/SPI_CLK tool=MSP430 GCC/CCS + UniFlash + 示波器"
+echo "case= batch=HW-01 topic=lorawan pin=P1.4/SPI_CLK tool=MSP430 GCC/CCS + UniFlash + 示波器"
 ```
 
 
-案例记录 R05-HW-01-076：基础 验证中 MSP430G2553 LaunchPad + SX1276 LoRa 触发“JOIN_FAIL”；现场先量 3.3 V 供电与 P1.4/SPI_CLK 阻抗，再用 MSP430 GCC/CCS + UniFlash + 示波器 观察 USCIAB0RX_VECTOR 与抓包，读回 UCA0BRW 发现配置位未生效；根因是初始化顺序与 UCA0TXBUF = 0x55 调用时机冲突，修正后恢复 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms，余量 40.8 dB。
+案例记录：基础验证中 MSP430G2553 LaunchPad + SX1276 LoRa 触发“JOIN_FAIL”；现场先量 3.3 V 供电与 P1.4/SPI_CLK 阻抗，再用 MSP430 GCC/CCS + UniFlash + 示波器观察 USCIAB0RX_VECTOR 与抓包，读回 UCA0BRW 发现配置位未生效；根因是初始化顺序与 UCA0TXBUF = 0x55 调用时机冲突，修正后恢复 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms，余量 40.8 dB。
 
 ## 知识点 4：异常定位：MSP430G2553 LaunchPad + SX1276 LoRa的JOIN_FAIL
 
-如果 MSP430G2553 LaunchPad + SX1276 LoRa 只在 基础 场景失败（R05-HW-01-076），优先核对 P1.4/SPI_CLK 的电平与 UCA0BRW 的配置回读，确认 UCA0TXBUF = 0x55 返回值未吞错。如果 MSP430G2553 LaunchPad + SX1276 LoRa 在低功耗唤醒后失效，R05-HW-01-076 检查 UCA0BRW 是否掉电复位、晶振是否稳定以及 P1.4/SPI_CLK 是否保持正确电平。
+如果 MSP430G2553 LaunchPad + SX1276 LoRa 只在基础场景失败，优先核对 P1.4/SPI_CLK 的电平与 UCA0BRW 的配置回读，确认 UCA0TXBUF = 0x55 返回值未吞错。如果 MSP430G2553 LaunchPad + SX1276 LoRa 在低功耗唤醒后失效，检查 UCA0BRW 是否掉电复位、晶振是否稳定以及 P1.4/SPI_CLK 是否保持正确电平。
 
-R05-HW-01-076 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-HW-01-076） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | P1.4/SPI_CLK 复用、时钟/供电、UCA0BRW 未使能 | 读回 UCA0BRW 与 UCA0CTL1，量供电 3.3 V | 按初始化顺序修复并回归 |
 | JOIN_FAIL | 配置错误/天线匹配/远端不可达/证书问题 | 查 USCIAB0RX_VECTOR 计数、P1.4/SPI_CLK 波形与抓包 | 修正配置、匹配或证书后重试 |
 | LORA_BUSY_TIMEOUT | 信号弱/信道干扰/时序或超时不匹配 | 记录 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-HW-01-076 的边界测试覆盖 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 JOIN_FAIL / LORA_BUSY_TIMEOUT，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 JOIN_FAIL / LORA_BUSY_TIMEOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-HW-01-076）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 JOIN_FAIL 与 LORA_BUSY_TIMEOUT；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 JOIN_FAIL 与 LORA_BUSY_TIMEOUT；修复前后写回复盘表。
 
 ## 知识点 5：从UCA0BRW看MSP430G2553 LaunchPad + SX1276 LoRa的供电去耦与峰值电流
 
-从数据手册与协议规范视角，MSP430G2553 LaunchPad + SX1276 LoRa 的 供电去耦与峰值电流 对应 UCA0BRW、UCA0CTL1 与 USCIAB0RX_VECTOR 三组资源，R05-HW-01-076 逐项列出位域、复位值与触发条件。从误差与余量预算看，R05-HW-01-076 将 MSP430G2553 LaunchPad + SX1276 LoRa 的 供电去耦与峰值电流 分为固件/SDK 误差、射频/链路误差、协议重传与测量仪表误差，并分别给容差。
+从数据手册与协议规范视角，MSP430G2553 LaunchPad + SX1276 LoRa 的供电去耦与峰值电流对应 UCA0BRW、UCA0CTL1 与 USCIAB0RX_VECTOR 三组资源，逐项列出位域、复位值与触发条件。从误差与余量预算看，将 MSP430G2553 LaunchPad + SX1276 LoRa 的供电去耦与峰值电流分为固件/SDK 误差、射频/链路误差、协议重传与测量仪表误差，并分别给容差。
 
-- 平台事实（R05-HW-01-076）：MSP430G2553 LPM3 电流约 0.5 µA（ACLK 32.768 kHz），可用 Timer_A 定时 1 s 唤醒检查 LoRa 下行窗口。
-- 对象与接口（R05-HW-01-076）：MSP430G2553 LaunchPad + SX1276 LoRa 必须同时核对 P1.4/SPI_CLK、UCA0BRW 与 UCA0CTL1 的实测/读回条件。
-- 公式展开（R05-HW-01-076）：Ts=2^7/125 kHz=1.024 ms，12 B 载荷空中时间≈36.9 ms；占空比 0.1% 时最小间隔≈36.9 s。
+- 平台事实：MSP430G2553 LPM3 电流约 0.5 µA（ACLK 32.768 kHz），可用 Timer_A 定时 1 s 唤醒检查 LoRa 下行窗口。
+- 对象与接口：MSP430G2553 LaunchPad + SX1276 LoRa 必须同时核对 P1.4/SPI_CLK、UCA0BRW 与 UCA0CTL1 的实测/读回条件。
+- 公式展开：Ts=2^7/125 kHz=1.024 ms，12 B 载荷空中时间≈36.9 ms；占空比 0.1% 时最小间隔≈36.9 s。
 
-R05-HW-01-076 的公式口径按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-HW-01-076 的核对基线（MSP430 与 DriverLib/CCS，2026-12-16 资料口径）：
+ 的核对基线（MSP430 与 DriverLib/CCS，2026-12-16 资料口径）：
 
-| 基线项（R05-HW-01-076） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 64 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -147,28 +144,28 @@ R05-HW-01-076 的核对基线（MSP430 与 DriverLib/CCS，2026-12-16 资料口�
 
 ## 知识点 6：移植视角：供电去耦与峰值电流的另一种实现
 
-在 MSP430 与 DriverLib/CCS 与相邻平台之间移植 MSP430G2553 LaunchPad + SX1276 LoRa 时，R05-HW-01-076 先对齐供电/时钟、接口电平与协议参数，再迁移 UCA0TXBUF = 0x55 调用。在 R05-HW-01-076 中比较 MSP430G2553 LaunchPad + SX1276 LoRa 的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。
+在 MSP430 与 DriverLib/CCS 与相邻平台之间移植 MSP430G2553 LaunchPad + SX1276 LoRa 时，先对齐供电/时钟、接口电平与协议参数，再迁移 UCA0TXBUF = 0x55 调用。在中比较 MSP430G2553 LaunchPad + SX1276 LoRa 的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。
 
-R05-HW-01-076 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-HW-01-076） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | MSP430 与 DriverLib/CCS + UCA0TXBUF = 0x55 + P1.4/SPI_CLK | MSP430 GCC/CCS + UniFlash + 示波器 验证 |
+| 本页方案 | MSP430 与 DriverLib/CCS + UCA0TXBUF = 0x55 + P1.4/SPI_CLK | MSP430 GCC/CCS + UniFlash + 示波器验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | UCA0BRW、USCIAB0RX_VECTOR 与 P1OUT &= ~BIT0 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-HW-01-076 所引 Texas Instruments MSP430x2xx Family User's Guide SLAU144、MSP430G2553 Datasheet；器件官方数据手册、参考手册、协议规范与应用笔记 以 2026-12-16 核验；升级 SDK 或更换修订版后用 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 回归 UCA0TXBUF = 0x55 与 JOIN_FAIL。
+ 所引 Texas Instruments MSP430x2xx Family User's Guide SLAU144、MSP430G2553 Datasheet；器件官方数据手册、参考手册、协议规范与应用笔记以 2026-12-16 核验；升级 SDK 或更换修订版后用 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 回归 UCA0TXBUF = 0x55 与 JOIN_FAIL。
 
-- 兼容提醒（R05-HW-01-076）：核对 P1.4/SPI_CLK 复用、UCA0BRW/UCA0CTL1 位域与 USCIAB0RX_VECTOR 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 P1.4/SPI_CLK 复用、UCA0BRW/UCA0CTL1 位域与 USCIAB0RX_VECTOR 语义，升级后按同一组用例重跑。
 
 ## 知识点 7：MSP430G2553 LaunchPad + SX1276 LoRa的供电去耦与峰值电流实测与复核
 
-R05-HW-01-076 要求 MSP430G2553 LaunchPad + SX1276 LoRa 的测试报告列出失败样本与复现步骤，特别是 JOIN_FAIL 出现时的 P1.4/SPI_CLK 波形与 UCA0CTL1 状态。R05-HW-01-076 对 MSP430G2553 LaunchPad + SX1276 LoRa 做拉偏：供电 ±10%、距离/负载按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 扩展 1.5 倍，确认仍满足容差与恢复时间。
+ 要求 MSP430G2553 LaunchPad + SX1276 LoRa 的测试报告列出失败样本与复现步骤，特别是 JOIN_FAIL 出现时的 P1.4/SPI_CLK 波形与 UCA0CTL1 状态。对 MSP430G2553 LaunchPad + SX1276 LoRa 做拉偏：供电 ±10%、距离/负载按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 扩展 1.5 倍，确认仍满足容差与恢复时间。
 
-R05-HW-01-076 的测量/复核表（LoRaWAN 远距离无线，环境 25±2°C）：
+ 的测量/复核表（LoRaWAN 远距离无线，环境 25±2°C）：
 
-| 测量项（R05-HW-01-076） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 频率/调制 | EU868 868.1 MHz | SF7 / BW125 kHz | 频偏 ＜±10 ppm | 频谱仪 + 网关日志 |
 | 空中时间/占空比 | 12 B | ToA 36.9 ms | 间隔 ≥36.9 s | 计算 + 抓包时间戳 |
@@ -176,20 +173,24 @@ R05-HW-01-076 的测量/复核表（LoRaWAN 远距离无线，环境 25±2°C）
 | 入网/重连 | OTAA/ABP | Join 重试退避 1 s | DevNonce 递增 | 网关抓 JoinRequest/Accept |
 | 天线/合规 | P1.4/SPI_CLK | 50 Ω + 匹配网络 | 杂散满足法规 | VNA + 频谱仪传导 |
 
-R05-HW-01-076 的数值口径为 calculated，在 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件下用 MSP430 GCC/CCS + UniFlash + 示波器 复核；超差时按故障树核对 P1.4/SPI_CLK 与 UCA0CTL1。
+ 的数值口径为 calculated，在 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件下用 MSP430 GCC/CCS + UniFlash + 示波器复核；超差时按故障树核对 P1.4/SPI_CLK 与 UCA0CTL1。
 
-复核补充 1（R05-HW-01-076）：核对 MSP430G2553 LaunchPad + SX1276 LoRa 的手册/协议规范版本与勘误，确认 UCA0BRW 位域在手中芯片修订版上仍一致，并保留 2026-12-16 核验记录。
+复核补充 1：核对 MSP430G2553 LaunchPad + SX1276 LoRa 的手册/协议规范版本与勘误，确认 UCA0BRW 位域在手中芯片修订版上仍一致，并保留 2026-12-16 核验记录。
 
-复核补充 2（R05-HW-01-076）：为 MSP430G2553 LaunchPad + SX1276 LoRa 建立最小复现台架，只保留 P1.4/SPI_CLK、电源地与串口日志，排除外围电路干扰后再逐项加回。
+复核补充 2：为 MSP430G2553 LaunchPad + SX1276 LoRa 建立最小复现台架，只保留 P1.4/SPI_CLK、电源地与串口日志，排除外围电路干扰后再逐项加回。
 
-复核补充 3（R05-HW-01-076）：在 MSP430G2553 LaunchPad + SX1276 LoRa 记录中写明仪器带宽、探头衰减、固件版本与测试温度，确保 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 条件下的结论可重复。
+复核补充 3：在 MSP430G2553 LaunchPad + SX1276 LoRa 记录中写明仪器带宽、探头衰减、固件版本与测试温度，确保 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 条件下的结论可重复。
 
-复核补充 4（R05-HW-01-076）：对比 MSP430G2553 LaunchPad + SX1276 LoRa 在运行与休眠下的 UCA0CTL1 读回值，确认静态电流来源并关闭未用外设与上拉。
+复核补充 4：对比 MSP430G2553 LaunchPad + SX1276 LoRa 在运行与休眠下的 UCA0CTL1 读回值，确认静态电流来源并关闭未用外设与上拉。
 
-## 交叉链接（R05-HW-01-076）
+## 交叉链接
 
-以下链接用于把 R05-HW-01-076 中的 MSP430G2553 LaunchPad + SX1276 LoRa 与 供电去耦与峰值电流 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 MSP430G2553 LaunchPad + SX1276 LoRa 与供电去耦与峰值电流放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [DHCP 四步与租约：多节点并发与队列调度（验收）](/docs/software/r05-sw03-tcpip-stack/051-mqtt-09-17-multi-node-schedule)（软件编程 · SW-03）
 - [cfg80211/mac80211 阶段：帧结构/报文图解（抓包）](/docs/course/r05-cr07-linux-wireless-route/060-wifi-01-03-frame-diagram)（课程路线 · CR-07）
-- [深化：STM32F3 系列：性能基准与算力](/docs/chips/ch-01-deepen/040-shenhua-obj04-asp22)（芯片专栏 · CH-01）
+- [STM32F3 系列：性能基准与算力](/docs/chips/ch-01-deepen/040-shenhua-obj04-asp22)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[Raspberry Pi 5 40-pin 与双频 Wi-Fi：接口与引脚复用映射（抓包）](./027-wifi-06-01-interface-pinmux.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[M.2/U.FL/SMA 天线连接与接地：信道规划与干扰避让（清单）](./029-wifi-14-13-channel-plan.md)

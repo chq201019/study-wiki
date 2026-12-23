@@ -1,18 +1,16 @@
 ---
-title: "STM32H5 工具链命令速查表：I2C 驱动编译与日志过滤命令（STM32H533RET6 · R03-005）"
-description: "STM32H5 工具链命令速查表：I2C 驱动编译与日志过滤命令；适用 STM32H533RET6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32H5 工具链命令速查表：I2C 驱动编译与日志过滤命令（STM32H533RET6）"
+description: "STM32H5 工具链命令速查表：I2C 驱动编译与日志过滤命令；适用 STM32H533RET6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-h5"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-h5"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H533RET6 / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 工具链命令速查表：I2C 驱动编译与日志过滤命令（STM32H533RET6 · R03-005）
+# STM32H5 工具链命令速查表：I2C 驱动编译与日志过滤命令（STM32H533RET6）
 
-> **适用型号/版本**：STM32H5（代表：STM32H533RET6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32H5（代表：STM32H533RET6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 驱动编译与日志过滤命令） | `arm-none-eabi-gcc --version` | STM32CubeH5 v1.4.x | R03-005 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 驱动编译与日志过滤命令） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeH5 v1.4.x | R03-005 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 驱动编译与日志过滤命令） | `cmake --build build --target firmware` | STM32CubeH5 v1.4.x | R03-005 焦点: PB6/PB7（I2C1/TIM4_CH1/CH2）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 驱动编译与日志过滤命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeH5 v1.4.x | R03-005 焦点: I2C OLED（PB6/PB7）；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 驱动编译与日志过滤命令） | `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` | STM32CubeH5 v1.4.x | R03-005 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 驱动编译与日志过滤命令） | `arm-none-eabi-gcc --version` | STM32CubeH5 v1.4.x | 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 驱动编译与日志过滤命令） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeH5 v1.4.x | 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 驱动编译与日志过滤命令） | `cmake --build build --target firmware` | STM32CubeH5 v1.4.x | 焦点: PB6/PB7（I2C1/TIM4_CH1/CH2）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 驱动编译与日志过滤命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeH5 v1.4.x | 焦点: I2C OLED（PB6/PB7）；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 驱动编译与日志过滤命令） | `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` | STM32CubeH5 v1.4.x | 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-005 · STM32H5 · I2C 工具链 | 核验日期 2026-12-16
+#  · STM32H5 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
@@ -73,12 +71,12 @@ cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler
-echo 'verify R03-005 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 STM32H5（STM32H533RET6）的「I2C 驱动编译与日志过滤命令」场景，先锁定焦点资源 arm-none-eabi-gcc --version 与 cmake --build build --target firmware，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32H5（STM32H533RET6）的「I2C 驱动编译与日志过滤命令」场景，先锁定焦点资源 arm-none-eabi-gcc --version 与 cmake --build build --target firmware，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-005 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「I2C 驱动编译与日志过滤命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（STM32H533RET6）：围绕「I2C 驱动编译与日志过滤命令」在 arm-none-eabi-gcc --version 上搭建最小复验，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `I2C_ISR` 的读回值。
-- 任务 B：以 cmake --build build --target firmware 作交叉查验，对照 `I2C_ICR` 与 `PB10 SCL / PB11 SDA（I2C2）` 查验波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 cmake --build build --target firmware 作交叉查验，对照 `I2C_ICR` 与 `PB10 SCL / PB11 SDA（I2C2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32H533RET6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 STM32H533RET6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32H5 | STM32H533RET6
+#  复核命令单 | STM32H5 | STM32H533RET6
 # 主题: I2C 驱动编译与日志过滤命令 | 总线: I2C | 焦点: arm-none-eabi-gcc --version
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | arm-none-eabi-gcc --version / cmake --build build --target firmware 复用与电平核对 | R03-005-P282 |
-| 寄存器与标志 | I2C_ISR / I2C_RXDR | 示例地址 0x3E；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | R03-005-R363 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T742 |
-| 错误注入与恢复 | HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） | 轮询超时 49 ms；清标志后重试并记录波形 | R03-005-E687 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32H533RET6；保留日志/抓包/寄存器读回 | R03-005-C961 |
+| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | arm-none-eabi-gcc --version / cmake --build build --target firmware 复用与电平核对 | |
+| 寄存器与标志 | I2C_ISR / I2C_RXDR | 示例地址 0x3E；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） | 轮询超时 49 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32H533RET6；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：PB10 SCL / PB11 SDA（I2C2） → I2C_ISR → HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-005-stm32-h5-i2c-5043；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x4B 0x8B 0xE9 0x0F [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V479 |
-| V2 | `[S] 0x2B 0x48 0x6B 0x5A [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V278 |
-| V3 | `[S] 0x4C 0x4D 0x78 0x60 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V314 |
-| V4 | `[S] 0x24 0xB0 0x51 0x89 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V621 |
-| V5 | `[S] 0x1A 0x2D 0xB7 0x2D [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V459 |
-| V6 | `[S] 0x5A 0x05 0x5A 0x9F [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V211 |
-| V7 | `[S] 0x58 0xD4 0x18 0x07 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V087 |
-| V8 | `[S] 0x63 0xCA 0x63 0x3E [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V125 |
+| V1 | `[S] 0x4B 0x8B 0xE9 0x0F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x2B 0x48 0x6B 0x5A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x4C 0x4D 0x78 0x60 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x24 0xB0 0x51 0x89 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1A 0x2D 0xB7 0x2D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x5A 0x05 0x5A 0x9F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x58 0xD4 0x18 0x07 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x63 0xCA 0x63 0x3E [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3E; SPEED=100000; BITRATE=125k; SAMPLE=80; TIMEOUT_MS=49
-echo 'R03-005 i2c stm32-h5 346299'
+echo ' i2c stm32-h5 346299'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-005 i2c stm32-h5 346299'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-stm32-h5-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-stm32-h5-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-h5-toolchain-001.md)
+- [上一轮同类速查表](./r02-stm32-h5-toolchain-005.md)
+
+---
+
+**上一篇**：[STM32H5 工具链命令速查表：I2C 逻辑分析仪解码与导出（Nucleo-H563ZI](./r03-stm32-h5-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 模块接线速查表：CAN FD 收发器与分裂终端接线（STM32H563ZIT6](./r03-stm32-h5-wiring-001.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·协议状态机 的 AI 生成测试审查与失败修复——Gherkin 步骤过细"
-description: "规格驱动测试设计·协议状态机 的测试审查与失败修复（Gherkin 步骤过细）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·协议状态机的 AI 生成测试审查与失败修复——Gherkin 步骤过细"
+description: "规格驱动测试设计·协议状态机的测试审查与失败修复（Gherkin 步骤过细）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-025-d06-spec-state-machine.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest -q -k acceptance"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·协议状态机 的 AI 生成测试审查与失败修复——Gherkin 步骤过细
+# 规格驱动测试设计·协议状态机的 AI 生成测试审查与失败修复——Gherkin 步骤过细
 
-复核 lvwq64：电流 753 mA；重试 4 次；阈值 88 %；校验 0x69E2；总线 I2C；功率 631 mW。 核对 lvwq64：步长 41 B；阈值 73 %；接口 ADC；超时 311 ms；主题 规格驱动测试设计·协议状态机 的测试审查与失败修复Gherkin 步骤过细。 归档 lvwq64：掩码 0xB218、频率 141 kHz、样本 72 条、接口 GPIO。
+复核 lvwq64：电流 753 mA；重试 4 次；阈值 88 %；校验 0x69E2；总线 I2C；功率 631 mW。核对 lvwq64：步长 41 B；阈值 73 %；接口 ADC；超时 311 ms；主题规格驱动测试设计·协议状态机的测试审查与失败修复Gherkin 步骤过细。归档 lvwq64：掩码 0xB218、频率 141 kHz、样本 72 条、接口 GPIO。
 
 ## 适用范围与核验口径（cnaomh）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 lvwq64：时钟 140 MHz，超时 169 ms，温度 55 °C，电压 3.0 V，总线 SPI，电流 148 mA。 口径 lvwq64：校验 0x4EE9；超时 98 ms；电压 2.3 V；总线 SPI。 跟踪 lvwq64：样本 43 条，电压 1.9 V，偏移 0x09DD，超时 492 ms，步长 26 KB，温度 26 °C。
+口径 lvwq64：时钟 140 MHz，超时 169 ms，温度 55 °C，电压 3.0 V，总线 SPI，电流 148 mA。口径 lvwq64：校验 0x4EE9；超时 98 ms；电压 2.3 V；总线 SPI。跟踪 lvwq64：样本 43 条，电压 1.9 V，偏移 0x09DD，超时 492 ms，步长 26 KB，温度 26 °C。
 
 ## 核心要点（8 条）（cnaomh）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-025） |
 | `pytest -q -k state_machine --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-025） |
 
-配置 lvwq64：样本 49 条、重试 6 轮、掩码 0x01DC、阈值 62 %、功率 99 mW、电压 2.4 V。 示例 lvwq64：样本 91 条；掩码 0x5556；重试 7 次；电压 3.0 V；偏移 0x0DA7。 基线 lvwq64：掩码 0xB218、电压 3.2 V、样本 48 份、温度 18 °C、总线 ADC。
+配置 lvwq64：样本 49 条、重试 6 轮、掩码 0x01DC、阈值 62 %、功率 99 mW、电压 2.4 V。示例 lvwq64：样本 91 条；掩码 0x5556；重试 7 次；电压 3.0 V；偏移 0x0DA7。基线 lvwq64：掩码 0xB218、电压 3.2 V、样本 48 份、温度 18 °C、总线 ADC。
 
 ```python
 # AI 生成测试审查与修复（协议状态机，问题：Gherkin 步骤过细）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-025"
 
 ## 可核验事实清单（10 条）（cnaomh）
 
-- **事实 1：** 记录 D06-deepen-025：协议状态机 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x04AA / 229 ms / 1.8 V / SPI / E0190 / 核验日期：2026-12-17）（D06-deepen-025）
+- **事实 1：** 记录 D06-deepen-025：协议状态机使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x04AA / 229 ms / 1.8 V / SPI / E0190 / 核验日期：2026-12-17）（D06-deepen-025）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「协议状态机」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x016F / 242 ms / 1.9 V / PWM / E0193 / 核验日期：2026-12-17）（D06-deepen-025）
 - **事实 3：** 失败模式：AI 生成测试出现「Gherkin 步骤过细」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0640 / 15 ms / 2.0 V / UART / E0196 / 核验日期：2026-12-17）（D06-deepen-025）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x08B7 / 28 ms / 2.1 V / CAN / E0199 / 核验日期：2026-12-17）（D06-deepen-025）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-025"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E019 / 128 MHz / 35 ms / 3.3 V / 82% / 89 KB / R06-D06 / E0682 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E019 / 128 MHz / 35 ms / 3.3 V / 82% / 89 KB / E0682 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cnaomh）
 
-复核 lvwq64：重试 8 次、超时 592 ms、频率 441 kHz、步长 4 KB、掩码 0x484B、电流 624 mA。 样例 lvwq64：时钟 177 MHz，超时 85 ms，频率 614 kHz，步长 50 B，偏移 0x0DA7，功率 566 mW。 基线 lvwq64：温度 81 °C，掩码 0x5556，步长 34 KB，超时 63 ms；命令 pytest -q -k acceptance。
+复核 lvwq64：重试 8 次、超时 592 ms、频率 441 kHz、步长 4 KB、掩码 0x484B、电流 624 mA。样例 lvwq64：时钟 177 MHz，超时 85 ms，频率 614 kHz，步长 50 B，偏移 0x0DA7，功率 566 mW。基线 lvwq64：温度 81 °C，掩码 0x5556，步长 34 KB，超时 63 ms；命令 pytest -q -k acceptance。
 
-复核 lvwq64：频率 399 kHz，接口 PWM，超时 537 ms，阈值 57 %。 配置 lvwq64：步长 21 B；超时 122 ms；电流 193 mA；阈值 90 %。 验收 lvwq64：总线 DMA，接口 CAN，电流 311 mA，掩码 0x76A8，温度 58 °C。
+复核 lvwq64：频率 399 kHz，接口 PWM，超时 537 ms，阈值 57 %。配置 lvwq64：步长 21 B；超时 122 ms；电流 193 mA；阈值 90 %。验收 lvwq64：总线 DMA，接口 CAN，电流 311 mA，掩码 0x76A8，温度 58 °C。
 
-跟踪 lvwq64：接口 PWM；时钟 34 MHz；温度 87 °C；掩码 0x76A8；频率 486 kHz。 对照 lvwq64：样本 98 组；时钟 24 MHz；总线 ADC；掩码 0x76A8；超时 93 ms。 对照 lvwq64：校验 0x4EE9，温度 90 °C，步长 21 B，掩码 0x76A8，功率 471 mW。 归档 lvwq64：电流 798 mA；频率 44 kHz；接口 ADC；步长 17 KB。 样例 lvwq64：校验 0x4EE9，掩码 0x5556，总线 UART，步长 13 B，重试 7 轮。
+跟踪 lvwq64：接口 PWM；时钟 34 MHz；温度 87 °C；掩码 0x76A8；频率 486 kHz。对照 lvwq64：样本 98 组；时钟 24 MHz；总线 ADC；掩码 0x76A8；超时 93 ms。对照 lvwq64：校验 0x4EE9，温度 90 °C，步长 21 B，掩码 0x76A8，功率 471 mW。归档 lvwq64：电流 798 mA；频率 44 kHz；接口 ADC；步长 17 KB。样例 lvwq64：校验 0x4EE9，掩码 0x5556，总线 UART，步长 13 B，重试 7 轮。
 
 ## 关联阅读（cnaomh）
 
-- R06 基础页：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
-- 同模块 R06 关联页（D06-new-033）：[r06-033-d06-boundary-string-length.md](r06-033-d06-boundary-string-length.md)
+- 基础页：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
+- 同模块关联页（D06-new-033）：[r06-033-d06-boundary-string-length.md](r06-033-d06-boundary-string-length.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cnaomh）
 
-核对 lvwq64：步长 37 KB，样本 12 份，电流 450 mA，超时 552 ms，温度 58 °C。 基线 lvwq64：重试 6 轮、时钟 175 MHz、频率 715 kHz、掩码 0x76A8、超时 72 ms、电压 3.4 V。 归档 lvwq64：接口 PWM，超时 128 ms，偏移 0x09DD，校验 0x69E2，功率 294 mW，重试 2 轮。 归档 lvwq64：校验 0x4EE9；样本 42 组；重试 4 轮；超时 272 ms；功率 168 mW；偏移 0x5AAB。 提醒 lvwq64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·协议状态机 的测试审查与失败修复Gherkin 步骤过细」记录不符以官方最新页面为准。 核对 lvwq64：记录 D06-deepen-025 的主题为「规格驱动测试设计·协议状态机 的测试审查与失败修复Gherkin 步骤过细」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
+核对 lvwq64：步长 37 KB，样本 12 份，电流 450 mA，超时 552 ms，温度 58 °C。基线 lvwq64：重试 6 轮、时钟 175 MHz、频率 715 kHz、掩码 0x76A8、超时 72 ms、电压 3.4 V。归档 lvwq64：接口 PWM，超时 128 ms，偏移 0x09DD，校验 0x69E2，功率 294 mW，重试 2 轮。归档 lvwq64：校验 0x4EE9；样本 42 组；重试 4 轮；超时 272 ms；功率 168 mW；偏移 0x5AAB。提醒 lvwq64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·协议状态机的测试审查与失败修复Gherkin 步骤过细」记录不符以官方最新页面为准。核对 lvwq64：记录 D06-deepen-025 的主题为「规格驱动测试设计·协议状态机的测试审查与失败修复Gherkin 步骤过细」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·寄存器映射的 AI 生成测试审查与失败修复——需求漂移](./r06-deepen-024-d06-spec-register-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·CLI 退出码的 AI 生成测试审查与失败修复——契约版本未锁](./r06-deepen-026-d06-spec-cli-exit-codes.md)

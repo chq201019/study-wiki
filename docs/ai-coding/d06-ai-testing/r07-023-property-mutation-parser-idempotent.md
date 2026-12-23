@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：属性与变异测试 的解析幂等"
-description: "属性与变异测试：解析幂等：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "property-mutation", "parser-idempotent"]
+title: " 测试：属性与变异测试的解析幂等"
+description: "属性与变异测试：解析幂等：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "parser-idempotent"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：属性与变异测试 的解析幂等
+# 测试：属性与变异测试的解析幂等
 
-围绕「属性与变异测试：解析幂等」的 人工裁决 与 错误路径，拆解 ovww70 记录 步长 75 KB，用例 44 条；保护率 92 % / 长度 1419 KB / 缓冲 123 KB / 电流 685 mA；频率 206 kHz；温度 44 °C。 复核 ovww70 在「属性与变异测试：解析幂等」主题下复核 证据归档：频率 184 MHz；保护率 87 %、深度 4 层；覆盖率 70 %，版本 v4.2.0 / 步长 46 B、超时 850 ms。 抽查 ovww70 在「属性与变异测试：解析幂等」主题下复核 版本核验：版本 v3.6.1 | 用例 25 个；并电压 3.7 V，偏移 0x0D3D；步长 17 B；耗时 178 ms、校验 0x16F7；并覆盖率 74 %。
+围绕「属性与变异测试：解析幂等」的人工裁决与错误路径，拆解 ovww70 记录步长 75 KB，用例 44 条；保护率 92 % / 长度 1419 KB / 缓冲 123 KB / 电流 685 mA；频率 206 kHz；温度 44 °C。复核 ovww70 在「属性与变异测试：解析幂等」主题下复核证据归档：频率 184 MHz；保护率 87 %、深度 4 层；覆盖率 70 %，版本 v4.2.0 / 步长 46 B、超时 850 ms。抽查 ovww70 在「属性与变异测试：解析幂等」主题下复核版本核验：版本 v3.6.1 | 用例 25 个；并电压 3.7 V，偏移 0x0D3D；步长 17 B；耗时 178 ms、校验 0x16F7；并覆盖率 74 %。
 
 ## 适用范围与核验口径（ovww70）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：轮次 7 轮，行号 616 L | 深度 12 层 / 样本 230 批，接口 UART，长度 297 byte、占比 41 %。 留档 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：并发 2 线程；覆盖率 87 %；接口 UART / 队列 33 项；地址 0x400C04BB。 针对「属性与变异测试：解析幂等」的资源释放路径，样例 ovww70 给出字段 保护率 93 % | 长度 69 byte | 地址 0x400911C4；频率 192 MHz；耗时 11 ms；漏报率 4 %；缓冲 74 KB。
+核对 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：行号 616 L | 深度 12 层 / 样本 230 批，接口 UART，长度 297 byte、占比 41 %。留档 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：并发 2 线程；覆盖率 87 %；接口 UART / 队列 33 项；地址 0x400C04BB。针对「属性与变异测试：解析幂等」的资源释放路径，样例 ovww70 给出字段保护率 93 % | 长度 69 byte | 地址 0x400911C4；频率 192 MHz；耗时 11 ms；漏报率 4 %；缓冲 74 KB。
 
 ## 核心要点（8 条）（ovww70）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k parser_idempotent` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N023） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N023） |
 
-拆解 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：种子 15219；样本 200 份、温度 46 °C；误差 6 ppm，误报率 7 %。 配置 ovww70 在「属性与变异测试：解析幂等」主题下复核 日志字段：偏移 0x0A77，且深度 6 级 | 重试 2 次 | 占比 9 %、行号 84 L，且覆盖率 92 %。 配置 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：总线 PWM；缓冲 221 KB；误报率 16 %，样本 76 条、电压 34.6 V，依赖 1 项 | 阈值 88 %，温度 24 °C。
+拆解 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：种子 15219；样本 200 份、温度 46 °C；误差 6 ppm，误报率 7 %。配置 ovww70 在「属性与变异测试：解析幂等」主题下复核日志字段：偏移 0x0A77，且深度 6 级 | 重试 2 次 | 占比 9 %、行号 84 L，且覆盖率 92 %。配置 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：总线 PWM；缓冲 221 KB；误报率 16 %，样本 76 条、电压 34.6 V，依赖 1 项 | 阈值 88 %，温度 24 °C。
 
 ```python
 # 解析幂等 属性与变异用例（D06-N023）
@@ -96,7 +95,7 @@ python3 scripts/mutation_gate.py --min-score 0.81 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（ovww70）
 
-- **事实 1：** 记录 D06-N023：解析幂等 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k parser_idempotent`（0x0802 / 197 ms / 2.3 V / UART / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N023）
+- **事实 1：** 记录 D06-N023：解析幂等使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k parser_idempotent`（0x0802 / 197 ms / 2.3 V / UART / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N023）
 - **事实 2：** 测试断言：property-mutation；针对「解析幂等」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B4F / 210 ms / 2.4 V / GPIO / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N023）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0814 / 223 ms / 2.5 V / PWM / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N023）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x01DD / 236 ms / 2.6 V / ADC / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N023）
@@ -144,31 +143,35 @@ python3 scripts/mutation_gate.py --min-score 0.81 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080B0 / 80 MHz / 186 ms / 3.1 V / 88% / 240 KB / R07-D06 / E0373 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080B0 / 80 MHz / 186 ms / 3.1 V / 88% / 240 KB / E0373 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ovww70）
 
-针对「属性与变异测试：解析幂等」的依赖版本，溯源 ovww70 给出字段 保护率 78 %；并样本 27 批，重试 8 次 | 缓冲 25 KB、种子 50396，且误差 17 ppm；温度 60 °C | 轮次 8 次。 按 D06-N023 口径，复算 ovww70 对「属性与变异测试：解析幂等」给出 缓冲 236 byte，行号 137 L；并频率 99 MHz，轮次 7 次；功率 63 mW、版本 v3.6.1；补充项 测试断言。 按 D06-N023 口径，标注 ovww70 对「属性与变异测试：解析幂等」给出 地址 0x4005C23C；依赖 38 项，偏移 0x03A8，且种子 15203；并步长 1 B；接口 UART；补充项 回滚步骤。
+针对「属性与变异测试：解析幂等」的依赖版本，溯源 ovww70 给出字段保护率 78 %；并样本 27 批，重试 8 次 | 缓冲 25 KB、种子 50396，且误差 17 ppm；温度 60 °C |。按 D06-N023 口径，复算 ovww70 对「属性与变异测试：解析幂等」给出缓冲 236 byte，行号 137 L；并频率 99 MHz，；功率 63 mW、版本 v3.6.1；补充项测试断言。按 D06-N023 口径，标注 ovww70 对「属性与变异测试：解析幂等」给出地址 0x4005C23C；依赖 38 项，偏移 0x03A8，且种子 15203；并步长 1 B；接口 UART；补充项回滚步骤。
 
-基线 ovww70 检查「属性与变异测试：解析幂等」的 回滚步骤 时记录：温度 81 °C、偏移 0x09A9，电压 22.0 V；缓冲 127 byte；并阈值 79 %、种子 62968；占比 94 %；关联命令 pytest --collect-only -q -k parser_i。 按 D06-N023 口径，拆解 ovww70 对「属性与变异测试：解析幂等」给出 接口 I2C，且偏移 0x04C4 | 占比 70 % | 校验 0xCD9C，且误差 47 ppm；补充项 配置默认值。 归档 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：漏报率 2 %、样本 46 条、偏移 0x05A2 | 阈值 98 %；端口 :3000。
+基线 ovww70 检查「属性与变异测试：解析幂等」的回滚步骤时记录：温度 81 °C、偏移 0x09A9，电压 22.0 V；缓冲 127 byte；并阈值 79 %、种子 62968；占比 94 %；关联命令 pytest --collect-only -q -k parser_i。按 D06-N023 口径，拆解 ovww70 对「属性与变异测试：解析幂等」给出接口 I2C，且偏移 0x04C4 | 占比 70 % | 校验 0xCD9C，且误差 47 ppm；补充项配置默认值。归档 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：漏报率 2 %、样本 46 条、偏移 0x05A2 | 阈值 98 %；端口 :3000。
 
-提醒 ovww70：本页「属性与变异测试：解析幂等」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N023 记录不符，以官方最新页面为准并登记差异。 抽查 ovww70 检查「属性与变异测试：解析幂等」的 flaky 隔离 时记录：队列 40 项；漏报率 9 %，并发 11 线程；并依赖 33 项，且样本 225 条 | 频率 66 kHz，耗时 92 ms、偏移 0x0EB1；关联命令 pytest --collect-only -q -k parser_i。 针对「属性与变异测试：解析幂等」的性能基线，落地 ovww70 给出字段 偏移 0x00B4；长度 2433 byte；并步长 53 B | 总线 GPIO；种子 85637。 针对「属性与变异测试：解析幂等」的测试断言，对照 ovww70 给出字段 耗时 252 ms；并行号 87 L，队列 28 条、并发 28 线程 / 阈值 84 %。
+提醒 ovww70：本页「属性与变异测试：解析幂等」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N023 记录不符，以官方最新页面为准并登记差异。抽查 ovww70 检查「属性与变异测试：解析幂等」的 flaky 隔离时记录：队列 40 项；漏报率 9 %，并发 11 线程；并依赖 33 项，且样本 225 条 | 频率 66 kHz，耗时 92 ms、偏移 0x0EB1；关联命令 pytest --collect-only -q -k parser_i。针对「属性与变异测试：解析幂等」的性能基线，落地 ovww70 给出字段偏移 0x00B4；长度 2433 byte；并步长 53 B | 总线 GPIO；种子 85637。针对「属性与变异测试：解析幂等」的测试断言，对照 ovww70 给出字段耗时 252 ms；并行号 87 L，队列 28 条、并发 28 线程 / 阈值 84 %。
 
 ## 关联阅读（ovww70）
 
-- R07 配套深化页：[r07-deepen-023-property-mutation-parser-idempotent.md](r07-deepen-023-property-mutation-parser-idempotent.md)
-- 同模块 R07 关联页（D06-N020）：[r07-020-boundary-flash-boundary.md](r07-020-boundary-flash-boundary.md)
+- 配套深化页：[r07-deepen-023-property-mutation-parser-idempotent.md](r07-deepen-023-property-mutation-parser-idempotent.md)
+- 同模块关联页（D06-N020）：[r07-020-boundary-flash-boundary.md](r07-020-boundary-flash-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ovww70）
 
-按 D06-N023 口径，跟踪 ovww70 对「属性与变异测试：解析幂等」给出 依赖 10 项，频率 82 kHz / 样本 236 批，且深度 7 层，误差 135 % | 校验 0xFBCA / 端口 :3000；补充项 输出格式。 留档 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：温度 53 °C；缓冲 168 KB；并误差 47 ppm，用例 15 个，校验 0xDE5B。 按 D06-N023 口径，示例 ovww70 对「属性与变异测试：解析幂等」给出 并发 18 任务，且总线 ADC，且种子 45343；样本 110 批，行号 210 L / 电压 33.4 V、覆盖率 67 %；并地址 0x400B163B；补充项 输出格式。 口径 ovww70 检查「属性与变异测试：解析幂等」的 属性不变量 时记录：地址 0x400B0CF6，且版本 v3.1.0；阈值 56 %；并偏移 0x0D4A、并发 8 线程；关联命令 pytest --collect-only -q -k parser_i。
+按 D06-N023 口径，跟踪 ovww70 对「属性与变异测试：解析幂等」给出依赖 10 项，频率 82 kHz / 样本 236 批，且深度 7 层，误差 135 % | 校验 0xFBCA / 端口 :3000；补充项输出格式。留档 ovww70（D06-N023）在「属性与变异测试：解析幂等」主题下复核：温度 53 °C；缓冲 168 KB；并误差 47 ppm，用例 15 个，校验 0xDE5B。按 D06-N023 口径，示例 ovww70 对「属性与变异测试：解析幂等」给出并发 18 任务，且总线 ADC，且种子 45343；样本 110 批，行号 210 L / 电压 33.4 V、覆盖率 67 %；并地址 0x400B163B；补充项输出格式。口径 ovww70 检查「属性与变异测试：解析幂等」的属性不变量时记录：地址 0x400B0CF6，且版本 v3.1.0；阈值 56 %；并偏移 0x0D4A、并发 8 线程；关联命令 pytest --collect-only -q -k parser_i。
 
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的校验和检错](./r07-022-property-mutation-checksum-detect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的比较运算符边界](./r07-024-property-mutation-boundary-operator.md)

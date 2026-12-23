@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Pine64 A64-LTS · R01-013）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）；适用 Pine64 A64-LTS 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Pine64 A64-LTS）"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）；适用 Pine64 A64-LTS 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Pine64 A64-LTS / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Pine64 A64-LTS · R01-013）
+# 全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Pine64 A64-LTS）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Pine64 A64-LTS）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Pine64 A64-LTS）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -83,11 +81,11 @@ sudo ip link set can0 up type can bitrate 500000 && candump can0
 
 - 易错点：组合写读；避免 i2cget 的 SMBus 限制；总线/地址/上拉。
 - 边界条件：首次连接确认指纹；密钥登录；主机 IP 用 `ip a`/路由器查；默认密码修改。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「I2C 传输（i2ctransfer）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「I2C 传输（i2ctransfer）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「I2C 传输（i2ctransfer）」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ sudo ip link set can0 up type can bitrate 500000 && candump can0
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-allwinner-toolchain-001](./r01-allwinner-toolchain-001.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看（Orange Pi 3 LT](./r01-allwinner-toolchain-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：镜像写卡（MangoPi MQ-R (D1)](./r01-allwinner-toolchain-014.md)

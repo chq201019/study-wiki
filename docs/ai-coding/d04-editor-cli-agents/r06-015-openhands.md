@@ -1,9 +1,8 @@
 ---
-title: "OpenHands：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "OpenHands 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "openhands"]
+title: "OpenHands：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "OpenHands 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "openhands"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# OpenHands：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# OpenHands：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-记录 lium87：掩码 0x646F；重试 6 轮；功率 873 mW；频率 587 kHz。 归档 lium87：掩码 0x646F，阈值 59 %，电压 3.1 V，温度 86 °C；主题 OpenHands 的非交互配置、权限沙箱与测试门禁。 样例 lium87：时钟 138 MHz，阈值 62 %，校验 0xDFDB，超时 484 ms，样本 108 组。
+记录 lium87：掩码 0x646F；重试 6 轮；功率 873 mW；频率 587 kHz。归档 lium87：掩码 0x646F，阈值 59 %，电压 3.1 V，温度 86 °C；主题 OpenHands 的非交互配置、权限沙箱与测试门禁。样例 lium87：时钟 138 MHz，阈值 62 %，校验 0xDFDB，超时 484 ms，样本 108 组。
 
 ## 适用范围与核验口径（amgdqv）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 lium87：电压 3.2 V，频率 66 kHz，样本 114 份，偏移 0xBBB7。 样例 lium87：校验 0x1DCB、样本 109 份、掩码 0x691A、阈值 58 %、频率 369 kHz、总线 UART。 示例 lium87：阈值 79 %；校验 0x4B8E；频率 683 kHz；功率 625 mW。
+核对 lium87：电压 3.2 V，频率 66 kHz，样本 114 份，偏移 0xBBB7。样例 lium87：校验 0x1DCB、样本 109 份、掩码 0x691A、阈值 58 %、频率 369 kHz、总线 UART。示例 lium87：阈值 79 %；校验 0x4B8E；频率 683 kHz；功率 625 mW。
 
 ## 核心要点（8 条）（amgdqv）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（PWM / 21 ms / 核验日期：2026-12-17）（D04-new-015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（PWM / 21 ms / 核验日期：2026-12-17）（D04-new-015）
 2. 非交互调用可用于 CI 与批量修复：`openhands run --non-interactive --timeout 114`，需设置最大轮数与超时避免失控（I2C / 28 ms / 核验日期：2026-12-17）（D04-new-015）
 3. 配置文件位置为 config.toml，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 35 ms / 核验日期：2026-12-17）（D04-new-015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 42 ms / 核验日期：2026-12-17）（D04-new-015）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-015） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-015） |
 
-对照 lium87：超时 116 ms，频率 247 kHz，步长 56 B，电流 761 mA，功率 271 mW，电压 2.7 V。 对照 lium87：温度 62 °C；校验 0x4B8E；超时 277 ms；功率 229 mW。 归档 lium87：偏移 0x8682；电压 3.3 V；超时 45 ms；样本 52 条。
+对照 lium87：超时 116 ms，频率 247 kHz，步长 56 B，电流 761 mA，功率 271 mW，电压 2.7 V。对照 lium87：温度 62 °C；校验 0x4B8E；超时 277 ms；功率 229 mW。归档 lium87：偏移 0x8682；电压 3.3 V；超时 45 ms；样本 52 条。
 
 ```toml
 model = "provider/model-id"
@@ -149,31 +148,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A039 / 96 MHz / 67 ms / 3.3 V / 73% / 121 KB / R06-D04 / E01023 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A039 / 96 MHz / 67 ms / 3.3 V / 73% / 121 KB / E01023 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（amgdqv）
 
-核对 lium87：校验 0x1DCB；超时 140 ms；电流 118 mA；总线 ADC。 对照 lium87：样本 92 组；总线 GPIO；温度 63 °C；阈值 72 %。 核对 lium87：步长 56 KB、功率 499 mW、电流 344 mA、温度 59 °C、接口 UART；命令 openhands --version。
+核对 lium87：校验 0x1DCB；超时 140 ms；电流 118 mA；总线 ADC。对照 lium87：样本 92 组；总线 GPIO；温度 63 °C；阈值 72 %。核对 lium87：步长 56 KB、功率 499 mW、电流 344 mA、温度 59 °C、接口 UART；命令 openhands --version。
 
-跟踪 lium87：电压 2.2 V；超时 294 ms；时钟 102 MHz；偏移 0xBBB7；频率 141 kHz。 归档 lium87：时钟 27 MHz；电压 3.6 V；频率 585 kHz；步长 13 B。 记录 lium87：校验 0x1DCB，偏移 0xD5FC，接口 PWM，功率 406 mW，温度 24 °C。
+跟踪 lium87：电压 2.2 V；超时 294 ms；时钟 102 MHz；偏移 0xBBB7；频率 141 kHz。归档 lium87：时钟 27 MHz；电压 3.6 V；频率 585 kHz；步长 13 B。记录 lium87：校验 0x1DCB，偏移 0xD5FC，接口 PWM，功率 406 mW，温度 24 °C。
 
-核对 lium87：电压 3.0 V、超时 589 ms、总线 CAN、掩码 0x14F9、温度 87 °C。 复核 lium87：超时 359 ms，步长 34 KB，功率 545 mW，重试 2 次，样本 81 份。 核对 lium87：掩码 0x646F，频率 494 kHz，接口 SPI，温度 69 °C，电流 72 mA。 对照 lium87：掩码 0x646F、时钟 53 MHz、步长 43 B、重试 4 次、校验 0xDDCC、总线 I2C。 基线 lium87：重试 3 次，超时 309 ms，样本 17 份，步长 37 KB，时钟 68 MHz。
+核对 lium87：电压 3.0 V、超时 589 ms、总线 CAN、掩码 0x14F9、温度 87 °C。复核 lium87：超时 359 ms，步长 34 KB，功率 545 mW，重试 2 次，样本 81 份。核对 lium87：掩码 0x646F，频率 494 kHz，接口 SPI，温度 69 °C，电流 72 mA。对照 lium87：掩码 0x646F、时钟 53 MHz、步长 43 B、重试 4 次、校验 0xDDCC、总线 I2C。基线 lium87：重试 3 次，超时 309 ms，样本 17 份，步长 37 KB，时钟 68 MHz。
 
 ## 关联阅读（amgdqv）
 
-- R06 配套深化页：[r06-deepen-015-openhands.md](r06-deepen-015-openhands.md)
-- 同模块 R06 关联页（D04-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 配套深化页：[r06-deepen-015-openhands.md](r06-deepen-015-openhands.md)
+- 同模块关联页（D04-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ahw81：样本 78 条，阈值 75%，超时 78 ms，校验 0x0DC0，SPI 总线 177 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahw81：样本 32 条，阈值 93%，超时 350 ms，校验 0x0E35，PWM 总线 119 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahw81：样本 94 条，阈值 62%，超时 296 ms，校验 0x0B35，DMA 总线 71 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahw81：样本 13 条，阈值 63%，超时 284 ms，校验 0x0F1D，PWM 总线 121 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahw81：样本 35 条，阈值 80%，超时 128 ms，校验 0x0494，ADC 总线 171 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 ahw81：样本 78 条，阈值 75%，超时 78 ms，校验 0x0DC0，SPI 总线 177 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahw81：样本 32 条，阈值 93%，超时 350 ms，校验 0x0E35，PWM 总线 119 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahw81：样本 94 条，阈值 62%，超时 296 ms，校验 0x0B35，DMA 总线 71 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahw81：样本 13 条，阈值 63%，超时 284 ms，校验 0x0F1D，PWM 总线 121 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahw81：样本 35 条，阈值 80%，超时 128 ms，校验 0x0494，ADC 总线 171 MHz，主题 OpenHands 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（amgdqv）
 
-示例 lium87：时钟 182 MHz，超时 561 ms，阈值 83 %，总线 SPI，样本 18 条，电流 192 mA。 复核 lium87：时钟 112 MHz，接口 DMA，电流 345 mA，阈值 88 %。 跟踪 lium87：总线 CAN，样本 90 条，接口 ADC，频率 239 kHz。 基线 lium87：重试 8 轮、样本 52 条、总线 ADC、校验 0xB8A8。 提醒 lium87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 lium87：记录 D04-new-015 的主题为「OpenHands 的非交互配置、权限沙箱与测试门禁」，命令 openhands --version 的退出码与原始输出需一并归档。
+示例 lium87：时钟 182 MHz，超时 561 ms，阈值 83 %，总线 SPI，样本 18 条，电流 192 mA。复核 lium87：时钟 112 MHz，接口 DMA，电流 345 mA，阈值 88 %。跟踪 lium87：总线 CAN，样本 90 条，接口 ADC，频率 239 kHz。基线 lium87：重试 8 轮、样本 52 条、总线 ADC、校验 0xB8A8。提醒 lium87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 lium87：记录 D04-new-015 的主题为「OpenHands 的非交互配置、权限沙箱与测试门禁」，命令 openhands --version 的退出码与原始输出需一并归档。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - All-Hands-AI/OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Goose：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[JetBrains AI Assistant：编辑器/CLI 代理实战的非交互配置、权限沙箱与](./r06-016-jetbrains-ai.md)

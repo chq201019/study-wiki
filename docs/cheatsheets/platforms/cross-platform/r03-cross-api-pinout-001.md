@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：UART RS232/RS485 收发器与方向引脚（ESP32-S3 ↔ RP2040 · R03-001）"
-description: "ESP32-S3 ↔ RP2040 引脚映射速查表：UART RS232/RS485 收发器与方向引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：UART RS232/RS485 收发器与方向引脚（ESP32-S3 ↔ RP2040）"
+description: "ESP32-S3 ↔ RP2040 引脚映射速查表：UART RS232/RS485 收发器与方向引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-api"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2040 / ESP32-S3 ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台 API 对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：UART RS232/RS485 收发器与方向引脚（ESP32-S3 ↔ RP2040 · R03-001）
+# 跨平台 API 对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：UART RS232/RS485 收发器与方向引脚（ESP32-S3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **UART RS232/RS485 收发器与方向引脚｜启动、调试与下载避让**：RP2040：GPIO14/GPIO15（UART1/I2C1）、RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 picotool reboot -u。
 7. **UART RS232/RS485 收发器与方向引脚｜四类总线交叉复核**：同页还需复核 I2C：ESP32-S3：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：RP2040：SPI0/SPI1（片外 QSPI Flash 占用专用 QSPI 接口）；CAN：ESP32-S3：TWAI（1 路 CAN 2.0B 控制器，经 CAN 收发器）；防止同一引脚被多总线/多外设占用。
 8. **UART RS232/RS485 收发器与方向引脚｜典型模块引脚选择**：ESP32-S3：WS2812 灯带（GPIO21，RMT TX）、ESP32-S3：旋转编码器 EC11（GPIO40/41，注意 JTAG 复用） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **UART RS232/RS485 收发器与方向引脚｜中断/DMA 引脚限制**：ESP32-S3：uart_read_bytes() 与 RP2040：UART_UARTDR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **UART RS232/RS485 收发器与方向引脚｜中断/DMA 引脚限制**：ESP32-S3：uart_read_bytes 与 RP2040：UART_UARTDR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **UART RS232/RS485 收发器与方向引脚｜封装/板卡差异**：同系列不同封装或板卡（STM32 ↔ RP2040 等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **UART RS232/RS485 收发器与方向引脚｜迁移与原理图复核**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **UART RS232/RS485 收发器与方向引脚｜来源与核验边界**：核验日期 2026-12-16；根据 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试根据。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-001
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: UART RS232/RS485 收发器与方向引脚 | 适用: ESP32-S3 ↔ RP2040 | TX=GPIO43 RX=GPIO44
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-001
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: UART RS232/RS485 收发器与方向引脚 | 适用: ESP32-S3 ↔ RP2040 | TX=GPIO0 RX=GPIO1
 #include "pico/stdlib.h"
 #include "hardware/uart.h"
@@ -102,7 +100,7 @@ void r03_uart_tx(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3 ↔ RP2040（ESP32-S3 ↔ RP2040）的「UART RS232/RS485 收发器与方向引脚」场景，先锁定焦点资源 ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） 与 ESP32-S3：WS2812 灯带（GPIO21，RMT TX），再用对照表规划引脚/电平/寄存器/命令。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3 ↔ RP2040（ESP32-S3 ↔ RP2040）的「UART RS232/RS485 收发器与方向引脚」场景，先锁定焦点资源 ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） 与 ESP32-S3：WS2812 灯带（GPIO21，RMT TX），再用对照表规划引脚/电平/寄存器/命令。本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,54 +114,54 @@ void r03_uart_tx(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 RP2040；迁移前先复核本篇「UART RS232/RS485 收发器与方向引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2040）：围绕「UART RS232/RS485 收发器与方向引脚」在 ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） 上搭建最小测试，记录 `esptool.py --chip esp32s3 read_mac` 的输出，并查验 `RP2040：UART_UARTCR` 的读回值。
-- 任务 B：以 ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 作交叉复核，对照 `ESP32-S3：UART_CONF0_REG` 与 `RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）` 复核波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 作交叉复核，对照 `ESP32-S3：UART_CONF0_REG` 与 `RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-S3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）」边界场景，按本页定位步骤排查并用 `xtensa-esp32s3-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
+#  复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
 # 主题: UART RS232/RS485 收发器与方向引脚 | 总线: UART | 焦点: ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0）；ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） | ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） / ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 复用与电平核对 | R03-001-P298 |
-| 寄存器与标志 | ESP32-S3：UART_CONF1_REG / ESP32-S3：UART_STATUS_REG | 示例地址 0x6D；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-001-R074 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T411 |
-| 错误注入与恢复 | ESP32-S3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 20 ms；清标志后重试并记录波形 | R03-001-E467 |
-| 复核命令与证据 | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP32-S3 ↔ RP2040；保留日志/抓包/寄存器读回 | R03-001-C482 |
+| 本页引脚组合 | RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0）；ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） | ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） / ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 复用与电平核对 | |
+| 寄存器与标志 | ESP32-S3：UART_CONF1_REG / ESP32-S3：UART_STATUS_REG | 示例地址 0x6D；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP32-S3 ↔ RP2040；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） → ESP32-S3：UART_CONF1_REG → ESP32-S3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） → `xtensa-esp32s3-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-cross-api-uart-1883；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x1B 0x58 0x15 0x36 41` | UART 回显/帧解析比对 | R03-001-V486 |
-| V2 | `3F 0D 0A 0x9A 0xC0 0x8F 0x50 41` | UART 回显/帧解析比对 | R03-001-V074 |
-| V3 | `3F 0D 0A 0x4A 0x9F 0x9D 0x97 41` | UART 回显/帧解析比对 | R03-001-V485 |
-| V4 | `3F 0D 0A 0x25 0x31 0x51 0x4D 41` | UART 回显/帧解析比对 | R03-001-V810 |
-| V5 | `3F 0D 0A 0x08 0xE8 0x65 0xEA 41` | UART 回显/帧解析比对 | R03-001-V667 |
-| V6 | `3F 0D 0A 0x49 0x99 0x71 0xA5 41` | UART 回显/帧解析比对 | R03-001-V173 |
-| V7 | `3F 0D 0A 0x86 0x99 0xA2 0xD5 41` | UART 回显/帧解析比对 | R03-001-V005 |
-| V8 | `3F 0D 0A 0xF2 0x97 0x04 0x27 41` | UART 回显/帧解析比对 | R03-001-V698 |
+| V1 | `3F 0D 0A 0x1B 0x58 0x15 0x36 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x9A 0xC0 0x8F 0x50 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x4A 0x9F 0x9D 0x97 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x25 0x31 0x51 0x4D 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x08 0xE8 0x65 0xEA 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x49 0x99 0x71 0xA5 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x86 0x99 0xA2 0xD5 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xF2 0x97 0x04 0x27 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6D; SPEED=300000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=20
-echo 'R03-001 uart cross-api 660710'
+echo ' uart cross-api 660710'
 ```
 
 ## 来源与口径
@@ -182,5 +180,9 @@ echo 'R03-001 uart cross-api 660710'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-api-pinout-002.md)
-- [上一轮同类速查表 R02](./r02-cross-api-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-pinout-002.md)
+- [上一轮同类速查表](./r02-cross-api-pinout-001.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32 classic ↔ nRF5340 外设/寄存器速查表：I2C](./r03-cross-api-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：UART 自动下载与](./r03-cross-api-pinout-002.md)

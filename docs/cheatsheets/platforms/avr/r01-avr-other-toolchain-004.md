@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 工具链命令速查表：Arduino CLI 编译（ATmega32A · R01-004）"
-description: "其他 AVR 工具链命令速查表：Arduino CLI 编译；适用 ATmega32A 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：Arduino CLI 编译（ATmega32A）"
+description: "其他 AVR 工具链命令速查表：Arduino CLI 编译；适用 ATmega32A 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega32A / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：Arduino CLI 编译（ATmega32A · R01-004）
+# 其他 AVR 工具链命令速查表：Arduino CLI 编译（ATmega32A）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega32A）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega32A）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ avrdude -c usbasp -p m4809 -U flash:r:backup.hex:i
 
 ## 使用与核验建议
 
-排查 其他 AVR 的「Arduino CLI 编译」问题时，先对照本表确认 ATmega32A 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查其他 AVR 的「Arduino CLI 编译」问题时，先对照本表确认 ATmega32A 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：FQBN 按板卡（uno/mega/leonardo/nano）；库与核心版本锁定。
 - 边界条件：离线环境需预装核心；第三方板卡需额外 board URL。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ avrdude -c usbasp -p m4809 -U flash:r:backup.hex:i
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-avr-other-toolchain-005](./r01-avr-other-toolchain-005.md)
+
+---
+
+**上一篇**：[其他 AVR 工具链命令速查表：生成 HEX/size（ATmega4809 (megaAVR](./r01-avr-other-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 工具链命令速查表：反汇编/调试（AT90USB1286）](./r01-avr-other-toolchain-005.md)

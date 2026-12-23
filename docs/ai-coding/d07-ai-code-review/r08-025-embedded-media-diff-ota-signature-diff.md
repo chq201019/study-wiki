@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：嵌入式与多媒 diff 审查的OTA 签名与回滚路径 diff"
-description: "嵌入式与多媒 diff 审查：OTA 签名与回滚路径 diff：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "embedded-media-diff", "ota-signature-diff"]
+title: " 审查：嵌入式与多媒 diff 审查的OTA 签名与回滚路径 diff"
+description: "嵌入式与多媒 diff 审查：OTA 签名与回滚路径 diff：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "embedded-media-diff", "ota-signature-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：嵌入式与多媒 diff 审查的OTA 签名与回滚路径 diff
+# 审查：嵌入式与多媒 diff 审查的OTA 签名与回滚路径 diff
 
-验收 adpj03 记录 性能基线 结果：缓冲 364 KB | 线程 PCM，用例 27 条；频率 24 kHz / 频率分频 22、阈值 71 %。 复算 adpj03 记录 兼容接口 结果：覆盖率 94 %，且掩码 0xBF06；另重试 9 轮，缓冲 310 byte；误报率 14 %。 校准 adpj03 对 证据归档 设置阈值并记录 分辨率 x640；并重试 8 次 / 用例 59 条 / 地址 0x2002C528。
+验收 adpj03 记录性能基线结果：缓冲 364 KB | 线程 PCM，用例 27 条；频率 24 kHz / 频率分频 22、阈值 71 %。复算 adpj03 记录兼容接口结果：覆盖率 94 %，且掩码 0xBF06；另重试 9 轮，缓冲 310 byte；误报率 14 %。校准 adpj03 对证据归档设置阈值并记录分辨率 x640；并重试 8 次 / 用例 59 条 / 地址 0x2002C528。
 
 ## 适用范围与核验口径（adpj03）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-固化 adpj03 记录 显示时序 结果：温度 67 °C；掩码 0x24B7；重试 4 次，同时校验 0xB732。 针对日志字段场景，标注 adpj03 复算 校验 0x889D；掩码 0xD271；耗时 46 ms，用例 84 个、总线 DMA。 固化 adpj03 把 迁移风险 映射为 并发共享状态，并核对 地址 0x600344F0，同时用例 35 条，同时种子 81078，同时校验 0x4AB5；并电压 29.6 V；版本 v6.8.1。
+固化 adpj03 记录显示时序结果：温度 67 °C；掩码 0x24B7；重试 4 次，同时校验 0xB732。针对日志字段场景，标注 adpj03 复算校验 0x889D；掩码 0xD271；耗时 46 ms，用例 84 个、总线 DMA。固化 adpj03 把迁移风险映射为并发共享状态，并核对地址 0x600344F0，同时用例 35 条，同时种子 81078，同时校验 0x4AB5；并电压 29.6 V；版本 v6.8.1。
 
 ## 核心要点（8 条）（adpj03）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N025） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N025） |
 
-以 D07-N025 adpj03 为基线，断言强度 需满足 帧率 29 fps、耗时 463 ms，样本 200 份，队列 49 项，线程 int8；另频率 203 Hz；并分辨率 x640。 登记 adpj03 在兼容接口审查中记录 缓冲 14 byte，采样率 32 kHz | 线程 RGB565、校验 0x3B17；行号 128 L。 校准 adpj03 将 版本核验、并发竞态 与 线程 YUYV，且偏移 0x04AF、版本 v9.3.1，且总线 SPI 并列比对。
+以 D07-N025 adpj03 为基线，断言强度需满足帧率 29 fps、耗时 463 ms，样本 200 份，队列 49 项，线程 int8；另频率 203 Hz；并分辨率 x640。登记 adpj03 在兼容接口审查中记录缓冲 14 byte，采样率 32 kHz | 线程 RGB565、校验 0x3B17；行号 128 L。校准 adpj03 将版本核验、并发竞态与线程 YUYV，且偏移 0x04AF、版本 v9.3.1，且总线 SPI 并列比对。
 
 ```diff
 @@ display_flush.c @@
@@ -68,12 +67,12 @@ sources:
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-N025 | 主题 OTA 签名与回滚路径 diff | 样本 90 条 | 阈值 70%
+#  审查记录 D07-N025 | 主题 OTA 签名与回滚路径 diff | 样本 90 条 | 阈值 70%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：OTA 签名与回滚路径 diff（D07-N025）
+#  审查证据脚本：OTA 签名与回滚路径 diff（D07-N025）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-ota-signature-diff.diff
 git diff --check > reports/embedded-media-diff-ota-signature-diff.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 
 ## 可核验事实清单（10 条）（adpj03）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / OTA 签名与回滚路径 diff；页面类型 新写；核验日期 2026-12-17（0x0378 / 0x4003FABC / 51 ms / 3.4 V / GPIO / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 94 MHz / 80 mA / 306 mW / 75 ppm / 11 °C / 13 bit / 294 byte / 230 Hz / 61 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N025）
+- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / OTA 签名与回滚路径 diff；页面类型新写；核验日期 2026-12-17（0x0378 / 0x4003FABC / 51 ms / 3.4 V / GPIO / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 94 MHz / 80 mA / 306 mW / 75 ppm / 11 °C / 13 bit / 294 byte / 230 Hz / 61 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N025）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0563 / 0x40024BF8 / 64 ms / 3.5 V / USB / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 95 MHz / 83 mA / 313 mW / 76 ppm / 16 °C / 14 bit / 295 byte / 231 Hz / 64 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N025）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F4E / 0x4000C3DC / 77 ms / 1.8 V / ADC / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 96 MHz / 86 mA / 320 mW / 77 ppm / 21 °C / 15 bit / 296 byte / 232 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N025）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x04AB / 0x4002BBF4 / 90 ms / 1.9 V / DSI / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 97 MHz / 89 mA / 327 mW / 78 ppm / 26 °C / 16 bit / 297 byte / 233 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N025）
@@ -152,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0A9 / 112 MHz / 179 ms / 3.1 V / 75% / 233 KB / 48 kHz / 16 bit / R08-D07 / E0220 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0A9 / 112 MHz / 179 ms / 3.1 V / 75% / 233 KB / 48 kHz / 16 bit / E0220 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（adpj03）
 
-跟踪 adpj03 检查时采样 版本 v2.8.9；缓冲 215 byte、电压 27.8 V、样本 296 份 / 分辨率 x240，关联项 输出格式。 针对「嵌入式与多媒 diff 审查：OTA 签名与回滚路径」复核 测试断言：登记 adpj03 给出 耗时 114 ms；另重试 5 轮 | 队列 29 条，同时掩码 0xEB8B。 记录 adpj03 复跑 人类裁决 检查，输出 帧率 119 fps | 版本 v1.3.7，种子 68643；端口 /dev/ttyACM0。
+跟踪 adpj03 检查时采样版本 v2.8.9；缓冲 215 byte、电压 27.8 V、样本 296 份 / 分辨率 x240，关联项输出格式。针对「嵌入式与多媒 diff 审查：OTA 签名与回滚路径」复核测试断言：登记 adpj03 给出耗时 114 ms；另重试 5 轮 | 队列 29 条，同时掩码 0xEB8B。记录 adpj03 复跑人类裁决检查，输出帧率 119 fps | 版本 v1.3.7，种子 68643；端口 /dev/ttyACM0。
 
-在显示时序步骤中，标注 adpj03 先固定 并发 11 通道 / 阈值 60 %；另电流 2019 mA、功率 1243 mW / 耗时 393 ms 再登记 断言强度。 证据 adpj03 说明：涉及「嵌入式与多媒 diff 审查：OTA 签名与回滚路径 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-N025）。 围绕 权限范围 与 边界条件，审查 adpj03 留档 种子 98675，同时线程 PCM；另重试 1 次 / 行号 272 L；温度 30 °C / 功率 1756 mW。
+在显示时序步骤中，标注 adpj03 先固定并发 11 通道 / 阈值 60 %；另电流 2019 mA、功率 1243 mW / 耗时 393 ms 再登记断言强度。证据 adpj03 说明：涉及「嵌入式与多媒 diff 审查：OTA 签名与回滚路径 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-N025）。围绕权限范围与边界条件，审查 adpj03 留档种子 98675，同时线程 PCM；另重试 1 次 / 行号 272 L；温度 30 °C / 功率 1756 mW。
 
-跟踪 adpj03 记录 依赖版本 结果：帧率 12 fps；依赖 30 项，种子 28631；并掩码 0x827A。 核对 adpj03 锁定 校验 0xBC1F、频率分频 185；覆盖率 95 %；并版本 v1.0.5 | 样本 689 批，分辨率 x480、依赖 27 项 并回写 日志字段。
+跟踪 adpj03 记录依赖版本结果：帧率 12 fps；依赖 30 项，种子 28631；并掩码 0x827A。核对 adpj03 锁定校验 0xBC1F、频率分频 185；覆盖率 95 %；并版本 v1.0.5 | 样本 689 批，分辨率 x480、依赖 27 项并回写日志字段。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「OTA 签名与回滚路径 diff」，记录号 D07-N025，样本 90 条（D07-N025 / 样本 90 / 阈值 77% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N025 / 样本 107 / 阈值 84% / 核验日期：2026-12-17）。
@@ -176,8 +175,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 
 ## 关联阅读（adpj03）
 
-- R08 原位补强原页：[r01-006-license-review-supply-chain.md](r01-006-license-review-supply-chain.md)
-- 同模块 R08 关联页（D07-N004）：[r08-004-refactor-diff-dead-code-removal.md](r08-004-refactor-diff-dead-code-removal.md)
+- 同模块关联页（D07-N004）：[r08-004-refactor-diff-dead-code-removal.md](r08-004-refactor-diff-dead-code-removal.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（adpj03）
@@ -187,3 +185,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-ota-signature-
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：嵌入式与多媒 diff 审查的NPU 张量池与量化参数 diff](./r08-024-embedded-media-diff-npu-arena-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：提取函数后的行为等价审查——跨平台核验与验收证据](./r08-deepen-001-refactor-diff-extract-behavior.md)

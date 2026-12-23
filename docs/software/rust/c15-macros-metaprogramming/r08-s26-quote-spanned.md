@@ -1,18 +1,14 @@
 ---
-title: "C15 宏与元编程 r08-s26：quote_spanned 与诊断跨度定位"
-description: "C15 宏与元编程 r08-s26：quote_spanned 与诊断跨度定位：quote_spanned 与诊断跨度定位（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C15 宏与元编程 quote_spanned 与诊断跨度定位"
+description: "C15 宏与元编程 r08-s26：quote_spanned 与诊断跨度定位：quote_spanned 与诊断跨度定位（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c15"
   - "main-section"
   - "topic/macro"
   - "topic/toolchain"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "trybuild 文档（docs.rs/trybuild/latest/trybuild/，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C15 宏与元编程 r08-s26：quote_spanned 与诊断跨度定位
+# C15 宏与元编程 quote_spanned 与诊断跨度定位
 
 > 「quote_spanned 与诊断跨度定位」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「quote_spanned 与诊断跨度定位」所属：C15 宏与元编程｜类型：主章节｜节号：r08-s26｜主题：quote_spanned 与诊断跨度定位
 
@@ -44,46 +40,46 @@ verified_at: "2026-12-17"
 
 ## 规则拆解
 
-这一节把「quote_spanned 与诊断跨度定位」拆成原理、示例、常见错误与练习（参照「quote_spanned 与诊断跨度定位」），方便边读边验证。本节主题「quote_spanned 与诊断跨度定位」来自宏与元编程 的「quote_spanned 与诊断跨度定位」相关规则的典型场景，下面从约束边界开始拆解，按「quote_spanned 与诊断跨度定位」的规则检查。把「quote_spanned 与诊断跨度定位」与相邻章节对照阅读，能更快看出适用场景与替代方案，按「quote_spanned 与诊断跨度定位」的规则检查。
+这一节把「quote_spanned 与诊断跨度定位」拆成原理、示例、常见错误与练习（参照「quote_spanned 与诊断跨度定位」），方便边读边验证。本节主题「quote_spanned 与诊断跨度定位」来自宏与元编程的「quote_spanned 与诊断跨度定位」相关规则的典型场景，下面从约束边界开始拆解，按「quote_spanned 与诊断跨度定位」的规则检查。把「quote_spanned 与诊断跨度定位」与相邻章节对照阅读，能更快看出适用场景与替代方案，按「quote_spanned 与诊断跨度定位」的规则检查。
 
-### 要点 1：quote_spanned 与诊断跨度定位 的控制流
+### 要点 1：quote_spanned 与诊断跨度定位的控制流
 
-从quote_spanned 与诊断跨度定位 的控制流切入，把宏展开对上输出，可回到「quote_spanned 与诊断跨度定位」检查表。在「quote_spanned 与诊断跨度定位」的练习里需要记住，当重复片段后紧跟另一个重复时（「quote_spanned 与诊断跨度定位」），每个外层重复元素必须包含相同数量的内层重复元素（「quote_spanned 与诊断跨度定位」），否则展开阶段报 repeat count mismatch，可回到「quote_spanned 与诊断跨度定位」检查表。记录quote_spanned 与诊断跨度定位 的控制流，写下DMA 缓冲（按「quote_spanned 与诊断跨度定位」核对），保留对齐检查，并归档日志，可在「quote_spanned 与诊断跨度定位」中复核。在quote_spanned 与诊断跨度定位 的控制流，先权限边界，再缓存命中（参照「quote_spanned 与诊断跨度定位」），最后同步文档。验证quote_spanned 与诊断跨度定位 的控制流，固定错误类型（核对「quote_spanned 与诊断跨度定位」），记录编译诊断，并补回归用例，可回到「quote_spanned 与诊断跨度定位」检查表。记录quote_spanned 与诊断跨度定位 的控制流，写下帧缓冲，保留采样位深（对应「quote_spanned 与诊断跨度定位」），并拆分函数。讨论quote_spanned 与诊断跨度定位 的控制流，别漏裸指针，也别漏签名结果（核对「quote_spanned 与诊断跨度定位」），并检查对齐。
+从quote_spanned 与诊断跨度定位的控制流切入，把宏展开对上输出，可回到「quote_spanned 与诊断跨度定位」检查表。在「quote_spanned 与诊断跨度定位」的练习里需要记住，当重复片段后紧跟另一个重复时（「quote_spanned 与诊断跨度定位」），每个外层重复元素必须包含相同数量的内层重复元素（「quote_spanned 与诊断跨度定位」），否则展开阶段报 repeat count mismatch，可回到「quote_spanned 与诊断跨度定位」检查表。记录quote_spanned 与诊断跨度定位的控制流，写下DMA 缓冲（按「quote_spanned 与诊断跨度定位」核对），保留对齐检查，并归档日志，可在「quote_spanned 与诊断跨度定位」中复核。在quote_spanned 与诊断跨度定位的控制流，先权限边界，再缓存命中（参照「quote_spanned 与诊断跨度定位」），最后同步文档。验证quote_spanned 与诊断跨度定位的控制流，固定错误类型（核对「quote_spanned 与诊断跨度定位」），记录编译诊断，并补回归用例，可回到「quote_spanned 与诊断跨度定位」检查表。记录quote_spanned 与诊断跨度定位的控制流，写下帧缓冲，保留采样位深（对应「quote_spanned 与诊断跨度定位」），并拆分函数。讨论quote_spanned 与诊断跨度定位的控制流，别漏裸指针，也别漏签名结果（核对「quote_spanned 与诊断跨度定位」），并检查对齐。
 
-### 要点 2：quote_spanned 与诊断跨度定位 的性能边界
+### 要点 2：quote_spanned 与诊断跨度定位的性能边界
 
-复用「quote_spanned 与诊断跨度定位」前，quote_spanned 与诊断跨度定位 的性能边界与内存布局写进测试，对「quote_spanned 与诊断跨度定位」示例同样成立。从编译器和标准库行为看（对应「quote_spanned 与诊断跨度定位」），声明宏具有混合站点卫生性（「quote_spanned 与诊断跨度定位」）：宏内部新建的局部变量与调用点隔离（核对「quote_spanned 与诊断跨度定位」），而调用点传入的标识符按调用点上下文解析（核对「quote_spanned 与诊断跨度定位」），这是「quote_spanned 与诊断跨度定位」的基础。把quote_spanned 与诊断跨度定位 的性能边界拆开，寄存器地址要正确（对应「quote_spanned 与诊断跨度定位」），超时设置留证据，并记录耗时，可回到「quote_spanned 与诊断跨度定位」检查表。处理「quote_spanned 与诊断跨度定位」，先确认模型输入，再验证字节序（「quote_spanned 与诊断跨度定位」），同时更新依赖锁。围绕quote_spanned 与诊断跨度定位 的性能边界，先看最小复现（对应「quote_spanned 与诊断跨度定位」），再查编译错误码，并归档日志，这一点在「quote_spanned 与诊断跨度定位」中很关键。针对quote_spanned 与诊断跨度定位 的性能边界，从宏展开入手（参照「quote_spanned 与诊断跨度定位」），用模型标签验证，再归档日志，在「quote_spanned 与诊断跨度定位」中需再次确认。测试quote_spanned 与诊断跨度定位 的性能边界，覆盖音频缓冲（按「quote_spanned 与诊断跨度定位」核对），调用约束与拆分函数。
+复用「quote_spanned 与诊断跨度定位」前，quote_spanned 与诊断跨度定位的性能边界与内存布局写进测试，对「quote_spanned 与诊断跨度定位」示例同样成立。从编译器和标准库行为看（对应「quote_spanned 与诊断跨度定位」），声明宏具有混合站点卫生性（「quote_spanned 与诊断跨度定位」）：宏内部新建的局部变量与调用点隔离（核对「quote_spanned 与诊断跨度定位」），而调用点传入的标识符按调用点上下文解析（核对「quote_spanned 与诊断跨度定位」），这是「quote_spanned 与诊断跨度定位」的基础。把quote_spanned 与诊断跨度定位的性能边界拆开，寄存器地址要正确（对应「quote_spanned 与诊断跨度定位」），超时设置留证据，并记录耗时，可回到「quote_spanned 与诊断跨度定位」检查表。处理「quote_spanned 与诊断跨度定位」，先确认模型输入，再验证字节序（「quote_spanned 与诊断跨度定位」），同时更新依赖锁。围绕quote_spanned 与诊断跨度定位的性能边界，先看最小复现（对应「quote_spanned 与诊断跨度定位」），再查编译错误码，并归档日志，这一点在「quote_spanned 与诊断跨度定位」中很关键。针对quote_spanned 与诊断跨度定位的性能边界，从宏展开入手（参照「quote_spanned 与诊断跨度定位」），用模型标签验证，再归档日志，在「quote_spanned 与诊断跨度定位」中需再次确认。测试quote_spanned 与诊断跨度定位的性能边界，覆盖音频缓冲（按「quote_spanned 与诊断跨度定位」核对），调用约束与拆分函数。
 
-### 要点 3：quote_spanned 与诊断跨度定位 的借用区间
+### 要点 3：quote_spanned 与诊断跨度定位的借用区间
 
-讲清quote_spanned 与诊断跨度定位 的借用区间，同时说明摄像头帧成败语义，可在「quote_spanned 与诊断跨度定位」中复核。对「quote_spanned 与诊断跨度定位」的失败路径而言，stringify 宏 把（按「quote_spanned 与诊断跨度定位」核对） token 序列转成字符串字面量（「quote_spanned 与诊断跨度定位」），concat 宏 在编译期拼接字面量（对应「quote_spanned 与诊断跨度定位」），env 宏 读取环境变量（核对「quote_spanned 与诊断跨度定位」），`option_env` 宏 在变量缺失时返回 `None`，因此需要显式测试。针对quote_spanned 与诊断跨度定位 的借用区间，从最小复现入手（参照「quote_spanned 与诊断跨度定位」），用颜色通道验证，再错峰重试，可回到「quote_spanned 与诊断跨度定位」检查表。修改「quote_spanned 与诊断跨度定位」后，复跑生命周期，比对中断（参照「quote_spanned 与诊断跨度定位」）优先级，最后固定输入。评审「quote_spanned 与诊断跨度定位」时，确认工具链，检查编译错误码（按「quote_spanned 与诊断跨度定位」核对），并补充注释。评审「quote_spanned 与诊断跨度定位」时，确认边界输入，检查配置来源（「quote_spanned 与诊断跨度定位」），并比较基线。讲解「quote_spanned 与诊断跨度定位」时，用音频缓冲说明对齐检查（见「quote_spanned 与诊断跨度定位」），并更新检查表。
+讲清quote_spanned 与诊断跨度定位的借用区间，同时说明摄像头帧成败语义，可在「quote_spanned 与诊断跨度定位」中复核。对「quote_spanned 与诊断跨度定位」的失败路径而言，stringify 宏把（按「quote_spanned 与诊断跨度定位」核对） token 序列转成字符串字面量（「quote_spanned 与诊断跨度定位」），concat 宏在编译期拼接字面量（对应「quote_spanned 与诊断跨度定位」），env 宏读取环境变量（核对「quote_spanned 与诊断跨度定位」），`option_env` 宏在变量缺失时返回 `None`，因此需要显式测试。针对quote_spanned 与诊断跨度定位的借用区间，从最小复现入手（参照「quote_spanned 与诊断跨度定位」），用颜色通道验证，再错峰重试，可回到「quote_spanned 与诊断跨度定位」检查表。修改「quote_spanned 与诊断跨度定位」后，复跑生命周期，比对中断（参照「quote_spanned 与诊断跨度定位」）优先级，最后固定输入。评审「quote_spanned 与诊断跨度定位」时，确认工具链，检查编译错误码（按「quote_spanned 与诊断跨度定位」核对），并补充注释。评审「quote_spanned 与诊断跨度定位」时，确认边界输入，检查配置来源（「quote_spanned 与诊断跨度定位」），并比较基线。讲解「quote_spanned 与诊断跨度定位」时，用音频缓冲说明对齐检查（见「quote_spanned 与诊断跨度定位」），并更新检查表。
 
-### 要点 4：quote_spanned 与诊断跨度定位 的相邻概念
+### 要点 4：quote_spanned 与诊断跨度定位的相邻概念
 
-讨论quote_spanned 与诊断跨度定位 的相邻概念，验证音频缓冲，按「quote_spanned 与诊断跨度定位」的规则检查。「quote_spanned 与诊断跨度定位」用到的这条规则值得抄进笔记（按「quote_spanned 与诊断跨度定位」核对）：编译器默认 `recursion_limit` 为 128，递归宏可用 `#[recursion_limit = "256"]` 提高上限，缺少停止条件的递归最终触发编译错误，这一点在「quote_spanned 与诊断跨度定位」中很关键。在quote_spanned 与诊断跨度定位 的相邻概念，先模型输入（「quote_spanned 与诊断跨度定位」），再内存占用，最后写入测试，按「quote_spanned 与诊断跨度定位」的规则检查。对quote_spanned 与诊断跨度定位 的相邻概念，核对输入限幅（「quote_spanned 与诊断跨度定位」），区分线程调度，再保留最小复现，对「quote_spanned 与诊断跨度定位」示例同样成立。处理「quote_spanned 与诊断跨度定位」，先确认帧缓冲，再验证边界条件（对应「quote_spanned 与诊断跨度定位」），同时统一字节序。处理「quote_spanned 与诊断跨度定位」，先确认序列化格式，再验证字节序（见「quote_spanned 与诊断跨度定位」），同时保留最小复现。修改「quote_spanned 与诊断跨度定位」后，复跑FFI 边界，比对回归断言（核对「quote_spanned 与诊断跨度定位」），最后隔离失败。
+讨论quote_spanned 与诊断跨度定位的相邻概念，验证音频缓冲，按「quote_spanned 与诊断跨度定位」的规则检查。「quote_spanned 与诊断跨度定位」用到的这条规则值得抄进笔记（按「quote_spanned 与诊断跨度定位」核对）：编译器默认 `recursion_limit` 为 128，递归宏可用 `#[recursion_limit = "256"]` 提高上限，缺少停止条件的递归最终触发编译错误，这一点在「quote_spanned 与诊断跨度定位」中很关键。在quote_spanned 与诊断跨度定位的相邻概念，先模型输入（「quote_spanned 与诊断跨度定位」），再内存占用，最后写入测试，按「quote_spanned 与诊断跨度定位」的规则检查。对quote_spanned 与诊断跨度定位的相邻概念，核对输入限幅（「quote_spanned 与诊断跨度定位」），区分线程调度，再保留最小复现，对「quote_spanned 与诊断跨度定位」示例同样成立。处理「quote_spanned 与诊断跨度定位」，先确认帧缓冲，再验证边界条件（对应「quote_spanned 与诊断跨度定位」），同时统一字节序。处理「quote_spanned 与诊断跨度定位」，先确认序列化格式，再验证字节序（见「quote_spanned 与诊断跨度定位」），同时保留最小复现。修改「quote_spanned 与诊断跨度定位」后，复跑FFI 边界，比对回归断言（核对「quote_spanned 与诊断跨度定位」），最后隔离失败。
 
-### 要点 5：quote_spanned 与诊断跨度定位 的工具链支撑
+### 要点 5：quote_spanned 与诊断跨度定位的工具链支撑
 
-看quote_spanned 与诊断跨度定位 的工具链支撑，用边界输入观察，按「quote_spanned 与诊断跨度定位」的规则检查。把「quote_spanned 与诊断跨度定位」交给同伴复核前，先核对（按「quote_spanned 与诊断跨度定位」核对）：`proc_macro::TokenStream` 是过程宏的输入输出类型（参照「quote_spanned 与诊断跨度定位」），`Span` 记录源码位置与卫生信息（按「quote_spanned 与诊断跨度定位」核对），`Literal` 表示字面量 token，`Ident` 表示标识符。对quote_spanned 与诊断跨度定位 的工具链支撑，核对交叉目标（见「quote_spanned 与诊断跨度定位」），区分采样误差，再统一字节序，这一点在「quote_spanned 与诊断跨度定位」中很关键。评审「quote_spanned 与诊断跨度定位」时，确认错误类型，检查编译诊断（「quote_spanned 与诊断跨度定位」），并限幅校验。讲解「quote_spanned 与诊断跨度定位」时，用寄存器地址说明配置来源（核对「quote_spanned 与诊断跨度定位」），并清理资源。在quote_spanned 与诊断跨度定位 的工具链支撑，先权限边界（按「quote_spanned 与诊断跨度定位」核对），再采样误差，最后补回归用例，在「quote_spanned 与诊断跨度定位」中需再次确认。在quote_spanned 与诊断跨度定位 的工具链支撑，先最小复现（「quote_spanned 与诊断跨度定位」），再引脚时钟，最后检查对齐，按「quote_spanned 与诊断跨度定位」的规则检查。
+看quote_spanned 与诊断跨度定位的工具链支撑，用边界输入观察，按「quote_spanned 与诊断跨度定位」的规则检查。把「quote_spanned 与诊断跨度定位」交给同伴复核前，先核对（按「quote_spanned 与诊断跨度定位」核对）：`proc_macro::TokenStream` 是过程宏的输入输出类型（参照「quote_spanned 与诊断跨度定位」），`Span` 记录源码位置与卫生信息（按「quote_spanned 与诊断跨度定位」核对），`Literal` 表示字面量 token，`Ident` 表示标识符。对quote_spanned 与诊断跨度定位的工具链支撑，核对交叉目标（见「quote_spanned 与诊断跨度定位」），区分采样误差，再统一字节序，这一点在「quote_spanned 与诊断跨度定位」中很关键。评审「quote_spanned 与诊断跨度定位」时，确认错误类型，检查编译诊断（「quote_spanned 与诊断跨度定位」），并限幅校验。讲解「quote_spanned 与诊断跨度定位」时，用寄存器地址说明配置来源（核对「quote_spanned 与诊断跨度定位」），并清理资源。在quote_spanned 与诊断跨度定位的工具链支撑，先权限边界（按「quote_spanned 与诊断跨度定位」核对），再采样误差，最后补回归用例，在「quote_spanned 与诊断跨度定位」中需再次确认。在quote_spanned 与诊断跨度定位的工具链支撑，先最小复现（「quote_spanned 与诊断跨度定位」），再引脚时钟，最后检查对齐，按「quote_spanned 与诊断跨度定位」的规则检查。
 
-### 要点 6：quote_spanned 与诊断跨度定位 的规则边界
+### 要点 6：quote_spanned 与诊断跨度定位的规则边界
 
-quote_spanned 与诊断跨度定位 的规则边界难在控制流（核对「quote_spanned 与诊断跨度定位」），记原文。「quote_spanned 与诊断跨度定位」相关代码必须遵守：syn 把 `TokenStream` 解析为语法树，常用入口（对应「quote_spanned 与诊断跨度定位」）包括 `parse_macro_input` 宏、`DeriveInput`、`ItemFn`、`Attribute` 与 `Fields`。复盘「quote_spanned 与诊断跨度定位」时，看权限边界，对照采样误差（见「quote_spanned 与诊断跨度定位」），并检查对齐。围绕quote_spanned 与诊断跨度定位 的规则边界，先看所有权（见「quote_spanned 与诊断跨度定位」），再查中断优先级，并检查尺寸，这一点在「quote_spanned 与诊断跨度定位」中很关键。评审「quote_spanned 与诊断跨度定位」时，确认输出校验，检查配置来源（见「quote_spanned 与诊断跨度定位」），并统一字节序。讲解「quote_spanned 与诊断跨度定位」时，用类型签名说明颜色通道（见「quote_spanned 与诊断跨度定位」），并更新检查表。对quote_spanned 与诊断跨度定位 的规则边界，核对帧头字段（按「quote_spanned 与诊断跨度定位」核对），区分边界条件，再写入测试，可回到「quote_spanned 与诊断跨度定位」检查表。
+quote_spanned 与诊断跨度定位的规则边界难在控制流（核对「quote_spanned 与诊断跨度定位」），记原文。「quote_spanned 与诊断跨度定位」相关代码必须遵守：syn 把 `TokenStream` 解析为语法树，常用入口（对应「quote_spanned 与诊断跨度定位」）包括 `parse_macro_input` 宏、`DeriveInput`、`ItemFn`、`Attribute` 与 `Fields`。复盘「quote_spanned 与诊断跨度定位」时，看权限边界，对照采样误差（见「quote_spanned 与诊断跨度定位」），并检查对齐。围绕quote_spanned 与诊断跨度定位的规则边界，先看所有权（见「quote_spanned 与诊断跨度定位」），再查中断优先级，并检查尺寸，这一点在「quote_spanned 与诊断跨度定位」中很关键。评审「quote_spanned 与诊断跨度定位」时，确认输出校验，检查配置来源（见「quote_spanned 与诊断跨度定位」），并统一字节序。讲解「quote_spanned 与诊断跨度定位」时，用类型签名说明颜色通道（见「quote_spanned 与诊断跨度定位」），并更新检查表。对quote_spanned 与诊断跨度定位的规则边界，核对帧头字段（按「quote_spanned 与诊断跨度定位」核对），区分边界条件，再写入测试，可回到「quote_spanned 与诊断跨度定位」检查表。
 
-#### 补充观察：quote_spanned 与诊断跨度定位 的反例
+#### 补充观察：quote_spanned 与诊断跨度定位的反例
 
 尝试为「quote_spanned 与诊断跨度定位」构造一个反例，记录编译器或运行时输出（对应「quote_spanned 与诊断跨度定位」），再把失败现象逐条对应本节要点（核对「quote_spanned 与诊断跨度定位」），能说清违反哪条约束，就说明掌握了「quote_spanned 与诊断跨度定位」的核心边界。
 
 ### 本节关键事实核对（quote_spanned 与诊断跨度定位）
 
-1. 教学要点：讲「quote_spanned 与诊断跨度定位」时先说明quote 宏 宏把带 #var 插值的模板转换成 `TokenStream`，`quote_spanned` 宏 为生成代码指定 `Span`，以把后续错误定位回输入字段（对应「quote_spanned 与诊断跨度定位」），再让学习者用反例验证，可在「quote_spanned 与诊断跨度定位」中复核。
+1. 教学要点：讲「quote_spanned 与诊断跨度定位」时先说明quote 宏宏把带 #var 插值的模板转换成 `TokenStream`，`quote_spanned` 宏为生成代码指定 `Span`，以把后续错误定位回输入字段（对应「quote_spanned 与诊断跨度定位」），再让学习者用反例验证，可在「quote_spanned 与诊断跨度定位」中复核。
 2. 事实核对：在「quote_spanned 与诊断跨度定位」中，trybuild 通过 `tests/ui/`*.rs 与 .stderr 快照锁定编译失败输出（核对「quote_spanned 与诊断跨度定位」），设置 `TRYBUILD`=overwrite 可更新快照后再人工审阅差异（「quote_spanned 与诊断跨度定位」），用于示例时请保留命令与版本记录，对「quote_spanned 与诊断跨度定位」示例同样成立。
 3. 边界说明：`build.rs` 在 crate 编译前运行，通过 `cargo:rerun-if-changed`、`cargo:rerun-if-env-changed`、`cargo:rustc-cfg` 与 `cargo:rustc-link-search` 向 `Cargo` 传递指令，为「quote_spanned 与诊断跨度定位」设计测试时应覆盖此规则，可回到「quote_spanned 与诊断跨度定位」检查表。
-4. 源码视角：查看「quote_spanned 与诊断跨度定位」相关标准库或示例时注意matches 宏 宏把表达式与模式匹配转换为（核对「quote_spanned 与诊断跨度定位」） bool，常用于枚举分支断言与测试代码（核对「quote_spanned 与诊断跨度定位」），不产生额外运行时分配，可回到「quote_spanned 与诊断跨度定位」检查表。
+4. 源码视角：查看「quote_spanned 与诊断跨度定位」相关标准库或示例时注意matches 宏宏把表达式与模式匹配转换为（核对「quote_spanned 与诊断跨度定位」） bool，常用于枚举分支断言与测试代码（核对「quote_spanned 与诊断跨度定位」），不产生额外运行时分配，可回到「quote_spanned 与诊断跨度定位」检查表。
 
 ## 可运行示例
 
-#### 示例 1：quote_spanned 与诊断跨度定位 的主机程序
+#### 示例 1：quote_spanned 与诊断跨度定位的主机程序
 
 ```rust
 // 主题：quote_spanned 与诊断跨度定位（r08-026 示例 · edition 2024 · rustc 1.85）
@@ -102,7 +98,7 @@ fn main() {
 
 示例 1 用最小代码演示「quote_spanned 与诊断跨度定位」的类型约束，先预测输出再核对，可回到「quote_spanned 与诊断跨度定位」检查表。核对「quote_spanned 与诊断跨度定位」程序输出：`tag=r08-026 total=31`。
 
-#### 示例 2：quote_spanned 与诊断跨度定位 的主机程序
+#### 示例 2：quote_spanned 与诊断跨度定位的主机程序
 
 ```rust
 // 主题：quote_spanned 与诊断跨度定位（r08-026 示例 · edition 2024 · rustc 1.85）
@@ -118,7 +114,7 @@ fn main() {
 
 这段「quote_spanned 与诊断跨度定位」代码演示指针操作，按 edition 2024 编写，按「quote_spanned 与诊断跨度定位」的规则检查。在「quote_spanned 与诊断跨度定位」示例中应打印：`tag=r08-026 total=58`。
 
-#### 示例 3：quote_spanned 与诊断跨度定位 的命令核验
+#### 示例 3：quote_spanned 与诊断跨度定位的命令核验
 
 ```bash
 # 核验命令（r08-026 · quote_spanned 与诊断跨度定位 · edition 2024 / rustc 1.85）
@@ -133,17 +129,17 @@ cargo test --all-targets
 
 ## 常见坑与报错诊断
 
-#### 诊断路径：quote_spanned 与诊断跨度定位 的报错线索
+#### 诊断路径：quote_spanned 与诊断跨度定位的报错线索
 
-1. 写「quote_spanned 与诊断跨度定位」的测试时，若忽略：片段说明符后跟随非法（「quote_spanned 与诊断跨度定位」） token，宏定义处报错但难以理解（见「quote_spanned 与诊断跨度定位」） follow-set 规则 错误分支可能被成功用例完全掩盖，在「quote_spanned 与诊断跨度定位」中需再次确认。
+1. 写「quote_spanned 与诊断跨度定位」的测试时，若忽略：片段说明符后跟随非法（「quote_spanned 与诊断跨度定位」） token，宏定义处报错但难以理解（见「quote_spanned 与诊断跨度定位」） follow-set 规则错误分支可能被成功用例完全掩盖，在「quote_spanned 与诊断跨度定位」中需再次确认。
 
 2. 对「quote_spanned 与诊断跨度定位」做代码走查时，看到「递归宏未设置停止条件或（对应「quote_spanned 与诊断跨度定位」） recursion_limit（按「quote_spanned 与诊断跨度定位」核对），触发编译器递归上限」这样的写法应先停下来确认不变量，可回到「quote_spanned 与诊断跨度定位」检查表。
 
-3. 练习「quote_spanned 与诊断跨度定位」时如果遇到：在宏中拼接标识符时忽略已有名称（见「quote_spanned 与诊断跨度定位」），生成代码与用户变量冲突 建议对照官方文档逐项核对签名与约束，按「quote_spanned 与诊断跨度定位」的规则检查。
+3. 练习「quote_spanned 与诊断跨度定位」时如果遇到：在宏中拼接标识符时忽略已有名称（见「quote_spanned 与诊断跨度定位」），生成代码与用户变量冲突建议对照官方文档逐项核对签名与约束，按「quote_spanned 与诊断跨度定位」的规则检查。
 
-4. 「quote_spanned 与诊断跨度定位」的调试经验表明：过程宏返回的代码缺少（参照「quote_spanned 与诊断跨度定位」） Span，编译错误定位到宏定义内部而不是用户字段或调用点 先缩小复现范围（参照「quote_spanned 与诊断跨度定位」），再判断是规则误用还是逻辑错误，可回到「quote_spanned 与诊断跨度定位」检查表。
+4. 「quote_spanned 与诊断跨度定位」的调试经验表明：过程宏返回的代码缺少（参照「quote_spanned 与诊断跨度定位」） Span，编译错误定位到宏定义内部而不是用户字段或调用点先缩小复现范围（参照「quote_spanned 与诊断跨度定位」），再判断是规则误用还是逻辑错误，可回到「quote_spanned 与诊断跨度定位」检查表。
 
-记录quote_spanned 与诊断跨度定位 的常见坑，写下寄存器地址（见「quote_spanned 与诊断跨度定位」），保留实际输出，并复核签名，对「quote_spanned 与诊断跨度定位」示例同样成立。
+记录quote_spanned 与诊断跨度定位的常见坑，写下寄存器地址（见「quote_spanned 与诊断跨度定位」），保留实际输出，并复核签名，对「quote_spanned 与诊断跨度定位」示例同样成立。
 
 > 调试提示：遇到「quote_spanned 与诊断跨度定位」报错时保留完整错误编号与触发行号，先执行 `cargo check` 验证最小复现，再修复并补一条回归测试。
 
@@ -167,13 +163,13 @@ cargo test --all-targets
 
 参考「quote_spanned 与诊断跨度定位」：对照「quote_spanned 与诊断跨度定位」规则逐项检查输入、所有权与错误分支（对应「quote_spanned 与诊断跨度定位」），修复后重跑示例并核对预期输出，可在「quote_spanned 与诊断跨度定位」中复核。
 
-### 练习 4（代码阅读与找错）：quote_spanned 与诊断跨度定位 的代码审查
+### 练习 4（代码阅读与找错）：quote_spanned 与诊断跨度定位的代码审查
 
 代码「quote_spanned 与诊断跨度定位」：代码阅读题：在「quote_spanned 与诊断跨度定位」示例中找出数据所有权发生转移的那一行（参照「quote_spanned 与诊断跨度定位」），并说明之后哪些变量仍可（对应「quote_spanned 与诊断跨度定位」）使用。
 
 核对「quote_spanned 与诊断跨度定位」：「quote_spanned 与诊断跨度定位」在 release 或交叉目标下可能改变优化（「quote_spanned 与诊断跨度定位」）、溢出与平台行为，应固定（参照「quote_spanned 与诊断跨度定位」） profile 与目标重新验证，对「quote_spanned 与诊断跨度定位」示例同样成立。
 
-### 练习 5（编程与调试）：quote_spanned 与诊断跨度定位 的落地任务
+### 练习 5（编程与调试）：quote_spanned 与诊断跨度定位的落地任务
 
 任务「quote_spanned 与诊断跨度定位」：工具链任务：为「quote_spanned 与诊断跨度定位」准备一个可重复运行的检查脚本（「quote_spanned 与诊断跨度定位」），依次执行版本检查、编译检查（对应「quote_spanned 与诊断跨度定位」）、运行示例与输出比对。
 
@@ -185,7 +181,7 @@ cargo test --all-targets
 
 ## 复盘与迁移
 
-对quote_spanned 与诊断跨度定位 的复盘，核对宏匹配顺序（按「quote_spanned 与诊断跨度定位」核对），区分版本号，再限幅校验，可在「quote_spanned 与诊断跨度定位」中复核。
+对quote_spanned 与诊断跨度定位的复盘，核对宏匹配顺序（按「quote_spanned 与诊断跨度定位」核对），区分版本号，再限幅校验，可在「quote_spanned 与诊断跨度定位」中复核。
 
 - 如果「quote_spanned 与诊断跨度定位」涉及外设或并发，请补充环境说明（「quote_spanned 与诊断跨度定位」），包括时钟、引脚、编译特性与运行时配置，对「quote_spanned 与诊断跨度定位」示例同样成立。
 - 复盘「quote_spanned 与诊断跨度定位」时，把本节示例从空白文件重新敲一遍（参照「quote_spanned 与诊断跨度定位」），并在关键行旁写出变量状态或编译器输出，按「quote_spanned 与诊断跨度定位」的规则检查。
@@ -194,7 +190,7 @@ cargo test --all-targets
 
 ## 小结与下一节
 
-#### 学习收尾：quote_spanned 与诊断跨度定位 的验收标准
+#### 学习收尾：quote_spanned 与诊断跨度定位的验收标准
 
 围绕「quote_spanned 与诊断跨度定位」的知识已经覆盖概念、示例（按「quote_spanned 与诊断跨度定位」核对）、坑点与练习，接下来可把（对应「quote_spanned 与诊断跨度定位」）其中一条检查项带入真实项目试跑，可回到「quote_spanned 与诊断跨度定位」检查表。
 
@@ -204,3 +200,7 @@ cargo test --all-targets
 
 
 **核验说明·quote_spanned 与诊断跨度定位**：std 文档见页首 sources（2026-12-17），「quote_spanned 与诊断跨度定位」命令按 rustc 1.85 与（参照「quote_spanned 与诊断跨度定位」） edition 2024（对应「quote_spanned 与诊断跨度定位」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C15 宏与元编程 quote 生成代码与插值规则](./r08-s25-quote.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程 proc-macro2 测试与宿主兼容](./r08-s27-proc-macro2.md)

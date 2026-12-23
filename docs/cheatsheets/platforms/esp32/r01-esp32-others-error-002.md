@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) adc: ADC2 ... Wi-Fi confli…（ESP32-C5 · R01-002）"
-description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) adc: ADC2 ... Wi-Fi confli…；适用 ESP32-C5 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) adc: ADC2 ... Wi-Fi confli…（ESP32-C5）"
+description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) adc: ADC2 ... Wi-Fi confli…；适用 ESP32-C5 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C5 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) adc: ADC2 ... Wi-Fi confli…（ESP32-C5 · R01-002）
+# ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) adc: ADC2 ... Wi-Fi confli…（ESP32-C5）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C5）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C5）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 
 1. **E (xxx) adc: ADC2 ... Wi-Fi conflict / ADC reading unstable**：可能原因：classic ESP32 ADC2 与 Wi-Fi 共用；未校准/衰减配置错/输入阻抗高/电源噪声；排查与修复：Wi-Fi 工作时用 ADC1；按量程设置 attenuation；读取 eFuse 校准值/`adc_cali`；输入加 RC 滤波与缓冲；避免超 VDD33；边界/易误判：C3/C6 只有 ADC1；S3 ADC2 与 Wi-Fi 共存约束查 TRM/IDF 文档。
 2. **rst:0x1 (POWERON_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT) 反复重启** — 触发条件：启动模式/Flash 读取失败/看门狗/电源跌落/崩溃重启；处理步骤：看完整启动日志与 reset reason；检查 strapping/BOOT 电平、Flash 引脚与模式、供电、WDT 喂狗、panic backtrace；注意：上电瞬间外设把 strapping 脚拉错会进入错误启动模式；先保留原始日志/错误码再修改。
-3. **E (xxx) rmt: ... / WS2812 闪烁或无色**：原因 RMT 通道/内存块不足/时序参数错误/5V 数据电平不足/电源跌落/共地缺失；修复 复位信号 ≥50us；确认数据电平（3.3V→5V 灯带可加电平转换/74HCT245）；灯带电源 5V 独立供电共地并加大电容；按 IDF 版本用新 rmt API；边界条件/易错：长时间灯带从 3.3V 直驱容易不稳定；电源注入与线阻导致末端偏色；若修复无效，回到供电、时钟、共地与接线四项复测。
+3. **E (xxx) rmt: ... / WS2812 闪烁或无色**：原因 RMT 通道/内存块不足/时序参数错误/5V 数据电平不足/电源跌落/共地缺失；修复复位信号 ≥50us；确认数据电平（3.3V→5V 灯带可加电平转换/74HCT245）；灯带电源 5V 独立供电共地并加大电容；按 IDF 版本用新 rmt API；边界条件/易错：长时间灯带从 3.3V 直驱容易不稳定；电源注入与线阻导致末端偏色；若修复无效，回到供电、时钟、共地与接线四项复测。
 4. **E (xxx) wifi: esp_wifi_connect failed / reason code ...**：可能原因：Wi-Fi 连接失败：SSID/密码/信道/AP 模式/天线/供电/共存配置；排查与修复：查看 disconnect reason（201/202/203/15 等）；确认 2.4GHz 与 AP 兼容；检查天线与供电；AP/STA 模式与信道配置；边界/易误判：C6 Wi-Fi 6 与旧 AP/配置兼容性、BLE/Wi-Fi 共存需实测。
 5. **E (xxx) twai: bus-off / CAN 无数据** — 触发条件：CAN 总线无终端/收发器接线/共地/波特率不匹配/收发器 5V vs 3.3V；处理步骤：两端 120Ω 终端；CANH/CANL 双绞线；共地；检查 SN65HVD230 3.3V 供电与 TX/RX 引脚；确认波特率一致；错误计数与恢复；注意：ESP32 TWAI 不能做 CAN-FD；与 5V CAN 收发器连接需确认逻辑电平；先保留原始日志/错误码再修改。
-6. **E (xxx) esp_image: invalid segment ... / image validation failed**：原因 应用镜像损坏或分区表/镜像格式不匹配（target 不对/OTA 镜像不完整）；修复 重新 build 并烧录；确认目标芯片与 idf.py set-target 一致；检查分区表 OTA 分区大小是否足够；边界条件/易错：跨型号烧录 app.bin（如 S3 镜像烧到 C3）会直接报镜像格式错误；若修复无效，回到供电、时钟、共地与接线四项复测。
+6. **E (xxx) esp_image: invalid segment ... / image validation failed**：原因应用镜像损坏或分区表/镜像格式不匹配（target 不对/OTA 镜像不完整）；修复重新 build 并烧录；确认目标芯片与 idf.py set-target 一致；检查分区表 OTA 分区大小是否足够；边界条件/易错：跨型号烧录 app.bin（如 S3 镜像烧到 C3）会直接报镜像格式错误；若修复无效，回到供电、时钟、共地与接线四项复测。
 7. **E (xxx) ledc: ... / PWM 无输出或频率不对**：可能原因：通道/定时器资源不足/GPIO 复用未配置/频率与分辨率冲突/输出极性；排查与修复：检查 LEDC 通道数（按型号）与 timer 分配；计算 freq/resolution 约束；确认 GPIO 未被其他外设占用；逻辑分析仪测波形；边界/易误判：LEDC 高分辨率下频率降低；舵机 50Hz 需足够低分辨率或不同方案。
 8. **E (xxx) i2c: / i2c.master: I2C transaction timeout / NACK** — 触发条件：I2C 从机无应答：地址错/接线/上拉缺失/供电/总线挂死/线太长；处理步骤：扫描地址（0x3C 等）；确认 4.7kΩ 上拉到 3.3V；缩短线；降低速率到 100kHz；用逻辑分析仪看波形；总线挂死发 9 时钟恢复；注意：ESP32 的 ADC2/strapping 引脚误用也会导致外设无输出，先核对引脚；先保留原始日志/错误码再修改。
-9. **E (xxx) gpio: GPIO can only be used as input mode / GPIO 34-39 input only**：原因 把仅输入引脚（classic ESP32 GPIO34–39）配置为输出；或引脚被 Flash/PSRAM 占用；修复 改用可输出 GPIO；核对模组数据手册占用引脚（classic 6–11，S3 26–37 等）；使用 `esp-idf` GPIO 检查；边界条件/易错：不同 ESP32 型号仅输入/占用引脚集合不同，移植时逐脚核对；若修复无效，回到供电、时钟、共地与接线四项复测。
+9. **E (xxx) gpio: GPIO can only be used as input mode / GPIO 34-39 input only**：原因把仅输入引脚（classic ESP32 GPIO34–39）配置为输出；或引脚被 Flash/PSRAM 占用；修复改用可输出 GPIO；核对模组数据手册占用引脚（classic 6–11，S3 26–37 等）；使用 `esp-idf` GPIO 检查；边界条件/易错：不同 ESP32 型号仅输入/占用引脚集合不同，移植时逐脚核对；若修复无效，回到供电、时钟、共地与接线四项复测。
 10. **E (xxx) usb_serial_jtag: ... / USB 无法识别**：可能原因：USB D+/D- 接反/未供电/D+ 上拉/驱动/端口选择错误；排查与修复：确认 D+ 接 D+、D- 接 D-；3.3V 供电与去耦；检查 udev/驱动；S2/S3 OTG 与 C3/C6 Serial-JTAG 驱动不同；尝试不同 USB 线；边界/易误判：仅充电线没有数据线无法枚举；开发板 USB 供电不足也会掉线。
 11. **E (xxx) SPI_FAST_FLASH_BOOT: Failed to verify / flash read err, 1000** — 触发条件：Flash 引脚被外设占用/Flash 模式错/模组损坏/供电不足；处理步骤：检查 GPIO6–11（classic）/26–37（S3）是否外接；核对模组 Flash 模式与容量；降低 CPU 频率/Flash 频率测试；检查 3.3V 电源；注意：模组内部 Flash 引脚不可外接；N16R8 的 Octal PSRAM 还会占用 GPIO33–37；先保留原始日志/错误码再修改。
-12. **E (xxx) esp_ota_ops: OTA image validation failed / invalid app state**：原因 OTA 镜像不完整/签名校验失败/分区大小不足/版本回滚；修复 检查 OTA 分区大小、镜像完整性、签名与版本号；HTTP 下载校验 Content-Length/SHA；保留可回滚的 factory/ota 分区；边界条件/易错：断电/升级中断可能停留在待验证状态，需回滚机制；若修复无效，回到供电、时钟、共地与接线四项复测。
+12. **E (xxx) esp_ota_ops: OTA image validation failed / invalid app state**：原因 OTA 镜像不完整/签名校验失败/分区大小不足/版本回滚；修复检查 OTA 分区大小、镜像完整性、签名与版本号；HTTP 下载校验 Content-Length/SHA；保留可回滚的 factory/ota 分区；边界条件/易错：断电/升级中断可能停留在待验证状态，需回滚机制；若修复无效，回到供电、时钟、共地与接线四项复测。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：错误码 / r01-esp32-others-error-011](./r01-esp32-others-error-011.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：Stack smashing prot](./r01-esp32-others-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) twai: bus-o](./r01-esp32-others-error-003.md)

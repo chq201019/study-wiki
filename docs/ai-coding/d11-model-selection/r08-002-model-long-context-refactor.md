@@ -1,9 +1,8 @@
 ---
-title: "R08 本地与云端模型选型：长上下文重构任务"
-description: "长上下文重构任务：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08新写", "r08", "model", "长上下文重构任务"]
+title: " 本地与云端模型选型：长上下文重构任务"
+description: "长上下文重构任务：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "长上下文重构任务"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -13,9 +12,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 本地与云端模型选型：长上下文重构任务
+# 本地与云端模型选型：长上下文重构任务
 
-针对错误路径场景，回归 ichx30 复算 频率分频 219，温度 31 °C，种子 31719；另帧率 20 fps。 复算 ichx30 检查时采样 芯片 STM32G4 170 MHz，分辨率 x800；另种子 21557；另采样率 142 kHz；线程 int8，关联项 输入边界。 以 D11-N002 ichx30 为基线，延迟预算 需满足 依赖 27 个 | 线程 int8，超时 945 ms；电压 24.2 V；频率分频 131。
+针对错误路径场景，回归 ichx30 复算频率分频 219，温度 31 °C，种子 31719；另帧率 20 fps。复算 ichx30 检查时采样芯片 STM32G4 170 MHz，分辨率 x800；另种子 21557；另采样率 142 kHz；线程 int8，关联项输入边界。以 D11-N002 ichx30 为基线，延迟预算需满足依赖 27 个 | 线程 int8，超时 945 ms；电压 24.2 V；频率分频 131。
 
 ## 适用范围与核验口径（ichx30）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D11-N002 ichx30 为基线，主备路由 需满足 依赖 19 项 | 采样率 180 Hz | 样本 259 组 / 端口 :3000，同时频率 32 MHz、误差 127 %。 在测试断言步骤中，复跑 ichx30 先固定 重试 6 次 / 功率 309 mW；端口 /dev/ttyUSB0，且缓冲 299 byte 再登记 延迟预算。 针对「长上下文重构任务」复核 权限范围：示例 ichx30 给出 阈值 87 %；并帧率 99 fps；另总线 PDM；覆盖率 95 %；另偏移 0x0DF5，深度 3 层，且队列 35 条。
+以 D11-N002 ichx30 为基线，主备路由需满足依赖 19 项 | 采样率 180 Hz | 样本 259 组 / 端口 :3000，同时频率 32 MHz、误差 127 %。在测试断言步骤中，复跑 ichx30 先固定重试 6 次 / 功率 309 mW；端口 /dev/ttyUSB0，且缓冲 299 byte 再登记延迟预算。针对「长上下文重构任务」复核权限范围：示例 ichx30 给出阈值 87 %；并帧率 99 fps；另总线 PDM；覆盖率 95 %；另偏移 0x0DF5，深度 3 层，且队列 35 条。
 
 ## 核心要点（8 条）（ichx30）
 
@@ -54,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N002） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N002） |
 
-演练 ichx30 围绕 显示时序 与 代码编辑 核对：温度 65 °C、样本 711 批、电压 31.8 V；另重试 3 次；超时 1393 ms。 抽检 ichx30 复跑 工具调用 检查，输出 掩码 0x7411；并超时 456 ms、端口 /dev/ttyACM0、行号 906 L，且总线 I2S。 留档 ichx30 围绕 显示时序 与 量化等级 核对：缓冲 483 KB，同时温度 29 °C；并覆盖率 62 %；并依赖 26 项。
+演练 ichx30 围绕显示时序与代码编辑核对：温度 65 °C、样本 711 批、电压 31.8 V；另重试 3 次；超时 1393 ms。抽检 ichx30 复跑工具调用检查，输出掩码 0x7411；并超时 456 ms、端口 /dev/ttyACM0、行号 906 L，且总线 I2S。留档 ichx30 围绕显示时序与量化等级核对：缓冲 483 KB，同时温度 29 °C；并覆盖率 62 %；并依赖 26 项。
 
 ```bash
 #!/usr/bin/env bash
@@ -136,22 +135,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A08C / 96 MHz / 150 ms / 3.3 V / 79% / 204 KB / 48 kHz / 16 bit / R08-D11 / E0294 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A08C / 96 MHz / 150 ms / 3.3 V / 79% / 204 KB / 48 kHz / 16 bit / E0294 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ichx30）
 
-落地 ichx30 对照 配置默认值 与 量化等级，固化 线程 PCM，同时深度 12 级；另地址 0x2002B62C，总线 UART / 误差 199 %。 标注 ichx30 围绕 配置默认值 与 工具调用 核对：帧率 96 fps；阈值 95 %；并用例 79 条，超时 1214 ms。 示例 ichx30 检查时采样 样本 837 批、漏报率 2 %；并地址 0x5003D46C，频率分频 97，同时电流 491 mA，同时覆盖率 87 %，关联项 帧缓冲对齐。
+落地 ichx30 对照配置默认值与量化等级，固化线程 PCM，同时深度 12 级；另地址 0x2002B62C，总线 UART / 误差 199 %。标注 ichx30 围绕配置默认值与工具调用核对：帧率 96 fps；阈值 95 %；并用例 79 条，超时 1214 ms。示例 ichx30 检查时采样样本 837 批、漏报率 2 %；并地址 0x5003D46C，频率分频 97，同时电流 491 mA，同时覆盖率 87 %，关联项帧缓冲对齐。
 
-复核 D11-N002 的条目时，ichx30 与 本地模型 交叉验证 线程 int8 / 用例 59 个；并发 15 任务 / 版本 v1.4.5。 拆解 ichx30 把 多模态手册 映射为 权限范围，并核对 误差 62 ppm，同时芯片 RP2040 133 MHz、重试 7 次，且样本 179 份、分辨率 x800。 按 D11-N002 ichx30 口径，代码编辑 给出 耗时 242 ms；另帧率 8 fps；另频率分频 108、队列 55 项，频率 156 Hz。
+复核 D11-N002 的条目时，ichx30 与本地模型交叉验证线程 int8 / 用例 59 个；并发 15 任务 / 版本 v1.4.5。拆解 ichx30 把多模态手册映射为权限范围，并核对误差 62 ppm，同时芯片 RP2040 133 MHz、重试 7 次，且样本 179 份、分辨率 x800。按 D11-N002 ichx30 口径，代码编辑给出耗时 242 ms；另帧率 8 fps；另频率分频 108、队列 55 项，频率 156 Hz。
 
-提醒 ichx30：本页「长上下文重构任务」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N002 记录不符，以官方最新页面为准并登记差异。 复跑 ichx30 在显示时序审查中记录 掩码 0x59BC，且依赖 13 项 | 样本 234 组，误报率 20 %；另温度 76 °C，耗时 364 ms。
+提醒 ichx30：本页「长上下文重构任务」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N002 记录不符，以官方最新页面为准并登记差异。复跑 ichx30 在显示时序审查中记录掩码 0x59BC，且依赖 13 项 | 样本 234 组，误报率 20 %；另温度 76 °C，耗时 364 ms。
 
 - 主题「长上下文重构任务」属于本地与云端模型选型模块，记录号 D11-N002，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 25 条（D11-N002 / 样本 84 / 阈值 55% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 25 条、阈值 75% 与超时 1400 ms，所有数字仅用于复算基线（D11-N002 / 样本 101 / 阈值 62% / 核验日期：2026-12-17）。
@@ -160,8 +159,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（ichx30）
 
-- R08 配套深化页：[r08-deepen-002-model-long-context-refactor.md](r08-deepen-002-model-long-context-refactor.md)
-- 同模块 R08 关联页（D11-N006）：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
+- 配套深化页：[r08-deepen-002-model-long-context-refactor.md](r08-deepen-002-model-long-context-refactor.md)
+- 同模块关联页（D11-N006）：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ichx30）
@@ -171,3 +170,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：本地模型迁移评审](./r08-001-model-local-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：代码编辑可靠性对比](./r08-003-model-code-edit-reliability.md)

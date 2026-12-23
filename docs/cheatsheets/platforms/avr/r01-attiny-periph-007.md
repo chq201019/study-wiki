@@ -1,15 +1,13 @@
 ---
-title: "ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM（ATtiny84 · R01-007）"
-description: "ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM；适用 ATtiny84 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM（ATtiny84）"
+description: "ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM；适用 ATtiny84 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny84 / Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x"
@@ -20,9 +18,9 @@ sources:
   - "ATtiny Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM（ATtiny84 · R01-007）
+# ATtiny 外设/寄存器速查表：Flash / Bootloader / SPM（ATtiny84）
 
-> **适用型号/版本**：ATtiny（代表型号：ATtiny84）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATtiny（代表型号：ATtiny84）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 6. **看门狗** — 配置入口 WDTCSR（含 WDCE/WDE 写时序）；独立看门狗，超时复位；可配中断/系统复位模式；预分频 2k–1024k 周期；边界条件：修改预分频需在 4 周期内同时置 WDCE/WDE；深睡/烧录可能复位；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **TWI（I2C）**：关键寄存器/接口 TWBR / TWSR / TWAR / TWDR / TWCR；状态码 0x08/0x18/0x40/0x20 等；配置与用法：硬件 TWI 主机/从机；100k/400k；START/STOP/ACK 由 TWCR 控制；状态机处理；易错/边界：需外部上拉；总线挂死恢复；状态码判断不完整导致死循环。
 8. **Fuse / Lock** 寄存器组：LOW / HIGH / EXTENDED fuse；Lock bits；使用要点：CKDIV8、CKOUT、SUT、CKSEL、BOOTRST、BOOTSZ、EESAVE、WDTON、RSTDISBL、DWEN、SPIEN；限制条件：误烧 RSTDISBL/DWEN 会导致 ISP 失效需高压编程；先读备份并核对熔丝计算器；初始化前先确认外设时钟/引脚复用与复位值。
-9. **睡眠模式** — 配置入口 SMCR（SE/SM2–0）；sleep_mode()/sleep_cpu()；Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；边界条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **睡眠模式** — 配置入口 SMCR（SE/SM2–0）；sleep_mode/sleep_cpu；Idle / ADC noise reduction / Power-down / Standby / Power-save；定时器/外部中断唤醒；边界条件：进入睡眠前关闭未用外设/ADC；看门狗可能继续运行；唤醒源与时钟；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **引脚变化中断/引脚复用**：关键寄存器/接口 PCINT / ADC / Timer / USART 共用；配置与用法：ATmega328P 引脚少而复用密集；使用外设前查引脚功能表；易错/边界：同时使用 I2C/ADC/GPIO 可能引脚冲突；UNO A4/A5 既是 ADC 又是 I2C。
 11. **模拟比较器 / 基准** 寄存器组：ACSR / DIDR1；使用要点：比较 AIN0/AIN1；可触发定时器输入捕获/中断；ACIC 配置；限制条件：输入共模范围；迟滞/噪声；可关闭比较器省电；初始化前先确认外设时钟/引脚复用与复位值。
 12. **外部中断 / PCINT** — 配置入口 EICRA / EIMSK / EIFR；PCICR / PCMSK0/1/2；ISR(INT0_vect)/PCINTx_vect；INT0/INT1 支持上升/下降/任意边沿；PCINT 按端口分组，需在 ISR 中判断引脚；边界条件：PCINT 共用向量；中断服务简短；未清标志会重复进中断；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATtiny 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-attiny-periph-001](./r01-attiny-periph-001.md)
+
+---
+
+**上一篇**：[ATtiny 外设/寄存器速查表：跨平台寄存器抽象（ATtiny85）](./r01-attiny-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 外设/寄存器速查表：SPI（ATtiny2313）](./r01-attiny-periph-008.md)

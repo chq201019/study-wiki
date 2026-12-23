@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区）"
-description: "HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "hal-ring-buffer"]
+description: "HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "hal-ring-buffer"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区）
 
-记录 vvun93：重试 4 轮；掩码 0xD549；总线 SPI；超时 136 ms。 示例 vvun93：超时 344 ms；阈值 91 %；时钟 181 MHz；步长 4 KB；功率 742 mW；主题 HAL 环形缓冲区的满/空/回绕语义嵌入式测试 / 环形缓冲区。 基线 vvun93：电压 2.7 V；阈值 90 %；校验 0x6F8E；偏移 0xBB30；电流 396 mA。
+记录 vvun93：重试 4 轮；掩码 0xD549；总线 SPI；超时 136 ms。示例 vvun93：超时 344 ms；阈值 91 %；时钟 181 MHz；步长 4 KB；功率 742 mW；主题 HAL 环形缓冲区的满/空/回绕语义嵌入式测试 / 环形缓冲区。基线 vvun93：电压 2.7 V；阈值 90 %；校验 0x6F8E；偏移 0xBB30；电流 396 mA。
 
 ## 适用范围与核验口径（lvpvyg）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 vvun93：接口 PWM、步长 15 KB、总线 SPI、电压 1.9 V、电流 327 mA、时钟 118 MHz。 配置 vvun93：阈值 73 %、步长 52 B、偏移 0x2E14、总线 UART、掩码 0x8AC0。 样例 vvun93：时钟 226 MHz；校验 0x85C1；超时 360 ms；步长 29 KB；掩码 0x8AC0。
+跟踪 vvun93：接口 PWM、步长 15 KB、总线 SPI、电压 1.9 V、电流 327 mA、时钟 118 MHz。配置 vvun93：阈值 73 %、步长 52 B、偏移 0x2E14、总线 UART、掩码 0x8AC0。样例 vvun93：时钟 226 MHz；校验 0x85C1；超时 360 ms；步长 29 KB；掩码 0x8AC0。
 
 ## 核心要点（8 条）（lvpvyg）
 
 1. 【hal-ring-buffer】进入目录 /tmp/opencode/ai_r06_cases/hal-ring-buffer，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（SPI / 23 ms / 核验日期：2026-12-17）（D17-new-013）
-2. 缺陷与修复：首版满时静默覆盖最旧数据且 pop 在空时抛 IndexError，驱动层无法区分溢出与空读。 修复做法：push 满时返回 False 不覆盖，pop 空时返回 None，head/tail 回绕并暴露 count。（I2C / 30 ms / 核验日期：2026-12-17）（D17-new-013）
+2. 缺陷与修复：首版满时静默覆盖最旧数据且 pop 在空时抛 IndexError，驱动层无法区分溢出与空读。修复做法：push 满时返回 False 不覆盖，pop 空时返回 None，head/tail 回绕并暴露 count。（I2C / 30 ms / 核验日期：2026-12-17）（D17-new-013）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（GPIO / 37 ms / 核验日期：2026-12-17）（D17-new-013）
 4. diff 统计：+6/-4 行，hunks=1，源码 10 行、测试 28 行（GPIO / 44 ms / 核验日期：2026-12-17）（D17-new-013）
 5. 耗时（本机墙钟）：修复前 56.39 ms、修复后 54.18 ms，合计 110.57 ms，复跑结果与记录一致（CAN / 51 ms / 核验日期：2026-12-17）（D17-new-013）
 6. 费用口径：输入估算 322 token、输出估算 174 token，按示例单价折算 USD 0.000305；估算非实际账单（GPIO / 58 ms / 核验日期：2026-12-17）（D17-new-013）
-7. 环境：hal-ring-buffer · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ；记录 seed=113，测试元数据 ｛"target": "Ring(cap).push/pop", "capacity": "cap＞0", "overflow": "push-＞False"｝（ADC / 65 ms / 核验日期：2026-12-17）（D17-new-013）
+7. 环境：hal-ring-buffer · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3；记录 seed=113，测试元数据 ｛"target": "Ring(cap).push/pop", "capacity": "cap＞0", "overflow": "push-＞False"｝（ADC / 65 ms / 核验日期：2026-12-17）（D17-new-013）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PWM / 72 ms / 核验日期：2026-12-17）（D17-new-013）
 
 ## 实战命令与代码（lvpvyg）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-013） |
 | `cd /tmp/opencode/ai_r06_cases/hal-ring-buffer && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-013） |
 
-样例 vvun93：超时 51 ms，时钟 141 MHz，阈值 87 %，频率 386 kHz，掩码 0x8AC0，重试 2 次。 对照 vvun93：重试 4 轮；步长 10 KB；校验 0x6F8E；超时 310 ms。 记录 vvun93：功率 730 mW；超时 197 ms；阈值 66 %；校验 0xF89B；掩码 0x8AC0；重试 6 次。
+样例 vvun93：超时 51 ms，时钟 141 MHz，阈值 87 %，频率 386 kHz，掩码 0x8AC0，重试 2 次。对照 vvun93：重试 4 轮；步长 10 KB；校验 0x6F8E；超时 310 ms。记录 vvun93：功率 730 mW；超时 197 ms；阈值 66 %；校验 0xF89B；掩码 0x8AC0；重试 6 次。
 
 ```bash
 #!/usr/bin/env bash
@@ -184,32 +183,36 @@ def t_reuse_after_drain():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0DE / 120 MHz / 232 ms / 3.2 V / 77% / 286 KB / R06-D17 / E0887 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0DE / 120 MHz / 232 ms / 3.2 V / 77% / 286 KB / E0887 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lvpvyg）
 
-示例 vvun93：时钟 12 MHz；校验 0x85C1；阈值 70 %；电流 312 mA。 记录 vvun93：接口 ADC、偏移 0x4A5A、功率 375 mW、总线 GPIO、时钟 115 MHz。 基线 vvun93：超时 535 ms，温度 33 °C，电压 3.3 V，步长 59 B，重试 2 轮，校验 0x7906；命令 python3 test_impl.py。
+示例 vvun93：时钟 12 MHz；校验 0x85C1；阈值 70 %；电流 312 mA。记录 vvun93：接口 ADC、偏移 0x4A5A、功率 375 mW、总线 GPIO、时钟 115 MHz。基线 vvun93：超时 535 ms，温度 33 °C，电压 3.3 V，步长 59 B，重试 2 轮，校验 0x7906；命令 python3 test_impl.py。
 
-归档 vvun93：掩码 0xA2D4，接口 ADC，重试 5 次，时钟 189 MHz，总线 DMA。 复核 vvun93：阈值 63 %，功率 832 mW，时钟 51 MHz，接口 I2C，步长 14 B，重试 5 次。 核对 vvun93：掩码 0xA2D4，时钟 135 MHz，重试 3 轮，总线 PWM，样本 43 组，步长 44 B。
+归档 vvun93：掩码 0xA2D4，接口 ADC，重试 5 次，时钟 189 MHz，总线 DMA。复核 vvun93：阈值 63 %，功率 832 mW，时钟 51 MHz，接口 I2C，步长 14 B，重试 5 次。核对 vvun93：掩码 0xA2D4，时钟 135 MHz，重试 3 轮，总线 PWM，样本 43 组，步长 44 B。
 
-记录 vvun93：超时 327 ms；掩码 0xD549；校验 0x6F8E；重试 6 次。 跟踪 vvun93：阈值 76 %、样本 106 组、总线 PWM、温度 48 °C。 配置 vvun93：电流 381 mA；时钟 201 MHz；频率 581 kHz；样本 45 条；功率 638 mW。 样例 vvun93：时钟 34 MHz；电流 316 mA；样本 41 组；频率 80 kHz。 配置 vvun93：偏移 0xC659；接口 I2C；电压 3.5 V；时钟 108 MHz；掩码 0x8AC0。
+记录 vvun93：超时 327 ms；掩码 0xD549；校验 0x6F8E；重试 6 次。跟踪 vvun93：阈值 76 %、样本 106 组、总线 PWM、温度 48 °C。配置 vvun93：电流 381 mA；时钟 201 MHz；频率 581 kHz；样本 45 条；功率 638 mW。样例 vvun93：时钟 34 MHz；电流 316 mA；样本 41 组；频率 80 kHz。配置 vvun93：偏移 0xC659；接口 I2C；电压 3.5 V；时钟 108 MHz；掩码 0x8AC0。
 
 ## 关联阅读（lvpvyg）
 
-- R06 配套深化页：[r06-deepen-013-d17-dma-align.md](r06-deepen-013-d17-dma-align.md)
-- R06 配套深化页：[r06-deepen-013-d17-dma-align.md](r06-deepen-013-d17-dma-align.md)
-- 同模块 R06 关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
+- 配套深化页：[r06-deepen-013-d17-dma-align.md](r06-deepen-013-d17-dma-align.md)
+- 配套深化页：[r06-deepen-013-d17-dma-align.md](r06-deepen-013-d17-dma-align.md)
+- 同模块关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 cau97：样本 85 条，阈值 75%，超时 443 ms，校验 0x009E，SPI 总线 127 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。 记录 cau97：样本 75 条，阈值 60%，超时 317 ms，校验 0x0BB1，SPI 总线 99 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。 记录 cau97：样本 89 条，阈值 67%，超时 240 ms，校验 0x0855，GPIO 总线 231 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。 记录 cau97：样本 25 条，阈值 73%，超时 296 ms，校验 0x03D3，SPI 总线 117 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。 记录 cau97：样本 22 条，阈值 73%，超时 88 ms，校验 0x09CD，CAN 总线 70 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。 记录 cau97：样本 57 条，阈值 72%，超时 457 ms，校验 0x06DB，DMA 总线 229 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。
+记录 cau97：样本 85 条，阈值 75%，超时 443 ms，校验 0x009E，SPI 总线 127 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。记录 cau97：样本 75 条，阈值 60%，超时 317 ms，校验 0x0BB1，SPI 总线 99 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。记录 cau97：样本 89 条，阈值 67%，超时 240 ms，校验 0x0855，GPIO 总线 231 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。记录 cau97：样本 25 条，阈值 73%，超时 296 ms，校验 0x03D3，SPI 总线 117 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。记录 cau97：样本 22 条，阈值 73%，超时 88 ms，校验 0x09CD，CAN 总线 70 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。记录 cau97：样本 57 条，阈值 72%，超时 457 ms，校验 0x06DB，DMA 总线 229 MHz，主题 HAL 环形缓冲区的满/空/回绕语义（嵌入式测试 / 环形缓冲区），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（lvpvyg）
 
-归档 vvun93：重试 1 次；时钟 237 MHz；电压 2.3 V；频率 761 kHz；步长 45 B；掩码 0x7C1D。 记录 vvun93：偏移 0xC659，功率 230 mW，温度 83 °C，重试 1 轮。 示例 vvun93：总线 I2C；样本 114 条；电压 2.2 V；功率 553 mW；步长 30 KB。 归档 vvun93：超时 556 ms；阈值 74 %；校验 0x6F8E；步长 21 B。 提醒 vvun93：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL 环形缓冲区的满/空/回绕语义嵌入式测试 / 环形缓冲区」记录不符以官方最新页面为准。 核对 vvun93：记录 D17-new-013 的主题为「HAL 环形缓冲区的满/空/回绕语义嵌入式测试 / 环形缓冲区」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+归档 vvun93：重试 1 次；时钟 237 MHz；电压 2.3 V；频率 761 kHz；步长 45 B；掩码 0x7C1D。记录 vvun93：偏移 0xC659，功率 230 mW，温度 83 °C，重试 1 轮。示例 vvun93：总线 I2C；样本 114 条；电压 2.2 V；功率 553 mW；步长 30 KB。归档 vvun93：超时 556 ms；阈值 74 %；校验 0x6F8E；步长 21 B。提醒 vvun93：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL 环形缓冲区的满/空/回绕语义嵌入式测试 / 环形缓冲区」记录不符以官方最新页面为准。核对 vvun93：记录 D17-new-013 的主题为「HAL 环形缓冲区的满/空/回绕语义嵌入式测试 / 环形缓冲区」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema 语义）](./r06-012-d17-contract-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：长度前缀分帧解析器的半包/粘包处理（协议测试 / 分帧向量）](./r06-014-d17-frame-parser.md)

@@ -1,9 +1,8 @@
 ---
-title: "Tabnine：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Tabnine 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "tabnine"]
+title: "Tabnine：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Tabnine 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "tabnine"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Tabnine：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Tabnine：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-归档 sbyn11：步长 12 B；电压 2.4 V；时钟 13 MHz；温度 22 °C；样本 109 组；接口 ADC。 验收 sbyn11：重试 7 次，电流 617 mA，校验 0x749D，样本 15 条；主题 Tabnine 的测试/CI 能力与核验事实卡。 样例 sbyn11：校验 0x2357；超时 391 ms；样本 95 份；时钟 231 MHz；功率 484 mW；接口 SPI。
+归档 sbyn11：步长 12 B；电压 2.4 V；时钟 13 MHz；温度 22 °C；样本 109 组；接口 ADC。验收 sbyn11：重试 7 次，电流 617 mA，校验 0x749D，样本 15 条；主题 Tabnine 的测试/CI 能力与核验事实卡。样例 sbyn11：校验 0x2357；超时 391 ms；样本 95 份；时钟 231 MHz；功率 484 mW；接口 SPI。
 
 ## 适用范围与核验口径（seaopd）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://docs.tabnine.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 sbyn11：校验 0x2357、接口 ADC、阈值 71 %、频率 517 kHz。 跟踪 sbyn11：超时 223 ms，电流 251 mA，时钟 15 MHz，步长 41 B，偏移 0xFACE。 核对 sbyn11：接口 CAN，校验 0x0F49，样本 12 组，偏移 0x257B，步长 57 B。
+核对 sbyn11：校验 0x2357、接口 ADC、阈值 71 %、频率 517 kHz。跟踪 sbyn11：超时 223 ms，电流 251 mA，时钟 15 MHz，步长 41 B，偏移 0xFACE。核对 sbyn11：接口 CAN，校验 0x0F49，样本 12 组，偏移 0x257B，步长 57 B。
 
 ## 核心要点（8 条）（seaopd）
 
 1. 【Tabnine】Tabnine 的官方形态为 IDE 插件，命令行入口为 tabnine，核验日期 2026-12-17（ADC / 96 ms / 核验日期：2026-12-17）（D01-new-020）
 2. 非交互调用可用于 CI 与批量修复：`tabnine run --non-interactive --timeout 109`，需设置最大轮数与超时避免失控（GPIO / 103 ms / 核验日期：2026-12-17）（D01-new-020）
 3. 配置文件位置为 Tabnine 设置，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 110 ms / 核验日期：2026-12-17）（D01-new-020）
-4. 工具接入点为 企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 117 ms / 核验日期：2026-12-17）（D01-new-020）
-5. 门禁能力为 补全与聊天；对外部命令与写入操作保留审批与审计事件（ADC / 124 ms / 核验日期：2026-12-17）（D01-new-020）
-6. 许可口径为 闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 131 ms / 核验日期：2026-12-17）（D01-new-020）
+4. 工具接入点为企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 117 ms / 核验日期：2026-12-17）（D01-new-020）
+5. 门禁能力为补全与聊天；对外部命令与写入操作保留审批与审计事件（ADC / 124 ms / 核验日期：2026-12-17）（D01-new-020）
+6. 许可口径为闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 131 ms / 核验日期：2026-12-17）（D01-new-020）
 7. 自动化测试任务将输入上下文控制在 20000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 138 ms / 核验日期：2026-12-17）（D01-new-020）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（PWM / 145 ms / 核验日期：2026-12-17）（D01-new-020）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-020） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-020） |
 
-验收 sbyn11：时钟 31 MHz，掩码 0x87EE，偏移 0xF707，电流 120 mA，阈值 87 %，校验 0xA0BA。 复核 sbyn11：总线 I2C；超时 442 ms；频率 55 kHz；时钟 85 MHz。 配置 sbyn11：超时 522 ms，接口 GPIO，重试 5 轮，阈值 72 %，电流 61 mA。
+验收 sbyn11：时钟 31 MHz，掩码 0x87EE，偏移 0xF707，电流 120 mA，阈值 87 %，校验 0xA0BA。复核 sbyn11：总线 I2C；超时 442 ms；频率 55 kHz；时钟 85 MHz。配置 sbyn11：超时 522 ms，接口 GPIO，重试 5 轮，阈值 72 %，电流 61 mA。
 
 ```markdown
 # Tabnine 规则文件（D01-new-020）
@@ -120,7 +119,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（seaopd）
 
 - [ ] 已打开 Tabnine 官方页面并确认当前版本与 tabnine 入口一致（D01-new-020）
-- [ ] 已核对配置文件 Tabnine 设置 的权限白名单与拒绝项（D01-new-020）
+- [ ] 已核对配置文件 Tabnine 设置的权限白名单与拒绝项（D01-new-020）
 - [ ] 已确认非交互命令 `tabnine run --non-interactive --timeout 109` 的最大轮数与超时设置（D01-new-020）
 - [ ] 已在只读沙箱中运行 `tabnine --version` 并保存退出码（D01-new-020）
 - [ ] 已确认 MCP/扩展配置（企业自托管）为只读且参数受 Schema 约束（D01-new-020）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009026 / 88 MHz / 48 ms / 3.2 V / 62% / 102 KB / R06-D01 / E0732 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009026 / 88 MHz / 48 ms / 3.2 V / 62% / 102 KB / E0732 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（seaopd）
 
-基线 sbyn11：接口 ADC，超时 532 ms，阈值 60 %，步长 39 KB，校验 0x9826。 口径 sbyn11：频率 402 kHz；超时 305 ms；重试 6 次；总线 I2C。 对照 sbyn11：阈值 82 %；步长 18 KB；频率 190 kHz；电流 294 mA；校验 0x9826；命令 tabnine --version。
+基线 sbyn11：接口 ADC，超时 532 ms，阈值 60 %，步长 39 KB，校验 0x9826。口径 sbyn11：频率 402 kHz；超时 305 ms；重试 6 次；总线 I2C。对照 sbyn11：阈值 82 %；步长 18 KB；频率 190 kHz；电流 294 mA；校验 0x9826；命令 tabnine --version。
 
-示例 sbyn11：校验 0x2357；接口 GPIO；电压 3.6 V；偏移 0x257B；频率 758 kHz；超时 510 ms。 核对 sbyn11：温度 85 °C；接口 GPIO；掩码 0xFB1C；功率 201 mW。 基线 sbyn11：功率 847 mW；偏移 0xEB39；电流 412 mA；掩码 0x6DD9；温度 74 °C；重试 8 轮。
+示例 sbyn11：校验 0x2357；接口 GPIO；电压 3.6 V；偏移 0x257B；频率 758 kHz；超时 510 ms。核对 sbyn11：温度 85 °C；接口 GPIO；掩码 0xFB1C；功率 201 mW。基线 sbyn11：功率 847 mW；偏移 0xEB39；电流 412 mA；掩码 0x6DD9；温度 74 °C；重试 8 轮。
 
-记录 sbyn11：电压 2.0 V；步长 47 B；总线 PWM；掩码 0x6DD9；重试 2 次。 示例 sbyn11：偏移 0x85BC；电压 2.4 V；样本 55 条；校验 0x8E45。 归档 sbyn11：频率 162 kHz、掩码 0x87EE、温度 77 °C、偏移 0x257B、超时 199 ms。 基线 sbyn11：偏移 0x85BC；超时 390 ms；电压 2.1 V；阈值 95 %；步长 34 KB；校验 0xA0BA。 基线 sbyn11：偏移 0x85BC，步长 46 KB，频率 691 kHz，校验 0x8E45。
+记录 sbyn11：电压 2.0 V；步长 47 B；总线 PWM；掩码 0x6DD9；重试 2 次。示例 sbyn11：偏移 0x85BC；电压 2.4 V；样本 55 条；校验 0x8E45。归档 sbyn11：频率 162 kHz、掩码 0x87EE、温度 77 °C、偏移 0x257B、超时 199 ms。基线 sbyn11：偏移 0x85BC；超时 390 ms；电压 2.1 V；阈值 95 %；步长 34 KB；校验 0xA0BA。基线 sbyn11：偏移 0x85BC，步长 46 KB，频率 691 kHz，校验 0x8E45。
 
 ## 关联阅读（seaopd）
 
-- R06 配套深化页：[r06-deepen-020-tabnine.md](r06-deepen-020-tabnine.md)
-- 同模块 R06 关联页（D01-new-004）：[r06-004-github-copilot-cli.md](r06-004-github-copilot-cli.md)
+- 配套深化页：[r06-deepen-020-tabnine.md](r06-deepen-020-tabnine.md)
+- 同模块关联页（D01-new-004）：[r06-004-github-copilot-cli.md](r06-004-github-copilot-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yvy55：样本 58 条，阈值 82%，超时 311 ms，校验 0x049F，DMA 总线 138 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 yvy55：样本 58 条，阈值 89%，超时 452 ms，校验 0x06D5，GPIO 总线 173 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 yvy55：样本 88 条，阈值 94%，超时 463 ms，校验 0x0F40，SPI 总线 159 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 yvy55：样本 61 条，阈值 84%，超时 319 ms，校验 0x0197，SPI 总线 185 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 yvy55：样本 58 条，阈值 82%，超时 311 ms，校验 0x049F，DMA 总线 138 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 yvy55：样本 58 条，阈值 89%，超时 452 ms，校验 0x06D5，GPIO 总线 173 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 yvy55：样本 88 条，阈值 94%，超时 463 ms，校验 0x0F40，SPI 总线 159 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 yvy55：样本 61 条，阈值 84%，超时 319 ms，校验 0x0197，SPI 总线 185 MHz，主题 Tabnine 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（seaopd）
 
-跟踪 sbyn11：时钟 151 MHz，电压 2.6 V，温度 40 °C，掩码 0x6DD9，偏移 0xFACE，重试 7 轮。 跟踪 sbyn11：校验 0x2357；功率 849 mW；步长 18 KB；电压 3.0 V。 配置 sbyn11：频率 365 kHz，接口 GPIO，掩码 0xFB1C，步长 6 KB，电压 3.3 V，校验 0xA0BA。 记录 sbyn11：超时 75 ms、功率 173 mW、电流 511 mA、频率 504 kHz、接口 I2C。 提醒 sbyn11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 sbyn11：记录 D01-new-020 的主题为「Tabnine 的测试/CI 能力与核验事实卡」，命令 tabnine --version 的退出码与原始输出需一并归档。
+跟踪 sbyn11：时钟 151 MHz，电压 2.6 V，温度 40 °C，掩码 0x6DD9，偏移 0xFACE，重试 7 轮。跟踪 sbyn11：校验 0x2357；功率 849 mW；步长 18 KB；电压 3.0 V。配置 sbyn11：频率 365 kHz，接口 GPIO，掩码 0xFB1C，步长 6 KB，电压 3.3 V，校验 0xA0BA。记录 sbyn11：超时 75 ms、功率 173 mW、电流 511 mA、频率 504 kHz、接口 I2C。提醒 sbyn11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 sbyn11：记录 D01-new-020 的主题为「Tabnine 的测试/CI 能力与核验事实卡」，命令 tabnine --version 的退出码与原始输出需一并归档。
 
 - Tabnine 文档：[https://docs.tabnine.com/](https://docs.tabnine.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Emacs AI：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-019-emacs-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Sourcegraph Amp：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-021-sourcegraph-amp.md)

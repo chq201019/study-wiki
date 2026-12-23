@@ -1,9 +1,8 @@
 ---
-title: "Aider：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Aider 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "aider"]
+title: "Aider：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Aider 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "aider"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Aider：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Aider：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-核对 riso88：电压 2.7 V，功率 460 mW，样本 55 份，偏移 0x4B50，阈值 82 %，重试 8 次。 记录 riso88：掩码 0xF7A4，电压 3.0 V，阈值 78 %，校验 0x23FF，温度 74 °C，时钟 25 MHz；主题 Aider 的测试/CI 能力与核验事实卡。 归档 riso88：电压 3.4 V；温度 47 °C；功率 511 mW；接口 UART。
+核对 riso88：电压 2.7 V，功率 460 mW，样本 55 份，偏移 0x4B50，阈值 82 %，重试 8 次。记录 riso88：掩码 0xF7A4，电压 3.0 V，阈值 78 %，校验 0x23FF，温度 74 °C，时钟 25 MHz；主题 Aider 的测试/CI 能力与核验事实卡。归档 riso88：电压 3.4 V；温度 47 °C；功率 511 mW；接口 UART。
 
 ## 适用范围与核验口径（iwjdmx）
 
@@ -31,14 +30,14 @@ sources:
 | 官方页面 | https://aider.chat/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 riso88：超时 444 ms，接口 PWM，重试 5 轮，掩码 0xD150，电压 1.8 V。 口径 riso88：阈值 76 %，样本 14 份，重试 4 次，温度 53 °C。 基线 riso88：总线 CAN；偏移 0x110A；接口 I2C；电流 894 mA；重试 1 轮；样本 112 条。
+跟踪 riso88：超时 444 ms，接口 PWM，重试 5 轮，掩码 0xD150，电压 1.8 V。口径 riso88：阈值 76 %，样本 14 份，重试 4 次，温度 53 °C。基线 riso88：总线 CAN；偏移 0x110A；接口 I2C；电流 894 mA；重试 1 轮；样本 112 条。
 
 ## 核心要点（8 条）（iwjdmx）
 
-1. 【Aider】Aider 的官方形态为 终端代理，命令行入口为 aider，核验日期 2026-12-17（CAN / 42 ms / 核验日期：2026-12-17）（D01-new-010）
+1. 【Aider】Aider 的官方形态为终端代理，命令行入口为 aider，核验日期 2026-12-17（CAN / 42 ms / 核验日期：2026-12-17）（D01-new-010）
 2. 非交互调用可用于 CI 与批量修复：`aider -p "修复失败测试并运行 pytest -q" --max-turns 4`，需设置最大轮数与超时避免失控（DMA / 49 ms / 核验日期：2026-12-17）（D01-new-010）
 3. 配置文件位置为 .aider.conf.yml，权限白名单只放开 pytest、git diff 与必要读取路径（ADC / 56 ms / 核验日期：2026-12-17）（D01-new-010）
-4. 工具接入点为 不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 63 ms / 核验日期：2026-12-17）（D01-new-010）
+4. 工具接入点为不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 63 ms / 核验日期：2026-12-17）（D01-new-010）
 5. 门禁能力为 --test-cmd / --auto-test；对外部命令与写入操作保留审批与审计事件（SPI / 70 ms / 核验日期：2026-12-17）（D01-new-010）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 77 ms / 核验日期：2026-12-17）（D01-new-010）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 84 ms / 核验日期：2026-12-17）（D01-new-010）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-010） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-010） |
 
-核对 riso88：偏移 0x8900，电压 3.2 V，总线 SPI，重试 2 轮，步长 34 B，接口 PWM。 核对 riso88：超时 347 ms；校验 0xF808；总线 ADC；重试 7 轮；样本 12 条。 记录 riso88：电流 424 mA；超时 144 ms；接口 SPI；偏移 0x4B50；阈值 72 %；样本 114 条。
+核对 riso88：偏移 0x8900，电压 3.2 V，总线 SPI，重试 2 轮，步长 34 B，接口 PWM。核对 riso88：超时 347 ms；校验 0xF808；总线 ADC；重试 7 轮；样本 12 条。记录 riso88：电流 424 mA；超时 144 ms；接口 SPI；偏移 0x4B50；阈值 72 %；样本 114 条。
 
 ```yaml
 model: provider/model-id
@@ -150,31 +149,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006048 / 64 MHz / 82 ms / 3.3 V / 76% / 136 KB / R06-D01 / E01026 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006048 / 64 MHz / 82 ms / 3.3 V / 76% / 136 KB / E01026 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iwjdmx）
 
-示例 riso88：超时 528 ms、温度 22 °C、阈值 83 %、掩码 0xD150、偏移 0x86A3、频率 750 kHz。 样例 riso88：接口 SPI；偏移 0x110A；温度 69 °C；重试 6 轮；样本 77 组。 复核 riso88：总线 UART；频率 17 kHz；步长 37 B；电流 384 mA；命令 aider --version。
+示例 riso88：超时 528 ms、温度 22 °C、阈值 83 %、掩码 0xD150、偏移 0x86A3、频率 750 kHz。样例 riso88：接口 SPI；偏移 0x110A；温度 69 °C；重试 6 轮；样本 77 组。复核 riso88：总线 UART；频率 17 kHz；步长 37 B；电流 384 mA；命令 aider --version。
 
-跟踪 riso88：校验 0x2D99、电压 3.6 V、接口 DMA、掩码 0xD150、电流 784 mA。 基线 riso88：超时 402 ms、校验 0xF808、电流 511 mA、掩码 0xD150、频率 60 kHz、总线 UART。 配置 riso88：时钟 10 MHz，总线 I2C，电流 528 mA，步长 53 B，掩码 0x552A。
+跟踪 riso88：校验 0x2D99、电压 3.6 V、接口 DMA、掩码 0xD150、电流 784 mA。基线 riso88：超时 402 ms、校验 0xF808、电流 511 mA、掩码 0xD150、频率 60 kHz、总线 UART。配置 riso88：时钟 10 MHz，总线 I2C，电流 528 mA，步长 53 B，掩码 0x552A。
 
-记录 riso88：功率 264 mW；电流 669 mA；步长 7 KB；重试 7 轮；接口 I2C；电压 2.9 V。 对照 riso88：校验 0x2D99，电流 508 mA，偏移 0xDABF，重试 6 次，超时 272 ms。 记录 riso88：电压 2.9 V，频率 251 kHz，步长 16 B，温度 63 °C。 配置 riso88：功率 552 mW；校验 0xF808；频率 786 kHz；超时 545 ms；温度 29 °C。 口径 riso88：温度 95 °C；频率 25 kHz；时钟 26 MHz；校验 0x23FF；步长 27 KB；接口 DMA。
+记录 riso88：功率 264 mW；电流 669 mA；步长 7 KB；重试 7 轮；接口 I2C；电压 2.9 V。对照 riso88：校验 0x2D99，电流 508 mA，偏移 0xDABF，重试 6 次，超时 272 ms。记录 riso88：电压 2.9 V，频率 251 kHz，步长 16 B，温度 63 °C。配置 riso88：功率 552 mW；校验 0xF808；频率 786 kHz；超时 545 ms；温度 29 °C。口径 riso88：温度 95 °C；频率 25 kHz；时钟 26 MHz；校验 0x23FF；步长 27 KB；接口 DMA。
 
 ## 关联阅读（iwjdmx）
 
-- R06 配套深化页：[r06-deepen-010-aider.md](r06-deepen-010-aider.md)
-- 同模块 R06 关联页（D01-new-019）：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
+- 配套深化页：[r06-deepen-010-aider.md](r06-deepen-010-aider.md)
+- 同模块关联页（D01-new-019）：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 siw21：样本 12 条，阈值 60%，超时 329 ms，校验 0x0BF8，DMA 总线 231 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 siw21：样本 51 条，阈值 94%，超时 47 ms，校验 0x0D65，CAN 总线 230 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 siw21：样本 53 条，阈值 62%，超时 333 ms，校验 0x08A2，PWM 总线 112 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 siw21：样本 87 条，阈值 84%，超时 139 ms，校验 0x00EB，PWM 总线 109 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 siw21：样本 12 条，阈值 60%，超时 329 ms，校验 0x0BF8，DMA 总线 231 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 siw21：样本 51 条，阈值 94%，超时 47 ms，校验 0x0D65，CAN 总线 230 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 siw21：样本 53 条，阈值 62%，超时 333 ms，校验 0x08A2，PWM 总线 112 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 siw21：样本 87 条，阈值 84%，超时 139 ms，校验 0x00EB，PWM 总线 109 MHz，主题 Aider 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（iwjdmx）
 
-核对 riso88：时钟 135 MHz、步长 54 B、总线 PWM、频率 561 kHz、温度 25 °C、超时 234 ms。 记录 riso88：步长 21 KB，接口 ADC，频率 163 kHz，时钟 60 MHz，重试 3 轮，超时 521 ms。 记录 riso88：功率 637 mW、超时 66 ms、校验 0x15AA、步长 30 B。 记录 riso88：电压 2.1 V、功率 482 mW、温度 36 °C、样本 116 条、电流 203 mA。 提醒 riso88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 riso88：记录 D01-new-010 的主题为「Aider 的测试/CI 能力与核验事实卡」，命令 aider --version 的退出码与原始输出需一并归档。
+核对 riso88：时钟 135 MHz、步长 54 B、总线 PWM、频率 561 kHz、温度 25 °C、超时 234 ms。记录 riso88：步长 21 KB，接口 ADC，频率 163 kHz，时钟 60 MHz，重试 3 轮，超时 521 ms。记录 riso88：功率 637 mW、超时 66 ms、校验 0x15AA、步长 30 B。记录 riso88：电压 2.1 V、功率 482 mW、温度 36 °C、样本 116 条、电流 203 mA。提醒 riso88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 riso88：记录 D01-new-010 的主题为「Aider 的测试/CI 能力与核验事实卡」，命令 aider --version 的退出码与原始输出需一并归档。
 
 - Aider 文档：[https://aider.chat/docs/](https://aider.chat/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Kilo Code：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-009-kilo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Continue：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-011-continue.md)

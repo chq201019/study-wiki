@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：集成测试 的ADR 决策记录——R06 失败案例、复现验证与清单"
-description: "集成测试 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "integration", "adr", "deepen"]
+title: "深化：规格驱动：集成测试的ADR 决策记录—— 失败案例、复现验证与清单"
+description: "集成测试 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-007-integration-adr.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：集成测试 的ADR 决策记录——R06 失败案例、复现验证与清单
+# 规格驱动：集成测试的ADR 决策记录—— 失败案例、复现验证与清单
 
-基线 pjex46：电压 3.2 V；总线 SPI；功率 451 mW；步长 53 B；重试 7 次。 口径 pjex46：时钟 122 MHz；偏移 0x5517；电流 93 mA；样本 42 条；重试 7 次；主题 集成测试 · ADR 决策记录。 示例 pjex46：超时 131 ms；总线 DMA；校验 0x097E；重试 1 次。
+基线 pjex46：电压 3.2 V；总线 SPI；功率 451 mW；步长 53 B；重试 7 次。口径 pjex46：时钟 122 MHz；偏移 0x5517；电流 93 mA；样本 42 条；重试 7 次；主题集成测试 · ADR 决策记录。示例 pjex46：超时 131 ms；总线 DMA；校验 0x097E；重试 1 次。
 
 ## 适用范围与核验口径（hricwy）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 pjex46：频率 783 kHz；阈值 94 %；接口 CAN；偏移 0x6D25；重试 7 次。 验收 pjex46：步长 55 B、校验 0x9835、总线 SPI、时钟 171 MHz、频率 37 kHz。 记录 pjex46：超时 500 ms，样本 102 组，重试 2 轮，电流 881 mA，接口 CAN，电压 2.9 V。
+配置 pjex46：频率 783 kHz；阈值 94 %；接口 CAN；偏移 0x6D25；重试 7 次。验收 pjex46：步长 55 B、校验 0x9835、总线 SPI、时钟 171 MHz、频率 37 kHz。记录 pjex46：超时 500 ms，样本 102 组，重试 2 轮，电流 881 mA，接口 CAN，电压 2.9 V。
 
 ## 核心要点（8 条）（hricwy）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-007） |
 | `pytest -q -k integration_adr --junitxml=reports/integration-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-007） |
 
-示例 pjex46：电压 2.7 V，样本 103 组，时钟 29 MHz，温度 51 °C。 记录 pjex46：掩码 0x9366、电流 315 mA、偏移 0x2E35、样本 55 份、超时 310 ms。 口径 pjex46：步长 56 KB；阈值 71 %；超时 295 ms；样本 93 组；电流 684 mA。
+示例 pjex46：电压 2.7 V，样本 103 组，时钟 29 MHz，温度 51 °C。记录 pjex46：掩码 0x9366、电流 315 mA、偏移 0x2E35、样本 55 份、超时 310 ms。口径 pjex46：步长 56 KB；阈值 71 %；超时 295 ms；样本 93 组；电流 684 mA。
 
 ```markdown
 # ADR-027：集成测试 · ADR 决策记录 的决策记录
@@ -140,27 +138,31 @@ def test_acceptance_integration_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C075 / 112 MHz / 127 ms / 3.1 V / 83% / 181 KB / R06-D03 / E0648 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C075 / 112 MHz / 127 ms / 3.1 V / 83% / 181 KB / E0648 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hricwy）
 
-核对 pjex46：频率 348 kHz；步长 26 B；掩码 0x407A；电流 543 mA；接口 I2C；时钟 122 MHz。 示例 pjex46：阈值 58 %，步长 20 KB，样本 113 份，总线 PWM，重试 5 轮，电流 487 mA。 记录 pjex46：掩码 0x9366，温度 35 °C，电压 3.6 V，电流 731 mA，步长 53 B，阈值 91 %；命令 pytest --collect-only -q。
+核对 pjex46：频率 348 kHz；步长 26 B；掩码 0x407A；电流 543 mA；接口 I2C；时钟 122 MHz。示例 pjex46：阈值 58 %，步长 20 KB，样本 113 份，总线 PWM，重试 5 轮，电流 487 mA。记录 pjex46：掩码 0x9366，温度 35 °C，电压 3.6 V，电流 731 mA，步长 53 B，阈值 91 %；命令 pytest --collect-only -q。
 
-对照 pjex46：功率 123 mW；样本 60 条；接口 I2C；步长 4 KB；掩码 0xC9AF；偏移 0x9BD2。 基线 pjex46：电流 351 mA，掩码 0x2CF3，频率 612 kHz，步长 63 KB。 归档 pjex46：超时 244 ms；接口 DMA；功率 645 mW；电压 2.1 V；总线 ADC。
+对照 pjex46：功率 123 mW；样本 60 条；接口 I2C；步长 4 KB；掩码 0xC9AF；偏移 0x9BD2。基线 pjex46：电流 351 mA，掩码 0x2CF3，频率 612 kHz，步长 63 KB。归档 pjex46：超时 244 ms；接口 DMA；功率 645 mW；电压 2.1 V；总线 ADC。
 
-口径 pjex46：频率 46 kHz；重试 2 轮；功率 264 mW；电流 528 mA；温度 57 °C。 归档 pjex46：功率 684 mW、总线 PWM、偏移 0x2E35、电流 669 mA、超时 465 ms、掩码 0x4EB5。 配置 pjex46：校验 0xD4E3；样本 46 条；阈值 89 %；功率 207 mW；接口 GPIO。 核对 pjex46：校验 0xD4E3；总线 UART；偏移 0x2E35；电流 90 mA；样本 38 组；电压 3.6 V。 记录 pjex46：频率 674 kHz、总线 PWM、阈值 71 %、超时 261 ms、重试 7 轮。
+口径 pjex46：频率 46 kHz；重试 2 轮；功率 264 mW；电流 528 mA；温度 57 °C。归档 pjex46：功率 684 mW、总线 PWM、偏移 0x2E35、电流 669 mA、超时 465 ms、掩码 0x4EB5。配置 pjex46：校验 0xD4E3；样本 46 条；阈值 89 %；功率 207 mW；接口 GPIO。核对 pjex46：校验 0xD4E3；总线 UART；偏移 0x2E35；电流 90 mA；样本 38 组；电压 3.6 V。记录 pjex46：频率 674 kHz、总线 PWM、阈值 71 %、超时 261 ms、重试 7 轮。
 
 ## 关联阅读（hricwy）
 
-- R06 基础页：[r06-007-integration-adr.md](r06-007-integration-adr.md)
-- 同模块 R06 关联页（D03-new-018）：[r06-018-hil-contract.md](r06-018-hil-contract.md)
+- 基础页：[r06-007-integration-adr.md](r06-007-integration-adr.md)
+- 同模块关联页（D03-new-018）：[r06-018-hil-contract.md](r06-018-hil-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hricwy）
 
-样例 pjex46：总线 PWM；步长 6 B；校验 0x097E；温度 94 °C；频率 792 kHz。 记录 pjex46：校验 0xD4E3，接口 PWM，电流 139 mA，电压 3.6 V。 核对 pjex46：校验 0xD4E3；阈值 77 %；时钟 143 MHz；样本 13 条；总线 SPI；掩码 0x4EB5。 跟踪 pjex46：电流 358 mA，步长 30 KB，超时 147 ms，总线 SPI。 提醒 pjex46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · ADR 决策记录」记录不符以官方最新页面为准。 核对 pjex46：记录 D03-deepen-007 的主题为「集成测试 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+样例 pjex46：总线 PWM；步长 6 B；校验 0x097E；温度 94 °C；频率 792 kHz。记录 pjex46：校验 0xD4E3，接口 PWM，电流 139 mA，电压 3.6 V。核对 pjex46：校验 0xD4E3；阈值 77 %；时钟 143 MHz；样本 13 条；总线 SPI；掩码 0x4EB5。跟踪 pjex46：电流 358 mA，步长 30 KB，超时 147 ms，总线 SPI。提醒 pjex46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · ADR 决策记录」记录不符以官方最新页面为准。核对 pjex46：记录 D03-deepen-007 的主题为「集成测试 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-006-integration-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的接口契约—— 失败案例、复现验证与清单](./r06-deepen-008-integration-contract.md)

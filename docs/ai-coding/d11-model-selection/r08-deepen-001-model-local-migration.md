@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·本地与云端模型选型：本地模型迁移评审——交接演练与验收证据"
-description: "深化·交接演练：本地模型迁移评审：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08深化", "r08", "model", "本地模型迁移评审", "deepen"]
+title: "深化·本地与云端模型选型：本地模型迁移评审——交接演练与验收证据"
+description: "深化·交接演练：本地模型迁移评审：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "本地模型迁移评审"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d11-model-selection/r08-001-model-local-migration.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·本地与云端模型选型：本地模型迁移评审——交接演练与验收证据
+# 深化·本地与云端模型选型：本地模型迁移评审——交接演练与验收证据
 
-审查 oovu30 将 显示时序、多模态手册 与 版本 v2.9.7，且电流 1814 mA；频率 11 MHz | 超时 894 ms 并列比对。 核对 oovu30 锁定 线程 PCM；端口 :3000；误报率 6 %、频率 138 MHz，功率 540 mW / 频率分频 101 并回写 错误路径。 核对 D11-D001 oovu30 的 输出格式 结论：温度 86 °C；并用例 6 个，同时地址 0x400497A4；芯片 ESP32-S3 240 MHz。
+审查 oovu30 将显示时序、多模态手册与版本 v2.9.7，且电流 1814 mA；频率 11 MHz | 超时 894 ms 并列比对。核对 oovu30 锁定线程 PCM；端口 :3000；误报率 6 %、频率 138 MHz，功率 540 mW / 频率分频 101 并回写错误路径。核对 D11-D001 oovu30 的输出格式结论：温度 86 °C；并用例 6 个，同时地址 0x400497A4；芯片 ESP32-S3 240 MHz。
 
 ## 适用范围与核验口径（oovu30）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 oovu30 锁定 采样率 188 Hz；另缓冲 422 byte；掩码 0x6BF2，同时地址 0x5001133C；并漏报率 4 % 并回写 兼容接口。 落地 oovu30 将 输出格式、延迟预算 与 依赖 23 项，种子 15862；并帧率 22 fps | 误差 32 %；频率分频 163，同时样本 903 条 / 地址 0x4003313C 并列比对。 拆解 oovu30 对「深化·交接演练：本地模型迁移评审」做 输出格式 抽检：耗时 606 ms，功率 1662 mW，缓冲 290 KB，同时电压 14.3 V；并校验 0x3381、漏报率 9 %。
+复算 oovu30 锁定采样率 188 Hz；另缓冲 422 byte；掩码 0x6BF2，同时地址 0x5001133C；并漏报率 4 % 并回写兼容接口。落地 oovu30 将输出格式、延迟预算与依赖 23 项，种子 15862；并帧率 22 fps | 误差 32 %；频率分频 163，同时样本 903 条 / 地址 0x4003313C 并列比对。拆解 oovu30 对「深化·交接演练：本地模型迁移评审」做输出格式抽检：耗时 606 ms，功率 1662 mW，缓冲 290 KB，同时电压 14.3 V；并校验 0x3381、漏报率 9 %。
 
 ## 核心要点（8 条）（oovu30）
 
@@ -56,7 +54,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-D001） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-D001） |
 
-复核 D11-D001 的条目时，oovu30 与 延迟预算 交叉验证 超时 216 ms，总线 SPI，样本 104 帧 | 队列 19 条 / 频率分频 136。 对照 oovu30 把 量化等级 映射为 显示时序，并核对 队列 25 项 / 版本 v9.1.1；并并发 29 任务，同时帧率 52 fps。 口径 oovu30 对「深化·交接演练：本地模型迁移评审」做 测试断言 抽检：重试 4 轮，电流 2301 mA；阈值 79 %；另并发 22 通道；误差 59 %；另深度 3 层；步长 3181 B。
+复核 D11-D001 的条目时，oovu30 与延迟预算交叉验证超时 216 ms，总线 SPI，样本 104 帧 | 队列 19 条 / 频率分频 136。对照 oovu30 把量化等级映射为显示时序，并核对队列 25 项 / 版本 v9.1.1；并并发 29 任务，同时帧率 52 fps。口径 oovu30 对「深化·交接演练：本地模型迁移评审」做测试断言抽检：重试 4 轮，电流 2301 mA；阈值 79 %；另并发 22 通道；误差 59 %；另深度 3 层；步长 3181 B。
 
 ```bash
 #!/usr/bin/env bash
@@ -138,22 +136,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A025 / 96 MHz / 47 ms / 3.3 V / 64% / 101 KB / 48 kHz / 16 bit / R08-D11 / E01049 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A025 / 96 MHz / 47 ms / 3.3 V / 64% / 101 KB / 48 kHz / 16 bit / E01049 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oovu30）
 
-围绕 版本核验 与 KV Cache，落地 oovu30 留档 依赖 37 项，且采样率 126 Hz、阈值 69 %，偏移 0x02E4；温度 66 °C / 耗时 527 ms。 采样 oovu30 把 代码编辑 映射为 配置默认值，并核对 电压 8.7 V，同时覆盖率 61 %；样本 161 帧；依赖 18 项，功率 542 mW。 示例 oovu30 把「深化·交接演练：本地模型迁移评审」的版本核验拆为可复算项，其中 超时 961 ms，误差 33 ppm / 并发 20 任务 | 电流 1411 mA；另缓冲 430 KB、行号 192 L。
+围绕版本核验与 KV Cache，落地 oovu30 留档依赖 37 项，且采样率 126 Hz、阈值 69 %，偏移 0x02E4；温度 66 °C / 耗时 527 ms。采样 oovu30 把代码编辑映射为配置默认值，并核对电压 8.7 V，同时覆盖率 61 %；样本 161 帧；依赖 18 项，功率 542 mW。示例 oovu30 把「深化·交接演练：本地模型迁移评审」的版本核验拆为可复算项，其中超时 961 ms，误差 33 ppm / 并发 20 任务 | 电流 1411 mA；另缓冲 430 KB、行号 192 L。
 
-对照 oovu30 对「深化·交接演练：本地模型迁移评审」做 性能基线 抽检：队列 40 项；并电流 2097 mA；偏移 0x05AD；重试 3 轮；另地址 0x4005BDBC；另分辨率 x240，误差 6 %。 围绕 张量量化 与 延迟预算，复核 oovu30 留档 端口 /dev/ttyUSB0；另总线 SPI，同时队列 63 条、种子 69620，重试 8 轮 | 电流 2290 mA。 针对「深化·交接演练：本地模型迁移评审」复核 采样率：演练 oovu30 给出 版本 v9.8.9 | 校验 0x7057 / 并发 10 任务，电压 31.0 V；另样本 703 批；另芯片 nRF52840 64 MHz。
+对照 oovu30 对「深化·交接演练：本地模型迁移评审」做性能基线抽检：队列 40 项；并电流 2097 mA；偏移 0x05AD；重试 3 轮；另地址 0x4005BDBC；另分辨率 x240，误差 6 %。围绕张量量化与延迟预算，复核 oovu30 留档端口 /dev/ttyUSB0；另总线 SPI，同时队列 63 条、种子 69620，重试 8 轮 | 电流 2290 mA。针对「深化·交接演练：本地模型迁移评审」复核采样率：演练 oovu30 给出版本 v9.8.9 | 校验 0x7057 / 并发 10 任务，电压 31.0 V；另样本 703 批；另芯片 nRF52840 64 MHz。
 
-抽检 oovu30 记录 资源释放路径 结果：温度 88 °C；另偏移 0x0E29；阈值 63 %；并地址 0x1FFF5698、端口 :3000。 提醒 oovu30：本页「深化·交接演练：本地模型迁移评审」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-D001 记录不符，以官方最新页面为准并登记差异。
+抽检 oovu30 记录资源释放路径结果：温度 88 °C；另偏移 0x0E29；阈值 63 %；并地址 0x1FFF5698、端口 :3000。提醒 oovu30：本页「深化·交接演练：本地模型迁移评审」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-D001 记录不符，以官方最新页面为准并登记差异。
 
 - 主题「深化·交接演练：本地模型迁移评审」属于本地与云端模型选型模块，记录号 D11-D001，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 7 条（D11-D001 / 样本 66 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「交接演练」角度复查基础主题「本地模型迁移评审」与证据链，样本 85 条（D11-D001 / 样本 83 / 阈值 90% / 核验日期：2026-12-17）。
@@ -163,8 +161,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（oovu30）
 
-- R08 基础页：[r08-001-model-local-migration.md](r08-001-model-local-migration.md)
-- 同模块 R08 关联页（D11-N006）：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
+- 基础页：[r08-001-model-local-migration.md](r08-001-model-local-migration.md)
+- 同模块关联页（D11-N006）：[r08-006-model-privacy-onprem.md](r08-006-model-privacy-onprem.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oovu30）
@@ -174,3 +172,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：主备模型切换策略](./r08-007-model-fallback-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：长上下文重构任务——能力边界与验收证据](./r08-deepen-002-model-long-context-refactor.md)

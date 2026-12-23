@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·温度范围 的 AI 生成测试审查与失败修复——分区边界"
-description: "边界值与等价类测试·温度范围 的测试审查与失败修复（分区边界）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·温度范围的 AI 生成测试审查与失败修复——分区边界"
+description: "边界值与等价类测试·温度范围的测试审查与失败修复（分区边界）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-038-d06-boundary-temp-range.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "ctest -R boundary --output-on-failure"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·温度范围 的 AI 生成测试审查与失败修复——分区边界
+# 边界值与等价类测试·温度范围的 AI 生成测试审查与失败修复——分区边界
 
-配置 wenz77：电流 491 mA，超时 160 ms，校验 0xCEFA，重试 2 轮。 口径 wenz77：步长 20 B，总线 PWM，偏移 0xF82D，时钟 20 MHz；主题 边界值与等价类测试·温度范围 的测试审查与失败修复分区边界。 验收 wenz77：样本 43 份，超时 189 ms，电流 716 mA，频率 169 kHz，步长 62 KB。
+配置 wenz77：电流 491 mA，超时 160 ms，校验 0xCEFA，重试 2 轮。口径 wenz77：步长 20 B，总线 PWM，偏移 0xF82D，时钟 20 MHz；主题边界值与等价类测试·温度范围的测试审查与失败修复分区边界。验收 wenz77：样本 43 份，超时 189 ms，电流 716 mA，频率 169 kHz，步长 62 KB。
 
 ## 适用范围与核验口径（eayonj）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 wenz77：接口 SPI；掩码 0xED27；电流 302 mA；温度 44 °C。 示例 wenz77：校验 0x1DE8，总线 DMA，掩码 0x3809，功率 352 mW，温度 70 °C，偏移 0xC303。 跟踪 wenz77：接口 PWM；时钟 149 MHz；掩码 0x3809；温度 90 °C。
+口径 wenz77：接口 SPI；掩码 0xED27；电流 302 mA；温度 44 °C。示例 wenz77：校验 0x1DE8，总线 DMA，掩码 0x3809，功率 352 mW，温度 70 °C，偏移 0xC303。跟踪 wenz77：接口 PWM；时钟 149 MHz；掩码 0x3809；温度 90 °C。
 
 ## 核心要点（8 条）（eayonj）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-038） |
 | `pytest -q -k temp_range --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-038） |
 
-对照 wenz77：样本 83 份；阈值 66 %；校验 0xCEFA；接口 ADC；时钟 187 MHz。 记录 wenz77：电流 521 mA；温度 23 °C；校验 0xCEFA；超时 520 ms；掩码 0xC71B；频率 708 kHz。 基线 wenz77：频率 258 kHz，电压 1.9 V，重试 2 次，校验 0xDEFC，时钟 104 MHz，温度 81 °C。
+对照 wenz77：样本 83 份；阈值 66 %；校验 0xCEFA；接口 ADC；时钟 187 MHz。记录 wenz77：电流 521 mA；温度 23 °C；校验 0xCEFA；超时 520 ms；掩码 0xC71B；频率 708 kHz。基线 wenz77：频率 258 kHz，电压 1.9 V，重试 2 次，校验 0xDEFC，时钟 104 MHz，温度 81 °C。
 
 ```python
 # AI 生成测试审查与修复（温度范围，问题：分区边界）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-038"
 
 ## 可核验事实清单（10 条）（eayonj）
 
-- **事实 1：** 记录 D06-deepen-038：温度范围 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x0400 / 194 ms / 2.7 V / I2C / E0181 / 核验日期：2026-12-17）（D06-deepen-038）
+- **事实 1：** 记录 D06-deepen-038：温度范围使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x0400 / 194 ms / 2.7 V / I2C / E0181 / 核验日期：2026-12-17）（D06-deepen-038）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「温度范围」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A60 / 207 ms / 2.8 V / UART / E0184 / 核验日期：2026-12-17）（D06-deepen-038）
 - **事实 3：** 失败模式：AI 生成测试出现「分区边界」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x0719 / 220 ms / 2.9 V / CAN / E0187 / 核验日期：2026-12-17）（D06-deepen-038）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0441 / 233 ms / 3.0 V / CAN / E0190 / 核验日期：2026-12-17）（D06-deepen-038）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-038"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D048 / 120 MHz / 82 ms / 3.2 V / 78% / 136 KB / R06-D06 / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D048 / 120 MHz / 82 ms / 3.2 V / 78% / 136 KB / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eayonj）
 
-样例 wenz77：偏移 0x6139、电流 768 mA、步长 44 KB、功率 68 mW。 复核 wenz77：时钟 166 MHz；步长 4 KB；校验 0xCEFA；电流 522 mA。 归档 wenz77：样本 102 组、阈值 75 %、掩码 0x3809、超时 421 ms、偏移 0x7DEE、总线 SPI；命令 ctest -R boundary --output-on-failure。
+样例 wenz77：偏移 0x6139、电流 768 mA、步长 44 KB、功率 68 mW。复核 wenz77：时钟 166 MHz；步长 4 KB；校验 0xCEFA；电流 522 mA。归档 wenz77：样本 102 组、阈值 75 %、掩码 0x3809、超时 421 ms、偏移 0x7DEE、总线 SPI；命令 ctest -R boundary --output-on-failure。
 
-样例 wenz77：温度 47 °C，校验 0x76B1，步长 57 KB，时钟 83 MHz。 跟踪 wenz77：阈值 73 %；电流 56 mA；总线 I2C；步长 55 B；偏移 0x7DEE；重试 5 轮。 跟踪 wenz77：频率 46 kHz、校验 0x76B1、时钟 23 MHz、电流 73 mA。
+样例 wenz77：温度 47 °C，校验 0x76B1，步长 57 KB，时钟 83 MHz。跟踪 wenz77：阈值 73 %；电流 56 mA；总线 I2C；步长 55 B；偏移 0x7DEE；重试 5 轮。跟踪 wenz77：频率 46 kHz、校验 0x76B1、时钟 23 MHz、电流 73 mA。
 
-示例 wenz77：校验 0x1DE8、频率 40 kHz、时钟 48 MHz、重试 8 次。 口径 wenz77：总线 UART，接口 DMA，校验 0xCEFA，频率 606 kHz。 复核 wenz77：阈值 86 %，掩码 0xED27，校验 0xCEFA，接口 ADC。 跟踪 wenz77：掩码 0x752D，频率 139 kHz，样本 118 组，电流 96 mA。 核对 wenz77：电压 2.5 V；电流 522 mA；总线 ADC；重试 2 次。
+示例 wenz77：校验 0x1DE8、频率 40 kHz、时钟 48 MHz、重试 8 次。口径 wenz77：总线 UART，接口 DMA，校验 0xCEFA，频率 606 kHz。复核 wenz77：阈值 86 %，掩码 0xED27，校验 0xCEFA，接口 ADC。跟踪 wenz77：掩码 0x752D，频率 139 kHz，样本 118 组，电流 96 mA。核对 wenz77：电压 2.5 V；电流 522 mA；总线 ADC；重试 2 次。
 
 ## 关联阅读（eayonj）
 
-- R06 基础页：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
-- 同模块 R06 关联页（D06-new-052）：[r06-052-d06-property-checksum-detect.md](r06-052-d06-property-checksum-detect.md)
+- 基础页：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
+- 同模块关联页（D06-new-052）：[r06-052-d06-property-checksum-detect.md](r06-052-d06-property-checksum-detect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eayonj）
 
-基线 wenz77：电流 631 mA、接口 I2C、温度 48 °C、总线 GPIO、步长 15 B。 对照 wenz77：功率 847 mW、总线 UART、电流 506 mA、重试 6 次、样本 84 条。 示例 wenz77：步长 17 B；超时 415 ms；样本 68 条；偏移 0xCE88；校验 0x818A。 对照 wenz77：偏移 0x6139，接口 ADC，样本 65 条，功率 831 mW。 提醒 wenz77：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·温度范围 的测试审查与失败修复分区边界」记录不符以官方最新页面为准。 核对 wenz77：记录 D06-deepen-038 的主题为「边界值与等价类测试·温度范围 的测试审查与失败修复分区边界」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
+基线 wenz77：电流 631 mA、接口 I2C、温度 48 °C、总线 GPIO、步长 15 B。对照 wenz77：功率 847 mW、总线 UART、电流 506 mA、重试 6 次、样本 84 条。示例 wenz77：步长 17 B；超时 415 ms；样本 68 条；偏移 0xCE88；校验 0x818A。对照 wenz77：偏移 0x6139，接口 ADC，样本 65 条，功率 831 mW。提醒 wenz77：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·温度范围的测试审查与失败修复分区边界」记录不符以官方最新页面为准。核对 wenz77：记录 D06-deepen-038 的主题为「边界值与等价类测试·温度范围的测试审查与失败修复分区边界」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·极限波特率的 AI 生成测试审查与失败修复——并发上限](./r06-deepen-037-d06-boundary-baud-extreme.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·Flash 分区边界的 AI 生成测试审查与失败修复——时间回绕](./r06-deepen-039-d06-boundary-flash-boundary.md)

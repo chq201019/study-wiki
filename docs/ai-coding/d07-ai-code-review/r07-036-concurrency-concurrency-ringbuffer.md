@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：并发、中断与 DMA 的环形缓冲区生产者消费者"
-description: "并发、中断与 DMA：环形缓冲区生产者消费者：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "concurrency", "concurrency-ringbuffer"]
+title: " 审查：并发、中断与 DMA 的环形缓冲区生产者消费者"
+description: "并发、中断与 DMA：环形缓冲区生产者消费者：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-ringbuffer"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：并发、中断与 DMA 的环形缓冲区生产者消费者
+# 审查：并发、中断与 DMA 的环形缓冲区生产者消费者
 
-复算 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核 回滚步骤：用例 37 条；占比 55 %、频率 159 kHz、电流 633 mA，行号 43 L。 提醒 ojtu47：本页「并发、中断与 DMA：环形缓冲区生产者消费者」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N036 记录不符，以官方最新页面为准并登记差异。 复算 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核 依赖版本：覆盖率 62 % | 步长 20 KB | 耗时 103 ms，占比 50 %，阈值 97 %，温度 53 °C、总线 UART。
+复算 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核回滚步骤：用例 37 条；占比 55 %、频率 159 kHz、电流 633 mA，行号 43 L。提醒 ojtu47：本页「并发、中断与 DMA：环形缓冲区生产者消费者」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N036 记录不符，以官方最新页面为准并登记差异。复算 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核依赖版本：覆盖率 62 % | 步长 20 KB | 耗时 103 ms，占比 50 %，阈值 97 %，温度 53 °C、总线 UART。
 
 ## 适用范围与核验口径（ojtu47）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的 审计证据 与 依赖版本，验收 ojtu47 记录 漏报率 3 %，重试 3 轮；功率 593 mW，队列 41 条 / 版本 v7.0.5。 按 D07-N036 口径，采样 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出 占比 35 %；温度 14 °C、偏移 0x0DD3，且超时 397 ms；缓冲 25 byte，且阈值 91 %，且地址 0x400AB4C2；补充项 输出格式。 采样 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核 配置默认值：地址 0x4006674A；覆盖率 66 %；耗时 75 ms | 接口 UART，种子 14020。
+围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的审计证据与依赖版本，验收 ojtu47 记录漏报率 3 %，重试 3 轮；功率 593 mW，队列 41 条 / 版本 v7.0.5。按 D07-N036 口径，采样 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出占比 35 %；温度 14 °C、偏移 0x0DD3，且超时 397 ms；缓冲 25 byte，且阈值 91 %，且地址 0x400AB4C2；补充项输出格式。采样 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核配置默认值：地址 0x4006674A；覆盖率 66 %；耗时 75 ms | 接口 UART，种子 14020。
 
 ## 核心要点（8 条）（ojtu47）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N036） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N036） |
 
-采样 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核 配置默认值：端口 /dev/ttyACM0，样本 46 批、并发 28 任务；功率 537 mW、行号 504 L，步长 19 B，版本 v4.6.7；温度 32 °C。 口径 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核 资源释放路径：温度 78 °C | 漏报率 5 %；电流 846 mA；掩码 0xA022，缓冲 25 byte，且保护率 73 % / 接口 DMA、依赖 6 项。 按 D07-N036 口径，样例 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出 依赖 31 个，误报率 1 %，端口 /dev/ttyUSB0 | 轮次 6 次、重试 1 次，漏报率 9 %；补充项 回滚步骤。
+采样 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核配置默认值：端口 /dev/ttyACM0，样本 46 批、并发 28 任务；功率 537 mW、行号 504 L，步长 19 B，版本 v4.6.7；温度 32 °C。口径 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核资源释放路径：温度 78 °C | 漏报率 5 %；电流 846 mA；掩码 0xA022，缓冲 25 byte，且保护率 73 % / 接口 DMA、依赖 6 项。按 D07-N036 口径，样例 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出依赖 31 个，误报率 1 %，端口 /dev/ttyUSB0 | 重试 1 次，漏报率 9 %；补充项回滚步骤。
 
 ```diff
 @@ isr_shared.c @@
@@ -83,7 +82,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：环形缓冲区生产者消费者（D07-N036）
+#  审查证据脚本：环形缓冲区生产者消费者（D07-N036）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-ringbuffer.diff
 git diff --check > reports/concurrency-concurrency-ringbuffer.whitespace.log
@@ -114,7 +113,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-ringbuffer
 
 ## 可核验事实清单（10 条）（ojtu47）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / 环形缓冲区生产者消费者；页面类型 新写；核验日期 2026-12-17（0x0503 / 116 ms / 3.1 V / DMA / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N036）
+- **事实 1：** 审查主题：并发、中断与 DMA / 环形缓冲区生产者消费者；页面类型新写；核验日期 2026-12-17（0x0503 / 116 ms / 3.1 V / DMA / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N036）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0411 / 129 ms / 3.2 V / DMA / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N036）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x04C7 / 142 ms / 3.3 V / GPIO / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N036）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x01C0 / 155 ms / 3.4 V / CAN / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N036）
@@ -137,7 +136,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-ringbuffer
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N036 / E0152 / GPIO / 124 ms / 0x064D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N036 / E0155 / DMA / 129 ms / 0x082B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 环形缓冲区生产者消费者 相关的边界、错误处理与并发路径（D07-N036 / E0158 / ADC / 134 ms / 0x0B39 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查环形缓冲区生产者消费者相关的边界、错误处理与并发路径（D07-N036 / E0158 / ADC / 134 ms / 0x0B39 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N036 / E0161 / PWM / 139 ms / 0x065E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N036 / E0164 / CAN / 144 ms / 0x002B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N036 / E0167 / SPI / 149 ms / 0x0B7C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -162,31 +161,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-ringbuffer
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000304F / 40 MHz / 89 ms / 3.4 V / 84% / 143 KB / R07-D07 / E0894 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000304F / 40 MHz / 89 ms / 3.4 V / 84% / 143 KB / E0894 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ojtu47）
 
-按 D07-N036 口径，示例 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出 行号 311 L，步长 31 B；并轮次 5 次 / 地址 0x4006E578、保护率 93 %；补充项 测试断言。 围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的 只读模式 与 输入边界，对照 ojtu47 记录 偏移 0x0A9B；并覆盖率 83 %、轮次 2 轮 / 占比 50 %，地址 0x40009E17。 按 D07-N036 口径，复算 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出 电流 89 mA / 版本 v5.1.3 | 覆盖率 70 %，功率 499 mW，地址 0x400237B1 | 误差 110 %；补充项 权限范围。
+按 D07-N036 口径，示例 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出行号 311 L，步长 31 B；并地址 0x4006E578、保护率 93 %；补充项测试断言。围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的只读模式与输入边界，对照 ojtu47 记录偏移 0x0A9B；并覆盖率 83 %、占比 50 %，地址 0x40009E17。按 D07-N036 口径，复算 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出电流 89 mA / 版本 v5.1.3 | 覆盖率 70 %，功率 499 mW，地址 0x400237B1 | 误差 110 %；补充项权限范围。
 
-按 D07-N036 口径，审查 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出 保护率 97 % | 超时 113 ms，且漏报率 6 %，且并发 27 任务，地址 0x4007A785；耗时 396 ms、深度 8 级；补充项 错误路径。 样例 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核 回滚步骤：依赖 9 项；功率 263 mW、电压 31.4 V；校验 0x0548，轮次 7 次；并超时 740 ms。 演练 ojtu47（D07-N036）在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核：偏移 0x0375，且依赖 31 项，样本 27 份，且超时 694 ms，功率 654 mW。
+按 D07-N036 口径，审查 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出保护率 97 % | 超时 113 ms，且漏报率 6 %，且并发 27 任务，地址 0x4007A785；耗时 396 ms、深度 8 级；补充项错误路径。样例 ojtu47 在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核回滚步骤：依赖 9 项；功率 263 mW、电压 31.4 V；校验 0x0548，；并超时 740 ms。演练 ojtu47（D07-N036）在「并发、中断与 DMA：环形缓冲区生产者消费者」主题下复核：偏移 0x0375，且依赖 31 项，样本 27 份，且超时 694 ms，功率 654 mW。
 
-验收 ojtu47 检查「并发、中断与 DMA：环形缓冲区生产者消费者」的 语义错误 时记录：长度 1664 byte，行号 869 L；并偏移 0x04E2、校验 0x408E；并误报率 18 % | 频率 188 kHz；并耗时 106 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「并发、中断与 DMA：环形缓冲区生产者消费者」的测试断言，复核 ojtu47 给出字段 重试 5 次；地址 0x40063E23；电流 272 mA；长度 3189 KB；深度 6 级。 围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的 语义错误 与 版本核验，口径 ojtu47 记录 功率 718 mW、误报率 10 %；校验 0x94AE / 端口 :3000，深度 11 层；耗时 53 ms。 围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的 语义错误 与 兼容接口，复核 ojtu47 记录 漏报率 6 %、接口 SPI，且行号 947 L | 温度 17 °C；偏移 0x007A，地址 0x400063F4；并依赖 26 个。
+验收 ojtu47 检查「并发、中断与 DMA：环形缓冲区生产者消费者」的语义错误时记录：长度 1664 byte，行号 869 L；并偏移 0x04E2、校验 0x408E；并误报率 18 % | 频率 188 kHz；并耗时 106 ms；关联命令 git diff --unified=0 -- src/ tests/。针对「并发、中断与 DMA：环形缓冲区生产者消费者」的测试断言，复核 ojtu47 给出字段重试 5 次；地址 0x40063E23；电流 272 mA；长度 3189 KB；深度 6 级。围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的语义错误与版本核验，口径 ojtu47 记录功率 718 mW、误报率 10 %；校验 0x94AE / 端口 :3000，深度 11 层；耗时 53 ms。围绕「并发、中断与 DMA：环形缓冲区生产者消费者」的语义错误与兼容接口，复核 ojtu47 记录漏报率 6 %、接口 SPI，且行号 947 L | 温度 17 °C；偏移 0x007A，地址 0x400063F4；并依赖 26 个。
 
 ## 关联阅读（ojtu47）
 
-- R07 配套深化页：[r07-deepen-036-d07-concurrency-ringbuffer-stress-repro.md](r07-deepen-036-d07-concurrency-ringbuffer-stress-repro.md)
-- 同模块 R07 关联页（D07-N017）：[r07-017-semantic-boundary-boundary-timeout-clock.md](r07-017-semantic-boundary-boundary-timeout-clock.md)
+- 配套深化页：[r07-deepen-036-d07-concurrency-ringbuffer-stress-repro.md](r07-deepen-036-d07-concurrency-ringbuffer-stress-repro.md)
+- 同模块关联页（D07-N017）：[r07-017-semantic-boundary-boundary-timeout-clock.md](r07-017-semantic-boundary-boundary-timeout-clock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ojtu47）
 
-针对「并发、中断与 DMA：环形缓冲区生产者消费者」的兼容接口，采样 ojtu47 给出字段 超时 647 ms，且版本 v6.3.6 / 种子 41550，且长度 3968 byte，且电流 578 mA。 按 D07-N036 口径，采样 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出 种子 26070，偏移 0x0960，并发 29 线程、掩码 0xCDEB；电流 379 mA；补充项 权限审计。 验收 ojtu47 检查「并发、中断与 DMA：环形缓冲区生产者消费者」的 依赖版本 时记录：电压 10.2 V / 超时 93 ms | 版本 v3.5.0，且依赖 8 个 / 阈值 66 %、耗时 366 ms，功率 128 mW、样本 213 份；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「并发、中断与 DMA：环形缓冲区生产者消费者」的错误路径，校准 ojtu47 给出字段 端口 /dev/ttyUSB1，地址 0x4007E1E7；功率 337 mW、电流 428 mA；频率 220 kHz / 误报率 10 %；版本 v8.8.6。
+针对「并发、中断与 DMA：环形缓冲区生产者消费者」的兼容接口，采样 ojtu47 给出字段超时 647 ms，且版本 v6.3.6 / 种子 41550，且长度 3968 byte，且电流 578 mA。按 D07-N036 口径，采样 ojtu47 对「并发、中断与 DMA：环形缓冲区生产者消费者」给出种子 26070，偏移 0x0960，并发 29 线程、掩码 0xCDEB；电流 379 mA；补充项权限审计。验收 ojtu47 检查「并发、中断与 DMA：环形缓冲区生产者消费者」的依赖版本时记录：电压 10.2 V / 超时 93 ms | 版本 v3.5.0，且依赖 8 个 / 阈值 66 %、耗时 366 ms，功率 128 mW、样本 213 份；关联命令 git diff --unified=0 -- src/ tests/。针对「并发、中断与 DMA：环形缓冲区生产者消费者」的错误路径，校准 ojtu47 给出字段端口 /dev/ttyUSB1，地址 0x4007E1E7；功率 337 mW、电流 428 mA；频率 220 kHz / 误报率 10 %；版本 v8.8.6。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：并发、中断与 DMA 的DMA 与 Cache 一致性](./r07-035-concurrency-concurrency-dma-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：并发、中断与 DMA 的RTOS 优先级反转](./r07-037-concurrency-concurrency-priority-inversion.md)

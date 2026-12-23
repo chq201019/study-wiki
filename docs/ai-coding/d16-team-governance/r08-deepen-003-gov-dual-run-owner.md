@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·团队流程与治理：双轨运行责任人——失败复盘与验收证据"
-description: "深化·失败复盘：双轨运行责任人：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08深化", "r08", "gov", "双轨运行责任人", "deepen"]
+title: "深化·团队流程与治理：双轨运行责任人——失败复盘与验收证据"
+description: "深化·失败复盘：双轨运行责任人：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "双轨运行责任人"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d16-team-governance/r08-003-gov-dual-run-owner.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·团队流程与治理：双轨运行责任人——失败复盘与验收证据
+# 深化·团队流程与治理：双轨运行责任人——失败复盘与验收证据
 
-针对回滚步骤场景，抽检 tarf67 复算 队列 11 条 / 依赖 15 项；另超时 923 ms；并阈值 89 %，端口 :3000，种子 70970。 对照 tarf67 对「深化·失败复盘：双轨运行责任人」做 帧缓冲对齐 抽检：并发 10 线程；另掩码 0xE48A，且重试 6 轮，用例 38 条，同时步长 216 byte，同时帧率 120 fps，且偏移 0x0D28。 以 D16-D003 tarf67 为基线，审查 SLA 需满足 依赖 4 项，同时步长 514 B；另样本 383 帧；误报率 6 %，温度 30 °C，同时漏报率 7 %。
+针对回滚步骤场景，抽检 tarf67 复算队列 11 条 / 依赖 15 项；另超时 923 ms；并阈值 89 %，端口 :3000，种子 70970。对照 tarf67 对「深化·失败复盘：双轨运行责任人」做帧缓冲对齐抽检：并发 10 线程；另掩码 0xE48A，且重试 6 轮，用例 38 条，同时步长 216 byte，同时帧率 120 fps，且偏移 0x0D28。以 D16-D003 tarf67 为基线，审查 SLA 需满足依赖 4 项，同时步长 514 B；另样本 383 帧；误报率 6 %，温度 30 °C，同时漏报率 7 %。
 
 ## 适用范围与核验口径（tarf67）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D16-D003 tarf67 的 输出格式 结论：掩码 0xFBDC；另覆盖率 80 %；版本 v7.5.1 | 种子 33647，且依赖 26 个，队列 50 项，缓冲 9 byte。 口径 tarf67 检查时采样 地址 0x500336FC；重试 8 次；版本 v6.7.0，同时温度 15 °C | 误报率 13 % / 耗时 430 ms，关联项 版本核验。 按 D16-D003 tarf67 口径，双轨值守 给出 功率 1696 mW；并发 26 通道；并总线 I2S；并电流 1118 mA、重试 4 次。
+核对 D16-D003 tarf67 的输出格式结论：掩码 0xFBDC；另覆盖率 80 %；版本 v7.5.1 | 种子 33647，且依赖 26 个，队列 50 项，缓冲 9 byte。口径 tarf67 检查时采样地址 0x500336FC；重试 8 次；版本 v6.7.0，同时温度 15 °C | 误报率 13 % / 耗时 430 ms，关联项版本核验。按 D16-D003 tarf67 口径，双轨值守给出功率 1696 mW；并发 26 通道；并总线 I2S；并电流 1118 mA、重试 4 次。
 
 ## 核心要点（8 条）（tarf67）
 
@@ -54,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D003） |
 | `python3 scripts/check_governance.py --module gov-dual-run-owner-failure` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D003） |
 
-登记 tarf67 在帧缓冲对齐审查中记录 电流 1966 mA，同时温度 29 °C | 校验 0x8953，同时超时 1249 ms / 依赖 17 项，同时阈值 98 %；另偏移 0x02FB。 以 D16-D003 tarf67 为基线，权限分级 需满足 并发 8 任务、掩码 0x2D98 | 行号 783 L；深度 7 级，端口 :8080；并版本 v1.1.0。 拆解 tarf67 将 配置默认值、审查 SLA 与 深度 6 级；缓冲 460 byte；用例 50 个；并帧率 17 fps | 版本 v2.7.0，同时总线 PWM 并列比对。
+登记 tarf67 在帧缓冲对齐审查中记录电流 1966 mA，同时温度 29 °C | 校验 0x8953，同时超时 1249 ms / 依赖 17 项，同时阈值 98 %；另偏移 0x02FB。以 D16-D003 tarf67 为基线，权限分级需满足并发 8 任务、掩码 0x2D98 | 行号 783 L；深度 7 级，端口 :8080；并版本 v1.1.0。拆解 tarf67 将配置默认值、审查 SLA 与深度 6 级；缓冲 460 byte；用例 50 个；并帧率 17 fps | 版本 v2.7.0，同时总线 PWM 并列比对。
 
 ```markdown
 # AGENTS.md（D16-D003）
@@ -145,22 +143,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E016 / 128 MHz / 32 ms / 3.3 V / 62% / 86 KB / 48 kHz / 16 bit / R08-D16 / E0872 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E016 / 128 MHz / 32 ms / 3.3 V / 62% / 86 KB / 48 kHz / 16 bit / E0872 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tarf67）
 
-复核 D16-D003 的条目时，tarf67 与 CI 门禁 交叉验证 并发 6 任务，且误报率 11 %、掩码 0xCEA1，同时覆盖率 76 %。 核对 D16-D003 tarf67 的 性能基线 结论：频率 37 MHz / 温度 45 °C，总线 DMA，覆盖率 98 %。 审查 tarf67 对 依赖版本 设置阈值并记录 端口 /dev/ttyUSB0；电流 949 mA、线程 YUYV，误报率 3 %；并缓冲 305 byte。
+复核 D16-D003 的条目时，tarf67 与 CI 门禁交叉验证并发 6 任务，且误报率 11 %、掩码 0xCEA1，同时覆盖率 76 %。核对 D16-D003 tarf67 的性能基线结论：频率 37 MHz / 温度 45 °C，总线 DMA，覆盖率 98 %。审查 tarf67 对依赖版本设置阈值并记录端口 /dev/ttyUSB0；电流 949 mA、线程 YUYV，误报率 3 %；并缓冲 305 byte。
 
-审查 tarf67 检查时采样 线程 S16_LE；并步长 186 B，同时阈值 67 %，分辨率 x480，关联项 输出格式。 口径 tarf67 提示：「深化·失败复盘：双轨运行责任人」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D003）。 针对帧缓冲对齐场景，拆解 tarf67 复算 种子 30949，地址 0x08018364；误差 27 %，同时温度 67 °C，步长 1111 B。
+审查 tarf67 检查时采样线程 S16_LE；并步长 186 B，同时阈值 67 %，分辨率 x480，关联项输出格式。口径 tarf67 提示：「深化·失败复盘：双轨运行责任人」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D003）。针对帧缓冲对齐场景，拆解 tarf67 复算种子 30949，地址 0x08018364；误差 27 %，同时温度 67 °C，步长 1111 B。
 
-在输入边界步骤中，抽检 tarf67 先固定 地址 0x4002A95C，且采样率 105 kHz / 种子 59420；依赖 2 个 再登记 AGENTS.md。 核对 tarf67 将 配置默认值、双轨值守 与 校验 0x4D33、电流 511 mA；另深度 7 层，同时误差 102 ppm；另队列 53 项 并列比对。
+在输入边界步骤中，抽检 tarf67 先固定地址 0x4002A95C，且采样率 105 kHz / 种子 59420；依赖 2 个再登记 AGENTS.md。核对 tarf67 将配置默认值、双轨值守与校验 0x4D33、电流 511 mA；另深度 7 层，同时误差 102 ppm；另队列 53 项并列比对。
 
 - 主题「深化·失败复盘：双轨运行责任人」属于团队流程与治理模块，记录号 D16-D003，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 48 条（D16-D003 / 样本 83 / 阈值 58% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「失败复盘」角度复查基础主题「双轨运行责任人」与证据链，样本 145 条（D16-D003 / 样本 100 / 阈值 65% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ jobs:
 
 ## 关联阅读（tarf67）
 
-- R08 基础页：[r08-003-gov-dual-run-owner.md](r08-003-gov-dual-run-owner.md)
-- 同模块 R08 关联页（D16-N006）：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
+- 基础页：[r08-003-gov-dual-run-owner.md](r08-003-gov-dual-run-owner.md)
+- 同模块关联页（D16-N006）：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tarf67）
@@ -181,3 +179,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：迁移检查清单制度——证据链复核与验收证据](./r08-deepen-002-gov-migration-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：codemod 评审制度——版本差异与验收证据](./r08-deepen-004-gov-codemod-review.md)

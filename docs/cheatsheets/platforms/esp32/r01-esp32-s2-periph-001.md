@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S2 外设/寄存器速查表：UART（ESP32-S2-WROOM · R01-001）"
-description: "ESP32-S2 外设/寄存器速查表：UART；适用 ESP32-S2-WROOM 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S2 外设/寄存器速查表：UART（ESP32-S2-WROOM）"
+description: "ESP32-S2 外设/寄存器速查表：UART；适用 ESP32-S2-WROOM 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-WROOM / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S2 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32-S2 外设/寄存器速查表：UART（ESP32-S2-WROOM · R01-001）
+# ESP32-S2 外设/寄存器速查表：UART（ESP32-S2-WROOM）
 
-> **适用型号/版本**：ESP32-S2（代表型号：ESP32-S2-WROOM）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S2（代表型号：ESP32-S2-WROOM）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-S2 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-S2 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-s2-periph-009](./r01-esp32-s2-periph-009.md)
+
+---
+
+**上一篇**：[ESP32-S2 错误码速查表：Guru Meditation Error: Core 0 pa](./r01-esp32-s2-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 外设/寄存器速查表：I2C（ESP32-S2-Saola-1](./r01-esp32-s2-periph-002.md)

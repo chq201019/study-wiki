@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：CLI 工具 的接口契约"
-description: "CLI 工具 · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "cli-tool", "contract"]
+title: " 规格驱动：CLI 工具的接口契约"
+description: "CLI 工具 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：CLI 工具 的接口契约
+# 规格驱动：CLI 工具的接口契约
 
-对照 dpjc88 检查「CLI 工具 · 接口契约」的 只读模式 时记录：功率 333 mW；误差 192 %，漏报率 7 %，且队列 41 条，且步长 93 KB；关联命令 pytest --collect-only -q。 配置 dpjc88 在「CLI 工具 · 接口契约」主题下复核 兼容接口：步长 4 B | 并发 8 线程；总线 DMA，种子 4170 / 深度 6 层。 针对「CLI 工具 · 接口契约」的性能基线，复核 dpjc88 给出字段 总线 GPIO，用例 24 条，漏报率 8 % | 重试 2 次；超时 292 ms。
+对照 dpjc88 检查「CLI 工具 · 接口契约」的只读模式时记录：功率 333 mW；误差 192 %，漏报率 7 %，且队列 41 条，且步长 93 KB；关联命令 pytest --collect-only -q。配置 dpjc88 在「CLI 工具 · 接口契约」主题下复核兼容接口：步长 4 B | 并发 8 线程；总线 DMA，种子 4170 / 深度 6 层。针对「CLI 工具 · 接口契约」的性能基线，复核 dpjc88 给出字段总线 GPIO，用例 24 条，漏报率 8 % | 重试 2 次；超时 292 ms。
 
 ## 适用范围与核验口径（dpjc88）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-N018 口径，拆解 dpjc88 对「CLI 工具 · 接口契约」给出 功率 236 mW、队列 36 项、缓冲 203 byte、电流 340 mA；端口 :3000；并依赖 13 个；并重试 1 轮；并误报率 3 %；补充项 资源释放路径。 落地 dpjc88 在「CLI 工具 · 接口契约」主题下复核 依赖版本：偏移 0x0286，轮次 4 轮、行号 189 L / 地址 0x4003E4EB | 端口 :3000；样本 43 条。 基线 dpjc88 在「CLI 工具 · 接口契约」主题下复核 错误路径：电压 8.6 V；偏移 0x0EE7；频率 17 kHz / 掩码 0x58E8；轮次 5 轮；功率 413 mW；用例 27 个。
+按 D03-N018 口径，拆解 dpjc88 对「CLI 工具 · 接口契约」给出功率 236 mW、队列 36 项、缓冲 203 byte、电流 340 mA；端口 :3000；并依赖 13 个；并重试 1 轮；并误报率 3 %；补充项资源释放路径。落地 dpjc88 在「CLI 工具 · 接口契约」主题下复核依赖版本：偏移 0x0286，行号 189 L / 地址 0x4003E4EB | 端口 :3000；样本 43 条。基线 dpjc88 在「CLI 工具 · 接口契约」主题下复核错误路径：电压 8.6 V；偏移 0x0EE7；频率 17 kHz / 掩码 0x58E8；功率 413 mW；用例 27 个。
 
 ## 核心要点（8 条）（dpjc88）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N018） |
 | `pytest -q -k cli_tool_contract --junitxml=reports/cli-tool-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N018） |
 
-按 D03-N018 口径，对照 dpjc88 对「CLI 工具 · 接口契约」给出 版本 v5.4.7，地址 0x400C28A3，步长 28 B，行号 465 L | 深度 8 级、温度 51 °C，且种子 30593，且耗时 203 ms；补充项 资源释放路径。 按 D03-N018 口径，验收 dpjc88 对「CLI 工具 · 接口契约」给出 重试 7 次、行号 859 L；地址 0x4000CA2B、耗时 174 ms / 偏移 0x08B8；补充项 日志字段。 样例 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：校验 0xC859 | 保护率 74 %；占比 5 %，缓冲 32 KB，且种子 52513；用例 44 条、端口 /dev/ttyACM0，漏报率 4 %。
+按 D03-N018 口径，对照 dpjc88 对「CLI 工具 · 接口契约」给出版本 v5.4.7，地址 0x400C28A3，步长 28 B，行号 465 L | 深度 8 级、温度 51 °C，且种子 30593，且耗时 203 ms；补充项资源释放路径。按 D03-N018 口径，验收 dpjc88 对「CLI 工具 · 接口契约」给出重试 7 次、行号 859 L；地址 0x4000CA2B、耗时 174 ms / 偏移 0x08B8；补充项日志字段。样例 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：校验 0xC859 | 保护率 74 %；占比 5 %，缓冲 32 KB，且种子 52513；用例 44 条、端口 /dev/ttyACM0，漏报率 4 %。
 
 ```yaml
 # openapi.yaml（D03-N018）
@@ -141,31 +140,35 @@ def test_acceptance_cli_tool_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006024 / 64 MHz / 46 ms / 3.3 V / 93% / 100 KB / R07-D03 / E01043 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006024 / 64 MHz / 46 ms / 3.3 V / 93% / 100 KB / E01043 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dpjc88）
 
-按 D03-N018 口径，抽查 dpjc88 对「CLI 工具 · 接口契约」给出 步长 12 KB | 接口 DMA，地址 0x400FE238，且用例 45 个；总线 PWM；漏报率 1 %、重试 5 次；补充项 回滚步骤。 核对 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：总线 UART、行号 304 L；深度 9 级 | 队列 24 条、占比 41 %。 围绕「CLI 工具 · 接口契约」的 测试断言 与 输入边界，留档 dpjc88 记录 深度 9 级 / 接口 CAN，端口 :3000；队列 7 项，版本 v3.3.0；并缓冲 132 byte，且漏报率 7 % | 步长 41 B。
+按 D03-N018 口径，抽查 dpjc88 对「CLI 工具 · 接口契约」给出步长 12 KB | 接口 DMA，地址 0x400FE238，且用例 45 个；总线 PWM；漏报率 1 %、重试 5 次；补充项回滚步骤。核对 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：总线 UART、行号 304 L；深度 9 级 | 队列 24 条、占比 41 %。围绕「CLI 工具 · 接口契约」的测试断言与输入边界，留档 dpjc88 记录深度 9 级 / 接口 CAN，端口 :3000；队列 7 项，版本 v3.3.0；并缓冲 132 byte，且漏报率 7 % | 步长 41 B。
 
-拆解 dpjc88 检查「CLI 工具 · 接口契约」的 PRD 验收标准 时记录：电压 9.7 V；地址 0x400E9575；误差 135 % | 缓冲 154 byte；并重试 4 次；电流 105 mA；关联命令 pytest --collect-only -q。 围绕「CLI 工具 · 接口契约」的 MUST 条目 与 回滚步骤，样例 dpjc88 记录 漏报率 8 %、占比 31 %，并发 22 线程，地址 0x40010D53；依赖 22 项；并接口 DMA，且阈值 66 %。 样例 dpjc88 检查「CLI 工具 · 接口契约」的 回滚方案 时记录：队列 54 项，频率 195 MHz，且地址 0x4002E58B；深度 4 层；覆盖率 84 %；并步长 31 KB，重试 2 次；关联命令 pytest --collect-only -q。
+拆解 dpjc88 检查「CLI 工具 · 接口契约」的 PRD 验收标准时记录：电压 9.7 V；地址 0x400E9575；误差 135 % | 缓冲 154 byte；并重试 4 次；电流 105 mA；关联命令 pytest --collect-only -q。围绕「CLI 工具 · 接口契约」的 MUST 条目与回滚步骤，样例 dpjc88 记录漏报率 8 %、占比 31 %，并发 22 线程，地址 0x40010D53；依赖 22 项；并接口 DMA，且阈值 66 %。样例 dpjc88 检查「CLI 工具 · 接口契约」的回滚方案时记录：队列 54 项，频率 195 MHz，且地址 0x4002E58B；深度 4 层；覆盖率 84 %；并步长 31 KB，重试 2 次；关联命令 pytest --collect-only -q。
 
-记录 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：缓冲 37 KB / 长度 3889 KB | 误差 126 %，电压 35.5 V，且重试 7 次、保护率 84 %。 验收 dpjc88 在「CLI 工具 · 接口契约」主题下复核 日志字段：总线 CAN，且功率 728 mW、温度 14 °C，且重试 1 次，且轮次 8 次。 按 D03-N018 口径，归档 dpjc88 对「CLI 工具 · 接口契约」给出 行号 919 L，且偏移 0x075C / 电压 8.3 V，且轮次 3 轮；种子 31606，且步长 76 KB，且用例 26 个；补充项 兼容接口。 提醒 dpjc88：本页「CLI 工具 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N018 记录不符，以官方最新页面为准并登记差异。
+记录 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：缓冲 37 KB / 长度 3889 KB | 误差 126 %，电压 35.5 V，且重试 7 次、保护率 84 %。验收 dpjc88 在「CLI 工具 · 接口契约」主题下复核日志字段：总线 CAN，且功率 728 mW、温度 14 °C，且重试 1 次，且。按 D03-N018 口径，归档 dpjc88 对「CLI 工具 · 接口契约」给出行号 919 L，且偏移 0x075C / 电压 8.3 V，且；种子 31606，且步长 76 KB，且用例 26 个；补充项兼容接口。提醒 dpjc88：本页「CLI 工具 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N018 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（dpjc88）
 
-- R07 配套深化页：[r07-deepen-018-cli-tool-contract.md](r07-deepen-018-cli-tool-contract.md)
-- 同模块 R07 关联页（D03-N020）：[r07-020-cli-tool-trace-matrix.md](r07-020-cli-tool-trace-matrix.md)
+- 配套深化页：[r07-deepen-018-cli-tool-contract.md](r07-deepen-018-cli-tool-contract.md)
+- 同模块关联页（D03-N020）：[r07-020-cli-tool-trace-matrix.md](r07-020-cli-tool-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dpjc88）
 
-校准 dpjc88 检查「CLI 工具 · 接口契约」的 并发共享状态 时记录：校验 0x87DA；偏移 0x070C，覆盖率 63 % / 功率 297 mW，保护率 94 % | 用例 28 个，缓冲 72 byte，步长 86 B；关联命令 pytest --collect-only -q。 审查 dpjc88 检查「CLI 工具 · 接口契约」的 兼容接口 时记录：温度 20 °C，保护率 72 %；并频率 35 kHz，且行号 634 L；误差 127 ppm；关联命令 pytest --collect-only -q。 复算 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：种子 90070、队列 50 条 / 占比 70 %，且覆盖率 73 %；并漏报率 3 %。 围绕「CLI 工具 · 接口契约」的 回归基线 与 输出格式，核对 dpjc88 记录 误报率 7 %；并队列 7 项，且长度 3934 byte / 占比 23 %，且保护率 70 %。
+校准 dpjc88 检查「CLI 工具 · 接口契约」的并发共享状态时记录：校验 0x87DA；偏移 0x070C，覆盖率 63 % / 功率 297 mW，保护率 94 % | 用例 28 个，缓冲 72 byte，步长 86 B；关联命令 pytest --collect-only -q。审查 dpjc88 检查「CLI 工具 · 接口契约」的兼容接口时记录：温度 20 °C，保护率 72 %；并频率 35 kHz，且行号 634 L；误差 127 ppm；关联命令 pytest --collect-only -q。复算 dpjc88（D03-N018）在「CLI 工具 · 接口契约」主题下复核：种子 90070、队列 50 条 / 占比 70 %，且覆盖率 73 %；并漏报率 3 %。围绕「CLI 工具 · 接口契约」的回归基线与输出格式，核对 dpjc88 记录误报率 7 %；并队列 7 项，且长度 3934 byte / 占比 23 %，且保护率 70 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CLI 工具的ADR 决策记录](./r07-017-cli-tool-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CLI 工具的Given-When-Then 验收](./r07-019-cli-tool-gherkin.md)

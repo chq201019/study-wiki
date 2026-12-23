@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 错误码速查表：SPI 接收溢出 OVR 与数据丢失（nRF5340 Audio DK · R03-002）"
-description: "nRF5340 错误码速查表：SPI 接收溢出 OVR 与数据丢失；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF5340 错误码速查表：SPI 接收溢出 OVR 与数据丢失（nRF5340 Audio DK）"
+description: "nRF5340 错误码速查表：SPI 接收溢出 OVR 与数据丢失；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf53"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf53"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 Audio DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 错误码速查表：SPI 接收溢出 OVR 与数据丢失（nRF5340 Audio DK · R03-002）
+# nRF5340 错误码速查表：SPI 接收溢出 OVR 与数据丢失（nRF5340 Audio DK）
 
-> **适用型号/版本**：nRF5340（代表：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：nRF5340（代表：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,9 +40,9 @@ sources:
 1. **总线定位与适用范围｜SPI 接收溢出 OVR 与数据丢失**：nRF5340（适用 nRF5340 Audio DK）以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为工具链，本表聚焦「SPI 接收溢出 OVR 与数据丢失」（SPI）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **SPI 接收溢出 OVR 与数据丢失｜错误域与排查总览**：nRF5340（nRF5340 Audio DK）在 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 下排查「SPI 接收溢出 OVR 与数据丢失」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；SPIM0–SPIM4（应用核，按封装/PS）；入口错误：NRF_ERROR_INVALID_STATE（SPIM 未初始化）。
 3. **SPI 接收溢出 OVR 与数据丢失｜典型错误与触发条件**：NRF_ERROR_INVALID_STATE（SPIM 未初始化）；NRF_ERROR_BUSY（SPIM 传输未结束）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
-4. **SPI 接收溢出 OVR 与数据丢失｜状态与寄存器定位**：设定前查验 NRF_ERROR_BUSY（SPIM 传输未结束） 与 EasyDMA 缓冲位于不可访问 RAM 区域 的状态/错误标志；SPIM_ENABLE、SPIM_PSEL.SCK 需回读；SPIM EVENTS_ENDRX 未触发（未清事件/未使能）。
+4. **SPI 接收溢出 OVR 与数据丢失｜状态与寄存器定位**：设定前查验 NRF_ERROR_BUSY（SPIM 传输未结束） 与 EasyDMA 缓冲位于不可访问 RAM 区域的状态/错误标志；SPIM_ENABLE、SPIM_PSEL.SCK 需回读；SPIM EVENTS_ENDRX 未触发（未清事件/未使能）。
 5. **SPI 接收溢出 OVR 与数据丢失｜电气与接线排查**：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（高发 3.0/3.3 V）；nRF5340 应用核与网络核外设独立：TWIM/SPIM/UARTE 选应用核实例并按 PS/Devicetree 设置 DPPIC 与引脚。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 接收溢出 OVR 与数据丢失｜时钟/波特率/位定时查验**：SPIM_PSEL.MOSI 与 nrfx_spim_xfer() 相应的时钟源/分频/采样点按数据手册重算；SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 接收溢出 OVR 与数据丢失｜时钟/波特率/位定时查验**：SPIM_PSEL.MOSI 与 nrfx_spim_xfer 相应的时钟源/分频/采样点按数据手册重算；SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 接收溢出 OVR 与数据丢失｜中断/DMA/标志清除边界**：EasyDMA 缓冲位于不可访问 RAM 区域；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 接收溢出 OVR 与数据丢失｜四类总线错误交叉区分**：同页还需区分 I2C：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）；UART：NRF_ERROR_BUSY（UARTE TX/RX 未完成）；CAN：MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 接收溢出 OVR 与数据丢失｜定位命令与日志**：west build -b nrf5340dk/nrf5340/cpuapp -p；west build -b nrf5340dk/nrf5340/cpunet -p；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · R03-002
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · 
  * 主题: SPI 接收溢出 OVR 与数据丢失 | 适用: nRF5340 Audio DK | SPIM + EasyDMA */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -82,7 +80,7 @@ void r03_spim_xfer(void) {
 
 ## 使用与核验建议
 
-处理 nRF5340（nRF5340 Audio DK）的「SPI 接收溢出 OVR 与数据丢失」时，把 NRF_ERROR_BUSY（SPIM 传输未结束） 作为入口、EasyDMA 缓冲位于不可访问 RAM 区域 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF5340（nRF5340 Audio DK）的「SPI 接收溢出 OVR 与数据丢失」时，把 NRF_ERROR_BUSY（SPIM 传输未结束） 作为入口、EasyDMA 缓冲位于不可访问 RAM 区域作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_spim_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「SPI 接收溢出 OVR 与数据丢失」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（nRF5340 Audio DK）：围绕「SPI 接收溢出 OVR 与数据丢失」在 NRF_ERROR_BUSY（SPIM 传输未结束） 上搭建最小复验，记录 `west build -b nrf5340dk/nrf5340/cpunet -p` 的输出，并比对 `SPIM_RXD.PTR` 的读回值。
-- 任务 B：以 EasyDMA 缓冲位于不可访问 RAM 区域 作交叉排查，对照 `SPIM_EVENTS_ENDRX` 与 `WS2812 灯带（PWM 驱动或 SPI）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 EasyDMA 缓冲位于不可访问 RAM 区域作交叉排查，对照 `SPIM_EVENTS_ENDRX` 与 `WS2812 灯带（PWM 驱动或 SPI）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_BUSY（SPIM 传输未结束）」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF5340 Audio DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 nRF5340 Audio DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | nRF5340 | nRF5340 Audio DK
+#  复核命令单 | nRF5340 | nRF5340 Audio DK
 # 主题: SPI 接收溢出 OVR 与数据丢失 | 总线: SPI | 焦点: NRF_ERROR_BUSY（SPIM 传输未结束）
 nrfutil device list
 west build -t menuconfig
 west --version
 west build -b nrf5340dk/nrf5340/cpuapp -p
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（PWM 驱动或 SPI）；DK 扩展排针 P0.25–P0.29（SPIM 按板级） | NRF_ERROR_BUSY（SPIM 传输未结束） / EasyDMA 缓冲位于不可访问 RAM 区域 复用与电平核对 | R03-002-P798 |
-| 寄存器与标志 | SPIM_PSEL.MISO / SPIM_FREQUENCY | 示例地址 0x4C；按 nRF5340 Product Specification v1.8 读回 | R03-002-R367 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T007 |
-| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（SPIM 未初始化） | 轮询超时 5 ms；清标志后重试并记录波形 | R03-002-E230 |
-| 复核命令与证据 | `nrfjprog --ids` | nRF5340 Audio DK；保留日志/抓包/寄存器读回 | R03-002-C989 |
+| 本页引脚组合 | WS2812 灯带（PWM 驱动或 SPI）；DK 扩展排针 P0.25–P0.29（SPIM 按板级） | NRF_ERROR_BUSY（SPIM 传输未结束） / EasyDMA 缓冲位于不可访问 RAM 区域复用与电平核对 | |
+| 寄存器与标志 | SPIM_PSEL.MISO / SPIM_FREQUENCY | 示例地址 0x4C；按 nRF5340 Product Specification v1.8 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（SPIM 未初始化） | 轮询超时 5 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | nRF5340 Audio DK；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：WS2812 灯带（PWM 驱动或 SPI） → SPIM_PSEL.MISO → NRF_ERROR_INVALID_STATE（SPIM 未初始化） → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-nrf53-spi-8548；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x60 0x14 0x96 0xA3` | SPI 命令/回读字节比对 | R03-002-V825 |
-| V2 | `0x9F 0x83 0x37 0x30 0x53` | SPI 命令/回读字节比对 | R03-002-V538 |
-| V3 | `0x9F 0xF3 0xF1 0xF6 0x60` | SPI 命令/回读字节比对 | R03-002-V493 |
-| V4 | `0x9F 0xCC 0x04 0xDD 0xCC` | SPI 命令/回读字节比对 | R03-002-V397 |
-| V5 | `0x9F 0x62 0x90 0xCE 0xF3` | SPI 命令/回读字节比对 | R03-002-V168 |
-| V6 | `0x9F 0x4B 0x4E 0xBA 0x1B` | SPI 命令/回读字节比对 | R03-002-V696 |
-| V7 | `0x9F 0xD6 0xD2 0xA7 0x03` | SPI 命令/回读字节比对 | R03-002-V968 |
-| V8 | `0x9F 0x1E 0x8B 0x9E 0x57` | SPI 命令/回读字节比对 | R03-002-V530 |
+| V1 | `0x9F 0x60 0x14 0x96 0xA3` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x83 0x37 0x30 0x53` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xF3 0xF1 0xF6 0x60` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xCC 0x04 0xDD 0xCC` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x62 0x90 0xCE 0xF3` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x4B 0x4E 0xBA 0x1B` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xD6 0xD2 0xA7 0x03` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x1E 0x8B 0x9E 0x57` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4C; SPEED=200000; BITRATE=375k; SAMPLE=83; TIMEOUT_MS=5
-echo 'R03-002 spi nrf53 896932'
+echo ' spi nrf53 896932'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-002 spi nrf53 896932'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-nrf53-error-003.md)
-- [上一轮同类速查表 R02](./r02-nrf53-error-002.md)
+- [相关速查表：（同系列同表型）](./r03-nrf53-error-003.md)
+- [上一轮同类速查表](./r02-nrf53-error-002.md)
+
+---
+
+**上一篇**：[nRF5340 错误码速查表：SPI 时钟过高/走线导致的误码（nRF5340-DK](./r03-nrf53-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 错误码速查表：SPI DMA 缓冲/缓存一致性错误（nRF5340 Dongle](./r03-nrf53-error-003.md)

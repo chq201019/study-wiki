@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 错误码速查表：CAN 仲裁丢失与优先级反转（MSP430G2553（DIP-20） · R03-007）"
-description: "MSP430G2 LaunchPad 错误码速查表：CAN 仲裁丢失与优先级反转；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 错误码速查表：CAN 仲裁丢失与优先级反转（MSP430G2553（DIP-20））"
+description: "MSP430G2 LaunchPad 错误码速查表：CAN 仲裁丢失与优先级反转；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/错误码"
   - "series/msp430g2"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "错误码"
 series: "msp430g2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2553（DIP-20） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 错误码速查表：CAN 仲裁丢失与优先级反转（MSP430G2553（DIP-20） · R03-007）
+# MSP430G2 LaunchPad 错误码速查表：CAN 仲裁丢失与优先级反转（MSP430G2553（DIP-20））
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 1. **总线定位与适用范围｜CAN 仲裁丢失与优先级反转**：MSP430G2 LaunchPad（适用 MSP430G2553（DIP-20））以 TI MSP430 GCC 14.2 为工具链，本篇聚焦「CAN 仲裁丢失与优先级反转」（CAN）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **CAN 仲裁丢失与优先级反转｜错误域与排查总览**：MSP430G2 LaunchPad（MSP430G2553（DIP-20））在 TI MSP430 GCC 14.2 下排查「CAN 仲裁丢失与优先级反转」时，先区分硬件接线/电平、设置寄存器、时钟/位定时、中断/DMA 与软件协议五类；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；入口错误：MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振）。
 3. **CAN 仲裁丢失与优先级反转｜典型错误与触发条件**：MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振）；CANINTF.TX0IF/RX0IF 未清导致重复中断。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
-4. **CAN 仲裁丢失与优先级反转｜状态与寄存器定位**：先比对 PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 与 CANINTF.TX0IF/RX0IF 未清导致重复中断 的状态/错误标志；CANCTRL、CNF1 需回读；EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）。
+4. **CAN 仲裁丢失与优先级反转｜状态与寄存器定位**：先比对 PxSEL0/PxSEL1 未配 SPI 引脚导致无波形与 CANINTF.TX0IF/RX0IF 未清导致重复中断的状态/错误标志；CANCTRL、CNF1 需回读；EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）。
 5. **CAN 仲裁丢失与优先级反转｜电气与接线排查**：1.8–3.6 V（LaunchPad 3.3 V）；经 3.3V CAN 收发器接总线，两端 120Ω 终端、共地。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
 6. **CAN 仲裁丢失与优先级反转｜时钟/波特率/位定时比对**：CNF2 与 SPI 读写 MCP2515 相应的时钟源/分频/采样点按数据手册重算；EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 常由时钟误差、预分频或晶振负载电容引起。
 7. **CAN 仲裁丢失与优先级反转｜中断/DMA/标志清除边界**：PxSEL0/PxSEL1 未配 SPI 引脚导致无波形；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · R03-007
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · 
  * 主题: CAN 仲裁丢失与优先级反转 | 适用: MSP430G2553（DIP-20） | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -82,7 +80,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-本页面向 MSP430G2 LaunchPad（MSP430G2553（DIP-20））的「CAN 仲裁丢失与优先级反转」场景，先锁定焦点资源 PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 与 CANINTF.TX0IF/RX0IF 未清导致重复中断，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 MSP430G2 LaunchPad（MSP430G2553（DIP-20））的「CAN 仲裁丢失与优先级反转」场景，先锁定焦点资源 PxSEL0/PxSEL1 未配 SPI 引脚导致无波形与 CANINTF.TX0IF/RX0IF 未清导致重复中断，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 仲裁丢失与优先级反转」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
-- 任务 A（MSP430G2553（DIP-20））：围绕「CAN 仲裁丢失与优先级反转」在 PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 上搭建最小测试，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并比对 `CANCTRL` 的读回值。
-- 任务 B：以 CANINTF.TX0IF/RX0IF 未清导致重复中断 作交叉排查，对照 `CNF1` 与 `I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 A（MSP430G2553（DIP-20））：围绕「CAN 仲裁丢失与优先级反转」在 PxSEL0/PxSEL1 未配 SPI 引脚导致无波形上搭建最小测试，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并比对 `CANCTRL` 的读回值。
+- 任务 B：以 CANINTF.TX0IF/RX0IF 未清导致重复中断作交叉排查，对照 `CNF1` 与 `I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
 # 主题: CAN 仲裁丢失与优先级反转 | 总线: CAN | 焦点: PxSEL0/PxSEL1 未配 SPI 引脚导致无波形
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；串口调试（USCI_A0 P1.1 TX/P1.2 RX 或 P1.4/P1.5） | PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 / CANINTF.TX0IF/RX0IF 未清导致重复中断 复用与电平核对 | R03-007-P239 |
-| 寄存器与标志 | CANCTRL / CNF2 | 示例地址 0x28；按 MSP430G2553 Datasheet SLAS735 读回 | R03-007-R854 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T053 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 24 ms；清标志后重试并记录波形 | R03-007-E620 |
-| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP430G2553（DIP-20）；保留日志/抓包/寄存器读回 | R03-007-C684 |
+| 本页引脚组合 | I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；串口调试（USCI_A0 P1.1 TX/P1.2 RX 或 P1.4/P1.5） | PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 / CANINTF.TX0IF/RX0IF 未清导致重复中断复用与电平核对 | |
+| 寄存器与标志 | CANCTRL / CNF2 | 示例地址 0x28；按 MSP430G2553 Datasheet SLAS735 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致重复中断 | 轮询超时 24 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP430G2553（DIP-20）；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C） → CANCTRL → CANINTF.TX0IF/RX0IF 未清导致重复中断 → `mspdebug rf2500 'prog firmware.elf'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-007-msp430g2-can-2876；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x49B DLC=7 EF 2A 14 0E 5B` | CAN 2.0B 收发抓包比对 | R03-007-V978 |
-| V2 | `ID 0x47E DLC=5 C5 F3 2F 77 21` | CAN 2.0B 收发抓包比对 | R03-007-V859 |
-| V3 | `ID 0x10F DLC=3 D5 A1 DA F1 B8` | CAN 2.0B 收发抓包比对 | R03-007-V146 |
-| V4 | `ID 0x5F5 DLC=1 70 6A A5 8C 4B` | CAN 2.0B 收发抓包比对 | R03-007-V255 |
-| V5 | `ID 0x356 DLC=2 48 5D 48 92 87` | CAN 2.0B 收发抓包比对 | R03-007-V660 |
-| V6 | `ID 0x371 DLC=4 9F 59 0D 60 1D` | CAN 2.0B 收发抓包比对 | R03-007-V889 |
-| V7 | `ID 0x62E DLC=6 11 6B F3 67 02` | CAN 2.0B 收发抓包比对 | R03-007-V279 |
-| V8 | `ID 0x1FC DLC=1 35 D8 2C 67 83` | CAN 2.0B 收发抓包比对 | R03-007-V265 |
+| V1 | `ID 0x49B DLC=7 EF 2A 14 0E 5B` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x47E DLC=5 C5 F3 2F 77 21` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x10F DLC=3 D5 A1 DA F1 B8` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x5F5 DLC=1 70 6A A5 8C 4B` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x356 DLC=2 48 5D 48 92 87` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x371 DLC=4 9F 59 0D 60 1D` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x62E DLC=6 11 6B F3 67 02` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x1FC DLC=1 35 D8 2C 67 83` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x28; SPEED=100000; BITRATE=375k; SAMPLE=77; TIMEOUT_MS=24
-echo 'R03-007 can msp430g2 047358'
+echo ' can msp430g2 047358'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-007 can msp430g2 047358'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-msp430g2-error-001.md)
-- [上一轮同类速查表 R02](./r02-msp430g2-error-007.md)
+- [相关速查表：（同系列同表型）](./r03-msp430g2-error-001.md)
+- [上一轮同类速查表](./r02-msp430g2-error-007.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 错误码速查表：CAN 过滤器/FIFO 溢出丢帧（MSP](./r03-msp430g2-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（](./r03-msp430g2-periph-001.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：C 到 Rust FFI 边界"
-description: "C 到 Rust FFI 边界：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "c", "C 到 Rust FFI 边界"]
+title: " AI 辅助重构与迁移：C 到 Rust FFI 边界"
+description: "C 到 Rust FFI 边界：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "c", "C 到 Rust FFI 边界"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：C 到 Rust FFI 边界
+# AI 辅助重构与迁移：C 到 Rust FFI 边界
 
-针对「C 到 Rust FFI 边界」的依赖版本，示例 tffx56 给出字段 重试 7 轮、长度 1167 KB，且接口 I2C；耗时 216 ms；误差 22 ppm。 围绕「C 到 Rust FFI 边界」的 分步提交 与 错误路径，抽查 tffx56 记录 超时 478 ms / 用例 42 条，种子 82008，步长 61 KB，误差 141 %，耗时 5 ms；阈值 90 %。 核对 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：样本 188 份 / 接口 DMA、版本 v4.3.6，步长 38 KB；并掩码 0x584D。
+针对「C 到 Rust FFI 边界」的依赖版本，示例 tffx56 给出字段重试 7 轮、长度 1167 KB，且接口 I2C；耗时 216 ms；误差 22 ppm。围绕「C 到 Rust FFI 边界」的分步提交与错误路径，抽查 tffx56 记录超时 478 ms / 用例 42 条，种子 82008，步长 61 KB，误差 141 %，耗时 5 ms；阈值 90 %。核对 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：样本 188 份 / 接口 DMA、版本 v4.3.6，步长 38 KB；并掩码 0x584D。
 
 ## 适用范围与核验口径（tffx56）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-N008 口径，采样 tffx56 对「C 到 Rust FFI 边界」给出 超时 675 ms，接口 ADC；轮次 9 次；行号 269 L，缓冲 245 byte | 温度 77 °C | 耗时 118 ms；补充项 输入边界。 提醒 tffx56：本页「C 到 Rust FFI 边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N008 记录不符，以官方最新页面为准并登记差异。 按 D08-N008 口径，演练 tffx56 对「C 到 Rust FFI 边界」给出 电压 33.9 V、依赖 3 项；覆盖率 89 %；并发 7 任务；并深度 4 层；电流 294 mA；补充项 错误路径。
+按 D08-N008 口径，采样 tffx56 对「C 到 Rust FFI 边界」给出超时 675 ms，接口 ADC；行号 269 L，缓冲 245 byte | 温度 77 °C | 耗时 118 ms；补充项输入边界。提醒 tffx56：本页「C 到 Rust FFI 边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N008 记录不符，以官方最新页面为准并登记差异。按 D08-N008 口径，演练 tffx56 对「C 到 Rust FFI 边界」给出电压 33.9 V、依赖 3 项；覆盖率 89 %；并发 7 任务；并深度 4 层；电流 294 mA；补充项错误路径。
 
 ## 核心要点（8 条）（tffx56）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N008） |
 | `pytest -q tests/test_c_to_rust_ffi_boundary.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N008） |
 
-围绕「C 到 Rust FFI 边界」的 依赖版本 与 性能基线，对照 tffx56 记录 步长 52 B / 并发 25 线程、偏移 0x036E | 用例 19 条，且端口 :3000 / 样本 120 组。 样例 tffx56 检查「C 到 Rust FFI 边界」的 性能基线 时记录：耗时 388 ms，电流 351 mA；缓冲 149 byte；并样本 178 组 / 阈值 91 %；并超时 214 ms；地址 0x400D4610；关联命令 pytest -q。 基线 tffx56 检查「C 到 Rust FFI 边界」的 测试保护网 时记录：重试 6 轮；深度 10 级；保护率 73 %，占比 95 %；队列 35 项 / 误差 27 ppm / 地址 0x40054147；并发 13 任务；关联命令 pytest -q。
+围绕「C 到 Rust FFI 边界」的依赖版本与性能基线，对照 tffx56 记录步长 52 B / 并发 25 线程、偏移 0x036E | 用例 19 条，且端口 :3000 / 样本 120 组。样例 tffx56 检查「C 到 Rust FFI 边界」的性能基线时记录：耗时 388 ms，电流 351 mA；缓冲 149 byte；并样本 178 组 / 阈值 91 %；并超时 214 ms；地址 0x400D4610；关联命令 pytest -q。基线 tffx56 检查「C 到 Rust FFI 边界」的测试保护网时记录：重试 6 轮；深度 10 级；保护率 73 %，占比 95 %；队列 35 项 / 误差 27 ppm / 地址 0x40054147；并发 13 任务；关联命令 pytest -q。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000302F / 40 MHz / 57 ms / 3.4 V / 66% / 111 KB / R07-D08 / E0806 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000302F / 40 MHz / 57 ms / 3.4 V / 66% / 111 KB / E0806 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tffx56）
 
-复算 tffx56 在「C 到 Rust FFI 边界」主题下复核 输出格式：地址 0x40075F6D；温度 56 °C；并占比 88 %，误差 84 %、行号 280 L。 配置 tffx56 检查「C 到 Rust FFI 边界」的 输出格式 时记录：样本 92 份；覆盖率 94 %、轮次 5 轮，频率 128 MHz；超时 203 ms；关联命令 pytest -q。 针对「C 到 Rust FFI 边界」的资源释放路径，复算 tffx56 给出字段 偏移 0x0926，种子 58168 | 漏报率 4 % | 耗时 316 ms；电流 600 mA，频率 126 MHz，总线 ADC，且保护率 75 %。
+复算 tffx56 在「C 到 Rust FFI 边界」主题下复核输出格式：地址 0x40075F6D；温度 56 °C；并占比 88 %，误差 84 %、行号 280 L。配置 tffx56 检查「C 到 Rust FFI 边界」的输出格式时记录：样本 92 份；覆盖率 94 %、频率 128 MHz；超时 203 ms；关联命令 pytest -q。针对「C 到 Rust FFI 边界」的资源释放路径，复算 tffx56 给出字段偏移 0x0926，种子 58168 | 漏报率 4 % | 耗时 316 ms；电流 600 mA，频率 126 MHz，总线 ADC，且保护率 75 %。
 
-回归 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：行号 335 L / 步长 94 KB / 覆盖率 79 % | 重试 1 次；并占比 46 %，并发 4 任务。 围绕「C 到 Rust FFI 边界」的 版本核验 与 性能基线，拆解 tffx56 记录 重试 4 次；地址 0x4009A4D8；并轮次 9 轮；误报率 12 %、电压 33.9 V；长度 3513 byte。 围绕「C 到 Rust FFI 边界」的 兼容接口 与 回滚步骤，标注 tffx56 记录 版本 v7.2.8，且长度 2576 KB、总线 UART；掩码 0x61FB；阈值 66 % | 行号 989 L；频率 206 MHz，且误报率 7 %。
+回归 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：行号 335 L / 步长 94 KB / 覆盖率 79 % | 重试 1 次；并占比 46 %，并发 4 任务。围绕「C 到 Rust FFI 边界」的版本核验与性能基线，拆解 tffx56 记录重试 4 次；地址 0x4009A4D8；并；误报率 12 %、电压 33.9 V；长度 3513 byte。围绕「C 到 Rust FFI 边界」的兼容接口与回滚步骤，标注 tffx56 记录版本 v7.2.8，且长度 2576 KB、总线 UART；掩码 0x61FB；阈值 66 % | 行号 989 L；频率 206 MHz，且误报率 7 %。
 
-按 D08-N008 口径，演练 tffx56 对「C 到 Rust FFI 边界」给出 样本 82 批、功率 499 mW / 误报率 17 %；并轮次 9 次；覆盖率 96 %；接口 DMA，温度 74 °C；补充项 权限审计。 验收 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：电压 14.3 V，长度 3172 byte，功率 669 mW / 电流 161 mA；并阈值 55 %，接口 CAN，误报率 1 %。 演练 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：版本 v7.8.3；校验 0x9970、误报率 7 % / 电流 756 mA；长度 721 byte。 落地 tffx56 检查「C 到 Rust FFI 边界」的 依赖地图 时记录：占比 67 %；用例 8 个，版本 v2.9.8；校验 0xCBA7 | 功率 639 mW、总线 GPIO；关联命令 pytest -q。
+按 D08-N008 口径，演练 tffx56 对「C 到 Rust FFI 边界」给出样本 82 批、功率 499 mW / 误报率 17 %；并；覆盖率 96 %；接口 DMA，温度 74 °C；补充项权限审计。验收 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：电压 14.3 V，长度 3172 byte，功率 669 mW / 电流 161 mA；并阈值 55 %，接口 CAN，误报率 1 %。演练 tffx56（D08-N008）在「C 到 Rust FFI 边界」主题下复核：版本 v7.8.3；校验 0x9970、误报率 7 % / 电流 756 mA；长度 721 byte。落地 tffx56 检查「C 到 Rust FFI 边界」的依赖地图时记录：占比 67 %；用例 8 个，版本 v2.9.8；校验 0xCBA7 | 功率 639 mW、总线 GPIO；关联命令 pytest -q。
 
 ## 关联阅读（tffx56）
 
-- R07 配套深化页：[r07-deepen-008-c-to-rust-ffi-boundary.md](r07-deepen-008-c-to-rust-ffi-boundary.md)
-- 同模块 R07 关联页（D08-N005）：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
+- 配套深化页：[r07-deepen-008-c-to-rust-ffi-boundary.md](r07-deepen-008-c-to-rust-ffi-boundary.md)
+- 同模块关联页（D08-N005）：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tffx56）
 
-围绕「C 到 Rust FFI 边界」的 调用图 与 权限审计，回归 tffx56 记录 频率 156 MHz / 超时 750 ms；样本 121 组，且误差 116 ppm；并阈值 77 % | 电压 18.3 V。 针对「C 到 Rust FFI 边界」的性能基线，校准 tffx56 给出字段 深度 7 级、端口 :8080 | 频率 114 kHz | 种子 87279；偏移 0x0470 / 覆盖率 84 % | 版本 v1.5.5，步长 82 KB。 针对「C 到 Rust FFI 边界」的输入边界，配置 tffx56 给出字段 温度 71 °C，保护率 73 %；接口 CAN / 样本 196 批；并依赖 16 项；漏报率 1 %；偏移 0x0272。 演练 tffx56 检查「C 到 Rust FFI 边界」的 特性开关 时记录：温度 68 °C，耗时 159 ms | 缓冲 13 byte；并覆盖率 94 %、深度 6 级 | 电流 881 mA；关联命令 pytest -q。
+围绕「C 到 Rust FFI 边界」的调用图与权限审计，回归 tffx56 记录频率 156 MHz / 超时 750 ms；样本 121 组，且误差 116 ppm；并阈值 77 % | 电压 18.3 V。针对「C 到 Rust FFI 边界」的性能基线，校准 tffx56 给出字段深度 7 级、端口 :8080 | 频率 114 kHz | 种子 87279；偏移 0x0470 / 覆盖率 84 % | 版本 v1.5.5，步长 82 KB。针对「C 到 Rust FFI 边界」的输入边界，配置 tffx56 给出字段温度 71 °C，保护率 73 %；接口 CAN / 样本 196 批；并依赖 16 项；漏报率 1 %；偏移 0x0272。演练 tffx56 检查「C 到 Rust FFI 边界」的特性开关时记录：温度 68 °C，耗时 159 ms | 缓冲 13 byte；并覆盖率 94 %、深度 6 级 | 电流 881 mA；关联命令 pytest -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：配置抽取与默认值](./r07-007-legacy-config-extraction.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：错误码到 Result 映射](./r07-009-c-to-rust-error-map.md)

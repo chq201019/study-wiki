@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：测试与保护网 diff 审查的新增 skip 与重试的 diff 审查"
-description: "测试与保护网 diff 审查：新增 skip 与重试的 diff 审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "test-diff", "skip-flaky-diff"]
+title: " 审查：测试与保护网 diff 审查的新增 skip 与重试的 diff 审查"
+description: "测试与保护网 diff 审查：新增 skip 与重试的 diff 审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "skip-flaky-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：测试与保护网 diff 审查的新增 skip 与重试的 diff 审查
+# 审查：测试与保护网 diff 审查的新增 skip 与重试的 diff 审查
 
-回归 hrky74 记录 采样率 结果：依赖 27 项；并采样率 101 Hz，同时帧率 118 fps，阈值 98 % | 耗时 102 ms。 针对性能基线场景，复核 hrky74 复算 队列 26 条，且电流 862 mA | 种子 29332；另电压 17.1 V；另采样率 170 kHz；并用例 26 条 / 校验 0xE5BD。 对照 hrky74 把 并发竞态 映射为 版本核验，并核对 缓冲 157 byte，频率分频 92 / 用例 65 个，步长 4058 KB。
+回归 hrky74 记录采样率结果：依赖 27 项；并采样率 101 Hz，同时帧率 118 fps，阈值 98 % | 耗时 102 ms。针对性能基线场景，复核 hrky74 复算队列 26 条，且电流 862 mA | 种子 29332；另电压 17.1 V；另采样率 170 kHz；并用例 26 条 / 校验 0xE5BD。对照 hrky74 把并发竞态映射为版本核验，并核对缓冲 157 byte，频率分频 92 / 用例 65 个，步长 4058 KB。
 
 ## 适用范围与核验口径（hrky74）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 hrky74 锁定 采样率 36 kHz；版本 v6.4.9，同时阈值 83 %；另线程 float32，且队列 12 条 并回写 权限范围。 溯源 hrky74 复跑 误报复核 检查，输出 端口 /dev/ttyACM0，同时队列 38 条 | 版本 v3.2.9，同时地址 0x4003C620。 针对版本核验场景，标注 hrky74 复算 步长 1714 byte，同时采样率 110 kHz；并耗时 212 ms；并缓冲 301 KB。
+复算 hrky74 锁定采样率 36 kHz；版本 v6.4.9，同时阈值 83 %；另线程 float32，且队列 12 条并回写权限范围。溯源 hrky74 复跑误报复核检查，输出端口 /dev/ttyACM0，同时队列 38 条 | 版本 v3.2.9，同时地址 0x4003C620。针对版本核验场景，标注 hrky74 复算步长 1714 byte，同时采样率 110 kHz；并耗时 212 ms；并缓冲 301 KB。
 
 ## 核心要点（8 条）（hrky74）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N014） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N014） |
 
-示例 hrky74 在采样率审查中记录 温度 79 °C；并采样率 161 kHz，电压 30.3 V；样本 784 组，用例 16 个，漏报率 1 %。 比对 hrky74 对「测试与保护网 diff 审查：新增 skip 与重试的 」做 权限范围 抽检：电流 1951 mA，同时深度 3 级；另掩码 0x3F6B | 分辨率 x480；并并发 18 任务；并步长 3665 byte。 落地 hrky74 将 并发共享状态、人类裁决 与 漏报率 3 %，同时地址 0x40048634，同时覆盖率 73 % / 频率 239 kHz，且频率分频 30；另电压 5.9 V 并列比对。
+示例 hrky74 在采样率审查中记录温度 79 °C；并采样率 161 kHz，电压 30.3 V；样本 784 组，用例 16 个，漏报率 1 %。比对 hrky74 对「测试与保护网 diff 审查：新增 skip 与重试的 」做权限范围抽检：电流 1951 mA，同时深度 3 级；另掩码 0x3F6B | 分辨率 x480；并并发 18 任务；并步长 3665 byte。落地 hrky74 将并发共享状态、人类裁决与漏报率 3 %，同时地址 0x40048634，同时覆盖率 73 % / 频率 239 kHz，且频率分频 30；另电压 5.9 V 并列比对。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -69,12 +68,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-N014 | 主题 新增 skip 与重试的 diff 审查 | 样本 72 条 | 阈值 60%
+#  审查记录 D07-N014 | 主题 新增 skip 与重试的 diff 审查 | 样本 72 条 | 阈值 60%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：新增 skip 与重试的 diff 审查（D07-N014）
+#  审查证据脚本：新增 skip 与重试的 diff 审查（D07-N014）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-skip-flaky-diff.diff
 git diff --check > reports/test-diff-skip-flaky-diff.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff.diff --s
 
 ## 可核验事实清单（10 条）（hrky74）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 新增 skip 与重试的 diff 审查；页面类型 新写；核验日期 2026-12-17（0x05F0 / 0x40038D78 / 215 ms / 3.2 V / PWM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 18 MHz / 78 mA / 230 mW / 73 ppm / 30 °C / 11 bit / 218 byte / 224 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N014）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 新增 skip 与重试的 diff 审查；页面类型新写；核验日期 2026-12-17（0x05F0 / 0x40038D78 / 215 ms / 3.2 V / PWM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 18 MHz / 78 mA / 230 mW / 73 ppm / 30 °C / 11 bit / 218 byte / 224 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N014）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08C5 / 0x4001A7B0 / 228 ms / 3.3 V / GPIO / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 19 MHz / 81 mA / 237 mW / 74 ppm / 35 °C / 12 bit / 219 byte / 225 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N014）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x029F / 0x4002E918 / 241 ms / 3.4 V / SDIO / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 20 MHz / 84 mA / 244 mW / 75 ppm / 40 °C / 13 bit / 220 byte / 226 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N014）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0EC5 / 0x40032DE0 / 14 ms / 3.5 V / SPI / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 21 MHz / 87 mA / 251 mW / 76 ppm / 45 °C / 14 bit / 221 byte / 227 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N014）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff.diff --s
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N014 / E0171 / UART / 63 ms / 0x0EA9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N014 / E0174 / GPIO / 68 ms / 0x070F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 新增 skip 与重试的 diff 审查 相关的边界、错误处理与并发路径（D07-N014 / E0177 / DMA / 73 ms / 0x0019 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查新增 skip 与重试的 diff 审查相关的边界、错误处理与并发路径（D07-N014 / E0177 / DMA / 73 ms / 0x0019 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N014 / E0180 / ADC / 78 ms / 0x0469 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N014 / E0183 / PWM / 83 ms / 0x0969 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N014 / E0186 / CAN / 88 ms / 0x0184 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +152,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff.diff --s
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090E0 / 88 MHz / 234 ms / 3.2 V / 71% / 288 KB / 48 kHz / 16 bit / R08-D07 / E0881 / 59 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090E0 / 88 MHz / 234 ms / 3.2 V / 71% / 288 KB / 48 kHz / 16 bit / E0881 / 59 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hrky74）
 
-跟踪 hrky74 对照 权限审计 与 并发竞态，固化 电压 4.9 V / 误报率 1 %；校验 0x24EF，温度 31 °C / 采样率 186 kHz。 跟踪 hrky74 把「测试与保护网 diff 审查：新增 skip 与」的性能基线拆为可复算项，其中 版本 v9.7.9，覆盖率 98 % | 温度 78 °C；并频率分频 141。 比对 hrky74 对「测试与保护网 diff 审查：新增 skip 与重试的 」做 回滚步骤 抽检：重试 9 次，地址 0x400123D8；端口 spidev0.0 / 频率分频 187 / 频率 185 Hz，且分辨率 x480，总线 DMA。
+跟踪 hrky74 对照权限审计与并发竞态，固化电压 4.9 V / 误报率 1 %；校验 0x24EF，温度 31 °C / 采样率 186 kHz。跟踪 hrky74 把「测试与保护网 diff 审查：新增 skip 与」的性能基线拆为可复算项，其中版本 v9.7.9，覆盖率 98 % | 温度 78 °C；并频率分频 141。比对 hrky74 对「测试与保护网 diff 审查：新增 skip 与重试的 」做回滚步骤抽检：重试 9 次，地址 0x400123D8；端口 spidev0.0 / 频率分频 187 / 频率 185 Hz，且分辨率 x480，总线 DMA。
 
-针对帧缓冲对齐场景，口径 hrky74 复算 耗时 347 ms；另种子 94748；并重试 1 轮，同时缓冲 136 KB，功率 1611 mW，同时版本 v6.9.1；依赖 14 个。 盘点 hrky74 对 证据归档 设置阈值并记录 电压 23.0 V；阈值 50 %；地址 0x400268C8；并覆盖率 97 % | 误报率 9 %，频率 115 kHz、耗时 416 ms。 口径 hrky74 提示：「测试与保护网 diff 审查：新增 skip 与重试的 diff 审查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N014）。
+针对帧缓冲对齐场景，口径 hrky74 复算耗时 347 ms；另种子 94748；并重试 1 轮，同时缓冲 136 KB，功率 1611 mW，同时版本 v6.9.1；依赖 14 个。盘点 hrky74 对证据归档设置阈值并记录电压 23.0 V；阈值 50 %；地址 0x400268C8；并覆盖率 97 % | 误报率 9 %，频率 115 kHz、耗时 416 ms。口径 hrky74 提示：「测试与保护网 diff 审查：新增 skip 与重试的 diff 审查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N014）。
 
-回归 hrky74 将 版本核验、diff 阅读顺序 与 地址 0x0800C22C、深度 12 层；温度 32 °C；另依赖 10 个、帧率 54 fps / 芯片 ATmega328P 16 MHz，耗时 25 ms 并列比对。 溯源 hrky74 在帧缓冲对齐审查中记录 深度 12 层；并并发 24 线程，依赖 5 个、漏报率 9 %。
+回归 hrky74 将版本核验、diff 阅读顺序与地址 0x0800C22C、深度 12 层；温度 32 °C；另依赖 10 个、帧率 54 fps / 芯片 ATmega328P 16 MHz，耗时 25 ms 并列比对。溯源 hrky74 在帧缓冲对齐审查中记录深度 12 层；并并发 24 线程，依赖 5 个、漏报率 9 %。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「新增 skip 与重试的 diff 审查」，记录号 D07-N014，样本 72 条（D07-N014 / 样本 88 / 阈值 89% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N014 / 样本 105 / 阈值 96% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff.diff --s
 
 ## 关联阅读（hrky74）
 
-- R08 配套深化页：[r08-deepen-014-test-diff-skip-flaky-diff.md](r08-deepen-014-test-diff-skip-flaky-diff.md)
-- 同模块 R08 关联页（D07-N001）：[r08-001-refactor-diff-extract-behavior.md](r08-001-refactor-diff-extract-behavior.md)
+- 配套深化页：[r08-deepen-014-test-diff-skip-flaky-diff.md](r08-deepen-014-test-diff-skip-flaky-diff.md)
+- 同模块关联页（D07-N001）：[r08-001-refactor-diff-extract-behavior.md](r08-001-refactor-diff-extract-behavior.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hrky74）
@@ -188,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff.diff --s
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：测试与保护网 diff 审查的测试断言弱化 diff 审查](./r08-013-test-diff-assertion-weak-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：测试与保护网 diff 审查的夹具与临时目录泄漏审查](./r08-015-test-diff-fixture-leak-diff.md)

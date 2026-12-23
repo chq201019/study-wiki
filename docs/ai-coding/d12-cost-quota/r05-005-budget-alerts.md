@@ -1,9 +1,8 @@
 ---
 title: "Wi-Fi 配网项目预算告警与熔断指南"
-description: "设置日/月/单任务预算阈值、告警渠道与超限熔断策略；结合 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "新写", "wifi-provision", "topic/wifi"]
+description: "设置日/月/单任务预算阈值、告警渠道与超限熔断策略；结合 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # Wi-Fi 配网项目预算告警与熔断指南
 
-「Wi-Fi 配网项目预算告警与熔断指南」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-005）。 本页按 预算告警与熔断 组织：验收命令为 `python3 tools/budget_check.py --project network-dbg --month 20…`，通过标准为「三档告警可触发」，核验日期 2026-12-16；算例口径 种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）。
+「Wi-Fi 配网项目预算告警与熔断指南」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-005）。本页按预算告警与熔断组织：验收命令为 `python3 tools/budget_check.py --project network-dbg --month 20…`，通过标准为「三档告警可触发」，核验日期 2026-12-16；算例口径种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）。
 
 ## 本页信息卡：Wi-Fi 配网项目预算告警与熔断指南（D12-new-005）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D12-new-005）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D12-new-005）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D12-new-005）
-- **事实 9：** 设置日/月/单任务预算阈值、告警渠道与超限熔断策略：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D12-new-005）
+- **事实 9：** 设置日/月/单任务预算阈值、告警渠道与超限熔断策略：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D12-new-005）
 - **事实 10：** 种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）（D12-new-005）
 
 ## 问题背景与适用边界：Wi-Fi 配网项目预算告警与熔断指南（D12-new-005）
 
-「Wi-Fi 配网项目预算告警与熔断指南」（D12-new-005）不假设读者记住手册细节，先把 Wi-Fi STA/AP 配网与断连 的寄存器/协议字段与 预算告警与熔断 的观测点放到同一证据目录（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（记录 S2620-1249/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2620-1249/2）
+「Wi-Fi 配网项目预算告警与熔断指南」（D12-new-005）不假设读者记住手册细节，先把 Wi-Fi STA/AP 配网与断连的寄存器/协议字段与预算告警与熔断的观测点放到同一证据目录（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（记录 S2620-1249/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2620-1249/2）
 
-将 实现计量聚合与熔断中间件 列为 D12-new-005 的必填证据（编号 S2620-1249）。 把以下内容写入 D12-new-005 的复现记录：阈值分 50%/80%/100% 三档，告警含项目、当前花费、消耗速率与预估耗尽时间。（D12-new-005）（S2620-1249）。 将 按团队/项目/任务维度聚合，避免个人隐藏消耗。（D12-new-005） 列为 D12-new-005 的必填证据（编号 S2620-1249）。
+将实现计量聚合与熔断中间件列为 D12-new-005 的必填证据（编号 S2620-1249）。把以下内容写入 D12-new-005 的复现记录：阈值分 50%/80%/100% 三档，告警含项目、当前花费、消耗速率与预估耗尽时间。（D12-new-005）（S2620-1249）。将按团队/项目/任务维度聚合，避免个人隐藏消耗。（D12-new-005） 列为 D12-new-005 的必填证据（编号 S2620-1249）。
 
-执行 预算告警与熔断 时注意：每月复核阈值是否合理并调整，记录变更。（D12-new-005）；最终由 D12-new-005 的清单核验（S2620-1249）。 面向 Wi-Fi STA/AP 配网与断连，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（D12-new-005）；若偏差超阈值，按 D12-new-005 的步骤回退（S2620-1249）。 示例值核对行（D12-new-005 / S2620-1249）：108 B、CRC16=0x6F7C、-75 dBm、退避 1 s、token 1540/340、费用 USD 0.00087。
+执行预算告警与熔断时注意：每月复核阈值是否合理并调整，记录变更。（D12-new-005）；最终由 D12-new-005 的清单核验（S2620-1249）。面向 Wi-Fi STA/AP 配网与断连，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（D12-new-005）；若偏差超阈值，按 D12-new-005 的步骤回退（S2620-1249）。示例值核对行（D12-new-005 / S2620-1249）：108 B、CRC16=0x6F7C、-75 dBm、退避 1 s、token 1540/340、费用 USD 0.00087。
 
-风险前置检查：告警无行动人被忽略；同时避免 熔断影响生产紧急任务。两项都要写成失败注入或回归用例（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（记录 S2620-1249/3） 验收以「三档告警可触发」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S2620-1249/4）
+风险前置检查：告警无行动人被忽略；同时避免熔断影响生产紧急任务。两项都要写成失败注入或回归用例（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（记录 S2620-1249/3） 验收以「三档告警可触发」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S2620-1249/4）
 
-本页证据要求写明：WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（D12-new-005），并据此记录 S2620-1249。 执行 预算告警与熔断 时注意：种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）（D12-new-005）；最终由 D12-new-005 的清单核验（S2620-1249）。 现场记录要点：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()；填写时附上 D12-new-005 与编号 S2620-1249。 对 D12-new-005 的预算口径（S2620-1249）：输入 1540 token、输出 340 token、折算 USD 0.00087；伴随 0x6F7C/108 B/-75 dBm/1 s 的复算参数。
+本页证据要求写明：WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（D12-new-005），并据此记录 S2620-1249。执行预算告警与熔断时注意：种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）（D12-new-005）；最终由 D12-new-005 的清单核验（S2620-1249）。现场记录要点：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage；填写时附上 D12-new-005 与编号 S2620-1249。对 D12-new-005 的预算口径（S2620-1249）：输入 1540 token、输出 340 token、折算 USD 0.00087；伴随 0x6F7C/108 B/-75 dBm/1 s 的复算参数。
 
-「Wi-Fi 配网项目预算告警与熔断指南」（D12-new-005）不假设读者记住手册细节，先把 Wi-Fi STA/AP 配网与断连 的寄存器/协议字段与 预算告警与熔断 的观测点放到同一证据目录（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（记录 S2620-1249/5） 记录 D12-new-005/S2620-1249 的示例参数：108 B 帧、0x6F7C 校验、-75 dBm、1 s 退避、1540/340 token（USD 0.00087）。 验收以「三档告警可触发」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S2620-1249/6）
+「Wi-Fi 配网项目预算告警与熔断指南」（D12-new-005）不假设读者记住手册细节，先把 Wi-Fi STA/AP 配网与断连的寄存器/协议字段与预算告警与熔断的观测点放到同一证据目录（补充：见「Wi-Fi 配网项目预算告警与熔断指南」）。（记录 S2620-1249/5） 记录 D12-new-005/S2620-1249 的示例参数：108 B 帧、0x6F7C 校验、-75 dBm、1 s 退避、1540/340 token（USD 0.00087）。验收以「三档告警可触发」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S2620-1249/6）
 
-围绕 D12-new-005，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器；该条对应记录编号 S2620-1249。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，典型故障现象：拿到 IP 后 DNS 解析失败；D12-new-005 的复跑结果记入 S2620-1249。 将 日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1 列为 D12-new-005 的必填证据（编号 S2620-1249）。
+围绕 D12-new-005，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器；该条对应记录编号 S2620-1249。从 Wi-Fi STA/AP 配网与断连的观测点出发，典型故障现象：拿到 IP 后 DNS 解析失败；D12-new-005 的复跑结果记入 S2620-1249。将日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1 列为 D12-new-005 的必填证据（编号 S2620-1249）。
 
 ## 落地步骤要点（8 条）（D12-new-005）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/budget_check.py --project network-dbg --month 20…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D12-new-005：对象 Wi-Fi STA/AP 配网与断连，方法 预算告警与熔断，验收命令 `python3 tools/budget_check.py --project network-dbg --month 20…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。 本页输入标识 budget-alerts，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）。
-3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。 核验口径 D12-new-005：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/budget_check.py --project network-dbg --month 20…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D12-new-005：先执行 `python3 tools/budget_check.py --project network-dbg --month 20…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D12-new-005）：三档告警可触发；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D12-new-005）：告警无行动人被忽略；次级风险 熔断影响生产紧急任务。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D12-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `python3 tools/budget_check.py --project network-dbg --month 20…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D12-new-005）：下次重跑 `python3 tools/budget_check.py --project network-dbg --month 20…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/budget_check.py --project network-dbg --month 20…` 的退出码/摘要，再决定是否修改配置或代码。记录 D12-new-005：对象 Wi-Fi STA/AP 配网与断连，方法预算告警与熔断，验收命令 `python3 tools/budget_check.py --project network-dbg --month 20…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。本页输入标识 budget-alerts，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087）。
+3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。核验口径 D12-new-005：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/budget_check.py --project network-dbg --month 20…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D12-new-005：先执行 `python3 tools/budget_check.py --project network-dbg --month 20…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D12-new-005）：三档告警可触发；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D12-new-005）：告警无行动人被忽略；次级风险熔断影响生产紧急任务。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D12-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `python3 tools/budget_check.py --project network-dbg --month 20…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D12-new-005）：下次重跑 `python3 tools/budget_check.py --project network-dbg --month 20…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D12-new-005）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 预算告警与熔断 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-005）。
+以下命令按 Wi-Fi STA/AP 配网与断连与预算告警与熔断的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-005）。
 
 ```bash
 python3 tools/budget_check.py --project network-dbg --month 2026-12
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D12-new-005）
 
-- **误区 1：** 把「告警无行动人被忽略」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-005）。 纠正：熔断影响生产紧急任务（记录 D12-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D12-new-005）。 纠正：只按 token 不按金额（记录 D12-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 熔断影响生产紧急任务，必须保留失败输出与 diff（D12-new-005）。 纠正：阈值从未复核（记录 D12-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087） 仅作口径说明，上板需仪器与环境记录（D12-new-005）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D12-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-005）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D12-new-005）。
+- **误区 1：** 把「告警无行动人被忽略」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-005）。纠正：熔断影响生产紧急任务（记录 D12-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D12-new-005）。纠正：只按 token 不按金额（记录 D12-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖熔断影响生产紧急任务，必须保留失败输出与 diff（D12-new-005）。纠正：阈值从未复核（记录 D12-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2620 示例：帧长 108 B、CRC16=0x6F7C、RSSI -75 dBm、退避 1 s、输入约 1540 token/输出约 340 token（示例单价折算 USD 0.00087） 仅作口径说明，上板需仪器与环境记录（D12-new-005）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D12-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-005）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D12-new-005）。
 
 ## 核对清单（D12-new-005）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D12-new-005）
 - [ ] 日志无 reason 201/202 连续刷屏（D12-new-005）
 - [ ] 已保存 `python3 tools/budget_check.py --project network-dbg --month 20…` 的原始输出、退出码与版本/日期（2026-12-16…（D12-new-005）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D12-new-005）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D12-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D12-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D12-new-005）
 
 ## 相关页面（D12-new-005）
 
-- R05 配套深化页：[r05-deepen-005-budget-alerts-team-seat.md](r05-deepen-005-budget-alerts-team-seat.md)
+- 配套深化页：[r05-deepen-005-budget-alerts-team-seat.md](r05-deepen-005-budget-alerts-team-seat.md)
 - 同模块关联：[r05-009-team-cost-allocation.md](r05-009-team-cost-allocation.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D12-new-005）
 
-以下来源用于「Wi-Fi 配网项目预算告警与熔断指南」R05 口径核对（记录 D12-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Wi-Fi 配网项目预算告警与熔断指南」 口径核对（记录 D12-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-005）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-005）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-005）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-005）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-005）
+
+---
+
+**上一篇**：[专题：批量调试任务成本（AT/UART）](./r05-004-batch-debug-jobs.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队配额池与分配：CoAP/Thread 实战](./r05-006-quota-pool-team.md)

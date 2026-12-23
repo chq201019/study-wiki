@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖（RK3568（Rock 3A / 泰山派） · R02-011）"
-description: "RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖；适用 RK3568（Rock 3A / 泰山派） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖（RK3568（Rock 3A / 泰山派））"
+description: "RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖；适用 RK3568（Rock 3A / 泰山派） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/rockchip"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3568（Rock 3A / 泰山派） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖（RK3568（Rock 3A / 泰山派） · R02-011）
+# RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖（RK3568（Rock 3A / 泰山派））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568（Rock 3A / 泰山派））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-011
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568（Rock 3A / 泰山派））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,33 +36,33 @@ sources:
 
 ## 12 个核心要点
 
-1. **按键上拉与硬件去抖 / 模块与平台匹配**：RK3568/RK3566/RK3588（RK3568（Rock 3A / 泰山派））接「按键上拉与硬件去抖」模块前，先核实模块供电/逻辑电平与 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 一致；本篇以 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
-2. **信号与电源接线表 · 按键上拉与硬件去抖**：模块 VCC/GND 与开发板共地，信号线接 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 或 继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑）；以免占用启动/程序存储/USB/调试引脚；UART 引脚（uartX_TX/RX 复用）、PWM 引脚（pwmXmY 复用） 可作候选但需查验复用。
+1. **按键上拉与硬件去抖 / 模块与平台匹配**：RK3568/RK3566/RK3588（RK3568（Rock 3A / 泰山派））接「按键上拉与硬件去抖」模块前，先核实模块供电/逻辑电平与 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 一致；本篇以舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
+2. **信号与电源接线表 · 按键上拉与硬件去抖**：模块 VCC/GND 与开发板共地，信号线接舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 或继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑）；以免占用启动/程序存储/USB/调试引脚；UART 引脚（uartX_TX/RX 复用）、PWM 引脚（pwmXmY 复用） 可作候选但需查验复用。
 3. **GPIO 设置与驱动方式（按键上拉与硬件去抖）**：GPIO_SWPORT_DDR_H/L（方向） 设置方向/上下拉/开漏/推挽；用户态经由 libgpiod 的 line 编号（不是 bank 表达式）访问，需先用 `gpioinfo` 看 line 名称/offset；sysfs /sys/class/gpio 已弃用且编号换算易错。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
 4. **按键上拉与硬件去抖｜中断与去抖接线**：Linux GPIO 中断：设备树 gpio-keys/gpio-leds/外设节点设置 `interrupt-parent = <&gpioX>; interrupts = <RK_Pxy IRQ_TYPE_EDGE_FALLING>;` 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚以免长线悬浮；典型中断源 timerfd（用户态定时），ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **按键上拉与硬件去抖 / 定时器/PWM 接线**：PWM 控制器（pwm-rockchip）经由 `/sys/class/pwm/pwmchipN` 暴露，通道数按 SoC TRM 与 DT；RK3568/RK3588 内置多路 PWM（pwm-rockchip 驱动），通道经由 DT 节点与 pinctrl 复用引出到排针（如 PWM3/PWM4 等，按板级原理图）；将模块控制脚接到相应定时器/PWM 通道，比对频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **电平转换与保护电路 · 按键上拉与硬件去抖**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
 7. **低功耗与唤醒接线（按键上拉与硬件去抖）**：Linux SBC 以 `poweroff`/`reboot`/suspend-to-RAM（若内核与 PMIC 支持）、关闭未用外设（HDMI/以太网/USB/PCIe）、CPU 调频（cpufreq/ondemand）、温控风扇策略；须低功耗唤醒的按键/传感器接到可唤醒引脚（参考 systemctl poweroff / reboot），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
-8. **按键上拉与硬件去抖｜多模块引脚冲突规划**：RTC 定时唤醒（/dev/rtc0 wakealarm） 与 看门狗守护（/dev/watchdog + systemd watchdog） 并运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 与 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
-9. **按键上拉与硬件去抖 / 上电与复位行为排查**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；电源 3.3V/5V/GND 排针引脚 等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
+8. **按键上拉与硬件去抖｜多模块引脚冲突规划**：RTC 定时唤醒（/dev/rtc0 wakealarm） 与看门狗守护（/dev/watchdog + systemd watchdog） 并运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 与舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
+9. **按键上拉与硬件去抖 / 上电与复位行为排查**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；电源 3.3V/5V/GND 排针引脚等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **调试与测量步骤 · 按键上拉与硬件去抖**：先断开负载测 VCC/GND/信号电平，再接模块用 wdctl / systemctl status watchdog（查看看门狗状态） 核实目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 rtc 节点 /dev/rtc0（hctosys/wakealarm） 设定与实测频率。
-11. **迁移与替换模块复核（按键上拉与硬件去抖）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
-12. **按键上拉与硬件去抖｜来源与核验边界**：核验日期 2026-12-16；基于 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图 与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
+11. **迁移与替换模块复核（按键上拉与硬件去抖）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+12. **按键上拉与硬件去抖｜来源与核验边界**：核验日期 2026-12-16；基于 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
 | 模块/场景 | 信号/引脚选择 | 电气与设置 | 注意事项 |
 | --- | --- | --- | --- |
 | RTC 定时唤醒（/dev/rtc0 wakealarm） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | 上拉/限流/去抖 | RK3568（Rock 3A / 泰山派）：复核引脚复用与 timerfd（用户态定时） 边界 |
-| 看门狗守护（/dev/watchdog + systemd watchdog） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | PWM 通道与频率 | RK3568（Rock 3A / 泰山派）：复核引脚复用与 rk808/rk806 PMIC 中断 边界 |
+| 看门狗守护（/dev/watchdog + systemd watchdog） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | PWM 通道与频率 | RK3568（Rock 3A / 泰山派）：复核引脚复用与 rk808/rk806 PMIC 中断边界 |
 | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | 独立供电共地 | RK3568（Rock 3A / 泰山派）：查验引脚复用与 gpio-keys 中断（设备树） 边界 |
-| 旋转编码器 EC11（两路 GPIO 中断 + 去抖） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | 续流/电平转换 | RK3568（Rock 3A / 泰山派）：查验引脚复用与 libgpiod gpiomon 边沿事件 边界 |
+| 旋转编码器 EC11（两路 GPIO 中断 + 去抖） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | 续流/电平转换 | RK3568（Rock 3A / 泰山派）：查验引脚复用与 libgpiod gpiomon 边沿事件边界 |
 | PWM 调光 LED（PWM 节点 + pinmux） | 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | ADC 分压与参考 | RK3568（Rock 3A / 泰山派）：查验引脚复用与 GPIO0–GPIO4 IRQ 汇总到 GIC 边界 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · RK3568（Rock 3A / 泰山派） · R02-011 | 主题: 按键上拉与硬件去抖
+# RK3568/RK3566/RK3588 · RK3568（Rock 3A / 泰山派） ·  | 主题: 按键上拉与硬件去抖
 # 焦点: 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） | 工具版本: libgpiod 2.x / Linux 6.6+
 wdctl / systemctl status watchdog（查看看门狗状态）
 dmesg | grep -i pinctrl
@@ -74,35 +72,35 @@ uname -r
 
 ## 使用与核验建议
 
-围绕 RK3568/RK3566/RK3588 的「按键上拉与硬件去抖」，先在实板或仿真中复验 舵机 SG90（50 Hz PWM，需外部 5V 供电共地），再对照 继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RK3568/RK3566/RK3588 的「按键上拉与硬件去抖」，先在实板或仿真中复验舵机 SG90（50 Hz PWM，需外部 5V 供电共地），再对照继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - pwmchip export 报 EINVAL/EBUSY（pwm 节点未启用或引脚未 pinmux）。
 - 写 duty_cycle 报 EINVAL（period/duty 顺序或范围错误）。
 - 设备树编译失败（dtc: ERROR (phandle_references)）。
-- 复现边界：R02-011 的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「按键上拉与硬件去抖」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-011）
+## 实作任务单
 
-- 任务 A（RK3568（Rock 3A / 泰山派））：围绕「按键上拉与硬件去抖」在 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 上搭建最小测试，记录 `ls /sys/class/pwm/` 的输出，并复核 `GPIO_SWPORT_DDR_H/L（方向）` 的读回值。
-- 任务 B：以 继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 作交叉复核，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `pwm-rockchip 中断` 复核周期、触发沿与标志清除，记录 R02-011 实测波形。
+- 任务 A（RK3568（Rock 3A / 泰山派））：围绕「按键上拉与硬件去抖」在舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 上搭建最小测试，记录 `ls /sys/class/pwm/` 的输出，并复核 `GPIO_SWPORT_DDR_H/L（方向）` 的读回值。
+- 任务 B：以继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 作交叉复核，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `pwm-rockchip 中断` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED）」边界场景，按本页定位步骤排查并用 `cat /sys/class/gpio/gpiochip0/label` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-011｜核验人/日期：______。
+- 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-011 复核命令单 | RK3568/RK3566/RK3588 | RK3568（Rock 3A / 泰山派）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3568（Rock 3A / 泰山派）
 # 主题: 按键上拉与硬件去抖 | 焦点: 舵机 SG90（50 Hz PWM，需外部 5V 供电共地）
 dmesg | grep -i pinctrl
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R02-011 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -112,7 +110,7 @@ echo 'verify R02-011 done'
 - Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图
 - libgpiod 2.1.x / Linux gpio+pwm 子系统文档
 
-- 口径说明：核验口径：RK3568/RK3566/RK3588 的 舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 与 继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 相关数据来自 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+- 口径说明：核验口径：RK3568/RK3566/RK3588 的舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 与继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 相关数据来自 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
 
 ## 相关速查表与入口
 
@@ -121,4 +119,8 @@ echo 'verify R02-011 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-012（同系列同表型）](./r02-rockchip-wiring-012.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-wiring-012.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线（RK356](./r02-rockchip-wiring-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 模块接线速查表：旋转编码器 EC11 接线（RK356](./r02-rockchip-wiring-012.md)

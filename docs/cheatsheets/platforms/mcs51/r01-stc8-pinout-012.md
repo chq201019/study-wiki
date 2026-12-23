@@ -1,15 +1,13 @@
 ---
-title: "STC8 引脚映射速查表：晶振/IRC 引脚（STC8H4K64TL · R01-012）"
-description: "STC8 引脚映射速查表：晶振/IRC 引脚；适用 STC8H4K64TL 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 引脚映射速查表：晶振/IRC 引脚（STC8H4K64TL）"
+description: "STC8 引脚映射速查表：晶振/IRC 引脚；适用 STC8H4K64TL 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H4K64TL / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC8 引脚映射速查表：晶振/IRC 引脚（STC8H4K64TL · R01-012）
+# STC8 引脚映射速查表：晶振/IRC 引脚（STC8H4K64TL）
 
-> **适用型号/版本**：STC8（代表型号：STC8H4K64TL）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H4K64TL）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **P0.0–P0.7**：复用/功能为 P0 端口 / 推挽、准双向、开漏、高阻可配；电气与使用约束：通过 PnM1/PnM0 配置模式；5V/3.3V 按供电；复位默认准双向。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **低功耗/唤醒（STC8）**（1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻）：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **PWM (15-bit)** 支持 PWMCFG / PWMCR / PWMCKS / PWMxT1/T2 / PWMxCR；边界条件：STC8H 增强 PWM 支持多通道、死区、刹车；寄存器组较复杂；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **PWM 输出引脚**：复用/功能为 增强 PWM 通道（PWM0–PWMx，按型号）；电气与使用约束：PWMCFG/PWMCR/PWMCKS/PWMxT1/T2/PWMxCR；引脚映射查手册；死区/刹车配置。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+7. **PWM 输出引脚**：复用/功能为增强 PWM 通道（PWM0–PWMx，按型号）；电气与使用约束：PWMCFG/PWMCR/PWMCKS/PWMxT1/T2/PWMxCR；引脚映射查手册；死区/刹车配置。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **看门狗 / 低功耗**（WDT_CONTR / PCON / PCON2）：WDT 溢出复位；空闲/掉电模式唤醒源配置，注意下载时 WDT 影响；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **P6 / P7 端口** 支持 STC8H8K64U 等大引脚封装扩展 IO；边界条件：PDIP40/LQFP48/LQFP64 引出不同，核对封装引脚图；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **P1.0–P1.7**：复用/功能为 P1 端口 / ADC0–ADC7 / SPI / I2C / PWM；电气与使用约束：STC8H ADC 12-bit；P1.4/P1.5 可作硬件 I2C SDA/SCL（按型号）。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc8-pinout-001](./r01-stc8-pinout-001.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：P0.0–P0.7（STC8A8K64S4A12）](./r01-stc8-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 引脚映射速查表：PWM/定时器资源（STC8）（STC8H8K64U](./r01-stc8-pinout-013.md)

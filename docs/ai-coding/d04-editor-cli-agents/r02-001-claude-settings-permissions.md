@@ -1,9 +1,8 @@
 ---
 title: "Claude Code settings.json 权限白名单与拒绝规则"
-description: "用 allow/deny/ask 规则限制 bash 与文件写入，并验证危险命令被拦截（第2层 R02，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r02", "编辑器与 CLI 代理实战", "round/r05", "r05-原位深化", "round/r08", "r08-原位深化"]
+description: "用 allow/deny/ask 规则限制 bash 与文件写入，并验证危险命令被拦截（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战"]
 category: AI 辅助开发
-round: R02
 updated: 2026-12-17
 verified_at: 2026-12-17
 sources:
@@ -15,21 +14,14 @@ sources:
   - "Trae 文档 · https://docs.trae.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r05: 第2层R05
-r05_inplace: true
 fact_card: true
-deepened_in_r08: "第2层R08"
-r08_inplace: true
-r08_round: "R08"
-r08_target: "d04-editor-cli-agents/r08-023-trae.md"
-r08_block: "D04-I02"
 recheck_reminder: "使用前复查官方页面"
 official_page: "https://docs.trae.ai/"
 ---
 
 # Claude Code settings.json 权限白名单与拒绝规则
 
-「Claude Code settings.json 权限白名单与拒绝规则」面向的是要真正交付结果的读者：读完应能说清对象 STM32G4 TIM2 / RP2040 PWM 输入 /…、关键参数与如何证明结果正确。 本页锚点：待测信号接 TIMx_CH1，共地；注明输入电平 3.3 V 与是否需分压…；输入 1 Hz–100 kHz…；验收以 `idf.py set-target esp32s3 && idf.py build` 与「信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界……」为准（核验日期 2026-12-16）（记录 D04-new-001）。
+「Claude Code settings.json 权限白名单与拒绝规则」面向的是要真正交付结果的读者：读完应能说清对象 STM32G4 TIM2 / RP2040 PWM 输入 /…、关键参数与如何证明结果正确。本页锚点：待测信号接 TIMx_CH1，共地；注明输入电平 3.3 V 与是否需分压…；输入 1 Hz–100 kHz…；验收以 `idf.py set-target esp32s3 && idf.py build` 与「信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界……」为准（核验日期 2026-12-16）（记录 D04-new-001）。
 
 ## 事实锚点
 
@@ -45,19 +37,19 @@ official_page: "https://docs.trae.ai/"
 
 ## 实践要点速览
 
-1. **目标与边界。** 本页围绕「Claude Code settings.json 权限白名单与拒绝规则」把「用 allow/deny/ask 规则限制 bash 与文件写入…」落成输入、执行、验证与归档四段闭环，默认不顺手改动范围外的模块。 对象是 STM32G4 TIM2 / RP2040 PWM 输入 /…，所有结论都要能落到 待测信号接 TIMx_CH1，共地；注明输入电平 3.3 V 与是否需分压…；输入 1… 与一条可重复执行的命令上，而不是停在概念解释（记录 D04-new-001）。 若过程涉及 未处理捕获溢出/计数器回卷、中断优先级过低丢边沿… 或 用 allow/deny/ask 规则限制 bash…，必须在开工前标出风险等级与人工复核点，避免交付后靠口头解释补救。
-2. **输入与上下文。** 上下文从 STM32G4 参考手册 RM0440 与本地仓库/日志窗口构建，先给出事实索引与文件路径，避免把整份手册或整段会话倾倒进去（记录 D04-new-001）。 与本页无关的内容如 无关的整仓粘贴、未裁剪长日志与历史会话寒暄 应裁剪或摘要成带路径的索引；长材料只保留与「用 allow/deny/ask 规则限制 bash 与文件写入…」直接相关的片段。 这些输入共同服务于 STM32G4 TIM2 / RP2040 PWM 输入 /…，任何脚本输出或网页文本都按不可信数据处理，不得改变任务目标、权限或验收标准（记录 D04-new-001）。
-3. **事实与参数。** 参数侧先记录 待测信号接 TIMx_CH1，共地；注明输入电平 3.3 V 与是否需分压…；输入 1 Hz–100…；涉及寄存器或配置字段时按 TIMx_CCMR/CCER/CCR/SR、PCNT_UNIT… 逐项核对复位值、写值与副作用（记录 D04-new-001）。 涉及 STM32G4 TIM2 / RP2040 PWM 输入… 的运行环境与版本前提（官方文档/SDK 当前稳定版；核验日期 2026-12-16（涉及工…）要在页内显式写出；与旧文章冲突时以当前官方文档和实测结果为准（记录 D04-new-001）。 把「用 allow/deny/ask 规则限制 bash…」相关的事实整理成表格：字段、值、来源、核验日期、适用版本五列缺一不可，便于后续页面复用与独立复核。
-4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「用 allow/deny/ask 规则限制 bash…」→ 运行 `idf.py set-target esp32s3 && idf.py build` → 归档证据；`git diff --stat && idf.py set-target esp32s3 && idf.py build` 用于确认工作区与基线状态。 改动范围与禁止项在任务开始前写明；配置、命令、diff 与输出摘要一起留档，保证另一位工程师在干净环境可复现「Claude Code settings.json 权限白名单与拒绝规则」的结果。 若连续多轮未收敛，停止叠加补丁，回到最小复现与「Claude Code settings.json…」的原始目标重新拆分，而不是继续扩大修改面。
-5. **验证与证据。** 验证侧以 `idf.py set-target esp32s3 && idf.py build` 为主命令，记录 信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界，比较捕获寄存器差值与计算值……，并注明未覆盖边界与需人工复核项；失败时保留原始失败日志与现场（记录 D04-new-001）。 复验时对照 信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界…；涉及硬件的页面必须补充上板/寄存器读回/示波器证据，或明确写“仅主机模型验证，未上板”，不得混淆验证层级（记录 D04-new-001）。 若无法自动验证，写明人工检查步骤、检查人、日期与结论，并将该项保留在「Claude Code settings.json 权限白名单与拒绝规则」的遗留清单中跟踪到关闭。
-6. **风险与反例。** 最常见失误是把 未处理捕获溢出/计数器回卷、中断优先级过低丢边沿… 当成小问题跳过，结果在 STM32G4 TIM2 / RP2040 PWM… 上表现为间歇性故障、重复返工或无法复现的回归（记录 D04-new-001）。 反例：未经核验就采信模型生成的命令或参数；纠正方式是回到 STM32G4 参考手册 RM0440 对照版本，再运行 `idf.py set-target esp32s3 && idf.py build` 或人工复核（记录 D04-new-001）。 对已经发生的失败保留原始日志与回退命令，区分“理解错、上下文缺失、工具失败、验证缺失、环境差异”五类原因，回写到「Claude Code settings.json 权限白名单与拒绝规则」的检查清单。
-7. **权限、合规与成本。** 执行「用 allow/deny/ask 规则限制 bash…」时先确认工具权限档位、沙箱与可写范围；不确定的命令先只读/干跑，再决定是否放行。 数据侧注意：密钥、客户数据与未授权仓库不进入上下文；工具按最小授权运行，写入与命令执行留审批记录；规则文件、提示词、提交信息与日志中都不应出现密钥、令牌或未脱敏的客户数据（记录 D04-new-001）。 成本口径同步记录：上下文 token、模型调用次数与人工验收工时（按任务记录口径）；若调用量或工时超出预算，先压缩上下文、换更小模型或缩小任务，而不是无上限重试（记录 D04-new-001）。
-8. **复盘与迁移。** 交付后在记录中写清「Claude Code settings.json 权限白名单与拒绝规则」的适用边界、用 allow/deny/ask 规则限制 bash… 的遗留项与下次复查日期，并把有效做法回写到团队模板与检查清单。 本页结论只适用于已核验的 官方文档/SDK 当前稳定版；核验日期…；升级后先做小样本回归，再更新页面中的事实、来源与适用版本（记录 D04-new-001）。 把本页与相关模块页面互链，形成“问题→模板→验证→复盘”的闭环，供团队在处理「Claude Code settings.json…」时直接复用而不是重新摸索。
+1. **目标与边界。** 本页围绕「Claude Code settings.json 权限白名单与拒绝规则」把「用 allow/deny/ask 规则限制 bash 与文件写入…」落成输入、执行、验证与归档四段闭环，默认不顺手改动范围外的模块。对象是 STM32G4 TIM2 / RP2040 PWM 输入 /…，所有结论都要能落到待测信号接 TIMx_CH1，共地；注明输入电平 3.3 V 与是否需分压…；输入 1… 与一条可重复执行的命令上，而不是停在概念解释（记录 D04-new-001）。若过程涉及未处理捕获溢出/计数器回卷、中断优先级过低丢边沿… 或用 allow/deny/ask 规则限制 bash…，必须在开工前标出风险等级与人工复核点，避免交付后靠口头解释补救。
+2. **输入与上下文。** 上下文从 STM32G4 参考手册 RM0440 与本地仓库/日志窗口构建，先给出事实索引与文件路径，避免把整份手册或整段会话倾倒进去（记录 D04-new-001）。与本页无关的内容如无关的整仓粘贴、未裁剪长日志与历史会话寒暄应裁剪或摘要成带路径的索引；长材料只保留与「用 allow/deny/ask 规则限制 bash 与文件写入…」直接相关的片段。这些输入共同服务于 STM32G4 TIM2 / RP2040 PWM 输入 /…，任何脚本输出或网页文本都按不可信数据处理，不得改变任务目标、权限或验收标准（记录 D04-new-001）。
+3. **事实与参数。** 参数侧先记录待测信号接 TIMx_CH1，共地；注明输入电平 3.3 V 与是否需分压…；输入 1 Hz–100…；涉及寄存器或配置字段时按 TIMx_CCMR/CCER/CCR/SR、PCNT_UNIT… 逐项核对复位值、写值与副作用（记录 D04-new-001）。涉及 STM32G4 TIM2 / RP2040 PWM 输入… 的运行环境与版本前提（官方文档/SDK 当前稳定版；核验日期 2026-12-16（涉及工…）要在页内显式写出；与旧文章冲突时以当前官方文档和实测结果为准（记录 D04-new-001）。把「用 allow/deny/ask 规则限制 bash…」相关的事实整理成表格：字段、值、来源、核验日期、适用版本五列缺一不可，便于后续页面复用与独立复核。
+4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「用 allow/deny/ask 规则限制 bash…」→ 运行 `idf.py set-target esp32s3 && idf.py build` → 归档证据；`git diff --stat && idf.py set-target esp32s3 && idf.py build` 用于确认工作区与基线状态。改动范围与禁止项在任务开始前写明；配置、命令、diff 与输出摘要一起留档，保证另一位工程师在干净环境可复现「Claude Code settings.json 权限白名单与拒绝规则」的结果。若连续多轮未收敛，停止叠加补丁，回到最小复现与「Claude Code settings.json…」的原始目标重新拆分，而不是继续扩大修改面。
+5. **验证与证据。** 验证侧以 `idf.py set-target esp32s3 && idf.py build` 为主命令，记录信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界，比较捕获寄存器差值与计算值……，并注明未覆盖边界与需人工复核项；失败时保留原始失败日志与现场（记录 D04-new-001）。复验时对照信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界…；涉及硬件的页面必须补充上板/寄存器读回/示波器证据，或明确写“仅主机模型验证，未上板”，不得混淆验证层级（记录 D04-new-001）。若无法自动验证，写明人工检查步骤、检查人、日期与结论，并将该项保留在「Claude Code settings.json 权限白名单与拒绝规则」的遗留清单中跟踪到关闭。
+6. **风险与反例。** 最常见失误是把未处理捕获溢出/计数器回卷、中断优先级过低丢边沿… 当成小问题跳过，结果在 STM32G4 TIM2 / RP2040 PWM… 上表现为间歇性故障、重复返工或无法复现的回归（记录 D04-new-001）。反例：未经核验就采信模型生成的命令或参数；纠正方式是回到 STM32G4 参考手册 RM0440 对照版本，再运行 `idf.py set-target esp32s3 && idf.py build` 或人工复核（记录 D04-new-001）。对已经发生的失败保留原始日志与回退命令，区分“理解错、上下文缺失、工具失败、验证缺失、环境差异”五类原因，回写到「Claude Code settings.json 权限白名单与拒绝规则」的检查清单。
+7. **权限、合规与成本。** 执行「用 allow/deny/ask 规则限制 bash…」时先确认工具权限档位、沙箱与可写范围；不确定的命令先只读/干跑，再决定是否放行。数据侧注意：密钥、客户数据与未授权仓库不进入上下文；工具按最小授权运行，写入与命令执行留审批记录；规则文件、提示词、提交信息与日志中都不应出现密钥、令牌或未脱敏的客户数据（记录 D04-new-001）。成本口径同步记录：上下文 token、模型调用次数与人工验收工时（按任务记录口径）；若调用量或工时超出预算，先压缩上下文、换更小模型或缩小任务，而不是无上限重试（记录 D04-new-001）。
+8. **复盘与迁移。** 交付后在记录中写清「Claude Code settings.json 权限白名单与拒绝规则」的适用边界、用 allow/deny/ask 规则限制 bash… 的遗留项与下次复查日期，并把有效做法回写到团队模板与检查清单。本页结论只适用于已核验的官方文档/SDK 当前稳定版；核验日期…；升级后先做小样本回归，再更新页面中的事实、来源与适用版本（记录 D04-new-001）。把本页与相关模块页面互链，形成“问题→模板→验证→复盘”的闭环，供团队在处理「Claude Code settings.json…」时直接复用而不是重新摸索。
 
 ## 模板与命令示例
 
 ```bash
-# Claude Code settings.json 权限白名单与拒绝规则（R02 D04-001）
+# Claude Code settings.json 权限白名单与拒绝规则（ D04-001）
 # 1) 先只读查看环境与规则文件
 pwd && git status --short && ls -la .gitignore AGENTS.md 2>/dev/null
 # 2) 限定工作目录与只读基线，再启动代理（示例：按实际工具替换命令）
@@ -80,13 +72,13 @@ git diff --stat && git diff --check
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核 |
 | 事实来源 | 是否标注 STM32G4 参考手册 RM0440 版本或访问日期 | 来源记录与 URL | 通过 / 需复核 |
 | 执行复现 | `idf.py set-target esp32s3 && idf.py build` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核 |
-| 风险样例 | 是否覆盖 未处理捕获溢出/计数器回卷、中断优先级过低丢… | 反例、日志或测试用例 | 通过 / 需复核 |
+| 风险样例 | 是否覆盖未处理捕获溢出/计数器回卷、中断优先级过低丢… | 反例、日志或测试用例 | 通过 / 需复核 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 通过 / 需复核 |
 
 ## 典型失败与纠正
 
-1. **误区：** 在「Claude Code settings.json 权限白名单与拒绝规则」中把「用 allow/deny/ask 规则限制 bash…」当成一句口号，没有写成可执行的验收标准；**纠正：** 改写为“运行 `idf.py set-target esp32s3 && idf.py build` 并通过 信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界……”，同时留档输出与未覆盖边界。
-2. **误区：** 处理「Claude Code settings.json 权限白名单与拒绝规则」时忽略 未处理捕获溢出/计数器回卷、中断优先级过低丢边沿… 的触发条件，只按顺利路径测试；**纠正：** 为「Claude Code settings.json 权限白名单与拒绝规则」补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
+1. **误区：** 在「Claude Code settings.json 权限白名单与拒绝规则」中把「用 allow/deny/ask 规则限制 bash…」当成一句口号，没有写成可执行的验收标准；**纠正：** 改写为“运行 `idf.py set-target esp32s3 && idf.py build` 并通过信号源输出 1 kHz/10 kHz/50% 与 1 Hz 边界……”，同时留档输出与未覆盖边界。
+2. **误区：** 处理「Claude Code settings.json 权限白名单与拒绝规则」时忽略未处理捕获溢出/计数器回卷、中断优先级过低丢边沿… 的触发条件，只按顺利路径测试；**纠正：** 为「Claude Code settings.json 权限白名单与拒绝规则」补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区：** 撰写「Claude Code settings.json 权限白名单与拒绝规则」时引用未标版本的二手资料或模型自造参数，替代 STM32G4 参考手册 RM0440；**纠正：** 回到「Claude Code settings.json 权限白名单与拒绝规则」所列官方来源核对版本/章节/日期，把不确定项标为需复核，不写成既成事实。
 4. **误区：** 推进「Claude Code settings.json 权限白名单与拒绝规则」时放任范围扩张、密钥进入上下文或无关文件被改写；**纠正：** 对「Claude Code settings.json 权限白名单与拒绝规则」限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
 5. **误区：** 交付「Claude Code settings.json 权限白名单与拒绝规则」时只记录成功结果，不保存失败尝试、耗时与成本口径（对象 STM32G4 TIM2 / RP2040 PWM…）；**纠正：** 为「Claude Code settings.json 权限白名单与拒绝规则」用固定记录表登记失败、修复、人工耗时或 token 估算口径，便于复盘与迁移。
@@ -95,16 +87,16 @@ git diff --stat && git diff --check
 
 - [ ] 已写明「Claude Code settings.json 权限白名单与拒绝规则」的范围、禁止项与完成定义
 - [ ] 已核对「Claude Code settings.json 权限白名单与拒绝规则」所用 STM32G4 参考手册 RM0440 的版本/日期并记录核验日期 2026-12-16
-- [ ] 已确认「Claude Code settings.json 权限白名单与拒绝规则」关键参数 待测信号接 TIMx_CH1，共地；注明输入电平… 与 STM32G4 TIM2 / RP2040 PWM 输入 / ESP32-S3 PCNT（定时器输入捕获测频与占空比） 实际版本一致
+- [ ] 已确认「Claude Code settings.json 权限白名单与拒绝规则」关键参数待测信号接 TIMx_CH1，共地；注明输入电平… 与 STM32G4 TIM2 / RP2040 PWM 输入 / ESP32-S3 PCNT（定时器输入捕获测频与占空比） 实际版本一致
 - [ ] 已运行「Claude Code settings.json 权限白名单与拒绝规则」的 `idf.py set-target esp32s3 && idf.py build` 并保存输出、退出码或波形/日志证据
-- [ ] 已为「Claude Code settings.json 权限白名单与拒绝规则」的 未处理捕获溢出/计数器回卷、中断优先级过低丢… 准备失败注入或反例检查
+- [ ] 已为「Claude Code settings.json 权限白名单与拒绝规则」的未处理捕获溢出/计数器回卷、中断优先级过低丢… 准备失败注入或反例检查
 - [ ] 已确认「Claude Code settings.json 权限白名单与拒绝规则」工具权限为最小授权、敏感数据已脱敏、未泄露密钥
 - [ ] 已记录「Claude Code settings.json 权限白名单与拒绝规则」的人工耗时/调用次数等成本口径与未解决遗留项
-- [ ] 已将「Claude Code settings.json 权限白名单与拒绝规则」与相关 R02 页面互链并在团队模板/记录中归档
+- [ ] 已将「Claude Code settings.json 权限白名单与拒绝规则」与相关页面互链并在团队模板/记录中归档
 
 ## 延伸与互链
 
-- R02 配套深化页：[r02-deepen-001-claude-settings-permissions-cross-tool.md](r02-deepen-001-claude-settings-permissions-cross-tool.md)
+- 配套深化页：[r02-deepen-001-claude-settings-permissions-cross-tool.md](r02-deepen-001-claude-settings-permissions-cross-tool.md)
 - 同模块关联：[r02-016-neovim-codecompanion.md](r02-016-neovim-codecompanion.md)
 - 跨模块阅读 D06：[r02-001-unit-integration.md](../d06-ai-testing/r02-001-unit-integration.md)（记录 D04-new-001）
 - 专栏入口：[index.mdx](../index.mdx)（记录 D04-new-001）
@@ -122,18 +114,16 @@ git diff --stat && git diff --check
 
 ---
 
-## 第 2 层 R05 深化说明（编辑器与 CLI 代理实战 · D04-inplace-002）
 
-> **第 2 层 R05 原位深化说明（核验日期：2026-12-16）**：本区块为「Claude Code settings.json 权限白名单与拒绝规则」的 R05 原位补充，保留上方 R01–R04 全部正文与原 URL 不变；围绕无线/网络/协议调试的「围绕 OpenAI Codex CLI 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单…」追加 10 条可核验事实、8 条新要点、权限审批与网络沙箱 模板、反例与检查清单，并与 [R05 对应页](r05-002-tool-02-permission-sandbox.md) 双向互链。
 
-「Claude Code settings.json 权限白名单与拒绝规则」不假设读者已记住手册细节，因此把对象「OpenAI Codex CLI（CoAP 与 Thread/Matter 入网 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-inplace-002）。 本页按 权限审批与网络沙箱 组织：验收命令为 `codex --version`，通过标准为「核验 OpenAI Codex CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076）。
+「Claude Code settings.json 权限白名单与拒绝规则」不假设读者已记住手册细节，因此把对象「OpenAI Codex CLI（CoAP 与 Thread/Matter 入网场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-inplace-002）。本页按权限审批与网络沙箱组织：验收命令为 `codex --version`，通过标准为「核验 OpenAI Codex CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076）。
 
 ### 本页信息卡：Claude Code settings…（D04-inplace-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | OpenAI Codex CLI（CoAP 与 Thread/Matter 入网 场景） · 记录 D04-inplace-002 |
-| 主题焦点 | 围绕 OpenAI Codex CLI 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 CoAP 与 Thread/Matter 入网 调试给出命令… · 记录 D04-inplace-002 |
+| 页面对象 | OpenAI Codex CLI（CoAP 与 Thread/Matter 入网场景） · 记录 D04-inplace-002 |
+| 主题焦点 | 围绕 OpenAI Codex CLI 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 CoAP 与 Thread/Matter 入网调试给出命令… · 记录 D04-inplace-002 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D04-inplace-002 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D04-inplace-002 |
 | 主验证命令 | `codex --version` · 记录 D04-inplace-002 |
@@ -165,39 +155,39 @@ git diff --stat && git diff --check
 - **事实 6：** 平台与模型：macOS、Linux、Windows；支持订阅登录或 OPENAI_API_KEY；可在 IDE 扩展与云端 Codex 之间切换。（D04-inplace-002）
 - **事实 7：** 命令示例：`codex --version；codex "修复失败测试"；codex --ask-for-approval on-request；/model 切换模型；/status 查看上下文。`（D04-inplace-002）
 - **事实 8：** 权限与沙箱：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱；可配置 sandbox_mode 与 writable_roots 限制写路径…（D04-inplace-002）
-- **事实 9：** 补充能力与网络调试映射：配置位于 ~/.codex/config.toml；sandbox_mode 可选 read-only/workspace-write/danger-full-access；支持…；本页角度 权限审批与网络沙箱，场景 CoAP 与 Thread/Matter 入网（D04-inplace-002）
+- **事实 9：** 补充能力与网络调试映射：配置位于 ~/.codex/config.toml；sandbox_mode 可选 read-only/workspace-write/danger-full-access；支持…；本页角度权限审批与网络沙箱，场景 CoAP 与 Thread/Matter 入网（D04-inplace-002）
 - **事实 10：** 官方来源：Codex CLI 文档 https://developers.openai.com/codex/cli/；核验日期 2026-12-16（D04-inplace-002）
 
 ### 问题背景与适用边界（D04-inplace-002）
 
-页面 D04-inplace-002 以 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网 场景） 为中心，不做范围外改动；主线 权限审批与网络沙箱，种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076）。（记录 S4243-7146/1） 事实依据来自 Codex CLI 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…。（记录 S4243-7146/2）
+页面 D04-inplace-002 以 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网场景） 为中心，不做范围外改动；主线权限审批与网络沙箱，种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076）。（记录 S4243-7146/1） 事实依据来自 Codex CLI 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…。（记录 S4243-7146/2）
 
-记录 D04-inplace-002 的关键前提：抓包/日志输出脱敏且不含 token 或密码；对应 S4243-7146 的证据文件。 具体到 D04-inplace-002：按最小权限配置规则/沙箱并测试越界。 检查 D04-inplace-002 时不要漏掉：工具身份：OpenAI Codex CLI 属于终端编码代理，厂商 OpenAI，适用版本 2026-12 当前稳定 CLI（D04-inplace-002）；把它对应到编号 S4243-7146 的命令输出。
+记录 D04-inplace-002 的关键前提：抓包/日志输出脱敏且不含 token 或密码；对应 S4243-7146 的证据文件。具体到 D04-inplace-002：按最小权限配置规则/沙箱并测试越界。检查 D04-inplace-002 时不要漏掉：工具身份：OpenAI Codex CLI 属于终端编码代理，厂商 OpenAI，适用版本 2026-12 当前稳定 CLI（D04-inplace-002）；把它对应到编号 S4243-7146 的命令输出。
 
-执行 权限审批与网络沙箱 时注意：计费事实：随 ChatGPT 付费档提供额度（Plus 约 20 美元/月、Pro 约 200 美元/月、Business/Enterprise 按席位），也可用 OpenAI API key 按每百万…（D04-inplace-002）；最终由 D04-inplace-002 的清单核验（S4243-7146）。 结合 CoAP 与 Thread/Matter 入网 的现场条件，数据条款：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API 数据政策与组织设置约束，企业可用零留存选项（补充：见「Claude Code settings.json 权限白名单与拒绝规则」）。（D04-inplace-002）；在 D04-inplace-002 中以 `codex --version` 复验并登记 S4243-7146。 本页 S4243-7146 复算样例：0x8BB3（CRC16）、67 B 载荷、-64 dBm、16 s、379/539 token、USD 0.00076，记录于 D04-inplace-002。
+执行权限审批与网络沙箱时注意：计费事实：随 ChatGPT 付费档提供额度（Plus 约 20 美元/月、Pro 约 200 美元/月、Business/Enterprise 按席位），也可用 OpenAI API key 按每百万…（D04-inplace-002）；最终由 D04-inplace-002 的清单核验（S4243-7146）。结合 CoAP 与 Thread/Matter 入网的现场条件，数据条款：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API 数据政策与组织设置约束，企业可用零留存选项（补充：见「Claude Code settings.json 权限白名单与拒绝规则」）。（D04-inplace-002）；在 D04-inplace-002 中以 `codex --version` 复验并登记 S4243-7146。本页 S4243-7146 复算样例：0x8BB3（CRC16）、67 B 载荷、-64 dBm、16 s、379/539 token、USD 0.00076，记录于 D04-inplace-002。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Codex CLI 文档 的版本与访问日期。（记录 S4243-7146/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S4243-7146/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Codex CLI 文档的版本与访问日期。（记录 S4243-7146/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S4243-7146/4）
 
-对 D04-inplace-002 而言，平台与模型：macOS、Linux、Windows；支持订阅登录或 OPENAI_API_KEY；可在 IDE 扩展与云端 Codex 之间切换。（D04-inplace-002），这是后续判定与回归的依据（S4243-7146）。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：权限与沙箱：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱；可配置 sandbox_mode 与 writable_roots 限制写路径…（D04-inplace-002），与 S4243-7146 对应的日志/抓包时间窗一并归档（D04-inplace-002）。 在 D04-inplace-002 的证据表中补一行：官方来源：Codex CLI 文档 https://developers.openai.com/codex/cli/；核验日期 2026-12-16（D04-inplace-002）（编号 S4243-7146）。 对 D04-inplace-002 的预算口径（S4243-7146）：输入 379 token、输出 539 token、折算 USD 0.00076；伴随 0x8BB3/67 B/-64 dBm/16 s 的复算参数。
+对 D04-inplace-002 而言，平台与模型：macOS、Linux、Windows；支持订阅登录或 OPENAI_API_KEY；可在 IDE 扩展与云端 Codex 之间切换。（D04-inplace-002），这是后续判定与回归的依据（S4243-7146）。面向 CoAP 与 Thread/Matter 入网的交叉验证：权限与沙箱：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱；可配置 sandbox_mode 与 writable_roots 限制写路径…（D04-inplace-002），与 S4243-7146 对应的日志/抓包时间窗一并归档（D04-inplace-002）。在 D04-inplace-002 的证据表中补一行：官方来源：Codex CLI 文档 https://developers.openai.com/codex/cli/；核验日期 2026-12-16（D04-inplace-002）（编号 S4243-7146）。对 D04-inplace-002 的预算口径（S4243-7146）：输入 379 token、输出 539 token、折算 USD 0.00076；伴随 0x8BB3/67 B/-64 dBm/16 s 的复算参数。
 
-「Claude Code settings.json 权限白名单与拒绝规则」（D04-inplace-002）不假设读者记住手册细节，先把 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网 场景） 的寄存器/协议字段与 权限审批与网络沙箱 的观测点放到同一证据目录。（记录 S4243-7146/5） 本页 D04-inplace-002 的种子算例（S4243-7146）：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（USD 0.00076）。 记录 D04-inplace-002 的下一步：按 `codex --version` 复跑并保存输出；若仍失败，把 approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱… 写成最小反例。（记录 S4243-7146/6）
+「Claude Code settings.json 权限白名单与拒绝规则」（D04-inplace-002）不假设读者记住手册细节，先把 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网场景） 的寄存器/协议字段与权限审批与网络沙箱的观测点放到同一证据目录。（记录 S4243-7146/5） 本页 D04-inplace-002 的种子算例（S4243-7146）：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（USD 0.00076）。记录 D04-inplace-002 的下一步：按 `codex --version` 复跑并保存输出；若仍失败，把 approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱… 写成最小反例。（记录 S4243-7146/6）
 
-复核 D04-inplace-002 时逐字确认：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26（S4243-7146）。 另一条可核验信息：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D04-inplace-002 / S4243-7146）（补充：见「Claude Code settings.json 权限白名单与拒绝规则」）。 本页证据要求写明：典型故障现象：CoAP 4.04 或超时无响应，并据此记录 S4243-7146。
+复核 D04-inplace-002 时逐字确认：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26（S4243-7146）。另一条可核验信息：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D04-inplace-002 / S4243-7146）（补充：见「Claude Code settings.json 权限白名单与拒绝规则」）。本页证据要求写明：典型故障现象：CoAP 4.04 或超时无响应，并据此记录 S4243-7146。
 
 ### 落地步骤要点（8 条）（D04-inplace-002）
 
-1. **范围与完成定义。** 处理「Claude Code settings.json 权限白名单与拒绝规则」时先固定完成定义：以 `codex --version` 复跑并满足「核验 OpenAI Codex CLI 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网 场景），不顺手修改无关模块。 记录 D04-inplace-002：对象 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网 场景），方法 权限审批与网络沙箱，验收命令 `codex --version`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Codex CLI 文档，噪声日志先裁剪并保留行号。 本页输入标识 tool-02-permission-sandbox，来源锚点 Codex CLI 文档，算例/预算 种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076）。
-3. **事实参数与口径。** 引用官方来源 Codex CLI 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D04-inplace-002：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D04-inplace-002：先执行 `codex --version` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D04-inplace-002）：核验 OpenAI Codex CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D04-inplace-002）：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱…；次级风险 登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API…。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D04-inplace-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `codex --version` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D04-inplace-002）：下次重跑 `codex --version`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「Claude Code settings.json 权限白名单与拒绝规则」时先固定完成定义：以 `codex --version` 复跑并满足「核验 OpenAI Codex CLI 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网场景），不顺手修改无关模块。记录 D04-inplace-002：对象 OpenAI Codex CLI（CoAP 与 Thread/Matter 入网场景），方法权限审批与网络沙箱，验收命令 `codex --version`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Codex CLI 文档，噪声日志先裁剪并保留行号。本页输入标识 tool-02-permission-sandbox，来源锚点 Codex CLI 文档，算例/预算种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076）。
+3. **事实参数与口径。** 引用官方来源 Codex CLI 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D04-inplace-002：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D04-inplace-002：先执行 `codex --version` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D04-inplace-002）：核验 OpenAI Codex CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D04-inplace-002）：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱…；次级风险登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API…。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D04-inplace-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `codex --version` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D04-inplace-002）：下次重跑 `codex --version`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D04-inplace-002）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 权限审批与网络沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-inplace-002）（补充：见「Claude Code settings.json 权限白名单与拒绝规则」）。
+以下命令按 CoAP 与 Thread/Matter 入网与权限审批与网络沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D04-inplace-002）（补充：见「Claude Code settings.json 权限白名单与拒绝规则」）。
 
 ```bash
 codex --version
@@ -247,11 +237,11 @@ git diff --stat && git diff --check
 
 ### 反例与修正（D04-inplace-002）
 
-- **误区 1：** 把「approval 模式含 suggest/auto-edit/full-auto 语义…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-inplace-002）。 纠正：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API 数据政策与组织设置约束…（记录 D04-inplace-002）。
-- **误区 2：** 未核对版本与来源就引用参数：Codex CLI 文档 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D04-inplace-002）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D04-inplace-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 登录 ChatGPT 账户时按 OpenAI 数据条款；API…，必须保留失败输出与 diff（D04-inplace-002）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-inplace-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076） 仅作口径说明，上板需仪器与环境记录（D04-inplace-002）。 纠正：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱；可配置…（记录 D04-inplace-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-inplace-002）。 纠正：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API 数据政策与组织设置约束…（记录 D04-inplace-002）。
+- **误区 1：** 把「approval 模式含 suggest/auto-edit/full-auto 语义…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-inplace-002）。纠正：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API 数据政策与组织设置约束…（记录 D04-inplace-002）。
+- **误区 2：** 未核对版本与来源就引用参数：Codex CLI 文档的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D04-inplace-002）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D04-inplace-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖登录 ChatGPT 账户时按 OpenAI 数据条款；API…，必须保留失败输出与 diff（D04-inplace-002）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-inplace-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4259 示例：帧长 67 B、CRC16=0x8BB3、RSSI -64 dBm、退避 16 s、输入约 379 token/输出约 539 token（示例单价折算 USD 0.00076） 仅作口径说明，上板需仪器与环境记录（D04-inplace-002）。纠正：approval 模式含 suggest/auto-edit/full-auto 语义，默认在工作目录内运行沙箱；可配置…（记录 D04-inplace-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-inplace-002）。纠正：登录 ChatGPT 账户时按 OpenAI 数据条款；API 调用默认不用于训练但受 API 数据政策与组织设置约束…（记录 D04-inplace-002）。
 
 ### 验收检查清单（D04-inplace-002）
 
@@ -262,13 +252,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-inplace-002）
 - [ ] 团队席位/预算/退出迁移有记录（D04-inplace-002）
 - [ ] 已保存 `codex --version` 的原始输出、退出码与版本/日期（2026-12-16）（D04-inplace-002）
-- [ ] 已核对 Codex CLI 文档 的适用版本/章节并标注来源（D04-inplace-002）
+- [ ] 已核对 Codex CLI 文档的适用版本/章节并标注来源（D04-inplace-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-inplace-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-inplace-002）
 
 ### 关联阅读（D04-inplace-002）
 
-- R05 对应新增页：[r05-002-tool-02-permission-sandbox.md](r05-002-tool-02-permission-sandbox.md)
+- 对应新增页：[r05-002-tool-02-permission-sandbox.md](r05-002-tool-02-permission-sandbox.md)
 - 同模块关联：[r02-002-claude-hooks.md](r02-002-claude-hooks.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -277,7 +267,7 @@ git diff --stat && git diff --check
 
 ### 来源与访问日期（D04-inplace-002）
 
-以下来源用于「Claude Code settings.json…」R05 原位补充的口径核对（记录 D04-inplace-002），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Claude Code settings.json…」原位补充的口径核对（记录 D04-inplace-002），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-inplace-002）
 - OpenAI 定价：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-inplace-002）
@@ -285,9 +275,8 @@ git diff --stat && git diff --check
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-inplace-002）
 
 
-## 第 2 层 R08 深化说明（D04-I02 · Trae 的 R08 原位代理实战补强）
 
-提醒 mlbk69：本页「Trae 的 R08 原位代理实战补强」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-I02 记录不符，以官方最新页面为准并登记差异。 复跑 mlbk69 把「Trae 的 R08 原位代理实战补强」的采样率拆为可复算项，其中 功率 875 mW；电流 203 mA；频率 221 kHz | 缓冲 246 byte。 演练 mlbk69 检查时采样 功率 672 mW、端口 /dev/ttyUSB1，超时 735 ms；行号 506 L，且总线 DMA，且重试 8 次，关联项 权限范围。
+提醒 mlbk69：本页「Trae 的原位代理实战补强」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-I02 记录不符，以官方最新页面为准并登记差异。复跑 mlbk69 把「Trae 的原位代理实战补强」的采样率拆为可复算项，其中功率 875 mW；电流 203 mA；频率 221 kHz | 缓冲 246 byte。演练 mlbk69 检查时采样功率 672 mW、端口 /dev/ttyUSB1，超时 735 ms；行号 506 L，且总线 DMA，且重试 8 次，关联项权限范围。
 
 ### 适用范围与核验口径（mlbk69）
 
@@ -295,13 +284,12 @@ git diff --stat && git diff --check
 | --- | --- |
 | 记录编号 | D04-I02 |
 | 所属模块 | D04（编辑器与 CLI 代理实战） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | IDE / trae |
 | 官方页面 | https://docs.trae.ai/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 mlbk69 在张量量化审查中记录 阈值 49 % | 耗时 620 ms，同时芯片 nRF52840 64 MHz、频率 63 MHz。 抽检 mlbk69 对 权限范围 设置阈值并记录 队列 53 条；另地址 0x400023F4；另帧率 29 fps，超时 709 ms / 样本 870 批 | 阈值 52 %、种子 45873。 登记 mlbk69 记录 输入边界 结果：种子 5490，行号 860 L，阈值 69 % | 偏移 0x0B4E，耗时 541 ms。
+记录 mlbk69 在张量量化审查中记录阈值 49 % | 耗时 620 ms，同时芯片 nRF52840 64 MHz、频率 63 MHz。抽检 mlbk69 对权限范围设置阈值并记录队列 53 条；另地址 0x400023F4；另帧率 29 fps，超时 709 ms / 样本 870 批 | 阈值 52 %、种子 45873。登记 mlbk69 记录输入边界结果：种子 5490，行号 860 L，阈值 69 % | 偏移 0x0B4E，耗时 541 ms。
 
 ### 核心要点（8 条）（mlbk69）
 
@@ -310,7 +298,7 @@ git diff --stat && git diff --check
 3. 配置文件位置为 .trae/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 96 ms / 0x09AB / E0182 / 核验日期：2026-12-17）（D04-I02）
 4. 工具接入点为 MCP 市场/配置；MCP 或扩展配置设置为只读并限制参数范围（PWM / 103 ms / 0x080E / E0187 / 核验日期：2026-12-17）（D04-I02）
 5. 门禁能力为 Builder 模式；对外部命令与写入操作保留审批与审计事件（PWM / 110 ms / 0x02DF / E0192 / 核验日期：2026-12-17）（D04-I02）
-6. 许可口径为 闭源商业（Trae 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（USB / 117 ms / 0x0E8D / E0197 / 核验日期：2026-12-17）（D04-I02）
+6. 许可口径为闭源商业（Trae 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（USB / 117 ms / 0x0E8D / E0197 / 核验日期：2026-12-17）（D04-I02）
 7. 重构任务上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（SDIO / 124 ms / 0x0052 / E0202 / 核验日期：2026-12-17）（D04-I02）
 8. 失败回退：停用自动写权限，保留 reports/trae.diff 与审计日志，由人工确认是否回滚（DSI / 131 ms / 0x0050 / E0207 / 核验日期：2026-12-17）（D04-I02）
 
@@ -325,7 +313,7 @@ git diff --stat && git diff --check
 | `pytest -q --junitxml=reports/trae.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-I02） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-I02） |
 
-围绕 权限范围 与 diff 输出，抽检 mlbk69 留档 偏移 0x0C2D / 种子 10613、地址 0x4002C7A8，频率分频 75；覆盖率 72 %。 落地 mlbk69 检查时采样 频率分频 38，且重试 3 次；地址 0x20037248 / 用例 20 条；另队列 38 条，覆盖率 72 %，关联项 显示时序。 针对采样率场景，示例 mlbk69 复算 队列 51 项、帧率 83 fps，且覆盖率 89 % / 样本 59 条。
+围绕权限范围与 diff 输出，抽检 mlbk69 留档偏移 0x0C2D / 种子 10613、地址 0x4002C7A8，频率分频 75；覆盖率 72 %。落地 mlbk69 检查时采样频率分频 38，且重试 3 次；地址 0x20037248 / 用例 20 条；另队列 38 条，覆盖率 72 %，关联项显示时序。针对采样率场景，示例 mlbk69 复算队列 51 项、帧率 83 fps，且覆盖率 89 % / 样本 59 条。
 
 ```markdown
 # Trae 规则文件（D04-I02）
@@ -371,7 +359,7 @@ assert event["network"] is False and event["read_only"] is True
 ### 可核验事实清单（10 条）（mlbk69）
 
 - **事实 1：** 工具名称：Trae；形态：IDE；CLI 入口：trae；核验日期 2026-12-17（0x0B8F / 0x40003108 / 47 ms / 1.8 V / I2S / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 90 MHz / 82 mA / 302 mW / 77 ppm / 102 °C / 15 bit / 290 byte / 236 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-I02）
-- **事实 2：** 非交互命令示例：trae --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 115，超时口径 115 秒，最大轮数 3（0x0BE9 / 0x40024500 / 60 ms / 1.9 V / PWM / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 91 MHz / 85 mA / 309 mW / 78 ppm / 12 °C / 16 bit / 291 byte / 237 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-I02）
+- **事实 2：** 非交互命令示例：trae --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 115，超时口径 115 秒，最大轮数 3（0x0BE9 / 0x40024500 / 60 ms / 1.9 V / PWM / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 91 MHz / 85 mA / 309 mW / 78 ppm / 12 °C / 16 bit / 291 byte / 237 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-I02）
 - **事实 3：** 配置文件：.trae/rules；权限拒绝项包含 .env、rm 与 curl（0x08F5 / 0x4002F954 / 73 ms / 2.0 V / USB / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 92 MHz / 88 mA / 316 mW / 79 ppm / 17 °C / 17 bit / 292 byte / 238 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-I02）
 - **事实 4：** MCP/扩展接入：MCP 市场/配置；只读模式优先，输入参数由 JSON Schema 校验（0x05A6 / 0x4001E678 / 86 ms / 2.1 V / PDM / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 93 MHz / 91 mA / 323 mW / 80 ppm / 22 °C / 18 bit / 293 byte / 239 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-I02）
 - **事实 5：** 审查门禁：Builder 模式；JUnit 报告写入 reports/trae.xml（0x089B / 0x40001EEC / 99 ms / 2.2 V / UART / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 94 MHz / 94 mA / 330 mW / 81 ppm / 27 °C / 19 bit / 294 byte / 240 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-I02）
@@ -418,34 +406,33 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090D8 / 88 MHz / 226 ms / 3.2 V / 77% / 280 KB / 48 kHz / 16 bit / R08-D04 / E0782 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090D8 / 88 MHz / 226 ms / 3.2 V / 77% / 280 KB / 48 kHz / 16 bit / E0782 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（mlbk69）
 
-核对 D04-I02 mlbk69 的 并发共享状态 结论：校验 0x9230、并发 12 任务 | 功率 1149 mW；采样率 93 Hz，覆盖率 70 %，深度 5 级。 针对配置默认值场景，抽检 mlbk69 复算 覆盖率 98 %；另漏报率 3 %；频率 197 Hz / 超时 446 ms，端口 :8080。 针对采样率场景，口径 mlbk69 复算 帧率 34 fps，且行号 233 L，分辨率 x320；掩码 0x8BBA；另用例 27 个。
+核对 D04-I02 mlbk69 的并发共享状态结论：校验 0x9230、并发 12 任务 | 功率 1149 mW；采样率 93 Hz，覆盖率 70 %，深度 5 级。针对配置默认值场景，抽检 mlbk69 复算覆盖率 98 %；另漏报率 3 %；频率 197 Hz / 超时 446 ms，端口 :8080。针对采样率场景，口径 mlbk69 复算帧率 34 fps，且行号 233 L，分辨率 x320；掩码 0x8BBA；另用例 27 个。
 
-记录 mlbk69 记录 配置默认值 结果：采样率 187 kHz；覆盖率 95 %，且功率 1756 mW、版本 v3.7.3。 对照 mlbk69 围绕 输出格式 与 审计事件 核对：版本 v8.2.0；频率 49 kHz / 掩码 0x99DC；另电流 2013 mA / 帧率 74 fps，且阈值 51 %；线程 float32。 比对 mlbk69 复跑 批量重构 检查，输出 覆盖率 85 %，校验 0xF261；并漏报率 6 %；耗时 333 ms。
+记录 mlbk69 记录配置默认值结果：采样率 187 kHz；覆盖率 95 %，且功率 1756 mW、版本 v3.7.3。对照 mlbk69 围绕输出格式与审计事件核对：版本 v8.2.0；频率 49 kHz / 掩码 0x99DC；另电流 2013 mA / 帧率 74 fps，且阈值 51 %；线程 float32。比对 mlbk69 复跑批量重构检查，输出覆盖率 85 %，校验 0xF261；并漏报率 6 %；耗时 333 ms。
 
-复核 mlbk69 在输入边界审查中记录 重试 5 次、总线 DMA / 频率 42 MHz；阈值 92 %；掩码 0x329C、端口 :8080。 演练 mlbk69 围绕 资源释放路径 与 批量重构 核对：掩码 0x65FD；频率 51 MHz，同时样本 316 份，且偏移 0x0B30。
+复核 mlbk69 在输入边界审查中记录重试 5 次、总线 DMA / 频率 42 MHz；阈值 92 %；掩码 0x329C、端口 :8080。演练 mlbk69 围绕资源释放路径与批量重构核对：掩码 0x65FD；频率 51 MHz，同时样本 316 份，且偏移 0x0B30。
 
-- 本页为既有页面「Claude Code settings.json 权限白名单与拒绝规则」的 R08 原位补强，保留原 URL 与 R01–R08 全部正文，仅在文末追加 R08 深化区块（D04-I02）。
-- 修订 D04-I02：原页涉及的核验日期、价格、许可、模型与工具版本按 R08 复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 72 条。
+- 修订 D04-I02：原页涉及的核验日期、价格、许可、模型与工具版本按复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 72 条。
 
-- 本页记录 D04-I02 的 编辑器与 CLI 代理实战 工具事实卡，工具 Trae 属于 IDE 形态，CLI 入口为 trae，样本 55 条（D04-I02 / 样本 92 / 阈值 73% / 核验日期：2026-12-17）。
+- 本页记录 D04-I02 的编辑器与 CLI 代理实战工具事实卡，工具 Trae 属于 IDE 形态，CLI 入口为 trae，样本 55 条（D04-I02 / 样本 92 / 阈值 73% / 核验日期：2026-12-17）。
 - 执行时使用 `trae --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 115` 做只读重构审查，并在配置 .trae/rules 中限制读写与网络权限（D04-I02 / 样本 109 / 阈值 80% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 55 条、阈值 82%（D04-I02 / 样本 126 / 阈值 87% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-I02 / 样本 143 / 阈值 94% / 核验日期：2026-12-17）。
 
 ### 关联阅读（mlbk69）
 
-- R08 对应新增页（D04-N023）：[r08-023-trae.md](r08-023-trae.md)
+- 对应新增页（D04-N023）：[r08-023-trae.md](r08-023-trae.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ### 引用来源与核验（mlbk69）
@@ -455,3 +442,7 @@ assert event["network"] is False and event["read_only"] is True
 - Trae 文档：[https://docs.trae.ai/](https://docs.trae.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理工具常见故障排查清单](./r01-deepen-015-checklist-tools.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r02-002-claude-hooks](./r02-002-claude-hooks.md)

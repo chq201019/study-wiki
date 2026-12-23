@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜STM32F1 ↔ nRF54 移植/验证速查表：从 STM32F1 迁到 nRF54——I2C 驱动分层与测试迁移（STM32F1 ↔ nRF54 · R03-001）"
-description: "STM32F1 ↔ nRF54 移植/验证速查表：I2C 驱动分层与测试迁移；适用 STM32F1 ↔ nRF54 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜STM32F1 ↔ nRF54 移植/验证速查表：从 STM32F1 迁到 nRF54——I2C 驱动分层与测试迁移（STM32F1 ↔ nRF54）"
+description: "STM32F1 ↔ nRF54 移植/验证速查表：I2C 驱动分层与测试迁移；适用 STM32F1 ↔ nRF54 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
   - "series/cross-wiring"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
 series: "cross-wiring"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ nRF54 / STM32F1 ↔ nRF54 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# 跨平台模块接线｜STM32F1 ↔ nRF54 移植/验证速查表：从 STM32F1 迁到 nRF54——I2C 驱动分层与测试迁移（STM32F1 ↔ nRF54 · R03-001）
+# 跨平台模块接线｜STM32F1 ↔ nRF54 移植/验证速查表：从 STM32F1 迁到 nRF54——I2C 驱动分层与测试迁移（STM32F1 ↔ nRF54）
 
-> **适用型号/版本**：STM32F1 ↔ nRF54（代表：STM32F1 ↔ nRF54）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32F1 ↔ nRF54（代表：STM32F1 ↔ nRF54）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 STM32F1 平台迁到 nRF54 平台｜核心差异总览**：源 I2C 控制器：I2C1/I2C2；目标：TWIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 STM32F1 平台迁到 nRF54 平台｜引脚/电平/终端比对**：源侧 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 TWIM SDA/SCL（按 DK 原理图）（1.8–3.6 V（按型号与封装；GPIO 电平随 VDD））。建立引脚对照表，比对启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 STM32F1 平台迁到 nRF54 平台｜控制器实例与寄存器改写**：源侧 I2C_CR1；目标侧 TWIM_TASKS_STARTRX；EasyDMA 缓冲需按 PS 对齐，I2C 外部 4.7k 上拉，低功耗前关闭外设时钟。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 STM32F1 平台迁到 nRF54 平台｜API/驱动调用对照**：源侧 HAL_I2C_Slave_Seq_Receive_IT()；目标侧 nrfx_twim_disable()；nRF54 运用新一代 GPIO/DPPIC/GPIOTE 架构，TWIM/SPIM/UARTE 实例、PSEL 与中断需按 nRF54 PS 与 Devicetree 设定。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32F1 平台迁到 nRF54 平台｜API/驱动调用对照**：源侧 HAL_I2C_Slave_Seq_Receive_IT；目标侧 nrfx_twim_disable；nRF54 运用新一代 GPIO/DPPIC/GPIOTE 架构，TWIM/SPIM/UARTE 实例、PSEL 与中断需按 nRF54 PS 与 Devicetree 设定。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F1 平台迁到 nRF54 平台｜时钟/波特率/位定时与采样点**：源侧 I2C_CR2 的参数按源时钟计算；目标侧按 TWIM_EVENTS_TXSTARTED 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32F1 平台迁到 nRF54 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）；目标侧 NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32F1 平台迁到 nRF54 平台｜工具链/构建/烧录迁移**：源侧 cmake --build build --target firmware；目标侧 west flash --runner nrfjprog；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,18 +54,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32F1：PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） | nRF54：TWIM SDA/SCL（按 DK 原理图） | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-001 |
-| 控制器实例/寄存器 | STM32F1：I2C_CR1 | nRF54：TWIM_TASKS_STARTRX | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-001 |
-| API/驱动调用 | STM32F1：HAL_I2C_Slave_Seq_Receive_IT() | nRF54：nrfx_twim_disable() | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-001 |
-| 中断/DMA/错误处理 | STM32F1：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-001 |
-| 工具链/测试/验证 | STM32F1：cmake --build build --target firmware | nRF54：west flash --runner nrfjprog | 按「I2C 驱动分层与测试迁移」逐项改写并回归；R03-001 |
+| 引脚/电平/上拉终端 | STM32F1：PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） | nRF54：TWIM SDA/SCL（按 DK 原理图） | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32F1：I2C_CR1 | nRF54：TWIM_TASKS_STARTRX | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| API/驱动调用 | STM32F1：HAL_I2C_Slave_Seq_Receive_IT | nRF54：nrfx_twim_disable | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32F1：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F1：cmake --build build --target firmware | nRF54：west flash --runner nrfjprog | 按「I2C 驱动分层与测试迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-001
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: I2C 驱动分层与测试迁移 | 适用: STM32F1 ↔ nRF54 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f1xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -84,7 +82,7 @@ void r03_i2c_read(void) {
 ### nRF54 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · R03-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · 
  * 主题: I2C 驱动分层与测试迁移 | 适用: STM32F1 ↔ nRF54 | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -102,7 +100,7 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32F1 ↔ nRF54 的「I2C 驱动分层与测试迁移」排查清单查验 nRF54：TWIM_ERRORSRC 与 STM32F1：PB10 SCL / PB11 SDA（I2C2），防止把其他系列或旧版本的设定套用到本篇对象。 宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32F1 ↔ nRF54 的「I2C 驱动分层与测试迁移」排查清单查验 nRF54：TWIM_ERRORSRC 与 STM32F1：PB10 SCL / PB11 SDA（I2C2），防止把其他系列或旧版本的设定套用到本篇对象。宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,58 +114,58 @@ void r03_twim_read(void) {
 
 - 步骤 1（引脚与电气）：比对 STM32F1 与 nRF54 的 I2C 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 nRF54：TWIM_ERRORSRC 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 I2C_CR1 改写为目标侧 TWIM_TASKS_STARTRX，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_I2C_Slave_Seq_Receive_IT() 改写为目标侧 nrfx_twim_disable()，按目标平台重写中断/DMA/过滤器与 NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_I2C_Slave_Seq_Receive_IT 改写为目标侧 nrfx_twim_disable，按目标平台重写中断/DMA/过滤器与 NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） 的错误恢复。
 - 步骤 4（工具链与实测）：按 west flash --runner nrfjprog 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS / nRF54 系列 Errata 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32F1 ↔ nRF54）：围绕「I2C 驱动分层与测试迁移」在 nRF54：TWIM_ERRORSRC 上搭建最小测试，记录 `nrfutil device list` 的输出，并复核 `nRF54：TWIM_EVENTS_TXSTARTED` 的读回值。
-- 任务 B：以 STM32F1：PB10 SCL / PB11 SDA（I2C2） 作交叉比对，对照 `nRF54：TWIM_EVENTS_RXSTARTED` 与 `nRF54：TWIM SDA/SCL（按 DK 原理图）` 比对波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 STM32F1：PB10 SCL / PB11 SDA（I2C2） 作交叉比对，对照 `nRF54：TWIM_EVENTS_RXSTARTED` 与 `nRF54：TWIM SDA/SCL（按 DK 原理图）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「nRF54：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）」边界场景，按本篇定位步骤排查并用 `west build -t menuconfig` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F1 ↔ nRF54｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ nRF54｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32F1 ↔ nRF54 | STM32F1 ↔ nRF54
+#  复核命令单 | STM32F1 ↔ nRF54 | STM32F1 ↔ nRF54
 # 主题: I2C 驱动分层与测试迁移 | 总线: I2C | 焦点: nRF54：TWIM_ERRORSRC
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F1：I2C OLED（PB6 SCL / PB7 SDA）；nRF54：TWIM SDA/SCL（按 DK 原理图） | nRF54：TWIM_ERRORSRC / STM32F1：PB10 SCL / PB11 SDA（I2C2） 复用与电平核对 | R03-001-P347 |
-| 寄存器与标志 | nRF54：TWIM_TASKS_STARTTX / nRF54：TWIM_EVENTS_TXSTARTED | 示例地址 0x32；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-001-R294 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T574 |
-| 错误注入与恢复 | nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 轮询超时 47 ms；清标志后重试并记录波形 | R03-001-E619 |
-| 复核命令与证据 | `west build -t menuconfig` | STM32F1 ↔ nRF54；保留日志/抓包/寄存器读回 | R03-001-C461 |
+| 本页引脚组合 | STM32F1：I2C OLED（PB6 SCL / PB7 SDA）；nRF54：TWIM SDA/SCL（按 DK 原理图） | nRF54：TWIM_ERRORSRC / STM32F1：PB10 SCL / PB11 SDA（I2C2） 复用与电平核对 | |
+| 寄存器与标志 | nRF54：TWIM_TASKS_STARTTX / nRF54：TWIM_EVENTS_TXSTARTED | 示例地址 0x32；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west build -t menuconfig` | STM32F1 ↔ nRF54；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：STM32F1：I2C OLED（PB6 SCL / PB7 SDA） → nRF54：TWIM_TASKS_STARTTX → nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） → `west build -t menuconfig`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-cross-wiring-i2c-0943；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x25 0x01 0xE8 0xE4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V381 |
-| V2 | `[S] 0x18 0xE1 0xA4 0x22 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V087 |
-| V3 | `[S] 0x1F 0x59 0x90 0x9A [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V178 |
-| V4 | `[S] 0x36 0x5D 0xC5 0xBC [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V221 |
-| V5 | `[S] 0x50 0xBA 0xAD 0x9C [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V495 |
-| V6 | `[S] 0x56 0xDF 0xCB 0x40 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V043 |
-| V7 | `[S] 0x44 0xB6 0xDA 0xFD [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V613 |
-| V8 | `[S] 0x33 0xC8 0x79 0x56 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V073 |
+| V1 | `[S] 0x25 0x01 0xE8 0xE4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x18 0xE1 0xA4 0x22 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x1F 0x59 0x90 0x9A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x36 0x5D 0xC5 0xBC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x50 0xBA 0xAD 0x9C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x56 0xDF 0xCB 0x40 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x44 0xB6 0xDA 0xFD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x33 0xC8 0x79 0x56 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x32; SPEED=200000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=47
-echo 'R03-001 i2c cross-wiring 149715'
+echo ' i2c cross-wiring 149715'
 ```
 
 ## 来源与口径
@@ -186,5 +184,9 @@ echo 'R03-001 i2c cross-wiring 149715'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-wiring-porting-002.md)
-- [上一轮同类速查表 R02](./r02-cross-wiring-porting-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-wiring-porting-002.md)
+- [上一轮同类速查表](./r02-cross-wiring-porting-001.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟源](./r03-cross-wiring-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜STM32F1 ↔ ATmega328P 移植/验证速查表：从 STM32F1](./r03-cross-wiring-porting-002.md)

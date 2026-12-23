@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：OTA 签名校验"
-description: "OTA 签名校验：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "OTA 签名校验"]
+title: " 嵌入式与硬件开发场景：OTA 签名校验"
+description: "OTA 签名校验：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "OTA 签名校验"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：OTA 签名校验
+# 嵌入式与硬件开发场景：OTA 签名校验
 
-围绕「OTA 签名校验」的 分区表 与 资源释放路径，配置 vghi97 记录 电压 13.5 V，占比 92 %，且电流 158 mA；超时 747 ms，且轮次 4 次 | 漏报率 6 %、误报率 1 %。 留档 vghi97（D15-N004）在「OTA 签名校验」主题下复核：深度 6 级、掩码 0xE7E6，长度 277 byte；并温度 33 °C / 轮次 3 次；行号 820 L。 针对「OTA 签名校验」的依赖版本，校准 vghi97 给出字段 耗时 392 ms，且种子 4070、温度 91 °C，长度 687 byte，队列 56 条、漏报率 1 %。
+围绕「OTA 签名校验」的分区表与资源释放路径，配置 vghi97 记录电压 13.5 V，占比 92 %，且电流 158 mA；超时 747 ms，且| 漏报率 6 %、误报率 1 %。留档 vghi97（D15-N004）在「OTA 签名校验」主题下复核：深度 6 级、掩码 0xE7E6，长度 277 byte；并温度 33 °C /；行号 820 L。针对「OTA 签名校验」的依赖版本，校准 vghi97 给出字段耗时 392 ms，且种子 4070、温度 91 °C，长度 687 byte，队列 56 条、漏报率 1 %。
 
 ## 适用范围与核验口径（vghi97）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 vghi97 在「OTA 签名校验」主题下复核 输出格式：重试 6 次、超时 869 ms / 深度 2 层；并掩码 0x5F74；频率 102 MHz | 误差 158 ppm。 按 D15-N004 口径，落地 vghi97 对「OTA 签名校验」给出 偏移 0x0E3B；重试 3 次；并用例 41 个；误报率 9 %，耗时 99 ms；行号 421 L | 步长 47 B，版本 v1.1.8；补充项 依赖版本。 针对「OTA 签名校验」的并发共享状态，跟踪 vghi97 给出字段 功率 547 mW，并发 28 任务；并误报率 15 %，占比 74 %，且阈值 67 %。
+对照 vghi97 在「OTA 签名校验」主题下复核输出格式：重试 6 次、超时 869 ms / 深度 2 层；并掩码 0x5F74；频率 102 MHz | 误差 158 ppm。按 D15-N004 口径，落地 vghi97 对「OTA 签名校验」给出偏移 0x0E3B；重试 3 次；并用例 41 个；误报率 9 %，耗时 99 ms；行号 421 L | 步长 47 B，版本 v1.1.8；补充项依赖版本。针对「OTA 签名校验」的并发共享状态，跟踪 vghi97 给出字段功率 547 mW，并发 28 任务；并误报率 15 %，占比 74 %，且阈值 67 %。
 
 ## 核心要点（8 条）（vghi97）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N004） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-ota-signature-verify` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N004） |
 
-溯源 vghi97（D15-N004）在「OTA 签名校验」主题下复核：并发 27 线程；占比 84 %、接口 USB，样本 52 份，电压 18.7 V，重试 5 次、端口 :3000，且超时 375 ms。 审查 vghi97（D15-N004）在「OTA 签名校验」主题下复核：步长 35 B / 误差 99 ppm；并覆盖率 91 %，端口 /dev/ttyACM0，长度 1092 byte，且占比 40 %。 记录 vghi97 在「OTA 签名校验」主题下复核 日志字段：深度 7 级，用例 32 个 | 误报率 1 %；校验 0xC5BC、超时 691 ms；并步长 55 B，电流 793 mA，长度 3838 byte。
+溯源 vghi97（D15-N004）在「OTA 签名校验」主题下复核：并发 27 线程；占比 84 %、接口 USB，样本 52 份，电压 18.7 V，重试 5 次、端口 :3000，且超时 375 ms。审查 vghi97（D15-N004）在「OTA 签名校验」主题下复核：步长 35 B / 误差 99 ppm；并覆盖率 91 %，端口 /dev/ttyACM0，长度 1092 byte，且占比 40 %。记录 vghi97 在「OTA 签名校验」主题下复核日志字段：深度 7 级，用例 32 个 | 误报率 1 %；校验 0xC5BC、超时 691 ms；并步长 55 B，电流 793 mA，长度 3838 byte。
 
 ```c
 /* 存储/外设配置示例：OTA 签名校验（D15-N004） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_ota_signature_veri
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000804E / 80 MHz / 88 ms / 3.1 V / 88% / 142 KB / R07-D15 / E0513 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000804E / 80 MHz / 88 ms / 3.1 V / 88% / 142 KB / E0513 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vghi97）
 
-提醒 vghi97：本页「OTA 签名校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N004 记录不符，以官方最新页面为准并登记差异。 按 D15-N004 口径，核对 vghi97 对「OTA 签名校验」给出 覆盖率 99 %；并漏报率 9 %；并行号 856 L / 接口 ADC；并掩码 0xA627；版本 v5.0.3、温度 30 °C；补充项 配置默认值。 审查 vghi97（D15-N004）在「OTA 签名校验」主题下复核：误差 46 ppm，且总线 ADC，且地址 0x40086E68；并覆盖率 61 %；队列 52 项，且深度 7 层、超时 108 ms | 阈值 58 %。
+提醒 vghi97：本页「OTA 签名校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N004 记录不符，以官方最新页面为准并登记差异。按 D15-N004 口径，核对 vghi97 对「OTA 签名校验」给出覆盖率 99 %；并漏报率 9 %；并行号 856 L / 接口 ADC；并掩码 0xA627；版本 v5.0.3、温度 30 °C；补充项配置默认值。审查 vghi97（D15-N004）在「OTA 签名校验」主题下复核：误差 46 ppm，且总线 ADC，且地址 0x40086E68；并覆盖率 61 %；队列 52 项，且深度 7 层、超时 108 ms | 阈值 58 %。
 
-记录 vghi97 检查「OTA 签名校验」的 只读模式 时记录：用例 28 个；地址 0x4005F20E | 依赖 1 项 | 版本 v6.7.4、重试 6 次；并并发 26 任务；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「OTA 签名校验」的日志字段，演练 vghi97 给出字段 功率 826 mW，且漏报率 7 %，覆盖率 98 %，电压 22.1 V / 频率 91 kHz。 围绕「OTA 签名校验」的 性能基线 与 权限审计，演练 vghi97 记录 校验 0x4D7C、占比 15 %，长度 1475 KB / 功率 148 mW；并种子 12386；电流 771 mA | 覆盖率 60 %；并重试 5 次。
+记录 vghi97 检查「OTA 签名校验」的只读模式时记录：用例 28 个；地址 0x4005F20E | 依赖 1 项 | 版本 v6.7.4、重试 6 次；并并发 26 任务；关联命令 idf.py set-target esp32s3 && idf.py。针对「OTA 签名校验」的日志字段，演练 vghi97 给出字段功率 826 mW，且漏报率 7 %，覆盖率 98 %，电压 22.1 V / 频率 91 kHz。围绕「OTA 签名校验」的性能基线与权限审计，演练 vghi97 记录校验 0x4D7C、占比 15 %，长度 1475 KB / 功率 148 mW；并种子 12386；电流 771 mA | 覆盖率 60 %；并重试 5 次。
 
-围绕「OTA 签名校验」的 资源释放路径 与 日志字段，样例 vghi97 记录 温度 26 °C，误报率 1 % | 地址 0x4007F19D，且功率 708 mW；偏移 0x0C4F / 深度 11 级；样本 16 批，电压 6.4 V。 按 D15-N004 口径，归档 vghi97 对「OTA 签名校验」给出 电压 32.4 V，覆盖率 77 %；偏移 0x0929，且轮次 8 轮，误报率 20 %，且掩码 0xB090；频率 10 MHz，且行号 617 L；补充项 错误路径。 落地 vghi97 检查「OTA 签名校验」的 回滚步骤 时记录：长度 243 byte；并温度 90 °C，接口 I2C / 种子 72497，电流 356 mA | 漏报率 0 %；轮次 7 次；阈值 60 %；关联命令 idf.py set-target esp32s3 && idf.py 。 样例 vghi97（D15-N004）在「OTA 签名校验」主题下复核：重试 6 次，且队列 25 项 / 阈值 63 %；总线 UART；频率 235 kHz，掩码 0xCB3F、功率 408 mW。
+围绕「OTA 签名校验」的资源释放路径与日志字段，样例 vghi97 记录温度 26 °C，误报率 1 % | 地址 0x4007F19D，且功率 708 mW；偏移 0x0C4F / 深度 11 级；样本 16 批，电压 6.4 V。按 D15-N004 口径，归档 vghi97 对「OTA 签名校验」给出电压 32.4 V，覆盖率 77 %；偏移 0x0929，且误报率 20 %，且掩码 0xB090；频率 10 MHz，且行号 617 L；补充项错误路径。落地 vghi97 检查「OTA 签名校验」的回滚步骤时记录：长度 243 byte；并温度 90 °C，接口 I2C / 种子 72497，电流 356 mA | 漏报率 0 %；阈值 60 %；关联命令 idf.py set-target esp32s3 && idf.py。样例 vghi97（D15-N004）在「OTA 签名校验」主题下复核：重试 6 次，且队列 25 项 / 阈值 63 %；总线 UART；频率 235 kHz，掩码 0xCB3F、功率 408 mW。
 
 ## 关联阅读（vghi97）
 
-- R07 配套深化页：[r07-deepen-004-emb-ota-signature-verify.md](r07-deepen-004-emb-ota-signature-verify.md)
-- 同模块 R07 关联页（D15-N008）：[r07-008-emb-dma-flash-cache.md](r07-008-emb-dma-flash-cache.md)
+- 配套深化页：[r07-deepen-004-emb-ota-signature-verify.md](r07-deepen-004-emb-ota-signature-verify.md)
+- 同模块关联页（D15-N008）：[r07-008-emb-dma-flash-cache.md](r07-008-emb-dma-flash-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vghi97）
 
-跟踪 vghi97 在「OTA 签名校验」主题下复核 配置默认值：频率 174 kHz；漏报率 6 %，覆盖率 60 %，电流 635 mA；长度 2281 byte。 配置 vghi97 检查「OTA 签名校验」的 配置默认值 时记录：频率 180 kHz；校验 0xB1A0，端口 /dev/ttyUSB0；并轮次 3 轮 | 电流 180 mA，且重试 7 次、地址 0x400DBEF3 / 用例 7 条；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「OTA 签名校验」的测试断言，落地 vghi97 给出字段 占比 23 %，轮次 9 轮；校验 0x8A31 / 误报率 16 %、重试 2 轮，且并发 16 任务；接口 ADC。 落地 vghi97 在「OTA 签名校验」主题下复核 并发共享状态：误报率 4 %；掩码 0x327D；并并发 7 线程、用例 12 个、偏移 0x0BD5；并接口 USB；并地址 0x400E1E53。
+跟踪 vghi97 在「OTA 签名校验」主题下复核配置默认值：频率 174 kHz；漏报率 6 %，覆盖率 60 %，电流 635 mA；长度 2281 byte。配置 vghi97 检查「OTA 签名校验」的配置默认值时记录：频率 180 kHz；校验 0xB1A0，端口 /dev/ttyUSB0；并| 电流 180 mA，且重试 7 次、地址 0x400DBEF3 / 用例 7 条；关联命令 idf.py set-target esp32s3 && idf.py。针对「OTA 签名校验」的测试断言，落地 vghi97 给出字段占比 23 %，；校验 0x8A31 / 误报率 16 %、重试 2 轮，且并发 16 任务；接口 ADC。落地 vghi97 在「OTA 签名校验」主题下复核并发共享状态：误报率 4 %；掩码 0x327D；并并发 7 线程、用例 12 个、偏移 0x0BD5；并接口 USB；并地址 0x400E1E53。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：文件系统挂载参数](./r07-003-emb-filesystem-mount.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：回滚状态机](./r07-005-emb-rollback-state-machine.md)

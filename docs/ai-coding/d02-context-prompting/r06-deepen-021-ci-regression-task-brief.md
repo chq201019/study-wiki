@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：CI 回归门禁 的任务书五件套——R06 失败案例、复现验证与清单"
-description: "CI 回归门禁 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "ci-regression", "task-brief", "deepen"]
+title: "深化：提示工程：CI 回归门禁的任务书五件套—— 失败案例、复现验证与清单"
+description: "CI 回归门禁 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "ci-regression", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-021-ci-regression-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：CI 回归门禁 的任务书五件套——R06 失败案例、复现验证与清单
+# 提示工程：CI 回归门禁的任务书五件套—— 失败案例、复现验证与清单
 
-核对 saep73：校验 0xD75C、超时 463 ms、重试 6 次、电压 3.3 V。 口径 saep73：阈值 59 %；电压 2.4 V；时钟 134 MHz；接口 DMA；电流 552 mA；超时 324 ms；主题 CI 回归门禁 · 任务书五件套。 验收 saep73：掩码 0x5C4D、功率 136 mW、总线 ADC、温度 62 °C。
+核对 saep73：校验 0xD75C、超时 463 ms、重试 6 次、电压 3.3 V。口径 saep73：阈值 59 %；电压 2.4 V；时钟 134 MHz；接口 DMA；电流 552 mA；超时 324 ms；主题 CI 回归门禁 · 任务书五件套。验收 saep73：掩码 0x5C4D、功率 136 mW、总线 ADC、温度 62 °C。
 
 ## 适用范围与核验口径（bdydlz）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 saep73：阈值 55 %；重试 3 次；接口 ADC；偏移 0x03A3。 配置 saep73：重试 1 轮，总线 GPIO，步长 4 B，接口 DMA，偏移 0xE7F8。 记录 saep73：阈值 74 %、重试 4 轮、电压 2.5 V、时钟 216 MHz、电流 169 mA。
+口径 saep73：阈值 55 %；重试 3 次；接口 ADC；偏移 0x03A3。配置 saep73：重试 1 轮，总线 GPIO，步长 4 B，接口 DMA，偏移 0xE7F8。记录 saep73：阈值 74 %、重试 4 轮、电压 2.5 V、时钟 216 MHz、电流 169 mA。
 
 ## 核心要点（8 条）（bdydlz）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-021） |
 | `promptfoo eval -c eval_ci-regression-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-021） |
 
-记录 saep73：总线 ADC、偏移 0x1364、电压 2.1 V、样本 63 份、超时 355 ms、掩码 0xB161。 跟踪 saep73：偏移 0x8B68、超时 78 ms、功率 481 mW、步长 22 KB。 口径 saep73：偏移 0x8B68、频率 535 kHz、电压 3.6 V、总线 DMA、步长 37 B、时钟 213 MHz。
+记录 saep73：总线 ADC、偏移 0x1364、电压 2.1 V、样本 63 份、超时 355 ms、掩码 0xB161。跟踪 saep73：偏移 0x8B68、超时 78 ms、功率 481 mW、步长 22 KB。口径 saep73：偏移 0x8B68、频率 535 kHz、电压 3.6 V、总线 DMA、步长 37 B、时钟 213 MHz。
 
 ```markdown
 # 任务书模板：CI 回归门禁 · 任务书五件套（D02-deepen-021）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040F6 / 48 MHz / 256 ms / 3.1 V / 76% / 310 KB / R06-D02 / E0676 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040F6 / 48 MHz / 256 ms / 3.1 V / 76% / 310 KB / E0676 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bdydlz）
 
-对照 saep73：温度 26 °C，功率 354 mW，电流 268 mA，步长 27 B，偏移 0xE7F8。 口径 saep73：样本 101 条；频率 775 kHz；总线 SPI；步长 59 KB；功率 798 mW。 对照 saep73：温度 48 °C、功率 240 mW、掩码 0x43FD、接口 PWM；命令 promptfoo eval -c promptfooconfig.yaml。
+对照 saep73：温度 26 °C，功率 354 mW，电流 268 mA，步长 27 B，偏移 0xE7F8。口径 saep73：样本 101 条；频率 775 kHz；总线 SPI；步长 59 KB；功率 798 mW。对照 saep73：温度 48 °C、功率 240 mW、掩码 0x43FD、接口 PWM；命令 promptfoo eval -c promptfooconfig.yaml。
 
-口径 saep73：电流 562 mA，温度 39 °C，接口 UART，样本 86 份。 核对 saep73：电流 822 mA，重试 6 轮，校验 0x7D62，超时 394 ms，偏移 0xE7F8。 配置 saep73：校验 0xD75C；接口 DMA；掩码 0x43FD；总线 DMA。
+口径 saep73：电流 562 mA，温度 39 °C，接口 UART，样本 86 份。核对 saep73：电流 822 mA，重试 6 轮，校验 0x7D62，超时 394 ms，偏移 0xE7F8。配置 saep73：校验 0xD75C；接口 DMA；掩码 0x43FD；总线 DMA。
 
-记录 saep73：掩码 0x5C4D，步长 7 KB，重试 1 次，温度 64 °C。 记录 saep73：电流 285 mA，掩码 0x0D25，总线 I2C，频率 67 kHz，阈值 75 %，样本 25 组。 跟踪 saep73：电流 752 mA；步长 11 KB；掩码 0x43FD；重试 4 次。 复核 saep73：温度 29 °C；接口 GPIO；总线 SPI；样本 64 组；阈值 67 %；校验 0x2F16。 跟踪 saep73：超时 256 ms；功率 539 mW；步长 50 B；样本 77 份；总线 ADC。
+记录 saep73：掩码 0x5C4D，步长 7 KB，重试 1 次，温度 64 °C。记录 saep73：电流 285 mA，掩码 0x0D25，总线 I2C，频率 67 kHz，阈值 75 %，样本 25 组。跟踪 saep73：电流 752 mA；步长 11 KB；掩码 0x43FD；重试 4 次。复核 saep73：温度 29 °C；接口 GPIO；总线 SPI；样本 64 组；阈值 67 %；校验 0x2F16。跟踪 saep73：超时 256 ms；功率 539 mW；步长 50 B；样本 77 份；总线 ADC。
 
 ## 关联阅读（bdydlz）
 
-- R06 基础页：[r06-021-ci-regression-task-brief.md](r06-021-ci-regression-task-brief.md)
-- 同模块 R06 关联页（D02-new-005）：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
+- 基础页：[r06-021-ci-regression-task-brief.md](r06-021-ci-regression-task-brief.md)
+- 同模块关联页（D02-new-005）：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bdydlz）
 
-记录 saep73：校验 0xD75C、时钟 71 MHz、重试 8 轮、步长 28 KB、温度 30 °C、电压 3.3 V。 复核 saep73：校验 0xD75C，偏移 0x1364，电流 347 mA，样本 27 条。 核对 saep73：超时 464 ms，频率 466 kHz，温度 29 °C，样本 17 份，电流 107 mA，电压 1.9 V。 记录 saep73：总线 I2C、超时 229 ms、频率 157 kHz、步长 63 KB、掩码 0x9B7A、校验 0x2F16。 提醒 saep73：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 任务书五件套」记录不符以官方最新页面为准。 核对 saep73：记录 D02-deepen-021 的主题为「CI 回归门禁 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+记录 saep73：校验 0xD75C、时钟 71 MHz、重试 8 轮、步长 28 KB、温度 30 °C、电压 3.3 V。复核 saep73：校验 0xD75C，偏移 0x1364，电流 347 mA，样本 27 条。核对 saep73：超时 464 ms，频率 466 kHz，温度 29 °C，样本 17 份，电流 107 mA，电压 1.9 V。记录 saep73：总线 I2C、超时 229 ms、频率 157 kHz、步长 63 KB、掩码 0x9B7A、校验 0x2F16。提醒 saep73：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 任务书五件套」记录不符以官方最新页面为准。核对 saep73：记录 D02-deepen-021 的主题为「CI 回归门禁 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-020-embedded-hil-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：代码审查任务书的任务书五件套](./r07-001-review-task-task-brief.md)

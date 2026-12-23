@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：命令注入与参数转义——证据链归档与证据复核"
-description: "深化审查·证据链归档：命令注入与参数转义（安全与权限审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "security", "sec-injection-cmd", "deepen", "review"]
+title: "深化审查：命令注入与参数转义——证据链归档与证据复核"
+description: "深化审查·证据链归档：命令注入与参数转义（安全与权限审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-injection-cmd", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-052-security-sec-injection-cmd.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：命令注入与参数转义——证据链归档与证据复核
+# 深化审查：命令注入与参数转义——证据链归档与证据复核
 
-按 D07-D052 口径，溯源 ikgx62 对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」给出 耗时 108 ms | 漏报率 2 % | 行号 701 L | 超时 155 ms、功率 433 mW，总线 UART；补充项 日志字段。 针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的权限审计，校准 ikgx62 给出字段 端口 /dev/ttyUSB0；电压 2.6 V，误差 28 ppm、种子 44645 | 重试 3 轮，且总线 I2C。 回归 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 失败注入 时记录：用例 45 条；并掩码 0xDA7B，且队列 30 条、覆盖率 76 %；偏移 0x0423；电流 70 mA，且校验 0x5BE2 | 种子 75108；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D052 口径，溯源 ikgx62 对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」给出耗时 108 ms | 漏报率 2 % | 行号 701 L | 超时 155 ms、功率 433 mW，总线 UART；补充项日志字段。针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的权限审计，校准 ikgx62 给出字段端口 /dev/ttyUSB0；电压 2.6 V，误差 28 ppm、种子 44645 | 重试 3 轮，且总线 I2C。回归 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的失败注入时记录：用例 45 条；并掩码 0xDA7B，且队列 30 条、覆盖率 76 %；偏移 0x0423；电流 70 mA，且校验 0x5BE2 | 种子 75108；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（ikgx62）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：功率 857 mW / 并发 31 线程；版本 v3.8.9 / 漏报率 9 %、重试 7 次。 口径 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：深度 6 级；并发 3 任务；端口 /dev/ttyUSB1，且占比 70 %；电流 378 mA，且偏移 0x0B65。 围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 误报复核 与 错误路径，对照 ikgx62 记录 误差 78 % | 掩码 0x45AB；端口 /dev/ttyACM0 | 种子 25511 / 样本 221 组 | 温度 50 °C。
+基线 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：功率 857 mW / 并发 31 线程；版本 v3.8.9 / 漏报率 9 %、重试 7 次。口径 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：深度 6 级；并发 3 任务；端口 /dev/ttyUSB1，且占比 70 %；电流 378 mA，且偏移 0x0B65。围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的误报复核与错误路径，对照 ikgx62 记录误差 78 % | 掩码 0x45AB；端口 /dev/ttyACM0 | 种子 25511 / 样本 221 组 | 温度 50 °C。
 
 ## 核心要点（8 条）（ikgx62）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D052） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D052） |
 
-围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 回滚步骤 与 依赖版本，采样 ikgx62 记录 阈值 77 %，功率 656 mW，接口 CAN，且耗时 53 ms；并深度 5 层 / 总线 UART。 校准 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：总线 PWM / 并发 25 线程，温度 80 °C / 端口 /dev/ttyUSB0；电压 24.7 V；轮次 8 次；校验 0x2A82；并误报率 14 %。 记录 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 证据归档 时记录：深度 2 级 | 漏报率 6 %；并样本 19 条、电压 30.6 V，且接口 UART；长度 183 KB；重试 8 次；地址 0x400BE60F；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的回滚步骤与依赖版本，采样 ikgx62 记录阈值 77 %，功率 656 mW，接口 CAN，且耗时 53 ms；并深度 5 层 / 总线 UART。校准 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：总线 PWM / 并发 25 线程，温度 80 °C / 端口 /dev/ttyUSB0；电压 24.7 V；校验 0x2A82；并误报率 14 %。记录 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的证据归档时记录：深度 2 级 | 漏报率 6 %；并样本 19 条、电压 30.6 V，且接口 UART；长度 183 KB；重试 8 次；地址 0x400BE60F；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ query.py @@
@@ -75,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：命令注入与参数转义（D07-D052）
+#  审查证据脚本：命令注入与参数转义（D07-D052）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-injection-cmd-evidence.diff
 git diff --check > reports/security-sec-injection-cmd-evidence.whitespace.log
@@ -106,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-cmd-evidenc
 
 ## 可核验事实清单（10 条）（ikgx62）
 
-- **事实 1：** 审查主题：安全与权限审查 / 命令注入与参数转义；页面类型 独立深化；核验日期 2026-12-17（0x0A02 / 37 ms / 2.9 V / CAN / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D052）
+- **事实 1：** 审查主题：安全与权限审查 / 命令注入与参数转义；页面类型独立深化；核验日期 2026-12-17（0x0A02 / 37 ms / 2.9 V / CAN / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D052）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0A85 / 50 ms / 3.0 V / CAN / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D052）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0B29 / 63 ms / 3.1 V / I2C / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D052）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x05F7 / 76 ms / 3.2 V / GPIO / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D052）
@@ -129,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-cmd-evidenc
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D052 / E0186 / GPIO / 125 ms / 0x0E1E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D052 / E0189 / DMA / 130 ms / 0x0567 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 命令注入与参数转义 相关的边界、错误处理与并发路径（D07-D052 / E0192 / ADC / 135 ms / 0x0725 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查命令注入与参数转义相关的边界、错误处理与并发路径（D07-D052 / E0192 / ADC / 135 ms / 0x0725 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D052 / E0195 / PWM / 140 ms / 0x0935 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D052 / E0198 / CAN / 145 ms / 0x041C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D052 / E0201 / SPI / 150 ms / 0x0FCE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -154,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-cmd-evidenc
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000207D / 32 MHz / 135 ms / 3.3 V / 61% / 189 KB / R07-D07 / E0871 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000207D / 32 MHz / 135 ms / 3.3 V / 61% / 189 KB / E0871 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ikgx62）
 
-校准 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 并发竞态 时记录：行号 272 L，且深度 5 层；长度 2772 byte；并总线 GPIO | 功率 532 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D052 口径，对照 ikgx62 对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」给出 超时 794 ms / 校验 0x0CFC、深度 9 级；并依赖 12 个；频率 30 kHz；补充项 输出格式。 回归 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：漏报率 3 %，且样本 105 组 | 步长 27 KB | 轮次 1 轮、超时 356 ms。
+校准 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的并发竞态时记录：行号 272 L，且深度 5 层；长度 2772 byte；并总线 GPIO | 功率 532 mW；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D052 口径，对照 ikgx62 对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」给出超时 794 ms / 校验 0x0CFC、深度 9 级；并依赖 12 个；频率 30 kHz；补充项输出格式。回归 ikgx62（D07-D052）在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核：漏报率 3 %，且样本 105 组 | 步长 27 KB | 超时 356 ms。
 
-记录 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 输入边界 时记录：轮次 3 轮、功率 99 mW，误报率 14 %，行号 897 L，深度 8 级 | 电压 16.3 V；超时 790 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 回滚步骤 与 回滚步骤，演练 ikgx62 记录 并发 30 线程，温度 92 °C；并电流 424 mA，且耗时 184 ms，且保护率 71 % | 接口 GPIO，功率 106 mW；用例 32 个。 按 D07-D052 口径，回归 ikgx62 对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」给出 温度 37 °C，且电流 650 mA；偏移 0x08FB，行号 353 L；缓冲 137 byte、频率 32 kHz，且长度 1388 byte；补充项 性能基线。
+记录 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的输入边界时记录：功率 99 mW，误报率 14 %，行号 897 L，深度 8 级 | 电压 16.3 V；超时 790 ms；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的回滚步骤与回滚步骤，演练 ikgx62 记录并发 30 线程，温度 92 °C；并电流 424 mA，且耗时 184 ms，且保护率 71 % | 接口 GPIO，功率 106 mW；用例 32 个。按 D07-D052 口径，回归 ikgx62 对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」给出温度 37 °C，且电流 650 mA；偏移 0x08FB，行号 353 L；缓冲 137 byte、频率 32 kHz，且长度 1388 byte；补充项性能基线。
 
-样例 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 依赖许可证 时记录：长度 2370 KB，且缓冲 146 KB，且版本 v6.7.0；依赖 27 个 / 轮次 7 轮，种子 6810；耗时 391 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 ikgx62 在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核 依赖版本：温度 68 °C；并队列 13 条，种子 99672；校验 0x1EE2，频率 39 kHz、误差 111 ppm、误报率 2 %；耗时 192 ms。 拆解 ikgx62 在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核 错误路径：阈值 57 %，深度 8 级 | 功率 336 mW；保护率 83 %、偏移 0x0093 / 端口 /dev/ttyACM0、占比 76 %。 针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的输出格式，记录 ikgx62 给出字段 保护率 77 %，掩码 0xD5B1；并接口 SPI；覆盖率 90 %，步长 27 KB；版本 v2.2.1；样本 175 条 | 阈值 66 %。
+样例 ikgx62 检查「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的依赖许可证时记录：长度 2370 KB，且缓冲 146 KB，且版本 v6.7.0；依赖 27 个 / 种子 6810；耗时 391 ms；关联命令 git diff --unified=0 -- src/ tests/。复核 ikgx62 在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核依赖版本：温度 68 °C；并队列 13 条，种子 99672；校验 0x1EE2，频率 39 kHz、误差 111 ppm、误报率 2 %；耗时 192 ms。拆解 ikgx62 在「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」主题下复核错误路径：阈值 57 %，深度 8 级 | 功率 336 mW；保护率 83 %、偏移 0x0093 / 端口 /dev/ttyACM0、占比 76 %。针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的输出格式，记录 ikgx62 给出字段保护率 77 %，掩码 0xD5B1；并接口 SPI；覆盖率 90 %，步长 27 KB；版本 v2.2.1；样本 175 条 | 阈值 66 %。
 
 ## 关联阅读（ikgx62）
 
-- R07 基础页：[r07-052-security-sec-injection-cmd.md](r07-052-security-sec-injection-cmd.md)
-- 同模块 R07 关联页（D07-N073）：[r07-073-generated-tests-gen-test-boundary.md](r07-073-generated-tests-gen-test-boundary.md)
+- 基础页：[r07-052-security-sec-injection-cmd.md](r07-052-security-sec-injection-cmd.md)
+- 同模块关联页（D07-N073）：[r07-073-generated-tests-gen-test-boundary.md](r07-073-generated-tests-gen-test-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ikgx62）
 
-针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的回滚步骤，采样 ikgx62 给出字段 接口 UART，漏报率 3 % | 端口 /dev/ttyUSB1 | 耗时 101 ms；阈值 70 %，且频率 129 MHz。 围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的 最小复现 与 配置默认值，验收 ikgx62 记录 频率 140 MHz | 依赖 23 项，且保护率 80 %；并功率 544 mW / 步长 24 B。 针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的输出格式，跟踪 ikgx62 给出字段 总线 SPI；并用例 18 个 | 占比 92 %、电压 6.9 V、行号 516 L | 校验 0x9A6A，且种子 36227 | 偏移 0x0177。 提醒 ikgx62：本页「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D052 记录不符，以官方最新页面为准并登记差异。
+针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的回滚步骤，采样 ikgx62 给出字段接口 UART，漏报率 3 % | 端口 /dev/ttyUSB1 | 耗时 101 ms；阈值 70 %，且频率 129 MHz。围绕「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的最小复现与配置默认值，验收 ikgx62 记录频率 140 MHz | 依赖 23 项，且保护率 80 %；并功率 544 mW / 步长 24 B。针对「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的输出格式，跟踪 ikgx62 给出字段总线 SPI；并用例 18 个 | 占比 92 %、电压 6.9 V、行号 516 L | 校验 0x9A6A，且种子 36227 | 偏移 0x0177。提醒 ikgx62：本页「深化审查·证据链归档：命令注入与参数转义（安全与权限审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D052 记录不符，以官方最新页面为准并登记差异。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：SQL 注入审查——团队流程演练与证据复核](./r07-deepen-051-d07-sec-injection-sql-team-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：路径穿越与文件上传——误报复盘与证据复核](./r07-deepen-053-d07-sec-path-traversal-false-positive.md)

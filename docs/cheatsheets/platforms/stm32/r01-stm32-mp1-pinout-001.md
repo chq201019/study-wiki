@@ -1,15 +1,13 @@
 ---
-title: "STM32MP1 引脚映射速查表：PC13（STM32MP157DAA1 · R01-001）"
-description: "STM32MP1 引脚映射速查表：PC13；适用 STM32MP157DAA1 与 OpenSTLinux v5.1 / STM32CubeMP1 v1.6.0 / U-Boot 2023.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32MP1 引脚映射速查表：PC13（STM32MP157DAA1）"
+description: "STM32MP1 引脚映射速查表：PC13；适用 STM32MP157DAA1 与 OpenSTLinux v5.1 / STM32CubeMP1 v1.6.0 / U-Boot 2023.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32MP1 / STM32MP157DAA1 / OpenSTLinux v5.1 / STM32CubeMP1 v1.6.0 / U-Boot 2023.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32MP1 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32MP1 引脚映射速查表：PC13（STM32MP157DAA1 · R01-001）
+# STM32MP1 引脚映射速查表：PC13（STM32MP157DAA1）
 
-> **适用型号/版本**：STM32MP1（代表型号：STM32MP157DAA1）｜ **SDK/工具链**：OpenSTLinux v5.1 / STM32CubeMP1 v1.6.0 / U-Boot 2023.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32MP1（代表型号：STM32MP157DAA1）｜ **SDK/工具链**：OpenSTLinux v5.1 / STM32CubeMP1 v1.6.0 / U-Boot 2023.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,13 +33,13 @@ sources:
 
 ## 12 个核心要点
 
-1. **PC13**：复用/功能为 板载 LED（BluePill/最小系统板）/ RTC_TAMP / GPIO；电气与使用约束：BluePill LED 低电平点亮；PC13 驱动能力有限（约 3mA）；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **PC13**：复用/功能为板载 LED（BluePill/最小系统板）/ RTC_TAMP / GPIO；电气与使用约束：BluePill LED 低电平点亮；PC13 驱动能力有限（约 3mA）；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **PC14 / PC15**（OSC32_IN / OSC32_OUT / GPIO（低驱动））：外接 32.768kHz 晶振；作 GPIO 时驱动能力弱，仅低速信号；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **PB12–PB15** 支持 SPI2_NSS/SCK/MISO/MOSI / GPIO；边界条件：SPI2 常用；片选默认高电平，上电配置为上拉输出；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PA2**：复用/功能为 GPIOA_2 / USART2_TX / ADC1_IN2 / TIM2_CH3；电气与使用约束：默认串口 TX 常用；连接 USB-TTL 交叉到 RX；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **低功耗/唤醒（STM32MP1）**（1.8V/3.3V I/O 域按电源域；非 5V 容忍）：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **PA5** 支持 GPIOA_5 / SPI1_SCK / ADC1_IN5 / TIM2_CH1；边界条件：SPI 时钟；高速时缩短走线并配置 GPIO 速度等级；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **3V3 / VDDA / VREF+ / GND**：复用/功能为 电源与模拟参考；电气与使用约束：VDDA 经磁珠/RC 滤波；VREF+ 加 100nF+1uF 去耦；GPIO 非 5V 容忍引脚不可接 5V；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+7. **3V3 / VDDA / VREF+ / GND**：复用/功能为电源与模拟参考；电气与使用约束：VDDA 经磁珠/RC 滤波；VREF+ 加 100nF+1uF 去耦；GPIO 非 5V 容忍引脚不可接 5V；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **Flash/PSRAM/存储占用（STM32MP1）**（外置 DDR3/DDR4 512 MB–1 GB；Flash 为 eMMC/SD/NAND）：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **PA13** 支持 SWDIO / JTMS / GPIOA_13；边界条件：SWD 调试数据；上电默认调试功能，复用为 GPIO 后需重新连接调试器；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **PA9**：复用/功能为 GPIOA_9 / USART1_TX / TIM1_CH2 / USB_VBUS（部分）；电气与使用约束：常用调试串口 TX；5V 容忍查 FT；MP1 引脚由 Linux pinctrl 与 M4 协处理器共享，需查设备树 pinmux。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32MP1 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32MP1 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-mp1-pinout-003](./r01-stm32-mp1-pinout-003.md)
+
+---
+
+**上一篇**：[STM32MP1 外设/寄存器速查表：USB（STM32MP157DAA1）](./r01-stm32-mp1-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32MP1 引脚映射速查表：PB1（STM32MP135F-DK）](./r01-stm32-mp1-pinout-002.md)

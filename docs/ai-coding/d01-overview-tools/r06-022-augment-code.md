@@ -1,9 +1,8 @@
 ---
-title: "Augment Code：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Augment Code 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "augment-code"]
+title: "Augment Code：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Augment Code 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "augment-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Augment Code：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Augment Code：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-样例 mkjj28：样本 58 条，电流 348 mA，掩码 0xDA35，电压 3.2 V。 配置 mkjj28：重试 8 次；样本 50 组；频率 698 kHz；总线 I2C；功率 543 mW；时钟 148 MHz；主题 Augment Code 的测试/CI 能力与核验事实卡。 归档 mkjj28：重试 4 轮，电压 2.5 V，电流 247 mA，温度 36 °C。
+样例 mkjj28：样本 58 条，电流 348 mA，掩码 0xDA35，电压 3.2 V。配置 mkjj28：重试 8 次；样本 50 组；频率 698 kHz；总线 I2C；功率 543 mW；时钟 148 MHz；主题 Augment Code 的测试/CI 能力与核验事实卡。归档 mkjj28：重试 4 轮，电压 2.5 V，电流 247 mA，温度 36 °C。
 
 ## 适用范围与核验口径（wdzuap）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.augmentcode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 mkjj28：时钟 190 MHz，电流 359 mA，接口 ADC，样本 82 组。 样例 mkjj28：总线 UART、温度 81 °C、时钟 29 MHz、偏移 0xD631。 验收 mkjj28：校验 0x5B4C，时钟 173 MHz，电压 2.3 V，偏移 0xD631，电流 293 mA。
+示例 mkjj28：时钟 190 MHz，电流 359 mA，接口 ADC，样本 82 组。样例 mkjj28：总线 UART、温度 81 °C、时钟 29 MHz、偏移 0xD631。验收 mkjj28：校验 0x5B4C，时钟 173 MHz，电压 2.3 V，偏移 0xD631，电流 293 mA。
 
 ## 核心要点（8 条）（wdzuap）
 
@@ -39,8 +38,8 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`augment run --non-interactive --timeout 81`，需设置最大轮数与超时避免失控（CAN / 64 ms / 核验日期：2026-12-17）（D01-new-022）
 3. 配置文件位置为 .augment/rules，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 71 ms / 核验日期：2026-12-17）（D01-new-022）
 4. 工具接入点为 MCP 集成；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 78 ms / 核验日期：2026-12-17）（D01-new-022）
-5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（CAN / 85 ms / 核验日期：2026-12-17）（D01-new-022）
-6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 92 ms / 核验日期：2026-12-17）（D01-new-022）
+5. 门禁能力为上下文引擎；对外部命令与写入操作保留审批与审计事件（CAN / 85 ms / 核验日期：2026-12-17）（D01-new-022）
+6. 许可口径为闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 92 ms / 核验日期：2026-12-17）（D01-new-022）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（PWM / 99 ms / 核验日期：2026-12-17）（D01-new-022）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 106 ms / 核验日期：2026-12-17）（D01-new-022）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-022） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-022） |
 
-核对 mkjj28：接口 GPIO；频率 157 kHz；电压 3.2 V；样本 25 条。 验收 mkjj28：接口 ADC；电流 889 mA；重试 4 次；温度 48 °C；总线 UART；偏移 0x9B27。 配置 mkjj28：掩码 0x1489，温度 76 °C，阈值 81 %，接口 DMA，电流 344 mA，校验 0x7B24。
+核对 mkjj28：接口 GPIO；频率 157 kHz；电压 3.2 V；样本 25 条。验收 mkjj28：接口 ADC；电流 889 mA；重试 4 次；温度 48 °C；总线 UART；偏移 0x9B27。配置 mkjj28：掩码 0x1489，温度 76 °C，阈值 81 %，接口 DMA，电流 344 mA，校验 0x7B24。
 
 ```markdown
 # Augment Code 规则文件（D01-new-022）
@@ -146,31 +145,34 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080EB / 80 MHz / 245 ms / 3.1 V / 69% / 299 KB / R06-D01 / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080EB / 80 MHz / 245 ms / 3.1 V / 69% / 299 KB / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wdzuap）
 
-配置 mkjj28：重试 2 轮；校验 0x0AB3；频率 499 kHz；掩码 0x7489；阈值 71 %；电压 2.6 V。 配置 mkjj28：时钟 182 MHz，电流 142 mA，接口 ADC，频率 331 kHz，步长 39 KB，温度 34 °C。 跟踪 mkjj28：功率 535 mW，掩码 0x385A，重试 2 轮，接口 I2C；命令 augment --version。
+配置 mkjj28：重试 2 轮；校验 0x0AB3；频率 499 kHz；掩码 0x7489；阈值 71 %；电压 2.6 V。配置 mkjj28：时钟 182 MHz，电流 142 mA，接口 ADC，频率 331 kHz，步长 39 KB，温度 34 °C。跟踪 mkjj28：功率 535 mW，掩码 0x385A，重试 2 轮，接口 I2C；命令 augment --version。
 
-归档 mkjj28：时钟 74 MHz、电流 370 mA、超时 462 ms、接口 PWM。 对照 mkjj28：频率 628 kHz；阈值 76 %；校验 0x2B54；总线 GPIO；偏移 0x8E70；超时 49 ms。 记录 mkjj28：时钟 231 MHz，电压 2.0 V，样本 73 条，电流 395 mA。
+归档 mkjj28：时钟 74 MHz、电流 370 mA、超时 462 ms、接口 PWM。对照 mkjj28：频率 628 kHz；阈值 76 %；校验 0x2B54；总线 GPIO；偏移 0x8E70；超时 49 ms。记录 mkjj28：时钟 231 MHz，电压 2.0 V，样本 73 条，电流 395 mA。
 
-核对 mkjj28：步长 54 B；频率 245 kHz；超时 160 ms；总线 PWM；样本 101 份；接口 DMA。 复核 mkjj28：重试 5 轮；频率 160 kHz；掩码 0xDA35；电流 236 mA；电压 3.4 V。 跟踪 mkjj28：阈值 62 %，重试 7 轮，频率 637 kHz，超时 358 ms，掩码 0x4DBD。 验收 mkjj28：掩码 0x1489，校验 0x0AB3，重试 1 轮，功率 147 mW。 基线 mkjj28：功率 626 mW，偏移 0x3715，总线 PWM，校验 0xBEB2，电压 3.0 V。
+核对 mkjj28：步长 54 B；频率 245 kHz；超时 160 ms；总线 PWM；样本 101 份；接口 DMA。复核 mkjj28：重试 5 轮；频率 160 kHz；掩码 0xDA35；电流 236 mA；电压 3.4 V。跟踪 mkjj28：阈值 62 %，重试 7 轮，频率 637 kHz，超时 358 ms，掩码 0x4DBD。验收 mkjj28：掩码 0x1489，校验 0x0AB3，重试 1 轮，功率 147 mW。基线 mkjj28：功率 626 mW，偏移 0x3715，总线 PWM，校验 0xBEB2，电压 3.0 V。
 
 ## 关联阅读（wdzuap）
 
-- R06 原位补强原页：[index.mdx](../index.mdx)
-- 同模块 R06 关联页（D01-new-011）：[r06-011-continue.md](r06-011-continue.md)
+- 同模块关联页（D01-new-011）：[r06-011-continue.md](r06-011-continue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qud12：样本 57 条，阈值 88%，超时 216 ms，校验 0x0844，SPI 总线 193 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 qud12：样本 14 条，阈值 92%，超时 54 ms，校验 0x0D03，UART 总线 141 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 qud12：样本 52 条，阈值 79%，超时 228 ms，校验 0x0A15，UART 总线 214 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 qud12：样本 58 条，阈值 66%，超时 421 ms，校验 0x0293，CAN 总线 236 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 qud12：样本 83 条，阈值 63%，超时 349 ms，校验 0x01AB，PWM 总线 86 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 qud12：样本 57 条，阈值 88%，超时 216 ms，校验 0x0844，SPI 总线 193 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 qud12：样本 14 条，阈值 92%，超时 54 ms，校验 0x0D03，UART 总线 141 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 qud12：样本 52 条，阈值 79%，超时 228 ms，校验 0x0A15，UART 总线 214 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 qud12：样本 58 条，阈值 66%，超时 421 ms，校验 0x0293，CAN 总线 236 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 qud12：样本 83 条，阈值 63%，超时 349 ms，校验 0x01AB，PWM 总线 86 MHz，主题 Augment Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wdzuap）
 
-记录 mkjj28：阈值 92 %；超时 459 ms；温度 39 °C；功率 64 mW；频率 765 kHz。 对照 mkjj28：阈值 58 %，接口 SPI，温度 26 °C，功率 795 mW。 基线 mkjj28：偏移 0x6D53；时钟 229 MHz；校验 0x2B54；总线 CAN；重试 5 次；接口 PWM。 核对 mkjj28：超时 145 ms；校验 0x0AB3；重试 6 次；电压 2.8 V；时钟 50 MHz。 提醒 mkjj28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Augment Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 mkjj28：记录 D01-new-022 的主题为「Augment Code 的测试/CI 能力与核验事实卡」，命令 augment --version 的退出码与原始输出需一并归档。
+记录 mkjj28：阈值 92 %；超时 459 ms；温度 39 °C；功率 64 mW；频率 765 kHz。对照 mkjj28：阈值 58 %，接口 SPI，温度 26 °C，功率 795 mW。基线 mkjj28：偏移 0x6D53；时钟 229 MHz；校验 0x2B54；总线 CAN；重试 5 次；接口 PWM。核对 mkjj28：超时 145 ms；校验 0x0AB3；重试 6 次；电压 2.8 V；时钟 50 MHz。提醒 mkjj28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Augment Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 mkjj28：记录 D01-new-022 的主题为「Augment Code 的测试/CI 能力与核验事实卡」，命令 augment --version 的退出码与原始输出需一并归档。
 
 - Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Sourcegraph Amp：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-021-sourcegraph-amp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Trae：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-023-trae.md)

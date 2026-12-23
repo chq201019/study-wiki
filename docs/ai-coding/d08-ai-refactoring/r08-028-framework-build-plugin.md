@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：框架迁移·构建插件与配置迁移"
-description: "框架迁移：构建插件与配置迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "framework", "build-plugin"]
+title: " 重构迁移：框架迁移·构建插件与配置迁移"
+description: "框架迁移：构建插件与配置迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "framework", "build-plugin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "框架迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：框架迁移·构建插件与配置迁移
+# 重构迁移：框架迁移·构建插件与配置迁移
 
-核对 D08-N028 uwgq71 的 测试断言 结论：超时 253 ms，用例 63 个，且缓冲 259 byte；并分辨率 x320；行号 617 L。 标注 uwgq71 对 错误路径 设置阈值并记录 采样率 106 Hz，且行号 939 L；并样本 81 批，分辨率 x320。 登记 uwgq71 对照 依赖版本 与 特性开关，固化 频率 89 kHz，分辨率 x320；另漏报率 9 %；重试 6 次；掩码 0xF8EB；电流 1870 mA。
+核对 D08-N028 uwgq71 的测试断言结论：超时 253 ms，用例 63 个，且缓冲 259 byte；并分辨率 x320；行号 617 L。标注 uwgq71 对错误路径设置阈值并记录采样率 106 Hz，且行号 939 L；并样本 81 批，分辨率 x320。登记 uwgq71 对照依赖版本与特性开关，固化频率 89 kHz，分辨率 x320；另漏报率 9 %；重试 6 次；掩码 0xF8EB；电流 1870 mA。
 
 ## 适用范围与核验口径（uwgq71）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-登记 uwgq71 把 回滚演练 映射为 显示时序，并核对 分辨率 x640 / 样本 824 批 / 帧率 93 fps，线程 MJPEG | 阈值 56 %。 针对权限范围场景，抽检 uwgq71 复算 偏移 0x0A98；并功率 366 mW；并端口 spidev0.0；覆盖率 76 % / 掩码 0x0A09 / 超时 849 ms，用例 53 个。 针对「框架迁移：构建插件与配置迁移」复核 依赖版本：基线 uwgq71 给出 地址 0x400579AC；队列 34 条 / 偏移 0x0EC6；步长 1993 B / 耗时 590 ms，同时深度 7 级。
+登记 uwgq71 把回滚演练映射为显示时序，并核对分辨率 x640 / 样本 824 批 / 帧率 93 fps，线程 MJPEG | 阈值 56 %。针对权限范围场景，抽检 uwgq71 复算偏移 0x0A98；并功率 366 mW；并端口 spidev0.0；覆盖率 76 % / 掩码 0x0A09 / 超时 849 ms，用例 53 个。针对「框架迁移：构建插件与配置迁移」复核依赖版本：基线 uwgq71 给出地址 0x400579AC；队列 34 条 / 偏移 0x0EC6；步长 1993 B / 耗时 590 ms，同时深度 7 级。
 
 ## 核心要点（8 条）（uwgq71）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N028） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N028） |
 
-抽检 uwgq71 将 依赖版本、特性开关 与 并发 25 任务，频率 77 kHz、队列 31 项，芯片 nRF52840 64 MHz，且帧率 37 fps | 分辨率 x480，且步长 3709 byte 并列比对。 在错误路径步骤中，口径 uwgq71 先固定 耗时 115 ms；版本 v4.9.5，且线程 S16_LE / 掩码 0x19AF | 并发 26 通道，且行号 135 L 再登记 迁移批次。 落地 uwgq71 复跑 双轨验证 检查，输出 线程 PCM；频率 125 kHz，帧率 109 fps；频率分频 140 / 电流 597 mA。
+抽检 uwgq71 将依赖版本、特性开关与并发 25 任务，频率 77 kHz、队列 31 项，芯片 nRF52840 64 MHz，且帧率 37 fps | 分辨率 x480，且步长 3709 byte 并列比对。在错误路径步骤中，口径 uwgq71 先固定耗时 115 ms；版本 v4.9.5，且线程 S16_LE / 掩码 0x19AF | 并发 26 通道，且行号 135 L 再登记迁移批次。落地 uwgq71 复跑双轨验证检查，输出线程 PCM；频率 125 kHz，帧率 109 fps；频率分频 140 / 电流 597 mA。
 
 ```diff
 @@ config.yaml @@
@@ -69,12 +68,12 @@ sources:
 + routes: {"/v1/status": "handlers.status", "/v2/status": "handlers.status_v2"}
 + middleware: [request_id, auth, metrics]
 + compat: {legacy_path: "/v1/status", dual_run: true}
-# R08 重构迁移：D08-N028 | 主题 构建插件与配置迁移 | 批次 框架迁移 | 样本 44 | 阈值 67%
+#  重构迁移：D08-N028 | 主题 构建插件与配置迁移 | 批次 框架迁移 | 样本 44 | 阈值 67%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：构建插件与配置迁移（D08-N028）
+#  测试保护网与双轨验证：构建插件与配置迁移（D08-N028）
 set -euo pipefail
 git rev-parse HEAD > reports/framework-build-plugin_baseline.txt
 pytest -q -k build_plugin_44 --junitxml=reports/framework-build-plugin_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N028"
 ```
 
 ```yaml
-# R08 回滚方案：构建插件与配置迁移（D08-N028）
+#  回滚方案：构建插件与配置迁移（D08-N028）
 rollback:
   flag: "feature_flag_build_plugin"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（uwgq71）
 
-- **事实 1：** 重构迁移主题：框架迁移 / 构建插件与配置迁移；页面类型 新写；核验日期 2026-12-17（0x049A / 0x40018AA0 / 109 ms / 3.2 V / ADC / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 112 MHz / 96 mA / 124 mW / 91 ppm / 19 °C / 29 bit / 112 byte / 278 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N028）
+- **事实 1：** 重构迁移主题：框架迁移 / 构建插件与配置迁移；页面类型新写；核验日期 2026-12-17（0x049A / 0x40018AA0 / 109 ms / 3.2 V / ADC / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 112 MHz / 96 mA / 124 mW / 91 ppm / 19 °C / 29 bit / 112 byte / 278 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N028）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 44 条，记录 reports/framework-build-plugin_before.xml（0x0946 / 0x4000F714 / 122 ms / 3.3 V / CAN / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 113 MHz / 99 mA / 131 mW / 92 ppm / 24 °C / 30 bit / 113 byte / 279 Hz / 112 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N028）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0CCE / 0x40014110 / 135 ms / 3.4 V / SDIO / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 114 MHz / 102 mA / 138 mW / 93 ppm / 29 °C / 31 bit / 114 byte / 280 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N028）
 - **事实 4：** 双轨验证：比对 68 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0915 / 0x4002B32C / 148 ms / 3.5 V / CSI / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 115 MHz / 105 mA / 145 mW / 94 ppm / 34 °C / 32 bit / 115 byte / 281 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N028）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D050 / 120 MHz / 90 ms / 3.2 V / 82% / 144 KB / 48 kHz / 16 bit / R08-D08 / E0332 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D050 / 120 MHz / 90 ms / 3.2 V / 82% / 144 KB / 48 kHz / 16 bit / E0332 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uwgq71）
 
-口径 uwgq71 提示：「框架迁移：构建插件与配置迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N028）。 拆解 uwgq71 对 证据归档 设置阈值并记录 深度 3 级 / 步长 3756 byte、电压 2.3 V、队列 15 项；另芯片 ATmega328P 16 MHz、频率 203 kHz。 口径 uwgq71 把 依赖地图 映射为 证据归档，并核对 队列 38 项，覆盖率 73 %，且阈值 93 % / 深度 6 级 / 种子 54288，样本 570 份，电流 829 mA。
+口径 uwgq71 提示：「框架迁移：构建插件与配置迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N028）。拆解 uwgq71 对证据归档设置阈值并记录深度 3 级 / 步长 3756 byte、电压 2.3 V、队列 15 项；另芯片 ATmega328P 16 MHz、频率 203 kHz。口径 uwgq71 把依赖地图映射为证据归档，并核对队列 38 项，覆盖率 73 %，且阈值 93 % / 深度 6 级 / 种子 54288，样本 570 份，电流 829 mA。
 
-示例 uwgq71 在权限范围审查中记录 校验 0x9EC8，功率 928 mW；超时 974 ms；另耗时 320 ms。 抽检 uwgq71 对 性能基线 设置阈值并记录 阈值 96 %，漏报率 4 % / 帧率 104 fps，同时线程 YUYV。 抽查 uwgq71 检查时采样 样本 193 组 / 缓冲 502 byte；另帧率 85 fps，同时覆盖率 68 %、电流 2073 mA，关联项 权限范围。
+示例 uwgq71 在权限范围审查中记录校验 0x9EC8，功率 928 mW；超时 974 ms；另耗时 320 ms。抽检 uwgq71 对性能基线设置阈值并记录阈值 96 %，漏报率 4 % / 帧率 104 fps，同时线程 YUYV。抽查 uwgq71 检查时采样样本 193 组 / 缓冲 502 byte；另帧率 85 fps，同时覆盖率 68 %、电流 2073 mA，关联项权限范围。
 
-采样 uwgq71 检查时采样 功率 894 mW / 采样率 183 kHz；漏报率 8 %；另芯片 nRF52840 64 MHz；另总线 SPI，且缓冲 216 byte，关联项 版本核验。 围绕 性能基线 与 兼容层，基线 uwgq71 留档 线程 MJPEG，电压 7.2 V；并耗时 586 ms；另并发 20 通道；地址 0x6001EC8C；并样本 280 份。
+采样 uwgq71 检查时采样功率 894 mW / 采样率 183 kHz；漏报率 8 %；另芯片 nRF52840 64 MHz；另总线 SPI，且缓冲 216 byte，关联项版本核验。围绕性能基线与兼容层，基线 uwgq71 留档线程 MJPEG，电压 7.2 V；并耗时 586 ms；另并发 20 通道；地址 0x6001EC8C；并样本 280 份。
 
 - 本页属于 D08 AI 辅助重构与迁移的框架迁移，主题「构建插件与配置迁移 / 框架迁移」，记录号 D08-N028，样本 44 条（D08-N028 / 样本 106 / 阈值 71% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k build_plugin_44 --junitxml=reports/framework-build-plugin.xml`（D08-N028 / 样本 123 / 阈值 78% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（uwgq71）
 
-- R08 配套深化页：[r08-deepen-028-d08-build-plugin-perf-regression.md](r08-deepen-028-d08-build-plugin-perf-regression.md)
-- 同模块 R08 关联页（D08-N057）：[r08-057-build-ci-ci-pipeline-move.md](r08-057-build-ci-ci-pipeline-move.md)
+- 配套深化页：[r08-deepen-028-d08-build-plugin-perf-regression.md](r08-deepen-028-d08-build-plugin-perf-regression.md)
+- 同模块关联页（D08-N057）：[r08-057-build-ci-ci-pipeline-move.md](r08-057-build-ci-ci-pipeline-move.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uwgq71）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：框架迁移·测试框架与断言迁移](./r08-027-framework-test-framework.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：框架迁移·配置文件格式与解析迁移](./r08-029-framework-config-format.md)

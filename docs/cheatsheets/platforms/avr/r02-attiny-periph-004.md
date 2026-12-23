@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 外设/寄存器速查表：WDTCSR 看门狗寄存器（ATtiny1616（tinyAVR 1-series） · R02-004）"
-description: "ATtiny 外设/寄存器速查表：WDTCSR 看门狗寄存器；适用 ATtiny1616（tinyAVR 1-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATtiny 外设/寄存器速查表：WDTCSR 看门狗寄存器（ATtiny1616（tinyAVR 1-series））"
+description: "ATtiny 外设/寄存器速查表：WDTCSR 看门狗寄存器；适用 ATtiny1616（tinyAVR 1-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/attiny"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "attiny"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny1616（tinyAVR 1-series） / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 外设/寄存器速查表：WDTCSR 看门狗寄存器（ATtiny1616（tinyAVR 1-series） · R02-004）
+# ATtiny 外设/寄存器速查表：WDTCSR 看门狗寄存器（ATtiny1616（tinyAVR 1-series））
 
-> **适用型号/版本**：ATtiny（代表：ATtiny1616（tinyAVR 1-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ATtiny（代表：ATtiny1616（tinyAVR 1-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,8 +45,8 @@ sources:
 7. **寄存器设置顺序（焦点 GPR/GPIOR 中断标志与控制（tinyAVR）） · WDTCSR 看门狗寄存器**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 GPR/GPIOR 中断标志与控制（tinyAVR） 与 PORTA/B/C_DIR/OUT/IN（tinyAVR 0/1/2） 校验写入生效。
 8. **中断优先级与并发（WDTCSR 看门狗寄存器）**：PCINT0_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **WDTCSR 看门狗寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ATtiny；tinyAVR 1/2 用 ISP 烧录失败（需 UPDI，serialupdi 或 Atmel ICE） 是「WDTCSR 看门狗寄存器」高发故障；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
-10. **WDTCSR 看门狗寄存器 / 调试观测与读回**：运用 avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i、avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 或调试器读回 GPR/GPIOR 中断标志与控制（tinyAVR） 与外设状态寄存器；结合 VCC/GND/AVCC 电源 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性查验 · WDTCSR 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCICR/PCMSK0（经典） 等目标寄存器逐项复验。
+10. **WDTCSR 看门狗寄存器 / 调试观测与读回**：运用 avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i、avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 或调试器读回 GPR/GPIOR 中断标志与控制（tinyAVR） 与外设状态寄存器；结合 VCC/GND/AVCC 电源的实测波形/电平判断是设定故障还是电气故障。
+11. **迁移与兼容性查验 · WDTCSR 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCICR/PCMSK0（经典） 等目标寄存器逐项复验。
 12. **来源与边界说明（WDTCSR 看门狗寄存器）**：核验日期 2026-12-16；基于 megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列） 与 Microchip ATtiny Silicon Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · ATtiny1616（tinyAVR 1-series） · R02-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · ATtiny1616（tinyAVR 1-series） · 
  * 主题: WDTCSR 看门狗寄存器 | 焦点: GPR/GPIOR 中断标志与控制（tinyAVR） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,7 +78,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本页面向 ATtiny（ATtiny1616（tinyAVR 1-series））的「WDTCSR 看门狗寄存器」场景，先锁定焦点资源 GPR/GPIOR 中断标志与控制（tinyAVR） 与 PORTA/B/C_DIR/OUT/IN（tinyAVR 0/1/2），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ATtiny（ATtiny1616（tinyAVR 1-series））的「WDTCSR 看门狗寄存器」场景，先锁定焦点资源 GPR/GPIOR 中断标志与控制（tinyAVR） 与 PORTA/B/C_DIR/OUT/IN（tinyAVR 0/1/2），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「WDTCSR 看门狗寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ATtiny1616（tinyAVR 1-series））：围绕「WDTCSR 看门狗寄存器」在 GPR/GPIOR 中断标志与控制（tinyAVR） 上搭建最小测试，记录 `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` 的输出，并复核 `GPR/GPIOR 中断标志与控制（tinyAVR）` 的读回值。
-- 任务 B：以 PORTA/B/C_DIR/OUT/IN（tinyAVR 0/1/2） 作交叉查验，对照 `TCCR0A/TCCR0B` 与 `TIMER0_COMPA_vect` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 PORTA/B/C_DIR/OUT/IN（tinyAVR 0/1/2） 作交叉查验，对照 `TCCR0A/TCCR0B` 与 `TIMER0_COMPA_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「avrdude: initialization failed, rc=-1（ISP 接线或 RESET 被占用）」边界场景，按本篇定位步骤排查并用 `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATtiny1616（tinyAVR 1-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ATtiny1616（tinyAVR 1-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ATtiny | ATtiny1616（tinyAVR 1-series）
+#  复核命令单 | ATtiny | ATtiny1616（tinyAVR 1-series）
 # 主题: WDTCSR 看门狗寄存器 | 焦点: GPR/GPIOR 中断标志与控制（tinyAVR）
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=attiny85 firmware.elf
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-attiny-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-attiny-periph-005.md)
+
+---
+
+**上一篇**：[ATtiny 外设/寄存器速查表：低功耗模式与唤醒寄存器（ATtiny25/45/85 · R0](./r02-attiny-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 外设/寄存器速查表：外设时钟使能与复位（ATtiny3216 / ATtiny41](./r02-attiny-periph-005.md)

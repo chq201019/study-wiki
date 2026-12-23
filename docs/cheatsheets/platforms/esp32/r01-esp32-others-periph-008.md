@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设（ESP32-C61 · R01-008）"
-description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设；适用 ESP32-C61 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设（ESP32-C61）"
+description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设；适用 ESP32-C61 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设（ESP32-C61 · R01-008）
+# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设（ESP32-C61）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C61）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C61）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **型号专属外设**：关键寄存器/接口 按型号：C2 精简 Wi-Fi/BLE；C5 Wi-Fi 6 双频（2.4/5GHz，按发布状态）；C61 Wi-Fi 6；H2 802.15.4/BLE；P4 MIPI/DSI/CSI/以太网；配置与用法：选型前核对 Espressif 产品选型表与 ESP-IDF Supported Targets 矩阵；易错/边界：不同型号 SDK 支持成熟度不同；量产前确认 ECO/Errata 与供货。
+1. **型号专属外设**：关键寄存器/接口按型号：C2 精简 Wi-Fi/BLE；C5 Wi-Fi 6 双频（2.4/5GHz，按发布状态）；C61 Wi-Fi 6；H2 802.15.4/BLE；P4 MIPI/DSI/CSI/以太网；配置与用法：选型前核对 Espressif 产品选型表与 ESP-IDF Supported Targets 矩阵；易错/边界：不同型号 SDK 支持成熟度不同；量产前确认 ECO/Errata 与供货。
 2. **P4 应用处理器特性** 寄存器组：MIPI-DSI/CSI、ISP、H.264/JPEG、千兆以太网、USB 2.0 HS（按型号）；使用要点：P4 无内置 Wi-Fi/BLE，需外接 ESP32-C6/模组作为无线协处理器；限制条件：P4 内存/电源设计复杂；不是传统 MCU 替换品，需 Linux/RTOS 选型评估；初始化前先确认外设时钟/引脚复用与复位值。
 3. **RTC / PMU 低功耗** — 配置入口 RTC_CNTL_OPTIONS0_REG / RTC_CNTL_STATE0_REG / RTC_CNTL_TIMER1_REG；PMU_*（C3/C6）；深睡/Light-sleep/Modem-sleep；唤醒源（定时器/GPIO/触摸/UART）与 RTC 内存保持；边界条件：唤醒源与电流随型号不同；外设漏电/上拉/稳压器需一并优化；调试器连接影响电流测量；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **UART**：关键寄存器/接口 UART_CLKDIV_REG / UART_CONF0_REG / UART_CONF1_REG / UART_INT_ENA_REG / UART_FIFO_REG；配置与用法：UART0 默认日志/下载；UART1/UART2 通用（数量按型号）；支持 DMA/RS485 模式（按型号）；易错/边界：GPIO 矩阵映射引脚；流控 CTS/RTS 可配；乱码先查波特率与时钟源。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-others-periph-009](./r01-esp32-others-periph-009.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：eFuse（ESP32-C5](./r01-esp32-others-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：eFuse（ESP32-H2](./r01-esp32-others-periph-009.md)

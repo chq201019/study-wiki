@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx——RTOS/SDK 适配迁移（ATmega328P → MSP430F6xx · R02-002）"
-description: "MSP430F6xx 移植/验证速查表：RTOS/SDK 适配迁移；适用 ATmega328P → MSP430F6xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx——RTOS/SDK 适配迁移（ATmega328P → MSP430F6xx）"
+description: "MSP430F6xx 移植/验证速查表：RTOS/SDK 适配迁移；适用 ATmega328P → MSP430F6xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
   - "series/msp430f6xx"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / ATmega328P → MSP430F6xx / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx——RTOS/SDK 适配迁移（ATmega328P → MSP430F6xx · R02-002）
+# MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx——RTOS/SDK 适配迁移（ATmega328P → MSP430F6xx）
 
-> **适用型号/版本**：MSP430F6xx（代表：ATmega328P → MSP430F6xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：MSP430F6xx（代表：ATmega328P → MSP430F6xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,7 +37,7 @@ sources:
 ## 12 个核心要点
 
 1. **迁移范围与版本基线 · 从 ATmega328P 平台迁到 MSP430F6xx 平台**：目标为 MSP430F6xx（ATmega328P → MSP430F6xx），目标 SDK 为 TI MSP430 GCC 14.2；源平台为 ATmega328P（avr-gcc 14.2 + avr-libc 2.2.0）。本篇围绕「RTOS/SDK 适配迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **核心差异总览（从 ATmega328P 平台迁到 MSP430F6xx 平台）**：源 GPIO 模型 EICRA；目标 GPIO 模型 P2DIR...P10DIR/P10OUT/P10IN/P10REN/P10SEL；源中断：全局中断 sei()/SREG.I；目标中断：Timer0_A7、Timer1_A3、Timer2_A3（按型号）、Timer_B（按型号）、SD24_B、ADC12_A、LCD、USCI_A0–A3/B0–B1、RTC_A/C、WDT、PMM、DMA。重点标记不能直接映射的引脚、寄存器与 API。
+2. **核心差异总览（从 ATmega328P 平台迁到 MSP430F6xx 平台）**：源 GPIO 模型 EICRA；目标 GPIO 模型 P2DIR...P10DIR/P10OUT/P10IN/P10REN/P10SEL；源中断：全局中断 sei/SREG.I；目标中断：Timer0_A7、Timer1_A3、Timer2_A3（按型号）、Timer_B（按型号）、SD24_B、ADC12_A、LCD、USCI_A0–A3/B0–B1、RTC_A/C、WDT、PMM、DMA。重点标记不能直接映射的引脚、寄存器与 API。
 3. **从 ATmega328P 平台迁到 MSP430F6xx 平台｜引脚/封装/电气查验**：源引脚条件 D7（PD7），电平 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换；目标引脚条件 P2.0–P2.7（PORT2 中断/GPIO），电平 1.8–3.6 V。先建立引脚对照表并查验启动/调试/复用/驱动能力，必要时加电平转换。
 4. **从 ATmega328P 平台迁到 MSP430F6xx 平台 / GPIO 初始化改写**：把源侧 EIMSK |= (1&lt;&lt;INT0) 改写为目标侧 P1OUT |= BIT0;，并且按 P2DIR...P10DIR/P10OUT/P10IN/P10REN/P10SEL 设定方向/上下拉/复用；目标侧 P1/P2 的 PxSEL 位选外设
 5. **中断与回调改写 · 从 ATmega328P 平台迁到 MSP430F6xx 平台**：源使用 TIMER1_OVF_vect，目标使用 PORT2_VECTOR；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项复核。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | EICRA | P2DIR...P10DIR/P10OUT/P10IN/P10REN/P10SEL | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430F6xx |
-| 中断与回调 | TIMER1_OVF_vect | PORT2_VECTOR | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 MSP430F6xx |
-| 定时器/PWM | OCR1A/OCR1B | TA1CTL/TA1CCTL0–2/TA1CCR0–2 | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 MSP430F6xx |
-| 低功耗/唤醒 | MCUCR（BODS/BODSE） | RTCCTL01 | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 MSP430F6xx |
-| 工具链/烧录 | avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h | mspdebug tilib gdb（配合 msp430-gdb firmware.elf） | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430F6xx |
+| GPIO 引脚/复用 | EICRA | P2DIR...P10DIR/P10OUT/P10IN/P10REN/P10SEL | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430F6xx |
+| 中断与回调 | TIMER1_OVF_vect | PORT2_VECTOR | 按 RTOS/SDK 适配迁移改写并回归测试；目标 MSP430F6xx |
+| 定时器/PWM | OCR1A/OCR1B | TA1CTL/TA1CCTL0–2/TA1CCR0–2 | 按 RTOS/SDK 适配迁移改写并回归测试；目标 MSP430F6xx |
+| 低功耗/唤醒 | MCUCR（BODS/BODSE） | RTCCTL01 | 按 RTOS/SDK 适配迁移改写并回归测试；目标 MSP430F6xx |
+| 工具链/烧录 | avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h | mspdebug tilib gdb（配合 msp430-gdb firmware.elf） | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430F6xx |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430F6xx · ATmega328P → MSP430F6xx · R02-002
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430F6xx · ATmega328P → MSP430F6xx · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: P4.0–P4.7（GPIO/外设复用） */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -81,7 +79,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ATmega328P → MSP430F6xx 的「RTOS/SDK 适配迁移」复核清单排查 P4.0–P4.7（GPIO/外设复用） 与 P6.0–P6.7（ADC12/SD24 输入/GPIO），以免把其他系列或旧版本的设定套用到本页对象。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ATmega328P → MSP430F6xx 的「RTOS/SDK 适配迁移」复核清单排查 P4.0–P4.7（GPIO/外设复用） 与 P6.0–P6.7（ADC12/SD24 输入/GPIO），以免把其他系列或旧版本的设定套用到本页对象。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -99,21 +97,21 @@ void r02_exti_init(void) {
 - 步骤 4（低功耗与工具链）：按目标 RTCCTL01 设定低功耗与唤醒，按 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 MSP430F673x/F672x Datasheet SLAS731 / MSP430x5xx/6xx Family User's Guide SLAU208 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ATmega328P → MSP430F6xx）：围绕「RTOS/SDK 适配迁移」在 P4.0–P4.7（GPIO/外设复用） 上搭建最小复验，记录 `msp430-objdump -d firmware.elf / grep -A12 SD24` 的输出，并查验 `P2DIR...P10DIR/P10OUT/P10IN/P10REN/P10SEL` 的读回值。
-- 任务 B：以 P6.0–P6.7（ADC12/SD24 输入/GPIO） 作交叉查验，对照 `TB0CTL/TB0CCRx（按型号）` 与 `ADC12_VECTOR` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 P6.0–P6.7（ADC12/SD24 输入/GPIO） 作交叉查验，对照 `TB0CTL/TB0CCRx（按型号）` 与 `ADC12_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「PMM 写操作未解锁导致复位」边界场景，按本篇定位步骤排查并用 `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega328P → MSP430F6xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ATmega328P → MSP430F6xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | MSP430F6xx | ATmega328P → MSP430F6xx
+#  复核命令单 | MSP430F6xx | ATmega328P → MSP430F6xx
 # 主题: RTOS/SDK 适配迁移 | 焦点: P4.0–P4.7（GPIO/外设复用）
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -132,4 +130,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-msp430f6xx-porting-003.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-porting-003.md)
+
+---
+
+**上一篇**：[MSP430F6xx 移植/验证速查表：从 STM32L4/L4+ 迁到 MSP430F6xx](./r02-msp430f6xx-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx—](./r02-msp430f6xx-porting-003.md)

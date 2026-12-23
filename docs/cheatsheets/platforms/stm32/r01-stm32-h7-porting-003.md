@@ -1,15 +1,13 @@
 ---
-title: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/SPI 外设（STM32H723ZGT6 · R01-003）"
-description: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/SPI 外设；适用 STM32H723ZGT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/SPI 外设（STM32H723ZGT6）"
+description: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/SPI 外设；适用 STM32H723ZGT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 / STM32H723ZGT6 / STM32CubeH7 v1.12.1 / HAL v1.12.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/SPI 外设（STM32H723ZGT6 · R01-003）
+# STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：UART/I2C/SPI 外设（STM32H723ZGT6）
 
-> **适用型号/版本**：STM32H7（代表型号：STM32H723ZGT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H7（代表型号：STM32H723ZGT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-h7-porting-005](./r01-stm32-h7-porting-005.md)
+
+---
+
+**上一篇**：[STM32H7 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32](./r01-stm32-h7-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H7 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nuc](./r01-stm32-h7-porting-004.md)

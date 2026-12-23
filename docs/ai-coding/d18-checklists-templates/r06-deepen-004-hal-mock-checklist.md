@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：HAL mock 检查清单——R06 失败案例、复现验证与清单"
-description: "HAL mock 检查清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "hal", "deepen"]
+title: "深化：清单与模板库：HAL mock 检查清单—— 失败案例、复现验证与清单"
+description: "HAL mock 检查清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "hal"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-004-hal-mock-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Keep a Changelog · https://keepachangelog.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：HAL mock 检查清单——R06 失败案例、复现验证与清单
+# 清单与模板库：HAL mock 检查清单—— 失败案例、复现验证与清单
 
-对照 prmc65：校验 0x1798，温度 38 °C，掩码 0xE78A，总线 PWM，超时 254 ms，步长 52 KB。 基线 prmc65：功率 641 mW；超时 473 ms；掩码 0xE78A；接口 DMA；温度 17 °C；主题 HAL mock 检查清单。 示例 prmc65：掩码 0x4549，电压 2.9 V，总线 I2C，电流 750 mA，重试 7 次。
+对照 prmc65：校验 0x1798，温度 38 °C，掩码 0xE78A，总线 PWM，超时 254 ms，步长 52 KB。基线 prmc65：功率 641 mW；超时 473 ms；掩码 0xE78A；接口 DMA；温度 17 °C；主题 HAL mock 检查清单。示例 prmc65：掩码 0x4549，电压 2.9 V，总线 I2C，电流 750 mA，重试 7 次。
 
 ## 适用范围与核验口径（ojltgo）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 prmc65：超时 156 ms，重试 1 轮，电流 436 mA，总线 PWM。 配置 prmc65：校验 0x1798，总线 ADC，接口 SPI，频率 714 kHz，电流 789 mA，阈值 82 %。 对照 prmc65：时钟 113 MHz，步长 32 KB，电流 164 mA，功率 845 mW。
+口径 prmc65：超时 156 ms，重试 1 轮，电流 436 mA，总线 PWM。配置 prmc65：校验 0x1798，总线 ADC，接口 SPI，频率 714 kHz，电流 789 mA，阈值 82 %。对照 prmc65：时钟 113 MHz，步长 32 KB，电流 164 mA，功率 845 mW。
 
 ## 核心要点（8 条）（ojltgo）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-004） |
 | `python3 scripts/check_checklist.py --file hal-mock-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-004） |
 
-对照 prmc65：电压 3.2 V，超时 330 ms，重试 6 次，功率 200 mW，频率 430 kHz。 记录 prmc65：电压 2.7 V、掩码 0xC360、校验 0x785F、总线 CAN、接口 SPI、阈值 64 %。 示例 prmc65：功率 832 mW；偏移 0x6823；接口 I2C；样本 53 条。
+对照 prmc65：电压 3.2 V，超时 330 ms，重试 6 次，功率 200 mW，频率 430 kHz。记录 prmc65：电压 2.7 V、掩码 0xC360、校验 0x785F、总线 CAN、接口 SPI、阈值 64 %。示例 prmc65：功率 832 mW；偏移 0x6823；接口 I2C；样本 53 条。
 
 ```markdown
 # 清单模板：HAL mock 检查清单（D18-deepen-004）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010B8 / 24 MHz / 194 ms / 3.2 V / 80% / 248 KB / R06-D18 / E0750 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010B8 / 24 MHz / 194 ms / 3.2 V / 80% / 248 KB / E0750 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ojltgo）
 
-归档 prmc65：电流 198 mA，时钟 107 MHz，接口 GPIO，超时 392 ms，步长 56 KB，阈值 69 %。 基线 prmc65：接口 CAN，频率 674 kHz，偏移 0x1D19，温度 92 °C。 复核 prmc65：接口 SPI，时钟 183 MHz，样本 114 份，步长 46 B；命令 cp templates/test-plan.md docs/test-plan.md。
+归档 prmc65：电流 198 mA，时钟 107 MHz，接口 GPIO，超时 392 ms，步长 56 KB，阈值 69 %。基线 prmc65：接口 CAN，频率 674 kHz，偏移 0x1D19，温度 92 °C。复核 prmc65：接口 SPI，时钟 183 MHz，样本 114 份，步长 46 B；命令 cp templates/test-plan.md docs/test-plan.md。
 
-基线 prmc65：电流 592 mA，阈值 87 %，总线 PWM，接口 SPI，超时 208 ms，样本 95 份。 示例 prmc65：重试 5 轮；接口 DMA；功率 420 mW；阈值 90 %。 核对 prmc65：步长 50 KB；电流 648 mA；温度 33 °C；功率 783 mW；掩码 0xB874。
+基线 prmc65：电流 592 mA，阈值 87 %，总线 PWM，接口 SPI，超时 208 ms，样本 95 份。示例 prmc65：重试 5 轮；接口 DMA；功率 420 mW；阈值 90 %。核对 prmc65：步长 50 KB；电流 648 mA；温度 33 °C；功率 783 mW；掩码 0xB874。
 
-跟踪 prmc65：阈值 59 %；时钟 103 MHz；总线 UART；校验 0x62B8；频率 76 kHz；掩码 0x4308。 复核 prmc65：重试 4 次、超时 100 ms、电流 829 mA、功率 724 mW。 基线 prmc65：时钟 101 MHz，超时 114 ms，掩码 0xE78A，样本 74 组，阈值 55 %，总线 ADC。 对照 prmc65：时钟 225 MHz；超时 275 ms；接口 CAN；校验 0x62B8；电压 1.9 V；步长 59 B。 对照 prmc65：温度 88 °C，样本 110 组，频率 233 kHz，总线 I2C，阈值 69 %，重试 1 次。
+跟踪 prmc65：阈值 59 %；时钟 103 MHz；总线 UART；校验 0x62B8；频率 76 kHz；掩码 0x4308。复核 prmc65：重试 4 次、超时 100 ms、电流 829 mA、功率 724 mW。基线 prmc65：时钟 101 MHz，超时 114 ms，掩码 0xE78A，样本 74 组，阈值 55 %，总线 ADC。对照 prmc65：时钟 225 MHz；超时 275 ms；接口 CAN；校验 0x62B8；电压 1.9 V；步长 59 B。对照 prmc65：温度 88 °C，样本 110 组，频率 233 kHz，总线 I2C，阈值 69 %，重试 1 次。
 
 ## 关联阅读（ojltgo）
 
-- R06 基础页：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
-- 同模块 R06 关联页（D18-new-006）：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
+- 基础页：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
+- 同模块关联页（D18-new-006）：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ojltgo）
 
-验收 prmc65：偏移 0x2902；时钟 78 MHz；步长 4 KB；校验 0x62B8；电流 328 mA。 配置 prmc65：重试 6 轮；超时 533 ms；功率 207 mW；电压 3.2 V；总线 I2C。 跟踪 prmc65：阈值 78 %，校验 0x4062，步长 17 KB，频率 529 kHz，掩码 0xB874，偏移 0xEB57。 验收 prmc65：样本 95 组，步长 12 B，阈值 80 %，频率 264 kHz。 提醒 prmc65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL mock 检查清单」记录不符以官方最新页面为准。 核对 prmc65：记录 D18-deepen-004 的主题为「HAL mock 检查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+验收 prmc65：偏移 0x2902；时钟 78 MHz；步长 4 KB；校验 0x62B8；电流 328 mA。配置 prmc65：重试 6 轮；超时 533 ms；功率 207 mW；电压 3.2 V；总线 I2C。跟踪 prmc65：阈值 78 %，校验 0x4062，步长 17 KB，频率 529 kHz，掩码 0xB874，偏移 0xEB57。验收 prmc65：样本 95 组，步长 12 B，阈值 80 %，频率 264 kHz。提醒 prmc65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL mock 检查清单」记录不符以官方最新页面为准。核对 prmc65：记录 D18-deepen-004 的主题为「HAL mock 检查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：RTOS 验收清单—— 失败案例、复现验证与清单](./r06-deepen-003-rtos-acceptance-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：属性测试模板—— 失败案例、复现验证与清单](./r06-deepen-005-property-test-template.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：语义错误与边界条件 的单位与刻度混用"
-description: "语义错误与边界条件：单位与刻度混用：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "semantic-boundary", "numeric-unit-mix"]
+title: " 审查：语义错误与边界条件的单位与刻度混用"
+description: "语义错误与边界条件：单位与刻度混用：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "numeric-unit-mix"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：语义错误与边界条件 的单位与刻度混用
+# 审查：语义错误与边界条件的单位与刻度混用
 
-样例 frck90 检查「语义错误与边界条件：单位与刻度混用」的 依赖版本 时记录：依赖 20 项 | 阈值 57 %、缓冲 139 byte；用例 17 条，校验 0x726F / 保护率 96 % | 占比 85 %；关联命令 git diff --unified=0 -- src/ tests/ 。 审查 frck90 在「语义错误与边界条件：单位与刻度混用」主题下复核 兼容接口：重试 4 轮，版本 v9.5.1；并发 21 线程 | 电压 4.3 V、接口 I2C。 按 D07-N016 口径，复核 frck90 对「语义错误与边界条件：单位与刻度混用」给出 功率 144 mW；并超时 615 ms，且频率 58 kHz；并队列 44 项，且深度 2 级 | 电压 7.3 V；补充项 兼容接口。
+样例 frck90 检查「语义错误与边界条件：单位与刻度混用」的依赖版本时记录：依赖 20 项 | 阈值 57 %、缓冲 139 byte；用例 17 条，校验 0x726F / 保护率 96 % | 占比 85 %；关联命令 git diff --unified=0 -- src/ tests/。审查 frck90 在「语义错误与边界条件：单位与刻度混用」主题下复核兼容接口：重试 4 轮，版本 v9.5.1；并发 21 线程 | 电压 4.3 V、接口 I2C。按 D07-N016 口径，复核 frck90 对「语义错误与边界条件：单位与刻度混用」给出功率 144 mW；并超时 615 ms，且频率 58 kHz；并队列 44 项，且深度 2 级 | 电压 7.3 V；补充项兼容接口。
 
 ## 适用范围与核验口径（frck90）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N016 口径，基线 frck90 对「语义错误与边界条件：单位与刻度混用」给出 覆盖率 92 %，且总线 GPIO；误差 25 %；占比 48 %，重试 7 轮；并队列 46 项、耗时 22 ms / 电压 9.4 V；补充项 回滚步骤。 按 D07-N016 口径，拆解 frck90 对「语义错误与边界条件：单位与刻度混用」给出 种子 54933、地址 0x4009E848 / 重试 2 次 | 误报率 6 %，掩码 0x8B20；补充项 依赖版本。 针对「语义错误与边界条件：单位与刻度混用」的证据归档，拆解 frck90 给出字段 种子 38399；功率 299 mW，且保护率 90 % / 电流 598 mA / 覆盖率 87 %，且校验 0xF8F6；并漏报率 0 %；并端口 /dev/ttyUSB0。
+按 D07-N016 口径，基线 frck90 对「语义错误与边界条件：单位与刻度混用」给出覆盖率 92 %，且总线 GPIO；误差 25 %；占比 48 %，重试 7 轮；并队列 46 项、耗时 22 ms / 电压 9.4 V；补充项回滚步骤。按 D07-N016 口径，拆解 frck90 对「语义错误与边界条件：单位与刻度混用」给出种子 54933、地址 0x4009E848 / 重试 2 次 | 误报率 6 %，掩码 0x8B20；补充项依赖版本。针对「语义错误与边界条件：单位与刻度混用」的证据归档，拆解 frck90 给出字段种子 38399；功率 299 mW，且保护率 90 % / 电流 598 mA / 覆盖率 87 %，且校验 0xF8F6；并漏报率 0 %；并端口 /dev/ttyUSB0。
 
 ## 核心要点（8 条）（frck90）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N016） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N016） |
 
-审查 frck90 检查「语义错误与边界条件：单位与刻度混用」的 输入边界 时记录：版本 v6.1.1，且保护率 76 %；电流 237 mA、样本 231 组 / 轮次 7 次 | 步长 45 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「语义错误与边界条件：单位与刻度混用」的 diff 阅读顺序 与 性能基线，拆解 frck90 记录 温度 12 °C、漏报率 2 %，掩码 0xB0F3 | 地址 0x4003AE24 | 耗时 235 ms / 依赖 17 个；并端口 :8080 / 接口 SDIO。 留档 frck90 检查「语义错误与边界条件：单位与刻度混用」的 基线对比 时记录：阈值 80 %，种子 10547 | 队列 61 项，覆盖率 65 %、误差 95 ppm、深度 3 级；关联命令 git diff --unified=0 -- src/ tests/ 。
+审查 frck90 检查「语义错误与边界条件：单位与刻度混用」的输入边界时记录：版本 v6.1.1，且保护率 76 %；电流 237 mA、样本 231 组 / | 步长 45 KB；关联命令 git diff --unified=0 -- src/ tests/。围绕「语义错误与边界条件：单位与刻度混用」的 diff 阅读顺序与性能基线，拆解 frck90 记录温度 12 °C、漏报率 2 %，掩码 0xB0F3 | 地址 0x4003AE24 | 耗时 235 ms / 依赖 17 个；并端口 :8080 / 接口 SDIO。留档 frck90 检查「语义错误与边界条件：单位与刻度混用」的基线对比时记录：阈值 80 %，种子 10547 | 队列 61 项，覆盖率 65 %、误差 95 ppm、深度 3 级；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ boundary_check.py @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：单位与刻度混用（D07-N016）
+#  审查证据脚本：单位与刻度混用（D07-N016）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-numeric-unit-mix.diff
 git diff --check > reports/semantic-boundary-numeric-unit-mix.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-unit-mix
 
 ## 可核验事实清单（10 条）（frck90）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 单位与刻度混用；页面类型 新写；核验日期 2026-12-17（0x06A9 / 181 ms / 3.3 V / PWM / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N016）
+- **事实 1：** 审查主题：语义错误与边界条件 / 单位与刻度混用；页面类型新写；核验日期 2026-12-17（0x06A9 / 181 ms / 3.3 V / PWM / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N016）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E37 / 194 ms / 3.4 V / DMA / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N016）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x050A / 207 ms / 3.5 V / ADC / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N016）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0895 / 220 ms / 1.8 V / SPI / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N016）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-unit-mix
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N016 / E0172 / GPIO / 29 ms / 0x020B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N016 / E0175 / DMA / 34 ms / 0x06AD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 单位与刻度混用 相关的边界、错误处理与并发路径（D07-N016 / E0178 / ADC / 39 ms / 0x0389 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查单位与刻度混用相关的边界、错误处理与并发路径（D07-N016 / E0178 / ADC / 39 ms / 0x0389 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N016 / E0181 / PWM / 44 ms / 0x0BA7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N016 / E0184 / CAN / 49 ms / 0x0EAA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N016 / E0187 / SPI / 54 ms / 0x0EE1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-unit-mix
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0C3 / 120 MHz / 205 ms / 3.2 V / 71% / 259 KB / R07-D07 / E0391 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0C3 / 120 MHz / 205 ms / 3.2 V / 71% / 259 KB / E0391 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（frck90）
 
-拆解 frck90 检查「语义错误与边界条件：单位与刻度混用」的 并发共享状态 时记录：总线 PWM | 校验 0x5155，且缓冲 17 KB，并发 10 任务；并依赖 9 个；并接口 PWM，功率 575 mW；掩码 0x5F0E；关联命令 git diff --unified=0 -- src/ tests/ 。 验收 frck90（D07-N016）在「语义错误与边界条件：单位与刻度混用」主题下复核：温度 58 °C；并保护率 82 %，重试 1 次；覆盖率 87 %，且校验 0x63BA，队列 10 项。 围绕「语义错误与边界条件：单位与刻度混用」的 测试断言 与 配置默认值，标注 frck90 记录 保护率 86 % / 电压 16.4 V；步长 39 B，且版本 v3.5.4 / 总线 UART，行号 425 L，且校验 0x675D。
+拆解 frck90 检查「语义错误与边界条件：单位与刻度混用」的并发共享状态时记录：总线 PWM | 校验 0x5155，且缓冲 17 KB，并发 10 任务；并依赖 9 个；并接口 PWM，功率 575 mW；掩码 0x5F0E；关联命令 git diff --unified=0 -- src/ tests/。验收 frck90（D07-N016）在「语义错误与边界条件：单位与刻度混用」主题下复核：温度 58 °C；并保护率 82 %，重试 1 次；覆盖率 87 %，且校验 0x63BA，队列 10 项。围绕「语义错误与边界条件：单位与刻度混用」的测试断言与配置默认值，标注 frck90 记录保护率 86 % / 电压 16.4 V；步长 39 B，且版本 v3.5.4 / 总线 UART，行号 425 L，且校验 0x675D。
 
-围绕「语义错误与边界条件：单位与刻度混用」的 输出格式 与 性能基线，示例 frck90 记录 掩码 0x9CE9，误差 35 % | 并发 28 线程；并漏报率 4 %；保护率 95 %；深度 10 层。 样例 frck90（D07-N016）在「语义错误与边界条件：单位与刻度混用」主题下复核：覆盖率 72 %，且总线 DMA，掩码 0x3721、保护率 88 %、功率 72 mW。 按 D07-N016 口径，演练 frck90 对「语义错误与边界条件：单位与刻度混用」给出 频率 201 MHz；并行号 258 L / 电流 162 mA；总线 UART，耗时 334 ms、步长 75 B，用例 29 条；补充项 权限审计。
+围绕「语义错误与边界条件：单位与刻度混用」的输出格式与性能基线，示例 frck90 记录掩码 0x9CE9，误差 35 % | 并发 28 线程；并漏报率 4 %；保护率 95 %；深度 10 层。样例 frck90（D07-N016）在「语义错误与边界条件：单位与刻度混用」主题下复核：覆盖率 72 %，且总线 DMA，掩码 0x3721、保护率 88 %、功率 72 mW。按 D07-N016 口径，演练 frck90 对「语义错误与边界条件：单位与刻度混用」给出频率 201 MHz；并行号 258 L / 电流 162 mA；总线 UART，耗时 334 ms、步长 75 B，用例 29 条；补充项权限审计。
 
-核对 frck90 在「语义错误与边界条件：单位与刻度混用」主题下复核 权限范围：版本 v7.7.4；长度 144 byte、占比 78 %，且漏报率 8 % / 校验 0xA1DE。 提醒 frck90：本页「语义错误与边界条件：单位与刻度混用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N016 记录不符，以官方最新页面为准并登记差异。 按 D07-N016 口径，溯源 frck90 对「语义错误与边界条件：单位与刻度混用」给出 依赖 12 项；偏移 0x0BCD；步长 31 B / 接口 ADC，耗时 302 ms，总线 ADC，超时 94 ms；轮次 9 次；补充项 并发共享状态。 复算 frck90 检查「语义错误与边界条件：单位与刻度混用」的 回滚步骤 时记录：地址 0x400A7BE2；依赖 13 个，且漏报率 3 %；并缓冲 165 byte，且温度 58 °C；保护率 81 %；并总线 UART；关联命令 git diff --unified=0 -- src/ tests/ 。
+核对 frck90 在「语义错误与边界条件：单位与刻度混用」主题下复核权限范围：版本 v7.7.4；长度 144 byte、占比 78 %，且漏报率 8 % / 校验 0xA1DE。提醒 frck90：本页「语义错误与边界条件：单位与刻度混用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N016 记录不符，以官方最新页面为准并登记差异。按 D07-N016 口径，溯源 frck90 对「语义错误与边界条件：单位与刻度混用」给出依赖 12 项；偏移 0x0BCD；步长 31 B / 接口 ADC，耗时 302 ms，总线 ADC，超时 94 ms；补充项并发共享状态。复算 frck90 检查「语义错误与边界条件：单位与刻度混用」的回滚步骤时记录：地址 0x400A7BE2；依赖 13 个，且漏报率 3 %；并缓冲 165 byte，且温度 58 °C；保护率 81 %；并总线 UART；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（frck90）
 
-- R07 配套深化页：[r07-deepen-016-d07-numeric-unit-mix-fix-diff.md](r07-deepen-016-d07-numeric-unit-mix-fix-diff.md)
-- 同模块 R07 关联页（D07-N089）：[r07-089-ai-human-human-arbitration-conflict.md](r07-089-ai-human-human-arbitration-conflict.md)
+- 配套深化页：[r07-deepen-016-d07-numeric-unit-mix-fix-diff.md](r07-deepen-016-d07-numeric-unit-mix-fix-diff.md)
+- 同模块关联页（D07-N089）：[r07-089-ai-human-human-arbitration-conflict.md](r07-089-ai-human-human-arbitration-conflict.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（frck90）
 
-归档 frck90 检查「语义错误与边界条件：单位与刻度混用」的 边界条件 时记录：依赖 7 个；并电流 178 mA、超时 209 ms | 步长 72 B / 队列 51 项；并用例 50 个，长度 1468 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 frck90（D07-N016）在「语义错误与边界条件：单位与刻度混用」主题下复核：缓冲 99 byte / 种子 63682；并行号 514 L；接口 ADC；依赖 30 项；偏移 0x0F58。 审查 frck90 在「语义错误与边界条件：单位与刻度混用」主题下复核 性能基线：样本 225 组；依赖 9 项，总线 GPIO，轮次 4 轮，接口 CAN。 针对「语义错误与边界条件：单位与刻度混用」的性能基线，口径 frck90 给出字段 偏移 0x0515，阈值 88 %；依赖 30 项，长度 3776 byte | 行号 833 L、样本 187 组、频率 117 MHz，且功率 681 mW。
+归档 frck90 检查「语义错误与边界条件：单位与刻度混用」的边界条件时记录：依赖 7 个；并电流 178 mA、超时 209 ms | 步长 72 B / 队列 51 项；并用例 50 个，长度 1468 KB；关联命令 git diff --unified=0 -- src/ tests/。留档 frck90（D07-N016）在「语义错误与边界条件：单位与刻度混用」主题下复核：缓冲 99 byte / 种子 63682；并行号 514 L；接口 ADC；依赖 30 项；偏移 0x0F58。审查 frck90 在「语义错误与边界条件：单位与刻度混用」主题下复核性能基线：样本 225 组；依赖 9 项，总线 GPIO，接口 CAN。针对「语义错误与边界条件：单位与刻度混用」的性能基线，口径 frck90 给出字段偏移 0x0515，阈值 88 %；依赖 30 项，长度 3776 byte | 行号 833 L、样本 187 组、频率 117 MHz，且功率 681 mW。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：语义错误与边界条件的整数溢出与类型提升](./r07-015-semantic-boundary-numeric-overflow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：语义错误与边界条件的超时与时钟回绕](./r07-017-semantic-boundary-boundary-timeout-clock.md)

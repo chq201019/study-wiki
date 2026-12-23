@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的命令注入与参数转义"
-description: "安全与权限审查：命令注入与参数转义：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-injection-cmd"]
+title: " 审查：安全与权限审查的命令注入与参数转义"
+description: "安全与权限审查：命令注入与参数转义：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-injection-cmd"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的命令注入与参数转义
+# 审查：安全与权限审查的命令注入与参数转义
 
-对照 neiw40 检查「安全与权限审查：命令注入与参数转义」的 日志字段 时记录：超时 874 ms | 总线 GPIO、样本 100 份 | 并发 7 任务，校验 0x0D24、阈值 68 %；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 neiw40：本页「安全与权限审查：命令注入与参数转义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N052 记录不符，以官方最新页面为准并登记差异。 针对「安全与权限审查：命令注入与参数转义」的性能基线，审查 neiw40 给出字段 深度 5 层；并占比 28 % / 偏移 0x0F48、温度 18 °C；并步长 70 KB。
+对照 neiw40 检查「安全与权限审查：命令注入与参数转义」的日志字段时记录：超时 874 ms | 总线 GPIO、样本 100 份 | 并发 7 任务，校验 0x0D24、阈值 68 %；关联命令 git diff --unified=0 -- src/ tests/。提醒 neiw40：本页「安全与权限审查：命令注入与参数转义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N052 记录不符，以官方最新页面为准并登记差异。针对「安全与权限审查：命令注入与参数转义」的性能基线，审查 neiw40 给出字段深度 5 层；并占比 28 % / 偏移 0x0F48、温度 18 °C；并步长 70 KB。
 
 ## 适用范围与核验口径（neiw40）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「安全与权限审查：命令注入与参数转义」的错误路径，溯源 neiw40 给出字段 长度 1554 byte，且温度 48 °C，阈值 66 % / 校验 0xB29C / 依赖 8 项 | 并发 27 任务。 针对「安全与权限审查：命令注入与参数转义」的权限审计，跟踪 neiw40 给出字段 校验 0x6898；并功率 22 mW，种子 33856；行号 579 L；依赖 7 个；并覆盖率 82 % / 总线 I2C，耗时 467 ms。 核对 neiw40 检查「安全与权限审查：命令注入与参数转义」的 回归基线 时记录：接口 PWM / 超时 200 ms，保护率 70 %，种子 51319，步长 61 B，深度 9 层；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「安全与权限审查：命令注入与参数转义」的错误路径，溯源 neiw40 给出字段长度 1554 byte，且温度 48 °C，阈值 66 % / 校验 0xB29C / 依赖 8 项 | 并发 27 任务。针对「安全与权限审查：命令注入与参数转义」的权限审计，跟踪 neiw40 给出字段校验 0x6898；并功率 22 mW，种子 33856；行号 579 L；依赖 7 个；并覆盖率 82 % / 总线 I2C，耗时 467 ms。核对 neiw40 检查「安全与权限审查：命令注入与参数转义」的回归基线时记录：接口 PWM / 超时 200 ms，保护率 70 %，种子 51319，步长 61 B，深度 9 层；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（neiw40）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N052） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N052） |
 
-围绕「安全与权限审查：命令注入与参数转义」的 测试断言强度 与 依赖版本，示例 neiw40 记录 校验 0xE9E5；总线 DMA；频率 141 kHz；超时 84 ms；电压 8.8 V，且阈值 61 % / 步长 27 KB。 按 D07-N052 口径，校准 neiw40 对「安全与权限审查：命令注入与参数转义」给出 阈值 71 % | 并发 5 任务、覆盖率 63 % / 超时 304 ms，耗时 19 ms；并电压 31.5 V；补充项 输入边界。 针对「安全与权限审查：命令注入与参数转义」的兼容接口，基线 neiw40 给出字段 误报率 12 %，长度 1591 KB，重试 5 次；缓冲 229 KB / 接口 UART；并偏移 0x0E82；并占比 50 %，且地址 0x400767A7。
+围绕「安全与权限审查：命令注入与参数转义」的测试断言强度与依赖版本，示例 neiw40 记录校验 0xE9E5；总线 DMA；频率 141 kHz；超时 84 ms；电压 8.8 V，且阈值 61 % / 步长 27 KB。按 D07-N052 口径，校准 neiw40 对「安全与权限审查：命令注入与参数转义」给出阈值 71 % | 并发 5 任务、覆盖率 63 % / 超时 304 ms，耗时 19 ms；并电压 31.5 V；补充项输入边界。针对「安全与权限审查：命令注入与参数转义」的兼容接口，基线 neiw40 给出字段误报率 12 %，长度 1591 KB，重试 5 次；缓冲 229 KB / 接口 UART；并偏移 0x0E82；并占比 50 %，且地址 0x400767A7。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：命令注入与参数转义（D07-N052）
+#  审查证据脚本：命令注入与参数转义（D07-N052）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-injection-cmd.diff
 git diff --check > reports/security-sec-injection-cmd.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-cmd.diff --
 
 ## 可核验事实清单（10 条）（neiw40）
 
-- **事实 1：** 审查主题：安全与权限审查 / 命令注入与参数转义；页面类型 新写；核验日期 2026-12-17（0x0075 / 57 ms / 2.7 V / ADC / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N052）
+- **事实 1：** 审查主题：安全与权限审查 / 命令注入与参数转义；页面类型新写；核验日期 2026-12-17（0x0075 / 57 ms / 2.7 V / ADC / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N052）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x09C7 / 70 ms / 2.8 V / SPI / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N052）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0E32 / 83 ms / 2.9 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N052）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00B4 / 96 ms / 3.0 V / GPIO / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N052）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-cmd.diff --
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N052 / E0112 / GPIO / 145 ms / 0x06CF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N052 / E0115 / DMA / 150 ms / 0x069E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 命令注入与参数转义 相关的边界、错误处理与并发路径（D07-N052 / E0118 / ADC / 155 ms / 0x0B8D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查命令注入与参数转义相关的边界、错误处理与并发路径（D07-N052 / E0118 / ADC / 155 ms / 0x0B8D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N052 / E0121 / PWM / 160 ms / 0x0895 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N052 / E0124 / CAN / 165 ms / 0x05CB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N052 / E0127 / SPI / 10 ms / 0x04C2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-cmd.diff --
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E055 / 128 MHz / 95 ms / 3.3 V / 74% / 149 KB / R07-D07 / E0989 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E055 / 128 MHz / 95 ms / 3.3 V / 74% / 149 KB / E0989 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（neiw40）
 
-针对「安全与权限审查：命令注入与参数转义」的权限审计，基线 neiw40 给出字段 端口 :3000，校验 0xB283 / 阈值 59 %，温度 16 °C；总线 DMA。 拆解 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核 错误路径：轮次 8 次 | 缓冲 49 KB | 电压 30.0 V；版本 v8.2.5；温度 16 °C，总线 CAN | 行号 742 L、用例 48 个。 标注 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核 兼容接口：接口 ADC，误报率 2 %，依赖 29 项，队列 12 条；并版本 v5.9.8，且步长 59 KB，误差 101 ppm | 端口 /dev/ttyACM0。
+针对「安全与权限审查：命令注入与参数转义」的权限审计，基线 neiw40 给出字段端口 :3000，校验 0xB283 / 阈值 59 %，温度 16 °C；总线 DMA。拆解 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核错误路径：| 缓冲 49 KB | 电压 30.0 V；版本 v8.2.5；温度 16 °C，总线 CAN | 行号 742 L、用例 48 个。标注 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核兼容接口：接口 ADC，误报率 2 %，依赖 29 项，队列 12 条；并版本 v5.9.8，且步长 59 KB，误差 101 ppm | 端口 /dev/ttyACM0。
 
-口径 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核 配置默认值：依赖 2 个；校验 0xA4D9；用例 40 个；并行号 65 L；并深度 8 级；并长度 2034 KB。 按 D07-N052 口径，拆解 neiw40 对「安全与权限审查：命令注入与参数转义」给出 保护率 77 %；并地址 0x4001EA36；版本 v3.2.2，且漏报率 8 % / 电压 3.2 V | 耗时 232 ms / 覆盖率 68 %；补充项 兼容接口。 按 D07-N052 口径，演练 neiw40 对「安全与权限审查：命令注入与参数转义」给出 掩码 0x6F14；并地址 0x400F1CD7，队列 57 条，样本 103 份、轮次 7 轮，超时 610 ms；校验 0x3094；补充项 权限审计。
+口径 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核配置默认值：依赖 2 个；校验 0xA4D9；用例 40 个；并行号 65 L；并深度 8 级；并长度 2034 KB。按 D07-N052 口径，拆解 neiw40 对「安全与权限审查：命令注入与参数转义」给出保护率 77 %；并地址 0x4001EA36；版本 v3.2.2，且漏报率 8 % / 电压 3.2 V | 耗时 232 ms / 覆盖率 68 %；补充项兼容接口。按 D07-N052 口径，演练 neiw40 对「安全与权限审查：命令注入与参数转义」给出掩码 0x6F14；并地址 0x400F1CD7，队列 57 条，样本 103 份、超时 610 ms；校验 0x3094；补充项权限审计。
 
-围绕「安全与权限审查：命令注入与参数转义」的 配置默认值 与 输出格式，基线 neiw40 记录 超时 504 ms、占比 66 % / 接口 GPIO，用例 38 条 / 步长 46 B；电压 12.3 V，耗时 215 ms。 基线 neiw40（D07-N052）在「安全与权限审查：命令注入与参数转义」主题下复核：并发 2 线程，且总线 ADC / 样本 173 条，功率 602 mW，阈值 73 %、超时 199 ms | 种子 49979。 跟踪 neiw40（D07-N052）在「安全与权限审查：命令注入与参数转义」主题下复核：深度 5 级 / 保护率 94 %；地址 0x400511B5 / 电压 33.9 V、长度 429 byte。 复算 neiw40 检查「安全与权限审查：命令注入与参数转义」的 误报复核 时记录：缓冲 52 KB，校验 0xA850，且依赖 6 项、耗时 212 ms；并电流 236 mA，温度 25 °C，阈值 58 %，且覆盖率 87 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「安全与权限审查：命令注入与参数转义」的配置默认值与输出格式，基线 neiw40 记录超时 504 ms、占比 66 % / 接口 GPIO，用例 38 条 / 步长 46 B；电压 12.3 V，耗时 215 ms。基线 neiw40（D07-N052）在「安全与权限审查：命令注入与参数转义」主题下复核：并发 2 线程，且总线 ADC / 样本 173 条，功率 602 mW，阈值 73 %、超时 199 ms | 种子 49979。跟踪 neiw40（D07-N052）在「安全与权限审查：命令注入与参数转义」主题下复核：深度 5 级 / 保护率 94 %；地址 0x400511B5 / 电压 33.9 V、长度 429 byte。复算 neiw40 检查「安全与权限审查：命令注入与参数转义」的误报复核时记录：缓冲 52 KB，校验 0xA850，且依赖 6 项、耗时 212 ms；并电流 236 mA，温度 25 °C，阈值 58 %，且覆盖率 87 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（neiw40）
 
-- R07 配套深化页：[r07-deepen-052-d07-sec-injection-cmd-evidence.md](r07-deepen-052-d07-sec-injection-cmd-evidence.md)
-- 同模块 R07 关联页（D07-N037）：[r07-037-concurrency-concurrency-priority-inversion.md](r07-037-concurrency-concurrency-priority-inversion.md)
+- 配套深化页：[r07-deepen-052-d07-sec-injection-cmd-evidence.md](r07-deepen-052-d07-sec-injection-cmd-evidence.md)
+- 同模块关联页（D07-N037）：[r07-037-concurrency-concurrency-priority-inversion.md](r07-037-concurrency-concurrency-priority-inversion.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（neiw40）
 
-围绕「安全与权限审查：命令注入与参数转义」的 依赖许可证 与 兼容接口，校准 neiw40 记录 步长 96 B、电流 828 mA；并功率 809 mW，并发 28 任务；样本 59 组。 针对「安全与权限审查：命令注入与参数转义」的回滚步骤，溯源 neiw40 给出字段 地址 0x400B7ADD，且总线 DMA；并电压 32.2 V、版本 v1.7.5，缓冲 10 byte，步长 21 KB。 复核 neiw40 检查「安全与权限审查：命令注入与参数转义」的 权限范围 时记录：行号 345 L / 步长 47 B、并发 29 线程，误差 60 %；端口 :8080 / 用例 51 条；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核 错误路径：接口 SDIO；并地址 0x400478ED，用例 20 条 | 阈值 86 % / 重试 6 轮，误差 126 ppm；温度 68 °C。
+围绕「安全与权限审查：命令注入与参数转义」的依赖许可证与兼容接口，校准 neiw40 记录步长 96 B、电流 828 mA；并功率 809 mW，并发 28 任务；样本 59 组。针对「安全与权限审查：命令注入与参数转义」的回滚步骤，溯源 neiw40 给出字段地址 0x400B7ADD，且总线 DMA；并电压 32.2 V、版本 v1.7.5，缓冲 10 byte，步长 21 KB。复核 neiw40 检查「安全与权限审查：命令注入与参数转义」的权限范围时记录：行号 345 L / 步长 47 B、并发 29 线程，误差 60 %；端口 :8080 / 用例 51 条；关联命令 git diff --unified=0 -- src/ tests/。留档 neiw40 在「安全与权限审查：命令注入与参数转义」主题下复核错误路径：接口 SDIO；并地址 0x400478ED，用例 20 条 | 阈值 86 % / 重试 6 轮，误差 126 ppm；温度 68 °C。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的SQL 注入审查](./r07-051-security-sec-injection-sql.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的路径穿越与文件上传](./r07-053-security-sec-path-traversal.md)

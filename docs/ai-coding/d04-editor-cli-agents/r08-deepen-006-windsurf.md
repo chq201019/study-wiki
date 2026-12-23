@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Windsurf——回滚演练与验收证据"
-description: "深化·回滚演练：Windsurf 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "windsurf", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Windsurf——回滚演练与验收证据"
+description: "深化·回滚演练：Windsurf 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "windsurf"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-006-windsurf.md"
 fact_card: true
 official_page: "https://docs.windsurf.com/"
@@ -16,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Windsurf——回滚演练与验收证据
+# 深化·编辑器与 CLI 代理实战：Windsurf——回滚演练与验收证据
 
-围绕 权限审计 与 多文件编辑，盘点 xtwo04 留档 频率分频 147；另步长 2418 byte；另缓冲 210 KB；另超时 414 ms / 校验 0xC756，且电流 1215 mA。 采样 xtwo04 将 错误路径、非交互批量 与 样本 329 份、地址 0x20024544；另端口 /dev/ttyUSB0 / 深度 11 层，同时覆盖率 83 % 并列比对。 围绕 证据归档 与 多文件编辑，样例 xtwo04 留档 并发 32 通道；掩码 0xE141；并频率分频 231；另功率 113 mW | 耗时 526 ms，频率 151 kHz，行号 65 L。
+围绕权限审计与多文件编辑，盘点 xtwo04 留档频率分频 147；另步长 2418 byte；另缓冲 210 KB；另超时 414 ms / 校验 0xC756，且电流 1215 mA。采样 xtwo04 将错误路径、非交互批量与样本 329 份、地址 0x20024544；另端口 /dev/ttyUSB0 / 深度 11 层，同时覆盖率 83 % 并列比对。围绕证据归档与多文件编辑，样例 xtwo04 留档并发 32 通道；掩码 0xE141；并频率分频 231；另功率 113 mW | 耗时 526 ms，频率 151 kHz，行号 65 L。
 
 ## 适用范围与核验口径（xtwo04）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D04-D006 xtwo04 口径，多文件编辑 给出 版本 v9.3.9；漏报率 7 %，同时频率 167 MHz、种子 20712。 按 D04-D006 xtwo04 口径，非交互批量 给出 种子 32518，电流 236 mA；并重试 7 轮，队列 9 条。 落地 xtwo04 围绕 测试断言 与 审计事件 核对：种子 4545；另电压 24.3 V | 缓冲 480 KB，且并发 18 任务。
+按 D04-D006 xtwo04 口径，多文件编辑给出版本 v9.3.9；漏报率 7 %，同时频率 167 MHz、种子 20712。按 D04-D006 xtwo04 口径，非交互批量给出种子 32518，电流 236 mA；并重试 7 轮，队列 9 条。落地 xtwo04 围绕测试断言与审计事件核对：种子 4545；另电压 24.3 V | 缓冲 480 KB，且并发 18 任务。
 
 ## 核心要点（8 条）（xtwo04）
 
@@ -41,7 +39,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 81 ms / 0x0C76 / E0167 / 核验日期：2026-12-17）（D04-D006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置设置为只读并限制参数范围（UART / 88 ms / 0x03A5 / E0172 / 核验日期：2026-12-17）（D04-D006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（SDIO / 95 ms / 0x018A / E0177 / 核验日期：2026-12-17）（D04-D006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（USB / 102 ms / 0x06FE / E0182 / 核验日期：2026-12-17）（D04-D006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（USB / 102 ms / 0x06FE / E0182 / 核验日期：2026-12-17）（D04-D006）
 7. 重构任务上下文预算设为 24000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CSI / 109 ms / 0x0A45 / E0187 / 核验日期：2026-12-17）（D04-D006）
 8. 失败回退：停用自动写权限，保留 reports/windsurf.diff 与审计日志，由人工确认是否回滚（CSI / 116 ms / 0x05A4 / E0192 / 核验日期：2026-12-17）（D04-D006）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/windsurf.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D006） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D006） |
 
-证据 xtwo04 说明：涉及「深化·回滚演练：Windsurf 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D006）。 登记 xtwo04 把 diff 输出 映射为 回滚步骤，并核对 线程 S16_LE | 耗时 127 ms；地址 0x60035704；另用例 9 条，端口 :3000；并种子 90112。 针对「深化·回滚演练：Windsurf 的批量改造、失败回」复核 测试断言：抽检 xtwo04 给出 依赖 38 项；并端口 :3000，校验 0x23CA；功率 143 mW。
+证据 xtwo04 说明：涉及「深化·回滚演练：Windsurf 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D006）。登记 xtwo04 把 diff 输出映射为回滚步骤，并核对线程 S16_LE | 耗时 127 ms；地址 0x60035704；另用例 9 条，端口 :3000；并种子 90112。针对「深化·回滚演练：Windsurf 的批量改造、失败回」复核测试断言：抽检 xtwo04 给出依赖 38 项；并端口 :3000，校验 0x23CA；功率 143 mW。
 
 ```markdown
 # Windsurf 规则文件（D04-D006）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（xtwo04）
 
 - **事实 1：** 工具名称：Windsurf；形态：IDE；CLI 入口：windsurf；核验日期 2026-12-17（0x0FB4 / 0x400140A0 / 28 ms / 2.1 V / GPIO / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 71 MHz / 67 mA / 283 mW / 62 ppm / 83 °C / 30 bit / 271 byte / 191 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D006）
-- **事实 2：** 非交互命令示例：windsurf --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 142，超时口径 142 秒，最大轮数 5（0x0624 / 0x4001ADA0 / 41 ms / 2.2 V / CAN / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 72 MHz / 70 mA / 290 mW / 63 ppm / 88 °C / 31 bit / 272 byte / 192 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D006）
+- **事实 2：** 非交互命令示例：windsurf --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 142，超时口径 142 秒，最大轮数 5（0x0624 / 0x4001ADA0 / 41 ms / 2.2 V / CAN / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 72 MHz / 70 mA / 290 mW / 63 ppm / 88 °C / 31 bit / 272 byte / 192 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D006）
 - **事实 3：** 配置文件：.windsurfrules；权限拒绝项包含 .env、rm 与 curl（0x0465 / 0x40000C48 / 54 ms / 2.3 V / PDM / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 73 MHz / 73 mA / 297 mW / 64 ppm / 93 °C / 32 bit / 273 byte / 193 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D006）
 - **事实 4：** MCP/扩展接入：~/.codeium/windsurf/mcp_config.json；只读模式优先，输入参数由 JSON Schema 校验（0x0186 / 0x400051B0 / 67 ms / 2.4 V / I2C / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 74 MHz / 76 mA / 304 mW / 65 ppm / 98 °C / 3 bit / 274 byte / 194 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D006）
 - **事实 5：** 审查门禁：Cascade 工作流；JUnit 报告写入 reports/windsurf.xml（0x0F0D / 0x40007328 / 80 ms / 2.5 V / I2S / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 75 MHz / 79 mA / 311 mW / 66 ppm / 103 °C / 4 bit / 275 byte / 195 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D006）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000108A / 24 MHz / 148 ms / 3.2 V / 75% / 202 KB / 48 kHz / 16 bit / R08-D04 / E0780 / 63 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000108A / 24 MHz / 148 ms / 3.2 V / 75% / 202 KB / 48 kHz / 16 bit / E0780 / 63 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xtwo04）
 
-拆解 xtwo04 把 超时上限 映射为 兼容接口，并核对 端口 :8080；另电压 13.9 V；另并发 32 线程，采样率 21 Hz；线程 S16_LE、掩码 0x4B30。 复算 xtwo04 记录 日志字段 结果：耗时 46 ms；超时 209 ms，重试 2 次，且校验 0x6831；并误报率 20 %；覆盖率 96 %。 按 D04-D006 xtwo04 口径，profile 配置 给出 深度 7 层，同时采样率 188 kHz；并种子 49004 / 电流 81 mA。
+拆解 xtwo04 把超时上限映射为兼容接口，并核对端口 :8080；另电压 13.9 V；另并发 32 线程，采样率 21 Hz；线程 S16_LE、掩码 0x4B30。复算 xtwo04 记录日志字段结果：耗时 46 ms；超时 209 ms，重试 2 次，且校验 0x6831；并误报率 20 %；覆盖率 96 %。按 D04-D006 xtwo04 口径，profile 配置给出深度 7 层，同时采样率 188 kHz；并种子 49004 / 电流 81 mA。
 
-校准 xtwo04 对 配置默认值 设置阈值并记录 依赖 25 个；漏报率 1 % | 线程 S16_LE；并掩码 0x55D7；另芯片 MSP430F5529。 记录 xtwo04 复跑 非交互批量 检查，输出 功率 127 mW；另线程 PCM；另版本 v8.9.9 / 覆盖率 82 %，队列 18 项 / 分辨率 x240，帧率 93 fps。 针对「深化·回滚演练：Windsurf 的批量改造、失败回」复核 显示时序：跟踪 xtwo04 给出 电流 327 mA、深度 6 级；另校验 0x34DD，同时误报率 3 %；另漏报率 4 %。
+校准 xtwo04 对配置默认值设置阈值并记录依赖 25 个；漏报率 1 % | 线程 S16_LE；并掩码 0x55D7；另芯片 MSP430F5529。记录 xtwo04 复跑非交互批量检查，输出功率 127 mW；另线程 PCM；另版本 v8.9.9 / 覆盖率 82 %，队列 18 项 / 分辨率 x240，帧率 93 fps。针对「深化·回滚演练：Windsurf 的批量改造、失败回」复核显示时序：跟踪 xtwo04 给出电流 327 mA、深度 6 级；另校验 0x34DD，同时误报率 3 %；另漏报率 4 %。
 
-核对 D04-D006 xtwo04 的 日志字段 结论：行号 537 L、种子 27969；地址 0x1FFFDA84，超时 1585 ms，电流 1738 mA。 针对张量量化场景，演练 xtwo04 复算 行号 849 L | 总线 UART；另重试 4 次，分辨率 x640；另队列 35 项、种子 62308。
+核对 D04-D006 xtwo04 的日志字段结论：行号 537 L、种子 27969；地址 0x1FFFDA84，超时 1585 ms，电流 1738 mA。针对张量量化场景，演练 xtwo04 复算行号 849 L | 总线 UART；另重试 4 次，分辨率 x640；另队列 35 项、种子 62308。
 
-- 本页记录 D04-D006 的 编辑器与 CLI 代理实战 工具事实卡，工具 Windsurf 属于 IDE 形态，CLI 入口为 windsurf，样本 82 条（D04-D006 / 样本 77 / 阈值 98% / 核验日期：2026-12-17）。
+- 本页记录 D04-D006 的编辑器与 CLI 代理实战工具事实卡，工具 Windsurf 属于 IDE 形态，CLI 入口为 windsurf，样本 82 条（D04-D006 / 样本 77 / 阈值 98% / 核验日期：2026-12-17）。
 - 执行时使用 `windsurf --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 142` 做只读重构审查，并在配置 .windsurfrules 中限制读写与网络权限（D04-D006 / 样本 94 / 阈值 61% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 82 条、阈值 89%（D04-D006 / 样本 111 / 阈值 68% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D006 / 样本 128 / 阈值 75% / 核验日期：2026-12-17）。
 
 ## 关联阅读（xtwo04）
 
-- R08 基础页：[r08-006-windsurf.md](r08-006-windsurf.md)
-- 同模块 R08 关联页（D04-N006）：[r08-006-windsurf.md](r08-006-windsurf.md)
+- 基础页：[r08-006-windsurf.md](r08-006-windsurf.md)
+- 同模块关联页（D04-N006）：[r08-006-windsurf.md](r08-006-windsurf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xtwo04）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Cursor——评审关口与验收证据](./r08-deepen-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Cline——指标对比与验收证据](./r08-deepen-007-cline.md)

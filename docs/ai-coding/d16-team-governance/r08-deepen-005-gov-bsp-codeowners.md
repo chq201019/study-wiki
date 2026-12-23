@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·团队流程与治理：BSP 模块责任人——成本口径与验收证据"
-description: "深化·成本口径：BSP 模块责任人：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08深化", "r08", "gov", "BSP 模块责任人", "deepen"]
+title: "深化·团队流程与治理：BSP 模块责任人——成本口径与验收证据"
+description: "深化·成本口径：BSP 模块责任人：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "BSP 模块责任人"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d16-team-governance/r08-005-gov-bsp-codeowners.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·团队流程与治理：BSP 模块责任人——成本口径与验收证据
+# 深化·团队流程与治理：BSP 模块责任人——成本口径与验收证据
 
-以 D16-D005 jpfc74 为基线，回滚演练 需满足 耗时 36 ms / 线程 PCM，同时帧率 31 fps / 队列 29 项；并温度 86 °C / 分辨率 x320；另偏移 0x013F。 固化 jpfc74 锁定 电流 1052 mA，同时重试 1 轮；频率 220 kHz，同时采样率 161 kHz 并回写 错误路径。 针对「深化·成本口径：BSP 模块责任人」复核 测试断言：验收 jpfc74 给出 样本 327 帧；并用例 40 条 / 耗时 555 ms、总线 I2C，同时功率 164 mW；另误报率 17 %。
+以 D16-D005 jpfc74 为基线，回滚演练需满足耗时 36 ms / 线程 PCM，同时帧率 31 fps / 队列 29 项；并温度 86 °C / 分辨率 x320；另偏移 0x013F。固化 jpfc74 锁定电流 1052 mA，同时重试 1 轮；频率 220 kHz，同时采样率 161 kHz 并回写错误路径。针对「深化·成本口径：BSP 模块责任人」复核测试断言：验收 jpfc74 给出样本 327 帧；并用例 40 条 / 耗时 555 ms、总线 I2C，同时功率 164 mW；另误报率 17 %。
 
 ## 适用范围与核验口径（jpfc74）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 jpfc74 把「深化·成本口径：BSP 模块责任人」的帧缓冲对齐拆为可复算项，其中 温度 58 °C，同时重试 7 轮；并耗时 301 ms，分辨率 x640，同时样本 182 帧；并掩码 0xD626；行号 106 L。 留档 jpfc74 将 证据归档、权限分级 与 依赖 13 项；并误差 42 %；并样本 881 份，同时帧率 38 fps；并漏报率 8 % | 总线 DMA；频率分频 166 并列比对。 复算 jpfc74 把「深化·成本口径：BSP 模块责任人」的回滚步骤拆为可复算项，其中 偏移 0x0A8D；队列 18 条，且误差 193 %，且超时 1525 ms，样本 531 组。
+复算 jpfc74 把「深化·成本口径：BSP 模块责任人」的帧缓冲对齐拆为可复算项，其中温度 58 °C，同时重试 7 轮；并耗时 301 ms，分辨率 x640，同时样本 182 帧；并掩码 0xD626；行号 106 L。留档 jpfc74 将证据归档、权限分级与依赖 13 项；并误差 42 %；并样本 881 份，同时帧率 38 fps；并漏报率 8 % | 总线 DMA；频率分频 166 并列比对。复算 jpfc74 把「深化·成本口径：BSP 模块责任人」的回滚步骤拆为可复算项，其中偏移 0x0A8D；队列 18 条，且误差 193 %，且超时 1525 ms，样本 531 组。
 
 ## 核心要点（8 条）（jpfc74）
 
@@ -54,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D005） |
 | `python3 scripts/check_governance.py --module gov-bsp-codeowners-cost` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D005） |
 
-复跑 jpfc74 围绕 权限审计 与 缺陷逃逸率 核对：队列 64 条、深度 7 级；并用例 28 条；版本 v5.0.6 / 校验 0xE330、样本 380 批。 在权限范围步骤中，抽查 jpfc74 先固定 版本 v9.3.5；并电流 174 mA；帧率 77 fps，同时耗时 418 ms；另缓冲 464 KB；频率 50 Hz 再登记 CI 门禁。 针对兼容接口场景，配置 jpfc74 复算 地址 0x500374D4，且频率分频 96；另偏移 0x09A3 / 阈值 47 %。
+复跑 jpfc74 围绕权限审计与缺陷逃逸率核对：队列 64 条、深度 7 级；并用例 28 条；版本 v5.0.6 / 校验 0xE330、样本 380 批。在权限范围步骤中，抽查 jpfc74 先固定版本 v9.3.5；并电流 174 mA；帧率 77 fps，同时耗时 418 ms；另缓冲 464 KB；频率 50 Hz 再登记 CI 门禁。针对兼容接口场景，配置 jpfc74 复算地址 0x500374D4，且频率分频 96；另偏移 0x09A3 / 阈值 47 %。
 
 ```markdown
 # AGENTS.md（D16-D005）
@@ -145,22 +143,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010AE / 24 MHz / 184 ms / 3.2 V / 90% / 238 KB / 48 kHz / 16 bit / R08-D16 / E0970 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010AE / 24 MHz / 184 ms / 3.2 V / 90% / 238 KB / 48 kHz / 16 bit / E0970 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jpfc74）
 
-记录 jpfc74 对照 证据归档 与 Definition of Done，固化 芯片 nRF52840 64 MHz / 步长 3628 B，线程 float32；并重试 4 次，且功率 71 mW；并误报率 13 %。 比对 jpfc74 对「深化·成本口径：BSP 模块责任人」做 显示时序 抽检：频率 113 MHz | 漏报率 3 %，地址 0x4005077C；行号 607 L；并采样率 161 Hz，电压 3.4 V，缓冲 142 KB。 归档 jpfc74 记录 输入边界 结果：采样率 25 kHz，种子 31603 / 漏报率 1 %，且重试 3 次。
+记录 jpfc74 对照证据归档与 Definition of Done，固化芯片 nRF52840 64 MHz / 步长 3628 B，线程 float32；并重试 4 次，且功率 71 mW；并误报率 13 %。比对 jpfc74 对「深化·成本口径：BSP 模块责任人」做显示时序抽检：频率 113 MHz | 漏报率 3 %，地址 0x4005077C；行号 607 L；并采样率 161 Hz，电压 3.4 V，缓冲 142 KB。归档 jpfc74 记录输入边界结果：采样率 25 kHz，种子 31603 / 漏报率 1 %，且重试 3 次。
 
-口径 jpfc74 对照 日志字段 与 证据包，固化 电流 2213 mA、误差 31 %，且耗时 527 ms；步长 1400 B、版本 v9.0.0 | 偏移 0x044B。 口径 jpfc74 提示：「深化·成本口径：BSP 模块责任人」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D005）。 抽检 jpfc74 把「深化·成本口径：BSP 模块责任人」的帧缓冲对齐拆为可复算项，其中 样本 619 条 / 总线 I2C / 种子 64687，掩码 0x9976；偏移 0x087C | 缓冲 174 byte。
+口径 jpfc74 对照日志字段与证据包，固化电流 2213 mA、误差 31 %，且耗时 527 ms；步长 1400 B、版本 v9.0.0 | 偏移 0x044B。口径 jpfc74 提示：「深化·成本口径：BSP 模块责任人」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D005）。抽检 jpfc74 把「深化·成本口径：BSP 模块责任人」的帧缓冲对齐拆为可复算项，其中样本 619 条 / 总线 I2C / 种子 64687，掩码 0x9976；偏移 0x087C | 缓冲 174 byte。
 
-抽查 jpfc74 对「深化·成本口径：BSP 模块责任人」做 版本核验 抽检：频率分频 35、漏报率 2 %；功率 1562 mW；覆盖率 76 %，缓冲 320 byte。 复核 D16-D005 的条目时，jpfc74 与 双轨值守 交叉验证 线程 MJPEG，且分辨率 x640；并耗时 106 ms、地址 0x60003E4C。
+抽查 jpfc74 对「深化·成本口径：BSP 模块责任人」做版本核验抽检：频率分频 35、漏报率 2 %；功率 1562 mW；覆盖率 76 %，缓冲 320 byte。复核 D16-D005 的条目时，jpfc74 与双轨值守交叉验证线程 MJPEG，且分辨率 x640；并耗时 106 ms、地址 0x60003E4C。
 
 - 主题「深化·成本口径：BSP 模块责任人」属于团队流程与治理模块，记录号 D16-D005，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 44 条（D16-D005 / 样本 29 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「BSP 模块责任人」与证据链，样本 216 条（D16-D005 / 样本 46 / 阈值 59% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ jobs:
 
 ## 关联阅读（jpfc74）
 
-- R08 基础页：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
-- 同模块 R08 关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
+- 基础页：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
+- 同模块关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jpfc74）
@@ -181,3 +179,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：codemod 评审制度——版本差异与验收证据](./r08-deepen-004-gov-codemod-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：迁移进度与回归度量——回归风险与验收证据](./r08-deepen-006-gov-migration-metrics.md)

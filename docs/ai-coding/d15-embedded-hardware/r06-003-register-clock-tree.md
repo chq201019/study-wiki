@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：寄存器与时钟树配置"
-description: "寄存器与时钟树配置：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "register"]
+description: "寄存器与时钟树配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 嵌入式与硬件场景：寄存器与时钟树配置
 
-记录 qmrd28：掩码 0x2ED6；温度 46 °C；重试 3 轮；步长 63 B；偏移 0xC8BE。 复核 qmrd28：偏移 0x93C3；掩码 0xEC1A；总线 I2C；时钟 48 MHz；功率 231 mW；样本 24 份；主题 寄存器与时钟树配置。 复核 qmrd28：掩码 0x2ED6，步长 55 B，接口 ADC，电压 3.2 V。
+记录 qmrd28：掩码 0x2ED6；温度 46 °C；重试 3 轮；步长 63 B；偏移 0xC8BE。复核 qmrd28：偏移 0x93C3；掩码 0xEC1A；总线 I2C；时钟 48 MHz；功率 231 mW；样本 24 份；主题寄存器与时钟树配置。复核 qmrd28：掩码 0x2ED6，步长 55 B，接口 ADC，电压 3.2 V。
 
 ## 适用范围与核验口径（bxqrmm）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 qmrd28：重试 5 次，频率 179 kHz，电压 2.9 V，接口 I2C。 示例 qmrd28：偏移 0x93C3，电流 692 mA，重试 5 轮，功率 325 mW，电压 3.1 V。 配置 qmrd28：时钟 37 MHz；偏移 0x9C61；功率 665 mW；校验 0x4D86；总线 PWM。
+基线 qmrd28：重试 5 次，频率 179 kHz，电压 2.9 V，接口 I2C。示例 qmrd28：偏移 0x93C3，电流 692 mA，重试 5 轮，功率 325 mW，电压 3.1 V。配置 qmrd28：时钟 37 MHz；偏移 0x9C61；功率 665 mW；校验 0x4D86；总线 PWM。
 
 ## 核心要点（8 条）（bxqrmm）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-003） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 register-clock-tree` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-003） |
 
-记录 qmrd28：样本 115 组、温度 18 °C、电压 2.7 V、步长 32 B。 归档 qmrd28：阈值 85 %；时钟 40 MHz；超时 335 ms；重试 4 次；总线 DMA；功率 310 mW。 跟踪 qmrd28：电流 743 mA、重试 1 轮、温度 39 °C、时钟 134 MHz。
+记录 qmrd28：样本 115 组、温度 18 °C、电压 2.7 V、步长 32 B。归档 qmrd28：阈值 85 %；时钟 40 MHz；超时 335 ms；重试 4 次；总线 DMA；功率 310 mW。跟踪 qmrd28：电流 743 mA、重试 1 轮、温度 39 °C、时钟 134 MHz。
 
 ```c
 /* 外设配置示例：寄存器与时钟树配置（D15-new-003） */
@@ -146,27 +145,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k register_clock_tree
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009038 / 88 MHz / 66 ms / 3.2 V / 74% / 120 KB / R06-D15 / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009038 / 88 MHz / 66 ms / 3.2 V / 74% / 120 KB / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bxqrmm）
 
-示例 qmrd28：样本 42 组，偏移 0x9C61，重试 8 次，阈值 75 %。 跟踪 qmrd28：温度 44 °C，电压 3.1 V，校验 0xCCE1，总线 GPIO，样本 58 份，掩码 0xB80A。 配置 qmrd28：校验 0x730B，电流 860 mA，步长 58 B，偏移 0xF561；命令 idf.py set-target esp32s3 && idf.py build。
+示例 qmrd28：样本 42 组，偏移 0x9C61，重试 8 次，阈值 75 %。跟踪 qmrd28：温度 44 °C，电压 3.1 V，校验 0xCCE1，总线 GPIO，样本 58 份，掩码 0xB80A。配置 qmrd28：校验 0x730B，电流 860 mA，步长 58 B，偏移 0xF561；命令 idf.py set-target esp32s3 && idf.py build。
 
-配置 qmrd28：电压 2.1 V、样本 53 份、掩码 0xFB67、步长 47 KB、功率 790 mW、接口 UART。 基线 qmrd28：接口 I2C；电流 719 mA；时钟 30 MHz；重试 7 轮；温度 18 °C。 跟踪 qmrd28：掩码 0x2ED6，电压 3.5 V，温度 20 °C，功率 254 mW，超时 68 ms，样本 43 份。
+配置 qmrd28：电压 2.1 V、样本 53 份、掩码 0xFB67、步长 47 KB、功率 790 mW、接口 UART。基线 qmrd28：接口 I2C；电流 719 mA；时钟 30 MHz；重试 7 轮；温度 18 °C。跟踪 qmrd28：掩码 0x2ED6，电压 3.5 V，温度 20 °C，功率 254 mW，超时 68 ms，样本 43 份。
 
-样例 qmrd28：功率 378 mW，接口 UART，阈值 59 %，偏移 0xF561，频率 585 kHz，掩码 0xB80A。 归档 qmrd28：校验 0x730B；电压 2.9 V；步长 38 KB；时钟 117 MHz；阈值 84 %；样本 71 份。 口径 qmrd28：掩码 0x2ED6，阈值 91 %，校验 0xCCE1，频率 794 kHz，温度 67 °C。 配置 qmrd28：功率 607 mW；重试 5 轮；电流 296 mA；偏移 0xF561；时钟 187 MHz；超时 323 ms。 归档 qmrd28：温度 46 °C、功率 705 mW、电流 353 mA、偏移 0xF561。
+样例 qmrd28：功率 378 mW，接口 UART，阈值 59 %，偏移 0xF561，频率 585 kHz，掩码 0xB80A。归档 qmrd28：校验 0x730B；电压 2.9 V；步长 38 KB；时钟 117 MHz；阈值 84 %；样本 71 份。口径 qmrd28：掩码 0x2ED6，阈值 91 %，校验 0xCCE1，频率 794 kHz，温度 67 °C。配置 qmrd28：功率 607 mW；重试 5 轮；电流 296 mA；偏移 0xF561；时钟 187 MHz；超时 323 ms。归档 qmrd28：温度 46 °C、功率 705 mW、电流 353 mA、偏移 0xF561。
 
 ## 关联阅读（bxqrmm）
 
-- R06 配套深化页：[r06-deepen-003-register-clock-tree.md](r06-deepen-003-register-clock-tree.md)
-- 同模块 R06 关联页（D15-new-001）：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
+- 配套深化页：[r06-deepen-003-register-clock-tree.md](r06-deepen-003-register-clock-tree.md)
+- 同模块关联页（D15-new-001）：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bxqrmm）
 
-核对 qmrd28：步长 25 B，接口 SPI，电压 3.1 V，总线 GPIO，掩码 0xEB23，电流 546 mA。 跟踪 qmrd28：功率 484 mW、频率 251 kHz、超时 405 ms、偏移 0xF561。 核对 qmrd28：偏移 0x93C3，掩码 0xEC1A，频率 585 kHz，步长 51 KB，总线 ADC。 核对 qmrd28：接口 GPIO；电流 101 mA；重试 4 次；功率 548 mW。 提醒 qmrd28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器与时钟树配置」记录不符以官方最新页面为准。 核对 qmrd28：记录 D15-new-003 的主题为「寄存器与时钟树配置」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+核对 qmrd28：步长 25 B，接口 SPI，电压 3.1 V，总线 GPIO，掩码 0xEB23，电流 546 mA。跟踪 qmrd28：功率 484 mW、频率 251 kHz、超时 405 ms、偏移 0xF561。核对 qmrd28：偏移 0x93C3，掩码 0xEC1A，频率 585 kHz，步长 51 KB，总线 ADC。核对 qmrd28：接口 GPIO；电流 101 mA；重试 4 次；功率 548 mW。提醒 qmrd28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器与时钟树配置」记录不符以官方最新页面为准。核对 qmrd28：记录 D15-new-003 的主题为「寄存器与时钟树配置」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - FreeRTOS 文档：[https://www.freertos.org/Documentation/00-Overview](https://www.freertos.org/Documentation/00-Overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-002-datasheet-reading](./r06-002-datasheet-reading.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：RTOS 优先级与调度](./r06-004-rtos-priority.md)

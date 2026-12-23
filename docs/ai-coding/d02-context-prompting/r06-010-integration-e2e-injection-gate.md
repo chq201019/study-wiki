@@ -1,9 +1,8 @@
 ---
-title: "提示工程：集成/E2E 测试 的注入隔离与验收"
-description: "集成/E2E 测试 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "integration-e2e", "injection-gate"]
+title: "提示工程：集成/E2E 测试的注入隔离与验收"
+description: "集成/E2E 测试 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：集成/E2E 测试 的注入隔离与验收
+# 提示工程：集成/E2E 测试的注入隔离与验收
 
-配置 nafs97：阈值 94 %，接口 GPIO，样本 103 条，时钟 55 MHz，步长 60 B。 口径 nafs97：步长 34 KB；电压 3.4 V；温度 31 °C；频率 274 kHz；主题 集成/E2E 测试 · 注入隔离与验收。 对照 nafs97：步长 44 B，总线 UART，超时 487 ms，功率 145 mW。
+配置 nafs97：阈值 94 %，接口 GPIO，样本 103 条，时钟 55 MHz，步长 60 B。口径 nafs97：步长 34 KB；电压 3.4 V；温度 31 °C；频率 274 kHz；主题集成/E2E 测试 · 注入隔离与验收。对照 nafs97：步长 44 B，总线 UART，超时 487 ms，功率 145 mW。
 
 ## 适用范围与核验口径（fitzba）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nafs97：阈值 68 %，时钟 219 MHz，步长 29 B，总线 UART，功率 374 mW，电流 752 mA。 复核 nafs97：样本 72 条；频率 178 kHz；校验 0x231C；时钟 47 MHz。 核对 nafs97：电压 3.0 V；频率 535 kHz；样本 49 条；电流 749 mA；功率 104 mW；阈值 67 %。
+记录 nafs97：阈值 68 %，时钟 219 MHz，步长 29 B，总线 UART，功率 374 mW，电流 752 mA。复核 nafs97：样本 72 条；频率 178 kHz；校验 0x231C；时钟 47 MHz。核对 nafs97：电压 3.0 V；频率 535 kHz；样本 49 条；电流 749 mA；功率 104 mW；阈值 67 %。
 
 ## 核心要点（8 条）（fitzba）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-010） |
 | `promptfoo eval -c eval_integration-e2e-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-010） |
 
-复核 nafs97：掩码 0xE10B；温度 41 °C；超时 298 ms；校验 0x807D。 跟踪 nafs97：接口 DMA、偏移 0xC03C、温度 47 °C、时钟 88 MHz。 复核 nafs97：总线 DMA；接口 PWM；温度 53 °C；频率 297 kHz；超时 331 ms；步长 62 B。
+复核 nafs97：掩码 0xE10B；温度 41 °C；超时 298 ms；校验 0x807D。跟踪 nafs97：接口 DMA、偏移 0xC03C、温度 47 °C、时钟 88 MHz。复核 nafs97：总线 DMA；接口 PWM；温度 53 °C；频率 297 kHz；超时 331 ms；步长 62 B。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 注入隔离与验收（D02-new-010）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0D5 / 136 MHz / 223 ms / 3.4 V / 66% / 277 KB / R06-D02 / E0981 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0D5 / 136 MHz / 223 ms / 3.4 V / 66% / 277 KB / E0981 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fitzba）
 
-归档 nafs97：阈值 61 %，时钟 165 MHz，样本 30 份，偏移 0x259A，掩码 0x28B8。 跟踪 nafs97：电流 109 mA；校验 0x5ED8；频率 359 kHz；接口 DMA；偏移 0x2B0D；样本 82 组。 样例 nafs97：样本 112 条；温度 38 °C；接口 PWM；电流 865 mA；命令 promptfoo eval -c promptfooconfig.yaml。
+归档 nafs97：阈值 61 %，时钟 165 MHz，样本 30 份，偏移 0x259A，掩码 0x28B8。跟踪 nafs97：电流 109 mA；校验 0x5ED8；频率 359 kHz；接口 DMA；偏移 0x2B0D；样本 82 组。样例 nafs97：样本 112 条；温度 38 °C；接口 PWM；电流 865 mA；命令 promptfoo eval -c promptfooconfig.yaml。
 
-对照 nafs97：重试 6 轮、功率 896 mW、掩码 0x19F1、超时 580 ms。 跟踪 nafs97：掩码 0xE10B；步长 62 B；频率 569 kHz；总线 ADC；时钟 97 MHz。 记录 nafs97：样本 51 组，电流 361 mA，功率 783 mW，校验 0x807D，偏移 0x2B0D，总线 PWM。
+对照 nafs97：重试 6 轮、功率 896 mW、掩码 0x19F1、超时 580 ms。跟踪 nafs97：掩码 0xE10B；步长 62 B；频率 569 kHz；总线 ADC；时钟 97 MHz。记录 nafs97：样本 51 组，电流 361 mA，功率 783 mW，校验 0x807D，偏移 0x2B0D，总线 PWM。
 
-对照 nafs97：功率 196 mW、校验 0x5ED8、样本 62 份、超时 493 ms、阈值 63 %。 口径 nafs97：功率 619 mW，电流 749 mA，阈值 72 %，接口 GPIO，电压 3.5 V，超时 109 ms。 配置 nafs97：校验 0xC008，总线 SPI，超时 563 ms，电压 2.9 V。 对照 nafs97：步长 9 KB；重试 7 次；掩码 0x19F1；超时 508 ms；电流 861 mA；偏移 0x8FD1。 归档 nafs97：频率 576 kHz，总线 GPIO，样本 90 组，功率 154 mW。
+对照 nafs97：功率 196 mW、校验 0x5ED8、样本 62 份、超时 493 ms、阈值 63 %。口径 nafs97：功率 619 mW，电流 749 mA，阈值 72 %，接口 GPIO，电压 3.5 V，超时 109 ms。配置 nafs97：校验 0xC008，总线 SPI，超时 563 ms，电压 2.9 V。对照 nafs97：步长 9 KB；重试 7 次；掩码 0x19F1；超时 508 ms；电流 861 mA；偏移 0x8FD1。归档 nafs97：频率 576 kHz，总线 GPIO，样本 90 组，功率 154 mW。
 
 ## 关联阅读（fitzba）
 
-- R06 配套深化页：[r06-deepen-010-integration-e2e-injection-gate.md](r06-deepen-010-integration-e2e-injection-gate.md)
-- 同模块 R06 关联页（D02-new-013）：[r06-013-property-mutation-few-shot.md](r06-013-property-mutation-few-shot.md)
+- 配套深化页：[r06-deepen-010-integration-e2e-injection-gate.md](r06-deepen-010-integration-e2e-injection-gate.md)
+- 同模块关联页（D02-new-013）：[r06-013-property-mutation-few-shot.md](r06-013-property-mutation-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fitzba）
 
-归档 nafs97：重试 4 轮；阈值 78 %；步长 17 KB；时钟 26 MHz。 配置 nafs97：时钟 217 MHz，样本 67 组，温度 17 °C，频率 693 kHz，步长 50 KB。 对照 nafs97：样本 36 组；步长 56 B；时钟 137 MHz；校验 0x807D；接口 ADC；电流 215 mA。 跟踪 nafs97：样本 117 组；功率 249 mW；频率 217 kHz；步长 52 B；偏移 0x2B0D。 提醒 nafs97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 nafs97：记录 D02-new-010 的主题为「集成/E2E 测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+归档 nafs97：重试 4 轮；阈值 78 %；步长 17 KB；时钟 26 MHz。配置 nafs97：时钟 217 MHz，样本 67 组，温度 17 °C，频率 693 kHz，步长 50 KB。对照 nafs97：样本 36 组；步长 56 B；时钟 137 MHz；校验 0x807D；接口 ADC；电流 215 mA。跟踪 nafs97：样本 117 组；功率 249 mW；频率 217 kHz；步长 52 B；偏移 0x2B0D。提醒 nafs97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 注入隔离与验收」记录不符以官方最新页面为准。核对 nafs97：记录 D02-new-010 的主题为「集成/E2E 测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的结构化输出 Schema](./r06-009-integration-e2e-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的任务书五件套](./r06-011-property-mutation-task-brief.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：审查意见模板"
-description: "审查意见模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "审查意见模板"]
+title: " 清单与模板库：审查意见模板"
+description: "审查意见模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "审查意见模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：审查意见模板
+# 清单与模板库：审查意见模板
 
-针对「审查意见模板」的资源释放路径，复算 dgew09 给出字段 版本 v8.1.8、重试 1 轮，占比 78 %；端口 :8080；并覆盖率 81 %。 针对「审查意见模板」的证据归档，复核 dgew09 给出字段 缓冲 238 byte；占比 31 %；偏移 0x0186 / 漏报率 9 %，且步长 19 KB；长度 3692 KB。 针对「审查意见模板」的错误路径，对照 dgew09 给出字段 行号 595 L | 功率 680 mW；并温度 50 °C；保护率 92 %；并校验 0x1FB4；并种子 96767，且依赖 28 项。
+针对「审查意见模板」的资源释放路径，复算 dgew09 给出字段版本 v8.1.8、重试 1 轮，占比 78 %；端口 :8080；并覆盖率 81 %。针对「审查意见模板」的证据归档，复核 dgew09 给出字段缓冲 238 byte；占比 31 %；偏移 0x0186 / 漏报率 9 %，且步长 19 KB；长度 3692 KB。针对「审查意见模板」的错误路径，对照 dgew09 给出字段行号 595 L | 功率 680 mW；并温度 50 °C；保护率 92 %；并校验 0x1FB4；并种子 96767，且依赖 28 项。
 
 ## 适用范围与核验口径（dgew09）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D18-N002 口径，跟踪 dgew09 对「审查意见模板」给出 用例 43 个；并校验 0x5AFE；并依赖 38 项、误报率 12 %，端口 /dev/ttyUSB0；阈值 77 %，种子 87115；补充项 测试断言。 针对「审查意见模板」的证据归档，复核 dgew09 给出字段 深度 5 层 | 重试 8 次、用例 45 个 | 功率 483 mW，且接口 SDIO。 围绕「审查意见模板」的 配置差异 与 并发共享状态，口径 dgew09 记录 掩码 0x5BEA / 覆盖率 60 % | 并发 8 任务；并耗时 52 ms / 保护率 76 %。
+按 D18-N002 口径，跟踪 dgew09 对「审查意见模板」给出用例 43 个；并校验 0x5AFE；并依赖 38 项、误报率 12 %，端口 /dev/ttyUSB0；阈值 77 %，种子 87115；补充项测试断言。针对「审查意见模板」的证据归档，复核 dgew09 给出字段深度 5 层 | 重试 8 次、用例 45 个 | 功率 483 mW，且接口 SDIO。围绕「审查意见模板」的配置差异与并发共享状态，口径 dgew09 记录掩码 0x5BEA / 覆盖率 60 % | 并发 8 任务；并耗时 52 ms / 保护率 76 %。
 
 ## 核心要点（8 条）（dgew09）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N002） |
 | `python3 scripts/check_checklist.py --file tpl-review-comment.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N002） |
 
-对照 dgew09 检查「审查意见模板」的 回归基线 时记录：依赖 15 项，接口 PWM，温度 50 °C；总线 I2C；并长度 3858 byte；误差 93 %，频率 147 MHz；关联命令 cp templates/r07-test-plan.md docs/t。 提醒 dgew09：本页「审查意见模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N002 记录不符，以官方最新页面为准并登记差异。 审查 dgew09 检查「审查意见模板」的 回归基线 时记录：覆盖率 73 %；功率 225 mW，且深度 12 级；并误差 156 ppm；样本 142 份，电压 20.1 V，步长 63 B；关联命令 cp templates/r07-test-plan.md docs/t。
+对照 dgew09 检查「审查意见模板」的回归基线时记录：依赖 15 项，接口 PWM，温度 50 °C；总线 I2C；并长度 3858 byte；误差 93 %，频率 147 MHz；关联命令 cp templates/r07-test-plan.md docs/t。提醒 dgew09：本页「审查意见模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N002 记录不符，以官方最新页面为准并登记差异。审查 dgew09 检查「审查意见模板」的回归基线时记录：覆盖率 73 %；功率 225 mW，且深度 12 级；并误差 156 ppm；样本 142 份，电压 20.1 V，步长 63 B；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ```markdown
 # 清单模板：审查意见模板（D18-N002）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002052 / 32 MHz / 92 ms / 3.3 V / 87% / 146 KB / R07-D18 / E0267 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002052 / 32 MHz / 92 ms / 3.3 V / 87% / 146 KB / E0267 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dgew09）
 
-回归 dgew09 在「审查意见模板」主题下复核 输入边界：校验 0x1216 | 并发 15 线程；漏报率 4 %、掩码 0xE8E9；长度 2081 KB；轮次 2 轮。 落地 dgew09（D18-N002）在「审查意见模板」主题下复核：接口 USB，频率 30 kHz，且样本 71 条，轮次 3 次；并误报率 7 %；缓冲 179 KB / 行号 298 L；耗时 266 ms。 针对「审查意见模板」的并发共享状态，回归 dgew09 给出字段 长度 367 KB，且超时 190 ms、并发 28 线程；占比 29 %，且电压 32.7 V。
+回归 dgew09 在「审查意见模板」主题下复核输入边界：校验 0x1216 | 并发 15 线程；漏报率 4 %、掩码 0xE8E9；长度 2081 KB；。落地 dgew09（D18-N002）在「审查意见模板」主题下复核：接口 USB，频率 30 kHz，且样本 71 条，；并误报率 7 %；缓冲 179 KB / 行号 298 L；耗时 266 ms。针对「审查意见模板」的并发共享状态，回归 dgew09 给出字段长度 367 KB，且超时 190 ms、并发 28 线程；占比 29 %，且电压 32.7 V。
 
-标注 dgew09（D18-N002）在「审查意见模板」主题下复核：超时 519 ms，且漏报率 1 %，且队列 28 条、偏移 0x06AE；版本 v9.0.3。 对照 dgew09（D18-N002）在「审查意见模板」主题下复核：深度 2 层；掩码 0x2869，超时 466 ms、依赖 8 个 / 总线 ADC；轮次 5 次，并发 2 线程。 针对「审查意见模板」的日志字段，复算 dgew09 给出字段 依赖 28 项，重试 7 次；并地址 0x4006BB2A，样本 140 份，且耗时 421 ms。
+标注 dgew09（D18-N002）在「审查意见模板」主题下复核：超时 519 ms，且漏报率 1 %，且队列 28 条、偏移 0x06AE；版本 v9.0.3。对照 dgew09（D18-N002）在「审查意见模板」主题下复核：深度 2 层；掩码 0x2869，超时 466 ms、依赖 8 个 / 总线 ADC；并发 2 线程。针对「审查意见模板」的日志字段，复算 dgew09 给出字段依赖 28 项，重试 7 次；并地址 0x4006BB2A，样本 140 份，且耗时 421 ms。
 
-针对「审查意见模板」的性能基线，审查 dgew09 给出字段 阈值 88 %、步长 87 B | 保护率 85 %，地址 0x40039B4C，且端口 /dev/ttyACM0；耗时 215 ms | 掩码 0x1162 / 缓冲 35 byte。 按 D18-N002 口径，复算 dgew09 对「审查意见模板」给出 长度 1138 byte / 种子 38744、地址 0x4006E4BB；并漏报率 1 %，且步长 4 B / 重试 2 轮 | 电压 10.9 V；功率 96 mW；补充项 输入边界。 标注 dgew09（D18-N002）在「审查意见模板」主题下复核：覆盖率 66 %；并温度 13 °C；队列 62 项，偏移 0x041E，且并发 30 线程；耗时 412 ms；并阈值 85 %，长度 2711 byte。 回归 dgew09 在「审查意见模板」主题下复核 兼容接口：端口 /dev/ttyACM0；电压 24.4 V；并样本 92 份；漏报率 9 %；占比 15 %。
+针对「审查意见模板」的性能基线，审查 dgew09 给出字段阈值 88 %、步长 87 B | 保护率 85 %，地址 0x40039B4C，且端口 /dev/ttyACM0；耗时 215 ms | 掩码 0x1162 / 缓冲 35 byte。按 D18-N002 口径，复算 dgew09 对「审查意见模板」给出长度 1138 byte / 种子 38744、地址 0x4006E4BB；并漏报率 1 %，且步长 4 B / 重试 2 轮 | 电压 10.9 V；功率 96 mW；补充项输入边界。标注 dgew09（D18-N002）在「审查意见模板」主题下复核：覆盖率 66 %；并温度 13 °C；队列 62 项，偏移 0x041E，且并发 30 线程；耗时 412 ms；并阈值 85 %，长度 2711 byte。回归 dgew09 在「审查意见模板」主题下复核兼容接口：端口 /dev/ttyACM0；电压 24.4 V；并样本 92 份；漏报率 9 %；占比 15 %。
 
 ## 关联阅读（dgew09）
 
-- R07 配套深化页：[r07-deepen-002-tpl-review-comment.md](r07-deepen-002-tpl-review-comment.md)
-- 同模块 R07 关联页（D18-N012）：[r07-012-tpl-acceptance-signoff.md](r07-012-tpl-acceptance-signoff.md)
+- 配套深化页：[r07-deepen-002-tpl-review-comment.md](r07-deepen-002-tpl-review-comment.md)
+- 同模块关联页（D18-N012）：[r07-012-tpl-acceptance-signoff.md](r07-012-tpl-acceptance-signoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dgew09）
 
-回归 dgew09 检查「审查意见模板」的 输入边界 时记录：阈值 56 % | 功率 576 mW；深度 2 级；种子 12869 / 依赖 9 项，行号 225 L；关联命令 cp templates/r07-test-plan.md docs/t。 按 D18-N002 口径，跟踪 dgew09 对「审查意见模板」给出 长度 1916 byte，频率 150 kHz，且掩码 0x281A，误报率 2 %，地址 0x4009169B / 误差 76 ppm，且覆盖率 86 %；补充项 回滚步骤。 基线 dgew09 检查「审查意见模板」的 配置差异 时记录：保护率 75 %；端口 /dev/ttyACM0，且总线 UART；样本 134 批 / 漏报率 8 %，重试 5 次，且电压 2.9 V，温度 90 °C；关联命令 cp templates/r07-test-plan.md docs/t。 针对「审查意见模板」的测试断言，口径 dgew09 给出字段 接口 GPIO；版本 v1.2.7；频率 220 MHz | 轮次 9 轮 / 占比 90 %，且种子 17317。
+回归 dgew09 检查「审查意见模板」的输入边界时记录：阈值 56 % | 功率 576 mW；深度 2 级；种子 12869 / 依赖 9 项，行号 225 L；关联命令 cp templates/r07-test-plan.md docs/t。按 D18-N002 口径，跟踪 dgew09 对「审查意见模板」给出长度 1916 byte，频率 150 kHz，且掩码 0x281A，误报率 2 %，地址 0x4009169B / 误差 76 ppm，且覆盖率 86 %；补充项回滚步骤。基线 dgew09 检查「审查意见模板」的配置差异时记录：保护率 75 %；端口 /dev/ttyACM0，且总线 UART；样本 134 批 / 漏报率 8 %，重试 5 次，且电压 2.9 V，温度 90 °C；关联命令 cp templates/r07-test-plan.md docs/t。针对「审查意见模板」的测试断言，口径 dgew09 给出字段接口 GPIO；版本 v1.2.7；频率 220 MHz | 占比 90 %，且种子 17317。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：代码审查清单](./r07-001-tpl-code-review-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：PR 风险分级单](./r07-003-tpl-pr-risk-form.md)

@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C6 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C6-MINI-1 · R03-014）"
-description: "ESP32-C6 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量；适用 ESP32-C6-MINI-1 与 ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C6-MINI-1）"
+description: "ESP32-C6 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量；适用 ESP32-C6-MINI-1 与 ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-c6"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-c6"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-MINI-1 / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C6-MINI-1 · R03-014）
+# ESP32-C6 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C6-MINI-1）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-014
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 总线拓扑、分支长度与终端测量｜启动、调试与下载避让**：GPIO25–GPIO30（LP GPIO / 低功耗域，按 TRM）、GPIO15（strapping，JTAG/启动选择） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 esptool.py --chip esp32c6 chip_id。
 7. **CAN 总线拓扑、分支长度与终端测量｜四类总线交叉比对**：同页还需比对 I2C：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：QSPI 按型号）；UART：UART0/UART1/UART2（部分型号精简为 2 路；以免同一引脚被多总线/多外设占用。
 8. **CAN 总线拓扑、分支长度与终端测量｜典型模块引脚选择**：无源蜂鸣器（GPIO6，LEDC）、I2C OLED（GPIO6 SDA / GPIO7 SCL） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 总线拓扑、分支长度与终端测量｜中断/DMA 引脚限制**：twai_read_alerts() 与 TWAI_MODE_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 总线拓扑、分支长度与终端测量｜中断/DMA 引脚限制**：twai_read_alerts 与 TWAI_MODE_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 总线拓扑、分支长度与终端测量｜封装/板卡差异**：同系列不同封装或板卡（ESP32-C6-DevKitM-1 等）排针引出不同；以板级原理图和 ESP32-C6 Technical Reference Manual v1.3 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN 总线拓扑、分支长度与终端测量｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 总线拓扑、分支长度与终端测量｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-C6 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL/LP 域） 与 Espressif ESP32-C6 Series Datasheet v1.6 Pin Definitions；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-C6 · R03-014
+// ESP-IDF v5.5.x TWAI · ESP32-C6 · 
 // 主题: CAN 总线拓扑、分支长度与终端测量 | 适用: ESP32-C6-MINI-1 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -81,7 +79,7 @@ void r03_twai_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C6（ESP32-C6-MINI-1）的「CAN 总线拓扑、分支长度与终端测量」场景，先锁定焦点资源 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 与 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-C6（ESP32-C6-MINI-1）的「CAN 总线拓扑、分支长度与终端测量」场景，先锁定焦点资源 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 与 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_twai_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 总线拓扑、分支长度与终端测量」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-014）
+## 总线实作任务单
 
 - 任务 A（ESP32-C6-MINI-1）：围绕「CAN 总线拓扑、分支长度与终端测量」在 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 上搭建最小复验，记录 `esptool.py --chip esp32c6 read_mac` 的输出，并复核 `TWAI_ACCEPTANCE_FILTER_REG` 的读回值。
-- 任务 B：以 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作交叉比对，对照 `TWAI_MODE_REG` 与 `GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 比对波形、电平与状态标志，记录 R03-014 实测数据。
+- 任务 B：以 GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 作交叉比对，对照 `TWAI_MODE_REG` 与 `GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWAI_STATE_BUS_OFF（错误计数超限，需 twai_initiate_recovery）」边界场景，按本页定位步骤排查并用 `riscv32-esp-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C6-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-014｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-014 复核命令单 | ESP32-C6 | ESP32-C6-MINI-1
+#  复核命令单 | ESP32-C6 | ESP32-C6-MINI-1
 # 主题: CAN 总线拓扑、分支长度与终端测量 | 总线: CAN | 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）
 idf.py set-target esp32c6
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c6 chip_id
-echo 'verify R03-014 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） / GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 复用与电平核对 | R03-014-P562 |
-| 寄存器与标志 | TWAI_BUS_TIMING_0_REG / TWAI_STATUS_REG | 示例地址 0x24；按 ESP32-C6 Technical Reference Manual v1.3 读回 | R03-014-R245 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-014-T638 |
-| 错误注入与恢复 | ESP_ERR_INVALID_STATE（TWAI 未 install/start） | 轮询超时 40 ms；清标志后重试并记录波形 | R03-014-E456 |
-| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-C6-MINI-1；保留日志/抓包/寄存器读回 | R03-014-C414 |
+| 本页引脚组合 | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） / GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） 复用与电平核对 | |
+| 寄存器与标志 | TWAI_BUS_TIMING_0_REG / TWAI_STATUS_REG | 示例地址 0x24；按 ESP32-C6 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_STATE（TWAI 未 install/start） | 轮询超时 40 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-C6-MINI-1；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） → TWAI_BUS_TIMING_0_REG → ESP_ERR_INVALID_STATE（TWAI 未 install/start） → `riscv32-esp-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-014-esp32-c6-can-9389；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x4FC DLC=7 38 6F 71 FB F5` | CAN 2.0B 收发抓包比对 | R03-014-V601 |
-| V2 | `ID 0x340 DLC=3 EB 46 9C 34 9C` | CAN 2.0B 收发抓包比对 | R03-014-V696 |
-| V3 | `ID 0x78C DLC=1 75 AC D3 EB CC` | CAN 2.0B 收发抓包比对 | R03-014-V504 |
-| V4 | `ID 0x6FE DLC=6 09 FB 72 4B 2D` | CAN 2.0B 收发抓包比对 | R03-014-V005 |
-| V5 | `ID 0x778 DLC=6 7B 11 BA 95 57` | CAN 2.0B 收发抓包比对 | R03-014-V020 |
-| V6 | `ID 0x739 DLC=7 2D 38 FF CE 5F` | CAN 2.0B 收发抓包比对 | R03-014-V575 |
-| V7 | `ID 0x620 DLC=6 C4 8C CD 8E 64` | CAN 2.0B 收发抓包比对 | R03-014-V174 |
-| V8 | `ID 0x5A4 DLC=3 DF 9F 0D 91 68` | CAN 2.0B 收发抓包比对 | R03-014-V493 |
+| V1 | `ID 0x4FC DLC=7 38 6F 71 FB F5` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x340 DLC=3 EB 46 9C 34 9C` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x78C DLC=1 75 AC D3 EB CC` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x6FE DLC=6 09 FB 72 4B 2D` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x778 DLC=6 7B 11 BA 95 57` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x739 DLC=7 2D 38 FF CE 5F` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x620 DLC=6 C4 8C CD 8E 64` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x5A4 DLC=3 DF 9F 0D 91 68` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-014 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x24; SPEED=200000; BITRATE=250k; SAMPLE=82; TIMEOUT_MS=40
-echo 'R03-014 can esp32-c6 403388'
+echo ' can esp32-c6 403388'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-014 can esp32-c6 403388'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-esp32-c6-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-esp32-c6-pinout-014.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-c6-pinout-001.md)
+- [上一轮同类速查表](./r02-esp32-c6-pinout-014.md)
+
+---
+
+**上一篇**：[ESP32-C6 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（ESP32-C6-DevKi](./r03-esp32-c6-pinout-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 移植/验证速查表：从 STM32F4 迁到 ESP32-C6——I2C 引脚/](./r03-esp32-c6-porting-001.md)

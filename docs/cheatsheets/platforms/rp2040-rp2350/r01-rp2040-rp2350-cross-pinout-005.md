@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 引脚映射速查表：BOOTSEL / RUN / SWD（RP2040 vs RP2350A/B · R01-005）"
-description: "RP2040/RP2350 跨代 引脚映射速查表：BOOTSEL / RUN / SWD；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代引脚映射速查表：BOOTSEL / RUN / SWD（RP2040 vs RP2350A/B）"
+description: "RP2040/RP2350 跨代引脚映射速查表：BOOTSEL / RUN / SWD；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / RP2040 vs RP2350A/B / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 引脚映射速查表：BOOTSEL / RUN / SWD（RP2040 vs RP2350A/B · R01-005）
+# RP2040/RP2350 跨代引脚映射速查表：BOOTSEL / RUN / SWD（RP2040 vs RP2350A/B）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| BOOTSEL / RUN / SWD | UF2 下载 / 复位 / 调试接口 | 两代调试排针兼容；RP2350 支持 Arm/RISC-V 双架构与 TrustZone 安全启动 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| SDK/固件兼容 | pico-sdk v2.x 双目标；MicroPython v1.25+ / Arduino-Pico 4.x | 第三方底层库可能仅支持 RP2040；迁移后回归测试 PIO/DMA/无线/USB | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| USB D+/D- | RP2040 与 RP2350 均内置 USB 控制器 | Pico 2 的 USB 仍通过同一 micro-USB 口；UF2 引导方式相同但 family ID 不同 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| 串口/总线默认引脚（RP2040/RP2350 跨代） | UART TX=GP0、RX=GP1；I2C SDA=GP0、SCL=GP1；SPI MOSI=GP3、SCK=GP2 | 默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| BOOTSEL / RUN / SWD | BOOTSEL 拉低 QSPI CS；RUN 复位；SWD 3 针调试 | 两代调试排针兼容；BOOTSEL 需上电保持拉低；UF2 family ID 不同不可互刷 | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
-| ADC 通道 | Pico 引出 GP26–28（ADC0–2）；RP2350 更多 ADC 通道按封装 | 输入 0–3.3V；参考电压 ADC_VREF；两代寄存器/通道映射需用 SDK API 或查 datasheet | 按 RP2040/RP2350 跨代 数据手册确认默认功能/上下拉后使用 |
+| BOOTSEL / RUN / SWD | UF2 下载 / 复位 / 调试接口 | 两代调试排针兼容；RP2350 支持 Arm/RISC-V 双架构与 TrustZone 安全启动 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| SDK/固件兼容 | pico-sdk v2.x 双目标；MicroPython v1.25+ / Arduino-Pico 4.x | 第三方底层库可能仅支持 RP2040；迁移后回归测试 PIO/DMA/无线/USB | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| USB D+/D- | RP2040 与 RP2350 均内置 USB 控制器 | Pico 2 的 USB 仍通过同一 micro-USB 口；UF2 引导方式相同但 family ID 不同 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| 串口/总线默认引脚（RP2040/RP2350 跨代） | UART TX=GP0、RX=GP1；I2C SDA=GP0、SCL=GP1；SPI MOSI=GP3、SCK=GP2 | 默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| BOOTSEL / RUN / SWD | BOOTSEL 拉低 QSPI CS；RUN 复位；SWD 3 针调试 | 两代调试排针兼容；BOOTSEL 需上电保持拉低；UF2 family ID 不同不可互刷 | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
+| ADC 通道 | Pico 引出 GP26–28（ADC0–2）；RP2350 更多 ADC 通道按封装 | 输入 0–3.3V；参考电压 ADC_VREF；两代寄存器/通道映射需用 SDK API 或查 datasheet | 按 RP2040/RP2350 跨代数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，R01）
+// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，）
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
 int main(void) {
@@ -82,13 +80,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-用于 RP2040/RP2350 跨代 项目评审时，可按「BOOTSEL / RUN / SWD」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 RP2040 vs RP2350A/B 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 RP2040/RP2350 跨代项目评审时，可按「BOOTSEL / RUN / SWD」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 RP2040 vs RP2350A/B 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：两代调试排针兼容；RP2350 支持 Arm/RISC-V 双架构与 TrustZone 安全启动。
 - 边界条件：第三方底层库可能仅支持 RP2040；迁移后回归测试 PIO/DMA/无线/USB。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -112,3 +110,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rp2040-rp2350-cross-pinout-008](./r01-rp2040-rp2350-cross-pinout-008.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代引脚映射速查表：GP23 / GP24 / GP25（Rasp](./r01-rp2040-rp2350-cross-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代引脚映射速查表：GP26–GP28（Pico W vs Pic](./r01-rp2040-rp2350-cross-pinout-006.md)

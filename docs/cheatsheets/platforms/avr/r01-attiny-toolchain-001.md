@@ -1,15 +1,13 @@
 ---
-title: "ATtiny 工具链命令速查表：反汇编/调试（ATtiny85 · R01-001）"
-description: "ATtiny 工具链命令速查表：反汇编/调试；适用 ATtiny85 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATtiny 工具链命令速查表：反汇编/调试（ATtiny85）"
+description: "ATtiny 工具链命令速查表：反汇编/调试；适用 ATtiny85 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny85 / Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x"
@@ -20,9 +18,9 @@ sources:
   - "ATtiny 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ATtiny 工具链命令速查表：反汇编/调试（ATtiny85 · R01-001）
+# ATtiny 工具链命令速查表：反汇编/调试（ATtiny85）
 
-> **适用型号/版本**：ATtiny（代表型号：ATtiny85）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATtiny（代表型号：ATtiny85）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ avrdude -c usbasp -p t85 -U flash:r:backup.hex:i
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-attiny-toolchain-005](./r01-attiny-toolchain-005.md)
+
+---
+
+**上一篇**：[ATtiny 移植/验证速查表：从 ATtiny 迁到 ATmega328P：ADC/PWM 模](./r01-attiny-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 工具链命令速查表：Arduino CLI 上传（ATtiny84](./r01-attiny-toolchain-002.md)

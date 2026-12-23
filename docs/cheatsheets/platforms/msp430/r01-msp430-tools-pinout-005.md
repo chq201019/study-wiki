@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 引脚映射速查表：定时器唤醒（MSP430G2553 / F5529 / F6736 / FR5969 · R01-005）"
-description: "MSP430 工具与低功耗 引脚映射速查表：定时器唤醒；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗引脚映射速查表：定时器唤醒（MSP430G2553 / F5529 / F6736 / FR5969）"
+description: "MSP430 工具与低功耗引脚映射速查表：定时器唤醒；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP430G2553 / F5529 / F6736 / FR5969 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "MSP430 工具与低功耗 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 引脚映射速查表：定时器唤醒（MSP430G2553 / F5529 / F6736 / FR5969 · R01-005）
+# MSP430 工具与低功耗引脚映射速查表：定时器唤醒（MSP430G2553 / F5529 / F6736 / FR5969）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 定时器唤醒 | Timer_A/Timer_B CCR + 中断 | 低功耗定时用 ACLK 32.768kHz；周期计算注意 SMCLK/ACLK 分频 | 按 MSP430 工具与低功耗 数据手册确认默认功能/上下拉后使用 |
-| 引脚分配与 strapping 检查（MSP430 工具与低功耗） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 MSP430G2553 / F5529 / F6736 / FR5969；目标 1.8–3.6V；SBW 调试需 TEST/RST/GND/VCC 四线；低功耗电流 µA 级；按 TI MSP430 Hardware Tools User's Guide SLAU278AF 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 MSP430 工具与低功耗 数据手册确认默认功能/上下拉后使用 |
-| ADC 采样 | ADC10（G2）/ ADC12（F5xx/FR59） | 模拟输入需配置 AE0 / 参考电压 / 采样时间；输入电压不可超 VCC | 按 MSP430 工具与低功耗 数据手册确认默认功能/上下拉后使用 |
-| SBW 调试接口 | TEST (SBWTDIO) + RST/NMI (SBWTCK) + VCC + GND | 仅接 TX/RX 不适用于 MSP430；eZ-FET/LaunchPad 需隔离跳帽 | 按 MSP430 工具与低功耗 数据手册确认默认功能/上下拉后使用 |
-| 电容触摸/模拟 Front End（按型号） | CapTIvate / 比较器 / SD24（按型号） | FR 系列部分支持 CapTIvate；F6xx 有 SD24 电能计量；查具体型号外设表 | 按 MSP430 工具与低功耗 数据手册确认默认功能/上下拉后使用 |
-| 电气与驱动能力（MSP430 工具与低功耗） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按 MSP430 工具与低功耗 数据手册确认默认功能/上下拉后使用 |
+| 定时器唤醒 | Timer_A/Timer_B CCR + 中断 | 低功耗定时用 ACLK 32.768kHz；周期计算注意 SMCLK/ACLK 分频 | 按 MSP430 工具与低功耗数据手册确认默认功能/上下拉后使用 |
+| 引脚分配与 strapping 检查（MSP430 工具与低功耗） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 MSP430G2553 / F5529 / F6736 / FR5969；目标 1.8–3.6V；SBW 调试需 TEST/RST/GND/VCC 四线；低功耗电流 µA 级；按 TI MSP430 Hardware Tools User's Guide SLAU278AF 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 MSP430 工具与低功耗数据手册确认默认功能/上下拉后使用 |
+| ADC 采样 | ADC10（G2）/ ADC12（F5xx/FR59） | 模拟输入需配置 AE0 / 参考电压 / 采样时间；输入电压不可超 VCC | 按 MSP430 工具与低功耗数据手册确认默认功能/上下拉后使用 |
+| SBW 调试接口 | TEST (SBWTDIO) + RST/NMI (SBWTCK) + VCC + GND | 仅接 TX/RX 不适用于 MSP430；eZ-FET/LaunchPad 需隔离跳帽 | 按 MSP430 工具与低功耗数据手册确认默认功能/上下拉后使用 |
+| 电容触摸/模拟 Front End（按型号） | CapTIvate / 比较器 / SD24（按型号） | FR 系列部分支持 CapTIvate；F6xx 有 SD24 电能计量；查具体型号外设表 | 按 MSP430 工具与低功耗数据手册确认默认功能/上下拉后使用 |
+| 电气与驱动能力（MSP430 工具与低功耗） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按 MSP430 工具与低功耗数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -80,13 +78,13 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 
 ## 使用与核验建议
 
-把本表当作 MSP430 工具与低功耗 的「定时器唤醒」检查单：硬件上先查 MSP430G2553 / F5529 / F6736 / FR5969 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作 MSP430 工具与低功耗的「定时器唤醒」检查单：硬件上先查 MSP430G2553 / F5529 / F6736 / FR5969 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：低功耗定时用 ACLK 32.768kHz；周期计算注意 SMCLK/ACLK 分频。
 - 边界条件：适用 MSP430G2553 / F5529 / F6736 / FR5969；目标 1.8–3.6V；SBW 调试需 TEST/RST/GND/VCC 四线；低功耗电流 µA 级；按 TI MSP430 Hardware Tools User's Guide SLAU278AF 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-msp430-tools-pinout-003](./r01-msp430-tools-pinout-003.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗引脚映射速查表：时钟故障（MSP-EXP430G2ET / F552](./r01-msp430-tools-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗引脚映射速查表：下载与调试接口（MSP430 工具与低功耗）（MSP](./r01-msp430-tools-pinout-006.md)

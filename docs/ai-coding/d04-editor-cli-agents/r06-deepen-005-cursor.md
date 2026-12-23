@@ -1,12 +1,10 @@
 ---
 title: "深化：Cursor 的非交互批量、权限回退与审计核验"
-description: "Cursor 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "cursor", "deepen"]
+description: "Cursor 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cursor"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-005-cursor.md"
 fact_card: true
 official_page: "https://docs.cursor.com/"
@@ -17,9 +15,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Cursor 的非交互批量、权限回退与审计核验
+# Cursor 的非交互批量、权限回退与审计核验
 
-对照 bkdf60：电压 3.6 V，重试 1 次，偏移 0x57BE，电流 317 mA。 对照 bkdf60：掩码 0x6443，重试 3 次，阈值 82 %，样本 15 条，超时 466 ms；主题 Cursor 的非交互批量、权限回退与审计核验。 对照 bkdf60：样本 37 份，功率 413 mW，阈值 76 %，校验 0x0EE9，电压 3.4 V，步长 44 B。
+对照 bkdf60：电压 3.6 V，重试 1 次，偏移 0x57BE，电流 317 mA。对照 bkdf60：掩码 0x6443，重试 3 次，阈值 82 %，样本 15 条，超时 466 ms；主题 Cursor 的非交互批量、权限回退与审计核验。对照 bkdf60：样本 37 份，功率 413 mW，阈值 76 %，校验 0x0EE9，电压 3.4 V，步长 44 B。
 
 ## 适用范围与核验口径（hahykb）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 bkdf60：校验 0x72D3，时钟 193 MHz，掩码 0x78FA，偏移 0xAE20。 归档 bkdf60：频率 462 kHz、掩码 0xEC93、重试 3 次、电流 242 mA、接口 SPI、阈值 66 %。 样例 bkdf60：偏移 0xB67C，时钟 27 MHz，温度 20 °C，校验 0x0EE9。
+复核 bkdf60：校验 0x72D3，时钟 193 MHz，掩码 0x78FA，偏移 0xAE20。归档 bkdf60：频率 462 kHz、掩码 0xEC93、重试 3 次、电流 242 mA、接口 SPI、阈值 66 %。样例 bkdf60：偏移 0xB67C，时钟 27 MHz，温度 20 °C，校验 0x0EE9。
 
 ## 核心要点（8 条）（hahykb）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 60 ms / 核验日期：2026-12-17）（D04-deepen-005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 67 ms / 核验日期：2026-12-17）（D04-deepen-005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（CAN / 74 ms / 核验日期：2026-12-17）（D04-deepen-005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 81 ms / 核验日期：2026-12-17）（D04-deepen-005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 81 ms / 核验日期：2026-12-17）（D04-deepen-005）
 7. 自动化测试任务将输入上下文控制在 28000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 88 ms / 核验日期：2026-12-17）（D04-deepen-005）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 95 ms / 核验日期：2026-12-17）（D04-deepen-005）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-005） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-005） |
 
-配置 bkdf60：掩码 0x6443；重试 4 轮；样本 15 组；偏移 0xAE20。 跟踪 bkdf60：功率 267 mW；校验 0xC848；温度 51 °C；电压 2.1 V；总线 GPIO；超时 162 ms。 样例 bkdf60：接口 SPI、掩码 0xEC93、重试 7 轮、频率 161 kHz、超时 54 ms、电流 297 mA。
+配置 bkdf60：掩码 0x6443；重试 4 轮；样本 15 组；偏移 0xAE20。跟踪 bkdf60：功率 267 mW；校验 0xC848；温度 51 °C；电压 2.1 V；总线 GPIO；超时 162 ms。样例 bkdf60：接口 SPI、掩码 0xEC93、重试 7 轮、频率 161 kHz、超时 54 ms、电流 297 mA。
 
 ```markdown
 # Cursor 规则文件（D04-deepen-005）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010AE / 24 MHz / 184 ms / 3.2 V / 89% / 238 KB / R06-D04 / E0619 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010AE / 24 MHz / 184 ms / 3.2 V / 89% / 238 KB / E0619 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hahykb）
 
-记录 bkdf60：校验 0x72D3；超时 114 ms；样本 20 份；接口 UART；电流 502 mA。 对照 bkdf60：阈值 58 %；偏移 0xAE90；温度 94 °C；步长 57 B；接口 UART；重试 8 次。 对照 bkdf60：时钟 194 MHz，重试 8 轮，电流 295 mA，超时 226 ms；命令 cursor --version。
+记录 bkdf60：校验 0x72D3；超时 114 ms；样本 20 份；接口 UART；电流 502 mA。对照 bkdf60：阈值 58 %；偏移 0xAE90；温度 94 °C；步长 57 B；接口 UART；重试 8 次。对照 bkdf60：时钟 194 MHz，重试 8 轮，电流 295 mA，超时 226 ms；命令 cursor --version。
 
-口径 bkdf60：频率 281 kHz；接口 GPIO；电压 2.8 V；功率 266 mW。 配置 bkdf60：频率 456 kHz，电流 257 mA，电压 3.1 V，温度 70 °C，功率 575 mW。 归档 bkdf60：功率 128 mW；电流 341 mA；偏移 0x57BE；校验 0x0EE9；接口 SPI；总线 I2C。
+口径 bkdf60：频率 281 kHz；接口 GPIO；电压 2.8 V；功率 266 mW。配置 bkdf60：频率 456 kHz，电流 257 mA，电压 3.1 V，温度 70 °C，功率 575 mW。归档 bkdf60：功率 128 mW；电流 341 mA；偏移 0x57BE；校验 0x0EE9；接口 SPI；总线 I2C。
 
-跟踪 bkdf60：校验 0x72D3，电压 3.5 V，阈值 92 %，超时 188 ms，电流 285 mA。 核对 bkdf60：电压 1.9 V；温度 58 °C；总线 ADC；偏移 0xAE20；掩码 0x59E3。 口径 bkdf60：掩码 0x6443；偏移 0xAE90；接口 I2C；总线 PWM；样本 62 份。 配置 bkdf60：阈值 84 %；步长 24 B；校验 0x98E4；电流 556 mA。 对照 bkdf60：电压 3.6 V；时钟 42 MHz；总线 SPI；温度 77 °C。
+跟踪 bkdf60：校验 0x72D3，电压 3.5 V，阈值 92 %，超时 188 ms，电流 285 mA。核对 bkdf60：电压 1.9 V；温度 58 °C；总线 ADC；偏移 0xAE20；掩码 0x59E3。口径 bkdf60：掩码 0x6443；偏移 0xAE90；接口 I2C；总线 PWM；样本 62 份。配置 bkdf60：阈值 84 %；步长 24 B；校验 0x98E4；电流 556 mA。对照 bkdf60：电压 3.6 V；时钟 42 MHz；总线 SPI；温度 77 °C。
 
 ## 关联阅读（hahykb）
 
-- R06 基础页：[r06-005-cursor.md](r06-005-cursor.md)
-- 同模块 R06 关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
+- 基础页：[r06-005-cursor.md](r06-005-cursor.md)
+- 同模块关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ltm50：样本 20 条，阈值 83%，超时 392 ms，校验 0x00E3，CAN 总线 26 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 ltm50：样本 83 条，阈值 85%，超时 126 ms，校验 0x009F，I2C 总线 148 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 ltm50：样本 29 条，阈值 74%，超时 217 ms，校验 0x0ECE，I2C 总线 145 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 ltm50：样本 57 条，阈值 72%，超时 275 ms，校验 0x0AF2，SPI 总线 78 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 ltm50：样本 20 条，阈值 83%，超时 392 ms，校验 0x00E3，CAN 总线 26 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 ltm50：样本 83 条，阈值 85%，超时 126 ms，校验 0x009F，I2C 总线 148 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 ltm50：样本 29 条，阈值 74%，超时 217 ms，校验 0x0ECE，I2C 总线 145 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 ltm50：样本 57 条，阈值 72%，超时 275 ms，校验 0x0AF2，SPI 总线 78 MHz，主题 Cursor 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hahykb）
 
-复核 bkdf60：重试 7 轮、超时 261 ms、偏移 0x57BE、总线 PWM。 跟踪 bkdf60：接口 PWM，电流 45 mA，功率 229 mW，校验 0x0EE9，总线 GPIO，样本 95 份。 验收 bkdf60：重试 2 次，掩码 0xEC93，总线 CAN，校验 0x0EE9。 配置 bkdf60：样本 54 份；总线 ADC；重试 3 次；校验 0x0EE9；偏移 0x5B8E。 提醒 bkdf60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cursor 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 bkdf60：记录 D04-deepen-005 的主题为「Cursor 的非交互批量、权限回退与审计核验」，命令 cursor --version 的退出码与原始输出需一并归档。
+复核 bkdf60：重试 7 轮、超时 261 ms、偏移 0x57BE、总线 PWM。跟踪 bkdf60：接口 PWM，电流 45 mA，功率 229 mW，校验 0x0EE9，总线 GPIO，样本 95 份。验收 bkdf60：重试 2 次，掩码 0xEC93，总线 CAN，校验 0x0EE9。配置 bkdf60：样本 54 份；总线 ADC；重试 3 次；校验 0x0EE9；偏移 0x5B8E。提醒 bkdf60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cursor 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 bkdf60：记录 D04-deepen-005 的主题为「Cursor 的非交互批量、权限回退与审计核验」，命令 cursor --version 的退出码与原始输出需一并归档。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[GitHub Copilot CLI 的非交互批量、权限回退与审计核验](./r06-deepen-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Windsurf 的非交互批量、权限回退与审计核验](./r06-deepen-006-windsurf.md)

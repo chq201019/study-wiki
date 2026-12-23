@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：API 迁移与兼容层——R06 失败案例、复现验证与清单"
-description: "API 迁移与兼容层：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "api", "deepen"]
+title: "深化：AI 辅助重构与迁移：API 迁移与兼容层—— 失败案例、复现验证与清单"
+description: "API 迁移与兼容层：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "api"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-002-api-migration.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：API 迁移与兼容层——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：API 迁移与兼容层—— 失败案例、复现验证与清单
 
-对照 bhjy94：超时 377 ms，温度 30 °C，频率 674 kHz，电流 749 mA，校验 0x0154。 复核 bhjy94：电压 2.5 V、重试 6 轮、掩码 0x0589、超时 323 ms、接口 DMA；主题 API 迁移与兼容层。 口径 bhjy94：阈值 61 %；掩码 0xC2BD；步长 17 KB；电压 2.0 V。
+对照 bhjy94：超时 377 ms，温度 30 °C，频率 674 kHz，电流 749 mA，校验 0x0154。复核 bhjy94：电压 2.5 V、重试 6 轮、掩码 0x0589、超时 323 ms、接口 DMA；主题 API 迁移与兼容层。口径 bhjy94：阈值 61 %；掩码 0xC2BD；步长 17 KB；电压 2.0 V。
 
 ## 适用范围与核验口径（dqxbnp）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 bhjy94：接口 I2C；总线 DMA；电流 223 mA；超时 556 ms。 复核 bhjy94：步长 21 B、接口 PWM、样本 85 份、频率 642 kHz、温度 53 °C。 复核 bhjy94：电流 167 mA，功率 893 mW，时钟 46 MHz，温度 56 °C，接口 GPIO，掩码 0xB87B。
+基线 bhjy94：接口 I2C；总线 DMA；电流 223 mA；超时 556 ms。复核 bhjy94：步长 21 B、接口 PWM、样本 85 份、频率 642 kHz、温度 53 °C。复核 bhjy94：电流 167 mA，功率 893 mW，时钟 46 MHz，温度 56 °C，接口 GPIO，掩码 0xB87B。
 
 ## 核心要点（8 条）（dqxbnp）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-002） |
 | `pytest -q tests/test_api_migration.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-002） |
 
-样例 bhjy94：偏移 0xC8B4；频率 525 kHz；样本 107 组；校验 0x7E13。 记录 bhjy94：电流 443 mA、功率 769 mW、频率 699 kHz、超时 236 ms、校验 0x0154。 核对 bhjy94：掩码 0xD047；时钟 200 MHz；温度 94 °C；接口 ADC；频率 210 kHz；电流 412 mA。
+样例 bhjy94：偏移 0xC8B4；频率 525 kHz；样本 107 组；校验 0x7E13。记录 bhjy94：电流 443 mA、功率 769 mW、频率 699 kHz、超时 236 ms、校验 0x0154。核对 bhjy94：掩码 0xD047；时钟 200 MHz；温度 94 °C；接口 ADC；频率 210 kHz；电流 412 mA。
 
 ```bash
 # 主题：API 迁移与兼容层（D08-deepen-002）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0F7 / 96 MHz / 257 ms / 3.3 V / 64% / 311 KB / R06-D08 / E0384 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0F7 / 96 MHz / 257 ms / 3.3 V / 64% / 311 KB / E0384 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dqxbnp）
 
-样例 bhjy94：时钟 150 MHz；总线 I2C；电压 3.4 V；掩码 0xE4BB。 样例 bhjy94：总线 I2C、偏移 0xFA66、阈值 61 %、重试 5 次、时钟 165 MHz。 跟踪 bhjy94：频率 257 kHz，重试 3 轮，阈值 72 %，偏移 0x7231，电压 2.3 V；命令 pytest -q。
+样例 bhjy94：时钟 150 MHz；总线 I2C；电压 3.4 V；掩码 0xE4BB。样例 bhjy94：总线 I2C、偏移 0xFA66、阈值 61 %、重试 5 次、时钟 165 MHz。跟踪 bhjy94：频率 257 kHz，重试 3 轮，阈值 72 %，偏移 0x7231，电压 2.3 V；命令 pytest -q。
 
-口径 bhjy94：频率 447 kHz，步长 36 B，偏移 0x375F，掩码 0xE4BB，阈值 68 %。 核对 bhjy94：时钟 19 MHz，校验 0xBC77，接口 ADC，步长 10 B，电流 495 mA，电压 2.8 V。 跟踪 bhjy94：阈值 63 %；掩码 0xC2BD；电压 3.4 V；校验 0x7E13。
+口径 bhjy94：频率 447 kHz，步长 36 B，偏移 0x375F，掩码 0xE4BB，阈值 68 %。核对 bhjy94：时钟 19 MHz，校验 0xBC77，接口 ADC，步长 10 B，电流 495 mA，电压 2.8 V。跟踪 bhjy94：阈值 63 %；掩码 0xC2BD；电压 3.4 V；校验 0x7E13。
 
-样例 bhjy94：偏移 0xC8B4，电流 26 mA，电压 2.3 V，步长 26 B，温度 45 °C。 示例 bhjy94：阈值 74 %；样本 42 份；时钟 161 MHz；电压 1.9 V；校验 0x0154。 示例 bhjy94：频率 544 kHz；电流 65 mA；阈值 78 %；重试 6 轮；温度 79 °C；样本 45 条。 对照 bhjy94：时钟 42 MHz；功率 336 mW；校验 0x3AFF；步长 10 KB。 口径 bhjy94：接口 SPI，时钟 13 MHz，电压 2.1 V，频率 617 kHz。
+样例 bhjy94：偏移 0xC8B4，电流 26 mA，电压 2.3 V，步长 26 B，温度 45 °C。示例 bhjy94：阈值 74 %；样本 42 份；时钟 161 MHz；电压 1.9 V；校验 0x0154。示例 bhjy94：频率 544 kHz；电流 65 mA；阈值 78 %；重试 6 轮；温度 79 °C；样本 45 条。对照 bhjy94：时钟 42 MHz；功率 336 mW；校验 0x3AFF；步长 10 KB。口径 bhjy94：接口 SPI，时钟 13 MHz，电压 2.1 V，频率 617 kHz。
 
 ## 关联阅读（dqxbnp）
 
-- R06 基础页：[r06-002-api-migration.md](r06-002-api-migration.md)
-- 同模块 R06 关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
+- 基础页：[r06-002-api-migration.md](r06-002-api-migration.md)
+- 同模块关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dqxbnp）
 
-归档 bhjy94：偏移 0xC8B4；时钟 18 MHz；温度 15 °C；功率 240 mW；校验 0x0154；步长 37 B。 样例 bhjy94：掩码 0xD047；接口 I2C；样本 120 条；步长 38 KB；时钟 218 MHz；电压 2.8 V。 验收 bhjy94：接口 DMA；样本 67 条；总线 SPI；重试 5 轮；校验 0x0154。 对照 bhjy94：温度 62 °C、时钟 60 MHz、功率 455 mW、样本 78 条。 提醒 bhjy94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 迁移与兼容层」记录不符以官方最新页面为准。 核对 bhjy94：记录 D08-deepen-002 的主题为「API 迁移与兼容层」，命令 pytest -q 的退出码与原始输出需一并归档。
+归档 bhjy94：偏移 0xC8B4；时钟 18 MHz；温度 15 °C；功率 240 mW；校验 0x0154；步长 37 B。样例 bhjy94：掩码 0xD047；接口 I2C；样本 120 条；步长 38 KB；时钟 218 MHz；电压 2.8 V。验收 bhjy94：接口 DMA；样本 67 条；总线 SPI；重试 5 轮；校验 0x0154。对照 bhjy94：温度 62 °C、时钟 60 MHz、功率 455 mW、样本 78 条。提醒 bhjy94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 迁移与兼容层」记录不符以官方最新页面为准。核对 bhjy94：记录 D08-deepen-002 的主题为「API 迁移与兼容层」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：大重构拆步与检查点—— 失败案例、复现验证与清单](./r06-deepen-001-big-refactor-steps.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：框架/SDK 迁移—— 失败案例、复现验证与清单](./r06-deepen-003-framework-migration.md)

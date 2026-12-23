@@ -1,12 +1,10 @@
 ---
 title: "深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理"
-description: "自动化脚本与批处理：围绕「从用例到证据：LwIP/TCP 集成测试与抓包回放」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "自动化脚本与批处理：围绕「从用例到证据：LwIP/TCP 集成测试与抓包回放」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-019-lwip-tcp-integration-replay.md"
 sources:
   - "lwIP 2.1.x 官方文档 · https://www.nongnu.org/lwip/2_1_x/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,9 +15,9 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理
+# 从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理
 
-「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-019）。 本页按 集成测试与抓包回放 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。」，核验日期 2026-12-16；算例口径 种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。
+「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-019）。本页按集成测试与抓包回放组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。」，核验日期 2026-12-16；算例口径种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。
 
 ## 工程锚点表：深化：从用例到证据：LwIP/TCP…（D06-deepen-019）
 
@@ -30,7 +28,7 @@ sources:
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D06-deepen-019 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D06-deepen-019 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D06-deepen-019 |
-| 验收指标 | 集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。 · 记录 D06-deepen-019 |
+| 验收指标 | 集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。· 记录 D06-deepen-019 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D06-deepen-019 |
 
 ## 故障现象与参数对照：深化：从用例到证据：LwIP/TCP…（D06-deepen-019）
@@ -57,40 +55,40 @@ sources:
 - **事实 5：** 每个集成用例记录环境版本（broker/openssl/SDK）与随机种子，保证可重复。（D06-deepen-019）
 - **事实 6：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-deepen-019）
 - **事实 7：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D06-deepen-019）
-- **事实 8：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-deepen-019）
+- **事实 8：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-deepen-019）
 - **事实 9：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D06-deepen-019）
 - **事实 10：** 种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）（D06-deepen-019）
 
 ## 问题背景与适用边界：深化：从用例到证据：LwIP/TCP…（D06-deepen-019）
 
-页面 D06-deepen-019 面向需要交付结果的读者：核心是 LwIP/TCP 协议栈与 Socket 排错 的 集成测试与抓包回放，参数按 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 核对，种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。（记录 S7910-3808/1） 风险前置检查：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；同时避免 未设置 recv/send 超时导致任务永久阻塞。两项都要写成失败注入或回归用例（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。（记录 S7910-3808/2）
+页面 D06-deepen-019 面向需要交付结果的读者：核心是 LwIP/TCP 协议栈与 Socket 排错的集成测试与抓包回放，参数按 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 核对，种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。（记录 S7910-3808/1） 风险前置检查：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；同时避免未设置 recv/send 超时导致任务永久阻塞。两项都要写成失败注入或回归用例（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。（记录 S7910-3808/2）
 
-在 D06-deepen-019 的证据表中补一行：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-deepen-019）（编号 S7910-3808）。 检查 D06-deepen-019 时不要漏掉：recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-deepen-019）；把它对应到编号 S7910-3808 的命令输出。 将 种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）（D06-deepen-019） 列为 D06-deepen-019 的必填证据（编号 S7910-3808）。
+在 D06-deepen-019 的证据表中补一行：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-deepen-019）（编号 S7910-3808）。检查 D06-deepen-019 时不要漏掉：recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-deepen-019）；把它对应到编号 S7910-3808 的命令输出。将种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）（D06-deepen-019） 列为 D06-deepen-019 的必填证据（编号 S7910-3808）。
 
-从 LwIP/TCP 协议栈与 Socket 排错 的观测点出发，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B；D06-deepen-019 的复跑结果记入 S7910-3808。 面向 LwIP/TCP 协议栈与 Socket 排错，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms；若偏差超阈值，按 D06-deepen-019 的步骤回退（S7910-3808）。 记录 D06-deepen-019/S7910-3808 的示例参数：118 B 帧、0x1306 校验、-85 dBm、1 s 退避、1230/350 token（USD 0.000789）。
+从 LwIP/TCP 协议栈与 Socket 排错的观测点出发，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B；D06-deepen-019 的复跑结果记入 S7910-3808。面向 LwIP/TCP 协议栈与 Socket 排错，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms；若偏差超阈值，按 D06-deepen-019 的步骤回退（S7910-3808）。记录 D06-deepen-019/S7910-3808 的示例参数：118 B 帧、0x1306 校验、-85 dBm、1 s 退避、1230/350 token（USD 0.000789）。
 
 若日志或抓包与预期不符，先复核 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 与版本信息，再调整假设（D06-deepen-019）（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。（记录 S7910-3808/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S7910-3808/4）
 
-现场核对项（D06-deepen-019）：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED，同时保留 S7910-3808 的原始输出。 面向 LwIP/TCP 协议栈与 Socket 排错，典型故障现象：大包发送卡住/半包解析错；若偏差超阈值，按 D06-deepen-019 的步骤回退（S7910-3808）。 复核清单第 D06-deepen-019 项：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3（编号 S7910-3808）。 本页 S7910-3808 复算样例：0x1306（CRC16）、118 B 载荷、-85 dBm、1 s、1230/350 token、USD 0.000789，记录于 D06-deepen-019。
+现场核对项（D06-deepen-019）：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED，同时保留 S7910-3808 的原始输出。面向 LwIP/TCP 协议栈与 Socket 排错，典型故障现象：大包发送卡住/半包解析错；若偏差超阈值，按 D06-deepen-019 的步骤回退（S7910-3808）。复核清单第 D06-deepen-019 项：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3（编号 S7910-3808）。本页 S7910-3808 复算样例：0x1306（CRC16）、118 B 载荷、-85 dBm、1 s、1230/350 token、USD 0.000789，记录于 D06-deepen-019。
 
-页面 D06-deepen-019 以 LwIP/TCP 协议栈与 Socket 排错 为中心，不做范围外改动；主线 集成测试与抓包回放，种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。（记录 S7910-3808/5） 本页 D06-deepen-019 的种子算例（S7910-3808）：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（USD 0.000789）。 完成后把本页 D06-deepen-019 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7910-3808/6）
+页面 D06-deepen-019 以 LwIP/TCP 协议栈与 Socket 排错为中心，不做范围外改动；主线集成测试与抓包回放，种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。（记录 S7910-3808/5） 本页 D06-deepen-019 的种子算例（S7910-3808）：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（USD 0.000789）。完成后把本页 D06-deepen-019 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7910-3808/6）
 
-检查 D06-deepen-019 时不要漏掉：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；把它对应到编号 S7910-3808 的命令输出。 从 LwIP/TCP 协议栈与 Socket 排错 的观测点出发，LwIP pbuf/socket 池配置过小或泄漏；D06-deepen-019 的复跑结果记入 S7910-3808。 工作底稿里应保留这一条：集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚（D06-deepen-019 / S7910-3808）。
+检查 D06-deepen-019 时不要漏掉：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；把它对应到编号 S7910-3808 的命令输出。从 LwIP/TCP 协议栈与 Socket 排错的观测点出发，LwIP pbuf/socket 池配置过小或泄漏；D06-deepen-019 的复跑结果记入 S7910-3808。工作底稿里应保留这一条：集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚（D06-deepen-019 / S7910-3808）。
 
 ## 操作要点（8 条）（D06-deepen-019）
 
-1. **范围与完成定义。** 「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」的第一约束是边界：对象 LwIP/TCP 协议栈与 Socket 排错，方法 集成测试与抓包回放，禁止把示例值当实测，任何范围外优化另立任务。 记录 D06-deepen-019：对象 LwIP/TCP 协议栈与 Socket 排错，方法 集成测试与抓包回放，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 lwip-tcp-integration-replay-automation，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789） 仅用于说明计算口径。 核验口径 D06-deepen-019：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D06-deepen-019：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D06-deepen-019）：集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D06-deepen-019）：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；次级风险 未设置 recv/send 超时导致任务永久阻塞。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D06-deepen-019）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D06-deepen-019）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」的第一约束是边界：对象 LwIP/TCP 协议栈与 Socket 排错，方法集成测试与抓包回放，禁止把示例值当实测，任何范围外优化另立任务。记录 D06-deepen-019：对象 LwIP/TCP 协议栈与 Socket 排错，方法集成测试与抓包回放，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 lwip-tcp-integration-replay-automation，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789） 仅用于说明计算口径。核验口径 D06-deepen-019：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D06-deepen-019：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D06-deepen-019）：集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D06-deepen-019）：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；次级风险未设置 recv/send 超时导致任务永久阻塞。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D06-deepen-019）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D06-deepen-019）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D06-deepen-019）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 集成测试与抓包回放 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-019）（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与集成测试与抓包回放的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-019）（补充：见「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -141,11 +139,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 典型失败与修正（D06-deepen-019）
 
-- **误区 1：** 把「集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-019）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-019）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D06-deepen-019）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D06-deepen-019）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D06-deepen-019）。 纠正：TCP 未处理部分读/写与 EAGAIN（记录 D06-deepen-019）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789） 仅作口径说明，上板需仪器与环境记录（D06-deepen-019）。 纠正：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互（记录 D06-deepen-019）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-019）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-019）。
+- **误区 1：** 把「集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-019）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-019）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D06-deepen-019）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D06-deepen-019）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D06-deepen-019）。纠正：TCP 未处理部分读/写与 EAGAIN（记录 D06-deepen-019）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7910 示例：帧长 118 B、CRC16=0x1306、RSSI -85 dBm、退避 1 s、输入约 1230 token/输出约 350 token（示例单价折算 USD 0.000789） 仅作口径说明，上板需仪器与环境记录（D06-deepen-019）。纠正：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互（记录 D06-deepen-019）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-019）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-019）。
 
 ## 交付前自查（D06-deepen-019）
 
@@ -156,13 +154,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] 1000 次请求后 fd 数与 heap 稳定（D06-deepen-019）
 - [ ] 拔网线后 60 s 内自动恢复（D06-deepen-019）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D06-deepen-019）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D06-deepen-019）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D06-deepen-019）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-019）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-019）
 
 ## 延伸阅读（D06-deepen-019）
 
-- R05 基础页：[r05-019-lwip-tcp-integration-replay.md](r05-019-lwip-tcp-integration-replay.md)
+- 基础页：[r05-019-lwip-tcp-integration-replay.md](r05-019-lwip-tcp-integration-replay.md)
 - 同模块关联：[r05-deepen-012-mqtt-tls-tdd-red-green-routing-context.md](r05-deepen-012-mqtt-tls-tdd-red-green-routing-context.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -171,7 +169,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 引用来源与核验（D06-deepen-019）
 
-以下来源用于「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动…」R05 口径核对（记录 D06-deepen-019），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：从用例到证据：LwIP/TCP 集成测试与抓包回放——自动…」 口径核对（记录 D06-deepen-019），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-019）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-019）
@@ -179,3 +177,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-019）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-019）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-019）
+
+---
+
+**上一篇**：[LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测](./r05-deepen-018-lwip-tcp-property-mutation-weaknet-stress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[LwIP/TCP项目弱网与 Flaky 治理清单——团队交接与知识沉淀](./r05-deepen-020-lwip-tcp-weaknet-flaky-handoff.md)

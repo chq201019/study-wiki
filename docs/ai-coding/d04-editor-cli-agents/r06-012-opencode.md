@@ -1,9 +1,8 @@
 ---
-title: "opencode：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "opencode 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "opencode"]
+title: "opencode：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "opencode 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "opencode"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# opencode：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# opencode：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-记录 qjix80：温度 21 °C，接口 PWM，功率 768 mW，时钟 81 MHz，电流 548 mA，样本 112 份。 核对 qjix80：样本 98 组；电流 311 mA；偏移 0x1CDA；阈值 59 %；主题 opencode 的非交互配置、权限沙箱与测试门禁。 记录 qjix80：接口 GPIO、校验 0x3BB8、重试 1 轮、偏移 0xF29E、样本 54 条、电流 215 mA。
+记录 qjix80：温度 21 °C，接口 PWM，功率 768 mW，时钟 81 MHz，电流 548 mA，样本 112 份。核对 qjix80：样本 98 组；电流 311 mA；偏移 0x1CDA；阈值 59 %；主题 opencode 的非交互配置、权限沙箱与测试门禁。记录 qjix80：接口 GPIO、校验 0x3BB8、重试 1 轮、偏移 0xF29E、样本 54 条、电流 215 mA。
 
 ## 适用范围与核验口径（utlmww）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 qjix80：电流 315 mA，功率 457 mW，接口 DMA，温度 44 °C，超时 144 ms。 归档 qjix80：功率 564 mW，阈值 67 %，频率 177 kHz，时钟 122 MHz。 核对 qjix80：偏移 0x3B4A；接口 CAN；样本 24 份；阈值 89 %。
+样例 qjix80：电流 315 mA，功率 457 mW，接口 DMA，温度 44 °C，超时 144 ms。归档 qjix80：功率 564 mW，阈值 67 %，频率 177 kHz，时钟 122 MHz。核对 qjix80：偏移 0x3B4A；接口 CAN；样本 24 份；阈值 89 %。
 
 ## 核心要点（8 条）（utlmww）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（I2C / 36 ms / 核验日期：2026-12-17）（D04-new-012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（I2C / 36 ms / 核验日期：2026-12-17）（D04-new-012）
 2. 非交互调用可用于 CI 与批量修复：`opencode run "运行 pytest -q 并修复失败用例" --model local/opencode`，需设置最大轮数与超时避免失控（GPIO / 43 ms / 核验日期：2026-12-17）（D04-new-012）
 3. 配置文件位置为 opencode.json，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 50 ms / 核验日期：2026-12-17）（D04-new-012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置应设置只读属性并限制参数范围（ADC / 57 ms / 核验日期：2026-12-17）（D04-new-012）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-012） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-012） |
 
-示例 qjix80：电压 1.9 V，校验 0x3BB8，掩码 0x7C99，电流 687 mA，频率 670 kHz。 跟踪 qjix80：掩码 0x0799；阈值 81 %；接口 I2C；温度 80 °C；校验 0x5E5C；时钟 19 MHz。 核对 qjix80：总线 ADC、功率 609 mW、步长 54 KB、重试 2 次。
+示例 qjix80：电压 1.9 V，校验 0x3BB8，掩码 0x7C99，电流 687 mA，频率 670 kHz。跟踪 qjix80：掩码 0x0799；阈值 81 %；接口 I2C；温度 80 °C；校验 0x5E5C；时钟 19 MHz。核对 qjix80：总线 ADC、功率 609 mW、步长 54 KB、重试 2 次。
 
 ```json
 {
@@ -148,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007071 / 72 MHz / 123 ms / 3.4 V / 65% / 177 KB / R06-D04 / E0280 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007071 / 72 MHz / 123 ms / 3.4 V / 65% / 177 KB / E0280 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（utlmww）
 
-示例 qjix80：电流 116 mA；偏移 0xDC71；温度 89 °C；掩码 0x4A96。 记录 qjix80：重试 5 次，时钟 19 MHz，校验 0x8EB8，电流 96 mA。 归档 qjix80：功率 776 mW，偏移 0xDC71，电压 1.8 V，电流 74 mA，阈值 72 %，总线 CAN；命令 opencode --version。
+示例 qjix80：电流 116 mA；偏移 0xDC71；温度 89 °C；掩码 0x4A96。记录 qjix80：重试 5 次，时钟 19 MHz，校验 0x8EB8，电流 96 mA。归档 qjix80：功率 776 mW，偏移 0xDC71，电压 1.8 V，电流 74 mA，阈值 72 %，总线 CAN；命令 opencode --version。
 
-验收 qjix80：功率 538 mW，电流 887 mA，温度 15 °C，阈值 89 %，步长 33 B。 示例 qjix80：总线 GPIO，重试 6 次，样本 38 条，超时 597 ms，电压 2.3 V。 基线 qjix80：电压 3.3 V，电流 819 mA，功率 186 mW，掩码 0x4A96。
+验收 qjix80：功率 538 mW，电流 887 mA，温度 15 °C，阈值 89 %，步长 33 B。示例 qjix80：总线 GPIO，重试 6 次，样本 38 条，超时 597 ms，电压 2.3 V。基线 qjix80：电压 3.3 V，电流 819 mA，功率 186 mW，掩码 0x4A96。
 
-记录 qjix80：偏移 0x3B4A、样本 38 份、频率 449 kHz、时钟 48 MHz、电压 2.5 V、步长 63 KB。 示例 qjix80：超时 289 ms、校验 0x3BB8、温度 46 °C、频率 237 kHz。 归档 qjix80：电压 1.8 V；步长 42 B；阈值 75 %；接口 PWM；总线 ADC；温度 76 °C。 样例 qjix80：偏移 0x3B4A，接口 SPI，阈值 67 %，频率 392 kHz，样本 34 条。 记录 qjix80：步长 14 B；偏移 0xDC71；时钟 173 MHz；频率 648 kHz；超时 136 ms；校验 0x3D22。
+记录 qjix80：偏移 0x3B4A、样本 38 份、频率 449 kHz、时钟 48 MHz、电压 2.5 V、步长 63 KB。示例 qjix80：超时 289 ms、校验 0x3BB8、温度 46 °C、频率 237 kHz。归档 qjix80：电压 1.8 V；步长 42 B；阈值 75 %；接口 PWM；总线 ADC；温度 76 °C。样例 qjix80：偏移 0x3B4A，接口 SPI，阈值 67 %，频率 392 kHz，样本 34 条。记录 qjix80：步长 14 B；偏移 0xDC71；时钟 173 MHz；频率 648 kHz；超时 136 ms；校验 0x3D22。
 
 ## 关联阅读（utlmww）
 
-- R06 配套深化页：[r06-deepen-012-opencode.md](r06-deepen-012-opencode.md)
-- 同模块 R06 关联页（D04-new-006）：[r06-006-windsurf.md](r06-006-windsurf.md)
+- 配套深化页：[r06-deepen-012-opencode.md](r06-deepen-012-opencode.md)
+- 同模块关联页（D04-new-006）：[r06-006-windsurf.md](r06-006-windsurf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 fko29：样本 34 条，阈值 93%，超时 138 ms，校验 0x09C7，SPI 总线 229 MHz，主题 opencode 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 fko29：样本 55 条，阈值 94%，超时 336 ms，校验 0x0C77，PWM 总线 33 MHz，主题 opencode 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 fko29：样本 93 条，阈值 68%，超时 419 ms，校验 0x0F93，I2C 总线 42 MHz，主题 opencode 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 fko29：样本 34 条，阈值 93%，超时 138 ms，校验 0x09C7，SPI 总线 229 MHz，主题 opencode 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 fko29：样本 55 条，阈值 94%，超时 336 ms，校验 0x0C77，PWM 总线 33 MHz，主题 opencode 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 fko29：样本 93 条，阈值 68%，超时 419 ms，校验 0x0F93，I2C 总线 42 MHz，主题 opencode 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（utlmww）
 
-配置 qjix80：校验 0xEE8C；样本 104 条；电压 3.5 V；步长 43 KB；总线 I2C；功率 612 mW。 示例 qjix80：功率 109 mW；电压 1.9 V；样本 38 组；超时 565 ms；总线 SPI。 复核 qjix80：校验 0xEE8C；总线 I2C；阈值 79 %；接口 CAN。 验收 qjix80：阈值 55 %、超时 560 ms、步长 48 B、重试 6 轮、温度 72 °C。 提醒 qjix80：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「opencode 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 qjix80：记录 D04-new-012 的主题为「opencode 的非交互配置、权限沙箱与测试门禁」，命令 opencode --version 的退出码与原始输出需一并归档。
+配置 qjix80：校验 0xEE8C；样本 104 条；电压 3.5 V；步长 43 KB；总线 I2C；功率 612 mW。示例 qjix80：功率 109 mW；电压 1.9 V；样本 38 组；超时 565 ms；总线 SPI。复核 qjix80：校验 0xEE8C；总线 I2C；阈值 79 %；接口 CAN。验收 qjix80：阈值 55 %、超时 560 ms、步长 48 B、重试 6 轮、温度 72 °C。提醒 qjix80：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「opencode 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 qjix80：记录 D04-new-012 的主题为「opencode 的非交互配置、权限沙箱与测试门禁」，命令 opencode --version 的退出码与原始输出需一并归档。
 
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Continue：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Qwen Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-013-qwen-code.md)

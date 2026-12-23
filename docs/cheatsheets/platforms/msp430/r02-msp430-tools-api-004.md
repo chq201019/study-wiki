@@ -1,18 +1,16 @@
 ---
-title: "MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R02-004）"
-description: "MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）"
+description: "MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/API 对照"
   - "series/msp430-tools"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "API 对照"
 series: "msp430-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad / TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430 Programming With Bootstrap Loader (BSL) SLAU319（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R02-004）
+# MSP430 工具与低功耗 API 对照速查表：外设时钟配置 API（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：MSP430 工具与低功耗（代表：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25 / MSP430Ware DriverLib / CCS 20.x / EnergyTrace ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **外设时钟设定 API / 初始化顺序与依赖**：先初始化时钟/电源与引脚复用，再初始化外设和中断，最后使能输出/启动定时器；外设依赖的引脚、DMA 通道、中断优先级在初始化前规划，失败时按返回码回滚。
 7. **返回值与错误处理 · 外设时钟设置 API**：LPM3 唤醒周期不准（ACLK 晶振未起振或 Timer 时钟源选为 SMCLK）；查验每个 API 返回值/错误码，勿把失败当成功继续设置；日志中记录模块名、引脚/通道、参数值与 SDK 版本，便于复现。
 8. **ISR、RTOS 与并发模型（外设时钟设定 API）**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
-9. **外设时钟设定 API｜不同层/框架 API 对照**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 MSP430 工具与低功耗 相应 SDK 名称，跨平台对照表单独成表防止混用。
+9. **外设时钟设定 API｜不同层/框架 API 对照**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 MSP430 工具与低功耗相应 SDK 名称，跨平台对照表单独成表防止混用。
 10. **外设时钟设置 API / 调试与复验 API 用法**：msp430-gcc --version；结合 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **迁移与 API 替换 · 外设时钟设定 API**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
+11. **迁移与 API 替换 · 外设时钟设定 API**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
 12. **来源与核验（外设时钟设置 API）**：核验日期 2026-12-16；依据 TI MSP430 GCC 14.2 与 mspdebug 0.25 User's Guide 与 TI MSP-FET / eZ-FET Debug Probe User's Guide SLAU647 与 EnergyTrace 说明；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430 工具与低功耗 · MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R02-004
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430 工具与低功耗 · MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · 
  * 主题: 外设时钟配置 API | 焦点: mspdebug rf2500 'erase' */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -78,7 +76,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本页面向 MSP430 工具与低功耗（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）的「外设时钟设置 API」场景，先锁定焦点资源 mspdebug rf2500 'erase' 与 __bis_SR_register(LPM3_bits / GIE);，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 MSP430 工具与低功耗（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）的「外设时钟设置 API」场景，先锁定焦点资源 mspdebug rf2500 'erase' 与 __bis_SR_register(LPM3_bits / GIE);，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「外设时钟设置 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）：围绕「外设时钟设置 API」在 mspdebug rf2500 'erase' 上搭建最小复验，记录 `CCS EnergyTrace 测量电流/能量（GUI）` 的输出，并比对 `BSL：UART TX/RX + RST 序列（按型号 SLAU319）` 的读回值。
-- 任务 B：以 __bis_SR_register(LPM3_bits / GIE); 作交叉查验，对照 `TB0CTL/TBCCR` 与 `WDT_VECTOR` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 __bis_SR_register(LPM3_bits / GIE); 作交叉查验，对照 `TB0CTL/TBCCR` 与 `WDT_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「mspdebug tilib 报错（MSP-FET 固件/权限 udev 规则）」边界场景，按本篇定位步骤排查并用 `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad｜SDK TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25｜文档 TI MSP430 GCC 14.2 与 mspdebug 0.25 文档｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad｜SDK TI MSP430 GCC 14.2（msp430-elf-gcc）/ mspdebug 0.25｜文档 TI MSP430 GCC 14.2 与 mspdebug 0.25 文档｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | MSP430 工具与低功耗 | MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad
+#  复核命令单 | MSP430 工具与低功耗 | MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad
 # 主题: 外设时钟配置 API | 焦点: mspdebug rf2500 'erase'
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-msp430-tools-api-001.md)
+- [相关速查表：（同系列同表型）](./r02-msp430-tools-api-001.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗 API 对照速查表：RTC/低功耗定时 API（MSP-FET /](./r02-msp430-tools-api-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗错误码速查表：复位/跑飞与栈溢出（MSP430 GCC 14.2 +](./r02-msp430-tools-error-001.md)

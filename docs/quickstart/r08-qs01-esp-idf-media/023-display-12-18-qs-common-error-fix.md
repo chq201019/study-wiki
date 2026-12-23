@@ -1,7 +1,6 @@
 ---
 category: quickstart
-description: ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复：面向 QS-01 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-QS-01-041）。
-round: R08
+description: ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复：面向 QS-01 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -10,8 +9,6 @@ sources:
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 - TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - quickstart
 - qs-01
 - 显示音频摄像头边缘AI
@@ -33,20 +30,20 @@ verified_at: '2026-12-17'
 
 # ESP-IDF 并口屏首例：RGB 5 英寸：常见报错与修复（验收）
 
-> 适用边界：R08-QS-01-041 讨论 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，800×480（5 英寸）RGB，时钟 25.67 MHz，刷新 58.5 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 17.09 ms，原始像素率 67.39 MB/s，像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前），亮度 397 nit，背光 1165 mW，超出边界须按新条件重算。
+> 适用边界：讨论 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，800×480（5 英寸）RGB，时钟 25.67 MHz，刷新 58.5 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 17.09 ms，原始像素率 67.39 MB/s，像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前），亮度 397 nit，背光 1165 mW，超出边界须按新条件重算。
 
-R08-QS-01-041 索引：qs-common-error-fix；常见报错与修复；验收；ESP-IDF 并口屏首例：RGB 5 英寸；GPIO_ENABLE_REG；LCD_CAM_LCD_CLK_REG；esp_lcd_panel_init；esp_lcd_panel_set_gap；GPIO8/LCD_CS；LCD_CAM_IRQ；ESP_ERR_INVALID_ARG；05bf20ee425c；校验 bee085b7fe1bd4b8273e28bd；指纹 ecdbee182a4bded537434200。 0xbee085b7fe1bd4b8273e28bd 0xecdbee182a4bded537434200 0x05bf20ee425c 0xbee085b7fe1b05bf20。
+ 索引：qs-common-error-fix；常见报错与修复；验收；ESP-IDF 并口屏首例：RGB 5 英寸；GPIO_ENABLE_REG；LCD_CAM_LCD_CLK_REG；esp_lcd_panel_init；esp_lcd_panel_set_gap；GPIO8/LCD_CS；LCD_CAM_IRQ；ESP_ERR_INVALID_ARG；05bf20ee425c；校验 bee085b7fe1bd4b8273e28bd；指纹 ecdbee182a4bded537434200。0xbee085b7fe1bd4b8273e28bd 0xecdbee182a4bded537434200 0x05bf20ee425c 0xbee085b7fe1b05bf20。
 
-## 知识点 1：ESP-IDF 并口屏首例：RGB 5 英寸 · 常见报错与修复：验收结论与边界（R08-QS-01-041）
+## 知识点 1：ESP-IDF 并口屏首例：RGB 5 英寸 · 常见报错与修复：验收结论与边界
 
-按 R08-QS-01-041 的复核，ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，建立 ESP-IDF 并口屏首例：RGB 5 英寸 基线，满足 ±1% 容差。检查 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复：R08-QS-01-041，记录 LCD_CAM_IRQ 计数，查 ESP_ERR_INVALID_ARG/ESP_ERR_NO_MEM。
+按的复核，ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，建立 ESP-IDF 并口屏首例：RGB 5 英寸基线，满足 ±1% 容差。检查 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复：，记录 LCD_CAM_IRQ 计数，查 ESP_ERR_INVALID_ARG/ESP_ERR_NO_MEM。
 
-- 记录号：R08-QS-01-041；对象：ESP-IDF 并口屏首例：RGB 5 英寸（QS-01 / 显示与图形接口）。
+- 记录号：；对象：ESP-IDF 并口屏首例：RGB 5 英寸（QS-01 / 显示与图形接口）。
 - 关键约束：800×480（5 英寸），RGB 时钟 25.67 MHz，刷新 58.5 Hz，24 bpp，背光 5 V/233 mA，亮度 397 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；LCD_CAM 16-bit RGB。
 - 目标模式：验收；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO8/LCD_CS 波形、GPIO_ENABLE_REG 读回与 帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit 同时成立（R08-QS-01-041）。
+- 核心判据：GPIO8/LCD_CS 波形、GPIO_ENABLE_REG 读回与帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit 同时成立。
 
-- R08-QS-01-041 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -56,159 +53,159 @@ R08-QS-01-041 索引：qs-common-error-fix；常见报错与修复；验收；ES
 | F4 引脚/通道 | GPIO8/LCD_CS；中断/事件 LCD_CAM_IRQ |
 | F5 异常与边界 | ESP_ERR_INVALID_ARG；ESP_ERR_NO_MEM |
 | F6 公式/判据 | 像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/58.5=17.09 ms；原始像素率=67.39 MB/s；像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前）；背光功率=5 V×233 mA=1165 mW |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪；记录号 R08-QS-01-041 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：ESP-IDF 并口屏首例：RGB 5 英寸：故障定位与保护动作（R08-QS-01-041）
+## 知识点 2：ESP-IDF 并口屏首例：RGB 5 英寸：故障定位与保护动作
 
-R08-QS-01-041 处理 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复 时，排除外设与负载，避免盲换模块。就 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复 而言，R08-QS-01-041，核对 esp_lcd_panel_init 返回码，避免盲换模块。
+ 处理 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复时，排除外设与负载，避免盲换模块。就 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复而言，核对 esp_lcd_panel_init 返回码，避免盲换模块。
 
-- R08-QS-01-041 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-QS-01-041） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | GPIO8/LCD_CS 复用、背光使能/升压未起、复位时序错 | 读回 GPIO_ENABLE_REG，量 5.0 V 与背光 PWM | 按上电顺序修复并回归 |
 | ESP_ERR_INVALID_ARG | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 LCD_CAM_IRQ 与 esp_lcd_panel_init 返回值、抓 GPIO8/LCD_CS 波形 | 修正模式/时钟或降频 |
 | ESP_ERR_NO_MEM | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-QS-01-041 的边界测试覆盖 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 与 ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 与 ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-QS-01-041）：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
+- 边界清单：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
 
-## 知识点 3：逻辑分析仪/示波器下的ESP-IDF 并口屏首例：RGB 5 英寸（R08-QS-01-041）
+## 知识点 3：逻辑分析仪/示波器下的ESP-IDF 并口屏首例：RGB 5 英寸
 
-按 R08-QS-01-041 的复核，ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，核对 数据手册/官方文档 版本，保留原始 CSV。围绕 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，R08-QS-01-041，老化 24 h，偏差 ±1% 内。
+按的复核，ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，核对数据手册/官方文档版本，保留原始 CSV。围绕 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，老化 24 h，偏差 ±1% 内。
 
-- R08-QS-01-041 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-QS-01-041） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 800×480，RGB 25.67 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪 抓 GPIO8/LCD_CS 与 LCD_CAM_IRQ |
+| 上电/面板 ID | 800×480，RGB 25.67 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪抓 GPIO8/LCD_CS 与 LCD_CAM_IRQ |
 | 刷新/帧时间 | 58.5 Hz，24 bpp | 帧 1152000 B，帧周期 17.09 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | RGB 25.67 MHz | 67.39 MB/s（帧 1152000 B、17.09 ms/帧、67.39 MB/s、背光 1165 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 5 V/233 mA | 1165 mW，397 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | ESP_ERR_INVALID_ARG | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-QS-01-041 的数值口径为 calculated，在 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪 复核；超差时按故障树核对 GPIO8/LCD_CS 与 LCD_CAM_LCD_CLK_REG。
+- 的数值口径为 calculated，在 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪复核；超差时按故障树核对 GPIO8/LCD_CS 与 LCD_CAM_LCD_CLK_REG。
 
-## 知识点 4：验收与来源：ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复（R08-QS-01-041）
+## 知识点 4：验收与来源：ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复
 
-记录 R08-QS-01-041 显示 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，建立 帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit 月度回归，附 ESP_ERR_INVALID_ARG 失败现场。对 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，R08-QS-01-041，归档 CSV 与寄存器转储，归档 GPIO_ENABLE_REG 转储。
+记录显示 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，建立帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit 月度回归，附 ESP_ERR_INVALID_ARG 失败现场。对 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，归档 CSV 与寄存器转储，归档 GPIO_ENABLE_REG 转储。
 
-- R08-QS-01-041 交付前逐项勾选：
-- [ ] 确认 ESP-IDF 并口屏首例：RGB 5 英寸 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）与记录号 R08-QS-01-041 已归档。
-- [ ] 核对 R08-QS-01-041 的 GPIO8/LCD_CS 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 ESP-IDF 并口屏首例：RGB 5 英寸型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）与记录号已归档。
+- [ ] 核对的 GPIO8/LCD_CS 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 GPIO_ENABLE_REG 与 LCD_CAM_LCD_CLK_REG，确认 esp_lcd_panel_init 调用成功且无 ESP_ERR_INVALID_ARG。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-QS-01-041 的 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 与 帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit。
-- [ ] 完成 验收 边界测试：5.0 V 拉偏、满载/断电与异常注入、ESP_ERR_NO_MEM 注入。
-- [ ] 保存 R08-QS-01-041 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 与帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit。
+- [ ] 完成验收边界测试：5.0 V 拉偏、满载/断电与异常注入、ESP_ERR_NO_MEM 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-QS-01-041 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-QS-01-041）：Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 ESP-IDF 并口屏首例：RGB 5 英寸 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 ESP-IDF 并口屏首例：RGB 5 英寸的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：代码路径：ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复（R08-QS-01-041）
+## 知识点 5：代码路径：ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复
 
-检查 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复：R08-QS-01-041，先跑最小 esp_lcd_panel_set_gap 用例，超时 100 ms。R08-QS-01-041 面向 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，把超时设为 100 ms，一次只改一变量。
+检查 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复：，先跑最小 esp_lcd_panel_set_gap 用例，超时 100 ms。面向 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，把超时设为 100 ms，一次只改一变量。
 
-- 可复现步骤（R08-QS-01-041）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）版本与目标型号，记录 R08-QS-01-041 的 QS-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）版本与目标型号，记录的 QS-01 基线与 2026-12-17 资料版本。
 2. 核对 GPIO8/LCD_CS 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 GPIO_ENABLE_REG、LCD_CAM_LCD_CLK_REG，调用 esp_lcd_panel_init 并立即读回。
-4. 以 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 GPIO8/LCD_CS 波形或日志与 esp_lcd_panel_set_gap 输出，按 R08-QS-01-041 记录 帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit。
-5. 注入 ESP_ERR_INVALID_ARG 对应异常，确认 LCD_CAM_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-QS-01-041）。
+4. 以 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 GPIO8/LCD_CS 波形或日志与 esp_lcd_panel_set_gap 输出，按记录帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit。
+5. 注入 ESP_ERR_INVALID_ARG 对应异常，确认 LCD_CAM_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-QS-01-041，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-QS-01-041 | ESP-IDF 并口屏首例：RGB 5 英寸 | 常见报错与修复 | 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 */
+/*  | ESP-IDF 并口屏首例：RGB 5 英寸 | 常见报错与修复 | 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列；工具链：ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪；reg=GPIO_ENABLE_REG reg2=LCD_CAM_LCD_CLK_REG pin=GPIO8/LCD_CS irq=LCD_CAM_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1152000
-#define R08_TIMEOUT_MS 100
+#define VALUE 1152000
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：esp_lcd_panel_init -> esp_lcd_panel_set_gap；错误：ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* ESP_ERR_INVALID_ARG */
     }
-    printf("R08-QS-01-041 value=%u timeout=%u pin=GPIO8/LCD_CS\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=GPIO8/LCD_CS\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-QS-01-041 failed: ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM\n");
+        fprintf(stderr, " failed: ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-QS-01-041，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-QS-01-041 台架/跟踪检查：ESP-IDF 并口屏首例：RGB 5 英寸 / 常见报错与修复
+#  台架/跟踪检查：ESP-IDF 并口屏首例：RGB 5 英寸 / 常见报错与修复
 # 期望：800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236；GPIO_ENABLE_REG 读回与写入一致，GPIO8/LCD_CS 波形/电平正常
 # 若失败：先查 LCD_CAM_LCD_CLK_REG 状态位、ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM，再记录 800×480（5 英寸）RGB，时钟 25.67 MHz，刷新 58.5 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 17.09 ms，原始像素率 67.39 MB/s，像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前），亮度 397 nit，背光 1165 mW
-echo "case=R08-QS-01-041 batch=QS-01 topic=display pin=GPIO8/LCD_CS irq=LCD_CAM_IRQ tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪"
+echo "case= batch=QS-01 topic=display pin=GPIO8/LCD_CS irq=LCD_CAM_IRQ tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪"
 ```
 
 
-> 调试 R08-QS-01-041：ESP-IDF 并口屏首例：RGB 5 英寸 在 验收 模式出现 ESP_ERR_NO_MEM；核对供电、时钟与 GPIO8/LCD_CS 电平，读回 GPIO_ENABLE_REG/LCD_CAM_LCD_CLK_REG 发现 esp_lcd_panel_init 配置与预期不符，改为 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 后通过。
+> 调试：ESP-IDF 并口屏首例：RGB 5 英寸在验收模式出现 ESP_ERR_NO_MEM；核对供电、时钟与 GPIO8/LCD_CS 电平，读回 GPIO_ENABLE_REG/LCD_CAM_LCD_CLK_REG 发现 esp_lcd_panel_init 配置与预期不符，改为 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 后通过。
 
-## 知识点 6：常见报错与修复选型：ESP-IDF 并口屏首例：RGB 5 英寸的替代与边界（R08-QS-01-041）
+## 知识点 6：常见报错与修复选型：ESP-IDF 并口屏首例：RGB 5 英寸的替代与边界
 
-围绕 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复，R08-QS-01-041，核对 esp_lcd_panel_set_gap 返回码，对照 esp_lcd_panel_set_gap 能力。R08-QS-01-041 保留最小回退路径，便于处理 ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM。
+围绕 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复，核对 esp_lcd_panel_set_gap 返回码，对照 esp_lcd_panel_set_gap 能力。保留最小回退路径，便于处理 ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM。
 
-- R08-QS-01-041 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-QS-01-041） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_lcd_panel_init + GPIO8/LCD_CS | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪 验证 帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_lcd_panel_init + GPIO8/LCD_CS | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪验证帧 1152000 B、17.09 ms、67.39 MB/s、背光 1165 mW、亮度 397 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | GPIO_ENABLE_REG、LCD_CAM_IRQ 与 esp_lcd_panel_set_gap 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-QS-01-041 所引 Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 回归 esp_lcd_panel_init 与 ESP_ERR_INVALID_ARG。
+- 所引 Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 回归 esp_lcd_panel_init 与 ESP_ERR_INVALID_ARG。
 
-- 兼容提醒（R08-QS-01-041）：核对 GPIO8/LCD_CS 复用、GPIO_ENABLE_REG/LCD_CAM_LCD_CLK_REG 位域与 LCD_CAM_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO8/LCD_CS 复用、GPIO_ENABLE_REG/LCD_CAM_LCD_CLK_REG 位域与 LCD_CAM_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 7：机制拆解：常见报错与修复如何作用于ESP-IDF 并口屏首例：RGB 5 英寸（R08-QS-01-041）
+## 知识点 7：机制拆解：常见报错与修复如何作用于ESP-IDF 并口屏首例：RGB 5 英寸
 
-遇到 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复 时，R08-QS-01-041，追踪 esp_lcd_panel_init 返回路径，由 帧 1152000 B、17.09 ms/帧、67.39 MB/s、背光 1165 mW 约束。检查 ESP-IDF 并口屏首例：RGB 5 英寸 的 常见报错与修复：R08-QS-01-041，拆解 像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/58.5=17.09 ms；原始像素率=67.39 MB/s；像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前）；背光功率=5 V×233 mA=1165 mW，读回 LCD_CAM_LCD_CLK_REG 确认。
+遇到 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复时，追踪 esp_lcd_panel_init 返回路径，由帧 1152000 B、17.09 ms/帧、67.39 MB/s、背光 1165 mW 约束。检查 ESP-IDF 并口屏首例：RGB 5 英寸的常见报错与修复：，拆解像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/58.5=17.09 ms；原始像素率=67.39 MB/s；像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前）；背光功率=5 V×233 mA=1165 mW，读回 LCD_CAM_LCD_CLK_REG 确认。
 
-- 平台事实（R08-QS-01-041）：ESP32-P4 增加 MIPI DSI/CSI 控制器，ESP32-S3 以 SPI/I2C/RGB 并口为主，选屏前须核对目标型号支持集。
-- 补充事实（R08-QS-01-041）：ESP32-S3 的 LCD_CAM 外设支持 8/16 位并行 RGB 与 DVP 摄像头，SPI2/SPI3 可接 SPI 屏；ESP-IDF 5.5 的 esp_lcd 组件把面板初始化、刷新与背光控制分离。
-- 对象与接口（R08-QS-01-041）：ESP-IDF 并口屏首例：RGB 5 英寸 须同时核对 GPIO8/LCD_CS、GPIO_ENABLE_REG 与 LCD_CAM_LCD_CLK_REG 的读回条件。
-- 公式展开（R08-QS-01-041）：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/58.5=17.09 ms；原始像素率=67.39 MB/s；像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前）；背光功率=5 V×233 mA=1165 mW。
+- 平台事实：ESP32-P4 增加 MIPI DSI/CSI 控制器，ESP32-S3 以 SPI/I2C/RGB 并口为主，选屏前须核对目标型号支持集。
+- 补充事实：ESP32-S3 的 LCD_CAM 外设支持 8/16 位并行 RGB 与 DVP 摄像头，SPI2/SPI3 可接 SPI 屏；ESP-IDF 5.5 的 esp_lcd 组件把面板初始化、刷新与背光控制分离。
+- 对象与接口：ESP-IDF 并口屏首例：RGB 5 英寸须同时核对 GPIO8/LCD_CS、GPIO_ENABLE_REG 与 LCD_CAM_LCD_CLK_REG 的读回条件。
+- 公式展开：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/58.5=17.09 ms；原始像素率=67.39 MB/s；像素时钟 25.67 MHz，理论整帧上限 66.8 fps（含消隐前）；背光功率=5 V×233 mA=1165 mW。
 
-- R08-QS-01-041 的公式口径按 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 800×480 像素、RGB 25.67 MHz、58.5 Hz、24 bit、背光 5 V/233 mA、397 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-QS-01-041 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-QS-01-041） | ESP-IDF v5.5 与 ESP32 系列 · 显示与图形接口 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | LCD_CAM_LCD_CTRL_REG、LCD_CAM_LCD_CLK_REG、SPI_MEM_CTRL_REG、GPIO_ENABLE_REG |
 | 接口调用 | esp_lcd_panel_init、esp_lcd_panel_draw_bitmap、esp_lcd_panel_set_gap、spi_device_transmit |
 | 引脚/通道 | GPIO8/LCD_CS、GPIO9/LCD_DC、GPIO10/LCD_SCK、GPIO11/LCD_MOSI |
 | 中断/事件 | LCD_CAM_IRQ、SPI2_IRQ、DMA_IRQ |
 | 错误/边界 | ESP_ERR_INVALID_ARG、ESP_ERR_TIMEOUT、ESP_ERR_NO_MEM |
-| 平台事实 | ESP32-S3 的 LCD_CAM 外设支持 8/16 位并行 RGB 与 DVP 摄像头，SPI2/SPI3 可接 SPI 屏；ESP-IDF 5.5 的 esp_lcd 组件把面板初始化、刷新与背光控制分离。；ESP32-P4 增加 MIPI DSI/CSI 控制器，ESP32-S3 以 SPI/I2C/RGB 并口为主，选屏前须核对目标型号支持集。 |
-| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 25.67 MHz，刷新 58.5 Hz，原始 67.39 MB/s，帧 1152000 B；背光与亮度 5 V/233 mA（1165 mW），亮度 397 nit；时序与判定 帧周期 17.09 ms，单帧上限由 RGB 25.67 MHz 约束 |
+| 平台事实 | ESP32-S3 的 LCD_CAM 外设支持 8/16 位并行 RGB 与 DVP 摄像头，SPI2/SPI3 可接 SPI 屏；ESP-IDF 5.5 的 esp_lcd 组件把面板初始化、刷新与背光控制分离。；ESP32-P4 增加 MIPI DSI/CSI 控制器，ESP32-S3 以 SPI/I2C/RGB 并口为主，选屏前须核对目标型号支持集。|
+| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 25.67 MHz，刷新 58.5 Hz，原始 67.39 MB/s，帧 1152000 B；背光与亮度 5 V/233 mA（1165 mW），亮度 397 nit；时序与判定帧周期 17.09 ms，单帧上限由 RGB 25.67 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 293 mA；具体资源以 ESP-IDF 并口屏首例：RGB 5 英寸 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 293 mA；具体资源以 ESP-IDF 并口屏首例：RGB 5 英寸数据手册为准 |
 
-- R08-QS-01-041 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 基线项（R08-QS-01-041） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 800×480，5 英寸，RGB，24 bpp，触摸 FT6236 |
 | 时钟与带宽 | RGB 25.67 MHz，刷新 58.5 Hz，原始 67.39 MB/s，帧 1152000 B |
@@ -216,10 +213,14 @@ echo "case=R08-QS-01-041 batch=QS-01 topic=display pin=GPIO8/LCD_CS irq=LCD_CAM_
 | 时序与判定 | 帧周期 17.09 ms，单帧上限由 RGB 25.67 MHz 约束 |
 | 环境/验收 | 供电 5 V ±5%、峰值 293 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±1% |
 
-## 交叉链接（R08-QS-01-041）
+## 交叉链接
 
-> 以下链接把 R08-QS-01-041 中的 ESP-IDF 并口屏首例：RGB 5 英寸 与 常见报错与修复 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 ESP-IDF 并口屏首例：RGB 5 英寸与常见报错与修复放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [STM32N6570-DK Neural-ART NPU：跨系列能力差异对照（对照）](/docs/chips/r08-ch01-stm32-media/083-edge-ai-14-13-chip-cross-series-diff)（芯片专栏 · CH-01）
-- [INMP441 I2S MEMS 麦克风：地回路/隔直/底噪与爆音抑制（高速）（R08-HW-10-1）](/docs/hardware/r08-hw10-media-fault-cases/054-audio-06-08-hw-audio-ground-pop)（硬件开发 · HW-10）
-- [深化：04 其它必须知道的小改动：帧率/延迟/内存/功耗剖析](/docs/software/r08-sw-04-deepen/r08-deepen-sw-04-038)（软件编程 · SW-04）
+- [INMP441 I2S MEMS 麦克风：地回路/隔直/底噪与爆音抑制（高速）](/docs/hardware/r08-hw10-media-fault-cases/054-audio-06-08-hw-audio-ground-pop)（硬件开发 · HW-10）
+- [04 其它必须知道的小改动：帧率/延迟/内存/功耗剖析](/docs/software/r08-sw-04-deepen/r08-deepen-sw-04-038)（软件编程 · SW-04）
+
+---
+
+**上一篇**：[022-display-02-02-qs-board-debugger](./022-display-02-02-qs-board-debugger.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[024-display-02-04-qs-display-first-run](./024-display-02-04-qs-display-first-run.md)

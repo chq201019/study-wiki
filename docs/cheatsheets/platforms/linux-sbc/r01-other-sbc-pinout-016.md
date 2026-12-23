@@ -1,15 +1,13 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：Jetson pinmux（BeagleBone Black · R01-016）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：Jetson pinmux；适用 BeagleBone Black 与 Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：Jetson pinmux（BeagleBone Black）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：Jetson pinmux；适用 BeagleBone Black 与 Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / BeagleBone Black / Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO"
@@ -20,9 +18,9 @@ sources:
   - "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：Jetson pinmux（BeagleBone Black · R01-016）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速查表：Jetson pinmux（BeagleBone Black）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表型号：BeagleBone Black）｜ **SDK/工具链**：Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表型号：BeagleBone Black）｜ **SDK/工具链**：Debian / Ubuntu / Armbian / JetPack 6.x；libgpiod v2.x；config-pin / Jetson.GPIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,8 +38,8 @@ sources:
 3. **Jetson Orin Nano 40-pin** 支持 40-pin 扩展头（3.3V 逻辑，兼容树莓派物理排列）；边界条件：载板差异导致映射不同；用 Jetson.GPIO/gpioinfo，不要直接套树莓派 overlay；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **电源与散热**：复用/功能为 5V/12V 供电、主动散热（Jetson/RK3588 等）；电气与使用约束：供电不足会导致降频/重启/掉 USB；Jetson 需足够散热与足额电源适配器。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **BeagleBone P8_14 / P8_16**（GPIO0_26/27（按 SRM）/ GPIO）：P8 排针复用与 P9 不同；查 BeagleBone Black SRM 表；避免与 HDMI/eMMC 冲突；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **NanoPi / Orange Pi 排针** 支持 厂商定义 40-pin 或 26-pin 排针；边界条件：与树莓派物理兼容 ≠ 电气/复用兼容；查厂商 pinout 与 dts；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **3.3V 逻辑与电平**：复用/功能为 绝大多数板卡 GPIO 3.3V，非 5V 容忍；电气与使用约束：接 5V 传感器/继电器用 MOSFET/电平转换；共地与去耦。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+6. **NanoPi / Orange Pi 排针** 支持厂商定义 40-pin 或 26-pin 排针；边界条件：与树莓派物理兼容 ≠ 电气/复用兼容；查厂商 pinout 与 dts；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+7. **3.3V 逻辑与电平**：复用/功能为绝大多数板卡 GPIO 3.3V，非 5V 容忍；电气与使用约束：接 5V 传感器/继电器用 MOSFET/电平转换；共地与去耦。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **PWM / CAN**（PWM sysfs/cdev；CAN 需 MCP2515/SPI 或板载 CAN 控制器）：启用 overlay 与 120Ω 终端；`ip link set can0 up type can bitrate 500000`；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **电源与去耦（BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson）** 支持 VDD/GND/VDDA/IO 电压域与去耦；边界条件：GPIO 3.3V 逻辑（Jetson 载板按型号）；BeagleBone ADC 1.8V 最大；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **Jetson GPIO09/GPIO12**：复用/功能为 40-pin 常用 GPIO/I2C/SPI 复用（按载板 pinmux）；电气与使用约束：JetPack/L4T 版本影响 pinmux；`jetson-io.py` 配置；3.3V 逻辑。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚与总线排查片段（R01）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -83,7 +81,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「Jetson pinmux」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「Jetson pinmux」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「Jetson pinmux」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-other-sbc-pinout-003](./r01-other-sbc-pinout-003.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速](./r01-other-sbc-pinout-015.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 引脚映射速](./r01-other-sbc-pinout-017.md)

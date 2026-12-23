@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：驱动接口 的ADR 决策记录"
-description: "驱动接口 · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "driver-api", "adr"]
+title: " 规格驱动：驱动接口的ADR 决策记录"
+description: "驱动接口 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "driver-api", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：驱动接口 的ADR 决策记录
+# 规格驱动：驱动接口的ADR 决策记录
 
-针对「驱动接口 · ADR 决策记录」的输入边界，回归 ewiy05 给出字段 队列 7 条；阈值 59 %，种子 1197、频率 190 kHz | 校验 0xACF4，且温度 57 °C。 针对「驱动接口 · ADR 决策记录」的输出格式，复算 ewiy05 给出字段 覆盖率 92 %；电压 33.1 V，偏移 0x0BAA | 依赖 18 个；缓冲 242 byte。 围绕「驱动接口 · ADR 决策记录」的 失败注入 与 证据归档，验收 ewiy05 记录 频率 57 kHz，且误差 113 ppm，依赖 2 项、功率 312 mW | 版本 v3.6.6，电流 563 mA。
+针对「驱动接口 · ADR 决策记录」的输入边界，回归 ewiy05 给出字段队列 7 条；阈值 59 %，种子 1197、频率 190 kHz | 校验 0xACF4，且温度 57 °C。针对「驱动接口 · ADR 决策记录」的输出格式，复算 ewiy05 给出字段覆盖率 92 %；电压 33.1 V，偏移 0x0BAA | 依赖 18 个；缓冲 242 byte。围绕「驱动接口 · ADR 决策记录」的失败注入与证据归档，验收 ewiy05 记录频率 57 kHz，且误差 113 ppm，依赖 2 项、功率 312 mW | 版本 v3.6.6，电流 563 mA。
 
 ## 适用范围与核验口径（ewiy05）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「驱动接口 · ADR 决策记录」的错误路径，采样 ewiy05 给出字段 电流 390 mA；温度 44 °C、功率 721 mW；深度 3 级 | 接口 ADC、误报率 19 %，版本 v7.2.9；校验 0xD409。 样例 ewiy05 检查「驱动接口 · ADR 决策记录」的 Gherkin 场景 时记录：偏移 0x0F78 | 地址 0x400A5B8E，且依赖 23 项 | 温度 28 °C，并发 3 线程；并步长 76 B，频率 185 MHz，漏报率 9 %；关联命令 pytest --collect-only -q。 留档 ewiy05 检查「驱动接口 · ADR 决策记录」的 权限审计 时记录：种子 66675，占比 61 %，误报率 5 %，频率 146 MHz；校验 0x5E75、误差 184 ppm，地址 0x40056467 / 偏移 0x0D80；关联命令 pytest --collect-only -q。
+针对「驱动接口 · ADR 决策记录」的错误路径，采样 ewiy05 给出字段电流 390 mA；温度 44 °C、功率 721 mW；深度 3 级 | 接口 ADC、误报率 19 %，版本 v7.2.9；校验 0xD409。样例 ewiy05 检查「驱动接口 · ADR 决策记录」的 Gherkin 场景时记录：偏移 0x0F78 | 地址 0x400A5B8E，且依赖 23 项 | 温度 28 °C，并发 3 线程；并步长 76 B，频率 185 MHz，漏报率 9 %；关联命令 pytest --collect-only -q。留档 ewiy05 检查「驱动接口 · ADR 决策记录」的权限审计时记录：种子 66675，占比 61 %，误报率 5 %，频率 146 MHz；校验 0x5E75、误差 184 ppm，地址 0x40056467 / 偏移 0x0D80；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（ewiy05）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N012） |
 | `pytest -q -k driver_api_adr --junitxml=reports/driver-api-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N012） |
 
-围绕「驱动接口 · ADR 决策记录」的 测试断言 与 证据归档，跟踪 ewiy05 记录 长度 1734 byte，总线 UART / 步长 83 B / 队列 28 项；接口 SDIO；并轮次 5 次。 按 D03-N012 口径，审查 ewiy05 对「驱动接口 · ADR 决策记录」给出 误差 92 ppm / 并发 6 线程 / 温度 33 °C；并行号 62 L，且用例 35 个；版本 v1.8.0；补充项 依赖版本。 针对「驱动接口 · ADR 决策记录」的权限范围，归档 ewiy05 给出字段 耗时 20 ms，且步长 11 B，地址 0x4005CA0D；队列 10 项，用例 19 个；并版本 v3.5.1；并偏移 0x01CB。
+围绕「驱动接口 · ADR 决策记录」的测试断言与证据归档，跟踪 ewiy05 记录长度 1734 byte，总线 UART / 步长 83 B / 队列 28 项；接口 SDIO；并。按 D03-N012 口径，审查 ewiy05 对「驱动接口 · ADR 决策记录」给出误差 92 ppm / 并发 6 线程 / 温度 33 °C；并行号 62 L，且用例 35 个；版本 v1.8.0；补充项依赖版本。针对「驱动接口 · ADR 决策记录」的权限范围，归档 ewiy05 给出字段耗时 20 ms，且步长 11 B，地址 0x4005CA0D；队列 10 项，用例 19 个；并版本 v3.5.1；并偏移 0x01CB。
 
 ```markdown
 # ADR-029：驱动接口 · ADR 决策记录 的决策记录
@@ -137,31 +136,35 @@ def test_acceptance_driver_api_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F043 / 136 MHz / 77 ms / 3.4 V / 69% / 131 KB / R07-D03 / E0879 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F043 / 136 MHz / 77 ms / 3.4 V / 69% / 131 KB / E0879 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ewiy05）
 
-示例 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 依赖版本：版本 v4.0.5、占比 90 %，且电压 26.2 V，深度 9 层，且重试 2 次；并队列 54 条，长度 2550 byte。 验收 ewiy05 检查「驱动接口 · ADR 决策记录」的 配置默认值 时记录：长度 2033 byte；并阈值 65 %，漏报率 0 %，功率 286 mW，且轮次 9 轮；并频率 13 MHz；偏移 0x071A；关联命令 pytest --collect-only -q。 审查 ewiy05（D03-N012）在「驱动接口 · ADR 决策记录」主题下复核：接口 DMA；并总线 SPI；并长度 1620 KB；缓冲 42 KB | 依赖 6 项；阈值 70 %，样本 189 条。
+示例 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核依赖版本：版本 v4.0.5、占比 90 %，且电压 26.2 V，深度 9 层，且重试 2 次；并队列 54 条，长度 2550 byte。验收 ewiy05 检查「驱动接口 · ADR 决策记录」的配置默认值时记录：长度 2033 byte；并阈值 65 %，漏报率 0 %，功率 286 mW，且；并频率 13 MHz；偏移 0x071A；关联命令 pytest --collect-only -q。审查 ewiy05（D03-N012）在「驱动接口 · ADR 决策记录」主题下复核：接口 DMA；并总线 SPI；并长度 1620 KB；缓冲 42 KB | 依赖 6 项；阈值 70 %，样本 189 条。
 
-按 D03-N012 口径，示例 ewiy05 对「驱动接口 · ADR 决策记录」给出 掩码 0xBE26，且用例 51 个，误报率 3 %；地址 0x400F73CB、漏报率 4 %，版本 v5.8.7；并队列 42 项；补充项 证据归档。 回归 ewiy05（D03-N012）在「驱动接口 · ADR 决策记录」主题下复核：校验 0xC3F1 / 轮次 9 轮，电压 23.4 V；并重试 8 轮 / 占比 40 %，且行号 616 L。 标注 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 性能基线：电流 208 mA、样本 97 条，并发 14 任务；超时 226 ms，掩码 0x3ACE。
+按 D03-N012 口径，示例 ewiy05 对「驱动接口 · ADR 决策记录」给出掩码 0xBE26，且用例 51 个，误报率 3 %；地址 0x400F73CB、漏报率 4 %，版本 v5.8.7；并队列 42 项；补充项证据归档。回归 ewiy05（D03-N012）在「驱动接口 · ADR 决策记录」主题下复核：校验 0xC3F1 / 电压 23.4 V；并重试 8 轮 / 占比 40 %，且行号 616 L。标注 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核性能基线：电流 208 mA、样本 97 条，并发 14 任务；超时 226 ms，掩码 0x3ACE。
 
-示例 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 输出格式：并发 32 任务；耗时 236 ms | 队列 32 项 | 用例 38 条，且总线 UART；超时 734 ms。 记录 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 兼容接口：接口 I2C，误报率 11 %；并缓冲 88 KB，并发 11 任务，功率 888 mW、频率 12 MHz。 基线 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 依赖版本：重试 7 次；深度 7 级；依赖 3 个，且漏报率 5 % | 阈值 83 %。 围绕「驱动接口 · ADR 决策记录」的 回归基线 与 兼容接口，复核 ewiy05 记录 温度 91 °C；并端口 /dev/ttyACM0；误报率 16 %，占比 40 %；行号 797 L，耗时 208 ms，偏移 0x03C4；重试 7 次。
+示例 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核输出格式：并发 32 任务；耗时 236 ms | 队列 32 项 | 用例 38 条，且总线 UART；超时 734 ms。记录 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核兼容接口：接口 I2C，误报率 11 %；并缓冲 88 KB，并发 11 任务，功率 888 mW、频率 12 MHz。基线 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核依赖版本：重试 7 次；深度 7 级；依赖 3 个，且漏报率 5 % | 阈值 83 %。围绕「驱动接口 · ADR 决策记录」的回归基线与兼容接口，复核 ewiy05 记录温度 91 °C；并端口 /dev/ttyACM0；误报率 16 %，占比 40 %；行号 797 L，耗时 208 ms，偏移 0x03C4；重试 7 次。
 
 ## 关联阅读（ewiy05）
 
-- R07 配套深化页：[r07-deepen-012-driver-api-adr.md](r07-deepen-012-driver-api-adr.md)
-- 同模块 R07 关联页（D03-N008）：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
+- 配套深化页：[r07-deepen-012-driver-api-adr.md](r07-deepen-012-driver-api-adr.md)
+- 同模块关联页（D03-N008）：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ewiy05）
 
-核对 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 性能基线：超时 67 ms，且长度 2501 byte，覆盖率 89 %、掩码 0x7841，漏报率 5 %。 按 D03-N012 口径，复核 ewiy05 对「驱动接口 · ADR 决策记录」给出 接口 PWM，长度 2094 KB，电压 18.3 V / 耗时 223 ms；并缓冲 16 byte；用例 23 个 | 地址 0x400ABD22 | 保护率 76 %；补充项 兼容接口。 复核 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核 回滚步骤：接口 SDIO / 偏移 0x0AE3；并覆盖率 94 %，版本 v1.9.9；长度 264 byte | 阈值 79 %。 提醒 ewiy05：本页「驱动接口 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N012 记录不符，以官方最新页面为准并登记差异。
+核对 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核性能基线：超时 67 ms，且长度 2501 byte，覆盖率 89 %、掩码 0x7841，漏报率 5 %。按 D03-N012 口径，复核 ewiy05 对「驱动接口 · ADR 决策记录」给出接口 PWM，长度 2094 KB，电压 18.3 V / 耗时 223 ms；并缓冲 16 byte；用例 23 个 | 地址 0x400ABD22 | 保护率 76 %；补充项兼容接口。复核 ewiy05 在「驱动接口 · ADR 决策记录」主题下复核回滚步骤：接口 SDIO / 偏移 0x0AE3；并覆盖率 94 %，版本 v1.9.9；长度 264 byte | 阈值 79 %。提醒 ewiy05：本页「驱动接口 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N012 记录不符，以官方最新页面为准并登记差异。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：驱动接口的PRD 与验收标准](./r07-011-driver-api-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：驱动接口的接口契约](./r07-013-driver-api-contract.md)

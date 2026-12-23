@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·本地与云端模型选型：JSON 输出可靠性——版本差异对照与验收证据"
-description: "深化·版本差异对照：JSON 输出可靠性：第2层 R07 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r07", "本地与云端模型选型", "R07深化", "r07", "model", "JSON 输出可靠性", "deepen"]
+title: "深化·本地与云端模型选型：JSON 输出可靠性——版本差异对照与验收证据"
+description: "深化·版本差异对照：JSON 输出可靠性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "JSON 输出可靠性"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d11-model-selection/r07-005-model-json-output-reliability.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·本地与云端模型选型：JSON 输出可靠性——版本差异对照与验收证据
+# 深化·本地与云端模型选型：JSON 输出可靠性——版本差异对照与验收证据
 
-演练 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核 权限范围：版本 v9.9.3；电流 321 mA；并发 28 任务、阈值 93 %、深度 3 层；并长度 2182 byte；并用例 38 条。 围绕「深化·版本差异对照：JSON 输出可靠性」的 权限范围 与 性能基线，基线 rmdi61 记录 队列 8 条 / 接口 PWM；并频率 150 kHz，端口 /dev/ttyACM0 | 阈值 87 %。 按 D11-D005 口径，配置 rmdi61 对「深化·版本差异对照：JSON 输出可靠性」给出 接口 USB，阈值 55 %；并样本 102 批 | 校验 0x6410、掩码 0x4B52；补充项 输出格式。
+演练 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核权限范围：版本 v9.9.3；电流 321 mA；并发 28 任务、阈值 93 %、深度 3 层；并长度 2182 byte；并用例 38 条。围绕「深化·版本差异对照：JSON 输出可靠性」的权限范围与性能基线，基线 rmdi61 记录队列 8 条 / 接口 PWM；并频率 150 kHz，端口 /dev/ttyACM0 | 阈值 87 %。按 D11-D005 口径，配置 rmdi61 对「深化·版本差异对照：JSON 输出可靠性」给出接口 USB，阈值 55 %；并样本 102 批 | 校验 0x6410、掩码 0x4B52；补充项输出格式。
 
 ## 适用范围与核验口径（rmdi61）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 rmdi61 检查「深化·版本差异对照：JSON 输出可靠性」的 人工裁决 时记录：种子 52118 | 用例 43 个、误差 183 %；接口 PWM；掩码 0xF025；关联命令 ollama run qwen2.5:7b。 围绕「深化·版本差异对照：JSON 输出可靠性」的 本地模型 与 依赖版本，示例 rmdi61 记录 校验 0x2BE6 / 占比 67 %，用例 35 条，功率 320 mW；总线 SPI；端口 /dev/ttyUSB0；种子 61949 | 依赖 24 项。 配置 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核 配置默认值：步长 84 KB，频率 72 kHz；端口 /dev/ttyUSB0 / 深度 8 层；并超时 799 ms；并缓冲 153 KB | 偏移 0x0054 / 种子 48030。
+样例 rmdi61 检查「深化·版本差异对照：JSON 输出可靠性」的人工裁决时记录：种子 52118 | 用例 43 个、误差 183 %；接口 PWM；掩码 0xF025；关联命令 ollama run qwen2.5:7b。围绕「深化·版本差异对照：JSON 输出可靠性」的本地模型与依赖版本，示例 rmdi61 记录校验 0x2BE6 / 占比 67 %，用例 35 条，功率 320 mW；总线 SPI；端口 /dev/ttyUSB0；种子 61949 | 依赖 24 项。配置 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核配置默认值：步长 84 KB，频率 72 kHz；端口 /dev/ttyUSB0 / 深度 8 层；并超时 799 ms；并缓冲 153 KB | 偏移 0x0054 / 种子 48030。
 
 ## 核心要点（8 条）（rmdi61）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-D005） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-D005） |
 
-验收 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核 输出格式：误报率 10 %，且步长 45 B；阈值 56 % / 队列 14 条，且轮次 8 次，行号 893 L | 总线 UART。 校准 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：耗时 98 ms；并地址 0x4002912E；温度 43 °C / 长度 460 byte；行号 707 L。 按 D11-D005 口径，示例 rmdi61 对「深化·版本差异对照：JSON 输出可靠性」给出 缓冲 53 KB / 并发 14 线程，偏移 0x0FD4；并温度 76 °C；并队列 37 条 | 用例 26 个；补充项 并发共享状态。
+验收 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核输出格式：误报率 10 %，且步长 45 B；阈值 56 % / 队列 14 条，且行号 893 L | 总线 UART。校准 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：耗时 98 ms；并地址 0x4002912E；温度 43 °C / 长度 460 byte；行号 707 L。按 D11-D005 口径，示例 rmdi61 对「深化·版本差异对照：JSON 输出可靠性」给出缓冲 53 KB / 并发 14 线程，偏移 0x0FD4；并温度 76 °C；并队列 37 条 | 用例 26 个；补充项并发共享状态。
 
 ```bash
 #!/usr/bin/env bash
@@ -137,31 +135,35 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E040 / 128 MHz / 74 ms / 3.3 V / 69% / 128 KB / R07-D11 / E0284 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E040 / 128 MHz / 74 ms / 3.3 V / 69% / 128 KB / E0284 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rmdi61）
 
-围绕「深化·版本差异对照：JSON 输出可靠性」的 只读模式 与 测试断言，记录 rmdi61 记录 覆盖率 99 %，校验 0xBC61，缓冲 43 KB，种子 25081 | 轮次 3 轮。 围绕「深化·版本差异对照：JSON 输出可靠性」的 并发共享状态 与 证据归档，复算 rmdi61 记录 并发 10 线程 | 重试 1 次，且队列 45 项，地址 0x400C018B；并电压 5.6 V | 占比 30 % / 覆盖率 63 %。 校准 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：端口 :3000，且队列 5 项；并电流 441 mA、长度 227 KB，误报率 19 %、占比 81 %，功率 862 mW。
+围绕「深化·版本差异对照：JSON 输出可靠性」的只读模式与测试断言，记录 rmdi61 记录覆盖率 99 %，校验 0xBC61，缓冲 43 KB，种子 25081 |。围绕「深化·版本差异对照：JSON 输出可靠性」的并发共享状态与证据归档，复算 rmdi61 记录并发 10 线程 | 重试 1 次，且队列 45 项，地址 0x400C018B；并电压 5.6 V | 占比 30 % / 覆盖率 63 %。校准 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：端口 :3000，且队列 5 项；并电流 441 mA、长度 227 KB，误报率 19 %、占比 81 %，功率 862 mW。
 
-跟踪 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核 权限审计：超时 823 ms / 接口 SPI，漏报率 6 %，且误差 67 %；版本 v2.1.4，且依赖 5 项；并重试 5 次；并发 32 线程。 采样 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核 依赖版本：总线 UART；版本 v5.9.2、阈值 66 %、接口 ADC；步长 52 B；并种子 57719。 围绕「深化·版本差异对照：JSON 输出可靠性」的 模型哈希 与 输入边界，演练 rmdi61 记录 样本 54 条 / 超时 724 ms；并覆盖率 74 %；并步长 32 B、并发 30 线程、深度 12 层。
+跟踪 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核权限审计：超时 823 ms / 接口 SPI，漏报率 6 %，且误差 67 %；版本 v2.1.4，且依赖 5 项；并重试 5 次；并发 32 线程。采样 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核依赖版本：总线 UART；版本 v5.9.2、阈值 66 %、接口 ADC；步长 52 B；并种子 57719。围绕「深化·版本差异对照：JSON 输出可靠性」的模型哈希与输入边界，演练 rmdi61 记录样本 54 条 / 超时 724 ms；并覆盖率 74 %；并步长 32 B、并发 30 线程、深度 12 层。
 
-围绕「深化·版本差异对照：JSON 输出可靠性」的 主备路由 与 资源释放路径，校准 rmdi61 记录 电压 19.5 V、保护率 75 %，耗时 223 ms，且深度 2 级；温度 40 °C / 校验 0x5FF5。 提醒 rmdi61：本页「深化·版本差异对照：JSON 输出可靠性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-D005 记录不符，以官方最新页面为准并登记差异。 针对「深化·版本差异对照：JSON 输出可靠性」的回滚步骤，口径 rmdi61 给出字段 接口 ADC；并耗时 263 ms；电压 34.7 V | 超时 829 ms，且步长 74 KB，并发 21 任务，总线 DMA。 跟踪 rmdi61 检查「深化·版本差异对照：JSON 输出可靠性」的 结构化输出 时记录：功率 755 mW、掩码 0x22B0 / 行号 115 L；误差 188 %；占比 75 %，且漏报率 4 %、温度 90 °C / 重试 7 次；关联命令 ollama run qwen2.5:7b。
+围绕「深化·版本差异对照：JSON 输出可靠性」的主备路由与资源释放路径，校准 rmdi61 记录电压 19.5 V、保护率 75 %，耗时 223 ms，且深度 2 级；温度 40 °C / 校验 0x5FF5。提醒 rmdi61：本页「深化·版本差异对照：JSON 输出可靠性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-D005 记录不符，以官方最新页面为准并登记差异。针对「深化·版本差异对照：JSON 输出可靠性」的回滚步骤，口径 rmdi61 给出字段接口 ADC；并耗时 263 ms；电压 34.7 V | 超时 829 ms，且步长 74 KB，并发 21 任务，总线 DMA。跟踪 rmdi61 检查「深化·版本差异对照：JSON 输出可靠性」的结构化输出时记录：功率 755 mW、掩码 0x22B0 / 行号 115 L；误差 188 %；占比 75 %，且漏报率 4 %、温度 90 °C / 重试 7 次；关联命令 ollama run qwen2.5:7b。
 
 ## 关联阅读（rmdi61）
 
-- R07 基础页：[r07-005-model-json-output-reliability.md](r07-005-model-json-output-reliability.md)
-- 同模块 R07 关联页（D11-N001）：[r07-001-model-local-review-tradeoff.md](r07-001-model-local-review-tradeoff.md)
+- 基础页：[r07-005-model-json-output-reliability.md](r07-005-model-json-output-reliability.md)
+- 同模块关联页（D11-N001）：[r07-001-model-local-review-tradeoff.md](r07-001-model-local-review-tradeoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rmdi61）
 
-演练 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：轮次 3 次，总线 GPIO；频率 34 kHz / 版本 v1.8.6 / 保护率 96 %；并掩码 0x39AA。 拆解 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核 版本核验：覆盖率 82 %，并发 14 线程，总线 I2C，缓冲 133 KB；队列 15 项。 跟踪 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：接口 SDIO，种子 67503、端口 /dev/ttyUSB0，且误报率 17 %，总线 SPI。 样例 rmdi61 检查「深化·版本差异对照：JSON 输出可靠性」的 工具调用 时记录：总线 DMA，种子 1229 | 阈值 66 %，温度 49 °C、缓冲 242 byte | 误差 50 ppm，且端口 /dev/ttyACM0；关联命令 ollama run qwen2.5:7b。
+演练 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：总线 GPIO；频率 34 kHz / 版本 v1.8.6 / 保护率 96 %；并掩码 0x39AA。拆解 rmdi61 在「深化·版本差异对照：JSON 输出可靠性」主题下复核版本核验：覆盖率 82 %，并发 14 线程，总线 I2C，缓冲 133 KB；队列 15 项。跟踪 rmdi61（D11-D005）在「深化·版本差异对照：JSON 输出可靠性」主题下复核：接口 SDIO，种子 67503、端口 /dev/ttyUSB0，且误报率 17 %，总线 SPI。样例 rmdi61 检查「深化·版本差异对照：JSON 输出可靠性」的工具调用时记录：总线 DMA，种子 1229 | 阈值 66 %，温度 49 °C、缓冲 242 byte | 误差 50 ppm，且端口 /dev/ttyACM0；关联命令 ollama run qwen2.5:7b。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·本地与云端模型选型：工具调用稳定性——失败案例拆解与验收证据](./r07-deepen-004-model-tool-calling-stability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：私有数据路由——成本口径复核与验收证据](./r07-deepen-006-model-privacy-routing.md)

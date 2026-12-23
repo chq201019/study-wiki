@@ -1,14 +1,11 @@
 ---
 category: chips
-description: GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区：面向 CH-06 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-CH-06-007）。
-round: R07
+description: GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区：面向 CH-06 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册（FMC/QSPI/SDIO/EFLASH，核验日期 2026-12-17）
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - chips
 - ch-06
 - 存储文件系统OTA
@@ -24,20 +21,20 @@ verified_at: '2026-12-17'
 
 # GD32F303 内部 Flash 与 EEPROM 模拟：内部 Flash 映射与页/扇区（回滚）
 
-> 实测导向（R07-CH-06-007）：GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 采用 calculated 口径，数值条件为 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次，禁止把计算值当实测。
+> 实测导向：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区采用 calculated 口径，数值条件为 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次，禁止把计算值当实测。
 
-R07-CH-06-007 索引：internal-flash-map；内部 Flash 映射与页/扇区；回滚；GD32F303 内部 Flash 与 EEPROM 模拟；SDIO_PWRCTL；FMC_WS；qspi_read；fmc_sector_erase；PC12/SDIO_CLK；QSPI_IRQn；FMC_WPERR；ec724d4f7bea；校验 312f7d98a8cad90e9f183b35；指纹 8a2dee08fa2b82f087ab46b7。 0x312f7d98a8cad90e9f183b35 0x8a2dee08fa2b82f087ab46b7 0xec724d4f7bea 0x312f7d98a8caec724d。
+ 索引：internal-flash-map；内部 Flash 映射与页/扇区；回滚；GD32F303 内部 Flash 与 EEPROM 模拟；SDIO_PWRCTL；FMC_WS；qspi_read；fmc_sector_erase；PC12/SDIO_CLK；QSPI_IRQn；FMC_WPERR；ec724d4f7bea；校验 312f7d98a8cad90e9f183b35；指纹 8a2dee08fa2b82f087ab46b7。0x312f7d98a8cad90e9f183b35 0x8a2dee08fa2b82f087ab46b7 0xec724d4f7bea 0x312f7d98a8caec724d。
 
-## 知识点 1：GD32F303 内部 Flash 与 EEPROM 模拟：回滚场景下的内部 Flash 映射与页/扇区结论（R07-CH-06-007）
+## 知识点 1：GD32F303 内部 Flash 与 EEPROM 模拟：回滚场景下的内部 Flash 映射与页/扇区结论
 
-R07-CH-06-007 将 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 视为存储可靠性问题：任何超时、读写错误或损坏都要落到 FMC_WS 与 QSPI_IRQn 的具体证据。R07-CH-06-007 对 GD32F303 内部 Flash 与 EEPROM 模拟 的验收条件固定为 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次，并绑定 国产 ARM Cortex-M（GD32/HC32） 与 2026-12-17 资料版本。
+ 将 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区视为存储可靠性问题：任何超时、读写错误或损坏都要落到 FMC_WS 与 QSPI_IRQn 的具体证据。对 GD32F303 内部 Flash 与 EEPROM 模拟的验收条件固定为 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次，并绑定国产 ARM Cortex-M（GD32/HC32） 与 2026-12-17 资料版本。
 
-- 记录号：R07-CH-06-007；对象：GD32F303 内部 Flash 与 EEPROM 模拟（CH-06 / EEPROM/FRAM 与配置存储）。
+- 记录号：；对象：GD32F303 内部 Flash 与 EEPROM 模拟（CH-06 / EEPROM/FRAM 与配置存储）。
 - 关键约束：Cortex-M4 120 MHz，256 KB Flash 页 2 KB，EEPROM 模拟末 4 页 8 KB 双扇区，FMC FMC_WS 等待周期 2。
 - 目标模式：回滚；主参考：国产 ARM Cortex-M（GD32/HC32）。
-- 核心判据：PC12/SDIO_CLK 波形、SDIO_PWRCTL 读回与 页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次 同时成立（R07-CH-06-007）。
+- 核心判据：PC12/SDIO_CLK 波形、SDIO_PWRCTL 读回与页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次同时成立。
 
-- R07-CH-06-007 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -47,49 +44,49 @@ R07-CH-06-007 将 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映�
 | F4 引脚/通道 | PC12/SDIO_CLK；中断/事件 QSPI_IRQn |
 | F5 异常与边界 | FMC_WPERR；FMC_PGERR |
 | F6 公式/判据 | 页写 32 B 需 1 个写周期 5 ms；I2C 400 kHz 每字节约 22.5 µs；16 B 记录写 10 万次总线耗时≈36 s；保留 15 年 |
-| F7 工具链/平台 | 国产 ARM Cortex-M（GD32/HC32）；GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD；记录号 R07-CH-06-007 |
+| F7 工具链/平台 | 国产 ARM Cortex-M（GD32/HC32）；GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD；记录号 |
 | F8 资料与版本 | GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP12；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：GD32F303 内部 Flash 与 EEPROM 模拟的回滚版本差异与兼容（R07-CH-06-007）
+## 知识点 2：GD32F303 内部 Flash 与 EEPROM 模拟的回滚版本差异与兼容
 
-R07-CH-06-007 针对 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区，对齐两端的块大小、擦除粒度与启动模式，把差异写入迁移检查表。GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 在 R07-CH-06-007 里，检查 qspi_read 与 fmc_sector_erase 的超时单位与返回码，最终以台架数据而非文档标称值决策。
+ 针对 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区，对齐两端的块大小、擦除粒度与启动模式，把差异写入迁移检查表。GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区在里，检查 qspi_read 与 fmc_sector_erase 的超时单位与返回码，最终以台架数据而非文档标称值决策。
 
-- R07-CH-06-007 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-CH-06-007） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 国产 ARM Cortex-M（GD32/HC32） + qspi_read + PC12/SDIO_CLK | GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 验证 页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次 |
+| 本页方案 | 国产 ARM Cortex-M（GD32/HC32） + qspi_read + PC12/SDIO_CLK | GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 验证页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | SDIO_PWRCTL、QSPI_IRQn 与 fmc_sector_erase 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-CH-06-007 所引 GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 回归 qspi_read 与 FMC_WPERR。
+- 所引 GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次回归 qspi_read 与 FMC_WPERR。
 
-- 兼容提醒（R07-CH-06-007）：核对 PC12/SDIO_CLK 复用、SDIO_PWRCTL/FMC_WS 位域与 QSPI_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PC12/SDIO_CLK 复用、SDIO_PWRCTL/FMC_WS 位域与 QSPI_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 3：一步一验：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区（R07-CH-06-007）
+## 知识点 3：一步一验：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区
 
-就 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 而言，R07-CH-06-007，把超时设为 100 ms 并检查返回值，将结果写入验收记录与归档。对 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区，R07-CH-06-007 建议先单步运行到 fmc_sector_erase 前后，确认 QSPI_IRQn 计数与 SDIO_PWRCTL 读回一致。
+就 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区而言，把超时设为 100 ms 并检查返回值，将结果写入验收记录与归档。对 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区，建议先单步运行到 fmc_sector_erase 前后，确认 QSPI_IRQn 计数与 SDIO_PWRCTL 读回一致。
 
-- 可复现步骤（R07-CH-06-007）：
-1. 确认 国产 ARM Cortex-M（GD32/HC32） 工具链（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）版本与目标型号，记录 R07-CH-06-007 的 CH-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认国产 ARM Cortex-M（GD32/HC32） 工具链（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）版本与目标型号，记录的 CH-06 基线与 2026-12-17 资料版本。
 2. 核对 PC12/SDIO_CLK 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 SDIO_PWRCTL、FMC_WS，调用 qspi_read 并立即读回。
-4. 以 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 条件触发读写/挂载/升级测试，保存 PC12/SDIO_CLK 波形或日志与 fmc_sector_erase 输出，按 R07-CH-06-007 记录 页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次。
-5. 注入 FMC_WPERR 对应异常，确认 QSPI_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-CH-06-007）。
+4. 以 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次条件触发读写/挂载/升级测试，保存 PC12/SDIO_CLK 波形或日志与 fmc_sector_erase 输出，按记录页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次。
+5. 注入 FMC_WPERR 对应异常，确认 QSPI_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-CH-06-007，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R07-CH-06-007 | GD32F303 内部 Flash 与 EEPROM 模拟 | 内部 Flash 映射与页/扇区 | 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 */
+/*  | GD32F303 内部 Flash 与 EEPROM 模拟 | 内部 Flash 映射与页/扇区 | 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 */
 /* 平台：国产 ARM Cortex-M（GD32/HC32）；工具链：GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     256
-#define R07_PAGE_B     32
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     256
+#define PAGE_B     32
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -109,8 +106,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* FMC_WPERR / FMC_PGERR */
     }
@@ -118,97 +115,97 @@ int r07_storage_selftest(void) {
     /* 条件：256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次；页 32 B、块 512 B、容量 256 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=arm_cn topic=eeprom cid=R07-CH-06-007 pin=PC12/SDIO_CLK reg=SDIO_PWRCTL irq=QSPI_IRQn */
+/* platform=arm_cn topic=eeprom cid= pin=PC12/SDIO_CLK reg=SDIO_PWRCTL irq=QSPI_IRQn */
 /* EEPROM/FRAM：256 KB、页 32 B、写周期 5 ms */
 ```
 
-- 配套台架/跟踪检查命令（R07-CH-06-007，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-CH-06-007 台架/跟踪检查：GD32F303 内部 Flash 与 EEPROM 模拟 / 内部 Flash 映射与页/扇区
+#  台架/跟踪检查：GD32F303 内部 Flash 与 EEPROM 模拟 / 内部 Flash 映射与页/扇区
 # 期望：256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次；SDIO_PWRCTL 读回与写入一致，PC12/SDIO_CLK 波形/电平正常
 # 若失败：先查 FMC_WS 状态位、FMC_WPERR 与 FMC_PGERR，再记录 256 KB EEPROM/FRAM，页写 32 B，写周期 5 ms，I2C 400 kHz，耐久 1000000 次，保留 15 年
-echo "case=R07-CH-06-007 batch=CH-06 topic=eeprom pin=PC12/SDIO_CLK irq=QSPI_IRQn tool=GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD"
+echo "case= batch=CH-06 topic=eeprom pin=PC12/SDIO_CLK irq=QSPI_IRQn tool=GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD"
 ```
 
 
-> 排障 R07-CH-06-007：GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 出现 FMC_WPERR，复现条件 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次；保存 FMC_WS 状态与 PC12/SDIO_CLK 波形后排除外围，确认 qspi_read 返回值被忽略，补错误检查后通过。
+> 排障：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区出现 FMC_WPERR，复现条件 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次；保存 FMC_WS 状态与 PC12/SDIO_CLK 波形后排除外围，确认 qspi_read 返回值被忽略，补错误检查后通过。
 
-## 知识点 4：内部 Flash 映射与页/扇区最终检查：GD32F303 内部 Flash 与 EEPROM 模拟（R07-CH-06-007）
+## 知识点 4：内部 Flash 映射与页/扇区最终检查：GD32F303 内部 Flash 与 EEPROM 模拟
 
-交付 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 之前，R07-CH-06-007 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。维护建议（R07-CH-06-007）：为 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 建立月度回归，覆盖 FMC_WPERR、FMC_PGERR 与 页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次 三类回归项。
+交付 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。维护建议：为 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区建立月度回归，覆盖 FMC_WPERR、FMC_PGERR 与页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次三类回归项。
 
-- R07-CH-06-007 交付前逐项勾选：
-- [ ] 确认 GD32F303 内部 Flash 与 EEPROM 模拟 型号/修订版、国产 ARM Cortex-M（GD32/HC32） 工具链版本（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）与记录号 R07-CH-06-007 已归档。
-- [ ] 核对 R07-CH-06-007 的 PC12/SDIO_CLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 GD32F303 内部 Flash 与 EEPROM 模拟型号/修订版、国产 ARM Cortex-M（GD32/HC32） 工具链版本（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）与记录号已归档。
+- [ ] 核对的 PC12/SDIO_CLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SDIO_PWRCTL 与 FMC_WS，确认 qspi_read 调用成功且无 FMC_WPERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-CH-06-007 的 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 与 页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次。
-- [ ] 完成 回滚 边界测试：3.3 V 拉偏、满盘/断电与异常注入、FMC_PGERR 注入。
-- [ ] 保存 R07-CH-06-007 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次与页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次。
+- [ ] 完成回滚边界测试：3.3 V 拉偏、满盘/断电与异常注入、FMC_PGERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-CH-06-007 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-CH-06-007）：GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 GD32F303 内部 Flash 与 EEPROM 模拟 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 GD32F303 内部 Flash 与 EEPROM 模拟的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区边界与恢复（R07-CH-06-007）
+## 知识点 5：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区边界与恢复
 
-在 R07-CH-06-007 中，GD32F303 内部 Flash 与 EEPROM 模拟 的 FMC_WPERR 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。按 R07-CH-06-007 的记录，GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区，先量 3.3 V 供电、共地与 PC12/SDIO_CLK 电平，记录恢复时间与损失数据范围。
+在中，GD32F303 内部 Flash 与 EEPROM 模拟的 FMC_WPERR 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。按的记录，GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区，先量 3.3 V 供电、共地与 PC12/SDIO_CLK 电平，记录恢复时间与损失数据范围。
 
-- R07-CH-06-007 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-CH-06-007） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | PC12/SDIO_CLK 复用、供电未起、SDIO_PWRCTL 未使能 | 读回 SDIO_PWRCTL 与 FMC_WS，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | FMC_WPERR | 页边界/写保护/超时配置或介质错误 | 查 QSPI_IRQn 事件计数、PC12/SDIO_CLK 波形与 qspi_read 返回值 | 修正配置、擦除对齐或超时 |
-| FMC_PGERR | 空间不足/校验失败/负载过高 | 记录 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| FMC_PGERR | 空间不足/校验失败/负载过高 | 记录 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录页 32 B、写周期 5 ms、I2C 400 kHz、耐久 1000000 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-CH-06-007 的边界测试覆盖 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 与 FMC_WPERR / FMC_PGERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次与 FMC_WPERR / FMC_PGERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-CH-06-007）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FMC_WPERR 与 FMC_PGERR；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FMC_WPERR 与 FMC_PGERR；修复前后写回复盘表。
 
-## 知识点 6：GD32F303 内部 Flash 与 EEPROM 模拟原理：内部 Flash 映射与页/扇区与FMC_WS（R07-CH-06-007）
+## 知识点 6：GD32F303 内部 Flash 与 EEPROM 模拟原理：内部 Flash 映射与页/扇区与FMC_WS
 
-就 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 而言，R07-CH-06-007，依据 国产 ARM Cortex-M（GD32/HC32） 手册核对位域与复位值，这样能解释 FMC_WPERR 的出现条件。理解 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 可先画时序（R07-CH-06-007）：qspi_read 触发→PC12/SDIO_CLK 变化→QSPI_IRQn 置位→fmc_sector_erase 处理并回读 SDIO_PWRCTL。
+就 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区而言，依据国产 ARM Cortex-M（GD32/HC32） 手册核对位域与复位值，这样能解释 FMC_WPERR 的出现条件。理解 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区可先画时序：qspi_read 触发→PC12/SDIO_CLK 变化→QSPI_IRQn 置位→fmc_sector_erase 处理并回读 SDIO_PWRCTL。
 
-- 平台事实（R07-CH-06-007）：GD32F303 256 KB Flash 页 2 KB，FMC_WS 等待周期 2；GD32F407 3 MB Flash，QSPI 接 16 MB NOR，SDIO 48 MHz。
-- 对象与接口（R07-CH-06-007）：GD32F303 内部 Flash 与 EEPROM 模拟 须同时核对 PC12/SDIO_CLK、SDIO_PWRCTL 与 FMC_WS 的读回条件。
-- 公式展开（R07-CH-06-007）：页写 32 B 需 1 个写周期 5 ms；I2C 400 kHz 每字节约 22.5 µs；16 B 记录写 10 万次总线耗时≈36 s；保留 15 年。
+- 平台事实：GD32F303 256 KB Flash 页 2 KB，FMC_WS 等待周期 2；GD32F407 3 MB Flash，QSPI 接 16 MB NOR，SDIO 48 MHz。
+- 对象与接口：GD32F303 内部 Flash 与 EEPROM 模拟须同时核对 PC12/SDIO_CLK、SDIO_PWRCTL 与 FMC_WS 的读回条件。
+- 公式展开：页写 32 B 需 1 个写周期 5 ms；I2C 400 kHz 每字节约 22.5 µs；16 B 记录写 10 万次总线耗时≈36 s；保留 15 年。
 
-- R07-CH-06-007 的公式口径按 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-CH-06-007 的平台参数速查（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
+- 的平台参数速查（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
 
-| 平台参数速查（R07-CH-06-007） | 国产 ARM Cortex-M（GD32/HC32） · EEPROM/FRAM 与配置存储 |
+| 平台参数速查 | 国产 ARM Cortex-M（GD32/HC32） · EEPROM/FRAM 与配置存储 |
 | --- | --- |
 | 寄存器/配置 | FMC_WS、FMC_KEY、QSPI_CTL、SDIO_PWRCTL |
 | 接口调用 | fmc_word_program、fmc_sector_erase、qspi_read、sdio_read |
 | 引脚/通道 | PA4/SPI0_NSS、PC12/SDIO_CLK、PB0/QSPI_CS |
 | 中断/事件 | FMC_IRQn、SDIO_IRQn、QSPI_IRQn |
 | 错误/边界 | FMC_WPERR、FMC_PGERR、SD_ERROR |
-| 平台事实 | GD32F303 256 KB Flash 页 2 KB，FMC_WS 等待周期 2；GD32F407 3 MB Flash，QSPI 接 16 MB NOR，SDIO 48 MHz。；HC32F460 512 KB Flash 扇区 8 KB，EFM 寄存器擦写，QSPI 接 8 MB NOR，SDIO 4-bit。 |
-| 关键数值 | 容量与页写 256 KB，页写 32 B，接口 I2C 400 kHz；写周期 5 ms；耐久与保留 耐久 1000000 次，保留 15 年 |
+| 平台事实 | GD32F303 256 KB Flash 页 2 KB，FMC_WS 等待周期 2；GD32F407 3 MB Flash，QSPI 接 16 MB NOR，SDIO 48 MHz。；HC32F460 512 KB Flash 扇区 8 KB，EFM 寄存器擦写，QSPI 接 8 MB NOR，SDIO 4-bit。|
+| 关键数值 | 容量与页写 256 KB，页写 32 B，接口 I2C 400 kHz；写周期 5 ms；耐久与保留耐久 1000000 次，保留 15 年 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 GD32F303 内部 Flash 与 EEPROM 模拟 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 GD32F303 内部 Flash 与 EEPROM 模拟数据手册为准 |
 
-- R07-CH-06-007 的核对基线（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
+- 的核对基线（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
 
-| 基线项（R07-CH-06-007） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与页写 | 256 KB，页写 32 B，接口 I2C 400 kHz |
 | 写周期 | 5 ms |
 | 耐久与保留 | 耐久 1000000 次，保留 15 年 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 200 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±2% |
 
-## 知识点 7：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区数据表与误差（R07-CH-06-007）
+## 知识点 7：GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区数据表与误差
 
-R07-CH-06-007 处理 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 时，同时记录 PC12/SDIO_CLK 波形与 SDIO_PWRCTL 读回，测量时长不少于 30 min。就 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash 映射与页/扇区 而言，R07-CH-06-007，连续采样 100 次统计均值与超差次数，确保第二个人能按记录复现。
+ 处理 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区时，同时记录 PC12/SDIO_CLK 波形与 SDIO_PWRCTL 读回，测量时长不少于 30 min。就 GD32F303 内部 Flash 与 EEPROM 模拟的内部 Flash 映射与页/扇区而言，连续采样 100 次统计均值与超差次数，确保第二个人能按记录复现。
 
-- R07-CH-06-007 的测量/复核表（EEPROM/FRAM 与配置存储，环境 25±2°C）：
+- 的测量/复核表（EEPROM/FRAM 与配置存储，环境 25±2°C）：
 
-| 测量项（R07-CH-06-007） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 地址与页写 | 256 KB，页 32 B | 页边界内写 1 次周期，跨页拆分 | 读回 100% 一致 | I2C 解码 + 读回比对 |
 | 写周期与速率 | 5 ms，400 kHz | ACK 轮询每 100 µs，页写 32 B | 无 NAK 超时 | 逻辑分析仪抓 SDA/SCL |
@@ -216,12 +213,16 @@ R07-CH-06-007 处理 GD32F303 内部 Flash 与 EEPROM 模拟 的 内部 Flash �
 | 配置双副本 | A/B 槽 + CRC 校验 | 单槽损坏自动回退旧槽 | 掉电 100 次 0 丢失 | 注入半写 + 重启 |
 | 边界/异常 | FMC_WPERR | NAK/WP/写周期未等可检出 | 恢复后读回正确 | 断开上拉/写保护注入 |
 
-- R07-CH-06-007 的数值口径为 calculated，在 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次 条件下用 GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 复核；超差时按故障树核对 PC12/SDIO_CLK 与 FMC_WS。
+- 的数值口径为 calculated，在 256 KB、页 32 B、5 ms、I2C 400 kHz、1000000 次条件下用 GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 复核；超差时按故障树核对 PC12/SDIO_CLK 与 FMC_WS。
 
-## 交叉链接（R07-CH-06-007）
+## 交叉链接
 
-> 以下链接把 R07-CH-06-007 中的 GD32F303 内部 Flash 与 EEPROM 模拟 与 内部 Flash 映射与页/扇区 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 GD32F303 内部 Flash 与 EEPROM 模拟与内部 Flash 映射与页/扇区放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：SD 卡无法识别排查首例：SD/eMMC 读写首例（对照）](/docs/quickstart/r07-qs-07-deepen/r07-deepen-qs-07-001)（快速上手 · QS-07）
-- [深化：SD 卡热插拔 ESD 与 TVS：掉电检测与超级电容/备份电源（压测）](/docs/hardware/r07-hw-08-deepen/r07-deepen-hw-08-031)（硬件开发 · HW-08）
+- [SD 卡无法识别排查首例：SD/eMMC 读写首例（对照）](/docs/quickstart/r07-qs-07-deepen/r07-deepen-qs-07-001)（快速上手 · QS-07）
+- [SD 卡热插拔 ESD 与 TVS：掉电检测与超级电容/备份电源（压测）](/docs/hardware/r07-hw-08-deepen/r07-deepen-hw-08-031)（硬件开发 · HW-08）
 - [Rust serde + postcard 配置存储：A/B 双分区与 OTA 状态机（回滚）](/docs/software/r07-sw02-rust-storage/130-eeprom-13-07-ab-ota-state)（软件编程 · SW-02）
+
+---
+
+**上一篇**：[国产 MCU 与 STM32/ESP 替代对照：USB DFU/IAP/ISP 升级（掉电）](./003-spi-flash-10-05-usb-dfu-iap-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CH32V307 内部 Flash 与选项字节：内部 Flash 映射与页/扇区（加密）](./005-spi-flash-01-01-internal-flash-map.md)

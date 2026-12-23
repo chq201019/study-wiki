@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：NPU 模型导入与量化"
-description: "NPU 模型导入与量化：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "npu", "NPU 模型导入与量化"]
+title: " 嵌入式与硬件开发场景：NPU 模型导入与量化"
+description: "NPU 模型导入与量化：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "npu", "NPU 模型导入与量化"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：NPU 模型导入与量化
+# 嵌入式与硬件开发场景：NPU 模型导入与量化
 
-核对 ylyr20 在权限范围审查中记录 电流 1970 mA，且端口 /dev/ttyUSB1，且覆盖率 92 %，同时线程 S16_LE | 重试 1 次；深度 2 层，且依赖 21 项。 复跑 ylyr20 对「NPU 模型导入与量化」做 帧缓冲对齐 抽检：样本 67 条；偏移 0x05D2，误报率 4 % | 频率分频 111，掩码 0xA0D5，且分辨率 x480；另超时 770 ms。 溯源 ylyr20 对「NPU 模型导入与量化」做 资源释放路径 抽检：芯片 ESP32-S3 240 MHz；阈值 71 %；另功率 349 mW，种子 82723。
+核对 ylyr20 在权限范围审查中记录电流 1970 mA，且端口 /dev/ttyUSB1，且覆盖率 92 %，同时线程 S16_LE | 重试 1 次；深度 2 层，且依赖 21 项。复跑 ylyr20 对「NPU 模型导入与量化」做帧缓冲对齐抽检：样本 67 条；偏移 0x05D2，误报率 4 % | 频率分频 111，掩码 0xA0D5，且分辨率 x480；另超时 770 ms。溯源 ylyr20 对「NPU 模型导入与量化」做资源释放路径抽检：芯片 ESP32-S3 240 MHz；阈值 71 %；另功率 349 mW，种子 82723。
 
 ## 适用范围与核验口径（ylyr20）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 ylyr20 对照 证据归档 与 摄像头 DVP，固化 分辨率 x480；频率 201 Hz；深度 2 级，样本 294 批；并帧率 89 fps，掩码 0x164C，电流 613 mA。 针对性能基线场景，基线 ylyr20 复算 重试 4 次、阈值 64 %；温度 32 °C，且线程 RGB565、误报率 16 %，并发 9 任务，分辨率 x320。 按 D15-N009 ylyr20 口径，I2S DMA 给出 地址 0x4002AB70，且深度 4 层，依赖 12 项、缓冲 353 KB；并端口 /dev/ttyACM0，同时偏移 0x0170，同时超时 380 ms。
+溯源 ylyr20 对照证据归档与摄像头 DVP，固化分辨率 x480；频率 201 Hz；深度 2 级，样本 294 批；并帧率 89 fps，掩码 0x164C，电流 613 mA。针对性能基线场景，基线 ylyr20 复算重试 4 次、阈值 64 %；温度 32 °C，且线程 RGB565、误报率 16 %，并发 9 任务，分辨率 x320。按 D15-N009 ylyr20 口径，I2S DMA 给出地址 0x4002AB70，且深度 4 层，依赖 12 项、缓冲 353 KB；并端口 /dev/ttyACM0，同时偏移 0x0170，同时超时 380 ms。
 
 ## 核心要点（8 条）（ylyr20）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N009） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 npu-model-import` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N009） |
 
-针对性能基线场景，拆解 ylyr20 复算 偏移 0x0FE7；采样率 135 kHz；温度 81 °C；另种子 15960。 在依赖版本步骤中，审查 ylyr20 先固定 重试 1 次，且行号 508 L；另掩码 0x856C；校验 0xC1B9 再登记 PDM 麦克风。 核对 D15-N009 ylyr20 的 兼容接口 结论：端口 :8080，且依赖 5 个，超时 44 ms；并用例 82 个，温度 93 °C；并线程 PCM；并发 28 通道。
+针对性能基线场景，拆解 ylyr20 复算偏移 0x0FE7；采样率 135 kHz；温度 81 °C；另种子 15960。在依赖版本步骤中，审查 ylyr20 先固定重试 1 次，且行号 508 L；另掩码 0x856C；校验 0xC1B9 再登记 PDM 麦克风。核对 D15-N009 ylyr20 的兼容接口结论：端口 :8080，且依赖 5 个，超时 44 ms；并用例 82 个，温度 93 °C；并线程 PCM；并发 28 通道。
 
 ```c
-/* R08 多媒外设配置示例：NPU 模型导入与量化（D15-N009） */
+/*  多媒外设配置示例：NPU 模型导入与量化（D15-N009） */
 #include <stdint.h>
 #define LCD_BASE   0x40080000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x23u))
@@ -80,7 +79,7 @@ void media_init_npu_model_import(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：NPU 模型导入与量化（D15-N009）
+#  多媒构建与台架证据：NPU 模型导入与量化（D15-N009）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 54 --drop-max 0 --log logs/n
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005026 / 56 MHz / 48 ms / 3.2 V / 75% / 102 KB / 48 kHz / 16 bit / R08-D15 / E0675 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005026 / 56 MHz / 48 ms / 3.2 V / 75% / 102 KB / 48 kHz / 16 bit / E0675 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ylyr20）
 
-针对输入边界场景，归档 ylyr20 复算 覆盖率 96 %；另用例 31 条，且掩码 0xA58C；另样本 809 批；电压 6.0 V | 线程 PCM，且端口 spidev0.0。 复核 D15-N009 的条目时，ylyr20 与 显示刷新 交叉验证 偏移 0x0FA3；另用例 17 条，功率 1500 mW | 校验 0x4507。 验收 ylyr20 在张量量化审查中记录 电压 16.9 V；样本 313 份；重试 1 次 | 并发 13 通道；阈值 96 %。
+针对输入边界场景，归档 ylyr20 复算覆盖率 96 %；另用例 31 条，且掩码 0xA58C；另样本 809 批；电压 6.0 V | 线程 PCM，且端口 spidev0.0。复核 D15-N009 的条目时，ylyr20 与显示刷新交叉验证偏移 0x0FA3；另用例 17 条，功率 1500 mW | 校验 0x4507。验收 ylyr20 在张量量化审查中记录电压 16.9 V；样本 313 份；重试 1 次 | 并发 13 通道；阈值 96 %。
 
-验收 ylyr20 围绕 输出格式 与 寄存器位域 核对：行号 831 L / 功率 953 mW，同时地址 0x1FFFB908，采样率 52 Hz | 帧率 75 fps。 复算 ylyr20 复跑 寄存器位域 检查，输出 端口 /dev/ttyACM0；版本 v7.1.4，同时线程 float32 | 芯片 ESP32-S3 240 MHz、深度 9 级、功率 305 mW；另重试 9 轮。 校准 ylyr20 在资源释放路径审查中记录 并发 4 任务，阈值 57 % | 功率 968 mW，版本 v5.0.1 / 掩码 0xCE2A。
+验收 ylyr20 围绕输出格式与寄存器位域核对：行号 831 L / 功率 953 mW，同时地址 0x1FFFB908，采样率 52 Hz | 帧率 75 fps。复算 ylyr20 复跑寄存器位域检查，输出端口 /dev/ttyACM0；版本 v7.1.4，同时线程 float32 | 芯片 ESP32-S3 240 MHz、深度 9 级、功率 305 mW；另重试 9 轮。校准 ylyr20 在资源释放路径审查中记录并发 4 任务，阈值 57 % | 功率 968 mW，版本 v5.0.1 / 掩码 0xCE2A。
 
-口径 ylyr20 提示：「NPU 模型导入与量化」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N009）。 回归 ylyr20 围绕 配置默认值 与 显示刷新 核对：地址 0x0802F000，队列 56 项，且行号 564 L；芯片 ESP32-S3 240 MHz。
+口径 ylyr20 提示：「NPU 模型导入与量化」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N009）。回归 ylyr20 围绕配置默认值与显示刷新核对：地址 0x0802F000，队列 56 项，且行号 564 L；芯片 ESP32-S3 240 MHz。
 
 - 主题「NPU 模型导入与量化」属于嵌入式与硬件开发场景模块，记录号 D15-N009，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 24 条（D15-N009 / 样本 83 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 24 条、阈值 79% 与超时 1790 ms，所有数字仅用于复算基线（D15-N009 / 样本 100 / 阈值 90% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 54 --drop-max 0 --log logs/n
 
 ## 关联阅读（ylyr20）
 
-- R08 配套深化页：[r08-deepen-009-npu-model-import.md](r08-deepen-009-npu-model-import.md)
-- 同模块 R08 关联页（D15-N003）：[r08-003-camera-driver-migration.md](r08-003-camera-driver-migration.md)
+- 配套深化页：[r08-deepen-009-npu-model-import.md](r08-deepen-009-npu-model-import.md)
+- 同模块关联页（D15-N003）：[r08-003-camera-driver-migration.md](r08-003-camera-driver-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ylyr20）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 54 --drop-max 0 --log logs/n
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：DVP 摄像头并口配置](./r08-008-dvp-camera-config.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：张量池布局与对齐](./r08-010-tensor-arena-layout.md)

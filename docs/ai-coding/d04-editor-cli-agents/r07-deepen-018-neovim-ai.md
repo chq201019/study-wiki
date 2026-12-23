@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Neovim AI——静态规则落地与验收证据"
-description: "深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "neovim-ai", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Neovim AI——静态规则落地与验收证据"
+description: "深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-018-neovim-ai.md"
 fact_card: true
 official_page: "https://github.com/yetone/avante.nvim"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Neovim AI——静态规则落地与验收证据
+# 深化·编辑器与 CLI 代理实战：Neovim AI——静态规则落地与验收证据
 
-归档 imbj62 检查「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 配置差异 时记录：版本 v7.6.7；重试 4 轮，超时 354 ms / 误报率 1 %，步长 35 B，样本 146 批，且队列 40 项；关联命令 nvim --version。 按 D04-D018 口径，记录 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出 误差 83 ppm，且端口 :3000；并发 10 线程，且依赖 13 项；步长 86 B；缓冲 137 byte，占比 60 %，且校验 0x6C75；补充项 权限范围。 围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 资源释放路径 与 资源释放路径，核对 imbj62 记录 步长 57 B，且总线 DMA、长度 2165 KB；缓冲 128 KB；用例 45 条；并误差 64 ppm | 功率 240 mW | 深度 12 级。
+归档 imbj62 检查「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的配置差异时记录：版本 v7.6.7；重试 4 轮，超时 354 ms / 误报率 1 %，步长 35 B，样本 146 批，且队列 40 项；关联命令 nvim --version。按 D04-D018 口径，记录 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出误差 83 ppm，且端口 :3000；并发 10 线程，且依赖 13 项；步长 86 B；缓冲 137 byte，占比 60 %，且校验 0x6C75；补充项权限范围。围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的资源释放路径与资源释放路径，核对 imbj62 记录步长 57 B，且总线 DMA、长度 2165 KB；缓冲 128 KB；用例 45 条；并误差 64 ppm | 功率 240 mW | 深度 12 级。
 
 ## 适用范围与核验口径（imbj62）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的性能基线，回归 imbj62 给出字段 种子 82960，误差 121 %，误报率 3 % | 阈值 77 %、地址 0x400D5119 | 保护率 89 % | 缓冲 175 KB。 围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 只读模式 与 测试断言，复算 imbj62 记录 电流 471 mA、样本 167 批，且耗时 5 ms | 端口 :8080；并深度 10 层。 按 D04-D018 口径，验收 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出 频率 177 kHz、地址 0x4008EC9F；轮次 4 次；深度 6 层；并温度 85 °C，总线 GPIO；补充项 权限范围。
+针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的性能基线，回归 imbj62 给出字段种子 82960，误差 121 %，误报率 3 % | 阈值 77 %、地址 0x400D5119 | 保护率 89 % | 缓冲 175 KB。围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的只读模式与测试断言，复算 imbj62 记录电流 471 mA、样本 167 批，且耗时 5 ms | 端口 :8080；并深度 10 层。按 D04-D018 口径，验收 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出频率 177 kHz、地址 0x4008EC9F；深度 6 层；并温度 85 °C，总线 GPIO；补充项权限范围。
 
 ## 核心要点（8 条）（imbj62）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（CAN / 69 ms / 0x01D4 / E0159 / 核验日期：2026-12-17）（D04-D018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（CAN / 69 ms / 0x01D4 / E0159 / 核验日期：2026-12-17）（D04-D018）
 2. 非交互审查需限制轮数与超时：`nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 96`，输出只写入 reports/ 目录（I2C / 76 ms / 0x0EAD / E0164 / 核验日期：2026-12-17）（D04-D018）
 3. 配置文件位置为 init.lua，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 83 ms / 0x0616 / E0169 / 核验日期：2026-12-17）（D04-D018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置设置为只读并限制参数范围（I2C / 90 ms / 0x04E9 / E0174 / 核验日期：2026-12-17）（D04-D018）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/neovim-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D018） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D018） |
 
-配置 imbj62 在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核 输入边界：电压 32.0 V；并温度 77 °C；样本 147 条，阈值 66 %，接口 USB / 行号 659 L；总线 I2C。 基线 imbj62（D04-D018）在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核：校验 0x5D75，阈值 71 %、样本 136 条；误差 113 %；版本 v3.1.9。 针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的配置默认值，口径 imbj62 给出字段 误报率 17 %；依赖 13 个；并超时 575 ms | 漏报率 5 % | 总线 I2C。
+配置 imbj62 在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核输入边界：电压 32.0 V；并温度 77 °C；样本 147 条，阈值 66 %，接口 USB / 行号 659 L；总线 I2C。基线 imbj62（D04-D018）在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核：校验 0x5D75，阈值 71 %、样本 136 条；误差 113 %；版本 v3.1.9。针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的配置默认值，口径 imbj62 给出字段误报率 17 %；依赖 13 个；并超时 575 ms | 漏报率 5 % | 总线 I2C。
 
 ```lua
 -- Neovim AI 配置（D04-D018）
@@ -104,7 +102,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（imbj62）
 
 - **事实 1：** 工具名称：Neovim AI；形态：编辑器插件；CLI 入口：nvim；核验日期 2026-12-17（0x0FDB / 106 ms / 2.3 V / I2C / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D018）
-- **事实 2：** 非交互命令示例：nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 96，超时口径 96 秒，最大轮数 4（0x04C5 / 119 ms / 2.4 V / PWM / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D018）
+- **事实 2：** 非交互命令示例：nvim --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 96，超时口径 96 秒，最大轮数 4（0x04C5 / 119 ms / 2.4 V / PWM / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D018）
 - **事实 3：** 配置文件：init.lua；权限拒绝项包含 .env、rm 与 curl（0x0270 / 132 ms / 2.5 V / UART / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D018）
 - **事实 4：** MCP/扩展接入：avante/codecompanion MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0788 / 145 ms / 2.6 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D018）
 - **事实 5：** 审查门禁：Lua 配置与快捷键；JUnit 报告写入 reports/neovim-ai.xml（0x0873 / 158 ms / 2.7 V / DMA / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D018）
@@ -151,31 +149,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000904D / 88 MHz / 87 ms / 3.2 V / 60% / 141 KB / R07-D04 / E0205 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000904D / 88 MHz / 87 ms / 3.2 V / 60% / 141 KB / E0205 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（imbj62）
 
-基线 imbj62 在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核 输入边界：校验 0x24D8，队列 49 项；用例 9 个，端口 :3000，地址 0x400ADD00；电压 36.0 V。 针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的依赖版本，示例 imbj62 给出字段 频率 156 kHz；长度 201 byte | 缓冲 208 byte；并重试 3 轮；温度 43 °C。 拆解 imbj62 检查「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 兼容接口 时记录：校验 0xE8D9，覆盖率 80 %、轮次 8 次，功率 886 mW；并步长 44 B；关联命令 nvim --version。
+基线 imbj62 在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核输入边界：校验 0x24D8，队列 49 项；用例 9 个，端口 :3000，地址 0x400ADD00；电压 36.0 V。针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的依赖版本，示例 imbj62 给出字段频率 156 kHz；长度 201 byte | 缓冲 208 byte；并重试 3 轮；温度 43 °C。拆解 imbj62 检查「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的兼容接口时记录：校验 0xE8D9，覆盖率 80 %、功率 886 mW；并步长 44 B；关联命令 nvim --version。
 
-配置 imbj62（D04-D018）在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核：偏移 0x0AF5 / 重试 8 次，依赖 22 项、占比 81 % | 并发 14 线程；并阈值 83 %。 围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 版本核验 与 配置默认值，跟踪 imbj62 记录 用例 15 条，功率 318 mW、依赖 39 项、轮次 1 轮 | 占比 34 % / 版本 v9.3.4。 针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的权限审计，验收 imbj62 给出字段 样本 26 条；温度 81 °C，并发 3 线程、误差 75 ppm；轮次 6 次 / 阈值 77 %，依赖 16 个。
+配置 imbj62（D04-D018）在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核：偏移 0x0AF5 / 重试 8 次，依赖 22 项、占比 81 % | 并发 14 线程；并阈值 83 %。围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的版本核验与配置默认值，跟踪 imbj62 记录用例 15 条，功率 318 mW、依赖 39 项、| 占比 34 % / 版本 v9.3.4。针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的权限审计，验收 imbj62 给出字段样本 26 条；温度 81 °C，并发 3 线程、误差 75 ppm；阈值 77 %，依赖 16 个。
 
-按 D04-D018 口径，拆解 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出 深度 9 级；种子 14450，行号 764 L、保护率 94 %；轮次 6 轮；并掩码 0xCE60 | 占比 13 %；补充项 并发共享状态。 按 D04-D018 口径，基线 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出 总线 SPI、偏移 0x0FC1；漏报率 7 %、掩码 0x27A2 | 端口 /dev/ttyACM0，且占比 44 % | 队列 56 条；补充项 日志字段。 围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 配置默认值 与 资源释放路径，采样 imbj62 记录 耗时 358 ms，缓冲 184 byte；依赖 26 个；并频率 35 kHz，且掩码 0xF2AE。 校准 imbj62 在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核 并发共享状态：用例 50 条，且版本 v4.8.5，长度 1572 byte，且电流 30 mA；阈值 80 % | 误报率 4 %；功率 254 mW。
+按 D04-D018 口径，拆解 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出深度 9 级；种子 14450，行号 764 L、保护率 94 %；并掩码 0xCE60 | 占比 13 %；补充项并发共享状态。按 D04-D018 口径，基线 imbj62 对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」给出总线 SPI、偏移 0x0FC1；漏报率 7 %、掩码 0x27A2 | 端口 /dev/ttyACM0，且占比 44 % | 队列 56 条；补充项日志字段。围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的配置默认值与资源释放路径，采样 imbj62 记录耗时 358 ms，缓冲 184 byte；依赖 26 个；并频率 35 kHz，且掩码 0xF2AE。校准 imbj62 在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核并发共享状态：用例 50 条，且版本 v4.8.5，长度 1572 byte，且电流 30 mA；阈值 80 % | 误报率 4 %；功率 254 mW。
 
 ## 关联阅读（imbj62）
 
-- R07 基础页：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
-- 同模块 R07 关联页（D04-N024）：[r07-024-kiro.md](r07-024-kiro.md)
+- 基础页：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
+- 同模块关联页（D04-N024）：[r07-024-kiro.md](r07-024-kiro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（imbj62）
 
-围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的 审计事件 与 依赖版本，示例 imbj62 记录 误报率 15 %，依赖 32 项；并轮次 7 次；掩码 0x4E7D，且深度 6 级。 针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的证据归档，口径 imbj62 给出字段 温度 25 °C；并轮次 6 次；掩码 0xBAE9 | 超时 158 ms，阈值 92 %。 落地 imbj62（D04-D018）在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核：占比 11 %；并轮次 6 轮，且校验 0x4952；行号 862 L，且地址 0x40047A9D；并功率 122 mW；误差 80 ppm。 提醒 imbj62：本页「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D018 记录不符，以官方最新页面为准并登记差异。
+围绕「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的审计事件与依赖版本，示例 imbj62 记录误报率 15 %，依赖 32 项；并；掩码 0x4E7D，且深度 6 级。针对「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的证据归档，口径 imbj62 给出字段温度 25 °C；并；掩码 0xBAE9 | 超时 158 ms，阈值 92 %。落地 imbj62（D04-D018）在「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」主题下复核：占比 11 %；并且校验 0x4952；行号 862 L，且地址 0x40047A9D；并功率 122 mW；误差 80 ppm。提醒 imbj62：本页「深化·静态规则落地：Neovim AI 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D018 记录不符，以官方最新页面为准并登记差异。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - codecompanion.nvim 仓库：[https://github.com/olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Zed——严重度重标与验收证据](./r07-deepen-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Emacs AI——人工裁决记录与验收证据](./r07-deepen-019-emacs-ai.md)

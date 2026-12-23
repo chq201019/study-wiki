@@ -1,15 +1,13 @@
 ---
-title: "AVR 工具链/熔丝/ISP 引脚映射速查表：高压编程（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-007）"
-description: "AVR 工具链/熔丝/ISP 引脚映射速查表：高压编程；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 引脚映射速查表：高压编程（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）"
+description: "AVR 工具链/熔丝/ISP 引脚映射速查表：高压编程；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 / avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x"
@@ -20,9 +18,9 @@ sources:
   - "AVR 工具链/熔丝/ISP Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 引脚映射速查表：高压编程（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-007）
+# AVR 工具链/熔丝/ISP 引脚映射速查表：高压编程（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **高压编程**：复用/功能为 HVPP/HVSP 恢复被锁芯片；电气与使用约束：仅 RSTDISBL/DWEN/SPIEN 误烧时使用；普通 USBasp 不支持。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **ISP: MOSI / MISO / SCK / RESET**（SPI ISP 编程接口（6-pin/10-pin））：目标板需断电/复位时序；USBAsp/Arduino as ISP/burn-o-matic 接线不同但信号同名；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **USB 转串口** 支持 CH340 / FT232 / ATmega16U2；边界条件：CH340 需驱动；Linux 下设备名 /dev/ttyUSB0；权限 dialout；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **Flash/PSRAM/存储占用（AVR 工具链/熔丝/ISP）**：复用/功能为 按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **Flash/PSRAM/存储占用（AVR 工具链/熔丝/ISP）**：复用/功能为按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **ADC/模拟输入（AVR 工具链/熔丝/ISP）**（按数据手册）：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **UPDI** 支持 megaAVR 0 系列单线编程（ATmega4809 等）；边界条件：不能与 ISP 混用；需支持 UPDI 的编程器（Atmel-ICE、SerialUPDI 等）；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **UART: TXD / RXD**：复用/功能为 Arduino bootloader 串口下载（D1/D0 或 Nano 对应）；电气与使用约束：接 USB-TTL 交叉 TX/RX/GND；烧录时在复位瞬间开始同步。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -46,7 +44,7 @@ sources:
 9. **BOOTLOADER** 支持 Optiboot / Caterina / Arduino bootloader；边界条件：ATmega32U4 用 USB bootloader（Caterina）；UNO 用 Optiboot；Mega 用 STK500；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **Bootloader 恢复**：复用/功能为 Arduino as ISP 或 USBasp 重烧 bootloader；电气与使用约束：另需目标板晶振/时钟；熔丝先配置正确再烧 bootloader。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **引脚分配与 strapping 检查（AVR 工具链/熔丝/ISP）**（上电默认电平/BOOT/strapping/Flash 占用/调试脚总则）：适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809；ISP 编程电压 5V；3.3V 目标需注意 ISP 时钟与电平匹配；按 Microchip AVR Instruction Set Manual DS40002198 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **GND 共地** 支持 编程器与目标板必须共地；边界条件：仅接 TX/RX 不接 GND 是常见通信失败原因；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **GND 共地** 支持编程器与目标板必须共地；边界条件：仅接 TX/RX 不接 GND 是常见通信失败原因；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-avr-toolchain-pinout-002](./r01-avr-toolchain-pinout-002.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 引脚映射速查表：UART: TXD / RXD（Arduino U](./r01-avr-toolchain-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 引脚映射速查表：ADC/模拟输入（AVR 工具链/熔丝/ISP）（](./r01-avr-toolchain-pinout-008.md)

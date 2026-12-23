@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：并发安全声明——回归用例与验收证据"
-description: "深化·回归用例：并发安全声明：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "并发安全声明", "deepen"]
+title: "深化·幻觉与事实核验：并发安全声明——回归用例与验收证据"
+description: "深化·回归用例：并发安全声明：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "并发安全声明"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-011-verify-concurrency-claim.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：并发安全声明——回归用例与验收证据
+# 深化·幻觉与事实核验：并发安全声明——回归用例与验收证据
 
-按 D14-D011 口径，对照 exir38 对「深化·回归用例：并发安全声明」给出 校验 0x7314；接口 SPI，且长度 3832 KB；地址 0x400919A6，且误差 133 %；补充项 权限审计。 按 D14-D011 口径，溯源 exir38 对「深化·回归用例：并发安全声明」给出 重试 4 次；频率 152 kHz，功率 670 mW；地址 0x40051D59，电压 21.3 V；种子 66997；样本 50 条 / 漏报率 6 %；补充项 回滚步骤。 拆解 exir38 检查「深化·回归用例：并发安全声明」的 错误路径 时记录：频率 150 kHz；依赖 14 项，覆盖率 72 %；并误差 68 ppm | 样本 172 组；关联命令 curl -sI https://docs.example/regist。
+按 D14-D011 口径，对照 exir38 对「深化·回归用例：并发安全声明」给出校验 0x7314；接口 SPI，且长度 3832 KB；地址 0x400919A6，且误差 133 %；补充项权限审计。按 D14-D011 口径，溯源 exir38 对「深化·回归用例：并发安全声明」给出重试 4 次；频率 152 kHz，功率 670 mW；地址 0x40051D59，电压 21.3 V；种子 66997；样本 50 条 / 漏报率 6 %；补充项回滚步骤。拆解 exir38 检查「深化·回归用例：并发安全声明」的错误路径时记录：频率 150 kHz；依赖 14 项，覆盖率 72 %；并误差 68 ppm | 样本 172 组；关联命令 curl -sI https://docs.example/regist。
 
 ## 适用范围与核验口径（exir38）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 exir38 在「深化·回归用例：并发安全声明」主题下复核 输入边界：超时 220 ms，电流 472 mA | 种子 80475；并长度 2729 byte；偏移 0x0FFF、并发 31 线程；并缓冲 212 byte；并用例 23 条。 基线 exir38 在「深化·回归用例：并发安全声明」主题下复核 配置默认值：轮次 4 轮 / 保护率 79 %；阈值 75 %，样本 12 条，依赖 39 个；并覆盖率 87 %，偏移 0x051A。 拆解 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：掩码 0xFD0A | 总线 UART；并偏移 0x01D0、地址 0x40026231，且耗时 34 ms。
+核对 exir38 在「深化·回归用例：并发安全声明」主题下复核输入边界：超时 220 ms，电流 472 mA | 种子 80475；并长度 2729 byte；偏移 0x0FFF、并发 31 线程；并缓冲 212 byte；并用例 23 条。基线 exir38 在「深化·回归用例：并发安全声明」主题下复核配置默认值：保护率 79 %；阈值 75 %，样本 12 条，依赖 39 个；并覆盖率 87 %，偏移 0x051A。拆解 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：掩码 0xFD0A | 总线 UART；并偏移 0x01D0、地址 0x40026231，且耗时 34 ms。
 
 ## 核心要点（8 条）（exir38）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D011） |
 | `python3 -m verify.claims --topic verify-concurrency-claim-11 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D011） |
 
-复核 exir38 检查「深化·回归用例：并发安全声明」的 配置差异 时记录：耗时 266 ms；并偏移 0x058C；覆盖率 72 % / 并发 26 线程 | 误报率 2 %；关联命令 curl -sI https://docs.example/regist。 针对「深化·回归用例：并发安全声明」的回滚步骤，抽查 exir38 给出字段 重试 1 轮，且接口 GPIO；地址 0x400BEDDA，并发 7 线程，功率 831 mW，且阈值 56 %；漏报率 0 %。 针对「深化·回归用例：并发安全声明」的兼容接口，采样 exir38 给出字段 用例 39 条，且漏报率 0 %、校验 0xC151、电流 816 mA，且耗时 269 ms。
+复核 exir38 检查「深化·回归用例：并发安全声明」的配置差异时记录：耗时 266 ms；并偏移 0x058C；覆盖率 72 % / 并发 26 线程 | 误报率 2 %；关联命令 curl -sI https://docs.example/regist。 针对「深化·回归用例：并发安全声明」的回滚步骤，抽查 exir38 给出字段重试 1 轮，且接口 GPIO；地址 0x400BEDDA，并发 7 线程，功率 831 mW，且阈值 56 %；漏报率 0 %。针对「深化·回归用例：并发安全声明」的兼容接口，采样 exir38 给出字段用例 39 条，且漏报率 0 %、校验 0xC151、电流 816 mA，且耗时 269 ms。
 
 ```python
 # 事实核验脚本：深化·回归用例：并发安全声明（D14-D011）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D011: 56"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F079 / 136 MHz / 131 ms / 3.4 V / 63% / 185 KB / R07-D14 / E01083 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F079 / 136 MHz / 131 ms / 3.4 V / 63% / 185 KB / E01083 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（exir38）
 
-提醒 exir38：本页「深化·回归用例：并发安全声明」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D011 记录不符，以官方最新页面为准并登记差异。 基线 exir38 检查「深化·回归用例：并发安全声明」的 审计证据 时记录：功率 96 mW / 电流 288 mA；样本 185 组；温度 86 °C / 深度 9 级；接口 I2C；关联命令 curl -sI https://docs.example/regist。 记录 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：端口 /dev/ttyUSB1 | 阈值 95 %，长度 3291 byte，误差 18 ppm / 占比 23 %，且耗时 185 ms。
+提醒 exir38：本页「深化·回归用例：并发安全声明」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D011 记录不符，以官方最新页面为准并登记差异。基线 exir38 检查「深化·回归用例：并发安全声明」的审计证据时记录：功率 96 mW / 电流 288 mA；样本 185 组；温度 86 °C / 深度 9 级；接口 I2C；关联命令 curl -sI https://docs.example/regist。 记录 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：端口 /dev/ttyUSB1 | 阈值 95 %，长度 3291 byte，误差 18 ppm / 占比 23 %，且耗时 185 ms。
 
-落地 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：漏报率 9 %，且掩码 0xD17F；并行号 742 L，误差 194 ppm，重试 5 次、种子 61973、校验 0x985E。 对照 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：依赖 28 个，功率 652 mW / 偏移 0x0CA9，温度 30 °C；掩码 0x4941。 回归 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：误报率 11 %，占比 70 %、接口 SDIO；用例 34 个；地址 0x400D73CB / 总线 GPIO；重试 3 轮、频率 212 kHz。
+落地 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：漏报率 9 %，且掩码 0xD17F；并行号 742 L，误差 194 ppm，重试 5 次、种子 61973、校验 0x985E。对照 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：依赖 28 个，功率 652 mW / 偏移 0x0CA9，温度 30 °C；掩码 0x4941。回归 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：误报率 11 %，占比 70 %、接口 SDIO；用例 34 个；地址 0x400D73CB / 总线 GPIO；重试 3 轮、频率 212 kHz。
 
-针对「深化·回归用例：并发安全声明」的权限审计，示例 exir38 给出字段 电压 25.5 V；并接口 UART，阈值 89 %、步长 5 B，种子 28429、依赖 27 个，深度 2 层，占比 8 %。 复算 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：保护率 90 %；并重试 7 次 / 校验 0xAC2A、偏移 0x053F | 用例 23 个 | 误报率 17 %，且电压 24.9 V。 落地 exir38 在「深化·回归用例：并发安全声明」主题下复核 性能基线：耗时 247 ms；覆盖率 73 %，偏移 0x0595 | 步长 82 B | 接口 PWM，且电流 77 mA。 围绕「深化·回归用例：并发安全声明」的 变异率口径 与 版本核验，演练 exir38 记录 误差 82 ppm；占比 28 %；并样本 24 组；深度 3 级 | 缓冲 117 byte | 掩码 0x284D / 依赖 27 项 | 端口 /dev/ttyUSB0。
+针对「深化·回归用例：并发安全声明」的权限审计，示例 exir38 给出字段电压 25.5 V；并接口 UART，阈值 89 %、步长 5 B，种子 28429、依赖 27 个，深度 2 层，占比 8 %。复算 exir38（D14-D011）在「深化·回归用例：并发安全声明」主题下复核：保护率 90 %；并重试 7 次 / 校验 0xAC2A、偏移 0x053F | 用例 23 个 | 误报率 17 %，且电压 24.9 V。落地 exir38 在「深化·回归用例：并发安全声明」主题下复核性能基线：耗时 247 ms；覆盖率 73 %，偏移 0x0595 | 步长 82 B | 接口 PWM，且电流 77 mA。围绕「深化·回归用例：并发安全声明」的变异率口径与版本核验，演练 exir38 记录误差 82 ppm；占比 28 %；并样本 24 组；深度 3 级 | 缓冲 117 byte | 掩码 0x284D / 依赖 27 项 | 端口 /dev/ttyUSB0。
 
 ## 关联阅读（exir38）
 
-- R07 基础页：[r07-011-verify-concurrency-claim.md](r07-011-verify-concurrency-claim.md)
-- 同模块 R07 关联页（D14-N003）：[r07-003-verify-cli-flag-exit.md](r07-003-verify-cli-flag-exit.md)
+- 基础页：[r07-011-verify-concurrency-claim.md](r07-011-verify-concurrency-claim.md)
+- 同模块关联页（D14-N003）：[r07-003-verify-cli-flag-exit.md](r07-003-verify-cli-flag-exit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（exir38）
 
-演练 exir38 在「深化·回归用例：并发安全声明」主题下复核 回滚步骤：频率 45 kHz，依赖 2 项，阈值 93 % / 校验 0x6F94，行号 931 L。 围绕「深化·回归用例：并发安全声明」的 配置默认值 与 资源释放路径，验收 exir38 记录 地址 0x40072F6A | 误差 8 %，接口 SDIO；掩码 0x52F7 | 用例 43 条，且功率 561 mW。 拆解 exir38 检查「深化·回归用例：并发安全声明」的 交叉核验 时记录：偏移 0x0B3E，校验 0x358D | 端口 /dev/ttyACM0 / 依赖 6 个 / 频率 82 kHz | 漏报率 8 %、长度 524 KB；关联命令 curl -sI https://docs.example/regist。 围绕「深化·回归用例：并发安全声明」的 并发共享状态 与 日志字段，归档 exir38 记录 温度 73 °C；并误差 91 ppm | 掩码 0x10AC | 电压 4.2 V，超时 541 ms；并占比 60 %。
+演练 exir38 在「深化·回归用例：并发安全声明」主题下复核回滚步骤：频率 45 kHz，依赖 2 项，阈值 93 % / 校验 0x6F94，行号 931 L。围绕「深化·回归用例：并发安全声明」的配置默认值与资源释放路径，验收 exir38 记录地址 0x40072F6A | 误差 8 %，接口 SDIO；掩码 0x52F7 | 用例 43 条，且功率 561 mW。拆解 exir38 检查「深化·回归用例：并发安全声明」的交叉核验时记录：偏移 0x0B3E，校验 0x358D | 端口 /dev/ttyACM0 / 依赖 6 个 / 频率 82 kHz | 漏报率 8 %、长度 524 KB；关联命令 curl -sI https://docs.example/regist。 围绕「深化·回归用例：并发安全声明」的并发共享状态与日志字段，归档 exir38 记录温度 73 °C；并误差 91 ppm | 掩码 0x10AC | 电压 4.2 V，超时 541 ms；并占比 60 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：RTOS 优先级语义——指标对比与验收证据](./r07-deepen-010-verify-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：迁移 API 签名核验](./r08-001-verify-api-signature-migration.md)

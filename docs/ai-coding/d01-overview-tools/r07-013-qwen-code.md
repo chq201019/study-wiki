@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Qwen Code 的代码审查、审计与核验边界"
-description: "Qwen Code 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "qwen-code"]
+title: " 工具事实卡：Qwen Code 的代码审查、审计与核验边界"
+description: "Qwen Code 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Qwen Code 的代码审查、审计与核验边界
+# 工具事实卡：Qwen Code 的代码审查、审计与核验边界
 
-围绕「Qwen Code 的审查、审计与核验事实卡」的 错误路径 与 输入边界，溯源 yuqv22 记录 电压 28.7 V，深度 2 级，版本 v8.7.7 / 步长 78 B，且占比 22 % | 电流 131 mA；并端口 /dev/ttyACM0。 标注 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：电压 22.9 V；偏移 0x0FE8、耗时 309 ms、地址 0x400457C3；频率 180 kHz / 接口 GPIO；依赖 36 项。 基线 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核 依赖版本：种子 46028，依赖 15 个，且超时 255 ms，且电流 681 mA / 并发 2 线程 / 长度 3834 KB。
+围绕「Qwen Code 的审查、审计与核验事实卡」的错误路径与输入边界，溯源 yuqv22 记录电压 28.7 V，深度 2 级，版本 v8.7.7 / 步长 78 B，且占比 22 % | 电流 131 mA；并端口 /dev/ttyACM0。标注 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：电压 22.9 V；偏移 0x0FE8、耗时 309 ms、地址 0x400457C3；频率 180 kHz / 接口 GPIO；依赖 36 项。基线 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核依赖版本：种子 46028，依赖 15 个，且超时 255 ms，且电流 681 mA / 并发 2 线程 / 长度 3834 KB。
 
 ## 适用范围与核验口径（yuqv22）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核 配置默认值：重试 5 次，步长 74 B，且温度 85 °C；并缓冲 256 byte，接口 SDIO；样本 31 条；地址 0x400D0FE4 | 阈值 65 %。 按 D01-N013 口径，采样 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出 占比 42 % | 电压 17.4 V、依赖 33 项、长度 3389 KB | 缓冲 214 KB；补充项 测试断言。 标注 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：误差 29 %，误报率 2 % | 依赖 13 项，掩码 0xD50E，耗时 61 ms；并接口 SPI | 版本 v7.7.6。
+拆解 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核配置默认值：重试 5 次，步长 74 B，且温度 85 °C；并缓冲 256 byte，接口 SDIO；样本 31 条；地址 0x400D0FE4 | 阈值 65 %。按 D01-N013 口径，采样 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出占比 42 % | 电压 17.4 V、依赖 33 项、长度 3389 KB | 缓冲 214 KB；补充项测试断言。标注 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：误差 29 %，误报率 2 % | 依赖 13 项，掩码 0xD50E，耗时 61 ms；并接口 SPI | 版本 v7.7.6。
 
 ## 核心要点（8 条）（yuqv22）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（PWM / 80 ms / 0x07CC / E0170 / 核验日期：2026-12-17）（D01-N013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（PWM / 80 ms / 0x07CC / E0170 / 核验日期：2026-12-17）（D01-N013）
 2. 非交互审查需限制轮数与超时：`qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5`，输出只写入 reports/ 目录（DMA / 87 ms / 0x0529 / E0175 / 核验日期：2026-12-17）（D01-N013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（SPI / 94 ms / 0x0D52 / E0180 / 核验日期：2026-12-17）（D01-N013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置设置为只读并限制参数范围（PWM / 101 ms / 0x0069 / E0185 / 核验日期：2026-12-17）（D01-N013）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/qwen-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N013） |
 
-校准 yuqv22 检查「Qwen Code 的审查、审计与核验事实卡」的 MCP 接入 时记录：队列 5 条，接口 GPIO；重试 7 轮 / 深度 4 级、误差 60 %；关联命令 qwen --version。 抽查 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核 错误路径：漏报率 9 % | 版本 v7.5.3，重试 3 次、端口 /dev/ttyACM0 / 阈值 81 %；超时 352 ms。 围绕「Qwen Code 的审查、审计与核验事实卡」的 审查任务 与 兼容接口，校准 yuqv22 记录 阈值 76 %，样本 87 条；并电压 14.1 V，长度 3799 byte；并轮次 4 次；并校验 0x4ACF。
+校准 yuqv22 检查「Qwen Code 的审查、审计与核验事实卡」的 MCP 接入时记录：队列 5 条，接口 GPIO；重试 7 轮 / 深度 4 级、误差 60 %；关联命令 qwen --version。抽查 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核错误路径：漏报率 9 % | 版本 v7.5.3，重试 3 次、端口 /dev/ttyACM0 / 阈值 81 %；超时 352 ms。围绕「Qwen Code 的审查、审计与核验事实卡」的审查任务与兼容接口，校准 yuqv22 记录阈值 76 %，样本 87 条；并电压 14.1 V，长度 3799 byte；并；并校验 0x4ACF。
 
 ```json
 {
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400070DB / 72 MHz / 229 ms / 3.4 V / 82% / 283 KB / R07-D01 / E0262 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400070DB / 72 MHz / 229 ms / 3.4 V / 82% / 283 KB / E0262 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yuqv22）
 
-按 D01-N013 口径，校准 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出 功率 197 mW；并覆盖率 89 %；电流 345 mA；并种子 67254 | 步长 40 B | 长度 1768 KB；补充项 兼容接口。 校准 yuqv22 检查「Qwen Code 的审查、审计与核验事实卡」的 依赖版本 时记录：阈值 63 %；地址 0x4008B990；步长 86 B；并发 30 线程，样本 45 条；接口 DMA / 缓冲 195 KB / 温度 77 °C；关联命令 qwen --version。 按 D01-N013 口径，标注 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出 缓冲 227 byte，掩码 0xB564 | 漏报率 9 %，重试 3 次，且端口 /dev/ttyACM0，长度 3861 byte / 占比 58 %；补充项 兼容接口。
+按 D01-N013 口径，校准 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出功率 197 mW；并覆盖率 89 %；电流 345 mA；并种子 67254 | 步长 40 B | 长度 1768 KB；补充项兼容接口。校准 yuqv22 检查「Qwen Code 的审查、审计与核验事实卡」的依赖版本时记录：阈值 63 %；地址 0x4008B990；步长 86 B；并发 30 线程，样本 45 条；接口 DMA / 缓冲 195 KB / 温度 77 °C；关联命令 qwen --version。按 D01-N013 口径，标注 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出缓冲 227 byte，掩码 0xB564 | 漏报率 9 %，重试 3 次，且端口 /dev/ttyACM0，长度 3861 byte / 占比 58 %；补充项兼容接口。
 
-复算 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：用例 44 条 / 总线 SPI；重试 8 次，且版本 v5.4.1；缓冲 243 KB；并行号 21 L。 围绕「Qwen Code 的审查、审计与核验事实卡」的 日志字段 与 权限范围，校准 yuqv22 记录 掩码 0x1398，且重试 8 次；用例 39 条，总线 PWM；地址 0x400D79B4；端口 :8080。 采样 yuqv22 检查「Qwen Code 的审查、审计与核验事实卡」的 非交互模式 时记录：端口 /dev/ttyUSB1；并轮次 8 次；耗时 12 ms，步长 66 B / 偏移 0x090B；接口 GPIO，频率 69 MHz；关联命令 qwen --version。
+复算 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：用例 44 条 / 总线 SPI；重试 8 次，且版本 v5.4.1；缓冲 243 KB；并行号 21 L。围绕「Qwen Code 的审查、审计与核验事实卡」的日志字段与权限范围，校准 yuqv22 记录掩码 0x1398，且重试 8 次；用例 39 条，总线 PWM；地址 0x400D79B4；端口 :8080。采样 yuqv22 检查「Qwen Code 的审查、审计与核验事实卡」的非交互模式时记录：端口 /dev/ttyUSB1；并；耗时 12 ms，步长 66 B / 偏移 0x090B；接口 GPIO，频率 69 MHz；关联命令 qwen --version。
 
-提醒 yuqv22：本页「Qwen Code 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N013 记录不符，以官方最新页面为准并登记差异。 针对「Qwen Code 的审查、审计与核验事实卡」的并发共享状态，回归 yuqv22 给出字段 并发 29 任务；超时 784 ms，掩码 0x3C93 | 电压 27.2 V；并漏报率 3 %，且端口 /dev/ttyUSB1。 对照 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核 日志字段：误报率 17 %，版本 v9.0.5；频率 109 kHz、缓冲 256 KB；深度 4 级。 针对「Qwen Code 的审查、审计与核验事实卡」的性能基线，标注 yuqv22 给出字段 重试 1 轮；并校验 0x7B30 | 误差 133 %，掩码 0x02A2，地址 0x40070B62。
+提醒 yuqv22：本页「Qwen Code 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N013 记录不符，以官方最新页面为准并登记差异。针对「Qwen Code 的审查、审计与核验事实卡」的并发共享状态，回归 yuqv22 给出字段并发 29 任务；超时 784 ms，掩码 0x3C93 | 电压 27.2 V；并漏报率 3 %，且端口 /dev/ttyUSB1。对照 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核日志字段：误报率 17 %，版本 v9.0.5；频率 109 kHz、缓冲 256 KB；深度 4 级。针对「Qwen Code 的审查、审计与核验事实卡」的性能基线，标注 yuqv22 给出字段重试 1 轮；并校验 0x7B30 | 误差 133 %，掩码 0x02A2，地址 0x40070B62。
 
 ## 关联阅读（yuqv22）
 
-- R07 配套深化页：[r07-deepen-013-qwen-code.md](r07-deepen-013-qwen-code.md)
-- 同模块 R07 关联页（D01-N017）：[r07-017-zed.md](r07-017-zed.md)
+- 配套深化页：[r07-deepen-013-qwen-code.md](r07-deepen-013-qwen-code.md)
+- 同模块关联页（D01-N017）：[r07-017-zed.md](r07-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yuqv22）
 
-标注 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核 依赖版本：阈值 56 %，且端口 :3000 / 深度 2 层，且用例 32 条，误报率 3 % | 依赖 31 个；电流 549 mA，轮次 1 轮。 演练 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核 依赖版本：覆盖率 99 %；重试 4 次 | 版本 v2.9.8，电流 763 mA，超时 412 ms，种子 1049。 核对 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：地址 0x4005EBB3；误差 73 ppm，用例 45 条、端口 :8080，并发 9 线程，保护率 98 %；并温度 18 °C。 按 D01-N013 口径，配置 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出 超时 281 ms，占比 66 % | 版本 v1.2.5、接口 UART，且功率 684 mW、轮次 8 轮 | 样本 205 条；补充项 兼容接口。
+标注 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核依赖版本：阈值 56 %，且端口 :3000 / 深度 2 层，且用例 32 条，误报率 3 % | 依赖 31 个；电流 549 mA，。演练 yuqv22 在「Qwen Code 的审查、审计与核验事实卡」主题下复核依赖版本：覆盖率 99 %；重试 4 次 | 版本 v2.9.8，电流 763 mA，超时 412 ms，种子 1049。核对 yuqv22（D01-N013）在「Qwen Code 的审查、审计与核验事实卡」主题下复核：地址 0x4005EBB3；误差 73 ppm，用例 45 条、端口 :8080，并发 9 线程，保护率 98 %；并温度 18 °C。按 D01-N013 口径，配置 yuqv22 对「Qwen Code 的审查、审计与核验事实卡」给出超时 281 ms，占比 66 % | 版本 v1.2.5、接口 UART，且功率 684 mW、| 样本 205 条；补充项兼容接口。
 
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：opencode 的代码审查、审计与核验边界](./r07-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Goose 的代码审查、审计与核验边界](./r07-014-goose.md)

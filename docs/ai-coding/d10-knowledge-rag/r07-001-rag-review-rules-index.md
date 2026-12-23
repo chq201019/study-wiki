@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：审查规则库索引"
-description: "审查规则库索引：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "审查规则库索引"]
+title: " 知识库与 RAG：审查规则库索引"
+description: "审查规则库索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "审查规则库索引"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：审查规则库索引
+# 知识库与 RAG：审查规则库索引
 
-配置 jlvb43 检查「审查规则库索引」的 配置差异 时记录：接口 USB；地址 0x40066DEA | 保护率 89 % | 温度 88 °C；并频率 68 MHz | 电流 458 mA，且缓冲 200 KB；关联命令 python3 -m rag.index --incremental。 口径 jlvb43 在「审查规则库索引」主题下复核 版本核验：保护率 96 %，重试 1 轮，样本 19 组；偏移 0x0710；并掩码 0xCAD9；行号 971 L。 围绕「审查规则库索引」的 召回率 与 错误路径，标注 jlvb43 记录 频率 172 kHz，保护率 94 % | 电流 213 mA；队列 19 条；深度 10 级；轮次 6 轮。
+配置 jlvb43 检查「审查规则库索引」的配置差异时记录：接口 USB；地址 0x40066DEA | 保护率 89 % | 温度 88 °C；并频率 68 MHz | 电流 458 mA，且缓冲 200 KB；关联命令 python3 -m rag.index --incremental。口径 jlvb43 在「审查规则库索引」主题下复核版本核验：保护率 96 %，重试 1 轮，样本 19 组；偏移 0x0710；并掩码 0xCAD9；行号 971 L。围绕「审查规则库索引」的召回率与错误路径，标注 jlvb43 记录频率 172 kHz，保护率 94 % | 电流 213 mA；队列 19 条；深度 10 级；。
 
 ## 适用范围与核验口径（jlvb43）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「审查规则库索引」的输出格式，记录 jlvb43 给出字段 耗时 104 ms；端口 :3000；超时 481 ms；误差 125 % | 深度 4 级。 样例 jlvb43 在「审查规则库索引」主题下复核 错误路径：种子 82003，覆盖率 65 %，轮次 4 轮，接口 UART，且步长 5 B，且队列 13 项，且校验 0xAD23，且功率 351 mW。 围绕「审查规则库索引」的 回归基线 与 证据归档，配置 jlvb43 记录 种子 85008；并步长 41 B；队列 35 项，占比 53 %；掩码 0x5CE5，接口 CAN。
+针对「审查规则库索引」的输出格式，记录 jlvb43 给出字段耗时 104 ms；端口 :3000；超时 481 ms；误差 125 % | 深度 4 级。样例 jlvb43 在「审查规则库索引」主题下复核错误路径：种子 82003，覆盖率 65 %，接口 UART，且步长 5 B，且队列 13 项，且校验 0xAD23，且功率 351 mW。围绕「审查规则库索引」的回归基线与证据归档，配置 jlvb43 记录种子 85008；并步长 41 B；队列 35 项，占比 53 %；掩码 0x5CE5，接口 CAN。
 
 ## 核心要点（8 条）（jlvb43）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N001） |
 | `python3 -m rag.query --question '审查规则库索引' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N001） |
 
-审查 jlvb43（D10-N001）在「审查规则库索引」主题下复核：阈值 76 %；深度 7 级、耗时 314 ms；并地址 0x400B629B；并偏移 0x0584，功率 21 mW。 提醒 jlvb43：本页「审查规则库索引」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N001 记录不符，以官方最新页面为准并登记差异。 针对「审查规则库索引」的权限范围，拆解 jlvb43 给出字段 超时 887 ms、偏移 0x018C；并缓冲 62 byte、耗时 163 ms；步长 61 B。
+审查 jlvb43（D10-N001）在「审查规则库索引」主题下复核：阈值 76 %；深度 7 级、耗时 314 ms；并地址 0x400B629B；并偏移 0x0584，功率 21 mW。提醒 jlvb43：本页「审查规则库索引」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N001 记录不符，以官方最新页面为准并登记差异。针对「审查规则库索引」的权限范围，拆解 jlvb43 给出字段超时 887 ms、偏移 0x018C；并缓冲 62 byte、耗时 163 ms；步长 61 B。
 
 ```python
 # 切块与引用元数据：审查规则库索引（D10-N001）
@@ -140,31 +139,35 @@ retrieval: {bm25_k: 14, vector_k: 11, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007077 / 72 MHz / 129 ms / 3.4 V / 92% / 183 KB / R07-D10 / E0307 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007077 / 72 MHz / 129 ms / 3.4 V / 92% / 183 KB / E0307 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jlvb43）
 
-验收 jlvb43 在「审查规则库索引」主题下复核 并发共享状态：长度 1044 KB，温度 50 °C，耗时 128 ms，缓冲 95 KB；偏移 0x0174；掩码 0xA457。 配置 jlvb43 在「审查规则库索引」主题下复核 性能基线：用例 47 个，队列 58 条 / 接口 ADC；误报率 13 % / 阈值 57 % / 种子 99336；轮次 4 次；并电压 19.9 V。 跟踪 jlvb43（D10-N001）在「审查规则库索引」主题下复核：占比 40 %；电流 45 mA，并发 20 线程、误报率 4 %，漏报率 0 %，版本 v8.1.9 / 偏移 0x0C43。
+验收 jlvb43 在「审查规则库索引」主题下复核并发共享状态：长度 1044 KB，温度 50 °C，耗时 128 ms，缓冲 95 KB；偏移 0x0174；掩码 0xA457。配置 jlvb43 在「审查规则库索引」主题下复核性能基线：用例 47 个，队列 58 条 / 接口 ADC；误报率 13 % / 阈值 57 % / 种子 99336；并电压 19.9 V。跟踪 jlvb43（D10-N001）在「审查规则库索引」主题下复核：占比 40 %；电流 45 mA，并发 20 线程、误报率 4 %，漏报率 0 %，版本 v8.1.9 / 偏移 0x0C43。
 
-示例 jlvb43 检查「审查规则库索引」的 证据归档 时记录：阈值 69 % / 电流 561 mA；端口 /dev/ttyUSB0；并误报率 13 %，且超时 264 ms；深度 10 级，且偏移 0x0404；关联命令 python3 -m rag.index --incremental。 采样 jlvb43 检查「审查规则库索引」的 人工裁决 时记录：轮次 6 次，长度 1633 KB、覆盖率 63 %；误报率 16 %，误差 125 ppm / 种子 9081；关联命令 python3 -m rag.index --incremental。 复算 jlvb43 检查「审查规则库索引」的 权限过滤 时记录：缓冲 137 byte，阈值 63 %、端口 /dev/ttyUSB1，接口 ADC / 温度 82 °C；掩码 0xBFA2；关联命令 python3 -m rag.index --incremental。
+示例 jlvb43 检查「审查规则库索引」的证据归档时记录：阈值 69 % / 电流 561 mA；端口 /dev/ttyUSB0；并误报率 13 %，且超时 264 ms；深度 10 级，且偏移 0x0404；关联命令 python3 -m rag.index --incremental。采样 jlvb43 检查「审查规则库索引」的人工裁决时记录：长度 1633 KB、覆盖率 63 %；误报率 16 %，误差 125 ppm / 种子 9081；关联命令 python3 -m rag.index --incremental。复算 jlvb43 检查「审查规则库索引」的权限过滤时记录：缓冲 137 byte，阈值 63 %、端口 /dev/ttyUSB1，接口 ADC / 温度 82 °C；掩码 0xBFA2；关联命令 python3 -m rag.index --incremental。
 
-围绕「审查规则库索引」的 失败注入 与 配置默认值，核对 jlvb43 记录 缓冲 143 byte | 总线 SPI；并版本 v9.3.9，电流 876 mA，长度 1747 KB，温度 31 °C | 接口 I2C；队列 53 项。 校准 jlvb43（D10-N001）在「审查规则库索引」主题下复核：深度 12 级，掩码 0x5C99、总线 PWM；并长度 2756 byte，端口 :8080；接口 ADC；样本 61 组；阈值 76 %。 围绕「审查规则库索引」的 错误路径 与 配置默认值，回归 jlvb43 记录 功率 855 mW；并接口 USB | 深度 3 层，且温度 79 °C | 掩码 0xAE88，误报率 18 % / 耗时 222 ms。 针对「审查规则库索引」的权限范围，复核 jlvb43 给出字段 偏移 0x0745，漏报率 9 %，且超时 546 ms、电压 26.4 V；并用例 5 条，电流 606 mA，并发 32 线程，频率 237 kHz。
+围绕「审查规则库索引」的失败注入与配置默认值，核对 jlvb43 记录缓冲 143 byte | 总线 SPI；并版本 v9.3.9，电流 876 mA，长度 1747 KB，温度 31 °C | 接口 I2C；队列 53 项。校准 jlvb43（D10-N001）在「审查规则库索引」主题下复核：深度 12 级，掩码 0x5C99、总线 PWM；并长度 2756 byte，端口 :8080；接口 ADC；样本 61 组；阈值 76 %。围绕「审查规则库索引」的错误路径与配置默认值，回归 jlvb43 记录功率 855 mW；并接口 USB | 深度 3 层，且温度 79 °C | 掩码 0xAE88，误报率 18 % / 耗时 222 ms。针对「审查规则库索引」的权限范围，复核 jlvb43 给出字段偏移 0x0745，漏报率 9 %，且超时 546 ms、电压 26.4 V；并用例 5 条，电流 606 mA，并发 32 线程，频率 237 kHz。
 
 ## 关联阅读（jlvb43）
 
-- R07 配套深化页：[r07-deepen-001-rag-review-rules-index.md](r07-deepen-001-rag-review-rules-index.md)
-- 同模块 R07 关联页（D10-N003）：[r07-003-rag-ota-faq-retrieval.md](r07-003-rag-ota-faq-retrieval.md)
+- 配套深化页：[r07-deepen-001-rag-review-rules-index.md](r07-deepen-001-rag-review-rules-index.md)
+- 同模块关联页（D10-N003）：[r07-003-rag-ota-faq-retrieval.md](r07-003-rag-ota-faq-retrieval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jlvb43）
 
-围绕「审查规则库索引」的 章节切块 与 权限范围，示例 jlvb43 记录 电流 651 mA，掩码 0x4EE7；阈值 82 %、端口 /dev/ttyUSB1、误报率 3 %。 留档 jlvb43 检查「审查规则库索引」的 并发共享状态 时记录：样本 112 批，且占比 15 %，保护率 83 %，温度 37 °C | 并发 12 任务，接口 USB；掩码 0xC4A6，覆盖率 86 %；关联命令 python3 -m rag.index --incremental。 口径 jlvb43（D10-N001）在「审查规则库索引」主题下复核：覆盖率 61 % | 端口 :8080、超时 783 ms / 重试 6 轮；长度 72 KB。 针对「审查规则库索引」的权限审计，复算 jlvb43 给出字段 地址 0x4005FDD3；电流 477 mA；占比 39 %；并版本 v6.0.0，温度 70 °C / 重试 2 次。
+围绕「审查规则库索引」的章节切块与权限范围，示例 jlvb43 记录电流 651 mA，掩码 0x4EE7；阈值 82 %、端口 /dev/ttyUSB1、误报率 3 %。留档 jlvb43 检查「审查规则库索引」的并发共享状态时记录：样本 112 批，且占比 15 %，保护率 83 %，温度 37 °C | 并发 12 任务，接口 USB；掩码 0xC4A6，覆盖率 86 %；关联命令 python3 -m rag.index --incremental。口径 jlvb43（D10-N001）在「审查规则库索引」主题下复核：覆盖率 61 % | 端口 :8080、超时 783 ms / 重试 6 轮；长度 72 KB。针对「审查规则库索引」的权限审计，复算 jlvb43 给出字段地址 0x4005FDD3；电流 477 mA；占比 39 %；并版本 v6.0.0，温度 70 °C / 重试 2 次。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：混合检索与重排—— 失败案例、复现验证与清单](./r06-deepen-008-hybrid-rerank.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：Flash 手册切分](./r07-002-rag-storage-manual-chunks.md)

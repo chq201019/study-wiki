@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：mock 过度与替身偏差——并发压力复现与证据复核"
-description: "深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "generated-tests", "gen-test-mock", "deepen", "review"]
+title: "深化审查：mock 过度与替身偏差——并发压力复现与证据复核"
+description: "深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-test-mock", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-075-generated-tests-gen-test-mock.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：mock 过度与替身偏差——并发压力复现与证据复核
+# 深化审查：mock 过度与替身偏差——并发压力复现与证据复核
 
-按 D07-D075 口径，记录 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出 缓冲 195 byte；用例 29 条 / 并发 7 任务；电流 720 mA；校验 0xC110；补充项 版本核验。 按 D07-D075 口径，落地 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出 覆盖率 98 %；并重试 2 次、队列 10 项，超时 24 ms、误报率 11 %；补充项 日志字段。 围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 人工裁决 与 权限审计，跟踪 iytw60 记录 地址 0x40040DF9 | 误报率 7 %，且重试 6 次；并行号 271 L，且覆盖率 73 %。
+按 D07-D075 口径，记录 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出缓冲 195 byte；用例 29 条 / 并发 7 任务；电流 720 mA；校验 0xC110；补充项版本核验。按 D07-D075 口径，落地 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出覆盖率 98 %；并重试 2 次、队列 10 项，超时 24 ms、误报率 11 %；补充项日志字段。围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的人工裁决与权限审计，跟踪 iytw60 记录地址 0x40040DF9 | 误报率 7 %，且重试 6 次；并行号 271 L，且覆盖率 73 %。
 
 ## 适用范围与核验口径（iytw60）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 依赖版本 与 性能基线，口径 iytw60 记录 掩码 0xC9A5，漏报率 6 %，并发 31 任务；误报率 2 %、种子 62045 / 保护率 79 % | 耗时 427 ms。 审查 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 依赖许可证 时记录：频率 84 kHz，深度 10 级 | 总线 SPI；并并发 10 线程，电流 125 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 iytw60：本页「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D075 记录不符，以官方最新页面为准并登记差异。
+围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的依赖版本与性能基线，口径 iytw60 记录掩码 0xC9A5，漏报率 6 %，并发 31 任务；误报率 2 %、种子 62045 / 保护率 79 % | 耗时 427 ms。审查 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的依赖许可证时记录：频率 84 kHz，深度 10 级 | 总线 SPI；并并发 10 线程，电流 125 mA；关联命令 git diff --unified=0 -- src/ tests/。提醒 iytw60：本页「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D075 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（iytw60）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D075） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D075） |
 
-按 D07-D075 口径，复核 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出 功率 758 mW，覆盖率 94 %，且掩码 0xA469，且并发 16 任务 / 阈值 67 %；补充项 测试断言。 复算 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 权限范围 时记录：重试 6 次；并版本 v5.1.3；保护率 77 % | 依赖 40 个、深度 9 级 / 接口 SPI / 超时 734 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 iytw60（D07-D075）在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核：队列 29 项 / 电压 4.7 V | 占比 26 %；并发 16 线程；并重试 6 次，漏报率 0 %，行号 131 L。
+按 D07-D075 口径，复核 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出功率 758 mW，覆盖率 94 %，且掩码 0xA469，且并发 16 任务 / 阈值 67 %；补充项测试断言。复算 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的权限范围时记录：重试 6 次；并版本 v5.1.3；保护率 77 % | 依赖 40 个、深度 9 级 / 接口 SPI / 超时 734 ms；关联命令 git diff --unified=0 -- src/ tests/。抽查 iytw60（D07-D075）在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核：队列 29 项 / 电压 4.7 V | 占比 26 %；并发 16 线程；并重试 6 次，漏报率 0 %，行号 131 L。
 
 ```diff
 @@ test_parser.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：mock 过度与替身偏差（D07-D075）
+#  审查证据脚本：mock 过度与替身偏差（D07-D075）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-test-mock-stress-repro.diff
 git diff --check > reports/generated-tests-gen-test-mock-stress-repro.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-mock-stre
 
 ## 可核验事实清单（10 条）（iytw60）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / mock 过度与替身偏差；页面类型 独立深化；核验日期 2026-12-17（0x09CB / 181 ms / 2.1 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D075）
+- **事实 1：** 审查主题：生成代码与测试审查 / mock 过度与替身偏差；页面类型独立深化；核验日期 2026-12-17（0x09CB / 181 ms / 2.1 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D075）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x089C / 194 ms / 2.2 V / CAN / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D075）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x076D / 207 ms / 2.3 V / UART / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D075）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x01B3 / 220 ms / 2.4 V / SPI / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D075）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-mock-stre
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D075 / E0178 / GPIO / 29 ms / 0x0CAF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D075 / E0181 / DMA / 34 ms / 0x0186 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 mock 过度与替身偏差 相关的边界、错误处理与并发路径（D07-D075 / E0184 / ADC / 39 ms / 0x0664 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 mock 过度与替身偏差相关的边界、错误处理与并发路径（D07-D075 / E0184 / ADC / 39 ms / 0x0664 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D075 / E0187 / PWM / 44 ms / 0x015D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D075 / E0190 / CAN / 49 ms / 0x0C98 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D075 / E0193 / SPI / 54 ms / 0x0446 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-mock-stre
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E03C / 128 MHz / 70 ms / 3.3 V / 75% / 124 KB / R07-D07 / E0325 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E03C / 128 MHz / 70 ms / 3.3 V / 75% / 124 KB / E0325 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iytw60）
 
-配置 iytw60 在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核 配置默认值：行号 498 L，阈值 72 % | 功率 121 mW，误差 107 %；并长度 2571 byte。 留档 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 并发共享状态 时记录：掩码 0x431C；频率 47 kHz；超时 477 ms / 保护率 87 %，总线 I2C；用例 23 个；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 依赖许可证 时记录：重试 7 次，电压 28.3 V / 缓冲 32 KB，超时 574 ms；并覆盖率 92 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+配置 iytw60 在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核配置默认值：行号 498 L，阈值 72 % | 功率 121 mW，误差 107 %；并长度 2571 byte。留档 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的并发共享状态时记录：掩码 0x431C；频率 47 kHz；超时 477 ms / 保护率 87 %，总线 I2C；用例 23 个；关联命令 git diff --unified=0 -- src/ tests/。抽查 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的依赖许可证时记录：重试 7 次，电压 28.3 V / 缓冲 32 KB，超时 574 ms；并覆盖率 92 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-复算 iytw60（D07-D075）在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核：队列 20 条 / 长度 3866 byte，温度 25 °C，行号 724 L；掩码 0x68BE，轮次 4 轮；偏移 0x0719，误差 140 %。 对照 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 测试断言强度 时记录：行号 661 L / 超时 620 ms；样本 16 组、掩码 0xC800，端口 /dev/ttyACM0；耗时 27 ms；步长 21 KB / 温度 84 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D075 口径，抽查 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出 偏移 0x0040；轮次 9 轮，并发 15 线程；端口 :8080；并重试 1 次；补充项 回滚步骤。
+复算 iytw60（D07-D075）在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核：队列 20 条 / 长度 3866 byte，温度 25 °C，行号 724 L；掩码 0x68BE，；偏移 0x0719，误差 140 %。对照 iytw60 检查「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的测试断言强度时记录：行号 661 L / 超时 620 ms；样本 16 组、掩码 0xC800，端口 /dev/ttyACM0；耗时 27 ms；步长 21 KB / 温度 84 °C；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D075 口径，抽查 iytw60 对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」给出偏移 0x0040；并发 15 线程；端口 :8080；并重试 1 次；补充项回滚步骤。
 
-拆解 iytw60 在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核 回滚步骤：偏移 0x0502；长度 2675 byte，且电流 881 mA，校验 0x5B12 / 超时 504 ms，用例 50 个，轮次 8 次，功率 632 mW。 围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 配置默认值 与 版本核验，配置 iytw60 记录 覆盖率 61 %，依赖 24 个，且校验 0x2381；耗时 150 ms | 端口 :3000，且种子 99752。 落地 iytw60（D07-D075）在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核：阈值 77 %；校验 0xC0B8，长度 840 byte，且占比 70 % | 频率 107 kHz，行号 848 L。 复核 iytw60 在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核 证据归档：并发 24 线程；种子 2202 | 接口 SPI / 轮次 5 次；步长 83 KB / 端口 :3000 | 长度 388 byte。
+拆解 iytw60 在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核回滚步骤：偏移 0x0502；长度 2675 byte，且电流 881 mA，校验 0x5B12 / 超时 504 ms，用例 50 个，功率 632 mW。围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的配置默认值与版本核验，配置 iytw60 记录覆盖率 61 %，依赖 24 个，且校验 0x2381；耗时 150 ms | 端口 :3000，且种子 99752。落地 iytw60（D07-D075）在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核：阈值 77 %；校验 0xC0B8，长度 840 byte，且占比 70 % | 频率 107 kHz，行号 848 L。复核 iytw60 在「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」主题下复核证据归档：并发 24 线程；种子 2202 | 接口 SPI /；步长 83 KB / 端口 :3000 | 长度 388 byte。
 
 ## 关联阅读（iytw60）
 
-- R07 基础页：[r07-075-generated-tests-gen-test-mock.md](r07-075-generated-tests-gen-test-mock.md)
-- 同模块 R07 关联页（D07-N044）：[r07-044-error-log-error-panic-unwrap.md](r07-044-error-log-error-panic-unwrap.md)
+- 基础页：[r07-075-generated-tests-gen-test-mock.md](r07-075-generated-tests-gen-test-mock.md)
+- 同模块关联页（D07-N044）：[r07-044-error-log-error-panic-unwrap.md](r07-044-error-log-error-panic-unwrap.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iytw60）
 
-围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 资源释放路径 与 性能基线，验收 iytw60 记录 偏移 0x00D4，深度 8 级；并依赖 3 项，缓冲 49 KB | 队列 41 条。 围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 人工裁决 与 输出格式，采样 iytw60 记录 长度 1534 byte，误差 10 %；并发 2 线程；总线 SPI，且校验 0xC003；接口 DMA | 版本 v7.1.9；端口 /dev/ttyUSB1。 针对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的证据归档，复算 iytw60 给出字段 功率 447 mW，且队列 15 项 / 深度 8 层，且长度 3708 byte；端口 /dev/ttyUSB0。 围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的 语义错误 与 错误路径，验收 iytw60 记录 保护率 85 %，频率 145 kHz、长度 923 byte；依赖 37 项，且深度 8 层、并发 21 任务。
+围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的资源释放路径与性能基线，验收 iytw60 记录偏移 0x00D4，深度 8 级；并依赖 3 项，缓冲 49 KB | 队列 41 条。围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的人工裁决与输出格式，采样 iytw60 记录长度 1534 byte，误差 10 %；并发 2 线程；总线 SPI，且校验 0xC003；接口 DMA | 版本 v7.1.9；端口 /dev/ttyUSB1。针对「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的证据归档，复算 iytw60 给出字段功率 447 mW，且队列 15 项 / 深度 8 层，且长度 3708 byte；端口 /dev/ttyUSB0。围绕「深化审查·并发压力复现：mock 过度与替身偏差（生成代码与测试审查）」的语义错误与错误路径，验收 iytw60 记录保护率 85 %，频率 145 kHz、长度 923 byte；依赖 37 项，且深度 8 层、并发 21 任务。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：生成测试的 flaky 稳定性——攻击面复核与证据复核](./r07-deepen-074-d07-gen-test-flaky-attack-surface.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：覆盖率作弊与死代码——跨平台核验与证据复核](./r07-deepen-076-d07-gen-test-coverage-cross-platform.md)

@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO10 (pin 19)（Raspberry Pi Zero 2 W · R01-019）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO10 (pin 19)；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO10 (pin 19)（Raspberry Pi Zero 2 W）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：GPIO10 (pin 19)；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi Zero 2 W / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：GPIO10 (pin 19)（Raspberry Pi Zero 2 W · R01-019）
+# 树莓派 3/4/5/Zero 引脚映射速查表：GPIO10 (pin 19)（Raspberry Pi Zero 2 W）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| GPIO10 (pin 19) | SPI0 MOSI / GPIO | SPI 主出从入；高速时降低 SPI 时钟并缩短排线 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| 3V3 / 5V / GND | 电源与地（pin 1/2/4/6/9/14/17/20/25/30/34/39 等） | 3V3 来自板载稳压，电流有限（Pi 5 约 1A 级，查文档）；5V 引脚直连输入电源；外设共地 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO14 (pin 8) | UART0 TXD / GPIO | 默认串口控制台可能占用；要作普通 UART 需在 config.txt 启用 enable_uart=1 并移除 console=serial0 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| PWM/定时器资源（树莓派 3/4/5/Zero） | BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO22 (pin 15) | GPIO / 通用 | 常用普通 IO；可接按键/传感器（3.3V） | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO8 (pin 24) | SPI0 CE0 / GPIO | SPI 片选 0；SPI 默认 CE0；上拉 10k 防误选 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO10 (pin 19) | SPI0 MOSI / GPIO | SPI 主出从入；高速时降低 SPI 时钟并缩短排线 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| 3V3 / 5V / GND | 电源与地（pin 1/2/4/6/9/14/17/20/25/30/34/39 等） | 3V3 来自板载稳压，电流有限（Pi 5 约 1A 级，查文档）；5V 引脚直连输入电源；外设共地 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO14 (pin 8) | UART0 TXD / GPIO | 默认串口控制台可能占用；要作普通 UART 需在 config.txt 启用 enable_uart=1 并移除 console=serial0 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| PWM/定时器资源（树莓派 3/4/5/Zero） | BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5） 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO22 (pin 15) | GPIO / 通用 | 常用普通 IO；可接按键/传感器（3.3V） | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO8 (pin 24) | SPI0 CE0 / GPIO | SPI 片选 0；SPI 默认 CE0；上拉 10k 防误选 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero 引脚与总线排查片段（R01）
+# 树莓派 3/4/5/Zero 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-排查 树莓派 3/4/5/Zero 的「GPIO10 (pin 19)」问题时，先对照本表确认 Raspberry Pi Zero 2 W 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查树莓派 3/4/5/Zero 的「GPIO10 (pin 19)」问题时，先对照本表确认 Raspberry Pi Zero 2 W 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：SPI 主出从入；高速时降低 SPI 时钟并缩短排线。
 - 边界条件：3V3 来自板载稳压，电流有限（Pi 5 约 1A 级，查文档）；5V 引脚直连输入电源；外设共地。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「GPIO10 (pin 19)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「GPIO10 (pin 19)」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「GPIO10 (pin 19)」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rpi-pinout-002](./r01-rpi-pinout-002.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：电源与去耦（树莓派 3/4/5/Zero）（Ras](./r01-rpi-pinout-018.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：GPIO15 (pin 10)（Raspberry](./r01-rpi-pinout-020.md)

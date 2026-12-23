@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（ESP32-S2-MINI-1 · R03-004）"
-description: "ESP32-S2 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（ESP32-S2-MINI-1）"
+description: "ESP32-S2 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
   - "series/esp32-s2"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
 series: "esp32-s2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（ESP32-S2-MINI-1 · R03-004）
+# ESP32-S2 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（ESP32-S2-MINI-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,15 +38,15 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜I2C 电平转换模块 3.3V/5V 接线**：ESP32-S2（适用 ESP32-S2-MINI-1）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「I2C 电平转换模块 3.3V/5V 接线」（I2C）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **I2C 模块与平台匹配**：ESP32-S2（ESP32-S2-MINI-1）接「I2C 电平转换模块 3.3V/5V 接线」模块前，先核实模块供电/逻辑电平与 3.3 V；GPIO 非 5 V 耐压 一致；I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；信号线以 GPIO8 SDA / GPIO9 SCL（I2C 常用） 与 GPIO21（RMT/I2C 常用） 为候选。
+2. **I2C 模块与平台匹配**：ESP32-S2（ESP32-S2-MINI-1）接「I2C 电平转换模块 3.3V/5V 接线」模块前，先核实模块供电/逻辑电平与 3.3 V；GPIO 非 5 V 耐压一致；I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；信号线以 GPIO8 SDA / GPIO9 SCL（I2C 常用） 与 GPIO21（RMT/I2C 常用） 为候选。
 3. **I2C 电平转换模块 3.3V/5V 接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；实板复验重点 I2C OLED（GPIO8 SDA / GPIO9 SCL） 与 GPIO8 SDA / GPIO9 SCL（I2C 常用） 的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **I2C 电平转换模块 3.3V/5V 接线｜信号线与上拉/终端**：I2C OLED（GPIO8 SDA / GPIO9 SCL）；GPIO8 SDA / GPIO9 SCL（I2C 常用）；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小）。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **I2C 电平转换模块 3.3V/5V 接线｜电平转换与保护**：3.3 V；GPIO 非 5 V 耐压；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 电平转换模块 3.3V/5V 接线｜四类总线接线交叉查验**：同页还需查验 SPI：GPIO45（strapping，VDD_SPI 电压选择）；UART：WS2812 灯带（GPIO21，RMT TX）；CAN：GPIO4 TX / GPIO5 RX（外接 CAN 收发器）；防止同一排针/跳帽并且占用或电平冲突。
 7. **I2C 电平转换模块 3.3V/5V 接线｜典型模块接线示例**：无源蜂鸣器（GPIO18，LEDC/RMT）、WS2812 灯带（GPIO21，RMT TX）、旋转编码器 EC11（GPIO33/34）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
-8. **I2C 电平转换模块 3.3V/5V 接线｜驱动设置与软件配合**：i2c_master_receive() 与 I2C_STATUS_REG 配合设置引脚方向/开漏/上下拉/波特率/模式；ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） 出现时先断线量电平，再查寄存器与日志。
+8. **I2C 电平转换模块 3.3V/5V 接线｜驱动设置与软件配合**：i2c_master_receive 与 I2C_STATUS_REG 配合设置引脚方向/开漏/上下拉/波特率/模式；ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） 出现时先断线量电平，再查寄存器与日志。
 9. **I2C 电平转换模块 3.3V/5V 接线｜时钟/终端/走线约束**：ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **I2C 电平转换模块 3.3V/5V 接线｜多模块冲突规划**：并运用 红外接收头（GPIO26，RMT RX） 与 继电器模块（GPIO7，经三极管驱动） 时列出各自占用引脚/地址/片选/总线实例；查验 I2C_CMD0_REG 冲突并分配独立 CS/中断/电源使能。
+10. **I2C 电平转换模块 3.3V/5V 接线｜多模块冲突规划**：并运用红外接收头（GPIO26，RMT RX） 与继电器模块（GPIO7，经三极管驱动） 时列出各自占用引脚/地址/片选/总线实例；查验 I2C_CMD0_REG 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 电平转换模块 3.3V/5V 接线｜测量、抓包与复用比对**：用 idf.py -p /dev/ttyUSB0 flash monitor 查明设定，用示波器/逻辑分析仪看 I2C OLED（GPIO8 SDA / GPIO9 SCL） 波形；迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **I2C 电平转换模块 3.3V/5V 接线｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-S2 Errata List（2026-12 核验） 与 Espressif ESP32-S2 Technical Reference Manual v1.5（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -57,7 +55,7 @@ sources:
 | 模块/场景 | 信号/引脚接线 | 电气与配置 | 接线注意事项 |
 | --- | --- | --- | --- |
 | 无源蜂鸣器（GPIO18，LEDC/RMT） | 模块供电/共地：I2C OLED（GPIO8 SDA / GPIO9 SCL） | I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；3.3V/5V 电平核对 | 先断电量线再上电；ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
-| WS2812 灯带（GPIO21，RMT TX） | 主信号线：GPIO8 SDA / GPIO9 SCL（I2C 常用） | I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；4.7k 上拉 | 先断电量线再上电；E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 |
+| WS2812 灯带（GPIO21，RMT TX） | 主信号线：GPIO8 SDA / GPIO9 SCL（I2C 常用） | I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；4.7k 上拉 | 先断电量线再上电；E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 |
 | 旋转编码器 EC11（GPIO33/34） | 时钟/控制线：GPIO33/GPIO34 可按 GPIO 矩阵重映射 | I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；120Ω 终端 | 先断电量线再上电；ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） |
 | 红外接收头（GPIO26，RMT RX） | 上拉/终端/保护：GPIO21（RMT/I2C 常用） | I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；串联电阻/ESD 保护 | 先断电量线再上电；ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） |
 | 继电器模块（GPIO7，经三极管驱动） | 测量与抓包点：I2C OLED（GPIO8 SDA / GPIO9 SCL） | I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；独立供电共地 | 先断电量线再上电；ESP_FAIL（从机 NACK 设备地址或寄存器） |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · R03-004
+// ESP-IDF v5.5.x · ESP32-S2 · 
 // 主题: I2C 电平转换模块 3.3V/5V 接线 | 适用: ESP32-S2-MINI-1 | SDA=GPIO8 SCL=GPIO9
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,68 +94,68 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-S2 的「I2C 电平转换模块 3.3V/5V 接线」，先在实板或仿真中测试 GPIO8 SDA / GPIO9 SCL（I2C 常用），再对照 GPIO21（RMT/I2C 常用） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S2 的「I2C 电平转换模块 3.3V/5V 接线」，先在实板或仿真中测试 GPIO8 SDA / GPIO9 SCL（I2C 常用），再对照 GPIO21（RMT/I2C 常用） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备）。
-- E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低。
+- E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低。
 - ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）。
-- 复现边界：R03-004 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 电平转换模块 3.3V/5V 接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（ESP32-S2-MINI-1）：围绕「I2C 电平转换模块 3.3V/5V 接线」在 GPIO8 SDA / GPIO9 SCL（I2C 常用） 上搭建最小测试，记录 `esptool.py --chip esp32s2 chip_id` 的输出，并复核 `I2C_CMD0_REG` 的读回值。
-- 任务 B：以 GPIO21（RMT/I2C 常用） 作交叉排查，对照 `I2C_FIFO_CONF_REG` 与 `GPIO8 SDA / GPIO9 SCL（I2C 常用）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
-- 任务 C：构造「E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32s2-kaluga-1.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 任务 B：以 GPIO21（RMT/I2C 常用） 作交叉排查，对照 `I2C_FIFO_CONF_REG` 与 `GPIO8 SDA / GPIO9 SCL（I2C 常用）` 排查波形、电平与状态标志，记录实测数据。
+- 任务 C：构造「E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32s2-kaluga-1.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
+- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
 # 主题: I2C 电平转换模块 3.3V/5V 接线 | 总线: I2C | 焦点: GPIO8 SDA / GPIO9 SCL（I2C 常用）
 idf.py --version
 idf.py set-target esp32s2
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO8 SDA / GPIO9 SCL（I2C 常用）；GPIO21（RMT/I2C 常用） | GPIO8 SDA / GPIO9 SCL（I2C 常用） / GPIO21（RMT/I2C 常用） 复用与电平核对 | R03-004-P512 |
-| 寄存器与标志 | I2C_SCL_LOW_PERIOD_REG / I2C_CTR_REG | 示例地址 0x69；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R03-004-R634 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T306 |
-| 错误注入与恢复 | ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） | 轮询超时 32 ms；清标志后重试并记录波形 | R03-004-E171 |
-| 复核命令与证据 | `openocd -f board/esp32s2-kaluga-1.cfg` | ESP32-S2-MINI-1；保留日志/抓包/寄存器读回 | R03-004-C744 |
+| 本页引脚组合 | GPIO8 SDA / GPIO9 SCL（I2C 常用）；GPIO21（RMT/I2C 常用） | GPIO8 SDA / GPIO9 SCL（I2C 常用） / GPIO21（RMT/I2C 常用） 复用与电平核对 | |
+| 寄存器与标志 | I2C_SCL_LOW_PERIOD_REG / I2C_CTR_REG | 示例地址 0x69；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） | 轮询超时 32 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f board/esp32s2-kaluga-1.cfg` | ESP32-S2-MINI-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：GPIO8 SDA / GPIO9 SCL（I2C 常用） → I2C_SCL_LOW_PERIOD_REG → ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） → `openocd -f board/esp32s2-kaluga-1.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-esp32-s2-i2c-7345；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x2D 0x42 0xF2 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V243 |
-| V2 | `[S] 0x33 0xEC 0x85 0x7E [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V467 |
-| V3 | `[S] 0x63 0xF9 0x14 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V661 |
-| V4 | `[S] 0x68 0x2B 0xED 0x31 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V618 |
-| V5 | `[S] 0x4A 0x4E 0x37 0xC0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V556 |
-| V6 | `[S] 0x39 0x9B 0x77 0xCE [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V860 |
-| V7 | `[S] 0x40 0x0A 0x0D 0x41 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V824 |
-| V8 | `[S] 0x52 0x0E 0x9D 0x4E [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V776 |
+| V1 | `[S] 0x2D 0x42 0xF2 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x33 0xEC 0x85 0x7E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x63 0xF9 0x14 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x68 0x2B 0xED 0x31 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x4A 0x4E 0x37 0xC0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x39 0x9B 0x77 0xCE [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x40 0x0A 0x0D 0x41 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x52 0x0E 0x9D 0x4E [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x69; SPEED=300000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=32
-echo 'R03-004 i2c esp32-s2 040577'
+echo ' i2c esp32-s2 040577'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-004 i2c esp32-s2 040577'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-esp32-s2-wiring-005.md)
-- [上一轮同类速查表 R02](./r02-esp32-s2-wiring-004.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s2-wiring-005.md)
+- [上一轮同类速查表](./r02-esp32-s2-wiring-004.md)
+
+---
+
+**上一篇**：[ESP32-S2 模块接线速查表：I2C 多从机并联与地址冲突（ESP32-S2-DevKitM](./r03-esp32-s2-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 模块接线速查表：I2C 长线延长器/缓冲器接线（ESP32-S2-Kaluga](./r03-esp32-s2-wiring-005.md)

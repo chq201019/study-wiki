@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）（ATmega1284P · R01-007）"
-description: "其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）；适用 ATmega1284P 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）（ATmega1284P）"
+description: "其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）；适用 ATmega1284P 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega1284P / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）（ATmega1284P · R01-007）
+# 其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）（ATmega1284P）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega1284P）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega1284P）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,32 +35,32 @@ sources:
 
 1. **PWM/定时器资源（其他 AVR）**：复用/功能为 AVR 8-bit RISC 8–24 MHz 的定时器/PWM 通道；电气与使用约束：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **XTAL1/XTAL2**（外部晶振或内部振荡器）：megaAVR 0 系列可配内部 16/20MHz 振荡器；fuse 与时钟配置影响 UART 波特率；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **引脚分配与 strapping 检查（其他 AVR）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega16/32；5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；按 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **引脚分配与 strapping 检查（其他 AVR）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega16/32；5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；按 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PD0–PD7**：复用/功能为 GPIO / USART / PWM / AIN；电气与使用约束：通用 IO；驱动大电流负载用 MOSFET/三极管。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **PF0–PF7**（GPIO / ADC（按型号））：ADC 参考电压与量程按 AVCC/VREF 配置；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **PH / PJ / PK 端口** 支持 GPIO / 更多外设（ATmega2560/1284P 等）；边界条件：封装引脚数决定引出端口；画板前查封装 pinout；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **ADC**：复用/功能为 10-bit/12-bit SAR ADC（按型号）；电气与使用约束：输入阻抗、参考电压与采样时间影响精度；未用引脚可设 DIDR 降低功耗。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **电源与去耦（其他 AVR）**（VDD/GND/VDDA/IO 电压域与去耦）：5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **PE0–PE7** 支持 GPIO / SPI / USART / PWM（按型号）；边界条件：ATmega4809 默认 USART0/SPI0 分布在 PE/PB 端口，查引脚图；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-10. **Fuse / 配置位**：复用/功能为 按型号：CKDIV8、BOOTRST、BODLEVEL、OSCCFG、UPDI 等；电气与使用约束：不同系列 fuse 定义不同；改之前备份并核对 datasheet。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+10. **Fuse / 配置位**：复用/功能为按型号：CKDIV8、BOOTRST、BODLEVEL、OSCCFG、UPDI 等；电气与使用约束：不同系列 fuse 定义不同；改之前备份并核对 datasheet。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **Flash/PSRAM/存储占用（其他 AVR）**（16–128 KB Flash，1–16 KB SRAM，0.5–4 KB EEPROM）：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **AT90USB1286 USB** 支持 原生 USB 2.0 Full-Speed（D+/D- 专用）；边界条件：USB 枚举/时钟 16MHz/熔丝；LUFA/Arduino USB core；5V 逻辑；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **AT90USB1286 USB** 支持原生 USB 2.0 Full-Speed（D+/D- 专用）；边界条件：USB 枚举/时钟 16MHz/熔丝；LUFA/Arduino USB core；5V 逻辑；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| PWM/定时器资源（其他 AVR） | AVR 8-bit RISC 8–24 MHz 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| XTAL1/XTAL2 | 外部晶振或内部振荡器 | megaAVR 0 系列可配内部 16/20MHz 振荡器；fuse 与时钟配置影响 UART 波特率 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| 引脚分配与 strapping 检查（其他 AVR） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 ATmega16/32；5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；按 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| PD0–PD7 | GPIO / USART / PWM / AIN | 通用 IO；驱动大电流负载用 MOSFET/三极管 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| PF0–PF7 | GPIO / ADC（按型号） | ADC 参考电压与量程按 AVCC/VREF 配置 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| PH / PJ / PK 端口 | GPIO / 更多外设（ATmega2560/1284P 等） | 封装引脚数决定引出端口；画板前查封装 pinout | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PWM/定时器资源（其他 AVR） | AVR 8-bit RISC 8–24 MHz 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| XTAL1/XTAL2 | 外部晶振或内部振荡器 | megaAVR 0 系列可配内部 16/20MHz 振荡器；fuse 与时钟配置影响 UART 波特率 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| 引脚分配与 strapping 检查（其他 AVR） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 ATmega16/32；5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；按 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PD0–PD7 | GPIO / USART / PWM / AIN | 通用 IO；驱动大电流负载用 MOSFET/三极管 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PF0–PF7 | GPIO / ADC（按型号） | ADC 参考电压与量程按 AVCC/VREF 配置 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PH / PJ / PK 端口 | GPIO / 更多外设（ATmega2560/1284P 等） | 封装引脚数决定引出端口；画板前查封装 pinout | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -78,13 +76,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 其他 AVR「PWM/定时器资源（其他 AVR）」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ATmega1284P 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立其他 AVR「PWM/定时器资源（其他 AVR）」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ATmega1284P 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基。
 - 边界条件：megaAVR 0 系列可配内部 16/20MHz 振荡器；fuse 与时钟配置影响 UART 波特率。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-avr-other-pinout-004](./r01-avr-other-pinout-004.md)
+
+---
+
+**上一篇**：[其他 AVR 引脚映射速查表：PWM/定时器资源（其他 AVR）（ATmega16/32 · R](./r01-avr-other-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 引脚映射速查表：PC0–PC7（ATmega4809 (megaAVR 0-ser](./r01-avr-other-pinout-008.md)

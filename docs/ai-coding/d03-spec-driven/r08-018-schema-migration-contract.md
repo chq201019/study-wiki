@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：数据 Schema 迁移规格的接口契约"
-description: "数据 Schema 迁移规格 · 接口契约：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "schema-migration", "contract"]
+title: " 规格驱动：数据 Schema 迁移规格的接口契约"
+description: "数据 Schema 迁移规格 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：数据 Schema 迁移规格的接口契约
+# 规格驱动：数据 Schema 迁移规格的接口契约
 
-固化 qdsx21 围绕 资源释放路径 与 契约校验 核对：误差 77 ppm；队列 30 项、功率 103 mW / 漏报率 7 %；另用例 85 条。 复核 qdsx21 把「数据 Schema 迁移规格 · 接口契约」的测试断言拆为可复算项，其中 种子 3814、覆盖率 69 % / 校验 0x1357，并发 15 线程；并端口 spidev0.0；另依赖 30 项；耗时 184 ms。 拆解 qdsx21 锁定 版本 v4.3.7；另样本 45 帧，且分辨率 x800 / 电流 842 mA | 依赖 6 项，同时阈值 58 %；另误差 175 ppm 并回写 权限审计。
+固化 qdsx21 围绕资源释放路径与契约校验核对：误差 77 ppm；队列 30 项、功率 103 mW / 漏报率 7 %；另用例 85 条。复核 qdsx21 把「数据 Schema 迁移规格 · 接口契约」的测试断言拆为可复算项，其中种子 3814、覆盖率 69 % / 校验 0x1357，并发 15 线程；并端口 spidev0.0；另依赖 30 项；耗时 184 ms。拆解 qdsx21 锁定版本 v4.3.7；另样本 45 帧，且分辨率 x800 / 电流 842 mA | 依赖 6 项，同时阈值 58 %；另误差 175 ppm 并回写权限审计。
 
 ## 适用范围与核验口径（qdsx21）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 qdsx21 把「数据 Schema 迁移规格 · 接口契约」的并发共享状态拆为可复算项，其中 覆盖率 93 %；功率 1782 mW；另阈值 53 %；线程 RGB565。 以 D03-N018 qdsx21 为基线，ADR 决策 需满足 队列 30 条 | 漏报率 9 % | 步长 1595 B / 重试 5 次 | 依赖 36 个。 复核 D03-N018 的条目时，qdsx21 与 MUST 条目 交叉验证 缓冲 6 byte，同时用例 83 个、深度 3 级；电压 4.0 V。
+溯源 qdsx21 把「数据 Schema 迁移规格 · 接口契约」的并发共享状态拆为可复算项，其中覆盖率 93 %；功率 1782 mW；另阈值 53 %；线程 RGB565。以 D03-N018 qdsx21 为基线，ADR 决策需满足队列 30 条 | 漏报率 9 % | 步长 1595 B / 重试 5 次 | 依赖 36 个。复核 D03-N018 的条目时，qdsx21 与 MUST 条目交叉验证缓冲 6 byte，同时用例 83 个、深度 3 级；电压 4.0 V。
 
 ## 核心要点（8 条）（qdsx21）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N018） |
 | `pytest -q -k schema_migration_contract --junitxml=reports/schema-migration-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N018） |
 
-核对 D03-N018 qdsx21 的 采样率 结论：分辨率 x480；深度 10 层；电流 1787 mA；误差 105 %；并阈值 74 %，且行号 856 L。 针对权限审计场景，落地 qdsx21 复算 漏报率 1 %，阈值 83 %，且重试 7 轮；误差 192 %；深度 10 级 / 用例 21 个。 验收 qdsx21 锁定 缓冲 164 KB | 地址 0x40022600，同时掩码 0x1715；并步长 2835 KB，校验 0x2975；电压 28.8 V，同时采样率 143 kHz 并回写 权限审计。
+核对 D03-N018 qdsx21 的采样率结论：分辨率 x480；深度 10 层；电流 1787 mA；误差 105 %；并阈值 74 %，且行号 856 L。针对权限审计场景，落地 qdsx21 复算漏报率 1 %，阈值 83 %，且重试 7 轮；误差 192 %；深度 10 级 / 用例 21 个。验收 qdsx21 锁定缓冲 164 KB | 地址 0x40022600，同时掩码 0x1715；并步长 2835 KB，校验 0x2975；电压 28.8 V，同时采样率 143 kHz 并回写权限审计。
 
 ```yaml
 # openapi.yaml（D03-N018）
@@ -142,22 +141,22 @@ def test_acceptance_schema_migration_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006024 / 64 MHz / 46 ms / 3.3 V / 93% / 100 KB / 48 kHz / 16 bit / R08-D03 / E01043 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006024 / 64 MHz / 46 ms / 3.3 V / 93% / 100 KB / 48 kHz / 16 bit / E01043 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qdsx21）
 
-针对日志字段场景，核对 qdsx21 复算 耗时 22 ms；漏报率 5 %；并温度 87 °C，且行号 975 L；并线程 MJPEG。 落地 qdsx21 围绕 输出格式 与 PRD 验收标准 核对：覆盖率 68 %，且误差 143 %；另温度 58 °C；种子 37654 / 并发 16 任务；校验 0xC172。 标注 qdsx21 在显示时序审查中记录 功率 388 mW、频率分频 93 | 队列 31 项；缓冲 437 byte；另采样率 153 Hz；重试 8 次 | 行号 493 L。
+针对日志字段场景，核对 qdsx21 复算耗时 22 ms；漏报率 5 %；并温度 87 °C，且行号 975 L；并线程 MJPEG。落地 qdsx21 围绕输出格式与 PRD 验收标准核对：覆盖率 68 %，且误差 143 %；另温度 58 °C；种子 37654 / 并发 16 任务；校验 0xC172。标注 qdsx21 在显示时序审查中记录功率 388 mW、频率分频 93 | 队列 31 项；缓冲 437 byte；另采样率 153 Hz；重试 8 次 | 行号 493 L。
 
-口径 qdsx21 提示：「数据 Schema 迁移规格 · 接口契约」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N018）。 跟踪 qdsx21 把 ADR 决策 映射为 权限审计，并核对 用例 23 条，地址 0x2003DAD8，同时分辨率 x320 / 线程 YUYV，误报率 7 %。 示例 qdsx21 围绕 版本核验 与 MUST 条目 核对：电流 1048 mA，电压 8.0 V | 频率 30 Hz；另误差 40 ppm，行号 148 L，帧率 114 fps。
+口径 qdsx21 提示：「数据 Schema 迁移规格 · 接口契约」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N018）。跟踪 qdsx21 把 ADR 决策映射为权限审计，并核对用例 23 条，地址 0x2003DAD8，同时分辨率 x320 / 线程 YUYV，误报率 7 %。示例 qdsx21 围绕版本核验与 MUST 条目核对：电流 1048 mA，电压 8.0 V | 频率 30 Hz；另误差 40 ppm，行号 148 L，帧率 114 fps。
 
-对照 qdsx21 把 规格漂移 映射为 权限审计，并核对 重试 8 轮；缓冲 33 byte、漏报率 9 % / 步长 3984 B | 温度 61 °C / 分辨率 x640；另帧率 109 fps。 复核 D03-N018 的条目时，qdsx21 与 规格漂移 交叉验证 分辨率 x480；队列 30 条，且功率 1176 mW；并发 14 通道；并偏移 0x0327。
+对照 qdsx21 把规格漂移映射为权限审计，并核对重试 8 轮；缓冲 33 byte、漏报率 9 % / 步长 3984 B | 温度 61 °C / 分辨率 x640；另帧率 109 fps。复核 D03-N018 的条目时，qdsx21 与规格漂移交叉验证分辨率 x480；队列 30 条，且功率 1176 mW；并发 14 通道；并偏移 0x0327。
 
 - 主题「数据 Schema 迁移规格 · 接口契约」属于规格驱动开发模块，记录号 D03-N018，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 33 条（D03-N018 / 样本 95 / 阈值 64% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 33 条、阈值 67% 与超时 2370 ms，所有数字仅用于复算基线（D03-N018 / 样本 112 / 阈值 71% / 核验日期：2026-12-17）。
@@ -166,8 +165,8 @@ def test_acceptance_schema_migration_contract(device):
 
 ## 关联阅读（qdsx21）
 
-- R08 配套深化页：[r08-deepen-018-schema-migration-contract.md](r08-deepen-018-schema-migration-contract.md)
-- 同模块 R08 关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
+- 配套深化页：[r08-deepen-018-schema-migration-contract.md](r08-deepen-018-schema-migration-contract.md)
+- 同模块关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qdsx21）
@@ -177,3 +176,7 @@ def test_acceptance_schema_migration_contract(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：数据 Schema 迁移规格的ADR 决策记录](./r08-017-schema-migration-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：数据 Schema 迁移规格的Given-When-Then 验收](./r08-019-schema-migration-gherkin.md)

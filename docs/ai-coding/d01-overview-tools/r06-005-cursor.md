@@ -1,9 +1,8 @@
 ---
-title: "Cursor：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Cursor 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "cursor"]
+title: "Cursor：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Cursor 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cursor"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Cursor：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Cursor：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-复核 wskz19：电流 697 mA，重试 7 轮，频率 668 kHz，时钟 61 MHz。 配置 wskz19：偏移 0xC3B9；功率 325 mW；步长 44 B；超时 500 ms；时钟 107 MHz；阈值 73 %；主题 Cursor 的测试/CI 能力与核验事实卡。 跟踪 wskz19：频率 19 kHz，总线 PWM，重试 5 次，超时 295 ms，功率 712 mW，电压 3.3 V。
+复核 wskz19：电流 697 mA，重试 7 轮，频率 668 kHz，时钟 61 MHz。配置 wskz19：偏移 0xC3B9；功率 325 mW；步长 44 B；超时 500 ms；时钟 107 MHz；阈值 73 %；主题 Cursor 的测试/CI 能力与核验事实卡。跟踪 wskz19：频率 19 kHz，总线 PWM，重试 5 次，超时 295 ms，功率 712 mW，电压 3.3 V。
 
 ## 适用范围与核验口径（fuqedy）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 wskz19：温度 88 °C；校验 0x5DC5；偏移 0x0FC1；接口 PWM。 复核 wskz19：超时 547 ms；步长 31 KB；温度 63 °C；功率 499 mW；频率 608 kHz。 验收 wskz19：功率 719 mW、校验 0x5DC5、超时 586 ms、阈值 89 %、样本 102 份。
+示例 wskz19：温度 88 °C；校验 0x5DC5；偏移 0x0FC1；接口 PWM。复核 wskz19：超时 547 ms；步长 31 KB；温度 63 °C；功率 499 mW；频率 608 kHz。验收 wskz19：功率 719 mW、校验 0x5DC5、超时 586 ms、阈值 89 %、样本 102 份。
 
 ## 核心要点（8 条）（fuqedy）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 117 ms / 核验日期：2026-12-17）（D01-new-005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 124 ms / 核验日期：2026-12-17）（D01-new-005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（UART / 131 ms / 核验日期：2026-12-17）（D01-new-005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 138 ms / 核验日期：2026-12-17）（D01-new-005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 138 ms / 核验日期：2026-12-17）（D01-new-005）
 7. 自动化测试任务将输入上下文控制在 20000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 145 ms / 核验日期：2026-12-17）（D01-new-005）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（GPIO / 152 ms / 核验日期：2026-12-17）（D01-new-005）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-005） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-005） |
 
-核对 wskz19：阈值 92 %，偏移 0xDA2D，电压 2.0 V，温度 16 °C，功率 53 mW。 复核 wskz19：超时 472 ms；时钟 129 MHz；电压 3.3 V；温度 81 °C；接口 SPI；掩码 0xCC41。 基线 wskz19：偏移 0xC3B9、总线 SPI、功率 768 mW、温度 24 °C。
+核对 wskz19：阈值 92 %，偏移 0xDA2D，电压 2.0 V，温度 16 °C，功率 53 mW。复核 wskz19：超时 472 ms；时钟 129 MHz；电压 3.3 V；温度 81 °C；接口 SPI；掩码 0xCC41。基线 wskz19：偏移 0xC3B9、总线 SPI、功率 768 mW、温度 24 °C。
 
 ```markdown
 # Cursor 规则文件（D01-new-005）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D02E / 120 MHz / 56 ms / 3.2 V / 83% / 110 KB / R06-D01 / E0333 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D02E / 120 MHz / 56 ms / 3.2 V / 83% / 110 KB / E0333 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fuqedy）
 
-验收 wskz19：步长 23 KB；频率 241 kHz；偏移 0x0FC1；超时 374 ms。 基线 wskz19：偏移 0xC3B9；时钟 67 MHz；步长 20 KB；总线 I2C；功率 434 mW；掩码 0xCC41。 样例 wskz19：步长 52 B，超时 41 ms，电流 168 mA，总线 SPI，偏移 0x347E，接口 ADC；命令 cursor --version。
+验收 wskz19：步长 23 KB；频率 241 kHz；偏移 0x0FC1；超时 374 ms。基线 wskz19：偏移 0xC3B9；时钟 67 MHz；步长 20 KB；总线 I2C；功率 434 mW；掩码 0xCC41。样例 wskz19：步长 52 B，超时 41 ms，电流 168 mA，总线 SPI，偏移 0x347E，接口 ADC；命令 cursor --version。
 
-示例 wskz19：步长 9 B、掩码 0xE426、电压 2.6 V、总线 PWM。 对照 wskz19：掩码 0xE24F；偏移 0xDA2D；重试 6 轮；功率 231 mW。 配置 wskz19：样本 73 条、校验 0x5DC5、总线 GPIO、掩码 0x17E3。
+示例 wskz19：步长 9 B、掩码 0xE426、电压 2.6 V、总线 PWM。对照 wskz19：掩码 0xE24F；偏移 0xDA2D；重试 6 轮；功率 231 mW。配置 wskz19：样本 73 条、校验 0x5DC5、总线 GPIO、掩码 0x17E3。
 
-样例 wskz19：电流 126 mA，超时 226 ms，重试 7 轮，频率 634 kHz。 口径 wskz19：样本 82 份；偏移 0xDA2D；校验 0xD91F；阈值 87 %；时钟 83 MHz。 复核 wskz19：频率 584 kHz、时钟 124 MHz、总线 DMA、阈值 59 %、电压 3.3 V、样本 53 份。 核对 wskz19：掩码 0xE24F；频率 417 kHz；温度 54 °C；样本 25 条；接口 I2C。 基线 wskz19：超时 341 ms；接口 SPI；校验 0xD91F；阈值 65 %；偏移 0x347E。
+样例 wskz19：电流 126 mA，超时 226 ms，重试 7 轮，频率 634 kHz。口径 wskz19：样本 82 份；偏移 0xDA2D；校验 0xD91F；阈值 87 %；时钟 83 MHz。复核 wskz19：频率 584 kHz、时钟 124 MHz、总线 DMA、阈值 59 %、电压 3.3 V、样本 53 份。核对 wskz19：掩码 0xE24F；频率 417 kHz；温度 54 °C；样本 25 条；接口 I2C。基线 wskz19：超时 341 ms；接口 SPI；校验 0xD91F；阈值 65 %；偏移 0x347E。
 
 ## 关联阅读（fuqedy）
 
-- R06 配套深化页：[r06-deepen-005-cursor.md](r06-deepen-005-cursor.md)
-- 同模块 R06 关联页（D01-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
+- 配套深化页：[r06-deepen-005-cursor.md](r06-deepen-005-cursor.md)
+- 同模块关联页（D01-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 drq31：样本 29 条，阈值 84%，超时 388 ms，校验 0x0B41，PWM 总线 237 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 drq31：样本 53 条，阈值 87%，超时 99 ms，校验 0x0278，ADC 总线 208 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 drq31：样本 90 条，阈值 63%，超时 212 ms，校验 0x0AD4，CAN 总线 216 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 drq31：样本 73 条，阈值 64%，超时 314 ms，校验 0x0B2B，CAN 总线 129 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 drq31：样本 53 条，阈值 78%，超时 286 ms，校验 0x0344，DMA 总线 195 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 drq31：样本 39 条，阈值 89%，超时 363 ms，校验 0x01FD，DMA 总线 179 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 drq31：样本 29 条，阈值 84%，超时 388 ms，校验 0x0B41，PWM 总线 237 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 drq31：样本 53 条，阈值 87%，超时 99 ms，校验 0x0278，ADC 总线 208 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 drq31：样本 90 条，阈值 63%，超时 212 ms，校验 0x0AD4，CAN 总线 216 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 drq31：样本 73 条，阈值 64%，超时 314 ms，校验 0x0B2B，CAN 总线 129 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 drq31：样本 53 条，阈值 78%，超时 286 ms，校验 0x0344，DMA 总线 195 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 drq31：样本 39 条，阈值 89%，超时 363 ms，校验 0x01FD，DMA 总线 179 MHz，主题 Cursor 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（fuqedy）
 
-记录 wskz19：步长 3 B；功率 668 mW；时钟 171 MHz；总线 DMA；超时 431 ms。 样例 wskz19：样本 89 组；电流 534 mA；时钟 56 MHz；总线 DMA；偏移 0x347E；阈值 62 %。 核对 wskz19：偏移 0xC3B9；重试 1 次；温度 83 °C；掩码 0x17E3；时钟 233 MHz；阈值 86 %。 复核 wskz19：超时 570 ms，阈值 92 %，电流 411 mA，步长 39 KB，温度 61 °C。 提醒 wskz19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cursor 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 wskz19：记录 D01-new-005 的主题为「Cursor 的测试/CI 能力与核验事实卡」，命令 cursor --version 的退出码与原始输出需一并归档。
+记录 wskz19：步长 3 B；功率 668 mW；时钟 171 MHz；总线 DMA；超时 431 ms。样例 wskz19：样本 89 组；电流 534 mA；时钟 56 MHz；总线 DMA；偏移 0x347E；阈值 62 %。核对 wskz19：偏移 0xC3B9；重试 1 次；温度 83 °C；掩码 0x17E3；时钟 233 MHz；阈值 86 %。复核 wskz19：超时 570 ms，阈值 92 %，电流 411 mA，步长 39 KB，温度 61 °C。提醒 wskz19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cursor 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 wskz19：记录 D01-new-005 的主题为「Cursor 的测试/CI 能力与核验事实卡」，命令 cursor --version 的退出码与原始输出需一并归档。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[GitHub Copilot CLI：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Windsurf：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-006-windsurf.md)

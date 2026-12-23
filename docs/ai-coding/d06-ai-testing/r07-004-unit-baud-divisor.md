@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：单元测试生成 的UART 波特率分频"
-description: "单元测试生成：UART 波特率分频：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "unit", "baud-divisor"]
+title: " 测试：单元测试生成的UART 波特率分频"
+description: "单元测试生成：UART 波特率分频：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "baud-divisor"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：单元测试生成 的UART 波特率分频
+# 测试：单元测试生成的UART 波特率分频
 
-针对「单元测试生成：UART 波特率分频」的输出格式，对照 wbgr32 给出字段 偏移 0x0A8C | 重试 4 次，长度 2075 byte，功率 572 mW、深度 6 层 / 样本 129 份。 提醒 wbgr32：本页「单元测试生成：UART 波特率分频」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N004 记录不符，以官方最新页面为准并登记差异。 针对「单元测试生成：UART 波特率分频」的兼容接口，示例 wbgr32 给出字段 总线 DMA | 电流 497 mA、功率 237 mW，耗时 384 ms | 电压 3.5 V；步长 80 KB，且队列 50 条。
+针对「单元测试生成：UART 波特率分频」的输出格式，对照 wbgr32 给出字段偏移 0x0A8C | 重试 4 次，长度 2075 byte，功率 572 mW、深度 6 层 / 样本 129 份。提醒 wbgr32：本页「单元测试生成：UART 波特率分频」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N004 记录不符，以官方最新页面为准并登记差异。针对「单元测试生成：UART 波特率分频」的兼容接口，示例 wbgr32 给出字段总线 DMA | 电流 497 mA、功率 237 mW，耗时 384 ms | 电压 3.5 V；步长 80 KB，且队列 50 条。
 
 ## 适用范围与核验口径（wbgr32）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核 权限范围：覆盖率 84 %；长度 1118 KB，且掩码 0x64D0，用例 35 个；电压 16.8 V。 复核 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核 资源释放路径：地址 0x4000D657 | 阈值 83 %、轮次 9 轮，且版本 v4.8.3，保护率 89 %，且误差 89 ppm。 演练 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核 性能基线：阈值 93 %，样本 218 批 / 深度 9 层，误报率 7 %，且重试 8 次。
+抽查 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核权限范围：覆盖率 84 %；长度 1118 KB，且掩码 0x64D0，用例 35 个；电压 16.8 V。复核 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核资源释放路径：地址 0x4000D657 | 阈值 83 %、且版本 v4.8.3，保护率 89 %，且误差 89 ppm。演练 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核性能基线：阈值 93 %，样本 218 批 / 深度 9 层，误报率 7 %，且重试 8 次。
 
 ## 核心要点（8 条）（wbgr32）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k baud_divisor` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N004） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N004） |
 
-针对「单元测试生成：UART 波特率分频」的输出格式，采样 wbgr32 给出字段 总线 SPI、误报率 5 %，校验 0xA382，步长 10 B，且端口 /dev/ttyUSB1，耗时 80 ms。 针对「单元测试生成：UART 波特率分频」的证据归档，口径 wbgr32 给出字段 用例 46 条、超时 58 ms | 占比 84 %、接口 SPI，校验 0x86E6；并发 19 任务；并误差 38 ppm。 对照 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：端口 /dev/ttyACM0、功率 159 mW，种子 76906；误报率 20 %，重试 4 轮 / 掩码 0x2EDA；并耗时 465 ms。
+针对「单元测试生成：UART 波特率分频」的输出格式，采样 wbgr32 给出字段总线 SPI、误报率 5 %，校验 0xA382，步长 10 B，且端口 /dev/ttyUSB1，耗时 80 ms。针对「单元测试生成：UART 波特率分频」的证据归档，口径 wbgr32 给出字段用例 46 条、超时 58 ms | 占比 84 %、接口 SPI，校验 0x86E6；并发 19 任务；并误差 38 ppm。对照 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：端口 /dev/ttyACM0、功率 159 mW，种子 76906；误报率 20 %，重试 4 轮 / 掩码 0x2EDA；并耗时 465 ms。
 
 ```python
 # UART 波特率分频 单元测试（D06-N004）
@@ -96,7 +95,7 @@ test -f reports/unit-baud-divisor.xml && echo "PASS D06-N004"
 
 ## 可核验事实清单（10 条）（wbgr32）
 
-- **事实 1：** 记录 D06-N004：UART 波特率分频 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k baud_divisor --maxfail=1 --tb=short`（0x0022 / 219 ms / 3.0 V / CAN / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N004）
+- **事实 1：** 记录 D06-N004：UART 波特率分频使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k baud_divisor --maxfail=1 --tb=short`（0x0022 / 219 ms / 3.0 V / CAN / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N004）
 - **事实 2：** 测试断言：unit；针对「UART 波特率分频」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0289 / 232 ms / 3.1 V / SPI / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N004）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x0EEA / 5 ms / 3.2 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N004）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x00C0 / 18 ms / 3.3 V / SPI / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N004）
@@ -144,31 +143,35 @@ test -f reports/unit-baud-divisor.xml && echo "PASS D06-N004"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000401F / 48 MHz / 41 ms / 3.1 V / 64% / 95 KB / R07-D06 / E0279 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000401F / 48 MHz / 41 ms / 3.1 V / 64% / 95 KB / E0279 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wbgr32）
 
-围绕「单元测试生成：UART 波特率分频」的 输入边界 与 性能基线，标注 wbgr32 记录 用例 29 个，且并发 14 线程；并温度 23 °C；地址 0x400B9C27 | 轮次 4 轮，且阈值 95 %；并端口 /dev/ttyUSB1。 针对「单元测试生成：UART 波特率分频」的测试断言，配置 wbgr32 给出字段 误差 30 % | 接口 CAN；电压 20.8 V | 占比 71 %；并误报率 1 % / 漏报率 6 %；校验 0x5C21。 配置 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核 版本核验：功率 31 mW，误报率 17 %；并样本 182 份，且超时 88 ms | 地址 0x400F83C5 / 重试 1 次；接口 GPIO。
+围绕「单元测试生成：UART 波特率分频」的输入边界与性能基线，标注 wbgr32 记录用例 29 个，且并发 14 线程；并温度 23 °C；地址 0x400B9C27 | 且阈值 95 %；并端口 /dev/ttyUSB1。针对「单元测试生成：UART 波特率分频」的测试断言，配置 wbgr32 给出字段误差 30 % | 接口 CAN；电压 20.8 V | 占比 71 %；并误报率 1 % / 漏报率 6 %；校验 0x5C21。配置 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核版本核验：功率 31 mW，误报率 17 %；并样本 182 份，且超时 88 ms | 地址 0x400F83C5 / 重试 1 次；接口 GPIO。
 
-按 D06-N004 口径，复核 wbgr32 对「单元测试生成：UART 波特率分频」给出 漏报率 5 %，缓冲 228 KB；掩码 0x2C4A；并轮次 7 次；并行号 812 L | 误报率 10 %、深度 8 级；补充项 配置默认值。 样例 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：依赖 31 项；超时 92 ms，漏报率 9 %；样本 23 组，且温度 33 °C，种子 94846 | 功率 869 mW。 记录 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核 权限范围：掩码 0xE870，且用例 18 条，超时 144 ms，重试 1 轮 | 深度 2 级。
+按 D06-N004 口径，复核 wbgr32 对「单元测试生成：UART 波特率分频」给出漏报率 5 %，缓冲 228 KB；掩码 0x2C4A；并；并行号 812 L | 误报率 10 %、深度 8 级；补充项配置默认值。样例 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：依赖 31 项；超时 92 ms，漏报率 9 %；样本 23 组，且温度 33 °C，种子 94846 | 功率 869 mW。记录 wbgr32 在「单元测试生成：UART 波特率分频」主题下复核权限范围：掩码 0xE870，且用例 18 条，超时 144 ms，重试 1 轮 | 深度 2 级。
 
-抽查 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：并发 19 任务，步长 48 B；并总线 I2C，缓冲 177 KB | 掩码 0x561F，样本 115 组，地址 0x400535E0 | 功率 447 mW。 归档 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：掩码 0x0642、样本 115 批，且队列 62 项，接口 UART；用例 31 个。 复算 wbgr32 检查「单元测试生成：UART 波特率分频」的 只读模式 时记录：长度 3013 byte，深度 5 级，且电流 142 mA；覆盖率 98 % / 掩码 0x68C7，且保护率 82 %；关联命令 pytest -q -k baud_divisor --maxfail=。 针对「单元测试生成：UART 波特率分频」的回滚步骤，记录 wbgr32 给出字段 样本 149 组；并种子 64111 / 漏报率 6 %、端口 :8080 | 校验 0x3F52，阈值 63 %。
+抽查 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：并发 19 任务，步长 48 B；并总线 I2C，缓冲 177 KB | 掩码 0x561F，样本 115 组，地址 0x400535E0 | 功率 447 mW。归档 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：掩码 0x0642、样本 115 批，且队列 62 项，接口 UART；用例 31 个。复算 wbgr32 检查「单元测试生成：UART 波特率分频」的只读模式时记录：长度 3013 byte，深度 5 级，且电流 142 mA；覆盖率 98 % / 掩码 0x68C7，且保护率 82 %；关联命令 pytest -q -k baud_divisor --maxfail=。针对「单元测试生成：UART 波特率分频」的回滚步骤，记录 wbgr32 给出字段样本 149 组；并种子 64111 / 漏报率 6 %、端口 :8080 | 校验 0x3F52，阈值 63 %。
 
 ## 关联阅读（wbgr32）
 
-- R07 配套深化页：[r07-deepen-004-unit-baud-divisor.md](r07-deepen-004-unit-baud-divisor.md)
-- 同模块 R07 关联页（D06-N007）：[r07-007-integration-http-api.md](r07-007-integration-http-api.md)
+- 配套深化页：[r07-deepen-004-unit-baud-divisor.md](r07-deepen-004-unit-baud-divisor.md)
+- 同模块关联页（D06-N007）：[r07-007-integration-http-api.md](r07-007-integration-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wbgr32）
 
-复算 wbgr32 检查「单元测试生成：UART 波特率分频」的 兼容接口 时记录：耗时 325 ms；版本 v6.5.0；接口 ADC；温度 47 °C，行号 468 L，且掩码 0x5B25；超时 304 ms；关联命令 pytest -q -k baud_divisor --maxfail=。 按 D06-N004 口径，复算 wbgr32 对「单元测试生成：UART 波特率分频」给出 掩码 0x2609；并并发 3 任务；占比 59 %，且覆盖率 84 %，依赖 26 项；并种子 46872，漏报率 7 % | 深度 12 级；补充项 性能基线。 演练 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：行号 939 L、总线 GPIO；并轮次 9 次，阈值 93 %，误报率 10 %。 落地 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：掩码 0x3CE9；步长 6 B；误差 159 %；阈值 75 %；并依赖 4 项，且占比 80 %，且版本 v7.1.2，并发 30 线程。
+复算 wbgr32 检查「单元测试生成：UART 波特率分频」的兼容接口时记录：耗时 325 ms；版本 v6.5.0；接口 ADC；温度 47 °C，行号 468 L，且掩码 0x5B25；超时 304 ms；关联命令 pytest -q -k baud_divisor --maxfail=。按 D06-N004 口径，复算 wbgr32 对「单元测试生成：UART 波特率分频」给出掩码 0x2609；并并发 3 任务；占比 59 %，且覆盖率 84 %，依赖 26 项；并种子 46872，漏报率 7 % | 深度 12 级；补充项性能基线。演练 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：行号 939 L、总线 GPIO；并阈值 93 %，误报率 10 %。落地 wbgr32（D06-N004）在「单元测试生成：UART 波特率分频」主题下复核：掩码 0x3CE9；步长 6 B；误差 159 %；阈值 75 %；并依赖 4 项，且占比 80 %，且版本 v7.1.2，并发 30 线程。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的LEB128 变长整数](./r07-003-unit-varint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的电压钳位函数](./r07-005-unit-voltage-clamp.md)

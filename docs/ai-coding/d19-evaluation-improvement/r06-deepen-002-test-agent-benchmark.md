@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：测试 Agent 基准——R06 失败案例、复现验证与清单"
-description: "测试 Agent 基准：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "test", "deepen"]
+title: "深化：评测与持续改进：测试 Agent 基准—— 失败案例、复现验证与清单"
+description: "测试 Agent 基准：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-002-test-agent-benchmark.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "LangSmith 文档 · https://docs.smith.langchain.com/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：测试 Agent 基准——R06 失败案例、复现验证与清单
+# 评测与持续改进：测试 Agent 基准—— 失败案例、复现验证与清单
 
-基线 xcuv99：校验 0x50B0；温度 15 °C；样本 69 份；时钟 149 MHz；步长 22 KB。 对照 xcuv99：时钟 117 MHz；重试 1 次；总线 I2C；频率 731 kHz；阈值 83 %；功率 754 mW；主题 测试 Agent 基准。 口径 xcuv99：掩码 0xBC51；校验 0x6528；功率 513 mW；超时 130 ms。
+基线 xcuv99：校验 0x50B0；温度 15 °C；样本 69 份；时钟 149 MHz；步长 22 KB。对照 xcuv99：时钟 117 MHz；重试 1 次；总线 I2C；频率 731 kHz；阈值 83 %；功率 754 mW；主题测试 Agent 基准。口径 xcuv99：掩码 0xBC51；校验 0x6528；功率 513 mW；超时 130 ms。
 
 ## 适用范围与核验口径（paeplt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 xcuv99：阈值 64 %，重试 4 次，温度 57 °C，超时 477 ms，步长 22 KB。 验收 xcuv99：总线 DMA、样本 33 份、电流 46 mA、掩码 0x7F7F、温度 77 °C、功率 235 mW。 示例 xcuv99：功率 819 mW；温度 47 °C；接口 SPI；超时 408 ms；电流 753 mA；样本 99 组。
+验收 xcuv99：阈值 64 %，重试 4 次，温度 57 °C，超时 477 ms，步长 22 KB。验收 xcuv99：总线 DMA、样本 33 份、电流 46 mA、掩码 0x7F7F、温度 77 °C、功率 235 mW。示例 xcuv99：功率 819 mW；温度 47 °C；接口 SPI；超时 408 ms；电流 753 mA；样本 99 组。
 
 ## 核心要点（8 条）（paeplt）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-002） |
 | `promptfoo eval -c eval_test-agent-benchmark.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-002） |
 
-复核 xcuv99：功率 587 mW、样本 89 条、步长 25 B、重试 5 轮、电压 2.7 V。 核对 xcuv99：总线 UART，校验 0x6528，超时 239 ms，样本 55 条，电压 3.6 V。 配置 xcuv99：总线 DMA；频率 31 kHz；接口 UART；温度 21 °C。
+复核 xcuv99：功率 587 mW、样本 89 条、步长 25 B、重试 5 轮、电压 2.7 V。核对 xcuv99：总线 UART，校验 0x6528，超时 239 ms，样本 55 条，电压 3.6 V。配置 xcuv99：总线 DMA；频率 31 kHz；接口 UART；温度 21 °C。
 
 ```yaml
 # 评测配置：测试 Agent 基准（D19-deepen-002）
@@ -148,31 +146,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0B2 / 104 MHz / 188 ms / 3.4 V / 75% / 242 KB / R06-D19 / E01025 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0B2 / 104 MHz / 188 ms / 3.4 V / 75% / 242 KB / E01025 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（paeplt）
 
-配置 xcuv99：步长 28 B；频率 67 kHz；掩码 0x30A0；电压 2.8 V。 配置 xcuv99：电压 3.5 V；总线 UART；偏移 0x0140；重试 6 轮。 跟踪 xcuv99：温度 31 °C；掩码 0x6124；接口 UART；校验 0x879E；超时 477 ms；步长 46 B；命令 promptfoo eval -c eval.yaml。
+配置 xcuv99：步长 28 B；频率 67 kHz；掩码 0x30A0；电压 2.8 V。配置 xcuv99：电压 3.5 V；总线 UART；偏移 0x0140；重试 6 轮。跟踪 xcuv99：温度 31 °C；掩码 0x6124；接口 UART；校验 0x879E；超时 477 ms；步长 46 B；命令 promptfoo eval -c eval.yaml。
 
-记录 xcuv99：偏移 0x1364，步长 11 B，超时 250 ms，总线 ADC，校验 0xFAC1，频率 563 kHz。 口径 xcuv99：掩码 0xBC51、接口 DMA、重试 5 轮、阈值 86 %、偏移 0x1AB8。 记录 xcuv99：功率 574 mW，偏移 0x0D35，阈值 68 %，超时 488 ms，电流 828 mA。
+记录 xcuv99：偏移 0x1364，步长 11 B，超时 250 ms，总线 ADC，校验 0xFAC1，频率 563 kHz。口径 xcuv99：掩码 0xBC51、接口 DMA、重试 5 轮、阈值 86 %、偏移 0x1AB8。记录 xcuv99：功率 574 mW，偏移 0x0D35，阈值 68 %，超时 488 ms，电流 828 mA。
 
-验收 xcuv99：重试 6 轮；温度 55 °C；超时 456 ms；步长 2 B。 样例 xcuv99：校验 0x50B0，超时 168 ms，时钟 48 MHz，温度 19 °C，接口 ADC，步长 33 B。 基线 xcuv99：时钟 114 MHz，电流 616 mA，电压 2.5 V，温度 61 °C，校验 0xFAC1。 核对 xcuv99：时钟 149 MHz；接口 CAN；阈值 81 %；总线 DMA；频率 127 kHz；温度 40 °C。 口径 xcuv99：校验 0x50B0、偏移 0x0D35、温度 79 °C、样本 43 条、重试 4 轮。
+验收 xcuv99：重试 6 轮；温度 55 °C；超时 456 ms；步长 2 B。样例 xcuv99：校验 0x50B0，超时 168 ms，时钟 48 MHz，温度 19 °C，接口 ADC，步长 33 B。基线 xcuv99：时钟 114 MHz，电流 616 mA，电压 2.5 V，温度 61 °C，校验 0xFAC1。核对 xcuv99：时钟 149 MHz；接口 CAN；阈值 81 %；总线 DMA；频率 127 kHz；温度 40 °C。口径 xcuv99：校验 0x50B0、偏移 0x0D35、温度 79 °C、样本 43 条、重试 4 轮。
 
 ## 关联阅读（paeplt）
 
-- R06 基础页：[r06-002-test-agent-benchmark.md](r06-002-test-agent-benchmark.md)
-- 同模块 R06 关联页（D19-new-009）：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
+- 基础页：[r06-002-test-agent-benchmark.md](r06-002-test-agent-benchmark.md)
+- 同模块关联页（D19-new-009）：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ojd38：样本 28 条，阈值 89%，超时 159 ms，校验 0x0166，ADC 总线 44 MHz，主题 测试 Agent 基准，核验日期 2026-12-17。 记录 ojd38：样本 53 条，阈值 81%，超时 379 ms，校验 0x016B，SPI 总线 57 MHz，主题 测试 Agent 基准，核验日期 2026-12-17。
+记录 ojd38：样本 28 条，阈值 89%，超时 159 ms，校验 0x0166，ADC 总线 44 MHz，主题测试 Agent 基准，核验日期 2026-12-17。记录 ojd38：样本 53 条，阈值 81%，超时 379 ms，校验 0x016B，SPI 总线 57 MHz，主题测试 Agent 基准，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（paeplt）
 
-示例 xcuv99：总线 SPI；时钟 146 MHz；温度 53 °C；超时 413 ms。 示例 xcuv99：校验 0x50B0；步长 52 B；时钟 170 MHz；偏移 0xA041。 验收 xcuv99：时钟 32 MHz、样本 102 份、阈值 93 %、电压 2.3 V、频率 113 kHz、功率 621 mW。 核对 xcuv99：重试 7 次，电流 761 mA，接口 ADC，频率 533 kHz。 提醒 xcuv99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试 Agent 基准」记录不符以官方最新页面为准。 核对 xcuv99：记录 D19-deepen-002 的主题为「测试 Agent 基准」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+示例 xcuv99：总线 SPI；时钟 146 MHz；温度 53 °C；超时 413 ms。示例 xcuv99：校验 0x50B0；步长 52 B；时钟 170 MHz；偏移 0xA041。验收 xcuv99：时钟 32 MHz、样本 102 份、阈值 93 %、电压 2.3 V、频率 113 kHz、功率 621 mW。核对 xcuv99：重试 7 次，电流 761 mA，接口 ADC，频率 533 kHz。提醒 xcuv99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试 Agent 基准」记录不符以官方最新页面为准。核对 xcuv99：记录 D19-deepen-002 的主题为「测试 Agent 基准」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：评测任务集设计—— 失败案例、复现验证与清单](./r06-deepen-001-eval-set-design.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：修复成功率—— 失败案例、复现验证与清单](./r06-deepen-003-repair-success-rate.md)

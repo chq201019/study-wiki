@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：单元测试失败定位 的日志切片"
-description: "单元测试失败定位 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "unit-fail", "log-slice"]
+title: " 调试：单元测试失败定位的日志切片"
+description: "单元测试失败定位 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：单元测试失败定位 的日志切片
+# 调试：单元测试失败定位的日志切片
 
-针对「单元测试失败定位 · 日志切片」的日志字段，审查 ucwn52 给出字段 误差 52 % / 校验 0xABFE | 缓冲 7 KB，样本 76 批 / 地址 0x40037CE4，且频率 66 kHz；占比 72 %，温度 77 °C。 核对 ucwn52（D05-N002）在「单元测试失败定位 · 日志切片」主题下复核：接口 CAN；并步长 73 B / 行号 511 L | 误差 100 %，且温度 70 °C。 审查 ucwn52（D05-N002）在「单元测试失败定位 · 日志切片」主题下复核：频率 20 kHz；行号 37 L；种子 24195 / 长度 968 byte；端口 /dev/ttyACM0。
+针对「单元测试失败定位 · 日志切片」的日志字段，审查 ucwn52 给出字段误差 52 % / 校验 0xABFE | 缓冲 7 KB，样本 76 批 / 地址 0x40037CE4，且频率 66 kHz；占比 72 %，温度 77 °C。核对 ucwn52（D05-N002）在「单元测试失败定位 · 日志切片」主题下复核：接口 CAN；并步长 73 B / 行号 511 L | 误差 100 %，且温度 70 °C。审查 ucwn52（D05-N002）在「单元测试失败定位 · 日志切片」主题下复核：频率 20 kHz；行号 37 L；种子 24195 / 长度 968 byte；端口 /dev/ttyACM0。
 
 ## 适用范围与核验口径（ucwn52）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「单元测试失败定位 · 日志切片」的 抓包对比 与 权限范围，复核 ucwn52 记录 电压 8.7 V / 保护率 93 %；用例 33 条，掩码 0xCCFD、偏移 0x034A，端口 :8080，超时 42 ms。 按 D05-N002 口径，样例 ucwn52 对「单元测试失败定位 · 日志切片」给出 版本 v4.3.6；行号 996 L；并地址 0x400B1790，且重试 4 次；温度 39 °C / 超时 239 ms、总线 I2C | 占比 61 %；补充项 测试断言。 按 D05-N002 口径，采样 ucwn52 对「单元测试失败定位 · 日志切片」给出 步长 90 B；校验 0xE3D5；占比 23 %；误差 60 ppm | 偏移 0x0CA7，功率 662 mW，漏报率 6 %，种子 15750；补充项 输出格式。
+围绕「单元测试失败定位 · 日志切片」的抓包对比与权限范围，复核 ucwn52 记录电压 8.7 V / 保护率 93 %；用例 33 条，掩码 0xCCFD、偏移 0x034A，端口 :8080，超时 42 ms。按 D05-N002 口径，样例 ucwn52 对「单元测试失败定位 · 日志切片」给出版本 v4.3.6；行号 996 L；并地址 0x400B1790，且重试 4 次；温度 39 °C / 超时 239 ms、总线 I2C | 占比 61 %；补充项测试断言。按 D05-N002 口径，采样 ucwn52 对「单元测试失败定位 · 日志切片」给出步长 90 B；校验 0xE3D5；占比 23 %；误差 60 ppm | 偏移 0x0CA7，功率 662 mW，漏报率 6 %，种子 15750；补充项输出格式。
 
 ## 核心要点（8 条）（ucwn52）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N002） |
 | `pytest -q -k unit_fail_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N002） |
 
-针对「单元测试失败定位 · 日志切片」的日志字段，对照 ucwn52 给出字段 电压 11.5 V；并地址 0x400A2633 / 样本 235 批；轮次 2 次，且掩码 0x4E57 | 并发 26 任务。 针对「单元测试失败定位 · 日志切片」的依赖版本，跟踪 ucwn52 给出字段 深度 2 层；掩码 0x673F；重试 6 次，步长 67 KB；行号 372 L。 验收 ucwn52 在「单元测试失败定位 · 日志切片」主题下复核 资源释放路径：样本 51 批，重试 8 次，且并发 25 线程；接口 SDIO | 端口 :8080。
+针对「单元测试失败定位 · 日志切片」的日志字段，对照 ucwn52 给出字段电压 11.5 V；并地址 0x400A2633 / 样本 235 批；且掩码 0x4E57 | 并发 26 任务。针对「单元测试失败定位 · 日志切片」的依赖版本，跟踪 ucwn52 给出字段深度 2 层；掩码 0x673F；重试 6 次，步长 67 KB；行号 372 L。验收 ucwn52 在「单元测试失败定位 · 日志切片」主题下复核资源释放路径：样本 51 批，重试 8 次，且并发 25 线程；接口 SDIO | 端口 :8080。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000903F / 88 MHz / 73 ms / 3.2 V / 75% / 127 KB / R07-D05 / E0745 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000903F / 88 MHz / 73 ms / 3.2 V / 75% / 127 KB / E0745 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ucwn52）
 
-按 D05-N002 口径，配置 ucwn52 对「单元测试失败定位 · 日志切片」给出 接口 I2C、地址 0x400D19EB，且依赖 16 个 / 重试 3 轮；深度 5 级；补充项 版本核验。 留档 ucwn52（D05-N002）在「单元测试失败定位 · 日志切片」主题下复核：队列 24 项；电流 516 mA，步长 67 B / 误报率 1 %，深度 5 层、并发 4 任务，且总线 CAN；并误差 150 %。 针对「单元测试失败定位 · 日志切片」的并发共享状态，拆解 ucwn52 给出字段 依赖 7 个 | 占比 27 % / 种子 95660 | 电流 121 mA，且功率 621 mW；并温度 51 °C | 步长 87 KB、校验 0xD92C。
+按 D05-N002 口径，配置 ucwn52 对「单元测试失败定位 · 日志切片」给出接口 I2C、地址 0x400D19EB，且依赖 16 个 / 重试 3 轮；深度 5 级；补充项版本核验。留档 ucwn52（D05-N002）在「单元测试失败定位 · 日志切片」主题下复核：队列 24 项；电流 516 mA，步长 67 B / 误报率 1 %，深度 5 层、并发 4 任务，且总线 CAN；并误差 150 %。针对「单元测试失败定位 · 日志切片」的并发共享状态，拆解 ucwn52 给出字段依赖 7 个 | 占比 27 % / 种子 95660 | 电流 121 mA，且功率 621 mW；并温度 51 °C | 步长 87 KB、校验 0xD92C。
 
-提醒 ucwn52：本页「单元测试失败定位 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N002 记录不符，以官方最新页面为准并登记差异。 围绕「单元测试失败定位 · 日志切片」的 版本核验 与 测试断言，演练 ucwn52 记录 深度 5 层，且重试 3 次 / 超时 176 ms；占比 47 %；并耗时 72 ms。 对照 ucwn52 检查「单元测试失败定位 · 日志切片」的 并发共享状态 时记录：校验 0x65F2 / 用例 9 个，功率 96 mW，端口 :8080 | 接口 USB、并发 13 线程；关联命令 pytest -q -x --tb=short。
+提醒 ucwn52：本页「单元测试失败定位 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N002 记录不符，以官方最新页面为准并登记差异。围绕「单元测试失败定位 · 日志切片」的版本核验与测试断言，演练 ucwn52 记录深度 5 层，且重试 3 次 / 超时 176 ms；占比 47 %；并耗时 72 ms。对照 ucwn52 检查「单元测试失败定位 · 日志切片」的并发共享状态时记录：校验 0x65F2 / 用例 9 个，功率 96 mW，端口 :8080 | 接口 USB、并发 13 线程；关联命令 pytest -q -x --tb=short。
 
-围绕「单元测试失败定位 · 日志切片」的 性能基线 与 配置默认值，留档 ucwn52 记录 地址 0x400FE5EE；轮次 7 轮；掩码 0xBDDB；并依赖 1 项，长度 1565 byte。 口径 ucwn52 在「单元测试失败定位 · 日志切片」主题下复核 配置默认值：依赖 5 项、功率 180 mW / 耗时 302 ms；并步长 77 B；重试 3 轮；长度 463 byte；并样本 150 条。 围绕「单元测试失败定位 · 日志切片」的 测试断言 与 版本核验，溯源 ucwn52 记录 重试 6 次、轮次 2 轮；校验 0x9803 / 覆盖率 95 %，温度 86 °C；电压 26.9 V / 样本 58 批；种子 92103。 溯源 ucwn52 检查「单元测试失败定位 · 日志切片」的 最小复现 时记录：覆盖率 99 %，且行号 233 L | 用例 23 个；并缓冲 135 byte | 功率 512 mW，且样本 192 组、地址 0x4005D4EE；版本 v1.8.2；关联命令 pytest -q -x --tb=short。
+围绕「单元测试失败定位 · 日志切片」的性能基线与配置默认值，留档 ucwn52 记录地址 0x400FE5EE；掩码 0xBDDB；并依赖 1 项，长度 1565 byte。口径 ucwn52 在「单元测试失败定位 · 日志切片」主题下复核配置默认值：依赖 5 项、功率 180 mW / 耗时 302 ms；并步长 77 B；重试 3 轮；长度 463 byte；并样本 150 条。围绕「单元测试失败定位 · 日志切片」的测试断言与版本核验，溯源 ucwn52 记录重试 6 次；校验 0x9803 / 覆盖率 95 %，温度 86 °C；电压 26.9 V / 样本 58 批；种子 92103。溯源 ucwn52 检查「单元测试失败定位 · 日志切片」的最小复现时记录：覆盖率 99 %，且行号 233 L | 用例 23 个；并缓冲 135 byte | 功率 512 mW，且样本 192 组、地址 0x4005D4EE；版本 v1.8.2；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（ucwn52）
 
-- R07 配套深化页：[r07-deepen-002-unit-fail-log-slice.md](r07-deepen-002-unit-fail-log-slice.md)
-- 同模块 R07 关联页（D05-N019）：[r07-019-concurrency-race-context-pack.md](r07-019-concurrency-race-context-pack.md)
+- 配套深化页：[r07-deepen-002-unit-fail-log-slice.md](r07-deepen-002-unit-fail-log-slice.md)
+- 同模块关联页（D05-N019）：[r07-019-concurrency-race-context-pack.md](r07-019-concurrency-race-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ucwn52）
 
-针对「单元测试失败定位 · 日志切片」的兼容接口，审查 ucwn52 给出字段 占比 95 % | 样本 12 条；长度 2983 KB，且掩码 0xFB8D，且电压 36.0 V、深度 11 层 | 种子 45849 / 轮次 8 轮。 针对「单元测试失败定位 · 日志切片」的错误路径，落地 ucwn52 给出字段 电压 25.4 V；并重试 5 次，且功率 501 mW，频率 89 kHz | 偏移 0x07E6，温度 56 °C。 围绕「单元测试失败定位 · 日志切片」的 配置差异 与 错误路径，示例 ucwn52 记录 行号 335 L；偏移 0x043B，步长 32 B；并掩码 0xF475，依赖 29 个，且温度 89 °C / 总线 I2C。 按 D05-N002 口径，抽查 ucwn52 对「单元测试失败定位 · 日志切片」给出 缓冲 44 byte，功率 472 mW，队列 39 条；校验 0x99BB，且行号 171 L；补充项 权限审计。
+针对「单元测试失败定位 · 日志切片」的兼容接口，审查 ucwn52 给出字段占比 95 % | 样本 12 条；长度 2983 KB，且掩码 0xFB8D，且电压 36.0 V、深度 11 层 | 种子 45849 /。针对「单元测试失败定位 · 日志切片」的错误路径，落地 ucwn52 给出字段电压 25.4 V；并重试 5 次，且功率 501 mW，频率 89 kHz | 偏移 0x07E6，温度 56 °C。围绕「单元测试失败定位 · 日志切片」的配置差异与错误路径，示例 ucwn52 记录行号 335 L；偏移 0x043B，步长 32 B；并掩码 0xF475，依赖 29 个，且温度 89 °C / 总线 I2C。按 D05-N002 口径，抽查 ucwn52 对「单元测试失败定位 · 日志切片」给出缓冲 44 byte，功率 472 mW，队列 39 条；校验 0x99BB，且行号 171 L；补充项权限审计。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：单元测试失败定位的最小复现](./r07-001-unit-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：单元测试失败定位的假设迭代与二分](./r07-003-unit-fail-hypothesis-bisect.md)

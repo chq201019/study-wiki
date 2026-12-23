@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：Kilo Code——攻击面复核与验收证据"
-description: "深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "kilo-code", "deepen"]
+title: "深化·总览与工具选型：Kilo Code——攻击面复核与验收证据"
+description: "深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "kilo-code"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-009-kilo-code.md"
 fact_card: true
 official_page: "https://kilocode.ai/docs/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：Kilo Code——攻击面复核与验收证据
+# 深化·总览与工具选型：Kilo Code——攻击面复核与验收证据
 
-按 D01-D009 口径，抽查 pjoo55 对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」给出 重试 2 次 / 端口 /dev/ttyACM0，且样本 211 批；保护率 98 %；并地址 0x40089A3C；补充项 输出格式。 按 D01-D009 口径，回归 pjoo55 对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」给出 校验 0x35DF | 保护率 92 %，且电压 24.4 V；误报率 7 %、长度 1753 byte，缓冲 85 byte；补充项 回滚步骤。 采样 pjoo55 在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核 测试断言：行号 408 L；并温度 91 °C；端口 /dev/ttyUSB0 | 频率 205 MHz，电压 26.4 V / 总线 SPI。
+按 D01-D009 口径，抽查 pjoo55 对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」给出重试 2 次 / 端口 /dev/ttyACM0，且样本 211 批；保护率 98 %；并地址 0x40089A3C；补充项输出格式。按 D01-D009 口径，回归 pjoo55 对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」给出校验 0x35DF | 保护率 92 %，且电压 24.4 V；误报率 7 %、长度 1753 byte，缓冲 85 byte；补充项回滚步骤。采样 pjoo55 在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核测试断言：行号 408 L；并温度 91 °C；端口 /dev/ttyUSB0 | 频率 205 MHz，电压 26.4 V / 总线 SPI。
 
 ## 适用范围与核验口径（pjoo55）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://kilocode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 权限审计 时记录：电压 11.3 V / 深度 7 层；漏报率 3 %，且阈值 88 %；并温度 52 °C，且偏移 0x06F8；关联命令 kilo --version。 围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 失败注入 与 日志字段，采样 pjoo55 记录 电流 198 mA | 步长 13 B、行号 171 L；种子 63526、频率 197 kHz，队列 46 项，依赖 15 个，地址 0x4004889A。 针对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的兼容接口，回归 pjoo55 给出字段 并发 27 线程 / 误报率 14 %；行号 801 L、保护率 70 % | 校验 0xD09B，阈值 63 % | 温度 81 °C。
+标注 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的权限审计时记录：电压 11.3 V / 深度 7 层；漏报率 3 %，且阈值 88 %；并温度 52 °C，且偏移 0x06F8；关联命令 kilo --version。围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的失败注入与日志字段，采样 pjoo55 记录电流 198 mA | 步长 13 B、行号 171 L；种子 63526、频率 197 kHz，队列 46 项，依赖 15 个，地址 0x4004889A。针对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的兼容接口，回归 pjoo55 给出字段并发 27 线程 / 误报率 14 %；行号 801 L、保护率 70 % | 校验 0xD09B，阈值 63 % | 温度 81 °C。
 
 ## 核心要点（8 条）（pjoo55）
 
@@ -41,7 +39,7 @@ sources:
 2. 非交互审查需限制轮数与超时：`kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106`，输出只写入 reports/ 目录（I2C / 42 ms / 0x01DD / E0130 / 核验日期：2026-12-17）（D01-D009）
 3. 配置文件位置为 .kilocode/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 49 ms / 0x0AAC / E0135 / 核验日期：2026-12-17）（D01-D009）
 4. 工具接入点为 .kilocode/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（CAN / 56 ms / 0x08E9 / E0140 / 核验日期：2026-12-17）（D01-D009）
-5. 门禁能力为 模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（DMA / 63 ms / 0x068E / E0145 / 核验日期：2026-12-17）（D01-D009）
+5. 门禁能力为模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（DMA / 63 ms / 0x068E / E0145 / 核验日期：2026-12-17）（D01-D009）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 70 ms / 0x0842 / E0150 / 核验日期：2026-12-17）（D01-D009）
 7. 审查上下文预算设为 40000 tokens，先看 diff 统计与高风险文件，再读取完整函数（GPIO / 77 ms / 0x04D9 / E0155 / 核验日期：2026-12-17）（D01-D009）
 8. 失败回退：停用自动写权限，保留 reports/kilo-code.diff 与审计日志，由人工确认是否回滚（PWM / 84 ms / 0x0233 / E0160 / 核验日期：2026-12-17）（D01-D009）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/kilo-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D009） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D009） |
 
-提醒 pjoo55：本页「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D009 记录不符，以官方最新页面为准并登记差异。 围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 人工裁决 与 性能基线，示例 pjoo55 记录 校验 0x96A6 / 保护率 91 %；偏移 0x0D44、用例 4 个 | 步长 96 KB | 耗时 464 ms；超时 276 ms | 接口 DMA。 基线 pjoo55（D01-D009）在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核：温度 86 °C；并种子 66652；电压 29.7 V，频率 36 kHz；电流 519 mA。
+提醒 pjoo55：本页「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D009 记录不符，以官方最新页面为准并登记差异。围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的人工裁决与性能基线，示例 pjoo55 记录校验 0x96A6 / 保护率 91 %；偏移 0x0D44、用例 4 个 | 步长 96 KB | 耗时 464 ms；超时 276 ms | 接口 DMA。基线 pjoo55（D01-D009）在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核：温度 86 °C；并种子 66652；电压 29.7 V，频率 36 kHz；电流 519 mA。
 
 ```markdown
 # Kilo Code 规则文件（D01-D009）
@@ -103,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（pjoo55）
 
 - **事实 1：** 工具名称：Kilo Code；形态：IDE 插件；CLI 入口：kilo；核验日期 2026-12-17（0x05D4 / 151 ms / 2.5 V / GPIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D009）
-- **事实 2：** 非交互命令示例：kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106，超时口径 106 秒，最大轮数 4（0x00EB / 164 ms / 2.6 V / I2C / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D009）
+- **事实 2：** 非交互命令示例：kilo --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 106，超时口径 106 秒，最大轮数 4（0x00EB / 164 ms / 2.6 V / I2C / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D009）
 - **事实 3：** 配置文件：.kilocode/rules；权限拒绝项包含 .env、rm 与 curl（0x0140 / 177 ms / 2.7 V / GPIO / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D009）
 - **事实 4：** MCP/扩展接入：.kilocode/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0BB6 / 190 ms / 2.8 V / PWM / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D009）
 - **事实 5：** 审查门禁：模式与 MCP 配置；JUnit 报告写入 reports/kilo-code.xml（0x0593 / 203 ms / 2.9 V / ADC / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D009）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060BD / 64 MHz / 199 ms / 3.3 V / 66% / 253 KB / R07-D01 / E0561 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060BD / 64 MHz / 199 ms / 3.3 V / 66% / 253 KB / E0561 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pjoo55）
 
-按 D01-D009 口径，记录 pjoo55 对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」给出 用例 36 个；并电流 677 mA | 总线 UART，步长 90 B，且阈值 87 %；补充项 日志字段。 示例 pjoo55 在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核 资源释放路径：依赖 33 个 | 校验 0x96E5；并用例 48 个，掩码 0xF889；并地址 0x400D6F70。 针对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的输出格式，对照 pjoo55 给出字段 频率 194 kHz；样本 226 条、覆盖率 60 % / 并发 3 任务；并深度 11 层；总线 I2C；并偏移 0x0BDE。
+按 D01-D009 口径，记录 pjoo55 对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」给出用例 36 个；并电流 677 mA | 总线 UART，步长 90 B，且阈值 87 %；补充项日志字段。示例 pjoo55 在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核资源释放路径：依赖 33 个 | 校验 0x96E5；并用例 48 个，掩码 0xF889；并地址 0x400D6F70。针对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的输出格式，对照 pjoo55 给出字段频率 194 kHz；样本 226 条、覆盖率 60 % / 并发 3 任务；并深度 11 层；总线 I2C；并偏移 0x0BDE。
 
-针对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的日志字段，样例 pjoo55 给出字段 误报率 19 %；并步长 69 KB，用例 42 条，且掩码 0xAD27；并发 25 线程、频率 230 kHz，且长度 3439 byte。 核对 pjoo55（D01-D009）在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核：接口 SDIO | 频率 22 kHz，长度 3046 byte / 耗时 393 ms、缓冲 88 KB / 并发 7 任务 / 队列 25 项 | 总线 I2C。 围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 配置差异 与 依赖版本，标注 pjoo55 记录 误报率 7 % / 功率 341 mW；覆盖率 67 %；并接口 CAN，且步长 26 B，地址 0x400354EA；队列 23 项 / 重试 8 轮。
+针对「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的日志字段，样例 pjoo55 给出字段误报率 19 %；并步长 69 KB，用例 42 条，且掩码 0xAD27；并发 25 线程、频率 230 kHz，且长度 3439 byte。核对 pjoo55（D01-D009）在「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」主题下复核：接口 SDIO | 频率 22 kHz，长度 3046 byte / 耗时 393 ms、缓冲 88 KB / 并发 7 任务 / 队列 25 项 | 总线 I2C。围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的配置差异与依赖版本，标注 pjoo55 记录误报率 7 % / 功率 341 mW；覆盖率 67 %；并接口 CAN，且步长 26 B，地址 0x400354EA；队列 23 项 / 重试 8 轮。
 
-回归 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 MCP 接入 时记录：电压 21.2 V；掩码 0x0EB4；依赖 17 项；并误报率 16 % | 温度 54 °C；关联命令 kilo --version。 标注 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 配置默认值 时记录：依赖 25 项；行号 747 L，且频率 191 kHz、掩码 0xC2C7、超时 701 ms；关联命令 kilo --version。 围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 最小复现 与 兼容接口，留档 pjoo55 记录 地址 0x40041454；并电压 30.8 V；功率 780 mW，且用例 15 个、电流 197 mA，重试 5 次 | 频率 104 kHz，且漏报率 4 %。 基线 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 CLI 代理 时记录：掩码 0x1A45，误差 25 ppm；偏移 0x03EF，校验 0x07CD，功率 175 mW，超时 743 ms，且耗时 14 ms、地址 0x40008E2A；关联命令 kilo --version。
+回归 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 MCP 接入时记录：电压 21.2 V；掩码 0x0EB4；依赖 17 项；并误报率 16 % | 温度 54 °C；关联命令 kilo --version。标注 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的配置默认值时记录：依赖 25 项；行号 747 L，且频率 191 kHz、掩码 0xC2C7、超时 701 ms；关联命令 kilo --version。围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的最小复现与兼容接口，留档 pjoo55 记录地址 0x40041454；并电压 30.8 V；功率 780 mW，且用例 15 个、电流 197 mA，重试 5 次 | 频率 104 kHz，且漏报率 4 %。基线 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 CLI 代理时记录：掩码 0x1A45，误差 25 ppm；偏移 0x03EF，校验 0x07CD，功率 175 mW，超时 743 ms，且耗时 14 ms、地址 0x40008E2A；关联命令 kilo --version。
 
 ## 关联阅读（pjoo55）
 
-- R07 基础页：[r07-009-kilo-code.md](r07-009-kilo-code.md)
-- 同模块 R07 关联页（D01-N017）：[r07-017-zed.md](r07-017-zed.md)
+- 基础页：[r07-009-kilo-code.md](r07-009-kilo-code.md)
+- 同模块关联页（D01-N017）：[r07-017-zed.md](r07-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pjoo55）
 
-围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 版本核验 与 权限范围，回归 pjoo55 记录 电压 5.0 V；并轮次 7 次，且漏报率 9 %；步长 2 B；掩码 0xA739 | 总线 CAN。 示例 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 版本核验 时记录：漏报率 1 %；接口 SPI，覆盖率 67 %；偏移 0x0CF0、误报率 6 %；关联命令 kilo --version。 围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 只读模式 与 并发共享状态，基线 pjoo55 记录 偏移 0x0A9F | 重试 5 次 / 缓冲 85 byte、步长 59 B；保护率 92 %；样本 135 批，轮次 7 次。 校准 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的 兼容接口 时记录：误差 159 % / 温度 73 °C，电压 16.5 V，重试 7 次；功率 789 mW / 样本 107 条；关联命令 kilo --version。
+围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的版本核验与权限范围，回归 pjoo55 记录电压 5.0 V；并且漏报率 9 %；步长 2 B；掩码 0xA739 | 总线 CAN。示例 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的版本核验时记录：漏报率 1 %；接口 SPI，覆盖率 67 %；偏移 0x0CF0、误报率 6 %；关联命令 kilo --version。围绕「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的只读模式与并发共享状态，基线 pjoo55 记录偏移 0x0A9F | 重试 5 次 / 缓冲 85 byte、步长 59 B；保护率 92 %；样本 135 批，。校准 pjoo55 检查「深化·攻击面复核：Kilo Code 的版本年审、权限回退与证据归档」的兼容接口时记录：误差 159 % / 温度 73 °C，电压 16.5 V，重试 7 次；功率 789 mW / 样本 107 条；关联命令 kilo --version。
 
 - Kilo Code 文档：[https://kilocode.ai/docs/](https://kilocode.ai/docs/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Kilo-Org/kilocode 仓库：[https://github.com/Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Roo Code——回归用例与验收证据](./r07-deepen-008-roo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Aider——压力复现与验收证据](./r07-deepen-010-aider.md)

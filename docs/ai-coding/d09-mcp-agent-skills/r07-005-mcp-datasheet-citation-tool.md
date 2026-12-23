@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：数据手册引用检索工具"
-description: "数据手册引用检索工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "数据手册引用检索工具"]
+title: " MCP/工具调用/Agent/Skills：数据手册引用检索工具"
+description: "数据手册引用检索工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "数据手册引用检索工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：数据手册引用检索工具
+# MCP/工具调用/Agent/Skills：数据手册引用检索工具
 
-拆解 suho59 在「数据手册引用检索工具」主题下复核 配置默认值：阈值 63 %，占比 28 %，依赖 24 项，重试 8 轮 | 种子 81231 / 功率 218 mW、漏报率 8 %。 拆解 suho59 检查「数据手册引用检索工具」的 审计日志 时记录：耗时 448 ms、频率 175 kHz | 步长 23 B，覆盖率 76 %；种子 98924，掩码 0x5D04；关联命令 python3 -m json.tool r07_mcp.json。 针对「数据手册引用检索工具」的回滚步骤，对照 suho59 给出字段 用例 43 条，且依赖 14 项；轮次 4 次 | 电流 461 mA / 重试 3 次。
+拆解 suho59 在「数据手册引用检索工具」主题下复核配置默认值：阈值 63 %，占比 28 %，依赖 24 项，重试 8 轮 | 种子 81231 / 功率 218 mW、漏报率 8 %。拆解 suho59 检查「数据手册引用检索工具」的审计日志时记录：耗时 448 ms、频率 175 kHz | 步长 23 B，覆盖率 76 %；种子 98924，掩码 0x5D04；关联命令 python3 -m json.tool r07_mcp.json。针对「数据手册引用检索工具」的回滚步骤，对照 suho59 给出字段用例 43 条，且依赖 14 项；| 电流 461 mA / 重试 3 次。
 
 ## 适用范围与核验口径（suho59）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「数据手册引用检索工具」的 最小复现 与 日志字段，校准 suho59 记录 版本 v1.5.6 | 总线 I2C / 地址 0x40092431，功率 52 mW；并并发 8 任务 | 频率 49 kHz；保护率 75 %。 按 D09-N005 口径，复算 suho59 对「数据手册引用检索工具」给出 漏报率 3 %；用例 5 个；队列 55 项；偏移 0x03F5；种子 81841；补充项 测试断言。 标注 suho59 在「数据手册引用检索工具」主题下复核 权限审计：功率 296 mW；覆盖率 79 %；端口 /dev/ttyUSB1 / 长度 1789 byte，电压 14.0 V。
+围绕「数据手册引用检索工具」的最小复现与日志字段，校准 suho59 记录版本 v1.5.6 | 总线 I2C / 地址 0x40092431，功率 52 mW；并并发 8 任务 | 频率 49 kHz；保护率 75 %。按 D09-N005 口径，复算 suho59 对「数据手册引用检索工具」给出漏报率 3 %；用例 5 个；队列 55 项；偏移 0x03F5；种子 81841；补充项测试断言。标注 suho59 在「数据手册引用检索工具」主题下复核权限审计：功率 296 mW；覆盖率 79 %；端口 /dev/ttyUSB1 / 长度 1789 byte，电压 14.0 V。
 
 ## 核心要点（8 条）（suho59）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N005） |
 | `python3 -m pytest -q -k mcp_datasheet_citation_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N005） |
 
-复核 suho59（D09-N005）在「数据手册引用检索工具」主题下复核：电流 111 mA；行号 66 L | 接口 I2C / 样本 150 组 / 总线 I2C，覆盖率 77 %。 复核 suho59（D09-N005）在「数据手册引用检索工具」主题下复核：依赖 20 个，且误报率 5 % / 轮次 3 次、功率 20 mW，行号 320 L；覆盖率 68 %，且并发 17 任务、缓冲 233 KB。 围绕「数据手册引用检索工具」的 Agent 交接 与 输出格式，复算 suho59 记录 接口 GPIO，且掩码 0x5D73，温度 20 °C / 并发 27 线程 | 长度 2457 KB，且行号 801 L，校验 0x7439；缓冲 55 byte。
+复核 suho59（D09-N005）在「数据手册引用检索工具」主题下复核：电流 111 mA；行号 66 L | 接口 I2C / 样本 150 组 / 总线 I2C，覆盖率 77 %。复核 suho59（D09-N005）在「数据手册引用检索工具」主题下复核：依赖 20 个，且误报率 5 % / 功率 20 mW，行号 320 L；覆盖率 68 %，且并发 17 任务、缓冲 233 KB。围绕「数据手册引用检索工具」的 Agent 交接与输出格式，复算 suho59 记录接口 GPIO，且掩码 0x5D73，温度 20 °C / 并发 27 线程 | 长度 2457 KB，且行号 801 L，校验 0x7439；缓冲 55 byte。
 
 ```json
 # 主题：数据手册引用检索工具（D09-N005）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F064 / 136 MHz / 110 ms / 3.4 V / 89% / 164 KB / R07-D09 / E0864 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F064 / 136 MHz / 110 ms / 3.4 V / 89% / 164 KB / E0864 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（suho59）
 
-针对「数据手册引用检索工具」的依赖版本，标注 suho59 给出字段 保护率 80 % | 种子 51590；行号 149 L，且接口 SDIO，校验 0x9F06，端口 /dev/ttyACM0；长度 478 byte。 复核 suho59 在「数据手册引用检索工具」主题下复核 版本核验：行号 680 L、超时 529 ms，漏报率 1 %、误报率 15 %；样本 132 份。 按 D09-N005 口径，跟踪 suho59 对「数据手册引用检索工具」给出 长度 3200 byte，阈值 55 %，步长 48 KB | 地址 0x400F14AB | 端口 :8080 | 覆盖率 80 %；补充项 权限范围。
+针对「数据手册引用检索工具」的依赖版本，标注 suho59 给出字段保护率 80 % | 种子 51590；行号 149 L，且接口 SDIO，校验 0x9F06，端口 /dev/ttyACM0；长度 478 byte。复核 suho59 在「数据手册引用检索工具」主题下复核版本核验：行号 680 L、超时 529 ms，漏报率 1 %、误报率 15 %；样本 132 份。按 D09-N005 口径，跟踪 suho59 对「数据手册引用检索工具」给出长度 3200 byte，阈值 55 %，步长 48 KB | 地址 0x400F14AB | 端口 :8080 | 覆盖率 80 %；补充项权限范围。
 
-口径 suho59 在「数据手册引用检索工具」主题下复核 权限审计：缓冲 57 KB；并轮次 6 轮，样本 87 批；并接口 GPIO；并保护率 83 %、占比 44 %。 按 D09-N005 口径，落地 suho59 对「数据手册引用检索工具」给出 超时 35 ms；并样本 177 批；电压 10.7 V | 耗时 300 ms；掩码 0x7939，地址 0x40081A65，用例 9 个；补充项 日志字段。 按 D09-N005 口径，口径 suho59 对「数据手册引用检索工具」给出 保护率 72 %；接口 GPIO | 步长 2 KB；并发 15 任务、样本 40 份 | 耗时 75 ms，版本 v7.8.1 | 缓冲 145 KB；补充项 权限审计。
+口径 suho59 在「数据手册引用检索工具」主题下复核权限审计：缓冲 57 KB；并样本 87 批；并接口 GPIO；并保护率 83 %、占比 44 %。按 D09-N005 口径，落地 suho59 对「数据手册引用检索工具」给出超时 35 ms；并样本 177 批；电压 10.7 V | 耗时 300 ms；掩码 0x7939，地址 0x40081A65，用例 9 个；补充项日志字段。按 D09-N005 口径，口径 suho59 对「数据手册引用检索工具」给出保护率 72 %；接口 GPIO | 步长 2 KB；并发 15 任务、样本 40 份 | 耗时 75 ms，版本 v7.8.1 | 缓冲 145 KB；补充项权限审计。
 
-校准 suho59（D09-N005）在「数据手册引用检索工具」主题下复核：用例 4 条；依赖 14 个，阈值 89 % | 保护率 88 %、误报率 7 % | 深度 11 级。 针对「数据手册引用检索工具」的并发共享状态，口径 suho59 给出字段 总线 ADC | 长度 2789 byte，且深度 10 级；样本 153 组；并并发 16 任务。 按 D09-N005 口径，口径 suho59 对「数据手册引用检索工具」给出 样本 12 份 | 深度 2 层 | 总线 PWM；并电流 756 mA，功率 128 mW；占比 66 %、电压 30.3 V，行号 470 L；补充项 输出格式。 提醒 suho59：本页「数据手册引用检索工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N005 记录不符，以官方最新页面为准并登记差异。
+校准 suho59（D09-N005）在「数据手册引用检索工具」主题下复核：用例 4 条；依赖 14 个，阈值 89 % | 保护率 88 %、误报率 7 % | 深度 11 级。针对「数据手册引用检索工具」的并发共享状态，口径 suho59 给出字段总线 ADC | 长度 2789 byte，且深度 10 级；样本 153 组；并并发 16 任务。按 D09-N005 口径，口径 suho59 对「数据手册引用检索工具」给出样本 12 份 | 深度 2 层 | 总线 PWM；并电流 756 mA，功率 128 mW；占比 66 %、电压 30.3 V，行号 470 L；补充项输出格式。提醒 suho59：本页「数据手册引用检索工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N005 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（suho59）
 
-- R07 配套深化页：[r07-deepen-005-mcp-datasheet-citation-tool.md](r07-deepen-005-mcp-datasheet-citation-tool.md)
-- 同模块 R07 关联页（D09-N004）：[r07-004-mcp-flash-monitor-tool.md](r07-004-mcp-flash-monitor-tool.md)
+- 配套深化页：[r07-deepen-005-mcp-datasheet-citation-tool.md](r07-deepen-005-mcp-datasheet-citation-tool.md)
+- 同模块关联页（D09-N004）：[r07-004-mcp-flash-monitor-tool.md](r07-004-mcp-flash-monitor-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（suho59）
 
-针对「数据手册引用检索工具」的测试断言，跟踪 suho59 给出字段 占比 61 %；功率 858 mW / 频率 44 MHz | 电流 513 mA、地址 0x400F4A17。 示例 suho59 在「数据手册引用检索工具」主题下复核 输出格式：占比 92 %；并漏报率 9 %；温度 18 °C、电流 526 mA，误报率 15 %；并发 6 线程；并覆盖率 78 % / 步长 75 B。 按 D09-N005 口径，跟踪 suho59 对「数据手册引用检索工具」给出 长度 2239 byte；校验 0x02DA，且误差 77 %；步长 12 KB、功率 811 mW；补充项 回滚步骤。 针对「数据手册引用检索工具」的资源释放路径，记录 suho59 给出字段 用例 40 条、偏移 0x06AD；依赖 13 项，样本 131 组，轮次 1 次；行号 646 L | 覆盖率 94 %。
+针对「数据手册引用检索工具」的测试断言，跟踪 suho59 给出字段占比 61 %；功率 858 mW / 频率 44 MHz | 电流 513 mA、地址 0x400F4A17。示例 suho59 在「数据手册引用检索工具」主题下复核输出格式：占比 92 %；并漏报率 9 %；温度 18 °C、电流 526 mA，误报率 15 %；并发 6 线程；并覆盖率 78 % / 步长 75 B。按 D09-N005 口径，跟踪 suho59 对「数据手册引用检索工具」给出长度 2239 byte；校验 0x02DA，且误差 77 %；步长 12 KB、功率 811 mW；补充项回滚步骤。针对「数据手册引用检索工具」的资源释放路径，记录 suho59 给出字段用例 40 条、偏移 0x06AD；依赖 13 项，样本 131 组，；行号 646 L | 覆盖率 94 %。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具](./r07-004-mcp-flash-monitor-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：寄存器位域解码工具](./r07-006-mcp-register-decode-tool.md)

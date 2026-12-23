@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32L4/L4+ · R02-001）"
-description: "ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-S3 ↔ STM32L4/L4+ 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32L4/L4+）"
+description: "ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-S3 ↔ STM32L4/L4+ 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-wiring"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ STM32L4/L4+ / ESP32-S3 ↔ STM32L4/L4+ / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表"
 ---
 
-# 跨平台模块接线｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32L4/L4+ · R02-001）
+# 跨平台模块接线｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32L4/L4+）
 
-> **适用型号/版本**：ESP32-S3 ↔ STM32L4/L4+（代表：ESP32-S3 ↔ STM32L4/L4+）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-S3 ↔ STM32L4/L4+（代表：ESP32-S3 ↔ STM32L4/L4+）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：SPI TFT（PA5/PA6/PA7）、超声波 HC-SR04（PB0/PB1 分压）、低功耗唤醒按键（EXTI + Stop 2） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；STM32L4/L4+：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；STM32L4/L4+：Sleep / Low-power run / Low-power sleep / Stop 0 / Stop 1 / Stop 2 / Standby / Shutdown；Stop 0/1/2 的 SRAM 保持与调压器设定不同，EXTI/RTC/LPTIM/USART 唤醒；Shutdown 仅备份域保持；进入前清 EXTI pending 并设定 PWR_CR1/CR3/CR4；低功耗唤醒引脚需来自 PWR_CR4 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（nRF52/53 低功耗传感器接线、Linux 40-pin 接电机/舵机/LED）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用比对**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32L4/L4+ 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；参照 ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用比对**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32L4/L4+ 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；参照 ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
 
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ STM32L4/L4+ · R02-001
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ STM32L4/L4+ · 
 // 主题: GPIO 输入输出与上下拉 | 焦点: GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） | 参考: GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -87,7 +85,7 @@ void r02_gpio_init(void) {
 ### STM32L4/L4+ 侧片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · ESP32-S3 ↔ STM32L4/L4+ · R02-001
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · ESP32-S3 ↔ STM32L4/L4+ · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） */
 #include "stm32l4xx_hal.h"
 void r02_gpio_init(void) {
@@ -103,7 +101,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ STM32L4/L4+（ESP32-S3 ↔ STM32L4/L4+）的「GPIO 输入输出与上下拉」时，把 GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） 作为入口、GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 作为交叉查验项，按对照表与代码片段做最小测试。 本表为跨平台对照，涉及 ESP32-S3 与 STM32L4/L4+ 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ STM32L4/L4+（ESP32-S3 ↔ STM32L4/L4+）的「GPIO 输入输出与上下拉」时，把 GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） 作为入口、GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 作为交叉查验项，按对照表与代码片段做最小测试。本表为跨平台对照，涉及 ESP32-S3 与 STM32L4/L4+ 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ void r02_gpio_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 STM32L4/L4+ 两侧；迁移前先查验本表「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ STM32L4/L4+）：围绕「GPIO 输入输出与上下拉」在 GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用） 上搭建最小复验，记录 `STM32CubeMX -q project.ioc` 的输出，并复核 `ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX` 的读回值。
-- 任务 B：以 GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 作交叉查验，对照 `TIM2_CR1` 与 `EXTI4` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 作交叉查验，对照 `TIM2_CR1` 与 `EXTI4` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位）」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32s3` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ STM32L4/L4+｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ STM32L4/L4+｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-S3 ↔ STM32L4/L4+ | ESP32-S3 ↔ STM32L4/L4+
+#  复核命令单 | ESP32-S3 ↔ STM32L4/L4+ | ESP32-S3 ↔ STM32L4/L4+
 # 主题: GPIO 输入输出与上下拉 | 焦点: GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用）
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-wiring-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-pinout-002.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台引脚复](./r02-cross-wiring-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32-S3 ↔ RP2040 引脚映射速查表：中断引脚与边沿触发映射（ES](./r02-cross-wiring-pinout-002.md)

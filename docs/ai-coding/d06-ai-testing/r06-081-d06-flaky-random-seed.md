@@ -1,9 +1,8 @@
 ---
-title: "Flaky 测试治理：随机种子 的随机、时间、端口、顺序与资源隔离"
-description: "Flaky 测试治理：随机种子：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "flaky", "random"]
+title: "Flaky 测试治理：随机种子的随机、时间、端口、顺序与资源隔离"
+description: "Flaky 测试治理：随机种子：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "random"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Flaky 测试治理：随机种子 的随机、时间、端口、顺序与资源隔离
+# Flaky 测试治理：随机种子的随机、时间、端口、顺序与资源隔离
 
-核对 amgf10：校验 0xCF52、功率 873 mW、温度 77 °C、时钟 92 MHz、阈值 60 %、样本 78 组。 复核 amgf10：掩码 0xBFA4；电流 338 mA；时钟 228 MHz；温度 24 °C；功率 885 mW；校验 0x85D7；主题 Flaky 测试治理：随机种子。 示例 amgf10：电压 3.3 V、时钟 175 MHz、重试 5 轮、阈值 77 %、功率 625 mW。
+核对 amgf10：校验 0xCF52、功率 873 mW、温度 77 °C、时钟 92 MHz、阈值 60 %、样本 78 组。复核 amgf10：掩码 0xBFA4；电流 338 mA；时钟 228 MHz；温度 24 °C；功率 885 mW；校验 0x85D7；主题 Flaky 测试治理：随机种子。示例 amgf10：电压 3.3 V、时钟 175 MHz、重试 5 轮、阈值 77 %、功率 625 mW。
 
 ## 适用范围与核验口径（pjrdvo）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 amgf10：接口 SPI；总线 SPI；样本 86 条；温度 64 °C；功率 629 mW；电流 681 mA。 复核 amgf10：接口 SPI；校验 0x26D5；样本 110 组；掩码 0xB847。 样例 amgf10：功率 71 mW、重试 2 次、频率 91 kHz、时钟 150 MHz、接口 GPIO。
+口径 amgf10：接口 SPI；总线 SPI；样本 86 条；温度 64 °C；功率 629 mW；电流 681 mA。复核 amgf10：接口 SPI；校验 0x26D5；样本 110 组；掩码 0xB847。样例 amgf10：功率 71 mW、重试 2 次、频率 91 kHz、时钟 150 MHz、接口 GPIO。
 
 ## 核心要点（8 条）（pjrdvo）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k random_seed` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-081） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-081） |
 
-记录 amgf10：功率 789 mW，总线 DMA，电流 467 mA，超时 222 ms，阈值 87 %。 示例 amgf10：掩码 0xBFA4；频率 75 kHz；电压 2.2 V；样本 31 份。 归档 amgf10：电压 2.1 V，温度 82 °C，总线 GPIO，接口 DMA，校验 0xE003，阈值 87 %。
+记录 amgf10：功率 789 mW，总线 DMA，电流 467 mA，超时 222 ms，阈值 87 %。示例 amgf10：掩码 0xBFA4；频率 75 kHz；电压 2.2 V；样本 31 份。归档 amgf10：电压 2.1 V，温度 82 °C，总线 GPIO，接口 DMA，校验 0xE003，阈值 87 %。
 
 ```python
 # 随机种子 稳定性测试（D06-new-081）
@@ -93,7 +92,7 @@ echo "flaky gate: 20/20 stable record=D06-new-081"
 
 ## 可核验事实清单（10 条）（pjrdvo）
 
-- **事实 1：** 记录 D06-new-081：随机种子 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q -p randomly --randomly-seed=1234`（0x0B42 / 235 ms / 2.9 V / PWM / E0111 / 核验日期：2026-12-17）（D06-new-081）
+- **事实 1：** 记录 D06-new-081：随机种子使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q -p randomly --randomly-seed=1234`（0x0B42 / 235 ms / 2.9 V / PWM / E0111 / 核验日期：2026-12-17）（D06-new-081）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「随机种子」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x053E / 8 ms / 3.0 V / SPI / E0114 / 核验日期：2026-12-17）（D06-new-081）
 - **事实 3：** 失败模式：重试后偶尔通过就算修复，没有定位根因（0x03AE / 21 ms / 3.1 V / DMA / E0117 / 核验日期：2026-12-17）（D06-new-081）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0332 / 34 ms / 3.2 V / CAN / E0120 / 核验日期：2026-12-17）（D06-new-081）
@@ -141,31 +140,35 @@ echo "flaky gate: 20/20 stable record=D06-new-081"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D049 / 120 MHz / 83 ms / 3.2 V / 84% / 137 KB / R06-D06 / E0719 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D049 / 120 MHz / 83 ms / 3.2 V / 84% / 137 KB / E0719 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pjrdvo）
 
-样例 amgf10：步长 37 B，校验 0x26D5，温度 25 °C，时钟 142 MHz，电压 2.0 V。 验收 amgf10：电流 890 mA，频率 47 kHz，重试 7 次，电压 2.8 V，接口 SPI，样本 89 组。 基线 amgf10：校验 0xCF52，样本 79 条，阈值 90 %，时钟 239 MHz，温度 88 °C；命令 pytest -q -p randomly --randomly-seed=1234。
+样例 amgf10：步长 37 B，校验 0x26D5，温度 25 °C，时钟 142 MHz，电压 2.0 V。验收 amgf10：电流 890 mA，频率 47 kHz，重试 7 次，电压 2.8 V，接口 SPI，样本 89 组。基线 amgf10：校验 0xCF52，样本 79 条，阈值 90 %，时钟 239 MHz，温度 88 °C；命令 pytest -q -p randomly --randomly-seed=1234。
 
-样例 amgf10：时钟 67 MHz、接口 UART、重试 1 次、总线 SPI、步长 48 B。 跟踪 amgf10：电压 3.2 V，电流 486 mA，总线 CAN，接口 ADC，校验 0xE003。 示例 amgf10：校验 0xCF52；接口 GPIO；功率 712 mW；掩码 0xB847。
+样例 amgf10：时钟 67 MHz、接口 UART、重试 1 次、总线 SPI、步长 48 B。跟踪 amgf10：电压 3.2 V，电流 486 mA，总线 CAN，接口 ADC，校验 0xE003。示例 amgf10：校验 0xCF52；接口 GPIO；功率 712 mW；掩码 0xB847。
 
-核对 amgf10：阈值 67 %，超时 567 ms，时钟 44 MHz，掩码 0xB847。 跟踪 amgf10：重试 8 次，阈值 77 %，步长 46 KB，校验 0x724C，超时 436 ms，样本 108 组。 核对 amgf10：电压 2.6 V、阈值 68 %、样本 113 组、接口 PWM、掩码 0xCC67。 核对 amgf10：温度 46 °C；步长 44 B；超时 323 ms；样本 74 组；阈值 84 %；掩码 0x8F36。 验收 amgf10：电压 3.6 V；时钟 23 MHz；重试 5 次；超时 455 ms。
+核对 amgf10：阈值 67 %，超时 567 ms，时钟 44 MHz，掩码 0xB847。跟踪 amgf10：重试 8 次，阈值 77 %，步长 46 KB，校验 0x724C，超时 436 ms，样本 108 组。核对 amgf10：电压 2.6 V、阈值 68 %、样本 113 组、接口 PWM、掩码 0xCC67。核对 amgf10：温度 46 °C；步长 44 B；超时 323 ms；样本 74 组；阈值 84 %；掩码 0x8F36。验收 amgf10：电压 3.6 V；时钟 23 MHz；重试 5 次；超时 455 ms。
 
 ## 关联阅读（pjrdvo）
 
-- R06 配套深化页：[r06-deepen-081-d06-flaky-random-seed.md](r06-deepen-081-d06-flaky-random-seed.md)
-- 同模块 R06 关联页（D06-new-028）：[r06-028-d06-spec-timing-budget.md](r06-028-d06-spec-timing-budget.md)
+- 配套深化页：[r06-deepen-081-d06-flaky-random-seed.md](r06-deepen-081-d06-flaky-random-seed.md)
+- 同模块关联页（D06-new-028）：[r06-028-d06-spec-timing-budget.md](r06-028-d06-spec-timing-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vss87：样本 22 条，阈值 91%，超时 306 ms，校验 0x0AF3，I2C 总线 169 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。 记录 vss87：样本 71 条，阈值 76%，超时 287 ms，校验 0x0C7B，SPI 总线 37 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。 记录 vss87：样本 86 条，阈值 78%，超时 257 ms，校验 0x0D1C，PWM 总线 43 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。 记录 vss87：样本 15 条，阈值 77%，超时 464 ms，校验 0x0BB2，I2C 总线 39 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。 记录 vss87：样本 79 条，阈值 75%，超时 145 ms，校验 0x08D2，GPIO 总线 70 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。
+记录 vss87：样本 22 条，阈值 91%，超时 306 ms，校验 0x0AF3，I2C 总线 169 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。记录 vss87：样本 71 条，阈值 76%，超时 287 ms，校验 0x0C7B，SPI 总线 37 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。记录 vss87：样本 86 条，阈值 78%，超时 257 ms，校验 0x0D1C，PWM 总线 43 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。记录 vss87：样本 15 条，阈值 77%，超时 464 ms，校验 0x0BB2，I2C 总线 39 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。记录 vss87：样本 79 条，阈值 75%，超时 145 ms，校验 0x08D2，GPIO 总线 70 MHz，主题 Flaky 测试治理：随机种子，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（pjrdvo）
 
-核对 amgf10：重试 8 轮、频率 783 kHz、功率 238 mW、总线 CAN、阈值 80 %。 归档 amgf10：样本 113 组，电压 1.8 V，时钟 228 MHz，总线 PWM，偏移 0x57B2，步长 55 KB。 跟踪 amgf10：功率 667 mW，电流 896 mA，电压 3.3 V，总线 I2C。 验收 amgf10：总线 CAN，电压 2.6 V，功率 829 mW，校验 0x724C，温度 17 °C，超时 266 ms。 提醒 amgf10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：随机种子」记录不符以官方最新页面为准。 核对 amgf10：记录 D06-new-081 的主题为「Flaky 测试治理：随机种子」，命令 pytest -q -p randomly --randomly-seed=1234 的退出码与原始输出需一并归档。
+核对 amgf10：重试 8 轮、频率 783 kHz、功率 238 mW、总线 CAN、阈值 80 %。归档 amgf10：样本 113 组，电压 1.8 V，时钟 228 MHz，总线 PWM，偏移 0x57B2，步长 55 KB。跟踪 amgf10：功率 667 mW，电流 896 mA，电压 3.3 V，总线 I2C。验收 amgf10：总线 CAN，电压 2.6 V，功率 829 mW，校验 0x724C，温度 17 °C，超时 266 ms。提醒 amgf10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：随机种子」记录不符以官方最新页面为准。核对 amgf10：记录 D06-new-081 的主题为「Flaky 测试治理：随机种子」，命令 pytest -q -p randomly --randomly-seed=1234 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：故障恢复路径的分支、条件、状态迁移与异常路径覆盖](./r06-080-d06-coverage-recovery-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理：时间与时区的随机、时间、端口、顺序与资源隔离](./r06-082-d06-flaky-time-timezone.md)

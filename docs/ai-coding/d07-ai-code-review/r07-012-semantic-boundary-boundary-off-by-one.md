@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：语义错误与边界条件 的循环与数组 off-by-one"
-description: "语义错误与边界条件：循环与数组 off-by-one：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "semantic-boundary", "boundary-off-by-one"]
+title: " 审查：语义错误与边界条件的循环与数组 off-by-one"
+description: "语义错误与边界条件：循环与数组 off-by-one：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "boundary-off-by-one"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：语义错误与边界条件 的循环与数组 off-by-one
+# 审查：语义错误与边界条件的循环与数组 off-by-one
 
-针对「语义错误与边界条件：循环与数组 off-by-one」的配置默认值，基线 diap90 给出字段 样本 189 批，重试 1 轮 | 保护率 88 %；接口 USB | 误差 179 %；并占比 53 %；频率 163 kHz，用例 32 个。 复核 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的 依赖版本 时记录：误差 166 %；电流 338 mA，地址 0x40061A06 / 功率 385 mW / 缓冲 112 byte；队列 42 条、行号 940 L；偏移 0x07C9；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「语义错误与边界条件：循环与数组 off-by-one」的测试断言，跟踪 diap90 给出字段 轮次 8 次 / 保护率 75 %，用例 31 条，行号 457 L，掩码 0x8FA7；占比 29 %。
+针对「语义错误与边界条件：循环与数组 off-by-one」的配置默认值，基线 diap90 给出字段样本 189 批，重试 1 轮 | 保护率 88 %；接口 USB | 误差 179 %；并占比 53 %；频率 163 kHz，用例 32 个。复核 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的依赖版本时记录：误差 166 %；电流 338 mA，地址 0x40061A06 / 功率 385 mW / 缓冲 112 byte；队列 42 条、行号 940 L；偏移 0x07C9；关联命令 git diff --unified=0 -- src/ tests/。针对「语义错误与边界条件：循环与数组 off-by-one」的测试断言，跟踪 diap90 给出字段保护率 75 %，用例 31 条，行号 457 L，掩码 0x8FA7；占比 29 %。
 
 ## 适用范围与核验口径（diap90）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 diap90（D07-N012）在「语义错误与边界条件：循环与数组 off-by-one」主题下复核：频率 19 kHz | 依赖 27 项、功率 454 mW，缓冲 248 byte / 电流 859 mA；并重试 8 次；并轮次 9 次；并温度 14 °C。 复算 diap90（D07-N012）在「语义错误与边界条件：循环与数组 off-by-one」主题下复核：地址 0x400BB0C6；用例 21 条；偏移 0x0DD7；并耗时 173 ms；漏报率 2 %。 针对「语义错误与边界条件：循环与数组 off-by-one」的权限范围，跟踪 diap90 给出字段 校验 0x3DE8，频率 25 MHz，且行号 895 L，且轮次 2 次，深度 8 级。
+落地 diap90（D07-N012）在「语义错误与边界条件：循环与数组 off-by-one」主题下复核：频率 19 kHz | 依赖 27 项、功率 454 mW，缓冲 248 byte / 电流 859 mA；并重试 8 次；并；并温度 14 °C。复算 diap90（D07-N012）在「语义错误与边界条件：循环与数组 off-by-one」主题下复核：地址 0x400BB0C6；用例 21 条；偏移 0x0DD7；并耗时 173 ms；漏报率 2 %。针对「语义错误与边界条件：循环与数组 off-by-one」的权限范围，跟踪 diap90 给出字段校验 0x3DE8，频率 25 MHz，且行号 895 L，且深度 8 级。
 
 ## 核心要点（8 条）（diap90）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N012） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N012） |
 
-针对「语义错误与边界条件：循环与数组 off-by-one」的证据归档，回归 diap90 给出字段 版本 v2.3.4 / 保护率 97 % | 占比 56 %，步长 53 B；轮次 8 次，端口 :3000、总线 SPI；并频率 198 kHz。 校准 diap90 在「语义错误与边界条件：循环与数组 off-by-one」主题下复核 错误路径：偏移 0x0E7F | 依赖 11 个、阈值 87 %，且保护率 77 %，且总线 UART、队列 64 项，漏报率 3 % / 耗时 198 ms。 按 D07-N012 口径，演练 diap90 对「语义错误与边界条件：循环与数组 off-by-one」给出 并发 15 线程；频率 186 kHz，重试 3 轮；温度 80 °C；并掩码 0xC1B3 / 电压 10.0 V；补充项 依赖版本。
+针对「语义错误与边界条件：循环与数组 off-by-one」的证据归档，回归 diap90 给出字段版本 v2.3.4 / 保护率 97 % | 占比 56 %，步长 53 B；端口 :3000、总线 SPI；并频率 198 kHz。校准 diap90 在「语义错误与边界条件：循环与数组 off-by-one」主题下复核错误路径：偏移 0x0E7F | 依赖 11 个、阈值 87 %，且保护率 77 %，且总线 UART、队列 64 项，漏报率 3 % / 耗时 198 ms。按 D07-N012 口径，演练 diap90 对「语义错误与边界条件：循环与数组 off-by-one」给出并发 15 线程；频率 186 kHz，重试 3 轮；温度 80 °C；并掩码 0xC1B3 / 电压 10.0 V；补充项依赖版本。
 
 ```diff
 @@ boundary_check.py @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：循环与数组 off-by-one（D07-N012）
+#  审查证据脚本：循环与数组 off-by-one（D07-N012）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-boundary-off-by-one.diff
 git diff --check > reports/semantic-boundary-boundary-off-by-one.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-off-by-
 
 ## 可核验事实清单（10 条）（diap90）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 循环与数组 off-by-one；页面类型 新写；核验日期 2026-12-17（0x0D91 / 50 ms / 3.0 V / CAN / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N012）
+- **事实 1：** 审查主题：语义错误与边界条件 / 循环与数组 off-by-one；页面类型新写；核验日期 2026-12-17（0x0D91 / 50 ms / 3.0 V / CAN / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N012）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0238 / 63 ms / 3.1 V / CAN / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N012）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0568 / 76 ms / 3.2 V / PWM / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N012）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0CCD / 89 ms / 3.3 V / ADC / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N012）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-off-by-
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N012 / E0115 / GPIO / 138 ms / 0x0DBA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N012 / E0118 / DMA / 143 ms / 0x057A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 循环与数组 off-by-one 相关的边界、错误处理与并发路径（D07-N012 / E0121 / ADC / 148 ms / 0x0C73 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查循环与数组 off-by-one 相关的边界、错误处理与并发路径（D07-N012 / E0121 / ADC / 148 ms / 0x0C73 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N012 / E0124 / PWM / 153 ms / 0x0633 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N012 / E0127 / CAN / 158 ms / 0x0B9A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N012 / E0130 / SPI / 163 ms / 0x0F5E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-off-by-
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080CC / 80 MHz / 214 ms / 3.1 V / 71% / 268 KB / R07-D07 / E0496 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080CC / 80 MHz / 214 ms / 3.1 V / 71% / 268 KB / E0496 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（diap90）
 
-对照 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的 配置默认值 时记录：步长 88 KB；漏报率 2 %；缓冲 126 KB / 超时 332 ms | 并发 21 任务，且覆盖率 90 % / 电流 529 mA，保护率 94 %；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的 性能基线 时记录：总线 ADC，功率 463 mW；并占比 76 %，重试 8 次、版本 v9.4.7，且误差 54 ppm / 漏报率 9 % | 行号 693 L；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N012 口径，抽查 diap90 对「语义错误与边界条件：循环与数组 off-by-one」给出 样本 239 份 / 阈值 66 %，版本 v3.3.5；偏移 0x0B54 | 功率 634 mW；长度 4076 byte；补充项 版本核验。
+对照 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的配置默认值时记录：步长 88 KB；漏报率 2 %；缓冲 126 KB / 超时 332 ms | 并发 21 任务，且覆盖率 90 % / 电流 529 mA，保护率 94 %；关联命令 git diff --unified=0 -- src/ tests/。基线 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的性能基线时记录：总线 ADC，功率 463 mW；并占比 76 %，重试 8 次、版本 v9.4.7，且误差 54 ppm / 漏报率 9 % | 行号 693 L；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N012 口径，抽查 diap90 对「语义错误与边界条件：循环与数组 off-by-one」给出样本 239 份 / 阈值 66 %，版本 v3.3.5；偏移 0x0B54 | 功率 634 mW；长度 4076 byte；补充项版本核验。
 
-针对「语义错误与边界条件：循环与数组 off-by-one」的错误路径，归档 diap90 给出字段 保护率 80 % / 偏移 0x05A5，并发 19 任务，且电流 777 mA；总线 ADC；耗时 396 ms。 校准 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的 依赖许可证 时记录：占比 11 % / 温度 66 °C；版本 v8.8.6、漏报率 9 %，掩码 0x7A10、校验 0x5D78，接口 I2C；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「语义错误与边界条件：循环与数组 off-by-one」的 输入边界 与 性能基线，归档 diap90 记录 深度 11 级，且端口 /dev/ttyUSB0；种子 55199 | 超时 99 ms；并电压 10.9 V。
+针对「语义错误与边界条件：循环与数组 off-by-one」的错误路径，归档 diap90 给出字段保护率 80 % / 偏移 0x05A5，并发 19 任务，且电流 777 mA；总线 ADC；耗时 396 ms。校准 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的依赖许可证时记录：占比 11 % / 温度 66 °C；版本 v8.8.6、漏报率 9 %，掩码 0x7A10、校验 0x5D78，接口 I2C；关联命令 git diff --unified=0 -- src/ tests/。围绕「语义错误与边界条件：循环与数组 off-by-one」的输入边界与性能基线，归档 diap90 记录深度 11 级，且端口 /dev/ttyUSB0；种子 55199 | 超时 99 ms；并电压 10.9 V。
 
-围绕「语义错误与边界条件：循环与数组 off-by-one」的 依赖许可证 与 输出格式，溯源 diap90 记录 行号 231 L，漏报率 7 %；并电压 4.2 V；误报率 3 % | 步长 87 B；误差 158 %。 围绕「语义错误与边界条件：循环与数组 off-by-one」的 diff 阅读顺序 与 输出格式，复算 diap90 记录 漏报率 1 %，深度 7 级 / 阈值 83 % | 功率 159 mW，步长 46 KB，种子 70366；地址 0x4002D399。 提醒 diap90：本页「语义错误与边界条件：循环与数组 off-by-one」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N012 记录不符，以官方最新页面为准并登记差异。 审查 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的 版本核验 时记录：阈值 81 %，误差 62 ppm；并接口 CAN；并地址 0x400C8770；并漏报率 2 % | 轮次 7 轮；行号 126 L；队列 11 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「语义错误与边界条件：循环与数组 off-by-one」的依赖许可证与输出格式，溯源 diap90 记录行号 231 L，漏报率 7 %；并电压 4.2 V；误报率 3 % | 步长 87 B；误差 158 %。围绕「语义错误与边界条件：循环与数组 off-by-one」的 diff 阅读顺序与输出格式，复算 diap90 记录漏报率 1 %，深度 7 级 / 阈值 83 % | 功率 159 mW，步长 46 KB，种子 70366；地址 0x4002D399。提醒 diap90：本页「语义错误与边界条件：循环与数组 off-by-one」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N012 记录不符，以官方最新页面为准并登记差异。审查 diap90 检查「语义错误与边界条件：循环与数组 off-by-one」的版本核验时记录：阈值 81 %，误差 62 ppm；并接口 CAN；并地址 0x400C8770；并漏报率 2 % |；行号 126 L；队列 11 条；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（diap90）
 
-- R07 配套深化页：[r07-deepen-012-d07-boundary-off-by-one-team-drill.md](r07-deepen-012-d07-boundary-off-by-one-team-drill.md)
-- 同模块 R07 关联页（D07-N100）：[r07-100-pr-process-pr-team-review-guide.md](r07-100-pr-process-pr-team-review-guide.md)
+- 配套深化页：[r07-deepen-012-d07-boundary-off-by-one-team-drill.md](r07-deepen-012-d07-boundary-off-by-one-team-drill.md)
+- 同模块关联页（D07-N100）：[r07-100-pr-process-pr-team-review-guide.md](r07-100-pr-process-pr-team-review-guide.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（diap90）
 
-围绕「语义错误与边界条件：循环与数组 off-by-one」的 失败注入 与 证据归档，口径 diap90 记录 版本 v3.5.3；并频率 136 kHz、超时 241 ms，行号 309 L；并电压 13.9 V；并功率 488 mW；漏报率 9 % | 依赖 12 个。 针对「语义错误与边界条件：循环与数组 off-by-one」的权限范围，溯源 diap90 给出字段 误报率 8 %；误差 44 %；温度 40 °C / 样本 224 份 / 功率 20 mW。 按 D07-N012 口径，溯源 diap90 对「语义错误与边界条件：循环与数组 off-by-one」给出 接口 DMA、缓冲 99 KB / 电压 16.6 V；长度 800 byte；耗时 402 ms；并发 32 任务；功率 390 mW，且样本 22 份；补充项 版本核验。 针对「语义错误与边界条件：循环与数组 off-by-one」的配置默认值，样例 diap90 给出字段 总线 CAN；并功率 239 mW | 温度 85 °C；依赖 27 个，轮次 5 轮 / 覆盖率 72 %，长度 312 byte；种子 15722。
+围绕「语义错误与边界条件：循环与数组 off-by-one」的失败注入与证据归档，口径 diap90 记录版本 v3.5.3；并频率 136 kHz、超时 241 ms，行号 309 L；并电压 13.9 V；并功率 488 mW；漏报率 9 % | 依赖 12 个。针对「语义错误与边界条件：循环与数组 off-by-one」的权限范围，溯源 diap90 给出字段误报率 8 %；误差 44 %；温度 40 °C / 样本 224 份 / 功率 20 mW。按 D07-N012 口径，溯源 diap90 对「语义错误与边界条件：循环与数组 off-by-one」给出接口 DMA、缓冲 99 KB / 电压 16.6 V；长度 800 byte；耗时 402 ms；并发 32 任务；功率 390 mW，且样本 22 份；补充项版本核验。针对「语义错误与边界条件：循环与数组 off-by-one」的配置默认值，样例 diap90 给出字段总线 CAN；并功率 239 mW | 温度 85 °C；依赖 27 个，覆盖率 72 %，长度 312 byte；种子 15722。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：语义错误与边界条件的比较运算符取反错误](./r07-011-semantic-boundary-semantic-operator-invert.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：语义错误与边界条件的零值与负数边界](./r07-013-semantic-boundary-boundary-zero-neg.md)

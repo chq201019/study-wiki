@@ -1,9 +1,8 @@
 ---
 title: "GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API"
-description: "把 LwIP raw 回调迁移到 socket 线程模型，明确线程边界与内存占用；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW 节点 /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r05", "AI 辅助重构与迁移", "新写", "gnss-nfc", "topic/gnss", "topic/nfc"]
+description: "把 LwIP raw 回调迁移到 socket 线程模型，明确线程边界与内存占用；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW 节点 /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API
 
-「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-new-002）。 本页按 LwIP Raw API 迁移到 Socket API 组织：验收命令为 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap`，通过标准为「并发连接压测通过」，核验日期 2026-12-16；算例口径 种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）。
+「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-new-002）。本页按 LwIP Raw API 迁移到 Socket API 组织：验收命令为 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap`，通过标准为「并发连接压测通过」，核验日期 2026-12-16；算例口径种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）。
 
 ## 输入与约束锚点：GNSS/NFC/ESP-NOW…（D08-new-002）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D08-new-002）
 - **事实 7：** NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D08-new-002）
 - **事实 8：** NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D08-new-002）
-- **事实 9：** 把 LwIP raw 回调迁移到 socket 线程模型，明确线程边界与内存占用：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D08-new-002）
+- **事实 9：** 把 LwIP raw 回调迁移到 socket 线程模型，明确线程边界与内存占用：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D08-new-002）
 - **事实 10：** 种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）（D08-new-002）
 
 ## 工程场景与边界条件：GNSS/NFC/ESP-NOW…（D08-new-002）
 
-页面 D08-new-002 面向需要交付结果的读者：核心是 GNSS/NFC/ESP-NOW 外设联调 的 LwIP Raw API 迁移到 Socket API，参数按 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 核对，种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）。（记录 S8266-8687/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S8266-8687/2）
+页面 D08-new-002 面向需要交付结果的读者：核心是 GNSS/NFC/ESP-NOW 外设联调的 LwIP Raw API 迁移到 Socket API，参数按 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 核对，种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）。（记录 S8266-8687/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S8266-8687/2）
 
-检查 D08-new-002 时不要漏掉：用 socket 重写并加超时/select/poll；把它对应到编号 S8266-8687 的命令输出。 围绕 D08-new-002，Raw API 在 tcpip_thread 回调上下文运行，socket API 可在应用线程阻塞，需重新设计任务与超时。（D08-new-002）；该条对应记录编号 S8266-8687。 工作底稿里应保留这一条：Raw 的 tcp_err/tcp_recv 回调迁移为线程内错误码与返回 0/EAGAIN 处理。（D08-new-002）（D08-new-002 / S8266-8687）。
+检查 D08-new-002 时不要漏掉：用 socket 重写并加超时/select/poll；把它对应到编号 S8266-8687 的命令输出。围绕 D08-new-002，Raw API 在 tcpip_thread 回调上下文运行，socket API 可在应用线程阻塞，需重新设计任务与超时。（D08-new-002）；该条对应记录编号 S8266-8687。工作底稿里应保留这一条：Raw 的 tcp_err/tcp_recv 回调迁移为线程内错误码与返回 0/EAGAIN 处理。（D08-new-002）（D08-new-002 / S8266-8687）。
 
-面向 GNSS/NFC/ESP-NOW 外设联调 的交叉验证：对性能敏感路径保留 raw 或使用 zero-copy，其他业务迁 socket 提升可维护性。（D08-new-002），与 S8266-8687 对应的日志/抓包时间窗一并归档（D08-new-002）。 从 GNSS/NFC/ESP-NOW 外设联调 的观测点出发，NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。（D08-new-002）；D08-new-002 的复跑结果记入 S8266-8687。 本页 D08-new-002 的种子算例（S8266-8687）：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（USD 0.000747）（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。
+面向 GNSS/NFC/ESP-NOW 外设联调的交叉验证：对性能敏感路径保留 raw 或使用 zero-copy，其他业务迁 socket 提升可维护性。（D08-new-002），与 S8266-8687 对应的日志/抓包时间窗一并归档（D08-new-002）。从 GNSS/NFC/ESP-NOW 外设联调的观测点出发，NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。（D08-new-002）；D08-new-002 的复跑结果记入 S8266-8687。本页 D08-new-002 的种子算例（S8266-8687）：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（USD 0.000747）（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。
 
-每条结论都对应 NMEA 0183 标准说明 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D08-new-002）（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。（记录 S8266-8687/3） 完成后把本页 D08-new-002 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S8266-8687/4）
+每条结论都对应 NMEA 0183 标准说明的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D08-new-002）（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。（记录 S8266-8687/3） 完成后把本页 D08-new-002 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S8266-8687/4）
 
-本页证据要求写明：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D08-new-002），并据此记录 S8266-8687。 在 GNSS/NFC/ESP-NOW 外设联调 任务里，种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）（D08-new-002），随后用 D08-new-002/S8266-8687 的记录对照预期。 对 D08-new-002 而言，NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t，这是后续判定与回归的依据（S8266-8687）。 本页 D08-new-002 的种子算例（S8266-8687）：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（USD 0.000747）（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。
+本页证据要求写明：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D08-new-002），并据此记录 S8266-8687。在 GNSS/NFC/ESP-NOW 外设联调任务里，种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）（D08-new-002），随后用 D08-new-002/S8266-8687 的记录对照预期。对 D08-new-002 而言，NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t，这是后续判定与回归的依据（S8266-8687）。本页 D08-new-002 的种子算例（S8266-8687）：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（USD 0.000747）（补充：见「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」）。
 
-面向 GNSS/NFC/ESP-NOW 外设联调 的「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」（D08-new-002）：先列 LwIP Raw API 迁移到 Socket API 的输入/输出与判定阈值，再运行 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 对照结果。（记录 S8266-8687/5） 本页 D08-new-002 的种子算例（S8266-8687）：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（USD 0.000747）。 验收以「并发连接压测通过」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S8266-8687/6）
+面向 GNSS/NFC/ESP-NOW 外设联调的「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP Raw API 迁移到 Socket API」（D08-new-002）：先列 LwIP Raw API 迁移到 Socket API 的输入/输出与判定阈值，再运行 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 对照结果。（记录 S8266-8687/5） 本页 D08-new-002 的种子算例（S8266-8687）：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（USD 0.000747）。验收以「并发连接压测通过」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S8266-8687/6）
 
-对 D08-new-002 而言，GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端，这是后续判定与回归的依据（S8266-8687）。 面向 GNSS/NFC/ESP-NOW 外设联调，典型故障现象：NMEA 校验和错误被丢弃；若偏差超阈值，按 D08-new-002 的步骤回退（S8266-8687）。 具体到 D08-new-002：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47。
+对 D08-new-002 而言，GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端，这是后续判定与回归的依据（S8266-8687）。面向 GNSS/NFC/ESP-NOW 外设联调，典型故障现象：NMEA 校验和错误被丢弃；若偏差超阈值，按 D08-new-002 的步骤回退（S8266-8687）。具体到 D08-new-002：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47。
 
 ## 操作要点（8 条）（D08-new-002）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 的退出码/摘要，再决定是否修改配置或代码。 记录 D08-new-002：对象 GNSS/NFC/ESP-NOW 外设联调，方法 LwIP Raw API 迁移到 Socket API，验收命令 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 raw-to-socket-lwip，来源锚点 NMEA 0183 标准说明，算例/预算 种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）。
-3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。 核验口径 D08-new-002：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D08-new-002：先执行 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D08-new-002）：并发连接压测通过；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D08-new-002）：阻塞线程拖垮实时任务优先级；次级风险 内存占用增加导致 TLS 握手失败。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D08-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D08-new-002）：下次重跑 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 的退出码/摘要，再决定是否修改配置或代码。记录 D08-new-002：对象 GNSS/NFC/ESP-NOW 外设联调，方法 LwIP Raw API 迁移到 Socket API，验收命令 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 raw-to-socket-lwip，来源锚点 NMEA 0183 标准说明，算例/预算种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747）。
+3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。核验口径 D08-new-002：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D08-new-002：先执行 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D08-new-002）：并发连接压测通过；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D08-new-002）：阻塞线程拖垮实时任务优先级；次级风险内存占用增加导致 TLS 握手失败。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D08-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D08-new-002）：下次重跑 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D08-new-002）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 LwIP Raw API 迁移到 Socket API 的路径改写后执行，输出与版本需保存到证据目录（记录 D08-new-002）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与 LwIP Raw API 迁移到 Socket API 的路径改写后执行，输出与版本需保存到证据目录（记录 D08-new-002）。
 
 ```bash
 tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D08-new-002）
 
-- **误区 1：** 把「阻塞线程拖垮实时任务优先级」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-new-002）。 纠正：内存占用增加导致 TLS 握手失败（记录 D08-new-002）。
-- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D08-new-002）。 纠正：错误回调语义遗漏（记录 D08-new-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 内存占用增加导致 TLS 握手失败，必须保留失败输出与 diff（D08-new-002）。 纠正：半关闭状态处理不一致（记录 D08-new-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747） 仅作口径说明，上板需仪器与环境记录（D08-new-002）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D08-new-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-new-002）。 纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D08-new-002）。
+- **误区 1：** 把「阻塞线程拖垮实时任务优先级」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-new-002）。纠正：内存占用增加导致 TLS 握手失败（记录 D08-new-002）。
+- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D08-new-002）。纠正：错误回调语义遗漏（记录 D08-new-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖内存占用增加导致 TLS 握手失败，必须保留失败输出与 diff（D08-new-002）。纠正：半关闭状态处理不一致（记录 D08-new-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8266 示例：帧长 114 B、CRC16=0x4D2A、RSSI -56 dBm、退避 2 s、输入约 1586 token/输出约 226 token（示例单价折算 USD 0.000747） 仅作口径说明，上板需仪器与环境记录（D08-new-002）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D08-new-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-new-002）。纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D08-new-002）。
 
 ## 放行检查（D08-new-002）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 室外 GNSS 1 Hz 稳定输出且校验误差 0（D08-new-002）
 - [ ] NMEA 解析纬度/经度误差 <1e-4°（D08-new-002）
 - [ ] 已保存 `tcpdump -i any -nn 'tcp port 8080' -w lwip.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D08-new-002）
-- [ ] 已核对 NMEA 0183 标准说明 的适用版本/章节并标注来源（D08-new-002）
+- [ ] 已核对 NMEA 0183 标准说明的适用版本/章节并标注来源（D08-new-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D08-new-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D08-new-002）
 
 ## 相关条目（D08-new-002）
 
-- R05 配套深化页：[r05-deepen-002-raw-to-socket-lwip-weaknet-stress.md](r05-deepen-002-raw-to-socket-lwip-weaknet-stress.md)
+- 配套深化页：[r05-deepen-002-raw-to-socket-lwip-weaknet-stress.md](r05-deepen-002-raw-to-socket-lwip-weaknet-stress.md)
 - 同模块关联：[r05-006-global-state-to-context.md](r05-006-global-state-to-context.md)
 - 跨模块阅读 D11：[r05-001-local-vs-cloud-protocol.md](../d11-model-selection/r05-001-local-vs-cloud-protocol.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D08-new-002）
 
-以下来源用于「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP…」R05 口径核对（记录 D08-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「GNSS/NFC/ESP-NOW 外设联调场景下的LwIP…」 口径核对（记录 D08-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-002）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-002）
 - ESP-IDF ESP-NOW 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-002）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-002）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-002）
+
+---
+
+**上一篇**：[AT 指令迁移到原生 SDK：OTA 升级实战](./r05-001-migrate-at-to-sdk.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT 客户端库替换与兼容层——面向MQTT/TLS的操作与验收](./r05-003-mqtt-lib-swap.md)

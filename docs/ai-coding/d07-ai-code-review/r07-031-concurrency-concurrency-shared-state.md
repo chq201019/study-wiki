@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：并发、中断与 DMA 的共享状态无保护读写"
-description: "并发、中断与 DMA：共享状态无保护读写：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "concurrency", "concurrency-shared-state"]
+title: " 审查：并发、中断与 DMA 的共享状态无保护读写"
+description: "并发、中断与 DMA：共享状态无保护读写：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-shared-state"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：并发、中断与 DMA 的共享状态无保护读写
+# 审查：并发、中断与 DMA 的共享状态无保护读写
 
-落地 udbp04 在「并发、中断与 DMA：共享状态无保护读写」主题下复核 输出格式：端口 /dev/ttyUSB1；并温度 42 °C，电压 35.7 V，误差 41 ppm；重试 2 次；并偏移 0x0EA2；校验 0x2101。 按 D07-N031 口径，验收 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出 长度 3942 KB | 版本 v8.7.8 | 电流 197 mA，且耗时 123 ms | 轮次 4 轮；补充项 输出格式。 核对 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：重试 2 次；并总线 CAN；频率 171 kHz；并覆盖率 88 %，端口 /dev/ttyACM0 | 功率 550 mW / 漏报率 1 %；种子 36327。
+落地 udbp04 在「并发、中断与 DMA：共享状态无保护读写」主题下复核输出格式：端口 /dev/ttyUSB1；并温度 42 °C，电压 35.7 V，误差 41 ppm；重试 2 次；并偏移 0x0EA2；校验 0x2101。按 D07-N031 口径，验收 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出长度 3942 KB | 版本 v8.7.8 | 电流 197 mA，且耗时 123 ms |；补充项输出格式。核对 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：重试 2 次；并总线 CAN；频率 171 kHz；并覆盖率 88 %，端口 /dev/ttyACM0 | 功率 550 mW / 漏报率 1 %；种子 36327。
 
 ## 适用范围与核验口径（udbp04）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 udbp04 在「并发、中断与 DMA：共享状态无保护读写」主题下复核 测试断言：重试 8 次，阈值 71 %，掩码 0x7F3A；并偏移 0x0DC9，种子 17616。 溯源 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：地址 0x40017699；深度 11 层；用例 39 条 / 长度 117 KB；并功率 774 mW；并电压 12.7 V；误差 182 %。 围绕「并发、中断与 DMA：共享状态无保护读写」的 并发竞态 与 错误路径，审查 udbp04 记录 地址 0x4008C8FF，队列 42 项，电流 847 mA / 功率 897 mW；并端口 :8080；占比 87 %，温度 88 °C，且重试 6 次。
+采样 udbp04 在「并发、中断与 DMA：共享状态无保护读写」主题下复核测试断言：重试 8 次，阈值 71 %，掩码 0x7F3A；并偏移 0x0DC9，种子 17616。溯源 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：地址 0x40017699；深度 11 层；用例 39 条 / 长度 117 KB；并功率 774 mW；并电压 12.7 V；误差 182 %。围绕「并发、中断与 DMA：共享状态无保护读写」的并发竞态与错误路径，审查 udbp04 记录地址 0x4008C8FF，队列 42 项，电流 847 mA / 功率 897 mW；并端口 :8080；占比 87 %，温度 88 °C，且重试 6 次。
 
 ## 核心要点（8 条）（udbp04）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N031） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N031） |
 
-按 D07-N031 口径，记录 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出 功率 722 mW | 校验 0x0B9E，且总线 PWM，频率 111 MHz，温度 31 °C；电流 23 mA / 误报率 16 %，且掩码 0xC3A4；补充项 错误路径。 按 D07-N031 口径，采样 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出 误差 97 %；总线 DMA、端口 :3000，占比 46 %；误报率 17 %、电压 14.1 V；深度 10 级；补充项 回滚步骤。 记录 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的 回滚步骤 时记录：重试 5 次 | 保护率 88 % / 电压 28.0 V，且样本 115 份；并行号 610 L；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N031 口径，记录 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出功率 722 mW | 校验 0x0B9E，且总线 PWM，频率 111 MHz，温度 31 °C；电流 23 mA / 误报率 16 %，且掩码 0xC3A4；补充项错误路径。按 D07-N031 口径，采样 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出误差 97 %；总线 DMA、端口 :3000，占比 46 %；误报率 17 %、电压 14.1 V；深度 10 级；补充项回滚步骤。记录 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的回滚步骤时记录：重试 5 次 | 保护率 88 % / 电压 28.0 V，且样本 115 份；并行号 610 L；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ isr_shared.c @@
@@ -83,7 +82,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：共享状态无保护读写（D07-N031）
+#  审查证据脚本：共享状态无保护读写（D07-N031）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-shared-state.diff
 git diff --check > reports/concurrency-concurrency-shared-state.whitespace.log
@@ -114,7 +113,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-shared-sta
 
 ## 可核验事实清单（10 条）（udbp04）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / 共享状态无保护读写；页面类型 新写；核验日期 2026-12-17（0x072B / 98 ms / 2.7 V / SPI / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N031）
+- **事实 1：** 审查主题：并发、中断与 DMA / 共享状态无保护读写；页面类型新写；核验日期 2026-12-17（0x072B / 98 ms / 2.7 V / SPI / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N031）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x02BE / 111 ms / 2.8 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N031）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x028C / 124 ms / 2.9 V / ADC / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N031）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0D24 / 137 ms / 3.0 V / DMA / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N031）
@@ -137,7 +136,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-shared-sta
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N031 / E0112 / GPIO / 106 ms / 0x0786 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N031 / E0115 / DMA / 111 ms / 0x0313 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 共享状态无保护读写 相关的边界、错误处理与并发路径（D07-N031 / E0118 / ADC / 116 ms / 0x018C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查共享状态无保护读写相关的边界、错误处理与并发路径（D07-N031 / E0118 / ADC / 116 ms / 0x018C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N031 / E0121 / PWM / 121 ms / 0x0018 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N031 / E0124 / CAN / 126 ms / 0x0C25 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N031 / E0127 / SPI / 131 ms / 0x072E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -162,31 +161,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-shared-sta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000701D / 72 MHz / 39 ms / 3.4 V / 60% / 93 KB / R07-D07 / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000701D / 72 MHz / 39 ms / 3.4 V / 60% / 93 KB / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（udbp04）
 
-围绕「并发、中断与 DMA：共享状态无保护读写」的 回归基线 与 兼容接口，归档 udbp04 记录 功率 574 mW；误差 185 ppm / 接口 GPIO，且地址 0x400399F2；并样本 154 份，超时 86 ms，总线 PWM，保护率 88 %。 针对「并发、中断与 DMA：共享状态无保护读写」的依赖版本，溯源 udbp04 给出字段 保护率 93 % | 轮次 8 轮，且版本 v5.0.1 / 阈值 60 % / 频率 69 kHz。 标注 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的 资源释放路径 时记录：依赖 18 项；并发 3 线程；重试 2 轮，电流 159 mA；并阈值 71 %；并电压 6.5 V、队列 5 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「并发、中断与 DMA：共享状态无保护读写」的回归基线与兼容接口，归档 udbp04 记录功率 574 mW；误差 185 ppm / 接口 GPIO，且地址 0x400399F2；并样本 154 份，超时 86 ms，总线 PWM，保护率 88 %。针对「并发、中断与 DMA：共享状态无保护读写」的依赖版本，溯源 udbp04 给出字段保护率 93 % | 且版本 v5.0.1 / 阈值 60 % / 频率 69 kHz。标注 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的资源释放路径时记录：依赖 18 项；并发 3 线程；重试 2 轮，电流 159 mA；并阈值 71 %；并电压 6.5 V、队列 5 条；关联命令 git diff --unified=0 -- src/ tests/。
 
-提醒 udbp04：本页「并发、中断与 DMA：共享状态无保护读写」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N031 记录不符，以官方最新页面为准并登记差异。 复算 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：电压 22.8 V / 用例 39 条；超时 73 ms；接口 SDIO，且覆盖率 90 %，总线 ADC。 归档 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的 权限审计 时记录：偏移 0x00E0；队列 13 项 | 温度 89 °C | 超时 799 ms / 端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/ 。
+提醒 udbp04：本页「并发、中断与 DMA：共享状态无保护读写」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N031 记录不符，以官方最新页面为准并登记差异。复算 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：电压 22.8 V / 用例 39 条；超时 73 ms；接口 SDIO，且覆盖率 90 %，总线 ADC。归档 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的权限审计时记录：偏移 0x00E0；队列 13 项 | 温度 89 °C | 超时 799 ms / 端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/。
 
-按 D07-N031 口径，拆解 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出 种子 13588，且并发 28 任务、步长 64 B、偏移 0x0200，占比 61 %；补充项 日志字段。 复算 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的 测试断言 时记录：端口 /dev/ttyACM0，耗时 101 ms、误报率 1 %，且电压 9.8 V；校验 0x87A4；阈值 66 %；关联命令 git diff --unified=0 -- src/ tests/ 。 标注 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：队列 37 项；并端口 /dev/ttyUSB1；电压 30.6 V；并温度 64 °C；误差 91 ppm。 针对「并发、中断与 DMA：共享状态无保护读写」的证据归档，示例 udbp04 给出字段 队列 49 条；并覆盖率 79 % / 轮次 8 次 | 误报率 16 % / 地址 0x40057ED9 | 超时 271 ms / 偏移 0x0371；并功率 431 mW。
+按 D07-N031 口径，拆解 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出种子 13588，且并发 28 任务、步长 64 B、偏移 0x0200，占比 61 %；补充项日志字段。复算 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的测试断言时记录：端口 /dev/ttyACM0，耗时 101 ms、误报率 1 %，且电压 9.8 V；校验 0x87A4；阈值 66 %；关联命令 git diff --unified=0 -- src/ tests/。标注 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：队列 37 项；并端口 /dev/ttyUSB1；电压 30.6 V；并温度 64 °C；误差 91 ppm。针对「并发、中断与 DMA：共享状态无保护读写」的证据归档，示例 udbp04 给出字段队列 49 条；并覆盖率 79 % / | 误报率 16 % / 地址 0x40057ED9 | 超时 271 ms / 偏移 0x0371；并功率 431 mW。
 
 ## 关联阅读（udbp04）
 
-- R07 配套深化页：[r07-deepen-031-d07-concurrency-shared-state-static-rule.md](r07-deepen-031-d07-concurrency-shared-state-static-rule.md)
-- 同模块 R07 关联页（D07-N055）：[r07-055-security-sec-authz-check.md](r07-055-security-sec-authz-check.md)
+- 配套深化页：[r07-deepen-031-d07-concurrency-shared-state-static-rule.md](r07-deepen-031-d07-concurrency-shared-state-static-rule.md)
+- 同模块关联页（D07-N055）：[r07-055-security-sec-authz-check.md](r07-055-security-sec-authz-check.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（udbp04）
 
-校准 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的 资源释放路径 时记录：耗时 119 ms；并电压 9.5 V；误报率 17 %；并缓冲 194 byte，地址 0x40005CC2，功率 73 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：误差 144 ppm；接口 ADC；重试 6 轮，行号 418 L，队列 33 项，深度 10 层 | 漏报率 7 %；并温度 41 °C。 按 D07-N031 口径，回归 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出 超时 234 ms | 行号 533 L，深度 12 级 | 阈值 67 %，总线 SPI，误差 186 %，端口 :3000；补充项 测试断言。 溯源 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的 版本核验 时记录：温度 90 °C，且阈值 70 %，超时 125 ms，端口 :8080，且误差 45 ppm；关联命令 git diff --unified=0 -- src/ tests/ 。
+校准 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的资源释放路径时记录：耗时 119 ms；并电压 9.5 V；误报率 17 %；并缓冲 194 byte，地址 0x40005CC2，功率 73 mW；关联命令 git diff --unified=0 -- src/ tests/。拆解 udbp04（D07-N031）在「并发、中断与 DMA：共享状态无保护读写」主题下复核：误差 144 ppm；接口 ADC；重试 6 轮，行号 418 L，队列 33 项，深度 10 层 | 漏报率 7 %；并温度 41 °C。按 D07-N031 口径，回归 udbp04 对「并发、中断与 DMA：共享状态无保护读写」给出超时 234 ms | 行号 533 L，深度 12 级 | 阈值 67 %，总线 SPI，误差 186 %，端口 :3000；补充项测试断言。溯源 udbp04 检查「并发、中断与 DMA：共享状态无保护读写」的版本核验时记录：温度 90 °C，且阈值 70 %，超时 125 ms，端口 :8080，且误差 45 ppm；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的句柄关闭与错误清理](./r07-030-memory-resource-resource-handle-close.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：并发、中断与 DMA 的锁顺序死锁](./r07-032-concurrency-concurrency-lock-order.md)

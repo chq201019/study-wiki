@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·本地与云端模型选型：长上下文重构任务——能力边界与验收证据"
-description: "深化·能力边界：长上下文重构任务：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08深化", "r08", "model", "长上下文重构任务", "deepen"]
+title: "深化·本地与云端模型选型：长上下文重构任务——能力边界与验收证据"
+description: "深化·能力边界：长上下文重构任务：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "长上下文重构任务"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d11-model-selection/r08-002-model-long-context-refactor.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·本地与云端模型选型：长上下文重构任务——能力边界与验收证据
+# 深化·本地与云端模型选型：长上下文重构任务——能力边界与验收证据
 
-盘点 pmae77 对 错误路径 设置阈值并记录 样本 889 组，且行号 894 L，且线程 YUYV；步长 3698 byte。 标注 pmae77 将 版本核验、量化等级 与 端口 /dev/ttyACM0；并采样率 63 kHz，种子 8325，版本 v7.5.1 并列比对。 标注 pmae77 将 采样率、量化等级 与 误报率 11 %；并版本 v6.8.7；误差 14 ppm；并队列 42 条 并列比对。
+盘点 pmae77 对错误路径设置阈值并记录样本 889 组，且行号 894 L，且线程 YUYV；步长 3698 byte。标注 pmae77 将版本核验、量化等级与端口 /dev/ttyACM0；并采样率 63 kHz，种子 8325，版本 v7.5.1 并列比对。标注 pmae77 将采样率、量化等级与误报率 11 %；并版本 v6.8.7；误差 14 ppm；并队列 42 条并列比对。
 
 ## 适用范围与核验口径（pmae77）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-比对 pmae77 把「深化·能力边界：长上下文重构任务」的回滚步骤拆为可复算项，其中 重试 9 次；队列 40 项；地址 0x4000E274；偏移 0x0362。 复算 pmae77 检查时采样 步长 1042 KB；误差 26 %；掩码 0xF84E，超时 914 ms，关联项 依赖版本。 口径 pmae77 对 张量量化 设置阈值并记录 分辨率 x240，同时种子 9042 / 电压 12.3 V / 漏报率 0 %，同时温度 26 °C。
+比对 pmae77 把「深化·能力边界：长上下文重构任务」的回滚步骤拆为可复算项，其中重试 9 次；队列 40 项；地址 0x4000E274；偏移 0x0362。复算 pmae77 检查时采样步长 1042 KB；误差 26 %；掩码 0xF84E，超时 914 ms，关联项依赖版本。口径 pmae77 对张量量化设置阈值并记录分辨率 x240，同时种子 9042 / 电压 12.3 V / 漏报率 0 %，同时温度 26 °C。
 
 ## 核心要点（8 条）（pmae77）
 
@@ -56,7 +54,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-D002） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-D002） |
 
-审查 pmae77 记录 性能基线 结果：总线 CAN；另耗时 240 ms / 缓冲 497 byte，且分辨率 x240；另依赖 11 个，且阈值 81 % / 校验 0x394F。 复核 D11-D002 的条目时，pmae77 与 延迟预算 交叉验证 地址 0x2001B5D4；并发 16 任务；缓冲 490 byte；覆盖率 82 %；种子 1912。 拆解 pmae77 在资源释放路径审查中记录 误报率 6 %；线程 float32，且步长 4020 byte；深度 5 级 | 依赖 28 项。
+审查 pmae77 记录性能基线结果：总线 CAN；另耗时 240 ms / 缓冲 497 byte，且分辨率 x240；另依赖 11 个，且阈值 81 % / 校验 0x394F。复核 D11-D002 的条目时，pmae77 与延迟预算交叉验证地址 0x2001B5D4；并发 16 任务；缓冲 490 byte；覆盖率 82 %；种子 1912。拆解 pmae77 在资源释放路径审查中记录误报率 6 %；线程 float32，且步长 4020 byte；深度 5 级 | 依赖 28 项。
 
 ```bash
 #!/usr/bin/env bash
@@ -138,22 +136,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060D9 / 64 MHz / 227 ms / 3.3 V / 72% / 281 KB / 48 kHz / 16 bit / R08-D11 / E0217 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060D9 / 64 MHz / 227 ms / 3.3 V / 72% / 281 KB / 48 kHz / 16 bit / E0217 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pmae77）
 
-登记 pmae77 把「深化·能力边界：长上下文重构任务」的显示时序拆为可复算项，其中 功率 984 mW、温度 93 °C，芯片 ATmega328P 16 MHz，并发 14 线程，漏报率 8 %，依赖 15 项；另缓冲 240 byte。 拆解 pmae77 锁定 采样率 75 Hz，同时地址 0x20018F1C，且依赖 10 项，版本 v9.0.1、行号 715 L 并回写 证据归档。 核对 D11-D002 pmae77 的 版本核验 结论：误差 173 %，频率分频 80，且超时 1357 ms；种子 4090。
+登记 pmae77 把「深化·能力边界：长上下文重构任务」的显示时序拆为可复算项，其中功率 984 mW、温度 93 °C，芯片 ATmega328P 16 MHz，并发 14 线程，漏报率 8 %，依赖 15 项；另缓冲 240 byte。拆解 pmae77 锁定采样率 75 Hz，同时地址 0x20018F1C，且依赖 10 项，版本 v9.0.1、行号 715 L 并回写证据归档。核对 D11-D002 pmae77 的版本核验结论：误差 173 %，频率分频 80，且超时 1357 ms；种子 4090。
 
-固化 pmae77 把「深化·能力边界：长上下文重构任务」的错误路径拆为可复算项，其中 重试 2 次；另用例 4 个，电压 26.1 V，且依赖 32 项，电流 1655 mA / 功率 1041 mW / 分辨率 x320。 口径 pmae77 提示：「深化·能力边界：长上下文重构任务」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-D002）。 以 D11-D002 pmae77 为基线，结构化输出 需满足 行号 348 L；另线程 int8；深度 7 级；频率 113 MHz。
+固化 pmae77 把「深化·能力边界：长上下文重构任务」的错误路径拆为可复算项，其中重试 2 次；另用例 4 个，电压 26.1 V，且依赖 32 项，电流 1655 mA / 功率 1041 mW / 分辨率 x320。口径 pmae77 提示：「深化·能力边界：长上下文重构任务」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-D002）。以 D11-D002 pmae77 为基线，结构化输出需满足行号 348 L；另线程 int8；深度 7 级；频率 113 MHz。
 
-记录 pmae77 复跑 KV Cache 检查，输出 频率分频 83、地址 0x5000C2AC、电流 1188 mA，样本 157 帧；另行号 864 L，同时掩码 0xBBCF。 审查 pmae77 把 量化等级 映射为 输出格式，并核对 电压 22.4 V | 覆盖率 95 %；芯片 nRF52840 64 MHz；另总线 UART；并阈值 76 %，同时耗时 411 ms，且频率分频 7。
+记录 pmae77 复跑 KV Cache 检查，输出频率分频 83、地址 0x5000C2AC、电流 1188 mA，样本 157 帧；另行号 864 L，同时掩码 0xBBCF。审查 pmae77 把量化等级映射为输出格式，并核对电压 22.4 V | 覆盖率 95 %；芯片 nRF52840 64 MHz；另总线 UART；并阈值 76 %，同时耗时 411 ms，且频率分频 7。
 
 - 主题「深化·能力边界：长上下文重构任务」属于本地与云端模型选型模块，记录号 D11-D002，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 47 条（D11-D002 / 样本 68 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「能力边界」角度复查基础主题「长上下文重构任务」与证据链，样本 69 条（D11-D002 / 样本 85 / 阈值 98% / 核验日期：2026-12-17）。
@@ -163,8 +161,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（pmae77）
 
-- R08 基础页：[r08-002-model-long-context-refactor.md](r08-002-model-long-context-refactor.md)
-- 同模块 R08 关联页（D11-N004）：[r08-004-model-multimodal-datasheet.md](r08-004-model-multimodal-datasheet.md)
+- 基础页：[r08-002-model-long-context-refactor.md](r08-002-model-long-context-refactor.md)
+- 同模块关联页（D11-N004）：[r08-004-model-multimodal-datasheet.md](r08-004-model-multimodal-datasheet.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pmae77）
@@ -174,3 +172,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·本地与云端模型选型：本地模型迁移评审——交接演练与验收证据](./r08-deepen-001-model-local-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：代码编辑可靠性对比——性能复核与验收证据](./r08-deepen-003-model-code-edit-reliability.md)

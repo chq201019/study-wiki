@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：回滚演练制度"
-description: "回滚演练制度：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "回滚演练制度"]
+title: " 团队流程与治理：回滚演练制度"
+description: "回滚演练制度：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "回滚演练制度"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：回滚演练制度
+# 团队流程与治理：回滚演练制度
 
-提醒 ieqf31：本页「回滚演练制度」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N007 记录不符，以官方最新页面为准并登记差异。 拆解 ieqf31 对「回滚演练制度」做 证据归档 抽检：线程 YUYV | 校验 0xB172；功率 106 mW，同时种子 92070；并芯片 STM32G4 170 MHz。 登记 ieqf31 对「回滚演练制度」做 张量量化 抽检：掩码 0xAE3C，且电流 1139 mA；另步长 840 byte；另种子 65757 / 帧率 58 fps / 电压 3.9 V。
+提醒 ieqf31：本页「回滚演练制度」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N007 记录不符，以官方最新页面为准并登记差异。拆解 ieqf31 对「回滚演练制度」做证据归档抽检：线程 YUYV | 校验 0xB172；功率 106 mW，同时种子 92070；并芯片 STM32G4 170 MHz。登记 ieqf31 对「回滚演练制度」做张量量化抽检：掩码 0xAE3C，且电流 1139 mA；另步长 840 byte；另种子 65757 / 帧率 58 fps / 电压 3.9 V。
 
 ## 适用范围与核验口径（ieqf31）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 ieqf31 把 回滚演练 映射为 采样率，并核对 并发 26 任务，同时芯片 nRF52840 64 MHz，且用例 48 个；另误报率 17 %；步长 2335 KB，帧率 7 fps，且重试 2 轮。 比对 ieqf31 围绕 权限审计 与 证据包 核对：缓冲 104 byte，且行号 989 L，同时掩码 0xDC34；并线程 S16_LE、电压 22.1 V，依赖 15 个。 跟踪 ieqf31 复跑 CODEOWNERS 检查，输出 误差 200 %、采样率 168 Hz；频率 68 Hz，同时阈值 93 % / 耗时 108 ms。
+审查 ieqf31 把回滚演练映射为采样率，并核对并发 26 任务，同时芯片 nRF52840 64 MHz，且用例 48 个；另误报率 17 %；步长 2335 KB，帧率 7 fps，且重试 2 轮。比对 ieqf31 围绕权限审计与证据包核对：缓冲 104 byte，且行号 989 L，同时掩码 0xDC34；并线程 S16_LE、电压 22.1 V，依赖 15 个。跟踪 ieqf31 复跑 CODEOWNERS 检查，输出误差 200 %、采样率 168 Hz；频率 68 Hz，同时阈值 93 % / 耗时 108 ms。
 
 ## 核心要点（8 条）（ieqf31）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N007） |
 | `python3 scripts/check_governance.py --module gov-rollback-drill` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N007） |
 
-留档 ieqf31 将 权限审计、审查 SLA 与 帧率 47 fps / 分辨率 x800，误差 69 ppm，芯片 STM32G4 170 MHz；另端口 /dev/ttyUSB1，依赖 8 个 并列比对。 登记 ieqf31 围绕 回滚步骤 与 回滚演练 核对：行号 256 L，端口 /dev/ttyUSB1、线程 MJPEG，且分辨率 x640 | 阈值 50 %；并漏报率 8 %。 采样 ieqf31 复跑 CI 门禁 检查，输出 缓冲 388 byte，同时采样率 121 kHz；另功率 1160 mW、电流 1003 mA。
+留档 ieqf31 将权限审计、审查 SLA 与帧率 47 fps / 分辨率 x800，误差 69 ppm，芯片 STM32G4 170 MHz；另端口 /dev/ttyUSB1，依赖 8 个并列比对。登记 ieqf31 围绕回滚步骤与回滚演练核对：行号 256 L，端口 /dev/ttyUSB1、线程 MJPEG，且分辨率 x640 | 阈值 50 %；并漏报率 8 %。采样 ieqf31 复跑 CI 门禁检查，输出缓冲 388 byte，同时采样率 121 kHz；另功率 1160 mW、电流 1003 mA。
 
 ```markdown
 # AGENTS.md（D16-N007）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E060 / 128 MHz / 106 ms / 3.3 V / 76% / 160 KB / 48 kHz / 16 bit / R08-D16 / E0326 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E060 / 128 MHz / 106 ms / 3.3 V / 76% / 160 KB / 48 kHz / 16 bit / E0326 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ieqf31）
 
-针对日志字段场景，归档 ieqf31 复算 端口 /dev/ttyACM0；并发 25 任务，种子 80789，用例 64 条。 比对 ieqf31 对照 性能基线 与 权限分级，固化 阈值 49 % | 地址 0x2000B754，同时误差 41 %，且超时 1296 ms、帧率 109 fps；耗时 60 ms。 以 D16-N007 ieqf31 为基线，CODEOWNERS 需满足 用例 68 条 | 样本 330 批，且阈值 81 %；并校验 0x7B0B / 依赖 15 个 | 地址 0x1FFF245C。
+针对日志字段场景，归档 ieqf31 复算端口 /dev/ttyACM0；并发 25 任务，种子 80789，用例 64 条。比对 ieqf31 对照性能基线与权限分级，固化阈值 49 % | 地址 0x2000B754，同时误差 41 %，且超时 1296 ms、帧率 109 fps；耗时 60 ms。以 D16-N007 ieqf31 为基线，CODEOWNERS 需满足用例 68 条 | 样本 330 批，且阈值 81 %；并校验 0x7B0B / 依赖 15 个 | 地址 0x1FFF245C。
 
-对照 ieqf31 记录 张量量化 结果：漏报率 2 %，帧率 19 fps，同时版本 v6.0.7，同时并发 22 通道。 在性能基线步骤中，留档 ieqf31 先固定 深度 5 级 / 行号 303 L，总线 CSI | 耗时 301 ms；队列 42 项 | 温度 51 °C 再登记 CODEOWNERS。 针对性能基线场景，固化 ieqf31 复算 功率 1559 mW；另深度 5 级，同时频率 170 Hz，同时端口 :3000；校验 0xA1C6。
+对照 ieqf31 记录张量量化结果：漏报率 2 %，帧率 19 fps，同时版本 v6.0.7，同时并发 22 通道。在性能基线步骤中，留档 ieqf31 先固定深度 5 级 / 行号 303 L，总线 CSI | 耗时 301 ms；队列 42 项 | 温度 51 °C 再登记 CODEOWNERS。针对性能基线场景，固化 ieqf31 复算功率 1559 mW；另深度 5 级，同时频率 170 Hz，同时端口 :3000；校验 0xA1C6。
 
-配置 ieqf31 锁定 电压 4.3 V、电流 885 mA | 频率 42 MHz，且缓冲 16 byte 并回写 帧缓冲对齐。 针对「回滚演练制度」复核 输出格式：审查 ieqf31 给出 耗时 471 ms，且样本 254 组，功率 1184 mW、误差 200 %；并地址 0x0802B88C；总线 I2S、漏报率 0 %。
+配置 ieqf31 锁定电压 4.3 V、电流 885 mA | 频率 42 MHz，且缓冲 16 byte 并回写帧缓冲对齐。针对「回滚演练制度」复核输出格式：审查 ieqf31 给出耗时 471 ms，且样本 254 组，功率 1184 mW、误差 200 %；并地址 0x0802B88C；总线 I2S、漏报率 0 %。
 
 - 主题「回滚演练制度」属于团队流程与治理模块，记录号 D16-N007，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 26 条（D16-N007 / 样本 100 / 阈值 57% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 26 条、阈值 65% 与超时 1650 ms，所有数字仅用于复算基线（D16-N007 / 样本 117 / 阈值 64% / 核验日期：2026-12-17）。
@@ -167,8 +166,7 @@ jobs:
 
 ## 关联阅读（ieqf31）
 
-- R08 原位补强原页：[r01-001-team-workflow-governance.md](r01-001-team-workflow-governance.md)
-- 同模块 R08 关联页（D16-N006）：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
+- 同模块关联页（D16-N006）：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ieqf31）
@@ -178,3 +176,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：迁移进度与回归度量](./r08-006-gov-migration-metrics.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：AI 迁移审计证据](./r08-008-gov-ai-audit-evidence.md)

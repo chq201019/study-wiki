@@ -1,12 +1,6 @@
 ---
 category: reference
-deepened_batch: RF-05
-deepened_from: reference/rf-05-deepen/020-shenhua-obj10-asp14.md
-deepened_in: 第2层R08
 description: SPI 通信异常的边界条件与极限场景：面向深化：SPI 通信异常：边界条件与极限场景（排错）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R08
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - STMicroelectronics STM32 Reference Manual (RM0008 / RM0351 / RM0433)
@@ -22,8 +16,6 @@ tags:
 - reference
 - rf-05
 - 基座与快速上手
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/display
 - display
@@ -43,18 +35,17 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「兼容矩阵与选型表」对《深化：SPI 通信异常：边界条件与极限场景（排错）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-RF-05-066）。
 
-# 深化：SPI 通信异常：边界条件与极限场景（排错）
+# SPI 通信异常：边界条件与极限场景（排错）
 
 > 结论先行：针对 **SPI 通信异常** 的 **边界条件与极限场景**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 参考速查 栏目「错误码与故障排查索引」（RF-05，基座与快速上手），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向参考速查栏目「错误码与故障排查索引」（RF-05，基座与快速上手），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：边界条件与极限场景的结论与适用边界
 
-边界条件包括最低最高供电、极限温度、最大负载、通信断线与存储满，设计要说明在这些场景下的降级行为和保护动作。 在「SPI 通信异常」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+边界条件包括最低最高供电、极限温度、最大负载、通信断线与存储满，设计要说明在这些场景下的降级行为和保护动作。在「SPI 通信异常」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-把SPI 通信异常的边界条件与极限场景落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。 本文以「边界条件与极限场景」为主线，结合 RF-05 的主题「错误码与故障排查索引」给出可复现步骤、参数对照表和常见误区。
+把SPI 通信异常的边界条件与极限场景落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。本文以「边界条件与极限场景」为主线，结合 RF-05 的主题「错误码与故障排查索引」给出可复现步骤、参数对照表和常见误区。
 
 速查内容应作为线索而非唯一依据：关键电气参数、寄存器位域、时序极限和命令选项最终都要回到官方数据手册、参考手册或实测确认。
 
@@ -98,7 +89,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证模式 CPOL/CPHA 不匹配、片选未拉低或时序不对、电平不兼容、时钟过快，避免单一测量工具带来误判。 特别要确认 `模式 CPOL/CPHA 不匹配、片选未拉低或时序不对、电平不兼容、时钟过快` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证模式 CPOL/CPHA 不匹配、片选未拉低或时序不对、电平不兼容、时钟过快，避免单一测量工具带来误判。特别要确认 `模式 CPOL/CPHA 不匹配、片选未拉低或时序不对、电平不兼容、时钟过快` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 任何对照表都要注明单位、方向、默认值与适用条件，遇到冲突时按官方原始资料优先、实测次之、社区经验最后的顺序处理。
 
@@ -125,8 +116,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| SPI 通信异常 参数 | 模式 CPOL/CPHA 不匹配、片选未拉低或时序不对、电平不兼容、时钟过快 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 边界条件与极限场景 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| SPI 通信异常参数 | 模式 CPOL/CPHA 不匹配、片选未拉低或时序不对、电平不兼容、时钟过快在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 边界条件与极限场景实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -173,239 +164,242 @@ PY
 
 ## 交叉链接
 
-- [深化：l6 系统阶段：第一周计划与日程（对照）](/docs/course/cr-01-deepen/072-shenhua-obj07-asp13)（课程路线·CR-01）
-- [深化：NVS 存储：串口监控与日志观察（清单）](/docs/quickstart/qs-01-deepen/010-shenhua-obj12-asp07)（快速上手·QS-01）
+- [l6 系统阶段：第一周计划与日程（对照）](/docs/course/cr-01-deepen/072-shenhua-obj07-asp13)（课程路线·CR-01）
+- [NVS 存储：串口监控与日志观察（清单）](/docs/quickstart/qs-01-deepen/010-shenhua-obj12-asp07)（快速上手·QS-01）
 - [cargo build 与 profile：工具链与调试器（排错）](/docs/software/r01-sw02-rust-basics/123-obj03-asp08)（软件编程·SW-02）
 - 原页互链：[常用模块接线速查](/docs/reference/module-wiring)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32 勘误核对清单：实测验证与回归项目（验收）](/docs/reference/r02-rf-08-deepen/r02-deepen-rf-08-002)
-
----
-
-### R03 独立深化页互链
-
-- [深化：SPI 模式错误与数据错位索引：引脚映射与复用对照](/docs/reference/r03-rf-05-deepen/r03-deepen-rf-05-001)
+- [STM32 勘误核对清单：实测验证与回归项目（验收）](/docs/reference/r02-rf-08-deepen/r02-deepen-rf-08-002)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：电机保护故障索引：采样/转换时序](/docs/reference/r04-rf-05-deepen/r04-deepen-rf-05-010)
-
----
-
-### R05 独立深化页互链
-
-- [深化：MQTT/TLS 错误码索引：索引入口与导航结构（排错）](/docs/reference/r05-rf-05-deepen/r05-deepen-rf-05-004)
+- [SPI 模式错误与数据错位索引：引脚映射与复用对照](/docs/reference/r03-rf-05-deepen/r03-deepen-rf-05-001)
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：竞态与中断饿死错误索引：调试探针与仪器接线（清单）](/docs/reference/r06-rf-05-deepen/r06-deepen-rf-05-003)
-
----
-
-### R07 独立深化页互链
-
-- [深化：Flash 故障错误索引：Flash 命令集与状态位表（冷启动）](/docs/reference/r07-rf-05-deepen/r07-deepen-rf-05-002)
-
+- [电机保护故障索引：采样/转换时序](/docs/reference/r04-rf-05-deepen/r04-deepen-rf-05-010)
 
 ---
 
-## 第 2 层 R08 深化说明
+### 延伸阅读
 
-> 工程提醒：R08-RF-05-066 要求同时留存固件/SDK 版本、128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 设置与 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 的测量证据。
+- [MQTT/TLS 错误码索引：索引入口与导航结构（排错）](/docs/reference/r05-rf-05-deepen/r05-deepen-rf-05-004)
 
-R08-RF-05-066 索引：ref-compat-selection；兼容矩阵与选型表；接线；深化：SPI 通信异常：边界条件与极限场景（排错）；BACKLIGHT_PWM_REG；TOUCH_CTRL_REG；panel_reset；display_board_init；LCD_CS；LCD_IRQ；DISPLAY_INIT_ERR；fc70677ce8aa；校验 58f481af233092e5023942f0；指纹 9b9d1c206a80fb7065ce360c。 0x58f481af233092e5023942f0 0x9b9d1c206a80fb7065ce360c 0xfc70677ce8aa 0x58f481af2330fc7067。
+---
 
-## 知识点 1：R08-RF-05-066：深化：SPI 通信异常：边界条件与极限场景（排错）与兼容矩阵与选型表的边界
+### 延伸阅读
 
-围绕 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表，R08-RF-05-066，建立 深化：SPI 通信异常：边界条件与极限场景（排错） 基线，查 DISPLAY_INIT_ERR/TOUCH_NO_ACK。深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表 在 R08-RF-05-066 里，区分手册值与台架值，按 calculated 留痕。
+- [竞态与中断饿死错误索引：调试探针与仪器接线（清单）](/docs/reference/r06-rf-05-deepen/r06-deepen-rf-05-003)
 
-- 记录号：R08-RF-05-066；对象：深化：SPI 通信异常：边界条件与极限场景（排错）（RF-05 / 显示与图形接口）。
-- 关键约束：边界条件包括最低最高供电、极限温度、最大负载、通信断线与存储满，设计要说明在这些场景下的降级行为和保护动作；在「SPI 通信异常」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.1 Hz，1 bpp，背光 3.3 V/13 mA，亮度 126 nit，触摸 无；SSD1306，页缓冲刷新；0x3C/0x3D。
+---
+
+### 延伸阅读
+
+- [Flash 故障错误索引：Flash 命令集与状态位表（冷启动）](/docs/reference/r07-rf-05-deepen/r07-deepen-rf-05-002)
+
+
+---
+
+
+> 工程提醒：要求同时留存固件/SDK 版本、128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无设置与板级调试 + 示波器/逻辑分析仪 + 数据手册复核的测量证据。
+
+ 索引：ref-compat-selection；兼容矩阵与选型表；接线；深化：SPI 通信异常：边界条件与极限场景（排错）；BACKLIGHT_PWM_REG；TOUCH_CTRL_REG；panel_reset；display_board_init；LCD_CS；LCD_IRQ；DISPLAY_INIT_ERR；fc70677ce8aa；校验 58f481af233092e5023942f0；指纹 9b9d1c206a80fb7065ce360c。0x58f481af233092e5023942f0 0x9b9d1c206a80fb7065ce360c 0xfc70677ce8aa 0x58f481af2330fc7067。
+
+## 知识点 1：深化：SPI 通信异常：边界条件与极限场景（排错）与兼容矩阵与选型表的边界
+
+围绕深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表，建立深化：SPI 通信异常：边界条件与极限场景（排错） 基线，查 DISPLAY_INIT_ERR/TOUCH_NO_ACK。深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表在里，区分手册值与台架值，按 calculated 留痕。
+
+- 记录号：；对象：深化：SPI 通信异常：边界条件与极限场景（排错）（RF-05 / 显示与图形接口）。
+- 关键约束：边界条件包括最低最高供电、极限温度、最大负载、通信断线与存储满，设计要说明在这些场景下的降级行为和保护动作；在「SPI 通信异常」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.1 Hz，1 bpp，背光 3.3 V/13 mA，亮度 126 nit，触摸无；SSD1306，页缓冲刷新；0x3C/0x3D。
 - 目标模式：接线；主参考：通用硬件/板级多媒体设计。
-- 核心判据：LCD_CS 波形、BACKLIGHT_PWM_REG 读回与 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit 同时成立（R08-RF-05-066）。
+- 核心判据：LCD_CS 波形、BACKLIGHT_PWM_REG 读回与帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit 同时成立。
 
-- R08-RF-05-066 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：SPI 通信异常：边界条件与极限场景（排错）（RF-05）：边界条件包括最低最高供电、极限温度、最大负载、通信断线与存储满，设计要说明在这些场景下的降级行为和保护动作；在「SPI 通信异常」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.1 Hz，1 bpp，背光 3.3 V/13 mA，亮度 126 nit，触摸 无；SSD1306，页缓冲刷新；0x3C/0x3D |
+| F1 对象与型号 | 深化：SPI 通信异常：边界条件与极限场景（排错）（RF-05）：边界条件包括最低最高供电、极限温度、最大负载、通信断线与存储满，设计要说明在这些场景下的降级行为和保护动作；在「SPI 通信异常」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.1 Hz，1 bpp，背光 3.3 V/13 mA，亮度 126 nit，触摸无；SSD1306，页缓冲刷新；0x3C/0x3D |
 | F2 关键条件 | 128×64（0.96 英寸）I2C，时钟 0.4 MHz，刷新 20.1 Hz，1 bpp，帧 1024 B（1.0 KB），帧周期 49.75 ms，原始像素率 0.02 MB/s，链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps，亮度 126 nit，背光 43 mW |
 | F3 寄存器/配置 | BACKLIGHT_PWM_REG 与 TOUCH_CTRL_REG；接口调用 panel_reset / display_board_init |
 | F4 引脚/通道 | LCD_CS；中断/事件 LCD_IRQ |
 | F5 异常与边界 | DISPLAY_INIT_ERR；TOUCH_NO_ACK |
 | F6 公式/判据 | 像素=128×64=8192；帧大小=8192×1/8=1024 B；帧周期=1000/20.1=49.75 ms；原始像素率=0.02 MB/s；链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps；背光功率=3.3 V×13 mA=43 mW |
-| F7 工具链/平台 | 通用硬件/板级多媒体设计；板级调试 + 示波器/逻辑分析仪 + 数据手册复核；记录号 R08-RF-05-066 |
+| F7 工具链/平台 | 通用硬件/板级多媒体设计；板级调试 + 示波器/逻辑分析仪 + 数据手册复核；记录号 |
 | F8 资料与版本 | Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX9；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：深化：SPI 通信异常：边界条件与极限场景（排错）的兼容矩阵与选型表边界与恢复（R08-RF-05-066）
+## 知识点 2：深化：SPI 通信异常：边界条件与极限场景（排错）的兼容矩阵与选型表边界与恢复
 
-就 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表 而言，R08-RF-05-066，核对 panel_reset 返回码，验证 LCD_IRQ 与日志。R08-RF-05-066 处理 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表 时，按供电→LCD_CS→BACKLIGHT_PWM_REG 排查，核对 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit 偏差。
+就深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表而言，核对 panel_reset 返回码，验证 LCD_IRQ 与日志。处理深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表时，按供电→LCD_CS→BACKLIGHT_PWM_REG 排查，核对帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit 偏差。
 
-- R08-RF-05-066 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-RF-05-066） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | LCD_CS 复用、背光使能/升压未起、复位时序错 | 读回 BACKLIGHT_PWM_REG，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
 | DISPLAY_INIT_ERR | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 LCD_IRQ 与 panel_reset 返回值、抓 LCD_CS 波形 | 修正模式/时钟或降频 |
-| TOUCH_NO_ACK | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| TOUCH_NO_ACK | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无与帧周期 | 降分辨率、缩短排线或加缓冲 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-RF-05-066 的边界测试覆盖 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 与 DISPLAY_INIT_ERR / TOUCH_NO_ACK，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无与 DISPLAY_INIT_ERR / TOUCH_NO_ACK，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-RF-05-066）：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 DISPLAY_INIT_ERR 与 TOUCH_NO_ACK；修复前后写回复盘表。
+- 边界清单：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 DISPLAY_INIT_ERR 与 TOUCH_NO_ACK；修复前后写回复盘表。
 
-## 知识点 3：移植视角：兼容矩阵与选型表的另一种实现（R08-RF-05-066）
+## 知识点 3：移植视角：兼容矩阵与选型表的另一种实现
 
-记录 R08-RF-05-066 显示 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表，先对齐 3.3 V 与 LCD_CS，复测 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit。R08-RF-05-066 比较 通用硬件/板级多媒体设计 与相邻平台的 TOUCH_CTRL_REG 位域差异。
+记录显示深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表，先对齐 3.3 V 与 LCD_CS，复测帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit。比较通用硬件/板级多媒体设计与相邻平台的 TOUCH_CTRL_REG 位域差异。
 
-- R08-RF-05-066 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-RF-05-066） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用硬件/板级多媒体设计 + panel_reset + LCD_CS | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 验证 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit |
+| 本页方案 | 通用硬件/板级多媒体设计 + panel_reset + LCD_CS | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核验证帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | BACKLIGHT_PWM_REG、LCD_IRQ 与 display_board_init 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-RF-05-066 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 回归 panel_reset 与 DISPLAY_INIT_ERR。
+- 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无回归 panel_reset 与 DISPLAY_INIT_ERR。
 
-- 兼容提醒（R08-RF-05-066）：核对 LCD_CS 复用、BACKLIGHT_PWM_REG/TOUCH_CTRL_REG 位域与 LCD_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 LCD_CS 复用、BACKLIGHT_PWM_REG/TOUCH_CTRL_REG 位域与 LCD_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 4：深化：SPI 通信异常：边界条件与极限场景（排错）验收清单与归档（R08-RF-05-066）
+## 知识点 4：深化：SPI 通信异常：边界条件与极限场景（排错）验收清单与归档
 
-检查 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表：R08-RF-05-066，核对 2026-12-17 日期，保留 168 h 记录。R08-RF-05-066 针对 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表，归档 CSV 与寄存器转储，确认 LCD_CS 无冲突。
+检查深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表：，核对 2026-12-17 日期，保留 168 h 记录。针对深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表，归档 CSV 与寄存器转储，确认 LCD_CS 无冲突。
 
-- R08-RF-05-066 交付前逐项勾选：
-- [ ] 确认 深化：SPI 通信异常：边界条件与极限场景（排错） 型号/修订版、通用硬件/板级多媒体设计 工具链版本（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）与记录号 R08-RF-05-066 已归档。
-- [ ] 核对 R08-RF-05-066 的 LCD_CS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：SPI 通信异常：边界条件与极限场景（排错） 型号/修订版、通用硬件/板级多媒体设计工具链版本（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）与记录号已归档。
+- [ ] 核对的 LCD_CS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 BACKLIGHT_PWM_REG 与 TOUCH_CTRL_REG，确认 panel_reset 调用成功且无 DISPLAY_INIT_ERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-RF-05-066 的 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 与 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit。
-- [ ] 完成 接线 边界测试：3.3 V 拉偏、满载/断电与异常注入、TOUCH_NO_ACK 注入。
-- [ ] 保存 R08-RF-05-066 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无与帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit。
+- [ ] 完成接线边界测试：3.3 V 拉偏、满载/断电与异常注入、TOUCH_NO_ACK 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-RF-05-066 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-RF-05-066）：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；寄存器、引脚、多媒体参数均为面向 深化：SPI 通信异常：边界条件与极限场景（排错） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；寄存器、引脚、多媒体参数均为面向深化：SPI 通信异常：边界条件与极限场景（排错） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：可复现步骤：深化：SPI 通信异常：边界条件与极限场景（排错）的兼容矩阵与选型表（R08-RF-05-066）
+## 知识点 5：可复现步骤：深化：SPI 通信异常：边界条件与极限场景（排错）的兼容矩阵与选型表
 
-深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表 在 R08-RF-05-066 里，按 128×64/I2C 0.4 MHz/20.1 Hz/1 bit 写 BACKLIGHT_PWM_REG，失败进 DISPLAY_INIT_ERR 分支。R08-RF-05-066 的代码把 兼容矩阵与选型表 分成板级、驱动、数据流与校验四段。
+深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表在里，按 128×64/I2C 0.4 MHz/20.1 Hz/1 bit 写 BACKLIGHT_PWM_REG，失败进 DISPLAY_INIT_ERR 分支。的代码把兼容矩阵与选型表分成板级、驱动、数据流与校验四段。
 
-- 可复现步骤（R08-RF-05-066）：
-1. 确认 通用硬件/板级多媒体设计 工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录 R08-RF-05-066 的 RF-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认通用硬件/板级多媒体设计工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录的 RF-05 基线与 2026-12-17 资料版本。
 2. 核对 LCD_CS 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 BACKLIGHT_PWM_REG、TOUCH_CTRL_REG，调用 panel_reset 并立即读回。
-4. 以 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 条件触发数据流/采集/推理测试，保存 LCD_CS 波形或日志与 display_board_init 输出，按 R08-RF-05-066 记录 帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit。
-5. 注入 DISPLAY_INIT_ERR 对应异常，确认 LCD_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-RF-05-066）。
+4. 以 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无条件触发数据流/采集/推理测试，保存 LCD_CS 波形或日志与 display_board_init 输出，按记录帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit。
+5. 注入 DISPLAY_INIT_ERR 对应异常，确认 LCD_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-RF-05-066，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-RF-05-066 | 深化：SPI 通信异常：边界条件与极限场景（排错） | 兼容矩阵与选型表 | 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 */
+/*  | 深化：SPI 通信异常：边界条件与极限场景（排错） | 兼容矩阵与选型表 | 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 */
 /* 平台：通用硬件/板级多媒体设计；工具链：板级调试 + 示波器/逻辑分析仪 + 数据手册复核；reg=BACKLIGHT_PWM_REG reg2=TOUCH_CTRL_REG pin=LCD_CS irq=LCD_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1024
-#define R08_TIMEOUT_MS 100
+#define VALUE 1024
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：panel_reset -> display_board_init；错误：DISPLAY_INIT_ERR / TOUCH_NO_ACK */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* DISPLAY_INIT_ERR */
     }
-    printf("R08-RF-05-066 value=%u timeout=%u pin=LCD_CS\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=LCD_CS\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 1024 B、49.75 ms、0.02 MB/s、背光 43 mW、亮度 126 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-RF-05-066 failed: DISPLAY_INIT_ERR / TOUCH_NO_ACK\n");
+        fprintf(stderr, " failed: DISPLAY_INIT_ERR / TOUCH_NO_ACK\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-RF-05-066，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-RF-05-066 台架/跟踪检查：深化：SPI 通信异常：边界条件与极限场景（排错） / 兼容矩阵与选型表
+#  台架/跟踪检查：深化：SPI 通信异常：边界条件与极限场景（排错） / 兼容矩阵与选型表
 # 期望：128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无；BACKLIGHT_PWM_REG 读回与写入一致，LCD_CS 波形/电平正常
 # 若失败：先查 TOUCH_CTRL_REG 状态位、DISPLAY_INIT_ERR 与 TOUCH_NO_ACK，再记录 128×64（0.96 英寸）I2C，时钟 0.4 MHz，刷新 20.1 Hz，1 bpp，帧 1024 B（1.0 KB），帧周期 49.75 ms，原始像素率 0.02 MB/s，链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps，亮度 126 nit，背光 43 mW
-echo "case=R08-RF-05-066 batch=RF-05 topic=display pin=LCD_CS irq=LCD_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 数据手册复核"
+echo "case= batch=RF-05 topic=display pin=LCD_CS irq=LCD_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 数据手册复核"
 ```
 
 
-> 调试 R08-RF-05-066：深化：SPI 通信异常：边界条件与极限场景（排错） 在 接线 模式出现 TOUCH_NO_ACK；核对供电、时钟与 LCD_CS 电平，读回 BACKLIGHT_PWM_REG/TOUCH_CTRL_REG 发现 panel_reset 配置与预期不符，改为 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 后通过。
+> 调试：深化：SPI 通信异常：边界条件与极限场景（排错） 在接线模式出现 TOUCH_NO_ACK；核对供电、时钟与 LCD_CS 电平，读回 BACKLIGHT_PWM_REG/TOUCH_CTRL_REG 发现 panel_reset 配置与预期不符，改为 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无后通过。
 
-## 知识点 6：兼容矩阵与选型表背后的BACKLIGHT_PWM_REG与128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无（R08-RF-05-066）
+## 知识点 6：兼容矩阵与选型表背后的BACKLIGHT_PWM_REG与128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无
 
-记录 R08-RF-05-066 显示 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表，从 BACKLIGHT_PWM_REG 位域入手，按 calculated 记录。深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表 在 R08-RF-05-066 里，从 BACKLIGHT_PWM_REG 位域入手，按 calculated 记录。
+记录显示深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表，从 BACKLIGHT_PWM_REG 位域入手，按 calculated 记录。深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表在里，从 BACKLIGHT_PWM_REG 位域入手，按 calculated 记录。
 
-- 平台事实（R08-RF-05-066）：显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。
-- 补充事实（R08-RF-05-066）：SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。
-- 对象与接口（R08-RF-05-066）：深化：SPI 通信异常：边界条件与极限场景（排错） 须同时核对 LCD_CS、BACKLIGHT_PWM_REG 与 TOUCH_CTRL_REG 的读回条件。
-- 公式展开（R08-RF-05-066）：像素=128×64=8192；帧大小=8192×1/8=1024 B；帧周期=1000/20.1=49.75 ms；原始像素率=0.02 MB/s；链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps；背光功率=3.3 V×13 mA=43 mW。
+- 平台事实：显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。
+- 补充事实：SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。
+- 对象与接口：深化：SPI 通信异常：边界条件与极限场景（排错） 须同时核对 LCD_CS、BACKLIGHT_PWM_REG 与 TOUCH_CTRL_REG 的读回条件。
+- 公式展开：像素=128×64=8192；帧大小=8192×1/8=1024 B；帧周期=1000/20.1=49.75 ms；原始像素率=0.02 MB/s；链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps；背光功率=3.3 V×13 mA=43 mW。
 
-- R08-RF-05-066 的公式口径按 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-RF-05-066 的平台参数速查（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
+- 的平台参数速查（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-RF-05-066） | 通用硬件/板级多媒体设计 · 显示与图形接口 |
+| 平台参数速查 | 通用硬件/板级多媒体设计 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | LCD_CTRL_REG、BACKLIGHT_PWM_REG、TOUCH_CTRL_REG、MIPI_DPHY_REG |
 | 接口调用 | display_board_init、backlight_set、touch_read、panel_reset |
 | 引脚/通道 | LCD_CS、LCD_DC、LCD_RST、BL_PWM |
 | 中断/事件 | LCD_IRQ、TOUCH_IRQ、PWM_IRQ |
 | 错误/边界 | DISPLAY_INIT_ERR、TOUCH_NO_ACK、BACKLIGHT_FAULT |
-| 平台事实 | 显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。；SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。 |
-| 关键数值 | 分辨率与面板 128×64，0.96 英寸，I2C，1 bpp，触摸 无；时钟与带宽 I2C 0.4 MHz，刷新 20.1 Hz，原始 0.02 MB/s，帧 1024 B；背光与亮度 3.3 V/13 mA（43 mW），亮度 126 nit；时序与判定 帧周期 49.75 ms，单帧上限由 I2C 0.4 MHz 约束 |
+| 平台事实 | 显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。；SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。|
+| 关键数值 | 分辨率与面板 128×64，0.96 英寸，I2C，1 bpp，触摸无；时钟与带宽 I2C 0.4 MHz，刷新 20.1 Hz，原始 0.02 MB/s，帧 1024 B；背光与亮度 3.3 V/13 mA（43 mW），亮度 126 nit；时序与判定帧周期 49.75 ms，单帧上限由 I2C 0.4 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 73 mA；具体资源以 深化：SPI 通信异常：边界条件与极限场景（排错） 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 73 mA；具体资源以深化：SPI 通信异常：边界条件与极限场景（排错） 数据手册为准 |
 
-- R08-RF-05-066 的核对基线（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
+- 的核对基线（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
 
-| 基线项（R08-RF-05-066） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
-| 分辨率与面板 | 128×64，0.96 英寸，I2C，1 bpp，触摸 无 |
+| 分辨率与面板 | 128×64，0.96 英寸，I2C，1 bpp，触摸无 |
 | 时钟与带宽 | I2C 0.4 MHz，刷新 20.1 Hz，原始 0.02 MB/s，帧 1024 B |
 | 背光与亮度 | 3.3 V/13 mA（43 mW），亮度 126 nit |
 | 时序与判定 | 帧周期 49.75 ms，单帧上限由 I2C 0.4 MHz 约束 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 73 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±0.5% |
 
-## 知识点 7：台架复核：深化：SPI 通信异常：边界条件与极限场景（排错）的兼容矩阵与选型表（R08-RF-05-066）
+## 知识点 7：台架复核：深化：SPI 通信异常：边界条件与极限场景（排错）的兼容矩阵与选型表
 
-对 深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表，R08-RF-05-066，做 30 min 稳定性，记录 板级调试 设置。按 R08-RF-05-066 的复核，深化：SPI 通信异常：边界条件与极限场景（排错） 的 兼容矩阵与选型表，老化 168 h，查 DISPLAY_INIT_ERR 次数。
+对深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表，做 30 min 稳定性，记录板级调试设置。按的复核，深化：SPI 通信异常：边界条件与极限场景（排错） 的兼容矩阵与选型表，老化 168 h，查 DISPLAY_INIT_ERR 次数。
 
-- R08-RF-05-066 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-RF-05-066） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 128×64，I2C 0.4 MHz | 读 ID 与 无 触摸返回正常 | ID/坐标与手册一致 | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 抓 LCD_CS 与 LCD_IRQ |
+| 上电/面板 ID | 128×64，I2C 0.4 MHz | 读 ID 与无触摸返回正常 | ID/坐标与手册一致 | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核抓 LCD_CS 与 LCD_IRQ |
 | 刷新/帧时间 | 20.1 Hz，1 bpp | 帧 1024 B，帧周期 49.75 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | I2C 0.4 MHz | 0.02 MB/s（帧 1024 B、49.75 ms/帧、0.02 MB/s、背光 43 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 3.3 V/13 mA | 43 mW，126 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | DISPLAY_INIT_ERR | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-RF-05-066 的数值口径为 calculated，在 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸 无 条件下用 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 复核；超差时按故障树核对 LCD_CS 与 TOUCH_CTRL_REG。
+- 的数值口径为 calculated，在 128×64 像素、I2C 0.4 MHz、20.1 Hz、1 bit、背光 3.3 V/13 mA、126 nit、触摸无条件下用板级调试 + 示波器/逻辑分析仪 + 数据手册复核复核；超差时按故障树核对 LCD_CS 与 TOUCH_CTRL_REG。
 
-## 交叉链接（R08-RF-05-066）
+## 交叉链接
 
-> 以下链接把 R08-RF-05-066 中的 深化：SPI 通信异常：边界条件与极限场景（排错） 与 兼容矩阵与选型表 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：SPI 通信异常：边界条件与极限场景（排错） 与兼容矩阵与选型表放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：08 链接与 inode：故障根因与复位恢复（压测）](/docs/hardware/r08-hw-07-deepen/r08-deepen-hw-07-021)（硬件开发 · HW-07）
+- [08 链接与 inode：故障根因与复位恢复（压测）](/docs/hardware/r08-hw-07-deepen/r08-deepen-hw-07-021)（硬件开发 · HW-07）
 - [Jetson Nano MobileNetV2 FP16 推理：低功耗采集与唤醒策略（首例）](/docs/software/r08-sw06-edge-ai-inference/073-edge-ai-06-14-sw-lowpower-capture-wake)（软件编程 · SW-06）
-- [深化：USB：显示/音频/摄像头/AI 术语与概念（标定）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-089)（课程路线 · CR-01）
+- [USB：显示/音频/摄像头/AI 术语与概念（标定）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-089)（课程路线 · CR-01）
+
+---
+
+**上一篇**：[019-shenhua-obj05-asp19](./019-shenhua-obj05-asp19.md) ｜ **返回目录**：[目录](./index.md)

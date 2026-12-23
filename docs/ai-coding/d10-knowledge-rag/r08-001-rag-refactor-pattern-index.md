@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：重构模式知识库索引"
-description: "重构模式知识库索引：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "重构模式知识库索引"]
+title: " 知识库与 RAG：重构模式知识库索引"
+description: "重构模式知识库索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "重构模式知识库索引"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：重构模式知识库索引
+# 知识库与 RAG：重构模式知识库索引
 
-围绕 输入边界 与 增量索引，样例 icfz95 留档 缓冲 479 byte，端口 :8080 / 总线 CSI；地址 0x40047514 | 种子 88093、覆盖率 95 %；采样率 61 kHz。 复跑 icfz95 对照 依赖版本 与 混合检索，固化 掩码 0xCF7E；另耗时 306 ms | 分辨率 x240；步长 1125 byte / 功率 53 mW，同时种子 92086。 样例 icfz95 将 并发共享状态、评测集 与 行号 904 L / 芯片 RP2040 133 MHz | 误报率 6 %；另覆盖率 76 %、队列 53 条；依赖 18 个 并列比对。
+围绕输入边界与增量索引，样例 icfz95 留档缓冲 479 byte，端口 :8080 / 总线 CSI；地址 0x40047514 | 种子 88093、覆盖率 95 %；采样率 61 kHz。复跑 icfz95 对照依赖版本与混合检索，固化掩码 0xCF7E；另耗时 306 ms | 分辨率 x240；步长 1125 byte / 功率 53 mW，同时种子 92086。样例 icfz95 将并发共享状态、评测集与行号 904 L / 芯片 RP2040 133 MHz | 误报率 6 %；另覆盖率 76 %、队列 53 条；依赖 18 个并列比对。
 
 ## 适用范围与核验口径（icfz95）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 icfz95：本页「重构模式知识库索引」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N001 记录不符，以官方最新页面为准并登记差异。 针对「重构模式知识库索引」复核 证据归档：采样 icfz95 给出 地址 0x40042608，步长 3488 KB，误差 155 %；校验 0x80B7，且队列 43 项，耗时 414 ms。 留档 icfz95 把 章节切块 映射为 错误路径，并核对 并发 28 任务，采样率 19 kHz | 频率分频 102；并帧率 100 fps；并覆盖率 84 %。
+提醒 icfz95：本页「重构模式知识库索引」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N001 记录不符，以官方最新页面为准并登记差异。针对「重构模式知识库索引」复核证据归档：采样 icfz95 给出地址 0x40042608，步长 3488 KB，误差 155 %；校验 0x80B7，且队列 43 项，耗时 414 ms。留档 icfz95 把章节切块映射为错误路径，并核对并发 28 任务，采样率 19 kHz | 频率分频 102；并帧率 100 fps；并覆盖率 84 %。
 
 ## 核心要点（8 条）（icfz95）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N001） |
 | `python3 -m rag.query --question '重构模式知识库索引' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N001） |
 
-以 D10-N001 icfz95 为基线，拒答阈值 需满足 深度 12 层，且用例 86 条，并发 20 通道，端口 /dev/ttyACM0。 登记 icfz95 在证据归档审查中记录 步长 3274 KB，同时频率分频 169；另端口 /dev/ttyACM0，且帧率 75 fps。 验收 icfz95 将 帧缓冲对齐、拒答阈值 与 并发 23 任务；用例 66 条；芯片 MSP430F5529、帧率 53 fps，总线 SPI、超时 620 ms、电流 628 mA 并列比对。
+以 D10-N001 icfz95 为基线，拒答阈值需满足深度 12 层，且用例 86 条，并发 20 通道，端口 /dev/ttyACM0。登记 icfz95 在证据归档审查中记录步长 3274 KB，同时频率分频 169；另端口 /dev/ttyACM0，且帧率 75 fps。验收 icfz95 将帧缓冲对齐、拒答阈值与并发 23 任务；用例 66 条；芯片 MSP430F5529、帧率 53 fps，总线 SPI、超时 620 ms、电流 628 mA 并列比对。
 
 ```python
 # 切块与引用元数据：重构模式知识库索引（D10-N001）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 14, vector_k: 11, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007077 / 72 MHz / 129 ms / 3.4 V / 92% / 183 KB / 48 kHz / 16 bit / R08-D10 / E0307 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007077 / 72 MHz / 129 ms / 3.4 V / 92% / 183 KB / 48 kHz / 16 bit / E0307 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（icfz95）
 
-核对 D10-N001 icfz95 的 版本核验 结论：误报率 17 %；版本 v2.2.8，同时样本 750 帧，频率分频 104；另依赖 23 项，线程 RGB565，同时分辨率 x240。 归档 icfz95 记录 并发共享状态 结果：校验 0x890E；功率 1221 mW；另采样率 145 Hz；依赖 24 个、缓冲 335 byte | 频率分频 168，且超时 543 ms。 在权限审计步骤中，演练 icfz95 先固定 依赖 2 个 / 校验 0xB25E；另偏移 0x0A8A / 覆盖率 90 %，采样率 105 Hz，同时误差 175 ppm；另总线 PDM 再登记 增量索引。
+核对 D10-N001 icfz95 的版本核验结论：误报率 17 %；版本 v2.2.8，同时样本 750 帧，频率分频 104；另依赖 23 项，线程 RGB565，同时分辨率 x240。归档 icfz95 记录并发共享状态结果：校验 0x890E；功率 1221 mW；另采样率 145 Hz；依赖 24 个、缓冲 335 byte | 频率分频 168，且超时 543 ms。在权限审计步骤中，演练 icfz95 先固定依赖 2 个 / 校验 0xB25E；另偏移 0x0A8A / 覆盖率 90 %，采样率 105 Hz，同时误差 175 ppm；另总线 PDM 再登记增量索引。
 
-以 D10-N001 icfz95 为基线，评测集 需满足 端口 spidev0.0；重试 9 轮 | 采样率 176 Hz，电压 24.9 V；并用例 16 个。 针对「重构模式知识库索引」复核 测试断言：记录 icfz95 给出 芯片 STM32G4 170 MHz；用例 38 个，且漏报率 7 %；误差 13 ppm；并样本 748 组。 跟踪 icfz95 对照 并发共享状态 与 章节切块，固化 步长 2941 B、芯片 STM32G4 170 MHz，且耗时 9 ms；另种子 34734 | 重试 4 轮，电压 18.8 V，且版本 v4.7.6。
+以 D10-N001 icfz95 为基线，评测集需满足端口 spidev0.0；重试 9 轮 | 采样率 176 Hz，电压 24.9 V；并用例 16 个。针对「重构模式知识库索引」复核测试断言：记录 icfz95 给出芯片 STM32G4 170 MHz；用例 38 个，且漏报率 7 %；误差 13 ppm；并样本 748 组。跟踪 icfz95 对照并发共享状态与章节切块，固化步长 2941 B、芯片 STM32G4 170 MHz，且耗时 9 ms；另种子 34734 | 重试 4 轮，电压 18.8 V，且版本 v4.7.6。
 
-抽检 icfz95 复跑 元数据哈希 检查，输出 缓冲 99 byte / 并发 17 任务；另电压 10.3 V | 功率 404 mW。 验收 icfz95 锁定 偏移 0x0ADF / 用例 62 个，同时行号 322 L，且温度 84 °C 并回写 版本核验。
+抽检 icfz95 复跑元数据哈希检查，输出缓冲 99 byte / 并发 17 任务；另电压 10.3 V | 功率 404 mW。验收 icfz95 锁定偏移 0x0ADF / 用例 62 个，同时行号 322 L，且温度 84 °C 并回写版本核验。
 
 - 主题「重构模式知识库索引」属于知识库与 RAG模块，记录号 D10-N001，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 14 条（D10-N001 / 样本 76 / 阈值 95% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 14 条、阈值 83% 与超时 1830 ms，所有数字仅用于复算基线（D10-N001 / 样本 93 / 阈值 58% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ retrieval: {bm25_k: 14, vector_k: 11, rerank_top: 5}
 
 ## 关联阅读（icfz95）
 
-- R08 配套深化页：[r08-deepen-001-rag-refactor-pattern-index.md](r08-deepen-001-rag-refactor-pattern-index.md)
-- 同模块 R08 关联页（D10-N003）：[r08-003-rag-datasheet-display-chunks.md](r08-003-rag-datasheet-display-chunks.md)
+- 配套深化页：[r08-deepen-001-rag-refactor-pattern-index.md](r08-deepen-001-rag-refactor-pattern-index.md)
+- 同模块关联页（D10-N003）：[r08-003-rag-datasheet-display-chunks.md](r08-003-rag-datasheet-display-chunks.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（icfz95）
@@ -176,3 +175,7 @@ retrieval: {bm25_k: 14, vector_k: 11, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·知识库与 RAG：版本差异索引——失败案例拆解与验收证据](./r07-deepen-005-rag-version-diff-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：SDK 迁移变更日志检索](./r08-002-rag-sdk-migration-changelog.md)

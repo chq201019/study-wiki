@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 移植/验证速查表：从 ATmega328P 迁到 其他 AVR：中断与定时器（ATmega32U4-AU · R01-004）"
-description: "ATmega32U4 移植/验证速查表：从 ATmega328P 迁到 其他 AVR：中断与定时器；适用 ATmega32U4-AU 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 移植/验证速查表：从 ATmega328P 迁到其他 AVR：中断与定时器（ATmega32U4-AU）"
+description: "ATmega32U4 移植/验证速查表：从 ATmega328P 迁到其他 AVR：中断与定时器；适用 ATmega32U4-AU 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / ATmega32U4-AU / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ATmega32U4 移植/验证速查表：从 ATmega328P 迁到 其他 AVR：中断与定时器（ATmega32U4-AU · R01-004）
+# ATmega32U4 移植/验证速查表：从 ATmega328P 迁到其他 AVR：中断与定时器（ATmega32U4-AU）
 
-> **适用型号/版本**：ATmega32U4（代表型号：ATmega32U4-AU）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：ATmega32U4-AU）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,17 +34,17 @@ sources:
 ## 12 个核心要点
 
 1. **DMA、缓存与内存**：源（ATmega328P）ATmega328P 内存/存储：32 KB Flash，2 KB SRAM，1 KB EEPROM；目标（其他 AVR）其他 AVR 内存/存储：16–128 KB Flash，1–16 KB SRAM，0.5–4 KB EEPROM；迁移动作/验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
-2. **烧录与调试** — ATmega328P 侧：ATmega328P：`arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .`；其他 AVR 侧：其他 AVR：`arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .`；从 ATmega328P 迁到 其他 AVR 时执行并验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
+2. **烧录与调试** — ATmega328P 侧：ATmega328P：`arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .`；其他 AVR 侧：其他 AVR：`arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .`；从 ATmega328P 迁到其他 AVR 时执行并验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
 3. **串口与总线引脚**：源（ATmega328P）ATmega328P：I2C A4 (PC4)/A5 (PC5)，SPI D11 (PB3)/D13 (PB5)，UART D1 (PD1/TXD)/D0 (PD0/RXD)；目标（其他 AVR）其他 AVR：I2C PA2 (TWI0_SDA)/PA3 (TWI0_SCL)，SPI PE0 (SPI0_MOSI)/PE3 (SPI0_SCK)，UART PB0 (USART0_TX)/PB1 (USART0_RX)；迁移动作/验收：逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突。
-4. **引脚/排针映射** — ATmega328P 侧：源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2)；其他 AVR 侧：目标 其他 AVR 代表引脚：PA0–PA7、PB0–PB7、PC0–PC7；从 ATmega328P 迁到 其他 AVR 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 复核。
+4. **引脚/排针映射** — ATmega328P 侧：源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2)；其他 AVR 侧：目标其他 AVR 代表引脚：PA0–PA7、PB0–PB7、PC0–PC7；从 ATmega328P 迁到其他 AVR 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 复核。
 5. **RTC/低功耗时钟**：源（ATmega328P）ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；目标（其他 AVR）其他 AVR：AVR 8-bit RISC 8–24 MHz；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
-6. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；其他 AVR 侧：其他 AVR 示例：avrdude: stk500_recv(): programmer is not responding；从 ATmega328P 迁到 其他 AVR 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+6. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；其他 AVR 侧：其他 AVR 示例：avrdude: stk500_recv: programmer is not responding；从 ATmega328P 迁到其他 AVR 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 7. **引脚复用表与原理图核对**：源（ATmega328P）ATmega328P 引脚示例：D0 (PD0)、D1 (PD1)、D2 (PD2)；目标（其他 AVR）其他 AVR 引脚示例：PA0–PA7、PB0–PB7、PC0–PC7；迁移动作/验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
-8. **中断与定时器** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的中断/定时器体系；其他 AVR 侧：其他 AVR：AVR 8-bit RISC 8–24 MHz 的中断/定时器体系；从 ATmega328P 迁到 其他 AVR 时执行并验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
+8. **中断与定时器** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的中断/定时器体系；其他 AVR 侧：其他 AVR：AVR 8-bit RISC 8–24 MHz 的中断/定时器体系；从 ATmega328P 迁到其他 AVR 时执行并验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
 9. **串口日志与可观测性**：源（ATmega328P）ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；目标（其他 AVR）其他 AVR：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0；迁移动作/验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
-10. **中断优先级与实时性** — ATmega328P 侧：ATmega328P 中断/RTOS：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；其他 AVR 侧：其他 AVR 中断/RTOS：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0；从 ATmega328P 迁到 其他 AVR 时执行并验收：重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位。
+10. **中断优先级与实时性** — ATmega328P 侧：ATmega328P 中断/RTOS：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；其他 AVR 侧：其他 AVR 中断/RTOS：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0；从 ATmega328P 迁到其他 AVR 时执行并验收：重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位。
 11. **工具链构建**：源（ATmega328P）ATmega328P：`arduino-cli compile --fqbn arduino:avr:uno .`；目标（其他 AVR）其他 AVR：`arduino-cli compile --fqbn arduino:avr:uno .`；迁移动作/验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
-12. **安全/量产配置与回归归档** — ATmega328P 侧：ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；其他 AVR 侧：其他 AVR：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0；从 ATmega328P 迁到 其他 AVR 时执行并验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
+12. **安全/量产配置与回归归档** — ATmega328P 侧：ATmega328P：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0；其他 AVR 侧：其他 AVR：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0；从 ATmega328P 迁到其他 AVR 时执行并验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
 
 ## 对照表
 
@@ -55,9 +53,9 @@ sources:
 | DMA、缓存与内存 | ATmega328P 内存/存储：32 KB Flash，2 KB SRAM，1 KB EEPROM | 其他 AVR 内存/存储：16–128 KB Flash，1–16 KB SRAM，0.5–4 KB EEPROM | 核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量 |
 | 烧录与调试 | ATmega328P：'arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .' | 其他 AVR：'arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno .' | 替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段 |
 | 串口与总线引脚 | ATmega328P：I2C A4 (PC4)/A5 (PC5)，SPI D11 (PB3)/D13 (PB5)，UART D1 (PD1/TXD)/D0 (PD0/RXD) | 其他 AVR：I2C PA2 (TWI0_SDA)/PA3 (TWI0_SCL)，SPI PE0 (SPI0_MOSI)/PE3 (SPI0_SCK)，UART PB0 (USART0_TX)/PB1 (USART0_RX) | 逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突 |
-| 引脚/排针映射 | 源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2) | 目标 其他 AVR 代表引脚：PA0–PA7、PB0–PB7、PC0–PC7 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 复核 |
+| 引脚/排针映射 | 源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2) | 目标其他 AVR 代表引脚：PA0–PA7、PB0–PB7、PC0–PC7 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Microchip 对应型号 Datasheet（ATmega16/32 数据手册，以官网最新修订为准） 复核 |
 | RTC/低功耗时钟 | ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） | 其他 AVR：AVR 8-bit RISC 8–24 MHz | 迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间 |
-| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding | 其他 AVR 示例：avrdude: stk500_recv(): programmer is not responding | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
+| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv: programmer is not responding | 其他 AVR 示例：avrdude: stk500_recv: programmer is not responding | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 
 ## 命令 / 代码片段
 
@@ -76,7 +74,7 @@ pio run -e uno -t upload && pio device monitor -b 115200
 
 ## 使用与核验建议
 
-用于 ATmega32U4 项目评审时，可按「从 ATmega328P 迁到 其他 AVR：中断与定时器」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ATmega32U4-AU 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 ATmega32U4 项目评审时，可按「从 ATmega328P 迁到其他 AVR：中断与定时器」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ATmega32U4-AU 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
@@ -84,13 +82,13 @@ pio run -e uno -t upload && pio device monitor -b 115200
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ATmega32U4 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
-## 迁移步骤（从 ATmega328P 迁到 其他 AVR）
+## 迁移步骤（从 ATmega328P 迁到其他 AVR）
 
-- 从 ATmega328P 迁到 其他 AVR 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
-- 从 ATmega328P 迁到 其他 AVR 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
-- 从 ATmega328P 迁到 其他 AVR 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
-- 从 ATmega328P 迁到 其他 AVR 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
-- 从 ATmega328P 迁到 其他 AVR 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
+- 从 ATmega328P 迁到其他 AVR 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
+- 从 ATmega328P 迁到其他 AVR 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
+- 从 ATmega328P 迁到其他 AVR 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
+- 从 ATmega328P 迁到其他 AVR 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
+- 从 ATmega328P 迁到其他 AVR 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
 
 ## 来源与口径
 
@@ -109,3 +107,7 @@ pio run -e uno -t upload && pio device monitor -b 115200
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-atmega32u4-porting-001](./r01-atmega32u4-porting-001.md)
+
+---
+
+**上一篇**：[ATmega32U4 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：U](./r01-atmega32u4-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 工具链命令速查表：清理/重编（ATmega32U4 (Arduino Le](./r01-atmega32u4-toolchain-001.md)

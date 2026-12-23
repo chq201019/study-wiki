@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-C3 ↔ nRF5340 工具链命令速查表：OpenOCD/GDB 脚本（ESP32-C3 ↔ nRF5340 · R02-002）"
-description: "ESP32-C3 ↔ nRF5340 工具链命令速查表：OpenOCD/GDB 脚本；适用 ESP32-C3 ↔ nRF5340 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-C3 ↔ nRF5340 工具链命令速查表：OpenOCD/GDB 脚本（ESP32-C3 ↔ nRF5340）"
+description: "ESP32-C3 ↔ nRF5340 工具链命令速查表：OpenOCD/GDB 脚本；适用 ESP32-C3 ↔ nRF5340 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-api"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ nRF5340 / ESP32-C3 ↔ nRF5340 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档"
 ---
 
-# 跨平台 API 对照｜ESP32-C3 ↔ nRF5340 工具链命令速查表：OpenOCD/GDB 脚本（ESP32-C3 ↔ nRF5340 · R02-002）
+# 跨平台 API 对照｜ESP32-C3 ↔ nRF5340 工具链命令速查表：OpenOCD/GDB 脚本（ESP32-C3 ↔ nRF5340）
 
-> **适用型号/版本**：ESP32-C3 ↔ nRF5340（代表：ESP32-C3 ↔ nRF5340）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32-C3 ↔ nRF5340（代表：ESP32-C3 ↔ nRF5340）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：west --version；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先查明 west flash --runner nrfjprog 的校验/回读选项；TrustZone 非安全代码访问安全外设触发 SecureFault 高发于烧录链路或目标设定异常；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设定需按 TRM 设置；nRF5340：应用核 System ON/Idle/System OFF；网络核独立 RUN/IDLE/SLEEP/SYSTEM OFF 状态；经由 DPPIC/唤醒控制器协同；System OFF 唤醒源含 GPIO SENSE、NFC、网络核事件；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；使用 west --version 或外接电流表测试各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：本篇为跨平台对照，涉及 ESP32-C3 与 nRF5340 两侧； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：本篇为跨平台对照，涉及 ESP32-C3 与 nRF5340 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（OpenOCD/GDB 脚本） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R02-002 焦点: nrfutil device list；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `idf.py size` | ESP-IDF v5.5.x（按本篇版本） | R02-002 焦点: nrfutil device list；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `west --version` | ESP-IDF v5.5.x（按本表版本） | R02-002 焦点: nrfutil device list；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `west build -b nrf5340dk/nrf5340/cpuapp -p` | ESP-IDF v5.5.x（按本篇版本） | R02-002 焦点: nrfutil device list；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `west build -b nrf5340dk/nrf5340/cpunet -p` | ESP-IDF v5.5.x（按本篇版本） | R02-002 焦点: nrfutil device list；接线按板级原理图 |
+| 版本/环境核对（OpenOCD/GDB 脚本） | `riscv32-esp-elf-gdb build/app.elf` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: nrfutil device list；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `idf.py size` | ESP-IDF v5.5.x（按本篇版本） | 焦点: nrfutil device list；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `west --version` | ESP-IDF v5.5.x（按本表版本） | 焦点: nrfutil device list；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `west build -b nrf5340dk/nrf5340/cpuapp -p` | ESP-IDF v5.5.x（按本篇版本） | 焦点: nrfutil device list；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `west build -b nrf5340dk/nrf5340/cpunet -p` | ESP-IDF v5.5.x（按本篇版本） | 焦点: nrfutil device list；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# ESP32-C3 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# ESP32-C3 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: ESP32-C3 ↔ nRF5340 | SDK: ESP-IDF v5.5.x / arduino-esp32 3.3.x | 核验: 2026-12-16
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
@@ -77,7 +75,7 @@ idf.py set-target esp32c3
 ### nRF5340 侧片段
 
 ```bash
-# nRF5340 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# nRF5340 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: ESP32-C3 ↔ nRF5340 | SDK: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验: 2026-12-16
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
@@ -87,7 +85,7 @@ west build -b nrf5340dk/nrf5340/cpuapp -p
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C3 ↔ nRF5340 的「OpenOCD/GDB 脚本」查验清单查验 nrfutil device list 与 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，防止把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-C3 与 nRF5340 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C3 ↔ nRF5340 的「OpenOCD/GDB 脚本」查验清单查验 nrfutil device list 与 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，防止把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-C3 与 nRF5340 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,21 +99,21 @@ west build -b nrf5340dk/nrf5340/cpuapp -p
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 nRF5340 两侧；迁移前先复核本篇「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ nRF5340）：围绕「OpenOCD/GDB 脚本」在 nrfutil device list 上搭建最小复验，记录 `west build -t menuconfig` 的输出，并查验 `MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL` 的读回值。
-- 任务 B：以 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 作交叉查验，对照 `TIMER_PRESCALER` 与 `TIMER2_IRQn` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 作交叉查验，对照 `TIMER_PRESCALER` 与 `TIMER2_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: no free RMT TX channel」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ nRF5340｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ nRF5340｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32-C3 ↔ nRF5340 | ESP32-C3 ↔ nRF5340
+#  复核命令单 | ESP32-C3 ↔ nRF5340 | ESP32-C3 ↔ nRF5340
 # 主题: OpenOCD/GDB 脚本 | 焦点: nrfutil device list
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -134,4 +132,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-api-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-toolchain-003.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32-C3 ↔ nRF52 工具链命令速查表：CMake/Kconf](./r02-cross-api-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-C3 ↔ nRF54 工具链命令速查表：USB/串口设备权限排](./r02-cross-api-toolchain-003.md)

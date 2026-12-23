@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-02
-deepened_from: chips/ch-02-deepen/020-shenhua-obj06-asp20.md
-deepened_in: 第2层R07
 description: ESP32-C2的封装引脚与散热：面向深化：ESP32-C2：封装引脚与散热（排错）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R07
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
@@ -17,12 +11,9 @@ sources:
 - LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - chips
 - ch-02
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
@@ -31,8 +22,6 @@ tags:
 - pwm
 - adc
 - inplace
-- round/r07
-- r07
 - 存储文件系统OTA
 - topic/filesystem
 - filesystem
@@ -43,20 +32,18 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R07 深化说明**：围绕「跨系列存储差异对照」对《深化：ESP32-C2：封装引脚与散热（排错）》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-CH-02-091）。
 
-> **第 2 层 R04 深化说明**：围绕「PWM 定时器与死区」对《深化：ESP32-C2：封装引脚与散热（排错）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-CH-02-096）。
 
-# 深化：ESP32-C2：封装引脚与散热（排错）
+# ESP32-C2：封装引脚与散热（排错）
 
 > 结论先行：针对 **ESP32-C2** 的 **封装引脚与散热**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：封装引脚与散热的结论与适用边界
 
-封装决定引脚数、间距、焊接难度与散热路径，QFN 底部散热焊盘必须按手册打散热过孔并保证回流焊空洞率，手工焊接 LQFP 与 QFN 需不同返修策略。 在「ESP32-C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+封装决定引脚数、间距、焊接难度与散热路径，QFN 底部散热焊盘必须按手册打散热过孔并保证回流焊空洞率，手工焊接 LQFP 与 QFN 需不同返修策略。在「ESP32-C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-对ESP32-C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。 本文以「封装引脚与散热」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
+对ESP32-C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。本文以「封装引脚与散热」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
 
 量产烧录与产测要考虑镜像合并、序列号、校准值、读保护级别与工位防呆，保留恢复出厂模式的物理通道并记录烧录日志。
 
@@ -98,7 +85,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-把RISC-V 120MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `RISC-V 120MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把RISC-V 120MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `RISC-V 120MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 低功耗设计要逐项关闭未用外设时钟与电源域，配置唤醒源并实测各睡眠模式电流，注意调试器连接和 GPIO 悬空会显著增加静态功耗。
 
@@ -126,7 +113,7 @@ idf.py -p /dev/ttyUSB0 flash monitor
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | ESP32-C2 参数 | RISC-V 120MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 封装引脚与散热 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 封装引脚与散热实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -180,113 +167,112 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32 RS485 模式：调试接口与状态标志（面试）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-002)
+- [ESP32 RS485 模式：调试接口与状态标志（面试）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-002)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 先看结论：《深化：ESP32-C2：封装引脚与散热（排错）》 在 面试 场景下做 PWM 定时器与死区，关键不是单次读数，而是 SENS_TSENS、GPIO2/ADC1_CH1 与 DMA_IN_DONE 三者同时可复现（R04-CH-02-096）。
+> 先看结论：《深化：ESP32-C2：封装引脚与散热（排错）》 在面试场景下做 PWM 定时器与死区，关键不是单次读数，而是 SENS_TSENS、GPIO2/ADC1_CH1 与 DMA_IN_DONE 三者同时可复现。
 
 ## 知识点 1：边界先行：《深化：ESP32-C2：封装引脚与散热（排错）》与PWM 定时器与死区
 
-在 R04-CH-02-096 中，《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 被量化成可测指标：3.3 V 参考、1 kHz 开关频率与 50 mV 级纹波预算。在 面试 阶段处理 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区，R04-CH-02-096 建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
+在中，《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区被量化成可测指标：3.3 V 参考、1 kHz 开关频率与 50 mV 级纹波预算。在面试阶段处理 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区，建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
 
-记录号 R04-CH-02-096 中，本页对象「《深化：ESP32-C2：封装引脚与散热（排错）》」在 CH-02 的关键约束为：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-CH-02-096 将主题 电源与保护 与 面试 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：ESP32-C2：封装引脚与散热（排错）》」在 CH-02 的关键约束为：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与面试模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02 / 电源与保护）。
 - 目标模式：面试；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO2/ADC1_CH1 波形、SENS_TSENS 读回与 90.3% 效率/误差目标同时成立（R04-CH-02-096）。
+- 核心判据：GPIO2/ADC1_CH1 波形、SENS_TSENS 读回与 90.3% 效率/误差目标同时成立。
 
-下表把 R04-CH-02-096 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02）：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02）：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 24 V 输入转 5.0 V/5 A，开关 1200 kHz，纹波 50 mVpp，目标效率 90.3% |
 | F3 寄存器/配置 | SENS_TSENS 与 MCPWM_GEN0_STMP_CFG；接口调用 mcpwm_fault_register_callbacks / mcpwm_generator_set_action_on_timer_event |
 | F4 引脚/通道 | GPIO2/ADC1_CH1；中断/事件 DMA_IN_DONE |
 | F5 异常与边界 | LEDC 分辨率与频率超限；ADC1 通道越界 |
 | F6 公式/判据 | η=Pout/Pin，输出 25.0 W；若效率 90.3%，输入约 27.7 W，损耗 2.7 W |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 R04-CH-02-096 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《深化：ESP32-C2：封装引脚与散热（排错）》接线、配置与代码
 
-在 R04-CH-02-096 的复现实验中，先保持负载断开，只接 GPIO2/ADC1_CH1 与参考地，确认 SENS_TSENS 复位值后再接入功率级。代码层面按 ESP-IDF v5.5 与 ESP32 系列 的 mcpwm_fault_register_callbacks 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑（R04-CH-02-096）。
+在的复现实验中，先保持负载断开，只接 GPIO2/ADC1_CH1 与参考地，确认 SENS_TSENS 复位值后再接入功率级。代码层面按 ESP-IDF v5.5 与 ESP32 系列的 mcpwm_fault_register_callbacks 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑。
 
-可复现步骤（R04-CH-02-096）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录 R04-CH-02-096 的 CH-02 基线。
+可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录的 CH-02 基线。
 2. 核对 GPIO2/ADC1_CH1 的复用、外围分压/上拉与共地，先测 24 V 输入与 3.3 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 SENS_TSENS、MCPWM_GEN0_STMP_CFG，调用 mcpwm_fault_register_callbacks 并立即读回。
-4. 以 1 kHz / 20 kSPS 条件触发测试，保存 GPIO2/ADC1_CH1 波形与 mcpwm_generator_set_action_on_timer_event 输出，按 R04-CH-02-096 记录偏差。
-5. 注入 LEDC 分辨率与频率超限 对应异常，确认 DMA_IN_DONE 计数、保护动作与恢复时间符合本页故障树（R04-CH-02-096）。
+4. 以 1 kHz / 20 kSPS 条件触发测试，保存 GPIO2/ADC1_CH1 波形与 mcpwm_generator_set_action_on_timer_event 输出，按记录偏差。
+5. 注入 LEDC 分辨率与频率超限对应异常，确认 DMA_IN_DONE 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-CH-02-096，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R04-CH-02-096 | 《深化：ESP32-C2：封装引脚与散热（排错）》 | 24V->5.0V/5A | 1200 kHz
+//  | 《深化：ESP32-C2：封装引脚与散热（排错）》 | 24V->5.0V/5A | 1200 kHz
 typedef struct { float vin, vout, iin, iout; } pwr_t;
 static float pwr_eff(const pwr_t *p) { return (p->vin * p->iin > 0) ? p->vout * p->iout / (p->vin * p->iin) * 100.0f : 0.0f; }
 void app_main(void) {
     pwr_t p = { .vin = 24, .vout = 5.0, .iin = 1.15, .iout = 5 };
-    printf("R04-CH-02-096 efficiency=%.1f%% ripple=50mVpp\n", pwr_eff(&p));
+    printf(" efficiency=%.1f%% ripple=50mVpp\n", pwr_eff(&p));
     // LEDC 分辨率与频率超限: 同时读 SENS_TSENS 电源状态与 MCPWM_GEN0_STMP_CFG
 }
 ```
 
-配套台架检查命令（R04-CH-02-096，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-CH-02-096 台架检查：《深化：ESP32-C2：封装引脚与散热（排错）》 / PWM 定时器与死区
+#  台架检查：《深化：ESP32-C2：封装引脚与散热（排错）》 / PWM 定时器与死区
 # 期望：GPIO2/ADC1_CH1 满足 3.3 V 参考、1 kHz / 20 kSPS 条件，SENS_TSENS 读回与写入一致
 # 若失败：先查 MCPWM_GEN0_STMP_CFG 状态位、LEDC 分辨率与频率超限 与 ADC1 通道越界，再记录输入 24 V / 负载 5 A
-echo "case=R04-CH-02-096 batch=CH-02 topic=power pin=GPIO2/ADC1_CH1 tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
+echo "case= batch=CH-02 topic=power pin=GPIO2/ADC1_CH1 tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
 ```
 
 
-案例记录 R04-CH-02-096：在某次 面试 验证中，《深化：ESP32-C2：封装引脚与散热（排错）》 出现“LEDC 分辨率与频率超限”。在 R04-CH-02-096 现场，工程师先测量 24 V 供电与 GPIO2/ADC1_CH1 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 观察 DMA_IN_DONE 是否有边沿/错误帧，随后读回 SENS_TSENS 发现目标位未按预期生效。该 R04-CH-02-096 案例的根因是初始化顺序与 mcpwm_fault_register_callbacks 的调用时机冲突；修正后恢复到 1 kHz/80% 设定，误差降至容差内，温升 46°C。
+案例记录：在某次面试验证中，《深化：ESP32-C2：封装引脚与散热（排错）》 出现“LEDC 分辨率与频率超限”。在现场，工程师先测量 24 V 供电与 GPIO2/ADC1_CH1 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器观察 DMA_IN_DONE 是否有边沿/错误帧，随后读回 SENS_TSENS 发现目标位未按预期生效。该案例的根因是初始化顺序与 mcpwm_fault_register_callbacks 的调用时机冲突；修正后恢复到 1 kHz/80% 设定，误差降至容差内，温升 46°C。
 
 ## 知识点 3：PWM 定时器与死区选型：《深化：ESP32-C2：封装引脚与散热（排错）》的替代与边界
 
-在 R04-CH-02-096 的 面试 取舍中，优先保证 GPIO2/ADC1_CH1 与参考的物理裕量，再考虑用更高分辨率或更高开关频率换取性能。把 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 与其他方案对照时，R04-CH-02-096 比较 SENS_TSENS、mcpwm_fault_register_callbacks、精度、功耗与物料成本，而不是只比较引脚数量。
+在的面试取舍中，优先保证 GPIO2/ADC1_CH1 与参考的物理裕量，再考虑用更高分辨率或更高开关频率换取性能。把 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区与其他方案对照时，比较 SENS_TSENS、mcpwm_fault_register_callbacks、精度、功耗与物料成本，而不是只比较引脚数量。
 
-R04-CH-02-096 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-CH-02-096） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_fault_register_callbacks + GPIO2/ADC1_CH1 | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 验证 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_fault_register_callbacks + GPIO2/ADC1_CH1 | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | SENS_TSENS、DMA_IN_DONE 与 mcpwm_generator_set_action_on_timer_event 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-CH-02-096）：本页所引 Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO2/ADC1_CH1 后，R04-CH-02-096 要求用同一组 3.3 V / 1 kHz / 20 kSPS 用例重跑，确认 mcpwm_fault_register_callbacks 行为与 LEDC 分辨率与频率超限 处理不变。
+版本与兼容提醒：本页所引 Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO2/ADC1_CH1 后，要求用同一组 3.3 V / 1 kHz / 20 kSPS 用例重跑，确认 mcpwm_fault_register_callbacks 行为与 LEDC 分辨率与频率超限处理不变。
 
 ## 知识点 4：异常定位：《深化：ESP32-C2：封装引脚与散热（排错）》的LEDC 分辨率与频率超限
 
-对 《深化：ESP32-C2：封装引脚与散热（排错）》 做边界注入，R04-CH-02-096 覆盖断线、短路、过压、欠压、过温与 DMA_IN_DONE 抢占，记录检测时间与恢复动作。在 R04-CH-02-096 的排错记录里，《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。
+对 《深化：ESP32-C2：封装引脚与散热（排错）》 做边界注入，覆盖断线、短路、过压、欠压、过温与 DMA_IN_DONE 抢占，记录检测时间与恢复动作。在的排错记录里，《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。
 
-R04-CH-02-096 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-CH-02-096） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO2/ADC1_CH1 复用、时钟门控、SENS_TSENS 未使能 | 读回 SENS_TSENS 与 MCPWM_GEN0_STMP_CFG，量供电 24 V | 按初始化顺序修复并回归 |
 | LEDC 分辨率与频率超限 | 标志未清/模式不匹配/外围过载 | 查 DMA_IN_DONE 计数与 GPIO2/ADC1_CH1 波形 | 清标志、降额或重配 |
 | ADC1 通道越界 | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 46°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-CH-02-096）：至少覆盖 24 V ±10%、5.0 V 负载 5 A、环境 25°C 至 100°C、LEDC 分辨率与频率超限 与 ADC1 通道越界 两类异常；每次只改一个变量，并把修复前后 GPIO2/ADC1_CH1 波形与 SENS_TSENS 读回写入复盘表。
+边界条件：至少覆盖 24 V ±10%、5.0 V 负载 5 A、环境 25°C 至 100°C、LEDC 分辨率与频率超限与 ADC1 通道越界两类异常；每次只改一个变量，并把修复前后 GPIO2/ADC1_CH1 波形与 SENS_TSENS 读回写入复盘表。
 
 ## 知识点 5：《深化：ESP32-C2：封装引脚与散热（排错）》的PWM 定时器与死区数据表与误差
 
-为了让第二个人复现 R04-CH-02-096，每次调整只改一个变量，并保存调整前后 GPIO2/ADC1_CH1 波形、SENS_TSENS 读回与串口日志。验收 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 时，R04-CH-02-096 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+为了让第二个人复现，每次调整只改一个变量，并保存调整前后 GPIO2/ADC1_CH1 波形、SENS_TSENS 读回与串口日志。验收 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
 
-R04-CH-02-096 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-CH-02-096） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 24 V → 5.0 V/5 A | Pout=25.0 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 90.3% | Pin≈27.7 W，损耗≈2.7 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -294,105 +280,104 @@ R04-CH-02-096 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤46°C | 过温 100°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-CH-02-096）：datasheet。本页表格中的期望值按 CH-02 对象说明与公式计算，在 R04-CH-02-096 中实际测试需在 24 V 输入、5 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 复核；若 R04-CH-02-096 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 CH-02 对象说明与公式计算，在中实际测试需在 24 V 输入、5 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 6：PWM 定时器与死区背后的电路、公式与SENS_TSENS
 
-从数据手册视角，《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 对应 SENS_TSENS、MCPWM_GEN0_STMP_CFG 与 DMA_IN_DONE 三组资源，R04-CH-02-096 逐项列出位域、复位值与写入条件。若把 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 写成初始化序列，R04-CH-02-096 的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。
+从数据手册视角，《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区对应 SENS_TSENS、MCPWM_GEN0_STMP_CFG 与 DMA_IN_DONE 三组资源，逐项列出位域、复位值与写入条件。若把 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区写成初始化序列，的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。
 
-平台事实（R04-CH-02-096）：ESP32 经典款有 2 个 8 位 DAC（GPIO25/26），ESP32-S2 有 2 个 8 位 DAC（GPIO17/18），ESP32-S3/C3/C6 不带 DAC。本页对象 《深化：ESP32-C2：封装引脚与散热（排错）》（R04-CH-02-096）的 PWM 定时器与死区 因此必须同时核对 GPIO2/ADC1_CH1、SENS_TSENS 与 MCPWM_GEN0_STMP_CFG 的实测/读回条件。
+平台事实：ESP32 经典款有 2 个 8 位 DAC（GPIO25/26），ESP32-S2 有 2 个 8 位 DAC（GPIO17/18），ESP32-S3/C3/C6 不带 DAC。本页对象 《深化：ESP32-C2：封装引脚与散热（排错）》的 PWM 定时器与死区因此必须同时核对 GPIO2/ADC1_CH1、SENS_TSENS 与 MCPWM_GEN0_STMP_CFG 的实测/读回条件。
 
-公式与口径（R04-CH-02-096）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 7：验收与来源：《深化：ESP32-C2：封装引脚与散热（排错）》的PWM 定时器与死区
 
-对 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区 做复盘，R04-CH-02-096 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。量产前复核 《深化：ESP32-C2：封装引脚与散热（排错）》，R04-CH-02-096 建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。
+对 《深化：ESP32-C2：封装引脚与散热（排错）》 的 PWM 定时器与死区做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。量产前复核 《深化：ESP32-C2：封装引脚与散热（排错）》，建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。
 
-R04-CH-02-096 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C2：封装引脚与散热（排错）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号 R04-CH-02-096 已归档。
-- [ ] 核对 R04-CH-02-096 的 GPIO2/ADC1_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C2：封装引脚与散热（排错）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号已归档。
+- [ ] 核对的 GPIO2/ADC1_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SENS_TSENS 与 MCPWM_GEN0_STMP_CFG，确认 mcpwm_fault_register_callbacks 调用成功且无 LEDC 分辨率与频率超限。
-- [ ] 用示波器/万用表实测 R04-CH-02-096 的 1 kHz、80%、500 ns 死区与 50 mVpp 纹波条件。
-- [ ] 完成 面试 边界测试：24 V 拉偏、5 A 负载、100°C 过温与 ADC1 通道越界 注入。
-- [ ] 保存 R04-CH-02-096 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 1 kHz、80%、500 ns 死区与 50 mVpp 纹波条件。
+- [ ] 完成面试边界测试：24 V 拉偏、5 A 负载、100°C 过温与 ADC1 通道越界注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-CH-02-096）：Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：ESP32-C2：封装引脚与散热（排错）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：ESP32-C2：封装引脚与散热（排错）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
-## 交叉链接（R04-CH-02-096）
+## 交叉链接
 
-以下链接用于把 R04-CH-02-096 中的 《深化：ESP32-C2：封装引脚与散热（排错）》 与 PWM 定时器与死区 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：ESP32-C2：封装引脚与散热（排错）》 与 PWM 定时器与死区放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
-- [深化：ESP-IDF v5.5 ADC oneshot 首例：接线与防反接检查](/docs/quickstart/r04-qs-01-deepen/r04-deepen-qs-01-015)（快速上手 · QS-01）
+- [ESP-IDF v5.5 ADC oneshot 首例：接线与防反接检查](/docs/quickstart/r04-qs-01-deepen/r04-deepen-qs-01-015)（快速上手 · QS-01）
 - [采样保持与源阻抗匹配：参考电压与增益误差（标定）](/docs/hardware/r04-hw04-adc-dac-afe/121-adc-10-03-vref-gain)（硬件开发 · HW-04）
 - [PWM 死区与互补验证：滤波与过采样实现（实战）](/docs/software/r04-sw07-test-calibration/004-pwm-04-04-filter-oversample)（软件编程 · SW-07）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C6 Wi-Fi 6 + 802.15.4：无线外设实例与通道（复盘）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-011)
-
----
-
-### R06 独立深化页互链
-
-- [深化：ESP32-H2/P4 中断与多核：多核/协核与 IPC（多任务）](/docs/chips/r06-ch-02-deepen/r06-deepen-ch-02-013)
-
+- [ESP32-C6 Wi-Fi 6 + 802.15.4：无线外设实例与通道（复盘）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-011)
 
 ---
 
-## 第 2 层 R07 深化说明
+### 延伸阅读
 
-> 结论先行：R07-CH-02-091 面向 **《深化：ESP32-C2：封装引脚与散热（排错）》** 的 **跨系列存储差异对照**，在 ESP-IDF v5.5 与 ESP32 系列 上以 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 给出可复算的存储边界与排错路径。
+- [ESP32-H2/P4 中断与多核：多核/协核与 IPC（多任务）](/docs/chips/r06-ch-02-deepen/r06-deepen-ch-02-013)
 
-R07-CH-02-091 索引：cross-series-storage-diff；跨系列存储差异对照；长稳；《深化：ESP32-C2：封装引脚与散热（排错）》；OTA_DATA_SECTOR；NVS_FLASH_ERASE_REG；esp_vfs_fat_sdmmc_mount；esp_flash_read；GPIO6/SPICS0；SPI_FLASH_CACHE_IRQ；ESP_ERR_NVS_NOT_ENOUGH_SPACE；a2bd1019e61f；校验 ba97bad85888aa2865813a07；指纹 dfc918a1488fd9d6582b07ea。 0xba97bad85888aa2865813a07 0xdfc918a1488fd9d6582b07ea 0xa2bd1019e61f 0xba97bad85888a2bd10。
 
-## 知识点 1：边界先行：《深化：ESP32-C2：封装引脚与散热（排错）》的跨系列存储差异对照（R07-CH-02-091）
+---
 
-就 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 而言，R07-CH-02-091，把 《深化：ESP32-C2：封装引脚与散热（排错）》 放进 存储/文件系统/OTA 的可靠性预算，避免把配置错误误判为器件损坏。就 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 而言，R07-CH-02-091，区分手册典型值、公式值与台架复核基线，未满足边界时不得进入下一阶段。
 
-- 记录号：R07-CH-02-091；对象：《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02 / 文件系统与掉电一致性）。
-- 关键约束：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+> 结论先行：面向 **《深化：ESP32-C2：封装引脚与散热（排错）》** 的 **跨系列存储差异对照**，在 ESP-IDF v5.5 与 ESP32 系列上以块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 给出可复算的存储边界与排错路径。
+
+ 索引：cross-series-storage-diff；跨系列存储差异对照；长稳；《深化：ESP32-C2：封装引脚与散热（排错）》；OTA_DATA_SECTOR；NVS_FLASH_ERASE_REG；esp_vfs_fat_sdmmc_mount；esp_flash_read；GPIO6/SPICS0；SPI_FLASH_CACHE_IRQ；ESP_ERR_NVS_NOT_ENOUGH_SPACE；a2bd1019e61f；校验 ba97bad85888aa2865813a07；指纹 dfc918a1488fd9d6582b07ea。0xba97bad85888aa2865813a07 0xdfc918a1488fd9d6582b07ea 0xa2bd1019e61f 0xba97bad85888a2bd10。
+
+## 知识点 1：边界先行：《深化：ESP32-C2：封装引脚与散热（排错）》的跨系列存储差异对照
+
+就 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照而言，把 《深化：ESP32-C2：封装引脚与散热（排错）》 放进存储/文件系统/OTA 的可靠性预算，避免把配置错误误判为器件损坏。就 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照而言，区分手册典型值、公式值与台架复核基线，未满足边界时不得进入下一阶段。
+
+- 记录号：；对象：《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02 / 文件系统与掉电一致性）。
+- 关键约束：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：长稳；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO6/SPICS0 波形、OTA_DATA_SECTOR 读回与 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 同时成立（R07-CH-02-091）。
+- 核心判据：GPIO6/SPICS0 波形、OTA_DATA_SECTOR 读回与块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 同时成立。
 
-- R07-CH-02-091 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02）：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《深化：ESP32-C2：封装引脚与散热（排错）》（CH-02）：在「ESP32 C2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 512 B×128 块，挂载 15 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32 |
 | F3 寄存器/配置 | OTA_DATA_SECTOR 与 NVS_FLASH_ERASE_REG；接口调用 esp_vfs_fat_sdmmc_mount / esp_flash_read |
 | F4 引脚/通道 | GPIO6/SPICS0；中断/事件 SPI_FLASH_CACHE_IRQ |
 | F5 异常与边界 | ESP_ERR_NVS_NOT_ENOUGH_SPACE；ESP_ERR_OTA_VALIDATE_FAILED |
 | F6 公式/判据 | 容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R07-CH-02-091 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL2；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：跨系列存储差异对照实操：《深化：ESP32-C2：封装引脚与散热（排错）》接线与初始化（R07-CH-02-091）
+## 知识点 2：跨系列存储差异对照实操：《深化：ESP32-C2：封装引脚与散热（排错）》接线与初始化
 
-R07-CH-02-091 面向 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照，先执行 esp_vfs_fat_sdmmc_mount 完成最小初始化，将结果写入验收记录与归档。接线前在 R07-CH-02-091 中用万用表确认 3.3 V 极性与共地、GPIO6/SPICS0 无短路，再上电执行 esp_vfs_fat_sdmmc_mount 初始化。
+ 面向 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照，先执行 esp_vfs_fat_sdmmc_mount 完成最小初始化，将结果写入验收记录与归档。接线前在中用万用表确认 3.3 V 极性与共地、GPIO6/SPICS0 无短路，再上电执行 esp_vfs_fat_sdmmc_mount 初始化。
 
-- 可复现步骤（R07-CH-02-091）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R07-CH-02-091 的 CH-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 CH-02 基线与 2026-12-17 资料版本。
 2. 核对 GPIO6/SPICS0 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 OTA_DATA_SECTOR、NVS_FLASH_ERASE_REG，调用 esp_vfs_fat_sdmmc_mount 并立即读回。
-4. 以 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 GPIO6/SPICS0 波形或日志与 esp_flash_read 输出，按 R07-CH-02-091 记录 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32。
-5. 注入 ESP_ERR_NVS_NOT_ENOUGH_SPACE 对应异常，确认 SPI_FLASH_CACHE_IRQ 计数、恢复动作与恢复时间符合本页故障树（R07-CH-02-091）。
+4. 以块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 GPIO6/SPICS0 波形或日志与 esp_flash_read 输出，按记录块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32。
+5. 注入 ESP_ERR_NVS_NOT_ENOUGH_SPACE 对应异常，确认 SPI_FLASH_CACHE_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-CH-02-091，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-CH-02-091 | 《深化：ESP32-C2：封装引脚与散热（排错）》 | 跨系列存储差异对照 | 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 */
+/*  | 《深化：ESP32-C2：封装引脚与散热（排错）》 | 跨系列存储差异对照 | 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列；工具链：ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     64
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     64
+#define PAGE_B     512
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -412,8 +397,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* ESP_ERR_NVS_NOT_ENOUGH_SPACE / ESP_ERR_OTA_VALIDATE_FAILED */
     }
@@ -421,114 +406,114 @@ int r07_storage_selftest(void) {
     /* 条件：块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32；页 512 B、块 512 B、容量 64 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=esp topic=filesystem cid=R07-CH-02-091 pin=GPIO6/SPICS0 reg=OTA_DATA_SECTOR irq=SPI_FLASH_CACHE_IRQ */
+/* platform=esp topic=filesystem cid= pin=GPIO6/SPICS0 reg=OTA_DATA_SECTOR irq=SPI_FLASH_CACHE_IRQ */
 /* 文件系统：块 512 B×128、fsync 3.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-CH-02-091，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-CH-02-091 台架/跟踪检查：《深化：ESP32-C2：封装引脚与散热（排错）》 / 跨系列存储差异对照
+#  台架/跟踪检查：《深化：ESP32-C2：封装引脚与散热（排错）》 / 跨系列存储差异对照
 # 期望：块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32；OTA_DATA_SECTOR 读回与写入一致，GPIO6/SPICS0 波形/电平正常
 # 若失败：先查 NVS_FLASH_ERASE_REG 状态位、ESP_ERR_NVS_NOT_ENOUGH_SPACE 与 ESP_ERR_OTA_VALIDATE_FAILED，再记录 块 512 B×128 块，挂载 15 ms，fsync/commit 3.0 ms，掉电测试 500 次，CRC32
-echo "case=R07-CH-02-091 batch=CH-02 topic=filesystem pin=GPIO6/SPICS0 irq=SPI_FLASH_CACHE_IRQ tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=CH-02 topic=filesystem pin=GPIO6/SPICS0 irq=SPI_FLASH_CACHE_IRQ tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 复盘 R07-CH-02-091：《深化：ESP32-C2：封装引脚与散热（排错）》 在 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 下偶发失败，错误 ESP_ERR_NVS_NOT_ENOUGH_SPACE；日志对齐定位到 NVS_FLASH_ERASE_REG 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《深化：ESP32-C2：封装引脚与散热（排错）》 在块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 下偶发失败，错误 ESP_ERR_NVS_NOT_ENOUGH_SPACE；日志对齐定位到 NVS_FLASH_ERASE_REG 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 3：《深化：ESP32-C2：封装引脚与散热（排错）》故障树与跨系列存储差异对照错误码（R07-CH-02-091）
+## 知识点 3：《深化：ESP32-C2：封装引脚与散热（排错）》故障树与跨系列存储差异对照错误码
 
-R07-CH-02-091 针对 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照，先查 NVS_FLASH_ERASE_REG 状态位与 ESP_ERR_NVS_NOT_ENOUGH_SPACE 的触发条件，必要时降低频率或延长超时定位。排查 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 时，R07-CH-02-091 先核对 ESP_ERR_NVS_NOT_ENOUGH_SPACE 与 ESP_ERR_OTA_VALIDATE_FAILED 的出现条件，不直接换芯片或模块。
+ 针对 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照，先查 NVS_FLASH_ERASE_REG 状态位与 ESP_ERR_NVS_NOT_ENOUGH_SPACE 的触发条件，必要时降低频率或延长超时定位。排查 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照时，先核对 ESP_ERR_NVS_NOT_ENOUGH_SPACE 与 ESP_ERR_OTA_VALIDATE_FAILED 的出现条件，不直接换芯片或模块。
 
-- R07-CH-02-091 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-CH-02-091） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | GPIO6/SPICS0 复用、供电未起、OTA_DATA_SECTOR 未使能 | 读回 OTA_DATA_SECTOR 与 NVS_FLASH_ERASE_REG，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_NVS_NOT_ENOUGH_SPACE | 页边界/写保护/超时配置或介质错误 | 查 SPI_FLASH_CACHE_IRQ 事件计数、GPIO6/SPICS0 波形与 esp_vfs_fat_sdmmc_mount 返回值 | 修正配置、擦除对齐或超时 |
-| ESP_ERR_OTA_VALIDATE_FAILED | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| ESP_ERR_OTA_VALIDATE_FAILED | 空间不足/校验失败/负载过高 | 记录块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-CH-02-091 的边界测试覆盖 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE / ESP_ERR_OTA_VALIDATE_FAILED，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE / ESP_ERR_OTA_VALIDATE_FAILED，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-CH-02-091）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ESP_ERR_NVS_NOT_ENOUGH_SPACE 与 ESP_ERR_OTA_VALIDATE_FAILED；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ESP_ERR_NVS_NOT_ENOUGH_SPACE 与 ESP_ERR_OTA_VALIDATE_FAILED；修复前后写回复盘表。
 
-## 知识点 4：跨系列存储差异对照选型：《深化：ESP32-C2：封装引脚与散热（排错）》的替代与边界（R07-CH-02-091）
+## 知识点 4：跨系列存储差异对照选型：《深化：ESP32-C2：封装引脚与散热（排错）》的替代与边界
 
-在 R07-CH-02-091 的对照表中，《深化：ESP32-C2：封装引脚与散热（排错）》 的吞吐、掉电一致性与升级回滚是选型三要素，典型值仅作初选依据。R07-CH-02-091 处理 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 时，评估 长稳 场景下的供电与掉电裕量，记录替代料批次与供货周期。
+在的对照表中，《深化：ESP32-C2：封装引脚与散热（排错）》 的吞吐、掉电一致性与升级回滚是选型三要素，典型值仅作初选依据。处理 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照时，评估长稳场景下的供电与掉电裕量，记录替代料批次与供货周期。
 
-- R07-CH-02-091 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-CH-02-091） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_vfs_fat_sdmmc_mount + GPIO6/SPICS0 | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 验证 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_vfs_fat_sdmmc_mount + GPIO6/SPICS0 | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪验证块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | OTA_DATA_SECTOR、SPI_FLASH_CACHE_IRQ 与 esp_flash_read 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-CH-02-091 所引 Espressif ESP-IDF Programming Guide v5.5；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 回归 esp_vfs_fat_sdmmc_mount 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE。
+- 所引 Espressif ESP-IDF Programming Guide v5.5；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 回归 esp_vfs_fat_sdmmc_mount 与 ESP_ERR_NVS_NOT_ENOUGH_SPACE。
 
-- 兼容提醒（R07-CH-02-091）：核对 GPIO6/SPICS0 复用、OTA_DATA_SECTOR/NVS_FLASH_ERASE_REG 位域与 SPI_FLASH_CACHE_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO6/SPICS0 复用、OTA_DATA_SECTOR/NVS_FLASH_ERASE_REG 位域与 SPI_FLASH_CACHE_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 5：《深化：ESP32-C2：封装引脚与散热（排错）》原理：跨系列存储差异对照与NVS_FLASH_ERASE_REG（R07-CH-02-091）
+## 知识点 5：《深化：ESP32-C2：封装引脚与散热（排错）》原理：跨系列存储差异对照与NVS_FLASH_ERASE_REG
 
-就 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 而言，R07-CH-02-091，把 对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环 映射到块设备接口，必要时回退到最小读写验证。R07-CH-02-091 处理 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 时，可先看 ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB，与下方平台参数速查表交叉核对。
+就 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照而言，把对ESP32 C2而言，封装引脚与散热不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环映射到块设备接口，必要时回退到最小读写验证。处理 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照时，可先看 ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB，与下方平台参数速查表交叉核对。
 
-- 平台事实（R07-CH-02-091）：ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。
-- 对象与接口（R07-CH-02-091）：《深化：ESP32-C2：封装引脚与散热（排错）》 须同时核对 GPIO6/SPICS0、OTA_DATA_SECTOR 与 NVS_FLASH_ERASE_REG 的读回条件。
-- 公式展开（R07-CH-02-091）：容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
+- 平台事实：ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。
+- 对象与接口：《深化：ESP32-C2：封装引脚与散热（排错）》 须同时核对 GPIO6/SPICS0、OTA_DATA_SECTOR 与 NVS_FLASH_ERASE_REG 的读回条件。
+- 公式展开：容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 3.0 ms 得 0.17 MB/s。
 
-- R07-CH-02-091 的公式口径按 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-CH-02-091 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-CH-02-091） | ESP-IDF v5.5 与 ESP32 系列 · 文件系统与掉电一致性 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | SPI_MEM_CTRL_REG、PARTITION_TABLE_OFFSET、NVS_FLASH_ERASE_REG、OTA_DATA_SECTOR |
 | 接口调用 | esp_flash_read、esp_ota_begin、nvs_set_str、esp_vfs_fat_sdmmc_mount |
 | 引脚/通道 | GPIO6/SPICS0、GPIO38/SD_CLK、GPIO0/BOOT |
 | 中断/事件 | SPI_FLASH_CACHE_IRQ、SDIO_IRQn、RTC_IRQn |
 | 错误/边界 | ESP_ERR_FLASH_OP_TIMEOUT、ESP_ERR_OTA_VALIDATE_FAILED、ESP_ERR_NVS_NOT_ENOUGH_SPACE |
-| 平台事实 | ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。；ESP-IDF 5.5 esp_ota_write 分块写入，esp_ota_end 校验镜像，未调用确认接口时 3 次复位回滚旧分区。 |
-| 关键数值 | 容量与块 块 512 B×128，容量 0.06 MB；挂载与同步 挂载 15 ms，fsync/commit 3.0 ms，CRC32；掉电测试 随机掉电 500 次 |
+| 平台事实 | ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。；ESP-IDF 5.5 esp_ota_write 分块写入，esp_ota_end 校验镜像，未调用确认接口时 3 次复位回滚旧分区。|
+| 关键数值 | 容量与块块 512 B×128，容量 0.06 MB；挂载与同步挂载 15 ms，fsync/commit 3.0 ms，CRC32；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 300 mA；具体资源以 《深化：ESP32-C2：封装引脚与散热（排错）》 数据手册为准 |
 
-- R07-CH-02-091 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 基线项（R07-CH-02-091） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 512 B×128，容量 0.06 MB |
 | 挂载与同步 | 挂载 15 ms，fsync/commit 3.0 ms，CRC32 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 300 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±2% |
 
-## 知识点 6：《深化：ESP32-C2：封装引脚与散热（排错）》放行清单与维护要点（R07-CH-02-091）
+## 知识点 6：《深化：ESP32-C2：封装引脚与散热（排错）》放行清单与维护要点
 
-面向后续维护，R07-CH-02-091 在文档中写明 OTA_DATA_SECTOR 的敏感位、GPIO6/SPICS0 的复用冲突与 ESP_ERR_NVS_NOT_ENOUGH_SPACE 的恢复步骤。《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 在 R07-CH-02-091 里，按清单逐项勾选并保存证据，把失败用例与恢复时间附在报告后。
+面向后续维护，在文档中写明 OTA_DATA_SECTOR 的敏感位、GPIO6/SPICS0 的复用冲突与 ESP_ERR_NVS_NOT_ENOUGH_SPACE 的恢复步骤。《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照在里，按清单逐项勾选并保存证据，把失败用例与恢复时间附在报告后。
 
-- R07-CH-02-091 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C2：封装引脚与散热（排错）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R07-CH-02-091 已归档。
-- [ ] 核对 R07-CH-02-091 的 GPIO6/SPICS0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C2：封装引脚与散热（排错）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO6/SPICS0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 OTA_DATA_SECTOR 与 NVS_FLASH_ERASE_REG，确认 esp_vfs_fat_sdmmc_mount 调用成功且无 ESP_ERR_NVS_NOT_ENOUGH_SPACE。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-CH-02-091 的 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32。
-- [ ] 完成 长稳 边界测试：3.3 V 拉偏、满盘/断电与异常注入、ESP_ERR_OTA_VALIDATE_FAILED 注入。
-- [ ] 保存 R07-CH-02-091 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 与块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32。
+- [ ] 完成长稳边界测试：3.3 V 拉偏、满盘/断电与异常注入、ESP_ERR_OTA_VALIDATE_FAILED 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-CH-02-091 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-CH-02-091）：Espressif ESP-IDF Programming Guide v5.5；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 《深化：ESP32-C2：封装引脚与散热（排错）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 《深化：ESP32-C2：封装引脚与散热（排错）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：测量记录：跨系列存储差异对照在《深化：ESP32-C2：封装引脚与散热（排错）》上的表现（R07-CH-02-091）
+## 知识点 7：测量记录：跨系列存储差异对照在《深化：ESP32-C2：封装引脚与散热（排错）》上的表现
 
-对 《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照 做稳定性测试，R07-CH-02-091 连续运行 ≥30 min 记录错误次数、重试次数与抖动。在 R07-CH-02-091 中，《深化：ESP32-C2：封装引脚与散热（排错）》 的 跨系列存储差异对照，对 《深化：ESP32-C2：封装引脚与散热（排错）》 做空载与带载 A/B 对照，确保第二个人能按记录复现。
+对 《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照做稳定性测试，连续运行 ≥30 min 记录错误次数、重试次数与抖动。在中，《深化：ESP32-C2：封装引脚与散热（排错）》 的跨系列存储差异对照，对 《深化：ESP32-C2：封装引脚与散热（排错）》 做空载与带载 A/B 对照，确保第二个人能按记录复现。
 
-- R07-CH-02-091 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-CH-02-091） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 512 B×128 | 容量 0.06 MB，挂载 15 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 3.0 ms | CRC32 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -536,18 +521,22 @@ R07-CH-02-091 针对 《深化：ESP32-C2：封装引脚与散热（排错）》
 | 空间与 GC | 128 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | ESP_ERR_NVS_NOT_ENOUGH_SPACE | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-CH-02-091 的数值口径为 datasheet，在 块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO6/SPICS0 与 NVS_FLASH_ERASE_REG。
+- 的数值口径为 datasheet，在块 512 B、挂载 15 ms、fsync 3.0 ms、掉电 500 次、CRC32 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO6/SPICS0 与 NVS_FLASH_ERASE_REG。
 
-## 交叉链接（R07-CH-02-091）
+## 交叉链接
 
-> 以下链接把 R07-CH-02-091 中的 《深化：ESP32-C2：封装引脚与散热（排错）》 与 跨系列存储差异对照 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：ESP32-C2：封装引脚与散热（排错）》 与跨系列存储差异对照放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：ESP-IDF HTTP OTA 升级首例：空间不足/满盘首例（校验）](/docs/quickstart/r07-qs-01-deepen/r07-deepen-qs-01-015)（快速上手 · QS-01）
+- [ESP-IDF HTTP OTA 升级首例：空间不足/满盘首例（校验）](/docs/quickstart/r07-qs-01-deepen/r07-deepen-qs-01-015)（快速上手 · QS-01）
 - [SD 卡检测与写保护开关：卡检测/写保护/热插拔 ESD（回滚）](/docs/hardware/r07-hw04-sd-emmc-hardware/121-sdcard-06-08-cd-wp-esd)（硬件开发 · HW-04）
 - [覆盖率与边界用例：CRC/ECC/校验和与数据恢复（对照）](/docs/software/r07-sw07-storage-test-debug-perf/004-filesystem-10-10-crc-ecc-recovery)（软件编程 · SW-07）
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C2：封装引脚与散热（排错）：内存带宽/LPDDR/PSRAM 预算（驱动）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-007)
+- [ESP32-C2：封装引脚与散热（排错）：内存带宽/LPDDR/PSRAM 预算（驱动）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-007)
+
+---
+
+**上一篇**：[019-shenhua-obj04-asp30](./019-shenhua-obj04-asp30.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[021-shenhua-obj05-asp28](./021-shenhua-obj05-asp28.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：覆盖率口径"
-description: "覆盖率口径：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "覆盖率口径"]
+title: " 幻觉与事实核验：覆盖率口径"
+description: "覆盖率口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "覆盖率口径"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：覆盖率口径
+# 幻觉与事实核验：覆盖率口径
 
-溯源 rujj41（D14-N006）在「覆盖率口径」主题下复核：端口 /dev/ttyUSB0 | 偏移 0x07BE，且功率 813 mW，轮次 3 次、校验 0x9B3A，保护率 82 %，样本 17 条；并占比 91 %。 复核 rujj41 在「覆盖率口径」主题下复核 并发共享状态：掩码 0x91A0；并阈值 80 % | 校验 0xE82A，且总线 UART；保护率 85 %。 提醒 rujj41：本页「覆盖率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N006 记录不符，以官方最新页面为准并登记差异。
+溯源 rujj41（D14-N006）在「覆盖率口径」主题下复核：端口 /dev/ttyUSB0 | 偏移 0x07BE，且功率 813 mW，校验 0x9B3A，保护率 82 %，样本 17 条；并占比 91 %。复核 rujj41 在「覆盖率口径」主题下复核并发共享状态：掩码 0x91A0；并阈值 80 % | 校验 0xE82A，且总线 UART；保护率 85 %。提醒 rujj41：本页「覆盖率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N006 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（rujj41）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 rujj41 在「覆盖率口径」主题下复核 输入边界：地址 0x40046043；版本 v2.7.6；并保护率 91 %；并频率 112 MHz / 行号 992 L，且依赖 14 个，缓冲 236 KB | 校验 0x2A3A。 围绕「覆盖率口径」的 基线对比 与 资源释放路径，口径 rujj41 记录 缓冲 109 KB，长度 358 byte；温度 58 °C、功率 201 mW、偏移 0x094E；电流 858 mA；超时 681 ms | 占比 33 %。 按 D14-N006 口径，复核 rujj41 对「覆盖率口径」给出 队列 20 条、功率 771 mW；样本 188 条，电压 18.6 V / 用例 52 条；并重试 2 次 | 覆盖率 90 %；补充项 证据归档。
+核对 rujj41 在「覆盖率口径」主题下复核输入边界：地址 0x40046043；版本 v2.7.6；并保护率 91 %；并频率 112 MHz / 行号 992 L，且依赖 14 个，缓冲 236 KB | 校验 0x2A3A。围绕「覆盖率口径」的基线对比与资源释放路径，口径 rujj41 记录缓冲 109 KB，长度 358 byte；温度 58 °C、功率 201 mW、偏移 0x094E；电流 858 mA；超时 681 ms | 占比 33 %。按 D14-N006 口径，复核 rujj41 对「覆盖率口径」给出队列 20 条、功率 771 mW；样本 188 条，电压 18.6 V / 用例 52 条；并重试 2 次 | 覆盖率 90 %；补充项证据归档。
 
 ## 核心要点（8 条）（rujj41）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N006） |
 | `python3 -m verify.claims --topic verify-coverage-metric --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N006） |
 
-针对「覆盖率口径」的依赖版本，验收 rujj41 给出字段 误差 116 % | 超时 119 ms，且误报率 3 %，种子 12842；队列 28 条；耗时 148 ms。 演练 rujj41 在「覆盖率口径」主题下复核 权限审计：温度 14 °C；队列 20 条；并误差 175 ppm / 重试 6 次；耗时 145 ms；并超时 214 ms。 抽查 rujj41 检查「覆盖率口径」的 基线对比 时记录：种子 36816，且误差 143 ppm、保护率 95 %、温度 84 °C；缓冲 204 byte | 用例 48 条，掩码 0x0774，校验 0x23BD；关联命令 curl -sI https://docs.example/regist。
+针对「覆盖率口径」的依赖版本，验收 rujj41 给出字段误差 116 % | 超时 119 ms，且误报率 3 %，种子 12842；队列 28 条；耗时 148 ms。演练 rujj41 在「覆盖率口径」主题下复核权限审计：温度 14 °C；队列 20 条；并误差 175 ppm / 重试 6 次；耗时 145 ms；并超时 214 ms。抽查 rujj41 检查「覆盖率口径」的基线对比时记录：种子 36816，且误差 143 ppm、保护率 95 %、温度 84 °C；缓冲 204 byte | 用例 48 条，掩码 0x0774，校验 0x23BD；关联命令 curl -sI https://docs.example/regist。
 
 ```python
 # 事实核验脚本：覆盖率口径（D14-N006）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N006: 52"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003094 / 40 MHz / 158 ms / 3.4 V / 75% / 212 KB / R07-D14 / E0745 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003094 / 40 MHz / 158 ms / 3.4 V / 75% / 212 KB / E0745 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rujj41）
 
-围绕「覆盖率口径」的 断言参数 与 兼容接口，核对 rujj41 记录 校验 0x5111；占比 91 %，重试 7 次；行号 953 L，接口 PWM / 漏报率 6 % | 深度 3 级。 围绕「覆盖率口径」的 人工裁决 与 并发共享状态，配置 rujj41 记录 地址 0x400BA78C，覆盖率 83 %；并长度 807 byte / 电压 7.7 V | 误报率 13 % | 接口 DMA，且保护率 76 %。 复核 rujj41（D14-N006）在「覆盖率口径」主题下复核：步长 93 KB / 并发 26 线程；并频率 79 MHz / 占比 93 %，误差 177 %，保护率 99 %。
+围绕「覆盖率口径」的断言参数与兼容接口，核对 rujj41 记录校验 0x5111；占比 91 %，重试 7 次；行号 953 L，接口 PWM / 漏报率 6 % | 深度 3 级。围绕「覆盖率口径」的人工裁决与并发共享状态，配置 rujj41 记录地址 0x400BA78C，覆盖率 83 %；并长度 807 byte / 电压 7.7 V | 误报率 13 % | 接口 DMA，且保护率 76 %。复核 rujj41（D14-N006）在「覆盖率口径」主题下复核：步长 93 KB / 并发 26 线程；并频率 79 MHz / 占比 93 %，误差 177 %，保护率 99 %。
 
-围绕「覆盖率口径」的 单位换算 与 性能基线，跟踪 rujj41 记录 功率 305 mW、电流 405 mA；掩码 0xE782 | 电压 1.8 V；占比 62 %，阈值 71 %，误差 200 ppm。 针对「覆盖率口径」的性能基线，归档 rujj41 给出字段 覆盖率 84 % / 掩码 0x4364；缓冲 235 byte，阈值 57 %，且并发 23 线程；样本 51 组。 围绕「覆盖率口径」的 寄存器地址 与 权限范围，口径 rujj41 记录 轮次 9 轮，且温度 94 °C，行号 423 L；偏移 0x0FEA；校验 0x5AA5。
+围绕「覆盖率口径」的单位换算与性能基线，跟踪 rujj41 记录功率 305 mW、电流 405 mA；掩码 0xE782 | 电压 1.8 V；占比 62 %，阈值 71 %，误差 200 ppm。针对「覆盖率口径」的性能基线，归档 rujj41 给出字段覆盖率 84 % / 掩码 0x4364；缓冲 235 byte，阈值 57 %，且并发 23 线程；样本 51 组。围绕「覆盖率口径」的寄存器地址与权限范围，口径 rujj41 记录且温度 94 °C，行号 423 L；偏移 0x0FEA；校验 0x5AA5。
 
-针对「覆盖率口径」的错误路径，配置 rujj41 给出字段 地址 0x400AAC8C；电流 735 mA；耗时 11 ms | 接口 UART；端口 /dev/ttyACM0、用例 32 个 / 功率 242 mW / 频率 30 MHz。 针对「覆盖率口径」的权限审计，复核 rujj41 给出字段 总线 PWM、重试 5 次，步长 67 KB / 种子 22548 | 误差 168 %。 采样 rujj41 检查「覆盖率口径」的 权限范围 时记录：误差 134 % / 队列 3 条，且阈值 77 %；用例 39 条，样本 43 份 / 端口 /dev/ttyUSB0；关联命令 curl -sI https://docs.example/regist。 围绕「覆盖率口径」的 交叉核验 与 回滚步骤，采样 rujj41 记录 重试 7 次；并占比 89 % / 频率 16 MHz，端口 /dev/ttyUSB1；并超时 185 ms。
+针对「覆盖率口径」的错误路径，配置 rujj41 给出字段地址 0x400AAC8C；电流 735 mA；耗时 11 ms | 接口 UART；端口 /dev/ttyACM0、用例 32 个 / 功率 242 mW / 频率 30 MHz。针对「覆盖率口径」的权限审计，复核 rujj41 给出字段总线 PWM、重试 5 次，步长 67 KB / 种子 22548 | 误差 168 %。采样 rujj41 检查「覆盖率口径」的权限范围时记录：误差 134 % / 队列 3 条，且阈值 77 %；用例 39 条，样本 43 份 / 端口 /dev/ttyUSB0；关联命令 curl -sI https://docs.example/regist。 围绕「覆盖率口径」的交叉核验与回滚步骤，采样 rujj41 记录重试 7 次；并占比 89 % / 频率 16 MHz，端口 /dev/ttyUSB1；并超时 185 ms。
 
 ## 关联阅读（rujj41）
 
-- R07 配套深化页：[r07-deepen-006-verify-coverage-metric.md](r07-deepen-006-verify-coverage-metric.md)
-- 同模块 R07 关联页（D14-N008）：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
+- 配套深化页：[r07-deepen-006-verify-coverage-metric.md](r07-deepen-006-verify-coverage-metric.md)
+- 同模块关联页（D14-N008）：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rujj41）
 
-审查 rujj41 在「覆盖率口径」主题下复核 错误路径：频率 147 MHz | 缓冲 65 KB、重试 7 次、步长 56 B；功率 606 mW、样本 77 条。 针对「覆盖率口径」的测试断言，回归 rujj41 给出字段 轮次 9 轮 / 步长 8 B；并深度 7 层 / 频率 73 kHz / 功率 169 mW。 溯源 rujj41 检查「覆盖率口径」的 单位换算 时记录：地址 0x4000F6F5，偏移 0x0CF9，且覆盖率 80 %；并温度 46 °C，且占比 70 %；关联命令 curl -sI https://docs.example/regist。 围绕「覆盖率口径」的 失败注入 与 回滚步骤，校准 rujj41 记录 保护率 89 %，依赖 25 个；并校验 0x9CC1；漏报率 6 %，缓冲 27 byte / 电压 15.0 V。
+审查 rujj41 在「覆盖率口径」主题下复核错误路径：频率 147 MHz | 缓冲 65 KB、重试 7 次、步长 56 B；功率 606 mW、样本 77 条。针对「覆盖率口径」的测试断言，回归 rujj41 给出字段步长 8 B；并深度 7 层 / 频率 73 kHz / 功率 169 mW。溯源 rujj41 检查「覆盖率口径」的单位换算时记录：地址 0x4000F6F5，偏移 0x0CF9，且覆盖率 80 %；并温度 46 °C，且占比 70 %；关联命令 curl -sI https://docs.example/regist。 围绕「覆盖率口径」的失败注入与回滚步骤，校准 rujj41 记录保护率 89 %，依赖 25 个；并校验 0x9CC1；漏报率 6 %，缓冲 27 byte / 电压 15.0 V。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：断言参数顺序](./r07-005-verify-assert-argument.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：变异杀死率口径](./r07-007-verify-mutation-score.md)

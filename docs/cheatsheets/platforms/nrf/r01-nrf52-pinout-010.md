@@ -1,15 +1,13 @@
 ---
-title: "nRF52 引脚映射速查表：电气与驱动能力（nRF52）（nRF52840 Dongle (PCA10059) · R01-010）"
-description: "nRF52 引脚映射速查表：电气与驱动能力（nRF52）；适用 nRF52840 Dongle (PCA10059) 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52 引脚映射速查表：电气与驱动能力（nRF52）（nRF52840 Dongle (PCA10059)）"
+description: "nRF52 引脚映射速查表：电气与驱动能力（nRF52）；适用 nRF52840 Dongle (PCA10059) 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle (PCA10059) / nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF52 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# nRF52 引脚映射速查表：电气与驱动能力（nRF52）（nRF52840 Dongle (PCA10059) · R01-010）
+# nRF52 引脚映射速查表：电气与驱动能力（nRF52）（nRF52840 Dongle (PCA10059)）
 
-> **适用型号/版本**：nRF52（代表型号：nRF52840 Dongle (PCA10059)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52（代表型号：nRF52840 Dongle (PCA10059)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **P0.11** 支持 GPIO / Button1（DK）/ AIN 按型号；边界条件：DK 上按键到 GND，内部上拉；作普通 GPIO 时注意按键负载；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **P0.04**：复用/功能为 GPIO / AIN2/AIN4 / 通用；电气与使用约束：通用；低功耗域保持由 POWER 寄存器配置。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **串口/总线默认引脚（nRF52）**（UART TX=P0.06、RX=P0.08；I2C SDA=P0.26、SCL=P0.27；SPI MOSI=P0.23、SCK=P0.19）：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **ADC/模拟输入（nRF52）** 支持 按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **ADC/模拟输入（nRF52）** 支持按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF52 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-nrf52-pinout-002](./r01-nrf52-pinout-002.md)
+
+---
+
+**上一篇**：[nRF52 引脚映射速查表：P0.18（nRF52840-DK (PCA10056)](./r01-nrf52-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 引脚映射速查表：引脚分配与 strapping 检查（nRF52）（nRF52-DK](./r01-nrf52-pinout-011.md)

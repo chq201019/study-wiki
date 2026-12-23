@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/boards/linux/rock-pi.mdx
-deepened_in: 第2层R08
 description: Radxa ROCK Pi 系列和香橙派、野火 LubanCat 这类瑞芯微方案板的实操说明：MaskRom 键在哪、调试串口是 1500000 而不是 115200、树莓派扩展板插上去为什么不工作、排针上哪个脚是 1.8 V 会烧、镜像停更怎么提前看出来
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sidebar_position: 5
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
@@ -35,12 +29,9 @@ tags:
 - hardware
 - hw-01
 - 基座与快速上手
-- r06
 - RTOS并发调度
 - rtos-kernel
 - inplace
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/edge-ai
 - edge-ai
@@ -59,11 +50,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「故障根因与复位恢复」对《ROCK Pi（以及其他 RK 方案板）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-HW-01-228）。
 
-> **第 2 层 R06 深化说明**：围绕「多核间通信硬件与共享内存」对《ROCK Pi（以及其他 RK 方案板）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-01-215）。
 
-> **第 2 层 R01 深化说明**：围绕「关键参数与规格对照」对《ROCK Pi（以及其他 RK 方案板）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # ROCK Pi（以及其他 RK 方案板）
 
@@ -453,16 +441,15 @@ Windows 上对应的是官方 RKDevTool：装 `DriverAssitant` 驱动 → 打开
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《ROCK Pi（以及其他 RK 方案板）》** 的 **关键参数与规格对照**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：关键参数与规格对照的结论与适用边界
 
-关键参数至少同时记录最小值、典型值和最大值，并注明测试条件（温度、电压、负载、时钟频率），典型值只能用于估算，不能当作批量保证值。 在「《ROCK Pi（以及其他 RK 方案板）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+关键参数至少同时记录最小值、典型值和最大值，并注明测试条件（温度、电压、负载、时钟频率），典型值只能用于估算，不能当作批量保证值。在「《ROCK Pi（以及其他 RK 方案板）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理《ROCK Pi（以及其他 RK 方案板）》的关键参数与规格对照问题，最忌讳的是只背结论不看适用条件。 本文以「关键参数与规格对照」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+工程上处理《ROCK Pi（以及其他 RK 方案板）》的关键参数与规格对照问题，最忌讳的是只背结论不看适用条件。本文以「关键参数与规格对照」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
 
@@ -506,7 +493,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-把如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
 
@@ -533,8 +520,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《ROCK Pi（以及其他 RK 方案板）》 参数 | 如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 关键参数与规格对照 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《ROCK Pi（以及其他 RK 方案板）》 参数 | 如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 关键参数与规格对照实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -583,103 +570,102 @@ PY
 
 - [AVR 与 8051 索引：维护更新与版本记录（清单）](/docs/reference/r01-rf01-cheatsheet-index/006-obj05-asp15)（参考速查·RF-01）
 - [串口协议解析：错误处理与日志（实战）](/docs/software/r01-sw09-gui-iot-data/054-obj14-asp10)（软件编程·SW-09）
-- [深化：MSP430G2553：复位源与启动模式（清单）](/docs/chips/ch-05-deepen/006-shenhua-obj16-asp05)（芯片专栏·CH-05）
+- [MSP430G2553：复位源与启动模式（清单）](/docs/chips/ch-05-deepen/006-shenhua-obj16-asp05)（芯片专栏·CH-05）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：Arduino UNO R3：电气特性与安全边界（对照）](/docs/hardware/hw-01-deepen/028-shenhua-obj12-asp04)
-
----
-
-### R03 独立深化页互链
-
-- [深化：ESP32-S3-DevKitC-1 排针总线复用：时序与建立保持核验（量产）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-026)
+- [Arduino UNO R3：电气特性与安全边界（对照）](/docs/hardware/hw-01-deepen/028-shenhua-obj12-asp04)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：Raspberry Pi 5 40-pin 模拟扩展：LDO 压差与热耗散（低功耗）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-001)
-
----
-
-### R05 独立深化页互链
-
-- [深化：STM32F103C8T6 + ESP-01S AT Wi-Fi 接口：台架测量与验收判据（认证）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-031)
-
+- [ESP32-S3-DevKitC-1 排针总线复用：时序与建立保持核验（量产）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-026)
 
 ---
 
-## 第 2 层 R06 深化说明
+### 延伸阅读
 
-> 结论先行：R06-HW-01-215 面向 **《ROCK Pi（以及其他 RK 方案板）》** 的 **多核间通信硬件与共享内存**，在 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 上用 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 给出可复算的实时性边界与排错路径。
+- [Raspberry Pi 5 40-pin 模拟扩展：LDO 压差与热耗散（低功耗）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-001)
+
+---
+
+### 延伸阅读
+
+- [STM32F103C8T6 + ESP-01S AT Wi-Fi 接口：台架测量与验收判据（认证）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-031)
+
+
+---
+
+
+> 结论先行：面向 **《ROCK Pi（以及其他 RK 方案板）》** 的 **多核间通信硬件与共享内存**，在 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 上用 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 给出可复算的实时性边界与排错路径。
 
 ## 知识点 1：多核间通信硬件与共享内存落点：《ROCK Pi（以及其他 RK 方案板）》判定口径
 
-若只保留一条 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 结论，R06-HW-01-215 认为是先量 GPIO17/TASK_TP 与 RLIMIT_RTPRIO 复位值，再谈调度参数调整。在 验收 阶段处理 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存，R06-HW-01-215 建议先做最小系统验证，再逐项接入外设、负载与安全策略。
+若只保留一条 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存结论，认为是先量 GPIO17/TASK_TP 与 RLIMIT_RTPRIO 复位值，再谈调度参数调整。在验收阶段处理 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存，建议先做最小系统验证，再逐项接入外设、负载与安全策略。
 
-- 记录号：R06-HW-01-215；对象：《ROCK Pi（以及其他 RK 方案板）》（HW-01 / RTOS 内核与任务）。
-- 关键约束：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《ROCK Pi（以及其他 RK 方案板）》（HW-01 / RTOS 内核与任务）。
+- 关键约束：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：验收；主参考：Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO17/TASK_TP 波形、RLIMIT_RTPRIO 读回与 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB 同时成立（R06-HW-01-215）。
+- 核心判据：GPIO17/TASK_TP 波形、RLIMIT_RTPRIO 读回与 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB 同时成立。
 
-- R06-HW-01-215 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《ROCK Pi（以及其他 RK 方案板）》（HW-01）：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《ROCK Pi（以及其他 RK 方案板）》（HW-01）：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），tick 200 Hz（5 ms）、最大优先级 15、当前任务优先级 10、栈 192 words（768 B）、堆余 12 KB |
 | F3 寄存器/配置 | RLIMIT_RTPRIO 与 sched_setscheduler；接口调用 pthread_create / sched_setscheduler |
 | F4 引脚/通道 | GPIO17/TASK_TP；中断/事件 epoll |
 | F5 异常与边界 | ENOMEM mlockall；EAGAIN pthread_create |
 | F6 公式/判据 | tick 周期=1/200 s=5000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB |
-| F7 工具链/平台 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；Linux 6.x + chrt/taskset/cyclictest/perf/ftrace；记录号 R06-HW-01-215 |
+| F7 工具链/平台 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；Linux 6.x + chrt/taskset/cyclictest/perf/ftrace；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《ROCK Pi（以及其他 RK 方案板）》放行清单与维护要点
 
-在 R06-HW-01-215 的交付清单中，《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 需注明测试温度、供电电压与固件/SDK 精确版本号。在 R06-HW-01-215 的最终归档中，《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 必须保留原始日志/CSV、波形截图、寄存器转储与测试脚本。
+在的交付清单中，《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存需注明测试温度、供电电压与固件/SDK 精确版本号。在的最终归档中，《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存必须保留原始日志/CSV、波形截图、寄存器转储与测试脚本。
 
-- R06-HW-01-215 交付前逐项勾选：
-- [ ] 确认 《ROCK Pi（以及其他 RK 方案板）》 型号/修订版、Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）与记录号 R06-HW-01-215 已归档。
-- [ ] 核对 R06-HW-01-215 的 GPIO17/TASK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《ROCK Pi（以及其他 RK 方案板）》 型号/修订版、Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）与记录号已归档。
+- [ ] 核对的 GPIO17/TASK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 RLIMIT_RTPRIO 与 sched_setscheduler，确认 pthread_create 调用成功且无 ENOMEM mlockall。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-01-215 的 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 与 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、负载 78% 与异常注入、EAGAIN pthread_create 注入。
-- [ ] 保存 R06-HW-01-215 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 与 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB。
+- [ ] 完成验收边界测试：3.3 V 拉偏、负载 78% 与异常注入、EAGAIN pthread_create 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-01-215 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-01-215）：Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《ROCK Pi（以及其他 RK 方案板）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《ROCK Pi（以及其他 RK 方案板）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：多核间通信硬件与共享内存背后的时钟/调度与RLIMIT_RTPRIO
 
-在 验收 场景，R06-HW-01-215 把 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 与温度、供电波动联系起来，预留 20% 以上时序余量。若把 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 写成初始化序列，R06-HW-01-215 的顺序是：开时钟→配引脚→设优先级→使能中断→启动调度。
+在验收场景，把 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存与温度、供电波动联系起来，预留 20% 以上时序余量。若把 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存写成初始化序列，的顺序是：开时钟→配引脚→设优先级→使能中断→启动调度。
 
-- 平台事实（R06-HW-01-215）：PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。
-- 对象与接口（R06-HW-01-215）：《ROCK Pi（以及其他 RK 方案板）》 须同时核对 GPIO17/TASK_TP、RLIMIT_RTPRIO 与 sched_setscheduler 的读回条件。
-- 公式展开（R06-HW-01-215）：tick 周期=1/200 s=5000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB。
+- 平台事实：PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。
+- 对象与接口：《ROCK Pi（以及其他 RK 方案板）》 须同时核对 GPIO17/TASK_TP、RLIMIT_RTPRIO 与 sched_setscheduler 的读回条件。
+- 公式展开：tick 周期=1/200 s=5000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB。
 
-- R06-HW-01-215 的公式口径按 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-01-215 的平台参数速查（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-01-215） | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） · RTOS 内核与任务 |
+| 平台参数速查 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | sched_setscheduler、pthread_attr_t、/proc/sys/kernel/sched_rt_runtime_us、RLIMIT_RTPRIO |
 | 接口调用 | pthread_create、sched_setscheduler、pthread_join、mlockall |
 | 引脚/通道 | /dev/cpu_dma_latency、/proc/self/status、GPIO17/TASK_TP |
 | 中断/事件 | timerfd、epoll、SIGALRM |
 | 错误/边界 | EPERM sched_setscheduler、EAGAIN pthread_create、ENOMEM mlockall |
-| 平台事实 | Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。；PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。 |
+| 平台事实 | Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。；PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。|
 | 关键数值 | 3.3 V、168 MHz、tick 200 Hz（5000 µs）、优先级 10/15、栈 192 words（768 B）、堆 12 KB、tick 周期 5 ms、周期 50 ms、WCET 250 µs、抖动 3.5 µs、ISR 1.2 µs、切换 5.6 µs、互斥 6.5 ms、临界区 5.0 µs、队列 8×8 B、负载 78 %、看门狗 2000 ms、休眠 3.0 µA、唤醒 40 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 32 KB、主频 168 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±10 ppm、容差 ±1% |
 
-- R06-HW-01-215 的核对基线（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
 
-| 基线项（R06-HW-01-215） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 168 MHz 主频，tick 200 Hz（5000 µs），晶振 ±10 ppm |
 | 任务与优先级 | 4 任务，优先级 10/15，栈 192 words，水位 96 words |
@@ -690,45 +676,45 @@ PY
 
 ## 知识点 4：《ROCK Pi（以及其他 RK 方案板）》跨平台对照与选型
 
-在 R06-HW-01-215 的对照表中，《ROCK Pi（以及其他 RK 方案板）》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。从 验收 角度看，R06-HW-01-215 认为 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 应保留裸机回退路径，便于定位 RTOS 配置问题。
+在的对照表中，《ROCK Pi（以及其他 RK 方案板）》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。从验收角度看，认为 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存应保留裸机回退路径，便于定位 RTOS 配置问题。
 
-- R06-HW-01-215 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-01-215） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） + pthread_create + GPIO17/TASK_TP | Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 验证 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | RLIMIT_RTPRIO、epoll 与 sched_setscheduler 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-01-215 所引 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 回归 pthread_create 与 ENOMEM mlockall。
+- 所引 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 回归 pthread_create 与 ENOMEM mlockall。
 
-- 兼容提醒（R06-HW-01-215）：核对 GPIO17/TASK_TP 复用、RLIMIT_RTPRIO/sched_setscheduler 位域与 epoll 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO17/TASK_TP 复用、RLIMIT_RTPRIO/sched_setscheduler 位域与 epoll 语义，升级后按同一组用例重跑。
 
 ## 知识点 5：排错路径：多核间通信硬件与共享内存与sched_setscheduler
 
-若 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 触发 HardFault，R06-HW-01-215 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。排查 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 死锁时，R06-HW-01-215 记录任务等待链与持锁任务，并检查超时返回值 EAGAIN pthread_create。
+若 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存触发 HardFault，读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。排查 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存死锁时，记录任务等待链与持锁任务，并检查超时返回值 EAGAIN pthread_create。
 
-- R06-HW-01-215 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-01-215） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO17/TASK_TP 复用、时钟未起、RLIMIT_RTPRIO 未使能 | 读回 RLIMIT_RTPRIO 与 sched_setscheduler，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | ENOMEM mlockall | 优先级/栈/超时配置或远端错误 | 查 epoll 计数、GPIO17/TASK_TP 波形与 pthread_create 返回值 | 修正配置、栈大小或超时 |
 | EAGAIN pthread_create | 负载过高/互斥竞争/时序抖动 | 记录 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-01-215 的边界测试覆盖 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 与 ENOMEM mlockall / EAGAIN pthread_create，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 与 ENOMEM mlockall / EAGAIN pthread_create，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-01-215）：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 ENOMEM mlockall 与 EAGAIN pthread_create；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 ENOMEM mlockall 与 EAGAIN pthread_create；修复前后写回复盘表。
 
 ## 知识点 6：《ROCK Pi（以及其他 RK 方案板）》的多核间通信硬件与共享内存数据表与误差
 
-在 R06-HW-01-215 中，《ROCK Pi（以及其他 RK 方案板）》 的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。对 《ROCK Pi（以及其他 RK 方案板）》 的 多核间通信硬件与共享内存 做 A/B 对照，R06-HW-01-215 保持 GPIO17/TASK_TP 与负载不变，只切换 RLIMIT_RTPRIO 配置并比较 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB。
+在中，《ROCK Pi（以及其他 RK 方案板）》 的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。对 《ROCK Pi（以及其他 RK 方案板）》 的多核间通信硬件与共享内存做 A/B 对照，保持 GPIO17/TASK_TP 与负载不变，只切换 RLIMIT_RTPRIO 配置并比较 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB。
 
-- R06-HW-01-215 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-01-215） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 200 Hz / 5000 µs | tick 5 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 96 words，余量 384 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -736,49 +722,49 @@ PY
 | 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | ENOMEM mlockall | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-01-215 的数值口径为 datasheet，在 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 条件下用 Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 复核；超差时按故障树核对 GPIO17/TASK_TP 与 sched_setscheduler。
+- 的数值口径为 datasheet，在 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 条件下用 Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 复核；超差时按故障树核对 GPIO17/TASK_TP 与 sched_setscheduler。
 
 ## 知识点 7：代码路径：《ROCK Pi（以及其他 RK 方案板）》的多核间通信硬件与共享内存
 
-在 R06-HW-01-215 的 验收 版本里，参数按 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 写入，并在串口或 RTT 输出实际读数与状态字。为复现 R06-HW-01-215，建议把供电限流设到额定 1.2 倍，观察启动浪涌与 sched_setscheduler 状态变化。
+在的验收版本里，参数按 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 写入，并在串口或 RTT 输出实际读数与状态字。为复现，建议把供电限流设到额定 1.2 倍，观察启动浪涌与 sched_setscheduler 状态变化。
 
-- 可复现步骤（R06-HW-01-215）：
-1. 确认 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）版本与目标型号，记录 R06-HW-01-215 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GPIO17/TASK_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 RLIMIT_RTPRIO、sched_setscheduler，调用 pthread_create 并立即读回。
-4. 以 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 条件触发测试，保存 GPIO17/TASK_TP 波形或日志与 sched_setscheduler 输出，按 R06-HW-01-215 记录 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB。
-5. 注入 ENOMEM mlockall 对应异常，确认 epoll 计数、恢复动作与恢复时间符合本页故障树（R06-HW-01-215）。
+4. 以 tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B 条件触发测试，保存 GPIO17/TASK_TP 波形或日志与 sched_setscheduler 输出，按记录 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB。
+5. 注入 ENOMEM mlockall 对应异常，确认 epoll 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-01-215，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R06-HW-01-215 | 《ROCK Pi（以及其他 RK 方案板）》 | 多核间通信硬件与共享内存 | tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B
+#  | 《ROCK Pi（以及其他 RK 方案板）》 | 多核间通信硬件与共享内存 | tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B
 # 平台：Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；工具链：Linux 6.x + chrt/taskset/cyclictest/perf/ftrace
 set -euo pipefail
 # reg=RLIMIT_RTPRIO reg2=sched_setscheduler pin=GPIO17/TASK_TP irq=epoll；pthread_create / sched_setscheduler
-echo "case=R06-HW-01-215 tick_hz=200 prio=10/15 wdt_ms=2000"
+echo "case= tick_hz=200 prio=10/15 wdt_ms=2000"
 chrt -f 10 true 2>/dev/null || true
 taskset -c 3 true 2>/dev/null || true
 # 失败检查：ENOMEM mlockall / EAGAIN pthread_create；期望 tick 200 Hz、优先级 10/15、栈水位 96 words、堆余 12 KB
 echo "cond=tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B stack_margin_bytes=384"
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-01-215，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-01-215 台架/跟踪检查：《ROCK Pi（以及其他 RK 方案板）》 / 多核间通信硬件与共享内存
+#  台架/跟踪检查：《ROCK Pi（以及其他 RK 方案板）》 / 多核间通信硬件与共享内存
 # 期望：tick 200 Hz（5 ms）、优先级 10/15、栈 192×4 B；RLIMIT_RTPRIO 读回与写入一致，GPIO17/TASK_TP 波形/电平正常
 # 若失败：先查 sched_setscheduler 状态位、ENOMEM mlockall 与 EAGAIN pthread_create，再记录 RTOS 内核 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），tick 200 Hz（5 ms）、最大优先级 15、当前任务优先级 10、栈 192 words（768 B）、堆余 12 KB
-echo "case=R06-HW-01-215 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=epoll tool=Linux 6.x + chrt/taskset/cyclictest/perf/ftrace"
+echo "case= batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=epoll tool=Linux 6.x + chrt/taskset/cyclictest/perf/ftrace"
 ```
 
 
-> 现场 R06-HW-01-215：《ROCK Pi（以及其他 RK 方案板）》 的 验收 版本首次运行报 ENOMEM mlockall；检查发现 GPIO17/TASK_TP 复用与默认配置冲突、RLIMIT_RTPRIO 写入顺序错误，按 sched_setscheduler→pthread_create 修正并复测。
+> 现场：《ROCK Pi（以及其他 RK 方案板）》 的验收版本首次运行报 ENOMEM mlockall；检查发现 GPIO17/TASK_TP 复用与默认配置冲突、RLIMIT_RTPRIO 写入顺序错误，按 sched_setscheduler→pthread_create 修正并复测。
 
-## 交叉链接（R06-HW-01-215）
+## 交叉链接
 
-> 以下链接把 R06-HW-01-215 中的 《ROCK Pi（以及其他 RK 方案板）》 与 多核间通信硬件与共享内存 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《ROCK Pi（以及其他 RK 方案板）》 与多核间通信硬件与共享内存放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [06 数字与运算](/docs/software/python-basics/06-numbers)（软件编程 · SW-08）
 - [栈溢出与 HardFault 路线：中英术语与文档阅读（嵌套中断）](/docs/course/r06-cr09-rtos-troubleshoot-route/069-rtos-kernel-02-19-bilingual-datasheet-terms)（课程路线 · CR-09）
@@ -786,104 +772,103 @@ echo "case=R06-HW-01-215 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=ep
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：RP2040 Pico QSPI Flash 与排针：擦除块/页大小与地址映射（长稳）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-029)
+- [RP2040 Pico QSPI Flash 与排针：擦除块/页大小与地址映射（长稳）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-029)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 结论先行：R08-HW-01-228 面向 **ROCK Pi（以及其他 RK 方案板）** 的 **故障根因与复位恢复**，在 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 上以 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 给出可复算的边缘 AI 与模型推理边界与排错路径。
+> 结论先行：面向 **ROCK Pi（以及其他 RK 方案板）** 的 **故障根因与复位恢复**，在 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 上以 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 给出可复算的边缘 AI 与模型推理边界与排错路径。
 
-R08-HW-01-228 索引：hw-fault-rootcause；故障根因与复位恢复；干扰；ROCK Pi（以及其他 RK 方案板）；RGA_CTRL；NPU_CTRL；rknn_run；rknn_inputs_set；/dev/video0；RGA_IRQ；ENODEV；3a02a237535c；校验 e3547a8699cd2fe8f2e83d5f；指纹 cf85571e8c514a6d8ae1e52f。 0xe3547a8699cd2fe8f2e83d5f 0xcf85571e8c514a6d8ae1e52f 0x3a02a237535c 0xe3547a8699cd3a02a2。
+ 索引：hw-fault-rootcause；故障根因与复位恢复；干扰；ROCK Pi（以及其他 RK 方案板）；RGA_CTRL；NPU_CTRL；rknn_run；rknn_inputs_set；/dev/video0；RGA_IRQ；ENODEV；3a02a237535c；校验 e3547a8699cd2fe8f2e83d5f；指纹 cf85571e8c514a6d8ae1e52f。0xe3547a8699cd2fe8f2e83d5f 0xcf85571e8c514a6d8ae1e52f 0x3a02a237535c 0xe3547a8699cd3a02a2。
 
-## 知识点 1：ROCK Pi（以及其他 RK 方案板） · 故障根因与复位恢复：干扰结论与边界（R08-HW-01-228）
+## 知识点 1：ROCK Pi（以及其他 RK 方案板） · 故障根因与复位恢复：干扰结论与边界
 
-检查 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复：R08-HW-01-228，按 datasheet 口径留痕，留 48 h 余量。R08-HW-01-228 面向 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，检查 ENODEV 边界，绑定 rknn_run 返回。
+检查 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复：，按 datasheet 口径留痕，留 48 h 余量。面向 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，检查 ENODEV 边界，绑定 rknn_run 返回。
 
-- 记录号：R08-HW-01-228；对象：ROCK Pi（以及其他 RK 方案板）（HW-01 / 边缘 AI 与模型推理）。
-- 关键约束：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；R08 参照模块：Neural-ART NPU 0.624 TOPS（INT8），模型 MobileNetV1 224×224 输入 224×224，4.26 M 参数/4.33 MB，内存 4096 MB，带宽 3.127 GB/s，推理 11.31 ms，功耗 1.53 W；ST Edge AI Core；CSI/DCMI + Neural-ART NPU。
+- 记录号：；对象：ROCK Pi（以及其他 RK 方案板）（HW-01 / 边缘 AI 与模型推理）。
+- 关键约束：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；参照模块：Neural-ART NPU 0.624 TOPS（INT8），模型 MobileNetV1 224×224 输入 224×224，4.26 M 参数/4.33 MB，内存 4096 MB，带宽 3.127 GB/s，推理 11.31 ms，功耗 1.53 W；ST Edge AI Core；CSI/DCMI + Neural-ART NPU。
 - 目标模式：干扰；主参考：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）。
-- 核心判据：/dev/video0 波形、RGA_CTRL 读回与 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 同时成立（R08-HW-01-228）。
+- 核心判据：/dev/video0 波形、RGA_CTRL 读回与 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 同时成立。
 
-- R08-HW-01-228 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | ROCK Pi（以及其他 RK 方案板）（HW-01）：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；R08 参照模块：Neural-ART NPU 0.624 TOPS（INT8），模型 MobileNetV1 224×224 输入 224×224，4.26 M 参数/4.33 MB，内存 4096 MB，带宽 3.127 GB/s，推理 11.31 ms，功耗 1.53 W；ST Edge AI Core；CSI/DCMI + Neural-ART NPU |
+| F1 对象与型号 | ROCK Pi（以及其他 RK 方案板）（HW-01）：如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候；这类板子硬件很少骗人，软件会；参照模块：Neural-ART NPU 0.624 TOPS（INT8），模型 MobileNetV1 224×224 输入 224×224，4.26 M 参数/4.33 MB，内存 4096 MB，带宽 3.127 GB/s，推理 11.31 ms，功耗 1.53 W；ST Edge AI Core；CSI/DCMI + Neural-ART NPU |
 | F2 关键条件 | Neural-ART NPU，0.624 TOPS（INT8），模型 MobileNetV1 224×224，输入 224×224，4.26 M 参数/4.33 MB，内存 4096 MB，带宽 3.127 GB/s，单帧推理 11.31 ms，功耗 1.53 W |
 | F3 寄存器/配置 | RGA_CTRL 与 NPU_CTRL；接口调用 rknn_run / rknn_inputs_set |
 | F4 引脚/通道 | /dev/video0；中断/事件 RGA_IRQ |
 | F5 异常与边界 | ENODEV；ENOMEM |
 | F6 公式/判据 | 吞吐上限=1000/11.31=88.42 fps；能效=0.624/1.53=0.408 TOPS/W；模型/内存=4.33/4096=0.11%；权重流=4.33 MB/11.31 ms=382.8 MB/s（0.383 GB/s），占带宽 12.24%；输入像素=224×224=50176 |
-| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 R08-HW-01-228 |
+| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：ROCK Pi（以及其他 RK 方案板）的干扰版本差异与兼容（R08-HW-01-228）
+## 知识点 2：ROCK Pi（以及其他 RK 方案板）的干扰版本差异与兼容
 
-对 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，R08-HW-01-228，记录 吞吐 88.42 fps、能效 0.408 TOPS/W、权重流 382.8 MB/s 对照，复测 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W。记录 R08-HW-01-228 显示 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，比较 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 与功耗，核对 rknn_run 语义。
+对 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，记录吞吐 88.42 fps、能效 0.408 TOPS/W、权重流 382.8 MB/s 对照，复测 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W。记录显示 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，比较 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 与功耗，核对 rknn_run 语义。
 
-- R08-HW-01-228 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-01-228） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） + rknn_run + /dev/video0 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 验证 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W |
 | 相邻方案 | MCU TinyML vs NPU/GPU/Edge TPU 加速 | MCU 低功耗小模型；NPU/GPU 高吞吐但需内存带宽、驱动与散热 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | RGA_CTRL、RGA_IRQ 与 rknn_inputs_set 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-01-228 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 回归 rknn_run 与 ENODEV。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 回归 rknn_run 与 ENODEV。
 
-- 兼容提醒（R08-HW-01-228）：核对 /dev/video0 复用、RGA_CTRL/NPU_CTRL 位域与 RGA_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/video0 复用、RGA_CTRL/NPU_CTRL 位域与 RGA_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 3：排错路径：故障根因与复位恢复与NPU_CTRL（R08-HW-01-228）
+## 知识点 3：排错路径：故障根因与复位恢复与NPU_CTRL
 
-围绕 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，R08-HW-01-228，核对 rknn_run 返回码，恢复约 1 s。检查 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复：R08-HW-01-228，先查 ENODEV 与 ENOMEM，查 rknn_run 返回码。
+围绕 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，核对 rknn_run 返回码，恢复约 1 s。检查 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复：，先查 ENODEV 与 ENOMEM，查 rknn_run 返回码。
 
-- R08-HW-01-228 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-01-228） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 模型加载失败 | 模型格式/算子不支持、/dev/video0 存储/时钟异常 | 读回 RGA_CTRL，核对 rknn_run 返回与模型哈希 | 转换/量化匹配并校验模型头 |
 | ENODEV | tensor arena/内存不足、DMA 缓冲重叠 | 查 RGA_IRQ 与内存统计、抓 /dev/video0 日志 | 缩小模型/缓冲或改内存布局 |
 | ENOMEM | 量化校准偏差、前后处理不一致、超时 | 记录 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 与 100 次延迟 | 对齐预处理/阈值并增加超时 |
 | 推理慢/过热降频 | 带宽瓶颈、CPU 回退、散热不足 | 测 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 与 30 min 温升 | 启用 NPU/零拷贝、降频/加散热 |
 
-- R08-HW-01-228 的边界测试覆盖 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 与 ENODEV / ENOMEM，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 与 ENODEV / ENOMEM，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-01-228）：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 ENODEV 与 ENOMEM；修复前后写回复盘表。
+- 边界清单：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 ENODEV 与 ENOMEM；修复前后写回复盘表。
 
-## 知识点 4：从RGA_CTRL看ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复（R08-HW-01-228）
+## 知识点 4：从RGA_CTRL看ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复
 
-围绕 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，R08-HW-01-228，检查共享资源竞争，受 Neural-ART NPU/INT8/11.31 ms/1.53 W 限制。记录 R08-HW-01-228 显示 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，区分典型值与保证值，否则触发 ENODEV。
+围绕 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，检查共享资源竞争，受 Neural-ART NPU/INT8/11.31 ms/1.53 W 限制。记录显示 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，区分典型值与保证值，否则触发 ENODEV。
 
-- 平台事实（R08-HW-01-228）：Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。
-- 补充事实（R08-HW-01-228）：RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。
-- 对象与接口（R08-HW-01-228）：ROCK Pi（以及其他 RK 方案板） 须同时核对 /dev/video0、RGA_CTRL 与 NPU_CTRL 的读回条件。
-- 公式展开（R08-HW-01-228）：吞吐上限=1000/11.31=88.42 fps；能效=0.624/1.53=0.408 TOPS/W；模型/内存=4.33/4096=0.11%；权重流=4.33 MB/11.31 ms=382.8 MB/s（0.383 GB/s），占带宽 12.24%；输入像素=224×224=50176。
+- 平台事实：Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。
+- 补充事实：RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。
+- 对象与接口：ROCK Pi（以及其他 RK 方案板） 须同时核对 /dev/video0、RGA_CTRL 与 NPU_CTRL 的读回条件。
+- 公式展开：吞吐上限=1000/11.31=88.42 fps；能效=0.624/1.53=0.408 TOPS/W；模型/内存=4.33/4096=0.11%；权重流=4.33 MB/11.31 ms=382.8 MB/s（0.383 GB/s），占带宽 12.24%；输入像素=224×224=50176。
 
-- R08-HW-01-228 的公式口径按 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-01-228 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-01-228） | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 边缘 AI 与模型推理 |
+| 平台参数速查 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 边缘 AI 与模型推理 |
 | --- | --- |
 | 寄存器/配置 | NPU_CTRL、NPU_SRAM_CTRL、DDR_CTRL、RGA_CTRL |
 | 接口调用 | rknn_run、rknn_inputs_set、rknn_outputs_get、ioctl(VIDIOC_QBUF) |
 | 引脚/通道 | /dev/rknpu、/dev/dri/renderD128、/dev/video0 |
 | 中断/事件 | NPU_IRQ、RGA_IRQ、DMA_IRQ |
 | 错误/边界 | EINVAL、ENOMEM、ENODEV |
-| 平台事实 | RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。；Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。 |
-| 关键数值 | 加速器与模型 Neural-ART NPU 0.624 TOPS（INT8），MobileNetV1 224×224，输入 224×224；内存与带宽 模型 4.33 MB / 内存 4096 MB，带宽 3.127 GB/s，权重流 382.8 MB/s；延迟与功耗 单帧 11.31 ms（88.42 fps），1.53 W，能效 0.408 TOPS/W；参数规模 4.26 M 参数，4.33 MB（INT8），模型/内存比 0.11% |
+| 平台事实 | RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。；Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。|
+| 关键数值 | 加速器与模型 Neural-ART NPU 0.624 TOPS（INT8），MobileNetV1 224×224，输入 224×224；内存与带宽模型 4.33 MB / 内存 4096 MB，带宽 3.127 GB/s，权重流 382.8 MB/s；延迟与功耗单帧 11.31 ms（88.42 fps），1.53 W，能效 0.408 TOPS/W；参数规模 4.26 M 参数，4.33 MB（INT8），模型/内存比 0.11% |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 598 mA；具体资源以 ROCK Pi（以及其他 RK 方案板） 数据手册为准 |
 
-- R08-HW-01-228 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 基线项（R08-HW-01-228） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 加速器与模型 | Neural-ART NPU 0.624 TOPS（INT8），MobileNetV1 224×224，输入 224×224 |
 | 内存与带宽 | 模型 4.33 MB / 内存 4096 MB，带宽 3.127 GB/s，权重流 382.8 MB/s |
@@ -891,49 +876,49 @@ R08-HW-01-228 索引：hw-fault-rootcause；故障根因与复位恢复；干扰
 | 参数规模 | 4.26 M 参数，4.33 MB（INT8），模型/内存比 0.11% |
 | 环境/验收 | 供电 5 V ±5%、峰值 598 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
 
-## 知识点 5：可复现步骤：ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复（R08-HW-01-228）
+## 知识点 5：可复现步骤：ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复
 
-就 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复 而言，R08-HW-01-228，固定 如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候 参数，保存 Linux 6.x 输出。围绕 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，R08-HW-01-228，按 Neural-ART NPU/INT8/11.31 ms/1.53 W 写 RGA_CTRL，条件固定 Neural-ART NPU/INT8/11.31 ms/1.53 W。
+就 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复而言，固定如果你现在只想知道该不该买：先去查这块板的镜像最后一次更新是什么时候参数，保存 Linux 6.x 输出。围绕 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，按 Neural-ART NPU/INT8/11.31 ms/1.53 W 写 RGA_CTRL，条件固定 Neural-ART NPU/INT8/11.31 ms/1.53 W。
 
-- 可复现步骤（R08-HW-01-228）：
-1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录 R08-HW-01-228 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 /dev/video0 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 RGA_CTRL、NPU_CTRL，调用 rknn_run 并立即读回。
-4. 以 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 条件触发数据流/采集/推理测试，保存 /dev/video0 波形或日志与 rknn_inputs_set 输出，按 R08-HW-01-228 记录 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W。
-5. 注入 ENODEV 对应异常，确认 RGA_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-01-228）。
+4. 以 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 条件触发数据流/采集/推理测试，保存 /dev/video0 波形或日志与 rknn_inputs_set 输出，按记录 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W。
+5. 注入 ENODEV 对应异常，确认 RGA_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-01-228，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-HW-01-228 | ROCK Pi（以及其他 RK 方案板） | 故障根因与复位恢复 | Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W
+#  | ROCK Pi（以及其他 RK 方案板） | 故障根因与复位恢复 | Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W
 # 平台：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；工具链：Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；reg=RGA_CTRL reg2=NPU_CTRL pin=/dev/video0 irq=RGA_IRQ
 set -euo pipefail
 # 参考命令：rknn_run / rknn_inputs_set；错误：ENODEV / ENOMEM；判据：0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W
-echo "case=R08-HW-01-228 value=113 timeout_ms=100 pin=/dev/video0"
+echo "case= value=113 timeout_ms=100 pin=/dev/video0"
 echo "device=/dev/video0 /dev/dri/card0 /dev/snd/pcmC0D0p"
 echo "done: verify 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W"
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-01-228，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-01-228 台架/跟踪检查：ROCK Pi（以及其他 RK 方案板） / 故障根因与复位恢复
+#  台架/跟踪检查：ROCK Pi（以及其他 RK 方案板） / 故障根因与复位恢复
 # 期望：Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W；RGA_CTRL 读回与写入一致，/dev/video0 波形/电平正常
 # 若失败：先查 NPU_CTRL 状态位、ENODEV 与 ENOMEM，再记录 Neural-ART NPU，0.624 TOPS（INT8），模型 MobileNetV1 224×224，输入 224×224，4.26 M 参数/4.33 MB，内存 4096 MB，带宽 3.127 GB/s，单帧推理 11.31 ms，功耗 1.53 W
-echo "case=R08-HW-01-228 batch=HW-01 topic=edge-ai pin=/dev/video0 irq=RGA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
+echo "case= batch=HW-01 topic=edge-ai pin=/dev/video0 irq=RGA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
 ```
 
 
-> 现场 R08-HW-01-228：ROCK Pi（以及其他 RK 方案板） 的 干扰 版本首次运行报 ENODEV；检查发现 /dev/video0 复用与默认配置冲突、RGA_CTRL 写入顺序错误，按 rknn_inputs_set→rknn_run 修正并复测。
+> 现场：ROCK Pi（以及其他 RK 方案板） 的干扰版本首次运行报 ENODEV；检查发现 /dev/video0 复用与默认配置冲突、RGA_CTRL 写入顺序错误，按 rknn_inputs_set→rknn_run 修正并复测。
 
-## 知识点 6：ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复实测与复核（R08-HW-01-228）
+## 知识点 6：ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复实测与复核
 
-ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复 在 R08-HW-01-228 里，导出 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 数据，记录 48 h 老化。围绕 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，R08-HW-01-228，用 Linux 6.x 采样 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W，查 ENODEV 次数。
+ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复在里，导出 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 数据，记录 48 h 老化。围绕 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，用 Linux 6.x 采样 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W，查 ENODEV 次数。
 
-- R08-HW-01-228 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
+- 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
 
-| 测量项（R08-HW-01-228） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 模型/输入 | MobileNetV1 224×224 输入 224×224 | 4.26 M 参数，4.33 MB，INT8 | 模型校验与算子齐全 | 模型哈希 + 逐层日志 |
 | 内存/带宽 | 内存 4096 MB，带宽 3.127 GB/s | 模型占比 0.11%，权重流 382.8 MB/s | 无 OOM/溢出 | 内存统计 + PMU/带宽计数 |
@@ -941,29 +926,33 @@ ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复 在 R08-H
 | 精度/功耗/热 | 0.624 TOPS，1.53 W | 能效 0.408 TOPS/W，连续推理温升 | 精度下降在阈值内、无降频 | 校准集 + 功耗仪 + 热像仪 |
 | 边界/异常 | ENODEV | 加载失败、算子/内存不足、超时可检出 | 回退/重试后恢复 | 故障注入 + 日志 |
 
-- R08-HW-01-228 的数值口径为 datasheet，在 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/video0 与 NPU_CTRL。
+- 的数值口径为 datasheet，在 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/video0 与 NPU_CTRL。
 
-## 知识点 7：交付前检查：ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复（R08-HW-01-228）
+## 知识点 7：交付前检查：ROCK Pi（以及其他 RK 方案板）的故障根因与复位恢复
 
-R08-HW-01-228 面向 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，建立 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 月度回归，附 ENODEV 失败现场。记录 R08-HW-01-228 显示 ROCK Pi（以及其他 RK 方案板） 的 故障根因与复位恢复，确认 100 次冷启动，保留 48 h 记录。
+ 面向 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，建立 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W 月度回归，附 ENODEV 失败现场。记录显示 ROCK Pi（以及其他 RK 方案板） 的故障根因与复位恢复，确认 100 次冷启动，保留 48 h 记录。
 
-- R08-HW-01-228 交付前逐项勾选：
-- [ ] 确认 ROCK Pi（以及其他 RK 方案板） 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号 R08-HW-01-228 已归档。
-- [ ] 核对 R08-HW-01-228 的 /dev/video0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 ROCK Pi（以及其他 RK 方案板） 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号已归档。
+- [ ] 核对的 /dev/video0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 RGA_CTRL 与 NPU_CTRL，确认 rknn_run 调用成功且无 ENODEV。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-01-228 的 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 与 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W。
-- [ ] 完成 干扰 边界测试：5.0 V 拉偏、满载/断电与异常注入、ENOMEM 注入。
-- [ ] 保存 R08-HW-01-228 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 Neural-ART NPU 0.624 TOPS、INT8、MobileNetV1 224×224 输入 224×224、4.33 MB 模型、内存 4096 MB、11.31 ms、1.53 W 与 0.624 TOPS、11.31 ms、88.42 fps、4.33 MB、1.53 W、0.408 TOPS/W。
+- [ ] 完成干扰边界测试：5.0 V 拉偏、满载/断电与异常注入、ENOMEM 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-01-228 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-01-228）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 ROCK Pi（以及其他 RK 方案板） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 ROCK Pi（以及其他 RK 方案板） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R08-HW-01-228）
+## 交叉链接
 
-> 以下链接把 R08-HW-01-228 中的 ROCK Pi（以及其他 RK 方案板） 与 故障根因与复位恢复 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 ROCK Pi（以及其他 RK 方案板） 与故障根因与复位恢复放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：Wi-Fi 配网 SoftAP：控制流与状态机（对照）](/docs/software/sw-08-deepen/007-shenhua-obj08-asp05)（软件编程 · SW-08）
+- [Wi-Fi 配网 SoftAP：控制流与状态机（对照）](/docs/software/sw-08-deepen/007-shenhua-obj08-asp05)（软件编程 · SW-08）
 - [实战路线·触摸漂移与校准：推理延迟/内存/功耗测量（高速）](/docs/course/r08-cr09-project-fault-route/069-display-02-11-course-ai-bench-lab)（课程路线 · CR-09）
 - [ATmega328P + SSD1306 I2C OLED：低功耗显示/音频/采集模式（移植）](/docs/chips/r08-ch05-avr-8051-msp430/025-display-01-10-chip-lowpower-mode)（芯片专栏 · CH-05）
+
+---
+
+**上一篇**：[rk3568](./rk3568.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[rpi-4-5](./rpi-4-5.mdx)

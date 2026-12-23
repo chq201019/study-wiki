@@ -1,18 +1,16 @@
 ---
-title: "STM32F1 外设/寄存器速查表：高级定时器死区与刹车 BDTR（STM32F103RBT6 · R02-002）"
-description: "STM32F1 外设/寄存器速查表：高级定时器死区与刹车 BDTR；适用 STM32F103RBT6 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F1 外设/寄存器速查表：高级定时器死区与刹车 BDTR（STM32F103RBT6）"
+description: "STM32F1 外设/寄存器速查表：高级定时器死区与刹车 BDTR；适用 STM32F103RBT6 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f1"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / STM32F103RBT6 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F103 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F1 外设/寄存器速查表：高级定时器死区与刹车 BDTR（STM32F103RBT6 · R02-002）
+# STM32F1 外设/寄存器速查表：高级定时器死区与刹车 BDTR（STM32F103RBT6）
 
-> **适用型号/版本**：STM32F1（代表：STM32F103RBT6）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32F1（代表：STM32F103RBT6）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **高级定时器死区与刹车 BDTR / 中断优先级与并发**：TIMx_UP 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 高级定时器死区与刹车 BDTR**：禁止把其他系列寄存器/位域套用到 STM32F1；IWDG 复位（喂狗超时或 LSI 偏差） 是「高级定时器死区与刹车 BDTR」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（高级定时器死区与刹车 BDTR）**：运用 STM32CubeMX -q project.ioc、arm-none-eabi-gcc --version 或调试器读回 GPIOA_CRL 与外设状态寄存器；结合 PB0/PB1（TIM3_CH3/CH4，ADC） 的实测波形/电平判断是设定异常还是电气异常。
-11. **高级定时器死区与刹车 BDTR｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 AFIO_MAPR 等目标寄存器逐项测试。
+11. **高级定时器死区与刹车 BDTR｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 AFIO_MAPR 等目标寄存器逐项测试。
 12. **高级定时器死区与刹车 BDTR / 来源与边界说明**：核验日期 2026-12-16；基于 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 ST STM32F103 系列 Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F103RBT6 · R02-002
+/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F103RBT6 · 
  * 主题: 高级定时器死区与刹车 BDTR | 焦点: GPIOA_CRL */
 #include "stm32f1xx_hal.h"
 void r02_pwm_init(void) {
@@ -82,7 +80,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32F103RBT6 的「高级定时器死区与刹车 BDTR」查验清单排查 GPIOA_CRL 与 GPIOA_IDR，防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STM32F103RBT6 的「高级定时器死区与刹车 BDTR」查验清单排查 GPIOA_CRL 与 GPIOA_IDR，防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,21 +94,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「高级定时器死区与刹车 BDTR」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32F103RBT6）：围绕「高级定时器死区与刹车 BDTR」在 GPIOA_CRL 上搭建最小复验，记录 `STM32CubeMX -q project.ioc` 的输出，并查验 `GPIOA_BRR` 的读回值。
-- 任务 B：以 GPIOA_IDR 作交叉排查，对照 `TIM1_ARR` 与 `EXTI1` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 GPIOA_IDR 作交叉排查，对照 `TIM1_ARR` 与 `EXTI1` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「AFIO_MAPR SWJ_CFG 误设置导致 SWD 失联」边界场景，按本页定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F103RBT6｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32F103RBT6｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32F1 | STM32F103RBT6
+#  复核命令单 | STM32F1 | STM32F103RBT6
 # 主题: 高级定时器死区与刹车 BDTR | 焦点: GPIOA_CRL
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stm32-f1-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f1-periph-003.md)
+
+---
+
+**上一篇**：[STM32F1 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM3](./r02-stm32-f1-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 外设/寄存器速查表：低功耗模式与唤醒寄存器（STM32F103ZET6 · R0](./r02-stm32-f1-periph-003.md)

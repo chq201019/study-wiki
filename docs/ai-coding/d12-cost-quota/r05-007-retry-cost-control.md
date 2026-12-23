@@ -1,9 +1,8 @@
 ---
 title: "Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制"
-description: "限制模型/工具失败重试次数与退避，避免账单和延迟放大；结合 Wireshark/tcpdump 抓包与空口分析（Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "新写", "packet-capture", "topic/network", "topic/capture"]
+description: "限制模型/工具失败重试次数与退避，避免账单和延迟放大；结合 Wireshark/tcpdump 抓包与空口分析（Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "packet-capture", "topic/network", "topic/capture"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制
 
-「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-007）。 本页按 重试成本控制 组织：验收命令为 `grep -n 'retry\|backoff' src/client/*.py`，通过标准为「仅可重试错误重试」，核验日期 2026-12-16；算例口径 种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。
+「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-007）。本页按重试成本控制组织：验收命令为 `grep -n 'retry\|backoff' src/client/*.py`，通过标准为「仅可重试错误重试」，核验日期 2026-12-16；算例口径种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。
 
 ## 场景事实卡：Wireshark/tcpdump…（D12-new-007）
 
@@ -34,7 +33,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D12-new-007） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D12-new-007） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D12-new-007）
 - **事实 7：** 802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D12-new-007）
 - **事实 8：** Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D12-new-007）
-- **事实 9：** 限制模型/工具失败重试次数与退避，避免账单和延迟放大：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D12-new-007）
+- **事实 9：** 限制模型/工具失败重试次数与退避，避免账单和延迟放大：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D12-new-007）
 - **事实 10：** 种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）（D12-new-007）
 
 ## 工程场景与边界条件：Wireshark/tcpdump…（D12-new-007）
 
-D12-new-007 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主验证命令 `grep -n 'retry\|backoff' src/client/*.py`；本文用 重试成本控制 组织事实、操作与反例，种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。（记录 S2814-3761/1） 每条结论都对应 tcpdump 手册页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D12-new-007）。（记录 S2814-3761/2）
+D12-new-007 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主验证命令 `grep -n 'retry\|backoff' src/client/*.py`；本文用重试成本控制组织事实、操作与反例，种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。（记录 S2814-3761/1） 每条结论都对应 tcpdump 手册页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D12-new-007）。（记录 S2814-3761/2）
 
-复核 D12-new-007 时逐字确认：802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D12-new-007）（S2814-3761）。 检查 D12-new-007 时不要漏掉：限制模型/工具失败重试次数与退避，避免账单和延迟放大：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D12-new-007）；把它对应到编号 S2814-3761 的命令输出。 具体到 D12-new-007：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式。
+复核 D12-new-007 时逐字确认：802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D12-new-007）（S2814-3761）。检查 D12-new-007 时不要漏掉：限制模型/工具失败重试次数与退避，避免账单和延迟放大：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D12-new-007）；把它对应到编号 S2814-3761 的命令输出。具体到 D12-new-007：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式。
 
-另一条可核验信息：802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13 PINGRESP/14 DISCONNECT；TLS ContentType 22 Handshake/23 Application Data；它决定 Wireshark/tcpdump 抓包与空口分析 的排错顺序与回退点（D12-new-007 / S2814-3761）。 另一条可核验信息：tcpdump/tshark + Wireshark GUI + 可调衰减 + 测试 AP/broker + 固定信道固定频点 + NTP 时钟对齐；它决定 Wireshark/tcpdump 抓包与空口分析 的排错顺序与回退点（D12-new-007 / S2814-3761）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。 本页 D12-new-007 的种子算例（S2814-3761）：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（USD 0.000741）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。
+另一条可核验信息：802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13 PINGRESP/14 DISCONNECT；TLS ContentType 22 Handshake/23 Application Data；它决定 Wireshark/tcpdump 抓包与空口分析的排错顺序与回退点（D12-new-007 / S2814-3761）。另一条可核验信息：tcpdump/tshark + Wireshark GUI + 可调衰减 + 测试 AP/broker + 固定信道固定频点 + NTP 时钟对齐；它决定 Wireshark/tcpdump 抓包与空口分析的排错顺序与回退点（D12-new-007 / S2814-3761）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。本页 D12-new-007 的种子算例（S2814-3761）：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（USD 0.000741）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。
 
-事实依据来自 tcpdump 手册页 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。（记录 S2814-3761/3） 最终交付包含：证据包、命令记录、种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741） 的预算说明、风险清单与验收签字。（记录 S2814-3761/4）
+事实依据来自 tcpdump 手册页与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。（记录 S2814-3761/3） 最终交付包含：证据包、命令记录、种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741） 的预算说明、风险清单与验收签字。（记录 S2814-3761/4）
 
-对 D12-new-007 而言，典型故障现象：802.11 管理帧缺失（未开 monitor），这是后续判定与回归的依据（S2814-3761）。 面向 Wireshark/tcpdump 抓包与空口分析 的交叉验证：日志样例：tcpdump: verbose output suppressed, use -v or -vv for full protocol decode，与 S2814-3761 对应的日志/抓包时间窗一并归档（D12-new-007）。 对 D12-new-007 而言，日志样例：tshark: 1234 packets captured，这是后续判定与回归的依据（S2814-3761）。 本页 D12-new-007 的种子算例（S2814-3761）：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（USD 0.000741）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。
+对 D12-new-007 而言，典型故障现象：802.11 管理帧缺失（未开 monitor），这是后续判定与回归的依据（S2814-3761）。面向 Wireshark/tcpdump 抓包与空口分析的交叉验证：日志样例：tcpdump: verbose output suppressed, use -v or -vv for full protocol decode，与 S2814-3761 对应的日志/抓包时间窗一并归档（D12-new-007）。对 D12-new-007 而言，日志样例：tshark: 1234 packets captured，这是后续判定与回归的依据（S2814-3761）。本页 D12-new-007 的种子算例（S2814-3761）：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（USD 0.000741）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。
 
-本页 D12-new-007 处理「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」，对象锁定为 Wireshark/tcpdump 抓包与空口分析，方法以 重试成本控制 为主线，先固定 种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。（记录 S2814-3761/5） 本页 S2814-3761 复算样例：0xA79E（CRC16）、62 B 载荷、-49 dBm、16 s、334/534 token、USD 0.000741，记录于 D12-new-007。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。（记录 S2814-3761/6）
+本页 D12-new-007 处理「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」，对象锁定为 Wireshark/tcpdump 抓包与空口分析，方法以重试成本控制为主线，先固定种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。（记录 S2814-3761/5） 本页 S2814-3761 复算样例：0xA79E（CRC16）、62 B 载荷、-49 dBm、16 s、334/534 token、USD 0.000741，记录于 D12-new-007。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」）。（记录 S2814-3761/6）
 
-将 固定 1 s 重试打爆限流 列为 D12-new-007 的必填证据（编号 S2814-3761）。 另一条可核验信息：注入 429/超时验证退避与止损；它决定 Wireshark/tcpdump 抓包与空口分析 的排错顺序与回退点（D12-new-007 / S2814-3761）。 在 D12-new-007 的核查（编号 S2814-3761）中，指数退避+抖动，最多 3 次，且总耗时/费用设上限。（D12-new-007）。
+将固定 1 s 重试打爆限流列为 D12-new-007 的必填证据（编号 S2814-3761）。另一条可核验信息：注入 429/超时验证退避与止损；它决定 Wireshark/tcpdump 抓包与空口分析的排错顺序与回退点（D12-new-007 / S2814-3761）。在 D12-new-007 的核查（编号 S2814-3761）中，指数退避+抖动，最多 3 次，且总耗时/费用设上限。（D12-new-007）。
 
 ## 操作要点（8 条）（D12-new-007）
 
-1. **范围与完成定义。** 「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」的第一约束是边界：对象 Wireshark/tcpdump 抓包与空口分析，方法 重试成本控制，禁止把示例值当实测，任何范围外优化另立任务。 记录 D12-new-007：对象 Wireshark/tcpdump 抓包与空口分析，方法 重试成本控制，验收命令 `grep -n 'retry\|backoff' src/client/*.py`。
-2. **输入证据与上下文。** 把 tcpdump 手册页 的适用版本、章节与本地 `grep -n 'retry\|backoff' src/client/*.py` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 retry-cost-control，来源锚点 tcpdump 手册页，算例/预算 种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。
-3. **事实参数与口径。** 参数与寄存器以 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8… 为准，写清单位、位宽与条件（如 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…）；涉及写 1 清除/只读位需回读确认。 核验口径 D12-new-007：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -n 'retry\|backoff' src/client/*.py` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D12-new-007：先执行 `grep -n 'retry\|backoff' src/client/*.py` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D12-new-007）：仅可重试错误重试；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D12-new-007）：对 4xx 鉴权错误无限重试；次级风险 固定 1 s 重试打爆限流。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D12-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -n 'retry\|backoff' src/client/*.py` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D12-new-007）：下次重跑 `grep -n 'retry\|backoff' src/client/*.py`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制」的第一约束是边界：对象 Wireshark/tcpdump 抓包与空口分析，方法重试成本控制，禁止把示例值当实测，任何范围外优化另立任务。记录 D12-new-007：对象 Wireshark/tcpdump 抓包与空口分析，方法重试成本控制，验收命令 `grep -n 'retry\|backoff' src/client/*.py`。
+2. **输入证据与上下文。** 把 tcpdump 手册页的适用版本、章节与本地 `grep -n 'retry\|backoff' src/client/*.py` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 retry-cost-control，来源锚点 tcpdump 手册页，算例/预算种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741）。
+3. **事实参数与口径。** 参数与寄存器以 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8… 为准，写清单位、位宽与条件（如 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…）；涉及写 1 清除/只读位需回读确认。核验口径 D12-new-007：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -n 'retry\|backoff' src/client/*.py` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D12-new-007：先执行 `grep -n 'retry\|backoff' src/client/*.py` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D12-new-007）：仅可重试错误重试；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D12-new-007）：对 4xx 鉴权错误无限重试；次级风险固定 1 s 重试打爆限流。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D12-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -n 'retry\|backoff' src/client/*.py` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D12-new-007）：下次重跑 `grep -n 'retry\|backoff' src/client/*.py`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D12-new-007）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 重试成本控制 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-007）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与重试成本控制的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-007）。
 
 ```bash
 grep -n 'retry\|backoff' src/client/*.py
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D12-new-007）
 
-- **误区 1：** 把「对 4xx 鉴权错误无限重试」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-007）。 纠正：固定 1 s 重试打爆限流（记录 D12-new-007）。
-- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D12-new-007）。 纠正：重试不计预算（记录 D12-new-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 固定 1 s 重试打爆限流，必须保留失败输出与 diff（D12-new-007）。 纠正：长输出重复计费（记录 D12-new-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741） 仅作口径说明，上板需仪器与环境记录（D12-new-007）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D12-new-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-007）。 纠正：过滤表达式把关键握手过滤掉（记录 D12-new-007）。
+- **误区 1：** 把「对 4xx 鉴权错误无限重试」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-007）。纠正：固定 1 s 重试打爆限流（记录 D12-new-007）。
+- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D12-new-007）。纠正：重试不计预算（记录 D12-new-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖固定 1 s 重试打爆限流，必须保留失败输出与 diff（D12-new-007）。纠正：长输出重复计费（记录 D12-new-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2814 示例：帧长 62 B、CRC16=0xA79E、RSSI -49 dBm、退避 16 s、输入约 334 token/输出约 534 token（示例单价折算 USD 0.000741） 仅作口径说明，上板需仪器与环境记录（D12-new-007）。纠正：未切换到 monitor mode 或信道不匹配（记录 D12-new-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-007）。纠正：过滤表达式把关键握手过滤掉（记录 D12-new-007）。
 
 ## 放行检查（D12-new-007）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 抓包文件可被 tshark 解析且无丢包提示（D12-new-007）
 - [ ] 关键握手/重连序列完整呈现（D12-new-007）
 - [ ] 已保存 `grep -n 'retry\|backoff' src/client/*.py` 的原始输出、退出码与版本/日期（2026-12-16）（D12-new-007）
-- [ ] 已核对 tcpdump 手册页 的适用版本/章节并标注来源（D12-new-007）
+- [ ] 已核对 tcpdump 手册页的适用版本/章节并标注来源（D12-new-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D12-new-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D12-new-007）
 
 ## 相关条目（D12-new-007）
 
-- R05 配套深化页：[r05-deepen-007-retry-cost-control-upgrade-regression.md](r05-deepen-007-retry-cost-control-upgrade-regression.md)
+- 配套深化页：[r05-deepen-007-retry-cost-control-upgrade-regression.md](r05-deepen-007-retry-cost-control-upgrade-regression.md)
 - 同模块关联：[r05-003-prompt-cache-network.md](r05-003-prompt-cache-network.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D12-new-007）
 
-以下来源用于「Wireshark/tcpdump 抓包与空口分析场景下的重试成…」R05 口径核对（记录 D12-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Wireshark/tcpdump 抓包与空口分析场景下的重试成…」 口径核对（记录 D12-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-007）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-007）
 - RFC 9112 HTTP/1.1：[https://www.rfc-editor.org/rfc/rfc9112.html](https://www.rfc-editor.org/rfc/rfc9112.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-007）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-007）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-007）
+
+---
+
+**上一篇**：[团队配额池与分配：CoAP/Thread 实战](./r05-006-quota-pool-team.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型路由降本——面向AT/UART的操作与验收](./r05-008-model-routing-cost.md)

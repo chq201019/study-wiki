@@ -1,18 +1,16 @@
 ---
-title: "nRF52 模块接线速查表：I2C 长线延长器/缓冲器接线（nRF52840-DK · R03-013）"
-description: "nRF52 模块接线速查表：I2C 长线延长器/缓冲器接线；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 模块接线速查表：I2C 长线延长器/缓冲器接线（nRF52840-DK）"
+description: "nRF52 模块接线速查表：I2C 长线延长器/缓冲器接线；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
   - "series/nrf52"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 模块接线速查表：I2C 长线延长器/缓冲器接线（nRF52840-DK · R03-013）
+# nRF52 模块接线速查表：I2C 长线延长器/缓冲器接线（nRF52840-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-013
+> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **I2C 长线延长器/缓冲器接线｜电平转换与保护**：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 长线延长器/缓冲器接线｜四类总线接线交叉查验**：同页还需查验 SPI：P0.22–P0.27（SPI/I2C/TWIM 常用）；UART：P0.06 TX / P0.08 RX（UARTE0，DK 虚拟串口常用）；CAN：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；以免同一排针/跳帽并占用或电平冲突。
 7. **I2C 长线延长器/缓冲器接线｜典型模块接线示例**：SAADC 光敏（AIN0/P0.02）、低功耗唤醒按键（SENSE + System OFF）、继电器模块（P0.17 + 三极管）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
-8. **I2C 长线延长器/缓冲器接线｜驱动设定与软件配合**：nrfx_twim_rx() 与 TWIM_TASKS_STARTTX 配合设定引脚方向/开漏/上下拉/波特率/模式；TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 出现时先断线量电平，再查寄存器与日志。
+8. **I2C 长线延长器/缓冲器接线｜驱动设定与软件配合**：nrfx_twim_rx 与 TWIM_TASKS_STARTTX 配合设定引脚方向/开漏/上下拉/波特率/模式；TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位出现时先断线量电平，再查寄存器与日志。
 9. **I2C 长线延长器/缓冲器接线｜时钟/终端/走线约束**：I2C 开漏需外部上拉（4.7k@100k），SPI 硬件 CS 极性/频率按从机设置，UARTE 默认 115200 8N1；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **I2C 长线延长器/缓冲器接线｜多模块冲突规划**：并运用 按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 与 旋转编码器 EC11（P0.13/P0.14 + GPIOTE） 时列出各自占用引脚/地址/片选/总线实例；查验 TWIM_TASKS_STARTRX 冲突并分配独立 CS/中断/电源使能。
+10. **I2C 长线延长器/缓冲器接线｜多模块冲突规划**：并运用按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 与旋转编码器 EC11（P0.13/P0.14 + GPIOTE） 时列出各自占用引脚/地址/片选/总线实例；查验 TWIM_TASKS_STARTRX 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 长线延长器/缓冲器接线｜测量、抓包与复用比对**：用 west build -b nrf52840dk/nrf52840 -p 校验设定，用示波器/逻辑分析仪看 P0.22–P0.27（SPI/I2C/TWIM 常用） 波形；迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **I2C 长线延长器/缓冲器接线｜来源与核验边界**：核验日期 2026-12-16；依据 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4 与 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-013
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: I2C 长线延长器/缓冲器接线 | 适用: nRF52840-DK | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -83,7 +81,7 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-处理 nRF52（nRF52840-DK）的「I2C 长线延长器/缓冲器接线」时，把 P0.26/P0.27（TWIM0 SDA/SCL 常用） 作为入口、P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF52（nRF52840-DK）的「I2C 长线延长器/缓冲器接线」时，把 P0.26/P0.27（TWIM0 SDA/SCL 常用） 作为入口、P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,54 +95,54 @@ void r03_twim_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 长线延长器/缓冲器接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-013）
+## 总线实作任务单
 
 - 任务 A（nRF52840-DK）：围绕「I2C 长线延长器/缓冲器接线」在 P0.26/P0.27（TWIM0 SDA/SCL 常用） 上搭建最小复验，记录 `west flash --runner nrfjprog` 的输出，并复核 `TWIM_FREQUENCY` 的读回值。
-- 任务 B：以 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 作交叉查验，对照 `TWIM_ERRORSRC` 与 `P0.26/P0.27（TWIM0 SDA/SCL 常用）` 查验波形、电平与状态标志，记录 R03-013 实测数据。
+- 任务 B：以 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 作交叉查验，对照 `TWIM_ERRORSRC` 与 `P0.26/P0.27（TWIM0 SDA/SCL 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）」边界场景，按本篇定位步骤排查并用 `nrfjprog --eraseall` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-013｜核验人/日期：______。
+- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-013 复核命令单 | nRF52 | nRF52840-DK
+#  复核命令单 | nRF52 | nRF52840-DK
 # 主题: I2C 长线延长器/缓冲器接线 | 总线: I2C | 焦点: P0.26/P0.27（TWIM0 SDA/SCL 常用）
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
 west build -b nrf52840dk/nrf52840 -p
-echo 'verify R03-013 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.26/P0.27（TWIM0 SDA/SCL 常用）；P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） | P0.26/P0.27（TWIM0 SDA/SCL 常用） / P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 复用与电平核对 | R03-013-P595 |
-| 寄存器与标志 | TWIM_EVENTS_RXSTARTED / TWIM_PSEL.SDA | 示例地址 0x4F；按 nRF52840 Product Specification v1.11 读回 | R03-013-R001 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-013-T461 |
-| 错误注入与恢复 | TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 | 轮询超时 16 ms；清标志后重试并记录波形 | R03-013-E557 |
-| 复核命令与证据 | `nrfjprog --eraseall` | nRF52840-DK；保留日志/抓包/寄存器读回 | R03-013-C131 |
+| 本页引脚组合 | P0.26/P0.27（TWIM0 SDA/SCL 常用）；P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） | P0.26/P0.27（TWIM0 SDA/SCL 常用） / P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 复用与电平核对 | |
+| 寄存器与标志 | TWIM_EVENTS_RXSTARTED / TWIM_PSEL.SDA | 示例地址 0x4F；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 | 轮询超时 16 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --eraseall` | nRF52840-DK；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：P0.26/P0.27（TWIM0 SDA/SCL 常用） → TWIM_EVENTS_RXSTARTED → TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位 → `nrfjprog --eraseall`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-013-nrf52-i2c-8385；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x5D 0xBC 0xC0 0x4F [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V991 |
-| V2 | `[S] 0x42 0xCB 0x53 0xCD [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V085 |
-| V3 | `[S] 0x35 0x11 0x41 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V626 |
-| V4 | `[S] 0x55 0x3A 0x0A 0x2E [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V017 |
-| V5 | `[S] 0x68 0x18 0x03 0x74 [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V903 |
-| V6 | `[S] 0x30 0xF4 0x50 0x8B [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V128 |
-| V7 | `[S] 0x48 0x60 0x22 0xA6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V005 |
-| V8 | `[S] 0x20 0x4C 0x9D 0xB8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-013-V500 |
+| V1 | `[S] 0x5D 0xBC 0xC0 0x4F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x42 0xCB 0x53 0xCD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x35 0x11 0x41 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x55 0x3A 0x0A 0x2E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x68 0x18 0x03 0x74 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x30 0xF4 0x50 0x8B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x48 0x60 0x22 0xA6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x20 0x4C 0x9D 0xB8 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-013 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4F; SPEED=200000; BITRATE=500k; SAMPLE=82; TIMEOUT_MS=16
-echo 'R03-013 i2c nrf52 548926'
+echo ' i2c nrf52 548926'
 ```
 
 ## 来源与口径
@@ -163,5 +161,9 @@ echo 'R03-013 i2c nrf52 548926'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-nrf52-wiring-001.md)
-- [上一轮同类速查表 R02](./r02-nrf52-wiring-013.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-wiring-001.md)
+- [上一轮同类速查表](./r02-nrf52-wiring-013.md)
+
+---
+
+**上一篇**：[nRF52 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（Adafruit Fea](./r03-nrf52-wiring-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 API 对照速查表：UART DMA 收发与空闲检测 API（nRF5340-D](./r03-nrf53-api-001.md)

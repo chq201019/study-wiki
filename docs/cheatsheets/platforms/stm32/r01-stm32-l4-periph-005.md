@@ -1,15 +1,13 @@
 ---
-title: "STM32L4/L4+ 外设/寄存器速查表：系列专属外设/特性（STM32L432KC · R01-005）"
-description: "STM32L4/L4+ 外设/寄存器速查表：系列专属外设/特性；适用 STM32L432KC 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L4/L4+ 外设/寄存器速查表：系列专属外设/特性（STM32L432KC）"
+description: "STM32L4/L4+ 外设/寄存器速查表：系列专属外设/特性；适用 STM32L432KC 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L432KC / STM32CubeL4 v1.18.1 / HAL v1.18.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L4/L4+ Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 外设/寄存器速查表：系列专属外设/特性（STM32L432KC · R01-005）
+# STM32L4/L4+ 外设/寄存器速查表：系列专属外设/特性（STM32L432KC）
 
-> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L432KC）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L432KC）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **系列专属外设/特性**：关键寄存器/接口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；L4 有 ART、FPU、12-bit ADC、DAC、运放/比较器、LPUART/LPTIM；L4+ 有 Chrom-ART/LCD/Octo-SPI（按型号）；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
+1. **系列专属外设/特性**：关键寄存器/接口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；L4 有 ART、FPU、12-bit ADC、DAC、运放/比较器、LPUART/LPTIM；L4+ 有 Chrom-ART/LCD/Octo-SPI（按型号）；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
 2. **DAC（按型号）** 寄存器组：DAC_CR / DAC_SWTRIGR / DAC_DHRx / DAC_DORx；使用要点：12-bit DAC 输出、缓冲/非缓冲、噪声/三角波、DMA 波形生成；限制条件：无缓冲模式带载弱；DAC 输出引脚需配置模拟模式；部分低端系列无 DAC；初始化前先确认外设时钟/引脚复用与复位值。
 3. **USART / UART** — 配置入口 USART_SR / USART_BRR / USART_CR1–3 / USART_DR（新系列 ISR/ICR/RDR/TDR）；波特率 BRR 计算、过采样 8/16、校验/停止位、DMA/中断收发、RS485 DE 控制（部分）；边界条件：HAL_UART 回调需清 ORE 错误标志；时钟源配置影响波特率；F1 与 F4 寄存器命名不同；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **ADC**：关键寄存器/接口 ADC_CR1 / ADC_CR2 / ADC_SQRx / ADC_SMPRx / ADC_DR / ADC_SR（新系列 ADC_ISR/CFGR/SMPR/DR）；配置与用法：12/16-bit（按系列）、规则/注入通道、扫描/DMA、外部触发、校准、温度/VREFINT 通道；易错/边界：ADC 时钟分频需 ≤ datasheet 上限；采样时间匹配输入阻抗；校准与参考电压去耦。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-l4-periph-009](./r01-stm32-l4-periph-009.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 外设/寄存器速查表：I2C（Nucleo-L476RG](./r01-stm32-l4-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN（STM32L476RGT6](./r01-stm32-l4-periph-006.md)

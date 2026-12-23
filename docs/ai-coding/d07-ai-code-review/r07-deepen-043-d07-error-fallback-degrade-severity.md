@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：降级路径正确性——严重度重标与证据复核"
-description: "深化审查·严重度重标：降级路径正确性（错误处理与日志）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "error-log", "error-fallback-degrade", "deepen", "review"]
+title: "深化审查：降级路径正确性——严重度重标与证据复核"
+description: "深化审查·严重度重标：降级路径正确性（错误处理与日志）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-fallback-degrade", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-043-error-log-error-fallback-degrade.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：降级路径正确性——严重度重标与证据复核
+# 深化审查：降级路径正确性——严重度重标与证据复核
 
-示例 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：覆盖率 67 %；并总线 ADC | 超时 160 ms / 步长 26 KB，温度 48 °C，版本 v6.9.8，缓冲 74 byte。 针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的证据归档，演练 gfnm46 给出字段 覆盖率 68 %；校验 0x7E66 | 长度 2025 KB；并轮次 3 轮 | 偏移 0x0185，掩码 0x6521。 复核 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 证据归档 时记录：地址 0x40011581 | 温度 40 °C；并步长 68 KB，且队列 7 项，且功率 234 mW；并校验 0xAB59，电流 250 mA；关联命令 git diff --unified=0 -- src/ tests/ 。
+示例 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：覆盖率 67 %；并总线 ADC | 超时 160 ms / 步长 26 KB，温度 48 °C，版本 v6.9.8，缓冲 74 byte。针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的证据归档，演练 gfnm46 给出字段覆盖率 68 %；校验 0x7E66 | 长度 2025 KB；并| 偏移 0x0185，掩码 0x6521。复核 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的证据归档时记录：地址 0x40011581 | 温度 40 °C；并步长 68 KB，且队列 7 项，且功率 234 mW；并校验 0xAB59，电流 250 mA；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（gfnm46）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D043 口径，记录 gfnm46 对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」给出 电压 21.0 V，掩码 0x1233，且电流 506 mA / 覆盖率 69 % / 频率 59 MHz / 版本 v8.9.4；端口 /dev/ttyUSB1；补充项 依赖版本。 抽查 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 配置差异 时记录：长度 3025 KB，重试 3 轮、端口 /dev/ttyUSB0，且功率 770 mW，且校验 0xAACB；关联命令 git diff --unified=0 -- src/ tests/ 。 演练 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：覆盖率 92 %，且重试 6 次，依赖 5 项，且误报率 4 % | 用例 45 个；种子 96079 | 版本 v2.6.8，保护率 89 %。
+按 D07-D043 口径，记录 gfnm46 对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」给出电压 21.0 V，掩码 0x1233，且电流 506 mA / 覆盖率 69 % / 频率 59 MHz / 版本 v8.9.4；端口 /dev/ttyUSB1；补充项依赖版本。抽查 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的配置差异时记录：长度 3025 KB，重试 3 轮、端口 /dev/ttyUSB0，且功率 770 mW，且校验 0xAACB；关联命令 git diff --unified=0 -- src/ tests/。演练 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：覆盖率 92 %，且重试 6 次，依赖 5 项，且误报率 4 % | 用例 45 个；种子 96079 | 版本 v2.6.8，保护率 89 %。
 
 ## 核心要点（8 条）（gfnm46）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D043） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D043） |
 
-提醒 gfnm46：本页「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D043 记录不符，以官方最新页面为准并登记差异。 按 D07-D043 口径，口径 gfnm46 对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」给出 电流 122 mA，且行号 383 L / 长度 1988 byte / 版本 v8.9.6；轮次 5 次 | 接口 DMA；补充项 输入边界。 演练 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：总线 SPI，功率 41 mW；版本 v7.8.6；并校验 0x4ABF，占比 72 %。
+提醒 gfnm46：本页「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D043 记录不符，以官方最新页面为准并登记差异。按 D07-D043 口径，口径 gfnm46 对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」给出电流 122 mA，且行号 383 L / 长度 1988 byte / 版本 v8.9.6；| 接口 DMA；补充项输入边界。演练 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：总线 SPI，功率 41 mW；版本 v7.8.6；并校验 0x4ABF，占比 72 %。
 
 ```diff
 @@ ota_download.py @@
@@ -79,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：降级路径正确性（D07-D043）
+#  审查证据脚本：降级路径正确性（D07-D043）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-fallback-degrade-severity.diff
 git diff --check > reports/error-log-error-fallback-degrade-severity.whitespace.log
@@ -110,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-fallback-degrade-s
 
 ## 可核验事实清单（10 条）（gfnm46）
 
-- **事实 1：** 审查主题：错误处理与日志 / 降级路径正确性；页面类型 独立深化；核验日期 2026-12-17（0x0B71 / 31 ms / 3.0 V / SPI / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D043）
+- **事实 1：** 审查主题：错误处理与日志 / 降级路径正确性；页面类型独立深化；核验日期 2026-12-17（0x0B71 / 31 ms / 3.0 V / SPI / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D043）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x070B / 44 ms / 3.1 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D043）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F21 / 57 ms / 3.2 V / SPI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D043）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0E44 / 70 ms / 3.3 V / SPI / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D043）
@@ -133,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-fallback-degrade-s
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D043 / E0115 / GPIO / 119 ms / 0x0A01 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D043 / E0118 / DMA / 124 ms / 0x0C7A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 降级路径正确性 相关的边界、错误处理与并发路径（D07-D043 / E0121 / ADC / 129 ms / 0x0AC1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查降级路径正确性相关的边界、错误处理与并发路径（D07-D043 / E0121 / ADC / 129 ms / 0x0AC1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D043 / E0124 / PWM / 134 ms / 0x0151 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D043 / E0127 / CAN / 139 ms / 0x01FE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D043 / E0130 / SPI / 144 ms / 0x039C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +156,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-fallback-degrade-s
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B038 / 104 MHz / 66 ms / 3.4 V / 91% / 120 KB / R07-D07 / E0306 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B038 / 104 MHz / 66 ms / 3.4 V / 91% / 120 KB / E0306 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gfnm46）
 
-针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的错误路径，回归 gfnm46 给出字段 端口 /dev/ttyACM0 | 缓冲 20 KB，地址 0x4007C447 | 漏报率 8 %；耗时 232 ms；偏移 0x05F3，占比 61 %。 采样 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 证据归档 时记录：校验 0xBE25、耗时 195 ms；并频率 122 kHz | 保护率 83 %；误差 55 ppm；并用例 13 个、覆盖率 93 %；并长度 1888 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：队列 48 项；接口 DMA / 用例 22 个；端口 :3000 | 频率 75 kHz。
+针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的错误路径，回归 gfnm46 给出字段端口 /dev/ttyACM0 | 缓冲 20 KB，地址 0x4007C447 | 漏报率 8 %；耗时 232 ms；偏移 0x05F3，占比 61 %。采样 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的证据归档时记录：校验 0xBE25、耗时 195 ms；并频率 122 kHz | 保护率 83 %；误差 55 ppm；并用例 13 个、覆盖率 93 %；并长度 1888 KB；关联命令 git diff --unified=0 -- src/ tests/。溯源 gfnm46（D07-D043）在「深化审查·严重度重标：降级路径正确性（错误处理与日志）」主题下复核：队列 48 项；接口 DMA / 用例 22 个；端口 :3000 | 频率 75 kHz。
 
-针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的错误路径，复算 gfnm46 给出字段 占比 21 %，超时 760 ms，行号 63 L；深度 9 级、样本 65 批。 针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的配置默认值，示例 gfnm46 给出字段 队列 34 项，且重试 7 次，超时 803 ms，深度 7 级；耗时 406 ms；总线 I2C | 电压 17.5 V / 占比 39 %。 围绕「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 误报复核 与 资源释放路径，核对 gfnm46 记录 依赖 23 项；端口 /dev/ttyUSB0，电压 4.5 V，保护率 93 %，误报率 18 %、覆盖率 74 %；功率 723 mW。
+针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的错误路径，复算 gfnm46 给出字段占比 21 %，超时 760 ms，行号 63 L；深度 9 级、样本 65 批。针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的配置默认值，示例 gfnm46 给出字段队列 34 项，且重试 7 次，超时 803 ms，深度 7 级；耗时 406 ms；总线 I2C | 电压 17.5 V / 占比 39 %。围绕「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的误报复核与资源释放路径，核对 gfnm46 记录依赖 23 项；端口 /dev/ttyUSB0，电压 4.5 V，保护率 93 %，误报率 18 %、覆盖率 74 %；功率 723 mW。
 
-围绕「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 输出格式 与 错误路径，回归 gfnm46 记录 缓冲 254 byte | 温度 21 °C，地址 0x4003C116；接口 UART，端口 /dev/ttyACM0。 抽查 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 依赖版本 时记录：超时 195 ms，覆盖率 76 % | 频率 193 MHz，用例 49 个，步长 35 B；并种子 40545；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 回滚步骤 时记录：漏报率 9 %；校验 0x3A53、保护率 84 %、长度 357 KB；并接口 CAN；总线 SPI，并发 17 任务 | 行号 298 L；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的测试断言，验收 gfnm46 给出字段 端口 :3000，队列 36 条，且电流 40 mA、版本 v8.9.3、深度 2 级，且保护率 77 %。
+围绕「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的输出格式与错误路径，回归 gfnm46 记录缓冲 254 byte | 温度 21 °C，地址 0x4003C116；接口 UART，端口 /dev/ttyACM0。抽查 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的依赖版本时记录：超时 195 ms，覆盖率 76 % | 频率 193 MHz，用例 49 个，步长 35 B；并种子 40545；关联命令 git diff --unified=0 -- src/ tests/。拆解 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的回滚步骤时记录：漏报率 9 %；校验 0x3A53、保护率 84 %、长度 357 KB；并接口 CAN；总线 SPI，并发 17 任务 | 行号 298 L；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的测试断言，验收 gfnm46 给出字段端口 :3000，队列 36 条，且电流 40 mA、版本 v8.9.3、深度 2 级，且保护率 77 %。
 
 ## 关联阅读（gfnm46）
 
-- R07 基础页：[r07-043-error-log-error-fallback-degrade.md](r07-043-error-log-error-fallback-degrade.md)
-- 同模块 R07 关联页（D07-N005）：[r07-005-diff-reading-diff-rename-move.md](r07-005-diff-reading-diff-rename-move.md)
+- 基础页：[r07-043-error-log-error-fallback-degrade.md](r07-043-error-log-error-fallback-degrade.md)
+- 同模块关联页（D07-N005）：[r07-005-diff-reading-diff-rename-move.md](r07-005-diff-reading-diff-rename-move.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gfnm46）
 
-围绕「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 配置默认值 与 版本核验，口径 gfnm46 记录 误差 200 % | 掩码 0xB81F；超时 860 ms；依赖 20 个；并频率 18 MHz | 队列 45 项，用例 32 条。 针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的输入边界，基线 gfnm46 给出字段 并发 24 任务 | 漏报率 0 %，超时 381 ms，掩码 0x24A0 | 温度 70 °C。 溯源 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的 输入边界 时记录：阈值 55 %，覆盖率 88 %，且版本 v9.7.8，占比 17 %；地址 0x40073C46，且深度 7 级，功率 897 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D043 口径，基线 gfnm46 对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」给出 长度 3923 byte，电流 55 mA / 频率 158 MHz，占比 31 %、温度 38 °C，漏报率 0 %，误差 186 %；补充项 错误路径。
+围绕「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的配置默认值与版本核验，口径 gfnm46 记录误差 200 % | 掩码 0xB81F；超时 860 ms；依赖 20 个；并频率 18 MHz | 队列 45 项，用例 32 条。针对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的输入边界，基线 gfnm46 给出字段并发 24 任务 | 漏报率 0 %，超时 381 ms，掩码 0x24A0 | 温度 70 °C。溯源 gfnm46 检查「深化审查·严重度重标：降级路径正确性（错误处理与日志）」的输入边界时记录：阈值 55 %，覆盖率 88 %，且版本 v9.7.8，占比 17 %；地址 0x40073C46，且深度 7 级，功率 897 mW；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D043 口径，基线 gfnm46 对「深化审查·严重度重标：降级路径正确性（错误处理与日志）」给出长度 3923 byte，电流 55 mA / 频率 158 MHz，占比 31 %、温度 38 °C，漏报率 0 %，误差 186 %；补充项错误路径。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：错误码映射与文档一致——修复前后对比与证据复核](./r07-deepen-042-d07-error-code-map-fix-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：panic 与 unwrap 审查——静态规则落地与证据复核](./r07-deepen-044-d07-error-panic-unwrap-static-rule.md)

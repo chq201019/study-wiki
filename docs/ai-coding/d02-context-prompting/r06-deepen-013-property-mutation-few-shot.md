@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：属性与变异测试 的Few-shot 与反例——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "property-mutation", "few-shot", "deepen"]
+title: "深化：提示工程：属性与变异测试的Few-shot 与反例—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-013-property-mutation-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：属性与变异测试 的Few-shot 与反例——R06 失败案例、复现验证与清单
+# 提示工程：属性与变异测试的Few-shot 与反例—— 失败案例、复现验证与清单
 
-样例 ndvi02：频率 81 kHz；步长 30 KB；功率 305 mW；偏移 0xDCFB。 口径 ndvi02：功率 698 mW，总线 I2C，阈值 71 %，偏移 0xDCFB；主题 属性与变异测试 · Few-shot 与反例。 基线 ndvi02：阈值 79 %，样本 86 组，超时 384 ms，掩码 0x1AC0。
+样例 ndvi02：频率 81 kHz；步长 30 KB；功率 305 mW；偏移 0xDCFB。口径 ndvi02：功率 698 mW，总线 I2C，阈值 71 %，偏移 0xDCFB；主题属性与变异测试 · Few-shot 与反例。基线 ndvi02：阈值 79 %，样本 86 组，超时 384 ms，掩码 0x1AC0。
 
 ## 适用范围与核验口径（zcfuez）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ndvi02：校验 0x6D0C、样本 119 份、电流 874 mA、接口 CAN。 归档 ndvi02：电压 1.9 V；电流 746 mA；重试 1 次；频率 257 kHz；温度 78 °C。 口径 ndvi02：时钟 97 MHz；温度 24 °C；重试 3 轮；频率 141 kHz。
+核对 ndvi02：校验 0x6D0C、样本 119 份、电流 874 mA、接口 CAN。归档 ndvi02：电压 1.9 V；电流 746 mA；重试 1 次；频率 257 kHz；温度 78 °C。口径 ndvi02：时钟 97 MHz；温度 24 °C；重试 3 轮；频率 141 kHz。
 
 ## 核心要点（8 条）（zcfuez）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-013） |
 | `promptfoo eval -c eval_property-mutation-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-013） |
 
-复核 ndvi02：总线 SPI、样本 28 组、重试 5 轮、掩码 0x1AC0、时钟 185 MHz。 记录 ndvi02：接口 I2C；超时 314 ms；功率 659 mW；电流 290 mA。 复核 ndvi02：样本 27 组，偏移 0x880C，功率 422 mW，阈值 95 %。
+复核 ndvi02：总线 SPI、样本 28 组、重试 5 轮、掩码 0x1AC0、时钟 185 MHz。记录 ndvi02：接口 I2C；超时 314 ms；功率 659 mW；电流 290 mA。复核 ndvi02：样本 27 组，偏移 0x880C，功率 422 mW，阈值 95 %。
 
 ```markdown
 # 任务书模板：属性与变异测试 · Few-shot 与反例（D02-deepen-013）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0F4 / 128 MHz / 254 ms / 3.3 V / 63% / 308 KB / R06-D02 / E0593 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0F4 / 128 MHz / 254 ms / 3.3 V / 63% / 308 KB / E0593 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zcfuez）
 
-复核 ndvi02：总线 I2C；时钟 151 MHz；接口 GPIO；掩码 0x1AC0；电流 833 mA。 口径 ndvi02：阈值 78 %，温度 90 °C，电压 1.9 V，时钟 146 MHz，重试 8 次。 验收 ndvi02：频率 257 kHz；接口 CAN；偏移 0x3D74；阈值 85 %；温度 78 °C；命令 promptfoo eval -c promptfooconfig.yaml。
+复核 ndvi02：总线 I2C；时钟 151 MHz；接口 GPIO；掩码 0x1AC0；电流 833 mA。口径 ndvi02：阈值 78 %，温度 90 °C，电压 1.9 V，时钟 146 MHz，重试 8 次。验收 ndvi02：频率 257 kHz；接口 CAN；偏移 0x3D74；阈值 85 %；温度 78 °C；命令 promptfoo eval -c promptfooconfig.yaml。
 
-记录 ndvi02：总线 DMA；温度 91 °C；重试 6 轮；掩码 0x1AC0；时钟 95 MHz；阈值 95 %。 跟踪 ndvi02：掩码 0x2DD1、电流 85 mA、重试 6 轮、总线 UART、时钟 125 MHz。 口径 ndvi02：掩码 0x2DD1，阈值 59 %，重试 1 轮，超时 292 ms。
+记录 ndvi02：总线 DMA；温度 91 °C；重试 6 轮；掩码 0x1AC0；时钟 95 MHz；阈值 95 %。跟踪 ndvi02：掩码 0x2DD1、电流 85 mA、重试 6 轮、总线 UART、时钟 125 MHz。口径 ndvi02：掩码 0x2DD1，阈值 59 %，重试 1 轮，超时 292 ms。
 
-核对 ndvi02：超时 569 ms；偏移 0x880C；电压 2.9 V；步长 55 B；掩码 0xADD1。 核对 ndvi02：阈值 75 %、超时 45 ms、温度 80 °C、样本 96 份。 跟踪 ndvi02：接口 ADC，校验 0xDA4D，频率 239 kHz，重试 7 轮，掩码 0xADD1，总线 GPIO。 样例 ndvi02：掩码 0x2DD1、频率 329 kHz、样本 102 份、校验 0x1693。 样例 ndvi02：时钟 32 MHz；偏移 0x880C；步长 58 KB；电压 2.8 V。
+核对 ndvi02：超时 569 ms；偏移 0x880C；电压 2.9 V；步长 55 B；掩码 0xADD1。核对 ndvi02：阈值 75 %、超时 45 ms、温度 80 °C、样本 96 份。跟踪 ndvi02：接口 ADC，校验 0xDA4D，频率 239 kHz，重试 7 轮，掩码 0xADD1，总线 GPIO。样例 ndvi02：掩码 0x2DD1、频率 329 kHz、样本 102 份、校验 0x1693。样例 ndvi02：时钟 32 MHz；偏移 0x880C；步长 58 KB；电压 2.8 V。
 
 ## 关联阅读（zcfuez）
 
-- R06 基础页：[r06-013-property-mutation-few-shot.md](r06-013-property-mutation-few-shot.md)
-- 同模块 R06 关联页（D02-new-012）：[r06-012-property-mutation-context-budget.md](r06-012-property-mutation-context-budget.md)
+- 基础页：[r06-013-property-mutation-few-shot.md](r06-013-property-mutation-few-shot.md)
+- 同模块关联页（D02-new-012）：[r06-012-property-mutation-context-budget.md](r06-012-property-mutation-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zcfuez）
 
-归档 ndvi02：超时 360 ms，频率 611 kHz，功率 486 mW，样本 37 条，掩码 0xADD1，接口 UART。 复核 ndvi02：温度 17 °C，功率 686 mW，超时 97 ms，步长 31 B。 样例 ndvi02：电流 157 mA、重试 2 次、温度 17 °C、超时 493 ms、步长 23 KB、功率 620 mW。 验收 ndvi02：时钟 81 MHz；功率 638 mW；重试 1 轮；电压 2.5 V。 提醒 ndvi02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 ndvi02：记录 D02-deepen-013 的主题为「属性与变异测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+归档 ndvi02：超时 360 ms，频率 611 kHz，功率 486 mW，样本 37 条，掩码 0xADD1，接口 UART。复核 ndvi02：温度 17 °C，功率 686 mW，超时 97 ms，步长 31 B。样例 ndvi02：电流 157 mA、重试 2 次、温度 17 °C、超时 493 ms、步长 23 KB、功率 620 mW。验收 ndvi02：时钟 81 MHz；功率 638 mW；重试 1 轮；电压 2.5 V。提醒 ndvi02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · Few-shot 与反例」记录不符以官方最新页面为准。核对 ndvi02：记录 D02-deepen-013 的主题为「属性与变异测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-012-property-mutation-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的结构化输出 Schema—— 失败案例、复现验证与清单](./r06-deepen-014-property-mutation-output-schema.md)

@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）（ATmega328P-PU (Arduino UNO R3) · R01-001）"
-description: "ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）（ATmega328P-PU (Arduino UNO R3)）"
+description: "ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-PU (Arduino UNO R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）（ATmega328P-PU (Arduino UNO R3) · R01-001）
+# ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）（ATmega328P-PU (Arduino UNO R3)）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **D11 (PB3)** 支持 OC2A / PWM / MOSI / PCINT3；边界条件：SPI MOSI；烧录 ISP 时共用，外接模块可能影响 ISP；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **A0 (PC0)**：复用/功能为 ADC0 / PCINT8 / GPIO；电气与使用约束：10-bit ADC，参考电压 AVCC/AREF；模拟输入 0–5V（5V 板）。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **D9 (PB1)**（OC1A / PWM / PCINT1）：16-bit Timer1 PWM，舵机常用 50Hz；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **引脚分配与 strapping 检查（ATmega328P）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega328P-PU (Arduino UNO R3)；5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；按 Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **引脚分配与 strapping 检查（ATmega328P）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega328P-PU (Arduino UNO R3)；5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；按 Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **XTAL1 / XTAL2**：复用/功能为 16MHz 晶振（或陶瓷谐振器）；电气与使用约束：使用外部时钟/晶振时 fuse 需匹配；CKDIV8 默认可能 8 分频，需烧 fuse 关闭。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **5V / 3V3 / VIN / GND**（电源）：UNO 可 5V 或 USB 供电；3V3 由板载 LDO 约 50mA，外设大电流从 5V 取电并共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **PWM/定时器资源（ATmega328P）** 支持 AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的定时器/PWM 通道；边界条件：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega328p-pinout-012](./r01-atmega328p-pinout-012.md)
+
+---
+
+**上一篇**：[ATmega328P 外设/寄存器速查表：模拟外设/内部资源（ATmega328P-AU (Ar](./r01-atmega328p-periph-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）（ATmega3](./r01-atmega328p-pinout-002.md)

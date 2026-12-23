@@ -1,15 +1,13 @@
 ---
-title: "STC89 引脚映射速查表：XTAL1 / XTAL2（STC90C516RD+ · R01-003）"
-description: "STC89 引脚映射速查表：XTAL1 / XTAL2；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 引脚映射速查表：XTAL1 / XTAL2（STC90C516RD+）"
+description: "STC89 引脚映射速查表：XTAL1 / XTAL2；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC90C516RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC89 引脚映射速查表：XTAL1 / XTAL2（STC90C516RD+ · R01-003）
+# STC89 引脚映射速查表：XTAL1 / XTAL2（STC90C516RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,12 +33,12 @@ sources:
 
 ## 12 个核心要点
 
-1. **XTAL1 / XTAL2**：复用/功能为 外部晶振（11.0592MHz 或 12MHz）；电气与使用约束：11.0592MHz 可得到精确标准波特率；12T 模式定时器计数 = Fosc/12。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **XTAL1 / XTAL2**：复用/功能为外部晶振（11.0592MHz 或 12MHz）；电气与使用约束：11.0592MHz 可得到精确标准波特率；12T 模式定时器计数 = Fosc/12。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **P0.0–P0.7**（P0 端口 / 外部总线 A0–A7/D0–D7 / 通用 IO）：P0 为开漏输出，作普通 GPIO 高电平必须外接 10kΩ 上拉；驱动 LED 低电平点亮；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **电源与去耦（STC89）** 支持 VDD/GND/VDDA/IO 电压域与去耦；边界条件：5V（LE 后缀 3.3V）；P0 开漏需外接上拉；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **P3.2**：复用/功能为 INT0 / 外部中断 0；电气与使用约束：低电平/下降沿触发（IT0 配置）；可作为普通 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **P3.3**（INT1 / 外部中断 1）：低电平/下降沿触发（IT1 配置）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **下载与调试接口（STC89）** 支持 冷启动 ISP（P3.0/P3.1） / UART ISP；边界条件：记录 STC89 下载/调试引脚、电平与工具链（Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **下载与调试接口（STC89）** 支持冷启动 ISP（P3.0/P3.1） / UART ISP；边界条件：记录 STC89 下载/调试引脚、电平与工具链（Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **P1.0–P1.7**：复用/功能为 P1 端口 / 通用 IO；P1.0 T2、P1.1 T2EX（部分型号）；电气与使用约束：准双向口，复位后为高电平；作输入前先写 1 到锁存器。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **P3.5**（T1 / 定时器 1 外部输入）：也常作串口波特率发生器（Timer1）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **P3.0** 支持 RXD（串口接收）/ P3.0；边界条件：UART 下载与通信共用；接 USB-TTL TX 并共地；5V TTL；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc89-pinout-007](./r01-stc89-pinout-007.md)
+
+---
+
+**上一篇**：[STC89 引脚映射速查表：引脚分配与 strapping 检查（STC89）（STC89C58](./r01-stc89-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 引脚映射速查表：电气与驱动能力（STC89）（STC89LE52RC (3.3V)](./r01-stc89-pinout-004.md)

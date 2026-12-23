@@ -1,18 +1,16 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（RP2040 ↔ RP2350 · R03-003）"
-description: "RP2040 ↔ RP2350 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/引脚映射"
   - "series/rp2040-rp2350-cross"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "引脚映射"
 series: "rp2040-rp2350-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（RP2040 ↔ RP2350 · R03-003）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI SCK/MOSI/MISO/CS 引脚映射｜启动、调试与下载避让**：RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）、RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'。
 7. **SPI SCK/MOSI/MISO/CS 引脚映射｜四类总线交叉复核**：同页还需复核 I2C：RP2040：I2C0/I2C1（两组控制器，GPIO 可映射到多组引脚）；UART：RP2350：UART0/UART1（可映射到多组 GPIO）；CAN：RP2040：无内置 CAN 控制器：SPI0/SPI1 + MCP2515（外置 CAN 控制器）+ CAN 收发器；以免同一引脚被多总线/多外设占用。
 8. **SPI SCK/MOSI/MISO/CS 引脚映射｜典型模块引脚选择**：RP2040：光敏 ADC（GPIO26 ADC0）、RP2040：继电器模块（GPIO20 + 三极管） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI SCK/MOSI/MISO/CS 引脚映射｜中断/DMA 引脚限制**：RP2350：spi_set_format() 与 RP2350：SPI_SSPSR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI SCK/MOSI/MISO/CS 引脚映射｜中断/DMA 引脚限制**：RP2350：spi_set_format 与 RP2350：SPI_SSPSR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI SCK/MOSI/MISO/CS 引脚映射｜封装/板卡差异**：同系列不同封装或板卡（Pico W ↔ Pico 2 W 等）排针引出不同；以板级原理图和 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **SPI SCK/MOSI/MISO/CS 引脚映射｜迁移与原理图复核**：本篇为跨平台对照，涉及 RP2040 与 RP2350；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI SCK/MOSI/MISO/CS 引脚映射｜来源与核验边界**：核验日期 2026-12-16；根据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -56,18 +54,18 @@ sources:
 
 | 功能/场景 | 引脚/信号（本表焦点） | 复用/电平与约束 | 核对/易错提示 |
 | --- | --- | --- | --- |
-| 主信号/数据脚（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用） | 开漏/推挽；spi_init() 后必须手动 gpio_put(cs, 0/1) 控制片选 | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2350：SPI_SSPCR1 |
+| 主信号/数据脚（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用） | 开漏/推挽；spi_init 后必须手动 gpio_put(cs, 0/1) 控制片选 | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2350：SPI_SSPCR1 |
 | 时钟/控制脚（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） | 上拉/下拉；多从机各占一个 CS 引脚并避免共用 MISO 冲突 | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2350：SPI_SSPDR |
 | 复用/备用引脚（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2040：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例） | 串联电阻/电平转换；QSPI Flash 的 GPIO 不得外接 | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2350：SPI_SSPSR |
 | 电平/上拉约束（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） | 启动/调试避让；RP2350：pico-sdk 的 SPI 默认 8-bit MSB first | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2350：SPI_SSPCPSR |
-| 调试与测试点（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2040：GPIO6–GPIO9（SPI0 常用） | 总线终端/共地；spi_init() 后必须手动 gpio_put(cs, 0/1) 控制片选 | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2040：SPI_SSPCR0 |
+| 调试与测试点（SPI SCK/MOSI/MISO/CS 引脚映射） | RP2040：GPIO6–GPIO9（SPI0 常用） | 总线终端/共地；spi_init 后必须手动 gpio_put(cs, 0/1) 控制片选 | 按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 RP2040 ↔ RP2350 核对；RP2040：SPI_SSPCR0 |
 
 ## 命令 / 代码片段
 
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-003
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: SPI SCK/MOSI/MISO/CS 引脚映射 | 适用: RP2040 ↔ RP2350 | SCK=GPIO6 MOSI=GPIO7 MISO=GPIO4 CS=GPIO5
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
@@ -86,7 +84,7 @@ void r03_spi_xfer(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · R03-003
+// pico-sdk 2.1.x · RP2350 · 
 // 主题: SPI SCK/MOSI/MISO/CS 引脚映射 | 适用: RP2040 ↔ RP2350 | SCK=GPIO6 MOSI=GPIO7 MISO=GPIO4 CS=GPIO5
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
@@ -104,12 +102,12 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RP2040 ↔ RP2350 的「SPI SCK/MOSI/MISO/CS 引脚映射」排查清单复核 RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） 与 RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS），以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RP2040 ↔ RP2350 的「SPI SCK/MOSI/MISO/CS 引脚映射」排查清单复核 RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） 与 RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS），以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - RP2350：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF。
-- RP2350：spi_init() 时钟超过从机上限（Flash 典型 40–80 MHz，屏常 10–40 MHz）。
+- RP2350：spi_init 时钟超过从机上限（Flash 典型 40–80 MHz，屏常 10–40 MHz）。
 - RP2350：PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误）。
 - 设置边界：RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） 与 RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 不可直接照搬其他型号的复用/时钟/中断设置，需按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 对照复位值与保留位。
 - 版本边界：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
@@ -118,54 +116,54 @@ void r03_spi_xfer(void) {
 
 - 本篇为跨平台对照，涉及 RP2040 与 RP2350；迁移前先复核本表「SPI SCK/MOSI/MISO/CS 引脚映射」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「SPI SCK/MOSI/MISO/CS 引脚映射」在 RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 的输出，并比对 `RP2040：SPI_SSPSR` 的读回值。
-- 任务 B：以 RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 作交叉排查，对照 `RP2040：SPI_SSPCPSR` 与 `RP2040：GPIO10–GPIO13（SPI1）` 排查波形、电平与状态标志，记录 R03-003 实测数据。
-- 任务 C：构造「RP2040：spi_init() 时钟超过从机上限（Flash 高发 40–80 MHz，屏常 10–40 MHz）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 任务 B：以 RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 作交叉排查，对照 `RP2040：SPI_SSPCPSR` 与 `RP2040：GPIO10–GPIO13（SPI1）` 排查波形、电平与状态标志，记录实测数据。
+- 任务 C：构造「RP2040：spi_init 时钟超过从机上限（Flash 高发 40–80 MHz，屏常 10–40 MHz）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志/抓包截图。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: SPI SCK/MOSI/MISO/CS 引脚映射 | 总线: SPI | 焦点: RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO10–GPIO13（SPI1）；RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） | RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） / RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 复用与电平核对 | R03-003-P427 |
-| 寄存器与标志 | RP2350：SPI_SSPDR / RP2350：SPI_SSPCPSR | 示例地址 0x68；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R03-003-R837 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T967 |
-| 错误注入与恢复 | RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF | 轮询超时 8 ms；清标志后重试并记录波形 | R03-003-E190 |
-| 复核命令与证据 | `picotool load -x build/blink.uf2` | RP2040 ↔ RP2350；保留日志/抓包/寄存器读回 | R03-003-C925 |
+| 本页引脚组合 | RP2040：GPIO10–GPIO13（SPI1）；RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） | RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） / RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 复用与电平核对 | |
+| 寄存器与标志 | RP2350：SPI_SSPDR / RP2350：SPI_SSPCPSR | 示例地址 0x68；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF | 轮询超时 8 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `picotool load -x build/blink.uf2` | RP2040 ↔ RP2350；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：RP2040：GPIO10–GPIO13（SPI1） → RP2350：SPI_SSPDR → RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF → `picotool load -x build/blink.uf2`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-rp2040-rp2350-cross-spi-1174；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x9B 0xBA 0xF1 0xE2` | SPI 命令/回读字节比对 | R03-003-V394 |
-| V2 | `0x9F 0x55 0x7E 0x29 0xA8` | SPI 命令/回读字节比对 | R03-003-V599 |
-| V3 | `0x9F 0x23 0x19 0x54 0x8D` | SPI 命令/回读字节比对 | R03-003-V615 |
-| V4 | `0x9F 0x38 0xE1 0xF0 0xCC` | SPI 命令/回读字节比对 | R03-003-V551 |
-| V5 | `0x9F 0xF7 0xD0 0x67 0xA4` | SPI 命令/回读字节比对 | R03-003-V471 |
-| V6 | `0x9F 0xEC 0x06 0xF3 0x71` | SPI 命令/回读字节比对 | R03-003-V584 |
-| V7 | `0x9F 0x83 0x42 0x00 0x4A` | SPI 命令/回读字节比对 | R03-003-V158 |
-| V8 | `0x9F 0x78 0x82 0x9E 0x1F` | SPI 命令/回读字节比对 | R03-003-V749 |
+| V1 | `0x9F 0x9B 0xBA 0xF1 0xE2` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x55 0x7E 0x29 0xA8` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x23 0x19 0x54 0x8D` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x38 0xE1 0xF0 0xCC` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xF7 0xD0 0x67 0xA4` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xEC 0x06 0xF3 0x71` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x83 0x42 0x00 0x4A` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x78 0x82 0x9E 0x1F` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x68; SPEED=400000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=8
-echo 'R03-003 spi rp2040-rp2350-cross 215770'
+echo ' spi rp2040-rp2350-cross 215770'
 ```
 
 ## 来源与口径
@@ -184,5 +182,9 @@ echo 'R03-003 spi rp2040-rp2350-cross 215770'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-rp2040-rp2350-cross-pinout-004.md)
-- [上一轮同类速查表 R02](./r02-rp2040-rp2350-cross-pinout-003.md)
+- [相关速查表：（同系列同表型）](./r03-rp2040-rp2350-cross-pinout-004.md)
+- [上一轮同类速查表](./r02-rp2040-rp2350-cross-pinout-003.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：I2C 400](./r03-rp2040-rp2350-cross-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：SPI 模式](./r03-rp2040-rp2350-cross-pinout-004.md)

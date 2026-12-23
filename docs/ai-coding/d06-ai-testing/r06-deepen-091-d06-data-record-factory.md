@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式 HAL mock、HIL 与协议测试·测试数据工厂 的 AI 生成测试审查与失败修复——JUnit 解析漏 error"
-description: "嵌入式 HAL mock、HIL 与协议测试·测试数据工厂 的测试审查与失败修复（JUnit 解析漏 error）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+title: "深化：嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的 AI 生成测试审查与失败修复——JUnit 解析漏 error"
+description: "嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的测试审查与失败修复（JUnit 解析漏 error）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-091-d06-data-record-factory.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "pytest -q --junitxml=reports/ci.xml"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·测试数据工厂 的 AI 生成测试审查与失败修复——JUnit 解析漏 error
+# 嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的 AI 生成测试审查与失败修复——JUnit 解析漏 error
 
-对照 mufz04：电流 483 mA，总线 SPI，掩码 0xDAC4，频率 20 kHz，接口 GPIO，电压 2.6 V。 记录 mufz04：超时 186 ms；电流 544 mA；功率 675 mW；阈值 58 %；主题 嵌入式 HAL mock、HIL 与协议测试·测试数据工厂 的测试审查与失败修复JU。 归档 mufz04：电流 542 mA，频率 526 kHz，时钟 207 MHz，校验 0x2D51。
+对照 mufz04：电流 483 mA，总线 SPI，掩码 0xDAC4，频率 20 kHz，接口 GPIO，电压 2.6 V。记录 mufz04：超时 186 ms；电流 544 mA；功率 675 mW；阈值 58 %；主题嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的测试审查与失败修复JU。归档 mufz04：电流 542 mA，频率 526 kHz，时钟 207 MHz，校验 0x2D51。
 
 ## 适用范围与核验口径（qrpoti）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 mufz04：频率 305 kHz；样本 92 条；时钟 94 MHz；步长 24 KB。 验收 mufz04：阈值 71 %；重试 5 次；样本 62 组；步长 32 B；频率 199 kHz；掩码 0x035D。 归档 mufz04：温度 35 °C；时钟 81 MHz；接口 ADC；掩码 0xB929；电流 79 mA；样本 61 组。
+基线 mufz04：频率 305 kHz；样本 92 条；时钟 94 MHz；步长 24 KB。验收 mufz04：阈值 71 %；重试 5 次；样本 62 组；步长 32 B；频率 199 kHz；掩码 0x035D。归档 mufz04：温度 35 °C；时钟 81 MHz；接口 ADC；掩码 0xB929；电流 79 mA；样本 61 组。
 
 ## 核心要点（8 条）（qrpoti）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-091） |
 | `pytest -q -k record_factory --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-091） |
 
-配置 mufz04：样本 60 组；掩码 0xBB93；校验 0x298E；时钟 192 MHz；频率 584 kHz；重试 3 轮。 基线 mufz04：校验 0xEB70；频率 638 kHz；重试 6 轮；温度 22 °C。 样例 mufz04：频率 60 kHz，功率 244 mW，电流 116 mA，偏移 0xD7AB，接口 ADC。
+配置 mufz04：样本 60 组；掩码 0xBB93；校验 0x298E；时钟 192 MHz；频率 584 kHz；重试 3 轮。基线 mufz04：校验 0xEB70；频率 638 kHz；重试 6 轮；温度 22 °C。样例 mufz04：频率 60 kHz，功率 244 mW，电流 116 mA，偏移 0xD7AB，接口 ADC。
 
 ```python
 # AI 生成测试审查与修复（测试数据工厂，问题：JUnit 解析漏 error）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-091"
 
 ## 可核验事实清单（10 条）（qrpoti）
 
-- **事实 1：** 记录 D06-deepen-091：测试数据工厂 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q --junitxml=reports/ci.xml`（0x0114 / 61 ms / 2.6 V / PWM / E0180 / 核验日期：2026-12-17）（D06-deepen-091）
+- **事实 1：** 记录 D06-deepen-091：测试数据工厂使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q --junitxml=reports/ci.xml`（0x0114 / 61 ms / 2.6 V / PWM / E0180 / 核验日期：2026-12-17）（D06-deepen-091）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「测试数据工厂」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A22 / 74 ms / 2.7 V / ADC / E0183 / 核验日期：2026-12-17）（D06-deepen-091）
 - **事实 3：** 失败模式：AI 生成测试出现「JUnit 解析漏 error」：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x0FD3 / 87 ms / 2.8 V / I2C / E0186 / 核验日期：2026-12-17）（D06-deepen-091）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x05B7 / 100 ms / 2.9 V / DMA / E0189 / 核验日期：2026-12-17）（D06-deepen-091）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-091"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004078 / 48 MHz / 130 ms / 3.1 V / 74% / 184 KB / R06-D06 / E0709 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004078 / 48 MHz / 130 ms / 3.1 V / 74% / 184 KB / E0709 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qrpoti）
 
-跟踪 mufz04：样本 75 份，频率 299 kHz，重试 3 次，电流 189 mA。 跟踪 mufz04：超时 157 ms，时钟 218 MHz，样本 16 份，电压 2.9 V。 验收 mufz04：电流 586 mA，阈值 66 %，总线 SPI，电压 3.2 V；命令 pytest -q --junitxml=reports/ci.xml。
+跟踪 mufz04：样本 75 份，频率 299 kHz，重试 3 次，电流 189 mA。跟踪 mufz04：超时 157 ms，时钟 218 MHz，样本 16 份，电压 2.9 V。验收 mufz04：电流 586 mA，阈值 66 %，总线 SPI，电压 3.2 V；命令 pytest -q --junitxml=reports/ci.xml。
 
-归档 mufz04：阈值 90 %，时钟 53 MHz，总线 GPIO，功率 889 mW。 核对 mufz04：偏移 0x4F6B，功率 775 mW，电流 409 mA，样本 41 条，掩码 0xD4AC，超时 205 ms。 样例 mufz04：超时 355 ms，接口 ADC，校验 0x298E，重试 4 次，阈值 92 %，功率 579 mW。
+归档 mufz04：阈值 90 %，时钟 53 MHz，总线 GPIO，功率 889 mW。核对 mufz04：偏移 0x4F6B，功率 775 mW，电流 409 mA，样本 41 条，掩码 0xD4AC，超时 205 ms。样例 mufz04：超时 355 ms，接口 ADC，校验 0x298E，重试 4 次，阈值 92 %，功率 579 mW。
 
-归档 mufz04：功率 198 mW；接口 DMA；步长 35 KB；掩码 0xB929；重试 3 次；总线 PWM。 验收 mufz04：校验 0xEB70，重试 5 轮，掩码 0xDAC4，时钟 151 MHz，电流 87 mA。 核对 mufz04：总线 I2C、步长 31 B、校验 0x298E、重试 8 次、偏移 0x7DFC、电压 2.4 V。 复核 mufz04：重试 6 轮，总线 I2C，偏移 0x17C7，频率 197 kHz，时钟 55 MHz，电压 2.8 V。 记录 mufz04：偏移 0x4F6B、超时 564 ms、电压 3.0 V、总线 ADC、掩码 0xD4AC。
+归档 mufz04：功率 198 mW；接口 DMA；步长 35 KB；掩码 0xB929；重试 3 次；总线 PWM。验收 mufz04：校验 0xEB70，重试 5 轮，掩码 0xDAC4，时钟 151 MHz，电流 87 mA。核对 mufz04：总线 I2C、步长 31 B、校验 0x298E、重试 8 次、偏移 0x7DFC、电压 2.4 V。复核 mufz04：重试 6 轮，总线 I2C，偏移 0x17C7，频率 197 kHz，时钟 55 MHz，电压 2.8 V。记录 mufz04：偏移 0x4F6B、超时 564 ms、电压 3.0 V、总线 ADC、掩码 0xD4AC。
 
 ## 关联阅读（qrpoti）
 
-- R06 基础页：[r06-091-d06-data-record-factory.md](r06-091-d06-data-record-factory.md)
-- 同模块 R06 关联页（D06-new-008）：[r06-008-d06-unit-checksum8.md](r06-008-d06-unit-checksum8.md)
+- 基础页：[r06-091-d06-data-record-factory.md](r06-091-d06-data-record-factory.md)
+- 同模块关联页（D06-new-008）：[r06-008-d06-unit-checksum8.md](r06-008-d06-unit-checksum8.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qrpoti）
 
-归档 mufz04：步长 36 B，电流 281 mA，样本 93 份，接口 PWM。 配置 mufz04：电压 2.6 V，功率 217 mW，重试 2 轮，超时 538 ms，样本 118 条，掩码 0x035D。 示例 mufz04：重试 1 轮，阈值 95 %，步长 14 B，接口 I2C，超时 511 ms，电压 3.2 V。 记录 mufz04：重试 3 次，掩码 0xBB93，校验 0x298E，温度 23 °C。 提醒 mufz04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·测试数据工厂 的测试审查与失败修复」记录不符以官方最新页面为准。 核对 mufz04：记录 D06-deepen-091 的主题为「嵌入式 HAL mock、HIL 与协议测试·测试数据工厂 的测试审查与失败修复」，命令 pytest -q --junitxml=reports/ci.xml 的退出码与原始输出需一并归档。
+归档 mufz04：步长 36 B，电流 281 mA，样本 93 份，接口 PWM。配置 mufz04：电压 2.6 V，功率 217 mW，重试 2 轮，超时 538 ms，样本 118 条，掩码 0x035D。示例 mufz04：重试 1 轮，阈值 95 %，步长 14 B，接口 I2C，超时 511 ms，电压 3.2 V。记录 mufz04：重试 3 次，掩码 0xBB93，校验 0x298E，温度 23 °C。提醒 mufz04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的测试审查与失败修复」记录不符以官方最新页面为准。核对 mufz04：记录 D06-deepen-091 的主题为「嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的测试审查与失败修复」，命令 pytest -q --junitxml=reports/ci.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·时钟偏移的 AI 生成测试审查与失败修复——共享夹具污染](./r06-deepen-090-d06-flaky-clock-skew.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·夹具清理的 AI 生成测试审查与失败修复](./r06-deepen-092-d06-data-fixture-teardown.md)

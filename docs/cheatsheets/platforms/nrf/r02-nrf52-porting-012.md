@@ -1,18 +1,16 @@
 ---
-title: "nRF52 移植/验证速查表：从 ESP32-S3 迁到 nRF52——中断控制器与回调迁移（ESP32-S3 → nRF52 · R02-012）"
-description: "nRF52 移植/验证速查表：中断控制器与回调迁移；适用 ESP32-S3 → nRF52 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 移植/验证速查表：从 ESP32-S3 迁到 nRF52——中断控制器与回调迁移（ESP32-S3 → nRF52）"
+description: "nRF52 移植/验证速查表：中断控制器与回调迁移；适用 ESP32-S3 → nRF52 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/移植/验证"
   - "series/nrf52"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "移植/验证"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / ESP32-S3 → nRF52 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 移植/验证速查表：从 ESP32-S3 迁到 nRF52——中断控制器与回调迁移（ESP32-S3 → nRF52 · R02-012）
+# nRF52 移植/验证速查表：从 ESP32-S3 迁到 nRF52——中断控制器与回调迁移（ESP32-S3 → nRF52）
 
-> **适用型号/版本**：nRF52（代表：ESP32-S3 → nRF52）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+> **适用型号/版本**：nRF52（代表：ESP32-S3 → nRF52）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **从 ESP32-S3 平台迁到 nRF52 平台｜迁移范围与版本基线**：目标为 nRF52（ESP32-S3 → nRF52），目标 SDK 为 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；源平台为 ESP32-S3（ESP-IDF v5.5.x）。本篇围绕「中断控制器与回调迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **从 ESP32-S3 平台迁到 nRF52 平台 / 核心差异总览**：源 GPIO 模型 GPIO_OUT_REG；目标 GPIO 模型 GPIO_OUT；源中断：GPIO 中断矩阵 + 双核 Xtensa 中断分发（PRO/APP CPU）；目标中断：GPIO 经 GPIOTE 产生中断（EVENTS_IN/EVENTS_PORT），GPIOTE 通道数有限（52840 为 8 通道）。重点标记不能直接映射的引脚、寄存器与 API。
 3. **引脚/封装/电气查验 · 从 ESP32-S3 平台迁到 nRF52 平台**：源引脚条件 GPIO3（strapping，JTAG 选择），电平 3.3 V；GPIO 非 5 V 耐压；目标引脚条件 P0.02（AIN0，SAADC 输入），电平 1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）。先建立引脚对照表并查验启动/调试/复用/驱动能力，必要时加电平转换。
-4. **GPIO 初始化改写（从 ESP32-S3 平台迁到 nRF52 平台）**：把源侧 esp_deep_sleep_start() 改写为目标侧 gpio_pin_interrupt_configure_dt()，并按 GPIO_OUT 设定方向/上下拉/复用；目标侧 P1 端口仅在 nRF52840/52833 等型号存在
+4. **GPIO 初始化改写（从 ESP32-S3 平台迁到 nRF52 平台）**：把源侧 esp_deep_sleep_start 改写为目标侧 gpio_pin_interrupt_configure_dt，并按 GPIO_OUT 设定方向/上下拉/复用；目标侧 P1 端口仅在 nRF52840/52833 等型号存在
 5. **从 ESP32-S3 平台迁到 nRF52 平台｜中断与回调改写**：源使用 GPIO_INTR_POSEDGE，目标使用 POWER_CLOCK_IRQn；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项查验。
 6. **从 ESP32-S3 平台迁到 nRF52 平台 / 定时器/PWM/时钟改写**：源定时器 TIMG0/TIMG1（T0/T1 64-bit 通用定时器）+ 2 个 RTC 定时器；目标定时器 APP_TIMER/软件定时器基于 RTC；将源寄存器 LP_TIMER 相关寄存器（按 TRM） 与目标 RTC_TASKS_START/STOP/CLEAR 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
 7. **低功耗/看门狗改写 · 从 ESP32-S3 平台迁到 nRF52 平台**：源低功耗 Deep-sleep 可用 RTC 内存保存状态；目标低功耗 CONSTLAT/DCDC 设置；重写唤醒源、时钟门控与状态保存，查验看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIO_OUT_REG | GPIO_OUT | 按 中断控制器与回调迁移 改写并回归测试；R02-012 目标 nRF52 |
-| 中断与回调 | GPIO_INTR_POSEDGE | POWER_CLOCK_IRQn | 按 中断控制器与回调迁移 改写并回归测试；R02-012 目标 nRF52 |
-| 定时器/PWM | LP_TIMER 相关寄存器（按 TRM） | RTC_TASKS_START/STOP/CLEAR | 按 中断控制器与回调迁移 改写并回归复验；R02-012 目标 nRF52 |
-| 低功耗/唤醒 | RTC_CNTL_WAKEUP_STATE_REG | GPIO_PIN_CNF[n].SENSE（唤醒） | 按 中断控制器与回调迁移 改写并回归复验；R02-012 目标 nRF52 |
-| 工具链/烧录 | idf.py flash | west build -t menuconfig | 按 中断控制器与回调迁移 改写并回归测试；R02-012 目标 nRF52 |
+| GPIO 引脚/复用 | GPIO_OUT_REG | GPIO_OUT | 按中断控制器与回调迁移改写并回归测试；目标 nRF52 |
+| 中断与回调 | GPIO_INTR_POSEDGE | POWER_CLOCK_IRQn | 按中断控制器与回调迁移改写并回归测试；目标 nRF52 |
+| 定时器/PWM | LP_TIMER 相关寄存器（按 TRM） | RTC_TASKS_START/STOP/CLEAR | 按中断控制器与回调迁移改写并回归复验；目标 nRF52 |
+| 低功耗/唤醒 | RTC_CNTL_WAKEUP_STATE_REG | GPIO_PIN_CNF[n].SENSE（唤醒） | 按中断控制器与回调迁移改写并回归复验；目标 nRF52 |
+| 工具链/烧录 | idf.py flash | west build -t menuconfig | 按中断控制器与回调迁移改写并回归测试；目标 nRF52 |
 
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · ESP32-S3 → nRF52 · R02-012
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · ESP32-S3 → nRF52 · 
  * 主题: 中断控制器与回调迁移 | 焦点: P0.11（按钮/普通 IO 常用） */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -76,7 +74,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（ESP32-S3 → nRF52）的「中断控制器与回调迁移」场景，先锁定焦点资源 P0.11（按钮/普通 IO 常用） 与 P0.17–P0.20（P0.18 RESET 复用），再用下方对照表规划引脚/寄存器/命令。 推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（ESP32-S3 → nRF52）的「中断控制器与回调迁移」场景，先锁定焦点资源 P0.11（按钮/普通 IO 常用） 与 P0.17–P0.20（P0.18 RESET 复用），再用下方对照表规划引脚/寄存器/命令。推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,26 +87,26 @@ void r02_gpio_init(const struct device *port) {
 ## 从 ESP32-S3 平台迁到 nRF52 平台（5 步）
 
 - 步骤 1（引脚与电气）：查验 ESP32-S3 与 nRF52 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 P0.11（按钮/普通 IO 常用） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIO_OUT_REG / esp_deep_sleep_start() 改为目标侧 GPIO_OUT / gpio_pin_interrupt_configure_dt()，并测试上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIO_OUT_REG / esp_deep_sleep_start 改为目标侧 GPIO_OUT / gpio_pin_interrupt_configure_dt，并测试上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 GPIO_INTR_POSEDGE 到 POWER_CLOCK_IRQn、LP_TIMER 相关寄存器（按 TRM） 到 RTC_TASKS_START/STOP/CLEAR，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 GPIO_PIN_CNF[n].SENSE（唤醒） 设定低功耗与唤醒，按 west build -t menuconfig 构建/烧录/调试，查验看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-012）
+## 实作任务单
 
 - 任务 A（ESP32-S3 → nRF52）：围绕「中断控制器与回调迁移」在 P0.11（按钮/普通 IO 常用） 上搭建最小复验，记录 `west build -t menuconfig` 的输出，并比对 `GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等）` 的读回值。
-- 任务 B：以 P0.17–P0.20（P0.18 RESET 复用） 作交叉查验，对照 `RTC_CC[0–3]` 与 `RTC0_IRQn` 查验周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 B：以 P0.17–P0.20（P0.18 RESET 复用） 作交叉查验，对照 `RTC_CC[0–3]` 与 `RTC0_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「APP_ERROR_CHECK 触发断言/死循环」边界场景，按本页定位步骤排查并用 `west build -b nrf52840dk/nrf52840 -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 → nRF52｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 → nRF52｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-012 复核命令单 | nRF52 | ESP32-S3 → nRF52
+#  复核命令单 | nRF52 | ESP32-S3 → nRF52
 # 主题: 中断控制器与回调迁移 | 焦点: P0.11（按钮/普通 IO 常用）
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
-echo 'verify R02-012 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-013（同系列同表型）](./r02-nrf52-porting-013.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-porting-013.md)
+
+---
+
+**上一篇**：[nRF52 移植/验证速查表：从 nRF5340 迁到 nRF52——GPIO 与引脚映射迁移（](./r02-nrf52-porting-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 移植/验证速查表：从 nRF54 迁到 nRF52——定时器与 PWM 迁移（nRF](./r02-nrf52-porting-013.md)

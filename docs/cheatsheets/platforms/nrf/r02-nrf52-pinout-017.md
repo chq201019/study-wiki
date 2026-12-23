@@ -1,18 +1,16 @@
 ---
-title: "nRF52 引脚映射速查表：电机驱动/舵机 PWM 引脚（Seeed XIAO nRF52840 · R02-017）"
-description: "nRF52 引脚映射速查表：电机驱动/舵机 PWM 引脚；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 引脚映射速查表：电机驱动/舵机 PWM 引脚（Seeed XIAO nRF52840）"
+description: "nRF52 引脚映射速查表：电机驱动/舵机 PWM 引脚；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
   - "series/nrf52"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Seeed XIAO nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 引脚映射速查表：电机驱动/舵机 PWM 引脚（Seeed XIAO nRF52840 · R02-017）
+# nRF52 引脚映射速查表：电机驱动/舵机 PWM 引脚（Seeed XIAO nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-017
+> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择 · 电机驱动/舵机 PWM 引脚**：低功耗唤醒按键（SENSE + System OFF）、继电器模块（P0.17 + 三极管）、按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD） 设计电平与限流。
 9. **低功耗与定时引脚约束（电机驱动/舵机 PWM 引脚）**：低频时钟可切 LFXO/LFRC 或合成时钟；低功耗唤醒引脚需来自 CLOCK_LFCLKSRC/LFCLKSTAT 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **电机驱动/舵机 PWM 引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（Adafruit Feather nRF52840、nRF52840-DK）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **电机驱动/舵机 PWM 引脚 / 迁移与原理图复用比对**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
-12. **核验与来源 · 电机驱动/舵机 PWM 引脚**：核验日期 2026-12-16；参照 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
+11. **电机驱动/舵机 PWM 引脚 / 迁移与原理图复用比对**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+12. **核验与来源 · 电机驱动/舵机 PWM 引脚**：核验日期 2026-12-16；参照 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · Seeed XIAO nRF52840 · R02-017
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · Seeed XIAO nRF52840 · 
  * 主题: 电机驱动/舵机 PWM 引脚 | 焦点: DEC1–DEC6 去耦电容引脚（按参考设计） */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -78,7 +76,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-处理 nRF52（Seeed XIAO nRF52840）的「电机驱动/舵机 PWM 引脚」时，把 DEC1–DEC6 去耦电容引脚（按参考设计） 作为入口、P0.02（AIN0，SAADC 输入） 作为交叉比对项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-017 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF52（Seeed XIAO nRF52840）的「电机驱动/舵机 PWM 引脚」时，把 DEC1–DEC6 去耦电容引脚（按参考设计） 作为入口、P0.02（AIN0，SAADC 输入） 作为交叉比对项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「电机驱动/舵机 PWM 引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-017）
+## 实作任务单
 
 - 任务 A（Seeed XIAO nRF52840）：围绕「电机驱动/舵机 PWM 引脚」在 DEC1–DEC6 去耦电容引脚（按参考设计） 上搭建最小测试，记录 `nrfjprog --eraseall` 的输出，并查验 `GPIO_DETECT` 的读回值。
-- 任务 B：以 P0.02（AIN0，SAADC 输入） 作交叉查验，对照 `RTC_EVENTS_COMPARE[n]` 与 `RTC1_IRQn` 查验周期、触发沿与标志清除，记录 R02-017 实测波形。
+- 任务 B：以 P0.02（AIN0，SAADC 输入） 作交叉查验，对照 `RTC_EVENTS_COMPARE[n]` 与 `RTC1_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）」边界场景，按本篇定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-017｜核验人/日期：______。
+- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-017 复核命令单 | nRF52 | Seeed XIAO nRF52840
+#  复核命令单 | nRF52 | Seeed XIAO nRF52840
 # 主题: 电机驱动/舵机 PWM 引脚 | 焦点: DEC1–DEC6 去耦电容引脚（按参考设计）
 west build -t menuconfig
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
-echo 'verify R02-017 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-017 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-018（同系列同表型）](./r02-nrf52-pinout-018.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-pinout-018.md)
+
+---
+
+**上一篇**：[nRF52 引脚映射速查表：看门狗与低功耗定时引脚（nRF52833-DK）](./r02-nrf52-pinout-016.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 引脚映射速查表：LCD/射频/高速接口占用（Adafruit Feather nRF](./r02-nrf52-pinout-018.md)

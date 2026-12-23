@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 引脚映射速查表：中断引脚与边沿触发映射（RK3566（Orange Pi 3B / Zero 3） · R02-022）"
-description: "RK3568/RK3566/RK3588 引脚映射速查表：中断引脚与边沿触发映射；适用 RK3566（Orange Pi 3B / Zero 3） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 引脚映射速查表：中断引脚与边沿触发映射（RK3566（Orange Pi 3B / Zero 3））"
+description: "RK3568/RK3566/RK3588 引脚映射速查表：中断引脚与边沿触发映射；适用 RK3566（Orange Pi 3B / Zero 3） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/rockchip"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3566（Orange Pi 3B / Zero 3） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 引脚映射速查表：中断引脚与边沿触发映射（RK3566（Orange Pi 3B / Zero 3） · R02-022）
+# RK3568/RK3566/RK3588 引脚映射速查表：中断引脚与边沿触发映射（RK3566（Orange Pi 3B / Zero 3））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3566（Orange Pi 3B / Zero 3））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-022
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3566（Orange Pi 3B / Zero 3））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **调试、烧录与启动复用（中断引脚与边沿触发映射）**：调试/烧录接口条件见 echo 0 > /sys/class/pwm/pwmchip0/export；I2C 引脚（i2cX_SDA/SCL 复用） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前查明 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 的目标设置。
 7. **中断引脚与边沿触发映射｜焦点引脚/资源细查**：GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） —— 对照本篇版本手册查验其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO3_A0–GPIO3_D7（bank3） 组合运用时，复核是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **中断引脚与边沿触发映射 / 典型模块引脚选择**：超声波 HC-SR04（GPIO + 分压/电平转换）、风扇 PWM 温控（pwm + thermal）、RTC 定时唤醒（/dev/rtc0 wakealarm） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
-9. **低功耗与定时引脚约束 · 中断引脚与边沿触发映射**：Linux SBC 以 `poweroff`/`reboot`/suspend-to-RAM（若内核与 PMIC 支持）、关闭未用外设（HDMI/以太网/USB/PCIe）、CPU 调频（cpufreq/ondemand）、温控风扇策略；低功耗唤醒引脚需来自 PMIC 节点（rk806/rk808）与 rtc 唤醒 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
+9. **低功耗与定时引脚约束 · 中断引脚与边沿触发映射**：Linux SBC 以 `poweroff`/`reboot`/suspend-to-RAM（若内核与 PMIC 支持）、关闭未用外设（HDMI/以太网/USB/PCIe）、CPU 调频（cpufreq/ondemand）、温控风扇策略；低功耗唤醒引脚需来自 PMIC 节点（rk806/rk808）与 rtc 唤醒相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（中断引脚与边沿触发映射）**：同系列不同封装或板卡（RK3588S（Orange Pi 5 / Radxa Rock 5A）、RK3568 EVB）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **中断引脚与边沿触发映射｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **中断引脚与边沿触发映射｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **中断引脚与边沿触发映射 / 核验与来源**：核验日期 2026-12-16；依据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · RK3566（Orange Pi 3B / Zero 3） · R02-022 | 主题: 中断引脚与边沿触发映射
+# RK3568/RK3566/RK3588 · RK3566（Orange Pi 3B / Zero 3） ·  | 主题: 中断引脚与边沿触发映射
 # 焦点: GPIO1_A0–GPIO1_D7（bank1，42 对应 GPIO1_B2） | 工具版本: libgpiod 2.x / Linux 6.6+
 echo 0 > /sys/class/pwm/pwmchip0/export
 cat /sys/class/gpio/gpiochip0/label
@@ -74,7 +72,7 @@ cat /sys/kernel/debug/gpio
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RK3566（Orange Pi 3B / Zero 3） 的「中断引脚与边沿触发映射」复核清单查验 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 与 GPIO3_A0–GPIO3_D7（bank3），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-022 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RK3566（Orange Pi 3B / Zero 3） 的「中断引脚与边沿触发映射」复核清单查验 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 与 GPIO3_A0–GPIO3_D7（bank3），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ cat /sys/kernel/debug/gpio
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「中断引脚与边沿触发映射」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-022）
+## 实作任务单
 
 - 任务 A（RK3566（Orange Pi 3B / Zero 3））：围绕「中断引脚与边沿触发映射」在 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 上搭建最小测试，记录 `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` 的输出，并查验 `GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断）` 的读回值。
-- 任务 B：以 GPIO3_A0–GPIO3_D7（bank3） 作交叉排查，对照 `rtc 节点 /dev/rtc0（hctosys/wakealarm）` 与 `libgpiod gpiomon 边沿事件` 排查周期、触发沿与标志清除，记录 R02-022 实测波形。
+- 任务 B：以 GPIO3_A0–GPIO3_D7（bank3） 作交叉排查，对照 `rtc 节点 /dev/rtc0（hctosys/wakealarm）` 与 `libgpiod gpiomon 边沿事件` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pinctrl 设置冲突导致外设不工作（同一引脚被多节点复用）」边界场景，按本篇定位步骤排查并用 `ls /sys/class/pwm/` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RK3566（Orange Pi 3B / Zero 3）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-022｜核验人/日期：______。
+- 验收记录：型号 RK3566（Orange Pi 3B / Zero 3）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-022 复核命令单 | RK3568/RK3566/RK3588 | RK3566（Orange Pi 3B / Zero 3）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3566（Orange Pi 3B / Zero 3）
 # 主题: 中断引脚与边沿触发映射 | 焦点: GPIO1_A0–GPIO1_D7（bank1，42 对应 GPIO1_B2）
 cat /sys/class/gpio/gpiochip0/label
 wdctl / systemctl status watchdog（查看看门狗状态）
 dmesg | grep -i pinctrl
 gpiodetect
-echo 'verify R02-022 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-022 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-023（同系列同表型）](./r02-rockchip-pinout-023.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-pinout-023.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：GPIO 输入输出与上下拉（RK356](./r02-rockchip-pinout-021.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：定时器通道与 PWM 输出引脚（RK3](./r02-rockchip-pinout-023.md)

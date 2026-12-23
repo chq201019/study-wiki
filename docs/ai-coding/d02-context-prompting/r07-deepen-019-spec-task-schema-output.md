@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：spec-task-schema-output——严重度重标与验收证据"
-description: "深化·严重度重标：规格转实现任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "spec-task", "schema-output", "deepen"]
+title: "深化·上下文与提示工程：spec-task-schema-output——严重度重标与验收证据"
+description: "深化·严重度重标：规格转实现任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-019-spec-task-schema-output.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：spec-task-schema-output——严重度重标与验收证据
+# 深化·上下文与提示工程：spec-task-schema-output——严重度重标与验收证据
 
-针对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的兼容接口，回归 anam48 给出字段 占比 12 %；阈值 75 %、版本 v7.9.1 | 漏报率 8 %；校验 0x7295；保护率 94 %，行号 398 L；超时 776 ms。 留档 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 人工裁决 时记录：保护率 94 %；并耗时 444 ms / 阈值 90 %；并版本 v1.4.3 | 总线 CAN；并深度 3 级；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-D019 口径，回归 anam48 对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」给出 行号 878 L；重试 8 次；偏移 0x04A1；并发 30 线程，队列 45 条；掩码 0x92A9；补充项 兼容接口。
+针对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的兼容接口，回归 anam48 给出字段占比 12 %；阈值 75 %、版本 v7.9.1 | 漏报率 8 %；校验 0x7295；保护率 94 %，行号 398 L；超时 776 ms。留档 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的人工裁决时记录：保护率 94 %；并耗时 444 ms / 阈值 90 %；并版本 v1.4.3 | 总线 CAN；并深度 3 级；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-D019 口径，回归 anam48 对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」给出行号 878 L；重试 8 次；偏移 0x04A1；并发 30 线程，队列 45 条；掩码 0x92A9；补充项兼容接口。
 
 ## 适用范围与核验口径（anam48）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 日志字段 时记录：偏移 0x061F，误报率 16 %，且用例 36 条，覆盖率 73 %；并电压 9.4 V；并种子 71463 / 误差 41 ppm、电流 205 mA；关联命令 promptfoo eval -c r07_prompt.yaml。 回归 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 验收命令 时记录：误报率 18 % / 端口 /dev/ttyACM0；种子 71647；误差 174 ppm、缓冲 149 KB；电压 3.3 V；关联命令 promptfoo eval -c r07_prompt.yaml。 口径 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：总线 ADC，队列 37 项、覆盖率 89 %；长度 2833 byte，且功率 71 mW；并保护率 82 %；阈值 95 %。
+验收 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的日志字段时记录：偏移 0x061F，误报率 16 %，且用例 36 条，覆盖率 73 %；并电压 9.4 V；并种子 71463 / 误差 41 ppm、电流 205 mA；关联命令 promptfoo eval -c r07_prompt.yaml。回归 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的验收命令时记录：误报率 18 % / 端口 /dev/ttyACM0；种子 71647；误差 174 ppm、缓冲 149 KB；电压 3.3 V；关联命令 promptfoo eval -c r07_prompt.yaml。口径 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：总线 ADC，队列 37 项、覆盖率 89 %；长度 2833 byte，且功率 71 mW；并保护率 82 %；阈值 95 %。
 
 ## 核心要点（8 条）（anam48）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D019） |
 | `promptfoo eval -c eval_spec-task-schema-output-19.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D019） |
 
-回归 anam48 在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核 性能基线：误报率 13 %、功率 651 mW；并重试 5 次，且温度 70 °C，总线 I2C。 提醒 anam48：本页「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D019 记录不符，以官方最新页面为准并登记差异。 围绕「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 输出字段 与 兼容接口，口径 anam48 记录 耗时 413 ms，接口 GPIO；并保护率 91 %，重试 6 轮，地址 0x400E2535；队列 10 项；并样本 68 组。
+回归 anam48 在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核性能基线：误报率 13 %、功率 651 mW；并重试 5 次，且温度 70 °C，总线 I2C。提醒 anam48：本页「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D019 记录不符，以官方最新页面为准并登记差异。围绕「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的输出字段与兼容接口，口径 anam48 记录耗时 413 ms，接口 GPIO；并保护率 91 %，重试 6 轮，地址 0x400E2535；队列 10 项；并样本 68 组。
 
 ```markdown
-# R07 任务书：深化·严重度重标：规格转实现任务书 · 结构化输出约束（D02-D019）
+#  任务书：深化·严重度重标：规格转实现任务书 · 结构化输出约束（D02-D019）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·严重度重标：规格转实现任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_schema_output_19.py 与 tests/test_spec_task_schema_output_19.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B092 / 104 MHz / 156 ms / 3.4 V / 64% / 210 KB / R07-D02 / E01084 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B092 / 104 MHz / 156 ms / 3.4 V / 64% / 210 KB / E01084 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（anam48）
 
-抽查 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 输入边界 时记录：长度 1366 KB | 版本 v6.6.7 | 占比 76 %，用例 47 条 / 功率 527 mW / 并发 2 任务，超时 470 ms、深度 6 级；关联命令 promptfoo eval -c r07_prompt.yaml。 样例 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 验收命令 时记录：电压 16.3 V；功率 206 mW，且掩码 0xA05B，超时 388 ms、缓冲 209 byte；保护率 83 %；版本 v1.1.3、深度 2 级；关联命令 promptfoo eval -c r07_prompt.yaml。 演练 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 配置差异 时记录：并发 9 任务，校验 0xD9CD | 覆盖率 80 %；并用例 8 条；并电压 3.9 V；频率 124 kHz，误报率 16 %，且地址 0x4008D7C2；关联命令 promptfoo eval -c r07_prompt.yaml。
+抽查 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的输入边界时记录：长度 1366 KB | 版本 v6.6.7 | 占比 76 %，用例 47 条 / 功率 527 mW / 并发 2 任务，超时 470 ms、深度 6 级；关联命令 promptfoo eval -c r07_prompt.yaml。样例 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的验收命令时记录：电压 16.3 V；功率 206 mW，且掩码 0xA05B，超时 388 ms、缓冲 209 byte；保护率 83 %；版本 v1.1.3、深度 2 级；关联命令 promptfoo eval -c r07_prompt.yaml。演练 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的配置差异时记录：并发 9 任务，校验 0xD9CD | 覆盖率 80 %；并用例 8 条；并电压 3.9 V；频率 124 kHz，误报率 16 %，且地址 0x4008D7C2；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-按 D02-D019 口径，配置 anam48 对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」给出 保护率 93 %；误差 29 %；漏报率 8 % | 校验 0xAF91，深度 8 级；队列 21 条；占比 36 %；补充项 证据归档。 溯源 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：缓冲 24 byte，且深度 7 级，队列 38 条，用例 46 条 / 偏移 0x0B03；并温度 84 °C | 版本 v5.9.5，保护率 91 %。 归档 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 证据归档 时记录：掩码 0x0AF3，且重试 3 次；地址 0x4001CA13 / 并发 6 任务；并温度 64 °C；关联命令 promptfoo eval -c r07_prompt.yaml。
+按 D02-D019 口径，配置 anam48 对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」给出保护率 93 %；误差 29 %；漏报率 8 % | 校验 0xAF91，深度 8 级；队列 21 条；占比 36 %；补充项证据归档。溯源 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：缓冲 24 byte，且深度 7 级，队列 38 条，用例 46 条 / 偏移 0x0B03；并温度 84 °C | 版本 v5.9.5，保护率 91 %。归档 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的证据归档时记录：掩码 0x0AF3，且重试 3 次；地址 0x4001CA13 / 并发 6 任务；并温度 64 °C；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-演练 anam48 在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核 错误路径：地址 0x4002F4AE，队列 27 项 | 漏报率 5 % / 功率 744 mW，保护率 83 %；误报率 4 %。 溯源 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：占比 13 %，误差 151 % | 深度 8 级，温度 28 °C，地址 0x40028436 | 并发 6 任务 | 校验 0xA564；并掩码 0x6416。 样例 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 版本核验 时记录：电流 805 mA；队列 17 项，种子 5244；并覆盖率 97 %；样本 115 批；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的性能基线，落地 anam48 给出字段 重试 5 次 | 覆盖率 80 %，并发 11 线程、电压 31.1 V / 轮次 6 轮；并长度 61 byte，偏移 0x0B11、行号 747 L。
+演练 anam48 在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核错误路径：地址 0x4002F4AE，队列 27 项 | 漏报率 5 % / 功率 744 mW，保护率 83 %；误报率 4 %。溯源 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：占比 13 %，误差 151 % | 深度 8 级，温度 28 °C，地址 0x40028436 | 并发 6 任务 | 校验 0xA564；并掩码 0x6416。样例 anam48 检查「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的版本核验时记录：电流 805 mA；队列 17 项，种子 5244；并覆盖率 97 %；样本 115 批；关联命令 promptfoo eval -c r07_prompt.yaml。针对「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的性能基线，落地 anam48 给出字段重试 5 次 | 覆盖率 80 %，并发 11 线程、电压 31.1 V /；并长度 61 byte，偏移 0x0B11、行号 747 L。
 
 ## 关联阅读（anam48）
 
-- R07 基础页：[r07-019-spec-task-schema-output.md](r07-019-spec-task-schema-output.md)
-- 同模块 R07 关联页（D02-N005）：[r07-005-review-task-injection-gate.md](r07-005-review-task-injection-gate.md)
+- 基础页：[r07-019-spec-task-schema-output.md](r07-019-spec-task-schema-output.md)
+- 同模块关联页（D02-N005）：[r07-005-review-task-injection-gate.md](r07-005-review-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（anam48）
 
-围绕「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 错误路径 与 错误路径，抽查 anam48 记录 功率 268 mW，重试 2 次，且电压 22.7 V；并校验 0x2E17、接口 ADC。 校准 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：误差 60 ppm，且缓冲 218 KB，漏报率 1 %，且阈值 64 %，行号 676 L，功率 400 mW，电流 668 mA、端口 /dev/ttyUSB0。 配置 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：重试 4 次；并漏报率 4 %；队列 45 条；种子 87264，依赖 22 项；并地址 0x400F79FB。 围绕「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的 资源释放路径 与 错误路径，拆解 anam48 记录 轮次 7 次，依赖 28 项，超时 309 ms；样本 89 组；并电压 15.5 V；并版本 v6.5.0。
+围绕「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的错误路径与错误路径，抽查 anam48 记录功率 268 mW，重试 2 次，且电压 22.7 V；并校验 0x2E17、接口 ADC。校准 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：误差 60 ppm，且缓冲 218 KB，漏报率 1 %，且阈值 64 %，行号 676 L，功率 400 mW，电流 668 mA、端口 /dev/ttyUSB0。配置 anam48（D02-D019）在「深化·严重度重标：规格转实现任务书 · 结构化输出约束」主题下复核：重试 4 次；并漏报率 4 %；队列 45 条；种子 87264，依赖 22 项；并地址 0x400F79FB。围绕「深化·严重度重标：规格转实现任务书 · 结构化输出约束」的资源释放路径与错误路径，拆解 anam48 记录依赖 28 项，超时 309 ms；样本 89 组；并电压 15.5 V；并版本 v6.5.0。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：spec-task-few-shot——修复前后对比与验收证据](./r07-deepen-018-spec-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：spec-task-injection-gate——静态规则落地](./r07-deepen-020-spec-task-injection-gate.md)

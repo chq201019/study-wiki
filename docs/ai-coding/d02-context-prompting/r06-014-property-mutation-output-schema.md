@@ -1,9 +1,8 @@
 ---
-title: "提示工程：属性与变异测试 的结构化输出 Schema"
-description: "属性与变异测试 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "property-mutation", "output-schema"]
+title: "提示工程：属性与变异测试的结构化输出 Schema"
+description: "属性与变异测试 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：属性与变异测试 的结构化输出 Schema
+# 提示工程：属性与变异测试的结构化输出 Schema
 
-核对 twcf69：时钟 186 MHz，电流 886 mA，超时 208 ms，接口 DMA。 复核 twcf69：样本 21 组、校验 0xE878、功率 531 mW、接口 UART、偏移 0xCF66；主题 属性与变异测试 · 结构化输出 Schema。 记录 twcf69：功率 361 mW，温度 44 °C，阈值 88 %，步长 16 KB。
+核对 twcf69：时钟 186 MHz，电流 886 mA，超时 208 ms，接口 DMA。复核 twcf69：样本 21 组、校验 0xE878、功率 531 mW、接口 UART、偏移 0xCF66；主题属性与变异测试 · 结构化输出 Schema。记录 twcf69：功率 361 mW，温度 44 °C，阈值 88 %，步长 16 KB。
 
 ## 适用范围与核验口径（tjvqdf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 twcf69：电压 1.8 V；校验 0xE878；时钟 55 MHz；功率 460 mW。 配置 twcf69：重试 1 次；掩码 0xB173；样本 59 份；步长 52 B；阈值 88 %。 复核 twcf69：掩码 0x8F92，样本 32 条，接口 ADC，电流 94 mA，偏移 0xCF66，步长 4 B。
+样例 twcf69：电压 1.8 V；校验 0xE878；时钟 55 MHz；功率 460 mW。配置 twcf69：重试 1 次；掩码 0xB173；样本 59 份；步长 52 B；阈值 88 %。复核 twcf69：掩码 0x8F92，样本 32 条，接口 ADC，电流 94 mA，偏移 0xCF66，步长 4 B。
 
 ## 核心要点（8 条）（tjvqdf）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-014） |
 | `promptfoo eval -c eval_property-mutation-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-014） |
 
-样例 twcf69：步长 59 B；偏移 0x62F3；频率 269 kHz；电流 366 mA；时钟 27 MHz。 示例 twcf69：掩码 0x8F92；时钟 56 MHz；样本 70 条；总线 ADC；校验 0x1FF1；接口 GPIO。 配置 twcf69：接口 UART，电流 842 mA，温度 71 °C，步长 51 B。
+样例 twcf69：步长 59 B；偏移 0x62F3；频率 269 kHz；电流 366 mA；时钟 27 MHz。示例 twcf69：掩码 0x8F92；时钟 56 MHz；样本 70 条；总线 ADC；校验 0x1FF1；接口 GPIO。配置 twcf69：接口 UART，电流 842 mA，温度 71 °C，步长 51 B。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 结构化输出 Schema（D02-new-014）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010D7 / 24 MHz / 225 ms / 3.2 V / 93% / 279 KB / R06-D02 / E0413 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010D7 / 24 MHz / 225 ms / 3.2 V / 93% / 279 KB / E0413 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tjvqdf）
 
-配置 twcf69：功率 577 mW，电流 668 mA，总线 CAN，温度 31 °C。 核对 twcf69：超时 87 ms；步长 39 KB；温度 57 °C；频率 598 kHz；电压 3.3 V；总线 GPIO。 对照 twcf69：重试 1 轮，总线 ADC，功率 620 mW，掩码 0x95FC；命令 promptfoo eval -c promptfooconfig.yaml。
+配置 twcf69：功率 577 mW，电流 668 mA，总线 CAN，温度 31 °C。核对 twcf69：超时 87 ms；步长 39 KB；温度 57 °C；频率 598 kHz；电压 3.3 V；总线 GPIO。对照 twcf69：重试 1 轮，总线 ADC，功率 620 mW，掩码 0x95FC；命令 promptfoo eval -c promptfooconfig.yaml。
 
-归档 twcf69：温度 88 °C、时钟 68 MHz、总线 I2C、超时 210 ms、校验 0x1FF1、电流 514 mA。 核对 twcf69：总线 PWM，样本 109 组，阈值 59 %，掩码 0x95FC，频率 777 kHz。 口径 twcf69：时钟 29 MHz；温度 18 °C；步长 47 KB；校验 0x42D0；总线 I2C；阈值 61 %。
+归档 twcf69：温度 88 °C、时钟 68 MHz、总线 I2C、超时 210 ms、校验 0x1FF1、电流 514 mA。核对 twcf69：总线 PWM，样本 109 组，阈值 59 %，掩码 0x95FC，频率 777 kHz。口径 twcf69：时钟 29 MHz；温度 18 °C；步长 47 KB；校验 0x42D0；总线 I2C；阈值 61 %。
 
-配置 twcf69：时钟 58 MHz；接口 PWM；温度 89 °C；步长 46 KB。 口径 twcf69：温度 67 °C，样本 88 份，时钟 188 MHz，电流 68 mA，掩码 0xD0F1，重试 8 轮。 对照 twcf69：掩码 0x8F92，偏移 0x62F3，超时 335 ms，电流 844 mA，步长 44 B。 基线 twcf69：校验 0xDAF5，超时 288 ms，电流 419 mA，接口 GPIO，总线 ADC。 基线 twcf69：阈值 56 %、频率 668 kHz、电流 202 mA、总线 ADC、温度 46 °C。
+配置 twcf69：时钟 58 MHz；接口 PWM；温度 89 °C；步长 46 KB。口径 twcf69：温度 67 °C，样本 88 份，时钟 188 MHz，电流 68 mA，掩码 0xD0F1，重试 8 轮。对照 twcf69：掩码 0x8F92，偏移 0x62F3，超时 335 ms，电流 844 mA，步长 44 B。基线 twcf69：校验 0xDAF5，超时 288 ms，电流 419 mA，接口 GPIO，总线 ADC。基线 twcf69：阈值 56 %、频率 668 kHz、电流 202 mA、总线 ADC、温度 46 °C。
 
 ## 关联阅读（tjvqdf）
 
-- R06 配套深化页：[r06-deepen-014-property-mutation-output-schema.md](r06-deepen-014-property-mutation-output-schema.md)
-- 同模块 R06 关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
+- 配套深化页：[r06-deepen-014-property-mutation-output-schema.md](r06-deepen-014-property-mutation-output-schema.md)
+- 同模块关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tjvqdf）
 
-验收 twcf69：电压 3.2 V，时钟 45 MHz，功率 244 mW，偏移 0x2375，掩码 0xD0F1。 跟踪 twcf69：校验 0xDAF5；样本 87 条；步长 26 B；电压 2.2 V；超时 236 ms。 样例 twcf69：步长 3 B，时钟 184 MHz，电压 2.1 V，功率 585 mW，阈值 89 %，超时 472 ms。 示例 twcf69：电流 625 mA、样本 92 条、时钟 224 MHz、功率 278 mW、掩码 0xD0F1。 提醒 twcf69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 twcf69：记录 D02-new-014 的主题为「属性与变异测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+验收 twcf69：电压 3.2 V，时钟 45 MHz，功率 244 mW，偏移 0x2375，掩码 0xD0F1。跟踪 twcf69：校验 0xDAF5；样本 87 条；步长 26 B；电压 2.2 V；超时 236 ms。样例 twcf69：步长 3 B，时钟 184 MHz，电压 2.1 V，功率 585 mW，阈值 89 %，超时 472 ms。示例 twcf69：电流 625 mA、样本 92 条、时钟 224 MHz、功率 278 mW、掩码 0xD0F1。提醒 twcf69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 twcf69：记录 D02-new-014 的主题为「属性与变异测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的Few-shot 与反例](./r06-013-property-mutation-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的注入隔离与验收](./r06-015-property-mutation-injection-gate.md)

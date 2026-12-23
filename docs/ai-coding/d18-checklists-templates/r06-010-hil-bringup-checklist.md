@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：HIL Bring-up 清单"
-description: "HIL Bring-up 清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "hil"]
+description: "HIL Bring-up 清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "hil"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：HIL Bring-up 清单
 
-对照 gneg69：偏移 0x2AC6，电流 838 mA，温度 86 °C，校验 0x3818，样本 30 组。 配置 gneg69：温度 37 °C，步长 63 B，电压 2.0 V，校验 0x3818；主题 HIL Bring-up 清单。 基线 gneg69：样本 74 份；校验 0xC906；步长 17 KB；电压 2.6 V。
+对照 gneg69：偏移 0x2AC6，电流 838 mA，温度 86 °C，校验 0x3818，样本 30 组。配置 gneg69：温度 37 °C，步长 63 B，电压 2.0 V，校验 0x3818；主题 HIL Bring-up 清单。基线 gneg69：样本 74 份；校验 0xC906；步长 17 KB；电压 2.6 V。
 
 ## 适用范围与核验口径（ltqfrv）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 gneg69：掩码 0xAF20、功率 362 mW、样本 96 组、总线 I2C。 核对 gneg69：样本 90 份、电流 766 mA、时钟 169 MHz、电压 2.0 V、频率 13 kHz、掩码 0x9B77。 口径 gneg69：样本 22 条，阈值 94 %，步长 22 KB，电流 839 mA，掩码 0xF4B3。
+验收 gneg69：掩码 0xAF20、功率 362 mW、样本 96 组、总线 I2C。核对 gneg69：样本 90 份、电流 766 mA、时钟 169 MHz、电压 2.0 V、频率 13 kHz、掩码 0x9B77。口径 gneg69：样本 22 条，阈值 94 %，步长 22 KB，电流 839 mA，掩码 0xF4B3。
 
 ## 核心要点（8 条）（ltqfrv）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-010） |
 | `python3 scripts/check_checklist.py --file hil-bringup-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-010） |
 
-验收 gneg69：电压 2.7 V，总线 GPIO，步长 16 B，时钟 164 MHz，超时 173 ms，接口 DMA。 示例 gneg69：总线 CAN；接口 CAN；功率 459 mW；阈值 64 %。 示例 gneg69：电压 3.1 V；电流 534 mA；重试 5 次；校验 0x3818。
+验收 gneg69：电压 2.7 V，总线 GPIO，步长 16 B，时钟 164 MHz，超时 173 ms，接口 DMA。示例 gneg69：总线 CAN；接口 CAN；功率 459 mW；阈值 64 %。示例 gneg69：电压 3.1 V；电流 534 mA；重试 5 次；校验 0x3818。
 
 ```markdown
 # 清单模板：HIL Bring-up 清单（D18-new-010）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002038 / 32 MHz / 66 ms / 3.3 V / 84% / 120 KB / R06-D18 / E0929 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002038 / 32 MHz / 66 ms / 3.3 V / 84% / 120 KB / E0929 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ltqfrv）
 
-复核 gneg69：超时 559 ms，电压 2.7 V，偏移 0x92A6，校验 0x3818，总线 GPIO。 示例 gneg69：超时 535 ms、频率 358 kHz、掩码 0xE3DF、功率 729 mW、接口 ADC。 归档 gneg69：超时 561 ms；掩码 0xEFFF；电压 2.1 V；频率 192 kHz；重试 2 次；总线 CAN；命令 cp templates/test-plan.md docs/test-plan.md。
+复核 gneg69：超时 559 ms，电压 2.7 V，偏移 0x92A6，校验 0x3818，总线 GPIO。示例 gneg69：超时 535 ms、频率 358 kHz、掩码 0xE3DF、功率 729 mW、接口 ADC。归档 gneg69：超时 561 ms；掩码 0xEFFF；电压 2.1 V；频率 192 kHz；重试 2 次；总线 CAN；命令 cp templates/test-plan.md docs/test-plan.md。
 
-跟踪 gneg69：频率 223 kHz；超时 208 ms；阈值 88 %；总线 PWM；重试 5 轮；接口 ADC。 对照 gneg69：重试 7 次，电流 145 mA，功率 240 mW，接口 DMA。 基线 gneg69：时钟 165 MHz；步长 34 KB；功率 294 mW；接口 ADC。
+跟踪 gneg69：频率 223 kHz；超时 208 ms；阈值 88 %；总线 PWM；重试 5 轮；接口 ADC。对照 gneg69：重试 7 次，电流 145 mA，功率 240 mW，接口 DMA。基线 gneg69：时钟 165 MHz；步长 34 KB；功率 294 mW；接口 ADC。
 
-基线 gneg69：功率 99 mW、偏移 0x9DA4、接口 CAN、样本 78 条、温度 86 °C、电流 531 mA。 复核 gneg69：阈值 59 %；超时 173 ms；总线 GPIO；重试 3 轮；温度 42 °C；偏移 0xA646。 示例 gneg69：电压 2.5 V；电流 548 mA；超时 158 ms；总线 UART；温度 65 °C；偏移 0xA646。 核对 gneg69：阈值 62 %，总线 ADC，功率 382 mW，接口 SPI。 基线 gneg69：步长 19 KB，功率 424 mW，温度 73 °C，总线 I2C。
+基线 gneg69：功率 99 mW、偏移 0x9DA4、接口 CAN、样本 78 条、温度 86 °C、电流 531 mA。复核 gneg69：阈值 59 %；超时 173 ms；总线 GPIO；重试 3 轮；温度 42 °C；偏移 0xA646。示例 gneg69：电压 2.5 V；电流 548 mA；超时 158 ms；总线 UART；温度 65 °C；偏移 0xA646。核对 gneg69：阈值 62 %，总线 ADC，功率 382 mW，接口 SPI。基线 gneg69：步长 19 KB，功率 424 mW，温度 73 °C，总线 I2C。
 
 ## 关联阅读（ltqfrv）
 
-- R06 配套深化页：[r06-deepen-010-hil-bringup-checklist.md](r06-deepen-010-hil-bringup-checklist.md)
-- 同模块 R06 关联页（D18-new-005）：[r06-005-property-test-template.md](r06-005-property-test-template.md)
+- 配套深化页：[r06-deepen-010-hil-bringup-checklist.md](r06-deepen-010-hil-bringup-checklist.md)
+- 同模块关联页（D18-new-005）：[r06-005-property-test-template.md](r06-005-property-test-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ltqfrv）
 
-归档 gneg69：阈值 68 %，频率 350 kHz，偏移 0x92A6，功率 706 mW。 记录 gneg69：超时 293 ms，总线 GPIO，重试 5 次，样本 18 份，电流 543 mA。 复核 gneg69：时钟 85 MHz，超时 376 ms，步长 51 KB，功率 428 mW，重试 8 轮，频率 128 kHz。 对照 gneg69：时钟 142 MHz；电压 2.9 V；步长 23 KB；超时 528 ms。 提醒 gneg69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HIL Bring-up 清单」记录不符以官方最新页面为准。 核对 gneg69：记录 D18-new-010 的主题为「HIL Bring-up 清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+归档 gneg69：阈值 68 %，频率 350 kHz，偏移 0x92A6，功率 706 mW。记录 gneg69：超时 293 ms，总线 GPIO，重试 5 次，样本 18 份，电流 543 mA。复核 gneg69：时钟 85 MHz，超时 376 ms，步长 51 KB，功率 428 mW，重试 8 轮，频率 128 kHz。对照 gneg69：时钟 142 MHz；电压 2.9 V；步长 23 KB；超时 528 ms。提醒 gneg69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HIL Bring-up 清单」记录不符以官方最新页面为准。核对 gneg69：记录 D18-new-010 的主题为「HIL Bring-up 清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：安全与许可清单](./r06-009-security-license-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：OTA 发布清单](./r06-011-ota-release-checklist.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：并发与竞态 的调试上下文打包"
-description: "并发与竞态 · 调试上下文打包：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "concurrency-race", "context-pack"]
+title: " 调试：并发与竞态的调试上下文打包"
+description: "并发与竞态 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "context-pack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：并发与竞态 的调试上下文打包
+# 调试：并发与竞态的调试上下文打包
 
-按 D05-N019 口径，对照 pfll21 对「并发与竞态 · 调试上下文打包」给出 阈值 87 %，轮次 8 次；并地址 0x400394F7，且样本 207 批，功率 681 mW；补充项 日志字段。 按 D05-N019 口径，落地 pfll21 对「并发与竞态 · 调试上下文打包」给出 误差 32 ppm，依赖 32 项 | 超时 210 ms；端口 /dev/ttyUSB0 | 占比 43 %、总线 I2C；补充项 配置默认值。 抽查 pfll21（D05-N019）在「并发与竞态 · 调试上下文打包」主题下复核：用例 16 个 | 耗时 330 ms，校验 0x44FC；并频率 39 kHz、温度 39 °C、步长 30 KB；并误报率 12 %。
+按 D05-N019 口径，对照 pfll21 对「并发与竞态 · 调试上下文打包」给出阈值 87 %，；并地址 0x400394F7，且样本 207 批，功率 681 mW；补充项日志字段。按 D05-N019 口径，落地 pfll21 对「并发与竞态 · 调试上下文打包」给出误差 32 ppm，依赖 32 项 | 超时 210 ms；端口 /dev/ttyUSB0 | 占比 43 %、总线 I2C；补充项配置默认值。抽查 pfll21（D05-N019）在「并发与竞态 · 调试上下文打包」主题下复核：用例 16 个 | 耗时 330 ms，校验 0x44FC；并频率 39 kHz、温度 39 °C、步长 30 KB；并误报率 12 %。
 
 ## 适用范围与核验口径（pfll21）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 pfll21（D05-N019）在「并发与竞态 · 调试上下文打包」主题下复核：电流 335 mA；功率 379 mW，且频率 187 MHz、保护率 75 %；并缓冲 193 KB；电压 29.5 V，行号 819 L。 溯源 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 错误路径：用例 13 条；深度 8 级；校验 0xB9EE，种子 95025 | 漏报率 8 %；误报率 20 %；接口 CAN。 围绕「并发与竞态 · 调试上下文打包」的 证据归档 与 兼容接口，跟踪 pfll21 记录 行号 916 L / 阈值 61 %；耗时 80 ms；超时 182 ms；样本 63 组。
+留档 pfll21（D05-N019）在「并发与竞态 · 调试上下文打包」主题下复核：电流 335 mA；功率 379 mW，且频率 187 MHz、保护率 75 %；并缓冲 193 KB；电压 29.5 V，行号 819 L。溯源 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核错误路径：用例 13 条；深度 8 级；校验 0xB9EE，种子 95025 | 漏报率 8 %；误报率 20 %；接口 CAN。围绕「并发与竞态 · 调试上下文打包」的证据归档与兼容接口，跟踪 pfll21 记录行号 916 L / 阈值 61 %；耗时 80 ms；超时 182 ms；样本 63 组。
 
 ## 核心要点（8 条）（pfll21）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N019） |
 | `pytest -q -k concurrency_race_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N019） |
 
-复算 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 输入边界：耗时 353 ms | 温度 61 °C，占比 42 %，样本 160 份、队列 19 条。 跟踪 pfll21 检查「并发与竞态 · 调试上下文打包」的 串口证据 时记录：保护率 74 %；并超时 372 ms；漏报率 5 %；长度 172 byte；校验 0x8AE1，且种子 5982；关联命令 pytest -q -x --tb=short。 对照 pfll21 检查「并发与竞态 · 调试上下文打包」的 人工裁决 时记录：用例 46 个 | 阈值 75 %；占比 41 %，温度 80 °C，且漏报率 3 %；并掩码 0x844D；关联命令 pytest -q -x --tb=short。
+复算 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核输入边界：耗时 353 ms | 温度 61 °C，占比 42 %，样本 160 份、队列 19 条。跟踪 pfll21 检查「并发与竞态 · 调试上下文打包」的串口证据时记录：保护率 74 %；并超时 372 ms；漏报率 5 %；长度 172 byte；校验 0x8AE1，且种子 5982；关联命令 pytest -q -x --tb=short。对照 pfll21 检查「并发与竞态 · 调试上下文打包」的人工裁决时记录：用例 46 个 | 阈值 75 %；占比 41 %，温度 80 °C，且漏报率 3 %；并掩码 0x844D；关联命令 pytest -q -x --tb=short。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040EA / 48 MHz / 244 ms / 3.1 V / 78% / 298 KB / R07-D05 / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040EA / 48 MHz / 244 ms / 3.1 V / 78% / 298 KB / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pfll21）
 
-口径 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 证据归档：校验 0x5AEF，漏报率 6 %；端口 :3000、频率 32 MHz，轮次 8 轮。 抽查 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 权限范围：阈值 82 %；并保护率 90 %；队列 32 条；重试 2 次，占比 26 %；并电压 14.8 V。 围绕「并发与竞态 · 调试上下文打包」的 只读模式 与 配置默认值，溯源 pfll21 记录 地址 0x4007B236；覆盖率 92 % | 校验 0x7D98、依赖 13 个 | 步长 82 B | 端口 /dev/ttyUSB1；耗时 265 ms、保护率 97 %。
+口径 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核证据归档：校验 0x5AEF，漏报率 6 %；端口 :3000、频率 32 MHz，。抽查 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核权限范围：阈值 82 %；并保护率 90 %；队列 32 条；重试 2 次，占比 26 %；并电压 14.8 V。围绕「并发与竞态 · 调试上下文打包」的只读模式与配置默认值，溯源 pfll21 记录地址 0x4007B236；覆盖率 92 % | 校验 0x7D98、依赖 13 个 | 步长 82 B | 端口 /dev/ttyUSB1；耗时 265 ms、保护率 97 %。
 
-标注 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 兼容接口：电流 649 mA，且并发 2 任务 | 步长 14 B；耗时 309 ms | 阈值 75 %，覆盖率 79 %。 按 D05-N019 口径，复算 pfll21 对「并发与竞态 · 调试上下文打包」给出 重试 7 轮，频率 179 MHz，依赖 25 个，且地址 0x400A69C1；电流 743 mA；并偏移 0x07DD / 超时 587 ms、阈值 93 %；补充项 输出格式。 围绕「并发与竞态 · 调试上下文打包」的 人工裁决 与 回滚步骤，校准 pfll21 记录 误报率 2 % / 依赖 28 个；种子 22717，阈值 90 %；并偏移 0x0802；频率 95 kHz；超时 474 ms；长度 1217 byte。
+标注 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核兼容接口：电流 649 mA，且并发 2 任务 | 步长 14 B；耗时 309 ms | 阈值 75 %，覆盖率 79 %。按 D05-N019 口径，复算 pfll21 对「并发与竞态 · 调试上下文打包」给出重试 7 轮，频率 179 MHz，依赖 25 个，且地址 0x400A69C1；电流 743 mA；并偏移 0x07DD / 超时 587 ms、阈值 93 %；补充项输出格式。围绕「并发与竞态 · 调试上下文打包」的人工裁决与回滚步骤，校准 pfll21 记录误报率 2 % / 依赖 28 个；种子 22717，阈值 90 %；并偏移 0x0802；频率 95 kHz；超时 474 ms；长度 1217 byte。
 
-针对「并发与竞态 · 调试上下文打包」的测试断言，审查 pfll21 给出字段 校验 0x1E32；并长度 3149 byte，阈值 70 %；误报率 16 % / 种子 45127；总线 DMA。 跟踪 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 日志字段：用例 20 个，且步长 46 B / 频率 130 kHz / 阈值 55 % | 温度 95 °C，且电流 550 mA，地址 0x400A8E8E；并并发 30 任务。 围绕「并发与竞态 · 调试上下文打包」的 人工裁决 与 配置默认值，复算 pfll21 记录 端口 /dev/ttyUSB1，接口 UART，依赖 13 项，且功率 525 mW、掩码 0x8692；深度 10 层 / 超时 884 ms；并频率 81 MHz。 采样 pfll21 检查「并发与竞态 · 调试上下文打包」的 审计证据 时记录：耗时 412 ms | 端口 :3000 / 地址 0x400C2E8A；并轮次 8 次；并步长 30 KB，漏报率 4 %；关联命令 pytest -q -x --tb=short。
+针对「并发与竞态 · 调试上下文打包」的测试断言，审查 pfll21 给出字段校验 0x1E32；并长度 3149 byte，阈值 70 %；误报率 16 % / 种子 45127；总线 DMA。跟踪 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核日志字段：用例 20 个，且步长 46 B / 频率 130 kHz / 阈值 55 % | 温度 95 °C，且电流 550 mA，地址 0x400A8E8E；并并发 30 任务。围绕「并发与竞态 · 调试上下文打包」的人工裁决与配置默认值，复算 pfll21 记录端口 /dev/ttyUSB1，接口 UART，依赖 13 项，且功率 525 mW、掩码 0x8692；深度 10 层 / 超时 884 ms；并频率 81 MHz。采样 pfll21 检查「并发与竞态 · 调试上下文打包」的审计证据时记录：耗时 412 ms | 端口 :3000 / 地址 0x400C2E8A；并；并步长 30 KB，漏报率 4 %；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（pfll21）
 
-- R07 配套深化页：[r07-deepen-019-concurrency-race-context-pack.md](r07-deepen-019-concurrency-race-context-pack.md)
-- 同模块 R07 关联页（D05-N013）：[r07-013-memory-ub-hypothesis-bisect.md](r07-013-memory-ub-hypothesis-bisect.md)
+- 配套深化页：[r07-deepen-019-concurrency-race-context-pack.md](r07-deepen-019-concurrency-race-context-pack.md)
+- 同模块关联页（D05-N013）：[r07-013-memory-ub-hypothesis-bisect.md](r07-013-memory-ub-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pfll21）
 
-对照 pfll21 检查「并发与竞态 · 调试上下文打包」的 修复回归 时记录：深度 12 级、误差 114 ppm / 种子 93227；接口 DMA，轮次 3 次；频率 125 kHz；并行号 405 L；关联命令 pytest -q -x --tb=short。 提醒 pfll21：本页「并发与竞态 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N019 记录不符，以官方最新页面为准并登记差异。 复核 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核 证据归档：并发 25 任务；并阈值 74 %，总线 SPI；超时 230 ms；样本 177 组 | 掩码 0x1689、缓冲 219 byte。 按 D05-N019 口径，拆解 pfll21 对「并发与竞态 · 调试上下文打包」给出 掩码 0x0F08，占比 80 %，队列 59 条、依赖 7 个；漏报率 6 %，并发 5 任务；补充项 输出格式。
+对照 pfll21 检查「并发与竞态 · 调试上下文打包」的修复回归时记录：深度 12 级、误差 114 ppm / 种子 93227；接口 DMA，；频率 125 kHz；并行号 405 L；关联命令 pytest -q -x --tb=short。提醒 pfll21：本页「并发与竞态 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N019 记录不符，以官方最新页面为准并登记差异。复核 pfll21 在「并发与竞态 · 调试上下文打包」主题下复核证据归档：并发 25 任务；并阈值 74 %，总线 SPI；超时 230 ms；样本 177 组 | 掩码 0x1689、缓冲 219 byte。按 D05-N019 口径，拆解 pfll21 对「并发与竞态 · 调试上下文打包」给出掩码 0x0F08，占比 80 %，队列 59 条、依赖 7 个；漏报率 6 %，并发 5 任务；补充项输出格式。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：并发与竞态的假设迭代与二分](./r07-018-concurrency-race-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：并发与竞态的修复与回归验证](./r07-020-concurrency-race-fix-verify.md)

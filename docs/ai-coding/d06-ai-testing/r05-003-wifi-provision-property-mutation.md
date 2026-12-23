@@ -1,9 +1,8 @@
 ---
 title: "Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战"
-description: "Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux wpa_supplicant）的属性测试与变异测试：测试边界、参数化用例…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "新写", "wifi-provision", "topic/wifi"]
+description: "Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux wpa_supplicant）的属性测试与变异测试：测试边界、参数化用例…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战
 
-「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-new-003）。 本页按 属性测试与变异测试 组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。」，核验日期 2026-12-16；算例口径 种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）。
+「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-new-003）。本页按属性测试与变异测试组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。」，核验日期 2026-12-16；算例口径种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）。
 
 ## 场景锚点与输入事实：Wi-Fi STA/AP 配网与断连的属…（D06-new-003）
 
@@ -27,7 +26,7 @@ sources:
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D06-new-003 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D06-new-003 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py menuconfig` · 记录 D06-new-003 |
-| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。 · 记录 D06-new-003 |
+| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。· 记录 D06-new-003 |
 | 适用版本/核验日期 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…；核验日期：2026-12-16 · 记录 D06-new-003 |
 
 ## 关键字段与命令速查表：Wi-Fi STA/AP 配网与断连的属性测…（D06-new-003）
@@ -60,34 +59,34 @@ sources:
 
 ## 适用场景与风险边界：Wi-Fi STA/AP 配网与断连的属…（D06-new-003）
 
-D06-new-003 把「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」当作可验证工程：对象 Wi-Fi STA/AP 配网与断连，方法 属性测试与变异测试，预算口径 种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）。（记录 S6345-5774/1） 关键参数包括 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，寄存器/协议字段涉及 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S6345-5774/2）
+D06-new-003 把「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」当作可验证工程：对象 Wi-Fi STA/AP 配网与断连，方法属性测试与变异测试，预算口径种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）。（记录 S6345-5774/1） 关键参数包括 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，寄存器/协议字段涉及 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S6345-5774/2）
 
-将 目标 AP 仅 5 GHz 或信道不在 1–13 范围 列为 D06-new-003 的必填证据（编号 S6345-5774）。 复核清单第 D06-new-003 项：握手兼容性或信号弱导致 reason 15/204（编号 S6345-5774）。 记录 D06-new-003 的关键前提：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%；对应 S6345-5774 的证据文件。
+将目标 AP 仅 5 GHz 或信道不在 1–13 范围列为 D06-new-003 的必填证据（编号 S6345-5774）。复核清单第 D06-new-003 项：握手兼容性或信号弱导致 reason 15/204（编号 S6345-5774）。记录 D06-new-003 的关键前提：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%；对应 S6345-5774 的证据文件。
 
-执行 属性测试与变异测试 时注意：10 次上电自动重连 ≥9 次成功且 <15 s；最终由 D06-new-003 的清单核验（S6345-5774）。 针对 属性测试与变异测试 的落地：列出模块不变量与输入生成器；把 D06-new-003 的判定结果写入 S6345-5774。 对 D06-new-003 的预算口径（S6345-5774）：输入 1065 token、输出 225 token、折算 USD 0.000589；伴随 0x23F9/113 B/-60 dBm/1 s 的复算参数（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。
+执行属性测试与变异测试时注意：10 次上电自动重连 ≥9 次成功且 <15 s；最终由 D06-new-003 的清单核验（S6345-5774）。针对属性测试与变异测试的落地：列出模块不变量与输入生成器；把 D06-new-003 的判定结果写入 S6345-5774。对 D06-new-003 的预算口径（S6345-5774）：输入 1065 token、输出 225 token、折算 USD 0.000589；伴随 0x23F9/113 B/-60 dBm/1 s 的复算参数（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。
 
-团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。（记录 S6345-5774/3） 本页 D06-new-003 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S6345-5774/4）
+团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。（记录 S6345-5774/3） 本页 D06-new-003 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S6345-5774/4）
 
-复核清单第 D06-new-003 项：注入变异体运行测试套件统计杀死率（编号 S6345-5774）。 执行 属性测试与变异测试 时注意：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%。（D06-new-003）；最终由 D06-new-003 的清单核验（S6345-5774）。 现场记录要点：属性测试适合字节编解码、CRC、地址压缩、分片重组与 topic 匹配等纯逻辑。（D06-new-003）；填写时附上 D06-new-003 与编号 S6345-5774。 对 D06-new-003 的预算口径（S6345-5774）：输入 1065 token、输出 225 token、折算 USD 0.000589；伴随 0x23F9/113 B/-60 dBm/1 s 的复算参数（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。
+复核清单第 D06-new-003 项：注入变异体运行测试套件统计杀死率（编号 S6345-5774）。执行属性测试与变异测试时注意：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%。（D06-new-003）；最终由 D06-new-003 的清单核验（S6345-5774）。现场记录要点：属性测试适合字节编解码、CRC、地址压缩、分片重组与 topic 匹配等纯逻辑。（D06-new-003）；填写时附上 D06-new-003 与编号 S6345-5774。对 D06-new-003 的预算口径（S6345-5774）：输入 1065 token、输出 225 token、折算 USD 0.000589；伴随 0x23F9/113 B/-60 dBm/1 s 的复算参数（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。
 
-把「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」当作一次可复跑的小工程（D06-new-003）：对象 Wi-Fi STA/AP 配网与断连，关键约束 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，并用 属性测试与变异测试 固定变量。（记录 S6345-5774/5） 本页 D06-new-003 的种子算例（S6345-5774）：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（USD 0.000589）。 完成后把本页 D06-new-003 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6345-5774/6）
+把「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」当作一次可复跑的小工程（D06-new-003）：对象 Wi-Fi STA/AP 配网与断连，关键约束 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，并用属性测试与变异测试固定变量。（记录 S6345-5774/5） 本页 D06-new-003 的种子算例（S6345-5774）：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（USD 0.000589）。完成后把本页 D06-new-003 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6345-5774/6）
 
-在 D06-new-003 的证据表中补一行：ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D06-new-003）（编号 S6345-5774）。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。（D06-new-003）；D06-new-003 的复跑结果记入 S6345-5774。 工作底稿里应保留这一条：种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）（D06-new-003）（D06-new-003 / S6345-5774）。
+在 D06-new-003 的证据表中补一行：ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D06-new-003）（编号 S6345-5774）。从 Wi-Fi STA/AP 配网与断连的观测点出发，2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。（D06-new-003）；D06-new-003 的复跑结果记入 S6345-5774。工作底稿里应保留这一条：种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）（D06-new-003）（D06-new-003 / S6345-5774）。
 
 ## 方法要点（8 条）（D06-new-003）
 
-1. **范围与完成定义。** 「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法 属性测试与变异测试，禁止把示例值当实测，任何范围外优化另立任务。 记录 D06-new-003：对象 Wi-Fi STA/AP 配网与断连，方法 属性测试与变异测试，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 wifi-provision-property-mutation，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）。
-3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。 核验口径 D06-new-003：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D06-new-003：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D06-new-003）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D06-new-003）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险 目标 AP 仅 5 GHz 或信道不在 1–13 范围。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D06-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `idf.py set-target esp32s3 && idf.py menuconfig` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D06-new-003）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法属性测试与变异测试，禁止把示例值当实测，任何范围外优化另立任务。记录 D06-new-003：对象 Wi-Fi STA/AP 配网与断连，方法属性测试与变异测试，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 wifi-provision-property-mutation，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589）。
+3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。核验口径 D06-new-003：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D06-new-003：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D06-new-003）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D06-new-003）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险目标 AP 仅 5 GHz 或信道不在 1–13 范围。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D06-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `idf.py set-target esp32s3 && idf.py menuconfig` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D06-new-003）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D06-new-003）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 属性测试与变异测试 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-new-003）（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与属性测试与变异测试的路径改写后执行，输出与版本需保存到证据目录（记录 D06-new-003）（补充：见「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」）。
 
 ```bash
 idf.py set-target esp32s3 && idf.py menuconfig
@@ -138,11 +137,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 误区与纠正（D06-new-003）
 
-- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-new-003）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-new-003）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D06-new-003）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D06-new-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 目标 AP 仅 5 GHz 或信道不在 1–13 范围，必须保留失败输出与 diff（D06-new-003）。 纠正：握手兼容性或信号弱导致 reason 15/204（记录 D06-new-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589） 仅作口径说明，上板需仪器与环境记录（D06-new-003）。 纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-new-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-new-003）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-new-003）。
+- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-new-003）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-new-003）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D06-new-003）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D06-new-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖目标 AP 仅 5 GHz 或信道不在 1–13 范围，必须保留失败输出与 diff（D06-new-003）。纠正：握手兼容性或信号弱导致 reason 15/204（记录 D06-new-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6345 示例：帧长 113 B、CRC16=0x23F9、RSSI -60 dBm、退避 1 s、输入约 1065 token/输出约 225 token（示例单价折算 USD 0.000589） 仅作口径说明，上板需仪器与环境记录（D06-new-003）。纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-new-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-new-003）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-new-003）。
 
 ## 核对清单（D06-new-003）
 
@@ -153,13 +152,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] 获取 IP 后 DNS A 记录查询 rcode=0（D06-new-003）
 - [ ] SoftAP 页面 3 s 内返回 HTTP 200（D06-new-003）
 - [ ] 已保存 `idf.py set-target esp32s3 && idf.py menuconfig` 的原始输出、退出码与版本/日期（2026-12-16）（D06-new-003）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D06-new-003）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D06-new-003）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-new-003）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-new-003）
 
 ## 关联页面（D06-new-003）
 
-- R05 配套深化页：[r05-deepen-003-wifi-provision-property-mutation-upgrade-regression.md](r05-deepen-003-wifi-provision-property-mutation-upgrade-regression.md)
+- 配套深化页：[r05-deepen-003-wifi-provision-property-mutation-upgrade-regression.md](r05-deepen-003-wifi-provision-property-mutation-upgrade-regression.md)
 - 同模块关联：[r05-006-ble-gatt-boundary-equivalence.md](r05-006-ble-gatt-boundary-equivalence.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -168,10 +167,14 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与核验日期（D06-new-003）
 
-以下来源用于「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」R05 口径核对（记录 D06-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战」 口径核对（记录 D06-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-003）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-003）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-003）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-003）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-003）
+
+---
+
+**上一篇**：[TDD 红绿重构循环模板：Wi-Fi 配网验证矩阵](./r05-002-wifi-provision-tdd-red-green.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[从用例到证据：Wi-Fi 配网集成测试与抓包回放](./r05-004-wifi-provision-integration-replay.md)

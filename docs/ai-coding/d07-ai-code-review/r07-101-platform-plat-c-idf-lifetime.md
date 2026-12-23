@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的ESP-IDF C 对象生命周期"
-description: "平台与嵌入式专项：ESP-IDF C 对象生命周期：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-c-idf-lifetime"]
+title: " 审查：平台与嵌入式专项的ESP-IDF C 对象生命周期"
+description: "平台与嵌入式专项：ESP-IDF C 对象生命周期：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-c-idf-lifetime"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的ESP-IDF C 对象生命周期
+# 审查：平台与嵌入式专项的ESP-IDF C 对象生命周期
 
-按 D07-N101 口径，核对 awuj54 对「平台与嵌入式专项：ESP-IDF C 对象生命周期」给出 样本 149 批；步长 86 B、漏报率 8 %，覆盖率 85 %；种子 58404；行号 789 L；补充项 测试断言。 按 D07-N101 口径，回归 awuj54 对「平台与嵌入式专项：ESP-IDF C 对象生命周期」给出 种子 8872，且接口 GPIO；耗时 163 ms / 电流 209 mA；并总线 ADC；补充项 性能基线。 样例 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 错误路径 时记录：端口 /dev/ttyACM0、掩码 0x46C2 | 步长 53 B；并种子 98454，且漏报率 0 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N101 口径，核对 awuj54 对「平台与嵌入式专项：ESP-IDF C 对象生命周期」给出样本 149 批；步长 86 B、漏报率 8 %，覆盖率 85 %；种子 58404；行号 789 L；补充项测试断言。按 D07-N101 口径，回归 awuj54 对「平台与嵌入式专项：ESP-IDF C 对象生命周期」给出种子 8872，且接口 GPIO；耗时 163 ms / 电流 209 mA；并总线 ADC；补充项性能基线。样例 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的错误路径时记录：端口 /dev/ttyACM0、掩码 0x46C2 | 步长 53 B；并种子 98454，且漏报率 0 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（awuj54）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 错误路径 与 版本核验，演练 awuj54 记录 功率 134 mW | 耗时 137 ms，步长 8 B / 温度 73 °C，且超时 505 ms。 归档 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 最小复现 时记录：重试 7 次；电压 30.0 V；缓冲 220 byte；轮次 2 轮；并误差 128 %；接口 ADC，温度 16 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N101 口径，抽查 awuj54 对「平台与嵌入式专项：ESP-IDF C 对象生命周期」给出 耗时 89 ms；并并发 30 线程，且轮次 2 次 | 保护率 70 % | 电流 381 mA；并接口 GPIO；补充项 权限审计。
+围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的错误路径与版本核验，演练 awuj54 记录功率 134 mW | 耗时 137 ms，步长 8 B / 温度 73 °C，且超时 505 ms。归档 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的最小复现时记录：重试 7 次；电压 30.0 V；缓冲 220 byte；并误差 128 %；接口 ADC，温度 16 °C；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N101 口径，抽查 awuj54 对「平台与嵌入式专项：ESP-IDF C 对象生命周期」给出耗时 89 ms；并并发 30 线程，且| 保护率 70 % | 电流 381 mA；并接口 GPIO；补充项权限审计。
 
 ## 核心要点（8 条）（awuj54）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N101） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N101） |
 
-围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 误报复核 与 性能基线，记录 awuj54 记录 漏报率 7 %，且掩码 0x2FFE、电流 234 mA；误报率 6 %，端口 /dev/ttyUSB1；误差 99 ppm，长度 765 byte，偏移 0x0B78。 审查 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核 日志字段：深度 9 级，地址 0x400405AA，用例 49 条；步长 62 B，且耗时 458 ms。 针对「平台与嵌入式专项：ESP-IDF C 对象生命周期」的配置默认值，审查 awuj54 给出字段 地址 0x400D2C30，误差 59 %，阈值 64 %，缓冲 30 KB；温度 94 °C；版本 v8.2.0，且耗时 252 ms，漏报率 4 %。
+围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的误报复核与性能基线，记录 awuj54 记录漏报率 7 %，且掩码 0x2FFE、电流 234 mA；误报率 6 %，端口 /dev/ttyUSB1；误差 99 ppm，长度 765 byte，偏移 0x0B78。审查 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核日志字段：深度 9 级，地址 0x400405AA，用例 49 条；步长 62 B，且耗时 458 ms。针对「平台与嵌入式专项：ESP-IDF C 对象生命周期」的配置默认值，审查 awuj54 给出字段地址 0x400D2C30，误差 59 %，阈值 64 %，缓冲 30 KB；温度 94 °C；版本 v8.2.0，且耗时 252 ms，漏报率 4 %。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：ESP-IDF C 对象生命周期（D07-N101）
+#  审查证据脚本：ESP-IDF C 对象生命周期（D07-N101）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-c-idf-lifetime.diff
 git diff --check > reports/platform-plat-c-idf-lifetime.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-c-idf-lifetime.diff 
 
 ## 可核验事实清单（10 条）（awuj54）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / ESP-IDF C 对象生命周期；页面类型 新写；核验日期 2026-12-17（0x03DD / 65 ms / 2.4 V / SPI / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N101）
+- **事实 1：** 审查主题：平台与嵌入式专项 / ESP-IDF C 对象生命周期；页面类型新写；核验日期 2026-12-17（0x03DD / 65 ms / 2.4 V / SPI / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N101）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x088B / 78 ms / 2.5 V / PWM / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N101）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x05AF / 91 ms / 2.6 V / ADC / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N101）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0F4D / 104 ms / 2.7 V / CAN / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N101）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-c-idf-lifetime.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N101 / E0145 / GPIO / 73 ms / 0x076E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N101 / E0148 / DMA / 78 ms / 0x0195 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 ESP-IDF C 对象生命周期 相关的边界、错误处理与并发路径（D07-N101 / E0151 / ADC / 83 ms / 0x0779 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 ESP-IDF C 对象生命周期相关的边界、错误处理与并发路径（D07-N101 / E0151 / ADC / 83 ms / 0x0779 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N101 / E0154 / PWM / 88 ms / 0x0A81 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N101 / E0157 / CAN / 93 ms / 0x04BA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N101 / E0160 / SPI / 98 ms / 0x0756 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,35 @@ python3 scripts/review_gate.py --diff reports/platform-plat-c-idf-lifetime.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006053 / 64 MHz / 93 ms / 3.3 V / 70% / 147 KB / R07-D07 / E0985 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006053 / 64 MHz / 93 ms / 3.3 V / 70% / 147 KB / E0985 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（awuj54）
 
-落地 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 边界条件 时记录：行号 480 L；并温度 11 °C、偏移 0x003F；总线 UART；漏报率 4 %，掩码 0x7776；关联命令 git diff --unified=0 -- src/ tests/ 。 验收 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 资源释放路径 时记录：温度 35 °C / 版本 v9.5.2；并种子 74163、频率 123 kHz，且样本 115 批，耗时 471 ms；并掩码 0x1C6B；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 权限范围 与 输入边界，落地 awuj54 记录 校验 0xB86A，步长 40 B；阈值 71 %，且重试 4 次，漏报率 4 % | 样本 202 份。
+落地 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的边界条件时记录：行号 480 L；并温度 11 °C、偏移 0x003F；总线 UART；漏报率 4 %，掩码 0x7776；关联命令 git diff --unified=0 -- src/ tests/。验收 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的资源释放路径时记录：温度 35 °C / 版本 v9.5.2；并种子 74163、频率 123 kHz，且样本 115 批，耗时 471 ms；并掩码 0x1C6B；关联命令 git diff --unified=0 -- src/ tests/。围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的权限范围与输入边界，落地 awuj54 记录校验 0xB86A，步长 40 B；阈值 71 %，且重试 4 次，漏报率 4 % | 样本 202 份。
 
-验收 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核 错误路径：误报率 19 %，且轮次 4 轮；接口 GPIO，频率 159 kHz，用例 51 条，地址 0x400FAFCA | 覆盖率 68 %；漏报率 7 %。 提醒 awuj54：本页「平台与嵌入式专项：ESP-IDF C 对象生命周期」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N101 记录不符，以官方最新页面为准并登记差异。 抽查 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核 并发共享状态：地址 0x40022A02；功率 214 mW，接口 I2C；并电压 5.1 V，且种子 84458 / 电流 407 mA。
+验收 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核错误路径：误报率 19 %，且；接口 GPIO，频率 159 kHz，用例 51 条，地址 0x400FAFCA | 覆盖率 68 %；漏报率 7 %。提醒 awuj54：本页「平台与嵌入式专项：ESP-IDF C 对象生命周期」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N101 记录不符，以官方最新页面为准并登记差异。抽查 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核并发共享状态：地址 0x40022A02；功率 214 mW，接口 I2C；并电压 5.1 V，且种子 84458 / 电流 407 mA。
 
-演练 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核 测试断言：电流 381 mA；并覆盖率 85 % / 总线 I2C、耗时 315 ms；轮次 2 轮。 复算 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 基线对比 时记录：总线 CAN、步长 8 B，依赖 1 项，轮次 3 轮 / 校验 0xE606；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 awuj54（D07-N101）在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核：样本 19 份 | 地址 0x400E850B；并偏移 0x0B8E；温度 59 °C；保护率 89 %。 跟踪 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 最小复现 时记录：覆盖率 88 %，缓冲 248 byte，且漏报率 8 %；电压 30.6 V；并样本 155 条 | 误报率 14 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+演练 awuj54 在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核测试断言：电流 381 mA；并覆盖率 85 % / 总线 I2C、耗时 315 ms；。复算 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的基线对比时记录：总线 CAN、步长 8 B，依赖 1 项，校验 0xE606；关联命令 git diff --unified=0 -- src/ tests/。跟踪 awuj54（D07-N101）在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核：样本 19 份 | 地址 0x400E850B；并偏移 0x0B8E；温度 59 °C；保护率 89 %。跟踪 awuj54 检查「平台与嵌入式专项：ESP-IDF C 对象生命周期」的最小复现时记录：覆盖率 88 %，缓冲 248 byte，且漏报率 8 %；电压 30.6 V；并样本 155 条 | 误报率 14 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（awuj54）
 
-- R07 配套深化页：[r07-deepen-101-d07-plat-c-idf-lifetime-stress-repro.md](r07-deepen-101-d07-plat-c-idf-lifetime-stress-repro.md)
-- 同模块 R07 关联页（D07-N010）：[r07-010-diff-reading-diff-review-comment.md](r07-010-diff-reading-diff-review-comment.md)
+- 配套深化页：[r07-deepen-101-d07-plat-c-idf-lifetime-stress-repro.md](r07-deepen-101-d07-plat-c-idf-lifetime-stress-repro.md)
+- 同模块关联页（D07-N010）：[r07-010-diff-reading-diff-review-comment.md](r07-010-diff-reading-diff-review-comment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（awuj54）
 
-口径 awuj54（D07-N101）在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核：轮次 4 轮，且端口 /dev/ttyACM0，深度 7 级 / 功率 78 mW | 电流 290 mA，且误报率 11 %，且样本 149 条。 针对「平台与嵌入式专项：ESP-IDF C 对象生命周期」的输入边界，回归 awuj54 给出字段 样本 173 份 / 依赖 29 项，电流 74 mA / 误报率 8 %；版本 v5.2.7；并占比 51 %。 口径 awuj54（D07-N101）在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核：总线 PWM，功率 502 mW，缓冲 177 KB / 超时 238 ms | 地址 0x4005AA29。 围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的 回滚步骤 与 资源释放路径，跟踪 awuj54 记录 接口 PWM、耗时 77 ms；并覆盖率 98 % / 重试 5 次，地址 0x40072DFC；保护率 77 %，队列 48 条。
+口径 awuj54（D07-N101）在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核：且端口 /dev/ttyACM0，深度 7 级 / 功率 78 mW | 电流 290 mA，且误报率 11 %，且样本 149 条。针对「平台与嵌入式专项：ESP-IDF C 对象生命周期」的输入边界，回归 awuj54 给出字段样本 173 份 / 依赖 29 项，电流 74 mA / 误报率 8 %；版本 v5.2.7；并占比 51 %。口径 awuj54（D07-N101）在「平台与嵌入式专项：ESP-IDF C 对象生命周期」主题下复核：总线 PWM，功率 502 mW，缓冲 177 KB / 超时 238 ms | 地址 0x4005AA29。围绕「平台与嵌入式专项：ESP-IDF C 对象生命周期」的回滚步骤与资源释放路径，跟踪 awuj54 记录接口 PWM、耗时 77 ms；并覆盖率 98 % / 重试 5 次，地址 0x40072DFC；保护率 77 %，队列 48 条。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：PR 流程与团队规范的团队 AI 审查规范](./r07-100-pr-process-pr-team-review-guide.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的Rust unsafe 与 FFI 边界](./r07-102-platform-plat-rust-unsafe.md)

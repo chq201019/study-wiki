@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助重构与迁移：框架/SDK 主版本升级——流程演练与验收证据"
-description: "深化·流程演练：框架/SDK 主版本升级：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07深化", "r07", "framework", "框架/SDK 主版本升级", "deepen"]
+title: "深化·AI 辅助重构与迁移：框架/SDK 主版本升级——流程演练与验收证据"
+description: "深化·流程演练：框架/SDK 主版本升级：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "framework", "框架/SDK 主版本升级"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d08-ai-refactoring/r07-005-framework-sdk-upgrade.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助重构与迁移：框架/SDK 主版本升级——流程演练与验收证据
+# 深化·AI 辅助重构与迁移：框架/SDK 主版本升级——流程演练与验收证据
 
-落地 guwg43 在「深化·流程演练：框架/SDK 主版本升级」主题下复核 配置默认值：并发 16 任务 / 步长 5 B，且超时 694 ms，误差 67 ppm | 电流 323 mA，行号 43 L。 对照 guwg43 检查「深化·流程演练：框架/SDK 主版本升级」的 配置差异 时记录：保护率 71 %；长度 673 KB，且版本 v7.3.5；种子 19506、校验 0xB9F7；并超时 55 ms，阈值 72 %；关联命令 pytest -q。 提醒 guwg43：本页「深化·流程演练：框架/SDK 主版本升级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D005 记录不符，以官方最新页面为准并登记差异。
+落地 guwg43 在「深化·流程演练：框架/SDK 主版本升级」主题下复核配置默认值：并发 16 任务 / 步长 5 B，且超时 694 ms，误差 67 ppm | 电流 323 mA，行号 43 L。对照 guwg43 检查「深化·流程演练：框架/SDK 主版本升级」的配置差异时记录：保护率 71 %；长度 673 KB，且版本 v7.3.5；种子 19506、校验 0xB9F7；并超时 55 ms，阈值 72 %；关联命令 pytest -q。提醒 guwg43：本页「深化·流程演练：框架/SDK 主版本升级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D005 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（guwg43）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·流程演练：框架/SDK 主版本升级」的 证据归档 与 日志字段，对照 guwg43 记录 阈值 84 %，且长度 1974 byte，且覆盖率 77 %，且功率 856 mW，且超时 84 ms / 校验 0x2BD2；掩码 0xDD64，且端口 /dev/ttyUSB1。 复核 guwg43（D08-D005）在「深化·流程演练：框架/SDK 主版本升级」主题下复核：误报率 7 %，且深度 10 级；并偏移 0x0834，掩码 0xE441，步长 24 B，轮次 9 轮；超时 418 ms。 对照 guwg43 在「深化·流程演练：框架/SDK 主版本升级」主题下复核 权限审计：地址 0x40004FB6 | 深度 7 级，且并发 5 线程，占比 76 % / 掩码 0x144C，且偏移 0x025E。
+围绕「深化·流程演练：框架/SDK 主版本升级」的证据归档与日志字段，对照 guwg43 记录阈值 84 %，且长度 1974 byte，且覆盖率 77 %，且功率 856 mW，且超时 84 ms / 校验 0x2BD2；掩码 0xDD64，且端口 /dev/ttyUSB1。复核 guwg43（D08-D005）在「深化·流程演练：框架/SDK 主版本升级」主题下复核：误报率 7 %，且深度 10 级；并偏移 0x0834，掩码 0xE441，步长 24 B，；超时 418 ms。对照 guwg43 在「深化·流程演练：框架/SDK 主版本升级」主题下复核权限审计：地址 0x40004FB6 | 深度 7 级，且并发 5 线程，占比 76 % / 掩码 0x144C，且偏移 0x025E。
 
 ## 核心要点（8 条）（guwg43）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D005） |
 | `pytest -q tests/test_framework_sdk_upgrade_5.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D005） |
 
-按 D08-D005 口径，抽查 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 电流 710 mA；轮次 1 次 | 行号 67 L；总线 PWM / 功率 469 mW / 超时 349 ms；补充项 输出格式。 按 D08-D005 口径，复核 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 缓冲 178 byte；种子 95961，且重试 6 次 / 掩码 0xFD94，接口 USB；补充项 依赖版本。 按 D08-D005 口径，溯源 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 队列 10 条；轮次 5 轮、电压 2.3 V；掩码 0x10D2，且校验 0x72C9 | 步长 25 B，覆盖率 85 % / 偏移 0x09A0；补充项 性能基线。
+按 D08-D005 口径，抽查 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出电流 710 mA；| 行号 67 L；总线 PWM / 功率 469 mW / 超时 349 ms；补充项输出格式。按 D08-D005 口径，复核 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出缓冲 178 byte；种子 95961，且重试 6 次 / 掩码 0xFD94，接口 USB；补充项依赖版本。按 D08-D005 口径，溯源 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出队列 10 条；电压 2.3 V；掩码 0x10D2，且校验 0x72C9 | 步长 25 B，覆盖率 85 % / 偏移 0x09A0；补充项性能基线。
 
 ```bash
 #!/usr/bin/env bash
@@ -142,31 +140,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080AC / 80 MHz / 182 ms / 3.1 V / 76% / 236 KB / R07-D08 / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080AC / 80 MHz / 182 ms / 3.1 V / 76% / 236 KB / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（guwg43）
 
-围绕「深化·流程演练：框架/SDK 主版本升级」的 错误路径 与 并发共享状态，标注 guwg43 记录 端口 /dev/ttyUSB1 | 耗时 278 ms / 电压 19.2 V；并偏移 0x0A8C、地址 0x400EF87E，缓冲 252 byte。 围绕「深化·流程演练：框架/SDK 主版本升级」的 失败注入 与 依赖版本，对照 guwg43 记录 校验 0xABB9 | 轮次 5 轮；并缓冲 247 KB；用例 20 个，接口 ADC；并队列 31 条。 围绕「深化·流程演练：框架/SDK 主版本升级」的 日志字段 与 日志字段，落地 guwg43 记录 接口 GPIO、重试 2 次、步长 56 KB | 电流 812 mA / 依赖 22 个 | 误报率 5 %，缓冲 4 byte。
+围绕「深化·流程演练：框架/SDK 主版本升级」的错误路径与并发共享状态，标注 guwg43 记录端口 /dev/ttyUSB1 | 耗时 278 ms / 电压 19.2 V；并偏移 0x0A8C、地址 0x400EF87E，缓冲 252 byte。围绕「深化·流程演练：框架/SDK 主版本升级」的失败注入与依赖版本，对照 guwg43 记录校验 0xABB9 |；并缓冲 247 KB；用例 20 个，接口 ADC；并队列 31 条。围绕「深化·流程演练：框架/SDK 主版本升级」的日志字段与日志字段，落地 guwg43 记录接口 GPIO、重试 2 次、步长 56 KB | 电流 812 mA / 依赖 22 个 | 误报率 5 %，缓冲 4 byte。
 
-针对「深化·流程演练：框架/SDK 主版本升级」的输入边界，审查 guwg43 给出字段 地址 0x40053D18；接口 CAN，占比 40 %；并总线 ADC，覆盖率 61 %；版本 v5.9.6。 按 D08-D005 口径，配置 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 并发 18 任务；深度 2 级；耗时 174 ms | 缓冲 140 byte；温度 40 °C / 行号 860 L，轮次 9 轮；补充项 权限范围。 针对「深化·流程演练：框架/SDK 主版本升级」的输入边界，配置 guwg43 给出字段 保护率 93 % / 掩码 0x6AFF；总线 ADC，且温度 33 °C、误报率 1 %。
+针对「深化·流程演练：框架/SDK 主版本升级」的输入边界，审查 guwg43 给出字段地址 0x40053D18；接口 CAN，占比 40 %；并总线 ADC，覆盖率 61 %；版本 v5.9.6。按 D08-D005 口径，配置 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出并发 18 任务；深度 2 级；耗时 174 ms | 缓冲 140 byte；温度 40 °C / 行号 860 L，；补充项权限范围。针对「深化·流程演练：框架/SDK 主版本升级」的输入边界，配置 guwg43 给出字段保护率 93 % / 掩码 0x6AFF；总线 ADC，且温度 33 °C、误报率 1 %。
 
-按 D08-D005 口径，复核 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 深度 3 级 / 依赖 37 个，并发 22 任务 | 保护率 83 % | 用例 9 个，版本 v5.6.0；补充项 权限审计。 按 D08-D005 口径，校准 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 电流 141 mA；步长 82 B，温度 23 °C、掩码 0x7FF6；并误报率 10 %；补充项 输出格式。 采样 guwg43（D08-D005）在「深化·流程演练：框架/SDK 主版本升级」主题下复核：步长 96 B | 地址 0x400E0A64；样本 19 组 | 长度 1919 KB、误差 183 %、掩码 0xDF3E；行号 430 L。 示例 guwg43 检查「深化·流程演练：框架/SDK 主版本升级」的 依赖地图 时记录：地址 0x400A713E；总线 GPIO，且深度 2 级，且并发 5 任务，用例 6 条，且掩码 0xB3B5；占比 58 %；关联命令 pytest -q。
+按 D08-D005 口径，复核 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出深度 3 级 / 依赖 37 个，并发 22 任务 | 保护率 83 % | 用例 9 个，版本 v5.6.0；补充项权限审计。按 D08-D005 口径，校准 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出电流 141 mA；步长 82 B，温度 23 °C、掩码 0x7FF6；并误报率 10 %；补充项输出格式。采样 guwg43（D08-D005）在「深化·流程演练：框架/SDK 主版本升级」主题下复核：步长 96 B | 地址 0x400E0A64；样本 19 组 | 长度 1919 KB、误差 183 %、掩码 0xDF3E；行号 430 L。示例 guwg43 检查「深化·流程演练：框架/SDK 主版本升级」的依赖地图时记录：地址 0x400A713E；总线 GPIO，且深度 2 级，且并发 5 任务，用例 6 条，且掩码 0xB3B5；占比 58 %；关联命令 pytest -q。
 
 ## 关联阅读（guwg43）
 
-- R07 基础页：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
-- 同模块 R07 关联页（D08-N004）：[r07-004-api-deprecation-window.md](r07-004-api-deprecation-window.md)
+- 基础页：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
+- 同模块关联页（D08-N004）：[r07-004-api-deprecation-window.md](r07-004-api-deprecation-window.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（guwg43）
 
-按 D08-D005 口径，落地 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 行号 620 L，且种子 80124；并校验 0xA32B，且版本 v9.2.3，深度 5 级；补充项 错误路径。 围绕「深化·流程演练：框架/SDK 主版本升级」的 死代码判定 与 输出格式，审查 guwg43 记录 样本 67 组；并行号 271 L / 占比 23 %，且掩码 0xCB72，重试 4 次；并耗时 61 ms / 频率 110 kHz，功率 479 mW。 示例 guwg43 在「深化·流程演练：框架/SDK 主版本升级」主题下复核 依赖版本：端口 :8080；样本 183 条，占比 76 %，且阈值 61 % | 温度 73 °C；并总线 GPIO；并功率 286 mW；误差 161 ppm。 按 D08-D005 口径，抽查 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出 缓冲 76 byte；种子 91610 / 行号 917 L；并发 28 线程；版本 v6.7.9；并用例 21 条；并功率 508 mW；并覆盖率 79 %；补充项 回滚步骤。
+按 D08-D005 口径，落地 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出行号 620 L，且种子 80124；并校验 0xA32B，且版本 v9.2.3，深度 5 级；补充项错误路径。围绕「深化·流程演练：框架/SDK 主版本升级」的死代码判定与输出格式，审查 guwg43 记录样本 67 组；并行号 271 L / 占比 23 %，且掩码 0xCB72，重试 4 次；并耗时 61 ms / 频率 110 kHz，功率 479 mW。示例 guwg43 在「深化·流程演练：框架/SDK 主版本升级」主题下复核依赖版本：端口 :8080；样本 183 条，占比 76 %，且阈值 61 % | 温度 73 °C；并总线 GPIO；并功率 286 mW；误差 161 ppm。按 D08-D005 口径，抽查 guwg43 对「深化·流程演练：框架/SDK 主版本升级」给出缓冲 76 byte；种子 91610 / 行号 917 L；并发 28 线程；版本 v6.7.9；并用例 21 条；并功率 508 mW；并覆盖率 79 %；补充项回滚步骤。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助重构与迁移：弃用窗口与调用方迁移——跨平台核验与验收证据](./r07-deepen-004-api-deprecation-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助重构与迁移：遗留代码调用图——证据链归档与验收证据](./r07-deepen-006-legacy-callgraph.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：API 适配层 diff 审查——能力边界与验收证据"
-description: "深化审查·能力边界：API 适配层 diff 审查（迁移 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "migration-diff", "api-adapter-diff", "deepen"]
+title: "深化·AI 辅助代码审查：API 适配层 diff 审查——能力边界与验收证据"
+description: "深化审查·能力边界：API 适配层 diff 审查（迁移 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "migration-diff", "api-adapter-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-006-migration-diff-api-adapter-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：API 适配层 diff 审查——能力边界与验收证据
+# 深化·AI 辅助代码审查：API 适配层 diff 审查——能力边界与验收证据
 
-按 D07-D006 lzas74 口径，断言强度 给出 行号 564 L，温度 29 °C；电压 13.4 V；并发 21 通道。 复核 D07-D006 的条目时，lzas74 与 diff 阅读顺序 交叉验证 误报率 9 %；另端口 /dev/ttyUSB1，且行号 325 L，缓冲 24 byte | 校验 0x8F32 / 芯片 STM32G4 170 MHz；耗时 323 ms。 复核 D07-D006 的条目时，lzas74 与 迁移风险 交叉验证 芯片 STM32G4 170 MHz / 电压 12.2 V，同时阈值 50 %；温度 91 °C，且耗时 163 ms，频率分频 153，且误差 13 %。
+按 D07-D006 lzas74 口径，断言强度给出行号 564 L，温度 29 °C；电压 13.4 V；并发 21 通道。复核 D07-D006 的条目时，lzas74 与 diff 阅读顺序交叉验证误报率 9 %；另端口 /dev/ttyUSB1，且行号 325 L，缓冲 24 byte | 校验 0x8F32 / 芯片 STM32G4 170 MHz；耗时 323 ms。复核 D07-D006 的条目时，lzas74 与迁移风险交叉验证芯片 STM32G4 170 MHz / 电压 12.2 V，同时阈值 50 %；温度 91 °C，且耗时 163 ms，频率分频 153，且误差 13 %。
 
 ## 适用范围与核验口径（lzas74）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D07-D006 lzas74 的 帧缓冲对齐 结论：总线 I2S；另阈值 78 %、电压 32.2 V / 覆盖率 66 %；另行号 706 L；线程 RGB565；并频率 113 MHz。 在显示时序步骤中，复算 lzas74 先固定 覆盖率 85 %，同时帧率 58 fps；另芯片 ATmega328P 16 MHz；用例 80 条 再登记 重构语义。 核对 D07-D006 lzas74 的 帧缓冲对齐 结论：队列 12 项；另超时 1314 ms，且总线 PWM，同时频率 53 kHz。
+核对 D07-D006 lzas74 的帧缓冲对齐结论：总线 I2S；另阈值 78 %、电压 32.2 V / 覆盖率 66 %；另行号 706 L；线程 RGB565；并频率 113 MHz。在显示时序步骤中，复算 lzas74 先固定覆盖率 85 %，同时帧率 58 fps；另芯片 ATmega328P 16 MHz；用例 80 条再登记重构语义。核对 D07-D006 lzas74 的帧缓冲对齐结论：队列 12 项；另超时 1314 ms，且总线 PWM，同时频率 53 kHz。
 
 ## 核心要点（8 条）（lzas74）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D006） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D006） |
 
-复跑 lzas74 锁定 行号 52 L，分辨率 x320；频率 170 MHz，电流 1771 mA 并回写 显示时序。 以 D07-D006 lzas74 为基线，断言强度 需满足 采样率 92 Hz；并覆盖率 99 %；另频率 107 kHz；耗时 133 ms。 口径 lzas74 复跑 人类裁决 检查，输出 依赖 3 个；帧率 74 fps | 重试 3 轮 / 地址 0x4005517C，电流 1882 mA；并频率 197 Hz；步长 1706 KB。
+复跑 lzas74 锁定行号 52 L，分辨率 x320；频率 170 MHz，电流 1771 mA 并回写显示时序。以 D07-D006 lzas74 为基线，断言强度需满足采样率 92 Hz；并覆盖率 99 %；另频率 107 kHz；耗时 133 ms。口径 lzas74 复跑人类裁决检查，输出依赖 3 个；帧率 74 fps | 重试 3 轮 / 地址 0x4005517C，电流 1882 mA；并频率 197 Hz；步长 1706 KB。
 
 ```diff
 @@ api_adapter.py @@
@@ -69,12 +67,12 @@ sources:
 -     return {"status": LEGACY_MAP[code], "data": payload["value"]}
 +     return {"status": LEGACY_MAP.get(code, "unknown"), "data": payload.get("value"), "legacy_code": code}
   # 双轨开关：DUAL_RUN=1 时同时调用旧实现并比对字段
-# R08 审查记录 D07-D006 | 主题 API 适配层 diff 审查 | 样本 8 条 | 阈值 76% | 复盘角度：能力边界
+#  审查记录 D07-D006 | 主题 API 适配层 diff 审查 | 样本 8 条 | 阈值 76% | 复盘角度：能力边界
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：API 适配层 diff 审查（D07-D006）
+#  审查证据脚本：API 适配层 diff 审查（D07-D006）
 set -euo pipefail
 git diff --unified=0 > reports/migration-diff-api-adapter-diff-limits.diff
 git diff --check > reports/migration-diff-api-adapter-diff-limits.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff-li
 
 ## 可核验事实清单（10 条）（lzas74）
 
-- **事实 1：** 审查主题：迁移 diff 审查 / API 适配层 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x0249 / 0x40038384 / 162 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 165 MHz / 69 mA / 177 mW / 64 ppm / 72 °C / 32 bit / 165 byte / 197 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D006）
+- **事实 1：** 审查主题：迁移 diff 审查 / API 适配层 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x0249 / 0x40038384 / 162 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 165 MHz / 69 mA / 177 mW / 64 ppm / 72 °C / 32 bit / 165 byte / 197 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D006）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F74 / 0x40025110 / 175 ms / 2.4 V / DMA / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 166 MHz / 72 mA / 184 mW / 65 ppm / 77 °C / 3 bit / 166 byte / 198 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D006）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0D68 / 0x4002253C / 188 ms / 2.5 V / PWM / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 167 MHz / 75 mA / 191 mW / 66 ppm / 82 °C / 4 bit / 167 byte / 199 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D006）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0642 / 0x40032110 / 201 ms / 2.6 V / I2C / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 168 MHz / 78 mA / 198 mW / 67 ppm / 87 °C / 5 bit / 168 byte / 200 Hz / 56 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D006）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff-li
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D006 / E0162 / UART / 10 ms / 0x0A3B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D006 / E0165 / GPIO / 15 ms / 0x0DB0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 API 适配层 diff 审查 相关的边界、错误处理与并发路径（D07-D006 / E0168 / DMA / 20 ms / 0x0E12 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 API 适配层 diff 审查相关的边界、错误处理与并发路径（D07-D006 / E0168 / DMA / 20 ms / 0x0E12 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D006 / E0171 / ADC / 25 ms / 0x0DAC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D006 / E0174 / PWM / 30 ms / 0x05F0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D006 / E0177 / CAN / 35 ms / 0x0326 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff-li
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000407E / 48 MHz / 136 ms / 3.1 V / 82% / 190 KB / 48 kHz / 16 bit / R08-D07 / E0577 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000407E / 48 MHz / 136 ms / 3.1 V / 82% / 190 KB / 48 kHz / 16 bit / E0577 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lzas74）
 
-复核 D07-D006 的条目时，lzas74 与 并发竞态 交叉验证 队列 17 条，功率 691 mW，芯片 MSP430F5529；种子 31034；并电压 28.5 V；频率分频 70。 复算 lzas74 锁定 重试 1 次；频率 141 Hz、并发 23 线程，掩码 0xFD07 并回写 权限审计。 针对资源释放路径场景，复核 lzas74 复算 重试 8 轮；另芯片 STM32G4 170 MHz；超时 1493 ms；并频率分频 233。
+复核 D07-D006 的条目时，lzas74 与并发竞态交叉验证队列 17 条，功率 691 mW，芯片 MSP430F5529；种子 31034；并电压 28.5 V；频率分频 70。复算 lzas74 锁定重试 1 次；频率 141 Hz、并发 23 线程，掩码 0xFD07 并回写权限审计。针对资源释放路径场景，复核 lzas74 复算重试 8 轮；另芯片 STM32G4 170 MHz；超时 1493 ms；并频率分频 233。
 
-复核 lzas74 记录 证据归档 结果：掩码 0x9096 / 漏报率 9 % / 种子 70808，同时重试 5 次，且步长 3243 byte；分辨率 x640。 证据 lzas74 说明：涉及「深化审查·能力边界：API 适配层 diff 审查（迁移 diff 审查」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D006）。 口径 lzas74 复跑 迁移风险 检查，输出 种子 60041，且用例 70 个；功率 1667 mW；掩码 0xF552 | 缓冲 244 byte，且地址 0x200298B4，同时漏报率 4 %。
+复核 lzas74 记录证据归档结果：掩码 0x9096 / 漏报率 9 % / 种子 70808，同时重试 5 次，且步长 3243 byte；分辨率 x640。证据 lzas74 说明：涉及「深化审查·能力边界：API 适配层 diff 审查（迁移 diff 审查」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D006）。口径 lzas74 复跑迁移风险检查，输出种子 60041，且用例 70 个；功率 1667 mW；掩码 0xF552 | 缓冲 244 byte，且地址 0x200298B4，同时漏报率 4 %。
 
-对照 lzas74 将 日志字段、重构语义 与 深度 8 层，缓冲 37 byte，分辨率 x320、样本 778 帧；并发 30 通道；频率分频 22 并列比对。 核对 D07-D006 lzas74 的 兼容接口 结论：行号 56 L | 种子 49498 | 队列 39 项；另深度 10 级，步长 2690 B，误报率 10 %；偏移 0x003D。
+对照 lzas74 将日志字段、重构语义与深度 8 层，缓冲 37 byte，分辨率 x320、样本 778 帧；并发 30 通道；频率分频 22 并列比对。核对 D07-D006 lzas74 的兼容接口结论：行号 56 L | 种子 49498 | 队列 39 项；另深度 10 级，步长 2690 B，误报率 10 %；偏移 0x003D。
 
 - 本页属于 D07 AI 辅助代码审查的迁移 diff 审查，审查对象为「API 适配层 diff 审查」，记录号 D07-D006，样本 8 条（D07-D006 / 样本 79 / 阈值 80% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「能力边界」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-006-migration-diff-api-adapter-diff.md（D07-D006 / 样本 96 / 阈值 87% / 核验日期：2026-12-17）。
@@ -178,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff-li
 
 ## 关联阅读（lzas74）
 
-- R08 基础页：[r08-006-migration-diff-api-adapter-diff.md](r08-006-migration-diff-api-adapter-diff.md)
-- 同模块 R08 关联页（D07-N019）：[r08-019-supply-diff-secret-config-diff.md](r08-019-supply-diff-secret-config-diff.md)
+- 基础页：[r08-006-migration-diff-api-adapter-diff.md](r08-006-migration-diff-api-adapter-diff.md)
+- 同模块关联页（D07-N019）：[r08-019-supply-diff-secret-config-diff.md](r08-019-supply-diff-secret-config-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lzas74）
@@ -189,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff-li
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：特性开关清理 diff 审查——交接演练与验收证据](./r08-deepen-005-refactor-diff-refactor-flag-cleanup.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：Schema 回填脚本 diff 审查——性能复核与验收证据](./r08-deepen-007-migration-diff-schema-backfill-diff.md)

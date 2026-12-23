@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：git revert 演练与计时——行为差异复核与证据复核"
-description: "深化重构·行为差异复核：git revert 演练与计时（回滚与双轨验证）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "rollback-dual", "revert-rehearsal", "deepen"]
+title: "深化重构：git revert 演练与计时——行为差异复核与证据复核"
+description: "深化重构·行为差异复核：git revert 演练与计时（回滚与双轨验证）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "revert-rehearsal"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-051-rollback-dual-revert-rehearsal.md"
 refactor_group: "回滚与双轨验证"
 refactor_kind: "回滚与双轨验证"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：git revert 演练与计时——行为差异复核与证据复核
+# 深化重构：git revert 演练与计时——行为差异复核与证据复核
 
-校准 jdgz03 对「深化重构·行为差异复核：git revert 演练与计时」做 兼容接口 抽检：分辨率 x640，同时误差 95 %，且频率 142 kHz；偏移 0x0CDB，误报率 1 %。 比对 jdgz03 对「深化重构·行为差异复核：git revert 演练与计时」做 权限审计 抽检：样本 352 组；另误差 44 ppm，且用例 50 个；线程 int8 / 依赖 19 个，同时电压 19.3 V，同时温度 43 °C。 复核 D08-D051 的条目时，jdgz03 与 分步提交 交叉验证 线程 MJPEG，覆盖率 88 %、耗时 256 ms / 帧率 105 fps；另电流 700 mA；分辨率 x640。
+校准 jdgz03 对「深化重构·行为差异复核：git revert 演练与计时」做兼容接口抽检：分辨率 x640，同时误差 95 %，且频率 142 kHz；偏移 0x0CDB，误报率 1 %。比对 jdgz03 对「深化重构·行为差异复核：git revert 演练与计时」做权限审计抽检：样本 352 组；另误差 44 ppm，且用例 50 个；线程 int8 / 依赖 19 个，同时电压 19.3 V，同时温度 43 °C。复核 D08-D051 的条目时，jdgz03 与分步提交交叉验证线程 MJPEG，覆盖率 88 %、耗时 256 ms / 帧率 105 fps；另电流 700 mA；分辨率 x640。
 
 ## 适用范围与核验口径（jdgz03）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 jdgz03：本页「深化重构·行为差异复核：git revert 演练与计时（回滚与双轨验证」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D051 记录不符，以官方最新页面为准并登记差异。 复算 jdgz03 对照 日志字段 与 测试保护网，固化 校验 0x10B7，同时队列 4 项，且地址 0x60013C24，版本 v2.5.7；另步长 1785 KB | 依赖 21 个；并总线 CAN。 盘点 jdgz03 记录 测试断言 结果：频率 76 MHz、功率 648 mW；阈值 66 % | 芯片 ATmega328P 16 MHz，同时频率分频 74。
+提醒 jdgz03：本页「深化重构·行为差异复核：git revert 演练与计时（回滚与双轨验证」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D051 记录不符，以官方最新页面为准并登记差异。复算 jdgz03 对照日志字段与测试保护网，固化校验 0x10B7，同时队列 4 项，且地址 0x60013C24，版本 v2.5.7；另步长 1785 KB | 依赖 21 个；并总线 CAN。盘点 jdgz03 记录测试断言结果：频率 76 MHz、功率 648 mW；阈值 66 % | 芯片 ATmega328P 16 MHz，同时频率分频 74。
 
 ## 核心要点（8 条）（jdgz03）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D051） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D051） |
 
-记录 jdgz03 记录 依赖版本 结果：误差 131 %，并发 11 任务 / 芯片 STM32G4 170 MHz，同时校验 0xFE84。 复算 jdgz03 锁定 覆盖率 98 %；并缓冲 230 byte；偏移 0x060C；另电流 2037 mA 并回写 采样率。 核对 jdgz03 在资源释放路径审查中记录 用例 25 个；超时 861 ms，队列 59 条，同时依赖 4 个 / 偏移 0x0912，同时频率 211 MHz。
+记录 jdgz03 记录依赖版本结果：误差 131 %，并发 11 任务 / 芯片 STM32G4 170 MHz，同时校验 0xFE84。复算 jdgz03 锁定覆盖率 98 %；并缓冲 230 byte；偏移 0x060C；另电流 2037 mA 并回写采样率。核对 jdgz03 在资源释放路径审查中记录用例 25 个；超时 861 ms，队列 59 条，同时依赖 4 个 / 偏移 0x0912，同时频率 211 MHz。
 
 ```diff
 @@ rollback.yaml @@
@@ -72,12 +70,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-D051 | 主题 git revert 演练与计时 | 批次 回滚与双轨验证 | 样本 75 | 阈值 60% | 复核角度：行为差异复核
+#  重构迁移：D08-D051 | 主题 git revert 演练与计时 | 批次 回滚与双轨验证 | 样本 75 | 阈值 60% | 复核角度：行为差异复核
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：git revert 演练与计时（D08-D051）
+#  测试保护网与双轨验证：git revert 演练与计时（D08-D051）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-revert-rehearsal-behavior-diff_baseline.txt
 pytest -q -k revert_rehearsal_75 --junitxml=reports/rollback-dual-revert-rehearsal-behavior-diff_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D051"
 ```
 
 ```yaml
-# R08 回滚方案：git revert 演练与计时（D08-D051）
+#  回滚方案：git revert 演练与计时（D08-D051）
 rollback:
   flag: "feature_flag_revert_rehearsal"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（jdgz03）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / git revert 演练与计时；页面类型 独立深化；核验日期 2026-12-17（0x0021 / 0x4001DB6C / 10 ms / 1.9 V / UART / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 53 MHz / 101 mA / 265 mW / 96 ppm / 65 °C / 4 bit / 253 byte / 293 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D051）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / git revert 演练与计时；页面类型独立深化；核验日期 2026-12-17（0x0021 / 0x4001DB6C / 10 ms / 1.9 V / UART / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 53 MHz / 101 mA / 265 mW / 96 ppm / 65 °C / 4 bit / 253 byte / 293 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D051）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 75 条，记录 reports/rollback-dual-revert-rehearsal-behavior-diff_before.xml（0x00C2 / 0x400380BC / 23 ms / 2.0 V / ADC / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 54 MHz / 104 mA / 272 mW / 97 ppm / 70 °C / 5 bit / 254 byte / 294 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D051）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x096C / 0x4002ED18 / 36 ms / 2.1 V / USB / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 55 MHz / 107 mA / 279 mW / 98 ppm / 75 °C / 6 bit / 255 byte / 295 Hz / 26 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D051）
 - **事实 4：** 双轨验证：比对 29 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0552 / 0x40020AEC / 49 ms / 2.2 V / USB / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 56 MHz / 110 mA / 286 mW / 99 ppm / 80 °C / 7 bit / 256 byte / 296 Hz / 29 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D051）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007039 / 72 MHz / 67 ms / 3.4 V / 90% / 121 KB / 48 kHz / 16 bit / R08-D08 / E0760 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007039 / 72 MHz / 67 ms / 3.4 V / 90% / 121 KB / 48 kHz / 16 bit / E0760 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jdgz03）
 
-核对 D08-D051 jdgz03 的 兼容接口 结论：线程 RGB565；版本 v3.1.2；并阈值 46 %；用例 43 个；并芯片 STM32G4 170 MHz；另误报率 16 %。 跟踪 jdgz03 对「深化重构·行为差异复核：git revert 演练与计时」做 兼容接口 抽检：队列 14 项，且频率分频 153，同时偏移 0x0EA2，同时频率 93 kHz；并缓冲 61 KB；帧率 67 fps。 示例 jdgz03 把「深化重构·行为差异复核：git revert 演」的日志字段拆为可复算项，其中 频率分频 139；芯片 nRF52840 64 MHz | 用例 66 条；并误报率 19 %，行号 422 L / 温度 57 °C，功率 1169 mW。
+核对 D08-D051 jdgz03 的兼容接口结论：线程 RGB565；版本 v3.1.2；并阈值 46 %；用例 43 个；并芯片 STM32G4 170 MHz；另误报率 16 %。跟踪 jdgz03 对「深化重构·行为差异复核：git revert 演练与计时」做兼容接口抽检：队列 14 项，且频率分频 153，同时偏移 0x0EA2，同时频率 93 kHz；并缓冲 61 KB；帧率 67 fps。示例 jdgz03 把「深化重构·行为差异复核：git revert 演」的日志字段拆为可复算项，其中频率分频 139；芯片 nRF52840 64 MHz | 用例 66 条；并误报率 19 %，行号 422 L / 温度 57 °C，功率 1169 mW。
 
-复核 D08-D051 的条目时，jdgz03 与 性能基线 交叉验证 用例 4 个，偏移 0x09C8 | 掩码 0x25CB / 深度 8 级，线程 RGB565；另并发 6 线程。 核对 D08-D051 jdgz03 的 并发共享状态 结论：校验 0xF940、并发 2 通道；并步长 4068 B，端口 spidev0.0 / 版本 v5.9.0，同时频率 10 Hz。 核对 D08-D051 jdgz03 的 证据归档 结论：漏报率 4 %、功率 1555 mW；帧率 33 fps；另总线 I2S，采样率 70 Hz；种子 35458 | 样本 528 组。
+复核 D08-D051 的条目时，jdgz03 与性能基线交叉验证用例 4 个，偏移 0x09C8 | 掩码 0x25CB / 深度 8 级，线程 RGB565；另并发 6 线程。核对 D08-D051 jdgz03 的并发共享状态结论：校验 0xF940、并发 2 通道；并步长 4068 B，端口 spidev0.0 / 版本 v5.9.0，同时频率 10 Hz。核对 D08-D051 jdgz03 的证据归档结论：漏报率 4 %、功率 1555 mW；帧率 33 fps；另总线 I2S，采样率 70 Hz；种子 35458 | 样本 528 组。
 
-比对 jdgz03 把 迁移批次 映射为 输入边界，并核对 频率 229 Hz；另温度 35 °C、分辨率 x640；种子 56029，采样率 31 kHz / 芯片 ATmega328P 16 MHz。 围绕 显示时序 与 调用图，拆解 jdgz03 留档 重试 2 次；另电流 436 mA | 缓冲 416 byte、校验 0xD9CF；深度 3 层。
+比对 jdgz03 把迁移批次映射为输入边界，并核对频率 229 Hz；另温度 35 °C、分辨率 x640；种子 56029，采样率 31 kHz / 芯片 ATmega328P 16 MHz。围绕显示时序与调用图，拆解 jdgz03 留档重试 2 次；另电流 436 mA | 缓冲 416 byte、校验 0xD9CF；深度 3 层。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「git revert 演练与计时 / 回滚与双轨验证」，记录号 D08-D051，样本 75 条（D08-D051 / 样本 111 / 阈值 80% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「行为差异复核」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-051-rollback-dual-revert-rehearsal.md（D08-D051 / 样本 128 / 阈值 87% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（jdgz03）
 
-- R08 基础页：[r08-051-rollback-dual-revert-rehearsal.md](r08-051-rollback-dual-revert-rehearsal.md)
-- 同模块 R08 关联页（D08-N007）：[r08-007-behavior-keep-extract-function.md](r08-007-behavior-keep-extract-function.md)
+- 基础页：[r08-051-rollback-dual-revert-rehearsal.md](r08-051-rollback-dual-revert-rehearsal.md)
+- 同模块关联页（D08-N007）：[r08-007-behavior-keep-extract-function.md](r08-007-behavior-keep-extract-function.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jdgz03）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：旧路径下线条件与清理——保护网补强与证据复核](./r08-deepen-050-d08-legacy-decommission-test-net-boost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：特性开关关闭验证——性能回归与证据复核](./r08-deepen-052-d08-feature-flag-off-perf-regression.md)

@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 触发定时器 API（ESP32-C61-DevKitC-1 · R02-008）"
-description: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 触发定时器 API；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 触发定时器 API（ESP32-C61-DevKitC-1）"
+description: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 触发定时器 API；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/API 对照"
   - "series/esp32-others"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "API 对照"
 series: "esp32-others"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61-DevKitC-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 触发定时器 API（ESP32-C61-DevKitC-1 · R02-008）
+# ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 触发定时器 API（ESP32-C61-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,32 +37,32 @@ sources:
 ## 12 个核心要点
 
 1. **ADC 触发定时器 API｜API 体系与版本**：ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）运用 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；本篇版本手册。本篇聚焦「ADC 触发定时器 API」，对比初始化、中断、定时器/PWM、低功耗与错误处理 API；不同 SDK 版本函数名/参数可能变化。
-2. **ADC 触发定时器 API / GPIO 设置与读写 API**：esp_timer_create()、rmt_new_tx_channel()、esp_sleep_enable_timer_wakeup()；配合 IO_MUX_GPIOx_REG 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
-3. **中断注册与回调 API · ADC 触发定时器 API**：esp_sleep_enable_gpio_wakeup()、esp_deep_sleep_start()；Interrupt Matrix 负责把 GPIO/外设中断分发到 HP/LP 核；中断回调运行在 ISR 上下文，以免阻塞/打印/动态分配，清除标志并运用队列/原子标志通知任务。
-4. **定时器与 PWM API（ADC 触发定时器 API）**：esp_chip_info()、gpio_config()；TIMG0/TIMG1（T0/T1 64-bit 通用定时器）；LEDC：C2 4 路低速通道；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
-5. **ADC 触发定时器 API｜低功耗与唤醒 API**：gpio_set_level()、gpio_get_level()；支持 RTC 定时器、ext0/ext1 或 LP GPIO 唤醒；进入前设置唤醒源并保存状态，唤醒后恢复时钟/外设，RTOS 下注意 tick 丢失与任务调度恢复。
+2. **ADC 触发定时器 API / GPIO 设置与读写 API**：esp_timer_create、rmt_new_tx_channel、esp_sleep_enable_timer_wakeup；配合 IO_MUX_GPIOx_REG 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
+3. **中断注册与回调 API · ADC 触发定时器 API**：esp_sleep_enable_gpio_wakeup、esp_deep_sleep_start；Interrupt Matrix 负责把 GPIO/外设中断分发到 HP/LP 核；中断回调运行在 ISR 上下文，以免阻塞/打印/动态分配，清除标志并运用队列/原子标志通知任务。
+4. **定时器与 PWM API（ADC 触发定时器 API）**：esp_chip_info、gpio_config；TIMG0/TIMG1（T0/T1 64-bit 通用定时器）；LEDC：C2 4 路低速通道；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
+5. **ADC 触发定时器 API｜低功耗与唤醒 API**：gpio_set_level、gpio_get_level；支持 RTC 定时器、ext0/ext1 或 LP GPIO 唤醒；进入前设置唤醒源并保存状态，唤醒后恢复时钟/外设，RTOS 下注意 tick 丢失与任务调度恢复。
 6. **ADC 触发定时器 API / 初始化顺序与依赖**：先初始化时钟/电源与引脚复用，再初始化外设和中断，最后使能输出/启动定时器；外设依赖的引脚、DMA 通道、中断优先级在初始化前规划，失败时按返回码回滚。
 7. **返回值与错误处理 · ADC 触发定时器 API**：ESP_ERR_NOT_SUPPORTED（该型号不支持所选无线模式）；查验每个 API 返回值/错误码，切勿把失败当成功继续设定；日志中记录模块名、引脚/通道、参数值与 SDK 版本，便于复现。
 8. **ISR、RTOS 与并发模型（ADC 触发定时器 API）**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 使用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **ADC 触发定时器 API｜不同层/框架 API 对照**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 ESP32-C2/C5/C61/H2/P4 相应 SDK 名称，跨平台对照表单独成表以免混用。
 10. **ADC 触发定时器 API / 调试与复验 API 用法**：idf.py set-target esp32p4；结合 idf.py build 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **迁移与 API 替换 · ADC 触发定时器 API**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； 替换 SDK/平台时先列出本页 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
+11. **迁移与 API 替换 · ADC 触发定时器 API**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；替换 SDK/平台时先列出本页 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
 12. **来源与核验（ADC 触发定时器 API）**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes 与 Espressif 各型号 Errata List（2026-12 核验）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
 | 功能 | API A | API B/LL 对照 | 注意 |
 | --- | --- | --- | --- |
-| ADC 触发定时器 API 功能 1 | `esp_timer_create()` | `rmt_new_tx_channel()` | 本表 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer()；注意初始化顺序与返回码 |
-| ADC 触发定时器 API 功能 2 | `rmt_new_tx_channel()` | `esp_sleep_enable_timer_wakeup()` | 本篇 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer()；注意初始化顺序与返回码 |
-| ADC 触发定时器 API 功能 3 | `esp_sleep_enable_timer_wakeup()` | `esp_sleep_enable_gpio_wakeup()` | 本篇 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer()；注意初始化顺序与返回码 |
-| ADC 触发定时器 API 功能 4 | `esp_sleep_enable_gpio_wakeup()` | `esp_deep_sleep_start()` | 本表 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer()；注意初始化顺序与返回码 |
-| ADC 触发定时器 API 功能 5 | `esp_deep_sleep_start()` | `esp_chip_info()` | 本表 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer()；注意初始化顺序与返回码 |
+| ADC 触发定时器 API 功能 1 | `esp_timer_create()` | `rmt_new_tx_channel()` | 本表 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer；注意初始化顺序与返回码 |
+| ADC 触发定时器 API 功能 2 | `rmt_new_tx_channel()` | `esp_sleep_enable_timer_wakeup()` | 本篇 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer；注意初始化顺序与返回码 |
+| ADC 触发定时器 API 功能 3 | `esp_sleep_enable_timer_wakeup()` | `esp_sleep_enable_gpio_wakeup()` | 本篇 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer；注意初始化顺序与返回码 |
+| ADC 触发定时器 API 功能 4 | `esp_sleep_enable_gpio_wakeup()` | `esp_deep_sleep_start()` | 本表 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer；注意初始化顺序与返回码 |
+| ADC 触发定时器 API 功能 5 | `esp_deep_sleep_start()` | `esp_chip_info()` | 本表 SDK：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；焦点 gptimer_new_timer；注意初始化顺序与返回码 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-C2/C5/C61/H2/P4 · ESP32-C61-DevKitC-1 · R02-008
+// ESP-IDF v5.5.x LEDC · ESP32-C2/C5/C61/H2/P4 · ESP32-C61-DevKitC-1 · 
 // 主题: ADC 触发定时器 API | 焦点: gptimer_new_timer()
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -87,7 +85,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本页面向 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「ADC 触发定时器 API」场景，先锁定焦点资源 gptimer_new_timer() 与 rmt_new_tx_channel()，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「ADC 触发定时器 API」场景，先锁定焦点资源 gptimer_new_timer 与 rmt_new_tx_channel，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,21 +99,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「ADC 触发定时器 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
-- 任务 A（ESP32-C61-DevKitC-1）：围绕「ADC 触发定时器 API」在 gptimer_new_timer() 上搭建最小复验，记录 `idf.py set-target esp32h2` 的输出，并查验 `GPIO_PINn_REG（INT_ENA/WAKEUP）` 的读回值。
-- 任务 B：以 rmt_new_tx_channel() 作交叉排查，对照 `TIMG_T0ALARMHI_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 A（ESP32-C61-DevKitC-1）：围绕「ADC 触发定时器 API」在 gptimer_new_timer 上搭建最小复验，记录 `idf.py set-target esp32h2` 的输出，并查验 `GPIO_PINn_REG（INT_ENA/WAKEUP）` 的读回值。
+- 任务 B：以 rmt_new_tx_channel 作交叉排查，对照 `TIMG_T0ALARMHI_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) task_wdt: Task watchdog got triggered」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
 # 主题: ADC 触发定时器 API | 焦点: gptimer_new_timer()
 esptool.py --chip esp32c5 chip_id
 esptool.py --chip esp32h2 read_mac
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,7 +123,7 @@ echo 'verify R02-008 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes
 - Espressif 各型号 Errata List（2026-12 核验）
 
-- 口径说明：核验口径：ESP32-C2/C5/C61/H2/P4 的 gptimer_new_timer() 与 rmt_new_tx_channel() 相关数据来自 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+- 口径说明：核验口径：ESP32-C2/C5/C61/H2/P4 的 gptimer_new_timer 与 rmt_new_tx_channel 相关数据来自 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
 
 ## 相关速查表与入口
 
@@ -134,4 +132,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-esp32-others-api-009.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-others-api-009.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 API 对照速查表：延时/系统时基 API（ESP3](./r02-esp32-others-api-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 API 对照速查表：DMA 与定时器联动 API（E](./r02-esp32-others-api-009.md)

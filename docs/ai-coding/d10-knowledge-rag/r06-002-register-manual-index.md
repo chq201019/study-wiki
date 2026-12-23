@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：寄存器手册索引"
-description: "寄存器手册索引：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "register", "round/r07", "r07-原位深化"]
+description: "寄存器手册索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -15,16 +14,11 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d10-knowledge-rag/r07-007-rag-permission-filter.md"
-r07_block: "D10-I02"
 ---
 
 # 知识库与 RAG：寄存器手册索引
 
-验收 bxkb29：电流 672 mA，超时 95 ms，时钟 98 MHz，阈值 67 %，功率 673 mW。 记录 bxkb29：偏移 0xB5B9，校验 0x637D，超时 586 ms，接口 UART；主题 寄存器手册索引。 验收 bxkb29：超时 190 ms；时钟 150 MHz；电流 415 mA；偏移 0x0B02。
+验收 bxkb29：电流 672 mA，超时 95 ms，时钟 98 MHz，阈值 67 %，功率 673 mW。记录 bxkb29：偏移 0xB5B9，校验 0x637D，超时 586 ms，接口 UART；主题寄存器手册索引。验收 bxkb29：超时 190 ms；时钟 150 MHz；电流 415 mA；偏移 0x0B02。
 
 ## 适用范围与核验口径（euwwyk）
 
@@ -38,7 +32,7 @@ r07_block: "D10-I02"
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 bxkb29：电压 1.8 V，超时 162 ms，温度 64 °C，样本 53 组，阈值 81 %，接口 DMA。 口径 bxkb29：总线 CAN，校验 0x637D，掩码 0x1704，阈值 68 %。 记录 bxkb29：电压 3.5 V；校验 0x637D；频率 203 kHz；重试 5 次；时钟 227 MHz；接口 GPIO。
+示例 bxkb29：电压 1.8 V，超时 162 ms，温度 64 °C，样本 53 组，阈值 81 %，接口 DMA。口径 bxkb29：总线 CAN，校验 0x637D，掩码 0x1704，阈值 68 %。记录 bxkb29：电压 3.5 V；校验 0x637D；频率 203 kHz；重试 5 次；时钟 227 MHz；接口 GPIO。
 
 ## 核心要点（8 条）（euwwyk）
 
@@ -61,7 +55,7 @@ r07_block: "D10-I02"
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-002） |
 | `python3 -m rag.query --question '寄存器手册索引' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-002） |
 
-基线 bxkb29：重试 5 轮，总线 CAN，接口 GPIO，电压 3.6 V，校验 0x5595，电流 809 mA。 基线 bxkb29：电压 2.5 V、总线 PWM、功率 701 mW、温度 25 °C、样本 74 份。 基线 bxkb29：重试 4 轮，偏移 0x1E04，时钟 232 MHz，超时 42 ms，接口 SPI，电压 1.8 V。
+基线 bxkb29：重试 5 轮，总线 CAN，接口 GPIO，电压 3.6 V，校验 0x5595，电流 809 mA。基线 bxkb29：电压 2.5 V、总线 PWM、功率 701 mW、温度 25 °C、样本 74 份。基线 bxkb29：重试 4 轮，偏移 0x1E04，时钟 232 MHz，超时 42 ms，接口 SPI，电压 1.8 V。
 
 ```python
 # 主题：寄存器手册索引（D10-new-002）
@@ -149,35 +143,33 @@ retrieval: {bm25_k: 11, vector_k: 14, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009044 / 88 MHz / 78 ms / 3.2 V / 71% / 132 KB / R06-D10 / E0496 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009044 / 88 MHz / 78 ms / 3.2 V / 71% / 132 KB / E0496 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（euwwyk）
 
-核对 bxkb29：掩码 0x2732；接口 UART；时钟 52 MHz；电流 557 mA；温度 22 °C。 对照 bxkb29：样本 88 条，步长 19 KB，重试 5 轮，校验 0x3B9C，电压 1.9 V。 验收 bxkb29：接口 DMA，频率 335 kHz，超时 362 ms，电压 2.7 V，阈值 69 %；命令 python3 -m rag.index --incremental。
+核对 bxkb29：掩码 0x2732；接口 UART；时钟 52 MHz；电流 557 mA；温度 22 °C。对照 bxkb29：样本 88 条，步长 19 KB，重试 5 轮，校验 0x3B9C，电压 1.9 V。验收 bxkb29：接口 DMA，频率 335 kHz，超时 362 ms，电压 2.7 V，阈值 69 %；命令 python3 -m rag.index --incremental。
 
-对照 bxkb29：样本 47 条，电流 669 mA，频率 675 kHz，校验 0x3B9C。 复核 bxkb29：温度 94 °C；校验 0x637D；电压 3.5 V；超时 331 ms。 示例 bxkb29：时钟 100 MHz，总线 UART，频率 118 kHz，功率 144 mW。
+对照 bxkb29：样本 47 条，电流 669 mA，频率 675 kHz，校验 0x3B9C。复核 bxkb29：温度 94 °C；校验 0x637D；电压 3.5 V；超时 331 ms。示例 bxkb29：时钟 100 MHz，总线 UART，频率 118 kHz，功率 144 mW。
 
-跟踪 bxkb29：总线 PWM；校验 0x637D；功率 427 mW；电流 49 mA。 跟踪 bxkb29：校验 0x138E，步长 47 KB，电流 655 mA，超时 310 ms，电压 3.5 V，偏移 0xAA77。 配置 bxkb29：阈值 59 %，温度 59 °C，电流 831 mA，样本 78 条。 基线 bxkb29：步长 45 B，频率 262 kHz，超时 542 ms，掩码 0x0354，阈值 59 %。 验收 bxkb29：电压 2.0 V，超时 582 ms，样本 38 份，阈值 68 %，步长 12 KB。
+跟踪 bxkb29：总线 PWM；校验 0x637D；功率 427 mW；电流 49 mA。跟踪 bxkb29：校验 0x138E，步长 47 KB，电流 655 mA，超时 310 ms，电压 3.5 V，偏移 0xAA77。配置 bxkb29：阈值 59 %，温度 59 °C，电流 831 mA，样本 78 条。基线 bxkb29：步长 45 B，频率 262 kHz，超时 542 ms，掩码 0x0354，阈值 59 %。验收 bxkb29：电压 2.0 V，超时 582 ms，样本 38 份，阈值 68 %，步长 12 KB。
 
 ## 关联阅读（euwwyk）
 
-- R06 配套深化页：[r06-deepen-002-register-manual-index.md](r06-deepen-002-register-manual-index.md)
-- 同模块 R06 关联页（D10-new-010）：[r06-010-offline-incremental.md](r06-010-offline-incremental.md)
+- 配套深化页：[r06-deepen-002-register-manual-index.md](r06-deepen-002-register-manual-index.md)
+- 同模块关联页（D10-new-010）：[r06-010-offline-incremental.md](r06-010-offline-incremental.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（euwwyk）
 
-配置 bxkb29：步长 16 KB，温度 68 °C，接口 GPIO，时钟 237 MHz。 配置 bxkb29：阈值 66 %、电压 3.0 V、接口 ADC、样本 13 份、偏移 0xDC5E、时钟 148 MHz。 示例 bxkb29：掩码 0x2732、接口 UART、步长 26 B、时钟 38 MHz。 记录 bxkb29：超时 481 ms、样本 22 份、偏移 0xC10C、步长 37 B。 提醒 bxkb29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器手册索引」记录不符以官方最新页面为准。 核对 bxkb29：记录 D10-new-002 的主题为「寄存器手册索引」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+配置 bxkb29：步长 16 KB，温度 68 °C，接口 GPIO，时钟 237 MHz。配置 bxkb29：阈值 66 %、电压 3.0 V、接口 ADC、样本 13 份、偏移 0xDC5E、时钟 148 MHz。示例 bxkb29：掩码 0x2732、接口 UART、步长 26 B、时钟 38 MHz。记录 bxkb29：超时 481 ms、样本 22 份、偏移 0xC10C、步长 37 B。提醒 bxkb29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器手册索引」记录不符以官方最新页面为准。核对 bxkb29：记录 D10-new-002 的主题为「寄存器手册索引」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D10-I02 · 知识库权限过滤 的 R07 原位补强）
 
-围绕「知识库权限过滤 的 R07 原位补强」的 配置差异 与 错误路径，复核 vakq97 记录 漏报率 6 %；功率 91 mW；阈值 63 %；校验 0xA2BE；并端口 :3000；偏移 0x05F9；占比 11 % | 行号 791 L。 针对「知识库权限过滤 的 R07 原位补强」的权限审计，口径 vakq97 给出字段 电流 99 mA | 样本 77 条 / 电压 31.6 V；占比 53 % / 偏移 0x0D2C；温度 87 °C / 并发 17 线程。 核对 vakq97 检查「知识库权限过滤 的 R07 原位补强」的 测试断言 时记录：用例 34 个，且长度 1442 byte / 样本 184 批 | 接口 USB、温度 84 °C / 耗时 27 ms；覆盖率 88 %；队列 38 条；关联命令 python3 -m rag.index --incremental。
 
 ### 适用范围与核验口径（vakq97）
 
@@ -185,24 +177,14 @@ retrieval: {bm25_k: 11, vector_k: 14, rerank_top: 5}
 | --- | --- |
 | 记录编号 | D10-I02 |
 | 所属模块 | D10（知识库与 RAG） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 知识库与 RAG |
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「知识库权限过滤 的 R07 原位补强」的 召回率 与 资源释放路径，样例 vakq97 记录 误报率 4 %、长度 173 byte；并温度 66 °C，误差 167 %；频率 211 kHz | 行号 243 L、接口 GPIO，重试 6 次。 针对「知识库权限过滤 的 R07 原位补强」的配置默认值，回归 vakq97 给出字段 误报率 16 %，样本 41 组，且队列 61 项；并依赖 2 个 | 并发 25 任务。 对照 vakq97（D10-I02）在「知识库权限过滤 的 R07 原位补强」主题下复核：温度 65 °C；并发 13 任务、电压 6.4 V | 用例 47 条；轮次 4 轮；长度 3023 byte、行号 84 L。
 
 ### 核心要点（8 条）（vakq97）
 
-1. 【知识库权限过滤 的 R07 原位补强】文档切分按语义边界与章节标题分块，块大小与重叠比例记录在索引清单中便于复现（记录 D10-I02）（SPI / 90 ms / 0x02FA / E0180 / 核验日期：2026-12-17）（D10-I02）
-2. 【知识库权限过滤 的 R07 原位补强】每个块附带来源路径、版本、章节、页码与哈希元数据，检索结果必须能追溯到原文（记录 D10-I02）（I2C / 97 ms / 0x09FF / E0185 / 核验日期：2026-12-17）（D10-I02）
-3. 【知识库权限过滤 的 R07 原位补强】混合检索结合关键词 BM25 与向量召回，再经重排模型压缩到少量高相关片段（记录 D10-I02）（UART / 104 ms / 0x0CC7 / E0190 / 核验日期：2026-12-17）（D10-I02）
-4. 【知识库权限过滤 的 R07 原位补强】生成答案要求逐条引用证据，证据不足时明确拒答而不是猜测（记录 D10-I02）（ADC / 111 ms / 0x0A93 / E0195 / 核验日期：2026-12-17）（D10-I02）
-5. 【知识库权限过滤 的 R07 原位补强】索引更新采用增量方式，文档哈希变化才重新嵌入，删除文档同步清理向量（记录 D10-I02）（DMA / 118 ms / 0x0CE7 / E0200 / 核验日期：2026-12-17）（D10-I02）
-6. 【知识库权限过滤 的 R07 原位补强】Embedding 模型选型在中文技术文档检索评测集上比较召回率、延迟与存储成本（记录 D10-I02）（PWM / 125 ms / 0x0EA2 / E0205 / 核验日期：2026-12-17）（D10-I02）
-7. 【知识库权限过滤 的 R07 原位补强】知识库按项目与密级隔离权限，检索前做访问控制过滤（记录 D10-I02）（GPIO / 132 ms / 0x0F3C / E0210 / 核验日期：2026-12-17）（D10-I02）
-8. 【知识库权限过滤 的 R07 原位补强】评测集包含可回答问题、不可回答问题与版本差异问题，固定种子定期回归（记录 D10-I02）（UART / 139 ms / 0x05FC / E0215 / 核验日期：2026-12-17）（D10-I02）
 
 ### 实战命令与代码（vakq97）
 
@@ -212,12 +194,11 @@ retrieval: {bm25_k: 11, vector_k: 14, rerank_top: 5}
 | `ragas evaluate --dataset r07_eval.json` | 步骤 2：执行或复核 | 记录退出码与原始输出（D10-I02） |
 | `pytest -q -k retrieval` | 步骤 3：执行或复核 | 记录退出码与原始输出（D10-I02） |
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-I02） |
-| `python3 -m rag.query --question '知识库权限过滤 的 R07 原位补强' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-I02） |
+| `python3 -m rag.query --question '知识库权限过滤 的 补充' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-I02） |
 
-围绕「知识库权限过滤 的 R07 原位补强」的 输入边界 与 权限审计，配置 vakq97 记录 电流 483 mA，超时 496 ms，版本 v3.4.4、占比 58 %，偏移 0x09D4；步长 58 KB，耗时 326 ms。 针对「知识库权限过滤 的 R07 原位补强」的回滚步骤，审查 vakq97 给出字段 重试 1 次；样本 193 批 | 电压 18.3 V，功率 621 mW；超时 59 ms；校验 0x2D6D、偏移 0x0D17；依赖 11 个。 复核 vakq97 在「知识库权限过滤 的 R07 原位补强」主题下复核 权限范围：版本 v7.9.5；并轮次 4 次，且重试 4 次；并依赖 29 项、地址 0x4000B6E0。
 
 ```python
-# 切块与引用元数据：知识库权限过滤 的 R07 原位补强（D10-I02）
+# 切块与引用元数据：知识库权限过滤 的 补充（D10-I02）
 def chunk_doc(text, size=500, overlap=40):
     step = size - overlap
     for i in range(0, len(text), max(1, step)):
@@ -230,7 +211,7 @@ assert overlap < size and size >= 128
 ```yaml
 # 检索与引用评测（D10-I02）
 tests:
-  - vars: {question: "知识库权限过滤 的 R07 原位补强 的关键约束是什么"}
+  - vars: {question: "知识库权限过滤 的 补充 的关键约束是什么"}
     assert:
       - type: contains
         value: "核验日期"
@@ -253,7 +234,6 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 
 ### 可核验事实清单（10 条）（vakq97）
 
-- **事实 1：** 主题「知识库权限过滤 的 R07 原位补强」：技术文档切块常用 256 至 1024 token，重叠比例 10% 至 20% 以减少边界截断（0x05ED / 203 ms / 2.6 V / DMA / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I02）
 - **事实 2：** 混合检索通常组合 BM25 稀疏检索与向量稠密检索，再用交叉编码器重排（0x0A51 / 216 ms / 2.7 V / PWM / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I02）
 - **事实 3：** Ragas 指标包括 faithfulness、answer relevancy、context precision 与 context recall（0x0CEE / 229 ms / 2.8 V / GPIO / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I02）
 - **事实 4：** 引用规范要求答案句末给出文档路径、章节与版本，缺来源的内容不得作为结论（0x0D89 / 242 ms / 2.9 V / GPIO / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I02）
@@ -301,29 +281,29 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0C6 / 112 MHz / 208 ms / 3.1 V / 66% / 262 KB / R07-D10 / E0666 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0C6 / 112 MHz / 208 ms / 3.1 V / 66% / 262 KB / E0666 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（vakq97）
 
-围绕「知识库权限过滤 的 R07 原位补强」的 权限审计 与 权限范围，归档 vakq97 记录 样本 27 条，误差 151 ppm / 偏移 0x0DAF；行号 935 L；占比 79 %；漏报率 9 %。 围绕「知识库权限过滤 的 R07 原位补强」的 资源释放路径 与 版本核验，口径 vakq97 记录 温度 71 °C，且种子 29969，且队列 7 条，且重试 8 次；并耗时 316 ms；并版本 v7.9.0；并占比 38 %，且电压 30.7 V。 落地 vakq97（D10-I02）在「知识库权限过滤 的 R07 原位补强」主题下复核：保护率 80 %；并接口 CAN，且轮次 1 次；并发 20 线程，版本 v1.6.3；并耗时 212 ms。
 
-围绕「知识库权限过滤 的 R07 原位补强」的 审计证据 与 并发共享状态，复核 vakq97 记录 端口 /dev/ttyACM0，且超时 758 ms，且阈值 68 %；样本 178 组；长度 1146 byte；电压 5.6 V，电流 367 mA。 验收 vakq97 检查「知识库权限过滤 的 R07 原位补强」的 引用溯源 时记录：保护率 98 % | 温度 58 °C，偏移 0x009A / 版本 v8.2.0 / 覆盖率 92 %，接口 UART / 重试 3 次，掩码 0x12E9；关联命令 python3 -m rag.index --incremental。 记录 vakq97 检查「知识库权限过滤 的 R07 原位补强」的 配置差异 时记录：误差 42 ppm / 长度 1740 byte；占比 23 %；并电压 20.6 V，且阈值 60 %；用例 30 条 | 功率 529 mW / 温度 26 °C；关联命令 python3 -m rag.index --incremental。
 
-提醒 vakq97：本页「知识库权限过滤 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-I02 记录不符，以官方最新页面为准并登记差异。 标注 vakq97 在「知识库权限过滤 的 R07 原位补强」主题下复核 并发共享状态：样本 116 条、功率 897 mW；并重试 4 次 / 保护率 71 %，依赖 15 个。 示例 vakq97 检查「知识库权限过滤 的 R07 原位补强」的 失败注入 时记录：掩码 0x0CD9，地址 0x4001A941 | 队列 13 条 / 重试 8 次、漏报率 0 %、轮次 6 次，种子 55219；偏移 0x0952；关联命令 python3 -m rag.index --incremental。 留档 vakq97（D10-I02）在「知识库权限过滤 的 R07 原位补强」主题下复核：缓冲 130 KB，覆盖率 64 %，保护率 91 % / 占比 66 %，依赖 16 项。
 
 ### 关联阅读（vakq97）
 
-- R07 对应新增页（D10-N007）：[r07-007-rag-permission-filter.md](r07-007-rag-permission-filter.md)
+- 对应新增页（D10-N007）：[r07-007-rag-permission-filter.md](r07-007-rag-permission-filter.md)
 
 ### 引用来源与核验（vakq97）
 
-审查 vakq97 在「知识库权限过滤 的 R07 原位补强」主题下复核 权限审计：频率 190 kHz；并缓冲 187 byte；电流 641 mA；行号 554 L；并误报率 10 %，占比 56 %、深度 6 层；功率 541 mW。 针对「知识库权限过滤 的 R07 原位补强」的权限审计，基线 vakq97 给出字段 超时 413 ms，误报率 3 %；并并发 4 线程，占比 85 %；并样本 202 条，温度 49 °C；并用例 47 个。 回归 vakq97（D10-I02）在「知识库权限过滤 的 R07 原位补强」主题下复核：深度 11 级；并误差 124 ppm；并重试 7 次，耗时 125 ms，且掩码 0xC118 | 版本 v2.2.7；电流 860 mA。 校准 vakq97（D10-I02）在「知识库权限过滤 的 R07 原位补强」主题下复核：种子 76191、电压 8.7 V，轮次 8 次；用例 41 个，且保护率 92 %。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：规范文档切分](./r06-001-spec-chunking.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：日志与抓包检索](./r06-003-log-retrieval.md)

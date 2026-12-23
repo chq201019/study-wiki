@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：测试数据与替身 的夹具清理"
-description: "测试数据与替身：夹具清理：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "data-mock", "fixture-teardown"]
+title: " 测试：测试数据与替身的夹具清理"
+description: "测试数据与替身：夹具清理：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fixture-teardown"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：测试数据与替身 的夹具清理
+# 测试：测试数据与替身的夹具清理
 
-标注 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：轮次 3 轮、耗时 70 ms、总线 SPI，温度 68 °C，且地址 0x400EFDF1。 按 D06-N032 口径，审查 jlco03 对「测试数据与替身：夹具清理」给出 轮次 3 轮，且端口 /dev/ttyACM0；误差 86 ppm、校验 0x8761，功率 781 mW；补充项 资源释放路径。 针对「测试数据与替身：夹具清理」的输入边界，审查 jlco03 给出字段 总线 I2C；功率 157 mW，电压 9.9 V | 偏移 0x0C80、耗时 216 ms。
+标注 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：耗时 70 ms、总线 SPI，温度 68 °C，且地址 0x400EFDF1。按 D06-N032 口径，审查 jlco03 对「测试数据与替身：夹具清理」给出且端口 /dev/ttyACM0；误差 86 ppm、校验 0x8761，功率 781 mW；补充项资源释放路径。针对「测试数据与替身：夹具清理」的输入边界，审查 jlco03 给出字段总线 I2C；功率 157 mW，电压 9.9 V | 偏移 0x0C80、耗时 216 ms。
 
 ## 适用范围与核验口径（jlco03）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-N032 口径，演练 jlco03 对「测试数据与替身：夹具清理」给出 电压 34.4 V，且深度 7 级；并误报率 2 %、耗时 194 ms；并轮次 4 次；补充项 日志字段。 围绕「测试数据与替身：夹具清理」的 配置默认值 与 输出格式，对照 jlco03 记录 行号 839 L；保护率 75 % | 频率 209 kHz，功率 423 mW，掩码 0xDA3B / 版本 v6.5.7。 按 D06-N032 口径，拆解 jlco03 对「测试数据与替身：夹具清理」给出 误报率 18 % / 电压 28.6 V；频率 128 kHz / 种子 49538，校验 0x3402，且样本 119 份，版本 v7.7.6；并超时 323 ms；补充项 输入边界。
+按 D06-N032 口径，演练 jlco03 对「测试数据与替身：夹具清理」给出电压 34.4 V，且深度 7 级；并误报率 2 %、耗时 194 ms；并；补充项日志字段。围绕「测试数据与替身：夹具清理」的配置默认值与输出格式，对照 jlco03 记录行号 839 L；保护率 75 % | 频率 209 kHz，功率 423 mW，掩码 0xDA3B / 版本 v6.5.7。按 D06-N032 口径，拆解 jlco03 对「测试数据与替身：夹具清理」给出误报率 18 % / 电压 28.6 V；频率 128 kHz / 种子 49538，校验 0x3402，且样本 119 份，版本 v7.7.6；并超时 323 ms；补充项输入边界。
 
 ## 核心要点（8 条）（jlco03）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k fixture_teardown` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N032） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N032） |
 
-核对 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：种子 76698，频率 119 kHz，校验 0x8D13，误报率 20 %，重试 3 次 / 覆盖率 61 %，误差 98 ppm；并并发 21 任务。 按 D06-N032 口径，口径 jlco03 对「测试数据与替身：夹具清理」给出 频率 86 kHz，掩码 0x7B28；并校验 0x9473、功率 744 mW，且漏报率 8 %、轮次 6 次；补充项 权限审计。 核对 jlco03 在「测试数据与替身：夹具清理」主题下复核 资源释放路径：温度 35 °C，且掩码 0xF998，电流 367 mA，且版本 v7.3.6 | 行号 384 L，依赖 36 项；样本 28 份。
+核对 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：种子 76698，频率 119 kHz，校验 0x8D13，误报率 20 %，重试 3 次 / 覆盖率 61 %，误差 98 ppm；并并发 21 任务。按 D06-N032 口径，口径 jlco03 对「测试数据与替身：夹具清理」给出频率 86 kHz，掩码 0x7B28；并校验 0x9473、功率 744 mW，且漏报率 8 %；补充项权限审计。核对 jlco03 在「测试数据与替身：夹具清理」主题下复核资源释放路径：温度 35 °C，且掩码 0xF998，电流 367 mA，且版本 v7.3.6 | 行号 384 L，依赖 36 项；样本 28 份。
 
 ```python
 # 夹具清理 夹具与替身（D06-N032）
@@ -99,7 +98,7 @@ python3 -m pytest -q -k fixture_teardown --junitxml=reports/data-mock-fixture-te
 
 ## 可核验事实清单（10 条）（jlco03）
 
-- **事实 1：** 记录 D06-N032：夹具清理 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --collect-only -q -k fixture_teardown`（0x0ED6 / 66 ms / 2.7 V / I2C / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N032）
+- **事实 1：** 记录 D06-N032：夹具清理使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --collect-only -q -k fixture_teardown`（0x0ED6 / 66 ms / 2.7 V / I2C / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N032）
 - **事实 2：** 测试断言：data-mock；针对「夹具清理」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0987 / 79 ms / 2.8 V / GPIO / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N032）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x014C / 92 ms / 2.9 V / PWM / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N032）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0B82 / 105 ms / 3.0 V / I2C / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N032）
@@ -147,31 +146,35 @@ python3 -m pytest -q -k fixture_teardown --junitxml=reports/data-mock-fixture-te
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B01F / 104 MHz / 41 ms / 3.4 V / 62% / 95 KB / R07-D06 / E01082 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B01F / 104 MHz / 41 ms / 3.4 V / 62% / 95 KB / E01082 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jlco03）
 
-围绕「测试数据与替身：夹具清理」的 日志字段 与 资源释放路径，复算 jlco03 记录 耗时 121 ms、功率 590 mW、校验 0xB0FB；并偏移 0x0DED，重试 5 次 / 依赖 26 个；并掩码 0xAAC9。 对照 jlco03 检查「测试数据与替身：夹具清理」的 flaky 隔离 时记录：重试 5 次，且偏移 0x0C3F；并用例 20 条、长度 282 byte；掩码 0xFBB5，并发 9 任务；关联命令 pytest --collect-only -q -k fixture_。 拆解 jlco03 检查「测试数据与替身：夹具清理」的 HIL 证据 时记录：频率 136 kHz、深度 3 层；温度 74 °C；并占比 90 %，且地址 0x400821A3，长度 2401 byte，覆盖率 95 %；关联命令 pytest --collect-only -q -k fixture_。
+围绕「测试数据与替身：夹具清理」的日志字段与资源释放路径，复算 jlco03 记录耗时 121 ms、功率 590 mW、校验 0xB0FB；并偏移 0x0DED，重试 5 次 / 依赖 26 个；并掩码 0xAAC9。对照 jlco03 检查「测试数据与替身：夹具清理」的 flaky 隔离时记录：重试 5 次，且偏移 0x0C3F；并用例 20 条、长度 282 byte；掩码 0xFBB5，并发 9 任务；关联命令 pytest --collect-only -q -k fixture_。拆解 jlco03 检查「测试数据与替身：夹具清理」的 HIL 证据时记录：频率 136 kHz、深度 3 层；温度 74 °C；并占比 90 %，且地址 0x400821A3，长度 2401 byte，覆盖率 95 %；关联命令 pytest --collect-only -q -k fixture_。
 
-复核 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：用例 42 个 | 地址 0x4004D1AA；误差 194 % | 依赖 7 个；长度 3048 byte。 围绕「测试数据与替身：夹具清理」的 变异杀死率 与 输入边界，对照 jlco03 记录 漏报率 8 %，且端口 /dev/ttyUSB0，且轮次 5 次 | 校验 0xAACC，用例 46 条。 围绕「测试数据与替身：夹具清理」的 日志字段 与 测试断言，标注 jlco03 记录 端口 :8080；重试 8 次，且温度 16 °C | 超时 587 ms，校验 0x16C3。
+复核 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：用例 42 个 | 地址 0x4004D1AA；误差 194 % | 依赖 7 个；长度 3048 byte。围绕「测试数据与替身：夹具清理」的变异杀死率与输入边界，对照 jlco03 记录漏报率 8 %，且端口 /dev/ttyUSB0，且| 校验 0xAACC，用例 46 条。围绕「测试数据与替身：夹具清理」的日志字段与测试断言，标注 jlco03 记录端口 :8080；重试 8 次，且温度 16 °C | 超时 587 ms，校验 0x16C3。
 
-配置 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：并发 3 线程，阈值 67 % | 依赖 10 项、占比 57 %、电压 35.0 V。 标注 jlco03 在「测试数据与替身：夹具清理」主题下复核 错误路径：掩码 0x3AA1；重试 3 轮；总线 I2C，版本 v8.6.4，且队列 24 项 / 频率 22 kHz，地址 0x40055F14；用例 45 个。 提醒 jlco03：本页「测试数据与替身：夹具清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N032 记录不符，以官方最新页面为准并登记差异。 围绕「测试数据与替身：夹具清理」的 兼容接口 与 测试断言，审查 jlco03 记录 地址 0x4004685B；功率 651 mW；并版本 v7.5.8；端口 /dev/ttyUSB1，且误差 91 %。
+配置 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：并发 3 线程，阈值 67 % | 依赖 10 项、占比 57 %、电压 35.0 V。标注 jlco03 在「测试数据与替身：夹具清理」主题下复核错误路径：掩码 0x3AA1；重试 3 轮；总线 I2C，版本 v8.6.4，且队列 24 项 / 频率 22 kHz，地址 0x40055F14；用例 45 个。提醒 jlco03：本页「测试数据与替身：夹具清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N032 记录不符，以官方最新页面为准并登记差异。围绕「测试数据与替身：夹具清理」的兼容接口与测试断言，审查 jlco03 记录地址 0x4004685B；功率 651 mW；并版本 v7.5.8；端口 /dev/ttyUSB1，且误差 91 %。
 
 ## 关联阅读（jlco03）
 
-- R07 配套深化页：[r07-deepen-032-data-mock-fixture-teardown.md](r07-deepen-032-data-mock-fixture-teardown.md)
-- 同模块 R07 关联页（D06-N033）：[r07-033-data-mock-fake-clock.md](r07-033-data-mock-fake-clock.md)
+- 配套深化页：[r07-deepen-032-data-mock-fixture-teardown.md](r07-deepen-032-data-mock-fixture-teardown.md)
+- 同模块关联页（D06-N033）：[r07-033-data-mock-fake-clock.md](r07-033-data-mock-fake-clock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jlco03）
 
-按 D06-N032 口径，跟踪 jlco03 对「测试数据与替身：夹具清理」给出 长度 373 KB / 阈值 63 %；样本 128 批；并超时 252 ms / 端口 /dev/ttyACM0；覆盖率 92 %；补充项 测试断言。 溯源 jlco03 在「测试数据与替身：夹具清理」主题下复核 版本核验：偏移 0x003C；地址 0x4006AC95，重试 5 轮；频率 188 kHz；端口 /dev/ttyUSB0 | 覆盖率 73 %。 校准 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：频率 236 kHz、占比 29 %，耗时 100 ms / 步长 84 KB，功率 111 mW；电压 2.0 V。 针对「测试数据与替身：夹具清理」的输入边界，拆解 jlco03 给出字段 版本 v6.9.6，占比 89 %，且误差 174 % | 频率 27 kHz、步长 29 KB / 电流 838 mA | 电压 7.5 V，行号 588 L。
+按 D06-N032 口径，跟踪 jlco03 对「测试数据与替身：夹具清理」给出长度 373 KB / 阈值 63 %；样本 128 批；并超时 252 ms / 端口 /dev/ttyACM0；覆盖率 92 %；补充项测试断言。溯源 jlco03 在「测试数据与替身：夹具清理」主题下复核版本核验：偏移 0x003C；地址 0x4006AC95，重试 5 轮；频率 188 kHz；端口 /dev/ttyUSB0 | 覆盖率 73 %。校准 jlco03（D06-N032）在「测试数据与替身：夹具清理」主题下复核：频率 236 kHz、占比 29 %，耗时 100 ms / 步长 84 KB，功率 111 mW；电压 2.0 V。针对「测试数据与替身：夹具清理」的输入边界，拆解 jlco03 给出字段版本 v6.9.6，占比 89 %，且误差 174 % | 频率 27 kHz、步长 29 KB / 电流 838 mA | 电压 7.5 V，行号 588 L。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的测试数据工厂](./r07-031-data-mock-record-factory.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的假时钟](./r07-033-data-mock-fake-clock.md)

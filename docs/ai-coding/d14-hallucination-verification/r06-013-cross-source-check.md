@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：多来源交叉核验"
-description: "多来源交叉核验：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "cross"]
+description: "多来源交叉核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "cross"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：多来源交叉核验
 
-核对 lqjo97：电压 2.0 V，校验 0x4D11，重试 1 轮，电流 204 mA。 核对 lqjo97：频率 54 kHz，掩码 0x89B5，功率 322 mW，校验 0x7FFE，样本 44 组；主题 多来源交叉核验。 验收 lqjo97：电压 2.5 V、接口 CAN、校验 0xE0A3、超时 527 ms。
+核对 lqjo97：电压 2.0 V，校验 0x4D11，重试 1 轮，电流 204 mA。核对 lqjo97：频率 54 kHz，掩码 0x89B5，功率 322 mW，校验 0x7FFE，样本 44 组；主题多来源交叉核验。验收 lqjo97：电压 2.5 V、接口 CAN、校验 0xE0A3、超时 527 ms。
 
 ## 适用范围与核验口径（dtshsi）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 lqjo97：总线 SPI，时钟 211 MHz，校验 0xE0A3，样本 92 份，接口 PWM，步长 22 KB。 记录 lqjo97：阈值 79 %，电流 549 mA，偏移 0x1AC7，超时 473 ms，掩码 0x5BE5。 归档 lqjo97：步长 34 KB，样本 61 份，频率 692 kHz，超时 199 ms。
+基线 lqjo97：总线 SPI，时钟 211 MHz，校验 0xE0A3，样本 92 份，接口 PWM，步长 22 KB。记录 lqjo97：阈值 79 %，电流 549 mA，偏移 0x1AC7，超时 473 ms，掩码 0x5BE5。归档 lqjo97：步长 34 KB，样本 61 份，频率 692 kHz，超时 199 ms。
 
 ## 核心要点（8 条）（dtshsi）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-013） |
 | `python3 -m verify.claims --topic cross-source-check --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-013） |
 
-核对 lqjo97：总线 CAN，温度 25 °C，校验 0xE0A3，时钟 189 MHz，功率 464 mW，电流 819 mA。 核对 lqjo97：电流 566 mA，超时 51 ms，步长 4 B，样本 58 组，接口 PWM。 示例 lqjo97：时钟 225 MHz；超时 150 ms；功率 470 mW；步长 45 B；样本 63 条。
+核对 lqjo97：总线 CAN，温度 25 °C，校验 0xE0A3，时钟 189 MHz，功率 464 mW，电流 819 mA。核对 lqjo97：电流 566 mA，超时 51 ms，步长 4 B，样本 58 组，接口 PWM。示例 lqjo97：时钟 225 MHz；超时 150 ms；功率 470 mW；步长 45 B；样本 63 条。
 
 ```python
 # 主题：多来源交叉核验（D14-new-013）
@@ -142,26 +141,30 @@ echo "claims checked for D14-new-013: 27"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030E6 / 40 MHz / 240 ms / 3.4 V / 76% / 294 KB / R06-D14 / E0921 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030E6 / 40 MHz / 240 ms / 3.4 V / 76% / 294 KB / E0921 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dtshsi）
 
-验收 lqjo97：步长 53 B，重试 6 次，掩码 0xD83C，总线 PWM。 样例 lqjo97：样本 65 组、偏移 0x9D2A、阈值 72 %、时钟 197 MHz、电压 2.9 V、电流 808 mA。 样例 lqjo97：功率 685 mW；电压 2.2 V；重试 5 次；温度 50 °C；命令 curl -sI https://docs.example/register。
+验收 lqjo97：步长 53 B，重试 6 次，掩码 0xD83C，总线 PWM。样例 lqjo97：样本 65 组、偏移 0x9D2A、阈值 72 %、时钟 197 MHz、电压 2.9 V、电流 808 mA。样例 lqjo97：功率 685 mW；电压 2.2 V；重试 5 次；温度 50 °C；命令 curl -sI https://docs.example/register。
 
-对照 lqjo97：重试 5 轮；电流 318 mA；功率 499 mW；超时 404 ms；温度 32 °C。 核对 lqjo97：掩码 0x65BF、时钟 125 MHz、总线 ADC、电压 3.5 V、偏移 0x4D4E、功率 442 mW。 复核 lqjo97：电流 66 mA，接口 UART，掩码 0xD83C，功率 589 mW，偏移 0x4D4E，步长 9 KB。
+对照 lqjo97：重试 5 轮；电流 318 mA；功率 499 mW；超时 404 ms；温度 32 °C。核对 lqjo97：掩码 0x65BF、时钟 125 MHz、总线 ADC、电压 3.5 V、偏移 0x4D4E、功率 442 mW。复核 lqjo97：电流 66 mA，接口 UART，掩码 0xD83C，功率 589 mW，偏移 0x4D4E，步长 9 KB。
 
-验收 lqjo97：校验 0xC4CF；步长 13 KB；重试 8 轮；超时 509 ms。 复核 lqjo97：时钟 208 MHz、接口 UART、步长 44 KB、电压 3.3 V、功率 318 mW。 记录 lqjo97：样本 114 份；电流 27 mA；重试 5 轮；掩码 0x5562；电压 3.5 V。 记录 lqjo97：总线 UART，样本 65 条，偏移 0x1AC7，接口 GPIO，电压 2.0 V。 核对 lqjo97：校验 0xC4CF；频率 59 kHz；功率 392 mW；温度 64 °C。
+验收 lqjo97：校验 0xC4CF；步长 13 KB；重试 8 轮；超时 509 ms。复核 lqjo97：时钟 208 MHz、接口 UART、步长 44 KB、电压 3.3 V、功率 318 mW。记录 lqjo97：样本 114 份；电流 27 mA；重试 5 轮；掩码 0x5562；电压 3.5 V。记录 lqjo97：总线 UART，样本 65 条，偏移 0x1AC7，接口 GPIO，电压 2.0 V。核对 lqjo97：校验 0xC4CF；频率 59 kHz；功率 392 mW；温度 64 °C。
 
 ## 关联阅读（dtshsi）
 
-- 同模块 R06 关联页（D14-new-009）：[r06-009-cli-flag.md](r06-009-cli-flag.md)
+- 同模块关联页（D14-new-009）：[r06-009-cli-flag.md](r06-009-cli-flag.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dtshsi）
 
-基线 lqjo97：偏移 0xFBDC；阈值 76 %；校验 0xE0A3；功率 516 mW；超时 499 ms；总线 CAN。 基线 lqjo97：温度 60 °C、电流 717 mA、步长 4 B、样本 26 份、偏移 0x4D4E、重试 3 轮。 记录 lqjo97：步长 10 B；电流 892 mA；偏移 0x1AC7；温度 40 °C；电压 2.3 V。 跟踪 lqjo97：步长 18 B；重试 6 次；电压 3.0 V；偏移 0xC0A6；时钟 192 MHz；电流 548 mA。 提醒 lqjo97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多来源交叉核验」记录不符以官方最新页面为准。 核对 lqjo97：记录 D14-new-013 的主题为「多来源交叉核验」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+基线 lqjo97：偏移 0xFBDC；阈值 76 %；校验 0xE0A3；功率 516 mW；超时 499 ms；总线 CAN。基线 lqjo97：温度 60 °C、电流 717 mA、步长 4 B、样本 26 份、偏移 0x4D4E、重试 3 轮。记录 lqjo97：步长 10 B；电流 892 mA；偏移 0x1AC7；温度 40 °C；电压 2.3 V。跟踪 lqjo97：步长 18 B；重试 6 次；电压 3.0 V；偏移 0xC0A6；时钟 192 MHz；电流 548 mA。提醒 lqjo97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多来源交叉核验」记录不符以官方最新页面为准。核对 lqjo97：记录 D14-new-013 的主题为「多来源交叉核验」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：并发安全断言](./r06-012-concurrency-claim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：寄存器地址与位域—— 失败案例、复现验证与清单](./r06-deepen-001-register-address.md)

@@ -1,6 +1,6 @@
 ---
-title: "跨平台外设/寄存器对照｜STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时序（STM32F4 ↔ 树莓派 5 · R08-006）"
-description: "STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时序；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、双平台对照表与媒体差异表、双侧代码、易错边界与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "跨平台外设/寄存器对照｜STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时序（STM32F4 ↔ 树莓派 5）"
+description: "STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时序；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、双平台对照表与媒体差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-peripheral"
   - "spi-lcd"
   - "topic/spi-lcd"
-  - "round/r08"
   - "i2s"
   - "audio"
   - "camera"
@@ -18,10 +17,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-peripheral"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "STM32F4 (STM32F407VGT6) ↔ 树莓派 5 (Raspberry Pi 5 (8GB)) / R08 跨平台"
+applies_to: "STM32F4 (STM32F407VGT6) ↔ 树莓派 5 (Raspberry Pi 5 (8GB)) / 跨平台"
 sources:
   - "STM32F4 官方数据手册与参考手册（ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册，2026-12-17 核验）"
   - "树莓派 5 官方数据手册与参考手册（Raspberry Pi Documentation（config.txt/DRM/V4L2/ALSA，按板型，2026-12 核验），2026-12-17 核验）"
@@ -29,64 +27,64 @@ sources:
   - "树莓派 5 官方 SDK 与驱动文档（Raspberry Pi OS 12 Bookworm / Ubuntu 24.04 / raspi-utils（按板型），显示/音频/摄像头/边缘 AI 章节）"
 ---
 
-# 跨平台外设/寄存器对照｜STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时序（STM32F4 ↔ 树莓派 5 · R08-006）
+# 跨平台外设/寄存器对照｜STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时序（STM32F4 ↔ 树莓派 5）
 
-> **适用型号/版本**：STM32F4 ↔ 树莓派 5（代表：STM32F4 ↔ 树莓派 5）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-006 ｜ **本页**：R08-006-cross-peripheral-api-spi-lcd
+> **适用型号/版本**：STM32F4 ↔ 树莓派 5（代表：STM32F4 ↔ 树莓派 5）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：STM32F4 ↔ 树莓派 5（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz） / ARM64 BCM2712 四核 Cortex-A76 2.4 GHz + RP1 I/O 控制器（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 内存与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） / 4/8/16 GB LPDDR4X；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册 / Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt）（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 SPI/I2C 屏与触摸：TFT 复位与上电时序（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 能力口径 A：STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 能力口径 B：树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 表型/平台组：API 对照（cross-platform / cross-peripheral）（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 核验日期：2026-12-17（本页 R08-006-cross-peripheral-api-spi-lcd）
-- 本页编号：R08-006-cross-peripheral-api-spi-lcd
+- 适用型号：STM32F4 ↔ 树莓派 5（本页）
+- 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz） / ARM64 BCM2712 四核 Cortex-A76 2.4 GHz + RP1 I/O 控制器（本页）
+- 内存与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） / 4/8/16 GB LPDDR4X；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils（本页）
+- 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册 / Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt）（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 SPI/I2C 屏与触摸：TFT 复位与上电时序（本页）
+- 能力口径 A：STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制（本页）
+- 能力口径 B：树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线（本页）
+- 表型/平台组：API 对照（cross-platform / cross-peripheral）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「TFT 复位与上电时序」，本表对照 STM32F4 与 树莓派 5 的 SPI/I2C 屏与触摸 差异：STM32F4 侧重 STM32F4 的 SPI 屏采用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制，树莓派 5 侧重 LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动；首先锁定焦点 SPI1_CR2 与 /dev/i2c-1（本表 R08-006-cross-peripheral-api-spi-lcd）。
-2. SPI 屏/触摸对照：STM32F4 为 STM32F4 的 SPI 屏运用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；树莓派 5 为 树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用相应总线；查验分辨率、触摸 I2C 地址与刷新缓冲（本篇 R08-006-cross-peripheral-api-spi-lcd）。
-3. 音频对照：STM32F4 为 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；树莓派 5 为 树莓派 5 音频通过 ALSA 输出（HDMI/3.5mm/I2S HAT），I2S 走 40-pin GPIO18–21（PCM_CLK/FS/DIN/DOUT），需在 config.txt 启用相应 dtoverlay；查验采样率、位深、时钟与缓冲区（本表 R08-006-cross-peripheral-api-spi-lcd）。
-4. 摄像头对照：STM32F4 为 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 设置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节设置；树莓派 5 为 树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理；查验接口时序、I2C 设置与帧缓冲（本篇 R08-006-cross-peripheral-api-spi-lcd） 复现向量：SPI 时钟 6621 kHz，I2C 地址 0x33。（本页 R08-006-cross-peripheral-api-spi-lcd）。
-5. 显示对照：STM32F4 为 STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序设置 HSYNC/VSYNC/DE/PCLK 与图层；树莓派 5 为 树莓派 5 显示输出走 KMS/DRM（vc4/vc4_hdmi 等 KMS 驱动，按板型），40-pin 排针可接 SPI/I2C 小屏（dtoverlay=st7789v 等），DSI 屏按板型与官方文档启用；复核显示控制器/SPI 屏刷新与背光控制（本篇 R08-006-cross-peripheral-api-spi-lcd）。
-6. 边缘 AI 对照：STM32F4 为 STM32F4 边缘 AI 使用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，采用定时器/PITM 或 DWT 计数器测量推理耗时；树莓派 5 为 树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；比对模型格式、量化、张量池与推理时延（本篇 R08-006-cross-peripheral-api-spi-lcd）。
-7. 寄存器与状态回读：STM32F4 优先查 SPI1_SR，树莓派 5 优先查 spidev 设备树节点；对照 HAL_I2C_Mem_Write() 与 libgpiod gpioset/gpioget 的返回值（本表 R08-006-cross-peripheral-api-spi-lcd） 复现向量：分辨率 512×256，帧率目标 7 fps。（本页 R08-006-cross-peripheral-api-spi-lcd）。
-8. 可复现命令对照：STM32F4 执行 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake`；树莓派 5 执行 `spidev_test -D /dev/spidev0.0 -v`；留存两侧输出与版本号（本表 R08-006-cross-peripheral-api-spi-lcd） 复现向量：音频采样 22050 Hz，重试 3 次。（本页 R08-006-cross-peripheral-api-spi-lcd）。
-9. 错误码对照：STM32F4 关注 HAL_SPI_Transmit 返回 HAL_TIMEOUT；树莓派 5 关注 i2cdetect 看不到设备（上拉/地址/复用）；优先断电测电平/接线，再按日志或寄存器定位（本表 R08-006-cross-peripheral-api-spi-lcd）。
-10. 接线与引脚对照：STM32F4 查验 PB0/PB1（TIM3_CH3/CH4/TIM1_CH2N/3N）；树莓派 5 查验 物理 32/33：GPIO12/GPIO13（PWM0/PWM1）；注意电平、上拉与共地差异（本表 R08-006-cross-peripheral-api-spi-lcd） 复现向量：张量池 64 KB，超时 1814 ms，标签 4A1803。（本页 R08-006-cross-peripheral-api-spi-lcd）。
-11. 迁移动作：把 STM32F4 的 HAL_I2C_Mem_Write() 改写为 树莓派 5 的 libgpiod gpioset/gpioget，保留最小回归用例（本篇 R08-006-cross-peripheral-api-spi-lcd）。
-12. 验收：在 树莓派 5 侧按「TFT 复位与上电时序」完成 SPI 屏/音频/摄像头/显示/边缘 AI 最小用例，并与 STM32F4 实测对比，留存 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 版本与波形/图像/日志（本表 R08-006-cross-peripheral-api-spi-lcd）。
+1. 围绕「TFT 复位与上电时序」，本表对照 STM32F4 与树莓派 5 的 SPI/I2C 屏与触摸差异：STM32F4 侧重 STM32F4 的 SPI 屏采用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制，树莓派 5 侧重 LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动；首先锁定焦点 SPI1_CR2 与 /dev/i2c-1（本表）。
+2. SPI 屏/触摸对照：STM32F4 为 STM32F4 的 SPI 屏运用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；树莓派 5 为树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用相应总线；查验分辨率、触摸 I2C 地址与刷新缓冲（本篇）。
+3. 音频对照：STM32F4 为 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；树莓派 5 为树莓派 5 音频通过 ALSA 输出（HDMI/3.5mm/I2S HAT），I2S 走 40-pin GPIO18–21（PCM_CLK/FS/DIN/DOUT），需在 config.txt 启用相应 dtoverlay；查验采样率、位深、时钟与缓冲区（本表）。
+4. 摄像头对照：STM32F4 为 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 设置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节设置；树莓派 5 为树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理；查验接口时序、I2C 设置与帧缓冲（本篇） 复现向量：SPI 时钟 6621 kHz，I2C 地址 0x33。（本页）。
+5. 显示对照：STM32F4 为 STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序设置 HSYNC/VSYNC/DE/PCLK 与图层；树莓派 5 为树莓派 5 显示输出走 KMS/DRM（vc4/vc4_hdmi 等 KMS 驱动，按板型），40-pin 排针可接 SPI/I2C 小屏（dtoverlay=st7789v 等），DSI 屏按板型与官方文档启用；复核显示控制器/SPI 屏刷新与背光控制（本篇）。
+6. 边缘 AI 对照：STM32F4 为 STM32F4 边缘 AI 使用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，采用定时器/PITM 或 DWT 计数器测量推理耗时；树莓派 5 为树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；比对模型格式、量化、张量池与推理时延（本篇）。
+7. 寄存器与状态回读：STM32F4 优先查 SPI1_SR，树莓派 5 优先查 spidev 设备树节点；对照 HAL_I2C_Mem_Write 与 libgpiod gpioset/gpioget 的返回值（本表） 复现向量：分辨率 512×256，帧率目标 7 fps。（本页）。
+8. 可复现命令对照：STM32F4 执行 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake`；树莓派 5 执行 `spidev_test -D /dev/spidev0.0 -v`；留存两侧输出与版本号（本表） 复现向量：音频采样 22050 Hz，重试 3 次。（本页）。
+9. 错误码对照：STM32F4 关注 HAL_SPI_Transmit 返回 HAL_TIMEOUT；树莓派 5 关注 i2cdetect 看不到设备（上拉/地址/复用）；优先断电测电平/接线，再按日志或寄存器定位（本表）。
+10. 接线与引脚对照：STM32F4 查验 PB0/PB1（TIM3_CH3/CH4/TIM1_CH2N/3N）；树莓派 5 查验物理 32/33：GPIO12/GPIO13（PWM0/PWM1）；注意电平、上拉与共地差异（本表） 复现向量：张量池 64 KB，超时 1814 ms，标签 4A1803。（本页）。
+11. 迁移动作：把 STM32F4 的 HAL_I2C_Mem_Write 改写为树莓派 5 的 libgpiod gpioset/gpioget，保留最小回归用例（本篇）。
+12. 验收：在树莓派 5 侧按「TFT 复位与上电时序」完成 SPI 屏/音频/摄像头/显示/边缘 AI 最小用例，并与 STM32F4 实测对比，留存 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 版本与波形/图像/日志（本表）。
 
 ## 对照表
 
 | 对照维度 | STM32F4 做法/事实 | 树莓派 5 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SPI 屏/触摸 API | STM32F4：HAL_SPI_Transmit_DMA() | 树莓派 5：i2cdetect -y 1 | STM32F4 侧重 STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；树莓派 5 侧重 树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线；对照两侧寄存器/命令后再在 树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
-| 音频采样/播放 API | STM32F4：HAL_SAI_Receive_DMA() | 树莓派 5：aplay -D hw:1,0 | STM32F4 侧重 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；树莓派 5 侧重 录音用 USB 麦克风或 I2S MEMS 麦；对照两侧寄存器/命令后再在 树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
-| 摄像头采集 API | STM32F4：HAL_DCMI_Resume() | 树莓派 5：v4l2-ctl --stream-mmap | STM32F4 侧重 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置；树莓派 5 侧重 树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理；对照两侧寄存器/命令后再在 树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
-| 显示刷新/背光 API | STM32F4：HAL_DMA2D_Start() | 树莓派 5：spidev 写屏 | STM32F4 侧重 小尺寸屏仍可用 SPI/I2C；树莓派 5 侧重 背光由 GPIO/PWM 或屏模组控制；对照两侧寄存器/命令后再在 树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
-| 边缘 AI 推理/张量 API | STM32F4：DWT_CYCCNT | 树莓派 5：v4l2-ctl --stream-mmap | STM32F4 侧重 STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时；树莓派 5 侧重 树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；对照两侧寄存器/命令后再在 树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
+| SPI 屏/触摸 API | STM32F4：HAL_SPI_Transmit_DMA | 树莓派 5：i2cdetect -y 1 | STM32F4 侧重 STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；树莓派 5 侧重树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线；对照两侧寄存器/命令后再在树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
+| 音频采样/播放 API | STM32F4：HAL_SAI_Receive_DMA | 树莓派 5：aplay -D hw:1,0 | STM32F4 侧重 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；树莓派 5 侧重录音用 USB 麦克风或 I2S MEMS 麦；对照两侧寄存器/命令后再在树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
+| 摄像头采集 API | STM32F4：HAL_DCMI_Resume | 树莓派 5：v4l2-ctl --stream-mmap | STM32F4 侧重 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置；树莓派 5 侧重树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理；对照两侧寄存器/命令后再在树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
+| 显示刷新/背光 API | STM32F4：HAL_DMA2D_Start | 树莓派 5：spidev 写屏 | STM32F4 侧重小尺寸屏仍可用 SPI/I2C；树莓派 5 侧重背光由 GPIO/PWM 或屏模组控制；对照两侧寄存器/命令后再在树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
+| 边缘 AI 推理/张量 API | STM32F4：DWT_CYCCNT | 树莓派 5：v4l2-ctl --stream-mmap | STM32F4 侧重 STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时；树莓派 5 侧重树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；对照两侧寄存器/命令后再在树莓派 5 侧跑最小验证（TFT 复位与上电时序） |
 
 ## 显示/音频/摄像头/边缘 AI 差异对照
 
 | 显示/音频/摄像头/边缘 AI 主题维度 | STM32F4 事实 | 树莓派 5 事实 | 差异与验证动作 |
 | --- | --- | --- | --- |
-| SPI 屏与触摸 | STM32F4：STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | 树莓派 5：树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线 | 对照 SPI/I2C 屏总线、分辨率、触摸与驱动初始化迁移并回读显示（TFT 复位与上电时序，R08-006） |
-| 音频接口与采样 | STM32F4：STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec | 树莓派 5：树莓派 5 音频通过 ALSA 输出（HDMI/3.5mm/I2S HAT），I2S 走 40-pin GPIO18–21（PCM_CLK/FS/DIN/DOUT），需在 config.txt 启用对应 dtoverlay | 核对音频时钟、采样率、位深与 DMA 缓冲配置并做回环测试（TFT 复位与上电时序，R08-006） |
-| 摄像头采集 | STM32F4：STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置 | 树莓派 5：树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理 | 对照摄像头接口、I2C 配置、帧缓冲与帧率验证（TFT 复位与上电时序，R08-006） |
-| 显示输出与图形 | STM32F4：STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序配置 HSYNC/VSYNC/DE/PCLK 与图层 | 树莓派 5：树莓派 5 显示输出走 KMS/DRM（vc4/vc4_hdmi 等 KMS 驱动，按板型），40-pin 排针可接 SPI/I2C 小屏（dtoverlay=st7789v 等），DSI 屏按板型与官方文档启用 | 比较显示刷新、帧缓冲、背光与图形加速能力（TFT 复位与上电时序，R08-006） |
-| 边缘 AI 推理 | STM32F4：STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | 树莓派 5：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接 | 对照模型格式、量化、运行时与推理时延/内存（TFT 复位与上电时序，R08-006） |
+| SPI 屏与触摸 | STM32F4：STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | 树莓派 5：树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线 | 对照 SPI/I2C 屏总线、分辨率、触摸与驱动初始化迁移并回读显示（TFT 复位与上电时序） |
+| 音频接口与采样 | STM32F4：STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec | 树莓派 5：树莓派 5 音频通过 ALSA 输出（HDMI/3.5mm/I2S HAT），I2S 走 40-pin GPIO18–21（PCM_CLK/FS/DIN/DOUT），需在 config.txt 启用对应 dtoverlay | 核对音频时钟、采样率、位深与 DMA 缓冲配置并做回环测试（TFT 复位与上电时序） |
+| 摄像头采集 | STM32F4：STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置 | 树莓派 5：树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理 | 对照摄像头接口、I2C 配置、帧缓冲与帧率验证（TFT 复位与上电时序） |
+| 显示输出与图形 | STM32F4：STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序配置 HSYNC/VSYNC/DE/PCLK 与图层 | 树莓派 5：树莓派 5 显示输出走 KMS/DRM（vc4/vc4_hdmi 等 KMS 驱动，按板型），40-pin 排针可接 SPI/I2C 小屏（dtoverlay=st7789v 等），DSI 屏按板型与官方文档启用 | 比较显示刷新、帧缓冲、背光与图形加速能力（TFT 复位与上电时序） |
+| 边缘 AI 推理 | STM32F4：STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | 树莓派 5：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接 | 对照模型格式、量化、运行时与推理时延/内存（TFT 复位与上电时序） |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* R08-006-stm32-f4-api-spi-lcd | TFT 复位与上电时序 */
+/*  | TFT 复位与上电时序 */
 #include "stm32f4xx_hal.h"
 SPI_HandleTypeDef hspi1;
 void r08_panel_cmd(void) {
@@ -101,10 +99,10 @@ void r08_panel_cmd(void) {
 ### STM32F4 侧片段
 
 ```bash
-# R08-006 | STM32F4 | spi-lcd | TFT 复位与上电时序
+#  | STM32F4 | spi-lcd | TFT 复位与上电时序
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo "R08-006 verify done"
+echo " verify done"
 
 ```
 
@@ -112,55 +110,55 @@ echo "R08-006 verify done"
 
 ```bash
 #!/bin/sh
-# R08-006 | 树莓派 5 | TFT 复位与上电时序
+#  | 树莓派 5 | TFT 复位与上电时序
 set -eu
 spidev_test -D /dev/spidev0.0 -v
 i2cdetect -y 1
 gpiodetect
-echo "R08-006 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-本篇面向 STM32F4 ↔ 树莓派 5（STM32F4 ↔ 树莓派 5）的「TFT 复位与上电时序」场景，首先锁定焦点接口 物理 1/17：3.3V 与 Permission denied（用户不在 spi/i2c/gpio 组），再按对照表查验 SPI 屏、音频、摄像头、显示与边缘 AI 五域复验点（本篇 R08-006-cross-peripheral-api-spi-lcd）。 本表为跨平台对照，涉及 STM32F4 与 树莓派 5；迁移前首先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步复验；宜首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R08-006 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号 R08-006-cross-peripheral-api-spi-lcd）。
+本篇面向 STM32F4 ↔ 树莓派 5（STM32F4 ↔ 树莓派 5）的「TFT 复位与上电时序」场景，首先锁定焦点接口物理 1/17：3.3V 与 Permission denied（用户不在 spi/i2c/gpio 组），再按对照表查验 SPI 屏、音频、摄像头、显示与边缘 AI 五域复验点（本篇）。本表为跨平台对照，涉及 STM32F4 与树莓派 5；迁移前首先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步复验；宜首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- spidev 打开失败（overlay 未启用或权限不足）（本表 R08-006-cross-peripheral-api-spi-lcd 观察项）
-- i2cdetect 看不到设备（上拉/地址/复用）（本篇 R08-006-cross-peripheral-api-spi-lcd 观察项）
-- 白屏（CS/DC/RST 或复位时序）（本表 R08-006-cross-peripheral-api-spi-lcd 观察项）
-- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；树莓派 5：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 物理 1/17：3.3V 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册复核，实板异常优先断电量测再上电（本表 R08-006-cross-peripheral-api-spi-lcd）
-- 版本边界：R08-006-cross-peripheral-api-spi-lcd 以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R08-006-cross-peripheral-api-spi-lcd）
+- spidev 打开失败（overlay 未启用或权限不足）（本表观察项）
+- i2cdetect 看不到设备（上拉/地址/复用）（本篇观察项）
+- 白屏（CS/DC/RST 或复位时序）（本表观察项）
+- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；树莓派 5：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点物理 1/17：3.3V 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册复核，实板异常优先断电量测再上电（本表）
+- 版本边界：以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 STM32F4 与 树莓派 5；迁移前先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步验证；本页 R08-006-cross-peripheral-api-spi-lcd 先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
+- 本表为跨平台对照，涉及 STM32F4 与树莓派 5；迁移前先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步验证；本页先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
 
-## 从 STM32F4 平台迁到 树莓派 5 平台（5 步）
+## 从 STM32F4 平台迁到树莓派 5 平台（5 步）
 
-- 步骤 1（引脚/调试/电平/供电）：核对 STM32F4 与 树莓派 5 的引脚/调试接口/电平/供电，建立引脚对照表，标出 物理 1/17：3.3V 与 Permission denied（用户不在 spi/i2c/gpio 组） 的目标接口差异（R08-006-cross-peripheral-api-spi-lcd）。
-- 步骤 2（显示/音频/摄像头控制器与寄存器）：把源侧 /dev/i2c-1 改写为目标侧对应寄存器，重排 SPI 屏/音频/摄像头时钟、分辨率与采样率并回读验证（R08-006-cross-peripheral-api-spi-lcd）。
-- 步骤 3（SPI 屏/音频/摄像头 API 与命令）：把源侧 i2cdetect -y 1 改写为目标侧 libgpiod gpioset/gpioget，重写屏/音频/摄像头初始化与错误恢复（R08-006-cross-peripheral-api-spi-lcd）。
-- 步骤 4（工具链/实测/定位）：按目标侧 `spidev_test -D /dev/spidev0.0 -v` 构建/烧录/运行，用串口日志/逻辑分析仪/示波器/测试图验证显示、音频与摄像头（R08-006-cross-peripheral-api-spi-lcd）。
-- 步骤 5（回归验收）：依次验证 SPI 屏刷新与触摸、音频回环、摄像头帧率、显示输出与边缘 AI 推理时延/内存，记录 树莓派 5 版本、实测数据与遗留差异（R08-006-cross-peripheral-api-spi-lcd）。
+- 步骤 1（引脚/调试/电平/供电）：核对 STM32F4 与树莓派 5 的引脚/调试接口/电平/供电，建立引脚对照表，标出物理 1/17：3.3V 与 Permission denied（用户不在 spi/i2c/gpio 组） 的目标接口差异。
+- 步骤 2（显示/音频/摄像头控制器与寄存器）：把源侧 /dev/i2c-1 改写为目标侧对应寄存器，重排 SPI 屏/音频/摄像头时钟、分辨率与采样率并回读验证。
+- 步骤 3（SPI 屏/音频/摄像头 API 与命令）：把源侧 i2cdetect -y 1 改写为目标侧 libgpiod gpioset/gpioget，重写屏/音频/摄像头初始化与错误恢复。
+- 步骤 4（工具链/实测/定位）：按目标侧 `spidev_test -D /dev/spidev0.0 -v` 构建/烧录/运行，用串口日志/逻辑分析仪/示波器/测试图验证显示、音频与摄像头。
+- 步骤 5（回归验收）：依次验证 SPI 屏刷新与触摸、音频回环、摄像头帧率、显示输出与边缘 AI 推理时延/内存，记录树莓派 5 版本、实测数据与遗留差异。
 
-## R08 媒体实作任务单（R08-006）
+## 媒体实作任务单
 
-- 任务 A（STM32F4 ↔ 树莓派 5）：围绕「TFT 复位与上电时序」在 物理 1/17：3.3V 上搭建最小复验，留存 `gpioinfo` 的输出，并回读 `spidev 设备树节点`（R08-006-cross-peripheral-api-spi-lcd）。
-- 任务 B：以 Permission denied（用户不在 spi/i2c/gpio 组） 作交叉查验，对照 `i2c-dev 设备树节点` 与 `物理 1/17：3.3V` 查验电平/上拉/时钟/分辨率/采样率，记下 R08-006 实测数据与日志（R08-006-cross-peripheral-api-spi-lcd）。
-- 任务 C：构造「i2cdetect 看不到设备（上拉/地址/复用）」边界场景，按本篇定位步骤排查并用 `ls /dev/spidev* /dev/i2c-*` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-006-cross-peripheral-api-spi-lcd）。
-- 验收留存：型号 STM32F4 ↔ 树莓派 5｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：SPI/I2C 屏与触摸（交叉五类媒体主题）｜R08-006｜本表 R08-006-cross-peripheral-api-spi-lcd｜核验人/日期：______。
+- 任务 A（STM32F4 ↔ 树莓派 5）：围绕「TFT 复位与上电时序」在物理 1/17：3.3V 上搭建最小复验，留存 `gpioinfo` 的输出，并回读 `spidev 设备树节点`。
+- 任务 B：以 Permission denied（用户不在 spi/i2c/gpio 组） 作交叉查验，对照 `i2c-dev 设备树节点` 与 `物理 1/17：3.3V` 查验电平/上拉/时钟/分辨率/采样率，记下实测数据与日志。
+- 任务 C：构造「i2cdetect 看不到设备（上拉/地址/复用）」边界场景，按本篇定位步骤排查并用 `ls /dev/spidev* /dev/i2c-*` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收留存：型号 STM32F4 ↔ 树莓派 5｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：SPI/I2C 屏与触摸（交叉五类媒体主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R08-006 复核命令单 | STM32F4 ↔ 树莓派 5 | STM32F4 ↔ 树莓派 5
+#  复核命令单 | STM32F4 ↔ 树莓派 5 | STM32F4 ↔ 树莓派 5
 # 主题: TFT 复位与上电时序 | 域: SPI/I2C 屏与触摸 | 焦点: 物理 1/17：3.3V
 # 复现向量: sclk=6621kHz addr=0x33 512x256 fps=7 rate=22050Hz arena=64KB tag=4A1803
 i2cdetect -y 1
 gpiodetect
 gpioinfo
 cat /proc/device-tree/model
-echo 'verify R08-006 4A1803 done'
+echo 'verify  4A1803 done'
 ```
 
 ## 媒体核对卡与快照
@@ -168,19 +166,19 @@ echo 'verify R08-006 4A1803 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | STM32F4 ↔ 树莓派 5 | 按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 核对 |
-| 主题焦点 | SPI/I2C 屏与触摸：TFT 复位与上电时序 | 页编号 R08-006-cross-peripheral-api-spi-lcd |
+| 主题焦点 | SPI/I2C 屏与触摸：TFT 复位与上电时序 | 页编号 |
 | 关键寄存器/接口 | /dev/i2c-1 | 读回 spidev 设备树节点 |
 | 关键 API/命令 | i2cdetect -y 1 | 对应命令 spidev_test -D /dev/spidev0.0 -v |
 | 错误码/边界 | spidev 打开失败（overlay 未启用或权限不足） | 复核 i2cdetect 看不到设备（上拉/地址/复用） |
-| 来源版本 | STM32CubeF4 v1.28.x | 核验日期 2026-12-17（R08-006-cross-peripheral-api-spi-lcd） |
+| 来源版本 | STM32CubeF4 v1.28.x | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | 树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线 | R08-006 快照 1｜R08-006-cross-peripheral-api-spi-lcd |
-| 音频接口与采集 | 录音用 USB 麦克风或 I2S MEMS 麦 | R08-006 快照 2｜R08-006-cross-peripheral-api-spi-lcd |
-| 摄像头采集与接口 | 树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理 | R08-006 快照 3｜R08-006-cross-peripheral-api-spi-lcd |
-| 显示接口与图形 | 背光由 GPIO/PWM 或屏模组控制 | R08-006 快照 4｜R08-006-cross-peripheral-api-spi-lcd |
-| 边缘 AI 推理与加速 | 树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接 | R08-006 快照 5｜R08-006-cross-peripheral-api-spi-lcd |
+| SPI/I2C 屏与触摸 | 树莓派 5 的 SPI/I2C 小屏通过 spidev/i2c-dev 与 GPIO（libgpiod）控制 CS/DC/RST，ST7789/SSD1306 由设备树 overlay 启用对应总线 | 快照 1｜ |
+| 音频接口与采集 | 录音用 USB 麦克风或 I2S MEMS 麦 | 快照 2｜ |
+| 摄像头采集与接口 | 树莓派 5 摄像头通过 CSI 接口（libcamera/rpicam-apps）或 USB UVC（V4L2）接入，CSI 传感器由设备树 overlay 启用，ISP 由 libcamera 管线处理 | 快照 3｜ |
+| 显示接口与图形 | 背光由 GPIO/PWM 或屏模组控制 | 快照 4｜ |
+| 边缘 AI 推理与加速 | 树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -192,11 +190,11 @@ echo 'verify R08-006 4A1803 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | c75f152c3da99ae25ee1718239934f5d63e5d6ccb3f0c30e67c77b8c91b8751b | 校验 R08-006-cross-peripheral-api-spi-lcd 的页面指纹与 R08-006 记录 |
-| 向量指纹 | f8003bf7fefd53cb0b83346deb3ef5f54ebfe3af25f288f74ff156a1e3c68907 | 校验 R08-006-cross-peripheral-api-spi-lcd 的向量指纹与 R08-006 记录 |
-| 参数指纹 | 58a55b62417831c6942013f82ae99153e7dda7fe970fedf233128ebb0ead372a | 校验 R08-006-cross-peripheral-api-spi-lcd 的参数指纹与 R08-006 记录 |
-| 命令指纹 | 0e10dceb2835e68c87e8837f958afc27ecad075e9c9ce0c7b3a6e8e3edd21fa7 | 校验 R08-006-cross-peripheral-api-spi-lcd 的命令指纹与 R08-006 记录 |
-| 来源指纹 | 67b0a8f991834bc502e28755f6527aec6f51cdd58fef137a59c692604932240d | 校验 R08-006-cross-peripheral-api-spi-lcd 的来源指纹与 R08-006 记录 |
+| 页面指纹 | c75f152c3da99ae25ee1718239934f5d63e5d6ccb3f0c30e67c77b8c91b8751b | 校验的页面指纹与记录 |
+| 向量指纹 | f8003bf7fefd53cb0b83346deb3ef5f54ebfe3af25f288f74ff156a1e3c68907 | 校验的向量指纹与记录 |
+| 参数指纹 | 58a55b62417831c6942013f82ae99153e7dda7fe970fedf233128ebb0ead372a | 校验的参数指纹与记录 |
+| 命令指纹 | 0e10dceb2835e68c87e8837f958afc27ecad075e9c9ce0c7b3a6e8e3edd21fa7 | 校验的命令指纹与记录 |
+| 来源指纹 | 67b0a8f991834bc502e28755f6527aec6f51cdd58fef137a59c692604932240d | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -205,7 +203,7 @@ echo 'verify R08-006 4A1803 done'
 - STM32F4 官方 SDK 与驱动文档（STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x，显示/音频/摄像头/边缘 AI 章节）
 - 树莓派 5 官方 SDK 与驱动文档（Raspberry Pi OS 12 Bookworm / Ubuntu 24.04 / raspi-utils（按板型），显示/音频/摄像头/边缘 AI 章节）
 
-- 口径说明（R08-006-cross-peripheral-api-spi-lcd）：适用 STM32F4 ↔ 树莓派 5，主题「TFT 复位与上电时序」，域 SPI/I2C 屏与触摸 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32F4 ↔ 树莓派 5，主题「TFT 复位与上电时序」，域 SPI/I2C 屏与触摸与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -214,5 +212,9 @@ echo 'verify R08-006 4A1803 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-007（同系列同表型）](./r08-cross-peripheral-api-007.md)
-- [上一轮同类速查表 R07](./r07-cross-peripheral-api-006.md)
+- [相关速查表：（同系列同表型）](./r08-cross-peripheral-api-007.md)
+- [上一轮同类速查表](./r07-cross-peripheral-api-006.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗](./r08-cross-peripheral-api-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ RK3568 API 对照速查表：麦克风偏置与隔直电](./r08-cross-peripheral-api-007.md)

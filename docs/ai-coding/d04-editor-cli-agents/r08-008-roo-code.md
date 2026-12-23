@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Roo Code 的重构迁移任务、沙箱与批量门禁"
-description: "Roo Code 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "roo-code"]
+title: " 代理实战：Roo Code 的重构迁移任务、沙箱与批量门禁"
+description: "Roo Code 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "roo-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "RooCodeInc/Roo-Code 仓库 · https://github.com/RooCodeInc/Roo-Code · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Roo Code 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Roo Code 的重构迁移任务、沙箱与批量门禁
 
-按 D04-N008 zsyz04 口径，非交互批量 给出 端口 spidev0.0；另地址 0x50000E90；步长 1097 B；误报率 16 %、帧率 118 fps；另行号 397 L；并重试 7 轮。 归档 zsyz04 检查时采样 采样率 62 kHz；并地址 0x4003E060，且耗时 264 ms、总线 I2S；线程 RGB565，关联项 采样率。 针对测试断言场景，登记 zsyz04 复算 超时 1322 ms；分辨率 x240；并频率 129 MHz；并覆盖率 74 % | 校验 0x3AF7 / 温度 80 °C；并总线 GPIO。
+按 D04-N008 zsyz04 口径，非交互批量给出端口 spidev0.0；另地址 0x50000E90；步长 1097 B；误报率 16 %、帧率 118 fps；另行号 397 L；并重试 7 轮。归档 zsyz04 检查时采样采样率 62 kHz；并地址 0x4003E060，且耗时 264 ms、总线 I2S；线程 RGB565，关联项采样率。针对测试断言场景，登记 zsyz04 复算超时 1322 ms；分辨率 x240；并频率 129 MHz；并覆盖率 74 % | 校验 0x3AF7 / 温度 80 °C；并总线 GPIO。
 
 ## 适用范围与核验口径（zsyz04）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.roocode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 zsyz04 将 测试断言、hooks 门禁 与 漏报率 2 %；并温度 84 °C | 误报率 18 % | 超时 1342 ms，误差 80 ppm；另覆盖率 98 %；偏移 0x076F 并列比对。 落地 zsyz04 对「Roo Code 的重构迁移任务、权限沙箱与批量门禁」做 错误路径 抽检：漏报率 7 %，且缓冲 208 byte；另偏移 0x07D7，用例 81 个。 核对 D04-N008 zsyz04 的 帧缓冲对齐 结论：地址 0x4005E9EC，频率 183 MHz，且超时 159 ms，且并发 26 任务 | 偏移 0x0F7D、分辨率 x320。
+审查 zsyz04 将测试断言、hooks 门禁与漏报率 2 %；并温度 84 °C | 误报率 18 % | 超时 1342 ms，误差 80 ppm；另覆盖率 98 %；偏移 0x076F 并列比对。落地 zsyz04 对「Roo Code 的重构迁移任务、权限沙箱与批量门禁」做错误路径抽检：漏报率 7 %，且缓冲 208 byte；另偏移 0x07D7，用例 81 个。核对 D04-N008 zsyz04 的帧缓冲对齐结论：地址 0x4005E9EC，频率 183 MHz，且超时 159 ms，且并发 26 任务 | 偏移 0x0F7D、分辨率 x320。
 
 ## 核心要点（8 条）（zsyz04）
 
@@ -38,7 +37,7 @@ sources:
 2. 非交互重构审查需限制轮数与超时：`roo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 87`，输出只写入 reports/ 目录（I2S / 44 ms / 0x0C93 / E0132 / 核验日期：2026-12-17）（D04-N008）
 3. 配置文件位置为 .roo/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2S / 51 ms / 0x01CF / E0137 / 核验日期：2026-12-17）（D04-N008）
 4. 工具接入点为 .roo/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（USB / 58 ms / 0x09AD / E0142 / 核验日期：2026-12-17）（D04-N008）
-5. 门禁能力为 自定义模式与规则；对外部命令与写入操作保留审批与审计事件（ADC / 65 ms / 0x071C / E0147 / 核验日期：2026-12-17）（D04-N008）
+5. 门禁能力为自定义模式与规则；对外部命令与写入操作保留审批与审计事件（ADC / 65 ms / 0x071C / E0147 / 核验日期：2026-12-17）（D04-N008）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 72 ms / 0x04B7 / E0152 / 核验日期：2026-12-17）（D04-N008）
 7. 重构任务上下文预算设为 28000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CSI / 79 ms / 0x0B78 / E0157 / 核验日期：2026-12-17）（D04-N008）
 8. 失败回退：停用自动写权限，保留 reports/roo-code.diff 与审计日志，由人工确认是否回滚（PDM / 86 ms / 0x0E3E / E0162 / 核验日期：2026-12-17）（D04-N008）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/roo-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N008） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N008） |
 
-针对输入边界场景，留档 zsyz04 复算 功率 263 mW；并电流 1450 mA，掩码 0x7187；另步长 315 B、重试 2 次。 核对 D04-N008 zsyz04 的 兼容接口 结论：缓冲 271 KB、误报率 1 %，采样率 153 kHz；总线 CSI。 登记 zsyz04 记录 错误路径 结果：端口 /dev/ttyUSB1；另队列 19 条，同时偏移 0x06DB、依赖 15 个；并耗时 676 ms。
+针对输入边界场景，留档 zsyz04 复算功率 263 mW；并电流 1450 mA，掩码 0x7187；另步长 315 B、重试 2 次。核对 D04-N008 zsyz04 的兼容接口结论：缓冲 271 KB、误报率 1 %，采样率 153 kHz；总线 CSI。登记 zsyz04 记录错误路径结果：端口 /dev/ttyUSB1；另队列 19 条，同时偏移 0x06DB、依赖 15 个；并耗时 676 ms。
 
 ```markdown
 # Roo Code 规则文件（D04-N008）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（zsyz04）
 
 - **事实 1：** 工具名称：Roo Code；形态：IDE 插件；CLI 入口：roo；核验日期 2026-12-17（0x041C / 0x40006264 / 135 ms / 2.7 V / PWM / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 138 MHz / 37 mA / 150 mW / 32 ppm / 45 °C / 30 bit / 138 byte / 101 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N008）
-- **事实 2：** 非交互命令示例：roo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 87，超时口径 87 秒，最大轮数 5（0x069B / 0x4001963C / 148 ms / 2.8 V / ADC / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 139 MHz / 40 mA / 157 mW / 33 ppm / 50 °C / 31 bit / 139 byte / 102 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N008）
+- **事实 2：** 非交互命令示例：roo --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 87，超时口径 87 秒，最大轮数 5（0x069B / 0x4001963C / 148 ms / 2.8 V / ADC / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 139 MHz / 40 mA / 157 mW / 33 ppm / 50 °C / 31 bit / 139 byte / 102 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N008）
 - **事实 3：** 配置文件：.roo/rules；权限拒绝项包含 .env、rm 与 curl（0x0F78 / 0x40012EF8 / 161 ms / 2.9 V / SDIO / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 140 MHz / 43 mA / 164 mW / 34 ppm / 55 °C / 32 bit / 140 byte / 103 Hz / 26 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N008）
 - **事实 4：** MCP/扩展接入：.roo/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0CD5 / 0x400104F0 / 174 ms / 3.0 V / DSI / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 141 MHz / 46 mA / 171 mW / 35 ppm / 60 °C / 3 bit / 141 byte / 104 Hz / 29 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N008）
 - **事实 5：** 审查门禁：自定义模式与规则；JUnit 报告写入 reports/roo-code.xml（0x0EF0 / 0x400193E4 / 187 ms / 3.1 V / CSI / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 142 MHz / 49 mA / 178 mW / 36 ppm / 65 °C / 4 bit / 142 byte / 105 Hz / 32 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N008）
@@ -147,32 +146,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000903F / 88 MHz / 73 ms / 3.2 V / 91% / 127 KB / 48 kHz / 16 bit / R08-D04 / E0656 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000903F / 88 MHz / 73 ms / 3.2 V / 91% / 127 KB / 48 kHz / 16 bit / E0656 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zsyz04）
 
-抽查 zsyz04 把「Roo Code 的重构迁移任务、权限沙箱与批量」的并发共享状态拆为可复算项，其中 电流 170 mA；队列 24 条，同时重试 1 次；另样本 582 批、电压 7.5 V。 围绕 输出格式 与 profile 配置，记录 zsyz04 留档 队列 19 条 | 帧率 100 fps、功率 1744 mW，且校验 0xFF3E，重试 2 次。 归档 zsyz04 在性能基线审查中记录 芯片 MSP430F5529；并深度 3 层，依赖 11 项；另超时 934 ms | 并发 11 线程 | 种子 15358；另分辨率 x480。
+抽查 zsyz04 把「Roo Code 的重构迁移任务、权限沙箱与批量」的并发共享状态拆为可复算项，其中电流 170 mA；队列 24 条，同时重试 1 次；另样本 582 批、电压 7.5 V。围绕输出格式与 profile 配置，记录 zsyz04 留档队列 19 条 | 帧率 100 fps、功率 1744 mW，且校验 0xFF3E，重试 2 次。归档 zsyz04 在性能基线审查中记录芯片 MSP430F5529；并深度 3 层，依赖 11 项；另超时 934 ms | 并发 11 线程 | 种子 15358；另分辨率 x480。
 
-审查 zsyz04 检查时采样 频率 58 kHz；另队列 27 项 | 电流 13 mA，端口 :8080 | 总线 PDM；版本 v8.6.3，关联项 权限范围。 证据 zsyz04 说明：涉及「Roo Code 的重构迁移任务、权限沙箱与批量门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-N008）。 以 D04-N008 zsyz04 为基线，权限沙箱 需满足 重试 2 次 | 耗时 398 ms；另步长 1061 KB；另总线 CAN，且校验 0xD7DF，并发 4 线程。
+审查 zsyz04 检查时采样频率 58 kHz；另队列 27 项 | 电流 13 mA，端口 :8080 | 总线 PDM；版本 v8.6.3，关联项权限范围。证据 zsyz04 说明：涉及「Roo Code 的重构迁移任务、权限沙箱与批量门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-N008）。以 D04-N008 zsyz04 为基线，权限沙箱需满足重试 2 次 | 耗时 398 ms；另步长 1061 KB；另总线 CAN，且校验 0xD7DF，并发 4 线程。
 
-按 D04-N008 zsyz04 口径，超时上限 给出 总线 CAN | 芯片 MSP430F5529，误报率 8 % | 并发 12 线程；另电压 13.9 V；另帧率 115 fps / 温度 77 °C。 落地 zsyz04 对 日志字段 设置阈值并记录 漏报率 9 % / 掩码 0x0D1F，端口 :3000；深度 12 级。
+按 D04-N008 zsyz04 口径，超时上限给出总线 CAN | 芯片 MSP430F5529，误报率 8 % | 并发 12 线程；另电压 13.9 V；另帧率 115 fps / 温度 77 °C。落地 zsyz04 对日志字段设置阈值并记录漏报率 9 % / 掩码 0x0D1F，端口 :3000；深度 12 级。
 
-- 本页记录 D04-N008 的 编辑器与 CLI 代理实战 工具事实卡，工具 Roo Code 属于 IDE 插件 形态，CLI 入口为 roo，样本 27 条（D04-N008 / 样本 47 / 阈值 97% / 核验日期：2026-12-17）。
+- 本页记录 D04-N008 的编辑器与 CLI 代理实战工具事实卡，工具 Roo Code 属于 IDE 插件形态，CLI 入口为 roo，样本 27 条（D04-N008 / 样本 47 / 阈值 97% / 核验日期：2026-12-17）。
 - 执行时使用 `roo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 87` 做只读重构审查，并在配置 .roo/rules 中限制读写与网络权限（D04-N008 / 样本 64 / 阈值 60% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 27 条、阈值 77%（D04-N008 / 样本 81 / 阈值 67% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N008 / 样本 98 / 阈值 74% / 核验日期：2026-12-17）。
 
 ## 关联阅读（zsyz04）
 
-- R08 配套深化页：[r08-deepen-008-roo-code.md](r08-deepen-008-roo-code.md)
-- 同模块 R08 关联页（D04-N003）：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
+- 配套深化页：[r08-deepen-008-roo-code.md](r08-deepen-008-roo-code.md)
+- 同模块关联页（D04-N003）：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zsyz04）
@@ -182,3 +181,7 @@ assert event["network"] is False and event["read_only"] is True
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RooCodeInc/Roo-Code 仓库：[https://github.com/RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Cline 的重构迁移任务、沙箱与批量门禁](./r08-007-cline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Kilo Code 的重构迁移任务、沙箱与批量门禁](./r08-009-kilo-code.md)

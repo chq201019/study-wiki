@@ -1,18 +1,16 @@
 ---
-title: "STC8 API 对照速查表：低功耗进入与唤醒 API（STC8H8K64U · R02-001）"
-description: "STC8 API 对照速查表：低功耗进入与唤醒 API；适用 STC8H8K64U 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC8 API 对照速查表：低功耗进入与唤醒 API（STC8H8K64U）"
+description: "STC8 API 对照速查表：低功耗进入与唤醒 API；适用 STC8H8K64U 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
   - "series/stc8"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
 series: "stc8"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 API 对照速查表：低功耗进入与唤醒 API（STC8H8K64U · R02-001）
+# STC8 API 对照速查表：低功耗进入与唤醒 API（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表：STC8H8K64U）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STC8（代表：STC8H8K64U）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,7 +37,7 @@ sources:
 ## 12 个核心要点
 
 1. **API 体系与版本（低功耗进入与唤醒 API）**：STC8（STC8H8K64U）使用 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0；本页版本手册。本篇聚焦「低功耗进入与唤醒 API」，对比初始化、中断、定时器/PWM、低功耗与错误处理 API；不同 SDK 版本函数名/参数可能变化。
-2. **低功耗进入与唤醒 API｜GPIO 设定与读写 API**：TMOD = 0x01;、TH0 = ...; TL0 = ...;、TR0 = 1; ET0 = 1; EA = 1;；配合 P4（按手册 SFR 地址）等扩展端口 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
+2. **低功耗进入与唤醒 API｜GPIO 设定与读写 API**：TMOD = 0x01;、TH0 = ...; TL0 = ...;、TR0 = 1; ET0 = 1; EA = 1;；配合 P4（按手册 SFR 地址）等扩展端口理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
 3. **低功耗进入与唤醒 API / 中断注册与回调 API**：void timer0_isr(void) interrupt 1、P_SW2 |= ...;（PWM/外设引脚映射）；4 级优先级（IP/IPH/IP2H 等）；中断回调运行在 ISR 上下文，以免阻塞/打印/动态分配，清除标志并运用队列/原子标志通知任务。
 4. **定时器与 PWM API · 低功耗进入与唤醒 API**：PWMCFG = ...;（按 STC8H 手册）、CCON = 0x40; CMOD = 0x02;；部分型号带高速 PWM 定时器与互补 PWM；STC8A/STC8G 部分型号带 PCA/PWM；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
 5. **低功耗与唤醒 API（低功耗进入与唤醒 API）**：ADC_CONTR = ...;、void adc_isr(void) interrupt ...；Power-down（掉电模式，外设时钟可关闭，支持外部中断/定时器/看门狗/LVD 唤醒）；进入前设定唤醒源并保存状态，唤醒后恢复时钟/外设，RTOS 下注意 tick 丢失与任务调度恢复。
@@ -47,9 +45,9 @@ sources:
 7. **低功耗进入与唤醒 API / 返回值与错误处理**：USB 下载无法识别（驱动/BOOT 模式/晶振精度故障）；查验每个 API 返回值/错误码，切勿把失败当成功继续设定；日志中记录模块名、引脚/通道、参数值与 SDK 版本，便于复现。
 8. **ISR、RTOS 与并发模型 · 低功耗进入与唤醒 API**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **不同层/框架 API 对照（低功耗进入与唤醒 API）**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STC8 相应 SDK 名称，跨平台对照表单独成表以免混用。
-10. **低功耗进入与唤醒 API｜调试与测试 API 用法**：stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex；结合 STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动 测试输出/日志；对 PWM/定时器用示波器或回调计数测试频率与占空比，对中断用边沿计数测试是否丢事件。
-11. **低功耗进入与唤醒 API / 迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
-12. **来源与核验 · 低功耗进入与唤醒 API**：核验日期 2026-12-16；依据 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件 与 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
+10. **低功耗进入与唤醒 API｜调试与测试 API 用法**：stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex；结合 STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动测试输出/日志；对 PWM/定时器用示波器或回调计数测试频率与占空比，对中断用边沿计数测试是否丢事件。
+11. **低功耗进入与唤醒 API / 迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
+12. **来源与核验 · 低功耗进入与唤醒 API**：核验日期 2026-12-16；依据 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件与 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) · STC8 · STC8H8K64U · R02-001
+/* SDCC 4.4.0 (mcs51) · STC8 · STC8H8K64U · 
  * 主题: 低功耗进入与唤醒 API | 焦点: AUXR /= 0x80;（Timer0 1T） */
 #include <8051.h>
 void r02_timer_init(void) {
@@ -78,7 +76,7 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 ## 使用与核验建议
 
-处理 STC8（STC8H8K64U）的「低功耗进入与唤醒 API」时，把 AUXR /= 0x80;（Timer0 1T） 作为入口、TH0 = ...; TL0 = ...; 作为交叉比对项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STC8（STC8H8K64U）的「低功耗进入与唤醒 API」时，把 AUXR /= 0x80;（Timer0 1T） 作为入口、TH0 = ...; TL0 = ...; 作为交叉比对项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「低功耗进入与唤醒 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STC8H8K64U）：围绕「低功耗进入与唤醒 API」在 AUXR /= 0x80;（Timer0 1T） 上搭建最小复验，记录 `STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动` 的输出，并复核 `P0–P5（数据寄存器）` 的读回值。
-- 任务 B：以 TH0 = ...; TL0 = ...; 作交叉排查，对照 `AUXR（定时器模式/分频）` 与 `Timer0（000BH）` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 TH0 = ...; TL0 = ...; 作交叉排查，对照 `AUXR（定时器模式/分频）` 与 `Timer0（000BH）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「PWM 无输出（PWM 使能位/引脚 P_SW 设定/互补死区设定错误）」边界场景，按本页定位步骤排查并用 `s51 -t 8051 firmware.ihx` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC8H8K64U｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STC8H8K64U｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STC8 | STC8H8K64U
+#  复核命令单 | STC8 | STC8H8K64U
 # 主题: 低功耗进入与唤醒 API | 焦点: AUXR /= 0x80;（Timer0 1T）
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
 stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stc8-api-002.md)
+- [相关速查表：（同系列同表型）](./r02-stc8-api-002.md)
+
+---
+
+**上一篇**：[8051 工具链与下载模块接线速查表：电机驱动 A4988/TB6612（STC-ISP v6](./r02-mcs51-toolchain-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 API 对照速查表：看门狗 API（STC8A8K64D4）](./r02-stc8-api-002.md)

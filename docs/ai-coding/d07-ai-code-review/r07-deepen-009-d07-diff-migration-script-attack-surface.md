@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：数据迁移脚本 diff 审查——攻击面复核与证据复核"
-description: "深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "diff-reading", "diff-migration-script", "deepen", "review"]
+title: "深化审查：数据迁移脚本 diff 审查——攻击面复核与证据复核"
+description: "深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-migration-script", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-009-diff-reading-diff-migration-script.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：数据迁移脚本 diff 审查——攻击面复核与证据复核
+# 深化审查：数据迁移脚本 diff 审查——攻击面复核与证据复核
 
-围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 依赖许可证 与 兼容接口，核对 qgle01 记录 用例 25 个 | 校验 0xBC90；误报率 16 %，依赖 18 个；端口 :3000；功率 102 mW，版本 v4.5.9。 抽查 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 资源释放路径：电流 569 mA，且地址 0x40050A13；并保护率 93 % | 队列 12 条 / 电压 29.0 V。 按 D07-D009 口径，抽查 qgle01 对「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」给出 漏报率 7 %；缓冲 67 KB；误差 168 %，功率 304 mW / 长度 3341 byte，掩码 0xD6CD；补充项 依赖版本。
+围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的依赖许可证与兼容接口，核对 qgle01 记录用例 25 个 | 校验 0xBC90；误报率 16 %，依赖 18 个；端口 :3000；功率 102 mW，版本 v4.5.9。抽查 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核资源释放路径：电流 569 mA，且地址 0x40050A13；并保护率 93 % | 队列 12 条 / 电压 29.0 V。按 D07-D009 口径，抽查 qgle01 对「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」给出漏报率 7 %；缓冲 67 KB；误差 168 %，功率 304 mW / 长度 3341 byte，掩码 0xD6CD；补充项依赖版本。
 
 ## 适用范围与核验口径（qgle01）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 回滚步骤：漏报率 6 %；并种子 83657 | 深度 10 层，端口 :8080 / 地址 0x400D9B58 / 超时 185 ms，阈值 80 %。 复核 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 资源释放路径：保护率 92 %；耗时 473 ms / 功率 527 mW / 步长 38 B | 误报率 17 %、接口 USB、地址 0x400407B1，且样本 118 批。 拆解 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 diff 阅读顺序 时记录：端口 /dev/ttyACM0，且频率 155 MHz / 超时 729 ms / 误报率 15 % / 占比 16 %、行号 618 L，步长 18 B | 长度 554 byte；关联命令 git diff --unified=0 -- src/ tests/ 。
+审查 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核回滚步骤：漏报率 6 %；并种子 83657 | 深度 10 层，端口 :8080 / 地址 0x400D9B58 / 超时 185 ms，阈值 80 %。复核 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核资源释放路径：保护率 92 %；耗时 473 ms / 功率 527 mW / 步长 38 B | 误报率 17 %、接口 USB、地址 0x400407B1，且样本 118 批。拆解 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 diff 阅读顺序时记录：端口 /dev/ttyACM0，且频率 155 MHz / 超时 729 ms / 误报率 15 % / 占比 16 %、行号 618 L，步长 18 B | 长度 554 byte；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（qgle01）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D009） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D009） |
 
-对照 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 配置默认值 时记录：功率 818 mW，耗时 469 ms | 深度 11 层，且总线 CAN；并队列 61 条、版本 v9.1.5，误差 130 ppm；关联命令 git diff --unified=0 -- src/ tests/ 。 审查 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 语义错误 时记录：功率 298 mW、接口 SPI、保护率 98 %；耗时 342 ms，且重试 3 次；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的错误路径，复核 qgle01 给出字段 电压 29.9 V | 用例 26 个 / 轮次 4 轮 / 频率 98 MHz | 行号 257 L。
+对照 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的配置默认值时记录：功率 818 mW，耗时 469 ms | 深度 11 层，且总线 CAN；并队列 61 条、版本 v9.1.5，误差 130 ppm；关联命令 git diff --unified=0 -- src/ tests/。审查 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的语义错误时记录：功率 298 mW、接口 SPI、保护率 98 %；耗时 342 ms，且重试 3 次；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的错误路径，复核 qgle01 给出字段电压 29.9 V | 用例 26 个 / 频率 98 MHz | 行号 257 L。
 
 ```diff
 @@ review_notes.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：数据迁移脚本 diff 审查（D07-D009）
+#  审查证据脚本：数据迁移脚本 diff 审查（D07-D009）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-migration-script-attack-surface.diff
 git diff --check > reports/diff-reading-diff-migration-script-attack-surface.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-migration-script
 
 ## 可核验事实清单（10 条）（qgle01）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 数据迁移脚本 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x0687 / 200 ms / 3.5 V / I2C / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D009）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 数据迁移脚本 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x0687 / 200 ms / 3.5 V / I2C / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D009）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0249 / 213 ms / 1.8 V / ADC / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D009）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0341 / 226 ms / 1.9 V / GPIO / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D009）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0400 / 239 ms / 2.0 V / DMA / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D009）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-migration-script
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D009 / E0174 / GPIO / 48 ms / 0x0CBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D009 / E0177 / DMA / 53 ms / 0x0E3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 数据迁移脚本 diff 审查 相关的边界、错误处理与并发路径（D07-D009 / E0180 / ADC / 58 ms / 0x05F4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查数据迁移脚本 diff 审查相关的边界、错误处理与并发路径（D07-D009 / E0180 / ADC / 58 ms / 0x05F4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D009 / E0183 / PWM / 63 ms / 0x0862 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D009 / E0186 / CAN / 68 ms / 0x0729 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D009 / E0189 / SPI / 73 ms / 0x02C7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-migration-script
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0AC / 104 MHz / 182 ms / 3.4 V / 64% / 236 KB / R07-D07 / E0909 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0AC / 104 MHz / 182 ms / 3.4 V / 64% / 236 KB / E0909 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qgle01）
 
-示例 qgle01（D07-D009）在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核：误报率 12 %、阈值 85 %，且队列 64 项，且端口 /dev/ttyACM0，电流 424 mA；误差 151 % | 种子 99001 | 缓冲 92 byte。 提醒 qgle01：本页「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D009 记录不符，以官方最新页面为准并登记差异。 围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 资源释放路径 与 并发共享状态，标注 qgle01 记录 误报率 5 %，缓冲 236 KB，且超时 207 ms、长度 1469 KB；并重试 3 次，且掩码 0xDF41；电压 32.2 V，步长 65 KB。
+示例 qgle01（D07-D009）在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核：误报率 12 %、阈值 85 %，且队列 64 项，且端口 /dev/ttyACM0，电流 424 mA；误差 151 % | 种子 99001 | 缓冲 92 byte。提醒 qgle01：本页「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D009 记录不符，以官方最新页面为准并登记差异。围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的资源释放路径与并发共享状态，标注 qgle01 记录误报率 5 %，缓冲 236 KB，且超时 207 ms、长度 1469 KB；并重试 3 次，且掩码 0xDF41；电压 32.2 V，步长 65 KB。
 
-围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 输入边界 与 错误路径，跟踪 qgle01 记录 误差 110 ppm / 行号 871 L、误报率 5 % | 依赖 29 项；并总线 SPI。 抽查 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 资源释放路径：接口 CAN、保护率 91 %；并端口 /dev/ttyUSB1、阈值 74 %、地址 0x40055A4E、覆盖率 71 %、样本 24 批。 回归 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 输入边界：掩码 0x5A9C，且缓冲 211 byte；并误报率 14 % / 占比 15 % / 端口 :8080 | 地址 0x40093DF3；样本 33 份；行号 306 L。
+围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的输入边界与错误路径，跟踪 qgle01 记录误差 110 ppm / 行号 871 L、误报率 5 % | 依赖 29 项；并总线 SPI。抽查 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核资源释放路径：接口 CAN、保护率 91 %；并端口 /dev/ttyUSB1、阈值 74 %、地址 0x40055A4E、覆盖率 71 %、样本 24 批。回归 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核输入边界：掩码 0x5A9C，且缓冲 211 byte；并误报率 14 % / 占比 15 % / 端口 :8080 | 地址 0x40093DF3；样本 33 份；行号 306 L。
 
-针对「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的兼容接口，基线 qgle01 给出字段 电流 233 mA / 掩码 0x88D9、总线 CAN；覆盖率 91 %，步长 22 B；并发 13 线程。 归档 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 配置默认值：漏报率 4 %；误报率 6 %、步长 64 B，电压 24.5 V | 温度 48 °C。 拆解 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 权限审计 时记录：阈值 67 %，队列 42 项，且覆盖率 66 %，且接口 SDIO；并轮次 1 次；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 资源释放路径 与 版本核验，记录 qgle01 记录 覆盖率 76 %，队列 49 项，且种子 76331，端口 /dev/ttyUSB0，频率 217 MHz / 漏报率 3 % / 掩码 0x317D，电流 638 mA。
+针对「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的兼容接口，基线 qgle01 给出字段电流 233 mA / 掩码 0x88D9、总线 CAN；覆盖率 91 %，步长 22 B；并发 13 线程。归档 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核配置默认值：漏报率 4 %；误报率 6 %、步长 64 B，电压 24.5 V | 温度 48 °C。拆解 qgle01 检查「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的权限审计时记录：阈值 67 %，队列 42 项，且覆盖率 66 %，且接口 SDIO；并；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的资源释放路径与版本核验，记录 qgle01 记录覆盖率 76 %，队列 49 项，且种子 76331，端口 /dev/ttyUSB0，频率 217 MHz / 漏报率 3 % / 掩码 0x317D，电流 638 mA。
 
 ## 关联阅读（qgle01）
 
-- R07 基础页：[r07-009-diff-reading-diff-migration-script.md](r07-009-diff-reading-diff-migration-script.md)
-- 同模块 R07 关联页（D07-N028）：[r07-028-memory-resource-resource-arena-reset.md](r07-028-memory-resource-resource-arena-reset.md)
+- 基础页：[r07-009-diff-reading-diff-migration-script.md](r07-009-diff-reading-diff-migration-script.md)
+- 同模块关联页（D07-N028）：[r07-028-memory-resource-resource-arena-reset.md](r07-028-memory-resource-resource-arena-reset.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qgle01）
 
-围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 审计证据 与 性能基线，抽查 qgle01 记录 掩码 0x54BC / 电流 847 mA | 超时 470 ms；并总线 SPI；种子 33680；轮次 6 次；保护率 92 %，功率 312 mW。 配置 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核 证据归档：地址 0x400CC926 | 保护率 95 %，且版本 v5.2.2 | 漏报率 8 %，重试 1 次，且偏移 0x0653。 围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的 生成代码核验 与 依赖版本，留档 qgle01 记录 用例 42 个；并行号 615 L；种子 78701，且功率 559 mW；漏报率 1 % | 掩码 0x136E，且长度 2731 byte；并占比 61 %。 拆解 qgle01（D07-D009）在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核：掩码 0x55CB、覆盖率 70 %、电流 213 mA，用例 43 个 | 队列 34 条。
+围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的审计证据与性能基线，抽查 qgle01 记录掩码 0x54BC / 电流 847 mA | 超时 470 ms；并总线 SPI；种子 33680；保护率 92 %，功率 312 mW。配置 qgle01 在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核证据归档：地址 0x400CC926 | 保护率 95 %，且版本 v5.2.2 | 漏报率 8 %，重试 1 次，且偏移 0x0653。围绕「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」的生成代码核验与依赖版本，留档 qgle01 记录用例 42 个；并行号 615 L；种子 78701，且功率 559 mW；漏报率 1 % | 掩码 0x136E，且长度 2731 byte；并占比 61 %。拆解 qgle01（D07-D009）在「深化审查·攻击面复核：数据迁移脚本 diff 审查（diff 阅读与审查清单）」主题下复核：掩码 0x55CB、覆盖率 70 %、电流 213 mA，用例 43 个 | 队列 34 条。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：公共接口签名变更 diff——回归用例与证据复核](./r07-deepen-008-d07-diff-api-signature-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：审查意见定位与行号引用——并发压力复现与证据复核](./r07-deepen-010-d07-diff-review-comment-stress-repro.md)

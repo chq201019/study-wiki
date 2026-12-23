@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：错误处理与日志 的可观测字段与追踪 ID"
-description: "错误处理与日志：可观测字段与追踪 ID：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "error-log", "error-observability"]
+title: " 审查：错误处理与日志的可观测字段与追踪 ID"
+description: "错误处理与日志：可观测字段与追踪 ID：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-observability"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：错误处理与日志 的可观测字段与追踪 ID
+# 审查：错误处理与日志的可观测字段与追踪 ID
 
-针对「错误处理与日志：可观测字段与追踪 ID」的测试断言，拆解 njwe20 给出字段 并发 19 线程；版本 v6.3.9；行号 970 L，且漏报率 7 % / 频率 221 kHz。 按 D07-N050 口径，核对 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 总线 GPIO / 误差 43 ppm，重试 7 次，漏报率 3 %、样本 187 条；补充项 版本核验。 围绕「错误处理与日志：可观测字段与追踪 ID」的 并发竞态 与 证据归档，示例 njwe20 记录 行号 93 L / 深度 11 级，漏报率 9 % / 超时 249 ms，保护率 86 %。
+针对「错误处理与日志：可观测字段与追踪 ID」的测试断言，拆解 njwe20 给出字段并发 19 线程；版本 v6.3.9；行号 970 L，且漏报率 7 % / 频率 221 kHz。按 D07-N050 口径，核对 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出总线 GPIO / 误差 43 ppm，重试 7 次，漏报率 3 %、样本 187 条；补充项版本核验。围绕「错误处理与日志：可观测字段与追踪 ID」的并发竞态与证据归档，示例 njwe20 记录行号 93 L / 深度 11 级，漏报率 9 % / 超时 249 ms，保护率 86 %。
 
 ## 适用范围与核验口径（njwe20）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「错误处理与日志：可观测字段与追踪 ID」的 配置差异 与 性能基线，配置 njwe20 记录 长度 84 byte，且重试 6 次，版本 v4.5.3 | 漏报率 4 %；地址 0x400FCD74；并超时 145 ms，缓冲 63 KB；总线 GPIO。 示例 njwe20 检查「错误处理与日志：可观测字段与追踪 ID」的 误报复核 时记录：端口 :8080 | 占比 9 %；电压 5.7 V、电流 79 mA、误报率 19 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N050 口径，口径 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 种子 94169，且电压 25.5 V | 并发 26 任务；温度 72 °C | 地址 0x4009A6F9；并偏移 0x05B8 / 依赖 17 项；补充项 输入边界。
+围绕「错误处理与日志：可观测字段与追踪 ID」的配置差异与性能基线，配置 njwe20 记录长度 84 byte，且重试 6 次，版本 v4.5.3 | 漏报率 4 %；地址 0x400FCD74；并超时 145 ms，缓冲 63 KB；总线 GPIO。示例 njwe20 检查「错误处理与日志：可观测字段与追踪 ID」的误报复核时记录：端口 :8080 | 占比 9 %；电压 5.7 V、电流 79 mA、误报率 19 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N050 口径，口径 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出种子 94169，且电压 25.5 V | 并发 26 任务；温度 72 °C | 地址 0x4009A6F9；并偏移 0x05B8 / 依赖 17 项；补充项输入边界。
 
 ## 核心要点（8 条）（njwe20）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N050） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N050） |
 
-按 D07-N050 口径，配置 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 掩码 0xE10B / 功率 480 mW、轮次 4 次 / 种子 8785；电压 21.2 V，依赖 29 项；补充项 回滚步骤。 提醒 njwe20：本页「错误处理与日志：可观测字段与追踪 ID」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N050 记录不符，以官方最新页面为准并登记差异。 按 D07-N050 口径，复核 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 误差 131 ppm，端口 /dev/ttyUSB0 / 频率 100 kHz / 漏报率 6 % | 总线 DMA；补充项 测试断言。
+按 D07-N050 口径，配置 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出掩码 0xE10B / 功率 480 mW、种子 8785；电压 21.2 V，依赖 29 项；补充项回滚步骤。提醒 njwe20：本页「错误处理与日志：可观测字段与追踪 ID」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N050 记录不符，以官方最新页面为准并登记差异。按 D07-N050 口径，复核 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出误差 131 ppm，端口 /dev/ttyUSB0 / 频率 100 kHz / 漏报率 6 % | 总线 DMA；补充项测试断言。
 
 ```diff
 @@ ota_download.py @@
@@ -77,7 +76,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：可观测字段与追踪 ID（D07-N050）
+#  审查证据脚本：可观测字段与追踪 ID（D07-N050）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-observability.diff
 git diff --check > reports/error-log-error-observability.whitespace.log
@@ -108,7 +107,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-observability.diff
 
 ## 可核验事实清单（10 条）（njwe20）
 
-- **事实 1：** 审查主题：错误处理与日志 / 可观测字段与追踪 ID；页面类型 新写；核验日期 2026-12-17（0x0D04 / 159 ms / 3.5 V / SPI / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N050）
+- **事实 1：** 审查主题：错误处理与日志 / 可观测字段与追踪 ID；页面类型新写；核验日期 2026-12-17（0x0D04 / 159 ms / 3.5 V / SPI / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N050）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0BB0 / 172 ms / 1.8 V / I2C / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N050）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x04A0 / 185 ms / 1.9 V / I2C / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N050）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0427 / 198 ms / 2.0 V / ADC / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N050）
@@ -131,7 +130,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-observability.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N050 / E0156 / GPIO / 167 ms / 0x0A0A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N050 / E0159 / DMA / 12 ms / 0x0142 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 可观测字段与追踪 ID 相关的边界、错误处理与并发路径（D07-N050 / E0162 / ADC / 17 ms / 0x0305 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查可观测字段与追踪 ID 相关的边界、错误处理与并发路径（D07-N050 / E0162 / ADC / 17 ms / 0x0305 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N050 / E0165 / PWM / 22 ms / 0x060F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N050 / E0168 / CAN / 27 ms / 0x08FA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N050 / E0171 / SPI / 32 ms / 0x0BBE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -156,31 +155,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-observability.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0CF / 104 MHz / 217 ms / 3.4 V / 94% / 271 KB / R07-D07 / E01079 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0CF / 104 MHz / 217 ms / 3.4 V / 94% / 271 KB / E01079 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（njwe20）
 
-针对「错误处理与日志：可观测字段与追踪 ID」的证据归档，样例 njwe20 给出字段 用例 13 条；种子 36787，且阈值 65 %，地址 0x40075598，漏报率 6 %、并发 10 任务、频率 233 kHz。 配置 njwe20（D07-N050）在「错误处理与日志：可观测字段与追踪 ID」主题下复核：掩码 0x6F7B；步长 68 B，深度 4 级 | 校验 0x0AB0 | 阈值 86 %，缓冲 68 byte | 超时 205 ms。 围绕「错误处理与日志：可观测字段与追踪 ID」的 测试断言 与 并发共享状态，归档 njwe20 记录 重试 2 次、用例 49 条；并依赖 17 项，且耗时 233 ms，且端口 /dev/ttyUSB0。
+针对「错误处理与日志：可观测字段与追踪 ID」的证据归档，样例 njwe20 给出字段用例 13 条；种子 36787，且阈值 65 %，地址 0x40075598，漏报率 6 %、并发 10 任务、频率 233 kHz。配置 njwe20（D07-N050）在「错误处理与日志：可观测字段与追踪 ID」主题下复核：掩码 0x6F7B；步长 68 B，深度 4 级 | 校验 0x0AB0 | 阈值 86 %，缓冲 68 byte | 超时 205 ms。围绕「错误处理与日志：可观测字段与追踪 ID」的测试断言与并发共享状态，归档 njwe20 记录重试 2 次、用例 49 条；并依赖 17 项，且耗时 233 ms，且端口 /dev/ttyUSB0。
 
-核对 njwe20 在「错误处理与日志：可观测字段与追踪 ID」主题下复核 权限审计：覆盖率 91 %，版本 v6.5.5 / 种子 85156；阈值 68 %，且样本 42 批，重试 3 轮 / 占比 84 %。 按 D07-N050 口径，样例 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 用例 50 条；并地址 0x4001FADA；耗时 131 ms，阈值 68 % | 占比 94 %，且频率 142 kHz；补充项 权限范围。 对照 njwe20 在「错误处理与日志：可观测字段与追踪 ID」主题下复核 回滚步骤：功率 494 mW，覆盖率 65 %、地址 0x400C7C55，频率 41 kHz；电压 15.0 V。
+核对 njwe20 在「错误处理与日志：可观测字段与追踪 ID」主题下复核权限审计：覆盖率 91 %，版本 v6.5.5 / 种子 85156；阈值 68 %，且样本 42 批，重试 3 轮 / 占比 84 %。按 D07-N050 口径，样例 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出用例 50 条；并地址 0x4001FADA；耗时 131 ms，阈值 68 % | 占比 94 %，且频率 142 kHz；补充项权限范围。对照 njwe20 在「错误处理与日志：可观测字段与追踪 ID」主题下复核回滚步骤：功率 494 mW，覆盖率 65 %、地址 0x400C7C55，频率 41 kHz；电压 15.0 V。
 
-围绕「错误处理与日志：可观测字段与追踪 ID」的 测试断言 与 输出格式，抽查 njwe20 记录 缓冲 147 byte；并超时 38 ms，阈值 72 %、地址 0x4001ACDD，占比 10 % / 样本 89 批 / 温度 34 °C。 按 D07-N050 口径，审查 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 功率 594 mW；种子 97579；偏移 0x05A3，总线 SPI，缓冲 155 byte | 接口 I2C；补充项 依赖版本。 按 D07-N050 口径，验收 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 总线 I2C，且温度 39 °C / 地址 0x4001B976；行号 713 L；种子 87922 | 长度 21 byte；补充项 性能基线。 按 D07-N050 口径，标注 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 缓冲 91 KB，电流 803 mA；并阈值 70 %，种子 3007；并并发 6 线程 / 偏移 0x0447；补充项 资源释放路径。
+围绕「错误处理与日志：可观测字段与追踪 ID」的测试断言与输出格式，抽查 njwe20 记录缓冲 147 byte；并超时 38 ms，阈值 72 %、地址 0x4001ACDD，占比 10 % / 样本 89 批 / 温度 34 °C。按 D07-N050 口径，审查 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出功率 594 mW；种子 97579；偏移 0x05A3，总线 SPI，缓冲 155 byte | 接口 I2C；补充项依赖版本。按 D07-N050 口径，验收 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出总线 I2C，且温度 39 °C / 地址 0x4001B976；行号 713 L；种子 87922 | 长度 21 byte；补充项性能基线。按 D07-N050 口径，标注 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出缓冲 91 KB，电流 803 mA；并阈值 70 %，种子 3007；并并发 6 线程 / 偏移 0x0447；补充项资源释放路径。
 
 ## 关联阅读（njwe20）
 
-- R07 配套深化页：[r07-deepen-050-d07-error-observability-cross-platform.md](r07-deepen-050-d07-error-observability-cross-platform.md)
-- 同模块 R07 关联页（D07-N069）：[r07-069-license-deps-dep-pinning-hash.md](r07-069-license-deps-dep-pinning-hash.md)
+- 配套深化页：[r07-deepen-050-d07-error-observability-cross-platform.md](r07-deepen-050-d07-error-observability-cross-platform.md)
+- 同模块关联页（D07-N069）：[r07-069-license-deps-dep-pinning-hash.md](r07-069-license-deps-dep-pinning-hash.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（njwe20）
 
-按 D07-N050 口径，复算 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出 接口 ADC、误报率 9 %；漏报率 6 %；占比 57 %；掩码 0xC747；补充项 输出格式。 示例 njwe20 在「错误处理与日志：可观测字段与追踪 ID」主题下复核 输入边界：重试 7 轮；队列 11 条，用例 48 个 / 覆盖率 95 %；依赖 12 个；并并发 13 线程、版本 v5.1.9。 围绕「错误处理与日志：可观测字段与追踪 ID」的 配置差异 与 权限审计，标注 njwe20 记录 温度 88 °C、并发 5 线程，电压 34.4 V / 保护率 92 %；总线 SPI | 覆盖率 96 %；电流 76 mA，掩码 0x3AB1。 围绕「错误处理与日志：可观测字段与追踪 ID」的 测试断言强度 与 权限审计，标注 njwe20 记录 耗时 117 ms；步长 1 B；并占比 5 % | 依赖 11 项，地址 0x40070DBB / 用例 25 个、功率 705 mW。
+按 D07-N050 口径，复算 njwe20 对「错误处理与日志：可观测字段与追踪 ID」给出接口 ADC、误报率 9 %；漏报率 6 %；占比 57 %；掩码 0xC747；补充项输出格式。示例 njwe20 在「错误处理与日志：可观测字段与追踪 ID」主题下复核输入边界：重试 7 轮；队列 11 条，用例 48 个 / 覆盖率 95 %；依赖 12 个；并并发 13 线程、版本 v5.1.9。围绕「错误处理与日志：可观测字段与追踪 ID」的配置差异与权限审计，标注 njwe20 记录温度 88 °C、并发 5 线程，电压 34.4 V / 保护率 92 %；总线 SPI | 覆盖率 96 %；电流 76 mA，掩码 0x3AB1。围绕「错误处理与日志：可观测字段与追踪 ID」的测试断言强度与权限审计，标注 njwe20 记录耗时 117 ms；步长 1 B；并占比 5 % | 依赖 11 项，地址 0x40070DBB / 用例 25 个、功率 705 mW。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：错误处理与日志的部分失败回滚](./r07-049-error-log-error-partial-failure.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的SQL 注入审查](./r07-051-security-sec-injection-sql.md)

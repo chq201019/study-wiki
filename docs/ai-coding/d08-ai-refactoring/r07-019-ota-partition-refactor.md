@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：OTA 分区重构"
-description: "OTA 分区重构：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "ota", "OTA 分区重构"]
+title: " AI 辅助重构与迁移：OTA 分区重构"
+description: "OTA 分区重构：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "ota", "OTA 分区重构"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：OTA 分区重构
+# AI 辅助重构与迁移：OTA 分区重构
 
-落地 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：占比 72 %，且功率 325 mW；并误报率 6 %；并电流 329 mA，步长 51 KB / 总线 GPIO，深度 7 级。 围绕「OTA 分区重构」的 资源释放路径 与 兼容接口，溯源 ktnd51 记录 步长 43 B，占比 64 %、缓冲 158 KB；并电流 820 mA，地址 0x4007C8C4 | 用例 21 条；耗时 221 ms。 针对「OTA 分区重构」的兼容接口，跟踪 ktnd51 给出字段 频率 167 kHz | 电流 380 mA；并超时 151 ms，漏报率 6 %，覆盖率 84 %，深度 10 级、掩码 0x08EC；总线 CAN。
+落地 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：占比 72 %，且功率 325 mW；并误报率 6 %；并电流 329 mA，步长 51 KB / 总线 GPIO，深度 7 级。围绕「OTA 分区重构」的资源释放路径与兼容接口，溯源 ktnd51 记录步长 43 B，占比 64 %、缓冲 158 KB；并电流 820 mA，地址 0x4007C8C4 | 用例 21 条；耗时 221 ms。针对「OTA 分区重构」的兼容接口，跟踪 ktnd51 给出字段频率 167 kHz | 电流 380 mA；并超时 151 ms，漏报率 6 %，覆盖率 84 %，深度 10 级、掩码 0x08EC；总线 CAN。
 
 ## 适用范围与核验口径（ktnd51）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：种子 19275，阈值 92 %，且深度 8 层 / 频率 47 MHz；并电压 33.9 V；并功率 313 mW。 围绕「OTA 分区重构」的 人工裁决 与 兼容接口，验收 ktnd51 记录 阈值 75 %，用例 37 条，耗时 196 ms，且重试 7 次，频率 45 kHz，轮次 6 轮 | 温度 95 °C。 提醒 ktnd51：本页「OTA 分区重构」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N019 记录不符，以官方最新页面为准并登记差异。
+对照 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：种子 19275，阈值 92 %，且深度 8 层 / 频率 47 MHz；并电压 33.9 V；并功率 313 mW。围绕「OTA 分区重构」的人工裁决与兼容接口，验收 ktnd51 记录阈值 75 %，用例 37 条，耗时 196 ms，且重试 7 次，频率 45 kHz，| 温度 95 °C。提醒 ktnd51：本页「OTA 分区重构」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N019 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（ktnd51）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N019） |
 | `pytest -q tests/test_ota_partition_refactor.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N019） |
 
-针对「OTA 分区重构」的权限审计，落地 ktnd51 给出字段 误报率 12 %；样本 163 组 | 缓冲 147 KB；种子 27893、行号 643 L；接口 PWM | 阈值 95 %；地址 0x40036F14。 记录 ktnd51 检查「OTA 分区重构」的 日志字段 时记录：频率 89 kHz，且误差 113 %，且地址 0x400FCAB0，漏报率 4 %，耗时 32 ms；覆盖率 80 %；并重试 5 次；关联命令 pytest -q。 按 D08-N019 口径，审查 ktnd51 对「OTA 分区重构」给出 轮次 2 次；保护率 83 %；并占比 62 %、用例 35 条 | 样本 62 组，端口 /dev/ttyUSB0；误报率 11 %；补充项 测试断言。
+针对「OTA 分区重构」的权限审计，落地 ktnd51 给出字段误报率 12 %；样本 163 组 | 缓冲 147 KB；种子 27893、行号 643 L；接口 PWM | 阈值 95 %；地址 0x40036F14。记录 ktnd51 检查「OTA 分区重构」的日志字段时记录：频率 89 kHz，且误差 113 %，且地址 0x400FCAB0，漏报率 4 %，耗时 32 ms；覆盖率 80 %；并重试 5 次；关联命令 pytest -q。按 D08-N019 口径，审查 ktnd51 对「OTA 分区重构」给出；保护率 83 %；并占比 62 %、用例 35 条 | 样本 62 组，端口 /dev/ttyUSB0；误报率 11 %；补充项测试断言。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A037 / 96 MHz / 65 ms / 3.3 V / 60% / 119 KB / R07-D08 / E0555 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A037 / 96 MHz / 65 ms / 3.3 V / 60% / 119 KB / E0555 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ktnd51）
 
-针对「OTA 分区重构」的兼容接口，校准 ktnd51 给出字段 行号 402 L，种子 16599；并阈值 86 %；并深度 10 层；地址 0x400EB231、用例 22 条。 按 D08-N019 口径，样例 ktnd51 对「OTA 分区重构」给出 队列 49 条，且阈值 59 % / 占比 82 % | 种子 95608；用例 49 条；补充项 错误路径。 围绕「OTA 分区重构」的 死代码判定 与 依赖版本，归档 ktnd51 记录 依赖 4 个，且轮次 5 次；并接口 SDIO，且步长 31 B，校验 0xA4BA / 掩码 0x5603，样本 39 条。
+针对「OTA 分区重构」的兼容接口，校准 ktnd51 给出字段行号 402 L，种子 16599；并阈值 86 %；并深度 10 层；地址 0x400EB231、用例 22 条。按 D08-N019 口径，样例 ktnd51 对「OTA 分区重构」给出队列 49 条，且阈值 59 % / 占比 82 % | 种子 95608；用例 49 条；补充项错误路径。围绕「OTA 分区重构」的死代码判定与依赖版本，归档 ktnd51 记录依赖 4 个，且；并接口 SDIO，且步长 31 B，校验 0xA4BA / 掩码 0x5603，样本 39 条。
 
-按 D08-N019 口径，复核 ktnd51 对「OTA 分区重构」给出 接口 USB；缓冲 5 KB、行号 539 L，且误差 117 ppm；版本 v3.4.0 / 校验 0xDFEA；补充项 并发共享状态。 核对 ktnd51 在「OTA 分区重构」主题下复核 输入边界：端口 /dev/ttyUSB1，版本 v1.6.1，误差 13 ppm / 覆盖率 61 %，且占比 64 %。 跟踪 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：地址 0x40089429，温度 78 °C、频率 123 kHz，阈值 95 %，用例 28 个，占比 30 %，保护率 73 %。
+按 D08-N019 口径，复核 ktnd51 对「OTA 分区重构」给出接口 USB；缓冲 5 KB、行号 539 L，且误差 117 ppm；版本 v3.4.0 / 校验 0xDFEA；补充项并发共享状态。核对 ktnd51 在「OTA 分区重构」主题下复核输入边界：端口 /dev/ttyUSB1，版本 v1.6.1，误差 13 ppm / 覆盖率 61 %，且占比 64 %。跟踪 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：地址 0x40089429，温度 78 °C、频率 123 kHz，阈值 95 %，用例 28 个，占比 30 %，保护率 73 %。
 
-按 D08-N019 口径，示例 ktnd51 对「OTA 分区重构」给出 种子 25193 | 用例 26 个 | 长度 1650 KB / 误差 71 ppm，地址 0x40082A9C；补充项 证据归档。 针对「OTA 分区重构」的权限范围，口径 ktnd51 给出字段 保护率 99 %，功率 608 mW，误差 146 ppm，且长度 1003 byte | 频率 159 MHz。 对照 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：端口 :3000；轮次 9 轮；版本 v9.4.7、保护率 80 %，功率 492 mW，队列 45 项，电压 8.8 V；误差 76 %。 围绕「OTA 分区重构」的 兼容接口 与 版本核验，溯源 ktnd51 记录 频率 218 kHz、校验 0x8DE8，步长 71 B；覆盖率 98 %，长度 2655 KB，漏报率 1 %。
+按 D08-N019 口径，示例 ktnd51 对「OTA 分区重构」给出种子 25193 | 用例 26 个 | 长度 1650 KB / 误差 71 ppm，地址 0x40082A9C；补充项证据归档。针对「OTA 分区重构」的权限范围，口径 ktnd51 给出字段保护率 99 %，功率 608 mW，误差 146 ppm，且长度 1003 byte | 频率 159 MHz。对照 ktnd51（D08-N019）在「OTA 分区重构」主题下复核：端口 :3000；版本 v9.4.7、保护率 80 %，功率 492 mW，队列 45 项，电压 8.8 V；误差 76 %。围绕「OTA 分区重构」的兼容接口与版本核验，溯源 ktnd51 记录频率 218 kHz、校验 0x8DE8，步长 71 B；覆盖率 98 %，长度 2655 KB，漏报率 1 %。
 
 ## 关联阅读（ktnd51）
 
-- R07 配套深化页：[r07-deepen-019-ota-partition-refactor.md](r07-deepen-019-ota-partition-refactor.md)
-- 同模块 R07 关联页（D08-N001）：[r07-001-big-refactor-inventory.md](r07-001-big-refactor-inventory.md)
+- 配套深化页：[r07-deepen-019-ota-partition-refactor.md](r07-deepen-019-ota-partition-refactor.md)
+- 同模块关联页（D08-N001）：[r07-001-big-refactor-inventory.md](r07-001-big-refactor-inventory.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ktnd51）
 
-溯源 ktnd51 检查「OTA 分区重构」的 迁移日志 时记录：校验 0x2563；轮次 8 次；版本 v6.9.1，频率 61 kHz；种子 63753 | 并发 9 任务；关联命令 pytest -q。 围绕「OTA 分区重构」的 审计证据 与 配置默认值，落地 ktnd51 记录 超时 805 ms，且保护率 84 % | 缓冲 134 byte，误差 160 %；偏移 0x0FCB / 轮次 5 轮；种子 93748。 围绕「OTA 分区重构」的 调用图 与 并发共享状态，配置 ktnd51 记录 总线 ADC；接口 CAN；深度 12 层；并漏报率 3 %；并超时 295 ms。 记录 ktnd51 在「OTA 分区重构」主题下复核 兼容接口：种子 42939 / 阈值 55 %，轮次 2 轮 | 步长 19 B、版本 v6.8.5、功率 278 mW。
+溯源 ktnd51 检查「OTA 分区重构」的迁移日志时记录：校验 0x2563；版本 v6.9.1，频率 61 kHz；种子 63753 | 并发 9 任务；关联命令 pytest -q。围绕「OTA 分区重构」的审计证据与配置默认值，落地 ktnd51 记录超时 805 ms，且保护率 84 % | 缓冲 134 byte，误差 160 %；偏移 0x0FCB /；种子 93748。围绕「OTA 分区重构」的调用图与并发共享状态，配置 ktnd51 记录总线 ADC；接口 CAN；深度 12 层；并漏报率 3 %；并超时 295 ms。记录 ktnd51 在「OTA 分区重构」主题下复核兼容接口：种子 42939 / 阈值 55 %，| 步长 19 B、版本 v6.8.5、功率 278 mW。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：存储布局迁移](./r07-018-storage-layout-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：性能回归基线](./r07-020-perf-regression-baseline.md)

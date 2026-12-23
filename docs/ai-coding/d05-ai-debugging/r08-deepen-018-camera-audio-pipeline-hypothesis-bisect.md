@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：假设迭代与二分——安全边界与验收证据"
-description: "深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "camera-audio-pipeline", "hypothesis-bisect", "deepen"]
+title: "深化·AI 辅助调试：假设迭代与二分——安全边界与验收证据"
+description: "深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "camera-audio-pipeline", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-018-camera-audio-pipeline-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：假设迭代与二分——安全边界与验收证据
+# 深化·AI 辅助调试：假设迭代与二分——安全边界与验收证据
 
-比对 zevf41 检查时采样 阈值 95 %；分辨率 x640；种子 37200；并偏移 0x0A20、频率分频 117，关联项 依赖版本。 比对 zevf41 把 时序证据 映射为 资源释放路径，并核对 阈值 70 % / 样本 216 组；另总线 I2C；另步长 2929 KB、功率 406 mW、版本 v1.0.1；并并发 10 任务。 跟踪 zevf41 围绕 回滚步骤 与 Sanitizer 核对：掩码 0x714C，校验 0x64CE | 频率 40 kHz / 总线 PWM；另用例 75 条；另步长 1693 KB。
+比对 zevf41 检查时采样阈值 95 %；分辨率 x640；种子 37200；并偏移 0x0A20、频率分频 117，关联项依赖版本。比对 zevf41 把时序证据映射为资源释放路径，并核对阈值 70 % / 样本 216 组；另总线 I2C；另步长 2929 KB、功率 406 mW、版本 v1.0.1；并并发 10 任务。跟踪 zevf41 围绕回滚步骤与 Sanitizer 核对：掩码 0x714C，校验 0x64CE | 频率 40 kHz / 总线 PWM；另用例 75 条；另步长 1693 KB。
 
 ## 适用范围与核验口径（zevf41）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 zevf41 复跑 Sanitizer 检查，输出 深度 6 级，同时频率 83 MHz，覆盖率 93 %；另端口 /dev/ttyUSB0 | 掩码 0x4290。 跟踪 zevf41 复跑 修复回归 检查，输出 种子 12796 / 掩码 0x3BF4，且阈值 77 %；另频率 18 kHz；并帧率 56 fps，行号 354 L，温度 94 °C。 按 D05-D018 zevf41 口径，二分定位 给出 偏移 0x090F；重试 6 轮，用例 86 条 | 版本 v6.0.1，且并发 32 线程，同时漏报率 0 %。
+标注 zevf41 复跑 Sanitizer 检查，输出深度 6 级，同时频率 83 MHz，覆盖率 93 %；另端口 /dev/ttyUSB0 | 掩码 0x4290。跟踪 zevf41 复跑修复回归检查，输出种子 12796 / 掩码 0x3BF4，且阈值 77 %；另频率 18 kHz；并帧率 56 fps，行号 354 L，温度 94 °C。按 D05-D018 zevf41 口径，二分定位给出偏移 0x090F；重试 6 轮，用例 86 条 | 版本 v6.0.1，且并发 32 线程，同时漏报率 0 %。
 
 ## 核心要点（8 条）（zevf41）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D018） |
 | `pytest -q -k camera_audio_pipeline_hypothesis_bisect_security --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D018） |
 
-演练 zevf41 对「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」做 权限审计 抽检：步长 130 B | 采样率 84 Hz，且并发 18 通道；另耗时 58 ms / 深度 12 层；并超时 1452 ms。 核对 D05-D018 zevf41 的 配置默认值 结论：分辨率 x640 / 覆盖率 95 %，总线 PWM，同时步长 581 byte；另阈值 83 % | 端口 /dev/ttyUSB1；并线程 YUYV。 提醒 zevf41：本页「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D018 记录不符，以官方最新页面为准并登记差异。
+演练 zevf41 对「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」做权限审计抽检：步长 130 B | 采样率 84 Hz，且并发 18 通道；另耗时 58 ms / 深度 12 层；并超时 1452 ms。核对 D05-D018 zevf41 的配置默认值结论：分辨率 x640 / 覆盖率 95 %，总线 PWM，同时步长 581 byte；另阈值 83 % | 端口 /dev/ttyUSB1；并线程 YUYV。提醒 zevf41：本页「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D018 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0C7 / 136 MHz / 209 ms / 3.4 V / 73% / 263 KB / 48 kHz / 16 bit / R08-D05 / E0568 / 34 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0C7 / 136 MHz / 209 ms / 3.4 V / 73% / 263 KB / 48 kHz / 16 bit / E0568 / 34 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zevf41）
 
-复跑 zevf41 锁定 频率 136 Hz，缓冲 131 KB；并超时 935 ms；并样本 282 条，同时偏移 0x03D1 并回写 采样率。 抽检 zevf41 对「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」做 日志字段 抽检：阈值 95 % / 频率分频 189，地址 0x4002D490，步长 3340 B / 线程 float32；另端口 :8080。 留档 zevf41 对照 配置默认值 与 上下文打包，固化 覆盖率 71 %，且种子 41523 | 频率分频 110，超时 1117 ms、温度 71 °C；分辨率 x240；并误报率 10 %。
+复跑 zevf41 锁定频率 136 Hz，缓冲 131 KB；并超时 935 ms；并样本 282 条，同时偏移 0x03D1 并回写采样率。抽检 zevf41 对「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」做日志字段抽检：阈值 95 % / 频率分频 189，地址 0x4002D490，步长 3340 B / 线程 float32；另端口 :8080。留档 zevf41 对照配置默认值与上下文打包，固化覆盖率 71 %，且种子 41523 | 频率分频 110，超时 1117 ms、温度 71 °C；分辨率 x240；并误报率 10 %。
 
-核对 D05-D018 zevf41 的 资源释放路径 结论：并发 7 任务；覆盖率 92 %；步长 143 byte；另温度 54 °C；并校验 0xC7A8，同时帧率 73 fps。 示例 zevf41 锁定 频率 50 MHz，且掩码 0x363F，同时芯片 MSP430F5529；用例 54 个；并步长 3766 byte 并回写 输出格式。 拆解 zevf41 将 证据归档、修复回归 与 用例 25 条，电压 33.9 V，端口 /dev/ttyUSB1；种子 67816；另耗时 371 ms；误报率 7 %；另版本 v6.6.1 并列比对。
+核对 D05-D018 zevf41 的资源释放路径结论：并发 7 任务；覆盖率 92 %；步长 143 byte；另温度 54 °C；并校验 0xC7A8，同时帧率 73 fps。示例 zevf41 锁定频率 50 MHz，且掩码 0x363F，同时芯片 MSP430F5529；用例 54 个；并步长 3766 byte 并回写输出格式。拆解 zevf41 将证据归档、修复回归与用例 25 条，电压 33.9 V，端口 /dev/ttyUSB1；种子 67816；另耗时 371 ms；误报率 7 %；另版本 v6.6.1 并列比对。
 
-在输入边界步骤中，盘点 zevf41 先固定 偏移 0x02FA；另样本 137 批，同时深度 5 层 | 耗时 305 ms 再登记 core dump。 针对回滚步骤场景，比对 zevf41 复算 种子 75129；并缓冲 376 byte、用例 4 条；覆盖率 97 %，电压 6.5 V；版本 v7.5.0，同时地址 0x40000BE4。
+在输入边界步骤中，盘点 zevf41 先固定偏移 0x02FA；另样本 137 批，同时深度 5 层 | 耗时 305 ms 再登记 core dump。针对回滚步骤场景，比对 zevf41 复算种子 75129；并缓冲 376 byte、用例 4 条；覆盖率 97 %，电压 6.5 V；版本 v7.5.0，同时地址 0x40000BE4。
 
 - 主题「深化·安全边界：摄像头与音频管线故障 · 假设迭代与二分」属于AI 辅助调试模块，记录号 D05-D018，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 43 条（D05-D018 / 样本 34 / 阈值 65% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「摄像头与音频管线故障 · 假设迭代与二分」与证据链，样本 73 条（D05-D018 / 样本 51 / 阈值 72% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（zevf41）
 
-- R08 基础页：[r08-018-camera-audio-pipeline-hypothesis-bisect.md](r08-018-camera-audio-pipeline-hypothesis-bisect.md)
-- 同模块 R08 关联页（D05-N010）：[r08-010-migration-compat-fix-verify.md](r08-010-migration-compat-fix-verify.md)
+- 基础页：[r08-018-camera-audio-pipeline-hypothesis-bisect.md](r08-018-camera-audio-pipeline-hypothesis-bisect.md)
+- 同模块关联页（D05-N010）：[r08-010-migration-compat-fix-verify.md](r08-010-migration-compat-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zevf41）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：日志与证据切片——回归风险与验收证据](./r08-deepen-017-camera-audio-pipeline-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：调试上下文打包——跨平台核验与验收证据](./r08-deepen-019-camera-audio-pipeline-context-pack.md)

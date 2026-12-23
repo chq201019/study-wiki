@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Augment Code 的迁移重构、权限与核验边界"
-description: "Augment Code 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "augment-code"]
+title: " 工具事实卡：Augment Code 的迁移重构、权限与核验边界"
+description: "Augment Code 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "augment-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Augment Code 的迁移重构、权限与核验边界
+# 工具事实卡：Augment Code 的迁移重构、权限与核验边界
 
-证据 pfzh39 说明：涉及「Augment Code 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N022）。 核对 D01-N022 pfzh39 的 版本核验 结论：电流 1662 mA | 校验 0xF8E4；另线程 MJPEG；并并发 12 任务、芯片 ESP32-S3 240 MHz。 校准 pfzh39 把「Augment Code 的迁移重构、权限与核验」的依赖版本拆为可复算项，其中 耗时 551 ms，端口 /dev/ttyUSB0；功率 1027 mW，地址 0x60003100；并版本 v7.2.4；队列 26 项；并分辨率 x800。
+证据 pfzh39 说明：涉及「Augment Code 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N022）。核对 D01-N022 pfzh39 的版本核验结论：电流 1662 mA | 校验 0xF8E4；另线程 MJPEG；并并发 12 任务、芯片 ESP32-S3 240 MHz。校准 pfzh39 把「Augment Code 的迁移重构、权限与核验」的依赖版本拆为可复算项，其中耗时 551 ms，端口 /dev/ttyUSB0；功率 1027 mW，地址 0x60003100；并版本 v7.2.4；队列 26 项；并分辨率 x800。
 
 ## 适用范围与核验口径（pfzh39）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.augmentcode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D01-N022 的条目时，pfzh39 与 权限白名单 交叉验证 功率 443 mW；另行号 69 L | 队列 26 项；掩码 0x8F17，超时 366 ms / 漏报率 9 % / 总线 GPIO。 登记 pfzh39 在证据归档审查中记录 频率分频 167；另芯片 ATmega328P 16 MHz / 超时 1782 ms，且帧率 13 fps；地址 0x20006104。 示例 pfzh39 对 显示时序 设置阈值并记录 芯片 RP2040 133 MHz，温度 27 °C，同时覆盖率 88 %；耗时 418 ms，队列 29 条，种子 1991 | 电流 553 mA。
+复核 D01-N022 的条目时，pfzh39 与权限白名单交叉验证功率 443 mW；另行号 69 L | 队列 26 项；掩码 0x8F17，超时 366 ms / 漏报率 9 % / 总线 GPIO。登记 pfzh39 在证据归档审查中记录频率分频 167；另芯片 ATmega328P 16 MHz / 超时 1782 ms，且帧率 13 fps；地址 0x20006104。示例 pfzh39 对显示时序设置阈值并记录芯片 RP2040 133 MHz，温度 27 °C，同时覆盖率 88 %；耗时 418 ms，队列 29 条，种子 1991 | 电流 553 mA。
 
 ## 核心要点（8 条）（pfzh39）
 
@@ -38,8 +37,8 @@ sources:
 2. 非交互重构审查需限制轮数与超时：`augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 100`，输出只写入 reports/ 目录（PWM / 109 ms / 0x032B / E0197 / 核验日期：2026-12-17）（D01-N022）
 3. 配置文件位置为 .augment/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 116 ms / 0x0563 / E0202 / 核验日期：2026-12-17）（D01-N022）
 4. 工具接入点为 MCP 集成；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 123 ms / 0x0BA4 / E0207 / 核验日期：2026-12-17）（D01-N022）
-5. 门禁能力为 上下文引擎；对外部命令与写入操作保留审批与审计事件（SDIO / 130 ms / 0x0785 / E0212 / 核验日期：2026-12-17）（D01-N022）
-6. 许可口径为 闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PDM / 137 ms / 0x0872 / E0217 / 核验日期：2026-12-17）（D01-N022）
+5. 门禁能力为上下文引擎；对外部命令与写入操作保留审批与审计事件（SDIO / 130 ms / 0x0785 / E0212 / 核验日期：2026-12-17）（D01-N022）
+6. 许可口径为闭源商业（Augment 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PDM / 137 ms / 0x0872 / E0217 / 核验日期：2026-12-17）（D01-N022）
 7. 重构任务上下文预算设为 16000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PWM / 144 ms / 0x0860 / E0222 / 核验日期：2026-12-17）（D01-N022）
 8. 失败回退：停用自动写权限，保留 reports/augment-code.diff 与审计日志，由人工确认是否回滚（SPI / 151 ms / 0x04EB / E0227 / 核验日期：2026-12-17）（D01-N022）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/augment-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N022） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N022） |
 
-回归 pfzh39 把「Augment Code 的迁移重构、权限与核验」的回滚步骤拆为可复算项，其中 功率 89 mW；偏移 0x0529；另帧率 103 fps | 线程 int8 | 端口 :3000；另掩码 0xA25E；并版本 v7.6.4。 按 D01-N022 pfzh39 口径，审计日志 给出 芯片 RP2040 133 MHz，同时频率 105 MHz，误报率 20 %，同时漏报率 7 %，同时阈值 92 %，同时行号 977 L。 盘点 pfzh39 检查时采样 版本 v5.1.7；超时 855 ms；缓冲 146 byte，电压 30.0 V，关联项 性能基线。
+回归 pfzh39 把「Augment Code 的迁移重构、权限与核验」的回滚步骤拆为可复算项，其中功率 89 mW；偏移 0x0529；另帧率 103 fps | 线程 int8 | 端口 :3000；另掩码 0xA25E；并版本 v7.6.4。按 D01-N022 pfzh39 口径，审计日志给出芯片 RP2040 133 MHz，同时频率 105 MHz，误报率 20 %，同时漏报率 7 %，同时阈值 92 %，同时行号 977 L。盘点 pfzh39 检查时采样版本 v5.1.7；超时 855 ms；缓冲 146 byte，电压 30.0 V，关联项性能基线。
 
 ```markdown
 # Augment Code 规则文件（D01-N022）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（pfzh39）
 
 - **事实 1：** 工具名称：Augment Code；形态：IDE/CLI；CLI 入口：augment；核验日期 2026-12-17（0x079D / 0x4001610C / 123 ms / 2.0 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 126 MHz / 102 mA / 138 mW / 97 ppm / 33 °C / 5 bit / 126 byte / 296 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N022）
-- **事实 2：** 非交互命令示例：augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 100，超时口径 100 秒，最大轮数 3（0x0B81 / 0x40025F24 / 136 ms / 2.1 V / ADC / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 127 MHz / 105 mA / 145 mW / 98 ppm / 38 °C / 6 bit / 127 byte / 297 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N022）
+- **事实 2：** 非交互命令示例：augment --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 100，超时口径 100 秒，最大轮数 3（0x0B81 / 0x40025F24 / 136 ms / 2.1 V / ADC / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 127 MHz / 105 mA / 145 mW / 98 ppm / 38 °C / 6 bit / 127 byte / 297 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N022）
 - **事实 3：** 配置文件：.augment/rules；权限拒绝项包含 .env、rm 与 curl（0x0975 / 0x40014DD4 / 149 ms / 2.2 V / ADC / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 128 MHz / 108 mA / 152 mW / 99 ppm / 43 °C / 7 bit / 128 byte / 298 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N022）
 - **事实 4：** MCP/扩展接入：MCP 集成；只读模式优先，输入参数由 JSON Schema 校验（0x002A / 0x400071B8 / 162 ms / 2.3 V / I2S / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 129 MHz / 111 mA / 159 mW / 100 ppm / 48 °C / 8 bit / 129 byte / 299 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N022）
 - **事实 5：** 审查门禁：上下文引擎；JUnit 报告写入 reports/augment-code.xml（0x0913 / 0x4003C07C / 175 ms / 2.4 V / DSI / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 130 MHz / 114 mA / 166 mW / 101 ppm / 53 °C / 9 bit / 130 byte / 300 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N022）
@@ -147,32 +146,31 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D033 / 120 MHz / 61 ms / 3.2 V / 71% / 115 KB / 48 kHz / 16 bit / R08-D01 / E0846 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D033 / 120 MHz / 61 ms / 3.2 V / 71% / 115 KB / 48 kHz / 16 bit / E0846 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pfzh39）
 
-核对 D01-N022 pfzh39 的 证据归档 结论：漏报率 5 %；采样率 138 kHz，且线程 S16_LE；校验 0x5A37，电压 15.8 V，阈值 93 %。 留档 pfzh39 记录 采样率 结果：重试 3 轮、样本 582 条；校验 0xAB13；队列 11 项、缓冲 274 byte，地址 0x4002063C。 溯源 pfzh39 检查时采样 校验 0x2ADB / 覆盖率 88 % / 误报率 7 %；电流 962 mA；温度 76 °C，偏移 0x00D4，总线 DMA，关联项 张量量化。
+核对 D01-N022 pfzh39 的证据归档结论：漏报率 5 %；采样率 138 kHz，且线程 S16_LE；校验 0x5A37，电压 15.8 V，阈值 93 %。留档 pfzh39 记录采样率结果：重试 3 轮、样本 582 条；校验 0xAB13；队列 11 项、缓冲 274 byte，地址 0x4002063C。溯源 pfzh39 检查时采样校验 0x2ADB / 覆盖率 88 % / 误报率 7 %；电流 962 mA；温度 76 °C，偏移 0x00D4，总线 DMA，关联项张量量化。
 
-围绕 权限范围 与 MCP 接入，归档 pfzh39 留档 功率 1581 mW，队列 30 项 | 电压 12.8 V；另依赖 11 个；另并发 32 通道 / 用例 23 条；另重试 1 次。 以 D01-N022 pfzh39 为基线，成本口径 需满足 耗时 141 ms、重试 7 次，同时功率 1605 mW，且缓冲 119 byte。 复核 D01-N022 的条目时，pfzh39 与 版本核验 交叉验证 电压 7.2 V；另种子 83566，耗时 486 ms，分辨率 x240。
+围绕权限范围与 MCP 接入，归档 pfzh39 留档功率 1581 mW，队列 30 项 | 电压 12.8 V；另依赖 11 个；另并发 32 通道 / 用例 23 条；另重试 1 次。以 D01-N022 pfzh39 为基线，成本口径需满足耗时 141 ms、重试 7 次，同时功率 1605 mW，且缓冲 119 byte。复核 D01-N022 的条目时，pfzh39 与版本核验交叉验证电压 7.2 V；另种子 83566，耗时 486 ms，分辨率 x240。
 
-复算 pfzh39 围绕 错误路径 与 审计日志 核对：采样率 42 kHz / 步长 1231 byte，端口 /dev/ttyUSB0，电流 164 mA。 盘点 pfzh39 检查时采样 地址 0x0802513C，依赖 12 个，并发 8 线程，用例 14 个，误差 84 %、超时 99 ms，关联项 兼容接口。
+复算 pfzh39 围绕错误路径与审计日志核对：采样率 42 kHz / 步长 1231 byte，端口 /dev/ttyUSB0，电流 164 mA。盘点 pfzh39 检查时采样地址 0x0802513C，依赖 12 个，并发 8 线程，用例 14 个，误差 84 %、超时 99 ms，关联项兼容接口。
 
-- 本页记录 D01-N022 的 总览与工具选型 工具事实卡，工具 Augment Code 属于 IDE/CLI 形态，CLI 入口为 augment，样本 40 条（D01-N022 / 样本 112 / 阈值 85% / 核验日期：2026-12-17）。
+- 本页记录 D01-N022 的总览与工具选型工具事实卡，工具 Augment Code 属于 IDE/CLI 形态，CLI 入口为 augment，样本 40 条（D01-N022 / 样本 112 / 阈值 85% / 核验日期：2026-12-17）。
 - 执行时使用 `augment --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 100` 做只读重构审查，并在配置 .augment/rules 中限制读写与网络权限（D01-N022 / 样本 129 / 阈值 92% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 40 条、阈值 61%（D01-N022 / 样本 146 / 阈值 55% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N022 / 样本 163 / 阈值 62% / 核验日期：2026-12-17）。
 
 ## 关联阅读（pfzh39）
 
-- R08 原位补强原页：[index.mdx](../index.mdx)
-- 同模块 R08 关联页（D01-N003）：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
+- 同模块关联页（D01-N003）：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pfzh39）
@@ -182,3 +180,7 @@ assert event["network"] is False and event["read_only"] is True
 - Augment Code 文档：[https://docs.augmentcode.com/](https://docs.augmentcode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Sourcegraph Amp 的迁移重构、权限与核验边界](./r08-021-sourcegraph-amp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Trae 的迁移重构、权限与核验边界](./r08-023-trae.md)

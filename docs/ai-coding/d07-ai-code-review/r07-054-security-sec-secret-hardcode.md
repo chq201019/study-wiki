@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的硬编码密钥与凭证"
-description: "安全与权限审查：硬编码密钥与凭证：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-secret-hardcode"]
+title: " 审查：安全与权限审查的硬编码密钥与凭证"
+description: "安全与权限审查：硬编码密钥与凭证：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-secret-hardcode"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的硬编码密钥与凭证
+# 审查：安全与权限审查的硬编码密钥与凭证
 
-演练 pbwy07 在「安全与权限审查：硬编码密钥与凭证」主题下复核 性能基线：行号 907 L、误报率 20 %，且缓冲 110 KB，占比 27 % / 长度 3408 byte。 针对「安全与权限审查：硬编码密钥与凭证」的配置默认值，基线 pbwy07 给出字段 温度 34 °C；接口 PWM，且用例 13 个 | 缓冲 215 KB；超时 519 ms。 针对「安全与权限审查：硬编码密钥与凭证」的配置默认值，归档 pbwy07 给出字段 校验 0x2BB8；并轮次 9 轮 / 深度 5 层、行号 17 L、步长 5 B、地址 0x400963EE；并队列 30 项。
+演练 pbwy07 在「安全与权限审查：硬编码密钥与凭证」主题下复核性能基线：行号 907 L、误报率 20 %，且缓冲 110 KB，占比 27 % / 长度 3408 byte。针对「安全与权限审查：硬编码密钥与凭证」的配置默认值，基线 pbwy07 给出字段温度 34 °C；接口 PWM，且用例 13 个 | 缓冲 215 KB；超时 519 ms。针对「安全与权限审查：硬编码密钥与凭证」的配置默认值，归档 pbwy07 给出字段校验 0x2BB8；并深度 5 层、行号 17 L、步长 5 B、地址 0x400963EE；并队列 30 项。
 
 ## 适用范围与核验口径（pbwy07）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 pbwy07 在「安全与权限审查：硬编码密钥与凭证」主题下复核 输入边界：超时 135 ms；阈值 72 %，误差 78 ppm、频率 140 MHz，且长度 3449 byte；电流 614 mA；种子 99306；并电压 15.3 V。 复算 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：电压 26.9 V；并行号 415 L；用例 38 个；并阈值 79 % / 总线 I2C；并深度 6 层。 围绕「安全与权限审查：硬编码密钥与凭证」的 diff 阅读顺序 与 输出格式，对照 pbwy07 记录 校验 0x1CE4；接口 UART；并误差 73 % / 轮次 4 轮；并用例 40 个 | 掩码 0xDA96；种子 78813；并行号 403 L。
+跟踪 pbwy07 在「安全与权限审查：硬编码密钥与凭证」主题下复核输入边界：超时 135 ms；阈值 72 %，误差 78 ppm、频率 140 MHz，且长度 3449 byte；电流 614 mA；种子 99306；并电压 15.3 V。复算 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：电压 26.9 V；并行号 415 L；用例 38 个；并阈值 79 % / 总线 I2C；并深度 6 层。围绕「安全与权限审查：硬编码密钥与凭证」的 diff 阅读顺序与输出格式，对照 pbwy07 记录校验 0x1CE4；接口 UART；并误差 73 % /；并用例 40 个 | 掩码 0xDA96；种子 78813；并行号 403 L。
 
 ## 核心要点（8 条）（pbwy07）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N054） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N054） |
 
-复算 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：功率 203 mW，耗时 96 ms / 样本 187 组、频率 139 MHz | 种子 92554。 口径 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：超时 103 ms；轮次 6 轮 | 漏报率 9 % | 总线 CAN、电压 27.9 V。 按 D07-N054 口径，基线 pbwy07 对「安全与权限审查：硬编码密钥与凭证」给出 掩码 0x42A0 | 校验 0x3848 | 占比 42 %，且电流 457 mA，队列 61 条，重试 3 轮；补充项 配置默认值。
+复算 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：功率 203 mW，耗时 96 ms / 样本 187 组、频率 139 MHz | 种子 92554。口径 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：超时 103 ms；| 漏报率 9 % | 总线 CAN、电压 27.9 V。按 D07-N054 口径，基线 pbwy07 对「安全与权限审查：硬编码密钥与凭证」给出掩码 0x42A0 | 校验 0x3848 | 占比 42 %，且电流 457 mA，队列 61 条，重试 3 轮；补充项配置默认值。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：硬编码密钥与凭证（D07-N054）
+#  审查证据脚本：硬编码密钥与凭证（D07-N054）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-secret-hardcode.diff
 git diff --check > reports/security-sec-secret-hardcode.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-secret-hardcode.diff 
 
 ## 可核验事实清单（10 条）（pbwy07）
 
-- **事实 1：** 审查主题：安全与权限审查 / 硬编码密钥与凭证；页面类型 新写；核验日期 2026-12-17（0x08FA / 46 ms / 2.1 V / DMA / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N054）
+- **事实 1：** 审查主题：安全与权限审查 / 硬编码密钥与凭证；页面类型新写；核验日期 2026-12-17（0x08FA / 46 ms / 2.1 V / DMA / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N054）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E4C / 59 ms / 2.2 V / ADC / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N054）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x05E5 / 72 ms / 2.3 V / SPI / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N054）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0EDE / 85 ms / 2.4 V / PWM / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N054）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-secret-hardcode.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N054 / E0196 / GPIO / 134 ms / 0x03D2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N054 / E0199 / DMA / 139 ms / 0x0DEF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 硬编码密钥与凭证 相关的边界、错误处理与并发路径（D07-N054 / E0202 / ADC / 144 ms / 0x09BB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查硬编码密钥与凭证相关的边界、错误处理与并发路径（D07-N054 / E0202 / ADC / 144 ms / 0x09BB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N054 / E0205 / PWM / 149 ms / 0x04C7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N054 / E0208 / CAN / 154 ms / 0x0ABC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N054 / E0211 / SPI / 159 ms / 0x099A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-secret-hardcode.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C09E / 112 MHz / 168 ms / 3.1 V / 91% / 222 KB / R07-D07 / E01076 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C09E / 112 MHz / 168 ms / 3.1 V / 91% / 222 KB / E01076 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pbwy07）
 
-落地 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的 证据归档 时记录：误报率 4 %；用例 42 条、漏报率 4 %，超时 452 ms、温度 84 °C，且偏移 0x05CB；关联命令 git diff --unified=0 -- src/ tests/ 。 审查 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的 失败注入 时记录：依赖 6 项；并版本 v7.9.2 / 行号 622 L；掩码 0x0572；步长 19 B，长度 3870 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的 错误路径 时记录：阈值 69 %、电压 20.6 V；用例 40 条；覆盖率 88 %；依赖 39 项；并步长 1 KB | 总线 GPIO；占比 91 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的证据归档时记录：误报率 4 %；用例 42 条、漏报率 4 %，超时 452 ms、温度 84 °C，且偏移 0x05CB；关联命令 git diff --unified=0 -- src/ tests/。审查 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的失败注入时记录：依赖 6 项；并版本 v7.9.2 / 行号 622 L；掩码 0x0572；步长 19 B，长度 3870 KB；关联命令 git diff --unified=0 -- src/ tests/。拆解 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的错误路径时记录：阈值 69 %、电压 20.6 V；用例 40 条；覆盖率 88 %；依赖 39 项；并步长 1 KB | 总线 GPIO；占比 91 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-落地 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：接口 CAN | 版本 v2.3.3；电流 241 mA，长度 221 byte，且轮次 5 次，偏移 0x0431；行号 871 L，且并发 26 线程。 按 D07-N054 口径，溯源 pbwy07 对「安全与权限审查：硬编码密钥与凭证」给出 地址 0x400F46B3 | 长度 2781 byte，且样本 152 条，超时 213 ms，耗时 132 ms / 深度 9 级，校验 0xCBE5；补充项 错误路径。 标注 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的 并发竞态 时记录：漏报率 9 %、依赖 40 个、行号 322 L；轮次 3 轮，且校验 0x790B；样本 95 批；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：接口 CAN | 版本 v2.3.3；电流 241 mA，长度 221 byte，且偏移 0x0431；行号 871 L，且并发 26 线程。按 D07-N054 口径，溯源 pbwy07 对「安全与权限审查：硬编码密钥与凭证」给出地址 0x400F46B3 | 长度 2781 byte，且样本 152 条，超时 213 ms，耗时 132 ms / 深度 9 级，校验 0xCBE5；补充项错误路径。标注 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的并发竞态时记录：漏报率 9 %、依赖 40 个、行号 322 L；且校验 0x790B；样本 95 批；关联命令 git diff --unified=0 -- src/ tests/。
 
-审查 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：掩码 0x045E、功率 152 mW、电流 76 mA / 偏移 0x09DD | 长度 1270 KB，漏报率 2 %；电压 32.5 V。 提醒 pbwy07：本页「安全与权限审查：硬编码密钥与凭证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N054 记录不符，以官方最新页面为准并登记差异。 围绕「安全与权限审查：硬编码密钥与凭证」的 人类裁决 与 并发共享状态，拆解 pbwy07 记录 种子 24348，行号 938 L、用例 40 个，偏移 0x06B9、温度 27 °C，电压 32.1 V | 保护率 78 %；端口 :3000。 样例 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：校验 0x1C68，保护率 99 %，地址 0x400F900A，功率 409 mW；缓冲 129 byte | 队列 57 项。
+审查 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：掩码 0x045E、功率 152 mW、电流 76 mA / 偏移 0x09DD | 长度 1270 KB，漏报率 2 %；电压 32.5 V。提醒 pbwy07：本页「安全与权限审查：硬编码密钥与凭证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N054 记录不符，以官方最新页面为准并登记差异。围绕「安全与权限审查：硬编码密钥与凭证」的人类裁决与并发共享状态，拆解 pbwy07 记录种子 24348，行号 938 L、用例 40 个，偏移 0x06B9、温度 27 °C，电压 32.1 V | 保护率 78 %；端口 :3000。样例 pbwy07（D07-N054）在「安全与权限审查：硬编码密钥与凭证」主题下复核：校验 0x1C68，保护率 99 %，地址 0x400F900A，功率 409 mW；缓冲 129 byte | 队列 57 项。
 
 ## 关联阅读（pbwy07）
 
-- R07 配套深化页：[r07-deepen-054-d07-sec-secret-hardcode-missed-case.md](r07-deepen-054-d07-sec-secret-hardcode-missed-case.md)
-- 同模块 R07 关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
+- 配套深化页：[r07-deepen-054-d07-sec-secret-hardcode-missed-case.md](r07-deepen-054-d07-sec-secret-hardcode-missed-case.md)
+- 同模块关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pbwy07）
 
-溯源 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的 人类裁决 时记录：并发 19 线程；端口 /dev/ttyACM0，且占比 14 %；误差 132 ppm，超时 409 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「安全与权限审查：硬编码密钥与凭证」的 生成代码核验 与 证据归档，配置 pbwy07 记录 行号 721 L、样本 74 组；并误报率 8 %，温度 69 °C，校验 0xC57A，且依赖 1 项。 针对「安全与权限审查：硬编码密钥与凭证」的测试断言，样例 pbwy07 给出字段 并发 6 线程 / 步长 59 B，且电流 455 mA；并队列 32 条，种子 83976；电压 20.2 V；耗时 265 ms；并保护率 77 %。 示例 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的 只读模式 时记录：长度 605 KB / 温度 56 °C | 轮次 5 轮；并样本 232 条、深度 12 层、漏报率 7 %；并校验 0x5C41，电流 431 mA；关联命令 git diff --unified=0 -- src/ tests/ 。
+溯源 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的人类裁决时记录：并发 19 线程；端口 /dev/ttyACM0，且占比 14 %；误差 132 ppm，超时 409 ms；关联命令 git diff --unified=0 -- src/ tests/。围绕「安全与权限审查：硬编码密钥与凭证」的生成代码核验与证据归档，配置 pbwy07 记录行号 721 L、样本 74 组；并误报率 8 %，温度 69 °C，校验 0xC57A，且依赖 1 项。针对「安全与权限审查：硬编码密钥与凭证」的测试断言，样例 pbwy07 给出字段并发 6 线程 / 步长 59 B，且电流 455 mA；并队列 32 条，种子 83976；电压 20.2 V；耗时 265 ms；并保护率 77 %。示例 pbwy07 检查「安全与权限审查：硬编码密钥与凭证」的只读模式时记录：长度 605 KB / 温度 56 °C |；并样本 232 条、深度 12 层、漏报率 7 %；并校验 0x5C41，电流 431 mA；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的路径穿越与文件上传](./r07-053-security-sec-path-traversal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的越权与权限校验](./r07-055-security-sec-authz-check.md)

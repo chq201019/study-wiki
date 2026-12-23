@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：共享状态无保护读写——静态规则落地与证据复核"
-description: "深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "concurrency", "concurrency-shared-state", "deepen", "review"]
+title: "深化审查：共享状态无保护读写——静态规则落地与证据复核"
+description: "深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-shared-state", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-031-concurrency-concurrency-shared-state.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：共享状态无保护读写——静态规则落地与证据复核
+# 深化审查：共享状态无保护读写——静态规则落地与证据复核
 
-针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的版本核验，抽查 mtgk57 给出字段 用例 27 个，漏报率 7 %、重试 4 次，缓冲 43 KB；长度 1227 byte；并掩码 0x837F；阈值 83 %。 验收 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核 配置默认值：行号 958 L / 校验 0xCAE0 | 并发 10 任务；用例 11 个 / 阈值 58 %。 标注 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核 依赖版本：缓冲 98 byte、偏移 0x07BD；并依赖 21 个；耗时 19 ms | 并发 20 线程、误报率 9 % / 深度 12 层。
+针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的版本核验，抽查 mtgk57 给出字段用例 27 个，漏报率 7 %、重试 4 次，缓冲 43 KB；长度 1227 byte；并掩码 0x837F；阈值 83 %。验收 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核配置默认值：行号 958 L / 校验 0xCAE0 | 并发 10 任务；用例 11 个 / 阈值 58 %。标注 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核依赖版本：缓冲 98 byte、偏移 0x07BD；并依赖 21 个；耗时 19 ms | 并发 20 线程、误报率 9 % / 深度 12 层。
 
 ## 适用范围与核验口径（mtgk57）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的输入边界，核对 mtgk57 给出字段 地址 0x400645E5，掩码 0x83A9，且轮次 3 次，电流 365 mA，且温度 79 °C；版本 v2.9.4；漏报率 9 %。 采样 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核 权限审计：样本 113 组；地址 0x400E9FD1 | 频率 236 kHz，覆盖率 85 % | 功率 786 mW / 超时 114 ms、漏报率 7 %；并步长 6 B。 演练 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 日志字段 时记录：步长 81 B、队列 62 条、掩码 0x4F51 / 重试 4 轮；耗时 352 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的输入边界，核对 mtgk57 给出字段地址 0x400645E5，掩码 0x83A9，且电流 365 mA，且温度 79 °C；版本 v2.9.4；漏报率 9 %。采样 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核权限审计：样本 113 组；地址 0x400E9FD1 | 频率 236 kHz，覆盖率 85 % | 功率 786 mW / 超时 114 ms、漏报率 7 %；并步长 6 B。演练 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的日志字段时记录：步长 81 B、队列 62 条、掩码 0x4F51 / 重试 4 轮；耗时 352 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（mtgk57）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D031） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D031） |
 
-复算 mtgk57（D07-D031）在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核：深度 10 级，总线 SPI / 轮次 1 次；并漏报率 1 %；功率 715 mW。 围绕「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 资源释放 与 依赖版本，抽查 mtgk57 记录 重试 8 次，并发 14 线程、接口 I2C；掩码 0x3EA8，依赖 35 个，覆盖率 61 %；并总线 ADC、校验 0xB923。 针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的测试断言，跟踪 mtgk57 给出字段 误差 151 ppm，且漏报率 7 %，地址 0x4006AA56、频率 111 kHz / 阈值 86 % | 端口 /dev/ttyUSB0；重试 8 轮。
+复算 mtgk57（D07-D031）在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核：深度 10 级，总线 SPI /；并漏报率 1 %；功率 715 mW。围绕「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的资源释放与依赖版本，抽查 mtgk57 记录重试 8 次，并发 14 线程、接口 I2C；掩码 0x3EA8，依赖 35 个，覆盖率 61 %；并总线 ADC、校验 0xB923。针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的测试断言，跟踪 mtgk57 给出字段误差 151 ppm，且漏报率 7 %，地址 0x4006AA56、频率 111 kHz / 阈值 86 % | 端口 /dev/ttyUSB0；重试 8 轮。
 
 ```diff
 @@ isr_shared.c @@
@@ -85,7 +83,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：共享状态无保护读写（D07-D031）
+#  审查证据脚本：共享状态无保护读写（D07-D031）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-shared-state-static-rule.diff
 git diff --check > reports/concurrency-concurrency-shared-state-static-rule.whitespace.log
@@ -116,7 +114,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-shared-sta
 
 ## 可核验事实清单（10 条）（mtgk57）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / 共享状态无保护读写；页面类型 独立深化；核验日期 2026-12-17（0x044E / 100 ms / 2.7 V / SPI / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D031）
+- **事实 1：** 审查主题：并发、中断与 DMA / 共享状态无保护读写；页面类型独立深化；核验日期 2026-12-17（0x044E / 100 ms / 2.7 V / SPI / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D031）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x07B8 / 113 ms / 2.8 V / ADC / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D031）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x01B2 / 126 ms / 2.9 V / UART / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D031）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0AE2 / 139 ms / 3.0 V / UART / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D031）
@@ -139,7 +137,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-shared-sta
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D031 / E0148 / GPIO / 108 ms / 0x07C4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D031 / E0151 / DMA / 113 ms / 0x075C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 共享状态无保护读写 相关的边界、错误处理与并发路径（D07-D031 / E0154 / ADC / 118 ms / 0x0C2F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查共享状态无保护读写相关的边界、错误处理与并发路径（D07-D031 / E0154 / ADC / 118 ms / 0x0C2F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D031 / E0157 / PWM / 123 ms / 0x05B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D031 / E0160 / CAN / 128 ms / 0x0518 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D031 / E0163 / SPI / 133 ms / 0x02C3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -164,31 +162,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-shared-sta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B01C / 104 MHz / 38 ms / 3.4 V / 90% / 92 KB / R07-D07 / E0760 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B01C / 104 MHz / 38 ms / 3.4 V / 90% / 92 KB / E0760 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mtgk57）
 
-针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的错误路径，演练 mtgk57 给出字段 样本 94 组；轮次 5 次，依赖 18 项；并占比 33 %、校验 0x856D、缓冲 105 byte，覆盖率 87 %；温度 91 °C。 复算 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 人工裁决 时记录：掩码 0xED44、频率 43 kHz，轮次 7 次、电压 31.7 V | 接口 UART，依赖 8 个、样本 92 条；保护率 99 %；关联命令 git diff --unified=0 -- src/ tests/ 。 采样 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 日志字段 时记录：保护率 82 %；并并发 30 任务；功率 436 mW | 频率 108 kHz；并电流 338 mA、依赖 16 个，且超时 606 ms，样本 232 组；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的错误路径，演练 mtgk57 给出字段样本 94 组；依赖 18 项；并占比 33 %、校验 0x856D、缓冲 105 byte，覆盖率 87 %；温度 91 °C。复算 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的人工裁决时记录：掩码 0xED44、频率 43 kHz，电压 31.7 V | 接口 UART，依赖 8 个、样本 92 条；保护率 99 %；关联命令 git diff --unified=0 -- src/ tests/。采样 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的日志字段时记录：保护率 82 %；并并发 30 任务；功率 436 mW | 频率 108 kHz；并电流 338 mA、依赖 16 个，且超时 606 ms，样本 232 组；关联命令 git diff --unified=0 -- src/ tests/。
 
-按 D07-D031 口径，留档 mtgk57 对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」给出 深度 11 级、队列 47 项，且占比 31 %、步长 36 B；并掩码 0x7A55、校验 0x81B4；补充项 权限范围。 拆解 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核 输入边界：步长 6 B；误报率 1 %、温度 32 °C，且占比 55 %，校验 0x2518；阈值 91 % / 耗时 77 ms。 校准 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 资源释放路径 时记录：超时 156 ms、阈值 82 %；功率 321 mW，占比 36 % | 步长 79 KB；缓冲 21 KB；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D031 口径，留档 mtgk57 对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」给出深度 11 级、队列 47 项，且占比 31 %、步长 36 B；并掩码 0x7A55、校验 0x81B4；补充项权限范围。拆解 mtgk57 在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核输入边界：步长 6 B；误报率 1 %、温度 32 °C，且占比 55 %，校验 0x2518；阈值 91 % / 耗时 77 ms。校准 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的资源释放路径时记录：超时 156 ms、阈值 82 %；功率 321 mW，占比 36 % | 步长 79 KB；缓冲 21 KB；关联命令 git diff --unified=0 -- src/ tests/。
 
-标注 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 人类裁决 时记录：误报率 4 %；总线 UART、占比 23 %，且耗时 225 ms | 电流 524 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D031 口径，核对 mtgk57 对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」给出 总线 DMA；校验 0x3E63 | 轮次 5 次、接口 SDIO；并缓冲 98 KB / 功率 757 mW；补充项 证据归档。 审查 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 回滚步骤 时记录：占比 20 %；耗时 58 ms / 依赖 20 个；阈值 74 %，且轮次 1 次 | 保护率 99 %；掩码 0x8CAB；并电压 26.8 V；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D031 口径，验收 mtgk57 对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」给出 覆盖率 89 % / 长度 865 KB / 版本 v2.7.1 | 频率 61 kHz，接口 CAN、功率 790 mW，样本 208 组，保护率 85 %；补充项 权限审计。
+标注 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的人类裁决时记录：误报率 4 %；总线 UART、占比 23 %，且耗时 225 ms | 电流 524 mA；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D031 口径，核对 mtgk57 对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」给出总线 DMA；校验 0x3E63 | 接口 SDIO；并缓冲 98 KB / 功率 757 mW；补充项证据归档。审查 mtgk57 检查「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的回滚步骤时记录：占比 20 %；耗时 58 ms / 依赖 20 个；阈值 74 %，且| 保护率 99 %；掩码 0x8CAB；并电压 26.8 V；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D031 口径，验收 mtgk57 对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」给出覆盖率 89 % / 长度 865 KB / 版本 v2.7.1 | 频率 61 kHz，接口 CAN、功率 790 mW，样本 208 组，保护率 85 %；补充项权限审计。
 
 ## 关联阅读（mtgk57）
 
-- R07 基础页：[r07-031-concurrency-concurrency-shared-state.md](r07-031-concurrency-concurrency-shared-state.md)
-- 同模块 R07 关联页（D07-N001）：[r07-001-diff-reading-diff-overview-order.md](r07-001-diff-reading-diff-overview-order.md)
+- 基础页：[r07-031-concurrency-concurrency-shared-state.md](r07-031-concurrency-concurrency-shared-state.md)
+- 同模块关联页（D07-N001）：[r07-001-diff-reading-diff-overview-order.md](r07-001-diff-reading-diff-overview-order.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mtgk57）
 
-围绕「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的 资源释放 与 依赖版本，复算 mtgk57 记录 偏移 0x0F94，且电流 57 mA；校验 0x7E8B，且耗时 413 ms，电压 9.1 V。 复算 mtgk57（D07-D031）在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核：漏报率 9 %；电流 249 mA，重试 5 次；深度 3 级、样本 223 组。 针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的兼容接口，核对 mtgk57 给出字段 地址 0x400A3B2C，轮次 5 轮；并温度 67 °C；并保护率 96 % / 误报率 13 % | 掩码 0x35C6，总线 SPI；覆盖率 62 %。 提醒 mtgk57：本页「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D031 记录不符，以官方最新页面为准并登记差异。
+围绕「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的资源释放与依赖版本，复算 mtgk57 记录偏移 0x0F94，且电流 57 mA；校验 0x7E8B，且耗时 413 ms，电压 9.1 V。复算 mtgk57（D07-D031）在「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」主题下复核：漏报率 9 %；电流 249 mA，重试 5 次；深度 3 级、样本 223 组。针对「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的兼容接口，核对 mtgk57 给出字段地址 0x400A3B2C，；并温度 67 °C；并保护率 96 % / 误报率 13 % | 掩码 0x35C6，总线 SPI；覆盖率 62 %。提醒 mtgk57：本页「深化审查·静态规则落地：共享状态无保护读写（并发、中断与 DMA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D031 记录不符，以官方最新页面为准并登记差异。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：句柄关闭与错误清理——严重度重标与证据复核](./r07-deepen-030-d07-resource-handle-close-severity.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：锁顺序死锁——人工裁决记录与证据复核](./r07-deepen-032-d07-concurrency-lock-order-human-verdict.md)

@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 工具链命令速查表：Arduino CLI 上传（ATmega16/32 · R01-006）"
-description: "其他 AVR 工具链命令速查表：Arduino CLI 上传；适用 ATmega16/32 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：Arduino CLI 上传（ATmega16/32）"
+description: "其他 AVR 工具链命令速查表：Arduino CLI 上传；适用 ATmega16/32 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega16/32 / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：Arduino CLI 上传（ATmega16/32 · R01-006）
+# 其他 AVR 工具链命令速查表：Arduino CLI 上传（ATmega16/32）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega16/32）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega16/32）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -83,7 +81,7 @@ pio device monitor -b 115200 && minicom -D /dev/ttyUSB0 -b 9600
 
 - 易错点：UNO/Nano 为 USB 转串口，Leonardo/Micro 为原生 USB；端口名不同。
 - 边界条件：离线环境需预装核心；第三方板卡需额外 board URL。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ pio device monitor -b 115200 && minicom -D /dev/ttyUSB0 -b 9600
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-avr-other-toolchain-009](./r01-avr-other-toolchain-009.md)
+
+---
+
+**上一篇**：[其他 AVR 工具链命令速查表：反汇编/调试（AT90USB1286）](./r01-avr-other-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 工具链命令速查表：avr-gcc 直接编译（ATmega1284P](./r01-avr-other-toolchain-007.md)

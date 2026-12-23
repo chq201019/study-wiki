@@ -1,15 +1,13 @@
 ---
-title: "STM32F1 工具链命令速查表：STM32CubeProgrammer CLI（Nucleo-F103RB · R01-004）"
-description: "STM32F1 工具链命令速查表：STM32CubeProgrammer CLI；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F1 工具链命令速查表：STM32CubeProgrammer CLI（Nucleo-F103RB）"
+description: "STM32F1 工具链命令速查表：STM32CubeProgrammer CLI；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Nucleo-F103RB / STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容"
@@ -20,9 +18,9 @@ sources:
   - "STM32F1 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32F1 工具链命令速查表：STM32CubeProgrammer CLI（Nucleo-F103RB · R01-004）
+# STM32F1 工具链命令速查表：STM32CubeProgrammer CLI（Nucleo-F103RB）
 
-> **适用型号/版本**：STM32F1（代表型号：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F1（代表型号：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ st-flash --reset write build/app.bin 0x08000000
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-f1-toolchain-002](./r01-stm32-f1-toolchain-002.md)
+
+---
+
+**上一篇**：[STM32F1 工具链命令速查表：st-flash 烧录（STM32F103ZET6](./r01-stm32-f1-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 工具链命令速查表：probe-rs 烧录（STM32F103C8T6 (Blue](./r01-stm32-f1-toolchain-005.md)

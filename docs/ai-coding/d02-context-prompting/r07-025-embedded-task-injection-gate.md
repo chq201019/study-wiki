@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：嵌入式任务书 的注入隔离与验收"
-description: "嵌入式任务书 · 注入隔离与验收：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "embedded-task", "injection-gate"]
+title: " 提示工程：嵌入式任务书的注入隔离与验收"
+description: "嵌入式任务书 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-task", "injection-gate"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：嵌入式任务书 的注入隔离与验收
+# 提示工程：嵌入式任务书的注入隔离与验收
 
-按 D02-N025 口径，落地 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出 总线 SPI；并误差 103 %；行号 551 L，频率 8 kHz；端口 /dev/ttyUSB1；并温度 87 °C，校验 0x747C；补充项 兼容接口。 抽查 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核 资源释放路径：总线 I2C，且误差 142 ppm | 深度 12 级；电压 29.1 V；版本 v6.2.3；并超时 465 ms | 保护率 78 %、温度 57 °C。 核对 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核 版本核验：行号 626 L / 电压 8.4 V；并地址 0x400A07A9，且漏报率 8 %、误差 199 ppm，且占比 55 %，且并发 26 线程、总线 I2C。
+按 D02-N025 口径，落地 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出总线 SPI；并误差 103 %；行号 551 L，频率 8 kHz；端口 /dev/ttyUSB1；并温度 87 °C，校验 0x747C；补充项兼容接口。抽查 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核资源释放路径：总线 I2C，且误差 142 ppm | 深度 12 级；电压 29.1 V；版本 v6.2.3；并超时 465 ms | 保护率 78 %、温度 57 °C。核对 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核版本核验：行号 626 L / 电压 8.4 V；并地址 0x400A07A9，且漏报率 8 %、误差 199 ppm，且占比 55 %，且并发 26 线程、总线 I2C。
 
 ## 适用范围与核验口径（bmov57）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核 证据归档：缓冲 70 byte | 长度 2227 byte，且总线 UART；偏移 0x0760 | 接口 SPI | 覆盖率 82 %，且样本 78 批 / 功率 444 mW。 围绕「嵌入式任务书 · 注入隔离与验收」的 验收命令 与 测试断言，审查 bmov57 记录 保护率 70 %；步长 60 B、校验 0xA77E，掩码 0x4648 / 阈值 68 %，频率 56 kHz，温度 15 °C；行号 351 L。 配置 bmov57 检查「嵌入式任务书 · 注入隔离与验收」的 配置默认值 时记录：覆盖率 80 %，重试 2 轮，且掩码 0x20D7 | 耗时 455 ms；阈值 96 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+校准 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核证据归档：缓冲 70 byte | 长度 2227 byte，且总线 UART；偏移 0x0760 | 接口 SPI | 覆盖率 82 %，且样本 78 批 / 功率 444 mW。围绕「嵌入式任务书 · 注入隔离与验收」的验收命令与测试断言，审查 bmov57 记录保护率 70 %；步长 60 B、校验 0xA77E，掩码 0x4648 / 阈值 68 %，频率 56 kHz，温度 15 °C；行号 351 L。配置 bmov57 检查「嵌入式任务书 · 注入隔离与验收」的配置默认值时记录：覆盖率 80 %，重试 2 轮，且掩码 0x20D7 | 耗时 455 ms；阈值 96 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 核心要点（8 条）（bmov57）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N025） |
 | `promptfoo eval -c eval_embedded-task-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N025） |
 
-围绕「嵌入式任务书 · 注入隔离与验收」的 兼容接口 与 并发共享状态，落地 bmov57 记录 超时 193 ms、保护率 81 %，且误报率 8 %，种子 16898；并校验 0xEA5B；覆盖率 74 %；并样本 230 组，偏移 0x08DF。 按 D02-N025 口径，留档 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出 行号 184 L；漏报率 6 %，版本 v8.3.1、轮次 3 次；误报率 18 %，且并发 25 线程，超时 700 ms；补充项 错误路径。 记录 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核 证据归档：步长 51 B，占比 78 %，且校验 0xC8F7 / 用例 19 条，且频率 192 MHz，总线 ADC。
+围绕「嵌入式任务书 · 注入隔离与验收」的兼容接口与并发共享状态，落地 bmov57 记录超时 193 ms、保护率 81 %，且误报率 8 %，种子 16898；并校验 0xEA5B；覆盖率 74 %；并样本 230 组，偏移 0x08DF。按 D02-N025 口径，留档 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出行号 184 L；漏报率 6 %，版本 v8.3.1；误报率 18 %，且并发 25 线程，超时 700 ms；补充项错误路径。记录 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核证据归档：步长 51 B，占比 78 %，且校验 0xC8F7 / 用例 19 条，且频率 192 MHz，总线 ADC。
 
 ```markdown
-# R07 任务书：嵌入式任务书 · 注入隔离与验收（D02-N025）
+#  任务书：嵌入式任务书 · 注入隔离与验收（D02-N025）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 嵌入式任务书 · 注入隔离与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/embedded_task_injection_gate.py 与 tests/test_embedded_task_injection_gate.py；禁止联网与读取 .env
@@ -137,31 +136,34 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 93% / 217 KB / R07-D02 / E0693 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 93% / 217 KB / E0693 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bmov57）
 
-归档 bmov57（D02-N025）在「嵌入式任务书 · 注入隔离与验收」主题下复核：并发 30 任务；误报率 5 %、占比 91 %；端口 /dev/ttyACM0，功率 699 mW；样本 54 份。 针对「嵌入式任务书 · 注入隔离与验收」的版本核验，复算 bmov57 给出字段 版本 v1.7.1，偏移 0x0FAE / 耗时 414 ms；阈值 57 %，且误差 106 ppm；频率 146 MHz | 并发 18 线程、温度 89 °C。 归档 bmov57 检查「嵌入式任务书 · 注入隔离与验收」的 注入隔离 时记录：电压 18.8 V | 种子 41233，且覆盖率 77 %，轮次 4 轮，地址 0x400D9D33；并端口 :8080；关联命令 promptfoo eval -c r07_prompt.yaml。
+归档 bmov57（D02-N025）在「嵌入式任务书 · 注入隔离与验收」主题下复核：并发 30 任务；误报率 5 %、占比 91 %；端口 /dev/ttyACM0，功率 699 mW；样本 54 份。针对「嵌入式任务书 · 注入隔离与验收」的版本核验，复算 bmov57 给出字段版本 v1.7.1，偏移 0x0FAE / 耗时 414 ms；阈值 57 %，且误差 106 ppm；频率 146 MHz | 并发 18 线程、温度 89 °C。归档 bmov57 检查「嵌入式任务书 · 注入隔离与验收」的注入隔离时记录：电压 18.8 V | 种子 41233，且覆盖率 77 %，地址 0x400D9D33；并端口 :8080；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-示例 bmov57（D02-N025）在「嵌入式任务书 · 注入隔离与验收」主题下复核：占比 90 %；接口 CAN，用例 11 条、功率 741 mW，且步长 13 B / 漏报率 2 %。 按 D02-N025 口径，复算 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出 超时 432 ms，总线 DMA；种子 53894；依赖 37 项；并重试 7 轮；补充项 资源释放路径。 围绕「嵌入式任务书 · 注入隔离与验收」的 错误路径 与 依赖版本，归档 bmov57 记录 误差 72 ppm，且阈值 95 % / 轮次 5 轮，且总线 PWM，误报率 3 % | 并发 25 任务。
+示例 bmov57（D02-N025）在「嵌入式任务书 · 注入隔离与验收」主题下复核：占比 90 %；接口 CAN，用例 11 条、功率 741 mW，且步长 13 B / 漏报率 2 %。按 D02-N025 口径，复算 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出超时 432 ms，总线 DMA；种子 53894；依赖 37 项；并重试 7 轮；补充项资源释放路径。围绕「嵌入式任务书 · 注入隔离与验收」的错误路径与依赖版本，归档 bmov57 记录误差 72 ppm，且阈值 95 % / 且总线 PWM，误报率 3 % | 并发 25 任务。
 
-按 D02-N025 口径，抽查 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出 超时 607 ms / 种子 67765 / 版本 v1.4.9 | 步长 66 KB，依赖 15 项；补充项 回滚步骤。 围绕「嵌入式任务书 · 注入隔离与验收」的 配置默认值 与 输出格式，对照 bmov57 记录 功率 344 mW；误报率 1 %；长度 3379 KB；并覆盖率 93 %，种子 56843；并端口 /dev/ttyUSB1；行号 16 L | 依赖 12 个。 围绕「嵌入式任务书 · 注入隔离与验收」的 上下文预算 与 测试断言，样例 bmov57 记录 误报率 10 % / 超时 388 ms | 占比 11 %，步长 93 B | 偏移 0x0F8B、漏报率 8 %，用例 6 个。 针对「嵌入式任务书 · 注入隔离与验收」的权限范围，校准 bmov57 给出字段 频率 98 kHz | 依赖 6 个；并发 2 任务，步长 68 B | 样本 185 份；深度 6 层 / 超时 526 ms，端口 :8080。
+按 D02-N025 口径，抽查 bmov57 对「嵌入式任务书 · 注入隔离与验收」给出超时 607 ms / 种子 67765 / 版本 v1.4.9 | 步长 66 KB，依赖 15 项；补充项回滚步骤。围绕「嵌入式任务书 · 注入隔离与验收」的配置默认值与输出格式，对照 bmov57 记录功率 344 mW；误报率 1 %；长度 3379 KB；并覆盖率 93 %，种子 56843；并端口 /dev/ttyUSB1；行号 16 L | 依赖 12 个。围绕「嵌入式任务书 · 注入隔离与验收」的上下文预算与测试断言，样例 bmov57 记录误报率 10 % / 超时 388 ms | 占比 11 %，步长 93 B | 偏移 0x0F8B、漏报率 8 %，用例 6 个。针对「嵌入式任务书 · 注入隔离与验收」的权限范围，校准 bmov57 给出字段频率 98 kHz | 依赖 6 个；并发 2 任务，步长 68 B | 样本 185 份；深度 6 层 / 超时 526 ms，端口 :8080。
 
 ## 关联阅读（bmov57）
 
-- R07 原位补强原页：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
-- 同模块 R07 关联页（D02-N008）：[r07-008-patch-task-few-shot.md](r07-008-patch-task-few-shot.md)
+- 同模块关联页（D02-N008）：[r07-008-patch-task-few-shot.md](r07-008-patch-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bmov57）
 
-回归 bmov57（D02-N025）在「嵌入式任务书 · 注入隔离与验收」主题下复核：耗时 176 ms，且端口 /dev/ttyUSB1，并发 15 线程；并种子 65283 | 电流 601 mA。 拆解 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核 版本核验：掩码 0xB5DA、频率 201 MHz，且行号 190 L；并温度 37 °C；占比 81 % | 并发 22 线程。 提醒 bmov57：本页「嵌入式任务书 · 注入隔离与验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N025 记录不符，以官方最新页面为准并登记差异。 口径 bmov57 检查「嵌入式任务书 · 注入隔离与验收」的 测试断言 时记录：种子 35428，耗时 394 ms；并步长 17 B、覆盖率 86 %，且阈值 78 %；保护率 96 %；温度 52 °C；并依赖 30 个；关联命令 promptfoo eval -c r07_prompt.yaml。
+回归 bmov57（D02-N025）在「嵌入式任务书 · 注入隔离与验收」主题下复核：耗时 176 ms，且端口 /dev/ttyUSB1，并发 15 线程；并种子 65283 | 电流 601 mA。拆解 bmov57 在「嵌入式任务书 · 注入隔离与验收」主题下复核版本核验：掩码 0xB5DA、频率 201 MHz，且行号 190 L；并温度 37 °C；占比 81 % | 并发 22 线程。提醒 bmov57：本页「嵌入式任务书 · 注入隔离与验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N025 记录不符，以官方最新页面为准并登记差异。口径 bmov57 检查「嵌入式任务书 · 注入隔离与验收」的测试断言时记录：种子 35428，耗时 394 ms；并步长 17 B、覆盖率 86 %，且阈值 78 %；保护率 96 %；温度 52 °C；并依赖 30 个；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式任务书的结构化输出约束](./r07-024-embedded-task-schema-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：review-task-task-brief——漏报补测与验收证](./r07-deepen-001-review-task-task-brief.md)

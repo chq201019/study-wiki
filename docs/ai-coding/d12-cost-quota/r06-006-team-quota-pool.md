@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：团队配额池"
-description: "团队配额池：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "team"]
+description: "团队配额池：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "team"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：团队配额池
 
-验收 mnqp68：阈值 82 %、步长 51 KB、掩码 0xEF17、温度 56 °C、偏移 0x6FC8、接口 PWM。 记录 mnqp68：接口 ADC，步长 15 B，超时 89 ms，重试 4 轮，功率 882 mW；主题 团队配额池。 复核 mnqp68：偏移 0x7EA2；时钟 49 MHz；重试 5 轮；步长 21 B。
+验收 mnqp68：阈值 82 %、步长 51 KB、掩码 0xEF17、温度 56 °C、偏移 0x6FC8、接口 PWM。记录 mnqp68：接口 ADC，步长 15 B，超时 89 ms，重试 4 轮，功率 882 mW；主题团队配额池。复核 mnqp68：偏移 0x7EA2；时钟 49 MHz；重试 5 轮；步长 21 B。
 
 ## 适用范围与核验口径（hcfgyk）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 mnqp68：总线 I2C，电流 273 mA，时钟 15 MHz，偏移 0x7B1C，超时 538 ms，频率 621 kHz。 对照 mnqp68：掩码 0x6205，校验 0xD3EF，偏移 0xE7E3，电流 194 mA，电压 2.5 V，时钟 207 MHz。 样例 mnqp68：偏移 0x7EA2；总线 I2C；步长 5 KB；温度 75 °C；接口 ADC。
+口径 mnqp68：总线 I2C，电流 273 mA，时钟 15 MHz，偏移 0x7B1C，超时 538 ms，频率 621 kHz。对照 mnqp68：掩码 0x6205，校验 0xD3EF，偏移 0xE7E3，电流 194 mA，电压 2.5 V，时钟 207 MHz。样例 mnqp68：偏移 0x7EA2；总线 I2C；步长 5 KB；温度 75 °C；接口 ADC。
 
 ## 核心要点（8 条）（hcfgyk）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-006） |
 | `python3 -m cost.budget --project team-quota-pool --limit 24` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-006） |
 
-示例 mnqp68：频率 631 kHz；超时 317 ms；功率 148 mW；偏移 0x7B1C。 复核 mnqp68：温度 63 °C、样本 120 组、时钟 34 MHz、偏移 0x7B1C、掩码 0x2A61、校验 0x5A25。 示例 mnqp68：校验 0xEB80，时钟 233 MHz，接口 SPI，超时 202 ms，电流 730 mA。
+示例 mnqp68：频率 631 kHz；超时 317 ms；功率 148 mW；偏移 0x7B1C。复核 mnqp68：温度 63 °C、样本 120 组、时钟 34 MHz、偏移 0x7B1C、掩码 0x2A61、校验 0x5A25。示例 mnqp68：校验 0xEB80，时钟 233 MHz，接口 SPI，超时 202 ms，电流 730 mA。
 
 ```python
 # 主题：团队配额池（D12-new-006）
@@ -141,27 +140,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002081 / 32 MHz / 139 ms / 3.3 V / 61% / 193 KB / R06-D12 / E01081 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002081 / 32 MHz / 139 ms / 3.3 V / 61% / 193 KB / E01081 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hcfgyk）
 
-跟踪 mnqp68：掩码 0x6205，阈值 68 %，频率 52 kHz，温度 49 °C，样本 75 条。 核对 mnqp68：阈值 67 %、掩码 0x5AD6、频率 262 kHz、步长 23 KB、样本 97 组。 跟踪 mnqp68：偏移 0x7EA2，重试 1 轮，温度 56 °C，电压 2.8 V；命令 python3 -m token.budget --input 12000 --output 150。
+跟踪 mnqp68：掩码 0x6205，阈值 68 %，频率 52 kHz，温度 49 °C，样本 75 条。核对 mnqp68：阈值 67 %、掩码 0x5AD6、频率 262 kHz、步长 23 KB、样本 97 组。跟踪 mnqp68：偏移 0x7EA2，重试 1 轮，温度 56 °C，电压 2.8 V；命令 python3 -m token.budget --input 12000 --output 150。
 
-样例 mnqp68：阈值 63 %，频率 606 kHz，超时 558 ms，温度 17 °C，校验 0x02DB。 口径 mnqp68：掩码 0x6205、功率 774 mW、温度 80 °C、样本 58 组。 对照 mnqp68：频率 384 kHz、总线 UART、样本 117 组、掩码 0xC0D5、电流 409 mA、阈值 82 %。
+样例 mnqp68：阈值 63 %，频率 606 kHz，超时 558 ms，温度 17 °C，校验 0x02DB。口径 mnqp68：掩码 0x6205、功率 774 mW、温度 80 °C、样本 58 组。对照 mnqp68：频率 384 kHz、总线 UART、样本 117 组、掩码 0xC0D5、电流 409 mA、阈值 82 %。
 
-样例 mnqp68：步长 50 KB，时钟 207 MHz，校验 0xAF7D，掩码 0xC0D5，接口 DMA。 归档 mnqp68：校验 0xEB80，掩码 0x5AD6，时钟 124 MHz，功率 296 mW，电流 33 mA，超时 462 ms。 归档 mnqp68：重试 2 轮、接口 I2C、功率 106 mW、总线 SPI、掩码 0x2A61、超时 425 ms。 验收 mnqp68：样本 64 条，掩码 0x5AD6，电压 2.4 V，功率 743 mW，偏移 0x6FC8，电流 157 mA。 对照 mnqp68：重试 5 轮；总线 ADC；温度 53 °C；电流 584 mA；超时 192 ms。
+样例 mnqp68：步长 50 KB，时钟 207 MHz，校验 0xAF7D，掩码 0xC0D5，接口 DMA。归档 mnqp68：校验 0xEB80，掩码 0x5AD6，时钟 124 MHz，功率 296 mW，电流 33 mA，超时 462 ms。归档 mnqp68：重试 2 轮、接口 I2C、功率 106 mW、总线 SPI、掩码 0x2A61、超时 425 ms。验收 mnqp68：样本 64 条，掩码 0x5AD6，电压 2.4 V，功率 743 mW，偏移 0x6FC8，电流 157 mA。对照 mnqp68：重试 5 轮；总线 ADC；温度 53 °C；电流 584 mA；超时 192 ms。
 
 ## 关联阅读（hcfgyk）
 
-- R06 配套深化页：[r06-deepen-006-team-quota-pool.md](r06-deepen-006-team-quota-pool.md)
-- 同模块 R06 关联页（D12-new-004）：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
+- 配套深化页：[r06-deepen-006-team-quota-pool.md](r06-deepen-006-team-quota-pool.md)
+- 同模块关联页（D12-new-004）：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hcfgyk）
 
-样例 mnqp68：温度 74 °C；样本 100 份；掩码 0xEF17；电流 869 mA；时钟 186 MHz。 样例 mnqp68：掩码 0x6205，频率 46 kHz，阈值 93 %，总线 ADC，重试 8 轮。 复核 mnqp68：频率 450 kHz，样本 79 组，总线 UART，电压 2.2 V，重试 7 轮，掩码 0x97A3。 跟踪 mnqp68：样本 22 组；温度 90 °C；步长 64 B；频率 708 kHz；校验 0x02DB；掩码 0x97A3。 提醒 mnqp68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「团队配额池」记录不符以官方最新页面为准。 核对 mnqp68：记录 D12-new-006 的主题为「团队配额池」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+样例 mnqp68：温度 74 °C；样本 100 份；掩码 0xEF17；电流 869 mA；时钟 186 MHz。样例 mnqp68：掩码 0x6205，频率 46 kHz，阈值 93 %，总线 ADC，重试 8 轮。复核 mnqp68：频率 450 kHz，样本 79 组，总线 UART，电压 2.2 V，重试 7 轮，掩码 0x97A3。跟踪 mnqp68：样本 22 组；温度 90 °C；步长 64 B；频率 708 kHz；校验 0x02DB；掩码 0x97A3。提醒 mnqp68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「团队配额池」记录不符以官方最新页面为准。核对 mnqp68：记录 D12-new-006 的主题为「团队配额池」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：预算告警与熔断](./r06-005-budget-alarm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：重试与失败预算](./r06-007-retry-cost.md)

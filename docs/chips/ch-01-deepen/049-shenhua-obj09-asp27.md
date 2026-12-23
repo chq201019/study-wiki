@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-01
-deepened_from: chips/ch-01-deepen/049-shenhua-obj09-asp27.md
-deepened_in: 第2层R08
 description: STM32H5 系列的项目实战与选型：面向深化：STM32H5 系列：项目实战与选型（进阶）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sources:
 - STMicroelectronics STM32 Reference Manual (RM0008 / RM0351 / RM0433)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -24,13 +18,10 @@ tags:
 - chips
 - ch-01
 - 基座与快速上手
-- r06
 - RTOS并发调度
 - scheduling
 - lowpower
 - inplace
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/display
 - display
@@ -53,20 +44,18 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「量产测试与配置烧录」对《深化：STM32H5 系列：项目实战与选型（进阶）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-CH-01-134）。
 
-> **第 2 层 R06 深化说明**：围绕「多核/协核与 IPC」对《深化：STM32H5 系列：项目实战与选型（进阶）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-CH-01-133）。
 
-# 深化：STM32H5 系列：项目实战与选型（进阶）
+# STM32H5 系列：项目实战与选型（进阶）
 
 > 结论先行：针对 **STM32H5 系列** 的 **项目实战与选型**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「STM32 全系深度导览」（CH-01，基座与快速上手），平台前提为 STM32Cube 生态与 STM32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「STM32 全系深度导览」（CH-01，基座与快速上手），平台前提为 STM32Cube 生态与 STM32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：项目实战与选型的结论与适用边界
 
-项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证。 在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证。在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理STM32H5 系列的项目实战与选型问题，最忌讳的是只背结论不看适用条件。 本文以「项目实战与选型」为主线，结合 CH-01 的主题「STM32 全系深度导览」给出可复现步骤、参数对照表和常见误区。
+工程上处理STM32H5 系列的项目实战与选型问题，最忌讳的是只背结论不看适用条件。本文以「项目实战与选型」为主线，结合 CH-01 的主题「STM32 全系深度导览」给出可复现步骤、参数对照表和常见误区。
 
 替代或移植芯片时建立差异矩阵，覆盖内核、引脚、时钟树、外设寄存器、启动方式、SDK 与勘误，先用点灯和串口例程建立基线再逐项替换。
 
@@ -108,7 +97,7 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
   -c "program build/app.elf verify reset exit"
 ```
 
-把Cortex-M33 250MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `Cortex-M33 250MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把Cortex-M33 250MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `Cortex-M33 250MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 针对STM32H5 系列，先查阅官方数据手册、参考手册与勘误表，确认芯片修订版本、封装引脚、工作电压范围与温度等级，再开始原理图或驱动设计。
 
@@ -135,8 +124,8 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| STM32H5 系列 参数 | Cortex-M33 250MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 项目实战与选型 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| STM32H5 系列参数 | Cortex-M33 250MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 项目实战与选型实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -183,80 +172,79 @@ openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
 
 ## 交叉链接
 
-- [深化：Linux 开发板索引：索引入口与导航结构（实战）](/docs/reference/rf-01-deepen/005-shenhua-obj07-asp01)（参考速查·RF-01）
+- [Linux 开发板索引：索引入口与导航结构（实战）](/docs/reference/rf-01-deepen/005-shenhua-obj07-asp01)（参考速查·RF-01）
 - [SPI OLED 显示屏：接线方法与引脚分配（进阶）](/docs/hardware/r01-hw08-display-audio-storage/030-obj02-asp05)（硬件开发·HW-08）
-- [深化：l7 工程阶段：进阶路线与后续专题（实战）](/docs/course/cr-01-deepen/031-shenhua-obj08-asp18)（课程路线·CR-01）
+- [l7 工程阶段：进阶路线与后续专题（实战）](/docs/course/cr-01-deepen/031-shenhua-obj08-asp18)（课程路线·CR-01）
 - 原页互链：[10 Bootloader 与 IAP 升级](/docs/chips/stm32/bootloader)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32G0/G4 总线外设：电气特性与电平阈值（边界与异常）](/docs/chips/r03-ch-01-deepen/r03-deepen-ch-01-005)
-
----
-
-### R04 独立深化页互链
-
-- [深化：STM32L4/L5 低功耗模拟：PWM 定时器与死区（进阶）](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-008)
+- [STM32G0/G4 总线外设：电气特性与电平阈值（边界与异常）](/docs/chips/r03-ch-01-deepen/r03-deepen-ch-01-005)
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32WB/WL 内置无线 SoC：电气阈值与射频功率（多节点）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-013)
+- [STM32L4/L5 低功耗模拟：PWM 定时器与死区（进阶）](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-008)
+
+---
+
+### 延伸阅读
+
+- [STM32WB/WL 内置无线 SoC：电气阈值与射频功率（多节点）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-013)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 工程提醒：R06-CH-01-133 要求同时留存固件/SDK 版本、tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 设置与 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 设置与 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪的测量证据。
 
 ## 知识点 1：《深化：STM32H5 系列：项目实战与选型（进阶）》：低功耗场景下的多核/协核与 IPC结论
 
-把 《深化：STM32H5 系列：项目实战与选型（进阶）》 用于 低功耗 场景前，R06-CH-01-133 先界定边界：tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs，且 项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证。R06-CH-01-133 把 《深化：STM32H5 系列：项目实战与选型（进阶）》 的 多核/协核与 IPC 放回 RTOS/并发/调度 专题，强调时钟、优先级、内存与栈共享同一组实时性预算。
+把 《深化：STM32H5 系列：项目实战与选型（进阶）》 用于低功耗场景前，先界定边界：tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs，且项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证。把 《深化：STM32H5 系列：项目实战与选型（进阶）》 的多核/协核与 IPC 放回 RTOS/并发/调度专题，强调时钟、优先级、内存与栈共享同一组实时性预算。
 
-- 记录号：R06-CH-01-133；对象：《深化：STM32H5 系列：项目实战与选型（进阶）》（CH-01 / 调度与实时性）。
-- 关键约束：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：STM32H5 系列：项目实战与选型（进阶）》（CH-01 / 调度与实时性）。
+- 关键约束：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：低功耗；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
-- 核心判据：PA5/IDLE_TP 波形、SysTick_CTRL 读回与 周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs 同时成立（R06-CH-01-133）。
+- 核心判据：PA5/IDLE_TP 波形、SysTick_CTRL 读回与周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs 同时成立。
 
-- R06-CH-01-133 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：STM32H5 系列：项目实战与选型（进阶）》（CH-01）：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：STM32H5 系列：项目实战与选型（进阶）》（CH-01）：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | 抢占式调度，tick 1000 Hz（1 ms）、优先级 9/15、周期 5 ms、WCET 320 µs、CPU 负载 18%、3 任务 |
 | F3 寄存器/配置 | SysTick_CTRL 与 SCB_ICSR；接口调用 vTaskDelayUntil / HAL_NVIC_SetPriority |
 | F4 引脚/通道 | PA5/IDLE_TP；中断/事件 TIM1_UP_TIM10_IRQn |
 | F5 异常与边界 | HAL_TIMEOUT；HAL_BUSY |
 | F6 公式/判据 | RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.32+0.01+0.00=0.34 ms；切换开销 4.2 µs |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-CH-01-133 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：一步一验：《深化：STM32H5 系列：项目实战与选型（进阶）》的多核/协核与 IPC
 
-代码按 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 的 vTaskDelayUntil 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑（R06-CH-01-133）。在 R06-CH-01-133 中，vTaskDelayUntil 调用后必须检查返回值；失败按 HAL_TIMEOUT 分支记录 SCB_ICSR 与 PA5/IDLE_TP 状态。
+代码按 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 的 vTaskDelayUntil 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑。在中，vTaskDelayUntil 调用后必须检查返回值；失败按 HAL_TIMEOUT 分支记录 SCB_ICSR 与 PA5/IDLE_TP 状态。
 
-- 可复现步骤（R06-CH-01-133）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-CH-01-133 的 CH-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录的 CH-01 基线与 2026-12-17 资料版本。
 2. 核对 PA5/IDLE_TP 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SysTick_CTRL、SCB_ICSR，调用 vTaskDelayUntil 并立即读回。
-4. 以 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 条件触发测试，保存 PA5/IDLE_TP 波形或日志与 HAL_NVIC_SetPriority 输出，按 R06-CH-01-133 记录 周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs。
-5. 注入 HAL_TIMEOUT 对应异常，确认 TIM1_UP_TIM10_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-CH-01-133）。
+4. 以 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 条件触发测试，保存 PA5/IDLE_TP 波形或日志与 HAL_NVIC_SetPriority 输出，按记录周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs。
+5. 注入 HAL_TIMEOUT 对应异常，确认 TIM1_UP_TIM10_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-CH-01-133，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-CH-01-133 | 《深化：STM32H5 系列：项目实战与选型（进阶）》 | 多核/协核与 IPC | tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs */
+/*  | 《深化：STM32H5 系列：项目实战与选型（进阶）》 | 多核/协核与 IPC | tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      1000
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    9
-#define R06_PERIOD_MS    5
-#define R06_WDT_MS       2000
+#define TICK_HZ      1000
+#define STACK_WORDS  192
+#define PRIO_USER    9
+#define PERIOD_MS    5
+#define WDT_MS       2000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -274,8 +262,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=1000 Hz (1000 us), prio=9/15, stack=192 words (768 B) */
     /* 条件：tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs；队列 32 x 32 B，临界区 8.0 us */
@@ -284,46 +272,46 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=stm cid=R06-CH-01-133 reg=SysTick_CTRL pin=PA5/IDLE_TP irq=TIM1_UP_TIM10_IRQn */
+/* platform=stm cid= reg=SysTick_CTRL pin=PA5/IDLE_TP irq=TIM1_UP_TIM10_IRQn */
 /* 周期唤醒：vTaskDelayUntil / k_sleep 周期 5 ms，优先级 9 */
 ```
 
-- 配套台架/跟踪检查命令（R06-CH-01-133，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-CH-01-133 台架/跟踪检查：《深化：STM32H5 系列：项目实战与选型（进阶）》 / 多核/协核与 IPC
+#  台架/跟踪检查：《深化：STM32H5 系列：项目实战与选型（进阶）》 / 多核/协核与 IPC
 # 期望：tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs；SysTick_CTRL 读回与写入一致，PA5/IDLE_TP 波形/电平正常
 # 若失败：先查 SCB_ICSR 状态位、HAL_TIMEOUT 与 HAL_BUSY，再记录 抢占式调度，tick 1000 Hz（1 ms）、优先级 9/15、周期 5 ms、WCET 320 µs、CPU 负载 18%、3 任务
-echo "case=R06-CH-01-133 batch=CH-01 topic=scheduling pin=PA5/IDLE_TP irq=TIM1_UP_TIM10_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+echo "case= batch=CH-01 topic=scheduling pin=PA5/IDLE_TP irq=TIM1_UP_TIM10_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
 ```
 
 
-> 案例 R06-CH-01-133：低功耗 验证中 《深化：STM32H5 系列：项目实战与选型（进阶）》 触发“HAL_TIMEOUT”；现场先量 5.0 V 与 PA5/IDLE_TP，再用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 观察 TIM1_UP_TIM10_IRQn 与日志，读回 SysTick_CTRL 发现配置位未生效，修正后恢复 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs。
+> 案例：低功耗验证中 《深化：STM32H5 系列：项目实战与选型（进阶）》 触发“HAL_TIMEOUT”；现场先量 5.0 V 与 PA5/IDLE_TP，再用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪观察 TIM1_UP_TIM10_IRQn 与日志，读回 SysTick_CTRL 发现配置位未生效，修正后恢复 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs。
 
 ## 知识点 3：《深化：STM32H5 系列：项目实战与选型（进阶）》跨平台对照与选型
 
-在 R06-CH-01-133 的 低功耗 取舍中，优先保证时钟与功耗的物理裕量，再考虑更高主频换取吞吐。对 《深化：STM32H5 系列：项目实战与选型（进阶）》 的 多核/协核与 IPC，R06-CH-01-133 对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
+在的低功耗取舍中，优先保证时钟与功耗的物理裕量，再考虑更高主频换取吞吐。对 《深化：STM32H5 系列：项目实战与选型（进阶）》 的多核/协核与 IPC，对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
 
-- R06-CH-01-133 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-CH-01-133） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + vTaskDelayUntil + PA5/IDLE_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + vTaskDelayUntil + PA5/IDLE_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪验证周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SysTick_CTRL、TIM1_UP_TIM10_IRQn 与 HAL_NVIC_SetPriority 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-CH-01-133 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 回归 vTaskDelayUntil 与 HAL_TIMEOUT。
+- 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 回归 vTaskDelayUntil 与 HAL_TIMEOUT。
 
-- 兼容提醒（R06-CH-01-133）：核对 PA5/IDLE_TP 复用、SysTick_CTRL/SCB_ICSR 位域与 TIM1_UP_TIM10_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA5/IDLE_TP 复用、SysTick_CTRL/SCB_ICSR 位域与 TIM1_UP_TIM10_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：《深化：STM32H5 系列：项目实战与选型（进阶）》的多核/协核与 IPC：期望值、容差与读数
 
-在 R06-CH-01-133 的复核表里，《深化：STM32H5 系列：项目实战与选型（进阶）》 的台架读数与理论值并列，误差按相对值或 µs 给出，超差须可追溯。在 R06-CH-01-133 的 低功耗 实测卡里，《深化：STM32H5 系列：项目实战与选型（进阶）》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。
+在的复核表里，《深化：STM32H5 系列：项目实战与选型（进阶）》 的台架读数与理论值并列，误差按相对值或 µs 给出，超差须可追溯。在的低功耗实测卡里，《深化：STM32H5 系列：项目实战与选型（进阶）》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。
 
-- R06-CH-01-133 的测量/复核表（调度与实时性，环境 25±2°C）：
+- 的测量/复核表（调度与实时性，环境 25±2°C）：
 
-| 测量项（R06-CH-01-133） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 周期与抖动 | 周期 5 ms | 抖动 ±12.5 µs | 超差 ＜0.5% | GPIO + 逻辑分析仪 |
 | WCET/响应 | WCET 320 µs | R=0.34 ms（含切换 4.2 µs） | R ≤ 截止期 | DWT CYCCNT / Ozone |
@@ -331,35 +319,35 @@ echo "case=R06-CH-01-133 batch=CH-01 topic=scheduling pin=PA5/IDLE_TP irq=TIM1_U
 | 抢占与切换 | 3 任务 | 切换 4.2 µs | 切换 ＜10 µs | GPIO/OS 跟踪打点示波器 |
 | 边界/异常 | HAL_TIMEOUT | 优先级反转/饥饿可复现 | 恢复后指标回容差 | 注入高负载 + Trace |
 
-- R06-CH-01-133 的数值口径为 datasheet，在 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA5/IDLE_TP 与 SCB_ICSR。
+- 的数值口径为 datasheet，在 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪复核；超差时按故障树核对 PA5/IDLE_TP 与 SCB_ICSR。
 
 ## 知识点 5：多核/协核与 IPC背后的时钟/调度与SysTick_CTRL
 
-理解 《深化：STM32H5 系列：项目实战与选型（进阶）》 的 多核/协核与 IPC 可先画时序（R06-CH-01-133）：vTaskDelayUntil 触发→PA5/IDLE_TP 变化→TIM1_UP_TIM10_IRQn 置位→HAL_NVIC_SetPriority 处理并回读 SysTick_CTRL。在 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 上配置 《深化：STM32H5 系列：项目实战与选型（进阶）》，R06-CH-01-133 先经 vTaskDelayUntil 初始化，再读回 SysTick_CTRL 确认时钟与优先级设置生效。
+理解 《深化：STM32H5 系列：项目实战与选型（进阶）》 的多核/协核与 IPC 可先画时序：vTaskDelayUntil 触发→PA5/IDLE_TP 变化→TIM1_UP_TIM10_IRQn 置位→HAL_NVIC_SetPriority 处理并回读 SysTick_CTRL。在 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 上配置 《深化：STM32H5 系列：项目实战与选型（进阶）》，先经 vTaskDelayUntil 初始化，再读回 SysTick_CTRL 确认时钟与优先级设置生效。
 
-- 平台事实（R06-CH-01-133）：Cortex-M4 NVIC 优先级 4 位共 16 级，HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4) 全用作抢占优先级。
-- 对象与接口（R06-CH-01-133）：《深化：STM32H5 系列：项目实战与选型（进阶）》 须同时核对 PA5/IDLE_TP、SysTick_CTRL 与 SCB_ICSR 的读回条件。
-- 公式展开（R06-CH-01-133）：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.32+0.01+0.00=0.34 ms；切换开销 4.2 µs。
+- 平台事实：Cortex-M4 NVIC 优先级 4 位共 16 级，HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4) 全用作抢占优先级。
+- 对象与接口：《深化：STM32H5 系列：项目实战与选型（进阶）》 须同时核对 PA5/IDLE_TP、SysTick_CTRL 与 SCB_ICSR 的读回条件。
+- 公式展开：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.32+0.01+0.00=0.34 ms；切换开销 4.2 µs。
 
-- R06-CH-01-133 的公式口径按 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-CH-01-133 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-CH-01-133） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · 调度与实时性 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · 调度与实时性 |
 | --- | --- |
 | 寄存器/配置 | NVIC_IPR、SCB_ICSR、SysTick_CTRL、HAL_NVIC_GetPriorityGrouping |
 | 接口调用 | HAL_NVIC_SetPriority、HAL_NVIC_EnableIRQ、vTaskDelayUntil、vTaskPrioritySet |
 | 引脚/通道 | PA3/SCHED_TP、PA4/CTX_TP、PA5/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、TIM1_UP_TIM10_IRQn |
 | 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
-| 平台事实 | Cortex-M4 NVIC 优先级 4 位共 16 级，HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4) 全用作抢占优先级。；FreeRTOS 建议 SysTick 与 PendSV 设为最低优先级 15，configMAX_SYSCALL_INTERRUPT_PRIORITY=5。 |
+| 平台事实 | Cortex-M4 NVIC 优先级 4 位共 16 级，HAL_NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4) 全用作抢占优先级。；FreeRTOS 建议 SysTick 与 PendSV 设为最低优先级 15，configMAX_SYSCALL_INTERRUPT_PRIORITY=5。|
 | 关键数值 | 5.0 V、144 MHz、tick 1000 Hz（1000 µs）、优先级 9/15、栈 192 words（768 B）、堆 16 KB、tick 周期 1 ms、周期 5 ms、WCET 320 µs、抖动 12.5 µs、ISR 5.2 µs、切换 4.2 µs、互斥 1.2 ms、临界区 8.0 µs、队列 32×32 B、负载 18 %、看门狗 2000 ms、休眠 8.0 µA、唤醒 120 µs、续航天数 1146 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 2048 KB、RAM 256 KB、主频 144 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±10 ppm、容差 ±2% |
 
-- R06-CH-01-133 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 基线项（R06-CH-01-133） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 144 MHz 主频，tick 1000 Hz（1000 µs），晶振 ±10 ppm |
 | 任务与优先级 | 3 任务，优先级 9/15，栈 192 words，水位 96 words |
@@ -370,145 +358,144 @@ echo "case=R06-CH-01-133 batch=CH-01 topic=scheduling pin=PA5/IDLE_TP irq=TIM1_U
 
 ## 知识点 6：《深化：STM32H5 系列：项目实战与选型（进阶）》的多核/协核与 IPC归档与下一步
 
-维护窗口内复核 《深化：STM32H5 系列：项目实战与选型（进阶）》 的 多核/协核与 IPC，R06-CH-01-133 建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。验收 《深化：STM32H5 系列：项目实战与选型（进阶）》 时，R06-CH-01-133 至少检查 PA5/IDLE_TP 波形、SysTick_CTRL 读回、TIM1_UP_TIM10_IRQn 计数、任务状态与日志五类证据。
+维护窗口内复核 《深化：STM32H5 系列：项目实战与选型（进阶）》 的多核/协核与 IPC，建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。验收 《深化：STM32H5 系列：项目实战与选型（进阶）》 时，至少检查 PA5/IDLE_TP 波形、SysTick_CTRL 读回、TIM1_UP_TIM10_IRQn 计数、任务状态与日志五类证据。
 
-- R06-CH-01-133 交付前逐项勾选：
-- [ ] 确认 《深化：STM32H5 系列：项目实战与选型（进阶）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-CH-01-133 已归档。
-- [ ] 核对 R06-CH-01-133 的 PA5/IDLE_TP 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：STM32H5 系列：项目实战与选型（进阶）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA5/IDLE_TP 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 SysTick_CTRL 与 SCB_ICSR，确认 vTaskDelayUntil 调用成功且无 HAL_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-CH-01-133 的 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 与 周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs。
-- [ ] 完成 低功耗 边界测试：5.0 V 拉偏、负载 18% 与异常注入、HAL_BUSY 注入。
-- [ ] 保存 R06-CH-01-133 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 与周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs。
+- [ ] 完成低功耗边界测试：5.0 V 拉偏、负载 18% 与异常注入、HAL_BUSY 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-CH-01-133 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-CH-01-133）：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：STM32H5 系列：项目实战与选型（进阶）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：STM32H5 系列：项目实战与选型（进阶）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 7：《深化：STM32H5 系列：项目实战与选型（进阶）》常见失败模式与HAL_BUSY
 
-排查 《深化：STM32H5 系列：项目实战与选型（进阶）》 的 多核/协核与 IPC 死锁时，R06-CH-01-133 记录任务等待链与持锁任务，并检查超时返回值 HAL_BUSY。若 《深化：STM32H5 系列：项目实战与选型（进阶）》 出现 HAL_TIMEOUT，R06-CH-01-133 先保存 SCB_ICSR 状态与 PA5/IDLE_TP 波形或日志，再用最小配置隔离外围。
+排查 《深化：STM32H5 系列：项目实战与选型（进阶）》 的多核/协核与 IPC 死锁时，记录任务等待链与持锁任务，并检查超时返回值 HAL_BUSY。若 《深化：STM32H5 系列：项目实战与选型（进阶）》 出现 HAL_TIMEOUT，先保存 SCB_ICSR 状态与 PA5/IDLE_TP 波形或日志，再用最小配置隔离外围。
 
-- R06-CH-01-133 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-CH-01-133） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA5/IDLE_TP 复用、时钟未起、SysTick_CTRL 未使能 | 读回 SysTick_CTRL 与 SCB_ICSR，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | HAL_TIMEOUT | 优先级/栈/超时配置或远端错误 | 查 TIM1_UP_TIM10_IRQn 计数、PA5/IDLE_TP 波形与 vTaskDelayUntil 返回值 | 修正配置、栈大小或超时 |
 | HAL_BUSY | 负载过高/互斥竞争/时序抖动 | 记录 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录周期 5 ms、抖动 ±12.5 µs、CPU 负载 18%、切换 4.2 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-CH-01-133 的边界测试覆盖 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 与 HAL_TIMEOUT / HAL_BUSY，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 1 ms、优先级 9/15、周期 5 ms、WCET 320 µs 与 HAL_TIMEOUT / HAL_BUSY，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-CH-01-133）：5.0 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 HAL_TIMEOUT 与 HAL_BUSY；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 HAL_TIMEOUT 与 HAL_BUSY；修复前后写回复盘表。
 
-## 交叉链接（R06-CH-01-133）
+## 交叉链接
 
-> 以下链接把 R06-CH-01-133 中的 《深化：STM32H5 系列：项目实战与选型（进阶）》 与 多核/协核与 IPC 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：STM32H5 系列：项目实战与选型（进阶）》 与多核/协核与 IPC 放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [ESP32 FreeRTOS 任务不调度排错：常见报错与修复（对照）](/docs/quickstart/r06-qs07-rtos-firstrun-debug/076-rtos-kernel-01-17-common-error-fix)（快速上手 · QS-07）
-- [深化：时钟抖动与 PLL 供电：硬件故障与复位根因定位（嵌套中断）](/docs/hardware/r06-hw-09-deepen/r06-deepen-hw-09-007)（硬件开发 · HW-09）
+- [时钟抖动与 PLL 供电：硬件故障与复位根因定位（嵌套中断）](/docs/hardware/r06-hw-09-deepen/r06-deepen-hw-09-007)（硬件开发 · HW-09）
 - [生产者-消费者模型：实时性测试与验收](/docs/software/r06-sw04-sync-comm/079-concurrency-08-20-rt-test-acceptance)（软件编程 · SW-04）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32 勘误与存储限制：写保护/RDP/PCROP/选项字节（满盘）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-039)
+- [STM32 勘误与存储限制：写保护/RDP/PCROP/选项字节（满盘）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-039)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 工程提醒：R08-CH-01-134 要求同时留存固件/SDK 版本、320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 设置与 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 设置与 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪的测量证据。
 
-R08-CH-01-134 索引：chip-production-test；量产测试与配置烧录；对照；深化：STM32H5 系列：项目实战与选型（进阶）；LTDC_BCCR；LTDC_LxCR；HAL_DMA2D_Start；HAL_LTDC_Reload；PB0/BL_PWM；TIM8_UP_IRQn；HAL_DMA2D_ERROR；6b9ce9bd923b；校验 3a518f31de4f79f4438dab02；指纹 c503f5a643e4785aad07542f。 0x3a518f31de4f79f4438dab02 0xc503f5a643e4785aad07542f 0x6b9ce9bd923b 0x3a518f31de4f6b9ce9。
+ 索引：chip-production-test；量产测试与配置烧录；对照；深化：STM32H5 系列：项目实战与选型（进阶）；LTDC_BCCR；LTDC_LxCR；HAL_DMA2D_Start；HAL_LTDC_Reload；PB0/BL_PWM；TIM8_UP_IRQn；HAL_DMA2D_ERROR；6b9ce9bd923b；校验 3a518f31de4f79f4438dab02；指纹 c503f5a643e4785aad07542f。0x3a518f31de4f79f4438dab02 0xc503f5a643e4785aad07542f 0x6b9ce9bd923b 0x3a518f31de4f6b9ce9。
 
-## 知识点 1：量产测试与配置烧录落点：深化：STM32H5 系列：项目实战与选型（进阶）判定口径（R08-CH-01-134）
+## 知识点 1：量产测试与配置烧录落点：深化：STM32H5 系列：项目实战与选型（进阶）判定口径
 
-就 深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录 而言，R08-CH-01-134，读回 LTDC_LxCR 状态，按 datasheet 留痕。记录 R08-CH-01-134 显示 深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录，区分手册值与台架值，判据是 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit。
+就深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录而言，读回 LTDC_LxCR 状态，按 datasheet 留痕。记录显示深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录，区分手册值与台架值，判据是帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit。
 
-- 记录号：R08-CH-01-134；对象：深化：STM32H5 系列：项目实战与选型（进阶）（CH-01 / 显示与图形接口）。
-- 关键约束：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：320×240（2.4 英寸），SPI 时钟 39.2 MHz，刷新 28.1 Hz，16 bpp，背光 3.3 V/88 mA，亮度 285 nit，触摸 XPT2046；ILI9341V，RGB565 接口；SPI1 DMA + FSMC。
+- 记录号：；对象：深化：STM32H5 系列：项目实战与选型（进阶）（CH-01 / 显示与图形接口）。
+- 关键约束：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：320×240（2.4 英寸），SPI 时钟 39.2 MHz，刷新 28.1 Hz，16 bpp，背光 3.3 V/88 mA，亮度 285 nit，触摸 XPT2046；ILI9341V，RGB565 接口；SPI1 DMA + FSMC。
 - 目标模式：对照；主参考：STM32Cube HAL/LL 与 STM32 系列。
-- 核心判据：PB0/BL_PWM 波形、LTDC_BCCR 读回与 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 同时成立（R08-CH-01-134）。
+- 核心判据：PB0/BL_PWM 波形、LTDC_BCCR 读回与帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 同时成立。
 
-- R08-CH-01-134 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：STM32H5 系列：项目实战与选型（进阶）（CH-01）：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：320×240（2.4 英寸），SPI 时钟 39.2 MHz，刷新 28.1 Hz，16 bpp，背光 3.3 V/88 mA，亮度 285 nit，触摸 XPT2046；ILI9341V，RGB565 接口；SPI1 DMA + FSMC |
+| F1 对象与型号 | 深化：STM32H5 系列：项目实战与选型（进阶）（CH-01）：项目选型从接口数量、算力需求、无线协议、功耗预算、封装尺寸和供货周期出发，制作候选芯片对照表并做最小系统评估板验证；在「STM32H5 系列」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：320×240（2.4 英寸），SPI 时钟 39.2 MHz，刷新 28.1 Hz，16 bpp，背光 3.3 V/88 mA，亮度 285 nit，触摸 XPT2046；ILI9341V，RGB565 接口；SPI1 DMA + FSMC |
 | F2 关键条件 | 320×240（2.4 英寸）SPI，时钟 39.2 MHz，刷新 28.1 Hz，16 bpp，帧 153600 B（150.0 KB），帧周期 35.59 ms，原始像素率 4.32 MB/s，链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps，亮度 285 nit，背光 290 mW |
 | F3 寄存器/配置 | LTDC_BCCR 与 LTDC_LxCR；接口调用 HAL_DMA2D_Start / HAL_LTDC_Reload |
 | F4 引脚/通道 | PB0/BL_PWM；中断/事件 TIM8_UP_IRQn |
 | F5 异常与边界 | HAL_DMA2D_ERROR；HAL_TIMEOUT |
 | F6 公式/判据 | 像素=320×240=76800；帧大小=76800×16/8=153600 B；帧周期=1000/28.1=35.59 ms；原始像素率=4.32 MB/s；链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps；背光功率=3.3 V×88 mA=290 mW |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 R08-CH-01-134 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：台架复核：深化：STM32H5 系列：项目实战与选型（进阶）的量产测试与配置烧录（R08-CH-01-134）
+## 知识点 2：台架复核：深化：STM32H5 系列：项目实战与选型（进阶）的量产测试与配置烧录
 
-在 R08-CH-01-134 中，深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录，对比前后 LTDC_BCCR 读回，绑定 HAL_LTDC_Reload 输出。R08-CH-01-134 把 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 与 像素=320×240=76800；帧大小=76800×16/8=153600 B；帧周期=1000/28.1=35.59 ms；原始像素率=4.32 MB/s；链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps；背光功率=3.3 V×88 mA=290 mW 对照，偏差按 ±2% 判定。
+在中，深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录，对比前后 LTDC_BCCR 读回，绑定 HAL_LTDC_Reload 输出。把帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 与像素=320×240=76800；帧大小=76800×16/8=153600 B；帧周期=1000/28.1=35.59 ms；原始像素率=4.32 MB/s；链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps；背光功率=3.3 V×88 mA=290 mW 对照，偏差按 ±2% 判定。
 
-- R08-CH-01-134 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-CH-01-134） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 320×240，SPI 39.2 MHz | 读 ID 与 XPT2046 触摸返回正常 | ID/坐标与手册一致 | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 抓 PB0/BL_PWM 与 TIM8_UP_IRQn |
+| 上电/面板 ID | 320×240，SPI 39.2 MHz | 读 ID 与 XPT2046 触摸返回正常 | ID/坐标与手册一致 | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪抓 PB0/BL_PWM 与 TIM8_UP_IRQn |
 | 刷新/帧时间 | 28.1 Hz，16 bpp | 帧 153600 B，帧周期 35.59 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | SPI 39.2 MHz | 4.32 MB/s（帧 153600 B、35.59 ms/帧、4.32 MB/s、背光 290 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 3.3 V/88 mA | 290 mW，285 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | HAL_DMA2D_ERROR | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-CH-01-134 的数值口径为 datasheet，在 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 复核；超差时按故障树核对 PB0/BL_PWM 与 LTDC_LxCR。
+- 的数值口径为 datasheet，在 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪复核；超差时按故障树核对 PB0/BL_PWM 与 LTDC_LxCR。
 
-## 知识点 3：对照与取舍：深化：STM32H5 系列：项目实战与选型（进阶）的量产测试与配置烧录（R08-CH-01-134）
+## 知识点 3：对照与取舍：深化：STM32H5 系列：项目实战与选型（进阶）的量产测试与配置烧录
 
-R08-CH-01-134 保留最小回退路径，便于处理 HAL_DMA2D_ERROR 与 HAL_TIMEOUT。R08-CH-01-134 不只看典型值 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit，还要同条件复测 帧 153600 B、35.59 ms/帧、4.32 MB/s、背光 290 mW。
+ 保留最小回退路径，便于处理 HAL_DMA2D_ERROR 与 HAL_TIMEOUT。不只看典型值帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit，还要同条件复测帧 153600 B、35.59 ms/帧、4.32 MB/s、背光 290 mW。
 
-- R08-CH-01-134 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-CH-01-134） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_DMA2D_Start + PB0/BL_PWM | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 验证 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_DMA2D_Start + PB0/BL_PWM | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪验证帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | LTDC_BCCR、TIM8_UP_IRQn 与 HAL_LTDC_Reload 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-CH-01-134 所引 STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 回归 HAL_DMA2D_Start 与 HAL_DMA2D_ERROR。
+- 所引 STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 回归 HAL_DMA2D_Start 与 HAL_DMA2D_ERROR。
 
-- 兼容提醒（R08-CH-01-134）：核对 PB0/BL_PWM 复用、LTDC_BCCR/LTDC_LxCR 位域与 TIM8_UP_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PB0/BL_PWM 复用、LTDC_BCCR/LTDC_LxCR 位域与 TIM8_UP_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 4：量产测试与配置烧录背后的LTDC_BCCR与320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046（R08-CH-01-134）
+## 知识点 4：量产测试与配置烧录背后的LTDC_BCCR与320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046
 
-按 R08-CH-01-134 的复核，深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录，区分典型值与保证值，读回 LTDC_LxCR 确认。围绕 深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录，R08-CH-01-134，画 HAL_DMA2D_Start→HAL_LTDC_Reload 时序，对照 STM32Cube HAL/LL 手册。
+按的复核，深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录，区分典型值与保证值，读回 LTDC_LxCR 确认。围绕深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录，画 HAL_DMA2D_Start→HAL_LTDC_Reload 时序，对照 STM32Cube HAL/LL 手册。
 
-- 平台事实（R08-CH-01-134）：STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。
-- 补充事实（R08-CH-01-134）：STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。
-- 对象与接口（R08-CH-01-134）：深化：STM32H5 系列：项目实战与选型（进阶） 须同时核对 PB0/BL_PWM、LTDC_BCCR 与 LTDC_LxCR 的读回条件。
-- 公式展开（R08-CH-01-134）：像素=320×240=76800；帧大小=76800×16/8=153600 B；帧周期=1000/28.1=35.59 ms；原始像素率=4.32 MB/s；链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps；背光功率=3.3 V×88 mA=290 mW。
+- 平台事实：STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。
+- 补充事实：STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。
+- 对象与接口：深化：STM32H5 系列：项目实战与选型（进阶） 须同时核对 PB0/BL_PWM、LTDC_BCCR 与 LTDC_LxCR 的读回条件。
+- 公式展开：像素=320×240=76800；帧大小=76800×16/8=153600 B；帧周期=1000/28.1=35.59 ms；原始像素率=4.32 MB/s；链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps；背光功率=3.3 V×88 mA=290 mW。
 
-- R08-CH-01-134 的公式口径按 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-CH-01-134 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-CH-01-134） | STM32Cube HAL/LL 与 STM32 系列 · 显示与图形接口 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | LTDC_SRCR、LTDC_LxCR、LTDC_BCCR、DMA2D_CR |
 | 接口调用 | HAL_LTDC_Reload、HAL_LTDC_SetWindowSize、HAL_DMA2D_Start、HAL_LTDC_ProgLayer |
 | 引脚/通道 | LTDC_HSYNC、LTDC_VSYNC、LTDC_DE、PB0/BL_PWM |
 | 中断/事件 | LTDC_IRQn、DMA2D_IRQn、TIM8_UP_IRQn |
 | 错误/边界 | HAL_LTDC_ERROR、HAL_DMA2D_ERROR、HAL_TIMEOUT |
-| 平台事实 | STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。；STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。 |
-| 关键数值 | 分辨率与面板 320×240，2.4 英寸，SPI，16 bpp，触摸 XPT2046；时钟与带宽 SPI 39.2 MHz，刷新 28.1 Hz，原始 4.32 MB/s，帧 153600 B；背光与亮度 3.3 V/88 mA（290 mW），亮度 285 nit；时序与判定 帧周期 35.59 ms，单帧上限由 SPI 39.2 MHz 约束 |
+| 平台事实 | STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。；STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。|
+| 关键数值 | 分辨率与面板 320×240，2.4 英寸，SPI，16 bpp，触摸 XPT2046；时钟与带宽 SPI 39.2 MHz，刷新 28.1 Hz，原始 4.32 MB/s，帧 153600 B；背光与亮度 3.3 V/88 mA（290 mW），亮度 285 nit；时序与判定帧周期 35.59 ms，单帧上限由 SPI 39.2 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 148 mA；具体资源以 深化：STM32H5 系列：项目实战与选型（进阶） 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 148 mA；具体资源以深化：STM32H5 系列：项目实战与选型（进阶） 数据手册为准 |
 
-- R08-CH-01-134 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 基线项（R08-CH-01-134） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 320×240，2.4 英寸，SPI，16 bpp，触摸 XPT2046 |
 | 时钟与带宽 | SPI 39.2 MHz，刷新 28.1 Hz，原始 4.32 MB/s，帧 153600 B |
@@ -516,98 +503,102 @@ R08-CH-01-134 保留最小回退路径，便于处理 HAL_DMA2D_ERROR 与 HAL_TI
 | 时序与判定 | 帧周期 35.59 ms，单帧上限由 SPI 39.2 MHz 约束 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 148 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±2% |
 
-## 知识点 5：从LTDC_BCCR到HAL_DMA2D_Start：深化：STM32H5 系列：项目实战与选型（进阶）配置（R08-CH-01-134）
+## 知识点 5：从LTDC_BCCR到HAL_DMA2D_Start：深化：STM32H5 系列：项目实战与选型（进阶）配置
 
-R08-CH-01-134 要求保留 PB0/BL_PWM 波形、LTDC_BCCR 读回与 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 日志。深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录 在 R08-CH-01-134 里，写 LTDC_LxCR 后立即校验，校验 148 mA。
+ 要求保留 PB0/BL_PWM 波形、LTDC_BCCR 读回与帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 日志。深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录在里，写 LTDC_LxCR 后立即校验，校验 148 mA。
 
-- 可复现步骤（R08-CH-01-134）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录 R08-CH-01-134 的 CH-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录的 CH-01 基线与 2026-12-17 资料版本。
 2. 核对 PB0/BL_PWM 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 LTDC_BCCR、LTDC_LxCR，调用 HAL_DMA2D_Start 并立即读回。
-4. 以 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 条件触发数据流/采集/推理测试，保存 PB0/BL_PWM 波形或日志与 HAL_LTDC_Reload 输出，按 R08-CH-01-134 记录 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit。
-5. 注入 HAL_DMA2D_ERROR 对应异常，确认 TIM8_UP_IRQn 计数、恢复动作与恢复时间符合本页故障树（R08-CH-01-134）。
+4. 以 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 条件触发数据流/采集/推理测试，保存 PB0/BL_PWM 波形或日志与 HAL_LTDC_Reload 输出，按记录帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit。
+5. 注入 HAL_DMA2D_ERROR 对应异常，确认 TIM8_UP_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-CH-01-134，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-CH-01-134 | 深化：STM32H5 系列：项目实战与选型（进阶） | 量产测试与配置烧录 | 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 */
+/*  | 深化：STM32H5 系列：项目实战与选型（进阶） | 量产测试与配置烧录 | 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列；工具链：STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；reg=LTDC_BCCR reg2=LTDC_LxCR pin=PB0/BL_PWM irq=TIM8_UP_IRQn */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 153600
-#define R08_TIMEOUT_MS 100
+#define VALUE 153600
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：HAL_DMA2D_Start -> HAL_LTDC_Reload；错误：HAL_DMA2D_ERROR / HAL_TIMEOUT */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* HAL_DMA2D_ERROR */
     }
-    printf("R08-CH-01-134 value=%u timeout=%u pin=PB0/BL_PWM\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=PB0/BL_PWM\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-CH-01-134 failed: HAL_DMA2D_ERROR / HAL_TIMEOUT\n");
+        fprintf(stderr, " failed: HAL_DMA2D_ERROR / HAL_TIMEOUT\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-CH-01-134，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-CH-01-134 台架/跟踪检查：深化：STM32H5 系列：项目实战与选型（进阶） / 量产测试与配置烧录
+#  台架/跟踪检查：深化：STM32H5 系列：项目实战与选型（进阶） / 量产测试与配置烧录
 # 期望：320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046；LTDC_BCCR 读回与写入一致，PB0/BL_PWM 波形/电平正常
 # 若失败：先查 LTDC_LxCR 状态位、HAL_DMA2D_ERROR 与 HAL_TIMEOUT，再记录 320×240（2.4 英寸）SPI，时钟 39.2 MHz，刷新 28.1 Hz，16 bpp，帧 153600 B（150.0 KB），帧周期 35.59 ms，原始像素率 4.32 MB/s，链路 SPI 39.2 MHz 上限 4.900 MB/s，整帧上限 31.9 fps，亮度 285 nit，背光 290 mW
-echo "case=R08-CH-01-134 batch=CH-01 topic=display pin=PB0/BL_PWM irq=TIM8_UP_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
+echo "case= batch=CH-01 topic=display pin=PB0/BL_PWM irq=TIM8_UP_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
 ```
 
 
-> 案例 R08-CH-01-134：对照 验证中 深化：STM32H5 系列：项目实战与选型（进阶） 触发“HAL_DMA2D_ERROR”；现场先量 3.3 V 与 PB0/BL_PWM，再用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 观察 TIM8_UP_IRQn 与日志，读回 LTDC_BCCR 发现配置位未生效，修正后恢复 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046。
+> 案例：对照验证中深化：STM32H5 系列：项目实战与选型（进阶） 触发“HAL_DMA2D_ERROR”；现场先量 3.3 V 与 PB0/BL_PWM，再用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪观察 TIM8_UP_IRQn 与日志，读回 LTDC_BCCR 发现配置位未生效，修正后恢复 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046。
 
-## 知识点 6：深化：STM32H5 系列：项目实战与选型（进阶）的对照证据链与复盘（R08-CH-01-134）
+## 知识点 6：深化：STM32H5 系列：项目实战与选型（进阶）的对照证据链与复盘
 
-遇到 深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录 时，R08-CH-01-134，写明 LTDC_BCCR 敏感位，完成 R08-CH-01-134 归档。深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录 在 R08-CH-01-134 里，签核 datasheet 口径，缺证据不放行。
+遇到深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录时，写明 LTDC_BCCR 敏感位，完成归档。深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录在里，签核 datasheet 口径，缺证据不放行。
 
-- R08-CH-01-134 交付前逐项勾选：
-- [ ] 确认 深化：STM32H5 系列：项目实战与选型（进阶） 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号 R08-CH-01-134 已归档。
-- [ ] 核对 R08-CH-01-134 的 PB0/BL_PWM 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：STM32H5 系列：项目实战与选型（进阶） 型号/修订版、STM32Cube HAL/LL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PB0/BL_PWM 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 LTDC_BCCR 与 LTDC_LxCR，确认 HAL_DMA2D_Start 调用成功且无 HAL_DMA2D_ERROR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-CH-01-134 的 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 与 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit。
-- [ ] 完成 对照 边界测试：3.3 V 拉偏、满载/断电与异常注入、HAL_TIMEOUT 注入。
-- [ ] 保存 R08-CH-01-134 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 与帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit。
+- [ ] 完成对照边界测试：3.3 V 拉偏、满载/断电与异常注入、HAL_TIMEOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-CH-01-134 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-CH-01-134）：STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 深化：STM32H5 系列：项目实战与选型（进阶） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向深化：STM32H5 系列：项目实战与选型（进阶） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：从TIM8_UP_IRQn查深化：STM32H5 系列：项目实战与选型（进阶）的量产测试与配置烧录异常（R08-CH-01-134）
+## 知识点 7：从TIM8_UP_IRQn查深化：STM32H5 系列：项目实战与选型（进阶）的量产测试与配置烧录异常
 
-R08-CH-01-134 面向 深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录，核对 HAL_DMA2D_Start 返回码，恢复约 1 s。就 深化：STM32H5 系列：项目实战与选型（进阶） 的 量产测试与配置烧录 而言，R08-CH-01-134，回到最小配置复现，验证 TIM8_UP_IRQn 与日志。
+ 面向深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录，核对 HAL_DMA2D_Start 返回码，恢复约 1 s。就深化：STM32H5 系列：项目实战与选型（进阶） 的量产测试与配置烧录而言，回到最小配置复现，验证 TIM8_UP_IRQn 与日志。
 
-- R08-CH-01-134 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-CH-01-134） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | PB0/BL_PWM 复用、背光使能/升压未起、复位时序错 | 读回 LTDC_BCCR，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
 | HAL_DMA2D_ERROR | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 TIM8_UP_IRQn 与 HAL_DMA2D_Start 返回值、抓 PB0/BL_PWM 波形 | 修正模式/时钟或降频 |
 | HAL_TIMEOUT | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 153600 B、35.59 ms、4.32 MB/s、背光 290 mW、亮度 285 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-CH-01-134 的边界测试覆盖 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 与 HAL_DMA2D_ERROR / HAL_TIMEOUT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 320×240 像素、SPI 39.2 MHz、28.1 Hz、16 bit、背光 3.3 V/88 mA、285 nit、触摸 XPT2046 与 HAL_DMA2D_ERROR / HAL_TIMEOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-CH-01-134）：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_DMA2D_ERROR 与 HAL_TIMEOUT；修复前后写回复盘表。
+- 边界清单：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_DMA2D_ERROR 与 HAL_TIMEOUT；修复前后写回复盘表。
 
-## 交叉链接（R08-CH-01-134）
+## 交叉链接
 
-> 以下链接把 R08-CH-01-134 中的 深化：STM32H5 系列：项目实战与选型（进阶） 与 量产测试与配置烧录 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：STM32H5 系列：项目实战与选型（进阶） 与量产测试与配置烧录放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [首例排错：DVP 摄像头不识别：验收清单与归档（首例）](/docs/quickstart/r08-qs07-media-troubleshooting/076-camera-08-20-qs-acceptance-archive)（快速上手 · QS-07）
-- [深化：嘉立创打样流程：核心原理与工作机制（验收）：边缘 AI NPU/内存/加速卡硬件（低功耗）](/docs/hardware/r08-hw-09-deepen/r08-deepen-hw-09-007)（硬件开发 · HW-09）
+- [嘉立创打样流程：核心原理与工作机制（验收）：边缘 AI NPU/内存/加速卡硬件（低功耗）](/docs/hardware/r08-hw-09-deepen/r08-deepen-hw-09-007)（硬件开发 · HW-09）
 - [D 类功放 LC 滤波与效率测量：自动化测试/仿真与 CI（高速）](/docs/software/r08-sw04-audio-driver-dsp/079-audio-14-15-sw-test-sim-ci)（软件编程 · SW-04）
+
+---
+
+**上一篇**：[STM32U5 系列：时钟树与RCC配置（清单）](./048-shenhua-obj16-asp04.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[050-shenhua-obj03-asp26](./050-shenhua-obj03-asp26.md)

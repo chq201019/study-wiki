@@ -1,18 +1,16 @@
 ---
-title: "ESP32 家族跨型号｜ESP32-S3 ↔ ESP32-C6 错误码速查表：SPI 片选 CS 错误与 MODF（ESP32-S3 ↔ ESP32-C6 · R03-003）"
-description: "ESP32-S3 ↔ ESP32-C6 错误码速查表：SPI 片选 CS 错误与 MODF；适用 ESP32-S3 ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32-S3 ↔ ESP32-C6 错误码速查表：SPI 片选 CS 错误与 MODF（ESP32-S3 ↔ ESP32-C6）"
+description: "ESP32-S3 ↔ ESP32-C6 错误码速查表：SPI 片选 CS 错误与 MODF；适用 ESP32-S3 ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-cross"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ ESP32-C6 / ESP32-S3 ↔ ESP32-C6 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes"
 ---
 
-# ESP32 家族跨型号｜ESP32-S3 ↔ ESP32-C6 错误码速查表：SPI 片选 CS 错误与 MODF（ESP32-S3 ↔ ESP32-C6 · R03-003）
+# ESP32 家族跨型号｜ESP32-S3 ↔ ESP32-C6 错误码速查表：SPI 片选 CS 错误与 MODF（ESP32-S3 ↔ ESP32-C6）
 
-> **适用型号/版本**：ESP32-S3 ↔ ESP32-C6（代表：ESP32-S3 ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32-S3 ↔ ESP32-C6（代表：ESP32-S3 ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 片选 CS 错误与 MODF｜典型错误与触发条件**：ESP32-S3：ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败）；ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **SPI 片选 CS 错误与 MODF｜状态与寄存器定位**：调试时优先核实 ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host 与 ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） 的状态/错误标志；ESP32-C6：SPI_MOSI_DLEN_REG、ESP32-C6：SPI_MISO_DLEN_REG 需回读；ESP32-S3：SPI_TRANS_FAIL_NO_START（总线未正确初始化）。
 5. **SPI 片选 CS 错误与 MODF｜电气与接线排查**：ESP32-S3：3.3 V；GPIO 非 5 V 耐压；ESP32-C6：3.3 V；GPIO 非 5 V 耐压；GPIO 矩阵可重映射但避开 Flash/PSRAM 与 strapping 引脚。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 片选 CS 错误与 MODF｜时钟/波特率/位定时查验**：ESP32-S3：SPI_CMD_REG 与 ESP32-C6：spi_device_get_trans_result() 相应的时钟源/分频/采样点按数据手册重算；ESP32-S3：SPI_TRANS_FAIL_NO_START（总线未正确初始化） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 片选 CS 错误与 MODF｜时钟/波特率/位定时查验**：ESP32-S3：SPI_CMD_REG 与 ESP32-C6：spi_device_get_trans_result 相应的时钟源/分频/采样点按数据手册重算；ESP32-S3：SPI_TRANS_FAIL_NO_START（总线未正确初始化） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 片选 CS 错误与 MODF｜中断/DMA/标志清除边界**：ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）；复核中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 片选 CS 错误与 MODF｜四类总线错误交叉区分**：同页还需区分 I2C：ESP32-S3：ESP_FAIL（从机 NACK 设备地址或寄存器）；UART：ESP32-S3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）；CAN：ESP32-S3：TWAI_ALERT_TX_FAILED（发送失败无节点 ACK）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 片选 CS 错误与 MODF｜定位命令与日志**：openocd -f board/esp32c6-builtin.cfg；riscv32-esp-elf-gdb build/app.elf；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-003
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: SPI 片选 CS 错误与 MODF | 适用: ESP32-S3 ↔ ESP32-C6 | SCK=GPIO12 MOSI=GPIO11 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -91,7 +89,7 @@ void r03_spi_xfer(void) {
 ### ESP32-C6 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C6 · R03-003
+// ESP-IDF v5.5.x · ESP32-C6 · 
 // 主题: SPI 片选 CS 错误与 MODF | 适用: ESP32-S3 ↔ ESP32-C6 | SCK=GPIO18 MOSI=GPIO19 MISO=GPIO20 CS=GPIO21
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -114,7 +112,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ ESP32-C6 的「SPI 片选 CS 错误与 MODF」复核清单复核 ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host 与 ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时），以免把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S3 与 ESP32-C6；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ ESP32-C6 的「SPI 片选 CS 错误与 MODF」复核清单复核 ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host 与 ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时），以免把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S3 与 ESP32-C6；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -128,54 +126,54 @@ void r03_spi_xfer(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 ESP32-C6；迁移前先查验本表「SPI 片选 CS 错误与 MODF」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ ESP32-C6）：围绕「SPI 片选 CS 错误与 MODF」在 ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host 上搭建最小复验，记录 `xtensa-esp32s3-elf-gdb build/app.elf` 的输出，并比对 `ESP32-S3：SPI_MISO_DLEN_REG` 的读回值。
-- 任务 B：以 ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） 作交叉复核，对照 `ESP32-C6：SPI_CMD_REG` 与 `ESP32-S3：GPIO10–GPIO14（SPI2 常用）` 复核波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） 作交叉复核，对照 `ESP32-C6：SPI_CMD_REG` 与 `ESP32-S3：GPIO10–GPIO14（SPI2 常用）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C6：E (xxx) spi: spi_bus_initialize: no free SPI host」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c6 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32-S3 ↔ ESP32-C6 | ESP32-S3 ↔ ESP32-C6
+#  复核命令单 | ESP32-S3 ↔ ESP32-C6 | ESP32-S3 ↔ ESP32-C6
 # 主题: SPI 片选 CS 错误与 MODF | 总线: SPI | 焦点: ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host
 openocd -f board/esp32c6-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32s3
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用；ESP32-S3：GPIO10–GPIO14（SPI2 常用） | ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host / ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） 复用与电平核对 | R03-003-P342 |
-| 寄存器与标志 | ESP32-C6：SPI_CLKDIV_REG / ESP32-C6：SPI_W0_REG | 示例地址 0x55；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-003-R711 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T138 |
-| 错误注入与恢复 | ESP32-C6：ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） | 轮询超时 9 ms；清标志后重试并记录波形 | R03-003-E743 |
-| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-S3 ↔ ESP32-C6；保留日志/抓包/寄存器读回 | R03-003-C541 |
+| 本页引脚组合 | ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用；ESP32-S3：GPIO10–GPIO14（SPI2 常用） | ESP32-S3：E (xxx) spi: spi_bus_initialize: no free SPI host / ESP32-C6：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） 复用与电平核对 | |
+| 寄存器与标志 | ESP32-C6：SPI_CLKDIV_REG / ESP32-C6：SPI_W0_REG | 示例地址 0x55；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C6：ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） | 轮询超时 9 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-S3 ↔ ESP32-C6；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用 → ESP32-C6：SPI_CLKDIV_REG → ESP32-C6：ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） → `riscv32-esp-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-esp32-cross-spi-6349；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x48 0x64 0x2B 0x7D` | SPI 命令/回读字节比对 | R03-003-V099 |
-| V2 | `0x9F 0xB7 0x5C 0xAD 0x6C` | SPI 命令/回读字节比对 | R03-003-V094 |
-| V3 | `0x9F 0xE5 0x26 0x82 0x51` | SPI 命令/回读字节比对 | R03-003-V414 |
-| V4 | `0x9F 0xA1 0xD0 0xC3 0x6B` | SPI 命令/回读字节比对 | R03-003-V898 |
-| V5 | `0x9F 0x87 0x57 0x66 0xB5` | SPI 命令/回读字节比对 | R03-003-V194 |
-| V6 | `0x9F 0xF4 0x2E 0x48 0xCA` | SPI 命令/回读字节比对 | R03-003-V191 |
-| V7 | `0x9F 0x9B 0xC8 0x13 0x93` | SPI 命令/回读字节比对 | R03-003-V619 |
-| V8 | `0x9F 0x8D 0x1A 0x6C 0x34` | SPI 命令/回读字节比对 | R03-003-V059 |
+| V1 | `0x9F 0x48 0x64 0x2B 0x7D` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xB7 0x5C 0xAD 0x6C` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xE5 0x26 0x82 0x51` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xA1 0xD0 0xC3 0x6B` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x87 0x57 0x66 0xB5` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xF4 0x2E 0x48 0xCA` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x9B 0xC8 0x13 0x93` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x8D 0x1A 0x6C 0x34` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x55; SPEED=400000; BITRATE=250k; SAMPLE=83; TIMEOUT_MS=9
-echo 'R03-003 spi esp32-cross 191649'
+echo ' spi esp32-cross 191649'
 ```
 
 ## 来源与口径
@@ -194,5 +192,9 @@ echo 'R03-003 spi esp32-cross 191649'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-esp32-cross-error-004.md)
-- [上一轮同类速查表 R02](./r02-esp32-cross-error-003.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-cross-error-004.md)
+- [上一轮同类速查表](./r02-esp32-cross-error-003.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32-S3 ↔ ESP32-C3 错误码速查表：SPI 模式/CP](./r03-esp32-cross-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32-S3 ↔ ESP32-C2/C5/C61/H2/P4 错误码](./r03-esp32-cross-error-004.md)

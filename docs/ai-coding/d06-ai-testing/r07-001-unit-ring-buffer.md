@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：单元测试生成 的环形缓冲区"
-description: "单元测试生成：环形缓冲区：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "unit", "ring-buffer"]
+title: " 测试：单元测试生成的环形缓冲区"
+description: "单元测试生成：环形缓冲区：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "ring-buffer"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：单元测试生成 的环形缓冲区
+# 测试：单元测试生成的环形缓冲区
 
-针对「单元测试生成：环形缓冲区」的权限范围，留档 mpao65 给出字段 偏移 0x077B / 电流 842 mA、端口 :3000；并样本 136 批，版本 v9.6.4，电压 32.9 V，覆盖率 99 %。 按 D06-N001 口径，回归 mpao65 对「单元测试生成：环形缓冲区」给出 误差 87 %，阈值 69 %；种子 61982，且电压 15.8 V / 漏报率 7 % | 校验 0x04F1；并深度 4 级；补充项 输出格式。 按 D06-N001 口径，记录 mpao65 对「单元测试生成：环形缓冲区」给出 步长 60 KB | 地址 0x40034038；保护率 94 %；误报率 13 %、频率 23 kHz / 版本 v3.9.9，种子 11119；校验 0x42E7；补充项 性能基线。
+针对「单元测试生成：环形缓冲区」的权限范围，留档 mpao65 给出字段偏移 0x077B / 电流 842 mA、端口 :3000；并样本 136 批，版本 v9.6.4，电压 32.9 V，覆盖率 99 %。按 D06-N001 口径，回归 mpao65 对「单元测试生成：环形缓冲区」给出误差 87 %，阈值 69 %；种子 61982，且电压 15.8 V / 漏报率 7 % | 校验 0x04F1；并深度 4 级；补充项输出格式。按 D06-N001 口径，记录 mpao65 对「单元测试生成：环形缓冲区」给出步长 60 KB | 地址 0x40034038；保护率 94 %；误报率 13 %、频率 23 kHz / 版本 v3.9.9，种子 11119；校验 0x42E7；补充项性能基线。
 
 ## 适用范围与核验口径（mpao65）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 mpao65 在「单元测试生成：环形缓冲区」主题下复核 性能基线：轮次 9 轮 | 覆盖率 62 %；并用例 29 条 / 深度 6 层、阈值 95 %；步长 63 KB；并误差 143 ppm | 并发 27 任务。 核对 mpao65 在「单元测试生成：环形缓冲区」主题下复核 兼容接口：温度 93 °C | 深度 8 层；依赖 17 项，电流 299 mA / 轮次 9 轮，偏移 0x0F9C；电压 31.5 V；版本 v8.8.7。 口径 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：地址 0x400FD56F；轮次 6 次；并长度 2712 byte，端口 /dev/ttyACM0、阈值 72 %；覆盖率 97 %；耗时 274 ms。
+基线 mpao65 在「单元测试生成：环形缓冲区」主题下复核性能基线：| 覆盖率 62 %；并用例 29 条 / 深度 6 层、阈值 95 %；步长 63 KB；并误差 143 ppm | 并发 27 任务。核对 mpao65 在「单元测试生成：环形缓冲区」主题下复核兼容接口：温度 93 °C | 深度 8 层；依赖 17 项，电流 299 mA / 偏移 0x0F9C；电压 31.5 V；版本 v8.8.7。口径 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：地址 0x400FD56F；并长度 2712 byte，端口 /dev/ttyACM0、阈值 72 %；覆盖率 97 %；耗时 274 ms。
 
 ## 核心要点（8 条）（mpao65）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ring_buffer` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N001） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N001） |
 
-围绕「单元测试生成：环形缓冲区」的 配置默认值 与 性能基线，回归 mpao65 记录 阈值 69 %，且重试 7 次；样本 80 批；深度 9 层，耗时 123 ms | 覆盖率 96 %、掩码 0x1A8A | 电压 30.7 V。 针对「单元测试生成：环形缓冲区」的权限范围，落地 mpao65 给出字段 版本 v7.1.8 | 温度 46 °C；并种子 19775，且耗时 328 ms，且偏移 0x0A7E。 针对「单元测试生成：环形缓冲区」的兼容接口，演练 mpao65 给出字段 温度 49 °C；接口 SPI | 总线 ADC，步长 70 KB；功率 548 mW；阈值 79 %，且电压 6.4 V。
+围绕「单元测试生成：环形缓冲区」的配置默认值与性能基线，回归 mpao65 记录阈值 69 %，且重试 7 次；样本 80 批；深度 9 层，耗时 123 ms | 覆盖率 96 %、掩码 0x1A8A | 电压 30.7 V。针对「单元测试生成：环形缓冲区」的权限范围，落地 mpao65 给出字段版本 v7.1.8 | 温度 46 °C；并种子 19775，且耗时 328 ms，且偏移 0x0A7E。针对「单元测试生成：环形缓冲区」的兼容接口，演练 mpao65 给出字段温度 49 °C；接口 SPI | 总线 ADC，步长 70 KB；功率 548 mW；阈值 79 %，且电压 6.4 V。
 
 ```python
 # 环形缓冲区 单元测试（D06-N001）
@@ -96,7 +95,7 @@ test -f reports/unit-ring-buffer.xml && echo "PASS D06-N001"
 
 ## 可核验事实清单（10 条）（mpao65）
 
-- **事实 1：** 记录 D06-N001：环形缓冲区 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --junitxml=reports/unit-ring-buffer.xml`（0x0676 / 188 ms / 3.1 V / SPI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N001）
+- **事实 1：** 记录 D06-N001：环形缓冲区使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --junitxml=reports/unit-ring-buffer.xml`（0x0676 / 188 ms / 3.1 V / SPI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N001）
 - **事实 2：** 测试断言：unit；针对「环形缓冲区」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0DDF / 201 ms / 3.2 V / UART / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N001）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x0420 / 214 ms / 3.3 V / UART / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N001）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x091A / 227 ms / 3.4 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N001）
@@ -144,31 +143,35 @@ test -f reports/unit-ring-buffer.xml && echo "PASS D06-N001"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020B4 / 32 MHz / 190 ms / 3.3 V / 71% / 244 KB / R07-D06 / E01056 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020B4 / 32 MHz / 190 ms / 3.3 V / 71% / 244 KB / E01056 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mpao65）
 
-口径 mpao65 在「单元测试生成：环形缓冲区」主题下复核 并发共享状态：频率 22 kHz，版本 v5.5.2 / 功率 71 mW；偏移 0x0B5A，占比 71 %、依赖 22 项；超时 417 ms。 按 D06-N001 口径，演练 mpao65 对「单元测试生成：环形缓冲区」给出 保护率 80 %，步长 95 KB，用例 29 条；队列 29 条；重试 2 轮；补充项 权限审计。 提醒 mpao65：本页「单元测试生成：环形缓冲区」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N001 记录不符，以官方最新页面为准并登记差异。
+口径 mpao65 在「单元测试生成：环形缓冲区」主题下复核并发共享状态：频率 22 kHz，版本 v5.5.2 / 功率 71 mW；偏移 0x0B5A，占比 71 %、依赖 22 项；超时 417 ms。按 D06-N001 口径，演练 mpao65 对「单元测试生成：环形缓冲区」给出保护率 80 %，步长 95 KB，用例 29 条；队列 29 条；重试 2 轮；补充项权限审计。提醒 mpao65：本页「单元测试生成：环形缓冲区」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N001 记录不符，以官方最新页面为准并登记差异。
 
-抽查 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：温度 31 °C | 总线 I2C、误报率 6 % | 频率 89 MHz；覆盖率 89 %，误差 17 ppm。 样例 mpao65 检查「单元测试生成：环形缓冲区」的 最小复现 时记录：样本 71 份，耗时 464 ms；误差 35 %；并偏移 0x034E；行号 800 L、温度 11 °C；种子 28429 | 版本 v9.7.4；关联命令 pytest -q --junitxml=reports/unit-ri。 采样 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：电压 17.0 V，且保护率 93 %；并发 31 线程；端口 /dev/ttyUSB1；占比 17 %；频率 232 kHz，且缓冲 134 byte；样本 201 份。
+抽查 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：温度 31 °C | 总线 I2C、误报率 6 % | 频率 89 MHz；覆盖率 89 %，误差 17 ppm。样例 mpao65 检查「单元测试生成：环形缓冲区」的最小复现时记录：样本 71 份，耗时 464 ms；误差 35 %；并偏移 0x034E；行号 800 L、温度 11 °C；种子 28429 | 版本 v9.7.4；关联命令 pytest -q --junitxml=reports/unit-ri。采样 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：电压 17.0 V，且保护率 93 %；并发 31 线程；端口 /dev/ttyUSB1；占比 17 %；频率 232 kHz，且缓冲 134 byte；样本 201 份。
 
-配置 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：步长 72 B，地址 0x400B9774，且校验 0xFDB0、误报率 8 %；深度 9 级，阈值 84 %。 复算 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：总线 I2C，且重试 7 次，且阈值 74 %；缓冲 228 KB / 深度 3 层；覆盖率 90 %，且温度 89 °C，接口 GPIO。 记录 mpao65 检查「单元测试生成：环形缓冲区」的 输入边界 时记录：耗时 466 ms；并接口 ADC / 电流 772 mA，步长 52 KB，重试 8 次 | 行号 539 L；关联命令 pytest -q --junitxml=reports/unit-ri。 回归 mpao65 检查「单元测试生成：环形缓冲区」的 失败注入 时记录：校验 0xE93F；超时 787 ms | 占比 83 % / 种子 1591，漏报率 8 %；版本 v3.9.9 / 电压 19.3 V，且接口 UART；关联命令 pytest -q --junitxml=reports/unit-ri。
+配置 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：步长 72 B，地址 0x400B9774，且校验 0xFDB0、误报率 8 %；深度 9 级，阈值 84 %。复算 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：总线 I2C，且重试 7 次，且阈值 74 %；缓冲 228 KB / 深度 3 层；覆盖率 90 %，且温度 89 °C，接口 GPIO。记录 mpao65 检查「单元测试生成：环形缓冲区」的输入边界时记录：耗时 466 ms；并接口 ADC / 电流 772 mA，步长 52 KB，重试 8 次 | 行号 539 L；关联命令 pytest -q --junitxml=reports/unit-ri。回归 mpao65 检查「单元测试生成：环形缓冲区」的失败注入时记录：校验 0xE93F；超时 787 ms | 占比 83 % / 种子 1591，漏报率 8 %；版本 v3.9.9 / 电压 19.3 V，且接口 UART；关联命令 pytest -q --junitxml=reports/unit-ri。
 
 ## 关联阅读（mpao65）
 
-- R07 配套深化页：[r07-deepen-001-unit-ring-buffer.md](r07-deepen-001-unit-ring-buffer.md)
-- 同模块 R07 关联页（D06-N022）：[r07-022-property-mutation-checksum-detect.md](r07-022-property-mutation-checksum-detect.md)
+- 配套深化页：[r07-deepen-001-unit-ring-buffer.md](r07-deepen-001-unit-ring-buffer.md)
+- 同模块关联页（D06-N022）：[r07-022-property-mutation-checksum-detect.md](r07-022-property-mutation-checksum-detect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mpao65）
 
-围绕「单元测试生成：环形缓冲区」的 flaky 隔离 与 权限审计，归档 mpao65 记录 误报率 8 %，覆盖率 88 % | 保护率 78 %、电流 838 mA；占比 7 % / 缓冲 25 KB | 耗时 376 ms。 示例 mpao65 在「单元测试生成：环形缓冲区」主题下复核 输出格式：依赖 14 项；偏移 0x0DCD；保护率 82 %，队列 54 项、频率 98 kHz | 端口 /dev/ttyUSB1。 落地 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：掩码 0xCDDA、温度 55 °C；并偏移 0x0058，端口 :8080，深度 7 层，校验 0x8291 / 保护率 78 %；频率 240 kHz。 验收 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：覆盖率 94 %；步长 85 B / 误报率 3 %；种子 27741；温度 83 °C | 占比 88 %，且总线 GPIO。
+围绕「单元测试生成：环形缓冲区」的 flaky 隔离与权限审计，归档 mpao65 记录误报率 8 %，覆盖率 88 % | 保护率 78 %、电流 838 mA；占比 7 % / 缓冲 25 KB | 耗时 376 ms。示例 mpao65 在「单元测试生成：环形缓冲区」主题下复核输出格式：依赖 14 项；偏移 0x0DCD；保护率 82 %，队列 54 项、频率 98 kHz | 端口 /dev/ttyUSB1。落地 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：掩码 0xCDDA、温度 55 °C；并偏移 0x0058，端口 :8080，深度 7 层，校验 0x8291 / 保护率 78 %；频率 240 kHz。验收 mpao65（D06-N001）在「单元测试生成：环形缓冲区」主题下复核：覆盖率 94 %；步长 85 B / 误报率 3 %；种子 27741；温度 83 °C | 占比 88 %，且总线 GPIO。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·确定性 ID 的 AI 生成测试审查与失败修](./r06-deepen-100-d06-data-deterministic-id.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的CRC16 帧校验](./r07-002-unit-crc16.md)

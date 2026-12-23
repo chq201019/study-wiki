@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：CI 门禁与自动化检查——R06 失败案例、复现验证与清单"
-description: "CI 门禁与自动化检查：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "ci", "deepen"]
+title: "深化：团队流程与治理：CI 门禁与自动化检查—— 失败案例、复现验证与清单"
+description: "CI 门禁与自动化检查：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "ci"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-003-ci-gates.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：CI 门禁与自动化检查——R06 失败案例、复现验证与清单
+# 团队流程与治理：CI 门禁与自动化检查—— 失败案例、复现验证与清单
 
-口径 qjih88：总线 CAN；频率 98 kHz；超时 168 ms；掩码 0xC44C。 跟踪 qjih88：偏移 0x43B0；温度 47 °C；超时 497 ms；总线 CAN；重试 5 轮；主题 CI 门禁与自动化检查。 跟踪 qjih88：时钟 100 MHz；温度 23 °C；掩码 0x0285；偏移 0xBA6D。
+口径 qjih88：总线 CAN；频率 98 kHz；超时 168 ms；掩码 0xC44C。跟踪 qjih88：偏移 0x43B0；温度 47 °C；超时 497 ms；总线 CAN；重试 5 轮；主题 CI 门禁与自动化检查。跟踪 qjih88：时钟 100 MHz；温度 23 °C；掩码 0x0285；偏移 0xBA6D。
 
 ## 适用范围与核验口径（dnwenc）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 qjih88：超时 46 ms，重试 8 轮，总线 DMA，频率 87 kHz。 验收 qjih88：掩码 0xE6E0，总线 ADC，电流 58 mA，接口 I2C。 复核 qjih88：温度 40 °C；校验 0x96F5；阈值 55 %；接口 DMA；功率 300 mW；掩码 0x8454。
+示例 qjih88：超时 46 ms，重试 8 轮，总线 DMA，频率 87 kHz。验收 qjih88：掩码 0xE6E0，总线 ADC，电流 58 mA，接口 I2C。复核 qjih88：温度 40 °C；校验 0x96F5；阈值 55 %；接口 DMA；功率 300 mW；掩码 0x8454。
 
 ## 核心要点（8 条）（dnwenc）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-003） |
 | `python3 scripts/check_governance.py --module ci-gates` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-003） |
 
-跟踪 qjih88：步长 32 KB，总线 DMA，重试 4 次，接口 UART。 记录 qjih88：总线 SPI；时钟 178 MHz；频率 373 kHz；步长 42 KB；样本 13 组。 复核 qjih88：样本 101 条，超时 369 ms，温度 30 °C，接口 UART，电压 3.4 V，频率 247 kHz。
+跟踪 qjih88：步长 32 KB，总线 DMA，重试 4 次，接口 UART。记录 qjih88：总线 SPI；时钟 178 MHz；频率 373 kHz；步长 42 KB；样本 13 组。复核 qjih88：样本 101 条，超时 369 ms，温度 30 °C，接口 UART，电压 3.4 V，频率 247 kHz。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003030 / 40 MHz / 58 ms / 3.4 V / 71% / 112 KB / R06-D16 / E0426 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003030 / 40 MHz / 58 ms / 3.4 V / 71% / 112 KB / E0426 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dnwenc）
 
-对照 qjih88：接口 ADC；校验 0x96F5；时钟 235 MHz；样本 41 组；步长 33 KB。 记录 qjih88：功率 373 mW、掩码 0x52CB、重试 4 轮、温度 43 °C。 口径 qjih88：温度 40 °C；偏移 0xA6FC；重试 3 次；时钟 226 MHz；电压 3.3 V；校验 0x48F5；命令 pytest -q。
+对照 qjih88：接口 ADC；校验 0x96F5；时钟 235 MHz；样本 41 组；步长 33 KB。记录 qjih88：功率 373 mW、掩码 0x52CB、重试 4 轮、温度 43 °C。口径 qjih88：温度 40 °C；偏移 0xA6FC；重试 3 次；时钟 226 MHz；电压 3.3 V；校验 0x48F5；命令 pytest -q。
 
-归档 qjih88：功率 727 mW、电流 304 mA、接口 CAN、步长 21 KB、超时 186 ms、样本 117 份。 样例 qjih88：重试 2 轮，阈值 68 %，功率 399 mW，总线 SPI，时钟 198 MHz。 样例 qjih88：功率 198 mW，掩码 0x52CB，重试 8 轮，样本 109 份，校验 0x42C6，时钟 155 MHz。
+归档 qjih88：功率 727 mW、电流 304 mA、接口 CAN、步长 21 KB、超时 186 ms、样本 117 份。样例 qjih88：重试 2 轮，阈值 68 %，功率 399 mW，总线 SPI，时钟 198 MHz。样例 qjih88：功率 198 mW，掩码 0x52CB，重试 8 轮，样本 109 份，校验 0x42C6，时钟 155 MHz。
 
-归档 qjih88：电流 220 mA、重试 6 次、步长 15 KB、偏移 0xBA6D。 配置 qjih88：偏移 0x43B0、温度 63 °C、掩码 0x0285、电流 560 mA、时钟 239 MHz。 复核 qjih88：样本 39 条，总线 I2C，电流 375 mA，掩码 0xC44C，时钟 214 MHz，校验 0x48F5。 样例 qjih88：功率 638 mW，掩码 0x52CB，温度 72 °C，总线 SPI，时钟 229 MHz，偏移 0xFFC7。 基线 qjih88：温度 46 °C；校验 0x96F5；偏移 0x14F3；步长 58 B；超时 396 ms。
+归档 qjih88：电流 220 mA、重试 6 次、步长 15 KB、偏移 0xBA6D。配置 qjih88：偏移 0x43B0、温度 63 °C、掩码 0x0285、电流 560 mA、时钟 239 MHz。复核 qjih88：样本 39 条，总线 I2C，电流 375 mA，掩码 0xC44C，时钟 214 MHz，校验 0x48F5。样例 qjih88：功率 638 mW，掩码 0x52CB，温度 72 °C，总线 SPI，时钟 229 MHz，偏移 0xFFC7。基线 qjih88：温度 46 °C；校验 0x96F5；偏移 0x14F3；步长 58 B；超时 396 ms。
 
 ## 关联阅读（dnwenc）
 
-- R06 基础页：[r06-003-ci-gates.md](r06-003-ci-gates.md)
-- 同模块 R06 关联页（D16-new-005）：[r06-005-code-ownership.md](r06-005-code-ownership.md)
+- 基础页：[r06-003-ci-gates.md](r06-003-ci-gates.md)
+- 同模块关联页（D16-new-005）：[r06-005-code-ownership.md](r06-005-code-ownership.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dnwenc）
 
-样例 qjih88：温度 72 °C，校验 0x96F5，功率 400 mW，频率 159 kHz，掩码 0x7B10。 跟踪 qjih88：时钟 181 MHz、掩码 0x52CB、样本 107 条、阈值 75 %。 配置 qjih88：功率 96 mW；频率 716 kHz；阈值 74 %；掩码 0xC44C；温度 61 °C。 样例 qjih88：时钟 112 MHz；掩码 0x52CB；温度 90 °C；样本 72 份；阈值 82 %。 提醒 qjih88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 门禁与自动化检查」记录不符以官方最新页面为准。 核对 qjih88：记录 D16-deepen-003 的主题为「CI 门禁与自动化检查」，命令 pytest -q 的退出码与原始输出需一并归档。
+样例 qjih88：温度 72 °C，校验 0x96F5，功率 400 mW，频率 159 kHz，掩码 0x7B10。跟踪 qjih88：时钟 181 MHz、掩码 0x52CB、样本 107 条、阈值 75 %。配置 qjih88：功率 96 mW；频率 716 kHz；阈值 74 %；掩码 0xC44C；温度 61 °C。样例 qjih88：时钟 112 MHz；掩码 0x52CB；温度 90 °C；样本 72 份；阈值 82 %。提醒 qjih88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 门禁与自动化检查」记录不符以官方最新页面为准。核对 qjih88：记录 D16-deepen-003 的主题为「CI 门禁与自动化检查」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：任务拆分与交接—— 失败案例、复现验证与清单](./r06-deepen-002-task-decomposition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：权限分级与审批—— 失败案例、复现验证与清单](./r06-deepen-004-permission-tiers.md)

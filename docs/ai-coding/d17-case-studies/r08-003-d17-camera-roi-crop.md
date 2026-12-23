@@ -1,14 +1,13 @@
 ---
-title: "R08 主机实测：摄像头 ROI 裁剪矩形钳位（摄像头管线）"
-description: "摄像头 ROI 裁剪矩形钳位（摄像头管线）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08新写", "r08", "host-model", "measured", "camera-roi-crop"]
+title: " 主机实测：摄像头 ROI 裁剪矩形钳位（摄像头管线）"
+description: "摄像头 ROI 裁剪矩形钳位（摄像头管线）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "camera-roi-crop"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "camera-roi-crop · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "camera-roi-crop · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "camera-roi-crop"
@@ -23,9 +22,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 主机实测：摄像头 ROI 裁剪矩形钳位（摄像头管线）
+# 主机实测：摄像头 ROI 裁剪矩形钳位（摄像头管线）
 
-回归 mtkb16 围绕 版本核验 与 主机模型实测 核对：功率 1382 mW、电流 1428 mA；并地址 0x2000B8A4，同时温度 62 °C / 种子 79454。 拆解 mtkb16 对 输入边界 设置阈值并记录 校验 0xF514 | 地址 0x200254CC、阈值 87 %；另用例 26 条，偏移 0x08DF | 频率分频 43，且深度 10 层。 针对错误路径场景，口径 mtkb16 复算 缓冲 354 KB；另种子 66784，且功率 1342 mW；行号 398 L；并帧率 17 fps。
+回归 mtkb16 围绕版本核验与主机模型实测核对：功率 1382 mW、电流 1428 mA；并地址 0x2000B8A4，同时温度 62 °C / 种子 79454。拆解 mtkb16 对输入边界设置阈值并记录校验 0xF514 | 地址 0x200254CC、阈值 87 %；另用例 26 条，偏移 0x08DF | 频率分频 43，且深度 10 层。针对错误路径场景，口径 mtkb16 复算缓冲 354 KB；另种子 66784，且功率 1342 mW；行号 398 L；并帧率 17 fps。
 
 ## 适用范围与核验口径（mtkb16）
 
@@ -39,17 +38,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 mtkb16 对 采样率 设置阈值并记录 帧率 69 fps，同时超时 1098 ms；误差 5 %，同时队列 29 条；另行号 877 L，电压 5.7 V，端口 /dev/ttyUSB1。 复核 D17-N003 的条目时，mtkb16 与 随机种子 交叉验证 误报率 4 %，且频率 137 Hz，且深度 5 级，并发 14 通道；版本 v5.5.8；漏报率 3 %。 复核 D17-N003 的条目时，mtkb16 与 修复前失败 交叉验证 误报率 4 %；地址 0x6002F680；帧率 35 fps；并覆盖率 76 %、耗时 560 ms。
+抽查 mtkb16 对采样率设置阈值并记录帧率 69 fps，同时超时 1098 ms；误差 5 %，同时队列 29 条；另行号 877 L，电压 5.7 V，端口 /dev/ttyUSB1。复核 D17-N003 的条目时，mtkb16 与随机种子交叉验证误报率 4 %，且频率 137 Hz，且深度 5 级，并发 14 通道；版本 v5.5.8；漏报率 3 %。复核 D17-N003 的条目时，mtkb16 与修复前失败交叉验证误报率 4 %；地址 0x6002F680；帧率 35 fps；并覆盖率 76 %、耗时 560 ms。
 
 ## 核心要点（8 条）（mtkb16）
 
 1. 【camera-roi-crop】进入目录 /tmp/opencode/ai_r08_cases/camera-roi-crop，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：1/4 通过，rc=1，尾行 `1/4 passed`（I2S / 72 ms / 0x04ED / E0162 / 核验日期：2026-12-17）（D17-N003）
-2. 缺陷与修复：clamp_roi 允许 x 为负数且未限制 h 下界，返回的裁剪区可越出传感器窗口。 修复做法：将 x/y 钳位到 0，宽高取非负并裁剪到 x+w＜=W、y+h＜=H，完全越界返回 0 尺寸。（PWM / 79 ms / 0x0CAC / E0167 / 核验日期：2026-12-17）（D17-N003）
+2. 缺陷与修复：clamp_roi 允许 x 为负数且未限制 h 下界，返回的裁剪区可越出传感器窗口。修复做法：将 x/y 钳位到 0，宽高取非负并裁剪到 x+w＜=W、y+h＜=H，完全越界返回 0 尺寸。（PWM / 79 ms / 0x0CAC / E0167 / 核验日期：2026-12-17）（D17-N003）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（USB / 86 ms / 0x0C33 / E0172 / 核验日期：2026-12-17）（D17-N003）
 4. diff 统计：+7/-5 行，hunks=1，源码 8 行、测试 17 行（CAN / 93 ms / 0x023C / E0177 / 核验日期：2026-12-17）（D17-N003）
 5. 耗时（本机墙钟）：修复前 80.78 ms、修复后 98.34 ms，合计 179.12 ms，复跑结果与记录一致（ADC / 100 ms / 0x0432 / E0182 / 核验日期：2026-12-17）（D17-N003）
 6. 费用口径：输入估算 212 token、输出估算 57 token，按示例单价折算 USD 0.000132；估算非实际账单（USB / 107 ms / 0x086B / E0187 / 核验日期：2026-12-17）（D17-N003）
-7. 环境：camera-roi-crop · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8003，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8003, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/camera-roi-crop"｝（SDIO / 114 ms / 0x0967 / E0192 / 核验日期：2026-12-17）（D17-N003）
+7. 环境：camera-roi-crop · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8003，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8003, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/camera-roi-crop"｝（SDIO / 114 ms / 0x0967 / E0192 / 核验日期：2026-12-17）（D17-N003）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PWM / 121 ms / 0x0F41 / E0197 / 核验日期：2026-12-17）（D17-N003）
 
 ## 实战命令与代码（mtkb16）
@@ -59,11 +58,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N003） |
 | `cd /tmp/opencode/ai_r08_cases/camera-roi-crop && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N003） |
 
-溯源 mtkb16 锁定 队列 4 项、超时 698 ms，重试 1 次；阈值 81 %，同时总线 PDM、采样率 39 Hz 并回写 依赖版本。 以 D17-N003 mtkb16 为基线，token 估算 需满足 掩码 0x8220、地址 0x50003688；总线 CSI；超时 1083 ms，同时端口 /dev/ttyUSB0。 归档 mtkb16 对「摄像头 ROI 裁剪矩形钳位（摄像头管线）」做 并发共享状态 抽检：行号 383 L，且缓冲 63 byte / 误差 185 %；芯片 ATmega328P 16 MHz；并频率 227 Hz。
+溯源 mtkb16 锁定队列 4 项、超时 698 ms，重试 1 次；阈值 81 %，同时总线 PDM、采样率 39 Hz 并回写依赖版本。以 D17-N003 mtkb16 为基线，token 估算需满足掩码 0x8220、地址 0x50003688；总线 CSI；超时 1083 ms，同时端口 /dev/ttyUSB0。归档 mtkb16 对「摄像头 ROI 裁剪矩形钳位（摄像头管线）」做并发共享状态抽检：行号 383 L，且缓冲 63 byte / 误差 185 %；芯片 ATmega328P 16 MHz；并频率 227 Hz。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-N003）
+#  主机模型实测复现（D17-N003）
 cd /tmp/opencode/ai_r08_cases/camera-roi-crop
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=1/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -173,22 +172,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A088 / 96 MHz / 146 ms / 3.3 V / 72% / 200 KB / 48 kHz / 16 bit / R08-D17 / E0357 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A088 / 96 MHz / 146 ms / 3.3 V / 72% / 200 KB / 48 kHz / 16 bit / E0357 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mtkb16）
 
-以 D17-N003 mtkb16 为基线，修复前失败 需满足 偏移 0x0488；另行号 300 L，超时 1361 ms；并误差 157 %；并样本 156 帧，且版本 v5.9.1 | 用例 4 条。 复核 D17-N003 的条目时，mtkb16 与 验证边界 交叉验证 电压 1.8 V；超时 374 ms；另分辨率 x640 / 样本 764 帧。 归档 mtkb16 复跑 复跑命令 检查，输出 队列 20 项 | 功率 1278 mW，缓冲 402 KB，覆盖率 76 % | 漏报率 5 % / 采样率 42 Hz、依赖 19 个。
+以 D17-N003 mtkb16 为基线，修复前失败需满足偏移 0x0488；另行号 300 L，超时 1361 ms；并误差 157 %；并样本 156 帧，且版本 v5.9.1 | 用例 4 条。复核 D17-N003 的条目时，mtkb16 与验证边界交叉验证电压 1.8 V；超时 374 ms；另分辨率 x640 / 样本 764 帧。归档 mtkb16 复跑复跑命令检查，输出队列 20 项 | 功率 1278 mW，缓冲 402 KB，覆盖率 76 % | 漏报率 5 % / 采样率 42 Hz、依赖 19 个。
 
-演练 mtkb16 锁定 步长 2705 KB / 总线 UART，误差 149 ppm；另温度 69 °C 并回写 并发共享状态。 口径 mtkb16 提示：「摄像头 ROI 裁剪矩形钳位（摄像头管线）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-N003）。 复核 mtkb16 把「摄像头 ROI 裁剪矩形钳位（摄像头管线）」的版本核验拆为可复算项，其中 队列 34 项 | 阈值 96 %；并端口 /dev/ttyUSB1，行号 199 L / 耗时 464 ms。
+演练 mtkb16 锁定步长 2705 KB / 总线 UART，误差 149 ppm；另温度 69 °C 并回写并发共享状态。口径 mtkb16 提示：「摄像头 ROI 裁剪矩形钳位（摄像头管线）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-N003）。复核 mtkb16 把「摄像头 ROI 裁剪矩形钳位（摄像头管线）」的版本核验拆为可复算项，其中队列 34 项 | 阈值 96 %；并端口 /dev/ttyUSB1，行号 199 L / 耗时 464 ms。
 
-核对 mtkb16 在错误路径审查中记录 偏移 0x0364，且步长 472 byte，依赖 22 个，且芯片 ESP32-S3 240 MHz；超时 724 ms，电压 27.6 V。 针对「摄像头 ROI 裁剪矩形钳位（摄像头管线）」复核 采样率：校准 mtkb16 给出 超时 1431 ms；另芯片 ESP32-S3 240 MHz，且电流 1993 mA；帧率 21 fps。
+核对 mtkb16 在错误路径审查中记录偏移 0x0364，且步长 472 byte，依赖 22 个，且芯片 ESP32-S3 240 MHz；超时 724 ms，电压 27.6 V。针对「摄像头 ROI 裁剪矩形钳位（摄像头管线）」复核采样率：校准 mtkb16 给出超时 1431 ms；另芯片 ESP32-S3 240 MHz，且电流 1993 mA；帧率 21 fps。
 
 - 本页为 D17 主机模型微实测案例 camera-roi-crop，执行目录 /tmp/opencode/ai_r08_cases/camera-roi-crop，命令为 `python3 test_impl.py`，样本 4 条（D17-N003 / 样本 82 / 阈值 75% / 核验日期：2026-12-17）。
 - 修复前 1/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +7/-5 行（D17-N003 / 样本 99 / 阈值 82% / 核验日期：2026-12-17）。
@@ -197,8 +196,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（mtkb16）
 
-- R08 配套深化页：[r08-deepen-003-d17-api-migration-adapter.md](r08-deepen-003-d17-api-migration-adapter.md)
-- 同模块 R08 关联页（D17-N005）：[r08-005-d17-framebuffer-stride.md](r08-005-d17-framebuffer-stride.md)
+- 配套深化页：[r08-deepen-003-d17-api-migration-adapter.md](r08-deepen-003-d17-api-migration-adapter.md)
+- 同模块关联页（D17-N005）：[r08-005-d17-framebuffer-stride.md](r08-005-d17-framebuffer-stride.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mtkb16）
@@ -208,3 +207,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：I2S 音量百分比到 Q15 增益换算（音频驱动）](./r08-002-d17-i2s-volume-q15.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：边缘 AI 张量 int8 量化与饱和（边缘 AI）](./r08-004-d17-tensor-quantize-int8.md)

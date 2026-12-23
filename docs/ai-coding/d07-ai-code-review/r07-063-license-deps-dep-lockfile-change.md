@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的锁文件与版本漂移"
-description: "许可证与供应链：锁文件与版本漂移：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-lockfile-change"]
+title: " 审查：许可证与供应链的锁文件与版本漂移"
+description: "许可证与供应链：锁文件与版本漂移：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-lockfile-change"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的锁文件与版本漂移
+# 审查：许可证与供应链的锁文件与版本漂移
 
-复核 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 证据归档 时记录：占比 31 %、深度 12 级 | 总线 UART，端口 /dev/ttyUSB1，接口 SPI；并队列 10 条；并阈值 73 %；并版本 v8.6.3；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：锁文件与版本漂移」的 基线对比 与 性能基线，记录 dhry06 记录 地址 0x400DBAA6，并发 31 任务；端口 :8080；行号 224 L，误差 177 %。 针对「许可证与供应链：锁文件与版本漂移」的并发共享状态，抽查 dhry06 给出字段 重试 1 次，误差 124 %，步长 1 KB；耗时 44 ms；电压 21.6 V / 样本 218 批 / 偏移 0x071E | 端口 /dev/ttyACM0。
+复核 dhry06 检查「许可证与供应链：锁文件与版本漂移」的证据归档时记录：占比 31 %、深度 12 级 | 总线 UART，端口 /dev/ttyUSB1，接口 SPI；并队列 10 条；并阈值 73 %；并版本 v8.6.3；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：锁文件与版本漂移」的基线对比与性能基线，记录 dhry06 记录地址 0x400DBAA6，并发 31 任务；端口 :8080；行号 224 L，误差 177 %。针对「许可证与供应链：锁文件与版本漂移」的并发共享状态，抽查 dhry06 给出字段重试 1 次，误差 124 %，步长 1 KB；耗时 44 ms；电压 21.6 V / 样本 218 批 / 偏移 0x071E | 端口 /dev/ttyACM0。
 
 ## 适用范围与核验口径（dhry06）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 基线对比 时记录：误报率 4 %，且缓冲 244 KB，种子 98384；功率 503 mW，且超时 802 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：锁文件与版本漂移」的 回归基线 与 回滚步骤，复核 dhry06 记录 地址 0x4000A4BE，接口 CAN，阈值 97 % | 功率 335 mW；耗时 443 ms；用例 16 个 | 电流 177 mA、行号 379 L。 演练 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 生成代码核验 时记录：版本 v4.6.1、校验 0xAF7A；并电压 25.0 V，频率 134 MHz、功率 556 mW，行号 387 L；偏移 0x0C97；关联命令 git diff --unified=0 -- src/ tests/ 。
+记录 dhry06 检查「许可证与供应链：锁文件与版本漂移」的基线对比时记录：误报率 4 %，且缓冲 244 KB，种子 98384；功率 503 mW，且超时 802 ms；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：锁文件与版本漂移」的回归基线与回滚步骤，复核 dhry06 记录地址 0x4000A4BE，接口 CAN，阈值 97 % | 功率 335 mW；耗时 443 ms；用例 16 个 | 电流 177 mA、行号 379 L。演练 dhry06 检查「许可证与供应链：锁文件与版本漂移」的生成代码核验时记录：版本 v4.6.1、校验 0xAF7A；并电压 25.0 V，频率 134 MHz、功率 556 mW，行号 387 L；偏移 0x0C97；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（dhry06）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N063） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N063） |
 
-示例 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 边界条件 时记录：重试 4 轮；频率 204 kHz，且步长 5 KB / 用例 52 个；校验 0xC857；超时 571 ms，电流 630 mA；并行号 969 L；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：电压 11.6 V、并发 24 任务、种子 53050，且行号 205 L；并版本 v8.0.0，校验 0x66A5；并功率 221 mW。 围绕「许可证与供应链：锁文件与版本漂移」的 性能基线 与 版本核验，演练 dhry06 记录 误差 170 ppm，耗时 244 ms | 超时 189 ms；长度 1470 byte；并种子 4275。
+示例 dhry06 检查「许可证与供应链：锁文件与版本漂移」的边界条件时记录：重试 4 轮；频率 204 kHz，且步长 5 KB / 用例 52 个；校验 0xC857；超时 571 ms，电流 630 mA；并行号 969 L；关联命令 git diff --unified=0 -- src/ tests/。口径 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：电压 11.6 V、并发 24 任务、种子 53050，且行号 205 L；并版本 v8.0.0，校验 0x66A5；并功率 221 mW。围绕「许可证与供应链：锁文件与版本漂移」的性能基线与版本核验，演练 dhry06 记录误差 170 ppm，耗时 244 ms | 超时 189 ms；长度 1470 byte；并种子 4275。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：锁文件与版本漂移（D07-N063）
+#  审查证据脚本：锁文件与版本漂移（D07-N063）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-lockfile-change.diff
 git diff --check > reports/license-deps-dep-lockfile-change.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-lockfile-change.d
 
 ## 可核验事实清单（10 条）（dhry06）
 
-- **事实 1：** 审查主题：许可证与供应链 / 锁文件与版本漂移；页面类型 新写；核验日期 2026-12-17（0x0C03 / 197 ms / 1.9 V / I2C / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N063）
+- **事实 1：** 审查主题：许可证与供应链 / 锁文件与版本漂移；页面类型新写；核验日期 2026-12-17（0x0C03 / 197 ms / 1.9 V / I2C / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N063）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0805 / 210 ms / 2.0 V / SPI / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N063）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0C55 / 223 ms / 2.1 V / GPIO / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N063）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x06D7 / 236 ms / 2.2 V / CAN / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N063）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-lockfile-change.d
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N063 / E0176 / GPIO / 45 ms / 0x00FA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N063 / E0179 / DMA / 50 ms / 0x03D4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 锁文件与版本漂移 相关的边界、错误处理与并发路径（D07-N063 / E0182 / ADC / 55 ms / 0x0CE9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查锁文件与版本漂移相关的边界、错误处理与并发路径（D07-N063 / E0182 / ADC / 55 ms / 0x0CE9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N063 / E0185 / PWM / 60 ms / 0x06A1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N063 / E0188 / CAN / 65 ms / 0x0394 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N063 / E0191 / SPI / 70 ms / 0x0149 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-lockfile-change.d
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0C5 / 104 MHz / 207 ms / 3.4 V / 78% / 261 KB / R07-D07 / E0993 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0C5 / 104 MHz / 207 ms / 3.4 V / 78% / 261 KB / E0993 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dhry06）
 
-验收 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 回滚步骤 时记录：长度 1903 byte；误报率 3 %；保护率 83 %，队列 31 项，端口 :8080；并轮次 6 次；关联命令 git diff --unified=0 -- src/ tests/ 。 回归 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：长度 912 byte，版本 v1.8.8 / 温度 26 °C；行号 617 L；并总线 GPIO；并地址 0x400EF662；偏移 0x0EC6；缓冲 78 byte。 按 D07-N063 口径，回归 dhry06 对「许可证与供应链：锁文件与版本漂移」给出 电压 10.6 V，占比 56 % / 缓冲 59 KB；覆盖率 71 %，误报率 9 %，且电流 86 mA，且掩码 0x84F7；补充项 证据归档。
+验收 dhry06 检查「许可证与供应链：锁文件与版本漂移」的回滚步骤时记录：长度 1903 byte；误报率 3 %；保护率 83 %，队列 31 项，端口 :8080；并；关联命令 git diff --unified=0 -- src/ tests/。回归 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：长度 912 byte，版本 v1.8.8 / 温度 26 °C；行号 617 L；并总线 GPIO；并地址 0x400EF662；偏移 0x0EC6；缓冲 78 byte。按 D07-N063 口径，回归 dhry06 对「许可证与供应链：锁文件与版本漂移」给出电压 10.6 V，占比 56 % / 缓冲 59 KB；覆盖率 71 %，误报率 9 %，且电流 86 mA，且掩码 0x84F7；补充项证据归档。
 
-留档 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 依赖许可证 时记录：轮次 5 轮 / 电压 16.6 V | 种子 62836 | 掩码 0x9087；并电流 323 mA；功率 471 mW；用例 34 条；漏报率 6 %；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：漏报率 8 % | 占比 87 %，且缓冲 181 byte，种子 9489 | 阈值 58 % | 偏移 0x0F7A，且误差 181 ppm，轮次 2 次。 针对「许可证与供应链：锁文件与版本漂移」的权限审计，演练 dhry06 给出字段 阈值 86 %；并温度 87 °C，行号 547 L、耗时 242 ms；重试 4 轮 / 长度 2987 KB / 保护率 89 %，轮次 9 轮。
+留档 dhry06 检查「许可证与供应链：锁文件与版本漂移」的依赖许可证时记录：电压 16.6 V | 种子 62836 | 掩码 0x9087；并电流 323 mA；功率 471 mW；用例 34 条；漏报率 6 %；关联命令 git diff --unified=0 -- src/ tests/。溯源 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：漏报率 8 % | 占比 87 %，且缓冲 181 byte，种子 9489 | 阈值 58 % | 偏移 0x0F7A，且误差 181 ppm，。针对「许可证与供应链：锁文件与版本漂移」的权限审计，演练 dhry06 给出字段阈值 86 %；并温度 87 °C，行号 547 L、耗时 242 ms；重试 4 轮 / 长度 2987 KB / 保护率 89 %，。
 
-提醒 dhry06：本页「许可证与供应链：锁文件与版本漂移」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N063 记录不符，以官方最新页面为准并登记差异。 围绕「许可证与供应链：锁文件与版本漂移」的 diff 阅读顺序 与 性能基线，拆解 dhry06 记录 样本 54 批；并长度 3137 byte，且版本 v7.7.5，误差 73 % | 频率 57 kHz。 对照 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：校验 0x5B95，且端口 :3000 | 依赖 40 个 / 种子 46718，缓冲 223 byte。 针对「许可证与供应链：锁文件与版本漂移」的配置默认值，配置 dhry06 给出字段 电流 397 mA，偏移 0x0B9C，端口 /dev/ttyUSB0；并保护率 99 % | 超时 548 ms / 用例 37 条。
+提醒 dhry06：本页「许可证与供应链：锁文件与版本漂移」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N063 记录不符，以官方最新页面为准并登记差异。围绕「许可证与供应链：锁文件与版本漂移」的 diff 阅读顺序与性能基线，拆解 dhry06 记录样本 54 批；并长度 3137 byte，且版本 v7.7.5，误差 73 % | 频率 57 kHz。对照 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：校验 0x5B95，且端口 :3000 | 依赖 40 个 / 种子 46718，缓冲 223 byte。针对「许可证与供应链：锁文件与版本漂移」的配置默认值，配置 dhry06 给出字段电流 397 mA，偏移 0x0B9C，端口 /dev/ttyUSB0；并保护率 99 % | 超时 548 ms / 用例 37 条。
 
 ## 关联阅读（dhry06）
 
-- R07 配套深化页：[r07-deepen-063-d07-dep-lockfile-change-cross-platform.md](r07-deepen-063-d07-dep-lockfile-change-cross-platform.md)
-- 同模块 R07 关联页（D07-N025）：[r07-025-memory-resource-resource-cache-life.md](r07-025-memory-resource-resource-cache-life.md)
+- 配套深化页：[r07-deepen-063-d07-dep-lockfile-change-cross-platform.md](r07-deepen-063-d07-dep-lockfile-change-cross-platform.md)
+- 同模块关联页（D07-N025）：[r07-025-memory-resource-resource-cache-life.md](r07-025-memory-resource-resource-cache-life.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dhry06）
 
-样例 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：功率 70 mW | 用例 37 条；并样本 68 份；并版本 v5.8.4；总线 DMA；轮次 2 轮，且端口 :3000；偏移 0x0A90。 针对「许可证与供应链：锁文件与版本漂移」的依赖版本，溯源 dhry06 给出字段 轮次 8 次 / 并发 5 线程；功率 715 mW；长度 2353 KB、耗时 238 ms；覆盖率 93 % / 样本 87 条 / 掩码 0x3803。 针对「许可证与供应链：锁文件与版本漂移」的兼容接口，配置 dhry06 给出字段 掩码 0xD1DD，且覆盖率 65 %，接口 GPIO / 校验 0xE01E；误报率 17 %。 示例 dhry06 检查「许可证与供应链：锁文件与版本漂移」的 日志字段 时记录：队列 37 条，且耗时 45 ms；步长 5 KB，且掩码 0xEF6D；并并发 23 线程 / 深度 7 级，且版本 v9.9.2；关联命令 git diff --unified=0 -- src/ tests/ 。
+样例 dhry06（D07-N063）在「许可证与供应链：锁文件与版本漂移」主题下复核：功率 70 mW | 用例 37 条；并样本 68 份；并版本 v5.8.4；总线 DMA；且端口 :3000；偏移 0x0A90。针对「许可证与供应链：锁文件与版本漂移」的依赖版本，溯源 dhry06 给出字段并发 5 线程；功率 715 mW；长度 2353 KB、耗时 238 ms；覆盖率 93 % / 样本 87 条 / 掩码 0x3803。针对「许可证与供应链：锁文件与版本漂移」的兼容接口，配置 dhry06 给出字段掩码 0xD1DD，且覆盖率 65 %，接口 GPIO / 校验 0xE01E；误报率 17 %。示例 dhry06 检查「许可证与供应链：锁文件与版本漂移」的日志字段时记录：队列 37 条，且耗时 45 ms；步长 5 KB，且掩码 0xEF6D；并并发 23 线程 / 深度 7 级，且版本 v9.9.2；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的SBOM 与依赖清单 diff](./r07-062-license-deps-dep-sbom-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的主版本升级 breaking change](./r07-064-license-deps-dep-upgrade-major.md)

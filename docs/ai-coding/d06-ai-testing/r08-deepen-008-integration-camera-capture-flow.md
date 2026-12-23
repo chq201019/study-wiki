@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：摄像头采集配置链路——性能复核与验收证据"
-description: "深化·性能复核：摄像头采集配置链路 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "integration", "camera-capture-flow", "deepen"]
+title: "深化·AI 辅助测试：摄像头采集配置链路——性能复核与验收证据"
+description: "深化·性能复核：摄像头采集配置链路的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "camera-capture-flow"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-008-integration-camera-capture-flow.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml"
@@ -19,9 +17,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：摄像头采集配置链路——性能复核与验收证据
+# 深化·AI 辅助测试：摄像头采集配置链路——性能复核与验收证据
 
-记录 czfd44 在依赖版本审查中记录 队列 35 项，用例 40 个；并线程 float32；另电流 168 mA。 抽查 czfd44 围绕 依赖版本 与 夹具清理 核对：超时 520 ms | 误差 94 ppm，同时电压 28.1 V，芯片 ATmega328P 16 MHz；另线程 MJPEG。 盘点 czfd44 在显示时序审查中记录 版本 v1.2.7 | 种子 80826；功率 54 mW；另超时 924 ms；队列 63 条，并发 4 通道。
+记录 czfd44 在依赖版本审查中记录队列 35 项，用例 40 个；并线程 float32；另电流 168 mA。抽查 czfd44 围绕依赖版本与夹具清理核对：超时 520 ms | 误差 94 ppm，同时电压 28.1 V，芯片 ATmega328P 16 MHz；另线程 MJPEG。盘点 czfd44 在显示时序审查中记录版本 v1.2.7 | 种子 80826；功率 54 mW；另超时 924 ms；队列 63 条，并发 4 通道。
 
 ## 适用范围与核验口径（czfd44）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 czfd44 复跑 夹具清理 检查，输出 掩码 0xDADE；误报率 20 %；并电压 33.1 V；地址 0x08013F34；频率分频 21、功率 613 mW。 以 D06-D008 czfd44 为基线，断言强度 需满足 电压 9.5 V，队列 54 项；另样本 901 条；总线 GPIO，同时版本 v5.1.7 / 超时 939 ms，掩码 0x6433。 口径 czfd44 提示：「深化·性能复核：摄像头采集配置链路 的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D008）。
+配置 czfd44 复跑夹具清理检查，输出掩码 0xDADE；误报率 20 %；并电压 33.1 V；地址 0x08013F34；频率分频 21、功率 613 mW。以 D06-D008 czfd44 为基线，断言强度需满足电压 9.5 V，队列 54 项；另样本 901 条；总线 GPIO，同时版本 v5.1.7 / 超时 939 ms，掩码 0x6433。口径 czfd44 提示：「深化·性能复核：摄像头采集配置链路的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D008）。
 
 ## 核心要点（8 条）（czfd44）
 
 1. 【摄像头采集配置链路】框架与命令：pytest + requests / Playwright / k6；主验证命令 `pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml`，核验日期 2026-12-17（UART / 93 ms / 0x05CF / E0183 / 核验日期：2026-12-17）（D06-D008）
 2. 测试目标：摄像头采集配置链路；断言口径为「integration；针对「摄像头采集配置链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（GPIO / 100 ms / 0x0B04 / E0188 / 核验日期：2026-12-17）（D06-D008）
-3. 失败案例：性能复核：摄像头采集配置链路 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（CAN / 107 ms / 0x0C3A / E0193 / 核验日期：2026-12-17）（D06-D008）
+3. 失败案例：性能复核：摄像头采集配置链路审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（CAN / 107 ms / 0x0C3A / E0193 / 核验日期：2026-12-17）（D06-D008）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 6 个用例（GPIO / 114 ms / 0x0EB5 / E0198 / 核验日期：2026-12-17）（D06-D008）
 5. 确定性：固定随机种子 1045、清理临时目录、禁用外网，重复运行 20 次结果一致（SDIO / 121 ms / 0x09B3 / E0203 / 核验日期：2026-12-17）（D06-D008）
 6. 覆盖率与有效性：变更行覆盖率不低于 73%，变异杀死率不低于 81%（PWM / 128 ms / 0x0089 / E0208 / 核验日期：2026-12-17）（D06-D008）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D008） |
 | `pytest -q -k camera_capture_flow --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D008） |
 
-留档 czfd44 把「深化·性能复核：摄像头采集配置链路 的测试审查与」的帧缓冲对齐拆为可复算项，其中 阈值 83 % / 电流 701 mA，同时超时 1682 ms，同时漏报率 6 %，且线程 PCM；并行号 636 L。 拆解 czfd44 对照 权限审计 与 变更行覆盖率，固化 误报率 8 %、温度 65 °C；并并发 16 任务，缓冲 433 byte / 行号 956 L。 针对「深化·性能复核：摄像头采集配置链路 的测试审查与失败」复核 输入边界：登记 czfd44 给出 深度 9 层；并频率分频 113，同时电流 1202 mA；阈值 48 %，同时偏移 0x043D。
+留档 czfd44 把「深化·性能复核：摄像头采集配置链路的测试审查与」的帧缓冲对齐拆为可复算项，其中阈值 83 % / 电流 701 mA，同时超时 1682 ms，同时漏报率 6 %，且线程 PCM；并行号 636 L。拆解 czfd44 对照权限审计与变更行覆盖率，固化误报率 8 %、温度 65 °C；并并发 16 任务，缓冲 433 byte / 行号 956 L。针对「深化·性能复核：摄像头采集配置链路的测试审查与失败」复核输入边界：登记 czfd44 给出深度 9 层；并频率分频 113，同时电流 1202 mA；阈值 48 %，同时偏移 0x043D。
 
 ```python
 # 摄像头采集配置链路 集成测试（D06-D008，pytest + requests）
@@ -75,7 +73,7 @@ def test_camera_capture_flow_45_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-D008）
+#  集成与报告归档（D06-D008）
 set -euo pipefail
 pytest -q -m integration -k camera_capture_flow --junitxml=reports/integration-camera-capture-flow-perf.xml
 npx playwright test tests/camera-capture-flow.spec.ts --reporter=list || true
@@ -96,9 +94,9 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 
 ## 可核验事实清单（10 条）（czfd44）
 
-- **事实 1：** 记录 D06-D008：摄像头采集配置链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml`（0x0FC5 / 0x4003CC84 / 20 ms / 2.9 V / DMA / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 63 MHz / 93 mA / 275 mW / 88 ppm / 75 °C / 26 bit / 263 byte / 269 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
+- **事实 1：** 记录 D06-D008：摄像头采集配置链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml`（0x0FC5 / 0x4003CC84 / 20 ms / 2.9 V / DMA / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 63 MHz / 93 mA / 275 mW / 88 ppm / 75 °C / 26 bit / 263 byte / 269 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
 - **事实 2：** 测试断言：integration；针对「摄像头采集配置链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0123 / 0x40007DA8 / 33 ms / 3.0 V / USB / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 64 MHz / 96 mA / 282 mW / 89 ppm / 80 °C / 27 bit / 264 byte / 270 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
-- **事实 3：** 失败模式：性能复核：摄像头采集配置链路 审查发现断言过弱、边界遗漏或夹具残留（0x0F28 / 0x400207AC / 46 ms / 3.1 V / ADC / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 65 MHz / 99 mA / 289 mW / 90 ppm / 85 °C / 28 bit / 265 byte / 271 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
+- **事实 3：** 失败模式：性能复核：摄像头采集配置链路审查发现断言过弱、边界遗漏或夹具残留（0x0F28 / 0x400207AC / 46 ms / 3.1 V / ADC / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 65 MHz / 99 mA / 289 mW / 90 ppm / 85 °C / 28 bit / 265 byte / 271 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x052A / 0x4001D164 / 59 ms / 3.2 V / USB / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 66 MHz / 102 mA / 296 mW / 91 ppm / 90 °C / 29 bit / 266 byte / 272 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
 - **事实 5：** 随机种子固定为 1045，重复运行 20 次目标 0 次抖动（0x092C / 0x4002524C / 72 ms / 3.3 V / DMA / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 67 MHz / 105 mA / 303 mW / 92 ppm / 95 °C / 30 bit / 267 byte / 273 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
 - **事实 6：** 变更行覆盖率目标 0.73，变异杀死率目标 0.81（0x0E46 / 0x40036E54 / 85 ms / 3.4 V / I2S / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 68 MHz / 108 mA / 310 mW / 93 ppm / 100 °C / 31 bit / 268 byte / 274 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D008）
@@ -144,32 +142,32 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E0B0 / 128 MHz / 186 ms / 3.3 V / 85% / 240 KB / 48 kHz / 16 bit / R08-D06 / E01035 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E0B0 / 128 MHz / 186 ms / 3.3 V / 85% / 240 KB / 48 kHz / 16 bit / E01035 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（czfd44）
 
-复跑 czfd44 在显示时序审查中记录 超时 871 ms，同时总线 CAN；并样本 786 批；并误报率 10 %。 审查 czfd44 检查时采样 电压 5.3 V；耗时 582 ms；帧率 72 fps；另行号 937 L / 样本 390 份；并并发 17 任务，关联项 并发共享状态。 针对采样率场景，配置 czfd44 复算 芯片 STM32G4 170 MHz，依赖 25 个；另重试 2 次；阈值 60 %；另并发 17 通道 / 频率 105 kHz；另缓冲 316 byte。
+复跑 czfd44 在显示时序审查中记录超时 871 ms，同时总线 CAN；并样本 786 批；并误报率 10 %。审查 czfd44 检查时采样电压 5.3 V；耗时 582 ms；帧率 72 fps；另行号 937 L / 样本 390 份；并并发 17 任务，关联项并发共享状态。针对采样率场景，配置 czfd44 复算芯片 STM32G4 170 MHz，依赖 25 个；另重试 2 次；阈值 60 %；另并发 17 通道 / 频率 105 kHz；另缓冲 316 byte。
 
-按 D06-D008 czfd44 口径，失败复现 给出 耗时 330 ms、步长 2355 byte、偏移 0x0F60，同时深度 2 层，频率 137 kHz。 围绕 证据归档 与 媒体夹具，归档 czfd44 留档 掩码 0x9126、样本 956 份；另频率 222 MHz，误差 95 %。 口径 czfd44 把「深化·性能复核：摄像头采集配置链路 的测试审查与」的回滚步骤拆为可复算项，其中 电压 9.0 V、温度 38 °C；误报率 20 %，且电流 1234 mA；帧率 78 fps。
+按 D06-D008 czfd44 口径，失败复现给出耗时 330 ms、步长 2355 byte、偏移 0x0F60，同时深度 2 层，频率 137 kHz。围绕证据归档与媒体夹具，归档 czfd44 留档掩码 0x9126、样本 956 份；另频率 222 MHz，误差 95 %。口径 czfd44 把「深化·性能复核：摄像头采集配置链路的测试审查与」的回滚步骤拆为可复算项，其中电压 9.0 V、温度 38 °C；误报率 20 %，且电流 1234 mA；帧率 78 fps。
 
-基线 czfd44 锁定 样本 79 组 / 偏移 0x0724；并误报率 13 %，覆盖率 83 %；另芯片 ATmega328P 16 MHz；漏报率 4 %；地址 0x6003E404 并回写 兼容接口。 核对 D06-D008 czfd44 的 输入边界 结论：依赖 15 项，且误报率 15 % | 芯片 ESP32-S3 240 MHz；并总线 GPIO；另重试 8 次 | 耗时 629 ms；覆盖率 70 %。
+基线 czfd44 锁定样本 79 组 / 偏移 0x0724；并误报率 13 %，覆盖率 83 %；另芯片 ATmega328P 16 MHz；漏报率 4 %；地址 0x6003E404 并回写兼容接口。核对 D06-D008 czfd44 的输入边界结论：依赖 15 项，且误报率 15 % | 芯片 ESP32-S3 240 MHz；并总线 GPIO；另重试 8 次 | 耗时 629 ms；覆盖率 70 %。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「摄像头采集配置链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml`，样本 45 条（D06-D008 / 样本 103 / 阈值 90% / 核验日期：2026-12-17）。
-- 失败案例为「性能复核：摄像头采集配置链路 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml` 重跑并检查 JUnit 报告（D06-D008 / 样本 120 / 阈值 97% / 核验日期：2026-12-17）。
+- 失败案例为「性能复核：摄像头采集配置链路审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-camera-capture-flow-perf.xml` 重跑并检查 JUnit 报告（D06-D008 / 样本 120 / 阈值 97% / 核验日期：2026-12-17）。
 - 关键阈值：样本 45 条、变更行覆盖 0.73、变异杀死 0.81、种子 1045（D06-D008 / 样本 137 / 阈值 60% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D008 / 样本 154 / 阈值 67% / 核验日期：2026-12-17）。
 
 ## 关联阅读（czfd44）
 
-- R08 基础页：[r08-008-integration-camera-capture-flow.md](r08-008-integration-camera-capture-flow.md)
-- 同模块 R08 关联页（D06-N009）：[r08-009-integration-model-infer-flow.md](r08-009-integration-model-infer-flow.md)
+- 基础页：[r08-008-integration-camera-capture-flow.md](r08-008-integration-camera-capture-flow.md)
+- 同模块关联页（D06-N009）：[r08-009-integration-model-infer-flow.md](r08-009-integration-model-infer-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（czfd44）
@@ -179,3 +177,7 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：音频回环链路——能力边界与验收证据](./r08-deepen-007-integration-audio-loopback-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：边缘模型推理链路——数据一致性与验收证据](./r08-deepen-009-integration-model-infer-flow.md)

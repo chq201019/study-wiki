@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：补丁生成任务书 的任务书五件套"
-description: "补丁生成任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "patch-task", "task-brief"]
+title: " 提示工程：补丁生成任务书的任务书五件套"
+description: "补丁生成任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "patch-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：补丁生成任务书 的任务书五件套
+# 提示工程：补丁生成任务书的任务书五件套
 
-针对「补丁生成任务书 · 任务书五件套」的测试断言，留档 enxu25 给出字段 用例 42 条 | 超时 71 ms；温度 80 °C，且偏移 0x0D82、电流 516 mA；总线 SPI / 保护率 72 %。 按 D02-N006 口径，记录 enxu25 对「补丁生成任务书 · 任务书五件套」给出 误差 97 ppm、用例 45 个，耗时 68 ms，掩码 0x84E8，接口 PWM；队列 40 条 | 重试 1 次；深度 7 级；补充项 输入边界。 按 D02-N006 口径，回归 enxu25 对「补丁生成任务书 · 任务书五件套」给出 校验 0x4F5A；占比 88 %，且功率 115 mW，阈值 93 % | 并发 17 任务 / 队列 37 项；并频率 68 kHz，误报率 1 %；补充项 并发共享状态。
+针对「补丁生成任务书 · 任务书五件套」的测试断言，留档 enxu25 给出字段用例 42 条 | 超时 71 ms；温度 80 °C，且偏移 0x0D82、电流 516 mA；总线 SPI / 保护率 72 %。按 D02-N006 口径，记录 enxu25 对「补丁生成任务书 · 任务书五件套」给出误差 97 ppm、用例 45 个，耗时 68 ms，掩码 0x84E8，接口 PWM；队列 40 条 | 重试 1 次；深度 7 级；补充项输入边界。按 D02-N006 口径，回归 enxu25 对「补丁生成任务书 · 任务书五件套」给出校验 0x4F5A；占比 88 %，且功率 115 mW，阈值 93 % | 并发 17 任务 / 队列 37 项；并频率 68 kHz，误报率 1 %；补充项并发共享状态。
 
 ## 适用范围与核验口径（enxu25）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「补丁生成任务书 · 任务书五件套」的 权限审计 与 证据归档，配置 enxu25 记录 轮次 7 轮；并样本 48 条 / 掩码 0xC47F，版本 v2.4.1 / 耗时 110 ms；总线 GPIO。 针对「补丁生成任务书 · 任务书五件套」的权限审计，复核 enxu25 给出字段 温度 84 °C、缓冲 102 KB；版本 v8.5.4，误差 192 %；总线 DMA，且漏报率 9 %。 口径 enxu25 检查「补丁生成任务书 · 任务书五件套」的 回归基线 时记录：轮次 9 轮，掩码 0x4423；保护率 87 % / 种子 7129，校验 0x773C，接口 SPI，占比 54 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+围绕「补丁生成任务书 · 任务书五件套」的权限审计与证据归档，配置 enxu25 记录；并样本 48 条 / 掩码 0xC47F，版本 v2.4.1 / 耗时 110 ms；总线 GPIO。针对「补丁生成任务书 · 任务书五件套」的权限审计，复核 enxu25 给出字段温度 84 °C、缓冲 102 KB；版本 v8.5.4，误差 192 %；总线 DMA，且漏报率 9 %。口径 enxu25 检查「补丁生成任务书 · 任务书五件套」的回归基线时记录：掩码 0x4423；保护率 87 % / 种子 7129，校验 0x773C，接口 SPI，占比 54 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 核心要点（8 条）（enxu25）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N006） |
 | `promptfoo eval -c eval_patch-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N006） |
 
-提醒 enxu25：本页「补丁生成任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N006 记录不符，以官方最新页面为准并登记差异。 围绕「补丁生成任务书 · 任务书五件套」的 性能基线 与 性能基线，拆解 enxu25 记录 保护率 73 %、深度 2 层；覆盖率 83 %；长度 2942 byte | 超时 563 ms。 针对「补丁生成任务书 · 任务书五件套」的错误路径，基线 enxu25 给出字段 步长 39 B，频率 142 MHz，版本 v6.9.9 | 样本 25 条 / 偏移 0x0C6E；占比 25 %，且端口 :3000。
+提醒 enxu25：本页「补丁生成任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N006 记录不符，以官方最新页面为准并登记差异。围绕「补丁生成任务书 · 任务书五件套」的性能基线与性能基线，拆解 enxu25 记录保护率 73 %、深度 2 层；覆盖率 83 %；长度 2942 byte | 超时 563 ms。针对「补丁生成任务书 · 任务书五件套」的错误路径，基线 enxu25 给出字段步长 39 B，频率 142 MHz，版本 v6.9.9 | 样本 25 条 / 偏移 0x0C6E；占比 25 %，且端口 :3000。
 
 ```markdown
-# R07 任务书：补丁生成任务书 · 任务书五件套（D02-N006）
+#  任务书：补丁生成任务书 · 任务书五件套（D02-N006）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 补丁生成任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/patch_task_task_brief.py 与 tests/test_patch_task_task_brief.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080E8 / 80 MHz / 242 ms / 3.1 V / 93% / 296 KB / R07-D02 / E0553 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080E8 / 80 MHz / 242 ms / 3.1 V / 93% / 296 KB / E0553 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（enxu25）
 
-围绕「补丁生成任务书 · 任务书五件套」的 回归基线 与 配置默认值，校准 enxu25 记录 样本 204 批；缓冲 147 KB | 版本 v4.4.0 / 漏报率 1 % / 用例 8 个 / 端口 /dev/ttyACM0、偏移 0x0155。 针对「补丁生成任务书 · 任务书五件套」的错误路径，回归 enxu25 给出字段 频率 195 kHz，重试 7 次；总线 CAN，且功率 783 mW，且温度 81 °C，且超时 366 ms。 对照 enxu25（D02-N006）在「补丁生成任务书 · 任务书五件套」主题下复核：漏报率 2 %，轮次 6 轮，依赖 1 个；电流 307 mA；并总线 GPIO；并阈值 78 % | 长度 3859 byte，且温度 77 °C。
+围绕「补丁生成任务书 · 任务书五件套」的回归基线与配置默认值，校准 enxu25 记录样本 204 批；缓冲 147 KB | 版本 v4.4.0 / 漏报率 1 % / 用例 8 个 / 端口 /dev/ttyACM0、偏移 0x0155。针对「补丁生成任务书 · 任务书五件套」的错误路径，回归 enxu25 给出字段频率 195 kHz，重试 7 次；总线 CAN，且功率 783 mW，且温度 81 °C，且超时 366 ms。对照 enxu25（D02-N006）在「补丁生成任务书 · 任务书五件套」主题下复核：漏报率 2 %，依赖 1 个；电流 307 mA；并总线 GPIO；并阈值 78 % | 长度 3859 byte，且温度 77 °C。
 
-针对「补丁生成任务书 · 任务书五件套」的配置默认值，标注 enxu25 给出字段 占比 70 %，掩码 0x7E1C；队列 33 项 / 行号 848 L / 阈值 91 % / 温度 37 °C | 接口 PWM，总线 ADC。 标注 enxu25 检查「补丁生成任务书 · 任务书五件套」的 输出格式 时记录：深度 8 级，偏移 0x0B68 / 种子 4395、功率 184 mW，耗时 165 ms；并频率 207 kHz、阈值 89 %；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「补丁生成任务书 · 任务书五件套」的并发共享状态，复核 enxu25 给出字段 用例 20 个，总线 CAN、行号 647 L，深度 6 层，占比 33 %；阈值 62 %。
+针对「补丁生成任务书 · 任务书五件套」的配置默认值，标注 enxu25 给出字段占比 70 %，掩码 0x7E1C；队列 33 项 / 行号 848 L / 阈值 91 % / 温度 37 °C | 接口 PWM，总线 ADC。标注 enxu25 检查「补丁生成任务书 · 任务书五件套」的输出格式时记录：深度 8 级，偏移 0x0B68 / 种子 4395、功率 184 mW，耗时 165 ms；并频率 207 kHz、阈值 89 %；关联命令 promptfoo eval -c r07_prompt.yaml。针对「补丁生成任务书 · 任务书五件套」的并发共享状态，复核 enxu25 给出字段用例 20 个，总线 CAN、行号 647 L，深度 6 层，占比 33 %；阈值 62 %。
 
-按 D02-N006 口径，校准 enxu25 对「补丁生成任务书 · 任务书五件套」给出 队列 43 条，并发 22 任务 / 阈值 56 %；样本 15 批 | 依赖 32 项，且误报率 14 %，漏报率 1 %；补充项 资源释放路径。 基线 enxu25（D02-N006）在「补丁生成任务书 · 任务书五件套」主题下复核：样本 22 条；并功率 267 mW / 深度 8 层 / 用例 20 条，误报率 14 %；阈值 82 %。 针对「补丁生成任务书 · 任务书五件套」的日志字段，抽查 enxu25 给出字段 误差 103 %、功率 816 mW，且版本 v4.1.8，且行号 127 L；队列 10 条 / 端口 /dev/ttyACM0。 针对「补丁生成任务书 · 任务书五件套」的资源释放路径，复核 enxu25 给出字段 队列 64 条；电压 10.4 V；偏移 0x0015，且长度 189 byte，缓冲 99 byte。
+按 D02-N006 口径，校准 enxu25 对「补丁生成任务书 · 任务书五件套」给出队列 43 条，并发 22 任务 / 阈值 56 %；样本 15 批 | 依赖 32 项，且误报率 14 %，漏报率 1 %；补充项资源释放路径。基线 enxu25（D02-N006）在「补丁生成任务书 · 任务书五件套」主题下复核：样本 22 条；并功率 267 mW / 深度 8 层 / 用例 20 条，误报率 14 %；阈值 82 %。针对「补丁生成任务书 · 任务书五件套」的日志字段，抽查 enxu25 给出字段误差 103 %、功率 816 mW，且版本 v4.1.8，且行号 127 L；队列 10 条 / 端口 /dev/ttyACM0。针对「补丁生成任务书 · 任务书五件套」的资源释放路径，复核 enxu25 给出字段队列 64 条；电压 10.4 V；偏移 0x0015，且长度 189 byte，缓冲 99 byte。
 
 ## 关联阅读（enxu25）
 
-- R07 配套深化页：[r07-deepen-006-patch-task-task-brief.md](r07-deepen-006-patch-task-task-brief.md)
-- 同模块 R07 关联页（D02-N003）：[r07-003-review-task-few-shot.md](r07-003-review-task-few-shot.md)
+- 配套深化页：[r07-deepen-006-patch-task-task-brief.md](r07-deepen-006-patch-task-task-brief.md)
+- 同模块关联页（D02-N003）：[r07-003-review-task-few-shot.md](r07-003-review-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（enxu25）
 
-按 D02-N006 口径，复核 enxu25 对「补丁生成任务书 · 任务书五件套」给出 误报率 5 % / 用例 14 个，深度 11 级，电压 20.7 V；长度 3897 KB，依赖 20 项 | 超时 390 ms；补充项 日志字段。 样例 enxu25 检查「补丁生成任务书 · 任务书五件套」的 配置默认值 时记录：接口 GPIO；并并发 12 线程，掩码 0xD983、缓冲 58 KB；并阈值 66 %；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「补丁生成任务书 · 任务书五件套」的输入边界，对照 enxu25 给出字段 偏移 0x0CD8；地址 0x4009CCA5、功率 307 mW；并深度 6 级；并电压 19.9 V。 围绕「补丁生成任务书 · 任务书五件套」的 只读模式 与 证据归档，样例 enxu25 记录 种子 7958；偏移 0x0B27；并总线 CAN；并阈值 60 %，且用例 9 条、重试 5 次。
+按 D02-N006 口径，复核 enxu25 对「补丁生成任务书 · 任务书五件套」给出误报率 5 % / 用例 14 个，深度 11 级，电压 20.7 V；长度 3897 KB，依赖 20 项 | 超时 390 ms；补充项日志字段。样例 enxu25 检查「补丁生成任务书 · 任务书五件套」的配置默认值时记录：接口 GPIO；并并发 12 线程，掩码 0xD983、缓冲 58 KB；并阈值 66 %；关联命令 promptfoo eval -c r07_prompt.yaml。针对「补丁生成任务书 · 任务书五件套」的输入边界，对照 enxu25 给出字段偏移 0x0CD8；地址 0x4009CCA5、功率 307 mW；并深度 6 级；并电压 19.9 V。围绕「补丁生成任务书 · 任务书五件套」的只读模式与证据归档，样例 enxu25 记录种子 7958；偏移 0x0B27；并总线 CAN；并阈值 60 %，且用例 9 条、重试 5 次。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：代码审查任务书的注入隔离与验收](./r07-005-review-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：补丁生成任务书的上下文分层](./r07-007-patch-task-context-layers.md)

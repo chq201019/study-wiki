@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 外设/寄存器速查表：跨平台中断模型（Pro Micro (ATmega32U4) · R01-003）"
-description: "ATmega32U4 外设/寄存器速查表：跨平台中断模型；适用 Pro Micro (ATmega32U4) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 外设/寄存器速查表：跨平台中断模型（Pro Micro (ATmega32U4)）"
+description: "ATmega32U4 外设/寄存器速查表：跨平台中断模型；适用 Pro Micro (ATmega32U4) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Pro Micro (ATmega32U4) / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATmega32U4 外设/寄存器速查表：跨平台中断模型（Pro Micro (ATmega32U4) · R01-003）
+# ATmega32U4 外设/寄存器速查表：跨平台中断模型（Pro Micro (ATmega32U4)）
 
-> **适用型号/版本**：ATmega32U4（代表型号：Pro Micro (ATmega32U4)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：Pro Micro (ATmega32U4)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,13 +38,13 @@ sources:
 3. **TWI（I2C）** — 配置入口 TWBR / TWSR / TWAR / TWDR / TWCR；状态码 0x08/0x18/0x40/0x20 等；硬件 TWI 主机/从机；100k/400k；START/STOP/ACK 由 TWCR 控制；状态机处理；边界条件：需外部上拉；总线挂死恢复；状态码判断不完整导致死循环；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **跨平台时钟树**：关键寄存器/接口 PLL/分频器/门控寄存器各不相同；时钟决定 UART/PWM/Timer 精度；配置与用法：迁移时先配置时钟树再配外设；使用 CubeMX/ESP-IDF menuconfig/设备树 clock 节点；易错/边界：忘记使能外设时钟、忘记等 PLL lock、Flash latency 未调整是常见初始化失败原因。
 5. **GPIO 端口** 寄存器组：DDRx / PORTx / PINx（x=B/C/D 等）；使用要点：写 1 到 DDRx 设输出，PORTx 设电平；写 1 到 PINx 翻转输出；读 PINx 读引脚；限制条件：读-改-写指令对 PINx 影响特殊；外部 5V 逻辑；驱动大电流负载需外扩器件；初始化前先确认外设时钟/引脚复用与复位值。
-6. **Timer0 / Timer1 / Timer2** — 配置入口 TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B；8/16-bit 定时器；普通/CTC/快速 PWM/相位修正 PWM；预分频 1–1024；边界条件：Timer0 被 Arduino millis() 占用；改变频率/预分频会影响延时与 Serial 时序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+6. **Timer0 / Timer1 / Timer2** — 配置入口 TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B；8/16-bit 定时器；普通/CTC/快速 PWM/相位修正 PWM；预分频 1–1024；边界条件：Timer0 被 Arduino millis 占用；改变频率/预分频会影响延时与 Serial 时序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **跨平台 DMA/搬运**：关键寄存器/接口 ESP32 GDMA / STM32 DMA+DMAMUX / RP2040 DMA / nRF EasyDMA / AVR 无 DMA；配置与用法：没有 DMA 的平台用中断/轮询或缓冲；有 DMA 的平台注意缓存一致性与通道映射；易错/边界：软硬件迁移时不能假设有 DMA；用中断/缓冲区实现等价功能并测吞吐。
 8. **USART0（/USART1 等）** 寄存器组：UCSR0A / UCSR0B / UCSR0C / UBRR0H/L / UDR0；使用要点：异步/同步串口；波特率 = F_CPU/(16*(UBRR+1))（U2X 可 /8）；中断/DMA 无；限制条件：波特率误差需 <2–3%；高波特率选 11.0592MHz 或启用 U2X；接收中断需读 UDR 清 RXC；初始化前先确认外设时钟/引脚复用与复位值。
 9. **引脚变化中断/引脚复用** — 配置入口 PCINT / ADC / Timer / USART 共用；ATmega328P 引脚少而复用密集；使用外设前查引脚功能表；边界条件：同时使用 I2C/ADC/GPIO 可能引脚冲突；UNO A4/A5 既是 ADC 又是 I2C；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **看门狗**：关键寄存器/接口 WDTCSR（含 WDCE/WDE 写时序）；配置与用法：独立看门狗，超时复位；可配中断/系统复位模式；预分频 2k–1024k 周期；易错/边界：修改预分频需在 4 周期内同时置 WDCE/WDE；深睡/烧录可能复位。
 11. **ADC** 寄存器组：ADMUX / ADCSRA / ADCSRB / ADCH / ADCL / DIDR0；使用要点：10-bit SAR；通道选择 REFS0/1 与 MUX；预分频 2–128；首次转换需 25 ADC 周期；限制条件：ADC 时钟建议 50–200kHz；AVCC 去耦；高阻信号源需足够采样时间；DIDR 关闭数字输入；初始化前先确认外设时钟/引脚复用与复位值。
-12. **模拟外设/内部资源** — 配置入口 内部 1.1V 参考 / 温度传感器 / 振荡器校准；ADC 参考可选 AVCC/AREF/内部 1.1V；内部 RC 校准量与频率匹配；边界条件：内部参考/RC 精度有限；高温/电压变化影响；正式产品用外部晶振；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+12. **模拟外设/内部资源** — 配置入口内部 1.1V 参考 / 温度传感器 / 振荡器校准；ADC 参考可选 AVCC/AREF/内部 1.1V；内部 RC 校准量与频率匹配；边界条件：内部参考/RC 精度有限；高温/电压变化影响；正式产品用外部晶振；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
 ## 对照表
 
@@ -57,12 +55,12 @@ sources:
 | TWI（I2C） | TWBR / TWSR / TWAR / TWDR / TWCR；状态码 0x08/0x18/0x40/0x20 等 | 硬件 TWI 主机/从机；100k/400k；START/STOP/ACK 由 TWCR 控制；状态机处理 | 需外部上拉；总线挂死恢复；状态码判断不完整导致死循环 |
 | 跨平台时钟树 | PLL/分频器/门控寄存器各不相同；时钟决定 UART/PWM/Timer 精度 | 迁移时先配置时钟树再配外设；使用 CubeMX/ESP-IDF menuconfig/设备树 clock 节点 | 忘记使能外设时钟、忘记等 PLL lock、Flash latency 未调整是常见初始化失败原因 |
 | GPIO 端口 | DDRx / PORTx / PINx（x=B/C/D 等） | 写 1 到 DDRx 设输出，PORTx 设电平；写 1 到 PINx 翻转输出；读 PINx 读引脚 | 读-改-写指令对 PINx 影响特殊；外部 5V 逻辑；驱动大电流负载需外扩器件 |
-| Timer0 / Timer1 / Timer2 | TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B | 8/16-bit 定时器；普通/CTC/快速 PWM/相位修正 PWM；预分频 1–1024 | Timer0 被 Arduino millis() 占用；改变频率/预分频会影响延时与 Serial 时序 |
+| Timer0 / Timer1 / Timer2 | TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B | 8/16-bit 定时器；普通/CTC/快速 PWM/相位修正 PWM；预分频 1–1024 | Timer0 被 Arduino millis 占用；改变频率/预分频会影响延时与 Serial 时序 |
 
 ## 命令 / 代码片段
 
 ```c
-/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-atmega32u4-periph-004](./r01-atmega32u4-periph-004.md)
+
+---
+
+**上一篇**：[ATmega32U4 外设/寄存器速查表：睡眠模式（Arduino Micro](./r01-atmega32u4-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 外设/寄存器速查表：SPI（ATmega32U4-AU](./r01-atmega32u4-periph-004.md)

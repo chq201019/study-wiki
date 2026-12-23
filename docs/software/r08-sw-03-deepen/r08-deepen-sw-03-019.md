@@ -1,10 +1,6 @@
 ---
 category: software
-deepened_batch: SW-03
-deepened_from: software/cpp/design-patterns.mdx
-deepened_in: 第2层R08
-description: 《常用设计模式（C++）》的安全/鲁棒性与异常恢复：面向 SW-03 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-SW-03-019）。
-round: R08
+description: 《常用设计模式（C++）》的安全/鲁棒性与异常恢复：面向 SW-03 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
 - ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
@@ -14,8 +10,6 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（PIO/DVI、I2S/PWM、PWM 音频、DMA、MicroPython machine.I2S/PWM/ADC，核验日期 2026-12-17）
 - TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - software
 - sw-03
 - 显示音频摄像头边缘AI
@@ -37,97 +31,97 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-# 深化：常用设计模式（C++）：安全/鲁棒性与异常恢复（验收）
+# 常用设计模式（C++）：安全/鲁棒性与异常恢复（验收）
 
-> 记录 R08-SW-03-019：SW-03 的 《常用设计模式（C++）》 在 安全/鲁棒性与异常恢复 上围绕 显示与图形接口 展开，公式、代码、复核表与故障树同页可查。
+> 记录：SW-03 的 《常用设计模式（C++）》 在安全/鲁棒性与异常恢复上围绕显示与图形接口展开，公式、代码、复核表与故障树同页可查。
 
-R08-SW-03-019 索引：sw-security-robustness；安全/鲁棒性与异常恢复；验收；《常用设计模式（C++）》；SPI_SR；DMA_NDTR；QPainter::drawImage；std::atomic::fetch_add；LCD_SCK；futex_wake；EIO；f631a42b5661；校验 0b66d1886aa48311ec9549ff；指纹 a60348e7dc73d965249b9055。 0x0b66d1886aa48311ec9549ff 0xa60348e7dc73d965249b9055 0xf631a42b5661 0x0b66d1886aa4f631a4。
+ 索引：sw-security-robustness；安全/鲁棒性与异常恢复；验收；《常用设计模式（C++）》；SPI_SR；DMA_NDTR；QPainter::drawImage；std::atomic::fetch_add；LCD_SCK；futex_wake；EIO；f631a42b5661；校验 0b66d1886aa48311ec9549ff；指纹 a60348e7dc73d965249b9055。0x0b66d1886aa48311ec9549ff 0xa60348e7dc73d965249b9055 0xf631a42b5661 0x0b66d1886aa4f631a4。
 
-## 知识点 1：边界先行：《常用设计模式（C++）》的安全/鲁棒性与异常恢复（R08-SW-03-019）
+## 知识点 1：边界先行：《常用设计模式（C++）》的安全/鲁棒性与异常恢复
 
-R08-SW-03-019 面向 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复，核对 QPainter::drawImage 返回，以 C++20 / Qt 6 / Ope 为准。R08-SW-03-019 关注 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复 能否在 320×480/SPI 79.7 MHz/28.5 Hz/16 bit 下复现 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit。
+ 面向 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复，核对 QPainter::drawImage 返回，以 C++20 / Qt 6 / Ope 为准。关注 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复能否在 320×480/SPI 79.7 MHz/28.5 Hz/16 bit 下复现帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit。
 
-- 记录号：R08-SW-03-019；对象：《常用设计模式（C++）》（SW-03 / 显示与图形接口）。
-- 关键约束：本课目标 ：用 C++ 的正确方式实现常见模式，避免把 Java 习惯硬搬过来；返回 unique ptr 表示调用方独占 ，返回 shared ptr 表示共享，返回裸指针则表示不确定谁负责删除（几乎总是错的）；R08 参照模块：320×480（4 英寸），SPI 时钟 79.7 MHz，刷新 28.5 Hz，16 bpp，背光 3.3 V/96 mA，亮度 329 nit，触摸 FT6236；ST7796S；LVGL + PNG 解码。
+- 记录号：；对象：《常用设计模式（C++）》（SW-03 / 显示与图形接口）。
+- 关键约束：本课目标：用 C++ 的正确方式实现常见模式，避免把 Java 习惯硬搬过来；返回 unique ptr 表示调用方独占，返回 shared ptr 表示共享，返回裸指针则表示不确定谁负责删除（几乎总是错的）；参照模块：320×480（4 英寸），SPI 时钟 79.7 MHz，刷新 28.5 Hz，16 bpp，背光 3.3 V/96 mA，亮度 329 nit，触摸 FT6236；ST7796S；LVGL + PNG 解码。
 - 目标模式：验收；主参考：C++20 / Qt 6 / OpenCV 4.10 上位机与采集。
-- 核心判据：LCD_SCK 波形、SPI_SR 读回与 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 同时成立（R08-SW-03-019）。
+- 核心判据：LCD_SCK 波形、SPI_SR 读回与帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 同时成立。
 
-- R08-SW-03-019 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《常用设计模式（C++）》（SW-03）：本课目标 ：用 C++ 的正确方式实现常见模式，避免把 Java 习惯硬搬过来；返回 unique ptr 表示调用方独占 ，返回 shared ptr 表示共享，返回裸指针则表示不确定谁负责删除（几乎总是错的）；R08 参照模块：320×480（4 英寸），SPI 时钟 79.7 MHz，刷新 28.5 Hz，16 bpp，背光 3.3 V/96 mA，亮度 329 nit，触摸 FT6236；ST7796S；LVGL + PNG 解码 |
+| F1 对象与型号 | 《常用设计模式（C++）》（SW-03）：本课目标：用 C++ 的正确方式实现常见模式，避免把 Java 习惯硬搬过来；返回 unique ptr 表示调用方独占，返回 shared ptr 表示共享，返回裸指针则表示不确定谁负责删除（几乎总是错的）；参照模块：320×480（4 英寸），SPI 时钟 79.7 MHz，刷新 28.5 Hz，16 bpp，背光 3.3 V/96 mA，亮度 329 nit，触摸 FT6236；ST7796S；LVGL + PNG 解码 |
 | F2 关键条件 | 320×480（4 英寸）SPI，时钟 79.7 MHz，刷新 28.5 Hz，16 bpp，帧 307200 B（300.0 KB），帧周期 35.09 ms，原始像素率 8.76 MB/s，链路 SPI 79.7 MHz 上限 9.963 MB/s，整帧上限 32.4 fps，亮度 329 nit，背光 317 mW |
 | F3 寄存器/配置 | SPI_SR 与 DMA_NDTR；接口调用 QPainter::drawImage / std::atomic::fetch_add |
 | F4 引脚/通道 | LCD_SCK；中断/事件 futex_wake |
 | F5 异常与边界 | EIO；std::runtime_error |
 | F6 公式/判据 | 像素=320×480=153600；帧大小=153600×16/8=307200 B；帧周期=1000/28.5=35.09 ms；原始像素率=8.76 MB/s；链路 SPI 79.7 MHz 上限 9.963 MB/s，整帧上限 32.4 fps；背光功率=3.3 V×96 mA=317 mW |
-| F7 工具链/平台 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集；G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；记录号 R08-SW-03-019 |
+| F7 工具链/平台 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集；G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 98；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：安全/鲁棒性与异常恢复最终检查：《常用设计模式（C++）》（R08-SW-03-019）
+## 知识点 2：安全/鲁棒性与异常恢复最终检查：《常用设计模式（C++）》
 
-在 R08-SW-03-019 中，《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复，移交 本课目标 ：用 C++ 的正确方式实现常见模式，避免把 Java 习惯硬搬过来 配置表，核对 2026-12-17 来源。在 R08-SW-03-019 中，《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复，写明 SPI_SR 敏感位，让结果可复现。
+在中，《常用设计模式（C++）》 的安全/鲁棒性与异常恢复，移交本课目标：用 C++ 的正确方式实现常见模式，避免把 Java 习惯硬搬过来配置表，核对 2026-12-17 来源。在中，《常用设计模式（C++）》 的安全/鲁棒性与异常恢复，写明 SPI_SR 敏感位，让结果可复现。
 
-- R08-SW-03-019 交付前逐项勾选：
-- [ ] 确认 《常用设计模式（C++）》 型号/修订版、C++20 / Qt 6 / OpenCV 4.10 上位机与采集 工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）与记录号 R08-SW-03-019 已归档。
-- [ ] 核对 R08-SW-03-019 的 LCD_SCK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《常用设计模式（C++）》 型号/修订版、C++20 / Qt 6 / OpenCV 4.10 上位机与采集工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 LCD_SCK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SPI_SR 与 DMA_NDTR，确认 QPainter::drawImage 调用成功且无 EIO。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-03-019 的 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 与 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、满载/断电与异常注入、std::runtime_error 注入。
-- [ ] 保存 R08-SW-03-019 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 与帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit。
+- [ ] 完成验收边界测试：3.3 V 拉偏、满载/断电与异常注入、std::runtime_error 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-SW-03-019 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-SW-03-019）：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 《常用设计模式（C++）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 《常用设计模式（C++）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：异常定位：《常用设计模式（C++）》的EIO（R08-SW-03-019）
+## 知识点 3：异常定位：《常用设计模式（C++）》的EIO
 
-R08-SW-03-019 怀疑 DMA 缓冲所有权或 futex_wake 抢占导致 std::runtime_error。检查 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复：R08-SW-03-019，查 LCD_SCK 去耦与地回流，核对 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 偏差。
+ 怀疑 DMA 缓冲所有权或 futex_wake 抢占导致 std::runtime_error。检查 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复：，查 LCD_SCK 去耦与地回流，核对帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 偏差。
 
-- R08-SW-03-019 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-SW-03-019） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | LCD_SCK 复用、背光使能/升压未起、复位时序错 | 读回 SPI_SR，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
 | EIO | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 futex_wake 与 QPainter::drawImage 返回值、抓 LCD_SCK 波形 | 修正模式/时钟或降频 |
 | std::runtime_error | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-SW-03-019 的边界测试覆盖 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 与 EIO / std::runtime_error，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 与 EIO / std::runtime_error，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-SW-03-019）：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 EIO 与 std::runtime_error；修复前后写回复盘表。
+- 边界清单：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 EIO 与 std::runtime_error；修复前后写回复盘表。
 
-## 知识点 4：公式与事实：《常用设计模式（C++）》的安全/鲁棒性与异常恢复（R08-SW-03-019）
+## 知识点 4：公式与事实：《常用设计模式（C++）》的安全/鲁棒性与异常恢复
 
-围绕 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复，R08-SW-03-019，用 LCD_SCK 解释 futex_wake，读回 DMA_NDTR 确认。按 R08-SW-03-019 的复核，《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复，映射到帧/样本/张量，与 C++20 的 std::span  一致。
+围绕 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复，用 LCD_SCK 解释 futex_wake，读回 DMA_NDTR 确认。按的复核，《常用设计模式（C++）》 的安全/鲁棒性与异常恢复，映射到帧/样本/张量，与 C++20 的 std::span 一致。
 
-- 平台事实（R08-SW-03-019）：C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。
-- 补充事实（R08-SW-03-019）：Qt 6 上位机常用 QImage/QPainter 在主机预览帧缓冲，再通过 USB/串口把 RGB565 或压缩帧发到设备；采集线程与 UI 线程用信号槽或环形队列解耦。
-- 对象与接口（R08-SW-03-019）：《常用设计模式（C++）》 须同时核对 LCD_SCK、SPI_SR 与 DMA_NDTR 的读回条件。
-- 公式展开（R08-SW-03-019）：像素=320×480=153600；帧大小=153600×16/8=307200 B；帧周期=1000/28.5=35.09 ms；原始像素率=8.76 MB/s；链路 SPI 79.7 MHz 上限 9.963 MB/s，整帧上限 32.4 fps；背光功率=3.3 V×96 mA=317 mW。
+- 平台事实：C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。
+- 补充事实：Qt 6 上位机常用 QImage/QPainter 在主机预览帧缓冲，再通过 USB/串口把 RGB565 或压缩帧发到设备；采集线程与 UI 线程用信号槽或环形队列解耦。
+- 对象与接口：《常用设计模式（C++）》 须同时核对 LCD_SCK、SPI_SR 与 DMA_NDTR 的读回条件。
+- 公式展开：像素=320×480=153600；帧大小=153600×16/8=307200 B；帧周期=1000/28.5=35.09 ms；原始像素率=8.76 MB/s；链路 SPI 79.7 MHz 上限 9.963 MB/s，整帧上限 32.4 fps；背光功率=3.3 V×96 mA=317 mW。
 
-- R08-SW-03-019 的公式口径按 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-SW-03-019 的平台参数速查（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
+- 的平台参数速查（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-SW-03-019） | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 · 显示与图形接口 |
+| 平台参数速查 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | std::atomic＜uint32_t>、DMA_NDTR、SPI_SR、FRAMEBUFFER_CFG |
 | 接口调用 | QImage::bits、QPainter::drawImage、std::atomic::fetch_add、dma_start |
 | 引脚/通道 | LCD_CS、LCD_DC、LCD_SCK |
 | 中断/事件 | std::thread、futex_wake、timerfd |
 | 错误/边界 | std::runtime_error、EIO、Qt::DisplayError |
-| 平台事实 | Qt 6 上位机常用 QImage/QPainter 在主机预览帧缓冲，再通过 USB/串口把 RGB565 或压缩帧发到设备；采集线程与 UI 线程用信号槽或环形队列解耦。；C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。 |
-| 关键数值 | 分辨率与面板 320×480，4 英寸，SPI，16 bpp，触摸 FT6236；时钟与带宽 SPI 79.7 MHz，刷新 28.5 Hz，原始 8.76 MB/s，帧 307200 B；背光与亮度 3.3 V/96 mA（317 mW），亮度 329 nit；时序与判定 帧周期 35.09 ms，单帧上限由 SPI 79.7 MHz 约束 |
+| 平台事实 | Qt 6 上位机常用 QImage/QPainter 在主机预览帧缓冲，再通过 USB/串口把 RGB565 或压缩帧发到设备；采集线程与 UI 线程用信号槽或环形队列解耦。；C++20 的 std::span 可把帧缓冲切片传给驱动/编码器而不拷贝，std::atomic 用于通知 DMA 完成，避免数据竞争。|
+| 关键数值 | 分辨率与面板 320×480，4 英寸，SPI，16 bpp，触摸 FT6236；时钟与带宽 SPI 79.7 MHz，刷新 28.5 Hz，原始 8.76 MB/s，帧 307200 B；背光与亮度 3.3 V/96 mA（317 mW），亮度 329 nit；时序与判定帧周期 35.09 ms，单帧上限由 SPI 79.7 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 156 mA；具体资源以 《常用设计模式（C++）》 数据手册为准 |
 
-- R08-SW-03-019 的核对基线（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
+- 的核对基线（C++20 / Qt 6 / OpenCV 4.10 上位机与采集，2026-12-17 资料口径）：
 
-| 基线项（R08-SW-03-019） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 320×480，4 英寸，SPI，16 bpp，触摸 FT6236 |
 | 时钟与带宽 | SPI 79.7 MHz，刷新 28.5 Hz，原始 8.76 MB/s，帧 307200 B |
@@ -135,54 +129,54 @@ R08-SW-03-019 怀疑 DMA 缓冲所有权或 futex_wake 抢占导致 std::runtime
 | 时序与判定 | 帧周期 35.09 ms，单帧上限由 SPI 79.7 MHz 约束 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 156 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±5% |
 
-## 知识点 5：逻辑分析仪/示波器下的《常用设计模式（C++）》（R08-SW-03-019）
+## 知识点 5：逻辑分析仪/示波器下的《常用设计模式（C++）》
 
-R08-SW-03-019 的台架记录含 G++ 14/Clang 18 带宽、采样率与 320×480/SPI 79.7 MHz/28.5 Hz/16 bit。《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复 在 R08-SW-03-019 里，复核 156 mA 峰值，对比 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 前后。
+ 的台架记录含 G++ 14/Clang 18 带宽、采样率与 320×480/SPI 79.7 MHz/28.5 Hz/16 bit。《常用设计模式（C++）》 的安全/鲁棒性与异常恢复在里，复核 156 mA 峰值，对比帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit 前后。
 
-- R08-SW-03-019 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-SW-03-019） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 320×480，SPI 79.7 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 抓 LCD_SCK 与 futex_wake |
+| 上电/面板 ID | 320×480，SPI 79.7 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪抓 LCD_SCK 与 futex_wake |
 | 刷新/帧时间 | 28.5 Hz，16 bpp | 帧 307200 B，帧周期 35.09 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | SPI 79.7 MHz | 8.76 MB/s（帧 307200 B、35.09 ms/帧、8.76 MB/s、背光 317 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 3.3 V/96 mA | 317 mW，329 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | EIO | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-SW-03-019 的数值口径为 datasheet，在 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 复核；超差时按故障树核对 LCD_SCK 与 DMA_NDTR。
+- 的数值口径为 datasheet，在 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪复核；超差时按故障树核对 LCD_SCK 与 DMA_NDTR。
 
-## 知识点 6：移植视角：安全/鲁棒性与异常恢复的另一种实现（R08-SW-03-019）
+## 知识点 6：移植视角：安全/鲁棒性与异常恢复的另一种实现
 
-在 R08-SW-03-019 中，《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复，检查 futex_wake 语义，对照 std::atomic::fetch_add 能力。检查 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复：R08-SW-03-019，核对 EIO 处理差异，检查 DMA_NDTR 位域。
+在中，《常用设计模式（C++）》 的安全/鲁棒性与异常恢复，检查 futex_wake 语义，对照 std::atomic::fetch_add 能力。检查 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复：，核对 EIO 处理差异，检查 DMA_NDTR 位域。
 
-- R08-SW-03-019 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-SW-03-019） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 + QPainter::drawImage + LCD_SCK | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪 验证 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit |
+| 本页方案 | C++20 / Qt 6 / OpenCV 4.10 上位机与采集 + QPainter::drawImage + LCD_SCK | G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪验证帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | SPI_SR、futex_wake 与 std::atomic::fetch_add 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-SW-03-019 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 回归 QPainter::drawImage 与 EIO。
+- 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 回归 QPainter::drawImage 与 EIO。
 
-- 兼容提醒（R08-SW-03-019）：核对 LCD_SCK 复用、SPI_SR/DMA_NDTR 位域与 futex_wake 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 LCD_SCK 复用、SPI_SR/DMA_NDTR 位域与 futex_wake 语义，升级后按同一组用例重跑。
 
-## 知识点 7：一步一验：《常用设计模式（C++）》的安全/鲁棒性与异常恢复（R08-SW-03-019）
+## 知识点 7：一步一验：《常用设计模式（C++）》的安全/鲁棒性与异常恢复
 
-R08-SW-03-019 处理 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复 时，控制临界区 2.0 µs，记录 futex_wake 计数。R08-SW-03-019 处理 《常用设计模式（C++）》 的 安全/鲁棒性与异常恢复 时，检查 3.3 V 与极性，条件固定 320×480/SPI 79.7 MHz/28.5 Hz/16 bit。
+ 处理 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复时，控制临界区 2.0 µs，记录 futex_wake 计数。处理 《常用设计模式（C++）》 的安全/鲁棒性与异常恢复时，检查 3.3 V 与极性，条件固定 320×480/SPI 79.7 MHz/28.5 Hz/16 bit。
 
-- 可复现步骤（R08-SW-03-019）：
-1. 确认 C++20 / Qt 6 / OpenCV 4.10 上位机与采集 工具链（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）版本与目标型号，记录 R08-SW-03-019 的 SW-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C++20 / Qt 6 / OpenCV 4.10 上位机与采集工具链（G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪）版本与目标型号，记录的 SW-03 基线与 2026-12-17 资料版本。
 2. 核对 LCD_SCK 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 SPI_SR、DMA_NDTR，调用 QPainter::drawImage 并立即读回。
-4. 以 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LCD_SCK 波形或日志与 std::atomic::fetch_add 输出，按 R08-SW-03-019 记录 帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit。
-5. 注入 EIO 对应异常，确认 futex_wake 计数、恢复动作与恢复时间符合本页故障树（R08-SW-03-019）。
+4. 以 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LCD_SCK 波形或日志与 std::atomic::fetch_add 输出，按记录帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit。
+5. 注入 EIO 对应异常，确认 futex_wake 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-SW-03-019，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```cpp
-// R08-SW-03-019 | 《常用设计模式（C++）》 | 安全/鲁棒性与异常恢复 | 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236（C++20）
+//  | 《常用设计模式（C++）》 | 安全/鲁棒性与异常恢复 | 320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236（C++20）
 // 平台：C++20 / Qt 6 / OpenCV 4.10 上位机与采集；工具链：G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪；reg=SPI_SR reg2=DMA_NDTR pin=LCD_SCK irq=futex_wake
 #include <cstdint>
 #include <iostream>
@@ -191,31 +185,35 @@ int main() {
     // QPainter::drawImage / std::atomic::fetch_add；错误：EIO / std::runtime_error；判据：帧 307200 B、35.09 ms、8.76 MB/s、背光 317 mW、亮度 329 nit
     const std::uint32_t value = static_cast<std::uint32_t>(307200);
     if (value == 0u) {
-        std::cerr << "R08-SW-03-019 EIO / std::runtime_error" << std::endl;
+        std::cerr << " EIO / std::runtime_error" << std::endl;
         return 1;
     }
-    std::cout << "R08-SW-03-019 value=" << value << " timeout=100 pin=LCD_SCK" << std::endl;
+    std::cout << " value=" << value << " timeout=100 pin=LCD_SCK" << std::endl;
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-SW-03-019，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-SW-03-019 台架/跟踪检查：《常用设计模式（C++）》 / 安全/鲁棒性与异常恢复
+#  台架/跟踪检查：《常用设计模式（C++）》 / 安全/鲁棒性与异常恢复
 # 期望：320×480 像素、SPI 79.7 MHz、28.5 Hz、16 bit、背光 3.3 V/96 mA、329 nit、触摸 FT6236；SPI_SR 读回与写入一致，LCD_SCK 波形/电平正常
 # 若失败：先查 DMA_NDTR 状态位、EIO 与 std::runtime_error，再记录 320×480（4 英寸）SPI，时钟 79.7 MHz，刷新 28.5 Hz，16 bpp，帧 307200 B（300.0 KB），帧周期 35.09 ms，原始像素率 8.76 MB/s，链路 SPI 79.7 MHz 上限 9.963 MB/s，整帧上限 32.4 fps，亮度 329 nit，背光 317 mW
-echo "case=R08-SW-03-019 batch=SW-03 topic=display pin=LCD_SCK irq=futex_wake tool=G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪"
+echo "case= batch=SW-03 topic=display pin=LCD_SCK irq=futex_wake tool=G++ 14/Clang 18 + CMake + Qt 6 + OpenCV 4.10 + 逻辑分析仪"
 ```
 
 
-> 现场 R08-SW-03-019：《常用设计模式（C++）》 的 验收 版本首次运行报 EIO；检查发现 LCD_SCK 复用与默认配置冲突、SPI_SR 写入顺序错误，按 std::atomic::fetch_add→QPainter::drawImage 修正并复测。
+> 现场：《常用设计模式（C++）》 的验收版本首次运行报 EIO；检查发现 LCD_SCK 复用与默认配置冲突、SPI_SR 写入顺序错误，按 std::atomic::fetch_add→QPainter::drawImage 修正并复测。
 
-## 交叉链接（R08-SW-03-019）
+## 交叉链接
 
-> 以下链接把 R08-SW-03-019 中的 《常用设计模式（C++）》 与 安全/鲁棒性与异常恢复 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《常用设计模式（C++）》 与安全/鲁棒性与异常恢复放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [树莓派 USB Edge TPU 接口：测试点与仪器探头接法（高速）](/docs/hardware/r08-hw01-media-board-intro/160-edge-ai-16-15-hw-testpoint-instrument)（硬件开发 · HW-01）
-- [深化：l6 系统阶段：案例拆解与对比分析（验收）：能力地图与面试准备（散热）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-031)（课程路线 · CR-01）
-- [深化：STM32H7 系列：存储映射与Flash组织（对照）：供电/去耦与热设计](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-021)（芯片专栏 · CH-01）
-- 原页互链：[常用设计模式（C++）](/docs/software/cpp/design-patterns)（同栏目基础页，R08 独立深化对应原页）
+- [l6 系统阶段：案例拆解与对比分析（验收）：能力地图与面试准备（散热）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-031)（课程路线 · CR-01）
+- [STM32H7 系列：存储映射与Flash组织（对照）：供电/去耦与热设计](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-021)（芯片专栏 · CH-01）
+- 原页互链：[常用设计模式（C++）](/docs/software/cpp/design-patterns)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[r08-deepen-sw-03-018](./r08-deepen-sw-03-018.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r08-deepen-sw-03-020](./r08-deepen-sw-03-020.md)

@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 外设/寄存器速查表：网络（Raspberry Pi 3B+ · R01-011）"
-description: "树莓派 3/4/5/Zero 外设/寄存器速查表：网络；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 外设/寄存器速查表：网络（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero 外设/寄存器速查表：网络；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 外设/寄存器速查表：网络（Raspberry Pi 3B+ · R01-011）
+# 树莓派 3/4/5/Zero 外设/寄存器速查表：网络（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **网络**：关键寄存器/接口 以太网/Wi-Fi；systemd-networkd / NetworkManager / ifupdown；ssh/scp/rsync；配置与用法：IP 获取/DHCP/静态 IP；SSH 密钥登录；mDNS（.local）；易错/边界：无网络时用串口 console 查 IP；rfkill 软阻塞 Wi-Fi；防火墙/路由器隔离。
+1. **网络**：关键寄存器/接口以太网/Wi-Fi；systemd-networkd / NetworkManager / ifupdown；ssh/scp/rsync；配置与用法：IP 获取/DHCP/静态 IP；SSH 密钥登录；mDNS（.local）；易错/边界：无网络时用串口 console 查 IP；rfkill 软阻塞 Wi-Fi；防火墙/路由器隔离。
 2. **时钟与复位** 寄存器组：CLOCKS_CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL / RESETS_RESET / XOSC / PLL_SYS / PLL_USB / WATCHDOG；使用要点：外部晶振 12MHz 经 PLL 生成 133MHz（RP2040）/150MHz（RP2350）；clock tree 计算查 datasheet；限制条件：改 PLL 需按 datasheet 顺序配置与等待 lock；XOSC 启动失败会卡在时钟初始化；初始化前先确认外设时钟/引脚复用与复位值。
 3. **USB 设备/主机** — 配置入口 USB_CTRL / USB_SIE_CTRL / USB_SIE_STATUS / USB_DPRAM / USB_EPx；RP2040 内置 USB 1.1 Full-Speed；TinyUSB 栈；D+/D- 为专用引脚（非 GPIO）；边界条件：使用 USB 时 TinyUSB 配置与中断优先级；Pico W/2 W 的 USB 与无线共用供电注意；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **存储与启动**：关键寄存器/接口 microSD/eMMC/NVMe/SPI NOR；bootloader（U-Boot/UEFI/EEPROM/bootrom）；刷机工具；配置与用法：镜像烧录（dd/rpi-imager/rkdeveloptool/sunxi-fel/balenaEtcher）；备份原系统；易错/边界：写错设备名会覆盖系统盘；供电不足掉盘；启动介质顺序/引导配置。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero 引脚与总线排查片段（R01）
+# 树莓派 3/4/5/Zero 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -79,11 +77,11 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 - 易错点：无网络时用串口 console 查 IP；rfkill 软阻塞 Wi-Fi；防火墙/路由器隔离。
 - 边界条件：改 PLL 需按 datasheet 顺序配置与等待 lock；XOSC 启动失败会卡在时钟初始化。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时：先核对目标平台 Pin Definitions/设备树中与「网络」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时：先核对目标平台 Pin Definitions/设备树中与「网络」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「网络」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-rpi-periph-020](./r01-rpi-periph-020.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：DMA（Raspberry Pi Zero W](./r01-rpi-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：网络（Raspberry Pi 4B (4/8](./r01-rpi-periph-012.md)

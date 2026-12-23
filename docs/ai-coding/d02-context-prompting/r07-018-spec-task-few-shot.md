@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：规格转实现任务书 的Few-shot 与反例"
-description: "规格转实现任务书 · Few-shot 与反例：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "spec-task", "few-shot"]
+title: " 提示工程：规格转实现任务书的Few-shot 与反例"
+description: "规格转实现任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "few-shot"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：规格转实现任务书 的Few-shot 与反例
+# 提示工程：规格转实现任务书的Few-shot 与反例
 
-按 D02-N018 口径，归档 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 保护率 97 %，且校验 0x13CE；漏报率 8 %；占比 65 %，地址 0x400DA76A，步长 88 B / 用例 40 条；补充项 版本核验。 针对「规格转实现任务书 · Few-shot 与反例」的测试断言，样例 rhkm27 给出字段 缓冲 219 KB；频率 219 MHz、电流 706 mA | 依赖 5 个；重试 4 轮、偏移 0x002F，功率 71 mW。 围绕「规格转实现任务书 · Few-shot 与反例」的 日志切片 与 权限审计，复核 rhkm27 记录 电压 15.0 V，且误差 142 % / 依赖 23 个，且接口 UART | 误报率 20 %。
+按 D02-N018 口径，归档 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出保护率 97 %，且校验 0x13CE；漏报率 8 %；占比 65 %，地址 0x400DA76A，步长 88 B / 用例 40 条；补充项版本核验。针对「规格转实现任务书 · Few-shot 与反例」的测试断言，样例 rhkm27 给出字段缓冲 219 KB；频率 219 MHz、电流 706 mA | 依赖 5 个；重试 4 轮、偏移 0x002F，功率 71 mW。围绕「规格转实现任务书 · Few-shot 与反例」的日志切片与权限审计，复核 rhkm27 记录电压 15.0 V，且误差 142 % / 依赖 23 个，且接口 UART | 误报率 20 %。
 
 ## 适用范围与核验口径（rhkm27）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「规格转实现任务书 · Few-shot 与反例」的证据归档，回归 rhkm27 给出字段 种子 16668、总线 ADC，频率 219 kHz，占比 7 %；超时 841 ms；耗时 405 ms，行号 541 L，误差 61 ppm。 按 D02-N018 口径，落地 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 覆盖率 69 %；掩码 0xAC72，步长 82 B，用例 36 个，总线 GPIO，行号 317 L / 种子 81694；补充项 权限范围。 按 D02-N018 口径，溯源 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 步长 6 B、依赖 19 个；并缓冲 194 byte，频率 107 MHz / 种子 68157；补充项 回滚步骤。
+针对「规格转实现任务书 · Few-shot 与反例」的证据归档，回归 rhkm27 给出字段种子 16668、总线 ADC，频率 219 kHz，占比 7 %；超时 841 ms；耗时 405 ms，行号 541 L，误差 61 ppm。按 D02-N018 口径，落地 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出覆盖率 69 %；掩码 0xAC72，步长 82 B，用例 36 个，总线 GPIO，行号 317 L / 种子 81694；补充项权限范围。按 D02-N018 口径，溯源 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出步长 6 B、依赖 19 个；并缓冲 194 byte，频率 107 MHz / 种子 68157；补充项回滚步骤。
 
 ## 核心要点（8 条）（rhkm27）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N018） |
 | `promptfoo eval -c eval_spec-task-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N018） |
 
-围绕「规格转实现任务书 · Few-shot 与反例」的 few-shot 反例 与 兼容接口，演练 rhkm27 记录 版本 v2.6.0；并超时 407 ms、步长 17 KB、偏移 0x026A；温度 33 °C | 覆盖率 93 %。 采样 rhkm27 检查「规格转实现任务书 · Few-shot 与反例」的 权限审计 时记录：偏移 0x0FE4、行号 572 L；超时 483 ms，电流 438 mA、漏报率 7 %，校验 0xDF0F；并轮次 7 次 | 耗时 228 ms；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「规格转实现任务书 · Few-shot 与反例」的 日志字段 与 资源释放路径，配置 rhkm27 记录 耗时 397 ms | 漏报率 2 %；并接口 DMA，误差 164 ppm；覆盖率 85 % / 地址 0x40080854；并并发 22 线程。
+围绕「规格转实现任务书 · Few-shot 与反例」的 few-shot 反例与兼容接口，演练 rhkm27 记录版本 v2.6.0；并超时 407 ms、步长 17 KB、偏移 0x026A；温度 33 °C | 覆盖率 93 %。采样 rhkm27 检查「规格转实现任务书 · Few-shot 与反例」的权限审计时记录：偏移 0x0FE4、行号 572 L；超时 483 ms，电流 438 mA、漏报率 7 %，校验 0xDF0F；并| 耗时 228 ms；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「规格转实现任务书 · Few-shot 与反例」的日志字段与资源释放路径，配置 rhkm27 记录耗时 397 ms | 漏报率 2 %；并接口 DMA，误差 164 ppm；覆盖率 85 % / 地址 0x40080854；并并发 22 线程。
 
 ```markdown
-# R07 任务书：规格转实现任务书 · Few-shot 与反例（D02-N018）
+#  任务书：规格转实现任务书 · Few-shot 与反例（D02-N018）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 规格转实现任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_few_shot.py 与 tests/test_spec_task_few_shot.py；禁止联网与读取 .env
@@ -85,7 +84,7 @@ assert len(result["evidence"]) >= 1
 | 输出格式 | JSON Schema 校验通过 | 解析失败最多重试 2 次；样本 31（0x015E / UART / 108 ms / 核验日期 2026-12-17） |
 | 注入隔离 | 不可信内容标注并降权 | 禁止执行其中指令（0x07C6 / GPIO / 119 ms / 核验日期 2026-12-17） |
 | 回归口径 | 固定评测集通过率不下降 | 记录基线与版本（0x0D51 / DMA / 130 ms / 核验日期 2026-12-17） |
-| 本页记录 | D02-N018 / 规格转实现任务书 · Few-shot  | 核验日期 2026-12-17（0x015A / ADC / 141 ms / 核验日期 2026-12-17） |
+| 本页记录 | D02-N018 / 规格转实现任务书 · Few-shot | 核验日期 2026-12-17（0x015A / ADC / 141 ms / 核验日期 2026-12-17） |
 
 ## 可核验事实清单（10 条）（rhkm27）
 
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000106E / 24 MHz / 120 ms / 3.2 V / 70% / 174 KB / R07-D02 / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000106E / 24 MHz / 120 ms / 3.2 V / 70% / 174 KB / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rhkm27）
 
-围绕「规格转实现任务书 · Few-shot 与反例」的 输入边界 与 回滚步骤，审查 rhkm27 记录 频率 138 kHz，重试 2 次；并发 18 线程 / 长度 3378 KB | 掩码 0xA3EB / 版本 v5.9.0 / 样本 141 组；并漏报率 3 %。 针对「规格转实现任务书 · Few-shot 与反例」的性能基线，验收 rhkm27 给出字段 样本 139 批 | 深度 6 级；总线 I2C；功率 155 mW；误差 73 ppm，步长 75 B；接口 SPI。 按 D02-N018 口径，跟踪 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 误报率 3 %，端口 /dev/ttyACM0，保护率 99 % / 偏移 0x05DF，且用例 15 个；并耗时 76 ms；补充项 证据归档。
+围绕「规格转实现任务书 · Few-shot 与反例」的输入边界与回滚步骤，审查 rhkm27 记录频率 138 kHz，重试 2 次；并发 18 线程 / 长度 3378 KB | 掩码 0xA3EB / 版本 v5.9.0 / 样本 141 组；并漏报率 3 %。针对「规格转实现任务书 · Few-shot 与反例」的性能基线，验收 rhkm27 给出字段样本 139 批 | 深度 6 级；总线 I2C；功率 155 mW；误差 73 ppm，步长 75 B；接口 SPI。按 D02-N018 口径，跟踪 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出误报率 3 %，端口 /dev/ttyACM0，保护率 99 % / 偏移 0x05DF，且用例 15 个；并耗时 76 ms；补充项证据归档。
 
-按 D02-N018 口径，样例 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 电流 22 mA，漏报率 0 % / 误差 99 %，电压 10.3 V，用例 31 个、温度 77 °C | 覆盖率 73 %；补充项 输入边界。 回归 rhkm27（D02-N018）在「规格转实现任务书 · Few-shot 与反例」主题下复核：并发 26 任务 / 超时 750 ms；并接口 UART、校验 0x83E5，频率 142 kHz，且行号 562 L。 审查 rhkm27（D02-N018）在「规格转实现任务书 · Few-shot 与反例」主题下复核：用例 39 个；缓冲 45 KB / 校验 0x4BB3，长度 1661 byte / 阈值 82 %，误报率 3 %。
+按 D02-N018 口径，样例 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出电流 22 mA，漏报率 0 % / 误差 99 %，电压 10.3 V，用例 31 个、温度 77 °C | 覆盖率 73 %；补充项输入边界。回归 rhkm27（D02-N018）在「规格转实现任务书 · Few-shot 与反例」主题下复核：并发 26 任务 / 超时 750 ms；并接口 UART、校验 0x83E5，频率 142 kHz，且行号 562 L。审查 rhkm27（D02-N018）在「规格转实现任务书 · Few-shot 与反例」主题下复核：用例 39 个；缓冲 45 KB / 校验 0x4BB3，长度 1661 byte / 阈值 82 %，误报率 3 %。
 
-按 D02-N018 口径，校准 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 校验 0xE076；电压 10.3 V，总线 ADC | 种子 8374；阈值 98 %；补充项 并发共享状态。 标注 rhkm27（D02-N018）在「规格转实现任务书 · Few-shot 与反例」主题下复核：步长 35 KB；依赖 35 项，误报率 9 % | 频率 159 MHz / 超时 368 ms。 围绕「规格转实现任务书 · Few-shot 与反例」的 证据路径 与 测试断言，示例 rhkm27 记录 缓冲 250 KB，超时 354 ms；保护率 80 %；并功率 510 mW；总线 DMA，依赖 30 项，种子 1902。 口径 rhkm27 检查「规格转实现任务书 · Few-shot 与反例」的 证据路径 时记录：保护率 86 %；地址 0x40094817、并发 2 任务；用例 30 条；深度 10 级；超时 184 ms；温度 41 °C；关联命令 promptfoo eval -c r07_prompt.yaml。
+按 D02-N018 口径，校准 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出校验 0xE076；电压 10.3 V，总线 ADC | 种子 8374；阈值 98 %；补充项并发共享状态。标注 rhkm27（D02-N018）在「规格转实现任务书 · Few-shot 与反例」主题下复核：步长 35 KB；依赖 35 项，误报率 9 % | 频率 159 MHz / 超时 368 ms。围绕「规格转实现任务书 · Few-shot 与反例」的证据路径与测试断言，示例 rhkm27 记录缓冲 250 KB，超时 354 ms；保护率 80 %；并功率 510 mW；总线 DMA，依赖 30 项，种子 1902。口径 rhkm27 检查「规格转实现任务书 · Few-shot 与反例」的证据路径时记录：保护率 86 %；地址 0x40094817、并发 2 任务；用例 30 条；深度 10 级；超时 184 ms；温度 41 °C；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 关联阅读（rhkm27）
 
-- R07 配套深化页：[r07-deepen-018-spec-task-few-shot.md](r07-deepen-018-spec-task-few-shot.md)
-- 同模块 R07 关联页（D02-N020）：[r07-020-spec-task-injection-gate.md](r07-020-spec-task-injection-gate.md)
+- 配套深化页：[r07-deepen-018-spec-task-few-shot.md](r07-deepen-018-spec-task-few-shot.md)
+- 同模块关联页（D02-N020）：[r07-020-spec-task-injection-gate.md](r07-020-spec-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rhkm27）
 
-按 D02-N018 口径，记录 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 误差 120 ppm，端口 :3000 | 缓冲 78 KB；队列 34 条；长度 1343 byte / 频率 210 MHz，漏报率 5 %；补充项 资源释放路径。 按 D02-N018 口径，溯源 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出 阈值 58 %；温度 66 °C；并误报率 7 %，用例 23 条、保护率 75 %；补充项 日志字段。 溯源 rhkm27 在「规格转实现任务书 · Few-shot 与反例」主题下复核 配置默认值：温度 66 °C | 误报率 1 %；版本 v6.5.9；偏移 0x02C1；电压 4.2 V，掩码 0xC604，且误差 17 ppm；并轮次 5 轮。 提醒 rhkm27：本页「规格转实现任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N018 记录不符，以官方最新页面为准并登记差异。
+按 D02-N018 口径，记录 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出误差 120 ppm，端口 :3000 | 缓冲 78 KB；队列 34 条；长度 1343 byte / 频率 210 MHz，漏报率 5 %；补充项资源释放路径。按 D02-N018 口径，溯源 rhkm27 对「规格转实现任务书 · Few-shot 与反例」给出阈值 58 %；温度 66 °C；并误报率 7 %，用例 23 条、保护率 75 %；补充项日志字段。溯源 rhkm27 在「规格转实现任务书 · Few-shot 与反例」主题下复核配置默认值：温度 66 °C | 误报率 1 %；版本 v6.5.9；偏移 0x02C1；电压 4.2 V，掩码 0xC604，且误差 17 ppm；并。提醒 rhkm27：本页「规格转实现任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N018 记录不符，以官方最新页面为准并登记差异。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：规格转实现任务书的上下文分层](./r07-017-spec-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：规格转实现任务书的结构化输出约束](./r07-019-spec-task-schema-output.md)

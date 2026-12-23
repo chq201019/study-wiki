@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 模块接线速查表：I2C 逻辑分析仪抓包接线（Allwinner H616（Orange Pi Zero 2/3） · R03-010）"
-description: "全志 H3/H6/A64/D1 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 Allwinner H616（Orange Pi Zero 2/3） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 模块接线速查表：I2C 逻辑分析仪抓包接线（Allwinner H616（Orange Pi Zero 2/3））"
+description: "全志 H3/H6/A64/D1 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 Allwinner H616（Orange Pi Zero 2/3） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/allwinner"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "allwinner"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner H616（Orange Pi Zero 2/3） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 模块接线速查表：I2C 逻辑分析仪抓包接线（Allwinner H616（Orange Pi Zero 2/3） · R03-010）
+# 全志 H3/H6/A64/D1 模块接线速查表：I2C 逻辑分析仪抓包接线（Allwinner H616（Orange Pi Zero 2/3））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H616（Orange Pi Zero 2/3））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-010
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H616（Orange Pi Zero 2/3））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,16 +39,16 @@ sources:
 
 1. **总线定位与适用范围｜I2C 逻辑分析仪抓包接线**：全志 H3/H6/A64/D1（适用 Allwinner H616（Orange Pi Zero 2/3））以 Linux 6.1/6.6 mainline（pinctrl-sunxi 为工具链，本篇聚焦「I2C 逻辑分析仪抓包接线」（I2C）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C 模块与平台匹配**：全志 H3/H6/A64/D1（Allwinner H616（Orange Pi Zero 2/3））接「I2C 逻辑分析仪抓包接线」模块前，先核实模块供电/逻辑电平与 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 一致；D1 按 User Manual），由 sunxi pinctrl 与 DT 启用；信号线以 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 与 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 为候选。
-3. **I2C 逻辑分析仪抓包接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 与 如 H3 TWI0 常用 PA11/PA12（以板级 dts 为准） 的电流/上拉/终端约束，防止大电流模块共用细地线。
+3. **I2C 逻辑分析仪抓包接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 与如 H3 TWI0 常用 PA11/PA12（以板级 dts 为准） 的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **I2C 逻辑分析仪抓包接线｜信号线与上拉/终端**：TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT；如 H3 TWI0 常用 PA11/PA12（以板级 dts 为准）；H3/H6/A64 与 D1 的引脚复用表不同，移植时按具体 SoC User Manual 查验 SDA/SCL。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **I2C 逻辑分析仪抓包接线｜电平转换与保护**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 逻辑分析仪抓包接线｜四类总线接线交叉查验**：同页还需查验 SPI：SPI0/SPI1 CLK/MOSI/MISO/CS 按 pinctrl-sunxi 与板级 DT；UART：UART TX/RX 按板级排针与 pinctrl；CAN：PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用）；以免同一排针/跳帽并占用或电平冲突。
 7. **I2C 逻辑分析仪抓包接线｜典型模块接线示例**：1-Wire 温度（DT w1-gpio + GPIO4 等）、红外接收/发射（PWM/GPIO + lirc/DT）、低功耗唤醒按键（gpio-keys wakeup-source）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
 8. **I2C 逻辑分析仪抓包接线｜驱动设置与软件配合**：ioctl(I2C_RDWR)/I2C_SMBUS 与 i2c-dev 配合设置引脚方向/开漏/上下拉/波特率/模式；Remote I/O error/NACK（地址/上拉/供电错） 出现时先断线量电平，再查寄存器与日志。
 9. **I2C 逻辑分析仪抓包接线｜时钟/终端/走线约束**：全志平台用 pinctrl-sunxi + DT 启用 TWI/I2C 节点，总线号以 i2cdetect -l 为准；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **I2C 逻辑分析仪抓包接线｜多模块冲突规划**：并运用 按键（GPIO17 等 + DT gpio-keys 或 gpiomon） 与 旋转编码器 EC11（两路 GPIO 中断事件） 时列出各自占用引脚/地址/片选/总线实例；查验 i2c-core 冲突并分配独立 CS/中断/电源使能。
+10. **I2C 逻辑分析仪抓包接线｜多模块冲突规划**：并运用按键（GPIO17 等 + DT gpio-keys 或 gpiomon） 与旋转编码器 EC11（两路 GPIO 中断事件） 时列出各自占用引脚/地址/片选/总线实例；查验 i2c-core 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 逻辑分析仪抓包接线｜测量、抓包与复用比对**：用 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts 校验设定，用示波器/逻辑分析仪看 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 波形；迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
-12. **I2C 逻辑分析仪抓包接线｜来源与核验边界**：核验日期 2026-12-16；依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定 与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
+12. **I2C 逻辑分析仪抓包接线｜来源与核验边界**：核验日期 2026-12-16；依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-010 · 全志 H3/H6/A64/D1 · I2C · Allwinner H616（Orange Pi Zero 2/3）
+#  · 全志 H3/H6/A64/D1 · I2C · Allwinner H616（Orange Pi Zero 2/3）
 # 主题: I2C 逻辑分析仪抓包接线
 i2cdetect -l
 i2cdetect -y 1
@@ -74,12 +72,12 @@ i2cset -y 1 0x3c 0x00 0xAE
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
-echo 'verify R03-010'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-处理 全志 H3/H6/A64/D1（Allwinner H616（Orange Pi Zero 2/3））的「I2C 逻辑分析仪抓包接线」时，把 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 作为入口、PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理全志 H3/H6/A64/D1（Allwinner H616（Orange Pi Zero 2/3））的「I2C 逻辑分析仪抓包接线」时，把 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 作为入口、PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ echo 'verify R03-010'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 逻辑分析仪抓包接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-010）
+## 总线实作任务单
 
 - 任务 A（Allwinner H616（Orange Pi Zero 2/3））：围绕「I2C 逻辑分析仪抓包接线」在 TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT 上搭建最小复验，记录 `cat /sys/kernel/debug/pinctrl/*/pinmux-pins` 的输出，并查验 `i2c-tools` 的读回值。
-- 任务 B：以 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作交叉排查，对照 `DT i2c 节点` 与 `TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT` 排查波形、电平与状态标志，记录 R03-010 实测数据。
+- 任务 B：以 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作交叉排查，对照 `DT i2c 节点` 与 `TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「D1 套用 H3/H6 引脚复用导致无波形」边界场景，按本页定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Allwinner H616（Orange Pi Zero 2/3）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-010｜核验人/日期：______。
+- 验收记录：型号 Allwinner H616（Orange Pi Zero 2/3）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-010 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H616（Orange Pi Zero 2/3）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H616（Orange Pi Zero 2/3）
 # 主题: I2C 逻辑分析仪抓包接线 | 总线: I2C | 焦点: TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT
 gpioget -c gpiochip0 6
 gpioset -c gpiochip0 6=1
 gpiomon -c gpiochip0 6
 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts
-echo 'verify R03-010 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用）；I2C OLED（i2c-dev 与 DT i2c 节点） | TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT / PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 复用与电平核对 | R03-010-P152 |
-| 寄存器与标志 | i2c-core / DT i2c 节点 | 示例地址 0x25；按 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree 读回 | R03-010-R477 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-010-T608 |
-| 错误注入与恢复 | i2c timeout（SCL 被拉低/从机挂死） | 轮询超时 17 ms；清标志后重试并记录波形 | R03-010-E453 |
-| 复核命令与证据 | `gpiodetect` | Allwinner H616（Orange Pi Zero 2/3）；保留日志/抓包/寄存器读回 | R03-010-C471 |
+| 本页引脚组合 | PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用）；I2C OLED（i2c-dev 与 DT i2c 节点） | TWI/I2C SDA/SCL 按 H3/H6/A64/D1 pinctrl 与板级 DT / PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 复用与电平核对 | |
+| 寄存器与标志 | i2c-core / DT i2c 节点 | 示例地址 0x25；按 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | i2c timeout（SCL 被拉低/从机挂死） | 轮询超时 17 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpiodetect` | Allwinner H616（Orange Pi Zero 2/3）；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） → i2c-core → i2c timeout（SCL 被拉低/从机挂死） → `gpiodetect`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-010-allwinner-i2c-5812；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x69 0xAE 0xBB 0x5B [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V574 |
-| V2 | `[S] 0x25 0x59 0x67 0x44 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V611 |
-| V3 | `[S] 0x67 0x61 0xAA 0x99 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V083 |
-| V4 | `[S] 0x6B 0x36 0x8C 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V589 |
-| V5 | `[S] 0x53 0xCA 0xE0 0x7D [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V370 |
-| V6 | `[S] 0x65 0x4A 0x6F 0x87 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V524 |
-| V7 | `[S] 0x3F 0x51 0x9E 0xF8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V218 |
-| V8 | `[S] 0x36 0x11 0x77 0x1D [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V435 |
+| V1 | `[S] 0x69 0xAE 0xBB 0x5B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x25 0x59 0x67 0x44 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x67 0x61 0xAA 0x99 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x6B 0x36 0x8C 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x53 0xCA 0xE0 0x7D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x65 0x4A 0x6F 0x87 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x3F 0x51 0x9E 0xF8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x36 0x11 0x77 0x1D [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-010 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x25; SPEED=200000; BITRATE=500k; SAMPLE=81; TIMEOUT_MS=17
-echo 'R03-010 i2c allwinner 953663'
+echo ' i2c allwinner 953663'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-010 i2c allwinner 953663'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-allwinner-wiring-001.md)
-- [上一轮同类速查表 R02](./r02-allwinner-wiring-010.md)
+- [相关速查表：（同系列同表型）](./r03-allwinner-wiring-001.md)
+- [上一轮同类速查表](./r02-allwinner-wiring-010.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 模块接线速查表：I2C 上拉电阻选型与总线电容（Allwinne](./r03-allwinner-wiring-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具 API 对照速查表：UART 环形缓冲/非阻塞 API（](./r03-linux-tools-api-001.md)

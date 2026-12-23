@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴（STM32F4 ↔ STM32L4/L4+ · R02-003）"
-description: "STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴（STM32F4 ↔ STM32L4/L4+）"
+description: "STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-wiring"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ STM32L4/L4+ / STM32F4 ↔ STM32L4/L4+ / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表"
 ---
 
-# 跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴（STM32F4 ↔ STM32L4/L4+ · R02-003）
+# 跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴（STM32F4 ↔ STM32L4/L4+）
 
-> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **中断不进与中断风暴｜低功耗/看门狗/复位错误边界**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；STM32L4/L4+：Sleep / Low-power run / Low-power sleep / Stop 0 / Stop 1 / Stop 2 / Standby / Shutdown；Stop 0/1/2 的 SRAM 保持与调压器设定不同，EXTI/RTC/LPTIM/USART 唤醒；Shutdown 仅备份域保持；进入前清 EXTI pending 并设定 PWR_CR1/CR3/CR4；唤醒失败比对唤醒源设定与标志清除，电流偏高排查未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **中断不进与中断风暴 / 防复发比对清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 arm-none-eabi-size build/firmware.elf 的构建产物与日志用于比对。
 10. **与其他错误区分 · 中断不进与中断风暴**：勿把「中断不进与中断风暴」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归（中断不进与中断风暴）**：本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧； SDK/芯片升级后重新测试 RCC 外设时钟未使能，寄存器写入无效 是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归（中断不进与中断风暴）**：本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；SDK/芯片升级后重新测试 RCC 外设时钟未使能，寄存器写入无效是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
 12. **中断不进与中断风暴｜来源与核验边界**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST RM0351 STM32L47x/48x Reference Manual（GPIO/EXTI/NVIC/TIM/LPTIM/RCC/PWR）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| Stop 2 唤醒后 SRAM2 内容丢失（未设置 SRAM2 保持） | 中断不进与中断风暴 相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；TIMx_CCx | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg |
-| RCC 外设时钟未使能，寄存器写入无效 | 中断不进与中断风暴 相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；EXTI0 | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
-| IWDG 复位（喂狗超时） | 中断不进与中断风暴 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI1 | 复核引脚复用；参考 arm-none-eabi-size build/firmware.elf |
-| 低功耗电流偏高（未用 GPIO 悬空/调试器连接） | 中断不进与中断风暴 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；EXTI2 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 中断不进与中断风暴 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；EXTI3 | 对照勘误表；参考 arm-none-eabi-gcc --version |
+| Stop 2 唤醒后 SRAM2 内容丢失（未设置 SRAM2 保持） | 中断不进与中断风暴相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；TIMx_CCx | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg |
+| RCC 外设时钟未使能，寄存器写入无效 | 中断不进与中断风暴相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；EXTI0 | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
+| IWDG 复位（喂狗超时） | 中断不进与中断风暴相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI1 | 复核引脚复用；参考 arm-none-eabi-size build/firmware.elf |
+| 低功耗电流偏高（未用 GPIO 悬空/调试器连接） | 中断不进与中断风暴相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；EXTI2 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
+| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 中断不进与中断风暴相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；EXTI3 | 对照勘误表；参考 arm-none-eabi-gcc --version |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ STM32L4/L4+ · R02-003
+/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ STM32L4/L4+ · 
  * 主题: 中断不进与中断风暴 | 焦点: Flash latency 与主频不匹配导致取指 HardFault */
 #include "stm32f4xx_hal.h"
 void r02_exti_init(void) {
@@ -83,7 +81,7 @@ void r02_exti_init(void) {
 ### STM32L4/L4+ 侧片段
 
 ```c
-/* STM32Cube STM32L4/L4+ EXTI · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32F4 ↔ STM32L4/L4+ · R02-003
+/* STM32Cube STM32L4/L4+ EXTI · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32F4 ↔ STM32L4/L4+ · 
  * 主题: 中断不进与中断风暴 | 焦点: Flash latency 与主频不匹配导致取指 HardFault */
 #include "stm32l4xx_hal.h"
 void r02_exti_init(void) {
@@ -99,35 +97,35 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F4 ↔ STM32L4/L4+ 的「中断不进与中断风暴」，先在实板或仿真中复验 Flash latency 与主频不匹配导致取指 HardFault，再对照 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 与下方表格完成设置复核。 本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F4 ↔ STM32L4/L4+ 的「中断不进与中断风暴」，先在实板或仿真中复验 Flash latency 与主频不匹配导致取指 HardFault，再对照 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 与下方表格完成设置复核。本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - Stop 2 唤醒后 SRAM2 内容丢失（未设定 SRAM2 保持）。
 - RCC 外设时钟未使能，寄存器写入无效。
 - IWDG 复位（喂狗超时）。
-- 复现边界：R02-003 的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；迁移前先比对本篇「中断不进与中断风暴」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ STM32L4/L4+）：围绕「中断不进与中断风暴」在 Flash latency 与主频不匹配导致取指 HardFault 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并复核 `STM32L4/L4+：GPIOA_IDR/ODR` 的读回值。
-- 任务 B：以 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 作交叉比对，对照 `TIM1_ARR` 与 `EXTI4` 比对周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 作交叉比对，对照 `TIM1_ARR` 与 `EXTI4` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
+#  复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
 # 主题: 中断不进与中断风暴 | 焦点: Flash latency 与主频不匹配导致取指 HardFault
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -146,4 +144,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-cross-wiring-error-004.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-error-004.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜STM32F4 ↔ STM32G4 错误码速查表：GPIO 输出无效/引脚占用（](./r02-cross-wiring-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出（STM3](./r02-cross-wiring-error-004.md)

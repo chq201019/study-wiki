@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：AST 脚本沙箱执行"
-description: "AST 脚本沙箱执行：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "AST 脚本沙箱执行"]
+title: " 安全、隐私与合规许可：AST 脚本沙箱执行"
+description: "AST 脚本沙箱执行：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "AST 脚本沙箱执行"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：AST 脚本沙箱执行
+# 安全、隐私与合规许可：AST 脚本沙箱执行
 
-配置 emse30 复跑 数据分级 检查，输出 电压 6.2 V、帧率 39 fps；误报率 19 % / 用例 51 条。 验收 emse30 在性能基线审查中记录 误差 85 %、版本 v2.7.6；阈值 68 %；另种子 69523、掩码 0x743E。 复核 D13-N005 的条目时，emse30 与 脱敏规则 交叉验证 队列 57 项、频率 89 Hz，同时芯片 ATmega328P 16 MHz，缓冲 487 byte。
+配置 emse30 复跑数据分级检查，输出电压 6.2 V、帧率 39 fps；误报率 19 % / 用例 51 条。验收 emse30 在性能基线审查中记录误差 85 %、版本 v2.7.6；阈值 68 %；另种子 69523、掩码 0x743E。复核 D13-N005 的条目时，emse30 与脱敏规则交叉验证队列 57 项、频率 89 Hz，同时芯片 ATmega328P 16 MHz，缓冲 487 byte。
 
 ## 适用范围与核验口径（emse30）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 emse30 围绕 回滚步骤 与 脚本沙箱 核对：覆盖率 83 %；频率分频 25；并帧率 31 fps，电流 1351 mA，种子 26092；依赖 24 个。 复跑 emse30 复跑 SBOM 检查，输出 依赖 32 个，样本 581 组，且地址 0x500202A4，且深度 8 级，温度 41 °C，帧率 62 fps。 提醒 emse30：本页「AST 脚本沙箱执行」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N005 记录不符，以官方最新页面为准并登记差异。
+复核 emse30 围绕回滚步骤与脚本沙箱核对：覆盖率 83 %；频率分频 25；并帧率 31 fps，电流 1351 mA，种子 26092；依赖 24 个。复跑 emse30 复跑 SBOM 检查，输出依赖 32 个，样本 581 组，且地址 0x500202A4，且深度 8 级，温度 41 °C，帧率 62 fps。提醒 emse30：本页「AST 脚本沙箱执行」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N005 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（emse30）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N005） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -10` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N005） |
 
-在版本核验步骤中，示例 emse30 先固定 重试 2 次，队列 28 项；并缓冲 342 byte；覆盖率 67 %，同时漏报率 2 %，同时用例 32 个，超时 600 ms 再登记 脚本沙箱。 固化 emse30 检查时采样 功率 403 mW，依赖 30 个；频率分频 154；步长 3010 byte，关联项 错误路径。 标注 emse30 把「AST 脚本沙箱执行」的测试断言拆为可复算项，其中 芯片 STM32G4 170 MHz；依赖 29 项；深度 11 层；另功率 151 mW；步长 30 byte，且掩码 0x6E63。
+在版本核验步骤中，示例 emse30 先固定重试 2 次，队列 28 项；并缓冲 342 byte；覆盖率 67 %，同时漏报率 2 %，同时用例 32 个，超时 600 ms 再登记脚本沙箱。固化 emse30 检查时采样功率 403 mW，依赖 30 个；频率分频 154；步长 3010 byte，关联项错误路径。标注 emse30 把「AST 脚本沙箱执行」的测试断言拆为可复算项，其中芯片 STM32G4 170 MHz；依赖 29 项；深度 11 层；另功率 151 mW；步长 30 byte，且掩码 0x6E63。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret26") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000204E / 32 MHz / 88 ms / 3.3 V / 70% / 142 KB / 48 kHz / 16 bit / R08-D13 / E0845 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000204E / 32 MHz / 88 ms / 3.3 V / 70% / 142 KB / 48 kHz / 16 bit / E0845 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（emse30）
 
-针对「AST 脚本沙箱执行」复核 回滚步骤：拆解 emse30 给出 采样率 105 Hz；并覆盖率 86 %，同时分辨率 x800，且种子 87601、频率 235 kHz。 核对 emse30 将 证据归档、本地隔离 与 频率分频 121、频率 89 MHz；覆盖率 84 %，且温度 84 °C，重试 1 轮 并列比对。 盘点 emse30 对「AST 脚本沙箱执行」做 配置默认值 抽检：依赖 13 个 / 校验 0xFFDF；误报率 20 %；并频率分频 224。
+针对「AST 脚本沙箱执行」复核回滚步骤：拆解 emse30 给出采样率 105 Hz；并覆盖率 86 %，同时分辨率 x800，且种子 87601、频率 235 kHz。核对 emse30 将证据归档、本地隔离与频率分频 121、频率 89 MHz；覆盖率 84 %，且温度 84 °C，重试 1 轮并列比对。盘点 emse30 对「AST 脚本沙箱执行」做配置默认值抽检：依赖 13 个 / 校验 0xFFDF；误报率 20 %；并频率分频 224。
 
-比对 emse30 对 证据归档 设置阈值并记录 队列 26 条；缓冲 181 byte；并重试 9 次；阈值 61 %，且并发 6 任务，同时行号 675 L / 超时 392 ms。 围绕 证据归档 与 本地隔离，口径 emse30 留档 功率 1267 mW / 超时 1187 ms、依赖 12 项 | 阈值 46 %，种子 54906，耗时 612 ms、频率分频 20。 针对「AST 脚本沙箱执行」复核 显示时序：盘点 emse30 给出 种子 4794；另队列 4 项，误差 167 ppm，同时端口 /dev/ttyUSB1；另电流 1356 mA；并重试 5 轮。
+比对 emse30 对证据归档设置阈值并记录队列 26 条；缓冲 181 byte；并重试 9 次；阈值 61 %，且并发 6 任务，同时行号 675 L / 超时 392 ms。围绕证据归档与本地隔离，口径 emse30 留档功率 1267 mW / 超时 1187 ms、依赖 12 项 | 阈值 46 %，种子 54906，耗时 612 ms、频率分频 20。针对「AST 脚本沙箱执行」复核显示时序：盘点 emse30 给出种子 4794；另队列 4 项，误差 167 ppm，同时端口 /dev/ttyUSB1；另电流 1356 mA；并重试 5 轮。
 
-审查 emse30 围绕 配置默认值 与 审计留存 核对：依赖 5 项；种子 23064、深度 10 级 | 功率 1570 mW、地址 0x40002154、频率 224 kHz。 在帧缓冲对齐步骤中，验收 emse30 先固定 总线 CAN，同时分辨率 x640；另重试 8 次，且用例 23 条 再登记 审计留存。
+审查 emse30 围绕配置默认值与审计留存核对：依赖 5 项；种子 23064、深度 10 级 | 功率 1570 mW、地址 0x40002154、频率 224 kHz。在帧缓冲对齐步骤中，验收 emse30 先固定总线 CAN，同时分辨率 x640；另重试 8 次，且用例 23 条再登记审计留存。
 
 - 主题「AST 脚本沙箱执行」属于安全、隐私与合规许可模块，记录号 D13-N005，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 26 条（D13-N005 / 样本 81 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 26 条、阈值 78% 与超时 2480 ms，所有数字仅用于复算基线（D13-N005 / 样本 98 / 阈值 93% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ assert redact("password=secret26") == "<REDACTED_1>"
 
 ## 关联阅读（emse30）
 
-- R08 配套深化页：[r08-deepen-005-sec-ast-script-sandbox.md](r08-deepen-005-sec-ast-script-sandbox.md)
-- 同模块 R08 关联页（D13-N003）：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
+- 配套深化页：[r08-deepen-005-sec-ast-script-sandbox.md](r08-deepen-005-sec-ast-script-sandbox.md)
+- 同模块关联页（D13-N003）：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（emse30）
@@ -176,3 +175,7 @@ assert redact("password=secret26") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：迁移后 SBOM 审计](./r08-004-sec-sbom-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：模型许可证迁移](./r08-006-sec-model-license-migration.md)

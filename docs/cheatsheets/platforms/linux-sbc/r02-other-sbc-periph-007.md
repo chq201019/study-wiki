@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：gpiod 边沿计数与正交解码（NVIDIA Jetson Nano/Orin Nano · R02-007）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：gpiod 边沿计数与正交解码；适用 NVIDIA Jetson Nano/Orin Nano 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：gpiod 边沿计数与正交解码（NVIDIA Jetson Nano/Orin Nano）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：gpiod 边沿计数与正交解码；适用 NVIDIA Jetson Nano/Orin Nano 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/other-sbc"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "other-sbc"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / NVIDIA Jetson Nano/Orin Nano / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：gpiod 边沿计数与正交解码（NVIDIA Jetson Nano/Orin Nano · R02-007）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：gpiod 边沿计数与正交解码（NVIDIA Jetson Nano/Orin Nano）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,24 +46,24 @@ sources:
 8. **gpiod 边沿计数与正交解码｜中断优先级与并发**：timerfd（用户态定时） 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **gpiod 边沿计数与正交解码 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson；gpioset EBUSY（被 gpio-keys/LED/驱动占用） 是「gpiod 边沿计数与正交解码」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · gpiod 边沿计数与正交解码**：运用 gpioget -c gpiochip0 17、gpioset -c gpiochip0 17=1 或调试器读回 Lichee RV：D1 pinctrl-sunxi（不同） 与外设状态寄存器；结合 BeagleBone P9 排针（46-pin，3.3V/5V/GND/GPIO/PWM/I2C/SPI） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验（gpiod 边沿计数与正交解码）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库 等目标寄存器逐项测试。
+11. **迁移与兼容性查验（gpiod 边沿计数与正交解码）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库等目标寄存器逐项测试。
 12. **gpiod 边沿计数与正交解码｜来源与边界说明**：核验日期 2026-12-16；基于 NVIDIA Jetson Orin Nano/Nano Developer Guide（40-pin GPIO、jetson-io、Jetson.GPIO） 与 Orange Pi / NanoPi / Lichee RV 官方板级文档与 Device Tree；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库 | GPIO 模式/数据（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；I2C/SPI/UART 中断 标志需按手册清除 |
+| Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库 | GPIO 模式/数据（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；I2C/SPI/UART 中断标志需按手册清除 |
 | Orange Pi/NanoPi：Allwinner H616/H618 或 Rockchip pinctrl + DT overlay | 中断/复用设置（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；watchdog（/dev/watchdog） 标志需按手册清除 |
 | Lichee RV：D1 pinctrl-sunxi（不同） | 定时器/PWM（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；timerfd（用户态定时） 标志需按手册清除 |
 | BeagleBone：EHRPWM + config-pin/DT overlay | 低功耗/唤醒（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；gpio-keys（DT） 标志需按手册清除 |
-| Jetson：PWM 节点 + jetson-io.py | 外设时钟/状态（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
-| BeagleBone：/sys/devices/system/cpu/cpufreq/、HDMI 关闭 overlay | 看门狗/复位（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前校验时钟已使能；Jetson.GPIO add_event_detect() 标志需按手册清除 |
+| Jetson：PWM 节点 + jetson-io.py | 外设时钟/状态（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
+| BeagleBone：/sys/devices/system/cpu/cpufreq/、HDMI 关闭 overlay | 看门狗/复位（gpiod 边沿计数与正交解码） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前校验时钟已使能；Jetson.GPIO add_event_detect 标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```bash
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · NVIDIA Jetson Nano/Orin Nano · R02-007 | 主题: gpiod 边沿计数与正交解码
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · NVIDIA Jetson Nano/Orin Nano ·  | 主题: gpiod 边沿计数与正交解码
 # 焦点: Lichee RV：D1 pinctrl-sunxi（不同） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioinfo
 gpioget -c gpiochip0 17
@@ -75,35 +73,35 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-围绕 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「gpiod 边沿计数与正交解码」，先在实板或仿真中复验 Lichee RV：D1 pinctrl-sunxi（不同），再对照 sysfs /sys/class/gpio（已弃用） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「gpiod 边沿计数与正交解码」，先在实板或仿真中复验 Lichee RV：D1 pinctrl-sunxi（不同），再对照 sysfs /sys/class/gpio（已弃用） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - gpioset EBUSY（被 gpio-keys/LED/驱动占用）。
 - Jetson 40-pin GPIO 编号按 BOARD/BCM/CVM 混用导致控制错引脚。
 - BeagleBone config-pin 报错（未安装/overlay 未加载/pinmux 冲突）。
-- 复现边界：R02-007 的结论以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「gpiod 边沿计数与正交解码」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（NVIDIA Jetson Nano/Orin Nano）：围绕「gpiod 边沿计数与正交解码」在 Lichee RV：D1 pinctrl-sunxi（不同） 上搭建最小复验，记录 `cat /sys/kernel/debug/gpio` 的输出，并复核 `Orange Pi/NanoPi：Allwinner H616/H618 或 Rockchip pinctrl + DT overlay` 的读回值。
-- 任务 B：以 sysfs /sys/class/gpio（已弃用） 作交叉复核，对照 `timerfd_settime()（用户态）` 与 `Jetson.GPIO add_event_detect()` 复核周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 sysfs /sys/class/gpio（已弃用） 作交叉复核，对照 `timerfd_settime()（用户态）` 与 `Jetson.GPIO add_event_detect()` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「BeagleBone ADC 输入超过 1.8V 损坏（ADC 域为 1.8V）」边界场景，按本篇定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 NVIDIA Jetson Nano/Orin Nano｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 NVIDIA Jetson Nano/Orin Nano｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NVIDIA Jetson Nano/Orin Nano
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NVIDIA Jetson Nano/Orin Nano
 # 主题: gpiod 边沿计数与正交解码 | 焦点: Lichee RV：D1 pinctrl-sunxi（不同）
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 config-pin -q P9.12（BeagleBone）
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-other-sbc-periph-008.md)
+- [相关速查表：（同系列同表型）](./r02-other-sbc-periph-008.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存](./r02-other-sbc-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存](./r02-other-sbc-periph-008.md)

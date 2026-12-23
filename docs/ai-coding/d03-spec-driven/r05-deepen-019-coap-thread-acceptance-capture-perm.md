@@ -1,12 +1,10 @@
 ---
 title: "深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱"
-description: "抓包/串口命令审批与沙箱：围绕「从需求到证据：CoAP/Thread 验收标准」补充规格变更影响、证据链审计、反例与跨平台迁移检查表（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "深化", "r05-独立深化", "coap-thread", "topic/coap", "topic/thread"]
+description: "抓包/串口命令审批与沙箱：围绕「从需求到证据：CoAP/Thread 验收标准」补充规格变更影响、证据链审计、反例与跨平台迁移检查表（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d03-spec-driven/r05-019-coap-thread-acceptance.md"
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
 sources:
@@ -18,9 +16,9 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱
+# 从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱
 
-「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-deepen-019）。 本页按 验收标准 组织：验收命令为 `ot-ctl state`，通过标准为「验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。」，核验日期 2026-12-16；算例口径 种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。
+「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-deepen-019）。本页按验收标准组织：验收命令为 `ot-ctl state`，通过标准为「验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。」，核验日期 2026-12-16；算例口径种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。
 
 ## 事实与参数锚点：深化：从需求到证据：CoAP…（D03-deepen-019）
 
@@ -31,7 +29,7 @@ sources:
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D03-deepen-019 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D03-deepen-019 |
 | 主验证命令 | `ot-ctl state` · 记录 D03-deepen-019 |
-| 验收指标 | 验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。 · 记录 D03-deepen-019 |
+| 验收指标 | 验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。· 记录 D03-deepen-019 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D03-deepen-019 |
 
 ## 现场速查卡：深化：从需求到证据：CoAP/Thread…（D03-deepen-019）
@@ -64,34 +62,34 @@ sources:
 
 ## 场景说明与限制条件：深化：从需求到证据：CoAP…（D03-deepen-019）
 
-本页 D03-deepen-019 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕 验收标准 收集可验证证据，种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。（记录 S4883-7444/1） 事实依据来自 RFC 7252 CoAP 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…。（记录 S4883-7444/2）
+本页 D03-deepen-019 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕验收标准收集可验证证据，种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。（记录 S4883-7444/1） 事实依据来自 RFC 7252 CoAP 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…。（记录 S4883-7444/2）
 
-现场记录要点：典型故障现象：节点加入后 1 min 内掉线；填写时附上 D03-deepen-019 与编号 S4883-7444。 把以下内容写入 D03-deepen-019 的复现记录：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b（S4883-7444）。 记录 D03-deepen-019 的关键前提：验收标准 缺少可测字段或版本引用；对应 S4883-7444 的证据文件。
+现场记录要点：典型故障现象：节点加入后 1 min 内掉线；填写时附上 D03-deepen-019 与编号 S4883-7444。把以下内容写入 D03-deepen-019 的复现记录：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b（S4883-7444）。记录 D03-deepen-019 的关键前提：验收标准缺少可测字段或版本引用；对应 S4883-7444 的证据文件。
 
-把上述事实落到 CoAP 与 Thread/Matter 入网 场景：规格与测试/接口契约不一致，最终以 `ot-ctl state` 输出复核（D03-deepen-019 / S4883-7444）。 在 CoAP 与 Thread/Matter 入网 任务里，CoAP 选项 delta 编码错误导致解析失败，随后用 D03-deepen-019/S4883-7444 的记录对照预期。 记录 D03-deepen-019/S4883-7444 的示例参数：91 B 帧、0x2B23 校验、-83 dBm、8 s 退避、1003/203 token（USD 0.000544）。
+把上述事实落到 CoAP 与 Thread/Matter 入网场景：规格与测试/接口契约不一致，最终以 `ot-ctl state` 输出复核（D03-deepen-019 / S4883-7444）。在 CoAP 与 Thread/Matter 入网任务里，CoAP 选项 delta 编码错误导致解析失败，随后用 D03-deepen-019/S4883-7444 的记录对照预期。记录 D03-deepen-019/S4883-7444 的示例参数：91 B 帧、0x2B23 校验、-83 dBm、8 s 退避、1003/203 token（USD 0.000544）。
 
-如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。（记录 S4883-7444/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网 故障先读本页清单避免重复踩坑。（记录 S4883-7444/4）
+如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。（记录 S4883-7444/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网故障先读本页清单避免重复踩坑。（记录 S4883-7444/4）
 
-具体到 D03-deepen-019：每条验收项对应一条可执行命令：pytest 用例、mosquitto_sub 断言、tshark 字段检查或串口日志正则。 从 CoAP 与 Thread/Matter 入网 的观测点出发，量化阈值写明测量条件：ping 1000 包丢包率 0%（有线）、弱网 tc netem 5% 丢包下重连 <60 s；D03-deepen-019 的复跑结果记入 S4883-7444。 本页证据要求写明：填写验收标准字段并标注来源，并据此记录 S4883-7444。 本页 S4883-7444 复算样例：0x2B23（CRC16）、91 B 载荷、-83 dBm、8 s、1003/203 token、USD 0.000544，记录于 D03-deepen-019。
+具体到 D03-deepen-019：每条验收项对应一条可执行命令：pytest 用例、mosquitto_sub 断言、tshark 字段检查或串口日志正则。从 CoAP 与 Thread/Matter 入网的观测点出发，量化阈值写明测量条件：ping 1000 包丢包率 0%（有线）、弱网 tc netem 5% 丢包下重连 <60 s；D03-deepen-019 的复跑结果记入 S4883-7444。本页证据要求写明：填写验收标准字段并标注来源，并据此记录 S4883-7444。本页 S4883-7444 复算样例：0x2B23（CRC16）、91 B 载荷、-83 dBm、8 s、1003/203 token、USD 0.000544，记录于 D03-deepen-019。
 
-页面 D03-deepen-019 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网 的 验收标准，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。（记录 S4883-7444/5） 本页 D03-deepen-019 的种子算例（S4883-7444）：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（USD 0.000544）。 完成后把本页 D03-deepen-019 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S4883-7444/6）
+页面 D03-deepen-019 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网的验收标准，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。（记录 S4883-7444/5） 本页 D03-deepen-019 的种子算例（S4883-7444）：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（USD 0.000544）。完成后把本页 D03-deepen-019 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S4883-7444/6）
 
-现场记录要点：验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。（D03-deepen-019）；填写时附上 D03-deepen-019 与编号 S4883-7444。 从风险控制角度，网络类验收必须包含负面测试：错误密码 CONNACK 0x05、证书过期、断网 30 s 重连。（D03-deepen-019）；在 D03-deepen-019 中把它写成失败注入或回归用例（S4883-7444）。 工作底稿里应保留这一条：验收证据保存命令、版本、原始输出与时间戳，失败项不勾选。（D03-deepen-019）（D03-deepen-019 / S4883-7444）。
+现场记录要点：验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。（D03-deepen-019）；填写时附上 D03-deepen-019 与编号 S4883-7444。从风险控制角度，网络类验收必须包含负面测试：错误密码 CONNACK 0x05、证书过期、断网 30 s 重连。（D03-deepen-019）；在 D03-deepen-019 中把它写成失败注入或回归用例（S4883-7444）。工作底稿里应保留这一条：验收证据保存命令、版本、原始输出与时间戳，失败项不勾选。（D03-deepen-019）（D03-deepen-019 / S4883-7444）。
 
 ## 关键结论与口径（8 条）（D03-deepen-019）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ot-ctl state` 的退出码/摘要，再决定是否修改配置或代码。 记录 D03-deepen-019：对象 CoAP 与 Thread/Matter 入网，方法 验收标准，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 coap-thread-acceptance-capture-perm，来源锚点 RFC 7252 CoAP，算例/预算 种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D03-deepen-019：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D03-deepen-019：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D03-deepen-019）：验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D03-deepen-019）：验收标准 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D03-deepen-019）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D03-deepen-019）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ot-ctl state` 的退出码/摘要，再决定是否修改配置或代码。记录 D03-deepen-019：对象 CoAP 与 Thread/Matter 入网，方法验收标准，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 coap-thread-acceptance-capture-perm，来源锚点 RFC 7252 CoAP，算例/预算种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D03-deepen-019：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D03-deepen-019：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D03-deepen-019）：验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D03-deepen-019）：验收标准缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D03-deepen-019）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D03-deepen-019）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D03-deepen-019）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 验收标准 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-deepen-019）（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。
+以下命令按 CoAP 与 Thread/Matter 入网与验收标准的路径改写后执行，输出与版本需保存到证据目录（记录 D03-deepen-019）（补充：见「深化：从需求到证据：CoAP/Thread 验收标准——抓包/串口命令审批与沙箱」）。
 
 ```bash
 ot-ctl state
@@ -105,7 +103,7 @@ sha256sum evidence_D03-deepen-019.log 2>/dev/null || true
 git diff --stat && git diff --check
 ```
 
-### 验收标准 字段模板（D03-deepen-019）
+### 验收标准字段模板（D03-deepen-019）
 
 ```yaml
 - field: "验收项编号与关联需求"
@@ -141,11 +139,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D03-deepen-019）
 
-- **误区 1：** 把「验收标准 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-deepen-019）。 纠正：规格与测试/接口契约不一致（记录 D03-deepen-019）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D03-deepen-019）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-deepen-019）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-deepen-019）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-deepen-019）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544） 仅作口径说明，上板需仪器与环境记录（D03-deepen-019）。 纠正：验收标准 缺少可测字段或版本引用（记录 D03-deepen-019）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-deepen-019）。 纠正：规格与测试/接口契约不一致（记录 D03-deepen-019）。
+- **误区 1：** 把「验收标准缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-deepen-019）。纠正：规格与测试/接口契约不一致（记录 D03-deepen-019）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D03-deepen-019）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-deepen-019）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-deepen-019）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-deepen-019）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4883 示例：帧长 91 B、CRC16=0x2B23、RSSI -83 dBm、退避 8 s、输入约 1003 token/输出约 203 token（示例单价折算 USD 0.000544） 仅作口径说明，上板需仪器与环境记录（D03-deepen-019）。纠正：验收标准缺少可测字段或版本引用（记录 D03-deepen-019）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-deepen-019）。纠正：规格与测试/接口契约不一致（记录 D03-deepen-019）。
 
 ## 交付前自查（D03-deepen-019）
 
@@ -162,7 +160,7 @@ git diff --stat && git diff --check
 
 ## 相关页面（D03-deepen-019）
 
-- R05 基础页：[r05-019-coap-thread-acceptance.md](r05-019-coap-thread-acceptance.md)
+- 基础页：[r05-019-coap-thread-acceptance.md](r05-019-coap-thread-acceptance.md)
 - 同模块关联：[r05-deepen-005-wifi-provision-testplan-handoff.md](r05-deepen-005-wifi-provision-testplan-handoff.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -171,7 +169,7 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D03-deepen-019）
 
-以下来源用于「深化：从需求到证据：CoAP/Thread 验收标准——抓包…」R05 口径核对（记录 D03-deepen-019），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：从需求到证据：CoAP/Thread 验收标准——抓包…」 口径核对（记录 D03-deepen-019），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-019）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-019）
@@ -179,3 +177,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-019）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-019）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-019）
+
+---
+
+**上一篇**：[r05-deepen-018-coap-thread-contract-egress-offli](./r05-deepen-018-coap-thread-contract-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r05-deepen-020-coap-thread-testplan-mcp-perm](./r05-deepen-020-coap-thread-testplan-mcp-perm.md)

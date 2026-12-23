@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：死链巡检"
-description: "死链巡检：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "dead"]
+description: "死链巡检：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "dead"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：死链巡检
 
-归档 ragl65：时钟 143 MHz，温度 23 °C，偏移 0xD500，掩码 0x0A96，总线 UART，电流 184 mA。 样例 ragl65：样本 51 组，偏移 0x5B77，功率 213 mW，接口 CAN；主题 死链巡检。 示例 ragl65：偏移 0x5A53；阈值 62 %；校验 0x99B1；温度 40 °C；总线 PWM。
+归档 ragl65：时钟 143 MHz，温度 23 °C，偏移 0xD500，掩码 0x0A96，总线 UART，电流 184 mA。样例 ragl65：样本 51 组，偏移 0x5B77，功率 213 mW，接口 CAN；主题死链巡检。示例 ragl65：偏移 0x5A53；阈值 62 %；校验 0x99B1；温度 40 °C；总线 PWM。
 
 ## 适用范围与核验口径（dfdtbf）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ragl65：步长 48 B；阈值 56 %；偏移 0xD500；样本 90 组。 归档 ragl65：总线 DMA，温度 65 °C，时钟 217 MHz，接口 ADC，校验 0xD4F1，阈值 84 %。 示例 ragl65：步长 59 KB；温度 67 °C；接口 DMA；阈值 66 %。
+配置 ragl65：步长 48 B；阈值 56 %；偏移 0xD500；样本 90 组。归档 ragl65：总线 DMA，温度 65 °C，时钟 217 MHz，接口 ADC，校验 0xD4F1，阈值 84 %。示例 ragl65：步长 59 KB；温度 67 °C；接口 DMA；阈值 66 %。
 
 ## 核心要点（8 条）（dfdtbf）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-005） |
 | `python3 scripts/linkcheck.py --page dead-link-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-005） |
 
-跟踪 ragl65：步长 62 B；样本 28 份；时钟 103 MHz；电压 3.3 V；阈值 68 %。 验收 ragl65：重试 1 次，掩码 0x6A8D，偏移 0xD500，电流 63 mA，功率 365 mW。 验收 ragl65：步长 14 B，功率 645 mW，阈值 57 %，重试 2 轮，频率 733 kHz。
+跟踪 ragl65：步长 62 B；样本 28 份；时钟 103 MHz；电压 3.3 V；阈值 68 %。验收 ragl65：重试 1 次，掩码 0x6A8D，偏移 0xD500，电流 63 mA，功率 365 mW。验收 ragl65：步长 14 B，功率 645 mW，阈值 57 %，重试 2 轮，频率 733 kHz。
 
 ```python
 # 主题：死链巡检（D20-new-005）
@@ -143,31 +142,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080A3 / 80 MHz / 173 ms / 3.1 V / 60% / 227 KB / R06-D20 / E0730 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080A3 / 80 MHz / 173 ms / 3.1 V / 60% / 227 KB / E0730 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dfdtbf）
 
-记录 ragl65：样本 27 组，阈值 63 %，温度 86 °C，总线 PWM。 记录 ragl65：掩码 0x7FE3；接口 I2C；功率 271 mW；校验 0xCC6C。 对照 ragl65：阈值 84 %；偏移 0x5B77；频率 302 kHz；步长 11 B；电压 2.9 V；命令 curl -sI https://docs.example/page。
+记录 ragl65：样本 27 组，阈值 63 %，温度 86 °C，总线 PWM。记录 ragl65：掩码 0x7FE3；接口 I2C；功率 271 mW；校验 0xCC6C。对照 ragl65：阈值 84 %；偏移 0x5B77；频率 302 kHz；步长 11 B；电压 2.9 V；命令 curl -sI https://docs.example/page。
 
-基线 ragl65：超时 594 ms；校验 0xF500；温度 39 °C；时钟 173 MHz；电压 3.2 V。 口径 ragl65：样本 21 条，总线 CAN，重试 3 次，掩码 0x0A96，温度 85 °C，阈值 71 %。 样例 ragl65：阈值 94 %，时钟 196 MHz，电压 3.2 V，频率 309 kHz，步长 26 B。
+基线 ragl65：超时 594 ms；校验 0xF500；温度 39 °C；时钟 173 MHz；电压 3.2 V。口径 ragl65：样本 21 条，总线 CAN，重试 3 次，掩码 0x0A96，温度 85 °C，阈值 71 %。样例 ragl65：阈值 94 %，时钟 196 MHz，电压 3.2 V，频率 309 kHz，步长 26 B。
 
-基线 ragl65：频率 645 kHz；总线 GPIO；时钟 194 MHz；校验 0xCC6C。 验收 ragl65：校验 0x4C47，样本 14 组，掩码 0xFA7B，时钟 139 MHz，重试 4 轮，温度 59 °C。 示例 ragl65：掩码 0x7FE3，样本 48 份，偏移 0xD500，校验 0xCC6C。 样例 ragl65：偏移 0x5A53，频率 518 kHz，时钟 86 MHz，掩码 0x0A96。 基线 ragl65：电流 231 mA，功率 648 mW，时钟 60 MHz，超时 167 ms，电压 2.0 V。
+基线 ragl65：频率 645 kHz；总线 GPIO；时钟 194 MHz；校验 0xCC6C。验收 ragl65：校验 0x4C47，样本 14 组，掩码 0xFA7B，时钟 139 MHz，重试 4 轮，温度 59 °C。示例 ragl65：掩码 0x7FE3，样本 48 份，偏移 0xD500，校验 0xCC6C。样例 ragl65：偏移 0x5A53，频率 518 kHz，时钟 86 MHz，掩码 0x0A96。基线 ragl65：电流 231 mA，功率 648 mW，时钟 60 MHz，超时 167 ms，电压 2.0 V。
 
 ## 关联阅读（dfdtbf）
 
-- R06 配套深化页：[r06-deepen-005-dead-link-audit.md](r06-deepen-005-dead-link-audit.md)
-- 同模块 R06 关联页（D20-new-003）：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
+- 配套深化页：[r06-deepen-005-dead-link-audit.md](r06-deepen-005-dead-link-audit.md)
+- 同模块关联页（D20-new-003）：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 hhi11：样本 19 条，阈值 61%，超时 150 ms，校验 0x0F66，CAN 总线 9 MHz，主题 死链巡检，核验日期 2026-12-17。 记录 hhi11：样本 13 条，阈值 89%，超时 404 ms，校验 0x08D4，UART 总线 17 MHz，主题 死链巡检，核验日期 2026-12-17。 记录 hhi11：样本 56 条，阈值 95%，超时 96 ms，校验 0x0559，CAN 总线 198 MHz，主题 死链巡检，核验日期 2026-12-17。
+记录 hhi11：样本 19 条，阈值 61%，超时 150 ms，校验 0x0F66，CAN 总线 9 MHz，主题死链巡检，核验日期 2026-12-17。记录 hhi11：样本 13 条，阈值 89%，超时 404 ms，校验 0x08D4，UART 总线 17 MHz，主题死链巡检，核验日期 2026-12-17。记录 hhi11：样本 56 条，阈值 95%，超时 96 ms，校验 0x0559，CAN 总线 198 MHz，主题死链巡检，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（dfdtbf）
 
-记录 ragl65：超时 57 ms、电压 3.5 V、样本 103 条、接口 GPIO。 样例 ragl65：校验 0x4C47、时钟 145 MHz、偏移 0xD500、温度 30 °C、电流 746 mA。 复核 ragl65：掩码 0x7FE3、接口 ADC、总线 GPIO、阈值 58 %、频率 362 kHz。 基线 ragl65：步长 59 B、偏移 0x5B77、功率 639 mW、校验 0xCC6C。 提醒 ragl65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死链巡检」记录不符以官方最新页面为准。 核对 ragl65：记录 D20-new-005 的主题为「死链巡检」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+记录 ragl65：超时 57 ms、电压 3.5 V、样本 103 条、接口 GPIO。样例 ragl65：校验 0x4C47、时钟 145 MHz、偏移 0xD500、温度 30 °C、电流 746 mA。复核 ragl65：掩码 0x7FE3、接口 ADC、总线 GPIO、阈值 58 %、频率 362 kHz。基线 ragl65：步长 59 B、偏移 0x5B77、功率 639 mW、校验 0xCC6C。提醒 ragl65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死链巡检」记录不符以官方最新页面为准。核对 ragl65：记录 D20-new-005 的主题为「死链巡检」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：API 弃用](./r06-004-api-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：过期价格与许可清理](./r06-006-stale-price-license.md)

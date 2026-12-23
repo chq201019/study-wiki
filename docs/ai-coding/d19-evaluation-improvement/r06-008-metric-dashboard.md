@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：指标看板"
-description: "指标看板：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "metric"]
+description: "指标看板：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "metric"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：指标看板
 
-样例 pomr89：时钟 80 MHz，重试 2 轮，超时 489 ms，阈值 86 %。 核对 pomr89：重试 6 轮，电压 3.0 V，样本 70 组，电流 848 mA，校验 0x14E0；主题 指标看板。 基线 pomr89：偏移 0x5E8F；超时 507 ms；接口 CAN；电压 2.9 V。
+样例 pomr89：时钟 80 MHz，重试 2 轮，超时 489 ms，阈值 86 %。核对 pomr89：重试 6 轮，电压 3.0 V，样本 70 组，电流 848 mA，校验 0x14E0；主题指标看板。基线 pomr89：偏移 0x5E8F；超时 507 ms；接口 CAN；电压 2.9 V。
 
 ## 适用范围与核验口径（vnofsv）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 pomr89：掩码 0xEFEC；阈值 60 %；校验 0x0DEB；频率 715 kHz。 样例 pomr89：温度 65 °C，频率 708 kHz，步长 29 B，时钟 140 MHz，校验 0x14E0。 配置 pomr89：时钟 226 MHz，频率 240 kHz，超时 222 ms，步长 39 KB。
+对照 pomr89：掩码 0xEFEC；阈值 60 %；校验 0x0DEB；频率 715 kHz。样例 pomr89：温度 65 °C，频率 708 kHz，步长 29 B，时钟 140 MHz，校验 0x14E0。配置 pomr89：时钟 226 MHz，频率 240 kHz，超时 222 ms，步长 39 KB。
 
 ## 核心要点（8 条）（vnofsv）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-008） |
 | `promptfoo eval -c eval_metric-dashboard.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-008） |
 
-基线 pomr89：电压 2.0 V；超时 337 ms；总线 SPI；功率 334 mW。 记录 pomr89：接口 UART；电压 3.0 V；重试 4 次；掩码 0x9717；电流 55 mA；总线 UART。 验收 pomr89：样本 104 条，阈值 89 %，偏移 0x3823，频率 348 kHz，时钟 36 MHz，功率 164 mW。
+基线 pomr89：电压 2.0 V；超时 337 ms；总线 SPI；功率 334 mW。记录 pomr89：接口 UART；电压 3.0 V；重试 4 次；掩码 0x9717；电流 55 mA；总线 UART。验收 pomr89：样本 104 条，阈值 89 %，偏移 0x3823，频率 348 kHz，时钟 36 MHz，功率 164 mW。
 
 ```yaml
 # 评测配置：指标看板（D19-new-008）
@@ -146,31 +145,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0D4 / 128 MHz / 222 ms / 3.3 V / 86% / 276 KB / R06-D19 / E0546 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0D4 / 128 MHz / 222 ms / 3.3 V / 86% / 276 KB / E0546 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vnofsv）
 
-基线 pomr89：重试 1 次，功率 378 mW，样本 73 条，掩码 0x9717，电流 344 mA。 复核 pomr89：样本 96 份；频率 495 kHz；接口 SPI；电压 3.5 V；超时 66 ms。 样例 pomr89：时钟 217 MHz；步长 47 KB；电压 3.0 V；样本 107 份；功率 502 mW；超时 390 ms；命令 promptfoo eval -c eval.yaml。
+基线 pomr89：重试 1 次，功率 378 mW，样本 73 条，掩码 0x9717，电流 344 mA。复核 pomr89：样本 96 份；频率 495 kHz；接口 SPI；电压 3.5 V；超时 66 ms。样例 pomr89：时钟 217 MHz；步长 47 KB；电压 3.0 V；样本 107 份；功率 502 mW；超时 390 ms；命令 promptfoo eval -c eval.yaml。
 
-记录 pomr89：总线 SPI，步长 8 KB，样本 43 条，偏移 0xBAE2，时钟 159 MHz，校验 0x351E。 口径 pomr89：偏移 0x5E8F，电压 3.0 V，校验 0x0DEB，功率 701 mW，总线 ADC。 配置 pomr89：重试 8 次；电流 252 mA；接口 UART；功率 475 mW；步长 63 KB。
+记录 pomr89：总线 SPI，步长 8 KB，样本 43 条，偏移 0xBAE2，时钟 159 MHz，校验 0x351E。口径 pomr89：偏移 0x5E8F，电压 3.0 V，校验 0x0DEB，功率 701 mW，总线 ADC。配置 pomr89：重试 8 次；电流 252 mA；接口 UART；功率 475 mW；步长 63 KB。
 
-跟踪 pomr89：超时 249 ms，功率 880 mW，温度 87 °C，时钟 110 MHz。 口径 pomr89：温度 85 °C，阈值 94 %，超时 154 ms，校验 0x98C0。 配置 pomr89：时钟 78 MHz；超时 343 ms；掩码 0x53C2；步长 61 KB；偏移 0xBCB3；阈值 63 %。 跟踪 pomr89：总线 GPIO，样本 99 组，阈值 78 %，接口 SPI，步长 61 KB，频率 663 kHz。 口径 pomr89：接口 GPIO；电流 332 mA；阈值 79 %；电压 2.5 V；温度 28 °C；样本 87 份。
+跟踪 pomr89：超时 249 ms，功率 880 mW，温度 87 °C，时钟 110 MHz。口径 pomr89：温度 85 °C，阈值 94 %，超时 154 ms，校验 0x98C0。配置 pomr89：时钟 78 MHz；超时 343 ms；掩码 0x53C2；步长 61 KB；偏移 0xBCB3；阈值 63 %。跟踪 pomr89：总线 GPIO，样本 99 组，阈值 78 %，接口 SPI，步长 61 KB，频率 663 kHz。口径 pomr89：接口 GPIO；电流 332 mA；阈值 79 %；电压 2.5 V；温度 28 °C；样本 87 份。
 
 ## 关联阅读（vnofsv）
 
-- R06 配套深化页：[r06-deepen-008-metric-dashboard.md](r06-deepen-008-metric-dashboard.md)
-- 同模块 R06 关联页（D19-new-002）：[r06-002-test-agent-benchmark.md](r06-002-test-agent-benchmark.md)
+- 配套深化页：[r06-deepen-008-metric-dashboard.md](r06-deepen-008-metric-dashboard.md)
+- 同模块关联页（D19-new-002）：[r06-002-test-agent-benchmark.md](r06-002-test-agent-benchmark.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qvb39：样本 47 条，阈值 89%，超时 60 ms，校验 0x08D9，ADC 总线 134 MHz，主题 指标看板，核验日期 2026-12-17。 记录 qvb39：样本 71 条，阈值 66%，超时 197 ms，校验 0x0748，GPIO 总线 53 MHz，主题 指标看板，核验日期 2026-12-17。
+记录 qvb39：样本 47 条，阈值 89%，超时 60 ms，校验 0x08D9，ADC 总线 134 MHz，主题指标看板，核验日期 2026-12-17。记录 qvb39：样本 71 条，阈值 66%，超时 197 ms，校验 0x0748，GPIO 总线 53 MHz，主题指标看板，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（vnofsv）
 
-配置 pomr89：掩码 0xEFEC；步长 17 KB；偏移 0x3823；功率 165 mW；接口 ADC。 复核 pomr89：校验 0xDC9C、功率 729 mW、总线 GPIO、电流 210 mA、偏移 0xBCB3、时钟 96 MHz。 核对 pomr89：总线 UART；校验 0xD6C4；样本 47 条；频率 628 kHz。 验收 pomr89：电流 623 mA，功率 867 mW，频率 688 kHz，温度 60 °C，接口 PWM，超时 309 ms。 提醒 pomr89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「指标看板」记录不符以官方最新页面为准。 核对 pomr89：记录 D19-new-008 的主题为「指标看板」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+配置 pomr89：掩码 0xEFEC；步长 17 KB；偏移 0x3823；功率 165 mW；接口 ADC。复核 pomr89：校验 0xDC9C、功率 729 mW、总线 GPIO、电流 210 mA、偏移 0xBCB3、时钟 96 MHz。核对 pomr89：总线 UART；校验 0xD6C4；样本 47 条；频率 628 kHz。验收 pomr89：电流 623 mA，功率 867 mW，频率 688 kHz，温度 60 °C，接口 PWM，超时 309 ms。提醒 pomr89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「指标看板」记录不符以官方最新页面为准。核对 pomr89：记录 D19-new-008 的主题为「指标看板」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：评测回归门禁](./r06-007-regression-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：标注一致性](./r06-009-annotation-consistency.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 外设/寄存器速查表：外设时钟使能与复位（Discovery STM32F407G-DISC1 · R02-005）"
-description: "STM32F4 外设/寄存器速查表：外设时钟使能与复位；适用 Discovery STM32F407G-DISC1 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F4 外设/寄存器速查表：外设时钟使能与复位（Discovery STM32F407G-DISC1）"
+description: "STM32F4 外设/寄存器速查表：外设时钟使能与复位；适用 Discovery STM32F407G-DISC1 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f4"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / Discovery STM32F407G-DISC1 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 外设/寄存器速查表：外设时钟使能与复位（Discovery STM32F407G-DISC1 · R02-005）
+# STM32F4 外设/寄存器速查表：外设时钟使能与复位（Discovery STM32F407G-DISC1）
 
-> **适用型号/版本**：STM32F4（代表：Discovery STM32F407G-DISC1）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32F4（代表：Discovery STM32F407G-DISC1）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · 外设时钟使能与复位**：EXTI3 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到 STM32F4；Flash latency 与主频不匹配导致取指 HardFault 是「外设时钟使能与复位」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **外设时钟使能与复位｜调试观测与读回**：运用 arm-none-eabi-gcc --version、cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 或调试器读回 GPIOA_OTYPER 与外设状态寄存器；结合 PH0/PH1（HSE 晶振） 的实测波形/电平判断是设定故障还是电气故障。
-11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 SYSCFG_EXTICR1–4 等目标寄存器逐项复验。
+11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 SYSCFG_EXTICR1–4 等目标寄存器逐项复验。
 12. **来源与边界说明 · 外设时钟使能与复位**：核验日期 2026-12-16；基于 ST STM32F4 系列 Errata（2026-12 核验） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · Discovery STM32F407G-DISC1 · R02-005
+/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · Discovery STM32F407G-DISC1 · 
  * 主题: 外设时钟使能与复位 | 焦点: GPIOA_OTYPER */
 #include "stm32f4xx_hal.h"
 void r02_pwm_init(void) {
@@ -82,7 +80,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4（Discovery STM32F407G-DISC1）的「外设时钟使能与复位」时，把 GPIOA_OTYPER 作为入口、GPIOA_PUPDR 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4（Discovery STM32F407G-DISC1）的「外设时钟使能与复位」时，把 GPIOA_OTYPER 作为入口、GPIOA_PUPDR 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,21 +94,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「外设时钟使能与复位」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Discovery STM32F407G-DISC1）：围绕「外设时钟使能与复位」在 GPIOA_OTYPER 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并复核 `GPIOA_AFRL/AFRH` 的读回值。
-- 任务 B：以 GPIOA_PUPDR 作交叉查验，对照 `TIM2_CCMR1` 与 `EXTI15_10` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 GPIOA_PUPDR 作交叉查验，对照 `TIM2_CCMR1` 与 `EXTI15_10` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Discovery STM32F407G-DISC1｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Discovery STM32F407G-DISC1｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32F4 | Discovery STM32F407G-DISC1
+#  复核命令单 | STM32F4 | Discovery STM32F407G-DISC1
 # 主题: 外设时钟使能与复位 | 焦点: GPIOA_OTYPER
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-stm32-f4-periph-006.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f4-periph-006.md)
+
+---
+
+**上一篇**：[STM32F4 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（STM32F429IGT6](./r02-stm32-f4-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32F407VGT6 · R](./r02-stm32-f4-periph-006.md)

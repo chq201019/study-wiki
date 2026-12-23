@@ -1,12 +1,10 @@
 ---
 title: "深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀"
-description: "团队交接与知识沉淀：围绕「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」补充 CoAP 与 Thread/Matter 入网 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r05", "MCP/工具调用/Agent/Skills", "深化", "r05-独立深化", "coap-thread", "topic/coap", "topic/thread"]
+description: "团队交接与知识沉淀：围绕「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」补充 CoAP 与 Thread/Matter 入网场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d09-mcp-agent-skills/r05-003-mcp-datasheet-search.md"
 sources:
   - "RFC 7252 CoAP · https://www.rfc-editor.org/rfc/rfc7252.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,16 +15,16 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀
+# MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀
 
-「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-deepen-003）。 本页按 团队交接与知识沉淀 组织：验收命令为 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，通过标准为「检索结果含型号/版本/章节」，核验日期 2026-12-16；算例口径 种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。
+「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-deepen-003）。本页按团队交接与知识沉淀组织：验收命令为 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，通过标准为「检索结果含型号/版本/章节」，核验日期 2026-12-16；算例口径种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。
 
 ## 工程锚点表：深化：MCP 数据手册检索工具——面向C…（D09-deepen-003）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | CoAP 与 Thread/Matter 入网 · 记录 D09-deepen-003 |
-| 主题焦点 | 团队交接与知识沉淀：围绕「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」补充 CoAP 与 Thread/Matter 入网 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D09-deepen-003 |
+| 主题焦点 | 团队交接与知识沉淀：围绕「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」补充 CoAP 与 Thread/Matter 入网场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D09-deepen-003 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D09-deepen-003 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D09-deepen-003 |
 | 主验证命令 | `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` · 记录 D09-deepen-003 |
@@ -58,39 +56,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D09-deepen-003）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D09-deepen-003）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-deepen-003）
-- **事实 9：** 把数据手册/参考手册索引做成 MCP：按型号/章节返回原文片段与出处：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D09-deepen-003）
+- **事实 9：** 把数据手册/参考手册索引做成 MCP：按型号/章节返回原文片段与出处：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D09-deepen-003）
 - **事实 10：** 种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）（D09-deepen-003）
 
 ## 场景说明与限制条件：深化：MCP 数据手册检索工具——面向C…（D09-deepen-003）
 
-「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」是 D09-deepen-003 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 团队交接与知识沉淀，所有数值均标注来源/测试条件，种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。（记录 S9385-4064/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期。（记录 S9385-4064/2）
+「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」是 D09-deepen-003 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法团队交接与知识沉淀，所有数值均标注来源/测试条件，种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。（记录 S9385-4064/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期。（记录 S9385-4064/2）
 
-本页证据要求写明：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。（D09-deepen-003），并据此记录 S9385-4064。 对 D09-deepen-003 而言，CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-deepen-003），这是后续判定与回归的依据（S9385-4064）。 检查 D09-deepen-003 时不要漏掉：种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）（D09-deepen-003）；把它对应到编号 S9385-4064 的命令输出。
+本页证据要求写明：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。（D09-deepen-003），并据此记录 S9385-4064。对 D09-deepen-003 而言，CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-deepen-003），这是后续判定与回归的依据（S9385-4064）。检查 D09-deepen-003 时不要漏掉：种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）（D09-deepen-003）；把它对应到编号 S9385-4064 的命令输出。
 
-从 CoAP 与 Thread/Matter 入网 的观测点出发，CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；D09-deepen-003 的复跑结果记入 S9385-4064。 从风险控制角度，CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；在 D09-deepen-003 中把它写成失败注入或回归用例（S9385-4064）。 示例值核对行（D09-deepen-003 / S9385-4064）：33 B、CRC16=0x39D9、-75 dBm、退避 1 s、token 1305/385、费用 USD 0.000853（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。
+从 CoAP 与 Thread/Matter 入网的观测点出发，CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；D09-deepen-003 的复跑结果记入 S9385-4064。从风险控制角度，CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；在 D09-deepen-003 中把它写成失败注入或回归用例（S9385-4064）。示例值核对行（D09-deepen-003 / S9385-4064）：33 B、CRC16=0x39D9、-75 dBm、退避 1 s、token 1305/385、费用 USD 0.000853（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。
 
 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。（记录 S9385-4064/3） 最终交付包含：证据包、命令记录、种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853） 的预算说明、风险清单与验收签字。（记录 S9385-4064/4）
 
-现场记录要点：典型故障现象：ot-ctl state 一直是 detached；填写时附上 D09-deepen-003 与编号 S9385-4064。 结合 团队交接与知识沉淀，典型故障现象：节点加入后 1 min 内掉线；若与预期不符，按 S9385-4064 回到原始证据定位（D09-deepen-003）。 具体到 D09-deepen-003：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b。 示例值核对行（D09-deepen-003 / S9385-4064）：33 B、CRC16=0x39D9、-75 dBm、退避 1 s、token 1305/385、费用 USD 0.000853（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。
+现场记录要点：典型故障现象：ot-ctl state 一直是 detached；填写时附上 D09-deepen-003 与编号 S9385-4064。结合团队交接与知识沉淀，典型故障现象：节点加入后 1 min 内掉线；若与预期不符，按 S9385-4064 回到原始证据定位（D09-deepen-003）。具体到 D09-deepen-003：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b。示例值核对行（D09-deepen-003 / S9385-4064）：33 B、CRC16=0x39D9、-75 dBm、退避 1 s、token 1305/385、费用 USD 0.000853（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。
 
-页面 D09-deepen-003 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网 的 团队交接与知识沉淀，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。（记录 S9385-4064/5） 编号 S9385-4064（D09-deepen-003）的算例条件：CRC16=0x39D9，帧长 33 B，信号 -75 dBm，重试退避 1 s，预算 1305+385 token（USD 0.000853）。 本页 D09-deepen-003 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S9385-4064/6）
+页面 D09-deepen-003 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网的团队交接与知识沉淀，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。（记录 S9385-4064/5） 编号 S9385-4064（D09-deepen-003）的算例条件：CRC16=0x39D9，帧长 33 B，信号 -75 dBm，重试退避 1 s，预算 1305+385 token（USD 0.000853）。本页 D09-deepen-003 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S9385-4064/6）
 
-对 D09-deepen-003 的验收而言，索引混入其他型号/旧版本文档；核对通过后登记 S9385-4064。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：检索结果含型号/版本/章节，与 S9385-4064 对应的日志/抓包时间窗一并归档（D09-deepen-003）。 将 无结果明确返回 NOT_FOUND 列为 D09-deepen-003 的必填证据（编号 S9385-4064）。
+对 D09-deepen-003 的验收而言，索引混入其他型号/旧版本文档；核对通过后登记 S9385-4064。面向 CoAP 与 Thread/Matter 入网的交叉验证：检索结果含型号/版本/章节，与 S9385-4064 对应的日志/抓包时间窗一并归档（D09-deepen-003）。将无结果明确返回 NOT_FOUND 列为 D09-deepen-003 的必填证据（编号 S9385-4064）。
 
 ## 操作要点（8 条）（D09-deepen-003）
 
-1. **范围与完成定义。** 处理「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」时先固定完成定义：以 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 复跑并满足「检索结果含型号/版本/章节」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D09-deepen-003：对象 CoAP 与 Thread/Matter 入网，方法 团队交接与知识沉淀，验收命令 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。 本页输入标识 mcp-datasheet-search-handoff，来源锚点 RFC 7252 CoAP，算例/预算 种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。
-3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D09-deepen-003：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D09-deepen-003：先执行 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D09-deepen-003）：检索结果含型号/版本/章节；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D09-deepen-003）：索引混入其他型号/旧版本文档；次级风险 返回改写内容而非原文。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D09-deepen-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D09-deepen-003）：下次重跑 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」时先固定完成定义：以 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 复跑并满足「检索结果含型号/版本/章节」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D09-deepen-003：对象 CoAP 与 Thread/Matter 入网，方法团队交接与知识沉淀，验收命令 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。本页输入标识 mcp-datasheet-search-handoff，来源锚点 RFC 7252 CoAP，算例/预算种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853）。
+3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D09-deepen-003：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D09-deepen-003：先执行 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D09-deepen-003）：检索结果含型号/版本/章节；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D09-deepen-003）：索引混入其他型号/旧版本文档；次级风险返回改写内容而非原文。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D09-deepen-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D09-deepen-003）：下次重跑 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D09-deepen-003）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 团队交接与知识沉淀 的路径改写后执行，输出与版本需保存到证据目录（记录 D09-deepen-003）（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。
+以下命令按 CoAP 与 Thread/Matter 入网与团队交接与知识沉淀的路径改写后执行，输出与版本需保存到证据目录（记录 D09-deepen-003）（补充：见「深化：MCP 数据手册检索工具——面向CoAP/Thread的操作与验收——团队交接与知识沉淀」）。
 
 ```bash
 pdftotext -layout esp32-s3_technical_reference_manual_en.pdf - | head -80
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D09-deepen-003）
 
-- **误区 1：** 把「索引混入其他型号/旧版本文档」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-deepen-003）。 纠正：返回改写内容而非原文（记录 D09-deepen-003）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D09-deepen-003）。 纠正：表格解析错位导致位域错误（记录 D09-deepen-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 返回改写内容而非原文，必须保留失败输出与 diff（D09-deepen-003）。 纠正：无法找到时编造答案（记录 D09-deepen-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853） 仅作口径说明，上板需仪器与环境记录（D09-deepen-003）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D09-deepen-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-deepen-003）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D09-deepen-003）。
+- **误区 1：** 把「索引混入其他型号/旧版本文档」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-deepen-003）。纠正：返回改写内容而非原文（记录 D09-deepen-003）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D09-deepen-003）。纠正：表格解析错位导致位域错误（记录 D09-deepen-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖返回改写内容而非原文，必须保留失败输出与 diff（D09-deepen-003）。纠正：无法找到时编造答案（记录 D09-deepen-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9385 示例：帧长 33 B、CRC16=0x39D9、RSSI -75 dBm、退避 1 s、输入约 1305 token/输出约 385 token（示例单价折算 USD 0.000853） 仅作口径说明，上板需仪器与环境记录（D09-deepen-003）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D09-deepen-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-deepen-003）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D09-deepen-003）。
 
 ## 放行检查（D09-deepen-003）
 
@@ -166,7 +164,7 @@ git diff --stat && git diff --check
 
 ## 相关页面（D09-deepen-003）
 
-- R05 基础页：[r05-003-mcp-datasheet-search.md](r05-003-mcp-datasheet-search.md)
+- 基础页：[r05-003-mcp-datasheet-search.md](r05-003-mcp-datasheet-search.md)
 - 同模块关联：[r05-deepen-006-mcp-log-analyzer-mcp-perm.md](r05-deepen-006-mcp-log-analyzer-mcp-perm.md)
 - 跨模块阅读 D12：[r05-001-token-metering-mqtt.md](../d12-cost-quota/r05-001-token-metering-mqtt.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,7 +173,7 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D09-deepen-003）
 
-以下来源用于「深化：MCP 数据手册检索工具——面向CoAP…」R05 口径核对（记录 D09-deepen-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：MCP 数据手册检索工具——面向CoAP…」 口径核对（记录 D09-deepen-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-deepen-003）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-deepen-003）
@@ -183,3 +181,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-deepen-003）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-deepen-003）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-deepen-003）
+
+---
+
+**上一篇**：[Wi-Fi STA/AP 配网与断连场景下的MCP 串口日志工具——自动化脚本与批处理](./r05-deepen-002-mcp-serial-monitor-automation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：MCP 寄存器映射查询工具（抓包分析）——网络出口、代理与离线回退](./r05-deepen-004-mcp-register-map-egress-offline.md)

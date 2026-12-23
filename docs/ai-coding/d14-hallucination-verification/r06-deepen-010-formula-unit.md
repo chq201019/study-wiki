@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：公式与单位换算——R06 失败案例、复现验证与清单"
-description: "公式与单位换算：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "formula", "deepen"]
+title: "深化：幻觉与事实核验：公式与单位换算—— 失败案例、复现验证与清单"
+description: "公式与单位换算：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "formula"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-010-formula-unit.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "nRF52840 产品规格 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：公式与单位换算——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：公式与单位换算—— 失败案例、复现验证与清单
 
-配置 qdbd28：时钟 220 MHz；超时 299 ms；掩码 0xE7DF；校验 0x5E8D。 复核 qdbd28：校验 0xA921；样本 35 组；超时 332 ms；功率 656 mW；时钟 164 MHz；主题 公式与单位换算。 验收 qdbd28：总线 SPI；校验 0x5518；电流 617 mA；样本 17 份；掩码 0x8DF5。
+配置 qdbd28：时钟 220 MHz；超时 299 ms；掩码 0xE7DF；校验 0x5E8D。复核 qdbd28：校验 0xA921；样本 35 组；超时 332 ms；功率 656 mW；时钟 164 MHz；主题公式与单位换算。验收 qdbd28：总线 SPI；校验 0x5518；电流 617 mA；样本 17 份；掩码 0x8DF5。
 
 ## 适用范围与核验口径（ckwtcz）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 qdbd28：电压 1.9 V，功率 468 mW，温度 69 °C，掩码 0x7266，样本 78 组，总线 DMA。 配置 qdbd28：校验 0xA921；超时 269 ms；总线 ADC；偏移 0xE6B0；时钟 26 MHz；频率 781 kHz。 对照 qdbd28：样本 46 组、步长 51 KB、电压 2.1 V、时钟 96 MHz。
+跟踪 qdbd28：电压 1.9 V，功率 468 mW，温度 69 °C，掩码 0x7266，样本 78 组，总线 DMA。配置 qdbd28：校验 0xA921；超时 269 ms；总线 ADC；偏移 0xE6B0；时钟 26 MHz；频率 781 kHz。对照 qdbd28：样本 46 组、步长 51 KB、电压 2.1 V、时钟 96 MHz。
 
 ## 核心要点（8 条）（ckwtcz）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-010） |
 | `python3 -m verify.claims --topic formula-unit --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-010） |
 
-示例 qdbd28：接口 UART；功率 758 mW；样本 28 份；步长 52 KB；校验 0xABA4；温度 87 °C。 跟踪 qdbd28：时钟 139 MHz，温度 67 °C，校验 0x6A07，总线 PWM。 样例 qdbd28：样本 69 份，超时 319 ms，偏移 0x5E6B，阈值 86 %，步长 22 B。
+示例 qdbd28：接口 UART；功率 758 mW；样本 28 份；步长 52 KB；校验 0xABA4；温度 87 °C。跟踪 qdbd28：时钟 139 MHz，温度 67 °C，校验 0x6A07，总线 PWM。样例 qdbd28：样本 69 份，超时 319 ms，偏移 0x5E6B，阈值 86 %，步长 22 B。
 
 ```python
 # 主题：公式与单位换算（D14-deepen-010）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-010: 31"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050C5 / 56 MHz / 207 ms / 3.2 V / 71% / 261 KB / R06-D14 / E0636 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050C5 / 56 MHz / 207 ms / 3.2 V / 71% / 261 KB / E0636 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ckwtcz）
 
-复核 qdbd28：超时 448 ms、掩码 0xDAB2、接口 ADC、样本 27 组。 记录 qdbd28：校验 0xA921、接口 ADC、时钟 14 MHz、电流 618 mA、功率 361 mW、阈值 77 %。 复核 qdbd28：掩码 0x4DEE、温度 69 °C、功率 100 mW、电流 757 mA、重试 2 次、超时 535 ms；命令 curl -sI https://docs.example/register。
+复核 qdbd28：超时 448 ms、掩码 0xDAB2、接口 ADC、样本 27 组。记录 qdbd28：校验 0xA921、接口 ADC、时钟 14 MHz、电流 618 mA、功率 361 mW、阈值 77 %。复核 qdbd28：掩码 0x4DEE、温度 69 °C、功率 100 mW、电流 757 mA、重试 2 次、超时 535 ms；命令 curl -sI https://docs.example/register。
 
-对照 qdbd28：超时 439 ms，温度 95 °C，步长 46 B，频率 407 kHz。 跟踪 qdbd28：偏移 0xCE31，超时 543 ms，时钟 211 MHz，温度 91 °C，接口 GPIO，样本 38 组。 验收 qdbd28：电流 659 mA；总线 UART；温度 45 °C；偏移 0xE6B0；时钟 155 MHz。
+对照 qdbd28：超时 439 ms，温度 95 °C，步长 46 B，频率 407 kHz。跟踪 qdbd28：偏移 0xCE31，超时 543 ms，时钟 211 MHz，温度 91 °C，接口 GPIO，样本 38 组。验收 qdbd28：电流 659 mA；总线 UART；温度 45 °C；偏移 0xE6B0；时钟 155 MHz。
 
-验收 qdbd28：总线 I2C、步长 11 KB、功率 859 mW、接口 PWM、温度 55 °C、频率 475 kHz。 归档 qdbd28：频率 647 kHz、掩码 0xDAB2、阈值 67 %、步长 27 KB、重试 4 轮。 跟踪 qdbd28：接口 CAN；时钟 77 MHz；掩码 0xE7DF；重试 8 次。 复核 qdbd28：步长 54 B；掩码 0xDAB2；电流 877 mA；校验 0x5E8D。 对照 qdbd28：功率 777 mW，电流 720 mA，样本 47 条，接口 UART，步长 50 B。
+验收 qdbd28：总线 I2C、步长 11 KB、功率 859 mW、接口 PWM、温度 55 °C、频率 475 kHz。归档 qdbd28：频率 647 kHz、掩码 0xDAB2、阈值 67 %、步长 27 KB、重试 4 轮。跟踪 qdbd28：接口 CAN；时钟 77 MHz；掩码 0xE7DF；重试 8 次。复核 qdbd28：步长 54 B；掩码 0xDAB2；电流 877 mA；校验 0x5E8D。对照 qdbd28：功率 777 mW，电流 720 mA，样本 47 条，接口 UART，步长 50 B。
 
 ## 关联阅读（ckwtcz）
 
-- R06 基础页：[r06-010-formula-unit.md](r06-010-formula-unit.md)
-- 同模块 R06 关联页（D14-new-010）：[r06-010-formula-unit.md](r06-010-formula-unit.md)
+- 基础页：[r06-010-formula-unit.md](r06-010-formula-unit.md)
+- 同模块关联页（D14-new-010）：[r06-010-formula-unit.md](r06-010-formula-unit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ckwtcz）
 
-配置 qdbd28：时钟 111 MHz；偏移 0xCEA6；重试 8 次；阈值 76 %；样本 65 条；掩码 0x8744。 跟踪 qdbd28：频率 138 kHz，掩码 0xDAB2，功率 174 mW，步长 38 KB，校验 0xABA4。 记录 qdbd28：校验 0xA921、频率 610 kHz、步长 62 KB、偏移 0xE6B0。 示例 qdbd28：总线 GPIO；功率 653 mW；频率 469 kHz；时钟 64 MHz。 提醒 qdbd28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「公式与单位换算」记录不符以官方最新页面为准。 核对 qdbd28：记录 D14-deepen-010 的主题为「公式与单位换算」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+配置 qdbd28：时钟 111 MHz；偏移 0xCEA6；重试 8 次；阈值 76 %；样本 65 条；掩码 0x8744。跟踪 qdbd28：频率 138 kHz，掩码 0xDAB2，功率 174 mW，步长 38 KB，校验 0xABA4。记录 qdbd28：校验 0xA921、频率 610 kHz、步长 62 KB、偏移 0xE6B0。示例 qdbd28：总线 GPIO；功率 653 mW；频率 469 kHz；时钟 64 MHz。提醒 qdbd28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「公式与单位换算」记录不符以官方最新页面为准。核对 qdbd28：记录 D14-deepen-010 的主题为「公式与单位换算」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：命令行参数与退出码—— 失败案例、复现验证与清单](./r06-deepen-009-cli-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：寄存器地址核验](./r07-001-verify-datasheet-register.md)

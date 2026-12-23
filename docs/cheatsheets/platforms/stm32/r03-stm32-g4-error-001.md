@@ -1,18 +1,16 @@
 ---
-title: "STM32G4 错误码速查表：I2C 时钟拉伸超时与恢复失败（STM32G431CBU6 · R03-001）"
-description: "STM32G4 错误码速查表：I2C 时钟拉伸超时与恢复失败；适用 STM32G431CBU6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32G4 错误码速查表：I2C 时钟拉伸超时与恢复失败（STM32G431CBU6）"
+description: "STM32G4 错误码速查表：I2C 时钟拉伸超时与恢复失败；适用 STM32G431CBU6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-g4"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-g4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / STM32G431CBU6 / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32G4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32G4 错误码速查表：I2C 时钟拉伸超时与恢复失败（STM32G431CBU6 · R03-001）
+# STM32G4 错误码速查表：I2C 时钟拉伸超时与恢复失败（STM32G431CBU6）
 
-> **适用型号/版本**：STM32G4（代表：STM32G431CBU6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32G4（代表：STM32G431CBU6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 时钟拉伸超时与恢复失败｜典型错误与触发条件**：HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）；HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **I2C 时钟拉伸超时与恢复失败｜状态与寄存器定位**：调试时优先校验 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 与 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 的状态/错误标志；I2C_ISR、I2C_ICR 需回读；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）。
 5. **I2C 时钟拉伸超时与恢复失败｜电气与接线排查**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；先使能 RCC 外设时钟，再设定 GPIO 复用 AF 与 I2C 时序/CCR+TRISE。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C 时钟拉伸超时与恢复失败｜时钟/波特率/位定时查验**：I2C_RXDR 与 HAL_I2C_Master_Transmit() 相应的时钟源/分频/采样点按数据手册重算；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） 常由时钟误差、预分频或晶振负载电容引起。
+6. **I2C 时钟拉伸超时与恢复失败｜时钟/波特率/位定时查验**：I2C_RXDR 与 HAL_I2C_Master_Transmit 相应的时钟源/分频/采样点按数据手册重算；HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C 时钟拉伸超时与恢复失败｜中断/DMA/标志清除边界**：HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C 时钟拉伸超时与恢复失败｜四类总线错误交叉区分**：同页还需区分 SPI：HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）；UART：HAL_UART_ERROR_ORE 未清导致 HAL_UART_ErrorCallback 反复触发；CAN：HAL_FDCAN_ERROR_FIFO0/1（Rx FIFO 溢出或消息丢失）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 时钟拉伸超时与恢复失败｜定位命令与日志**：cmake --build build --target firmware；STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · R03-001
+/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · 
  * 主题: I2C 时钟拉伸超时与恢复失败 | 适用: STM32G431CBU6 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32g4xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32G431CBU6 的「I2C 时钟拉伸超时与恢复失败」查验清单查验 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 与 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32G431CBU6 的「I2C 时钟拉伸超时与恢复失败」查验清单查验 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 与 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_i2c_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「I2C 时钟拉伸超时与恢复失败」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32G431CBU6）：围绕「I2C 时钟拉伸超时与恢复失败」在 HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） 上搭建最小复验，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并复核 `I2C_ISR` 的读回值。
-- 任务 B：以 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 作交叉复核，对照 `I2C_ICR` 与 `I2C OLED（PB6/PB7）` 复核波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 作交叉复核，对照 `I2C_ICR` 与 `I2C OLED（PB6/PB7）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32G431CBU6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32G431CBU6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32G4 | STM32G431CBU6
+#  复核命令单 | STM32G4 | STM32G431CBU6
 # 主题: I2C 时钟拉伸超时与恢复失败 | 总线: I2C | 焦点: HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（PB6/PB7）；PA9 SCL / PA10 SDA（I2C2 按 AF 表） | HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） / HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 复用与电平核对 | R03-001-P703 |
-| 寄存器与标志 | I2C_ISR / I2C_RXDR | 示例地址 0x5C；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | R03-001-R397 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T635 |
-| 错误注入与恢复 | HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） | 轮询超时 21 ms；清标志后重试并记录波形 | R03-001-E797 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` | STM32G431CBU6；保留日志/抓包/寄存器读回 | R03-001-C945 |
+| 本页引脚组合 | I2C OLED（PB6/PB7）；PA9 SCL / PA10 SDA（I2C2 按 AF 表） | HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放） / HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 复用与电平核对 | |
+| 寄存器与标志 | I2C_ISR / I2C_RXDR | 示例地址 0x5C；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） | 轮询超时 21 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` | STM32G431CBU6；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：I2C OLED（PB6/PB7） → I2C_ISR → HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） → `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-stm32-g4-i2c-8079；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x29 0x7E 0x52 0x55 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V410 |
-| V2 | `[S] 0x5E 0x46 0x19 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V984 |
-| V3 | `[S] 0x45 0xF9 0x9C 0xD6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V757 |
-| V4 | `[S] 0x1F 0x83 0xFC 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V476 |
-| V5 | `[S] 0x63 0xFD 0xFC 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V511 |
-| V6 | `[S] 0x3F 0xC9 0x35 0x9E [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V725 |
-| V7 | `[S] 0x5F 0x53 0xE5 0xBF [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V807 |
-| V8 | `[S] 0x4E 0xAF 0x4A 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V160 |
+| V1 | `[S] 0x29 0x7E 0x52 0x55 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x5E 0x46 0x19 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x45 0xF9 0x9C 0xD6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x1F 0x83 0xFC 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x63 0xFD 0xFC 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3F 0xC9 0x35 0x9E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x5F 0x53 0xE5 0xBF [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x4E 0xAF 0x4A 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5C; SPEED=300000; BITRATE=375k; SAMPLE=85; TIMEOUT_MS=21
-echo 'R03-001 i2c stm32-g4 933321'
+echo ' i2c stm32-g4 933321'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-001 i2c stm32-g4 933321'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-g4-error-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-g4-error-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-g4-error-002.md)
+- [上一轮同类速查表](./r02-stm32-g4-error-001.md)
+
+---
+
+**上一篇**：[STM32G4 API 对照速查表：UART 初始化与引脚配置 API（STM32G431CBU](./r03-stm32-g4-api-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 错误码速查表：I2C FIFO 溢出/接收丢失（STM32G474RET6](./r03-stm32-g4-error-002.md)

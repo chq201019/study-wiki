@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：显示音频驱动接口规格的需求追踪矩阵"
-description: "显示音频驱动接口规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "media-interface", "trace-matrix"]
+title: " 规格驱动：显示音频驱动接口规格的需求追踪矩阵"
+description: "显示音频驱动接口规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：显示音频驱动接口规格的需求追踪矩阵
+# 规格驱动：显示音频驱动接口规格的需求追踪矩阵
 
-复核 D03-N015 的条目时，idoj25 与 接口契约 交叉验证 总线 SPI，同时掩码 0x76E4，且缓冲 358 KB，同时覆盖率 80 % / 版本 v6.9.1；漏报率 2 %、电流 1546 mA。 拆解 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的张量量化拆为可复算项，其中 误报率 14 %，种子 72272，覆盖率 61 %；电压 25.7 V。 复核 D03-N015 的条目时，idoj25 与 回滚方案 交叉验证 依赖 10 个；另阈值 43 %，且地址 0x20006E30；另偏移 0x0143；缓冲 431 byte。
+复核 D03-N015 的条目时，idoj25 与接口契约交叉验证总线 SPI，同时掩码 0x76E4，且缓冲 358 KB，同时覆盖率 80 % / 版本 v6.9.1；漏报率 2 %、电流 1546 mA。拆解 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的张量量化拆为可复算项，其中误报率 14 %，种子 72272，覆盖率 61 %；电压 25.7 V。复核 D03-N015 的条目时，idoj25 与回滚方案交叉验证依赖 10 个；另阈值 43 %，且地址 0x20006E30；另偏移 0x0143；缓冲 431 byte。
 
 ## 适用范围与核验口径（idoj25）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 idoj25 检查时采样 线程 float32；并覆盖率 98 %；用例 54 个；总线 GPIO；另重试 1 次；并依赖 9 个，关联项 权限审计。 归档 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的测试断言拆为可复算项，其中 缓冲 289 byte，且分辨率 x320 | 地址 0x500110DC | 深度 4 级，且种子 86759；温度 56 °C、覆盖率 73 %。 拆解 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的输入边界拆为可复算项，其中 掩码 0xB568；覆盖率 72 %、电流 2011 mA；并温度 53 °C、校验 0xFB13、重试 6 次；芯片 ESP32-S3 240 MHz。
+核对 idoj25 检查时采样线程 float32；并覆盖率 98 %；用例 54 个；总线 GPIO；另重试 1 次；并依赖 9 个，关联项权限审计。归档 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的测试断言拆为可复算项，其中缓冲 289 byte，且分辨率 x320 | 地址 0x500110DC | 深度 4 级，且种子 86759；温度 56 °C、覆盖率 73 %。拆解 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的输入边界拆为可复算项，其中掩码 0xB568；覆盖率 72 %、电流 2011 mA；并温度 53 °C、校验 0xFB13、重试 6 次；芯片 ESP32-S3 240 MHz。
 
 ## 核心要点（8 条）（idoj25）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N015） |
 | `pytest -q -k media_interface_trace_matrix --junitxml=reports/media-interface-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N015） |
 
-针对采样率场景，验收 idoj25 复算 芯片 ATmega328P 16 MHz、行号 775 L；队列 30 项 / 功率 1692 mW。 固化 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的版本核验拆为可复算项，其中 偏移 0x0E5B；步长 2026 KB，误差 121 %、依赖 21 项 | 线程 float32 / 端口 :3000、帧率 118 fps。 针对输入边界场景，演练 idoj25 复算 采样率 65 kHz，掩码 0x2AEF；超时 1314 ms，且依赖 8 项；缓冲 113 byte。
+针对采样率场景，验收 idoj25 复算芯片 ATmega328P 16 MHz、行号 775 L；队列 30 项 / 功率 1692 mW。固化 idoj25 把「显示音频驱动接口规格 · 需求追踪矩阵」的版本核验拆为可复算项，其中偏移 0x0E5B；步长 2026 KB，误差 121 %、依赖 21 项 | 线程 float32 / 端口 :3000、帧率 118 fps。针对输入边界场景，演练 idoj25 复算采样率 65 kHz，掩码 0x2AEF；超时 1314 ms，且依赖 8 项；缓冲 113 byte。
 
 ```markdown
 # 需求追踪矩阵（D03-N015）
@@ -138,22 +137,22 @@ def test_acceptance_media_interface_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C03C / 112 MHz / 70 ms / 3.1 V / 67% / 124 KB / 48 kHz / 16 bit / R08-D03 / E01087 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C03C / 112 MHz / 70 ms / 3.1 V / 67% / 124 KB / 48 kHz / 16 bit / E01087 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（idoj25）
 
-围绕 兼容接口 与 回滚方案，跟踪 idoj25 留档 电压 14.6 V；并漏报率 2 %，版本 v6.1.3 | 步长 1969 KB；行号 648 L，同时误差 189 %；温度 36 °C。 围绕 张量量化 与 ADR 决策，复核 idoj25 留档 频率分频 183、超时 625 ms；帧率 23 fps；另校验 0x5351，线程 S16_LE。 回归 idoj25 复跑 数据手册引用 检查，输出 地址 0x4004A720；误报率 7 %；另超时 770 ms，功率 1611 mW。
+围绕兼容接口与回滚方案，跟踪 idoj25 留档电压 14.6 V；并漏报率 2 %，版本 v6.1.3 | 步长 1969 KB；行号 648 L，同时误差 189 %；温度 36 °C。围绕张量量化与 ADR 决策，复核 idoj25 留档频率分频 183、超时 625 ms；帧率 23 fps；另校验 0x5351，线程 S16_LE。回归 idoj25 复跑数据手册引用检查，输出地址 0x4004A720；误报率 7 %；另超时 770 ms，功率 1611 mW。
 
-登记 idoj25 对「显示音频驱动接口规格 · 需求追踪矩阵」做 回滚步骤 抽检：重试 5 次，同时缓冲 184 byte，且漏报率 4 %，同时校验 0x4F06。 证据 idoj25 说明：涉及「显示音频驱动接口规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N015）。 按 D03-N015 idoj25 口径，规格漂移 给出 耗时 146 ms，芯片 MSP430F5529；并掩码 0x973B、地址 0x20021FD4。
+登记 idoj25 对「显示音频驱动接口规格 · 需求追踪矩阵」做回滚步骤抽检：重试 5 次，同时缓冲 184 byte，且漏报率 4 %，同时校验 0x4F06。证据 idoj25 说明：涉及「显示音频驱动接口规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N015）。按 D03-N015 idoj25 口径，规格漂移给出耗时 146 ms，芯片 MSP430F5529；并掩码 0x973B、地址 0x20021FD4。
 
-演练 idoj25 将 证据归档、契约校验 与 采样率 41 Hz；并耗时 202 ms / 依赖 9 项 | 芯片 nRF52840 64 MHz，漏报率 0 %、功率 1582 mW；电压 9.8 V 并列比对。 审查 idoj25 复跑 契约校验 检查，输出 并发 8 线程，同时校验 0x877B；另地址 0x200020F4 | 总线 GPIO；另队列 7 项、帧率 19 fps。
+演练 idoj25 将证据归档、契约校验与采样率 41 Hz；并耗时 202 ms / 依赖 9 项 | 芯片 nRF52840 64 MHz，漏报率 0 %、功率 1582 mW；电压 9.8 V 并列比对。审查 idoj25 复跑契约校验检查，输出并发 8 线程，同时校验 0x877B；另地址 0x200020F4 | 总线 GPIO；另队列 7 项、帧率 19 fps。
 
 - 主题「显示音频驱动接口规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-N015，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 36 条（D03-N015 / 样本 70 / 阈值 92% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 36 条、阈值 87% 与超时 2570 ms，所有数字仅用于复算基线（D03-N015 / 样本 87 / 阈值 55% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ def test_acceptance_media_interface_trace_matrix(device):
 
 ## 关联阅读（idoj25）
 
-- R08 配套深化页：[r08-deepen-015-media-interface-trace-matrix.md](r08-deepen-015-media-interface-trace-matrix.md)
-- 同模块 R08 关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
+- 配套深化页：[r08-deepen-015-media-interface-trace-matrix.md](r08-deepen-015-media-interface-trace-matrix.md)
+- 同模块关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（idoj25）
@@ -173,3 +172,7 @@ def test_acceptance_media_interface_trace_matrix(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：显示音频驱动接口规格的Given-When-Then 验收](./r08-014-media-interface-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：数据 Schema 迁移规格的PRD 与验收标准](./r08-016-schema-migration-prd.md)

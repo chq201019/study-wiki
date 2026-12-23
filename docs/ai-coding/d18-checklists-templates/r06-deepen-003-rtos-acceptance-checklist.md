@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：RTOS 验收清单——R06 失败案例、复现验证与清单"
-description: "RTOS 验收清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "rtos", "deepen"]
+title: "深化：清单与模板库：RTOS 验收清单—— 失败案例、复现验证与清单"
+description: "RTOS 验收清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "rtos"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-003-rtos-acceptance-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：RTOS 验收清单——R06 失败案例、复现验证与清单
+# 清单与模板库：RTOS 验收清单—— 失败案例、复现验证与清单
 
-跟踪 tvos85：接口 PWM；总线 SPI；阈值 73 %；超时 595 ms；频率 17 kHz；时钟 32 MHz。 归档 tvos85：接口 I2C，步长 42 KB，样本 79 组，功率 590 mW；主题 RTOS 验收清单。 跟踪 tvos85：超时 549 ms，频率 116 kHz，阈值 57 %，掩码 0x5126。
+跟踪 tvos85：接口 PWM；总线 SPI；阈值 73 %；超时 595 ms；频率 17 kHz；时钟 32 MHz。归档 tvos85：接口 I2C，步长 42 KB，样本 79 组，功率 590 mW；主题 RTOS 验收清单。跟踪 tvos85：超时 549 ms，频率 116 kHz，阈值 57 %，掩码 0x5126。
 
 ## 适用范围与核验口径（qdpudb）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 tvos85：偏移 0x754C，样本 118 份，电压 3.2 V，功率 853 mW。 复核 tvos85：接口 ADC、掩码 0x6BDB、总线 I2C、偏移 0x3046。 归档 tvos85：电流 87 mA，电压 3.4 V，步长 35 B，温度 45 °C，重试 5 轮。
+跟踪 tvos85：偏移 0x754C，样本 118 份，电压 3.2 V，功率 853 mW。复核 tvos85：接口 ADC、掩码 0x6BDB、总线 I2C、偏移 0x3046。归档 tvos85：电流 87 mA，电压 3.4 V，步长 35 B，温度 45 °C，重试 5 轮。
 
 ## 核心要点（8 条）（qdpudb）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-003） |
 | `python3 scripts/check_checklist.py --file rtos-acceptance-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-003） |
 
-跟踪 tvos85：步长 40 KB，电流 461 mA，总线 ADC，时钟 78 MHz。 口径 tvos85：电流 736 mA；功率 544 mW；接口 CAN；频率 610 kHz；校验 0x004C；时钟 184 MHz。 口径 tvos85：总线 I2C、重试 7 次、电压 1.8 V、电流 230 mA、超时 579 ms。
+跟踪 tvos85：步长 40 KB，电流 461 mA，总线 ADC，时钟 78 MHz。口径 tvos85：电流 736 mA；功率 544 mW；接口 CAN；频率 610 kHz；校验 0x004C；时钟 184 MHz。口径 tvos85：总线 I2C、重试 7 次、电压 1.8 V、电流 230 mA、超时 579 ms。
 
 ```markdown
 # 清单模板：RTOS 验收清单（D18-deepen-003）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0AB / 96 MHz / 181 ms / 3.3 V / 82% / 235 KB / R06-D18 / E0402 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0AB / 96 MHz / 181 ms / 3.3 V / 82% / 235 KB / E0402 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qdpudb）
 
-跟踪 tvos85：电压 3.6 V，偏移 0x6BEE，样本 32 份，校验 0x330B，时钟 113 MHz。 验收 tvos85：电流 657 mA，接口 I2C，功率 857 mW，校验 0x330B。 示例 tvos85：接口 PWM；偏移 0x6BEE；电流 48 mA；电压 2.3 V；样本 43 条；命令 cp templates/test-plan.md docs/test-plan.md。
+跟踪 tvos85：电压 3.6 V，偏移 0x6BEE，样本 32 份，校验 0x330B，时钟 113 MHz。验收 tvos85：电流 657 mA，接口 I2C，功率 857 mW，校验 0x330B。示例 tvos85：接口 PWM；偏移 0x6BEE；电流 48 mA；电压 2.3 V；样本 43 条；命令 cp templates/test-plan.md docs/test-plan.md。
 
-基线 tvos85：时钟 172 MHz；频率 663 kHz；样本 81 条；掩码 0x5126；超时 54 ms。 复核 tvos85：掩码 0xDFB9；样本 84 份；功率 500 mW；时钟 35 MHz；阈值 57 %。 配置 tvos85：总线 DMA、阈值 94 %、温度 26 °C、校验 0x330B、时钟 48 MHz。
+基线 tvos85：时钟 172 MHz；频率 663 kHz；样本 81 条；掩码 0x5126；超时 54 ms。复核 tvos85：掩码 0xDFB9；样本 84 份；功率 500 mW；时钟 35 MHz；阈值 57 %。配置 tvos85：总线 DMA、阈值 94 %、温度 26 °C、校验 0x330B、时钟 48 MHz。
 
-配置 tvos85：功率 708 mW，校验 0x15F4，超时 181 ms，总线 CAN，阈值 80 %，温度 15 °C。 基线 tvos85：电流 886 mA；步长 44 KB；功率 360 mW；阈值 56 %；偏移 0x940E；掩码 0x0F50。 跟踪 tvos85：校验 0x2373、功率 872 mW、偏移 0x705D、时钟 138 MHz、频率 65 kHz、重试 6 轮。 验收 tvos85：偏移 0x754C，温度 43 °C，重试 5 次，频率 192 kHz。 口径 tvos85：重试 5 次、超时 389 ms、时钟 148 MHz、电压 2.0 V、接口 ADC、电流 400 mA。
+配置 tvos85：功率 708 mW，校验 0x15F4，超时 181 ms，总线 CAN，阈值 80 %，温度 15 °C。基线 tvos85：电流 886 mA；步长 44 KB；功率 360 mW；阈值 56 %；偏移 0x940E；掩码 0x0F50。跟踪 tvos85：校验 0x2373、功率 872 mW、偏移 0x705D、时钟 138 MHz、频率 65 kHz、重试 6 轮。验收 tvos85：偏移 0x754C，温度 43 °C，重试 5 次，频率 192 kHz。口径 tvos85：重试 5 次、超时 389 ms、时钟 148 MHz、电压 2.0 V、接口 ADC、电流 400 mA。
 
 ## 关联阅读（qdpudb）
 
-- R06 基础页：[r06-003-rtos-acceptance-checklist.md](r06-003-rtos-acceptance-checklist.md)
-- 同模块 R06 关联页（D18-new-008）：[r06-008-ai-review-checklist.md](r06-008-ai-review-checklist.md)
+- 基础页：[r06-003-rtos-acceptance-checklist.md](r06-003-rtos-acceptance-checklist.md)
+- 同模块关联页（D18-new-008）：[r06-008-ai-review-checklist.md](r06-008-ai-review-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qdpudb）
 
-核对 tvos85：样本 12 组；步长 43 KB；阈值 94 %；频率 757 kHz；重试 6 次。 示例 tvos85：阈值 61 %，电压 2.0 V，温度 85 °C，超时 421 ms，功率 523 mW。 口径 tvos85：电流 191 mA，阈值 81 %，重试 3 轮，超时 216 ms，时钟 191 MHz。 归档 tvos85：超时 43 ms；温度 37 °C；接口 SPI；校验 0x330B；频率 232 kHz；功率 856 mW。 提醒 tvos85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 验收清单」记录不符以官方最新页面为准。 核对 tvos85：记录 D18-deepen-003 的主题为「RTOS 验收清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+核对 tvos85：样本 12 组；步长 43 KB；阈值 94 %；频率 757 kHz；重试 6 次。示例 tvos85：阈值 61 %，电压 2.0 V，温度 85 °C，超时 421 ms，功率 523 mW。口径 tvos85：电流 191 mA，阈值 81 %，重试 3 轮，超时 216 ms，时钟 191 MHz。归档 tvos85：超时 43 ms；温度 37 °C；接口 SPI；校验 0x330B；频率 232 kHz；功率 856 mW。提醒 tvos85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 验收清单」记录不符以官方最新页面为准。核对 tvos85：记录 D18-deepen-003 的主题为「RTOS 验收清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：回归套件清单—— 失败案例、复现验证与清单](./r06-deepen-002-regression-suite-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：HAL mock 检查清单—— 失败案例、复现验证与清单](./r06-deepen-004-hal-mock-checklist.md)

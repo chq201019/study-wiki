@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 移植/验证速查表：从 ESP32 classic 迁到 RP2040：存储/NVS 与掉电保护（ESP32-S3-Zero · R01-008）"
-description: "ESP32-S3 移植/验证速查表：从 ESP32 classic 迁到 RP2040：存储/NVS 与掉电保护；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 移植/验证速查表：从 ESP32 classic 迁到 RP2040：存储/NVS 与掉电保护（ESP32-S3-Zero）"
+description: "ESP32-S3 移植/验证速查表：从 ESP32 classic 迁到 RP2040：存储/NVS 与掉电保护；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-Zero / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ESP32-S3 移植/验证速查表：从 ESP32 classic 迁到 RP2040：存储/NVS 与掉电保护（ESP32-S3-Zero · R01-008）
+# ESP32-S3 移植/验证速查表：从 ESP32 classic 迁到 RP2040：存储/NVS 与掉电保护（ESP32-S3-Zero）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ cmake --build build -j
 
 ## 易错点与边界条件
 
-- 易错点：**电气与逻辑电平**：源（ESP32 classic）ESP32 classic：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；目标（RP2040）RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V；迁移动作/验收：列出 3.3V/5V、5V 容忍（FT）、。
+- 易错点：**电气与逻辑电平**：源（ESP32 classic）ESP32 classic：3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；目标（RP2040）RP2040：3.3V 逻辑（GPIO 非 5V 容忍）；VSYS 1.8–5.5V；迁移动作/验收：列出 3.3V/5V、5V 容忍（FT）。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32-S3 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-esp32-s3-porting-007](./r01-esp32-s3-porting-007.md)
+
+---
+
+**上一篇**：[ESP32-S3 移植/验证速查表：从 ESP32-C2/C5/C61/H2/P4 迁到 ESP](./r01-esp32-s3-porting-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 工具链命令速查表：串口监控（ESP32-S3-WROOM-1 N16R8](./r01-esp32-s3-toolchain-001.md)

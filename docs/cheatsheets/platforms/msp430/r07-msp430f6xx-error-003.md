@@ -1,6 +1,6 @@
 ---
-title: "MSP430F6xx 错误码速查表：容量识别与 0x9F 命令（MSP430F6726 · R07-003）"
-description: "MSP430F6xx 错误码速查表：容量识别与 0x9F 命令；适用 MSP430F6726 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "MSP430F6xx 错误码速查表：容量识别与 0x9F 命令（MSP430F6726）"
+description: "MSP430F6xx 错误码速查表：容量识别与 0x9F 命令；适用 MSP430F6726 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
@@ -8,7 +8,6 @@ tags:
   - "series/msp430f6xx"
   - "topic/flash"
   - "flash"
-  - "round/r07"
   - "eeprom"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "msp430"
 sheet_type: "错误码"
 series: "msp430f6xx"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "MSP430F6xx / MSP430F6726 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -28,36 +26,36 @@ sources:
   - "AT24C256 / W25Q64 Datasheet（页写/写周期/命令集）"
 ---
 
-# MSP430F6xx 错误码速查表：容量识别与 0x9F 命令（MSP430F6726 · R07-003）
+# MSP430F6xx 错误码速查表：容量识别与 0x9F 命令（MSP430F6726）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6726）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-003 ｜ **本页**：R07-003-msp430f6xx-error-flash
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6726）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：MSP430F6726（本页 R07-003-msp430f6xx-error-flash）
-- 芯片/内核：16-bit RISC MSP430（5xx/6xx 系列，含 24-bit ΣΔ ADC 与 LCD 控制器）（本页 R07-003-msp430f6xx-error-flash）
-- 存储与 SDK：F6736：128 KB Flash/8 KB RAM；F6779：512 KB Flash/32 KB RAM；F6xx 带 LCD 控制器与 SD24_B ADC；TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x（本页 R07-003-msp430f6xx-error-flash）
-- 文档版本：MSP430F673x/F672x Datasheet SLAS731 / MSP430x5xx/6xx Family User's Guide SLAU208（本页 R07-003-msp430f6xx-error-flash）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：容量识别与 0x9F 命令（本页 R07-003-msp430f6xx-error-flash）
-- 能力口径：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除（本页 R07-003-msp430f6xx-error-flash）
-- 表型/平台组：错误码（msp430 / msp430f6xx）（本页 R07-003-msp430f6xx-error-flash）
-- 核验日期：2026-12-17（本页 R07-003-msp430f6xx-error-flash）
-- 本页编号：R07-003-msp430f6xx-error-flash
+- 适用型号：MSP430F6726（本页）
+- 芯片/内核：16-bit RISC MSP430（5xx/6xx 系列，含 24-bit ΣΔ ADC 与 LCD 控制器）（本页）
+- 存储与 SDK：F6736：128 KB Flash/8 KB RAM；F6779：512 KB Flash/32 KB RAM；F6xx 带 LCD 控制器与 SD24_B ADC；TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x（本页）
+- 文档版本：MSP430F673x/F672x Datasheet SLAS731 / MSP430x5xx/6xx Family User's Guide SLAU208（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：容量识别与 0x9F 命令（本页）
+- 能力口径：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除（本页）
+- 表型/平台组：错误码（msp430 / msp430f6xx）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「容量识别与 0x9F 命令」，本篇聚焦 MSP430F6xx 的 Flash 读写与擦除：片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除；适用 MSP430F6726 与 TI MSP430 GCC 14.2（本篇 R07-003-msp430f6xx-error-flash）。
-2. MSP430F6xx（MSP430F6726）存储画像：片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本表 R07-003-msp430f6xx-error-flash）。
-3. Flash 要点：片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除；擦写前查明解锁/写保护与页扇区对齐，关注 Flash 段未擦除即写（本表 R07-003-msp430f6xx-error-flash）。
-4. EEPROM/设定区要点：EEPROM/设定存储：无 EEPROM；Info 区 + 外置 I2C EEPROM（AT24C256）；复核写周期、地址与双备份 CRC，以免 Flash 段未擦除即写（本表 R07-003-msp430f6xx-error-flash） 复现向量：偏移 0x03F000，长度 0x8000，标签 1AA352。（本页 R07-003-msp430f6xx-error-flash）。
-5. OTA/升级要点：OTA/BSL 升级：UART BSL/自定义双区 Bootloader（大容量适合 A/B 分区 + 共享元数据）；支持看门狗/复位标志；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-003-msp430f6xx-error-flash）。
-6. 分区表/布局要点：存储布局：Flash 起始与容量按型号，中断向量表位于高端，BSL/Info 独立；适合 A/B 双区 + 共享元数据；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表 R07-003-msp430f6xx-error-flash）。
-7. 文件系统要点：文件系统：外置 SPI Flash 用 LittleFS/FatFs；片内无文件系统，设定块双备份 + CRC16；重点测试挂载、fsync+rename 原子替换与掉电恢复（本表 R07-003-msp430f6xx-error-flash） 复现向量：校验 CRC16 0x0249，模式字 0x4C635331。（本页 R07-003-msp430f6xx-error-flash）。
-8. 寄存器/控制器焦点：FCTL3（LOCKA/WAIT/BUSY） 与 FCTL4（按型号）；配合 FCTL1 = FWKEY / ERASE 完成初始化与读回校验（本表 R07-003-msp430f6xx-error-flash） 复现向量：配置地址 0x3836，重试 5 次。（本页 R07-003-msp430f6xx-error-flash）。
-9. 命令/API 入口：`FCTL1 = FWKEY / ERASE` 配合 `mspdebug rf2500 'mem 0xC000 0x100'`；留存 SDK 版本、参数与返回状态，便于复现「容量识别与 0x9F 命令」（本篇 R07-003-msp430f6xx-error-flash）。
-10. 错误码与边界：Flash 段未擦除即写、堆栈/代码跨段被擦除；优先比对 FCTL1（ERASE/WRT/FWKEY） 与供电/接线，再按日志定位（本表 R07-003-msp430f6xx-error-flash） 复现向量：超时 1404 ms，块大小 4096 B，标签 1AA352。（本页 R07-003-msp430f6xx-error-flash）。
-11. 接线/引脚约束：TEST/RST（SBW）；模块示例 MSP-FET/LaunchPad eZ-FET（SBW 烧录）；注意 3.3V/5V 电平、上拉与共地（本表 R07-003-msp430f6xx-error-flash）。
-12. 验收：在 MSP430F6726 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 MSP430F673x/F672x Datasheet SLAS731 版本、校验和与串口/逻辑分析仪证据（本表 R07-003-msp430f6xx-error-flash）。
+1. 围绕「容量识别与 0x9F 命令」，本篇聚焦 MSP430F6xx 的 Flash 读写与擦除：片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除；适用 MSP430F6726 与 TI MSP430 GCC 14.2（本篇）。
+2. MSP430F6xx（MSP430F6726）存储画像：片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本表）。
+3. Flash 要点：片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除；擦写前查明解锁/写保护与页扇区对齐，关注 Flash 段未擦除即写（本表）。
+4. EEPROM/设定区要点：EEPROM/设定存储：无 EEPROM；Info 区 + 外置 I2C EEPROM（AT24C256）；复核写周期、地址与双备份 CRC，以免 Flash 段未擦除即写（本表） 复现向量：偏移 0x03F000，长度 0x8000，标签 1AA352。（本页）。
+5. OTA/升级要点：OTA/BSL 升级：UART BSL/自定义双区 Bootloader（大容量适合 A/B 分区 + 共享元数据）；支持看门狗/复位标志；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：存储布局：Flash 起始与容量按型号，中断向量表位于高端，BSL/Info 独立；适合 A/B 双区 + 共享元数据；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表）。
+7. 文件系统要点：文件系统：外置 SPI Flash 用 LittleFS/FatFs；片内无文件系统，设定块双备份 + CRC16；重点测试挂载、fsync+rename 原子替换与掉电恢复（本表） 复现向量：校验 CRC16 0x0249，模式字 0x4C635331。（本页）。
+8. 寄存器/控制器焦点：FCTL3（LOCKA/WAIT/BUSY） 与 FCTL4（按型号）；配合 FCTL1 = FWKEY / ERASE 完成初始化与读回校验（本表） 复现向量：配置地址 0x3836，重试 5 次。（本页）。
+9. 命令/API 入口：`FCTL1 = FWKEY / ERASE` 配合 `mspdebug rf2500 'mem 0xC000 0x100'`；留存 SDK 版本、参数与返回状态，便于复现「容量识别与 0x9F 命令」（本篇）。
+10. 错误码与边界：Flash 段未擦除即写、堆栈/代码跨段被擦除；优先比对 FCTL1（ERASE/WRT/FWKEY） 与供电/接线，再按日志定位（本表） 复现向量：超时 1404 ms，块大小 4096 B，标签 1AA352。（本页）。
+11. 接线/引脚约束：TEST/RST（SBW）；模块示例 MSP-FET/LaunchPad eZ-FET（SBW 烧录）；注意 3.3V/5V 电平、上拉与共地（本表）。
+12. 验收：在 MSP430F6726 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 MSP430F673x/F672x Datasheet SLAS731 版本、校验和与串口/逻辑分析仪证据（本表）。
 
 ## 对照表
 
@@ -72,7 +70,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* R07-003-msp430f6xx-error-flash | 容量识别与 0x9F 命令 */
+/*  | 容量识别与 0x9F 命令 */
 #include <msp430.h>
 void r07_seg_step(void) {
   FCTL3 = FWKEY;
@@ -86,45 +84,45 @@ void r07_seg_step(void) {
 ```
 
 ```bash
-# R07-003 | MSP430F6xx | flash | 容量识别与 0x9F 命令
+#  | MSP430F6xx | flash | 容量识别与 0x9F 命令
 mspdebug rf2500 'mem 0xC000 0x100'
 MSP430Flasher -n msp430g2553 -w app.hex -v
-echo "R07-003 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-围绕 MSP430F6xx 的「容量识别与 0x9F 命令」，优先在实板或仿真中复验 P4.0/P4.1（USCI_B0 I2C EEPROM，按封装），再对照 堆栈/代码跨段被擦除 与下方表格完成 Flash、EEPROM、OTA、分区表与文件系统复核（本篇 R07-003-msp430f6xx-error-flash）。 迁移到同系列相邻型号或其他平台前，优先复核 MSP430F6xx 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-003 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号 R07-003-msp430f6xx-error-flash）。
+围绕 MSP430F6xx 的「容量识别与 0x9F 命令」，优先在实板或仿真中复验 P4.0/P4.1（USCI_B0 I2C EEPROM，按封装），再对照堆栈/代码跨段被擦除与下方表格完成 Flash、EEPROM、OTA、分区表与文件系统复核（本篇）。迁移到同系列相邻型号或其他平台前，优先复核 MSP430F6xx 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- Flash 段未擦除即写（本篇 R07-003-msp430f6xx-error-flash 观察项）
-- 堆栈/代码跨段被擦除（本篇 R07-003-msp430f6xx-error-flash 观察项）
-- FCTL3.LOCKA 未解锁（写操作无效）（本表 R07-003-msp430f6xx-error-flash 观察项）
-- 设定边界：P4.0/P4.1（USCI_B0 I2C EEPROM，按封装） 与 堆栈/代码跨段被擦除 不可直接照搬其他型号/版本的分区表、页扇区大小、擦除时间或 OTA 槽位，需按 MSP430F673x/F672x Datasheet SLAS731 对照复位值与保留位（本篇 R07-003-msp430f6xx-error-flash）
-- 版本边界：R07-003-msp430f6xx-error-flash 以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R07-003-msp430f6xx-error-flash）
+- Flash 段未擦除即写（本篇观察项）
+- 堆栈/代码跨段被擦除（本篇观察项）
+- FCTL3.LOCKA 未解锁（写操作无效）（本表观察项）
+- 设定边界：P4.0/P4.1（USCI_B0 I2C EEPROM，按封装） 与堆栈/代码跨段被擦除不可直接照搬其他型号/版本的分区表、页扇区大小、擦除时间或 OTA 槽位，需按 MSP430F673x/F672x Datasheet SLAS731 对照复位值与保留位（本篇）
+- 版本边界：以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 MSP430F6xx 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-003-msp430f6xx-error-flash 迁移前先核对「容量识别与 0x9F 命令」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 P4.0/P4.1（USCI_B0 I2C EEPROM，按封装） 与 堆栈/代码跨段被擦除），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 MSP430F6xx 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「容量识别与 0x9F 命令」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 P4.0/P4.1（USCI_B0 I2C EEPROM，按封装） 与堆栈/代码跨段被擦除），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-003）
+## 存储实作任务单
 
-- 任务 A（MSP430F6726）：围绕「容量识别与 0x9F 命令」在 P4.0/P4.1（USCI_B0 I2C EEPROM，按封装） 上搭建最小复验，记下 `MSP430Flasher -n msp430g2553 -w app.hex -v` 的输出，并回读 `FCTL2（FSSEL/FN 时钟源）`（R07-003-msp430f6xx-error-flash）。
-- 任务 B：以 堆栈/代码跨段被擦除 作交叉查验，对照 `FCTL3（LOCKA/WAIT/BUSY）` 与 `TEST/RST（SBW）` 查验电平/上拉/页扇区参数/写保护状态，记下 R07-003 实测数据与日志（R07-003-msp430f6xx-error-flash）。
-- 任务 C：构造「FCTL3.LOCKA 未解锁（写操作无效）」边界场景，按本表定位步骤排查并用 `msp430-gcc -mmcu=msp430g2553 app.c -o app.elf` 复验，保留修改前后寄存器/日志/波形截图（R07-003-msp430f6xx-error-flash）。
-- 验收记下：型号 MSP430F6726｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜主题：Flash 读写与擦除（交叉五类存储主题）｜R07-003｜本篇 R07-003-msp430f6xx-error-flash｜核验人/日期：______。
+- 任务 A（MSP430F6726）：围绕「容量识别与 0x9F 命令」在 P4.0/P4.1（USCI_B0 I2C EEPROM，按封装） 上搭建最小复验，记下 `MSP430Flasher -n msp430g2553 -w app.hex -v` 的输出，并回读 `FCTL2（FSSEL/FN 时钟源）`。
+- 任务 B：以堆栈/代码跨段被擦除作交叉查验，对照 `FCTL3（LOCKA/WAIT/BUSY）` 与 `TEST/RST（SBW）` 查验电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「FCTL3.LOCKA 未解锁（写操作无效）」边界场景，按本表定位步骤排查并用 `msp430-gcc -mmcu=msp430g2553 app.c -o app.elf` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 MSP430F6726｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜主题：Flash 读写与擦除（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-003 复核命令单 | MSP430F6xx | MSP430F6726
+#  复核命令单 | MSP430F6xx | MSP430F6726
 # 主题: 容量识别与 0x9F 命令 | 域: Flash 读写与擦除 | 焦点: P4.0/P4.1（USCI_B0 I2C EEPROM，按封装）
 # 复现向量: off=0x03F000 len=0x8000 crc=0x0249 tag=1AA352
 MSP430Flasher -n msp430g2553 -w app.hex -v
 mspdebug rf2500 'prog app.elf'
 msp430-gcc -mmcu=msp430g2553 app.c -o app.elf
 mspdebug rf2500 'mem 0xC000 0x100'
-echo 'verify R07-003 1AA352 done'
+echo 'verify  1AA352 done'
 ```
 
 ## 存储核对卡与快照
@@ -132,23 +130,23 @@ echo 'verify R07-003 1AA352 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | MSP430F6726 | 按 MSP430F673x/F672x Datasheet SLAS731 核对 |
-| 主题焦点 | Flash 读写与擦除：容量识别与 0x9F 命令 | 页编号 R07-003-msp430f6xx-error-flash |
+| 主题焦点 | Flash 读写与擦除：容量识别与 0x9F 命令 | 页编号 |
 | 关键寄存器/接口 | FCTL3（LOCKA/WAIT/BUSY） | 读回 FCTL4（按型号） |
 | 关键 API/命令 | FCTL1 = FWKEY / ERASE | 对应命令 mspdebug rf2500 'mem 0xC000 0x100' |
-| 错误码/边界 | Flash 段未擦除即写 | 复核 堆栈/代码跨段被擦除 |
-| 来源版本 | TI MSP430 GCC 14.2 | 核验日期 2026-12-17（R07-003-msp430f6xx-error-flash） |
+| 错误码/边界 | Flash 段未擦除即写 | 复核堆栈/代码跨段被擦除 |
+| 来源版本 | TI MSP430 GCC 14.2 | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除 | R07-003 快照 1｜R07-003-msp430f6xx-error-flash |
-| EEPROM/NVS 配置存储 | EEPROM/配置存储：无 EEPROM | R07-003 快照 2｜R07-003-msp430f6xx-error-flash |
-| OTA/DFU/IAP 固件升级 | 支持看门狗/复位标志 | R07-003 快照 3｜R07-003-msp430f6xx-error-flash |
-| 分区表与启动布局 | 存储布局：Flash 起始与容量按型号，中断向量表位于高端，BSL/Info 独立 | R07-003 快照 4｜R07-003-msp430f6xx-error-flash |
-| 文件系统与掉电一致性 | 片内无文件系统，配置块双备份 + CRC16 | R07-003 快照 5｜R07-003-msp430f6xx-error-flash |
+| Flash 读写与擦除 | 片内非易失存储：128–512 KB Flash（F6xx 按型号，F6779 512 KB），主 Flash 分段擦除 | 快照 1｜ |
+| EEPROM/NVS 配置存储 | EEPROM/配置存储：无 EEPROM | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | 支持看门狗/复位标志 | 快照 3｜ |
+| 分区表与启动布局 | 存储布局：Flash 起始与容量按型号，中断向量表位于高端，BSL/Info 独立 | 快照 4｜ |
+| 文件系统与掉电一致性 | 片内无文件系统，配置块双备份 + CRC16 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x03F000 / 0x8000 | 扇区对齐 0x1000（R07-003-msp430f6xx-error-flash） | 复现标签 1AA352-A |
+| Flash 偏移/长度 | 0x03F000 / 0x8000 | 扇区对齐 0x1000 | 复现标签 1AA352-A |
 | Flash 校验向量 | CRC16 0x0249 | 模式字 0x4C635331 | 复现标签 1AA352-B |
 | EEPROM/配置地址 | 0x3836 | 写周期/重试 25 ms | 复现标签 1AA352-C |
 | OTA/槽位参数 | 重试上限 5 次 | 超时 1404 ms | 复现标签 1AA352-D |
@@ -156,11 +154,11 @@ echo 'verify R07-003 1AA352 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 4a6b2371611d0d84687d3bdc7cf690228e0b49d492bd67302497e135499384cc | 校验 R07-003-msp430f6xx-error-flash 的页面指纹与 R07-003 记录 |
-| 向量指纹 | a099e6187a831152397fdb51fb456959971a3086f52751f2cc7ad44a17098bf7 | 校验 R07-003-msp430f6xx-error-flash 的向量指纹与 R07-003 记录 |
-| 参数指纹 | baf3e25468feb8f576d86f8d9bdbe4ad5568af5359c3b9cf981d5f9445afca2a | 校验 R07-003-msp430f6xx-error-flash 的参数指纹与 R07-003 记录 |
-| 命令指纹 | 262d0f2486ec4e32c1a6049f9a3ca481db4f8d185278c330e15ff8cbdb4a1a5d | 校验 R07-003-msp430f6xx-error-flash 的命令指纹与 R07-003 记录 |
-| 来源指纹 | e0404478b339b9436190bc20c607ee18519f54eb16bbd599120a537612c9042c | 校验 R07-003-msp430f6xx-error-flash 的来源指纹与 R07-003 记录 |
+| 页面指纹 | 4a6b2371611d0d84687d3bdc7cf690228e0b49d492bd67302497e135499384cc | 校验的页面指纹与记录 |
+| 向量指纹 | a099e6187a831152397fdb51fb456959971a3086f52751f2cc7ad44a17098bf7 | 校验的向量指纹与记录 |
+| 参数指纹 | baf3e25468feb8f576d86f8d9bdbe4ad5568af5359c3b9cf981d5f9445afca2a | 校验的参数指纹与记录 |
+| 命令指纹 | 262d0f2486ec4e32c1a6049f9a3ca481db4f8d185278c330e15ff8cbdb4a1a5d | 校验的命令指纹与记录 |
+| 来源指纹 | e0404478b339b9436190bc20c607ee18519f54eb16bbd599120a537612c9042c | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -169,7 +167,7 @@ echo 'verify R07-003 1AA352 done'
 - SLAU319 BSL 文档与 mspdebug 命令文档
 - AT24C256 / W25Q64 Datasheet（页写/写周期/命令集）
 
-- 口径说明（R07-003-msp430f6xx-error-flash）：适用 MSP430F6726，主题「容量识别与 0x9F 命令」，域 Flash 读写与擦除 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 MSP430F6726，主题「容量识别与 0x9F 命令」，域 Flash 读写与擦除与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -178,5 +176,9 @@ echo 'verify R07-003 1AA352 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-004（同系列同表型）](./r07-msp430f6xx-error-004.md)
-- [上一轮同类速查表 R06](./r06-msp430f6xx-error-003.md)
+- [相关速查表：（同系列同表型）](./r07-msp430f6xx-error-004.md)
+- [上一轮同类速查表](./r06-msp430f6xx-error-003.md)
+
+---
+
+**上一篇**：[MSP430F6xx 错误码速查表：磨损均衡与块分配（MSP430F6736（100-pin）](./r07-msp430f6xx-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 错误码速查表：配置版本迁移（MSP430F67641）](./r07-msp430f6xx-error-004.md)

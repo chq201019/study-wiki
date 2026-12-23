@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：UART 协议解析与校验脚本命令（Raspberry Pi 5 (8GB) · R03-006）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：UART 协议解析与校验脚本命令；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：UART 协议解析与校验脚本命令（Raspberry Pi 5 (8GB)）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：UART 协议解析与校验脚本命令；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/rpi"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rpi"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 5 (8GB) / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：UART 协议解析与校验脚本命令（Raspberry Pi 5 (8GB) · R03-006）
+# 树莓派 3/4/5/Zero 工具链命令速查表：UART 协议解析与校验脚本命令（Raspberry Pi 5 (8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 4. **UART 协议解析与校验脚本命令｜目标/总线设置**：实板复验重点 gpioset -c gpiochip0 17=1 相应的 UART 外设启用、引脚与时钟设置；serial_core、tty/serial 在菜单/设备树/初始化代码中核实。
 5. **UART 协议解析与校验脚本命令｜构建与烧录命令**：gpionotify -c gpiochip0 17；pinctrl get 12（Pi 5/Bookworm raspi-utils）。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **UART 协议解析与校验脚本命令｜调试与寄存器查看**：raspi-gpio get 18（旧 Pi）；用调试器 halt 后读 serial_core 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **UART 协议解析与校验脚本命令｜抓包与波形测试**：TX/RX 交叉并共地；用示波器/逻辑分析仪/SDK 监视器复核 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用） 与 物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用） 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **UART 协议解析与校验脚本命令｜抓包与波形测试**：TX/RX 交叉并共地；用示波器/逻辑分析仪/SDK 监视器复核物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用） 与物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **UART 协议解析与校验脚本命令｜日志与错误定位**：蓝牙占用 PL011 导致 mini UART 时钟不稳定；/dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **UART 协议解析与校验脚本命令｜四类总线命令交叉排查**：同页还需查验 I2C：gpioset -c gpiochip0 17=1；SPI：gpiomon -c gpiochip0 17；CAN：gpionotify -c gpiochip0 17；切换总线时查明引脚复用、时钟与电源域无冲突。
 10. **UART 协议解析与校验脚本命令｜批量复现与回归**：把 gpionotify -c gpiochip0 17 与设定版本写入脚本/CI，保存 gpioset -c gpiochip0 17=1 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 协议解析与校验脚本命令） | `gpioset -c gpiochip0 17=1` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-006 焦点: 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 协议解析与校验脚本命令） | `gpiomon -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-006 焦点: 物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 协议解析与校验脚本命令） | `gpionotify -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-006 焦点: 物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 协议解析与校验脚本命令） | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-006 焦点: 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 协议解析与校验脚本命令） | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-006 焦点: 物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 协议解析与校验脚本命令） | `gpioset -c gpiochip0 17=1` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 协议解析与校验脚本命令） | `gpiomon -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 协议解析与校验脚本命令） | `gpionotify -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 协议解析与校验脚本命令） | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 8/10：GPIO14 TXD / GPIO15 RXD（UART0，需在 config.txt 启用）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 协议解析与校验脚本命令） | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · 树莓派 3/4/5/Zero · UART 工具链 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
@@ -73,73 +71,73 @@ gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
 raspi-gpio get 18（旧 Pi）
-echo 'verify R03-006 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-围绕 树莓派 3/4/5/Zero 的「UART 协议解析与校验脚本命令」，先在实板或仿真中复验 gpioset -c gpiochip0 17=1，再对照 gpionotify -c gpiochip0 17 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕树莓派 3/4/5/Zero 的「UART 协议解析与校验脚本命令」，先在实板或仿真中复验 gpioset -c gpiochip0 17=1，再对照 gpionotify -c gpiochip0 17 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - 蓝牙占用 PL011 导致 mini UART 时钟不稳定。
 - /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用）。
 - 串口乱码（波特率/时钟源或 TX/RX 接反/未共地）。
-- 复现边界：R03-006 的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「UART 协议解析与校验脚本命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（Raspberry Pi 5 (8GB)）：围绕「UART 协议解析与校验脚本命令」在 gpioset -c gpiochip0 17=1 上搭建最小测试，记录 `gpiomon -c gpiochip0 17` 的输出，并复核 `termios` 的读回值。
-- 任务 B：以 gpionotify -c gpiochip0 17 作交叉查验，对照 `DT aliases/serial` 与 `物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 gpionotify -c gpiochip0 17 作交叉查验，对照 `DT aliases/serial` 与 `物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「串口乱码（波特率/时钟源或 TX/RX 接反/未共地）」边界场景，按本页定位步骤排查并用 `pinctrl get 12（Pi 5/Bookworm raspi-utils）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
 # 主题: UART 协议解析与校验脚本命令 | 总线: UART | 焦点: gpioset -c gpiochip0 17=1
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）；物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用） | gpioset -c gpiochip0 17=1 / gpionotify -c gpiochip0 17 复用与电平核对 | R03-006-P844 |
-| 寄存器与标志 | tty/serial / DT aliases/serial | 示例地址 0x45；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R03-006-R261 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T194 |
-| 错误注入与恢复 | /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） | 轮询超时 39 ms；清标志后重试并记录波形 | R03-006-E212 |
-| 复核命令与证据 | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi 5 (8GB)；保留日志/抓包/寄存器读回 | R03-006-C246 |
+| 本页引脚组合 | 物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）；物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用） | gpioset -c gpiochip0 17=1 / gpionotify -c gpiochip0 17 复用与电平核对 | |
+| 寄存器与标志 | tty/serial / DT aliases/serial | 示例地址 0x45；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） | 轮询超时 39 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi 5 (8GB)；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） → tty/serial → /dev/ttyAMA0 无输出（enable_uart=1 未设或 console 占用） → `pinctrl get 12（Pi 5/Bookworm raspi-utils）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-rpi-uart-3153；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x5D 0xB2 0xDD 0x99 41` | UART 回显/帧解析比对 | R03-006-V481 |
-| V2 | `3F 0D 0A 0x51 0x9D 0x71 0xB4 41` | UART 回显/帧解析比对 | R03-006-V898 |
-| V3 | `3F 0D 0A 0xEA 0x5B 0x64 0x58 41` | UART 回显/帧解析比对 | R03-006-V929 |
-| V4 | `3F 0D 0A 0xEA 0x0A 0xB1 0x14 41` | UART 回显/帧解析比对 | R03-006-V140 |
-| V5 | `3F 0D 0A 0x90 0x87 0xDC 0x20 41` | UART 回显/帧解析比对 | R03-006-V753 |
-| V6 | `3F 0D 0A 0x17 0x69 0xA3 0x7D 41` | UART 回显/帧解析比对 | R03-006-V567 |
-| V7 | `3F 0D 0A 0x76 0xDF 0x6F 0xC9 41` | UART 回显/帧解析比对 | R03-006-V286 |
-| V8 | `3F 0D 0A 0xC3 0xE9 0xCA 0x1F 41` | UART 回显/帧解析比对 | R03-006-V702 |
+| V1 | `3F 0D 0A 0x5D 0xB2 0xDD 0x99 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x51 0x9D 0x71 0xB4 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xEA 0x5B 0x64 0x58 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xEA 0x0A 0xB1 0x14 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x90 0x87 0xDC 0x20 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x17 0x69 0xA3 0x7D 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x76 0xDF 0x6F 0xC9 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xC3 0xE9 0xCA 0x1F 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x45; SPEED=400000; BITRATE=250k; SAMPLE=84; TIMEOUT_MS=39
-echo 'R03-006 uart rpi 181142'
+echo ' uart rpi 181142'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-006 uart rpi 181142'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-rpi-toolchain-007.md)
-- [上一轮同类速查表 R02](./r02-rpi-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r03-rpi-toolchain-007.md)
+- [上一轮同类速查表](./r02-rpi-toolchain-006.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：UART 线序/电平测量命令（Raspberry](./r03-rpi-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（R](./r03-rpi-toolchain-007.md)

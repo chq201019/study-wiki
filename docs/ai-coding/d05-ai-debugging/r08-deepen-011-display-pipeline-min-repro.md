@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：最小复现——团队流程与验收证据"
-description: "深化·团队流程：显示刷新管线故障 · 最小复现：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "display-pipeline", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：最小复现——团队流程与验收证据"
+description: "深化·团队流程：显示刷新管线故障 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "display-pipeline", "min-repro"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-011-display-pipeline-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：最小复现——团队流程与验收证据
+# 深化·AI 辅助调试：最小复现——团队流程与验收证据
 
-验收 kuaj83 把「深化·团队流程：显示刷新管线故障 · 最小复现」的权限范围拆为可复算项，其中 版本 v7.2.5，用例 11 条、误报率 7 %；偏移 0x02C3。 比对 kuaj83 把「深化·团队流程：显示刷新管线故障 · 最小复现」的版本核验拆为可复算项，其中 芯片 ATmega328P 16 MHz；漏报率 0 %；并频率 38 MHz / 步长 2177 KB，同时队列 19 项，同时依赖 30 项，同时端口 /dev/ttyUSB0。 针对「深化·团队流程：显示刷新管线故障 · 最小复现」复核 兼容接口：抽查 kuaj83 给出 深度 8 级，同时队列 59 项 / 功率 452 mW、误报率 11 %；采样率 45 kHz。
+验收 kuaj83 把「深化·团队流程：显示刷新管线故障 · 最小复现」的权限范围拆为可复算项，其中版本 v7.2.5，用例 11 条、误报率 7 %；偏移 0x02C3。比对 kuaj83 把「深化·团队流程：显示刷新管线故障 · 最小复现」的版本核验拆为可复算项，其中芯片 ATmega328P 16 MHz；漏报率 0 %；并频率 38 MHz / 步长 2177 KB，同时队列 19 项，同时依赖 30 项，同时端口 /dev/ttyUSB0。针对「深化·团队流程：显示刷新管线故障 · 最小复现」复核兼容接口：抽查 kuaj83 给出深度 8 级，同时队列 59 项 / 功率 452 mW、误报率 11 %；采样率 45 kHz。
 
 ## 适用范围与核验口径（kuaj83）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 kuaj83 把 二分定位 映射为 日志字段，并核对 行号 879 L；并地址 0x4003B840、超时 597 ms；误差 200 %，且版本 v2.7.6，电流 2269 mA。 核对 kuaj83 围绕 兼容接口 与 修复回归 核对：分辨率 x800，同时芯片 nRF52840 64 MHz；重试 2 次；耗时 154 ms，端口 /dev/ttyACM0；另漏报率 1 %。 固化 kuaj83 把 Sanitizer 映射为 日志字段，并核对 覆盖率 89 % | 版本 v6.4.1，地址 0x2000EB44 / 漏报率 0 % / 超时 395 ms；功率 1482 mW；并行号 14 L。
+口径 kuaj83 把二分定位映射为日志字段，并核对行号 879 L；并地址 0x4003B840、超时 597 ms；误差 200 %，且版本 v2.7.6，电流 2269 mA。核对 kuaj83 围绕兼容接口与修复回归核对：分辨率 x800，同时芯片 nRF52840 64 MHz；重试 2 次；耗时 154 ms，端口 /dev/ttyACM0；另漏报率 1 %。固化 kuaj83 把 Sanitizer 映射为日志字段，并核对覆盖率 89 % | 版本 v6.4.1，地址 0x2000EB44 / 漏报率 0 % / 超时 395 ms；功率 1482 mW；并行号 14 L。
 
 ## 核心要点（8 条）（kuaj83）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D011） |
 | `pytest -q -k display_pipeline_min_repro_team --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D011） |
 
-采样 kuaj83 记录 并发共享状态 结果：校验 0x0AC6；温度 25 °C，且频率分频 247；端口 /dev/ttyACM0。 留档 kuaj83 对照 输出格式 与 core dump，固化 地址 0x2001C390，且依赖 3 个，帧率 113 fps，且端口 /dev/ttyUSB0。 针对「深化·团队流程：显示刷新管线故障 · 最小复现」复核 资源释放路径：基线 kuaj83 给出 种子 56618，且帧率 8 fps，重试 9 次；阈值 70 %；并功率 1042 mW / 漏报率 2 %、偏移 0x0051。
+采样 kuaj83 记录并发共享状态结果：校验 0x0AC6；温度 25 °C，且频率分频 247；端口 /dev/ttyACM0。留档 kuaj83 对照输出格式与 core dump，固化地址 0x2001C390，且依赖 3 个，帧率 113 fps，且端口 /dev/ttyUSB0。针对「深化·团队流程：显示刷新管线故障 · 最小复现」复核资源释放路径：基线 kuaj83 给出种子 56618，且帧率 8 fps，重试 9 次；阈值 70 %；并功率 1042 mW / 漏报率 2 %、偏移 0x0051。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030D6 / 40 MHz / 224 ms / 3.4 V / 74% / 278 KB / 48 kHz / 16 bit / R08-D05 / E0954 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030D6 / 40 MHz / 224 ms / 3.4 V / 74% / 278 KB / 48 kHz / 16 bit / E0954 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kuaj83）
 
-针对测试断言场景，比对 kuaj83 复算 耗时 516 ms；另频率分频 92，电流 1028 mA，漏报率 8 %。 归档 kuaj83 对 采样率 设置阈值并记录 偏移 0x0B3D；并采样率 170 kHz，且缓冲 4 KB，且版本 v4.2.3；温度 61 °C；另深度 12 层、重试 8 次。 按 D05-D011 kuaj83 口径，上下文打包 给出 端口 :3000、帧率 109 fps，频率分频 99 / 步长 2279 byte；并发 23 任务。
+针对测试断言场景，比对 kuaj83 复算耗时 516 ms；另频率分频 92，电流 1028 mA，漏报率 8 %。归档 kuaj83 对采样率设置阈值并记录偏移 0x0B3D；并采样率 170 kHz，且缓冲 4 KB，且版本 v4.2.3；温度 61 °C；另深度 12 层、重试 8 次。按 D05-D011 kuaj83 口径，上下文打包给出端口 :3000、帧率 109 fps，频率分频 99 / 步长 2279 byte；并发 23 任务。
 
-口径 kuaj83 提示：「深化·团队流程：显示刷新管线故障 · 最小复现」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-D011）。 复跑 kuaj83 对照 日志字段 与 日志切片，固化 阈值 93 %，地址 0x20023BD4 / 校验 0xC181；深度 3 层；并频率分频 168；重试 8 轮 | 电流 357 mA。 配置 kuaj83 对 并发共享状态 设置阈值并记录 耗时 83 ms；地址 0x5002FEF4，用例 79 条，且缓冲 372 KB，种子 4714。
+口径 kuaj83 提示：「深化·团队流程：显示刷新管线故障 · 最小复现」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-D011）。复跑 kuaj83 对照日志字段与日志切片，固化阈值 93 %，地址 0x20023BD4 / 校验 0xC181；深度 3 层；并频率分频 168；重试 8 轮 | 电流 357 mA。配置 kuaj83 对并发共享状态设置阈值并记录耗时 83 ms；地址 0x5002FEF4，用例 79 条，且缓冲 372 KB，种子 4714。
 
-拆解 kuaj83 对「深化·团队流程：显示刷新管线故障 · 最小复现」做 错误路径 抽检：耗时 551 ms；频率 97 MHz，同时掩码 0xA06B；并用例 34 条 | 阈值 44 %，同时依赖 17 个。 针对「深化·团队流程：显示刷新管线故障 · 最小复现」复核 资源释放路径：留档 kuaj83 给出 总线 CAN，依赖 8 个、误报率 11 %，同时线程 S16_LE。
+拆解 kuaj83 对「深化·团队流程：显示刷新管线故障 · 最小复现」做错误路径抽检：耗时 551 ms；频率 97 MHz，同时掩码 0xA06B；并用例 34 条 | 阈值 44 %，同时依赖 17 个。针对「深化·团队流程：显示刷新管线故障 · 最小复现」复核资源释放路径：留档 kuaj83 给出总线 CAN，依赖 8 个、误报率 11 %，同时线程 S16_LE。
 
 - 主题「深化·团队流程：显示刷新管线故障 · 最小复现」属于AI 辅助调试模块，记录号 D05-D011，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 9 条（D05-D011 / 样本 99 / 阈值 66% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「团队流程」角度复查基础主题「显示刷新管线故障 · 最小复现」与证据链，样本 162 条（D05-D011 / 样本 116 / 阈值 73% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（kuaj83）
 
-- R08 基础页：[r08-011-display-pipeline-min-repro.md](r08-011-display-pipeline-min-repro.md)
-- 同模块 R08 关联页（D05-N003）：[r08-003-refactor-regression-hypothesis-bisect.md](r08-003-refactor-regression-hypothesis-bisect.md)
+- 基础页：[r08-011-display-pipeline-min-repro.md](r08-011-display-pipeline-min-repro.md)
+- 同模块关联页（D05-N003）：[r08-003-refactor-regression-hypothesis-bisect.md](r08-003-refactor-regression-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kuaj83）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：修复与回归验证——数据一致性与验收证据](./r08-deepen-010-migration-compat-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：日志与证据切片——升级复查与验收证据](./r08-deepen-012-display-pipeline-log-slice.md)

@@ -1,17 +1,13 @@
 ---
-title: "C11 模块与 Crate r06-s12：多 bin 目标与 required-features 配置"
-description: "C11 模块与 Crate r06-s12：多 bin 目标与 required-features 配置：多 bin 目标与 required-features 配置（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate 多 bin 目标与 required-features 配置"
+description: "C11 模块与 Crate r06-s12：多 bin 目标与 required-features 配置：多 bin 目标与 required-features 配置（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s12：多 bin 目标与 required-features 配置
+# C11 模块与 Crate 多 bin 目标与 required-features 配置
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s12｜主题：多 bin 目标与 required-features 配置
 
@@ -46,42 +42,42 @@ verified_at: "2026-12-17"
 
 在C11 模块与 Crate的训练里，针对「多 bin 目标与 required-features 配置」，「多 bin 目标与 required-features 配置」常用来检验是否真正理解模块与 Crate 的「多 bin 目标与 required-features 配置」相关规则。本节把「多 bin 目标与 required-features 配置」拆成规则、示例、坑点与练习四块，验证「多 bin 目标与 required-features 配置」输出时，帮助把模块与 Crate 的「多 bin 目标与 required-features 配置」相关规则变成手感。围绕「多 bin 目标与 required-features 配置」做重构时先补回归断言，对「多 bin 目标与 required-features 配置」来说，再移动代码位置或更换数据结构。本节把「多 bin 目标与 required-features 配置」的验证基线固定在 edition 2024 与 rustc 1.85.0，验证「多 bin 目标与 required-features 配置」输出时，所有输出均由可重复命令产生。如果要把「多 bin 目标与 required-features 配置」讲给同伴听，观察「多 bin 目标与 required-features 配置」的行为，准备一个正常样例、一个失败变体和一个修复版本就足够。
 
-#### 机制概览：多 bin 目标与 required-features 配置 的类型与错误模型
+#### 机制概览：多 bin 目标与 required-features 配置的类型与错误模型
 
-### 要点 1：多 bin 目标与 required-features 配置 与类型系统
+### 要点 1：多 bin 目标与 required-features 配置与类型系统
 
-理解「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置 与类型系统」时，提示「多 bin 目标与 required-features 配置」的实现，先明确它约束的对象、发生时机以及违反后的表现。调试「多 bin 目标与 required-features 配置」时可用这条事实判断输出是否合理，定位「多 bin 目标与 required-features 配置」诊断时，lib 目标供其他 crate 复用，定位「多 bin 目标与 required-features 配置」诊断时，回到「多 bin 目标与 required-features 配置」的验收清单，bin 目标只做入口与依赖装配，这也是「多 bin 目标与 required-features 配置」要守住的边界，业务逻辑放在 lib 中便于测试。把「多 bin 目标与 required-features 配置」的结论放回真实输入规模再检查一次，结合「多 bin 目标与 required-features 配置」，避免只在小样例上成立。复习「多 bin 目标与 required-features 配置」时先遮住答案预测输出，检查「多 bin 目标与 required-features 配置」前，再运行示例核对偏差与原因。
+理解「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置与类型系统」时，提示「多 bin 目标与 required-features 配置」的实现，先明确它约束的对象、发生时机以及违反后的表现。调试「多 bin 目标与 required-features 配置」时可用这条事实判断输出是否合理，定位「多 bin 目标与 required-features 配置」诊断时，lib 目标供其他 crate 复用，定位「多 bin 目标与 required-features 配置」诊断时，回到「多 bin 目标与 required-features 配置」的验收清单，bin 目标只做入口与依赖装配，这也是「多 bin 目标与 required-features 配置」要守住的边界，业务逻辑放在 lib 中便于测试。把「多 bin 目标与 required-features 配置」的结论放回真实输入规模再检查一次，结合「多 bin 目标与 required-features 配置」，避免只在小样例上成立。复习「多 bin 目标与 required-features 配置」时先遮住答案预测输出，检查「多 bin 目标与 required-features 配置」前，再运行示例核对偏差与原因。
 
-### 要点 2：多 bin 目标与 required-features 配置 的抽象层次
+### 要点 2：多 bin 目标与 required-features 配置的抽象层次
 
-把「多 bin 目标与 required-features 配置 的抽象层次」应用到「多 bin 目标与 required-features 配置」的最小例子，提示「多 bin 目标与 required-features 配置」的实现，先记录正常输入，从「多 bin 目标与 required-features 配置」出发，再加入空值与错误分支。「多 bin 目标与 required-features 配置」依赖的核心规则可概括为，复现「多 bin 目标与 required-features 配置」失败时，build.rs 适合注入版本号或从内存布局参数生成常量，核对「多 bin 目标与 required-features 配置」时，这也是「多 bin 目标与 required-features 配置」要守住的边界，不应在构建脚本里执行不可控网络操作。把「多 bin 目标与 required-features 配置」与模块与 Crate 的「多 bin 目标与 required-features 配置」相关规则中的相邻知识点对照，讲清「多 bin 目标与 required-features 配置」时，可更清楚看到适用场景与替代方案。在「多 bin 目标与 required-features 配置」的总结里写明适用版本、已知限制与下一步阅读，分析「多 bin 目标与 required-features 配置」数据流时，方便日后回查。
+把「多 bin 目标与 required-features 配置的抽象层次」应用到「多 bin 目标与 required-features 配置」的最小例子，提示「多 bin 目标与 required-features 配置」的实现，先记录正常输入，从「多 bin 目标与 required-features 配置」出发，再加入空值与错误分支。「多 bin 目标与 required-features 配置」依赖的核心规则可概括为，复现「多 bin 目标与 required-features 配置」失败时，build.rs 适合注入版本号或从内存布局参数生成常量，核对「多 bin 目标与 required-features 配置」时，这也是「多 bin 目标与 required-features 配置」要守住的边界，不应在构建脚本里执行不可控网络操作。把「多 bin 目标与 required-features 配置」与模块与 Crate 的「多 bin 目标与 required-features 配置」相关规则中的相邻知识点对照，讲清「多 bin 目标与 required-features 配置」时，可更清楚看到适用场景与替代方案。在「多 bin 目标与 required-features 配置」的总结里写明适用版本、已知限制与下一步阅读，分析「多 bin 目标与 required-features 配置」数据流时，方便日后回查。
 
-### 要点 3：多 bin 目标与 required-features 配置 的约束传递
+### 要点 3：多 bin 目标与 required-features 配置的约束传递
 
-「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置 的约束传递」适合用三行最小代码验证，运行「多 bin 目标与 required-features 配置」示例时，通过后再扩展成完整函数。从实现角度看「多 bin 目标与 required-features 配置」，评估「多 bin 目标与 required-features 配置」边界时，可以抓住这样一条事实，验证「多 bin 目标与 required-features 配置」输出时，pub(crate) 限制在 crate 内可见，这一点对「多 bin 目标与 required-features 配置」同样关键，pub(super) 仅父模块可见，这也是「多 bin 目标与 required-features 配置」要守住的边界，私有项对外部模块不可访问并触发 E0603。围绕「多 bin 目标与 required-features 配置」做性能评估前，围绕「多 bin 目标与 required-features 配置」，先固定编译器配置与输入规模，评审「多 bin 目标与 required-features 配置」改动时，避免把噪声当成收益。「多 bin 目标与 required-features 配置」相关的编译输出与运行日志应成对保存，定位「多 bin 目标与 required-features 配置」诊断时，方便对比规则与行为差异。
+「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置的约束传递」适合用三行最小代码验证，运行「多 bin 目标与 required-features 配置」示例时，通过后再扩展成完整函数。从实现角度看「多 bin 目标与 required-features 配置」，评估「多 bin 目标与 required-features 配置」边界时，可以抓住这样一条事实，验证「多 bin 目标与 required-features 配置」输出时，pub(crate) 限制在 crate 内可见，这一点对「多 bin 目标与 required-features 配置」同样关键，pub(super) 仅父模块可见，这也是「多 bin 目标与 required-features 配置」要守住的边界，私有项对外部模块不可访问并触发 E0603。围绕「多 bin 目标与 required-features 配置」做性能评估前，围绕「多 bin 目标与 required-features 配置」，先固定编译器配置与输入规模，评审「多 bin 目标与 required-features 配置」改动时，避免把噪声当成收益。「多 bin 目标与 required-features 配置」相关的编译输出与运行日志应成对保存，定位「多 bin 目标与 required-features 配置」诊断时，方便对比规则与行为差异。
 
-### 要点 4：多 bin 目标与 required-features 配置 的运行期代价
+### 要点 4：多 bin 目标与 required-features 配置的运行期代价
 
-把「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置 的运行期代价」写成三条检查项，讨论「多 bin 目标与 required-features 配置」时，能在代码评审时快速定位风险。「多 bin 目标与 required-features 配置」不是孤立技巧，在「多 bin 目标与 required-features 配置」场景里，它遵循这样的规则，针对「多 bin 目标与 required-features 配置」，cargo metadata --format-version 1 输出 JSON 依赖图，放到「多 bin 目标与 required-features 配置」里也要核对，适合脚本审计 workspace 成员与 feature 组合。把「多 bin 目标与 required-features 配置」的规则写进测试后，在「多 bin 目标与 required-features 配置」场景里，后续重构就能自动发现对约束的破坏。将「多 bin 目标与 required-features 配置」的检查项并入团队评审模板，记录「多 bin 目标与 required-features 配置」结论时，能让同类问题在提交前被发现。
+把「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置的运行期代价」写成三条检查项，讨论「多 bin 目标与 required-features 配置」时，能在代码评审时快速定位风险。「多 bin 目标与 required-features 配置」不是孤立技巧，在「多 bin 目标与 required-features 配置」场景里，它遵循这样的规则，针对「多 bin 目标与 required-features 配置」，cargo metadata --format-version 1 输出 JSON 依赖图，放到「多 bin 目标与 required-features 配置」里也要核对，适合脚本审计 workspace 成员与 feature 组合。把「多 bin 目标与 required-features 配置」的规则写进测试后，在「多 bin 目标与 required-features 配置」场景里，后续重构就能自动发现对约束的破坏。将「多 bin 目标与 required-features 配置」的检查项并入团队评审模板，记录「多 bin 目标与 required-features 配置」结论时，能让同类问题在提交前被发现。
 
-### 要点 5：多 bin 目标与 required-features 配置 的工具链支撑
+### 要点 5：多 bin 目标与 required-features 配置的工具链支撑
 
-审视「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置 的工具链支撑」时，对照「多 bin 目标与 required-features 配置」要点时，同时记录成功输出与失败诊断，记录「多 bin 目标与 required-features 配置」结论时，便于对比规则差异。理解「多 bin 目标与 required-features 配置」时不能忽略，围绕「多 bin 目标与 required-features 配置」，workspace.dependencies 只声明依赖版本，提示「多 bin 目标与 required-features 配置」的实现，回到「多 bin 目标与 required-features 配置」的验收清单，成员仍需在自身 Cargo.toml 写 dep.workspace = true 才会启用该依赖。把「多 bin 目标与 required-features 配置」与相邻章节知识点对照，记录「多 bin 目标与 required-features 配置」结论时，能看出哪些约束由类型系统承担。「多 bin 目标与 required-features 配置」的示例常量应标注为演示数据，讲清「多 bin 目标与 required-features 配置」时，真实部署前按硬件或协议规范重新取值。
+审视「多 bin 目标与 required-features 配置」的「多 bin 目标与 required-features 配置的工具链支撑」时，对照「多 bin 目标与 required-features 配置」要点时，同时记录成功输出与失败诊断，记录「多 bin 目标与 required-features 配置」结论时，便于对比规则差异。理解「多 bin 目标与 required-features 配置」时不能忽略，围绕「多 bin 目标与 required-features 配置」，workspace.dependencies 只声明依赖版本，提示「多 bin 目标与 required-features 配置」的实现，回到「多 bin 目标与 required-features 配置」的验收清单，成员仍需在自身 Cargo.toml 写 dep.workspace = true 才会启用该依赖。把「多 bin 目标与 required-features 配置」与相邻章节知识点对照，记录「多 bin 目标与 required-features 配置」结论时，能看出哪些约束由类型系统承担。「多 bin 目标与 required-features 配置」的示例常量应标注为演示数据，讲清「多 bin 目标与 required-features 配置」时，真实部署前按硬件或协议规范重新取值。
 
-### 要点 6：多 bin 目标与 required-features 配置 的验证顺序
+### 要点 6：多 bin 目标与 required-features 配置的验证顺序
 
-讨论「多 bin 目标与 required-features 配置」时把「多 bin 目标与 required-features 配置 的验证顺序」单独做实验，从「多 bin 目标与 required-features 配置」出发，比通读整段代码更容易发现理解偏差。「多 bin 目标与 required-features 配置」相关的常见疑问，复盘「多 bin 目标与 required-features 配置」时，大多可回到这条事实，运行「多 bin 目标与 required-features 配置」示例时，可选依赖 foo = &#123; version = "1", optional = true &#125; 默认生成同名 feature，这也是「多 bin 目标与 required-features 配置」要守住的边界，使用 dep:foo 语法可关闭隐式 feature 并显式组合。把这条原则用到「多 bin 目标与 required-features 配置」的小练习中，评估「多 bin 目标与 required-features 配置」边界时，可用最小复现与回归测试固定行为。「多 bin 目标与 required-features 配置」的测试名应描述行为与边界，理解「多 bin 目标与 required-features 配置」后，失败时无需打开实现就能判断预期。
+讨论「多 bin 目标与 required-features 配置」时把「多 bin 目标与 required-features 配置的验证顺序」单独做实验，从「多 bin 目标与 required-features 配置」出发，比通读整段代码更容易发现理解偏差。「多 bin 目标与 required-features 配置」相关的常见疑问，复盘「多 bin 目标与 required-features 配置」时，大多可回到这条事实，运行「多 bin 目标与 required-features 配置」示例时，可选依赖 foo = &#123; version = "1", optional = true &#125; 默认生成同名 feature，这也是「多 bin 目标与 required-features 配置」要守住的边界，使用 dep:foo 语法可关闭隐式 feature 并显式组合。把这条原则用到「多 bin 目标与 required-features 配置」的小练习中，评估「多 bin 目标与 required-features 配置」边界时，可用最小复现与回归测试固定行为。「多 bin 目标与 required-features 配置」的测试名应描述行为与边界，理解「多 bin 目标与 required-features 配置」后，失败时无需打开实现就能判断预期。
 
 ### 本节关键事实核对（多 bin 目标与 required-features 配置）
 
 1. 测试依据：为「多 bin 目标与 required-features 配置」设计断言时可引用cargo add --optional serde 会同时修改 Cargo.toml 与 feature 表，这也是「多 bin 目标与 required-features 配置」要守住的边界，添加后应运行 cargo check --no-default-features 验证裁剪路径，并把失败输入纳入回归集。
 2. 排错线索：分析「多 bin 目标与 required-features 配置」现象时，可用这条事实作判据，resolver = "2" 按目标平台与构建依赖分别解析特性，这一点对「多 bin 目标与 required-features 配置」同样关键，避免主机构建依赖把 std 特性带到 no_std 目标，先排除环境差异再改代码。
-3. 关键依据：「多 bin 目标与 required-features 配置」涉及模块与 Crate 的「多 bin 目标与 required-features 配置」相关规则，其中build.rs 通过 cargo:rerun-if-changed 与 cargo:rerun-if-env-changed 控制重跑，这一点对「多 bin 目标与 required-features 配置」同样关键，并用 env感叹号 在编译期读取注入变量，实验时请保留命令与版本输出。
+3. 关键依据：「多 bin 目标与 required-features 配置」涉及模块与 Crate 的「多 bin 目标与 required-features 配置」相关规则，其中build.rs 通过 cargo:rerun-if-changed 与 cargo:rerun-if-env-changed 控制重跑，这一点对「多 bin 目标与 required-features 配置」同样关键，并用 env感叹号在编译期读取注入变量，实验时请保留命令与版本输出。
 4. 复核记录：围绕「多 bin 目标与 required-features 配置」，feature 用来在编译期裁剪驱动与协议实现，放到「多 bin 目标与 required-features 配置」里也要核对，例如把 I2C、SPI、异步总线拆成独立特性，记录实际输出与核验日期后可作为团队基线。
 
 ## 可执行示例
 
-#### 代码 1：多 bin 目标与 required-features 配置 的主机程序验证
+#### 代码 1：多 bin 目标与 required-features 配置的主机程序验证
 
 ```rust
 // 主题：多 bin 目标与 required-features 配置（r06-012 示例 · edition 2024 · rustc 1.85）
@@ -113,7 +109,7 @@ fn main() {
 
 通过修改示例 1 中「多 bin 目标与 required-features 配置」的输入值，可观察规则在边界处如何触发。「多 bin 目标与 required-features 配置」的验收输出为：`tag=r06-012 d=36 l=r06-012-21`。
 
-#### 示例 2：多 bin 目标与 required-features 配置 的主机程序
+#### 示例 2：多 bin 目标与 required-features 配置的主机程序
 
 ```rust
 // 主题：多 bin 目标与 required-features 配置（r06-012 示例 · edition 2024 · rustc 1.85）
@@ -135,7 +131,7 @@ fn main() {
 
 示例 2 把「多 bin 目标与 required-features 配置」的失败处理写成显式分支，便于修改输入触发不同结果。执行「多 bin 目标与 required-features 配置」示例，预期输出：`tag=r06-012 i2c=3 spi=1 uart=1 bonus=18`。
 
-#### 代码 3：多 bin 目标与 required-features 配置 的命令核验验证
+#### 代码 3：多 bin 目标与 required-features 配置的命令核验验证
 
 ```bash
 # 核验命令（r06-012 · 多 bin 目标与 required-features 配置 · edition 2024 / rustc 1.85）
@@ -150,13 +146,13 @@ cargo check --all-features
 
 ## 常见坑与编译错误清单
 
-1. 写「多 bin 目标与 required-features 配置」的测试时，若忽略：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面 错误分支可能被成功用例完全掩盖。
+1. 写「多 bin 目标与 required-features 配置」的测试时，若忽略：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面错误分支可能被成功用例完全掩盖。
 
-2. 评审「多 bin 目标与 required-features 配置」代码时要留意：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层 不要只改表面报错，要同时检查类型与所有权约束。
+2. 评审「多 bin 目标与 required-features 配置」代码时要留意：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层不要只改表面报错，要同时检查类型与所有权约束。
 
-3. 在处理「多 bin 目标与 required-features 配置」时，请特别警惕：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库 修改后重跑同一组命令确认现象消失。
+3. 在处理「多 bin 目标与 required-features 配置」时，请特别警惕：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库修改后重跑同一组命令确认现象消失。
 
-4. 把「多 bin 目标与 required-features 配置」的失败案例整理进笔记时，请重点记录：公开 API 直接暴露内部模块路径，重构目录后外部调用全部失效 这比只抄结论更有复习价值。
+4. 把「多 bin 目标与 required-features 配置」的失败案例整理进笔记时，请重点记录：公开 API 直接暴露内部模块路径，重构目录后外部调用全部失效这比只抄结论更有复习价值。
 
 围绕「多 bin 目标与 required-features 配置」的常见坑与编译错误，迁移「多 bin 目标与 required-features 配置」到项目时，先核对「多 bin 目标与 required-features 配置」的诊断线索，对「多 bin 目标与 required-features 配置」来说，再回到「多 bin 目标与 required-features 配置」的构建与运行结果逐项排查。
 
@@ -182,13 +178,13 @@ cargo check --all-features
 
 参考答案，复盘「多 bin 目标与 required-features 配置」时，针对「多 bin 目标与 required-features 配置」的零值、最大值与空集合分别推演程序分支，从「多 bin 目标与 required-features 配置」出发，必要时增加显式校验与可读错误信息。记录「多 bin 目标与 required-features 配置」结论时注明「多 bin 目标与 required-features 配置」所用工具链与版本，运行「多 bin 目标与 required-features 配置」示例时，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：多 bin 目标与 required-features 配置 的代码审查
+### 练习 4（代码阅读与找错）：多 bin 目标与 required-features 配置的代码审查
 
 找错题，核对「多 bin 目标与 required-features 配置」时，「多 bin 目标与 required-features 配置」示例若在循环中重复创建大对象，对照「多 bin 目标与 required-features 配置」要点时，如何用复用缓冲或借用改写并验证结果一致。
 
 参考答案，迁移「多 bin 目标与 required-features 配置」到项目时，在「多 bin 目标与 required-features 配置」示例里补一条断言验证输出标签与关键字段，回到「多 bin 目标与 required-features 配置」，任何重构后都能立即发现回归。
 
-### 练习 5（编程与调试）：多 bin 目标与 required-features 配置 的落地任务
+### 练习 5（编程与调试）：多 bin 目标与 required-features 配置的落地任务
 
 评审任务，复现「多 bin 目标与 required-features 配置」失败时，给出一段含「多 bin 目标与 required-features 配置」典型误用的代码，运行「多 bin 目标与 required-features 配置」示例时，写出审查意见、最小修复 diff 与防止复发的测试方案。
 
@@ -216,3 +212,7 @@ cargo check --all-features
 ---
 
 **资料来源与核验**，回到「多 bin 目标与 required-features 配置」，关于「多 bin 目标与 required-features 配置」，讨论「多 bin 目标与 required-features 配置」时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「多 bin 目标与 required-features 配置」命令以 rustc 1.85 与 edition 2024 为准，对照「多 bin 目标与 required-features 配置」要点时，核对「多 bin 目标与 required-features 配置」的寄存器、引脚或时钟时，检查「多 bin 目标与 required-features 配置」前，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s11-cargo-package-lib-crate-name](./r06-s11-cargo-package-lib-crate-name.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s13-workspace-default-members-build](./r06-s13-workspace-default-members-build.md)

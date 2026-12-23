@@ -1,18 +1,16 @@
 ---
-title: "nRF52 工具链命令速查表：SPI DMA 吞吐测试与性能命令（nRF52832-DK · R03-015）"
-description: "nRF52 工具链命令速查表：SPI DMA 吞吐测试与性能命令；适用 nRF52832-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：SPI DMA 吞吐测试与性能命令（nRF52832-DK）"
+description: "nRF52 工具链命令速查表：SPI DMA 吞吐测试与性能命令；适用 nRF52832-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf52"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52832-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：SPI DMA 吞吐测试与性能命令（nRF52832-DK · R03-015）
+# nRF52 工具链命令速查表：SPI DMA 吞吐测试与性能命令（nRF52832-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52832-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-015
+> **适用型号/版本**：nRF52（代表：nRF52832-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI DMA 吞吐测试与性能命令） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-015 焦点: P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI DMA 吞吐测试与性能命令） | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-015 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI DMA 吞吐测试与性能命令） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-015 焦点: WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI DMA 吞吐测试与性能命令） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-015 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI DMA 吞吐测试与性能命令） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-015 焦点: P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI DMA 吞吐测试与性能命令） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI DMA 吞吐测试与性能命令） | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI DMA 吞吐测试与性能命令） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI DMA 吞吐测试与性能命令） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI DMA 吞吐测试与性能命令） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.23 SCK / P0.24 MOSI / P0.25 MISO / P0.22 CS（SPIM0 示例）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-015 · nRF52 · SPI 工具链 | 核验日期 2026-12-16
+#  · nRF52 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
@@ -73,12 +71,12 @@ west build -t menuconfig
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
-echo 'verify R03-015 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 nRF52（nRF52832-DK）的「SPI DMA 吞吐测试与性能命令」场景，先锁定焦点资源 nrfjprog --eraseall 与 nrfutil device list，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-015 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（nRF52832-DK）的「SPI DMA 吞吐测试与性能命令」场景，先锁定焦点资源 nrfjprog --eraseall 与 nrfutil device list，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-015 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI DMA 吞吐测试与性能命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-015）
+## 总线实作任务单
 
 - 任务 A（nRF52832-DK）：围绕「SPI DMA 吞吐测试与性能命令」在 nrfjprog --eraseall 上搭建最小测试，记录 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 的输出，并查验 `SPIM_PSEL.CSN` 的读回值。
-- 任务 B：以 nrfutil device list 作交叉比对，对照 `SPIM_FREQUENCY` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 比对波形、电平与状态标志，记录 R03-015 实测数据。
+- 任务 B：以 nrfutil device list 作交叉比对，对照 `SPIM_FREQUENCY` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EasyDMA 缓冲位于不可访问 RAM 区域」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52832-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-015｜核验人/日期：______。
+- 验收记录：型号 nRF52832-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-015 复核命令单 | nRF52 | nRF52832-DK
+#  复核命令单 | nRF52 | nRF52832-DK
 # 主题: SPI DMA 吞吐测试与性能命令 | 总线: SPI | 焦点: nrfjprog --eraseall
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'verify R03-015 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | nrfjprog --eraseall / nrfutil device list 复用与电平核对 | R03-015-P621 |
-| 寄存器与标志 | SPIM_ENABLE / SPIM_PSEL.MOSI | 示例地址 0x17；按 nRF52840 Product Specification v1.11 读回 | R03-015-R821 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-015-T829 |
-| 错误注入与恢复 | SPIM EVENTS_ENDRX 未触发（未清事件/未使能） | 轮询超时 31 ms；清标志后重试并记录波形 | R03-015-E242 |
-| 复核命令与证据 | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF52832-DK；保留日志/抓包/寄存器读回 | R03-015-C723 |
+| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | nrfjprog --eraseall / nrfutil device list 复用与电平核对 | |
+| 寄存器与标志 | SPIM_ENABLE / SPIM_PSEL.MOSI | 示例地址 0x17；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPIM EVENTS_ENDRX 未触发（未清事件/未使能） | 轮询超时 31 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF52832-DK；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P0.22–P0.27（SPI/I2C/TWIM 常用） → SPIM_ENABLE → SPIM EVENTS_ENDRX 未触发（未清事件/未使能） → `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-015-nrf52-spi-6432；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x8F 0x09 0xF4 0x51` | SPI 命令/回读字节比对 | R03-015-V472 |
-| V2 | `0x9F 0xCC 0x75 0xDF 0xB1` | SPI 命令/回读字节比对 | R03-015-V329 |
-| V3 | `0x9F 0x0B 0x0F 0x6B 0x43` | SPI 命令/回读字节比对 | R03-015-V099 |
-| V4 | `0x9F 0xC9 0x5E 0x0E 0x4C` | SPI 命令/回读字节比对 | R03-015-V502 |
-| V5 | `0x9F 0xA7 0xD0 0xB0 0x35` | SPI 命令/回读字节比对 | R03-015-V122 |
-| V6 | `0x9F 0x78 0xB7 0xB4 0x91` | SPI 命令/回读字节比对 | R03-015-V568 |
-| V7 | `0x9F 0x03 0x8B 0x00 0x2A` | SPI 命令/回读字节比对 | R03-015-V292 |
-| V8 | `0x9F 0xAD 0xF9 0x18 0xD9` | SPI 命令/回读字节比对 | R03-015-V530 |
+| V1 | `0x9F 0x8F 0x09 0xF4 0x51` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xCC 0x75 0xDF 0xB1` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x0B 0x0F 0x6B 0x43` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xC9 0x5E 0x0E 0x4C` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA7 0xD0 0xB0 0x35` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x78 0xB7 0xB4 0x91` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x03 0x8B 0x00 0x2A` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xAD 0xF9 0x18 0xD9` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-015 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x17; SPEED=300000; BITRATE=250k; SAMPLE=77; TIMEOUT_MS=31
-echo 'R03-015 spi nrf52 580962'
+echo ' spi nrf52 580962'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-015 spi nrf52 580962'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-016（同系列同表型）](./r03-nrf52-toolchain-016.md)
-- [上一轮同类速查表 R02](./r02-nrf52-toolchain-015.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-toolchain-016.md)
+- [上一轮同类速查表](./r02-nrf52-toolchain-015.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（nRF52840 Dongl](./r03-nrf52-toolchain-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：SPI 设备树/spidev 测试命令（nRF52833-DK](./r03-nrf52-toolchain-016.md)

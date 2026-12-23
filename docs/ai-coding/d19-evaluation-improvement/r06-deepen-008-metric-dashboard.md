@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：指标看板——R06 失败案例、复现验证与清单"
-description: "指标看板：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "metric", "deepen"]
+title: "深化：评测与持续改进：指标看板—— 失败案例、复现验证与清单"
+description: "指标看板：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "metric"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-008-metric-dashboard.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "HumanEval 仓库 · https://github.com/openai/human-eval · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：指标看板——R06 失败案例、复现验证与清单
+# 评测与持续改进：指标看板—— 失败案例、复现验证与清单
 
-对照 vusr53：超时 411 ms，接口 PWM，阈值 62 %，样本 61 组，功率 170 mW。 归档 vusr53：偏移 0xD236；校验 0x2998；总线 CAN；电压 2.8 V；主题 指标看板。 复核 vusr53：样本 30 组；电流 426 mA；校验 0x9F96；温度 73 °C；频率 519 kHz；重试 6 次。
+对照 vusr53：超时 411 ms，接口 PWM，阈值 62 %，样本 61 组，功率 170 mW。归档 vusr53：偏移 0xD236；校验 0x2998；总线 CAN；电压 2.8 V；主题指标看板。复核 vusr53：样本 30 组；电流 426 mA；校验 0x9F96；温度 73 °C；频率 519 kHz；重试 6 次。
 
 ## 适用范围与核验口径（yjmlqe）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 vusr53：偏移 0xD236；接口 GPIO；功率 773 mW；校验 0x6242；总线 CAN；掩码 0x1575。 归档 vusr53：功率 683 mW、样本 50 组、重试 2 轮、掩码 0x3C50。 核对 vusr53：校验 0x1211，功率 279 mW，样本 115 份，阈值 85 %，超时 596 ms，频率 603 kHz。
+口径 vusr53：偏移 0xD236；接口 GPIO；功率 773 mW；校验 0x6242；总线 CAN；掩码 0x1575。归档 vusr53：功率 683 mW、样本 50 组、重试 2 轮、掩码 0x3C50。核对 vusr53：校验 0x1211，功率 279 mW，样本 115 份，阈值 85 %，超时 596 ms，频率 603 kHz。
 
 ## 核心要点（8 条）（yjmlqe）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-008） |
 | `promptfoo eval -c eval_metric-dashboard.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-008） |
 
-对照 vusr53：阈值 57 %，重试 5 次，电流 428 mA，电压 3.5 V，接口 DMA。 配置 vusr53：偏移 0xD236、频率 22 kHz、温度 68 °C、时钟 160 MHz、步长 12 KB、总线 CAN。 对照 vusr53：样本 30 份，频率 748 kHz，电压 3.0 V，阈值 90 %。
+对照 vusr53：阈值 57 %，重试 5 次，电流 428 mA，电压 3.5 V，接口 DMA。配置 vusr53：偏移 0xD236、频率 22 kHz、温度 68 °C、时钟 160 MHz、步长 12 KB、总线 CAN。对照 vusr53：样本 30 份，频率 748 kHz，电压 3.0 V，阈值 90 %。
 
 ```yaml
 # 评测配置：指标看板（D19-deepen-008）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080E2 / 80 MHz / 236 ms / 3.1 V / 86% / 290 KB / R06-D19 / E0966 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080E2 / 80 MHz / 236 ms / 3.1 V / 86% / 290 KB / E0966 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yjmlqe）
 
-核对 vusr53：偏移 0xD236、温度 20 °C、电流 218 mA、功率 240 mW、频率 734 kHz。 归档 vusr53：样本 91 组，频率 793 kHz，校验 0x9F96，步长 60 B，掩码 0x6D13，偏移 0x78C1。 核对 vusr53：掩码 0x99F0、温度 91 °C、阈值 79 %、校验 0x6242、超时 249 ms、电流 275 mA；命令 promptfoo eval -c eval.yaml。
+核对 vusr53：偏移 0xD236、温度 20 °C、电流 218 mA、功率 240 mW、频率 734 kHz。归档 vusr53：样本 91 组，频率 793 kHz，校验 0x9F96，步长 60 B，掩码 0x6D13，偏移 0x78C1。核对 vusr53：掩码 0x99F0、温度 91 °C、阈值 79 %、校验 0x6242、超时 249 ms、电流 275 mA；命令 promptfoo eval -c eval.yaml。
 
-示例 vusr53：总线 I2C，偏移 0xDF5B，校验 0x9F96，重试 3 轮，温度 22 °C。 对照 vusr53：时钟 162 MHz；频率 652 kHz；功率 879 mW；超时 597 ms；步长 32 KB。 配置 vusr53：功率 243 mW；重试 1 轮；接口 UART；校验 0x6242；掩码 0x6D13；电流 782 mA。
+示例 vusr53：总线 I2C，偏移 0xDF5B，校验 0x9F96，重试 3 轮，温度 22 °C。对照 vusr53：时钟 162 MHz；频率 652 kHz；功率 879 mW；超时 597 ms；步长 32 KB。配置 vusr53：功率 243 mW；重试 1 轮；接口 UART；校验 0x6242；掩码 0x6D13；电流 782 mA。
 
-核对 vusr53：超时 318 ms；总线 UART；时钟 93 MHz；校验 0x6242。 记录 vusr53：阈值 67 %、掩码 0x58AB、时钟 208 MHz、频率 21 kHz、偏移 0xDCA3。 记录 vusr53：掩码 0x99F0、样本 44 组、频率 750 kHz、超时 138 ms、步长 5 B。 示例 vusr53：超时 66 ms，步长 27 KB，阈值 65 %，重试 8 次，时钟 149 MHz，偏移 0x78C1。 核对 vusr53：校验 0x1211，掩码 0x58AB，超时 181 ms，阈值 84 %。
+核对 vusr53：超时 318 ms；总线 UART；时钟 93 MHz；校验 0x6242。记录 vusr53：阈值 67 %、掩码 0x58AB、时钟 208 MHz、频率 21 kHz、偏移 0xDCA3。记录 vusr53：掩码 0x99F0、样本 44 组、频率 750 kHz、超时 138 ms、步长 5 B。示例 vusr53：超时 66 ms，步长 27 KB，阈值 65 %，重试 8 次，时钟 149 MHz，偏移 0x78C1。核对 vusr53：校验 0x1211，掩码 0x58AB，超时 181 ms，阈值 84 %。
 
 ## 关联阅读（yjmlqe）
 
-- R06 基础页：[r06-008-metric-dashboard.md](r06-008-metric-dashboard.md)
-- 同模块 R06 关联页（D19-new-006）：[r06-006-tool-comparison.md](r06-006-tool-comparison.md)
+- 基础页：[r06-008-metric-dashboard.md](r06-008-metric-dashboard.md)
+- 同模块关联页（D19-new-006）：[r06-006-tool-comparison.md](r06-006-tool-comparison.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yjmlqe）
 
-验收 vusr53：电压 3.5 V、总线 CAN、频率 706 kHz、电流 518 mA、温度 44 °C。 归档 vusr53：接口 DMA，时钟 185 MHz，电压 3.4 V，偏移 0xB6F3，频率 654 kHz。 验收 vusr53：电压 2.9 V；频率 207 kHz；样本 41 组；重试 1 次。 跟踪 vusr53：超时 141 ms；时钟 8 MHz；掩码 0x07A9；重试 1 次。 提醒 vusr53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「指标看板」记录不符以官方最新页面为准。 核对 vusr53：记录 D19-deepen-008 的主题为「指标看板」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+验收 vusr53：电压 3.5 V、总线 CAN、频率 706 kHz、电流 518 mA、温度 44 °C。归档 vusr53：接口 DMA，时钟 185 MHz，电压 3.4 V，偏移 0xB6F3，频率 654 kHz。验收 vusr53：电压 2.9 V；频率 207 kHz；样本 41 组；重试 1 次。跟踪 vusr53：超时 141 ms；时钟 8 MHz；掩码 0x07A9；重试 1 次。提醒 vusr53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「指标看板」记录不符以官方最新页面为准。核对 vusr53：记录 D19-deepen-008 的主题为「指标看板」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SWE-bench 基准：[https://www.swebench.com/](https://www.swebench.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - HumanEval 仓库：[https://github.com/openai/human-eval](https://github.com/openai/human-eval)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：评测回归门禁—— 失败案例、复现验证与清单](./r06-deepen-007-regression-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：标注一致性—— 失败案例、复现验证与清单](./r06-deepen-009-annotation-consistency.md)

@@ -1,9 +1,8 @@
 ---
-title: "易变信息巡查：OTA 升级 R05 实战"
-description: "按周期复查价格/版本/许可/政策/链接并修订留痕；结合 无线 OTA 升级、签名与回滚（ESP32-S3 OTA（ota_0/ota_1/otadata）/ STM32G4 双 Bank/自定义 bootloader / Linux A/B 分区 + RAUC…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r05", "维护与误区", "新写", "ota-update", "topic/ota"]
+title: "易变信息巡查：OTA 升级实战"
+description: "按周期复查价格/版本/许可/政策/链接并修订留痕；结合无线 OTA 升级、签名与回滚（ESP32-S3 OTA（ota_0/ota_1/otadata）/ STM32G4 双 Bank/自定义 bootloader / Linux A/B 分区 + RAUC…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "ota-update", "topic/ota"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -15,29 +14,29 @@ sources:
   - "RFC 9110 HTTP 语义 · https://www.rfc-editor.org/rfc/rfc9110.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 易变信息巡查：OTA 升级 R05 实战
+# 易变信息巡查：OTA 升级实战
 
-「易变信息巡查：OTA 升级 R05 实战」不假设读者已记住手册细节，因此把对象「无线 OTA 升级、签名与回滚」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D20-new-001）。 本页按 易变信息巡查 组织：验收命令为 `python3 tools/volatile_patrol.py --older-than 60`，通过标准为「巡查清单有日期/结果」，核验日期 2026-12-16；算例口径 种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。
+「易变信息巡查：OTA 升级实战」不假设读者已记住手册细节，因此把对象「无线 OTA 升级、签名与回滚」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D20-new-001）。本页按易变信息巡查组织：验收命令为 `python3 tools/volatile_patrol.py --older-than 60`，通过标准为「巡查清单有日期/结果」，核验日期 2026-12-16；算例口径种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。
 
-## 输入与约束锚点：易变信息巡查：OTA 升级 R05 实战（D20-new-001）
+## 输入与约束锚点：易变信息巡查：OTA 升级实战（D20-new-001）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 无线 OTA 升级、签名与回滚 · 记录 D20-new-001 |
-| 主题焦点 | 按周期复查价格/版本/许可/政策/链接并修订留痕；结合 无线 OTA 升级、签名与回滚（ESP32-S3 OTA（ota_0/ota_1/otadata）/ STM32G4 双 Bank/自定义 bootloader… · 记录 D20-new-001 |
+| 主题焦点 | 按周期复查价格/版本/许可/政策/链接并修订留痕；结合无线 OTA 升级、签名与回滚（ESP32-S3 OTA（ota_0/ota_1/otadata）/ STM32G4 双 Bank/自定义 bootloader… · 记录 D20-new-001 |
 | 关键参数/锚点 | ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态… · 记录 D20-new-001 |
-| 寄存器/环境/约束 | esp_ota_get_state_partition() 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED；esp_ota_mark_app_valid_cancel_rollback() 确认… · 记录 D20-new-001 |
+| 寄存器/环境/约束 | esp_ota_get_state_partition 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED；esp_ota_mark_app_valid_cancel_rollback 确认… · 记录 D20-new-001 |
 | 主验证命令 | `python3 tools/volatile_patrol.py --older-than 60` · 记录 D20-new-001 |
 | 验收指标 | 巡查清单有日期/结果 · 记录 D20-new-001 |
 | 适用版本/核验日期 | ESP32-S3 OTA（ota_0/ota_1/otadata）/ STM32G4 双 Bank/自定义 bootloader / Linux A/B 分区…；核验日期：2026-12-16 · 记录 D20-new-001 |
 
-## 参数、时序与日志速查：易变信息巡查：OTA 升级 R05 实战（D20-new-001）
+## 参数、时序与日志速查：易变信息巡查：OTA 升级实战（D20-new-001）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
 | 协议/芯片对象 | ESP32-S3 OTA（ota_0/ota_1/otadata）/ STM32G4 双 Bank/自定义 bootloader / Linux A/B 分区 + RAUC/SWUpdate | 页面对象 OTA 升级（D20-new-001） |
 | 关键参数与范围 | ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态 NEW→PENDING_VERIFY→VALID/ABORTED；HTTPS 证书校验与 SNTP 时间 | 按官方手册与测试条件核对，示例值不冒充实测 |
-| 寄存器/字段/事件 | esp_ota_get_state_partition() 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED；esp_ota_mark_app_valid_cancel_rollback() 确认… | 位域与读写属性以手册章节为准 |
+| 寄存器/字段/事件 | esp_ota_get_state_partition 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED；esp_ota_mark_app_valid_cancel_rollback 确认… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | HTTPS OTA 握手 0.5–2 s、下载 100 KB–2 MB 数秒到数十秒、擦除 4 KB 块 20–50 ms、重启切换 <2 s；失败回滚需一次重启 | 记录测量条件、时钟与误差 |
 | 引脚/电源/射频约束 | UART0 日志、USB 烧录口、分区表偏移 0x8000、nVS 0x9000（示例，按分区表 CSV）、供电 3.3 V 峰值余量 ≥500 mA | 按板级设计与数据手册检查 |
 | 常用命令 | idf.py partition-table && idf.py partition-table-flash ; curl -I --max-time 10 https://ota.example/fw.bin ; openssl dgst -sha256 build/app.bin | 命令版本、参数与退出码需记录 |
@@ -53,42 +52,42 @@ sources:
 - **事实 3：** 修订时保留旧结论与修订日期/原因，页面追加修订说明。（D20-new-001）
 - **事实 4：** 无法访问的链接标注状态并换官方镜像/存档，禁止静默删除。（D20-new-001）
 - **事实 5：** ESP-IDF OTA 需要 ota_0、ota_1 与 otadata 分区，otadata 保存当前启动分区与序列号，可通过 idf.py partition-table 查看。（D20-new-001）
-- **事实 6：** ESP-IDF app 镜像头 magic 为 0xE9；esp_ota_end() 会校验镜像并可能返回 ESP_ERR_OTA_VALIDATE_FAILED。（D20-new-001）
-- **事实 7：** 启用 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE 后，新固件首次启动处于 PENDING_VERIFY，必须调用 esp_ota_mark_app_valid_cancel_rollback() 才算确认，否则重启回滚。（D20-new-001）
-- **事实 8：** esp_ota_get_state_partition() 可返回 ESP_OTA_IMG_NEW、PENDING_VERIFY、VALID、INVALID、ABORTED 或 UNDEFINED。（D20-new-001）
-- **事实 9：** 按周期复查价格/版本/许可/政策/链接并修订留痕：本页采用 无线 OTA 升级、签名与回滚 作为落地对象，示例值均标注条件（D20-new-001）
+- **事实 6：** ESP-IDF app 镜像头 magic 为 0xE9；esp_ota_end 会校验镜像并可能返回 ESP_ERR_OTA_VALIDATE_FAILED。（D20-new-001）
+- **事实 7：** 启用 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE 后，新固件首次启动处于 PENDING_VERIFY，必须调用 esp_ota_mark_app_valid_cancel_rollback 才算确认，否则重启回滚。（D20-new-001）
+- **事实 8：** esp_ota_get_state_partition 可返回 ESP_OTA_IMG_NEW、PENDING_VERIFY、VALID、INVALID、ABORTED 或 UNDEFINED。（D20-new-001）
+- **事实 9：** 按周期复查价格/版本/许可/政策/链接并修订留痕：本页采用无线 OTA 升级、签名与回滚作为落地对象，示例值均标注条件（D20-new-001）
 - **事实 10：** 种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）（D20-new-001）
 
-## 场景说明与限制条件：易变信息巡查：OTA 升级 R05 实战（D20-new-001）
+## 场景说明与限制条件：易变信息巡查：OTA 升级实战（D20-new-001）
 
-页面 D20-new-001 以 无线 OTA 升级、签名与回滚 为中心，不做范围外改动；主线 易变信息巡查，种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。（记录 S0331-6113/1） 把正常与异常现象都转为可判定条目，并保存到 无线 OTA 升级、签名与回滚 的证据目录；参数 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…。（记录 S0331-6113/2）
+页面 D20-new-001 以无线 OTA 升级、签名与回滚为中心，不做范围外改动；主线易变信息巡查，种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。（记录 S0331-6113/1） 把正常与异常现象都转为可判定条目，并保存到无线 OTA 升级、签名与回滚的证据目录；参数 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…。（记录 S0331-6113/2）
 
-现场记录要点：巡查频率：价格/条款 30–90 天，版本更新按发布节奏，链接每月检查。（D20-new-001）；填写时附上 D20-new-001 与编号 S0331-6113。 在 D20-new-001 的证据表中补一行：无法访问的链接标注状态并换官方镜像/存档，禁止静默删除。（D20-new-001）（编号 S0331-6113）。 对 D20-new-001 的验收而言，ESP-IDF app 镜像头 magic 为 0xE9；esp_ota_end() 会校验镜像并可能返回 ESP_ERR_OTA_VALIDATE_FAILED。（D20-new-001）；核对通过后登记 S0331-6113。
+现场记录要点：巡查频率：价格/条款 30–90 天，版本更新按发布节奏，链接每月检查。（D20-new-001）；填写时附上 D20-new-001 与编号 S0331-6113。在 D20-new-001 的证据表中补一行：无法访问的链接标注状态并换官方镜像/存档，禁止静默删除。（D20-new-001）（编号 S0331-6113）。对 D20-new-001 的验收而言，ESP-IDF app 镜像头 magic 为 0xE9；esp_ota_end 会校验镜像并可能返回 ESP_ERR_OTA_VALIDATE_FAILED。（D20-new-001）；核对通过后登记 S0331-6113。
 
-在执行记录中补充：启用 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE 后，新固件首次启动处于 PENDING_VERIFY，必须调用 esp_ota_mark_app_valid_cancel_rollback() 才算确认，否则重启回滚（补充：见「易变信息巡查：OTA 升级 R05 实战」）。（D20-new-001），并由 D20-new-001 的验收清单核对（S0331-6113）。 结合 无线 OTA 升级、签名与回滚 的现场条件，按周期复查价格/版本/许可/政策/链接并修订留痕：本页采用 无线 OTA 升级、签名与回滚 作为落地对象，示例值均标注条件（D20-new-001）；在 D20-new-001 中以 `python3 tools/volatile_patrol.py --older-than 60` 复验并登记 S0331-6113。 编号 S0331-6113（D20-new-001）的算例条件：CRC16=0x57DB，帧长 99 B，信号 -41 dBm，重试退避 2 s，预算 651+451 token（USD 0.000737）。
+在执行记录中补充：启用 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE 后，新固件首次启动处于 PENDING_VERIFY，必须调用 esp_ota_mark_app_valid_cancel_rollback 才算确认，否则重启回滚（补充：见「易变信息巡查：OTA 升级实战」）。（D20-new-001），并由 D20-new-001 的验收清单核对（S0331-6113）。结合无线 OTA 升级、签名与回滚的现场条件，按周期复查价格/版本/许可/政策/链接并修订留痕：本页采用无线 OTA 升级、签名与回滚作为落地对象，示例值均标注条件（D20-new-001）；在 D20-new-001 中以 `python3 tools/volatile_patrol.py --older-than 60` 复验并登记 S0331-6113。编号 S0331-6113（D20-new-001）的算例条件：CRC16=0x57DB，帧长 99 B，信号 -41 dBm，重试退避 2 s，预算 651+451 token（USD 0.000737）。
 
-把正常与异常现象都转为可判定条目，并保存到 无线 OTA 升级、签名与回滚 的证据目录；参数 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…（补充：见「易变信息巡查：OTA 升级 R05 实战」）。（记录 S0331-6113/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S0331-6113/4）
+把正常与异常现象都转为可判定条目，并保存到无线 OTA 升级、签名与回滚的证据目录；参数 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…（补充：见「易变信息巡查：OTA 升级实战」）。（记录 S0331-6113/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S0331-6113/4）
 
-复核清单第 D20-new-001 项：ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态 NEW→PENDING_VERIFY→VALID/ABORTED；HTTPS 证书校验与 SNTP 时间（编号 S0331-6113）。 把上述事实落到 无线 OTA 升级、签名与回滚 场景：HTTPS OTA 握手 0.5–2 s、下载 100 KB–2 MB 数秒到数十秒、擦除 4 KB 块 20–50 ms、重启切换 <2 s；失败回滚需一次重启，最终以 `python3 tools/volatile_patrol.py --older-than 60` 输出复核（D20-new-001 / S0331-6113）。 在 D20-new-001 的证据表中补一行：典型故障现象：OTA 返回 HTTP 404/证书错误（编号 S0331-6113）。 示例值核对行（D20-new-001 / S0331-6113）：99 B、CRC16=0x57DB、-41 dBm、退避 2 s、token 651/451、费用 USD 0.000737。
+复核清单第 D20-new-001 项：ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态 NEW→PENDING_VERIFY→VALID/ABORTED；HTTPS 证书校验与 SNTP 时间（编号 S0331-6113）。把上述事实落到无线 OTA 升级、签名与回滚场景：HTTPS OTA 握手 0.5–2 s、下载 100 KB–2 MB 数秒到数十秒、擦除 4 KB 块 20–50 ms、重启切换 <2 s；失败回滚需一次重启，最终以 `python3 tools/volatile_patrol.py --older-than 60` 输出复核（D20-new-001 / S0331-6113）。在 D20-new-001 的证据表中补一行：典型故障现象：OTA 返回 HTTP 404/证书错误（编号 S0331-6113）。示例值核对行（D20-new-001 / S0331-6113）：99 B、CRC16=0x57DB、-41 dBm、退避 2 s、token 651/451、费用 USD 0.000737。
 
-围绕「易变信息巡查：OTA 升级 R05 实战」（记录 D20-new-001），工程对象是 无线 OTA 升级、签名与回滚，本轮用 易变信息巡查 把现象、证据与验收拆成可复跑步骤，种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。（记录 S0331-6113/5） 记录 D20-new-001/S0331-6113 的示例参数：99 B 帧、0x57DB 校验、-41 dBm、2 s 退避、651/451 token（USD 0.000737）。 本页算例/预算口径：种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0331-6113/6）
+围绕「易变信息巡查：OTA 升级实战」（记录 D20-new-001），工程对象是无线 OTA 升级、签名与回滚，本轮用易变信息巡查把现象、证据与验收拆成可复跑步骤，种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。（记录 S0331-6113/5） 记录 D20-new-001/S0331-6113 的示例参数：99 B 帧、0x57DB 校验、-41 dBm、2 s 退避、651/451 token（USD 0.000737）。本页算例/预算口径：种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0331-6113/6）
 
-对 D20-new-001 的验收而言，典型故障现象：新固件启动崩溃后被回滚；核对通过后登记 S0331-6113。 从 无线 OTA 升级、签名与回滚 的观测点出发，日志样例：E (5100) esp_https_ota: Server certificate validation failed；D20-new-001 的复跑结果记入 S0331-6113。 对 D20-new-001 的验收而言，生成待查清单（上次核验日期排序）；核对通过后登记 S0331-6113。
+对 D20-new-001 的验收而言，典型故障现象：新固件启动崩溃后被回滚；核对通过后登记 S0331-6113。从无线 OTA 升级、签名与回滚的观测点出发，日志样例：E (5100) esp_https_ota: Server certificate validation failed；D20-new-001 的复跑结果记入 S0331-6113。对 D20-new-001 的验收而言，生成待查清单（上次核验日期排序）；核对通过后登记 S0331-6113。
 
 ## 落地步骤要点（8 条）（D20-new-001）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/volatile_patrol.py --older-than 60` 的退出码/摘要，再决定是否修改配置或代码。 记录 D20-new-001：对象 无线 OTA 升级、签名与回滚，方法 易变信息巡查，验收命令 `python3 tools/volatile_patrol.py --older-than 60`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 volatile-info-patrol，来源锚点 ESP-IDF OTA 升级文档，算例/预算 种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。
-3. **事实参数与口径。** 参数与寄存器以 esp_ota_get_state_partition() 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED… 为准，写清单位、位宽与条件（如 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…）；涉及写 1 清除/只读位需回读确认。 核验口径 D20-new-001：ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…；寄存器/字段 esp_ota_get_state_partition() 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D20-new-001：先执行 `python3 tools/volatile_patrol.py --older-than 60` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D20-new-001）：巡查清单有日期/结果；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：长期不复查沿用旧价格；次级风险：改了结论不留痕。两者都应写成反例/失败注入并加入回归集。 反例记录（D20-new-001）：长期不复查沿用旧价格；次级风险 改了结论不留痕。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D20-new-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D20-new-001）：下次重跑 `python3 tools/volatile_patrol.py --older-than 60`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/volatile_patrol.py --older-than 60` 的退出码/摘要，再决定是否修改配置或代码。记录 D20-new-001：对象无线 OTA 升级、签名与回滚，方法易变信息巡查，验收命令 `python3 tools/volatile_patrol.py --older-than 60`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 volatile-info-patrol，来源锚点 ESP-IDF OTA 升级文档，算例/预算种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737）。
+3. **事实参数与口径。** 参数与寄存器以 esp_ota_get_state_partition 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED… 为准，写清单位、位宽与条件（如 ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…）；涉及写 1 清除/只读位需回读确认。核验口径 D20-new-001：ESP-IDF 分区表 ota_0/ota_1/otadata；app 分区块 4 KB；镜像头 magic 0xE9；SHA-256 校验；签名 Secure Boot v2；回滚状态…；寄存器/字段 esp_ota_get_state_partition 状态：ESP_OTA_IMG_NEW / PENDING_VERIFY / VALID / INVALID / ABORTED / UNDEFINED…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D20-new-001：先执行 `python3 tools/volatile_patrol.py --older-than 60` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D20-new-001）：巡查清单有日期/结果；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：长期不复查沿用旧价格；次级风险：改了结论不留痕。两者都应写成反例/失败注入并加入回归集。反例记录（D20-new-001）：长期不复查沿用旧价格；次级风险改了结论不留痕。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D20-new-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D20-new-001）：下次重跑 `python3 tools/volatile_patrol.py --older-than 60`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D20-new-001）
 
-以下命令按 无线 OTA 升级、签名与回滚 与 易变信息巡查 的路径改写后执行，输出与版本需保存到证据目录（记录 D20-new-001）（补充：见「易变信息巡查：OTA 升级 R05 实战」）。
+以下命令按无线 OTA 升级、签名与回滚与易变信息巡查的路径改写后执行，输出与版本需保存到证据目录（记录 D20-new-001）（补充：见「易变信息巡查：OTA 升级实战」）。
 
 ```bash
 python3 tools/volatile_patrol.py --older-than 60
@@ -125,11 +124,11 @@ git diff --stat && git diff --check
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「易变信息巡查：OTA 升级 R05 实战」核对：HTTP 404/超时 | URL 路径/版本号错误或服务器不可达 | curl -I + 抓包 443 | 返回 200 且 Content-Length 与镜像大小一致 |
-| 检查维度 2 | 「易变信息巡查：OTA 升级 R05 实战」核对：证书校验失败 | 系统时间未同步或 CA 不匹配 | 串口时间日志 + openssl s_client | SNTP 已同步且证书链/主机名校验通过 |
-| 检查维度 3 | 「易变信息巡查：OTA 升级 R05 实战」核对：写完后版本未变 | boot 分区未设置或 otadata 未更新 | esp_ota_get_boot_partition + 分区表 | set_boot_partition 后重启进入新分区 |
-| 检查维度 4 | 「易变信息巡查：OTA 升级 R05 实战」核对：巡查清单有日期/结果 | 是否满足「巡查清单有日期/结果」 | 命令 `python3 tools/volatile_patrol.py… | 通过 / 需复核（D20-new-001） |
-| 检查维度 5 | 「易变信息巡查：OTA 升级 R05 实战」核对：差异修订留痕 | 是否满足「差异修订留痕」 | 命令 `python3 tools/volatile_patrol.py… | 通过 / 需复核（D20-new-001） |
+| 检查维度 1 | 「易变信息巡查：OTA 升级实战」核对：HTTP 404/超时 | URL 路径/版本号错误或服务器不可达 | curl -I + 抓包 443 | 返回 200 且 Content-Length 与镜像大小一致 |
+| 检查维度 2 | 「易变信息巡查：OTA 升级实战」核对：证书校验失败 | 系统时间未同步或 CA 不匹配 | 串口时间日志 + openssl s_client | SNTP 已同步且证书链/主机名校验通过 |
+| 检查维度 3 | 「易变信息巡查：OTA 升级实战」核对：写完后版本未变 | boot 分区未设置或 otadata 未更新 | esp_ota_get_boot_partition + 分区表 | set_boot_partition 后重启进入新分区 |
+| 检查维度 4 | 「易变信息巡查：OTA 升级实战」核对：巡查清单有日期/结果 | 是否满足「巡查清单有日期/结果」 | 命令 `python3 tools/volatile_patrol.py… | 通过 / 需复核（D20-new-001） |
+| 检查维度 5 | 「易变信息巡查：OTA 升级实战」核对：差异修订留痕 | 是否满足「差异修订留痕」 | 命令 `python3 tools/volatile_patrol.py… | 通过 / 需复核（D20-new-001） |
 
 ## 时间窗口与预算（D20-new-001）
 
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D20-new-001）
 
-- **误区 1：** 把「长期不复查沿用旧价格」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D20-new-001）。 纠正：改了结论不留痕（记录 D20-new-001）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF OTA 升级文档 的适用版本/章节需与 无线 OTA 升级、签名与回滚 匹配（D20-new-001）。 纠正：链接失效不处理（记录 D20-new-001）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 改了结论不留痕，必须保留失败输出与 diff（D20-new-001）。 纠正：把个人博客当官方来源（记录 D20-new-001）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737） 仅作口径说明，上板需仪器与环境记录（D20-new-001）。 纠正：OTA 分区大小小于新镜像或分区表未更新（记录 D20-new-001）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D20-new-001）。 纠正：HTTPS 服务器证书/时间校验失败（记录 D20-new-001）。
+- **误区 1：** 把「长期不复查沿用旧价格」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D20-new-001）。纠正：改了结论不留痕（记录 D20-new-001）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF OTA 升级文档的适用版本/章节需与无线 OTA 升级、签名与回滚匹配（D20-new-001）。纠正：链接失效不处理（记录 D20-new-001）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖改了结论不留痕，必须保留失败输出与 diff（D20-new-001）。纠正：把个人博客当官方来源（记录 D20-new-001）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 331 示例：帧长 99 B、CRC16=0x57DB、RSSI -41 dBm、退避 2 s、输入约 651 token/输出约 451 token（示例单价折算 USD 0.000737） 仅作口径说明，上板需仪器与环境记录（D20-new-001）。纠正：OTA 分区大小小于新镜像或分区表未更新（记录 D20-new-001）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D20-new-001）。纠正：HTTPS 服务器证书/时间校验失败（记录 D20-new-001）。
 
 ## 验收检查清单（D20-new-001）
 
@@ -158,14 +157,13 @@ git diff --stat && git diff --check
 - [ ] 从 N-1 升到 N 后重启运行新版本且版本号正确（D20-new-001）
 - [ ] 断网/断电注入后设备仍能回滚启动（D20-new-001）
 - [ ] 已保存 `python3 tools/volatile_patrol.py --older-than 60` 的原始输出、退出码与版本/日期（2026-12-16）（D20-new-001）
-- [ ] 已核对 ESP-IDF OTA 升级文档 的适用版本/章节并标注来源（D20-new-001）
+- [ ] 已核对 ESP-IDF OTA 升级文档的适用版本/章节并标注来源（D20-new-001）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D20-new-001）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D20-new-001）
 
 ## 相关条目（D20-new-001）
 
-- R05 配套深化页：[r05-deepen-001-volatile-info-patrol-failure-postmortem.md](r05-deepen-001-volatile-info-patrol-failure-postmortem.md)
-- R05 原位补强原页：[pitfalls.mdx](../pitfalls.mdx)
+- 配套深化页：[r05-deepen-001-volatile-info-patrol-failure-postmortem.md](r05-deepen-001-volatile-info-patrol-failure-postmortem.md)
 - 同模块关联：[r05-009-doc-revision-cadence.md](r05-009-doc-revision-cadence.md)
 - 跨模块阅读 D03：[r05-001-wifi-provision-prd.md](../d03-spec-driven/r05-001-wifi-provision-prd.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D20-new-001）
 
-以下来源用于「易变信息巡查：OTA 升级 R05 实战」R05 口径核对（记录 D20-new-001），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「易变信息巡查：OTA 升级实战」 口径核对（记录 D20-new-001），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF OTA 升级文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/ota.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/ota.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-001）
 - ESP-IDF 分区表文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/partition-tables.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/partition-tables.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-001）
@@ -182,3 +180,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_http_client 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_http_client.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_http_client.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-001）
 - ESP-IDF 系统时间文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/system_time.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/system_time.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-001）
 - RFC 9110 HTTP 语义：[https://www.rfc-editor.org/rfc/rfc9110.html](https://www.rfc-editor.org/rfc/rfc9110.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-001）
+
+---
+
+**上一篇**：[锂电池充电与保护场景下的文档来源同步与去重——证据链与可追溯性](./r04-deepen-012-source-sync-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[GNSS/NFC/ESP-NOW 外设联调场景下的工具版本变更应对](./r05-002-tool-version-change.md)

@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero 错误码速查表：PWM 互补输出与死区（定位与恢复）（Raspberry Pi CM4 · R04-015）"
-description: "树莓派 3/4/5/Zero 错误码速查表：PWM 互补输出与死区（定位与恢复）；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 错误码速查表：PWM 互补输出与死区（定位与恢复）（Raspberry Pi CM4）"
+description: "树莓派 3/4/5/Zero 错误码速查表：PWM 互补输出与死区（定位与恢复）；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "rpi"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi CM4 / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 错误码速查表：PWM 互补输出与死区（定位与恢复）（Raspberry Pi CM4 · R04-015）
+# 树莓派 3/4/5/Zero 错误码速查表：PWM 互补输出与死区（定位与恢复）（Raspberry Pi CM4）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-015 ｜ **本页**：R04-015-rpi-error-pwm
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,21 +35,21 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 PWM/定时输出：树莓派 40-pin 排针有 2 路硬件 PWM（GPIO18/PWM0、GPIO19/PWM1，按板型/内核与 Python 库设定），Pi 5 经 RP1 提供 PWM；也可用软件 PWM（精度受调度影响）或 PCA9685 I2C 扩展 16 路硬件 PWM
 - 表型/平台组：错误码（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本篇编号：R04-015-rpi-error-pwm
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜PWM 互补输出与死区（定位与恢复）**：树莓派 3/4/5/Zero（适用 Raspberry Pi CM4）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「PWM 互补输出与死区（定位与恢复）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-015-rpi-error-pwm。
+1. **主题定位与适用范围｜PWM 互补输出与死区（定位与恢复）**：树莓派 3/4/5/Zero（适用 Raspberry Pi CM4）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「PWM 互补输出与死区（定位与恢复）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **PWM 互补输出与死区（定位与恢复）｜错误域与排查总览**：树莓派 3/4/5/Zero（Raspberry Pi CM4）在 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 下排查「PWM 互补输出与死区（定位与恢复）」时，先区分硬件接线/电平、设定寄存器、时钟/分频、中断/DMA 与软件算法五类；也可用软件 PWM（精度受调度影响）或 PCA9685 I2C 扩展 16 路硬件 PWM；入口错误：舵机抖动（软件 PWM 受调度影响或 5V 供电不足）。
 3. **PWM 互补输出与死区（定位与恢复）｜典型错误与触发条件**：舵机抖动（软件 PWM 受调度影响或 5V 供电不足）；PCA9685 无输出（I2C 地址/供电/使能位/频率设定错）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
-4. **PWM 互补输出与死区（定位与恢复）｜状态与寄存器定位**：设定前排查 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 与 PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） 的状态/错误标志；RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库）、PCA9685 I2C（i2cdetect -y 1，地址 0x40） 需回读；GPIO18/19 与 I2S/其他 overlay 冲突。
+4. **PWM 互补输出与死区（定位与恢复）｜状态与寄存器定位**：设定前排查占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 与 PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） 的状态/错误标志；RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库）、PCA9685 I2C（i2cdetect -y 1，地址 0x40） 需回读；GPIO18/19 与 I2S/其他 overlay 冲突。
 5. **PWM 互补输出与死区（定位与恢复）｜电气与接线排查**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；软件 PWM 受 Linux 调度影响，不适合高频/高精度。先断电查短路/断路/上拉/续流/共地，再上电量测 ADC 输入、PWM 输出、电源轨与电机端波形。
-6. **PWM 互补输出与死区（定位与恢复）｜时钟/分频/采样时间比对**：设备树 pwm 节点与 pinctrl 与 gpioinfo 查看 GPIO18/19 占用 相应的时钟源/分频/量程按数据手册重算；GPIO18/19 与 I2S/其他 overlay 冲突 常由时钟误差、预分频或晶振负载电容引起。
+6. **PWM 互补输出与死区（定位与恢复）｜时钟/分频/采样时间比对**：设备树 pwm 节点与 pinctrl 与 gpioinfo 查看 GPIO18/19 占用相应的时钟源/分频/量程按数据手册重算；GPIO18/19 与 I2S/其他 overlay 冲突常由时钟误差、预分频或晶振负载电容引起。
 7. **PWM 互补输出与死区（定位与恢复）｜中断/DMA/标志清除边界**：/sys/class/pwm 为空（dtoverlay 未设定/内核无 PWM 驱动）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **PWM 互补输出与死区（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入）；电源/低功耗：RTC 时间丢失（RTC 电池未装/未使能）；电机/执行器：编码器丢步（无上拉/去抖/中断处理延迟）；电池/充电管理：电量计读数偏差（I2C 地址/分流电阻/校准寄存器）；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **PWM 互补输出与死区（定位与恢复）｜定位命令与日志**：dtc -I fs -O dts /proc/device-tree > board.dts；ls /sys/class/pwm/；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **PWM 互补输出与死区（定位与恢复）｜修复步骤（按顺序）**：先核实供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **PWM 互补输出与死区（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 舵机抖动（软件 PWM 受调度影响或 5V 供电不足） 是否仍存在、gpioinfo 参数是否变化，并对比修改前后寄存器/波形。
+11. **PWM 互补输出与死区（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验舵机抖动（软件 PWM 受调度影响或 5V 供电不足） 是否仍存在、gpioinfo 参数是否变化，并对比修改前后寄存器/波形。
 12. **PWM 互补输出与死区（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；基于 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节） 与 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -60,14 +58,14 @@ sources:
 | --- | --- | --- | --- |
 | 舵机抖动（软件 PWM 受调度影响或 5V 供电不足） | 通道/参考配置不匹配（PWM 互补输出与死区（定位与恢复）） | 查 RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库） 与日志；dtc -I fs -O dts /proc/device-tree > board.dts | 先查接线与电平；PCA9685 外接（I2C1 GPIO2/GPIO3，16 路 12 位 PWM） |
 | PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | 供电/去耦/地回流问题（PWM 互补输出与死区（定位与恢复）） | 查 PCA9685 I2C（i2cdetect -y 1，地址 0x40） 与日志；ls /sys/class/pwm/ | 回读状态寄存器；GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） |
-| GPIO18/19 与 I2S/其他 overlay 冲突 | 时钟/预分频/采样时间误差（PWM 互补输出与死区（定位与恢复）） | 查 设备树 pwm 节点与 pinctrl 与日志；gpiodetect | 重算时钟/分频；GND（Pin6/9/14/20/25/30/34/39） |
+| GPIO18/19 与 I2S/其他 overlay 冲突 | 时钟/预分频/采样时间误差（PWM 互补输出与死区（定位与恢复）） | 查设备树 pwm 节点与 pinctrl 与日志；gpiodetect | 重算时钟/分频；GND（Pin6/9/14/20/25/30/34/39） |
 | /sys/class/pwm 为空（dtoverlay 未配置/内核无 PWM 驱动） | 标志未清/FIFO 溢出（PWM 互补输出与死区（定位与恢复）） | 查 /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与日志；gpioinfo | 清标志后重测；GPIO18（Pin12，PWM0） |
 | PWM 无输出（pwm 未 export/enable=0 或引脚被占用） | 引脚复用/驱动配置错（PWM 互补输出与死区（定位与恢复）） | 查 /boot/firmware/config.txt（dtoverlay=pwm-2chan 等） 与日志；gpioget -c gpiochip0 17 | 对照勘误与手册；GPIO19（Pin35，PWM1） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-015 · 树莓派 3/4/5/Zero · PWM 子系统 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · PWM 子系统 | 核验日期 2026-12-16
 # 主题: PWM 互补输出与死区（定位与恢复） | 适用: Raspberry Pi CM4
 ls /sys/class/pwm/
 CHIP=$(ls /sys/class/pwm/ | grep pwmchip | head -1)
@@ -80,80 +78,80 @@ echo 1 > /sys/class/pwm/$CHIP/pwm0/enable
 
 ## 使用与核验建议
 
-处理 树莓派 3/4/5/Zero（Raspberry Pi CM4）的「PWM 互补输出与死区（定位与恢复）」时，把 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 作为入口、PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-015 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-015-rpi-error-pwm）。
+处理树莓派 3/4/5/Zero（Raspberry Pi CM4）的「PWM 互补输出与死区（定位与恢复）」时，把占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 作为入口、PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 舵机抖动（软件 PWM 受调度影响或 5V 供电不足）（本篇 R04-015-rpi-error-pwm 观察项）。
-- PCA9685 无输出（I2C 地址/供电/使能位/频率设置错）（本篇 R04-015-rpi-error-pwm 观察项）。
-- GPIO18/19 与 I2S/其他 overlay 冲突（本篇 R04-015-rpi-error-pwm 观察项）。
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 的驱动能力/上下拉/耐压按本篇数据手册比对，实板异常先断开负载量测。（本篇 R04-015-rpi-error-pwm）
-- 版本边界：R04-015-rpi-error-pwm 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 舵机抖动（软件 PWM 受调度影响或 5V 供电不足）（本篇观察项）。
+- PCA9685 无输出（I2C 地址/供电/使能位/频率设置错）（本篇观察项）。
+- GPIO18/19 与 I2S/其他 overlay 冲突（本篇观察项）。
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 的驱动能力/上下拉/耐压按本篇数据手册比对，实板异常先断开负载量测。（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-015-rpi-error-pwm 迁移前先复核「PWM 互补输出与死区（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 与 PCA9685 无输出（I2C 地址/供电/使能位/频率设置错）），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先复核「PWM 互补输出与死区（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 与 PCA9685 无输出（I2C 地址/供电/使能位/频率设置错）），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-015）
+## 模拟/功率实作任务单
 
-- 任务 A（Raspberry Pi CM4）：围绕「PWM 互补输出与死区（定位与恢复）」在 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 上搭建最小复验，记录 `raspi-gpio get 18（旧 Pi）` 的输出，并比对 `PCA9685 I2C（i2cdetect -y 1，地址 0x40）` 的读回值。
-- 任务 B：以 PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） 作交叉比对，对照 `设备树 pwm 节点与 pinctrl` 与 `GPIO12/GPIO13（PWM 备用，按板型/内核，需设定）` 比对波形、电平与状态标志，记录 R04-015 实测数据。
+- 任务 A（Raspberry Pi CM4）：围绕「PWM 互补输出与死区（定位与恢复）」在占空比/周期写 EINVAL（顺序错或 duty_cycle>period） 上搭建最小复验，记录 `raspi-gpio get 18（旧 Pi）` 的输出，并比对 `PCA9685 I2C（i2cdetect -y 1，地址 0x40）` 的读回值。
+- 任务 B：以 PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） 作交叉比对，对照 `设备树 pwm 节点与 pinctrl` 与 `GPIO12/GPIO13（PWM 备用，按板型/内核，需设定）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「舵机抖动（软件 PWM 受调度影响或 5V 供电不足）」边界场景，按本页定位步骤排查并用 `ls /sys/class/pwm/` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-015｜本页 R04-015-rpi-error-pwm｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-015 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
 # 主题: PWM 互补输出与死区（定位与恢复） | 域: PWM/定时输出 | 焦点: 占空比/周期写 EINVAL（顺序错或 duty_cycle>period）
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
-echo 'verify R04-015 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO12/GPIO13（PWM 备用，按板型/内核，需配置）；GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） | 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） / PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） 复用与电平/量程核对 | R04-015-P872 |
-| 寄存器与标志 | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; / dtoverlay=pwm,pin=18,func=2 / pwm-2chan | 示例配置值 0x14；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R04-015-R524 |
-| 时序/功率参数（示例） | PWM 示例 150 Hz；占空比 85%；采样周期 31 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-015-T933 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2874 mV；PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | 断电检查接线与极性后重试并记录波形 | R04-015-E441 |
-| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Raspberry Pi CM4；保留日志/波形/寄存器读回 | R04-015-C788 |
+| 本页引脚组合 | GPIO12/GPIO13（PWM 备用，按板型/内核，需配置）；GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） | 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） / PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） 复用与电平/量程核对 | |
+| 寄存器与标志 | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; / dtoverlay=pwm,pin=18,func=2 / pwm-2chan | 示例配置值 0x14；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/功率参数（示例） | PWM 示例 150 Hz；占空比 85%；采样周期 31 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2874 mV；PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Raspberry Pi CM4；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：GPIO12/GPIO13（PWM 备用，按板型/内核，需设定） → /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; → PCA9685 无输出（I2C 地址/供电/使能位/频率设定错） → `gpionotify -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-015-rpi-pwm-8310；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-015-rpi-error-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 占空比/周期写 EINVAL（顺序错或 duty_cycle>period）。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点占空比/周期写 EINVAL（顺序错或 duty_cycle>period）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 配置 period/duty_cycle/enable=1 | PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | R04-015-rpi-error-pwm-S1-2640 |
-| 快照 2（PWM/定时输出） | GND（Pin6/9/14/20/25/30/34/39） | /boot/firmware/config.txt（dtoverlay=pwm-2chan 等） | gpioinfo 查看 GPIO18/19 占用 | GPIO18/19 与 I2S/其他 overlay 冲突 | R04-015-rpi-error-pwm-S2-7427 |
-| 快照 3（PWM/定时输出） | GPIO18（Pin12，PWM0） | dtoverlay=pwm,pin=18,func=2 / pwm-2chan | i2cdetect -y 1 查找 PCA9685 | /sys/class/pwm 为空（dtoverlay 未配置/内核无 PWM 驱动） | R04-015-rpi-error-pwm-S3-3670 |
-| 快照 4（PWM/定时输出） | GPIO19（Pin35，PWM1） | RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库） | 示波器/逻辑分析仪测 GPIO18/19 波形 | PWM 无输出（pwm 未 export/enable=0 或引脚被占用） | R04-015-rpi-error-pwm-S4-9757 |
-| 快照 5（PWM/定时输出） | GPIO12/GPIO13（PWM 备用，按板型/内核，需配置） | PCA9685 I2C（i2cdetect -y 1，地址 0x40） | ls /sys/class/pwm/（确认 pwmchip 存在） | 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） | R04-015-rpi-error-pwm-S5-4822 |
-| 快照 6（PWM/定时输出） | PCA9685 外接（I2C1 GPIO2/GPIO3，16 路 12 位 PWM） | 设备树 pwm 节点与 pinctrl | echo 0 > /sys/class/pwm/pwmchip0/export | 舵机抖动（软件 PWM 受调度影响或 5V 供电不足） | R04-015-rpi-error-pwm-S6-7109 |
-| 快照 7（PWM/定时输出） | GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 配置 period/duty_cycle/enable=1 | PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | R04-015-rpi-error-pwm-S7-8469 |
-| 快照 8（PWM/定时输出） | GND（Pin6/9/14/20/25/30/34/39） | /boot/firmware/config.txt（dtoverlay=pwm-2chan 等） | gpioinfo 查看 GPIO18/19 占用 | GPIO18/19 与 I2S/其他 overlay 冲突 | R04-015-rpi-error-pwm-S8-8180 |
-| 快照 9（PWM/定时输出） | GPIO18（Pin12，PWM0） | dtoverlay=pwm,pin=18,func=2 / pwm-2chan | i2cdetect -y 1 查找 PCA9685 | /sys/class/pwm 为空（dtoverlay 未配置/内核无 PWM 驱动） | R04-015-rpi-error-pwm-S9-2641 |
-| 快照 10（PWM/定时输出） | GPIO19（Pin35，PWM1） | RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库） | 示波器/逻辑分析仪测 GPIO18/19 波形 | PWM 无输出（pwm 未 export/enable=0 或引脚被占用） | R04-015-rpi-error-pwm-S10-8457 |
+| 快照 1（PWM/定时输出） | GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 配置 period/duty_cycle/enable=1 | PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | |
+| 快照 2（PWM/定时输出） | GND（Pin6/9/14/20/25/30/34/39） | /boot/firmware/config.txt（dtoverlay=pwm-2chan 等） | gpioinfo 查看 GPIO18/19 占用 | GPIO18/19 与 I2S/其他 overlay 冲突 | |
+| 快照 3（PWM/定时输出） | GPIO18（Pin12，PWM0） | dtoverlay=pwm,pin=18,func=2 / pwm-2chan | i2cdetect -y 1 查找 PCA9685 | /sys/class/pwm 为空（dtoverlay 未配置/内核无 PWM 驱动） | |
+| 快照 4（PWM/定时输出） | GPIO19（Pin35，PWM1） | RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库） | 示波器/逻辑分析仪测 GPIO18/19 波形 | PWM 无输出（pwm 未 export/enable=0 或引脚被占用） | |
+| 快照 5（PWM/定时输出） | GPIO12/GPIO13（PWM 备用，按板型/内核，需配置） | PCA9685 I2C（i2cdetect -y 1，地址 0x40） | ls /sys/class/pwm/（确认 pwmchip 存在） | 占空比/周期写 EINVAL（顺序错或 duty_cycle>period） | |
+| 快照 6（PWM/定时输出） | PCA9685 外接（I2C1 GPIO2/GPIO3，16 路 12 位 PWM） | 设备树 pwm 节点与 pinctrl | echo 0 > /sys/class/pwm/pwmchip0/export | 舵机抖动（软件 PWM 受调度影响或 5V 供电不足） | |
+| 快照 7（PWM/定时输出） | GPIO4/GPIO17 等普通 GPIO（软件 PWM/使能，3.3V） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 配置 period/duty_cycle/enable=1 | PCA9685 无输出（I2C 地址/供电/使能位/频率配置错） | |
+| 快照 8（PWM/定时输出） | GND（Pin6/9/14/20/25/30/34/39） | /boot/firmware/config.txt（dtoverlay=pwm-2chan 等） | gpioinfo 查看 GPIO18/19 占用 | GPIO18/19 与 I2S/其他 overlay 冲突 | |
+| 快照 9（PWM/定时输出） | GPIO18（Pin12，PWM0） | dtoverlay=pwm,pin=18,func=2 / pwm-2chan | i2cdetect -y 1 查找 PCA9685 | /sys/class/pwm 为空（dtoverlay 未配置/内核无 PWM 驱动） | |
+| 快照 10（PWM/定时输出） | GPIO19（Pin35，PWM1） | RPi.GPIO / gpiozero / lgpio PWM 输出（用户态库） | 示波器/逻辑分析仪测 GPIO18/19 波形 | PWM 无输出（pwm 未 export/enable=0 或引脚被占用） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 4 PSC=3 ARR=3707 CCR=145 0x7B` | PWM 频率/占空比计算模板 | R04-015-V971 |
-| V2 | `TIM/CH 3 PSC=53 ARR=3894 CCR=898 0xCB` | PWM 频率/占空比计算模板 | R04-015-V800 |
-| V3 | `TIM/CH 1 PSC=48 ARR=4947 CCR=1081 0x7C` | PWM 频率/占空比计算模板 | R04-015-V881 |
-| V4 | `TIM/CH 4 PSC=13 ARR=3630 CCR=1068 0x20` | PWM 频率/占空比计算模板 | R04-015-V793 |
-| V5 | `TIM/CH 1 PSC=40 ARR=3317 CCR=321 0xE6` | PWM 频率/占空比计算模板 | R04-015-V604 |
-| V6 | `TIM/CH 4 PSC=47 ARR=3470 CCR=1458 0x6A` | PWM 频率/占空比计算模板 | R04-015-V167 |
-| V7 | `TIM/CH 3 PSC=8 ARR=3107 CCR=1287 0x73` | PWM 频率/占空比计算模板 | R04-015-V364 |
-| V8 | `TIM/CH 4 PSC=29 ARR=2336 CCR=376 0x35` | PWM 频率/占空比计算模板 | R04-015-V537 |
-| V9 | `TIM/CH 1 PSC=26 ARR=825 CCR=217 0xBD` | PWM 频率/占空比计算模板 | R04-015-V749 |
-| V10 | `TIM/CH 2 PSC=51 ARR=966 CCR=547 0xFC` | PWM 频率/占空比计算模板 | R04-015-V594 |
+| V1 | `TIM/CH 4 PSC=3 ARR=3707 CCR=145 0x7B` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 3 PSC=53 ARR=3894 CCR=898 0xCB` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 1 PSC=48 ARR=4947 CCR=1081 0x7C` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 4 PSC=13 ARR=3630 CCR=1068 0x20` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 1 PSC=40 ARR=3317 CCR=321 0xE6` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 4 PSC=47 ARR=3470 CCR=1458 0x6A` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 3 PSC=8 ARR=3107 CCR=1287 0x73` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 4 PSC=29 ARR=2336 CCR=376 0x35` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 1 PSC=26 ARR=825 CCR=217 0xBD` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 2 PSC=51 ARR=966 CCR=547 0xFC` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -162,7 +160,7 @@ echo 'verify R04-015 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R04-015-rpi-error-pwm）：适用 Raspberry Pi CM4，主题「PWM 互补输出与死区（定位与恢复）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi CM4，主题「PWM 互补输出与死区（定位与恢复）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -171,5 +169,9 @@ echo 'verify R04-015 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-016（同系列同表型）](./r04-rpi-error-016.md)
-- [上一轮同类速查表 R03](./r03-rpi-error-015.md)
+- [相关速查表：（同系列同表型）](./r04-rpi-error-016.md)
+- [上一轮同类速查表](./r03-rpi-error-015.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 错误码速查表：PWM 频率与占空比计算（定位与恢复）（Raspbe](./r04-rpi-error-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 错误码速查表：PWM 舵机 50Hz 控制（定位与恢复）（Rasp](./r04-rpi-error-016.md)

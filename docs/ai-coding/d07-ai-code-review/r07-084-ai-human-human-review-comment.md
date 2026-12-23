@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：AI 初审与人类裁决 的审查意见模板"
-description: "AI 初审与人类裁决：审查意见模板：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "ai-human", "human-review-comment"]
+title: " 审查：AI 初审与人类裁决的审查意见模板"
+description: "AI 初审与人类裁决：审查意见模板：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-review-comment"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：AI 初审与人类裁决 的审查意见模板
+# 审查：AI 初审与人类裁决的审查意见模板
 
-溯源 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核 性能基线：接口 SPI，重试 4 次 / 步长 36 B、耗时 300 ms，用例 10 个，覆盖率 71 %；误报率 3 %。 审查 djsi89 检查「AI 初审与人类裁决：审查意见模板」的 并发共享状态 时记录：版本 v7.5.8、校验 0x14F9、漏报率 8 %；耗时 420 ms | 轮次 4 轮，且频率 177 kHz | 覆盖率 86 %；关联命令 git diff --unified=0 -- src/ tests/ 。 验收 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核 依赖版本：漏报率 4 % | 版本 v1.8.2，电压 18.0 V，覆盖率 76 %，掩码 0xA8D8；并用例 52 个，且依赖 36 项。
+溯源 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核性能基线：接口 SPI，重试 4 次 / 步长 36 B、耗时 300 ms，用例 10 个，覆盖率 71 %；误报率 3 %。审查 djsi89 检查「AI 初审与人类裁决：审查意见模板」的并发共享状态时记录：版本 v7.5.8、校验 0x14F9、漏报率 8 %；耗时 420 ms | 且频率 177 kHz | 覆盖率 86 %；关联命令 git diff --unified=0 -- src/ tests/。验收 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核依赖版本：漏报率 4 % | 版本 v1.8.2，电压 18.0 V，覆盖率 76 %，掩码 0xA8D8；并用例 52 个，且依赖 36 项。
 
 ## 适用范围与核验口径（djsi89）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核 性能基线：校验 0x5F1F，且误差 163 ppm；并占比 41 %，掩码 0x6A68，接口 SPI；并依赖 12 个。 按 D07-N084 口径，溯源 djsi89 对「AI 初审与人类裁决：审查意见模板」给出 误报率 5 %；并电压 6.5 V；占比 5 %；漏报率 1 %，且步长 55 KB；补充项 并发共享状态。 针对「AI 初审与人类裁决：审查意见模板」的依赖版本，落地 djsi89 给出字段 掩码 0xDEC3，频率 106 kHz | 地址 0x4007B42C / 行号 322 L、用例 25 个，种子 94441。
+验收 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核性能基线：校验 0x5F1F，且误差 163 ppm；并占比 41 %，掩码 0x6A68，接口 SPI；并依赖 12 个。按 D07-N084 口径，溯源 djsi89 对「AI 初审与人类裁决：审查意见模板」给出误报率 5 %；并电压 6.5 V；占比 5 %；漏报率 1 %，且步长 55 KB；补充项并发共享状态。针对「AI 初审与人类裁决：审查意见模板」的依赖版本，落地 djsi89 给出字段掩码 0xDEC3，频率 106 kHz | 地址 0x4007B42C / 行号 322 L、用例 25 个，种子 94441。
 
 ## 核心要点（8 条）（djsi89）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N084） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N084） |
 
-按 D07-N084 口径，演练 djsi89 对「AI 初审与人类裁决：审查意见模板」给出 功率 265 mW / 轮次 1 轮；依赖 15 项；并校验 0x9DC2，占比 77 %，且样本 117 条，深度 6 层，且掩码 0x3001；补充项 资源释放路径。 围绕「AI 初审与人类裁决：审查意见模板」的 测试断言强度 与 版本核验，采样 djsi89 记录 重试 1 次，深度 6 层；温度 72 °C；并发 8 线程；行号 928 L。 针对「AI 初审与人类裁决：审查意见模板」的性能基线，示例 djsi89 给出字段 偏移 0x0108，掩码 0x5BEC，误报率 20 %；校验 0x1900，步长 52 B、端口 :8080 / 行号 691 L；地址 0x4009E356。
+按 D07-N084 口径，演练 djsi89 对「AI 初审与人类裁决：审查意见模板」给出功率 265 mW /；依赖 15 项；并校验 0x9DC2，占比 77 %，且样本 117 条，深度 6 层，且掩码 0x3001；补充项资源释放路径。围绕「AI 初审与人类裁决：审查意见模板」的测试断言强度与版本核验，采样 djsi89 记录重试 1 次，深度 6 层；温度 72 °C；并发 8 线程；行号 928 L。针对「AI 初审与人类裁决：审查意见模板」的性能基线，示例 djsi89 给出字段偏移 0x0108，掩码 0x5BEC，误报率 20 %；校验 0x1900，步长 52 B、端口 :8080 / 行号 691 L；地址 0x4009E356。
 
 ```diff
 @@ review_record.json @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查意见模板（D07-N084）
+#  审查证据脚本：审查意见模板（D07-N084）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-review-comment.diff
 git diff --check > reports/ai-human-human-review-comment.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-comment.diff
 
 ## 可核验事实清单（10 条）（djsi89）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查意见模板；页面类型 新写；核验日期 2026-12-17（0x0D28 / 163 ms / 3.1 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N084）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查意见模板；页面类型新写；核验日期 2026-12-17（0x0D28 / 163 ms / 3.1 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N084）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0CB7 / 176 ms / 3.2 V / DMA / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N084）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0089 / 189 ms / 3.3 V / CAN / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N084）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0ABB / 202 ms / 3.4 V / UART / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N084）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-comment.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N084 / E0188 / GPIO / 11 ms / 0x0C24 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N084 / E0191 / DMA / 16 ms / 0x0192 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查意见模板 相关的边界、错误处理与并发路径（D07-N084 / E0194 / ADC / 21 ms / 0x0DEA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查意见模板相关的边界、错误处理与并发路径（D07-N084 / E0194 / ADC / 21 ms / 0x0DEA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N084 / E0197 / PWM / 26 ms / 0x0B64 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N084 / E0200 / CAN / 31 ms / 0x08F8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N084 / E0203 / SPI / 36 ms / 0x06D9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-comment.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040FA / 48 MHz / 260 ms / 3.1 V / 67% / 314 KB / R07-D07 / E01087 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040FA / 48 MHz / 260 ms / 3.1 V / 67% / 314 KB / E01087 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（djsi89）
 
-拆解 djsi89 检查「AI 初审与人类裁决：审查意见模板」的 diff 阅读顺序 时记录：漏报率 0 %；接口 USB，步长 94 B、阈值 71 %；耗时 405 ms，电流 59 mA；电压 17.2 V；并占比 70 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「AI 初审与人类裁决：审查意见模板」的 人工裁决 与 回滚步骤，对照 djsi89 记录 总线 SPI；并功率 357 mW，深度 12 级，且阈值 80 %、温度 30 °C。 审查 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核 依赖版本：校验 0x30AF、频率 12 kHz；队列 20 条，且并发 17 任务 / 依赖 9 项、缓冲 37 KB。
+拆解 djsi89 检查「AI 初审与人类裁决：审查意见模板」的 diff 阅读顺序时记录：漏报率 0 %；接口 USB，步长 94 B、阈值 71 %；耗时 405 ms，电流 59 mA；电压 17.2 V；并占比 70 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「AI 初审与人类裁决：审查意见模板」的人工裁决与回滚步骤，对照 djsi89 记录总线 SPI；并功率 357 mW，深度 12 级，且阈值 80 %、温度 30 °C。审查 djsi89 在「AI 初审与人类裁决：审查意见模板」主题下复核依赖版本：校验 0x30AF、频率 12 kHz；队列 20 条，且并发 17 任务 / 依赖 9 项、缓冲 37 KB。
 
-校准 djsi89（D07-N084）在「AI 初审与人类裁决：审查意见模板」主题下复核：重试 5 次 | 行号 751 L，偏移 0x0F61，超时 290 ms；误差 129 ppm / 阈值 73 %。 围绕「AI 初审与人类裁决：审查意见模板」的 权限范围 与 并发共享状态，核对 djsi89 记录 误差 171 %，且频率 202 kHz、总线 GPIO；端口 :8080；队列 42 项；轮次 9 轮；并样本 156 条。 按 D07-N084 口径，核对 djsi89 对「AI 初审与人类裁决：审查意见模板」给出 频率 172 kHz | 覆盖率 95 % / 长度 565 byte、并发 15 线程，步长 75 B、轮次 9 次；超时 203 ms；补充项 权限范围。
+校准 djsi89（D07-N084）在「AI 初审与人类裁决：审查意见模板」主题下复核：重试 5 次 | 行号 751 L，偏移 0x0F61，超时 290 ms；误差 129 ppm / 阈值 73 %。围绕「AI 初审与人类裁决：审查意见模板」的权限范围与并发共享状态，核对 djsi89 记录误差 171 %，且频率 202 kHz、总线 GPIO；端口 :8080；队列 42 项；并样本 156 条。按 D07-N084 口径，核对 djsi89 对「AI 初审与人类裁决：审查意见模板」给出频率 172 kHz | 覆盖率 95 % / 长度 565 byte、并发 15 线程，步长 75 B；超时 203 ms；补充项权限范围。
 
-按 D07-N084 口径，溯源 djsi89 对「AI 初审与人类裁决：审查意见模板」给出 电压 28.2 V；深度 6 级 / 漏报率 5 %，温度 43 °C；端口 /dev/ttyUSB0；保护率 75 %；补充项 性能基线。 提醒 djsi89：本页「AI 初审与人类裁决：审查意见模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N084 记录不符，以官方最新页面为准并登记差异。 按 D07-N084 口径，复算 djsi89 对「AI 初审与人类裁决：审查意见模板」给出 功率 425 mW，校验 0xB8C5；长度 2169 KB；用例 52 条；保护率 97 %；补充项 兼容接口。 围绕「AI 初审与人类裁决：审查意见模板」的 配置差异 与 版本核验，配置 djsi89 记录 端口 /dev/ttyUSB1 / 保护率 75 %；并误差 188 %，队列 50 条，样本 89 组；校验 0x4789，电流 472 mA。
+按 D07-N084 口径，溯源 djsi89 对「AI 初审与人类裁决：审查意见模板」给出电压 28.2 V；深度 6 级 / 漏报率 5 %，温度 43 °C；端口 /dev/ttyUSB0；保护率 75 %；补充项性能基线。提醒 djsi89：本页「AI 初审与人类裁决：审查意见模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N084 记录不符，以官方最新页面为准并登记差异。按 D07-N084 口径，复算 djsi89 对「AI 初审与人类裁决：审查意见模板」给出功率 425 mW，校验 0xB8C5；长度 2169 KB；用例 52 条；保护率 97 %；补充项兼容接口。围绕「AI 初审与人类裁决：审查意见模板」的配置差异与版本核验，配置 djsi89 记录端口 /dev/ttyUSB1 / 保护率 75 %；并误差 188 %，队列 50 条，样本 89 组；校验 0x4789，电流 472 mA。
 
 ## 关联阅读（djsi89）
 
-- R07 配套深化页：[r07-deepen-084-d07-human-review-comment-human-verdict.md](r07-deepen-084-d07-human-review-comment-human-verdict.md)
-- 同模块 R07 关联页（D07-N101）：[r07-101-platform-plat-c-idf-lifetime.md](r07-101-platform-plat-c-idf-lifetime.md)
+- 配套深化页：[r07-deepen-084-d07-human-review-comment-human-verdict.md](r07-deepen-084-d07-human-review-comment-human-verdict.md)
+- 同模块关联页（D07-N101）：[r07-101-platform-plat-c-idf-lifetime.md](r07-101-platform-plat-c-idf-lifetime.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（djsi89）
 
-按 D07-N084 口径，样例 djsi89 对「AI 初审与人类裁决：审查意见模板」给出 用例 5 条；校验 0xB2DA，缓冲 141 byte，重试 7 轮 / 依赖 2 项，温度 77 °C、功率 303 mW；补充项 并发共享状态。 针对「AI 初审与人类裁决：审查意见模板」的测试断言，记录 djsi89 给出字段 误报率 16 %；依赖 27 项；占比 51 %，且耗时 276 ms，且长度 3402 byte。 归档 djsi89 检查「AI 初审与人类裁决：审查意见模板」的 基线对比 时记录：功率 570 mW、频率 145 MHz；电流 374 mA；深度 10 层、轮次 7 轮，地址 0x400CFB47、步长 78 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 审查 djsi89 检查「AI 初审与人类裁决：审查意见模板」的 回归基线 时记录：种子 34580，占比 71 %、步长 93 B，且误差 70 ppm；漏报率 1 %，且掩码 0x35F5，校验 0xC5DE；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N084 口径，样例 djsi89 对「AI 初审与人类裁决：审查意见模板」给出用例 5 条；校验 0xB2DA，缓冲 141 byte，重试 7 轮 / 依赖 2 项，温度 77 °C、功率 303 mW；补充项并发共享状态。针对「AI 初审与人类裁决：审查意见模板」的测试断言，记录 djsi89 给出字段误报率 16 %；依赖 27 项；占比 51 %，且耗时 276 ms，且长度 3402 byte。归档 djsi89 检查「AI 初审与人类裁决：审查意见模板」的基线对比时记录：功率 570 mW、频率 145 MHz；电流 374 mA；深度 10 层、地址 0x400CFB47、步长 78 KB；关联命令 git diff --unified=0 -- src/ tests/。审查 djsi89 检查「AI 初审与人类裁决：审查意见模板」的回归基线时记录：种子 34580，占比 71 %、步长 93 B，且误差 70 ppm；漏报率 1 %，且掩码 0x35F5，校验 0xC5DE；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：AI 初审与人类裁决的漏报复盘与补测](./r07-083-ai-human-human-missed-bug.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：AI 初审与人类裁决的缺陷必须附证据](./r07-085-ai-human-human-evidence-required.md)

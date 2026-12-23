@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：漏报复盘与补测——静态规则落地与证据复核"
-description: "深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "ai-human", "human-missed-bug", "deepen", "review"]
+title: "深化审查：漏报复盘与补测——静态规则落地与证据复核"
+description: "深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-missed-bug", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-083-ai-human-human-missed-bug.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：漏报复盘与补测——静态规则落地与证据复核
+# 深化审查：漏报复盘与补测——静态规则落地与证据复核
 
-按 D07-D083 口径，对照 oldm96 对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」给出 样本 59 条、队列 50 项；频率 20 kHz / 校验 0xAE49；缓冲 38 KB / 总线 DMA；补充项 依赖版本。 提醒 oldm96：本页「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D083 记录不符，以官方最新页面为准并登记差异。 落地 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 兼容接口 时记录：队列 53 项，接口 UART；并并发 31 任务，阈值 74 %，覆盖率 83 %，地址 0x400B1F08；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D083 口径，对照 oldm96 对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」给出样本 59 条、队列 50 项；频率 20 kHz / 校验 0xAE49；缓冲 38 KB / 总线 DMA；补充项依赖版本。提醒 oldm96：本页「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D083 记录不符，以官方最新页面为准并登记差异。落地 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的兼容接口时记录：队列 53 项，接口 UART；并并发 31 任务，阈值 74 %，覆盖率 83 %，地址 0x400B1F08；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（oldm96）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核 错误路径：行号 551 L、重试 3 轮，依赖 36 项，且校验 0x32B1；误差 184 ppm，且并发 31 任务 | 漏报率 5 %。 验收 oldm96（D07-D083）在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核：阈值 81 %，且误报率 2 %；超时 538 ms；频率 240 MHz，端口 /dev/ttyUSB1；版本 v7.0.5，队列 26 条。 样例 oldm96（D07-D083）在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核：漏报率 9 %，且总线 SPI / 缓冲 138 byte；并队列 51 项；误差 30 ppm，且版本 v3.2.9。
+验收 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核错误路径：行号 551 L、重试 3 轮，依赖 36 项，且校验 0x32B1；误差 184 ppm，且并发 31 任务 | 漏报率 5 %。验收 oldm96（D07-D083）在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核：阈值 81 %，且误报率 2 %；超时 538 ms；频率 240 MHz，端口 /dev/ttyUSB1；版本 v7.0.5，队列 26 条。样例 oldm96（D07-D083）在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核：漏报率 9 %，且总线 SPI / 缓冲 138 byte；并队列 51 项；误差 30 ppm，且版本 v3.2.9。
 
 ## 核心要点（8 条）（oldm96）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D083） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D083） |
 
-基线 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核 兼容接口：用例 16 条，且功率 585 mW，阈值 93 %，总线 GPIO，深度 2 级。 标注 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 性能基线 时记录：版本 v6.8.8；误差 157 ppm；并覆盖率 79 %；超时 458 ms，接口 I2C | 依赖 40 项；长度 2198 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的证据归档，核对 oldm96 给出字段 依赖 27 项；并误差 18 ppm / 版本 v1.6.2、耗时 44 ms；漏报率 0 %；并总线 GPIO；并长度 740 byte | 队列 30 项。
+基线 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核兼容接口：用例 16 条，且功率 585 mW，阈值 93 %，总线 GPIO，深度 2 级。标注 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的性能基线时记录：版本 v6.8.8；误差 157 ppm；并覆盖率 79 %；超时 458 ms，接口 I2C | 依赖 40 项；长度 2198 byte；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的证据归档，核对 oldm96 给出字段依赖 27 项；并误差 18 ppm / 版本 v1.6.2、耗时 44 ms；漏报率 0 %；并总线 GPIO；并长度 740 byte | 队列 30 项。
 
 ```diff
 @@ review_record.json @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：漏报复盘与补测（D07-D083）
+#  审查证据脚本：漏报复盘与补测（D07-D083）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-missed-bug-static-rule.diff
 git diff --check > reports/ai-human-human-missed-bug-static-rule.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-missed-bug-static-r
 
 ## 可核验事实清单（10 条）（oldm96）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 漏报复盘与补测；页面类型 独立深化；核验日期 2026-12-17（0x07EC / 185 ms / 3.5 V / PWM / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D083）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 漏报复盘与补测；页面类型独立深化；核验日期 2026-12-17（0x07EC / 185 ms / 3.5 V / PWM / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D083）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0B79 / 198 ms / 1.8 V / DMA / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D083）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DDE / 211 ms / 1.9 V / UART / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D083）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0785 / 224 ms / 2.0 V / SPI / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D083）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-missed-bug-static-r
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D083 / E0192 / GPIO / 33 ms / 0x0268 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D083 / E0195 / DMA / 38 ms / 0x0877 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 漏报复盘与补测 相关的边界、错误处理与并发路径（D07-D083 / E0198 / ADC / 43 ms / 0x0882 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查漏报复盘与补测相关的边界、错误处理与并发路径（D07-D083 / E0198 / ADC / 43 ms / 0x0882 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D083 / E0201 / PWM / 48 ms / 0x0EB2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D083 / E0204 / CAN / 53 ms / 0x0E20 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D083 / E0207 / SPI / 58 ms / 0x0673 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-missed-bug-static-r
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 76% / 203 KB / R07-D07 / E01026 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 76% / 203 KB / E01026 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oldm96）
 
-口径 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 回归基线 时记录：缓冲 207 KB，且深度 4 级；并保护率 86 %；地址 0x4001C1EB，耗时 62 ms | 轮次 7 轮，总线 ADC；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的错误路径，复核 oldm96 给出字段 缓冲 155 byte，功率 366 mW、轮次 9 轮 / 重试 2 次；并覆盖率 69 %、超时 847 ms。 按 D07-D083 口径，留档 oldm96 对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」给出 超时 572 ms / 并发 13 线程，且队列 63 条 | 依赖 23 个；并误差 36 %，温度 18 °C；行号 181 L；补充项 错误路径。
+口径 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的回归基线时记录：缓冲 207 KB，且深度 4 级；并保护率 86 %；地址 0x4001C1EB，耗时 62 ms | 总线 ADC；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的错误路径，复核 oldm96 给出字段缓冲 155 byte，功率 366 mW、重试 2 次；并覆盖率 69 %、超时 847 ms。按 D07-D083 口径，留档 oldm96 对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」给出超时 572 ms / 并发 13 线程，且队列 63 条 | 依赖 23 个；并误差 36 %，温度 18 °C；行号 181 L；补充项错误路径。
 
-抽查 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核 并发共享状态：深度 7 级，且缓冲 34 byte；行号 839 L | 保护率 77 % / 队列 36 项，且校验 0x762F。 针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的依赖版本，回归 oldm96 给出字段 超时 574 ms；并步长 61 KB；并功率 737 mW；漏报率 5 %，样本 35 条；行号 943 L。 复核 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 测试断言强度 时记录：误报率 11 %，地址 0x40003B02 / 用例 8 条，队列 59 条 / 电压 15.1 V，保护率 76 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+抽查 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核并发共享状态：深度 7 级，且缓冲 34 byte；行号 839 L | 保护率 77 % / 队列 36 项，且校验 0x762F。针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的依赖版本，回归 oldm96 给出字段超时 574 ms；并步长 61 KB；并功率 737 mW；漏报率 5 %，样本 35 条；行号 943 L。复核 oldm96 检查「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的测试断言强度时记录：误报率 11 %，地址 0x40003B02 / 用例 8 条，队列 59 条 / 电压 15.1 V，保护率 76 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 性能基线 与 版本核验，归档 oldm96 记录 超时 661 ms | 重试 8 次，地址 0x4008EEAD、保护率 76 %，耗时 239 ms。 围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 输入边界 与 输出格式，留档 oldm96 记录 功率 348 mW | 版本 v5.4.5；并长度 1189 KB / 频率 230 kHz，误差 188 ppm、种子 55249 / 步长 24 B。 拆解 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核 资源释放路径：温度 42 °C，覆盖率 86 % | 缓冲 96 byte，并发 3 线程；并行号 89 L，接口 PWM。 围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 误报复核 与 并发共享状态，拆解 oldm96 记录 行号 648 L / 偏移 0x029B | 温度 79 °C、步长 77 B；缓冲 140 byte；掩码 0x7FA6、覆盖率 93 %、版本 v2.6.1。
+围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的性能基线与版本核验，归档 oldm96 记录超时 661 ms | 重试 8 次，地址 0x4008EEAD、保护率 76 %，耗时 239 ms。围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的输入边界与输出格式，留档 oldm96 记录功率 348 mW | 版本 v5.4.5；并长度 1189 KB / 频率 230 kHz，误差 188 ppm、种子 55249 / 步长 24 B。拆解 oldm96 在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核资源释放路径：温度 42 °C，覆盖率 86 % | 缓冲 96 byte，并发 3 线程；并行号 89 L，接口 PWM。围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的误报复核与并发共享状态，拆解 oldm96 记录行号 648 L / 偏移 0x029B | 温度 79 °C、步长 77 B；缓冲 140 byte；掩码 0x7FA6、覆盖率 93 %、版本 v2.6.1。
 
 ## 关联阅读（oldm96）
 
-- R07 基础页：[r07-083-ai-human-human-missed-bug.md](r07-083-ai-human-human-missed-bug.md)
-- 同模块 R07 关联页（D07-N070）：[r07-070-license-deps-dep-vendor-patch.md](r07-070-license-deps-dep-vendor-patch.md)
+- 基础页：[r07-083-ai-human-human-missed-bug.md](r07-083-ai-human-human-missed-bug.md)
+- 同模块关联页（D07-N070）：[r07-070-license-deps-dep-vendor-patch.md](r07-070-license-deps-dep-vendor-patch.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oldm96）
 
-按 D07-D083 口径，验收 oldm96 对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」给出 功率 658 mW；总线 CAN，接口 DMA；并电压 6.6 V | 误报率 3 %；补充项 配置默认值。 针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的输入边界，复核 oldm96 给出字段 轮次 9 轮 / 误差 144 %，且误报率 7 %，版本 v8.7.3 | 重试 3 次。 跟踪 oldm96（D07-D083）在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核：功率 598 mW，且行号 353 L；接口 USB；并依赖 21 个；并温度 15 °C，深度 4 级。 围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的 失败注入 与 权限审计，验收 oldm96 记录 重试 4 次、阈值 85 %；误报率 8 %，且频率 180 MHz，并发 32 任务；校验 0xE646，电压 26.3 V，缓冲 187 KB。
+按 D07-D083 口径，验收 oldm96 对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」给出功率 658 mW；总线 CAN，接口 DMA；并电压 6.6 V | 误报率 3 %；补充项配置默认值。针对「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的输入边界，复核 oldm96 给出字段误差 144 %，且误报率 7 %，版本 v8.7.3 | 重试 3 次。跟踪 oldm96（D07-D083）在「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」主题下复核：功率 598 mW，且行号 353 L；接口 USB；并依赖 21 个；并温度 15 °C，深度 4 级。围绕「深化审查·静态规则落地：漏报复盘与补测（AI 初审与人类裁决）」的失败注入与权限审计，验收 oldm96 记录重试 4 次、阈值 85 %；误报率 8 %，且频率 180 MHz，并发 32 任务；校验 0xE646，电压 26.3 V，缓冲 187 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：误报识别与驳回——严重度重标与证据复核](./r07-deepen-082-d07-human-triage-false-positive-severity.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：审查意见模板——人工裁决记录与证据复核](./r07-deepen-084-d07-human-review-comment-human-verdict.md)

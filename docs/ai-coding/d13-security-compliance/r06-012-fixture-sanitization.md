@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：夹具与快照脱敏"
-description: "夹具与快照脱敏：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "fixture"]
+description: "夹具与快照脱敏：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "fixture"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：夹具与快照脱敏
 
-基线 rlqs81：功率 450 mW，阈值 68 %，温度 71 °C，校验 0x2BE1，样本 83 份。 核对 rlqs81：样本 33 条；电压 2.7 V；超时 350 ms；掩码 0xE660；步长 63 B；主题 夹具与快照脱敏。 基线 rlqs81：电压 1.8 V、功率 430 mW、总线 PWM、重试 5 轮、掩码 0x5354。
+基线 rlqs81：功率 450 mW，阈值 68 %，温度 71 °C，校验 0x2BE1，样本 83 份。核对 rlqs81：样本 33 条；电压 2.7 V；超时 350 ms；掩码 0xE660；步长 63 B；主题夹具与快照脱敏。基线 rlqs81：电压 1.8 V、功率 430 mW、总线 PWM、重试 5 轮、掩码 0x5354。
 
 ## 适用范围与核验口径（iewqol）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 rlqs81：频率 160 kHz；总线 UART；功率 431 mW；偏移 0xDBFA。 记录 rlqs81：偏移 0x0990；样本 38 份；重试 4 次；阈值 73 %；电流 334 mA；时钟 100 MHz。 验收 rlqs81：超时 44 ms、总线 CAN、温度 46 °C、电流 154 mA。
+跟踪 rlqs81：频率 160 kHz；总线 UART；功率 431 mW；偏移 0xDBFA。记录 rlqs81：偏移 0x0990；样本 38 份；重试 4 次；阈值 73 %；电流 334 mA；时钟 100 MHz。验收 rlqs81：超时 44 ms、总线 CAN、温度 46 °C、电流 154 mA。
 
 ## 核心要点（8 条）（iewqol）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-012） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -15` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-012） |
 
-配置 rlqs81：电压 2.0 V；阈值 77 %；接口 ADC；温度 47 °C；校验 0x487F；电流 434 mA。 口径 rlqs81：频率 39 kHz；重试 1 次；温度 55 °C；电压 2.0 V。 示例 rlqs81：温度 50 °C，超时 44 ms，步长 49 KB，阈值 61 %。
+配置 rlqs81：电压 2.0 V；阈值 77 %；接口 ADC；温度 47 °C；校验 0x487F；电流 434 mA。口径 rlqs81：频率 39 kHz；重试 1 次；温度 55 °C；电压 2.0 V。示例 rlqs81：温度 50 °C，超时 44 ms，步长 49 KB，阈值 61 %。
 
 ```bash
 # 主题：夹具与快照脱敏（D13-new-012）
@@ -142,27 +141,30 @@ assert redact("password=secret20") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F09D / 136 MHz / 167 ms / 3.4 V / 71% / 221 KB / R06-D13 / E0251 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F09D / 136 MHz / 167 ms / 3.4 V / 71% / 221 KB / E0251 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iewqol）
 
-配置 rlqs81：步长 4 B；时钟 27 MHz；偏移 0xD5D1；功率 275 mW。 示例 rlqs81：总线 ADC、偏移 0xE11E、电流 295 mA、接口 I2C。 归档 rlqs81：样本 70 条；超时 98 ms；掩码 0x3F9E；步长 11 KB；功率 786 mW；命令 gitleaks detect --source .。
+配置 rlqs81：步长 4 B；时钟 27 MHz；偏移 0xD5D1；功率 275 mW。示例 rlqs81：总线 ADC、偏移 0xE11E、电流 295 mA、接口 I2C。归档 rlqs81：样本 70 条；超时 98 ms；掩码 0x3F9E；步长 11 KB；功率 786 mW；命令 gitleaks detect --source .。
 
-基线 rlqs81：阈值 83 %；温度 64 °C；掩码 0x3F9E；频率 45 kHz；校验 0x487F。 配置 rlqs81：样本 91 条、温度 80 °C、步长 29 KB、校验 0x2BE1、超时 134 ms。 跟踪 rlqs81：温度 38 °C，样本 111 组，重试 7 次，时钟 150 MHz，接口 UART，偏移 0x1099。
+基线 rlqs81：阈值 83 %；温度 64 °C；掩码 0x3F9E；频率 45 kHz；校验 0x487F。配置 rlqs81：样本 91 条、温度 80 °C、步长 29 KB、校验 0x2BE1、超时 134 ms。跟踪 rlqs81：温度 38 °C，样本 111 组，重试 7 次，时钟 150 MHz，接口 UART，偏移 0x1099。
 
-示例 rlqs81：功率 824 mW；超时 461 ms；偏移 0xD5D1；电流 452 mA；校验 0x487F。 跟踪 rlqs81：偏移 0x0990、频率 146 kHz、功率 650 mW、校验 0x2BE1。 基线 rlqs81：阈值 80 %；功率 106 mW；重试 7 轮；步长 17 B；电压 2.2 V。 对照 rlqs81：频率 584 kHz；接口 SPI；温度 84 °C；校验 0x2BE1；超时 587 ms。 验收 rlqs81：温度 83 °C；超时 378 ms；偏移 0xD5D1；时钟 144 MHz；阈值 95 %。
+示例 rlqs81：功率 824 mW；超时 461 ms；偏移 0xD5D1；电流 452 mA；校验 0x487F。跟踪 rlqs81：偏移 0x0990、频率 146 kHz、功率 650 mW、校验 0x2BE1。基线 rlqs81：阈值 80 %；功率 106 mW；重试 7 轮；步长 17 B；电压 2.2 V。对照 rlqs81：频率 584 kHz；接口 SPI；温度 84 °C；校验 0x2BE1；超时 587 ms。验收 rlqs81：温度 83 °C；超时 378 ms；偏移 0xD5D1；时钟 144 MHz；阈值 95 %。
 
 ## 关联阅读（iewqol）
 
-- R06 原位补强原页：[r01-005-license-open-source.md](r01-005-license-open-source.md)
-- 同模块 R06 关联页（D13-new-005）：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
+- 同模块关联页（D13-new-005）：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iewqol）
 
-复核 rlqs81：频率 320 kHz、掩码 0xD70D、阈值 89 %、样本 54 组、超时 490 ms。 跟踪 rlqs81：时钟 143 MHz，频率 297 kHz，电流 390 mA，步长 22 B，电压 3.5 V，温度 78 °C。 记录 rlqs81：电压 2.5 V，步长 50 KB，功率 720 mW，校验 0x2BE1，超时 136 ms，阈值 89 %。 验收 rlqs81：功率 141 mW，接口 CAN，电压 3.0 V，偏移 0xDBFA，电流 547 mA，频率 595 kHz。 提醒 rlqs81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「夹具与快照脱敏」记录不符以官方最新页面为准。 核对 rlqs81：记录 D13-new-012 的主题为「夹具与快照脱敏」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+复核 rlqs81：频率 320 kHz、掩码 0xD70D、阈值 89 %、样本 54 组、超时 490 ms。跟踪 rlqs81：时钟 143 MHz，频率 297 kHz，电流 390 mA，步长 22 B，电压 3.5 V，温度 78 °C。记录 rlqs81：电压 2.5 V，步长 50 KB，功率 720 mW，校验 0x2BE1，超时 136 ms，阈值 89 %。验收 rlqs81：功率 141 mW，接口 CAN，电压 3.0 V，偏移 0xDBFA，电流 547 mA，频率 595 kHz。提醒 rlqs81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「夹具与快照脱敏」记录不符以官方最新页面为准。核对 rlqs81：记录 D13-new-012 的主题为「夹具与快照脱敏」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：提示注入红队](./r06-011-prompt-injection-redteam.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：密钥泄露应急—— 失败案例、复现验证与清单](./r06-deepen-001-secret-leak-triage.md)

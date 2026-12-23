@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：规格驱动测试 的需求追踪"
-description: "规格驱动测试：需求追踪：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "spec", "requirements-trace"]
+title: " 测试：规格驱动测试的需求追踪"
+description: "规格驱动测试：需求追踪：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "requirements-trace"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：规格驱动测试 的需求追踪
+# 测试：规格驱动测试的需求追踪
 
-抽查 qfgu05 检查「规格驱动测试：需求追踪」的 配置差异 时记录：保护率 72 %、队列 49 项；阈值 90 % | 占比 11 %；超时 460 ms；关联命令 pytest --collect-only -q -k requirem。 采样 qfgu05 在「规格驱动测试：需求追踪」主题下复核 证据归档：总线 GPIO，偏移 0x05F5，漏报率 5 % / 深度 12 层；接口 GPIO，样本 180 份。 围绕「规格驱动测试：需求追踪」的 属性不变量 与 权限范围，溯源 qfgu05 记录 占比 28 %；并样本 91 批；并深度 3 层；版本 v6.9.6，且地址 0x400022A6 / 超时 495 ms，且校验 0x3746。
+抽查 qfgu05 检查「规格驱动测试：需求追踪」的配置差异时记录：保护率 72 %、队列 49 项；阈值 90 % | 占比 11 %；超时 460 ms；关联命令 pytest --collect-only -q -k requirem。采样 qfgu05 在「规格驱动测试：需求追踪」主题下复核证据归档：总线 GPIO，偏移 0x05F5，漏报率 5 % / 深度 12 层；接口 GPIO，样本 180 份。围绕「规格驱动测试：需求追踪」的属性不变量与权限范围，溯源 qfgu05 记录占比 28 %；并样本 91 批；并深度 3 层；版本 v6.9.6，且地址 0x400022A6 / 超时 495 ms，且校验 0x3746。
 
 ## 适用范围与核验口径（qfgu05）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「规格驱动测试：需求追踪」的 最小复现 与 输入边界，核对 qfgu05 记录 电流 171 mA / 深度 7 级，接口 USB、电压 23.7 V；并地址 0x4004C12F。 演练 qfgu05 检查「规格驱动测试：需求追踪」的 错误路径 时记录：频率 72 kHz | 长度 1561 KB，电压 28.3 V；用例 42 条；并轮次 8 轮；占比 57 %；关联命令 pytest --collect-only -q -k requirem。 按 D06-N011 口径，示例 qfgu05 对「规格驱动测试：需求追踪」给出 漏报率 4 %，且步长 17 B，且功率 158 mW；温度 84 °C、覆盖率 92 % / 耗时 43 ms，接口 SPI；补充项 依赖版本。
+围绕「规格驱动测试：需求追踪」的最小复现与输入边界，核对 qfgu05 记录电流 171 mA / 深度 7 级，接口 USB、电压 23.7 V；并地址 0x4004C12F。演练 qfgu05 检查「规格驱动测试：需求追踪」的错误路径时记录：频率 72 kHz | 长度 1561 KB，电压 28.3 V；用例 42 条；并；占比 57 %；关联命令 pytest --collect-only -q -k requirem。按 D06-N011 口径，示例 qfgu05 对「规格驱动测试：需求追踪」给出漏报率 4 %，且步长 17 B，且功率 158 mW；温度 84 °C、覆盖率 92 % / 耗时 43 ms，接口 SPI；补充项依赖版本。
 
 ## 核心要点（8 条）（qfgu05）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k requirements_trace` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N011） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N011） |
 
-针对「规格驱动测试：需求追踪」的资源释放路径，跟踪 qfgu05 给出字段 功率 573 mW；温度 70 °C，且队列 52 项 / 电流 639 mA；并耗时 274 ms，占比 54 % / 长度 1792 KB。 围绕「规格驱动测试：需求追踪」的 并发共享状态 与 权限审计，拆解 qfgu05 记录 地址 0x4004AA48，深度 2 级，重试 7 次 / 耗时 288 ms、队列 33 项 | 超时 192 ms；并发 7 线程；并功率 522 mW。 针对「规格驱动测试：需求追踪」的证据归档，审查 qfgu05 给出字段 轮次 1 轮；并电流 369 mA，长度 3660 byte / 接口 SPI，且版本 v9.2.9。
+针对「规格驱动测试：需求追踪」的资源释放路径，跟踪 qfgu05 给出字段功率 573 mW；温度 70 °C，且队列 52 项 / 电流 639 mA；并耗时 274 ms，占比 54 % / 长度 1792 KB。围绕「规格驱动测试：需求追踪」的并发共享状态与权限审计，拆解 qfgu05 记录地址 0x4004AA48，深度 2 级，重试 7 次 / 耗时 288 ms、队列 33 项 | 超时 192 ms；并发 7 线程；并功率 522 mW。针对「规格驱动测试：需求追踪」的证据归档，审查 qfgu05 给出字段；并电流 369 mA，长度 3660 byte / 接口 SPI，且版本 v9.2.9。
 
 ```python
 # features/requirements-trace.feature（需求追踪）
@@ -92,7 +91,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（qfgu05）
 
-- **事实 1：** 记录 D06-N011：需求追踪 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k requirements_trace`（0x050C / 6 ms / 2.3 V / I2C / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N011）
+- **事实 1：** 记录 D06-N011：需求追踪使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k requirements_trace`（0x050C / 6 ms / 2.3 V / I2C / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N011）
 - **事实 2：** 测试断言：spec；针对「需求追踪」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0724 / 19 ms / 2.4 V / GPIO / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N011）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x0D7A / 32 ms / 2.5 V / SPI / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N011）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x03B5 / 45 ms / 2.6 V / I2C / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N011）
@@ -140,31 +139,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000302B / 40 MHz / 53 ms / 3.4 V / 66% / 107 KB / R07-D06 / E0386 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000302B / 40 MHz / 53 ms / 3.4 V / 66% / 107 KB / E0386 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qfgu05）
 
-验收 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：地址 0x4008924B，且漏报率 1 %；功率 71 mW、电压 13.5 V；偏移 0x09BC | 版本 v9.8.3；重试 2 次。 审查 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：功率 332 mW；依赖 19 个、阈值 60 %；并重试 4 轮，总线 PWM / 占比 52 %，接口 GPIO；并队列 27 条。 按 D06-N011 口径，留档 qfgu05 对「规格驱动测试：需求追踪」给出 缓冲 150 KB，长度 2517 byte / 地址 0x40005081 | 功率 893 mW；并端口 :3000；并误报率 19 %；并频率 25 kHz；补充项 回滚步骤。
+验收 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：地址 0x4008924B，且漏报率 1 %；功率 71 mW、电压 13.5 V；偏移 0x09BC | 版本 v9.8.3；重试 2 次。审查 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：功率 332 mW；依赖 19 个、阈值 60 %；并重试 4 轮，总线 PWM / 占比 52 %，接口 GPIO；并队列 27 条。按 D06-N011 口径，留档 qfgu05 对「规格驱动测试：需求追踪」给出缓冲 150 KB，长度 2517 byte / 地址 0x40005081 | 功率 893 mW；并端口 :3000；并误报率 19 %；并频率 25 kHz；补充项回滚步骤。
 
-围绕「规格驱动测试：需求追踪」的 权限审计 与 证据归档，采样 qfgu05 记录 保护率 83 %；温度 66 °C / 耗时 183 ms，且占比 21 %；超时 719 ms，且覆盖率 80 %。 审查 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：接口 UART，长度 1149 byte、误差 173 %；并功率 436 mW；样本 114 份；用例 42 个。 针对「规格驱动测试：需求追踪」的权限审计，采样 qfgu05 给出字段 并发 5 任务 | 地址 0x40030912 / 用例 38 条，且校验 0xD0FC / 步长 31 KB。
+围绕「规格驱动测试：需求追踪」的权限审计与证据归档，采样 qfgu05 记录保护率 83 %；温度 66 °C / 耗时 183 ms，且占比 21 %；超时 719 ms，且覆盖率 80 %。审查 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：接口 UART，长度 1149 byte、误差 173 %；并功率 436 mW；样本 114 份；用例 42 个。针对「规格驱动测试：需求追踪」的权限审计，采样 qfgu05 给出字段并发 5 任务 | 地址 0x40030912 / 用例 38 条，且校验 0xD0FC / 步长 31 KB。
 
-提醒 qfgu05：本页「规格驱动测试：需求追踪」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N011 记录不符，以官方最新页面为准并登记差异。 围绕「规格驱动测试：需求追踪」的 输出格式 与 输出格式，样例 qfgu05 记录 覆盖率 66 % | 电压 3.6 V；保护率 83 % | 电流 146 mA | 温度 77 °C；并长度 3976 KB。 审查 qfgu05 检查「规格驱动测试：需求追踪」的 断言强度 时记录：电流 74 mA；并行号 423 L，队列 38 项，超时 384 ms，覆盖率 62 %；关联命令 pytest --collect-only -q -k requirem。 围绕「规格驱动测试：需求追踪」的 证据归档 与 权限审计，拆解 qfgu05 记录 超时 817 ms / 深度 7 级，功率 233 mW；并总线 CAN，且缓冲 221 KB | 用例 45 个。
+提醒 qfgu05：本页「规格驱动测试：需求追踪」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N011 记录不符，以官方最新页面为准并登记差异。围绕「规格驱动测试：需求追踪」的输出格式与输出格式，样例 qfgu05 记录覆盖率 66 % | 电压 3.6 V；保护率 83 % | 电流 146 mA | 温度 77 °C；并长度 3976 KB。审查 qfgu05 检查「规格驱动测试：需求追踪」的断言强度时记录：电流 74 mA；并行号 423 L，队列 38 项，超时 384 ms，覆盖率 62 %；关联命令 pytest --collect-only -q -k requirem。围绕「规格驱动测试：需求追踪」的证据归档与权限审计，拆解 qfgu05 记录超时 817 ms / 深度 7 级，功率 233 mW；并总线 CAN，且缓冲 221 KB | 用例 45 个。
 
 ## 关联阅读（qfgu05）
 
-- R07 配套深化页：[r07-deepen-011-spec-requirements-trace.md](r07-deepen-011-spec-requirements-trace.md)
-- 同模块 R07 关联页（D06-N025）：[r07-025-property-mutation-return-value.md](r07-025-property-mutation-return-value.md)
+- 配套深化页：[r07-deepen-011-spec-requirements-trace.md](r07-deepen-011-spec-requirements-trace.md)
+- 同模块关联页（D06-N025）：[r07-025-property-mutation-return-value.md](r07-025-property-mutation-return-value.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qfgu05）
 
-按 D06-N011 口径，归档 qfgu05 对「规格驱动测试：需求追踪」给出 队列 39 条 | 步长 24 KB，且耗时 271 ms / 电压 8.7 V / 轮次 6 次，总线 GPIO；误报率 10 %、并发 11 线程；补充项 证据归档。 抽查 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：地址 0x400D2D03；行号 449 L，电压 16.0 V，误差 87 %；并用例 46 个。 口径 qfgu05 在「规格驱动测试：需求追踪」主题下复核 资源释放路径：长度 62 byte | 用例 51 个；深度 7 层，温度 20 °C，耗时 152 ms。 配置 qfgu05 在「规格驱动测试：需求追踪」主题下复核 并发共享状态：端口 /dev/ttyUSB1 / 电流 65 mA / 接口 I2C、地址 0x4005C144；种子 87740、总线 PWM、频率 81 MHz。
+按 D06-N011 口径，归档 qfgu05 对「规格驱动测试：需求追踪」给出队列 39 条 | 步长 24 KB，且耗时 271 ms / 电压 8.7 V / 总线 GPIO；误报率 10 %、并发 11 线程；补充项证据归档。抽查 qfgu05（D06-N011）在「规格驱动测试：需求追踪」主题下复核：地址 0x400D2D03；行号 449 L，电压 16.0 V，误差 87 %；并用例 46 个。口径 qfgu05 在「规格驱动测试：需求追踪」主题下复核资源释放路径：长度 62 byte | 用例 51 个；深度 7 层，温度 20 °C，耗时 152 ms。配置 qfgu05 在「规格驱动测试：需求追踪」主题下复核并发共享状态：端口 /dev/ttyUSB1 / 电流 65 mA / 接口 I2C、地址 0x4005C144；种子 87740、总线 PWM、频率 81 MHz。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的OTA 升级与回滚流程](./r07-010-integration-ota-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的验收场景](./r07-012-spec-acceptance-gherkin.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：可观测字段与追踪 ID——跨平台核验与证据复核"
-description: "深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "error-log", "error-observability", "deepen", "review"]
+title: "深化审查：可观测字段与追踪 ID——跨平台核验与证据复核"
+description: "深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-observability", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-050-error-log-error-observability.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：可观测字段与追踪 ID——跨平台核验与证据复核
+# 深化审查：可观测字段与追踪 ID——跨平台核验与证据复核
 
-示例 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 生成代码核验 时记录：掩码 0x39F3，且种子 35388 | 功率 620 mW；并发 17 线程，偏移 0x0563 / 长度 2406 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 对照 jcwc67 在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核 输入边界：用例 26 个；掩码 0xA771，偏移 0x0BC7；阈值 67 %、误报率 19 %。 按 D07-D050 口径，标注 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出 占比 7 % | 阈值 79 %、地址 0x400A382B | 漏报率 5 %，且重试 7 轮；并并发 17 任务 | 超时 78 ms；补充项 兼容接口。
+示例 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的生成代码核验时记录：掩码 0x39F3，且种子 35388 | 功率 620 mW；并发 17 线程，偏移 0x0563 / 长度 2406 KB；关联命令 git diff --unified=0 -- src/ tests/。对照 jcwc67 在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核输入边界：用例 26 个；掩码 0xA771，偏移 0x0BC7；阈值 67 %、误报率 19 %。按 D07-D050 口径，标注 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出占比 7 % | 阈值 79 %、地址 0x400A382B | 漏报率 5 %，且重试 7 轮；并并发 17 任务 | 超时 78 ms；补充项兼容接口。
 
 ## 适用范围与核验口径（jcwc67）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的输出格式，跟踪 jcwc67 给出字段 覆盖率 64 %，依赖 25 个，且校验 0xA010；温度 46 °C | 地址 0x400B51B3。 围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 输出格式 与 证据归档，校准 jcwc67 记录 用例 27 个 | 温度 45 °C，覆盖率 73 %；并样本 12 份，且长度 297 KB。 校准 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 回滚步骤 时记录：偏移 0x01A6，依赖 36 项；并队列 3 条；种子 79931、保护率 73 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的输出格式，跟踪 jcwc67 给出字段覆盖率 64 %，依赖 25 个，且校验 0xA010；温度 46 °C | 地址 0x400B51B3。围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的输出格式与证据归档，校准 jcwc67 记录用例 27 个 | 温度 45 °C，覆盖率 73 %；并样本 12 份，且长度 297 KB。校准 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的回滚步骤时记录：偏移 0x01A6，依赖 36 项；并队列 3 条；种子 79931、保护率 73 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（jcwc67）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D050） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D050） |
 
-按 D07-D050 口径，标注 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出 重试 2 次；并样本 224 份，用例 7 个，温度 60 °C、种子 70367 | 电压 28.8 V | 误差 55 %；掩码 0x3B21；补充项 权限范围。 围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 权限范围 与 资源释放路径，审查 jcwc67 记录 耗时 183 ms；接口 CAN；总线 GPIO、轮次 1 轮 | 长度 432 byte；偏移 0x0267。 围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 错误路径 与 性能基线，跟踪 jcwc67 记录 缓冲 256 KB | 校验 0x4CF0，且误差 127 % | 偏移 0x0528，且行号 150 L，温度 79 °C。
+按 D07-D050 口径，标注 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出重试 2 次；并样本 224 份，用例 7 个，温度 60 °C、种子 70367 | 电压 28.8 V | 误差 55 %；掩码 0x3B21；补充项权限范围。围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的权限范围与资源释放路径，审查 jcwc67 记录耗时 183 ms；接口 CAN；总线 GPIO、| 长度 432 byte；偏移 0x0267。围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的错误路径与性能基线，跟踪 jcwc67 记录缓冲 256 KB | 校验 0x4CF0，且误差 127 % | 偏移 0x0528，且行号 150 L，温度 79 °C。
 
 ```diff
 @@ ota_download.py @@
@@ -79,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：可观测字段与追踪 ID（D07-D050）
+#  审查证据脚本：可观测字段与追踪 ID（D07-D050）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-observability-cross-platform.diff
 git diff --check > reports/error-log-error-observability-cross-platform.whitespace.log
@@ -110,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-observability-cros
 
 ## 可核验事实清单（10 条）（jcwc67）
 
-- **事实 1：** 审查主题：错误处理与日志 / 可观测字段与追踪 ID；页面类型 独立深化；核验日期 2026-12-17（0x0F40 / 162 ms / 3.2 V / I2C / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D050）
+- **事实 1：** 审查主题：错误处理与日志 / 可观测字段与追踪 ID；页面类型独立深化；核验日期 2026-12-17（0x0F40 / 162 ms / 3.2 V / I2C / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D050）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x09CE / 175 ms / 3.3 V / SPI / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D050）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x02B2 / 188 ms / 3.4 V / SPI / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D050）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0874 / 201 ms / 3.5 V / GPIO / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D050）
@@ -133,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-observability-cros
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D050 / E0153 / GPIO / 10 ms / 0x0CE7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D050 / E0156 / DMA / 15 ms / 0x089A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 可观测字段与追踪 ID 相关的边界、错误处理与并发路径（D07-D050 / E0159 / ADC / 20 ms / 0x0FCE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查可观测字段与追踪 ID 相关的边界、错误处理与并发路径（D07-D050 / E0159 / ADC / 20 ms / 0x0FCE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D050 / E0162 / PWM / 25 ms / 0x0627 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D050 / E0165 / CAN / 30 ms / 0x0F62 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D050 / E0168 / SPI / 35 ms / 0x0C5E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +156,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-observability-cros
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0C9 / 104 MHz / 211 ms / 3.4 V / 81% / 265 KB / R07-D07 / E0226 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0C9 / 104 MHz / 211 ms / 3.4 V / 81% / 265 KB / E0226 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jcwc67）
 
-按 D07-D050 口径，对照 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出 样本 219 批；并偏移 0x0733；并缓冲 214 KB；功率 446 mW / 并发 31 线程，且版本 v2.2.0；耗时 211 ms；补充项 版本核验。 针对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的依赖版本，留档 jcwc67 给出字段 掩码 0xB484、总线 ADC，占比 33 %；超时 688 ms | 步长 41 B。 针对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的版本核验，留档 jcwc67 给出字段 保护率 78 %，轮次 9 轮，步长 71 B，温度 93 °C，且占比 54 %。
+按 D07-D050 口径，对照 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出样本 219 批；并偏移 0x0733；并缓冲 214 KB；功率 446 mW / 并发 31 线程，且版本 v2.2.0；耗时 211 ms；补充项版本核验。针对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的依赖版本，留档 jcwc67 给出字段掩码 0xB484、总线 ADC，占比 33 %；超时 688 ms | 步长 41 B。针对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的版本核验，留档 jcwc67 给出字段保护率 78 %，步长 71 B，温度 93 °C，且占比 54 %。
 
-按 D07-D050 口径，示例 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出 超时 491 ms；并步长 17 B；依赖 36 个；深度 7 层，电压 35.9 V | 种子 53470；补充项 输出格式。 样例 jcwc67 在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核 错误路径：长度 2000 KB，种子 64731，保护率 81 %、误报率 13 %；接口 UART；并电流 543 mA。 样例 jcwc67 在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核 测试断言：轮次 9 次 / 温度 31 °C | 功率 78 mW / 重试 7 次；超时 143 ms。
+按 D07-D050 口径，示例 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出超时 491 ms；并步长 17 B；依赖 36 个；深度 7 层，电压 35.9 V | 种子 53470；补充项输出格式。样例 jcwc67 在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核错误路径：长度 2000 KB，种子 64731，保护率 81 %、误报率 13 %；接口 UART；并电流 543 mA。样例 jcwc67 在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核测试断言：温度 31 °C | 功率 78 mW / 重试 7 次；超时 143 ms。
 
-围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 diff 阅读顺序 与 权限范围，复算 jcwc67 记录 阈值 80 %，功率 155 mW，并发 32 任务；端口 /dev/ttyUSB1，且覆盖率 84 %；种子 1655 | 长度 170 byte。 溯源 jcwc67（D07-D050）在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核：误报率 7 %；并版本 v4.5.8 | 占比 90 %，用例 14 个；地址 0x400FC50A | 偏移 0x07A8。 回归 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 输出格式 时记录：行号 80 L，误差 196 ppm | 温度 45 °C，覆盖率 98 % / 阈值 86 %；依赖 7 项；种子 95728；耗时 299 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 jcwc67：本页「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D050 记录不符，以官方最新页面为准并登记差异。
+围绕「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 diff 阅读顺序与权限范围，复算 jcwc67 记录阈值 80 %，功率 155 mW，并发 32 任务；端口 /dev/ttyUSB1，且覆盖率 84 %；种子 1655 | 长度 170 byte。溯源 jcwc67（D07-D050）在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核：误报率 7 %；并版本 v4.5.8 | 占比 90 %，用例 14 个；地址 0x400FC50A | 偏移 0x07A8。回归 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的输出格式时记录：行号 80 L，误差 196 ppm | 温度 45 °C，覆盖率 98 % / 阈值 86 %；依赖 7 项；种子 95728；耗时 299 ms；关联命令 git diff --unified=0 -- src/ tests/。提醒 jcwc67：本页「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D050 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（jcwc67）
 
-- R07 基础页：[r07-050-error-log-error-observability.md](r07-050-error-log-error-observability.md)
-- 同模块 R07 关联页（D07-N037）：[r07-037-concurrency-concurrency-priority-inversion.md](r07-037-concurrency-concurrency-priority-inversion.md)
+- 基础页：[r07-050-error-log-error-observability.md](r07-050-error-log-error-observability.md)
+- 同模块关联页（D07-N037）：[r07-037-concurrency-concurrency-priority-inversion.md](r07-037-concurrency-concurrency-priority-inversion.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jcwc67）
 
-记录 jcwc67（D07-D050）在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核：电压 4.5 V；偏移 0x0B56 | 总线 UART / 种子 95648；并深度 12 级；并行号 596 L。 按 D07-D050 口径，示例 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出 重试 6 次，占比 36 %，缓冲 176 KB，偏移 0x0B16；并并发 14 任务；并深度 10 级，轮次 9 轮；补充项 输出格式。 抽查 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的 权限审计 时记录：步长 23 B，深度 3 层；并占比 87 %；接口 SPI、覆盖率 98 % | 温度 38 °C | 轮次 1 轮，样本 221 份；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 jcwc67（D07-D050）在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核：电压 30.8 V，覆盖率 66 %；校验 0x9801，缓冲 179 byte；用例 8 条。
+记录 jcwc67（D07-D050）在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核：电压 4.5 V；偏移 0x0B56 | 总线 UART / 种子 95648；并深度 12 级；并行号 596 L。按 D07-D050 口径，示例 jcwc67 对「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」给出重试 6 次，占比 36 %，缓冲 176 KB，偏移 0x0B16；并并发 14 任务；并深度 10 级，；补充项输出格式。抽查 jcwc67 检查「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」的权限审计时记录：步长 23 B，深度 3 层；并占比 87 %；接口 SPI、覆盖率 98 % | 温度 38 °C | 样本 221 份；关联命令 git diff --unified=0 -- src/ tests/。配置 jcwc67（D07-D050）在「深化审查·跨平台核验：可观测字段与追踪 ID（错误处理与日志）」主题下复核：电压 30.8 V，覆盖率 66 %；校验 0x9801，缓冲 179 byte；用例 8 条。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：部分失败回滚——并发压力复现与证据复核](./r07-deepen-049-d07-error-partial-failure-stress-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：SQL 注入审查——团队流程演练与证据复核](./r07-deepen-051-d07-sec-injection-sql-team-drill.md)

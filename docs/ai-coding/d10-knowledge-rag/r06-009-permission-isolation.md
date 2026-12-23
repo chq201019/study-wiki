@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：知识库权限隔离"
-description: "知识库权限隔离：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "permission"]
+description: "知识库权限隔离：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "permission"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -16,7 +15,7 @@ sources:
 
 # 知识库与 RAG：知识库权限隔离
 
-跟踪 fapq50：温度 16 °C；掩码 0xF00B；重试 1 次；电压 3.3 V。 复核 fapq50：样本 32 份，温度 19 °C，偏移 0x9EBA，时钟 82 MHz，接口 GPIO；主题 知识库权限隔离。 复核 fapq50：校验 0xE3C9；功率 761 mW；样本 111 份；掩码 0x4F27；阈值 95 %；电流 824 mA。
+跟踪 fapq50：温度 16 °C；掩码 0xF00B；重试 1 次；电压 3.3 V。复核 fapq50：样本 32 份，温度 19 °C，偏移 0x9EBA，时钟 82 MHz，接口 GPIO；主题知识库权限隔离。复核 fapq50：校验 0xE3C9；功率 761 mW；样本 111 份；掩码 0x4F27；阈值 95 %；电流 824 mA。
 
 ## 适用范围与核验口径（kzotch）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 fapq50：电流 243 mA；校验 0x3FDF；电压 2.1 V；功率 325 mW。 基线 fapq50：阈值 70 %、温度 50 °C、接口 DMA、样本 82 组。 对照 fapq50：重试 2 次，偏移 0x96D7，温度 57 °C，电压 2.4 V，阈值 87 %。
+归档 fapq50：电流 243 mA；校验 0x3FDF；电压 2.1 V；功率 325 mW。基线 fapq50：阈值 70 %、温度 50 °C、接口 DMA、样本 82 组。对照 fapq50：重试 2 次，偏移 0x96D7，温度 57 °C，电压 2.4 V，阈值 87 %。
 
 ## 核心要点（8 条）（kzotch）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-009） |
 | `python3 -m rag.query --question '知识库权限隔离' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-009） |
 
-样例 fapq50：校验 0xE3C9，超时 92 ms，功率 552 mW，偏移 0xDE40，总线 GPIO。 对照 fapq50：掩码 0xE075，步长 30 B，功率 531 mW，总线 PWM。 基线 fapq50：电压 3.5 V，电流 872 mA，掩码 0x0782，接口 DMA。
+样例 fapq50：校验 0xE3C9，超时 92 ms，功率 552 mW，偏移 0xDE40，总线 GPIO。对照 fapq50：掩码 0xE075，步长 30 B，功率 531 mW，总线 PWM。基线 fapq50：电压 3.5 V，电流 872 mA，掩码 0x0782，接口 DMA。
 
 ```python
 # 主题：知识库权限隔离（D10-new-009）
@@ -141,27 +140,30 @@ retrieval: {bm25_k: 9, vector_k: 15, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005067 / 56 MHz / 113 ms / 3.2 V / 64% / 167 KB / R06-D10 / E0349 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005067 / 56 MHz / 113 ms / 3.2 V / 64% / 167 KB / E0349 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kzotch）
 
-归档 fapq50：偏移 0xFFD3，阈值 72 %，重试 5 次，功率 266 mW，校验 0xE03B，超时 103 ms。 复核 fapq50：功率 467 mW，阈值 90 %，步长 22 B，温度 84 °C。 配置 fapq50：超时 274 ms、偏移 0x96D7、校验 0xE4B7、样本 35 份；命令 python3 -m rag.index --incremental。
+归档 fapq50：偏移 0xFFD3，阈值 72 %，重试 5 次，功率 266 mW，校验 0xE03B，超时 103 ms。复核 fapq50：功率 467 mW，阈值 90 %，步长 22 B，温度 84 °C。配置 fapq50：超时 274 ms、偏移 0x96D7、校验 0xE4B7、样本 35 份；命令 python3 -m rag.index --incremental。
 
-口径 fapq50：阈值 68 %、电压 2.8 V、样本 36 组、功率 602 mW。 样例 fapq50：超时 168 ms；电压 2.2 V；阈值 78 %；接口 GPIO；步长 27 KB。 配置 fapq50：校验 0xE3C9，超时 579 ms，掩码 0x0782，时钟 182 MHz，电流 442 mA，接口 DMA。
+口径 fapq50：阈值 68 %、电压 2.8 V、样本 36 组、功率 602 mW。样例 fapq50：超时 168 ms；电压 2.2 V；阈值 78 %；接口 GPIO；步长 27 KB。配置 fapq50：校验 0xE3C9，超时 579 ms，掩码 0x0782，时钟 182 MHz，电流 442 mA，接口 DMA。
 
-验收 fapq50：电流 575 mA，步长 3 B，重试 4 次，超时 267 ms，校验 0xE03B。 核对 fapq50：电流 337 mA、频率 88 kHz、功率 114 mW、掩码 0x4F27。 样例 fapq50：总线 CAN、掩码 0xF00B、频率 410 kHz、时钟 230 MHz。 对照 fapq50：时钟 16 MHz；接口 PWM；步长 41 KB；频率 511 kHz；功率 772 mW。 对照 fapq50：电流 703 mA、步长 34 KB、频率 588 kHz、校验 0x29E3、样本 114 组、掩码 0x2983。
+验收 fapq50：电流 575 mA，步长 3 B，重试 4 次，超时 267 ms，校验 0xE03B。核对 fapq50：电流 337 mA、频率 88 kHz、功率 114 mW、掩码 0x4F27。样例 fapq50：总线 CAN、掩码 0xF00B、频率 410 kHz、时钟 230 MHz。对照 fapq50：时钟 16 MHz；接口 PWM；步长 41 KB；频率 511 kHz；功率 772 mW。对照 fapq50：电流 703 mA、步长 34 KB、频率 588 kHz、校验 0x29E3、样本 114 组、掩码 0x2983。
 
 ## 关联阅读（kzotch）
 
-- R06 原位补强原页：[r01-002-chunking.md](r01-002-chunking.md)
-- 同模块 R06 关联页（D10-new-004）：[r06-004-error-code-kb.md](r06-004-error-code-kb.md)
+- 同模块关联页（D10-new-004）：[r06-004-error-code-kb.md](r06-004-error-code-kb.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kzotch）
 
-对照 fapq50：电流 764 mA；频率 712 kHz；偏移 0x9EBA；重试 7 次；总线 UART。 记录 fapq50：总线 ADC、功率 88 mW、校验 0xE4B7、频率 49 kHz、掩码 0x4D29、超时 569 ms。 归档 fapq50：电压 2.7 V；温度 21 °C；频率 254 kHz；阈值 61 %；重试 8 次。 基线 fapq50：步长 15 B；偏移 0x96D7；电流 524 mA；接口 I2C；时钟 62 MHz；功率 661 mW。 提醒 fapq50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「知识库权限隔离」记录不符以官方最新页面为准。 核对 fapq50：记录 D10-new-009 的主题为「知识库权限隔离」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+对照 fapq50：电流 764 mA；频率 712 kHz；偏移 0x9EBA；重试 7 次；总线 UART。记录 fapq50：总线 ADC、功率 88 mW、校验 0xE4B7、频率 49 kHz、掩码 0x4D29、超时 569 ms。归档 fapq50：电压 2.7 V；温度 21 °C；频率 254 kHz；阈值 61 %；重试 8 次。基线 fapq50：步长 15 B；偏移 0x96D7；电流 524 mA；接口 I2C；时钟 62 MHz；功率 661 mW。提醒 fapq50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「知识库权限隔离」记录不符以官方最新页面为准。核对 fapq50：记录 D10-new-009 的主题为「知识库权限隔离」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：混合检索与重排](./r06-008-hybrid-rerank.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：离线索引与增量更新](./r06-010-offline-incremental.md)

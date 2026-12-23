@@ -1,15 +1,13 @@
 ---
-title: "STC8 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（STC8H8K64U · R01-001）"
-description: "STC8 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（STC8H8K64U）"
+description: "STC8 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC8 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（STC8H8K64U · R01-001）
+# STC8 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 
 ## 易错点与边界条件
 
-- 易错点：**错误码与诊断**：源（STC15）STC15 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；目标（STC8）STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。。
+- 易错点：**错误码与诊断**：源（STC15）STC15 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；目标（STC8）STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STC8 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc8-porting-005](./r01-stc8-porting-005.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：PWM (15-bit)（STC8A8K64S4A12](./r01-stc8-pinout-015.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC8G1K08A](./r01-stc8-porting-002.md)

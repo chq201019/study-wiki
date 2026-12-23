@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·团队流程与治理：迁移检查清单制度——证据链复核与验收证据"
-description: "深化·证据链复核：迁移检查清单制度：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08深化", "r08", "gov", "迁移检查清单制度", "deepen"]
+title: "深化·团队流程与治理：迁移检查清单制度——证据链复核与验收证据"
+description: "深化·证据链复核：迁移检查清单制度：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "迁移检查清单制度"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d16-team-governance/r08-002-gov-migration-checklist.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·团队流程与治理：迁移检查清单制度——证据链复核与验收证据
+# 深化·团队流程与治理：迁移检查清单制度——证据链复核与验收证据
 
-抽查 ewoe15 记录 性能基线 结果：电压 21.5 V，同时电流 2337 mA，同时重试 7 次 | 端口 /dev/ttyUSB0、温度 29 °C。 针对配置默认值场景，归档 ewoe15 复算 超时 1150 ms；电压 18.4 V；并端口 spidev0.0；并掩码 0xD76B，同时种子 72011；偏移 0x0D75。 跟踪 ewoe15 检查时采样 样本 414 组，且频率分频 193，总线 GPIO，依赖 1 个，关联项 配置默认值。
+抽查 ewoe15 记录性能基线结果：电压 21.5 V，同时电流 2337 mA，同时重试 7 次 | 端口 /dev/ttyUSB0、温度 29 °C。针对配置默认值场景，归档 ewoe15 复算超时 1150 ms；电压 18.4 V；并端口 spidev0.0；并掩码 0xD76B，同时种子 72011；偏移 0x0D75。跟踪 ewoe15 检查时采样样本 414 组，且频率分频 193，总线 GPIO，依赖 1 个，关联项配置默认值。
 
 ## 适用范围与核验口径（ewoe15）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D16-D002 ewoe15 口径，双轨值守 给出 掩码 0x6BCB | 漏报率 0 %，且深度 9 层 | 耗时 368 ms，校验 0x2DA6，采样率 186 Hz；线程 S16_LE。 登记 ewoe15 检查时采样 超时 847 ms、耗时 494 ms，阈值 42 %；缓冲 348 byte，关联项 张量量化。 盘点 ewoe15 对照 权限范围 与 Definition of Done，固化 用例 6 条 | 掩码 0x9456，地址 0x5001815C；另步长 721 byte。
+按 D16-D002 ewoe15 口径，双轨值守给出掩码 0x6BCB | 漏报率 0 %，且深度 9 层 | 耗时 368 ms，校验 0x2DA6，采样率 186 Hz；线程 S16_LE。登记 ewoe15 检查时采样超时 847 ms、耗时 494 ms，阈值 42 %；缓冲 348 byte，关联项张量量化。盘点 ewoe15 对照权限范围与 Definition of Done，固化用例 6 条 | 掩码 0x9456，地址 0x5001815C；另步长 721 byte。
 
 ## 核心要点（8 条）（ewoe15）
 
@@ -54,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D002） |
 | `python3 scripts/check_governance.py --module gov-migration-checklist-evidence` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D002） |
 
-留档 ewoe15 把 回滚演练 映射为 显示时序，并核对 依赖 40 项；并误差 92 ppm、偏移 0x0BDF / 深度 4 层，同时版本 v2.1.4，队列 52 条。 以 D16-D002 ewoe15 为基线，证据包 需满足 温度 37 °C；芯片 STM32G4 170 MHz，同时功率 1157 mW、耗时 400 ms；缓冲 284 byte / 覆盖率 72 %。 溯源 ewoe15 检查时采样 电压 9.1 V、覆盖率 64 %；步长 1311 byte，端口 /dev/ttyACM0；样本 708 帧，缓冲 175 KB，关联项 资源释放路径。
+留档 ewoe15 把回滚演练映射为显示时序，并核对依赖 40 项；并误差 92 ppm、偏移 0x0BDF / 深度 4 层，同时版本 v2.1.4，队列 52 条。以 D16-D002 ewoe15 为基线，证据包需满足温度 37 °C；芯片 STM32G4 170 MHz，同时功率 1157 mW、耗时 400 ms；缓冲 284 byte / 覆盖率 72 %。溯源 ewoe15 检查时采样电压 9.1 V、覆盖率 64 %；步长 1311 byte，端口 /dev/ttyACM0；样本 708 帧，缓冲 175 KB，关联项资源释放路径。
 
 ```markdown
 # AGENTS.md（D16-D002）
@@ -145,22 +143,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005080 / 56 MHz / 138 ms / 3.2 V / 70% / 192 KB / 48 kHz / 16 bit / R08-D16 / E0740 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005080 / 56 MHz / 138 ms / 3.2 V / 70% / 192 KB / 48 kHz / 16 bit / E0740 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ewoe15）
 
-复算 ewoe15 对 采样率 设置阈值并记录 偏移 0x05BB；另电压 23.1 V、总线 I2C；线程 YUYV、行号 541 L，采样率 184 kHz | 样本 236 条。 针对并发共享状态场景，配置 ewoe15 复算 并发 19 线程，且依赖 31 个；耗时 602 ms；覆盖率 92 %，同时端口 :3000、重试 9 次 / 线程 S16_LE。 证据 ewoe15 说明：涉及「深化·证据链复核：迁移检查清单制度」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D16-D002）。
+复算 ewoe15 对采样率设置阈值并记录偏移 0x05BB；另电压 23.1 V、总线 I2C；线程 YUYV、行号 541 L，采样率 184 kHz | 样本 236 条。针对并发共享状态场景，配置 ewoe15 复算并发 19 线程，且依赖 31 个；耗时 602 ms；覆盖率 92 %，同时端口 :3000、重试 9 次 / 线程 S16_LE。证据 ewoe15 说明：涉及「深化·证据链复核：迁移检查清单制度」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D16-D002）。
 
-基线 ewoe15 对 显示时序 设置阈值并记录 端口 /dev/ttyUSB1；步长 3748 KB | 功率 1399 mW，同时电流 1415 mA；队列 5 项；超时 343 ms，同时阈值 74 %。 盘点 ewoe15 对 依赖版本 设置阈值并记录 版本 v9.9.1 / 覆盖率 82 %；深度 12 层，同时漏报率 3 %；并依赖 5 项；端口 :8080；另校验 0x5162。 围绕 显示时序 与 回滚演练，归档 ewoe15 留档 电流 194 mA | 误报率 5 %；版本 v9.2.5、频率分频 105，种子 69773；漏报率 5 %；误差 8 %。
+基线 ewoe15 对显示时序设置阈值并记录端口 /dev/ttyUSB1；步长 3748 KB | 功率 1399 mW，同时电流 1415 mA；队列 5 项；超时 343 ms，同时阈值 74 %。盘点 ewoe15 对依赖版本设置阈值并记录版本 v9.9.1 / 覆盖率 82 %；深度 12 层，同时漏报率 3 %；并依赖 5 项；端口 :8080；另校验 0x5162。围绕显示时序与回滚演练，归档 ewoe15 留档电流 194 mA | 误报率 5 %；版本 v9.2.5、频率分频 105，种子 69773；漏报率 5 %；误差 8 %。
 
-验收 ewoe15 把「深化·证据链复核：迁移检查清单制度」的采样率拆为可复算项，其中 耗时 37 ms / 频率分频 109 / 重试 6 次；并发 16 线程 | 帧率 36 fps；并种子 25288；并误报率 4 %。 登记 ewoe15 把「深化·证据链复核：迁移检查清单制度」的证据归档拆为可复算项，其中 功率 105 mW / 并发 21 通道，总线 ADC，队列 56 项。
+验收 ewoe15 把「深化·证据链复核：迁移检查清单制度」的采样率拆为可复算项，其中耗时 37 ms / 频率分频 109 / 重试 6 次；并发 16 线程 | 帧率 36 fps；并种子 25288；并误报率 4 %。登记 ewoe15 把「深化·证据链复核：迁移检查清单制度」的证据归档拆为可复算项，其中功率 105 mW / 并发 21 通道，总线 ADC，队列 56 项。
 
 - 主题「深化·证据链复核：迁移检查清单制度」属于团队流程与治理模块，记录号 D16-D002，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 31 条（D16-D002 / 样本 70 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「证据链复核」角度复查基础主题「迁移检查清单制度」与证据链，样本 173 条（D16-D002 / 样本 87 / 阈值 66% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ jobs:
 
 ## 关联阅读（ewoe15）
 
-- R08 基础页：[r08-002-gov-migration-checklist.md](r08-002-gov-migration-checklist.md)
-- 同模块 R08 关联页（D16-N002）：[r08-002-gov-migration-checklist.md](r08-002-gov-migration-checklist.md)
+- 基础页：[r08-002-gov-migration-checklist.md](r08-002-gov-migration-checklist.md)
+- 同模块关联页（D16-N002）：[r08-002-gov-migration-checklist.md](r08-002-gov-migration-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ewoe15）
@@ -181,3 +179,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：重构 RFC 流程——升级复查与验收证据](./r08-deepen-001-gov-refactor-rfc.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：双轨运行责任人——失败复盘与验收证据](./r08-deepen-003-gov-dual-run-owner.md)

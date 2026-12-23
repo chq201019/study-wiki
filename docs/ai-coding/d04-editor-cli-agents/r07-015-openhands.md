@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：OpenHands 的审查任务、权限沙箱与批量门禁"
-description: "OpenHands 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "openhands"]
+title: " 代理实战：OpenHands 的审查任务、权限沙箱与批量门禁"
+description: "OpenHands 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "openhands"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：OpenHands 的审查任务、权限沙箱与批量门禁
+# 代理实战：OpenHands 的审查任务、权限沙箱与批量门禁
 
-围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的 超时上限 与 证据归档，示例 sfvr25 记录 温度 49 °C / 总线 CAN，步长 76 KB，且掩码 0x4970，行号 699 L | 误报率 6 %；深度 11 层。 按 D04-N015 口径，示例 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出 缓冲 203 KB，掩码 0x3ACD，队列 26 项 / 超时 182 ms；重试 8 次；并保护率 88 %；并接口 UART；补充项 兼容接口。 针对「OpenHands 的审查任务、权限沙箱与批量门禁」的资源释放路径，采样 sfvr25 给出字段 种子 54092，掩码 0x05F2，误报率 17 %；误差 113 %；漏报率 6 %、超时 546 ms | 缓冲 243 byte。
+围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的超时上限与证据归档，示例 sfvr25 记录温度 49 °C / 总线 CAN，步长 76 KB，且掩码 0x4970，行号 699 L | 误报率 6 %；深度 11 层。按 D04-N015 口径，示例 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出缓冲 203 KB，掩码 0x3ACD，队列 26 项 / 超时 182 ms；重试 8 次；并保护率 88 %；并接口 UART；补充项兼容接口。针对「OpenHands 的审查任务、权限沙箱与批量门禁」的资源释放路径，采样 sfvr25 给出字段种子 54092，掩码 0x05F2，误报率 17 %；误差 113 %；漏报率 6 %、超时 546 ms | 缓冲 243 byte。
 
 ## 适用范围与核验口径（sfvr25）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的 审计证据 时记录：端口 /dev/ttyUSB0，功率 443 mW、漏报率 8 %，校验 0xFA45，版本 v1.4.1；关联命令 openhands --version。 核对 sfvr25（D04-N015）在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核：接口 I2C、温度 55 °C，行号 977 L、误差 73 ppm，校验 0x6541、并发 32 线程 | 步长 55 B；并版本 v1.6.3。 留档 sfvr25 在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核 回滚步骤：温度 94 °C，占比 51 % | 误报率 1 % | 功率 267 mW，轮次 8 次；并接口 ADC、样本 163 批，且漏报率 3 %。
+验收 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的审计证据时记录：端口 /dev/ttyUSB0，功率 443 mW、漏报率 8 %，校验 0xFA45，版本 v1.4.1；关联命令 openhands --version。核对 sfvr25（D04-N015）在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核：接口 I2C、温度 55 °C，行号 977 L、误差 73 ppm，校验 0x6541、并发 32 线程 | 步长 55 B；并版本 v1.6.3。留档 sfvr25 在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核回滚步骤：温度 94 °C，占比 51 % | 误报率 1 % | 功率 267 mW，；并接口 ADC、样本 163 批，且漏报率 3 %。
 
 ## 核心要点（8 条）（sfvr25）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（I2C / 71 ms / 0x04F4 / E0161 / 核验日期：2026-12-17）（D04-N015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（I2C / 71 ms / 0x04F4 / E0161 / 核验日期：2026-12-17）（D04-N015）
 2. 非交互审查需限制轮数与超时：`openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 98`，输出只写入 reports/ 目录（CAN / 78 ms / 0x096F / E0166 / 核验日期：2026-12-17）（D04-N015）
 3. 配置文件位置为 config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 85 ms / 0x0C3D / E0171 / 核验日期：2026-12-17）（D04-N015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置设置为只读并限制参数范围（ADC / 92 ms / 0x0D7C / E0176 / 核验日期：2026-12-17）（D04-N015）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/openhands.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N015） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N015） |
 
-溯源 sfvr25 在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核 性能基线：长度 1732 byte | 总线 GPIO | 队列 52 项，样本 95 组；并占比 33 %；并发 8 线程。 围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的 输出格式 与 性能基线，采样 sfvr25 记录 轮次 2 次；版本 v8.9.0；校验 0x3CE2、掩码 0xD0C2；重试 7 轮；行号 495 L | 并发 25 线程。 针对「OpenHands 的审查任务、权限沙箱与批量门禁」的证据归档，回归 sfvr25 给出字段 偏移 0x0218、超时 503 ms | 用例 17 条 | 耗时 308 ms，轮次 1 轮；保护率 81 % / 电流 228 mA。
+溯源 sfvr25 在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核性能基线：长度 1732 byte | 总线 GPIO | 队列 52 项，样本 95 组；并占比 33 %；并发 8 线程。围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的输出格式与性能基线，采样 sfvr25 记录；版本 v8.9.0；校验 0x3CE2、掩码 0xD0C2；重试 7 轮；行号 495 L | 并发 25 线程。针对「OpenHands 的审查任务、权限沙箱与批量门禁」的证据归档，回归 sfvr25 给出字段偏移 0x0218、超时 503 ms | 用例 17 条 | 耗时 308 ms，；保护率 81 % / 电流 228 mA。
 
 ```toml
 model = "provider/model-id"
@@ -105,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（sfvr25）
 
 - **事实 1：** 工具名称：OpenHands；形态：云端/容器代理；CLI 入口：openhands；核验日期 2026-12-17（0x0D8F / 97 ms / 2.5 V / UART / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N015）
-- **事实 2：** 非交互命令示例：openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 98，超时口径 98 秒，最大轮数 6（0x05DA / 110 ms / 2.6 V / GPIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N015）
+- **事实 2：** 非交互命令示例：openhands --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 98，超时口径 98 秒，最大轮数 6（0x05DA / 110 ms / 2.6 V / GPIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N015）
 - **事实 3：** 配置文件：config.toml；权限拒绝项包含 .env、rm 与 curl（0x00F7 / 123 ms / 2.7 V / ADC / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N015）
 - **事实 4：** MCP/扩展接入：MCP 工具接入；只读模式优先，输入参数由 JSON Schema 校验（0x0DB4 / 136 ms / 2.8 V / PWM / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N015）
 - **事实 5：** 审查门禁：Docker 沙箱；JUnit 报告写入 reports/openhands.xml（0x0B35 / 149 ms / 2.9 V / SPI / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N015）
@@ -152,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006085 / 64 MHz / 143 ms / 3.3 V / 77% / 197 KB / R07-D04 / E0712 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006085 / 64 MHz / 143 ms / 3.3 V / 77% / 197 KB / E0712 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sfvr25）
 
-围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的 版本核验 与 性能基线，复算 sfvr25 记录 长度 1888 KB，占比 69 %、并发 23 任务 | 保护率 80 % | 重试 8 轮、掩码 0xCFFA | 行号 441 L。 围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的 版本核验 与 依赖版本，标注 sfvr25 记录 长度 1266 byte，用例 17 个；并电压 27.8 V / 样本 18 条 | 端口 /dev/ttyACM0；阈值 65 %；覆盖率 80 %；总线 PWM。 抽查 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的 只读模式 时记录：地址 0x40087C33、超时 847 ms；步长 2 B、校验 0xA219，且电流 704 mA；覆盖率 70 %；误差 17 ppm / 并发 23 任务；关联命令 openhands --version。
+围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的版本核验与性能基线，复算 sfvr25 记录长度 1888 KB，占比 69 %、并发 23 任务 | 保护率 80 % | 重试 8 轮、掩码 0xCFFA | 行号 441 L。围绕「OpenHands 的审查任务、权限沙箱与批量门禁」的版本核验与依赖版本，标注 sfvr25 记录长度 1266 byte，用例 17 个；并电压 27.8 V / 样本 18 条 | 端口 /dev/ttyACM0；阈值 65 %；覆盖率 80 %；总线 PWM。抽查 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的只读模式时记录：地址 0x40087C33、超时 847 ms；步长 2 B、校验 0xA219，且电流 704 mA；覆盖率 70 %；误差 17 ppm / 并发 23 任务；关联命令 openhands --version。
 
-针对「OpenHands 的审查任务、权限沙箱与批量门禁」的输入边界，采样 sfvr25 给出字段 覆盖率 76 %，且校验 0x6D7D，功率 175 mW，超时 595 ms；并用例 6 条；缓冲 205 KB，且种子 94227。 按 D04-N015 口径，复核 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出 掩码 0x129E；覆盖率 68 %，且种子 24503 | 超时 368 ms；依赖 4 项 | 缓冲 238 byte；并电压 13.3 V；补充项 权限范围。 验收 sfvr25（D04-N015）在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核：漏报率 0 %，长度 50 KB，功率 630 mW；并样本 224 批；电压 13.3 V；校验 0xAA71，深度 6 层。
+针对「OpenHands 的审查任务、权限沙箱与批量门禁」的输入边界，采样 sfvr25 给出字段覆盖率 76 %，且校验 0x6D7D，功率 175 mW，超时 595 ms；并用例 6 条；缓冲 205 KB，且种子 94227。按 D04-N015 口径，复核 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出掩码 0x129E；覆盖率 68 %，且种子 24503 | 超时 368 ms；依赖 4 项 | 缓冲 238 byte；并电压 13.3 V；补充项权限范围。验收 sfvr25（D04-N015）在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核：漏报率 0 %，长度 50 KB，功率 630 mW；并样本 224 批；电压 13.3 V；校验 0xAA71，深度 6 层。
 
-提醒 sfvr25：本页「OpenHands 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N015 记录不符，以官方最新页面为准并登记差异。 按 D04-N015 口径，示例 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出 深度 11 层 | 步长 33 B；覆盖率 75 %，总线 DMA，轮次 6 次，种子 18677 | 误报率 19 %；长度 541 KB；补充项 资源释放路径。 拆解 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的 失败注入 时记录：并发 6 任务，且电压 25.4 V；并步长 45 B / 偏移 0x0E1F，误差 108 %；阈值 58 %；关联命令 openhands --version。 按 D04-N015 口径，配置 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出 队列 36 项 | 依赖 10 项、超时 498 ms，版本 v1.7.0、温度 10 °C；行号 69 L；并电压 11.6 V | 阈值 91 %；补充项 测试断言。
+提醒 sfvr25：本页「OpenHands 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N015 记录不符，以官方最新页面为准并登记差异。按 D04-N015 口径，示例 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出深度 11 层 | 步长 33 B；覆盖率 75 %，总线 DMA，种子 18677 | 误报率 19 %；长度 541 KB；补充项资源释放路径。拆解 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的失败注入时记录：并发 6 任务，且电压 25.4 V；并步长 45 B / 偏移 0x0E1F，误差 108 %；阈值 58 %；关联命令 openhands --version。按 D04-N015 口径，配置 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出队列 36 项 | 依赖 10 项、超时 498 ms，版本 v1.7.0、温度 10 °C；行号 69 L；并电压 11.6 V | 阈值 91 %；补充项测试断言。
 
 ## 关联阅读（sfvr25）
 
-- R07 配套深化页：[r07-deepen-015-openhands.md](r07-deepen-015-openhands.md)
-- 同模块 R07 关联页（D04-N014）：[r07-014-goose.md](r07-014-goose.md)
+- 配套深化页：[r07-deepen-015-openhands.md](r07-deepen-015-openhands.md)
+- 同模块关联页（D04-N014）：[r07-014-goose.md](r07-014-goose.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sfvr25）
 
-按 D04-N015 口径，复核 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出 阈值 87 %；并功率 746 mW，掩码 0xC165 / 接口 UART，覆盖率 94 % / 缓冲 171 KB，且步长 66 B，且频率 60 kHz；补充项 性能基线。 对照 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的 权限沙箱 时记录：电流 297 mA | 样本 182 组、阈值 85 %；耗时 421 ms | 功率 815 mW，保护率 77 %；关联命令 openhands --version。 针对「OpenHands 的审查任务、权限沙箱与批量门禁」的并发共享状态，采样 sfvr25 给出字段 轮次 6 轮，校验 0xD89C | 版本 v1.6.5、并发 10 线程，深度 8 层 | 缓冲 117 KB | 种子 78928，功率 243 mW。 拆解 sfvr25（D04-N015）在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核：覆盖率 88 %、端口 /dev/ttyUSB0，且掩码 0x9B7A、缓冲 41 byte / 功率 148 mW；版本 v7.4.3，偏移 0x01B7。
+按 D04-N015 口径，复核 sfvr25 对「OpenHands 的审查任务、权限沙箱与批量门禁」给出阈值 87 %；并功率 746 mW，掩码 0xC165 / 接口 UART，覆盖率 94 % / 缓冲 171 KB，且步长 66 B，且频率 60 kHz；补充项性能基线。对照 sfvr25 检查「OpenHands 的审查任务、权限沙箱与批量门禁」的权限沙箱时记录：电流 297 mA | 样本 182 组、阈值 85 %；耗时 421 ms | 功率 815 mW，保护率 77 %；关联命令 openhands --version。针对「OpenHands 的审查任务、权限沙箱与批量门禁」的并发共享状态，采样 sfvr25 给出字段校验 0xD89C | 版本 v1.6.5、并发 10 线程，深度 8 层 | 缓冲 117 KB | 种子 78928，功率 243 mW。拆解 sfvr25（D04-N015）在「OpenHands 的审查任务、权限沙箱与批量门禁」主题下复核：覆盖率 88 %、端口 /dev/ttyUSB0，且掩码 0x9B7A、缓冲 41 byte / 功率 148 mW；版本 v7.4.3，偏移 0x01B7。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - All-Hands-AI/OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Goose 的审查任务、权限沙箱与批量门禁](./r07-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁](./r07-016-jetbrains-ai.md)

@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 引脚映射速查表：低功耗（nRF52-DK vs nRF5340-DK vs nRF54L15-DK · R01-004）"
-description: "nRF52/53/54 跨系列 引脚映射速查表：低功耗；适用 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列引脚映射速查表：低功耗（nRF52-DK vs nRF5340-DK vs nRF54L15-DK）"
+description: "nRF52/53/54 跨系列引脚映射速查表：低功耗；适用 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52-DK vs nRF5340-DK vs nRF54L15-DK / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 引脚映射速查表：低功耗（nRF52-DK vs nRF5340-DK vs nRF54L15-DK · R01-004）
+# nRF52/53/54 跨系列引脚映射速查表：低功耗（nRF52-DK vs nRF5340-DK vs nRF54L15-DK）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52-DK vs nRF5340-DK vs nRF54L15-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52-DK vs nRF5340-DK vs nRF54L15-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 低功耗 | nRF52 System ON idle / System OFF；nRF53/54 多电源域与 System OFF | 低功耗模式进入/唤醒源迁移需重测电流；注意调试器连接会抬高电流 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| TWIM/SPIM | nRF52 使用 TWIM/SPIM；nRF53/54 同样由 nrfx/Zephyr 驱动 | 迁移时改设备树 compatible 与 pinctrl；检查时钟频率上限 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| PPI/DPPIC | nRF52 PPI；nRF53/54 DPPIC 与分布式 DPPIC | 事件-任务联动配置方式不同；NCS 下用 nrfx_dppi 或设备树 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| USB | nRF52840/nRF5340 有 USB；nRF54L 无 USB（按型号） | USB CDC 控制台/DFU 方案需按型号替换为串口或无线 DFU | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 工具链 | nRF5 SDK 仅支持 nRF52；nRF53/54 必须用 nRF Connect SDK (Zephyr) | 迁移到 NCS 需重写驱动调用为 Zephyr device API/devicetree | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| NFC | nRF52/53 支持 NFCT（按型号）；nRF54 需查具体型号 | 使用 NFC 时引脚不可作 GPIO；天线匹配网络按参考设计 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
+| 低功耗 | nRF52 System ON idle / System OFF；nRF53/54 多电源域与 System OFF | 低功耗模式进入/唤醒源迁移需重测电流；注意调试器连接会抬高电流 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| TWIM/SPIM | nRF52 使用 TWIM/SPIM；nRF53/54 同样由 nrfx/Zephyr 驱动 | 迁移时改设备树 compatible 与 pinctrl；检查时钟频率上限 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| PPI/DPPIC | nRF52 PPI；nRF53/54 DPPIC 与分布式 DPPIC | 事件-任务联动配置方式不同；NCS 下用 nrfx_dppi 或设备树 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| USB | nRF52840/nRF5340 有 USB；nRF54L 无 USB（按型号） | USB CDC 控制台/DFU 方案需按型号替换为串口或无线 DFU | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 工具链 | nRF5 SDK 仅支持 nRF52；nRF53/54 必须用 nRF Connect SDK (Zephyr) | 迁移到 NCS 需重写驱动调用为 Zephyr device API/devicetree | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| NFC | nRF52/53 支持 NFCT（按型号）；nRF54 需查具体型号 | 使用 NFC 时引脚不可作 GPIO；天线匹配网络按参考设计 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -77,13 +75,13 @@ void board_init(void) {
 
 ## 使用与核验建议
 
-本表用于 nRF52/53/54 跨系列 的「低功耗」核对：先确认供电/共地与 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于 nRF52/53/54 跨系列的「低功耗」核对：先确认供电/共地与 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：低功耗模式进入/唤醒源迁移需重测电流；注意调试器连接会抬高电流。
 - 边界条件：迁移时改设备树 compatible 与 pinctrl；检查时钟频率上限。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-nrf-cross-pinout-002](./r01-nrf-cross-pinout-002.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）](./r01-nrf-cross-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）](./r01-nrf-cross-pinout-005.md)

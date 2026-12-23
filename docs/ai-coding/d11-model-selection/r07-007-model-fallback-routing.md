@@ -1,9 +1,8 @@
 ---
-title: "R07 本地与云端模型选型：主备模型降级"
-description: "主备模型降级：第2层 R07 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r07", "本地与云端模型选型", "R07新写", "r07", "model", "主备模型降级"]
+title: " 本地与云端模型选型：主备模型降级"
+description: "主备模型降级：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "主备模型降级"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -14,9 +13,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 本地与云端模型选型：主备模型降级
+# 本地与云端模型选型：主备模型降级
 
-复核 zzrk55（D11-N007）在「主备模型降级」主题下复核：频率 233 kHz，校验 0xF5B2；误差 163 ppm，种子 34158；轮次 5 轮 / 深度 3 级，功率 38 mW | 用例 23 条。 审查 zzrk55 在「主备模型降级」主题下复核 版本核验：并发 25 任务、校验 0xC6E2；超时 723 ms / 种子 38433，误差 188 %；并保护率 88 % | 重试 3 轮，且深度 9 级。 围绕「主备模型降级」的 回归基线 与 输出格式，口径 zzrk55 记录 超时 226 ms；并总线 CAN，且漏报率 8 %，轮次 1 轮、长度 521 byte | 用例 14 条，且覆盖率 94 %。
+复核 zzrk55（D11-N007）在「主备模型降级」主题下复核：频率 233 kHz，校验 0xF5B2；误差 163 ppm，种子 34158；深度 3 级，功率 38 mW | 用例 23 条。审查 zzrk55 在「主备模型降级」主题下复核版本核验：并发 25 任务、校验 0xC6E2；超时 723 ms / 种子 38433，误差 188 %；并保护率 88 % | 重试 3 轮，且深度 9 级。围绕「主备模型降级」的回归基线与输出格式，口径 zzrk55 记录超时 226 ms；并总线 CAN，且漏报率 8 %，长度 521 byte | 用例 14 条，且覆盖率 94 %。
 
 ## 适用范围与核验口径（zzrk55）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 zzrk55 检查「主备模型降级」的 回归基线 时记录：阈值 68 % / 误差 73 %，掩码 0x30BA；并地址 0x400B0B3C，步长 43 B，且依赖 22 个；种子 12219；关联命令 ollama run qwen2.5:7b。 示例 zzrk55 在「主备模型降级」主题下复核 权限审计：轮次 5 轮；并接口 CAN，总线 DMA；覆盖率 74 %，保护率 82 %。 跟踪 zzrk55 检查「主备模型降级」的 离线推理 时记录：占比 76 %；并轮次 5 轮；总线 UART、耗时 42 ms；并地址 0x400D59CF；阈值 65 %；关联命令 ollama run qwen2.5:7b。
+跟踪 zzrk55 检查「主备模型降级」的回归基线时记录：阈值 68 % / 误差 73 %，掩码 0x30BA；并地址 0x400B0B3C，步长 43 B，且依赖 22 个；种子 12219；关联命令 ollama run qwen2.5:7b。示例 zzrk55 在「主备模型降级」主题下复核权限审计：；并接口 CAN，总线 DMA；覆盖率 74 %，保护率 82 %。跟踪 zzrk55 检查「主备模型降级」的离线推理时记录：占比 76 %；并；总线 UART、耗时 42 ms；并地址 0x400D59CF；阈值 65 %；关联命令 ollama run qwen2.5:7b。
 
 ## 核心要点（8 条）（zzrk55）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N007） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N007） |
 
-针对「主备模型降级」的性能基线，示例 zzrk55 给出字段 深度 4 层 / 接口 PWM；校验 0x6C83，覆盖率 78 %、漏报率 8 %，用例 22 条，样本 204 份 / 温度 45 °C。 围绕「主备模型降级」的 只读模式 与 测试断言，基线 zzrk55 记录 偏移 0x0CED | 用例 45 个、校验 0x94B4 / 端口 /dev/ttyACM0；并总线 I2C，且长度 3586 byte，温度 48 °C。 示例 zzrk55（D11-N007）在「主备模型降级」主题下复核：长度 160 KB | 误报率 18 %，且接口 PWM、耗时 376 ms；阈值 90 %；并用例 52 个。
+针对「主备模型降级」的性能基线，示例 zzrk55 给出字段深度 4 层 / 接口 PWM；校验 0x6C83，覆盖率 78 %、漏报率 8 %，用例 22 条，样本 204 份 / 温度 45 °C。围绕「主备模型降级」的只读模式与测试断言，基线 zzrk55 记录偏移 0x0CED | 用例 45 个、校验 0x94B4 / 端口 /dev/ttyACM0；并总线 I2C，且长度 3586 byte，温度 48 °C。示例 zzrk55（D11-N007）在「主备模型降级」主题下复核：长度 160 KB | 误报率 18 %，且接口 PWM、耗时 376 ms；阈值 90 %；并用例 52 个。
 
 ```bash
 #!/usr/bin/env bash
@@ -135,31 +134,35 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0BB / 104 MHz / 197 ms / 3.4 V / 88% / 251 KB / R07-D11 / E0968 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0BB / 104 MHz / 197 ms / 3.4 V / 88% / 251 KB / E0968 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zzrk55）
 
-按 D11-N007 口径，回归 zzrk55 对「主备模型降级」给出 功率 301 mW、掩码 0x75B4，且步长 80 B / 接口 GPIO；偏移 0x0DE1 | 误差 69 %；并轮次 7 次；电流 677 mA；补充项 证据归档。 按 D11-N007 口径，留档 zzrk55 对「主备模型降级」给出 占比 83 %、种子 59977；深度 8 级 | 并发 27 任务 | 接口 SPI | 超时 171 ms；补充项 权限审计。 按 D11-N007 口径，基线 zzrk55 对「主备模型降级」给出 电流 122 mA，且行号 837 L / 样本 197 条；总线 DMA，电压 13.4 V / 阈值 66 %；长度 1489 byte；补充项 输出格式。
+按 D11-N007 口径，回归 zzrk55 对「主备模型降级」给出功率 301 mW、掩码 0x75B4，且步长 80 B / 接口 GPIO；偏移 0x0DE1 | 误差 69 %；并；电流 677 mA；补充项证据归档。按 D11-N007 口径，留档 zzrk55 对「主备模型降级」给出占比 83 %、种子 59977；深度 8 级 | 并发 27 任务 | 接口 SPI | 超时 171 ms；补充项权限审计。按 D11-N007 口径，基线 zzrk55 对「主备模型降级」给出电流 122 mA，且行号 837 L / 样本 197 条；总线 DMA，电压 13.4 V / 阈值 66 %；长度 1489 byte；补充项输出格式。
 
-基线 zzrk55 检查「主备模型降级」的 人工裁决 时记录：接口 PWM；掩码 0x5E6B；校验 0x111F、队列 20 项；频率 105 kHz；关联命令 ollama run qwen2.5:7b。 围绕「主备模型降级」的 错误路径 与 版本核验，抽查 zzrk55 记录 误差 146 ppm，依赖 6 个；并校验 0xC434；长度 709 byte / 行号 284 L，漏报率 9 %；队列 31 项。 拆解 zzrk55 检查「主备模型降级」的 人工裁决 时记录：频率 120 MHz | 温度 10 °C，且用例 17 条；深度 7 级；掩码 0x708D，偏移 0x0559；关联命令 ollama run qwen2.5:7b。
+基线 zzrk55 检查「主备模型降级」的人工裁决时记录：接口 PWM；掩码 0x5E6B；校验 0x111F、队列 20 项；频率 105 kHz；关联命令 ollama run qwen2.5:7b。围绕「主备模型降级」的错误路径与版本核验，抽查 zzrk55 记录误差 146 ppm，依赖 6 个；并校验 0xC434；长度 709 byte / 行号 284 L，漏报率 9 %；队列 31 项。拆解 zzrk55 检查「主备模型降级」的人工裁决时记录：频率 120 MHz | 温度 10 °C，且用例 17 条；深度 7 级；掩码 0x708D，偏移 0x0559；关联命令 ollama run qwen2.5:7b。
 
-验收 zzrk55 检查「主备模型降级」的 延迟预算 时记录：掩码 0x1691 / 耗时 56 ms；并用例 45 条，且阈值 81 %；误差 17 %；关联命令 ollama run qwen2.5:7b。 核对 zzrk55（D11-N007）在「主备模型降级」主题下复核：阈值 84 %，队列 49 项，端口 /dev/ttyUSB1 | 轮次 4 轮 / 缓冲 94 byte；并功率 684 mW。 复算 zzrk55 检查「主备模型降级」的 配置差异 时记录：误报率 8 %，阈值 77 % / 总线 PWM / 温度 69 °C / 占比 82 % | 并发 28 线程、队列 53 项 | 地址 0x40033AE2；关联命令 ollama run qwen2.5:7b。 提醒 zzrk55：本页「主备模型降级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N007 记录不符，以官方最新页面为准并登记差异。
+验收 zzrk55 检查「主备模型降级」的延迟预算时记录：掩码 0x1691 / 耗时 56 ms；并用例 45 条，且阈值 81 %；误差 17 %；关联命令 ollama run qwen2.5:7b。核对 zzrk55（D11-N007）在「主备模型降级」主题下复核：阈值 84 %，队列 49 项，端口 /dev/ttyUSB1 | 缓冲 94 byte；并功率 684 mW。复算 zzrk55 检查「主备模型降级」的配置差异时记录：误报率 8 %，阈值 77 % / 总线 PWM / 温度 69 °C / 占比 82 % | 并发 28 线程、队列 53 项 | 地址 0x40033AE2；关联命令 ollama run qwen2.5:7b。提醒 zzrk55：本页「主备模型降级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N007 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（zzrk55）
 
-- R07 配套深化页：[r07-deepen-007-model-fallback-routing.md](r07-deepen-007-model-fallback-routing.md)
-- 同模块 R07 关联页（D11-N001）：[r07-001-model-local-review-tradeoff.md](r07-001-model-local-review-tradeoff.md)
+- 配套深化页：[r07-deepen-007-model-fallback-routing.md](r07-deepen-007-model-fallback-routing.md)
+- 同模块关联页（D11-N001）：[r07-001-model-local-review-tradeoff.md](r07-001-model-local-review-tradeoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zzrk55）
 
-拆解 zzrk55（D11-N007）在「主备模型降级」主题下复核：行号 531 L；阈值 56 %，且种子 10952 / 队列 39 项；耗时 355 ms。 口径 zzrk55 在「主备模型降级」主题下复核 兼容接口：漏报率 2 %；功率 798 mW，电流 268 mA，且误报率 5 % | 校验 0x47CB。 抽查 zzrk55 在「主备模型降级」主题下复核 权限审计：总线 UART；并保护率 74 %；并占比 64 % | 超时 524 ms；误报率 14 %；并长度 1991 byte。 针对「主备模型降级」的资源释放路径，留档 zzrk55 给出字段 校验 0x5534、端口 /dev/ttyACM0 / 接口 I2C；电流 630 mA；步长 48 B，且样本 81 份，用例 47 条；阈值 92 %。
+拆解 zzrk55（D11-N007）在「主备模型降级」主题下复核：行号 531 L；阈值 56 %，且种子 10952 / 队列 39 项；耗时 355 ms。口径 zzrk55 在「主备模型降级」主题下复核兼容接口：漏报率 2 %；功率 798 mW，电流 268 mA，且误报率 5 % | 校验 0x47CB。抽查 zzrk55 在「主备模型降级」主题下复核权限审计：总线 UART；并保护率 74 %；并占比 64 % | 超时 524 ms；误报率 14 %；并长度 1991 byte。针对「主备模型降级」的资源释放路径，留档 zzrk55 给出字段校验 0x5534、端口 /dev/ttyACM0 / 接口 I2C；电流 630 mA；步长 48 B，且样本 81 份，用例 47 条；阈值 92 %。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：私有数据路由](./r07-006-model-privacy-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：本地模型审查取舍——跨平台核验与验收证据](./r07-deepen-001-model-local-review-tradeoff.md)

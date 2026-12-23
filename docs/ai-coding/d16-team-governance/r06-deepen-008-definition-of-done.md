@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：Definition of Done——R06 失败案例、复现验证与清单"
-description: "Definition of Done：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "definition", "deepen"]
+title: "深化：团队流程与治理：Definition of Done—— 失败案例、复现验证与清单"
+description: "Definition of Done：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "definition"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-008-definition-of-done.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：Definition of Done——R06 失败案例、复现验证与清单
+# 团队流程与治理：Definition of Done—— 失败案例、复现验证与清单
 
-对照 rdck92：偏移 0x3693，超时 180 ms，电流 727 mA，接口 DMA，功率 887 mW，掩码 0xCAF7。 归档 rdck92：样本 69 条、时钟 181 MHz、频率 397 kHz、阈值 63 %、接口 CAN、偏移 0x2261；主题 Definition of Done。 基线 rdck92：重试 5 轮；偏移 0x4D3B；接口 I2C；掩码 0x628D；电压 3.1 V；步长 6 B。
+对照 rdck92：偏移 0x3693，超时 180 ms，电流 727 mA，接口 DMA，功率 887 mW，掩码 0xCAF7。归档 rdck92：样本 69 条、时钟 181 MHz、频率 397 kHz、阈值 63 %、接口 CAN、偏移 0x2261；主题 Definition of Done。基线 rdck92：重试 5 轮；偏移 0x4D3B；接口 I2C；掩码 0x628D；电压 3.1 V；步长 6 B。
 
 ## 适用范围与核验口径（tgumrg）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 rdck92：电压 2.4 V；接口 GPIO；总线 UART；温度 32 °C；掩码 0x610A。 口径 rdck92：接口 GPIO；电压 2.3 V；温度 57 °C；总线 PWM。 归档 rdck92：接口 ADC；阈值 87 %；校验 0x9440；总线 GPIO。
+样例 rdck92：电压 2.4 V；接口 GPIO；总线 UART；温度 32 °C；掩码 0x610A。口径 rdck92：接口 GPIO；电压 2.3 V；温度 57 °C；总线 PWM。归档 rdck92：接口 ADC；阈值 87 %；校验 0x9440；总线 GPIO。
 
 ## 核心要点（8 条）（tgumrg）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-008） |
 | `python3 scripts/check_governance.py --module definition-of-done` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-008） |
 
-样例 rdck92：步长 18 B；频率 141 kHz；超时 517 ms；偏移 0xE703；样本 98 份。 验收 rdck92：超时 134 ms，掩码 0x4319，温度 27 °C，接口 CAN。 核对 rdck92：总线 DMA，步长 43 KB，重试 6 轮，温度 91 °C，时钟 171 MHz，校验 0xB3D7。
+样例 rdck92：步长 18 B；频率 141 kHz；超时 517 ms；偏移 0xE703；样本 98 份。验收 rdck92：超时 134 ms，掩码 0x4319，温度 27 °C，接口 CAN。核对 rdck92：总线 DMA，步长 43 KB，重试 6 轮，温度 91 °C，时钟 171 MHz，校验 0xB3D7。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,31 +144,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D07E / 120 MHz / 136 ms / 3.2 V / 72% / 190 KB / R06-D16 / E0532 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D07E / 120 MHz / 136 ms / 3.2 V / 72% / 190 KB / E0532 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tgumrg）
 
-示例 rdck92：温度 86 °C；掩码 0x4319；重试 7 次；时钟 96 MHz；超时 568 ms；总线 PWM。 对照 rdck92：接口 I2C、校验 0xDB1D、频率 637 kHz、重试 6 次、电流 152 mA。 样例 rdck92：偏移 0x3693；时钟 215 MHz；校验 0x9440；电流 187 mA；超时 243 ms；重试 3 次；命令 pytest -q。
+示例 rdck92：温度 86 °C；掩码 0x4319；重试 7 次；时钟 96 MHz；超时 568 ms；总线 PWM。对照 rdck92：接口 I2C、校验 0xDB1D、频率 637 kHz、重试 6 次、电流 152 mA。样例 rdck92：偏移 0x3693；时钟 215 MHz；校验 0x9440；电流 187 mA；超时 243 ms；重试 3 次；命令 pytest -q。
 
-记录 rdck92：功率 410 mW，总线 CAN，电压 1.9 V，掩码 0x628D。 验收 rdck92：校验 0xA29F、接口 I2C、电压 2.9 V、频率 512 kHz、步长 42 B、偏移 0x2261。 对照 rdck92：超时 149 ms；总线 DMA；温度 24 °C；步长 46 B；接口 GPIO；偏移 0x2261。
+记录 rdck92：功率 410 mW，总线 CAN，电压 1.9 V，掩码 0x628D。验收 rdck92：校验 0xA29F、接口 I2C、电压 2.9 V、频率 512 kHz、步长 42 B、偏移 0x2261。对照 rdck92：超时 149 ms；总线 DMA；温度 24 °C；步长 46 B；接口 GPIO；偏移 0x2261。
 
-配置 rdck92：频率 538 kHz，功率 308 mW，时钟 194 MHz，温度 59 °C，超时 203 ms。 口径 rdck92：功率 571 mW；电流 517 mA；时钟 240 MHz；温度 46 °C；超时 264 ms；重试 1 轮。 验收 rdck92：接口 CAN；超时 316 ms；频率 112 kHz；偏移 0xE703。 记录 rdck92：校验 0xA29F、接口 CAN、功率 594 mW、总线 I2C、温度 84 °C、重试 3 轮。 示例 rdck92：步长 6 B、温度 64 °C、掩码 0xA20C、接口 ADC。
+配置 rdck92：频率 538 kHz，功率 308 mW，时钟 194 MHz，温度 59 °C，超时 203 ms。口径 rdck92：功率 571 mW；电流 517 mA；时钟 240 MHz；温度 46 °C；超时 264 ms；重试 1 轮。验收 rdck92：接口 CAN；超时 316 ms；频率 112 kHz；偏移 0xE703。记录 rdck92：校验 0xA29F、接口 CAN、功率 594 mW、总线 I2C、温度 84 °C、重试 3 轮。示例 rdck92：步长 6 B、温度 64 °C、掩码 0xA20C、接口 ADC。
 
 ## 关联阅读（tgumrg）
 
-- R06 基础页：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
-- 同模块 R06 关联页（D16-new-006）：[r06-006-metrics.md](r06-006-metrics.md)
+- 基础页：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
+- 同模块关联页（D16-new-006）：[r06-006-metrics.md](r06-006-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 eff31：样本 67 条，阈值 68%，超时 129 ms，校验 0x0C65，GPIO 总线 231 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 eff31：样本 52 条，阈值 69%，超时 457 ms，校验 0x0C47，DMA 总线 101 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 eff31：样本 47 条，阈值 91%，超时 182 ms，校验 0x0B5A，UART 总线 95 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 eff31：样本 49 条，阈值 64%，超时 188 ms，校验 0x0755，SPI 总线 236 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 eff31：样本 57 条，阈值 90%，超时 291 ms，校验 0x0076，I2C 总线 213 MHz，主题 Definition of Done，核验日期 2026-12-17。
+记录 eff31：样本 67 条，阈值 68%，超时 129 ms，校验 0x0C65，GPIO 总线 231 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 eff31：样本 52 条，阈值 69%，超时 457 ms，校验 0x0C47，DMA 总线 101 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 eff31：样本 47 条，阈值 91%，超时 182 ms，校验 0x0B5A，UART 总线 95 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 eff31：样本 49 条，阈值 64%，超时 188 ms，校验 0x0755，SPI 总线 236 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 eff31：样本 57 条，阈值 90%，超时 291 ms，校验 0x0076，I2C 总线 213 MHz，主题 Definition of Done，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（tgumrg）
 
-核对 rdck92：超时 233 ms；电流 368 mA；步长 11 B；样本 56 组。 基线 rdck92：电流 63 mA；阈值 79 %；掩码 0xA20C；电压 3.5 V。 示例 rdck92：时钟 231 MHz；功率 180 mW；频率 362 kHz；电压 3.5 V；样本 28 条。 复核 rdck92：阈值 73 %；掩码 0x4319；步长 27 KB；样本 57 份。 提醒 rdck92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Definition of Done」记录不符以官方最新页面为准。 核对 rdck92：记录 D16-deepen-008 的主题为「Definition of Done」，命令 pytest -q 的退出码与原始输出需一并归档。
+核对 rdck92：超时 233 ms；电流 368 mA；步长 11 B；样本 56 组。基线 rdck92：电流 63 mA；阈值 79 %；掩码 0xA20C；电压 3.5 V。示例 rdck92：时钟 231 MHz；功率 180 mW；频率 362 kHz；电压 3.5 V；样本 28 条。复核 rdck92：阈值 73 %；掩码 0x4319；步长 27 KB；样本 57 份。提醒 rdck92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Definition of Done」记录不符以官方最新页面为准。核对 rdck92：记录 D16-deepen-008 的主题为「Definition of Done」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：团队培训与能力矩阵—— 失败案例、复现验证与清单](./r06-deepen-007-training.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：AI 测试审查流程—— 失败案例、复现验证与清单](./r06-deepen-009-test-review-process.md)

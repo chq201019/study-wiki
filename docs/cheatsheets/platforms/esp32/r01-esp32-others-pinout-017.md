@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：MIPI-DSI / CSI（P4）（ESP32-C5 · R01-017）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：MIPI-DSI / CSI（P4）；适用 ESP32-C5 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：MIPI-DSI / CSI（P4）（ESP32-C5）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：MIPI-DSI / CSI（P4）；适用 ESP32-C5 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C5 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：MIPI-DSI / CSI（P4）（ESP32-C5 · R01-017）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：MIPI-DSI / CSI（P4）（ESP32-C5）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C5）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C5）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,18 +33,18 @@ sources:
 
 ## 12 个核心要点
 
-1. **MIPI-DSI / CSI（P4）**：复用/功能为 显示/摄像头差分接口；电气与使用约束：P4 专用；差分对 100Ω 阻抗、等长、少过孔。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **MIPI-DSI / CSI（P4）**：复用/功能为显示/摄像头差分接口；电气与使用约束：P4 专用；差分对 100Ω 阻抗、等长、少过孔。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **C61 Wi-Fi 6 精简**（ESP32-C61：Wi-Fi 6 + BLE，RISC-V，GPIO/外设按 datasheet）：与 C6/C5 差异：外设/引脚/内存按型号；查 IDF Supported Targets；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **GPIO6** 支持 SPI MOSI / 通用；边界条件：SPI 主出从入；按型号 FSPI 引脚可重映射；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **串口/总线默认引脚（ESP32-C2/C5/C61/H2/P4）**：复用/功能为 UART TX=GPIO16、RX=GPIO17；I2C SDA=GPIO4、SCL=GPIO5；SPI MOSI=GPIO6、SCK=GPIO2；电气与使用约束：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）**（上电默认电平/BOOT/strapping/Flash 占用/调试脚总则）：适用 ESP32-C2；3.3V 逻辑；P4 为高性能应用处理器，GPIO 非 5V 容忍；按 Espressif ESP32-C2 Technical Reference Manual v1.x 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **Strapping/BOOT 按型号** 支持 C2/C5/C61/H2/P4 的 strapping/下载引脚各不相同；边界条件：硬件设计前从对应型号 Datasheet 建立 strapping 检查表；不要套用 S3/C3 表；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **EN / 3V3 / GND**：复用/功能为 复位与电源；电气与使用约束：3.3V 逻辑；C5/P4 等高性能型号注意峰值电流与多路电源上电时序。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+7. **EN / 3V3 / GND**：复用/功能为复位与电源；电气与使用约束：3.3V 逻辑；C5/P4 等高性能型号注意峰值电流与多路电源上电时序。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **GPIO14 / GPIO15**（UART / 通用（按型号））：UART0 引脚在 C2/C5/C61/H2/P4 上不同，以型号 pin definitions 为准；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **GPIO10** 支持 通用 GPIO / SPI CS；边界条件：片选上拉 10k 防上电误选；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **GPIO10** 支持通用 GPIO / SPI CS；边界条件：片选上拉 10k 防上电误选；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **下载与调试接口（ESP32-C2/C5/C61/H2/P4）**：复用/功能为 GPIO9 / USB Serial/JTAG（按型号）；电气与使用约束：记录 ESP32-C2/C5/C61/H2/P4 下载/调试引脚、电平与工具链（ESP-IDF v5.5.x（按型号支持矩阵））；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **USB 按型号**（C2 无 USB；C5/C61 部分型号 USB Serial/JTAG；H2 无 USB；P4 USB 2.0 HS）：USB 引脚/外设/驱动按型号；用官方 SDK target 与 USB 示例核对；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **Strapping 组合** 支持 启动模式/下载/日志（按型号）；边界条件：每种型号 strapping 表不同；硬件设计前从对应 Datasheet 建检查表；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **Strapping 组合** 支持启动模式/下载/日志（按型号）；边界条件：每种型号 strapping 表不同；硬件设计前从对应 Datasheet 建检查表；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-others-pinout-010](./r01-esp32-others-pinout-010.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：电源与去耦（ESP32-C2/C5/](./r01-esp32-others-pinout-016.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO8（ESP32-C61](./r01-esp32-others-pinout-018.md)

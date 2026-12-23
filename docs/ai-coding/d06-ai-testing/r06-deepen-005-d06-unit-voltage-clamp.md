@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·电压钳位函数 的 AI 生成测试审查与失败修复——测试命名"
-description: "单元测试生成·电压钳位函数 的测试审查与失败修复（测试命名）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·电压钳位函数的 AI 生成测试审查与失败修复——测试命名"
+description: "单元测试生成·电压钳位函数的测试审查与失败修复（测试命名）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-005-d06-unit-voltage-clamp.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest --cov=src --cov-report=term-missing"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·电压钳位函数 的 AI 生成测试审查与失败修复——测试命名
+# 单元测试生成·电压钳位函数的 AI 生成测试审查与失败修复——测试命名
 
-核对 wxve44：电流 836 mA；步长 57 KB；总线 GPIO；校验 0x628E；样本 98 组。 基线 wxve44：电流 174 mA、样本 103 组、阈值 85 %、超时 218 ms；主题 单元测试生成·电压钳位函数 的测试审查与失败修复测试命名。 示例 wxve44：电流 714 mA，电压 1.9 V，频率 722 kHz，接口 PWM，总线 GPIO，重试 3 轮。
+核对 wxve44：电流 836 mA；步长 57 KB；总线 GPIO；校验 0x628E；样本 98 组。基线 wxve44：电流 174 mA、样本 103 组、阈值 85 %、超时 218 ms；主题单元测试生成·电压钳位函数的测试审查与失败修复测试命名。示例 wxve44：电流 714 mA，电压 1.9 V，频率 722 kHz，接口 PWM，总线 GPIO，重试 3 轮。
 
 ## 适用范围与核验口径（tlacsg）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 wxve44：温度 68 °C，接口 DMA，时钟 148 MHz，样本 57 份，功率 452 mW。 基线 wxve44：时钟 154 MHz，掩码 0xD8AA，样本 45 组，电压 3.6 V，频率 153 kHz。 验收 wxve44：偏移 0x6AFA；样本 88 组；步长 12 KB；超时 56 ms。
+口径 wxve44：温度 68 °C，接口 DMA，时钟 148 MHz，样本 57 份，功率 452 mW。基线 wxve44：时钟 154 MHz，掩码 0xD8AA，样本 45 组，电压 3.6 V，频率 153 kHz。验收 wxve44：偏移 0x6AFA；样本 88 组；步长 12 KB；超时 56 ms。
 
 ## 核心要点（8 条）（tlacsg）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-005） |
 | `pytest -q -k voltage_clamp --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-005） |
 
-口径 wxve44：校验 0x9F00；掩码 0xD8AA；总线 GPIO；电流 571 mA。 复核 wxve44：步长 59 KB；频率 616 kHz；总线 PWM；温度 42 °C；功率 87 mW；校验 0x04A1。 基线 wxve44：阈值 70 %，掩码 0xD8AA，接口 DMA，步长 40 B，频率 429 kHz。
+口径 wxve44：校验 0x9F00；掩码 0xD8AA；总线 GPIO；电流 571 mA。复核 wxve44：步长 59 KB；频率 616 kHz；总线 PWM；温度 42 °C；功率 87 mW；校验 0x04A1。基线 wxve44：阈值 70 %，掩码 0xD8AA，接口 DMA，步长 40 B，频率 429 kHz。
 
 ```python
 # AI 生成测试审查与修复（电压钳位函数，问题：测试命名）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-005"
 
 ## 可核验事实清单（10 条）（tlacsg）
 
-- **事实 1：** 记录 D06-deepen-005：电压钳位函数 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x0C75 / 91 ms / 1.8 V / ADC / E0154 / 核验日期：2026-12-17）（D06-deepen-005）
+- **事实 1：** 记录 D06-deepen-005：电压钳位函数使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x0C75 / 91 ms / 1.8 V / ADC / E0154 / 核验日期：2026-12-17）（D06-deepen-005）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「电压钳位函数」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x07F2 / 104 ms / 1.9 V / DMA / E0157 / 核验日期：2026-12-17）（D06-deepen-005）
 - **事实 3：** 失败模式：AI 生成测试出现「测试命名」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0E99 / 117 ms / 2.0 V / UART / E0160 / 核验日期：2026-12-17）（D06-deepen-005）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x093F / 130 ms / 2.1 V / PWM / E0163 / 核验日期：2026-12-17）（D06-deepen-005）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-005"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004065 / 48 MHz / 111 ms / 3.1 V / 75% / 165 KB / R06-D06 / E01060 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004065 / 48 MHz / 111 ms / 3.1 V / 75% / 165 KB / E01060 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tlacsg）
 
-示例 wxve44：电压 3.0 V、偏移 0x6114、重试 7 次、样本 90 条。 核对 wxve44：掩码 0x526C，总线 I2C，温度 71 °C，接口 SPI，校验 0x2814。 样例 wxve44：超时 133 ms、阈值 67 %、时钟 119 MHz、重试 8 次、电流 202 mA、接口 ADC；命令 pytest --cov=src --cov-report=term-missing。
+示例 wxve44：电压 3.0 V、偏移 0x6114、重试 7 次、样本 90 条。核对 wxve44：掩码 0x526C，总线 I2C，温度 71 °C，接口 SPI，校验 0x2814。样例 wxve44：超时 133 ms、阈值 67 %、时钟 119 MHz、重试 8 次、电流 202 mA、接口 ADC；命令 pytest --cov=src --cov-report=term-missing。
 
-跟踪 wxve44：功率 522 mW；校验 0x580A；掩码 0x9B0C；电流 891 mA；重试 1 轮；电压 3.4 V。 对照 wxve44：接口 SPI、电压 3.2 V、电流 856 mA、功率 190 mW。 归档 wxve44：温度 81 °C，样本 73 份，步长 48 B，频率 81 kHz，功率 601 mW，掩码 0x5020。
+跟踪 wxve44：功率 522 mW；校验 0x580A；掩码 0x9B0C；电流 891 mA；重试 1 轮；电压 3.4 V。对照 wxve44：接口 SPI、电压 3.2 V、电流 856 mA、功率 190 mW。归档 wxve44：温度 81 °C，样本 73 份，步长 48 B，频率 81 kHz，功率 601 mW，掩码 0x5020。
 
-记录 wxve44：校验 0x9F00、频率 724 kHz、接口 PWM、电流 367 mA、样本 12 组。 核对 wxve44：频率 703 kHz；温度 16 °C；电压 2.1 V；接口 GPIO；偏移 0x40E5；时钟 99 MHz。 记录 wxve44：超时 594 ms，总线 ADC，频率 128 kHz，温度 18 °C，接口 SPI。 验收 wxve44：接口 ADC，温度 40 °C，超时 142 ms，校验 0x628E，功率 891 mW，掩码 0x5020。 核对 wxve44：接口 ADC；重试 5 轮；校验 0xBB6F；电压 2.3 V；掩码 0xCB39。
+记录 wxve44：校验 0x9F00、频率 724 kHz、接口 PWM、电流 367 mA、样本 12 组。核对 wxve44：频率 703 kHz；温度 16 °C；电压 2.1 V；接口 GPIO；偏移 0x40E5；时钟 99 MHz。记录 wxve44：超时 594 ms，总线 ADC，频率 128 kHz，温度 18 °C，接口 SPI。验收 wxve44：接口 ADC，温度 40 °C，超时 142 ms，校验 0x628E，功率 891 mW，掩码 0x5020。核对 wxve44：接口 ADC；重试 5 轮；校验 0xBB6F；电压 2.3 V；掩码 0xCB39。
 
 ## 关联阅读（tlacsg）
 
-- R06 基础页：[r06-005-d06-unit-voltage-clamp.md](r06-005-d06-unit-voltage-clamp.md)
-- 同模块 R06 关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
+- 基础页：[r06-005-d06-unit-voltage-clamp.md](r06-005-d06-unit-voltage-clamp.md)
+- 同模块关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tlacsg）
 
-复核 wxve44：超时 179 ms，接口 CAN，时钟 155 MHz，电流 817 mA，步长 62 B，功率 100 mW。 示例 wxve44：掩码 0x526C；总线 SPI；接口 DMA；超时 246 ms；样本 68 组；电压 2.5 V。 样例 wxve44：重试 6 轮；频率 279 kHz；偏移 0xF4F1；校验 0x628E；温度 26 °C。 记录 wxve44：频率 359 kHz；掩码 0xD8AA；超时 50 ms；阈值 76 %。 提醒 wxve44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·电压钳位函数 的测试审查与失败修复测试命名」记录不符以官方最新页面为准。 核对 wxve44：记录 D06-deepen-005 的主题为「单元测试生成·电压钳位函数 的测试审查与失败修复测试命名」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
+复核 wxve44：超时 179 ms，接口 CAN，时钟 155 MHz，电流 817 mA，步长 62 B，功率 100 mW。示例 wxve44：掩码 0x526C；总线 SPI；接口 DMA；超时 246 ms；样本 68 组；电压 2.5 V。样例 wxve44：重试 6 轮；频率 279 kHz；偏移 0xF4F1；校验 0x628E；温度 26 °C。记录 wxve44：频率 359 kHz；掩码 0xD8AA；超时 50 ms；阈值 76 %。提醒 wxve44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·电压钳位函数的测试审查与失败修复测试命名」记录不符以官方最新页面为准。核对 wxve44：记录 D06-deepen-005 的主题为「单元测试生成·电压钳位函数的测试审查与失败修复测试命名」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·UART 波特率分频的 AI 生成测试审查与失败修复——异常路径遗漏](./r06-deepen-004-d06-unit-baud-divisor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·设备上报校验器的 AI 生成测试审查与失败修复——夹具共享](./r06-deepen-006-d06-unit-json-validator.md)

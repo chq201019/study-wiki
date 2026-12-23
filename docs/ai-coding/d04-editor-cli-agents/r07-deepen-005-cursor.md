@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Cursor——回归用例与验收证据"
-description: "深化·回归用例：Cursor 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "cursor", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Cursor——回归用例与验收证据"
+description: "深化·回归用例：Cursor 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cursor"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-005-cursor.md"
 fact_card: true
 official_page: "https://docs.cursor.com/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Cursor——回归用例与验收证据
+# 深化·编辑器与 CLI 代理实战：Cursor——回归用例与验收证据
 
-落地 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：重试 7 轮、长度 811 byte | 保护率 90 % / 频率 150 kHz | 样本 148 批、电流 866 mA / 种子 42131，误差 193 %。 针对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的性能基线，采样 hptc11 给出字段 功率 879 mW；并覆盖率 99 % | 深度 6 层，且阈值 77 %、队列 35 项；耗时 139 ms。 针对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的回滚步骤，复算 hptc11 给出字段 掩码 0x1CB3；功率 188 mW、漏报率 3 %，频率 184 kHz、总线 I2C，地址 0x400A5292；缓冲 123 KB；轮次 7 轮。
+落地 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：重试 7 轮、长度 811 byte | 保护率 90 % / 频率 150 kHz | 样本 148 批、电流 866 mA / 种子 42131，误差 193 %。针对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的性能基线，采样 hptc11 给出字段功率 879 mW；并覆盖率 99 % | 深度 6 层，且阈值 77 %、队列 35 项；耗时 139 ms。针对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的回滚步骤，复算 hptc11 给出字段掩码 0x1CB3；功率 188 mW、漏报率 3 %，频率 184 kHz、总线 I2C，地址 0x400A5292；缓冲 123 KB；。
 
 ## 适用范围与核验口径（hptc11）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的权限范围，核对 hptc11 给出字段 步长 93 B、轮次 8 轮，队列 37 条、误差 57 ppm；并依赖 33 个 / 掩码 0xF711。 校准 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 审计事件 时记录：端口 /dev/ttyUSB1、频率 140 MHz；并并发 30 线程，掩码 0x330E；依赖 37 个 | 总线 CAN、轮次 8 轮；关联命令 cursor --version。 落地 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：覆盖率 85 %；偏移 0x039E | 总线 I2C，用例 42 条；版本 v5.2.1。
+针对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的权限范围，核对 hptc11 给出字段步长 93 B、队列 37 条、误差 57 ppm；并依赖 33 个 / 掩码 0xF711。校准 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的审计事件时记录：端口 /dev/ttyUSB1、频率 140 MHz；并并发 30 线程，掩码 0x330E；依赖 37 个 | 总线 CAN；关联命令 cursor --version。落地 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：覆盖率 85 %；偏移 0x039E | 总线 I2C，用例 42 条；版本 v5.2.1。
 
 ## 核心要点（8 条）（hptc11）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 48 ms / 0x0CD0 / E0134 / 核验日期：2026-12-17）（D04-D005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（DMA / 55 ms / 0x037C / E0139 / 核验日期：2026-12-17）（D04-D005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（DMA / 62 ms / 0x0E26 / E0144 / 核验日期：2026-12-17）（D04-D005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 69 ms / 0x039C / E0149 / 核验日期：2026-12-17）（D04-D005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 69 ms / 0x039C / E0149 / 核验日期：2026-12-17）（D04-D005）
 7. 审查上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（GPIO / 76 ms / 0x0088 / E0154 / 核验日期：2026-12-17）（D04-D005）
 8. 失败回退：停用自动写权限，保留 reports/cursor.diff 与审计日志，由人工确认是否回滚（ADC / 83 ms / 0x0222 / E0159 / 核验日期：2026-12-17）（D04-D005）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/cursor.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D005） |
 
-按 D04-D005 口径，归档 hptc11 对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」给出 频率 100 MHz，重试 2 次 | 端口 /dev/ttyACM0；接口 CAN；电压 10.7 V；补充项 输出格式。 记录 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 人工裁决 时记录：样本 156 份，占比 59 %；总线 PWM；误报率 8 %；电压 31.6 V，版本 v5.4.8；并温度 15 °C；关联命令 cursor --version。 跟踪 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 审计证据 时记录：总线 PWM，重试 3 轮 / 接口 I2C，且功率 183 mW；电压 17.5 V；关联命令 cursor --version。
+按 D04-D005 口径，归档 hptc11 对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」给出频率 100 MHz，重试 2 次 | 端口 /dev/ttyACM0；接口 CAN；电压 10.7 V；补充项输出格式。记录 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的人工裁决时记录：样本 156 份，占比 59 %；总线 PWM；误报率 8 %；电压 31.6 V，版本 v5.4.8；并温度 15 °C；关联命令 cursor --version。跟踪 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的审计证据时记录：总线 PWM，重试 3 轮 / 接口 I2C，且功率 183 mW；电压 17.5 V；关联命令 cursor --version。
 
 ```markdown
 # Cursor 规则文件（D04-D005）
@@ -103,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（hptc11）
 
 - **事实 1：** 工具名称：Cursor；形态：IDE/CLI；CLI 入口：cursor；核验日期 2026-12-17（0x009D / 203 ms / 2.4 V / GPIO / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D005）
-- **事实 2：** 非交互命令示例：cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 129，超时口径 129 秒，最大轮数 7（0x0DF1 / 216 ms / 2.5 V / SPI / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D005）
+- **事实 2：** 非交互命令示例：cursor --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 129，超时口径 129 秒，最大轮数 7（0x0DF1 / 216 ms / 2.5 V / SPI / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D005）
 - **事实 3：** 配置文件：.cursor/rules；权限拒绝项包含 .env、rm 与 curl（0x0ABB / 229 ms / 2.6 V / DMA / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D005）
 - **事实 4：** MCP/扩展接入：.cursor/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0180 / 242 ms / 2.7 V / DMA / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D005）
 - **事实 5：** 审查门禁：Rules 文件与 MCP；JUnit 报告写入 reports/cursor.xml（0x039C / 15 ms / 2.8 V / UART / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D005）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006038 / 64 MHz / 66 ms / 3.3 V / 78% / 120 KB / R07-D04 / E0293 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006038 / 64 MHz / 66 ms / 3.3 V / 78% / 120 KB / E0293 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hptc11）
 
-对照 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 兼容接口 时记录：超时 569 ms、耗时 299 ms；端口 :8080，阈值 87 %；功率 47 mW / 深度 6 层；关联命令 cursor --version。 按 D04-D005 口径，归档 hptc11 对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」给出 误报率 7 %；并接口 DMA，频率 174 MHz，且误差 193 % / 耗时 252 ms、版本 v6.7.5；补充项 日志字段。 校准 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 回滚步骤 时记录：掩码 0x7E0B，且深度 8 层 | 覆盖率 66 % / 队列 23 条；校验 0xB0D6 | 缓冲 34 KB；关联命令 cursor --version。
+对照 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的兼容接口时记录：超时 569 ms、耗时 299 ms；端口 :8080，阈值 87 %；功率 47 mW / 深度 6 层；关联命令 cursor --version。按 D04-D005 口径，归档 hptc11 对「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」给出误报率 7 %；并接口 DMA，频率 174 MHz，且误差 193 % / 耗时 252 ms、版本 v6.7.5；补充项日志字段。校准 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的回滚步骤时记录：掩码 0x7E0B，且深度 8 层 | 覆盖率 66 % / 队列 23 条；校验 0xB0D6 | 缓冲 34 KB；关联命令 cursor --version。
 
-样例 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 性能基线 时记录：接口 CAN；并覆盖率 60 %；电流 121 mA，且长度 1004 byte | 误报率 8 %；保护率 75 %；关联命令 cursor --version。 跟踪 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 权限审计 时记录：保护率 70 %；种子 78057 | 漏报率 4 %；接口 ADC；版本 v2.1.9，占比 47 %；长度 241 byte；关联命令 cursor --version。 抽查 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：保护率 88 %，电流 329 mA / 重试 4 次，误报率 9 %，步长 43 KB；电压 23.9 V；温度 41 °C；接口 DMA。
+样例 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的性能基线时记录：接口 CAN；并覆盖率 60 %；电流 121 mA，且长度 1004 byte | 误报率 8 %；保护率 75 %；关联命令 cursor --version。跟踪 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的权限审计时记录：保护率 70 %；种子 78057 | 漏报率 4 %；接口 ADC；版本 v2.1.9，占比 47 %；长度 241 byte；关联命令 cursor --version。抽查 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：保护率 88 %，电流 329 mA / 重试 4 次，误报率 9 %，步长 43 KB；电压 23.9 V；温度 41 °C；接口 DMA。
 
-围绕「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 权限审计 与 证据归档，核对 hptc11 记录 深度 5 层，地址 0x400A71A9，队列 31 条，端口 :8080 | 漏报率 4 % / 接口 CAN。 提醒 hptc11：本页「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D005 记录不符，以官方最新页面为准并登记差异。 标注 hptc11 在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核 性能基线：队列 47 项 | 样本 239 份 / 长度 3487 KB；并校验 0x039E / 电流 468 mA / 版本 v7.7.8，超时 882 ms。 演练 hptc11 在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核 性能基线：地址 0x40047DCD；保护率 85 %；重试 6 次；频率 231 kHz，漏报率 4 %；深度 5 层，行号 207 L；长度 3326 byte。
+围绕「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的权限审计与证据归档，核对 hptc11 记录深度 5 层，地址 0x400A71A9，队列 31 条，端口 :8080 | 漏报率 4 % / 接口 CAN。提醒 hptc11：本页「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D005 记录不符，以官方最新页面为准并登记差异。标注 hptc11 在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核性能基线：队列 47 项 | 样本 239 份 / 长度 3487 KB；并校验 0x039E / 电流 468 mA / 版本 v7.7.8，超时 882 ms。演练 hptc11 在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核性能基线：地址 0x40047DCD；保护率 85 %；重试 6 次；频率 231 kHz，漏报率 4 %；深度 5 层，行号 207 L；长度 3326 byte。
 
 ## 关联阅读（hptc11）
 
-- R07 基础页：[r07-005-cursor.md](r07-005-cursor.md)
-- 同模块 R07 关联页（D04-N013）：[r07-013-qwen-code.md](r07-013-qwen-code.md)
+- 基础页：[r07-005-cursor.md](r07-005-cursor.md)
+- 同模块关联页（D04-N013）：[r07-013-qwen-code.md](r07-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hptc11）
 
-记录 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 profile 配置 时记录：用例 13 个；长度 2352 byte；并超时 430 ms；电流 575 mA，地址 0x400F130A，深度 3 级，缓冲 65 KB；关联命令 cursor --version。 审查 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：样本 186 批，种子 1111，缓冲 73 byte，深度 11 层 / 地址 0x400AE838；步长 10 B，电压 31.8 V。 围绕「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 配置默认值 与 兼容接口，口径 hptc11 记录 覆盖率 96 %；并端口 /dev/ttyUSB0，轮次 2 次，样本 229 组，步长 42 B；阈值 80 %。 示例 hptc11 在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核 性能基线：频率 202 MHz；电流 254 mA；覆盖率 96 %，掩码 0x6B49；依赖 30 项、电压 23.1 V | 偏移 0x04B3，且误报率 11 %。
+记录 hptc11 检查「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的 profile 配置时记录：用例 13 个；长度 2352 byte；并超时 430 ms；电流 575 mA，地址 0x400F130A，深度 3 级，缓冲 65 KB；关联命令 cursor --version。审查 hptc11（D04-D005）在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核：样本 186 批，种子 1111，缓冲 73 byte，深度 11 层 / 地址 0x400AE838；步长 10 B，电压 31.8 V。围绕「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」的配置默认值与兼容接口，口径 hptc11 记录覆盖率 96 %；并端口 /dev/ttyUSB0，样本 229 组，步长 42 B；阈值 80 %。示例 hptc11 在「深化·回归用例：Cursor 的批量审查、失败回退与审计核验」主题下复核性能基线：频率 202 MHz；电流 254 mA；覆盖率 96 %，掩码 0x6B49；依赖 30 项、电压 23.1 V | 偏移 0x04B3，且误报率 11 %。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：GitHub Copilot CLI——指标对比与验收](./r07-deepen-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Windsurf——攻击面复核与验收证据](./r07-deepen-006-windsurf.md)

@@ -1,15 +1,12 @@
 ---
 category: software
-description: ESP-IDF LEDC PWM 输出的实时曲线与数据管道：面向 SW-01 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R04-SW-01-067）。
-round: R04
+description: ESP-IDF LEDC PWM 输出的实时曲线与数据管道：面向 SW-01 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
 - ISO/IEC 14882:2020 C++ 标准、cppreference.com 与 GCC/Clang 工具链文档
 - Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
 tags:
-- round/r04
-- r04
 - software
 - sw-01
 - 模拟电源电机电池
@@ -25,19 +22,19 @@ verified_at: '2026-12-16'
 
 # ESP-IDF LEDC PWM 输出：实时曲线与数据管道（清单）
 
-> 阅读提示：R04-SW-01-067 属于 软件编程 · SW-01「C/C++/Python 模拟与电机编程入门」，聚焦 PWM 与定时，示例按 ESP-IDF v5.5 与 ESP32 系列 与 2026-12-16 资料口径编写。
+> 阅读提示：属于软件编程 · SW-01「C/C++/Python 模拟与电机编程入门」，聚焦 PWM 与定时，示例按 ESP-IDF v5.5 与 ESP32 系列与 2026-12-16 资料口径编写。
 
 ## 知识点 1：边界先行：ESP-IDF LEDC PWM 输出与实时曲线与数据管道
 
-如果只保留一条关于 ESP-IDF LEDC PWM 输出 的结论，R04-SW-01-067 认为是先把 GPIO1/MCPWM0B 的物理条件量清楚，再读回 MCPWM_GEN0_STMP_CFG，不要直接在软件里反复改参数。R04-SW-01-067 将 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道 放回 模拟/电源/电机/电池 专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。
+如果只保留一条关于 ESP-IDF LEDC PWM 输出的结论，认为是先把 GPIO1/MCPWM0B 的物理条件量清楚，再读回 MCPWM_GEN0_STMP_CFG，不要直接在软件里反复改参数。将 ESP-IDF LEDC PWM 输出的实时曲线与数据管道放回模拟/电源/电机/电池专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。
 
-记录号 R04-SW-01-067 中，本页对象「ESP-IDF LEDC PWM 输出」在 SW-01 的关键约束为：ledc_timer_config 设 1 kHz、10 位分辨率，ledc_channel_config 绑 GPIO；duty 0–1023，20 kHz 时分辨率会低于 10 位。R04-SW-01-067 将主题 PWM 与定时 与 清单 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「ESP-IDF LEDC PWM 输出」在 SW-01 的关键约束为：ledc_timer_config 设 1 kHz、10 位分辨率，ledc_channel_config 绑 GPIO；duty 0–1023，20 kHz 时分辨率会低于 10 位。将主题 PWM 与定时与清单模式绑定，所有结论都带适用条件。
 
 - 适用对象：ESP-IDF LEDC PWM 输出（SW-01 / PWM 与定时）。
 - 目标模式：清单；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO1/MCPWM0B 波形、MCPWM_GEN0_STMP_CFG 读回与 87.6% 效率/误差目标同时成立（R04-SW-01-067）。
+- 核心判据：GPIO1/MCPWM0B 波形、MCPWM_GEN0_STMP_CFG 读回与 87.6% 效率/误差目标同时成立。
 
-下表把 R04-SW-01-067 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -47,47 +44,47 @@ verified_at: '2026-12-16'
 | F4 引脚/通道 | GPIO1/MCPWM0B；中断/事件 MCPWM1_INTR |
 | F5 异常与边界 | ESP_ERR_TIMEOUT；ADC1 通道越界 |
 | F6 公式/判据 | 周期 T=1/10 kHz=100.0 µs；高电平约 60.0 µs，死区占比 0.5% |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 R04-SW-01-067 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：ESP-IDF LEDC PWM 输出放行清单与维护要点
 
-对 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道 做复盘，R04-SW-01-067 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。把 ESP-IDF LEDC PWM 输出 交接给团队时，R04-SW-01-067 附上接线图、物料清单、固件版本、ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 版本与 2026-12-16 核验日期。
+对 ESP-IDF LEDC PWM 输出的实时曲线与数据管道做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。把 ESP-IDF LEDC PWM 输出交接给团队时，附上接线图、物料清单、固件版本、ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器版本与 2026-12-16 核验日期。
 
-R04-SW-01-067 交付前逐项勾选：
-- [ ] 确认 ESP-IDF LEDC PWM 输出 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号 R04-SW-01-067 已归档。
-- [ ] 核对 R04-SW-01-067 的 GPIO1/MCPWM0B 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 ESP-IDF LEDC PWM 输出型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号已归档。
+- [ ] 核对的 GPIO1/MCPWM0B 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 MCPWM_GEN0_STMP_CFG 与 LEDC_TIMER0_CONF，确认 mcpwm_new_operator 调用成功且无 ESP_ERR_TIMEOUT。
-- [ ] 用示波器/万用表实测 R04-SW-01-067 的 10 kHz、60%、500 ns 死区与 20 mVpp 纹波条件。
-- [ ] 完成 清单 边界测试：12 V 拉偏、0.5 A 负载、105°C 过温与 ADC1 通道越界 注入。
-- [ ] 保存 R04-SW-01-067 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 10 kHz、60%、500 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成清单边界测试：12 V 拉偏、0.5 A 负载、105°C 过温与 ADC1 通道越界注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-SW-01-067）：Espressif ESP-IDF Programming Guide v5.5；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 ESP-IDF LEDC PWM 输出 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 ESP-IDF LEDC PWM 输出的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 3：ESP-IDF LEDC PWM 输出原理：实时曲线与数据管道与LEDC_TIMER0_CONF
 
-在 ESP-IDF v5.5 与 ESP32 系列 上配置 ESP-IDF LEDC PWM 输出，R04-SW-01-067 先通过 mcpwm_new_operator 初始化，再读回 MCPWM_GEN0_STMP_CFG 确认时钟、参考与通道配置真正生效。若把 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道 写成初始化序列，R04-SW-01-067 的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。
+在 ESP-IDF v5.5 与 ESP32 系列上配置 ESP-IDF LEDC PWM 输出，先通过 mcpwm_new_operator 初始化，再读回 MCPWM_GEN0_STMP_CFG 确认时钟、参考与通道配置真正生效。若把 ESP-IDF LEDC PWM 输出的实时曲线与数据管道写成初始化序列，的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。
 
-平台事实（R04-SW-01-067）：MCPWM 提供定时器、运算符与生成器，可输出互补 PWM、设置死区与故障刹车，适合 BLDC/有刷电机控制。本页对象 ESP-IDF LEDC PWM 输出（R04-SW-01-067）的 实时曲线与数据管道 因此必须同时核对 GPIO1/MCPWM0B、MCPWM_GEN0_STMP_CFG 与 LEDC_TIMER0_CONF 的实测/读回条件。
+平台事实：MCPWM 提供定时器、运算符与生成器，可输出互补 PWM、设置死区与故障刹车，适合 BLDC/有刷电机控制。本页对象 ESP-IDF LEDC PWM 输出的实时曲线与数据管道因此必须同时核对 GPIO1/MCPWM0B、MCPWM_GEN0_STMP_CFG 与 LEDC_TIMER0_CONF 的实测/读回条件。
 
-公式与口径（R04-SW-01-067）：PWM 与定时 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：PWM 与定时的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 4：可复现步骤：ESP-IDF LEDC PWM 输出的实时曲线与数据管道
 
-为了复现 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道，R04-SW-01-067 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 LEDC_TIMER0_CONF 状态变化。执行 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道 时，R04-SW-01-067 要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
+为了复现 ESP-IDF LEDC PWM 输出的实时曲线与数据管道，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 LEDC_TIMER0_CONF 状态变化。执行 ESP-IDF LEDC PWM 输出的实时曲线与数据管道时，要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
 
-可复现步骤（R04-SW-01-067）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录 R04-SW-01-067 的 SW-01 基线。
+可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录的 SW-01 基线。
 2. 核对 GPIO1/MCPWM0B 的复用、外围分压/上拉与共地，先测 12 V 输入与 5.0 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 MCPWM_GEN0_STMP_CFG、LEDC_TIMER0_CONF，调用 mcpwm_new_operator 并立即读回。
-4. 以 10 kHz / 10 kSPS 条件触发测试，保存 GPIO1/MCPWM0B 波形与 mcpwm_generator_set_action_on_timer_event 输出，按 R04-SW-01-067 记录偏差。
-5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 MCPWM1_INTR 计数、保护动作与恢复时间符合本页故障树（R04-SW-01-067）。
+4. 以 10 kHz / 10 kSPS 条件触发测试，保存 GPIO1/MCPWM0B 波形与 mcpwm_generator_set_action_on_timer_event 输出，按记录偏差。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 MCPWM1_INTR 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-SW-01-067，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R04-SW-01-067 | ESP-IDF LEDC PWM 输出 | GPIO4 PWM 10 kHz 60%
+//  | ESP-IDF LEDC PWM 输出 | GPIO4 PWM 10 kHz 60%
 ledc_timer_config_t timer = { .speed_mode = LEDC_LOW_SPEED_MODE,
     .duty_resolution = LEDC_TIMER_10_BIT, .timer_num = LEDC_TIMER_0, .freq_hz = 10000 };
 ESP_ERROR_CHECK(ledc_timer_config(&timer));
@@ -99,40 +96,40 @@ ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);
 // dead=500 ns 仅 MCPWM 支持；检查 ESP_ERR_TIMEOUT 与分辨率
 ```
 
-配套台架检查命令（R04-SW-01-067，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-SW-01-067 台架检查：ESP-IDF LEDC PWM 输出 / 实时曲线与数据管道
+#  台架检查：ESP-IDF LEDC PWM 输出 / 实时曲线与数据管道
 # 期望：GPIO1/MCPWM0B 满足 5.0 V 参考、10 kHz / 10 kSPS 条件，MCPWM_GEN0_STMP_CFG 读回与写入一致
 # 若失败：先查 LEDC_TIMER0_CONF 状态位、ESP_ERR_TIMEOUT 与 ADC1 通道越界，再记录输入 12 V / 负载 0.5 A
-echo "case=R04-SW-01-067 batch=SW-01 topic=pwm pin=GPIO1/MCPWM0B tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
+echo "case= batch=SW-01 topic=pwm pin=GPIO1/MCPWM0B tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
 ```
 
 
-案例记录 R04-SW-01-067：在某次 清单 验证中，ESP-IDF LEDC PWM 输出 出现“ESP_ERR_TIMEOUT”。在 R04-SW-01-067 现场，工程师先测量 12 V 供电与 GPIO1/MCPWM0B 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 观察 MCPWM1_INTR 是否有边沿/错误帧，随后读回 MCPWM_GEN0_STMP_CFG 发现目标位未按预期生效。该 R04-SW-01-067 案例的根因是初始化顺序与 mcpwm_new_operator 的调用时机冲突；修正后恢复到 10 kHz/60% 设定，误差降至容差内，温升 42°C。
+案例记录：在某次清单验证中，ESP-IDF LEDC PWM 输出出现“ESP_ERR_TIMEOUT”。在现场，工程师先测量 12 V 供电与 GPIO1/MCPWM0B 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器观察 MCPWM1_INTR 是否有边沿/错误帧，随后读回 MCPWM_GEN0_STMP_CFG 发现目标位未按预期生效。该案例的根因是初始化顺序与 mcpwm_new_operator 的调用时机冲突；修正后恢复到 10 kHz/60% 设定，误差降至容差内，温升 42°C。
 
 ## 知识点 5：ESP-IDF LEDC PWM 输出常见失败模式与ADC1 通道越界
 
-对 ESP-IDF LEDC PWM 输出 做边界注入，R04-SW-01-067 覆盖断线、短路、过压、欠压、过温与 MCPWM1_INTR 抢占，记录检测时间与恢复动作。当 ESP-IDF LEDC PWM 输出 读数跳动或通信异常，R04-SW-01-067 优先检查参考去耦与地回流，再核对采样时间 100.0 µs 与源阻抗 100 Ω。
+对 ESP-IDF LEDC PWM 输出做边界注入，覆盖断线、短路、过压、欠压、过温与 MCPWM1_INTR 抢占，记录检测时间与恢复动作。当 ESP-IDF LEDC PWM 输出读数跳动或通信异常，优先检查参考去耦与地回流，再核对采样时间 100.0 µs 与源阻抗 100 Ω。
 
-R04-SW-01-067 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-SW-01-067） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO1/MCPWM0B 复用、时钟门控、MCPWM_GEN0_STMP_CFG 未使能 | 读回 MCPWM_GEN0_STMP_CFG 与 LEDC_TIMER0_CONF，量供电 12 V | 按初始化顺序修复并回归 |
 | ESP_ERR_TIMEOUT | 标志未清/模式不匹配/外围过载 | 查 MCPWM1_INTR 计数与 GPIO1/MCPWM0B 波形 | 清标志、降额或重配 |
 | ADC1 通道越界 | 参考/共地/采样时序偏差 | 测 VREF、地与 100.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 42°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-SW-01-067）：至少覆盖 12 V ±10%、1.8 V 负载 0.5 A、环境 25°C 至 105°C、ESP_ERR_TIMEOUT 与 ADC1 通道越界 两类异常；每次只改一个变量，并把修复前后 GPIO1/MCPWM0B 波形与 MCPWM_GEN0_STMP_CFG 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、1.8 V 负载 0.5 A、环境 25°C 至 105°C、ESP_ERR_TIMEOUT 与 ADC1 通道越界两类异常；每次只改一个变量，并把修复前后 GPIO1/MCPWM0B 波形与 MCPWM_GEN0_STMP_CFG 读回写入复盘表。
 
 ## 知识点 6：示波器/万用表下的ESP-IDF LEDC PWM 输出
 
-为了让第二个人复现 R04-SW-01-067，每次调整只改一个变量，并保存调整前后 GPIO1/MCPWM0B 波形、MCPWM_GEN0_STMP_CFG 读回与串口日志。验收 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道 时，R04-SW-01-067 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+为了让第二个人复现，每次调整只改一个变量，并保存调整前后 GPIO1/MCPWM0B 波形、MCPWM_GEN0_STMP_CFG 读回与串口日志。验收 ESP-IDF LEDC PWM 输出的实时曲线与数据管道时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
 
-R04-SW-01-067 的测量/复核表（PWM 与定时，环境 25±2°C）：
+ 的测量/复核表（PWM 与定时，环境 25±2°C）：
 
-| 测量项（R04-SW-01-067） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 频率/周期 | 10 kHz | T=100.00 µs | ±1% 内 | 示波器测 10 个周期 |
 | 占空比 | 60% | 高电平 60.00 µs | ±1 µs | 逻辑分析仪 10 MS/s 统计 |
@@ -140,27 +137,31 @@ R04-SW-01-067 的测量/复核表（PWM 与定时，环境 25±2°C）：
 | 极性与引脚 | GPIO1/MCPWM0B | 空闲电平按模式 | 边沿单调 | ×10 探头看振铃 |
 | 错误保护 | ESP_ERR_TIMEOUT | LEDC_TIMER0_CONF 标志可见 | 关断/恢复可复现 | 注入故障并复位 |
 
-数值口径说明（R04-SW-01-067）：datasheet。本页表格中的期望值按 SW-01 对象说明与公式计算，在 R04-SW-01-067 中实际测试需在 12 V 输入、0.5 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 复核；若 R04-SW-01-067 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 SW-01 对象说明与公式计算，在中实际测试需在 12 V 输入、0.5 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：实时曲线与数据管道选型：ESP-IDF LEDC PWM 输出的替代与边界
 
-在 ESP-IDF v5.5 与 ESP32 系列 与相邻平台之间移植 ESP-IDF LEDC PWM 输出 时，R04-SW-01-067 先对齐参考电压、分辨率与采样时序，再迁移 mcpwm_new_operator 调用。把 ESP-IDF LEDC PWM 输出 的 实时曲线与数据管道 与其他方案对照时，R04-SW-01-067 比较 MCPWM_GEN0_STMP_CFG、mcpwm_new_operator、精度、功耗与物料成本，而不是只比较引脚数量。
+在 ESP-IDF v5.5 与 ESP32 系列与相邻平台之间移植 ESP-IDF LEDC PWM 输出时，先对齐参考电压、分辨率与采样时序，再迁移 mcpwm_new_operator 调用。把 ESP-IDF LEDC PWM 输出的实时曲线与数据管道与其他方案对照时，比较 MCPWM_GEN0_STMP_CFG、mcpwm_new_operator、精度、功耗与物料成本，而不是只比较引脚数量。
 
-R04-SW-01-067 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-SW-01-067） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_new_operator + GPIO1/MCPWM0B | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 验证 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_new_operator + GPIO1/MCPWM0B | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | MCPWM_GEN0_STMP_CFG、MCPWM1_INTR 与 mcpwm_generator_set_action_on_timer_event 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-SW-01-067）：本页所引 Espressif ESP-IDF Programming Guide v5.5；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO1/MCPWM0B 后，R04-SW-01-067 要求用同一组 5.0 V / 10 kHz / 10 kSPS 用例重跑，确认 mcpwm_new_operator 行为与 ESP_ERR_TIMEOUT 处理不变。
+版本与兼容提醒：本页所引 Espressif ESP-IDF Programming Guide v5.5；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO1/MCPWM0B 后，要求用同一组 5.0 V / 10 kHz / 10 kSPS 用例重跑，确认 mcpwm_new_operator 行为与 ESP_ERR_TIMEOUT 处理不变。
 
-## 交叉链接（R04-SW-01-067）
+## 交叉链接
 
-以下链接用于把 R04-SW-01-067 中的 ESP-IDF LEDC PWM 输出 与 实时曲线与数据管道 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 ESP-IDF LEDC PWM 输出与实时曲线与数据管道放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [应变片与仪表放大：电量计与均衡策略（成本）](/docs/hardware/r04-hw06-sensor-analog/108-battery-12-15-fuel-gauge-balance)（硬件开发 · HW-06）
 - [电机抖动失步排查：公式推导与单位](/docs/course/r04-cr09-project-troubleshoot-route/020-motor-02-03-formula-units)（课程路线 · CR-09）
 - [Pico 2 W 无线电源差异：时钟树与分频配置（验收）](/docs/chips/r04-ch03-rp2040-analog/022-power-04-04-clock-tree-divider)（芯片专栏 · CH-03）
+
+---
+
+**上一篇**：[STM32 HAL ADC 轮询采集：CAN/Modbus 驱动通信](./006-pwm-01-17-motor-protocol.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[分流电流采样与 RMS：编码器测速与位置解算（低功耗）](./008-motor-12-08-encoder-speed.md)

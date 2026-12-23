@@ -1,18 +1,16 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：I2C DMA/中断标志未清错误（RP2040 ↔ RP2350 · R03-001）"
-description: "RP2040 ↔ RP2350 错误码速查表：I2C DMA/中断标志未清错误；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：I2C DMA/中断标志未清错误（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 错误码速查表：I2C DMA/中断标志未清错误；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/错误码"
   - "series/rp2040-rp2350-cross"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "错误码"
 series: "rp2040-rp2350-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：I2C DMA/中断标志未清错误（RP2040 ↔ RP2350 · R03-001）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：I2C DMA/中断标志未清错误（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,8 +41,8 @@ sources:
 2. **I2C DMA/中断标志未清错误｜错误域与排查总览**：RP2040 ↔ RP2350（RP2040 ↔ RP2350）在 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 下排查「I2C DMA/中断标志未清错误」时，先区分硬件接线/电平、设置寄存器、时钟/位定时、中断/DMA 与软件协议五类；RP2040：I2C0/I2C1（两组控制器，GPIO 可映射到多组引脚）；入口错误：RP2040：PICO_ERROR_GENERIC（无 ACK/总线错误时返回）。
 3. **I2C DMA/中断标志未清错误｜典型错误与触发条件**：RP2040：PICO_ERROR_GENERIC（无 ACK/总线错误时返回）；RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **I2C DMA/中断标志未清错误｜状态与寄存器定位**：先查验 RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） 与 RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） 的状态/错误标志；RP2040：I2C_IC_CON、RP2040：I2C_IC_TAR 需回读；RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK）。
-5. **I2C DMA/中断标志未清错误｜电气与接线排查**：RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误；i2c_init() 设置 100k/400k 波特率。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C DMA/中断标志未清错误｜时钟/波特率/位定时比对**：RP2040：I2C_IC_DATA_CMD 与 RP2040：i2c_init() 相应的时钟源/分频/采样点按数据手册重算；RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK） 常由时钟误差、预分频或晶振负载电容引起。
+5. **I2C DMA/中断标志未清错误｜电气与接线排查**：RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误；i2c_init 设置 100k/400k 波特率。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
+6. **I2C DMA/中断标志未清错误｜时钟/波特率/位定时比对**：RP2040：I2C_IC_DATA_CMD 与 RP2040：i2c_init 相应的时钟源/分频/采样点按数据手册重算；RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C DMA/中断标志未清错误｜中断/DMA/标志清除边界**：RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C DMA/中断标志未清错误｜四类总线错误交叉区分**：同页还需区分 SPI：RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理）；UART：RP2040：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；CAN：RP2040：EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C DMA/中断标志未清错误｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -67,7 +65,7 @@ sources:
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-001
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: I2C DMA/中断标志未清错误 | 适用: RP2040 ↔ RP2350 | SDA=GPIO4 SCL=GPIO5 | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
@@ -85,7 +83,7 @@ void r03_i2c_read(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · R03-001
+// pico-sdk 2.1.x · RP2350 · 
 // 主题: I2C DMA/中断标志未清错误 | 适用: RP2040 ↔ RP2350 | SDA=GPIO4 SCL=GPIO5 | PICO_BOARD=pico2
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
@@ -102,7 +100,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-本页面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「I2C DMA/中断标志未清错误」场景，先锁定焦点资源 RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） 与 RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复），再用对照表规划引脚/电平/寄存器/命令。 本篇为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「I2C DMA/中断标志未清错误」场景，先锁定焦点资源 RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） 与 RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复），再用对照表规划引脚/电平/寄存器/命令。本篇为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,54 +114,54 @@ void r03_i2c_read(void) {
 
 - 本篇为跨平台对照，涉及 RP2040 与 RP2350；迁移前先查验本表「I2C DMA/中断标志未清错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「I2C DMA/中断标志未清错误」在 RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg` 的输出，并比对 `RP2350：I2C_IC_TAR` 的读回值。
-- 任务 B：以 RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） 作交叉比对，对照 `RP2350：I2C_IC_DATA_CMD` 与 `RP2350：GPIO4 SDA / GPIO5 SCL（I2C0）` 比对波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） 作交叉比对，对照 `RP2350：I2C_IC_DATA_CMD` 与 `RP2350：GPIO4 SDA / GPIO5 SCL（I2C0）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2350：PICO_ERROR_TIMEOUT（带超时 API 超时）」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: I2C DMA/中断标志未清错误 | 总线: I2C | 焦点: RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时）
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO14/GPIO15（UART1/I2C1）；RP2350：GPIO4 SDA / GPIO5 SCL（I2C0） | RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） / RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） 复用与电平核对 | R03-001-P641 |
-| 寄存器与标志 | RP2350：I2C_IC_RAW_INTR_STAT / RP2350：I2C_IC_FS_SPKLEN | 示例地址 0x1E；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R03-001-R289 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T416 |
-| 错误注入与恢复 | RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） | 轮询超时 18 ms；清标志后重试并记录波形 | R03-001-E258 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | RP2040 ↔ RP2350；保留日志/抓包/寄存器读回 | R03-001-C039 |
+| 本页引脚组合 | RP2040：GPIO14/GPIO15（UART1/I2C1）；RP2350：GPIO4 SDA / GPIO5 SCL（I2C0） | RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） / RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） 复用与电平核对 | |
+| 寄存器与标志 | RP2350：I2C_IC_RAW_INTR_STAT / RP2350：I2C_IC_FS_SPKLEN | 示例地址 0x1E；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） | 轮询超时 18 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | RP2040 ↔ RP2350；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：RP2040：GPIO14/GPIO15（UART1/I2C1） → RP2350：I2C_IC_RAW_INTR_STAT → RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） → `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-rp2040-rp2350-cross-i2c-2902；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x51 0x38 0xBB 0x64 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V111 |
-| V2 | `[S] 0x1F 0x84 0xBB 0xEA [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V096 |
-| V3 | `[S] 0x29 0x9C 0xF7 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V427 |
-| V4 | `[S] 0x13 0x97 0x38 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V298 |
-| V5 | `[S] 0x1C 0x00 0xCF 0xC7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V863 |
-| V6 | `[S] 0x40 0x43 0x78 0x4D [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V314 |
-| V7 | `[S] 0x16 0x08 0x8A 0x26 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V815 |
-| V8 | `[S] 0x5E 0x1D 0x21 0xE8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V910 |
+| V1 | `[S] 0x51 0x38 0xBB 0x64 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x1F 0x84 0xBB 0xEA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x29 0x9C 0xF7 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x13 0x97 0x38 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1C 0x00 0xCF 0xC7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x40 0x43 0x78 0x4D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x16 0x08 0x8A 0x26 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x5E 0x1D 0x21 0xE8 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1E; SPEED=300000; BITRATE=375k; SAMPLE=85; TIMEOUT_MS=18
-echo 'R03-001 i2c rp2040-rp2350-cross 965256'
+echo ' i2c rp2040-rp2350-cross 965256'
 ```
 
 ## 来源与口径
@@ -182,5 +180,9 @@ echo 'R03-001 i2c rp2040-rp2350-cross 965256'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-rp2040-rp2350-cross-error-002.md)
-- [上一轮同类速查表 R02](./r02-rp2040-rp2350-cross-error-001.md)
+- [相关速查表：（同系列同表型）](./r03-rp2040-rp2350-cross-error-002.md)
+- [上一轮同类速查表](./r02-rp2040-rp2350-cross-error-001.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 API 对照速查表：UART](./r03-rp2040-rp2350-cross-api-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 错误码速查表：I2C 电平/E](./r03-rp2040-rp2350-cross-error-002.md)

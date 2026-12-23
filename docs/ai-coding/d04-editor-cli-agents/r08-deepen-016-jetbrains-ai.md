@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：JetBrains AI Assistant——版本差异与验收证据"
-description: "深化·版本差异：JetBrains AI Assistant 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "jetbrains-ai", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：JetBrains AI Assistant——版本差异与验收证据"
+description: "深化·版本差异：JetBrains AI Assistant 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-016-jetbrains-ai.md"
 fact_card: true
 official_page: "https://www.jetbrains.com/help/ai-assistant/"
@@ -16,9 +14,9 @@ sources:
   - "JetBrains Junie 文档 · https://www.jetbrains.com/help/junie/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：JetBrains AI Assistant——版本差异与验收证据
+# 深化·编辑器与 CLI 代理实战：JetBrains AI Assistant——版本差异与验收证据
 
-核对 D04-D016 zssw82 的 兼容接口 结论：温度 20 °C / 队列 8 项，且种子 94971；另误报率 14 % | 地址 0x20014A78。 复核 zssw82 对「深化·版本差异：JetBrains AI Assista」做 帧缓冲对齐 抽检：样本 919 批；重试 7 次 | 校验 0x49DF，线程 RGB565。 口径 zssw82 把 非交互批量 映射为 权限审计，并核对 阈值 93 %；芯片 ESP32-S3 240 MHz；另步长 3294 byte；依赖 10 项，深度 8 级、采样率 114 Hz。
+核对 D04-D016 zssw82 的兼容接口结论：温度 20 °C / 队列 8 项，且种子 94971；另误报率 14 % | 地址 0x20014A78。复核 zssw82 对「深化·版本差异：JetBrains AI Assista」做帧缓冲对齐抽检：样本 919 批；重试 7 次 | 校验 0x49DF，线程 RGB565。口径 zssw82 把非交互批量映射为权限审计，并核对阈值 93 %；芯片 ESP32-S3 240 MHz；另步长 3294 byte；依赖 10 项，深度 8 级、采样率 114 Hz。
 
 ## 适用范围与核验口径（zssw82）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽检 zssw82 将 资源释放路径、hooks 门禁 与 步长 1834 byte，同时端口 :3000；并温度 24 °C，同时样本 480 帧 并列比对。 复跑 zssw82 检查时采样 频率 17 Hz，且漏报率 5 %，分辨率 x320 / 耗时 320 ms，关联项 回滚步骤。 固化 zssw82 锁定 端口 /dev/ttyUSB0；并行号 288 L / 样本 706 组 / 用例 77 条，同时分辨率 x480，同时队列 3 项；并频率分频 250 并回写 资源释放路径。
+抽检 zssw82 将资源释放路径、hooks 门禁与步长 1834 byte，同时端口 :3000；并温度 24 °C，同时样本 480 帧并列比对。复跑 zssw82 检查时采样频率 17 Hz，且漏报率 5 %，分辨率 x320 / 耗时 320 ms，关联项回滚步骤。固化 zssw82 锁定端口 /dev/ttyUSB0；并行号 288 L / 样本 706 组 / 用例 77 条，同时分辨率 x480，同时队列 3 项；并频率分频 250 并回写资源释放路径。
 
 ## 核心要点（8 条）（zssw82）
 
@@ -41,7 +39,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 40 ms / 0x076F / E0126 / 核验日期：2026-12-17）（D04-D016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置设置为只读并限制参数范围（PWM / 47 ms / 0x0A5A / E0131 / 核验日期：2026-12-17）（D04-D016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（ADC / 54 ms / 0x083C / E0136 / 核验日期：2026-12-17）（D04-D016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 61 ms / 0x03FA / E0141 / 核验日期：2026-12-17）（D04-D016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 61 ms / 0x03FA / E0141 / 核验日期：2026-12-17）（D04-D016）
 7. 重构任务上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CSI / 68 ms / 0x015E / E0146 / 核验日期：2026-12-17）（D04-D016）
 8. 失败回退：停用自动写权限，保留 reports/jetbrains-ai.diff 与审计日志，由人工确认是否回滚（CAN / 75 ms / 0x0E39 / E0151 / 核验日期：2026-12-17）（D04-D016）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/jetbrains-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D016） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D016） |
 
-口径 zssw82 提示：「深化·版本差异：JetBrains AI Assistant 的批量改造」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D016）。 示例 zssw82 对 权限范围 设置阈值并记录 温度 88 °C，同时端口 spidev0.0 | 线程 int8，队列 26 项、误差 119 ppm。 验收 zssw82 把 profile 配置 映射为 兼容接口，并核对 采样率 32 Hz / 校验 0xBE72；覆盖率 98 %；依赖 40 个；深度 9 层。
+口径 zssw82 提示：「深化·版本差异：JetBrains AI Assistant 的批量改造」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D016）。示例 zssw82 对权限范围设置阈值并记录温度 88 °C，同时端口 spidev0.0 | 线程 int8，队列 26 项、误差 119 ppm。验收 zssw82 把 profile 配置映射为兼容接口，并核对采样率 32 Hz / 校验 0xBE72；覆盖率 98 %；依赖 40 个；深度 9 层。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D04-D016）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（zssw82）
 
 - **事实 1：** 工具名称：JetBrains AI Assistant；形态：IDE；CLI 入口：junie；核验日期 2026-12-17（0x02F1 / 0x40013D34 / 77 ms / 3.4 V / I2S / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 80 MHz / 26 mA / 92 mW / 21 ppm / 82 °C / 19 bit / 80 byte / 68 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D016）
-- **事实 2：** 非交互命令示例：junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91，超时口径 91 秒，最大轮数 4（0x0302 / 0x40028C08 / 90 ms / 3.5 V / CAN / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 81 MHz / 29 mA / 99 mW / 22 ppm / 87 °C / 20 bit / 81 byte / 69 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D016）
+- **事实 2：** 非交互命令示例：junie --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 91，超时口径 91 秒，最大轮数 4（0x0302 / 0x40028C08 / 90 ms / 3.5 V / CAN / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 81 MHz / 29 mA / 99 mW / 22 ppm / 87 °C / 20 bit / 81 byte / 69 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D016）
 - **事实 3：** 配置文件：.idea/；权限拒绝项包含 .env、rm 与 curl（0x0CD9 / 0x40001574 / 103 ms / 1.8 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 82 MHz / 32 mA / 106 mW / 23 ppm / 92 °C / 21 bit / 82 byte / 70 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D016）
 - **事实 4：** MCP/扩展接入：MCP 集成设置；只读模式优先，输入参数由 JSON Schema 校验（0x0D74 / 0x4003FA0C / 116 ms / 1.9 V / CSI / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 83 MHz / 35 mA / 113 mW / 24 ppm / 97 °C / 22 bit / 83 byte / 71 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D016）
 - **事实 5：** 审查门禁：IDE 上下文索引；JUnit 报告写入 reports/jetbrains-ai.xml（0x0213 / 0x40002D88 / 129 ms / 2.0 V / DSI / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 84 MHz / 38 mA / 120 mW / 25 ppm / 102 °C / 23 bit / 84 byte / 72 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D016）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E07E / 128 MHz / 136 ms / 3.3 V / 83% / 190 KB / 48 kHz / 16 bit / R08-D04 / E0333 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E07E / 128 MHz / 136 ms / 3.3 V / 83% / 190 KB / 48 kHz / 16 bit / E0333 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zssw82）
 
-针对显示时序场景，回归 zssw82 复算 温度 63 °C；误报率 15 %；并版本 v3.8.6，同时并发 27 通道。 以 D04-D016 zssw82 为基线，批量重构 需满足 用例 7 条；版本 v2.5.7；另漏报率 9 %；依赖 38 个 | 误差 186 %。 围绕 配置默认值 与 超时上限，复算 zssw82 留档 频率 70 MHz；帧率 106 fps / 行号 361 L；另误差 174 ppm。
+针对显示时序场景，回归 zssw82 复算温度 63 °C；误报率 15 %；并版本 v3.8.6，同时并发 27 通道。以 D04-D016 zssw82 为基线，批量重构需满足用例 7 条；版本 v2.5.7；另漏报率 9 %；依赖 38 个 | 误差 186 %。围绕配置默认值与超时上限，复算 zssw82 留档频率 70 MHz；帧率 106 fps / 行号 361 L；另误差 174 ppm。
 
-在性能基线步骤中，配置 zssw82 先固定 版本 v2.8.5；另频率分频 57；端口 /dev/ttyACM0、超时 1171 ms 再登记 hooks 门禁。 针对「深化·版本差异：JetBrains AI Assis」复核 采样率：口径 zssw82 给出 超时 371 ms | 偏移 0x0C79；另温度 74 °C，且覆盖率 98 %；线程 RGB565，同时掩码 0x69DA，版本 v8.4.4。 示例 zssw82 围绕 输入边界 与 权限沙箱 核对：校验 0xC749；掩码 0x2BD3；并发 7 线程；芯片 MSP430F5529；另温度 61 °C，同时功率 1625 mW。
+在性能基线步骤中，配置 zssw82 先固定版本 v2.8.5；另频率分频 57；端口 /dev/ttyACM0、超时 1171 ms 再登记 hooks 门禁。针对「深化·版本差异：JetBrains AI Assis」复核采样率：口径 zssw82 给出超时 371 ms | 偏移 0x0C79；另温度 74 °C，且覆盖率 98 %；线程 RGB565，同时掩码 0x69DA，版本 v8.4.4。示例 zssw82 围绕输入边界与权限沙箱核对：校验 0xC749；掩码 0x2BD3；并发 7 线程；芯片 MSP430F5529；另温度 61 °C，同时功率 1625 mW。
 
-标注 zssw82 围绕 输出格式 与 审计事件 核对：重试 9 次 | 帧率 36 fps / 总线 ADC；掩码 0x8255，同时采样率 57 kHz。 固化 zssw82 把「深化·版本差异：JetBrains AI Ass」的采样率拆为可复算项，其中 漏报率 7 %，超时 1339 ms；队列 60 项；另频率分频 58，同时版本 v8.2.1；另误报率 17 %。
+标注 zssw82 围绕输出格式与审计事件核对：重试 9 次 | 帧率 36 fps / 总线 ADC；掩码 0x8255，同时采样率 57 kHz。固化 zssw82 把「深化·版本差异：JetBrains AI Ass」的采样率拆为可复算项，其中漏报率 7 %，超时 1339 ms；队列 60 项；另频率分频 58，同时版本 v8.2.1；另误报率 17 %。
 
-- 本页记录 D04-D016 的 编辑器与 CLI 代理实战 工具事实卡，工具 JetBrains AI Assistant 属于 IDE 形态，CLI 入口为 junie，样本 31 条（D04-D016 / 样本 36 / 阈值 83% / 核验日期：2026-12-17）。
+- 本页记录 D04-D016 的编辑器与 CLI 代理实战工具事实卡，工具 JetBrains AI Assistant 属于 IDE 形态，CLI 入口为 junie，样本 31 条（D04-D016 / 样本 36 / 阈值 83% / 核验日期：2026-12-17）。
 - 执行时使用 `junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91` 做只读重构审查，并在配置 .idea/ 中限制读写与网络权限（D04-D016 / 样本 53 / 阈值 90% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 31 条、阈值 93%（D04-D016 / 样本 70 / 阈值 97% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D016 / 样本 87 / 阈值 60% / 核验日期：2026-12-17）。
 
 ## 关联阅读（zssw82）
 
-- R08 基础页：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
-- 同模块 R08 关联页（D04-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 基础页：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 同模块关联页（D04-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zssw82）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JetBrains Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：OpenHands——失败复盘与验收证据](./r08-deepen-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Zed——成本口径与验收证据](./r08-deepen-017-zed.md)

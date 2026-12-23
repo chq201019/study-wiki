@@ -1,12 +1,10 @@
 ---
 title: "深化：Continue 的测试门禁、失败回退与许可核验"
-description: "Continue 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "continue", "deepen"]
+description: "Continue 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "continue"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-011-continue.md"
 fact_card: true
 official_page: "https://docs.continue.dev/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Continue 的测试门禁、失败回退与许可核验
+# Continue 的测试门禁、失败回退与许可核验
 
-样例 ejqr23：电流 397 mA，频率 380 kHz，电压 3.4 V，超时 264 ms。 口径 ejqr23：掩码 0xDD7E，频率 425 kHz，时钟 48 MHz，超时 99 ms，电流 258 mA；主题 Continue 的测试门禁、失败回退与许可核验。 样例 ejqr23：频率 136 kHz；接口 DMA；功率 512 mW；超时 580 ms；掩码 0x512F；样本 94 组。
+样例 ejqr23：电流 397 mA，频率 380 kHz，电压 3.4 V，超时 264 ms。口径 ejqr23：掩码 0xDD7E，频率 425 kHz，时钟 48 MHz，超时 99 ms，电流 258 mA；主题 Continue 的测试门禁、失败回退与许可核验。样例 ejqr23：频率 136 kHz；接口 DMA；功率 512 mW；超时 580 ms；掩码 0x512F；样本 94 组。
 
 ## 适用范围与核验口径（bsbeln）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ejqr23：时钟 155 MHz；电压 3.1 V；超时 373 ms；电流 854 mA；重试 4 轮；校验 0xFE15。 记录 ejqr23：样本 47 组、掩码 0xE7EB、频率 314 kHz、电流 116 mA。 基线 ejqr23：总线 SPI；校验 0x7FAD；重试 4 轮；掩码 0xF170；接口 DMA。
+示例 ejqr23：时钟 155 MHz；电压 3.1 V；超时 373 ms；电流 854 mA；重试 4 轮；校验 0xFE15。记录 ejqr23：样本 47 组、掩码 0xE7EB、频率 314 kHz、电流 116 mA。基线 ejqr23：总线 SPI；校验 0x7FAD；重试 4 轮；掩码 0xF170；接口 DMA。
 
 ## 核心要点（8 条）（bsbeln）
 
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-011） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-011） |
 
-跟踪 ejqr23：阈值 76 %；频率 680 kHz；温度 15 °C；重试 5 次；电流 839 mA；样本 98 份。 验收 ejqr23：超时 201 ms，样本 34 份，温度 25 °C，偏移 0x99E2，步长 49 KB，时钟 223 MHz。 口径 ejqr23：时钟 186 MHz；重试 6 轮；阈值 74 %；电流 332 mA；总线 ADC；电压 3.1 V。
+跟踪 ejqr23：阈值 76 %；频率 680 kHz；温度 15 °C；重试 5 次；电流 839 mA；样本 98 份。验收 ejqr23：超时 201 ms，样本 34 份，温度 25 °C，偏移 0x99E2，步长 49 KB，时钟 223 MHz。口径 ejqr23：时钟 186 MHz；重试 6 轮；阈值 74 %；电流 332 mA；总线 ADC；电压 3.1 V。
 
 ```yaml
 model: provider/model-id
@@ -152,31 +150,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0E4 / 104 MHz / 238 ms / 3.4 V / 66% / 292 KB / R06-D01 / E0561 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0E4 / 104 MHz / 238 ms / 3.4 V / 66% / 292 KB / E0561 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bsbeln）
 
-基线 ejqr23：功率 745 mW，电压 3.5 V，阈值 76 %，样本 64 组，电流 478 mA。 样例 ejqr23：电压 2.6 V；超时 515 ms；接口 I2C；样本 43 组；校验 0xE919。 记录 ejqr23：校验 0x543A，总线 UART，阈值 91 %，掩码 0xF170，时钟 157 MHz；命令 cn --version。
+基线 ejqr23：功率 745 mW，电压 3.5 V，阈值 76 %，样本 64 组，电流 478 mA。样例 ejqr23：电压 2.6 V；超时 515 ms；接口 I2C；样本 43 组；校验 0xE919。记录 ejqr23：校验 0x543A，总线 UART，阈值 91 %，掩码 0xF170，时钟 157 MHz；命令 cn --version。
 
-样例 ejqr23：电压 2.7 V；总线 SPI；功率 575 mW；频率 327 kHz；温度 35 °C。 归档 ejqr23：功率 866 mW，样本 91 份，重试 5 次，总线 DMA，阈值 81 %，时钟 104 MHz。 记录 ejqr23：偏移 0x06AA；总线 ADC；重试 3 次；掩码 0xF170。
+样例 ejqr23：电压 2.7 V；总线 SPI；功率 575 mW；频率 327 kHz；温度 35 °C。归档 ejqr23：功率 866 mW，样本 91 份，重试 5 次，总线 DMA，阈值 81 %，时钟 104 MHz。记录 ejqr23：偏移 0x06AA；总线 ADC；重试 3 次；掩码 0xF170。
 
-口径 ejqr23：阈值 85 %；电压 2.5 V；总线 CAN；超时 236 ms；步长 51 KB。 记录 ejqr23：时钟 89 MHz，重试 1 轮，校验 0x10CB，偏移 0x99E2，掩码 0x512F，样本 101 份。 示例 ejqr23：电流 541 mA、频率 417 kHz、样本 92 份、掩码 0xF170、校验 0xE919、功率 97 mW。 复核 ejqr23：阈值 94 %，重试 3 轮，电流 477 mA，掩码 0xF170，功率 96 mW，时钟 65 MHz。 记录 ejqr23：总线 GPIO；阈值 83 %；步长 55 B；电流 32 mA。
+口径 ejqr23：阈值 85 %；电压 2.5 V；总线 CAN；超时 236 ms；步长 51 KB。记录 ejqr23：时钟 89 MHz，重试 1 轮，校验 0x10CB，偏移 0x99E2，掩码 0x512F，样本 101 份。示例 ejqr23：电流 541 mA、频率 417 kHz、样本 92 份、掩码 0xF170、校验 0xE919、功率 97 mW。复核 ejqr23：阈值 94 %，重试 3 轮，电流 477 mA，掩码 0xF170，功率 96 mW，时钟 65 MHz。记录 ejqr23：总线 GPIO；阈值 83 %；步长 55 B；电流 32 mA。
 
 ## 关联阅读（bsbeln）
 
-- R06 基础页：[r06-011-continue.md](r06-011-continue.md)
-- 同模块 R06 关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 基础页：[r06-011-continue.md](r06-011-continue.md)
+- 同模块关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 oyn55：样本 19 条，阈值 68%，超时 268 ms，校验 0x0D61，ADC 总线 35 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 oyn55：样本 92 条，阈值 75%，超时 389 ms，校验 0x0C77，ADC 总线 221 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 oyn55：样本 94 条，阈值 90%，超时 342 ms，校验 0x0314，ADC 总线 145 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 oyn55：样本 52 条，阈值 83%，超时 360 ms，校验 0x09CC，I2C 总线 224 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 oyn55：样本 94 条，阈值 92%，超时 256 ms，校验 0x0A3A，DMA 总线 34 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 oyn55：样本 87 条，阈值 64%，超时 341 ms，校验 0x0CBF，UART 总线 75 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 oyn55：样本 19 条，阈值 68%，超时 268 ms，校验 0x0D61，ADC 总线 35 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 oyn55：样本 92 条，阈值 75%，超时 389 ms，校验 0x0C77，ADC 总线 221 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 oyn55：样本 94 条，阈值 90%，超时 342 ms，校验 0x0314，ADC 总线 145 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 oyn55：样本 52 条，阈值 83%，超时 360 ms，校验 0x09CC，I2C 总线 224 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 oyn55：样本 94 条，阈值 92%，超时 256 ms，校验 0x0A3A，DMA 总线 34 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 oyn55：样本 87 条，阈值 64%，超时 341 ms，校验 0x0CBF，UART 总线 75 MHz，主题 Continue 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bsbeln）
 
-记录 ejqr23：电流 884 mA；频率 457 kHz；超时 45 ms；接口 CAN；步长 9 B。 核对 ejqr23：总线 UART；接口 SPI；电压 3.3 V；时钟 29 MHz。 记录 ejqr23：步长 57 KB，超时 383 ms，频率 623 kHz，重试 3 轮，电流 322 mA。 核对 ejqr23：电压 2.7 V、校验 0x7FAD、超时 366 ms、重试 1 轮、样本 64 条。 提醒 ejqr23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 ejqr23：记录 D01-deepen-011 的主题为「Continue 的测试门禁、失败回退与许可核验」，命令 cn --version 的退出码与原始输出需一并归档。
+记录 ejqr23：电流 884 mA；频率 457 kHz；超时 45 ms；接口 CAN；步长 9 B。核对 ejqr23：总线 UART；接口 SPI；电压 3.3 V；时钟 29 MHz。记录 ejqr23：步长 57 KB，超时 383 ms，频率 623 kHz，重试 3 轮，电流 322 mA。核对 ejqr23：电压 2.7 V、校验 0x7FAD、超时 366 ms、重试 1 轮、样本 64 条。提醒 ejqr23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 ejqr23：记录 D01-deepen-011 的主题为「Continue 的测试门禁、失败回退与许可核验」，命令 cn --version 的退出码与原始输出需一并归档。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Aider 的测试门禁、失败回退与许可核验](./r06-deepen-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[opencode 的测试门禁、失败回退与许可核验](./r06-deepen-012-opencode.md)

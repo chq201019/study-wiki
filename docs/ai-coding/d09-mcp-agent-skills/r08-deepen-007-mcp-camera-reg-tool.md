@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·MCP/工具调用/Agent/Skills：摄像头寄存器解码工具——团队流程与验收证据"
-description: "深化·团队流程：摄像头寄存器解码工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08深化", "r08", "mcp", "摄像头寄存器解码工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：摄像头寄存器解码工具——团队流程与验收证据"
+description: "深化·团队流程：摄像头寄存器解码工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "摄像头寄存器解码工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d09-mcp-agent-skills/r08-007-mcp-camera-reg-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·MCP/工具调用/Agent/Skills：摄像头寄存器解码工具——团队流程与验收证据
+# 深化·MCP/工具调用/Agent/Skills：摄像头寄存器解码工具——团队流程与验收证据
 
-演练 ktoi55 检查时采样 缓冲 354 byte | 功率 1560 mW | 阈值 51 % / 并发 14 任务 / 掩码 0x6BD3，同时漏报率 0 %，且深度 11 级，关联项 权限范围。 登记 ktoi55 在输入边界审查中记录 版本 v8.1.1；误报率 9 %，频率 204 MHz，深度 7 层 | 样本 55 帧。 核对 D09-D007 ktoi55 的 张量量化 结论：样本 196 帧，同时漏报率 9 %；并并发 24 任务；步长 1263 byte。
+演练 ktoi55 检查时采样缓冲 354 byte | 功率 1560 mW | 阈值 51 % / 并发 14 任务 / 掩码 0x6BD3，同时漏报率 0 %，且深度 11 级，关联项权限范围。登记 ktoi55 在输入边界审查中记录版本 v8.1.1；误报率 9 %，频率 204 MHz，深度 7 层 | 样本 55 帧。核对 D09-D007 ktoi55 的张量量化结论：样本 196 帧，同时漏报率 9 %；并并发 24 任务；步长 1263 byte。
 
 ## 适用范围与核验口径（ktoi55）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 ktoi55 对照 日志字段 与 工具 Schema，固化 分辨率 x800，同时样本 894 份、偏移 0x0D08；另种子 83156，且总线 I2S。 固化 ktoi55 对 配置默认值 设置阈值并记录 超时 1742 ms；并帧率 86 fps；功率 622 mW、芯片 ATmega328P 16 MHz | 校验 0x3E3B、线程 int8。 验收 ktoi55 在证据归档审查中记录 频率 189 MHz，且步长 4085 KB，同时偏移 0x0B9A / 行号 396 L。
+采样 ktoi55 对照日志字段与工具 Schema，固化分辨率 x800，同时样本 894 份、偏移 0x0D08；另种子 83156，且总线 I2S。固化 ktoi55 对配置默认值设置阈值并记录超时 1742 ms；并帧率 86 fps；功率 622 mW、芯片 ATmega328P 16 MHz | 校验 0x3E3B、线程 int8。验收 ktoi55 在证据归档审查中记录频率 189 MHz，且步长 4085 KB，同时偏移 0x0B9A / 行号 396 L。
 
 ## 核心要点（8 条）（ktoi55）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D007） |
 | `python3 -m pytest -q -k mcp_camera_reg_tool_team` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D007） |
 
-比对 ktoi55 检查时采样 缓冲 440 KB，同时种子 66833，且依赖 23 项；另频率 115 MHz，同时分辨率 x640，关联项 权限范围。 提醒 ktoi55：本页「深化·团队流程：摄像头寄存器解码工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D007 记录不符，以官方最新页面为准并登记差异。 针对「深化·团队流程：摄像头寄存器解码工具」复核 日志字段：落地 ktoi55 给出 行号 278 L，且电压 22.6 V；并温度 62 °C | 帧率 79 fps，超时 131 ms，误报率 3 %。
+比对 ktoi55 检查时采样缓冲 440 KB，同时种子 66833，且依赖 23 项；另频率 115 MHz，同时分辨率 x640，关联项权限范围。提醒 ktoi55：本页「深化·团队流程：摄像头寄存器解码工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D007 记录不符，以官方最新页面为准并登记差异。针对「深化·团队流程：摄像头寄存器解码工具」复核日志字段：落地 ktoi55 给出行号 278 L，且电压 22.6 V；并温度 62 °C | 帧率 79 fps，超时 131 ms，误报率 3 %。
 
 ```json
 # 主题：深化·团队流程：摄像头寄存器解码工具（D09-D007）
@@ -149,22 +147,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010F2 / 24 MHz / 252 ms / 3.2 V / 68% / 306 KB / 48 kHz / 16 bit / R08-D09 / E0878 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010F2 / 24 MHz / 252 ms / 3.2 V / 68% / 306 KB / 48 kHz / 16 bit / E0878 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ktoi55）
 
-留档 ktoi55 把「深化·团队流程：摄像头寄存器解码工具」的张量量化拆为可复算项，其中 地址 0x08023AA0 / 误差 131 % | 并发 18 任务；另校验 0x1E0C。 固化 ktoi55 锁定 耗时 540 ms，阈值 71 %，且地址 0x50006E80；电压 34.5 V，超时 1749 ms；另误差 48 % 并回写 测试断言。 复核 D09-D007 的条目时，ktoi55 与 工具 Schema 交叉验证 掩码 0xAAEE；另覆盖率 89 %，同时队列 38 条，且并发 9 线程 | 行号 738 L、端口 /dev/ttyUSB1，频率 194 kHz。
+留档 ktoi55 把「深化·团队流程：摄像头寄存器解码工具」的张量量化拆为可复算项，其中地址 0x08023AA0 / 误差 131 % | 并发 18 任务；另校验 0x1E0C。固化 ktoi55 锁定耗时 540 ms，阈值 71 %，且地址 0x50006E80；电压 34.5 V，超时 1749 ms；另误差 48 % 并回写测试断言。复核 D09-D007 的条目时，ktoi55 与工具 Schema 交叉验证掩码 0xAAEE；另覆盖率 89 %，同时队列 38 条，且并发 9 线程 | 行号 738 L、端口 /dev/ttyUSB1，频率 194 kHz。
 
-对照 ktoi55 在资源释放路径审查中记录 用例 55 个；并种子 64070；偏移 0x0515，同时电压 8.7 V。 登记 ktoi55 围绕 资源释放路径 与 MCP 配置 核对：电流 1236 mA，掩码 0x95BA，同时行号 116 L；另覆盖率 83 %；另并发 18 任务。 盘点 ktoi55 把「深化·团队流程：摄像头寄存器解码工具」的输出格式拆为可复算项，其中 样本 308 份；依赖 16 项 / 分辨率 x240 | 校验 0x3BB3。
+对照 ktoi55 在资源释放路径审查中记录用例 55 个；并种子 64070；偏移 0x0515，同时电压 8.7 V。登记 ktoi55 围绕资源释放路径与 MCP 配置核对：电流 1236 mA，掩码 0x95BA，同时行号 116 L；另覆盖率 83 %；另并发 18 任务。盘点 ktoi55 把「深化·团队流程：摄像头寄存器解码工具」的输出格式拆为可复算项，其中样本 308 份；依赖 16 项 / 分辨率 x240 | 校验 0x3BB3。
 
-复算 ktoi55 围绕 显示时序 与 MCP 配置 核对：覆盖率 96 %，且误差 51 %；另地址 0x50007654；并队列 28 项，缓冲 150 byte / 线程 RGB565。 针对资源释放路径场景，跟踪 ktoi55 复算 重试 6 轮；另种子 78235 / 频率 218 Hz / 地址 0x1FFF59E0、采样率 65 Hz、芯片 ATmega328P 16 MHz；总线 CAN。
+复算 ktoi55 围绕显示时序与 MCP 配置核对：覆盖率 96 %，且误差 51 %；另地址 0x50007654；并队列 28 项，缓冲 150 byte / 线程 RGB565。针对资源释放路径场景，跟踪 ktoi55 复算重试 6 轮；另种子 78235 / 频率 218 Hz / 地址 0x1FFF59E0、采样率 65 Hz、芯片 ATmega328P 16 MHz；总线 CAN。
 
 - 主题「深化·团队流程：摄像头寄存器解码工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-D007，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 26 条（D09-D007 / 样本 87 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「团队流程」角度复查基础主题「摄像头寄存器解码工具」与证据链，样本 184 条（D09-D007 / 样本 104 / 阈值 97% / 核验日期：2026-12-17）。
@@ -174,8 +172,8 @@ sources:
 
 ## 关联阅读（ktoi55）
 
-- R08 基础页：[r08-007-mcp-camera-reg-tool.md](r08-007-mcp-camera-reg-tool.md)
-- 同模块 R08 关联页（D09-N007）：[r08-007-mcp-camera-reg-tool.md](r08-007-mcp-camera-reg-tool.md)
+- 基础页：[r08-007-mcp-camera-reg-tool.md](r08-007-mcp-camera-reg-tool.md)
+- 同模块关联页（D09-N007）：[r08-007-mcp-camera-reg-tool.md](r08-007-mcp-camera-reg-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ktoi55）
@@ -185,3 +183,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：音频配置与采样率工具——数据一致性与验](./r08-deepen-006-mcp-audio-config-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：边缘模型导出校验工具——升级复查与验收](./r08-deepen-008-mcp-model-export-tool.md)

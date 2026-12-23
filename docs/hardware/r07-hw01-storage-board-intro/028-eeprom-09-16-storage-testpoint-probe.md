@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头：面向 HW-01 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-HW-01-076）。
-round: R07
+description: Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头：面向 HW-01 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet（EEPROM/SPM/Bootloader/熔丝位）与 avr-libc Reference Manual（核验日期 2026-12-17）
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
@@ -10,8 +9,6 @@ sources:
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - hardware
 - hw-01
 - 存储文件系统OTA
@@ -29,20 +26,20 @@ verified_at: '2026-12-17'
 
 # Arduino Uno R3 ATmega328P 存储入门：存储测试点与仪器探头
 
-> 适用边界：R07-HW-01-076 讨论 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，32 KB EEPROM/FRAM，页写 32 B，写周期 5 ms，I2C 100 kHz，耐久 100000 次，保留 20 年，超出边界须按新条件重算。
+> 适用边界：讨论 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，32 KB EEPROM/FRAM，页写 32 B，写周期 5 ms，I2C 100 kHz，耐久 100000 次，保留 20 年，超出边界须按新条件重算。
 
-R07-HW-01-076 索引：storage-testpoint-probe；存储测试点与仪器探头；基础；Arduino Uno R3 ATmega328P 存储入门；SPMCSR；EEAR；spi_transfer；eeprom_write_byte；PB2/CS；WDT_vect；STACK_OVERFLOW；5f410a3f3a5f；校验 b51ef4ff6621e24a456607bd；指纹 a1b6f523b3e7623989a19971。 0xb51ef4ff6621e24a456607bd 0xa1b6f523b3e7623989a19971 0x5f410a3f3a5f 0xb51ef4ff66215f410a。
+ 索引：storage-testpoint-probe；存储测试点与仪器探头；基础；Arduino Uno R3 ATmega328P 存储入门；SPMCSR；EEAR；spi_transfer；eeprom_write_byte；PB2/CS；WDT_vect；STACK_OVERFLOW；5f410a3f3a5f；校验 b51ef4ff6621e24a456607bd；指纹 a1b6f523b3e7623989a19971。0xb51ef4ff6621e24a456607bd 0xa1b6f523b3e7623989a19971 0x5f410a3f3a5f 0xb51ef4ff66215f410a。
 
-## 知识点 1：存储测试点与仪器探头落点：Arduino Uno R3 ATmega328P 存储入门判定口径（R07-HW-01-076）
+## 知识点 1：存储测试点与仪器探头落点：Arduino Uno R3 ATmega328P 存储入门判定口径
 
-R07-HW-01-076 面向 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，先核对 32 KB Flash/2 KB SRAM/1 KB EEPROM，SPI PB2–PB5 接 SD 卡模块，5 V 电平，EEPROM 100,000 次擦写寿命，未满足边界时不得进入下一阶段。开始 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头 之前，R07-HW-01-076 先列出会被误占用的引脚、复用外设与启动引脚，避免与下载口冲突。
+ 面向 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，先核对 32 KB Flash/2 KB SRAM/1 KB EEPROM，SPI PB2–PB5 接 SD 卡模块，5 V 电平，EEPROM 100,000 次擦写寿命，未满足边界时不得进入下一阶段。开始 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头之前，先列出会被误占用的引脚、复用外设与启动引脚，避免与下载口冲突。
 
-- 记录号：R07-HW-01-076；对象：Arduino Uno R3 ATmega328P 存储入门（HW-01 / EEPROM/FRAM 与配置存储）。
+- 记录号：；对象：Arduino Uno R3 ATmega328P 存储入门（HW-01 / EEPROM/FRAM 与配置存储）。
 - 关键约束：32 KB Flash/2 KB SRAM/1 KB EEPROM，SPI PB2–PB5 接 SD 卡模块，5 V 电平，EEPROM 100,000 次擦写寿命。
 - 目标模式：基础；主参考：AVR/ATmega328P 与 avr-libc。
-- 核心判据：PB2/CS 波形、SPMCSR 读回与 页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次 同时成立（R07-HW-01-076）。
+- 核心判据：PB2/CS 波形、SPMCSR 读回与页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次同时成立。
 
-- R07-HW-01-076 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -52,84 +49,84 @@ R07-HW-01-076 面向 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点�
 | F4 引脚/通道 | PB2/CS；中断/事件 WDT_vect |
 | F5 异常与边界 | STACK_OVERFLOW；WDT_RESET |
 | F6 公式/判据 | 页写 32 B 需 1 个写周期 5 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 20 年 |
-| F7 工具链/平台 | AVR/ATmega328P 与 avr-libc；avr-gcc 13 + avrdude + USBasp + 逻辑分析仪；记录号 R07-HW-01-076 |
+| F7 工具链/平台 | AVR/ATmega328P 与 avr-libc；avr-gcc 13 + avrdude + USBasp + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infin；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：Arduino Uno R3 ATmega328P 存储入门故障树与存储测试点与仪器探头错误码（R07-HW-01-076）
+## 知识点 2：Arduino Uno R3 ATmega328P 存储入门故障树与存储测试点与仪器探头错误码
 
-遇到 Arduino Uno R3 ATmega328P 存储入门 的 WDT_RESET，R07-HW-01-076 用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头 在 R07-HW-01-076 里，注入 WDT_RESET 检查保护与恢复动作，避免反复复位掩盖根因。
+遇到 Arduino Uno R3 ATmega328P 存储入门的 WDT_RESET，用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头在里，注入 WDT_RESET 检查保护与恢复动作，避免反复复位掩盖根因。
 
-- R07-HW-01-076 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-01-076） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | PB2/CS 复用、供电未起、SPMCSR 未使能 | 读回 SPMCSR 与 EEAR，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | STACK_OVERFLOW | 页边界/写保护/超时配置或介质错误 | 查 WDT_vect 事件计数、PB2/CS 波形与 spi_transfer 返回值 | 修正配置、擦除对齐或超时 |
-| WDT_RESET | 空间不足/校验失败/负载过高 | 记录 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| WDT_RESET | 空间不足/校验失败/负载过高 | 记录 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-01-076 的边界测试覆盖 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 与 STACK_OVERFLOW / WDT_RESET，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次与 STACK_OVERFLOW / WDT_RESET，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-01-076）：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 STACK_OVERFLOW 与 WDT_RESET；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 STACK_OVERFLOW 与 WDT_RESET；修复前后写回复盘表。
 
-## 知识点 3：Arduino Uno R3 ATmega328P 存储入门放行清单与维护要点（R07-HW-01-076）
+## 知识点 3：Arduino Uno R3 ATmega328P 存储入门放行清单与维护要点
 
-交付 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头 之前，R07-HW-01-076 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。就 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头 而言，R07-HW-01-076，归档固件版本、配置表与仪器序列号，交接时同时移交测试脚本。
+交付 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。就 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头而言，归档固件版本、配置表与仪器序列号，交接时同时移交测试脚本。
 
-- R07-HW-01-076 交付前逐项勾选：
-- [ ] 确认 Arduino Uno R3 ATmega328P 存储入门 型号/修订版、AVR/ATmega328P 与 avr-libc 工具链版本（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）与记录号 R07-HW-01-076 已归档。
-- [ ] 核对 R07-HW-01-076 的 PB2/CS 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 Arduino Uno R3 ATmega328P 存储入门型号/修订版、AVR/ATmega328P 与 avr-libc 工具链版本（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PB2/CS 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 SPMCSR 与 EEAR，确认 spi_transfer 调用成功且无 STACK_OVERFLOW。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-01-076 的 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 与 页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次。
-- [ ] 完成 基础 边界测试：5.0 V 拉偏、满盘/断电与异常注入、WDT_RESET 注入。
-- [ ] 保存 R07-HW-01-076 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次与页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次。
+- [ ] 完成基础边界测试：5.0 V 拉偏、满盘/断电与异常注入、WDT_RESET 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-01-076 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-01-076）：Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 Arduino Uno R3 ATmega328P 存储入门 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 Arduino Uno R3 ATmega328P 存储入门的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 4：公式与事实：Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头（R07-HW-01-076）
+## 知识点 4：公式与事实：Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头
 
-从误差预算看，R07-HW-01-076 将 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头 分为时钟误差、擦写时间离散、掉电保持与测量误差并分别给容差。对 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，R07-HW-01-076，按 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 估算余量与耗时，并保留 5.0 V 与 25±2°C 条件。
+从误差预算看，将 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头分为时钟误差、擦写时间离散、掉电保持与测量误差并分别给容差。对 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，按 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次估算余量与耗时，并保留 5.0 V 与 25±2°C 条件。
 
-- 平台事实（R07-HW-01-076）：ATmega328P 32 KB Flash/2 KB SRAM/1 KB EEPROM，EEPROM 写周期 3.4 ms，寿命 100k 次，SPM 页 128 B。
-- 对象与接口（R07-HW-01-076）：Arduino Uno R3 ATmega328P 存储入门 须同时核对 PB2/CS、SPMCSR 与 EEAR 的读回条件。
-- 公式展开（R07-HW-01-076）：页写 32 B 需 1 个写周期 5 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 20 年。
+- 平台事实：ATmega328P 32 KB Flash/2 KB SRAM/1 KB EEPROM，EEPROM 写周期 3.4 ms，寿命 100k 次，SPM 页 128 B。
+- 对象与接口：Arduino Uno R3 ATmega328P 存储入门须同时核对 PB2/CS、SPMCSR 与 EEAR 的读回条件。
+- 公式展开：页写 32 B 需 1 个写周期 5 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 20 年。
 
-- R07-HW-01-076 的公式口径按 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-HW-01-076 的平台参数速查（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
+- 的平台参数速查（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-01-076） | AVR/ATmega328P 与 avr-libc · EEPROM/FRAM 与配置存储 |
+| 平台参数速查 | AVR/ATmega328P 与 avr-libc · EEPROM/FRAM 与配置存储 |
 | --- | --- |
 | 寄存器/配置 | EECR、EEAR、EEDR、SPMCSR |
 | 接口调用 | eeprom_write_byte、eeprom_read_byte、spi_transfer、boot_page_erase |
 | 引脚/通道 | PB2/CS、PB3/MOSI、PB4/MISO |
 | 中断/事件 | EEPROM_READY_vect、SPI_STC_vect、WDT_vect |
 | 错误/边界 | WDT_RESET、STACK_OVERFLOW、EEPROM_ERROR |
-| 平台事实 | ATmega328P 32 KB Flash/2 KB SRAM/1 KB EEPROM，EEPROM 写周期 3.4 ms，寿命 100k 次，SPM 页 128 B。；ATmega328P SPI PB2–PB5，16 MHz 分频 2 得 8 MHz，5 V 经电平转换接 3.3 V W25Q128。 |
-| 关键数值 | 容量与页写 32 KB，页写 32 B，接口 I2C 100 kHz；写周期 5 ms；耐久与保留 耐久 100000 次，保留 20 年 |
+| 平台事实 | ATmega328P 32 KB Flash/2 KB SRAM/1 KB EEPROM，EEPROM 写周期 3.4 ms，寿命 100k 次，SPM 页 128 B。；ATmega328P SPI PB2–PB5，16 MHz 分频 2 得 8 MHz，5 V 经电平转换接 3.3 V W25Q128。|
+| 关键数值 | 容量与页写 32 KB，页写 32 B，接口 I2C 100 kHz；写周期 5 ms；耐久与保留耐久 100000 次，保留 20 年 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 Arduino Uno R3 ATmega328P 存储入门 数据手册为准 |
+| 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 Arduino Uno R3 ATmega328P 存储入门数据手册为准 |
 
-- R07-HW-01-076 的核对基线（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
+- 的核对基线（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-01-076） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与页写 | 32 KB，页写 32 B，接口 I2C 100 kHz |
 | 写周期 | 5 ms |
 | 耐久与保留 | 耐久 100000 次，保留 20 年 |
 | 环境/验收 | 供电 5.0 V ±5%、峰值 200 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
 
-## 知识点 5：Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头：期望值、容差与读数（R07-HW-01-076）
+## 知识点 5：Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头：期望值、容差与读数
 
-对 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，R07-HW-01-076，同时记录 PB2/CS 波形与 SPMCSR 读回，不把计算值冒充实测波形。在 R07-HW-01-076 中，Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，同时记录 PB2/CS 波形与 SPMCSR 读回，与基线表逐项核对后再签字。
+对 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，同时记录 PB2/CS 波形与 SPMCSR 读回，不把计算值冒充实测波形。在中，Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，同时记录 PB2/CS 波形与 SPMCSR 读回，与基线表逐项核对后再签字。
 
-- R07-HW-01-076 的测量/复核表（EEPROM/FRAM 与配置存储，环境 25±2°C）：
+- 的测量/复核表（EEPROM/FRAM 与配置存储，环境 25±2°C）：
 
-| 测量项（R07-HW-01-076） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 地址与页写 | 32 KB，页 32 B | 页边界内写 1 次周期，跨页拆分 | 读回 100% 一致 | I2C 解码 + 读回比对 |
 | 写周期与速率 | 5 ms，100 kHz | ACK 轮询每 100 µs，页写 32 B | 无 NAK 超时 | 逻辑分析仪抓 SDA/SCL |
@@ -137,48 +134,48 @@ R07-HW-01-076 面向 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点�
 | 配置双副本 | A/B 槽 + CRC 校验 | 单槽损坏自动回退旧槽 | 掉电 100 次 0 丢失 | 注入半写 + 重启 |
 | 边界/异常 | STACK_OVERFLOW | NAK/WP/写周期未等可检出 | 恢复后读回正确 | 断开上拉/写保护注入 |
 
-- R07-HW-01-076 的数值口径为 calculated，在 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 条件下用 avr-gcc 13 + avrdude + USBasp + 逻辑分析仪 复核；超差时按故障树核对 PB2/CS 与 EEAR。
+- 的数值口径为 calculated，在 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次条件下用 avr-gcc 13 + avrdude + USBasp + 逻辑分析仪复核；超差时按故障树核对 PB2/CS 与 EEAR。
 
-## 知识点 6：移植视角：存储测试点与仪器探头的另一种实现（R07-HW-01-076）
+## 知识点 6：移植视角：存储测试点与仪器探头的另一种实现
 
-版本对照提醒（R07-HW-01-076）：Arduino Uno R3 ATmega328P 存储入门 涉及的 SDK/文件系统/协议文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。在 R07-HW-01-076 中，Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，用同一组 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 用例做移植回归，把差异写入迁移检查表。
+版本对照提醒：Arduino Uno R3 ATmega328P 存储入门涉及的 SDK/文件系统/协议文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。在中，Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，用同一组 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次用例做移植回归，把差异写入迁移检查表。
 
-- R07-HW-01-076 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-01-076） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | AVR/ATmega328P 与 avr-libc + spi_transfer + PB2/CS | avr-gcc 13 + avrdude + USBasp + 逻辑分析仪 验证 页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次 |
+| 本页方案 | AVR/ATmega328P 与 avr-libc + spi_transfer + PB2/CS | avr-gcc 13 + avrdude + USBasp + 逻辑分析仪验证页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | SPMCSR、WDT_vect 与 eeprom_write_byte 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-01-076 所引 Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 回归 spi_transfer 与 STACK_OVERFLOW。
+- 所引 Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次回归 spi_transfer 与 STACK_OVERFLOW。
 
-- 兼容提醒（R07-HW-01-076）：核对 PB2/CS 复用、SPMCSR/EEAR 位域与 WDT_vect 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PB2/CS 复用、SPMCSR/EEAR 位域与 WDT_vect 语义，升级后按同一组用例重跑。
 
-## 知识点 7：代码路径：Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头（R07-HW-01-076）
+## 知识点 7：代码路径：Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头
 
-在 R07-HW-01-076 的复现实验中，先断开负载只留 PB2/CS 与参考地，确认 SPMCSR 复位值后再接入存储介质。R07-HW-01-076 面向 Arduino Uno R3 ATmega328P 存储入门 的 存储测试点与仪器探头，按 基础 模式组织配置与校验步骤，完成后用 WDT_RESET 注入边界测试。
+在的复现实验中，先断开负载只留 PB2/CS 与参考地，确认 SPMCSR 复位值后再接入存储介质。面向 Arduino Uno R3 ATmega328P 存储入门的存储测试点与仪器探头，按基础模式组织配置与校验步骤，完成后用 WDT_RESET 注入边界测试。
 
-- 可复现步骤（R07-HW-01-076）：
-1. 确认 AVR/ATmega328P 与 avr-libc 工具链（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）版本与目标型号，记录 R07-HW-01-076 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 AVR/ATmega328P 与 avr-libc 工具链（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 PB2/CS 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 SPMCSR、EEAR，调用 spi_transfer 并立即读回。
-4. 以 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 条件触发读写/挂载/升级测试，保存 PB2/CS 波形或日志与 eeprom_write_byte 输出，按 R07-HW-01-076 记录 页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次。
-5. 注入 STACK_OVERFLOW 对应异常，确认 WDT_vect 计数、恢复动作与恢复时间符合本页故障树（R07-HW-01-076）。
+4. 以 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次条件触发读写/挂载/升级测试，保存 PB2/CS 波形或日志与 eeprom_write_byte 输出，按记录页 32 B、写周期 5 ms、I2C 100 kHz、耐久 100000 次。
+5. 注入 STACK_OVERFLOW 对应异常，确认 WDT_vect 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-01-076，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R07-HW-01-076 | Arduino Uno R3 ATmega328P 存储入门 | 存储测试点与仪器探头 | 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 */
+/*  | Arduino Uno R3 ATmega328P 存储入门 | 存储测试点与仪器探头 | 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 */
 /* 平台：AVR/ATmega328P 与 avr-libc；工具链：avr-gcc 13 + avrdude + USBasp + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     32
-#define R07_PAGE_B     32
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     32
+#define PAGE_B     32
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -198,8 +195,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* STACK_OVERFLOW / WDT_RESET */
     }
@@ -207,26 +204,30 @@ int r07_storage_selftest(void) {
     /* 条件：32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次；页 32 B、块 512 B、容量 32 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=avr topic=eeprom cid=R07-HW-01-076 pin=PB2/CS reg=SPMCSR irq=WDT_vect */
+/* platform=avr topic=eeprom cid= pin=PB2/CS reg=SPMCSR irq=WDT_vect */
 /* EEPROM/FRAM：32 KB、页 32 B、写周期 5 ms */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-01-076，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-01-076 台架/跟踪检查：Arduino Uno R3 ATmega328P 存储入门 / 存储测试点与仪器探头
+#  台架/跟踪检查：Arduino Uno R3 ATmega328P 存储入门 / 存储测试点与仪器探头
 # 期望：32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次；SPMCSR 读回与写入一致，PB2/CS 波形/电平正常
 # 若失败：先查 EEAR 状态位、STACK_OVERFLOW 与 WDT_RESET，再记录 32 KB EEPROM/FRAM，页写 32 B，写周期 5 ms，I2C 100 kHz，耐久 100000 次，保留 20 年
-echo "case=R07-HW-01-076 batch=HW-01 topic=eeprom pin=PB2/CS irq=WDT_vect tool=avr-gcc 13 + avrdude + USBasp + 逻辑分析仪"
+echo "case= batch=HW-01 topic=eeprom pin=PB2/CS irq=WDT_vect tool=avr-gcc 13 + avrdude + USBasp + 逻辑分析仪"
 ```
 
 
-> 复盘 R07-HW-01-076：Arduino Uno R3 ATmega328P 存储入门 在 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次 下偶发失败，错误 STACK_OVERFLOW；日志对齐定位到 EEAR 状态位未清，清理后重试 1 s 恢复。
+> 复盘：Arduino Uno R3 ATmega328P 存储入门在 32 KB、页 32 B、5 ms、I2C 100 kHz、100000 次下偶发失败，错误 STACK_OVERFLOW；日志对齐定位到 EEAR 状态位未清，清理后重试 1 s 恢复。
 
-## 交叉链接（R07-HW-01-076）
+## 交叉链接
 
-> 以下链接把 R07-HW-01-076 中的 Arduino Uno R3 ATmega328P 存储入门 与 存储测试点与仪器探头 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 Arduino Uno R3 ATmega328P 存储入门与存储测试点与仪器探头放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：配置存储版本与回滚：A/B 双分区与 OTA 状态机（高速）](/docs/software/r07-sw-08-deepen/r07-deepen-sw-08-004)（软件编程 · SW-08）
+- [配置存储版本与回滚：A/B 双分区与 OTA 状态机（高速）](/docs/software/r07-sw-08-deepen/r07-deepen-sw-08-004)（软件编程 · SW-08）
 - [故障 4 坏块导致格式化失败：中英术语与手册阅读（量产）](/docs/course/r07-cr09-project-fault-troubleshooting/074-filesystem-07-18-bilingual-datasheet-terms)（课程路线 · CR-09）
 - [STC8H UART ISP 下载与保护：USB DFU/IAP/ISP 升级（验收）](/docs/chips/r07-ch05-avr-8051-msp430-storage/025-ota-07-05-usb-dfu-iap-map)（芯片专栏 · CH-05）
+
+---
+
+**上一篇**：[RP2040 Pico QSPI Flash 与排针：存储测试点与仪器探头（冷启动）](./027-spi-flash-05-16-storage-testpoint-probe.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[029-sdcard-14-08-cd-wp-esd](./029-sdcard-14-08-cd-wp-esd.md)

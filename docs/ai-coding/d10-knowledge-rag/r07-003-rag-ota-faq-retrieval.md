@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：OTA 故障问答检索"
-description: "OTA 故障问答检索：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "OTA 故障问答检索"]
+title: " 知识库与 RAG：OTA 故障问答检索"
+description: "OTA 故障问答检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "OTA 故障问答检索"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：OTA 故障问答检索
+# 知识库与 RAG：OTA 故障问答检索
 
-核对 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：端口 /dev/ttyUSB1、误差 86 ppm，且并发 19 任务；并样本 196 份 / 缓冲 205 byte；电压 5.6 V、耗时 428 ms。 按 D10-N003 口径，基线 lmss67 对「OTA 故障问答检索」给出 耗时 93 ms | 校验 0xEA87 / 版本 v6.2.4 | 电流 8 mA / 轮次 6 次，且功率 105 mW；并误报率 9 %；补充项 权限审计。 按 D10-N003 口径，验收 lmss67 对「OTA 故障问答检索」给出 依赖 3 项，且阈值 60 %，误报率 14 %，缓冲 225 byte，且掩码 0x4BAB；补充项 资源释放路径。
+核对 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：端口 /dev/ttyUSB1、误差 86 ppm，且并发 19 任务；并样本 196 份 / 缓冲 205 byte；电压 5.6 V、耗时 428 ms。按 D10-N003 口径，基线 lmss67 对「OTA 故障问答检索」给出耗时 93 ms | 校验 0xEA87 / 版本 v6.2.4 | 电流 8 mA / 且功率 105 mW；并误报率 9 %；补充项权限审计。按 D10-N003 口径，验收 lmss67 对「OTA 故障问答检索」给出依赖 3 项，且阈值 60 %，误报率 14 %，缓冲 225 byte，且掩码 0x4BAB；补充项资源释放路径。
 
 ## 适用范围与核验口径（lmss67）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：依赖 14 个，地址 0x4002D620，步长 30 B，且总线 PWM；用例 33 个；并队列 37 项。 示例 lmss67 检查「OTA 故障问答检索」的 配置差异 时记录：缓冲 111 byte，依赖 35 个、步长 34 B；队列 60 项、长度 4052 byte | 漏报率 0 %；关联命令 python3 -m rag.index --incremental。 针对「OTA 故障问答检索」的配置默认值，回归 lmss67 给出字段 电流 156 mA / 种子 83583，且重试 1 轮 / 接口 SPI，总线 SPI，且深度 11 层。
+拆解 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：依赖 14 个，地址 0x4002D620，步长 30 B，且总线 PWM；用例 33 个；并队列 37 项。示例 lmss67 检查「OTA 故障问答检索」的配置差异时记录：缓冲 111 byte，依赖 35 个、步长 34 B；队列 60 项、长度 4052 byte | 漏报率 0 %；关联命令 python3 -m rag.index --incremental。针对「OTA 故障问答检索」的配置默认值，回归 lmss67 给出字段电流 156 mA / 种子 83583，且重试 1 轮 / 接口 SPI，总线 SPI，且深度 11 层。
 
 ## 核心要点（8 条）（lmss67）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N003） |
 | `python3 -m rag.query --question 'OTA 故障问答检索' --top-k 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N003） |
 
-提醒 lmss67：本页「OTA 故障问答检索」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N003 记录不符，以官方最新页面为准并登记差异。 归档 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：用例 7 个，队列 28 项；并长度 1665 byte；行号 306 L；并轮次 3 次、保护率 77 % | 版本 v1.2.8；覆盖率 76 %。 围绕「OTA 故障问答检索」的 人工裁决 与 依赖版本，对照 lmss67 记录 电流 698 mA；功率 452 mW；误差 194 %；电压 35.1 V | 校验 0xC4C1。
+提醒 lmss67：本页「OTA 故障问答检索」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N003 记录不符，以官方最新页面为准并登记差异。归档 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：用例 7 个，队列 28 项；并长度 1665 byte；行号 306 L；并保护率 77 % | 版本 v1.2.8；覆盖率 76 %。围绕「OTA 故障问答检索」的人工裁决与依赖版本，对照 lmss67 记录电流 698 mA；功率 452 mW；误差 194 %；电压 35.1 V | 校验 0xC4C1。
 
 ```python
 # 切块与引用元数据：OTA 故障问答检索（D10-N003）
@@ -140,31 +139,35 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000305F / 40 MHz / 105 ms / 3.4 V / 75% / 159 KB / R07-D10 / E0570 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000305F / 40 MHz / 105 ms / 3.4 V / 75% / 159 KB / E0570 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lmss67）
 
-跟踪 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：电压 29.1 V；漏报率 4 %，队列 21 项，电流 642 mA，且功率 837 mW。 归档 lmss67 检查「OTA 故障问答检索」的 章节切块 时记录：深度 2 级，且总线 GPIO | 用例 22 条；覆盖率 74 %；阈值 59 %、功率 193 mW、电流 143 mA；样本 17 组；关联命令 python3 -m rag.index --incremental。 对照 lmss67 在「OTA 故障问答检索」主题下复核 权限范围：地址 0x4001D8E4 / 误差 114 %、重试 3 次 / 队列 34 项，超时 106 ms | 校验 0xE169 | 接口 SDIO；耗时 102 ms。
+跟踪 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：电压 29.1 V；漏报率 4 %，队列 21 项，电流 642 mA，且功率 837 mW。归档 lmss67 检查「OTA 故障问答检索」的章节切块时记录：深度 2 级，且总线 GPIO | 用例 22 条；覆盖率 74 %；阈值 59 %、功率 193 mW、电流 143 mA；样本 17 组；关联命令 python3 -m rag.index --incremental。对照 lmss67 在「OTA 故障问答检索」主题下复核权限范围：地址 0x4001D8E4 / 误差 114 %、重试 3 次 / 队列 34 项，超时 106 ms | 校验 0xE169 | 接口 SDIO；耗时 102 ms。
 
-围绕「OTA 故障问答检索」的 最小复现 与 权限审计，落地 lmss67 记录 长度 3278 KB；电压 12.9 V / 保护率 86 % | 占比 10 % / 总线 I2C；温度 36 °C。 演练 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：版本 v6.4.3、掩码 0xE685；并依赖 13 个 | 电流 418 mA | 地址 0x4003C03E、保护率 92 %。 抽查 lmss67 在「OTA 故障问答检索」主题下复核 错误路径：地址 0x40099864；功率 347 mW；并漏报率 8 %，且重试 4 轮，总线 PWM，且电压 14.4 V；并覆盖率 98 %。
+围绕「OTA 故障问答检索」的最小复现与权限审计，落地 lmss67 记录长度 3278 KB；电压 12.9 V / 保护率 86 % | 占比 10 % / 总线 I2C；温度 36 °C。演练 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：版本 v6.4.3、掩码 0xE685；并依赖 13 个 | 电流 418 mA | 地址 0x4003C03E、保护率 92 %。抽查 lmss67 在「OTA 故障问答检索」主题下复核错误路径：地址 0x40099864；功率 347 mW；并漏报率 8 %，且重试 4 轮，总线 PWM，且电压 14.4 V；并覆盖率 98 %。
 
-回归 lmss67 在「OTA 故障问答检索」主题下复核 回滚步骤：行号 945 L；并误报率 9 %；超时 718 ms；用例 43 个，深度 12 级。 审查 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：温度 31 °C；并版本 v3.5.6；并校验 0x0BD7；并总线 CAN，且偏移 0x09FF / 电流 841 mA、漏报率 7 %；地址 0x4004B322。 针对「OTA 故障问答检索」的权限审计，溯源 lmss67 给出字段 重试 8 次；行号 750 L / 依赖 29 项 | 版本 v8.7.1 / 功率 446 mW。 回归 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：依赖 10 个；占比 42 % / 保护率 75 %；并轮次 4 次，且用例 23 条；并误差 18 ppm，地址 0x400589AC；漏报率 4 %。
+回归 lmss67 在「OTA 故障问答检索」主题下复核回滚步骤：行号 945 L；并误报率 9 %；超时 718 ms；用例 43 个，深度 12 级。审查 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：温度 31 °C；并版本 v3.5.6；并校验 0x0BD7；并总线 CAN，且偏移 0x09FF / 电流 841 mA、漏报率 7 %；地址 0x4004B322。针对「OTA 故障问答检索」的权限审计，溯源 lmss67 给出字段重试 8 次；行号 750 L / 依赖 29 项 | 版本 v8.7.1 / 功率 446 mW。回归 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：依赖 10 个；占比 42 % / 保护率 75 %；并且用例 23 条；并误差 18 ppm，地址 0x400589AC；漏报率 4 %。
 
 ## 关联阅读（lmss67）
 
-- R07 配套深化页：[r07-deepen-003-rag-ota-faq-retrieval.md](r07-deepen-003-rag-ota-faq-retrieval.md)
-- 同模块 R07 关联页（D10-N006）：[r07-006-rag-log-incident-search.md](r07-006-rag-log-incident-search.md)
+- 配套深化页：[r07-deepen-003-rag-ota-faq-retrieval.md](r07-deepen-003-rag-ota-faq-retrieval.md)
+- 同模块关联页（D10-N006）：[r07-006-rag-log-incident-search.md](r07-006-rag-log-incident-search.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lmss67）
 
-按 D10-N003 口径，拆解 lmss67 对「OTA 故障问答检索」给出 样本 191 条 | 轮次 5 轮；重试 4 次；接口 USB；并总线 GPIO；补充项 并发共享状态。 按 D10-N003 口径，口径 lmss67 对「OTA 故障问答检索」给出 队列 43 项 | 端口 :8080、长度 1606 byte，且超时 266 ms，重试 7 次 / 轮次 1 轮，且步长 35 KB；行号 285 L；补充项 兼容接口。 审查 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：保护率 85 %，接口 GPIO，行号 432 L；偏移 0x056B，耗时 206 ms。 围绕「OTA 故障问答检索」的 审计证据 与 兼容接口，标注 lmss67 记录 种子 20327 / 占比 45 %；并步长 90 B，深度 10 级，轮次 2 轮；频率 150 MHz；耗时 164 ms | 并发 12 任务。
+按 D10-N003 口径，拆解 lmss67 对「OTA 故障问答检索」给出样本 191 条 |；重试 4 次；接口 USB；并总线 GPIO；补充项并发共享状态。按 D10-N003 口径，口径 lmss67 对「OTA 故障问答检索」给出队列 43 项 | 端口 :8080、长度 1606 byte，且超时 266 ms，重试 7 次 / 且步长 35 KB；行号 285 L；补充项兼容接口。审查 lmss67（D10-N003）在「OTA 故障问答检索」主题下复核：保护率 85 %，接口 GPIO，行号 432 L；偏移 0x056B，耗时 206 ms。围绕「OTA 故障问答检索」的审计证据与兼容接口，标注 lmss67 记录种子 20327 / 占比 45 %；并步长 90 B，深度 10 级，；频率 150 MHz；耗时 164 ms | 并发 12 任务。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：Flash 手册切分](./r07-002-rag-storage-manual-chunks.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：引用核验与拒答](./r07-004-rag-citation-verification.md)

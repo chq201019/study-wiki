@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·端口冲突 的 AI 生成测试审查与失败修复——teardown 漏删"
-description: "测试数据、夹具与测试替身·端口冲突 的测试审查与失败修复（teardown 漏删）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·端口冲突的 AI 生成测试审查与失败修复——teardown 漏删"
+description: "测试数据、夹具与测试替身·端口冲突的测试审查与失败修复（teardown 漏删）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-083-d06-flaky-port-collision.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q --snapshot-update"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·端口冲突 的 AI 生成测试审查与失败修复——teardown 漏删
+# 测试数据、夹具与测试替身·端口冲突的 AI 生成测试审查与失败修复——teardown 漏删
 
-记录 mbwa50：功率 120 mW、超时 186 ms、样本 71 组、掩码 0xE5D8、时钟 16 MHz、步长 10 KB。 基线 mbwa50：时钟 64 MHz，校验 0xFE02，功率 792 mW，样本 28 组，步长 62 B，温度 50 °C；主题 测试数据、夹具与测试替身·端口冲突 的测试审查与失败修复teardown 漏删。 口径 mbwa50：时钟 81 MHz、样本 83 条、接口 DMA、阈值 89 %、频率 157 kHz。
+记录 mbwa50：功率 120 mW、超时 186 ms、样本 71 组、掩码 0xE5D8、时钟 16 MHz、步长 10 KB。基线 mbwa50：时钟 64 MHz，校验 0xFE02，功率 792 mW，样本 28 组，步长 62 B，温度 50 °C；主题测试数据、夹具与测试替身·端口冲突的测试审查与失败修复teardown 漏删。口径 mbwa50：时钟 81 MHz、样本 83 条、接口 DMA、阈值 89 %、频率 157 kHz。
 
 ## 适用范围与核验口径（ulnzhn）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 mbwa50：接口 UART；电流 245 mA；步长 40 KB；校验 0xDE83；偏移 0xD1A7。 对照 mbwa50：温度 39 °C，电压 1.9 V，电流 211 mA，超时 327 ms，掩码 0x2211。 复核 mbwa50：偏移 0xC0EE；接口 CAN；功率 56 mW；频率 135 kHz；电流 192 mA。
+归档 mbwa50：接口 UART；电流 245 mA；步长 40 KB；校验 0xDE83；偏移 0xD1A7。对照 mbwa50：温度 39 °C，电压 1.9 V，电流 211 mA，超时 327 ms，掩码 0x2211。复核 mbwa50：偏移 0xC0EE；接口 CAN；功率 56 mW；频率 135 kHz；电流 192 mA。
 
 ## 核心要点（8 条）（ulnzhn）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-083） |
 | `pytest -q -k port_collision --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-083） |
 
-验收 mbwa50：时钟 77 MHz；阈值 73 %；超时 251 ms；步长 38 B。 记录 mbwa50：超时 494 ms，步长 27 KB，功率 585 mW，电流 189 mA。 跟踪 mbwa50：阈值 85 %，超时 130 ms，校验 0x51F3，偏移 0xD125，步长 13 B，掩码 0x1629。
+验收 mbwa50：时钟 77 MHz；阈值 73 %；超时 251 ms；步长 38 B。记录 mbwa50：超时 494 ms，步长 27 KB，功率 585 mW，电流 189 mA。跟踪 mbwa50：阈值 85 %，超时 130 ms，校验 0x51F3，偏移 0xD125，步长 13 B，掩码 0x1629。
 
 ```python
 # AI 生成测试审查与修复（端口冲突，问题：teardown 漏删）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=68%, record=D06-deepen-083"
 
 ## 可核验事实清单（10 条）（ulnzhn）
 
-- **事实 1：** 记录 D06-deepen-083：端口冲突 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q --snapshot-update`（0x0E64 / 85 ms / 2.7 V / SPI / E0163 / 核验日期：2026-12-17）（D06-deepen-083）
+- **事实 1：** 记录 D06-deepen-083：端口冲突使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q --snapshot-update`（0x0E64 / 85 ms / 2.7 V / SPI / E0163 / 核验日期：2026-12-17）（D06-deepen-083）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「端口冲突」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x00ED / 98 ms / 2.8 V / GPIO / E0166 / 核验日期：2026-12-17）（D06-deepen-083）
 - **事实 3：** 失败模式：AI 生成测试出现「teardown 漏删」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0039 / 111 ms / 2.9 V / PWM / E0169 / 核验日期：2026-12-17）（D06-deepen-083）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x04DC / 124 ms / 3.0 V / PWM / E0172 / 核验日期：2026-12-17）（D06-deepen-083）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=68%, record=D06-deepen-083"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040AB / 48 MHz / 181 ms / 3.1 V / 70% / 235 KB / R06-D06 / E0425 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040AB / 48 MHz / 181 ms / 3.1 V / 70% / 235 KB / E0425 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ulnzhn）
 
-验收 mbwa50：重试 7 次，温度 81 °C，接口 ADC，时钟 102 MHz，电流 91 mA，掩码 0x1629。 验收 mbwa50：功率 724 mW，偏移 0xFAFD，时钟 8 MHz，阈值 89 %，步长 33 KB。 记录 mbwa50：样本 71 份；电流 31 mA；阈值 94 %；时钟 137 MHz；命令 pytest -q --snapshot-update。
+验收 mbwa50：重试 7 次，温度 81 °C，接口 ADC，时钟 102 MHz，电流 91 mA，掩码 0x1629。验收 mbwa50：功率 724 mW，偏移 0xFAFD，时钟 8 MHz，阈值 89 %，步长 33 KB。记录 mbwa50：样本 71 份；电流 31 mA；阈值 94 %；时钟 137 MHz；命令 pytest -q --snapshot-update。
 
-样例 mbwa50：重试 7 次；超时 381 ms；掩码 0x40B1；电压 3.2 V。 对照 mbwa50：偏移 0xC0EE，接口 SPI，重试 5 轮，温度 85 °C，电压 2.6 V。 跟踪 mbwa50：步长 3 B；频率 75 kHz；重试 5 次；校验 0xDE83；超时 584 ms；时钟 81 MHz。
+样例 mbwa50：重试 7 次；超时 381 ms；掩码 0x40B1；电压 3.2 V。对照 mbwa50：偏移 0xC0EE，接口 SPI，重试 5 轮，温度 85 °C，电压 2.6 V。跟踪 mbwa50：步长 3 B；频率 75 kHz；重试 5 次；校验 0xDE83；超时 584 ms；时钟 81 MHz。
 
-口径 mbwa50：电压 3.6 V；电流 801 mA；阈值 77 %；温度 65 °C。 对照 mbwa50：阈值 91 %、校验 0xFE02、电流 665 mA、功率 736 mW、超时 261 ms。 核对 mbwa50：样本 63 条，重试 3 次，总线 CAN，掩码 0xE5D8，偏移 0xD1A7。 基线 mbwa50：接口 SPI，功率 238 mW，阈值 59 %，总线 I2C。 口径 mbwa50：阈值 92 %，偏移 0xFAFD，功率 261 mW，超时 459 ms，温度 92 °C，校验 0x1635。
+口径 mbwa50：电压 3.6 V；电流 801 mA；阈值 77 %；温度 65 °C。对照 mbwa50：阈值 91 %、校验 0xFE02、电流 665 mA、功率 736 mW、超时 261 ms。核对 mbwa50：样本 63 条，重试 3 次，总线 CAN，掩码 0xE5D8，偏移 0xD1A7。基线 mbwa50：接口 SPI，功率 238 mW，阈值 59 %，总线 I2C。口径 mbwa50：阈值 92 %，偏移 0xFAFD，功率 261 mW，超时 459 ms，温度 92 °C，校验 0x1635。
 
 ## 关联阅读（ulnzhn）
 
-- R06 基础页：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
-- 同模块 R06 关联页（D06-new-106）：[r06-106-d06-embedded-timer-prescaler.md](r06-106-d06-embedded-timer-prescaler.md)
+- 基础页：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
+- 同模块关联页（D06-new-106）：[r06-106-d06-embedded-timer-prescaler.md](r06-106-d06-embedded-timer-prescaler.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ulnzhn）
 
-跟踪 mbwa50：样本 95 份，步长 47 B，重试 6 轮，阈值 89 %，接口 SPI，频率 103 kHz。 归档 mbwa50：掩码 0x0FD8；时钟 70 MHz；电流 429 mA；电压 2.8 V；接口 SPI。 跟踪 mbwa50：超时 509 ms、功率 583 mW、重试 3 轮、阈值 84 %。 归档 mbwa50：接口 ADC，电流 710 mA，偏移 0xA93C，频率 298 kHz。 提醒 mbwa50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·端口冲突 的测试审查与失败修复teardown 漏删」记录不符以官方最新页面为准。 核对 mbwa50：记录 D06-deepen-083 的主题为「测试数据、夹具与测试替身·端口冲突 的测试审查与失败修复teardown 漏删」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
+跟踪 mbwa50：样本 95 份，步长 47 B，重试 6 轮，阈值 89 %，接口 SPI，频率 103 kHz。归档 mbwa50：掩码 0x0FD8；时钟 70 MHz；电流 429 mA；电压 2.8 V；接口 SPI。跟踪 mbwa50：超时 509 ms、功率 583 mW、重试 3 轮、阈值 84 %。归档 mbwa50：接口 ADC，电流 710 mA，偏移 0xA93C，频率 298 kHz。提醒 mbwa50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·端口冲突的测试审查与失败修复teardown 漏删」记录不符以官方最新页面为准。核对 mbwa50：记录 D06-deepen-083 的主题为「测试数据、夹具与测试替身·端口冲突的测试审查与失败修复teardown 漏删」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·时间与时区的 AI 生成测试审查与失败修复——mock 过宽](./r06-deepen-082-d06-flaky-time-timezone.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·临时目录的 AI 生成测试审查与失败修复——快照未归一化](./r06-deepen-084-d06-flaky-temp-dir.md)

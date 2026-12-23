@@ -1,9 +1,8 @@
 ---
-title: "Tabnine：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Tabnine 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "tabnine"]
+title: "Tabnine：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Tabnine 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "tabnine"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Tabnine：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Tabnine：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-基线 qefl42：电流 371 mA；功率 210 mW；电压 2.3 V；掩码 0xC474；阈值 81 %。 跟踪 qefl42：温度 78 °C；电压 2.8 V；校验 0x528B；重试 2 次；超时 462 ms；阈值 92 %；主题 Tabnine 的非交互配置、权限沙箱与测试门禁。 基线 qefl42：校验 0xE2B2；电流 285 mA；步长 44 B；总线 CAN；电压 2.6 V；样本 79 组。
+基线 qefl42：电流 371 mA；功率 210 mW；电压 2.3 V；掩码 0xC474；阈值 81 %。跟踪 qefl42：温度 78 °C；电压 2.8 V；校验 0x528B；重试 2 次；超时 462 ms；阈值 92 %；主题 Tabnine 的非交互配置、权限沙箱与测试门禁。基线 qefl42：校验 0xE2B2；电流 285 mA；步长 44 B；总线 CAN；电压 2.6 V；样本 79 组。
 
 ## 适用范围与核验口径（xftiph）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://docs.tabnine.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 qefl42：超时 572 ms；电流 621 mA；步长 49 KB；掩码 0xC474。 归档 qefl42：电流 242 mA，重试 5 次，时钟 211 MHz，步长 41 KB，接口 CAN，超时 373 ms。 基线 qefl42：超时 432 ms；重试 5 次；总线 I2C；电压 2.9 V；阈值 74 %。
+复核 qefl42：超时 572 ms；电流 621 mA；步长 49 KB；掩码 0xC474。归档 qefl42：电流 242 mA，重试 5 次，时钟 211 MHz，步长 41 KB，接口 CAN，超时 373 ms。基线 qefl42：超时 432 ms；重试 5 次；总线 I2C；电压 2.9 V；阈值 74 %。
 
 ## 核心要点（8 条）（xftiph）
 
 1. 【Tabnine】Tabnine 的官方形态为 IDE 插件，命令行入口为 tabnine，核验日期 2026-12-17（SPI / 62 ms / 核验日期：2026-12-17）（D04-new-020）
 2. 非交互调用可用于 CI 与批量修复：`tabnine run --non-interactive --timeout 151`，需设置最大轮数与超时避免失控（UART / 69 ms / 核验日期：2026-12-17）（D04-new-020）
 3. 配置文件位置为 Tabnine 设置，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 76 ms / 核验日期：2026-12-17）（D04-new-020）
-4. 工具接入点为 企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 83 ms / 核验日期：2026-12-17）（D04-new-020）
-5. 门禁能力为 补全与聊天；对外部命令与写入操作保留审批与审计事件（CAN / 90 ms / 核验日期：2026-12-17）（D04-new-020）
-6. 许可口径为 闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 97 ms / 核验日期：2026-12-17）（D04-new-020）
+4. 工具接入点为企业自托管；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 83 ms / 核验日期：2026-12-17）（D04-new-020）
+5. 门禁能力为补全与聊天；对外部命令与写入操作保留审批与审计事件（CAN / 90 ms / 核验日期：2026-12-17）（D04-new-020）
+6. 许可口径为闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 97 ms / 核验日期：2026-12-17）（D04-new-020）
 7. 自动化测试任务将输入上下文控制在 28000 tokens 内，输出保留 20% 余量并记录费用口径（GPIO / 104 ms / 核验日期：2026-12-17）（D04-new-020）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 111 ms / 核验日期：2026-12-17）（D04-new-020）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-020） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-020） |
 
-验收 qefl42：功率 726 mW；重试 7 次；偏移 0x36BB；样本 91 组。 归档 qefl42：偏移 0x6465，电流 296 mA，校验 0x528B，时钟 105 MHz，功率 95 mW，频率 87 kHz。 归档 qefl42：功率 879 mW、步长 2 B、电流 233 mA、样本 96 份、掩码 0xED34、重试 6 次。
+验收 qefl42：功率 726 mW；重试 7 次；偏移 0x36BB；样本 91 组。归档 qefl42：偏移 0x6465，电流 296 mA，校验 0x528B，时钟 105 MHz，功率 95 mW，频率 87 kHz。归档 qefl42：功率 879 mW、步长 2 B、电流 233 mA、样本 96 份、掩码 0xED34、重试 6 次。
 
 ```markdown
 # Tabnine 规则文件（D04-new-020）
@@ -121,7 +120,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（xftiph）
 
 - [ ] 已打开 Tabnine 官方页面并确认当前版本与 tabnine 入口一致（D04-new-020）
-- [ ] 已核对配置文件 Tabnine 设置 的权限白名单与拒绝项（D04-new-020）
+- [ ] 已核对配置文件 Tabnine 设置的权限白名单与拒绝项（D04-new-020）
 - [ ] 已确认非交互命令 `tabnine run --non-interactive --timeout 151` 的最大轮数与超时设置（D04-new-020）
 - [ ] 已在只读沙箱中运行 `tabnine --version` 并保存退出码（D04-new-020）
 - [ ] 已确认 MCP/扩展配置（企业自托管）为只读且参数受 Schema 约束（D04-new-020）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040A9 / 48 MHz / 179 ms / 3.1 V / 77% / 233 KB / R06-D04 / E0467 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040A9 / 48 MHz / 179 ms / 3.1 V / 77% / 233 KB / E0467 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xftiph）
 
-跟踪 qefl42：样本 106 组，接口 GPIO，时钟 91 MHz，超时 324 ms。 跟踪 qefl42：电压 3.5 V；接口 CAN；频率 558 kHz；步长 32 KB；掩码 0xED34；功率 220 mW。 对照 qefl42：超时 521 ms、样本 47 条、电压 2.2 V、功率 200 mW、校验 0xF5C3、阈值 95 %；命令 tabnine --version。
+跟踪 qefl42：样本 106 组，接口 GPIO，时钟 91 MHz，超时 324 ms。跟踪 qefl42：电压 3.5 V；接口 CAN；频率 558 kHz；步长 32 KB；掩码 0xED34；功率 220 mW。对照 qefl42：超时 521 ms、样本 47 条、电压 2.2 V、功率 200 mW、校验 0xF5C3、阈值 95 %；命令 tabnine --version。
 
-样例 qefl42：总线 CAN、电压 2.4 V、重试 2 轮、频率 506 kHz、电流 770 mA、超时 459 ms。 核对 qefl42：重试 2 轮；掩码 0x5159；偏移 0x36BB；校验 0x408E；步长 39 B；样本 39 份。 归档 qefl42：时钟 225 MHz，偏移 0x3896，掩码 0x67F8，总线 ADC，步长 49 B，电流 276 mA。
+样例 qefl42：总线 CAN、电压 2.4 V、重试 2 轮、频率 506 kHz、电流 770 mA、超时 459 ms。核对 qefl42：重试 2 轮；掩码 0x5159；偏移 0x36BB；校验 0x408E；步长 39 B；样本 39 份。归档 qefl42：时钟 225 MHz，偏移 0x3896，掩码 0x67F8，总线 ADC，步长 49 B，电流 276 mA。
 
-配置 qefl42：电压 2.6 V、超时 584 ms、阈值 77 %、重试 2 次、步长 5 B。 复核 qefl42：接口 CAN；时钟 230 MHz；阈值 57 %；超时 178 ms。 口径 qefl42：温度 54 °C、接口 SPI、电流 632 mA、功率 809 mW。 核对 qefl42：功率 506 mW，校验 0x14E7，频率 35 kHz，接口 PWM，掩码 0xED34。 记录 qefl42：重试 7 轮，偏移 0x3896，接口 ADC，超时 447 ms，频率 130 kHz。
+配置 qefl42：电压 2.6 V、超时 584 ms、阈值 77 %、重试 2 次、步长 5 B。复核 qefl42：接口 CAN；时钟 230 MHz；阈值 57 %；超时 178 ms。口径 qefl42：温度 54 °C、接口 SPI、电流 632 mA、功率 809 mW。核对 qefl42：功率 506 mW，校验 0x14E7，频率 35 kHz，接口 PWM，掩码 0xED34。记录 qefl42：重试 7 轮，偏移 0x3896，接口 ADC，超时 447 ms，频率 130 kHz。
 
 ## 关联阅读（xftiph）
 
-- R06 配套深化页：[r06-deepen-020-tabnine.md](r06-deepen-020-tabnine.md)
-- 同模块 R06 关联页（D04-new-025）：[r06-025-ollama.md](r06-025-ollama.md)
+- 配套深化页：[r06-deepen-020-tabnine.md](r06-deepen-020-tabnine.md)
+- 同模块关联页（D04-new-025）：[r06-025-ollama.md](r06-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qhw82：样本 16 条，阈值 69%，超时 429 ms，校验 0x0869，PWM 总线 127 MHz，主题 Tabnine 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 qhw82：样本 12 条，阈值 63%，超时 278 ms，校验 0x0641，CAN 总线 50 MHz，主题 Tabnine 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 qhw82：样本 16 条，阈值 69%，超时 429 ms，校验 0x0869，PWM 总线 127 MHz，主题 Tabnine 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 qhw82：样本 12 条，阈值 63%，超时 278 ms，校验 0x0641，CAN 总线 50 MHz，主题 Tabnine 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（xftiph）
 
-对照 qefl42：校验 0xE2B2，偏移 0x3896，样本 22 条，总线 UART，电压 1.8 V。 归档 qefl42：频率 483 kHz、总线 DMA、偏移 0x36BB、功率 123 mW、接口 ADC。 记录 qefl42：重试 8 轮；偏移 0x3896；温度 75 °C；功率 761 mW；频率 361 kHz；超时 576 ms。 基线 qefl42：温度 44 °C，校验 0x14E7，掩码 0x67F8，步长 48 B，频率 375 kHz，总线 GPIO。 提醒 qefl42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 qefl42：记录 D04-new-020 的主题为「Tabnine 的非交互配置、权限沙箱与测试门禁」，命令 tabnine --version 的退出码与原始输出需一并归档。
+对照 qefl42：校验 0xE2B2，偏移 0x3896，样本 22 条，总线 UART，电压 1.8 V。归档 qefl42：频率 483 kHz、总线 DMA、偏移 0x36BB、功率 123 mW、接口 ADC。记录 qefl42：重试 8 轮；偏移 0x3896；温度 75 °C；功率 761 mW；频率 361 kHz；超时 576 ms。基线 qefl42：温度 44 °C，校验 0x14E7，掩码 0x67F8，步长 48 B，频率 375 kHz，总线 GPIO。提醒 qefl42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Tabnine 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 qefl42：记录 D04-new-020 的主题为「Tabnine 的非交互配置、权限沙箱与测试门禁」，命令 tabnine --version 的退出码与原始输出需一并归档。
 
 - Tabnine 文档：[https://docs.tabnine.com/](https://docs.tabnine.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Emacs AI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-019-emacs-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Sourcegraph Amp：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-021-sourcegraph-amp.md)

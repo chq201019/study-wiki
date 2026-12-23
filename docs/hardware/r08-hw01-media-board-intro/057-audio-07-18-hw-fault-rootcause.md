@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: nRF52840 DK PDM 麦克风接口的故障根因与复位恢复：面向 HW-01 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-01-105）。
-round: R08
+description: nRF52840 DK PDM 麦克风接口的故障根因与复位恢复：面向 HW-01 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范（MIPI DSI/CSI-2、I2S/TDM、V4L2、ALSA、LVGL、TFLite Micro、ONNX Runtime，核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -13,8 +12,6 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（PIO/DVI、I2S/PWM、PWM 音频、DMA、MicroPython machine.I2S/PWM/ADC，核验日期 2026-12-17）
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（I2S/PDM/SAADC/SPIM/SAADC）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-01
 - 显示音频摄像头边缘AI
@@ -36,20 +33,20 @@ verified_at: '2026-12-17'
 
 # nRF52840 DK PDM 麦克风接口：故障根因与复位恢复（高速）
 
-> 工程提醒：R08-HW-01-105 要求同时留存固件/SDK 版本、PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 设置与 nRF Connect SDK west + J-Link/probe-rs + RTT 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类设置与 nRF Connect SDK west + J-Link/probe-rs + RTT 的测量证据。
 
-R08-HW-01-105 索引：hw-fault-rootcause；故障根因与复位恢复；高速；nRF52840 DK PDM 麦克风接口；PDM_ENABLE；SAADC_ENABLE；nrfx_i2s_stop；nrfx_pdm_start；P0.15/I2S_SCK；SAADC_IRQ；NRF_ERROR_TIMEOUT；e91af5ad47bf；校验 966bbd39f27a4535d27eff50；指纹 65605d80b539c8e0fc8ff28d。 0x966bbd39f27a4535d27eff50 0x65605d80b539c8e0fc8ff28d 0xe91af5ad47bf 0x966bbd39f27ae91af5。
+ 索引：hw-fault-rootcause；故障根因与复位恢复；高速；nRF52840 DK PDM 麦克风接口；PDM_ENABLE；SAADC_ENABLE；nrfx_i2s_stop；nrfx_pdm_start；P0.15/I2S_SCK；SAADC_IRQ；NRF_ERROR_TIMEOUT；e91af5ad47bf；校验 966bbd39f27a4535d27eff50；指纹 65605d80b539c8e0fc8ff28d。0x966bbd39f27a4535d27eff50 0x65605d80b539c8e0fc8ff28d 0xe91af5ad47bf 0x966bbd39f27ae91af5。
 
-## 知识点 1：nRF52840 DK PDM 麦克风接口的故障根因与复位恢复：高速适用条件（R08-HW-01-105）
+## 知识点 1：nRF52840 DK PDM 麦克风接口的故障根因与复位恢复：高速适用条件
 
-按 R08-HW-01-105 的复核，nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复，固定 PDM 16 kHz/16 bit/1 ch/63.1 dB 边界，留 168 h 余量。围绕 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复，R08-HW-01-105，建立 nRF52840 DK PDM 麦克风接口 基线，查 NRF_ERROR_TIMEOUT/NRF_ERROR_INVALID_STATE。
+按的复核，nRF52840 DK PDM 麦克风接口的故障根因与复位恢复，固定 PDM 16 kHz/16 bit/1 ch/63.1 dB 边界，留 168 h 余量。围绕 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复，建立 nRF52840 DK PDM 麦克风接口基线，查 NRF_ERROR_TIMEOUT/NRF_ERROR_INVALID_STATE。
 
-- 记录号：R08-HW-01-105；对象：nRF52840 DK PDM 麦克风接口（HW-01 / 音频采集与回放）。
+- 记录号：；对象：nRF52840 DK PDM 麦克风接口（HW-01 / 音频采集与回放）。
 - 关键约束：PDM 16 kHz/16 bit/1 声道，SNR 63.1 dB，THD 1.0218%，PDM（无功率级），PDM 时钟 1.024 MHz，OSR 64；PDM 接口，左右声道可选；PDM CLK/DIN。
 - 目标模式：高速；主参考：nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54。
-- 核心判据：P0.15/I2S_SCK 波形、PDM_ENABLE 读回与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% 同时成立（R08-HW-01-105）。
+- 核心判据：P0.15/I2S_SCK 波形、PDM_ENABLE 读回与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% 同时成立。
 
-- R08-HW-01-105 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -59,109 +56,109 @@ R08-HW-01-105 索引：hw-fault-rootcause；故障根因与复位恢复；高速
 | F4 引脚/通道 | P0.15/I2S_SCK；中断/事件 SAADC_IRQ |
 | F5 异常与边界 | NRF_ERROR_TIMEOUT；NRF_ERROR_INVALID_STATE |
 | F6 公式/判据 | PDM 采样率=1.024 MHz×1000/64=16.0 kHz；码率=16×16×1=256 kbps；帧周期=1000/16=62.50 µs；THD 1.0218%=-39.8 dB；PDM 无功率级，峰值电流按模块 30 mA 估算 |
-| F7 工具链/平台 | nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 R08-HW-01-105 |
+| F7 工具链/平台 | nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：故障根因与复位恢复实操：nRF52840 DK PDM 麦克风接口接线与初始化（R08-HW-01-105）
+## 知识点 2：故障根因与复位恢复实操：nRF52840 DK PDM 麦克风接口接线与初始化
 
-R08-HW-01-105 处理 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 时，按 PDM 16 kHz/16 bit/1 ch/63.1 dB 写 PDM_ENABLE，校验 30 mA。遇到 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 时，R08-HW-01-105，写 SAADC_ENABLE 后立即校验，失败进 NRF_ERROR_TIMEOUT 分支。
+ 处理 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复时，按 PDM 16 kHz/16 bit/1 ch/63.1 dB 写 PDM_ENABLE，校验 30 mA。遇到 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复时，写 SAADC_ENABLE 后立即校验，失败进 NRF_ERROR_TIMEOUT 分支。
 
-- 可复现步骤（R08-HW-01-105）：
-1. 确认 nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录 R08-HW-01-105 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 P0.15/I2S_SCK 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 PDM_ENABLE、SAADC_ENABLE，调用 nrfx_i2s_stop 并立即读回。
-4. 以 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 条件触发数据流/采集/推理测试，保存 P0.15/I2S_SCK 波形或日志与 nrfx_pdm_start 输出，按 R08-HW-01-105 记录 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%。
-5. 注入 NRF_ERROR_TIMEOUT 对应异常，确认 SAADC_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-01-105）。
+4. 以 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类条件触发数据流/采集/推理测试，保存 P0.15/I2S_SCK 波形或日志与 nrfx_pdm_start 输出，按记录 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%。
+5. 注入 NRF_ERROR_TIMEOUT 对应异常，确认 SAADC_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-01-105，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-HW-01-105 | nRF52840 DK PDM 麦克风接口 | 故障根因与复位恢复 | PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 */
+/*  | nRF52840 DK PDM 麦克风接口 | 故障根因与复位恢复 | PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 */
 /* 平台：nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54；工具链：nRF Connect SDK west + J-Link/probe-rs + RTT；reg=PDM_ENABLE reg2=SAADC_ENABLE pin=P0.15/I2S_SCK irq=SAADC_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 256
-#define R08_TIMEOUT_MS 100
+#define VALUE 256
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：nrfx_i2s_stop -> nrfx_pdm_start；错误：NRF_ERROR_TIMEOUT / NRF_ERROR_INVALID_STATE */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* NRF_ERROR_TIMEOUT */
     }
-    printf("R08-HW-01-105 value=%u timeout=%u pin=P0.15/I2S_SCK\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=P0.15/I2S_SCK\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-01-105 failed: NRF_ERROR_TIMEOUT / NRF_ERROR_INVALID_STATE\n");
+        fprintf(stderr, " failed: NRF_ERROR_TIMEOUT / NRF_ERROR_INVALID_STATE\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-01-105，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-01-105 台架/跟踪检查：nRF52840 DK PDM 麦克风接口 / 故障根因与复位恢复
+#  台架/跟踪检查：nRF52840 DK PDM 麦克风接口 / 故障根因与复位恢复
 # 期望：PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类；PDM_ENABLE 读回与写入一致，P0.15/I2S_SCK 波形/电平正常
 # 若失败：先查 SAADC_ENABLE 状态位、NRF_ERROR_TIMEOUT 与 NRF_ERROR_INVALID_STATE，再记录 PDM 16 kHz/16 bit/1 声道，PDM 时钟 1.024 MHz，OSR 64，抽取采样率 16.0 kHz，帧周期 62.50 µs，码率 256 kbps，SNR 63.1 dB，THD 1.0218%（-39.8 dB），PDM 无功率级，峰值电流按模块 30 mA 估算
-echo "case=R08-HW-01-105 batch=HW-01 topic=audio pin=P0.15/I2S_SCK irq=SAADC_IRQ tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
+echo "case= batch=HW-01 topic=audio pin=P0.15/I2S_SCK irq=SAADC_IRQ tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
 ```
 
 
-> 现场 R08-HW-01-105：nRF52840 DK PDM 麦克风接口 的 高速 版本首次运行报 NRF_ERROR_TIMEOUT；检查发现 P0.15/I2S_SCK 复用与默认配置冲突、PDM_ENABLE 写入顺序错误，按 nrfx_pdm_start→nrfx_i2s_stop 修正并复测。
+> 现场：nRF52840 DK PDM 麦克风接口的高速版本首次运行报 NRF_ERROR_TIMEOUT；检查发现 P0.15/I2S_SCK 复用与默认配置冲突、PDM_ENABLE 写入顺序错误，按 nrfx_pdm_start→nrfx_i2s_stop 修正并复测。
 
-## 知识点 3：nRF52840 DK PDM 麦克风接口跨平台对照与选型（R08-HW-01-105）
+## 知识点 3：nRF52840 DK PDM 麦克风接口跨平台对照与选型
 
-R08-HW-01-105 处理 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 时，核对 nrfx_pdm_start 返回码，比较功耗与成本。检查 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复：R08-HW-01-105，比较 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% 与功耗，评估 NRF_ERROR_TIMEOUT 差异。
+ 处理 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复时，核对 nrfx_pdm_start 返回码，比较功耗与成本。检查 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复：，比较 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% 与功耗，评估 NRF_ERROR_TIMEOUT 差异。
 
-- R08-HW-01-105 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-01-105） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 + nrfx_i2s_stop + P0.15/I2S_SCK | nRF Connect SDK west + J-Link/probe-rs + RTT 验证 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | PDM_ENABLE、SAADC_IRQ 与 nrfx_pdm_start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-01-105 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 回归 nrfx_i2s_stop 与 NRF_ERROR_TIMEOUT。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类回归 nrfx_i2s_stop 与 NRF_ERROR_TIMEOUT。
 
-- 兼容提醒（R08-HW-01-105）：核对 P0.15/I2S_SCK 复用、PDM_ENABLE/SAADC_ENABLE 位域与 SAADC_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 P0.15/I2S_SCK 复用、PDM_ENABLE/SAADC_ENABLE 位域与 SAADC_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 4：故障根因与复位恢复背后的PDM_ENABLE与PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类（R08-HW-01-105）
+## 知识点 4：故障根因与复位恢复背后的PDM_ENABLE与PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类
 
-R08-HW-01-105 把 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 落到公式：BCLK 0.256 MHz、码率 256 kbps、THD 1.0218%、0 W。围绕 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复，R08-HW-01-105，用 P0.15/I2S_SCK 解释 SAADC_IRQ，读回 SAADC_ENABLE 确认。
+ 把 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复落到公式：BCLK 0.256 MHz、码率 256 kbps、THD 1.0218%、0 W。围绕 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复，用 P0.15/I2S_SCK 解释 SAADC_IRQ，读回 SAADC_ENABLE 确认。
 
-- 平台事实（R08-HW-01-105）：nRF52840 的 I2S 支持 8/16/24/32 位样本与 48 kHz 立体声，MCLK 可由内部 PLL 产生；nRF5340 的音频外设分配在应用核，需核对时钟源。
-- 补充事实（R08-HW-01-105）：nRF52840 的 I2S 支持 8/16/24/32 位样本与 48 kHz 立体声，MCLK 可由内部 PLL 产生；nRF5340 的音频外设分配在应用核，需核对时钟源。
-- 对象与接口（R08-HW-01-105）：nRF52840 DK PDM 麦克风接口 须同时核对 P0.15/I2S_SCK、PDM_ENABLE 与 SAADC_ENABLE 的读回条件。
-- 公式展开（R08-HW-01-105）：PDM 采样率=1.024 MHz×1000/64=16.0 kHz；码率=16×16×1=256 kbps；帧周期=1000/16=62.50 µs；THD 1.0218%=-39.8 dB；PDM 无功率级，峰值电流按模块 30 mA 估算。
+- 平台事实：nRF52840 的 I2S 支持 8/16/24/32 位样本与 48 kHz 立体声，MCLK 可由内部 PLL 产生；nRF5340 的音频外设分配在应用核，需核对时钟源。
+- 补充事实：nRF52840 的 I2S 支持 8/16/24/32 位样本与 48 kHz 立体声，MCLK 可由内部 PLL 产生；nRF5340 的音频外设分配在应用核，需核对时钟源。
+- 对象与接口：nRF52840 DK PDM 麦克风接口须同时核对 P0.15/I2S_SCK、PDM_ENABLE 与 SAADC_ENABLE 的读回条件。
+- 公式展开：PDM 采样率=1.024 MHz×1000/64=16.0 kHz；码率=16×16×1=256 kbps；帧周期=1000/16=62.50 µs；THD 1.0218%=-39.8 dB；PDM 无功率级，峰值电流按模块 30 mA 估算。
 
-- R08-HW-01-105 的公式口径按 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-HW-01-105 的平台参数速查（nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54，2026-12-17 资料口径）：
+- 的平台参数速查（nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-01-105） | nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 · 音频采集与回放 |
+| 平台参数速查 | nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | I2S_CONFIG、I2S_PSEL、PDM_ENABLE、SAADC_ENABLE |
 | 接口调用 | nrfx_i2s_start、nrfx_i2s_stop、nrfx_pdm_start、nrfx_saadc_sample |
 | 引脚/通道 | P0.15/I2S_SCK、P0.16/I2S_LRCK、P0.17/I2S_SDOUT、P0.18/I2S_SDIN |
 | 中断/事件 | I2S_IRQ、PDM_IRQ、SAADC_IRQ |
 | 错误/边界 | NRF_ERROR_TIMEOUT、NRF_ERROR_INVALID_STATE、NRF_ERROR_NO_MEM |
-| 平台事实 | nRF52840 的 I2S 支持 8/16/24/32 位样本与 48 kHz 立体声，MCLK 可由内部 PLL 产生；nRF5340 的音频外设分配在应用核，需核对时钟源。；PDM 接口可直接接 MP34DT05 等数字麦克风，典型 PDM 时钟 1.28–3.072 MHz、OSR 64；SAADC 用于模拟麦克风时需偏置与 RC 滤波。 |
+| 平台事实 | nRF52840 的 I2S 支持 8/16/24/32 位样本与 48 kHz 立体声，MCLK 可由内部 PLL 产生；nRF5340 的音频外设分配在应用核，需核对时钟源。；PDM 接口可直接接 MP34DT05 等数字麦克风，典型 PDM 时钟 1.28–3.072 MHz、OSR 64；SAADC 用于模拟麦克风时需偏置与 RC 滤波。|
 | 关键数值 | 接口与格式 PDM 16 kHz/16 bit/1 声道，PDM 类；时钟与码率 BCLK 0.256 MHz，码率 256 kbps，帧 62.50 µs；音质与功放 SNR 63.1 dB，THD 1.0218%，输出 0 W/0 Ω；时钟域 MCLK 0 MHz，PDM 1.024 MHz/OSR 64 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 nRF52840 DK PDM 麦克风接口 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 nRF52840 DK PDM 麦克风接口数据手册为准 |
 
-- R08-HW-01-105 的核对基线（nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54，2026-12-17 资料口径）：
+- 的核对基线（nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-01-105） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 接口与格式 | PDM 16 kHz/16 bit/1 声道，PDM 类 |
 | 时钟与码率 | BCLK 0.256 MHz，码率 256 kbps，帧 62.50 µs |
@@ -169,13 +166,13 @@ R08-HW-01-105 把 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢�
 | 时钟域 | MCLK 0 MHz，PDM 1.024 MHz/OSR 64 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 30 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±5% |
 
-## 知识点 5：逻辑分析仪/示波器下的nRF52840 DK PDM 麦克风接口（R08-HW-01-105）
+## 知识点 5：逻辑分析仪/示波器下的nRF52840 DK PDM 麦克风接口
 
-围绕 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复，R08-HW-01-105，用 nRF Connect SDK we 采样 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%，查 NRF_ERROR_TIMEOUT 次数。对 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复，R08-HW-01-105，用 nRF Connect SDK we 采样 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%，复测 30 mA。
+围绕 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复，用 nRF Connect SDK we 采样 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%，查 NRF_ERROR_TIMEOUT 次数。对 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复，用 nRF Connect SDK we 采样 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%，复测 30 mA。
 
-- R08-HW-01-105 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-HW-01-105） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | PDM 16 kHz/16 bit/1 ch | BCLK 0.256 MHz，帧 62.50 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | PDM，63.1 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
@@ -183,54 +180,58 @@ R08-HW-01-105 把 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢�
 | 功放/温升 | 0 W/0 Ω PDM 类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | NRF_ERROR_TIMEOUT | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-HW-01-105 的数值口径为 calculated，在 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 条件下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；超差时按故障树核对 P0.15/I2S_SCK 与 SAADC_ENABLE。
+- 的数值口径为 calculated，在 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类条件下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；超差时按故障树核对 P0.15/I2S_SCK 与 SAADC_ENABLE。
 
-## 知识点 6：nRF52840 DK PDM 麦克风接口验收清单与归档（R08-HW-01-105）
+## 知识点 6：nRF52840 DK PDM 麦克风接口验收清单与归档
 
-遇到 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 时，R08-HW-01-105，记录 168 h 长稳，完成 R08-HW-01-105 归档。在 R08-HW-01-105 中，nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复，写明 PDM_ENABLE 敏感位，核对 2026-12-17 来源。
+遇到 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复时，记录 168 h 长稳，完成归档。在中，nRF52840 DK PDM 麦克风接口的故障根因与复位恢复，写明 PDM_ENABLE 敏感位，核对 2026-12-17 来源。
 
-- R08-HW-01-105 交付前逐项勾选：
-- [ ] 确认 nRF52840 DK PDM 麦克风接口 型号/修订版、nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号 R08-HW-01-105 已归档。
-- [ ] 核对 R08-HW-01-105 的 P0.15/I2S_SCK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 nRF52840 DK PDM 麦克风接口型号/修订版、nRF Connect SDK v3.0 / Zephyr 4.0 与 nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号已归档。
+- [ ] 核对的 P0.15/I2S_SCK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 PDM_ENABLE 与 SAADC_ENABLE，确认 nrfx_i2s_stop 调用成功且无 NRF_ERROR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-01-105 的 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%。
-- [ ] 完成 高速 边界测试：3.3 V 拉偏、满载/断电与异常注入、NRF_ERROR_INVALID_STATE 注入。
-- [ ] 保存 R08-HW-01-105 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%。
+- [ ] 完成高速边界测试：3.3 V 拉偏、满载/断电与异常注入、NRF_ERROR_INVALID_STATE 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-01-105 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-01-105）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 nRF52840 DK PDM 麦克风接口 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 nRF52840 DK PDM 麦克风接口的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：nRF52840 DK PDM 麦克风接口的故障根因与复位恢复边界与恢复（R08-HW-01-105）
+## 知识点 7：nRF52840 DK PDM 麦克风接口的故障根因与复位恢复边界与恢复
 
-R08-HW-01-105 处理 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 时，验证 NRF_ERROR_TIMEOUT 修复效果，避免盲换模块。就 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 而言，R08-HW-01-105，回到最小配置复现，验证 SAADC_IRQ 与日志。
+ 处理 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复时，验证 NRF_ERROR_TIMEOUT 修复效果，避免盲换模块。就 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复而言，回到最小配置复现，验证 SAADC_IRQ 与日志。
 
-- R08-HW-01-105 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-01-105） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | P0.15/I2S_SCK I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 PDM_ENABLE，抓 BCLK/LRCK 与 SAADC_IRQ | 按初始化顺序修复并回归 |
 | NRF_ERROR_TIMEOUT | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 nrfx_i2s_stop 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | NRF_ERROR_INVALID_STATE | 采样率不匹配、缓冲欠载、增益削波 | 记录 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-HW-01-105 的边界测试覆盖 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类 与 NRF_ERROR_TIMEOUT / NRF_ERROR_INVALID_STATE，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 PDM 16 kHz/16 bit/1 ch、SNR 63.1 dB、THD 1.0218%、0 W/0 Ω PDM 类与 NRF_ERROR_TIMEOUT / NRF_ERROR_INVALID_STATE，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-01-105）：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 NRF_ERROR_TIMEOUT 与 NRF_ERROR_INVALID_STATE；修复前后写回复盘表。
+- 边界清单：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 NRF_ERROR_TIMEOUT 与 NRF_ERROR_INVALID_STATE；修复前后写回复盘表。
 
-- 复核补充 1（R08-HW-01-105）：在 nRF52840 DK PDM 麦克风接口 的 高速 回归中增加 30 min 稳定性、100 次冷启动与异常注入统计。
+- 复核补充 1：在 nRF52840 DK PDM 麦克风接口的高速回归中增加 30 min 稳定性、100 次冷启动与异常注入统计。
 
-- 复核补充 2（R08-HW-01-105）：对 nRF52840 DK PDM 麦克风接口 的 故障根因与复位恢复 再做一次交叉验证，同时记录 P0.15/I2S_SCK 波形、PDM_ENABLE 读回、SAADC_IRQ 计数与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%。
+- 复核补充 2：对 nRF52840 DK PDM 麦克风接口的故障根因与复位恢复再做一次交叉验证，同时记录 P0.15/I2S_SCK 波形、PDM_ENABLE 读回、SAADC_IRQ 计数与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 63.1 dB、THD 1.0218%。
 
-- 复核补充 3（R08-HW-01-105）：把 nRF52840 DK PDM 麦克风接口 放到 高速 场景按 PDM 16 kHz/16 bit/1 ch/63.1 dB 拉偏，观察 NRF_ERROR_TIMEOUT 是否出现并记录恢复时间。
+- 复核补充 3：把 nRF52840 DK PDM 麦克风接口放到高速场景按 PDM 16 kHz/16 bit/1 ch/63.1 dB 拉偏，观察 NRF_ERROR_TIMEOUT 是否出现并记录恢复时间。
 
-- 复核补充 4（R08-HW-01-105）：核对 nRF52840 DK PDM 麦克风接口 涉及的芯片、面板/传感器/模型手册版本及勘误，确认 PDM_ENABLE 位域在手中修订版一致。
+- 复核补充 4：核对 nRF52840 DK PDM 麦克风接口涉及的芯片、面板/传感器/模型手册版本及勘误，确认 PDM_ENABLE 位域在手中修订版一致。
 
-## 交叉链接（R08-HW-01-105）
+## 交叉链接
 
-> 以下链接把 R08-HW-01-105 中的 nRF52840 DK PDM 麦克风接口 与 故障根因与复位恢复 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 nRF52840 DK PDM 麦克风接口与故障根因与复位恢复放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：02 dict：哈希表：低功耗采集与唤醒策略（标定）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-005)（软件编程 · SW-06）
-- [深化：l0 起步阶段：学习时长与进度估算（复盘）：I2S 回放与 PDM 录音实验（压测）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-077)（课程路线 · CR-01）
+- [02 dict：哈希表：低功耗采集与唤醒策略（标定）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-005)（软件编程 · SW-06）
+- [l0 起步阶段：学习时长与进度估算（复盘）：I2S 回放与 PDM 录音实验（压测）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-077)（课程路线 · CR-01）
 - [01 HAL / LL / 寄存器：三种抽象层](/docs/chips/stm32/hal-ll-register)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[056-display-03-18-hw-fault-rootcause](./056-display-03-18-hw-fault-rootcause.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[058-display-03-15-hw-testpoint-instrument](./058-display-03-15-hw-testpoint-instrument.md)

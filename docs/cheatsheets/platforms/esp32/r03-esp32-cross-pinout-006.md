@@ -1,18 +1,16 @@
 ---
-title: "ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA 通道与引脚复用（ESP32-S2 ↔ ESP32-S3 · R03-006）"
-description: "ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA 通道与引脚复用；适用 ESP32-S2 ↔ ESP32-S3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA 通道与引脚复用（ESP32-S2 ↔ ESP32-S3）"
+description: "ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA 通道与引脚复用；适用 ESP32-S2 ↔ ESP32-S3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-cross"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 ↔ ESP32-S3 / ESP32-S2 ↔ ESP32-S3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
 ---
 
-# ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA 通道与引脚复用（ESP32-S2 ↔ ESP32-S3 · R03-006）
+# ESP32 家族跨型号｜ESP32-S2 ↔ ESP32-S3 引脚映射速查表：SPI DMA 通道与引脚复用（ESP32-S2 ↔ ESP32-S3）
 
-> **适用型号/版本**：ESP32-S2 ↔ ESP32-S3（代表：ESP32-S2 ↔ ESP32-S3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ESP32-S2 ↔ ESP32-S3（代表：ESP32-S2 ↔ ESP32-S3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI DMA 通道与引脚复用｜启动、调试与下载避让**：ESP32-S3：GPIO19/GPIO20（USB D-/D+）、ESP32-S3：GPIO26–GPIO32（SPI Flash/PSRAM 占用） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py build。
 7. **SPI DMA 通道与引脚复用｜四类总线交叉复核**：同页还需复核 I2C：ESP32-S2：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；UART：UART0 常作下载/日志）；CAN：ESP32-S3：TWAI（1 路 CAN 2.0B 控制器，经 CAN 收发器）；防止同一引脚被多总线/多外设占用。
 8. **SPI DMA 通道与引脚复用｜典型模块引脚选择**：ESP32-S3：按键（GPIO0 为 BOOT，宜 GPIO4）、ESP32-S3：PWM 调光 LED（GPIO16，LEDC） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI DMA 通道与引脚复用｜中断/DMA 引脚限制**：ESP32-S2：spi_bus_initialize() 与 ESP32-S2：SPI_USER_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI DMA 通道与引脚复用｜中断/DMA 引脚限制**：ESP32-S2：spi_bus_initialize 与 ESP32-S2：SPI_USER_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI DMA 通道与引脚复用｜封装/板卡差异**：同系列不同封装或板卡（ESP32-S3 ↔ ESP32-C3 等）排针引出不同；以板级原理图和 ESP32-S2 Technical Reference Manual v1.5 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **SPI DMA 通道与引脚复用｜迁移与原理图复核**：本表为跨平台对照，涉及 ESP32-S2 与 ESP32-S3；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI DMA 通道与引脚复用｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-S2 Technical Reference Manual v1.5（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S2 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · R03-006
+// ESP-IDF v5.5.x · ESP32-S2 · 
 // 主题: SPI DMA 通道与引脚复用 | 适用: ESP32-S2 ↔ ESP32-S3 | SCK=GPIO11 MOSI=GPIO12 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -91,7 +89,7 @@ void r03_spi_xfer(void) {
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-006
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: SPI DMA 通道与引脚复用 | 适用: ESP32-S2 ↔ ESP32-S3 | SCK=GPIO12 MOSI=GPIO11 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -114,7 +112,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S2 ↔ ESP32-S3（ESP32-S2 ↔ ESP32-S3）的「SPI DMA 通道与引脚复用」场景，先锁定焦点资源 ESP32-S2：GPIO45（strapping，VDD_SPI 电压选择） 与 ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用，再用对照表规划引脚/电平/寄存器/命令。 本表为跨平台对照，涉及 ESP32-S2 与 ESP32-S3；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S2 ↔ ESP32-S3（ESP32-S2 ↔ ESP32-S3）的「SPI DMA 通道与引脚复用」场景，先锁定焦点资源 ESP32-S2：GPIO45（strapping，VDD_SPI 电压选择） 与 ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用，再用对照表规划引脚/电平/寄存器/命令。本表为跨平台对照，涉及 ESP32-S2 与 ESP32-S3；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -128,54 +126,54 @@ void r03_spi_xfer(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S2 与 ESP32-S3；迁移前先比对本篇「SPI DMA 通道与引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ESP32-S2 ↔ ESP32-S3）：围绕「SPI DMA 通道与引脚复用」在 ESP32-S2：GPIO45（strapping，VDD_SPI 电压选择） 上搭建最小测试，记录 `esptool.py --chip esp32s3 read_mac` 的输出，并比对 `ESP32-S3：SPI_CLKDIV_REG` 的读回值。
-- 任务 B：以 ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用 作交叉排查，对照 `ESP32-S3：SPI_USER_REG` 与 `ESP32-S2：GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用作交叉排查，对照 `ESP32-S3：SPI_USER_REG` 与 `ESP32-S2：GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-S3：ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误）」边界场景，按本篇定位步骤排查并用 `xtensa-esp32s3-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S2 ↔ ESP32-S3｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2 ↔ ESP32-S3｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ESP32-S2 ↔ ESP32-S3 | ESP32-S2 ↔ ESP32-S3
+#  复核命令单 | ESP32-S2 ↔ ESP32-S3 | ESP32-S2 ↔ ESP32-S3
 # 主题: SPI DMA 通道与引脚复用 | 总线: SPI | 焦点: ESP32-S2：GPIO45（strapping，VDD_SPI 电压选择）
 idf.py set-target esp32s2
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32s2 chip_id
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-S3：GPIO10–GPIO14（SPI2 常用）；ESP32-S2：GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI） | ESP32-S2：GPIO45（strapping，VDD_SPI 电压选择） / ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用 复用与电平核对 | R03-006-P658 |
-| 寄存器与标志 | ESP32-S3：SPI_W0_REG / ESP32-S3：SPI_MISO_DLEN_REG | 示例地址 0x1C；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R03-006-R772 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T037 |
-| 错误注入与恢复 | ESP32-S3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 12 ms；清标志后重试并记录波形 | R03-006-E188 |
-| 复核命令与证据 | `idf.py set-target esp32s2` | ESP32-S2 ↔ ESP32-S3；保留日志/抓包/寄存器读回 | R03-006-C217 |
+| 本页引脚组合 | ESP32-S3：GPIO10–GPIO14（SPI2 常用）；ESP32-S2：GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI） | ESP32-S2：GPIO45（strapping，VDD_SPI 电压选择） / ESP32-S3：GPIO14–GPIO17 可作 QSPI/SPI3 备用复用与电平核对 | |
+| 寄存器与标志 | ESP32-S3：SPI_W0_REG / ESP32-S3：SPI_MISO_DLEN_REG | 示例地址 0x1C；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32s2` | ESP32-S2 ↔ ESP32-S3；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：ESP32-S3：GPIO10–GPIO14（SPI2 常用） → ESP32-S3：SPI_W0_REG → ESP32-S3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） → `idf.py set-target esp32s2`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-esp32-cross-spi-3473；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x50 0x0F 0x5A 0x6C` | SPI 命令/回读字节比对 | R03-006-V171 |
-| V2 | `0x9F 0xC2 0x57 0x28 0xC1` | SPI 命令/回读字节比对 | R03-006-V408 |
-| V3 | `0x9F 0xE6 0x58 0x5F 0x87` | SPI 命令/回读字节比对 | R03-006-V451 |
-| V4 | `0x9F 0x6D 0xFE 0x52 0xDB` | SPI 命令/回读字节比对 | R03-006-V874 |
-| V5 | `0x9F 0xDD 0xA6 0x3C 0xAE` | SPI 命令/回读字节比对 | R03-006-V552 |
-| V6 | `0x9F 0x70 0x40 0xD8 0x36` | SPI 命令/回读字节比对 | R03-006-V270 |
-| V7 | `0x9F 0x3F 0x0B 0x17 0xFB` | SPI 命令/回读字节比对 | R03-006-V912 |
-| V8 | `0x9F 0x82 0x4B 0x8C 0x3B` | SPI 命令/回读字节比对 | R03-006-V714 |
+| V1 | `0x9F 0x50 0x0F 0x5A 0x6C` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xC2 0x57 0x28 0xC1` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xE6 0x58 0x5F 0x87` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x6D 0xFE 0x52 0xDB` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xDD 0xA6 0x3C 0xAE` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x70 0x40 0xD8 0x36` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x3F 0x0B 0x17 0xFB` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x82 0x4B 0x8C 0x3B` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1C; SPEED=300000; BITRATE=250k; SAMPLE=84; TIMEOUT_MS=12
-echo 'R03-006 spi esp32-cross 872359'
+echo ' spi esp32-cross 872359'
 ```
 
 ## 来源与口径
@@ -194,5 +192,9 @@ echo 'R03-006 spi esp32-cross 872359'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-esp32-cross-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-esp32-cross-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-cross-pinout-001.md)
+- [上一轮同类速查表](./r02-esp32-cross-pinout-006.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C2/C5/C61/H2/P](./r03-esp32-cross-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32-C3 ↔ ESP32-C6 移植/验证速查表：从 ESP32](./r03-esp32-cross-porting-001.md)

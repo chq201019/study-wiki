@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 外设/寄存器速查表：DMA/IIO 触发与 timerfd 事件（Raspberry Pi CM4 · R02-010）"
-description: "树莓派 3/4/5/Zero 外设/寄存器速查表：DMA/IIO 触发与 timerfd 事件；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 外设/寄存器速查表：DMA/IIO 触发与 timerfd 事件（Raspberry Pi CM4）"
+description: "树莓派 3/4/5/Zero 外设/寄存器速查表：DMA/IIO 触发与 timerfd 事件；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/rpi"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi CM4 / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 外设/寄存器速查表：DMA/IIO 触发与 timerfd 事件（Raspberry Pi CM4 · R02-010）
+# 树莓派 3/4/5/Zero 外设/寄存器速查表：DMA/IIO 触发与 timerfd 事件（Raspberry Pi CM4）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-010
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,16 +44,16 @@ sources:
 6. **时钟使能、复位与访问前提（DMA/IIO 触发与 timerfd 事件）**：调试时优先查明 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 的外设时钟/复位是否已使能；dtoverlay -l 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **DMA/IIO 触发与 timerfd 事件｜寄存器设置顺序（焦点 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与 dtparam / dtoverlay（config.txt） 核实写入生效。
 8. **DMA/IIO 触发与 timerfd 事件 / 中断优先级与并发**：I2C/SPI/UART 中断（Linux 驱动） 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误 · DMA/IIO 触发与 timerfd 事件**：禁止把其他系列寄存器/位域套用到 树莓派 3/4/5/Zero；gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） 是「DMA/IIO 触发与 timerfd 事件」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回（DMA/IIO 触发与 timerfd 事件）**：运用 vcgencmd measure_temp、gpiodetect 或调试器读回 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与外设状态寄存器；结合 物理 22：GPIO25 的实测波形/电平判断是设置故障还是电气故障。
-11. **DMA/IIO 触发与 timerfd 事件｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 sysfs /sys/class/gpio（已弃用） 等目标寄存器逐项测试。
+9. **高发寄存器误配与勘误 · DMA/IIO 触发与 timerfd 事件**：禁止把其他系列寄存器/位域套用到树莓派 3/4/5/Zero；gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） 是「DMA/IIO 触发与 timerfd 事件」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
+10. **调试观测与读回（DMA/IIO 触发与 timerfd 事件）**：运用 vcgencmd measure_temp、gpiodetect 或调试器读回 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与外设状态寄存器；结合物理 22：GPIO25 的实测波形/电平判断是设置故障还是电气故障。
+11. **DMA/IIO 触发与 timerfd 事件｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 sysfs /sys/class/gpio（已弃用） 等目标寄存器逐项测试。
 12. **DMA/IIO 触发与 timerfd 事件 / 来源与边界说明**：核验日期 2026-12-16；依据 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节） 与 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| sysfs /sys/class/gpio（已弃用） | GPIO 模式/数据（DMA/IIO 触发与 timerfd 事件） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前校验时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
+| sysfs /sys/class/gpio（已弃用） | GPIO 模式/数据（DMA/IIO 触发与 timerfd 事件） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前校验时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
 | BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN） | 中断/复用设定（DMA/IIO 触发与 timerfd 事件） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前校验时钟已使能；pwm 中断（PWM0/PWM1） 标志需按手册清除 |
 | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 定时器/PWM（DMA/IIO 触发与 timerfd 事件） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前查明时钟已使能；I2C/SPI/UART 中断（Linux 驱动） 标志需按手册清除 |
 | clock_gettime(CLOCK_MONOTONIC) | 低功耗/唤醒（DMA/IIO 触发与 timerfd 事件） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前核实时钟已使能；watchdog（bcm2835_wdt） 标志需按手册清除 |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · Raspberry Pi CM4 · R02-010 | 主题: DMA/IIO 触发与 timerfd 事件
+# 树莓派 3/4/5/Zero · Raspberry Pi CM4 ·  | 主题: DMA/IIO 触发与 timerfd 事件
 # 焦点: Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 工具版本: libgpiod 2.x / Linux 6.6+
 dtoverlay -l
 vcgencmd measure_temp
@@ -75,7 +73,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Raspberry Pi CM4 的「DMA/IIO 触发与 timerfd 事件」查验清单复核 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与 dtparam / dtoverlay（config.txt），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Raspberry Pi CM4 的「DMA/IIO 触发与 timerfd 事件」查验清单复核 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与 dtparam / dtoverlay（config.txt），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「DMA/IIO 触发与 timerfd 事件」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-010）
+## 实作任务单
 
 - 任务 A（Raspberry Pi CM4）：围绕「DMA/IIO 触发与 timerfd 事件」在 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 上搭建最小测试，记录 `raspi-gpio get 18（旧 Pi）` 的输出，并复核 `BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN）` 的读回值。
-- 任务 B：以 dtparam / dtoverlay（config.txt） 作交叉查验，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `epoll 等待 GPIO fd` 查验周期、触发沿与标志清除，记录 R02-010 实测波形。
+- 任务 B：以 dtparam / dtoverlay（config.txt） 作交叉查验，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `epoll 等待 GPIO fd` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「设备树 overlay 与内核版本不匹配导致加载失败」边界场景，按本篇定位步骤排查并用 `cat /sys/kernel/debug/gpio` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-010｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-010 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
 # 主题: DMA/IIO 触发与 timerfd 事件 | 焦点: Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl）
 dtoverlay -l
 vcgencmd measure_temp
 gpiodetect
 gpioinfo
-echo 'verify R02-010 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-011（同系列同表型）](./r02-rpi-periph-011.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-periph-011.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：RTC wakealarm 与 timerfd](./r02-rpi-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：中断优先级与向量表配置（Raspberry P](./r02-rpi-periph-011.md)

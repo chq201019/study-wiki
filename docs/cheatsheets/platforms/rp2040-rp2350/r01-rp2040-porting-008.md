@@ -1,15 +1,13 @@
 ---
-title: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护（Adafruit Feather RP2040 · R01-008）"
-description: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护；适用 Adafruit Feather RP2040 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护（Adafruit Feather RP2040）"
+description: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护；适用 Adafruit Feather RP2040 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / Adafruit Feather RP2040 / pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护（Adafruit Feather RP2040 · R01-008）
+# RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护（Adafruit Feather RP2040）
 
-> **适用型号/版本**：RP2040（代表型号：Adafruit Feather RP2040）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040（代表型号：Adafruit Feather RP2040）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **安全/量产配置与回归归档**：源（RP2040）RP2040：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x；目标（STM32F4）STM32F4：STM32CubeF4 v1.28.0 / HAL v1.28.x；迁移动作/验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
 8. **引脚复用表与原理图核对** — RP2040 侧：RP2040 引脚示例：GP0、GP1、GP2；STM32F4 侧：STM32F4 引脚示例：PA0、PA1、PA2；从 RP2040 迁到 STM32F4 时执行并验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
 9. **时钟与主频**：源（RP2040）RP2040：双核 Cortex-M0+ 133 MHz；目标（STM32F4）STM32F4：Cortex-M4F 84–180 MHz（F407 168 MHz）；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
-10. **GPIO 与外设 API** — RP2040 侧：Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 RP2040 迁到 STM32F4 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+10. **GPIO 与外设 API** — RP2040 侧：Pico SDK：Pico SDK: gpio_init(pin); gpio_set_dir(pin, GPIO_OUT); gpio_put(pin, 1)；STM32F4 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；从 RP2040 迁到 STM32F4 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 11. **DMA 通道与缓存一致性**：源（RP2040）RP2040 存储/DMA：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash；目标（STM32F4）STM32F4 存储/DMA：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；迁移动作/验收：核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据。
 12. **引脚/排针映射** — RP2040 侧：源 RP2040 代表引脚：GP0、GP1、GP2；STM32F4 侧：目标 STM32F4 代表引脚：PA0、PA1、PA2；从 RP2040 迁到 STM32F4 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual Rev 19 复核。
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-rp2040-porting-002](./r01-rp2040-porting-002.md)
+
+---
+
+**上一篇**：[RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒（RP2040](./r01-rp2040-porting-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录（RP204](./r01-rp2040-porting-009.md)

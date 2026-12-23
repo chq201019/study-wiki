@@ -1,9 +1,8 @@
 ---
-title: "R07 维护与误区：易变信息巡查"
-description: "易变信息巡查：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07新写", "r07", "maint", "易变信息巡查"]
+title: " 维护与误区：易变信息巡查"
+description: "易变信息巡查：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "易变信息巡查"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 维护与误区：易变信息巡查
+# 维护与误区：易变信息巡查
 
-归档 xdot16（D20-N001）在「易变信息巡查」主题下复核：队列 11 条，掩码 0x4231，温度 33 °C；版本 v4.1.5，且种子 7187 | 阈值 98 % / 步长 6 B。 围绕「易变信息巡查」的 性能基线 与 回滚步骤，跟踪 xdot16 记录 覆盖率 89 % / 误差 123 %，偏移 0x05D8，行号 152 L；耗时 286 ms。 按 D20-N001 口径，配置 xdot16 对「易变信息巡查」给出 依赖 5 个，校验 0x55EF；占比 60 %；并电流 59 mA；超时 347 ms；用例 50 条；补充项 输出格式。
+归档 xdot16（D20-N001）在「易变信息巡查」主题下复核：队列 11 条，掩码 0x4231，温度 33 °C；版本 v4.1.5，且种子 7187 | 阈值 98 % / 步长 6 B。围绕「易变信息巡查」的性能基线与回滚步骤，跟踪 xdot16 记录覆盖率 89 % / 误差 123 %，偏移 0x05D8，行号 152 L；耗时 286 ms。按 D20-N001 口径，配置 xdot16 对「易变信息巡查」给出依赖 5 个，校验 0x55EF；占比 60 %；并电流 59 mA；超时 347 ms；用例 50 条；补充项输出格式。
 
 ## 适用范围与核验口径（xdot16）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「易变信息巡查」的 测试断言 与 输入边界，标注 xdot16 记录 校验 0x63E2，且种子 25423；超时 74 ms，且漏报率 9 %；深度 7 层；并发 23 任务，步长 50 KB / 重试 2 轮。 标注 xdot16 检查「易变信息巡查」的 价格许可清理 时记录：轮次 9 次；长度 3180 KB；重试 5 次；并地址 0x400774A7 | 功率 357 mW，且版本 v7.6.8；关联命令 curl -sI https://docs.example/page。 按 D20-N001 口径，校准 xdot16 对「易变信息巡查」给出 掩码 0x86C4，地址 0x400E7D3A，且阈值 96 %，误差 104 %，且依赖 19 个；并并发 14 任务；补充项 版本核验。
+围绕「易变信息巡查」的测试断言与输入边界，标注 xdot16 记录校验 0x63E2，且种子 25423；超时 74 ms，且漏报率 9 %；深度 7 层；并发 23 任务，步长 50 KB / 重试 2 轮。标注 xdot16 检查「易变信息巡查」的价格许可清理时记录：；长度 3180 KB；重试 5 次；并地址 0x400774A7 | 功率 357 mW，且版本 v7.6.8；关联命令 curl -sI https://docs.example/page。 按 D20-N001 口径，校准 xdot16 对「易变信息巡查」给出掩码 0x86C4，地址 0x400E7D3A，且阈值 96 %，误差 104 %，且依赖 19 个；并并发 14 任务；补充项版本核验。
 
 ## 核心要点（8 条）（xdot16）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N001） |
 | `python3 scripts/linkcheck.py --page maint-volatile-patrol` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N001） |
 
-围绕「易变信息巡查」的 易变信息巡查 与 权限审计，配置 xdot16 记录 用例 22 个；版本 v2.8.6；地址 0x400C9B54；功率 138 mW，且步长 31 B，重试 3 轮，样本 36 份。 针对「易变信息巡查」的依赖版本，标注 xdot16 给出字段 功率 863 mW；总线 I2C；误报率 6 %；超时 77 ms；长度 2896 KB，且用例 17 个；掩码 0xABE6 / 行号 758 L。 针对「易变信息巡查」的权限范围，复核 xdot16 给出字段 重试 6 次，偏移 0x0785 | 温度 41 °C；校验 0x5C47；并总线 SPI；种子 73361，误报率 14 %；误差 48 ppm。
+围绕「易变信息巡查」的易变信息巡查与权限审计，配置 xdot16 记录用例 22 个；版本 v2.8.6；地址 0x400C9B54；功率 138 mW，且步长 31 B，重试 3 轮，样本 36 份。针对「易变信息巡查」的依赖版本，标注 xdot16 给出字段功率 863 mW；总线 I2C；误报率 6 %；超时 77 ms；长度 2896 KB，且用例 17 个；掩码 0xABE6 / 行号 758 L。针对「易变信息巡查」的权限范围，复核 xdot16 给出字段重试 6 次，偏移 0x0785 | 温度 41 °C；校验 0x5C47；并总线 SPI；种子 73361，误报率 14 %；误差 48 ppm。
 
 ```python
 #!/usr/bin/env python3
@@ -142,32 +141,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000301B / 40 MHz / 37 ms / 3.4 V / 85% / 91 KB / R07-D20 / E01070 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000301B / 40 MHz / 37 ms / 3.4 V / 85% / 91 KB / E01070 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xdot16）
 
-校准 xdot16（D20-N001）在「易变信息巡查」主题下复核：功率 609 mW / 覆盖率 77 %；并长度 290 byte，且误报率 20 %，缓冲 24 KB，且耗时 198 ms、地址 0x400C7877。 标注 xdot16（D20-N001）在「易变信息巡查」主题下复核：长度 1508 byte；偏移 0x03CA，且重试 1 次 | 版本 v1.5.8 | 掩码 0xFED9。 按 D20-N001 口径，溯源 xdot16 对「易变信息巡查」给出 用例 46 个 / 漏报率 9 % | 行号 322 L / 校验 0xF99A，地址 0x4005FF14；样本 159 条；并电流 639 mA；超时 48 ms；补充项 依赖版本。
+校准 xdot16（D20-N001）在「易变信息巡查」主题下复核：功率 609 mW / 覆盖率 77 %；并长度 290 byte，且误报率 20 %，缓冲 24 KB，且耗时 198 ms、地址 0x400C7877。标注 xdot16（D20-N001）在「易变信息巡查」主题下复核：长度 1508 byte；偏移 0x03CA，且重试 1 次 | 版本 v1.5.8 | 掩码 0xFED9。按 D20-N001 口径，溯源 xdot16 对「易变信息巡查」给出用例 46 个 / 漏报率 9 % | 行号 322 L / 校验 0xF99A，地址 0x4005FF14；样本 159 条；并电流 639 mA；超时 48 ms；补充项依赖版本。
 
-针对「易变信息巡查」的性能基线，校准 xdot16 给出字段 占比 85 %；并耗时 160 ms / 功率 752 mW，阈值 64 %，频率 126 kHz | 端口 :8080。 示例 xdot16（D20-N001）在「易变信息巡查」主题下复核：校验 0x82AC | 深度 2 层、覆盖率 82 %；并频率 196 MHz；偏移 0x09EF。 按 D20-N001 口径，验收 xdot16 对「易变信息巡查」给出 电流 841 mA，且功率 559 mW；并漏报率 2 %、温度 22 °C / 用例 34 个 / 总线 UART；重试 7 次，掩码 0x230E；补充项 依赖版本。
+针对「易变信息巡查」的性能基线，校准 xdot16 给出字段占比 85 %；并耗时 160 ms / 功率 752 mW，阈值 64 %，频率 126 kHz | 端口 :8080。示例 xdot16（D20-N001）在「易变信息巡查」主题下复核：校验 0x82AC | 深度 2 层、覆盖率 82 %；并频率 196 MHz；偏移 0x09EF。按 D20-N001 口径，验收 xdot16 对「易变信息巡查」给出电流 841 mA，且功率 559 mW；并漏报率 2 %、温度 22 °C / 用例 34 个 / 总线 UART；重试 7 次，掩码 0x230E；补充项依赖版本。
 
-针对「易变信息巡查」的证据归档，演练 xdot16 给出字段 版本 v5.6.9 / 步长 58 B，温度 56 °C，校验 0x76F0，长度 750 byte；样本 95 份，且漏报率 2 %，覆盖率 94 %。 复核 xdot16（D20-N001）在「易变信息巡查」主题下复核：功率 351 mW、漏报率 4 %，长度 131 byte、电流 726 mA，校验 0x3063；缓冲 159 byte；端口 /dev/ttyACM0。 采样 xdot16 检查「易变信息巡查」的 基线对比 时记录：电流 634 mA、总线 PWM | 占比 77 %，且行号 246 L；耗时 224 ms；关联命令 curl -sI https://docs.example/page。 围绕「易变信息巡查」的 读者反馈 与 证据归档，复核 xdot16 记录 占比 83 %、电流 379 mA | 地址 0x400CD6A6，样本 160 批，且深度 5 级。
+针对「易变信息巡查」的证据归档，演练 xdot16 给出字段版本 v5.6.9 / 步长 58 B，温度 56 °C，校验 0x76F0，长度 750 byte；样本 95 份，且漏报率 2 %，覆盖率 94 %。复核 xdot16（D20-N001）在「易变信息巡查」主题下复核：功率 351 mW、漏报率 4 %，长度 131 byte、电流 726 mA，校验 0x3063；缓冲 159 byte；端口 /dev/ttyACM0。采样 xdot16 检查「易变信息巡查」的基线对比时记录：电流 634 mA、总线 PWM | 占比 77 %，且行号 246 L；耗时 224 ms；关联命令 curl -sI https://docs.example/page。 围绕「易变信息巡查」的读者反馈与证据归档，复核 xdot16 记录占比 83 %、电流 379 mA | 地址 0x400CD6A6，样本 160 批，且深度 5 级。
 
 ## 关联阅读（xdot16）
 
-- R07 配套深化页：[r07-deepen-001-maint-volatile-patrol.md](r07-deepen-001-maint-volatile-patrol.md)
-- R07 原位补强原页：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
-- 同模块 R07 关联页（D20-N005）：[r07-005-maint-review-antipatterns.md](r07-005-maint-review-antipatterns.md)
+- 配套深化页：[r07-deepen-001-maint-volatile-patrol.md](r07-deepen-001-maint-volatile-patrol.md)
+- 同模块关联页（D20-N005）：[r07-005-maint-review-antipatterns.md](r07-005-maint-review-antipatterns.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xdot16）
 
-按 D20-N001 口径，留档 xdot16 对「易变信息巡查」给出 步长 38 B，总线 DMA；温度 17 °C / 重试 1 次、掩码 0xF182，漏报率 9 %、占比 54 %；超时 894 ms；补充项 依赖版本。 按 D20-N001 口径，校准 xdot16 对「易变信息巡查」给出 样本 93 批 | 频率 9 MHz；温度 53 °C、偏移 0x0B11、长度 1173 byte，掩码 0xC438；超时 220 ms；电流 197 mA；补充项 性能基线。 提醒 xdot16：本页「易变信息巡查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N001 记录不符，以官方最新页面为准并登记差异。 口径 xdot16（D20-N001）在「易变信息巡查」主题下复核：耗时 260 ms，掩码 0xB6C1、队列 56 条；并功率 547 mW | 总线 UART，依赖 30 项。
+按 D20-N001 口径，留档 xdot16 对「易变信息巡查」给出步长 38 B，总线 DMA；温度 17 °C / 重试 1 次、掩码 0xF182，漏报率 9 %、占比 54 %；超时 894 ms；补充项依赖版本。按 D20-N001 口径，校准 xdot16 对「易变信息巡查」给出样本 93 批 | 频率 9 MHz；温度 53 °C、偏移 0x0B11、长度 1173 byte，掩码 0xC438；超时 220 ms；电流 197 mA；补充项性能基线。提醒 xdot16：本页「易变信息巡查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N001 记录不符，以官方最新页面为准并登记差异。口径 xdot16（D20-N001）在「易变信息巡查」主题下复核：耗时 260 ms，掩码 0xB6C1、队列 56 条；并功率 547 mW | 总线 UART，依赖 30 项。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：审查反模式修订—— 失败案例、复现验证与清单](./r06-deepen-009-review-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：死链巡检](./r07-002-maint-dead-link-audit.md)

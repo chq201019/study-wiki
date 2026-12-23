@@ -1,9 +1,8 @@
 ---
-title: "Goose：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Goose 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "goose"]
+title: "Goose：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Goose 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "goose"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Goose：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Goose：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-样例 wobo15：阈值 57 %；电流 586 mA；超时 194 ms；步长 54 B。 记录 wobo15：电流 92 mA，总线 SPI，频率 460 kHz，步长 10 KB；主题 Goose 的测试/CI 能力与核验事实卡。 跟踪 wobo15：时钟 42 MHz，电压 2.1 V，阈值 70 %，频率 454 kHz，校验 0x0251。
+样例 wobo15：阈值 57 %；电流 586 mA；超时 194 ms；步长 54 B。记录 wobo15：电流 92 mA，总线 SPI，频率 460 kHz，步长 10 KB；主题 Goose 的测试/CI 能力与核验事实卡。跟踪 wobo15：时钟 42 MHz，电压 2.1 V，阈值 70 %，频率 454 kHz，校验 0x0251。
 
 ## 适用范围与核验口径（gsflin）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 wobo15：温度 67 °C、重试 8 轮、样本 66 条、时钟 85 MHz、超时 269 ms。 复核 wobo15：校验 0xF460，接口 CAN，时钟 181 MHz，超时 255 ms，频率 187 kHz。 示例 wobo15：温度 84 °C；电流 328 mA；总线 I2C；接口 UART；样本 21 组。
+跟踪 wobo15：温度 67 °C、重试 8 轮、样本 66 条、时钟 85 MHz、超时 269 ms。复核 wobo15：校验 0xF460，接口 CAN，时钟 181 MHz，超时 255 ms，频率 187 kHz。示例 wobo15：温度 84 °C；电流 328 mA；总线 I2C；接口 UART；样本 21 组。
 
 ## 核心要点（8 条）（gsflin）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（I2C / 23 ms / 核验日期：2026-12-17）（D01-new-014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（I2C / 23 ms / 核验日期：2026-12-17）（D01-new-014）
 2. 非交互调用可用于 CI 与批量修复：`goose run --non-interactive --timeout 100`，需设置最大轮数与超时避免失控（CAN / 30 ms / 核验日期：2026-12-17）（D01-new-014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 37 ms / 核验日期：2026-12-17）（D01-new-014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 44 ms / 核验日期：2026-12-17）（D01-new-014）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-014） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-014） |
 
-归档 wobo15：步长 46 KB、接口 PWM、阈值 69 %、总线 GPIO、时钟 20 MHz。 口径 wobo15：步长 21 KB；电压 2.6 V；超时 256 ms；功率 787 mW；电流 555 mA；频率 162 kHz。 跟踪 wobo15：接口 PWM；总线 DMA；偏移 0x43A3；校验 0x6FDC。
+归档 wobo15：步长 46 KB、接口 PWM、阈值 69 %、总线 GPIO、时钟 20 MHz。口径 wobo15：步长 21 KB；电压 2.6 V；超时 256 ms；功率 787 mW；电流 555 mA；频率 162 kHz。跟踪 wobo15：接口 PWM；总线 DMA；偏移 0x43A3；校验 0x6FDC。
 
 ```yaml
 model: provider/model-id
@@ -150,31 +149,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000504D / 56 MHz / 87 ms / 3.2 V / 90% / 141 KB / R06-D01 / E0445 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000504D / 56 MHz / 87 ms / 3.2 V / 90% / 141 KB / E0445 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gsflin）
 
-基线 wobo15：步长 13 KB；功率 632 mW；掩码 0x339F；时钟 26 MHz。 跟踪 wobo15：偏移 0x5888，阈值 65 %，步长 17 B，超时 574 ms，接口 CAN，总线 I2C。 复核 wobo15：步长 48 B；总线 DMA；偏移 0x43A3；时钟 137 MHz；功率 185 mW；命令 goose --version。
+基线 wobo15：步长 13 KB；功率 632 mW；掩码 0x339F；时钟 26 MHz。跟踪 wobo15：偏移 0x5888，阈值 65 %，步长 17 B，超时 574 ms，接口 CAN，总线 I2C。复核 wobo15：步长 48 B；总线 DMA；偏移 0x43A3；时钟 137 MHz；功率 185 mW；命令 goose --version。
 
-验收 wobo15：时钟 114 MHz，重试 4 轮，总线 I2C，样本 81 份。 口径 wobo15：重试 2 轮；阈值 58 %；温度 82 °C；电流 35 mA；功率 590 mW；步长 25 B。 基线 wobo15：温度 52 °C；超时 587 ms；电流 747 mA；频率 721 kHz；样本 77 份；总线 I2C。
+验收 wobo15：时钟 114 MHz，重试 4 轮，总线 I2C，样本 81 份。口径 wobo15：重试 2 轮；阈值 58 %；温度 82 °C；电流 35 mA；功率 590 mW；步长 25 B。基线 wobo15：温度 52 °C；超时 587 ms；电流 747 mA；频率 721 kHz；样本 77 份；总线 I2C。
 
-基线 wobo15：掩码 0xC334，样本 44 份，偏移 0x43A3，超时 103 ms。 归档 wobo15：步长 6 KB，超时 116 ms，偏移 0x43A3，接口 PWM，总线 GPIO。 验收 wobo15：步长 19 B，电压 2.1 V，时钟 209 MHz，阈值 80 %，超时 597 ms。 示例 wobo15：步长 13 KB，温度 60 °C，总线 DMA，接口 PWM，功率 480 mW。 记录 wobo15：温度 35 °C；阈值 94 %；接口 I2C；超时 285 ms。
+基线 wobo15：掩码 0xC334，样本 44 份，偏移 0x43A3，超时 103 ms。归档 wobo15：步长 6 KB，超时 116 ms，偏移 0x43A3，接口 PWM，总线 GPIO。验收 wobo15：步长 19 B，电压 2.1 V，时钟 209 MHz，阈值 80 %，超时 597 ms。示例 wobo15：步长 13 KB，温度 60 °C，总线 DMA，接口 PWM，功率 480 mW。记录 wobo15：温度 35 °C；阈值 94 %；接口 I2C；超时 285 ms。
 
 ## 关联阅读（gsflin）
 
-- R06 配套深化页：[r06-deepen-014-goose.md](r06-deepen-014-goose.md)
-- 同模块 R06 关联页（D01-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
+- 配套深化页：[r06-deepen-014-goose.md](r06-deepen-014-goose.md)
+- 同模块关联页（D01-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 lzk10：样本 48 条，阈值 93%，超时 346 ms，校验 0x00C0，SPI 总线 78 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lzk10：样本 15 条，阈值 60%，超时 417 ms，校验 0x0368，DMA 总线 175 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lzk10：样本 66 条，阈值 88%，超时 452 ms，校验 0x01BE，I2C 总线 207 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lzk10：样本 43 条，阈值 63%，超时 138 ms，校验 0x03FE，UART 总线 152 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lzk10：样本 82 条，阈值 69%，超时 246 ms，校验 0x02EE，UART 总线 88 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lzk10：样本 13 条，阈值 83%，超时 320 ms，校验 0x09AA，SPI 总线 123 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 lzk10：样本 48 条，阈值 93%，超时 346 ms，校验 0x00C0，SPI 总线 78 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lzk10：样本 15 条，阈值 60%，超时 417 ms，校验 0x0368，DMA 总线 175 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lzk10：样本 66 条，阈值 88%，超时 452 ms，校验 0x01BE，I2C 总线 207 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lzk10：样本 43 条，阈值 63%，超时 138 ms，校验 0x03FE，UART 总线 152 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lzk10：样本 82 条，阈值 69%，超时 246 ms，校验 0x02EE，UART 总线 88 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lzk10：样本 13 条，阈值 83%，超时 320 ms，校验 0x09AA，SPI 总线 123 MHz，主题 Goose 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（gsflin）
 
-跟踪 wobo15：校验 0xF460；样本 62 条；超时 462 ms；功率 781 mW；掩码 0x9B11。 归档 wobo15：总线 PWM、时钟 65 MHz、样本 43 份、校验 0x6FDC、功率 603 mW、超时 245 ms。 对照 wobo15：掩码 0xC334，电流 144 mA，时钟 23 MHz，样本 97 条，温度 58 °C。 验收 wobo15：电流 400 mA，阈值 56 %，超时 350 ms，电压 2.8 V，功率 152 mW。 提醒 wobo15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 wobo15：记录 D01-new-014 的主题为「Goose 的测试/CI 能力与核验事实卡」，命令 goose --version 的退出码与原始输出需一并归档。
+跟踪 wobo15：校验 0xF460；样本 62 条；超时 462 ms；功率 781 mW；掩码 0x9B11。归档 wobo15：总线 PWM、时钟 65 MHz、样本 43 份、校验 0x6FDC、功率 603 mW、超时 245 ms。对照 wobo15：掩码 0xC334，电流 144 mA，时钟 23 MHz，样本 97 条，温度 58 °C。验收 wobo15：电流 400 mA，阈值 56 %，超时 350 ms，电压 2.8 V，功率 152 mW。提醒 wobo15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 wobo15：记录 D01-new-014 的主题为「Goose 的测试/CI 能力与核验事实卡」，命令 goose --version 的退出码与原始输出需一并归档。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Qwen Code：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenHands：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-015-openhands.md)

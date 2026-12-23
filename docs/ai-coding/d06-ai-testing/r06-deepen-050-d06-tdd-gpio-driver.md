@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·GPIO 驱动 的 AI 生成测试审查与失败修复——回滚未验证"
-description: "TDD 红绿重构工作流·GPIO 驱动 的测试审查与失败修复（回滚未验证）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·GPIO 驱动的 AI 生成测试审查与失败修复——回滚未验证"
+description: "TDD 红绿重构工作流·GPIO 驱动的测试审查与失败修复（回滚未验证）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-050-d06-tdd-gpio-driver.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "mvn -q -Dtest=DeviceTest test"
@@ -20,9 +18,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·GPIO 驱动 的 AI 生成测试审查与失败修复——回滚未验证
+# TDD 红绿重构工作流·GPIO 驱动的 AI 生成测试审查与失败修复——回滚未验证
 
-对照 cppp66：阈值 84 %、偏移 0xE320、接口 SPI、重试 5 次、频率 606 kHz。 样例 cppp66：偏移 0x8CB9，频率 340 kHz，步长 3 KB，电流 641 mA，功率 414 mW；主题 TDD 红绿重构工作流·GPIO 驱动 的测试审查与失败修复回滚未验证。 基线 cppp66：时钟 209 MHz，温度 40 °C，阈值 55 %，功率 420 mW。
+对照 cppp66：阈值 84 %、偏移 0xE320、接口 SPI、重试 5 次、频率 606 kHz。样例 cppp66：偏移 0x8CB9，频率 340 kHz，步长 3 KB，电流 641 mA，功率 414 mW；主题 TDD 红绿重构工作流·GPIO 驱动的测试审查与失败修复回滚未验证。基线 cppp66：时钟 209 MHz，温度 40 °C，阈值 55 %，功率 420 mW。
 
 ## 适用范围与核验口径（ubxjpw）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 cppp66：接口 DMA；总线 I2C；电压 3.4 V；样本 117 条；偏移 0x7E32。 核对 cppp66：步长 40 B、总线 UART、电流 533 mA、超时 100 ms。 样例 cppp66：步长 6 B，总线 ADC，电压 2.0 V，重试 4 轮，校验 0x08A4。
+验收 cppp66：接口 DMA；总线 I2C；电压 3.4 V；样本 117 条；偏移 0x7E32。核对 cppp66：步长 40 B、总线 UART、电流 533 mA、超时 100 ms。样例 cppp66：步长 6 B，总线 ADC，电压 2.0 V，重试 4 轮，校验 0x08A4。
 
 ## 核心要点（8 条）（ubxjpw）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-050） |
 | `pytest -q -k gpio_driver --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-050） |
 
-跟踪 cppp66：电压 3.3 V；功率 785 mW；电流 88 mA；重试 5 轮；阈值 87 %；接口 CAN。 样例 cppp66：功率 660 mW；频率 71 kHz；重试 4 次；步长 57 B；校验 0x08A4。 核对 cppp66：超时 127 ms；偏移 0xE320；样本 15 组；功率 313 mW。
+跟踪 cppp66：电压 3.3 V；功率 785 mW；电流 88 mA；重试 5 轮；阈值 87 %；接口 CAN。样例 cppp66：功率 660 mW；频率 71 kHz；重试 4 次；步长 57 B；校验 0x08A4。核对 cppp66：超时 127 ms；偏移 0xE320；样本 15 组；功率 313 mW。
 
 ```python
 # AI 生成测试审查与修复（GPIO 驱动，问题：回滚未验证）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=68%, record=D06-deepen-050"
 
 ## 可核验事实清单（10 条）（ubxjpw）
 
-- **事实 1：** 记录 D06-deepen-050：GPIO 驱动 使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0C4A / 67 ms / 2.1 V / CAN / E0193 / 核验日期：2026-12-17）（D06-deepen-050）
+- **事实 1：** 记录 D06-deepen-050：GPIO 驱动使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0C4A / 67 ms / 2.1 V / CAN / E0193 / 核验日期：2026-12-17）（D06-deepen-050）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「GPIO 驱动」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E7E / 80 ms / 2.2 V / CAN / E0196 / 核验日期：2026-12-17）（D06-deepen-050）
 - **事实 3：** 失败模式：AI 生成测试出现「回滚未验证」：先写实现再补测试，测试从未在缺陷版本上失败过（0x0067 / 93 ms / 2.3 V / PWM / E0199 / 核验日期：2026-12-17）（D06-deepen-050）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0DDD / 106 ms / 2.4 V / PWM / E0202 / 核验日期：2026-12-17）（D06-deepen-050）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=68%, record=D06-deepen-050"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005070 / 56 MHz / 122 ms / 3.2 V / 76% / 176 KB / R06-D06 / E0571 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005070 / 56 MHz / 122 ms / 3.2 V / 76% / 176 KB / E0571 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ubxjpw）
 
-口径 cppp66：超时 69 ms，电压 3.3 V，接口 PWM，总线 SPI，电流 242 mA，阈值 58 %。 样例 cppp66：总线 ADC；频率 90 kHz；偏移 0x151A；阈值 81 %；时钟 122 MHz；温度 15 °C。 口径 cppp66：样本 103 份；电压 2.8 V；偏移 0x151A；接口 I2C；命令 mvn -q -Dtest=DeviceTest test。
+口径 cppp66：超时 69 ms，电压 3.3 V，接口 PWM，总线 SPI，电流 242 mA，阈值 58 %。样例 cppp66：总线 ADC；频率 90 kHz；偏移 0x151A；阈值 81 %；时钟 122 MHz；温度 15 °C。口径 cppp66：样本 103 份；电压 2.8 V；偏移 0x151A；接口 I2C；命令 mvn -q -Dtest=DeviceTest test。
 
-跟踪 cppp66：温度 95 °C、重试 5 次、频率 585 kHz、总线 ADC。 配置 cppp66：频率 357 kHz，接口 ADC，总线 GPIO，超时 399 ms，阈值 58 %。 归档 cppp66：校验 0x118D；电流 51 mA；超时 554 ms；步长 30 KB；接口 UART。
+跟踪 cppp66：温度 95 °C、重试 5 次、频率 585 kHz、总线 ADC。配置 cppp66：频率 357 kHz，接口 ADC，总线 GPIO，超时 399 ms，阈值 58 %。归档 cppp66：校验 0x118D；电流 51 mA；超时 554 ms；步长 30 KB；接口 UART。
 
-记录 cppp66：时钟 84 MHz，校验 0x8A8C，总线 PWM，频率 24 kHz。 对照 cppp66：电压 1.8 V；步长 14 B；温度 94 °C；总线 SPI；时钟 178 MHz；阈值 87 %。 验收 cppp66：样本 70 份，温度 82 °C，总线 CAN，频率 687 kHz。 记录 cppp66：电流 489 mA；功率 368 mW；步长 8 B；总线 GPIO；超时 151 ms；阈值 57 %。 基线 cppp66：掩码 0x1737，电流 784 mA，频率 707 kHz，总线 I2C，重试 8 轮，样本 102 条。
+记录 cppp66：时钟 84 MHz，校验 0x8A8C，总线 PWM，频率 24 kHz。对照 cppp66：电压 1.8 V；步长 14 B；温度 94 °C；总线 SPI；时钟 178 MHz；阈值 87 %。验收 cppp66：样本 70 份，温度 82 °C，总线 CAN，频率 687 kHz。记录 cppp66：电流 489 mA；功率 368 mW；步长 8 B；总线 GPIO；超时 151 ms；阈值 57 %。基线 cppp66：掩码 0x1737，电流 784 mA，频率 707 kHz，总线 I2C，重试 8 轮，样本 102 条。
 
 ## 关联阅读（ubxjpw）
 
-- R06 基础页：[r06-050-d06-tdd-gpio-driver.md](r06-050-d06-tdd-gpio-driver.md)
-- 同模块 R06 关联页（D06-new-096）：[r06-096-d06-data-spy-logger.md](r06-096-d06-data-spy-logger.md)
+- 基础页：[r06-050-d06-tdd-gpio-driver.md](r06-050-d06-tdd-gpio-driver.md)
+- 同模块关联页（D06-new-096）：[r06-096-d06-data-spy-logger.md](r06-096-d06-data-spy-logger.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ubxjpw）
 
-口径 cppp66：电流 598 mA、校验 0x8A8C、频率 404 kHz、温度 95 °C。 核对 cppp66：总线 SPI、功率 132 mW、温度 66 °C、电流 692 mA。 样例 cppp66：总线 PWM；功率 607 mW；步长 28 KB；偏移 0x6357；电压 1.8 V；重试 1 次。 示例 cppp66：步长 22 B；时钟 70 MHz；频率 370 kHz；重试 3 轮。 提醒 cppp66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·GPIO 驱动 的测试审查与失败修复回滚未验证」记录不符以官方最新页面为准。 核对 cppp66：记录 D06-deepen-050 的主题为「TDD 红绿重构工作流·GPIO 驱动 的测试审查与失败修复回滚未验证」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
+口径 cppp66：电流 598 mA、校验 0x8A8C、频率 404 kHz、温度 95 °C。核对 cppp66：总线 SPI、功率 132 mW、温度 66 °C、电流 692 mA。样例 cppp66：总线 PWM；功率 607 mW；步长 28 KB；偏移 0x6357；电压 1.8 V；重试 1 次。示例 cppp66：步长 22 B；时钟 70 MHz；频率 370 kHz；重试 3 轮。提醒 cppp66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·GPIO 驱动的测试审查与失败修复回滚未验证」记录不符以官方最新页面为准。核对 cppp66：记录 D06-deepen-050 的主题为「TDD 红绿重构工作流·GPIO 驱动的测试审查与失败修复回滚未验证」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·日志格式化的 AI 生成测试审查与失败修复——跳过测试](./r06-deepen-049-d06-tdd-log-formatter.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·编解码往返的 AI 生成测试审查与失败修复——种子丢失](./r06-deepen-051-d06-property-roundtrip-codec.md)

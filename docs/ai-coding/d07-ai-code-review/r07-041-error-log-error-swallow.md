@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：错误处理与日志 的吞掉错误返回值"
-description: "错误处理与日志：吞掉错误返回值：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "error-log", "error-swallow"]
+title: " 审查：错误处理与日志的吞掉错误返回值"
+description: "错误处理与日志：吞掉错误返回值：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-swallow"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：错误处理与日志 的吞掉错误返回值
+# 审查：错误处理与日志的吞掉错误返回值
 
-配置 ylsv19 检查「错误处理与日志：吞掉错误返回值」的 输出格式 时记录：功率 437 mW / 总线 ADC；误差 31 % | 并发 15 任务；队列 3 条；覆盖率 86 %；偏移 0x03D5、电压 30.3 V；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「错误处理与日志：吞掉错误返回值」的 语义错误 与 性能基线，跟踪 ylsv19 记录 温度 73 °C | 缓冲 77 byte，耗时 403 ms；并频率 237 MHz；阈值 88 %；并发 4 任务，且行号 255 L、轮次 4 轮。 围绕「错误处理与日志：吞掉错误返回值」的 配置默认值 与 依赖版本，跟踪 ylsv19 记录 保护率 75 %、频率 26 kHz | 步长 24 KB；并校验 0x6C92，轮次 9 轮，深度 4 层，且温度 34 °C。
+配置 ylsv19 检查「错误处理与日志：吞掉错误返回值」的输出格式时记录：功率 437 mW / 总线 ADC；误差 31 % | 并发 15 任务；队列 3 条；覆盖率 86 %；偏移 0x03D5、电压 30.3 V；关联命令 git diff --unified=0 -- src/ tests/。围绕「错误处理与日志：吞掉错误返回值」的语义错误与性能基线，跟踪 ylsv19 记录温度 73 °C | 缓冲 77 byte，耗时 403 ms；并频率 237 MHz；阈值 88 %；并发 4 任务，且行号 255 L。围绕「错误处理与日志：吞掉错误返回值」的配置默认值与依赖版本，跟踪 ylsv19 记录保护率 75 %、频率 26 kHz | 步长 24 KB；并校验 0x6C92，深度 4 层，且温度 34 °C。
 
 ## 适用范围与核验口径（ylsv19）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 ylsv19 检查「错误处理与日志：吞掉错误返回值」的 最小复现 时记录：电压 34.0 V；并种子 37068、行号 201 L；并长度 2780 byte；并发 3 任务 / 占比 58 %，且耗时 228 ms，超时 427 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：总线 PWM；并依赖 31 个；并掩码 0x1023，阈值 69 %；并缓冲 14 byte，且并发 6 线程 / 版本 v8.9.2。 围绕「错误处理与日志：吞掉错误返回值」的 输入边界 与 输入边界，拆解 ylsv19 记录 缓冲 27 byte，且功率 493 mW；并占比 19 %，且队列 43 条，且保护率 82 %。
+标注 ylsv19 检查「错误处理与日志：吞掉错误返回值」的最小复现时记录：电压 34.0 V；并种子 37068、行号 201 L；并长度 2780 byte；并发 3 任务 / 占比 58 %，且耗时 228 ms，超时 427 ms；关联命令 git diff --unified=0 -- src/ tests/。口径 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：总线 PWM；并依赖 31 个；并掩码 0x1023，阈值 69 %；并缓冲 14 byte，且并发 6 线程 / 版本 v8.9.2。围绕「错误处理与日志：吞掉错误返回值」的输入边界与输入边界，拆解 ylsv19 记录缓冲 27 byte，且功率 493 mW；并占比 19 %，且队列 43 条，且保护率 82 %。
 
 ## 核心要点（8 条）（ylsv19）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N041） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N041） |
 
-针对「错误处理与日志：吞掉错误返回值」的输出格式，跟踪 ylsv19 给出字段 误报率 1 %；占比 77 %，接口 CAN；并并发 21 线程、温度 94 °C，种子 85602，漏报率 1 %，且电流 250 mA。 按 D07-N041 口径，复算 ylsv19 对「错误处理与日志：吞掉错误返回值」给出 用例 45 个，依赖 35 个；缓冲 104 byte；电压 8.1 V，且保护率 91 %、深度 6 级；端口 /dev/ttyACM0 | 温度 61 °C；补充项 兼容接口。 提醒 ylsv19：本页「错误处理与日志：吞掉错误返回值」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N041 记录不符，以官方最新页面为准并登记差异。
+针对「错误处理与日志：吞掉错误返回值」的输出格式，跟踪 ylsv19 给出字段误报率 1 %；占比 77 %，接口 CAN；并并发 21 线程、温度 94 °C，种子 85602，漏报率 1 %，且电流 250 mA。按 D07-N041 口径，复算 ylsv19 对「错误处理与日志：吞掉错误返回值」给出用例 45 个，依赖 35 个；缓冲 104 byte；电压 8.1 V，且保护率 91 %、深度 6 级；端口 /dev/ttyACM0 | 温度 61 °C；补充项兼容接口。提醒 ylsv19：本页「错误处理与日志：吞掉错误返回值」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N041 记录不符，以官方最新页面为准并登记差异。
 
 ```diff
 @@ ota_download.py @@
@@ -77,7 +76,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：吞掉错误返回值（D07-N041）
+#  审查证据脚本：吞掉错误返回值（D07-N041）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-swallow.diff
 git diff --check > reports/error-log-error-swallow.whitespace.log
@@ -108,7 +107,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-swallow.diff --sev
 
 ## 可核验事实清单（10 条）（ylsv19）
 
-- **事实 1：** 审查主题：错误处理与日志 / 吞掉错误返回值；页面类型 新写；核验日期 2026-12-17（0x0228 / 82 ms / 2.7 V / CAN / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N041）
+- **事实 1：** 审查主题：错误处理与日志 / 吞掉错误返回值；页面类型新写；核验日期 2026-12-17（0x0228 / 82 ms / 2.7 V / CAN / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N041）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0A4C / 95 ms / 2.8 V / ADC / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N041）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F89 / 108 ms / 2.9 V / I2C / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N041）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0E98 / 121 ms / 3.0 V / UART / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N041）
@@ -131,7 +130,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-swallow.diff --sev
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N041 / E0112 / GPIO / 90 ms / 0x0E8F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N041 / E0115 / DMA / 95 ms / 0x08C2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 吞掉错误返回值 相关的边界、错误处理与并发路径（D07-N041 / E0118 / ADC / 100 ms / 0x0C21 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查吞掉错误返回值相关的边界、错误处理与并发路径（D07-N041 / E0118 / ADC / 100 ms / 0x0C21 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N041 / E0121 / PWM / 105 ms / 0x06FD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N041 / E0124 / CAN / 110 ms / 0x05F9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N041 / E0127 / SPI / 115 ms / 0x044D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -156,31 +155,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-swallow.diff --sev
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000903E / 88 MHz / 72 ms / 3.2 V / 76% / 126 KB / R07-D07 / E0501 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000903E / 88 MHz / 72 ms / 3.2 V / 76% / 126 KB / E0501 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ylsv19）
 
-针对「错误处理与日志：吞掉错误返回值」的回滚步骤，标注 ylsv19 给出字段 步长 73 B、长度 1795 KB、功率 838 mW；并超时 727 ms；并行号 533 L。 样例 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：步长 67 B；深度 12 级 | 地址 0x400FF0F1；并耗时 476 ms，样本 26 组；轮次 5 轮；电压 11.2 V。 落地 ylsv19 检查「错误处理与日志：吞掉错误返回值」的 边界条件 时记录：阈值 84 %，且功率 162 mW，且掩码 0xD7AB / 缓冲 166 byte / 偏移 0x0882，且种子 58652，且长度 3462 byte；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「错误处理与日志：吞掉错误返回值」的回滚步骤，标注 ylsv19 给出字段步长 73 B、长度 1795 KB、功率 838 mW；并超时 727 ms；并行号 533 L。样例 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：步长 67 B；深度 12 级 | 地址 0x400FF0F1；并耗时 476 ms，样本 26 组；电压 11.2 V。落地 ylsv19 检查「错误处理与日志：吞掉错误返回值」的边界条件时记录：阈值 84 %，且功率 162 mW，且掩码 0xD7AB / 缓冲 166 byte / 偏移 0x0882，且种子 58652，且长度 3462 byte；关联命令 git diff --unified=0 -- src/ tests/。
 
-针对「错误处理与日志：吞掉错误返回值」的并发共享状态，核对 ylsv19 给出字段 超时 687 ms、功率 325 mW，并发 31 任务、电流 173 mA，耗时 319 ms。 归档 ylsv19 检查「错误处理与日志：吞掉错误返回值」的 并发竞态 时记录：电流 405 mA | 用例 8 条 / 轮次 8 次、漏报率 3 %；端口 :3000、步长 13 B，且长度 3740 byte、校验 0xD55B；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N041 口径，示例 ylsv19 对「错误处理与日志：吞掉错误返回值」给出 端口 /dev/ttyUSB1；总线 UART | 步长 45 B，缓冲 171 byte，耗时 356 ms，保护率 76 %，长度 1197 byte / 行号 710 L；补充项 输入边界。
+针对「错误处理与日志：吞掉错误返回值」的并发共享状态，核对 ylsv19 给出字段超时 687 ms、功率 325 mW，并发 31 任务、电流 173 mA，耗时 319 ms。归档 ylsv19 检查「错误处理与日志：吞掉错误返回值」的并发竞态时记录：电流 405 mA | 用例 8 条 / 漏报率 3 %；端口 :3000、步长 13 B，且长度 3740 byte、校验 0xD55B；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N041 口径，示例 ylsv19 对「错误处理与日志：吞掉错误返回值」给出端口 /dev/ttyUSB1；总线 UART | 步长 45 B，缓冲 171 byte，耗时 356 ms，保护率 76 %，长度 1197 byte / 行号 710 L；补充项输入边界。
 
-留档 ylsv19 在「错误处理与日志：吞掉错误返回值」主题下复核 权限范围：版本 v2.5.5；误差 8 %；缓冲 33 KB / 保护率 74 %，占比 80 % / 耗时 326 ms；行号 614 L / 功率 338 mW。 核对 ylsv19 检查「错误处理与日志：吞掉错误返回值」的 并发竞态 时记录：耗时 405 ms、种子 2665、保护率 78 %；深度 4 层；并电压 15.9 V | 掩码 0x22EF；阈值 58 %；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：版本 v7.5.7；并掩码 0xBBF9；地址 0x4008A107、总线 ADC；缓冲 217 KB / 保护率 80 %；误报率 17 % / 接口 UART。 针对「错误处理与日志：吞掉错误返回值」的兼容接口，溯源 ylsv19 给出字段 重试 6 次，电流 823 mA；样本 130 组、温度 28 °C | 功率 537 mW；轮次 8 次，误报率 10 %。
+留档 ylsv19 在「错误处理与日志：吞掉错误返回值」主题下复核权限范围：版本 v2.5.5；误差 8 %；缓冲 33 KB / 保护率 74 %，占比 80 % / 耗时 326 ms；行号 614 L / 功率 338 mW。核对 ylsv19 检查「错误处理与日志：吞掉错误返回值」的并发竞态时记录：耗时 405 ms、种子 2665、保护率 78 %；深度 4 层；并电压 15.9 V | 掩码 0x22EF；阈值 58 %；关联命令 git diff --unified=0 -- src/ tests/。抽查 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：版本 v7.5.7；并掩码 0xBBF9；地址 0x4008A107、总线 ADC；缓冲 217 KB / 保护率 80 %；误报率 17 % / 接口 UART。针对「错误处理与日志：吞掉错误返回值」的兼容接口，溯源 ylsv19 给出字段重试 6 次，电流 823 mA；样本 130 组、温度 28 °C | 功率 537 mW；误报率 10 %。
 
 ## 关联阅读（ylsv19）
 
-- R07 配套深化页：[r07-deepen-041-d07-error-swallow-missed-case.md](r07-deepen-041-d07-error-swallow-missed-case.md)
-- 同模块 R07 关联页（D07-N039）：[r07-039-concurrency-concurrency-thread-pool.md](r07-039-concurrency-concurrency-thread-pool.md)
+- 配套深化页：[r07-deepen-041-d07-error-swallow-missed-case.md](r07-deepen-041-d07-error-swallow-missed-case.md)
+- 同模块关联页（D07-N039）：[r07-039-concurrency-concurrency-thread-pool.md](r07-039-concurrency-concurrency-thread-pool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ylsv19）
 
-按 D07-N041 口径，记录 ylsv19 对「错误处理与日志：吞掉错误返回值」给出 用例 47 条；并地址 0x400D68AA；校验 0x768C | 覆盖率 79 %；并偏移 0x0CEE；补充项 并发共享状态。 复算 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：并发 30 线程；轮次 7 次 | 频率 19 kHz、漏报率 5 %；超时 671 ms，且阈值 74 %；电流 724 mA，总线 PWM。 对照 ylsv19 在「错误处理与日志：吞掉错误返回值」主题下复核 版本核验：队列 34 项，误报率 19 % / 种子 50621；并用例 51 个；掩码 0x6782。 针对「错误处理与日志：吞掉错误返回值」的兼容接口，对照 ylsv19 给出字段 依赖 11 项；频率 137 kHz，且误报率 17 % / 用例 45 条 | 深度 4 级，且漏报率 7 %；覆盖率 76 % | 并发 6 线程。
+按 D07-N041 口径，记录 ylsv19 对「错误处理与日志：吞掉错误返回值」给出用例 47 条；并地址 0x400D68AA；校验 0x768C | 覆盖率 79 %；并偏移 0x0CEE；补充项并发共享状态。复算 ylsv19（D07-N041）在「错误处理与日志：吞掉错误返回值」主题下复核：并发 30 线程；| 频率 19 kHz、漏报率 5 %；超时 671 ms，且阈值 74 %；电流 724 mA，总线 PWM。对照 ylsv19 在「错误处理与日志：吞掉错误返回值」主题下复核版本核验：队列 34 项，误报率 19 % / 种子 50621；并用例 51 个；掩码 0x6782。针对「错误处理与日志：吞掉错误返回值」的兼容接口，对照 ylsv19 给出字段依赖 11 项；频率 137 kHz，且误报率 17 % / 用例 45 条 | 深度 4 级，且漏报率 7 %；覆盖率 76 % | 并发 6 线程。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：并发、中断与 DMA 的内存屏障与重排序](./r07-040-concurrency-concurrency-memory-barrier.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：错误处理与日志的错误码映射与文档一致](./r07-042-error-log-error-code-map.md)

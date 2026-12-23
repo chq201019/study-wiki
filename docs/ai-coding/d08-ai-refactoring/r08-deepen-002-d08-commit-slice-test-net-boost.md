@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：单提交单维度切片策略——保护网补强与证据复核"
-description: "深化重构·保护网补强：单提交单维度切片策略（大重构拆步与提交粒度）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "big-refactor", "commit-slice", "deepen"]
+title: "深化重构：单提交单维度切片策略——保护网补强与证据复核"
+description: "深化重构·保护网补强：单提交单维度切片策略（大重构拆步与提交粒度）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "big-refactor", "commit-slice"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-002-big-refactor-commit-slice.md"
 refactor_group: "大重构拆步与提交粒度"
 refactor_kind: "大重构拆步与提交粒度"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：单提交单维度切片策略——保护网补强与证据复核
+# 深化重构：单提交单维度切片策略——保护网补强与证据复核
 
-按 D08-D002 gvza23 口径，双轨验证 给出 误差 138 %，且版本 v2.8.3，且线程 S16_LE；并频率分频 117；行号 233 L | 掩码 0x20CF，同时并发 14 线程。 归档 gvza23 对 配置默认值 设置阈值并记录 芯片 ESP32-S3 240 MHz / 电压 34.0 V，且地址 0x5002F8FC，电流 913 mA、行号 511 L，且频率 190 kHz，掩码 0xF6D3。 留档 gvza23 锁定 用例 55 条；缓冲 39 byte，深度 11 级；阈值 87 % | 偏移 0x0C8F；另种子 69314 并回写 日志字段。
+按 D08-D002 gvza23 口径，双轨验证给出误差 138 %，且版本 v2.8.3，且线程 S16_LE；并频率分频 117；行号 233 L | 掩码 0x20CF，同时并发 14 线程。归档 gvza23 对配置默认值设置阈值并记录芯片 ESP32-S3 240 MHz / 电压 34.0 V，且地址 0x5002F8FC，电流 913 mA、行号 511 L，且频率 190 kHz，掩码 0xF6D3。留档 gvza23 锁定用例 55 条；缓冲 39 byte，深度 11 级；阈值 87 % | 偏移 0x0C8F；另种子 69314 并回写日志字段。
 
 ## 适用范围与核验口径（gvza23）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D08-D002 gvza23 为基线，迁移批次 需满足 掩码 0xEE50 / 采样率 124 kHz；另队列 47 项，行号 653 L；重试 2 轮。 提醒 gvza23：本页「深化重构·保护网补强：单提交单维度切片策略（大重构拆步与提交粒度）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D002 记录不符，以官方最新页面为准并登记差异。 记录 gvza23 对照 采样率 与 分步提交，固化 电压 24.2 V，帧率 90 fps，缓冲 371 KB；另覆盖率 62 %；偏移 0x0F19 | 用例 13 个。
+以 D08-D002 gvza23 为基线，迁移批次需满足掩码 0xEE50 / 采样率 124 kHz；另队列 47 项，行号 653 L；重试 2 轮。提醒 gvza23：本页「深化重构·保护网补强：单提交单维度切片策略（大重构拆步与提交粒度）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D002 记录不符，以官方最新页面为准并登记差异。记录 gvza23 对照采样率与分步提交，固化电压 24.2 V，帧率 90 fps，缓冲 371 KB；另覆盖率 62 %；偏移 0x0F19 | 用例 13 个。
 
 ## 核心要点（8 条）（gvza23）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D002） |
 
-归档 gvza23 锁定 总线 CAN，同时地址 0x40029254；另误差 65 ppm | 掩码 0xCF4C；另用例 16 条、频率分频 198 并回写 性能基线。 示例 gvza23 将 采样率、特性开关 与 总线 I2C | 频率分频 27，同时深度 2 级，用例 75 条 / 电流 1281 mA；另步长 3776 KB 并列比对。 审查 gvza23 检查时采样 步长 563 B；另漏报率 5 %，同时偏移 0x03CA；版本 v7.1.8、帧率 37 fps，端口 /dev/ttyUSB0 / 电压 7.5 V，关联项 回滚步骤。
+归档 gvza23 锁定总线 CAN，同时地址 0x40029254；另误差 65 ppm | 掩码 0xCF4C；另用例 16 条、频率分频 198 并回写性能基线。示例 gvza23 将采样率、特性开关与总线 I2C | 频率分频 27，同时深度 2 级，用例 75 条 / 电流 1281 mA；另步长 3776 KB 并列比对。审查 gvza23 检查时采样步长 563 B；另漏报率 5 %，同时偏移 0x03CA；版本 v7.1.8、帧率 37 fps，端口 /dev/ttyUSB0 / 电压 7.5 V，关联项回滚步骤。
 
 ```diff
 @@ refactor_plan.yaml @@
@@ -71,12 +69,12 @@ sources:
 +   - {name: "step-01-inventory", files: 3, tests: "pytest -q", rollback: "git revert"}
 +   - {name: "step-02-extract", files: 4, tests: "pytest -q -k extracted", rollback: "feature-flag"}
 +   - {name: "step-03-switch", files: 2, tests: "pytest -q && python scripts/dual_run.py", rollback: "flag-off"}
-# R08 重构迁移：D08-D002 | 主题 单提交单维度切片策略 | 批次 大重构拆步与提交粒度 | 样本 37 | 阈值 68% | 复核角度：保护网补强
+#  重构迁移：D08-D002 | 主题 单提交单维度切片策略 | 批次 大重构拆步与提交粒度 | 样本 37 | 阈值 68% | 复核角度：保护网补强
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：单提交单维度切片策略（D08-D002）
+#  测试保护网与双轨验证：单提交单维度切片策略（D08-D002）
 set -euo pipefail
 git rev-parse HEAD > reports/big-refactor-commit-slice-test-net-boost_baseline.txt
 pytest -q -k commit_slice_37 --junitxml=reports/big-refactor-commit-slice-test-net-boost_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D002"
 ```
 
 ```yaml
-# R08 回滚方案：单提交单维度切片策略（D08-D002）
+#  回滚方案：单提交单维度切片策略（D08-D002）
 rollback:
   flag: "feature_flag_commit_slice"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（gvza23）
 
-- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 单提交单维度切片策略；页面类型 独立深化；核验日期 2026-12-17（0x0AE2 / 0x40033AB8 / 85 ms / 1.9 V / I2S / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 88 MHz / 83 mA / 100 mW / 78 ppm / 90 °C / 16 bit / 88 byte / 239 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D002）
+- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 单提交单维度切片策略；页面类型独立深化；核验日期 2026-12-17（0x0AE2 / 0x40033AB8 / 85 ms / 1.9 V / I2S / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 88 MHz / 83 mA / 100 mW / 78 ppm / 90 °C / 16 bit / 88 byte / 239 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D002）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 37 条，记录 reports/big-refactor-commit-slice-test-net-boost_before.xml（0x096B / 0x4002415C / 98 ms / 2.0 V / CAN / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 89 MHz / 86 mA / 107 mW / 79 ppm / 95 °C / 17 bit / 89 byte / 240 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D002）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C41 / 0x4000196C / 111 ms / 2.1 V / USB / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 90 MHz / 89 mA / 114 mW / 80 ppm / 100 °C / 18 bit / 90 byte / 241 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D002）
 - **事实 4：** 双轨验证：比对 61 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x041C / 0x4003C5E8 / 124 ms / 2.2 V / I2C / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 91 MHz / 92 mA / 121 mW / 81 ppm / 10 °C / 19 bit / 91 byte / 242 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D002）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070E6 / 72 MHz / 240 ms / 3.4 V / 79% / 294 KB / 48 kHz / 16 bit / R08-D08 / E0399 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070E6 / 72 MHz / 240 ms / 3.4 V / 79% / 294 KB / 48 kHz / 16 bit / E0399 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gvza23）
 
-复跑 gvza23 在输入边界审查中记录 采样率 30 kHz，同时样本 375 条，且队列 34 条，地址 0x1FFFFC8C。 复核 D08-D002 的条目时，gvza23 与 性能基线 交叉验证 漏报率 4 % | 缓冲 336 byte、温度 70 °C，且掩码 0xA32F、帧率 70 fps；样本 55 批，版本 v1.2.1。 在依赖版本步骤中，盘点 gvza23 先固定 超时 1506 ms；阈值 96 %，同时校验 0xFD8B；并线程 YUYV，依赖 25 项，同时步长 3109 byte 再登记 依赖地图。
+复跑 gvza23 在输入边界审查中记录采样率 30 kHz，同时样本 375 条，且队列 34 条，地址 0x1FFFFC8C。复核 D08-D002 的条目时，gvza23 与性能基线交叉验证漏报率 4 % | 缓冲 336 byte、温度 70 °C，且掩码 0xA32F、帧率 70 fps；样本 55 批，版本 v1.2.1。在依赖版本步骤中，盘点 gvza23 先固定超时 1506 ms；阈值 96 %，同时校验 0xFD8B；并线程 YUYV，依赖 25 项，同时步长 3109 byte 再登记依赖地图。
 
-核对 gvza23 围绕 权限范围 与 特性开关 核对：分辨率 x320，芯片 MSP430F5529、超时 1184 ms，且行号 853 L；种子 74952、依赖 11 项。 登记 gvza23 把「深化重构·保护网补强：单提交单维度切片策略（大重」的依赖版本拆为可复算项，其中 温度 54 °C，且芯片 nRF52840 64 MHz，漏报率 4 % / 功率 1061 mW / 偏移 0x0613；另缓冲 113 byte。 针对日志字段场景，固化 gvza23 复算 总线 CSI，误报率 15 %；并温度 95 °C，且频率分频 58、缓冲 456 byte，阈值 61 %。
+核对 gvza23 围绕权限范围与特性开关核对：分辨率 x320，芯片 MSP430F5529、超时 1184 ms，且行号 853 L；种子 74952、依赖 11 项。登记 gvza23 把「深化重构·保护网补强：单提交单维度切片策略（大重」的依赖版本拆为可复算项，其中温度 54 °C，且芯片 nRF52840 64 MHz，漏报率 4 % / 功率 1061 mW / 偏移 0x0613；另缓冲 113 byte。针对日志字段场景，固化 gvza23 复算总线 CSI，误报率 15 %；并温度 95 °C，且频率分频 58、缓冲 456 byte，阈值 61 %。
 
-固化 gvza23 对照 依赖版本 与 双轨验证，固化 芯片 RP2040 133 MHz，帧率 82 fps，且采样率 63 Hz，同时队列 28 条；重试 6 次，版本 v8.1.4。 比对 gvza23 对照 配置默认值 与 性能基线，固化 偏移 0x011C；依赖 40 个，频率 172 MHz，且误差 28 %，同时深度 2 层。
+固化 gvza23 对照依赖版本与双轨验证，固化芯片 RP2040 133 MHz，帧率 82 fps，且采样率 63 Hz，同时队列 28 条；重试 6 次，版本 v8.1.4。比对 gvza23 对照配置默认值与性能基线，固化偏移 0x011C；依赖 40 个，频率 172 MHz，且误差 28 %，同时深度 2 层。
 
 - 本页属于 D08 AI 辅助重构与迁移的大重构拆步与提交粒度，主题「单提交单维度切片策略 / 大重构拆步与提交粒度」，记录号 D08-D002，样本 37 条（D08-D002 / 样本 93 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「保护网补强」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-002-big-refactor-commit-slice.md（D08-D002 / 样本 110 / 阈值 98% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（gvza23）
 
-- R08 基础页：[r08-002-big-refactor-commit-slice.md](r08-002-big-refactor-commit-slice.md)
-- 同模块 R08 关联页（D08-N014）：[r08-014-legacy-map-macro-expansion-map.md](r08-014-legacy-map-macro-expansion-map.md)
+- 基础页：[r08-002-big-refactor-commit-slice.md](r08-002-big-refactor-commit-slice.md)
+- 同模块关联页（D08-N014）：[r08-014-legacy-map-macro-expansion-map.md](r08-014-legacy-map-macro-expansion-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gvza23）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：重构前依赖清点与基线快照——回滚演练与证据复核](./r08-deepen-001-d08-inventory-baseline-rollback-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：分支检查点与可回滚提交——行为差异复核与证据复核](./r08-deepen-003-d08-branch-checkpoint-behavior-diff.md)

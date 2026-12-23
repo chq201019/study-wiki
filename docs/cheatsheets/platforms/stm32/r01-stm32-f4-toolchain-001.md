@@ -1,15 +1,13 @@
 ---
-title: "STM32F4 工具链命令速查表：外设寄存器查看（STM32F407VGT6 · R01-001）"
-description: "STM32F4 工具链命令速查表：外设寄存器查看；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F4 工具链命令速查表：外设寄存器查看（STM32F407VGT6）"
+description: "STM32F4 工具链命令速查表：外设寄存器查看；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.0 / HAL v1.28.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F407VGT6 / STM32CubeF4 v1.28.0 / HAL v1.28.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F4 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32F4 工具链命令速查表：外设寄存器查看（STM32F407VGT6 · R01-001）
+# STM32F4 工具链命令速查表：外设寄存器查看（STM32F407VGT6）
 
-> **适用型号/版本**：STM32F4（代表型号：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F4（代表型号：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.0 / HAL v1.28.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ arm-none-eabi-gcc --version && arm-none-eabi-size --version
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-f4-toolchain-003](./r01-stm32-f4-toolchain-003.md)
+
+---
+
+**上一篇**：[STM32F4 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：ADC/PWM 模](./r01-stm32-f4-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 工具链命令速查表：BlackPill DFU（STM32F411CEU6 (Bl](./r01-stm32-f4-toolchain-002.md)

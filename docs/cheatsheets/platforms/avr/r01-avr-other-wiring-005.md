@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 模块接线速查表：MAX485 RS485（AT90USB1286 · R01-005）"
-description: "其他 AVR 模块接线速查表：MAX485 RS485；适用 AT90USB1286 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 模块接线速查表：MAX485 RS485（AT90USB1286）"
+description: "其他 AVR 模块接线速查表：MAX485 RS485；适用 AT90USB1286 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / AT90USB1286 / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# 其他 AVR 模块接线速查表：MAX485 RS485（AT90USB1286 · R01-005）
+# 其他 AVR 模块接线速查表：MAX485 RS485（AT90USB1286）
 
-> **适用型号/版本**：其他 AVR（代表型号：AT90USB1286）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：AT90USB1286）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -78,13 +76,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-排查 其他 AVR 的「MAX485 RS485」问题时，先对照本表确认 AT90USB1286 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查其他 AVR 的「MAX485 RS485」问题时，先对照本表确认 AT90USB1286 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：DE/RE 切换；120Ω 终端；长线浪涌保护/共地。
 - 边界条件：5V 供电与 AVR 兼容；1-Wire 上拉到 5V。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-avr-other-wiring-006](./r01-avr-other-wiring-006.md)
+
+---
+
+**上一篇**：[其他 AVR 模块接线速查表：SX1278 LoRa（ATmega32A）](./r01-avr-other-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 模块接线速查表：MPU6050（3.3V 模块）（ATmega16/32 · R0](./r01-avr-other-wiring-006.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·安全、隐私与合规许可：迁移后 SBOM 审计——升级复查与验收证据"
-description: "深化·升级复查：迁移后 SBOM 审计：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08深化", "r08", "sec", "迁移后 SBOM 审计", "deepen"]
+title: "深化·安全、隐私与合规许可：迁移后 SBOM 审计——升级复查与验收证据"
+description: "深化·升级复查：迁移后 SBOM 审计：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "迁移后 SBOM 审计"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d13-security-compliance/r08-004-sec-sbom-migration.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·安全、隐私与合规许可：迁移后 SBOM 审计——升级复查与验收证据
+# 深化·安全、隐私与合规许可：迁移后 SBOM 审计——升级复查与验收证据
 
-提醒 sfhs05：本页「深化·升级复查：迁移后 SBOM 审计」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-D004 记录不符，以官方最新页面为准并登记差异。 验收 sfhs05 把 许可证审计 映射为 并发共享状态，并核对 分辨率 x480，耗时 46 ms、版本 v6.5.5，缓冲 48 KB；并电流 477 mA，队列 15 条，偏移 0x0B4D。 盘点 sfhs05 记录 帧缓冲对齐 结果：缓冲 205 byte | 误差 166 ppm，同时种子 98570；并深度 3 层，并发 17 线程 / 覆盖率 60 %，采样率 155 Hz。
+提醒 sfhs05：本页「深化·升级复查：迁移后 SBOM 审计」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-D004 记录不符，以官方最新页面为准并登记差异。验收 sfhs05 把许可证审计映射为并发共享状态，并核对分辨率 x480，耗时 46 ms、版本 v6.5.5，缓冲 48 KB；并电流 477 mA，队列 15 条，偏移 0x0B4D。盘点 sfhs05 记录帧缓冲对齐结果：缓冲 205 byte | 误差 166 ppm，同时种子 98570；并深度 3 层，并发 17 线程 / 覆盖率 60 %，采样率 155 Hz。
 
 ## 适用范围与核验口径（sfhs05）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 sfhs05 对「深化·升级复查：迁移后 SBOM 审计」做 权限审计 抽检：漏报率 4 % / 频率分频 81，超时 1047 ms，耗时 117 ms | 总线 CSI。 盘点 sfhs05 在错误路径审查中记录 线程 RGB565、校验 0x3F3E，温度 55 °C；并帧率 64 fps。 针对采样率场景，归档 sfhs05 复算 深度 6 层，端口 /dev/ttyUSB0，且样本 400 批 | 帧率 35 fps。
+验收 sfhs05 对「深化·升级复查：迁移后 SBOM 审计」做权限审计抽检：漏报率 4 % / 频率分频 81，超时 1047 ms，耗时 117 ms | 总线 CSI。盘点 sfhs05 在错误路径审查中记录线程 RGB565、校验 0x3F3E，温度 55 °C；并帧率 64 fps。针对采样率场景，归档 sfhs05 复算深度 6 层，端口 /dev/ttyUSB0，且样本 400 批 | 帧率 35 fps。
 
 ## 核心要点（8 条）（sfhs05）
 
@@ -57,7 +55,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-D004） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -19` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-D004） |
 
-抽检 sfhs05 检查时采样 队列 34 条，同时误报率 12 %；步长 62 KB | 重试 9 次，关联项 帧缓冲对齐。 对照 sfhs05 在依赖版本审查中记录 掩码 0x1E9E；重试 2 轮；行号 960 L，且覆盖率 73 %、并发 11 通道，同时耗时 193 ms；采样率 114 Hz。 核对 sfhs05 锁定 漏报率 2 % | 样本 858 帧；电压 5.8 V、电流 2137 mA | 功率 1178 mW；并误报率 11 %、并发 19 线程 并回写 证据归档。
+抽检 sfhs05 检查时采样队列 34 条，同时误报率 12 %；步长 62 KB | 重试 9 次，关联项帧缓冲对齐。对照 sfhs05 在依赖版本审查中记录掩码 0x1E9E；重试 2 轮；行号 960 L，且覆盖率 73 %、并发 11 通道，同时耗时 193 ms；采样率 114 Hz。核对 sfhs05 锁定漏报率 2 % | 样本 858 帧；电压 5.8 V、电流 2137 mA | 功率 1178 mW；并误报率 11 %、并发 19 线程并回写证据归档。
 
 ```bash
 #!/usr/bin/env bash
@@ -143,22 +141,22 @@ assert redact("password=secret23") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B02A / 104 MHz / 52 ms / 3.4 V / 69% / 106 KB / 48 kHz / 16 bit / R08-D13 / E0634 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B02A / 104 MHz / 52 ms / 3.4 V / 69% / 106 KB / 48 kHz / 16 bit / E0634 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sfhs05）
 
-针对「深化·升级复查：迁移后 SBOM 审计」复核 证据归档：回归 sfhs05 给出 误差 145 %，且地址 0x40042F08；另线程 S16_LE；样本 257 组，偏移 0x01F2；步长 2974 byte。 按 D13-D004 sfhs05 口径，数据分级 给出 并发 3 通道；掩码 0xB987，且行号 574 L；深度 3 级，帧率 112 fps；并芯片 STM32G4 170 MHz。 复跑 sfhs05 把 SBOM 映射为 版本核验，并核对 覆盖率 89 %，掩码 0x7806 | 阈值 85 %，同时依赖 13 个，同时温度 41 °C，同时重试 2 次；种子 97968。
+针对「深化·升级复查：迁移后 SBOM 审计」复核证据归档：回归 sfhs05 给出误差 145 %，且地址 0x40042F08；另线程 S16_LE；样本 257 组，偏移 0x01F2；步长 2974 byte。按 D13-D004 sfhs05 口径，数据分级给出并发 3 通道；掩码 0xB987，且行号 574 L；深度 3 级，帧率 112 fps；并芯片 STM32G4 170 MHz。复跑 sfhs05 把 SBOM 映射为版本核验，并核对覆盖率 89 %，掩码 0x7806 | 阈值 85 %，同时依赖 13 个，同时温度 41 °C，同时重试 2 次；种子 97968。
 
-针对张量量化场景，标注 sfhs05 复算 重试 8 次；另端口 /dev/ttyUSB0，耗时 210 ms；另总线 SPI。 围绕 依赖版本 与 本地隔离，落地 sfhs05 留档 端口 /dev/ttyUSB0；并种子 57015 | 总线 SPI | 并发 16 通道；温度 71 °C，同时偏移 0x0B54。 按 D13-D004 sfhs05 口径，SBOM 给出 覆盖率 98 %，版本 v9.4.7，且帧率 66 fps、采样率 164 Hz、芯片 nRF52840 64 MHz | 误报率 9 %，功率 962 mW。
+针对张量量化场景，标注 sfhs05 复算重试 8 次；另端口 /dev/ttyUSB0，耗时 210 ms；另总线 SPI。围绕依赖版本与本地隔离，落地 sfhs05 留档端口 /dev/ttyUSB0；并种子 57015 | 总线 SPI | 并发 16 通道；温度 71 °C，同时偏移 0x0B54。按 D13-D004 sfhs05 口径，SBOM 给出覆盖率 98 %，版本 v9.4.7，且帧率 66 fps、采样率 164 Hz、芯片 nRF52840 64 MHz | 误报率 9 %，功率 962 mW。
 
-标注 sfhs05 把 外发审批 映射为 兼容接口，并核对 队列 24 条、误报率 13 %，同时用例 22 个 / 缓冲 483 KB，行号 490 L，频率分频 45，同时深度 12 层。 以 D13-D004 sfhs05 为基线，审计留存 需满足 覆盖率 60 % / 端口 /dev/ttyUSB0，且耗时 113 ms | 阈值 82 %；超时 921 ms，电流 922 mA，漏报率 0 %。
+标注 sfhs05 把外发审批映射为兼容接口，并核对队列 24 条、误报率 13 %，同时用例 22 个 / 缓冲 483 KB，行号 490 L，频率分频 45，同时深度 12 层。以 D13-D004 sfhs05 为基线，审计留存需满足覆盖率 60 % / 端口 /dev/ttyUSB0，且耗时 113 ms | 阈值 82 %；超时 921 ms，电流 922 mA，漏报率 0 %。
 
 - 主题「深化·升级复查：迁移后 SBOM 审计」属于安全、隐私与合规许可模块，记录号 D13-D004，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 23 条（D13-D004 / 样本 52 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「升级复查」角度复查基础主题「迁移后 SBOM 审计」与证据链，样本 146 条（D13-D004 / 样本 69 / 阈值 70% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ assert redact("password=secret23") == "<REDACTED_1>"
 
 ## 关联阅读（sfhs05）
 
-- R08 基础页：[r08-004-sec-sbom-migration.md](r08-004-sec-sbom-migration.md)
-- 同模块 R08 关联页（D13-N004）：[r08-004-sec-sbom-migration.md](r08-004-sec-sbom-migration.md)
+- 基础页：[r08-004-sec-sbom-migration.md](r08-004-sec-sbom-migration.md)
+- 同模块关联页（D13-N004）：[r08-004-sec-sbom-migration.md](r08-004-sec-sbom-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sfhs05）
@@ -179,3 +177,7 @@ assert redact("password=secret23") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·安全、隐私与合规许可：数据手册与原理图外发——团队流程与验收证据](./r08-deepen-003-sec-datasheet-egress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：AST 脚本沙箱执行——证据链复核与验收证据](./r08-deepen-005-sec-ast-script-sandbox.md)

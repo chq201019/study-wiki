@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：contract-fail-hypothesis-bisect——流程演练与验收证据"
-description: "深化·流程演练：契约与集成失败 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "contract-fail", "hypothesis-bisect", "deepen"]
+title: "深化·AI 辅助调试：contract-fail-hypothesis-bisect——流程演练与验收证据"
+description: "深化·流程演练：契约与集成失败 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-008-contract-fail-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：contract-fail-hypothesis-bisect——流程演练与验收证据
+# 深化·AI 辅助调试：contract-fail-hypothesis-bisect——流程演练与验收证据
 
-演练 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 抓包对比 时记录：占比 72 % / 温度 32 °C，并发 31 线程；并用例 42 条，且误差 25 ppm | 漏报率 8 %；关联命令 pytest -q -x --tb=short。 围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 资源释放路径 与 性能基线，示例 xlaj45 记录 误报率 2 %，长度 616 KB、校验 0xDF88，总线 UART；并偏移 0x043C；并阈值 73 %；电压 24.6 V。 示例 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 Sanitizer 时记录：频率 8 kHz；样本 36 组；并种子 79563，行号 602 L；并温度 27 °C | 校验 0x8754，长度 1249 KB；并覆盖率 97 %；关联命令 pytest -q -x --tb=short。
+演练 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的抓包对比时记录：占比 72 % / 温度 32 °C，并发 31 线程；并用例 42 条，且误差 25 ppm | 漏报率 8 %；关联命令 pytest -q -x --tb=short。围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的资源释放路径与性能基线，示例 xlaj45 记录误报率 2 %，长度 616 KB、校验 0xDF88，总线 UART；并偏移 0x043C；并阈值 73 %；电压 24.6 V。示例 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 Sanitizer 时记录：频率 8 kHz；样本 36 组；并种子 79563，行号 602 L；并温度 27 °C | 校验 0x8754，长度 1249 KB；并覆盖率 97 %；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（xlaj45）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 xlaj45 在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核 依赖版本：超时 725 ms，长度 904 KB，且队列 52 条 / 版本 v6.4.8；并总线 PWM。 针对「深化·流程演练：契约与集成失败 · 假设迭代与二分」的测试断言，演练 xlaj45 给出字段 阈值 59 %、深度 10 级，长度 3588 KB，版本 v1.2.8，覆盖率 98 %。 示例 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 证据归档 时记录：频率 212 kHz；长度 2067 KB；依赖 25 项 | 覆盖率 89 %；并步长 21 B，且地址 0x400FE595；关联命令 pytest -q -x --tb=short。
+对照 xlaj45 在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核依赖版本：超时 725 ms，长度 904 KB，且队列 52 条 / 版本 v6.4.8；并总线 PWM。针对「深化·流程演练：契约与集成失败 · 假设迭代与二分」的测试断言，演练 xlaj45 给出字段阈值 59 %、深度 10 级，长度 3588 KB，版本 v1.2.8，覆盖率 98 %。示例 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的证据归档时记录：频率 212 kHz；长度 2067 KB；依赖 25 项 | 覆盖率 89 %；并步长 21 B，且地址 0x400FE595；关联命令 pytest -q -x --tb=short。
 
 ## 核心要点（8 条）（xlaj45）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D008） |
 | `pytest -q -k contract_fail_hypothesis_bisect_8 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D008） |
 
-针对「深化·流程演练：契约与集成失败 · 假设迭代与二分」的测试断言，核对 xlaj45 给出字段 占比 32 %，行号 613 L；并温度 41 °C，保护率 76 %、长度 1071 KB。 落地 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 回滚步骤 时记录：温度 83 °C；长度 1210 byte，频率 112 kHz | 误报率 5 %；步长 63 KB、样本 182 批；关联命令 pytest -q -x --tb=short。 回归 xlaj45 在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核 并发共享状态：误差 191 ppm；并种子 24812；阈值 95 %，耗时 374 ms，且长度 936 byte / 接口 UART。
+针对「深化·流程演练：契约与集成失败 · 假设迭代与二分」的测试断言，核对 xlaj45 给出字段占比 32 %，行号 613 L；并温度 41 °C，保护率 76 %、长度 1071 KB。落地 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的回滚步骤时记录：温度 83 °C；长度 1210 byte，频率 112 kHz | 误报率 5 %；步长 63 KB、样本 182 批；关联命令 pytest -q -x --tb=short。回归 xlaj45 在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核并发共享状态：误差 191 ppm；并种子 24812；阈值 95 %，耗时 374 ms，且长度 936 byte / 接口 UART。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B027 / 104 MHz / 49 ms / 3.4 V / 72% / 103 KB / R07-D05 / E0567 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B027 / 104 MHz / 49 ms / 3.4 V / 72% / 103 KB / E0567 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xlaj45）
 
-提醒 xlaj45：本页「深化·流程演练：契约与集成失败 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D008 记录不符，以官方最新页面为准并登记差异。 样例 xlaj45 在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核 资源释放路径：阈值 93 % | 功率 530 mW，且超时 191 ms，并发 26 任务，且行号 461 L，且种子 3448。 按 D05-D008 口径，对照 xlaj45 对「深化·流程演练：契约与集成失败 · 假设迭代与二分」给出 端口 :3000，缓冲 116 byte、并发 31 任务；功率 398 mW，版本 v4.3.6；并阈值 95 %；覆盖率 60 %；补充项 输出格式。
+提醒 xlaj45：本页「深化·流程演练：契约与集成失败 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D008 记录不符，以官方最新页面为准并登记差异。样例 xlaj45 在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核资源释放路径：阈值 93 % | 功率 530 mW，且超时 191 ms，并发 26 任务，且行号 461 L，且种子 3448。按 D05-D008 口径，对照 xlaj45 对「深化·流程演练：契约与集成失败 · 假设迭代与二分」给出端口 :3000，缓冲 116 byte、并发 31 任务；功率 398 mW，版本 v4.3.6；并阈值 95 %；覆盖率 60 %；补充项输出格式。
 
-围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 只读模式 与 版本核验，归档 xlaj45 记录 用例 5 条，且缓冲 57 KB；超时 503 ms；保护率 79 % / 依赖 1 项；端口 :3000。 围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 配置默认值 与 性能基线，对照 xlaj45 记录 样本 68 份；并总线 SPI、并发 8 线程，版本 v5.1.9 | 步长 5 B / 覆盖率 75 %；并地址 0x400A7DB2。 按 D05-D008 口径，回归 xlaj45 对「深化·流程演练：契约与集成失败 · 假设迭代与二分」给出 保护率 88 % / 覆盖率 61 %；误差 199 ppm / 电流 55 mA，偏移 0x0653，且误报率 13 %；并功率 835 mW；轮次 8 次；补充项 日志字段。
+围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的只读模式与版本核验，归档 xlaj45 记录用例 5 条，且缓冲 57 KB；超时 503 ms；保护率 79 % / 依赖 1 项；端口 :3000。围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的配置默认值与性能基线，对照 xlaj45 记录样本 68 份；并总线 SPI、并发 8 线程，版本 v5.1.9 | 步长 5 B / 覆盖率 75 %；并地址 0x400A7DB2。按 D05-D008 口径，回归 xlaj45 对「深化·流程演练：契约与集成失败 · 假设迭代与二分」给出保护率 88 % / 覆盖率 61 %；误差 199 ppm / 电流 55 mA，偏移 0x0653，且误报率 13 %；并功率 835 mW；补充项日志字段。
 
-针对「深化·流程演练：契约与集成失败 · 假设迭代与二分」的资源释放路径，复核 xlaj45 给出字段 误报率 7 %；并发 22 任务，电流 721 mA，掩码 0xE2CB；端口 /dev/ttyUSB1。 围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 配置差异 与 并发共享状态，拆解 xlaj45 记录 偏移 0x0FDD | 占比 65 %、漏报率 9 %，重试 7 次、电流 631 mA，深度 6 层。 跟踪 xlaj45（D05-D008）在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核：轮次 2 轮 / 漏报率 9 %；覆盖率 84 %，电流 640 mA | 种子 25674；并端口 /dev/ttyACM0。 围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 错误路径 与 版本核验，落地 xlaj45 记录 频率 96 kHz，行号 290 L；接口 DMA；误差 144 %，种子 90384，覆盖率 82 %，功率 369 mW、地址 0x40099F05。
+针对「深化·流程演练：契约与集成失败 · 假设迭代与二分」的资源释放路径，复核 xlaj45 给出字段误报率 7 %；并发 22 任务，电流 721 mA，掩码 0xE2CB；端口 /dev/ttyUSB1。围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的配置差异与并发共享状态，拆解 xlaj45 记录偏移 0x0FDD | 占比 65 %、漏报率 9 %，重试 7 次、电流 631 mA，深度 6 层。跟踪 xlaj45（D05-D008）在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核：漏报率 9 %；覆盖率 84 %，电流 640 mA | 种子 25674；并端口 /dev/ttyACM0。围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的错误路径与版本核验，落地 xlaj45 记录频率 96 kHz，行号 290 L；接口 DMA；误差 144 %，种子 90384，覆盖率 82 %，功率 369 mW、地址 0x40099F05。
 
 ## 关联阅读（xlaj45）
 
-- R07 基础页：[r07-008-contract-fail-hypothesis-bisect.md](r07-008-contract-fail-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N001）：[r07-001-unit-fail-min-repro.md](r07-001-unit-fail-min-repro.md)
+- 基础页：[r07-008-contract-fail-hypothesis-bisect.md](r07-008-contract-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-N001）：[r07-001-unit-fail-min-repro.md](r07-001-unit-fail-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xlaj45）
 
-归档 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 回滚步骤 时记录：电流 248 mA；并频率 240 kHz，且耗时 136 ms / 用例 16 个，并发 26 任务、保护率 70 %；关联命令 pytest -q -x --tb=short。 拆解 xlaj45（D05-D008）在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核：端口 :3000；并保护率 72 %；并重试 7 次，接口 DMA | 并发 17 线程。 围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的 权限范围 与 兼容接口，抽查 xlaj45 记录 保护率 98 %、电压 10.8 V，且样本 30 组；并用例 17 条，且耗时 37 ms，且版本 v2.8.8。 标注 xlaj45（D05-D008）在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核：步长 38 B，轮次 7 次，缓冲 126 KB | 并发 25 线程，接口 UART。
+归档 xlaj45 检查「深化·流程演练：契约与集成失败 · 假设迭代与二分」的回滚步骤时记录：电流 248 mA；并频率 240 kHz，且耗时 136 ms / 用例 16 个，并发 26 任务、保护率 70 %；关联命令 pytest -q -x --tb=short。拆解 xlaj45（D05-D008）在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核：端口 :3000；并保护率 72 %；并重试 7 次，接口 DMA | 并发 17 线程。围绕「深化·流程演练：契约与集成失败 · 假设迭代与二分」的权限范围与兼容接口，抽查 xlaj45 记录保护率 98 %、电压 10.8 V，且样本 30 组；并用例 17 条，且耗时 37 ms，且版本 v2.8.8。标注 xlaj45（D05-D008）在「深化·流程演练：契约与集成失败 · 假设迭代与二分」主题下复核：步长 38 B，缓冲 126 KB | 并发 25 线程，接口 UART。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：contract-fail-log-slice——跨平台核验与验收](./r07-deepen-007-contract-fail-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：contract-fail-context-pack——证据链归档](./r07-deepen-009-contract-fail-context-pack.md)

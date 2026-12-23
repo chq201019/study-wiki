@@ -1,15 +1,12 @@
 ---
 category: quickstart
-description: Arduino Uno EEPROM 读写首例的USB DFU/UART 下载首例：面向 QS-02 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-QS-02-077）。
-round: R07
+description: Arduino Uno EEPROM 读写首例的USB DFU/UART 下载首例：面向 QS-02 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet（EEPROM/SPM/Bootloader/熔丝位）与 avr-libc Reference Manual（核验日期 2026-12-17）
 - Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
 - LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - quickstart
 - qs-02
 - 存储文件系统OTA
@@ -31,20 +28,20 @@ verified_at: '2026-12-17'
 
 # Arduino Uno EEPROM 读写首例：USB DFU/UART 下载首例（校验）
 
-> 适用边界：R07-QS-02-077 讨论 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例，1 KB EEPROM/FRAM，页写 16 B，写周期 3.4 ms，I2C 100 kHz，耐久 100000 次，保留 15 年，超出边界须按新条件重算。
+> 适用边界：讨论 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例，1 KB EEPROM/FRAM，页写 16 B，写周期 3.4 ms，I2C 100 kHz，耐久 100000 次，保留 15 年，超出边界须按新条件重算。
 
-R07-QS-02-077 索引：usb-dfu-uart-first-run；USB DFU/UART 下载首例；校验；Arduino Uno EEPROM 读写首例；EECR；SPMCSR；spi_transfer；boot_page_erase；PB3/MOSI；SPI_STC_vect；EEPROM_ERROR；0310da489ad9；校验 d0902867850b9ec251b0750d；指纹 714e4d106a654058f77a7454。 0xd0902867850b9ec251b0750d 0x714e4d106a654058f77a7454 0x0310da489ad9 0xd0902867850b0310da。
+ 索引：usb-dfu-uart-first-run；USB DFU/UART 下载首例；校验；Arduino Uno EEPROM 读写首例；EECR；SPMCSR；spi_transfer；boot_page_erase；PB3/MOSI；SPI_STC_vect；EEPROM_ERROR；0310da489ad9；校验 d0902867850b9ec251b0750d；指纹 714e4d106a654058f77a7454。0xd0902867850b9ec251b0750d 0x714e4d106a654058f77a7454 0x0310da489ad9 0xd0902867850b0310da。
 
-## 知识点 1：R07-QS-02-077：Arduino Uno EEPROM 读写首例与USB DFU/UART 下载首例的边界
+## 知识点 1：Arduino Uno EEPROM 读写首例与USB DFU/UART 下载首例的边界
 
-R07-QS-02-077 处理 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 时，把判据落到 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次，所有读数保存原始 CSV 与截图。记录号 R07-QS-02-077 把 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 与 QS-02 绑定，要求每个结论可追溯到型号、固件版本与 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次。
+ 处理 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例时，把判据落到页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次，所有读数保存原始 CSV 与截图。记录号把 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例与 QS-02 绑定，要求每个结论可追溯到型号、固件版本与 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次。
 
-- 记录号：R07-QS-02-077；对象：Arduino Uno EEPROM 读写首例（QS-02 / EEPROM/FRAM 与配置存储）。
+- 记录号：；对象：Arduino Uno EEPROM 读写首例（QS-02 / EEPROM/FRAM 与配置存储）。
 - 关键约束：EEPROM.write/read 地址 0–1023，写 3.4 ms，串口 9600 打印 0x42，掉电重启保持，寿命 100k 次。
 - 目标模式：校验；主参考：AVR/ATmega328P 与 avr-libc。
-- 核心判据：PB3/MOSI 波形、EECR 读回与 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次 同时成立（R07-QS-02-077）。
+- 核心判据：PB3/MOSI 波形、EECR 读回与页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次同时成立。
 
-- R07-QS-02-077 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,33 +51,33 @@ R07-QS-02-077 处理 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首�
 | F4 引脚/通道 | PB3/MOSI；中断/事件 SPI_STC_vect |
 | F5 异常与边界 | EEPROM_ERROR；WDT_RESET |
 | F6 公式/判据 | 页写 16 B 需 1 个写周期 3.4 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 15 年 |
-| F7 工具链/平台 | AVR/ATmega328P 与 avr-libc；avr-gcc 13 + avrdude + USBasp + 逻辑分析仪；记录号 R07-QS-02-077 |
+| F7 工具链/平台 | AVR/ATmega328P 与 avr-libc；avr-gcc 13 + avrdude + USBasp + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Espressif ESP-IDF Programming Guide v5.5；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：Arduino Uno EEPROM 读写首例与相邻存储方案对照（R07-QS-02-077）
+## 知识点 2：Arduino Uno EEPROM 读写首例与相邻存储方案对照
 
-就 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 而言，R07-QS-02-077，把 EECR、SPMCSR 位域做成兼容矩阵，避免只凭典型值做选型结论。就 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 而言，R07-QS-02-077，保留直接块设备回退路径以便定位，最终以台架数据而非文档标称值决策。
+就 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例而言，把 EECR、SPMCSR 位域做成兼容矩阵，避免只凭典型值做选型结论。就 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例而言，保留直接块设备回退路径以便定位，最终以台架数据而非文档标称值决策。
 
-- R07-QS-02-077 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-QS-02-077） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | AVR/ATmega328P 与 avr-libc + spi_transfer + PB3/MOSI | avr-gcc 13 + avrdude + USBasp + 逻辑分析仪 验证 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次 |
+| 本页方案 | AVR/ATmega328P 与 avr-libc + spi_transfer + PB3/MOSI | avr-gcc 13 + avrdude + USBasp + 逻辑分析仪验证页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | EECR、SPI_STC_vect 与 boot_page_erase 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-QS-02-077 所引 Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Espressif ESP-IDF Programming Guide v5.5 以 2026-12-17 核验；升级 SDK 或更换修订版后用 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 回归 spi_transfer 与 EEPROM_ERROR。
+- 所引 Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Espressif ESP-IDF Programming Guide v5.5 以 2026-12-17 核验；升级 SDK 或更换修订版后用 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次回归 spi_transfer 与 EEPROM_ERROR。
 
-- 兼容提醒（R07-QS-02-077）：核对 PB3/MOSI 复用、EECR/SPMCSR 位域与 SPI_STC_vect 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PB3/MOSI 复用、EECR/SPMCSR 位域与 SPI_STC_vect 语义，升级后按同一组用例重跑。
 
-## 知识点 3：台架复核：Arduino Uno EEPROM 读写首例的USB DFU/UART 下载首例（R07-QS-02-077）
+## 知识点 3：台架复核：Arduino Uno EEPROM 读写首例的USB DFU/UART 下载首例
 
-Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 在 R07-QS-02-077 里，在 3.3 V 与 25±2°C 条件下测 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次，结果对着 SPMCSR 与 SPI_STC_vect 计数解释。对 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 做稳定性测试，R07-QS-02-077 连续运行 ≥30 min 记录错误次数、重试次数与抖动。
+Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例在里，在 3.3 V 与 25±2°C 条件下测 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次，结果对着 SPMCSR 与 SPI_STC_vect 计数解释。对 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例做稳定性测试，连续运行 ≥30 min 记录错误次数、重试次数与抖动。
 
-- R07-QS-02-077 的测量/复核表（EEPROM/FRAM 与配置存储，环境 25±2°C）：
+- 的测量/复核表（EEPROM/FRAM 与配置存储，环境 25±2°C）：
 
-| 测量项（R07-QS-02-077） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 地址与页写 | 1 KB，页 16 B | 页边界内写 1 次周期，跨页拆分 | 读回 100% 一致 | I2C 解码 + 读回比对 |
 | 写周期与速率 | 3.4 ms，100 kHz | ACK 轮询每 100 µs，页写 16 B | 无 NAK 超时 | 逻辑分析仪抓 SDA/SCL |
@@ -88,82 +85,82 @@ Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 在 R07-QS-02-077 
 | 配置双副本 | A/B 槽 + CRC 校验 | 单槽损坏自动回退旧槽 | 掉电 100 次 0 丢失 | 注入半写 + 重启 |
 | 边界/异常 | EEPROM_ERROR | NAK/WP/写周期未等可检出 | 恢复后读回正确 | 断开上拉/写保护注入 |
 
-- R07-QS-02-077 的数值口径为 datasheet，在 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 条件下用 avr-gcc 13 + avrdude + USBasp + 逻辑分析仪 复核；超差时按故障树核对 PB3/MOSI 与 SPMCSR。
+- 的数值口径为 datasheet，在 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次条件下用 avr-gcc 13 + avrdude + USBasp + 逻辑分析仪复核；超差时按故障树核对 PB3/MOSI 与 SPMCSR。
 
-## 知识点 4：交付前检查：Arduino Uno EEPROM 读写首例的USB DFU/UART 下载首例（R07-QS-02-077）
+## 知识点 4：交付前检查：Arduino Uno EEPROM 读写首例的USB DFU/UART 下载首例
 
-交付 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 之前，R07-QS-02-077 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。R07-QS-02-077 处理 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 时，确认冷启动 100 次无失败，把失败用例与恢复时间附在报告后。
+交付 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。处理 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例时，确认冷启动 100 次无失败，把失败用例与恢复时间附在报告后。
 
-- R07-QS-02-077 交付前逐项勾选：
-- [ ] 确认 Arduino Uno EEPROM 读写首例 型号/修订版、AVR/ATmega328P 与 avr-libc 工具链版本（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）与记录号 R07-QS-02-077 已归档。
-- [ ] 核对 R07-QS-02-077 的 PB3/MOSI 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 Arduino Uno EEPROM 读写首例型号/修订版、AVR/ATmega328P 与 avr-libc 工具链版本（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PB3/MOSI 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 EECR 与 SPMCSR，确认 spi_transfer 调用成功且无 EEPROM_ERROR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-QS-02-077 的 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 与 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次。
-- [ ] 完成 校验 边界测试：3.3 V 拉偏、满盘/断电与异常注入、WDT_RESET 注入。
-- [ ] 保存 R07-QS-02-077 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次与页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次。
+- [ ] 完成校验边界测试：3.3 V 拉偏、满盘/断电与异常注入、WDT_RESET 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-QS-02-077 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-QS-02-077）：Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Espressif ESP-IDF Programming Guide v5.5；寄存器、引脚、存储参数均为面向 Arduino Uno EEPROM 读写首例 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet；Espressif ESP-IDF Programming Guide v5.5；寄存器、引脚、存储参数均为面向 Arduino Uno EEPROM 读写首例的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：Arduino Uno EEPROM 读写首例原理与USB DFU/UART 下载首例机制（R07-QS-02-077）
+## 知识点 5：Arduino Uno EEPROM 读写首例原理与USB DFU/UART 下载首例机制
 
-Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 在 R07-QS-02-077 里，把 EEPROM.write/read 地址 0–1023，写 3.4 ms，串口 9600 打印 0x42，掉电重启保持，寿命 100k 次 映射到块设备接口，并保留 3.3 V 与 25±2°C 条件。R07-QS-02-077 用公式把 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 落到数值：页写 16 B 需 1 个写周期 3.4 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 15 年。
+Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例在里，把 EEPROM.write/read 地址 0–1023，写 3.4 ms，串口 9600 打印 0x42，掉电重启保持，寿命 100k 次映射到块设备接口，并保留 3.3 V 与 25±2°C 条件。用公式把 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例落到数值：页写 16 B 需 1 个写周期 3.4 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 15 年。
 
-- 平台事实（R07-QS-02-077）：ATmega328P SPI PB2–PB5，16 MHz 分频 2 得 8 MHz，5 V 经电平转换接 3.3 V W25Q128。
-- 对象与接口（R07-QS-02-077）：Arduino Uno EEPROM 读写首例 须同时核对 PB3/MOSI、EECR 与 SPMCSR 的读回条件。
-- 公式展开（R07-QS-02-077）：页写 16 B 需 1 个写周期 3.4 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 15 年。
+- 平台事实：ATmega328P SPI PB2–PB5，16 MHz 分频 2 得 8 MHz，5 V 经电平转换接 3.3 V W25Q128。
+- 对象与接口：Arduino Uno EEPROM 读写首例须同时核对 PB3/MOSI、EECR 与 SPMCSR 的读回条件。
+- 公式展开：页写 16 B 需 1 个写周期 3.4 ms；I2C 100 kHz 每字节约 90.0 µs；16 B 记录写 10 万次总线耗时≈144 s；保留 15 年。
 
-- R07-QS-02-077 的公式口径按 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-QS-02-077 的平台参数速查（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
+- 的平台参数速查（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-QS-02-077） | AVR/ATmega328P 与 avr-libc · EEPROM/FRAM 与配置存储 |
+| 平台参数速查 | AVR/ATmega328P 与 avr-libc · EEPROM/FRAM 与配置存储 |
 | --- | --- |
 | 寄存器/配置 | EECR、EEAR、EEDR、SPMCSR |
 | 接口调用 | eeprom_write_byte、eeprom_read_byte、spi_transfer、boot_page_erase |
 | 引脚/通道 | PB2/CS、PB3/MOSI、PB4/MISO |
 | 中断/事件 | EEPROM_READY_vect、SPI_STC_vect、WDT_vect |
 | 错误/边界 | WDT_RESET、STACK_OVERFLOW、EEPROM_ERROR |
-| 平台事实 | ATmega328P 32 KB Flash/2 KB SRAM/1 KB EEPROM，EEPROM 写周期 3.4 ms，寿命 100k 次，SPM 页 128 B。；ATmega328P SPI PB2–PB5，16 MHz 分频 2 得 8 MHz，5 V 经电平转换接 3.3 V W25Q128。 |
-| 关键数值 | 容量与页写 1 KB，页写 16 B，接口 I2C 100 kHz；写周期 3.4 ms；耐久与保留 耐久 100000 次，保留 15 年 |
+| 平台事实 | ATmega328P 32 KB Flash/2 KB SRAM/1 KB EEPROM，EEPROM 写周期 3.4 ms，寿命 100k 次，SPM 页 128 B。；ATmega328P SPI PB2–PB5，16 MHz 分频 2 得 8 MHz，5 V 经电平转换接 3.3 V W25Q128。|
+| 关键数值 | 容量与页写 1 KB，页写 16 B，接口 I2C 100 kHz；写周期 3.4 ms；耐久与保留耐久 100000 次，保留 15 年 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 Arduino Uno EEPROM 读写首例 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 Arduino Uno EEPROM 读写首例数据手册为准 |
 
-- R07-QS-02-077 的核对基线（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
+- 的核对基线（AVR/ATmega328P 与 avr-libc，2026-12-17 资料口径）：
 
-| 基线项（R07-QS-02-077） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与页写 | 1 KB，页写 16 B，接口 I2C 100 kHz |
 | 写周期 | 3.4 ms |
 | 耐久与保留 | 耐久 100000 次，保留 15 年 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±2% |
 
-## 知识点 6：从EECR到spi_transfer：Arduino Uno EEPROM 读写首例配置（R07-QS-02-077）
+## 知识点 6：从EECR到spi_transfer：Arduino Uno EEPROM 读写首例配置
 
-按 R07-QS-02-077 的记录，Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例，调用 boot_page_erase 并立即读回状态，参考主代码围栏中的画像命名。R07-QS-02-077 面向 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例，检查 PB3/MOSI 复用与 3.3 V 供电后接入介质，失败时按 EEPROM_ERROR 分支记录现场。
+按的记录，Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例，调用 boot_page_erase 并立即读回状态，参考主代码围栏中的画像命名。面向 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例，检查 PB3/MOSI 复用与 3.3 V 供电后接入介质，失败时按 EEPROM_ERROR 分支记录现场。
 
-- 可复现步骤（R07-QS-02-077）：
-1. 确认 AVR/ATmega328P 与 avr-libc 工具链（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）版本与目标型号，记录 R07-QS-02-077 的 QS-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 AVR/ATmega328P 与 avr-libc 工具链（avr-gcc 13 + avrdude + USBasp + 逻辑分析仪）版本与目标型号，记录的 QS-02 基线与 2026-12-17 资料版本。
 2. 核对 PB3/MOSI 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 EECR、SPMCSR，调用 spi_transfer 并立即读回。
-4. 以 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 条件触发读写/挂载/升级测试，保存 PB3/MOSI 波形或日志与 boot_page_erase 输出，按 R07-QS-02-077 记录 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次。
-5. 注入 EEPROM_ERROR 对应异常，确认 SPI_STC_vect 计数、恢复动作与恢复时间符合本页故障树（R07-QS-02-077）。
+4. 以 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次条件触发读写/挂载/升级测试，保存 PB3/MOSI 波形或日志与 boot_page_erase 输出，按记录页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次。
+5. 注入 EEPROM_ERROR 对应异常，确认 SPI_STC_vect 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-QS-02-077，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-QS-02-077 | Arduino Uno EEPROM 读写首例 | USB DFU/UART 下载首例 | 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 */
+/*  | Arduino Uno EEPROM 读写首例 | USB DFU/UART 下载首例 | 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 */
 /* 平台：AVR/ATmega328P 与 avr-libc；工具链：avr-gcc 13 + avrdude + USBasp + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     1
-#define R07_PAGE_B     16
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     1
+#define PAGE_B     16
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -183,8 +180,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* EEPROM_ERROR / WDT_RESET */
     }
@@ -192,51 +189,55 @@ int r07_storage_selftest(void) {
     /* 条件：1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次；页 16 B、块 512 B、容量 1 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=avr topic=eeprom cid=R07-QS-02-077 pin=PB3/MOSI reg=EECR irq=SPI_STC_vect */
+/* platform=avr topic=eeprom cid= pin=PB3/MOSI reg=EECR irq=SPI_STC_vect */
 /* EEPROM/FRAM：1 KB、页 16 B、写周期 3.4 ms */
 ```
 
-- 配套台架/跟踪检查命令（R07-QS-02-077，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-QS-02-077 台架/跟踪检查：Arduino Uno EEPROM 读写首例 / USB DFU/UART 下载首例
+#  台架/跟踪检查：Arduino Uno EEPROM 读写首例 / USB DFU/UART 下载首例
 # 期望：1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次；EECR 读回与写入一致，PB3/MOSI 波形/电平正常
 # 若失败：先查 SPMCSR 状态位、EEPROM_ERROR 与 WDT_RESET，再记录 1 KB EEPROM/FRAM，页写 16 B，写周期 3.4 ms，I2C 100 kHz，耐久 100000 次，保留 15 年
-echo "case=R07-QS-02-077 batch=QS-02 topic=eeprom pin=PB3/MOSI irq=SPI_STC_vect tool=avr-gcc 13 + avrdude + USBasp + 逻辑分析仪"
+echo "case= batch=QS-02 topic=eeprom pin=PB3/MOSI irq=SPI_STC_vect tool=avr-gcc 13 + avrdude + USBasp + 逻辑分析仪"
 ```
 
 
-> 复盘 R07-QS-02-077：Arduino Uno EEPROM 读写首例 在 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 下偶发失败，错误 EEPROM_ERROR；日志对齐定位到 SPMCSR 状态位未清，清理后重试 1 s 恢复。
+> 复盘：Arduino Uno EEPROM 读写首例在 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次下偶发失败，错误 EEPROM_ERROR；日志对齐定位到 SPMCSR 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 7：异常定位：Arduino Uno EEPROM 读写首例的EEPROM_ERROR（R07-QS-02-077）
+## 知识点 7：异常定位：Arduino Uno EEPROM 读写首例的EEPROM_ERROR
 
-按 R07-QS-02-077 的记录，Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例，确认时钟、写保护与空间余量，恢复后按同一组用例回归。若 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 触发 HardFault，R07-QS-02-077 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
+按的记录，Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例，确认时钟、写保护与空间余量，恢复后按同一组用例回归。若 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例触发 HardFault，读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
 
-- R07-QS-02-077 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-QS-02-077） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | PB3/MOSI 复用、供电未起、EECR 未使能 | 读回 EECR 与 SPMCSR，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | EEPROM_ERROR | 页边界/写保护/超时配置或介质错误 | 查 SPI_STC_vect 事件计数、PB3/MOSI 波形与 spi_transfer 返回值 | 修正配置、擦除对齐或超时 |
-| WDT_RESET | 空间不足/校验失败/负载过高 | 记录 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| WDT_RESET | 空间不足/校验失败/负载过高 | 记录 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-QS-02-077 的边界测试覆盖 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次 与 EEPROM_ERROR / WDT_RESET，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1 KB、页 16 B、3.4 ms、I2C 100 kHz、100000 次与 EEPROM_ERROR / WDT_RESET，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-QS-02-077）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 EEPROM_ERROR 与 WDT_RESET；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 EEPROM_ERROR 与 WDT_RESET；修复前后写回复盘表。
 
-- 复核补充 1（R07-QS-02-077）：对比 Arduino Uno EEPROM 读写首例 正常与掉电场景下的 SPMCSR 读回，确认状态保存来源并关闭未用外设。
+- 复核补充 1：对比 Arduino Uno EEPROM 读写首例正常与掉电场景下的 SPMCSR 读回，确认状态保存来源并关闭未用外设。
 
-- 复核补充 2（R07-QS-02-077）：用第二台仪表或逻辑分析仪复测 Arduino Uno EEPROM 读写首例 的 页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次，与主台架读数比对并记录偏差。
+- 复核补充 2：用第二台仪表或逻辑分析仪复测 Arduino Uno EEPROM 读写首例的页 16 B、写周期 3.4 ms、I2C 100 kHz、耐久 100000 次，与主台架读数比对并记录偏差。
 
-- 复核补充 3（R07-QS-02-077）：检查 Arduino Uno EEPROM 读写首例 的 spi_transfer 错误路径是否覆盖超时、越界与 EEPROM_ERROR，并补对应单元测试。
+- 复核补充 3：检查 Arduino Uno EEPROM 读写首例的 spi_transfer 错误路径是否覆盖超时、越界与 EEPROM_ERROR，并补对应单元测试。
 
-- 复核补充 4（R07-QS-02-077）：把 Arduino Uno EEPROM 读写首例 的 USB DFU/UART 下载首例 参数写入版本化配置表，变更时同步更新回归脚本与验收阈值。
+- 复核补充 4：把 Arduino Uno EEPROM 读写首例的 USB DFU/UART 下载首例参数写入版本化配置表，变更时同步更新回归脚本与验收阈值。
 
-## 交叉链接（R07-QS-02-077）
+## 交叉链接
 
-> 以下链接把 R07-QS-02-077 中的 Arduino Uno EEPROM 读写首例 与 USB DFU/UART 下载首例 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 Arduino Uno EEPROM 读写首例与 USB DFU/UART 下载首例放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：STM32F4 Flash 扇区与写保护：写保护/RDP/PCROP/选项字节（压测）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-022)（芯片专栏 · CH-01）
+- [STM32F4 Flash 扇区与写保护：写保护/RDP/PCROP/选项字节（压测）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-022)（芯片专栏 · CH-01）
 - [STM32F4 BOOT0 与 USB DFU：存储接口引脚与供电（量产）](/docs/hardware/r07-hw06-ota-boot-hardware/138-ota-03-01-storage-pin-power)（硬件开发 · HW-06）
 - [Linux swupdate 与 MQTT 触发：A/B 双分区与 OTA 状态机（校验）](/docs/software/r07-sw08-rtos-network-storage/110-ota-12-07-ab-ota-state)（软件编程 · SW-08）
+
+---
+
+**上一篇**：[Arduino SD 卡 CSV 记录首例：写入/读取/校验首例（双分区）](./058-sdcard-03-08-write-read-verify-first-run.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 Arduino LittleFS 首例：文件系统挂载首例（排错）](./060-filesystem-04-07-fs-mount-first-run.md)

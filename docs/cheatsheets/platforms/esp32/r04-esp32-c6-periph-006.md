@@ -1,6 +1,6 @@
 ---
-title: "ESP32-C6 外设/寄存器速查表：PWM 输入捕获与编码器（寄存器与配置）（ESP32-C6-DevKitC-1 · R04-006）"
-description: "ESP32-C6 外设/寄存器速查表：PWM 输入捕获与编码器（寄存器与配置）；适用 ESP32-C6-DevKitC-1 与 ESP-IDF v5.5.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 外设/寄存器速查表：PWM 输入捕获与编码器（寄存器与配置）（ESP32-C6-DevKitC-1）"
+description: "ESP32-C6 外设/寄存器速查表：PWM 输入捕获与编码器（寄存器与配置）；适用 ESP32-C6-DevKitC-1 与 ESP-IDF v5.5.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
@@ -8,12 +8,10 @@ tags:
   - "series/esp32-c6"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c6"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-DevKitC-1 / ESP-IDF v5.5.x"
@@ -24,9 +22,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 外设/寄存器速查表：PWM 输入捕获与编码器（寄存器与配置）（ESP32-C6-DevKitC-1 · R04-006）
+# ESP32-C6 外设/寄存器速查表：PWM 输入捕获与编码器（寄存器与配置）（ESP32-C6-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-006 ｜ **本页**：R04-006-esp32-c6-peripheral-pwm
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 PWM/定时输出：LEDC 低速定时器 4 个 + 6 路低速通道（无高速通道、无 MCPWM）；RMT 可做精确脉冲
 - 表型/平台组：外设/寄存器（esp32 / esp32-c6）
 - 核验日期：2026-12-16
-- 本表编号：R04-006-esp32-c6-peripheral-pwm
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜PWM 输入捕获与编码器（寄存器与设定）**：ESP32-C6（适用 ESP32-C6-DevKitC-1）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「PWM 输入捕获与编码器（寄存器与设定）」（PWM/定时输出）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-006-esp32-c6-peripheral-pwm。
-2. **PWM/定时输出 控制器与寄存器总览**：RMT 可做精确脉冲；本表聚焦「PWM 输入捕获与编码器（寄存器与设定）」，寄存器/位域名称以 ESP32-C6 Technical Reference Manual v1.3 与 SDK 头文件为准，重点复核复位值、访问宽度与保留位。
+1. **主题定位与适用范围｜PWM 输入捕获与编码器（寄存器与设定）**：ESP32-C6（适用 ESP32-C6-DevKitC-1）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「PWM 输入捕获与编码器（寄存器与设定）」（PWM/定时输出）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
+2. **PWM/定时输出控制器与寄存器总览**：RMT 可做精确脉冲；本表聚焦「PWM 输入捕获与编码器（寄存器与设定）」，寄存器/位域名称以 ESP32-C6 Technical Reference Manual v1.3 与 SDK 头文件为准，重点复核复位值、访问宽度与保留位。
 3. **PWM 输入捕获与编码器（寄存器与设定）｜控制与命令寄存器**：LEDC_LSCH0_DUTY_REG、LEDC_CONF_REG；实板复验重点 LEDC_LSCH0_CONF1_REG 的启停位、模式位与时钟使能；引脚可经 GPIO 矩阵重映射但需查 IO_MUX 表。
 4. **PWM 输入捕获与编码器（寄存器与设定）｜状态与错误标志**：LEDC_LSCH0_CONF1_REG、LEDC_LSTIMER0_CONF_REG；舵机抖动（50Hz 周期误差或供电不足）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，防止中断风暴或丢事件。
 5. **PWM 输入捕获与编码器（寄存器与设置）｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气/模拟模式；C6 有 6 路低速 LEDC、4 个低速定时器，无高速 LEDC 与 MCPWM；LP GPIO 子集（唤醒源） 与 GPIO0/GPIO1（ADC/普通 IO） 的复用编号要在初始化前锁定。
-6. **PWM 输入捕获与编码器（寄存器与设置）｜中断/DMA/触发器设置**：LEDC_LSTIMER1_CONF_REG、LEDC_LSCH0_CONF0_REG 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ledc_update_duty() 与 ledc_set_freq() 配合运用时注意缓冲生命周期与错误回调。
+6. **PWM 输入捕获与编码器（寄存器与设置）｜中断/DMA/触发器设置**：LEDC_LSTIMER1_CONF_REG、LEDC_LSCH0_CONF0_REG 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ledc_update_duty 与 ledc_set_freq 配合运用时注意缓冲生命周期与错误回调。
 7. **PWM 输入捕获与编码器（寄存器与设定）｜五类主题寄存器交叉查验**：同页还需查验 ADC/模拟采样：SENS_SAR_ATTEN2_REG；电源/低功耗：GPIO_ENABLE_REG；电机/执行器：RTC_CNTL_POWER_CNTL_REG；电池/充电管理：SENS_SAR_READ_CTRL_REG1；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **PWM 输入捕获与编码器（寄存器与设定）｜推荐设定顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 LEDC_LSCH0_CONF1_REG 与 LEDC_LSTIMER1_CONF_REG 查明写入生效。
 9. **PWM 输入捕获与编码器（寄存器与设置）｜寄存器读回与排错**：用调试器或 idf.py size 读回关键寄存器；ESP_ERR_NOT_FOUND（LEDC 定时器被占用） 是「PWM 输入捕获与编码器（寄存器与设置）」高发异常；对照 ESP32-C6 Technical Reference Manual v1.3 的复位值与勘误表排查。
@@ -58,7 +56,7 @@ sources:
 
 | 寄存器/接口 | 用途/关键位域 | 本表焦点 | 配置顺序与易错边界 |
 | --- | --- | --- | --- |
-| LEDC_LSCH0_DUTY_REG | 控制/使能寄存器（PWM 输入捕获与编码器（寄存器与配置）） | GPIO12–17 为 SPI Flash，GPIO23/24 为 USB Serial/JTAG，GPIO8/9/15 为 strapping，应避让 | 先时钟/复位再配置；查 LEDC_CONF_REG 与 舵机抖动（50Hz 周期误差或供电不足） |
+| LEDC_LSCH0_DUTY_REG | 控制/使能寄存器（PWM 输入捕获与编码器（寄存器与配置）） | GPIO12–17 为 SPI Flash，GPIO23/24 为 USB Serial/JTAG，GPIO8/9/15 为 strapping，应避让 | 先时钟/复位再配置；查 LEDC_CONF_REG 与舵机抖动（50Hz 周期误差或供电不足） |
 | LEDC_CONF_REG | 状态/错误标志（PWM 输入捕获与编码器（寄存器与配置）） | 引脚可经 GPIO 矩阵重映射但需查 IO_MUX 表 | 先时钟/复位再配置；查 LEDC_LSCH0_CONF1_REG 与 ESP_ERR_NOT_FOUND（LEDC 定时器被占用） |
 | LEDC_LSCH0_CONF1_REG | 数据/结果寄存器（PWM 输入捕获与编码器（寄存器与配置）） | C6 有 6 路低速 LEDC、4 个低速定时器，无高速 LEDC 与 MCPWM | 先时钟/复位再配置；查 LEDC_LSTIMER0_CONF_REG 与 GPIO 与 Flash/USB/strapping 引脚冲突 |
 | LEDC_LSTIMER0_CONF_REG | 时钟/引脚复用配置（PWM 输入捕获与编码器（寄存器与配置）） | 50Hz 舵机建议 14–16 bit | 先时钟/复位再配置；查 LEDC_LSTIMER1_CONF_REG 与 ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） |
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-C6 · R04-006
+// ESP-IDF v5.5.x LEDC · ESP32-C6 · 
 // 主题: PWM 输入捕获与编码器（寄存器与配置） | 适用: ESP32-C6-DevKitC-1
 #include "driver/ledc.h"
 void r04_pwm_init(void) {
@@ -91,80 +89,80 @@ void r04_pwm_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-C6 的「PWM 输入捕获与编码器（寄存器与设定）」，先在实板或仿真中测试 LEDC_LSCH0_CONF1_REG，再对照 LEDC_LSTIMER1_CONF_REG 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-006-esp32-c6-peripheral-pwm）。
+围绕 ESP32-C6 的「PWM 输入捕获与编码器（寄存器与设定）」，先在实板或仿真中测试 LEDC_LSCH0_CONF1_REG，再对照 LEDC_LSTIMER1_CONF_REG 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 舵机抖动（50Hz 周期误差或供电不足）（本篇 R04-006-esp32-c6-peripheral-pwm 观察项）。
-- ESP_ERR_NOT_FOUND（LEDC 定时器被占用）（本篇 R04-006-esp32-c6-peripheral-pwm 观察项）。
-- GPIO 与 Flash/USB/strapping 引脚冲突（本篇 R04-006-esp32-c6-peripheral-pwm 观察项）。
-- 复现边界：R04-006 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本页 R04-006-esp32-c6-peripheral-pwm）
-- 版本边界：R04-006-esp32-c6-peripheral-pwm 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 舵机抖动（50Hz 周期误差或供电不足）（本篇观察项）。
+- ESP_ERR_NOT_FOUND（LEDC 定时器被占用）（本篇观察项）。
+- GPIO 与 Flash/USB/strapping 引脚冲突（本篇观察项）。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本页）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-006-esp32-c6-peripheral-pwm 迁移前先复核「PWM 输入捕获与编码器（寄存器与设定）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 LEDC_LSCH0_CONF1_REG 与 LEDC_LSTIMER1_CONF_REG），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先复核「PWM 输入捕获与编码器（寄存器与设定）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 LEDC_LSCH0_CONF1_REG 与 LEDC_LSTIMER1_CONF_REG），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-006）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32-C6-DevKitC-1）：围绕「PWM 输入捕获与编码器（寄存器与设定）」在 LEDC_LSCH0_CONF1_REG 上搭建最小复验，记录 `riscv32-esp-elf-gdb build/app.elf` 的输出，并复核 `LEDC_CONF_REG` 的读回值。
-- 任务 B：以 LEDC_LSTIMER1_CONF_REG 作交叉查验，对照 `LEDC_LSCH0_CONF1_REG` 与 `GPIO6（LEDC/蜂鸣器）` 查验波形、电平与状态标志，记录 R04-006 实测数据。
+- 任务 B：以 LEDC_LSTIMER1_CONF_REG 作交叉查验，对照 `LEDC_LSCH0_CONF1_REG` 与 `GPIO6（LEDC/蜂鸣器）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「舵机抖动（50Hz 周期误差或供电不足）」边界场景，按本篇定位步骤排查并用 `idf.py menuconfig  # Component config -> LEDC` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32-C6-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-006｜本篇 R04-006-esp32-c6-peripheral-pwm｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-006 复核命令单 | ESP32-C6 | ESP32-C6-DevKitC-1
+#  复核命令单 | ESP32-C6 | ESP32-C6-DevKitC-1
 # 主题: PWM 输入捕获与编码器（寄存器与配置） | 域: PWM/定时输出 | 焦点: LEDC_LSCH0_CONF1_REG
 idf.py --version
 idf.py set-target esp32c6
 idf.py build
 esptool.py --chip esp32c6 chip_id
-echo 'verify R04-006 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO6（LEDC/蜂鸣器）；GPIO10（LEDC/电机控制） | LEDC_LSCH0_CONF1_REG / LEDC_LSTIMER1_CONF_REG 复用与电平/量程核对 | R04-006-P001 |
-| 寄存器与标志 | LEDC_LSTIMER0_CONF_REG / LEDC_LSCH0_CONF0_REG | 示例配置值 0x2D；按 ESP32-C6 Technical Reference Manual v1.3 读回 | R04-006-R437 |
-| 时序/功率参数（示例） | PWM 示例 1350 Hz；占空比 53%；采样周期 26 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-006-T778 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3340 mV；ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | 断电检查接线与极性后重试并记录波形 | R04-006-E946 |
-| 复核命令与证据 | `esptool.py --chip esp32c6 read_mac` | ESP32-C6-DevKitC-1；保留日志/波形/寄存器读回 | R04-006-C215 |
+| 本页引脚组合 | GPIO6（LEDC/蜂鸣器）；GPIO10（LEDC/电机控制） | LEDC_LSCH0_CONF1_REG / LEDC_LSTIMER1_CONF_REG 复用与电平/量程核对 | |
+| 寄存器与标志 | LEDC_LSTIMER0_CONF_REG / LEDC_LSCH0_CONF0_REG | 示例配置值 0x2D；按 ESP32-C6 Technical Reference Manual v1.3 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1350 Hz；占空比 53%；采样周期 26 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3340 mV；ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32c6 read_mac` | ESP32-C6-DevKitC-1；保留日志/波形/寄存器读回 | |
 
 - 本表查验顺序：GPIO6（LEDC/蜂鸣器） → LEDC_LSTIMER0_CONF_REG → ESP_ERR_NOT_FOUND（LEDC 定时器被占用） → `esptool.py --chip esp32c6 read_mac`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-006-esp32-c6-pwm-0520；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-006-esp32-c6-peripheral-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 LEDC_LSCH0_CONF1_REG。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 LEDC_LSCH0_CONF1_REG。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | GPIO10（LEDC/电机控制） | LEDC_LSTIMER0_CONF_REG | ledc_set_duty() | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | R04-006-esp32-c6-peripheral-pwm-S1-8532 |
-| 快照 2（PWM/定时输出） | GPIO22（通用 PWM，按板级原理图） | LEDC_LSTIMER1_CONF_REG | ledc_update_duty() | GPIO 与 Flash/USB/strapping 引脚冲突 | R04-006-esp32-c6-peripheral-pwm-S2-4299 |
-| 快照 3（PWM/定时输出） | GPIO4（LEDC 调光常用） | LEDC_LSCH0_CONF0_REG | ledc_set_freq() | ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | R04-006-esp32-c6-peripheral-pwm-S3-9744 |
-| 快照 4（PWM/定时输出） | GPIO5（舵机 SG90 示例） | LEDC_LSCH0_DUTY_REG | rmt_new_tx_channel() | ledc_set_duty: channel not configured（未先配置通道） | R04-006-esp32-c6-peripheral-pwm-S4-0828 |
-| 快照 5（PWM/定时输出） | GPIO6（LEDC/蜂鸣器） | LEDC_CONF_REG | ledc_timer_config() | PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | R04-006-esp32-c6-peripheral-pwm-S5-5290 |
-| 快照 6（PWM/定时输出） | GPIO7（普通 PWM/继电器） | LEDC_LSCH0_CONF1_REG | ledc_channel_config() | 舵机抖动（50Hz 周期误差或供电不足） | R04-006-esp32-c6-peripheral-pwm-S6-3382 |
-| 快照 7（PWM/定时输出） | GPIO10（LEDC/电机控制） | LEDC_LSTIMER0_CONF_REG | ledc_set_duty() | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | R04-006-esp32-c6-peripheral-pwm-S7-4987 |
-| 快照 8（PWM/定时输出） | GPIO22（通用 PWM，按板级原理图） | LEDC_LSTIMER1_CONF_REG | ledc_update_duty() | GPIO 与 Flash/USB/strapping 引脚冲突 | R04-006-esp32-c6-peripheral-pwm-S8-3000 |
-| 快照 9（PWM/定时输出） | GPIO4（LEDC 调光常用） | LEDC_LSCH0_CONF0_REG | ledc_set_freq() | ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | R04-006-esp32-c6-peripheral-pwm-S9-3815 |
-| 快照 10（PWM/定时输出） | GPIO5（舵机 SG90 示例） | LEDC_LSCH0_DUTY_REG | rmt_new_tx_channel() | ledc_set_duty: channel not configured（未先配置通道） | R04-006-esp32-c6-peripheral-pwm-S10-9330 |
+| 快照 1（PWM/定时输出） | GPIO10（LEDC/电机控制） | LEDC_LSTIMER0_CONF_REG | ledc_set_duty | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | |
+| 快照 2（PWM/定时输出） | GPIO22（通用 PWM，按板级原理图） | LEDC_LSTIMER1_CONF_REG | ledc_update_duty | GPIO 与 Flash/USB/strapping 引脚冲突 | |
+| 快照 3（PWM/定时输出） | GPIO4（LEDC 调光常用） | LEDC_LSCH0_CONF0_REG | ledc_set_freq | ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | |
+| 快照 4（PWM/定时输出） | GPIO5（舵机 SG90 示例） | LEDC_LSCH0_DUTY_REG | rmt_new_tx_channel | ledc_set_duty: channel not configured（未先配置通道） | |
+| 快照 5（PWM/定时输出） | GPIO6（LEDC/蜂鸣器） | LEDC_CONF_REG | ledc_timer_config | PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | |
+| 快照 6（PWM/定时输出） | GPIO7（普通 PWM/继电器） | LEDC_LSCH0_CONF1_REG | ledc_channel_config | 舵机抖动（50Hz 周期误差或供电不足） | |
+| 快照 7（PWM/定时输出） | GPIO10（LEDC/电机控制） | LEDC_LSTIMER0_CONF_REG | ledc_set_duty | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | |
+| 快照 8（PWM/定时输出） | GPIO22（通用 PWM，按板级原理图） | LEDC_LSTIMER1_CONF_REG | ledc_update_duty | GPIO 与 Flash/USB/strapping 引脚冲突 | |
+| 快照 9（PWM/定时输出） | GPIO4（LEDC 调光常用） | LEDC_LSCH0_CONF0_REG | ledc_set_freq | ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | |
+| 快照 10（PWM/定时输出） | GPIO5（舵机 SG90 示例） | LEDC_LSCH0_DUTY_REG | rmt_new_tx_channel | ledc_set_duty: channel not configured（未先配置通道） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 2 PSC=34 ARR=3415 CCR=674 0xCD` | PWM 频率/占空比计算模板 | R04-006-V960 |
-| V2 | `TIM/CH 2 PSC=17 ARR=223 CCR=955 0x13` | PWM 频率/占空比计算模板 | R04-006-V611 |
-| V3 | `TIM/CH 1 PSC=25 ARR=3204 CCR=701 0x2F` | PWM 频率/占空比计算模板 | R04-006-V647 |
-| V4 | `TIM/CH 1 PSC=62 ARR=1150 CCR=472 0x64` | PWM 频率/占空比计算模板 | R04-006-V996 |
-| V5 | `TIM/CH 2 PSC=56 ARR=2121 CCR=869 0xE3` | PWM 频率/占空比计算模板 | R04-006-V375 |
-| V6 | `TIM/CH 4 PSC=3 ARR=4918 CCR=163 0xD3` | PWM 频率/占空比计算模板 | R04-006-V783 |
-| V7 | `TIM/CH 3 PSC=48 ARR=2412 CCR=897 0x6D` | PWM 频率/占空比计算模板 | R04-006-V868 |
-| V8 | `TIM/CH 4 PSC=38 ARR=3746 CCR=407 0x0D` | PWM 频率/占空比计算模板 | R04-006-V289 |
-| V9 | `TIM/CH 2 PSC=28 ARR=3556 CCR=754 0x56` | PWM 频率/占空比计算模板 | R04-006-V670 |
-| V10 | `TIM/CH 4 PSC=30 ARR=303 CCR=712 0x56` | PWM 频率/占空比计算模板 | R04-006-V144 |
+| V1 | `TIM/CH 2 PSC=34 ARR=3415 CCR=674 0xCD` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 2 PSC=17 ARR=223 CCR=955 0x13` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 1 PSC=25 ARR=3204 CCR=701 0x2F` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 1 PSC=62 ARR=1150 CCR=472 0x64` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 2 PSC=56 ARR=2121 CCR=869 0xE3` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 4 PSC=3 ARR=4918 CCR=163 0xD3` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 3 PSC=48 ARR=2412 CCR=897 0x6D` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 4 PSC=38 ARR=3746 CCR=407 0x0D` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 2 PSC=28 ARR=3556 CCR=754 0x56` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 4 PSC=30 ARR=303 CCR=712 0x56` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -173,7 +171,7 @@ echo 'verify R04-006 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes
 - Espressif ESP32-C6 Errata List（2026-12 核验）
 
-- 口径说明（R04-006-esp32-c6-peripheral-pwm）：适用 ESP32-C6-DevKitC-1，主题「PWM 输入捕获与编码器（寄存器与设置）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-C6-DevKitC-1，主题「PWM 输入捕获与编码器（寄存器与设置）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -182,5 +180,9 @@ echo 'verify R04-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-007（同系列同表型）](./r04-esp32-c6-periph-007.md)
-- [上一轮同类速查表 R03](./r03-esp32-c6-periph-006.md)
+- [相关速查表：（同系列同表型）](./r04-esp32-c6-periph-007.md)
+- [上一轮同类速查表](./r03-esp32-c6-periph-006.md)
+
+---
+
+**上一篇**：[ESP32-C6 外设/寄存器速查表：PWM 调光与限流（寄存器与配置）（ESP32-C6-WR](./r04-esp32-c6-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 外设/寄存器速查表：PWM 刹车与急停保护（寄存器与配置）（ESP32-C6](./r04-esp32-c6-periph-007.md)

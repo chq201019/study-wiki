@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（ESP32-S3-WROOM-1U · R03-005）"
-description: "ESP32-S3 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧；适用 ESP32-S3-WROOM-1U 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（ESP32-S3-WROOM-1U）"
+description: "ESP32-S3 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧；适用 ESP32-S3-WROOM-1U 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s3"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-WROOM-1U / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（ESP32-S3-WROOM-1U · R03-005）
+# ESP32-S3 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（ESP32-S3-WROOM-1U）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1U）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1U）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 数据寄存器与 8/16 位帧｜控制与命令寄存器**：SPI_CMD_REG、SPI_CLKDIV_REG；写代码前先锁定 SPI_USER_REG 的启停位、模式位与时钟使能；SPI 主机需设置 host/时钟/CPOL/CPHA/CS。
 4. **SPI 数据寄存器与 8/16 位帧｜状态与错误标志**：SPI_USER_REG、SPI_W0_REG；SPI_TRANS_FAIL_NO_START（总线未正确初始化）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，防止中断风暴或丢事件。
 5. **SPI 数据寄存器与 8/16 位帧｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；DMA 模式下缓冲需 DMA 可用内存；GPIO26–GPIO32（SPI Flash/PSRAM 占用） 与 GPIO33–GPIO37（Octal PSRAM 模组占用） 的复用编号要在初始化前锁定。
-6. **SPI 数据寄存器与 8/16 位帧｜中断/DMA/过滤器设定**：SPI_MOSI_DLEN_REG、SPI_MISO_DLEN_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；spi_bus_initialize() 与 spi_bus_add_device() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 数据寄存器与 8/16 位帧｜中断/DMA/过滤器设定**：SPI_MOSI_DLEN_REG、SPI_MISO_DLEN_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；spi_bus_initialize 与 spi_bus_add_device 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 数据寄存器与 8/16 位帧｜四类总线寄存器交叉查验**：同页还需查验 I2C：I2C_SCL_LOW_PERIOD_REG；UART：UART_CONF1_REG；CAN：TWAI_BUS_TIMING_1_REG；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI 数据寄存器与 8/16 位帧｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_USER_REG 与 SPI_MOSI_DLEN_REG 校验写入生效。
 9. **SPI 数据寄存器与 8/16 位帧｜寄存器读回与排错**：用调试器或 esptool.py --chip esp32s3 chip_id 读回关键寄存器；ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时） 是「SPI 数据寄存器与 8/16 位帧」高发故障；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-005
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: SPI 数据寄存器与 8/16 位帧 | 适用: ESP32-S3-WROOM-1U | SCK=GPIO12 MOSI=GPIO11 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -88,7 +86,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3（ESP32-S3-WROOM-1U）的「SPI 数据寄存器与 8/16 位帧」场景，先锁定焦点资源 SPI_USER_REG 与 SPI_MOSI_DLEN_REG，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3（ESP32-S3-WROOM-1U）的「SPI 数据寄存器与 8/16 位帧」场景，先锁定焦点资源 SPI_USER_REG 与 SPI_MOSI_DLEN_REG，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,54 +100,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「SPI 数据寄存器与 8/16 位帧」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3-WROOM-1U）：围绕「SPI 数据寄存器与 8/16 位帧」在 SPI_USER_REG 上搭建最小测试，记录 `esptool.py --chip esp32s3 read_mac` 的输出，并查验 `SPI_CLKDIV_REG` 的读回值。
-- 任务 B：以 SPI_MOSI_DLEN_REG 作交叉排查，对照 `SPI_USER_REG` 与 `SPI TFT（SCK=12/MOSI=11/CS=10/DC=9）` 排查波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 SPI_MOSI_DLEN_REG 作交叉排查，对照 `SPI_USER_REG` 与 `SPI TFT（SCK=12/MOSI=11/CS=10/DC=9）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）」边界场景，按本篇定位步骤排查并用 `xtensa-esp32s3-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3-WROOM-1U｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-WROOM-1U｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1U
+#  复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1U
 # 主题: SPI 数据寄存器与 8/16 位帧 | 总线: SPI | 焦点: SPI_USER_REG
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO14–GPIO17 可作 QSPI/SPI3 备用；GPIO10–GPIO14（SPI2 常用） | SPI_USER_REG / SPI_MOSI_DLEN_REG 复用与电平核对 | R03-005-P232 |
-| 寄存器与标志 | SPI_W0_REG / SPI_MISO_DLEN_REG | 示例地址 0x1C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-005-R582 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T694 |
-| 错误注入与恢复 | SPI_TRANS_FAIL_NO_START（总线未正确初始化） | 轮询超时 13 ms；清标志后重试并记录波形 | R03-005-E168 |
-| 复核命令与证据 | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP32-S3-WROOM-1U；保留日志/抓包/寄存器读回 | R03-005-C772 |
+| 本页引脚组合 | GPIO14–GPIO17 可作 QSPI/SPI3 备用；GPIO10–GPIO14（SPI2 常用） | SPI_USER_REG / SPI_MOSI_DLEN_REG 复用与电平核对 | |
+| 寄存器与标志 | SPI_W0_REG / SPI_MISO_DLEN_REG | 示例地址 0x1C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI_TRANS_FAIL_NO_START（总线未正确初始化） | 轮询超时 13 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP32-S3-WROOM-1U；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO14–GPIO17 可作 QSPI/SPI3 备用 → SPI_W0_REG → SPI_TRANS_FAIL_NO_START（总线未正确初始化） → `xtensa-esp32s3-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-005-esp32-s3-spi-4900；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x04 0xBF 0xCF 0x52` | SPI 命令/回读字节比对 | R03-005-V998 |
-| V2 | `0x9F 0xF2 0x97 0x3C 0xCB` | SPI 命令/回读字节比对 | R03-005-V179 |
-| V3 | `0x9F 0x0A 0xDB 0xD4 0xC1` | SPI 命令/回读字节比对 | R03-005-V285 |
-| V4 | `0x9F 0xD2 0xF2 0x6F 0x3A` | SPI 命令/回读字节比对 | R03-005-V989 |
-| V5 | `0x9F 0x11 0xBB 0x8A 0xF8` | SPI 命令/回读字节比对 | R03-005-V160 |
-| V6 | `0x9F 0x4E 0xB7 0x83 0x85` | SPI 命令/回读字节比对 | R03-005-V279 |
-| V7 | `0x9F 0x0A 0x9F 0x4F 0xFA` | SPI 命令/回读字节比对 | R03-005-V258 |
-| V8 | `0x9F 0x47 0xCF 0x8F 0x25` | SPI 命令/回读字节比对 | R03-005-V970 |
+| V1 | `0x9F 0x04 0xBF 0xCF 0x52` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xF2 0x97 0x3C 0xCB` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x0A 0xDB 0xD4 0xC1` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xD2 0xF2 0x6F 0x3A` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x11 0xBB 0x8A 0xF8` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x4E 0xB7 0x83 0x85` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x0A 0x9F 0x4F 0xFA` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x47 0xCF 0x8F 0x25` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1C; SPEED=300000; BITRATE=250k; SAMPLE=77; TIMEOUT_MS=13
-echo 'R03-005 spi esp32-s3 293532'
+echo ' spi esp32-s3 293532'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-005 spi esp32-s3 293532'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-esp32-s3-periph-006.md)
-- [上一轮同类速查表 R02](./r02-esp32-s3-periph-005.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s3-periph-006.md)
+- [上一轮同类速查表](./r02-esp32-s3-periph-005.md)
+
+---
+
+**上一篇**：[ESP32-S3 外设/寄存器速查表：SPI 波特率预分频与时钟模式（ESP32-S3-Zero](./r03-esp32-s3-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（ESP32-S3-W](./r03-esp32-s3-periph-006.md)

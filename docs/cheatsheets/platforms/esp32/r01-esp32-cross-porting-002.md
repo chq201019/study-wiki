@@ -1,15 +1,13 @@
 ---
-title: "ESP32 家族跨型号 移植/验证速查表：从 ESP32 classic 迁到 RP2040：时钟与延时（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-002）"
-description: "ESP32 家族跨型号 移植/验证速查表：从 ESP32 classic 迁到 RP2040：时钟与延时；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 家族跨型号移植/验证速查表：从 ESP32 classic 迁到 RP2040：时钟与延时（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）"
+description: "ESP32 家族跨型号移植/验证速查表：从 ESP32 classic 迁到 RP2040：时钟与延时；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 家族跨型号 / ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 / ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ESP32 家族跨型号 移植/验证速查表：从 ESP32 classic 迁到 RP2040：时钟与延时（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-002）
+# ESP32 家族跨型号移植/验证速查表：从 ESP32 classic 迁到 RP2040：时钟与延时（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）
 
-> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ cmake --build build -j
 
 ## 使用与核验建议
 
-把本表当作 ESP32 家族跨型号 的「从 ESP32 classic 迁到 RP2040：时钟与延时」检查单：硬件上先查 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作 ESP32 家族跨型号的「从 ESP32 classic 迁到 RP2040：时钟与延时」检查单：硬件上先查 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：**存储与配置迁移**：源（ESP32 classic）ESP32 classic：4 MB SPI Flash（WROOM-32E）/ 8 MB PSRAM 可选（WROVER-E）；目标（RP2040）RP2040：264 KB SRAM + 2 MB QSPI Flash（Pico）；无内部 Flash；迁移动作。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 ESP32 classic 迁到 RP2040）
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-esp32-cross-porting-001](./r01-esp32-cross-porting-001.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：GPIO](./r01-esp32-cross-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号移植/验证速查表：从 ESP32-S3 迁到 STM32F4：UART/](./r01-esp32-cross-porting-003.md)

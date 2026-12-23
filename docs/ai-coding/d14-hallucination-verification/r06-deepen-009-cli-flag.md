@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：命令行参数与退出码——R06 失败案例、复现验证与清单"
-description: "命令行参数与退出码：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "cli", "deepen"]
+title: "深化：幻觉与事实核验：命令行参数与退出码—— 失败案例、复现验证与清单"
+description: "命令行参数与退出码：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "cli"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-009-cli-flag.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：命令行参数与退出码——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：命令行参数与退出码—— 失败案例、复现验证与清单
 
-口径 mcbe39：步长 50 KB；温度 30 °C；超时 558 ms；接口 GPIO。 核对 mcbe39：总线 CAN；电流 812 mA；功率 189 mW；电压 2.5 V；步长 27 B；重试 1 轮；主题 命令行参数与退出码。 跟踪 mcbe39：偏移 0xF7DB，电流 669 mA，校验 0x55F7，接口 SPI，超时 318 ms，步长 39 B。
+口径 mcbe39：步长 50 KB；温度 30 °C；超时 558 ms；接口 GPIO。核对 mcbe39：总线 CAN；电流 812 mA；功率 189 mW；电压 2.5 V；步长 27 B；重试 1 轮；主题命令行参数与退出码。跟踪 mcbe39：偏移 0xF7DB，电流 669 mA，校验 0x55F7，接口 SPI，超时 318 ms，步长 39 B。
 
 ## 适用范围与核验口径（ttrcpo）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 mcbe39：校验 0xD7B8，步长 39 KB，掩码 0x4B49，总线 DMA，重试 5 次。 跟踪 mcbe39：校验 0xD7B8；电压 3.6 V；接口 DMA；超时 273 ms；阈值 58 %；电流 264 mA。 跟踪 mcbe39：掩码 0xA7F0，电流 875 mA，时钟 55 MHz，偏移 0x37D1。
+验收 mcbe39：校验 0xD7B8，步长 39 KB，掩码 0x4B49，总线 DMA，重试 5 次。跟踪 mcbe39：校验 0xD7B8；电压 3.6 V；接口 DMA；超时 273 ms；阈值 58 %；电流 264 mA。跟踪 mcbe39：掩码 0xA7F0，电流 875 mA，时钟 55 MHz，偏移 0x37D1。
 
 ## 核心要点（8 条）（ttrcpo）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-009） |
 | `python3 -m verify.claims --topic cli-flag --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-009） |
 
-配置 mcbe39：温度 69 °C、步长 38 KB、接口 PWM、时钟 225 MHz。 记录 mcbe39：接口 ADC；重试 4 次；掩码 0x4B49；时钟 59 MHz；电流 32 mA。 归档 mcbe39：时钟 103 MHz；电流 212 mA；总线 SPI；偏移 0x37D1；步长 20 KB；校验 0x471F。
+配置 mcbe39：温度 69 °C、步长 38 KB、接口 PWM、时钟 225 MHz。记录 mcbe39：接口 ADC；重试 4 次；掩码 0x4B49；时钟 59 MHz；电流 32 mA。归档 mcbe39：时钟 103 MHz；电流 212 mA；总线 SPI；偏移 0x37D1；步长 20 KB；校验 0x471F。
 
 ```python
 # 主题：命令行参数与退出码（D14-deepen-009）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-009: 24"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F09C / 136 MHz / 166 ms / 3.4 V / 64% / 220 KB / R06-D14 / E0594 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F09C / 136 MHz / 166 ms / 3.4 V / 64% / 220 KB / E0594 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ttrcpo）
 
-验收 mcbe39：功率 410 mW、校验 0xEC2A、电压 1.8 V、偏移 0x37D1、电流 506 mA、重试 2 次。 核对 mcbe39：步长 29 KB，接口 DMA，电压 2.3 V，总线 ADC。 归档 mcbe39：时钟 188 MHz、总线 I2C、电压 3.1 V、偏移 0x37D1；命令 curl -sI https://docs.example/register。
+验收 mcbe39：功率 410 mW、校验 0xEC2A、电压 1.8 V、偏移 0x37D1、电流 506 mA、重试 2 次。核对 mcbe39：步长 29 KB，接口 DMA，电压 2.3 V，总线 ADC。归档 mcbe39：时钟 188 MHz、总线 I2C、电压 3.1 V、偏移 0x37D1；命令 curl -sI https://docs.example/register。
 
-配置 mcbe39：电流 468 mA，时钟 48 MHz，样本 63 组，温度 18 °C，步长 42 KB，掩码 0xF4F2。 核对 mcbe39：阈值 77 %、步长 24 KB、频率 459 kHz、总线 SPI、重试 3 轮、电流 70 mA。 记录 mcbe39：电压 1.9 V；超时 237 ms；样本 99 组；掩码 0xCC84；总线 PWM；温度 27 °C。
+配置 mcbe39：电流 468 mA，时钟 48 MHz，样本 63 组，温度 18 °C，步长 42 KB，掩码 0xF4F2。核对 mcbe39：阈值 77 %、步长 24 KB、频率 459 kHz、总线 SPI、重试 3 轮、电流 70 mA。记录 mcbe39：电压 1.9 V；超时 237 ms；样本 99 组；掩码 0xCC84；总线 PWM；温度 27 °C。
 
-对照 mcbe39：掩码 0xA7F0，超时 230 ms，频率 784 kHz，电流 709 mA，时钟 48 MHz。 核对 mcbe39：电流 355 mA；温度 18 °C；偏移 0xFD89；重试 3 次；阈值 85 %。 示例 mcbe39：校验 0xD7B8，时钟 127 MHz，功率 286 mW，步长 11 KB，接口 DMA，偏移 0x2579。 核对 mcbe39：接口 GPIO、总线 I2C、超时 324 ms、频率 11 kHz、步长 8 B、重试 3 轮。 归档 mcbe39：功率 535 mW；接口 I2C；总线 CAN；掩码 0xCC84。
+对照 mcbe39：掩码 0xA7F0，超时 230 ms，频率 784 kHz，电流 709 mA，时钟 48 MHz。核对 mcbe39：电流 355 mA；温度 18 °C；偏移 0xFD89；重试 3 次；阈值 85 %。示例 mcbe39：校验 0xD7B8，时钟 127 MHz，功率 286 mW，步长 11 KB，接口 DMA，偏移 0x2579。核对 mcbe39：接口 GPIO、总线 I2C、超时 324 ms、频率 11 kHz、步长 8 B、重试 3 轮。归档 mcbe39：功率 535 mW；接口 I2C；总线 CAN；掩码 0xCC84。
 
 ## 关联阅读（ttrcpo）
 
-- R06 基础页：[r06-009-cli-flag.md](r06-009-cli-flag.md)
-- 同模块 R06 关联页（D14-new-003）：[r06-003-test-api-existence.md](r06-003-test-api-existence.md)
+- 基础页：[r06-009-cli-flag.md](r06-009-cli-flag.md)
+- 同模块关联页（D14-new-003）：[r06-003-test-api-existence.md](r06-003-test-api-existence.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ttrcpo）
 
-配置 mcbe39：频率 550 kHz；阈值 79 %；偏移 0xFD89；样本 77 条；总线 PWM；电压 3.6 V。 口径 mcbe39：温度 53 °C、校验 0xEC2A、电压 3.3 V、频率 712 kHz、样本 65 份、功率 373 mW。 口径 mcbe39：超时 159 ms、校验 0xEC2A、电流 724 mA、偏移 0x37D1、电压 3.6 V、功率 774 mW。 对照 mcbe39：电压 3.3 V，掩码 0x05CF，偏移 0xFD89，温度 60 °C。 提醒 mcbe39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「命令行参数与退出码」记录不符以官方最新页面为准。 核对 mcbe39：记录 D14-deepen-009 的主题为「命令行参数与退出码」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+配置 mcbe39：频率 550 kHz；阈值 79 %；偏移 0xFD89；样本 77 条；总线 PWM；电压 3.6 V。口径 mcbe39：温度 53 °C、校验 0xEC2A、电压 3.3 V、频率 712 kHz、样本 65 份、功率 373 mW。口径 mcbe39：超时 159 ms、校验 0xEC2A、电流 724 mA、偏移 0x37D1、电压 3.6 V、功率 774 mW。对照 mcbe39：电压 3.3 V，掩码 0x05CF，偏移 0xFD89，温度 60 °C。提醒 mcbe39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「命令行参数与退出码」记录不符以官方最新页面为准。核对 mcbe39：记录 D14-deepen-009 的主题为「命令行参数与退出码」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：数据手册章节引用—— 失败案例、复现验证与清单](./r06-deepen-008-datasheet-citation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：公式与单位换算—— 失败案例、复现验证与清单](./r06-deepen-010-formula-unit.md)

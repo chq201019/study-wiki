@@ -1,18 +1,16 @@
 ---
-title: "nRF52 引脚映射速查表：晶振与时钟引脚（Seeed XIAO nRF52840 · R02-011）"
-description: "nRF52 引脚映射速查表：晶振与时钟引脚；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 引脚映射速查表：晶振与时钟引脚（Seeed XIAO nRF52840）"
+description: "nRF52 引脚映射速查表：晶振与时钟引脚；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
   - "series/nrf52"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Seeed XIAO nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 引脚映射速查表：晶振与时钟引脚（Seeed XIAO nRF52840 · R02-011）
+# nRF52 引脚映射速查表：晶振与时钟引脚（Seeed XIAO nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-011
+> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **晶振与时钟引脚｜典型模块引脚选择**：超声波 HC-SR04（P0.05 TRIG/P0.06 ECHO 分压）、SAADC 光敏（AIN0/P0.02）、低功耗唤醒按键（SENSE + System OFF） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD） 设计电平与限流。
 9. **晶振与时钟引脚 / 低功耗与定时引脚约束**：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；低功耗唤醒引脚需来自 POWER_RAMON/RAMOFF 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异 · 晶振与时钟引脚**：同系列不同封装或板卡（nRF52833-DK、Seeed XIAO nRF52840）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对（晶振与时钟引脚）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **迁移与原理图复用比对（晶振与时钟引脚）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **晶振与时钟引脚｜核验与来源**：核验日期 2026-12-16；参照 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · Seeed XIAO nRF52840 · R02-011
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · Seeed XIAO nRF52840 · 
  * 主题: 晶振与时钟引脚 | 焦点: SWDIO/SWCLK（调试专用，固定引脚） */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -78,35 +76,35 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-围绕 nRF52 的「晶振与时钟引脚」，先在实板或仿真中复验 SWDIO/SWCLK（调试专用，固定引脚），再对照 SWDIO/SWCLK（调试，固定引脚） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「晶振与时钟引脚」，先在实板或仿真中复验 SWDIO/SWCLK（调试专用，固定引脚），再对照 SWDIO/SWCLK（调试，固定引脚） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空）。
 - NRF_ERROR_INVALID_PARAM（pin/通道号越界）。
 - NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）。
-- 复现边界：R02-011 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「晶振与时钟引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-011）
+## 实作任务单
 
 - 任务 A（Seeed XIAO nRF52840）：围绕「晶振与时钟引脚」在 SWDIO/SWCLK（调试专用，固定引脚） 上搭建最小复验，记录 `west build -t menuconfig` 的输出，并比对 `GPIO_OUTCLR` 的读回值。
-- 任务 B：以 SWDIO/SWCLK（调试，固定引脚） 作交叉排查，对照 `TIMER_MODE` 与 `PPI 无独立中断（事件经任务联动）` 排查周期、触发沿与标志清除，记录 R02-011 实测波形。
+- 任务 B：以 SWDIO/SWCLK（调试，固定引脚） 作交叉排查，对照 `TIMER_MODE` 与 `PPI 无独立中断（事件经任务联动）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「APP_ERROR_CHECK 触发断言/死循环」边界场景，按本页定位步骤排查并用 `west build -b nrf52840dk/nrf52840 -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-011｜核验人/日期：______。
+- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-011 复核命令单 | nRF52 | Seeed XIAO nRF52840
+#  复核命令单 | nRF52 | Seeed XIAO nRF52840
 # 主题: 晶振与时钟引脚 | 焦点: SWDIO/SWCLK（调试专用，固定引脚）
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
-echo 'verify R02-011 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-011 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-012（同系列同表型）](./r02-nrf52-pinout-012.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-pinout-012.md)
+
+---
+
+**上一篇**：[nRF52 引脚映射速查表：电源、地与去耦引脚（nRF52833-DK）](./r02-nrf52-pinout-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（Adafruit Fea](./r02-nrf52-pinout-012.md)

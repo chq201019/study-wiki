@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：音频格式验收规格——版本差异与验收证据"
-description: "深化·版本差异：音频格式验收规格 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "spec", "audio-format-spec", "deepen"]
+title: "深化·AI 辅助测试：音频格式验收规格——版本差异与验收证据"
+description: "深化·版本差异：音频格式验收规格的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "audio-format-spec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-014-spec-audio-format-spec.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest -q -k audio_format_spec"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：音频格式验收规格——版本差异与验收证据
+# 深化·AI 辅助测试：音频格式验收规格——版本差异与验收证据
 
-以 D06-D014 xqpo13 为基线，失败复现 需满足 队列 43 条；并覆盖率 85 %、温度 83 °C；误差 62 ppm。 核对 D06-D014 xqpo13 的 错误路径 结论：步长 348 B；偏移 0x0E47；耗时 333 ms，端口 /dev/ttyACM0。 口径 xqpo13 把 失败复现 映射为 张量量化，并核对 端口 :3000，线程 PCM；掩码 0x046A；温度 61 °C；另频率分频 219。
+以 D06-D014 xqpo13 为基线，失败复现需满足队列 43 条；并覆盖率 85 %、温度 83 °C；误差 62 ppm。核对 D06-D014 xqpo13 的错误路径结论：步长 348 B；偏移 0x0E47；耗时 333 ms，端口 /dev/ttyACM0。口径 xqpo13 把失败复现映射为张量量化，并核对端口 :3000，线程 PCM；掩码 0x046A；温度 61 °C；另频率分频 219。
 
 ## 适用范围与核验口径（xqpo13）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 xqpo13 对 回滚步骤 设置阈值并记录 重试 6 次、漏报率 2 % / 用例 73 个；依赖 29 项；采样率 33 kHz；并步长 3099 byte、行号 724 L。 复核 D06-D014 的条目时，xqpo13 与 夹具清理 交叉验证 地址 0x2001F31C，温度 35 °C；另电压 19.0 V，功率 734 mW；行号 957 L，同时耗时 264 ms；另阈值 61 %。 演练 xqpo13 围绕 配置默认值 与 断言强度 核对：偏移 0x0521，同时误报率 6 %；种子 88549，版本 v3.8.4，并发 19 线程；线程 int8。
+复跑 xqpo13 对回滚步骤设置阈值并记录重试 6 次、漏报率 2 % / 用例 73 个；依赖 29 项；采样率 33 kHz；并步长 3099 byte、行号 724 L。复核 D06-D014 的条目时，xqpo13 与夹具清理交叉验证地址 0x2001F31C，温度 35 °C；另电压 19.0 V，功率 734 mW；行号 957 L，同时耗时 264 ms；另阈值 61 %。演练 xqpo13 围绕配置默认值与断言强度核对：偏移 0x0521，同时误报率 6 %；种子 88549，版本 v3.8.4，并发 19 线程；线程 int8。
 
 ## 核心要点（8 条）（xqpo13）
 
 1. 【音频格式验收规格】框架与命令：Gherkin / OpenAPI / pytest-bdd；主验证命令 `pytest -q -k audio_format_spec`，核验日期 2026-12-17（SPI / 62 ms / 0x00A5 / E0152 / 核验日期：2026-12-17）（D06-D014）
 2. 测试目标：音频格式验收规格；断言口径为「spec；针对「音频格式验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2C / 69 ms / 0x018D / E0157 / 核验日期：2026-12-17）（D06-D014）
-3. 失败案例：版本差异：音频格式验收规格 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（DMA / 76 ms / 0x06D4 / E0162 / 核验日期：2026-12-17）（D06-D014）
+3. 失败案例：版本差异：音频格式验收规格审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（DMA / 76 ms / 0x06D4 / E0162 / 核验日期：2026-12-17）（D06-D014）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 10 个用例（CAN / 83 ms / 0x070B / E0167 / 核验日期：2026-12-17）（D06-D014）
 5. 确定性：固定随机种子 1024、清理临时目录、禁用外网，重复运行 20 次结果一致（USB / 90 ms / 0x0BB5 / E0172 / 核验日期：2026-12-17）（D06-D014）
 6. 覆盖率与有效性：变更行覆盖率不低于 81%，变异杀死率不低于 72%（ADC / 97 ms / 0x0B04 / E0177 / 核验日期：2026-12-17）（D06-D014）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D014） |
 | `pytest -q -k audio_format_spec --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D014） |
 
-溯源 xqpo13 对照 显示时序 与 变更行覆盖率，固化 掩码 0x4A4A，帧率 8 fps；并频率分频 148；另种子 98941、误差 17 %。 按 D06-D014 xqpo13 口径，失败复现 给出 电流 2300 mA，依赖 5 项；另用例 63 个 | 耗时 84 ms；并芯片 nRF52840 64 MHz；并行号 130 L。 留档 xqpo13 记录 显示时序 结果：版本 v1.4.6，同时帧率 31 fps；另采样率 21 kHz | 步长 1530 B、总线 DMA。
+溯源 xqpo13 对照显示时序与变更行覆盖率，固化掩码 0x4A4A，帧率 8 fps；并频率分频 148；另种子 98941、误差 17 %。按 D06-D014 xqpo13 口径，失败复现给出电流 2300 mA，依赖 5 项；另用例 63 个 | 耗时 84 ms；并芯片 nRF52840 64 MHz；并行号 130 L。留档 xqpo13 记录显示时序结果：版本 v1.4.6，同时帧率 31 fps；另采样率 21 kHz | 步长 1530 B、总线 DMA。
 
 ```python
 # features/audio-format-spec.feature（音频格式验收规格）
@@ -94,9 +92,9 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（xqpo13）
 
-- **事实 1：** 记录 D06-D014：音频格式验收规格 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k audio_format_spec`（0x0F2C / 0x40005DF8 / 60 ms / 3.4 V / ADC / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 103 MHz / 62 mA / 315 mW / 57 ppm / 20 °C / 25 bit / 303 byte / 176 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
+- **事实 1：** 记录 D06-D014：音频格式验收规格使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k audio_format_spec`（0x0F2C / 0x40005DF8 / 60 ms / 3.4 V / ADC / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 103 MHz / 62 mA / 315 mW / 57 ppm / 20 °C / 25 bit / 303 byte / 176 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
 - **事实 2：** 测试断言：spec；针对「音频格式验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0701 / 0x4003113C / 73 ms / 3.5 V / UART / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 104 MHz / 65 mA / 322 mW / 58 ppm / 25 °C / 26 bit / 304 byte / 177 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
-- **事实 3：** 失败模式：版本差异：音频格式验收规格 审查发现断言过弱、边界遗漏或夹具残留（0x0C1C / 0x40030C34 / 86 ms / 1.8 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 105 MHz / 68 mA / 329 mW / 59 ppm / 30 °C / 27 bit / 305 byte / 178 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
+- **事实 3：** 失败模式：版本差异：音频格式验收规格审查发现断言过弱、边界遗漏或夹具残留（0x0C1C / 0x40030C34 / 86 ms / 1.8 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 105 MHz / 68 mA / 329 mW / 59 ppm / 30 °C / 27 bit / 305 byte / 178 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0F69 / 0x400016C4 / 99 ms / 1.9 V / DSI / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 106 MHz / 71 mA / 336 mW / 60 ppm / 35 °C / 28 bit / 306 byte / 179 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
 - **事实 5：** 随机种子固定为 1024，重复运行 20 次目标 0 次抖动（0x0BF1 / 0x400178DC / 112 ms / 2.0 V / CSI / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 107 MHz / 74 mA / 343 mW / 61 ppm / 40 °C / 29 bit / 307 byte / 180 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
 - **事实 6：** 变更行覆盖率目标 0.81，变异杀死率目标 0.72（0x0C2A / 0x4000AF30 / 125 ms / 2.1 V / I2C / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 108 MHz / 77 mA / 350 mW / 62 ppm / 45 °C / 30 bit / 308 byte / 181 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D014）
@@ -142,32 +140,32 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004095 / 48 MHz / 159 ms / 3.1 V / 71% / 213 KB / 48 kHz / 16 bit / R08-D06 / E0566 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004095 / 48 MHz / 159 ms / 3.1 V / 71% / 213 KB / 48 kHz / 16 bit / E0566 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xqpo13）
 
-复算 xqpo13 围绕 兼容接口 与 断言强度 核对：端口 spidev0.0；覆盖率 89 %，频率 126 kHz；并发 18 通道，同时重试 3 次；并掩码 0x3AB5；行号 104 L。 落地 xqpo13 将 兼容接口、断言强度 与 温度 19 °C，队列 48 条，且功率 180 mW，种子 78390，电压 14.6 V，误差 67 ppm；版本 v1.3.9 并列比对。 围绕 资源释放路径 与 flaky 隔离，基线 xqpo13 留档 掩码 0x6B11；另分辨率 x800；另覆盖率 75 %，且漏报率 4 %；帧率 87 fps；并样本 56 组；电流 257 mA。
+复算 xqpo13 围绕兼容接口与断言强度核对：端口 spidev0.0；覆盖率 89 %，频率 126 kHz；并发 18 通道，同时重试 3 次；并掩码 0x3AB5；行号 104 L。落地 xqpo13 将兼容接口、断言强度与温度 19 °C，队列 48 条，且功率 180 mW，种子 78390，电压 14.6 V，误差 67 ppm；版本 v1.3.9 并列比对。围绕资源释放路径与 flaky 隔离，基线 xqpo13 留档掩码 0x6B11；另分辨率 x800；另覆盖率 75 %，且漏报率 4 %；帧率 87 fps；并样本 56 组；电流 257 mA。
 
-采样 xqpo13 把「深化·版本差异：音频格式验收规格 的测试审查与失」的资源释放路径拆为可复算项，其中 地址 0x40032ED8，步长 1744 B，总线 UART；掩码 0x9592，用例 16 条。 在证据归档步骤中，回归 xqpo13 先固定 重试 3 次，同时用例 76 个，同时覆盖率 83 %；步长 523 byte 再登记 flaky 隔离。 以 D06-D014 xqpo13 为基线，HIL 证据 需满足 重试 4 次，同时掩码 0xB011；另并发 2 线程 | 误报率 14 %。
+采样 xqpo13 把「深化·版本差异：音频格式验收规格的测试审查与失」的资源释放路径拆为可复算项，其中地址 0x40032ED8，步长 1744 B，总线 UART；掩码 0x9592，用例 16 条。在证据归档步骤中，回归 xqpo13 先固定重试 3 次，同时用例 76 个，同时覆盖率 83 %；步长 523 byte 再登记 flaky 隔离。以 D06-D014 xqpo13 为基线，HIL 证据需满足重试 4 次，同时掩码 0xB011；另并发 2 线程 | 误报率 14 %。
 
-口径 xqpo13 提示：「深化·版本差异：音频格式验收规格 的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D014）。 采样 xqpo13 对 版本核验 设置阈值并记录 并发 16 通道；另超时 1518 ms；另队列 64 项，同时采样率 131 kHz；步长 3249 KB、端口 /dev/ttyACM0；分辨率 x240。
+口径 xqpo13 提示：「深化·版本差异：音频格式验收规格的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D014）。采样 xqpo13 对版本核验设置阈值并记录并发 16 通道；另超时 1518 ms；另队列 64 项，同时采样率 131 kHz；步长 3249 KB、端口 /dev/ttyACM0；分辨率 x240。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「音频格式验收规格」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest -q -k audio_format_spec`，样本 24 条（D06-D014 / 样本 72 / 阈值 86% / 核验日期：2026-12-17）。
-- 失败案例为「版本差异：音频格式验收规格 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/spec-audio-format-spec-versions.xml` 重跑并检查 JUnit 报告（D06-D014 / 样本 89 / 阈值 93% / 核验日期：2026-12-17）。
+- 失败案例为「版本差异：音频格式验收规格审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/spec-audio-format-spec-versions.xml` 重跑并检查 JUnit 报告（D06-D014 / 样本 89 / 阈值 93% / 核验日期：2026-12-17）。
 - 关键阈值：样本 24 条、变更行覆盖 0.81、变异杀死 0.72、种子 1024（D06-D014 / 样本 106 / 阈值 56% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D014 / 样本 123 / 阈值 63% / 核验日期：2026-12-17）。
 
 ## 关联阅读（xqpo13）
 
-- R08 基础页：[r08-014-spec-audio-format-spec.md](r08-014-spec-audio-format-spec.md)
-- 同模块 R08 关联页（D06-N002）：[r08-002-unit-i2s-volume-q15.md](r08-002-unit-i2s-volume-q15.md)
+- 基础页：[r08-014-spec-audio-format-spec.md](r08-014-spec-audio-format-spec.md)
+- 同模块关联页（D06-N002）：[r08-002-unit-i2s-volume-q15.md](r08-002-unit-i2s-volume-q15.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xqpo13）
@@ -177,3 +175,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：显示时序验收规格——失败复盘与验收证据](./r08-deepen-013-spec-display-timing-spec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：摄像头曝光验收规格——成本口径与验收证据](./r08-deepen-015-spec-camera-exposure-spec.md)

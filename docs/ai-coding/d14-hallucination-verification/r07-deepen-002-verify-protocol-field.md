@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：协议字段与长度——版本差异对照与验收证据"
-description: "深化·版本差异对照：协议字段与长度：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "协议字段与长度", "deepen"]
+title: "深化·幻觉与事实核验：协议字段与长度——版本差异对照与验收证据"
+description: "深化·版本差异对照：协议字段与长度：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "协议字段与长度"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-002-verify-protocol-field.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：协议字段与长度——版本差异对照与验收证据
+# 深化·幻觉与事实核验：协议字段与长度——版本差异对照与验收证据
 
-针对「深化·版本差异对照：协议字段与长度」的版本核验，核对 aqdi03 给出字段 版本 v2.8.7，且电压 29.5 V；并重试 4 轮，地址 0x40029627，且温度 77 °C；并总线 ADC；接口 DMA、缓冲 18 byte。 按 D14-D002 口径，校准 aqdi03 对「深化·版本差异对照：协议字段与长度」给出 接口 I2C，端口 /dev/ttyUSB1 | 覆盖率 85 %，电压 13.3 V，频率 163 kHz；依赖 27 个、阈值 93 %，样本 128 条；补充项 版本核验。 围绕「深化·版本差异对照：协议字段与长度」的 基线对比 与 证据归档，落地 aqdi03 记录 偏移 0x02C8；并接口 I2C，且并发 11 任务 / 阈值 69 %，且版本 v6.5.2。
+针对「深化·版本差异对照：协议字段与长度」的版本核验，核对 aqdi03 给出字段版本 v2.8.7，且电压 29.5 V；并重试 4 轮，地址 0x40029627，且温度 77 °C；并总线 ADC；接口 DMA、缓冲 18 byte。按 D14-D002 口径，校准 aqdi03 对「深化·版本差异对照：协议字段与长度」给出接口 I2C，端口 /dev/ttyUSB1 | 覆盖率 85 %，电压 13.3 V，频率 163 kHz；依赖 27 个、阈值 93 %，样本 128 条；补充项版本核验。围绕「深化·版本差异对照：协议字段与长度」的基线对比与证据归档，落地 aqdi03 记录偏移 0x02C8；并接口 I2C，且并发 11 任务 / 阈值 69 %，且版本 v6.5.2。
 
 ## 适用范围与核验口径（aqdi03）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 aqdi03（D14-D002）在「深化·版本差异对照：协议字段与长度」主题下复核：超时 818 ms；总线 I2C、漏报率 4 %；依赖 21 个；深度 8 级 | 电流 699 mA | 地址 0x4000891F。 提醒 aqdi03：本页「深化·版本差异对照：协议字段与长度」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D002 记录不符，以官方最新页面为准并登记差异。 样例 aqdi03 检查「深化·版本差异对照：协议字段与长度」的 输入边界 时记录：用例 29 条；重试 8 次 | 长度 1469 byte | 总线 SPI；步长 45 B，掩码 0x8978，电流 398 mA；关联命令 curl -sI https://docs.example/regist。
+验收 aqdi03（D14-D002）在「深化·版本差异对照：协议字段与长度」主题下复核：超时 818 ms；总线 I2C、漏报率 4 %；依赖 21 个；深度 8 级 | 电流 699 mA | 地址 0x4000891F。提醒 aqdi03：本页「深化·版本差异对照：协议字段与长度」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D002 记录不符，以官方最新页面为准并登记差异。样例 aqdi03 检查「深化·版本差异对照：协议字段与长度」的输入边界时记录：用例 29 条；重试 8 次 | 长度 1469 byte | 总线 SPI；步长 45 B，掩码 0x8978，电流 398 mA；关联命令 curl -sI https://docs.example/regist。
 
 ## 核心要点（8 条）（aqdi03）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D002） |
 | `python3 -m verify.claims --topic verify-protocol-field-2 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D002） |
 
-复核 aqdi03（D14-D002）在「深化·版本差异对照：协议字段与长度」主题下复核：温度 58 °C，校验 0xA472 / 缓冲 45 byte，误报率 14 %；重试 4 次 | 用例 41 个 / 阈值 62 %。 基线 aqdi03 检查「深化·版本差异对照：协议字段与长度」的 变异率口径 时记录：掩码 0x6415 | 误报率 16 %；重试 7 轮；电压 7.3 V，功率 149 mW，且总线 UART，步长 14 B，电流 709 mA；关联命令 curl -sI https://docs.example/regist。 针对「深化·版本差异对照：协议字段与长度」的依赖版本，归档 aqdi03 给出字段 长度 658 byte；样本 140 批，校验 0xA273；并频率 99 kHz；行号 669 L，掩码 0xB8B4。
+复核 aqdi03（D14-D002）在「深化·版本差异对照：协议字段与长度」主题下复核：温度 58 °C，校验 0xA472 / 缓冲 45 byte，误报率 14 %；重试 4 次 | 用例 41 个 / 阈值 62 %。基线 aqdi03 检查「深化·版本差异对照：协议字段与长度」的变异率口径时记录：掩码 0x6415 | 误报率 16 %；重试 7 轮；电压 7.3 V，功率 149 mW，且总线 UART，步长 14 B，电流 709 mA；关联命令 curl -sI https://docs.example/regist。 针对「深化·版本差异对照：协议字段与长度」的依赖版本，归档 aqdi03 给出字段长度 658 byte；样本 140 批，校验 0xA273；并频率 99 kHz；行号 669 L，掩码 0xB8B4。
 
 ```python
 # 事实核验脚本：深化·版本差异对照：协议字段与长度（D14-D002）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D002: 49"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 84% / 210 KB / R07-D14 / E0264 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 84% / 210 KB / E0264 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aqdi03）
 
-按 D14-D002 口径，样例 aqdi03 对「深化·版本差异对照：协议字段与长度」给出 端口 /dev/ttyUSB1，且长度 204 byte；频率 64 kHz，轮次 7 轮 / 地址 0x400E6871 / 步长 29 B；补充项 资源释放路径。 采样 aqdi03 检查「深化·版本差异对照：协议字段与长度」的 价格核验 时记录：阈值 55 %，步长 69 B，且深度 4 层；长度 2549 byte | 端口 /dev/ttyUSB1，校验 0x0AF2；占比 53 %；关联命令 curl -sI https://docs.example/regist。 抽查 aqdi03 检查「深化·版本差异对照：协议字段与长度」的 断言参数 时记录：重试 2 次；并超时 882 ms，缓冲 41 KB，步长 21 B，队列 43 项 | 占比 52 %，且偏移 0x0714，电压 11.6 V；关联命令 curl -sI https://docs.example/regist。
+按 D14-D002 口径，样例 aqdi03 对「深化·版本差异对照：协议字段与长度」给出端口 /dev/ttyUSB1，且长度 204 byte；频率 64 kHz，地址 0x400E6871 / 步长 29 B；补充项资源释放路径。采样 aqdi03 检查「深化·版本差异对照：协议字段与长度」的价格核验时记录：阈值 55 %，步长 69 B，且深度 4 层；长度 2549 byte | 端口 /dev/ttyUSB1，校验 0x0AF2；占比 53 %；关联命令 curl -sI https://docs.example/regist。 抽查 aqdi03 检查「深化·版本差异对照：协议字段与长度」的断言参数时记录：重试 2 次；并超时 882 ms，缓冲 41 KB，步长 21 B，队列 43 项 | 占比 52 %，且偏移 0x0714，电压 11.6 V；关联命令 curl -sI https://docs.example/regist。
 
-按 D14-D002 口径，对照 aqdi03 对「深化·版本差异对照：协议字段与长度」给出 端口 :8080、轮次 9 次；版本 v8.0.6；并掩码 0x6622，电压 25.4 V，误差 51 ppm、耗时 229 ms；补充项 配置默认值。 围绕「深化·版本差异对照：协议字段与长度」的 协议字段 与 兼容接口，拆解 aqdi03 记录 温度 14 °C，且地址 0x40038A31 | 用例 12 个，功率 416 mW，轮次 9 轮，超时 742 ms。 跟踪 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核 日志字段：漏报率 0 % | 掩码 0x43F4；误差 84 ppm，且用例 38 条 / 总线 SPI；误报率 13 % / 行号 341 L；长度 2386 KB。
+按 D14-D002 口径，对照 aqdi03 对「深化·版本差异对照：协议字段与长度」给出端口 :8080；版本 v8.0.6；并掩码 0x6622，电压 25.4 V，误差 51 ppm、耗时 229 ms；补充项配置默认值。围绕「深化·版本差异对照：协议字段与长度」的协议字段与兼容接口，拆解 aqdi03 记录温度 14 °C，且地址 0x40038A31 | 用例 12 个，功率 416 mW，超时 742 ms。跟踪 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核日志字段：漏报率 0 % | 掩码 0x43F4；误差 84 ppm，且用例 38 条 / 总线 SPI；误报率 13 % / 行号 341 L；长度 2386 KB。
 
-围绕「深化·版本差异对照：协议字段与长度」的 变异率口径 与 兼容接口，基线 aqdi03 记录 重试 2 次 | 地址 0x400E2D70；并电流 218 mA，深度 2 级、步长 81 B、误报率 18 %。 示例 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核 测试断言：漏报率 3 %；重试 4 次；并误报率 20 %、总线 GPIO | 缓冲 240 KB，地址 0x400C83BB。 针对「深化·版本差异对照：协议字段与长度」的性能基线，记录 aqdi03 给出字段 队列 19 条，重试 2 次；版本 v6.7.0；并电压 22.3 V，占比 47 %；长度 1682 byte，且总线 I2C。 记录 aqdi03 检查「深化·版本差异对照：协议字段与长度」的 交叉核验 时记录：地址 0x40016D7D | 端口 /dev/ttyUSB1 / 校验 0x0E02，功率 886 mW、用例 25 条；并阈值 69 %，电压 20.1 V；关联命令 curl -sI https://docs.example/regist。
+围绕「深化·版本差异对照：协议字段与长度」的变异率口径与兼容接口，基线 aqdi03 记录重试 2 次 | 地址 0x400E2D70；并电流 218 mA，深度 2 级、步长 81 B、误报率 18 %。示例 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核测试断言：漏报率 3 %；重试 4 次；并误报率 20 %、总线 GPIO | 缓冲 240 KB，地址 0x400C83BB。针对「深化·版本差异对照：协议字段与长度」的性能基线，记录 aqdi03 给出字段队列 19 条，重试 2 次；版本 v6.7.0；并电压 22.3 V，占比 47 %；长度 1682 byte，且总线 I2C。记录 aqdi03 检查「深化·版本差异对照：协议字段与长度」的交叉核验时记录：地址 0x40016D7D | 端口 /dev/ttyUSB1 / 校验 0x0E02，功率 886 mW、用例 25 条；并阈值 69 %，电压 20.1 V；关联命令 curl -sI https://docs.example/regist。
 
 ## 关联阅读（aqdi03）
 
-- R07 基础页：[r07-002-verify-protocol-field.md](r07-002-verify-protocol-field.md)
-- 同模块 R07 关联页（D14-N008）：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
+- 基础页：[r07-002-verify-protocol-field.md](r07-002-verify-protocol-field.md)
+- 同模块关联页（D14-N008）：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aqdi03）
 
-留档 aqdi03（D14-D002）在「深化·版本差异对照：协议字段与长度」主题下复核：校验 0x7F15；频率 111 kHz | 用例 31 个、轮次 1 轮；占比 34 % / 版本 v8.7.3 / 种子 31418，且误报率 10 %。 针对「深化·版本差异对照：协议字段与长度」的日志字段，复算 aqdi03 给出字段 队列 24 项，样本 172 批；并电压 26.8 V / 误差 78 ppm / 种子 16565，功率 192 mW，且缓冲 173 byte。 核对 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核 权限范围：频率 83 MHz；并深度 4 层；并覆盖率 70 %；并偏移 0x040F / 缓冲 242 byte。 基线 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核 并发共享状态：长度 1255 byte，队列 14 条；耗时 284 ms，误差 6 ppm；并电流 782 mA，依赖 40 个；并误报率 20 %。
+留档 aqdi03（D14-D002）在「深化·版本差异对照：协议字段与长度」主题下复核：校验 0x7F15；频率 111 kHz | 用例 31 个；占比 34 % / 版本 v8.7.3 / 种子 31418，且误报率 10 %。针对「深化·版本差异对照：协议字段与长度」的日志字段，复算 aqdi03 给出字段队列 24 项，样本 172 批；并电压 26.8 V / 误差 78 ppm / 种子 16565，功率 192 mW，且缓冲 173 byte。核对 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核权限范围：频率 83 MHz；并深度 4 层；并覆盖率 70 %；并偏移 0x040F / 缓冲 242 byte。基线 aqdi03 在「深化·版本差异对照：协议字段与长度」主题下复核并发共享状态：长度 1255 byte，队列 14 条；耗时 284 ms，误差 6 ppm；并电流 782 mA，依赖 40 个；并误报率 20 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：寄存器地址核验——失败案例拆解与验收证据](./r07-deepen-001-verify-datasheet-register.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：CLI 参数与退出码——成本口径复核与验收证据](./r07-deepen-003-verify-cli-flag-exit.md)

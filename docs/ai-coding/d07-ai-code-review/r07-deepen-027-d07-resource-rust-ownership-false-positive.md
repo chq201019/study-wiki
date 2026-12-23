@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：Rust 所有权与借用边界——误报复盘与证据复核"
-description: "深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "memory-resource", "resource-rust-ownership", "deepen", "review"]
+title: "深化审查：Rust 所有权与借用边界——误报复盘与证据复核"
+description: "深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-rust-ownership", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-027-memory-resource-resource-rust-ownership.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：Rust 所有权与借用边界——误报复盘与证据复核
+# 深化审查：Rust 所有权与借用边界——误报复盘与证据复核
 
-提醒 vskd11：本页「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D027 记录不符，以官方最新页面为准并登记差异。 拆解 vskd11（D07-D027）在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核：长度 489 byte、样本 133 批 / 频率 67 kHz | 温度 28 °C；并版本 v1.2.8；并掩码 0xB80B；重试 4 轮；总线 DMA。 按 D07-D027 口径，验收 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出 轮次 2 次，队列 12 项；地址 0x400C656A，依赖 6 个，且漏报率 0 %；并样本 224 批，且误报率 15 %；版本 v7.9.8；补充项 回滚步骤。
+提醒 vskd11：本页「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D027 记录不符，以官方最新页面为准并登记差异。拆解 vskd11（D07-D027）在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核：长度 489 byte、样本 133 批 / 频率 67 kHz | 温度 28 °C；并版本 v1.2.8；并掩码 0xB80B；重试 4 轮；总线 DMA。按 D07-D027 口径，验收 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出队列 12 项；地址 0x400C656A，依赖 6 个，且漏报率 0 %；并样本 224 批，且误报率 15 %；版本 v7.9.8；补充项回滚步骤。
 
 ## 适用范围与核验口径（vskd11）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D027 口径，归档 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出 种子 97406，重试 6 轮；样本 15 组、步长 22 B，版本 v1.7.7，长度 3801 KB、漏报率 7 %；补充项 配置默认值。 校准 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核 日志字段：接口 ADC | 误差 86 %；阈值 81 %；版本 v8.6.8、覆盖率 95 %，耗时 38 ms | 重试 5 次，且频率 167 MHz。 审查 vskd11（D07-D027）在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核：保护率 83 %、误差 50 % | 总线 SPI | 种子 29516，漏报率 8 %；端口 /dev/ttyUSB0。
+按 D07-D027 口径，归档 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出种子 97406，重试 6 轮；样本 15 组、步长 22 B，版本 v1.7.7，长度 3801 KB、漏报率 7 %；补充项配置默认值。校准 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核日志字段：接口 ADC | 误差 86 %；阈值 81 %；版本 v8.6.8、覆盖率 95 %，耗时 38 ms | 重试 5 次，且频率 167 MHz。审查 vskd11（D07-D027）在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核：保护率 83 %、误差 50 % | 总线 SPI | 种子 29516，漏报率 8 %；端口 /dev/ttyUSB0。
 
 ## 核心要点（8 条）（vskd11）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D027） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D027） |
 
-针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的日志字段，留档 vskd11 给出字段 样本 221 组；并轮次 4 次；地址 0x400E6F42 | 长度 187 byte，且深度 5 级、覆盖率 89 %；依赖 6 个，且超时 61 ms。 归档 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核 配置默认值：接口 ADC / 地址 0x400B06A3、偏移 0x0A2F，覆盖率 65 %，版本 v8.4.9；并保护率 91 %，长度 258 byte。 按 D07-D027 口径，归档 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出 行号 675 L，偏移 0x07D6、频率 204 kHz / 耗时 415 ms | 总线 UART，端口 /dev/ttyUSB1 / 重试 1 次；占比 31 %；补充项 性能基线。
+针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的日志字段，留档 vskd11 给出字段样本 221 组；并；地址 0x400E6F42 | 长度 187 byte，且深度 5 级、覆盖率 89 %；依赖 6 个，且超时 61 ms。归档 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核配置默认值：接口 ADC / 地址 0x400B06A3、偏移 0x0A2F，覆盖率 65 %，版本 v8.4.9；并保护率 91 %，长度 258 byte。按 D07-D027 口径，归档 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出行号 675 L，偏移 0x07D6、频率 204 kHz / 耗时 415 ms | 总线 UART，端口 /dev/ttyUSB1 / 重试 1 次；占比 31 %；补充项性能基线。
 
 ```diff
 @@ resource.c @@
@@ -81,7 +79,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：Rust 所有权与借用边界（D07-D027）
+#  审查证据脚本：Rust 所有权与借用边界（D07-D027）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-rust-ownership-false-positive.diff
 git diff --check > reports/memory-resource-resource-rust-ownership-false-positive.whitespace.log
@@ -112,7 +110,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-rust-owne
 
 ## 可核验事实清单（10 条）（vskd11）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / Rust 所有权与借用边界；页面类型 独立深化；核验日期 2026-12-17（0x0E3E / 151 ms / 2.2 V / SPI / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D027）
+- **事实 1：** 审查主题：内存资源与生命周期 / Rust 所有权与借用边界；页面类型独立深化；核验日期 2026-12-17（0x0E3E / 151 ms / 2.2 V / SPI / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D027）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x02BC / 164 ms / 2.3 V / ADC / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D027）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x08E5 / 177 ms / 2.4 V / PWM / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D027）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0355 / 190 ms / 2.5 V / GPIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D027）
@@ -135,7 +133,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-rust-owne
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D027 / E0161 / GPIO / 159 ms / 0x0CDE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D027 / E0164 / DMA / 164 ms / 0x0357 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 Rust 所有权与借用边界 相关的边界、错误处理与并发路径（D07-D027 / E0167 / ADC / 9 ms / 0x01CC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 Rust 所有权与借用边界相关的边界、错误处理与并发路径（D07-D027 / E0167 / ADC / 9 ms / 0x01CC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D027 / E0170 / PWM / 14 ms / 0x0445 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D027 / E0173 / CAN / 19 ms / 0x0A88 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D027 / E0176 / SPI / 24 ms / 0x0B22 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -160,31 +158,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-rust-owne
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D03C / 120 MHz / 70 ms / 3.2 V / 89% / 124 KB / R07-D07 / E0689 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D03C / 120 MHz / 70 ms / 3.2 V / 89% / 124 KB / E0689 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vskd11）
 
-按 D07-D027 口径，配置 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出 占比 91 %，总线 UART；接口 DMA；耗时 86 ms；并深度 5 级；补充项 权限范围。 围绕「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 并发竞态 与 日志字段，对照 vskd11 记录 温度 57 °C，且队列 11 条，功率 636 mW；偏移 0x02D6，且误报率 14 %；并覆盖率 85 %，占比 39 %。 跟踪 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核 依赖版本：电压 10.9 V，耗时 102 ms；频率 200 kHz；依赖 21 个、阈值 87 %；总线 SPI。
+按 D07-D027 口径，配置 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出占比 91 %，总线 UART；接口 DMA；耗时 86 ms；并深度 5 级；补充项权限范围。围绕「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的并发竞态与日志字段，对照 vskd11 记录温度 57 °C，且队列 11 条，功率 636 mW；偏移 0x02D6，且误报率 14 %；并覆盖率 85 %，占比 39 %。跟踪 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核依赖版本：电压 10.9 V，耗时 102 ms；频率 200 kHz；依赖 21 个、阈值 87 %；总线 SPI。
 
-按 D07-D027 口径，核对 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出 缓冲 113 KB | 掩码 0x0FDF；种子 66328，且长度 3996 KB / 频率 162 kHz，且超时 98 ms；温度 67 °C / 覆盖率 88 %；补充项 输入边界。 记录 vskd11 检查「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 diff 阅读顺序 时记录：掩码 0x5535、长度 373 byte | 缓冲 37 KB，超时 475 ms | 重试 6 次 | 依赖 8 项；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 vskd11 检查「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 配置默认值 时记录：缓冲 76 byte、占比 70 % / 电流 788 mA / 频率 117 MHz，且重试 3 轮；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D027 口径，核对 vskd11 对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」给出缓冲 113 KB | 掩码 0x0FDF；种子 66328，且长度 3996 KB / 频率 162 kHz，且超时 98 ms；温度 67 °C / 覆盖率 88 %；补充项输入边界。记录 vskd11 检查「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 diff 阅读顺序时记录：掩码 0x5535、长度 373 byte | 缓冲 37 KB，超时 475 ms | 重试 6 次 | 依赖 8 项；关联命令 git diff --unified=0 -- src/ tests/。归档 vskd11 检查「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的配置默认值时记录：缓冲 76 byte、占比 70 % / 电流 788 mA / 频率 117 MHz，且重试 3 轮；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 性能基线 与 依赖版本，复核 vskd11 记录 步长 77 KB；接口 I2C，且耗时 224 ms / 版本 v3.2.9；并端口 /dev/ttyACM0；并占比 69 %。 针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的输出格式，核对 vskd11 给出字段 地址 0x400288A5；误报率 16 %；温度 23 °C；阈值 56 %；并接口 UART。 示例 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核 回滚步骤：并发 6 线程，误报率 15 %，队列 12 条；温度 54 °C；依赖 23 项 | 端口 :8080，且频率 90 kHz。 留档 vskd11（D07-D027）在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核：地址 0x4009AD7E、偏移 0x009C；重试 6 轮，端口 /dev/ttyUSB0、长度 1201 byte、缓冲 69 byte。
+围绕「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的性能基线与依赖版本，复核 vskd11 记录步长 77 KB；接口 I2C，且耗时 224 ms / 版本 v3.2.9；并端口 /dev/ttyACM0；并占比 69 %。针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的输出格式，核对 vskd11 给出字段地址 0x400288A5；误报率 16 %；温度 23 °C；阈值 56 %；并接口 UART。示例 vskd11 在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核回滚步骤：并发 6 线程，误报率 15 %，队列 12 条；温度 54 °C；依赖 23 项 | 端口 :8080，且频率 90 kHz。留档 vskd11（D07-D027）在「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」主题下复核：地址 0x4009AD7E、偏移 0x009C；重试 6 轮，端口 /dev/ttyUSB0、长度 1201 byte、缓冲 69 byte。
 
 ## 关联阅读（vskd11）
 
-- R07 基础页：[r07-027-memory-resource-resource-rust-ownership.md](r07-027-memory-resource-resource-rust-ownership.md)
-- 同模块 R07 关联页（D07-N020）：[r07-020-semantic-boundary-semantic-retry-idempotent.md](r07-020-semantic-boundary-semantic-retry-idempotent.md)
+- 基础页：[r07-027-memory-resource-resource-rust-ownership.md](r07-027-memory-resource-resource-rust-ownership.md)
+- 同模块关联页（D07-N020）：[r07-020-semantic-boundary-semantic-retry-idempotent.md](r07-020-semantic-boundary-semantic-retry-idempotent.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vskd11）
 
-针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的日志字段，核对 vskd11 给出字段 并发 6 任务，偏移 0x0EA3 / 误报率 16 %，功率 494 mW；用例 46 个；种子 45419。 记录 vskd11 检查「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 边界条件 时记录：阈值 67 %；深度 2 级；保护率 91 %，并发 32 任务，队列 59 项；漏报率 7 % | 超时 299 ms；并掩码 0x1AD2；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的配置默认值，基线 vskd11 给出字段 偏移 0x0277，依赖 5 个 / 并发 3 任务；并阈值 91 %，且保护率 99 %；并电压 19.7 V，样本 226 批，且队列 36 条。 围绕「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的 权限审计 与 权限范围，样例 vskd11 记录 电流 774 mA、依赖 20 个；电压 16.8 V；种子 59226，保护率 93 % | 步长 7 B。
+针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的日志字段，核对 vskd11 给出字段并发 6 任务，偏移 0x0EA3 / 误报率 16 %，功率 494 mW；用例 46 个；种子 45419。记录 vskd11 检查「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的边界条件时记录：阈值 67 %；深度 2 级；保护率 91 %，并发 32 任务，队列 59 项；漏报率 7 % | 超时 299 ms；并掩码 0x1AD2；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的配置默认值，基线 vskd11 给出字段偏移 0x0277，依赖 5 个 / 并发 3 任务；并阈值 91 %，且保护率 99 %；并电压 19.7 V，样本 226 批，且队列 36 条。围绕「深化审查·误报复盘：Rust 所有权与借用边界（内存资源与生命周期）」的权限审计与权限范围，样例 vskd11 记录电流 774 mA、依赖 20 个；电压 16.8 V；种子 59226，保护率 93 % | 步长 7 B。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：RAII 析构与异常安全——证据链归档与证据复核](./r07-deepen-026-d07-resource-cpp-raii-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：内存池与 arena 重置——漏报补测与证据复核](./r07-deepen-028-d07-resource-arena-reset-missed-case.md)

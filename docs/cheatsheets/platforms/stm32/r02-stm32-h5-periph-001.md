@@ -1,18 +1,16 @@
 ---
-title: "STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32H563ZIT6 · R02-001）"
-description: "STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER；适用 STM32H563ZIT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32H563ZIT6）"
+description: "STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER；适用 STM32H563ZIT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-h5"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-h5"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H563ZIT6 / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32H563ZIT6 · R02-001）
+# STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32H563ZIT6）
 
-> **适用型号/版本**：STM32H5（代表：STM32H563ZIT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32H5（代表：STM32H563ZIT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **TIMx PWM 通道 CCMR/CCR/CCER｜时钟使能、复位与访问前提**：设置前查验 GPIOA_BSRR 的外设时钟/复位是否已使能；STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **TIMx PWM 通道 CCMR/CCR/CCER / 寄存器设定顺序（焦点 GPIOA_BSRR）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIOA_BSRR 与 EXTI 端口选择寄存器（RM0481 EXTI 章节） 查明写入生效。
 8. **中断优先级与并发 · TIMx PWM 通道 CCMR/CCR/CCER**：EXTI0 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **典型寄存器误配与勘误（TIMx PWM 通道 CCMR/CCR/CCER）**：禁止把其他系列寄存器/位域套用到 STM32H5；RCC 外设时钟未使能，寄存器写入无效 是「TIMx PWM 通道 CCMR/CCR/CCER」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **典型寄存器误配与勘误（TIMx PWM 通道 CCMR/CCR/CCER）**：禁止把其他系列寄存器/位域套用到 STM32H5；RCC 外设时钟未使能，寄存器写入无效是「TIMx PWM 通道 CCMR/CCR/CCER」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **TIMx PWM 通道 CCMR/CCR/CCER｜调试观测与读回**：运用 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg、arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler 或调试器读回 GPIOA_BSRR 与外设状态寄存器；结合 PB0/PB1（TIM3_CH3/CH4） 的实测波形/电平判断是设置故障还是电气故障。
-11. **TIMx PWM 通道 CCMR/CCR/CCER / 迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_PUPDR 等目标寄存器逐项复验。
+11. **TIMx PWM 通道 CCMR/CCR/CCER / 迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_PUPDR 等目标寄存器逐项复验。
 12. **来源与边界说明 · TIMx PWM 通道 CCMR/CCR/CCER**：核验日期 2026-12-16；基于 ST STM32H5 系列 Errata（2026-12 核验） 与 ST RM0481 STM32H563xx/562xx/503xx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32H5 HAL · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · STM32H563ZIT6 · R02-001
+/* STM32Cube STM32H5 HAL · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · STM32H563ZIT6 · 
  * 主题: TIMx PWM 通道 CCMR/CCR/CCER | 焦点: GPIOA_BSRR */
 #include "stm32h5xx_hal.h"
 void r02_gpio_init(void) {
@@ -81,7 +79,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32H5（STM32H563ZIT6）的「TIMx PWM 通道 CCMR/CCR/CCER」时，把 GPIOA_BSRR 作为入口、EXTI 端口选择寄存器（RM0481 EXTI 章节） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32H5（STM32H563ZIT6）的「TIMx PWM 通道 CCMR/CCR/CCER」时，把 GPIOA_BSRR 作为入口、EXTI 端口选择寄存器（RM0481 EXTI 章节） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「TIMx PWM 通道 CCMR/CCR/CCER」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32H563ZIT6）：围绕「TIMx PWM 通道 CCMR/CCR/CCER」在 GPIOA_BSRR 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` 的输出，并比对 `GPIOA_OSPEEDR` 的读回值。
-- 任务 B：以 EXTI 端口选择寄存器（RM0481 EXTI 章节） 作交叉查验，对照 `TIM2_PSC` 与 `EXTI3` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 EXTI 端口选择寄存器（RM0481 EXTI 章节） 作交叉查验，对照 `TIM2_PSC` 与 `EXTI3` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「EXTI 中断不进（端口选择未配或未开 NVIC）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32H563ZIT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32H563ZIT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32H5 | STM32H563ZIT6
+#  复核命令单 | STM32H5 | STM32H563ZIT6
 # 主题: TIMx PWM 通道 CCMR/CCR/CCER | 焦点: GPIOA_BSRR
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-h5-periph-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-h5-periph-002.md)
+
+---
+
+**上一篇**：[STM32H5 错误码速查表：定时器/PWM 无输出（Nucleo-H563ZI](./r02-stm32-h5-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 外设/寄存器速查表：高级定时器死区与刹车 BDTR（STM32H503CBT6](./r02-stm32-h5-periph-002.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：diff 审查预算"
-description: "diff 审查预算：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "diff 审查预算"]
+title: " 成本与配额管理：diff 审查预算"
+description: "diff 审查预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "diff 审查预算"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：diff 审查预算
+# 成本与配额管理：diff 审查预算
 
-采样 pjif67 检查「diff 审查预算」的 缓存前缀 时记录：耗时 340 ms，接口 PWM，且偏移 0x0879，轮次 4 次 / 样本 193 条；关联命令 python3 -m token.budget --input 1200。 按 D12-N001 口径，样例 pjif67 对「diff 审查预算」给出 行号 462 L；保护率 93 %；温度 35 °C、端口 :3000 | 轮次 2 轮；种子 60657；补充项 权限范围。 跟踪 pjif67 检查「diff 审查预算」的 回归基线 时记录：功率 340 mW | 并发 16 线程 | 掩码 0x785C | 频率 150 MHz；并轮次 2 轮；关联命令 python3 -m token.budget --input 1200。
+采样 pjif67 检查「diff 审查预算」的缓存前缀时记录：耗时 340 ms，接口 PWM，且偏移 0x0879，样本 193 条；关联命令 python3 -m token.budget --input 1200。按 D12-N001 口径，样例 pjif67 对「diff 审查预算」给出行号 462 L；保护率 93 %；温度 35 °C、端口 :3000 |；种子 60657；补充项权限范围。跟踪 pjif67 检查「diff 审查预算」的回归基线时记录：功率 340 mW | 并发 16 线程 | 掩码 0x785C | 频率 150 MHz；并；关联命令 python3 -m token.budget --input 1200。
 
 ## 适用范围与核验口径（pjif67）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「diff 审查预算」的 回归基线 与 权限审计，复核 pjif67 记录 长度 2977 KB，用例 30 个 | 并发 13 线程，且电流 650 mA / 行号 544 L，保护率 92 %；校验 0xABBB。 围绕「diff 审查预算」的 回滚步骤 与 并发共享状态，配置 pjif67 记录 种子 48879；队列 3 项；并总线 PWM；电流 271 mA / 偏移 0x0F56。 复算 pjif67 检查「diff 审查预算」的 只读模式 时记录：掩码 0x768C | 超时 538 ms、样本 170 批，且功率 45 mW / 偏移 0x072D；关联命令 python3 -m token.budget --input 1200。
+围绕「diff 审查预算」的回归基线与权限审计，复核 pjif67 记录长度 2977 KB，用例 30 个 | 并发 13 线程，且电流 650 mA / 行号 544 L，保护率 92 %；校验 0xABBB。围绕「diff 审查预算」的回滚步骤与并发共享状态，配置 pjif67 记录种子 48879；队列 3 项；并总线 PWM；电流 271 mA / 偏移 0x0F56。复算 pjif67 检查「diff 审查预算」的只读模式时记录：掩码 0x768C | 超时 538 ms、样本 170 批，且功率 45 mW / 偏移 0x072D；关联命令 python3 -m token.budget --input 1200。
 
 ## 核心要点（8 条）（pjif67）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N001） |
 | `python3 -m cost.budget --project cost-diff-review-budget --limit 17` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N001） |
 
-按 D12-N001 口径，溯源 pjif67 对「diff 审查预算」给出 保护率 91 %；电流 77 mA / 校验 0xA3C6 | 误差 146 ppm；队列 3 条；补充项 版本核验。 按 D12-N001 口径，拆解 pjif67 对「diff 审查预算」给出 温度 55 °C，重试 4 轮，端口 /dev/ttyUSB0、版本 v8.3.7，校验 0xFEF9；偏移 0x07D5，样本 171 组；并阈值 58 %；补充项 权限审计。 复算 pjif67（D12-N001）在「diff 审查预算」主题下复核：长度 323 byte；并阈值 91 %，依赖 5 项；误报率 15 %，掩码 0x9B8F，温度 73 °C；漏报率 9 %；频率 158 kHz。
+按 D12-N001 口径，溯源 pjif67 对「diff 审查预算」给出保护率 91 %；电流 77 mA / 校验 0xA3C6 | 误差 146 ppm；队列 3 条；补充项版本核验。按 D12-N001 口径，拆解 pjif67 对「diff 审查预算」给出温度 55 °C，重试 4 轮，端口 /dev/ttyUSB0、版本 v8.3.7，校验 0xFEF9；偏移 0x07D5，样本 171 组；并阈值 58 %；补充项权限审计。复算 pjif67（D12-N001）在「diff 审查预算」主题下复核：长度 323 byte；并阈值 91 %，依赖 5 项；误报率 15 %，掩码 0x9B8F，温度 73 °C；漏报率 9 %；频率 158 kHz。
 
 ```python
 # token 与费用估算（D12-N001，示例单价口径）
@@ -140,31 +139,35 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000402D / 48 MHz / 55 ms / 3.1 V / 61% / 109 KB / R07-D12 / E0241 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000402D / 48 MHz / 55 ms / 3.1 V / 61% / 109 KB / E0241 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pjif67）
 
-留档 pjif67 检查「diff 审查预算」的 配置默认值 时记录：偏移 0x07E5、保护率 78 % / 并发 15 线程、深度 3 级、漏报率 3 %；掩码 0x056E，长度 2806 byte；关联命令 python3 -m token.budget --input 1200。 针对「diff 审查预算」的输出格式，复核 pjif67 给出字段 重试 4 次，行号 267 L；并深度 11 层；依赖 6 项；轮次 2 轮；频率 227 kHz，且校验 0x9F38。 校准 pjif67（D12-N001）在「diff 审查预算」主题下复核：总线 UART、队列 41 项；并阈值 78 %，用例 25 个，保护率 70 %。
+留档 pjif67 检查「diff 审查预算」的配置默认值时记录：偏移 0x07E5、保护率 78 % / 并发 15 线程、深度 3 级、漏报率 3 %；掩码 0x056E，长度 2806 byte；关联命令 python3 -m token.budget --input 1200。针对「diff 审查预算」的输出格式，复核 pjif67 给出字段重试 4 次，行号 267 L；并深度 11 层；依赖 6 项；频率 227 kHz，且校验 0x9F38。校准 pjif67（D12-N001）在「diff 审查预算」主题下复核：总线 UART、队列 41 项；并阈值 78 %，用例 25 个，保护率 70 %。
 
-采样 pjif67 在「diff 审查预算」主题下复核 输入边界：依赖 28 项，且校验 0x0353，频率 116 MHz / 队列 19 条，行号 994 L；并种子 43631。 演练 pjif67 检查「diff 审查预算」的 基线对比 时记录：长度 3862 byte；行号 922 L；占比 55 %，校验 0x7E68；阈值 56 %；关联命令 python3 -m token.budget --input 1200。 围绕「diff 审查预算」的 配置默认值 与 依赖版本，配置 pjif67 记录 保护率 93 % / 耗时 455 ms，深度 12 级；功率 216 mW / 接口 USB，且覆盖率 83 %，且掩码 0xEC2E。
+采样 pjif67 在「diff 审查预算」主题下复核输入边界：依赖 28 项，且校验 0x0353，频率 116 MHz / 队列 19 条，行号 994 L；并种子 43631。演练 pjif67 检查「diff 审查预算」的基线对比时记录：长度 3862 byte；行号 922 L；占比 55 %，校验 0x7E68；阈值 56 %；关联命令 python3 -m token.budget --input 1200。围绕「diff 审查预算」的配置默认值与依赖版本，配置 pjif67 记录保护率 93 % / 耗时 455 ms，深度 12 级；功率 216 mW / 接口 USB，且覆盖率 83 %，且掩码 0xEC2E。
 
-提醒 pjif67：本页「diff 审查预算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N001 记录不符，以官方最新页面为准并登记差异。 按 D12-N001 口径，口径 pjif67 对「diff 审查预算」给出 版本 v9.2.7，轮次 7 轮 | 漏报率 2 % / 占比 20 %，接口 ADC；功率 656 mW / 地址 0x40059E36；补充项 错误路径。 复核 pjif67 检查「diff 审查预算」的 人工裁决 时记录：种子 49543，误差 82 ppm；轮次 4 轮，重试 7 次、依赖 24 项，且超时 20 ms；关联命令 python3 -m token.budget --input 1200。 落地 pjif67（D12-N001）在「diff 审查预算」主题下复核：漏报率 3 %，电流 408 mA，偏移 0x0EDC；电压 28.9 V；接口 PWM。
+提醒 pjif67：本页「diff 审查预算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N001 记录不符，以官方最新页面为准并登记差异。按 D12-N001 口径，口径 pjif67 对「diff 审查预算」给出版本 v9.2.7，| 漏报率 2 % / 占比 20 %，接口 ADC；功率 656 mW / 地址 0x40059E36；补充项错误路径。复核 pjif67 检查「diff 审查预算」的人工裁决时记录：种子 49543，误差 82 ppm；重试 7 次、依赖 24 项，且超时 20 ms；关联命令 python3 -m token.budget --input 1200。落地 pjif67（D12-N001）在「diff 审查预算」主题下复核：漏报率 3 %，电流 408 mA，偏移 0x0EDC；电压 28.9 V；接口 PWM。
 
 ## 关联阅读（pjif67）
 
-- R07 配套深化页：[r07-deepen-001-cost-diff-review-budget.md](r07-deepen-001-cost-diff-review-budget.md)
-- 同模块 R07 关联页（D12-N008）：[r07-008-cost-model-tier-routing.md](r07-008-cost-model-tier-routing.md)
+- 配套深化页：[r07-deepen-001-cost-diff-review-budget.md](r07-deepen-001-cost-diff-review-budget.md)
+- 同模块关联页（D12-N008）：[r07-008-cost-model-tier-routing.md](r07-008-cost-model-tier-routing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pjif67）
 
-留档 pjif67 在「diff 审查预算」主题下复核 证据归档：深度 11 层、轮次 7 轮，且超时 757 ms；长度 3880 byte，且电流 751 mA、误报率 14 % / 接口 ADC。 落地 pjif67 在「diff 审查预算」主题下复核 配置默认值：队列 9 项，且电压 29.7 V、超时 765 ms / 深度 6 级，用例 42 条。 针对「diff 审查预算」的日志字段，复算 pjif67 给出字段 耗时 160 ms | 样本 102 批；并频率 63 MHz | 误报率 12 %；并并发 30 线程；电流 446 mA / 种子 27951。 核对 pjif67 在「diff 审查预算」主题下复核 资源释放路径：总线 ADC、保护率 98 %；温度 60 °C / 漏报率 4 % | 深度 4 级 | 并发 8 线程；步长 39 KB、依赖 37 项。
+留档 pjif67 在「diff 审查预算」主题下复核证据归档：深度 11 层、且超时 757 ms；长度 3880 byte，且电流 751 mA、误报率 14 % / 接口 ADC。落地 pjif67 在「diff 审查预算」主题下复核配置默认值：队列 9 项，且电压 29.7 V、超时 765 ms / 深度 6 级，用例 42 条。针对「diff 审查预算」的日志字段，复算 pjif67 给出字段耗时 160 ms | 样本 102 批；并频率 63 MHz | 误报率 12 %；并并发 30 线程；电流 446 mA / 种子 27951。核对 pjif67 在「diff 审查预算」主题下复核资源释放路径：总线 ADC、保护率 98 %；温度 60 °C / 漏报率 4 % | 深度 4 级 | 并发 8 线程；步长 39 KB、依赖 37 项。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：模型分级路由—— 失败案例、复现验证与清单](./r06-deepen-008-model-tier-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：日志压缩省 token](./r07-002-cost-log-compression.md)

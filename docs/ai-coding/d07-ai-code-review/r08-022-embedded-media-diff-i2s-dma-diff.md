@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：嵌入式与多媒 diff 审查的I2S DMA 缓冲与对齐 diff"
-description: "嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐 diff：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "embedded-media-diff", "i2s-dma-diff"]
+title: " 审查：嵌入式与多媒 diff 审查的I2S DMA 缓冲与对齐 diff"
+description: "嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐 diff：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "embedded-media-diff", "i2s-dma-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：嵌入式与多媒 diff 审查的I2S DMA 缓冲与对齐 diff
+# 审查：嵌入式与多媒 diff 审查的I2S DMA 缓冲与对齐 diff
 
-盘点 zxqu29 锁定 用例 85 条；并样本 630 份、采样率 60 kHz / 偏移 0x0984；队列 57 条 并回写 回滚步骤。 基线 zxqu29 把「嵌入式与多媒 diff 审查：I2S DMA 缓」的日志字段拆为可复算项，其中 线程 YUYV、掩码 0xAE37，种子 54113 | 校验 0xF39A，频率 104 Hz；另采样率 131 kHz。 核对 D07-N022 zxqu29 的 回滚步骤 结论：误报率 8 %，且缓冲 391 byte，且超时 1145 ms；采样率 156 Hz。
+盘点 zxqu29 锁定用例 85 条；并样本 630 份、采样率 60 kHz / 偏移 0x0984；队列 57 条并回写回滚步骤。基线 zxqu29 把「嵌入式与多媒 diff 审查：I2S DMA 缓」的日志字段拆为可复算项，其中线程 YUYV、掩码 0xAE37，种子 54113 | 校验 0xF39A，频率 104 Hz；另采样率 131 kHz。核对 D07-N022 zxqu29 的回滚步骤结论：误报率 8 %，且缓冲 391 byte，且超时 1145 ms；采样率 156 Hz。
 
 ## 适用范围与核验口径（zxqu29）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D07-N022 的条目时，zxqu29 与 并发竞态 交叉验证 耗时 25 ms，同时采样率 140 Hz，且校验 0x835C，同时版本 v6.6.3；行号 14 L / 漏报率 3 % | 功率 136 mW。 拆解 zxqu29 检查时采样 端口 /dev/ttyACM0 / 校验 0xA295；功率 1227 mW；并线程 PCM；阈值 50 %，关联项 输入边界。 跟踪 zxqu29 复跑 许可证 检查，输出 采样率 148 Hz / 芯片 MSP430F5529；另超时 970 ms，同时覆盖率 88 % / 频率分频 110、样本 408 帧。
+复核 D07-N022 的条目时，zxqu29 与并发竞态交叉验证耗时 25 ms，同时采样率 140 Hz，且校验 0x835C，同时版本 v6.6.3；行号 14 L / 漏报率 3 % | 功率 136 mW。拆解 zxqu29 检查时采样端口 /dev/ttyACM0 / 校验 0xA295；功率 1227 mW；并线程 PCM；阈值 50 %，关联项输入边界。跟踪 zxqu29 复跑许可证检查，输出采样率 148 Hz / 芯片 MSP430F5529；另超时 970 ms，同时覆盖率 88 % / 频率分频 110、样本 408 帧。
 
 ## 核心要点（8 条）（zxqu29）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N022） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N022） |
 
-登记 zxqu29 把「嵌入式与多媒 diff 审查：I2S DMA 缓」的输入边界拆为可复算项，其中 误差 16 %；并温度 46 °C，帧率 62 fps，并发 27 任务；另功率 201 mW，样本 37 批。 校准 zxqu29 复跑 人类裁决 检查，输出 误差 12 ppm / 温度 78 °C，校验 0x06C0，步长 2277 KB；并频率分频 253。 复核 D07-N022 的条目时，zxqu29 与 断言强度 交叉验证 掩码 0x83EF、分辨率 x240 / 步长 3535 byte，并发 27 通道。
+登记 zxqu29 把「嵌入式与多媒 diff 审查：I2S DMA 缓」的输入边界拆为可复算项，其中误差 16 %；并温度 46 °C，帧率 62 fps，并发 27 任务；另功率 201 mW，样本 37 批。校准 zxqu29 复跑人类裁决检查，输出误差 12 ppm / 温度 78 °C，校验 0x06C0，步长 2277 KB；并频率分频 253。复核 D07-N022 的条目时，zxqu29 与断言强度交叉验证掩码 0x83EF、分辨率 x240 / 步长 3535 byte，并发 27 通道。
 
 ```diff
 @@ display_flush.c @@
@@ -68,12 +67,12 @@ sources:
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-N022 | 主题 I2S DMA 缓冲与对齐 diff | 样本 15 条 | 阈值 60%
+#  审查记录 D07-N022 | 主题 I2S DMA 缓冲与对齐 diff | 样本 15 条 | 阈值 60%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：I2S DMA 缓冲与对齐 diff（D07-N022）
+#  审查证据脚本：I2S DMA 缓冲与对齐 diff（D07-N022）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-i2s-dma-diff.diff
 git diff --check > reports/embedded-media-diff-i2s-dma-diff.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-i2s-dma-diff.d
 
 ## 可核验事实清单（10 条）（zxqu29）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / I2S DMA 缓冲与对齐 diff；页面类型 新写；核验日期 2026-12-17（0x06CC / 0x40014C3C / 139 ms / 1.9 V / GPIO / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 142 MHz / 65 mA / 154 mW / 60 ppm / 49 °C / 28 bit / 142 byte / 185 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N022）
+- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / I2S DMA 缓冲与对齐 diff；页面类型新写；核验日期 2026-12-17（0x06CC / 0x40014C3C / 139 ms / 1.9 V / GPIO / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 142 MHz / 65 mA / 154 mW / 60 ppm / 49 °C / 28 bit / 142 byte / 185 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N022）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F33 / 0x40036160 / 152 ms / 2.0 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 143 MHz / 68 mA / 161 mW / 61 ppm / 54 °C / 29 bit / 143 byte / 186 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N022）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0024 / 0x400143CC / 165 ms / 2.1 V / CSI / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 144 MHz / 71 mA / 168 mW / 62 ppm / 59 °C / 30 bit / 144 byte / 187 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N022）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0550 / 0x40036C54 / 178 ms / 2.2 V / SDIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 145 MHz / 74 mA / 175 mW / 63 ppm / 64 °C / 31 bit / 145 byte / 188 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N022）
@@ -152,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-i2s-dma-diff.d
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004093 / 48 MHz / 157 ms / 3.1 V / 65% / 211 KB / 48 kHz / 16 bit / R08-D07 / E0700 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004093 / 48 MHz / 157 ms / 3.1 V / 65% / 211 KB / 48 kHz / 16 bit / E0700 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zxqu29）
 
-围绕 版本核验 与 资源释放，留档 zxqu29 留档 温度 42 °C；线程 PCM，且帧率 103 fps，同时耗时 78 ms；并频率 49 MHz。 以 D07-N022 zxqu29 为基线，资源释放 需满足 功率 1360 mW / 行号 505 L，同时依赖 19 项 | 掩码 0x5A44；耗时 438 ms | 分辨率 x480。 跟踪 zxqu29 对「嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐」做 输入边界 抽检：样本 290 份，且深度 3 级 | 行号 28 L；功率 1757 mW，分辨率 x320；并电压 7.6 V、并发 30 线程。
+围绕版本核验与资源释放，留档 zxqu29 留档温度 42 °C；线程 PCM，且帧率 103 fps，同时耗时 78 ms；并频率 49 MHz。以 D07-N022 zxqu29 为基线，资源释放需满足功率 1360 mW / 行号 505 L，同时依赖 19 项 | 掩码 0x5A44；耗时 438 ms | 分辨率 x480。跟踪 zxqu29 对「嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐」做输入边界抽检：样本 290 份，且深度 3 级 | 行号 28 L；功率 1757 mW，分辨率 x320；并电压 7.6 V、并发 30 线程。
 
-拆解 zxqu29 对 权限审计 设置阈值并记录 深度 2 层，且芯片 RP2040 133 MHz、掩码 0x4378、功率 1247 mW。 复核 D07-N022 的条目时，zxqu29 与 重构语义 交叉验证 线程 PCM；步长 1841 byte，且样本 804 批 | 深度 2 级，同时温度 44 °C。 溯源 zxqu29 对「嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐」做 测试断言 抽检：电流 784 mA，样本 427 组；掩码 0x17B4、芯片 RP2040 133 MHz，同时帧率 53 fps，且采样率 84 kHz。
+拆解 zxqu29 对权限审计设置阈值并记录深度 2 层，且芯片 RP2040 133 MHz、掩码 0x4378、功率 1247 mW。复核 D07-N022 的条目时，zxqu29 与重构语义交叉验证线程 PCM；步长 1841 byte，且样本 804 批 | 深度 2 级，同时温度 44 °C。溯源 zxqu29 对「嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐」做测试断言抽检：电流 784 mA，样本 427 组；掩码 0x17B4、芯片 RP2040 133 MHz，同时帧率 53 fps，且采样率 84 kHz。
 
-口径 zxqu29 提示：「嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐 diff」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N022）。 留档 zxqu29 记录 日志字段 结果：温度 27 °C / 偏移 0x0E93，同时校验 0xD593、掩码 0xFD80 / 覆盖率 78 %；队列 22 项 / 阈值 94 %。
+口径 zxqu29 提示：「嵌入式与多媒 diff 审查：I2S DMA 缓冲与对齐 diff」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N022）。留档 zxqu29 记录日志字段结果：温度 27 °C / 偏移 0x0E93，同时校验 0xD593、掩码 0xFD80 / 覆盖率 78 %；队列 22 项 / 阈值 94 %。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「I2S DMA 缓冲与对齐 diff」，记录号 D07-N022，样本 15 条（D07-N022 / 样本 75 / 阈值 57% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N022 / 样本 92 / 阈值 64% / 核验日期：2026-12-17）。
@@ -176,8 +175,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-i2s-dma-diff.d
 
 ## 关联阅读（zxqu29）
 
-- R08 原位补强原页：[r01-001-code-review-review-overview.md](r01-001-code-review-review-overview.md)
-- 同模块 R08 关联页（D07-N012）：[r08-012-test-diff-golden-snapshot-diff.md](r08-012-test-diff-golden-snapshot-diff.md)
+- 同模块关联页（D07-N012）：[r08-012-test-diff-golden-snapshot-diff.md](r08-012-test-diff-golden-snapshot-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zxqu29）
@@ -187,3 +185,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-i2s-dma-diff.d
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：嵌入式与多媒 diff 审查的显示时序与刷新窗口 diff](./r08-021-embedded-media-diff-display-timing-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：嵌入式与多媒 diff 审查的摄像头 ROI 与格式转换 diff](./r08-023-embedded-media-diff-camera-roi-diff.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测"
-description: "弱网与并发压测：围绕「Continue 配置实录：非交互批量与多文件补丁（BLE GATT）」补充 BLE GATT/GAP 连接与通知 失败回退、跨工具同任务差异与团队策略审计（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "深化", "r05-独立深化", "工具事实卡", "ble-gatt", "topic/ble"]
+description: "弱网与并发压测：围绕「Continue 配置实录：非交互批量与多文件补丁（BLE GATT）」补充 BLE GATT/GAP 连接与通知失败回退、跨工具同任务差异与团队策略审计（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d04-editor-cli-agents/r05-013-tool-13-noninteractive-multifile.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF NimBLE GATT 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测
+# Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测
 
-「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」不假设读者已记住手册细节，因此把对象「Continue（BLE GATT/GAP 连接与通知 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-013）。 本页按 弱网与并发压测 组织：验收命令为 `侧栏打开 Continue`，通过标准为「核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609）。
+「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」不假设读者已记住手册细节，因此把对象「Continue（BLE GATT/GAP 连接与通知场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-013）。本页按弱网与并发压测组织：验收命令为 `侧栏打开 Continue`，通过标准为「核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609）。
 
 ## 工程锚点表：深化：Continue 配置实录…（D04-deepen-013）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Continue（BLE GATT/GAP 连接与通知 场景） · 记录 D04-deepen-013 |
-| 主题焦点 | 弱网与并发压测：围绕「Continue 配置实录：非交互批量与多文件补丁（BLE GATT）」补充 BLE GATT/GAP 连接与通知 失败回退、跨工具同任务差异与团队策略审计 · 记录 D04-deepen-013 |
+| 页面对象 | Continue（BLE GATT/GAP 连接与通知场景） · 记录 D04-deepen-013 |
+| 主题焦点 | 弱网与并发压测：围绕「Continue 配置实录：非交互批量与多文件补丁（BLE GATT）」补充 BLE GATT/GAP 连接与通知失败回退、跨工具同任务差异与团队策略审计 · 记录 D04-deepen-013 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D04-deepen-013 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D04-deepen-013 |
 | 主验证命令 | `侧栏打开 Continue` · 记录 D04-deepen-013 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：VS Code、JetBrains；支持任意模型 provider（OpenAI/Anthropic/Gemini/Ollama/Bedrock/自定义 OpenAI 兼容端点）。（D04-deepen-013）
 - **事实 7：** 命令示例：`侧栏打开 Continue；Ctrl+L 加入选中代码到上下文；Ctrl+I 内联编辑；配置位于 ~/.continue/config.yaml 或项目 .continue/。`（D04-deepen-013）
 - **事实 8：** 权限与沙箱：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的 diff。（D04-deepen-013）
-- **事实 9：** 补充能力与网络调试映射：支持 Rules、Prompts、@docs 索引、MCP 与 CLIs（cn）；config.yaml 用 YAML 分模型角色（chat/edit/apply/embed）。；本页角度 弱网与并发压测，场景 BLE GATT/GAP 连接与通知（D04-deepen-013）
+- **事实 9：** 补充能力与网络调试映射：支持 Rules、Prompts、@docs 索引、MCP 与 CLIs（cn）；config.yaml 用 YAML 分模型角色（chat/edit/apply/embed）。；本页角度弱网与并发压测，场景 BLE GATT/GAP 连接与通知（D04-deepen-013）
 - **事实 10：** 官方来源：Continue 文档 https://docs.continue.dev/；核验日期 2026-12-16（D04-deepen-013）
 
 ## 场景拆解与工程边界：深化：Continue 配置实录…（D04-deepen-013）
 
-把「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」当作一次可复跑的小工程（D04-deepen-013）：对象 Continue（BLE GATT/GAP 连接与通知 场景），关键约束 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，并用 弱网与并发压测 固定变量。（记录 S5310-1051/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S5310-1051/2）
+把「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」当作一次可复跑的小工程（D04-deepen-013）：对象 Continue（BLE GATT/GAP 连接与通知场景），关键约束 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，并用弱网与并发压测固定变量。（记录 S5310-1051/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S5310-1051/2）
 
-现场记录要点：官方来源：Continue 文档 https://docs.continue.dev/；核验日期 2026-12-16（D04-deepen-013）；填写时附上 D04-deepen-013 与编号 S5310-1051。 对 D04-deepen-013 的验收而言，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；核对通过后登记 S5310-1051。 把以下内容写入 D04-deepen-013 的复现记录：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流（S5310-1051）。
+现场记录要点：官方来源：Continue 文档 https://docs.continue.dev/；核验日期 2026-12-16（D04-deepen-013）；填写时附上 D04-deepen-013 与编号 S5310-1051。对 D04-deepen-013 的验收而言，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；核对通过后登记 S5310-1051。把以下内容写入 D04-deepen-013 的复现记录：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流（S5310-1051）。
 
-结合 弱网与并发压测，典型故障现象：连接后约 30 s 断开；若与预期不符，按 S5310-1051 回到原始证据定位（D04-deepen-013）。 针对 弱网与并发压测 的落地：典型故障现象：notify 不触发或丢包；把 D04-deepen-013 的判定结果写入 S5310-1051。 本页 D04-deepen-013 的种子算例（S5310-1051）：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（USD 0.000609）（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。
+结合弱网与并发压测，典型故障现象：连接后约 30 s 断开；若与预期不符，按 S5310-1051 回到原始证据定位（D04-deepen-013）。针对弱网与并发压测的落地：典型故障现象：notify 不触发或丢包；把 D04-deepen-013 的判定结果写入 S5310-1051。本页 D04-deepen-013 的种子算例（S5310-1051）：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（USD 0.000609）（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。（记录 S5310-1051/3） 本页 D04-deepen-013 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5310-1051/4）
 
-在 D04-deepen-013 的证据表中补一行：日志样例：W (15320) bt: supervision timeout, reason=0x08（编号 S5310-1051）。 针对 弱网与并发压测 的落地：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…；把 D04-deepen-013 的判定结果写入 S5310-1051。 对 D04-deepen-013 的验收而言，连接参数与手机策略不兼容导致监督超时；核对通过后登记 S5310-1051。 本页 D04-deepen-013 的种子算例（S5310-1051）：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（USD 0.000609）（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。
+在 D04-deepen-013 的证据表中补一行：日志样例：W (15320) bt: supervision timeout, reason=0x08（编号 S5310-1051）。针对弱网与并发压测的落地：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…；把 D04-deepen-013 的判定结果写入 S5310-1051。对 D04-deepen-013 的验收而言，连接参数与手机策略不兼容导致监督超时；核对通过后登记 S5310-1051。本页 D04-deepen-013 的种子算例（S5310-1051）：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（USD 0.000609）（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。
 
-本页 D04-deepen-013 处理「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」，对象锁定为 Continue（BLE GATT/GAP 连接与通知 场景），方法以 弱网与并发压测 为主线，先固定 种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609）。（记录 S5310-1051/5） 示例值核对行（D04-deepen-013 / S5310-1051）：38 B、CRC16=0x255E、-70 dBm、退避 1 s、token 1430/150、费用 USD 0.000609。 最终交付包含：证据包、命令记录、种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609） 的预算说明、风险清单与验收签字。（记录 S5310-1051/6）
+本页 D04-deepen-013 处理「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」，对象锁定为 Continue（BLE GATT/GAP 连接与通知场景），方法以弱网与并发压测为主线，先固定种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609）。（记录 S5310-1051/5） 示例值核对行（D04-deepen-013 / S5310-1051）：38 B、CRC16=0x255E、-70 dBm、退避 1 s、token 1430/150、费用 USD 0.000609。最终交付包含：证据包、命令记录、种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609） 的预算说明、风险清单与验收签字。（记录 S5310-1051/6）
 
-工作底稿里应保留这一条：核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）（D04-deepen-013 / S5310-1051）。 从风险控制角度，只读/写操作权限分级并测试拒绝越界；在 D04-deepen-013 中把它写成失败注入或回归用例（S5310-1051）。 在 D04-deepen-013 的核查（编号 S5310-1051）中，核对官方文档、版本与价格/许可字段。
+工作底稿里应保留这一条：核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）（D04-deepen-013 / S5310-1051）。从风险控制角度，只读/写操作权限分级并测试拒绝越界；在 D04-deepen-013 中把它写成失败注入或回归用例（S5310-1051）。在 D04-deepen-013 的核查（编号 S5310-1051）中，核对官方文档、版本与价格/许可字段。
 
 ## 核心操作要点（8 条）（D04-deepen-013）
 
-1. **范围与完成定义。** 「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」的第一约束是边界：对象 Continue（BLE GATT/GAP 连接与通知 场景），方法 弱网与并发压测，禁止把示例值当实测，任何范围外优化另立任务。 记录 D04-deepen-013：对象 Continue（BLE GATT/GAP 连接与通知 场景），方法 弱网与并发压测，验收命令 `侧栏打开 Continue`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-13-noninteractive-multifile-weaknet-stress，来源锚点 Continue 文档，算例/预算 种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609）。
-3. **事实参数与口径。** 引用官方来源 Continue 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D04-deepen-013：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `侧栏打开 Continue` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D04-deepen-013：先执行 `侧栏打开 Continue` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D04-deepen-013）：核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D04-deepen-013）：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…；次级风险 配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D04-deepen-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D04-deepen-013）：下次重跑 `侧栏打开 Continue`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」的第一约束是边界：对象 Continue（BLE GATT/GAP 连接与通知场景），方法弱网与并发压测，禁止把示例值当实测，任何范围外优化另立任务。记录 D04-deepen-013：对象 Continue（BLE GATT/GAP 连接与通知场景），方法弱网与并发压测，验收命令 `侧栏打开 Continue`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-13-noninteractive-multifile-weaknet-stress，来源锚点 Continue 文档，算例/预算种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609）。
+3. **事实参数与口径。** 引用官方来源 Continue 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D04-deepen-013：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `侧栏打开 Continue` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D04-deepen-013：先执行 `侧栏打开 Continue` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D04-deepen-013）：核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D04-deepen-013）：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…；次级风险配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D04-deepen-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D04-deepen-013）：下次重跑 `侧栏打开 Continue`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D04-deepen-013）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 弱网与并发压测 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-013）（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。
+以下命令按 BLE GATT/GAP 连接与通知与弱网与并发压测的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-013）（补充：见「深化：Continue 配置实录：非交互批量与多文件补丁（BLE GATT）——弱网与并发压测」）。
 
 ```bash
 侧栏打开 Continue
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D04-deepen-013）
 
-- **误区 1：** 把「Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-013）。 纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D04-deepen-013）。
-- **误区 2：** 未核对版本与来源就引用参数：Continue 文档 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D04-deepen-013）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D04-deepen-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点…，必须保留失败输出与 diff（D04-deepen-013）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609） 仅作口径说明，上板需仪器与环境记录（D04-deepen-013）。 纠正：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…（记录 D04-deepen-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-013）。 纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D04-deepen-013）。
+- **误区 1：** 把「Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-013）。纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D04-deepen-013）。
+- **误区 2：** 未核对版本与来源就引用参数：Continue 文档的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D04-deepen-013）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D04-deepen-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点…，必须保留失败输出与 diff（D04-deepen-013）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5310 示例：帧长 38 B、CRC16=0x255E、RSSI -70 dBm、退避 1 s、输入约 1430 token/输出约 150 token（示例单价折算 USD 0.000609） 仅作口径说明，上板需仪器与环境记录（D04-deepen-013）。纠正：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…（记录 D04-deepen-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-013）。纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D04-deepen-013）。
 
 ## 验收检查清单（D04-deepen-013）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-deepen-013）
 - [ ] 团队席位/预算/退出迁移有记录（D04-deepen-013）
 - [ ] 已保存 `侧栏打开 Continue` 的原始输出、退出码与版本/日期（2026-12-16）（D04-deepen-013）
-- [ ] 已核对 Continue 文档 的适用版本/章节并标注来源（D04-deepen-013）
+- [ ] 已核对 Continue 文档的适用版本/章节并标注来源（D04-deepen-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-deepen-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-deepen-013）
 
 ## 相关条目（D04-deepen-013）
 
-- R05 基础页：[r05-013-tool-13-noninteractive-multifile.md](r05-013-tool-13-noninteractive-multifile.md)
+- 基础页：[r05-013-tool-13-noninteractive-multifile.md](r05-013-tool-13-noninteractive-multifile.md)
 - 同模块关联：[r05-deepen-010-tool-10-team-cost-exit-upgrade-regression.md](r05-deepen-010-tool-10-team-cost-exit-upgrade-regression.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D04-deepen-013）
 
-以下来源用于「深化：Continue 配置实录：非交互批量与多文件补丁（BLE…」R05 口径核对（记录 D04-deepen-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Continue 配置实录：非交互批量与多文件补丁（BLE…」 口径核对（记录 D04-deepen-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-013）
 - Continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-013）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-013）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-013）
+
+---
+
+**上一篇**：[权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调——失败](./r05-deepen-012-tool-12-permission-sandbox-failure-postmortem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[在CoAP 与 Thread/Matter 入网调试中核验 opencode 的Hooks](./r05-deepen-014-tool-14-hooks-gates-automation.md)

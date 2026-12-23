@@ -1,18 +1,16 @@
 ---
-title: "STM32 跨系列｜STM32H7 ↔ STM32G0 移植/验证速查表：从 STM32H7 迁到 STM32G0——RTOS/SDK 适配迁移（STM32H7 ↔ STM32G0 · R02-002）"
-description: "STM32H7 ↔ STM32G0 移植/验证速查表：RTOS/SDK 适配迁移；适用 STM32H7 ↔ STM32G0 与 STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32 跨系列｜STM32H7 ↔ STM32G0 移植/验证速查表：从 STM32H7 迁到 STM32G0——RTOS/SDK 适配迁移（STM32H7 ↔ STM32G0）"
+description: "STM32H7 ↔ STM32G0 移植/验证速查表：RTOS/SDK 适配迁移；适用 STM32H7 ↔ STM32G0 与 STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
   - "series/stm32-cross"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
 series: "stm32-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 ↔ STM32G0 / STM32H7 ↔ STM32G0 / STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeG0 v1.6.x HAL/LL Drivers Documentation"
 ---
 
-# STM32 跨系列｜STM32H7 ↔ STM32G0 移植/验证速查表：从 STM32H7 迁到 STM32G0——RTOS/SDK 适配迁移（STM32H7 ↔ STM32G0 · R02-002）
+# STM32 跨系列｜STM32H7 ↔ STM32G0 移植/验证速查表：从 STM32H7 迁到 STM32G0——RTOS/SDK 适配迁移（STM32H7 ↔ STM32G0）
 
-> **适用型号/版本**：STM32H7 ↔ STM32G0（代表：STM32H7 ↔ STM32G0）｜ **SDK/工具链**：STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32H7 ↔ STM32G0（代表：STM32H7 ↔ STM32G0）｜ **SDK/工具链**：STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **迁移范围与版本基线 · 从 STM32H7 平台迁到 STM32G0 平台**：目标为 STM32G0（STM32H7 ↔ STM32G0），目标 SDK 为 STM32CubeG0 v1.6.x；源平台为 STM32H7（STM32CubeH7 v1.11.x）。本篇围绕「RTOS/SDK 适配迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **核心差异总览（从 STM32H7 平台迁到 STM32G0 平台）**：源 GPIO 模型 GPIOA_MODER；目标 GPIO 模型 GPIOA_MODER；源中断：EXTI0–15 经 SYSCFG_EXTICR 路由；目标中断：向量名 EXTI0_1_IRQn / EXTI2_3_IRQn / EXTI4_15_IRQn。重点标记不能直接映射的引脚、寄存器与 API。
 3. **从 STM32H7 平台迁到 STM32G0 平台｜引脚/封装/电气复核**：源引脚条件 PB6/PB7（I2C1/TIM4），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 PB6/PB7（I2C1 SCL/SDA，AF 查 DS 表），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）。先建立引脚对照表并复核启动/调试/复用/驱动能力，必要时加电平转换。
-4. **从 STM32H7 平台迁到 STM32G0 平台 / GPIO 初始化改写**：把源侧 HAL_NVIC_EnableIRQ() 改写为目标侧 HAL_NVIC_EnableIRQ()，并按 GPIOA_MODER 设定方向/上下拉/复用；目标侧 EXTI 源选择由 EXTI_EXTICR1–4 直接完成（不经 SYSCFG），运用前按 RM0444 的 RCC 时钟树与 EXTI 章节使能相应时钟与外设
+4. **从 STM32H7 平台迁到 STM32G0 平台 / GPIO 初始化改写**：把源侧 HAL_NVIC_EnableIRQ 改写为目标侧 HAL_NVIC_EnableIRQ，并按 GPIOA_MODER 设定方向/上下拉/复用；目标侧 EXTI 源选择由 EXTI_EXTICR1–4 直接完成（不经 SYSCFG），运用前按 RM0444 的 RCC 时钟树与 EXTI 章节使能相应时钟与外设
 5. **中断与回调改写 · 从 STM32H7 平台迁到 STM32G0 平台**：源使用 EXTI2，目标使用 EXTI2；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
 6. **定时器/PWM/时钟改写（从 STM32H7 平台迁到 STM32G0 平台）**：源定时器 HRTIM 仅部分 H7 型号（如 H7A3/H7B3）；目标定时器 TIM1（高级 16-bit，互补/死区/刹车）、TIM3（通用 16-bit）、TIM6/TIM7（基本）、TIM14（通用 16-bit）、TIM16/TIM17（通用带死区）；将源寄存器 TIM1_CR1 与目标 TIM1_CR1 对照，按目标时钟源重算分频/周期/比较值并复核 PWM 极性。
 7. **从 STM32H7 平台迁到 STM32G0 平台｜低功耗/看门狗改写**：源低功耗 Stop 模式可保持 D2 SRAM 与备份域，EXTI/RTC/LPTIM 唤醒；目标低功耗 Standby 核心域掉电；重写唤醒源、时钟门控与状态保存，查验看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,18 +53,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_MODER | GPIOA_MODER | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STM32G0 |
-| 中断与回调 | EXTI2 | EXTI2 | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STM32G0 |
-| 定时器/PWM | TIM1_CR1 | TIM1_CR1 | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STM32G0 |
-| 低功耗/唤醒 | RCC_AHB4ENR | RCC_AHBENR | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STM32G0 |
-| 工具链/烧录 | arm-none-eabi-gcc --version | arm-none-eabi-gcc --version | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STM32G0 |
+| GPIO 引脚/复用 | GPIOA_MODER | GPIOA_MODER | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STM32G0 |
+| 中断与回调 | EXTI2 | EXTI2 | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STM32G0 |
+| 定时器/PWM | TIM1_CR1 | TIM1_CR1 | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STM32G0 |
+| 低功耗/唤醒 | RCC_AHB4ENR | RCC_AHBENR | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STM32G0 |
+| 工具链/烧录 | arm-none-eabi-gcc --version | arm-none-eabi-gcc --version | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STM32G0 |
 
 ## 命令 / 代码片段
 
 ### STM32H7 侧片段
 
 ```c
-/* STM32Cube STM32H7 TIM · STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x · STM32H7 ↔ STM32G0 · R02-002
+/* STM32Cube STM32H7 TIM · STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x · STM32H7 ↔ STM32G0 · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: PD12–PD15（TIM4_CH1–4） */
 #include "stm32h7xx_hal.h"
 void r02_pwm_init(void) {
@@ -84,7 +82,7 @@ void r02_pwm_init(void) {
 ### STM32G0 侧片段
 
 ```c
-/* STM32Cube STM32G0 TIM · STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x · STM32H7 ↔ STM32G0 · R02-002
+/* STM32Cube STM32G0 TIM · STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x · STM32H7 ↔ STM32G0 · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: PD12–PD15（TIM4_CH1–4） */
 #include "stm32g0xx_hal.h"
 void r02_pwm_init(void) {
@@ -101,7 +99,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32H7 ↔ STM32G0 的「RTOS/SDK 适配迁移」查验清单查验 PD12–PD15（TIM4_CH1–4） 与 PF0–PF15（FMC/ADC，按封装），以免把其他系列或旧版本的设定套用到本篇对象。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32H7 ↔ STM32G0 的「RTOS/SDK 适配迁移」查验清单查验 PD12–PD15（TIM4_CH1–4） 与 PF0–PF15（FMC/ADC，按封装），以免把其他系列或旧版本的设定套用到本篇对象。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -114,26 +112,26 @@ void r02_pwm_init(void) {
 ## 从 STM32H7 平台迁到 STM32G0 平台（5 步）
 
 - 步骤 1（引脚与电气）：查验 STM32H7 与 STM32G0 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 PD12–PD15（TIM4_CH1–4） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_MODER / HAL_NVIC_EnableIRQ() 改为目标侧 GPIOA_MODER / HAL_NVIC_EnableIRQ()，并测试上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_MODER / HAL_NVIC_EnableIRQ 改为目标侧 GPIOA_MODER / HAL_NVIC_EnableIRQ，并测试上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI2 到 EXTI2、TIM1_CR1 到 TIM1_CR1，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 RCC_AHBENR 设置低功耗与唤醒，按 arm-none-eabi-gcc --version 构建/烧录/调试，查验看门狗与复位行为。
-- 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual / STM32G0 系列数据手册 版本、实测频率/电流与遗留差异。
+- 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual / STM32G0 系列数据手册版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32H7 ↔ STM32G0）：围绕「RTOS/SDK 适配迁移」在 PD12–PD15（TIM4_CH1–4） 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并查验 `EXTI_EXTICR（G0/G4 等，按 RM）` 的读回值。
-- 任务 B：以 PF0–PF15（FMC/ADC，按封装） 作交叉排查，对照 `TIM2_ARR` 与 `TIMx_UP` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 PF0–PF15（FMC/ADC，按封装） 作交叉排查，对照 `TIM2_ARR` 与 `TIMx_UP` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Stop 唤醒后 HSE 未就绪导致 Ethernet/USB 异常」边界场景，按本页定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32H7 ↔ STM32G0｜SDK STM32CubeH7 v1.11.x｜文档 ST RM0433 STM32H742/743/750 Reference Manual；RM0399 STM32H745/747/755/757 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32H7 ↔ STM32G0｜SDK STM32CubeH7 v1.11.x｜文档 ST RM0433 STM32H742/743/750 Reference Manual；RM0399 STM32H745/747/755/757 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32H7 ↔ STM32G0 | STM32H7 ↔ STM32G0
+#  复核命令单 | STM32H7 ↔ STM32G0 | STM32H7 ↔ STM32G0
 # 主题: RTOS/SDK 适配迁移 | 焦点: PD12–PD15（TIM4_CH1–4）
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -152,4 +150,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-cross-porting-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-cross-porting-001.md)
+
+---
+
+**上一篇**：[STM32 跨系列｜STM32H7 ↔ STM32L4/L4+ 移植/验证速查表：从 STM32](./r02-stm32-cross-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 跨系列｜STM32F4 ↔ STM32H7 工具链命令速查表：CMake/Kconf](./r02-stm32-cross-toolchain-001.md)

@@ -1,9 +1,8 @@
 ---
 title: "面向MQTT/TLS的修复验证与回归防复发全流程"
-description: "MQTT 3.1.1/5 over TLS 联网与重连 场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "MQTT 3.1.1/5 over TLS 联网与重连场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,18 +16,18 @@ sources:
 
 # 面向MQTT/TLS的修复验证与回归防复发全流程
 
-「面向MQTT/TLS的修复验证与回归防复发全流程」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-030）。 本页按 修复验证与回归防复发 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「保存修复前失败日志与基线指标（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。」，核验日期 2026-12-16；算例口径 种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。
+「面向MQTT/TLS的修复验证与回归防复发全流程」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-030）。本页按修复验证与回归防复发组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「保存修复前失败日志与基线指标（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。」，核验日期 2026-12-16；算例口径种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。
 
 ## 事实与参数锚点：面向MQTT/TLS的修复验证与回归防复…（D05-new-030）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | MQTT 3.1.1/5 over TLS 联网与重连 · 记录 D05-new-030 |
-| 主题焦点 | MQTT 3.1.1/5 over TLS 联网与重连 场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-030 |
+| 主题焦点 | MQTT 3.1.1/5 over TLS 联网与重连场景下的修复验证与回归防复发：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-030 |
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D05-new-030 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D05-new-030 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D05-new-030 |
-| 验收指标 | 保存修复前失败日志与基线指标。 · 记录 D05-new-030 |
+| 验收指标 | 保存修复前失败日志与基线指标。· 记录 D05-new-030 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D05-new-030 |
 
 ## 关键字段与命令速查表：面向MQTT/TLS的修复验证与回归防复发全…（D05-new-030）
@@ -61,34 +60,34 @@ sources:
 
 ## 工程场景与边界条件：面向MQTT/TLS的修复验证与回归防复…（D05-new-030）
 
-页面 D05-new-030 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连 的 修复验证与回归防复发，参数按 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。（记录 S7955-4232/1） 团队复用时把本页的检查清单和模板放入 MQTT 3.1.1/5 over TLS 联网与重连 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7955-4232/2）
+页面 D05-new-030 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连的修复验证与回归防复发，参数按明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。（记录 S7955-4232/1） 团队复用时把本页的检查清单和模板放入 MQTT 3.1.1/5 over TLS 联网与重连的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7955-4232/2）
 
-现场核对项（D05-new-030）：MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D05-new-030），同时保留 S7955-4232 的原始输出（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。 现场核对项（D05-new-030）：修复前必须先复现失败并保存日志，修复后在同一环境跑同一用例确认由失败变通过。（D05-new-030），同时保留 S7955-4232 的原始输出（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。 对 D05-new-030 而言，回归用例应加入自动化测试/CI，覆盖原始故障与至少两个相邻边界。（D05-new-030），这是后续判定与回归的依据（S7955-4232）。
+现场核对项（D05-new-030）：MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D05-new-030），同时保留 S7955-4232 的原始输出（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。现场核对项（D05-new-030）：修复前必须先复现失败并保存日志，修复后在同一环境跑同一用例确认由失败变通过。（D05-new-030），同时保留 S7955-4232 的原始输出（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。对 D05-new-030 而言，回归用例应加入自动化测试/CI，覆盖原始故障与至少两个相邻边界。（D05-new-030），这是后续判定与回归的依据（S7955-4232）。
 
-结合 修复验证与回归防复发，验证通过需同时检查错误计数、内存/句柄、功耗或延迟等非功能指标未退化。（D05-new-030）；若与预期不符，按 S7955-4232 回到原始证据定位（D05-new-030）。 在执行记录中补充：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填，并由 D05-new-030 的验收清单核对（S7955-4232）。 编号 S7955-4232（D05-new-030）的算例条件：CRC16=0x7723，帧长 43 B，信号 -75 dBm，重试退避 1 s，预算 1275+395 token（USD 0.000857）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。
+结合修复验证与回归防复发，验证通过需同时检查错误计数、内存/句柄、功耗或延迟等非功能指标未退化。（D05-new-030）；若与预期不符，按 S7955-4232 回到原始证据定位（D05-new-030）。在执行记录中补充：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填，并由 D05-new-030 的验收清单核对（S7955-4232）。编号 S7955-4232（D05-new-030）的算例条件：CRC16=0x7723，帧长 43 B，信号 -75 dBm，重试退避 1 s，预算 1275+395 token（USD 0.000857）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。
 
-关键参数包括 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，寄存器/协议字段涉及 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…；任何示例值都写成可复算条件而非“实测”口吻（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。（记录 S7955-4232/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D05-new-030 记录不得只留结论。（记录 S7955-4232/4）
+关键参数包括明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，寄存器/协议字段涉及固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…；任何示例值都写成可复算条件而非“实测”口吻（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。（记录 S7955-4232/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D05-new-030 记录不得只留结论。（记录 S7955-4232/4）
 
-将 keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1 列为 D05-new-030 的必填证据（编号 S7955-4232）。 另一条可核验信息：典型故障现象：CONNACK 0x05 not authorized；它决定 MQTT 3.1.1/5 over TLS 联网与重连 的排错顺序与回退点（D05-new-030 / S7955-4232）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。 把以下内容写入 D05-new-030 的复现记录：典型故障现象：每 90 s 断线重连（S7955-4232）。 编号 S7955-4232（D05-new-030）的算例条件：CRC16=0x7723，帧长 43 B，信号 -75 dBm，重试退避 1 s，预算 1275+395 token（USD 0.000857）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。
+将 keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1 列为 D05-new-030 的必填证据（编号 S7955-4232）。另一条可核验信息：典型故障现象：CONNACK 0x05 not authorized；它决定 MQTT 3.1.1/5 over TLS 联网与重连的排错顺序与回退点（D05-new-030 / S7955-4232）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。把以下内容写入 D05-new-030 的复现记录：典型故障现象：每 90 s 断线重连（S7955-4232）。编号 S7955-4232（D05-new-030）的算例条件：CRC16=0x7723，帧长 43 B，信号 -75 dBm，重试退避 1 s，预算 1275+395 token（USD 0.000857）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。
 
-页面 D05-new-030 以 MQTT 3.1.1/5 over TLS 联网与重连 为中心，不做范围外改动；主线 修复验证与回归防复发，种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。（记录 S7955-4232/5） 示例值核对行（D05-new-030 / S7955-4232）：43 B、CRC16=0x7723、-75 dBm、退避 1 s、token 1275/395、费用 USD 0.000857。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。（记录 S7955-4232/6）
+页面 D05-new-030 以 MQTT 3.1.1/5 over TLS 联网与重连为中心，不做范围外改动；主线修复验证与回归防复发，种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。（记录 S7955-4232/5） 示例值核对行（D05-new-030 / S7955-4232）：43 B、CRC16=0x7723、-75 dBm、退避 1 s、token 1275/395、费用 USD 0.000857。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。（记录 S7955-4232/6）
 
-对 D05-new-030 而言，日志样例：E (5130) esp-tls: mbedtls_x509_crt_verify failed -0x2D00，这是后续判定与回归的依据（S7955-4232）。 面向 MQTT 3.1.1/5 over TLS 联网与重连，未做 SNTP 时间同步导致证书有效期检查失败；若偏差超阈值，按 D05-new-030 的步骤回退（S7955-4232）。 复核清单第 D05-new-030 项：keepalive 过短且 PINGREQ 被阻塞（编号 S7955-4232）。
+对 D05-new-030 而言，日志样例：E (5130) esp-tls: mbedtls_x509_crt_verify failed -0x2D00，这是后续判定与回归的依据（S7955-4232）。面向 MQTT 3.1.1/5 over TLS 联网与重连，未做 SNTP 时间同步导致证书有效期检查失败；若偏差超阈值，按 D05-new-030 的步骤回退（S7955-4232）。复核清单第 D05-new-030 项：keepalive 过短且 PINGREQ 被阻塞（编号 S7955-4232）。
 
 ## 落地步骤要点（8 条）（D05-new-030）
 
-1. **范围与完成定义。** 处理「面向MQTT/TLS的修复验证与回归防复发全流程」时先固定完成定义：以 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并满足「保存修复前失败日志与基线指标。」，改动范围限定在 MQTT 3.1.1/5 over TLS 联网与重连，不顺手修改无关模块。 记录 D05-new-030：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 修复验证与回归防复发，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 fix-regression-mqtt-tls，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。
-3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D05-new-030：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D05-new-030：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D05-new-030）：保存修复前失败日志与基线指标。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D05-new-030）：未做 SNTP 时间同步导致证书有效期检查失败；次级风险 CA 证书未烧录或用错 SNI/域名。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857） 记录。 边界记录（D05-new-030）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D05-new-030）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「面向MQTT/TLS的修复验证与回归防复发全流程」时先固定完成定义：以 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并满足「保存修复前失败日志与基线指标。」，改动范围限定在 MQTT 3.1.1/5 over TLS 联网与重连，不顺手修改无关模块。记录 D05-new-030：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法修复验证与回归防复发，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 fix-regression-mqtt-tls，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857）。
+3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D05-new-030：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D05-new-030：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D05-new-030）：保存修复前失败日志与基线指标。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D05-new-030）：未做 SNTP 时间同步导致证书有效期检查失败；次级风险 CA 证书未烧录或用错 SNI/域名。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857） 记录。边界记录（D05-new-030）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D05-new-030）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D05-new-030）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 修复验证与回归防复发 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-030）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与修复验证与回归防复发的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-030）（补充：见「面向MQTT/TLS的修复验证与回归防复发全流程」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -122,8 +121,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
 | 检查维度 2 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
 | 检查维度 3 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
-| 检查维度 4 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：保存修复前失败日志与基线指标。 | 是否满足「保存修复前失败日志与基线指标。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-030） |
-| 检查维度 5 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：实施最小修复，逐行审查 diff 与副作用。 | 是否满足「实施最小修复，逐行审查 diff 与副作用。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-030） |
+| 检查维度 4 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：保存修复前失败日志与基线指标。| 是否满足「保存修复前失败日志与基线指标。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-030） |
+| 检查维度 5 | 「面向MQTT/TLS的修复验证与回归防复发全流程」核对：实施最小修复，逐行审查 diff 与副作用。| 是否满足「实施最小修复，逐行审查 diff 与副作用。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-030） |
 
 ## 成本与时间口径（D05-new-030）
 
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D05-new-030）
 
-- **误区 1：** 把「未做 SNTP 时间同步导致证书有效期检查失败」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-030）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-030）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D05-new-030）。 纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D05-new-030）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CA 证书未烧录或用错 SNI/域名，必须保留失败输出与 diff（D05-new-030）。 纠正：只验证成功路径不跑回归；改了配置未同步文档；临时绕过未登记导致复发（记录 D05-new-030）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857） 仅作口径说明，上板需仪器与环境记录（D05-new-030）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D05-new-030）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-030）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-030）。
+- **误区 1：** 把「未做 SNTP 时间同步导致证书有效期检查失败」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-030）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-030）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D05-new-030）。纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D05-new-030）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CA 证书未烧录或用错 SNI/域名，必须保留失败输出与 diff（D05-new-030）。纠正：只验证成功路径不跑回归；改了配置未同步文档；临时绕过未登记导致复发（记录 D05-new-030）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7955 示例：帧长 43 B、CRC16=0x7723、RSSI -75 dBm、退避 1 s、输入约 1275 token/输出约 395 token（示例单价折算 USD 0.000857） 仅作口径说明，上板需仪器与环境记录（D05-new-030）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D05-new-030）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-030）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-030）。
 
 ## 交付前自查（D05-new-030）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 连续在线 24 h 无异常重连（D05-new-030）
 - [ ] 断网恢复后 30 s 内自动重连并收到离线消息（D05-new-030）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D05-new-030）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D05-new-030）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D05-new-030）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-030）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-030）
 
 ## 相关条目（D05-new-030）
 
-- R05 配套深化页：[r05-deepen-030-fix-regression-mqtt-tls-cross-tool.md](r05-deepen-030-fix-regression-mqtt-tls-cross-tool.md)
+- 配套深化页：[r05-deepen-030-fix-regression-mqtt-tls-cross-tool.md](r05-deepen-030-fix-regression-mqtt-tls-cross-tool.md)
 - 同模块关联：[r05-051-min-repro-lwip-tcp.md](r05-051-min-repro-lwip-tcp.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,7 +166,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D05-new-030）
 
-以下来源用于「面向MQTT/TLS的修复验证与回归防复发全流程」R05 口径核对（记录 D05-new-030），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「面向MQTT/TLS的修复验证与回归防复发全流程」 口径核对（记录 D05-new-030），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-030）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-030）
@@ -175,3 +174,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-030）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-030）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-030）
+
+---
+
+**上一篇**：[MQTT 3.1.1/5 over TLS 联网与重连寄存器/配置差异对比：证据、命令与回归](./r05-029-register-diff-mqtt-tls.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CoAP 与 Thread/Matter 入网的最小可复现构建：AI 辅助调试实战](./r05-031-min-repro-coap-thread.md)

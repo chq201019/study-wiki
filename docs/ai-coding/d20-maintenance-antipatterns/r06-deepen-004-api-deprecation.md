@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：API 弃用——R06 失败案例、复现验证与清单"
-description: "API 弃用：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "api", "deepen"]
+title: "深化：维护与误区：API 弃用—— 失败案例、复现验证与清单"
+description: "API 弃用：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "api"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-004-api-deprecation.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：API 弃用——R06 失败案例、复现验证与清单
+# 维护与误区：API 弃用—— 失败案例、复现验证与清单
 
-核对 ybmv68：接口 SPI、电流 703 mA、掩码 0xBECB、温度 34 °C、步长 45 KB。 基线 ybmv68：电压 1.9 V，频率 588 kHz，样本 16 条，阈值 65 %；主题 API 弃用。 口径 ybmv68：校验 0xCFC4；电压 2.2 V；时钟 182 MHz；总线 SPI。
+核对 ybmv68：接口 SPI、电流 703 mA、掩码 0xBECB、温度 34 °C、步长 45 KB。基线 ybmv68：电压 1.9 V，频率 588 kHz，样本 16 条，阈值 65 %；主题 API 弃用。口径 ybmv68：校验 0xCFC4；电压 2.2 V；时钟 182 MHz；总线 SPI。
 
 ## 适用范围与核验口径（bwotdx）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ybmv68：温度 57 °C；总线 UART；接口 SPI；掩码 0xD2E4；样本 88 组。 核对 ybmv68：超时 80 ms、频率 510 kHz、功率 495 mW、掩码 0xD2E4。 验收 ybmv68：超时 527 ms；功率 385 mW；电压 3.1 V；电流 258 mA；频率 83 kHz。
+对照 ybmv68：温度 57 °C；总线 UART；接口 SPI；掩码 0xD2E4；样本 88 组。核对 ybmv68：超时 80 ms、频率 510 kHz、功率 495 mW、掩码 0xD2E4。验收 ybmv68：超时 527 ms；功率 385 mW；电压 3.1 V；电流 258 mA；频率 83 kHz。
 
 ## 核心要点（8 条）（bwotdx）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-004） |
 | `python3 scripts/linkcheck.py --page api-deprecation` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-004） |
 
-基线 ybmv68：掩码 0x1FAE、样本 62 组、频率 100 kHz、电压 3.0 V、步长 7 B。 口径 ybmv68：频率 778 kHz、时钟 186 MHz、功率 772 mW、校验 0xA790、样本 83 份。 记录 ybmv68：总线 UART；接口 CAN；功率 681 mW；时钟 147 MHz。
+基线 ybmv68：掩码 0x1FAE、样本 62 组、频率 100 kHz、电压 3.0 V、步长 7 B。口径 ybmv68：频率 778 kHz、时钟 186 MHz、功率 772 mW、校验 0xA790、样本 83 份。记录 ybmv68：总线 UART；接口 CAN；功率 681 mW；时钟 147 MHz。
 
 ```python
 # 主题：API 弃用（D20-deepen-004）
@@ -145,31 +143,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000604D / 64 MHz / 87 ms / 3.3 V / 74% / 141 KB / R06-D20 / E0849 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000604D / 64 MHz / 87 ms / 3.3 V / 74% / 141 KB / E0849 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bwotdx）
 
-记录 ybmv68：重试 8 次；接口 UART；掩码 0xBECB；阈值 72 %；功率 751 mW。 验收 ybmv68：偏移 0xBA2A，掩码 0xC434，电压 2.2 V，步长 7 B，校验 0x9A28。 基线 ybmv68：电流 538 mA、偏移 0x04A7、重试 5 次、步长 13 KB、校验 0x9A28、掩码 0xD04F；命令 curl -sI https://docs.example/page。
+记录 ybmv68：重试 8 次；接口 UART；掩码 0xBECB；阈值 72 %；功率 751 mW。验收 ybmv68：偏移 0xBA2A，掩码 0xC434，电压 2.2 V，步长 7 B，校验 0x9A28。基线 ybmv68：电流 538 mA、偏移 0x04A7、重试 5 次、步长 13 KB、校验 0x9A28、掩码 0xD04F；命令 curl -sI https://docs.example/page。
 
-样例 ybmv68：重试 1 轮、偏移 0x04A7、电压 3.5 V、掩码 0xD2E4、步长 47 B。 样例 ybmv68：超时 240 ms、阈值 87 %、样本 103 条、校验 0xA790。 归档 ybmv68：阈值 55 %；样本 45 份；接口 PWM；频率 136 kHz；温度 40 °C。
+样例 ybmv68：重试 1 轮、偏移 0x04A7、电压 3.5 V、掩码 0xD2E4、步长 47 B。样例 ybmv68：超时 240 ms、阈值 87 %、样本 103 条、校验 0xA790。归档 ybmv68：阈值 55 %；样本 45 份；接口 PWM；频率 136 kHz；温度 40 °C。
 
-示例 ybmv68：掩码 0x1FAE，接口 CAN，重试 3 轮，校验 0xA790，阈值 71 %。 口径 ybmv68：电压 3.6 V，超时 245 ms，接口 GPIO，偏移 0x1709，频率 279 kHz，阈值 93 %。 配置 ybmv68：阈值 73 %；总线 DMA；重试 3 轮；超时 241 ms；掩码 0x546C；步长 23 KB。 跟踪 ybmv68：总线 DMA、频率 21 kHz、超时 324 ms、掩码 0xD2E4、温度 22 °C。 基线 ybmv68：样本 118 组；超时 348 ms；总线 I2C；偏移 0x1709。
+示例 ybmv68：掩码 0x1FAE，接口 CAN，重试 3 轮，校验 0xA790，阈值 71 %。口径 ybmv68：电压 3.6 V，超时 245 ms，接口 GPIO，偏移 0x1709，频率 279 kHz，阈值 93 %。配置 ybmv68：阈值 73 %；总线 DMA；重试 3 轮；超时 241 ms；掩码 0x546C；步长 23 KB。跟踪 ybmv68：总线 DMA、频率 21 kHz、超时 324 ms、掩码 0xD2E4、温度 22 °C。基线 ybmv68：样本 118 组；超时 348 ms；总线 I2C；偏移 0x1709。
 
 ## 关联阅读（bwotdx）
 
-- R06 基础页：[r06-004-api-deprecation.md](r06-004-api-deprecation.md)
-- 同模块 R06 关联页（D20-new-005）：[r06-005-dead-link-audit.md](r06-005-dead-link-audit.md)
+- 基础页：[r06-004-api-deprecation.md](r06-004-api-deprecation.md)
+- 同模块关联页（D20-new-005）：[r06-005-dead-link-audit.md](r06-005-dead-link-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 rxq96：样本 69 条，阈值 92%，超时 291 ms，校验 0x04A0，CAN 总线 193 MHz，主题 API 弃用，核验日期 2026-12-17。 记录 rxq96：样本 59 条，阈值 95%，超时 173 ms，校验 0x0221，PWM 总线 132 MHz，主题 API 弃用，核验日期 2026-12-17。 记录 rxq96：样本 31 条，阈值 92%，超时 186 ms，校验 0x010C，ADC 总线 130 MHz，主题 API 弃用，核验日期 2026-12-17。 记录 rxq96：样本 31 条，阈值 69%，超时 295 ms，校验 0x0327，UART 总线 178 MHz，主题 API 弃用，核验日期 2026-12-17。
+记录 rxq96：样本 69 条，阈值 92%，超时 291 ms，校验 0x04A0，CAN 总线 193 MHz，主题 API 弃用，核验日期 2026-12-17。记录 rxq96：样本 59 条，阈值 95%，超时 173 ms，校验 0x0221，PWM 总线 132 MHz，主题 API 弃用，核验日期 2026-12-17。记录 rxq96：样本 31 条，阈值 92%，超时 186 ms，校验 0x010C，ADC 总线 130 MHz，主题 API 弃用，核验日期 2026-12-17。记录 rxq96：样本 31 条，阈值 69%，超时 295 ms，校验 0x0327，UART 总线 178 MHz，主题 API 弃用，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bwotdx）
 
-样例 ybmv68：掩码 0x1FAE，电压 3.0 V，偏移 0x8C91，超时 122 ms。 样例 ybmv68：校验 0xCFC4；重试 5 轮；接口 GPIO；温度 22 °C。 跟踪 ybmv68：偏移 0xBA2A，掩码 0xC434，时钟 179 MHz，超时 501 ms。 示例 ybmv68：温度 94 °C；校验 0x4F58；掩码 0xBECB；重试 3 次。 提醒 ybmv68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 弃用」记录不符以官方最新页面为准。 核对 ybmv68：记录 D20-deepen-004 的主题为「API 弃用」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+样例 ybmv68：掩码 0x1FAE，电压 3.0 V，偏移 0x8C91，超时 122 ms。样例 ybmv68：校验 0xCFC4；重试 5 轮；接口 GPIO；温度 22 °C。跟踪 ybmv68：偏移 0xBA2A，掩码 0xC434，时钟 179 MHz，超时 501 ms。示例 ybmv68：温度 94 °C；校验 0x4F58；掩码 0xBECB；重试 3 次。提醒 ybmv68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 弃用」记录不符以官方最新页面为准。核对 ybmv68：记录 D20-deepen-004 的主题为「API 弃用」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：模型下线与迁移—— 失败案例、复现验证与清单](./r06-deepen-003-model-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：死链巡检—— 失败案例、复现验证与清单](./r06-deepen-005-dead-link-audit.md)

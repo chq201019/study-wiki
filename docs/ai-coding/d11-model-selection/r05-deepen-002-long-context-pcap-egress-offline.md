@@ -1,12 +1,10 @@
 ---
 title: "深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退"
-description: "网络出口、代理与离线回退：围绕「MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析」补充 MQTT 3.1.1/5 over TLS 联网与重连 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r05", "本地与云端模型选型", "深化", "r05-独立深化", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "网络出口、代理与离线回退：围绕「MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析」补充 MQTT 3.1.1/5 over TLS 联网与重连场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d11-model-selection/r05-002-long-context-pcap.md"
 sources:
   - "OASIS MQTT 3.1.1 规范 · https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,16 +15,16 @@ sources:
   - "RFC 8446 TLS 1.3 · https://www.rfc-editor.org/rfc/rfc8446.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退
+# MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退
 
-「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D11-deepen-002）。 本页按 网络出口、代理与离线回退 组织：验收命令为 `tshark -r cap.pcap -q -z conv,tcp | head -30`，通过标准为「输入有结构摘要与帧号」，核验日期 2026-12-16；算例口径 种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）。
+「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D11-deepen-002）。本页按网络出口、代理与离线回退组织：验收命令为 `tshark -r cap.pcap -q -z conv,tcp | head -30`，通过标准为「输入有结构摘要与帧号」，核验日期 2026-12-16；算例口径种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）。
 
 ## 事实与参数锚点：深化：MQTT 3.1.1/5 over…（D11-deepen-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | MQTT 3.1.1/5 over TLS 联网与重连 · 记录 D11-deepen-002 |
-| 主题焦点 | 网络出口、代理与离线回退：围绕「MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析」补充 MQTT 3.1.1/5 over TLS 联网与重连 场景的失败证据、对比维度… · 记录 D11-deepen-002 |
+| 主题焦点 | 网络出口、代理与离线回退：围绕「MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析」补充 MQTT 3.1.1/5 over TLS 联网与重连场景的失败证据、对比维度… · 记录 D11-deepen-002 |
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D11-deepen-002 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D11-deepen-002 |
 | 主验证命令 | `tshark -r cap.pcap -q -z conv,tcp \| head -30` · 记录 D11-deepen-002 |
@@ -58,39 +56,39 @@ sources:
 - **事实 6：** Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D11-deepen-002）
 - **事实 7：** MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权。（D11-deepen-002）
 - **事实 8：** MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D11-deepen-002）
-- **事实 9：** 长上下文模型处理抓包摘要/长日志时的窗口、裁剪与分段策略：本页采用 MQTT 3.1.1/5 over TLS 联网与重连 作为落地对象，示例值均标注条件（D11-deepen-002）
+- **事实 9：** 长上下文模型处理抓包摘要/长日志时的窗口、裁剪与分段策略：本页采用 MQTT 3.1.1/5 over TLS 联网与重连作为落地对象，示例值均标注条件（D11-deepen-002）
 - **事实 10：** 种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）（D11-deepen-002）
 
 ## 对象拆解与边界：深化：MQTT 3.1.1/5 over…（D11-deepen-002）
 
-对「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口…」而言（D11-deepen-002），最省时间的顺序是先核对 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按 网络出口、代理与离线回退 执行并保留 `tshark -r cap.pcap -q -z conv,tcp | head -30` 的原始输出。（记录 S1333-9394/1） 执行顺序采用单变量：先记录基线 `tshark -r cap.pcap -q -z conv,tcp | head -30`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S1333-9394/2）
+对「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口…」而言（D11-deepen-002），最省时间的顺序是先核对明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按网络出口、代理与离线回退执行并保留 `tshark -r cap.pcap -q -z conv,tcp | head -30` 的原始输出。（记录 S1333-9394/1） 执行顺序采用单变量：先记录基线 `tshark -r cap.pcap -q -z conv,tcp | head -30`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S1333-9394/2）
 
-检查 D11-deepen-002 时不要漏掉：长上下文模型处理抓包摘要/长日志时的窗口、裁剪与分段策略：本页采用 MQTT 3.1.1/5 over TLS 联网与重连 作为落地对象，示例值均标注条件（D11-deepen-002）；把它对应到编号 S1333-9394 的命令输出。 记录 D11-deepen-002 的关键前提：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填；对应 S1333-9394 的证据文件。 具体到 D11-deepen-002：keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1。
+检查 D11-deepen-002 时不要漏掉：长上下文模型处理抓包摘要/长日志时的窗口、裁剪与分段策略：本页采用 MQTT 3.1.1/5 over TLS 联网与重连作为落地对象，示例值均标注条件（D11-deepen-002）；把它对应到编号 S1333-9394 的命令输出。记录 D11-deepen-002 的关键前提：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填；对应 S1333-9394 的证据文件。具体到 D11-deepen-002：keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1。
 
-在 MQTT 3.1.1/5 over TLS 联网与重连 任务里，Mosquitto broker + 自签 CA（openssl）+ Wireshark 抓 8883 + 可断网路由器 + 串口日志，随后用 D11-deepen-002/S1333-9394 的记录对照预期。 从 MQTT 3.1.1/5 over TLS 联网与重连 的观测点出发，典型故障现象：TLS 握手失败 -0x7280/cert verify failed；D11-deepen-002 的复跑结果记入 S1333-9394。 对 D11-deepen-002 的预算口径（S1333-9394）：输入 1653 token、输出 493 token、折算 USD 0.001087；伴随 0xA6A5/21 B/-53 dBm/8 s 的复算参数。
+在 MQTT 3.1.1/5 over TLS 联网与重连任务里，Mosquitto broker + 自签 CA（openssl）+ Wireshark 抓 8883 + 可断网路由器 + 串口日志，随后用 D11-deepen-002/S1333-9394 的记录对照预期。从 MQTT 3.1.1/5 over TLS 联网与重连的观测点出发，典型故障现象：TLS 握手失败 -0x7280/cert verify failed；D11-deepen-002 的复跑结果记入 S1333-9394。对 D11-deepen-002 的预算口径（S1333-9394）：输入 1653 token、输出 493 token、折算 USD 0.001087；伴随 0xA6A5/21 B/-53 dBm/8 s 的复算参数。
 
-风险前置检查：把 pcap 整文件当文本输入；同时避免 关键帧被截断/无帧号。两项都要写成失败注入或回归用例（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」）。（记录 S1333-9394/3） 记录 D11-deepen-002 的下一步：按 `tshark -r cap.pcap -q -z conv,tcp | head -30` 复跑并保存输出；若仍失败，把 把 pcap 整文件当文本输入 写成最小反例。（记录 S1333-9394/4）
+风险前置检查：把 pcap 整文件当文本输入；同时避免关键帧被截断/无帧号。两项都要写成失败注入或回归用例（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」）。（记录 S1333-9394/3） 记录 D11-deepen-002 的下一步：按 `tshark -r cap.pcap -q -z conv,tcp | head -30` 复跑并保存输出；若仍失败，把把 pcap 整文件当文本输入写成最小反例。（记录 S1333-9394/4）
 
-把以下内容写入 D11-deepen-002 的复现记录：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280（S1333-9394）。 面向 MQTT 3.1.1/5 over TLS 联网与重连 的交叉验证：日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0，与 S1333-9394 对应的日志/抓包时间窗一并归档（D11-deepen-002）。 复核 D11-deepen-002 时逐字确认：token 估算在预算内（S1333-9394）。 本页 S1333-9394 复算样例：0xA6A5（CRC16）、21 B 载荷、-53 dBm、8 s、1653/493 token、USD 0.001087，记录于 D11-deepen-002。
+把以下内容写入 D11-deepen-002 的复现记录：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280（S1333-9394）。面向 MQTT 3.1.1/5 over TLS 联网与重连的交叉验证：日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0，与 S1333-9394 对应的日志/抓包时间窗一并归档（D11-deepen-002）。复核 D11-deepen-002 时逐字确认：token 估算在预算内（S1333-9394）。本页 S1333-9394 复算样例：0xA6A5（CRC16）、21 B 载荷、-53 dBm、8 s、1653/493 token、USD 0.001087，记录于 D11-deepen-002。
 
-围绕「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口…」（记录 D11-deepen-002），工程对象是 MQTT 3.1.1/5 over TLS 联网与重连，本轮用 网络出口、代理与离线回退 把现象、证据与验收拆成可复跑步骤，种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）。（记录 S1333-9394/5） 记录 D11-deepen-002/S1333-9394 的示例参数：21 B 帧、0xA6A5 校验、-53 dBm、8 s 退避、1653/493 token（USD 0.001087）。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 MQTT 3.1.1/5 over TLS 联网与重连 故障先读本页清单避免重复踩坑（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」）。（记录 S1333-9394/6）
+围绕「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口…」（记录 D11-deepen-002），工程对象是 MQTT 3.1.1/5 over TLS 联网与重连，本轮用网络出口、代理与离线回退把现象、证据与验收拆成可复跑步骤，种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）。（记录 S1333-9394/5） 记录 D11-deepen-002/S1333-9394 的示例参数：21 B 帧、0xA6A5 校验、-53 dBm、8 s 退避、1653/493 token（USD 0.001087）。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 MQTT 3.1.1/5 over TLS 联网与重连故障先读本页清单避免重复踩坑（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」）。（记录 S1333-9394/6）
 
-在 D11-deepen-002 的证据表中补一行：按流与时间窗切段，生成摘要（编号 S1333-9394）。 从风险控制角度，把 pcap 转成会话摘要与关键帧字段（tshark -T fields），不要直接塞二进制或整段 hex。（D11-deepen-002）；在 D11-deepen-002 中把它写成失败注入或回归用例（S1333-9394）。 记录 D11-deepen-002 的关键前提：长上下文仍有注意力衰减，关键证据放开头/结尾并编号，要求逐条引用。（D11-deepen-002）；对应 S1333-9394 的证据文件。
+在 D11-deepen-002 的证据表中补一行：按流与时间窗切段，生成摘要（编号 S1333-9394）。从风险控制角度，把 pcap 转成会话摘要与关键帧字段（tshark -T fields），不要直接塞二进制或整段 hex。（D11-deepen-002）；在 D11-deepen-002 中把它写成失败注入或回归用例（S1333-9394）。记录 D11-deepen-002 的关键前提：长上下文仍有注意力衰减，关键证据放开头/结尾并编号，要求逐条引用。（D11-deepen-002）；对应 S1333-9394 的证据文件。
 
 ## 交付要点（8 条）（D11-deepen-002）
 
-1. **范围与完成定义。** 「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口…」的第一约束是边界：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 网络出口、代理与离线回退，禁止把示例值当实测，任何范围外优化另立任务。 记录 D11-deepen-002：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 网络出口、代理与离线回退，验收命令 `tshark -r cap.pcap -q -z conv,tcp | head -30`。
-2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `tshark -r cap.pcap -q -z conv,tcp | head -30` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 long-context-pcap-egress-offline，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）。
-3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D11-deepen-002：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D11-deepen-002：先执行 `tshark -r cap.pcap -q -z conv,tcp | head -30` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 输入有结构摘要与帧号 与异常路径；保留 `tshark -r cap.pcap -q -z conv,tcp | head -30` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D11-deepen-002）：输入有结构摘要与帧号；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D11-deepen-002）：把 pcap 整文件当文本输入；次级风险 关键帧被截断/无帧号。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D11-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D11-deepen-002）：下次重跑 `tshark -r cap.pcap -q -z conv,tcp | head -30`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口…」的第一约束是边界：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法网络出口、代理与离线回退，禁止把示例值当实测，任何范围外优化另立任务。记录 D11-deepen-002：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法网络出口、代理与离线回退，验收命令 `tshark -r cap.pcap -q -z conv,tcp | head -30`。
+2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范的适用版本、章节与本地 `tshark -r cap.pcap -q -z conv,tcp | head -30` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 long-context-pcap-egress-offline，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087）。
+3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D11-deepen-002：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D11-deepen-002：先执行 `tshark -r cap.pcap -q -z conv,tcp | head -30` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖输入有结构摘要与帧号与异常路径；保留 `tshark -r cap.pcap -q -z conv,tcp | head -30` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D11-deepen-002）：输入有结构摘要与帧号；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D11-deepen-002）：把 pcap 整文件当文本输入；次级风险关键帧被截断/无帧号。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D11-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D11-deepen-002）：下次重跑 `tshark -r cap.pcap -q -z conv,tcp | head -30`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D11-deepen-002）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 网络出口、代理与离线回退 的路径改写后执行，输出与版本需保存到证据目录（记录 D11-deepen-002）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与网络出口、代理与离线回退的路径改写后执行，输出与版本需保存到证据目录（记录 D11-deepen-002）。
 
 ```bash
 tshark -r cap.pcap -q -z conv,tcp | head -30
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D11-deepen-002）
 
-- **误区 1：** 把「把 pcap 整文件当文本输入」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D11-deepen-002）。 纠正：关键帧被截断/无帧号（记录 D11-deepen-002）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D11-deepen-002）。 纠正：超出窗口静默截断（记录 D11-deepen-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 关键帧被截断/无帧号，必须保留失败输出与 diff（D11-deepen-002）。 纠正：忽略时间对齐（记录 D11-deepen-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087） 仅作口径说明，上板需仪器与环境记录（D11-deepen-002）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D11-deepen-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D11-deepen-002）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D11-deepen-002）。
+- **误区 1：** 把「把 pcap 整文件当文本输入」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D11-deepen-002）。纠正：关键帧被截断/无帧号（记录 D11-deepen-002）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D11-deepen-002）。纠正：超出窗口静默截断（记录 D11-deepen-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖关键帧被截断/无帧号，必须保留失败输出与 diff（D11-deepen-002）。纠正：忽略时间对齐（记录 D11-deepen-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1333 示例：帧长 21 B、CRC16=0xA6A5、RSSI -53 dBm、退避 8 s、输入约 1653 token/输出约 493 token（示例单价折算 USD 0.001087） 仅作口径说明，上板需仪器与环境记录（D11-deepen-002）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D11-deepen-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D11-deepen-002）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D11-deepen-002）。
 
 ## 核对清单（D11-deepen-002）
 
@@ -160,13 +158,13 @@ git diff --stat && git diff --check
 - [ ] 连续在线 24 h 无异常重连（D11-deepen-002）
 - [ ] 断网恢复后 30 s 内自动重连并收到离线消息（D11-deepen-002）
 - [ ] 已保存 `tshark -r cap.pcap -q -z conv,tcp | head -30` 的原始输出、退出码与版本/日期（2026-12-16）（D11-deepen-002）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D11-deepen-002）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D11-deepen-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D11-deepen-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D11-deepen-002）
 
 ## 相关条目（D11-deepen-002）
 
-- R05 基础页：[r05-002-long-context-pcap.md](r05-002-long-context-pcap.md)
+- 基础页：[r05-002-long-context-pcap.md](r05-002-long-context-pcap.md)
 - 同模块关联：[r05-deepen-009-latency-cost-match-cross-tool.md](r05-deepen-009-latency-cost-match-cross-tool.md)
 - 跨模块阅读 D14：[r05-001-verify-register-address.md](../d14-hallucination-verification/r05-001-verify-register-address.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,7 +173,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D11-deepen-002）
 
-以下来源用于「深化：MQTT 3.1.1/5 over TLS…」R05 口径核对（记录 D11-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」）。
+以下来源用于「深化：MQTT 3.1.1/5 over TLS…」 口径核对（记录 D11-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连场景下的长上下文抓包分析——网络出口、代理与离线回退」）。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-deepen-002）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-deepen-002）
@@ -183,3 +181,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-deepen-002）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-deepen-002）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-deepen-002）
+
+---
+
+**上一篇**：[本地模型 vs 云端模型协议分析选型：GNSS/NFC/ESP-NOW 实战——团](./r05-deepen-001-local-vs-cloud-protocol-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[量化模型精度/速度取舍——面向LwIP/TCP的操作与验收——抓包/串口命令审批与沙箱](./r05-deepen-003-quantization-tradeoff-capture-perm.md)

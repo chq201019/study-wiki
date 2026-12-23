@@ -1,18 +1,16 @@
 ---
-title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF52 ↔ nRF54 · R02-003）"
-description: "nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 nRF52 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF52 ↔ nRF54）"
+description: "nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 nRF52 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf-cross"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 ↔ nRF54 / nRF52 ↔ nRF54 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# nRF52/53/54 跨系列｜nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF52 ↔ nRF54 · R02-003）
+# nRF52/53/54 跨系列｜nRF52 ↔ nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF52 ↔ nRF54）
 
-> **适用型号/版本**：nRF52 ↔ nRF54（代表：nRF52 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：nRF52 ↔ nRF54（代表：nRF52 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提 · 低功耗模式与唤醒寄存器**：实板复验重点 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 的外设时钟/复位是否已使能；west build -t menuconfig 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设定顺序（焦点 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR）（低功耗模式与唤醒寄存器）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与 nRF52：GPIO_OUTCLR 校验写入生效。
 8. **低功耗模式与唤醒寄存器｜中断优先级与并发**：TIMER00_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **低功耗模式与唤醒寄存器 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF52 ↔ nRF54；DPPIC 通道冲突导致事件丢失 是「低功耗模式与唤醒寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **低功耗模式与唤醒寄存器 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF52 ↔ nRF54；DPPIC 通道冲突导致事件丢失是「低功耗模式与唤醒寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：运用 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'、west build -b nrf54h20dk/nrf54h20/cpuapp -p 或调试器读回 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与外设状态寄存器；结合 P0.00/P0.01（XL1/XL2，32.768 kHz 晶振或普通 IO） 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性比对（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PIN_CNF[n]（52/53） 等目标寄存器逐项测试。
+11. **迁移与兼容性比对（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PIN_CNF[n]（52/53） 等目标寄存器逐项测试。
 12. **低功耗模式与唤醒寄存器｜来源与边界说明**：核验日期 2026-12-16；依据 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### nRF52 侧片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · nRF52 ↔ nRF54 · R02-003
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · nRF52 ↔ nRF54 · 
  * 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -80,7 +78,7 @@ void r02_gpio_init(const struct device *port) {
 ### nRF54 侧片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · nRF52 ↔ nRF54 · R02-003
+/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · nRF52 ↔ nRF54 · 
  * 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -92,35 +90,35 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-围绕 nRF52 ↔ nRF54 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR，再对照 nRF52：GPIO_OUTCLR 与下方表格完成设定复核。 本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 ↔ nRF54 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR，再对照 nRF52：GPIO_OUTCLR 与下方表格完成设定复核。本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - DPPIC 通道冲突导致事件丢失。
 - TrustZone 非安全访问安全外设触发 SecureFault。
 - 低功耗电流偏高（GRTC/调试器/未用域未关）。
-- 复现边界：R02-003 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；迁移前先复核本篇「低功耗模式与唤醒寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（nRF52 ↔ nRF54）：围绕「低功耗模式与唤醒寄存器」在 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 上搭建最小复验，记录 `nrfutil device list` 的输出，并复核 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
-- 任务 B：以 nRF52：GPIO_OUTCLR 作交叉比对，对照 `TIMER_TASKS_START/STOP/CLEAR` 与 `CLOCK_IRQn` 比对周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 nRF52：GPIO_OUTCLR 作交叉比对，对照 `TIMER_TASKS_START/STOP/CLEAR` 与 `CLOCK_IRQn` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输）」边界场景，按本篇定位步骤排查并用 `west build -t menuconfig` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 nRF52 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | nRF52 ↔ nRF54 | nRF52 ↔ nRF54
+#  复核命令单 | nRF52 ↔ nRF54 | nRF52 ↔ nRF54
 # 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
 nrfutil device list
 nrfjprog --ids
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -139,4 +137,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-nrf-cross-periph-004.md)
+- [相关速查表：（同系列同表型）](./r02-nrf-cross-periph-004.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 外设/寄存器速查表：TIMER/](./r02-nrf-cross-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 外设/寄存器速查表：WDT RR](./r02-nrf-cross-periph-004.md)

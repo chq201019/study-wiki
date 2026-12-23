@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-02
-deepened_from: chips/ch-02-deepen/017-shenhua-obj07-asp09.md
-deepened_in: 第2层R05
 description: ESP32-C5的DMA与数据搬运：面向深化：ESP32-C5：DMA与数据搬运（排错）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R05
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
@@ -16,12 +10,9 @@ sources:
 - OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r01
 - chips
 - ch-02
 - 基座与快速上手
-- round/r05
-- r05
 - 无线网络协议
 - topic/network
 - network
@@ -33,18 +24,17 @@ values_source: datasheet
 verified_at: '2026-12-16'
 ---
 
-> **第 2 层 R05 深化说明**：围绕「低功耗域与唤醒源」对《深化：ESP32-C5：DMA与数据搬运（排错）》进行原位深化，补充 7 个无线/网络/协议知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R04 深化块与原正文全部保留（记录号 R05-CH-02-096）。
 
-# 深化：ESP32-C5：DMA与数据搬运（排错）
+# ESP32-C5：DMA与数据搬运（排错）
 
 > 结论先行：针对 **ESP32-C5** 的 **DMA与数据搬运**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：DMA与数据搬运的结论与适用边界
 
-DMA 适合高频、定长、连续的数据搬运，配置时核对通道映射、触发源、地址递增、数据宽度、循环模式与传输完成中断，并保证缓冲区生命周期覆盖传输过程。 在「ESP32-C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+DMA 适合高频、定长、连续的数据搬运，配置时核对通道映射、触发源、地址递增、数据宽度、循环模式与传输完成中断，并保证缓冲区生命周期覆盖传输过程。在「ESP32-C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-对ESP32-C5而言，DMA与数据搬运不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。 本文以「DMA与数据搬运」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
+对ESP32-C5而言，DMA与数据搬运不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。本文以「DMA与数据搬运」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
 
 遇到疑似芯片问题时，先排除供电、复位、时钟、焊接与配置五类常见外因，再查勘误表与状态寄存器，避免直接判定芯片损坏。
 
@@ -86,7 +76,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-遇到不一致时不要急于更换器件，先核对RISC-V 240MHz是否与当前板卡版本和软件配置匹配。 特别要确认 `RISC-V 240MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对RISC-V 240MHz是否与当前板卡版本和软件配置匹配。特别要确认 `RISC-V 240MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 低功耗设计要逐项关闭未用外设时钟与电源域，配置唤醒源并实测各睡眠模式电流，注意调试器连接和 GPIO 悬空会显著增加静态功耗。
 
@@ -114,7 +104,7 @@ idf.py -p /dev/ttyUSB0 flash monitor
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | ESP32-C5 参数 | RISC-V 240MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| DMA与数据搬运 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| DMA与数据搬运实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -163,67 +153,66 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 - [堆与优先队列：性能复杂度与优化（验收）](/docs/software/r01-sw03-algo-debug/084-obj08-asp12)（软件编程·SW-03）
 - [外设寄存器差异：设计复核与评审要点（验收）](/docs/reference/r01-rf04-porting-api/041-obj13-asp28)（参考速查·RF-04）
-- [深化：USB-C PD 供电：时钟复位与启动配置（复盘）](/docs/hardware/hw-03-deepen/035-shenhua-obj05-asp07)（硬件开发·HW-03）
+- [USB-C PD 供电：时钟复位与启动配置（复盘）](/docs/hardware/hw-03-deepen/035-shenhua-obj05-asp07)（硬件开发·HW-03）
 - 原页互链：[16 FreeRTOS 同步机制](/docs/chips/stm32/freertos-sync)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32 QSPI 与八线 SPI：量产烧录与测试（验收）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-013)
-
----
-
-### R04 独立深化页互链
-
-- [深化：ESP32-C6 ADC 与 Wi-Fi 6：实测基线与验收（验收）](/docs/chips/r04-ch-02-deepen/r04-deepen-ch-02-007)
-
+- [ESP32 QSPI 与八线 SPI：量产烧录与测试（验收）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-013)
 
 ---
 
-## 第 2 层 R05 深化说明
+### 延伸阅读
 
-> 工程提醒：围绕 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源，R05-CH-02-096 要求同时记录固件/SDK 版本、天线/接口连接与抓包或示波器证据。
+- [ESP32-C6 ADC 与 Wi-Fi 6：实测基线与验收（验收）](/docs/chips/r04-ch-02-deepen/r04-deepen-ch-02-007)
+
+
+---
+
+
+> 工程提醒：围绕 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源，要求同时记录固件/SDK 版本、天线/接口连接与抓包或示波器证据。
 
 ## 知识点 1：边界先行：《深化：ESP32-C5：DMA与数据搬运（排错）》与低功耗域与唤醒源
 
-在 R05-CH-02-096 中，《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 被量化成可测指标：UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps，并按 datasheet 口径分开记录。开始 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 之前，R05-CH-02-096 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试串口或启动引脚冲突。
+在中，《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源被量化成可测指标：UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps，并按 datasheet 口径分开记录。开始 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试串口或启动引脚冲突。
 
-R05-CH-02-096 将主题 网络接口与协议接入 与 复盘 模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
+ 将主题网络接口与协议接入与复盘模式绑定，所有结论都带 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 的适用条件。
 
-- 记录号：R05-CH-02-096；对象：《深化：ESP32-C5：DMA与数据搬运（排错）》（CH-02 / 网络接口与协议接入）。
-- 关键约束：在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C5而言，DMA与数据搬运不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
+- 记录号：；对象：《深化：ESP32-C5：DMA与数据搬运（排错）》（CH-02 / 网络接口与协议接入）。
+- 关键约束：在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C5而言，DMA与数据搬运不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开。
 - 目标模式：复盘；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO14/UART_RX 电平/波形、UART_CFG 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立（R05-CH-02-096）。
+- 核心判据：GPIO14/UART_RX 电平/波形、UART_CFG 读回与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 同时成立。
 
-下表把 R05-CH-02-096 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C5：DMA与数据搬运（排错）》（CH-02）：在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C5而言，DMA与数据搬运不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；R05 围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
+| F1 对象与型号 | 《深化：ESP32-C5：DMA与数据搬运（排错）》（CH-02）：在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；对ESP32 C5而言，DMA与数据搬运不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环；围绕原页对象的无线/网络/协议接口、模组、驱动、调试或安全展开 |
 | F2 关键条件 | 接口 UART 115200 8N1 / SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%、缓冲 4 KB、超时 1000 ms |
 | F3 寄存器/配置 | UART_CFG 与 NETIF_CFG；接口调用 esp_netif_create_default_wifi_sta / uart_driver_install |
 | F4 引脚/通道 | GPIO14/UART_RX；中断/事件 DMA_IRQ |
 | F5 异常与边界 | ESP_ERR_INVALID_ARG；ESP_FAIL |
 | F6 公式/判据 | 应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪；记录号 R05-CH-02-096 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：代码路径：《深化：ESP32-C5：DMA与数据搬运（排错）》的低功耗域与唤醒源
 
-为避免把配置错误误判为硬件故障，R05-CH-02-096 先用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪 检查时钟、复位与引脚复用，再观察 GPIO14/UART_RX 的电平/波形。执行 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 时，R05-CH-02-096 要求每条命令都留下可回放的日志或抓包，至少包含时间戳、设定值与读数。
+为避免把配置错误误判为硬件故障，先用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪检查时钟、复位与引脚复用，再观察 GPIO14/UART_RX 的电平/波形。执行 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源时，要求每条命令都留下可回放的日志或抓包，至少包含时间戳、设定值与读数。
 
-可复现步骤（R05-CH-02-096）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪）版本与目标型号，记录 R05-CH-02-096 的 CH-02 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪）版本与目标型号，记录的 CH-02 基线与 2026-12-16 资料版本。
 2. 核对 GPIO14/UART_RX 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 UART_CFG、NETIF_CFG，调用 esp_netif_create_default_wifi_sta 并立即读回。
-4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 GPIO14/UART_RX 波形或抓包与 uart_driver_install 输出，按 R05-CH-02-096 记录延迟/吞吐/误差。
-5. 注入 ESP_ERR_INVALID_ARG 对应异常，确认 DMA_IRQ 计数、重连/保护动作与恢复时间符合本页故障树（R05-CH-02-096）。
+4. 以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件触发测试，保存 GPIO14/UART_RX 波形或抓包与 uart_driver_install 输出，按记录延迟/吞吐/误差。
+5. 注入 ESP_ERR_INVALID_ARG 对应异常，确认 DMA_IRQ 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-CH-02-096，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-CH-02-096 | 《深化：ESP32-C5：DMA与数据搬运（排错）》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
+//  | 《深化：ESP32-C5：DMA与数据搬运（排错）》 | 网络接口与协议接入 | UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%
 /* 目标：esp_netif_create_default_wifi_sta / uart_driver_install 建立接口并验证 GPIO14/UART_RX 与 UART_CFG/NETIF_CFG，MTU 1500、超时 1000 ms */
 int r05_net_if_init(void) {
     /* 1) 配置 GPIO14/UART_RX 电平与参考地，核对 UART_CFG 与 NETIF_CFG 默认值 */
@@ -231,34 +220,34 @@ int r05_net_if_init(void) {
     /* 3) 调用 esp_netif_create_default_wifi_sta，失败返回 ESP_ERR_INVALID_ARG；周期性调用 uart_driver_install 做链路自检 */
     return 0;
 }
-/* platform=esp cid=R05-CH-02-096 api=esp_netif_create_default_wifi_sta reg=UART_CFG pin=GPIO14/UART_RX */
+/* platform=esp cid= api=esp_netif_create_default_wifi_sta reg=UART_CFG pin=GPIO14/UART_RX */
 ```
 
-配套台架/网络检查命令（R05-CH-02-096，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-CH-02-096 台架检查：《深化：ESP32-C5：DMA与数据搬运（排错）》 / 低功耗域与唤醒源
+#  台架检查：《深化：ESP32-C5：DMA与数据搬运（排错）》 / 低功耗域与唤醒源
 # 期望：UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%；UART_CFG 读回一致，GPIO14/UART_RX 电平正常
 # 若失败：先查 NETIF_CFG 状态与 ESP_ERR_INVALID_ARG，再核对接口线缆/共地与超时配置
-echo "case=R05-CH-02-096 batch=CH-02 topic=network pin=GPIO14/UART_RX"
+echo "case= batch=CH-02 topic=network pin=GPIO14/UART_RX"
 ```
 
 
-案例记录 R05-CH-02-096：复盘 验证中 《深化：ESP32-C5：DMA与数据搬运（排错）》 触发“ESP_ERR_INVALID_ARG”；现场先量 3.3 V 供电与 GPIO14/UART_RX 阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪 观察 DMA_IRQ 与抓包，读回 UART_CFG 发现配置位未生效；根因是初始化顺序与 esp_netif_create_default_wifi_sta 调用时机冲突，修正后恢复 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%，余量 57.8 dB。
+案例记录：复盘验证中 《深化：ESP32-C5：DMA与数据搬运（排错）》 触发“ESP_ERR_INVALID_ARG”；现场先量 3.3 V 供电与 GPIO14/UART_RX 阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪观察 DMA_IRQ 与抓包，读回 UART_CFG 发现配置位未生效；根因是初始化顺序与 esp_netif_create_default_wifi_sta 调用时机冲突，修正后恢复 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0%，余量 57.8 dB。
 
 ## 知识点 3：《深化：ESP32-C5：DMA与数据搬运（排错）》原理与低功耗域与唤醒源机制
 
-R05-CH-02-096 特别指出 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。R05-CH-02-096 用公式把 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 落到数值：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
+ 特别指出 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。用公式把 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源落到数值：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
 
-- 平台事实（R05-CH-02-096）：ESP-IDF ESP-NETIF 为 Wi-Fi/以太网/PPP 提供统一 netif，DNS/DHCP 与 socket 层通过 lwIP 2.2 暴露。
-- 对象与接口（R05-CH-02-096）：《深化：ESP32-C5：DMA与数据搬运（排错）》 必须同时核对 GPIO14/UART_RX、UART_CFG 与 NETIF_CFG 的实测/读回条件。
-- 公式展开（R05-CH-02-096）：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
+- 平台事实：ESP-IDF ESP-NETIF 为 Wi-Fi/以太网/PPP 提供统一 netif，DNS/DHCP 与 socket 层通过 lwIP 2.2 暴露。
+- 对象与接口：《深化：ESP32-C5：DMA与数据搬运（排错）》 必须同时核对 GPIO14/UART_RX、UART_CFG 与 NETIF_CFG 的实测/读回条件。
+- 公式展开：应用吞吐≈MSS 1460 B/RTT 5 ms≈2336 kbps（单窗口）；发送缓冲≥BDP 625.0 B+2×MTU 3000 B；超时 1000 ms。
 
-R05-CH-02-096 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-CH-02-096 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-16 资料口径）：
+ 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-16 资料口径）：
 
-| 基线项（R05-CH-02-096） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 240 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -269,62 +258,62 @@ R05-CH-02-096 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-16 资�
 
 ## 知识点 4：《深化：ESP32-C5：DMA与数据搬运（排错）》的低功耗域与唤醒源边界与恢复
 
-R05-CH-02-096 提醒：错误码 ESP_ERR_INVALID_ARG 在不同 SDK/固件版本中的数值可能变化，排错时应同时打印可读错误名与十六进制值。对 《深化：ESP32-C5：DMA与数据搬运（排错）》 的偶发断连，R05-CH-02-096 建议抓取 AP/网关、设备串口与 MQTT broker 三端日志并做 NTP 时间对齐，再比对断连时刻。
+ 提醒：错误码 ESP_ERR_INVALID_ARG 在不同 SDK/固件版本中的数值可能变化，排错时应同时打印可读错误名与十六进制值。对 《深化：ESP32-C5：DMA与数据搬运（排错）》 的偶发断连，建议抓取 AP/网关、设备串口与 MQTT broker 三端日志并做 NTP 时间对齐，再比对断连时刻。
 
-R05-CH-02-096 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-CH-02-096） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | GPIO14/UART_RX 复用、时钟/供电、UART_CFG 未使能 | 读回 UART_CFG 与 NETIF_CFG，量供电 3.3 V | 按初始化顺序修复并回归 |
 | ESP_ERR_INVALID_ARG | 配置错误/天线匹配/远端不可达/证书问题 | 查 DMA_IRQ 计数、GPIO14/UART_RX 波形与抓包 | 修正配置、匹配或证书后重试 |
 | ESP_FAIL | 信号弱/信道干扰/时序或超时不匹配 | 记录 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-CH-02-096 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 ESP_ERR_INVALID_ARG / ESP_FAIL，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 ESP_ERR_INVALID_ARG / ESP_FAIL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-CH-02-096）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 ESP_ERR_INVALID_ARG 与 ESP_FAIL；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 ESP_ERR_INVALID_ARG 与 ESP_FAIL；修复前后写回复盘表。
 
 ## 知识点 5：《深化：ESP32-C5：DMA与数据搬运（排错）》跨平台对照与选型
 
-把 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 与其他方案对照时，R05-CH-02-096 比较 UART_CFG、esp_netif_create_default_wifi_sta、速率、功耗与物料成本，而不是只比较引脚数量。版本对照提醒（R05-CH-02-096）：《深化：ESP32-C5：DMA与数据搬运（排错）》 涉及的 SDK/协议规范在 2026-12-16 已核对，但勘误表与固件版本仍可能改变默认参数与时序。
+把 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源与其他方案对照时，比较 UART_CFG、esp_netif_create_default_wifi_sta、速率、功耗与物料成本，而不是只比较引脚数量。版本对照提醒：《深化：ESP32-C5：DMA与数据搬运（排错）》 涉及的 SDK/协议规范在 2026-12-16 已核对，但勘误表与固件版本仍可能改变默认参数与时序。
 
-R05-CH-02-096 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-CH-02-096） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_netif_create_default_wifi_sta + GPIO14/UART_RX | ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪 验证 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_netif_create_default_wifi_sta + GPIO14/UART_RX | ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | UART_CFG、DMA_IRQ 与 uart_driver_install 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-CH-02-096 所引 Espressif ESP-IDF Programming Guide v5.5；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 esp_netif_create_default_wifi_sta 与 ESP_ERR_INVALID_ARG。
+ 所引 Espressif ESP-IDF Programming Guide v5.5；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 回归 esp_netif_create_default_wifi_sta 与 ESP_ERR_INVALID_ARG。
 
-- 兼容提醒（R05-CH-02-096）：核对 GPIO14/UART_RX 复用、UART_CFG/NETIF_CFG 位域与 DMA_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO14/UART_RX 复用、UART_CFG/NETIF_CFG 位域与 DMA_IRQ 语义，升级后按同一组用例重跑。
 
 ## 知识点 6：交付前检查：《深化：ESP32-C5：DMA与数据搬运（排错）》的低功耗域与唤醒源
 
-如果 《深化：ESP32-C5：DMA与数据搬运（排错）》 涉及射频或安全配置，R05-CH-02-096 放行前额外确认天线连接、发射功率合规、证书私钥保护与调试口锁定。归档 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源（R05-CH-02-096）时，把 GPIO14/UART_RX 波形、UART_CFG 转储、抓包文件、仪器序列号与 2026-12-16 资料版本一并保存。
+如果 《深化：ESP32-C5：DMA与数据搬运（排错）》 涉及射频或安全配置，放行前额外确认天线连接、发射功率合规、证书私钥保护与调试口锁定。归档 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源时，把 GPIO14/UART_RX 波形、UART_CFG 转储、抓包文件、仪器序列号与 2026-12-16 资料版本一并保存。
 
-R05-CH-02-096 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C5：DMA与数据搬运（排错）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪）与记录号 R05-CH-02-096 已归档。
-- [ ] 核对 R05-CH-02-096 的 GPIO14/UART_RX 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C5：DMA与数据搬运（排错）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪）与记录号已归档。
+- [ ] 核对的 GPIO14/UART_RX 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 UART_CFG 与 NETIF_CFG，确认 esp_netif_create_default_wifi_sta 调用成功且无 ESP_ERR_INVALID_ARG。
-- [ ] 用频谱仪/示波器/抓包实测 R05-CH-02-096 的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
-- [ ] 完成 复盘 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 ESP_FAIL 注入。
-- [ ] 保存 R05-CH-02-096 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 与 UART 115200、SPI 8 MHz、RTT 5 ms、丢包 0.0%、吞吐 1 Mbps。
+- [ ] 完成复盘边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 ESP_FAIL 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-CH-02-096 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-CH-02-096）：Espressif ESP-IDF Programming Guide v5.5；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 《深化：ESP32-C5：DMA与数据搬运（排错）》 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 《深化：ESP32-C5：DMA与数据搬运（排错）》 的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 7：《深化：ESP32-C5：DMA与数据搬运（排错）》的复盘台架与判据
 
-R05-CH-02-096 的测量顺序是：先静态电压与共地，再空口/链路波形与噪声，然后带载测吞吐、延迟与丢包，最后做异常与保护动作验证。R05-CH-02-096 实测 《深化：ESP32-C5：DMA与数据搬运（排错）》 的 低功耗域与唤醒源 时，以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 为基线，记录至少 100 组样本并统计均值、P95 与超差次数。
+ 的测量顺序是：先静态电压与共地，再空口/链路波形与噪声，然后带载测吞吐、延迟与丢包，最后做异常与保护动作验证。实测 《深化：ESP32-C5：DMA与数据搬运（排错）》 的低功耗域与唤醒源时，以 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 为基线，记录至少 100 组样本并统计均值、P95 与超差次数。
 
-R05-CH-02-096 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
+ 的测量/复核表（网络接口与协议接入，环境 25±2°C）：
 
-| 测量项（R05-CH-02-096） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker7.example.net:1883 | 关闭（明文 1883） / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -332,11 +321,11 @@ R05-CH-02-096 的测量/复核表（网络接口与协议接入，环境 25±2°
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | ESP_ERR_INVALID_ARG | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-CH-02-096 的数值口径为 datasheet，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪 复核；超差时按故障树核对 GPIO14/UART_RX 与 NETIF_CFG。
+ 的数值口径为 datasheet，在 UART 115200/SPI 8 MHz、MTU 1500、RTT 5 ms、丢包 0.0% 条件下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/频谱仪复核；超差时按故障树核对 GPIO14/UART_RX 与 NETIF_CFG。
 
-## 交叉链接（R05-CH-02-096）
+## 交叉链接
 
-以下链接用于把 R05-CH-02-096 中的 《深化：ESP32-C5：DMA与数据搬运（排错）》 与 低功耗域与唤醒源 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 《深化：ESP32-C5：DMA与数据搬运（排错）》 与低功耗域与唤醒源放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [Arduino PubSubClient MQTT 首例：常见报错与修复（抓包）](/docs/quickstart/r05-qs02-arduino-wireless/017-mqtt-03-14-common-error-fix)（快速上手 · QS-02）
 - [天线净空区与地平面设计：接线故障与防呆](/docs/hardware/r05-hw02-rf-antenna/132-wifi-08-19-wiring-foolproof)（硬件开发 · HW-02）
@@ -344,18 +333,22 @@ R05-CH-02-096 的数值口径为 datasheet，在 UART 115200/SPI 8 MHz、MTU 150
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-H2/P4 中断与多核：RTOS 支持与移植路径（双核）](/docs/chips/r06-ch-02-deepen/r06-deepen-ch-02-016)
-
----
-
-### R07 独立深化页互链
-
-- [深化：ESP32 经典分区表与 OTA：NVS/Settings/FDS 键值存储（冷启动）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-002)
+- [ESP32-H2/P4 中断与多核：RTOS 支持与移植路径（双核）](/docs/chips/r06-ch-02-deepen/r06-deepen-ch-02-016)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C5：DMA与数据搬运（排错）：量产测试与配置烧录（量化）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-006)
+- [ESP32 经典分区表与 OTA：NVS/Settings/FDS 键值存储（冷启动）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-002)
+
+---
+
+### 延伸阅读
+
+- [ESP32-C5：DMA与数据搬运（排错）：量产测试与配置烧录（量化）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-006)
+
+---
+
+**上一篇**：[ESP32-S3：复位源与启动模式（复盘）](./016-shenhua-obj03-asp05.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-H2：性能基准与算力（验收）](./018-shenhua-obj09-asp22.md)

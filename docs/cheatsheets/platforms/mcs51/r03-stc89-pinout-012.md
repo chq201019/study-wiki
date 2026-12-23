@@ -1,18 +1,16 @@
 ---
-title: "STC89 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序（STC89C51RC · R03-012）"
-description: "STC89 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序；适用 STC89C51RC 与 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STC89 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序（STC89C51RC）"
+description: "STC89 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序；适用 STC89C51RC 与 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
   - "series/stc89"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
 series: "stc89"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C51RC / STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89 下载协议）"
 ---
 
-# STC89 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序（STC89C51RC · R03-012）
+# STC89 引脚映射速查表：SPI 模式 0–3 与 CPOL/CPHA 引脚时序（STC89C51RC）
 
-> **适用型号/版本**：STC89（代表：STC89C51RC）｜ **SDK/工具链**：STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-012
+> **适用型号/版本**：STC89（代表：STC89C51RC）｜ **SDK/工具链**：STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜启动、调试与下载避让**：P1.0–P1.7（准双向，常用 IO）、P2.0–P2.7（普通 IO/高 8 位地址） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 packihx firmware.ihx > firmware.hex。
 7. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜四类总线交叉比对**：同页还需比对 I2C：无硬件 I2C：软件模拟 I2C（AT24C02/OLED 常用）；UART：UART1（P3.0 RXD / P3.1 TXD；CAN：无内置 CAN：SPI/GPIO 外接 MCP2515 + CAN 收发器；以免同一引脚被多总线/多外设占用。
 8. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜典型模块引脚选择**：数码管动态扫描（P0 段选 + P2 位选）、DS18B20 单总线温度（P1.4） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜中断/DMA 引脚限制**：SPSTAT 标志清除 与 P3（下载口复用） 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜中断/DMA 引脚限制**：SPSTAT 标志清除与 P3（下载口复用） 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜封装/板卡差异**：同系列不同封装或板卡（STC89C51RC 等）排针引出不同；以板级原理图和 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验） 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI 模式 0–3 与 CPOL/CPHA 引脚时序｜来源与核验边界**：核验日期 2026-12-16；依据 STC-ISP 下载软件说明（STC89 冷启动 ISP 流程） 与 SDCC 4.4.0 / Keil C51 编译选项与 STC89 头文件；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 · STC89 · R03-012
+/* SDCC 4.4.0 · STC89 · 
  * 主题: SPI 模式 0–3 与 CPOL/CPHA 引脚时序 | 适用: STC89C51RC | 软件 SPI（P1 口位操作） */
 #include <8051.h>
 void r03_spi_xfer(void) {
@@ -82,7 +80,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 STC89（STC89C51RC）的「SPI 模式 0–3 与 CPOL/CPHA 引脚时序」时，把 P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 作为入口、P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STC89（STC89C51RC）的「SPI 模式 0–3 与 CPOL/CPHA 引脚时序」时，把 P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 作为入口、P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 模式 0–3 与 CPOL/CPHA 引脚时序」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-012）
+## 总线实作任务单
 
 - 任务 A（STC89C51RC）：围绕「SPI 模式 0–3 与 CPOL/CPHA 引脚时序」在 P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 上搭建最小测试，记录 `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex` 的输出，并查验 `P1/P2（软件 SPI 位操作）` 的读回值。
-- 任务 B：以 P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 作交叉查验，对照 `P3（下载口复用）` 与 `P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例）` 查验波形、电平与状态标志，记录 R03-012 实测数据。
+- 任务 B：以 P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 作交叉查验，对照 `P3（下载口复用）` 与 `P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「P3.0/P3.1 被下载/串口占用导致冲突」边界场景，按本页定位步骤排查并用 `makebin -p firmware.ihx firmware.bin` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STC89C51RC｜SDK STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0｜文档 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-012｜核验人/日期：______。
+- 验收记录：型号 STC89C51RC｜SDK STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0｜文档 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-012 复核命令单 | STC89 | STC89C51RC
+#  复核命令单 | STC89 | STC89C51RC
 # 主题: SPI 模式 0–3 与 CPOL/CPHA 引脚时序 | 总线: SPI | 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例）
 s51 -t 8052 firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
-echo 'verify R03-012 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例）；P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） | P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） / P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 复用与电平核对 | R03-012-P894 |
-| 寄存器与标志 | P1/P2（软件 SPI 位操作） / P1/P2（软件 SPI 位操作） | 示例地址 0x65；按 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验） 读回 | R03-012-R020 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-012-T718 |
-| 错误注入与恢复 | 5V/3.3V 电平不匹配导致 SPI Flash/屏不响应 | 轮询超时 40 ms；清标志后重试并记录波形 | R03-012-E653 |
-| 复核命令与证据 | `makebin -p firmware.ihx firmware.bin` | STC89C51RC；保留日志/抓包/寄存器读回 | R03-012-C308 |
+| 本页引脚组合 | P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例）；P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） | P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） / P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） 复用与电平核对 | |
+| 寄存器与标志 | P1/P2（软件 SPI 位操作） / P1/P2（软件 SPI 位操作） | 示例地址 0x65；按 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验） 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | 5V/3.3V 电平不匹配导致 SPI Flash/屏不响应 | 轮询超时 40 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `makebin -p firmware.ihx firmware.bin` | STC89C51RC；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P1.5 MOSI / P1.4 MISO / P1.7 SCK（软件 SPI 示例） → P1/P2（软件 SPI 位操作） → 5V/3.3V 电平不匹配导致 SPI Flash/屏不响应 → `makebin -p firmware.ihx firmware.bin`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-012-stc89-spi-2492；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xD8 0xB0 0x83 0xAB` | SPI 命令/回读字节比对 | R03-012-V718 |
-| V2 | `0x9F 0x8D 0x0E 0x40 0xEA` | SPI 命令/回读字节比对 | R03-012-V983 |
-| V3 | `0x9F 0x44 0xE0 0xE4 0x2B` | SPI 命令/回读字节比对 | R03-012-V099 |
-| V4 | `0x9F 0x64 0x80 0x8B 0x0A` | SPI 命令/回读字节比对 | R03-012-V890 |
-| V5 | `0x9F 0x68 0xF2 0x5F 0x84` | SPI 命令/回读字节比对 | R03-012-V804 |
-| V6 | `0x9F 0x99 0xB8 0xFB 0x0C` | SPI 命令/回读字节比对 | R03-012-V094 |
-| V7 | `0x9F 0xEB 0x27 0x4F 0x39` | SPI 命令/回读字节比对 | R03-012-V701 |
-| V8 | `0x9F 0xAC 0x93 0xB0 0x71` | SPI 命令/回读字节比对 | R03-012-V268 |
+| V1 | `0x9F 0xD8 0xB0 0x83 0xAB` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x8D 0x0E 0x40 0xEA` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x44 0xE0 0xE4 0x2B` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x64 0x80 0x8B 0x0A` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x68 0xF2 0x5F 0x84` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x99 0xB8 0xFB 0x0C` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xEB 0x27 0x4F 0x39` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xAC 0x93 0xB0 0x71` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-012 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x65; SPEED=100000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=40
-echo 'R03-012 spi stc89 517078'
+echo ' spi stc89 517078'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-012 spi stc89 517078'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-stc89-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-stc89-pinout-012.md)
+- [相关速查表：（同系列同表型）](./r03-stc89-pinout-001.md)
+- [上一轮同类速查表](./r02-stc89-pinout-012.md)
+
+---
+
+**上一篇**：[STC89 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（STC89C52](./r03-stc89-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 移植/验证速查表：从 ATmega328P 迁到 STC89——SPI 错误处理与重](./r03-stc89-porting-001.md)

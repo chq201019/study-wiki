@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-002）"
-description: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台死区/刹车/安全停机对照；适用 ESP32-S3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1）"
+description: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台死区/刹车/安全停机对照；适用 ESP32-S3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-wiring"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 / ESP32-S3 ↔ 全志 H3/H6/A64/D1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree"
 ---
 
-# 跨平台模块接线｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-002）
+# 跨平台模块接线｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1）
 
-> **适用型号/版本**：ESP32-S3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-S3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32-S3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-S3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,8 +45,8 @@ sources:
 7. **跨平台死区/刹车/安全停机对照｜寄存器设定顺序（焦点 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与 AVR DDRx/PORTx/PINx 核实写入生效。
 8. **跨平台死区/刹车/安全停机对照 / 中断优先级与并发**：GPIO_INTR_ANYEDGE 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · 跨平台死区/刹车/安全停机对照**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ 全志 H3/H6/A64/D1；E (xxx) pcnt: pcnt_new_unit: no free PCNT units 是「跨平台死区/刹车/安全停机对照」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回（跨平台死区/刹车/安全停机对照）**：使用 xfel version（D1 HID/FEL 工具）、idf.py --version 或调试器读回 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与外设状态寄存器；结合 板载 LED/按键（gpio-leds/gpio-keys） 的实测波形/电平判断是设置异常还是电气异常。
-11. **跨平台死区/刹车/安全停机对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 等目标寄存器逐项复验。
+10. **调试观测与读回（跨平台死区/刹车/安全停机对照）**：使用 xfel version（D1 HID/FEL 工具）、idf.py --version 或调试器读回 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与外设状态寄存器；结合板载 LED/按键（gpio-leds/gpio-keys） 的实测波形/电平判断是设置异常还是电气异常。
+11. **跨平台死区/刹车/安全停机对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 等目标寄存器逐项复验。
 12. **跨平台死区/刹车/安全停机对照 / 来源与边界说明**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · 
 // 主题: 跨平台死区/刹车/安全停机对照 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -91,7 +89,7 @@ void r02_pwm_init(void) {
 ### 全志 H3/H6/A64/D1 侧片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-002 | 主题: 跨平台死区/刹车/安全停机对照
+# 全志 H3/H6/A64/D1 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 ·  | 主题: 跨平台死区/刹车/安全停机对照
 # 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 工具版本: libgpiod 2.x / Linux 6.6+
 dmesg | grep -i sunxi
 xfel version（D1 HID/FEL 工具）
@@ -101,7 +99,7 @@ uname -r
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ 全志 H3/H6/A64/D1 的「跨平台死区/刹车/安全停机对照」查验清单查验 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与 AVR DDRx/PORTx/PINx，以免把其他系列或旧版本的设定套用到本篇对象。 本表为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ 全志 H3/H6/A64/D1 的「跨平台死区/刹车/安全停机对照」查验清单查验 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与 AVR DDRx/PORTx/PINx，以免把其他系列或旧版本的设定套用到本篇对象。本表为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,23 +111,23 @@ uname -r
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧；迁移前先查验本表「跨平台死区/刹车/安全停机对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；迁移前先查验本表「跨平台死区/刹车/安全停机对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ 全志 H3/H6/A64/D1）：围绕「跨平台死区/刹车/安全停机对照」在 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 上搭建最小测试，记录 `xtensa-esp32s3-elf-gdb build/app.elf` 的输出，并复核 `Linux /dev/gpiochipN + libgpiod/pinctrl/DT` 的读回值。
-- 任务 B：以 AVR DDRx/PORTx/PINx 作交叉复核，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `GPIO_INTR_LOW_LEVEL` 复核周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 AVR DDRx/PORTx/PINx 作交叉复核，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `GPIO_INTR_LOW_LEVEL` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pinctrl 设定冲突导致引脚无输出（DT 中同一引脚功能重复）」边界场景，按本篇定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32-S3 ↔ 全志 H3/H6/A64/D1 | ESP32-S3 ↔ 全志 H3/H6/A64/D1
+#  复核命令单 | ESP32-S3 ↔ 全志 H3/H6/A64/D1 | ESP32-S3 ↔ 全志 H3/H6/A64/D1
 # 主题: 跨平台死区/刹车/安全停机对照 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO
 gpioget -c gpiochip0 6
 gpioset -c gpiochip0 6=1
 gpiomon -c gpiochip0 6
 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -148,4 +146,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-wiring-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-periph-003.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查](./r02-cross-wiring-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式](./r02-cross-wiring-periph-003.md)

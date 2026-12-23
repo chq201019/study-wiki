@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：假设迭代与二分——交接演练与验收证据"
-description: "深化·交接演练：边缘 AI 推理异常 · 假设迭代与二分：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "edge-ai-infer", "hypothesis-bisect", "deepen"]
+title: "深化·AI 辅助调试：假设迭代与二分——交接演练与验收证据"
+description: "深化·交接演练：边缘 AI 推理异常 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "edge-ai-infer", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-023-edge-ai-infer-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：假设迭代与二分——交接演练与验收证据
+# 深化·AI 辅助调试：假设迭代与二分——交接演练与验收证据
 
-以 D05-D023 vxmq07 为基线，上下文打包 需满足 地址 0x4001B1E0、队列 39 项；频率 144 MHz；用例 69 条。 口径 vxmq07 把 修复回归 映射为 兼容接口，并核对 误报率 4 %；版本 v7.0.7，同时阈值 78 %，且缓冲 157 byte；误差 45 ppm，同时耗时 319 ms / 步长 701 B。 核对 D05-D023 vxmq07 的 并发共享状态 结论：用例 15 条；并依赖 39 项；并误报率 15 %；总线 GPIO；步长 3435 byte；并行号 639 L。
+以 D05-D023 vxmq07 为基线，上下文打包需满足地址 0x4001B1E0、队列 39 项；频率 144 MHz；用例 69 条。口径 vxmq07 把修复回归映射为兼容接口，并核对误报率 4 %；版本 v7.0.7，同时阈值 78 %，且缓冲 157 byte；误差 45 ppm，同时耗时 319 ms / 步长 701 B。核对 D05-D023 vxmq07 的并发共享状态结论：用例 15 条；并依赖 39 项；并误报率 15 %；总线 GPIO；步长 3435 byte；并行号 639 L。
 
 ## 适用范围与核验口径（vxmq07）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对张量量化场景，口径 vxmq07 复算 总线 GPIO | 温度 20 °C；误差 127 %，分辨率 x480，步长 1026 KB。 固化 vxmq07 在错误路径审查中记录 步长 2231 byte，依赖 13 个，样本 301 组，线程 int8 | 缓冲 386 KB。 核对 D05-D023 vxmq07 的 测试断言 结论：偏移 0x0472，且校验 0xC5AC，样本 226 帧；采样率 26 Hz；并发 3 线程、队列 9 项。
+针对张量量化场景，口径 vxmq07 复算总线 GPIO | 温度 20 °C；误差 127 %，分辨率 x480，步长 1026 KB。固化 vxmq07 在错误路径审查中记录步长 2231 byte，依赖 13 个，样本 301 组，线程 int8 | 缓冲 386 KB。核对 D05-D023 vxmq07 的测试断言结论：偏移 0x0472，且校验 0xC5AC，样本 226 帧；采样率 26 Hz；并发 3 线程、队列 9 项。
 
 ## 核心要点（8 条）（vxmq07）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D023） |
 | `pytest -q -k edge_ai_infer_hypothesis_bisect_handoff --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D023） |
 
-提醒 vxmq07：本页「深化·交接演练：边缘 AI 推理异常 · 假设迭代与二分」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D023 记录不符，以官方最新页面为准并登记差异。 基线 vxmq07 在显示时序审查中记录 覆盖率 92 %；并耗时 115 ms / 种子 83478，且超时 81 ms。 按 D05-D023 vxmq07 口径，最小复现 给出 端口 /dev/ttyUSB0；另掩码 0xC39B；另线程 float32 | 电压 33.0 V、帧率 79 fps，步长 1681 byte，且依赖 15 个。
+提醒 vxmq07：本页「深化·交接演练：边缘 AI 推理异常 · 假设迭代与二分」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D023 记录不符，以官方最新页面为准并登记差异。基线 vxmq07 在显示时序审查中记录覆盖率 92 %；并耗时 115 ms / 种子 83478，且超时 81 ms。按 D05-D023 vxmq07 口径，最小复现给出端口 /dev/ttyUSB0；另掩码 0xC39B；另线程 float32 | 电压 33.0 V、帧率 79 fps，步长 1681 byte，且依赖 15 个。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E033 / 128 MHz / 61 ms / 3.3 V / 68% / 115 KB / 48 kHz / 16 bit / R08-D05 / E0633 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E033 / 128 MHz / 61 ms / 3.3 V / 68% / 115 KB / 48 kHz / 16 bit / E0633 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vxmq07）
 
-验收 vxmq07 检查时采样 芯片 nRF52840 64 MHz，地址 0x40057A44、并发 23 线程；依赖 39 项，关联项 兼容接口。 盘点 vxmq07 复跑 core dump 检查，输出 步长 2569 B / 端口 /dev/ttyUSB1；阈值 67 % | 帧率 16 fps；并重试 8 次；依赖 6 个；队列 55 条。 验收 vxmq07 把「深化·交接演练：边缘 AI 推理异常 · 假设迭」的测试断言拆为可复算项，其中 分辨率 x640；频率 183 kHz、漏报率 4 %，队列 44 项 / 芯片 ATmega328P 16 MHz | 步长 659 B，深度 11 级。
+验收 vxmq07 检查时采样芯片 nRF52840 64 MHz，地址 0x40057A44、并发 23 线程；依赖 39 项，关联项兼容接口。盘点 vxmq07 复跑 core dump 检查，输出步长 2569 B / 端口 /dev/ttyUSB1；阈值 67 % | 帧率 16 fps；并重试 8 次；依赖 6 个；队列 55 条。验收 vxmq07 把「深化·交接演练：边缘 AI 推理异常 · 假设迭」的测试断言拆为可复算项，其中分辨率 x640；频率 183 kHz、漏报率 4 %，队列 44 项 / 芯片 ATmega328P 16 MHz | 步长 659 B，深度 11 级。
 
-针对「深化·交接演练：边缘 AI 推理异常 · 假设迭代与」复核 测试断言：核对 vxmq07 给出 步长 2412 byte、漏报率 2 %，端口 /dev/ttyACM0，误差 151 %；线程 PCM，用例 73 个。 围绕 采样率 与 二分定位，验收 vxmq07 留档 耗时 615 ms；并偏移 0x02EA，同时总线 CSI / 种子 44207；并帧率 101 fps。 登记 vxmq07 对 兼容接口 设置阈值并记录 芯片 ESP32-S3 240 MHz，版本 v9.5.4，且帧率 8 fps；温度 85 °C；用例 24 个，超时 944 ms。
+针对「深化·交接演练：边缘 AI 推理异常 · 假设迭代与」复核测试断言：核对 vxmq07 给出步长 2412 byte、漏报率 2 %，端口 /dev/ttyACM0，误差 151 %；线程 PCM，用例 73 个。围绕采样率与二分定位，验收 vxmq07 留档耗时 615 ms；并偏移 0x02EA，同时总线 CSI / 种子 44207；并帧率 101 fps。登记 vxmq07 对兼容接口设置阈值并记录芯片 ESP32-S3 240 MHz，版本 v9.5.4，且帧率 8 fps；温度 85 °C；用例 24 个，超时 944 ms。
 
-样例 vxmq07 锁定 误报率 4 %，队列 55 条；缓冲 105 KB；并电压 32.0 V 并回写 张量量化。 抽检 vxmq07 围绕 资源释放路径 与 时序证据 核对：依赖 3 个；偏移 0x003B；另重试 1 轮，端口 :3000、频率 34 kHz、地址 0x2002C400 / 阈值 74 %。
+样例 vxmq07 锁定误报率 4 %，队列 55 条；缓冲 105 KB；并电压 32.0 V 并回写张量量化。抽检 vxmq07 围绕资源释放路径与时序证据核对：依赖 3 个；偏移 0x003B；另重试 1 轮，端口 :3000、频率 34 kHz、地址 0x2002C400 / 阈值 74 %。
 
 - 主题「深化·交接演练：边缘 AI 推理异常 · 假设迭代与二分」属于AI 辅助调试模块，记录号 D05-D023，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 37 条（D05-D023 / 样本 32 / 阈值 78% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「交接演练」角度复查基础主题「边缘 AI 推理异常 · 假设迭代与二分」与证据链，样本 160 条（D05-D023 / 样本 49 / 阈值 85% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（vxmq07）
 
-- R08 基础页：[r08-023-edge-ai-infer-hypothesis-bisect.md](r08-023-edge-ai-infer-hypothesis-bisect.md)
-- 同模块 R08 关联页（D05-N011）：[r08-011-display-pipeline-min-repro.md](r08-011-display-pipeline-min-repro.md)
+- 基础页：[r08-023-edge-ai-infer-hypothesis-bisect.md](r08-023-edge-ai-infer-hypothesis-bisect.md)
+- 同模块关联页（D05-N011）：[r08-011-display-pipeline-min-repro.md](r08-011-display-pipeline-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vxmq07）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：日志与证据切片——指标对比与验收证据](./r08-deepen-022-edge-ai-infer-log-slice.md) ｜ **返回目录**：[目录](./index.md)

@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 工具链命令速查表：CAN 错误计数与状态查询命令（ESP32-DevKitC V4 · R03-003）"
-description: "ESP32 classic 工具链命令速查表：CAN 错误计数与状态查询命令；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 工具链命令速查表：CAN 错误计数与状态查询命令（ESP32-DevKitC V4）"
+description: "ESP32 classic 工具链命令速查表：CAN 错误计数与状态查询命令；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-classic"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-classic"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-DevKitC V4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 工具链命令速查表：CAN 错误计数与状态查询命令（ESP32-DevKitC V4 · R03-003）
+# ESP32 classic 工具链命令速查表：CAN 错误计数与状态查询命令（ESP32-DevKitC V4）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 错误计数与状态查询命令） | `esptool.py --chip esp32 read_mac` | ESP-IDF v5.5.x | R03-003 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 错误计数与状态查询命令） | `openocd -f board/esp32-wrover-kit-3.3v.cfg` | ESP-IDF v5.5.x | R03-003 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 错误计数与状态查询命令） | `xtensa-esp32-elf-gdb build/app.elf` | ESP-IDF v5.5.x | R03-003 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 错误计数与状态查询命令） | `idf.py --version` | ESP-IDF v5.5.x | R03-003 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 错误计数与状态查询命令） | `idf.py set-target esp32` | ESP-IDF v5.5.x | R03-003 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 错误计数与状态查询命令） | `esptool.py --chip esp32 read_mac` | ESP-IDF v5.5.x | 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 错误计数与状态查询命令） | `openocd -f board/esp32-wrover-kit-3.3v.cfg` | ESP-IDF v5.5.x | 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 错误计数与状态查询命令） | `xtensa-esp32-elf-gdb build/app.elf` | ESP-IDF v5.5.x | 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 错误计数与状态查询命令） | `idf.py --version` | ESP-IDF v5.5.x | 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 错误计数与状态查询命令） | `idf.py set-target esp32` | ESP-IDF v5.5.x | 焦点: GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-003 · ESP32 classic · CAN 工具链 | 核验日期 2026-12-16
+#  · ESP32 classic · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 idf.py --version
 idf.py set-target esp32
@@ -73,12 +71,12 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
-echo 'verify R03-003 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32 classic（ESP32-DevKitC V4）的「CAN 错误计数与状态查询命令」时，把 esptool.py --chip esp32 read_mac 作为入口、xtensa-esp32-elf-gdb build/app.elf 作为交叉比对项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32 classic（ESP32-DevKitC V4）的「CAN 错误计数与状态查询命令」时，把 esptool.py --chip esp32 read_mac 作为入口、xtensa-esp32-elf-gdb build/app.elf 作为交叉比对项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-003 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「CAN 错误计数与状态查询命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-DevKitC V4）：围绕「CAN 错误计数与状态查询命令」在 esptool.py --chip esp32 read_mac 上搭建最小复验，记录 `openocd -f board/esp32-wrover-kit-3.3v.cfg` 的输出，并复核 `TWAI_INT_RAW_REG` 的读回值。
-- 任务 B：以 xtensa-esp32-elf-gdb build/app.elf 作交叉查验，对照 `TWAI_ACCEPTANCE_FILTER_REG` 与 `GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 xtensa-esp32-elf-gdb build/app.elf 作交叉查验，对照 `TWAI_ACCEPTANCE_FILTER_REG` 与 `GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_TIMEOUT（twai_transmit 等待总线空闲或 ACK 超时）」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32 classic | ESP32-DevKitC V4
+#  复核命令单 | ESP32 classic | ESP32-DevKitC V4
 # 主题: CAN 错误计数与状态查询命令 | 总线: CAN | 焦点: esptool.py --chip esp32 read_mac
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | esptool.py --chip esp32 read_mac / xtensa-esp32-elf-gdb build/app.elf 复用与电平核对 | R03-003-P992 |
-| 寄存器与标志 | TWAI_MODE_REG / TWAI_BUS_TIMING_1_REG | 示例地址 0x29；按 ESP32 Technical Reference Manual v5.3 读回 | R03-003-R288 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T696 |
-| 错误注入与恢复 | TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） | 轮询超时 10 ms；清标志后重试并记录波形 | R03-003-E015 |
-| 复核命令与证据 | `idf.py --version` | ESP32-DevKitC V4；保留日志/抓包/寄存器读回 | R03-003-C548 |
+| 本页引脚组合 | GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） | esptool.py --chip esp32 read_mac / xtensa-esp32-elf-gdb build/app.elf 复用与电平核对 | |
+| 寄存器与标志 | TWAI_MODE_REG / TWAI_BUS_TIMING_1_REG | 示例地址 0x29；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） | 轮询超时 10 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py --version` | ESP32-DevKitC V4；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器） → TWAI_MODE_REG → TWAI_ALERT_TX_FAILED（发送失败无节点 ACK） → `idf.py --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-esp32-classic-can-1409；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x6F8 DLC=4 42 7E 8F 92 B4` | CAN 2.0B 收发抓包比对 | R03-003-V046 |
-| V2 | `ID 0x2F0 DLC=7 C6 9B 59 F2 57` | CAN 2.0B 收发抓包比对 | R03-003-V265 |
-| V3 | `ID 0x7B0 DLC=8 5B D3 57 9D F6` | CAN 2.0B 收发抓包比对 | R03-003-V630 |
-| V4 | `ID 0x3E3 DLC=1 C1 1D C2 FB DE` | CAN 2.0B 收发抓包比对 | R03-003-V428 |
-| V5 | `ID 0x4B3 DLC=5 8D 35 9A BB 1E` | CAN 2.0B 收发抓包比对 | R03-003-V266 |
-| V6 | `ID 0x3DD DLC=5 14 4B 91 DC C6` | CAN 2.0B 收发抓包比对 | R03-003-V397 |
-| V7 | `ID 0x619 DLC=1 87 B5 EA F3 52` | CAN 2.0B 收发抓包比对 | R03-003-V214 |
-| V8 | `ID 0x37F DLC=3 79 44 E5 A9 02` | CAN 2.0B 收发抓包比对 | R03-003-V887 |
+| V1 | `ID 0x6F8 DLC=4 42 7E 8F 92 B4` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x2F0 DLC=7 C6 9B 59 F2 57` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x7B0 DLC=8 5B D3 57 9D F6` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x3E3 DLC=1 C1 1D C2 FB DE` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x4B3 DLC=5 8D 35 9A BB 1E` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x3DD DLC=5 14 4B 91 DC C6` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x619 DLC=1 87 B5 EA F3 52` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x37F DLC=3 79 44 E5 A9 02` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x29; SPEED=400000; BITRATE=125k; SAMPLE=82; TIMEOUT_MS=10
-echo 'R03-003 can esp32-classic 101800'
+echo ' can esp32-classic 101800'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-003 can esp32-classic 101800'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-esp32-classic-toolchain-004.md)
-- [上一轮同类速查表 R02](./r02-esp32-classic-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-classic-toolchain-004.md)
+- [上一轮同类速查表](./r02-esp32-classic-toolchain-003.md)
+
+---
+
+**上一篇**：[ESP32 classic 工具链命令速查表：CAN 报文收发 candump/cansend](./r03-esp32-classic-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（ESP](./r03-esp32-classic-toolchain-004.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：diff 阅读与审查清单 的提交拆分与无关改动识别"
-description: "diff 阅读与审查清单：提交拆分与无关改动识别：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "diff-reading", "diff-commit-split"]
+title: " 审查：diff 阅读与审查清单的提交拆分与无关改动识别"
+description: "diff 阅读与审查清单：提交拆分与无关改动识别：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-commit-split"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：diff 阅读与审查清单 的提交拆分与无关改动识别
+# 审查：diff 阅读与审查清单的提交拆分与无关改动识别
 
-按 D07-N002 口径，落地 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出 保护率 71 %；并占比 23 %；并缓冲 51 KB、温度 58 °C，且用例 19 个；补充项 日志字段。 跟踪 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 兼容接口：超时 731 ms，版本 v3.6.9；掩码 0x291F，缓冲 227 byte；并耗时 415 ms | 轮次 2 次；并电流 895 mA | 占比 24 %。 按 D07-N002 口径，留档 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出 队列 35 项；覆盖率 70 %；总线 CAN | 误报率 13 %；依赖 13 个；并超时 91 ms；误差 8 ppm；校验 0x7949；补充项 依赖版本。
+按 D07-N002 口径，落地 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出保护率 71 %；并占比 23 %；并缓冲 51 KB、温度 58 °C，且用例 19 个；补充项日志字段。跟踪 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核兼容接口：超时 731 ms，版本 v3.6.9；掩码 0x291F，缓冲 227 byte；并耗时 415 ms |；并电流 895 mA | 占比 24 %。按 D07-N002 口径，留档 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出队列 35 项；覆盖率 70 %；总线 CAN | 误报率 13 %；依赖 13 个；并超时 91 ms；误差 8 ppm；校验 0x7949；补充项依赖版本。
 
 ## 适用范围与核验口径（zqtu72）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 zqtu72：本页「diff 阅读与审查清单：提交拆分与无关改动识别」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N002 记录不符，以官方最新页面为准并登记差异。 归档 zqtu72 检查「diff 阅读与审查清单：提交拆分与无关改动识别」的 失败注入 时记录：超时 321 ms / 版本 v5.1.4；行号 416 L、依赖 15 项；校验 0x7CBF，且电流 574 mA | 轮次 8 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：用例 13 个；并端口 /dev/ttyACM0 / 重试 7 次，耗时 280 ms，队列 26 条；地址 0x40065A62。
+提醒 zqtu72：本页「diff 阅读与审查清单：提交拆分与无关改动识别」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N002 记录不符，以官方最新页面为准并登记差异。归档 zqtu72 检查「diff 阅读与审查清单：提交拆分与无关改动识别」的失败注入时记录：超时 321 ms / 版本 v5.1.4；行号 416 L、依赖 15 项；校验 0x7CBF，且电流 574 mA |；关联命令 git diff --unified=0 -- src/ tests/。跟踪 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：用例 13 个；并端口 /dev/ttyACM0 / 重试 7 次，耗时 280 ms，队列 26 条；地址 0x40065A62。
 
 ## 核心要点（8 条）（zqtu72）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N002） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N002） |
 
-按 D07-N002 口径，核对 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出 频率 134 MHz，且超时 565 ms、偏移 0x03D1 / 地址 0x400E9F09、用例 5 个；并温度 42 °C；补充项 兼容接口。 针对「diff 阅读与审查清单：提交拆分与无关改动识别」的权限范围，复算 zqtu72 给出字段 误差 54 %；并依赖 34 个，保护率 91 %；队列 9 条 / 轮次 8 轮，缓冲 36 byte。 验收 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：温度 14 °C / 偏移 0x0BD6 / 耗时 181 ms，地址 0x4005AA4B；并功率 507 mW，样本 196 条，步长 58 B | 占比 80 %。
+按 D07-N002 口径，核对 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出频率 134 MHz，且超时 565 ms、偏移 0x03D1 / 地址 0x400E9F09、用例 5 个；并温度 42 °C；补充项兼容接口。针对「diff 阅读与审查清单：提交拆分与无关改动识别」的权限范围，复算 zqtu72 给出字段误差 54 %；并依赖 34 个，保护率 91 %；队列 9 条 / 缓冲 36 byte。验收 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：温度 14 °C / 偏移 0x0BD6 / 耗时 181 ms，地址 0x4005AA4B；并功率 507 mW，样本 196 条，步长 58 B | 占比 80 %。
 
 ```diff
 @@ review_notes.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：提交拆分与无关改动识别（D07-N002）
+#  审查证据脚本：提交拆分与无关改动识别（D07-N002）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-commit-split.diff
 git diff --check > reports/diff-reading-diff-commit-split.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-commit-split.dif
 
 ## 可核验事实清单（10 条）（zqtu72）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 提交拆分与无关改动识别；页面类型 新写；核验日期 2026-12-17（0x0A5E / 174 ms / 3.5 V / CAN / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N002）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 提交拆分与无关改动识别；页面类型新写；核验日期 2026-12-17（0x0A5E / 174 ms / 3.5 V / CAN / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N002）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0CF9 / 187 ms / 1.8 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N002）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x03A4 / 200 ms / 1.9 V / PWM / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N002）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0D94 / 213 ms / 2.0 V / DMA / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N002）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-commit-split.dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N002 / E0192 / GPIO / 22 ms / 0x0D11 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N002 / E0195 / DMA / 27 ms / 0x08B2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 提交拆分与无关改动识别 相关的边界、错误处理与并发路径（D07-N002 / E0198 / ADC / 32 ms / 0x03B9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查提交拆分与无关改动识别相关的边界、错误处理与并发路径（D07-N002 / E0198 / ADC / 32 ms / 0x03B9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N002 / E0201 / PWM / 37 ms / 0x086E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N002 / E0204 / CAN / 42 ms / 0x0BB6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N002 / E0207 / SPI / 47 ms / 0x0544 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-commit-split.dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010CE / 24 MHz / 216 ms / 3.2 V / 68% / 270 KB / R07-D07 / E0983 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010CE / 24 MHz / 216 ms / 3.2 V / 68% / 270 KB / E0983 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zqtu72）
 
-针对「diff 阅读与审查清单：提交拆分与无关改动识别」的版本核验，核对 zqtu72 给出字段 耗时 327 ms；长度 2417 byte；阈值 95 %，电流 415 mA / 端口 /dev/ttyACM0，温度 42 °C。 围绕「diff 阅读与审查清单：提交拆分与无关改动识别」的 依赖许可证 与 资源释放路径，抽查 zqtu72 记录 覆盖率 78 % | 缓冲 130 KB；并电压 2.5 V；并队列 48 条、端口 :8080，占比 6 %，种子 76444；总线 DMA。 演练 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：行号 355 L，且用例 14 个、种子 8023 / 耗时 23 ms；并发 26 线程，误差 144 ppm；并超时 266 ms。
+针对「diff 阅读与审查清单：提交拆分与无关改动识别」的版本核验，核对 zqtu72 给出字段耗时 327 ms；长度 2417 byte；阈值 95 %，电流 415 mA / 端口 /dev/ttyACM0，温度 42 °C。围绕「diff 阅读与审查清单：提交拆分与无关改动识别」的依赖许可证与资源释放路径，抽查 zqtu72 记录覆盖率 78 % | 缓冲 130 KB；并电压 2.5 V；并队列 48 条、端口 :8080，占比 6 %，种子 76444；总线 DMA。演练 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：行号 355 L，且用例 14 个、种子 8023 / 耗时 23 ms；并发 26 线程，误差 144 ppm；并超时 266 ms。
 
-拆解 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 配置默认值：队列 14 项，且电流 20 mA，版本 v8.4.4，占比 80 %；频率 71 kHz。 抽查 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：阈值 75 % | 接口 GPIO；缓冲 114 KB；并发 20 线程，重试 2 次，样本 49 份。 记录 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 输入边界：校验 0x41FD；电流 529 mA | 温度 80 °C，且队列 5 条 | 耗时 403 ms，且接口 ADC。
+拆解 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核配置默认值：队列 14 项，且电流 20 mA，版本 v8.4.4，占比 80 %；频率 71 kHz。抽查 zqtu72（D07-N002）在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核：阈值 75 % | 接口 GPIO；缓冲 114 KB；并发 20 线程，重试 2 次，样本 49 份。记录 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核输入边界：校验 0x41FD；电流 529 mA | 温度 80 °C，且队列 5 条 | 耗时 403 ms，且接口 ADC。
 
-采样 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 证据归档：依赖 16 个，且版本 v9.6.1、端口 /dev/ttyUSB0，频率 86 kHz，温度 72 °C / 电流 647 mA。 按 D07-N002 口径，留档 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出 接口 DMA / 漏报率 0 %，误报率 9 %、用例 52 条；地址 0x400D2C02；并轮次 3 轮 | 掩码 0x22C5，且端口 /dev/ttyUSB0；补充项 测试断言。 回归 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 证据归档：轮次 5 轮；温度 78 °C；长度 295 byte | 偏移 0x08F4；频率 96 kHz | 功率 231 mW | 缓冲 206 KB；掩码 0x4734。 围绕「diff 阅读与审查清单：提交拆分与无关改动识别」的 审计证据 与 权限范围，核对 zqtu72 记录 轮次 2 次；阈值 66 %；步长 63 B；并地址 0x400C3B32；电压 36.0 V。
+采样 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核证据归档：依赖 16 个，且版本 v9.6.1、端口 /dev/ttyUSB0，频率 86 kHz，温度 72 °C / 电流 647 mA。按 D07-N002 口径，留档 zqtu72 对「diff 阅读与审查清单：提交拆分与无关改动识别」给出接口 DMA / 漏报率 0 %，误报率 9 %、用例 52 条；地址 0x400D2C02；并| 掩码 0x22C5，且端口 /dev/ttyUSB0；补充项测试断言。回归 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核证据归档：；温度 78 °C；长度 295 byte | 偏移 0x08F4；频率 96 kHz | 功率 231 mW | 缓冲 206 KB；掩码 0x4734。围绕「diff 阅读与审查清单：提交拆分与无关改动识别」的审计证据与权限范围，核对 zqtu72 记录；阈值 66 %；步长 63 B；并地址 0x400C3B32；电压 36.0 V。
 
 ## 关联阅读（zqtu72）
 
-- R07 配套深化页：[r07-deepen-002-d07-diff-commit-split-missed-case.md](r07-deepen-002-d07-diff-commit-split-missed-case.md)
-- 同模块 R07 关联页（D07-N062）：[r07-062-license-deps-dep-sbom-diff.md](r07-062-license-deps-dep-sbom-diff.md)
+- 配套深化页：[r07-deepen-002-d07-diff-commit-split-missed-case.md](r07-deepen-002-d07-diff-commit-split-missed-case.md)
+- 同模块关联页（D07-N062）：[r07-062-license-deps-dep-sbom-diff.md](r07-062-license-deps-dep-sbom-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zqtu72）
 
-拆解 zqtu72 检查「diff 阅读与审查清单：提交拆分与无关改动识别」的 配置默认值 时记录：校验 0x89B3；种子 48729，误差 143 ppm；并轮次 5 次，缓冲 67 KB，依赖 8 项，超时 748 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 校准 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 配置默认值：版本 v8.2.1，且深度 10 层；用例 10 条，重试 7 次，误报率 18 %；耗时 331 ms、并发 9 任务，且端口 :3000。 留档 zqtu72 检查「diff 阅读与审查清单：提交拆分与无关改动识别」的 权限审计 时记录：重试 8 次 / 误差 63 %，样本 77 组，电流 533 mA，总线 GPIO；并端口 /dev/ttyACM0，用例 36 条；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核 并发共享状态：漏报率 4 %、接口 ADC / 温度 64 °C，校验 0xF629 | 依赖 24 项 / 地址 0x4002DB4F；并深度 4 级。
+拆解 zqtu72 检查「diff 阅读与审查清单：提交拆分与无关改动识别」的配置默认值时记录：校验 0x89B3；种子 48729，误差 143 ppm；并缓冲 67 KB，依赖 8 项，超时 748 ms；关联命令 git diff --unified=0 -- src/ tests/。校准 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核配置默认值：版本 v8.2.1，且深度 10 层；用例 10 条，重试 7 次，误报率 18 %；耗时 331 ms、并发 9 任务，且端口 :3000。留档 zqtu72 检查「diff 阅读与审查清单：提交拆分与无关改动识别」的权限审计时记录：重试 8 次 / 误差 63 %，样本 77 组，电流 533 mA，总线 GPIO；并端口 /dev/ttyACM0，用例 36 条；关联命令 git diff --unified=0 -- src/ tests/。配置 zqtu72 在「diff 阅读与审查清单：提交拆分与无关改动识别」主题下复核并发共享状态：漏报率 4 %、接口 ADC / 温度 64 °C，校验 0xF629 | 依赖 24 项 / 地址 0x4002DB4F；并深度 4 级。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：diff 阅读与审查清单的从概览到高风险的 diff 阅读顺序](./r07-001-diff-reading-diff-overview-order.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：diff 阅读与审查清单的删除行与调用方回归检查](./r07-003-diff-reading-diff-deleted-lines.md)

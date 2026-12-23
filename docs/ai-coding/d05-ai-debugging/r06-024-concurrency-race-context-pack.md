@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：并发与竞态 的调试上下文打包与修复验证"
-description: "并发与竞态 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "concurrency-race", "context-pack"]
+title: "AI 辅助调试：并发与竞态的调试上下文打包与修复验证"
+description: "并发与竞态 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：并发与竞态 的调试上下文打包与修复验证
+# AI 辅助调试：并发与竞态的调试上下文打包与修复验证
 
-基线 hshg40：掩码 0xB908，校验 0x06CF，超时 422 ms，重试 5 轮，电流 423 mA。 样例 hshg40：时钟 53 MHz，频率 217 kHz，阈值 75 %，电流 272 mA，温度 16 °C，掩码 0xBBDA；主题 并发与竞态 · 调试上下文打包与修复验证。 复核 hshg40：样本 76 份，电流 301 mA，校验 0xA5F6，重试 6 次，频率 93 kHz，接口 SPI。
+基线 hshg40：掩码 0xB908，校验 0x06CF，超时 422 ms，重试 5 轮，电流 423 mA。样例 hshg40：时钟 53 MHz，频率 217 kHz，阈值 75 %，电流 272 mA，温度 16 °C，掩码 0xBBDA；主题并发与竞态 · 调试上下文打包与修复验证。复核 hshg40：样本 76 份，电流 301 mA，校验 0xA5F6，重试 6 次，频率 93 kHz，接口 SPI。
 
 ## 适用范围与核验口径（pnunvo）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 hshg40：样本 110 份；温度 48 °C；步长 25 KB；掩码 0xD1A7。 对照 hshg40：温度 40 °C；重试 7 次；电压 2.0 V；超时 289 ms；样本 68 组。 配置 hshg40：超时 158 ms；校验 0x06CF；功率 320 mW；频率 530 kHz；电流 338 mA；重试 4 次。
+复核 hshg40：样本 110 份；温度 48 °C；步长 25 KB；掩码 0xD1A7。对照 hshg40：温度 40 °C；重试 7 次；电压 2.0 V；超时 289 ms；样本 68 组。配置 hshg40：超时 158 ms；校验 0x06CF；功率 320 mW；频率 530 kHz；电流 338 mA；重试 4 次。
 
 ## 核心要点（8 条）（pnunvo）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-024） |
 | `pytest -q -k concurrency_race_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-024） |
 
-归档 hshg40：温度 80 °C、样本 30 份、校验 0xA5F6、超时 370 ms、步长 40 B、时钟 145 MHz。 配置 hshg40：频率 136 kHz，电压 3.0 V，样本 58 份，超时 452 ms。 口径 hshg40：偏移 0x1030，步长 60 KB，电压 2.5 V，温度 75 °C，校验 0x4E10。
+归档 hshg40：温度 80 °C、样本 30 份、校验 0xA5F6、超时 370 ms、步长 40 B、时钟 145 MHz。配置 hshg40：频率 136 kHz，电压 3.0 V，样本 58 份，超时 452 ms。口径 hshg40：偏移 0x1030，步长 60 KB，电压 2.5 V，温度 75 °C，校验 0x4E10。
 
 ```python
 # 主题：并发与竞态 · 调试上下文打包与修复验证（D05-new-024）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F03E / 136 MHz / 72 ms / 3.4 V / 74% / 126 KB / R06-D05 / E0499 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F03E / 136 MHz / 72 ms / 3.4 V / 74% / 126 KB / E0499 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pnunvo）
 
-示例 hshg40：电流 276 mA；频率 450 kHz；重试 3 次；温度 40 °C；电压 3.6 V。 跟踪 hshg40：阈值 78 %，超时 245 ms，校验 0xA5F6，总线 I2C。 口径 hshg40：功率 579 mW、接口 GPIO、校验 0xA5F6、掩码 0xD1A7、温度 35 °C、样本 78 组；命令 pytest -q -x --tb=short。
+示例 hshg40：电流 276 mA；频率 450 kHz；重试 3 次；温度 40 °C；电压 3.6 V。跟踪 hshg40：阈值 78 %，超时 245 ms，校验 0xA5F6，总线 I2C。口径 hshg40：功率 579 mW、接口 GPIO、校验 0xA5F6、掩码 0xD1A7、温度 35 °C、样本 78 组；命令 pytest -q -x --tb=short。
 
-归档 hshg40：电压 3.0 V，功率 274 mW，样本 74 条，时钟 47 MHz，总线 DMA，温度 31 °C。 跟踪 hshg40：频率 691 kHz；重试 3 次；温度 85 °C；偏移 0x17DE；步长 40 B。 验收 hshg40：偏移 0x1030，接口 PWM，总线 SPI，步长 64 B，温度 60 °C。
+归档 hshg40：电压 3.0 V，功率 274 mW，样本 74 条，时钟 47 MHz，总线 DMA，温度 31 °C。跟踪 hshg40：频率 691 kHz；重试 3 次；温度 85 °C；偏移 0x17DE；步长 40 B。验收 hshg40：偏移 0x1030，接口 PWM，总线 SPI，步长 64 B，温度 60 °C。
 
-示例 hshg40：偏移 0x1030；接口 DMA；掩码 0x9084；功率 608 mW；步长 21 B；频率 283 kHz。 跟踪 hshg40：电压 2.6 V；总线 SPI；阈值 63 %；电流 213 mA；样本 93 条；接口 CAN。 核对 hshg40：超时 470 ms；总线 DMA；样本 70 份；重试 8 轮；偏移 0x82A7。 示例 hshg40：样本 74 组；阈值 77 %；总线 DMA；超时 327 ms；频率 252 kHz；偏移 0x1459。 核对 hshg40：重试 7 次、步长 16 KB、功率 104 mW、阈值 92 %。
+示例 hshg40：偏移 0x1030；接口 DMA；掩码 0x9084；功率 608 mW；步长 21 B；频率 283 kHz。跟踪 hshg40：电压 2.6 V；总线 SPI；阈值 63 %；电流 213 mA；样本 93 条；接口 CAN。核对 hshg40：超时 470 ms；总线 DMA；样本 70 份；重试 8 轮；偏移 0x82A7。示例 hshg40：样本 74 组；阈值 77 %；总线 DMA；超时 327 ms；频率 252 kHz；偏移 0x1459。核对 hshg40：重试 7 次、步长 16 KB、功率 104 mW、阈值 92 %。
 
 ## 关联阅读（pnunvo）
 
-- R06 配套深化页：[r06-deepen-024-concurrency-race-context-pack.md](r06-deepen-024-concurrency-race-context-pack.md)
-- 同模块 R06 关联页（D05-new-010）：[r06-010-mutation-survivor-min-repro.md](r06-010-mutation-survivor-min-repro.md)
+- 配套深化页：[r06-deepen-024-concurrency-race-context-pack.md](r06-deepen-024-concurrency-race-context-pack.md)
+- 同模块关联页（D05-new-010）：[r06-010-mutation-survivor-min-repro.md](r06-010-mutation-survivor-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pnunvo）
 
-归档 hshg40：接口 I2C，时钟 24 MHz，步长 48 KB，功率 694 mW，重试 6 轮。 复核 hshg40：电压 3.0 V、超时 579 ms、偏移 0x035A、总线 CAN。 示例 hshg40：频率 708 kHz，电流 554 mA，步长 52 B，功率 95 mW。 样例 hshg40：频率 699 kHz；样本 113 份；电压 2.6 V；阈值 74 %；功率 469 mW；偏移 0x1459。 提醒 hshg40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 hshg40：记录 D05-new-024 的主题为「并发与竞态 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+归档 hshg40：接口 I2C，时钟 24 MHz，步长 48 KB，功率 694 mW，重试 6 轮。复核 hshg40：电压 3.0 V、超时 579 ms、偏移 0x035A、总线 CAN。示例 hshg40：频率 708 kHz，电流 554 mA，步长 52 B，功率 95 mW。样例 hshg40：频率 699 kHz；样本 113 份；电压 2.6 V；阈值 74 %；功率 469 mW；偏移 0x1459。提醒 hshg40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 hshg40：记录 D05-new-024 的主题为「并发与竞态 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：并发与竞态的假设迭代与二分定位](./r06-023-concurrency-race-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据](./r06-025-hardfault-hil-min-repro.md)

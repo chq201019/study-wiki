@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：集成测试 的PRD 与验收标准——R06 失败案例、复现验证与清单"
-description: "集成测试 · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "integration", "prd", "deepen"]
+title: "深化：规格驱动：集成测试的PRD 与验收标准—— 失败案例、复现验证与清单"
+description: "集成测试 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-006-integration-prd.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：集成测试 的PRD 与验收标准——R06 失败案例、复现验证与清单
+# 规格驱动：集成测试的PRD 与验收标准—— 失败案例、复现验证与清单
 
-验收 atna32：超时 518 ms；阈值 55 %；接口 CAN；电流 140 mA；重试 7 次。 对照 atna32：总线 ADC，校验 0xAC9C，时钟 187 MHz，样本 84 组，接口 PWM，掩码 0x4E09；主题 集成测试 · PRD 与验收标准。 验收 atna32：电压 3.2 V；偏移 0x6429；总线 PWM；电流 672 mA。
+验收 atna32：超时 518 ms；阈值 55 %；接口 CAN；电流 140 mA；重试 7 次。对照 atna32：总线 ADC，校验 0xAC9C，时钟 187 MHz，样本 84 组，接口 PWM，掩码 0x4E09；主题集成测试 · PRD 与验收标准。验收 atna32：电压 3.2 V；偏移 0x6429；总线 PWM；电流 672 mA。
 
 ## 适用范围与核验口径（mwotdn）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 atna32：重试 8 次，频率 221 kHz，总线 DMA，电压 2.8 V，温度 45 °C，时钟 60 MHz。 验收 atna32：时钟 18 MHz，校验 0xAC9C，阈值 72 %，步长 63 B。 复核 atna32：偏移 0x2160，时钟 150 MHz，接口 PWM，校验 0x3D6E，超时 216 ms。
+记录 atna32：重试 8 次，频率 221 kHz，总线 DMA，电压 2.8 V，温度 45 °C，时钟 60 MHz。验收 atna32：时钟 18 MHz，校验 0xAC9C，阈值 72 %，步长 63 B。复核 atna32：偏移 0x2160，时钟 150 MHz，接口 PWM，校验 0x3D6E，超时 216 ms。
 
 ## 核心要点（8 条）（mwotdn）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-006） |
 | `pytest -q -k integration_prd --junitxml=reports/integration-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-006） |
 
-归档 atna32：电流 102 mA，功率 195 mW，接口 I2C，时钟 216 MHz，超时 404 ms。 示例 atna32：时钟 221 MHz、温度 22 °C、步长 5 B、电压 1.9 V、频率 603 kHz。 复核 atna32：掩码 0x9377；阈值 68 %；频率 283 kHz；样本 83 组。
+归档 atna32：电流 102 mA，功率 195 mW，接口 I2C，时钟 216 MHz，超时 404 ms。示例 atna32：时钟 221 MHz、温度 22 °C、步长 5 B、电压 1.9 V、频率 603 kHz。复核 atna32：掩码 0x9377；阈值 68 %；频率 283 kHz；样本 83 组。
 
 ```markdown
 # 测试计划：集成测试 · PRD 与验收标准（D03-deepen-006）
@@ -141,27 +139,31 @@ def test_acceptance_integration_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020B2 / 32 MHz / 188 ms / 3.3 V / 71% / 242 KB / R06-D03 / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020B2 / 32 MHz / 188 ms / 3.3 V / 71% / 242 KB / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mwotdn）
 
-复核 atna32：电流 264 mA；掩码 0x64FB；校验 0x665D；总线 I2C；频率 651 kHz；重试 3 轮。 复核 atna32：电压 2.6 V；掩码 0x64FB；样本 65 份；校验 0x3D6E；步长 22 KB；电流 654 mA。 核对 atna32：接口 DMA；电流 109 mA；阈值 70 %；频率 553 kHz；超时 236 ms；命令 pytest --collect-only -q。
+复核 atna32：电流 264 mA；掩码 0x64FB；校验 0x665D；总线 I2C；频率 651 kHz；重试 3 轮。复核 atna32：电压 2.6 V；掩码 0x64FB；样本 65 份；校验 0x3D6E；步长 22 KB；电流 654 mA。核对 atna32：接口 DMA；电流 109 mA；阈值 70 %；频率 553 kHz；超时 236 ms；命令 pytest --collect-only -q。
 
-核对 atna32：样本 39 条，阈值 88 %，时钟 219 MHz，掩码 0x117A。 样例 atna32：频率 773 kHz、偏移 0x6429、总线 DMA、步长 18 B、温度 15 °C、超时 348 ms。 核对 atna32：校验 0x0ED7、步长 18 KB、掩码 0xFD52、频率 785 kHz。
+核对 atna32：样本 39 条，阈值 88 %，时钟 219 MHz，掩码 0x117A。样例 atna32：频率 773 kHz、偏移 0x6429、总线 DMA、步长 18 B、温度 15 °C、超时 348 ms。核对 atna32：校验 0x0ED7、步长 18 KB、掩码 0xFD52、频率 785 kHz。
 
-跟踪 atna32：校验 0x0ED7，频率 399 kHz，接口 SPI，温度 69 °C，功率 53 mW，电流 244 mA。 配置 atna32：校验 0x0ED7，频率 694 kHz，时钟 13 MHz，功率 82 mW，电流 365 mA，超时 320 ms。 对照 atna32：掩码 0x9377，接口 SPI，超时 301 ms，样本 31 份，总线 ADC，重试 5 轮。 验收 atna32：阈值 67 %；重试 3 次；温度 85 °C；超时 537 ms；偏移 0xFDD7。 配置 atna32：超时 551 ms；掩码 0x64FB；温度 94 °C；时钟 149 MHz；接口 PWM。
+跟踪 atna32：校验 0x0ED7，频率 399 kHz，接口 SPI，温度 69 °C，功率 53 mW，电流 244 mA。配置 atna32：校验 0x0ED7，频率 694 kHz，时钟 13 MHz，功率 82 mW，电流 365 mA，超时 320 ms。对照 atna32：掩码 0x9377，接口 SPI，超时 301 ms，样本 31 份，总线 ADC，重试 5 轮。验收 atna32：阈值 67 %；重试 3 次；温度 85 °C；超时 537 ms；偏移 0xFDD7。配置 atna32：超时 551 ms；掩码 0x64FB；温度 94 °C；时钟 149 MHz；接口 PWM。
 
 ## 关联阅读（mwotdn）
 
-- R06 基础页：[r06-006-integration-prd.md](r06-006-integration-prd.md)
-- 同模块 R06 关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
+- 基础页：[r06-006-integration-prd.md](r06-006-integration-prd.md)
+- 同模块关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mwotdn）
 
-示例 atna32：步长 10 B，时钟 139 MHz，接口 I2C，校验 0x3D6E。 口径 atna32：样本 71 条；频率 236 kHz；阈值 60 %；电压 2.2 V；功率 766 mW。 核对 atna32：重试 7 轮；校验 0xAC9C；阈值 92 %；温度 81 °C；掩码 0x1D0F。 跟踪 atna32：校验 0x0ED7、重试 2 次、偏移 0x5C79、温度 46 °C、电流 559 mA。 提醒 atna32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · PRD 与验收标准」记录不符以官方最新页面为准。 核对 atna32：记录 D03-deepen-006 的主题为「集成测试 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 atna32：步长 10 B，时钟 139 MHz，接口 I2C，校验 0x3D6E。口径 atna32：样本 71 条；频率 236 kHz；阈值 60 %；电压 2.2 V；功率 766 mW。核对 atna32：重试 7 轮；校验 0xAC9C；阈值 92 %；温度 81 °C；掩码 0x1D0F。跟踪 atna32：校验 0x0ED7、重试 2 次、偏移 0x5C79、温度 46 °C、电流 559 mA。提醒 atna32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · PRD 与验收标准」记录不符以官方最新页面为准。核对 atna32：记录 D03-deepen-006 的主题为「集成测试 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的测试计划与追踪—— 失败案例、复现验证与清单](./r06-deepen-005-unit-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-007-integration-adr.md)

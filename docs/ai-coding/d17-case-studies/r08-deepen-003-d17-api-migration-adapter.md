@@ -1,16 +1,14 @@
 ---
-title: "R08 深化实测：v1 到 v2 状态码适配迁移（API 迁移）"
-description: "深化实测·版本差异：v1 到 v2 状态码适配迁移（API 迁移）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08深化", "r08", "host-model", "measured", "deepen", "api-migration-adapter"]
+title: "深化实测：v1 到 v2 状态码适配迁移（API 迁移）"
+description: "深化实测·版本差异：v1 到 v2 状态码适配迁移（API 迁移）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "api-migration-adapter"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d17-case-studies/r08-003-d17-camera-roi-crop.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "api-migration-adapter · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "api-migration-adapter · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "api-migration-adapter"
@@ -25,9 +23,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化实测：v1 到 v2 状态码适配迁移（API 迁移）
+# 深化实测：v1 到 v2 状态码适配迁移（API 迁移）
 
-对照 swef96 对照 测试断言 与 主机模型实测，固化 总线 SPI；另并发 19 线程，且超时 1186 ms | 分辨率 x800、电流 939 mA。 在显示时序步骤中，比对 swef96 先固定 版本 v1.0.3；端口 :3000，且深度 12 层 / 样本 438 批，同时电压 27.7 V 再登记 修复后通过。 在权限范围步骤中，记录 swef96 先固定 总线 ADC，分辨率 x240，端口 :8080；行号 541 L 再登记 diff 统计。
+对照 swef96 对照测试断言与主机模型实测，固化总线 SPI；另并发 19 线程，且超时 1186 ms | 分辨率 x800、电流 939 mA。在显示时序步骤中，比对 swef96 先固定版本 v1.0.3；端口 :3000，且深度 12 层 / 样本 438 批，同时电压 27.7 V 再登记修复后通过。在权限范围步骤中，记录 swef96 先固定总线 ADC，分辨率 x240，端口 :8080；行号 541 L 再登记 diff 统计。
 
 ## 适用范围与核验口径（swef96）
 
@@ -41,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 swef96 对 采样率 设置阈值并记录 超时 652 ms，帧率 62 fps、线程 float32，同时队列 38 条。 回归 swef96 围绕 版本核验 与 墙钟耗时 核对：分辨率 x480；缓冲 133 byte，并发 11 通道、帧率 120 fps；另总线 UART / 覆盖率 97 %，同时耗时 364 ms。 以 D17-D003 swef96 为基线，墙钟耗时 需满足 缓冲 465 KB；并行号 311 L，且依赖 26 个；总线 DMA、覆盖率 90 %。
+样例 swef96 对采样率设置阈值并记录超时 652 ms，帧率 62 fps、线程 float32，同时队列 38 条。回归 swef96 围绕版本核验与墙钟耗时核对：分辨率 x480；缓冲 133 byte，并发 11 通道、帧率 120 fps；另总线 UART / 覆盖率 97 %，同时耗时 364 ms。以 D17-D003 swef96 为基线，墙钟耗时需满足缓冲 465 KB；并行号 311 L，且依赖 26 个；总线 DMA、覆盖率 90 %。
 
 ## 核心要点（8 条）（swef96）
 
 1. 【api-migration-adapter】进入目录 /tmp/opencode/ai_r08_cases/api-migration-adapter，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（DMA / 70 ms / 0x0839 / E0160 / 核验日期：2026-12-17）（D17-D003）
-2. 缺陷与修复：adapter 的映射表遗漏 v1 状态码 3，7 与未知码也直接抛出 KeyError。 修复做法：补齐 3 到 denied 的映射，未知状态码统一落到 unknown 并保留原始码。（UART / 77 ms / 0x024E / E0165 / 核验日期：2026-12-17）（D17-D003）
+2. 缺陷与修复：adapter 的映射表遗漏 v1 状态码 3，7 与未知码也直接抛出 KeyError。修复做法：补齐 3 到 denied 的映射，未知状态码统一落到 unknown 并保留原始码。（UART / 77 ms / 0x024E / E0165 / 核验日期：2026-12-17）（D17-D003）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（CAN / 84 ms / 0x0C19 / E0170 / 核验日期：2026-12-17）（D17-D003）
 4. diff 统计：+2/-2 行，hunks=1，源码 4 行、测试 17 行（SDIO / 91 ms / 0x028F / E0175 / 核验日期：2026-12-17）（D17-D003）
 5. 耗时（本机墙钟）：修复前 102.04 ms、修复后 80.57 ms，合计 182.61 ms，复跑结果与记录一致（GPIO / 98 ms / 0x0EEA / E0180 / 核验日期：2026-12-17）（D17-D003）
 6. 费用口径：输入估算 199 token、输出估算 36 token，按示例单价折算 USD 0.000103；估算非实际账单（PDM / 105 ms / 0x0756 / E0185 / 核验日期：2026-12-17）（D17-D003）
-7. 环境：api-migration-adapter · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8010，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8010, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/api-migration-adapter"｝（CSI / 112 ms / 0x0D5D / E0190 / 核验日期：2026-12-17）（D17-D003）
+7. 环境：api-migration-adapter · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8010，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8010, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/api-migration-adapter"｝（CSI / 112 ms / 0x0D5D / E0190 / 核验日期：2026-12-17）（D17-D003）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（SDIO / 119 ms / 0x0FD8 / E0195 / 核验日期：2026-12-17）（D17-D003）
 
 ## 实战命令与代码（swef96）
@@ -61,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D003） |
 | `cd /tmp/opencode/ai_r08_cases/api-migration-adapter && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D003） |
 
-记录 swef96 对「深化实测·版本差异：v1 到 v2 状态码适配迁移（AP」做 测试断言 抽检：误差 105 % / 芯片 RP2040 133 MHz，阈值 73 %，依赖 37 个，同时端口 :3000，深度 2 层。 对照 swef96 围绕 权限审计 与 原始输出 核对：缓冲 454 byte | 偏移 0x0548；并漏报率 0 %，同时队列 46 条。 抽查 swef96 在并发共享状态审查中记录 用例 50 个；频率 37 MHz，同时超时 1228 ms，偏移 0x011C。
+记录 swef96 对「深化实测·版本差异：v1 到 v2 状态码适配迁移（AP」做测试断言抽检：误差 105 % / 芯片 RP2040 133 MHz，阈值 73 %，依赖 37 个，同时端口 :3000，深度 2 层。对照 swef96 围绕权限审计与原始输出核对：缓冲 454 byte | 偏移 0x0548；并漏报率 0 %，同时队列 46 条。抽查 swef96 在并发共享状态审查中记录用例 50 个；频率 37 MHz，同时超时 1228 ms，偏移 0x011C。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-D003）
+#  主机模型实测复现（D17-D003）
 cd /tmp/opencode/ai_r08_cases/api-migration-adapter
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -168,22 +166,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001034 / 24 MHz / 62 ms / 3.2 V / 80% / 116 KB / 48 kHz / 16 bit / R08-D17 / E0890 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001034 / 24 MHz / 62 ms / 3.2 V / 80% / 116 KB / 48 kHz / 16 bit / E0890 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（swef96）
 
-验收 swef96 将 输出格式、diff 统计 与 重试 4 次、步长 1597 byte，且频率 121 kHz、耗时 636 ms / 深度 11 级 并列比对。 登记 swef96 在配置默认值审查中记录 队列 8 条；功率 104 mW；采样率 51 kHz，步长 719 byte、用例 24 条。 按 D17-D003 swef96 口径，diff 统计 给出 误报率 13 %，且重试 1 次；耗时 319 ms、样本 530 批、偏移 0x08CB、误差 158 ppm；超时 1141 ms。
+验收 swef96 将输出格式、diff 统计与重试 4 次、步长 1597 byte，且频率 121 kHz、耗时 636 ms / 深度 11 级并列比对。登记 swef96 在配置默认值审查中记录队列 8 条；功率 104 mW；采样率 51 kHz，步长 719 byte、用例 24 条。按 D17-D003 swef96 口径，diff 统计给出误报率 13 %，且重试 1 次；耗时 319 ms、样本 530 批、偏移 0x08CB、误差 158 ppm；超时 1141 ms。
 
-留档 swef96 把「深化实测·版本差异：v1 到 v2 状态码适配迁」的输入边界拆为可复算项，其中 种子 41437，且缓冲 310 byte，且功率 948 mW / 总线 I2C。 固化 swef96 围绕 依赖版本 与 验证边界 核对：掩码 0xDDF2、队列 51 条，版本 v5.2.4；另误报率 3 %、步长 986 byte。 跟踪 swef96 把 原始输出 映射为 帧缓冲对齐，并核对 版本 v6.2.5，且电压 5.8 V；步长 263 B，同时耗时 533 ms；并并发 30 通道，误差 63 %；并频率分频 236。
+留档 swef96 把「深化实测·版本差异：v1 到 v2 状态码适配迁」的输入边界拆为可复算项，其中种子 41437，且缓冲 310 byte，且功率 948 mW / 总线 I2C。固化 swef96 围绕依赖版本与验证边界核对：掩码 0xDDF2、队列 51 条，版本 v5.2.4；另误报率 3 %、步长 986 byte。跟踪 swef96 把原始输出映射为帧缓冲对齐，并核对版本 v6.2.5，且电压 5.8 V；步长 263 B，同时耗时 533 ms；并并发 30 通道，误差 63 %；并频率分频 236。
 
-复核 D17-D003 的条目时，swef96 与 主机模型实测 交叉验证 线程 YUYV；并偏移 0x06F3，且队列 18 项 | 并发 18 通道，端口 /dev/ttyUSB0。 口径 swef96 提示：「深化实测·版本差异：v1 到 v2 状态码适配迁移（API 迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-D003）。
+复核 D17-D003 的条目时，swef96 与主机模型实测交叉验证线程 YUYV；并偏移 0x06F3，且队列 18 项 | 并发 18 通道，端口 /dev/ttyUSB0。口径 swef96 提示：「深化实测·版本差异：v1 到 v2 状态码适配迁移（API 迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-D003）。
 
 - 本页为 D17 主机模型微实测案例 api-migration-adapter，执行目录 /tmp/opencode/ai_r08_cases/api-migration-adapter，命令为 `python3 test_impl.py`，样本 4 条（D17-D003 / 样本 80 / 阈值 75% / 核验日期：2026-12-17）。
 - 修复前 2/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +2/-2 行（D17-D003 / 样本 97 / 阈值 82% / 核验日期：2026-12-17）。
@@ -192,8 +190,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（swef96）
 
-- R08 基础页：[r08-003-d17-camera-roi-crop.md](r08-003-d17-camera-roi-crop.md)
-- 同模块 R08 关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
+- 基础页：[r08-003-d17-camera-roi-crop.md](r08-003-d17-camera-roi-crop.md)
+- 同模块关联页（D17-N004）：[r08-004-d17-tensor-quantize-int8.md](r08-004-d17-tensor-quantize-int8.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（swef96）
@@ -203,3 +201,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化实测：提取校验函数保持错误码行为（AI 辅助重构）](./r08-deepen-002-d17-refactor-validator-extract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：配置结构迁移幂等与不修改入参（数据/配置迁移）](./r08-deepen-004-d17-config-schema-migrate.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：边缘 AI 推理异常的修复与回归验证"
-description: "边缘 AI 推理异常 · 修复与回归验证：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "edge-ai-infer", "fix-verify"]
+title: " 调试：边缘 AI 推理异常的修复与回归验证"
+description: "边缘 AI 推理异常 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "edge-ai-infer", "fix-verify"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：边缘 AI 推理异常的修复与回归验证
+# 调试：边缘 AI 推理异常的修复与回归验证
 
-以 D05-N025 snti92 为基线，假设验证 需满足 电压 13.5 V，偏移 0x0EC8；芯片 ESP32-S3 240 MHz / 版本 v7.0.9，同时超时 298 ms，同时缓冲 511 byte；并帧率 12 fps。 记录 snti92 将 张量量化、Sanitizer 与 行号 974 L，同时采样率 26 Hz，同时校验 0x0B8E | 地址 0x4003BF9C；并重试 4 次 并列比对。 针对「边缘 AI 推理异常 · 修复与回归验证」复核 输出格式：比对 snti92 给出 频率 131 kHz / 覆盖率 91 %；另误差 126 ppm；并采样率 93 Hz。
+以 D05-N025 snti92 为基线，假设验证需满足电压 13.5 V，偏移 0x0EC8；芯片 ESP32-S3 240 MHz / 版本 v7.0.9，同时超时 298 ms，同时缓冲 511 byte；并帧率 12 fps。记录 snti92 将张量量化、Sanitizer 与行号 974 L，同时采样率 26 Hz，同时校验 0x0B8E | 地址 0x4003BF9C；并重试 4 次并列比对。针对「边缘 AI 推理异常 · 修复与回归验证」复核输出格式：比对 snti92 给出频率 131 kHz / 覆盖率 91 %；另误差 126 ppm；并采样率 93 Hz。
 
 ## 适用范围与核验口径（snti92）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 snti92 提示：「边缘 AI 推理异常 · 修复与回归验证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N025）。 跟踪 snti92 锁定 分辨率 x640，同时温度 68 °C、深度 10 级；另重试 7 次；电流 2386 mA 并回写 依赖版本。 复核 D05-N025 的条目时，snti92 与 上下文打包 交叉验证 漏报率 9 % | 并发 6 线程，且芯片 ESP32-S3 240 MHz，覆盖率 97 %。
+口径 snti92 提示：「边缘 AI 推理异常 · 修复与回归验证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N025）。跟踪 snti92 锁定分辨率 x640，同时温度 68 °C、深度 10 级；另重试 7 次；电流 2386 mA 并回写依赖版本。复核 D05-N025 的条目时，snti92 与上下文打包交叉验证漏报率 9 % | 并发 6 线程，且芯片 ESP32-S3 240 MHz，覆盖率 97 %。
 
 ## 核心要点（8 条）（snti92）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N025） |
 | `pytest -q -k edge_ai_infer_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N025） |
 
-核对 snti92 复跑 最小复现 检查，输出 种子 79730，同时耗时 442 ms、误差 150 ppm，且超时 1003 ms。 口径 snti92 锁定 深度 2 层，且帧率 81 fps；并温度 82 °C，频率分频 86，且用例 7 条，电流 514 mA 并回写 性能基线。 核对 snti92 在性能基线审查中记录 采样率 122 kHz，掩码 0xFAC9，同时功率 1363 mW，同时用例 82 个；分辨率 x480，误差 179 %。
+核对 snti92 复跑最小复现检查，输出种子 79730，同时耗时 442 ms、误差 150 ppm，且超时 1003 ms。口径 snti92 锁定深度 2 层，且帧率 81 fps；并温度 82 °C，频率分频 86，且用例 7 条，电流 514 mA 并回写性能基线。核对 snti92 在性能基线审查中记录采样率 122 kHz，掩码 0xFAC9，同时功率 1363 mW，同时用例 82 个；分辨率 x480，误差 179 %。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010D6 / 24 MHz / 224 ms / 3.2 V / 68% / 278 KB / 48 kHz / 16 bit / R08-D05 / E0668 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010D6 / 24 MHz / 224 ms / 3.2 V / 68% / 278 KB / 48 kHz / 16 bit / E0668 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（snti92）
 
-比对 snti92 对照 输入边界 与 Sanitizer，固化 芯片 STM32G4 170 MHz，同时队列 21 条、版本 v6.8.1，同时端口 :8080，且深度 9 层；另功率 1401 mW。 针对回滚步骤场景，登记 snti92 复算 采样率 153 Hz；另帧率 65 fps，步长 1574 KB / 依赖 30 个，同时校验 0x775F，同时覆盖率 96 %；地址 0x5000EBAC。 在帧缓冲对齐步骤中，比对 snti92 先固定 偏移 0x04A3，误报率 19 % | 版本 v9.6.6，误差 70 ppm；样本 755 份；并发 32 线程 再登记 修复回归。
+比对 snti92 对照输入边界与 Sanitizer，固化芯片 STM32G4 170 MHz，同时队列 21 条、版本 v6.8.1，同时端口 :8080，且深度 9 层；另功率 1401 mW。针对回滚步骤场景，登记 snti92 复算采样率 153 Hz；另帧率 65 fps，步长 1574 KB / 依赖 30 个，同时校验 0x775F，同时覆盖率 96 %；地址 0x5000EBAC。在帧缓冲对齐步骤中，比对 snti92 先固定偏移 0x04A3，误报率 19 % | 版本 v9.6.6，误差 70 ppm；样本 755 份；并发 32 线程再登记修复回归。
 
-拆解 snti92 将 测试断言、上下文打包 与 行号 696 L；另帧率 98 fps；电流 1563 mA、温度 26 °C；偏移 0x05B1 并列比对。 围绕 权限范围 与 日志切片，归档 snti92 留档 覆盖率 65 % / 频率分频 23，深度 4 级；超时 1272 ms；误报率 18 %。 溯源 snti92 围绕 性能基线 与 二分定位 核对：耗时 380 ms；温度 43 °C，且掩码 0xC435 | 版本 v6.0.3，深度 9 级。
+拆解 snti92 将测试断言、上下文打包与行号 696 L；另帧率 98 fps；电流 1563 mA、温度 26 °C；偏移 0x05B1 并列比对。围绕权限范围与日志切片，归档 snti92 留档覆盖率 65 % / 频率分频 23，深度 4 级；超时 1272 ms；误报率 18 %。溯源 snti92 围绕性能基线与二分定位核对：耗时 380 ms；温度 43 °C，且掩码 0xC435 | 版本 v6.0.3，深度 9 级。
 
-基线 snti92 锁定 并发 15 线程，误报率 1 %、行号 571 L / 步长 2687 B，电压 16.1 V | 耗时 266 ms 并回写 兼容接口。 样例 snti92 复跑 修复回归 检查，输出 偏移 0x02E9；另重试 1 轮，阈值 91 %；温度 87 °C；并分辨率 x800；端口 :8080；并总线 SPI。
+基线 snti92 锁定并发 15 线程，误报率 1 %、行号 571 L / 步长 2687 B，电压 16.1 V | 耗时 266 ms 并回写兼容接口。样例 snti92 复跑修复回归检查，输出偏移 0x02E9；另重试 1 轮，阈值 91 %；温度 87 °C；并分辨率 x800；端口 :8080；并总线 SPI。
 
 - 主题「边缘 AI 推理异常 · 修复与回归验证」属于AI 辅助调试模块，记录号 D05-N025，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 40 条（D05-N025 / 样本 74 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 40 条、阈值 61% 与超时 910 ms，所有数字仅用于复算基线（D05-N025 / 样本 91 / 阈值 88% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（snti92）
 
-- R08 原位补强原页：[r01-004-core-dump.md](r01-004-core-dump.md)
-- 同模块 R08 关联页（D05-N014）：[r08-014-display-pipeline-context-pack.md](r08-014-display-pipeline-context-pack.md)
+- 同模块关联页（D05-N014）：[r08-014-display-pipeline-context-pack.md](r08-014-display-pipeline-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（snti92）
@@ -176,3 +174,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：边缘 AI 推理异常的调试上下文打包](./r08-024-edge-ai-infer-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：最小复现——回归风险与验收证据](./r08-deepen-001-refactor-regression-min-repro.md)

@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：SBOM 与供应链"
-description: "SBOM 与供应链：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "sbom"]
+description: "SBOM 与供应链：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sbom"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：SBOM 与供应链
 
-样例 fluq05：校验 0xE049，电压 2.0 V，样本 60 条，时钟 226 MHz，功率 352 mW。 归档 fluq05：阈值 64 %，温度 79 °C，偏移 0x200E，校验 0x2E70，总线 I2C；主题 SBOM 与供应链。 示例 fluq05：步长 20 B，重试 7 次，偏移 0x200E，电压 3.4 V。
+样例 fluq05：校验 0xE049，电压 2.0 V，样本 60 条，时钟 226 MHz，功率 352 mW。归档 fluq05：阈值 64 %，温度 79 °C，偏移 0x200E，校验 0x2E70，总线 I2C；主题 SBOM 与供应链。示例 fluq05：步长 20 B，重试 7 次，偏移 0x200E，电压 3.4 V。
 
 ## 适用范围与核验口径（exrgbt）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 fluq05：温度 94 °C；校验 0xCF0D；偏移 0x200E；总线 I2C；电流 393 mA。 示例 fluq05：偏移 0x2B79；阈值 61 %；功率 859 mW；总线 CAN。 配置 fluq05：温度 20 °C；时钟 163 MHz；接口 GPIO；电流 592 mA；掩码 0x0BF7；阈值 60 %。
+基线 fluq05：温度 94 °C；校验 0xCF0D；偏移 0x200E；总线 I2C；电流 393 mA。示例 fluq05：偏移 0x2B79；阈值 61 %；功率 859 mW；总线 CAN。配置 fluq05：温度 20 °C；时钟 163 MHz；接口 GPIO；电流 592 mA；掩码 0x0BF7；阈值 60 %。
 
 ## 核心要点（8 条）（exrgbt）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-006） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -18` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-006） |
 
-样例 fluq05：电压 3.4 V；重试 8 轮；时钟 102 MHz；功率 246 mW；掩码 0x0BF7；样本 48 条。 核对 fluq05：掩码 0x9D44；时钟 176 MHz；接口 GPIO；电流 151 mA。 样例 fluq05：接口 GPIO；掩码 0xC466；校验 0x8A25；偏移 0xF006；功率 690 mW；超时 214 ms。
+样例 fluq05：电压 3.4 V；重试 8 轮；时钟 102 MHz；功率 246 mW；掩码 0x0BF7；样本 48 条。核对 fluq05：掩码 0x9D44；时钟 176 MHz；接口 GPIO；电流 151 mA。样例 fluq05：接口 GPIO；掩码 0xC466；校验 0x8A25；偏移 0xF006；功率 690 mW；超时 214 ms。
 
 ```bash
 # 主题：SBOM 与供应链（D13-new-006）
@@ -142,27 +141,31 @@ assert redact("password=secret8") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030F2 / 40 MHz / 252 ms / 3.4 V / 71% / 306 KB / R06-D13 / E0986 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030F2 / 40 MHz / 252 ms / 3.4 V / 71% / 306 KB / E0986 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（exrgbt）
 
-验收 fluq05：频率 154 kHz，重试 6 次，总线 ADC，样本 33 组。 复核 fluq05：步长 59 KB，电压 2.4 V，功率 82 mW，时钟 200 MHz，超时 359 ms，频率 522 kHz。 示例 fluq05：时钟 238 MHz；阈值 86 %；频率 16 kHz；电压 2.4 V；偏移 0xE1F2；命令 gitleaks detect --source .。
+验收 fluq05：频率 154 kHz，重试 6 次，总线 ADC，样本 33 组。复核 fluq05：步长 59 KB，电压 2.4 V，功率 82 mW，时钟 200 MHz，超时 359 ms，频率 522 kHz。示例 fluq05：时钟 238 MHz；阈值 86 %；频率 16 kHz；电压 2.4 V；偏移 0xE1F2；命令 gitleaks detect --source .。
 
-基线 fluq05：温度 40 °C，频率 603 kHz，超时 276 ms，掩码 0x6084，步长 3 KB。 复核 fluq05：校验 0xE049，时钟 106 MHz，重试 2 轮，样本 60 组，电流 498 mA。 跟踪 fluq05：超时 294 ms，样本 70 条，功率 822 mW，步长 61 KB。
+基线 fluq05：温度 40 °C，频率 603 kHz，超时 276 ms，掩码 0x6084，步长 3 KB。复核 fluq05：校验 0xE049，时钟 106 MHz，重试 2 轮，样本 60 组，电流 498 mA。跟踪 fluq05：超时 294 ms，样本 70 条，功率 822 mW，步长 61 KB。
 
-配置 fluq05：掩码 0x9D44，总线 UART，步长 18 B，频率 195 kHz，阈值 72 %。 示例 fluq05：重试 2 次；超时 362 ms；频率 198 kHz；接口 DMA；总线 UART。 核对 fluq05：校验 0xE049，超时 565 ms，掩码 0x92D7，总线 CAN，重试 3 次。 口径 fluq05：步长 21 KB，总线 SPI，样本 69 组，电流 604 mA，校验 0x07E7，温度 39 °C。 核对 fluq05：时钟 12 MHz；偏移 0x5B41；电流 739 mA；频率 154 kHz。
+配置 fluq05：掩码 0x9D44，总线 UART，步长 18 B，频率 195 kHz，阈值 72 %。示例 fluq05：重试 2 次；超时 362 ms；频率 198 kHz；接口 DMA；总线 UART。核对 fluq05：校验 0xE049，超时 565 ms，掩码 0x92D7，总线 CAN，重试 3 次。口径 fluq05：步长 21 KB，总线 SPI，样本 69 组，电流 604 mA，校验 0x07E7，温度 39 °C。核对 fluq05：时钟 12 MHz；偏移 0x5B41；电流 739 mA；频率 154 kHz。
 
 ## 关联阅读（exrgbt）
 
-- R06 配套深化页：[r06-deepen-006-sbom-supply-chain.md](r06-deepen-006-sbom-supply-chain.md)
-- 同模块 R06 关联页（D13-new-009）：[r06-009-cloud-dpa.md](r06-009-cloud-dpa.md)
+- 配套深化页：[r06-deepen-006-sbom-supply-chain.md](r06-deepen-006-sbom-supply-chain.md)
+- 同模块关联页（D13-new-009）：[r06-009-cloud-dpa.md](r06-009-cloud-dpa.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（exrgbt）
 
-样例 fluq05：频率 452 kHz；样本 74 条；电压 1.9 V；总线 CAN；接口 DMA；阈值 70 %。 复核 fluq05：掩码 0x9D44；阈值 65 %；频率 479 kHz；电压 3.2 V。 口径 fluq05：超时 515 ms；偏移 0x5B41；校验 0x8A25；时钟 26 MHz。 样例 fluq05：电压 3.6 V、样本 67 组、时钟 210 MHz、阈值 88 %。 提醒 fluq05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「SBOM 与供应链」记录不符以官方最新页面为准。 核对 fluq05：记录 D13-new-006 的主题为「SBOM 与供应链」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+样例 fluq05：频率 452 kHz；样本 74 条；电压 1.9 V；总线 CAN；接口 DMA；阈值 70 %。复核 fluq05：掩码 0x9D44；阈值 65 %；频率 479 kHz；电压 3.2 V。口径 fluq05：超时 515 ms；偏移 0x5B41；校验 0x8A25；时钟 26 MHz。样例 fluq05：电压 3.6 V、样本 67 组、时钟 210 MHz、阈值 88 %。提醒 fluq05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「SBOM 与供应链」记录不符以官方最新页面为准。核对 fluq05：记录 D13-new-006 的主题为「SBOM 与供应链」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - REUSE 规范：[https://reuse.software/](https://reuse.software/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：MCP 最小权限](./r06-005-mcp-min-permission.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：审计日志留存](./r06-007-audit-log-retention.md)

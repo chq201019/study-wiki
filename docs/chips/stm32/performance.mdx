@@ -1,13 +1,7 @@
 ---
 category: chips
-deepened_batch: CH-03
-deepened_from: chips/stm32/performance.mdx
-deepened_in: 第2层R08
 description: 用 DWT 精确测耗时、优化级别怎么选、查表与定点运算的实测收益、Flash 等待周期和预取的影响、减小固件体积的六种手段。
 id: performance
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sidebar_position: 12
 sources:
 - Raspberry Pi RP2040 / RP2350 Datasheet and SDK Documentation
@@ -29,17 +23,13 @@ tags:
 - chips
 - ch-03
 - 基座与快速上手
-- r04
 - 模拟电源电机电池
 - power
 - pwm
 - adc
 - inplace
-- r06
 - RTOS并发调度
 - rtos-kernel
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/display
 - display
@@ -58,13 +48,9 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「性能基线与实测」对《12 性能优化与代码尺寸》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-CH-03-056）。
 
-> **第 2 层 R06 深化说明**：围绕「勘误与实时性限制」对《12 性能优化与代码尺寸》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-CH-03-056）。
 
-> **第 2 层 R04 深化说明**：围绕「稳压器/PMIC 配置」对《12 性能优化与代码尺寸》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-CH-03-060）。
 
-> **第 2 层 R01 深化说明**：围绕「中断控制器与优先级」对《12 性能优化与代码尺寸》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 12 性能优化与代码尺寸
 
@@ -368,7 +354,7 @@ void uart_put_u32(uint32_t v)
 
 **⑥ 减少函数调用**（`static inline`）
 
-**⑦ 最后才动优化级别**——`-O2` → `-O3` 的收益通常小于前六项
+**⑦ 最后才动优化级别**—`-O2` → `-O3` 的收益通常小于前六项
 :::
 
 :::warning[不要过早优化]
@@ -445,16 +431,15 @@ memcpy(&u, &f, sizeof(u));         /* ✅ 编译器会优化成一条指令 */
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《12 性能优化与代码尺寸》** 的 **中断控制器与优先级**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「RP2040 与 RP2350 芯片导览」（CH-03，基座与快速上手），平台前提为 RP2040/RP2350 SDK 与 Pico 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「RP2040 与 RP2350 芯片导览」（CH-03，基座与快速上手），平台前提为 RP2040/RP2350 SDK 与 Pico 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：中断控制器与优先级的结论与适用边界
 
-中断系统要规划优先级分组、抢占优先级与子优先级，明确哪些中断可嵌套、哪些必须快速返回，共享中断标志需在服务程序内逐个确认并清除。 在「《12 性能优化与代码尺寸》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+中断系统要规划优先级分组、抢占优先级与子优先级，明确哪些中断可嵌套、哪些必须快速返回，共享中断标志需在服务程序内逐个确认并清除。在「《12 性能优化与代码尺寸》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-把《12 性能优化与代码尺寸》的中断控制器与优先级落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。 本文以「中断控制器与优先级」为主线，结合 CH-03 的主题「RP2040 与 RP2350 芯片导览」给出可复现步骤、参数对照表和常见误区。
+把《12 性能优化与代码尺寸》的中断控制器与优先级落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。本文以「中断控制器与优先级」为主线，结合 CH-03 的主题「RP2040 与 RP2350 芯片导览」给出可复现步骤、参数对照表和常见误区。
 
 遇到疑似芯片问题时，先排除供电、复位、时钟、焊接与配置五类常见外因，再查勘误表与状态寄存器，避免直接判定芯片损坏。
 
@@ -462,7 +447,7 @@ memcpy(&u, &f, sizeof(u));         /* ✅ 编译器会优化成一条指令 */
 
 中断系统要规划优先级分组、抢占优先级与子优先级，明确哪些中断可嵌套、哪些必须快速返回，共享中断标志需在服务程序内逐个确认并清除。
 
-从《12 性能优化与代码尺寸》的规格来看，关键事实包括：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；在 72MHz 的 F103 上，很多人以为慢的地方其实只要几微秒，真正慢的地方（比如 printf 里的浮点格式化）却被忽略了。这些参数在「中断控制器与优先级」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《12 性能优化与代码尺寸》的规格来看，关键事实包括：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；在 72MHz 的 F103 上，很多人以为慢的地方其实只要几微秒，真正慢的地方（比如 printf 里的浮点格式化）却被忽略了。这些参数在「中断控制器与优先级」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 启动与烧录前核对 BOOT 引脚、复位电路、调试口连接与 Flash 保护状态，先烧录官方最小例程验证工具链和硬件，再逐步加入业务代码。
 
@@ -470,7 +455,7 @@ ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过�
 
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
-| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲 | 查手册并记录版本与页码 |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标：能测出代码到底多慢，知道优化往哪儿使劲 | 查手册并记录版本与页码 |
 | 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | "我觉得这段慢" 是最常见的错误出发点 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 中断控制器与优先级相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | CH-03 主题：基座与快速上手 | 对照清单复核与归档 |
@@ -480,7 +465,7 @@ ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过�
 以下步骤适用于《12 性能优化与代码尺寸》的中断控制器与优先级落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
 
 1. 明确边界：围绕《12 性能优化与代码尺寸》列出本次中断控制器与优先级的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
-2. 核对资料：对照官方手册确认「本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+2. 核对资料：对照官方手册确认「本课目标：能测出代码到底多慢，知道优化往哪儿使劲」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
 3. 搭建最小基线：仅保留《12 性能优化与代码尺寸》完成中断控制器与优先级所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
 4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
 5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
@@ -495,7 +480,7 @@ cmake --build build
 picotool load -x build/app.uf2 && picotool reboot
 ```
 
-具体做法是把本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。 特别要确认 `本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+具体做法是把本课目标：能测出代码到底多慢，知道优化往哪儿使劲转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。特别要确认 `本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 配置外设遵循时钟使能、引脚复用、参数设置、中断配置、最后使能的顺序，寄存器写操作用读改写保留保留位，并记录关键值对应的手册章节。
 
@@ -522,12 +507,12 @@ picotool load -x build/app.uf2 && picotool reboot
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《12 性能优化与代码尺寸》 参数 | 本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 中断控制器与优先级 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《12 性能优化与代码尺寸》 参数 | 本课目标：能测出代码到底多慢，知道优化往哪儿使劲在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 中断控制器与优先级实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
-把本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。
+把本课目标：能测出代码到底多慢，知道优化往哪儿使劲写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。
 
 低功耗设计要逐项关闭未用外设时钟与电源域，配置唤醒源并实测各睡眠模式电流，注意调试器连接和 GPIO 悬空会显著增加静态功耗。
 
@@ -557,7 +542,7 @@ picotool load -x build/app.uf2 && picotool reboot
 
 - [ ] 已确认《12 性能优化与代码尺寸》的适用型号、修订版、供电与电平条件，并记录资料来源。
 - [ ] 已完成中断控制器与优先级所需的最小系统/最小工程验证，基础日志或波形正常。
-- [ ] 已核对「本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已核对「本课目标：能测出代码到底多慢，知道优化往哪儿使劲」与当前硬件/软件配置一致，无引脚复用或资源冲突。
 - [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
 - [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
 - [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
@@ -574,79 +559,78 @@ picotool load -x build/app.uf2 && picotool reboot
 - [辐射射频测试：测量与验证方法（复盘）](/docs/hardware/r01-hw07-rf-antenna/149-obj16-asp14)（硬件开发·HW-07）
 - [从面包板到 PCB](/docs/course/l1-hardware/04-pcb-basics)（课程路线·CR-01）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：定时器与 PWM：封装引脚与散热（对照）](/docs/chips/ch-03-deepen/003-shenhua-obj16-asp20)
-- [深化：时钟与复位：定时器与PWM输出（实战）](/docs/chips/ch-03-deepen/007-shenhua-obj08-asp13)
-- [深化：USB 控制器：GPIO与引脚复用（进阶）](/docs/chips/ch-03-deepen/011-shenhua-obj07-asp06)
-- [深化：DMA 控制器：GPIO与引脚复用](/docs/chips/ch-03-deepen/015-shenhua-obj15-asp06)
-
----
-
-### R03 独立深化页互链
-
-- [深化：RP2040 时钟与波特率误差：DMA通道与请求映射（低功耗）](/docs/chips/r03-ch-03-deepen/r03-deepen-ch-03-007)
-
+- [定时器与 PWM：封装引脚与散热（对照）](/docs/chips/ch-03-deepen/003-shenhua-obj16-asp20)
+- [时钟与复位：定时器与PWM输出（实战）](/docs/chips/ch-03-deepen/007-shenhua-obj08-asp13)
+- [USB 控制器：GPIO与引脚复用（进阶）](/docs/chips/ch-03-deepen/011-shenhua-obj07-asp06)
+- [DMA 控制器：GPIO与引脚复用](/docs/chips/ch-03-deepen/015-shenhua-obj15-asp06)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 本页速览：围绕 **《12 性能优化与代码尺寸》** 的 **稳压器/PMIC 配置**，以记录号 R04-CH-03-060 固定 CH-03 主题，所有示例值标注数值口径与适用条件。
+- [RP2040 时钟与波特率误差：DMA通道与请求映射（低功耗）](/docs/chips/r03-ch-03-deepen/r03-deepen-ch-03-007)
+
+
+---
+
+
+> 本页速览：围绕 **《12 性能优化与代码尺寸》** 的 **稳压器/PMIC 配置**，以记录号固定 CH-03 主题，所有示例值标注数值口径与适用条件。
 
 ## 知识点 1：《12 性能优化与代码尺寸》的稳压器/PMIC 配置：安全适用条件
 
-如果只保留一条关于 《12 性能优化与代码尺寸》 的结论，R04-CH-03-060 认为是先把 VBUS/5V 的物理条件量清楚，再读回 CLOCKS_CLK_ADC_CTRL，不要直接在软件里反复改参数。开始 《12 性能优化与代码尺寸》 的 稳压器/PMIC 配置 之前，R04-CH-03-060 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。
+如果只保留一条关于 《12 性能优化与代码尺寸》 的结论，认为是先把 VBUS/5V 的物理条件量清楚，再读回 CLOCKS_CLK_ADC_CTRL，不要直接在软件里反复改参数。开始 《12 性能优化与代码尺寸》 的稳压器/PMIC 配置之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。
 
-记录号 R04-CH-03-060 中，本页对象「《12 性能优化与代码尺寸》」在 CH-03 的关键约束为：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-CH-03-060 将主题 电源与保护 与 安全 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《12 性能优化与代码尺寸》」在 CH-03 的关键约束为：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与安全模式绑定，所有结论都带适用条件。
 
 - 适用对象：《12 性能优化与代码尺寸》（CH-03 / 电源与保护）。
 - 目标模式：安全；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：VBUS/5V 波形、CLOCKS_CLK_ADC_CTRL 读回与 83.1% 效率/误差目标同时成立（R04-CH-03-060）。
+- 核心判据：VBUS/5V 波形、CLOCKS_CLK_ADC_CTRL 读回与 83.1% 效率/误差目标同时成立。
 
-下表把 R04-CH-03-060 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《12 性能优化与代码尺寸》（CH-03）：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《12 性能优化与代码尺寸》（CH-03）：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 24 V 输入转 1.8 V/3 A，开关 1200 kHz，纹波 30 mVpp，目标效率 83.1% |
 | F3 寄存器/配置 | CLOCKS_CLK_ADC_CTRL 与 PWM_EN；接口调用 pwm_set_clkdiv / pwm_set_enabled |
 | F4 引脚/通道 | VBUS/5V；中断/事件 IO_IRQ_BANK0 |
 | F5 异常与边界 | PICO_ERROR_INVALID_ARG；PICO_ERROR_GENERIC |
 | F6 公式/判据 | η=Pout/Pin，输出 5.4 W；若效率 83.1%，输入约 6.5 W，损耗 1.1 W |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + 示波器；记录号 R04-CH-03-060 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + 示波器；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：从CLOCKS_CLK_ADC_CTRL看《12 性能优化与代码尺寸》的稳压器/PMIC 配置
 
-在 安全 场景，R04-CH-03-060 还把 《12 性能优化与代码尺寸》 的 稳压器/PMIC 配置 与温度联系起来：环境 25°C 下效率约 83.1%，温升 23°C 会改变基准与采样电阻。对于 《12 性能优化与代码尺寸》，R04-CH-03-060 提醒模式与量程是两件事：pwm_set_clkdiv 的配置参数需与 VBUS/5V 的硬件分压/增益匹配，否则满量程会被误判。
+在安全场景，还把 《12 性能优化与代码尺寸》 的稳压器/PMIC 配置与温度联系起来：环境 25°C 下效率约 83.1%，温升 23°C 会改变基准与采样电阻。对于 《12 性能优化与代码尺寸》，提醒模式与量程是两件事：pwm_set_clkdiv 的配置参数需与 VBUS/5V 的硬件分压/增益匹配，否则满量程会被误判。
 
-平台事实（R04-CH-03-060）：Pico 板载 RT6150 Buck-Boost 将 1.8–5.5 V 输入转换为 3.3 V；VSYS 经 3:1 分压送到 GP29/ADC3，可估算电池电压。本页对象 《12 性能优化与代码尺寸》（R04-CH-03-060）的 稳压器/PMIC 配置 因此必须同时核对 VBUS/5V、CLOCKS_CLK_ADC_CTRL 与 PWM_EN 的实测/读回条件。
+平台事实：Pico 板载 RT6150 Buck-Boost 将 1.8–5.5 V 输入转换为 3.3 V；VSYS 经 3:1 分压送到 GP29/ADC3，可估算电池电压。本页对象 《12 性能优化与代码尺寸》的稳压器/PMIC 配置因此必须同时核对 VBUS/5V、CLOCKS_CLK_ADC_CTRL 与 PWM_EN 的实测/读回条件。
 
-公式与口径（R04-CH-03-060）：电源与保护 的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 3：稳压器/PMIC 配置选型：《12 性能优化与代码尺寸》的替代与边界
 
-对照实验 R04-CH-03-060 显示，《12 性能优化与代码尺寸》 在 20 kHz 与 1.8 V 参考下的表现优于通用轮询方案，但占用 CLOCKS_CLK_ADC_CTRL 与 VBUS/5V 资源。从物料与维护角度，R04-CH-03-060 建议把 《12 性能优化与代码尺寸》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+对照实验显示，《12 性能优化与代码尺寸》 在 20 kHz 与 1.8 V 参考下的表现优于通用轮询方案，但占用 CLOCKS_CLK_ADC_CTRL 与 VBUS/5V 资源。从物料与维护角度，建议把 《12 性能优化与代码尺寸》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
-R04-CH-03-060 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-CH-03-060） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pwm_set_clkdiv + VBUS/5V | Pico SDK + CMake/Ninja + picotool + 示波器 验证 |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pwm_set_clkdiv + VBUS/5V | Pico SDK + CMake/Ninja + picotool + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | CLOCKS_CLK_ADC_CTRL、IO_IRQ_BANK0 与 pwm_set_enabled 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-CH-03-060）：本页所引 Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 VBUS/5V 后，R04-CH-03-060 要求用同一组 1.8 V / 20 kHz / 20 kSPS 用例重跑，确认 pwm_set_clkdiv 行为与 PICO_ERROR_INVALID_ARG 处理不变。
+版本与兼容提醒：本页所引 Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 VBUS/5V 后，要求用同一组 1.8 V / 20 kHz / 20 kSPS 用例重跑，确认 pwm_set_clkdiv 行为与 PICO_ERROR_INVALID_ARG 处理不变。
 
 ## 知识点 4：《12 性能优化与代码尺寸》的稳压器/PMIC 配置数据表与误差
 
-在 R04-CH-03-060 的 安全 实测卡里，《12 性能优化与代码尺寸》 的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。在 R04-CH-03-060 的台架记录中，《12 性能优化与代码尺寸》 的 稳压器/PMIC 配置 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
+在的安全实测卡里，《12 性能优化与代码尺寸》 的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。在的台架记录中，《12 性能优化与代码尺寸》 的稳压器/PMIC 配置同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
 
-R04-CH-03-060 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-CH-03-060） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 24 V → 1.8 V/3 A | Pout=5.4 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 83.1% | Pin≈6.5 W，损耗≈1.1 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -654,124 +638,123 @@ R04-CH-03-060 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤23°C | 过温 105°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-CH-03-060）：calculated。本页表格中的期望值按 CH-03 对象说明与公式计算，在 R04-CH-03-060 中实际测试需在 24 V 输入、3 A 负载、25±2°C 环境下用 Pico SDK + CMake/Ninja + picotool + 示波器 复核；若 R04-CH-03-060 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：calculated。本页表格中的期望值按 CH-03 对象说明与公式计算，在中实际测试需在 24 V 输入、3 A 负载、25±2°C 环境下用 Pico SDK + CMake/Ninja + picotool + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 5：稳压器/PMIC 配置最终检查：《12 性能优化与代码尺寸》
 
-量产前复核 《12 性能优化与代码尺寸》，R04-CH-03-060 建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。在 R04-CH-03-060 的最终归档中，《12 性能优化与代码尺寸》 的 稳压器/PMIC 配置 必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
+量产前复核 《12 性能优化与代码尺寸》，建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。在的最终归档中，《12 性能优化与代码尺寸》 的稳压器/PMIC 配置必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
 
-R04-CH-03-060 交付前逐项勾选：
-- [ ] 确认 《12 性能优化与代码尺寸》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + 示波器）与记录号 R04-CH-03-060 已归档。
-- [ ] 核对 R04-CH-03-060 的 VBUS/5V 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《12 性能优化与代码尺寸》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + 示波器）与记录号已归档。
+- [ ] 核对的 VBUS/5V 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 CLOCKS_CLK_ADC_CTRL 与 PWM_EN，确认 pwm_set_clkdiv 调用成功且无 PICO_ERROR_INVALID_ARG。
-- [ ] 用示波器/万用表实测 R04-CH-03-060 的 20 kHz、50%、500 ns 死区与 30 mVpp 纹波条件。
-- [ ] 完成 安全 边界测试：24 V 拉偏、3 A 负载、105°C 过温与 PICO_ERROR_GENERIC 注入。
-- [ ] 保存 R04-CH-03-060 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/万用表实测的 20 kHz、50%、500 ns 死区与 30 mVpp 纹波条件。
+- [ ] 完成安全边界测试：24 V 拉偏、3 A 负载、105°C 过温与 PICO_ERROR_GENERIC 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-CH-03-060）：Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《12 性能优化与代码尺寸》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
+资料与版本口径：Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《12 性能优化与代码尺寸》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
 
 ## 知识点 6：《12 性能优化与代码尺寸》故障树与稳压器/PMIC 配置错误码
 
-排查 《12 性能优化与代码尺寸》 的 稳压器/PMIC 配置 时，R04-CH-03-060 首先核对 PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 的出现条件，而不是直接更换芯片或模块。处理 《12 性能优化与代码尺寸》 的 稳压器/PMIC 配置 故障时，R04-CH-03-060 要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。
+排查 《12 性能优化与代码尺寸》 的稳压器/PMIC 配置时，首先核对 PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 的出现条件，而不是直接更换芯片或模块。处理 《12 性能优化与代码尺寸》 的稳压器/PMIC 配置故障时，要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。
 
-R04-CH-03-060 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-CH-03-060） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | VBUS/5V 复用、时钟门控、CLOCKS_CLK_ADC_CTRL 未使能 | 读回 CLOCKS_CLK_ADC_CTRL 与 PWM_EN，量供电 24 V | 按初始化顺序修复并回归 |
 | PICO_ERROR_INVALID_ARG | 标志未清/模式不匹配/外围过载 | 查 IO_IRQ_BANK0 计数与 VBUS/5V 波形 | 清标志、降额或重配 |
 | PICO_ERROR_GENERIC | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 23°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-CH-03-060）：至少覆盖 24 V ±10%、1.8 V 负载 3 A、环境 25°C 至 105°C、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 两类异常；每次只改一个变量，并把修复前后 VBUS/5V 波形与 CLOCKS_CLK_ADC_CTRL 读回写入复盘表。
+边界条件：至少覆盖 24 V ±10%、1.8 V 负载 3 A、环境 25°C 至 105°C、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 两类异常；每次只改一个变量，并把修复前后 VBUS/5V 波形与 CLOCKS_CLK_ADC_CTRL 读回写入复盘表。
 
 ## 知识点 7：可复现步骤：《12 性能优化与代码尺寸》的稳压器/PMIC 配置
 
-代码层面按 RP2040/RP2350 Pico SDK 2.1.x 的 pwm_set_clkdiv 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑（R04-CH-03-060）。接线前在 R04-CH-03-060 中用万用表确认 24 V 电源极性、共地与 VBUS/5V 无短路，再上电执行 pwm_set_clkdiv 初始化。
+代码层面按 RP2040/RP2350 Pico SDK 2.1.x 的 pwm_set_clkdiv 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑。接线前在中用万用表确认 24 V 电源极性、共地与 VBUS/5V 无短路，再上电执行 pwm_set_clkdiv 初始化。
 
-可复现步骤（R04-CH-03-060）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + 示波器）版本与目标型号，记录 R04-CH-03-060 的 CH-03 基线。
+可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + 示波器）版本与目标型号，记录的 CH-03 基线。
 2. 核对 VBUS/5V 的复用、外围分压/上拉与共地，先测 24 V 输入与 1.8 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 CLOCKS_CLK_ADC_CTRL、PWM_EN，调用 pwm_set_clkdiv 并立即读回。
-4. 以 20 kHz / 20 kSPS 条件触发测试，保存 VBUS/5V 波形与 pwm_set_enabled 输出，按 R04-CH-03-060 记录偏差。
-5. 注入 PICO_ERROR_INVALID_ARG 对应异常，确认 IO_IRQ_BANK0 计数、保护动作与恢复时间符合本页故障树（R04-CH-03-060）。
+4. 以 20 kHz / 20 kSPS 条件触发测试，保存 VBUS/5V 波形与 pwm_set_enabled 输出，按记录偏差。
+5. 注入 PICO_ERROR_INVALID_ARG 对应异常，确认 IO_IRQ_BANK0 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-CH-03-060，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```bash
-# R04-CH-03-060 | 《12 性能优化与代码尺寸》 | 24V->1.8V/3A | 1200 kHz
+#  | 《12 性能优化与代码尺寸》 | 24V->1.8V/3A | 1200 kHz
 python3 -c "
 vin, vout, iout, eff = 24, 1.8, 3, 83.1
 pin = vout * iout / (eff / 100.0)
-print('R04-CH-03-060', 'pout_W', round(vout*iout, 2), 'pin_W', round(pin, 2), 'loss_W', round(pin-vout*iout, 2))
+print('', 'pout_W', round(vout*iout, 2), 'pin_W', round(pin, 2), 'loss_W', round(pin-vout*iout, 2))
 print('check CLOCKS_CLK_ADC_CTRL / PWM_EN; ripple target < 30 mVpp')
 "
 # PICO_ERROR_INVALID_ARG: 检查 VBUS/5V 分压与 3.3 V 供电
 ```
 
-配套台架检查命令（R04-CH-03-060，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-CH-03-060 台架检查：《12 性能优化与代码尺寸》 / 稳压器/PMIC 配置
+#  台架检查：《12 性能优化与代码尺寸》 / 稳压器/PMIC 配置
 # 期望：VBUS/5V 满足 1.8 V 参考、20 kHz / 20 kSPS 条件，CLOCKS_CLK_ADC_CTRL 读回与写入一致
 # 若失败：先查 PWM_EN 状态位、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC，再记录输入 24 V / 负载 3 A
-echo "case=R04-CH-03-060 batch=CH-03 topic=power pin=VBUS/5V tool=Pico SDK + CMake/Ninja + picotool + 示波器"
+echo "case= batch=CH-03 topic=power pin=VBUS/5V tool=Pico SDK + CMake/Ninja + picotool + 示波器"
 ```
 
 
-案例记录 R04-CH-03-060：在某次 安全 验证中，《12 性能优化与代码尺寸》 出现“PICO_ERROR_INVALID_ARG”。在 R04-CH-03-060 现场，工程师先测量 24 V 供电与 VBUS/5V 对地阻抗，再用 Pico SDK + CMake/Ninja + picotool + 示波器 观察 IO_IRQ_BANK0 是否有边沿/错误帧，随后读回 CLOCKS_CLK_ADC_CTRL 发现目标位未按预期生效。该 R04-CH-03-060 案例的根因是初始化顺序与 pwm_set_clkdiv 的调用时机冲突；修正后恢复到 20 kHz/50% 设定，误差降至容差内，温升 23°C。
+案例记录：在某次安全验证中，《12 性能优化与代码尺寸》 出现“PICO_ERROR_INVALID_ARG”。在现场，工程师先测量 24 V 供电与 VBUS/5V 对地阻抗，再用 Pico SDK + CMake/Ninja + picotool + 示波器观察 IO_IRQ_BANK0 是否有边沿/错误帧，随后读回 CLOCKS_CLK_ADC_CTRL 发现目标位未按预期生效。该案例的根因是初始化顺序与 pwm_set_clkdiv 的调用时机冲突；修正后恢复到 20 kHz/50% 设定，误差降至容差内，温升 23°C。
 
-## 交叉链接（R04-CH-03-060）
+## 交叉链接
 
-以下链接用于把 R04-CH-03-060 中的 《12 性能优化与代码尺寸》 与 稳压器/PMIC 配置 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《12 性能优化与代码尺寸》 与稳压器/PMIC 配置放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
-- [深化：版本与工具链管理：验收自测与检查清单](/docs/quickstart/qs-05-deepen/010-shenhua-obj16-asp17)（快速上手 · QS-05）
-- [深化：SG90 舵机：测量与验证方法](/docs/hardware/hw-05-deepen/014-shenhua-obj10-asp14)（硬件开发 · HW-05）
+- [版本与工具链管理：验收自测与检查清单](/docs/quickstart/qs-05-deepen/010-shenhua-obj16-asp17)（快速上手 · QS-05）
+- [SG90 舵机：测量与验证方法](/docs/hardware/hw-05-deepen/014-shenhua-obj10-asp14)（硬件开发 · HW-05）
 - [C 定点 PID 实现：充电状态机与 CC/CV（量产）](/docs/software/r04-sw01-analog-motor-basics/090-battery-09-10-charge-state-machine)（软件编程 · SW-01）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：Pico W RP2040 + CYW43439：中断/DMA 与收发描述符（安全）](/docs/chips/r05-ch-03-deepen/r05-deepen-ch-03-010)
+- [Pico W RP2040 + CYW43439：中断/DMA 与收发描述符（安全）](/docs/chips/r05-ch-03-deepen/r05-deepen-ch-03-010)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 工程提醒：R06-CH-03-056 要求同时留存固件/SDK 版本、tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 设置与 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 设置与 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪的测量证据。
 
-## 知识点 1：R06-CH-03-056：《12 性能优化与代码尺寸》与勘误与实时性限制的边界
+## 知识点 1：《12 性能优化与代码尺寸》与勘误与实时性限制的边界
 
-对 《12 性能优化与代码尺寸》 的 勘误与实时性限制，R06-CH-03-056 先把 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 写进测试配置，再让日志与仪器共用同一时间基准。R06-CH-03-056 对 《12 性能优化与代码尺寸》 的验收条件固定为 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B，并绑定 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 与 2026-12-17 资料版本。
+对 《12 性能优化与代码尺寸》 的勘误与实时性限制，先把 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 写进测试配置，再让日志与仪器共用同一时间基准。对 《12 性能优化与代码尺寸》 的验收条件固定为 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B，并绑定 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 与 2026-12-17 资料版本。
 
-- 记录号：R06-CH-03-056；对象：《12 性能优化与代码尺寸》（CH-03 / RTOS 内核与任务）。
-- 关键约束：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《12 性能优化与代码尺寸》（CH-03 / RTOS 内核与任务）。
+- 关键约束：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：优先级；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
-- 核心判据：PA1/STACK_TP 波形、SysTick_LOAD 读回与 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB 同时成立（R06-CH-03-056）。
+- 核心判据：PA1/STACK_TP 波形、SysTick_LOAD 读回与 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB 同时成立。
 
-- R06-CH-03-056 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《12 性能优化与代码尺寸》（CH-03）：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《12 性能优化与代码尺寸》（CH-03）：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 200 Hz（5 ms）、最大优先级 7、当前任务优先级 3、栈 128 words（512 B）、堆余 24 KB |
 | F3 寄存器/配置 | SysTick_LOAD 与 SysTick_CTRL；接口调用 HAL_SuspendTick / HAL_ResumeTick |
 | F4 引脚/通道 | PA1/STACK_TP；中断/事件 PendSV_IRQn |
 | F5 异常与边界 | HAL_BUSY；HAL_ERROR |
 | F6 公式/判据 | tick 周期=1/200 s=5000 µs；栈余=128−48=80 words（320 B，62.5%）；堆余 24 KB |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-CH-03-056 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：示波器/逻辑分析仪下的《12 性能优化与代码尺寸》
 
-测量 《12 性能优化与代码尺寸》 的 勘误与实时性限制 前，R06-CH-03-056 先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。对 《12 性能优化与代码尺寸》 的 勘误与实时性限制 做 A/B 对照，R06-CH-03-056 保持 PA1/STACK_TP 与负载不变，只切换 SysTick_LOAD 配置并比较 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB。
+测量 《12 性能优化与代码尺寸》 的勘误与实时性限制前，先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。对 《12 性能优化与代码尺寸》 的勘误与实时性限制做 A/B 对照，保持 PA1/STACK_TP 与负载不变，只切换 SysTick_LOAD 配置并比较 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB。
 
-- R06-CH-03-056 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-CH-03-056） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 200 Hz / 5000 µs | tick 5 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 128 words（512 B） | 水位 48 words，余量 320 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -779,52 +762,52 @@ echo "case=R04-CH-03-060 batch=CH-03 topic=power pin=VBUS/5V tool=Pico SDK + CMa
 | 堆与分配 | 24 KB | 最低水位 ≥6 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | HAL_BUSY | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-CH-03-056 的数值口径为 calculated，在 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA1/STACK_TP 与 SysTick_CTRL。
+- 的数值口径为 calculated，在 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪复核；超差时按故障树核对 PA1/STACK_TP 与 SysTick_CTRL。
 
 ## 知识点 3：《12 性能优化与代码尺寸》的勘误与实时性限制边界与恢复
 
-处理 《12 性能优化与代码尺寸》 的 勘误与实时性限制 故障时，R06-CH-03-056 先设重试退避与保护阈值，避免反复复位掩盖真实问题。面对 《12 性能优化与代码尺寸》 的异常，R06-CH-03-056 按“供电 1.8 V→共地→PA1/STACK_TP→SysTick_LOAD→PendSV_IRQn→任务状态”六层排查。
+处理 《12 性能优化与代码尺寸》 的勘误与实时性限制故障时，先设重试退避与保护阈值，避免反复复位掩盖真实问题。面对 《12 性能优化与代码尺寸》 的异常，按“供电 1.8 V→共地→PA1/STACK_TP→SysTick_LOAD→PendSV_IRQn→任务状态”六层排查。
 
-- R06-CH-03-056 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-CH-03-056） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA1/STACK_TP 复用、时钟未起、SysTick_LOAD 未使能 | 读回 SysTick_LOAD 与 SysTick_CTRL，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | HAL_BUSY | 优先级/栈/超时配置或远端错误 | 查 PendSV_IRQn 计数、PA1/STACK_TP 波形与 HAL_SuspendTick 返回值 | 修正配置、栈大小或超时 |
 | HAL_ERROR | 负载过高/互斥竞争/时序抖动 | 记录 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-CH-03-056 的边界测试覆盖 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 与 HAL_BUSY / HAL_ERROR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 与 HAL_BUSY / HAL_ERROR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-CH-03-056）：1.8 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 HAL_BUSY 与 HAL_ERROR；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 HAL_BUSY 与 HAL_ERROR；修复前后写回复盘表。
 
 ## 知识点 4：机制拆解：勘误与实时性限制如何作用于《12 性能优化与代码尺寸》
 
-从误差预算看，R06-CH-03-056 将 《12 性能优化与代码尺寸》 的 勘误与实时性限制 分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。R06-CH-03-056 用公式把 《12 性能优化与代码尺寸》 的 勘误与实时性限制 落到数值：tick 周期=1/200 s=5000 µs；栈余=128−48=80 words（320 B，62.5%）；堆余 24 KB。
+从误差预算看，将 《12 性能优化与代码尺寸》 的勘误与实时性限制分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。用公式把 《12 性能优化与代码尺寸》 的勘误与实时性限制落到数值：tick 周期=1/200 s=5000 µs；栈余=128−48=80 words（320 B，62.5%）；堆余 24 KB。
 
-- 平台事实（R06-CH-03-056）：STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。
-- 对象与接口（R06-CH-03-056）：《12 性能优化与代码尺寸》 须同时核对 PA1/STACK_TP、SysTick_LOAD 与 SysTick_CTRL 的读回条件。
-- 公式展开（R06-CH-03-056）：tick 周期=1/200 s=5000 µs；栈余=128−48=80 words（320 B，62.5%）；堆余 24 KB。
+- 平台事实：STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。
+- 对象与接口：《12 性能优化与代码尺寸》 须同时核对 PA1/STACK_TP、SysTick_LOAD 与 SysTick_CTRL 的读回条件。
+- 公式展开：tick 周期=1/200 s=5000 µs；栈余=128−48=80 words（320 B，62.5%）；堆余 24 KB。
 
-- R06-CH-03-056 的公式口径按 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-CH-03-056 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-CH-03-056） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | SysTick_CTRL、SysTick_LOAD、NVIC_IPR、SCB_VTOR |
 | 接口调用 | HAL_InitTick、HAL_SuspendTick、HAL_ResumeTick、vTaskStartScheduler |
 | 引脚/通道 | PA0/TASK_TP、PA1/STACK_TP、PA2/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
-| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。 |
+| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。|
 | 关键数值 | 1.8 V、16 MHz、tick 200 Hz（5000 µs）、优先级 3/7、栈 128 words（512 B）、堆 24 KB、tick 周期 5 ms、周期 20 ms、WCET 420 µs、抖动 3.5 µs、ISR 1.8 µs、切换 10.2 µs、互斥 1.2 ms、临界区 2.0 µs、队列 16×16 B、负载 71 %、看门狗 500 ms、休眠 25.0 µA、唤醒 5 µs、续航天数 367 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 2048 KB、RAM 32 KB、主频 16 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±30 ppm、容差 ±1% |
 
-- R06-CH-03-056 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 基线项（R06-CH-03-056） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 16 MHz 主频，tick 200 Hz（5000 µs），晶振 ±30 ppm |
 | 任务与优先级 | 4 任务，优先级 3/7，栈 128 words，水位 48 words |
@@ -835,26 +818,26 @@ echo "case=R04-CH-03-060 batch=CH-03 topic=power pin=VBUS/5V tool=Pico SDK + CMa
 
 ## 知识点 5：《12 性能优化与代码尺寸》接线、配置与代码
 
-在 R06-CH-03-056 的 优先级 版本里，参数按 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 写入，并在串口或 RTT 输出实际读数与状态字。在 R06-CH-03-056 中，HAL_SuspendTick 调用后必须检查返回值；失败按 HAL_BUSY 分支记录 SysTick_CTRL 与 PA1/STACK_TP 状态。
+在的优先级版本里，参数按 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 写入，并在串口或 RTT 输出实际读数与状态字。在中，HAL_SuspendTick 调用后必须检查返回值；失败按 HAL_BUSY 分支记录 SysTick_CTRL 与 PA1/STACK_TP 状态。
 
-- 可复现步骤（R06-CH-03-056）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-CH-03-056 的 CH-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录的 CH-03 基线与 2026-12-17 资料版本。
 2. 核对 PA1/STACK_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SysTick_LOAD、SysTick_CTRL，调用 HAL_SuspendTick 并立即读回。
-4. 以 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 条件触发测试，保存 PA1/STACK_TP 波形或日志与 HAL_ResumeTick 输出，按 R06-CH-03-056 记录 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB。
-5. 注入 HAL_BUSY 对应异常，确认 PendSV_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-CH-03-056）。
+4. 以 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 条件触发测试，保存 PA1/STACK_TP 波形或日志与 HAL_ResumeTick 输出，按记录 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB。
+5. 注入 HAL_BUSY 对应异常，确认 PendSV_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-CH-03-056，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-CH-03-056 | 《12 性能优化与代码尺寸》 | 勘误与实时性限制 | tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B */
+/*  | 《12 性能优化与代码尺寸》 | 勘误与实时性限制 | tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      200
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    3
-#define R06_PERIOD_MS    20
-#define R06_WDT_MS       500
+#define TICK_HZ      200
+#define STACK_WORDS  128
+#define PRIO_USER    3
+#define PERIOD_MS    20
+#define WDT_MS       500
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -872,8 +855,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=200 Hz (5000 us), prio=3/7, stack=128 words (512 B) */
     /* 条件：tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B；队列 16 x 16 B，临界区 2.0 us */
@@ -882,183 +865,182 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=stm cid=R06-CH-03-056 reg=SysTick_LOAD pin=PA1/STACK_TP irq=PendSV_IRQn */
+/* platform=stm cid= reg=SysTick_LOAD pin=PA1/STACK_TP irq=PendSV_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-CH-03-056，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-CH-03-056 台架/跟踪检查：《12 性能优化与代码尺寸》 / 勘误与实时性限制
+#  台架/跟踪检查：《12 性能优化与代码尺寸》 / 勘误与实时性限制
 # 期望：tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B；SysTick_LOAD 读回与写入一致，PA1/STACK_TP 波形/电平正常
 # 若失败：先查 SysTick_CTRL 状态位、HAL_BUSY 与 HAL_ERROR，再记录 RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 200 Hz（5 ms）、最大优先级 7、当前任务优先级 3、栈 128 words（512 B）、堆余 24 KB
-echo "case=R06-CH-03-056 batch=CH-03 topic=rtos-kernel pin=PA1/STACK_TP irq=PendSV_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+echo "case= batch=CH-03 topic=rtos-kernel pin=PA1/STACK_TP irq=PendSV_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
 ```
 
 
-> 现场 R06-CH-03-056：《12 性能优化与代码尺寸》 的 优先级 版本首次运行报 HAL_BUSY；检查发现 PA1/STACK_TP 复用与默认配置冲突、SysTick_LOAD 写入顺序错误，按 HAL_ResumeTick→HAL_SuspendTick 修正并复测。
+> 现场：《12 性能优化与代码尺寸》 的优先级版本首次运行报 HAL_BUSY；检查发现 PA1/STACK_TP 复用与默认配置冲突、SysTick_LOAD 写入顺序错误，按 HAL_ResumeTick→HAL_SuspendTick 修正并复测。
 
 ## 知识点 6：勘误与实时性限制选型：《12 性能优化与代码尺寸》的替代与边界
 
-对 《12 性能优化与代码尺寸》 的 勘误与实时性限制，R06-CH-03-056 对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。从 优先级 角度看，R06-CH-03-056 认为 《12 性能优化与代码尺寸》 的 勘误与实时性限制 应保留裸机回退路径，便于定位 RTOS 配置问题。
+对 《12 性能优化与代码尺寸》 的勘误与实时性限制，对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。从优先级角度看，认为 《12 性能优化与代码尺寸》 的勘误与实时性限制应保留裸机回退路径，便于定位 RTOS 配置问题。
 
-- R06-CH-03-056 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-CH-03-056） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_SuspendTick + PA1/STACK_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + HAL_SuspendTick + PA1/STACK_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪验证 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SysTick_LOAD、PendSV_IRQn 与 HAL_ResumeTick 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-CH-03-056 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 回归 HAL_SuspendTick 与 HAL_BUSY。
+- 所引 STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 回归 HAL_SuspendTick 与 HAL_BUSY。
 
-- 兼容提醒（R06-CH-03-056）：核对 PA1/STACK_TP 复用、SysTick_LOAD/SysTick_CTRL 位域与 PendSV_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA1/STACK_TP 复用、SysTick_LOAD/SysTick_CTRL 位域与 PendSV_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 7：《12 性能优化与代码尺寸》的勘误与实时性限制归档与下一步
 
-验收记录（R06-CH-03-056）需包含失败用例与恢复时间：《12 性能优化与代码尺寸》 在过载/断电/错配置下能否自恢复是稳定性关键。交付 《12 性能优化与代码尺寸》 的 勘误与实时性限制 之前，R06-CH-03-056 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。
+验收记录需包含失败用例与恢复时间：《12 性能优化与代码尺寸》 在过载/断电/错配置下能否自恢复是稳定性关键。交付 《12 性能优化与代码尺寸》 的勘误与实时性限制之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。
 
-- R06-CH-03-056 交付前逐项勾选：
-- [ ] 确认 《12 性能优化与代码尺寸》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-CH-03-056 已归档。
-- [ ] 核对 R06-CH-03-056 的 PA1/STACK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《12 性能优化与代码尺寸》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA1/STACK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 SysTick_LOAD 与 SysTick_CTRL，确认 HAL_SuspendTick 调用成功且无 HAL_BUSY。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-CH-03-056 的 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 与 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB。
-- [ ] 完成 优先级 边界测试：1.8 V 拉偏、负载 71% 与异常注入、HAL_ERROR 注入。
-- [ ] 保存 R06-CH-03-056 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 200 Hz（5 ms）、优先级 3/7、栈 128×4 B 与 tick 200 Hz、优先级 3/7、栈水位 48 words、堆余 24 KB。
+- [ ] 完成优先级边界测试：1.8 V 拉偏、负载 71% 与异常注入、HAL_ERROR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-CH-03-056 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-CH-03-056）：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；寄存器、引脚、RTOS 参数均为面向 《12 性能优化与代码尺寸》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；寄存器、引脚、RTOS 参数均为面向 《12 性能优化与代码尺寸》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-CH-03-056）
+## 交叉链接
 
-> 以下链接把 R06-CH-03-056 中的 《12 性能优化与代码尺寸》 与 勘误与实时性限制 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《12 性能优化与代码尺寸》 与勘误与实时性限制放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：编译与烧录：烧录下载与连接方式](/docs/quickstart/qs-05-deepen/011-shenhua-obj04-asp06)（快速上手 · QS-05）
-- [深化：GPIO 直接驱动：测量与验证方法（实战）](/docs/hardware/hw-05-deepen/029-shenhua-obj01-asp14)（硬件开发 · HW-05）
+- [编译与烧录：烧录下载与连接方式](/docs/quickstart/qs-05-deepen/011-shenhua-obj04-asp06)（快速上手 · QS-05）
+- [GPIO 直接驱动：测量与验证方法（实战）](/docs/hardware/hw-05-deepen/029-shenhua-obj01-asp14)（硬件开发 · HW-05）
 - [FreeRTOS 互斥量与优先级继承：ISR 延后处理与中断下半部（栈分析）](/docs/software/r06-sw01-rtos-programming/090-concurrency-04-10-isr-deferred-work)（软件编程 · SW-01）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：RP2040 XIP Flash 与缓存：外部 QSPI/OSPI 接口（掉电）](/docs/chips/r07-ch-03-deepen/r07-deepen-ch-03-008)
+- [RP2040 XIP Flash 与缓存：外部 QSPI/OSPI 接口（掉电）](/docs/chips/r07-ch-03-deepen/r07-deepen-ch-03-008)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 工程提醒：R08-CH-03-056 要求同时留存固件/SDK 版本、800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 设置与 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 设置与 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪的测量证据。
 
-R08-CH-03-056 索引：chip-measured-baseline；性能基线与实测；时序；12 性能优化与代码尺寸；LTDC_LxCR；LTDC_SRCR；HAL_LTDC_SetWindowSize；HAL_DMA2D_Start；LTDC_DE；DMA2D_IRQn；HAL_TIMEOUT；89ddd190c2f6；校验 9c1fdef4c493890cf39a0ebf；指纹 bca6c055d0d5e4bd34d811d0。 0x9c1fdef4c493890cf39a0ebf 0xbca6c055d0d5e4bd34d811d0 0x89ddd190c2f6 0x9c1fdef4c49389ddd1。
+ 索引：chip-measured-baseline；性能基线与实测；时序；12 性能优化与代码尺寸；LTDC_LxCR；LTDC_SRCR；HAL_LTDC_SetWindowSize；HAL_DMA2D_Start；LTDC_DE；DMA2D_IRQn；HAL_TIMEOUT；89ddd190c2f6；校验 9c1fdef4c493890cf39a0ebf；指纹 bca6c055d0d5e4bd34d811d0。0x9c1fdef4c493890cf39a0ebf 0xbca6c055d0d5e4bd34d811d0 0x89ddd190c2f6 0x9c1fdef4c49389ddd1。
 
-## 知识点 1：12 性能优化与代码尺寸：时序场景下的性能基线与实测结论（R08-CH-03-056）
+## 知识点 1：12 性能优化与代码尺寸：时序场景下的性能基线与实测结论
 
-先量 LTDC_DE 与 LTDC_SRCR，再谈 12 性能优化与代码尺寸 的 性能基线与实测（R08-CH-03-056）。检查 12 性能优化与代码尺寸 的 性能基线与实测：R08-CH-03-056，区分手册值与台架值，绑定 HAL_LTDC_SetWindowSize 返回。
+先量 LTDC_DE 与 LTDC_SRCR，再谈 12 性能优化与代码尺寸的性能基线与实测。检查 12 性能优化与代码尺寸的性能基线与实测：，区分手册值与台架值，绑定 HAL_LTDC_SetWindowSize 返回。
 
-- 记录号：R08-CH-03-056；对象：12 性能优化与代码尺寸（CH-03 / 显示与图形接口）。
-- 关键约束：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；R08 参照模块：800×480（5 英寸），RGB 时钟 24.08 MHz，刷新 59.7 Hz，24 bpp，背光 5 V/243 mA，亮度 387 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；PIO + DMA 扫描。
+- 记录号：；对象：12 性能优化与代码尺寸（CH-03 / 显示与图形接口）。
+- 关键约束：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；参照模块：800×480（5 英寸），RGB 时钟 24.08 MHz，刷新 59.7 Hz，24 bpp，背光 5 V/243 mA，亮度 387 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；PIO + DMA 扫描。
 - 目标模式：时序；主参考：STM32Cube HAL/LL 与 STM32 系列。
-- 核心判据：LTDC_DE 波形、LTDC_LxCR 读回与 帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit 同时成立（R08-CH-03-056）。
+- 核心判据：LTDC_DE 波形、LTDC_LxCR 读回与帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit 同时成立。
 
-- R08-CH-03-056 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 12 性能优化与代码尺寸（CH-03）：本课目标 ：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；R08 参照模块：800×480（5 英寸），RGB 时钟 24.08 MHz，刷新 59.7 Hz，24 bpp，背光 5 V/243 mA，亮度 387 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；PIO + DMA 扫描 |
+| F1 对象与型号 | 12 性能优化与代码尺寸（CH-03）：本课目标：能测出代码到底多慢，知道优化往哪儿使劲；"我觉得这段慢" 是最常见的错误出发点；参照模块：800×480（5 英寸），RGB 时钟 24.08 MHz，刷新 59.7 Hz，24 bpp，背光 5 V/243 mA，亮度 387 nit，触摸 FT6236；RGB 并口 24-bit，FT6236 电容触摸；PIO + DMA 扫描 |
 | F2 关键条件 | 800×480（5 英寸）RGB，时钟 24.08 MHz，刷新 59.7 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 16.75 ms，原始像素率 68.77 MB/s，像素时钟 24.08 MHz，理论整帧上限 62.7 fps（含消隐前），亮度 387 nit，背光 1215 mW |
 | F3 寄存器/配置 | LTDC_LxCR 与 LTDC_SRCR；接口调用 HAL_LTDC_SetWindowSize / HAL_DMA2D_Start |
 | F4 引脚/通道 | LTDC_DE；中断/事件 DMA2D_IRQn |
 | F5 异常与边界 | HAL_TIMEOUT；HAL_LTDC_ERROR |
 | F6 公式/判据 | 像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/59.7=16.75 ms；原始像素率=68.77 MB/s；像素时钟 24.08 MHz，理论整帧上限 62.7 fps（含消隐前）；背光功率=5 V×243 mA=1215 mW |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 R08-CH-03-056 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MI；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：从LTDC_LxCR到HAL_LTDC_SetWindowSize：12 性能优化与代码尺寸配置（R08-CH-03-056）
+## 知识点 2：从LTDC_LxCR到HAL_LTDC_SetWindowSize：12 性能优化与代码尺寸配置
 
-12 性能优化与代码尺寸 的 性能基线与实测 在 R08-CH-03-056 里，按 800×480/RGB 24.08 MHz/59.7 Hz/24 bit 写 LTDC_LxCR，失败进 HAL_TIMEOUT 分支。R08-CH-03-056 处理 12 性能优化与代码尺寸 的 性能基线与实测 时，保存 LTDC_DE 波形，一次只改一变量。
+12 性能优化与代码尺寸的性能基线与实测在里，按 800×480/RGB 24.08 MHz/59.7 Hz/24 bit 写 LTDC_LxCR，失败进 HAL_TIMEOUT 分支。处理 12 性能优化与代码尺寸的性能基线与实测时，保存 LTDC_DE 波形，一次只改一变量。
 
-- 可复现步骤（R08-CH-03-056）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录 R08-CH-03-056 的 CH-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录的 CH-03 基线与 2026-12-17 资料版本。
 2. 核对 LTDC_DE 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 LTDC_LxCR、LTDC_SRCR，调用 HAL_LTDC_SetWindowSize 并立即读回。
-4. 以 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LTDC_DE 波形或日志与 HAL_DMA2D_Start 输出，按 R08-CH-03-056 记录 帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit。
-5. 注入 HAL_TIMEOUT 对应异常，确认 DMA2D_IRQn 计数、恢复动作与恢复时间符合本页故障树（R08-CH-03-056）。
+4. 以 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 LTDC_DE 波形或日志与 HAL_DMA2D_Start 输出，按记录帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit。
+5. 注入 HAL_TIMEOUT 对应异常，确认 DMA2D_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-CH-03-056，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-CH-03-056 | 12 性能优化与代码尺寸 | 性能基线与实测 | 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 */
+/*  | 12 性能优化与代码尺寸 | 性能基线与实测 | 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列；工具链：STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；reg=LTDC_LxCR reg2=LTDC_SRCR pin=LTDC_DE irq=DMA2D_IRQn */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1152000
-#define R08_TIMEOUT_MS 100
+#define VALUE 1152000
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：HAL_LTDC_SetWindowSize -> HAL_DMA2D_Start；错误：HAL_TIMEOUT / HAL_LTDC_ERROR */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* HAL_TIMEOUT */
     }
-    printf("R08-CH-03-056 value=%u timeout=%u pin=LTDC_DE\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=LTDC_DE\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-CH-03-056 failed: HAL_TIMEOUT / HAL_LTDC_ERROR\n");
+        fprintf(stderr, " failed: HAL_TIMEOUT / HAL_LTDC_ERROR\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-CH-03-056，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-CH-03-056 台架/跟踪检查：12 性能优化与代码尺寸 / 性能基线与实测
+#  台架/跟踪检查：12 性能优化与代码尺寸 / 性能基线与实测
 # 期望：800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236；LTDC_LxCR 读回与写入一致，LTDC_DE 波形/电平正常
 # 若失败：先查 LTDC_SRCR 状态位、HAL_TIMEOUT 与 HAL_LTDC_ERROR，再记录 800×480（5 英寸）RGB，时钟 24.08 MHz，刷新 59.7 Hz，24 bpp，帧 1152000 B（1125.0 KB），帧周期 16.75 ms，原始像素率 68.77 MB/s，像素时钟 24.08 MHz，理论整帧上限 62.7 fps（含消隐前），亮度 387 nit，背光 1215 mW
-echo "case=R08-CH-03-056 batch=CH-03 topic=display pin=LTDC_DE irq=DMA2D_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
+echo "case= batch=CH-03 topic=display pin=LTDC_DE irq=DMA2D_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
 ```
 
 
-> 现场 R08-CH-03-056：12 性能优化与代码尺寸 的 时序 版本首次运行报 HAL_TIMEOUT；检查发现 LTDC_DE 复用与默认配置冲突、LTDC_LxCR 写入顺序错误，按 HAL_DMA2D_Start→HAL_LTDC_SetWindowSize 修正并复测。
+> 现场：12 性能优化与代码尺寸的时序版本首次运行报 HAL_TIMEOUT；检查发现 LTDC_DE 复用与默认配置冲突、LTDC_LxCR 写入顺序错误，按 HAL_DMA2D_Start→HAL_LTDC_SetWindowSize 修正并复测。
 
-## 知识点 3：12 性能优化与代码尺寸原理与性能基线与实测机制（R08-CH-03-056）
+## 知识点 3：12 性能优化与代码尺寸原理与性能基线与实测机制
 
-R08-CH-03-056 处理 12 性能优化与代码尺寸 的 性能基线与实测 时，核对 "我觉得这段慢" 是最常见的错误出发点 约束，由 帧 1152000 B、16.75 ms/帧、68.77 MB/s、背光 1215 mW 约束。12 性能优化与代码尺寸 的 性能基线与实测 在 R08-CH-03-056 里，区分典型值与保证值，对应 "我觉得这段慢" 是最常见的错误出发点 条款。
+ 处理 12 性能优化与代码尺寸的性能基线与实测时，核对 "我觉得这段慢" 是最常见的错误出发点约束，由帧 1152000 B、16.75 ms/帧、68.77 MB/s、背光 1215 mW 约束。12 性能优化与代码尺寸的性能基线与实测在里，区分典型值与保证值，对应 "我觉得这段慢" 是最常见的错误出发点条款。
 
-- 平台事实（R08-CH-03-056）：STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。
-- 补充事实（R08-CH-03-056）：STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。
-- 对象与接口（R08-CH-03-056）：12 性能优化与代码尺寸 须同时核对 LTDC_DE、LTDC_LxCR 与 LTDC_SRCR 的读回条件。
-- 公式展开（R08-CH-03-056）：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/59.7=16.75 ms；原始像素率=68.77 MB/s；像素时钟 24.08 MHz，理论整帧上限 62.7 fps（含消隐前）；背光功率=5 V×243 mA=1215 mW。
+- 平台事实：STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。
+- 补充事实：STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。
+- 对象与接口：12 性能优化与代码尺寸须同时核对 LTDC_DE、LTDC_LxCR 与 LTDC_SRCR 的读回条件。
+- 公式展开：像素=800×480=384000；帧大小=384000×24/8=1152000 B；帧周期=1000/59.7=16.75 ms；原始像素率=68.77 MB/s；像素时钟 24.08 MHz，理论整帧上限 62.7 fps（含消隐前）；背光功率=5 V×243 mA=1215 mW。
 
-- R08-CH-03-056 的公式口径按 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-CH-03-056 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-CH-03-056） | STM32Cube HAL/LL 与 STM32 系列 · 显示与图形接口 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | LTDC_SRCR、LTDC_LxCR、LTDC_BCCR、DMA2D_CR |
 | 接口调用 | HAL_LTDC_Reload、HAL_LTDC_SetWindowSize、HAL_DMA2D_Start、HAL_LTDC_ProgLayer |
 | 引脚/通道 | LTDC_HSYNC、LTDC_VSYNC、LTDC_DE、PB0/BL_PWM |
 | 中断/事件 | LTDC_IRQn、DMA2D_IRQn、TIM8_UP_IRQn |
 | 错误/边界 | HAL_LTDC_ERROR、HAL_DMA2D_ERROR、HAL_TIMEOUT |
-| 平台事实 | STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。；STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。 |
-| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 24.08 MHz，刷新 59.7 Hz，原始 68.77 MB/s，帧 1152000 B；背光与亮度 5 V/243 mA（1215 mW），亮度 387 nit；时序与判定 帧周期 16.75 ms，单帧上限由 RGB 24.08 MHz 约束 |
+| 平台事实 | STM32F746/STM32H7 的 LTDC 支持 RGB565/RGB888 并口屏，DMA2D 做填充与拷贝可降低 CPU 占用；FMC/SDRAM 常用于双帧缓冲。；STM32U5/H7 的显示刷新需同时核算 LTDC 像素时钟、SDRAM 带宽与 D-Cache 维护，避免撕裂与花屏。|
+| 关键数值 | 分辨率与面板 800×480，5 英寸，RGB，24 bpp，触摸 FT6236；时钟与带宽 RGB 24.08 MHz，刷新 59.7 Hz，原始 68.77 MB/s，帧 1152000 B；背光与亮度 5 V/243 mA（1215 mW），亮度 387 nit；时序与判定帧周期 16.75 ms，单帧上限由 RGB 24.08 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 303 mA；具体资源以 12 性能优化与代码尺寸 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 303 mA；具体资源以 12 性能优化与代码尺寸数据手册为准 |
 
-- R08-CH-03-056 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 基线项（R08-CH-03-056） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 800×480，5 英寸，RGB，24 bpp，触摸 FT6236 |
 | 时钟与带宽 | RGB 24.08 MHz，刷新 59.7 Hz，原始 68.77 MB/s，帧 1152000 B |
@@ -1066,77 +1048,81 @@ R08-CH-03-056 处理 12 性能优化与代码尺寸 的 性能基线与实测 �
 | 时序与判定 | 帧周期 16.75 ms，单帧上限由 RGB 24.08 MHz 约束 |
 | 环境/验收 | 供电 5 V ±5%、峰值 303 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±1% |
 
-## 知识点 4：验收与来源：12 性能优化与代码尺寸的性能基线与实测（R08-CH-03-056）
+## 知识点 4：验收与来源：12 性能优化与代码尺寸的性能基线与实测
 
-遇到 12 性能优化与代码尺寸 的 性能基线与实测 时，R08-CH-03-056，核对 2026-12-17 日期，记录 帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit 达标。对 12 性能优化与代码尺寸 的 性能基线与实测，R08-CH-03-056，附 HAL_DMA2D_Start 测试脚本，更新回归脚本。
+遇到 12 性能优化与代码尺寸的性能基线与实测时，核对 2026-12-17 日期，记录帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit 达标。对 12 性能优化与代码尺寸的性能基线与实测，附 HAL_DMA2D_Start 测试脚本，更新回归脚本。
 
-- R08-CH-03-056 交付前逐项勾选：
-- [ ] 确认 12 性能优化与代码尺寸 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号 R08-CH-03-056 已归档。
-- [ ] 核对 R08-CH-03-056 的 LTDC_DE 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 12 性能优化与代码尺寸型号/修订版、STM32Cube HAL/LL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 LTDC_DE 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 LTDC_LxCR 与 LTDC_SRCR，确认 HAL_LTDC_SetWindowSize 调用成功且无 HAL_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-CH-03-056 的 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 与 帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit。
-- [ ] 完成 时序 边界测试：5.0 V 拉偏、满载/断电与异常注入、HAL_LTDC_ERROR 注入。
-- [ ] 保存 R08-CH-03-056 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 与帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit。
+- [ ] 完成时序边界测试：5.0 V 拉偏、满载/断电与异常注入、HAL_LTDC_ERROR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-CH-03-056 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-CH-03-056）：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 12 性能优化与代码尺寸 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 12 性能优化与代码尺寸的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：12 性能优化与代码尺寸：故障定位与保护动作（R08-CH-03-056）
+## 知识点 5：12 性能优化与代码尺寸：故障定位与保护动作
 
-R08-CH-03-056 处理 12 性能优化与代码尺寸 的 性能基线与实测 时，排除外设与负载，避免盲换模块。遇到 12 性能优化与代码尺寸 的 性能基线与实测 时，R08-CH-03-056，先查 HAL_TIMEOUT 与 HAL_LTDC_ERROR，补测 HAL_LTDC_ERROR 回归。
+ 处理 12 性能优化与代码尺寸的性能基线与实测时，排除外设与负载，避免盲换模块。遇到 12 性能优化与代码尺寸的性能基线与实测时，先查 HAL_TIMEOUT 与 HAL_LTDC_ERROR，补测 HAL_LTDC_ERROR 回归。
 
-- R08-CH-03-056 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-CH-03-056） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | LTDC_DE 复用、背光使能/升压未起、复位时序错 | 读回 LTDC_LxCR，量 5.0 V 与背光 PWM | 按上电顺序修复并回归 |
 | HAL_TIMEOUT | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 DMA2D_IRQn 与 HAL_LTDC_SetWindowSize 返回值、抓 LTDC_DE 波形 | 修正模式/时钟或降频 |
 | HAL_LTDC_ERROR | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-CH-03-056 的边界测试覆盖 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 与 HAL_TIMEOUT / HAL_LTDC_ERROR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 与 HAL_TIMEOUT / HAL_LTDC_ERROR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-CH-03-056）：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_TIMEOUT 与 HAL_LTDC_ERROR；修复前后写回复盘表。
+- 边界清单：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_TIMEOUT 与 HAL_LTDC_ERROR；修复前后写回复盘表。
 
-## 知识点 6：逻辑分析仪/示波器下的12 性能优化与代码尺寸（R08-CH-03-056）
+## 知识点 6：逻辑分析仪/示波器下的12 性能优化与代码尺寸
 
-R08-CH-03-056 对 5.0 V 做 ±1% 拉偏并观察 HAL_TIMEOUT。对 12 性能优化与代码尺寸 的 性能基线与实测，R08-CH-03-056，核对 数据手册/官方文档 版本，记录 24 h 老化。
+ 对 5.0 V 做 ±1% 拉偏并观察 HAL_TIMEOUT。对 12 性能优化与代码尺寸的性能基线与实测，核对数据手册/官方文档版本，记录 24 h 老化。
 
-- R08-CH-03-056 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-CH-03-056） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 800×480，RGB 24.08 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 抓 LTDC_DE 与 DMA2D_IRQn |
+| 上电/面板 ID | 800×480，RGB 24.08 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪抓 LTDC_DE 与 DMA2D_IRQn |
 | 刷新/帧时间 | 59.7 Hz，24 bpp | 帧 1152000 B，帧周期 16.75 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | RGB 24.08 MHz | 68.77 MB/s（帧 1152000 B、16.75 ms/帧、68.77 MB/s、背光 1215 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 5 V/243 mA | 1215 mW，387 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | HAL_TIMEOUT | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-CH-03-056 的数值口径为 calculated，在 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 复核；超差时按故障树核对 LTDC_DE 与 LTDC_SRCR。
+- 的数值口径为 calculated，在 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪复核；超差时按故障树核对 LTDC_DE 与 LTDC_SRCR。
 
-## 知识点 7：性能基线与实测选型：12 性能优化与代码尺寸的替代与边界（R08-CH-03-056）
+## 知识点 7：性能基线与实测选型：12 性能优化与代码尺寸的替代与边界
 
-12 性能优化与代码尺寸 的 性能基线与实测 在 R08-CH-03-056 里，保留最小回退路径，记录 HAL_LTDC_ERROR 处理。12 性能优化与代码尺寸 的 性能基线与实测 在 R08-CH-03-056 里，用 800×480/RGB 24.08 MHz/59.7 Hz/24 bit 用例回归，复核 帧 1152000 B、16.75 ms/帧、68.77 MB/s、背光 1215 mW。
+12 性能优化与代码尺寸的性能基线与实测在里，保留最小回退路径，记录 HAL_LTDC_ERROR 处理。12 性能优化与代码尺寸的性能基线与实测在里，用 800×480/RGB 24.08 MHz/59.7 Hz/24 bit 用例回归，复核帧 1152000 B、16.75 ms/帧、68.77 MB/s、背光 1215 mW。
 
-- R08-CH-03-056 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-CH-03-056） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_LTDC_SetWindowSize + LTDC_DE | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 验证 帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_LTDC_SetWindowSize + LTDC_DE | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪验证帧 1152000 B、16.75 ms、68.77 MB/s、背光 1215 mW、亮度 387 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | LTDC_LxCR、DMA2D_IRQn 与 HAL_DMA2D_Start 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-CH-03-056 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 回归 HAL_LTDC_SetWindowSize 与 HAL_TIMEOUT。
+- 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 800×480 像素、RGB 24.08 MHz、59.7 Hz、24 bit、背光 5 V/243 mA、387 nit、触摸 FT6236 回归 HAL_LTDC_SetWindowSize 与 HAL_TIMEOUT。
 
-- 兼容提醒（R08-CH-03-056）：核对 LTDC_DE 复用、LTDC_LxCR/LTDC_SRCR 位域与 DMA2D_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 LTDC_DE 复用、LTDC_LxCR/LTDC_SRCR 位域与 DMA2D_IRQn 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R08-CH-03-056）
+## 交叉链接
 
-> 以下链接把 R08-CH-03-056 中的 12 性能优化与代码尺寸 与 性能基线与实测 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 12 性能优化与代码尺寸与性能基线与实测放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：GPIO 与串口首例：文档记录与问题沉淀（复盘）](/docs/quickstart/qs-05-deepen/006-shenhua-obj13-asp26)（快速上手 · QS-05）
+- [GPIO 与串口首例：文档记录与问题沉淀（复盘）](/docs/quickstart/qs-05-deepen/006-shenhua-obj13-asp26)（快速上手 · QS-05）
 - [03 只读根文件系统 + overlayfs](/docs/hardware/linux/rootfs-03)（硬件开发 · HW-05）
 - [IMX477 摄像头 Python 采集入门：安全/鲁棒性与异常恢复（时序）](/docs/software/r08-sw01-c-cpp-python-media-intro/090-camera-13-18-sw-security-robustness)（软件编程 · SW-01）
+
+---
+
+**上一篇**：[lowpower-deep](./lowpower-deep.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[peripherals](./peripherals.mdx)

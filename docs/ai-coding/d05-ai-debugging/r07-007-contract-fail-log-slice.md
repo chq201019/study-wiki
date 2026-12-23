@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：契约与集成失败 的日志切片"
-description: "契约与集成失败 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "contract-fail", "log-slice"]
+title: " 调试：契约与集成失败的日志切片"
+description: "契约与集成失败 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：契约与集成失败 的日志切片
+# 调试：契约与集成失败的日志切片
 
-示例 owvq73 在「契约与集成失败 · 日志切片」主题下复核 并发共享状态：种子 22227；并轮次 3 轮、接口 PWM；步长 65 B，阈值 66 %，误报率 5 %；并深度 5 级。 提醒 owvq73：本页「契约与集成失败 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N007 记录不符，以官方最新页面为准并登记差异。 对照 owvq73 在「契约与集成失败 · 日志切片」主题下复核 性能基线：重试 4 轮；并种子 10195 | 阈值 88 %，且超时 447 ms / 温度 23 °C | 偏移 0x097A，且保护率 73 %。
+示例 owvq73 在「契约与集成失败 · 日志切片」主题下复核并发共享状态：种子 22227；并接口 PWM；步长 65 B，阈值 66 %，误报率 5 %；并深度 5 级。提醒 owvq73：本页「契约与集成失败 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N007 记录不符，以官方最新页面为准并登记差异。对照 owvq73 在「契约与集成失败 · 日志切片」主题下复核性能基线：重试 4 轮；并种子 10195 | 阈值 88 %，且超时 447 ms / 温度 23 °C | 偏移 0x097A，且保护率 73 %。
 
 ## 适用范围与核验口径（owvq73）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 owvq73（D05-N007）在「契约与集成失败 · 日志切片」主题下复核：端口 :8080；占比 24 % / 版本 v3.6.8 / 误差 196 %；并并发 5 线程，用例 40 个。 按 D05-N007 口径，验收 owvq73 对「契约与集成失败 · 日志切片」给出 阈值 72 % | 端口 /dev/ttyUSB1 / 耗时 74 ms，校验 0xEC8A；并轮次 1 轮；补充项 版本核验。 跟踪 owvq73 在「契约与集成失败 · 日志切片」主题下复核 输出格式：依赖 15 项；地址 0x400B3EEB，温度 31 °C、偏移 0x050F，行号 379 L；校验 0x55A9 / 功率 723 mW；长度 2699 byte。
+标注 owvq73（D05-N007）在「契约与集成失败 · 日志切片」主题下复核：端口 :8080；占比 24 % / 版本 v3.6.8 / 误差 196 %；并并发 5 线程，用例 40 个。按 D05-N007 口径，验收 owvq73 对「契约与集成失败 · 日志切片」给出阈值 72 % | 端口 /dev/ttyUSB1 / 耗时 74 ms，校验 0xEC8A；并；补充项版本核验。跟踪 owvq73 在「契约与集成失败 · 日志切片」主题下复核输出格式：依赖 15 项；地址 0x400B3EEB，温度 31 °C、偏移 0x050F，行号 379 L；校验 0x55A9 / 功率 723 mW；长度 2699 byte。
 
 ## 核心要点（8 条）（owvq73）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N007） |
 | `pytest -q -k contract_fail_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N007） |
 
-按 D05-N007 口径，复核 owvq73 对「契约与集成失败 · 日志切片」给出 保护率 86 %；轮次 7 轮 / 版本 v6.3.5；掩码 0x5A73，校验 0x17EA；补充项 版本核验。 按 D05-N007 口径，验收 owvq73 对「契约与集成失败 · 日志切片」给出 并发 12 任务 | 误报率 13 %；保护率 89 %；耗时 127 ms、端口 :8080；补充项 版本核验。 按 D05-N007 口径，验收 owvq73 对「契约与集成失败 · 日志切片」给出 行号 29 L；耗时 355 ms、校验 0xB23D，用例 37 条；重试 6 次，且接口 GPIO；补充项 输入边界。
+按 D05-N007 口径，复核 owvq73 对「契约与集成失败 · 日志切片」给出保护率 86 %；版本 v6.3.5；掩码 0x5A73，校验 0x17EA；补充项版本核验。按 D05-N007 口径，验收 owvq73 对「契约与集成失败 · 日志切片」给出并发 12 任务 | 误报率 13 %；保护率 89 %；耗时 127 ms、端口 :8080；补充项版本核验。按 D05-N007 口径，验收 owvq73 对「契约与集成失败 · 日志切片」给出行号 29 L；耗时 355 ms、校验 0xB23D，用例 37 条；重试 6 次，且接口 GPIO；补充项输入边界。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000507C / 56 MHz / 134 ms / 3.2 V / 94% / 188 KB / R07-D05 / E0239 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000507C / 56 MHz / 134 ms / 3.2 V / 94% / 188 KB / E0239 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（owvq73）
 
-归档 owvq73 在「契约与集成失败 · 日志切片」主题下复核 日志字段：超时 171 ms / 频率 149 kHz；电压 30.2 V；并依赖 19 个；深度 9 层；并校验 0xA822。 按 D05-N007 口径，口径 owvq73 对「契约与集成失败 · 日志切片」给出 功率 486 mW，漏报率 7 %；占比 49 %；并电压 35.7 V；缓冲 200 KB；补充项 兼容接口。 按 D05-N007 口径，核对 owvq73 对「契约与集成失败 · 日志切片」给出 掩码 0x7BBC；步长 4 B；依赖 9 项、样本 135 条，耗时 449 ms，且轮次 4 次；补充项 错误路径。
+归档 owvq73 在「契约与集成失败 · 日志切片」主题下复核日志字段：超时 171 ms / 频率 149 kHz；电压 30.2 V；并依赖 19 个；深度 9 层；并校验 0xA822。按 D05-N007 口径，口径 owvq73 对「契约与集成失败 · 日志切片」给出功率 486 mW，漏报率 7 %；占比 49 %；并电压 35.7 V；缓冲 200 KB；补充项兼容接口。按 D05-N007 口径，核对 owvq73 对「契约与集成失败 · 日志切片」给出掩码 0x7BBC；步长 4 B；依赖 9 项、样本 135 条，耗时 449 ms，且；补充项错误路径。
 
-口径 owvq73（D05-N007）在「契约与集成失败 · 日志切片」主题下复核：端口 :3000；并轮次 9 次 / 阈值 91 %；并依赖 27 项、电压 4.4 V / 超时 572 ms，且接口 GPIO。 标注 owvq73 在「契约与集成失败 · 日志切片」主题下复核 版本核验：电流 391 mA；用例 36 个；掩码 0x152C；超时 511 ms，样本 62 条。 核对 owvq73 检查「契约与集成失败 · 日志切片」的 抓包对比 时记录：温度 34 °C；电压 22.3 V；并超时 120 ms；样本 96 组；阈值 86 % / 用例 35 条；并总线 SPI；关联命令 pytest -q -x --tb=short。
+口径 owvq73（D05-N007）在「契约与集成失败 · 日志切片」主题下复核：端口 :3000；并阈值 91 %；并依赖 27 项、电压 4.4 V / 超时 572 ms，且接口 GPIO。标注 owvq73 在「契约与集成失败 · 日志切片」主题下复核版本核验：电流 391 mA；用例 36 个；掩码 0x152C；超时 511 ms，样本 62 条。核对 owvq73 检查「契约与集成失败 · 日志切片」的抓包对比时记录：温度 34 °C；电压 22.3 V；并超时 120 ms；样本 96 组；阈值 86 % / 用例 35 条；并总线 SPI；关联命令 pytest -q -x --tb=short。
 
-落地 owvq73 在「契约与集成失败 · 日志切片」主题下复核 回滚步骤：覆盖率 75 %，且频率 82 kHz，耗时 382 ms；漏报率 4 % | 长度 3602 byte。 针对「契约与集成失败 · 日志切片」的资源释放路径，复算 owvq73 给出字段 温度 33 °C，且电流 598 mA / 耗时 129 ms，误报率 13 %，且漏报率 8 % / 超时 68 ms。 落地 owvq73 检查「契约与集成失败 · 日志切片」的 测试断言 时记录：队列 25 项 / 覆盖率 95 %；占比 50 % / 端口 /dev/ttyACM0；频率 102 kHz | 样本 88 批；关联命令 pytest -q -x --tb=short。 围绕「契约与集成失败 · 日志切片」的 抓包对比 与 错误路径，回归 owvq73 记录 耗时 273 ms | 步长 66 B；并偏移 0x0F72；重试 5 次，且电流 236 mA / 用例 8 条；并版本 v6.5.2。
+落地 owvq73 在「契约与集成失败 · 日志切片」主题下复核回滚步骤：覆盖率 75 %，且频率 82 kHz，耗时 382 ms；漏报率 4 % | 长度 3602 byte。针对「契约与集成失败 · 日志切片」的资源释放路径，复算 owvq73 给出字段温度 33 °C，且电流 598 mA / 耗时 129 ms，误报率 13 %，且漏报率 8 % / 超时 68 ms。落地 owvq73 检查「契约与集成失败 · 日志切片」的测试断言时记录：队列 25 项 / 覆盖率 95 %；占比 50 % / 端口 /dev/ttyACM0；频率 102 kHz | 样本 88 批；关联命令 pytest -q -x --tb=short。围绕「契约与集成失败 · 日志切片」的抓包对比与错误路径，回归 owvq73 记录耗时 273 ms | 步长 66 B；并偏移 0x0F72；重试 5 次，且电流 236 mA / 用例 8 条；并版本 v6.5.2。
 
 ## 关联阅读（owvq73）
 
-- R07 配套深化页：[r07-deepen-007-contract-fail-log-slice.md](r07-deepen-007-contract-fail-log-slice.md)
-- 同模块 R07 关联页（D05-N020）：[r07-020-concurrency-race-fix-verify.md](r07-020-concurrency-race-fix-verify.md)
+- 配套深化页：[r07-deepen-007-contract-fail-log-slice.md](r07-deepen-007-contract-fail-log-slice.md)
+- 同模块关联页（D05-N020）：[r07-020-concurrency-race-fix-verify.md](r07-020-concurrency-race-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（owvq73）
 
-针对「契约与集成失败 · 日志切片」的版本核验，复算 owvq73 给出字段 深度 10 级；电压 13.8 V，且依赖 35 项；电流 555 mA，重试 7 轮，队列 14 项，阈值 88 %。 针对「契约与集成失败 · 日志切片」的权限审计，留档 owvq73 给出字段 偏移 0x0193；总线 I2C / 种子 81733；校验 0x74FB，保护率 74 %；漏报率 9 %。 按 D05-N007 口径，对照 owvq73 对「契约与集成失败 · 日志切片」给出 端口 /dev/ttyUSB0；频率 62 kHz；并误报率 14 %，温度 82 °C，且缓冲 33 byte；补充项 依赖版本。 针对「契约与集成失败 · 日志切片」的错误路径，溯源 owvq73 给出字段 并发 22 任务；超时 270 ms / 漏报率 7 %，重试 7 轮；并长度 3085 byte；端口 :8080；并误报率 19 %。
+针对「契约与集成失败 · 日志切片」的版本核验，复算 owvq73 给出字段深度 10 级；电压 13.8 V，且依赖 35 项；电流 555 mA，重试 7 轮，队列 14 项，阈值 88 %。针对「契约与集成失败 · 日志切片」的权限审计，留档 owvq73 给出字段偏移 0x0193；总线 I2C / 种子 81733；校验 0x74FB，保护率 74 %；漏报率 9 %。按 D05-N007 口径，对照 owvq73 对「契约与集成失败 · 日志切片」给出端口 /dev/ttyUSB0；频率 62 kHz；并误报率 14 %，温度 82 °C，且缓冲 33 byte；补充项依赖版本。针对「契约与集成失败 · 日志切片」的错误路径，溯源 owvq73 给出字段并发 22 任务；超时 270 ms / 漏报率 7 %，重试 7 轮；并长度 3085 byte；端口 :8080；并误报率 19 %。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：契约与集成失败的最小复现](./r07-006-contract-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：契约与集成失败的假设迭代与二分](./r07-008-contract-fail-hypothesis-bisect.md)

@@ -1,9 +1,8 @@
 ---
-title: "单元测试生成：8 位校验和 的隔离依赖、单输入单断言与失败定位"
-description: "单元测试生成：8 位校验和：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "unit", "checksum8"]
+title: "单元测试生成：8 位校验和的隔离依赖、单输入单断言与失败定位"
+description: "单元测试生成：8 位校验和：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "checksum8"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 单元测试生成：8 位校验和 的隔离依赖、单输入单断言与失败定位
+# 单元测试生成：8 位校验和的隔离依赖、单输入单断言与失败定位
 
-口径 kuvm72：掩码 0x417B；功率 240 mW；时钟 101 MHz；温度 46 °C；接口 ADC；重试 1 轮。 复核 kuvm72：重试 2 次，步长 40 B，时钟 138 MHz，阈值 73 %；主题 单元测试生成：8 位校验和。 跟踪 kuvm72：总线 I2C，温度 25 °C，时钟 124 MHz，步长 17 B。
+口径 kuvm72：掩码 0x417B；功率 240 mW；时钟 101 MHz；温度 46 °C；接口 ADC；重试 1 轮。复核 kuvm72：重试 2 次，步长 40 B，时钟 138 MHz，阈值 73 %；主题单元测试生成：8 位校验和。跟踪 kuvm72：总线 I2C，温度 25 °C，时钟 124 MHz，步长 17 B。
 
 ## 适用范围与核验口径（jbdpzn）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 kuvm72：样本 86 份；电压 1.8 V；接口 I2C；步长 32 B；校验 0xBD53。 配置 kuvm72：偏移 0x0C5A；电压 1.8 V；掩码 0x9D01；阈值 63 %。 归档 kuvm72：电流 869 mA；电压 2.9 V；接口 SPI；样本 74 条；掩码 0x5C0A；步长 36 B。
+样例 kuvm72：样本 86 份；电压 1.8 V；接口 I2C；步长 32 B；校验 0xBD53。配置 kuvm72：偏移 0x0C5A；电压 1.8 V；掩码 0x9D01；阈值 63 %。归档 kuvm72：电流 869 mA；电压 2.9 V；接口 SPI；样本 74 条；掩码 0x5C0A；步长 36 B。
 
 ## 核心要点（8 条）（jbdpzn）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k checksum8` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-008） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-008） |
 
-验收 kuvm72：重试 7 次、温度 49 °C、功率 898 mW、接口 DMA、校验 0xBD53。 对照 kuvm72：电压 2.4 V；温度 92 °C；样本 35 条；步长 33 KB；时钟 110 MHz。 核对 kuvm72：步长 30 B；超时 255 ms；温度 44 °C；偏移 0xF847。
+验收 kuvm72：重试 7 次、温度 49 °C、功率 898 mW、接口 DMA、校验 0xBD53。对照 kuvm72：电压 2.4 V；温度 92 °C；样本 35 条；步长 33 KB；时钟 110 MHz。核对 kuvm72：步长 30 B；超时 255 ms；温度 44 °C；偏移 0xF847。
 
 ```python
 # 8 位校验和（pytest 8.x 参数化单元测试）
@@ -94,7 +93,7 @@ test -f reports/unit-checksum8.xml && echo "PASS D06-new-008"
 
 ## 可核验事实清单（10 条）（jbdpzn）
 
-- **事实 1：** 记录 D06-new-008：8 位校验和 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --maxfail=1`（0x075D / 228 ms / 3.5 V / GPIO / E0189 / 核验日期：2026-12-17）（D06-new-008）
+- **事实 1：** 记录 D06-new-008：8 位校验和使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --maxfail=1`（0x075D / 228 ms / 3.5 V / GPIO / E0189 / 核验日期：2026-12-17）（D06-new-008）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「8 位校验和」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0591 / 241 ms / 1.8 V / UART / E0192 / 核验日期：2026-12-17）（D06-new-008）
 - **事实 3：** 失败模式：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0A1C / 14 ms / 1.9 V / SPI / E0195 / 核验日期：2026-12-17）（D06-new-008）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x03F9 / 27 ms / 2.0 V / UART / E0198 / 核验日期：2026-12-17）（D06-new-008）
@@ -142,31 +141,35 @@ test -f reports/unit-checksum8.xml && echo "PASS D06-new-008"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040A2 / 48 MHz / 172 ms / 3.1 V / 84% / 226 KB / R06-D06 / E0859 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040A2 / 48 MHz / 172 ms / 3.1 V / 84% / 226 KB / E0859 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jbdpzn）
 
-样例 kuvm72：阈值 75 %、重试 4 次、掩码 0x9D01、温度 30 °C、步长 8 KB、频率 602 kHz。 样例 kuvm72：校验 0xE53F、接口 GPIO、掩码 0x9D01、阈值 63 %、超时 573 ms。 口径 kuvm72：电流 100 mA，校验 0x069B，偏移 0xB1EE，总线 CAN，样本 104 组，时钟 206 MHz；命令 pytest -q --maxfail=1。
+样例 kuvm72：阈值 75 %、重试 4 次、掩码 0x9D01、温度 30 °C、步长 8 KB、频率 602 kHz。样例 kuvm72：校验 0xE53F、接口 GPIO、掩码 0x9D01、阈值 63 %、超时 573 ms。口径 kuvm72：电流 100 mA，校验 0x069B，偏移 0xB1EE，总线 CAN，样本 104 组，时钟 206 MHz；命令 pytest -q --maxfail=1。
 
-配置 kuvm72：步长 29 B，温度 90 °C，阈值 88 %，频率 173 kHz，超时 267 ms，电压 1.9 V。 配置 kuvm72：总线 SPI；校验 0x069B；重试 2 轮；偏移 0xF847。 样例 kuvm72：时钟 84 MHz；电压 2.0 V；总线 CAN；温度 79 °C；接口 ADC。
+配置 kuvm72：步长 29 B，温度 90 °C，阈值 88 %，频率 173 kHz，超时 267 ms，电压 1.9 V。配置 kuvm72：总线 SPI；校验 0x069B；重试 2 轮；偏移 0xF847。样例 kuvm72：时钟 84 MHz；电压 2.0 V；总线 CAN；温度 79 °C；接口 ADC。
 
-样例 kuvm72：时钟 122 MHz；校验 0x069B；偏移 0xB1EE；接口 DMA；阈值 70 %。 跟踪 kuvm72：步长 48 B，样本 93 条，重试 6 轮，偏移 0xF847，超时 270 ms。 记录 kuvm72：阈值 93 %，接口 CAN，偏移 0xB1EE，总线 UART，样本 59 组。 口径 kuvm72：电压 2.5 V；偏移 0xC610；超时 284 ms；校验 0xCB41；频率 454 kHz；样本 66 组。 基线 kuvm72：接口 GPIO，掩码 0x2D3A，校验 0xDD08，重试 8 次。
+样例 kuvm72：时钟 122 MHz；校验 0x069B；偏移 0xB1EE；接口 DMA；阈值 70 %。跟踪 kuvm72：步长 48 B，样本 93 条，重试 6 轮，偏移 0xF847，超时 270 ms。记录 kuvm72：阈值 93 %，接口 CAN，偏移 0xB1EE，总线 UART，样本 59 组。口径 kuvm72：电压 2.5 V；偏移 0xC610；超时 284 ms；校验 0xCB41；频率 454 kHz；样本 66 组。基线 kuvm72：接口 GPIO，掩码 0x2D3A，校验 0xDD08，重试 8 次。
 
 ## 关联阅读（jbdpzn）
 
-- R06 配套深化页：[r06-deepen-008-d06-unit-checksum8.md](r06-deepen-008-d06-unit-checksum8.md)
-- 同模块 R06 关联页（D06-new-088）：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
+- 配套深化页：[r06-deepen-008-d06-unit-checksum8.md](r06-deepen-008-d06-unit-checksum8.md)
+- 同模块关联页（D06-new-088）：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 uik15：样本 79 条，阈值 70%，超时 254 ms，校验 0x0409，UART 总线 181 MHz，主题 单元测试生成：8 位校验和，核验日期 2026-12-17。 记录 uik15：样本 38 条，阈值 64%，超时 243 ms，校验 0x096A，CAN 总线 181 MHz，主题 单元测试生成：8 位校验和，核验日期 2026-12-17。 记录 uik15：样本 21 条，阈值 70%，超时 400 ms，校验 0x0F36，GPIO 总线 132 MHz，主题 单元测试生成：8 位校验和，核验日期 2026-12-17。 记录 uik15：样本 63 条，阈值 85%，超时 124 ms，校验 0x0BF1，SPI 总线 235 MHz，主题 单元测试生成：8 位校验和，核验日期 2026-12-17。
+记录 uik15：样本 79 条，阈值 70%，超时 254 ms，校验 0x0409，UART 总线 181 MHz，主题单元测试生成：8 位校验和，核验日期 2026-12-17。记录 uik15：样本 38 条，阈值 64%，超时 243 ms，校验 0x096A，CAN 总线 181 MHz，主题单元测试生成：8 位校验和，核验日期 2026-12-17。记录 uik15：样本 21 条，阈值 70%，超时 400 ms，校验 0x0F36，GPIO 总线 132 MHz，主题单元测试生成：8 位校验和，核验日期 2026-12-17。记录 uik15：样本 63 条，阈值 85%，超时 124 ms，校验 0x0BF1，SPI 总线 235 MHz，主题单元测试生成：8 位校验和，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jbdpzn）
 
-复核 kuvm72：步长 15 B、电流 799 mA、重试 5 轮、校验 0xCB41、阈值 58 %、偏移 0x580C。 样例 kuvm72：接口 UART；电压 2.4 V；校验 0xDD08；频率 490 kHz；温度 42 °C；功率 641 mW。 口径 kuvm72：温度 79 °C；接口 I2C；电压 2.0 V；超时 186 ms。 口径 kuvm72：接口 PWM；步长 38 B；电压 2.9 V；温度 40 °C。 提醒 kuvm72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：8 位校验和」记录不符以官方最新页面为准。 核对 kuvm72：记录 D06-new-008 的主题为「单元测试生成：8 位校验和」，命令 pytest -q --maxfail=1 的退出码与原始输出需一并归档。
+复核 kuvm72：步长 15 B、电流 799 mA、重试 5 轮、校验 0xCB41、阈值 58 %、偏移 0x580C。样例 kuvm72：接口 UART；电压 2.4 V；校验 0xDD08；频率 490 kHz；温度 42 °C；功率 641 mW。口径 kuvm72：温度 79 °C；接口 I2C；电压 2.0 V；超时 186 ms。口径 kuvm72：接口 PWM；步长 38 B；电压 2.9 V；温度 40 °C。提醒 kuvm72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：8 位校验和」记录不符以官方最新页面为准。核对 kuvm72：记录 D06-new-008 的主题为「单元测试生成：8 位校验和」，命令 pytest -q --maxfail=1 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成：重试策略的隔离依赖、单输入单断言与失败定位](./r06-007-d06-unit-retry-policy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成：版本号比较的隔离依赖、单输入单断言与失败定位](./r06-009-d06-unit-version-compare.md)

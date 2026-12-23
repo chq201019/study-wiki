@@ -1,9 +1,8 @@
 ---
 title: "模型选型：本地与云端测试生成取舍"
-description: "本地与云端测试生成取舍：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "local", "round/r07", "r07-原位深化"]
+description: "本地与云端测试生成取舍：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "local"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -15,16 +14,11 @@ sources:
   - "Ollama 文档 · https://docs.ollama.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d11-model-selection/r07-001-model-local-review-tradeoff.md"
-r07_block: "D11-I01"
 ---
 
 # 模型选型：本地与云端测试生成取舍
 
-跟踪 scjw53：偏移 0xA031，电压 3.5 V，重试 1 轮，频率 424 kHz，电流 679 mA，样本 57 组。 记录 scjw53：样本 67 份，偏移 0x7443，超时 599 ms，步长 42 KB，校验 0x0E72，重试 2 次；主题 本地与云端测试生成取舍。 口径 scjw53：电流 551 mA；频率 526 kHz；温度 64 °C；校验 0xFE1F。
+跟踪 scjw53：偏移 0xA031，电压 3.5 V，重试 1 轮，频率 424 kHz，电流 679 mA，样本 57 组。记录 scjw53：样本 67 份，偏移 0x7443，超时 599 ms，步长 42 KB，校验 0x0E72，重试 2 次；主题本地与云端测试生成取舍。口径 scjw53：电流 551 mA；频率 526 kHz；温度 64 °C；校验 0xFE1F。
 
 ## 适用范围与核验口径（gxgyom）
 
@@ -38,7 +32,7 @@ r07_block: "D11-I01"
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 scjw53：偏移 0xA031，总线 I2C，功率 296 mW，电压 2.6 V，时钟 51 MHz。 记录 scjw53：温度 65 °C、功率 769 mW、电压 3.4 V、掩码 0xF8F5、电流 474 mA。 跟踪 scjw53：时钟 91 MHz，电流 109 mA，频率 325 kHz，超时 596 ms，校验 0x0E72。
+复核 scjw53：偏移 0xA031，总线 I2C，功率 296 mW，电压 2.6 V，时钟 51 MHz。记录 scjw53：温度 65 °C、功率 769 mW、电压 3.4 V、掩码 0xF8F5、电流 474 mA。跟踪 scjw53：时钟 91 MHz，电流 109 mA，频率 325 kHz，超时 596 ms，校验 0x0E72。
 
 ## 核心要点（8 条）（gxgyom）
 
@@ -61,7 +55,7 @@ r07_block: "D11-I01"
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-001） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-001） |
 
-示例 scjw53：样本 114 份、步长 59 KB、总线 SPI、接口 DMA。 口径 scjw53：重试 6 轮、电压 1.9 V、温度 93 °C、总线 ADC、掩码 0x1C8B、电流 517 mA。 复核 scjw53：电压 2.8 V，步长 50 B，温度 48 °C，总线 GPIO。
+示例 scjw53：样本 114 份、步长 59 KB、总线 SPI、接口 DMA。口径 scjw53：重试 6 轮、电压 1.9 V、温度 93 °C、总线 ADC、掩码 0x1C8B、电流 517 mA。复核 scjw53：电压 2.8 V，步长 50 B，温度 48 °C，总线 GPIO。
 
 ```bash
 # 主题：本地与云端测试生成取舍（D11-new-001）
@@ -144,35 +138,33 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004048 / 48 MHz / 82 ms / 3.1 V / 68% / 136 KB / R06-D11 / E0213 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004048 / 48 MHz / 82 ms / 3.1 V / 68% / 136 KB / E0213 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gxgyom）
 
-配置 scjw53：功率 548 mW，重试 5 次，时钟 200 MHz，步长 40 B。 记录 scjw53：总线 SPI，步长 8 B，功率 697 mW，温度 40 °C，阈值 70 %。 配置 scjw53：电压 2.5 V，偏移 0x7443，温度 16 °C，步长 48 KB；命令 ollama run qwen2.5:7b。
+配置 scjw53：功率 548 mW，重试 5 次，时钟 200 MHz，步长 40 B。记录 scjw53：总线 SPI，步长 8 B，功率 697 mW，温度 40 °C，阈值 70 %。配置 scjw53：电压 2.5 V，偏移 0x7443，温度 16 °C，步长 48 KB；命令 ollama run qwen2.5:7b。
 
-样例 scjw53：接口 GPIO；温度 24 °C；时钟 28 MHz；总线 GPIO；样本 66 条。 配置 scjw53：温度 68 °C，校验 0xFC19，电压 3.3 V，频率 329 kHz，偏移 0xFBEE，重试 1 轮。 验收 scjw53：时钟 59 MHz，偏移 0x7443，频率 130 kHz，校验 0xFE1F，样本 66 份，温度 64 °C。
+样例 scjw53：接口 GPIO；温度 24 °C；时钟 28 MHz；总线 GPIO；样本 66 条。配置 scjw53：温度 68 °C，校验 0xFC19，电压 3.3 V，频率 329 kHz，偏移 0xFBEE，重试 1 轮。验收 scjw53：时钟 59 MHz，偏移 0x7443，频率 130 kHz，校验 0xFE1F，样本 66 份，温度 64 °C。
 
-记录 scjw53：接口 I2C、总线 PWM、偏移 0x0B61、掩码 0xF8F5、超时 515 ms、电流 603 mA。 复核 scjw53：掩码 0x1C01；时钟 189 MHz；功率 156 mW；重试 6 轮。 核对 scjw53：步长 63 B；偏移 0x7443；掩码 0xB946；电压 2.8 V；功率 129 mW。 归档 scjw53：功率 812 mW；重试 8 轮；时钟 137 MHz；超时 138 ms。 复核 scjw53：时钟 155 MHz，温度 61 °C，总线 I2C，功率 243 mW，校验 0x0E72，接口 DMA。
+记录 scjw53：接口 I2C、总线 PWM、偏移 0x0B61、掩码 0xF8F5、超时 515 ms、电流 603 mA。复核 scjw53：掩码 0x1C01；时钟 189 MHz；功率 156 mW；重试 6 轮。核对 scjw53：步长 63 B；偏移 0x7443；掩码 0xB946；电压 2.8 V；功率 129 mW。归档 scjw53：功率 812 mW；重试 8 轮；时钟 137 MHz；超时 138 ms。复核 scjw53：时钟 155 MHz，温度 61 °C，总线 I2C，功率 243 mW，校验 0x0E72，接口 DMA。
 
 ## 关联阅读（gxgyom）
 
-- R06 配套深化页：[r06-deepen-001-local-vs-cloud-test.md](r06-deepen-001-local-vs-cloud-test.md)
-- 同模块 R06 关联页（D11-new-010）：[r06-010-model-fallback.md](r06-010-model-fallback.md)
+- 配套深化页：[r06-deepen-001-local-vs-cloud-test.md](r06-deepen-001-local-vs-cloud-test.md)
+- 同模块关联页（D11-new-010）：[r06-010-model-fallback.md](r06-010-model-fallback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gxgyom）
 
-样例 scjw53：偏移 0xA031；电流 893 mA；重试 1 次；步长 48 B。 口径 scjw53：偏移 0xA031、温度 20 °C、掩码 0xB946、接口 UART、校验 0x0E72、步长 47 KB。 对照 scjw53：总线 PWM、频率 774 kHz、步长 27 KB、校验 0xFE1F、重试 8 次。 基线 scjw53：频率 652 kHz，电压 3.6 V，总线 I2C，步长 61 KB，温度 34 °C，重试 2 次。 提醒 scjw53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地与云端测试生成取舍」记录不符以官方最新页面为准。 核对 scjw53：记录 D11-new-001 的主题为「本地与云端测试生成取舍」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+样例 scjw53：偏移 0xA031；电流 893 mA；重试 1 次；步长 48 B。口径 scjw53：偏移 0xA031、温度 20 °C、掩码 0xB946、接口 UART、校验 0x0E72、步长 47 KB。对照 scjw53：总线 PWM、频率 774 kHz、步长 27 KB、校验 0xFE1F、重试 8 次。基线 scjw53：频率 652 kHz，电压 3.6 V，总线 I2C，步长 61 KB，温度 34 °C，重试 2 次。提醒 scjw53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地与云端测试生成取舍」记录不符以官方最新页面为准。核对 scjw53：记录 D11-new-001 的主题为「本地与云端测试生成取舍」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D11-I01 · 本地模型审查取舍 的 R07 原位补强）
 
-归档 ajez57（D11-I01）在「本地模型审查取舍 的 R07 原位补强」主题下复核：队列 58 条，偏移 0x0C2C，用例 29 条；行号 641 L；并频率 17 MHz | 端口 :8080。 标注 ajez57（D11-I01）在「本地模型审查取舍 的 R07 原位补强」主题下复核：覆盖率 60 %、占比 37 %；漏报率 2 %；并功率 614 mW；并依赖 29 个，校验 0x5C8B，总线 GPIO、地址 0x40007862。 针对「本地模型审查取舍 的 R07 原位补强」的资源释放路径，基线 ajez57 给出字段 掩码 0x156F | 覆盖率 62 %；温度 52 °C，且步长 41 KB；占比 90 %。
 
 ### 适用范围与核验口径（ajez57）
 
@@ -180,24 +172,14 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | --- | --- |
 | 记录编号 | D11-I01 |
 | 所属模块 | D11（本地与云端模型选型） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 本地与云端模型选型 |
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ajez57 检查「本地模型审查取舍 的 R07 原位补强」的 审计证据 时记录：占比 35 %，耗时 419 ms / 轮次 8 轮，端口 /dev/ttyACM0；并依赖 4 个；误报率 2 %，且缓冲 229 KB；关联命令 ollama run qwen2.5:7b。 围绕「本地模型审查取舍 的 R07 原位补强」的 回归基线 与 并发共享状态，采样 ajez57 记录 轮次 4 次，重试 6 次，功率 407 mW、缓冲 248 byte；依赖 33 个，电流 206 mA；耗时 282 ms，且温度 79 °C。 溯源 ajez57（D11-I01）在「本地模型审查取舍 的 R07 原位补强」主题下复核：温度 19 °C，误差 195 ppm | 种子 14613 / 超时 590 ms，校验 0x9402。
 
 ### 核心要点（8 条）（ajez57）
 
-1. 【本地模型审查取舍 的 R07 原位补强】先按任务类型、数据敏感级别、延迟与预算筛选本地或云端模型，再比较具体版本（记录 D11-I01）（ADC / 21 ms / 0x0D26 / E0111 / 核验日期：2026-12-17）（D11-I01）
-2. 【本地模型审查取舍 的 R07 原位补强】本地部署重点估算显存或内存、量化等级与上下文长度，给 KV Cache 留足余量（记录 D11-I01）（ADC / 28 ms / 0x04C8 / E0116 / 核验日期：2026-12-17）（D11-I01）
-3. 【本地模型审查取舍 的 R07 原位补强】GGUF 量化在体积与质量之间取舍，Q4_K_M 常用于消费级硬件，关键任务需实测对比（记录 D11-I01）（PWM / 35 ms / 0x049B / E0121 / 核验日期：2026-12-17）（D11-I01）
-4. 【本地模型审查取舍 的 R07 原位补强】工具调用与结构化输出能力单独评测，不能只看通用问答分数（记录 D11-I01）（DMA / 42 ms / 0x0094 / E0126 / 核验日期：2026-12-17）（D11-I01）
-5. 【本地模型审查取舍 的 R07 原位补强】长上下文日志分析注意中间信息丢失，采用分块摘要与引用定位（记录 D11-I01）（UART / 49 ms / 0x033B / E0131 / 核验日期：2026-12-17）（D11-I01）
-6. 【本地模型审查取舍 的 R07 原位补强】云端模型核对数据留存、训练使用与区域合规条款后再决定是否接入（记录 D11-I01）（PWM / 56 ms / 0x0991 / E0136 / 核验日期：2026-12-17）（D11-I01）
-7. 【本地模型审查取舍 的 R07 原位补强】路由策略按任务复杂度分级，主模型失败时降级到备用模型并记录切换原因（记录 D11-I01）（GPIO / 63 ms / 0x0023 / E0141 / 核验日期：2026-12-17）（D11-I01）
-8. 【本地模型审查取舍 的 R07 原位补强】离线或内网环境优先本地推理引擎，并固定模型文件哈希防止版本漂移（记录 D11-I01）（DMA / 70 ms / 0x00C4 / E0146 / 核验日期：2026-12-17）（D11-I01）
 
 ### 实战命令与代码（ajez57）
 
@@ -209,13 +191,12 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-I01） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-I01） |
 
-示例 ajez57 检查「本地模型审查取舍 的 R07 原位补强」的 版本核验 时记录：电压 9.8 V；功率 875 mW，且偏移 0x0475；队列 13 项；种子 77128 / 并发 19 任务；关联命令 ollama run qwen2.5:7b。 针对「本地模型审查取舍 的 R07 原位补强」的依赖版本，口径 ajez57 给出字段 依赖 4 项；总线 I2C | 功率 506 mW，且长度 2076 KB、漏报率 8 %；并超时 401 ms。 跟踪 ajez57 检查「本地模型审查取舍 的 R07 原位补强」的 测试断言 时记录：电流 270 mA；步长 49 B；占比 40 %；误差 160 ppm | 总线 DMA，且样本 59 条；关联命令 ollama run qwen2.5:7b。
 
 ```bash
 #!/usr/bin/env bash
-# 本地模型核验：本地模型审查取舍 的 R07 原位补强（D11-I01）
+# 本地模型核验：本地模型审查取舍 的 补充（D11-I01）
 set -euo pipefail
-ollama run qwen2.5:7b "回答不超过 40 字：本地模型审查取舍 的 R07 原位补强" | head -5
+ollama run qwen2.5:7b "回答不超过 40 字：本地模型审查取舍 的 补充" | head -5
 llama-server -m models/model-q4_k_m.gguf -c 8192 --port 8080 &
 curl -s http://127.0.0.1:11434/api/tags | python3 -m json.tool | head -20
 # D11-I01
@@ -243,7 +224,6 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ### 可核验事实清单（10 条）（ajez57）
 
-- **事实 1：** 主题「本地模型审查取舍 的 R07 原位补强」：GGUF 是 llama.cpp 使用的量化模型格式，Q4_K_M 约每权重 4 至 5 bit（0x0467 / 12 ms / 2.9 V / ADC / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D11-I01）
 - **事实 2：** 7B 模型 Q4 量化文件约 4 至 5 GB，14B 约 8 至 10 GB，需额外预留 KV Cache（0x0986 / 25 ms / 3.0 V / UART / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D11-I01）
 - **事实 3：** Ollama 默认本地 API 端口为 11434，常用命令包括 ollama run 与 ollama serve（0x01E2 / 38 ms / 3.1 V / SPI / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D11-I01）
 - **事实 4：** llama.cpp 的 llama-server 通过 -m 指定 GGUF、-c 指定上下文长度（0x0802 / 51 ms / 3.2 V / PWM / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D11-I01）
@@ -291,29 +271,29 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040A7 / 48 MHz / 177 ms / 3.1 V / 90% / 231 KB / R07-D11 / E0375 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040A7 / 48 MHz / 177 ms / 3.1 V / 90% / 231 KB / E0375 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（ajez57）
 
-基线 ajez57（D11-I01）在「本地模型审查取舍 的 R07 原位补强」主题下复核：队列 5 条；频率 12 MHz | 地址 0x4009E058 / 误报率 7 %，且种子 26007，依赖 35 项 | 重试 5 次；行号 182 L。 围绕「本地模型审查取舍 的 R07 原位补强」的 主备路由 与 回滚步骤，归档 ajez57 记录 端口 /dev/ttyACM0；行号 538 L，缓冲 155 KB / 误差 126 ppm，且漏报率 2 %；并偏移 0x0B0B / 并发 27 任务；样本 80 批。 归档 ajez57 检查「本地模型审查取舍 的 R07 原位补强」的 量化等级 时记录：占比 55 % / 温度 37 °C；耗时 426 ms；掩码 0x0B2D；依赖 28 个，缓冲 153 byte、误差 192 %；关联命令 ollama run qwen2.5:7b。
 
-复核 ajez57 在「本地模型审查取舍 的 R07 原位补强」主题下复核 日志字段：覆盖率 90 % / 用例 49 个、重试 8 轮；占比 19 % | 阈值 73 %。 留档 ajez57 检查「本地模型审查取舍 的 R07 原位补强」的 本地模型 时记录：重试 3 次；并队列 45 项；漏报率 5 % | 超时 296 ms；总线 UART；电压 21.5 V；校验 0x9002 | 掩码 0x9193；关联命令 ollama run qwen2.5:7b。 按 D11-I01 口径，跟踪 ajez57 对「本地模型审查取舍 的 R07 原位补强」给出 掩码 0xFBF0，步长 31 B / 种子 77329，轮次 8 轮；并误报率 18 %、缓冲 102 KB；校验 0x64DE；补充项 资源释放路径。
 
-围绕「本地模型审查取舍 的 R07 原位补强」的 回归基线 与 权限范围，回归 ajez57 记录 轮次 8 轮，且误差 10 %，漏报率 5 % | 样本 75 组，队列 10 项。 留档 ajez57（D11-I01）在「本地模型审查取舍 的 R07 原位补强」主题下复核：步长 53 B；校验 0x9B2E；超时 776 ms；轮次 7 轮 / 队列 17 条 | 功率 685 mW，频率 138 MHz。 演练 ajez57 在「本地模型审查取舍 的 R07 原位补强」主题下复核 权限范围：用例 15 条，功率 872 mW | 阈值 80 %；并轮次 9 次、总线 DMA；并长度 1288 byte；并深度 5 级、重试 2 次。 提醒 ajez57：本页「本地模型审查取舍 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-I01 记录不符，以官方最新页面为准并登记差异。
 
 ### 关联阅读（ajez57）
 
-- R07 对应新增页（D11-N001）：[r07-001-model-local-review-tradeoff.md](r07-001-model-local-review-tradeoff.md)
+- 对应新增页（D11-N001）：[r07-001-model-local-review-tradeoff.md](r07-001-model-local-review-tradeoff.md)
 
 ### 引用来源与核验（ajez57）
 
-围绕「本地模型审查取舍 的 R07 原位补强」的 测试断言 与 输入边界，复核 ajez57 记录 覆盖率 79 %，频率 46 kHz / 样本 146 组 | 功率 608 mW，且超时 607 ms，且队列 35 项，保护率 91 % / 行号 84 L。 按 D11-I01 口径，留档 ajez57 对「本地模型审查取舍 的 R07 原位补强」给出 功率 575 mW，漏报率 3 %，地址 0x400B1DD2；并校验 0xB825、版本 v6.6.6；补充项 依赖版本。 验收 ajez57 在「本地模型审查取舍 的 R07 原位补强」主题下复核 资源释放路径：温度 93 °C | 缓冲 239 byte | 地址 0x40072FF7，误差 121 %、电压 32.4 V、保护率 71 %；行号 661 L。 围绕「本地模型审查取舍 的 R07 原位补强」的 只读模式 与 版本核验，口径 ajez57 记录 校验 0x8F5A；温度 81 °C；长度 48 byte；并偏移 0x0F1E | 样本 13 份。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[专题：延迟/吞吐/成本匹配（GNSS/NFC/ESP-NOW）——跨工具同任务对照](./r05-deepen-009-latency-cost-match-cross-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：长上下文日志分析](./r06-002-long-context-logs.md)

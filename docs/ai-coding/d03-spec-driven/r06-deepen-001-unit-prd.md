@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：单元测试策略 的PRD 与验收标准——R06 失败案例、复现验证与清单"
-description: "单元测试策略 · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "unit", "prd", "deepen"]
+title: "深化：规格驱动：单元测试策略的PRD 与验收标准—— 失败案例、复现验证与清单"
+description: "单元测试策略 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-001-unit-prd.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：单元测试策略 的PRD 与验收标准——R06 失败案例、复现验证与清单
+# 规格驱动：单元测试策略的PRD 与验收标准—— 失败案例、复现验证与清单
 
-记录 lmyh97：校验 0x44CF；超时 596 ms；功率 286 mW；总线 PWM；频率 143 kHz。 记录 lmyh97：阈值 95 %，电压 2.0 V，频率 270 kHz，电流 549 mA，校验 0x584B；主题 单元测试策略 · PRD 与验收标准。 口径 lmyh97：接口 DMA、重试 1 轮、总线 GPIO、频率 225 kHz。
+记录 lmyh97：校验 0x44CF；超时 596 ms；功率 286 mW；总线 PWM；频率 143 kHz。记录 lmyh97：阈值 95 %，电压 2.0 V，频率 270 kHz，电流 549 mA，校验 0x584B；主题单元测试策略 · PRD 与验收标准。口径 lmyh97：接口 DMA、重试 1 轮、总线 GPIO、频率 225 kHz。
 
 ## 适用范围与核验口径（anpbqg）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 lmyh97：步长 29 B，功率 103 mW，时钟 215 MHz，偏移 0x83EC，超时 524 ms。 验收 lmyh97：温度 70 °C、步长 22 B、时钟 165 MHz、校验 0xFC06、超时 339 ms。 验收 lmyh97：电流 729 mA，偏移 0x7FAB，总线 CAN，步长 39 B，功率 557 mW。
+基线 lmyh97：步长 29 B，功率 103 mW，时钟 215 MHz，偏移 0x83EC，超时 524 ms。验收 lmyh97：温度 70 °C、步长 22 B、时钟 165 MHz、校验 0xFC06、超时 339 ms。验收 lmyh97：电流 729 mA，偏移 0x7FAB，总线 CAN，步长 39 B，功率 557 mW。
 
 ## 核心要点（8 条）（anpbqg）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-001） |
 | `pytest -q -k unit_prd --junitxml=reports/unit-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-001） |
 
-归档 lmyh97：偏移 0x6711，重试 3 次，校验 0xA9B7，电压 3.6 V，掩码 0x12F3，电流 274 mA。 归档 lmyh97：接口 ADC、功率 296 mW、偏移 0xF510、样本 29 份、频率 742 kHz。 样例 lmyh97：重试 8 次；偏移 0x7FAB；阈值 87 %；时钟 168 MHz；功率 362 mW。
+归档 lmyh97：偏移 0x6711，重试 3 次，校验 0xA9B7，电压 3.6 V，掩码 0x12F3，电流 274 mA。归档 lmyh97：接口 ADC、功率 296 mW、偏移 0xF510、样本 29 份、频率 742 kHz。样例 lmyh97：重试 8 次；偏移 0x7FAB；阈值 87 %；时钟 168 MHz；功率 362 mW。
 
 ```markdown
 # 测试计划：单元测试策略 · PRD 与验收标准（D03-deepen-001）
@@ -141,27 +139,31 @@ def test_acceptance_unit_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010EC / 24 MHz / 246 ms / 3.2 V / 76% / 300 KB / R06-D03 / E0361 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010EC / 24 MHz / 246 ms / 3.2 V / 76% / 300 KB / E0361 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（anpbqg）
 
-归档 lmyh97：总线 SPI，超时 299 ms，温度 81 °C，阈值 58 %，电压 3.2 V，电流 716 mA。 配置 lmyh97：接口 SPI；偏移 0x7FAB；样本 62 组；功率 537 mW；掩码 0x12F3。 验收 lmyh97：功率 355 mW、时钟 150 MHz、偏移 0xF510、超时 425 ms、电压 2.6 V、总线 ADC；命令 pytest --collect-only -q。
+归档 lmyh97：总线 SPI，超时 299 ms，温度 81 °C，阈值 58 %，电压 3.2 V，电流 716 mA。配置 lmyh97：接口 SPI；偏移 0x7FAB；样本 62 组；功率 537 mW；掩码 0x12F3。验收 lmyh97：功率 355 mW、时钟 150 MHz、偏移 0xF510、超时 425 ms、电压 2.6 V、总线 ADC；命令 pytest --collect-only -q。
 
-样例 lmyh97：校验 0x44CF，电压 2.3 V，频率 560 kHz，总线 ADC，温度 45 °C。 配置 lmyh97：电流 734 mA，功率 887 mW，重试 5 次，超时 63 ms，温度 57 °C，校验 0x9885。 跟踪 lmyh97：功率 193 mW；电压 2.4 V；接口 I2C；时钟 142 MHz；校验 0x584B；掩码 0x2B79。
+样例 lmyh97：校验 0x44CF，电压 2.3 V，频率 560 kHz，总线 ADC，温度 45 °C。配置 lmyh97：电流 734 mA，功率 887 mW，重试 5 次，超时 63 ms，温度 57 °C，校验 0x9885。跟踪 lmyh97：功率 193 mW；电压 2.4 V；接口 I2C；时钟 142 MHz；校验 0x584B；掩码 0x2B79。
 
-核对 lmyh97：阈值 81 %；总线 PWM；样本 105 组；频率 551 kHz。 对照 lmyh97：温度 32 °C、校验 0x2EEF、接口 ADC、超时 586 ms、电流 435 mA、阈值 60 %。 跟踪 lmyh97：时钟 145 MHz；接口 ADC；样本 100 组；总线 ADC；掩码 0x12F3。 记录 lmyh97：温度 54 °C，步长 14 KB，阈值 85 %，重试 7 轮。 基线 lmyh97：总线 I2C、电压 3.1 V、样本 87 条、重试 6 次。
+核对 lmyh97：阈值 81 %；总线 PWM；样本 105 组；频率 551 kHz。对照 lmyh97：温度 32 °C、校验 0x2EEF、接口 ADC、超时 586 ms、电流 435 mA、阈值 60 %。跟踪 lmyh97：时钟 145 MHz；接口 ADC；样本 100 组；总线 ADC；掩码 0x12F3。记录 lmyh97：温度 54 °C，步长 14 KB，阈值 85 %，重试 7 轮。基线 lmyh97：总线 I2C、电压 3.1 V、样本 87 条、重试 6 次。
 
 ## 关联阅读（anpbqg）
 
-- R06 基础页：[r06-001-unit-prd.md](r06-001-unit-prd.md)
-- 同模块 R06 关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
+- 基础页：[r06-001-unit-prd.md](r06-001-unit-prd.md)
+- 同模块关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（anpbqg）
 
-示例 lmyh97：功率 676 mW，步长 24 KB，阈值 66 %，偏移 0x83EC，接口 SPI，总线 PWM。 记录 lmyh97：阈值 83 %，时钟 170 MHz，接口 ADC，校验 0xFC06。 样例 lmyh97：时钟 18 MHz；总线 ADC；步长 22 B；校验 0xFC06；接口 CAN；偏移 0x2476。 复核 lmyh97：超时 453 ms；样本 28 组；频率 484 kHz；偏移 0x83EC；功率 750 mW。 提醒 lmyh97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · PRD 与验收标准」记录不符以官方最新页面为准。 核对 lmyh97：记录 D03-deepen-001 的主题为「单元测试策略 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 lmyh97：功率 676 mW，步长 24 KB，阈值 66 %，偏移 0x83EC，接口 SPI，总线 PWM。记录 lmyh97：阈值 83 %，时钟 170 MHz，接口 ADC，校验 0xFC06。样例 lmyh97：时钟 18 MHz；总线 ADC；步长 22 B；校验 0xFC06；接口 CAN；偏移 0x2476。复核 lmyh97：超时 453 ms；样本 28 组；频率 484 kHz；偏移 0x83EC；功率 750 mW。提醒 lmyh97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · PRD 与验收标准」记录不符以官方最新页面为准。核对 lmyh97：记录 D03-deepen-001 的主题为「单元测试策略 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CI 回归门禁的测试计划与追踪](./r06-025-ci-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-002-unit-adr.md)

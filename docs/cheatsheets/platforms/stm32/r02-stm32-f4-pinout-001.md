@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F407VGT6 · R02-001）"
-description: "STM32F4 引脚映射速查表：GPIO 输入输出与上下拉；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F407VGT6）"
+description: "STM32F4 引脚映射速查表：GPIO 输入输出与上下拉；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f4"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F407VGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F407VGT6 · R02-001）
+# STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F407VGT6）
 
-> **适用型号/版本**：STM32F4（代表：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32F4（代表：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：ADC 光敏（PA1 ADC123_IN1）、按键（PA0 上拉 + EXTI0）、旋转编码器 EC11（TIM3 编码器模式 PA6/PA7） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：唤醒后 HSE 需重新起振；低功耗唤醒引脚需来自 PWR_CR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（STM32F429IGT6、Discovery STM32F407G-DISC1）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；基于 ST STM32F4 系列 Errata（2026-12 核验） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F407VGT6 · R02-001
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F407VGT6 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: PA13/PA14（SWDIO/SWCLK） */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4（STM32F407VGT6）的「GPIO 输入输出与上下拉」时，把 PA13/PA14（SWDIO/SWCLK） 作为入口、PB6/PB7（I2C1，TIM4_CH1/CH2） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4（STM32F407VGT6）的「GPIO 输入输出与上下拉」时，把 PA13/PA14（SWDIO/SWCLK） 作为入口、PB6/PB7（I2C1，TIM4_CH1/CH2） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32F407VGT6）：围绕「GPIO 输入输出与上下拉」在 PA13/PA14（SWDIO/SWCLK） 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 的输出，并复核 `GPIOA_OSPEEDR` 的读回值。
-- 任务 B：以 PB6/PB7（I2C1，TIM4_CH1/CH2） 作交叉比对，对照 `TIM1_BDTR` 与 `EXTI4` 比对周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 PB6/PB7（I2C1，TIM4_CH1/CH2） 作交叉比对，对照 `TIM1_BDTR` 与 `EXTI4` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F407VGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F407VGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32F4 | STM32F407VGT6
+#  复核命令单 | STM32F4 | STM32F407VGT6
 # 主题: GPIO 输入输出与上下拉 | 焦点: PA13/PA14（SWDIO/SWCLK）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-f4-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f4-pinout-002.md)
+
+---
+
+**上一篇**：[STM32F4 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（STM32F405RGT](./r02-stm32-f4-periph-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 引脚映射速查表：中断引脚与边沿触发映射（STM32F405RGT6 ·](./r02-stm32-f4-pinout-002.md)

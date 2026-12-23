@@ -1,6 +1,6 @@
 ---
-title: "nRF52 工具链命令速查表：排线长度与信号完整性（nRF52833-DK · R08-007）"
-description: "nRF52 工具链命令速查表：排线长度与信号完整性；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "nRF52 工具链命令速查表：排线长度与信号完整性（nRF52833-DK）"
+description: "nRF52 工具链命令速查表：排线长度与信号完整性；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
@@ -8,7 +8,6 @@ tags:
   - "series/nrf52"
   - "camera"
   - "topic/camera"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -18,7 +17,6 @@ category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "nRF52 / nRF52833-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -29,51 +27,51 @@ sources:
   - "nRF52 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
 ---
 
-# nRF52 工具链命令速查表：排线长度与信号完整性（nRF52833-DK · R08-007）
+# nRF52 工具链命令速查表：排线长度与信号完整性（nRF52833-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-007 ｜ **本页**：R08-007-nrf52-toolchain-camera
+> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：nRF52833-DK（本页 R08-007-nrf52-toolchain-camera）
-- 芯片/内核：Cortex-M4F 64 MHz（nRF52840/52833/52832；nRF52810 为 M4 64 MHz）（本页 R08-007-nrf52-toolchain-camera）
-- 内存与 SDK：nRF52840 1 MB Flash/256 KB RAM；nRF52832 512 KB/64 KB；nRF52833 512 KB/128 KB；nRF52810 192 KB/24 KB；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）（本页 R08-007-nrf52-toolchain-camera）
-- 文档版本：nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata（本页 R08-007-nrf52-toolchain-camera）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 摄像头采集与接口：排线长度与信号完整性（本页 R08-007-nrf52-toolchain-camera）
-- 能力口径：nRF52 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束（本页 R08-007-nrf52-toolchain-camera）
-- 表型/平台组：工具链命令（nrf / nrf52）（本页 R08-007-nrf52-toolchain-camera）
-- 核验日期：2026-12-17（本页 R08-007-nrf52-toolchain-camera）
-- 本页编号：R08-007-nrf52-toolchain-camera
+- 适用型号：nRF52833-DK（本页）
+- 芯片/内核：Cortex-M4F 64 MHz（nRF52840/52833/52832；nRF52810 为 M4 64 MHz）（本页）
+- 内存与 SDK：nRF52840 1 MB Flash/256 KB RAM；nRF52832 512 KB/64 KB；nRF52833 512 KB/128 KB；nRF52810 192 KB/24 KB；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）（本页）
+- 文档版本：nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦摄像头采集与接口：排线长度与信号完整性（本页）
+- 能力口径：nRF52 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束（本页）
+- 表型/平台组：工具链命令（nrf / nrf52）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「排线长度与信号完整性」，本表聚焦 nRF52 的 摄像头采集与接口：nRF52 无摄像头专用接口，视觉方案运用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读出，受 RAM 与连云功耗约束；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本表 R08-007-nrf52-toolchain-camera）。
-2. SPI 屏/触摸要点：低功耗场景可关断 SPIM 时钟；比对 SPIM0_CONFIG 与 nrfx_spim_init()，优先查 休眠后屏无显示（外设时钟被关）（本篇 R08-007-nrf52-toolchain-camera）。
-3. 音频要点：Codec 设定走 TWIM I2C；设定 PDM_GAINL 与 nrfx_i2s_init()，排除 SAADC 溢出（采样速率过高）（本表 R08-007-nrf52-toolchain-camera）。
-4. 摄像头要点：nRF52 无摄像头专用接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读出，受 RAM 与连云功耗约束；复核 SPIM0_CONFIG 与 nrfx_spim_xfer()，警惕 图像撕裂（单缓冲）（本篇 R08-007-nrf52-toolchain-camera） 复现向量：SPI 时钟 29839 kHz，I2C 地址 0x35。（本页 R08-007-nrf52-toolchain-camera）。
-5. 显示要点：休眠时需保存屏幕状态并按需局部刷新；重点 SPIM0_CONFIG 与 nrfx_timer_init()，排查 颜色错误（RGB 位序或对比度寄存器）（本篇 R08-007-nrf52-toolchain-camera）。
-6. 边缘 AI 要点：nRF52 边缘 AI 运用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），Cortex-M4F 的 FPU/DSP 可加速 MFCC/滤波，模型与张量池按 64–256 KB RAM 裁剪，蓝牙连接与推理分时调度；查明 DWT->CYCCNT 与 tflite::MicroInterpreter，关注 算子未注册（OpResolver 缺算子）（本篇 R08-007-nrf52-toolchain-camera）。
-7. 寄存器/控制器焦点：SPIM0_CONFIG 与 TWIM0_ADDRESS；配合 nrfx_spim_xfer() 完成初始化与读回校验（本表 R08-007-nrf52-toolchain-camera） 复现向量：分辨率 256×256，帧率目标 7 fps。（本页 R08-007-nrf52-toolchain-camera）。
-8. 命令/API 入口：`nrfx_twim_tx()` 配合 `west --version`；记下 SDK 版本、参数与返回状态，便于复现「排线长度与信号完整性」（本表 R08-007-nrf52-toolchain-camera） 复现向量：音频采样 8000 Hz，重试 3 次。（本页 R08-007-nrf52-toolchain-camera）。
-9. 错误码与边界：图像撕裂（单缓冲）、相机模块无响应（SPI/UART 设置或供电错误）；优先比对 UARTE0_BAUDRATE 与供电/接线，再按日志定位（本表 R08-007-nrf52-toolchain-camera）。
-10. 接线/引脚约束：VDD/VDDH/NFC 电源与去耦；模块示例 PWM 调光 LED（TIMER + GPIOTE 软件 PWM，P0.15）；注意 3.3V/5V 电平、上拉、共地与排线长度（本篇 R08-007-nrf52-toolchain-camera） 复现向量：张量池 32 KB，超时 1538 ms，标签 706FC5。（本页 R08-007-nrf52-toolchain-camera）。
-11. 迁移提示：nRF52 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本表 R08-007-nrf52-toolchain-camera）。
-12. 验收：在 nRF52833-DK 上完成 摄像头采集与接口 相应的「排线长度与信号完整性」最小用例，记下 nRF52840 Product Specification v1.11 版本、命令输出与波形/图像/音频证据（本表 R08-007-nrf52-toolchain-camera）。
+1. 围绕「排线长度与信号完整性」，本表聚焦 nRF52 的摄像头采集与接口：nRF52 无摄像头专用接口，视觉方案运用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读出，受 RAM 与连云功耗约束；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本表）。
+2. SPI 屏/触摸要点：低功耗场景可关断 SPIM 时钟；比对 SPIM0_CONFIG 与 nrfx_spim_init，优先查休眠后屏无显示（外设时钟被关）（本篇）。
+3. 音频要点：Codec 设定走 TWIM I2C；设定 PDM_GAINL 与 nrfx_i2s_init，排除 SAADC 溢出（采样速率过高）（本表）。
+4. 摄像头要点：nRF52 无摄像头专用接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读出，受 RAM 与连云功耗约束；复核 SPIM0_CONFIG 与 nrfx_spim_xfer，警惕图像撕裂（单缓冲）（本篇） 复现向量：SPI 时钟 29839 kHz，I2C 地址 0x35。（本页）。
+5. 显示要点：休眠时需保存屏幕状态并按需局部刷新；重点 SPIM0_CONFIG 与 nrfx_timer_init，排查颜色错误（RGB 位序或对比度寄存器）（本篇）。
+6. 边缘 AI 要点：nRF52 边缘 AI 运用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），Cortex-M4F 的 FPU/DSP 可加速 MFCC/滤波，模型与张量池按 64–256 KB RAM 裁剪，蓝牙连接与推理分时调度；查明 DWT->CYCCNT 与 tflite::MicroInterpreter，关注算子未注册（OpResolver 缺算子）（本篇）。
+7. 寄存器/控制器焦点：SPIM0_CONFIG 与 TWIM0_ADDRESS；配合 nrfx_spim_xfer 完成初始化与读回校验（本表） 复现向量：分辨率 256×256，帧率目标 7 fps。（本页）。
+8. 命令/API 入口：`nrfx_twim_tx()` 配合 `west --version`；记下 SDK 版本、参数与返回状态，便于复现「排线长度与信号完整性」（本表） 复现向量：音频采样 8000 Hz，重试 3 次。（本页）。
+9. 错误码与边界：图像撕裂（单缓冲）、相机模块无响应（SPI/UART 设置或供电错误）；优先比对 UARTE0_BAUDRATE 与供电/接线，再按日志定位（本表）。
+10. 接线/引脚约束：VDD/VDDH/NFC 电源与去耦；模块示例 PWM 调光 LED（TIMER + GPIOTE 软件 PWM，P0.15）；注意 3.3V/5V 电平、上拉、共地与排线长度（本篇） 复现向量：张量池 32 KB，超时 1538 ms，标签 706FC5。（本页）。
+11. 迁移提示：nRF52 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本表）。
+12. 验收：在 nRF52833-DK 上完成摄像头采集与接口相应的「排线长度与信号完整性」最小用例，记下 nRF52840 Product Specification v1.11 版本、命令输出与波形/图像/音频证据（本表）。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/工具链版本 | 预期输出/验证 |
 | --- | --- | --- | --- |
-| 版本/环境检查（排线长度与信号完整性） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R08-007 焦点 VDD/VDDH/NFC 电源与去耦；核验日期 2026-12-17；先读 help/manual |
-| SPI 屏/触摸初始化验证（排线长度与信号完整性） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R08-007 焦点 DEC1–DEC6 去耦电容引脚（按参考设计）；核验日期 2026-12-17；先读 help/manual |
-| 摄像头采集与接口 联调（排线长度与信号完整性） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R08-007 焦点 P0.00/P0.01（XL1/XL2，32.768 kHz 晶振或普通 IO）；核验日期 2026-12-17；先读 help/manual |
-| 音频/摄像头采集验证（排线长度与信号完整性） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R08-007 焦点 P0.02（AIN0，SAADC 输入）；核验日期 2026-12-17；先读 help/manual |
-| 边缘 AI 推理/回归验证（排线长度与信号完整性） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R08-007 焦点 P0.05–P0.08（GPIOTE/普通 IO）；核验日期 2026-12-17；先读 help/manual |
+| 版本/环境检查（排线长度与信号完整性） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点 VDD/VDDH/NFC 电源与去耦；核验日期 2026-12-17；先读 help/manual |
+| SPI 屏/触摸初始化验证（排线长度与信号完整性） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点 DEC1–DEC6 去耦电容引脚（按参考设计）；核验日期 2026-12-17；先读 help/manual |
+| 摄像头采集与接口联调（排线长度与信号完整性） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点 P0.00/P0.01（XL1/XL2，32.768 kHz 晶振或普通 IO）；核验日期 2026-12-17；先读 help/manual |
+| 音频/摄像头采集验证（排线长度与信号完整性） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点 P0.02（AIN0，SAADC 输入）；核验日期 2026-12-17；先读 help/manual |
+| 边缘 AI 推理/回归验证（排线长度与信号完整性） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点 P0.05–P0.08（GPIOTE/普通 IO）；核验日期 2026-12-17；先读 help/manual |
 
 ## 命令 / 代码片段
 
 ```c
-/* R08-007-nrf52-toolchain-camera | 排线长度与信号完整性 */
+/*  | 排线长度与信号完整性 */
 #include "nrfx_spim.h"
 void r08_cam_read(void) {
   uint8_t rx[32] = {0};
@@ -85,45 +83,45 @@ void r08_cam_read(void) {
 ```
 
 ```bash
-# R08-007 | nRF52 | camera | 排线长度与信号完整性
+#  | nRF52 | camera | 排线长度与信号完整性
 west --version
 west build -b nrf52840dk/nrf52840 -p
-echo "R08-007 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-联调 nRF52（nRF52833-DK）的「排线长度与信号完整性」前，优先读清 DEC1–DEC6 去耦电容引脚（按参考设计） 与 nrfx_twim_tx() 的引脚复用/时钟/供电约束，再执行命令片段与复验清单（本表 R08-007-nrf52-toolchain-camera）。 迁移到同系列相邻型号或其他平台前，优先查验 nRF52 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜优先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R08-007 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R08-007-nrf52-toolchain-camera）。
+联调 nRF52（nRF52833-DK）的「排线长度与信号完整性」前，优先读清 DEC1–DEC6 去耦电容引脚（按参考设计） 与 nrfx_twim_tx 的引脚复用/时钟/供电约束，再执行命令片段与复验清单（本表）。迁移到同系列相邻型号或其他平台前，优先查验 nRF52 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜优先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 图像撕裂（单缓冲）（本篇 R08-007-nrf52-toolchain-camera 观察项）
-- 相机模块无响应（SPI/UART 设置或供电错误）（本表 R08-007-nrf52-toolchain-camera 观察项）
-- NRF_ERROR_TIMEOUT（UART/SPI 传输超时）（本表 R08-007-nrf52-toolchain-camera 观察项）
-- 设定边界：DEC1–DEC6 去耦电容引脚（按参考设计） 与 nrfx_twim_tx() 不可直接照搬其他型号/版本的 SPI 时钟、采样率、摄像头时钟、分辨率或模型输入尺寸，需按 nRF52840 Product Specification v1.11 对照复位值与保留位（本表 R08-007-nrf52-toolchain-camera）
-- 版本边界：R08-007-nrf52-toolchain-camera 以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇 R08-007-nrf52-toolchain-camera）
+- 图像撕裂（单缓冲）（本篇观察项）
+- 相机模块无响应（SPI/UART 设置或供电错误）（本表观察项）
+- NRF_ERROR_TIMEOUT（UART/SPI 传输超时）（本表观察项）
+- 设定边界：DEC1–DEC6 去耦电容引脚（按参考设计） 与 nrfx_twim_tx 不可直接照搬其他型号/版本的 SPI 时钟、采样率、摄像头时钟、分辨率或模型输入尺寸，需按 nRF52840 Product Specification v1.11 对照复位值与保留位（本表）
+- 版本边界：以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 nRF52 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-007-nrf52-toolchain-camera 迁移前先核对「排线长度与信号完整性」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 DEC1–DEC6 去耦电容引脚（按参考设计） 与 nrfx_twim_tx()），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 nRF52 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「排线长度与信号完整性」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 DEC1–DEC6 去耦电容引脚（按参考设计） 与 nrfx_twim_tx），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
 
-## R08 媒体实作任务单（R08-007）
+## 媒体实作任务单
 
-- 任务 A（nRF52833-DK）：围绕「排线长度与信号完整性」在 DEC1–DEC6 去耦电容引脚（按参考设计） 上搭建最小复验，记下 `nrfjprog --ids` 的输出，并回读 `TWIM0_ADDRESS`（R08-007-nrf52-toolchain-camera）。
-- 任务 B：以 nrfx_twim_tx() 作交叉排查，对照 `UARTE0_BAUDRATE` 与 `P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭）` 排查电平/上拉/时钟/分辨率/采样率，记下 R08-007 实测数据与日志（R08-007-nrf52-toolchain-camera）。
-- 任务 C：构造「相机模块无响应（SPI/UART 设定或供电错误）」边界场景，按本篇定位步骤排查并用 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-007-nrf52-toolchain-camera）。
-- 验收记下：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜主题：摄像头采集与接口（交叉五类媒体主题）｜R08-007｜本表 R08-007-nrf52-toolchain-camera｜核验人/日期：______。
+- 任务 A（nRF52833-DK）：围绕「排线长度与信号完整性」在 DEC1–DEC6 去耦电容引脚（按参考设计） 上搭建最小复验，记下 `nrfjprog --ids` 的输出，并回读 `TWIM0_ADDRESS`。
+- 任务 B：以 nrfx_twim_tx 作交叉排查，对照 `UARTE0_BAUDRATE` 与 `P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭）` 排查电平/上拉/时钟/分辨率/采样率，记下实测数据与日志。
+- 任务 C：构造「相机模块无响应（SPI/UART 设定或供电错误）」边界场景，按本篇定位步骤排查并用 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收记下：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜主题：摄像头采集与接口（交叉五类媒体主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R08-007 复核命令单 | nRF52 | nRF52833-DK
+#  复核命令单 | nRF52 | nRF52833-DK
 # 主题: 排线长度与信号完整性 | 域: 摄像头采集与接口 | 焦点: DEC1–DEC6 去耦电容引脚（按参考设计）
 # 复现向量: sclk=29839kHz addr=0x35 256x256 fps=7 rate=8000Hz arena=32KB tag=706FC5
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'verify R08-007 706FC5 done'
+echo 'verify  706FC5 done'
 ```
 
 ## 媒体核对卡与快照
@@ -131,19 +129,19 @@ echo 'verify R08-007 706FC5 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | nRF52833-DK | 按 nRF52840 Product Specification v1.11 核对 |
-| 主题焦点 | 摄像头采集与接口：排线长度与信号完整性 | 页编号 R08-007-nrf52-toolchain-camera |
+| 主题焦点 | 摄像头采集与接口：排线长度与信号完整性 | 页编号 |
 | 关键寄存器/接口 | SPIM0_CONFIG | 读回 TWIM0_ADDRESS |
-| 关键 API/命令 | nrfx_spim_xfer() | 对应命令 west --version |
-| 错误码/边界 | 图像撕裂（单缓冲） | 复核 相机模块无响应（SPI/UART 配置或供电错误） |
-| 来源版本 | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验日期 2026-12-17（R08-007-nrf52-toolchain-camera） |
+| 关键 API/命令 | nrfx_spim_xfer | 对应命令 west --version |
+| 错误码/边界 | 图像撕裂（单缓冲） | 复核相机模块无响应（SPI/UART 配置或供电错误） |
+| 来源版本 | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | 低功耗场景可关断 SPIM 时钟 | R08-007 快照 1｜R08-007-nrf52-toolchain-camera |
-| 音频接口与采集 | nRF52 音频通路使用 I2S（主/从模式，BCLK/LRCLK/MCK，支持立体声与 TDM 片段）与 PDM 数字麦克风，SAADC 可采集模拟麦克风，DMA/PPI 或 对应项 联动降低 CPU 唤醒 | R08-007 快照 2｜R08-007-nrf52-toolchain-camera |
-| 摄像头采集与接口 | nRF52 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | R08-007 快照 3｜R08-007-nrf52-toolchain-camera |
-| 显示接口与图形 | nRF52 显示方案以 SPI/I2C 小屏与低功耗段码/电子纸为主，图形刷新由 CPU 计算后经 SPIM/TWIM 写出，背光用 PWM 调光 | R08-007 快照 4｜R08-007-nrf52-toolchain-camera |
-| 边缘 AI 推理与加速 | nRF52 边缘 AI 采用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），Cortex-M4F 的 FPU/DSP 可加速 MFCC/滤波，模型与张量池按 64–256 KB RAM 裁剪，蓝牙连接与推理分时调度 | R08-007 快照 5｜R08-007-nrf52-toolchain-camera |
+| SPI/I2C 屏与触摸 | 低功耗场景可关断 SPIM 时钟 | 快照 1｜ |
+| 音频接口与采集 | nRF52 音频通路使用 I2S（主/从模式，BCLK/LRCLK/MCK，支持立体声与 TDM 片段）与 PDM 数字麦克风，SAADC 可采集模拟麦克风，DMA/PPI 或对应项联动降低 CPU 唤醒 | 快照 2｜ |
+| 摄像头采集与接口 | nRF52 无摄像头专用接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，模块供电与 JPEG 帧通过串口/SPI 读取，受 RAM 与连云功耗约束 | 快照 3｜ |
+| 显示接口与图形 | nRF52 显示方案以 SPI/I2C 小屏与低功耗段码/电子纸为主，图形刷新由 CPU 计算后经 SPIM/TWIM 写出，背光用 PWM 调光 | 快照 4｜ |
+| 边缘 AI 推理与加速 | nRF52 边缘 AI 采用 Cortex-M 系列上的 TFLite Micro/CMSIS-NN int8 推理与传感器特征提取（KWS/振动/手势），Cortex-M4F 的 FPU/DSP 可加速 MFCC/滤波，模型与张量池按 64–256 KB RAM 裁剪，蓝牙连接与推理分时调度 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -155,11 +153,11 @@ echo 'verify R08-007 706FC5 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | b30ca1667e2cc4d511fe1a77f7b70e2d32ee7de28636b824d6f2ff9980246f07 | 校验 R08-007-nrf52-toolchain-camera 的页面指纹与 R08-007 记录 |
-| 向量指纹 | 09e5ac2ad12c95398ddbb37b0c9b3f3ef2899991c0d25eb0e456d77fe4fe7ad2 | 校验 R08-007-nrf52-toolchain-camera 的向量指纹与 R08-007 记录 |
-| 参数指纹 | 1a9ea5244b671538e960d4a8cf3977fa7a527823d4103258391c50db44a9fe7c | 校验 R08-007-nrf52-toolchain-camera 的参数指纹与 R08-007 记录 |
-| 命令指纹 | 94c78a0670bf65def4f1eca2549491456c2dc9fb21051190e86335d8d3966c48 | 校验 R08-007-nrf52-toolchain-camera 的命令指纹与 R08-007 记录 |
-| 来源指纹 | 1e87c468f0f4a7295edf53e02dfe39644825cd6d407387c978e0fb65cedef0eb | 校验 R08-007-nrf52-toolchain-camera 的来源指纹与 R08-007 记录 |
+| 页面指纹 | b30ca1667e2cc4d511fe1a77f7b70e2d32ee7de28636b824d6f2ff9980246f07 | 校验的页面指纹与记录 |
+| 向量指纹 | 09e5ac2ad12c95398ddbb37b0c9b3f3ef2899991c0d25eb0e456d77fe4fe7ad2 | 校验的向量指纹与记录 |
+| 参数指纹 | 1a9ea5244b671538e960d4a8cf3977fa7a527823d4103258391c50db44a9fe7c | 校验的参数指纹与记录 |
+| 命令指纹 | 94c78a0670bf65def4f1eca2549491456c2dc9fb21051190e86335d8d3966c48 | 校验的命令指纹与记录 |
+| 来源指纹 | 1e87c468f0f4a7295edf53e02dfe39644825cd6d407387c978e0fb65cedef0eb | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -168,7 +166,7 @@ echo 'verify R08-007 706FC5 done'
 - nRF52 板级原理图、引脚图与勘误表（nRF52833-DK，2026-12-17 核验）
 - nRF52 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
 
-- 口径说明（R08-007-nrf52-toolchain-camera）：适用 nRF52833-DK，主题「排线长度与信号完整性」，域 摄像头采集与接口 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 nRF52833-DK，主题「排线长度与信号完整性」，域摄像头采集与接口与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -177,5 +175,9 @@ echo 'verify R08-007 706FC5 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-008（同系列同表型）](./r08-nrf52-toolchain-008.md)
-- [上一轮同类速查表 R07](./r07-nrf52-toolchain-007.md)
+- [相关速查表：（同系列同表型）](./r08-nrf52-toolchain-008.md)
+- [上一轮同类速查表](./r07-nrf52-toolchain-007.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：音频缓冲欠载处理（nRF52832-DK）](./r08-nrf52-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：屏初始化命令序列（Seeed XIAO nRF52840 · R0](./r08-nrf52-toolchain-008.md)

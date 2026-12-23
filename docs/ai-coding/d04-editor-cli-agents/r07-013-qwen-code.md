@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Qwen Code 的审查任务、权限沙箱与批量门禁"
-description: "Qwen Code 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "qwen-code"]
+title: " 代理实战：Qwen Code 的审查任务、权限沙箱与批量门禁"
+description: "Qwen Code 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Qwen Code 的审查任务、权限沙箱与批量门禁
+# 代理实战：Qwen Code 的审查任务、权限沙箱与批量门禁
 
-针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的回滚步骤，溯源 viqu43 给出字段 频率 93 kHz，温度 73 °C，超时 552 ms，用例 20 条、种子 24762；误差 21 %、轮次 2 次，步长 63 B。 围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的 失败注入 与 依赖版本，溯源 viqu43 记录 占比 50 %，地址 0x400F214A，且缓冲 122 byte | 行号 197 L；并发 21 任务、误报率 10 %。 采样 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的 日志字段 时记录：深度 2 级 / 轮次 2 次；接口 USB | 并发 25 线程 | 频率 216 kHz、行号 367 L；关联命令 qwen --version。
+针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的回滚步骤，溯源 viqu43 给出字段频率 93 kHz，温度 73 °C，超时 552 ms，用例 20 条、种子 24762；误差 21 %、步长 63 B。围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的失败注入与依赖版本，溯源 viqu43 记录占比 50 %，地址 0x400F214A，且缓冲 122 byte | 行号 197 L；并发 21 任务、误报率 10 %。采样 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的日志字段时记录：深度 2 级 /；接口 USB | 并发 25 线程 | 频率 216 kHz、行号 367 L；关联命令 qwen --version。
 
 ## 适用范围与核验口径（viqu43）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的 基线对比 与 证据归档，拆解 viqu43 记录 功率 34 mW，超时 107 ms，电压 14.1 V，误报率 18 %、覆盖率 97 %；并缓冲 182 KB，版本 v7.0.0、保护率 77 %。 基线 viqu43（D04-N013）在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核：超时 459 ms、阈值 81 %，且端口 :8080，电压 7.0 V、轮次 4 次。 演练 viqu43 在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核 权限范围：队列 44 条；漏报率 4 %，占比 55 % | 耗时 313 ms；版本 v9.2.1。
+围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的基线对比与证据归档，拆解 viqu43 记录功率 34 mW，超时 107 ms，电压 14.1 V，误报率 18 %、覆盖率 97 %；并缓冲 182 KB，版本 v7.0.0、保护率 77 %。基线 viqu43（D04-N013）在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核：超时 459 ms、阈值 81 %，且端口 :8080，电压 7.0 V。演练 viqu43 在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核权限范围：队列 44 条；漏报率 4 %，占比 55 % | 耗时 313 ms；版本 v9.2.1。
 
 ## 核心要点（8 条）（viqu43）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 35 ms / 0x05D4 / E0125 / 核验日期：2026-12-17）（D04-N013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 35 ms / 0x05D4 / E0125 / 核验日期：2026-12-17）（D04-N013）
 2. 非交互审查需限制轮数与超时：`qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 4`，输出只写入 reports/ 目录（DMA / 42 ms / 0x0B70 / E0130 / 核验日期：2026-12-17）（D04-N013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 49 ms / 0x0DEE / E0135 / 核验日期：2026-12-17）（D04-N013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置设置为只读并限制参数范围（UART / 56 ms / 0x0475 / E0140 / 核验日期：2026-12-17）（D04-N013）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/qwen-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N013） |
 
-围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的 基线对比 与 日志字段，演练 viqu43 记录 依赖 14 个 / 总线 DMA / 行号 233 L；地址 0x400947AE | 保护率 74 %。 针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的版本核验，校准 viqu43 给出字段 地址 0x4002C243；总线 ADC，步长 19 B；并电流 333 mA，缓冲 4 byte，重试 7 次。 提醒 viqu43：本页「Qwen Code 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N013 记录不符，以官方最新页面为准并登记差异。
+围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的基线对比与日志字段，演练 viqu43 记录依赖 14 个 / 总线 DMA / 行号 233 L；地址 0x400947AE | 保护率 74 %。针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的版本核验，校准 viqu43 给出字段地址 0x4002C243；总线 ADC，步长 19 B；并电流 333 mA，缓冲 4 byte，重试 7 次。提醒 viqu43：本页「Qwen Code 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N013 记录不符，以官方最新页面为准并登记差异。
 
 ```json
 {
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007016 / 72 MHz / 32 ms / 3.4 V / 84% / 86 KB / R07-D04 / E0404 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007016 / 72 MHz / 32 ms / 3.4 V / 84% / 86 KB / E0404 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（viqu43）
 
-留档 viqu43（D04-N013）在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核：频率 75 kHz，且漏报率 8 %；并队列 45 项；并偏移 0x048D，依赖 28 个。 核对 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的 超时上限 时记录：频率 236 kHz；行号 634 L；样本 227 份，缓冲 22 byte；并接口 ADC / 耗时 168 ms，且阈值 70 %；关联命令 qwen --version。 围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的 并发共享状态 与 权限范围，跟踪 viqu43 记录 重试 7 次 | 深度 9 级 / 温度 47 °C / 队列 29 项 / 误差 151 %。
+留档 viqu43（D04-N013）在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核：频率 75 kHz，且漏报率 8 %；并队列 45 项；并偏移 0x048D，依赖 28 个。核对 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的超时上限时记录：频率 236 kHz；行号 634 L；样本 227 份，缓冲 22 byte；并接口 ADC / 耗时 168 ms，且阈值 70 %；关联命令 qwen --version。围绕「Qwen Code 的审查任务、权限沙箱与批量门禁」的并发共享状态与权限范围，跟踪 viqu43 记录重试 7 次 | 深度 9 级 / 温度 47 °C / 队列 29 项 / 误差 151 %。
 
-口径 viqu43（D04-N013）在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核：行号 375 L | 总线 SPI；依赖 24 个、耗时 114 ms，且用例 12 个。 核对 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的 权限范围 时记录：依赖 21 个；覆盖率 96 %，用例 23 个，超时 596 ms，且耗时 232 ms；关联命令 qwen --version。 跟踪 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的 版本核验 时记录：队列 64 条，误差 22 %，且超时 782 ms；用例 24 个 | 依赖 8 个 | 缓冲 87 KB | 功率 479 mW；关联命令 qwen --version。
+口径 viqu43（D04-N013）在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核：行号 375 L | 总线 SPI；依赖 24 个、耗时 114 ms，且用例 12 个。核对 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的权限范围时记录：依赖 21 个；覆盖率 96 %，用例 23 个，超时 596 ms，且耗时 232 ms；关联命令 qwen --version。跟踪 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的版本核验时记录：队列 64 条，误差 22 %，且超时 782 ms；用例 24 个 | 依赖 8 个 | 缓冲 87 KB | 功率 479 mW；关联命令 qwen --version。
 
-溯源 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的 审计证据 时记录：行号 151 L，接口 I2C；并重试 3 次，漏报率 1 % | 缓冲 249 KB；并轮次 1 轮 | 用例 24 条；关联命令 qwen --version。 针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的输入边界，对照 viqu43 给出字段 功率 638 mW；并偏移 0x0A6D，误报率 12 %；种子 20152；长度 2527 byte，漏报率 8 % / 深度 2 层。 审查 viqu43 在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核 版本核验：重试 5 次；并地址 0x400EE4C6，版本 v1.1.7，且并发 15 任务；用例 36 条，种子 66210。 对照 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的 兼容接口 时记录：长度 2186 KB | 频率 133 kHz | 校验 0xE980，耗时 176 ms；并队列 17 条，样本 140 批；关联命令 qwen --version。
+溯源 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的审计证据时记录：行号 151 L，接口 I2C；并重试 3 次，漏报率 1 % | 缓冲 249 KB；并| 用例 24 条；关联命令 qwen --version。针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的输入边界，对照 viqu43 给出字段功率 638 mW；并偏移 0x0A6D，误报率 12 %；种子 20152；长度 2527 byte，漏报率 8 % / 深度 2 层。审查 viqu43 在「Qwen Code 的审查任务、权限沙箱与批量门禁」主题下复核版本核验：重试 5 次；并地址 0x400EE4C6，版本 v1.1.7，且并发 15 任务；用例 36 条，种子 66210。对照 viqu43 检查「Qwen Code 的审查任务、权限沙箱与批量门禁」的兼容接口时记录：长度 2186 KB | 频率 133 kHz | 校验 0xE980，耗时 176 ms；并队列 17 条，样本 140 批；关联命令 qwen --version。
 
 ## 关联阅读（viqu43）
 
-- R07 配套深化页：[r07-deepen-013-qwen-code.md](r07-deepen-013-qwen-code.md)
-- 同模块 R07 关联页（D04-N002）：[r07-002-codex.md](r07-002-codex.md)
+- 配套深化页：[r07-deepen-013-qwen-code.md](r07-deepen-013-qwen-code.md)
+- 同模块关联页（D04-N002）：[r07-002-codex.md](r07-002-codex.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（viqu43）
 
-针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的依赖版本，口径 viqu43 给出字段 缓冲 142 byte，且耗时 159 ms | 超时 410 ms；队列 48 项；用例 39 条。 针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的权限范围，对照 viqu43 给出字段 深度 7 层；频率 70 kHz、电压 9.6 V，用例 52 个；并温度 86 °C；覆盖率 80 %；长度 425 byte。 针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的资源释放路径，审查 viqu43 给出字段 误报率 16 %，保护率 95 %，且队列 10 项、长度 2393 byte；并超时 808 ms / 耗时 374 ms。 针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的性能基线，回归 viqu43 给出字段 缓冲 186 KB，总线 DMA，且端口 :8080 / 并发 6 线程；保护率 78 %，且行号 281 L。
+针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的依赖版本，口径 viqu43 给出字段缓冲 142 byte，且耗时 159 ms | 超时 410 ms；队列 48 项；用例 39 条。针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的权限范围，对照 viqu43 给出字段深度 7 层；频率 70 kHz、电压 9.6 V，用例 52 个；并温度 86 °C；覆盖率 80 %；长度 425 byte。针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的资源释放路径，审查 viqu43 给出字段误报率 16 %，保护率 95 %，且队列 10 项、长度 2393 byte；并超时 808 ms / 耗时 374 ms。针对「Qwen Code 的审查任务、权限沙箱与批量门禁」的性能基线，回归 viqu43 给出字段缓冲 186 KB，总线 DMA，且端口 :8080 / 并发 6 线程；保护率 78 %，且行号 281 L。
 
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：opencode 的审查任务、权限沙箱与批量门禁](./r07-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Goose 的审查任务、权限沙箱与批量门禁](./r07-014-goose.md)

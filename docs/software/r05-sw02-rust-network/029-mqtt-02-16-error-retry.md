@@ -1,15 +1,12 @@
 ---
 category: software
-description: Rust tokio 异步 TCP 回显服务的错误码映射与重试策略：面向 SW-02 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-SW-02-076）。
-round: R05
+description: Rust tokio 异步 TCP 回显服务的错误码映射与重试策略：面向 SW-02 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - The Rust Programming Language（edition 2024, rustc 1.85+）、std::net、tokio 1.x、embedded-io 0.6、embassy-net 0.6 与 rustls 0.23 官方文档（核验日期 2026-12-16）
 - OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
 - IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
 - Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - software
 - sw-02
 - 无线网络协议
@@ -27,108 +24,108 @@ verified_at: '2026-12-16'
 
 # Rust tokio 异步 TCP 回显服务：错误码映射与重试策略（认证）
 
-> 适用边界：R05-SW-02-076 讨论 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略，信道/带宽/负载/温度等条件随页给出，量产前须按具体型号数据手册与协议规范复核。
+> 适用边界：讨论 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略，信道/带宽/负载/温度等条件随页给出，量产前须按具体型号数据手册与协议规范复核。
 
 ## 知识点 1：Rust tokio 异步 TCP 回显服务 · 错误码映射与重试策略：认证结论与边界
 
-对 Rust tokio 异步 TCP 回显服务 做 错误码映射与重试策略 时，R05-SW-02-076 要求记录对象型号、MqttClient 复位值、TP_TX 外部网络与 认证 条件，否则结论不可复核。若只能保留一项验收证据，R05-SW-02-076 选择 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
+对 Rust tokio 异步 TCP 回显服务做错误码映射与重试策略时，要求记录对象型号、MqttClient 复位值、TP_TX 外部网络与认证条件，否则结论不可复核。若只能保留一项验收证据，选择 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
 
-R05-SW-02-076 将主题 MQTT/TLS 与应用协议 与 认证 模式绑定，所有结论都带 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
+ 将主题 MQTT/TLS 与应用协议与认证模式绑定，所有结论都带 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
-- 记录号：R05-SW-02-076；对象：Rust tokio 异步 TCP 回显服务（SW-02 / MQTT/TLS 与应用协议）。
-- 关键约束：#[tokio::main] async fn main()，TcpListener::bind("0.0.0.0:8080").await，loop （ let (mut s, peer)=listener.accept().await 并处理错误; tokio::spawn(...) ）。
+- 记录号：；对象：Rust tokio 异步 TCP 回显服务（SW-02 / MQTT/TLS 与应用协议）。
+- 关键约束：#[tokio::main] async fn main，TcpListener::bind("0.0.0.0:8080").await，loop （let (mut s, peer)=listener.accept.await 并处理错误; tokio::spawn(...)）。
 - 目标模式：认证；主参考：Rust 2024/std::net/tokio/embassy-net。
-- 核心判据：TP_TX 电平/波形、MqttClient 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立（R05-SW-02-076）。
+- 核心判据：TP_TX 电平/波形、MqttClient 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
-下表把 R05-SW-02-076 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | Rust tokio 异步 TCP 回显服务（SW-02）：#[tokio::main] async fn main()，TcpListener::bind("0.0.0.0:8080").await，loop （ let (mut s, peer)=listener.accept().await 并处理错误; tokio::spawn(...) ） |
+| F1 对象与型号 | Rust tokio 异步 TCP 回显服务（SW-02）：#[tokio::main] async fn main，TcpListener::bind("0.0.0.0:8080").await，loop （let (mut s, peer)=listener.accept.await 并处理错误; tokio::spawn(...)） |
 | F2 关键条件 | Broker broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0% |
 | F3 寄存器/配置 | MqttClient 与 rustls::ClientConfig；接口调用 rumqttc::AsyncClient::new(opts, 10) / tokio::time::timeout(Duration::from_secs(10), fut) |
 | F4 引脚/通道 | TP_TX；中断/事件 mio epoll |
 | F5 异常与边界 | Elapsed timeout；MqttError::ConnectionRefused |
 | F6 公式/判据 | BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s |
-| F7 工具链/平台 | Rust 2024/std::net/tokio/embassy-net；rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23；记录号 R05-SW-02-076 |
+| F7 工具链/平台 | Rust 2024/std::net/tokio/embassy-net；rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23；记录号 |
 | F8 资料与版本 | The Rust Programming Language；OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TL；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：可复现步骤：Rust tokio 异步 TCP 回显服务的错误码映射与重试策略
 
-复现 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略 时，R05-SW-02-076 先断网/断开对端验证本地状态机，再接入 broker2.example.net 或网关复测重连。为避免把配置错误误判为硬件故障，R05-SW-02-076 先用 rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 检查时钟、复位与引脚复用，再观察 TP_TX 的电平/波形。
+复现 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略时，先断网/断开对端验证本地状态机，再接入 broker2.example.net 或网关复测重连。为避免把配置错误误判为硬件故障，先用 rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 检查时钟、复位与引脚复用，再观察 TP_TX 的电平/波形。
 
-可复现步骤（R05-SW-02-076）：
-1. 确认 Rust 2024/std::net/tokio/embassy-net 工具链（rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23）版本与目标型号，记录 R05-SW-02-076 的 SW-02 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 Rust 2024/std::net/tokio/embassy-net 工具链（rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23）版本与目标型号，记录的 SW-02 基线与 2026-12-16 资料版本。
 2. 核对 TP_TX 的复用、外围匹配/上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 MqttClient、rustls::ClientConfig，调用 rumqttc::AsyncClient::new(opts, 10) 并立即读回。
-4. 以 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 TP_TX 波形或抓包与 tokio::time::timeout(Duration::from_secs(10), fut) 输出，按 R05-SW-02-076 记录延迟/吞吐/误差。
-5. 注入 Elapsed timeout 对应异常，确认 mio epoll 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-02-076）。
+4. 以 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 TP_TX 波形或抓包与 tokio::time::timeout(Duration::from_secs(10), fut) 输出，按记录延迟/吞吐/误差。
+5. 注入 Elapsed timeout 对应异常，确认 mio epoll 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-SW-02-076，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```rust
-// R05-SW-02-076 | Rust tokio 异步 TCP 回显服务 | broker2.example.net:1883 | 关闭（明文 1883） | QoS 0
+//  | Rust tokio 异步 TCP 回显服务 | broker2.example.net:1883 | 关闭（明文 1883） | QoS 0
 // rumqttc::AsyncClient::new(opts, 10) / tokio::time::timeout(Duration::from_secs(10), fut)：主题 dev/node-100/telemetry，keepalive 30 s
 async fn mqtt_publish() -> Result<(), &'static str> {
     let topic = "dev/node-100/telemetry";
-    println!("R05-SW-02-076 topic={} qos=0 rtt_ms=5", topic);
+    println!(" topic={} qos=0 rtt_ms=5", topic);
     Err("Elapsed timeout") // 检查 MqttClient/rustls::ClientConfig 与证书
 }
 ```
 
-配套台架/网络检查命令（R05-SW-02-076，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-SW-02-076 台架/网络检查：Rust tokio 异步 TCP 回显服务 / 错误码映射与重试策略
+#  台架/网络检查：Rust tokio 异步 TCP 回显服务 / 错误码映射与重试策略
 # 期望：broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0%；MqttClient 读回与写入一致，TP_TX 电平/波形正常
 # 若失败：先查 rustls::ClientConfig 状态位、Elapsed timeout 与 MqttError::ConnectionRefused，再记录 Broker broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0%
-echo "case=R05-SW-02-076 batch=SW-02 topic=mqtt pin=TP_TX tool=rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23"
+echo "case= batch=SW-02 topic=mqtt pin=TP_TX tool=rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23"
 ```
 
 
-案例记录 R05-SW-02-076：认证 验证中 Rust tokio 异步 TCP 回显服务 触发“Elapsed timeout”；现场先量 1.8 V 供电与 TP_TX 阻抗，再用 rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 观察 mio epoll 与抓包，读回 MqttClient 发现配置位未生效；根因是初始化顺序与 rumqttc::AsyncClient::new(opts, 10) 调用时机冲突，修正后恢复 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0%，余量 54.8 dB。
+案例记录：认证验证中 Rust tokio 异步 TCP 回显服务触发“Elapsed timeout”；现场先量 1.8 V 供电与 TP_TX 阻抗，再用 rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 观察 mio epoll 与抓包，读回 MqttClient 发现配置位未生效；根因是初始化顺序与 rumqttc::AsyncClient::new(opts, 10) 调用时机冲突，修正后恢复 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0%，余量 54.8 dB。
 
 ## 知识点 3：Rust tokio 异步 TCP 回显服务的错误码映射与重试策略归档与下一步
 
-归档 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略 时，R05-SW-02-076 把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。最后检查 Rust tokio 异步 TCP 回显服务 的跨栏目链接与资料来源，R05-SW-02-076 确认寄存器名、引脚号与版本说明均与当前页面一致。
+归档 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略时，把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。最后检查 Rust tokio 异步 TCP 回显服务的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明均与当前页面一致。
 
-R05-SW-02-076 交付前逐项勾选：
-- [ ] 确认 Rust tokio 异步 TCP 回显服务 型号/修订版、Rust 2024/std::net/tokio/embassy-net 工具链版本（rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23）与记录号 R05-SW-02-076 已归档。
-- [ ] 核对 R05-SW-02-076 的 TP_TX 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 Rust tokio 异步 TCP 回显服务型号/修订版、Rust 2024/std::net/tokio/embassy-net 工具链版本（rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23）与记录号已归档。
+- [ ] 核对的 TP_TX 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 MqttClient 与 rustls::ClientConfig，确认 rumqttc::AsyncClient::new(opts, 10) 调用成功且无 Elapsed timeout。
-- [ ] 用频谱仪/示波器/抓包实测 R05-SW-02-076 的 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
-- [ ] 完成 认证 边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 MqttError::ConnectionRefused 注入。
-- [ ] 保存 R05-SW-02-076 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
+- [ ] 完成认证边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 MqttError::ConnectionRefused 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-SW-02-076 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-SW-02-076）：The Rust Programming Language；OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3；寄存器、引脚、射频/协议参数均为面向 Rust tokio 异步 TCP 回显服务 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：The Rust Programming Language；OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3；寄存器、引脚、射频/协议参数均为面向 Rust tokio 异步 TCP 回显服务的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 4：异常定位：Rust tokio 异步 TCP 回显服务的Elapsed timeout
 
-在 R05-SW-02-076 的故障树中，Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略 失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。排查 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略 时，R05-SW-02-076 首先核对 Elapsed timeout 与 MqttError::ConnectionRefused 的出现条件，而不是直接更换芯片或模块。
+在的故障树中，Rust tokio 异步 TCP 回显服务的错误码映射与重试策略失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。排查 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略时，首先核对 Elapsed timeout 与 MqttError::ConnectionRefused 的出现条件，而不是直接更换芯片或模块。
 
-R05-SW-02-076 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-SW-02-076） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | TP_TX 复用、时钟/供电、MqttClient 未使能 | 读回 MqttClient 与 rustls::ClientConfig，量供电 1.8 V | 按初始化顺序修复并回归 |
 | Elapsed timeout | 配置错误/天线匹配/远端不可达/证书问题 | 查 mio epoll 计数、TP_TX 波形与抓包 | 修正配置、匹配或证书后重试 |
 | MqttError::ConnectionRefused | 信号弱/信道干扰/时序或超时不匹配 | 记录 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-SW-02-076 的边界测试覆盖 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 Elapsed timeout / MqttError::ConnectionRefused，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 与 Elapsed timeout / MqttError::ConnectionRefused，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-SW-02-076）：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 Elapsed timeout 与 MqttError::ConnectionRefused；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 Elapsed timeout 与 MqttError::ConnectionRefused；修复前后写回复盘表。
 
 ## 知识点 5：测量记录：错误码映射与重试策略在Rust tokio 异步 TCP 回显服务上的表现
 
-复核 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略（R05-SW-02-076）需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。检查 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略 时，R05-SW-02-076 用电流探头/源表测峰值与平均电流，用 tokio::time::timeout(Duration::from_secs(10), fut) 交叉核对，偏差超过 5% 要查探头零点与采样率。
+复核 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。检查 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略时，用电流探头/源表测峰值与平均电流，用 tokio::time::timeout(Duration::from_secs(10), fut) 交叉核对，偏差超过 5% 要查探头零点与采样率。
 
-R05-SW-02-076 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
+ 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
 
-| 测量项（R05-SW-02-076） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker2.example.net:1883 | 关闭（明文 1883） / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -136,21 +133,21 @@ R05-SW-02-076 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C�
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | Elapsed timeout | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-SW-02-076 的数值口径为 calculated，在 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 复核；超差时按故障树核对 TP_TX 与 rustls::ClientConfig。
+ 的数值口径为 calculated，在 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 复核；超差时按故障树核对 TP_TX 与 rustls::ClientConfig。
 
 ## 知识点 6：Rust tokio 异步 TCP 回显服务原理：错误码映射与重试策略与rustls::ClientConfig
 
-R05-SW-02-076 特别指出 Rust tokio 异步 TCP 回显服务 的 错误码映射与重试策略 不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。R05-SW-02-076 提醒 Rust tokio 异步 TCP 回显服务 的时序预算：BDP 625.0 B、TLS 握手 18 ms，超出后首当其冲的表现是 Elapsed timeout。
+ 特别指出 Rust tokio 异步 TCP 回显服务的错误码映射与重试策略不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。提醒 Rust tokio 异步 TCP 回显服务的时序预算：BDP 625.0 B、TLS 握手 18 ms，超出后首当其冲的表现是 Elapsed timeout。
 
-- 平台事实（R05-SW-02-076）：rumqttc 0.24 的 EventLoop 需单独 tokio task 驱动，publish 返回的 NoticeFuture 可用于 QoS 1 确认。
-- 对象与接口（R05-SW-02-076）：Rust tokio 异步 TCP 回显服务 必须同时核对 TP_TX、MqttClient 与 rustls::ClientConfig 的实测/读回条件。
-- 公式展开（R05-SW-02-076）：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
+- 平台事实：rumqttc 0.24 的 EventLoop 需单独 tokio task 驱动，publish 返回的 NoticeFuture 可用于 QoS 1 确认。
+- 对象与接口：Rust tokio 异步 TCP 回显服务必须同时核对 TP_TX、MqttClient 与 rustls::ClientConfig 的实测/读回条件。
+- 公式展开：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
 
-R05-SW-02-076 的公式口径按 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-SW-02-076 的核对基线（Rust 2024/std::net/tokio/embassy-net，2026-12-16 资料口径）：
+ 的核对基线（Rust 2024/std::net/tokio/embassy-net，2026-12-16 资料口径）：
 
-| 基线项（R05-SW-02-076） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 1.8 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 120 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
@@ -161,27 +158,31 @@ R05-SW-02-076 的核对基线（Rust 2024/std::net/tokio/embassy-net，2026-12-1
 
 ## 知识点 7：Rust tokio 异步 TCP 回显服务的认证版本差异与兼容
 
-R05-SW-02-076 提醒移植 Rust tokio 异步 TCP 回显服务 时不要只改引脚：MqttClient 位域、mio epoll 触发条件与 tokio::time::timeout(Duration::from_secs(10), fut) 错误码语义都要逐项核对。在 R05-SW-02-076 的兼容矩阵中，Rust tokio 异步 TCP 回显服务 的寄存器位域、mio epoll 语义与 tokio::time::timeout(Duration::from_secs(10), fut) 返回码是迁移时最容易出错的三处。
+ 提醒移植 Rust tokio 异步 TCP 回显服务时不要只改引脚：MqttClient 位域、mio epoll 触发条件与 tokio::time::timeout(Duration::from_secs(10), fut) 错误码语义都要逐项核对。在的兼容矩阵中，Rust tokio 异步 TCP 回显服务的寄存器位域、mio epoll 语义与 tokio::time::timeout(Duration::from_secs(10), fut) 返回码是迁移时最容易出错的三处。
 
-R05-SW-02-076 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-SW-02-076） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Rust 2024/std::net/tokio/embassy-net + rumqttc::AsyncClient::new(opts, 10) + TP_TX | rustc/cargo 1.85+ + probe-rs + tokio 1.x + rustls 0.23 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | MqttClient、mio epoll 与 tokio::time::timeout(Duration::from_secs(10), fut) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-SW-02-076 所引 The Rust Programming Language；OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 回归 rumqttc::AsyncClient::new(opts, 10) 与 Elapsed timeout。
+ 所引 The Rust Programming Language；OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker2.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 回归 rumqttc::AsyncClient::new(opts, 10) 与 Elapsed timeout。
 
-- 兼容提醒（R05-SW-02-076）：核对 TP_TX 复用、MqttClient/rustls::ClientConfig 位域与 mio epoll 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 TP_TX 复用、MqttClient/rustls::ClientConfig 位域与 mio epoll 语义，升级后按同一组用例重跑。
 
-复核补充 1（R05-SW-02-076）：对比 Rust tokio 异步 TCP 回显服务 在运行与休眠下的 rustls::ClientConfig 读回值，确认静态电流来源并关闭未用外设与上拉。
+复核补充 1：对比 Rust tokio 异步 TCP 回显服务在运行与休眠下的 rustls::ClientConfig 读回值，确认静态电流来源并关闭未用外设与上拉。
 
-## 交叉链接（R05-SW-02-076）
+## 交叉链接
 
-以下链接用于把 R05-SW-02-076 中的 Rust tokio 异步 TCP 回显服务 与 错误码映射与重试策略 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 Rust tokio 异步 TCP 回显服务与错误码映射与重试策略放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [Smith 圆图调匹配实操：EMC 预测试与认证项（实战）](/docs/hardware/r05-hw09-rf-measure/006-wifi-03-15-emc-pre-cert)（硬件开发 · HW-09）
-- [深化：l1 硬件阶段：参考资料与延伸阅读（实战）](/docs/course/cr-01-deepen/136-shenhua-obj02-asp19)（课程路线 · CR-01）
-- [深化：ESP32 classic Wi-Fi/蓝牙：MAC/PHY 与帧过滤（清单）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-020)（芯片专栏 · CH-02）
+- [l1 硬件阶段：参考资料与延伸阅读（实战）](/docs/course/cr-01-deepen/136-shenhua-obj02-asp19)（课程路线 · CR-01）
+- [ESP32 classic Wi-Fi/蓝牙：MAC/PHY 与帧过滤（清单）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-020)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[Rust TLS 客户端 rustls：队列/缓冲与背压（复盘）](./028-mqtt-05-08-queue-backpressure.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Rust 帧编解码与 serde/CBOR：多节点并发与队列调度（进阶）](./030-mqtt-11-17-multi-node-schedule.md)

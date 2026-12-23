@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：LCD/射频/高速接口占用（ESP32-C61-DevKitC-1 · R02-018）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：LCD/射频/高速接口占用；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：LCD/射频/高速接口占用（ESP32-C61-DevKitC-1）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：LCD/射频/高速接口占用；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-others"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-others"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61-DevKitC-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：LCD/射频/高速接口占用（ESP32-C61-DevKitC-1 · R02-018）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：LCD/射频/高速接口占用（ESP32-C61-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-018
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **LCD/射频/高速接口占用 / 典型模块引脚选择**：舵机 SG90（LEDC 50 Hz）、WS2812 灯带（RMT TX）、无源蜂鸣器（LEDC） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连） 设计电平与限流。
 9. **低功耗与定时引脚约束 · LCD/射频/高速接口占用**：支持 RTC 定时器、ext0/ext1 或 LP GPIO 唤醒；低功耗唤醒引脚需来自 LP_AON / LP_IO 相关寄存器（按型号 TRM） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（LCD/射频/高速接口占用）**：同系列不同封装或板卡（ESP32-C2-DevKitM-1、ESP32-C5-DevKitC-1）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **LCD/射频/高速接口占用｜迁移与原理图复用排查**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **LCD/射频/高速接口占用｜迁移与原理图复用排查**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **LCD/射频/高速接口占用 / 核验与来源**：核验日期 2026-12-16；参照 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes 与 Espressif 各型号 Errata List（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C2/C5/C61/H2/P4 · ESP32-C61-DevKitC-1 · R02-018
+// ESP-IDF v5.5.x GPTimer · ESP32-C2/C5/C61/H2/P4 · ESP32-C61-DevKitC-1 · 
 // 主题: LCD/射频/高速接口占用 | 焦点: UART0 TX/RX（默认下载日志）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -83,7 +81,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32-C61-DevKitC-1 的「LCD/射频/高速接口占用」复核清单排查 UART0 TX/RX（默认下载日志） 与 SPI Flash 占用引脚（按模组规格书），以免把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-018 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32-C61-DevKitC-1 的「LCD/射频/高速接口占用」复核清单排查 UART0 TX/RX（默认下载日志） 与 SPI Flash 占用引脚（按模组规格书），以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,21 +95,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「LCD/射频/高速接口占用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-018）
+## 实作任务单
 
 - 任务 A（ESP32-C61-DevKitC-1）：围绕「LCD/射频/高速接口占用」在 UART0 TX/RX（默认下载日志） 上搭建最小测试，记录 `idf.py set-target esp32h2` 的输出，并查验 `GPIO_OUT_REG` 的读回值。
-- 任务 B：以 SPI Flash 占用引脚（按模组规格书） 作交叉比对，对照 `TIMG_RTCCALICFG_REG` 与 `RTC WDT` 比对周期、触发沿与标志清除，记录 R02-018 实测波形。
+- 任务 B：以 SPI Flash 占用引脚（按模组规格书） 作交叉比对，对照 `TIMG_RTCCALICFG_REG` 与 `RTC WDT` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（目标型号无此 GPIO 或引脚被占用）」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-018｜核验人/日期：______。
+- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-018 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
 # 主题: LCD/射频/高速接口占用 | 焦点: UART0 TX/RX（默认下载日志）
 esptool.py --chip esp32c5 chip_id
 esptool.py --chip esp32h2 read_mac
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
-echo 'verify R02-018 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-018 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-esp32-others-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-others-pinout-001.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：电机驱动/舵机 PWM 引脚（ESP](./r02-esp32-others-pinout-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 移植/验证速查表：从 ESP32-C3 迁到 ESP](./r02-esp32-others-porting-001.md)

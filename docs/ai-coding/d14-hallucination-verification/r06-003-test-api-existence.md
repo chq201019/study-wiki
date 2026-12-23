@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：测试框架 API 存在性"
-description: "测试框架 API 存在性：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "test"]
+description: "测试框架 API 存在性：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：测试框架 API 存在性
 
-核对 aieq78：温度 61 °C、时钟 88 MHz、频率 61 kHz、掩码 0x9AE4、重试 6 次、样本 120 组。 样例 aieq78：总线 PWM；时钟 114 MHz；超时 456 ms；校验 0x98A8；电流 400 mA；主题 测试框架 API 存在性。 归档 aieq78：样本 37 份、总线 ADC、接口 SPI、步长 50 B。
+核对 aieq78：温度 61 °C、时钟 88 MHz、频率 61 kHz、掩码 0x9AE4、重试 6 次、样本 120 组。样例 aieq78：总线 PWM；时钟 114 MHz；超时 456 ms；校验 0x98A8；电流 400 mA；主题测试框架 API 存在性。归档 aieq78：样本 37 份、总线 ADC、接口 SPI、步长 50 B。
 
 ## 适用范围与核验口径（wmbubg）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 aieq78：校验 0x84F6；重试 7 次；偏移 0x27A2；步长 11 KB；阈值 81 %；总线 I2C。 验收 aieq78：掩码 0xDF14，频率 260 kHz，电压 2.7 V，温度 95 °C，重试 2 次，偏移 0x7255。 配置 aieq78：掩码 0xDF14，超时 266 ms，步长 24 KB，时钟 192 MHz。
+配置 aieq78：校验 0x84F6；重试 7 次；偏移 0x27A2；步长 11 KB；阈值 81 %；总线 I2C。验收 aieq78：掩码 0xDF14，频率 260 kHz，电压 2.7 V，温度 95 °C，重试 2 次，偏移 0x7255。配置 aieq78：掩码 0xDF14，超时 266 ms，步长 24 KB，时钟 192 MHz。
 
 ## 核心要点（8 条）（wmbubg）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-003） |
 | `python3 -m verify.claims --topic test-api-existence --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-003） |
 
-样例 aieq78：重试 4 次；功率 833 mW；接口 GPIO；阈值 71 %；总线 GPIO；时钟 106 MHz。 验收 aieq78：电压 3.0 V，样本 74 组，接口 ADC，总线 DMA。 核对 aieq78：阈值 70 %；掩码 0x5737；样本 42 组；步长 9 KB。
+样例 aieq78：重试 4 次；功率 833 mW；接口 GPIO；阈值 71 %；总线 GPIO；时钟 106 MHz。验收 aieq78：电压 3.0 V，样本 74 组，接口 ADC，总线 DMA。核对 aieq78：阈值 70 %；掩码 0x5737；样本 42 组；步长 9 KB。
 
 ```python
 # 主题：测试框架 API 存在性（D14-new-003）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-003: 56"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0B5 / 136 MHz / 191 ms / 3.4 V / 60% / 245 KB / R06-D14 / E0975 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0B5 / 136 MHz / 191 ms / 3.4 V / 60% / 245 KB / E0975 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wmbubg）
 
-记录 aieq78：总线 GPIO，电压 3.1 V，温度 71 °C，偏移 0xABC3，功率 598 mW。 配置 aieq78：样本 105 份，接口 GPIO，校验 0x1781，频率 238 kHz，偏移 0x9CBA，重试 5 次。 复核 aieq78：重试 2 轮；总线 ADC；偏移 0x27A2；掩码 0x9AE4；命令 curl -sI https://docs.example/register。
+记录 aieq78：总线 GPIO，电压 3.1 V，温度 71 °C，偏移 0xABC3，功率 598 mW。配置 aieq78：样本 105 份，接口 GPIO，校验 0x1781，频率 238 kHz，偏移 0x9CBA，重试 5 次。复核 aieq78：重试 2 轮；总线 ADC；偏移 0x27A2；掩码 0x9AE4；命令 curl -sI https://docs.example/register。
 
-配置 aieq78：频率 199 kHz、重试 8 次、校验 0x1781、温度 56 °C、超时 346 ms、时钟 167 MHz。 记录 aieq78：偏移 0x675E；校验 0xBA18；阈值 77 %；时钟 150 MHz；功率 665 mW；电压 2.3 V。 跟踪 aieq78：样本 76 条，阈值 91 %，时钟 140 MHz，接口 DMA。
+配置 aieq78：频率 199 kHz、重试 8 次、校验 0x1781、温度 56 °C、超时 346 ms、时钟 167 MHz。记录 aieq78：偏移 0x675E；校验 0xBA18；阈值 77 %；时钟 150 MHz；功率 665 mW；电压 2.3 V。跟踪 aieq78：样本 76 条，阈值 91 %，时钟 140 MHz，接口 DMA。
 
-口径 aieq78：温度 24 °C；校验 0xBA18；电流 430 mA；电压 3.6 V。 配置 aieq78：接口 UART，温度 68 °C，阈值 86 %，总线 GPIO，电流 397 mA。 验收 aieq78：接口 UART；总线 I2C；样本 106 份；时钟 76 MHz；电流 831 mA。 验收 aieq78：温度 89 °C，电流 63 mA，电压 2.3 V，步长 64 KB。 归档 aieq78：电压 3.5 V；校验 0xBA18；步长 63 B；重试 2 轮。
+口径 aieq78：温度 24 °C；校验 0xBA18；电流 430 mA；电压 3.6 V。配置 aieq78：接口 UART，温度 68 °C，阈值 86 %，总线 GPIO，电流 397 mA。验收 aieq78：接口 UART；总线 I2C；样本 106 份；时钟 76 MHz；电流 831 mA。验收 aieq78：温度 89 °C，电流 63 mA，电压 2.3 V，步长 64 KB。归档 aieq78：电压 3.5 V；校验 0xBA18；步长 63 B；重试 2 轮。
 
 ## 关联阅读（wmbubg）
 
-- R06 配套深化页：[r06-deepen-003-test-api-existence.md](r06-deepen-003-test-api-existence.md)
-- 同模块 R06 关联页（D14-new-013）：[r06-013-cross-source-check.md](r06-013-cross-source-check.md)
+- 配套深化页：[r06-deepen-003-test-api-existence.md](r06-deepen-003-test-api-existence.md)
+- 同模块关联页（D14-new-013）：[r06-013-cross-source-check.md](r06-013-cross-source-check.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wmbubg）
 
-归档 aieq78：步长 15 B；接口 ADC；超时 73 ms；时钟 71 MHz；电流 774 mA。 记录 aieq78：超时 173 ms；阈值 79 %；电流 447 mA；总线 UART；频率 273 kHz；步长 25 KB。 基线 aieq78：时钟 30 MHz，步长 6 KB，偏移 0x27A2，电压 3.1 V。 口径 aieq78：校验 0x84F6；掩码 0x5737；频率 718 kHz；功率 533 mW。 提醒 aieq78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试框架 API 存在性」记录不符以官方最新页面为准。 核对 aieq78：记录 D14-new-003 的主题为「测试框架 API 存在性」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+归档 aieq78：步长 15 B；接口 ADC；超时 73 ms；时钟 71 MHz；电流 774 mA。记录 aieq78：超时 173 ms；阈值 79 %；电流 447 mA；总线 UART；频率 273 kHz；步长 25 KB。基线 aieq78：时钟 30 MHz，步长 6 KB，偏移 0x27A2，电压 3.1 V。口径 aieq78：校验 0x84F6；掩码 0x5737；频率 718 kHz；功率 533 mW。提醒 aieq78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试框架 API 存在性」记录不符以官方最新页面为准。核对 aieq78：记录 D14-new-003 的主题为「测试框架 API 存在性」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-002-protocol-field](./r06-002-protocol-field.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：断言库行为与参数顺序](./r06-004-assertion-behavior.md)

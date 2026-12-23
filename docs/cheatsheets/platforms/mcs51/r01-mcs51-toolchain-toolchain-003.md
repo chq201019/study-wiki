@@ -1,15 +1,13 @@
 ---
-title: "8051 工具链与下载 工具链命令速查表：计算波特率/定时器（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-003）"
-description: "8051 工具链与下载 工具链命令速查表：计算波特率/定时器；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "8051 工具链与下载工具链命令速查表：计算波特率/定时器（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）"
+description: "8051 工具链与下载工具链命令速查表：计算波特率/定时器；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6"
@@ -20,9 +18,9 @@ sources:
   - "8051 工具链与下载 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 8051 工具链与下载 工具链命令速查表：计算波特率/定时器（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-003）
+# 8051 工具链与下载工具链命令速查表：计算波特率/定时器（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）
 
-> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ cp main.hex releases/%Y%m%d-fw.hex && sha256sum releases/*firmware.hex
 
 ## 使用与核验建议
 
-本页聚焦 8051 工具链与下载 的「计算波特率/定时器」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦 8051 工具链与下载的「计算波特率/定时器」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：12T 模式 SMOD=1 公式：TH1=256-Fosc/(12*32*baud)；STC15/8 1T 不同需查手册。
 - 边界条件：冷启动握手；CH340/CP2102 驱动；串口被占用；型号/波特率错误。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ cp main.hex releases/%Y%m%d-fw.hex && sha256sum releases/*firmware.hex
 - Keil C51 User's Guide (v9.61)
 - SDCC 4.4.0 Compiler Manual & MCS51 Port
 - STC-ISP v6.92 用户手册与 stcgal 1.6 Documentation
-- 8051 工具链与下载 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 8051 工具链与下载官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ cp main.hex releases/%Y%m%d-fw.hex && sha256sum releases/*firmware.hex
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-mcs51-toolchain-toolchain-001](./r01-mcs51-toolchain-toolchain-001.md)
+
+---
+
+**上一篇**：[8051 工具链与下载工具链命令速查表：编译错误排查（Keil C51 / SDCC / ST](./r01-mcs51-toolchain-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载工具链命令速查表：STC8 USB 下载（STC8H8K64U）（Kei](./r01-mcs51-toolchain-toolchain-004.md)

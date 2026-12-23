@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 引脚映射速查表：Fuse 位（ATmega328PB · R01-012）"
-description: "ATmega328P 引脚映射速查表：Fuse 位；适用 ATmega328PB 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：Fuse 位（ATmega328PB）"
+description: "ATmega328P 引脚映射速查表：Fuse 位；适用 ATmega328PB 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328PB / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega328P 引脚映射速查表：Fuse 位（ATmega328PB · R01-012）
+# ATmega328P 引脚映射速查表：Fuse 位（ATmega328PB）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328PB）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328PB）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **D3 (PD3)** 支持 INT1 / OC2B / PWM / PCINT19；边界条件：PWM Timer2 通道 B；外部中断 1；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **A1 (PC1)**：复用/功能为 ADC1 / PCINT9；电气与使用约束：模拟输入；外接高阻抗传感器需加运放缓冲。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **引脚分配与 strapping 检查（ATmega328P）**（上电默认电平/BOOT/strapping/Flash 占用/调试脚总则）：适用 ATmega328P-PU (Arduino UNO R3)；5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；按 Microchip ATmega328P Datasheet DS40002061B (2018), I/O Ports / Timers / USART / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **D6 (PD6)** 支持 OC0A / PWM / AIN0 / PCINT22；边界条件：PWM Timer0 A；改变频率会影响 millis()；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **D6 (PD6)** 支持 OC0A / PWM / AIN0 / PCINT22；边界条件：PWM Timer0 A；改变频率会影响 millis；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega328p-pinout-001](./r01-atmega328p-pinout-001.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：下载与调试接口（ATmega328P）（Pro Mini](./r01-atmega328p-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：D12 (PB4)（ATmega328P-PU (Ardu](./r01-atmega328p-pinout-013.md)

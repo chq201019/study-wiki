@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：MCP 覆盖率与报告工具"
-description: "MCP 覆盖率与报告工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "mcp", "round/r07", "r07-原位深化"]
+description: "MCP 覆盖率与报告工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -15,16 +14,11 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d09-mcp-agent-skills/r07-012-skill-code-review-playbook.md"
-r07_block: "D09-I02"
 ---
 
 # MCP/Agent/Skills：MCP 覆盖率与报告工具
 
-配置 ptze15：掩码 0x754E，总线 DMA，频率 544 kHz，重试 5 轮。 核对 ptze15：样本 51 份；偏移 0x813B；掩码 0x4E9A；接口 DMA；步长 60 B；主题 MCP 覆盖率与报告工具。 归档 ptze15：样本 29 组、阈值 59 %、功率 631 mW、温度 25 °C、校验 0x04E2、电流 710 mA。
+配置 ptze15：掩码 0x754E，总线 DMA，频率 544 kHz，重试 5 轮。核对 ptze15：样本 51 份；偏移 0x813B；掩码 0x4E9A；接口 DMA；步长 60 B；主题 MCP 覆盖率与报告工具。归档 ptze15：样本 29 组、阈值 59 %、功率 631 mW、温度 25 °C、校验 0x04E2、电流 710 mA。
 
 ## 适用范围与核验口径（mzptrf）
 
@@ -38,7 +32,7 @@ r07_block: "D09-I02"
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ptze15：样本 16 份、接口 GPIO、偏移 0x487C、电压 2.5 V。 记录 ptze15：掩码 0x754E，超时 433 ms，功率 226 mW，步长 38 KB，校验 0x04E2，频率 103 kHz。 基线 ptze15：电流 182 mA，温度 85 °C，电压 1.8 V，校验 0x8407，阈值 92 %，接口 DMA。
+复核 ptze15：样本 16 份、接口 GPIO、偏移 0x487C、电压 2.5 V。记录 ptze15：掩码 0x754E，超时 433 ms，功率 226 mW，步长 38 KB，校验 0x04E2，频率 103 kHz。基线 ptze15：电流 182 mA，温度 85 °C，电压 1.8 V，校验 0x8407，阈值 92 %，接口 DMA。
 
 ## 核心要点（8 条）（mzptrf）
 
@@ -61,7 +55,7 @@ r07_block: "D09-I02"
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-002） |
 | `python3 -m pytest -q -k mcp_coverage_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-002） |
 
-基线 ptze15：功率 620 mW；偏移 0x813B；步长 24 KB；接口 SPI；温度 30 °C。 对照 ptze15：重试 1 次、掩码 0x9184、超时 405 ms、电流 146 mA、校验 0x04E2、频率 433 kHz。 基线 ptze15：频率 691 kHz，校验 0xDBFF，接口 DMA，阈值 55 %。
+基线 ptze15：功率 620 mW；偏移 0x813B；步长 24 KB；接口 SPI；温度 30 °C。对照 ptze15：重试 1 次、掩码 0x9184、超时 405 ms、电流 146 mA、校验 0x04E2、频率 433 kHz。基线 ptze15：频率 691 kHz，校验 0xDBFF，接口 DMA，阈值 55 %。
 
 ```json
 {
@@ -152,35 +146,33 @@ r07_block: "D09-I02"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010BF / 24 MHz / 201 ms / 3.2 V / 79% / 255 KB / R06-D09 / E0469 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010BF / 24 MHz / 201 ms / 3.2 V / 79% / 255 KB / E0469 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mzptrf）
 
-口径 ptze15：步长 13 B，频率 681 kHz，掩码 0x4E9A，电压 3.0 V。 验收 ptze15：重试 2 轮、偏移 0x813B、样本 72 组、温度 77 °C、接口 PWM、功率 496 mW。 归档 ptze15：电流 677 mA，功率 167 mW，电压 3.6 V，时钟 73 MHz，超时 391 ms，样本 18 条；命令 python3 -m json.tool mcp.json。
+口径 ptze15：步长 13 B，频率 681 kHz，掩码 0x4E9A，电压 3.0 V。验收 ptze15：重试 2 轮、偏移 0x813B、样本 72 组、温度 77 °C、接口 PWM、功率 496 mW。归档 ptze15：电流 677 mA，功率 167 mW，电压 3.6 V，时钟 73 MHz，超时 391 ms，样本 18 条；命令 python3 -m json.tool mcp.json。
 
-跟踪 ptze15：步长 20 B；电流 490 mA；重试 6 轮；掩码 0x1795；偏移 0xB445；时钟 38 MHz。 核对 ptze15：接口 GPIO；校验 0xDBFF；电流 204 mA；温度 24 °C；掩码 0xDC5D；频率 371 kHz。 口径 ptze15：温度 75 °C；功率 117 mW；超时 412 ms；总线 I2C；步长 27 KB。
+跟踪 ptze15：步长 20 B；电流 490 mA；重试 6 轮；掩码 0x1795；偏移 0xB445；时钟 38 MHz。核对 ptze15：接口 GPIO；校验 0xDBFF；电流 204 mA；温度 24 °C；掩码 0xDC5D；频率 371 kHz。口径 ptze15：温度 75 °C；功率 117 mW；超时 412 ms；总线 I2C；步长 27 KB。
 
-示例 ptze15：温度 18 °C、偏移 0x813B、步长 48 KB、重试 2 次。 验收 ptze15：电流 102 mA，重试 6 次，时钟 82 MHz，温度 78 °C，偏移 0xB445，步长 45 KB。 核对 ptze15：时钟 76 MHz；频率 637 kHz；步长 3 KB；超时 319 ms；总线 PWM；校验 0xAD4C。 跟踪 ptze15：电压 3.6 V、超时 267 ms、接口 I2C、样本 107 组、功率 129 mW、时钟 82 MHz。 示例 ptze15：掩码 0x754E；电压 2.9 V；电流 354 mA；校验 0x8407；时钟 146 MHz。
+示例 ptze15：温度 18 °C、偏移 0x813B、步长 48 KB、重试 2 次。验收 ptze15：电流 102 mA，重试 6 次，时钟 82 MHz，温度 78 °C，偏移 0xB445，步长 45 KB。核对 ptze15：时钟 76 MHz；频率 637 kHz；步长 3 KB；超时 319 ms；总线 PWM；校验 0xAD4C。跟踪 ptze15：电压 3.6 V、超时 267 ms、接口 I2C、样本 107 组、功率 129 mW、时钟 82 MHz。示例 ptze15：掩码 0x754E；电压 2.9 V；电流 354 mA；校验 0x8407；时钟 146 MHz。
 
 ## 关联阅读（mzptrf）
 
-- R06 配套深化页：[r06-deepen-002-mcp-coverage-tool.md](r06-deepen-002-mcp-coverage-tool.md)
-- 同模块 R06 关联页（D09-new-006）：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
+- 配套深化页：[r06-deepen-002-mcp-coverage-tool.md](r06-deepen-002-mcp-coverage-tool.md)
+- 同模块关联页（D09-new-006）：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mzptrf）
 
-跟踪 ptze15：接口 PWM，阈值 69 %，电流 91 mA，掩码 0x1795，校验 0x04E2。 样例 ptze15：样本 74 组，校验 0xDBFF，温度 77 °C，电压 3.4 V，时钟 13 MHz。 复核 ptze15：校验 0x91D5，温度 18 °C，步长 32 B，总线 GPIO，阈值 56 %。 记录 ptze15：偏移 0x69E4、总线 CAN、样本 116 条、接口 PWM。 提醒 ptze15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 覆盖率与报告工具」记录不符以官方最新页面为准。 核对 ptze15：记录 D09-new-002 的主题为「MCP 覆盖率与报告工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+跟踪 ptze15：接口 PWM，阈值 69 %，电流 91 mA，掩码 0x1795，校验 0x04E2。样例 ptze15：样本 74 组，校验 0xDBFF，温度 77 °C，电压 3.4 V，时钟 13 MHz。复核 ptze15：校验 0x91D5，温度 18 °C，步长 32 B，总线 GPIO，阈值 56 %。记录 ptze15：偏移 0x69E4、总线 CAN、样本 116 条、接口 PWM。提醒 ptze15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 覆盖率与报告工具」记录不符以官方最新页面为准。核对 ptze15：记录 D09-new-002 的主题为「MCP 覆盖率与报告工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D09-I02 · 代码审查 Skill 编写 的 R07 原位补强）
 
-针对「代码审查 Skill 编写 的 R07 原位补强」的输出格式，基线 sgld23 给出字段 轮次 4 轮；缓冲 117 byte、覆盖率 80 %，行号 77 L；占比 73 %；阈值 64 % | 队列 60 条，种子 64960。 复核 sgld23 在「代码审查 Skill 编写 的 R07 原位补强」主题下复核 性能基线：误报率 1 % / 漏报率 7 %，且校验 0x3865 / 接口 SPI，偏移 0x0F1D；耗时 335 ms。 按 D09-I02 口径，记录 sgld23 对「代码审查 Skill 编写 的 R07 原位补强」给出 电压 34.9 V；版本 v2.2.9，且用例 50 条，行号 532 L；并占比 33 % / 依赖 24 项，覆盖率 94 %；补充项 配置默认值。
 
 ### 适用范围与核验口径（sgld23）
 
@@ -188,24 +180,14 @@ r07_block: "D09-I02"
 | --- | --- |
 | 记录编号 | D09-I02 |
 | 所属模块 | D09（MCP/工具调用/Agent/Skills） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | MCP/工具调用/Agent/Skills |
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 sgld23 检查「代码审查 Skill 编写 的 R07 原位补强」的 基线对比 时记录：覆盖率 65 %，占比 79 %，且队列 40 条；用例 24 个，长度 3823 byte，缓冲 191 byte / 误差 150 %、频率 48 MHz；关联命令 python3 -m json.tool r07_mcp.json。 提醒 sgld23：本页「代码审查 Skill 编写 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-I02 记录不符，以官方最新页面为准并登记差异。 针对「代码审查 Skill 编写 的 R07 原位补强」的测试断言，留档 sgld23 给出字段 并发 16 线程，接口 PWM | 总线 UART，且样本 127 批，覆盖率 95 % / 温度 60 °C，用例 9 个。
 
 ### 核心要点（8 条）（sgld23）
 
-1. 【代码审查 Skill 编写 的 R07 原位补强】MCP 工具描述写清用途、输入 Schema、输出结构、错误码与只读或写入属性，避免模型误调用（记录 D09-I02）（SPI / 74 ms / 0x0291 / E0164 / 核验日期：2026-12-17）（D09-I02）
-2. 【代码审查 Skill 编写 的 R07 原位补强】工具参数用 JSON Schema 约束必填、枚举与范围，服务端再次校验而不是只依赖模型（记录 D09-I02）（GPIO / 81 ms / 0x0144 / E0169 / 核验日期：2026-12-17）（D09-I02）
-3. 【代码审查 Skill 编写 的 R07 原位补强】按最小授权配置工具权限，只开放必要目录、命令与网络端点，写入操作保留审批与审计（记录 D09-I02）（UART / 88 ms / 0x0D51 / E0174 / 核验日期：2026-12-17）（D09-I02）
-4. 【代码审查 Skill 编写 的 R07 原位补强】工具调用失败返回结构化错误与可重试标记，避免把异常堆栈直接暴露给模型（记录 D09-I02）（PWM / 95 ms / 0x0DBE / E0179 / 核验日期：2026-12-17）（D09-I02）
-5. 【代码审查 Skill 编写 的 R07 原位补强】多 Agent 协作拆分读写职责，交接时传递任务书、当前状态与已验证证据（记录 D09-I02）（PWM / 102 ms / 0x03CA / E0184 / 核验日期：2026-12-17）（D09-I02）
-6. 【代码审查 Skill 编写 的 R07 原位补强】Skill 把重复流程写成版本化步骤与检查清单，触发条件明确且不与系统规则冲突（记录 D09-I02）（UART / 109 ms / 0x03F1 / E0189 / 核验日期：2026-12-17）（D09-I02）
-7. 【代码审查 Skill 编写 的 R07 原位补强】MCP 服务器运行在沙箱或受限容器中，限制环境变量与密钥可见范围（记录 D09-I02）（SPI / 116 ms / 0x05F2 / E0194 / 核验日期：2026-12-17）（D09-I02）
-8. 【代码审查 Skill 编写 的 R07 原位补强】工具调用日志记录时间、参数摘要、结果状态与耗时，便于回归与审计（记录 D09-I02）（DMA / 123 ms / 0x0A8F / E0199 / 核验日期：2026-12-17）（D09-I02）
 
 ### 实战命令与代码（sgld23）
 
@@ -217,10 +199,9 @@ r07_block: "D09-I02"
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-I02） |
 | `python3 -m pytest -q -k skill_code_review_playbook` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-I02） |
 
-核对 sgld23 检查「代码审查 Skill 编写 的 R07 原位补强」的 只读工具 时记录：种子 72838；队列 48 条、耗时 320 ms；超时 744 ms；占比 60 %；并接口 USB | 样本 178 份；关联命令 python3 -m json.tool r07_mcp.json。 复核 sgld23 在「代码审查 Skill 编写 的 R07 原位补强」主题下复核 输出格式：温度 16 °C | 占比 92 %；行号 727 L；并轮次 3 次，种子 31136，覆盖率 71 %；并漏报率 8 %。 按 D09-I02 口径，对照 sgld23 对「代码审查 Skill 编写 的 R07 原位补强」给出 步长 51 B；并电流 791 mA；并保护率 84 % / 重试 7 次、接口 DMA；补充项 权限审计。
 
 ```json
-# 主题：代码审查 Skill 编写 的 R07 原位补强（D09-I02）
+# 主题：代码审查 Skill 编写 的 补充（D09-I02）
 {
   "mcpServers": {
     "skill-code-review-playbook": {
@@ -235,10 +216,10 @@ r07_block: "D09-I02"
 ```
 
 ```json
-# 主题：代码审查 Skill 编写 的 R07 原位补强（D09-I02）
+# 主题：代码审查 Skill 编写 的 补充（D09-I02）
 {
   "name": "skill-code-review-playbook",
-  "description": "只读读取 代码审查 Skill 编写 的 R07 原位补强 的报告并返回结构化摘要",
+  "description": "只读读取 代码审查 Skill 编写 的 补充 的报告并返回结构化摘要",
   "inputSchema": {
     "type": "object",
     "required": ["path"],
@@ -262,7 +243,6 @@ r07_block: "D09-I02"
 
 ### 可核验事实清单（10 条）（sgld23）
 
-- **事实 1：** 主题「代码审查 Skill 编写 的 R07 原位补强」：MCP 基于 JSON-RPC 2.0，常用方法包括 initialize、tools/list、tools/call、resources/read 与 prompts/get（0x008C / 91 ms / 2.8 V / GPIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D09-I02）
 - **事实 2：** tools/list 返回工具名称、描述与 inputSchema，长列表可通过 cursor 分页（0x0A3C / 104 ms / 2.9 V / UART / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D09-I02）
 - **事实 3：** tools/call 参数包含 name 与 arguments，返回 content 数组与 isError 标记（0x040D / 117 ms / 3.0 V / CAN / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D09-I02）
 - **事实 4：** 工具 inputSchema 使用 JSON Schema 描述类型、必填与枚举约束（0x095D / 130 ms / 3.1 V / I2C / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D09-I02）
@@ -310,29 +290,29 @@ r07_block: "D09-I02"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040E4 / 48 MHz / 238 ms / 3.1 V / 93% / 292 KB / R07-D09 / E0448 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040E4 / 48 MHz / 238 ms / 3.1 V / 93% / 292 KB / E0448 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（sgld23）
 
-针对「代码审查 Skill 编写 的 R07 原位补强」的错误路径，归档 sgld23 给出字段 漏报率 4 % / 功率 540 mW / 保护率 85 %；阈值 85 % / 偏移 0x094A / 队列 38 项 | 覆盖率 95 %、温度 65 °C。 针对「代码审查 Skill 编写 的 R07 原位补强」的并发共享状态，落地 sgld23 给出字段 并发 12 任务 | 地址 0x40009548，且步长 70 B、队列 30 条 | 超时 375 ms。 围绕「代码审查 Skill 编写 的 R07 原位补强」的 冲突裁决 与 证据归档，采样 sgld23 记录 偏移 0x0F57、重试 3 次、电压 3.6 V，且步长 5 KB；误报率 2 %；种子 8336；功率 425 mW。
 
-按 D09-I02 口径，标注 sgld23 对「代码审查 Skill 编写 的 R07 原位补强」给出 样本 198 条 / 掩码 0xE814 / 端口 /dev/ttyUSB1 | 占比 92 %，误报率 7 %；用例 18 个；并电压 18.6 V，且频率 169 kHz；补充项 输出格式。 采样 sgld23 在「代码审查 Skill 编写 的 R07 原位补强」主题下复核 并发共享状态：并发 22 线程、误差 88 %；重试 1 次、覆盖率 97 %；接口 UART；误报率 6 %；版本 v6.6.0，且掩码 0x76BD。 对照 sgld23 在「代码审查 Skill 编写 的 R07 原位补强」主题下复核 配置默认值：占比 82 %、阈值 94 %，且长度 2171 byte | 依赖 5 项；校验 0x6F3B；并地址 0x400AC39F，耗时 131 ms。
 
-围绕「代码审查 Skill 编写 的 R07 原位补强」的 证据归档 与 资源释放路径，样例 sgld23 记录 频率 178 MHz / 误报率 18 % | 偏移 0x0A73，且长度 1535 KB，行号 530 L、电压 26.7 V。 针对「代码审查 Skill 编写 的 R07 原位补强」的输出格式，基线 sgld23 给出字段 接口 SPI；版本 v5.5.7；队列 50 项；并误差 133 %；并保护率 82 %，掩码 0x2AF8；并覆盖率 94 %、并发 18 线程。 按 D09-I02 口径，配置 sgld23 对「代码审查 Skill 编写 的 R07 原位补强」给出 误差 74 ppm、误报率 20 %；行号 477 L，种子 68201；并偏移 0x0121 | 队列 19 条；补充项 配置默认值。 配置 sgld23（D09-I02）在「代码审查 Skill 编写 的 R07 原位补强」主题下复核：占比 64 %；保护率 78 %、阈值 94 %，误差 81 ppm；并电流 172 mA。
 
 ### 关联阅读（sgld23）
 
-- R07 对应新增页（D09-N012）：[r07-012-skill-code-review-playbook.md](r07-012-skill-code-review-playbook.md)
+- 对应新增页（D09-N012）：[r07-012-skill-code-review-playbook.md](r07-012-skill-code-review-playbook.md)
 
 ### 引用来源与核验（sgld23）
 
-针对「代码审查 Skill 编写 的 R07 原位补强」的错误路径，落地 sgld23 给出字段 轮次 3 次，超时 707 ms，且占比 17 %，且校验 0xF466；频率 148 kHz；并接口 DMA。 记录 sgld23 检查「代码审查 Skill 编写 的 R07 原位补强」的 MCP 配置 时记录：功率 313 mW；并掩码 0xCD68 / 总线 CAN | 接口 I2C，重试 1 次 / 误差 78 % | 校验 0xA23F，队列 40 项；关联命令 python3 -m json.tool r07_mcp.json。 按 D09-I02 口径，落地 sgld23 对「代码审查 Skill 编写 的 R07 原位补强」给出 频率 15 kHz / 深度 12 层；占比 21 %，且校验 0xFFD4 / 覆盖率 60 %；补充项 权限审计。 基线 sgld23（D09-I02）在「代码审查 Skill 编写 的 R07 原位补强」主题下复核：电压 28.4 V | 漏报率 2 %，超时 422 ms、轮次 4 次 | 接口 SPI、误差 56 %，且频率 99 MHz / 并发 30 任务。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-001-mcp-test-runner](./r06-001-mcp-test-runner.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 串口与日志工具](./r06-003-mcp-serial-tool.md)

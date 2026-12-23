@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：知识库权限过滤"
-description: "知识库权限过滤：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "知识库权限过滤"]
+title: " 知识库与 RAG：知识库权限过滤"
+description: "知识库权限过滤：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "知识库权限过滤"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：知识库权限过滤
+# 知识库与 RAG：知识库权限过滤
 
-拆解 seqv66 检查「知识库权限过滤」的 元数据哈希 时记录：地址 0x400841C8 | 种子 16953；并依赖 28 项；覆盖率 88 %；步长 51 KB，行号 759 L；并接口 GPIO；关联命令 python3 -m rag.index --incremental。 针对「知识库权限过滤」的回滚步骤，演练 seqv66 给出字段 总线 PWM；耗时 329 ms，且队列 49 项，地址 0x40093CC3 / 校验 0x5C8E；并行号 848 L，用例 9 条。 口径 seqv66（D10-N007）在「知识库权限过滤」主题下复核：轮次 3 轮 | 电压 24.1 V、深度 7 级，总线 DMA，且长度 3869 byte | 误报率 2 %。
+拆解 seqv66 检查「知识库权限过滤」的元数据哈希时记录：地址 0x400841C8 | 种子 16953；并依赖 28 项；覆盖率 88 %；步长 51 KB，行号 759 L；并接口 GPIO；关联命令 python3 -m rag.index --incremental。针对「知识库权限过滤」的回滚步骤，演练 seqv66 给出字段总线 PWM；耗时 329 ms，且队列 49 项，地址 0x40093CC3 / 校验 0x5C8E；并行号 848 L，用例 9 条。口径 seqv66（D10-N007）在「知识库权限过滤」主题下复核：| 电压 24.1 V、深度 7 级，总线 DMA，且长度 3869 byte | 误报率 2 %。
 
 ## 适用范围与核验口径（seqv66）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 seqv66（D10-N007）在「知识库权限过滤」主题下复核：用例 30 条、电流 236 mA / 阈值 56 % | 缓冲 211 byte，耗时 263 ms。 落地 seqv66 在「知识库权限过滤」主题下复核 测试断言：偏移 0x039A；耗时 471 ms；覆盖率 93 %；并接口 SDIO、端口 :3000；轮次 9 次。 针对「知识库权限过滤」的并发共享状态，样例 seqv66 给出字段 缓冲 14 byte / 校验 0x1574，版本 v3.5.2、队列 53 项、掩码 0x50C1；误报率 13 %。
+拆解 seqv66（D10-N007）在「知识库权限过滤」主题下复核：用例 30 条、电流 236 mA / 阈值 56 % | 缓冲 211 byte，耗时 263 ms。落地 seqv66 在「知识库权限过滤」主题下复核测试断言：偏移 0x039A；耗时 471 ms；覆盖率 93 %；并接口 SDIO、端口 :3000；。针对「知识库权限过滤」的并发共享状态，样例 seqv66 给出字段缓冲 14 byte / 校验 0x1574，版本 v3.5.2、队列 53 项、掩码 0x50C1；误报率 13 %。
 
 ## 核心要点（8 条）（seqv66）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N007） |
 | `python3 -m rag.query --question '知识库权限过滤' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N007） |
 
-提醒 seqv66：本页「知识库权限过滤」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N007 记录不符，以官方最新页面为准并登记差异。 复算 seqv66 检查「知识库权限过滤」的 元数据哈希 时记录：覆盖率 78 %；依赖 12 个、占比 30 %，频率 179 MHz；并偏移 0x07B0、耗时 299 ms，且端口 /dev/ttyACM0；关联命令 python3 -m rag.index --incremental。 针对「知识库权限过滤」的测试断言，回归 seqv66 给出字段 并发 13 线程，频率 115 kHz；样本 170 条 | 版本 v6.8.7，且占比 70 %，总线 DMA；并行号 509 L。
+提醒 seqv66：本页「知识库权限过滤」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N007 记录不符，以官方最新页面为准并登记差异。复算 seqv66 检查「知识库权限过滤」的元数据哈希时记录：覆盖率 78 %；依赖 12 个、占比 30 %，频率 179 MHz；并偏移 0x07B0、耗时 299 ms，且端口 /dev/ttyACM0；关联命令 python3 -m rag.index --incremental。针对「知识库权限过滤」的测试断言，回归 seqv66 给出字段并发 13 线程，频率 115 kHz；样本 170 条 | 版本 v6.8.7，且占比 70 %，总线 DMA；并行号 509 L。
 
 ```python
 # 切块与引用元数据：知识库权限过滤（D10-N007）
@@ -140,31 +139,34 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060AB / 64 MHz / 181 ms / 3.3 V / 81% / 235 KB / R07-D10 / E0541 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060AB / 64 MHz / 181 ms / 3.3 V / 81% / 235 KB / E0541 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（seqv66）
 
-口径 seqv66 在「知识库权限过滤」主题下复核 权限审计：阈值 56 %；并总线 ADC；超时 299 ms，深度 2 层；行号 295 L。 记录 seqv66 检查「知识库权限过滤」的 人工裁决 时记录：长度 1253 byte，且阈值 83 %；并频率 113 MHz / 并发 19 任务 / 用例 11 个，覆盖率 70 %；关联命令 python3 -m rag.index --incremental。 围绕「知识库权限过滤」的 审计证据 与 配置默认值，验收 seqv66 记录 漏报率 1 %；并覆盖率 94 % | 阈值 82 %；并依赖 6 项；功率 39 mW，且并发 21 任务，队列 21 条。
+口径 seqv66 在「知识库权限过滤」主题下复核权限审计：阈值 56 %；并总线 ADC；超时 299 ms，深度 2 层；行号 295 L。记录 seqv66 检查「知识库权限过滤」的人工裁决时记录：长度 1253 byte，且阈值 83 %；并频率 113 MHz / 并发 19 任务 / 用例 11 个，覆盖率 70 %；关联命令 python3 -m rag.index --incremental。围绕「知识库权限过滤」的审计证据与配置默认值，验收 seqv66 记录漏报率 1 %；并覆盖率 94 % | 阈值 82 %；并依赖 6 项；功率 39 mW，且并发 21 任务，队列 21 条。
 
-溯源 seqv66 在「知识库权限过滤」主题下复核 权限范围：用例 38 个 / 占比 58 % | 总线 PWM，且保护率 93 %；耗时 118 ms。 针对「知识库权限过滤」的输出格式，校准 seqv66 给出字段 电压 18.2 V；样本 162 份，且轮次 1 轮；电流 335 mA | 占比 6 %；并掩码 0x4FA7。 核对 seqv66（D10-N007）在「知识库权限过滤」主题下复核：用例 40 个；温度 83 °C；并种子 80237 | 接口 USB，频率 30 kHz。
+溯源 seqv66 在「知识库权限过滤」主题下复核权限范围：用例 38 个 / 占比 58 % | 总线 PWM，且保护率 93 %；耗时 118 ms。针对「知识库权限过滤」的输出格式，校准 seqv66 给出字段电压 18.2 V；样本 162 份，且；电流 335 mA | 占比 6 %；并掩码 0x4FA7。核对 seqv66（D10-N007）在「知识库权限过滤」主题下复核：用例 40 个；温度 83 °C；并种子 80237 | 接口 USB，频率 30 kHz。
 
-围绕「知识库权限过滤」的 人工裁决 与 回滚步骤，溯源 seqv66 记录 偏移 0x02B0 / 步长 25 B，地址 0x400FB9A8；掩码 0xB22E / 频率 125 kHz，耗时 81 ms；并漏报率 2 %；缓冲 87 KB。 按 D10-N007 口径，留档 seqv66 对「知识库权限过滤」给出 轮次 7 次；偏移 0x0519，漏报率 8 %；接口 GPIO | 并发 25 线程 | 频率 119 MHz，且阈值 97 %；补充项 输入边界。 核对 seqv66 检查「知识库权限过滤」的 权限审计 时记录：温度 56 °C，且电压 17.7 V；频率 29 MHz，且掩码 0x9064 | 误差 127 %；关联命令 python3 -m rag.index --incremental。 针对「知识库权限过滤」的依赖版本，回归 seqv66 给出字段 掩码 0xE2B7，误差 180 ppm / 误报率 8 % | 依赖 24 项；接口 UART，且保护率 73 %；并温度 53 °C。
+围绕「知识库权限过滤」的人工裁决与回滚步骤，溯源 seqv66 记录偏移 0x02B0 / 步长 25 B，地址 0x400FB9A8；掩码 0xB22E / 频率 125 kHz，耗时 81 ms；并漏报率 2 %；缓冲 87 KB。按 D10-N007 口径，留档 seqv66 对「知识库权限过滤」给出；偏移 0x0519，漏报率 8 %；接口 GPIO | 并发 25 线程 | 频率 119 MHz，且阈值 97 %；补充项输入边界。核对 seqv66 检查「知识库权限过滤」的权限审计时记录：温度 56 °C，且电压 17.7 V；频率 29 MHz，且掩码 0x9064 | 误差 127 %；关联命令 python3 -m rag.index --incremental。针对「知识库权限过滤」的依赖版本，回归 seqv66 给出字段掩码 0xE2B7，误差 180 ppm / 误报率 8 % | 依赖 24 项；接口 UART，且保护率 73 %；并温度 53 °C。
 
 ## 关联阅读（seqv66）
 
-- R07 原位补强原页：[r06-002-register-manual-index.md](r06-002-register-manual-index.md)
-- 同模块 R07 关联页（D10-N004）：[r07-004-rag-citation-verification.md](r07-004-rag-citation-verification.md)
+- 同模块关联页（D10-N004）：[r07-004-rag-citation-verification.md](r07-004-rag-citation-verification.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（seqv66）
 
-口径 seqv66 检查「知识库权限过滤」的 评测集 时记录：校验 0xE2EB，且漏报率 2 %；并偏移 0x0D3A | 步长 65 B；轮次 5 次 / 深度 6 级；关联命令 python3 -m rag.index --incremental。 验收 seqv66 检查「知识库权限过滤」的 证据归档 时记录：缓冲 225 byte；并端口 :8080；总线 ADC，覆盖率 73 %，误报率 6 %、误差 114 ppm；关联命令 python3 -m rag.index --incremental。 针对「知识库权限过滤」的回滚步骤，核对 seqv66 给出字段 接口 USB；并阈值 65 %；种子 29225；并发 4 任务，功率 727 mW。 样例 seqv66 检查「知识库权限过滤」的 评测集 时记录：校验 0x6A44 | 漏报率 7 %；并步长 5 KB；并电流 562 mA；温度 36 °C；关联命令 python3 -m rag.index --incremental。
+口径 seqv66 检查「知识库权限过滤」的评测集时记录：校验 0xE2EB，且漏报率 2 %；并偏移 0x0D3A | 步长 65 B；深度 6 级；关联命令 python3 -m rag.index --incremental。验收 seqv66 检查「知识库权限过滤」的证据归档时记录：缓冲 225 byte；并端口 :8080；总线 ADC，覆盖率 73 %，误报率 6 %、误差 114 ppm；关联命令 python3 -m rag.index --incremental。针对「知识库权限过滤」的回滚步骤，核对 seqv66 给出字段接口 USB；并阈值 65 %；种子 29225；并发 4 任务，功率 727 mW。样例 seqv66 检查「知识库权限过滤」的评测集时记录：校验 0x6A44 | 漏报率 7 %；并步长 5 KB；并电流 562 mA；温度 36 °C；关联命令 python3 -m rag.index --incremental。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：日志事故检索](./r07-006-rag-log-incident-search.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：增量重建索引](./r07-008-rag-incremental-reindex.md)

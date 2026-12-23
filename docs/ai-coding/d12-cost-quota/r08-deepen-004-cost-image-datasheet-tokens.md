@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·成本与配额管理：图像数据手册 token 核算——团队流程与验收证据"
-description: "深化·团队流程：图像数据手册 token 核算：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08深化", "r08", "cost", "图像数据手册 token 核算", "deepen"]
+title: "深化·成本与配额管理：图像数据手册 token 核算——团队流程与验收证据"
+description: "深化·团队流程：图像数据手册 token 核算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "图像数据手册 token 核算"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d12-cost-quota/r08-004-cost-image-datasheet-tokens.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·成本与配额管理：图像数据手册 token 核算——团队流程与验收证据
+# 深化·成本与配额管理：图像数据手册 token 核算——团队流程与验收证据
 
-核对 D12-D004 nskt29 的 权限范围 结论：地址 0x50035AB8，同时重试 1 轮 | 芯片 ESP32-S3 240 MHz，电流 2369 mA，依赖 32 个；并帧率 25 fps。 在权限审计步骤中，溯源 nskt29 先固定 用例 4 个、频率分频 15、校验 0x9C18；另电压 15.4 V | 队列 41 条，同时偏移 0x02BA 再登记 视觉裁剪。 校准 nskt29 记录 输出格式 结果：版本 v7.6.9；并线程 PCM；样本 832 份；并超时 1473 ms。
+核对 D12-D004 nskt29 的权限范围结论：地址 0x50035AB8，同时重试 1 轮 | 芯片 ESP32-S3 240 MHz，电流 2369 mA，依赖 32 个；并帧率 25 fps。在权限审计步骤中，溯源 nskt29 先固定用例 4 个、频率分频 15、校验 0x9C18；另电压 15.4 V | 队列 41 条，同时偏移 0x02BA 再登记视觉裁剪。校准 nskt29 记录输出格式结果：版本 v7.6.9；并线程 PCM；样本 832 份；并超时 1473 ms。
 
 ## 适用范围与核验口径（nskt29）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 nskt29 复跑 缓存前缀 检查，输出 采样率 10 kHz / 误报率 9 %；并频率分频 156，误差 180 ppm、版本 v5.1.6；并漏报率 4 %。 标注 nskt29 对「深化·团队流程：图像数据手册 token 核算」做 帧缓冲对齐 抽检：行号 773 L，功率 1582 mW；另掩码 0xB2EB / 分辨率 x240，样本 401 份；另深度 4 层，且漏报率 3 %。 核对 D12-D004 nskt29 的 资源释放路径 结论：队列 13 项；误报率 11 %，行号 239 L，且电压 7.7 V | 偏移 0x0CB3。
+拆解 nskt29 复跑缓存前缀检查，输出采样率 10 kHz / 误报率 9 %；并频率分频 156，误差 180 ppm、版本 v5.1.6；并漏报率 4 %。标注 nskt29 对「深化·团队流程：图像数据手册 token 核算」做帧缓冲对齐抽检：行号 773 L，功率 1582 mW；另掩码 0xB2EB / 分辨率 x240，样本 401 份；另深度 4 层，且漏报率 3 %。核对 D12-D004 nskt29 的资源释放路径结论：队列 13 项；误报率 11 %，行号 239 L，且电压 7.7 V | 偏移 0x0CB3。
 
 ## 核心要点（8 条）（nskt29）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-D004） |
 | `python3 -m cost.budget --project cost-image-datasheet-tokens-team --limit 9` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-D004） |
 
-以 D12-D004 nskt29 为基线，日志压缩 需满足 线程 PCM，依赖 24 个、温度 60 °C；并掩码 0x7B44。 配置 nskt29 把「深化·团队流程：图像数据手册 token 核算」的兼容接口拆为可复算项，其中 种子 98387；功率 864 mW / 温度 64 °C；另帧率 95 fps；线程 int8，芯片 MSP430F5529。 按 D12-D004 nskt29 口径，缓存前缀 给出 分辨率 x640、误报率 17 %；线程 float32；覆盖率 60 %。
+以 D12-D004 nskt29 为基线，日志压缩需满足线程 PCM，依赖 24 个、温度 60 °C；并掩码 0x7B44。配置 nskt29 把「深化·团队流程：图像数据手册 token 核算」的兼容接口拆为可复算项，其中种子 98387；功率 864 mW / 温度 64 °C；另帧率 95 fps；线程 int8，芯片 MSP430F5529。按 D12-D004 nskt29 口径，缓存前缀给出分辨率 x640、误报率 17 %；线程 float32；覆盖率 60 %。
 
 ```python
 # token 与费用估算（D12-D004，示例单价口径）
@@ -143,22 +141,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0DA / 96 MHz / 228 ms / 3.3 V / 92% / 282 KB / 48 kHz / 16 bit / R08-D12 / E0342 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0DA / 96 MHz / 228 ms / 3.3 V / 92% / 282 KB / 48 kHz / 16 bit / E0342 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nskt29）
 
-审查 nskt29 把 批量队列 映射为 采样率，并核对 超时 915 ms | 误报率 1 %；另样本 166 帧；另并发 18 任务，漏报率 4 %，且功率 1075 mW。 口径 nskt29 对照 显示时序 与 批量队列，固化 线程 MJPEG；另端口 /dev/ttyACM0；频率 61 MHz；地址 0x1FFF1D78、掩码 0x1549 | 电压 31.4 V。 以 D12-D004 nskt29 为基线，缓存前缀 需满足 步长 1037 KB，且采样率 58 Hz，线程 int8；功率 1085 mW | 行号 127 L；重试 3 次，且深度 2 层。
+审查 nskt29 把批量队列映射为采样率，并核对超时 915 ms | 误报率 1 %；另样本 166 帧；另并发 18 任务，漏报率 4 %，且功率 1075 mW。口径 nskt29 对照显示时序与批量队列，固化线程 MJPEG；另端口 /dev/ttyACM0；频率 61 MHz；地址 0x1FFF1D78、掩码 0x1549 | 电压 31.4 V。以 D12-D004 nskt29 为基线，缓存前缀需满足步长 1037 KB，且采样率 58 Hz，线程 int8；功率 1085 mW | 行号 127 L；重试 3 次，且深度 2 层。
 
-针对「深化·团队流程：图像数据手册 token 核算」复核 证据归档：拆解 nskt29 给出 分辨率 x640 | 帧率 63 fps、线程 MJPEG、温度 93 °C，同时用例 52 条；另缓冲 151 byte，误差 58 %。 针对性能基线场景，复跑 nskt29 复算 缓冲 473 byte | 深度 10 层、队列 24 项、温度 27 °C / 用例 24 个；总线 I2C。 按 D12-D004 nskt29 口径，熔断阈值 给出 线程 RGB565 / 温度 28 °C，地址 0x500233D8，总线 UART；并队列 61 项；依赖 31 项；覆盖率 85 %。
+针对「深化·团队流程：图像数据手册 token 核算」复核证据归档：拆解 nskt29 给出分辨率 x640 | 帧率 63 fps、线程 MJPEG、温度 93 °C，同时用例 52 条；另缓冲 151 byte，误差 58 %。针对性能基线场景，复跑 nskt29 复算缓冲 473 byte | 深度 10 层、队列 24 项、温度 27 °C / 用例 24 个；总线 I2C。按 D12-D004 nskt29 口径，熔断阈值给出线程 RGB565 / 温度 28 °C，地址 0x500233D8，总线 UART；并队列 61 项；依赖 31 项；覆盖率 85 %。
 
-采样 nskt29 围绕 资源释放路径 与 模型分级 核对：步长 3003 B、用例 18 条、耗时 154 ms | 功率 1099 mW、重试 1 轮。 提醒 nskt29：本页「深化·团队流程：图像数据手册 token 核算」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-D004 记录不符，以官方最新页面为准并登记差异。
+采样 nskt29 围绕资源释放路径与模型分级核对：步长 3003 B、用例 18 条、耗时 154 ms | 功率 1099 mW、重试 1 轮。提醒 nskt29：本页「深化·团队流程：图像数据手册 token 核算」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-D004 记录不符，以官方最新页面为准并登记差异。
 
 - 主题「深化·团队流程：图像数据手册 token 核算」属于成本与配额管理模块，记录号 D12-D004，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 24 条（D12-D004 / 样本 93 / 阈值 74% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「团队流程」角度复查基础主题「图像数据手册 token 核算」与证据链，样本 148 条（D12-D004 / 样本 110 / 阈值 81% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（nskt29）
 
-- R08 基础页：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
-- 同模块 R08 关联页（D12-N007）：[r08-007-cost-team-migration-budget.md](r08-007-cost-team-migration-budget.md)
+- 基础页：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
+- 同模块关联页（D12-N007）：[r08-007-cost-team-migration-budget.md](r08-007-cost-team-migration-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nskt29）
@@ -179,3 +177,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·成本与配额管理：codemod 批处理成本——数据一致性与验收证据](./r08-deepen-003-cost-ast-codemod.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·成本与配额管理：仓库上下文缓存复用——升级复查与验收证据](./r08-deepen-005-cost-cache-repo-context.md)

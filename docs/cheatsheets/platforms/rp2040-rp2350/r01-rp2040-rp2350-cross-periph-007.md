@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 外设/寄存器速查表：SIO / 双核（Raspberry Pi Pico vs Pico 2 · R01-007）"
-description: "RP2040/RP2350 跨代 外设/寄存器速查表：SIO / 双核；适用 Raspberry Pi Pico vs Pico 2 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代外设/寄存器速查表：SIO / 双核（Raspberry Pi Pico vs Pico 2）"
+description: "RP2040/RP2350 跨代外设/寄存器速查表：SIO / 双核；适用 Raspberry Pi Pico vs Pico 2 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / Raspberry Pi Pico vs Pico 2 / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 外设/寄存器速查表：SIO / 双核（Raspberry Pi Pico vs Pico 2 · R01-007）
+# RP2040/RP2350 跨代外设/寄存器速查表：SIO / 双核（Raspberry Pi Pico vs Pico 2）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Raspberry Pi Pico vs Pico 2）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Raspberry Pi Pico vs Pico 2）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，R01）
+// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，）
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
 int main(void) {
@@ -82,13 +80,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-本页聚焦 RP2040/RP2350 跨代 的「SIO / 双核」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Raspberry Pi Pico vs Pico 2 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦 RP2040/RP2350 跨代的「SIO / 双核」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Raspberry Pi Pico vs Pico 2 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：共享内存/外设需同步；FIFO 阻塞导致死锁；多核调试复杂。
 - 边界条件：看门狗启用后需定期喂狗；休眠唤醒源与时钟恢复需按 SDK 例程。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -112,3 +110,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-rp2040-rp2350-cross-periph-006](./r01-rp2040-rp2350-cross-periph-006.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代外设/寄存器速查表：SPI（Pico W vs Pico 2](./r01-rp2040-rp2350-cross-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代引脚映射速查表：BOOTSEL / RUN / SWD（Ras](./r01-rp2040-rp2350-cross-pinout-001.md)

@@ -1,12 +1,6 @@
 ---
 category: software
-deepened_batch: SW-06
-deepened_from: software/sw-06-deepen/014-shenhua-obj05-asp02.md
-deepened_in: 第2层R06
 description: FreeRTOS 信号量的语法语义与核心概念：面向深化：FreeRTOS 信号量：语法语义与核心概念（排错）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sources:
 - FreeRTOS Official Documentation and Kernel Source
 - Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
@@ -21,19 +15,14 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - software
 - sw-06
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/pwm
 - pwm
 - platform/rtos
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -45,20 +34,18 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「栈水位与溢出检测」对《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-06-218）。
 
-> **第 2 层 R04 深化说明**：围绕「PID 离散化与抗积分饱和」对《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-06-231）。
 
-# 深化：FreeRTOS 信号量：语法语义与核心概念（排错）
+# FreeRTOS 信号量：语法语义与核心概念（排错）
 
 > 结论先行：针对 **FreeRTOS 信号量** 的 **语法语义与核心概念**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「RTOS/并发/驱动/固件架构入门」（SW-06，基座与快速上手），平台前提为 FreeRTOS 固件环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「RTOS/并发/驱动/固件架构入门」（SW-06，基座与快速上手），平台前提为 FreeRTOS 固件环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：语法语义与核心概念的结论与适用边界
 
-语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除。 在「FreeRTOS 信号量」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除。在「FreeRTOS 信号量」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件。 本文以「语法语义与核心概念」为主线，结合 SW-06 的主题「RTOS/并发/驱动/固件架构入门」给出可复现步骤、参数对照表和常见误区。
+工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件。本文以「语法语义与核心概念」为主线，结合 SW-06 的主题「RTOS/并发/驱动/固件架构入门」给出可复现步骤、参数对照表和常见误区。
 
 资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
 
@@ -109,7 +96,7 @@ void app_start(void) {
 }
 ```
 
-具体做法是把二值信号量用于同步与中断通知，计数信号量管理资源池转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。 特别要确认 `二值信号量用于同步与中断通知，计数信号量管理资源池` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+具体做法是把二值信号量用于同步与中断通知，计数信号量管理资源池转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。特别要确认 `二值信号量用于同步与中断通知，计数信号量管理资源池` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
 
@@ -136,8 +123,8 @@ void app_start(void) {
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| FreeRTOS 信号量 参数 | 二值信号量用于同步与中断通知，计数信号量管理资源池 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 语法语义与核心概念 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| FreeRTOS 信号量参数 | 二值信号量用于同步与中断通知，计数信号量管理资源池在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 语法语义与核心概念实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -186,60 +173,59 @@ void app_start(void) {
 
 - [典型应用电路：术语规范与命名约定（实战）](/docs/reference/r01-rf07-datasheet-selection/020-obj08-asp16)（参考速查·RF-07）
 - [光耦隔离：EMC与防护设计（实战）](/docs/hardware/r01-hw05-motor-actuator/045-obj14-asp16)（硬件开发·HW-05）
-- [深化：RP2350 RISC-V 模式：定时器与PWM输出](/docs/chips/ch-03-deepen/006-shenhua-obj03-asp13)（芯片专栏·CH-03）
+- [RP2350 RISC-V 模式：定时器与PWM输出](/docs/chips/ch-03-deepen/006-shenhua-obj03-asp13)（芯片专栏·CH-03）
 - 原页互链：[02 竞态：GIL 不保护你的逻辑](/docs/software/python/concurrency-02)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：ISO-TP 多帧传输：状态机与超时重试（验收）](/docs/software/r03-sw-06-deepen/r03-deepen-sw-06-001)
+- [ISO-TP 多帧传输：状态机与超时重试（验收）](/docs/software/r03-sw-06-deepen/r03-deepen-sw-06-001)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 适用边界：R04-SW-06-231 讨论 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和，供电/参考/温度等条件随页给出，量产前须按具体型号数据手册复核。
+> 适用边界：讨论 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和，供电/参考/温度等条件随页给出，量产前须按具体型号数据手册复核。
 
 ## 知识点 1：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的PID 离散化与抗积分饱和：边界与异常适用条件
 
-把 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 用于 边界与异常 场景前，R04-SW-06-231 先界定安全边界：供电不得超过 FreeRTOS V11 / Zephyr 4.0 实时控制 允许上限，模拟输入不得高于参考电压域。围绕 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和，R04-SW-06-231 把验收条件固定为：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；所有数值都绑定 FreeRTOS V11 / Zephyr 4.0 实时控制 与 2026-12-16 资料版本。
+把 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 用于边界与异常场景前，先界定安全边界：供电不得超过 FreeRTOS V11 / Zephyr 4.0 实时控制允许上限，模拟输入不得高于参考电压域。围绕 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和，把验收条件固定为：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；所有数值都绑定 FreeRTOS V11 / Zephyr 4.0 实时控制与 2026-12-16 资料版本。
 
-记录号 R04-SW-06-231 中，本页对象「《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》」在 SW-06 的关键约束为：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-06-231 将主题 PWM 与定时 与 边界与异常 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》」在 SW-06 的关键约束为：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题 PWM 与定时与边界与异常模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06 / PWM 与定时）。
 - 目标模式：边界与异常；主参考：FreeRTOS V11 / Zephyr 4.0 实时控制。
-- 核心判据：TP1/ISR_TOGGLE 波形、PWM_CCR 读回与 91.5% 效率/误差目标同时成立（R04-SW-06-231）。
+- 核心判据：TP1/ISR_TOGGLE 波形、PWM_CCR 读回与 91.5% 效率/误差目标同时成立。
 
-下表把 R04-SW-06-231 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06）：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06）：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 1 kHz PWM、占空比 50%、死区 800 ns、定时器时钟 2.5 V 逻辑电平 |
 | F3 寄存器/配置 | PWM_CCR 与 k_timer；接口调用 xSemaphoreTake / k_timer_start |
 | F4 引脚/通道 | TP1/ISR_TOGGLE；中断/事件 DMA_IRQn |
 | F5 异常与边界 | tick 丢失；队列满丢帧 |
 | F6 公式/判据 | 周期 T=1/1 kHz=1000.0 µs；高电平约 500.0 µs，死区占比 0.08% |
-| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 R04-SW-06-231 |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》接线、配置与代码
 
-在 R04-SW-06-231 的复现实验中，先保持负载断开，只接 TP1/ISR_TOGGLE 与参考地，确认 PWM_CCR 复位值后再接入功率级。代码层面按 FreeRTOS V11 / Zephyr 4.0 实时控制 的 xSemaphoreTake 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑（R04-SW-06-231）。
+在的复现实验中，先保持负载断开，只接 TP1/ISR_TOGGLE 与参考地，确认 PWM_CCR 复位值后再接入功率级。代码层面按 FreeRTOS V11 / Zephyr 4.0 实时控制的 xSemaphoreTake 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑。
 
-可复现步骤（R04-SW-06-231）：
-1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制 工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录 R04-SW-06-231 的 SW-06 基线。
+可复现步骤：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录的 SW-06 基线。
 2. 核对 TP1/ISR_TOGGLE 的复用、外围分压/上拉与共地，先测 5 V 输入与 2.5 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 PWM_CCR、k_timer，调用 xSemaphoreTake 并立即读回。
-4. 以 1 kHz / 5 kSPS 条件触发测试，保存 TP1/ISR_TOGGLE 波形与 k_timer_start 输出，按 R04-SW-06-231 记录偏差。
-5. 注入 tick 丢失 对应异常，确认 DMA_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-SW-06-231）。
+4. 以 1 kHz / 5 kSPS 条件触发测试，保存 TP1/ISR_TOGGLE 波形与 k_timer_start 输出，按记录偏差。
+5. 注入 tick 丢失对应异常，确认 DMA_IRQn 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-SW-06-231，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R04-SW-06-231 | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 | 1 kHz control task | 1 kHz PWM */
+/*  | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 | 1 kHz control task | 1 kHz PWM */
 void control_task(void *arg) {
     TickType_t last = xTaskGetTickCount();
     const TickType_t period = pdMS_TO_TICKS(1);
@@ -247,70 +233,70 @@ void control_task(void *arg) {
         float rpm = encoder_rpm(100 * 4);
         float duty = pid_update(&pid, 600.0f, rpm);
         pwm_set_duty(duty); /* 50% nominal, dead 800 ns */
-        if (fault_latched()) { pwm_stop(); log_fault("R04-SW-06-231", "tick 丢失"); }
+        if (fault_latched()) { pwm_stop(); log_fault("", "tick 丢失"); }
         vTaskDelayUntil(&last, period);
     }
 }
 /* 周期抖动目标 <= 2 us，PWM_CCR / k_timer 由 ISR 置标志 */
 ```
 
-配套台架检查命令（R04-SW-06-231，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-SW-06-231 台架检查：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 / PID 离散化与抗积分饱和
+#  台架检查：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 / PID 离散化与抗积分饱和
 # 期望：TP1/ISR_TOGGLE 满足 2.5 V 参考、1 kHz / 5 kSPS 条件，PWM_CCR 读回与写入一致
 # 若失败：先查 k_timer 状态位、tick 丢失 与 队列满丢帧，再记录输入 5 V / 负载 1 A
-echo "case=R04-SW-06-231 batch=SW-06 topic=pwm pin=TP1/ISR_TOGGLE tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
+echo "case= batch=SW-06 topic=pwm pin=TP1/ISR_TOGGLE tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
 ```
 
 
-案例记录 R04-SW-06-231：在某次 边界与异常 验证中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 出现“tick 丢失”。在 R04-SW-06-231 现场，工程师先测量 5 V 供电与 TP1/ISR_TOGGLE 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 观察 DMA_IRQn 是否有边沿/错误帧，随后读回 PWM_CCR 发现目标位未按预期生效。该 R04-SW-06-231 案例的根因是初始化顺序与 xSemaphoreTake 的调用时机冲突；修正后恢复到 1 kHz/50% 设定，误差降至容差内，温升 44°C。
+案例记录：在某次边界与异常验证中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 出现“tick 丢失”。在现场，工程师先测量 5 V 供电与 TP1/ISR_TOGGLE 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪观察 DMA_IRQn 是否有边沿/错误帧，随后读回 PWM_CCR 发现目标位未按预期生效。该案例的根因是初始化顺序与 xSemaphoreTake 的调用时机冲突；修正后恢复到 1 kHz/50% 设定，误差降至容差内，温升 44°C。
 
 ## 知识点 3：对照与取舍：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的PID 离散化与抗积分饱和
 
-从物料与维护角度，R04-SW-06-231 建议把 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。对照实验 R04-SW-06-231 显示，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 在 1 kHz 与 2.5 V 参考下的表现优于通用轮询方案，但占用 PWM_CCR 与 TP1/ISR_TOGGLE 资源。
+从物料与维护角度，建议把 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。对照实验显示，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 在 1 kHz 与 2.5 V 参考下的表现优于通用轮询方案，但占用 PWM_CCR 与 TP1/ISR_TOGGLE 资源。
 
-R04-SW-06-231 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-SW-06-231） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + xSemaphoreTake + TP1/ISR_TOGGLE | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 验证 |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + xSemaphoreTake + TP1/ISR_TOGGLE | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | PWM_CCR、DMA_IRQn 与 k_timer_start 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-SW-06-231）：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 TP1/ISR_TOGGLE 后，R04-SW-06-231 要求用同一组 2.5 V / 1 kHz / 5 kSPS 用例重跑，确认 xSemaphoreTake 行为与 tick 丢失 处理不变。
+版本与兼容提醒：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 TP1/ISR_TOGGLE 后，要求用同一组 2.5 V / 1 kHz / 5 kSPS 用例重跑，确认 xSemaphoreTake 行为与 tick 丢失处理不变。
 
 ## 知识点 4：验收与来源：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的PID 离散化与抗积分饱和
 
-面向后续维护，R04-SW-06-231 在文档中写明 PWM_CCR 的敏感位、TP1/ISR_TOGGLE 的复用冲突与 tick 丢失 的恢复步骤，避免误改。在 R04-SW-06-231 的 sign-off 清单里，任何未解释的 队列满丢帧 日志、未关闭的警告或临时跳线都不得进入下一阶段。
+面向后续维护，在文档中写明 PWM_CCR 的敏感位、TP1/ISR_TOGGLE 的复用冲突与 tick 丢失的恢复步骤，避免误改。在的 sign-off 清单里，任何未解释的队列满丢帧日志、未关闭的警告或临时跳线都不得进入下一阶段。
 
-R04-SW-06-231 交付前逐项勾选：
-- [ ] 确认 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制 工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号 R04-SW-06-231 已归档。
-- [ ] 核对 R04-SW-06-231 的 TP1/ISR_TOGGLE 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 TP1/ISR_TOGGLE 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
 - [ ] 读回 PWM_CCR 与 k_timer，确认 xSemaphoreTake 调用成功且无 tick 丢失。
-- [ ] 用示波器/万用表实测 R04-SW-06-231 的 1 kHz、50%、800 ns 死区与 20 mVpp 纹波条件。
-- [ ] 完成 边界与异常 边界测试：5 V 拉偏、1 A 负载、125°C 过温与 队列满丢帧 注入。
-- [ ] 保存 R04-SW-06-231 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/万用表实测的 1 kHz、50%、800 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成边界与异常边界测试：5 V 拉偏、1 A 负载、125°C 过温与队列满丢帧注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-SW-06-231）：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
+资料与版本口径：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
 
 ## 知识点 5：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的PID 离散化与抗积分饱和：数据手册口径
 
-Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数；因此在 R04-SW-06-231 中检查 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 时，TP1/ISR_TOGGLE 的外部阻抗 100 Ω 与采样时间 200.0 µs 必须一起核对。R04-SW-06-231 给出的 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 关键参数是：2.5 V 参考、12 位分辨率、LSB 约 0.611 mV，采样/控制节奏按 5 kSPS 与 1 kHz 核算。
+Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数；因此在中检查 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 时，TP1/ISR_TOGGLE 的外部阻抗 100 Ω 与采样时间 200.0 µs 必须一起核对。给出的 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 关键参数是：2.5 V 参考、12 位分辨率、LSB 约 0.611 mV，采样/控制节奏按 5 kSPS 与 1 kHz 核算。
 
-平台事实（R04-SW-06-231）：Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数。本页对象 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（R04-SW-06-231）的 PID 离散化与抗积分饱和 因此必须同时核对 TP1/ISR_TOGGLE、PWM_CCR 与 k_timer 的实测/读回条件。
+平台事实：Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数。本页对象 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的 PID 离散化与抗积分饱和因此必须同时核对 TP1/ISR_TOGGLE、PWM_CCR 与 k_timer 的实测/读回条件。
 
-公式与口径（R04-SW-06-231）：PWM 与定时 的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：PWM 与定时的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 6：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的PID 离散化与抗积分饱和数据表与误差
 
-在 R04-SW-06-231 的复核表中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。在 R04-SW-06-231 的台架记录中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
+在的复核表中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。在的台架记录中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
 
-R04-SW-06-231 的测量/复核表（PWM 与定时，环境 25±2°C）：
+ 的测量/复核表（PWM 与定时，环境 25±2°C）：
 
-| 测量项（R04-SW-06-231） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 频率/周期 | 1 kHz | T=1000.00 µs | ±1% 内 | 示波器测 10 个周期 |
 | 占空比 | 50% | 高电平 500.00 µs | ±1 µs | 逻辑分析仪 10 MS/s 统计 |
@@ -318,127 +304,126 @@ R04-SW-06-231 的测量/复核表（PWM 与定时，环境 25±2°C）：
 | 极性与引脚 | TP1/ISR_TOGGLE | 空闲电平按模式 | 边沿单调 | ×10 探头看振铃 |
 | 错误保护 | tick 丢失 | k_timer 标志可见 | 关断/恢复可复现 | 注入故障并复位 |
 
-数值口径说明（R04-SW-06-231）：calculated。本页表格中的期望值按 SW-06 对象说明与公式计算，在 R04-SW-06-231 中实际测试需在 5 V 输入、1 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 复核；若 R04-SW-06-231 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：calculated。本页表格中的期望值按 SW-06 对象说明与公式计算，在中实际测试需在 5 V 输入、1 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：排错路径：PID 离散化与抗积分饱和与k_timer
 
-排查 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和 时，R04-SW-06-231 首先核对 tick 丢失 与 队列满丢帧 的出现条件，而不是直接更换芯片或模块。遇到 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 队列满丢帧，R04-SW-06-231 用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。
+排查 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 PID 离散化与抗积分饱和时，首先核对 tick 丢失与队列满丢帧的出现条件，而不是直接更换芯片或模块。遇到 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的队列满丢帧，用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。
 
-R04-SW-06-231 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-SW-06-231） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | TP1/ISR_TOGGLE 复用、时钟门控、PWM_CCR 未使能 | 读回 PWM_CCR 与 k_timer，量供电 5 V | 按初始化顺序修复并回归 |
 | tick 丢失 | 标志未清/模式不匹配/外围过载 | 查 DMA_IRQn 计数与 TP1/ISR_TOGGLE 波形 | 清标志、降额或重配 |
 | 队列满丢帧 | 参考/共地/采样时序偏差 | 测 VREF、地与 200.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 44°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-SW-06-231）：至少覆盖 5 V ±10%、3.3 V 负载 1 A、环境 25°C 至 125°C、tick 丢失 与 队列满丢帧 两类异常；每次只改一个变量，并把修复前后 TP1/ISR_TOGGLE 波形与 PWM_CCR 读回写入复盘表。
+边界条件：至少覆盖 5 V ±10%、3.3 V 负载 1 A、环境 25°C 至 125°C、tick 丢失与队列满丢帧两类异常；每次只改一个变量，并把修复前后 TP1/ISR_TOGGLE 波形与 PWM_CCR 读回写入复盘表。
 
-## 交叉链接（R04-SW-06-231）
+## 交叉链接
 
-以下链接用于把 R04-SW-06-231 中的 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 与 PID 离散化与抗积分饱和 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 与 PID 离散化与抗积分饱和放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [保险丝与过流保护：Buck/Boost 占空比与纹波（热设计）](/docs/hardware/r04-hw02-power-topologies/009-power-12-10-buck-boost-ripple)（硬件开发 · HW-02）
-- [深化：L4 传感器与 ADC 校准：项目里程碑与作品（清单）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-013)（课程路线 · CR-01）
-- [深化：STM32F1 ADC1/ADC2 与 TIM1：HAL/LL/SDK API 映射（热设计）](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-004)（芯片专栏 · CH-01）
+- [L4 传感器与 ADC 校准：项目里程碑与作品（清单）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-013)（课程路线 · CR-01）
+- [STM32F1 ADC1/ADC2 与 TIM1：HAL/LL/SDK API 映射（热设计）](/docs/chips/r04-ch-01-deepen/r04-deepen-ch-01-004)（芯片专栏 · CH-01）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：多节点并发与连接池：测试台架与验收清单（清单）](/docs/software/r05-sw-06-deepen/r05-deepen-sw-06-031)
+- [多节点并发与连接池：测试台架与验收清单（清单）](/docs/software/r05-sw-06-deepen/r05-deepen-sw-06-031)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 本页要点（R06-SW-06-218）：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 在 基础 模式下执行 栈水位与溢出检测，核心判据是 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB，所有读数绑定 calculated 口径。
+> 本页要点：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 在基础模式下执行栈水位与溢出检测，核心判据是 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB，所有读数绑定 calculated 口径。
 
-## 知识点 1：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 · 栈水位与溢出检测：基础结论与边界（R06-SW-06-218）
+## 知识点 1：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 · 栈水位与溢出检测：基础结论与边界
 
-《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 在 R06-SW-06-218 里的关键约束是 语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；该约束决定了 栈水位与溢出检测 的可行边界与测量方法。R06-SW-06-218 提醒 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测 先确认 pxReadyTasksLists 状态字与 IDLE_TP 复用，再谈 vTaskDelay 的任务级参数。
+《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 在里的关键约束是语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；该约束决定了栈水位与溢出检测的可行边界与测量方法。提醒 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测先确认 pxReadyTasksLists 状态字与 IDLE_TP 复用，再谈 vTaskDelay 的任务级参数。
 
-- 记录号：R06-SW-06-218；对象：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06 / RTOS 内核与任务）。
-- 关键约束：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06 / RTOS 内核与任务）。
+- 关键约束：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：基础；主参考：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核。
-- 核心判据：IDLE_TP 波形、TCB_t 读回与 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB 同时成立（R06-SW-06-218）。
+- 核心判据：IDLE_TP 波形、TCB_t 读回与 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB 同时成立。
 
-- R06-SW-06-218 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06）：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》（SW-06）：语法学习要抓住语义边界：变量生命周期、作用域、类型转换、求值顺序和未定义行为，任何依赖编译器巧合的写法都应在评审阶段消除；工程上处理FreeRTOS 信号量的语法语义与核心概念问题，最忌讳的是只背结论不看适用条件；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，tick 250 Hz（4 ms）、最大优先级 5、当前任务优先级 3、栈 192 words（768 B）、堆余 8 KB |
 | F3 寄存器/配置 | TCB_t 与 pxReadyTasksLists；接口调用 vTaskDelay / k_thread_create |
 | F4 引脚/通道 | IDLE_TP；中断/事件 SVC_Handler |
 | F5 异常与边界 | pdFAIL；-EAGAIN |
 | F6 公式/判据 | tick 周期=1/250 s=4000 µs；栈余=192−48=144 words（576 B，75.0%）；堆余 8 KB |
-| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 R06-SW-06-218 |
+| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的基础版本差异与兼容
 
-在 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 与相邻平台之间移植 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 时，R06-SW-06-218 先对齐时钟/优先级与接口电平，再迁移 vTaskDelay 调用。在 R06-SW-06-218 的兼容矩阵中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的寄存器位域、SVC_Handler 语义与 k_thread_create 返回码是迁移最易错的三处。
+在 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核与相邻平台之间移植 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 时，先对齐时钟/优先级与接口电平，再迁移 vTaskDelay 调用。在的兼容矩阵中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的寄存器位域、SVC_Handler 语义与 k_thread_create 返回码是迁移最易错的三处。
 
-- R06-SW-06-218 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-06-218） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + vTaskDelay + IDLE_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器 验证 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB |
+| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + vTaskDelay + IDLE_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器验证 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | TCB_t、SVC_Handler 与 k_thread_create 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-06-218 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 回归 vTaskDelay 与 pdFAIL。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 回归 vTaskDelay 与 pdFAIL。
 
-- 兼容提醒（R06-SW-06-218）：核对 IDLE_TP 复用、TCB_t/pxReadyTasksLists 位域与 SVC_Handler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 IDLE_TP 复用、TCB_t/pxReadyTasksLists 位域与 SVC_Handler 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的栈水位与溢出检测边界与恢复
 
-R06-SW-06-218 提醒：错误码 pdFAIL 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。在 R06-SW-06-218 的故障树中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测 失败分为无响应、超时、抖动超限、栈溢出与保护误触发五类。
+ 提醒：错误码 pdFAIL 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。在的故障树中，《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测失败分为无响应、超时、抖动超限、栈溢出与保护误触发五类。
 
-- R06-SW-06-218 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-06-218） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | IDLE_TP 复用、时钟未起、TCB_t 未使能 | 读回 TCB_t 与 pxReadyTasksLists，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | pdFAIL | 优先级/栈/超时配置或远端错误 | 查 SVC_Handler 计数、IDLE_TP 波形与 vTaskDelay 返回值 | 修正配置、栈大小或超时 |
 | -EAGAIN | 负载过高/互斥竞争/时序抖动 | 记录 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-06-218 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 pdFAIL / -EAGAIN，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 pdFAIL / -EAGAIN，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-06-218）：1.8 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 pdFAIL 与 -EAGAIN；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 pdFAIL 与 -EAGAIN；修复前后写回复盘表。
 
 ## 知识点 4：栈水位与溢出检测背后的时钟/调度与TCB_t
 
-R06-SW-06-218 用公式把 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测 落到数值：tick 周期=1/250 s=4000 µs；栈余=192−48=144 words（576 B，75.0%）；堆余 8 KB。时钟与任务共享时间基准时，R06-SW-06-218 要求先算预算：tick 4000 µs、栈余 576 B、堆余 8 KB。
+ 用公式把 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测落到数值：tick 周期=1/250 s=4000 µs；栈余=192−48=144 words（576 B，75.0%）；堆余 8 KB。时钟与任务共享时间基准时，要求先算预算：tick 4000 µs、栈余 576 B、堆余 8 KB。
 
-- 平台事实（R06-SW-06-218）：FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。
-- 对象与接口（R06-SW-06-218）：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 须同时核对 IDLE_TP、TCB_t 与 pxReadyTasksLists 的读回条件。
-- 公式展开（R06-SW-06-218）：tick 周期=1/250 s=4000 µs；栈余=192−48=144 words（576 B，75.0%）；堆余 8 KB。
+- 平台事实：FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。
+- 对象与接口：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 须同时核对 IDLE_TP、TCB_t 与 pxReadyTasksLists 的读回条件。
+- 公式展开：tick 周期=1/250 s=4000 µs；栈余=192−48=144 words（576 B，75.0%）；堆余 8 KB。
 
-- R06-SW-06-218 的公式口径按 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-06-218 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-06-218） | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · RTOS 内核与任务 |
+| 平台参数速查 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | TCB_t、pxReadyTasksLists、configTICK_RATE_HZ、k_thread |
 | 接口调用 | xTaskCreate、vTaskDelay、k_thread_create、k_sleep |
 | 引脚/通道 | TASK_TP、STACK_TP、IDLE_TP |
 | 中断/事件 | SysTick_Handler、PendSV_Handler、SVC_Handler |
 | 错误/边界 | errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY、pdFAIL、-EAGAIN |
-| 平台事实 | FreeRTOS V11.1 任务栈以 StackType_t 字数计（Cortex-M 4 B/word），Zephyr 栈大小以字节计。；FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。 |
+| 平台事实 | FreeRTOS V11.1 任务栈以 StackType_t 字数计（Cortex-M 4 B/word），Zephyr 栈大小以字节计。；FreeRTOS configTICK_RATE_HZ=1000 为 1 ms tick，Zephyr CONFIG_SYS_CLOCK_TICKS_PER_SEC 默认 100。|
 | 关键数值 | 1.8 V、24 MHz、tick 250 Hz（4000 µs）、优先级 3/5、栈 192 words（768 B）、堆 8 KB、tick 周期 4 ms、周期 5 ms、WCET 320 µs、抖动 12.5 µs、ISR 2.4 µs、切换 2.8 µs、互斥 18.0 ms、临界区 3.5 µs、队列 16×8 B、负载 78 %、看门狗 200 ms、休眠 2.5 µA、唤醒 120 µs、续航天数 3667 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 256 KB、RAM 256 KB、主频 24 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±50 ppm、容差 ±2% |
 
-- R06-SW-06-218 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-06-218） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 24 MHz 主频，tick 250 Hz（4000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 6 任务，优先级 3/5，栈 192 words，水位 48 words |
@@ -447,13 +432,13 @@ R06-SW-06-218 用公式把 《深化：FreeRTOS 信号量：语法语义与核�
 | 供电/低功耗 | 1.8 V ±5%，峰值 12 mA，休眠 2.5 µA，唤醒 120 µs，看门狗 200 ms |
 | 存储/环境/验收 | Flash 256 KB，RAM 256 KB，25±2°C，连续采样 1000 次误差 ≤2%，老化 72 h |
 
-## 知识点 5：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的栈水位与溢出检测实测与复核（R06-SW-06-218）
+## 知识点 5：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的栈水位与溢出检测实测与复核
 
-R06-SW-06-218 的测量顺序是：静态电压与共地，再 IDLE_TP 波形与 SVC_Handler 计数，然后带载测 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB，最后做异常与恢复。对 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 做拉偏，R06-SW-06-218 把供电调到 1.8 V 的 ±10%、负载按 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 扩展 1.5 倍观察容差。
+ 的测量顺序是：静态电压与共地，再 IDLE_TP 波形与 SVC_Handler 计数，然后带载测 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB，最后做异常与恢复。对 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 做拉偏，把供电调到 1.8 V 的 ±10%、负载按 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 扩展 1.5 倍观察容差。
 
-- R06-SW-06-218 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-SW-06-218） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 250 Hz / 4000 µs | tick 4 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 48 words，余量 576 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -461,47 +446,47 @@ R06-SW-06-218 的测量顺序是：静态电压与共地，再 IDLE_TP 波形与
 | 堆与分配 | 8 KB | 最低水位 ≥2 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | pdFAIL | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-SW-06-218 的数值口径为 calculated，在 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 复核；超差时按故障树核对 IDLE_TP 与 pxReadyTasksLists。
+- 的数值口径为 calculated，在 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器复核；超差时按故障树核对 IDLE_TP 与 pxReadyTasksLists。
 
 ## 知识点 6：交付前检查：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》的栈水位与溢出检测
 
-维护窗口内复核 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测，R06-SW-06-218 建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。维护建议（R06-SW-06-218）：为 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测 建立月度回归，覆盖 pdFAIL、-EAGAIN 与 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB 三类回归项。
+维护窗口内复核 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测，建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。维护建议：为 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测建立月度回归，覆盖 pdFAIL、-EAGAIN 与 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB 三类回归项。
 
-- R06-SW-06-218 交付前逐项勾选：
-- [ ] 确认 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号 R06-SW-06-218 已归档。
-- [ ] 核对 R06-SW-06-218 的 IDLE_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号已归档。
+- [ ] 核对的 IDLE_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 TCB_t 与 pxReadyTasksLists，确认 vTaskDelay 调用成功且无 pdFAIL。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-06-218 的 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB。
-- [ ] 完成 基础 边界测试：1.8 V 拉偏、负载 78% 与异常注入、-EAGAIN 注入。
-- [ ] 保存 R06-SW-06-218 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB。
+- [ ] 完成基础边界测试：1.8 V 拉偏、负载 78% 与异常注入、-EAGAIN 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-06-218 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-06-218）：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 7：从TCB_t到vTaskDelay：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》配置
 
-在 R06-SW-06-218 的复现实验中，先断开负载只留 IDLE_TP 与参考地，确认 TCB_t 复位值后再接入外设或任务负载。对 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测，R06-SW-06-218 把流程拆成配置、触发、读回、保护四段，每段都有超时与错误返回。
+在的复现实验中，先断开负载只留 IDLE_TP 与参考地，确认 TCB_t 复位值后再接入外设或任务负载。对 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测，把流程拆成配置、触发、读回、保护四段，每段都有超时与错误返回。
 
-- 可复现步骤（R06-SW-06-218）：
-1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录 R06-SW-06-218 的 SW-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录的 SW-06 基线与 2026-12-17 资料版本。
 2. 核对 IDLE_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 TCB_t、pxReadyTasksLists，调用 vTaskDelay 并立即读回。
-4. 以 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件触发测试，保存 IDLE_TP 波形或日志与 k_thread_create 输出，按 R06-SW-06-218 记录 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB。
-5. 注入 pdFAIL 对应异常，确认 SVC_Handler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-06-218）。
+4. 以 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件触发测试，保存 IDLE_TP 波形或日志与 k_thread_create 输出，按记录 tick 250 Hz、优先级 3/5、栈水位 48 words、堆余 8 KB。
+5. 注入 pdFAIL 对应异常，确认 SVC_Handler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-06-218，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-06-218 | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 | 栈水位与溢出检测 | tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B */
+/*  | 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 | 栈水位与溢出检测 | tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B */
 /* 平台：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；工具链：FreeRTOS/Zephyr + RTT/SystemView + 示波器 */
 #include <stdint.h>
-#define R06_TICK_HZ      250
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    3
-#define R06_PERIOD_MS    5
-#define R06_WDT_MS       200
+#define TICK_HZ      250
+#define STACK_WORDS  192
+#define PRIO_USER    3
+#define PERIOD_MS    5
+#define WDT_MS       200
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -519,8 +504,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=250 Hz (4000 us), prio=3/5, stack=192 words (768 B) */
     /* 条件：tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B；队列 16 x 8 B，临界区 3.5 us */
@@ -529,37 +514,41 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rtos cid=R06-SW-06-218 reg=TCB_t pin=IDLE_TP irq=SVC_Handler */
+/* platform=rtos cid= reg=TCB_t pin=IDLE_TP irq=SVC_Handler */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-06-218，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-06-218 台架/跟踪检查：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 / 栈水位与溢出检测
+#  台架/跟踪检查：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 / 栈水位与溢出检测
 # 期望：tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B；TCB_t 读回与写入一致，IDLE_TP 波形/电平正常
 # 若失败：先查 pxReadyTasksLists 状态位、pdFAIL 与 -EAGAIN，再记录 RTOS 内核 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，tick 250 Hz（4 ms）、最大优先级 5、当前任务优先级 3、栈 192 words（768 B）、堆余 8 KB
-echo "case=R06-SW-06-218 batch=SW-06 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
+echo "case= batch=SW-06 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
 ```
 
 
-> 排障 R06-SW-06-218：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的 栈水位与溢出检测 出现 pdFAIL，复现条件 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B；保存 pxReadyTasksLists 状态与 IDLE_TP 波形后排除外围，确认 vTaskDelay 返回值被忽略，补错误检查后通过。
+> 排障：《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 的栈水位与溢出检测出现 pdFAIL，复现条件 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B；保存 pxReadyTasksLists 状态与 IDLE_TP 波形后排除外围，确认 vTaskDelay 返回值被忽略，补错误检查后通过。
 
-## 交叉链接（R06-SW-06-218）
+## 交叉链接
 
-> 以下链接把 R06-SW-06-218 中的 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 与 栈水位与溢出检测 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：FreeRTOS 信号量：语法语义与核心概念（排错）》 与栈水位与溢出检测放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [GD32F407 TIMER1 与看门狗：晶振频偏与时钟抖动](/docs/hardware/r06-hw02-timer-clock-watchdog/008-rtos-kernel-12-09-xtal-jitter-budget)（硬件开发 · HW-02）
-- [深化：课程总览与 RTOS 能力地图：常见卡点与突破（压测）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-013)（课程路线 · CR-01）
-- [深化：STM32MP1 A7/M4 协核：中断向量表与异常入口（双核）](/docs/chips/r06-ch-01-deepen/r06-deepen-ch-01-004)（芯片专栏 · CH-01）
+- [课程总览与 RTOS 能力地图：常见卡点与突破（压测）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-013)（课程路线 · CR-01）
+- [STM32MP1 A7/M4 协核：中断向量表与异常入口（双核）](/docs/chips/r06-ch-01-deepen/r06-deepen-ch-01-004)（芯片专栏 · CH-01）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：文件校验与自愈副本：磨损均衡与坏块管理（双分区）](/docs/software/r07-sw-06-deepen/r07-deepen-sw-06-035)
+- [文件校验与自愈副本：磨损均衡与坏块管理（双分区）](/docs/software/r07-sw-06-deepen/r07-deepen-sw-06-035)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：FreeRTOS 信号量：语法语义与核心概念（排错）：音视频流/网络与协议（时序）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-039)
+- [FreeRTOS 信号量：语法语义与核心概念（排错）：音视频流/网络与协议（时序）](/docs/software/r08-sw-06-deepen/r08-deepen-sw-06-039)
+
+---
+
+**上一篇**：[013-shenhua-obj02-asp28](./013-shenhua-obj02-asp28.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[HAL 分层设计：标准库与生态选型（验收）](./015-shenhua-obj09-asp09.md)

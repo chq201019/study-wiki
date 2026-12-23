@@ -1,0 +1,70 @@
+---
+title: "跨型号 GPIO / 中断 / 定时器 API 与移植指南"
+description: "跨型号 GPIO / 中断 / 定时器 API 与移植指南：共 56 篇文档"
+sidebar_label: "目录"
+---
+
+# 跨型号 GPIO / 中断 / 定时器 API 与移植指南
+
+> 本目录共 **56 篇**。
+
+[← 上一目录：按键 / 编码器 / 传感器 / 电机模块接线与消抖](../r07-rf03-storage-wiring/index.md) ｜ [↑ 上级目录](../index.mdx) ｜ [下一目录：速查表入口与 GPIO/中断/定时器主题导航 →](../r07-rf-01-deepen/index.md)
+
+## 目录
+
+1. [从 ESP32 迁移到 STM32 存储检查表：引脚映射与接口总表（回滚）](./001-ota-07-02-storage-pin-table.md)
+2. [从 STM32 迁移到 RP2040 检查表：产线烧录与量产检查表（低功耗）](./002-spi-flash-08-19-production-check-table.md)
+3. [从 C 迁移到 Rust 存储 API 检查表：掉电/寿命/升级验证清单（满盘）](./003-spi-flash-10-13-verify-checklist-table.md)
+4. [SD/eMMC API 对照表：文件系统配置与 API 表（加密）](./004-sdcard-06-07-fs-config-api-table.md)
+5. [跨平台存储迁移验收清单：OTA API 与镜像头表（压测）](./005-ota-11-08-ota-api-header-table.md)
+6. [从 C 迁移到 Rust 存储 API 检查表：迁移步骤与检查表（验收）](./006-spi-flash-10-12-migration-step-table.md)
+7. [从 STM32 迁移到 RP2040 检查表：迁移步骤与检查表（对照）](./007-spi-flash-08-12-migration-step-table.md)
+8. [跨平台存储迁移验收清单：掉电/寿命/升级验证清单（双分区）](./008-ota-11-13-verify-checklist-table.md)
+9. [OTA API 对照表：OTA API 与镜像头表（长稳）](./009-ota-04-08-ota-api-header-table.md)
+10. [从 STM32 迁移到 RP2040 检查表：文件系统配置与 API 表（双分区）](./010-spi-flash-08-07-fs-config-api-table.md)
+11. [OTA API 对照表：文件系统配置与 API 表](./011-ota-04-07-fs-config-api-table.md)
+12. [从 ESP32 迁移到 STM32 存储检查表：OTA API 与镜像头表（长稳）](./012-ota-07-08-ota-api-header-table.md)
+13. [跨平台存储迁移验收清单：错误码与故障索引（掉电）](./013-ota-11-09-storage-error-index.md)
+14. [从 STM32 迁移到 RP2040 检查表：文件系统配置与 API 表（清单）](./014-spi-flash-08-07-fs-config-api-table.md)
+15. [从 C 迁移到 Rust 存储 API 检查表：故障排查决策树（坏块）](./015-spi-flash-10-15-storage-fault-decision.md)
+16. [从 STM32 迁移到 RP2040 检查表：产线烧录与量产检查表（高速）](./016-spi-flash-08-19-production-check-table.md)
+17. [从 C 迁移到 Rust 存储 API 检查表：迁移步骤与检查表](./017-spi-flash-10-12-migration-step-table.md)
+18. [跨平台存储迁移验收清单：迁移步骤与检查表（清单）](./018-ota-11-12-migration-step-table.md)
+19. [从 ESP32 迁移到 STM32 存储检查表：产线烧录与量产检查表（掉电）](./019-ota-07-19-production-check-table.md)
+20. [SD/eMMC API 对照表：OTA API 与镜像头表（压测）](./020-sdcard-06-08-ota-api-header-table.md)
+21. [从 ESP32 迁移到 STM32 存储检查表：产线烧录与量产检查表（冷启动）](./021-ota-07-19-production-check-table.md)
+22. [从 ESP32 迁移到 STM32 存储检查表：迁移步骤与检查表（对照）](./022-ota-07-12-migration-step-table.md)
+23. [从 C 迁移到 Rust 存储 API 检查表：OTA API 与镜像头表（回滚）](./023-spi-flash-10-08-ota-api-header-table.md)
+24. [SD/eMMC API 对照表：文件系统配置与 API 表（高速）](./024-sdcard-06-07-fs-config-api-table.md)
+25. [从 ESP32 迁移到 STM32 存储检查表：掉电/寿命/升级验证清单（量产）](./025-ota-07-13-verify-checklist-table.md)
+26. [OTA API 对照表：文件系统配置与 API 表（量产）](./026-ota-04-07-fs-config-api-table.md)
+27. [SD/eMMC API 对照表：命令与工具链速查（量产）](./027-sdcard-06-17-command-toolchain-table.md)
+28. [从 STM32 迁移到 RP2040 检查表：OTA API 与镜像头表（冷启动）](./028-spi-flash-08-08-ota-api-header-table.md)
+29. [OTA API 对照表：跨型号 API 对照表（掉电）](./029-ota-04-11-cross-api-compare-table.md)
+30. [Flash 读/写/擦 API 对照表：Flash 命令集与状态位表（对照）](./030-spi-flash-01-05-flash-command-table.md)
+31. [从 ESP32 迁移到 STM32 存储检查表：Flash 命令集与状态位表（满盘）](./031-ota-07-05-flash-command-table.md)
+32. [分区表格式对照表：分区表格式对照表（满盘）](./032-ota-05-06-partition-format-table.md)
+33. [SD/eMMC API 对照表：OTA API 与镜像头表（掉电）](./033-sdcard-06-08-ota-api-header-table.md)
+34. [分区表格式对照表：OTA API 与镜像头表（冷启动）](./034-ota-05-08-ota-api-header-table.md)
+35. [Flash 读/写/擦 API 对照表：跨型号 API 对照表（长稳）](./035-spi-flash-01-11-cross-api-compare-table.md)
+36. [从 C 迁移到 Rust 存储 API 检查表：OTA API 与镜像头表（低功耗）](./036-spi-flash-10-08-ota-api-header-table.md)
+37. [跨平台存储迁移验收清单：文件系统配置与 API 表（排错）](./037-ota-11-07-fs-config-api-table.md)
+38. [文件系统 API 对照表：跨型号 API 对照表（冷启动）](./038-filesystem-03-11-cross-api-compare-table.md)
+39. [跨平台存储迁移验收清单：掉电/寿命/升级验证清单（清单）](./039-ota-11-13-verify-checklist-table.md)
+40. [从 STM32 迁移到 RP2040 检查表：跨型号 API 对照表（长稳）](./040-spi-flash-08-11-cross-api-compare-table.md)
+41. [从 C 迁移到 Rust 存储 API 检查表：文件系统配置与 API 表（量产）](./041-spi-flash-10-07-fs-config-api-table.md)
+42. [从 C 迁移到 Rust 存储 API 检查表：OTA API 与镜像头表（对照）](./042-spi-flash-10-08-ota-api-header-table.md)
+43. [从 STM32 迁移到 RP2040 检查表：掉电/寿命/升级验证清单（满盘）](./043-spi-flash-08-13-verify-checklist-table.md)
+44. [从 C 迁移到 Rust 存储 API 检查表：故障排查决策树（满盘）](./044-spi-flash-10-15-storage-fault-decision.md)
+45. [SD/eMMC API 对照表：文件系统配置与 API 表（低功耗）](./045-sdcard-06-07-fs-config-api-table.md)
+46. [文件系统 API 对照表：跨型号 API 对照表（对照）](./046-filesystem-03-11-cross-api-compare-table.md)
+47. [Flash 读/写/擦 API 对照表：时序与数据手册参数表（量产）](./047-spi-flash-01-10-timing-datasheet-table.md)
+48. [从 STM32 迁移到 RP2040 检查表：Flash 命令集与状态位表（量产）](./048-spi-flash-08-05-flash-command-table.md)
+49. [从 ESP32 迁移到 STM32 存储检查表：OTA API 与镜像头表（满盘）](./049-ota-07-08-ota-api-header-table.md)
+50. [EEPROM/NVS API 对照表：文件系统配置与 API 表（校验）](./050-eeprom-02-07-fs-config-api-table.md)
+51. [从 C 迁移到 Rust 存储 API 检查表：掉电/寿命/升级验证清单（低功耗）](./051-spi-flash-10-13-verify-checklist-table.md)
+52. [SD/eMMC API 对照表：命令与工具链速查（回滚）](./052-sdcard-06-17-command-toolchain-table.md)
+53. [跨平台存储迁移验收清单：错误码与故障索引（满盘）](./053-ota-11-09-storage-error-index.md)
+54. [跨平台存储迁移验收清单：OTA API 与镜像头表（回滚）](./054-ota-11-08-ota-api-header-table.md)
+55. [从 ESP32 迁移到 STM32 存储检查表：引脚映射与接口总表（冷启动）](./055-ota-07-02-storage-pin-table.md)
+56. [分区表格式对照表：分区表格式对照表（量产）](./056-ota-05-06-partition-format-table.md)

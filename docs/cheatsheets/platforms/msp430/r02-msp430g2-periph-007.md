@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 外设/寄存器速查表：Timer_A/B 捕获与编码器模式（MSP430G2553（DIP-20） · R02-007）"
-description: "MSP430G2 LaunchPad 外设/寄存器速查表：Timer_A/B 捕获与编码器模式；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 外设/寄存器速查表：Timer_A/B 捕获与编码器模式（MSP430G2553（DIP-20））"
+description: "MSP430G2 LaunchPad 外设/寄存器速查表：Timer_A/B 捕获与编码器模式；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430g2"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430g2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2553（DIP-20） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 外设/寄存器速查表：Timer_A/B 捕获与编码器模式（MSP430G2553（DIP-20） · R02-007）
+# MSP430G2 LaunchPad 外设/寄存器速查表：Timer_A/B 捕获与编码器模式（MSP430G2553（DIP-20））
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **Timer_A/B 捕获与编码器模式｜中断优先级与并发**：WDT_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **Timer_A/B 捕获与编码器模式 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 MSP430G2 LaunchPad；SBW 接线错误（RST/NMI 与 TEST 接反或未接） 是「Timer_A/B 捕获与编码器模式」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · Timer_A/B 捕获与编码器模式**：运用 mspdebug rf2500 'erase'、mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf） 或调试器读回 P1IES/P1IE/P1IFG 与外设状态寄存器；结合 VCC/DVCC/AVCC/GND（LaunchPad 3.3V） 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性查验（Timer_A/B 捕获与编码器模式）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 CALDCO_xx/CALBC1_xx 等目标寄存器逐项测试。
-12. **Timer_A/B 捕获与编码器模式｜来源与边界说明**：核验日期 2026-12-16；依据 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档 与 Texas Instruments MSP430G2553 Datasheet SLAS735（Ports/Timer_A/WDT/Clock/ADC）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **迁移与兼容性查验（Timer_A/B 捕获与编码器模式）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 CALDCO_xx/CALBC1_xx 等目标寄存器逐项测试。
+12. **Timer_A/B 捕获与编码器模式｜来源与边界说明**：核验日期 2026-12-16；依据 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档与 Texas Instruments MSP430G2553 Datasheet SLAS735（Ports/Timer_A/WDT/Clock/ADC）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · MSP430G2553（DIP-20） · R02-007
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · MSP430G2553（DIP-20） · 
  * 主题: Timer_A/B 捕获与编码器模式 | 焦点: P1IES/P1IE/P1IFG */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -79,35 +77,35 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430G2 LaunchPad 的「Timer_A/B 捕获与编码器模式」，先在实板或仿真中测试 P1IES/P1IE/P1IFG，再对照 P2IES/P2IE/P2IFG 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430G2 LaunchPad 的「Timer_A/B 捕获与编码器模式」，先在实板或仿真中测试 P1IES/P1IE/P1IFG，再对照 P2IES/P2IE/P2IFG 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SBW 接线错误（RST/NMI 与 TEST 接反或未接）。
 - P1IFG 未清零导致中断反复进入（ISR 中需手动清 P1IFG）。
 - 写 WDTCTL 触发复位（未带 WDTPW=0x5A00 高字节）。
-- 复现边界：R02-007 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「Timer_A/B 捕获与编码器模式」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（MSP430G2553（DIP-20））：围绕「Timer_A/B 捕获与编码器模式」在 P1IES/P1IE/P1IFG 上搭建最小测试，记录 `mspdebug rf2500 'erase'` 的输出，并比对 `CALDCO_xx/CALBC1_xx` 的读回值。
-- 任务 B：以 P2IES/P2IE/P2IFG 作交叉比对，对照 `TA0CTL（TASSEL/ID/ MC/TACLR/TAIE）` 与 `TIMER0_A1_VECTOR（CCR1/2/TAIFG）` 比对周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 P2IES/P2IE/P2IFG 作交叉比对，对照 `TA0CTL（TASSEL/ID/ MC/TACLR/TAIE）` 与 `TIMER0_A1_VECTOR（CCR1/2/TAIFG）` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「USCI 波特率不准（SMCLK/ACLK 时钟源与分频设置错）」边界场景，按本篇定位步骤排查并用 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
 # 主题: Timer_A/B 捕获与编码器模式 | 焦点: P1IES/P1IE/P1IFG
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-msp430g2-periph-008.md)
+- [相关速查表：（同系列同表型）](./r02-msp430g2-periph-008.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1](./r02-msp430g2-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：ADC/比较器触发与采样寄存器（MSP](./r02-msp430g2-periph-008.md)

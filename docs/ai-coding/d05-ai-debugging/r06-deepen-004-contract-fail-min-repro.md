@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：集成与契约失败 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "集成与契约失败 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "contract-fail", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：集成与契约失败的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "集成与契约失败 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-004-contract-fail-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：集成与契约失败 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：集成与契约失败的最小复现已观测证据—— 失败案例、复现验证与清单
 
-口径 llsf63：样本 91 份；掩码 0x618A；时钟 192 MHz；频率 17 kHz。 复核 llsf63：温度 62 °C；超时 540 ms；时钟 194 MHz；功率 160 mW；校验 0x60A5；主题 集成与契约失败 · 最小复现已观测证据。 记录 llsf63：总线 SPI、阈值 78 %、功率 630 mW、偏移 0x76B0、校验 0x60A5。
+口径 llsf63：样本 91 份；掩码 0x618A；时钟 192 MHz；频率 17 kHz。复核 llsf63：温度 62 °C；超时 540 ms；时钟 194 MHz；功率 160 mW；校验 0x60A5；主题集成与契约失败 · 最小复现已观测证据。记录 llsf63：总线 SPI、阈值 78 %、功率 630 mW、偏移 0x76B0、校验 0x60A5。
 
 ## 适用范围与核验口径（nrhuhj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 llsf63：时钟 82 MHz、步长 11 B、接口 ADC、功率 514 mW、偏移 0xB157。 基线 llsf63：功率 94 mW；阈值 59 %；频率 741 kHz；总线 I2C；接口 GPIO。 配置 llsf63：重试 7 次，偏移 0xDF47，功率 251 mW，超时 152 ms，温度 24 °C，电压 2.6 V。
+配置 llsf63：时钟 82 MHz、步长 11 B、接口 ADC、功率 514 mW、偏移 0xB157。基线 llsf63：功率 94 mW；阈值 59 %；频率 741 kHz；总线 I2C；接口 GPIO。配置 llsf63：重试 7 次，偏移 0xDF47，功率 251 mW，超时 152 ms，温度 24 °C，电压 2.6 V。
 
 ## 核心要点（8 条）（nrhuhj）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-004） |
 | `pytest -q -k contract_fail_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-004） |
 
-跟踪 llsf63：温度 36 °C，偏移 0xDF47，阈值 55 %，步长 34 KB。 复核 llsf63：校验 0xC748，重试 7 次，时钟 234 MHz，阈值 90 %，电压 3.6 V，接口 PWM。 记录 llsf63：功率 486 mW、电流 56 mA、电压 2.7 V、掩码 0xFE3A、重试 5 轮。
+跟踪 llsf63：温度 36 °C，偏移 0xDF47，阈值 55 %，步长 34 KB。复核 llsf63：校验 0xC748，重试 7 次，时钟 234 MHz，阈值 90 %，电压 3.6 V，接口 PWM。记录 llsf63：功率 486 mW、电流 56 mA、电压 2.7 V、掩码 0xFE3A、重试 5 轮。
 
 ```python
 # 主题：集成与契约失败 · 最小复现已观测证据（D05-deepen-004）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006022 / 64 MHz / 44 ms / 3.3 V / 64% / 98 KB / R06-D05 / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006022 / 64 MHz / 44 ms / 3.3 V / 64% / 98 KB / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nrhuhj）
 
-基线 llsf63：偏移 0x70DA，重试 3 次，样本 118 份，时钟 95 MHz，接口 GPIO。 基线 llsf63：频率 246 kHz、温度 43 °C、掩码 0x807E、超时 536 ms、总线 CAN。 基线 llsf63：电压 3.1 V；偏移 0xDF47；温度 54 °C；接口 UART；校验 0x60A5；重试 8 次；命令 pytest -q -x --tb=short。
+基线 llsf63：偏移 0x70DA，重试 3 次，样本 118 份，时钟 95 MHz，接口 GPIO。基线 llsf63：频率 246 kHz、温度 43 °C、掩码 0x807E、超时 536 ms、总线 CAN。基线 llsf63：电压 3.1 V；偏移 0xDF47；温度 54 °C；接口 UART；校验 0x60A5；重试 8 次；命令 pytest -q -x --tb=short。
 
-口径 llsf63：频率 320 kHz；掩码 0x618A；接口 UART；时钟 184 MHz；电流 186 mA。 口径 llsf63：功率 884 mW；偏移 0xDF47；电压 2.3 V；总线 GPIO。 核对 llsf63：电压 2.3 V；校验 0xE48E；接口 DMA；掩码 0xFE3A；温度 63 °C。
+口径 llsf63：频率 320 kHz；掩码 0x618A；接口 UART；时钟 184 MHz；电流 186 mA。口径 llsf63：功率 884 mW；偏移 0xDF47；电压 2.3 V；总线 GPIO。核对 llsf63：电压 2.3 V；校验 0xE48E；接口 DMA；掩码 0xFE3A；温度 63 °C。
 
-记录 llsf63：时钟 26 MHz，总线 DMA，样本 34 份，重试 7 次，频率 39 kHz。 核对 llsf63：偏移 0x70DA，掩码 0x618A，步长 64 B，电流 853 mA，电压 3.1 V。 跟踪 llsf63：温度 54 °C、校验 0xE48E、偏移 0x7519、超时 370 ms、阈值 56 %、接口 UART。 口径 llsf63：总线 GPIO、功率 760 mW、校验 0x6D46、样本 73 份、重试 1 次。 口径 llsf63：校验 0xC748；总线 I2C；阈值 55 %；偏移 0x76B0。
+记录 llsf63：时钟 26 MHz，总线 DMA，样本 34 份，重试 7 次，频率 39 kHz。核对 llsf63：偏移 0x70DA，掩码 0x618A，步长 64 B，电流 853 mA，电压 3.1 V。跟踪 llsf63：温度 54 °C、校验 0xE48E、偏移 0x7519、超时 370 ms、阈值 56 %、接口 UART。口径 llsf63：总线 GPIO、功率 760 mW、校验 0x6D46、样本 73 份、重试 1 次。口径 llsf63：校验 0xC748；总线 I2C；阈值 55 %；偏移 0x76B0。
 
 ## 关联阅读（nrhuhj）
 
-- R06 基础页：[r06-004-contract-fail-min-repro.md](r06-004-contract-fail-min-repro.md)
-- 同模块 R06 关联页（D05-new-007）：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
+- 基础页：[r06-004-contract-fail-min-repro.md](r06-004-contract-fail-min-repro.md)
+- 同模块关联页（D05-new-007）：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nrhuhj）
 
-口径 llsf63：重试 4 次，频率 373 kHz，偏移 0x7519，步长 35 B。 复核 llsf63：总线 GPIO，时钟 230 MHz，功率 569 mW，掩码 0xFE3A。 口径 llsf63：时钟 75 MHz，功率 799 mW，掩码 0x807E，接口 GPIO。 核对 llsf63：掩码 0xEF5C，总线 CAN，校验 0x6D46，步长 34 B，接口 PWM。 提醒 llsf63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 llsf63：记录 D05-deepen-004 的主题为「集成与契约失败 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+口径 llsf63：重试 4 次，频率 373 kHz，偏移 0x7519，步长 35 B。复核 llsf63：总线 GPIO，时钟 230 MHz，功率 569 mW，掩码 0xFE3A。口径 llsf63：时钟 75 MHz，功率 799 mW，掩码 0x807E，接口 GPIO。核对 llsf63：掩码 0xEF5C，总线 CAN，校验 0x6D46，步长 34 B，接口 PWM。提醒 llsf63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 llsf63：记录 D05-deepen-004 的主题为「集成与契约失败 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证—— 失败案例、复现验证](./r06-deepen-003-unit-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：集成与契约失败的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-005-contract-fail-hypothesis-bisect.md)

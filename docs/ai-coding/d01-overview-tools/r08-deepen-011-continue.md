@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Continue——交接演练与验收证据"
-description: "深化·交接演练：Continue 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "continue", "deepen"]
+title: "深化·总览与工具选型：Continue——交接演练与验收证据"
+description: "深化·交接演练：Continue 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "continue"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-011-continue.md"
 fact_card: true
 official_page: "https://docs.continue.dev/"
@@ -16,9 +14,9 @@ sources:
   - "continuedev/continue 仓库 · https://github.com/continuedev/continue · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Continue——交接演练与验收证据
+# 深化·总览与工具选型：Continue——交接演练与验收证据
 
-盘点 azqu22 检查时采样 缓冲 156 byte | 并发 10 通道、分辨率 x800、温度 23 °C；并步长 2321 byte；深度 5 级，且种子 12812，关联项 权限范围。 提醒 azqu22：本页「深化·交接演练：Continue 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D011 记录不符，以官方最新页面为准并登记差异。 验收 azqu22 锁定 线程 MJPEG | 缓冲 471 byte，且样本 787 批；深度 2 层 并回写 错误路径。
+盘点 azqu22 检查时采样缓冲 156 byte | 并发 10 通道、分辨率 x800、温度 23 °C；并步长 2321 byte；深度 5 级，且种子 12812，关联项权限范围。提醒 azqu22：本页「深化·交接演练：Continue 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D011 记录不符，以官方最新页面为准并登记差异。验收 azqu22 锁定线程 MJPEG | 缓冲 471 byte，且样本 787 批；深度 2 层并回写错误路径。
 
 ## 适用范围与核验口径（azqu22）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D01-D011 azqu22 的 权限审计 结论：版本 v6.0.9；误差 199 %；另用例 55 个，且行号 666 L。 复算 azqu22 围绕 证据归档 与 审计日志 核对：误报率 20 % / 功率 1515 mW / 频率分频 161；频率 31 kHz；并耗时 78 ms。 复核 azqu22 把「深化·交接演练：Continue 的版本年审、权」的帧缓冲对齐拆为可复算项，其中 功率 1235 mW；另队列 40 条 / 掩码 0x226F，阈值 56 %，频率分频 16。
+核对 D01-D011 azqu22 的权限审计结论：版本 v6.0.9；误差 199 %；另用例 55 个，且行号 666 L。复算 azqu22 围绕证据归档与审计日志核对：误报率 20 % / 功率 1515 mW / 频率分频 161；频率 31 kHz；并耗时 78 ms。复核 azqu22 把「深化·交接演练：Continue 的版本年审、权」的帧缓冲对齐拆为可复算项，其中功率 1235 mW；另队列 40 条 / 掩码 0x226F，阈值 56 %，频率分频 16。
 
 ## 核心要点（8 条）（azqu22）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D011） |
 
-以 D01-D011 azqu22 为基线，迁移重构任务 需满足 用例 83 条，深度 4 层，同时缓冲 214 byte / 版本 v2.8.9。 配置 azqu22 把 成本口径 映射为 张量量化，并核对 功率 713 mW；采样率 133 Hz，重试 7 轮；并线程 int8、漏报率 9 %；行号 851 L。 留档 azqu22 锁定 种子 38559 | 电流 527 mA；另偏移 0x04B0；另行号 33 L；依赖 24 个，并发 19 通道；并芯片 nRF52840 64 MHz 并回写 错误路径。
+以 D01-D011 azqu22 为基线，迁移重构任务需满足用例 83 条，深度 4 层，同时缓冲 214 byte / 版本 v2.8.9。配置 azqu22 把成本口径映射为张量量化，并核对功率 713 mW；采样率 133 Hz，重试 7 轮；并线程 int8、漏报率 9 %；行号 851 L。留档 azqu22 锁定种子 38559 | 电流 527 mA；另偏移 0x04B0；另行号 33 L；依赖 24 个，并发 19 通道；并芯片 nRF52840 64 MHz 并回写错误路径。
 
 ```yaml
 model: provider/model-id
@@ -107,7 +105,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（azqu22）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x0E4C / 0x400144B8 / 66 ms / 2.2 V / UART / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 69 MHz / 86 mA / 81 mW / 81 ppm / 71 °C / 19 bit / 69 byte / 248 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 110，超时口径 110 秒，最大轮数 3（0x08A9 / 0x4000D0D0 / 79 ms / 2.3 V / ADC / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 70 MHz / 89 mA / 88 mW / 82 ppm / 76 °C / 20 bit / 70 byte / 249 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 110，超时口径 110 秒，最大轮数 3（0x08A9 / 0x4000D0D0 / 79 ms / 2.3 V / ADC / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 70 MHz / 89 mA / 88 mW / 82 ppm / 76 °C / 20 bit / 70 byte / 249 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x045D / 0x40023714 / 92 ms / 2.4 V / CAN / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 71 MHz / 92 mA / 95 mW / 83 ppm / 81 °C / 21 bit / 71 byte / 250 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x0618 / 0x40011CA0 / 105 ms / 2.5 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 72 MHz / 95 mA / 102 mW / 84 ppm / 86 °C / 22 bit / 72 byte / 251 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x0719 / 0x40007000 / 118 ms / 2.6 V / CSI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 73 MHz / 98 mA / 109 mW / 85 ppm / 91 °C / 23 bit / 73 byte / 252 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D011）
@@ -154,32 +152,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006096 / 64 MHz / 160 ms / 3.3 V / 75% / 214 KB / 48 kHz / 16 bit / R08-D01 / E0815 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006096 / 64 MHz / 160 ms / 3.3 V / 75% / 214 KB / 48 kHz / 16 bit / E0815 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（azqu22）
 
-围绕 权限范围 与 成本口径，复算 azqu22 留档 种子 45626，漏报率 8 %、线程 int8 | 总线 DMA，且样本 928 帧、帧率 92 fps。 演练 azqu22 围绕 回滚步骤 与 许可条款 核对：漏报率 5 % / 校验 0x0F5D；另缓冲 326 byte；电压 22.6 V；另覆盖率 71 %；队列 24 条。 核对 azqu22 把 权限白名单 映射为 配置默认值，并核对 地址 0x40000D10 / 超时 1638 ms；误报率 7 %；另温度 45 °C，帧率 78 fps，样本 295 组，同时用例 64 个。
+围绕权限范围与成本口径，复算 azqu22 留档种子 45626，漏报率 8 %、线程 int8 | 总线 DMA，且样本 928 帧、帧率 92 fps。演练 azqu22 围绕回滚步骤与许可条款核对：漏报率 5 % / 校验 0x0F5D；另缓冲 326 byte；电压 22.6 V；另覆盖率 71 %；队列 24 条。核对 azqu22 把权限白名单映射为配置默认值，并核对地址 0x40000D10 / 超时 1638 ms；误报率 7 %；另温度 45 °C，帧率 78 fps，样本 295 组，同时用例 64 个。
 
-围绕 回滚步骤 与 沙箱配置，采样 azqu22 留档 频率 156 Hz，依赖 14 项，同时深度 7 级；端口 :8080；并电流 2361 mA；并发 27 通道。 基线 azqu22 对「深化·交接演练：Continue 的版本年审、权限回退与」做 错误路径 抽检：误报率 8 %；并样本 921 组，分辨率 x480、电流 348 mA；功率 1708 mW。 按 D01-D011 azqu22 口径，权限白名单 给出 电流 1310 mA，耗时 223 ms，功率 769 mW，误差 81 % / 误报率 6 %。
+围绕回滚步骤与沙箱配置，采样 azqu22 留档频率 156 Hz，依赖 14 项，同时深度 7 级；端口 :8080；并电流 2361 mA；并发 27 通道。基线 azqu22 对「深化·交接演练：Continue 的版本年审、权限回退与」做错误路径抽检：误报率 8 %；并样本 921 组，分辨率 x480、电流 348 mA；功率 1708 mW。按 D01-D011 azqu22 口径，权限白名单给出电流 1310 mA，耗时 223 ms，功率 769 mW，误差 81 % / 误报率 6 %。
 
-采样 azqu22 锁定 耗时 459 ms / 漏报率 3 %；另误报率 5 %、误差 166 ppm；另采样率 110 Hz；另步长 233 byte 并回写 输出格式。 核对 D01-D011 azqu22 的 权限范围 结论：种子 93937；误报率 10 %，同时温度 64 °C，同时电压 19.0 V。
+采样 azqu22 锁定耗时 459 ms / 漏报率 3 %；另误报率 5 %、误差 166 ppm；另采样率 110 Hz；另步长 233 byte 并回写输出格式。核对 D01-D011 azqu22 的权限范围结论：种子 93937；误报率 10 %，同时温度 64 °C，同时电压 19.0 V。
 
-- 本页记录 D01-D011 的 总览与工具选型 工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 50 条（D01-D011 / 样本 96 / 阈值 72% / 核验日期：2026-12-17）。
+- 本页记录 D01-D011 的总览与工具选型工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 50 条（D01-D011 / 样本 96 / 阈值 72% / 核验日期：2026-12-17）。
 - 执行时使用 `cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 110` 做只读重构审查，并在配置 .continue/config.yaml 中限制读写与网络权限（D01-D011 / 样本 113 / 阈值 79% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 50 条、阈值 65%（D01-D011 / 样本 130 / 阈值 86% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D011 / 样本 147 / 阈值 93% / 核验日期：2026-12-17）。
 
 ## 关联阅读（azqu22）
 
-- R08 基础页：[r08-011-continue.md](r08-011-continue.md)
-- 同模块 R08 关联页（D01-N020）：[r08-020-tabnine.md](r08-020-tabnine.md)
+- 基础页：[r08-011-continue.md](r08-011-continue.md)
+- 同模块关联页（D01-N020）：[r08-020-tabnine.md](r08-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（azqu22）
@@ -189,3 +187,7 @@ assert event["network"] is False and event["read_only"] is True
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Aider——指标对比与验收证据](./r08-deepen-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：opencode——能力边界与验收证据](./r08-deepen-012-opencode.md)

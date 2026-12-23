@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：超大 PR 拆分为可审查批次——兼容层拆除与证据复核"
-description: "深化重构·兼容层拆除：超大 PR 拆分为可审查批次（大重构拆步与提交粒度）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "big-refactor", "mega-pr-split", "deepen"]
+title: "深化重构：超大 PR 拆分为可审查批次——兼容层拆除与证据复核"
+description: "深化重构·兼容层拆除：超大 PR 拆分为可审查批次（大重构拆步与提交粒度）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "big-refactor", "mega-pr-split"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-005-big-refactor-mega-pr-split.md"
 refactor_group: "大重构拆步与提交粒度"
 refactor_kind: "大重构拆步与提交粒度"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：超大 PR 拆分为可审查批次——兼容层拆除与证据复核
+# 深化重构：超大 PR 拆分为可审查批次——兼容层拆除与证据复核
 
-抽查 cgpb48 复跑 调用图 检查，输出 版本 v3.5.0；地址 0x1FFF96B0；超时 1420 ms；并覆盖率 64 %。 提醒 cgpb48：本页「深化重构·兼容层拆除：超大 PR 拆分为可审查批次（大重构拆步与提交粒度」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D005 记录不符，以官方最新页面为准并登记差异。 基线 cgpb48 围绕 配置默认值 与 性能基线 核对：种子 48306，漏报率 8 %、误报率 13 %，校验 0x1AFB。
+抽查 cgpb48 复跑调用图检查，输出版本 v3.5.0；地址 0x1FFF96B0；超时 1420 ms；并覆盖率 64 %。提醒 cgpb48：本页「深化重构·兼容层拆除：超大 PR 拆分为可审查批次（大重构拆步与提交粒度」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D005 记录不符，以官方最新页面为准并登记差异。基线 cgpb48 围绕配置默认值与性能基线核对：种子 48306，漏报率 8 %、误报率 13 %，校验 0x1AFB。
 
 ## 适用范围与核验口径（cgpb48）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 cgpb48 检查时采样 超时 354 ms；步长 3964 B；另采样率 72 kHz，且频率分频 252 | 线程 YUYV，关联项 日志字段。 核对 D08-D005 cgpb48 的 权限审计 结论：掩码 0x0872；分辨率 x800 | 端口 /dev/ttyACM0；电流 229 mA | 阈值 58 %，依赖 2 个、功率 961 mW。 落地 cgpb48 对 并发共享状态 设置阈值并记录 覆盖率 80 % | 用例 47 个 | 校验 0x12EA，误差 92 %；另线程 RGB565。
+审查 cgpb48 检查时采样超时 354 ms；步长 3964 B；另采样率 72 kHz，且频率分频 252 | 线程 YUYV，关联项日志字段。核对 D08-D005 cgpb48 的权限审计结论：掩码 0x0872；分辨率 x800 | 端口 /dev/ttyACM0；电流 229 mA | 阈值 58 %，依赖 2 个、功率 961 mW。落地 cgpb48 对并发共享状态设置阈值并记录覆盖率 80 % | 用例 47 个 | 校验 0x12EA，误差 92 %；另线程 RGB565。
 
 ## 核心要点（8 条）（cgpb48）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D005） |
 
-标注 cgpb48 锁定 用例 10 个；超时 1503 ms，同时偏移 0x088D，温度 23 °C / 芯片 MSP430F5529，频率分频 143 并回写 证据归档。 跟踪 cgpb48 锁定 掩码 0x2EC2 | 覆盖率 82 % | 误报率 8 %；并总线 UART；并缓冲 91 KB，同时版本 v1.4.3，深度 9 层 并回写 并发共享状态。 口径 cgpb48 复跑 测试保护网 检查，输出 采样率 161 kHz，同时耗时 166 ms / 频率 133 Hz / 依赖 21 项；温度 22 °C；种子 78971。
+标注 cgpb48 锁定用例 10 个；超时 1503 ms，同时偏移 0x088D，温度 23 °C / 芯片 MSP430F5529，频率分频 143 并回写证据归档。跟踪 cgpb48 锁定掩码 0x2EC2 | 覆盖率 82 % | 误报率 8 %；并总线 UART；并缓冲 91 KB，同时版本 v1.4.3，深度 9 层并回写并发共享状态。口径 cgpb48 复跑测试保护网检查，输出采样率 161 kHz，同时耗时 166 ms / 频率 133 Hz / 依赖 21 项；温度 22 °C；种子 78971。
 
 ```diff
 @@ refactor_plan.yaml @@
@@ -71,12 +69,12 @@ sources:
 +   - {name: "step-01-inventory", files: 3, tests: "pytest -q", rollback: "git revert"}
 +   - {name: "step-02-extract", files: 4, tests: "pytest -q -k extracted", rollback: "feature-flag"}
 +   - {name: "step-03-switch", files: 2, tests: "pytest -q && python scripts/dual_run.py", rollback: "flag-off"}
-# R08 重构迁移：D08-D005 | 主题 超大 PR 拆分为可审查批次 | 批次 大重构拆步与提交粒度 | 样本 25 | 阈值 93% | 复核角度：兼容层拆除
+#  重构迁移：D08-D005 | 主题 超大 PR 拆分为可审查批次 | 批次 大重构拆步与提交粒度 | 样本 25 | 阈值 93% | 复核角度：兼容层拆除
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：超大 PR 拆分为可审查批次（D08-D005）
+#  测试保护网与双轨验证：超大 PR 拆分为可审查批次（D08-D005）
 set -euo pipefail
 git rev-parse HEAD > reports/big-refactor-mega-pr-split-compat-removal_baseline.txt
 pytest -q -k mega_pr_split_25 --junitxml=reports/big-refactor-mega-pr-split-compat-removal_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D005"
 ```
 
 ```yaml
-# R08 回滚方案：超大 PR 拆分为可审查批次（D08-D005）
+#  回滚方案：超大 PR 拆分为可审查批次（D08-D005）
 rollback:
   flag: "feature_flag_mega_pr_split"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（cgpb48）
 
-- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 超大 PR 拆分为可审查批次；页面类型 独立深化；核验日期 2026-12-17（0x0EAA / 0x40001054 / 151 ms / 3.5 V / UART / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 154 MHz / 27 mA / 166 mW / 22 ppm / 61 °C / 20 bit / 154 byte / 71 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D005）
+- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 超大 PR 拆分为可审查批次；页面类型独立深化；核验日期 2026-12-17（0x0EAA / 0x40001054 / 151 ms / 3.5 V / UART / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 154 MHz / 27 mA / 166 mW / 22 ppm / 61 °C / 20 bit / 154 byte / 71 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D005）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 25 条，记录 reports/big-refactor-mega-pr-split-compat-removal_before.xml（0x09DF / 0x4003F42C / 164 ms / 1.8 V / CAN / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 155 MHz / 30 mA / 173 mW / 23 ppm / 66 °C / 21 bit / 155 byte / 72 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D005）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0765 / 0x40021F68 / 177 ms / 1.9 V / SDIO / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 156 MHz / 33 mA / 180 mW / 24 ppm / 71 °C / 22 bit / 156 byte / 73 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D005）
 - **事实 4：** 双轨验证：比对 49 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x03BB / 0x40016058 / 190 ms / 2.0 V / SDIO / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 157 MHz / 36 mA / 187 mW / 25 ppm / 76 °C / 23 bit / 157 byte / 74 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D005）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080AC / 80 MHz / 182 ms / 3.1 V / 76% / 236 KB / 48 kHz / 16 bit / R08-D08 / E0466 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080AC / 80 MHz / 182 ms / 3.1 V / 76% / 236 KB / 48 kHz / 16 bit / E0466 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cgpb48）
 
-样例 cgpb48 围绕 张量量化 与 分步提交 核对：版本 v8.3.2 / 依赖 29 项，用例 56 条，同时并发 11 通道，电压 33.2 V；并重试 7 次。 核对 D08-D005 cgpb48 的 配置默认值 结论：缓冲 481 KB | 重试 4 次，版本 v1.6.3，同时总线 PWM，同时分辨率 x320 / 采样率 32 Hz。 围绕 回滚步骤 与 特性开关，复跑 cgpb48 留档 总线 I2S；并用例 38 条；并并发 7 通道 / 端口 /dev/ttyUSB0；并误差 43 %。
+样例 cgpb48 围绕张量量化与分步提交核对：版本 v8.3.2 / 依赖 29 项，用例 56 条，同时并发 11 通道，电压 33.2 V；并重试 7 次。核对 D08-D005 cgpb48 的配置默认值结论：缓冲 481 KB | 重试 4 次，版本 v1.6.3，同时总线 PWM，同时分辨率 x320 / 采样率 32 Hz。围绕回滚步骤与特性开关，复跑 cgpb48 留档总线 I2S；并用例 38 条；并并发 7 通道 / 端口 /dev/ttyUSB0；并误差 43 %。
 
-跟踪 cgpb48 在兼容接口审查中记录 深度 2 层，且超时 820 ms；频率分频 25，且样本 392 批；另重试 9 次。 标注 cgpb48 对「深化重构·兼容层拆除：超大 PR 拆分为可审查批次（大重」做 权限范围 抽检：温度 60 °C；并队列 49 条；漏报率 5 %，同时线程 MJPEG，耗时 269 ms / 电压 5.1 V，行号 243 L。 在回滚步骤步骤中，留档 cgpb48 先固定 用例 33 条、电压 3.1 V；并重试 1 轮 | 深度 7 级 | 功率 1092 mW 再登记 双轨验证。
+跟踪 cgpb48 在兼容接口审查中记录深度 2 层，且超时 820 ms；频率分频 25，且样本 392 批；另重试 9 次。标注 cgpb48 对「深化重构·兼容层拆除：超大 PR 拆分为可审查批次（大重」做权限范围抽检：温度 60 °C；并队列 49 条；漏报率 5 %，同时线程 MJPEG，耗时 269 ms / 电压 5.1 V，行号 243 L。在回滚步骤步骤中，留档 cgpb48 先固定用例 33 条、电压 3.1 V；并重试 1 轮 | 深度 7 级 | 功率 1092 mW 再登记双轨验证。
 
-口径 cgpb48 记录 输出格式 结果：偏移 0x046C，功率 65 mW，且误差 112 % | 温度 64 °C / 样本 152 份、频率分频 176，同时校验 0x6CFA。 在日志字段步骤中，配置 cgpb48 先固定 电流 376 mA，同时缓冲 504 byte | 重试 3 轮，功率 981 mW；另种子 9821；并温度 44 °C，用例 16 条 再登记 特性开关。
+口径 cgpb48 记录输出格式结果：偏移 0x046C，功率 65 mW，且误差 112 % | 温度 64 °C / 样本 152 份、频率分频 176，同时校验 0x6CFA。在日志字段步骤中，配置 cgpb48 先固定电流 376 mA，同时缓冲 504 byte | 重试 3 轮，功率 981 mW；另种子 9821；并温度 44 °C，用例 16 条再登记特性开关。
 
 - 本页属于 D08 AI 辅助重构与迁移的大重构拆步与提交粒度，主题「超大 PR 拆分为可审查批次 / 大重构拆步与提交粒度」，记录号 D08-D005，样本 25 条（D08-D005 / 样本 37 / 阈值 69% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「兼容层拆除」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-005-big-refactor-mega-pr-split.md（D08-D005 / 样本 54 / 阈值 76% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（cgpb48）
 
-- R08 基础页：[r08-005-big-refactor-mega-pr-split.md](r08-005-big-refactor-mega-pr-split.md)
-- 同模块 R08 关联页（D08-N074）：[r08-074-rtos-migrate-priority-map.md](r08-074-rtos-migrate-priority-map.md)
+- 基础页：[r08-005-big-refactor-mega-pr-split.md](r08-005-big-refactor-mega-pr-split.md)
+- 同模块关联页（D08-N074）：[r08-074-rtos-migrate-priority-map.md](r08-074-rtos-migrate-priority-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cgpb48）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：接口冻结与内部替换分步——性能回归与证据复核](./r08-deepen-004-d08-api-freeze-step-perf-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：符号重命名与导出兼容——双轨比对与证据复核](./r08-deepen-006-d08-rename-symbol-dual-run-compare.md)

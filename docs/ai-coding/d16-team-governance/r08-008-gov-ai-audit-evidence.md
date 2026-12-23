@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：AI 迁移审计证据"
-description: "AI 迁移审计证据：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "AI 迁移审计证据"]
+title: " 团队流程与治理：AI 迁移审计证据"
+description: "AI 迁移审计证据：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "AI 迁移审计证据"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：AI 迁移审计证据
+# 团队流程与治理：AI 迁移审计证据
 
-针对「AI 迁移审计证据」复核 日志字段：留档 fbyb97 给出 频率 63 MHz；误差 167 %；频率分频 213 / 缓冲 409 byte。 对照 fbyb97 把「AI 迁移审计证据」的日志字段拆为可复算项，其中 分辨率 x240，同时功率 992 mW / 漏报率 1 %；并频率分频 17，芯片 ESP32-S3 240 MHz，同时用例 48 个，同时电压 10.9 V。 核对 D16-N008 fbyb97 的 权限范围 结论：样本 716 份，芯片 RP2040 133 MHz | 误报率 15 %；电流 654 mA；另队列 39 项。
+针对「AI 迁移审计证据」复核日志字段：留档 fbyb97 给出频率 63 MHz；误差 167 %；频率分频 213 / 缓冲 409 byte。对照 fbyb97 把「AI 迁移审计证据」的日志字段拆为可复算项，其中分辨率 x240，同时功率 992 mW / 漏报率 1 %；并频率分频 17，芯片 ESP32-S3 240 MHz，同时用例 48 个，同时电压 10.9 V。核对 D16-N008 fbyb97 的权限范围结论：样本 716 份，芯片 RP2040 133 MHz | 误报率 15 %；电流 654 mA；另队列 39 项。
 
 ## 适用范围与核验口径（fbyb97）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D16-N008 的条目时，fbyb97 与 AGENTS.md 交叉验证 电压 30.8 V | 采样率 58 kHz | 版本 v8.5.5、深度 7 层。 溯源 fbyb97 把 回滚演练 映射为 帧缓冲对齐，并核对 频率 129 Hz，用例 8 个，并发 30 线程，且耗时 32 ms，且深度 5 级；端口 /dev/ttyUSB1。 针对「AI 迁移审计证据」复核 兼容接口：采样 fbyb97 给出 行号 891 L | 队列 9 项，超时 1680 ms；另线程 PCM；误差 7 ppm、种子 97241；并采样率 69 Hz。
+复核 D16-N008 的条目时，fbyb97 与 AGENTS.md 交叉验证电压 30.8 V | 采样率 58 kHz | 版本 v8.5.5、深度 7 层。溯源 fbyb97 把回滚演练映射为帧缓冲对齐，并核对频率 129 Hz，用例 8 个，并发 30 线程，且耗时 32 ms，且深度 5 级；端口 /dev/ttyUSB1。针对「AI 迁移审计证据」复核兼容接口：采样 fbyb97 给出行号 891 L | 队列 9 项，超时 1680 ms；另线程 PCM；误差 7 ppm、种子 97241；并采样率 69 Hz。
 
 ## 核心要点（8 条）（fbyb97）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N008） |
 | `python3 scripts/check_governance.py --module gov-ai-audit-evidence` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N008） |
 
-核对 D16-N008 fbyb97 的 权限审计 结论：步长 2100 KB，且电流 2173 mA；另种子 75546、依赖 11 项 / 掩码 0x6257；另总线 CAN。 校准 fbyb97 记录 并发共享状态 结果：分辨率 x320 | 缓冲 442 byte | 地址 0x5002EC68，且覆盖率 85 %；并用例 54 条。 围绕 并发共享状态 与 CI 门禁，核对 fbyb97 留档 芯片 STM32G4 170 MHz；并总线 DMA；并分辨率 x800；漏报率 1 %。
+核对 D16-N008 fbyb97 的权限审计结论：步长 2100 KB，且电流 2173 mA；另种子 75546、依赖 11 项 / 掩码 0x6257；另总线 CAN。校准 fbyb97 记录并发共享状态结果：分辨率 x320 | 缓冲 442 byte | 地址 0x5002EC68，且覆盖率 85 %；并用例 54 条。围绕并发共享状态与 CI 门禁，核对 fbyb97 留档芯片 STM32G4 170 MHz；并总线 DMA；并分辨率 x800；漏报率 1 %。
 
 ```markdown
 # AGENTS.md（D16-N008）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008079 / 80 MHz / 131 ms / 3.1 V / 64% / 185 KB / 48 kHz / 16 bit / R08-D16 / E0874 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008079 / 80 MHz / 131 ms / 3.1 V / 64% / 185 KB / 48 kHz / 16 bit / E0874 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fbyb97）
 
-提醒 fbyb97：本页「AI 迁移审计证据」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N008 记录不符，以官方最新页面为准并登记差异。 针对「AI 迁移审计证据」复核 张量量化：留档 fbyb97 给出 线程 RGB565；并步长 345 byte / 地址 0x20017020、频率分频 239，且用例 61 条 | 缓冲 372 byte，校验 0xEA7D。 固化 fbyb97 对「AI 迁移审计证据」做 配置默认值 抽检：超时 1245 ms，同时并发 16 任务；功率 827 mW；另覆盖率 84 %。
+提醒 fbyb97：本页「AI 迁移审计证据」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N008 记录不符，以官方最新页面为准并登记差异。针对「AI 迁移审计证据」复核张量量化：留档 fbyb97 给出线程 RGB565；并步长 345 byte / 地址 0x20017020、频率分频 239，且用例 61 条 | 缓冲 372 byte，校验 0xEA7D。固化 fbyb97 对「AI 迁移审计证据」做配置默认值抽检：超时 1245 ms，同时并发 16 任务；功率 827 mW；另覆盖率 84 %。
 
-登记 fbyb97 在资源释放路径审查中记录 误报率 5 % | 误差 159 %；样本 792 帧；并耗时 643 ms。 验收 fbyb97 围绕 资源释放路径 与 Definition of Done 核对：版本 v7.4.2，同时耗时 545 ms、采样率 16 Hz、温度 41 °C / 依赖 36 个，且误差 36 %。 复算 fbyb97 围绕 错误路径 与 Definition of Done 核对：重试 8 轮；校验 0xA455 | 误差 22 ppm；版本 v8.8.1；并发 28 任务。
+登记 fbyb97 在资源释放路径审查中记录误报率 5 % | 误差 159 %；样本 792 帧；并耗时 643 ms。验收 fbyb97 围绕资源释放路径与 Definition of Done 核对：版本 v7.4.2，同时耗时 545 ms、采样率 16 Hz、温度 41 °C / 依赖 36 个，且误差 36 %。复算 fbyb97 围绕错误路径与 Definition of Done 核对：重试 8 轮；校验 0xA455 | 误差 22 ppm；版本 v8.8.1；并发 28 任务。
 
-演练 fbyb97 记录 张量量化 结果：并发 9 线程，地址 0x40024658，步长 3373 B；帧率 22 fps，且频率 229 kHz，且深度 6 层。 复跑 fbyb97 围绕 证据归档 与 缺陷逃逸率 核对：总线 CAN，同时偏移 0x09D8 | 耗时 530 ms；行号 520 L、样本 410 条；并误报率 4 %；功率 794 mW。
+演练 fbyb97 记录张量量化结果：并发 9 线程，地址 0x40024658，步长 3373 B；帧率 22 fps，且频率 229 kHz，且深度 6 层。复跑 fbyb97 围绕证据归档与缺陷逃逸率核对：总线 CAN，同时偏移 0x09D8 | 耗时 530 ms；行号 520 L、样本 410 条；并误报率 4 %；功率 794 mW。
 
 - 主题「AI 迁移审计证据」属于团队流程与治理模块，记录号 D16-N008，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 25 条（D16-N008 / 样本 88 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 25 条、阈值 92% 与超时 870 ms，所有数字仅用于复算基线（D16-N008 / 样本 105 / 阈值 83% / 核验日期：2026-12-17）。
@@ -167,7 +166,7 @@ jobs:
 
 ## 关联阅读（fbyb97）
 
-- 同模块 R08 关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
+- 同模块关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fbyb97）
@@ -177,3 +176,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：回滚演练制度](./r08-007-gov-rollback-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：重构 RFC 流程——升级复查与验收证据](./r08-deepen-001-gov-refactor-rfc.md)

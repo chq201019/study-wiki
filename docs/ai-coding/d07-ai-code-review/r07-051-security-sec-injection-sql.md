@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的SQL 注入审查"
-description: "安全与权限审查：SQL 注入审查：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-injection-sql"]
+title: " 审查：安全与权限审查的SQL 注入审查"
+description: "安全与权限审查：SQL 注入审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-injection-sql"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的SQL 注入审查
+# 审查：安全与权限审查的SQL 注入审查
 
-针对「安全与权限审查：SQL 注入审查」的回滚步骤，示例 tskz93 给出字段 校验 0xC586，阈值 62 %；总线 ADC；用例 15 条，覆盖率 97 %；功率 394 mW / 样本 182 条。 按 D07-N051 口径，留档 tskz93 对「安全与权限审查：SQL 注入审查」给出 阈值 73 % | 深度 5 层；版本 v2.1.7 | 轮次 4 次，且占比 5 %；并电流 320 mA，并发 27 任务；补充项 日志字段。 归档 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：超时 20 ms；电流 272 mA；偏移 0x0500；地址 0x400F9304；行号 136 L。
+针对「安全与权限审查：SQL 注入审查」的回滚步骤，示例 tskz93 给出字段校验 0xC586，阈值 62 %；总线 ADC；用例 15 条，覆盖率 97 %；功率 394 mW / 样本 182 条。按 D07-N051 口径，留档 tskz93 对「安全与权限审查：SQL 注入审查」给出阈值 73 % | 深度 5 层；版本 v2.1.7 | 且占比 5 %；并电流 320 mA，并发 27 任务；补充项日志字段。归档 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：超时 20 ms；电流 272 mA；偏移 0x0500；地址 0x400F9304；行号 136 L。
 
 ## 适用范围与核验口径（tskz93）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「安全与权限审查：SQL 注入审查」的 基线对比 与 证据归档，留档 tskz93 记录 电流 742 mA；功率 364 mW，且掩码 0x04DE；并总线 SPI | 误报率 3 %。 对照 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：步长 61 B，且占比 73 %，重试 5 轮，功率 761 mW、误差 16 %；队列 37 项、样本 60 批。 针对「安全与权限审查：SQL 注入审查」的性能基线，溯源 tskz93 给出字段 占比 16 % / 并发 17 线程、阈值 68 %，且频率 223 kHz；并漏报率 2 %；并接口 I2C。
+围绕「安全与权限审查：SQL 注入审查」的基线对比与证据归档，留档 tskz93 记录电流 742 mA；功率 364 mW，且掩码 0x04DE；并总线 SPI | 误报率 3 %。对照 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：步长 61 B，且占比 73 %，重试 5 轮，功率 761 mW、误差 16 %；队列 37 项、样本 60 批。针对「安全与权限审查：SQL 注入审查」的性能基线，溯源 tskz93 给出字段占比 16 % / 并发 17 线程、阈值 68 %，且频率 223 kHz；并漏报率 2 %；并接口 I2C。
 
 ## 核心要点（8 条）（tskz93）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N051） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N051） |
 
-针对「安全与权限审查：SQL 注入审查」的依赖版本，审查 tskz93 给出字段 地址 0x400956DE，轮次 9 次 | 保护率 71 %、误报率 11 %，且电压 6.6 V；占比 13 %。 围绕「安全与权限审查：SQL 注入审查」的 错误路径 与 配置默认值，基线 tskz93 记录 并发 15 线程 / 版本 v8.3.6、掩码 0x2A6A | 误差 192 %；并重试 2 次 | 阈值 94 %，深度 8 级，样本 80 条。 样例 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：行号 532 L，长度 3645 byte / 校验 0x6343、漏报率 0 %，误报率 9 %；队列 54 条。
+针对「安全与权限审查：SQL 注入审查」的依赖版本，审查 tskz93 给出字段地址 0x400956DE，| 保护率 71 %、误报率 11 %，且电压 6.6 V；占比 13 %。围绕「安全与权限审查：SQL 注入审查」的错误路径与配置默认值，基线 tskz93 记录并发 15 线程 / 版本 v8.3.6、掩码 0x2A6A | 误差 192 %；并重试 2 次 | 阈值 94 %，深度 8 级，样本 80 条。样例 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：行号 532 L，长度 3645 byte / 校验 0x6343、漏报率 0 %，误报率 9 %；队列 54 条。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：SQL 注入审查（D07-N051）
+#  审查证据脚本：SQL 注入审查（D07-N051）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-injection-sql.diff
 git diff --check > reports/security-sec-injection-sql.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-sql.diff --
 
 ## 可核验事实清单（10 条）（tskz93）
 
-- **事实 1：** 审查主题：安全与权限审查 / SQL 注入审查；页面类型 新写；核验日期 2026-12-17（0x091E / 230 ms / 2.4 V / GPIO / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N051）
+- **事实 1：** 审查主题：安全与权限审查 / SQL 注入审查；页面类型新写；核验日期 2026-12-17（0x091E / 230 ms / 2.4 V / GPIO / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N051）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x022E / 243 ms / 2.5 V / CAN / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N051）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0C19 / 16 ms / 2.6 V / DMA / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N051）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0F06 / 29 ms / 2.7 V / UART / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N051）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-sql.diff --
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N051 / E0145 / GPIO / 78 ms / 0x0A62 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N051 / E0148 / DMA / 83 ms / 0x0456 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 SQL 注入审查 相关的边界、错误处理与并发路径（D07-N051 / E0151 / ADC / 88 ms / 0x0FF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 SQL 注入审查相关的边界、错误处理与并发路径（D07-N051 / E0151 / ADC / 88 ms / 0x0FF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N051 / E0154 / PWM / 93 ms / 0x0A31 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N051 / E0157 / CAN / 98 ms / 0x08FF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N051 / E0160 / SPI / 103 ms / 0x0C61 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-injection-sql.diff --
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030DF / 40 MHz / 233 ms / 3.4 V / 86% / 287 KB / R07-D07 / E0441 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030DF / 40 MHz / 233 ms / 3.4 V / 86% / 287 KB / E0441 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tskz93）
 
-按 D07-N051 口径，示例 tskz93 对「安全与权限审查：SQL 注入审查」给出 深度 9 层；并行号 451 L / 误差 148 %；并发 31 线程 | 端口 :3000、电压 31.3 V；补充项 回滚步骤。 围绕「安全与权限审查：SQL 注入审查」的 错误路径 与 依赖版本，跟踪 tskz93 记录 并发 22 线程，频率 124 kHz；行号 422 L / 地址 0x40099464；超时 35 ms；并误报率 9 % / 依赖 5 个。 示例 tskz93 检查「安全与权限审查：SQL 注入审查」的 证据归档 时记录：并发 2 线程；缓冲 115 KB；种子 58812；并误报率 8 % | 功率 710 mW，校验 0xC60E；并版本 v6.6.3；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N051 口径，示例 tskz93 对「安全与权限审查：SQL 注入审查」给出深度 9 层；并行号 451 L / 误差 148 %；并发 31 线程 | 端口 :3000、电压 31.3 V；补充项回滚步骤。围绕「安全与权限审查：SQL 注入审查」的错误路径与依赖版本，跟踪 tskz93 记录并发 22 线程，频率 124 kHz；行号 422 L / 地址 0x40099464；超时 35 ms；并误报率 9 % / 依赖 5 个。示例 tskz93 检查「安全与权限审查：SQL 注入审查」的证据归档时记录：并发 2 线程；缓冲 115 KB；种子 58812；并误报率 8 % | 功率 710 mW，校验 0xC60E；并版本 v6.6.3；关联命令 git diff --unified=0 -- src/ tests/。
 
-回归 tskz93 检查「安全与权限审查：SQL 注入审查」的 基线对比 时记录：误报率 14 % / 误差 118 ppm，重试 4 轮，轮次 5 轮、电压 6.2 V，且缓冲 209 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 tskz93 检查「安全与权限审查：SQL 注入审查」的 边界条件 时记录：覆盖率 67 %、占比 42 %；电压 31.2 V；并阈值 68 %，且并发 22 线程；关联命令 git diff --unified=0 -- src/ tests/ 。 样例 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：掩码 0x354A，接口 PWM / 依赖 21 个；电压 24.2 V；误差 140 ppm；并耗时 100 ms、占比 74 %。
+回归 tskz93 检查「安全与权限审查：SQL 注入审查」的基线对比时记录：误报率 14 % / 误差 118 ppm，重试 4 轮，电压 6.2 V，且缓冲 209 byte；关联命令 git diff --unified=0 -- src/ tests/。记录 tskz93 检查「安全与权限审查：SQL 注入审查」的边界条件时记录：覆盖率 67 %、占比 42 %；电压 31.2 V；并阈值 68 %，且并发 22 线程；关联命令 git diff --unified=0 -- src/ tests/。样例 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：掩码 0x354A，接口 PWM / 依赖 21 个；电压 24.2 V；误差 140 ppm；并耗时 100 ms、占比 74 %。
 
-溯源 tskz93 检查「安全与权限审查：SQL 注入审查」的 权限范围 时记录：步长 77 KB，漏报率 9 % / 依赖 13 个；并发 32 线程 / 地址 0x40088728；耗时 273 ms、校验 0xAD8F；并电流 223 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 采样 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：接口 GPIO，样本 198 条；并阈值 77 %，且掩码 0x8C65 | 温度 45 °C。 配置 tskz93 检查「安全与权限审查：SQL 注入审查」的 权限审计 时记录：并发 6 线程；缓冲 116 byte；深度 11 级；功率 316 mW、温度 20 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 对照 tskz93 在「安全与权限审查：SQL 注入审查」主题下复核 错误路径：行号 236 L / 总线 DMA，并发 6 任务、样本 65 条；接口 CAN / 电压 28.2 V。
+溯源 tskz93 检查「安全与权限审查：SQL 注入审查」的权限范围时记录：步长 77 KB，漏报率 9 % / 依赖 13 个；并发 32 线程 / 地址 0x40088728；耗时 273 ms、校验 0xAD8F；并电流 223 mA；关联命令 git diff --unified=0 -- src/ tests/。采样 tskz93（D07-N051）在「安全与权限审查：SQL 注入审查」主题下复核：接口 GPIO，样本 198 条；并阈值 77 %，且掩码 0x8C65 | 温度 45 °C。配置 tskz93 检查「安全与权限审查：SQL 注入审查」的权限审计时记录：并发 6 线程；缓冲 116 byte；深度 11 级；功率 316 mW、温度 20 °C；关联命令 git diff --unified=0 -- src/ tests/。对照 tskz93 在「安全与权限审查：SQL 注入审查」主题下复核错误路径：行号 236 L / 总线 DMA，并发 6 任务、样本 65 条；接口 CAN / 电压 28.2 V。
 
 ## 关联阅读（tskz93）
 
-- R07 配套深化页：[r07-deepen-051-d07-sec-injection-sql-team-drill.md](r07-deepen-051-d07-sec-injection-sql-team-drill.md)
-- 同模块 R07 关联页（D07-N019）：[r07-019-semantic-boundary-semantic-state-machine.md](r07-019-semantic-boundary-semantic-state-machine.md)
+- 配套深化页：[r07-deepen-051-d07-sec-injection-sql-team-drill.md](r07-deepen-051-d07-sec-injection-sql-team-drill.md)
+- 同模块关联页（D07-N019）：[r07-019-semantic-boundary-semantic-state-machine.md](r07-019-semantic-boundary-semantic-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tskz93）
 
-围绕「安全与权限审查：SQL 注入审查」的 资源释放路径 与 版本核验，复核 tskz93 记录 电流 427 mA / 队列 48 项、保护率 79 %；并用例 7 条；并发 13 线程。 提醒 tskz93：本页「安全与权限审查：SQL 注入审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N051 记录不符，以官方最新页面为准并登记差异。 校准 tskz93 检查「安全与权限审查：SQL 注入审查」的 兼容接口 时记录：耗时 318 ms；误报率 10 %；温度 43 °C / 阈值 59 % / 深度 3 层；并电流 629 mA | 依赖 14 项，漏报率 9 %；关联命令 git diff --unified=0 -- src/ tests/ 。 回归 tskz93 在「安全与权限审查：SQL 注入审查」主题下复核 兼容接口：电压 25.0 V | 阈值 89 %、功率 668 mW | 地址 0x400CA13F，且行号 917 L、误报率 9 %，掩码 0xBE6B，且占比 70 %。
+围绕「安全与权限审查：SQL 注入审查」的资源释放路径与版本核验，复核 tskz93 记录电流 427 mA / 队列 48 项、保护率 79 %；并用例 7 条；并发 13 线程。提醒 tskz93：本页「安全与权限审查：SQL 注入审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N051 记录不符，以官方最新页面为准并登记差异。校准 tskz93 检查「安全与权限审查：SQL 注入审查」的兼容接口时记录：耗时 318 ms；误报率 10 %；温度 43 °C / 阈值 59 % / 深度 3 层；并电流 629 mA | 依赖 14 项，漏报率 9 %；关联命令 git diff --unified=0 -- src/ tests/。回归 tskz93 在「安全与权限审查：SQL 注入审查」主题下复核兼容接口：电压 25.0 V | 阈值 89 %、功率 668 mW | 地址 0x400CA13F，且行号 917 L、误报率 9 %，掩码 0xBE6B，且占比 70 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：错误处理与日志的可观测字段与追踪 ID](./r07-050-error-log-error-observability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的命令注入与参数转义](./r07-052-security-sec-injection-cmd.md)

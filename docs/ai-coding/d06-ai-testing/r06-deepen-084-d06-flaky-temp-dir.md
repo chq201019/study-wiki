@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·临时目录 的 AI 生成测试审查与失败修复——快照未归一化"
-description: "测试数据、夹具与测试替身·临时目录 的测试审查与失败修复（快照未归一化）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·临时目录的 AI 生成测试审查与失败修复——快照未归一化"
+description: "测试数据、夹具与测试替身·临时目录的测试审查与失败修复（快照未归一化）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-084-d06-flaky-temp-dir.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q -k fixture"
@@ -20,9 +18,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·临时目录 的 AI 生成测试审查与失败修复——快照未归一化
+# 测试数据、夹具与测试替身·临时目录的 AI 生成测试审查与失败修复——快照未归一化
 
-样例 krnz90：频率 79 kHz，样本 75 份，掩码 0xFAEB，时钟 150 MHz，接口 GPIO，偏移 0xE654。 跟踪 krnz90：校验 0x3648；功率 390 mW；总线 GPIO；接口 SPI；掩码 0x9EC2；偏移 0xE654；主题 测试数据、夹具与测试替身·临时目录 的测试审查与失败修复快照未归一化。 样例 krnz90：掩码 0xAE6E；接口 CAN；电压 2.4 V；总线 PWM。
+样例 krnz90：频率 79 kHz，样本 75 份，掩码 0xFAEB，时钟 150 MHz，接口 GPIO，偏移 0xE654。跟踪 krnz90：校验 0x3648；功率 390 mW；总线 GPIO；接口 SPI；掩码 0x9EC2；偏移 0xE654；主题测试数据、夹具与测试替身·临时目录的测试审查与失败修复快照未归一化。样例 krnz90：掩码 0xAE6E；接口 CAN；电压 2.4 V；总线 PWM。
 
 ## 适用范围与核验口径（nrfelo）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 krnz90：电压 2.3 V，电流 673 mA，步长 51 B，样本 86 份，掩码 0x9EC2。 口径 krnz90：重试 1 次；总线 PWM；样本 112 组；电压 2.5 V。 归档 krnz90：步长 43 B，功率 583 mW，时钟 80 MHz，接口 CAN。
+口径 krnz90：电压 2.3 V，电流 673 mA，步长 51 B，样本 86 份，掩码 0x9EC2。口径 krnz90：重试 1 次；总线 PWM；样本 112 组；电压 2.5 V。归档 krnz90：步长 43 B，功率 583 mW，时钟 80 MHz，接口 CAN。
 
 ## 核心要点（8 条）（nrfelo）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-084） |
 | `pytest -q -k temp_dir --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-084） |
 
-配置 krnz90：电流 433 mA，频率 528 kHz，样本 78 份，步长 28 B，重试 8 次。 跟踪 krnz90：阈值 94 %，功率 663 mW，重试 7 次，超时 128 ms，时钟 231 MHz，偏移 0xE654。 基线 krnz90：偏移 0x9BFE、功率 890 mW、校验 0xE6EF、超时 523 ms。
+配置 krnz90：电流 433 mA，频率 528 kHz，样本 78 份，步长 28 B，重试 8 次。跟踪 krnz90：阈值 94 %，功率 663 mW，重试 7 次，超时 128 ms，时钟 231 MHz，偏移 0xE654。基线 krnz90：偏移 0x9BFE、功率 890 mW、校验 0xE6EF、超时 523 ms。
 
 ```python
 # AI 生成测试审查与修复（临时目录，问题：快照未归一化）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-084"
 
 ## 可核验事实清单（10 条）（nrfelo）
 
-- **事实 1：** 记录 D06-deepen-084：临时目录 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture`（0x0475 / 119 ms / 2.7 V / PWM / E0109 / 核验日期：2026-12-17）（D06-deepen-084）
+- **事实 1：** 记录 D06-deepen-084：临时目录使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture`（0x0475 / 119 ms / 2.7 V / PWM / E0109 / 核验日期：2026-12-17）（D06-deepen-084）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「临时目录」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EB2 / 132 ms / 2.8 V / GPIO / E0112 / 核验日期：2026-12-17）（D06-deepen-084）
 - **事实 3：** 失败模式：AI 生成测试出现「快照未归一化」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0FA9 / 145 ms / 2.9 V / ADC / E0115 / 核验日期：2026-12-17）（D06-deepen-084）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0CA6 / 158 ms / 3.0 V / CAN / E0118 / 核验日期：2026-12-17）（D06-deepen-084）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-084"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030DD / 40 MHz / 231 ms / 3.4 V / 75% / 285 KB / R06-D06 / E0815 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030DD / 40 MHz / 231 ms / 3.4 V / 75% / 285 KB / E0815 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nrfelo）
 
-口径 krnz90：阈值 95 %、步长 48 KB、掩码 0xFAEB、电流 261 mA。 归档 krnz90：超时 163 ms，校验 0x5306，步长 12 B，重试 8 轮，阈值 67 %，偏移 0xE654。 跟踪 krnz90：总线 GPIO；频率 547 kHz；偏移 0x9DD6；功率 425 mW；电压 1.9 V；步长 10 KB；命令 pytest -q -k fixture。
+口径 krnz90：阈值 95 %、步长 48 KB、掩码 0xFAEB、电流 261 mA。归档 krnz90：超时 163 ms，校验 0x5306，步长 12 B，重试 8 轮，阈值 67 %，偏移 0xE654。跟踪 krnz90：总线 GPIO；频率 547 kHz；偏移 0x9DD6；功率 425 mW；电压 1.9 V；步长 10 KB；命令 pytest -q -k fixture。
 
-跟踪 krnz90：总线 UART；超时 237 ms；阈值 59 %；样本 59 份；校验 0x5C18。 验收 krnz90：步长 11 KB；样本 37 条；阈值 88 %；超时 359 ms。 复核 krnz90：电流 77 mA；电压 3.6 V；阈值 85 %；样本 119 份。
+跟踪 krnz90：总线 UART；超时 237 ms；阈值 59 %；样本 59 份；校验 0x5C18。验收 krnz90：步长 11 KB；样本 37 条；阈值 88 %；超时 359 ms。复核 krnz90：电流 77 mA；电压 3.6 V；阈值 85 %；样本 119 份。
 
-核对 krnz90：电流 611 mA，总线 ADC，重试 6 次，校验 0x3185，样本 39 条，阈值 86 %。 归档 krnz90：电流 367 mA；总线 UART；样本 111 条；接口 I2C；步长 8 B。 基线 krnz90：重试 1 次，电压 2.2 V，超时 408 ms，掩码 0x5136。 对照 krnz90：温度 89 °C，重试 7 次，电流 324 mA，总线 I2C，步长 18 KB，样本 34 条。 跟踪 krnz90：温度 94 °C、总线 GPIO、超时 545 ms、重试 4 次、校验 0x5C18、电流 288 mA。
+核对 krnz90：电流 611 mA，总线 ADC，重试 6 次，校验 0x3185，样本 39 条，阈值 86 %。归档 krnz90：电流 367 mA；总线 UART；样本 111 条；接口 I2C；步长 8 B。基线 krnz90：重试 1 次，电压 2.2 V，超时 408 ms，掩码 0x5136。对照 krnz90：温度 89 °C，重试 7 次，电流 324 mA，总线 I2C，步长 18 KB，样本 34 条。跟踪 krnz90：温度 94 °C、总线 GPIO、超时 545 ms、重试 4 次、校验 0x5C18、电流 288 mA。
 
 ## 关联阅读（nrfelo）
 
-- R06 基础页：[r06-084-d06-flaky-temp-dir.md](r06-084-d06-flaky-temp-dir.md)
-- 同模块 R06 关联页（D06-new-065）：[r06-065-d06-mutation-constant-zero.md](r06-065-d06-mutation-constant-zero.md)
+- 基础页：[r06-084-d06-flaky-temp-dir.md](r06-084-d06-flaky-temp-dir.md)
+- 同模块关联页（D06-new-065）：[r06-065-d06-mutation-constant-zero.md](r06-065-d06-mutation-constant-zero.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nrfelo）
 
-对照 krnz90：时钟 178 MHz、超时 453 ms、接口 GPIO、校验 0x3185。 核对 krnz90：阈值 81 %；超时 286 ms；总线 UART；温度 84 °C；时钟 158 MHz；频率 541 kHz。 复核 krnz90：功率 839 mW，校验 0x5306，偏移 0x9DD6，重试 2 次。 配置 krnz90：电压 2.9 V，温度 18 °C，掩码 0xFAEB，频率 89 kHz，超时 359 ms。 提醒 krnz90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·临时目录 的测试审查与失败修复快照未归一化」记录不符以官方最新页面为准。 核对 krnz90：记录 D06-deepen-084 的主题为「测试数据、夹具与测试替身·临时目录 的测试审查与失败修复快照未归一化」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
+对照 krnz90：时钟 178 MHz、超时 453 ms、接口 GPIO、校验 0x3185。核对 krnz90：阈值 81 %；超时 286 ms；总线 UART；温度 84 °C；时钟 158 MHz；频率 541 kHz。复核 krnz90：功率 839 mW，校验 0x5306，偏移 0x9DD6，重试 2 次。配置 krnz90：电压 2.9 V，温度 18 °C，掩码 0xFAEB，频率 89 kHz，超时 359 ms。提醒 krnz90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·临时目录的测试审查与失败修复快照未归一化」记录不符以官方最新页面为准。核对 krnz90：记录 D06-deepen-084 的主题为「测试数据、夹具与测试替身·临时目录的测试审查与失败修复快照未归一化」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·端口冲突的 AI 生成测试审查与失败修复——teardown](./r06-deepen-083-d06-flaky-port-collision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·网络竞态的 AI 生成测试审查与失败修复——工厂不确定](./r06-deepen-085-d06-flaky-network-race.md)

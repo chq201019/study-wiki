@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护（Arduino Nano V3 · R03-007）"
-description: "ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护（Arduino Nano V3）"
+description: "ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
   - "series/atmega328p"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Nano V3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护（Arduino Nano V3 · R03-007）
+# ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护（Arduino Nano V3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,15 +38,15 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜CAN 与 MCU 共地/浪涌保护**：ATmega328P（适用 Arduino Nano V3）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本表聚焦「CAN 与 MCU 共地/浪涌保护」（CAN）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **CAN 模块与平台匹配**：ATmega328P（Arduino Nano V3）接「CAN 与 MCU 共地/浪涌保护」模块前，先校验模块供电/逻辑电平与 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换 一致；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；信号线以 D13（PB5/SCK/板载 LED） 与 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 为候选。
+2. **CAN 模块与平台匹配**：ATmega328P（Arduino Nano V3）接「CAN 与 MCU 共地/浪涌保护」模块前，先校验模块供电/逻辑电平与 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换一致；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；信号线以 D13（PB5/SCK/板载 LED） 与 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器为候选。
 3. **CAN 与 MCU 共地/浪涌保护｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 D13（PB5/SCK/板载 LED） 与 SPI 移位寄存器 74HC595（D13/D11/D12） 的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **CAN 与 MCU 共地/浪涌保护｜信号线与上拉/终端**：D13（PB5/SCK/板载 LED）；SPI 移位寄存器 74HC595（D13/D11/D12）；CAN 总线两端各 120Ω 终端，共地。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **CAN 与 MCU 共地/浪涌保护｜电平转换与保护**：5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **CAN 与 MCU 共地/浪涌保护｜四类总线接线交叉排查**：同页还需排查 I2C：可选软件 I2C：任意 GPIO 位操作；SPI：SPI 移位寄存器 74HC595（D13/D11/D12）；UART：D0/RX（PD0，串口下载占时勿用）；防止同一排针/跳帽并且占用或电平冲突。
 7. **CAN 与 MCU 共地/浪涌保护｜典型模块接线示例**：继电器模块（D7/PD7 + 三极管）、I2C OLED（A4/PC4 SDA，A5/PC5 SCL）、SPI 移位寄存器 74HC595（D13/D11/D12）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **CAN 与 MCU 共地/浪涌保护｜驱动设置与软件配合**：mcp2515_readMessage()（外置驱动） 与 CANCTRL 配合设置引脚方向/开漏/上下拉/波特率/模式；SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 出现时先断线量电平，再查寄存器与日志。
+8. **CAN 与 MCU 共地/浪涌保护｜驱动设置与软件配合**：mcp2515_readMessage（外置驱动） 与 CANCTRL 配合设置引脚方向/开漏/上下拉/波特率/模式；SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败出现时先断线量电平，再查寄存器与日志。
 9. **CAN 与 MCU 共地/浪涌保护｜时钟/终端/走线约束**：AVR 无内置 CAN 控制器：通过 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接外部中断；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **CAN 与 MCU 共地/浪涌保护｜多模块冲突规划**：并且运用 超声波 HC-SR04（D9 TRIG / D10 ECHO） 与 光敏 ADC（A0/PC0） 时列出各自占用引脚/地址/片选/总线实例；复核 CNF1 冲突并分配独立 CS/中断/电源使能。
+10. **CAN 与 MCU 共地/浪涌保护｜多模块冲突规划**：并且运用超声波 HC-SR04（D9 TRIG / D10 ECHO） 与光敏 ADC（A0/PC0） 时列出各自占用引脚/地址/片选/总线实例；复核 CNF1 冲突并分配独立 CS/中断/电源使能。
 11. **CAN 与 MCU 共地/浪涌保护｜测量、抓包与复用复核**：用 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 核实设定，用示波器/逻辑分析仪看 D13（PB5/SCK/板载 LED） 波形；迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN 与 MCU 共地/浪涌保护｜来源与核验边界**：核验日期 2026-12-16；依据 Arduino Uno Rev3 Schematic 与 Arduino Pin Mapping（2026-12 核验） 与 avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-007
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: CAN 与 MCU 共地/浪涌保护 | 适用: Arduino Nano V3 | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（Arduino Nano V3）的「CAN 与 MCU 共地/浪涌保护」时，把 D13（PB5/SCK/板载 LED） 作为入口、SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（Arduino Nano V3）的「CAN 与 MCU 共地/浪涌保护」时，把 D13（PB5/SCK/板载 LED） 作为入口、SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN 与 MCU 共地/浪涌保护」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（Arduino Nano V3）：围绕「CAN 与 MCU 共地/浪涌保护」在 D13（PB5/SCK/板载 LED） 上搭建最小测试，记录 `arduino-cli compile --fqbn arduino:avr:uno` 的输出，并复核 `CANCTRL` 的读回值。
-- 任务 B：以 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 作交叉复核，对照 `CNF1` 与 `D13（PB5/SCK/板载 LED）` 复核波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器作交叉复核，对照 `CNF1` 与 `D13（PB5/SCK/板载 LED）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「INT 引脚未接或未开外部中断导致丢帧」边界场景，按本篇定位步骤排查并用 `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | ATmega328P | Arduino Nano V3
+#  复核命令单 | ATmega328P | Arduino Nano V3
 # 主题: CAN 与 MCU 共地/浪涌保护 | 总线: CAN | 焦点: D13（PB5/SCK/板载 LED）
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；D12（PB4/MISO） | D13（PB5/SCK/板载 LED） / SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 复用与电平核对 | R03-007-P970 |
-| 寄存器与标志 | CANCTRL / CNF2 | 示例地址 0x49；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-007-R752 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T153 |
-| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 27 ms；清标志后重试并记录波形 | R03-007-E619 |
-| 复核命令与证据 | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | Arduino Nano V3；保留日志/抓包/寄存器读回 | R03-007-C439 |
+| 本页引脚组合 | SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；D12（PB4/MISO） | D13（PB5/SCK/板载 LED） / SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器复用与电平核对 | |
+| 寄存器与标志 | CANCTRL / CNF2 | 示例地址 0x49；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | Arduino Nano V3；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 → CANCTRL → SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 → `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-atmega328p-can-9604；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x55B DLC=3 E7 5E 95 2B 33` | CAN 2.0B 收发抓包比对 | R03-007-V163 |
-| V2 | `ID 0x2DF DLC=1 D9 45 38 84 1D` | CAN 2.0B 收发抓包比对 | R03-007-V033 |
-| V3 | `ID 0x6F9 DLC=8 9C DA 22 0C C7` | CAN 2.0B 收发抓包比对 | R03-007-V611 |
-| V4 | `ID 0x4E3 DLC=2 47 90 A6 EB 18` | CAN 2.0B 收发抓包比对 | R03-007-V401 |
-| V5 | `ID 0x164 DLC=8 44 E0 DF 59 CA` | CAN 2.0B 收发抓包比对 | R03-007-V384 |
-| V6 | `ID 0x5D1 DLC=7 CC 4D 13 F7 33` | CAN 2.0B 收发抓包比对 | R03-007-V340 |
-| V7 | `ID 0x565 DLC=3 07 87 5F CF 79` | CAN 2.0B 收发抓包比对 | R03-007-V693 |
-| V8 | `ID 0x654 DLC=5 DA EE 19 30 25` | CAN 2.0B 收发抓包比对 | R03-007-V342 |
+| V1 | `ID 0x55B DLC=3 E7 5E 95 2B 33` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x2DF DLC=1 D9 45 38 84 1D` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x6F9 DLC=8 9C DA 22 0C C7` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x4E3 DLC=2 47 90 A6 EB 18` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x164 DLC=8 44 E0 DF 59 CA` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x5D1 DLC=7 CC 4D 13 F7 33` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x565 DLC=3 07 87 5F CF 79` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x654 DLC=5 DA EE 19 30 25` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x49; SPEED=200000; BITRATE=250k; SAMPLE=78; TIMEOUT_MS=27
-echo 'R03-007 can atmega328p 278937'
+echo ' can atmega328p 278937'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-007 can atmega328p 278937'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-atmega328p-wiring-008.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-wiring-007.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-wiring-008.md)
+- [上一轮同类速查表](./r02-atmega328p-wiring-007.md)
+
+---
+
+**上一篇**：[ATmega328P 模块接线速查表：CAN 分支拓扑与终端电阻测量（Arduino Uno R](./r03-atmega328p-wiring-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线（ATmega328P](./r03-atmega328p-wiring-008.md)

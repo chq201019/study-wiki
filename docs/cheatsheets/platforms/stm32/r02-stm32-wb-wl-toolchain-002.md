@@ -1,18 +1,16 @@
 ---
-title: "STM32WB/WL 工具链命令速查表：OpenOCD/GDB 脚本（STM32WB55CGU6 · R02-002）"
-description: "STM32WB/WL 工具链命令速查表：OpenOCD/GDB 脚本；适用 STM32WB55CGU6 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32WB/WL 工具链命令速查表：OpenOCD/GDB 脚本（STM32WB55CGU6）"
+description: "STM32WB/WL 工具链命令速查表：OpenOCD/GDB 脚本；适用 STM32WB55CGU6 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-wb-wl"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-wb-wl"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32WB/WL / STM32WB55CGU6 / STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32WB/WL 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验）"
 ---
 
-# STM32WB/WL 工具链命令速查表：OpenOCD/GDB 脚本（STM32WB55CGU6 · R02-002）
+# STM32WB/WL 工具链命令速查表：OpenOCD/GDB 脚本（STM32WB55CGU6）
 
-> **适用型号/版本**：STM32WB/WL（代表：STM32WB55CGU6）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32WB/WL（代表：STM32WB55CGU6）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先查明 STM32CubeMX -q project.ioc 的校验/回读选项；EXTI 中断不进（SYSCFGEN 未开或 EXTICR 写错） 高发于烧录链路或目标设置异常；须改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：射频核与 BLE 协议栈约束低功耗状态，Stop 前需借助 IPCC 通知射频核；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；使用 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 或外接电流表复验各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；依据 ST STM32WL55xx Reference Manual（GPIO/EXTI/TIM/LPTIM/SUBGHZ/RCC/PWR） 与 ST STM32CubeWB v1.17.x / STM32CubeWL v1.3.x HAL/LL 与无线协议栈文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（OpenOCD/GDB 脚本） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） | R02-002 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `cmake --build build --target firmware` | STM32CubeWB v1.17.x（按本表版本） | R02-002 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeWB v1.17.x（按本表版本） | R02-002 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `openocd -f interface/stlink.cfg -f target/stm32wbx.cfg` | STM32CubeWB v1.17.x（按本表版本） | R02-002 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeWB v1.17.x（按本表版本） | R02-002 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 版本/环境核对（OpenOCD/GDB 脚本） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `cmake --build build --target firmware` | STM32CubeWB v1.17.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeWB v1.17.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `openocd -f interface/stlink.cfg -f target/stm32wbx.cfg` | STM32CubeWB v1.17.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeWB v1.17.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32WB/WL · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# STM32WB/WL · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: STM32WB55CGU6 | SDK: STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） | 核验: 2026-12-16
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
@@ -74,7 +72,7 @@ openocd -f interface/stlink.cfg -f target/stm32wbx.cfg
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32WB55CGU6 的「OpenOCD/GDB 脚本」查验清单排查 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 与 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32WB55CGU6 的「OpenOCD/GDB 脚本」查验清单排查 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 与 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ openocd -f interface/stlink.cfg -f target/stm32wbx.cfg
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32WB55CGU6）：围绕「OpenOCD/GDB 脚本」在 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 上搭建最小测试，记录 `cmake --build build --target firmware` 的输出，并复核 `GPIOA_MODER` 的读回值。
-- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉查验，对照 `TIM1_PSC` 与 `TIMx_UP` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉查验，对照 `TIM1_PSC` 与 `TIMx_UP` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32wbx.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32WB55CGU6｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32WB55CGU6｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32WB/WL | STM32WB55CGU6
+#  复核命令单 | STM32WB/WL | STM32WB55CGU6
 # 主题: OpenOCD/GDB 脚本 | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 STM32CubeMX -q project.ioc
 STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stm32-wb-wl-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-wb-wl-toolchain-003.md)
+
+---
+
+**上一篇**：[STM32WB/WL 工具链命令速查表：CMake/Kconfig 配置（STM32WB55RG](./r02-stm32-wb-wl-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB/WL 工具链命令速查表：USB/串口设备权限排查（Nucleo-WB55RG](./r02-stm32-wb-wl-toolchain-003.md)

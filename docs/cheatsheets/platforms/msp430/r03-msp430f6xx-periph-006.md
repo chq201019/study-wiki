@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（MSP430F6736（100-pin） · R03-006）"
-description: "MSP430F6xx 外设/寄存器速查表：CAN 中断使能与错误状态寄存器；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（MSP430F6736（100-pin））"
+description: "MSP430F6xx 外设/寄存器速查表：CAN 中断使能与错误状态寄存器；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430f6xx"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430f6xx"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736（100-pin） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（MSP430F6736（100-pin） · R03-006）
+# MSP430F6xx 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（MSP430F6736（100-pin））
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 中断使能与错误状态寄存器｜控制与命令寄存器**：CNF1、CNF2；量产签核前复核 CNF3 的启停位、模式位与时钟使能；经 3.3V CAN 收发器接总线，两端 120Ω 终端、共地。
 4. **CAN 中断使能与错误状态寄存器｜状态与错误标志**：CNF3、TXB0CTRL；PxSEL0/PxSEL1 未配 SPI 引脚导致无波形；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
 5. **CAN 中断使能与错误状态寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；外置 MCP2515 通过目标 USCI/eUSCI SPI 驱动（8 MHz 晶振），INT 接 GPIO 中断；P8.0–P8.7（GPIO/LCD/SD24 复用） 与 P9.0–P9.7（GPIO/LCD/SD24 复用） 的复用编号要在初始化前锁定。
-6. **CAN 中断使能与错误状态寄存器｜中断/DMA/过滤器设定**：RXB0CTRL、CANINTF 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_send_message()（自写驱动） 与 SPI 读写 MCP2515 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 中断使能与错误状态寄存器｜中断/DMA/过滤器设定**：RXB0CTRL、CANINTF 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_send_message（自写驱动） 与 SPI 读写 MCP2515 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 中断使能与错误状态寄存器｜四类总线寄存器交叉比对**：同页还需比对 I2C：UCB0RXBUF；SPI：UCA0MCTLW；UART：UCA0TXBUF；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 中断使能与错误状态寄存器｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CNF3 与 RXB0CTRL 核实写入生效。
 9. **CAN 中断使能与错误状态寄存器｜寄存器读回与排错**：用调试器或 mspdebug rf2500 'prog firmware.elf' 读回关键寄存器；MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） 是「CAN 中断使能与错误状态寄存器」高发异常；对照 MSP430F673x/F672x Datasheet SLAS731 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · R03-006
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · 
  * 主题: CAN 中断使能与错误状态寄存器 | 适用: MSP430F6736（100-pin） | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -80,68 +78,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430F6xx 的「CAN 中断使能与错误状态寄存器」，先在实板或仿真中复验 CNF3，再对照 RXB0CTRL 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430F6xx 的「CAN 中断使能与错误状态寄存器」，先在实板或仿真中复验 CNF3，再对照 RXB0CTRL 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - PxSEL0/PxSEL1 未配 SPI 引脚导致无波形。
 - MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振）。
 - CANINTF.TX0IF/RX0IF 未清导致重复中断。
-- 复现边界：R03-006 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 中断使能与错误状态寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（MSP430F6736（100-pin））：围绕「CAN 中断使能与错误状态寄存器」在 CNF3 上搭建最小测试，记录 `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` 的输出，并查验 `CNF1` 的读回值。
-- 任务 B：以 RXB0CTRL 作交叉查验，对照 `CNF2` 与 `USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 RXB0CTRL 作交叉查验，对照 `CNF2` 与 `USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CANINTF.TX0IF/RX0IF 未清导致重复中断」边界场景，按本篇定位步骤排查并用 `msp430-size firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
+#  复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
 # 主题: CAN 中断使能与错误状态寄存器 | 总线: CAN | 焦点: CNF3
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 SD24
 mspdebug rf2500 'prog firmware.elf'
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；SD24_B 差分输入（AINP/AINN 引脚） | CNF3 / RXB0CTRL 复用与电平核对 | R03-006-P133 |
-| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x24；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R03-006-R852 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T592 |
-| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） | 轮询超时 22 ms；清标志后重试并记录波形 | R03-006-E711 |
-| 复核命令与证据 | `msp430-size firmware.elf` | MSP430F6736（100-pin）；保留日志/抓包/寄存器读回 | R03-006-C729 |
+| 本页引脚组合 | USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；SD24_B 差分输入（AINP/AINN 引脚） | CNF3 / RXB0CTRL 复用与电平核对 | |
+| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x24；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） | 轮询超时 22 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-size firmware.elf` | MSP430F6736（100-pin）；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：USCI SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 → CNF1 → MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振） → `msp430-size firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-msp430f6xx-can-2938；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x798 DLC=2 D3 76 4F C3 4B` | CAN 2.0B 收发抓包比对 | R03-006-V594 |
-| V2 | `ID 0x627 DLC=1 7E 40 64 2E C0` | CAN 2.0B 收发抓包比对 | R03-006-V784 |
-| V3 | `ID 0x3DA DLC=3 44 5F A8 54 BF` | CAN 2.0B 收发抓包比对 | R03-006-V378 |
-| V4 | `ID 0x632 DLC=7 6A 56 EA E4 80` | CAN 2.0B 收发抓包比对 | R03-006-V472 |
-| V5 | `ID 0x56D DLC=5 77 08 ED 35 12` | CAN 2.0B 收发抓包比对 | R03-006-V603 |
-| V6 | `ID 0x59B DLC=6 E3 FD 06 24 A9` | CAN 2.0B 收发抓包比对 | R03-006-V259 |
-| V7 | `ID 0x4AD DLC=3 86 86 B0 6C 95` | CAN 2.0B 收发抓包比对 | R03-006-V660 |
-| V8 | `ID 0x1B8 DLC=8 42 7D 90 76 53` | CAN 2.0B 收发抓包比对 | R03-006-V483 |
+| V1 | `ID 0x798 DLC=2 D3 76 4F C3 4B` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x627 DLC=1 7E 40 64 2E C0` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x3DA DLC=3 44 5F A8 54 BF` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x632 DLC=7 6A 56 EA E4 80` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x56D DLC=5 77 08 ED 35 12` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x59B DLC=6 E3 FD 06 24 A9` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x4AD DLC=3 86 86 B0 6C 95` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x1B8 DLC=8 42 7D 90 76 53` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x24; SPEED=100000; BITRATE=375k; SAMPLE=82; TIMEOUT_MS=22
-echo 'R03-006 can msp430f6xx 674532'
+echo ' can msp430f6xx 674532'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-006 can msp430f6xx 674532'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-msp430f6xx-periph-007.md)
-- [上一轮同类速查表 R02](./r02-msp430f6xx-periph-006.md)
+- [相关速查表：（同系列同表型）](./r03-msp430f6xx-periph-007.md)
+- [上一轮同类速查表](./r02-msp430f6xx-periph-006.md)
+
+---
+
+**上一篇**：[MSP430F6xx 外设/寄存器速查表：CAN 接收过滤器与 FIFO 寄存器（MSP430F](./r03-msp430f6xx-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 外设/寄存器速查表：CAN 错误计数与 BUS_OFF 恢复寄存器（MSP](./r03-msp430f6xx-periph-007.md)

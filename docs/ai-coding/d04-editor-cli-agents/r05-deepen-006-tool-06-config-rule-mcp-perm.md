@@ -1,12 +1,10 @@
 ---
 title: "深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发"
-description: "MCP 工具权限与数据外发：围绕「GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地」补充 GNSS/NFC/ESP-NOW 外设联调 失败回退、跨工具同任务差异与团队策略审计（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "深化", "r05-独立深化", "工具事实卡", "gnss-nfc", "topic/gnss", "topic/nfc"]
+description: "MCP 工具权限与数据外发：围绕「GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地」补充 GNSS/NFC/ESP-NOW 外设联调失败回退、跨工具同任务差异与团队策略审计（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d04-editor-cli-agents/r05-006-tool-06-config-rule.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "Android NFC NDEF 开发文档 · https://developer.android.com/develop/connectivity/nfc/nfc · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发
+# GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发
 
-「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-006）。 本页按 MCP 工具权限与数据外发 组织：验收命令为 `copilot --version`，通过标准为「核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742）。
+「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-006）。本页按 MCP 工具权限与数据外发组织：验收命令为 `copilot --version`，通过标准为「核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742）。
 
 ## 场景事实卡：深化：GitHub Copilot…（D04-deepen-006）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调 场景） · 记录 D04-deepen-006 |
-| 主题焦点 | MCP 工具权限与数据外发：围绕「GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地」补充 GNSS/NFC/ESP-NOW 外设联调 失败回退… · 记录 D04-deepen-006 |
+| 页面对象 | GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调场景） · 记录 D04-deepen-006 |
+| 主题焦点 | MCP 工具权限与数据外发：围绕「GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地」补充 GNSS/NFC/ESP-NOW 外设联调失败回退… · 记录 D04-deepen-006 |
 | 关键参数/锚点 | GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… · 记录 D04-deepen-006 |
 | 寄存器/环境/约束 | NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06… · 记录 D04-deepen-006 |
 | 主验证命令 | `copilot --version` · 记录 D04-deepen-006 |
@@ -62,34 +60,34 @@ sources:
 
 ## 问题背景与适用边界：深化：GitHub Copilot…（D04-deepen-006）
 
-围绕「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW…」（记录 D04-deepen-006），工程对象是 GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调 场景），本轮用 MCP 工具权限与数据外发 把现象、证据与验收拆成可复跑步骤，种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742）。（记录 S4631-9178/1） 把正常与异常现象都转为可判定条目，并保存到 GNSS/NFC/ESP-NOW 外设联调 的证据目录；参数 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…。（记录 S4631-9178/2）
+围绕「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW…」（记录 D04-deepen-006），工程对象是 GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调场景），本轮用 MCP 工具权限与数据外发把现象、证据与验收拆成可复跑步骤，种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742）。（记录 S4631-9178/1） 把正常与异常现象都转为可判定条目，并保存到 GNSS/NFC/ESP-NOW 外设联调的证据目录；参数 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…。（记录 S4631-9178/2）
 
-把以下内容写入 D04-deepen-006 的复现记录：GNSS 冷启动 30–120 s、热启动 1–10 s、1 PPS；NFC 轮询 100–300 ms、读卡距离 <4 cm；ESP-NOW 发送回调 1–10 ms、无连接重试由应用实现（S4631-9178）。 对 D04-deepen-006 的验收而言，典型故障现象：GNSS 无定位/坐标跳变；核对通过后登记 S4631-9178。 现场核对项（D04-deepen-006）：典型故障现象：NFC 手机读不到标签，同时保留 S4631-9178 的原始输出。
+把以下内容写入 D04-deepen-006 的复现记录：GNSS 冷启动 30–120 s、热启动 1–10 s、1 PPS；NFC 轮询 100–300 ms、读卡距离 <4 cm；ESP-NOW 发送回调 1–10 ms、无连接重试由应用实现（S4631-9178）。对 D04-deepen-006 的验收而言，典型故障现象：GNSS 无定位/坐标跳变；核对通过后登记 S4631-9178。现场核对项（D04-deepen-006）：典型故障现象：NFC 手机读不到标签，同时保留 S4631-9178 的原始输出。
 
-在 GNSS/NFC/ESP-NOW 外设联调 任务里，日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47，随后用 D04-deepen-006/S4631-9178 的记录对照预期。 执行 MCP 工具权限与数据外发 时注意：日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47；最终由 D04-deepen-006 的清单核验（S4631-9178）。 本页 S4631-9178 复算样例：0x60E7（CRC16）、79 B 载荷、-51 dBm、2 s、751/431 token、USD 0.000742，记录于 D04-deepen-006。
+在 GNSS/NFC/ESP-NOW 外设联调任务里，日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47，随后用 D04-deepen-006/S4631-9178 的记录对照预期。执行 MCP 工具权限与数据外发时注意：日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47；最终由 D04-deepen-006 的清单核验（S4631-9178）。本页 S4631-9178 复算样例：0x60E7（CRC16）、79 B 载荷、-51 dBm、2 s、751/431 token、USD 0.000742，记录于 D04-deepen-006。
 
 执行顺序采用单变量：先记录基线 `copilot --version`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录（补充：见「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发」）。（记录 S4631-9178/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D04-deepen-006 记录不得只留结论。（记录 S4631-9178/4）
 
-围绕 D04-deepen-006，遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关；该条对应记录编号 S4631-9178。 从 GNSS/NFC/ESP-NOW 外设联调 的观测点出发，把工具默认权限当最小授权，未审查外发与记录；D04-deepen-006 的复跑结果记入 S4631-9178。 将 规则文件/配置与当前版本字段一致 列为 D04-deepen-006 的必填证据（编号 S4631-9178）。 记录 D04-deepen-006/S4631-9178 的示例参数：79 B 帧、0x60E7 校验、-51 dBm、2 s 退避、751/431 token（USD 0.000742）。
+围绕 D04-deepen-006，遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关；该条对应记录编号 S4631-9178。从 GNSS/NFC/ESP-NOW 外设联调的观测点出发，把工具默认权限当最小授权，未审查外发与记录；D04-deepen-006 的复跑结果记入 S4631-9178。将规则文件/配置与当前版本字段一致列为 D04-deepen-006 的必填证据（编号 S4631-9178）。记录 D04-deepen-006/S4631-9178 的示例参数：79 B 帧、0x60E7 校验、-51 dBm、2 s 退避、751/431 token（USD 0.000742）。
 
-面向 GNSS/NFC/ESP-NOW 外设联调 的「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW…」（D04-deepen-006）：先列 MCP 工具权限与数据外发 的输入/输出与判定阈值，再运行 `copilot --version` 对照结果。（记录 S4631-9178/5） 本页 S4631-9178 复算样例：0x60E7（CRC16）、79 B 载荷、-51 dBm、2 s、751/431 token、USD 0.000742，记录于 D04-deepen-006。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 GNSS/NFC/ESP-NOW 外设联调 故障先读本页清单避免重复踩坑。（记录 S4631-9178/6）
+面向 GNSS/NFC/ESP-NOW 外设联调的「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW…」（D04-deepen-006）：先列 MCP 工具权限与数据外发的输入/输出与判定阈值，再运行 `copilot --version` 对照结果。（记录 S4631-9178/5） 本页 S4631-9178 复算样例：0x60E7（CRC16）、79 B 载荷、-51 dBm、2 s、751/431 token、USD 0.000742，记录于 D04-deepen-006。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 GNSS/NFC/ESP-NOW 外设联调故障先读本页清单避免重复踩坑。（记录 S4631-9178/6）
 
-本页证据要求写明：抓包/日志输出脱敏且不含 token 或密码，并据此记录 S4631-9178。 面向 GNSS/NFC/ESP-NOW 外设联调 的交叉验证：按最小权限配置规则/沙箱并测试越界，与 S4631-9178 对应的日志/抓包时间窗一并归档（D04-deepen-006）。 记录 D04-deepen-006 的关键前提：工具身份：GitHub Copilot CLI 属于终端编码代理，厂商 GitHub，适用版本 2026-12 当前公开版（D04-deepen-006）；对应 S4631-9178 的证据文件。
+本页证据要求写明：抓包/日志输出脱敏且不含 token 或密码，并据此记录 S4631-9178。面向 GNSS/NFC/ESP-NOW 外设联调的交叉验证：按最小权限配置规则/沙箱并测试越界，与 S4631-9178 对应的日志/抓包时间窗一并归档（D04-deepen-006）。记录 D04-deepen-006 的关键前提：工具身份：GitHub Copilot CLI 属于终端编码代理，厂商 GitHub，适用版本 2026-12 当前公开版（D04-deepen-006）；对应 S4631-9178 的证据文件。
 
 ## 操作要点（8 条）（D04-deepen-006）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `copilot --version` 的退出码/摘要，再决定是否修改配置或代码。 记录 D04-deepen-006：对象 GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调 场景），方法 MCP 工具权限与数据外发，验收命令 `copilot --version`。
-2. **输入证据与上下文。** 把 Copilot CLI 文档 的适用版本、章节与本地 `copilot --version` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-06-config-rule-mcp-perm，来源锚点 Copilot CLI 文档，算例/预算 种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742）。
-3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。 核验口径 D04-deepen-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D04-deepen-006：先执行 `copilot --version` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `copilot --version` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D04-deepen-006）：核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…；次级风险：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。。两者都应写成反例/失败注入并加入回归集。 反例记录（D04-deepen-006）：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…；次级风险 遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D04-deepen-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D04-deepen-006）：下次重跑 `copilot --version`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `copilot --version` 的退出码/摘要，再决定是否修改配置或代码。记录 D04-deepen-006：对象 GitHub Copilot CLI（GNSS/NFC/ESP-NOW 外设联调场景），方法 MCP 工具权限与数据外发，验收命令 `copilot --version`。
+2. **输入证据与上下文。** 把 Copilot CLI 文档的适用版本、章节与本地 `copilot --version` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-06-config-rule-mcp-perm，来源锚点 Copilot CLI 文档，算例/预算种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742）。
+3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。核验口径 D04-deepen-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D04-deepen-006：先执行 `copilot --version` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `copilot --version` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D04-deepen-006）：核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…；次级风险：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。两者都应写成反例/失败注入并加入回归集。反例记录（D04-deepen-006）：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…；次级风险遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D04-deepen-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D04-deepen-006）：下次重跑 `copilot --version`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D04-deepen-006）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 MCP 工具权限与数据外发 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-006）（补充：见「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发」）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与 MCP 工具权限与数据外发的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-006）（补充：见「深化：GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外设联调项目落地——MCP 工具权限与数据外发」）。
 
 ```bash
 copilot --version
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D04-deepen-006）
 
-- **误区 1：** 把「默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险）…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-006）。 纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D04-deepen-006）。
-- **误区 2：** 未核对版本与来源就引用参数：Copilot CLI 文档 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D04-deepen-006）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D04-deepen-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI…，必须保留失败输出与 diff（D04-deepen-006）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742） 仅作口径说明，上板需仪器与环境记录（D04-deepen-006）。 纠正：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…（记录 D04-deepen-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-006）。 纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D04-deepen-006）。
+- **误区 1：** 把「默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险）…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-006）。纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D04-deepen-006）。
+- **误区 2：** 未核对版本与来源就引用参数：Copilot CLI 文档的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D04-deepen-006）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D04-deepen-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI…，必须保留失败输出与 diff（D04-deepen-006）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4631 示例：帧长 79 B、CRC16=0x60E7、RSSI -51 dBm、退避 2 s、输入约 751 token/输出约 431 token（示例单价折算 USD 0.000742） 仅作口径说明，上板需仪器与环境记录（D04-deepen-006）。纠正：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…（记录 D04-deepen-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-006）。纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D04-deepen-006）。
 
 ## 核对清单（D04-deepen-006）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-deepen-006）
 - [ ] 团队席位/预算/退出迁移有记录（D04-deepen-006）
 - [ ] 已保存 `copilot --version` 的原始输出、退出码与版本/日期（2026-12-16）（D04-deepen-006）
-- [ ] 已核对 Copilot CLI 文档 的适用版本/章节并标注来源（D04-deepen-006）
+- [ ] 已核对 Copilot CLI 文档的适用版本/章节并标注来源（D04-deepen-006）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-deepen-006）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-deepen-006）
 
 ## 延伸阅读（D04-deepen-006）
 
-- R05 基础页：[r05-006-tool-06-config-rule.md](r05-006-tool-06-config-rule.md)
+- 基础页：[r05-006-tool-06-config-rule.md](r05-006-tool-06-config-rule.md)
 - 同模块关联：[r05-deepen-010-tool-10-team-cost-exit-upgrade-regression.md](r05-deepen-010-tool-10-team-cost-exit-upgrade-regression.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D04-deepen-006）
 
-以下来源用于「深化：GitHub Copilot CLI 配置与规则文件…」R05 口径核对（记录 D04-deepen-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：GitHub Copilot CLI 配置与规则文件…」 口径核对（记录 D04-deepen-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Copilot CLI 文档：[https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-006）
 - Copilot 定价：[https://github.com/features/copilot/plans](https://github.com/features/copilot/plans)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-006）
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-006）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-006）
+
+---
+
+**上一篇**：[GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓](./r05-deepen-005-tool-05-team-cost-exit-capture-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由](./r05-deepen-007-tool-07-permission-sandbox-routing-context.md)

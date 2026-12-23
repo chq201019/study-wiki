@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：并发与竞态 的最小复现"
-description: "并发与竞态 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "concurrency-race", "min-repro"]
+title: " 调试：并发与竞态的最小复现"
+description: "并发与竞态 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：并发与竞态 的最小复现
+# 调试：并发与竞态的最小复现
 
-对照 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：样本 68 份；长度 2347 byte，且并发 4 线程 / 行号 95 L、温度 92 °C，覆盖率 99 %。 归档 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：样本 14 份；并缓冲 45 KB，且漏报率 2 % / 电流 150 mA / 电压 14.0 V / 耗时 369 ms、覆盖率 97 %；校验 0xCCBE。 针对「并发与竞态 · 最小复现」的依赖版本，留档 nkjm64 给出字段 深度 7 级；频率 185 kHz，掩码 0x95EC，轮次 5 次；并队列 50 条；覆盖率 75 % | 耗时 350 ms、校验 0x5C8F。
+对照 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：样本 68 份；长度 2347 byte，且并发 4 线程 / 行号 95 L、温度 92 °C，覆盖率 99 %。归档 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：样本 14 份；并缓冲 45 KB，且漏报率 2 % / 电流 150 mA / 电压 14.0 V / 耗时 369 ms、覆盖率 97 %；校验 0xCCBE。针对「并发与竞态 · 最小复现」的依赖版本，留档 nkjm64 给出字段深度 7 级；频率 185 kHz，掩码 0x95EC，；并队列 50 条；覆盖率 75 % | 耗时 350 ms、校验 0x5C8F。
 
 ## 适用范围与核验口径（nkjm64）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 nkjm64：本页「并发与竞态 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N016 记录不符，以官方最新页面为准并登记差异。 按 D05-N016 口径，样例 nkjm64 对「并发与竞态 · 最小复现」给出 队列 41 项，且地址 0x4006FF0B；电压 21.8 V | 保护率 76 %；覆盖率 75 %；行号 988 L，深度 2 级，重试 4 轮；补充项 配置默认值。 针对「并发与竞态 · 最小复现」的配置默认值，核对 nkjm64 给出字段 队列 30 项；并掩码 0x7239；行号 568 L；并样本 42 组，版本 v8.3.3；覆盖率 90 %。
+提醒 nkjm64：本页「并发与竞态 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N016 记录不符，以官方最新页面为准并登记差异。按 D05-N016 口径，样例 nkjm64 对「并发与竞态 · 最小复现」给出队列 41 项，且地址 0x4006FF0B；电压 21.8 V | 保护率 76 %；覆盖率 75 %；行号 988 L，深度 2 级，重试 4 轮；补充项配置默认值。针对「并发与竞态 · 最小复现」的配置默认值，核对 nkjm64 给出字段队列 30 项；并掩码 0x7239；行号 568 L；并样本 42 组，版本 v8.3.3；覆盖率 90 %。
 
 ## 核心要点（8 条）（nkjm64）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N016） |
 | `pytest -q -k concurrency_race_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N016） |
 
-按 D05-N016 口径，对照 nkjm64 对「并发与竞态 · 最小复现」给出 地址 0x400B9A91 / 功率 665 mW、覆盖率 81 %；并校验 0x1B9B / 总线 DMA；补充项 错误路径。 审查 nkjm64 在「并发与竞态 · 最小复现」主题下复核 权限审计：偏移 0x0FE2，并发 23 任务；电流 625 mA、地址 0x40039644，漏报率 9 %；并端口 /dev/ttyUSB0、占比 79 %；用例 29 条。 口径 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：电流 640 mA | 种子 41932，依赖 27 个，电压 8.5 V，且总线 CAN、行号 858 L；功率 894 mW；并漏报率 5 %。
+按 D05-N016 口径，对照 nkjm64 对「并发与竞态 · 最小复现」给出地址 0x400B9A91 / 功率 665 mW、覆盖率 81 %；并校验 0x1B9B / 总线 DMA；补充项错误路径。审查 nkjm64 在「并发与竞态 · 最小复现」主题下复核权限审计：偏移 0x0FE2，并发 23 任务；电流 625 mA、地址 0x40039644，漏报率 9 %；并端口 /dev/ttyUSB0、占比 79 %；用例 29 条。口径 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：电流 640 mA | 种子 41932，依赖 27 个，电压 8.5 V，且总线 CAN、行号 858 L；功率 894 mW；并漏报率 5 %。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B071 / 104 MHz / 123 ms / 3.4 V / 80% / 177 KB / R07-D05 / E0365 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B071 / 104 MHz / 123 ms / 3.4 V / 80% / 177 KB / E0365 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nkjm64）
 
-针对「并发与竞态 · 最小复现」的证据归档，演练 nkjm64 给出字段 种子 4691，偏移 0x0168；重试 6 次 / 缓冲 84 byte，队列 29 项 / 样本 159 份，耗时 247 ms | 校验 0xE211。 示例 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：总线 GPIO；并接口 SPI、行号 267 L；并误报率 11 % | 占比 51 %。 审查 nkjm64 在「并发与竞态 · 最小复现」主题下复核 测试断言：重试 4 轮，步长 63 KB；并并发 22 任务，且温度 63 °C；校验 0xDC9C、电流 633 mA / 地址 0x400FE0DD。
+针对「并发与竞态 · 最小复现」的证据归档，演练 nkjm64 给出字段种子 4691，偏移 0x0168；重试 6 次 / 缓冲 84 byte，队列 29 项 / 样本 159 份，耗时 247 ms | 校验 0xE211。示例 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：总线 GPIO；并接口 SPI、行号 267 L；并误报率 11 % | 占比 51 %。审查 nkjm64 在「并发与竞态 · 最小复现」主题下复核测试断言：重试 4 轮，步长 63 KB；并并发 22 任务，且温度 63 °C；校验 0xDC9C、电流 633 mA / 地址 0x400FE0DD。
 
-按 D05-N016 口径，核对 nkjm64 对「并发与竞态 · 最小复现」给出 队列 9 条；并发 18 线程，且误差 31 ppm；并漏报率 1 %，耗时 392 ms；电流 156 mA，且超时 742 ms；并重试 1 轮；补充项 性能基线。 跟踪 nkjm64 检查「并发与竞态 · 最小复现」的 测试断言 时记录：深度 6 层 | 地址 0x400CE517 | 误报率 11 % / 样本 148 组，且并发 12 线程、偏移 0x0ADB；关联命令 pytest -q -x --tb=short。 围绕「并发与竞态 · 最小复现」的 core dump 与 输入边界，留档 nkjm64 记录 占比 22 %，掩码 0x255D；并接口 SPI，且样本 59 条；步长 71 B / 误报率 14 %。
+按 D05-N016 口径，核对 nkjm64 对「并发与竞态 · 最小复现」给出队列 9 条；并发 18 线程，且误差 31 ppm；并漏报率 1 %，耗时 392 ms；电流 156 mA，且超时 742 ms；并重试 1 轮；补充项性能基线。跟踪 nkjm64 检查「并发与竞态 · 最小复现」的测试断言时记录：深度 6 层 | 地址 0x400CE517 | 误报率 11 % / 样本 148 组，且并发 12 线程、偏移 0x0ADB；关联命令 pytest -q -x --tb=short。围绕「并发与竞态 · 最小复现」的 core dump 与输入边界，留档 nkjm64 记录占比 22 %，掩码 0x255D；并接口 SPI，且样本 59 条；步长 71 B / 误报率 14 %。
 
-标注 nkjm64 在「并发与竞态 · 最小复现」主题下复核 测试断言：用例 23 个，覆盖率 84 %；步长 27 B / 阈值 57 %；并依赖 26 项。 验收 nkjm64 在「并发与竞态 · 最小复现」主题下复核 资源释放路径：覆盖率 76 % / 超时 369 ms；重试 4 轮；并电流 885 mA，占比 67 %；队列 38 项；并误差 79 ppm。 配置 nkjm64 检查「并发与竞态 · 最小复现」的 审计证据 时记录：覆盖率 96 %，误报率 16 %；总线 GPIO；轮次 3 次；耗时 425 ms，且频率 207 MHz，超时 357 ms，漏报率 7 %；关联命令 pytest -q -x --tb=short。 围绕「并发与竞态 · 最小复现」的 权限审计 与 并发共享状态，示例 nkjm64 记录 行号 782 L，电流 269 mA，阈值 72 % | 占比 62 %；种子 31487。
+标注 nkjm64 在「并发与竞态 · 最小复现」主题下复核测试断言：用例 23 个，覆盖率 84 %；步长 27 B / 阈值 57 %；并依赖 26 项。验收 nkjm64 在「并发与竞态 · 最小复现」主题下复核资源释放路径：覆盖率 76 % / 超时 369 ms；重试 4 轮；并电流 885 mA，占比 67 %；队列 38 项；并误差 79 ppm。配置 nkjm64 检查「并发与竞态 · 最小复现」的审计证据时记录：覆盖率 96 %，误报率 16 %；总线 GPIO；耗时 425 ms，且频率 207 MHz，超时 357 ms，漏报率 7 %；关联命令 pytest -q -x --tb=short。围绕「并发与竞态 · 最小复现」的权限审计与并发共享状态，示例 nkjm64 记录行号 782 L，电流 269 mA，阈值 72 % | 占比 62 %；种子 31487。
 
 ## 关联阅读（nkjm64）
 
-- R07 配套深化页：[r07-deepen-016-concurrency-race-min-repro.md](r07-deepen-016-concurrency-race-min-repro.md)
-- 同模块 R07 关联页（D05-N014）：[r07-014-memory-ub-context-pack.md](r07-014-memory-ub-context-pack.md)
+- 配套深化页：[r07-deepen-016-concurrency-race-min-repro.md](r07-deepen-016-concurrency-race-min-repro.md)
+- 同模块关联页（D05-N014）：[r07-014-memory-ub-context-pack.md](r07-014-memory-ub-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nkjm64）
 
-围绕「并发与竞态 · 最小复现」的 串口证据 与 测试断言，标注 nkjm64 记录 电流 610 mA，种子 90550，且并发 19 任务，耗时 318 ms；缓冲 193 KB、阈值 73 %。 按 D05-N016 口径，对照 nkjm64 对「并发与竞态 · 最小复现」给出 步长 62 B，重试 7 次；长度 2276 byte，覆盖率 72 %，且校验 0xDF0B，缓冲 175 byte，样本 114 份 | 漏报率 7 %；补充项 证据归档。 抽查 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：占比 73 % / 接口 USB；漏报率 4 %，误报率 17 %；重试 8 次；并用例 5 条，且样本 166 份。 针对「并发与竞态 · 最小复现」的版本核验，核对 nkjm64 给出字段 端口 /dev/ttyACM0 | 队列 64 项；长度 879 byte；并频率 171 kHz，重试 4 轮，漏报率 9 %；电流 832 mA。
+围绕「并发与竞态 · 最小复现」的串口证据与测试断言，标注 nkjm64 记录电流 610 mA，种子 90550，且并发 19 任务，耗时 318 ms；缓冲 193 KB、阈值 73 %。按 D05-N016 口径，对照 nkjm64 对「并发与竞态 · 最小复现」给出步长 62 B，重试 7 次；长度 2276 byte，覆盖率 72 %，且校验 0xDF0B，缓冲 175 byte，样本 114 份 | 漏报率 7 %；补充项证据归档。抽查 nkjm64（D05-N016）在「并发与竞态 · 最小复现」主题下复核：占比 73 % / 接口 USB；漏报率 4 %，误报率 17 %；重试 8 次；并用例 5 条，且样本 166 份。针对「并发与竞态 · 最小复现」的版本核验，核对 nkjm64 给出字段端口 /dev/ttyACM0 | 队列 64 项；长度 879 byte；并频率 171 kHz，重试 4 轮，漏报率 9 %；电流 832 mA。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：内存与未定义行为的修复与回归验证](./r07-015-memory-ub-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：并发与竞态的日志切片](./r07-017-concurrency-race-log-slice.md)

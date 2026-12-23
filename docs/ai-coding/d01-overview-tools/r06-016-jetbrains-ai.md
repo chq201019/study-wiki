@@ -1,9 +1,8 @@
 ---
-title: "JetBrains AI Assistant：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "JetBrains AI Assistant 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "jetbrains-ai"]
+title: "JetBrains AI Assistant：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "JetBrains AI Assistant 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "JetBrains Junie 文档 · https://www.jetbrains.com/help/junie/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# JetBrains AI Assistant：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# JetBrains AI Assistant：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-核对 shdm02：掩码 0xE642；功率 288 mW；温度 30 °C；重试 8 轮；电流 32 mA；校验 0x4041。 记录 shdm02：阈值 71 %；功率 642 mW；偏移 0x6DC5；步长 22 B；主题 JetBrains AI Assistant 的测试/CI 能力与核验事实卡。 口径 shdm02：校验 0x1298；温度 43 °C；阈值 58 %；接口 SPI；掩码 0x5274；超时 561 ms。
+核对 shdm02：掩码 0xE642；功率 288 mW；温度 30 °C；重试 8 轮；电流 32 mA；校验 0x4041。记录 shdm02：阈值 71 %；功率 642 mW；偏移 0x6DC5；步长 22 B；主题 JetBrains AI Assistant 的测试/CI 能力与核验事实卡。口径 shdm02：校验 0x1298；温度 43 °C；阈值 58 %；接口 SPI；掩码 0x5274；超时 561 ms。
 
 ## 适用范围与核验口径（hmifhk）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 shdm02：步长 6 B，频率 615 kHz，总线 I2C，功率 345 mW，电流 257 mA，温度 32 °C。 验收 shdm02：阈值 62 %；温度 28 °C；接口 ADC；频率 111 kHz；样本 98 组。 样例 shdm02：时钟 175 MHz，电压 2.3 V，样本 55 条，接口 I2C。
+基线 shdm02：步长 6 B，频率 615 kHz，总线 I2C，功率 345 mW，电流 257 mA，温度 32 °C。验收 shdm02：阈值 62 %；温度 28 °C；接口 ADC；频率 111 kHz；样本 98 组。样例 shdm02：时钟 175 MHz，电压 2.3 V，样本 55 条，接口 I2C。
 
 ## 核心要点（8 条）（hmifhk）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 95 ms / 核验日期：2026-12-17）（D01-new-016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 102 ms / 核验日期：2026-12-17）（D01-new-016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（PWM / 109 ms / 核验日期：2026-12-17）（D01-new-016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 116 ms / 核验日期：2026-12-17）（D01-new-016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 116 ms / 核验日期：2026-12-17）（D01-new-016）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 123 ms / 核验日期：2026-12-17）（D01-new-016）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 130 ms / 核验日期：2026-12-17）（D01-new-016）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-016） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-016） |
 
-核对 shdm02：频率 752 kHz、接口 DMA、时钟 54 MHz、功率 842 mW、超时 172 ms、电压 2.1 V。 记录 shdm02：偏移 0x6367，步长 6 KB，阈值 57 %，接口 ADC，电流 593 mA，电压 3.4 V。 记录 shdm02：阈值 90 %、时钟 12 MHz、偏移 0x6DC5、步长 62 B、频率 550 kHz、电流 295 mA。
+核对 shdm02：频率 752 kHz、接口 DMA、时钟 54 MHz、功率 842 mW、超时 172 ms、电压 2.1 V。记录 shdm02：偏移 0x6367，步长 6 KB，阈值 57 %，接口 ADC，电流 593 mA，电压 3.4 V。记录 shdm02：阈值 90 %、时钟 12 MHz、偏移 0x6DC5、步长 62 B、频率 550 kHz、电流 295 mA。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D01-new-016）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0A4 / 96 MHz / 174 ms / 3.3 V / 74% / 228 KB / R06-D01 / E0849 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0A4 / 96 MHz / 174 ms / 3.3 V / 74% / 228 KB / E0849 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hmifhk）
 
-样例 shdm02：步长 8 KB；阈值 88 %；总线 I2C；超时 495 ms；时钟 215 MHz。 配置 shdm02：偏移 0x6367，样本 30 份，温度 84 °C，接口 SPI。 基线 shdm02：电流 243 mA；功率 644 mW；阈值 59 %；电压 2.1 V；重试 1 轮；命令 junie --version。
+样例 shdm02：步长 8 KB；阈值 88 %；总线 I2C；超时 495 ms；时钟 215 MHz。配置 shdm02：偏移 0x6367，样本 30 份，温度 84 °C，接口 SPI。基线 shdm02：电流 243 mA；功率 644 mW；阈值 59 %；电压 2.1 V；重试 1 轮；命令 junie --version。
 
-口径 shdm02：接口 GPIO；超时 166 ms；电流 345 mA；步长 21 B；温度 91 °C。 配置 shdm02：掩码 0xE642，功率 301 mW，偏移 0x6DC5，接口 SPI。 复核 shdm02：时钟 44 MHz；接口 SPI；步长 46 KB；掩码 0x3A07；温度 55 °C；电流 264 mA。
+口径 shdm02：接口 GPIO；超时 166 ms；电流 345 mA；步长 21 B；温度 91 °C。配置 shdm02：掩码 0xE642，功率 301 mW，偏移 0x6DC5，接口 SPI。复核 shdm02：时钟 44 MHz；接口 SPI；步长 46 KB；掩码 0x3A07；温度 55 °C；电流 264 mA。
 
-示例 shdm02：重试 4 次，温度 40 °C，超时 185 ms，时钟 132 MHz。 记录 shdm02：总线 CAN；电流 845 mA；接口 GPIO；步长 17 B。 复核 shdm02：偏移 0x6367；功率 132 mW；频率 249 kHz；总线 PWM；温度 94 °C。 验收 shdm02：总线 GPIO；校验 0x0691；电流 92 mA；时钟 106 MHz；重试 3 次；步长 39 KB。 示例 shdm02：电压 2.3 V；掩码 0x9D58；步长 19 B；超时 440 ms；阈值 65 %；总线 PWM。
+示例 shdm02：重试 4 次，温度 40 °C，超时 185 ms，时钟 132 MHz。记录 shdm02：总线 CAN；电流 845 mA；接口 GPIO；步长 17 B。复核 shdm02：偏移 0x6367；功率 132 mW；频率 249 kHz；总线 PWM；温度 94 °C。验收 shdm02：总线 GPIO；校验 0x0691；电流 92 mA；时钟 106 MHz；重试 3 次；步长 39 KB。示例 shdm02：电压 2.3 V；掩码 0x9D58；步长 19 B；超时 440 ms；阈值 65 %；总线 PWM。
 
 ## 关联阅读（hmifhk）
 
-- R06 配套深化页：[r06-deepen-016-jetbrains-ai.md](r06-deepen-016-jetbrains-ai.md)
-- 同模块 R06 关联页（D01-new-009）：[r06-009-kilo-code.md](r06-009-kilo-code.md)
+- 配套深化页：[r06-deepen-016-jetbrains-ai.md](r06-deepen-016-jetbrains-ai.md)
+- 同模块关联页（D01-new-009）：[r06-009-kilo-code.md](r06-009-kilo-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 uey56：样本 11 条，阈值 89%，超时 393 ms，校验 0x0847，CAN 总线 135 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。 记录 uey56：样本 37 条，阈值 80%，超时 55 ms，校验 0x0FFF，DMA 总线 135 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。 记录 uey56：样本 70 条，阈值 91%，超时 403 ms，校验 0x0B04，UART 总线 56 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。 记录 uey56：样本 45 条，阈值 79%，超时 419 ms，校验 0x00E0，GPIO 总线 204 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。 记录 uey56：样本 63 条，阈值 67%，超时 468 ms，校验 0x0CDB，I2C 总线 167 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。
+记录 uey56：样本 11 条，阈值 89%，超时 393 ms，校验 0x0847，CAN 总线 135 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。记录 uey56：样本 37 条，阈值 80%，超时 55 ms，校验 0x0FFF，DMA 总线 135 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。记录 uey56：样本 70 条，阈值 91%，超时 403 ms，校验 0x0B04，UART 总线 56 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。记录 uey56：样本 45 条，阈值 79%，超时 419 ms，校验 0x00E0，GPIO 总线 204 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。记录 uey56：样本 63 条，阈值 67%，超时 468 ms，校验 0x0CDB，I2C 总线 167 MHz，主题 JetBrains AI Assistant 的测试/CI 能力与核验事，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hmifhk）
 
-记录 shdm02：样本 84 份，接口 CAN，电流 370 mA，重试 4 轮，电压 2.1 V。 验收 shdm02：阈值 79 %；温度 20 °C；频率 31 kHz；接口 I2C。 复核 shdm02：电流 869 mA，偏移 0xDC6B，重试 2 次，掩码 0x3A07，校验 0xF0D3。 跟踪 shdm02：样本 89 条，掩码 0x9D58，温度 73 °C，电压 3.1 V，接口 PWM。 提醒 shdm02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「JetBrains AI Assistant 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 shdm02：记录 D01-new-016 的主题为「JetBrains AI Assistant 的测试/CI 能力与核验事实卡」，命令 junie --version 的退出码与原始输出需一并归档。
+记录 shdm02：样本 84 份，接口 CAN，电流 370 mA，重试 4 轮，电压 2.1 V。验收 shdm02：阈值 79 %；温度 20 °C；频率 31 kHz；接口 I2C。复核 shdm02：电流 869 mA，偏移 0xDC6B，重试 2 次，掩码 0x3A07，校验 0xF0D3。跟踪 shdm02：样本 89 条，掩码 0x9D58，温度 73 °C，电压 3.1 V，接口 PWM。提醒 shdm02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「JetBrains AI Assistant 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 shdm02：记录 D01-new-016 的主题为「JetBrains AI Assistant 的测试/CI 能力与核验事实卡」，命令 junie --version 的退出码与原始输出需一并归档。
 
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JetBrains Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[OpenHands：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Zed：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-017-zed.md)

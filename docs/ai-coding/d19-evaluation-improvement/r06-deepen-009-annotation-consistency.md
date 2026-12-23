@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：标注一致性——R06 失败案例、复现验证与清单"
-description: "标注一致性：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "annotation", "deepen"]
+title: "深化：评测与持续改进：标注一致性—— 失败案例、复现验证与清单"
+description: "标注一致性：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "annotation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-009-annotation-consistency.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "LangSmith 文档 · https://docs.smith.langchain.com/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：标注一致性——R06 失败案例、复现验证与清单
+# 评测与持续改进：标注一致性—— 失败案例、复现验证与清单
 
-核对 vtci18：电流 592 mA，总线 PWM，频率 773 kHz，电压 2.0 V。 示例 vtci18：电流 254 mA，电压 2.0 V，样本 15 份，总线 PWM；主题 标注一致性。 验收 vtci18：超时 499 ms；偏移 0x0A22；阈值 75 %；频率 672 kHz；电流 245 mA。
+核对 vtci18：电流 592 mA，总线 PWM，频率 773 kHz，电压 2.0 V。示例 vtci18：电流 254 mA，电压 2.0 V，样本 15 份，总线 PWM；主题标注一致性。验收 vtci18：超时 499 ms；偏移 0x0A22；阈值 75 %；频率 672 kHz；电流 245 mA。
 
 ## 适用范围与核验口径（rjzouw）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 vtci18：校验 0xD027、重试 1 轮、时钟 177 MHz、接口 PWM。 归档 vtci18：总线 CAN、阈值 71 %、电压 2.9 V、步长 27 KB、掩码 0xBE53、重试 6 轮。 跟踪 vtci18：偏移 0x93BD、阈值 82 %、超时 82 ms、电流 186 mA。
+记录 vtci18：校验 0xD027、重试 1 轮、时钟 177 MHz、接口 PWM。归档 vtci18：总线 CAN、阈值 71 %、电压 2.9 V、步长 27 KB、掩码 0xBE53、重试 6 轮。跟踪 vtci18：偏移 0x93BD、阈值 82 %、超时 82 ms、电流 186 mA。
 
 ## 核心要点（8 条）（rjzouw）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-009） |
 | `promptfoo eval -c eval_annotation-consistency.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-009） |
 
-示例 vtci18：接口 CAN；电流 607 mA；频率 292 kHz；重试 7 次。 口径 vtci18：步长 38 B、样本 87 份、掩码 0x3510、超时 421 ms。 验收 vtci18：接口 PWM；阈值 91 %；校验 0xFE31；样本 26 组；温度 67 °C；电流 714 mA。
+示例 vtci18：接口 CAN；电流 607 mA；频率 292 kHz；重试 7 次。口径 vtci18：步长 38 B、样本 87 份、掩码 0x3510、超时 421 ms。验收 vtci18：接口 PWM；阈值 91 %；校验 0xFE31；样本 26 组；温度 67 °C；电流 714 mA。
 
 ```yaml
 # 评测配置：标注一致性（D19-deepen-009）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002032 / 32 MHz / 60 ms / 3.3 V / 87% / 114 KB / R06-D19 / E01037 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002032 / 32 MHz / 60 ms / 3.3 V / 87% / 114 KB / E01037 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rjzouw）
 
-复核 vtci18：温度 29 °C；样本 36 条；重试 5 次；掩码 0x6C8B；总线 SPI；电压 3.4 V。 记录 vtci18：功率 374 mW，偏移 0x0A22，时钟 15 MHz，频率 713 kHz。 归档 vtci18：偏移 0x93BD；重试 4 轮；时钟 23 MHz；频率 124 kHz；校验 0x70F5；步长 29 B；命令 promptfoo eval -c eval.yaml。
+复核 vtci18：温度 29 °C；样本 36 条；重试 5 次；掩码 0x6C8B；总线 SPI；电压 3.4 V。记录 vtci18：功率 374 mW，偏移 0x0A22，时钟 15 MHz，频率 713 kHz。归档 vtci18：偏移 0x93BD；重试 4 轮；时钟 23 MHz；频率 124 kHz；校验 0x70F5；步长 29 B；命令 promptfoo eval -c eval.yaml。
 
-对照 vtci18：校验 0xD027，电压 2.1 V，功率 736 mW，掩码 0x6C8B。 跟踪 vtci18：超时 236 ms；重试 3 轮；总线 DMA；阈值 56 %；时钟 171 MHz。 口径 vtci18：总线 SPI；电流 475 mA；接口 GPIO；超时 276 ms；步长 5 B；样本 114 条。
+对照 vtci18：校验 0xD027，电压 2.1 V，功率 736 mW，掩码 0x6C8B。跟踪 vtci18：超时 236 ms；重试 3 轮；总线 DMA；阈值 56 %；时钟 171 MHz。口径 vtci18：总线 SPI；电流 475 mA；接口 GPIO；超时 276 ms；步长 5 B；样本 114 条。
 
-记录 vtci18：超时 582 ms，样本 81 条，温度 62 °C，功率 690 mW。 口径 vtci18：掩码 0xC84B、阈值 88 %、超时 525 ms、总线 CAN、温度 56 °C。 示例 vtci18：总线 CAN；电压 3.2 V；偏移 0x2CAD；样本 100 份。 对照 vtci18：超时 292 ms；功率 876 mW；样本 73 条；电压 2.5 V；温度 29 °C。 样例 vtci18：超时 145 ms，重试 8 轮，掩码 0x3510，接口 UART。
+记录 vtci18：超时 582 ms，样本 81 条，温度 62 °C，功率 690 mW。口径 vtci18：掩码 0xC84B、阈值 88 %、超时 525 ms、总线 CAN、温度 56 °C。示例 vtci18：总线 CAN；电压 3.2 V；偏移 0x2CAD；样本 100 份。对照 vtci18：超时 292 ms；功率 876 mW；样本 73 条；电压 2.5 V；温度 29 °C。样例 vtci18：超时 145 ms，重试 8 轮，掩码 0x3510，接口 UART。
 
 ## 关联阅读（rjzouw）
 
-- R06 基础页：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
-- 同模块 R06 关联页（D19-new-004）：[r06-004-mutation-eval.md](r06-004-mutation-eval.md)
+- 基础页：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
+- 同模块关联页（D19-new-004）：[r06-004-mutation-eval.md](r06-004-mutation-eval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rjzouw）
 
-核对 vtci18：接口 ADC；步长 54 B；阈值 65 %；温度 62 °C。 口径 vtci18：校验 0xD027，阈值 66 %，功率 716 mW，重试 4 轮。 验收 vtci18：电流 841 mA、掩码 0xFEF5、时钟 208 MHz、步长 23 KB、频率 413 kHz。 复核 vtci18：掩码 0xC84B；温度 85 °C；总线 PWM；频率 172 kHz；重试 5 轮；阈值 63 %。 提醒 vtci18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「标注一致性」记录不符以官方最新页面为准。 核对 vtci18：记录 D19-deepen-009 的主题为「标注一致性」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+核对 vtci18：接口 ADC；步长 54 B；阈值 65 %；温度 62 °C。口径 vtci18：校验 0xD027，阈值 66 %，功率 716 mW，重试 4 轮。验收 vtci18：电流 841 mA、掩码 0xFEF5、时钟 208 MHz、步长 23 KB、频率 413 kHz。复核 vtci18：掩码 0xC84B；温度 85 °C；总线 PWM；频率 172 kHz；重试 5 轮；阈值 63 %。提醒 vtci18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「标注一致性」记录不符以官方最新页面为准。核对 vtci18：记录 D19-deepen-009 的主题为「标注一致性」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：指标看板—— 失败案例、复现验证与清单](./r06-deepen-008-metric-dashboard.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：升级后再评测—— 失败案例、复现验证与清单](./r06-deepen-010-upgrade-reeval.md)

@@ -1,19 +1,15 @@
 ---
-title: "C08 集合与迭代器 r04-s22：Fn、FnMut、FnOnce 三阶闭包 trait"
-description: "C08 集合与迭代器 r04-s22：Fn、FnMut、FnOnce 三阶闭包 trait：Fn、FnMut、FnOnce 三阶闭包 trait（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C08 集合与迭代器 Fn、FnMut、FnOnce 三阶闭包 trait"
+description: "C08 集合与迭代器 r04-s22：Fn、FnMut、FnOnce 三阶闭包 trait：Fn、FnMut、FnOnce 三阶闭包 trait（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c08"
   - "main-section"
   - "topic/collections"
   - "topic/iterators"
   - "topic/trait"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -26,7 +22,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C08 集合与迭代器 r04-s22：Fn、FnMut、FnOnce 三阶闭包 trait
+# C08 集合与迭代器 Fn、FnMut、FnOnce 三阶闭包 trait
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C08 集合与迭代器｜类型：主章节｜节号：r04-s22｜主题：Fn、FnMut、FnOnce 三阶闭包 trait
 
@@ -41,7 +37,7 @@ verified_at: "2026-12-16"
 
 ## 概念地图
 
-讨论「Fn、FnMut、FnOnce 三阶闭包 trait」时先区分编译期约束与运行期行为，再看迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验在代码中的体现。「Fn、FnMut、FnOnce 三阶闭包 trait」常出现在迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验相关的评审问题里，掌握它能减少反复试错。从工程视角看，「Fn、FnMut、FnOnce 三阶闭包 trait」是迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验的一个可控切片，适合用最小实验验证假设。学习「Fn、FnMut、FnOnce 三阶闭包 trait」不要一次改动多个因素，固定 rustc 1.85.0 与 edition 2024 只调一个变量最容易看清因果。围绕「Fn、FnMut、FnOnce 三阶闭包 trait」做笔记，把最小复现、实际命令、预期输出与诊断原文放在同一段。本节把「Fn、FnMut、FnOnce 三阶闭包 trait」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
+讨论「Fn、FnMut、FnOnce 三阶闭包 trait」时先区分编译期约束与运行期行为，再看迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验在代码中的体现。「Fn、FnMut、FnOnce 三阶闭包 trait」常出现在迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验相关的评审问题里，掌握它能减少反复试错。从工程视角看，「Fn、FnMut、FnOnce 三阶闭包 trait」是迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验的一个可控切片，适合用最小实验验证假设。学习「Fn、FnMut、FnOnce 三阶闭包 trait」不要一次改动多个因素，固定 rustc 1.85.0 与 edition 2024 只调一个变量最容易看清因果。围绕「Fn、FnMut、FnOnce 三阶闭包 trait」做笔记，把最小复现、实际命令、预期输出与诊断原文放在同一段。本节把「Fn、FnMut、FnOnce 三阶闭包 trait」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
 
 ### 问题背景：为什么工程中需要 Fn、FnMut、FnOnce 三阶闭包 trait
 
@@ -71,10 +67,10 @@ verified_at: "2026-12-16"
 
 ### 本节关键事实核对（Fn、FnMut、FnOnce 三阶闭包 trait）
 
-1. 事实一：围绕「Fn、FnMut、FnOnce 三阶闭包 trait」，collect 借助 FromIterator 推断目标类型，常见写法 let v: Vec&lt;_> = iter.collect() 或 collect::&lt;Result&lt;Vec&lt;_>, _>>()，该规则适合在最小程序中验证。
+1. 事实一：围绕「Fn、FnMut、FnOnce 三阶闭包 trait」，collect 借助 FromIterator 推断目标类型，常见写法 let v: Vec&lt;_> = iter.collect 或 collect::&lt;Result&lt;Vec&lt;_>, _>>，该规则适合在最小程序中验证。
 2. 核对要点：学习「Fn、FnMut、FnOnce 三阶闭包 trait」时，split_at_mut 借助 unsafe 内部实现把 &mut [T] 拆成两个不重叠的可变切片，返回 (left, right)，可结合本节示例确认输出。
 3. 技术事实：在「Fn、FnMut、FnOnce 三阶闭包 trait」的语境下，迭代器适配器是惰性求值的，filter、map、take 等组合在调用 collect、sum 或 next 之前不会执行，评审时应逐条核对。
-4. 依据记录：「Fn、FnMut、FnOnce 三阶闭包 trait」涉及迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验，其中HashMap 迭代顺序不确定，需要稳定输出时用 BTreeMap 或把键收集后排序，建议保存复现命令。
+4. 依据记录：「Fn、FnMut、FnOnce 三阶闭包 trait」涉及迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验，其中HashMap 迭代顺序不确定，需要稳定输出时用 BTreeMap 或把键收集后排序，建议保存复现命令。
 
 ## 两个主机示例
 
@@ -110,7 +106,7 @@ fn main() {
 
 这段「Fn、FnMut、FnOnce 三阶闭包 trait」示例不依赖网络或硬件，适合在 CI 中重复执行。运行「Fn、FnMut、FnOnce 三阶闭包 trait」后应看到：`tag=r04-062 area=106`。
 
-### 代码片段 2：Fn、FnMut、FnOnce 三阶闭包 trait 的 主机程序
+### 代码片段 2：Fn、FnMut、FnOnce 三阶闭包 trait 的主机程序
 
 ```rust
 // 主题：Fn、FnMut、FnOnce 三阶闭包 trait（r04-062 示例 · edition 2024 · rustc 1.85）
@@ -130,7 +126,7 @@ fn main() {
 
 示例 2 为「Fn、FnMut、FnOnce 三阶闭包 trait」构造了最小验证场景，建议先读代码预测输出再运行对照。「Fn、FnMut、FnOnce 三阶闭包 trait」示例输出核对：`tag=r04-062 a=31 b=5 sum=36`。
 
-### 验证步骤 3：Fn、FnMut、FnOnce 三阶闭包 trait 的 命令核验
+### 验证步骤 3：Fn、FnMut、FnOnce 三阶闭包 trait 的命令核验
 
 ```bash
 # 核验命令（r04-062 · Fn、FnMut、FnOnce 三阶闭包 trait · edition 2024 / rustc 1.85）
@@ -210,3 +206,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「Fn、FnMut、FnOnce 三阶闭包 trait」参考 std crate 文档（doc.rust-lang.org/std）：std::collections（index.html（核验日期 2026-12-16））、std crate 文档（doc.rust-lang.org/std）：Iterator trait（iter/trait.Iterator.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Closure types（types/closure.html（核验日期 2026-12-16））、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「Fn、FnMut、FnOnce 三阶闭包 trait」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C08 集合与迭代器 move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C08 集合与迭代器闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md)

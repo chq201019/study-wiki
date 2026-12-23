@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Nano V3 · R02-002）"
-description: "ATmega328P 工具链命令速查表：OpenOCD/GDB 脚本；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Nano V3）"
+description: "ATmega328P 工具链命令速查表：OpenOCD/GDB 脚本；适用 Arduino Nano V3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega328p"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega328p"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Nano V3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Nano V3 · R02-002）
+# ATmega328P 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Nano V3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ATmega328P（代表：Arduino Nano V3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 的校验/回读选项；INT0/INT1 不触发（EICRA 或 EIMSK/sei 遗漏） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：Idle / ADC Noise Reduction / Power-down / Power-save / Standby / Extended Standby；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 或外接电流表复验各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 Microchip ATmega328P Silicon Errata DS80000835 与 Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（OpenOCD/GDB 脚本） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO | R02-002 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-002 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-002 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-002 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-002 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 版本/环境查验（OpenOCD/GDB 脚本） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ATmega328P · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# ATmega328P · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: Arduino Nano V3 | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO | 核验: 2026-12-16
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
@@ -74,7 +72,7 @@ avr-size --format=avr --mcu=atmega328p firmware.elf
 
 ## 使用与核验建议
 
-阅读本页后可直接按 Arduino Nano V3 的「OpenOCD/GDB 脚本」查验清单排查 avr-objdump -d firmware.elf / grep -A15 __vector_1 与 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex，以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 Arduino Nano V3 的「OpenOCD/GDB 脚本」查验清单排查 avr-objdump -d firmware.elf / grep -A15 __vector_1 与 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex，以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ avr-size --format=avr --mcu=atmega328p firmware.elf
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（Arduino Nano V3）：围绕「OpenOCD/GDB 脚本」在 avr-objdump -d firmware.elf / grep -A15 __vector_1 上搭建最小复验，记录 `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 的输出，并查验 `EIMSK` 的读回值。
-- 任务 B：以 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作交叉排查，对照 `TIMSK1` 与 `TIMER0_OVF_vect` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作交叉排查，对照 `TIMSK1` 与 `TIMER0_OVF_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「avrdude: expected signature for ATmega328P is 1E 95 0F」边界场景，按本篇定位步骤排查并用 `avr-size --format=avr --mcu=atmega328p firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 Arduino Nano V3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ATmega328P | Arduino Nano V3
+#  复核命令单 | ATmega328P | Arduino Nano V3
 # 主题: OpenOCD/GDB 脚本 | 焦点: avr-objdump -d firmware.elf / grep -A15 __vector_1
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-atmega328p-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-atmega328p-toolchain-003.md)
+
+---
+
+**上一篇**：[ATmega328P 工具链命令速查表：CMake/Kconfig 配置（Arduino Uno](./r02-atmega328p-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 工具链命令速查表：USB/串口设备权限排查（ATmega328P-PU（D](./r02-atmega328p-toolchain-003.md)

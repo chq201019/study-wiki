@@ -1,17 +1,13 @@
 ---
-title: "C16 Unsafe 与 FFI r08-s07：栈堆布局与 repr C repr transparent"
-description: "C16 Unsafe 与 FFI r08-s07：栈堆布局与 repr C repr transparent：栈堆布局与 repr C repr transparent（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C16 Unsafe 与 FFI 栈堆布局与 repr C repr transparent"
+description: "C16 Unsafe 与 FFI r08-s07：栈堆布局与 repr C repr transparent：栈堆布局与 repr C repr transparent（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c16"
   - "main-section"
   - "topic/unsafe"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "cbindgen 文档（github.com/mozilla/cbindgen，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C16 Unsafe 与 FFI r08-s07：栈堆布局与 repr C repr transparent
+# C16 Unsafe 与 FFI 栈堆布局与 repr C repr transparent
 
 > 「栈堆布局与 repr C repr transparent」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「栈堆布局与 repr C repr transparent」所属：C16 Unsafe 与 FFI｜类型：主章节｜节号：r08-s07｜主题：栈堆布局与 repr C repr transparent
 
@@ -126,13 +122,13 @@ cargo check --all-targets
 
 ## 常见坑与编译错误案例
 
-1. 「栈堆布局与 repr C repr transparent」的调试经验表明：edition 2024 仍写旧式 #[no_mangle] 或裸（见「栈堆布局与 repr C repr transparent」） extern 块，编译报错后盲目加（核对「栈堆布局与 repr C repr transparent」） allow 绕过 先缩小复现范围（核对「栈堆布局与 repr C repr transparent」），再判断是规则误用还是逻辑错误，按「栈堆布局与 repr C repr transparent」的规则检查。
+1. 「栈堆布局与 repr C repr transparent」的调试经验表明：edition 2024 仍写旧式 #[no_mangle] 或裸（见「栈堆布局与 repr C repr transparent」） extern 块，编译报错后盲目加（核对「栈堆布局与 repr C repr transparent」） allow 绕过先缩小复现范围（核对「栈堆布局与 repr C repr transparent」），再判断是规则误用还是逻辑错误，按「栈堆布局与 repr C repr transparent」的规则检查。
 
-2. 写「栈堆布局与 repr C repr transparent」的测试时，若忽略：Calling unsafe 函数时未在注释中说明满足（核对「栈堆布局与 repr C repr transparent」） Safety 前置条件 错误分支可能被成功用例完全掩盖，对「栈堆布局与 repr C repr transparent」示例同样成立。
+2. 写「栈堆布局与 repr C repr transparent」的测试时，若忽略：Calling unsafe 函数时未在注释中说明满足（核对「栈堆布局与 repr C repr transparent」） Safety 前置条件错误分支可能被成功用例完全掩盖，对「栈堆布局与 repr C repr transparent」示例同样成立。
 
 3. 对「栈堆布局与 repr C repr transparent」做代码走查时，看到「CString 临时值被提前释放（对应「栈堆布局与 repr C repr transparent」），传给 C 后指针悬垂」这样的写法应先停下来确认不变量，可在「栈堆布局与 repr C repr transparent」中复核。
 
-4. 练习「栈堆布局与 repr C repr transparent」时如果遇到：把 ptr::read 或（「栈堆布局与 repr C repr transparent」） read_volatile 当成线程同步原语（按「栈堆布局与 repr C repr transparent」核对）使用，忽略内存序与别名约束 建议对照官方文档逐项核对签名与约束，按「栈堆布局与 repr C repr transparent」的规则检查。
+4. 练习「栈堆布局与 repr C repr transparent」时如果遇到：把 ptr::read 或（「栈堆布局与 repr C repr transparent」） read_volatile 当成线程同步原语（按「栈堆布局与 repr C repr transparent」核对）使用，忽略内存序与别名约束建议对照官方文档逐项核对签名与约束，按「栈堆布局与 repr C repr transparent」的规则检查。
 
 复盘「栈堆布局与 repr C repr transparent」时，看资源释放，对照回滚版本（参照「栈堆布局与 repr C repr transparent」），并保存快照。
 
@@ -199,3 +195,7 @@ cargo check --all-targets
 
 
 **口径记录·栈堆布局与 repr C repr transparent**：实验记录见页首 sources（2026-12-17），「栈堆布局与 repr C repr transparent」命令按 rustc 1.85 与（参照「栈堆布局与 repr C repr transparent」） edition 2024（「栈堆布局与 repr C repr transparent」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C16 Unsafe 与 FFI 内存对齐 align_of 与 offset_of](./r08-s06-align-of-offset-of.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C16 Unsafe 与 FFI 别名规则与引用有效性约束](./r08-s08-section.md)

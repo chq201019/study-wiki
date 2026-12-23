@@ -1,9 +1,8 @@
 ---
 title: "测试与验收清单合集"
-description: "测试与验收清单合集：清单与模板库主题下的要点、实战模板、检查清单与来源核验（第2层 R01，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r01", "清单与模板库", "round/r05", "r05-原位深化", "round/r06", "r06-原位深化"]
+description: "测试与验收清单合集：清单与模板库主题下的要点、实战模板、检查清单与来源核验（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d18", "清单与模板库"]
 category: AI 辅助开发
-round: R01
 updated: 2026-12-17
 verified_at: 2026-12-17
 sources:
@@ -15,13 +14,6 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OWASP Code Review Guide · https://owasp.org/www-project-code-review-guide/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r05: 第2层R05
-r05_inplace: true
-deepened_in_r06: "第2层R06"
-r06_inplace: true
-r06_round: "R06"
-r06_target: "d18-checklists-templates/r06-001-test-plan-template.md"
-r06_block: "D18-inplace-01"
 recheck_reminder: "使用前复查官方页面"
 official_page: "https://docs.pytest.org/"
 ---
@@ -32,14 +24,14 @@ official_page: "https://docs.pytest.org/"
 
 ## 核心要点
 
-1. **排错模板。** 「测试与验收清单合集」中容易出现的问题，大多可以追溯到排错模板没有被写清、没有被检查或没有被归档。 把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。 对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。 当需求发生变化时，排错模板也是影响分析的入口：先看变更触及哪些约束与验收项。 把任务中形成的经验回写到模板或清单，并删除已失效字段，保持规则可维护。 若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。
-2. **上线清单。** 在安全清单的产出过程中，上线清单是必须显式记录的字段，而不是事后补一段总结。 把模板审计相关的假设写成可验证问题，一次只验证一个变量，避免同时改动多个因素。 检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。 「测试与验收清单合集」的实践表明，越早明确上线清单，后续越不容易在无关细节上反复消耗注意力。 将安全清单集中存放在约定位置，字段包含命令、版本、日期、结论与遗留项。 完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
-3. **模板复用。** 针对「测试与验收清单合集」，模板复用首先要把模糊需求改写为可检查的输入、动作与输出，避免执行者自由发挥。 对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。 涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。 处理「测试与验收清单合集」时，先把模板复用的合格标准写出来，再讨论用什么工具或模型去完成。 让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。 检查所选模型或工具的权限档位是否遵循最小授权，禁止不必要的联网与写入。
-4. **回滚清单。** 谈到回滚清单，关键不是工具多强，而是把判断标准写成别人照着也能复现的条目。 遇到失败先保存原始输出并缩小复现范围，优先修复第一个阻断问题而不是叠加补丁。 将重要假设写入决策记录，说明为何选择当前方案以及何时需要重新评估。 在清单与模板库模块里，回滚清单常与上线清单一起出现，两者需要在同一份任务记录里互相印证。 在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。 下次同类任务开始前先阅读安全清单，确认上次的遗留项是否已经关闭。
-5. **任务书模板。** 在定期清理过时模板字段的复核环节，任务书模板通常对应一条可勾选的检查项和一个明确的证据存放位置。 把测试清单的检查融入同一张记录表，避免多个检查分散在不同工具里导致遗漏。 复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。 面向定期清理过时模板字段落地任务书模板时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。 把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。 确认相关文档、接口说明与调用方已同步更新，避免实现与说明出现分叉。
-6. **规格模板。** 对初学者来说，规格模板是避免被演示效果误导的最好护栏：每一步都能问“证据在哪里”。 对每条结论标注来源与核验日期；涉及工具、模型、价格或许可证时，必须回到官方页面确认。 把核验日期与适用版本写入记录，方便后续升级工具或更换芯片时快速判断是否仍然有效。 把规格模板沉淀为模板后，新人不必从零理解「测试与验收清单合集」，照着字段填写并核对即可上手。 用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。 在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。
-7. **测试清单。** 学习「测试与验收清单合集」时，不要只记住工具按钮，更要理解测试清单背后的原因：它让结果可追溯、可比较。 对上下文做分层管理：常驻规则放仓库文件，本次任务输入放任务书，现场证据按需读取。 在验收通过后再做小步提交，提交信息说明变更目的、验收命令与遗留项。 围绕「测试与验收清单合集」展开工作时，测试清单应与清单与模板库的整体流程对齐，而不是临时加一道口头提醒。 为关键步骤准备正例和反例各一条，让执行者知道期望产出与常见偏差分别长什么样。 记录本次耗时与成本，作为后续估算与流程优化的基线数据。
-8. **评审清单。** 从风险控制视角看，评审清单是成本很低的前置动作，却能在后期省下大量排查和沟通时间。 在任务开始前先运行一次基线检查，记录当前状态，后续每次改动都与基线对比。 如果连续多轮没有收敛，应停止叠加补丁，回到最小复现并重新评估任务拆分。 把评审清单纳入日常工作流后，最直接的变化是返工点变少，因为争议能回到同一份证据上。 为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。 对无法自动验证的部分，写明人工检查步骤、检查人和结论，避免留下口头承诺。
+1. **排错模板。** 「测试与验收清单合集」中容易出现的问题，大多可以追溯到排错模板没有被写清、没有被检查或没有被归档。把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。当需求发生变化时，排错模板也是影响分析的入口：先看变更触及哪些约束与验收项。把任务中形成的经验回写到模板或清单，并删除已失效字段，保持规则可维护。若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。
+2. **上线清单。** 在安全清单的产出过程中，上线清单是必须显式记录的字段，而不是事后补一段总结。把模板审计相关的假设写成可验证问题，一次只验证一个变量，避免同时改动多个因素。检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。「测试与验收清单合集」的实践表明，越早明确上线清单，后续越不容易在无关细节上反复消耗注意力。将安全清单集中存放在约定位置，字段包含命令、版本、日期、结论与遗留项。完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
+3. **模板复用。** 针对「测试与验收清单合集」，模板复用首先要把模糊需求改写为可检查的输入、动作与输出，避免执行者自由发挥。对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。处理「测试与验收清单合集」时，先把模板复用的合格标准写出来，再讨论用什么工具或模型去完成。让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。检查所选模型或工具的权限档位是否遵循最小授权，禁止不必要的联网与写入。
+4. **回滚清单。** 谈到回滚清单，关键不是工具多强，而是把判断标准写成别人照着也能复现的条目。遇到失败先保存原始输出并缩小复现范围，优先修复第一个阻断问题而不是叠加补丁。将重要假设写入决策记录，说明为何选择当前方案以及何时需要重新评估。在清单与模板库模块里，回滚清单常与上线清单一起出现，两者需要在同一份任务记录里互相印证。在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。下次同类任务开始前先阅读安全清单，确认上次的遗留项是否已经关闭。
+5. **任务书模板。** 在定期清理过时模板字段的复核环节，任务书模板通常对应一条可勾选的检查项和一个明确的证据存放位置。把测试清单的检查融入同一张记录表，避免多个检查分散在不同工具里导致遗漏。复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。面向定期清理过时模板字段落地任务书模板时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。确认相关文档、接口说明与调用方已同步更新，避免实现与说明出现分叉。
+6. **规格模板。** 对初学者来说，规格模板是避免被演示效果误导的最好护栏：每一步都能问“证据在哪里”。对每条结论标注来源与核验日期；涉及工具、模型、价格或许可证时，必须回到官方页面确认。把核验日期与适用版本写入记录，方便后续升级工具或更换芯片时快速判断是否仍然有效。把规格模板沉淀为模板后，新人不必从零理解「测试与验收清单合集」，照着字段填写并核对即可上手。用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。
+7. **测试清单。** 学习「测试与验收清单合集」时，不要只记住工具按钮，更要理解测试清单背后的原因：它让结果可追溯、可比较。对上下文做分层管理：常驻规则放仓库文件，本次任务输入放任务书，现场证据按需读取。在验收通过后再做小步提交，提交信息说明变更目的、验收命令与遗留项。围绕「测试与验收清单合集」展开工作时，测试清单应与清单与模板库的整体流程对齐，而不是临时加一道口头提醒。为关键步骤准备正例和反例各一条，让执行者知道期望产出与常见偏差分别长什么样。记录本次耗时与成本，作为后续估算与流程优化的基线数据。
+8. **评审清单。** 从风险控制视角看，评审清单是成本很低的前置动作，却能在后期省下大量排查和沟通时间。在任务开始前先运行一次基线检查，记录当前状态，后续每次改动都与基线对比。如果连续多轮没有收敛，应停止叠加补丁，回到最小复现并重新评估任务拆分。把评审清单纳入日常工作流后，最直接的变化是返工点变少，因为争议能回到同一份证据上。为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。对无法自动验证的部分，写明人工检查步骤、检查人和结论，避免留下口头承诺。
 
 ## 原理与操作框架
 
@@ -48,7 +40,7 @@ official_page: "https://docs.pytest.org/"
 
 ### 执行步骤
 1. 界定范围：说明「测试与验收清单合集」要解决的单一目标、涉及的文件/目录与明确禁止项，并记录环境版本。
-2. 收集证据：按需准备 新任务开工前复制任务书模板 相关的日志、手册章节、配置与基线数据，只保留高信号片段。
+2. 收集证据：按需准备新任务开工前复制任务书模板相关的日志、手册章节、配置与基线数据，只保留高信号片段。
 3. 建立基线：先用一条可重复的命令或人工步骤确认当前状态，保留失败输出以便对比。
 4. 小步执行：每次只改动一个变量，完成后立即运行验证命令，并记录结果与耗时。
 5. 验收归档：对照检查清单确认证据齐全，更新测试清单，把遗留项与核验日期写入记录。
@@ -105,7 +97,7 @@ official_page: "https://docs.pytest.org/"
 
 ## 延伸阅读
 
-- 深化页：[深化：排错复盘模板详解](./r01-deepen-005-debugging-template-retrospective.md)
+- 延伸阅读：[排错复盘模板详解](./r01-deepen-005-debugging-template-retrospective.md)
 - 同模块关联：[排错与复盘模板合集](./r01-006-debugging-template-retrospective.md)
 - 同模块关联：[Hooks 与 CI 配置模板合集](./r01-010-hooks-ci.md)
 - 跨模块阅读：[评测与持续改进总览](../d19-evaluation-improvement/r01-001-evaluation-overview.md)
@@ -129,11 +121,9 @@ official_page: "https://docs.pytest.org/"
 
 ---
 
-## 第 2 层 R05 深化说明（清单与模板库 · D18-inplace-001）
 
-> **第 2 层 R05 原位深化说明（核验日期：2026-12-16）**：本区块为「测试与验收清单合集」的 R05 原位补充，保留上方 R01–R04 全部正文与原 URL 不变；围绕无线/网络/协议调试的「Wi-Fi STA/SoftAP 配网功能与异常恢复的验收清单；结合 Wireshark/tcpdump 抓包与空口分析（Linux…」追加 10 条可核验事实、8 条新要点、Wi-Fi 配网验收清单 模板、反例与检查清单，并与 [R05 对应页](r05-001-checklist-wifi-provision.md) 双向互链。
 
-「测试与验收清单合集」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-inplace-001）。 本页按 Wi-Fi 配网验收清单 组织：验收命令为 `idf.py -p /dev/ttyUSB0 monitor`，通过标准为「清单逐项有证据」，核验日期 2026-12-16；算例口径 种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。
+「测试与验收清单合集」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-inplace-001）。本页按 Wi-Fi 配网验收清单组织：验收命令为 `idf.py -p /dev/ttyUSB0 monitor`，通过标准为「清单逐项有证据」，核验日期 2026-12-16；算例口径种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。
 
 ### 事实速查与参数表：测试与验收清单合集（D18-inplace-001）
 
@@ -151,7 +141,7 @@ official_page: "https://docs.pytest.org/"
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D18-inplace-001） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D18-inplace-001） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -172,39 +162,39 @@ official_page: "https://docs.pytest.org/"
 - **事实 6：** Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D18-inplace-001）
 - **事实 7：** 802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D18-inplace-001）
 - **事实 8：** Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D18-inplace-001）
-- **事实 9：** Wi-Fi STA/SoftAP 配网功能与异常恢复的验收清单：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D18-inplace-001）
+- **事实 9：** Wi-Fi STA/SoftAP 配网功能与异常恢复的验收清单：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D18-inplace-001）
 - **事实 10：** 种子 8299 示例：帧长 27 B、CRC16=0xFCFB、RSSI -89 dBm、退避 16 s、输入约 1619 token/输出约 259 token（示例单价折算 USD 0.000797）（D18-inplace-001）
 
 ### 场景拆解与适用边界（D18-inplace-001）
 
-「测试与验收清单合集」是 D18-inplace-001 的核心记录：对象 Wireshark/tcpdump 抓包与空口分析，方法 Wi-Fi 配网验收清单，所有数值均标注来源/测试条件，种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。（记录 S8299-6760/1） 团队复用时把本页的检查清单和模板放入 Wireshark/tcpdump 抓包与空口分析 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S8299-6760/2）
+「测试与验收清单合集」是 D18-inplace-001 的核心记录：对象 Wireshark/tcpdump 抓包与空口分析，方法 Wi-Fi 配网验收清单，所有数值均标注来源/测试条件，种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。（记录 S8299-6760/1） 团队复用时把本页的检查清单和模板放入 Wireshark/tcpdump 抓包与空口分析的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S8299-6760/2）
 
-把以下内容写入 D18-inplace-001 的复现记录：异常项提缺陷单并修复回归（S8299-6760）。 具体到 D18-inplace-001：验收测试含错误密码、隐藏 SSID、AP 断开、弱信号、中文 SSID、10 次上电重连。（D18-inplace-001）。 具体到 D18-inplace-001：不通过项明确阻断发布并附复现日志。（D18-inplace-001）。
+把以下内容写入 D18-inplace-001 的复现记录：异常项提缺陷单并修复回归（S8299-6760）。具体到 D18-inplace-001：验收测试含错误密码、隐藏 SSID、AP 断开、弱信号、中文 SSID、10 次上电重连。（D18-inplace-001）。具体到 D18-inplace-001：不通过项明确阻断发布并附复现日志。（D18-inplace-001）。
 
-针对 Wi-Fi 配网验收清单 的落地：tcpdump 使用 -i 指定接口、-nn 禁止解析、-s0 抓完整包、-w 写 pcap、-C 32 -W 8 做约 32 MB×8 的滚动文件。（D18-inplace-001）；把 D18-inplace-001 的判定结果写入 S8299-6760。 面向 Wireshark/tcpdump 抓包与空口分析，802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication（补充：见「测试与验收清单合集」）。（D18-inplace-001）；若偏差超阈值，按 D18-inplace-001 的步骤回退（S8299-6760）。 本页 D18-inplace-001 的种子算例（S8299-6760）：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（USD 0.00082）。
+针对 Wi-Fi 配网验收清单的落地：tcpdump 使用 -i 指定接口、-nn 禁止解析、-s0 抓完整包、-w 写 pcap、-C 32 -W 8 做约 32 MB×8 的滚动文件。（D18-inplace-001）；把 D18-inplace-001 的判定结果写入 S8299-6760。面向 Wireshark/tcpdump 抓包与空口分析，802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication（补充：见「测试与验收清单合集」）。（D18-inplace-001）；若偏差超阈值，按 D18-inplace-001 的步骤回退（S8299-6760）。本页 D18-inplace-001 的种子算例（S8299-6760）：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（USD 0.00082）。
 
-把正常与异常现象都转为可判定条目，并保存到 Wireshark/tcpdump 抓包与空口分析 的证据目录；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…（补充：见「测试与验收清单合集」）。（记录 S8299-6760/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D18-inplace-001 记录不得只留结论。（记录 S8299-6760/4）
+把正常与异常现象都转为可判定条目，并保存到 Wireshark/tcpdump 抓包与空口分析的证据目录；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…（补充：见「测试与验收清单合集」）。（记录 S8299-6760/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D18-inplace-001 记录不得只留结论。（记录 S8299-6760/4）
 
-对 D18-inplace-001 的验收而言，Wi-Fi STA/SoftAP 配网功能与异常恢复的验收清单：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D18-inplace-001）；核对通过后登记 S8299-6760。 执行 Wi-Fi 配网验收清单 时注意：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式；最终由 D18-inplace-001 的清单核验（S8299-6760）。 现场核对项（D18-inplace-001）：抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s，同时保留 S8299-6760 的原始输出。 编号 S8299-6760（D18-inplace-001）的算例条件：CRC16=0x980B，帧长 43 B，信号 -50 dBm，重试退避 1 s，预算 1635+275 token（USD 0.00082）。
+对 D18-inplace-001 的验收而言，Wi-Fi STA/SoftAP 配网功能与异常恢复的验收清单：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D18-inplace-001）；核对通过后登记 S8299-6760。执行 Wi-Fi 配网验收清单时注意：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式；最终由 D18-inplace-001 的清单核验（S8299-6760）。现场核对项（D18-inplace-001）：抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s，同时保留 S8299-6760 的原始输出。编号 S8299-6760（D18-inplace-001）的算例条件：CRC16=0x980B，帧长 43 B，信号 -50 dBm，重试退避 1 s，预算 1635+275 token（USD 0.00082）。
 
-围绕「测试与验收清单合集」（记录 D18-inplace-001），工程对象是 Wireshark/tcpdump 抓包与空口分析，本轮用 Wi-Fi 配网验收清单 把现象、证据与验收拆成可复跑步骤，种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。（记录 S8299-6760/5） 对 D18-inplace-001 的预算口径（S8299-6760）：输入 1635 token、输出 275 token、折算 USD 0.00082；伴随 0x980B/43 B/-50 dBm/1 s 的复算参数。 本页 D18-inplace-001 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8299-6760/6）
+围绕「测试与验收清单合集」（记录 D18-inplace-001），工程对象是 Wireshark/tcpdump 抓包与空口分析，本轮用 Wi-Fi 配网验收清单把现象、证据与验收拆成可复跑步骤，种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。（记录 S8299-6760/5） 对 D18-inplace-001 的预算口径（S8299-6760）：输入 1635 token、输出 275 token、折算 USD 0.00082；伴随 0x980B/43 B/-50 dBm/1 s 的复算参数。本页 D18-inplace-001 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8299-6760/6）
 
-在 D18-inplace-001 的核查（编号 S8299-6760）中，典型故障现象：抓不到目标流量（接口/过滤/加密）。 针对 Wi-Fi 配网验收清单 的落地：典型故障现象：pcap 丢包（ring buffer 不足）；把 D18-inplace-001 的判定结果写入 S8299-6760。 在 D18-inplace-001 的证据表中补一行：日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)（编号 S8299-6760）。
+在 D18-inplace-001 的核查（编号 S8299-6760）中，典型故障现象：抓不到目标流量（接口/过滤/加密）。针对 Wi-Fi 配网验收清单的落地：典型故障现象：pcap 丢包（ring buffer 不足）；把 D18-inplace-001 的判定结果写入 S8299-6760。在 D18-inplace-001 的证据表中补一行：日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)（编号 S8299-6760）。
 
 ### 关键要点（8 条）（D18-inplace-001）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `idf.py -p /dev/ttyUSB0 monitor` 的退出码/摘要，再决定是否修改配置或代码。 记录 D18-inplace-001：对象 Wireshark/tcpdump 抓包与空口分析，方法 Wi-Fi 配网验收清单，验收命令 `idf.py -p /dev/ttyUSB0 monitor`。
-2. **输入证据与上下文。** 把 tcpdump 手册页 的适用版本、章节与本地 `idf.py -p /dev/ttyUSB0 monitor` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 checklist-wifi-provision，来源锚点 tcpdump 手册页，算例/预算 种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082） 仅用于说明计算口径。 核验口径 D18-inplace-001：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D18-inplace-001：先执行 `idf.py -p /dev/ttyUSB0 monitor` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D18-inplace-001）：清单逐项有证据；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：只测正常密码不测错误路径；次级风险：隐藏 SSID 未覆盖。两者都应写成反例/失败注入并加入回归集。 反例记录（D18-inplace-001）：只测正常密码不测错误路径；次级风险 隐藏 SSID 未覆盖。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D18-inplace-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D18-inplace-001）：下次重跑 `idf.py -p /dev/ttyUSB0 monitor`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `idf.py -p /dev/ttyUSB0 monitor` 的退出码/摘要，再决定是否修改配置或代码。记录 D18-inplace-001：对象 Wireshark/tcpdump 抓包与空口分析，方法 Wi-Fi 配网验收清单，验收命令 `idf.py -p /dev/ttyUSB0 monitor`。
+2. **输入证据与上下文。** 把 tcpdump 手册页的适用版本、章节与本地 `idf.py -p /dev/ttyUSB0 monitor` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 checklist-wifi-provision，来源锚点 tcpdump 手册页，算例/预算种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082） 仅用于说明计算口径。核验口径 D18-inplace-001：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D18-inplace-001：先执行 `idf.py -p /dev/ttyUSB0 monitor` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D18-inplace-001）：清单逐项有证据；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：只测正常密码不测错误路径；次级风险：隐藏 SSID 未覆盖。两者都应写成反例/失败注入并加入回归集。反例记录（D18-inplace-001）：只测正常密码不测错误路径；次级风险隐藏 SSID 未覆盖。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D18-inplace-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D18-inplace-001）：下次重跑 `idf.py -p /dev/ttyUSB0 monitor`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D18-inplace-001）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 Wi-Fi 配网验收清单 的路径改写后执行，输出与版本需保存到证据目录（记录 D18-inplace-001）（补充：见「测试与验收清单合集」）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与 Wi-Fi 配网验收清单的路径改写后执行，输出与版本需保存到证据目录（记录 D18-inplace-001）（补充：见「测试与验收清单合集」）。
 
 ```bash
 idf.py -p /dev/ttyUSB0 monitor
@@ -259,11 +249,11 @@ git diff --stat && git diff --check
 
 ### 反例与修正（D18-inplace-001）
 
-- **误区 1：** 把「只测正常密码不测错误路径」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-inplace-001）。 纠正：隐藏 SSID 未覆盖（记录 D18-inplace-001）。
-- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D18-inplace-001）。 纠正：配网页超时退出未验证（记录 D18-inplace-001）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 隐藏 SSID 未覆盖，必须保留失败输出与 diff（D18-inplace-001）。 纠正：日志打印密码（记录 D18-inplace-001）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082） 仅作口径说明，上板需仪器与环境记录（D18-inplace-001）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D18-inplace-001）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-inplace-001）。 纠正：过滤表达式把关键握手过滤掉（记录 D18-inplace-001）。
+- **误区 1：** 把「只测正常密码不测错误路径」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-inplace-001）。纠正：隐藏 SSID 未覆盖（记录 D18-inplace-001）。
+- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D18-inplace-001）。纠正：配网页超时退出未验证（记录 D18-inplace-001）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖隐藏 SSID 未覆盖，必须保留失败输出与 diff（D18-inplace-001）。纠正：日志打印密码（记录 D18-inplace-001）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8315 示例：帧长 43 B、CRC16=0x980B、RSSI -50 dBm、退避 1 s、输入约 1635 token/输出约 275 token（示例单价折算 USD 0.00082） 仅作口径说明，上板需仪器与环境记录（D18-inplace-001）。纠正：未切换到 monitor mode 或信道不匹配（记录 D18-inplace-001）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-inplace-001）。纠正：过滤表达式把关键握手过滤掉（记录 D18-inplace-001）。
 
 ### 放行检查（D18-inplace-001）
 
@@ -274,13 +264,13 @@ git diff --stat && git diff --check
 - [ ] 抓包文件可被 tshark 解析且无丢包提示（D18-inplace-001）
 - [ ] 关键握手/重连序列完整呈现（D18-inplace-001）
 - [ ] 已保存 `idf.py -p /dev/ttyUSB0 monitor` 的原始输出、退出码与版本/日期（2026-12-16）（D18-inplace-001）
-- [ ] 已核对 tcpdump 手册页 的适用版本/章节并标注来源（D18-inplace-001）
+- [ ] 已核对 tcpdump 手册页的适用版本/章节并标注来源（D18-inplace-001）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D18-inplace-001）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D18-inplace-001）
 
 ### 延伸阅读（D18-inplace-001）
 
-- R05 对应新增页：[r05-001-checklist-wifi-provision.md](r05-001-checklist-wifi-provision.md)
+- 对应新增页：[r05-001-checklist-wifi-provision.md](r05-001-checklist-wifi-provision.md)
 - 同模块关联：[r01-008-security-license-checklist.md](r01-008-security-license-checklist.md)
 - 跨模块阅读 D01：[r05-001-tool-01-egress-offline.md](../d01-overview-tools/r05-001-tool-01-egress-offline.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -289,7 +279,7 @@ git diff --stat && git diff --check
 
 ### 引用来源与核验（D18-inplace-001）
 
-以下来源用于「测试与验收清单合集」R05 原位补充的口径核对（记录 D18-inplace-001），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「测试与验收清单合集」原位补充的口径核对（记录 D18-inplace-001），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-inplace-001）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-inplace-001）
@@ -298,9 +288,8 @@ git diff --stat && git diff --check
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-inplace-001）
 
 
-## 第 2 层 R06 深化说明（D18-inplace-01 · 测试计划模板）
 
-示例 zjwl57：偏移 0x01BA，温度 22 °C，功率 102 mW，接口 I2C。 样例 zjwl57：阈值 76 %；重试 1 次；电压 2.5 V；校验 0x25EE；样本 109 份；温度 91 °C；主题 测试计划模板。 对照 zjwl57：重试 5 轮；温度 23 °C；校验 0xA1BC；电流 81 mA；电压 3.1 V；掩码 0x3E26。
+示例 zjwl57：偏移 0x01BA，温度 22 °C，功率 102 mW，接口 I2C。样例 zjwl57：阈值 76 %；重试 1 次；电压 2.5 V；校验 0x25EE；样本 109 份；温度 91 °C；主题测试计划模板。对照 zjwl57：重试 5 轮；温度 23 °C；校验 0xA1BC；电流 81 mA；电压 3.1 V；掩码 0x3E26。
 
 ### 适用范围与核验口径（rlkipj）
 
@@ -308,13 +297,12 @@ git diff --stat && git diff --check
 | --- | --- |
 | 记录编号 | D18-inplace-01 |
 | 所属模块 | D18（清单与模板库） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 清单与模板库 |
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 zjwl57：总线 ADC，样本 89 份，频率 328 kHz，超时 216 ms，电压 2.3 V。 基线 zjwl57：时钟 53 MHz、阈值 91 %、功率 648 mW、温度 42 °C、偏移 0xE579、样本 24 组。 记录 zjwl57：电压 2.5 V，总线 PWM，频率 35 kHz，超时 297 ms。
+配置 zjwl57：总线 ADC，样本 89 份，频率 328 kHz，超时 216 ms，电压 2.3 V。基线 zjwl57：时钟 53 MHz、阈值 91 %、功率 648 mW、温度 42 °C、偏移 0xE579、样本 24 组。记录 zjwl57：电压 2.5 V，总线 PWM，频率 35 kHz，超时 297 ms。
 
 ### 核心要点（8 条）（rlkipj）
 
@@ -337,7 +325,7 @@ git diff --stat && git diff --check
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-inplace-01） |
 | `python3 scripts/check_checklist.py --file test-plan-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-inplace-01） |
 
-验收 zjwl57：电流 732 mA，电压 2.3 V，偏移 0x32B8，重试 8 轮，步长 26 B。 基线 zjwl57：电压 3.3 V，时钟 150 MHz，样本 51 份，偏移 0xAECD，接口 DMA，步长 51 KB。 样例 zjwl57：电压 1.8 V、阈值 56 %、接口 DMA、电流 897 mA、频率 222 kHz。
+验收 zjwl57：电流 732 mA，电压 2.3 V，偏移 0x32B8，重试 8 轮，步长 26 B。基线 zjwl57：电压 3.3 V，时钟 150 MHz，样本 51 份，偏移 0xAECD，接口 DMA，步长 51 KB。样例 zjwl57：电压 1.8 V、阈值 56 %、接口 DMA、电流 897 mA、频率 222 kHz。
 
 ```markdown
 # 清单模板：测试计划模板（D18-inplace-01）
@@ -421,27 +409,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007015 / 72 MHz / 31 ms / 3.4 V / 67% / 85 KB / R06-D18 / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007015 / 72 MHz / 31 ms / 3.4 V / 67% / 85 KB / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（rlkipj）
 
-对照 zjwl57：总线 I2C，偏移 0x5F18，阈值 82 %，温度 79 °C，重试 3 次，电流 444 mA。 对照 zjwl57：步长 22 B，校验 0xD95C，重试 4 次，掩码 0xB82A，频率 472 kHz。 基线 zjwl57：重试 5 轮，电压 2.2 V，时钟 23 MHz，温度 77 °C；命令 cp templates/test-plan.md docs/test-plan.md。
+对照 zjwl57：总线 I2C，偏移 0x5F18，阈值 82 %，温度 79 °C，重试 3 次，电流 444 mA。对照 zjwl57：步长 22 B，校验 0xD95C，重试 4 次，掩码 0xB82A，频率 472 kHz。基线 zjwl57：重试 5 轮，电压 2.2 V，时钟 23 MHz，温度 77 °C；命令 cp templates/test-plan.md docs/test-plan.md。
 
-示例 zjwl57：步长 19 KB，样本 41 组，掩码 0xEB4C，校验 0x25EE。 复核 zjwl57：阈值 69 %，功率 231 mW，频率 783 kHz，总线 GPIO，偏移 0xE579。 配置 zjwl57：电流 323 mA，总线 UART，校验 0xA1BC，超时 585 ms，电压 1.8 V，阈值 81 %。
+示例 zjwl57：步长 19 KB，样本 41 组，掩码 0xEB4C，校验 0x25EE。复核 zjwl57：阈值 69 %，功率 231 mW，频率 783 kHz，总线 GPIO，偏移 0xE579。配置 zjwl57：电流 323 mA，总线 UART，校验 0xA1BC，超时 585 ms，电压 1.8 V，阈值 81 %。
 
-跟踪 zjwl57：功率 615 mW，电流 427 mA，阈值 69 %，样本 12 组，频率 34 kHz。 记录 zjwl57：超时 366 ms，总线 UART，样本 96 组，电压 3.1 V。 复核 zjwl57：时钟 194 MHz、总线 SPI、接口 CAN、温度 93 °C、阈值 59 %。 归档 zjwl57：步长 38 B；校验 0xD95C；阈值 88 %；样本 13 份；功率 670 mW；时钟 9 MHz。 样例 zjwl57：频率 729 kHz、电流 400 mA、样本 81 组、电压 3.5 V。
+跟踪 zjwl57：功率 615 mW，电流 427 mA，阈值 69 %，样本 12 组，频率 34 kHz。记录 zjwl57：超时 366 ms，总线 UART，样本 96 组，电压 3.1 V。复核 zjwl57：时钟 194 MHz、总线 SPI、接口 CAN、温度 93 °C、阈值 59 %。归档 zjwl57：步长 38 B；校验 0xD95C；阈值 88 %；样本 13 份；功率 670 mW；时钟 9 MHz。样例 zjwl57：频率 729 kHz、电流 400 mA、样本 81 组、电压 3.5 V。
 
 ### 关联阅读（rlkipj）
 
-- R06 对应新增页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
-- 同模块 R06 关联页（D18-new-004）：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
+- 对应新增页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 同模块关联页（D18-new-004）：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ### 引用来源与核验（rlkipj）
 
-记录 zjwl57：总线 PWM、频率 317 kHz、重试 5 次、偏移 0xAECD、超时 364 ms、掩码 0x3E26。 基线 zjwl57：校验 0x0A24、频率 251 kHz、功率 365 mW、重试 6 轮、总线 UART。 记录 zjwl57：总线 GPIO、偏移 0x5F18、重试 5 轮、功率 769 mW、接口 UART。 对照 zjwl57：偏移 0x01BA、超时 48 ms、接口 SPI、温度 57 °C、阈值 84 %。 提醒 zjwl57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试计划模板」记录不符以官方最新页面为准。 核对 zjwl57：记录 D18-inplace-01 的主题为「测试计划模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+记录 zjwl57：总线 PWM、频率 317 kHz、重试 5 次、偏移 0xAECD、超时 364 ms、掩码 0x3E26。基线 zjwl57：校验 0x0A24、频率 251 kHz、功率 365 mW、重试 6 轮、总线 UART。记录 zjwl57：总线 GPIO、偏移 0x5F18、重试 5 轮、功率 769 mW、接口 UART。对照 zjwl57：偏移 0x01BA、超时 48 ms、接口 SPI、温度 57 °C、阈值 84 %。提醒 zjwl57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试计划模板」记录不符以官方最新页面为准。核对 zjwl57：记录 D18-inplace-01 的主题为「测试计划模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代码评审清单合集](./r01-004-checklist-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[排错与复盘模板合集](./r01-006-debugging-template-retrospective.md)

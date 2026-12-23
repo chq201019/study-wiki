@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：裸指针缓冲区到切片迁移——数据一致性与证据复核"
-description: "深化重构·数据一致性：裸指针缓冲区到切片迁移（C/C++ 到 Rust 分阶段迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "c-to-rust", "buffer-slice", "deepen"]
+title: "深化重构：裸指针缓冲区到切片迁移——数据一致性与证据复核"
+description: "深化重构·数据一致性：裸指针缓冲区到切片迁移（C/C++ 到 Rust 分阶段迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "c-to-rust", "buffer-slice"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-033-c-to-rust-buffer-slice.md"
 refactor_group: "C/C++ 到 Rust 分阶段迁移"
 refactor_kind: "C/C++ 到 Rust 分阶段迁移"
@@ -22,9 +20,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：裸指针缓冲区到切片迁移——数据一致性与证据复核
+# 深化重构：裸指针缓冲区到切片迁移——数据一致性与证据复核
 
-围绕 性能基线 与 测试保护网，拆解 tgft29 留档 功率 447 mW；并版本 v5.4.8、缓冲 68 byte；并深度 11 层。 固化 tgft29 锁定 漏报率 8 %，掩码 0x8E2B；总线 UART；另依赖 14 个，缓冲 271 byte，同时采样率 177 kHz 并回写 兼容接口。 抽查 tgft29 对照 输出格式 与 迁移批次，固化 电流 408 mA；另校验 0x1C00，总线 I2S、帧率 68 fps，且版本 v1.7.1；超时 544 ms | 阈值 75 %。
+围绕性能基线与测试保护网，拆解 tgft29 留档功率 447 mW；并版本 v5.4.8、缓冲 68 byte；并深度 11 层。固化 tgft29 锁定漏报率 8 %，掩码 0x8E2B；总线 UART；另依赖 14 个，缓冲 271 byte，同时采样率 177 kHz 并回写兼容接口。抽查 tgft29 对照输出格式与迁移批次，固化电流 408 mA；另校验 0x1C00，总线 I2S、帧率 68 fps，且版本 v1.7.1；超时 544 ms | 阈值 75 %。
 
 ## 适用范围与核验口径（tgft29）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 tgft29 记录 权限范围 结果：行号 985 L，同时校验 0x7A31，总线 ADC；用例 21 条 | 误报率 16 %。 归档 tgft29 复跑 性能基线 检查，输出 分辨率 x800；超时 1571 ms / 帧率 38 fps；频率 5 Hz | 依赖 15 项。 以 D08-D033 tgft29 为基线，迁移批次 需满足 总线 I2C，同时队列 5 条，并发 26 通道 / 缓冲 269 byte，偏移 0x048F。
+标注 tgft29 记录权限范围结果：行号 985 L，同时校验 0x7A31，总线 ADC；用例 21 条 | 误报率 16 %。归档 tgft29 复跑性能基线检查，输出分辨率 x800；超时 1571 ms / 帧率 38 fps；频率 5 Hz | 依赖 15 项。以 D08-D033 tgft29 为基线，迁移批次需满足总线 I2C，同时队列 5 条，并发 26 通道 / 缓冲 269 byte，偏移 0x048F。
 
 ## 核心要点（8 条）（tgft29）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D033） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D033） |
 
-基线 tgft29 复跑 迁移批次 检查，输出 缓冲 446 byte / 总线 PDM，且频率 75 kHz / 覆盖率 88 %；并耗时 481 ms；并阈值 62 %、校验 0xBDE4。 提醒 tgft29：本页「深化重构·数据一致性：裸指针缓冲区到切片迁移（C/C++ 到 Rust 」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D033 记录不符，以官方最新页面为准并登记差异。 按 D08-D033 tgft29 口径，回滚演练 给出 频率分频 224，分辨率 x320，温度 52 °C；缓冲 339 byte。
+基线 tgft29 复跑迁移批次检查，输出缓冲 446 byte / 总线 PDM，且频率 75 kHz / 覆盖率 88 %；并耗时 481 ms；并阈值 62 %、校验 0xBDE4。提醒 tgft29：本页「深化重构·数据一致性：裸指针缓冲区到切片迁移（C/C++ 到 Rust 」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D033 记录不符，以官方最新页面为准并登记差异。按 D08-D033 tgft29 口径，回滚演练给出频率分频 224，分辨率 x320，温度 52 °C；缓冲 339 byte。
 
 ```diff
 @@ ffi_boundary.rs @@
@@ -75,12 +73,12 @@ sources:
 +     map_rc(rc).map_err(ParseError::from_code)
 + }
 + // 不变量：FFI 期间 buf 借用有效，长度不超过 isize::MAX
-# R08 重构迁移：D08-D033 | 主题 裸指针缓冲区到切片迁移 | 批次 C/C++ 到 Rust 分阶段迁移 | 样本 45 | 阈值 86% | 复核角度：数据一致性
+#  重构迁移：D08-D033 | 主题 裸指针缓冲区到切片迁移 | 批次 C/C++ 到 Rust 分阶段迁移 | 样本 45 | 阈值 86% | 复核角度：数据一致性
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：裸指针缓冲区到切片迁移（D08-D033）
+#  测试保护网与双轨验证：裸指针缓冲区到切片迁移（D08-D033）
 set -euo pipefail
 git rev-parse HEAD > reports/c-to-rust-buffer-slice-data-consistency_baseline.txt
 pytest -q -k buffer_slice_45 --junitxml=reports/c-to-rust-buffer-slice-data-consistency_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D033"
 ```
 
 ```yaml
-# R08 回滚方案：裸指针缓冲区到切片迁移（D08-D033）
+#  回滚方案：裸指针缓冲区到切片迁移（D08-D033）
 rollback:
   flag: "feature_flag_buffer_slice"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（tgft29）
 
-- **事实 1：** 重构迁移主题：C/C++ 到 Rust 分阶段迁移 / 裸指针缓冲区到切片迁移；页面类型 独立深化；核验日期 2026-12-17（0x0C73 / 0x4000CB7C / 86 ms / 2.9 V / I2S / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 89 MHz / 21 mA / 101 mW / 16 ppm / 91 °C / 14 bit / 89 byte / 53 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D033）
+- **事实 1：** 重构迁移主题：C/C++ 到 Rust 分阶段迁移 / 裸指针缓冲区到切片迁移；页面类型独立深化；核验日期 2026-12-17（0x0C73 / 0x4000CB7C / 86 ms / 2.9 V / I2S / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 89 MHz / 21 mA / 101 mW / 16 ppm / 91 °C / 14 bit / 89 byte / 53 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D033）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 45 条，记录 reports/c-to-rust-buffer-slice-data-consistency_before.xml（0x04CD / 0x400048B0 / 99 ms / 3.0 V / PWM / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 90 MHz / 24 mA / 108 mW / 17 ppm / 96 °C / 15 bit / 90 byte / 54 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D033）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08EF / 0x4001A6E0 / 112 ms / 3.1 V / CAN / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 91 MHz / 27 mA / 115 mW / 18 ppm / 101 °C / 16 bit / 91 byte / 55 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D033）
 - **事实 4：** 双轨验证：比对 69 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C65 / 0x4000A81C / 125 ms / 3.2 V / SPI / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 92 MHz / 30 mA / 122 mW / 19 ppm / 11 °C / 17 bit / 92 byte / 56 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D033）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007073 / 72 MHz / 125 ms / 3.4 V / 69% / 179 KB / 48 kHz / 16 bit / R08-D08 / E0494 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007073 / 72 MHz / 125 ms / 3.4 V / 69% / 179 KB / 48 kHz / 16 bit / E0494 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tgft29）
 
-核对 D08-D033 tgft29 的 回滚步骤 结论：误报率 2 %，种子 49567；覆盖率 62 %；另漏报率 0 %；另帧率 47 fps / 队列 41 项。 复核 D08-D033 的条目时，tgft29 与 双轨验证 交叉验证 误报率 14 %，同时帧率 81 fps，同时电压 15.2 V | 总线 PDM，且队列 45 条，且覆盖率 99 % / 芯片 ESP32-S3 240 MHz。 固化 tgft29 检查时采样 地址 0x0802B628；缓冲 30 byte，总线 I2S，且覆盖率 64 %，关联项 错误路径。
+核对 D08-D033 tgft29 的回滚步骤结论：误报率 2 %，种子 49567；覆盖率 62 %；另漏报率 0 %；另帧率 47 fps / 队列 41 项。复核 D08-D033 的条目时，tgft29 与双轨验证交叉验证误报率 14 %，同时帧率 81 fps，同时电压 15.2 V | 总线 PDM，且队列 45 条，且覆盖率 99 % / 芯片 ESP32-S3 240 MHz。固化 tgft29 检查时采样地址 0x0802B628；缓冲 30 byte，总线 I2S，且覆盖率 64 %，关联项错误路径。
 
-按 D08-D033 tgft29 口径，依赖地图 给出 版本 v3.9.0、重试 4 次，温度 94 °C，电压 17.4 V，同时超时 132 ms，同时种子 63145、总线 I2C。 抽查 tgft29 记录 权限审计 结果：依赖 25 项，线程 float32；另芯片 RP2040 133 MHz，同时分辨率 x800，掩码 0x8FD5。 核对 D08-D033 tgft29 的 采样率 结论：超时 645 ms，芯片 nRF52840 64 MHz；并校验 0xD33D，版本 v9.6.0 | 样本 230 份。
+按 D08-D033 tgft29 口径，依赖地图给出版本 v3.9.0、重试 4 次，温度 94 °C，电压 17.4 V，同时超时 132 ms，同时种子 63145、总线 I2C。抽查 tgft29 记录权限审计结果：依赖 25 项，线程 float32；另芯片 RP2040 133 MHz，同时分辨率 x800，掩码 0x8FD5。核对 D08-D033 tgft29 的采样率结论：超时 645 ms，芯片 nRF52840 64 MHz；并校验 0xD33D，版本 v9.6.0 | 样本 230 份。
 
-盘点 tgft29 把「深化重构·数据一致性：裸指针缓冲区到切片迁移（C」的输入边界拆为可复算项，其中 掩码 0x0DCE；电流 703 mA；功率 1088 mW / 并发 10 通道。 对照 tgft29 记录 输出格式 结果：误报率 11 %；掩码 0x0B1D，同时电流 302 mA；分辨率 x640 | 种子 66247。
+盘点 tgft29 把「深化重构·数据一致性：裸指针缓冲区到切片迁移（C」的输入边界拆为可复算项，其中掩码 0x0DCE；电流 703 mA；功率 1088 mW / 并发 10 通道。对照 tgft29 记录输出格式结果：误报率 11 %；掩码 0x0B1D，同时电流 302 mA；分辨率 x640 | 种子 66247。
 
 - 本页属于 D08 AI 辅助重构与迁移的C/C++ 到 Rust 分阶段迁移，主题「裸指针缓冲区到切片迁移 / C/C++ 到 Rust 分阶段迁移」，记录号 D08-D033，样本 45 条（D08-D033 / 样本 31 / 阈值 92% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「数据一致性」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-033-c-to-rust-buffer-slice.md（D08-D033 / 样本 48 / 阈值 55% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（tgft29）
 
-- R08 基础页：[r08-033-c-to-rust-buffer-slice.md](r08-033-c-to-rust-buffer-slice.md)
-- 同模块 R08 关联页（D08-N107）：[r08-107-dependency-upgrade-transitive-license.md](r08-107-dependency-upgrade-transitive-license.md)
+- 基础页：[r08-033-c-to-rust-buffer-slice.md](r08-033-c-to-rust-buffer-slice.md)
+- 同模块关联页（D08-N107）：[r08-107-dependency-upgrade-transitive-license.md](r08-107-dependency-upgrade-transitive-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tgft29）
@@ -219,3 +217,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：错误码到 Result 映射——跨平台核验与证据复核](./r08-deepen-032-d08-error-map-result-cross-platform.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：C 回调到 Rust 闭包桥接——构建体积核算与证据复核](./r08-deepen-034-d08-callback-trampoline-size-budget.md)

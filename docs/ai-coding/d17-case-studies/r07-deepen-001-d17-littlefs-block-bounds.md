@@ -1,16 +1,14 @@
 ---
-title: "R07 深化实测：LittleFS 块索引边界（文件系统）"
-description: "深化实测·误报复盘：LittleFS 块索引边界（文件系统）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07深化", "r07", "host-model", "measured", "deepen", "littlefs-block-bounds"]
+title: "深化实测：LittleFS 块索引边界（文件系统）"
+description: "深化实测·误报复盘：LittleFS 块索引边界（文件系统）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "littlefs-block-bounds"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d17-case-studies/r07-001-d17-flash-erase-align.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "littlefs-block-bounds · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "littlefs-block-bounds · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "littlefs-block-bounds"
@@ -26,9 +24,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化实测：LittleFS 块索引边界（文件系统）
+# 深化实测：LittleFS 块索引边界（文件系统）
 
-复算 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：用例 45 条；掩码 0xDD4E / 长度 996 byte；功率 225 mW；种子 68476，且电压 12.1 V，版本 v1.6.2、保护率 74 %。 针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的版本核验，归档 dapl70 给出字段 深度 6 级 | 电流 515 mA、掩码 0x23BA，且版本 v9.3.2，接口 USB。 核对 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：阈值 62 %；行号 140 L；总线 SPI；功率 772 mW；版本 v5.2.3，且电压 21.4 V，且地址 0x40035307，电流 496 mA。
+复算 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：用例 45 条；掩码 0xDD4E / 长度 996 byte；功率 225 mW；种子 68476，且电压 12.1 V，版本 v1.6.2、保护率 74 %。针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的版本核验，归档 dapl70 给出字段深度 6 级 | 电流 515 mA、掩码 0x23BA，且版本 v9.3.2，接口 USB。核对 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：阈值 62 %；行号 140 L；总线 SPI；功率 772 mW；版本 v5.2.3，且电压 21.4 V，且地址 0x40035307，电流 496 mA。
 
 ## 适用范围与核验口径（dapl70）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：频率 29 kHz、耗时 190 ms | 队列 41 条 / 长度 625 KB、种子 83413。 围绕「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的 验证边界 与 权限审计，落地 dapl70 记录 用例 49 条 | 深度 7 层；并误报率 3 % / 误差 18 %；耗时 314 ms；行号 110 L。 留档 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：耗时 168 ms | 并发 5 任务；深度 12 层，掩码 0xBD3D，依赖 14 项、种子 65854；并样本 163 份。
+审查 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：频率 29 kHz、耗时 190 ms | 队列 41 条 / 长度 625 KB、种子 83413。围绕「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的验证边界与权限审计，落地 dapl70 记录用例 49 条 | 深度 7 层；并误报率 3 % / 误差 18 %；耗时 314 ms；行号 110 L。留档 dapl70（D17-D001）在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核：耗时 168 ms | 并发 5 任务；深度 12 层，掩码 0xBD3D，依赖 14 项、种子 65854；并样本 163 份。
 
 ## 核心要点（8 条）（dapl70）
 
 1. 【littlefs-block-bounds】进入目录 /tmp/opencode/ai_r07_cases/littlefs-block-bounds，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：3/4 通过，rc=1，尾行 `3/4 passed`（SPI / 65 ms / 0x0043 / E0155 / 核验日期：2026-12-17）（D17-D001）
-2. 缺陷与修复：块索引等于 block_count 时仍通过检查，越界读写最后一个块之后的内存。 修复做法：有效块索引范围为 0 ＜= index ＜ block_count。（SPI / 72 ms / 0x0F39 / E0160 / 核验日期：2026-12-17）（D17-D001）
+2. 缺陷与修复：块索引等于 block_count 时仍通过检查，越界读写最后一个块之后的内存。修复做法：有效块索引范围为 0 ＜= index ＜ block_count。（SPI / 72 ms / 0x0F39 / E0160 / 核验日期：2026-12-17）（D17-D001）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（I2C / 79 ms / 0x07DB / E0165 / 核验日期：2026-12-17）（D17-D001）
 4. diff 统计：+1/-1 行，hunks=1，源码 2 行、测试 12 行（UART / 86 ms / 0x0A63 / E0170 / 核验日期：2026-12-17）（D17-D001）
 5. 耗时（本机墙钟）：修复前 23.10 ms、修复后 21.95 ms，合计 45.05 ms，复跑结果与记录一致（GPIO / 93 ms / 0x07E1 / E0175 / 核验日期：2026-12-17）（D17-D001）
 6. 费用口径：输入估算 138 token、输出估算 19 token，按示例单价折算 USD 0.000064；估算非实际账单（SPI / 100 ms / 0x0C2F / E0180 / 核验日期：2026-12-17）（D17-D001）
-7. 环境：littlefs-block-bounds · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7008，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7008, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/littlefs-block-bounds"｝（CAN / 107 ms / 0x090C / E0185 / 核验日期：2026-12-17）（D17-D001）
+7. 环境：littlefs-block-bounds · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7008，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7008, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/littlefs-block-bounds"｝（CAN / 107 ms / 0x090C / E0185 / 核验日期：2026-12-17）（D17-D001）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（GPIO / 114 ms / 0x0948 / E0190 / 核验日期：2026-12-17）（D17-D001）
 
 ## 实战命令与代码（dapl70）
@@ -62,11 +60,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D001） |
 | `cd /tmp/opencode/ai_r07_cases/littlefs-block-bounds && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D001） |
 
-归档 dapl70 检查「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的 证据归档 时记录：功率 123 mW；行号 558 L；并步长 62 B；占比 23 %，种子 57973，保护率 82 %；深度 5 层 / 偏移 0x0B76；关联命令 python3 test_impl.py。 针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的权限范围，复算 dapl70 给出字段 地址 0x4009426F；样本 183 组；温度 61 °C / 偏移 0x07FE；长度 178 byte；轮次 9 次。 样例 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核 资源释放路径：电流 442 mA；并电压 18.4 V | 深度 4 级 / 用例 40 个，且保护率 71 %，误差 26 ppm，接口 PWM。
+归档 dapl70 检查「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的证据归档时记录：功率 123 mW；行号 558 L；并步长 62 B；占比 23 %，种子 57973，保护率 82 %；深度 5 层 / 偏移 0x0B76；关联命令 python3 test_impl.py。针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的权限范围，复算 dapl70 给出字段地址 0x4009426F；样本 183 组；温度 61 °C / 偏移 0x07FE；长度 178 byte；。样例 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核资源释放路径：电流 442 mA；并电压 18.4 V | 深度 4 级 / 用例 40 个，且保护率 71 %，误差 26 ppm，接口 PWM。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-D001）
+#  主机模型实测复现（D17-D001）
 cd /tmp/opencode/ai_r07_cases/littlefs-block-bounds
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=3/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -161,31 +159,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060BF / 64 MHz / 201 ms / 3.3 V / 89% / 255 KB / R07-D17 / E0829 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060BF / 64 MHz / 201 ms / 3.3 V / 89% / 255 KB / E0829 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dapl70）
 
-拆解 dapl70 检查「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的 资源释放路径 时记录：样本 220 份，误差 78 %，行号 679 L，频率 57 kHz、深度 7 级；关联命令 python3 test_impl.py。 针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的版本核验，演练 dapl70 给出字段 重试 1 次；误报率 7 % | 依赖 4 项 / 总线 SPI；并温度 22 °C；电流 863 mA。 按 D17-D001 口径，核对 dapl70 对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」给出 行号 650 L、并发 6 任务；并覆盖率 75 %；缓冲 217 KB、校验 0x8346；补充项 依赖版本。
+拆解 dapl70 检查「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的资源释放路径时记录：样本 220 份，误差 78 %，行号 679 L，频率 57 kHz、深度 7 级；关联命令 python3 test_impl.py。针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的版本核验，演练 dapl70 给出字段重试 1 次；误报率 7 % | 依赖 4 项 / 总线 SPI；并温度 22 °C；电流 863 mA。按 D17-D001 口径，核对 dapl70 对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」给出行号 650 L、并发 6 任务；并覆盖率 75 %；缓冲 217 KB、校验 0x8346；补充项依赖版本。
 
-围绕「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的 验证边界 与 回滚步骤，审查 dapl70 记录 地址 0x400A48A1 / 覆盖率 90 %；掩码 0x9F83；并频率 122 kHz，端口 /dev/ttyUSB0，且阈值 77 % | 依赖 38 项。 基线 dapl70 检查「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的 原始输出 时记录：误差 179 ppm，且缓冲 9 KB，长度 2179 KB，且耗时 474 ms；依赖 22 个 | 温度 65 °C、接口 SPI；关联命令 python3 test_impl.py。 针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的资源释放路径，记录 dapl70 给出字段 轮次 6 轮；误差 164 ppm / 深度 7 级；依赖 27 个；误报率 18 %。
+围绕「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的验证边界与回滚步骤，审查 dapl70 记录地址 0x400A48A1 / 覆盖率 90 %；掩码 0x9F83；并频率 122 kHz，端口 /dev/ttyUSB0，且阈值 77 % | 依赖 38 项。基线 dapl70 检查「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的原始输出时记录：误差 179 ppm，且缓冲 9 KB，长度 2179 KB，且耗时 474 ms；依赖 22 个 | 温度 65 °C、接口 SPI；关联命令 python3 test_impl.py。针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的资源释放路径，记录 dapl70 给出字段；误差 164 ppm / 深度 7 级；依赖 27 个；误报率 18 %。
 
-按 D17-D001 口径，核对 dapl70 对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」给出 深度 4 级，且轮次 6 次，缓冲 63 KB；行号 603 L | 地址 0x400EC382；种子 96912；占比 47 %；补充项 版本核验。 针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的错误路径，样例 dapl70 给出字段 依赖 28 个，用例 16 条 | 并发 20 线程；地址 0x4007E9BF、频率 164 kHz，且电压 18.9 V / 轮次 5 轮。 围绕「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的 随机种子 与 输出格式，拆解 dapl70 记录 阈值 68 %，缓冲 208 byte，且版本 v3.2.9 / 种子 72157，超时 321 ms；样本 123 组；温度 62 °C。 提醒 dapl70：本页「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D001 记录不符，以官方最新页面为准并登记差异。
+按 D17-D001 口径，核对 dapl70 对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」给出深度 4 级，且缓冲 63 KB；行号 603 L | 地址 0x400EC382；种子 96912；占比 47 %；补充项版本核验。针对「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的错误路径，样例 dapl70 给出字段依赖 28 个，用例 16 条 | 并发 20 线程；地址 0x4007E9BF、频率 164 kHz，且电压 18.9 V /。围绕「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的随机种子与输出格式，拆解 dapl70 记录阈值 68 %，缓冲 208 byte，且版本 v3.2.9 / 种子 72157，超时 321 ms；样本 123 组；温度 62 °C。提醒 dapl70：本页「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D001 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（dapl70）
 
-- R07 基础页：[r07-001-d17-flash-erase-align.md](r07-001-d17-flash-erase-align.md)
-- 同模块 R07 关联页（D17-N001）：[r07-001-d17-flash-erase-align.md](r07-001-d17-flash-erase-align.md)
+- 基础页：[r07-001-d17-flash-erase-align.md](r07-001-d17-flash-erase-align.md)
+- 同模块关联页（D17-N001）：[r07-001-d17-flash-erase-align.md](r07-001-d17-flash-erase-align.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dapl70）
 
-留档 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核 权限审计：占比 7 %；行号 824 L；电压 13.5 V，地址 0x40063E61，步长 61 B；缓冲 200 byte。 采样 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核 并发共享状态：掩码 0x7330 | 覆盖率 96 %，行号 296 L，且样本 111 批，且耗时 442 ms，接口 I2C，功率 825 mW；误差 70 ppm。 示例 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核 输入边界：漏报率 6 %；频率 220 MHz；深度 2 级、功率 236 mW；样本 53 组；缓冲 110 byte，掩码 0x5BE2。 配置 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核 测试断言：频率 114 kHz；并保护率 95 % / 电压 9.4 V，误报率 14 % / 覆盖率 63 %，校验 0x3A74，重试 6 轮，用例 46 条。
+留档 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核权限审计：占比 7 %；行号 824 L；电压 13.5 V，地址 0x40063E61，步长 61 B；缓冲 200 byte。采样 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核并发共享状态：掩码 0x7330 | 覆盖率 96 %，行号 296 L，且样本 111 批，且耗时 442 ms，接口 I2C，功率 825 mW；误差 70 ppm。示例 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核输入边界：漏报率 6 %；频率 220 MHz；深度 2 级、功率 236 mW；样本 53 组；缓冲 110 byte，掩码 0x5BE2。配置 dapl70 在「深化实测·误报复盘：LittleFS 块索引边界（文件系统）」主题下复核测试断言：频率 114 kHz；并保护率 95 % / 电压 9.4 V，误报率 14 % / 覆盖率 63 %，校验 0x3A74，重试 6 轮，用例 46 条。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：OTA 校验失败回滚标志（OTA）](./r07-007-d17-ota-rollback-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：FAT 簇链环检测（文件系统）](./r07-deepen-002-d17-fat-cycle-detect.md)

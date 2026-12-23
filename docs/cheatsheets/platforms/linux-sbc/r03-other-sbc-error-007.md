@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（NVIDIA Jetson Nano/Orin Nano · R03-007）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误；适用 NVIDIA Jetson Nano/Orin Nano 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（NVIDIA Jetson Nano/Orin Nano）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误；适用 NVIDIA Jetson Nano/Orin Nano 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/other-sbc"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "other-sbc"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / NVIDIA Jetson Nano/Orin Nano / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（NVIDIA Jetson Nano/Orin Nano · R03-007）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（NVIDIA Jetson Nano/Orin Nano）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -49,8 +47,8 @@ sources:
 8. **SPI 模式/CPOL/CPHA 不匹配错误｜四类总线错误交叉区分**：同页还需区分 I2C：Jetson 40-pin 引脚编号按 BOARD/BCM 混用导致控制错引脚；UART：串口设备不存在（DT alias/驱动未加载）；CAN：ip link set can0 up 失败（收发器/时钟/中断引脚错）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 模式/CPOL/CPHA 不匹配错误｜定位命令与日志**：sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）；gpiodetect；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI 模式/CPOL/CPHA 不匹配错误｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **SPI 模式/CPOL/CPHA 不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 SPI 时钟过高或走线过长导致 CRC/数据错 是否仍存在、gpioget -c gpiochip0 17 参数是否变化，并对比修改前后寄存器/波形。
-12. **SPI 模式/CPOL/CPHA 不匹配错误｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档 与 BeagleBone Black（TI AM335x）System Reference Manual 与 P8/P9 Pinout；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **SPI 模式/CPOL/CPHA 不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 SPI 时钟过高或走线过长导致 CRC/数据错是否仍存在、gpioget -c gpiochip0 17 参数是否变化，并对比修改前后寄存器/波形。
+12. **SPI 模式/CPOL/CPHA 不匹配错误｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档与 BeagleBone Black（TI AM335x）System Reference Manual 与 P8/P9 Pinout；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
@@ -59,13 +57,13 @@ sources:
 | SPI 时钟过高或走线过长导致 CRC/数据错 | 地址/模式不匹配（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spidev_test 与日志；sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） | 先硬件接线/电平；BeagleBone P9 排针（46-pin，3.3V/5V/GND/GPIO/PWM/I2C/SPI） |
 | /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） | 电气/终端/上拉问题（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spidev 与日志；gpiodetect | 回读状态寄存器；Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） |
 | SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） | 时钟/波特率/位定时误差（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spi-core 与日志；gpioinfo | 重算时钟/位定时；I2C/SPI 排针复用引脚 |
-| SPI 引脚被其他外设占用（pinmux 冲突） | 标志未清/FIFO 溢出（SPI 模式/CPOL/CPHA 不匹配错误） | 查 DT spi 节点 与日志；gpioget -c gpiochip0 17 | 清标志后重测；SPI TFT（spidev + GPIO DC/RST） |
-| SPI 时钟过高或走线过长导致 CRC/数据错 | 引脚复用/驱动配置错（SPI 模式/CPOL/CPHA 不匹配错误） | 查 pinctrl spi 复用 与日志；gpioset -c gpiochip0 17=1 | 对照勘误与手册；BeagleBone P9 排针 SPI0/SPI1（按 SRM 与 config-pin） |
+| SPI 引脚被其他外设占用（pinmux 冲突） | 标志未清/FIFO 溢出（SPI 模式/CPOL/CPHA 不匹配错误） | 查 DT spi 节点与日志；gpioget -c gpiochip0 17 | 清标志后重测；SPI TFT（spidev + GPIO DC/RST） |
+| SPI 时钟过高或走线过长导致 CRC/数据错 | 引脚复用/驱动配置错（SPI 模式/CPOL/CPHA 不匹配错误） | 查 pinctrl spi 复用与日志；gpioset -c gpiochip0 17=1 | 对照勘误与手册；BeagleBone P9 排针 SPI0/SPI1（按 SRM 与 config-pin） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-007 · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · SPI · NVIDIA Jetson Nano/Orin Nano
+#  · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · SPI · NVIDIA Jetson Nano/Orin Nano
 # 主题: SPI 模式/CPOL/CPHA 不匹配错误
 ls /sys/class/spidev/
 spidev_test -D /dev/spidev0.0 -s 1000000
@@ -74,73 +72,73 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-007'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-围绕 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「SPI 模式/CPOL/CPHA 不匹配错误」，先在实板或仿真中测试 SPI 引脚被其他外设占用（pinmux 冲突），再对照 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「SPI 模式/CPOL/CPHA 不匹配错误」，先在实板或仿真中测试 SPI 引脚被其他外设占用（pinmux 冲突），再对照 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 时钟过高或走线过长导致 CRC/数据错。
 - /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用）。
 - SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）。
-- 复现边界：R03-007 的结论以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「SPI 模式/CPOL/CPHA 不匹配错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（NVIDIA Jetson Nano/Orin Nano）：围绕「SPI 模式/CPOL/CPHA 不匹配错误」在 SPI 引脚被其他外设占用（pinmux 冲突） 上搭建最小测试，记录 `gpiodetect` 的输出，并比对 `spi-core` 的读回值。
-- 任务 B：以 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） 作交叉比对，对照 `DT spi 节点` 与 `Jetson 40-pin SPI0/SPI1（jetson-io.py 设置 pinmux）` 比对波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） 作交叉比对，对照 `DT spi 节点` 与 `Jetson 40-pin SPI0/SPI1（jetson-io.py 设置 pinmux）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 17` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 NVIDIA Jetson Nano/Orin Nano｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 NVIDIA Jetson Nano/Orin Nano｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NVIDIA Jetson Nano/Orin Nano
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NVIDIA Jetson Nano/Orin Nano
 # 主题: SPI 模式/CPOL/CPHA 不匹配错误 | 总线: SPI | 焦点: SPI 引脚被其他外设占用（pinmux 冲突）
 gpiomon -c gpiochip0 17
 config-pin -q P9.12（BeagleBone）
 config-pin P9.12 gpio（BeagleBone）
 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（spidev + GPIO DC/RST）；Jetson 40-pin SPI0/SPI1（jetson-io.py 配置 pinmux） | SPI 引脚被其他外设占用（pinmux 冲突） / /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） 复用与电平核对 | R03-007-P001 |
-| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x3B；按 BeagleBone Black SRM 读回 | R03-007-R494 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T185 |
-| 错误注入与恢复 | /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） | 轮询超时 38 ms；清标志后重试并记录波形 | R03-007-E078 |
-| 复核命令与证据 | `gpioget -c gpiochip0 17` | NVIDIA Jetson Nano/Orin Nano；保留日志/抓包/寄存器读回 | R03-007-C103 |
+| 本页引脚组合 | SPI TFT（spidev + GPIO DC/RST）；Jetson 40-pin SPI0/SPI1（jetson-io.py 配置 pinmux） | SPI 引脚被其他外设占用（pinmux 冲突） / dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） 复用与电平核对 | |
+| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x3B；按 BeagleBone Black SRM 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） | 轮询超时 38 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioget -c gpiochip0 17` | NVIDIA Jetson Nano/Orin Nano；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：SPI TFT（spidev + GPIO DC/RST） → spidev → /dev/spidevX.Y 不存在（DT/overlay/jetson-io 未启用） → `gpioget -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-other-sbc-spi-3555；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x48 0xE0 0x39 0x33` | SPI 命令/回读字节比对 | R03-007-V781 |
-| V2 | `0x9F 0x54 0x5A 0xEB 0xAE` | SPI 命令/回读字节比对 | R03-007-V622 |
-| V3 | `0x9F 0x3D 0x90 0xCF 0x0C` | SPI 命令/回读字节比对 | R03-007-V452 |
-| V4 | `0x9F 0x8A 0x7F 0xEB 0x0A` | SPI 命令/回读字节比对 | R03-007-V829 |
-| V5 | `0x9F 0xD9 0xF4 0x29 0x3A` | SPI 命令/回读字节比对 | R03-007-V308 |
-| V6 | `0x9F 0x99 0x67 0x6D 0x2A` | SPI 命令/回读字节比对 | R03-007-V847 |
-| V7 | `0x9F 0xCA 0x84 0x45 0x0A` | SPI 命令/回读字节比对 | R03-007-V098 |
-| V8 | `0x9F 0x3A 0xE3 0x03 0x43` | SPI 命令/回读字节比对 | R03-007-V606 |
+| V1 | `0x9F 0x48 0xE0 0x39 0x33` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x54 0x5A 0xEB 0xAE` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x3D 0x90 0xCF 0x0C` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x8A 0x7F 0xEB 0x0A` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xD9 0xF4 0x29 0x3A` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x99 0x67 0x6D 0x2A` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xCA 0x84 0x45 0x0A` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x3A 0xE3 0x03 0x43` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3B; SPEED=200000; BITRATE=250k; SAMPLE=75; TIMEOUT_MS=38
-echo 'R03-007 spi other-sbc 631720'
+echo ' spi other-sbc 631720'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-007 spi other-sbc 631720'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-other-sbc-error-008.md)
-- [上一轮同类速查表 R02](./r02-other-sbc-error-007.md)
+- [相关速查表：（同系列同表型）](./r03-other-sbc-error-008.md)
+- [上一轮同类速查表](./r02-other-sbc-error-007.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查](./r03-other-sbc-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 错误码速查](./r03-other-sbc-error-008.md)

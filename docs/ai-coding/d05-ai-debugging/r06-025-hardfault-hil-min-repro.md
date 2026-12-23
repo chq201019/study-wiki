@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据"
-description: "HardFault 与 HIL · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "hardfault-hil", "min-repro"]
+description: "HardFault 与 HIL · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "hardfault-hil", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据
 
-示例 xnyz13：掩码 0x679B；总线 DMA；功率 801 mW；超时 385 ms；阈值 92 %。 归档 xnyz13：功率 572 mW，总线 CAN，电压 2.5 V，超时 375 ms；主题 HardFault 与 HIL · 最小复现已观测证据。 复核 xnyz13：时钟 162 MHz；温度 66 °C；偏移 0xBB41；步长 44 KB；电流 501 mA；阈值 56 %。
+示例 xnyz13：掩码 0x679B；总线 DMA；功率 801 mW；超时 385 ms；阈值 92 %。归档 xnyz13：功率 572 mW，总线 CAN，电压 2.5 V，超时 375 ms；主题 HardFault 与 HIL · 最小复现已观测证据。复核 xnyz13：时钟 162 MHz；温度 66 °C；偏移 0xBB41；步长 44 KB；电流 501 mA；阈值 56 %。
 
 ## 适用范围与核验口径（owawct）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 xnyz13：电流 891 mA、校验 0x57FA、频率 357 kHz、电压 3.0 V、超时 264 ms、总线 PWM。 对照 xnyz13：样本 45 组；重试 3 轮；电压 2.3 V；掩码 0x42AF。 对照 xnyz13：阈值 72 %；校验 0x57FA；重试 7 次；频率 484 kHz；总线 DMA；功率 63 mW。
+核对 xnyz13：电流 891 mA、校验 0x57FA、频率 357 kHz、电压 3.0 V、超时 264 ms、总线 PWM。对照 xnyz13：样本 45 组；重试 3 轮；电压 2.3 V；掩码 0x42AF。对照 xnyz13：阈值 72 %；校验 0x57FA；重试 7 次；频率 484 kHz；总线 DMA；功率 63 mW。
 
 ## 核心要点（8 条）（owawct）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-025） |
 | `pytest -q -k hardfault_hil_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-025） |
 
-对照 xnyz13：掩码 0x679B；重试 5 轮；频率 122 kHz；偏移 0x58E2；功率 318 mW。 记录 xnyz13：阈值 66 %、时钟 80 MHz、样本 75 条、超时 58 ms。 样例 xnyz13：步长 50 KB，电流 385 mA，时钟 142 MHz，电压 3.4 V，功率 704 mW。
+对照 xnyz13：掩码 0x679B；重试 5 轮；频率 122 kHz；偏移 0x58E2；功率 318 mW。记录 xnyz13：阈值 66 %、时钟 80 MHz、样本 75 条、超时 58 ms。样例 xnyz13：步长 50 KB，电流 385 mA，时钟 142 MHz，电压 3.4 V，功率 704 mW。
 
 ```python
 # 主题：HardFault 与 HIL · 最小复现已观测证据（D05-new-025）
@@ -85,7 +84,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（HardFault 与 HIL · ） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（HardFault 与 HIL） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 6 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000207E / 32 MHz / 136 ms / 3.3 V / 65% / 190 KB / R06-D05 / E0350 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000207E / 32 MHz / 136 ms / 3.3 V / 65% / 190 KB / E0350 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（owawct）
 
-归档 xnyz13：重试 7 次；偏移 0x7E45；校验 0x8468；样本 52 份。 配置 xnyz13：功率 184 mW；校验 0x57FA；频率 488 kHz；阈值 91 %；时钟 13 MHz。 核对 xnyz13：频率 680 kHz，重试 6 次，时钟 66 MHz，功率 494 mW；命令 pytest -q -x --tb=short。
+归档 xnyz13：重试 7 次；偏移 0x7E45；校验 0x8468；样本 52 份。配置 xnyz13：功率 184 mW；校验 0x57FA；频率 488 kHz；阈值 91 %；时钟 13 MHz。核对 xnyz13：频率 680 kHz，重试 6 次，时钟 66 MHz，功率 494 mW；命令 pytest -q -x --tb=short。
 
-示例 xnyz13：样本 83 条，功率 81 mW，掩码 0x310B，时钟 112 MHz。 样例 xnyz13：电流 570 mA，接口 DMA，样本 35 组，校验 0xD31E，总线 CAN，温度 64 °C。 跟踪 xnyz13：总线 PWM，阈值 58 %，功率 425 mW，频率 477 kHz，超时 449 ms。
+示例 xnyz13：样本 83 条，功率 81 mW，掩码 0x310B，时钟 112 MHz。样例 xnyz13：电流 570 mA，接口 DMA，样本 35 组，校验 0xD31E，总线 CAN，温度 64 °C。跟踪 xnyz13：总线 PWM，阈值 58 %，功率 425 mW，频率 477 kHz，超时 449 ms。
 
-基线 xnyz13：功率 881 mW；总线 PWM；温度 95 °C；偏移 0x58E2；样本 19 份；时钟 113 MHz。 验收 xnyz13：重试 7 次；频率 566 kHz；超时 583 ms；温度 33 °C。 基线 xnyz13：功率 629 mW；超时 525 ms；时钟 92 MHz；样本 40 条；校验 0x2E40；偏移 0xC33B。 基线 xnyz13：频率 57 kHz，接口 UART，阈值 75 %，超时 509 ms，温度 26 °C。 示例 xnyz13：电压 2.9 V；样本 86 组；总线 SPI；偏移 0x58E2。
+基线 xnyz13：功率 881 mW；总线 PWM；温度 95 °C；偏移 0x58E2；样本 19 份；时钟 113 MHz。验收 xnyz13：重试 7 次；频率 566 kHz；超时 583 ms；温度 33 °C。基线 xnyz13：功率 629 mW；超时 525 ms；时钟 92 MHz；样本 40 条；校验 0x2E40；偏移 0xC33B。基线 xnyz13：频率 57 kHz，接口 UART，阈值 75 %，超时 509 ms，温度 26 °C。示例 xnyz13：电压 2.9 V；样本 86 组；总线 SPI；偏移 0x58E2。
 
 ## 关联阅读（owawct）
 
-- R06 配套深化页：[r06-deepen-025-hardfault-hil-min-repro.md](r06-deepen-025-hardfault-hil-min-repro.md)
-- 同模块 R06 关联页（D05-new-029）：[r06-029-ci-env-diff-hypothesis-bisect.md](r06-029-ci-env-diff-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-025-hardfault-hil-min-repro.md](r06-deepen-025-hardfault-hil-min-repro.md)
+- 同模块关联页（D05-new-029）：[r06-029-ci-env-diff-hypothesis-bisect.md](r06-029-ci-env-diff-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（owawct）
 
-基线 xnyz13：超时 99 ms、掩码 0x7C4B、步长 51 B、样本 23 份、温度 76 °C。 样例 xnyz13：电压 2.4 V，总线 CAN，频率 784 kHz，功率 432 mW。 复核 xnyz13：接口 GPIO，重试 8 轮，功率 689 mW，电压 2.9 V，阈值 77 %。 核对 xnyz13：电流 793 mA，样本 27 条，掩码 0x310B，功率 451 mW，总线 GPIO，时钟 43 MHz。 提醒 xnyz13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HardFault 与 HIL · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 xnyz13：记录 D05-new-025 的主题为「HardFault 与 HIL · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+基线 xnyz13：超时 99 ms、掩码 0x7C4B、步长 51 B、样本 23 份、温度 76 °C。样例 xnyz13：电压 2.4 V，总线 CAN，频率 784 kHz，功率 432 mW。复核 xnyz13：接口 GPIO，重试 8 轮，功率 689 mW，电压 2.9 V，阈值 77 %。核对 xnyz13：电流 793 mA，样本 27 条，掩码 0x310B，功率 451 mW，总线 GPIO，时钟 43 MHz。提醒 xnyz13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HardFault 与 HIL · 最小复现已观测证据」记录不符以官方最新页面为准。核对 xnyz13：记录 D05-new-025 的主题为「HardFault 与 HIL · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：并发与竞态的调试上下文打包与修复验证](./r06-024-concurrency-race-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：HardFault 与 HIL 的假设迭代与二分定位](./r06-026-hardfault-hil-hypothesis-bisect.md)

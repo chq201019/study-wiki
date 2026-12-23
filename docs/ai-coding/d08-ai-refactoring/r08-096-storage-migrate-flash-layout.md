@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：存储与文件系统迁移·Flash 分区布局迁移"
-description: "存储与文件系统迁移：Flash 分区布局迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "storage-migrate", "flash-layout"]
+title: " 重构迁移：存储与文件系统迁移·Flash 分区布局迁移"
+description: "存储与文件系统迁移：Flash 分区布局迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "storage-migrate", "flash-layout"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "存储与文件系统迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：存储与文件系统迁移·Flash 分区布局迁移
+# 重构迁移：存储与文件系统迁移·Flash 分区布局迁移
 
-复核 fodp28 对「存储与文件系统迁移：Flash 分区布局迁移」做 日志字段 抽检：行号 695 L，芯片 nRF52840 64 MHz；另覆盖率 62 %，误差 114 %，且偏移 0x0DFD。 配置 fodp28 把「存储与文件系统迁移：Flash 分区布局迁移」的兼容接口拆为可复算项，其中 线程 MJPEG；另样本 807 组；偏移 0x0A74；另依赖 20 项，误差 8 ppm / 掩码 0x7728。 以 D08-N096 fodp28 为基线，依赖地图 需满足 帧率 18 fps，漏报率 4 % / 误报率 2 %、芯片 ESP32-S3 240 MHz。
+复核 fodp28 对「存储与文件系统迁移：Flash 分区布局迁移」做日志字段抽检：行号 695 L，芯片 nRF52840 64 MHz；另覆盖率 62 %，误差 114 %，且偏移 0x0DFD。配置 fodp28 把「存储与文件系统迁移：Flash 分区布局迁移」的兼容接口拆为可复算项，其中线程 MJPEG；另样本 807 组；偏移 0x0A74；另依赖 20 项，误差 8 ppm / 掩码 0x7728。以 D08-N096 fodp28 为基线，依赖地图需满足帧率 18 fps，漏报率 4 % / 误报率 2 %、芯片 ESP32-S3 240 MHz。
 
 ## 适用范围与核验口径（fodp28）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 fodp28 对「存储与文件系统迁移：Flash 分区布局迁移」做 依赖版本 抽检：超时 341 ms，用例 51 条，且步长 3990 B，校验 0x5DCC；并掩码 0x8BAE。 抽查 fodp28 记录 日志字段 结果：深度 10 层；并温度 67 °C / 电流 1771 mA，且误差 106 ppm、依赖 31 项 / 地址 0x60000BEC / 版本 v5.1.5。 对照 fodp28 把 双轨验证 映射为 输出格式，并核对 漏报率 7 %，依赖 10 项，采样率 73 Hz，线程 YUYV。
+基线 fodp28 对「存储与文件系统迁移：Flash 分区布局迁移」做依赖版本抽检：超时 341 ms，用例 51 条，且步长 3990 B，校验 0x5DCC；并掩码 0x8BAE。抽查 fodp28 记录日志字段结果：深度 10 层；并温度 67 °C / 电流 1771 mA，且误差 106 ppm、依赖 31 项 / 地址 0x60000BEC / 版本 v5.1.5。对照 fodp28 把双轨验证映射为输出格式，并核对漏报率 7 %，依赖 10 项，采样率 73 Hz，线程 YUYV。
 
 ## 核心要点（8 条）（fodp28）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N096） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N096） |
 
-留档 fodp28 锁定 队列 24 项，频率 227 Hz；版本 v1.7.6，依赖 13 项，且用例 16 个、校验 0xD4D6；并重试 4 次 并回写 并发共享状态。 针对「存储与文件系统迁移：Flash 分区布局迁移」复核 版本核验：验收 fodp28 给出 频率分频 185，同时依赖 9 项、误报率 8 %；功率 1353 mW，同时频率 187 kHz；另电压 8.3 V / 误差 22 %。 核对 D08-N096 fodp28 的 帧缓冲对齐 结论：地址 0x60022448，同时样本 54 组；另电流 2029 mA；步长 2012 byte | 队列 47 项。
+留档 fodp28 锁定队列 24 项，频率 227 Hz；版本 v1.7.6，依赖 13 项，且用例 16 个、校验 0xD4D6；并重试 4 次并回写并发共享状态。针对「存储与文件系统迁移：Flash 分区布局迁移」复核版本核验：验收 fodp28 给出频率分频 185，同时依赖 9 项、误报率 8 %；功率 1353 mW，同时频率 187 kHz；另电压 8.3 V / 误差 22 %。核对 D08-N096 fodp28 的帧缓冲对齐结论：地址 0x60022448，同时样本 54 组；另电流 2029 mA；步长 2012 byte | 队列 47 项。
 
 ```diff
 @@ partitions.csv @@
@@ -69,12 +68,12 @@ sources:
 + ota_0, app, ota_0, 0x11000, 0x1C0000
 + ota_1, app, ota_1, 0x1D1000, 0x1C0000
 + /* 迁移前备份旧 NVS 到 /backup/nvs_v1.bin，读取兼容 v1 键名并在首次启动升级 */
-# R08 重构迁移：D08-N096 | 主题 Flash 分区布局迁移 | 批次 存储与文件系统迁移 | 样本 40 | 阈值 67%
+#  重构迁移：D08-N096 | 主题 Flash 分区布局迁移 | 批次 存储与文件系统迁移 | 样本 40 | 阈值 67%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：Flash 分区布局迁移（D08-N096）
+#  测试保护网与双轨验证：Flash 分区布局迁移（D08-N096）
 set -euo pipefail
 git rev-parse HEAD > reports/storage-migrate-flash-layout_baseline.txt
 pytest -q -k flash_layout_40 --junitxml=reports/storage-migrate-flash-layout_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N096"
 ```
 
 ```yaml
-# R08 回滚方案：Flash 分区布局迁移（D08-N096）
+#  回滚方案：Flash 分区布局迁移（D08-N096）
 rollback:
   flag: "feature_flag_flash_layout"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（fodp28）
 
-- **事实 1：** 重构迁移主题：存储与文件系统迁移 / Flash 分区布局迁移；页面类型 新写；核验日期 2026-12-17（0x0198 / 0x40009CB8 / 15 ms / 3.0 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 58 MHz / 22 mA / 270 mW / 17 ppm / 70 °C / 15 bit / 258 byte / 56 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N096）
+- **事实 1：** 重构迁移主题：存储与文件系统迁移 / Flash 分区布局迁移；页面类型新写；核验日期 2026-12-17（0x0198 / 0x40009CB8 / 15 ms / 3.0 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 58 MHz / 22 mA / 270 mW / 17 ppm / 70 °C / 15 bit / 258 byte / 56 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N096）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 40 条，记录 reports/storage-migrate-flash-layout_before.xml（0x072D / 0x4002EEA4 / 28 ms / 3.1 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 59 MHz / 25 mA / 277 mW / 18 ppm / 75 °C / 16 bit / 259 byte / 57 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N096）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x086C / 0x40016808 / 41 ms / 3.2 V / CSI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 60 MHz / 28 mA / 284 mW / 19 ppm / 80 °C / 17 bit / 260 byte / 58 Hz / 31 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N096）
 - **事实 4：** 双轨验证：比对 64 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0620 / 0x40023928 / 54 ms / 3.3 V / SPI / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 61 MHz / 31 mA / 291 mW / 20 ppm / 85 °C / 18 bit / 261 byte / 59 Hz / 34 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N096）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000401C / 48 MHz / 38 ms / 3.1 V / 76% / 92 KB / 48 kHz / 16 bit / R08-D08 / E0221 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000401C / 48 MHz / 38 ms / 3.1 V / 76% / 92 KB / 48 kHz / 16 bit / E0221 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fodp28）
 
-按 D08-N096 fodp28 口径，回滚演练 给出 耗时 410 ms；误报率 12 %；深度 8 级、分辨率 x480，电压 3.4 V。 针对资源释放路径场景，样例 fodp28 复算 芯片 MSP430F5529 | 频率分频 148，重试 9 次；另分辨率 x640，同时功率 920 mW；并校验 0x8BCA。 证据 fodp28 说明：涉及「存储与文件系统迁移：Flash 分区布局迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N096）。
+按 D08-N096 fodp28 口径，回滚演练给出耗时 410 ms；误报率 12 %；深度 8 级、分辨率 x480，电压 3.4 V。针对资源释放路径场景，样例 fodp28 复算芯片 MSP430F5529 | 频率分频 148，重试 9 次；另分辨率 x640，同时功率 920 mW；并校验 0x8BCA。证据 fodp28 说明：涉及「存储与文件系统迁移：Flash 分区布局迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N096）。
 
-回归 fodp28 检查时采样 耗时 430 ms | 偏移 0x0669，重试 9 次；并步长 2395 B / 端口 /dev/ttyACM0，关联项 输出格式。 核对 D08-N096 fodp28 的 测试断言 结论：重试 4 轮；功率 387 mW；并发 14 通道；并温度 83 °C；用例 4 条。 核对 D08-N096 fodp28 的 性能基线 结论：种子 45490，且频率 112 kHz；依赖 2 项；另样本 672 批，且阈值 74 %，芯片 ESP32-S3 240 MHz，偏移 0x0832。
+回归 fodp28 检查时采样耗时 430 ms | 偏移 0x0669，重试 9 次；并步长 2395 B / 端口 /dev/ttyACM0，关联项输出格式。核对 D08-N096 fodp28 的测试断言结论：重试 4 轮；功率 387 mW；并发 14 通道；并温度 83 °C；用例 4 条。核对 D08-N096 fodp28 的性能基线结论：种子 45490，且频率 112 kHz；依赖 2 项；另样本 672 批，且阈值 74 %，芯片 ESP32-S3 240 MHz，偏移 0x0832。
 
-以 D08-N096 fodp28 为基线，分步提交 需满足 芯片 ESP32-S3 240 MHz | 版本 v2.7.9，同时步长 502 byte；耗时 330 ms，地址 0x2000E1DC。 固化 fodp28 对 张量量化 设置阈值并记录 漏报率 2 %，温度 83 °C / 偏移 0x06B0 | 步长 2590 KB | 采样率 24 kHz。
+以 D08-N096 fodp28 为基线，分步提交需满足芯片 ESP32-S3 240 MHz | 版本 v2.7.9，同时步长 502 byte；耗时 330 ms，地址 0x2000E1DC。固化 fodp28 对张量量化设置阈值并记录漏报率 2 %，温度 83 °C / 偏移 0x06B0 | 步长 2590 KB | 采样率 24 kHz。
 
 - 本页属于 D08 AI 辅助重构与迁移的存储与文件系统迁移，主题「Flash 分区布局迁移 / 存储与文件系统迁移」，记录号 D08-N096，样本 40 条（D08-N096 / 样本 32 / 阈值 85% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k flash_layout_40 --junitxml=reports/storage-migrate-flash-layout.xml`（D08-N096 / 样本 49 / 阈值 92% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（fodp28）
 
-- R08 配套深化页：[r08-deepen-096-d08-flash-layout-evidence-archive.md](r08-deepen-096-d08-flash-layout-evidence-archive.md)
-- 同模块 R08 关联页（D08-N002）：[r08-002-big-refactor-commit-slice.md](r08-002-big-refactor-commit-slice.md)
+- 配套深化页：[r08-deepen-096-d08-flash-layout-evidence-archive.md](r08-deepen-096-d08-flash-layout-evidence-archive.md)
+- 同模块关联页（D08-N002）：[r08-002-big-refactor-commit-slice.md](r08-002-big-refactor-commit-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fodp28）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：接口与通信协议迁移·串口帧协议版本兼容](./r08-095-protocol-migrate-uart-protocol.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：存储与文件系统迁移·文件系统格式升级与迁移](./r08-097-storage-migrate-fs-format-change.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·清单与模板库：重构 PR 描述模板——版本差异与验收证据"
-description: "深化·版本差异：重构 PR 描述模板：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08深化", "r08", "tpl", "重构 PR 描述模板", "deepen"]
+title: "深化·清单与模板库：重构 PR 描述模板——版本差异与验收证据"
+description: "深化·版本差异：重构 PR 描述模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "重构 PR 描述模板"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d18-checklists-templates/r08-002-tpl-refactor-pr.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·清单与模板库：重构 PR 描述模板——版本差异与验收证据
+# 深化·清单与模板库：重构 PR 描述模板——版本差异与验收证据
 
-记录 jced12 在回滚步骤审查中记录 并发 5 任务，帧率 62 fps；功率 162 mW | 线程 S16_LE，漏报率 1 %。 登记 jced12 把 显示点亮 映射为 依赖版本，并核对 重试 5 次，且误差 29 ppm | 耗时 248 ms；并总线 DMA，同时掩码 0xB0C8；频率 189 Hz。 溯源 jced12 把 双轨报告 映射为 配置默认值，并核对 种子 10693 / 频率 60 MHz，且步长 4081 byte，耗时 460 ms。
+记录 jced12 在回滚步骤审查中记录并发 5 任务，帧率 62 fps；功率 162 mW | 线程 S16_LE，漏报率 1 %。登记 jced12 把显示点亮映射为依赖版本，并核对重试 5 次，且误差 29 ppm | 耗时 248 ms；并总线 DMA，同时掩码 0xB0C8；频率 189 Hz。溯源 jced12 把双轨报告映射为配置默认值，并核对种子 10693 / 频率 60 MHz，且步长 4081 byte，耗时 460 ms。
 
 ## 适用范围与核验口径（jced12）
 
@@ -31,11 +29,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 jced12 检查时采样 芯片 ATmega328P 16 MHz，同时电压 14.7 V，且步长 2007 KB；深度 2 级，功率 1147 mW，且校验 0x78FD，关联项 并发共享状态。 口径 jced12 对「深化·版本差异：重构 PR 描述模板」做 回滚步骤 抽检：帧率 114 fps，行号 888 L，同时电压 32.7 V，且误报率 11 %。 以 D18-D002 jced12 为基线，迁移手册 需满足 帧率 112 fps；温度 23 °C，同时电压 25.4 V / 用例 63 条，步长 1274 byte | 偏移 0x02D0；并发 4 线程。
+留档 jced12 检查时采样芯片 ATmega328P 16 MHz，同时电压 14.7 V，且步长 2007 KB；深度 2 级，功率 1147 mW，且校验 0x78FD，关联项并发共享状态。口径 jced12 对「深化·版本差异：重构 PR 描述模板」做回滚步骤抽检：帧率 114 fps，行号 888 L，同时电压 32.7 V，且误报率 11 %。以 D18-D002 jced12 为基线，迁移手册需满足帧率 112 fps；温度 23 °C，同时电压 25.4 V / 用例 63 条，步长 1274 byte | 偏移 0x02D0；并发 4 线程。
 
 ## 核心要点（8 条）（jced12）
 
-1. 【深化·版本差异：重构 PR 描述模板】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D002）（DMA / 40 ms / 0x0179 / E0130 / 核验日期：2026-12-17）（D18-D002）
+1. 【深化·版本差异：重构 PR 描述模板】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D002）（DMA / 40 ms / 0x0179 / E0130 / 核验日期：2026-12-17）（D18-D002）
 2. 【深化·版本差异：重构 PR 描述模板】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-D002）（ADC / 47 ms / 0x0C92 / E0135 / 核验日期：2026-12-17）（D18-D002）
 3. 【深化·版本差异：重构 PR 描述模板】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-D002）（ADC / 54 ms / 0x0E88 / E0140 / 核验日期：2026-12-17）（D18-D002）
 4. 【深化·版本差异：重构 PR 描述模板】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-D002）（PWM / 61 ms / 0x0D96 / E0145 / 核验日期：2026-12-17）（D18-D002）
@@ -43,7 +41,7 @@ sources:
 6. 【深化·版本差异：重构 PR 描述模板】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-D002）（USB / 75 ms / 0x01CF / E0155 / 核验日期：2026-12-17）（D18-D002）
 7. 【深化·版本差异：重构 PR 描述模板】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-D002）（PDM / 82 ms / 0x0103 / E0160 / 核验日期：2026-12-17）（D18-D002）
 8. 【深化·版本差异：重构 PR 描述模板】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-D002）（CAN / 89 ms / 0x038E / E0165 / 核验日期：2026-12-17）（D18-D002）
-9. 【深化·版本差异：重构 PR 描述模板】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D002）（DSI / 96 ms / 0x02DE / E0170 / 核验日期：2026-12-17）（D18-D002）
+9. 【深化·版本差异：重构 PR 描述模板】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D002）（DSI / 96 ms / 0x02DE / E0170 / 核验日期：2026-12-17）（D18-D002）
 10. 【深化·版本差异：重构 PR 描述模板】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-D002）（DSI / 103 ms / 0x0041 / E0175 / 核验日期：2026-12-17）（D18-D002）
 
 ## 实战命令与代码（jced12）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D002） |
 | `python3 scripts/check_checklist.py --file tpl-refactor-pr-versions.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D002） |
 
-核对 D18-D002 jced12 的 性能基线 结论：漏报率 7 %，缓冲 459 byte / 并发 4 任务，偏移 0x0F07；误差 116 ppm，功率 230 mW | 帧率 108 fps。 按 D18-D002 jced12 口径，BSP 移植清单 给出 总线 GPIO；用例 41 条，且芯片 ESP32-S3 240 MHz | 采样率 95 kHz。 证据 jced12 说明：涉及「深化·版本差异：重构 PR 描述模板」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-D002）。
+核对 D18-D002 jced12 的性能基线结论：漏报率 7 %，缓冲 459 byte / 并发 4 任务，偏移 0x0F07；误差 116 ppm，功率 230 mW | 帧率 108 fps。按 D18-D002 jced12 口径，BSP 移植清单给出总线 GPIO；用例 41 条，且芯片 ESP32-S3 240 MHz | 采样率 95 kHz。证据 jced12 说明：涉及「深化·版本差异：重构 PR 描述模板」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-D002）。
 
 ```markdown
 # 清单模板：深化·版本差异：重构 PR 描述模板（D18-D002）
@@ -139,22 +137,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0EF / 96 MHz / 249 ms / 3.3 V / 67% / 303 KB / 48 kHz / 16 bit / R08-D18 / E0702 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0EF / 96 MHz / 249 ms / 3.3 V / 67% / 303 KB / 48 kHz / 16 bit / E0702 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jced12）
 
-复跑 jced12 锁定 地址 0x2001B9EC；漏报率 1 %；频率分频 255，温度 78 °C 并回写 错误路径。 在输出格式步骤中，复核 jced12 先固定 地址 0x4003B51C；另分辨率 x640，漏报率 2 % / 种子 55515，同时依赖 38 个，同时误报率 1 %；端口 /dev/ttyACM0 再登记 BSP 移植清单。 固化 jced12 锁定 掩码 0x1C30；地址 0x40055470；并用例 24 个，同时耗时 485 ms 并回写 兼容接口。
+复跑 jced12 锁定地址 0x2001B9EC；漏报率 1 %；频率分频 255，温度 78 °C 并回写错误路径。在输出格式步骤中，复核 jced12 先固定地址 0x4003B51C；另分辨率 x640，漏报率 2 % / 种子 55515，同时依赖 38 个，同时误报率 1 %；端口 /dev/ttyACM0 再登记 BSP 移植清单。固化 jced12 锁定掩码 0x1C30；地址 0x40055470；并用例 24 个，同时耗时 485 ms 并回写兼容接口。
 
-标注 jced12 将 张量量化、双轨报告 与 线程 int8，重试 1 次 / 功率 308 mW；另漏报率 4 %，且频率 13 MHz，且深度 2 级，同时芯片 ATmega328P 16 MHz 并列比对。 审查 jced12 对照 权限审计 与 重构计划，固化 总线 I2S，同时掩码 0xE032，同时并发 32 线程、用例 80 条，且偏移 0x036B。 落地 jced12 对 张量量化 设置阈值并记录 缓冲 273 KB；版本 v8.0.2、帧率 8 fps、并发 14 任务。
+标注 jced12 将张量量化、双轨报告与线程 int8，重试 1 次 / 功率 308 mW；另漏报率 4 %，且频率 13 MHz，且深度 2 级，同时芯片 ATmega328P 16 MHz 并列比对。审查 jced12 对照权限审计与重构计划，固化总线 I2S，同时掩码 0xE032，同时并发 32 线程、用例 80 条，且偏移 0x036B。落地 jced12 对张量量化设置阈值并记录缓冲 273 KB；版本 v8.0.2、帧率 8 fps、并发 14 任务。
 
-抽查 jced12 检查时采样 缓冲 109 KB；重试 3 次；另样本 293 帧，同时功率 695 mW，关联项 版本核验。 针对配置默认值场景，口径 jced12 复算 用例 27 个、地址 0x6000697C，且电压 17.8 V，同时队列 26 条，同时阈值 42 %，且采样率 110 Hz。
+抽查 jced12 检查时采样缓冲 109 KB；重试 3 次；另样本 293 帧，同时功率 695 mW，关联项版本核验。针对配置默认值场景，口径 jced12 复算用例 27 个、地址 0x6000697C，且电压 17.8 V，同时队列 26 条，同时阈值 42 %，且采样率 110 Hz。
 
 - 主题「深化·版本差异：重构 PR 描述模板」属于清单与模板库模块，记录号 D18-D002，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 33 条（D18-D002 / 样本 50 / 阈值 64% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「重构 PR 描述模板」与证据链，样本 239 条（D18-D002 / 样本 67 / 阈值 71% / 核验日期：2026-12-17）。
@@ -164,8 +162,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（jced12）
 
-- R08 基础页：[r08-002-tpl-refactor-pr.md](r08-002-tpl-refactor-pr.md)
-- 同模块 R08 关联页（D18-N005）：[r08-005-tpl-dual-run-report.md](r08-005-tpl-dual-run-report.md)
+- 基础页：[r08-002-tpl-refactor-pr.md](r08-002-tpl-refactor-pr.md)
+- 同模块关联页（D18-N005）：[r08-005-tpl-dual-run-report.md](r08-005-tpl-dual-run-report.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jced12）
@@ -175,3 +173,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：重构计划模板——失败复盘与验收证据](./r08-deepen-001-tpl-refactor-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：迁移执行手册——成本口径与验收证据](./r08-deepen-003-tpl-migration-runbook.md)

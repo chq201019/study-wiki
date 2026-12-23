@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-C3 ↔ STC8 工具链命令速查表：目标芯片/板级选择（ESP32-C3 ↔ STC8 · R02-007）"
-description: "ESP32-C3 ↔ STC8 工具链命令速查表：目标芯片/板级选择；适用 ESP32-C3 ↔ STC8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-C3 ↔ STC8 工具链命令速查表：目标芯片/板级选择（ESP32-C3 ↔ STC8）"
+description: "ESP32-C3 ↔ STC8 工具链命令速查表：目标芯片/板级选择；适用 ESP32-C3 ↔ STC8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-api"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ STC8 / ESP32-C3 ↔ STC8 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "STC-ISP v6.9x 下载与 USB 下载说明"
 ---
 
-# 跨平台 API 对照｜ESP32-C3 ↔ STC8 工具链命令速查表：目标芯片/板级选择（ESP32-C3 ↔ STC8 · R02-007）
+# 跨平台 API 对照｜ESP32-C3 ↔ STC8 工具链命令速查表：目标芯片/板级选择（ESP32-C3 ↔ STC8）
 
-> **适用型号/版本**：ESP32-C3 ↔ STC8（代表：ESP32-C3 ↔ STC8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：ESP32-C3 ↔ STC8（代表：ESP32-C3 ↔ STC8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **目标芯片/板级选择｜日志、串口与错误定位**：idf.py -p /dev/ttyACM0 flash monitor；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **目标芯片/板级选择 / 固件校验、熔丝/选项与回读**：量产签核前复核 openocd -f board/esp32c3-builtin.cfg 的校验/回读选项；E (xxx) gpio: gpio_set_level: GPIO output not enabled 典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令 · 目标芯片/板级选择**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设定需按 TRM 设置；STC8：Idle（CPU 停、外设运行）；Power-down（掉电模式，外设时钟可关闭，支持外部中断/定时器/看门狗/LVD 唤醒）；STC8H 支持更多低功耗外设与 USB 唤醒（按型号）；可关闭未用外设时钟降低功耗；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 idf.py -p /dev/ttyACM0 flash monitor 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移与复现构建（目标芯片/板级选择）**：本表为跨平台对照，涉及 ESP32-C3 与 STC8 两侧； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **目标芯片/板级选择｜来源与核验**：核验日期 2026-12-16；参照 STC-ISP v6.9x 下载与 USB 下载说明 与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **迁移与复现构建（目标芯片/板级选择）**：本表为跨平台对照，涉及 ESP32-C3 与 STC8 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **目标芯片/板级选择｜来源与核验**：核验日期 2026-12-16；参照 STC-ISP v6.9x 下载与 USB 下载说明与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（目标芯片/板级选择） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 | R02-007 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 构建/编译（目标芯片/板级选择） | `idf.py build` | ESP-IDF v5.5.x（按本篇版本） | R02-007 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 烧录/下载（目标芯片/板级选择） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本表版本） | R02-007 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 调试/寄存器查看（目标芯片/板级选择） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本表版本） | R02-007 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
-| 日志/产物核验（目标芯片/板级选择） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x（按本篇版本） | R02-007 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 版本/环境核对（目标芯片/板级选择） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 构建/编译（目标芯片/板级选择） | `idf.py build` | ESP-IDF v5.5.x（按本篇版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 烧录/下载（目标芯片/板级选择） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本表版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 调试/寄存器查看（目标芯片/板级选择） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本表版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
+| 日志/产物核验（目标芯片/板级选择） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x（按本篇版本） | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# ESP32-C3 · 工具链命令 · 目标芯片/板级选择（R02-007）
+# ESP32-C3 · 工具链命令 · 目标芯片/板级选择（）
 # 适用: ESP32-C3 ↔ STC8 | SDK: ESP-IDF v5.5.x / arduino-esp32 3.3.x | 核验: 2026-12-16
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
@@ -77,7 +75,7 @@ idf.py --version
 ### STC8 侧片段
 
 ```bash
-# STC8 · 工具链命令 · 目标芯片/板级选择（R02-007）
+# STC8 · 工具链命令 · 目标芯片/板级选择（）
 # 适用: ESP32-C3 ↔ STC8 | SDK: STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 | 核验: 2026-12-16
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
@@ -87,35 +85,35 @@ stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
 
 ## 使用与核验建议
 
-围绕 ESP32-C3 ↔ STC8 的「目标芯片/板级选择」，先在实板或仿真中复验 sdcc -mmcs51 --model-large -o firmware.ihx main.c，再对照 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32-C3 与 STC8 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-C3 ↔ STC8 的「目标芯片/板级选择」，先在实板或仿真中复验 sdcc -mmcs51 --model-large -o firmware.ihx main.c，再对照 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32-C3 与 STC8 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - E (xxx) gpio: gpio_set_level: GPIO output not enabled。
 - E (xxx) ledc: ledc_set_duty: channel not configured。
 - E (xxx) rmt: no free RMT TX channel。
-- 复现边界：R02-007 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 STC8 两侧；迁移前先复核本表「目标芯片/板级选择」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ STC8）：围绕「目标芯片/板级选择」在 sdcc -mmcs51 --model-large -o firmware.ihx main.c 上搭建最小测试，记录 `packihx firmware.ihx > firmware.hex` 的输出，并复核 `ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX` 的读回值。
-- 任务 B：以 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 作交叉复核，对照 `TH0/TL0` 与 `RTC WDT` 复核周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex 作交叉复核，对照 `TH0/TL0` 与 `RTC WDT` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_TIMEOUT（RTC 唤醒源未使能）」边界场景，按本篇定位步骤排查并用 `stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ STC8｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ STC8｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | ESP32-C3 ↔ STC8 | ESP32-C3 ↔ STC8
+#  复核命令单 | ESP32-C3 ↔ STC8 | ESP32-C3 ↔ STC8
 # 主题: 目标芯片/板级选择 | 焦点: sdcc -mmcs51 --model-large -o firmware.ihx main.c
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
 idf.py --version
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -134,4 +132,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-cross-api-toolchain-008.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-toolchain-008.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32-C3 ↔ 经典 8051 工具链命令速查表：SDK 安装与版本](./r02-cross-api-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查](./r02-cross-api-toolchain-008.md)

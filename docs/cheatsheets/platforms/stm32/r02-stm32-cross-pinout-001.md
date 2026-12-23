@@ -1,18 +1,16 @@
 ---
-title: "STM32 跨系列｜STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F1 ↔ STM32F4 · R02-001）"
-description: "STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉；适用 STM32F1 ↔ STM32F4 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32 跨系列｜STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F1 ↔ STM32F4）"
+description: "STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉；适用 STM32F1 ↔ STM32F4 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-cross"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ STM32F4 / STM32F1 ↔ STM32F4 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
 ---
 
-# STM32 跨系列｜STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F1 ↔ STM32F4 · R02-001）
+# STM32 跨系列｜STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（STM32F1 ↔ STM32F4）
 
-> **适用型号/版本**：STM32F1 ↔ STM32F4（代表：STM32F1 ↔ STM32F4）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32F1 ↔ STM32F4（代表：STM32F1 ↔ STM32F4）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：WS2812（TIM2_CH3 + DMA）、电机驱动（TIM1_CH1/CH1N PA8/PA7 互补）、ADC 光敏（PA1 ADC123_IN1） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 STM32F1：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：STM32F1：Sleep / Stop / Standby；Stop 模式主时钟停、1.8 V 域保持，EXTI 唤醒；Standby 最低功耗，退出复位；PWR_CR 的 PDDS/LPDS 控制进入方式，需清 PWR_CSR 标志；STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；低功耗唤醒引脚需来自 RCC_CSR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（STM32G4 ↔ STM32H7、STM32F1 ↔ STM32G0）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用排查**：本篇为跨平台对照，涉及 STM32F1 与 STM32F4 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用排查**：本篇为跨平台对照，涉及 STM32F1 与 STM32F4 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；依据 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F1 ↔ STM32F4 · R02-001
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F1 ↔ STM32F4 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） */
 #include "stm32f1xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F1 ↔ STM32F4 · R02-001
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F1 ↔ STM32F4 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -99,7 +97,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F1 ↔ STM32F4（STM32F1 ↔ STM32F4）的「GPIO 输入输出与上下拉」时，把 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） 作为入口、PA13/PA14（SWDIO/SWCLK） 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 STM32F1 与 STM32F4 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F1 ↔ STM32F4（STM32F1 ↔ STM32F4）的「GPIO 输入输出与上下拉」时，把 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） 作为入口、PA13/PA14（SWDIO/SWCLK） 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 STM32F1 与 STM32F4 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,21 +111,21 @@ void r02_gpio_init(void) {
 
 - 本页为跨平台对照，涉及 STM32F1 与 STM32F4 两侧；迁移前先比对本表「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32F1 ↔ STM32F4）：围绕「GPIO 输入输出与上下拉」在 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并查验 `GPIOx_AFRL/AFRH（F4/G4/H7/L4/G0）` 的读回值。
-- 任务 B：以 PA13/PA14（SWDIO/SWCLK） 作交叉复核，对照 `TIM2_SR` 与 `EXTI2` 复核周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 PA13/PA14（SWDIO/SWCLK） 作交叉复核，对照 `TIM2_SR` 与 `EXTI2` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「RCC 外设时钟未使能，寄存器写入无效」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F1 ↔ STM32F4｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ STM32F4｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32F1 ↔ STM32F4 | STM32F1 ↔ STM32F4
+#  复核命令单 | STM32F1 ↔ STM32F4 | STM32F1 ↔ STM32F4
 # 主题: GPIO 输入输出与上下拉 | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM1_CH1N）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -146,4 +144,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-cross-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-cross-pinout-002.md)
+
+---
+
+**上一篇**：[STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 A](./r02-stm32-cross-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 跨系列｜STM32F1 ↔ STM32G4 引脚映射速查表：中断引脚与边沿触发映射（](./r02-stm32-cross-pinout-002.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：团队配额池与分配：CoAP/Thread R05 实战——审计证据、合规与许可"
-description: "审计证据、合规与许可：围绕「团队配额池与分配：CoAP/Thread R05 实战」补充 CoAP 与 Thread/Matter 入网 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "深化", "r05-独立深化", "coap-thread", "topic/coap", "topic/thread"]
+title: "深化：团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可"
+description: "审计证据、合规与许可：围绕「团队配额池与分配：CoAP/Thread 实战」补充 CoAP 与 Thread/Matter 入网场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d12-cost-quota/r05-006-quota-pool-team.md"
 sources:
   - "RFC 7252 CoAP · https://www.rfc-editor.org/rfc/rfc7252.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,16 +15,16 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：团队配额池与分配：CoAP/Thread R05 实战——审计证据、合规与许可
+# 团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可
 
-「深化：团队配额池与分配：CoAP/Thread R05 实战——审计证据、合规与许可」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-deepen-006）。 本页按 审计证据、合规与许可 组织：验收命令为 `python3 tools/quota_admin.py show --team fw`，通过标准为「配额分配有依据」，核验日期 2026-12-16；算例口径 种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。
+「深化：团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-deepen-006）。本页按审计证据、合规与许可组织：验收命令为 `python3 tools/quota_admin.py show --team fw`，通过标准为「配额分配有依据」，核验日期 2026-12-16；算例口径种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。
 
 ## 对象、参数与验收锚点：深化：团队配额池与分配：CoAP…（D12-deepen-006）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | CoAP 与 Thread/Matter 入网 · 记录 D12-deepen-006 |
-| 主题焦点 | 审计证据、合规与许可：围绕「团队配额池与分配：CoAP/Thread R05 实战」补充 CoAP 与 Thread/Matter 入网 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D12-deepen-006 |
+| 主题焦点 | 审计证据、合规与许可：围绕「团队配额池与分配：CoAP/Thread 实战」补充 CoAP 与 Thread/Matter 入网场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D12-deepen-006 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D12-deepen-006 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D12-deepen-006 |
 | 主验证命令 | `python3 tools/quota_admin.py show --team fw` · 记录 D12-deepen-006 |
@@ -58,39 +56,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D12-deepen-006）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D12-deepen-006）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D12-deepen-006）
-- **事实 9：** 为网络固件团队分配模型/工具配额并回收闲置额度：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D12-deepen-006）
+- **事实 9：** 为网络固件团队分配模型/工具配额并回收闲置额度：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D12-deepen-006）
 - **事实 10：** 种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）（D12-deepen-006）
 
 ## 适用场景与风险边界：深化：团队配额池与分配：CoAP…（D12-deepen-006）
 
-页面 D12-deepen-006 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网 的 审计证据、合规与许可，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。（记录 S2730-6664/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2730-6664/2）
+页面 D12-deepen-006 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网的审计证据、合规与许可，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。（记录 S2730-6664/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S2730-6664/2）
 
-现场记录要点：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；填写时附上 D12-deepen-006 与编号 S2730-6664。 工作底稿里应保留这一条：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（D12-deepen-006 / S2730-6664）（补充：见「深化：团队配额池与分配：CoAP/Thread R05 实战——审计证据、合规与许可」）。 在 D12-deepen-006 的证据表中补一行：典型故障现象：ot-ctl state 一直是 detached（编号 S2730-6664）。
+现场记录要点：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；填写时附上 D12-deepen-006 与编号 S2730-6664。工作底稿里应保留这一条：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（D12-deepen-006 / S2730-6664）（补充：见「深化：团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可」）。在 D12-deepen-006 的证据表中补一行：典型故障现象：ot-ctl state 一直是 detached（编号 S2730-6664）。
 
-在 CoAP 与 Thread/Matter 入网 任务里，典型故障现象：CoAP 4.04 或超时无响应，随后用 D12-deepen-006/S2730-6664 的记录对照预期。 执行 审计证据、合规与许可 时注意：日志样例：I (2330) openthread: State: detached -> child；最终由 D12-deepen-006 的清单核验（S2730-6664）。 编号 S2730-6664（D12-deepen-006）的算例条件：CRC16=0xB98A，帧长 98 B，信号 -75 dBm，重试退避 1 s，预算 1650+450 token（USD 0.001035）。
+在 CoAP 与 Thread/Matter 入网任务里，典型故障现象：CoAP 4.04 或超时无响应，随后用 D12-deepen-006/S2730-6664 的记录对照预期。执行审计证据、合规与许可时注意：日志样例：I (2330) openthread: State: detached -> child；最终由 D12-deepen-006 的清单核验（S2730-6664）。编号 S2730-6664（D12-deepen-006）的算例条件：CRC16=0xB98A，帧长 98 B，信号 -75 dBm，重试退避 1 s，预算 1650+450 token（USD 0.001035）。
 
-风险前置检查：配额拍脑袋无用量依据；同时避免 应急额度被长期占用。两项都要写成失败注入或回归用例（补充：见「深化：团队配额池与分配：CoAP/Thread R05 实战——审计证据、合规与许可」）。（记录 S2730-6664/3） 完成后把本页 D12-deepen-006 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S2730-6664/4）
+风险前置检查：配额拍脑袋无用量依据；同时避免应急额度被长期占用。两项都要写成失败注入或回归用例（补充：见「深化：团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可」）。（记录 S2730-6664/3） 完成后把本页 D12-deepen-006 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S2730-6664/4）
 
-在 D12-deepen-006 的核查（编号 S2730-6664）中，日志样例：W (8000) coap: retransmission #4 timeout。 执行 审计证据、合规与许可 时注意：配额按周/月滚动，设置借用与归还规则，防止单人占满。（D12-deepen-006）；最终由 D12-deepen-006 的清单核验（S2730-6664）。 把以下内容写入 D12-deepen-006 的复现记录：配额与实际用量看板联动，闲置额度可回收再分配。（D12-deepen-006）（S2730-6664）。 本页 D12-deepen-006 的种子算例（S2730-6664）：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（USD 0.001035）。
+在 D12-deepen-006 的核查（编号 S2730-6664）中，日志样例：W (8000) coap: retransmission #4 timeout。执行审计证据、合规与许可时注意：配额按周/月滚动，设置借用与归还规则，防止单人占满。（D12-deepen-006）；最终由 D12-deepen-006 的清单核验（S2730-6664）。把以下内容写入 D12-deepen-006 的复现记录：配额与实际用量看板联动，闲置额度可回收再分配。（D12-deepen-006）（S2730-6664）。本页 D12-deepen-006 的种子算例（S2730-6664）：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（USD 0.001035）。
 
-本页 D12-deepen-006 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕 审计证据、合规与许可 收集可验证证据，种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。（记录 S2730-6664/5） 记录 D12-deepen-006/S2730-6664 的示例参数：98 B 帧、0xB98A 校验、-75 dBm、1 s 退避、1650/450 token（USD 0.001035）。 本页算例/预算口径：种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S2730-6664/6）
+本页 D12-deepen-006 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕审计证据、合规与许可收集可验证证据，种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。（记录 S2730-6664/5） 记录 D12-deepen-006/S2730-6664 的示例参数：98 B 帧、0xB98A 校验、-75 dBm、1 s 退避、1650/450 token（USD 0.001035）。本页算例/预算口径：种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S2730-6664/6）
 
-复核 D12-deepen-006 时逐字确认：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D12-deepen-006）（S2730-6664）。 针对 审计证据、合规与许可 的落地：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D12-deepen-006）；把 D12-deepen-006 的判定结果写入 S2730-6664。 检查 D12-deepen-006 时不要漏掉：种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）（D12-deepen-006）；把它对应到编号 S2730-6664 的命令输出。
+复核 D12-deepen-006 时逐字确认：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D12-deepen-006）（S2730-6664）。针对审计证据、合规与许可的落地：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D12-deepen-006）；把 D12-deepen-006 的判定结果写入 S2730-6664。检查 D12-deepen-006 时不要漏掉：种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）（D12-deepen-006）；把它对应到编号 S2730-6664 的命令输出。
 
 ## 交付要点（8 条）（D12-deepen-006）
 
-1. **范围与完成定义。** 「深化：团队配额池与分配：CoAP/Thread R05 实战——审计证据、合规与许可」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法 审计证据、合规与许可，禁止把示例值当实测，任何范围外优化另立任务。 记录 D12-deepen-006：对象 CoAP 与 Thread/Matter 入网，方法 审计证据、合规与许可，验收命令 `python3 tools/quota_admin.py show --team fw`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 quota-pool-team-audit-license，来源锚点 RFC 7252 CoAP，算例/预算 种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035） 仅用于说明计算口径。 核验口径 D12-deepen-006：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/quota_admin.py show --team fw` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D12-deepen-006：先执行 `python3 tools/quota_admin.py show --team fw` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 配额分配有依据 与异常路径；保留 `python3 tools/quota_admin.py show --team fw` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D12-deepen-006）：配额分配有依据；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D12-deepen-006）：配额拍脑袋无用量依据；次级风险 应急额度被长期占用。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035） 记录。 边界记录（D12-deepen-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D12-deepen-006）：下次重跑 `python3 tools/quota_admin.py show --team fw`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法审计证据、合规与许可，禁止把示例值当实测，任何范围外优化另立任务。记录 D12-deepen-006：对象 CoAP 与 Thread/Matter 入网，方法审计证据、合规与许可，验收命令 `python3 tools/quota_admin.py show --team fw`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 quota-pool-team-audit-license，来源锚点 RFC 7252 CoAP，算例/预算种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035） 仅用于说明计算口径。核验口径 D12-deepen-006：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/quota_admin.py show --team fw` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D12-deepen-006：先执行 `python3 tools/quota_admin.py show --team fw` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖配额分配有依据与异常路径；保留 `python3 tools/quota_admin.py show --team fw` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D12-deepen-006）：配额分配有依据；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D12-deepen-006）：配额拍脑袋无用量依据；次级风险应急额度被长期占用。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035） 记录。边界记录（D12-deepen-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D12-deepen-006）：下次重跑 `python3 tools/quota_admin.py show --team fw`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D12-deepen-006）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 审计证据、合规与许可 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-deepen-006）。
+以下命令按 CoAP 与 Thread/Matter 入网与审计证据、合规与许可的路径改写后执行，输出与版本需保存到证据目录（记录 D12-deepen-006）。
 
 ```bash
 python3 tools/quota_admin.py show --team fw
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D12-deepen-006）
 
-- **误区 1：** 把「配额拍脑袋无用量依据」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-deepen-006）。 纠正：应急额度被长期占用（记录 D12-deepen-006）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D12-deepen-006）。 纠正：调整无记录（记录 D12-deepen-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 应急额度被长期占用，必须保留失败输出与 diff（D12-deepen-006）。 纠正：闲置不回收浪费（记录 D12-deepen-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035） 仅作口径说明，上板需仪器与环境记录（D12-deepen-006）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D12-deepen-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-deepen-006）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D12-deepen-006）。
+- **误区 1：** 把「配额拍脑袋无用量依据」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-deepen-006）。纠正：应急额度被长期占用（记录 D12-deepen-006）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D12-deepen-006）。纠正：调整无记录（记录 D12-deepen-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖应急额度被长期占用，必须保留失败输出与 diff（D12-deepen-006）。纠正：闲置不回收浪费（记录 D12-deepen-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2730 示例：帧长 98 B、CRC16=0xB98A、RSSI -75 dBm、退避 1 s、输入约 1650 token/输出约 450 token（示例单价折算 USD 0.001035） 仅作口径说明，上板需仪器与环境记录（D12-deepen-006）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D12-deepen-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-deepen-006）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D12-deepen-006）。
 
 ## 核对清单（D12-deepen-006）
 
@@ -166,7 +164,7 @@ git diff --stat && git diff --check
 
 ## 参考与互链（D12-deepen-006）
 
-- R05 基础页：[r05-006-quota-pool-team.md](r05-006-quota-pool-team.md)
+- 基础页：[r05-006-quota-pool-team.md](r05-006-quota-pool-team.md)
 - 同模块关联：[r05-deepen-003-prompt-cache-network-mcp-perm.md](r05-deepen-003-prompt-cache-network-mcp-perm.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,7 +173,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D12-deepen-006）
 
-以下来源用于「深化：团队配额池与分配：CoAP/Thread R05…」R05 口径核对（记录 D12-deepen-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：团队配额池与分配：CoAP/Thread …」 口径核对（记录 D12-deepen-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-006）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-006）
@@ -183,3 +181,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-006）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-006）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-006）
+
+---
+
+**上一篇**：[Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移](./r05-deepen-005-budget-alerts-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制——版本升级回归](./r05-deepen-007-retry-cost-control-upgrade-regression.md)

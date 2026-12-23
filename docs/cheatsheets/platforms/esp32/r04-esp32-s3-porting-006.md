@@ -1,6 +1,6 @@
 ---
-title: "ESP32-S3 移植/验证速查表：从 ESP32-S2 迁到 ESP32-S3——PWM 频率与占空比计算（迁移与回归）（ESP32-S2 → ESP32-S3 · R04-006）"
-description: "ESP32-S3 移植/验证速查表：PWM 频率与占空比计算（迁移与回归）；适用 ESP32-S2 → ESP32-S3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 移植/验证速查表：从 ESP32-S2 迁到 ESP32-S3——PWM 频率与占空比计算（迁移与回归）（ESP32-S2 → ESP32-S3）"
+description: "ESP32-S3 移植/验证速查表：PWM 频率与占空比计算（迁移与回归）；适用 ESP32-S2 → ESP32-S3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
@@ -8,12 +8,10 @@ tags:
   - "series/esp32-s3"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
 series: "esp32-s3"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S2 → ESP32-S3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -24,9 +22,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 移植/验证速查表：从 ESP32-S2 迁到 ESP32-S3——PWM 频率与占空比计算（迁移与回归）（ESP32-S2 → ESP32-S3 · R04-006）
+# ESP32-S3 移植/验证速查表：从 ESP32-S2 迁到 ESP32-S3——PWM 频率与占空比计算（迁移与回归）（ESP32-S2 → ESP32-S3）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S2 → ESP32-S3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-006 ｜ **本页**：R04-006-esp32-s3-porting-pwm
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S2 → ESP32-S3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,15 +35,15 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 PWM/定时输出：LEDC 高速 8 路 + 低速 8 路（4+4 定时器，共 16 路）与 MCPWM0/1（互补、死区、刹车、捕获）
 - 表型/平台组：移植/测试（esp32 / esp32-s3）
 - 核验日期：2026-12-16
-- 本表编号：R04-006-esp32-s3-porting-pwm
+- 本表
 
 ## 12 个核心要点
 
 1. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜迁移范围与版本基线**：目标为 ESP32-S3（ESP32-S2 → ESP32-S3），目标 SDK ESP-IDF v5.5.x；源平台 ESP32-S2，源 SDK ESP-IDF v5.5.x。本篇围绕「PWM 频率与占空比计算（迁移与回归）」给出 ADC/PWM/电源/电机/电池差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜核心差异总览**：源 PWM/定时输出 控制器：LEDC 低速定时器 4 个 + 低速通道 4 路（无高速通道）；目标：LEDC 高速 8 路 + 低速 8 路（4+4 定时器，共 16 路）与 MCPWM0/1（互补、死区、刹车、捕获）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
+2. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜核心差异总览**：源 PWM/定时输出控制器：LEDC 低速定时器 4 个 + 低速通道 4 路（无高速通道）；目标：LEDC 高速 8 路 + 低速 8 路（4+4 定时器，共 16 路）与 MCPWM0/1（互补、死区、刹车、捕获）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
 3. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜引脚/电平/量程/去耦查验**：源侧 GPIO18（LEDC/蜂鸣器，兼容 DAC2）（3.3 V；GPIO 非 5 V 耐压）；目标侧 GPIO18（LEDC/SPI 复用）（3.3 V；GPIO 非 5 V 耐压）。建立引脚对照表，查验启动/调试/复用/驱动能力与量程/上拉/续流/电平转换需求。
 4. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜控制器实例与寄存器改写**：源侧 LEDC_LSCH0_CONF0_REG；目标侧 LEDC_HSCH0_DUTY_REG；引脚避开 GPIO26–32（Flash/PSRAM）、Octal PSRAM 的 GPIO33–37 与 strapping GPIO0/3/45/46。初始化顺序按目标手册重排，时钟/复位/引脚复用/模拟模式先于外设设置。
-5. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜API/驱动调用对照**：源侧 ledc_channel_config()；目标侧 ledc_set_freq()；GPIO19/20 保留 USB。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜API/驱动调用对照**：源侧 ledc_channel_config；目标侧 ledc_set_freq；GPIO19/20 保留 USB。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜时钟/分频/采样时间/死区**：源侧 LEDC_LSCH0_DUTY_REG 的参数按源时钟计算；目标侧按 LEDC_LSTIMER0_CONF_REG 与目标时钟重算预分频、PWM 周期/占空比、ADC 采样时间或比较器阈值，并实测误差。
 7. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜中断/DMA/触发与错误处理**：源侧错误语义 PWM 频率/占空比异常（分辨率位宽与时钟源不匹配）；目标侧 PWM 频率偏差（分辨率位宽/时钟源设置错）；把中断向量/优先级、DMA 通道、FIFO/触发与错误恢复逻辑按目标 SDK 重写。
 8. **从 ESP32-S2 平台迁到 ESP32-S3 平台｜工具链/构建/烧录迁移**：源侧 esptool.py --chip esp32s2 read_mac；目标侧 esptool.py --chip esp32s3 read_mac；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -58,16 +56,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/量程/去耦 | ESP32-S2：GPIO18（LEDC/蜂鸣器，兼容 DAC2） | ESP32-S3：GPIO18（LEDC/SPI 复用） | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；R04-006 |
-| 控制器实例/寄存器配置 | ESP32-S2：LEDC_LSCH0_CONF0_REG | ESP32-S3：LEDC_HSCH0_DUTY_REG | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；R04-006 |
-| API/驱动调用 | ESP32-S2：ledc_channel_config() | ESP32-S3：ledc_set_freq() | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；R04-006 |
-| 中断/DMA/错误处理 | ESP32-S2：PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | ESP32-S3：PWM 频率偏差（分辨率位宽/时钟源配置错） | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；R04-006 |
-| 工具链/测试/验证 | ESP32-S2：esptool.py --chip esp32s2 read_mac | ESP32-S3：esptool.py --chip esp32s3 read_mac | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；R04-006 |
+| 引脚/电平/量程/去耦 | ESP32-S2：GPIO18（LEDC/蜂鸣器，兼容 DAC2） | ESP32-S3：GPIO18（LEDC/SPI 复用） | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；|
+| 控制器实例/寄存器配置 | ESP32-S2：LEDC_LSCH0_CONF0_REG | ESP32-S3：LEDC_HSCH0_DUTY_REG | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；|
+| API/驱动调用 | ESP32-S2：ledc_channel_config | ESP32-S3：ledc_set_freq | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；|
+| 中断/DMA/错误处理 | ESP32-S2：PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | ESP32-S3：PWM 频率偏差（分辨率位宽/时钟源配置错） | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；|
+| 工具链/测试/验证 | ESP32-S2：esptool.py --chip esp32s2 read_mac | ESP32-S3：esptool.py --chip esp32s3 read_mac | 按「PWM 频率与占空比计算（迁移与回归）」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · R04-006
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · 
 // 主题: PWM 频率与占空比计算（迁移与回归） | 适用: ESP32-S2 → ESP32-S3
 #include "driver/ledc.h"
 void r04_pwm_init(void) {
@@ -91,84 +89,84 @@ void r04_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3（ESP32-S2 → ESP32-S3）的「PWM 频率与占空比计算（迁移与回归）」场景，先锁定焦点资源 LEDC_HSCH0_CONF0_REG 与 LEDC_LSTIMER0_CONF_REG，再用对照表规划引脚、电平、寄存器与命令。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-006-esp32-s3-porting-pwm）。
+本篇面向 ESP32-S3（ESP32-S2 → ESP32-S3）的「PWM 频率与占空比计算（迁移与回归）」场景，先锁定焦点资源 LEDC_HSCH0_CONF0_REG 与 LEDC_LSTIMER0_CONF_REG，再用对照表规划引脚、电平、寄存器与命令。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- PWM 频率偏差（分辨率位宽/时钟源设定错）（本篇 R04-006-esp32-s3-porting-pwm 观察项）。
-- 舵机抖动（50Hz 周期误差或 5V 供电不足）（本篇 R04-006-esp32-s3-porting-pwm 观察项）。
-- ESP_ERR_NOT_FOUND（LEDC 定时器被占用）（本页 R04-006-esp32-s3-porting-pwm 观察项）。
-- 电气边界：3.3 V；GPIO 非 5 V 耐压；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「PWM 频率与占空比计算（迁移与回归）」结果，超出本篇手册范围的操作不得作为量产根据。（本篇 R04-006-esp32-s3-porting-pwm）
-- 版本边界：R04-006-esp32-s3-porting-pwm 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- PWM 频率偏差（分辨率位宽/时钟源设定错）（本篇观察项）。
+- 舵机抖动（50Hz 周期误差或 5V 供电不足）（本篇观察项）。
+- ESP_ERR_NOT_FOUND（LEDC 定时器被占用）（本页观察项）。
+- 电气边界：3.3 V；GPIO 非 5 V 耐压；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「PWM 频率与占空比计算（迁移与回归）」结果，超出本篇手册范围的操作不得作为量产根据。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 ESP32-S2 平台迁到 ESP32-S3 平台（5 步）
 
-- 步骤 1（引脚与电气）：复核 ESP32-S2 与 ESP32-S3 的 PWM/定时输出 引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 LEDC_HSCH0_CONF0_REG 的目标引脚（R04-006-esp32-s3-porting-pwm）。
-- 步骤 2（控制器与寄存器）：把源侧 LEDC_LSCH0_CONF0_REG 改写为目标侧 LEDC_HSCH0_DUTY_REG，重排时钟/复位/引脚复用/模拟模式初始化并回读核实（R04-006-esp32-s3-porting-pwm）。
-- 步骤 3（API/中断/DMA/错误）：把源侧 ledc_channel_config() 改写为目标侧 ledc_set_freq()，按目标平台重写中断/DMA/触发与 PWM 频率偏差（分辨率位宽/时钟源设定错） 的错误恢复（R04-006-esp32-s3-porting-pwm）。
-- 步骤 4（工具链与实测）：按 esptool.py --chip esp32s3 read_mac 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载测试波形、电压与保护阈值（R04-006-esp32-s3-porting-pwm）。
-- 步骤 5（回归验收）：依次测试电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 版本、实测数据与遗留差异（R04-006-esp32-s3-porting-pwm）。
+- 步骤 1（引脚与电气）：复核 ESP32-S2 与 ESP32-S3 的 PWM/定时输出引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 LEDC_HSCH0_CONF0_REG 的目标引脚。
+- 步骤 2（控制器与寄存器）：把源侧 LEDC_LSCH0_CONF0_REG 改写为目标侧 LEDC_HSCH0_DUTY_REG，重排时钟/复位/引脚复用/模拟模式初始化并回读核实。
+- 步骤 3（API/中断/DMA/错误）：把源侧 ledc_channel_config 改写为目标侧 ledc_set_freq，按目标平台重写中断/DMA/触发与 PWM 频率偏差（分辨率位宽/时钟源设定错） 的错误恢复。
+- 步骤 4（工具链与实测）：按 esptool.py --chip esp32s3 read_mac 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载测试波形、电压与保护阈值。
+- 步骤 5（回归验收）：依次测试电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 版本、实测数据与遗留差异。
 
-## R04 模拟/功率实作任务单（R04-006）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32-S2 → ESP32-S3）：围绕「PWM 频率与占空比计算（迁移与回归）」在 LEDC_HSCH0_CONF0_REG 上搭建最小测试，记录 `esptool.py --chip esp32s3 chip_id` 的输出，并比对 `LEDC_LSTIMER0_CONF_REG` 的读回值。
-- 任务 B：以 LEDC_LSTIMER0_CONF_REG 作交叉查验，对照 `LEDC_CONF_REG` 与 `GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM）` 查验波形、电平与状态标志，记录 R04-006 实测数据。
+- 任务 B：以 LEDC_LSTIMER0_CONF_REG 作交叉查验，对照 `LEDC_CONF_REG` 与 `GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「PWM 频率偏差（分辨率位宽/时钟源设置错）」边界场景，按本篇定位步骤排查并用 `openocd -f board/esp32s3-builtin.cfg` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32-S2 → ESP32-S3｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-006｜本篇 R04-006-esp32-s3-porting-pwm｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2 → ESP32-S3｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-006 复核命令单 | ESP32-S3 | ESP32-S2 → ESP32-S3
+#  复核命令单 | ESP32-S3 | ESP32-S2 → ESP32-S3
 # 主题: PWM 频率与占空比计算（迁移与回归） | 域: PWM/定时输出 | 焦点: LEDC_HSCH0_CONF0_REG
 idf.py flash
 idf.py menuconfig  # Component config -> LEDC / MCPWM
 idf.py -p /dev/ttyACM0 flash monitor
 idf.py --version
-echo 'verify R04-006 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM）；GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用，注意调试） | LEDC_HSCH0_CONF0_REG / LEDC_LSTIMER0_CONF_REG 复用与电平/量程核对 | R04-006-P470 |
-| 寄存器与标志 | MCPWM0_TIMER0_CFG0_REG / LEDC_HSCH0_CONF0_REG | 示例配置值 0x2C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R04-006-R961 |
-| 时序/功率参数（示例） | PWM 示例 600 Hz；占空比 60%；采样周期 32 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-006-T545 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3139 mV；舵机抖动（50Hz 周期误差或 5V 供电不足） | 断电检查接线与极性后重试并记录波形 | R04-006-E460 |
-| 复核命令与证据 | `idf.py set-target esp32s3` | ESP32-S2 → ESP32-S3；保留日志/波形/寄存器读回 | R04-006-C834 |
+| 本页引脚组合 | GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM）；GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用，注意调试） | LEDC_HSCH0_CONF0_REG / LEDC_LSTIMER0_CONF_REG 复用与电平/量程核对 | |
+| 寄存器与标志 | MCPWM0_TIMER0_CFG0_REG / LEDC_HSCH0_CONF0_REG | 示例配置值 0x2C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序/功率参数（示例） | PWM 示例 600 Hz；占空比 60%；采样周期 32 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3139 mV；舵机抖动（50Hz 周期误差或 5V 供电不足） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32s3` | ESP32-S2 → ESP32-S3；保留日志/波形/寄存器读回 | |
 
 - 本表比对顺序：GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM） → MCPWM0_TIMER0_CFG0_REG → 舵机抖动（50Hz 周期误差或 5V 供电不足） → `idf.py set-target esp32s3`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-006-esp32-s3-pwm-9184；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-006-esp32-s3-porting-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 LEDC_HSCH0_CONF0_REG。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 LEDC_HSCH0_CONF0_REG。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用，注意调试） | MCPWM0_TIMER0_CFG0_REG | mcpwm_new_comparator() | 舵机抖动（50Hz 周期误差或 5V 供电不足） | R04-006-esp32-s3-porting-pwm-S1-6759 |
-| 快照 2（PWM/定时输出） | GPIO47/GPIO48（按模组可用性核对） | LEDC_HSTIMER0_CONF_REG | ledc_timer_config() | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | R04-006-esp32-s3-porting-pwm-S2-7039 |
-| 快照 3（PWM/定时输出） | GPIO10–GPIO14（SPI2/LEDC 复用） | LEDC_HSCH0_CONF0_REG | ledc_channel_config() | MCPWM 无输出（operator/timer 未 start 或 GPIO 绑定错） | R04-006-esp32-s3-porting-pwm-S3-3192 |
-| 快照 4（PWM/定时输出） | GPIO15/GPIO16/GPIO17（LEDC/舵机常用） | LEDC_HSCH0_DUTY_REG | ledc_set_duty() | ESP_ERR_INVALID_ARG（LEDC 通道/定时器编号越界） | R04-006-esp32-s3-porting-pwm-S4-2581 |
-| 快照 5（PWM/定时输出） | GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM） | LEDC_LSTIMER0_CONF_REG | ledc_update_duty() | ledc_set_duty: channel not configured（未先配置通道） | R04-006-esp32-s3-porting-pwm-S5-1652 |
-| 快照 6（PWM/定时输出） | GPIO18（LEDC/SPI 复用） | LEDC_CONF_REG | ledc_set_freq() | PWM 频率偏差（分辨率位宽/时钟源配置错） | R04-006-esp32-s3-porting-pwm-S6-8902 |
-| 快照 7（PWM/定时输出） | GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用，注意调试） | MCPWM0_TIMER0_CFG0_REG | mcpwm_new_timer() | 舵机抖动（50Hz 周期误差或 5V 供电不足） | R04-006-esp32-s3-porting-pwm-S7-0476 |
-| 快照 8（PWM/定时输出） | GPIO47/GPIO48（按模组可用性核对） | LEDC_HSTIMER0_CONF_REG | mcpwm_new_operator() | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | R04-006-esp32-s3-porting-pwm-S8-3532 |
-| 快照 9（PWM/定时输出） | GPIO10–GPIO14（SPI2/LEDC 复用） | LEDC_HSCH0_CONF0_REG | mcpwm_new_comparator() | MCPWM 无输出（operator/timer 未 start 或 GPIO 绑定错） | R04-006-esp32-s3-porting-pwm-S9-9512 |
-| 快照 10（PWM/定时输出） | GPIO15/GPIO16/GPIO17（LEDC/舵机常用） | LEDC_HSCH0_DUTY_REG | ledc_timer_config() | ESP_ERR_INVALID_ARG（LEDC 通道/定时器编号越界） | R04-006-esp32-s3-porting-pwm-S10-7822 |
+| 快照 1（PWM/定时输出） | GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用，注意调试） | MCPWM0_TIMER0_CFG0_REG | mcpwm_new_comparator | 舵机抖动（50Hz 周期误差或 5V 供电不足） | |
+| 快照 2（PWM/定时输出） | GPIO47/GPIO48（按模组可用性核对） | LEDC_HSTIMER0_CONF_REG | ledc_timer_config | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | |
+| 快照 3（PWM/定时输出） | GPIO10–GPIO14（SPI2/LEDC 复用） | LEDC_HSCH0_CONF0_REG | ledc_channel_config | MCPWM 无输出（operator/timer 未 start 或 GPIO 绑定错） | |
+| 快照 4（PWM/定时输出） | GPIO15/GPIO16/GPIO17（LEDC/舵机常用） | LEDC_HSCH0_DUTY_REG | ledc_set_duty | ESP_ERR_INVALID_ARG（LEDC 通道/定时器编号越界） | |
+| 快照 5（PWM/定时输出） | GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM） | LEDC_LSTIMER0_CONF_REG | ledc_update_duty | ledc_set_duty: channel not configured（未先配置通道） | |
+| 快照 6（PWM/定时输出） | GPIO18（LEDC/SPI 复用） | LEDC_CONF_REG | ledc_set_freq | PWM 频率偏差（分辨率位宽/时钟源配置错） | |
+| 快照 7（PWM/定时输出） | GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用，注意调试） | MCPWM0_TIMER0_CFG0_REG | mcpwm_new_timer | 舵机抖动（50Hz 周期误差或 5V 供电不足） | |
+| 快照 8（PWM/定时输出） | GPIO47/GPIO48（按模组可用性核对） | LEDC_HSTIMER0_CONF_REG | mcpwm_new_operator | ESP_ERR_NOT_FOUND（LEDC 定时器被占用） | |
+| 快照 9（PWM/定时输出） | GPIO10–GPIO14（SPI2/LEDC 复用） | LEDC_HSCH0_CONF0_REG | mcpwm_new_comparator | MCPWM 无输出（operator/timer 未 start 或 GPIO 绑定错） | |
+| 快照 10（PWM/定时输出） | GPIO15/GPIO16/GPIO17（LEDC/舵机常用） | LEDC_HSCH0_DUTY_REG | ledc_timer_config | ESP_ERR_INVALID_ARG（LEDC 通道/定时器编号越界） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 1 PSC=9 ARR=3629 CCR=56 0x90` | PWM 频率/占空比计算模板 | R04-006-V151 |
-| V2 | `TIM/CH 1 PSC=39 ARR=4105 CCR=55 0x1C` | PWM 频率/占空比计算模板 | R04-006-V824 |
-| V3 | `TIM/CH 3 PSC=3 ARR=2904 CCR=315 0x25` | PWM 频率/占空比计算模板 | R04-006-V717 |
-| V4 | `TIM/CH 3 PSC=18 ARR=4964 CCR=1460 0xEB` | PWM 频率/占空比计算模板 | R04-006-V941 |
-| V5 | `TIM/CH 2 PSC=30 ARR=2809 CCR=361 0xE0` | PWM 频率/占空比计算模板 | R04-006-V868 |
-| V6 | `TIM/CH 2 PSC=51 ARR=1410 CCR=136 0xB3` | PWM 频率/占空比计算模板 | R04-006-V775 |
-| V7 | `TIM/CH 3 PSC=60 ARR=1785 CCR=282 0x68` | PWM 频率/占空比计算模板 | R04-006-V500 |
-| V8 | `TIM/CH 4 PSC=51 ARR=1631 CCR=1125 0xCC` | PWM 频率/占空比计算模板 | R04-006-V598 |
-| V9 | `TIM/CH 3 PSC=25 ARR=2474 CCR=757 0x1F` | PWM 频率/占空比计算模板 | R04-006-V323 |
-| V10 | `TIM/CH 1 PSC=36 ARR=306 CCR=242 0xBF` | PWM 频率/占空比计算模板 | R04-006-V326 |
+| V1 | `TIM/CH 1 PSC=9 ARR=3629 CCR=56 0x90` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 1 PSC=39 ARR=4105 CCR=55 0x1C` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 3 PSC=3 ARR=2904 CCR=315 0x25` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 3 PSC=18 ARR=4964 CCR=1460 0xEB` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 2 PSC=30 ARR=2809 CCR=361 0xE0` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 2 PSC=51 ARR=1410 CCR=136 0xB3` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 3 PSC=60 ARR=1785 CCR=282 0x68` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 4 PSC=51 ARR=1631 CCR=1125 0xCC` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 3 PSC=25 ARR=2474 CCR=757 0x1F` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 1 PSC=36 ARR=306 CCR=242 0xBF` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -177,7 +175,7 @@ echo 'verify R04-006 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
 - Espressif ESP32-S3 Errata List（2026-12 核验）
 
-- 口径说明（R04-006-esp32-s3-porting-pwm）：适用 ESP32-S2 → ESP32-S3，主题「PWM 频率与占空比计算（迁移与回归）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S2 → ESP32-S3，主题「PWM 频率与占空比计算（迁移与回归）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -186,5 +184,9 @@ echo 'verify R04-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-007（同系列同表型）](./r04-esp32-s3-porting-007.md)
-- [上一轮同类速查表 R03](./r03-esp32-s3-porting-006.md)
+- [相关速查表：（同系列同表型）](./r04-esp32-s3-porting-007.md)
+- [上一轮同类速查表](./r03-esp32-s3-porting-006.md)
+
+---
+
+**上一篇**：[ESP32-S3 移植/验证速查表：从 ESP32-C3 迁到 ESP32-S3——PWM 定时](./r04-esp32-s3-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 移植/验证速查表：从 RP2040 迁到 ESP32-S3——PWM 互补输出](./r04-esp32-s3-porting-007.md)

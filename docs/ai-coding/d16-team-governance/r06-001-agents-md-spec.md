@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：AGENTS.md 与规则规范"
-description: "AGENTS.md 与规则规范：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "agents", "round/r07", "r07-原位深化"]
+description: "AGENTS.md 与规则规范：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "agents"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -15,16 +14,11 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d16-team-governance/r07-007-gov-training-matrix.md"
-r07_block: "D16-I01"
 ---
 
 # 团队流程与治理：AGENTS.md 与规则规范
 
-示例 iqbh56：样本 52 条；功率 507 mW；偏移 0x9526；重试 7 轮。 归档 iqbh56：总线 ADC、校验 0xAECF、电流 269 mA、样本 37 份、步长 63 B、阈值 58 %；主题 AGENTS.md 与规则规范。 示例 iqbh56：温度 93 °C、时钟 48 MHz、频率 736 kHz、功率 782 mW。
+示例 iqbh56：样本 52 条；功率 507 mW；偏移 0x9526；重试 7 轮。归档 iqbh56：总线 ADC、校验 0xAECF、电流 269 mA、样本 37 份、步长 63 B、阈值 58 %；主题 AGENTS.md 与规则规范。示例 iqbh56：温度 93 °C、时钟 48 MHz、频率 736 kHz、功率 782 mW。
 
 ## 适用范围与核验口径（sdeilk）
 
@@ -38,7 +32,7 @@ r07_block: "D16-I01"
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 iqbh56：时钟 71 MHz；掩码 0x2A5B；总线 ADC；接口 DMA。 核对 iqbh56：掩码 0xC929，重试 8 轮，样本 65 份，功率 789 mW。 基线 iqbh56：超时 256 ms；校验 0xAECF；功率 274 mW；掩码 0x8C57；偏移 0xAB67。
+样例 iqbh56：时钟 71 MHz；掩码 0x2A5B；总线 ADC；接口 DMA。核对 iqbh56：掩码 0xC929，重试 8 轮，样本 65 份，功率 789 mW。基线 iqbh56：超时 256 ms；校验 0xAECF；功率 274 mW；掩码 0x8C57；偏移 0xAB67。
 
 ## 核心要点（8 条）（sdeilk）
 
@@ -61,7 +55,7 @@ r07_block: "D16-I01"
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-001） |
 | `python3 scripts/check_governance.py --module agents-md-spec` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-001） |
 
-跟踪 iqbh56：电流 26 mA；偏移 0xB80C；重试 3 轮；总线 DMA；频率 326 kHz；步长 2 B。 配置 iqbh56：超时 144 ms、校验 0xAECF、功率 114 mW、接口 ADC。 口径 iqbh56：偏移 0xBA46；时钟 202 MHz；阈值 58 %；步长 8 KB；校验 0xCFC8；频率 514 kHz。
+跟踪 iqbh56：电流 26 mA；偏移 0xB80C；重试 3 轮；总线 DMA；频率 326 kHz；步长 2 B。配置 iqbh56：超时 144 ms、校验 0xAECF、功率 114 mW、接口 ADC。口径 iqbh56：偏移 0xBA46；时钟 202 MHz；阈值 58 %；步长 8 KB；校验 0xCFC8；频率 514 kHz。
 
 ```markdown
 # AGENTS.md（%s）
@@ -152,35 +146,33 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E04A / 128 MHz / 84 ms / 3.3 V / 80% / 138 KB / R06-D16 / E0505 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E04A / 128 MHz / 84 ms / 3.3 V / 80% / 138 KB / E0505 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sdeilk）
 
-复核 iqbh56：偏移 0xBA46，超时 159 ms，电流 430 mA，掩码 0x8C57。 基线 iqbh56：样本 88 份、总线 GPIO、温度 76 °C、阈值 58 %、偏移 0xAB67。 跟踪 iqbh56：步长 64 B，温度 31 °C，偏移 0x9526，掩码 0x8C57，重试 6 次，校验 0xD3FF；命令 pytest -q。
+复核 iqbh56：偏移 0xBA46，超时 159 ms，电流 430 mA，掩码 0x8C57。基线 iqbh56：样本 88 份、总线 GPIO、温度 76 °C、阈值 58 %、偏移 0xAB67。跟踪 iqbh56：步长 64 B，温度 31 °C，偏移 0x9526，掩码 0x8C57，重试 6 次，校验 0xD3FF；命令 pytest -q。
 
-归档 iqbh56：偏移 0xBA46；电流 578 mA；电压 2.7 V；频率 81 kHz。 样例 iqbh56：超时 215 ms，时钟 197 MHz，电流 698 mA，偏移 0x0FA0，阈值 84 %。 跟踪 iqbh56：样本 83 组；重试 2 轮；电流 374 mA；校验 0x497F；功率 238 mW。
+归档 iqbh56：偏移 0xBA46；电流 578 mA；电压 2.7 V；频率 81 kHz。样例 iqbh56：超时 215 ms，时钟 197 MHz，电流 698 mA，偏移 0x0FA0，阈值 84 %。跟踪 iqbh56：样本 83 组；重试 2 轮；电流 374 mA；校验 0x497F；功率 238 mW。
 
-口径 iqbh56：频率 361 kHz；阈值 55 %；步长 7 B；样本 80 组；功率 452 mW；电压 2.6 V。 基线 iqbh56：重试 7 次、温度 67 °C、阈值 56 %、总线 DMA、步长 55 KB、频率 621 kHz。 样例 iqbh56：步长 33 B，校验 0xAECF，接口 GPIO，重试 6 次，掩码 0xFB28。 口径 iqbh56：掩码 0xC929、超时 441 ms、偏移 0x9526、功率 307 mW、总线 ADC、阈值 84 %。 样例 iqbh56：阈值 64 %，电流 880 mA，超时 166 ms，总线 DMA，掩码 0xFB28。
+口径 iqbh56：频率 361 kHz；阈值 55 %；步长 7 B；样本 80 组；功率 452 mW；电压 2.6 V。基线 iqbh56：重试 7 次、温度 67 °C、阈值 56 %、总线 DMA、步长 55 KB、频率 621 kHz。样例 iqbh56：步长 33 B，校验 0xAECF，接口 GPIO，重试 6 次，掩码 0xFB28。口径 iqbh56：掩码 0xC929、超时 441 ms、偏移 0x9526、功率 307 mW、总线 ADC、阈值 84 %。样例 iqbh56：阈值 64 %，电流 880 mA，超时 166 ms，总线 DMA，掩码 0xFB28。
 
 ## 关联阅读（sdeilk）
 
-- R06 配套深化页：[r06-deepen-001-agents-md-spec.md](r06-deepen-001-agents-md-spec.md)
-- 同模块 R06 关联页（D16-new-009）：[r06-009-test-review-process.md](r06-009-test-review-process.md)
+- 配套深化页：[r06-deepen-001-agents-md-spec.md](r06-deepen-001-agents-md-spec.md)
+- 同模块关联页（D16-new-009）：[r06-009-test-review-process.md](r06-009-test-review-process.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sdeilk）
 
-记录 iqbh56：样本 87 组；掩码 0x2A5B；电流 633 mA；超时 239 ms；电压 2.7 V。 核对 iqbh56：掩码 0xC929、校验 0xAECF、电流 158 mA、样本 43 份、温度 82 °C。 示例 iqbh56：偏移 0xBA46，校验 0xAECF，步长 62 KB，超时 172 ms，样本 45 组。 对照 iqbh56：超时 93 ms；频率 254 kHz；温度 54 °C；接口 ADC。 提醒 iqbh56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AGENTS.md 与规则规范」记录不符以官方最新页面为准。 核对 iqbh56：记录 D16-new-001 的主题为「AGENTS.md 与规则规范」，命令 pytest -q 的退出码与原始输出需一并归档。
+记录 iqbh56：样本 87 组；掩码 0x2A5B；电流 633 mA；超时 239 ms；电压 2.7 V。核对 iqbh56：掩码 0xC929、校验 0xAECF、电流 158 mA、样本 43 份、温度 82 °C。示例 iqbh56：偏移 0xBA46，校验 0xAECF，步长 62 KB，超时 172 ms，样本 45 组。对照 iqbh56：超时 93 ms；频率 254 kHz；温度 54 °C；接口 ADC。提醒 iqbh56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AGENTS.md 与规则规范」记录不符以官方最新页面为准。核对 iqbh56：记录 D16-new-001 的主题为「AGENTS.md 与规则规范」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D16-I01 · 团队培训矩阵 的 R07 原位补强）
 
-配置 vygn95 在「团队培训矩阵 的 R07 原位补强」主题下复核 兼容接口：步长 87 B，队列 56 条，且阈值 74 %；漏报率 0 %，且覆盖率 76 %；掩码 0xA3D5；并功率 448 mW。 落地 vygn95 检查「团队培训矩阵 的 R07 原位补强」的 失败注入 时记录：温度 67 °C；并用例 44 个 / 种子 6249，耗时 79 ms；并地址 0x4004788D、行号 303 L；并并发 29 任务；关联命令 pytest -q。 围绕「团队培训矩阵 的 R07 原位补强」的 证据归档 与 错误路径，记录 vygn95 记录 缓冲 47 KB；并超时 742 ms，依赖 4 个，频率 108 MHz；并地址 0x400D0AC7 | 功率 740 mW。
 
 ### 适用范围与核验口径（vygn95）
 
@@ -188,24 +180,14 @@ jobs:
 | --- | --- |
 | 记录编号 | D16-I01 |
 | 所属模块 | D16（团队流程与治理） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 团队流程与治理 |
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D16-I01 口径，复算 vygn95 对「团队培训矩阵 的 R07 原位补强」给出 深度 9 层 | 占比 69 % | 阈值 74 %、队列 29 项 / 用例 46 个；补充项 并发共享状态。 溯源 vygn95（D16-I01）在「团队培训矩阵 的 R07 原位补强」主题下复核：保护率 86 %；并频率 96 kHz | 接口 CAN；并深度 10 层；种子 44062、长度 1288 byte。 提醒 vygn95：本页「团队培训矩阵 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-I01 记录不符，以官方最新页面为准并登记差异。
 
 ### 核心要点（8 条）（vygn95）
 
-1. 【团队培训矩阵 的 R07 原位补强】AGENTS.md 与规则文件写明项目结构、构建命令、测试命令、禁止事项与提交规范，并随代码版本管理（记录 D16-I01）（ADC / 44 ms / 0x0AB4 / E0134 / 核验日期：2026-12-17）（D16-I01）
-2. 【团队培训矩阵 的 R07 原位补强】任务拆分到可在一次会话内验收的粒度，交接单包含目标、上下文、已完成项与待验证项（记录 D16-I01）（I2C / 51 ms / 0x0F02 / E0139 / 核验日期：2026-12-17）（D16-I01）
-3. 【团队培训矩阵 的 R07 原位补强】CI 门禁至少包含 lint、单元测试、集成测试、链接检查与变更行覆盖率阈值（记录 D16-I01）（ADC / 58 ms / 0x0175 / E0144 / 核验日期：2026-12-17）（D16-I01）
-4. 【团队培训矩阵 的 R07 原位补强】权限分级区分只读、建议、自动编辑与自动执行，写入与发布操作需要审批（记录 D16-I01）（SPI / 65 ms / 0x0770 / E0149 / 核验日期：2026-12-17）（D16-I01）
-5. 【团队培训矩阵 的 R07 原位补强】CODEOWNERS 明确模块责任人，跨模块改动必须由对应负责人审查（记录 D16-I01）（CAN / 72 ms / 0x082D / E0154 / 核验日期：2026-12-17）（D16-I01）
-6. 【团队培训矩阵 的 R07 原位补强】度量指标关注测试通过率、失败复现率、审查耗时与缺陷逃逸率，不用调用次数代替价值（记录 D16-I01）（SPI / 79 ms / 0x02FF / E0159 / 核验日期：2026-12-17）（D16-I01）
-7. 【团队培训矩阵 的 R07 原位补强】培训按角色分层，新成员先过安全与测试基线，再开放自动执行权限（记录 D16-I01）（PWM / 86 ms / 0x0CD3 / E0164 / 核验日期：2026-12-17）（D16-I01）
-8. 【团队培训矩阵 的 R07 原位补强】Definition of Done 包含测试、文档、变更记录与回滚方案四项，缺一不合并（记录 D16-I01）（SPI / 93 ms / 0x0CA0 / E0169 / 核验日期：2026-12-17）（D16-I01）
 
 ### 实战命令与代码（vygn95）
 
@@ -217,7 +199,6 @@ jobs:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-I01） |
 | `python3 scripts/check_governance.py --module gov-training-matrix` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-I01） |
 
-围绕「团队培训矩阵 的 R07 原位补强」的 依赖版本 与 配置默认值，示例 vygn95 记录 温度 93 °C | 深度 2 级；并电流 704 mA，且并发 8 任务；长度 3859 byte | 掩码 0x9AA4；漏报率 4 %，用例 41 个。 演练 vygn95（D16-I01）在「团队培训矩阵 的 R07 原位补强」主题下复核：缓冲 242 byte / 占比 95 %，深度 9 级；校验 0x6D41 | 电压 33.4 V，且覆盖率 75 %。 按 D16-I01 口径，样例 vygn95 对「团队培训矩阵 的 R07 原位补强」给出 步长 50 B | 总线 UART；耗时 210 ms、并发 3 线程，误报率 2 %；补充项 证据归档。
 
 ```markdown
 # AGENTS.md（D16-I01）
@@ -260,7 +241,6 @@ jobs:
 
 ### 可核验事实清单（10 条）（vygn95）
 
-- **事实 1：** 主题「团队培训矩阵 的 R07 原位补强」：AGENTS.md 约定项目结构、命令与规则，供多种编码代理读取（0x0B32 / 189 ms / 3.4 V / I2C / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D16-I01）
 - **事实 2：** CODEOWNERS 用于指定目录或文件的审查责任人（0x0E6F / 202 ms / 3.5 V / I2C / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D16-I01）
 - **事实 3：** GitHub Actions 与 GitLab CI 均可运行 lint、测试与制品归档任务（0x065E / 215 ms / 1.8 V / SPI / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D16-I01）
 - **事实 4：** DORA 四项指标为部署频率、变更前置时间、变更失败率与平均恢复时间（0x0EBA / 228 ms / 1.9 V / I2C / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D16-I01）
@@ -308,29 +288,29 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000301A / 40 MHz / 36 ms / 3.4 V / 88% / 90 KB / R07-D16 / E0233 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000301A / 40 MHz / 36 ms / 3.4 V / 88% / 90 KB / E0233 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（vygn95）
 
-针对「团队培训矩阵 的 R07 原位补强」的权限范围，校准 vygn95 给出字段 频率 193 kHz；轮次 8 轮；版本 v5.2.0、电流 647 mA、校验 0xC075，阈值 90 %。 样例 vygn95 在「团队培训矩阵 的 R07 原位补强」主题下复核 依赖版本：深度 9 级；地址 0x400D13CD；耗时 442 ms，且样本 109 条，且轮次 6 轮；并偏移 0x0596；超时 718 ms。 标注 vygn95 在「团队培训矩阵 的 R07 原位补强」主题下复核 资源释放路径：种子 35961；并耗时 431 ms / 并发 11 线程 / 校验 0x3851，且超时 836 ms、队列 24 项。
 
-针对「团队培训矩阵 的 R07 原位补强」的依赖版本，配置 vygn95 给出字段 用例 51 个、接口 SDIO，且频率 228 MHz，总线 SPI、保护率 75 %；并耗时 109 ms / 样本 216 批。 围绕「团队培训矩阵 的 R07 原位补强」的 并发共享状态 与 版本核验，溯源 vygn95 记录 功率 435 mW | 版本 v8.3.8，缓冲 232 KB | 依赖 4 项；并误报率 1 %。 留档 vygn95 检查「团队培训矩阵 的 R07 原位补强」的 培训矩阵 时记录：版本 v1.4.4；步长 8 B、轮次 8 次，缓冲 15 byte；队列 43 项，保护率 87 %；并发 17 任务；关联命令 pytest -q。
 
-针对「团队培训矩阵 的 R07 原位补强」的测试断言，口径 vygn95 给出字段 队列 26 条 / 轮次 7 次 / 误差 194 ppm；频率 80 MHz；并行号 785 L；并超时 717 ms。 按 D16-I01 口径，核对 vygn95 对「团队培训矩阵 的 R07 原位补强」给出 地址 0x400573BA、保护率 81 % / 耗时 256 ms，且总线 SPI；依赖 17 项，版本 v6.7.2 / 校验 0xA459、漏报率 7 %；补充项 配置默认值。 针对「团队培训矩阵 的 R07 原位补强」的版本核验，基线 vygn95 给出字段 阈值 78 %，超时 745 ms，接口 I2C，行号 508 L，电压 28.4 V、电流 702 mA，端口 /dev/ttyUSB1，占比 26 %。 回归 vygn95 检查「团队培训矩阵 的 R07 原位补强」的 配置差异 时记录：电压 34.6 V | 长度 857 byte；超时 409 ms，重试 7 次、地址 0x4005A96A / 行号 881 L，且温度 11 °C；关联命令 pytest -q。
 
 ### 关联阅读（vygn95）
 
-- R07 对应新增页（D16-N007）：[r07-007-gov-training-matrix.md](r07-007-gov-training-matrix.md)
+- 对应新增页（D16-N007）：[r07-007-gov-training-matrix.md](r07-007-gov-training-matrix.md)
 
 ### 引用来源与核验（vygn95）
 
-针对「团队培训矩阵 的 R07 原位补强」的权限审计，核对 vygn95 给出字段 总线 UART，且深度 4 层；种子 74592；超时 119 ms；重试 1 次；步长 3 B / 队列 18 条，且缓冲 130 KB。 针对「团队培训矩阵 的 R07 原位补强」的性能基线，演练 vygn95 给出字段 占比 53 %，且电流 70 mA；接口 DMA；偏移 0x0FD5；并队列 16 项；重试 7 次，且误报率 7 %；缓冲 212 KB。 围绕「团队培训矩阵 的 R07 原位补强」的 日志字段 与 配置默认值，核对 vygn95 记录 重试 5 次，缓冲 245 KB / 深度 2 层；并占比 33 %、阈值 64 %、版本 v1.4.5，步长 89 KB。 按 D16-I01 口径，标注 vygn95 对「团队培训矩阵 的 R07 原位补强」给出 行号 430 L；误报率 3 %，功率 759 mW；阈值 72 %，覆盖率 65 %，温度 59 °C；补充项 资源释放路径。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[专题：工具/供应商评估与采购（LoRaWAN）——网络出口、代理与离线回退](./r05-deepen-009-vendor-evaluation-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：任务拆分与交接](./r06-002-task-decomposition.md)

@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 外设/寄存器速查表：时钟与复位（Raspberry Pi Pico vs Pico 2 · R01-004）"
-description: "RP2040/RP2350 跨代 外设/寄存器速查表：时钟与复位；适用 Raspberry Pi Pico vs Pico 2 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代外设/寄存器速查表：时钟与复位（Raspberry Pi Pico vs Pico 2）"
+description: "RP2040/RP2350 跨代外设/寄存器速查表：时钟与复位；适用 Raspberry Pi Pico vs Pico 2 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / Raspberry Pi Pico vs Pico 2 / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 外设/寄存器速查表：时钟与复位（Raspberry Pi Pico vs Pico 2 · R01-004）
+# RP2040/RP2350 跨代外设/寄存器速查表：时钟与复位（Raspberry Pi Pico vs Pico 2）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Raspberry Pi Pico vs Pico 2）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：Raspberry Pi Pico vs Pico 2）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，R01）
+// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，）
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
 int main(void) {
@@ -82,13 +80,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-本表用于 RP2040/RP2350 跨代 的「时钟与复位」核对：先确认供电/共地与 Raspberry Pi Pico vs Pico 2 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
+本表用于 RP2040/RP2350 跨代的「时钟与复位」核对：先确认供电/共地与 Raspberry Pi Pico vs Pico 2 的默认引脚状态，再按 12 个要点逐项打勾；每改一项只引入一个变量并记录测量结果。
 
 ## 易错点与边界条件
 
 - 易错点：改 PLL 需按 datasheet 顺序配置与等待 lock；XOSC 启动失败会卡在时钟初始化。
 - 边界条件：仅 RP2350 有；引脚映射与时钟配置严格；Pico 2 板卡是否引出查文档。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -112,3 +110,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-rp2040-rp2350-cross-periph-007](./r01-rp2040-rp2350-cross-periph-007.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代外设/寄存器速查表：GPIO 功能复用（Pico W vs P](./r01-rp2040-rp2350-cross-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代外设/寄存器速查表：Bootrom / 启动（RP2040 v](./r01-rp2040-rp2350-cross-periph-005.md)

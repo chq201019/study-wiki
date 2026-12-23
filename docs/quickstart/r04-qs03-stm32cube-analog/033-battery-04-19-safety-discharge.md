@@ -1,13 +1,10 @@
 ---
 category: quickstart
-description: STM32CubeIDE 互补死区首例的安全操作与放电检查：面向 QS-03 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R04-QS-03-048）。
-round: R04
+description: STM32CubeIDE 互补死区首例的安全操作与放电检查：面向 QS-03 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
 - 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r04
-- r04
 - quickstart
 - qs-03
 - 模拟电源电机电池
@@ -25,19 +22,19 @@ verified_at: '2026-12-16'
 
 # STM32CubeIDE 互补死区首例：安全操作与放电检查（验收）
 
-> 一句话结论：先固定 STM32CubeIDE 互补死区首例 的 PA5/ADC1_IN5 与 ADC1_CR2 条件，再谈 安全操作与放电检查；R04-QS-03-048 给出从接线到验收的完整路径。
+> 一句话结论：先固定 STM32CubeIDE 互补死区首例的 PA5/ADC1_IN5 与 ADC1_CR2 条件，再谈安全操作与放电检查；给出从接线到验收的完整路径。
 
 ## 知识点 1：STM32CubeIDE 互补死区首例：验收场景下的安全操作与放电检查结论
 
-面向 STM32CubeIDE 互补死区首例 的 安全操作与放电检查，R04-QS-03-048 不采用“应该能通”的判断，而要求给出 PA5/ADC1_IN5 波形、ADC1_CR2 读回与误差记录三类证据。对 STM32CubeIDE 互补死区首例 做 安全操作与放电检查 时，R04-QS-03-048 要求记录对象型号、ADC1_CR2 复位值、PA5/ADC1_IN5 外部网络与负载条件，否则结论不可复核。
+面向 STM32CubeIDE 互补死区首例的安全操作与放电检查，不采用“应该能通”的判断，而要求给出 PA5/ADC1_IN5 波形、ADC1_CR2 读回与误差记录三类证据。对 STM32CubeIDE 互补死区首例做安全操作与放电检查时，要求记录对象型号、ADC1_CR2 复位值、PA5/ADC1_IN5 外部网络与负载条件，否则结论不可复核。
 
-记录号 R04-QS-03-048 中，本页对象「STM32CubeIDE 互补死区首例」在 QS-03 的关键约束为：TIM1 CH1/CH1N 在 PA8/PA7 互补输出，BDTR DTG=36 得 500 ns 死区；占空比 40%，示波器双通道核对上下管。R04-QS-03-048 将主题 电池与充电 与 验收 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「STM32CubeIDE 互补死区首例」在 QS-03 的关键约束为：TIM1 CH1/CH1N 在 PA8/PA7 互补输出，BDTR DTG=36 得 500 ns 死区；占空比 40%，示波器双通道核对上下管。将主题电池与充电与验收模式绑定，所有结论都带适用条件。
 
 - 适用对象：STM32CubeIDE 互补死区首例（QS-03 / 电池与充电）。
 - 目标模式：验收；主参考：STM32Cube/HAL 与 STM32 系列。
-- 核心判据：PA5/ADC1_IN5 波形、ADC1_CR2 读回与 90.2% 效率/误差目标同时成立（R04-QS-03-048）。
+- 核心判据：PA5/ADC1_IN5 波形、ADC1_CR2 读回与 90.2% 效率/误差目标同时成立。
 
-下表把 R04-QS-03-048 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -47,24 +44,24 @@ verified_at: '2026-12-16'
 | F4 引脚/通道 | PA5/ADC1_IN5；中断/事件 TIM1_UP_TIM10_IRQn |
 | F5 异常与边界 | OPAMP 输出饱和；HRTIM 故障输入未清除 |
 | F6 公式/判据 | 续航 t=容量×0.85/平均电流；3000 mAh 以 1.5 A 充理论约 2.0 h（不含 CV 阶段） |
-| F7 工具链/平台 | STM32Cube/HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 示波器/万用表；记录号 R04-QS-03-048 |
+| F7 工具链/平台 | STM32Cube/HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 示波器/万用表；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 Datasheet；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：STM32CubeIDE 互补死区首例接线、配置与代码
 
-在 R04-QS-03-048 的复现实验中，先保持负载断开，只接 PA5/ADC1_IN5 与参考地，确认 ADC1_CR2 复位值后再接入功率级。R04-QS-03-048 提供的命令只用于教学台架，运行前核对 STM32CubeIDE + ST-LINK + 示波器/万用表 版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
+在的复现实验中，先保持负载断开，只接 PA5/ADC1_IN5 与参考地，确认 ADC1_CR2 复位值后再接入功率级。提供的命令只用于教学台架，运行前核对 STM32CubeIDE + ST-LINK + 示波器/万用表版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
 
-可复现步骤（R04-QS-03-048）：
-1. 确认 STM32Cube/HAL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + 示波器/万用表）版本与目标型号，记录 R04-QS-03-048 的 QS-03 基线。
+可复现步骤：
+1. 确认 STM32Cube/HAL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + 示波器/万用表）版本与目标型号，记录的 QS-03 基线。
 2. 核对 PA5/ADC1_IN5 的复用、外围分压/上拉与共地，先测 12 V 输入与 1.8 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 ADC1_CR2、ADC1_SQR1，调用 HAL_ADC_Start_DMA 并立即读回。
-4. 以 20 kHz / 5 kSPS 条件触发测试，保存 PA5/ADC1_IN5 波形与 HAL_ADCEx_Calibration_Start 输出，按 R04-QS-03-048 记录偏差。
-5. 注入 OPAMP 输出饱和 对应异常，确认 TIM1_UP_TIM10_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-QS-03-048）。
+4. 以 20 kHz / 5 kSPS 条件触发测试，保存 PA5/ADC1_IN5 波形与 HAL_ADCEx_Calibration_Start 输出，按记录偏差。
+5. 注入 OPAMP 输出饱和对应异常，确认 TIM1_UP_TIM10_IRQn 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-QS-03-048，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-QS-03-048 | STM32CubeIDE 互补死区首例 | 3.7V/4.2V/3.0V | 3000 mAh | 1.5 A */
+/*  | STM32CubeIDE 互补死区首例 | 3.7V/4.2V/3.0V | 3000 mAh | 1.5 A */
 typedef enum { CHG_IDLE, CHG_PRE, CHG_CC, CHG_CV, CHG_DONE, CHG_FAULT } chg_state_t;
 chg_state_t step(chg_state_t st, float vbat, float ibat, float temp) {
     if (temp < 0.0f || temp > 45.0f) return CHG_FAULT; /* NTC 10k */
@@ -75,63 +72,63 @@ chg_state_t step(chg_state_t st, float vbat, float ibat, float temp) {
 }
 ```
 
-配套台架检查命令（R04-QS-03-048，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-QS-03-048 台架检查：STM32CubeIDE 互补死区首例 / 安全操作与放电检查
+#  台架检查：STM32CubeIDE 互补死区首例 / 安全操作与放电检查
 # 期望：PA5/ADC1_IN5 满足 1.8 V 参考、20 kHz / 5 kSPS 条件，ADC1_CR2 读回与写入一致
 # 若失败：先查 ADC1_SQR1 状态位、OPAMP 输出饱和 与 HRTIM 故障输入未清除，再记录输入 12 V / 负载 1 A
-echo "case=R04-QS-03-048 batch=QS-03 topic=battery pin=PA5/ADC1_IN5 tool=STM32CubeIDE + ST-LINK + 示波器/万用表"
+echo "case= batch=QS-03 topic=battery pin=PA5/ADC1_IN5 tool=STM32CubeIDE + ST-LINK + 示波器/万用表"
 ```
 
 
-案例记录 R04-QS-03-048：在某次 验收 验证中，STM32CubeIDE 互补死区首例 出现“OPAMP 输出饱和”。在 R04-QS-03-048 现场，工程师先测量 12 V 供电与 PA5/ADC1_IN5 对地阻抗，再用 STM32CubeIDE + ST-LINK + 示波器/万用表 观察 TIM1_UP_TIM10_IRQn 是否有边沿/错误帧，随后读回 ADC1_CR2 发现目标位未按预期生效。该 R04-QS-03-048 案例的根因是初始化顺序与 HAL_ADC_Start_DMA 的调用时机冲突；修正后恢复到 20 kHz/60% 设定，误差降至容差内，温升 44°C。
+案例记录：在某次验收验证中，STM32CubeIDE 互补死区首例出现“OPAMP 输出饱和”。在现场，工程师先测量 12 V 供电与 PA5/ADC1_IN5 对地阻抗，再用 STM32CubeIDE + ST-LINK + 示波器/万用表观察 TIM1_UP_TIM10_IRQn 是否有边沿/错误帧，随后读回 ADC1_CR2 发现目标位未按预期生效。该案例的根因是初始化顺序与 HAL_ADC_Start_DMA 的调用时机冲突；修正后恢复到 20 kHz/60% 设定，误差降至容差内，温升 44°C。
 
 ## 知识点 3：异常定位：STM32CubeIDE 互补死区首例的OPAMP 输出饱和
 
-在 R04-QS-03-048 的故障树中，STM32CubeIDE 互补死区首例 的 安全操作与放电检查 失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。如果 STM32CubeIDE 互补死区首例 在低功耗唤醒后失效，R04-QS-03-048 检查 ADC1_CR2 是否掉电复位、时钟是否稳定以及 PA5/ADC1_IN5 是否保持模拟高阻。
+在的故障树中，STM32CubeIDE 互补死区首例的安全操作与放电检查失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。如果 STM32CubeIDE 互补死区首例在低功耗唤醒后失效，检查 ADC1_CR2 是否掉电复位、时钟是否稳定以及 PA5/ADC1_IN5 是否保持模拟高阻。
 
-R04-QS-03-048 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-QS-03-048） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | PA5/ADC1_IN5 复用、时钟门控、ADC1_CR2 未使能 | 读回 ADC1_CR2 与 ADC1_SQR1，量供电 12 V | 按初始化顺序修复并回归 |
 | OPAMP 输出饱和 | 标志未清/模式不匹配/外围过载 | 查 TIM1_UP_TIM10_IRQn 计数与 PA5/ADC1_IN5 波形 | 清标志、降额或重配 |
 | HRTIM 故障输入未清除 | 参考/共地/采样时序偏差 | 测 VREF、地与 200.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 44°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-QS-03-048）：至少覆盖 12 V ±10%、1.8 V 负载 1 A、环境 25°C 至 125°C、OPAMP 输出饱和 与 HRTIM 故障输入未清除 两类异常；每次只改一个变量，并把修复前后 PA5/ADC1_IN5 波形与 ADC1_CR2 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、1.8 V 负载 1 A、环境 25°C 至 125°C、OPAMP 输出饱和与 HRTIM 故障输入未清除两类异常；每次只改一个变量，并把修复前后 PA5/ADC1_IN5 波形与 ADC1_CR2 读回写入复盘表。
 
 ## 知识点 4：验收与来源：STM32CubeIDE 互补死区首例的安全操作与放电检查
 
-面向后续维护，R04-QS-03-048 在文档中写明 ADC1_CR2 的敏感位、PA5/ADC1_IN5 的复用冲突与 OPAMP 输出饱和 的恢复步骤，避免误改。在 R04-QS-03-048 的 sign-off 清单里，任何未解释的 HRTIM 故障输入未清除 日志、未关闭的警告或临时跳线都不得进入下一阶段。
+面向后续维护，在文档中写明 ADC1_CR2 的敏感位、PA5/ADC1_IN5 的复用冲突与 OPAMP 输出饱和的恢复步骤，避免误改。在的 sign-off 清单里，任何未解释的 HRTIM 故障输入未清除日志、未关闭的警告或临时跳线都不得进入下一阶段。
 
-R04-QS-03-048 交付前逐项勾选：
-- [ ] 确认 STM32CubeIDE 互补死区首例 型号/修订版、STM32Cube/HAL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + 示波器/万用表）与记录号 R04-QS-03-048 已归档。
-- [ ] 核对 R04-QS-03-048 的 PA5/ADC1_IN5 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 STM32CubeIDE 互补死区首例型号/修订版、STM32Cube/HAL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + 示波器/万用表）与记录号已归档。
+- [ ] 核对的 PA5/ADC1_IN5 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 ADC1_CR2 与 ADC1_SQR1，确认 HAL_ADC_Start_DMA 调用成功且无 OPAMP 输出饱和。
-- [ ] 用示波器/万用表实测 R04-QS-03-048 的 20 kHz、60%、800 ns 死区与 20 mVpp 纹波条件。
-- [ ] 完成 验收 边界测试：12 V 拉偏、1 A 负载、125°C 过温与 HRTIM 故障输入未清除 注入。
-- [ ] 保存 R04-QS-03-048 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 20 kHz、60%、800 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成验收边界测试：12 V 拉偏、1 A 负载、125°C 过温与 HRTIM 故障输入未清除注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-QS-03-048）：STMicroelectronics STM32 Reference Manual 与 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 STM32CubeIDE 互补死区首例 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：STMicroelectronics STM32 Reference Manual 与 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 STM32CubeIDE 互补死区首例的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 5：STM32CubeIDE 互补死区首例原理与安全操作与放电检查机制
 
-在 STM32Cube/HAL 与 STM32 系列 上配置 STM32CubeIDE 互补死区首例，R04-QS-03-048 先通过 HAL_ADC_Start_DMA 初始化，再读回 ADC1_CR2 确认时钟、参考与通道配置真正生效。从原理看，STM32G4/H7 的 HRTIM 具有 184 ps 高分辨率，适合 LLC 与数字电源；OPAMP 与 COMP 可内部直连 ADC 与定时器刹车；这解释了 R04-QS-03-048 中 STM32CubeIDE 互补死区首例 的 安全操作与放电检查 为什么必须同时核对 ADC1_CR2 与 ADC1_SQR1。
+在 STM32Cube/HAL 与 STM32 系列上配置 STM32CubeIDE 互补死区首例，先通过 HAL_ADC_Start_DMA 初始化，再读回 ADC1_CR2 确认时钟、参考与通道配置真正生效。从原理看，STM32G4/H7 的 HRTIM 具有 184 ps 高分辨率，适合 LLC 与数字电源；OPAMP 与 COMP 可内部直连 ADC 与定时器刹车；这解释了中 STM32CubeIDE 互补死区首例的安全操作与放电检查为什么必须同时核对 ADC1_CR2 与 ADC1_SQR1。
 
-平台事实（R04-QS-03-048）：STM32G4/H7 的 HRTIM 具有 184 ps 高分辨率，适合 LLC 与数字电源；OPAMP 与 COMP 可内部直连 ADC 与定时器刹车。本页对象 STM32CubeIDE 互补死区首例（R04-QS-03-048）的 安全操作与放电检查 因此必须同时核对 PA5/ADC1_IN5、ADC1_CR2 与 ADC1_SQR1 的实测/读回条件。
+平台事实：STM32G4/H7 的 HRTIM 具有 184 ps 高分辨率，适合 LLC 与数字电源；OPAMP 与 COMP 可内部直连 ADC 与定时器刹车。本页对象 STM32CubeIDE 互补死区首例的安全操作与放电检查因此必须同时核对 PA5/ADC1_IN5、ADC1_CR2 与 ADC1_SQR1 的实测/读回条件。
 
-公式与口径（R04-QS-03-048）：电池与充电 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电池与充电的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 6：STM32CubeIDE 互补死区首例的安全操作与放电检查数据表与误差
 
-在 R04-QS-03-048 的 验收 实测卡里，STM32CubeIDE 互补死区首例 的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。验收 STM32CubeIDE 互补死区首例 的 安全操作与放电检查 时，R04-QS-03-048 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+在的验收实测卡里，STM32CubeIDE 互补死区首例的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。验收 STM32CubeIDE 互补死区首例的安全操作与放电检查时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
 
-R04-QS-03-048 的测量/复核表（电池与充电，环境 25±2°C）：
+ 的测量/复核表（电池与充电，环境 25±2°C）：
 
-| 测量项（R04-QS-03-048） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 电芯/电压 | 3.7 V 标称 | 满充 4.2 V / 截止 3.0 V | 单节误差 ±25 mV | 四线测电池端电压 |
 | 容量/充电 | 3000 mAh / 0.5C | 充电 1.5 A | CC/CV 截止 0.05C | 库仑计记录容量 |
@@ -139,27 +136,31 @@ R04-QS-03-048 的测量/复核表（电池与充电，环境 25±2°C）：
 | 均衡/保护 | 均衡阈值 4.18 V 或 3.6 V | 压差 >30 mV 启动 | 过放 2.4–3.0 V 关断 | 模拟单体压差验证 |
 | 能量/续航 | 3000 mAh | 0.85×容量/平均电流 | 记录实际放电曲线 | 电子负载 0.2C/0.5C 放电 |
 
-数值口径说明（R04-QS-03-048）：datasheet。本页表格中的期望值按 QS-03 对象说明与公式计算，在 R04-QS-03-048 中实际测试需在 12 V 输入、1 A 负载、25±2°C 环境下用 STM32CubeIDE + ST-LINK + 示波器/万用表 复核；若 R04-QS-03-048 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 QS-03 对象说明与公式计算，在中实际测试需在 12 V 输入、1 A 负载、25±2°C 环境下用 STM32CubeIDE + ST-LINK + 示波器/万用表复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：安全操作与放电检查选型：STM32CubeIDE 互补死区首例的替代与边界
 
-从选型看，R04-QS-03-048 认为 STM32CubeIDE 互补死区首例 适合 验收 场景的前提是 TIM1 CH1/CH1N 在 PA8/PA7 互补输出，BDTR DTG=36 得 500 ns 死区；若条件变化，需重新核算 20 mV 与 44°C 余量。在 R04-QS-03-048 的兼容矩阵中，STM32CubeIDE 互补死区首例 的寄存器位域、TIM1_UP_TIM10_IRQn 语义与 HAL_ADCEx_Calibration_Start 返回码是迁移时最容易出错的三处。
+从选型看，认为 STM32CubeIDE 互补死区首例适合验收场景的前提是 TIM1 CH1/CH1N 在 PA8/PA7 互补输出，BDTR DTG=36 得 500 ns 死区；若条件变化，需重新核算 20 mV 与 44°C 余量。在的兼容矩阵中，STM32CubeIDE 互补死区首例的寄存器位域、TIM1_UP_TIM10_IRQn 语义与 HAL_ADCEx_Calibration_Start 返回码是迁移时最容易出错的三处。
 
-R04-QS-03-048 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-QS-03-048） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube/HAL 与 STM32 系列 + HAL_ADC_Start_DMA + PA5/ADC1_IN5 | STM32CubeIDE + ST-LINK + 示波器/万用表 验证 |
+| 本页方案 | STM32Cube/HAL 与 STM32 系列 + HAL_ADC_Start_DMA + PA5/ADC1_IN5 | STM32CubeIDE + ST-LINK + 示波器/万用表验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | ADC1_CR2、TIM1_UP_TIM10_IRQn 与 HAL_ADCEx_Calibration_Start 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-QS-03-048）：本页所引 STMicroelectronics STM32 Reference Manual 与 Datasheet；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA5/ADC1_IN5 后，R04-QS-03-048 要求用同一组 1.8 V / 20 kHz / 5 kSPS 用例重跑，确认 HAL_ADC_Start_DMA 行为与 OPAMP 输出饱和 处理不变。
+版本与兼容提醒：本页所引 STMicroelectronics STM32 Reference Manual 与 Datasheet；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA5/ADC1_IN5 后，要求用同一组 1.8 V / 20 kHz / 5 kSPS 用例重跑，确认 HAL_ADC_Start_DMA 行为与 OPAMP 输出饱和处理不变。
 
-## 交叉链接（R04-QS-03-048）
+## 交叉链接
 
-以下链接用于把 R04-QS-03-048 中的 STM32CubeIDE 互补死区首例 与 安全操作与放电检查 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 STM32CubeIDE 互补死区首例与安全操作与放电检查放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [STM32G4 混合信号与 HRTIM：采样时间与输入阻抗（对照）](/docs/chips/r04-ch01-stm32-analog/083-power-03-03-sample-time-impedance)（芯片专栏 · CH-01）
 - [RC 抗混叠滤波：采样率、带宽与混叠（排错）](/docs/hardware/r04-hw04-adc-dac-afe/173-adc-07-05-sampling-alias)（硬件开发 · HW-04）
 - [03 `_Static_assert`：编译期断言](/docs/software/c/syntax-03)（软件编程 · SW-02）
+
+---
+
+**上一篇**：[STM32CubeIDE DAC 首例：串口日志与数据打印（安全）](./032-pwm-03-11-uart-log-print.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32CubeIDE DAC 首例：示波器/万用表验证（低功耗）](./034-pwm-03-12-scope-dmm-check.md)

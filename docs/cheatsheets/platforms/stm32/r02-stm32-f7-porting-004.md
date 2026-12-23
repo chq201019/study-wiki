@@ -1,18 +1,16 @@
 ---
-title: "STM32F7 移植/验证速查表：从 STM32H7 迁到 STM32F7——RTC/低功耗定时迁移（STM32H7 → STM32F7 · R02-004）"
-description: "STM32F7 移植/验证速查表：RTC/低功耗定时迁移；适用 STM32H7 → STM32F7 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F7 移植/验证速查表：从 STM32H7 迁到 STM32F7——RTC/低功耗定时迁移（STM32H7 → STM32F7）"
+description: "STM32F7 移植/验证速查表：RTC/低功耗定时迁移；适用 STM32H7 → STM32F7 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
   - "series/stm32-f7"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
 series: "stm32-f7"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F7 / STM32H7 → STM32F7 / STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F7 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F7 移植/验证速查表：从 STM32H7 迁到 STM32F7——RTC/低功耗定时迁移（STM32H7 → STM32F7 · R02-004）
+# STM32F7 移植/验证速查表：从 STM32H7 迁到 STM32F7——RTC/低功耗定时迁移（STM32H7 → STM32F7）
 
-> **适用型号/版本**：STM32F7（代表：STM32H7 → STM32F7）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32F7（代表：STM32H7 → STM32F7）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **从 STM32H7 平台迁到 STM32F7 平台｜迁移范围与版本基线**：目标为 STM32F7（STM32H7 → STM32F7），目标 SDK 为 STM32CubeF7 v1.17.x；源平台为 STM32H7（STM32CubeH7 v1.11.x）。本篇围绕「RTC/低功耗定时迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **从 STM32H7 平台迁到 STM32F7 平台 / 核心差异总览**：源 GPIO 模型 GPIOA_IDR/ODR；目标 GPIO 模型 GPIOA_IDR/ODR；源中断：EXTI0–15 经 SYSCFG_EXTICR 路由；目标中断：DMA 与外设访问 D2 域 SRAM 需注意 Cache 维护（SCB_CleanDCache_by_Addr/Invalidate）。重点标记不能直接映射的引脚、寄存器与 API。
 3. **引脚/封装/电气比对 · 从 STM32H7 平台迁到 STM32F7 平台**：源引脚条件 PH0/PH1（HSE 晶振），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 PH0/PH1（HSE 晶振），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）。先建立引脚对照表并比对启动/调试/复用/驱动能力，必要时加电平转换。
-4. **GPIO 初始化改写（从 STM32H7 平台迁到 STM32F7 平台）**：把源侧 HAL_Delay() 改写为目标侧 HAL_Delay()，并且按 GPIOA_IDR/ODR 设置方向/上下拉/复用；目标侧 GPIO 在 AHB1，时钟 RCC_AHB1ENR
+4. **GPIO 初始化改写（从 STM32H7 平台迁到 STM32F7 平台）**：把源侧 HAL_Delay 改写为目标侧 HAL_Delay，并且按 GPIOA_IDR/ODR 设置方向/上下拉/复用；目标侧 GPIO 在 AHB1，时钟 RCC_AHB1ENR
 5. **从 STM32H7 平台迁到 STM32F7 平台｜中断与回调改写**：源运用 TIMx_UP，目标运用 TIMx_UP；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
 6. **从 STM32H7 平台迁到 STM32F7 平台 / 定时器/PWM/时钟改写**：源定时器 HRTIM 仅部分 H7 型号（如 H7A3/H7B3）；目标定时器 TIM1/TIM8（高级）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（按型号）；将源寄存器 TIM2_CR1 与目标 TIM2_CR1 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
 7. **低功耗/看门狗改写 · 从 STM32H7 平台迁到 STM32F7 平台**：源低功耗 Stop 模式可保持 D2 SRAM 与备份域，EXTI/RTC/LPTIM 唤醒；目标低功耗 Stop 模式时钟停、SRAM 保持；重写唤醒源、时钟门控与状态保存，比对看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_IDR/ODR | GPIOA_IDR/ODR | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 STM32F7 |
-| 中断与回调 | TIMx_UP | TIMx_UP | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 STM32F7 |
-| 定时器/PWM | TIM2_CR1 | TIM2_CR1 | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 STM32F7 |
-| 低功耗/唤醒 | PWR_CSR1 | PWR_CSR1 | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 STM32F7 |
-| 工具链/烧录 | openocd -f interface/stlink.cfg -f target/stm32h7x.cfg | openocd -f interface/stlink.cfg -f target/stm32f7x.cfg | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 STM32F7 |
+| GPIO 引脚/复用 | GPIOA_IDR/ODR | GPIOA_IDR/ODR | 按 RTC/低功耗定时迁移改写并回归测试；目标 STM32F7 |
+| 中断与回调 | TIMx_UP | TIMx_UP | 按 RTC/低功耗定时迁移改写并回归复验；目标 STM32F7 |
+| 定时器/PWM | TIM2_CR1 | TIM2_CR1 | 按 RTC/低功耗定时迁移改写并回归测试；目标 STM32F7 |
+| 低功耗/唤醒 | PWR_CSR1 | PWR_CSR1 | 按 RTC/低功耗定时迁移改写并回归复验；目标 STM32F7 |
+| 工具链/烧录 | openocd -f interface/stlink.cfg -f target/stm32h7x.cfg | openocd -f interface/stlink.cfg -f target/stm32f7x.cfg | 按 RTC/低功耗定时迁移改写并回归复验；目标 STM32F7 |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F7 HAL · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · STM32H7 → STM32F7 · R02-004
+/* STM32Cube STM32F7 HAL · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · STM32H7 → STM32F7 · 
  * 主题: RTC/低功耗定时迁移 | 焦点: PA1/PA2/PA3（TIM2/TIM5/USART2） */
 #include "stm32f7xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F7（STM32H7 → STM32F7）的「RTC/低功耗定时迁移」场景，先锁定焦点资源 PA1/PA2/PA3（TIM2/TIM5/USART2） 与 PA8–PA11（TIM1_CH1–4），再用下方对照表规划引脚/寄存器/命令。 推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F7（STM32H7 → STM32F7）的「RTC/低功耗定时迁移」场景，先锁定焦点资源 PA1/PA2/PA3（TIM2/TIM5/USART2） 与 PA8–PA11（TIM1_CH1–4），再用下方对照表规划引脚/寄存器/命令。推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,26 +91,26 @@ void r02_gpio_init(void) {
 ## 从 STM32H7 平台迁到 STM32F7 平台（5 步）
 
 - 步骤 1（引脚与电气）：查验 STM32H7 与 STM32F7 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 PA1/PA2/PA3（TIM2/TIM5/USART2） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_IDR/ODR / HAL_Delay() 改为目标侧 GPIOA_IDR/ODR / HAL_Delay()，并复验上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_IDR/ODR / HAL_Delay 改为目标侧 GPIOA_IDR/ODR / HAL_Delay，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 TIMx_UP 到 TIMx_UP、TIM2_CR1 到 TIM2_CR1，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 PWR_CSR1 设定低功耗与唤醒，按 openocd -f interface/stlink.cfg -f target/stm32f7x.cfg 构建/烧录/调试，查验看门狗与复位行为。
-- 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ST RM0410 STM32F76xxx/77xxx Reference Manual / STM32F7 系列数据手册 版本、实测频率/电流与遗留差异。
+- 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ST RM0410 STM32F76xxx/77xxx Reference Manual / STM32F7 系列数据手册版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（STM32H7 → STM32F7）：围绕「RTC/低功耗定时迁移」在 PA1/PA2/PA3（TIM2/TIM5/USART2） 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并查验 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 PA8–PA11（TIM1_CH1–4） 作交叉复核，对照 `TIM1_CCER` 与 `EXTI3` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 PA8–PA11（TIM1_CH1–4） 作交叉复核，对照 `TIM1_CCER` 与 `EXTI3` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1 PWM 无输出（BDTR.MOE=0）」边界场景，按本页定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32H7 → STM32F7｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32H7 → STM32F7｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32F7 | STM32H7 → STM32F7
+#  复核命令单 | STM32F7 | STM32H7 → STM32F7
 # 主题: RTC/低功耗定时迁移 | 焦点: PA1/PA2/PA3（TIM2/TIM5/USART2）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f7x.cfg
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-f7-porting-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f7-porting-001.md)
+
+---
+
+**上一篇**：[STM32F7 移植/验证速查表：从 STM32F2 迁到 STM32F7——调试引脚与烧录接口](./r02-stm32-f7-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F7 工具链命令速查表：CMake/Kconfig 配置（STM32F746ZGT6](./r02-stm32-f7-toolchain-001.md)

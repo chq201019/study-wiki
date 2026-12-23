@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 外设/寄存器速查表：外设时钟使能与复位（ATmega128A · R02-005）"
-description: "其他 AVR 外设/寄存器速查表：外设时钟使能与复位；适用 ATmega128A 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 外设/寄存器速查表：外设时钟使能与复位（ATmega128A）"
+description: "其他 AVR 外设/寄存器速查表：外设时钟使能与复位；适用 ATmega128A 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/avr-other"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "avr-other"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega128A / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 外设/寄存器速查表：外设时钟使能与复位（ATmega128A · R02-005）
+# 其他 AVR 外设/寄存器速查表：外设时钟使能与复位（ATmega128A）
 
-> **适用型号/版本**：其他 AVR（代表：ATmega128A）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：其他 AVR（代表：ATmega128A）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,10 +44,10 @@ sources:
 6. **外设时钟使能与复位｜时钟使能、复位与访问前提**：评审与测试时重点看 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） 的外设时钟/复位是否已使能；avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **外设时钟使能与复位 / 寄存器设定顺序（焦点 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） 与 PORTA–F PINnCTRL（ATmega4809） 核实写入生效。
 8. **中断优先级与并发 · 外设时钟使能与复位**：USART0_RX_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到 其他 AVR；ATmega1284P/485 引脚与 328P 不兼容导致 ISP 失败 是「外设时钟使能与复位」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **高发寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到其他 AVR；ATmega1284P/485 引脚与 328P 不兼容导致 ISP 失败是「外设时钟使能与复位」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **外设时钟使能与复位｜调试观测与读回**：运用 avr-size --format=avr --mcu=atmega1284p firmware.elf、avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i 或调试器读回 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） 与外设状态寄存器；结合 ATmega4809 PA0–PA7（UPDI 在 PA0） 的实测波形/电平判断是设定故障还是电气故障。
-11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 EICRA/EICRB/EIMSK（经典） 等目标寄存器逐项复验。
-12. **来源与边界说明 · 外设时钟使能与复位**：核验日期 2026-12-16；基于 avr-libc 2.2.0 与 megaAVR Core（ATmega4809）文档 与 Microchip 8-bit AVR Errata 汇总（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 EICRA/EICRB/EIMSK（经典） 等目标寄存器逐项复验。
+12. **来源与边界说明 · 外设时钟使能与复位**：核验日期 2026-12-16；基于 avr-libc 2.2.0 与 megaAVR Core（ATmega4809）文档与 Microchip 8-bit AVR Errata 汇总（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · 其他 AVR · ATmega128A · R02-005
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · 其他 AVR · ATmega128A · 
  * 主题: 外设时钟使能与复位 | 焦点: PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,7 +78,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-处理 其他 AVR（ATmega128A）的「外设时钟使能与复位」时，把 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） 作为入口、PORTA–F PINnCTRL（ATmega4809） 作为交叉比对项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理其他 AVR（ATmega128A）的「外设时钟使能与复位」时，把 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） 作为入口、PORTA–F PINnCTRL（ATmega4809） 作为交叉比对项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「外设时钟使能与复位」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ATmega128A）：围绕「外设时钟使能与复位」在 PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809） 上搭建最小复验，记录 `avr-size --format=avr --mcu=atmega1284p firmware.elf` 的输出，并查验 `PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809）` 的读回值。
-- 任务 B：以 PORTA–F PINnCTRL（ATmega4809） 作交叉比对，对照 `TCA0_CTRLA/CTRLB/PER/CCMP0–2（ATmega4809）` 与 `USB_GEN_vect（AT90USB1286）` 比对周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 PORTA–F PINnCTRL（ATmega4809） 作交叉比对，对照 `TCA0_CTRLA/CTRLB/PER/CCMP0–2（ATmega4809）` 与 `USB_GEN_vect（AT90USB1286）` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「所选器件型号与 avr-gcc -mmcu 参数不一致（ATmega4809 需 -mmcu=atmega4809 并链接 megaAVR core 启动）」边界场景，按本页定位步骤排查并用 `avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega128A｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ATmega128A｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | 其他 AVR | ATmega128A
+#  复核命令单 | 其他 AVR | ATmega128A
 # 主题: 外设时钟使能与复位 | 焦点: PORTx_DIR/OUT/IN/INTFLAGS（megaAVR 0 系列 ATmega4809）
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-avr-other-periph-006.md)
+- [相关速查表：（同系列同表型）](./r02-avr-other-periph-006.md)
+
+---
+
+**上一篇**：[其他 AVR 外设/寄存器速查表：WDTCSR 看门狗寄存器（AT90USB1286](./r02-avr-other-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器（ATtiny412](./r02-avr-other-periph-006.md)

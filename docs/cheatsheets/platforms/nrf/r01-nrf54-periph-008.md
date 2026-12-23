@@ -1,15 +1,13 @@
 ---
-title: "nRF54 外设/寄存器速查表：温度 / 比较器 / QDEC / PDM / I2S（nRF54H20 · R01-008）"
-description: "nRF54 外设/寄存器速查表：温度 / 比较器 / QDEC / PDM / I2S；适用 nRF54H20 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF54 外设/寄存器速查表：温度 / 比较器 / QDEC / PDM / I2S（nRF54H20）"
+description: "nRF54 外设/寄存器速查表：温度 / 比较器 / QDEC / PDM / I2S；适用 nRF54H20 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54H20 / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF54 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# nRF54 外设/寄存器速查表：温度 / 比较器 / QDEC / PDM / I2S（nRF54H20 · R01-008）
+# nRF54 外设/寄存器速查表：温度 / 比较器 / QDEC / PDM / I2S（nRF54H20）
 
-> **适用型号/版本**：nRF54（代表型号：nRF54H20）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF54（代表型号：nRF54H20）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF54 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF54 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-nrf54-periph-005](./r01-nrf54-periph-005.md)
+
+---
+
+**上一篇**：[nRF54 外设/寄存器速查表：TIMER / RTC（nRF54L05）](./r01-nrf54-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 引脚映射速查表：NFC / RF（nRF54L15-DK (PCA10156)](./r01-nrf54-pinout-001.md)

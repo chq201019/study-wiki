@@ -1,18 +1,14 @@
 ---
-title: "C07 Trait 与泛型 r04-s21：高阶生命周期约束 for 与回调 trait"
-description: "C07 Trait 与泛型 r04-s21：高阶生命周期约束 for 与回调 trait：高阶生命周期约束 for 与回调 trait（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C07 Trait 与泛型高阶生命周期约束 for 与回调 trait"
+description: "C07 Trait 与泛型 r04-s21：高阶生命周期约束 for 与回调 trait：高阶生命周期约束 for 与回调 trait（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c07"
   - "main-section"
   - "topic/trait"
   - "topic/generics"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -25,7 +21,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C07 Trait 与泛型 r04-s21：高阶生命周期约束 for 与回调 trait
+# C07 Trait 与泛型高阶生命周期约束 for 与回调 trait
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C07 Trait 与泛型｜类型：主章节｜节号：r04-s21｜主题：高阶生命周期约束 for 与回调 trait
 
@@ -40,9 +36,9 @@ verified_at: "2026-12-16"
 
 ## 概念与约束
 
-围绕「高阶生命周期约束 for 与回调 trait」，下面从规则边界、主机示例、错误诊断与练习验收四步推进。在C07 Trait 与泛型的工程训练里，「高阶生命周期约束 for 与回调 trait」常被用来检验是否真正理解trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，R04 追加模拟/电源/电机/电池与 trait/集合深化实验。「高阶生命周期约束 for 与回调 trait」看似局部技巧，实际牵动trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，R04 追加模拟/电源/电机/电池与 trait/集合深化实验中的类型关系与错误处理策略。把「高阶生命周期约束 for 与回调 trait」讲清楚的标准是：能给反例、能解释诊断、能写出通过测试的修复。把「高阶生命周期约束 for 与回调 trait」放进工程时，先写清输入范围与失败条件，再决定哪些交给类型系统、哪些留给测试。本节把「高阶生命周期约束 for 与回调 trait」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
+围绕「高阶生命周期约束 for 与回调 trait」，下面从规则边界、主机示例、错误诊断与练习验收四步推进。在C07 Trait 与泛型的工程训练里，「高阶生命周期约束 for 与回调 trait」常被用来检验是否真正理解trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，追加模拟/电源/电机/电池与 trait/集合深化实验。「高阶生命周期约束 for 与回调 trait」看似局部技巧，实际牵动trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，追加模拟/电源/电机/电池与 trait/集合深化实验中的类型关系与错误处理策略。把「高阶生命周期约束 for 与回调 trait」讲清楚的标准是：能给反例、能解释诊断、能写出通过测试的修复。把「高阶生命周期约束 for 与回调 trait」放进工程时，先写清输入范围与失败条件，再决定哪些交给类型系统、哪些留给测试。本节把「高阶生命周期约束 for 与回调 trait」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
 
-### 问题背景：为什么工程中需要 高阶生命周期约束 for 与回调 trait
+### 问题背景：为什么工程中需要高阶生命周期约束 for 与回调 trait
 
 ### 要点 1：高阶生命周期约束 for 与回调 trait 的状态表达
 
@@ -72,7 +68,7 @@ verified_at: "2026-12-16"
 
 1. 证据记录：本节「高阶生命周期约束 for 与回调 trait」引用的基础事实为blanket impl 写作 impl&lt;T: Display> Wrapper for T，编译器会检查与具体类型实现是否重叠，冲突时报 E0119，实验时请保留版本信息。
 2. 事实核对：围绕「高阶生命周期约束 for 与回调 trait」，运算符重载通过 std::ops::Add::add 等 trait 方法实现，Add 的 Output 关联类型决定加法结果类型，该结论已在 rustc 1.85.0 / edition 2024 环境核对。
-3. 关键依据：「高阶生命周期约束 for 与回调 trait」涉及trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，R04 追加模拟/电源/电机/电池与 trait/集合深化实验，其中关联类型把每个实现绑定到一个具体类型，例如总线地址宽度或定时器计数类型，避免泛型参数在签名中扩散，实验时请保留命令与版本输出。
+3. 关键依据：「高阶生命周期约束 for 与回调 trait」涉及trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，追加模拟/电源/电机/电池与 trait/集合深化实验，其中关联类型把每个实现绑定到一个具体类型，例如总线地址宽度或定时器计数类型，避免泛型参数在签名中扩散，实验时请保留命令与版本输出。
 4. 可核验要点：学习「高阶生命周期约束 for 与回调 trait」需要记住默认方法可给总线 trait 提供通用重试或批量写封装，实现者只需给出底层单次读写，若行为不符先检查工具链与输入边界。
 
 ## 示例验证
@@ -210,3 +206,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「高阶生命周期约束 for 与回调 trait」参考 The Rust Programming Language（doc.rust-lang.org/book）：Generic Types, Traits, and Lifetimes（ch10-00-generics.html（核验日期 2026-12-16））、The Rust Programming Language（doc.rust-lang.org/book）：Using Trait Objects That Allow for Values of Different Types（ch18-02-trait-objects.html（核验日期 2026-12-16））、embedded-hal 文档（docs.rs/embedded-hal/latest/embedded_hal/）（核验日期 2026-12-16）、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「高阶生命周期约束 for 与回调 trait」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C07 Trait 与泛型常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C07 Trait 与泛型 impl Trait 参数位置与返回位置差异](./r04-s22-impl-trait-argument-return.md)

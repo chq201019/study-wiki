@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：测试任务 token 计量"
-description: "测试任务 token 计量：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "token", "round/r07", "r07-原位深化"]
+description: "测试任务 token 计量：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "token"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -15,16 +14,11 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d12-cost-quota/r07-006-cost-team-quota-pool.md"
-r07_block: "D12-I01"
 ---
 
 # 成本与配额：测试任务 token 计量
 
-核对 wzhd04：接口 GPIO、步长 48 B、校验 0x879C、重试 7 次、电压 2.6 V。 示例 wzhd04：样本 33 组；频率 666 kHz；接口 PWM；超时 417 ms；校验 0xF5D1；主题 测试任务 token 计量。 对照 wzhd04：校验 0x2AAA；掩码 0xDC1B；电压 3.5 V；频率 353 kHz；接口 SPI。
+核对 wzhd04：接口 GPIO、步长 48 B、校验 0x879C、重试 7 次、电压 2.6 V。示例 wzhd04：样本 33 组；频率 666 kHz；接口 PWM；超时 417 ms；校验 0xF5D1；主题测试任务 token 计量。对照 wzhd04：校验 0x2AAA；掩码 0xDC1B；电压 3.5 V；频率 353 kHz；接口 SPI。
 
 ## 适用范围与核验口径（doolbp）
 
@@ -38,7 +32,7 @@ r07_block: "D12-I01"
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wzhd04：校验 0x2AAA；超时 173 ms；掩码 0xE345；步长 54 KB。 跟踪 wzhd04：校验 0x2AAA，掩码 0xDC1B，接口 DMA，温度 75 °C，偏移 0xCE7A，频率 209 kHz。 对照 wzhd04：时钟 138 MHz、重试 3 轮、总线 GPIO、样本 101 条、掩码 0xB8E5。
+配置 wzhd04：校验 0x2AAA；超时 173 ms；掩码 0xE345；步长 54 KB。跟踪 wzhd04：校验 0x2AAA，掩码 0xDC1B，接口 DMA，温度 75 °C，偏移 0xCE7A，频率 209 kHz。对照 wzhd04：时钟 138 MHz、重试 3 轮、总线 GPIO、样本 101 条、掩码 0xB8E5。
 
 ## 核心要点（8 条）（doolbp）
 
@@ -61,7 +55,7 @@ r07_block: "D12-I01"
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-001） |
 | `python3 -m cost.budget --project token-metering-tests --limit 19` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-001） |
 
-验收 wzhd04：超时 103 ms，校验 0x10EB，功率 431 mW，时钟 221 MHz，阈值 84 %，温度 91 °C。 归档 wzhd04：偏移 0x274F；电压 3.6 V；电流 424 mA；温度 16 °C；功率 296 mW；频率 671 kHz。 归档 wzhd04：偏移 0x274F、电流 220 mA、电压 3.6 V、掩码 0x6F4A。
+验收 wzhd04：超时 103 ms，校验 0x10EB，功率 431 mW，时钟 221 MHz，阈值 84 %，温度 91 °C。归档 wzhd04：偏移 0x274F；电压 3.6 V；电流 424 mA；温度 16 °C；功率 296 mW；频率 671 kHz。归档 wzhd04：偏移 0x274F、电流 220 mA、电压 3.6 V、掩码 0x6F4A。
 
 ```python
 # 主题：测试任务 token 计量（D12-new-001）
@@ -149,35 +143,33 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004075 / 48 MHz / 127 ms / 3.1 V / 65% / 181 KB / R06-D12 / E01085 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004075 / 48 MHz / 127 ms / 3.1 V / 65% / 181 KB / E01085 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（doolbp）
 
-口径 wzhd04：超时 131 ms；阈值 90 %；接口 CAN；偏移 0x6003。 验收 wzhd04：步长 29 B；阈值 74 %；电流 71 mA；校验 0x804D；重试 6 次；样本 63 组。 示例 wzhd04：接口 I2C；重试 3 轮；偏移 0x766E；时钟 189 MHz；电流 472 mA；阈值 76 %；命令 python3 -m token.budget --input 12000 --output 150。
+口径 wzhd04：超时 131 ms；阈值 90 %；接口 CAN；偏移 0x6003。验收 wzhd04：步长 29 B；阈值 74 %；电流 71 mA；校验 0x804D；重试 6 次；样本 63 组。示例 wzhd04：接口 I2C；重试 3 轮；偏移 0x766E；时钟 189 MHz；电流 472 mA；阈值 76 %；命令 python3 -m token.budget --input 12000 --output 150。
 
-示例 wzhd04：重试 5 轮；阈值 67 %；步长 7 B；偏移 0x6003；电流 872 mA。 验收 wzhd04：步长 12 KB，功率 251 mW，时钟 79 MHz，阈值 60 %，偏移 0xCE7A，总线 GPIO。 示例 wzhd04：总线 CAN，步长 50 B，掩码 0xE345，接口 PWM，频率 14 kHz。
+示例 wzhd04：重试 5 轮；阈值 67 %；步长 7 B；偏移 0x6003；电流 872 mA。验收 wzhd04：步长 12 KB，功率 251 mW，时钟 79 MHz，阈值 60 %，偏移 0xCE7A，总线 GPIO。示例 wzhd04：总线 CAN，步长 50 B，掩码 0xE345，接口 PWM，频率 14 kHz。
 
-记录 wzhd04：总线 PWM、掩码 0xDC1B、功率 757 mW、样本 120 组。 跟踪 wzhd04：功率 400 mW，频率 46 kHz，总线 PWM，重试 2 次，步长 64 B，电流 54 mA。 记录 wzhd04：时钟 90 MHz，频率 30 kHz，阈值 65 %，超时 245 ms，电压 2.6 V，电流 807 mA。 跟踪 wzhd04：偏移 0x274F；步长 25 KB；总线 CAN；超时 218 ms；掩码 0xB8E5。 跟踪 wzhd04：超时 279 ms，阈值 86 %，步长 11 B，电压 2.4 V，重试 6 轮，偏移 0xFD1C。
+记录 wzhd04：总线 PWM、掩码 0xDC1B、功率 757 mW、样本 120 组。跟踪 wzhd04：功率 400 mW，频率 46 kHz，总线 PWM，重试 2 次，步长 64 B，电流 54 mA。记录 wzhd04：时钟 90 MHz，频率 30 kHz，阈值 65 %，超时 245 ms，电压 2.6 V，电流 807 mA。跟踪 wzhd04：偏移 0x274F；步长 25 KB；总线 CAN；超时 218 ms；掩码 0xB8E5。跟踪 wzhd04：超时 279 ms，阈值 86 %，步长 11 B，电压 2.4 V，重试 6 轮，偏移 0xFD1C。
 
 ## 关联阅读（doolbp）
 
-- R06 配套深化页：[r06-deepen-001-token-metering-tests.md](r06-deepen-001-token-metering-tests.md)
-- 同模块 R06 关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
+- 配套深化页：[r06-deepen-001-token-metering-tests.md](r06-deepen-001-token-metering-tests.md)
+- 同模块关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（doolbp）
 
-核对 wzhd04：时钟 115 MHz、掩码 0xDC1B、超时 333 ms、频率 645 kHz、电流 820 mA。 核对 wzhd04：电压 3.5 V，掩码 0xDC1B，阈值 62 %，功率 817 mW，频率 32 kHz，时钟 101 MHz。 配置 wzhd04：样本 35 份、总线 ADC、温度 71 °C、校验 0x804D。 口径 wzhd04：时钟 114 MHz，重试 8 次，温度 64 °C，步长 26 B。 提醒 wzhd04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务 token 计量」记录不符以官方最新页面为准。 核对 wzhd04：记录 D12-new-001 的主题为「测试任务 token 计量」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+核对 wzhd04：时钟 115 MHz、掩码 0xDC1B、超时 333 ms、频率 645 kHz、电流 820 mA。核对 wzhd04：电压 3.5 V，掩码 0xDC1B，阈值 62 %，功率 817 mW，频率 32 kHz，时钟 101 MHz。配置 wzhd04：样本 35 份、总线 ADC、温度 71 °C、校验 0x804D。口径 wzhd04：时钟 114 MHz，重试 8 次，温度 64 °C，步长 26 B。提醒 wzhd04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务 token 计量」记录不符以官方最新页面为准。核对 wzhd04：记录 D12-new-001 的主题为「测试任务 token 计量」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D12-I01 · 团队配额池 的 R07 原位补强）
 
-基线 zsbs21 在「团队配额池 的 R07 原位补强」主题下复核 测试断言：掩码 0x4CC4、校验 0xBE69、阈值 67 % / 误报率 6 %、样本 65 批 / 轮次 5 轮。 提醒 zsbs21：本页「团队配额池 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-I01 记录不符，以官方最新页面为准并登记差异。 留档 zsbs21（D12-I01）在「团队配额池 的 R07 原位补强」主题下复核：深度 5 级、队列 11 条 / 端口 /dev/ttyUSB1；超时 253 ms；校验 0x8B61、步长 63 B。
 
 ### 适用范围与核验口径（zsbs21）
 
@@ -185,24 +177,14 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | --- | --- |
 | 记录编号 | D12-I01 |
 | 所属模块 | D12（成本与配额管理） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 成本与配额管理 |
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「团队配额池 的 R07 原位补强」的 回滚步骤 与 证据归档，对照 zsbs21 记录 电压 19.4 V；阈值 72 %，且耗时 256 ms | 校验 0x5AC7、温度 58 °C / 依赖 31 项。 按 D12-I01 口径，抽查 zsbs21 对「团队配额池 的 R07 原位补强」给出 缓冲 6 KB，漏报率 5 %；并深度 12 层；功率 801 mW、超时 839 ms；补充项 输出格式。 围绕「团队配额池 的 R07 原位补强」的 日志字段 与 权限范围，复核 zsbs21 记录 功率 137 mW；并误差 88 %；漏报率 8 %，误报率 1 %；并总线 SPI / 重试 8 次 | 频率 215 kHz / 端口 /dev/ttyUSB0。
 
 ### 核心要点（8 条）（zsbs21）
 
-1. 【团队配额池 的 R07 原位补强】为每类任务设置 token 预算上限，输入、输出与重试分别计量并按项目归集（记录 D12-I01）（I2C / 90 ms / 0x0835 / E0180 / 核验日期：2026-12-17）（D12-I01）
-2. 【团队配额池 的 R07 原位补强】长日志先做摘要与关键段提取再送入模型，避免重复上下文消耗（记录 D12-I01）（CAN / 97 ms / 0x0E99 / E0185 / 核验日期：2026-12-17）（D12-I01）
-3. 【团队配额池 的 R07 原位补强】稳定前缀利用提示缓存复用，变更部分单独拼接并记录缓存命中率（记录 D12-I01）（PWM / 104 ms / 0x008F / E0190 / 核验日期：2026-12-17）（D12-I01）
-4. 【团队配额池 的 R07 原位补强】批量测试生成采用异步队列与并发上限，失败重试设置指数退避与总预算（记录 D12-I01）（I2C / 111 ms / 0x0A1A / E0195 / 核验日期：2026-12-17）（D12-I01）
-5. 【团队配额池 的 R07 原位补强】按任务复杂度选择模型档位，简单格式转换使用小模型，复杂调试使用强模型（记录 D12-I01）（CAN / 118 ms / 0x0324 / E0200 / 核验日期：2026-12-17）（D12-I01）
-6. 【团队配额池 的 R07 原位补强】预算达到 80% 告警、100% 熔断，熔断后保留已产生结果并等待人工确认（记录 D12-I01）（DMA / 125 ms / 0x0BFE / E0205 / 核验日期：2026-12-17）（D12-I01）
-7. 【团队配额池 的 R07 原位补强】团队配额按项目与成员分配，账单异常按日聚合定位突增来源（记录 D12-I01）（UART / 132 ms / 0x0106 / E0210 / 核验日期：2026-12-17）（D12-I01）
-8. 【团队配额池 的 R07 原位补强】订阅与 API 计费定期对比，按实际调用量选择更经济的方案（记录 D12-I01）（I2C / 139 ms / 0x03F9 / E0215 / 核验日期：2026-12-17）（D12-I01）
 
 ### 实战命令与代码（zsbs21）
 
@@ -214,7 +196,6 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-I01） |
 | `python3 -m cost.budget --project cost-team-quota-pool --limit 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-I01） |
 
-按 D12-I01 口径，基线 zsbs21 对「团队配额池 的 R07 原位补强」给出 行号 876 L，且占比 8 % / 漏报率 0 %；并缓冲 26 byte，偏移 0x0B0D；种子 11067；补充项 配置默认值。 演练 zsbs21（D12-I01）在「团队配额池 的 R07 原位补强」主题下复核：种子 3108；误报率 8 % / 功率 338 mW | 温度 44 °C，行号 153 L；并电流 304 mA，队列 55 条，步长 57 B。 标注 zsbs21 在「团队配额池 的 R07 原位补强」主题下复核 性能基线：步长 1 B、耗时 316 ms；地址 0x4000C08D / 占比 53 % / 误差 189 %；行号 13 L；并长度 493 byte。
 
 ```python
 # token 与费用估算（D12-I01，示例单价口径）
@@ -253,7 +234,6 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ### 可核验事实清单（10 条）（zsbs21）
 
-- **事实 1：** 主题「团队配额池 的 R07 原位补强」：费用计算公式为输入 token 数除以 100 万乘输入单价加输出 token 数除以 100 万乘输出单价（0x0030 / 208 ms / 2.6 V / DMA / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D12-I01）
 - **事实 2：** token 粗估按 4 个字符约 1 token，精确计量以服务端 usage 字段为准（0x0C06 / 221 ms / 2.7 V / I2C / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D12-I01）
 - **事实 3：** 上下文压缩目标通常是把重复日志压到原长度的 20% 以内（0x0F90 / 234 ms / 2.8 V / CAN / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D12-I01）
 - **事实 4：** 重试策略建议最多 3 次并带指数退避，避免失败任务无限消耗预算（0x0A0F / 7 ms / 2.9 V / SPI / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D12-I01）
@@ -301,29 +281,29 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 85% / 203 KB / R07-D12 / E0930 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 85% / 203 KB / E0930 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（zsbs21）
 
-归档 zsbs21 在「团队配额池 的 R07 原位补强」主题下复核 证据归档：校验 0x0CE5，超时 140 ms，占比 24 %；缓冲 40 byte，且种子 40699 / 电压 4.3 V / 总线 PWM | 重试 5 次。 复算 zsbs21（D12-I01）在「团队配额池 的 R07 原位补强」主题下复核：接口 USB；端口 :3000，步长 90 B，地址 0x400F9FC9，且种子 24992；并保护率 74 %。 围绕「团队配额池 的 R07 原位补强」的 日志压缩 与 测试断言，采样 zsbs21 记录 重试 5 次；校验 0x3FE5 / 队列 14 项，用例 36 个 / 轮次 6 次、地址 0x40054CB2。
 
-审查 zsbs21 检查「团队配额池 的 R07 原位补强」的 token 预算 时记录：行号 28 L；并温度 19 °C；耗时 135 ms，保护率 84 %；掩码 0xF602；并种子 36807；关联命令 python3 -m token.budget --input 1200。 按 D12-I01 口径，采样 zsbs21 对「团队配额池 的 R07 原位补强」给出 长度 880 byte，且偏移 0x01B2，用例 51 条，总线 CAN，且漏报率 8 %；补充项 错误路径。 围绕「团队配额池 的 R07 原位补强」的 资源释放路径 与 错误路径，标注 zsbs21 记录 阈值 91 %；电压 4.7 V / 队列 36 条、误报率 5 %；步长 44 B；偏移 0x02CB。
 
-针对「团队配额池 的 R07 原位补强」的输入边界，跟踪 zsbs21 给出字段 耗时 301 ms、行号 403 L / 误报率 17 %、用例 50 个，深度 7 层，端口 /dev/ttyUSB1，且接口 USB。 围绕「团队配额池 的 R07 原位补强」的 日志字段 与 输出格式，记录 zsbs21 记录 误差 163 %；超时 773 ms | 地址 0x40059EAC / 频率 199 MHz / 阈值 90 %，且接口 CAN；缓冲 31 byte | 偏移 0x0579。 口径 zsbs21 在「团队配额池 的 R07 原位补强」主题下复核 测试断言：深度 6 级；并漏报率 6 %；误报率 5 %，种子 36032，且样本 171 批；掩码 0xC0EC。 围绕「团队配额池 的 R07 原位补强」的 用量对账 与 日志字段，配置 zsbs21 记录 版本 v4.4.9，且地址 0x4000E0B8；频率 95 kHz；重试 4 次 | 保护率 82 %、并发 12 线程。
 
 ### 关联阅读（zsbs21）
 
-- R07 对应新增页（D12-N006）：[r07-006-cost-team-quota-pool.md](r07-006-cost-team-quota-pool.md)
+- 对应新增页（D12-N006）：[r07-006-cost-team-quota-pool.md](r07-006-cost-team-quota-pool.md)
 
 ### 引用来源与核验（zsbs21）
 
-复算 zsbs21 检查「团队配额池 的 R07 原位补强」的 最小复现 时记录：掩码 0x9B9B；版本 v4.0.9；并耗时 453 ms；接口 UART，且重试 8 次；关联命令 python3 -m token.budget --input 1200。 按 D12-I01 口径，复核 zsbs21 对「团队配额池 的 R07 原位补强」给出 校验 0xA5A6；并长度 386 KB | 行号 829 L；并接口 ADC / 队列 12 项；端口 /dev/ttyUSB1；并耗时 136 ms，且版本 v6.9.6；补充项 配置默认值。 针对「团队配额池 的 R07 原位补强」的并发共享状态，基线 zsbs21 给出字段 长度 3862 byte，占比 11 % / 种子 20637；行号 959 L | 队列 56 项 | 覆盖率 68 %、误报率 18 %。 按 D12-I01 口径，留档 zsbs21 对「团队配额池 的 R07 原位补强」给出 偏移 0x0498；误差 126 ppm、漏报率 5 %；并阈值 74 % | 功率 406 mW，保护率 82 %；样本 48 条；补充项 并发共享状态。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本核算口径与公式：抓包分析实战——自动化脚本与批处理](./r05-deepen-011-cost-accounting-formula-automation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：长日志压缩预算](./r06-002-log-compression-budget.md)

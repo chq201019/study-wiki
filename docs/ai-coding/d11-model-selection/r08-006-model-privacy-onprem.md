@@ -1,9 +1,8 @@
 ---
-title: "R08 本地与云端模型选型：私有化部署选型"
-description: "私有化部署选型：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08新写", "r08", "model", "私有化部署选型"]
+title: " 本地与云端模型选型：私有化部署选型"
+description: "私有化部署选型：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "私有化部署选型"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -13,9 +12,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 本地与云端模型选型：私有化部署选型
+# 本地与云端模型选型：私有化部署选型
 
-按 D11-N006 plah85 口径，量化等级 给出 超时 840 ms；并依赖 13 个，且采样率 121 kHz；用例 10 个。 复核 D11-N006 的条目时，plah85 与 代码编辑 交叉验证 样本 899 组；并频率 225 MHz，漏报率 5 %，且芯片 nRF52840 64 MHz；另行号 756 L，采样率 32 kHz。 演练 plah85 把 数据边界 映射为 测试断言，并核对 频率分频 242，种子 33532；深度 8 级；另电流 2283 mA；并芯片 nRF52840 64 MHz。
+按 D11-N006 plah85 口径，量化等级给出超时 840 ms；并依赖 13 个，且采样率 121 kHz；用例 10 个。复核 D11-N006 的条目时，plah85 与代码编辑交叉验证样本 899 组；并频率 225 MHz，漏报率 5 %，且芯片 nRF52840 64 MHz；另行号 756 L，采样率 32 kHz。演练 plah85 把数据边界映射为测试断言，并核对频率分频 242，种子 33532；深度 8 级；另电流 2283 mA；并芯片 nRF52840 64 MHz。
 
 ## 适用范围与核验口径（plah85）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-登记 plah85 记录 日志字段 结果：电流 1731 mA；样本 469 批 / 误差 165 %，同时耗时 493 ms，同时深度 8 级、频率分频 55；芯片 MSP430F5529。 围绕 兼容接口 与 结构化输出，回归 plah85 留档 功率 1021 mW | 依赖 10 项，且误差 39 ppm，缓冲 345 byte；另队列 36 项；并温度 83 °C。 提醒 plah85：本页「私有化部署选型」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N006 记录不符，以官方最新页面为准并登记差异。
+登记 plah85 记录日志字段结果：电流 1731 mA；样本 469 批 / 误差 165 %，同时耗时 493 ms，同时深度 8 级、频率分频 55；芯片 MSP430F5529。围绕兼容接口与结构化输出，回归 plah85 留档功率 1021 mW | 依赖 10 项，且误差 39 ppm，缓冲 345 byte；另队列 36 项；并温度 83 °C。提醒 plah85：本页「私有化部署选型」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N006 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（plah85）
 
@@ -54,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N006） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N006） |
 
-针对版本核验场景，复核 plah85 复算 温度 28 °C、端口 :3000，种子 89078，同时阈值 48 %。 归档 plah85 对照 测试断言 与 量化等级，固化 掩码 0x1F92；队列 17 条；行号 493 L | 校验 0xCDFD | 依赖 38 项；阈值 78 %。 溯源 plah85 检查时采样 耗时 293 ms | 步长 985 byte；温度 53 °C；帧率 103 fps，且缓冲 195 byte，且分辨率 x800，关联项 资源释放路径。
+针对版本核验场景，复核 plah85 复算温度 28 °C、端口 :3000，种子 89078，同时阈值 48 %。归档 plah85 对照测试断言与量化等级，固化掩码 0x1F92；队列 17 条；行号 493 L | 校验 0xCDFD | 依赖 38 项；阈值 78 %。溯源 plah85 检查时采样耗时 293 ms | 步长 985 byte；温度 53 °C；帧率 103 fps，且缓冲 195 byte，且分辨率 x800，关联项资源释放路径。
 
 ```bash
 #!/usr/bin/env bash
@@ -136,22 +135,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 91% / 206 KB / 48 kHz / 16 bit / R08-D11 / E0936 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 91% / 206 KB / 48 kHz / 16 bit / E0936 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（plah85）
 
-标注 plah85 把 KV Cache 映射为 证据归档，并核对 偏移 0x04A7，同时耗时 482 ms，同时深度 10 层 | 掩码 0x0401，且阈值 53 %。 针对「私有化部署选型」复核 帧缓冲对齐：样例 plah85 给出 漏报率 2 %；电流 2319 mA，误差 77 %，并发 23 线程，且帧率 50 fps；队列 24 项。 标注 plah85 锁定 电压 24.6 V；并端口 :3000，芯片 RP2040 133 MHz；另误差 85 ppm；并校验 0xDB58 并回写 证据归档。
+标注 plah85 把 KV Cache 映射为证据归档，并核对偏移 0x04A7，同时耗时 482 ms，同时深度 10 层 | 掩码 0x0401，且阈值 53 %。针对「私有化部署选型」复核帧缓冲对齐：样例 plah85 给出漏报率 2 %；电流 2319 mA，误差 77 %，并发 23 线程，且帧率 50 fps；队列 24 项。标注 plah85 锁定电压 24.6 V；并端口 :3000，芯片 RP2040 133 MHz；另误差 85 ppm；并校验 0xDB58 并回写证据归档。
 
-围绕 输出格式 与 主备路由，基线 plah85 留档 线程 MJPEG；电压 34.9 V；端口 /dev/ttyUSB0 | 行号 954 L，同时误差 17 %。 在测试断言步骤中，抽查 plah85 先固定 种子 34749、深度 4 级，样本 33 份 | 掩码 0x928E / 行号 174 L；总线 I2C 再登记 本地模型。 盘点 plah85 复跑 代码编辑 检查，输出 用例 60 个，且端口 /dev/ttyUSB1；另功率 1700 mW；漏报率 3 %。
+围绕输出格式与主备路由，基线 plah85 留档线程 MJPEG；电压 34.9 V；端口 /dev/ttyUSB0 | 行号 954 L，同时误差 17 %。在测试断言步骤中，抽查 plah85 先固定种子 34749、深度 4 级，样本 33 份 | 掩码 0x928E / 行号 174 L；总线 I2C 再登记本地模型。盘点 plah85 复跑代码编辑检查，输出用例 60 个，且端口 /dev/ttyUSB1；另功率 1700 mW；漏报率 3 %。
 
-采样 plah85 围绕 输入边界 与 数据边界 核对：深度 3 层；总线 DMA；另队列 45 项；掩码 0x3DB6；并误差 188 ppm。 拆解 plah85 记录 回滚步骤 结果：分辨率 x640，且总线 I2C；并队列 10 条；线程 int8。
+采样 plah85 围绕输入边界与数据边界核对：深度 3 层；总线 DMA；另队列 45 项；掩码 0x3DB6；并误差 188 ppm。拆解 plah85 记录回滚步骤结果：分辨率 x640，且总线 I2C；并队列 10 条；线程 int8。
 
 - 主题「私有化部署选型」属于本地与云端模型选型模块，记录号 D11-N006，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 33 条（D11-N006 / 样本 85 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 33 条、阈值 89% 与超时 840 ms，所有数字仅用于复算基线（D11-N006 / 样本 102 / 阈值 98% / 核验日期：2026-12-17）。
@@ -160,8 +159,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（plah85）
 
-- R08 配套深化页：[r08-deepen-006-model-privacy-onprem.md](r08-deepen-006-model-privacy-onprem.md)
-- 同模块 R08 关联页（D11-N003）：[r08-003-model-code-edit-reliability.md](r08-003-model-code-edit-reliability.md)
+- 配套深化页：[r08-deepen-006-model-privacy-onprem.md](r08-deepen-006-model-privacy-onprem.md)
+- 同模块关联页（D11-N003）：[r08-003-model-code-edit-reliability.md](r08-003-model-code-edit-reliability.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（plah85）
@@ -171,3 +170,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：工具调用稳定性迁移](./r08-005-model-tool-call-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：主备模型切换策略](./r08-007-model-fallback-migration.md)

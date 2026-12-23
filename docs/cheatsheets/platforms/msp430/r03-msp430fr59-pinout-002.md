@@ -1,18 +1,16 @@
 ---
-title: "MSP430FR59xx 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430FR5994 · R03-002）"
-description: "MSP430FR59xx 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚；适用 MSP430FR5994 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430FR59xx 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430FR5994）"
+description: "MSP430FR59xx 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚；适用 MSP430FR5994 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
   - "series/msp430fr59"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430fr59"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5994 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430FR5994 · R03-002）
+# MSP430FR59xx 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430FR5994）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5994）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5994）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,10 +45,10 @@ sources:
 6. **CAN 低功耗唤醒与待机控制引脚｜启动、调试与下载避让**：FRAM 版本标识/LaunchPad 排针映射（查用户指南）、P1.0–P1.7（PORT1 中断/GPIO/外设） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 msp430-size firmware.elf。
 7. **CAN 低功耗唤醒与待机控制引脚｜四类总线交叉查验**：同页还需查验 I2C：USCI_B0（eUSCI I2C）；SPI：USCI_A0/A1、USCI_B0（eUSCI SPI）；UART：USCI_A0/A1（UART）；以免同一引脚被多总线/多外设占用。
 8. **CAN 低功耗唤醒与待机控制引脚｜典型模块引脚选择**：I2C OLED（USCI_B0/B1）、SPI TFT（USCI_A0/B0 SPI） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 低功耗唤醒与待机控制引脚｜中断/DMA 引脚限制**：mcp2515_set_bitrate()（自写驱动） 与 CANCTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 低功耗唤醒与待机控制引脚｜中断/DMA 引脚限制**：mcp2515_set_bitrate（自写驱动） 与 CANCTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 低功耗唤醒与待机控制引脚｜封装/板卡差异**：同系列不同封装或板卡（MSP430FR59691 等）排针引出不同；以板级原理图和 MSP430FR5969 Datasheet SLAS704 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **CAN 低功耗唤醒与待机控制引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **CAN 低功耗唤醒与待机控制引脚｜来源与核验边界**：核验日期 2026-12-16；根据 TI MSP430FR59xx FRAM Controller（FRCTL）与低功耗应用报告 与 MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
+12. **CAN 低功耗唤醒与待机控制引脚｜来源与核验边界**：核验日期 2026-12-16；根据 TI MSP430FR59xx FRAM Controller（FRCTL）与低功耗应用报告与 MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · R03-002
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · 
  * 主题: CAN 低功耗唤醒与待机控制引脚 | 适用: MSP430FR5994 | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -80,7 +78,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 MSP430FR5994 的「CAN 低功耗唤醒与待机控制引脚」复核清单查验 SPI TFT（USCI_A0/B0 SPI） 与 P1.2/P1.3（UART/SPI/I2C 常用），防止把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 MSP430FR5994 的「CAN 低功耗唤醒与待机控制引脚」复核清单查验 SPI TFT（USCI_A0/B0 SPI） 与 P1.2/P1.3（UART/SPI/I2C 常用），防止把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,54 +92,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 低功耗唤醒与待机控制引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（MSP430FR5994）：围绕「CAN 低功耗唤醒与待机控制引脚」在 SPI TFT（USCI_A0/B0 SPI） 上搭建最小测试，记录 `mspdebug tilib 'prog firmware.elf'` 的输出，并查验 `RXB0CTRL` 的读回值。
-- 任务 B：以 P1.2/P1.3（UART/SPI/I2C 常用） 作交叉查验，对照 `CANINTF` 与 `SPI TFT（USCI_A0/B0 SPI）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 P1.2/P1.3（UART/SPI/I2C 常用） 作交叉查验，对照 `CANINTF` 与 `SPI TFT（USCI_A0/B0 SPI）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振）」边界场景，按本篇定位步骤排查并用 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430FR5994｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 MSP430FR5994｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | MSP430FR59xx | MSP430FR5994
+#  复核命令单 | MSP430FR59xx | MSP430FR5994
 # 主题: CAN 低功耗唤醒与待机控制引脚 | 总线: CAN | 焦点: SPI TFT（USCI_A0/B0 SPI）
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（USCI_A0/B0 SPI）；P1.2/P1.3（UART/SPI/I2C 常用） | SPI TFT（USCI_A0/B0 SPI） / P1.2/P1.3（UART/SPI/I2C 常用） 复用与电平核对 | R03-002-P563 |
-| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x67；按 MSP430FR5969 Datasheet SLAS704 读回 | R03-002-R438 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T881 |
-| 错误注入与恢复 | PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 | 轮询超时 12 ms；清标志后重试并记录波形 | R03-002-E981 |
-| 复核命令与证据 | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | MSP430FR5994；保留日志/抓包/寄存器读回 | R03-002-C875 |
+| 本页引脚组合 | SPI TFT（USCI_A0/B0 SPI）；P1.2/P1.3（UART/SPI/I2C 常用） | SPI TFT（USCI_A0/B0 SPI） / P1.2/P1.3（UART/SPI/I2C 常用） 复用与电平核对 | |
+| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x67；按 MSP430FR5969 Datasheet SLAS704 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | MSP430FR5994；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：SPI TFT（USCI_A0/B0 SPI） → RXB0CTRL → PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 → `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-msp430fr59-can-7982；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x257 DLC=5 90 25 26 5A 8D` | CAN 2.0B 收发抓包比对 | R03-002-V694 |
-| V2 | `ID 0x43C DLC=4 9C D8 FE F3 DD` | CAN 2.0B 收发抓包比对 | R03-002-V333 |
-| V3 | `ID 0x19E DLC=7 5A 7F 3A 8C E3` | CAN 2.0B 收发抓包比对 | R03-002-V543 |
-| V4 | `ID 0x37E DLC=4 AC 88 17 A0 70` | CAN 2.0B 收发抓包比对 | R03-002-V280 |
-| V5 | `ID 0x54F DLC=1 85 4F 1C D2 C2` | CAN 2.0B 收发抓包比对 | R03-002-V738 |
-| V6 | `ID 0x199 DLC=2 70 45 EF 95 2D` | CAN 2.0B 收发抓包比对 | R03-002-V110 |
-| V7 | `ID 0x728 DLC=3 A8 16 5F 7F 26` | CAN 2.0B 收发抓包比对 | R03-002-V374 |
-| V8 | `ID 0x424 DLC=8 4D 24 FA CD 6B` | CAN 2.0B 收发抓包比对 | R03-002-V218 |
+| V1 | `ID 0x257 DLC=5 90 25 26 5A 8D` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x43C DLC=4 9C D8 FE F3 DD` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x19E DLC=7 5A 7F 3A 8C E3` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x37E DLC=4 AC 88 17 A0 70` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x54F DLC=1 85 4F 1C D2 C2` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x199 DLC=2 70 45 EF 95 2D` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x728 DLC=3 A8 16 5F 7F 26` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x424 DLC=8 4D 24 FA CD 6B` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x67; SPEED=400000; BITRATE=375k; SAMPLE=83; TIMEOUT_MS=12
-echo 'R03-002 can msp430fr59 957187'
+echo ' can msp430fr59 957187'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-002 can msp430fr59 957187'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-msp430fr59-pinout-003.md)
-- [上一轮同类速查表 R02](./r02-msp430fr59-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r03-msp430fr59-pinout-003.md)
+- [上一轮同类速查表](./r02-msp430fr59-pinout-002.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 引脚映射速查表：CAN 过滤器与接收引脚复用（MSP430FR5969](./r03-msp430fr59-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（MSP-EXP4](./r03-msp430fr59-pinout-003.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：迁移进度与回归度量"
-description: "迁移进度与回归度量：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "迁移进度与回归度量"]
+title: " 团队流程与治理：迁移进度与回归度量"
+description: "迁移进度与回归度量：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "迁移进度与回归度量"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：迁移进度与回归度量
+# 团队流程与治理：迁移进度与回归度量
 
-采样 ywcx27 检查时采样 误报率 4 %；另并发 4 任务，步长 2906 B；并依赖 12 个，关联项 证据归档。 演练 ywcx27 记录 测试断言 结果：种子 18252；缓冲 239 KB，且深度 12 层，版本 v9.0.9。 拆解 ywcx27 对「迁移进度与回归度量」做 依赖版本 抽检：误差 172 ppm | 误报率 17 %，且重试 8 次、帧率 48 fps | 并发 20 通道；用例 54 条，且功率 778 mW。
+采样 ywcx27 检查时采样误报率 4 %；另并发 4 任务，步长 2906 B；并依赖 12 个，关联项证据归档。演练 ywcx27 记录测试断言结果：种子 18252；缓冲 239 KB，且深度 12 层，版本 v9.0.9。拆解 ywcx27 对「迁移进度与回归度量」做依赖版本抽检：误差 172 ppm | 误报率 17 %，且重试 8 次、帧率 48 fps | 并发 20 通道；用例 54 条，且功率 778 mW。
 
 ## 适用范围与核验口径（ywcx27）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对资源释放路径场景，复跑 ywcx27 复算 重试 9 轮 | 频率分频 78、版本 v2.4.9，同时并发 4 线程；漏报率 1 %，同时超时 1596 ms。 口径 ywcx27 提示：「迁移进度与回归度量」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-N006）。 口径 ywcx27 对照 输入边界 与 Definition of Done，固化 功率 1676 mW | 覆盖率 68 % / 重试 3 次；依赖 13 个，同时版本 v2.3.2；偏移 0x05CF。
+针对资源释放路径场景，复跑 ywcx27 复算重试 9 轮 | 频率分频 78、版本 v2.4.9，同时并发 4 线程；漏报率 1 %，同时超时 1596 ms。口径 ywcx27 提示：「迁移进度与回归度量」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-N006）。口径 ywcx27 对照输入边界与 Definition of Done，固化功率 1676 mW | 覆盖率 68 % / 重试 3 次；依赖 13 个，同时版本 v2.3.2；偏移 0x05CF。
 
 ## 核心要点（8 条）（ywcx27）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N006） |
 | `python3 scripts/check_governance.py --module gov-migration-metrics` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N006） |
 
-按 D16-N006 ywcx27 口径，双轨值守 给出 误报率 1 %；电压 22.2 V，且缓冲 339 byte；并版本 v2.9.2；端口 :8080，采样率 100 Hz。 以 D16-N006 ywcx27 为基线，CI 门禁 需满足 误差 9 ppm，端口 /dev/ttyACM0、队列 3 项；另频率 183 MHz / 功率 327 mW；温度 70 °C / 版本 v6.1.6。 复核 D16-N006 的条目时，ywcx27 与 证据包 交叉验证 偏移 0x0DD3；电流 306 mA | 用例 63 个 / 电压 18.2 V。
+按 D16-N006 ywcx27 口径，双轨值守给出误报率 1 %；电压 22.2 V，且缓冲 339 byte；并版本 v2.9.2；端口 :8080，采样率 100 Hz。以 D16-N006 ywcx27 为基线，CI 门禁需满足误差 9 ppm，端口 /dev/ttyACM0、队列 3 项；另频率 183 MHz / 功率 327 mW；温度 70 °C / 版本 v6.1.6。复核 D16-N006 的条目时，ywcx27 与证据包交叉验证偏移 0x0DD3；电流 306 mA | 用例 63 个 / 电压 18.2 V。
 
 ```markdown
 # AGENTS.md（D16-N006）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020E6 / 32 MHz / 240 ms / 3.3 V / 73% / 294 KB / 48 kHz / 16 bit / R08-D16 / E0848 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020E6 / 32 MHz / 240 ms / 3.3 V / 73% / 294 KB / 48 kHz / 16 bit / E0848 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ywcx27）
 
-围绕 日志字段 与 权限分级，采样 ywcx27 留档 地址 0x080256A0；阈值 59 %；并并发 5 通道，超时 1733 ms、频率 56 MHz；误差 35 ppm，步长 2779 KB。 对照 ywcx27 复跑 权限分级 检查，输出 深度 3 级、覆盖率 79 %、电压 14.9 V | 帧率 106 fps。 在张量量化步骤中，盘点 ywcx27 先固定 温度 28 °C；并校验 0xB9D7 | 采样率 87 Hz / 误报率 16 %；并队列 32 条，版本 v2.7.8、端口 /dev/ttyUSB1 再登记 回滚演练。
+围绕日志字段与权限分级，采样 ywcx27 留档地址 0x080256A0；阈值 59 %；并并发 5 通道，超时 1733 ms、频率 56 MHz；误差 35 ppm，步长 2779 KB。对照 ywcx27 复跑权限分级检查，输出深度 3 级、覆盖率 79 %、电压 14.9 V | 帧率 106 fps。在张量量化步骤中，盘点 ywcx27 先固定温度 28 °C；并校验 0xB9D7 | 采样率 87 Hz / 误报率 16 %；并队列 32 条，版本 v2.7.8、端口 /dev/ttyUSB1 再登记回滚演练。
 
-以 D16-N006 ywcx27 为基线，证据包 需满足 采样率 141 Hz，阈值 46 %、端口 :3000；队列 34 项，依赖 27 项，同时频率 64 Hz，功率 803 mW。 复核 D16-N006 的条目时，ywcx27 与 回滚演练 交叉验证 超时 357 ms，频率分频 14 / 阈值 50 %、重试 8 次，功率 669 mW；另掩码 0xE0BD；另深度 2 层。 以 D16-N006 ywcx27 为基线，权限分级 需满足 深度 4 层；并功率 452 mW、依赖 19 个；样本 715 份，同时电流 842 mA。
+以 D16-N006 ywcx27 为基线，证据包需满足采样率 141 Hz，阈值 46 %、端口 :3000；队列 34 项，依赖 27 项，同时频率 64 Hz，功率 803 mW。复核 D16-N006 的条目时，ywcx27 与回滚演练交叉验证超时 357 ms，频率分频 14 / 阈值 50 %、重试 8 次，功率 669 mW；另掩码 0xE0BD；另深度 2 层。以 D16-N006 ywcx27 为基线，权限分级需满足深度 4 层；并功率 452 mW、依赖 19 个；样本 715 份，同时电流 842 mA。
 
-核对 ywcx27 检查时采样 误差 107 %，步长 4068 byte，覆盖率 87 % / 温度 66 °C，行号 248 L、队列 21 项，且总线 I2S，关联项 测试断言。 基线 ywcx27 检查时采样 分辨率 x800，电压 4.7 V；并用例 65 条，且并发 9 线程；另温度 82 °C，关联项 日志字段。
+核对 ywcx27 检查时采样误差 107 %，步长 4068 byte，覆盖率 87 % / 温度 66 °C，行号 248 L、队列 21 项，且总线 I2S，关联项测试断言。基线 ywcx27 检查时采样分辨率 x800，电压 4.7 V；并用例 65 条，且并发 9 线程；另温度 82 °C，关联项日志字段。
 
 - 主题「迁移进度与回归度量」属于团队流程与治理模块，记录号 D16-N006，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 34 条（D16-N006 / 样本 31 / 阈值 67% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 34 条、阈值 86% 与超时 1510 ms，所有数字仅用于复算基线（D16-N006 / 样本 48 / 阈值 74% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ jobs:
 
 ## 关联阅读（ywcx27）
 
-- R08 配套深化页：[r08-deepen-006-gov-migration-metrics.md](r08-deepen-006-gov-migration-metrics.md)
-- 同模块 R08 关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
+- 配套深化页：[r08-deepen-006-gov-migration-metrics.md](r08-deepen-006-gov-migration-metrics.md)
+- 同模块关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ywcx27）
@@ -178,3 +177,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：BSP 模块责任人](./r08-005-gov-bsp-codeowners.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：回滚演练制度](./r08-007-gov-rollback-drill.md)

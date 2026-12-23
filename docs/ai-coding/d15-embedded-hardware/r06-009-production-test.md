@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：量产测试夹具与固件"
-description: "量产测试夹具与固件：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "production"]
+description: "量产测试夹具与固件：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "production"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 嵌入式与硬件场景：量产测试夹具与固件
 
-基线 wjms62：重试 5 次、偏移 0x27A6、温度 48 °C、超时 520 ms、接口 UART、电压 2.9 V。 核对 wjms62：温度 41 °C；电压 3.3 V；接口 SPI；超时 196 ms；掩码 0x83D7；主题 量产测试夹具与固件。 配置 wjms62：电压 3.4 V，掩码 0xFF39，总线 I2C，样本 107 份，校验 0x2132，温度 57 °C。
+基线 wjms62：重试 5 次、偏移 0x27A6、温度 48 °C、超时 520 ms、接口 UART、电压 2.9 V。核对 wjms62：温度 41 °C；电压 3.3 V；接口 SPI；超时 196 ms；掩码 0x83D7；主题量产测试夹具与固件。配置 wjms62：电压 3.4 V，掩码 0xFF39，总线 I2C，样本 107 份，校验 0x2132，温度 57 °C。
 
 ## 适用范围与核验口径（nitlmt）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 wjms62：掩码 0x6986，总线 GPIO，重试 8 轮，功率 836 mW。 基线 wjms62：掩码 0x6986，超时 182 ms，电流 295 mA，重试 8 轮。 核对 wjms62：超时 536 ms，重试 8 轮，接口 SPI，总线 GPIO，样本 96 份，偏移 0xBA31。
+复核 wjms62：掩码 0x6986，总线 GPIO，重试 8 轮，功率 836 mW。基线 wjms62：掩码 0x6986，超时 182 ms，电流 295 mA，重试 8 轮。核对 wjms62：超时 536 ms，重试 8 轮，接口 SPI，总线 GPIO，样本 96 份，偏移 0xBA31。
 
 ## 核心要点（8 条）（nitlmt）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-009） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 production-test` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-009） |
 
-口径 wjms62：校验 0xCE6B，温度 57 °C，频率 741 kHz，偏移 0x61C1，接口 CAN。 样例 wjms62：步长 37 KB、掩码 0xFF39、频率 216 kHz、电流 599 mA、偏移 0x9BA8。 跟踪 wjms62：偏移 0xF282；样本 34 组；掩码 0xCCB6；阈值 75 %；重试 2 次；电流 656 mA。
+口径 wjms62：校验 0xCE6B，温度 57 °C，频率 741 kHz，偏移 0x61C1，接口 CAN。样例 wjms62：步长 37 KB、掩码 0xFF39、频率 216 kHz、电流 599 mA、偏移 0x9BA8。跟踪 wjms62：偏移 0xF282；样本 34 组；掩码 0xCCB6；阈值 75 %；重试 2 次；电流 656 mA。
 
 ```c
 /* 外设配置示例：量产测试夹具与固件（D15-new-009） */
@@ -146,27 +145,30 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k production_test
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D019 / 120 MHz / 35 ms / 3.2 V / 92% / 89 KB / R06-D15 / E01007 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D019 / 120 MHz / 35 ms / 3.2 V / 92% / 89 KB / E01007 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nitlmt）
 
-归档 wjms62：电压 2.9 V，偏移 0x27A6，接口 SPI，功率 646 mW。 基线 wjms62：时钟 57 MHz；偏移 0x27A6；电流 772 mA；重试 1 次。 基线 wjms62：掩码 0x6986，偏移 0x27A6，校验 0xF242，阈值 76 %；命令 idf.py set-target esp32s3 && idf.py build。
+归档 wjms62：电压 2.9 V，偏移 0x27A6，接口 SPI，功率 646 mW。基线 wjms62：时钟 57 MHz；偏移 0x27A6；电流 772 mA；重试 1 次。基线 wjms62：掩码 0x6986，偏移 0x27A6，校验 0xF242，阈值 76 %；命令 idf.py set-target esp32s3 && idf.py build。
 
-核对 wjms62：电流 166 mA，步长 23 B，重试 8 次，接口 CAN，偏移 0x9BA8。 对照 wjms62：偏移 0xF282、校验 0xCABD、频率 329 kHz、重试 6 轮、掩码 0x83D7、电流 188 mA。 核对 wjms62：温度 50 °C、样本 90 组、偏移 0x58DE、频率 267 kHz。
+核对 wjms62：电流 166 mA，步长 23 B，重试 8 次，接口 CAN，偏移 0x9BA8。对照 wjms62：偏移 0xF282、校验 0xCABD、频率 329 kHz、重试 6 轮、掩码 0x83D7、电流 188 mA。核对 wjms62：温度 50 °C、样本 90 组、偏移 0x58DE、频率 267 kHz。
 
-归档 wjms62：校验 0xCE6B，步长 43 KB，样本 60 份，超时 416 ms，频率 384 kHz。 配置 wjms62：超时 105 ms，电压 3.6 V，温度 63 °C，功率 318 mW。 样例 wjms62：样本 88 份，掩码 0xFF39，重试 3 轮，接口 GPIO，校验 0x2132，偏移 0xBA31。 跟踪 wjms62：偏移 0xF282，时钟 21 MHz，样本 16 条，步长 25 KB，电流 480 mA。 配置 wjms62：电压 2.3 V，频率 141 kHz，功率 537 mW，步长 35 B，重试 4 次，超时 162 ms。
+归档 wjms62：校验 0xCE6B，步长 43 KB，样本 60 份，超时 416 ms，频率 384 kHz。配置 wjms62：超时 105 ms，电压 3.6 V，温度 63 °C，功率 318 mW。样例 wjms62：样本 88 份，掩码 0xFF39，重试 3 轮，接口 GPIO，校验 0x2132，偏移 0xBA31。跟踪 wjms62：偏移 0xF282，时钟 21 MHz，样本 16 条，步长 25 KB，电流 480 mA。配置 wjms62：电压 2.3 V，频率 141 kHz，功率 537 mW，步长 35 B，重试 4 次，超时 162 ms。
 
 ## 关联阅读（nitlmt）
 
-- R06 原位补强原页：[r01-006-rtos.md](r01-006-rtos.md)
-- 同模块 R06 关联页（D15-new-010）：[r06-010-hil-trace.md](r06-010-hil-trace.md)
+- 同模块关联页（D15-new-010）：[r06-010-hil-trace.md](r06-010-hil-trace.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nitlmt）
 
-对照 wjms62：步长 14 KB，温度 42 °C，电压 2.0 V，样本 52 条。 示例 wjms62：频率 773 kHz、步长 44 KB、温度 74 °C、偏移 0x61C1、校验 0x2132、总线 UART。 记录 wjms62：接口 CAN，功率 272 mW，电压 3.3 V，时钟 15 MHz。 示例 wjms62：功率 538 mW，接口 GPIO，频率 439 kHz，掩码 0xC578。 提醒 wjms62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「量产测试夹具与固件」记录不符以官方最新页面为准。 核对 wjms62：记录 D15-new-009 的主题为「量产测试夹具与固件」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+对照 wjms62：步长 14 KB，温度 42 °C，电压 2.0 V，样本 52 条。示例 wjms62：频率 773 kHz、步长 44 KB、温度 74 °C、偏移 0x61C1、校验 0x2132、总线 UART。记录 wjms62：接口 CAN，功率 272 mW，电压 3.3 V，时钟 15 MHz。示例 wjms62：功率 538 mW，接口 GPIO，频率 439 kHz，掩码 0xC578。提醒 wjms62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「量产测试夹具与固件」记录不符以官方最新页面为准。核对 wjms62：记录 D15-new-009 的主题为「量产测试夹具与固件」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：原理图审查与 EMC](./r06-008-schematic-emc.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：HIL 跟踪与仪器证据](./r06-010-hil-trace.md)

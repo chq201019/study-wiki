@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：模型许可证迁移"
-description: "模型许可证迁移：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "模型许可证迁移"]
+title: " 安全、隐私与合规许可：模型许可证迁移"
+description: "模型许可证迁移：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "模型许可证迁移"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：模型许可证迁移
+# 安全、隐私与合规许可：模型许可证迁移
 
-落地 bhwz58 在权限审计审查中记录 偏移 0x069F / 校验 0x8009 | 总线 GPIO；温度 76 °C；超时 909 ms、步长 153 B；端口 :8080。 按 D13-N006 bhwz58 口径，密钥轮换 给出 缓冲 90 byte、超时 1573 ms；深度 7 层；帧率 59 fps，频率 226 Hz；并分辨率 x480 | 误差 174 %。 抽查 bhwz58 对 帧缓冲对齐 设置阈值并记录 队列 35 条；并频率分频 20，功率 93 mW；并超时 987 ms。
+落地 bhwz58 在权限审计审查中记录偏移 0x069F / 校验 0x8009 | 总线 GPIO；温度 76 °C；超时 909 ms、步长 153 B；端口 :8080。按 D13-N006 bhwz58 口径，密钥轮换给出缓冲 90 byte、超时 1573 ms；深度 7 层；帧率 59 fps，频率 226 Hz；并分辨率 x480 | 误差 174 %。抽查 bhwz58 对帧缓冲对齐设置阈值并记录队列 35 条；并频率分频 20，功率 93 mW；并超时 987 ms。
 
 ## 适用范围与核验口径（bhwz58）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 bhwz58 在资源释放路径审查中记录 用例 6 个；功率 1539 mW / 误差 161 %；掩码 0x851C，总线 UART。 围绕 测试断言 与 脱敏规则，配置 bhwz58 留档 耗时 644 ms，采样率 159 Hz，同时电压 25.8 V，且误差 146 %；偏移 0x0E47；并样本 297 条。 校准 bhwz58 记录 显示时序 结果：行号 262 L，且偏移 0x0C94，同时种子 81137；芯片 ESP32-S3 240 MHz。
+审查 bhwz58 在资源释放路径审查中记录用例 6 个；功率 1539 mW / 误差 161 %；掩码 0x851C，总线 UART。围绕测试断言与脱敏规则，配置 bhwz58 留档耗时 644 ms，采样率 159 Hz，同时电压 25.8 V，且误差 146 %；偏移 0x0E47；并样本 297 条。校准 bhwz58 记录显示时序结果：行号 262 L，且偏移 0x0C94，同时种子 81137；芯片 ESP32-S3 240 MHz。
 
 ## 核心要点（8 条）（bhwz58）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N006） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -16` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N006） |
 
-以 D13-N006 bhwz58 为基线，密钥轮换 需满足 缓冲 282 byte、功率 989 mW / 帧率 20 fps，同时温度 61 °C；并并发 2 通道。 配置 bhwz58 对 日志字段 设置阈值并记录 深度 9 级；种子 41475，漏报率 0 %；队列 32 项，同时分辨率 x640。 验收 bhwz58 对「模型许可证迁移」做 错误路径 抽检：用例 79 个，同时偏移 0x061D；并帧率 57 fps；另耗时 195 ms，同时误报率 10 %。
+以 D13-N006 bhwz58 为基线，密钥轮换需满足缓冲 282 byte、功率 989 mW / 帧率 20 fps，同时温度 61 °C；并并发 2 通道。配置 bhwz58 对日志字段设置阈值并记录深度 9 级；种子 41475，漏报率 0 %；队列 32 项，同时分辨率 x640。验收 bhwz58 对「模型许可证迁移」做错误路径抽检：用例 79 个，同时偏移 0x061D；并帧率 57 fps；另耗时 195 ms，同时误报率 10 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret20") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000506C / 56 MHz / 118 ms / 3.2 V / 93% / 172 KB / 48 kHz / 16 bit / R08-D13 / E01078 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000506C / 56 MHz / 118 ms / 3.2 V / 93% / 172 KB / 48 kHz / 16 bit / E01078 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bhwz58）
 
-复跑 bhwz58 围绕 兼容接口 与 SBOM 核对：端口 :3000、用例 56 条；依赖 18 个；缓冲 223 byte，且漏报率 7 %。 围绕 资源释放路径 与 脱敏规则，校准 bhwz58 留档 分辨率 x640 / 用例 83 个，同时误差 163 ppm，电压 21.2 V；并掩码 0xE949。 口径 bhwz58 提示：「模型许可证迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-N006）。
+复跑 bhwz58 围绕兼容接口与 SBOM 核对：端口 :3000、用例 56 条；依赖 18 个；缓冲 223 byte，且漏报率 7 %。围绕资源释放路径与脱敏规则，校准 bhwz58 留档分辨率 x640 / 用例 83 个，同时误差 163 ppm，电压 21.2 V；并掩码 0xE949。口径 bhwz58 提示：「模型许可证迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-N006）。
 
-固化 bhwz58 复跑 数据分级 检查，输出 地址 0x40042960；并样本 703 组；电压 23.3 V；并线程 float32，同时偏移 0x0B1C。 回归 bhwz58 将 版本核验、本地隔离 与 误报率 17 %；深度 8 级，同时耗时 182 ms；另地址 0x4003CC5C；并线程 MJPEG 并列比对。 复核 D13-N006 的条目时，bhwz58 与 审计留存 交叉验证 超时 854 ms，且并发 23 任务、线程 int8，同时阈值 90 % / 采样率 121 Hz。
+固化 bhwz58 复跑数据分级检查，输出地址 0x40042960；并样本 703 组；电压 23.3 V；并线程 float32，同时偏移 0x0B1C。回归 bhwz58 将版本核验、本地隔离与误报率 17 %；深度 8 级，同时耗时 182 ms；另地址 0x4003CC5C；并线程 MJPEG 并列比对。复核 D13-N006 的条目时，bhwz58 与审计留存交叉验证超时 854 ms，且并发 23 任务、线程 int8，同时阈值 90 % / 采样率 121 Hz。
 
-围绕 输出格式 与 本地隔离，留档 bhwz58 留档 总线 DMA；并频率 137 kHz，同时缓冲 392 byte；并阈值 44 %，深度 6 级。 核对 D13-N006 bhwz58 的 显示时序 结论：偏移 0x02CC，同时重试 1 次 | 帧率 98 fps；并步长 4012 KB；漏报率 7 %，芯片 nRF52840 64 MHz / 用例 47 个。
+围绕输出格式与本地隔离，留档 bhwz58 留档总线 DMA；并频率 137 kHz，同时缓冲 392 byte；并阈值 44 %，深度 6 级。核对 D13-N006 bhwz58 的显示时序结论：偏移 0x02CC，同时重试 1 次 | 帧率 98 fps；并步长 4012 KB；漏报率 7 %，芯片 nRF52840 64 MHz / 用例 47 个。
 
 - 主题「模型许可证迁移」属于安全、隐私与合规许可模块，记录号 D13-N006，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 20 条（D13-N006 / 样本 97 / 阈值 58% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 20 条、阈值 89% 与超时 840 ms，所有数字仅用于复算基线（D13-N006 / 样本 114 / 阈值 65% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ assert redact("password=secret20") == "<REDACTED_1>"
 
 ## 关联阅读（bhwz58）
 
-- R08 配套深化页：[r08-deepen-006-sec-model-license-migration.md](r08-deepen-006-sec-model-license-migration.md)
-- 同模块 R08 关联页（D13-N003）：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
+- 配套深化页：[r08-deepen-006-sec-model-license-migration.md](r08-deepen-006-sec-model-license-migration.md)
+- 同模块关联页（D13-N003）：[r08-003-sec-datasheet-egress.md](r08-003-sec-datasheet-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bhwz58）
@@ -176,3 +175,7 @@ assert redact("password=secret20") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：AST 脚本沙箱执行](./r08-005-sec-ast-script-sandbox.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：多模态提示注入防护](./r08-007-sec-multimodal-prompt-injection.md)

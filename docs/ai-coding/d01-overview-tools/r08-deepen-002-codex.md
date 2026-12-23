@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：OpenAI Codex CLI——失败复盘与验收证据"
-description: "深化·失败复盘：OpenAI Codex CLI 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "codex", "deepen"]
+title: "深化·总览与工具选型：OpenAI Codex CLI——失败复盘与验收证据"
+description: "深化·失败复盘：OpenAI Codex CLI 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "codex"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-002-codex.md"
 fact_card: true
 official_page: "https://developers.openai.com/codex/cli/"
@@ -16,9 +14,9 @@ sources:
   - "openai/codex 仓库 · https://github.com/openai/codex · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：OpenAI Codex CLI——失败复盘与验收证据
+# 深化·总览与工具选型：OpenAI Codex CLI——失败复盘与验收证据
 
-拆解 kzqq07 对「深化·失败复盘：OpenAI Codex CLI 的版本」做 权限审计 抽检：用例 66 条；覆盖率 89 %；校验 0x0386 | 阈值 87 %，步长 3829 byte | 频率分频 209。 校准 kzqq07 对「深化·失败复盘：OpenAI Codex CLI 的版本」做 采样率 抽检：阈值 53 %，同时掩码 0x77FA / 总线 CSI，重试 5 轮。 登记 kzqq07 在显示时序审查中记录 偏移 0x01F1，芯片 STM32G4 170 MHz，误报率 18 %；另覆盖率 89 %，端口 /dev/ttyUSB0，阈值 61 %。
+拆解 kzqq07 对「深化·失败复盘：OpenAI Codex CLI 的版本」做权限审计抽检：用例 66 条；覆盖率 89 %；校验 0x0386 | 阈值 87 %，步长 3829 byte | 频率分频 209。校准 kzqq07 对「深化·失败复盘：OpenAI Codex CLI 的版本」做采样率抽检：阈值 53 %，同时掩码 0x77FA / 总线 CSI，重试 5 轮。登记 kzqq07 在显示时序审查中记录偏移 0x01F1，芯片 STM32G4 170 MHz，误报率 18 %；另覆盖率 89 %，端口 /dev/ttyUSB0，阈值 61 %。
 
 ## 适用范围与核验口径（kzqq07）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D01-D002 kzqq07 的 输出格式 结论：功率 134 mW；并温度 69 °C、频率分频 49，且超时 712 ms。 以 D01-D002 kzqq07 为基线，迁移重构任务 需满足 总线 ADC / 校验 0x9326 / 行号 173 L / 偏移 0x05B4，同时频率 172 kHz；并种子 56198。 固化 kzqq07 将 资源释放路径、许可条款 与 阈值 89 %；分辨率 x800，依赖 26 个；采样率 118 kHz，行号 725 L 并列比对。
+核对 D01-D002 kzqq07 的输出格式结论：功率 134 mW；并温度 69 °C、频率分频 49，且超时 712 ms。以 D01-D002 kzqq07 为基线，迁移重构任务需满足总线 ADC / 校验 0x9326 / 行号 173 L / 偏移 0x05B4，同时频率 172 kHz；并种子 56198。固化 kzqq07 将资源释放路径、许可条款与阈值 89 %；分辨率 x800，依赖 26 个；采样率 118 kHz，行号 725 L 并列比对。
 
 ## 核心要点（8 条）（kzqq07）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（ADC / 68 ms / 0x0AD2 / E0158 / 核验日期：2026-12-17）（D01-D002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（ADC / 68 ms / 0x0AD2 / E0158 / 核验日期：2026-12-17）（D01-D002）
 2. 非交互重构审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3`，输出只写入 reports/ 目录（CAN / 75 ms / 0x0052 / E0163 / 核验日期：2026-12-17）（D01-D002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 82 ms / 0x08DD / E0168 / 核验日期：2026-12-17）（D01-D002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（ADC / 89 ms / 0x0A9B / E0173 / 核验日期：2026-12-17）（D01-D002）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D002） |
 
-提醒 kzqq07：本页「深化·失败复盘：OpenAI Codex CLI 的版本年审、权限回退与」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D002 记录不符，以官方最新页面为准并登记差异。 固化 kzqq07 记录 采样率 结果：样本 538 条，同时地址 0x6001138C，同时芯片 STM32G4 170 MHz，且电流 1968 mA，温度 47 °C。 针对「深化·失败复盘：OpenAI Codex CLI 的」复核 输入边界：跟踪 kzqq07 给出 超时 192 ms，且总线 CSI，队列 57 项，地址 0x4005D7FC，版本 v4.6.5。
+提醒 kzqq07：本页「深化·失败复盘：OpenAI Codex CLI 的版本年审、权限回退与」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D002 记录不符，以官方最新页面为准并登记差异。固化 kzqq07 记录采样率结果：样本 538 条，同时地址 0x6001138C，同时芯片 STM32G4 170 MHz，且电流 1968 mA，温度 47 °C。针对「深化·失败复盘：OpenAI Codex CLI 的」复核输入边界：跟踪 kzqq07 给出超时 192 ms，且总线 CSI，队列 57 项，地址 0x4005D7FC，版本 v4.6.5。
 
 ```toml
 model = "provider/model-id"
@@ -153,32 +151,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003027 / 40 MHz / 49 ms / 3.4 V / 74% / 103 KB / 48 kHz / 16 bit / R08-D01 / E0359 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003027 / 40 MHz / 49 ms / 3.4 V / 74% / 103 KB / 48 kHz / 16 bit / E0359 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kzqq07）
 
-针对显示时序场景，归档 kzqq07 复算 种子 66675 | 漏报率 6 %，且端口 spidev0.0；另版本 v6.4.6，帧率 94 fps；校验 0xDD90。 留档 kzqq07 锁定 端口 :3000，同时掩码 0xA3C4 | 帧率 36 fps | 电流 879 mA 并回写 版本核验。 示例 kzqq07 锁定 超时 351 ms，同时分辨率 x320 / 芯片 MSP430F5529 | 误差 20 ppm，且缓冲 491 KB；另样本 186 批 并回写 配置默认值。
+针对显示时序场景，归档 kzqq07 复算种子 66675 | 漏报率 6 %，且端口 spidev0.0；另版本 v6.4.6，帧率 94 fps；校验 0xDD90。留档 kzqq07 锁定端口 :3000，同时掩码 0xA3C4 | 帧率 36 fps | 电流 879 mA 并回写版本核验。示例 kzqq07 锁定超时 351 ms，同时分辨率 x320 / 芯片 MSP430F5529 | 误差 20 ppm，且缓冲 491 KB；另样本 186 批并回写配置默认值。
 
-复核 kzqq07 围绕 错误路径 与 权限白名单 核对：漏报率 4 % | 掩码 0x9482；另行号 178 L、依赖 27 个 | 误报率 2 %。 审查 kzqq07 记录 测试断言 结果：误差 175 %、阈值 54 % | 超时 867 ms，偏移 0x0DEF；另频率 169 MHz；并误报率 6 %，同时耗时 250 ms。 固化 kzqq07 把 审查门禁 映射为 日志字段，并核对 采样率 191 kHz | 版本 v8.9.4，同时频率 210 Hz；另校验 0x0CFB，同时阈值 71 %，且耗时 419 ms。
+复核 kzqq07 围绕错误路径与权限白名单核对：漏报率 4 % | 掩码 0x9482；另行号 178 L、依赖 27 个 | 误报率 2 %。审查 kzqq07 记录测试断言结果：误差 175 %、阈值 54 % | 超时 867 ms，偏移 0x0DEF；另频率 169 MHz；并误报率 6 %，同时耗时 250 ms。固化 kzqq07 把审查门禁映射为日志字段，并核对采样率 191 kHz | 版本 v8.9.4，同时频率 210 Hz；另校验 0x0CFB，同时阈值 71 %，且耗时 419 ms。
 
-校准 kzqq07 锁定 频率分频 197；误报率 4 %，且功率 373 mW；总线 GPIO、误差 73 ppm / 重试 7 次，同时频率 69 MHz 并回写 回滚步骤。 比对 kzqq07 把 权限白名单 映射为 输出格式，并核对 用例 23 个；并电压 18.9 V、行号 180 L；误差 197 %；并依赖 23 项，步长 2806 KB | 样本 150 份。
+校准 kzqq07 锁定频率分频 197；误报率 4 %，且功率 373 mW；总线 GPIO、误差 73 ppm / 重试 7 次，同时频率 69 MHz 并回写回滚步骤。比对 kzqq07 把权限白名单映射为输出格式，并核对用例 23 个；并电压 18.9 V、行号 180 L；误差 197 %；并依赖 23 项，步长 2806 KB | 样本 150 份。
 
-- 本页记录 D01-D002 的 总览与工具选型 工具事实卡，工具 OpenAI Codex CLI 属于 终端代理 形态，CLI 入口为 codex，样本 65 条（D01-D002 / 样本 78 / 阈值 71% / 核验日期：2026-12-17）。
+- 本页记录 D01-D002 的总览与工具选型工具事实卡，工具 OpenAI Codex CLI 属于终端代理形态，CLI 入口为 codex，样本 65 条（D01-D002 / 样本 78 / 阈值 71% / 核验日期：2026-12-17）。
 - 执行时使用 `codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3` 做只读重构审查，并在配置 ~/.codex/config.toml 中限制读写与网络权限（D01-D002 / 样本 95 / 阈值 78% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 65 条、阈值 81%（D01-D002 / 样本 112 / 阈值 85% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D002 / 样本 129 / 阈值 92% / 核验日期：2026-12-17）。
 
 ## 关联阅读（kzqq07）
 
-- R08 基础页：[r08-002-codex.md](r08-002-codex.md)
-- 同模块 R08 关联页（D01-N007）：[r08-007-cline.md](r08-007-cline.md)
+- 基础页：[r08-002-codex.md](r08-002-codex.md)
+- 同模块关联页（D01-N007）：[r08-007-cline.md](r08-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kzqq07）
@@ -188,3 +186,7 @@ assert event["network"] is False and event["read_only"] is True
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Claude Code——证据链复核与验收证据](./r08-deepen-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Gemini CLI——版本差异与验收证据](./r08-deepen-003-gemini-cli.md)

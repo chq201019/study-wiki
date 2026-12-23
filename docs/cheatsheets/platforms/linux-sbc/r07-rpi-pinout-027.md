@@ -1,6 +1,6 @@
 ---
-title: "树莓派 4B/CM4 引脚映射速查表：env 分区冗余与恢复（Raspberry Pi 4B · R07-027）"
-description: "树莓派 4B/CM4 引脚映射速查表：env 分区冗余与恢复；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "树莓派 4B/CM4 引脚映射速查表：env 分区冗余与恢复（Raspberry Pi 4B）"
+description: "树莓派 4B/CM4 引脚映射速查表：env 分区冗余与恢复；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,7 +8,6 @@ tags:
   - "series/rpi"
   - "topic/eeprom"
   - "eeprom"
-  - "round/r07"
   - "flash"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rpi"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "树莓派 4B/CM4 / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -28,36 +26,36 @@ sources:
   - "AT24C256 / W25Q64 Datasheet（外置 EEPROM/SPI Flash 参考）"
 ---
 
-# 树莓派 4B/CM4 引脚映射速查表：env 分区冗余与恢复（Raspberry Pi 4B · R07-027）
+# 树莓派 4B/CM4 引脚映射速查表：env 分区冗余与恢复（Raspberry Pi 4B）
 
-> **适用型号/版本**：树莓派 4B/CM4（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-027 ｜ **本页**：R07-027-rpi-pinout-eeprom
+> **适用型号/版本**：树莓派 4B/CM4（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：Raspberry Pi 4B（本页 R07-027-rpi-pinout-eeprom）
-- 芯片/内核：ARM64 BCM2711 四核 Cortex-A72 1.5 GHz（本页 R07-027-rpi-pinout-eeprom）
-- 存储与 SDK：2/4/8 GB LPDDR4；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils（本页 R07-027-rpi-pinout-eeprom）
-- 文档版本：Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt）（本页 R07-027-rpi-pinout-eeprom）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：env 分区冗余与恢复（本页 R07-027-rpi-pinout-eeprom）
-- 能力口径：SPI EEPROM 存 bootloader/启动顺序（rpi-eeprom-config）；配置在 /boot/firmware/config.txt；外置 AT24C 可选（本页 R07-027-rpi-pinout-eeprom）
-- 表型/平台组：引脚映射（linux-sbc / rpi）（本页 R07-027-rpi-pinout-eeprom）
-- 核验日期：2026-12-17（本页 R07-027-rpi-pinout-eeprom）
-- 本页编号：R07-027-rpi-pinout-eeprom
+- 适用型号：Raspberry Pi 4B（本页）
+- 芯片/内核：ARM64 BCM2711 四核 Cortex-A72 1.5 GHz（本页）
+- 存储与 SDK：2/4/8 GB LPDDR4；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils（本页）
+- 文档版本：Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt）（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：env 分区冗余与恢复（本页）
+- 能力口径：SPI EEPROM 存 bootloader/启动顺序（rpi-eeprom-config）；配置在 /boot/firmware/config.txt；外置 AT24C 可选（本页）
+- 表型/平台组：引脚映射（linux-sbc / rpi）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「env 分区冗余与恢复」，本表聚焦 树莓派 4B/CM4 的 EEPROM/NVS 设置存储：SPI EEPROM 存 bootloader/启动顺序（rpi-eeprom-config）；设置在 /boot/firmware/config.txt；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（本表 R07-027-rpi-pinout-eeprom）。
-2. 树莓派 4B/CM4（Raspberry Pi 4B）存储画像：板载 SPI EEPROM 存 bootloader（Pi 4B/CM4）+ microSD（CM4 可选 eMMC）；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇 R07-027-rpi-pinout-eeprom）。
-3. Flash 要点：板载 SPI EEPROM 存 bootloader（Pi 4B/CM4）+ microSD（CM4 可选 eMMC）；擦写前核实解锁/写保护与页扇区对齐，关注 spi-nor: JEDEC ID read failed（本篇 R07-027-rpi-pinout-eeprom）。
-4. EEPROM/设定区要点：SPI EEPROM 存 bootloader/启动顺序（rpi-eeprom-config）；设定在 /boot/firmware/config.txt；比对写周期、地址与双备份 CRC，以免 EEPROM 地址冲突（0x50 被其他从机占用）（本表 R07-027-rpi-pinout-eeprom） 复现向量：偏移 0x070000，长度 0x1000，标签 ABC66D。（本页 R07-027-rpi-pinout-eeprom）。
-5. OTA/升级要点：rpi-eeprom-update 升级 bootloader + A/B rootfs（rauc/自建）+ USB/SD/eMMC 启动；/boot/firmware FAT32；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-027-rpi-pinout-eeprom）。
-6. 分区表/布局要点：microSD 或 CM4 eMMC：p1 FAT32 /boot/firmware、p2 ext4 root；fstab/cmdline.txt 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表 R07-027-rpi-pinout-eeprom）。
-7. 文件系统要点：fstab 用 PARTUUID；支持只读 root/overlay；重点测试挂载、fsync+rename 原子替换与掉电恢复（本表 R07-027-rpi-pinout-eeprom） 复现向量：校验 CRC16 0x93BF，模式字 0x2DC7393D。（本页 R07-027-rpi-pinout-eeprom）。
-8. 寄存器/控制器焦点：EEPROM 内核驱动 at24/eeprom 与 设备树 reg 地址；配合 i2cget -y 1 0x50 0x00 完成初始化与读回校验（本表 R07-027-rpi-pinout-eeprom） 复现向量：配置地址 0x7F6A，重试 5 次。（本页 R07-027-rpi-pinout-eeprom）。
-9. 命令/API 入口：`i2cget -y 1 0x50 0x00` 配合 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom`；记下 SDK 版本、参数与返回状态，便于复现「env 分区冗余与恢复」（本表 R07-027-rpi-pinout-eeprom）。
-10. 错误码与边界：EEPROM 地址冲突（0x50 被其他从机占用）、at24 探测失败（设备树 reg 不匹配）；优先比对 sysfs eeprom 节点 与供电/接线，再按日志定位（本表 R07-027-rpi-pinout-eeprom） 复现向量：超时 1508 ms，块大小 512 B，标签 ABC66D。（本页 R07-027-rpi-pinout-eeprom）。
-11. 接线/引脚约束：CM4 eMMC（板载，按模组容量，/dev/mmcblk0）；模块示例 USB SSD/硬盘盒（USB 启动/数据）；注意 3.3V/5V 电平、上拉与共地（本篇 R07-027-rpi-pinout-eeprom）。
-12. 验收：在 Raspberry Pi 4B 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt） 版本、校验和与串口/逻辑分析仪证据（本篇 R07-027-rpi-pinout-eeprom）。
+1. 围绕「env 分区冗余与恢复」，本表聚焦树莓派 4B/CM4 的 EEPROM/NVS 设置存储：SPI EEPROM 存 bootloader/启动顺序（rpi-eeprom-config）；设置在 /boot/firmware/config.txt；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（本表）。
+2. 树莓派 4B/CM4（Raspberry Pi 4B）存储画像：板载 SPI EEPROM 存 bootloader（Pi 4B/CM4）+ microSD（CM4 可选 eMMC）；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇）。
+3. Flash 要点：板载 SPI EEPROM 存 bootloader（Pi 4B/CM4）+ microSD（CM4 可选 eMMC）；擦写前核实解锁/写保护与页扇区对齐，关注 spi-nor: JEDEC ID read failed（本篇）。
+4. EEPROM/设定区要点：SPI EEPROM 存 bootloader/启动顺序（rpi-eeprom-config）；设定在 /boot/firmware/config.txt；比对写周期、地址与双备份 CRC，以免 EEPROM 地址冲突（0x50 被其他从机占用）（本表） 复现向量：偏移 0x070000，长度 0x1000，标签 ABC66D。（本页）。
+5. OTA/升级要点：rpi-eeprom-update 升级 bootloader + A/B rootfs（rauc/自建）+ USB/SD/eMMC 启动；/boot/firmware FAT32；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：microSD 或 CM4 eMMC：p1 FAT32 /boot/firmware、p2 ext4 root；fstab/cmdline.txt 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表）。
+7. 文件系统要点：fstab 用 PARTUUID；支持只读 root/overlay；重点测试挂载、fsync+rename 原子替换与掉电恢复（本表） 复现向量：校验 CRC16 0x93BF，模式字 0x2DC7393D。（本页）。
+8. 寄存器/控制器焦点：EEPROM 内核驱动 at24/eeprom 与设备树 reg 地址；配合 i2cget -y 1 0x50 0x00 完成初始化与读回校验（本表） 复现向量：配置地址 0x7F6A，重试 5 次。（本页）。
+9. 命令/API 入口：`i2cget -y 1 0x50 0x00` 配合 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom`；记下 SDK 版本、参数与返回状态，便于复现「env 分区冗余与恢复」（本表）。
+10. 错误码与边界：EEPROM 地址冲突（0x50 被其他从机占用）、at24 探测失败（设备树 reg 不匹配）；优先比对 sysfs eeprom 节点与供电/接线，再按日志定位（本表） 复现向量：超时 1508 ms，块大小 512 B，标签 ABC66D。（本页）。
+11. 接线/引脚约束：CM4 eMMC（板载，按模组容量，/dev/mmcblk0）；模块示例 USB SSD/硬盘盒（USB 启动/数据）；注意 3.3V/5V 电平、上拉与共地（本篇）。
+12. 验收：在 Raspberry Pi 4B 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt） 版本、校验和与串口/逻辑分析仪证据（本篇）。
 
 ## 对照表
 
@@ -66,14 +64,14 @@ sources:
 | Flash 片选/时钟/数据引脚（env 分区冗余与恢复） | CM4 eMMC（板载，按模组容量，/dev/mmcblk0） | 3.3V/5V 电平核对、CS 10k 上拉、共地 | 按 Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt） 与 Raspberry Pi 4B 核对；排查 spi-nor: JEDEC ID read failed |
 | Flash 读写控制器与状态引脚 | eMMC/SD 控制器（sdhci） | mtdinfo -a /dev/mtd0 | 焦点 GPIO 排针（3.3V 逻辑，外接 SPI Flash/EEPROM 需 3.3V 电平）；错误 MTD 分区与设备树不匹配 |
 | EEPROM/I2C 配置引脚 | EEPROM 内核驱动 at24/eeprom | i2cget -y 1 0x50 0x00 | 排查 EEPROM 地址冲突（0x50 被其他从机占用）；上拉 4.7k |
-| OTA/BOOT/升级触发引脚 | U-Boot 环境变量分区 | fw_printenv bootcount | 检查 升级包签名/兼容性校验失败 |
-| 分区表/地址与调试保留引脚 | /proc/cmdline root=PARTUUID | blkid | 页 R07-027-rpi-pinout-eeprom；分区表与镜像大小不匹配 |
+| OTA/BOOT/升级触发引脚 | U-Boot 环境变量分区 | fw_printenv bootcount | 检查升级包签名/兼容性校验失败 |
+| 分区表/地址与调试保留引脚 | /proc/cmdline root=PARTUUID | blkid | 页；分区表与镜像大小不匹配 |
 
 ## 命令 / 代码片段
 
 ```bash
 #!/bin/sh
-# R07-027 | 树莓派 4B/CM4 | env 分区冗余与恢复
+#  | 树莓派 4B/CM4 | env 分区冗余与恢复
 set -eu
 xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom
 i2cdetect -y 1
@@ -83,36 +81,36 @@ dmesg -T --level=err,warn
 
 ## 使用与核验建议
 
-处理 树莓派 4B/CM4（Raspberry Pi 4B）的「env 分区冗余与恢复」时，把 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 作为入口、i2cset -y 1 0x50 0x00 0xAA 作为交叉查验项，按对照表与命令片段做最小存储联调（本表 R07-027-rpi-pinout-eeprom）。 迁移到同系列相邻型号或其他平台前，优先比对 树莓派 4B/CM4 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-027 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R07-027-rpi-pinout-eeprom）。
+处理树莓派 4B/CM4（Raspberry Pi 4B）的「env 分区冗余与恢复」时，把 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 作为入口、i2cset -y 1 0x50 0x00 0xAA 作为交叉查验项，按对照表与命令片段做最小存储联调（本表）。迁移到同系列相邻型号或其他平台前，优先比对树莓派 4B/CM4 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- EEPROM 地址冲突（0x50 被其他从机占用）（本篇 R07-027-rpi-pinout-eeprom 观察项）
-- at24 探测失败（设备树 reg 不匹配）（本表 R07-027-rpi-pinout-eeprom 观察项）
-- 写保护 WP 引脚拉高导致写入无效（本表 R07-027-rpi-pinout-eeprom 观察项）
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册复核，实板异常首先断电量测再上电（本表 R07-027-rpi-pinout-eeprom）
-- 版本边界：R07-027-rpi-pinout-eeprom 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R07-027-rpi-pinout-eeprom）
+- EEPROM 地址冲突（0x50 被其他从机占用）（本篇观察项）
+- at24 探测失败（设备树 reg 不匹配）（本表观察项）
+- 写保护 WP 引脚拉高导致写入无效（本表观察项）
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册复核，实板异常首先断电量测再上电（本表）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 树莓派 4B/CM4 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-027-rpi-pinout-eeprom 迁移前先核对「env 分区冗余与恢复」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 与 i2cset -y 1 0x50 0x00 0xAA），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对树莓派 4B/CM4 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「env 分区冗余与恢复」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 与 i2cset -y 1 0x50 0x00 0xAA），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-027）
+## 存储实作任务单
 
-- 任务 A（Raspberry Pi 4B）：围绕「env 分区冗余与恢复」在 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 上搭建最小复验，记下 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` 的输出，并回读 `I2C 控制器 /dev/i2c-N`（R07-027-rpi-pinout-eeprom）。
-- 任务 B：以 i2cset -y 1 0x50 0x00 0xAA 作交叉核对，对照 `EEPROM 内核驱动 at24/eeprom` 与 `CM4 eMMC（板载，按模组容量，/dev/mmcblk0）` 核对电平/上拉/页扇区参数/写保护状态，留存 R07-027 实测数据与日志（R07-027-rpi-pinout-eeprom）。
-- 任务 C：构造「写保护 WP 引脚拉高导致写入无效」边界场景，按本篇定位步骤排查并用 `dmesg -T --level=err,warn` 复验，保留修改前后寄存器/日志/波形截图（R07-027-rpi-pinout-eeprom）。
-- 验收记下：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt）｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜R07-027｜本篇 R07-027-rpi-pinout-eeprom｜核验人/日期：______。
+- 任务 A（Raspberry Pi 4B）：围绕「env 分区冗余与恢复」在 CM4 eMMC（板载，按模组容量，/dev/mmcblk0） 上搭建最小复验，记下 `xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom` 的输出，并回读 `I2C 控制器 /dev/i2c-N`。
+- 任务 B：以 i2cset -y 1 0x50 0x00 0xAA 作交叉核对，对照 `EEPROM 内核驱动 at24/eeprom` 与 `CM4 eMMC（板载，按模组容量，/dev/mmcblk0）` 核对电平/上拉/页扇区参数/写保护状态，留存实测数据与日志。
+- 任务 C：构造「写保护 WP 引脚拉高导致写入无效」边界场景，按本篇定位步骤排查并用 `dmesg -T --level=err,warn` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt）｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-027 复核命令单 | 树莓派 4B/CM4 | Raspberry Pi 4B
+#  复核命令单 | 树莓派 4B/CM4 | Raspberry Pi 4B
 # 主题: env 分区冗余与恢复 | 域: EEPROM/NVS 配置存储 | 焦点: CM4 eMMC（板载，按模组容量，/dev/mmcblk0）
 # 复现向量: off=0x070000 len=0x1000 crc=0x93BF tag=ABC66D
 i2cdetect -y 1
 dmesg -T --level=err,warn
 xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom
 i2cdetect -y 1
-echo 'verify R07-027 ABC66D done'
+echo 'verify  ABC66D done'
 ```
 
 ## 存储核对卡与快照
@@ -120,23 +118,23 @@ echo 'verify R07-027 ABC66D done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | Raspberry Pi 4B | 按 Raspberry Pi 4/CM4 Documentation（GPIO/Device Tree/config.txt） 核对 |
-| 主题焦点 | EEPROM/NVS 配置存储：env 分区冗余与恢复 | 页编号 R07-027-rpi-pinout-eeprom |
-| 关键寄存器/接口 | EEPROM 内核驱动 at24/eeprom | 读回 设备树 reg 地址 |
+| 主题焦点 | EEPROM/NVS 配置存储：env 分区冗余与恢复 | 页编号 |
+| 关键寄存器/接口 | EEPROM 内核驱动 at24/eeprom | 读回设备树 reg 地址 |
 | 关键 API/命令 | i2cget -y 1 0x50 0x00 | 对应命令 xxd -l 64 /sys/bus/i2c/devices/1-0050/eeprom |
 | 错误码/边界 | EEPROM 地址冲突（0x50 被其他从机占用） | 复核 at24 探测失败（设备树 reg 不匹配） |
-| 来源版本 | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 核验日期 2026-12-17（R07-027-rpi-pinout-eeprom） |
+| 来源版本 | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 板载 SPI EEPROM 存 bootloader（Pi 4B/CM4）+ microSD（CM4 可选 eMMC） | R07-027 快照 1｜R07-027-rpi-pinout-eeprom |
-| EEPROM/NVS 配置存储 | 配置在 /boot/firmware/config.txt | R07-027 快照 2｜R07-027-rpi-pinout-eeprom |
-| OTA/DFU/IAP 固件升级 | /boot/firmware FAT32 | R07-027 快照 3｜R07-027-rpi-pinout-eeprom |
-| 分区表与启动布局 | microSD 或 CM4 eMMC：p1 FAT32 /boot/firmware、p2 ext4 root | R07-027 快照 4｜R07-027-rpi-pinout-eeprom |
-| 文件系统与掉电一致性 | fstab 用 PARTUUID | R07-027 快照 5｜R07-027-rpi-pinout-eeprom |
+| Flash 读写与擦除 | 板载 SPI EEPROM 存 bootloader（Pi 4B/CM4）+ microSD（CM4 可选 eMMC） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 配置在 /boot/firmware/config.txt | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | /boot/firmware FAT32 | 快照 3｜ |
+| 分区表与启动布局 | microSD 或 CM4 eMMC：p1 FAT32 /boot/firmware、p2 ext4 root | 快照 4｜ |
+| 文件系统与掉电一致性 | fstab 用 PARTUUID | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x070000 / 0x1000 | 扇区对齐 0x1000（R07-027-rpi-pinout-eeprom） | 复现标签 ABC66D-A |
+| Flash 偏移/长度 | 0x070000 / 0x1000 | 扇区对齐 0x1000 | 复现标签 ABC66D-A |
 | Flash 校验向量 | CRC16 0x93BF | 模式字 0x2DC7393D | 复现标签 ABC66D-B |
 | EEPROM/配置地址 | 0x7F6A | 写周期/重试 25 ms | 复现标签 ABC66D-C |
 | OTA/槽位参数 | 重试上限 5 次 | 超时 1508 ms | 复现标签 ABC66D-D |
@@ -144,11 +142,11 @@ echo 'verify R07-027 ABC66D done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 3490861656e16510642ffa2b3a01d613576df7e76e336ac7ed7ca7330c04fec5 | 校验 R07-027-rpi-pinout-eeprom 的页面指纹与 R07-027 记录 |
-| 向量指纹 | 70ef4bf4bf866ffc5b8654e0c60b86f5d0f76bfd48656d0e683bb912c49cb4c2 | 校验 R07-027-rpi-pinout-eeprom 的向量指纹与 R07-027 记录 |
-| 参数指纹 | 25fa95ff82ad1c315d0e4b613736605d748789acbf38ef10c71edc6357791f85 | 校验 R07-027-rpi-pinout-eeprom 的参数指纹与 R07-027 记录 |
-| 命令指纹 | 1aa5daf06a33caa6713e1a7331d431b142d9dbcb72b0ca65aa94b6ec4bb3e47b | 校验 R07-027-rpi-pinout-eeprom 的命令指纹与 R07-027 记录 |
-| 来源指纹 | fc88a522abb0d4e2cffffb7755b184caabd8a40cccd184dfa30163c2cf45f6f7 | 校验 R07-027-rpi-pinout-eeprom 的来源指纹与 R07-027 记录 |
+| 页面指纹 | 3490861656e16510642ffa2b3a01d613576df7e76e336ac7ed7ca7330c04fec5 | 校验的页面指纹与记录 |
+| 向量指纹 | 70ef4bf4bf866ffc5b8654e0c60b86f5d0f76bfd48656d0e683bb912c49cb4c2 | 校验的向量指纹与记录 |
+| 参数指纹 | 25fa95ff82ad1c315d0e4b613736605d748789acbf38ef10c71edc6357791f85 | 校验的参数指纹与记录 |
+| 命令指纹 | 1aa5daf06a33caa6713e1a7331d431b142d9dbcb72b0ca65aa94b6ec4bb3e47b | 校验的命令指纹与记录 |
+| 来源指纹 | fc88a522abb0d4e2cffffb7755b184caabd8a40cccd184dfa30163c2cf45f6f7 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -157,7 +155,7 @@ echo 'verify R07-027 ABC66D done'
 - Linux kernel 6.6/6.12 文档（ext4、mmc、fstab、PARTUUID）
 - AT24C256 / W25Q64 Datasheet（外置 EEPROM/SPI Flash 参考）
 
-- 口径说明（R07-027-rpi-pinout-eeprom）：适用 Raspberry Pi 4B，主题「env 分区冗余与恢复」，域 EEPROM/NVS 配置存储 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 4B，主题「env 分区冗余与恢复」，域 EEPROM/NVS 配置存储与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -166,5 +164,9 @@ echo 'verify R07-027 ABC66D done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-028（同系列同表型）](./r07-rpi-pinout-028.md)
-- [上一轮同类速查表 R06](./r06-rpi-pinout-027.md)
+- [相关速查表：（同系列同表型）](./r07-rpi-pinout-028.md)
+- [上一轮同类速查表](./r06-rpi-pinout-027.md)
+
+---
+
+**上一篇**：[树莓派 5 引脚映射速查表：eMMC 加密与只读 rootfs（Raspberry Pi 5 (](./r07-rpi-pinout-026.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3B+ 引脚映射速查表：A/B rootfs 启动槽（Raspberry Pi 3B+](./r07-rpi-pinout-028.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：embedded-hil-min-repro——攻击面复核与验收证据"
-description: "深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "embedded-hil", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：embedded-hil-min-repro——攻击面复核与验收证据"
+description: "深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-021-embedded-hil-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：embedded-hil-min-repro——攻击面复核与验收证据
+# 深化·AI 辅助调试：embedded-hil-min-repro——攻击面复核与验收证据
 
-针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的配置默认值，配置 lxzn62 给出字段 地址 0x4009E6EE，功率 605 mW，且样本 220 批 / 轮次 7 次，频率 156 kHz，深度 2 级、漏报率 5 % / 版本 v8.7.5。 按 D05-D021 口径，回归 lxzn62 对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」给出 端口 :3000，且掩码 0x4F4D；阈值 78 %，且电压 15.5 V / 样本 75 份；补充项 资源释放路径。 围绕「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 测试断言 与 兼容接口，留档 lxzn62 记录 功率 32 mW / 队列 50 项、用例 8 条，种子 56732、依赖 16 项。
+针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的配置默认值，配置 lxzn62 给出字段地址 0x4009E6EE，功率 605 mW，且样本 220 批 / 频率 156 kHz，深度 2 级、漏报率 5 % / 版本 v8.7.5。按 D05-D021 口径，回归 lxzn62 对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」给出端口 :3000，且掩码 0x4F4D；阈值 78 %，且电压 15.5 V / 样本 75 份；补充项资源释放路径。围绕「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的测试断言与兼容接口，留档 lxzn62 记录功率 32 mW / 队列 50 项、用例 8 条，种子 56732、依赖 16 项。
 
 ## 适用范围与核验口径（lxzn62）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 lxzn62（D05-D021）在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核：误差 28 % | 漏报率 2 %，且校验 0x142D | 占比 13 % | 缓冲 42 KB；用例 27 个。 基线 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 输出格式 时记录：温度 31 °C；版本 v1.1.2，行号 731 L、端口 /dev/ttyACM0；并覆盖率 92 %；并校验 0x0696；关联命令 pytest -q -x --tb=short。 围绕「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 core dump 与 依赖版本，归档 lxzn62 记录 温度 32 °C；样本 222 批 | 超时 157 ms，且重试 8 次 / 掩码 0x8D16；地址 0x40009969 / 耗时 126 ms。
+采样 lxzn62（D05-D021）在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核：误差 28 % | 漏报率 2 %，且校验 0x142D | 占比 13 % | 缓冲 42 KB；用例 27 个。基线 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的输出格式时记录：温度 31 °C；版本 v1.1.2，行号 731 L、端口 /dev/ttyACM0；并覆盖率 92 %；并校验 0x0696；关联命令 pytest -q -x --tb=short。围绕「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 core dump 与依赖版本，归档 lxzn62 记录温度 32 °C；样本 222 批 | 超时 157 ms，且重试 8 次 / 掩码 0x8D16；地址 0x40009969 / 耗时 126 ms。
 
 ## 核心要点（8 条）（lxzn62）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D021） |
 | `pytest -q -k embedded_hil_min_repro_21 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D021） |
 
-记录 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 最小复现 时记录：偏移 0x080A；并误报率 1 %；用例 30 个，行号 803 L，且电压 25.2 V，且保护率 75 %；并漏报率 3 %，依赖 23 个；关联命令 pytest -q -x --tb=short。 口径 lxzn62 在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核 依赖版本：保护率 98 % | 校验 0x01A2；电压 5.2 V；端口 :3000，且队列 41 项；接口 DMA。 围绕「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 依赖版本 与 输出格式，标注 lxzn62 记录 种子 22977，保护率 99 %，温度 57 °C | 频率 12 kHz、耗时 128 ms / 重试 3 次；接口 USB。
+记录 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的最小复现时记录：偏移 0x080A；并误报率 1 %；用例 30 个，行号 803 L，且电压 25.2 V，且保护率 75 %；并漏报率 3 %，依赖 23 个；关联命令 pytest -q -x --tb=short。口径 lxzn62 在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核依赖版本：保护率 98 % | 校验 0x01A2；电压 5.2 V；端口 :3000，且队列 41 项；接口 DMA。围绕「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的依赖版本与输出格式，标注 lxzn62 记录种子 22977，保护率 99 %，温度 57 °C | 频率 12 kHz、耗时 128 ms / 重试 3 次；接口 USB。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D039 / 120 MHz / 67 ms / 3.2 V / 94% / 121 KB / R07-D05 / E0274 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D039 / 120 MHz / 67 ms / 3.2 V / 94% / 121 KB / E0274 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lxzn62）
 
-抽查 lxzn62（D05-D021）在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核：深度 2 层 / 依赖 6 项；并步长 17 KB；重试 5 轮；并端口 :8080、功率 173 mW；偏移 0x04C0。 针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的兼容接口，样例 lxzn62 给出字段 漏报率 8 %，电压 26.6 V；超时 281 ms，用例 14 条 / 保护率 77 %。 示例 lxzn62 在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核 并发共享状态：步长 90 B；轮次 8 轮 | 功率 708 mW，接口 CAN，且并发 8 线程；并长度 782 KB / 电流 85 mA。
+抽查 lxzn62（D05-D021）在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核：深度 2 层 / 依赖 6 项；并步长 17 KB；重试 5 轮；并端口 :8080、功率 173 mW；偏移 0x04C0。针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的兼容接口，样例 lxzn62 给出字段漏报率 8 %，电压 26.6 V；超时 281 ms，用例 14 条 / 保护率 77 %。示例 lxzn62 在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核并发共享状态：步长 90 B；| 功率 708 mW，接口 CAN，且并发 8 线程；并长度 782 KB / 电流 85 mA。
 
-针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的兼容接口，示例 lxzn62 给出字段 校验 0x8074，且种子 29297 / 电压 14.4 V；并耗时 131 ms；并队列 37 条。 审查 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 最小复现 时记录：步长 44 B；漏报率 2 %；并误报率 13 %；接口 GPIO / 电压 32.2 V；关联命令 pytest -q -x --tb=short。 按 D05-D021 口径，采样 lxzn62 对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」给出 种子 14804；并依赖 24 个 | 温度 78 °C | 行号 683 L / 覆盖率 68 %；补充项 测试断言。
+针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的兼容接口，示例 lxzn62 给出字段校验 0x8074，且种子 29297 / 电压 14.4 V；并耗时 131 ms；并队列 37 条。审查 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的最小复现时记录：步长 44 B；漏报率 2 %；并误报率 13 %；接口 GPIO / 电压 32.2 V；关联命令 pytest -q -x --tb=short。按 D05-D021 口径，采样 lxzn62 对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」给出种子 14804；并依赖 24 个 | 温度 78 °C | 行号 683 L / 覆盖率 68 %；补充项测试断言。
 
-回归 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 串口证据 时记录：电压 28.4 V | 保护率 97 %；并掩码 0x63C7；超时 817 ms；并接口 CAN；并长度 1799 KB；关联命令 pytest -q -x --tb=short。 拆解 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 权限范围 时记录：端口 :3000；并重试 5 轮；频率 227 kHz / 并发 25 线程，且长度 2924 KB；超时 123 ms；关联命令 pytest -q -x --tb=short。 针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的证据归档，标注 lxzn62 给出字段 温度 45 °C；版本 v3.0.4，深度 10 层；校验 0x105A，样本 209 组 | 接口 ADC，保护率 98 %。 回归 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的 基线对比 时记录：种子 30593，阈值 73 %；温度 95 °C，电压 24.1 V / 误差 132 %；关联命令 pytest -q -x --tb=short。
+回归 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的串口证据时记录：电压 28.4 V | 保护率 97 %；并掩码 0x63C7；超时 817 ms；并接口 CAN；并长度 1799 KB；关联命令 pytest -q -x --tb=short。拆解 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的权限范围时记录：端口 :3000；并重试 5 轮；频率 227 kHz / 并发 25 线程，且长度 2924 KB；超时 123 ms；关联命令 pytest -q -x --tb=short。针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的证据归档，标注 lxzn62 给出字段温度 45 °C；版本 v3.0.4，深度 10 层；校验 0x105A，样本 209 组 | 接口 ADC，保护率 98 %。回归 lxzn62 检查「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的基线对比时记录：种子 30593，阈值 73 %；温度 95 °C，电压 24.1 V / 误差 132 %；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（lxzn62）
 
-- R07 基础页：[r07-021-embedded-hil-min-repro.md](r07-021-embedded-hil-min-repro.md)
-- 同模块 R07 关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
+- 基础页：[r07-021-embedded-hil-min-repro.md](r07-021-embedded-hil-min-repro.md)
+- 同模块关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lxzn62）
 
-针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的回滚步骤，对照 lxzn62 给出字段 步长 81 KB；长度 3816 byte；端口 /dev/ttyACM0 / 超时 390 ms；并用例 30 个；行号 869 L | 校验 0xE30E。 按 D05-D021 口径，采样 lxzn62 对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」给出 依赖 5 项、频率 227 kHz，且样本 221 条；并掩码 0xA289、功率 383 mW / 深度 7 层；并覆盖率 62 % / 种子 95820；补充项 并发共享状态。 提醒 lxzn62：本页「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D021 记录不符，以官方最新页面为准并登记差异。 抽查 lxzn62 在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核 版本核验：校验 0x4CDA，占比 65 % | 用例 24 条、样本 208 份，且覆盖率 64 % | 漏报率 3 %，并发 8 线程。
+针对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的回滚步骤，对照 lxzn62 给出字段步长 81 KB；长度 3816 byte；端口 /dev/ttyACM0 / 超时 390 ms；并用例 30 个；行号 869 L | 校验 0xE30E。按 D05-D021 口径，采样 lxzn62 对「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」给出依赖 5 项、频率 227 kHz，且样本 221 条；并掩码 0xA289、功率 383 mW / 深度 7 层；并覆盖率 62 % / 种子 95820；补充项并发共享状态。提醒 lxzn62：本页「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D021 记录不符，以官方最新页面为准并登记差异。抽查 lxzn62 在「深化·攻击面复核：嵌入式与 HIL 台架 · 最小复现」主题下复核版本核验：校验 0x4CDA，占比 65 % | 用例 24 条、样本 208 份，且覆盖率 64 % | 漏报率 3 %，并发 8 线程。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：concurrency-race-fix-verify——回归用例](./r07-deepen-020-concurrency-race-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：embedded-hil-log-slice——压力复现与验收证据](./r07-deepen-022-embedded-hil-log-slice.md)

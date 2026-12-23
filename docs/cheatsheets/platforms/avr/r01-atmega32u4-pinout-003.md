@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 引脚映射速查表：D3 (PD0)（Pro Micro (ATmega32U4) · R01-003）"
-description: "ATmega32U4 引脚映射速查表：D3 (PD0)；适用 Pro Micro (ATmega32U4) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：D3 (PD0)（Pro Micro (ATmega32U4)）"
+description: "ATmega32U4 引脚映射速查表：D3 (PD0)；适用 Pro Micro (ATmega32U4) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Pro Micro (ATmega32U4) / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：D3 (PD0)（Pro Micro (ATmega32U4) · R01-003）
+# ATmega32U4 引脚映射速查表：D3 (PD0)（Pro Micro (ATmega32U4)）
 
-> **适用型号/版本**：ATmega32U4（代表型号：Pro Micro (ATmega32U4)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：Pro Micro (ATmega32U4)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,10 +35,10 @@ sources:
 
 1. **D3 (PD0)**：复用/功能为 I2C SCL / INT0 / GPIO；电气与使用约束：I2C SCL；Leonardo/Micro 默认 SDA=D2, SCL=D3。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **电源与去耦（ATmega32U4）**（VDD/GND/VDDA/IO 电压域与去耦）：5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **D11 (PB7)** 支持 PWM (OC0A/OC1C) / GPIO；边界条件：PWM；注意 Timer0 影响 millis()；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **D11 (PB7)** 支持 PWM (OC0A/OC1C) / GPIO；边界条件：PWM；注意 Timer0 影响 millis；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **D5 (PC6)**：复用/功能为 PWM / OC3A / GPIO；电气与使用约束：PWM 输出；注意 Timer 资源。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **低功耗/唤醒（ATmega32U4）**（5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑）：核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **引脚分配与 strapping 检查（ATmega32U4）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **引脚分配与 strapping 检查（ATmega32U4）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **Flash/PSRAM/存储占用（ATmega32U4）**：复用/功能为 32 KB Flash，2.5 KB SRAM，1 KB EEPROM；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **D1 (PD3)**（UART1 TXD / INT3 / GPIO）：与 USB CDC Serial 区分；USB 烧录/调试用 Serial；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **A6–A11 (PF7 / PD4 / PB4 / PB6 / PB5 / PB4 按型号)** 支持 ADC6–ADC11 / GPIO；边界条件：部分仅模拟输入；Leonardo 排针引出 A0–A5，Micro 更多；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -54,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | D3 (PD0) | I2C SCL / INT0 / GPIO | I2C SCL；Leonardo/Micro 默认 SDA=D2, SCL=D3 | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
 | 电源与去耦（ATmega32U4） | VDD/GND/VDDA/IO 电压域与去耦 | 5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
-| D11 (PB7) | PWM (OC0A/OC1C) / GPIO | PWM；注意 Timer0 影响 millis() | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
+| D11 (PB7) | PWM (OC0A/OC1C) / GPIO | PWM；注意 Timer0 影响 millis | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
 | D5 (PC6) | PWM / OC3A / GPIO | PWM 输出；注意 Timer 资源 | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
 | 低功耗/唤醒（ATmega32U4） | 5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑 | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
 | 引脚分配与 strapping 检查（ATmega32U4） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 ATmega32U4 数据手册确认默认功能/上下拉后使用 |
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega32u4-pinout-001](./r01-atmega32u4-pinout-001.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Arduino Mi](./r01-atmega32u4-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：D13 (PC7)（ATmega32U4-AU](./r01-atmega32u4-pinout-004.md)

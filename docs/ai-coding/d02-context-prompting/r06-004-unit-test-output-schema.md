@@ -1,9 +1,8 @@
 ---
-title: "提示工程：单元测试任务书 的结构化输出 Schema"
-description: "单元测试任务书 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "unit-test", "output-schema"]
+title: "提示工程：单元测试任务书的结构化输出 Schema"
+description: "单元测试任务书 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：单元测试任务书 的结构化输出 Schema
+# 提示工程：单元测试任务书的结构化输出 Schema
 
-记录 ouig58：接口 UART，步长 45 KB，电流 88 mA，总线 UART，频率 268 kHz。 验收 ouig58：功率 691 mW，校验 0x1B9C，超时 61 ms，电压 2.6 V，温度 70 °C，频率 711 kHz；主题 单元测试任务书 · 结构化输出 Schema。 核对 ouig58：电流 798 mA、温度 90 °C、重试 1 次、接口 I2C。
+记录 ouig58：接口 UART，步长 45 KB，电流 88 mA，总线 UART，频率 268 kHz。验收 ouig58：功率 691 mW，校验 0x1B9C，超时 61 ms，电压 2.6 V，温度 70 °C，频率 711 kHz；主题单元测试任务书 · 结构化输出 Schema。核对 ouig58：电流 798 mA、温度 90 °C、重试 1 次、接口 I2C。
 
 ## 适用范围与核验口径（oxztae）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ouig58：样本 119 条、接口 DMA、重试 2 次、总线 CAN。 示例 ouig58：频率 131 kHz，样本 79 条，阈值 76 %，偏移 0x8076，总线 DMA，功率 847 mW。 样例 ouig58：功率 148 mW、步长 61 B、偏移 0x51B6、温度 49 °C。
+基线 ouig58：样本 119 条、接口 DMA、重试 2 次、总线 CAN。示例 ouig58：频率 131 kHz，样本 79 条，阈值 76 %，偏移 0x8076，总线 DMA，功率 847 mW。样例 ouig58：功率 148 mW、步长 61 B、偏移 0x51B6、温度 49 °C。
 
 ## 核心要点（8 条）（oxztae）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-004） |
 | `promptfoo eval -c eval_unit-test-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-004） |
 
-样例 ouig58：电压 2.8 V、功率 343 mW、重试 1 轮、频率 74 kHz、样本 96 份、温度 38 °C。 归档 ouig58：阈值 74 %，重试 2 次，功率 120 mW，步长 54 B。 示例 ouig58：阈值 67 %，校验 0x1B9C，电压 2.0 V，频率 764 kHz，偏移 0xF6C9，样本 77 组。
+样例 ouig58：电压 2.8 V、功率 343 mW、重试 1 轮、频率 74 kHz、样本 96 份、温度 38 °C。归档 ouig58：阈值 74 %，重试 2 次，功率 120 mW，步长 54 B。示例 ouig58：阈值 67 %，校验 0x1B9C，电压 2.0 V，频率 764 kHz，偏移 0xF6C9，样本 77 组。
 
 ```markdown
 # 任务书模板：单元测试任务书 · 结构化输出 Schema（D02-new-004）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040B3 / 48 MHz / 189 ms / 3.1 V / 81% / 243 KB / R06-D02 / E01066 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040B3 / 48 MHz / 189 ms / 3.1 V / 81% / 243 KB / E01066 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oxztae）
 
-示例 ouig58：样本 27 组；温度 61 °C；超时 85 ms；掩码 0xCD50；功率 643 mW。 核对 ouig58：样本 89 组；步长 42 B；校验 0x2CF3；总线 SPI。 口径 ouig58：时钟 180 MHz；偏移 0x4438；阈值 71 %；样本 57 组；频率 206 kHz；命令 promptfoo eval -c promptfooconfig.yaml。
+示例 ouig58：样本 27 组；温度 61 °C；超时 85 ms；掩码 0xCD50；功率 643 mW。核对 ouig58：样本 89 组；步长 42 B；校验 0x2CF3；总线 SPI。口径 ouig58：时钟 180 MHz；偏移 0x4438；阈值 71 %；样本 57 组；频率 206 kHz；命令 promptfoo eval -c promptfooconfig.yaml。
 
-验收 ouig58：频率 646 kHz，接口 SPI，超时 402 ms，掩码 0xCD50，样本 17 条，电流 359 mA。 口径 ouig58：步长 2 B；重试 4 次；接口 DMA；超时 187 ms；时钟 12 MHz。 记录 ouig58：温度 74 °C；校验 0x1B9C；总线 ADC；电流 325 mA；频率 204 kHz；步长 16 B。
+验收 ouig58：频率 646 kHz，接口 SPI，超时 402 ms，掩码 0xCD50，样本 17 条，电流 359 mA。口径 ouig58：步长 2 B；重试 4 次；接口 DMA；超时 187 ms；时钟 12 MHz。记录 ouig58：温度 74 °C；校验 0x1B9C；总线 ADC；电流 325 mA；频率 204 kHz；步长 16 B。
 
-基线 ouig58：温度 66 °C；步长 18 KB；时钟 18 MHz；掩码 0xCD50。 口径 ouig58：步长 13 B；温度 49 °C；功率 307 mW；时钟 209 MHz；校验 0x324F。 基线 ouig58：校验 0x6D3D、频率 676 kHz、电压 3.4 V、温度 72 °C、掩码 0x0FDB。 核对 ouig58：超时 102 ms；重试 5 轮；样本 109 份；频率 689 kHz；偏移 0xF6C9。 复核 ouig58：总线 UART，温度 24 °C，阈值 68 %，频率 572 kHz。
+基线 ouig58：温度 66 °C；步长 18 KB；时钟 18 MHz；掩码 0xCD50。口径 ouig58：步长 13 B；温度 49 °C；功率 307 mW；时钟 209 MHz；校验 0x324F。基线 ouig58：校验 0x6D3D、频率 676 kHz、电压 3.4 V、温度 72 °C、掩码 0x0FDB。核对 ouig58：超时 102 ms；重试 5 轮；样本 109 份；频率 689 kHz；偏移 0xF6C9。复核 ouig58：总线 UART，温度 24 °C，阈值 68 %，频率 572 kHz。
 
 ## 关联阅读（oxztae）
 
-- R06 配套深化页：[r06-deepen-004-unit-test-output-schema.md](r06-deepen-004-unit-test-output-schema.md)
-- 同模块 R06 关联页（D02-new-019）：[r06-019-embedded-hil-output-schema.md](r06-019-embedded-hil-output-schema.md)
+- 配套深化页：[r06-deepen-004-unit-test-output-schema.md](r06-deepen-004-unit-test-output-schema.md)
+- 同模块关联页（D02-new-019）：[r06-019-embedded-hil-output-schema.md](r06-019-embedded-hil-output-schema.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oxztae）
 
-配置 ouig58：接口 ADC、掩码 0x5B7D、功率 744 mW、超时 563 ms、电压 2.5 V。 口径 ouig58：总线 SPI，时钟 198 MHz，阈值 60 %，偏移 0x8076，接口 I2C。 样例 ouig58：步长 14 B，掩码 0x5B7D，时钟 118 MHz，电流 882 mA，总线 DMA。 口径 ouig58：接口 I2C，校验 0x1B9C，超时 65 ms，重试 4 轮。 提醒 ouig58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 ouig58：记录 D02-new-004 的主题为「单元测试任务书 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 ouig58：接口 ADC、掩码 0x5B7D、功率 744 mW、超时 563 ms、电压 2.5 V。口径 ouig58：总线 SPI，时钟 198 MHz，阈值 60 %，偏移 0x8076，接口 I2C。样例 ouig58：步长 14 B，掩码 0x5B7D，时钟 118 MHz，电流 882 mA，总线 DMA。口径 ouig58：接口 I2C，校验 0x1B9C，超时 65 ms，重试 4 轮。提醒 ouig58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 ouig58：记录 D02-new-004 的主题为「单元测试任务书 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-003-unit-test-few-shot](./r06-003-unit-test-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：单元测试任务书的注入隔离与验收](./r06-005-unit-test-injection-gate.md)

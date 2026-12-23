@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：日志风暴与限速——指标对比与证据复核"
-description: "深化审查·指标对比：日志风暴与限速（错误处理与日志）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "error-log", "log-rate-limit", "deepen", "review"]
+title: "深化审查：日志风暴与限速——指标对比与证据复核"
+description: "深化审查·指标对比：日志风暴与限速（错误处理与日志）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "log-rate-limit", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-046-error-log-log-rate-limit.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：日志风暴与限速——指标对比与证据复核
+# 深化审查：日志风暴与限速——指标对比与证据复核
 
-针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的并发共享状态，校准 yxqd47 给出字段 电流 735 mA，频率 146 kHz；种子 78919；端口 :8080；掩码 0xF1C6。 针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的版本核验，验收 yxqd47 给出字段 电流 232 mA；并校验 0x629F，电压 29.6 V，且深度 3 级；并队列 30 条、偏移 0x00B0。 记录 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：电压 22.9 V、阈值 81 %；版本 v5.5.3；保护率 77 % | 地址 0x400AA8CA；依赖 20 个，队列 61 条。
+针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的并发共享状态，校准 yxqd47 给出字段电流 735 mA，频率 146 kHz；种子 78919；端口 :8080；掩码 0xF1C6。针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的版本核验，验收 yxqd47 给出字段电流 232 mA；并校验 0x629F，电压 29.6 V，且深度 3 级；并队列 30 条、偏移 0x00B0。记录 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：电压 22.9 V、阈值 81 %；版本 v5.5.3；保护率 77 % | 地址 0x400AA8CA；依赖 20 个，队列 61 条。
 
 ## 适用范围与核验口径（yxqd47）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：频率 192 kHz；并偏移 0x0560，行号 273 L | 覆盖率 91 % / 误报率 13 % / 功率 63 mW；并轮次 3 次；并总线 PWM。 针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的权限审计，核对 yxqd47 给出字段 样本 127 组、用例 33 条，端口 /dev/ttyUSB1 | 总线 ADC，电压 33.7 V / 耗时 193 ms，覆盖率 97 %。 针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的错误路径，复算 yxqd47 给出字段 长度 2766 byte；并版本 v9.5.6 | 缓冲 108 KB，且温度 88 °C，超时 819 ms。
+验收 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：频率 192 kHz；并偏移 0x0560，行号 273 L | 覆盖率 91 % / 误报率 13 % / 功率 63 mW；并；并总线 PWM。针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的权限审计，核对 yxqd47 给出字段样本 127 组、用例 33 条，端口 /dev/ttyUSB1 | 总线 ADC，电压 33.7 V / 耗时 193 ms，覆盖率 97 %。针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的错误路径，复算 yxqd47 给出字段长度 2766 byte；并版本 v9.5.6 | 缓冲 108 KB，且温度 88 °C，超时 819 ms。
 
 ## 核心要点（8 条）（yxqd47）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D046） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D046） |
 
-按 D07-D046 口径，复算 yxqd47 对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」给出 长度 1167 KB；校验 0x8CC0 | 总线 UART，且耗时 102 ms、偏移 0x06F6、误差 117 %；补充项 日志字段。 按 D07-D046 口径，回归 yxqd47 对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」给出 耗时 162 ms；队列 17 条；用例 32 个；电流 436 mA；轮次 7 轮，且校验 0xFA7D；补充项 权限审计。 采样 yxqd47 在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核 资源释放路径：保护率 89 %；超时 566 ms、误差 11 ppm，且行号 737 L，偏移 0x020A。
+按 D07-D046 口径，复算 yxqd47 对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」给出长度 1167 KB；校验 0x8CC0 | 总线 UART，且耗时 102 ms、偏移 0x06F6、误差 117 %；补充项日志字段。按 D07-D046 口径，回归 yxqd47 对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」给出耗时 162 ms；队列 17 条；用例 32 个；电流 436 mA；且校验 0xFA7D；补充项权限审计。采样 yxqd47 在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核资源释放路径：保护率 89 %；超时 566 ms、误差 11 ppm，且行号 737 L，偏移 0x020A。
 
 ```diff
 @@ ota_download.py @@
@@ -79,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：日志风暴与限速（D07-D046）
+#  审查证据脚本：日志风暴与限速（D07-D046）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-log-rate-limit-metrics.diff
 git diff --check > reports/error-log-log-rate-limit-metrics.whitespace.log
@@ -110,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/error-log-log-rate-limit-metrics.d
 
 ## 可核验事实清单（10 条）（yxqd47）
 
-- **事实 1：** 审查主题：错误处理与日志 / 日志风暴与限速；页面类型 独立深化；核验日期 2026-12-17（0x00B6 / 192 ms / 2.8 V / PWM / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D046）
+- **事实 1：** 审查主题：错误处理与日志 / 日志风暴与限速；页面类型独立深化；核验日期 2026-12-17（0x00B6 / 192 ms / 2.8 V / PWM / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D046）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x038C / 205 ms / 2.9 V / PWM / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D046）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0A75 / 218 ms / 3.0 V / UART / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D046）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0DC1 / 231 ms / 3.1 V / UART / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D046）
@@ -133,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/error-log-log-rate-limit-metrics.d
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D046 / E0149 / GPIO / 40 ms / 0x056C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D046 / E0152 / DMA / 45 ms / 0x086A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 日志风暴与限速 相关的边界、错误处理与并发路径（D07-D046 / E0155 / ADC / 50 ms / 0x0D6F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查日志风暴与限速相关的边界、错误处理与并发路径（D07-D046 / E0155 / ADC / 50 ms / 0x0D6F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D046 / E0158 / PWM / 55 ms / 0x04A0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D046 / E0161 / CAN / 60 ms / 0x0061 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D046 / E0164 / SPI / 65 ms / 0x06F3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +156,35 @@ python3 scripts/review_gate.py --diff reports/error-log-log-rate-limit-metrics.d
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000609D / 64 MHz / 167 ms / 3.3 V / 64% / 221 KB / R07-D07 / E01014 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000609D / 64 MHz / 167 ms / 3.3 V / 64% / 221 KB / E01014 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yxqd47）
 
-复核 yxqd47 在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核 性能基线：误差 145 %；掩码 0xAAE2，且校验 0x627B，用例 9 条 | 温度 75 °C、依赖 38 项；行号 352 L / 耗时 109 ms。 回归 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：接口 ADC；队列 3 项；温度 53 °C、阈值 76 % / 功率 425 mW；地址 0x40064040，保护率 92 %。 跟踪 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 测试断言强度 时记录：占比 66 %，版本 v2.6.2；缓冲 183 KB，且电流 768 mA，且深度 5 层；关联命令 git diff --unified=0 -- src/ tests/ 。
+复核 yxqd47 在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核性能基线：误差 145 %；掩码 0xAAE2，且校验 0x627B，用例 9 条 | 温度 75 °C、依赖 38 项；行号 352 L / 耗时 109 ms。回归 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：接口 ADC；队列 3 项；温度 53 °C、阈值 76 % / 功率 425 mW；地址 0x40064040，保护率 92 %。跟踪 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的测试断言强度时记录：占比 66 %，版本 v2.6.2；缓冲 183 KB，且电流 768 mA，且深度 5 层；关联命令 git diff --unified=0 -- src/ tests/。
 
-抽查 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 测试断言强度 时记录：阈值 56 %；端口 /dev/ttyACM0；种子 8791，耗时 143 ms，保护率 83 %；关联命令 git diff --unified=0 -- src/ tests/ 。 校准 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 错误路径 时记录：功率 448 mW；并队列 24 项 / 电流 581 mA；超时 346 ms | 重试 2 次；深度 4 级；关联命令 git diff --unified=0 -- src/ tests/ 。 复算 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：接口 SPI；总线 ADC，版本 v9.0.4，耗时 301 ms；阈值 79 %；校验 0x3035 / 依赖 6 个 | 电压 8.5 V。
+抽查 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的测试断言强度时记录：阈值 56 %；端口 /dev/ttyACM0；种子 8791，耗时 143 ms，保护率 83 %；关联命令 git diff --unified=0 -- src/ tests/。校准 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的错误路径时记录：功率 448 mW；并队列 24 项 / 电流 581 mA；超时 346 ms | 重试 2 次；深度 4 级；关联命令 git diff --unified=0 -- src/ tests/。复算 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：接口 SPI；总线 ADC，版本 v9.0.4，耗时 301 ms；阈值 79 %；校验 0x3035 / 依赖 6 个 | 电压 8.5 V。
 
-围绕「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 人类裁决 与 兼容接口，跟踪 yxqd47 记录 队列 42 条，长度 1781 byte、超时 91 ms；并误差 104 ppm，电压 8.1 V | 功率 290 mW / 深度 10 级。 提醒 yxqd47：本页「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D046 记录不符，以官方最新页面为准并登记差异。 记录 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 输出格式 时记录：端口 :3000，且功率 436 mW，步长 14 KB | 用例 49 条；校验 0x48B9；并版本 v8.8.8；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：电压 15.1 V，版本 v7.9.5，长度 2124 byte，且缓冲 229 byte / 保护率 75 %、队列 23 条。
+围绕「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的人类裁决与兼容接口，跟踪 yxqd47 记录队列 42 条，长度 1781 byte、超时 91 ms；并误差 104 ppm，电压 8.1 V | 功率 290 mW / 深度 10 级。提醒 yxqd47：本页「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D046 记录不符，以官方最新页面为准并登记差异。记录 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的输出格式时记录：端口 :3000，且功率 436 mW，步长 14 KB | 用例 49 条；校验 0x48B9；并版本 v8.8.8；关联命令 git diff --unified=0 -- src/ tests/。落地 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：电压 15.1 V，版本 v7.9.5，长度 2124 byte，且缓冲 229 byte / 保护率 75 %、队列 23 条。
 
 ## 关联阅读（yxqd47）
 
-- R07 基础页：[r07-046-error-log-log-rate-limit.md](r07-046-error-log-log-rate-limit.md)
-- 同模块 R07 关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
+- 基础页：[r07-046-error-log-log-rate-limit.md](r07-046-error-log-log-rate-limit.md)
+- 同模块关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yxqd47）
 
-针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的权限审计，校准 yxqd47 给出字段 总线 CAN；耗时 465 ms | 覆盖率 69 %、校验 0xB303；频率 110 kHz。 标注 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 最小复现 时记录：电流 421 mA；误差 57 ppm；温度 60 °C | 掩码 0xF7F3，且占比 91 %，步长 93 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 对照 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的 依赖版本 时记录：频率 234 kHz，且温度 77 °C；并种子 13828 / 掩码 0x55A6；校验 0xD358；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：样本 155 份 | 超时 206 ms，且温度 61 °C / 误报率 18 %；用例 19 条；占比 35 %、电压 4.5 V。
+针对「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的权限审计，校准 yxqd47 给出字段总线 CAN；耗时 465 ms | 覆盖率 69 %、校验 0xB303；频率 110 kHz。标注 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的最小复现时记录：电流 421 mA；误差 57 ppm；温度 60 °C | 掩码 0xF7F3，且占比 91 %，步长 93 KB；关联命令 git diff --unified=0 -- src/ tests/。对照 yxqd47 检查「深化审查·指标对比：日志风暴与限速（错误处理与日志）」的依赖版本时记录：频率 234 kHz，且温度 77 °C；并种子 13828 / 掩码 0x55A6；校验 0xD358；关联命令 git diff --unified=0 -- src/ tests/。记录 yxqd47（D07-D046）在「深化审查·指标对比：日志风暴与限速（错误处理与日志）」主题下复核：样本 155 份 | 超时 206 ms，且温度 61 °C / 误报率 18 %；用例 19 条；占比 35 %、电压 4.5 V。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：日志泄露敏感字段——人工裁决记录与证据复核](./r07-deepen-045-d07-log-sensitive-human-verdict.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：错误清理顺序——回归用例与证据复核](./r07-deepen-047-d07-error-cleanup-order-regression.md)

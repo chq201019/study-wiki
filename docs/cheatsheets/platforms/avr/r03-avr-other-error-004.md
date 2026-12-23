@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 错误码速查表：CAN 收发器待机/电平错误（AT90USB1286 · R03-004）"
-description: "其他 AVR 错误码速查表：CAN 收发器待机/电平错误；适用 AT90USB1286 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 错误码速查表：CAN 收发器待机/电平错误（AT90USB1286）"
+description: "其他 AVR 错误码速查表：CAN 收发器待机/电平错误；适用 AT90USB1286 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/错误码"
   - "series/avr-other"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "错误码"
 series: "avr-other"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / AT90USB1286 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 错误码速查表：CAN 收发器待机/电平错误（AT90USB1286 · R03-004）
+# 其他 AVR 错误码速查表：CAN 收发器待机/电平错误（AT90USB1286）
 
-> **适用型号/版本**：其他 AVR（代表：AT90USB1286）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：其他 AVR（代表：AT90USB1286）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,14 +40,14 @@ sources:
 1. **总线定位与适用范围｜CAN 收发器待机/电平错误**：其他 AVR（适用 AT90USB1286）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「CAN 收发器待机/电平错误」（CAN）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **CAN 收发器待机/电平错误｜错误域与排查总览**：其他 AVR（AT90USB1286）在 avr-gcc 14.2 + avr-libc 2.2.0 下排查「CAN 收发器待机/电平错误」时，先区分硬件接线/电平、设置寄存器、时钟/位定时、中断/DMA 与软件协议五类；其余 AVR 型号需 SPI 外接 MCP2515 + CAN 收发器；入口错误：SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败。
 3. **CAN 收发器待机/电平错误｜典型错误与触发条件**：SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败；INT 引脚未接或未开外部中断导致丢帧。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
-4. **CAN 收发器待机/电平错误｜状态与寄存器定位**：设定前查验 INT 引脚未接或未开外部中断导致丢帧 与 CANINTF.TX0IF/RX0IF 未清导致重复中断 的状态/错误标志；CANSTMOB、CANCDMOB 需回读；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）。
+4. **CAN 收发器待机/电平错误｜状态与寄存器定位**：设定前查验 INT 引脚未接或未开外部中断导致丢帧与 CANINTF.TX0IF/RX0IF 未清导致重复中断的状态/错误标志；CANSTMOB、CANCDMOB 需回读；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）。
 5. **CAN 收发器待机/电平错误｜电气与接线排查**：5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额；AT90CAN128 内置 CAN 控制器需设定 CANBT1-3 位定时、CANPAGE 邮箱与 CANIE 中断。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **CAN 收发器待机/电平错误｜时钟/波特率/位定时比对**：CANPAGE 与 mcp2515_readMessage()（外置驱动） 相应的时钟源/分频/采样点按数据手册重算；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 常由时钟误差、预分频或晶振负载电容引起。
+6. **CAN 收发器待机/电平错误｜时钟/波特率/位定时比对**：CANPAGE 与 mcp2515_readMessage（外置驱动） 相应的时钟源/分频/采样点按数据手册重算；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 常由时钟误差、预分频或晶振负载电容引起。
 7. **CAN 收发器待机/电平错误｜中断/DMA/标志清除边界**：CANINTF.TX0IF/RX0IF 未清导致重复中断；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **CAN 收发器待机/电平错误｜四类总线错误交叉区分**：同页还需区分 I2C：TWINT 未清/未轮询导致总线挂起；SPI：多从机 CS 未独立控制导致数据冲突；UART：UDR 写入前未查 UDRE/未清 TXC 导致丢字节/中断重复；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **CAN 收发器待机/电平错误｜定位命令与日志**：avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c；avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **CAN 收发器待机/电平错误｜修复步骤（按顺序）**：先查明供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **CAN 收发器待机/电平错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 是否仍存在、avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i 参数是否变化，并对比修改前后寄存器/波形。
+11. **CAN 收发器待机/电平错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败是否仍存在、avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i 参数是否变化，并对比修改前后寄存器/波形。
 12. **CAN 收发器待机/电平错误｜来源与核验边界**：核验日期 2026-12-16；根据 Microchip ATmega1284P Datasheet DS40002065 与 ATmega4809 Datasheet DS40002183 与 avr-libc 2.2.0 与 megaAVR Core（ATmega4809）文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · R03-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · 
  * 主题: CAN 收发器待机/电平错误 | 适用: AT90USB1286 | CAN：AT90CAN128 内置或 SPI MCP2515 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,68 +77,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 其他 AVR（AT90USB1286）的「CAN 收发器待机/电平错误」时，把 INT 引脚未接或未开外部中断导致丢帧 作为入口、CANINTF.TX0IF/RX0IF 未清导致重复中断 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理其他 AVR（AT90USB1286）的「CAN 收发器待机/电平错误」时，把 INT 引脚未接或未开外部中断导致丢帧作为入口、CANINTF.TX0IF/RX0IF 未清导致重复中断作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败。
 - INT 引脚未接或未开外部中断导致丢帧。
 - MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）。
-- 电气边界：5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额，焦点 INT 引脚未接或未开外部中断导致丢帧 的驱动能力/上下拉/耐压按本页数据手册查验，实板异常先断开负载量测。
+- 电气边界：5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额，焦点 INT 引脚未接或未开外部中断导致丢帧的驱动能力/上下拉/耐压按本页数据手册查验，实板异常先断开负载量测。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 收发器待机/电平错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
-- 任务 A（AT90USB1286）：围绕「CAN 收发器待机/电平错误」在 INT 引脚未接或未开外部中断导致丢帧 上搭建最小复验，记录 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 的输出，并比对 `CANBT2` 的读回值。
-- 任务 B：以 CANINTF.TX0IF/RX0IF 未清导致重复中断 作交叉排查，对照 `CANBT3` 与 `RESET/XTAL1/XTAL2/ICSP` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 A（AT90USB1286）：围绕「CAN 收发器待机/电平错误」在 INT 引脚未接或未开外部中断导致丢帧上搭建最小复验，记录 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 的输出，并比对 `CANBT2` 的读回值。
+- 任务 B：以 CANINTF.TX0IF/RX0IF 未清导致重复中断作交叉排查，对照 `CANBT3` 与 `RESET/XTAL1/XTAL2/ICSP` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「INT 引脚未接或未开外部中断导致丢帧」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 AT90USB1286｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 AT90USB1286｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | 其他 AVR | AT90USB1286
+#  复核命令单 | 其他 AVR | AT90USB1286
 # 主题: CAN 收发器待机/电平错误 | 总线: CAN | 焦点: INT 引脚未接或未开外部中断导致丢帧
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚使用；ATmega4809 PB0–PB5（UART/SPI/PWM） | INT 引脚未接或未开外部中断导致丢帧 / CANINTF.TX0IF/RX0IF 未清导致重复中断 复用与电平核对 | R03-004-P754 |
-| 寄存器与标志 | MCP2515 CANCTRL/CNF1-3 / CANGSTA | 示例地址 0x5E；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | R03-004-R801 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T416 |
-| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 40 ms；清标志后重试并记录波形 | R03-004-E055 |
-| 复核命令与证据 | `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` | AT90USB1286；保留日志/抓包/寄存器读回 | R03-004-C947 |
+| 本页引脚组合 | ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚使用；ATmega4809 PB0–PB5（UART/SPI/PWM） | INT 引脚未接或未开外部中断导致丢帧 / CANINTF.TX0IF/RX0IF 未清导致重复中断复用与电平核对 | |
+| 寄存器与标志 | MCP2515 CANCTRL/CNF1-3 / CANGSTA | 示例地址 0x5E；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 40 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` | AT90USB1286；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：ATmegaxxx4/4809 经 SPI 外接 MCP2515；AT90CAN128 内置 CAN 控制器（CANGCON/CANBT1-3）按 DS 引脚采用 → MCP2515 CANCTRL/CNF1-3 → SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 → `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-avr-other-can-4527；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x5B5 DLC=1 36 54 DE E4 6F` | CAN 2.0B 收发抓包比对 | R03-004-V208 |
-| V2 | `ID 0x746 DLC=2 0F F0 E3 F1 17` | CAN 2.0B 收发抓包比对 | R03-004-V392 |
-| V3 | `ID 0x5C5 DLC=6 BB D2 35 BB 47` | CAN 2.0B 收发抓包比对 | R03-004-V604 |
-| V4 | `ID 0x117 DLC=3 33 13 EE 3B DC` | CAN 2.0B 收发抓包比对 | R03-004-V737 |
-| V5 | `ID 0x70C DLC=6 39 C0 6C 92 99` | CAN 2.0B 收发抓包比对 | R03-004-V644 |
-| V6 | `ID 0x183 DLC=4 D9 CE 67 F1 F8` | CAN 2.0B 收发抓包比对 | R03-004-V903 |
-| V7 | `ID 0x132 DLC=3 E0 C2 04 D3 73` | CAN 2.0B 收发抓包比对 | R03-004-V998 |
-| V8 | `ID 0x3A9 DLC=4 07 95 6B E0 B6` | CAN 2.0B 收发抓包比对 | R03-004-V943 |
+| V1 | `ID 0x5B5 DLC=1 36 54 DE E4 6F` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x746 DLC=2 0F F0 E3 F1 17` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x5C5 DLC=6 BB D2 35 BB 47` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x117 DLC=3 33 13 EE 3B DC` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x70C DLC=6 39 C0 6C 92 99` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x183 DLC=4 D9 CE 67 F1 F8` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x132 DLC=3 E0 C2 04 D3 73` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x3A9 DLC=4 07 95 6B E0 B6` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5E; SPEED=300000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=40
-echo 'R03-004 can avr-other 929237'
+echo ' can avr-other 929237'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-004 can avr-other 929237'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-avr-other-error-005.md)
-- [上一轮同类速查表 R02](./r02-avr-other-error-004.md)
+- [相关速查表：（同系列同表型）](./r03-avr-other-error-005.md)
+- [上一轮同类速查表](./r02-avr-other-error-004.md)
+
+---
+
+**上一篇**：[其他 AVR 错误码速查表：CAN 仲裁丢失与优先级反转（ATmega4809（megaAVR](./r03-avr-other-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 错误码速查表：CAN 隔离器/共模干扰错误（ATmega128A](./r03-avr-other-error-005.md)

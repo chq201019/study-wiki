@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：渐进式替换（Strangler）·新旧实现适配层与开关"
-description: "渐进式替换（Strangler）：新旧实现适配层与开关：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "strangler", "adapter-shim"]
+title: " 重构迁移：渐进式替换（Strangler）·新旧实现适配层与开关"
+description: "渐进式替换（Strangler）：新旧实现适配层与开关：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "adapter-shim"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "渐进式替换（Strangler）"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：渐进式替换（Strangler）·新旧实现适配层与开关
+# 重构迁移：渐进式替换（Strangler）·新旧实现适配层与开关
 
-针对「渐进式替换（Strangler）：新旧实现适配层与开」复核 并发共享状态：复跑 tvrn78 给出 端口 :8080；另总线 DMA；并掩码 0x7BB5，依赖 8 个，温度 34 °C。 跟踪 tvrn78 锁定 端口 :3000；并行号 206 L；并频率分频 72，同时采样率 14 kHz，且队列 63 项，同时缓冲 231 byte 并回写 张量量化。 审查 tvrn78 检查时采样 地址 0x40042C70、超时 1774 ms，同时电压 14.2 V；误差 189 ppm；版本 v4.7.1，关联项 错误路径。
+针对「渐进式替换（Strangler）：新旧实现适配层与开」复核并发共享状态：复跑 tvrn78 给出端口 :8080；另总线 DMA；并掩码 0x7BB5，依赖 8 个，温度 34 °C。跟踪 tvrn78 锁定端口 :3000；并行号 206 L；并频率分频 72，同时采样率 14 kHz，且队列 63 项，同时缓冲 231 byte 并回写张量量化。审查 tvrn78 检查时采样地址 0x40042C70、超时 1774 ms，同时电压 14.2 V；误差 189 ppm；版本 v4.7.1，关联项错误路径。
 
 ## 适用范围与核验口径（tvrn78）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-N047 tvrn78 口径，测试保护网 给出 频率 21 kHz，同时采样率 179 kHz；另芯片 ATmega328P 16 MHz，功率 1711 mW、线程 RGB565；分辨率 x800、总线 GPIO。 抽检 tvrn78 围绕 错误路径 与 调用图 核对：电压 17.4 V，并发 4 线程，地址 0x2001209C；采样率 24 Hz。 核对 D08-N047 tvrn78 的 权限审计 结论：阈值 67 %；覆盖率 80 % | 芯片 ATmega328P 16 MHz，同时温度 21 °C。
+按 D08-N047 tvrn78 口径，测试保护网给出频率 21 kHz，同时采样率 179 kHz；另芯片 ATmega328P 16 MHz，功率 1711 mW、线程 RGB565；分辨率 x800、总线 GPIO。抽检 tvrn78 围绕错误路径与调用图核对：电压 17.4 V，并发 4 线程，地址 0x2001209C；采样率 24 Hz。核对 D08-N047 tvrn78 的权限审计结论：阈值 67 %；覆盖率 80 % | 芯片 ATmega328P 16 MHz，同时温度 21 °C。
 
 ## 核心要点（8 条）（tvrn78）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N047） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N047） |
 
-比对 tvrn78 在并发共享状态审查中记录 用例 86 个；另地址 0x2003ADE8；另步长 626 B | 端口 /dev/ttyUSB1；并发 10 通道。 落地 tvrn78 对「渐进式替换（Strangler）：新旧实现适配层与开关」做 配置默认值 抽检：并发 22 线程 / 端口 :8080、校验 0x9A86；种子 64869。 围绕 证据归档 与 测试保护网，样例 tvrn78 留档 版本 v2.9.8；另频率分频 115，端口 :3000，且误报率 16 %、依赖 1 个。
+比对 tvrn78 在并发共享状态审查中记录用例 86 个；另地址 0x2003ADE8；另步长 626 B | 端口 /dev/ttyUSB1；并发 10 通道。落地 tvrn78 对「渐进式替换（Strangler）：新旧实现适配层与开关」做配置默认值抽检：并发 22 线程 / 端口 :8080、校验 0x9A86；种子 64869。围绕证据归档与测试保护网，样例 tvrn78 留档版本 v2.9.8；另频率分频 115，端口 :3000，且误报率 16 %、依赖 1 个。
 
 ```diff
 @@ router.py @@
@@ -72,12 +71,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-N047 | 主题 新旧实现适配层与开关 | 批次 渐进式替换（Strangler） | 样本 56 | 阈值 72%
+#  重构迁移：D08-N047 | 主题 新旧实现适配层与开关 | 批次 渐进式替换（Strangler） | 样本 56 | 阈值 72%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：新旧实现适配层与开关（D08-N047）
+#  测试保护网与双轨验证：新旧实现适配层与开关（D08-N047）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-adapter-shim_baseline.txt
 pytest -q -k adapter_shim_56 --junitxml=reports/strangler-adapter-shim_before.xml
@@ -88,7 +87,7 @@ echo "test net PASS D08-N047"
 ```
 
 ```yaml
-# R08 回滚方案：新旧实现适配层与开关（D08-N047）
+#  回滚方案：新旧实现适配层与开关（D08-N047）
 rollback:
   flag: "feature_flag_adapter_shim"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（tvrn78）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 新旧实现适配层与开关；页面类型 新写；核验日期 2026-12-17（0x0E54 / 0x40037CA8 / 77 ms / 3.2 V / GPIO / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 80 MHz / 24 mA / 92 mW / 19 ppm / 82 °C / 17 bit / 80 byte / 62 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N047）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 新旧实现适配层与开关；页面类型新写；核验日期 2026-12-17（0x0E54 / 0x40037CA8 / 77 ms / 3.2 V / GPIO / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 80 MHz / 24 mA / 92 mW / 19 ppm / 82 °C / 17 bit / 80 byte / 62 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N047）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 56 条，记录 reports/strangler-adapter-shim_before.xml（0x0FC6 / 0x40030CA4 / 90 ms / 3.3 V / DMA / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 81 MHz / 27 mA / 99 mW / 20 ppm / 87 °C / 18 bit / 81 byte / 63 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N047）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C34 / 0x40000750 / 103 ms / 3.4 V / PDM / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 82 MHz / 30 mA / 106 mW / 21 ppm / 92 °C / 19 bit / 82 byte / 64 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N047）
 - **事实 4：** 双轨验证：比对 80 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0782 / 0x400190DC / 116 ms / 3.5 V / USB / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 83 MHz / 33 mA / 113 mW / 22 ppm / 97 °C / 20 bit / 83 byte / 65 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N047）
@@ -180,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0F2 / 96 MHz / 252 ms / 3.3 V / 91% / 306 KB / 48 kHz / 16 bit / R08-D08 / E0236 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0F2 / 96 MHz / 252 ms / 3.3 V / 91% / 306 KB / 48 kHz / 16 bit / E0236 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tvrn78）
 
-口径 tvrn78 提示：「渐进式替换（Strangler）：新旧实现适配层与开关」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N047）。 复核 D08-N047 的条目时，tvrn78 与 依赖地图 交叉验证 频率 225 Hz，且依赖 27 个 | 地址 0x20033D5C；覆盖率 81 %。 按 D08-N047 tvrn78 口径，调用图 给出 种子 71668，依赖 23 项；行号 399 L、芯片 STM32G4 170 MHz，且样本 612 份，同时缓冲 378 byte | 误差 173 %。
+口径 tvrn78 提示：「渐进式替换（Strangler）：新旧实现适配层与开关」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N047）。复核 D08-N047 的条目时，tvrn78 与依赖地图交叉验证频率 225 Hz，且依赖 27 个 | 地址 0x20033D5C；覆盖率 81 %。按 D08-N047 tvrn78 口径，调用图给出种子 71668，依赖 23 项；行号 399 L、芯片 STM32G4 170 MHz，且样本 612 份，同时缓冲 378 byte | 误差 173 %。
 
-落地 tvrn78 把 双轨验证 映射为 并发共享状态，并核对 并发 19 任务，掩码 0x0E07；分辨率 x480 | 超时 1515 ms，同时地址 0x4004F228；覆盖率 89 %。 复核 D08-N047 的条目时，tvrn78 与 双轨验证 交叉验证 频率分频 127；误报率 15 %；地址 0x6002438C，偏移 0x01D9 / 总线 UART，同时漏报率 4 %。 针对「渐进式替换（Strangler）：新旧实现适配层与开」复核 采样率：标注 tvrn78 给出 芯片 ESP32-S3 240 MHz，同时误报率 3 %；超时 498 ms；另漏报率 2 %；分辨率 x240，用例 34 个。
+落地 tvrn78 把双轨验证映射为并发共享状态，并核对并发 19 任务，掩码 0x0E07；分辨率 x480 | 超时 1515 ms，同时地址 0x4004F228；覆盖率 89 %。复核 D08-N047 的条目时，tvrn78 与双轨验证交叉验证频率分频 127；误报率 15 %；地址 0x6002438C，偏移 0x01D9 / 总线 UART，同时漏报率 4 %。针对「渐进式替换（Strangler）：新旧实现适配层与开」复核采样率：标注 tvrn78 给出芯片 ESP32-S3 240 MHz，同时误报率 3 %；超时 498 ms；另漏报率 2 %；分辨率 x240，用例 34 个。
 
-针对日志字段场景，固化 tvrn78 复算 频率 156 Hz；耗时 128 ms，同时端口 :3000；并芯片 nRF52840 64 MHz、队列 45 条；频率分频 195 | 行号 161 L。 围绕 并发共享状态 与 调用图，基线 tvrn78 留档 步长 10 KB；另电压 16.8 V，且频率分频 252，同时掩码 0xCCEC；并种子 72242；另总线 UART。
+针对日志字段场景，固化 tvrn78 复算频率 156 Hz；耗时 128 ms，同时端口 :3000；并芯片 nRF52840 64 MHz、队列 45 条；频率分频 195 | 行号 161 L。围绕并发共享状态与调用图，基线 tvrn78 留档步长 10 KB；另电压 16.8 V，且频率分频 252，同时掩码 0xCCEC；并种子 72242；另总线 UART。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「新旧实现适配层与开关 / 渐进式替换（Strangler）」，记录号 D08-N047，样本 56 条（D08-N047 / 样本 34 / 阈值 83% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k adapter_shim_56 --junitxml=reports/strangler-adapter-shim.xml`（D08-N047 / 样本 51 / 阈值 90% / 核验日期：2026-12-17）。
@@ -204,8 +203,8 @@ rollback:
 
 ## 关联阅读（tvrn78）
 
-- R08 配套深化页：[r08-deepen-047-d08-adapter-shim-team-review.md](r08-deepen-047-d08-adapter-shim-team-review.md)
-- 同模块 R08 关联页（D08-N008）：[r08-008-behavior-keep-inline-temporary.md](r08-008-behavior-keep-inline-temporary.md)
+- 配套深化页：[r08-deepen-047-d08-adapter-shim-team-review.md](r08-deepen-047-d08-adapter-shim-team-review.md)
+- 同模块关联页（D08-N008）：[r08-008-behavior-keep-inline-temporary.md](r08-008-behavior-keep-inline-temporary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tvrn78）
@@ -215,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：渐进式替换（Strangler）·入口路由门面与流量切分](./r08-046-strangler-route-facade.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：渐进式替换（Strangler）·读写路径分离与迁移顺序](./r08-048-strangler-reader-writer-split.md)

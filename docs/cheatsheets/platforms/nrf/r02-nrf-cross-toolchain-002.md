@@ -1,18 +1,16 @@
 ---
-title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF54 工具链命令速查表：OpenOCD/GDB 脚本（nRF52 ↔ nRF54 · R02-002）"
-description: "nRF52 ↔ nRF54 工具链命令速查表：OpenOCD/GDB 脚本；适用 nRF52 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF54 工具链命令速查表：OpenOCD/GDB 脚本（nRF52 ↔ nRF54）"
+description: "nRF52 ↔ nRF54 工具链命令速查表：OpenOCD/GDB 脚本；适用 nRF52 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf-cross"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 ↔ nRF54 / nRF52 ↔ nRF54 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# nRF52/53/54 跨系列｜nRF52 ↔ nRF54 工具链命令速查表：OpenOCD/GDB 脚本（nRF52 ↔ nRF54 · R02-002）
+# nRF52/53/54 跨系列｜nRF52 ↔ nRF54 工具链命令速查表：OpenOCD/GDB 脚本（nRF52 ↔ nRF54）
 
-> **适用型号/版本**：nRF52 ↔ nRF54（代表：nRF52 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：nRF52 ↔ nRF54（代表：nRF52 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,48 +46,48 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：west flash --runner nrfjprog；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 west build -t menuconfig 的校验/回读选项；NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同） 典型于烧录链路或目标设置故障；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：nRF52：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；CONSTLAT/DCDC 设定；低频时钟可切 LFXO/LFRC 或合成时钟；nRF54：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；nRF54H20 多域独立电源管理（按型号 PS 的 power domains）；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 west flash --runner nrfjprog 或外接电流表测试各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（OpenOCD/GDB 脚本） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R02-002 焦点: west --version；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `west build -b nrf54l15dk/nrf54l15/cpuapp -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | R02-002 焦点: west --version；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-002 焦点: west --version；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-002 焦点: west --version；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-002 焦点: west --version；接线按板级原理图 |
+| 版本/环境核对（OpenOCD/GDB 脚本） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: west --version；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `west build -b nrf54l15dk/nrf54l15/cpuapp -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | 焦点: west --version；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west --version；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west --version；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west --version；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ### nRF52 侧片段
 
 ```bash
-# nRF52 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# nRF52 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: nRF52 ↔ nRF54 | SDK: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 核验: 2026-12-16
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -t menuconfig
 west --version
-echo 'R02-002 | OpenOCD/GDB 脚本 | west --version'
+echo ' | OpenOCD/GDB 脚本 | west --version'
 ```
 
 ### nRF54 侧片段
 
 ```bash
-# nRF54 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# nRF54 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: nRF52 ↔ nRF54 | SDK: nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 核验: 2026-12-16
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
-echo 'R02-002 | OpenOCD/GDB 脚本 | west --version'
+echo ' | OpenOCD/GDB 脚本 | west --version'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF52 ↔ nRF54 的「OpenOCD/GDB 脚本」查验清单排查 west --version 与 west flash --runner nrfjprog，以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF52 ↔ nRF54 的「OpenOCD/GDB 脚本」查验清单排查 west --version 与 west flash --runner nrfjprog，以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 nRF52 与 nRF54 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -103,21 +101,21 @@ echo 'R02-002 | OpenOCD/GDB 脚本 | west --version'
 
 - 本页为跨平台对照，涉及 nRF52 与 nRF54 两侧；迁移前先复核本表「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（nRF52 ↔ nRF54）：围绕「OpenOCD/GDB 脚本」在 west --version 上搭建最小复验，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并比对 `nRF54：GPIO_PIN_CNF 类设定（nrfx 3.x 抽象）` 的读回值。
-- 任务 B：以 west flash --runner nrfjprog 作交叉排查，对照 `TIMER_MODE` 与 `GRTC_IRQn` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 west flash --runner nrfjprog 作交叉排查，对照 `TIMER_MODE` 与 `GRTC_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TrustZone 非安全访问安全外设触发 SecureFault」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 nRF52 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | nRF52 ↔ nRF54 | nRF52 ↔ nRF54
+#  复核命令单 | nRF52 ↔ nRF54 | nRF52 ↔ nRF54
 # 主题: OpenOCD/GDB 脚本 | 焦点: west --version
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -t menuconfig
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -136,4 +134,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-nrf-cross-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-nrf-cross-toolchain-003.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 工具链命令速查表：CMake/K](./r02-nrf-cross-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 工具链命令速查表：USB/串口设](./r02-nrf-cross-toolchain-003.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可"
-description: "审计证据、合规与许可：围绕「JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地」补充 LwIP/TCP 协议栈与 Socket 排错 失败回退、跨工具同任务差异与团队策略审计（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "深化", "r05-独立深化", "工具事实卡", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "审计证据、合规与许可：围绕「JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地」补充 LwIP/TCP 协议栈与 Socket 排错失败回退、跨工具同任务差异与团队策略审计（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d04-editor-cli-agents/r05-021-tool-21-config-rule.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF LwIP 网络文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可
+# JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可
 
-「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」不假设读者已记住手册细节，因此把对象「JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-021）。 本页按 审计证据、合规与许可 组织：验收命令为 `Alt+Enter 触发 AI Actions`，通过标准为「核验 JetBrains AI Assistant 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 6086 示例：帧长 94 B、CRC16=0x05E6、RSSI -76 dBm、退避 2 s、输入约 806 token/输出约 446 token（示例单价折算 USD 0.000777）。
+「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」不假设读者已记住手册细节，因此把对象「JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-021）。本页按审计证据、合规与许可组织：验收命令为 `Alt+Enter 触发 AI Actions`，通过标准为「核验 JetBrains AI Assistant 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 6086 示例：帧长 94 B、CRC16=0x05E6、RSSI -76 dBm、退避 2 s、输入约 806 token/输出约 446 token（示例单价折算 USD 0.000777）。
 
 ## 对象、参数与验收锚点：深化：JetBrains AI…（D04-deepen-021）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错 场景） · 记录 D04-deepen-021 |
-| 主题焦点 | 审计证据、合规与许可：围绕「JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地」补充 LwIP/TCP 协议栈与 Socket 排错 失败回退… · 记录 D04-deepen-021 |
+| 页面对象 | JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错场景） · 记录 D04-deepen-021 |
+| 主题焦点 | 审计证据、合规与许可：围绕「JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地」补充 LwIP/TCP 协议栈与 Socket 排错失败回退… · 记录 D04-deepen-021 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D04-deepen-021 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D04-deepen-021 |
 | 主验证命令 | `Alt+Enter 触发 AI Actions` · 记录 D04-deepen-021 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：IntelliJ IDEA、PyCharm、CLion、GoLand、WebStorm、Rider 等全系 IDE；支持本地模型与 OpenAI 兼容端点。（D04-deepen-021）
 - **事实 7：** 命令示例：`Alt+Enter 触发 AI Actions；AI Assistant 工具窗快捷键 Alt+0；右键 Code With AI；设置中配置 Providers & Models。`（D04-deepen-021）
 - **事实 8：** 权限与沙箱：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能、限制第三方模型与代理设置。（D04-deepen-021）
-- **事实 9：** 补充能力与网络调试映射：支持 AI Chat、Code Completion、Explain/Refactor、Commit message 生成与 Junie 代理；可挂接 MCP 服务器。；本页角度 审计证据、合规与许可，场景 LwIP/TCP 协议栈与 Socket 排错（D04-deepen-021）
+- **事实 9：** 补充能力与网络调试映射：支持 AI Chat、Code Completion、Explain/Refactor、Commit message 生成与 Junie 代理；可挂接 MCP 服务器。；本页角度审计证据、合规与许可，场景 LwIP/TCP 协议栈与 Socket 排错（D04-deepen-021）
 - **事实 10：** 官方来源：JetBrains AI 文档 https://www.jetbrains.com/help/ai-assistant/；核验日期 2026-12-16（D04-deepen-021）
 
 ## 问题背景与适用边界：深化：JetBrains AI…（D04-deepen-021）
 
-把「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与…」当作一次可复跑的小工程（D04-deepen-021）：对象 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错 场景），关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用 审计证据、合规与许可 固定变量（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。（记录 S6086-7338/1） 每条结论都对应 JetBrains AI 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D04-deepen-021）。（记录 S6086-7338/2）
+把「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与…」当作一次可复跑的小工程（D04-deepen-021）：对象 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错场景），关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用审计证据、合规与许可固定变量（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。（记录 S6086-7338/1） 每条结论都对应 JetBrains AI 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D04-deepen-021）。（记录 S6086-7338/2）
 
-在 D04-deepen-021 的证据表中补一行：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B（编号 S6086-7338）。 围绕 D04-deepen-021，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms；该条对应记录编号 S6086-7338。 检查 D04-deepen-021 时不要漏掉：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED；把它对应到编号 S6086-7338 的命令输出。
+在 D04-deepen-021 的证据表中补一行：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B（编号 S6086-7338）。围绕 D04-deepen-021，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms；该条对应记录编号 S6086-7338。检查 D04-deepen-021 时不要漏掉：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED；把它对应到编号 S6086-7338 的命令输出。
 
-面向 LwIP/TCP 协议栈与 Socket 排错，典型故障现象：recv 长期返回 0 或 EAGAIN；若偏差超阈值，按 D04-deepen-021 的步骤回退（S6086-7338）。 执行 审计证据、合规与许可 时注意：日志样例：E (14200) tcp: esp_transport_read: sock=54 select timeout=1000；最终由 D04-deepen-021 的清单核验（S6086-7338）。 记录 D04-deepen-021/S6086-7338 的示例参数：94 B 帧、0x05E6 校验、-76 dBm、2 s 退避、806/446 token（USD 0.000777）。
+面向 LwIP/TCP 协议栈与 Socket 排错，典型故障现象：recv 长期返回 0 或 EAGAIN；若偏差超阈值，按 D04-deepen-021 的步骤回退（S6086-7338）。执行审计证据、合规与许可时注意：日志样例：E (14200) tcp: esp_transport_read: sock=54 select timeout=1000；最终由 D04-deepen-021 的清单核验（S6086-7338）。记录 D04-deepen-021/S6086-7338 的示例参数：94 B 帧、0x05E6 校验、-76 dBm、2 s 退避、806/446 token（USD 0.000777）。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。（记录 S6086-7338/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S6086-7338/4）
 
-把以下内容写入 D04-deepen-021 的复现记录：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（S6086-7338）。 面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI…，与 S6086-7338 对应的日志/抓包时间窗一并归档（D04-deepen-021）。 具体到 D04-deepen-021：把工具默认权限当最小授权，未审查外发与记录。 对 D04-deepen-021 的预算口径（S6086-7338）：输入 806 token、输出 446 token、折算 USD 0.000777；伴随 0x05E6/94 B/-76 dBm/2 s 的复算参数。
+把以下内容写入 D04-deepen-021 的复现记录：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（S6086-7338）。面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI…，与 S6086-7338 对应的日志/抓包时间窗一并归档（D04-deepen-021）。具体到 D04-deepen-021：把工具默认权限当最小授权，未审查外发与记录。对 D04-deepen-021 的预算口径（S6086-7338）：输入 806 token、输出 446 token、折算 USD 0.000777；伴随 0x05E6/94 B/-76 dBm/2 s 的复算参数。
 
-把「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与…」当作一次可复跑的小工程（D04-deepen-021）：对象 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错 场景），关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用 审计证据、合规与许可 固定变量（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。（记录 S6086-7338/5） 本页 S6086-7338 复算样例：0x05E6（CRC16）、94 B 载荷、-76 dBm、2 s、806/446 token、USD 0.000777，记录于 D04-deepen-021。 本页 D04-deepen-021 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S6086-7338/6）
+把「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与…」当作一次可复跑的小工程（D04-deepen-021）：对象 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错场景），关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用审计证据、合规与许可固定变量（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。（记录 S6086-7338/5） 本页 S6086-7338 复算样例：0x05E6（CRC16）、94 B 载荷、-76 dBm、2 s、806/446 token、USD 0.000777，记录于 D04-deepen-021。本页 D04-deepen-021 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S6086-7338/6）
 
-对 D04-deepen-021 的验收而言，规则文件/配置与当前版本字段一致；核对通过后登记 S6086-7338。 面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：抓包/日志输出脱敏且不含 token 或密码，与 S6086-7338 对应的日志/抓包时间窗一并归档（D04-deepen-021）。 在 D04-deepen-021 的证据表中补一行：按最小权限配置规则/沙箱并测试越界（编号 S6086-7338）。
+对 D04-deepen-021 的验收而言，规则文件/配置与当前版本字段一致；核对通过后登记 S6086-7338。面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：抓包/日志输出脱敏且不含 token 或密码，与 S6086-7338 对应的日志/抓包时间窗一并归档（D04-deepen-021）。在 D04-deepen-021 的证据表中补一行：按最小权限配置规则/沙箱并测试越界（编号 S6086-7338）。
 
 ## 关键要点（8 条）（D04-deepen-021）
 
-1. **范围与完成定义。** 处理「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与…」时先固定完成定义：以 `Alt+Enter 触发 AI Actions` 复跑并满足「核验 JetBrains AI Assistant 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错 场景），不顺手修改无关模块。 记录 D04-deepen-021：对象 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错 场景），方法 审计证据、合规与许可，验收命令 `Alt+Enter 触发 AI Actions`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-21-config-rule-audit-license，来源锚点 JetBrains AI 文档，算例/预算 种子 6086 示例：帧长 94 B、CRC16=0x05E6、RSSI -76 dBm、退避 2 s、输入约 806 token/输出约 446 token（示例单价折算 USD 0.000777）。
-3. **事实参数与口径。** 引用官方来源 JetBrains AI 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D04-deepen-021：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D04-deepen-021：先执行 `Alt+Enter 触发 AI Actions` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D04-deepen-021）：核验 JetBrains AI Assistant 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…；次级风险：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains…。两者都应写成反例/失败注入并加入回归集。 反例记录（D04-deepen-021）：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…；次级风险 默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains…。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D04-deepen-021）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `Alt+Enter 触发 AI Actions` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D04-deepen-021）：下次重跑 `Alt+Enter 触发 AI Actions`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与…」时先固定完成定义：以 `Alt+Enter 触发 AI Actions` 复跑并满足「核验 JetBrains AI Assistant 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错场景），不顺手修改无关模块。记录 D04-deepen-021：对象 JetBrains AI Assistant（LwIP/TCP 协议栈与 Socket 排错场景），方法审计证据、合规与许可，验收命令 `Alt+Enter 触发 AI Actions`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-21-config-rule-audit-license，来源锚点 JetBrains AI 文档，算例/预算种子 6086 示例：帧长 94 B、CRC16=0x05E6、RSSI -76 dBm、退避 2 s、输入约 806 token/输出约 446 token（示例单价折算 USD 0.000777）。
+3. **事实参数与口径。** 引用官方来源 JetBrains AI 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D04-deepen-021：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D04-deepen-021：先执行 `Alt+Enter 触发 AI Actions` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D04-deepen-021）：核验 JetBrains AI Assistant 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…；次级风险：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains…。两者都应写成反例/失败注入并加入回归集。反例记录（D04-deepen-021）：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…；次级风险默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains…。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D04-deepen-021）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `Alt+Enter 触发 AI Actions` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D04-deepen-021）：下次重跑 `Alt+Enter 触发 AI Actions`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D04-deepen-021）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 审计证据、合规与许可 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-021）（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与审计证据、合规与许可的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-021）（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。
 
 ```bash
 Alt+Enter 触发 AI Actions
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D04-deepen-021）
 
-- **误区 1：** 把「本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-021）。 纠正：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI…（记录 D04-deepen-021）。
-- **误区 2：** 未核对版本与来源就引用参数：JetBrains AI 文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D04-deepen-021）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D04-deepen-021）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 默认使用 JetBrains AI 服务或可配置本地/第三方模型…，必须保留失败输出与 diff（D04-deepen-021）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-021）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6086 示例：帧长 94 B、CRC16=0x05E6、RSSI -76 dBm、退避 2 s、输入约 806 token/输出约 446 token（示例单价折算 USD 0.000777） 仅作口径说明，上板需仪器与环境记录（D04-deepen-021）。 纠正：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…（记录 D04-deepen-021）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-021）。 纠正：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI…（记录 D04-deepen-021）。
+- **误区 1：** 把「本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-021）。纠正：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI…（记录 D04-deepen-021）。
+- **误区 2：** 未核对版本与来源就引用参数：JetBrains AI 文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D04-deepen-021）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D04-deepen-021）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖默认使用 JetBrains AI 服务或可配置本地/第三方模型…，必须保留失败输出与 diff（D04-deepen-021）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-021）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6086 示例：帧长 94 B、CRC16=0x05E6、RSSI -76 dBm、退避 2 s、输入约 806 token/输出约 446 token（示例单价折算 USD 0.000777） 仅作口径说明，上板需仪器与环境记录（D04-deepen-021）。纠正：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…（记录 D04-deepen-021）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-021）。纠正：默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI…（记录 D04-deepen-021）。
 
 ## 签字前检查（D04-deepen-021）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-deepen-021）
 - [ ] 团队席位/预算/退出迁移有记录（D04-deepen-021）
 - [ ] 已保存 `Alt+Enter 触发 AI Actions` 的原始输出、退出码与版本/日期（2026-12-16）（D04-deepen-021）
-- [ ] 已核对 JetBrains AI 文档 的适用版本/章节并标注来源（D04-deepen-021）
+- [ ] 已核对 JetBrains AI 文档的适用版本/章节并标注来源（D04-deepen-021）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-deepen-021）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-deepen-021）
 
 ## 关联页面（D04-deepen-021）
 
-- R05 基础页：[r05-021-tool-21-config-rule.md](r05-021-tool-21-config-rule.md)
+- 基础页：[r05-021-tool-21-config-rule.md](r05-021-tool-21-config-rule.md)
 - 同模块关联：[r05-deepen-014-tool-14-hooks-gates-automation.md](r05-deepen-014-tool-14-hooks-gates-automation.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D04-deepen-021）
 
-以下来源用于「深化：JetBrains AI Assistant…」R05 口径核对（记录 D04-deepen-021），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。
+以下来源用于「深化：JetBrains AI Assistant…」 口径核对（记录 D04-deepen-021），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与 Socket 排错项目落地——审计证据、合规与许可」）。
 
 - JetBrains AI 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-021）
 - JetBrains AI 定价：[https://www.jetbrains.com/ai-ides/buy/](https://www.jetbrains.com/ai-ides/buy/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-021）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-021）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-021）
+
+---
+
+**上一篇**：[Replit Agent 团队策略、成本与退出迁移拆分与验收：CoAP/Thread案例](./r05-deepen-020-tool-20-team-cost-exit-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Claude Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-001-claude.md)

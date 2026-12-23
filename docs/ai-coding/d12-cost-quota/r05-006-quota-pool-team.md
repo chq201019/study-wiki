@@ -1,9 +1,8 @@
 ---
-title: "团队配额池与分配：CoAP/Thread R05 实战"
-description: "为网络固件团队分配模型/工具配额并回收闲置额度；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "新写", "coap-thread", "topic/coap", "topic/thread"]
+title: "团队配额池与分配：CoAP/Thread 实战"
+description: "为网络固件团队分配模型/工具配额并回收闲置额度；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -15,9 +14,9 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 团队配额池与分配：CoAP/Thread R05 实战
+# 团队配额池与分配：CoAP/Thread 实战
 
-「团队配额池与分配：CoAP/Thread R05 实战」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-006）。 本页按 团队配额池与分配 组织：验收命令为 `python3 tools/quota_admin.py show --team fw`，通过标准为「配额分配有依据」，核验日期 2026-12-16；算例口径 种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015）。
+「团队配额池与分配：CoAP/Thread 实战」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-006）。本页按团队配额池与分配组织：验收命令为 `python3 tools/quota_admin.py show --team fw`，通过标准为「配额分配有依据」，核验日期 2026-12-16；算例口径种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015）。
 
 ## 工程锚点表：团队配额池与分配：CoAP/Thread…（D12-new-006）
 
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D12-new-006）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D12-new-006）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D12-new-006）
-- **事实 9：** 为网络固件团队分配模型/工具配额并回收闲置额度：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D12-new-006）
+- **事实 9：** 为网络固件团队分配模型/工具配额并回收闲置额度：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D12-new-006）
 - **事实 10：** 种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015）（D12-new-006）
 
 ## 场景拆解与适用边界：团队配额池与分配：CoAP/Thread…（D12-new-006）
 
-阅读「团队配额池与分配：CoAP/Thread R05 实战」（D12-new-006）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按 团队配额池与分配 收集证据并运行 `python3 tools/quota_admin.py show --team fw`（补充：见「团队配额池与分配：CoAP/Thread R05 实战」）。（记录 S2717-2490/1） 风险前置检查：配额拍脑袋无用量依据；同时避免 应急额度被长期占用。两项都要写成失败注入或回归用例（补充：见「团队配额池与分配：CoAP/Thread R05 实战」）。（记录 S2717-2490/2）
+阅读「团队配额池与分配：CoAP/Thread 实战」（D12-new-006）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按团队配额池与分配收集证据并运行 `python3 tools/quota_admin.py show --team fw`（补充：见「团队配额池与分配：CoAP/Thread 实战」）。（记录 S2717-2490/1） 风险前置检查：配额拍脑袋无用量依据；同时避免应急额度被长期占用。两项都要写成失败注入或回归用例（补充：见「团队配额池与分配：CoAP/Thread 实战」）。（记录 S2717-2490/2）
 
-对 D12-new-006 而言，日志样例：I (2330) openthread: State: detached -> child，这是后续判定与回归的依据（S2717-2490）。 具体到 D12-new-006：日志样例：W (8000) coap: retransmission #4 timeout。 复核 D12-new-006 时逐字确认：配额按周/月滚动，设置借用与归还规则，防止单人占满。（D12-new-006）（S2717-2490）。
+对 D12-new-006 而言，日志样例：I (2330) openthread: State: detached -> child，这是后续判定与回归的依据（S2717-2490）。具体到 D12-new-006：日志样例：W (8000) coap: retransmission #4 timeout。复核 D12-new-006 时逐字确认：配额按周/月滚动，设置借用与归还规则，防止单人占满。（D12-new-006）（S2717-2490）。
 
-结合 团队配额池与分配，记录每次配额调整原因与审批人。（D12-new-006）；若与预期不符，按 S2717-2490 回到原始证据定位（D12-new-006）。 针对 团队配额池与分配 的落地：CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D12-new-006）；把 D12-new-006 的判定结果写入 S2717-2490。 示例值核对行（D12-new-006 / S2717-2490）：85 B、CRC16=0x8B8D、-62 dBm、退避 4 s、token 1637/437、费用 USD 0.001015。
+结合团队配额池与分配，记录每次配额调整原因与审批人。（D12-new-006）；若与预期不符，按 S2717-2490 回到原始证据定位（D12-new-006）。针对团队配额池与分配的落地：CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D12-new-006）；把 D12-new-006 的判定结果写入 S2717-2490。示例值核对行（D12-new-006 / S2717-2490）：85 B、CRC16=0x8B8D、-62 dBm、退避 4 s、token 1637/437、费用 USD 0.001015。
 
-如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「团队配额池与分配：CoAP/Thread R05 实战」）。（记录 S2717-2490/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S2717-2490/4）
+如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「团队配额池与分配：CoAP/Thread 实战」）。（记录 S2717-2490/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S2717-2490/4）
 
-具体到 D12-new-006：CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D12-new-006）。 针对 团队配额池与分配 的落地：为网络固件团队分配模型/工具配额并回收闲置额度：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D12-new-006）；把 D12-new-006 的判定结果写入 S2717-2490。 围绕 D12-new-006，CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；该条对应记录编号 S2717-2490。 本页 D12-new-006 的种子算例（S2717-2490）：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（USD 0.001015）。
+具体到 D12-new-006：CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D12-new-006）。针对团队配额池与分配的落地：为网络固件团队分配模型/工具配额并回收闲置额度：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D12-new-006）；把 D12-new-006 的判定结果写入 S2717-2490。围绕 D12-new-006，CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；该条对应记录编号 S2717-2490。本页 D12-new-006 的种子算例（S2717-2490）：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（USD 0.001015）。
 
-阅读「团队配额池与分配：CoAP/Thread R05 实战」（D12-new-006）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按 团队配额池与分配 收集证据并运行 `python3 tools/quota_admin.py show --team fw`（补充：见「团队配额池与分配：CoAP/Thread R05 实战」）。（记录 S2717-2490/5） 记录 D12-new-006/S2717-2490 的示例参数：85 B 帧、0x8B8D 校验、-62 dBm、4 s 退避、1637/437 token（USD 0.001015）。 遗留项须写清影响范围、临时绕过方式与到期复查日；D12-new-006 记录不得只留结论。（记录 S2717-2490/6）
+阅读「团队配额池与分配：CoAP/Thread 实战」（D12-new-006）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按团队配额池与分配收集证据并运行 `python3 tools/quota_admin.py show --team fw`（补充：见「团队配额池与分配：CoAP/Thread 实战」）。（记录 S2717-2490/5） 记录 D12-new-006/S2717-2490 的示例参数：85 B 帧、0x8B8D 校验、-62 dBm、4 s 退避、1637/437 token（USD 0.001015）。遗留项须写清影响范围、临时绕过方式与到期复查日；D12-new-006 记录不得只留结论。（记录 S2717-2490/6）
 
-本页证据要求写明：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz，并据此记录 S2717-2490。 从 CoAP 与 Thread/Matter 入网 的观测点出发，典型故障现象：ot-ctl state 一直是 detached；D12-new-006 的复跑结果记入 S2717-2490。 对 D12-new-006 而言，典型故障现象：节点加入后 1 min 内掉线，这是后续判定与回归的依据（S2717-2490）。
+本页证据要求写明：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz，并据此记录 S2717-2490。从 CoAP 与 Thread/Matter 入网的观测点出发，典型故障现象：ot-ctl state 一直是 detached；D12-new-006 的复跑结果记入 S2717-2490。对 D12-new-006 而言，典型故障现象：节点加入后 1 min 内掉线，这是后续判定与回归的依据（S2717-2490）。
 
 ## 交付要点（8 条）（D12-new-006）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/quota_admin.py show --team fw` 的退出码/摘要，再决定是否修改配置或代码。 记录 D12-new-006：对象 CoAP 与 Thread/Matter 入网，方法 团队配额池与分配，验收命令 `python3 tools/quota_admin.py show --team fw`。
-2. **输入证据与上下文。** 把 RFC 7252 CoAP 的适用版本、章节与本地 `python3 tools/quota_admin.py show --team fw` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 quota-pool-team，来源锚点 RFC 7252 CoAP，算例/预算 种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D12-new-006：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/quota_admin.py show --team fw` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D12-new-006：先执行 `python3 tools/quota_admin.py show --team fw` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D12-new-006）：配额分配有依据；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D12-new-006）：配额拍脑袋无用量依据；次级风险 应急额度被长期占用。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D12-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D12-new-006）：下次重跑 `python3 tools/quota_admin.py show --team fw`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/quota_admin.py show --team fw` 的退出码/摘要，再决定是否修改配置或代码。记录 D12-new-006：对象 CoAP 与 Thread/Matter 入网，方法团队配额池与分配，验收命令 `python3 tools/quota_admin.py show --team fw`。
+2. **输入证据与上下文。** 把 RFC 7252 CoAP 的适用版本、章节与本地 `python3 tools/quota_admin.py show --team fw` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 quota-pool-team，来源锚点 RFC 7252 CoAP，算例/预算种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D12-new-006：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/quota_admin.py show --team fw` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D12-new-006：先执行 `python3 tools/quota_admin.py show --team fw` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D12-new-006）：配额分配有依据；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D12-new-006）：配额拍脑袋无用量依据；次级风险应急额度被长期占用。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D12-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D12-new-006）：下次重跑 `python3 tools/quota_admin.py show --team fw`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D12-new-006）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 团队配额池与分配 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-006）。
+以下命令按 CoAP 与 Thread/Matter 入网与团队配额池与分配的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-006）。
 
 ```bash
 python3 tools/quota_admin.py show --team fw
@@ -125,11 +124,11 @@ git diff --stat && git diff --check
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「团队配额池与分配：CoAP/Thread R05…」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
-| 检查维度 2 | 「团队配额池与分配：CoAP/Thread R05…」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
-| 检查维度 3 | 「团队配额池与分配：CoAP/Thread R05…」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
-| 检查维度 4 | 「团队配额池与分配：CoAP/Thread R05…」核对：配额分配有依据 | 是否满足「配额分配有依据」 | 命令 `python3 tools/quota_admin.py show --team fw`… | 通过 / 需复核（D12-new-006） |
-| 检查维度 5 | 「团队配额池与分配：CoAP/Thread R05…」核对：应急池阈值明确 | 是否满足「应急池阈值明确」 | 命令 `python3 tools/quota_admin.py show --team fw`… | 通过 / 需复核（D12-new-006） |
+| 检查维度 1 | 「团队配额池与分配：CoAP/Thread …」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
+| 检查维度 2 | 「团队配额池与分配：CoAP/Thread …」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
+| 检查维度 3 | 「团队配额池与分配：CoAP/Thread …」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
+| 检查维度 4 | 「团队配额池与分配：CoAP/Thread …」核对：配额分配有依据 | 是否满足「配额分配有依据」 | 命令 `python3 tools/quota_admin.py show --team fw`… | 通过 / 需复核（D12-new-006） |
+| 检查维度 5 | 「团队配额池与分配：CoAP/Thread …」核对：应急池阈值明确 | 是否满足「应急池阈值明确」 | 命令 `python3 tools/quota_admin.py show --team fw`… | 通过 / 需复核（D12-new-006） |
 
 ## 成本与时间口径（D12-new-006）
 
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D12-new-006）
 
-- **误区 1：** 把「配额拍脑袋无用量依据」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-006）。 纠正：应急额度被长期占用（记录 D12-new-006）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D12-new-006）。 纠正：调整无记录（记录 D12-new-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 应急额度被长期占用，必须保留失败输出与 diff（D12-new-006）。 纠正：闲置不回收浪费（记录 D12-new-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015） 仅作口径说明，上板需仪器与环境记录（D12-new-006）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D12-new-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-006）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D12-new-006）。
+- **误区 1：** 把「配额拍脑袋无用量依据」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-006）。纠正：应急额度被长期占用（记录 D12-new-006）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D12-new-006）。纠正：调整无记录（记录 D12-new-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖应急额度被长期占用，必须保留失败输出与 diff（D12-new-006）。纠正：闲置不回收浪费（记录 D12-new-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2717 示例：帧长 85 B、CRC16=0x8B8D、RSSI -62 dBm、退避 4 s、输入约 1637 token/输出约 437 token（示例单价折算 USD 0.001015） 仅作口径说明，上板需仪器与环境记录（D12-new-006）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D12-new-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-006）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D12-new-006）。
 
 ## 验收检查清单（D12-new-006）
 
@@ -164,7 +163,7 @@ git diff --stat && git diff --check
 
 ## 延伸阅读（D12-new-006）
 
-- R05 配套深化页：[r05-deepen-006-quota-pool-team-audit-license.md](r05-deepen-006-quota-pool-team-audit-license.md)
+- 配套深化页：[r05-deepen-006-quota-pool-team-audit-license.md](r05-deepen-006-quota-pool-team-audit-license.md)
 - 同模块关联：[r05-012-subscription-vs-api.md](r05-012-subscription-vs-api.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D12-new-006）
 
-以下来源用于「团队配额池与分配：CoAP/Thread R05 实战」R05 口径核对（记录 D12-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「团队配额池与分配：CoAP/Thread 实战」 口径核对（记录 D12-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-006）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-006）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-006）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-006）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-006）
+
+---
+
+**上一篇**：[Wi-Fi 配网项目预算告警与熔断指南](./r05-005-budget-alerts.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wireshark/tcpdump 抓包与空口分析场景下的重试成本控制](./r05-007-retry-cost-control.md)

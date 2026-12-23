@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：重试与失败预算——R06 失败案例、复现验证与清单"
-description: "重试与失败预算：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "retry", "deepen"]
+title: "深化：成本与配额：重试与失败预算—— 失败案例、复现验证与清单"
+description: "重试与失败预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "retry"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-007-retry-cost.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "DeepSeek API Pricing · https://api-docs.deepseek.com/quick_start/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：重试与失败预算——R06 失败案例、复现验证与清单
+# 成本与配额：重试与失败预算—— 失败案例、复现验证与清单
 
-跟踪 pgwu37：电流 688 mA，电压 3.4 V，接口 GPIO，偏移 0x3BEA，重试 4 次，总线 SPI。 示例 pgwu37：步长 24 B、频率 329 kHz、总线 CAN、重试 3 次、掩码 0x7ECB；主题 重试与失败预算。 归档 pgwu37：掩码 0x3E72；超时 264 ms；电流 710 mA；步长 36 B。
+跟踪 pgwu37：电流 688 mA，电压 3.4 V，接口 GPIO，偏移 0x3BEA，重试 4 次，总线 SPI。示例 pgwu37：步长 24 B、频率 329 kHz、总线 CAN、重试 3 次、掩码 0x7ECB；主题重试与失败预算。归档 pgwu37：掩码 0x3E72；超时 264 ms；电流 710 mA；步长 36 B。
 
 ## 适用范围与核验口径（ogthjc）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 pgwu37：总线 I2C；阈值 69 %；偏移 0xC4B6；样本 25 条。 验收 pgwu37：掩码 0x3E72，样本 40 组，温度 82 °C，接口 CAN。 归档 pgwu37：温度 59 °C、总线 SPI、电压 3.3 V、阈值 65 %。
+样例 pgwu37：总线 I2C；阈值 69 %；偏移 0xC4B6；样本 25 条。验收 pgwu37：掩码 0x3E72，样本 40 组，温度 82 °C，接口 CAN。归档 pgwu37：温度 59 °C、总线 SPI、电压 3.3 V、阈值 65 %。
 
 ## 核心要点（8 条）（ogthjc）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-007） |
 | `python3 -m cost.budget --project retry-cost --limit 21` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-007） |
 
-核对 pgwu37：样本 91 条、超时 127 ms、温度 62 °C、总线 I2C。 归档 pgwu37：阈值 92 %、步长 53 KB、电流 422 mA、重试 4 次、温度 65 °C。 验收 pgwu37：样本 50 条，电压 2.4 V，阈值 93 %，偏移 0x3BEA，温度 66 °C，重试 2 轮。
+核对 pgwu37：样本 91 条、超时 127 ms、温度 62 °C、总线 I2C。归档 pgwu37：阈值 92 %、步长 53 KB、电流 422 mA、重试 4 次、温度 65 °C。验收 pgwu37：样本 50 条，电压 2.4 V，阈值 93 %，偏移 0x3BEA，温度 66 °C，重试 2 轮。
 
 ```python
 # 主题：重试与失败预算（D12-deepen-007）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050A7 / 56 MHz / 177 ms / 3.2 V / 85% / 231 KB / R06-D12 / E0580 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050A7 / 56 MHz / 177 ms / 3.2 V / 85% / 231 KB / E0580 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ogthjc）
 
-记录 pgwu37：电流 540 mA，步长 29 B，样本 107 组，校验 0x5E76。 配置 pgwu37：接口 UART；频率 163 kHz；阈值 88 %；偏移 0x3BEA；样本 69 条。 口径 pgwu37：时钟 131 MHz，温度 25 °C，偏移 0xC4B6，电流 726 mA，总线 CAN，掩码 0xBCD0；命令 python3 -m token.budget --input 12000 --output 150。
+记录 pgwu37：电流 540 mA，步长 29 B，样本 107 组，校验 0x5E76。配置 pgwu37：接口 UART；频率 163 kHz；阈值 88 %；偏移 0x3BEA；样本 69 条。口径 pgwu37：时钟 131 MHz，温度 25 °C，偏移 0xC4B6，电流 726 mA，总线 CAN，掩码 0xBCD0；命令 python3 -m token.budget --input 12000 --output 150。
 
-配置 pgwu37：偏移 0x8551，温度 85 °C，接口 PWM，时钟 102 MHz，校验 0xCECE，电压 2.0 V。 复核 pgwu37：掩码 0x3E72、电压 2.1 V、温度 51 °C、超时 590 ms。 对照 pgwu37：重试 6 轮、电压 2.0 V、步长 5 KB、阈值 76 %。
+配置 pgwu37：偏移 0x8551，温度 85 °C，接口 PWM，时钟 102 MHz，校验 0xCECE，电压 2.0 V。复核 pgwu37：掩码 0x3E72、电压 2.1 V、温度 51 °C、超时 590 ms。对照 pgwu37：重试 6 轮、电压 2.0 V、步长 5 KB、阈值 76 %。
 
-基线 pgwu37：时钟 164 MHz；重试 1 轮；阈值 59 %；样本 18 组；掩码 0x7ECB；偏移 0xBE4F。 跟踪 pgwu37：功率 878 mW；校验 0x3AE3；样本 53 条；温度 73 °C；接口 I2C；阈值 90 %。 验收 pgwu37：总线 I2C；阈值 69 %；校验 0x71E6；掩码 0xDFB7；时钟 129 MHz。 核对 pgwu37：步长 58 KB；校验 0x3AE3；阈值 82 %；电流 613 mA；频率 90 kHz。 验收 pgwu37：掩码 0x3E72，重试 8 轮，频率 47 kHz，温度 88 °C。
+基线 pgwu37：时钟 164 MHz；重试 1 轮；阈值 59 %；样本 18 组；掩码 0x7ECB；偏移 0xBE4F。跟踪 pgwu37：功率 878 mW；校验 0x3AE3；样本 53 条；温度 73 °C；接口 I2C；阈值 90 %。验收 pgwu37：总线 I2C；阈值 69 %；校验 0x71E6；掩码 0xDFB7；时钟 129 MHz。核对 pgwu37：步长 58 KB；校验 0x3AE3；阈值 82 %；电流 613 mA；频率 90 kHz。验收 pgwu37：掩码 0x3E72，重试 8 轮，频率 47 kHz，温度 88 °C。
 
 ## 关联阅读（ogthjc）
 
-- R06 基础页：[r06-007-retry-cost.md](r06-007-retry-cost.md)
-- 同模块 R06 关联页（D12-new-007）：[r06-007-retry-cost.md](r06-007-retry-cost.md)
+- 基础页：[r06-007-retry-cost.md](r06-007-retry-cost.md)
+- 同模块关联页（D12-new-007）：[r06-007-retry-cost.md](r06-007-retry-cost.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ogthjc）
 
-核对 pgwu37：温度 93 °C；校验 0x3AE3；重试 6 次；接口 UART。 对照 pgwu37：总线 CAN，校验 0x3AE3，掩码 0x058B，样本 90 组。 口径 pgwu37：电流 424 mA，样本 59 份，校验 0x71E6，接口 SPI，功率 428 mW。 记录 pgwu37：掩码 0x3E72，时钟 221 MHz，样本 64 组，重试 1 次，偏移 0x2A78，步长 19 KB。 提醒 pgwu37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「重试与失败预算」记录不符以官方最新页面为准。 核对 pgwu37：记录 D12-deepen-007 的主题为「重试与失败预算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+核对 pgwu37：温度 93 °C；校验 0x3AE3；重试 6 次；接口 UART。对照 pgwu37：总线 CAN，校验 0x3AE3，掩码 0x058B，样本 90 组。口径 pgwu37：电流 424 mA，样本 59 份，校验 0x71E6，接口 SPI，功率 428 mW。记录 pgwu37：掩码 0x3E72，时钟 221 MHz，样本 64 组，重试 1 次，偏移 0x2A78，步长 19 KB。提醒 pgwu37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「重试与失败预算」记录不符以官方最新页面为准。核对 pgwu37：记录 D12-deepen-007 的主题为「重试与失败预算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：团队配额池—— 失败案例、复现验证与清单](./r06-deepen-006-team-quota-pool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：模型分级路由—— 失败案例、复现验证与清单](./r06-deepen-008-model-tier-routing.md)

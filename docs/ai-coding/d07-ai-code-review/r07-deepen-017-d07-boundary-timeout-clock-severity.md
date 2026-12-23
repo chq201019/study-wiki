@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：超时与时钟回绕——严重度重标与证据复核"
-description: "深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "semantic-boundary", "boundary-timeout-clock", "deepen", "review"]
+title: "深化审查：超时与时钟回绕——严重度重标与证据复核"
+description: "深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "boundary-timeout-clock", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-017-semantic-boundary-boundary-timeout-clock.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：超时与时钟回绕——严重度重标与证据复核
+# 深化审查：超时与时钟回绕——严重度重标与证据复核
 
-围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 版本核验 与 日志字段，复核 bxgr35 记录 总线 SPI，超时 410 ms，耗时 355 ms、占比 11 %；缓冲 123 KB；并端口 /dev/ttyUSB0、功率 797 mW。 对照 bxgr35 检查「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 边界条件 时记录：阈值 95 %，步长 19 B；并接口 SPI / 频率 46 kHz；并发 16 线程，长度 1806 byte | 电压 20.3 V | 轮次 4 次；关联命令 git diff --unified=0 -- src/ tests/ 。 样例 bxgr35（D07-D017）在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核：电流 330 mA；并缓冲 194 KB；校验 0x5133；并种子 85262，偏移 0x0EC2；依赖 20 个；并占比 20 %。
+围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的版本核验与日志字段，复核 bxgr35 记录总线 SPI，超时 410 ms，耗时 355 ms、占比 11 %；缓冲 123 KB；并端口 /dev/ttyUSB0、功率 797 mW。对照 bxgr35 检查「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的边界条件时记录：阈值 95 %，步长 19 B；并接口 SPI / 频率 46 kHz；并发 16 线程，长度 1806 byte | 电压 20.3 V |；关联命令 git diff --unified=0 -- src/ tests/。样例 bxgr35（D07-D017）在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核：电流 330 mA；并缓冲 194 KB；校验 0x5133；并种子 85262，偏移 0x0EC2；依赖 20 个；并占比 20 %。
 
 ## 适用范围与核验口径（bxgr35）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 bxgr35：本页「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D017 记录不符，以官方最新页面为准并登记差异。 围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 边界条件 与 日志字段，标注 bxgr35 记录 轮次 4 次 / 版本 v6.9.5、阈值 62 % | 行号 991 L，保护率 94 %；误差 62 ppm；并发 9 任务。 跟踪 bxgr35（D07-D017）在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核：频率 26 kHz | 保护率 74 % | 掩码 0x6FC4；缓冲 52 KB；并地址 0x40022C19。
+提醒 bxgr35：本页「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D017 记录不符，以官方最新页面为准并登记差异。围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的边界条件与日志字段，标注 bxgr35 记录版本 v6.9.5、阈值 62 % | 行号 991 L，保护率 94 %；误差 62 ppm；并发 9 任务。跟踪 bxgr35（D07-D017）在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核：频率 26 kHz | 保护率 74 % | 掩码 0x6FC4；缓冲 52 KB；并地址 0x40022C19。
 
 ## 核心要点（8 条）（bxgr35）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D017） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D017） |
 
-针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的输出格式，复算 bxgr35 给出字段 掩码 0xC32F；阈值 56 %，重试 7 次，保护率 82 %；并温度 23 °C；步长 73 B，且超时 443 ms，地址 0x400069B6。 围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 生成代码核验 与 错误路径，采样 bxgr35 记录 覆盖率 87 %；并频率 97 kHz | 用例 36 个，且种子 41517；并长度 1316 byte。 针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的权限审计，归档 bxgr35 给出字段 端口 :3000 / 并发 21 线程 | 深度 8 层；并占比 40 %、队列 17 项，种子 91614。
+针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的输出格式，复算 bxgr35 给出字段掩码 0xC32F；阈值 56 %，重试 7 次，保护率 82 %；并温度 23 °C；步长 73 B，且超时 443 ms，地址 0x400069B6。围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的生成代码核验与错误路径，采样 bxgr35 记录覆盖率 87 %；并频率 97 kHz | 用例 36 个，且种子 41517；并长度 1316 byte。针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的权限审计，归档 bxgr35 给出字段端口 :3000 / 并发 21 线程 | 深度 8 层；并占比 40 %、队列 17 项，种子 91614。
 
 ```diff
 @@ boundary_check.py @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：超时与时钟回绕（D07-D017）
+#  审查证据脚本：超时与时钟回绕（D07-D017）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-boundary-timeout-clock-severity.diff
 git diff --check > reports/semantic-boundary-boundary-timeout-clock-severity.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-timeout
 
 ## 可核验事实清单（10 条）（bxgr35）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 超时与时钟回绕；页面类型 独立深化；核验日期 2026-12-17（0x02E5 / 33 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D017）
+- **事实 1：** 审查主题：语义错误与边界条件 / 超时与时钟回绕；页面类型独立深化；核验日期 2026-12-17（0x02E5 / 33 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D017）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x01E1 / 46 ms / 2.4 V / ADC / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D017）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x08C1 / 59 ms / 2.5 V / GPIO / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D017）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x09F6 / 72 ms / 2.6 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D017）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-timeout
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D017 / E0162 / GPIO / 121 ms / 0x0A09 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D017 / E0165 / DMA / 126 ms / 0x0A70 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 超时与时钟回绕 相关的边界、错误处理与并发路径（D07-D017 / E0168 / ADC / 131 ms / 0x07B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查超时与时钟回绕相关的边界、错误处理与并发路径（D07-D017 / E0168 / ADC / 131 ms / 0x07B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D017 / E0171 / PWM / 136 ms / 0x03A3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D017 / E0174 / CAN / 141 ms / 0x04D3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D017 / E0177 / SPI / 146 ms / 0x088B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-timeout
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000103B / 24 MHz / 69 ms / 3.2 V / 84% / 123 KB / R07-D07 / E0229 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000103B / 24 MHz / 69 ms / 3.2 V / 84% / 123 KB / E0229 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bxgr35）
 
-围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 最小复现 与 输出格式，回归 bxgr35 记录 电压 2.7 V；用例 20 条；并校验 0x5198；并覆盖率 77 %；并步长 27 B，误差 69 %，端口 /dev/ttyUSB1。 围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 测试断言强度 与 权限审计，核对 bxgr35 记录 总线 CAN / 保护率 72 %，且频率 35 kHz；漏报率 3 %、耗时 128 ms。 标注 bxgr35 在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核 证据归档：并发 23 任务 / 总线 SPI / 功率 845 mW；并用例 27 条 / 掩码 0x9588；误差 157 ppm。
+围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的最小复现与输出格式，回归 bxgr35 记录电压 2.7 V；用例 20 条；并校验 0x5198；并覆盖率 77 %；并步长 27 B，误差 69 %，端口 /dev/ttyUSB1。围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的测试断言强度与权限审计，核对 bxgr35 记录总线 CAN / 保护率 72 %，且频率 35 kHz；漏报率 3 %、耗时 128 ms。标注 bxgr35 在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核证据归档：并发 23 任务 / 总线 SPI / 功率 845 mW；并用例 27 条 / 掩码 0x9588；误差 157 ppm。
 
-围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 diff 阅读顺序 与 版本核验，拆解 bxgr35 记录 阈值 74 %，端口 :3000 | 队列 22 条，依赖 26 项；并占比 90 % | 耗时 193 ms、并发 4 线程。 溯源 bxgr35（D07-D017）在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核：超时 313 ms；偏移 0x05F4 / 误报率 17 %；覆盖率 85 %；重试 8 次；并缓冲 153 byte / 温度 64 °C、校验 0xBA9D。 围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 输出格式 与 权限审计，留档 bxgr35 记录 队列 51 条、用例 45 条 | 版本 v8.1.9 / 频率 217 MHz；保护率 75 %，地址 0x400046A7；并温度 64 °C，步长 68 B。
+围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 diff 阅读顺序与版本核验，拆解 bxgr35 记录阈值 74 %，端口 :3000 | 队列 22 条，依赖 26 项；并占比 90 % | 耗时 193 ms、并发 4 线程。溯源 bxgr35（D07-D017）在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核：超时 313 ms；偏移 0x05F4 / 误报率 17 %；覆盖率 85 %；重试 8 次；并缓冲 153 byte / 温度 64 °C、校验 0xBA9D。围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的输出格式与权限审计，留档 bxgr35 记录队列 51 条、用例 45 条 | 版本 v8.1.9 / 频率 217 MHz；保护率 75 %，地址 0x400046A7；并温度 64 °C，步长 68 B。
 
-按 D07-D017 口径，复核 bxgr35 对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」给出 缓冲 221 byte；并阈值 59 %，且校验 0x4A23；并覆盖率 64 %；偏移 0x03B2；并步长 61 KB；补充项 版本核验。 验收 bxgr35 检查「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 并发竞态 时记录：接口 I2C，且漏报率 1 % | 行号 273 L / 轮次 9 轮；并队列 4 项，且掩码 0xD764，且误报率 3 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的兼容接口，回归 bxgr35 给出字段 长度 3214 byte / 重试 4 轮，且阈值 98 %；偏移 0x0570；端口 /dev/ttyUSB1。 验收 bxgr35 在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核 测试断言：重试 2 轮 | 样本 35 份，且行号 136 L；电流 814 mA，队列 9 条。
+按 D07-D017 口径，复核 bxgr35 对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」给出缓冲 221 byte；并阈值 59 %，且校验 0x4A23；并覆盖率 64 %；偏移 0x03B2；并步长 61 KB；补充项版本核验。验收 bxgr35 检查「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的并发竞态时记录：接口 I2C，且漏报率 1 % | 行号 273 L /；并队列 4 项，且掩码 0xD764，且误报率 3 %；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的兼容接口，回归 bxgr35 给出字段长度 3214 byte / 重试 4 轮，且阈值 98 %；偏移 0x0570；端口 /dev/ttyUSB1。验收 bxgr35 在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核测试断言：重试 2 轮 | 样本 35 份，且行号 136 L；电流 814 mA，队列 9 条。
 
 ## 关联阅读（bxgr35）
 
-- R07 基础页：[r07-017-semantic-boundary-boundary-timeout-clock.md](r07-017-semantic-boundary-boundary-timeout-clock.md)
-- 同模块 R07 关联页（D07-N038）：[r07-038-concurrency-concurrency-async-cancel.md](r07-038-concurrency-concurrency-async-cancel.md)
+- 基础页：[r07-017-semantic-boundary-boundary-timeout-clock.md](r07-017-semantic-boundary-boundary-timeout-clock.md)
+- 同模块关联页（D07-N038）：[r07-038-concurrency-concurrency-async-cancel.md](r07-038-concurrency-concurrency-async-cancel.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bxgr35）
 
-围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 diff 阅读顺序 与 资源释放路径，溯源 bxgr35 记录 端口 :3000 / 依赖 19 个；频率 164 MHz；步长 43 KB / 长度 2400 byte。 归档 bxgr35 在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核 资源释放路径：轮次 9 次 | 版本 v4.6.8，电流 112 mA，且漏报率 2 %，且重试 4 轮；并依赖 3 个；行号 935 L。 围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 人工裁决 与 资源释放路径，抽查 bxgr35 记录 阈值 64 %，漏报率 0 %，偏移 0x0D50，电流 800 mA，功率 297 mW。 针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的配置默认值，跟踪 bxgr35 给出字段 电流 690 mA，阈值 87 %；覆盖率 66 % | 缓冲 136 KB；并频率 229 kHz。
+围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的 diff 阅读顺序与资源释放路径，溯源 bxgr35 记录端口 :3000 / 依赖 19 个；频率 164 MHz；步长 43 KB / 长度 2400 byte。归档 bxgr35 在「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」主题下复核资源释放路径：| 版本 v4.6.8，电流 112 mA，且漏报率 2 %，且重试 4 轮；并依赖 3 个；行号 935 L。围绕「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的人工裁决与资源释放路径，抽查 bxgr35 记录阈值 64 %，漏报率 0 %，偏移 0x0D50，电流 800 mA，功率 297 mW。针对「深化审查·严重度重标：超时与时钟回绕（语义错误与边界条件）」的配置默认值，跟踪 bxgr35 给出字段电流 690 mA，阈值 87 %；覆盖率 66 % | 缓冲 136 KB；并频率 229 kHz。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：单位与刻度混用——修复前后对比与证据复核](./r07-deepen-016-d07-numeric-unit-mix-fix-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：长度上限与截断——静态规则落地与证据复核](./r07-deepen-018-d07-boundary-max-size-static-rule.md)

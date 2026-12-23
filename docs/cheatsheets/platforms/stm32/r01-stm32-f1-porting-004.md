@@ -1,15 +1,13 @@
 ---
-title: "STM32F1 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-F103RB · R01-004）"
-description: "STM32F1 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F1 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-F103RB）"
+description: "STM32F1 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Nucleo-F103RB / STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32F1 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-F103RB · R01-004）
+# STM32F1 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-F103RB）
 
-> **适用型号/版本**：STM32F1（代表型号：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F1（代表型号：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-f1-porting-001](./r01-stm32-f1-porting-001.md)
+
+---
+
+**上一篇**：[STM32F1 移植/验证速查表：从 STM32F1 迁到 STM32F4：UART/I2C/S](./r01-stm32-f1-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 工具链命令速查表：OpenOCD 烧录（STM32F103C8T6 (BlueP](./r01-stm32-f1-toolchain-001.md)

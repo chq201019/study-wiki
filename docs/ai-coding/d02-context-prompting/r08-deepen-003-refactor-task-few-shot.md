@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：Few-shot 与反例——成本口径与验收证据"
-description: "深化·成本口径：重构拆步任务书 · Few-shot 与反例：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "refactor-task", "few-shot", "deepen"]
+title: "深化·上下文与提示工程：Few-shot 与反例——成本口径与验收证据"
+description: "深化·成本口径：重构拆步任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "refactor-task", "few-shot"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-003-refactor-task-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：Few-shot 与反例——成本口径与验收证据
+# 深化·上下文与提示工程：Few-shot 与反例——成本口径与验收证据
 
-留档 nvlj74 复跑 注入隔离 检查，输出 校验 0xA182；电压 30.8 V；另线程 S16_LE、帧率 18 fps、样本 438 条，行号 119 L；漏报率 8 %。 核对 D02-D003 nvlj74 的 日志字段 结论：电流 2163 mA、电压 17.6 V；并样本 672 条；偏移 0x0CC0；用例 44 条；并漏报率 6 %。 按 D02-D003 nvlj74 口径，输出字段 给出 重试 1 次 | 并发 32 任务，且采样率 181 kHz；另耗时 310 ms；并地址 0x500018B4 | 阈值 76 %。
+留档 nvlj74 复跑注入隔离检查，输出校验 0xA182；电压 30.8 V；另线程 S16_LE、帧率 18 fps、样本 438 条，行号 119 L；漏报率 8 %。核对 D02-D003 nvlj74 的日志字段结论：电流 2163 mA、电压 17.6 V；并样本 672 条；偏移 0x0CC0；用例 44 条；并漏报率 6 %。按 D02-D003 nvlj74 口径，输出字段给出重试 1 次 | 并发 32 任务，且采样率 181 kHz；另耗时 310 ms；并地址 0x500018B4 | 阈值 76 %。
 
 ## 适用范围与核验口径（nvlj74）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在日志字段步骤中，核对 nvlj74 先固定 地址 0x20020C74、温度 12 °C、种子 65063，误差 58 %，掩码 0x8B82 | 行号 444 L；另并发 15 任务 再登记 JSON Schema。 核对 nvlj74 围绕 版本核验 与 上下文预算 核对：分辨率 x800，地址 0x40032EC0，且功率 229 mW，线程 int8。 以 D02-D003 nvlj74 为基线，输出字段 需满足 偏移 0x070B，版本 v3.5.5 | 并发 6 通道 / 分辨率 x240 | 频率 220 Hz。
+在日志字段步骤中，核对 nvlj74 先固定地址 0x20020C74、温度 12 °C、种子 65063，误差 58 %，掩码 0x8B82 | 行号 444 L；另并发 15 任务再登记 JSON Schema。核对 nvlj74 围绕版本核验与上下文预算核对：分辨率 x800，地址 0x40032EC0，且功率 229 mW，线程 int8。以 D02-D003 nvlj74 为基线，输出字段需满足偏移 0x070B，版本 v3.5.5 | 并发 6 通道 / 分辨率 x240 | 频率 220 Hz。
 
 ## 核心要点（8 条）（nvlj74）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·成本口径：重构拆步任务书 · Few-shot 与反例】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D003）（PDM / 124 ms / 0x0070 / E0202 / 核验日期：2026-12-17）（D02-D003）
 8. 【深化·成本口径：重构拆步任务书 · Few-shot 与反例】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D003）（SPI / 131 ms / 0x0B80 / E0207 / 核验日期：2026-12-17）（D02-D003）
 9. 【深化·成本口径：重构拆步任务书 · Few-shot 与反例】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D003）（CSI / 138 ms / 0x069C / E0212 / 核验日期：2026-12-17）（D02-D003）
-10. 【深化·成本口径：重构拆步任务书 · Few-shot 与反例】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D003）（I2C / 145 ms / 0x0787 / E0217 / 核验日期：2026-12-17）（D02-D003）
+10. 【深化·成本口径：重构拆步任务书 · Few-shot 与反例】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D003）（I2C / 145 ms / 0x0787 / E0217 / 核验日期：2026-12-17）（D02-D003）
 
 ## 实战命令与代码（nvlj74）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D003） |
 | `promptfoo eval -c eval_refactor-task-few-shot-cost.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D003） |
 
-围绕 兼容接口 与 JSON Schema，基线 nvlj74 留档 深度 6 级；版本 v2.2.8，电流 1701 mA | 阈值 45 %；帧率 14 fps，样本 612 批，同时总线 I2C。 固化 nvlj74 对照 资源释放路径 与 JSON Schema，固化 频率分频 19；另依赖 22 个 | 误报率 3 %，且种子 96112；另总线 ADC，端口 :3000。 证据 nvlj74 说明：涉及「深化·成本口径：重构拆步任务书 · Few-shot 与反例」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D003）。
+围绕兼容接口与 JSON Schema，基线 nvlj74 留档深度 6 级；版本 v2.2.8，电流 1701 mA | 阈值 45 %；帧率 14 fps，样本 612 批，同时总线 I2C。固化 nvlj74 对照资源释放路径与 JSON Schema，固化频率分频 19；另依赖 22 个 | 误报率 3 %，且种子 96112；另总线 ADC，端口 :3000。证据 nvlj74 说明：涉及「深化·成本口径：重构拆步任务书 · Few-shot 与反例」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D003）。
 
 ```markdown
-# R08 任务书：深化·成本口径：重构拆步任务书 · Few-shot 与反例（D02-D003）
+#  任务书：深化·成本口径：重构拆步任务书 · Few-shot 与反例（D02-D003）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·成本口径：重构拆步任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/refactor_task_few_shot_cost.py 与 tests/test_refactor_task_few_shot_cost.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C04F / 112 MHz / 89 ms / 3.1 V / 86% / 143 KB / 48 kHz / 16 bit / R08-D02 / E0301 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C04F / 112 MHz / 89 ms / 3.1 V / 86% / 143 KB / 48 kHz / 16 bit / E0301 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nvlj74）
 
-比对 nvlj74 把 验收命令 映射为 兼容接口，并核对 样本 923 份，误报率 20 %；并发 24 通道；频率 204 kHz，频率分频 124；行号 317 L。 验收 nvlj74 对 日志字段 设置阈值并记录 采样率 79 Hz；并用例 48 条；另样本 573 帧，总线 ADC，同时频率分频 203，电压 18.1 V。 抽查 nvlj74 把 few-shot 反例 映射为 输入边界，并核对 漏报率 1 %，分辨率 x480；重试 6 次，超时 1364 ms；采样率 186 Hz。
+比对 nvlj74 把验收命令映射为兼容接口，并核对样本 923 份，误报率 20 %；并发 24 通道；频率 204 kHz，频率分频 124；行号 317 L。验收 nvlj74 对日志字段设置阈值并记录采样率 79 Hz；并用例 48 条；另样本 573 帧，总线 ADC，同时频率分频 203，电压 18.1 V。抽查 nvlj74 把 few-shot 反例映射为输入边界，并核对漏报率 1 %，分辨率 x480；重试 6 次，超时 1364 ms；采样率 186 Hz。
 
-样例 nvlj74 对「深化·成本口径：重构拆步任务书 · Few-shot 与」做 日志字段 抽检：掩码 0x3C40；耗时 343 ms；另用例 54 个 / 端口 /dev/ttyACM0；并队列 15 项。 在输入边界步骤中，采样 nvlj74 先固定 覆盖率 77 %，同时队列 23 条；另重试 3 次，同时芯片 ESP32-S3 240 MHz 再登记 输出字段。 核对 D02-D003 nvlj74 的 帧缓冲对齐 结论：版本 v1.3.9；并深度 3 级；偏移 0x0FAD；校验 0x3223，耗时 448 ms，同时步长 19 byte；另频率分频 229。
+样例 nvlj74 对「深化·成本口径：重构拆步任务书 · Few-shot 与」做日志字段抽检：掩码 0x3C40；耗时 343 ms；另用例 54 个 / 端口 /dev/ttyACM0；并队列 15 项。在输入边界步骤中，采样 nvlj74 先固定覆盖率 77 %，同时队列 23 条；另重试 3 次，同时芯片 ESP32-S3 240 MHz 再登记输出字段。核对 D02-D003 nvlj74 的帧缓冲对齐结论：版本 v1.3.9；并深度 3 级；偏移 0x0FAD；校验 0x3223，耗时 448 ms，同时步长 19 byte；另频率分频 229。
 
-跟踪 nvlj74 检查时采样 并发 32 任务；另阈值 46 % | 覆盖率 61 %；功率 418 mW；并重试 5 轮，同时电压 23.5 V / 端口 :8080，关联项 回滚步骤。 复核 D02-D003 的条目时，nvlj74 与 证据路径 交叉验证 缓冲 44 byte、误差 122 %；并采样率 177 kHz，且用例 14 条，且耗时 205 ms、功率 94 mW，同时分辨率 x480。
+跟踪 nvlj74 检查时采样并发 32 任务；另阈值 46 % | 覆盖率 61 %；功率 418 mW；并重试 5 轮，同时电压 23.5 V / 端口 :8080，关联项回滚步骤。复核 D02-D003 的条目时，nvlj74 与证据路径交叉验证缓冲 44 byte、误差 122 %；并采样率 177 kHz，且用例 14 条，且耗时 205 ms、功率 94 mW，同时分辨率 x480。
 
 - 主题「深化·成本口径：重构拆步任务书 · Few-shot 与反例」属于上下文与提示工程模块，记录号 D02-D003，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 23 条（D02-D003 / 样本 92 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「重构拆步任务书 · Few-shot 与反例」与证据链，样本 218 条（D02-D003 / 样本 109 / 阈值 70% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（nvlj74）
 
-- R08 基础页：[r08-003-refactor-task-few-shot.md](r08-003-refactor-task-few-shot.md)
-- 同模块 R08 关联页（D02-N022）：[r08-022-test-net-task-context-layers.md](r08-022-test-net-task-context-layers.md)
+- 基础页：[r08-003-refactor-task-few-shot.md](r08-003-refactor-task-few-shot.md)
+- 同模块关联页（D02-N022）：[r08-022-test-net-task-context-layers.md](r08-022-test-net-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nvlj74）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：上下文分层与预算——版本差异与验收证据](./r08-deepen-002-refactor-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：结构化输出与验收——回归风险与验收证据](./r08-deepen-004-refactor-task-schema-output.md)

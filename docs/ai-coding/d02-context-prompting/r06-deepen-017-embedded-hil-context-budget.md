@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：嵌入式 HIL 测试 的上下文预算与分层——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL 测试 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "embedded-hil", "context-budget", "deepen"]
+title: "深化：提示工程：嵌入式 HIL 测试的上下文预算与分层—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL 测试 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-017-embedded-hil-context-budget.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：嵌入式 HIL 测试 的上下文预算与分层——R06 失败案例、复现验证与清单
+# 提示工程：嵌入式 HIL 测试的上下文预算与分层—— 失败案例、复现验证与清单
 
-样例 ibyq29：总线 SPI、校验 0x9296、电流 259 mA、接口 ADC。 示例 ibyq29：接口 ADC，超时 421 ms，校验 0x386E，总线 I2C，重试 6 轮；主题 嵌入式 HIL 测试 · 上下文预算与分层。 对照 ibyq29：掩码 0x1CA4；电压 2.5 V；样本 92 组；重试 6 次。
+样例 ibyq29：总线 SPI、校验 0x9296、电流 259 mA、接口 ADC。示例 ibyq29：接口 ADC，超时 421 ms，校验 0x386E，总线 I2C，重试 6 轮；主题嵌入式 HIL 测试 · 上下文预算与分层。对照 ibyq29：掩码 0x1CA4；电压 2.5 V；样本 92 组；重试 6 次。
 
 ## 适用范围与核验口径（vkfczw）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ibyq29：掩码 0x1CA4；功率 655 mW；超时 86 ms；时钟 93 MHz。 归档 ibyq29：接口 GPIO；超时 439 ms；温度 57 °C；电流 269 mA。 验收 ibyq29：掩码 0x1CA4、校验 0x9296、阈值 67 %、时钟 194 MHz。
+复核 ibyq29：掩码 0x1CA4；功率 655 mW；超时 86 ms；时钟 93 MHz。归档 ibyq29：接口 GPIO；超时 439 ms；温度 57 °C；电流 269 mA。验收 ibyq29：掩码 0x1CA4、校验 0x9296、阈值 67 %、时钟 194 MHz。
 
 ## 核心要点（8 条）（vkfczw）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-017） |
 | `promptfoo eval -c eval_embedded-hil-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-017） |
 
-对照 ibyq29：重试 4 轮、总线 GPIO、功率 97 mW、电压 3.2 V、时钟 11 MHz。 核对 ibyq29：阈值 60 %；校验 0x9296；掩码 0xF168；接口 GPIO；重试 3 次。 基线 ibyq29：重试 2 次、校验 0x9296、超时 271 ms、温度 35 °C、掩码 0x0277。
+对照 ibyq29：重试 4 轮、总线 GPIO、功率 97 mW、电压 3.2 V、时钟 11 MHz。核对 ibyq29：阈值 60 %；校验 0x9296；掩码 0xF168；接口 GPIO；重试 3 次。基线 ibyq29：重试 2 次、校验 0x9296、超时 271 ms、温度 35 °C、掩码 0x0277。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · 上下文预算与分层（D02-deepen-017）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040F3 / 48 MHz / 253 ms / 3.1 V / 92% / 307 KB / R06-D02 / E0237 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040F3 / 48 MHz / 253 ms / 3.1 V / 92% / 307 KB / E0237 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vkfczw）
 
-示例 ibyq29：阈值 58 %，掩码 0xE268，功率 232 mW，时钟 125 MHz，偏移 0xA907，校验 0xEE4C。 口径 ibyq29：掩码 0x1CA4，步长 29 B，功率 867 mW，电压 3.5 V。 记录 ibyq29：样本 38 份；校验 0x9296；超时 168 ms；重试 2 轮；电压 3.3 V；命令 promptfoo eval -c promptfooconfig.yaml。
+示例 ibyq29：阈值 58 %，掩码 0xE268，功率 232 mW，时钟 125 MHz，偏移 0xA907，校验 0xEE4C。口径 ibyq29：掩码 0x1CA4，步长 29 B，功率 867 mW，电压 3.5 V。记录 ibyq29：样本 38 份；校验 0x9296；超时 168 ms；重试 2 轮；电压 3.3 V；命令 promptfoo eval -c promptfooconfig.yaml。
 
-复核 ibyq29：电流 162 mA、校验 0x9296、温度 86 °C、电压 2.9 V、时钟 23 MHz、偏移 0xABC4。 配置 ibyq29：总线 SPI，步长 62 B，校验 0x386E，电流 855 mA，阈值 57 %。 归档 ibyq29：功率 541 mW，校验 0x9296，重试 4 轮，频率 49 kHz，接口 GPIO，掩码 0xE686。
+复核 ibyq29：电流 162 mA、校验 0x9296、温度 86 °C、电压 2.9 V、时钟 23 MHz、偏移 0xABC4。配置 ibyq29：总线 SPI，步长 62 B，校验 0x386E，电流 855 mA，阈值 57 %。归档 ibyq29：功率 541 mW，校验 0x9296，重试 4 轮，频率 49 kHz，接口 GPIO，掩码 0xE686。
 
-记录 ibyq29：步长 33 KB、电压 3.6 V、频率 627 kHz、掩码 0x8C5C。 复核 ibyq29：总线 I2C；频率 144 kHz；校验 0x386E；电压 2.3 V。 复核 ibyq29：重试 2 轮；电压 1.8 V；步长 26 KB；偏移 0x4F44；阈值 56 %；时钟 42 MHz。 配置 ibyq29：样本 52 份、频率 165 kHz、电流 205 mA、超时 325 ms、校验 0x0B36、重试 3 次。 跟踪 ibyq29：温度 48 °C、频率 650 kHz、电压 2.9 V、电流 703 mA、样本 53 条、重试 8 次。
+记录 ibyq29：步长 33 KB、电压 3.6 V、频率 627 kHz、掩码 0x8C5C。复核 ibyq29：总线 I2C；频率 144 kHz；校验 0x386E；电压 2.3 V。复核 ibyq29：重试 2 轮；电压 1.8 V；步长 26 KB；偏移 0x4F44；阈值 56 %；时钟 42 MHz。配置 ibyq29：样本 52 份、频率 165 kHz、电流 205 mA、超时 325 ms、校验 0x0B36、重试 3 次。跟踪 ibyq29：温度 48 °C、频率 650 kHz、电压 2.9 V、电流 703 mA、样本 53 条、重试 8 次。
 
 ## 关联阅读（vkfczw）
 
-- R06 基础页：[r06-017-embedded-hil-context-budget.md](r06-017-embedded-hil-context-budget.md)
-- 同模块 R06 关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
+- 基础页：[r06-017-embedded-hil-context-budget.md](r06-017-embedded-hil-context-budget.md)
+- 同模块关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vkfczw）
 
-配置 ibyq29：样本 57 份；频率 218 kHz；温度 79 °C；电压 3.6 V。 归档 ibyq29：温度 79 °C、电压 1.8 V、频率 479 kHz、偏移 0x4F44。 记录 ibyq29：样本 96 份；步长 32 KB；功率 808 mW；电流 445 mA；时钟 104 MHz；总线 I2C。 核对 ibyq29：校验 0x3978；样本 99 组；总线 PWM；电压 1.9 V；功率 364 mW。 提醒 ibyq29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 ibyq29：记录 D02-deepen-017 的主题为「嵌入式 HIL 测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 ibyq29：样本 57 份；频率 218 kHz；温度 79 °C；电压 3.6 V。归档 ibyq29：温度 79 °C、电压 1.8 V、频率 479 kHz、偏移 0x4F44。记录 ibyq29：样本 96 份；步长 32 KB；功率 808 mW；电流 445 mA；时钟 104 MHz；总线 I2C。核对 ibyq29：校验 0x3978；样本 99 组；总线 PWM；电压 1.9 V；功率 364 mW。提醒 ibyq29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 上下文预算与分层」记录不符以官方最新页面为准。核对 ibyq29：记录 D02-deepen-017 的主题为「嵌入式 HIL 测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-016-embedded-hil-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的Few-shot 与反例—— 失败案例、复现验证与](./r06-deepen-018-embedded-hil-few-shot.md)

@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）（ESP32-C2 · R01-006）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）（ESP32-C2）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）（ESP32-C2 · R01-006）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）（ESP32-C2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ESP32-C2；3.3V 逻辑；P4 为高性能应用处理器，GPIO 非 5V 容忍；按 Espressif ESP32-C2 Technical Reference Manual v1.x 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **引脚分配与 strapping 检查（ESP32-C2/C5/C61/H2/P4）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ESP32-C2；3.3V 逻辑；P4 为高性能应用处理器，GPIO 非 5V 容忍；按 Espressif ESP32-C2 Technical Reference Manual v1.x 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **P4 高性能应用处理器**（ESP32-P4：RISC-V 双核 + LP 核，MIPI-DSI/CSI、USB 2.0 HS、以太网，无 Wi-Fi/BLE）：需外接无线模组（如 C6）；多路电源/上电时序；DDR/PSRAM 与高速接口 PCB 设计复杂；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **Strapping/BOOT 按型号** 支持 C2/C5/C61/H2/P4 的 strapping/下载引脚各不相同；边界条件：硬件设计前从对应型号 Datasheet 建立 strapping 检查表；不要套用 S3/C3 表；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **C2 精简 GPIO/ADC**：复用/功能为 ESP32-C2：RISC-V 单核，GPIO/ADC/SPI/I2C 数量少，无 USB OTG；电气与使用约束：外部 Flash/PSRAM 占用按模组；低引脚数封装需规划；确认 IDF 版本支持。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-others-pinout-005](./r01-esp32-others-pinout-005.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO12 / GPIO13（ES](./r01-esp32-others-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO2（ESP32-C5 · R](./r01-esp32-others-pinout-007.md)

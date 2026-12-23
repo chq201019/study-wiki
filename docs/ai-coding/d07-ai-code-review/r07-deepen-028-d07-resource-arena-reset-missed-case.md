@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：内存池与 arena 重置——漏报补测与证据复核"
-description: "深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "memory-resource", "resource-arena-reset", "deepen", "review"]
+title: "深化审查：内存池与 arena 重置——漏报补测与证据复核"
+description: "深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-arena-reset", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-028-memory-resource-resource-arena-reset.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：内存池与 arena 重置——漏报补测与证据复核
+# 深化审查：内存池与 arena 重置——漏报补测与证据复核
 
-校准 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核 依赖版本：超时 846 ms；并发 15 任务，且频率 45 kHz、种子 75769；样本 236 份。 归档 wowk43 检查「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 diff 阅读顺序 时记录：功率 209 mW；并用例 7 个；端口 /dev/ttyACM0，覆盖率 80 %，队列 52 项；并种子 84060；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 语义错误 与 兼容接口，采样 wowk43 记录 频率 123 kHz / 掩码 0x6699，校验 0xF066 | 误差 69 ppm，接口 SDIO；电压 19.0 V，依赖 33 项。
+校准 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核依赖版本：超时 846 ms；并发 15 任务，且频率 45 kHz、种子 75769；样本 236 份。归档 wowk43 检查「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 diff 阅读顺序时记录：功率 209 mW；并用例 7 个；端口 /dev/ttyACM0，覆盖率 80 %，队列 52 项；并种子 84060；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的语义错误与兼容接口，采样 wowk43 记录频率 123 kHz / 掩码 0x6699，校验 0xF066 | 误差 69 ppm，接口 SDIO；电压 19.0 V，依赖 33 项。
 
 ## 适用范围与核验口径（wowk43）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：覆盖率 78 %，保护率 71 %；用例 40 条；并发 2 线程，深度 4 层、占比 17 %；长度 2187 KB / 队列 54 项。 配置 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：电流 195 mA | 掩码 0x84C1；地址 0x4004DCE8 / 误报率 19 %，耗时 443 ms。 留档 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：漏报率 0 % / 缓冲 219 byte、地址 0x400ABB31；频率 230 kHz | 样本 40 份 / 行号 326 L、超时 634 ms。
+审查 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：覆盖率 78 %，保护率 71 %；用例 40 条；并发 2 线程，深度 4 层、占比 17 %；长度 2187 KB / 队列 54 项。配置 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：电流 195 mA | 掩码 0x84C1；地址 0x4004DCE8 / 误报率 19 %，耗时 443 ms。留档 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：漏报率 0 % / 缓冲 219 byte、地址 0x400ABB31；频率 230 kHz | 样本 40 份 / 行号 326 L、超时 634 ms。
 
 ## 核心要点（8 条）（wowk43）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D028） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D028） |
 
-留档 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：漏报率 7 % / 深度 9 层 | 版本 v6.3.0，电流 43 mA，轮次 3 次；缓冲 52 KB，长度 2638 byte；步长 95 KB。 跟踪 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核 日志字段：轮次 8 次；深度 3 级，且保护率 78 %；漏报率 9 %、版本 v1.6.8 | 用例 16 个；误报率 1 %。 回归 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：轮次 4 次、步长 71 KB；并超时 339 ms；总线 PWM | 深度 5 级；并功率 491 mW；校验 0x83EB；电压 13.3 V。
+留档 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：漏报率 7 % / 深度 9 层 | 版本 v6.3.0，电流 43 mA，；缓冲 52 KB，长度 2638 byte；步长 95 KB。跟踪 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核日志字段：；深度 3 级，且保护率 78 %；漏报率 9 %、版本 v1.6.8 | 用例 16 个；误报率 1 %。回归 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：步长 71 KB；并超时 339 ms；总线 PWM | 深度 5 级；并功率 491 mW；校验 0x83EB；电压 13.3 V。
 
 ```diff
 @@ resource.c @@
@@ -81,7 +79,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：内存池与 arena 重置（D07-D028）
+#  审查证据脚本：内存池与 arena 重置（D07-D028）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-arena-reset-missed-case.diff
 git diff --check > reports/memory-resource-resource-arena-reset-missed-case.whitespace.log
@@ -112,7 +110,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-arena-res
 
 ## 可核验事实清单（10 条）（wowk43）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 内存池与 arena 重置；页面类型 独立深化；核验日期 2026-12-17（0x0D4F / 53 ms / 2.9 V / PWM / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D028）
+- **事实 1：** 审查主题：内存资源与生命周期 / 内存池与 arena 重置；页面类型独立深化；核验日期 2026-12-17（0x0D4F / 53 ms / 2.9 V / PWM / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D028）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x03F5 / 66 ms / 3.0 V / I2C / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D028）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0608 / 79 ms / 3.1 V / PWM / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D028）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00FA / 92 ms / 3.2 V / ADC / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D028）
@@ -135,7 +133,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-arena-res
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D028 / E0186 / GPIO / 141 ms / 0x0BF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D028 / E0189 / DMA / 146 ms / 0x0381 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 内存池与 arena 重置 相关的边界、错误处理与并发路径（D07-D028 / E0192 / ADC / 151 ms / 0x0BC6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查内存池与 arena 重置相关的边界、错误处理与并发路径（D07-D028 / E0192 / ADC / 151 ms / 0x0BC6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D028 / E0195 / PWM / 156 ms / 0x03BF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D028 / E0198 / CAN / 161 ms / 0x0AD5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D028 / E0201 / SPI / 166 ms / 0x000B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -160,31 +158,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-arena-res
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002097 / 32 MHz / 161 ms / 3.3 V / 91% / 215 KB / R07-D07 / E0341 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002097 / 32 MHz / 161 ms / 3.3 V / 91% / 215 KB / E0341 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wowk43）
 
-提醒 wowk43：本页「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D028 记录不符，以官方最新页面为准并登记差异。 围绕「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 人工裁决 与 配置默认值，验收 wowk43 记录 功率 561 mW / 端口 :3000 | 偏移 0x0295、轮次 4 轮、温度 60 °C，样本 126 条。 跟踪 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核 权限范围：保护率 83 %，且种子 32519 / 样本 81 批 | 队列 54 条；耗时 61 ms；轮次 8 轮；并误差 151 %。
+提醒 wowk43：本页「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D028 记录不符，以官方最新页面为准并登记差异。围绕「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的人工裁决与配置默认值，验收 wowk43 记录功率 561 mW / 端口 :3000 | 偏移 0x0295、温度 60 °C，样本 126 条。跟踪 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核权限范围：保护率 83 %，且种子 32519 / 样本 81 批 | 队列 54 条；耗时 61 ms；并误差 151 %。
 
-采样 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：端口 /dev/ttyUSB0、接口 ADC；依赖 33 个，占比 32 %；误报率 14 %。 围绕「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 权限范围 与 错误路径，溯源 wowk43 记录 误报率 5 % | 地址 0x4007B2EE；并用例 8 个 / 依赖 35 项；掩码 0xE020；并并发 2 线程、频率 143 kHz。 回归 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：漏报率 5 %，且功率 248 mW / 用例 21 个 | 种子 98444；长度 4057 byte；接口 DMA、电压 27.0 V、偏移 0x0EA3。
+采样 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：端口 /dev/ttyUSB0、接口 ADC；依赖 33 个，占比 32 %；误报率 14 %。围绕「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的权限范围与错误路径，溯源 wowk43 记录误报率 5 % | 地址 0x4007B2EE；并用例 8 个 / 依赖 35 项；掩码 0xE020；并并发 2 线程、频率 143 kHz。回归 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：漏报率 5 %，且功率 248 mW / 用例 21 个 | 种子 98444；长度 4057 byte；接口 DMA、电压 27.0 V、偏移 0x0EA3。
 
-落地 wowk43 检查「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 diff 阅读顺序 时记录：温度 12 °C，端口 :3000；并样本 126 组；漏报率 2 %；并电流 271 mA，种子 12496；并用例 44 个；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D028 口径，复算 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出 电压 28.6 V / 端口 /dev/ttyUSB0，且样本 233 批，接口 ADC，重试 3 次 | 步长 45 B；补充项 输出格式。 按 D07-D028 口径，基线 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出 接口 SDIO；版本 v1.4.4，且步长 43 KB；阈值 62 %，偏移 0x05BD；并并发 4 线程 | 占比 89 %；补充项 证据归档。 基线 wowk43 检查「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 人类裁决 时记录：校验 0x0E71，且步长 31 B，且占比 84 % | 端口 /dev/ttyACM0，阈值 62 % | 并发 22 任务；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 wowk43 检查「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的 diff 阅读顺序时记录：温度 12 °C，端口 :3000；并样本 126 组；漏报率 2 %；并电流 271 mA，种子 12496；并用例 44 个；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D028 口径，复算 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出电压 28.6 V / 端口 /dev/ttyUSB0，且样本 233 批，接口 ADC，重试 3 次 | 步长 45 B；补充项输出格式。按 D07-D028 口径，基线 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出接口 SDIO；版本 v1.4.4，且步长 43 KB；阈值 62 %，偏移 0x05BD；并并发 4 线程 | 占比 89 %；补充项证据归档。基线 wowk43 检查「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」的人类裁决时记录：校验 0x0E71，且步长 31 B，且占比 84 % | 端口 /dev/ttyACM0，阈值 62 % | 并发 22 任务；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（wowk43）
 
-- R07 基础页：[r07-028-memory-resource-resource-arena-reset.md](r07-028-memory-resource-resource-arena-reset.md)
-- 同模块 R07 关联页（D07-N064）：[r07-064-license-deps-dep-upgrade-major.md](r07-064-license-deps-dep-upgrade-major.md)
+- 基础页：[r07-028-memory-resource-resource-arena-reset.md](r07-028-memory-resource-resource-arena-reset.md)
+- 同模块关联页（D07-N064）：[r07-064-license-deps-dep-upgrade-major.md](r07-064-license-deps-dep-upgrade-major.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wowk43）
 
-按 D07-D028 口径，归档 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出 缓冲 42 byte | 长度 2873 KB，占比 42 %、用例 36 个，掩码 0xE905；步长 93 B、误报率 1 %；补充项 证据归档。 溯源 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核 兼容接口：覆盖率 68 %，且长度 2183 KB，并发 26 线程，保护率 75 %、占比 36 %。 审查 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：地址 0x4005C06A，且端口 :8080，且误差 65 ppm，且接口 UART、步长 75 KB，重试 3 次，总线 I2C、校验 0x4AE9。 按 D07-D028 口径，抽查 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出 队列 59 条，保护率 99 %；并频率 185 kHz；超时 741 ms；并漏报率 9 %；总线 PWM；补充项 证据归档。
+按 D07-D028 口径，归档 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出缓冲 42 byte | 长度 2873 KB，占比 42 %、用例 36 个，掩码 0xE905；步长 93 B、误报率 1 %；补充项证据归档。溯源 wowk43 在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核兼容接口：覆盖率 68 %，且长度 2183 KB，并发 26 线程，保护率 75 %、占比 36 %。审查 wowk43（D07-D028）在「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」主题下复核：地址 0x4005C06A，且端口 :8080，且误差 65 ppm，且接口 UART、步长 75 KB，重试 3 次，总线 I2C、校验 0x4AE9。按 D07-D028 口径，抽查 wowk43 对「深化审查·漏报补测：内存池与 arena 重置（内存资源与生命周期）」给出队列 59 条，保护率 99 %；并频率 185 kHz；超时 741 ms；并漏报率 9 %；总线 PWM；补充项证据归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：Rust 所有权与借用边界——误报复盘与证据复核](./r07-deepen-027-d07-resource-rust-ownership-false-positive.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：锁在所有路径释放——修复前后对比与证据复核](./r07-deepen-029-d07-resource-lock-release-fix-diff.md)

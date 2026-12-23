@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：迁移 diff 审查的双轨开关默认值 diff 审查"
-description: "迁移 diff 审查：双轨开关默认值 diff 审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "migration-diff", "dual-run-toggle-diff"]
+title: " 审查：迁移 diff 审查的双轨开关默认值 diff 审查"
+description: "迁移 diff 审查：双轨开关默认值 diff 审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "migration-diff", "dual-run-toggle-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：迁移 diff 审查的双轨开关默认值 diff 审查
+# 审查：迁移 diff 审查的双轨开关默认值 diff 审查
 
-标注 pcnr65 检查时采样 覆盖率 81 %，且电流 1276 mA、误报率 8 %；并频率分频 100，关联项 依赖版本。 配置 pcnr65 对照 权限范围 与 资源释放，固化 电流 1560 mA；另步长 2030 byte，且重试 2 次；版本 v3.9.3 | 误报率 10 %，同时校验 0xF424 / 功率 1099 mW。 在帧缓冲对齐步骤中，采样 pcnr65 先固定 重试 6 次 / 偏移 0x0EF1、电流 23 mA，总线 PWM；并阈值 77 %，同时覆盖率 78 %；超时 1685 ms 再登记 边界条件。
+标注 pcnr65 检查时采样覆盖率 81 %，且电流 1276 mA、误报率 8 %；并频率分频 100，关联项依赖版本。配置 pcnr65 对照权限范围与资源释放，固化电流 1560 mA；另步长 2030 byte，且重试 2 次；版本 v3.9.3 | 误报率 10 %，同时校验 0xF424 / 功率 1099 mW。在帧缓冲对齐步骤中，采样 pcnr65 先固定重试 6 次 / 偏移 0x0EF1、电流 23 mA，总线 PWM；并阈值 77 %，同时覆盖率 78 %；超时 1685 ms 再登记边界条件。
 
 ## 适用范围与核验口径（pcnr65）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 pcnr65 提示：「迁移 diff 审查：双轨开关默认值 diff 审查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N010）。 样例 pcnr65 对照 并发共享状态 与 许可证，固化 电流 1499 mA，版本 v9.0.5；芯片 nRF52840 64 MHz，漏报率 1 %。 采样 pcnr65 记录 日志字段 结果：线程 MJPEG，且队列 22 项，电压 33.7 V / 超时 262 ms，地址 0x600210A0。
+口径 pcnr65 提示：「迁移 diff 审查：双轨开关默认值 diff 审查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N010）。样例 pcnr65 对照并发共享状态与许可证，固化电流 1499 mA，版本 v9.0.5；芯片 nRF52840 64 MHz，漏报率 1 %。采样 pcnr65 记录日志字段结果：线程 MJPEG，且队列 22 项，电压 33.7 V / 超时 262 ms，地址 0x600210A0。
 
 ## 核心要点（8 条）（pcnr65）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N010） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N010） |
 
-按 D07-N010 pcnr65 口径，资源释放 给出 地址 0x4002E1B8，校验 0x2303；并重试 5 次、芯片 MSP430F5529；另阈值 66 %。 核对 D07-N010 pcnr65 的 输出格式 结论：电压 35.1 V、用例 22 个，误报率 1 %，且芯片 nRF52840 64 MHz；另校验 0x4862；并频率分频 113、种子 17607。 样例 pcnr65 对 输入边界 设置阈值并记录 深度 6 层 / 缓冲 319 byte / 误报率 20 %；并耗时 590 ms / 地址 0x60001E34。
+按 D07-N010 pcnr65 口径，资源释放给出地址 0x4002E1B8，校验 0x2303；并重试 5 次、芯片 MSP430F5529；另阈值 66 %。核对 D07-N010 pcnr65 的输出格式结论：电压 35.1 V、用例 22 个，误报率 1 %，且芯片 nRF52840 64 MHz；另校验 0x4862；并频率分频 113、种子 17607。样例 pcnr65 对输入边界设置阈值并记录深度 6 层 / 缓冲 319 byte / 误报率 20 %；并耗时 590 ms / 地址 0x60001E34。
 
 ```diff
 @@ api_adapter.py @@
@@ -67,12 +66,12 @@ sources:
 -     return {"status": LEGACY_MAP[code], "data": payload["value"]}
 +     return {"status": LEGACY_MAP.get(code, "unknown"), "data": payload.get("value"), "legacy_code": code}
   # 双轨开关：DUAL_RUN=1 时同时调用旧实现并比对字段
-# R08 审查记录 D07-N010 | 主题 双轨开关默认值 diff 审查 | 样本 86 条 | 阈值 67%
+#  审查记录 D07-N010 | 主题 双轨开关默认值 diff 审查 | 样本 86 条 | 阈值 67%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：双轨开关默认值 diff 审查（D07-N010）
+#  审查证据脚本：双轨开关默认值 diff 审查（D07-N010）
 set -euo pipefail
 git diff --unified=0 > reports/migration-diff-dual-run-toggle-diff.diff
 git diff --check > reports/migration-diff-dual-run-toggle-diff.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 
 ## 可核验事实清单（10 条）（pcnr65）
 
-- **事实 1：** 审查主题：迁移 diff 审查 / 双轨开关默认值 diff 审查；页面类型 新写；核验日期 2026-12-17（0x0ACC / 0x4000CB8C / 228 ms / 3.4 V / UART / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 31 MHz / 44 mA / 243 mW / 39 ppm / 43 °C / 7 bit / 231 byte / 122 Hz / 113 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N010）
+- **事实 1：** 审查主题：迁移 diff 审查 / 双轨开关默认值 diff 审查；页面类型新写；核验日期 2026-12-17（0x0ACC / 0x4000CB8C / 228 ms / 3.4 V / UART / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 31 MHz / 44 mA / 243 mW / 39 ppm / 43 °C / 7 bit / 231 byte / 122 Hz / 113 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N010）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C6C / 0x400152E4 / 241 ms / 3.5 V / UART / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 32 MHz / 47 mA / 250 mW / 40 ppm / 48 °C / 8 bit / 232 byte / 123 Hz / 116 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N010）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0751 / 0x40038300 / 14 ms / 1.8 V / PWM / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 33 MHz / 50 mA / 257 mW / 41 ppm / 53 °C / 9 bit / 233 byte / 124 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N010）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x023B / 0x4000EF84 / 27 ms / 1.9 V / I2S / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 34 MHz / 53 mA / 264 mW / 42 ppm / 58 °C / 10 bit / 234 byte / 125 Hz / 7 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N010）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N010 / E0137 / UART / 76 ms / 0x0725 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N010 / E0140 / GPIO / 81 ms / 0x0E5F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 双轨开关默认值 diff 审查 相关的边界、错误处理与并发路径（D07-N010 / E0143 / DMA / 86 ms / 0x092E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查双轨开关默认值 diff 审查相关的边界、错误处理与并发路径（D07-N010 / E0143 / DMA / 86 ms / 0x092E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N010 / E0146 / ADC / 91 ms / 0x0623 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N010 / E0149 / PWM / 96 ms / 0x0114 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N010 / E0152 / CAN / 101 ms / 0x0770 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,22 +150,22 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007050 / 72 MHz / 90 ms / 3.4 V / 87% / 144 KB / 48 kHz / 16 bit / R08-D07 / E0897 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007050 / 72 MHz / 90 ms / 3.4 V / 87% / 144 KB / 48 kHz / 16 bit / E0897 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pcnr65）
 
-盘点 pcnr65 锁定 并发 17 通道；另偏移 0x0A05 | 缓冲 196 byte；另线程 MJPEG；另电流 697 mA，用例 88 个，同时耗时 204 ms 并回写 采样率。 围绕 权限范围 与 并发竞态，校准 pcnr65 留档 校验 0x0AE3，且功率 640 mW，缓冲 184 KB；并总线 SPI、端口 /dev/ttyACM0、芯片 ATmega328P 16 MHz；并温度 23 °C。 针对「迁移 diff 审查：双轨开关默认值 diff 审查」复核 权限范围：落地 pcnr65 给出 功率 464 mW / 采样率 152 Hz；另分辨率 x320 / 耗时 510 ms。
+盘点 pcnr65 锁定并发 17 通道；另偏移 0x0A05 | 缓冲 196 byte；另线程 MJPEG；另电流 697 mA，用例 88 个，同时耗时 204 ms 并回写采样率。围绕权限范围与并发竞态，校准 pcnr65 留档校验 0x0AE3，且功率 640 mW，缓冲 184 KB；并总线 SPI、端口 /dev/ttyACM0、芯片 ATmega328P 16 MHz；并温度 23 °C。针对「迁移 diff 审查：双轨开关默认值 diff 审查」复核权限范围：落地 pcnr65 给出功率 464 mW / 采样率 152 Hz；另分辨率 x320 / 耗时 510 ms。
 
-验收 pcnr65 检查时采样 掩码 0xC2DA，且帧率 10 fps，并发 5 通道，依赖 9 项，关联项 日志字段。 在日志字段步骤中，演练 pcnr65 先固定 样本 459 条，且漏报率 5 %，且掩码 0x1880；另行号 33 L，同时深度 4 级、偏移 0x0264 再登记 断言强度。 核对 pcnr65 将 依赖版本、迁移风险 与 偏移 0x0375；并总线 CAN，且版本 v3.3.9；并误差 10 ppm；帧率 51 fps、行号 323 L / 温度 88 °C 并列比对。
+验收 pcnr65 检查时采样掩码 0xC2DA，且帧率 10 fps，并发 5 通道，依赖 9 项，关联项日志字段。在日志字段步骤中，演练 pcnr65 先固定样本 459 条，且漏报率 5 %，且掩码 0x1880；另行号 33 L，同时深度 4 级、偏移 0x0264 再登记断言强度。核对 pcnr65 将依赖版本、迁移风险与偏移 0x0375；并总线 CAN，且版本 v3.3.9；并误差 10 ppm；帧率 51 fps、行号 323 L / 温度 88 °C 并列比对。
 
-固化 pcnr65 把「迁移 diff 审查：双轨开关默认值 diff 」的采样率拆为可复算项，其中 端口 :3000；电流 1519 mA、缓冲 142 byte，同时地址 0x40024AF0；种子 20754，且芯片 RP2040 133 MHz，且误报率 18 %。 针对权限范围场景，固化 pcnr65 复算 分辨率 x320；另校验 0x7ADB；并种子 60931；温度 90 °C，且步长 1400 byte，同时采样率 153 kHz。
+固化 pcnr65 把「迁移 diff 审查：双轨开关默认值 diff 」的采样率拆为可复算项，其中端口 :3000；电流 1519 mA、缓冲 142 byte，同时地址 0x40024AF0；种子 20754，且芯片 RP2040 133 MHz，且误报率 18 %。针对权限范围场景，固化 pcnr65 复算分辨率 x320；另校验 0x7ADB；并种子 60931；温度 90 °C，且步长 1400 byte，同时采样率 153 kHz。
 
 - 本页属于 D07 AI 辅助代码审查的迁移 diff 审查，审查对象为「双轨开关默认值 diff 审查」，记录号 D07-N010，样本 86 条（D07-N010 / 样本 54 / 阈值 58% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N010 / 样本 71 / 阈值 65% / 核验日期：2026-12-17）。
@@ -175,8 +174,8 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 
 ## 关联阅读（pcnr65）
 
-- R08 配套深化页：[r08-deepen-010-migration-diff-dual-run-toggle-diff.md](r08-deepen-010-migration-diff-dual-run-toggle-diff.md)
-- 同模块 R08 关联页（D07-N001）：[r08-001-refactor-diff-extract-behavior.md](r08-001-refactor-diff-extract-behavior.md)
+- 配套深化页：[r08-deepen-010-migration-diff-dual-run-toggle-diff.md](r08-deepen-010-migration-diff-dual-run-toggle-diff.md)
+- 同模块关联页（D07-N001）：[r08-001-refactor-diff-extract-behavior.md](r08-001-refactor-diff-extract-behavior.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pcnr65）
@@ -186,3 +185,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-dual-run-toggle-dif
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：迁移 diff 审查的HAL 移植 diff 的寄存器与引脚核对](./r08-009-migration-diff-hal-port-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：测试与保护网 diff 审查的特征测试 diff 的现状覆盖](./r08-011-test-diff-characterization-diff.md)

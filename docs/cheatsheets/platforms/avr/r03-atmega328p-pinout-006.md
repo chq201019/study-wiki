@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用（Arduino Uno R3 · R03-006）"
-description: "ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用（Arduino Uno R3）"
+description: "ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega328p"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Uno R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用（Arduino Uno R3 · R03-006）
+# ATmega328P 引脚映射速查表：SPI DMA 通道与引脚复用（Arduino Uno R3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI DMA 通道与引脚复用｜启动、调试与下载避让**：D2（PD2/INT0）、D3（PD3/INT1/OC2B/PWM） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 avr-objdump -d firmware.elf | grep -A15 __vector_1。
 7. **SPI DMA 通道与引脚复用｜四类总线交叉比对**：同页还需比对 I2C：TWI0（兼容 I2C，最高 400 kHz）；UART：USART0（同步/异步，RS485 需外接收发器）；CAN：无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；以免同一引脚被多总线/多外设占用。
 8. **SPI DMA 通道与引脚复用｜典型模块引脚选择**：SPI 移位寄存器 74HC595（D13/D11/D12）、超声波 HC-SR04（D9 TRIG / D10 ECHO） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI DMA 通道与引脚复用｜中断/DMA 引脚限制**：SPI.beginTransaction() 与 SPCR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI DMA 通道与引脚复用｜中断/DMA 引脚限制**：SPI.beginTransaction 与 SPCR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI DMA 通道与引脚复用｜封装/板卡差异**：同系列不同封装或板卡（Arduino Uno R3 等）排针引出不同；以板级原理图和 Microchip ATmega328P Datasheet DS40002061 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **SPI DMA 通道与引脚复用｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI DMA 通道与引脚复用｜来源与核验边界**：核验日期 2026-12-16；根据 Microchip ATmega328P Silicon Errata DS80000835 与 Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: SPI DMA 通道与引脚复用 | 适用: Arduino Uno R3 | SPI 主机模式 0，F_CPU/16 */
 #include <avr/io.h>
 void r03_spi_xfer(void) {
@@ -81,68 +79,68 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 ATmega328P 的「SPI DMA 通道与引脚复用」，先在实板或仿真中测试 D13（PB5/SCK/板载 LED），再对照 D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ATmega328P 的「SPI DMA 通道与引脚复用」，先在实板或仿真中测试 D13（PB5/SCK/板载 LED），再对照 D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - 多从机 CS 未独立控制导致数据冲突。
 - SPIF 未轮询/未读 SPSR 导致数据传输错位。
 - SS 引脚被设定为输入且被拉低导致主机模式失效（MODF）。
-- 复现边界：R03-006 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI DMA 通道与引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（Arduino Uno R3）：围绕「SPI DMA 通道与引脚复用」在 D13（PB5/SCK/板载 LED） 上搭建最小复验，记录 `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 的输出，并查验 `SPDR` 的读回值。
-- 任务 B：以 D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件） 作交叉查验，对照 `SPCR` 与 `SPI 移位寄存器 74HC595（D13/D11/D12）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件） 作交叉查验，对照 `SPCR` 与 `SPI 移位寄存器 74HC595（D13/D11/D12）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPIF 未轮询/未读 SPSR 导致数据传输错位」边界场景，按本篇定位步骤排查并用 `avr-size --format=avr --mcu=atmega328p firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ATmega328P | Arduino Uno R3
+#  复核命令单 | ATmega328P | Arduino Uno R3
 # 主题: SPI DMA 通道与引脚复用 | 总线: SPI | 焦点: D13（PB5/SCK/板载 LED）
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D11（PB3/OC2A/MOSI/PWM）；D13（PB5/SCK/板载 LED） | D13（PB5/SCK/板载 LED） / D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件） 复用与电平核对 | R03-006-P657 |
-| 寄存器与标志 | SPSR / SPCR | 示例地址 0x28；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-006-R824 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T470 |
-| 错误注入与恢复 | 多从机 CS 未独立控制导致数据冲突 | 轮询超时 14 ms；清标志后重试并记录波形 | R03-006-E217 |
-| 复核命令与证据 | `avr-size --format=avr --mcu=atmega328p firmware.elf` | Arduino Uno R3；保留日志/抓包/寄存器读回 | R03-006-C680 |
+| 本页引脚组合 | D11（PB3/OC2A/MOSI/PWM）；D13（PB5/SCK/板载 LED） | D13（PB5/SCK/板载 LED） / D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件） 复用与电平核对 | |
+| 寄存器与标志 | SPSR / SPCR | 示例地址 0x28；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | 多从机 CS 未独立控制导致数据冲突 | 轮询超时 14 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-size --format=avr --mcu=atmega328p firmware.elf` | Arduino Uno R3；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：D11（PB3/OC2A/MOSI/PWM） → SPSR → 多从机 CS 未独立控制导致数据冲突 → `avr-size --format=avr --mcu=atmega328p firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-atmega328p-spi-1520；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x01 0xA4 0x3E 0x60` | SPI 命令/回读字节比对 | R03-006-V033 |
-| V2 | `0x9F 0x2E 0xAD 0xD2 0xE9` | SPI 命令/回读字节比对 | R03-006-V383 |
-| V3 | `0x9F 0x70 0x07 0x50 0x86` | SPI 命令/回读字节比对 | R03-006-V016 |
-| V4 | `0x9F 0xAF 0x5D 0x2D 0x86` | SPI 命令/回读字节比对 | R03-006-V618 |
-| V5 | `0x9F 0x00 0xF5 0xA6 0xCD` | SPI 命令/回读字节比对 | R03-006-V543 |
-| V6 | `0x9F 0x14 0xA7 0xC9 0x4E` | SPI 命令/回读字节比对 | R03-006-V984 |
-| V7 | `0x9F 0x51 0x9D 0xD0 0xAF` | SPI 命令/回读字节比对 | R03-006-V447 |
-| V8 | `0x9F 0x3A 0x94 0xA8 0x20` | SPI 命令/回读字节比对 | R03-006-V981 |
+| V1 | `0x9F 0x01 0xA4 0x3E 0x60` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2E 0xAD 0xD2 0xE9` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x70 0x07 0x50 0x86` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xAF 0x5D 0x2D 0x86` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x00 0xF5 0xA6 0xCD` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x14 0xA7 0xC9 0x4E` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x51 0x9D 0xD0 0xAF` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x3A 0x94 0xA8 0x20` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x28; SPEED=200000; BITRATE=125k; SAMPLE=79; TIMEOUT_MS=14
-echo 'R03-006 spi atmega328p 893655'
+echo ' spi atmega328p 893655'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-006 spi atmega328p 893655'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-atmega328p-pinout-007.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-pinout-007.md)
+- [上一轮同类速查表](./r02-atmega328p-pinout-006.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚（Pro Mi](./r03-atmega328p-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：SPI Flash/存储启动占用引脚避让（Arduino](./r03-atmega328p-pinout-007.md)

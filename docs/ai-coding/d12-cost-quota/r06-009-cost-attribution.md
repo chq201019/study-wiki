@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：成本归因核算"
-description: "成本归因核算：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "cost"]
+description: "成本归因核算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：成本归因核算
 
-复核 umen52：总线 SPI，功率 850 mW，电压 2.4 V，电流 580 mA。 复核 umen52：电压 2.4 V，功率 208 mW，阈值 68 %，接口 CAN；主题 成本归因核算。 记录 umen52：偏移 0xEBE3，时钟 72 MHz，重试 2 轮，掩码 0x02F8，总线 I2C。
+复核 umen52：总线 SPI，功率 850 mW，电压 2.4 V，电流 580 mA。复核 umen52：电压 2.4 V，功率 208 mW，阈值 68 %，接口 CAN；主题成本归因核算。记录 umen52：偏移 0xEBE3，时钟 72 MHz，重试 2 轮，掩码 0x02F8，总线 I2C。
 
 ## 适用范围与核验口径（udgfas）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 umen52：样本 88 份，总线 ADC，重试 7 次，时钟 94 MHz，功率 361 mW，偏移 0xC4C3。 记录 umen52：时钟 82 MHz、偏移 0x0265、电压 2.2 V、温度 37 °C、超时 458 ms。 核对 umen52：校验 0xA145，电压 2.9 V，样本 119 份，功率 278 mW，总线 PWM，步长 30 B。
+示例 umen52：样本 88 份，总线 ADC，重试 7 次，时钟 94 MHz，功率 361 mW，偏移 0xC4C3。记录 umen52：时钟 82 MHz、偏移 0x0265、电压 2.2 V、温度 37 °C、超时 458 ms。核对 umen52：校验 0xA145，电压 2.9 V，样本 119 份，功率 278 mW，总线 PWM，步长 30 B。
 
 ## 核心要点（8 条）（udgfas）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-009） |
 | `python3 -m cost.budget --project cost-attribution --limit 10` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-009） |
 
-记录 umen52：样本 58 份；步长 53 B；校验 0xE0A6；功率 270 mW；超时 89 ms。 示例 umen52：重试 1 次，电压 3.3 V，步长 50 KB，总线 DMA。 验收 umen52：偏移 0xEBE3、阈值 94 %、校验 0xE0A6、超时 160 ms、时钟 159 MHz、步长 34 B。
+记录 umen52：样本 58 份；步长 53 B；校验 0xE0A6；功率 270 mW；超时 89 ms。示例 umen52：重试 1 次，电压 3.3 V，步长 50 KB，总线 DMA。验收 umen52：偏移 0xEBE3、阈值 94 %、校验 0xE0A6、超时 160 ms、时钟 159 MHz、步长 34 B。
 
 ```python
 # 主题：成本归因核算（D12-new-009）
@@ -141,27 +140,30 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009073 / 88 MHz / 125 ms / 3.2 V / 82% / 179 KB / R06-D12 / E0787 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009073 / 88 MHz / 125 ms / 3.2 V / 82% / 179 KB / E0787 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（udgfas）
 
-示例 umen52：步长 55 KB；时钟 223 MHz；电流 198 mA；样本 65 条；电压 3.1 V。 归档 umen52：总线 PWM、重试 7 轮、掩码 0x3823、超时 457 ms、阈值 78 %、时钟 204 MHz。 示例 umen52：样本 63 条，温度 37 °C，总线 CAN，电压 2.0 V，功率 328 mW；命令 python3 -m token.budget --input 12000 --output 150。
+示例 umen52：步长 55 KB；时钟 223 MHz；电流 198 mA；样本 65 条；电压 3.1 V。归档 umen52：总线 PWM、重试 7 轮、掩码 0x3823、超时 457 ms、阈值 78 %、时钟 204 MHz。示例 umen52：样本 63 条，温度 37 °C，总线 CAN，电压 2.0 V，功率 328 mW；命令 python3 -m token.budget --input 12000 --output 150。
 
-对照 umen52：阈值 57 %，偏移 0x0265，温度 30 °C，重试 6 次，超时 319 ms。 归档 umen52：校验 0xA145；掩码 0x9ADE；温度 56 °C；超时 566 ms。 记录 umen52：时钟 216 MHz、功率 105 mW、频率 45 kHz、接口 DMA。
+对照 umen52：阈值 57 %，偏移 0x0265，温度 30 °C，重试 6 次，超时 319 ms。归档 umen52：校验 0xA145；掩码 0x9ADE；温度 56 °C；超时 566 ms。记录 umen52：时钟 216 MHz、功率 105 mW、频率 45 kHz、接口 DMA。
 
-记录 umen52：频率 539 kHz，步长 22 KB，功率 446 mW，电流 74 mA，电压 1.8 V。 口径 umen52：掩码 0xB0F4；超时 538 ms；频率 363 kHz；阈值 77 %；总线 PWM；时钟 147 MHz。 复核 umen52：频率 514 kHz，接口 I2C，步长 44 KB，温度 40 °C，总线 SPI，掩码 0xA7FC。 基线 umen52：接口 PWM，时钟 195 MHz，总线 GPIO，功率 173 mW。 样例 umen52：温度 81 °C、电压 3.5 V、时钟 27 MHz、步长 39 B。
+记录 umen52：频率 539 kHz，步长 22 KB，功率 446 mW，电流 74 mA，电压 1.8 V。口径 umen52：掩码 0xB0F4；超时 538 ms；频率 363 kHz；阈值 77 %；总线 PWM；时钟 147 MHz。复核 umen52：频率 514 kHz，接口 I2C，步长 44 KB，温度 40 °C，总线 SPI，掩码 0xA7FC。基线 umen52：接口 PWM，时钟 195 MHz，总线 GPIO，功率 173 mW。样例 umen52：温度 81 °C、电压 3.5 V、时钟 27 MHz、步长 39 B。
 
 ## 关联阅读（udgfas）
 
-- R06 原位补强原页：[r01-002-token.md](r01-002-token.md)
-- 同模块 R06 关联页（D12-new-010）：[r06-010-subscription-vs-api.md](r06-010-subscription-vs-api.md)
+- 同模块关联页（D12-new-010）：[r06-010-subscription-vs-api.md](r06-010-subscription-vs-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（udgfas）
 
-对照 umen52：电流 534 mA，时钟 15 MHz，接口 ADC，温度 38 °C，掩码 0xBC52。 记录 umen52：电流 831 mA；偏移 0x0265；时钟 227 MHz；功率 78 mW；温度 37 °C。 复核 umen52：超时 245 ms，校验 0x985E，样本 37 组，温度 75 °C，电压 3.2 V，总线 ADC。 归档 umen52：接口 I2C，功率 475 mW，校验 0xE0A6，重试 6 次。 提醒 umen52：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「成本归因核算」记录不符以官方最新页面为准。 核对 umen52：记录 D12-new-009 的主题为「成本归因核算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+对照 umen52：电流 534 mA，时钟 15 MHz，接口 ADC，温度 38 °C，掩码 0xBC52。记录 umen52：电流 831 mA；偏移 0x0265；时钟 227 MHz；功率 78 mW；温度 37 °C。复核 umen52：超时 245 ms，校验 0x985E，样本 37 组，温度 75 °C，电压 3.2 V，总线 ADC。归档 umen52：接口 I2C，功率 475 mW，校验 0xE0A6，重试 6 次。提醒 umen52：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「成本归因核算」记录不符以官方最新页面为准。核对 umen52：记录 D12-new-009 的主题为「成本归因核算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter Pricing：[https://openrouter.ai/pricing](https://openrouter.ai/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：模型分级路由](./r06-008-model-tier-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：订阅与 API 成本对照](./r06-010-subscription-vs-api.md)

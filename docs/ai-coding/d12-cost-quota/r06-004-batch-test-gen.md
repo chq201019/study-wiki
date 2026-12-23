@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：批量测试生成编排"
-description: "批量测试生成编排：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "batch"]
+description: "批量测试生成编排：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "batch"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：批量测试生成编排
 
-验收 call85：电流 67 mA，掩码 0xD7BE，时钟 113 MHz，样本 25 份，超时 517 ms。 示例 call85：接口 GPIO；总线 GPIO；温度 37 °C；阈值 93 %；主题 批量测试生成编排。 跟踪 call85：重试 8 次，阈值 59 %，电压 3.6 V，校验 0x1EBD，偏移 0x5C15。
+验收 call85：电流 67 mA，掩码 0xD7BE，时钟 113 MHz，样本 25 份，超时 517 ms。示例 call85：接口 GPIO；总线 GPIO；温度 37 °C；阈值 93 %；主题批量测试生成编排。跟踪 call85：重试 8 次，阈值 59 %，电压 3.6 V，校验 0x1EBD，偏移 0x5C15。
 
 ## 适用范围与核验口径（owkirm）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 call85：频率 246 kHz；步长 57 B；样本 35 份；阈值 90 %；电流 602 mA；重试 6 次。 验收 call85：功率 781 mW，电流 511 mA，电压 2.2 V，步长 47 KB，频率 742 kHz，超时 150 ms。 样例 call85：校验 0x1DD7、电压 3.1 V、超时 209 ms、重试 8 轮。
+配置 call85：频率 246 kHz；步长 57 B；样本 35 份；阈值 90 %；电流 602 mA；重试 6 次。验收 call85：功率 781 mW，电流 511 mA，电压 2.2 V，步长 47 KB，频率 742 kHz，超时 150 ms。样例 call85：校验 0x1DD7、电压 3.1 V、超时 209 ms、重试 8 轮。
 
 ## 核心要点（8 条）（owkirm）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-004） |
 | `python3 -m cost.budget --project batch-test-gen --limit 10` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-004） |
 
-记录 call85：温度 57 °C，掩码 0xD7BE，功率 194 mW，电压 1.8 V，样本 81 条，总线 CAN。 示例 call85：超时 323 ms；时钟 55 MHz；功率 896 mW；温度 75 °C。 跟踪 call85：电压 2.8 V；功率 876 mW；总线 GPIO；频率 348 kHz。
+记录 call85：温度 57 °C，掩码 0xD7BE，功率 194 mW，电压 1.8 V，样本 81 条，总线 CAN。示例 call85：超时 323 ms；时钟 55 MHz；功率 896 mW；温度 75 °C。跟踪 call85：电压 2.8 V；功率 876 mW；总线 GPIO；频率 348 kHz。
 
 ```python
 # 主题：批量测试生成编排（D12-new-004）
@@ -141,27 +140,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020B8 / 32 MHz / 194 ms / 3.3 V / 60% / 248 KB / R06-D12 / E0415 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020B8 / 32 MHz / 194 ms / 3.3 V / 60% / 248 KB / E0415 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（owkirm）
 
-验收 call85：频率 99 kHz，步长 7 KB，样本 110 份，温度 71 °C，电流 708 mA。 归档 call85：校验 0x1DD7，频率 256 kHz，接口 SPI，电压 1.8 V，重试 8 次，步长 17 KB。 验收 call85：偏移 0x9872；总线 GPIO；时钟 32 MHz；电压 3.3 V；功率 220 mW；重试 7 次；命令 python3 -m token.budget --input 12000 --output 150。
+验收 call85：频率 99 kHz，步长 7 KB，样本 110 份，温度 71 °C，电流 708 mA。归档 call85：校验 0x1DD7，频率 256 kHz，接口 SPI，电压 1.8 V，重试 8 次，步长 17 KB。验收 call85：偏移 0x9872；总线 GPIO；时钟 32 MHz；电压 3.3 V；功率 220 mW；重试 7 次；命令 python3 -m token.budget --input 12000 --output 150。
 
-记录 call85：重试 3 轮；接口 DMA；电压 2.6 V；样本 104 条。 配置 call85：时钟 215 MHz；功率 234 mW；步长 20 B；电流 227 mA；阈值 88 %；超时 111 ms。 样例 call85：总线 I2C；掩码 0xD7BE；超时 435 ms；校验 0x1EBD；时钟 124 MHz。
+记录 call85：重试 3 轮；接口 DMA；电压 2.6 V；样本 104 条。配置 call85：时钟 215 MHz；功率 234 mW；步长 20 B；电流 227 mA；阈值 88 %；超时 111 ms。样例 call85：总线 I2C；掩码 0xD7BE；超时 435 ms；校验 0x1EBD；时钟 124 MHz。
 
-口径 call85：频率 591 kHz、电压 3.5 V、掩码 0x02AF、总线 GPIO、时钟 27 MHz、样本 65 份。 记录 call85：功率 164 mW；掩码 0xD7BE；电压 2.8 V；时钟 168 MHz；超时 278 ms。 跟踪 call85：偏移 0x9872，重试 6 轮，步长 33 B，样本 49 条，频率 786 kHz。 核对 call85：掩码 0x0484；接口 PWM；步长 34 B；电流 645 mA；功率 767 mW。 对照 call85：温度 56 °C，样本 95 条，超时 448 ms，校验 0x1EBD，偏移 0x5C15。
+口径 call85：频率 591 kHz、电压 3.5 V、掩码 0x02AF、总线 GPIO、时钟 27 MHz、样本 65 份。记录 call85：功率 164 mW；掩码 0xD7BE；电压 2.8 V；时钟 168 MHz；超时 278 ms。跟踪 call85：偏移 0x9872，重试 6 轮，步长 33 B，样本 49 条，频率 786 kHz。核对 call85：掩码 0x0484；接口 PWM；步长 34 B；电流 645 mA；功率 767 mW。对照 call85：温度 56 °C，样本 95 条，超时 448 ms，校验 0x1EBD，偏移 0x5C15。
 
 ## 关联阅读（owkirm）
 
-- R06 配套深化页：[r06-deepen-004-batch-test-gen.md](r06-deepen-004-batch-test-gen.md)
-- 同模块 R06 关联页（D12-new-001）：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
+- 配套深化页：[r06-deepen-004-batch-test-gen.md](r06-deepen-004-batch-test-gen.md)
+- 同模块关联页（D12-new-001）：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（owkirm）
 
-对照 call85：阈值 71 %、功率 834 mW、电流 161 mA、温度 69 °C、样本 111 份。 归档 call85：校验 0x1DD7、接口 UART、步长 10 B、频率 343 kHz、阈值 88 %、电流 598 mA。 复核 call85：步长 20 KB、接口 UART、电流 307 mA、温度 16 °C、偏移 0x5C15、重试 1 轮。 配置 call85：样本 32 组，频率 252 kHz，校验 0x5576，电流 712 mA。 提醒 call85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「批量测试生成编排」记录不符以官方最新页面为准。 核对 call85：记录 D12-new-004 的主题为「批量测试生成编排」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+对照 call85：阈值 71 %、功率 834 mW、电流 161 mA、温度 69 °C、样本 111 份。归档 call85：校验 0x1DD7、接口 UART、步长 10 B、频率 343 kHz、阈值 88 %、电流 598 mA。复核 call85：步长 20 KB、接口 UART、电流 307 mA、温度 16 °C、偏移 0x5C15、重试 1 轮。配置 call85：样本 32 组，频率 252 kHz，校验 0x5576，电流 712 mA。提醒 call85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「批量测试生成编排」记录不符以官方最新页面为准。核对 call85：记录 D12-new-004 的主题为「批量测试生成编排」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter Pricing：[https://openrouter.ai/pricing](https://openrouter.ai/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：提示缓存复用](./r06-003-prompt-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：预算告警与熔断](./r06-005-budget-alarm.md)

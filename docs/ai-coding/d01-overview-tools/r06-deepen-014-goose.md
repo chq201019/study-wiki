@@ -1,12 +1,10 @@
 ---
 title: "深化：Goose 的测试门禁、失败回退与许可核验"
-description: "Goose 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "goose", "deepen"]
+description: "Goose 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "goose"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-014-goose.md"
 fact_card: true
 official_page: "https://block.github.io/goose/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Goose 的测试门禁、失败回退与许可核验
+# Goose 的测试门禁、失败回退与许可核验
 
-记录 rkpk03：温度 44 °C；校验 0xC132；功率 527 mW；总线 PWM；电流 435 mA；偏移 0xCE36。 口径 rkpk03：阈值 87 %，总线 I2C，电流 519 mA，时钟 52 MHz；主题 Goose 的测试门禁、失败回退与许可核验。 验收 rkpk03：频率 366 kHz、步长 54 B、总线 DMA、电流 669 mA。
+记录 rkpk03：温度 44 °C；校验 0xC132；功率 527 mW；总线 PWM；电流 435 mA；偏移 0xCE36。口径 rkpk03：阈值 87 %，总线 I2C，电流 519 mA，时钟 52 MHz；主题 Goose 的测试门禁、失败回退与许可核验。验收 rkpk03：频率 366 kHz、步长 54 B、总线 DMA、电流 669 mA。
 
 ## 适用范围与核验口径（pmhbnn）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 rkpk03：电流 295 mA、校验 0xC132、时钟 49 MHz、偏移 0xF059、温度 84 °C。 对照 rkpk03：总线 CAN；步长 51 B；时钟 225 MHz；接口 SPI。 示例 rkpk03：超时 179 ms；阈值 76 %；接口 DMA；温度 66 °C；总线 ADC。
+复核 rkpk03：电流 295 mA、校验 0xC132、时钟 49 MHz、偏移 0xF059、温度 84 °C。对照 rkpk03：总线 CAN；步长 51 B；时钟 225 MHz；接口 SPI。示例 rkpk03：超时 179 ms；阈值 76 %；接口 DMA；温度 66 °C；总线 ADC。
 
 ## 核心要点（8 条）（pmhbnn）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（GPIO / 81 ms / 核验日期：2026-12-17）（D01-deepen-014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（GPIO / 81 ms / 核验日期：2026-12-17）（D01-deepen-014）
 2. 非交互调用可用于 CI 与批量修复：`goose run --non-interactive --timeout 144`，需设置最大轮数与超时避免失控（SPI / 88 ms / 核验日期：2026-12-17）（D01-deepen-014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 95 ms / 核验日期：2026-12-17）（D01-deepen-014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 102 ms / 核验日期：2026-12-17）（D01-deepen-014）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-014） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-014） |
 
-示例 rkpk03：温度 45 °C；超时 528 ms；重试 5 轮；电压 2.7 V。 样例 rkpk03：电压 1.9 V、超时 198 ms、阈值 79 %、偏移 0xF059、总线 CAN。 验收 rkpk03：接口 UART，校验 0xC132，功率 338 mW，温度 87 °C，掩码 0x8CEB，时钟 183 MHz。
+示例 rkpk03：温度 45 °C；超时 528 ms；重试 5 轮；电压 2.7 V。样例 rkpk03：电压 1.9 V、超时 198 ms、阈值 79 %、偏移 0xF059、总线 CAN。验收 rkpk03：接口 UART，校验 0xC132，功率 338 mW，温度 87 °C，掩码 0x8CEB，时钟 183 MHz。
 
 ```yaml
 model: provider/model-id
@@ -152,31 +150,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000401E / 48 MHz / 40 ms / 3.1 V / 80% / 94 KB / R06-D01 / E0260 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000401E / 48 MHz / 40 ms / 3.1 V / 80% / 94 KB / E0260 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pmhbnn）
 
-记录 rkpk03：接口 PWM；电流 379 mA；超时 81 ms；校验 0xA81B；电压 2.9 V。 记录 rkpk03：掩码 0x2B13；样本 96 组；接口 UART；电压 2.0 V；总线 I2C。 示例 rkpk03：时钟 215 MHz、样本 43 份、偏移 0xF592、校验 0xA81B、阈值 87 %；命令 goose --version。
+记录 rkpk03：接口 PWM；电流 379 mA；超时 81 ms；校验 0xA81B；电压 2.9 V。记录 rkpk03：掩码 0x2B13；样本 96 组；接口 UART；电压 2.0 V；总线 I2C。示例 rkpk03：时钟 215 MHz、样本 43 份、偏移 0xF592、校验 0xA81B、阈值 87 %；命令 goose --version。
 
-对照 rkpk03：频率 134 kHz；校验 0xC132；总线 SPI；接口 GPIO；步长 17 B。 验收 rkpk03：阈值 89 %；步长 21 KB；总线 DMA；温度 45 °C；超时 260 ms；接口 ADC。 基线 rkpk03：样本 106 组；电流 587 mA；掩码 0xD097；时钟 192 MHz；电压 2.6 V。
+对照 rkpk03：频率 134 kHz；校验 0xC132；总线 SPI；接口 GPIO；步长 17 B。验收 rkpk03：阈值 89 %；步长 21 KB；总线 DMA；温度 45 °C；超时 260 ms；接口 ADC。基线 rkpk03：样本 106 组；电流 587 mA；掩码 0xD097；时钟 192 MHz；电压 2.6 V。
 
-跟踪 rkpk03：接口 SPI；功率 167 mW；阈值 85 %；温度 78 °C；重试 5 次；步长 29 B。 样例 rkpk03：总线 GPIO，电流 617 mA，频率 534 kHz，步长 15 B，校验 0xF5A9，重试 4 轮。 核对 rkpk03：重试 2 轮；接口 PWM；频率 117 kHz；功率 90 mW。 口径 rkpk03：时钟 195 MHz；重试 7 轮；步长 29 KB；超时 563 ms；电流 185 mA；总线 ADC。 归档 rkpk03：接口 SPI；步长 20 B；校验 0x93A9；电压 2.9 V。
+跟踪 rkpk03：接口 SPI；功率 167 mW；阈值 85 %；温度 78 °C；重试 5 次；步长 29 B。样例 rkpk03：总线 GPIO，电流 617 mA，频率 534 kHz，步长 15 B，校验 0xF5A9，重试 4 轮。核对 rkpk03：重试 2 轮；接口 PWM；频率 117 kHz；功率 90 mW。口径 rkpk03：时钟 195 MHz；重试 7 轮；步长 29 KB；超时 563 ms；电流 185 mA；总线 ADC。归档 rkpk03：接口 SPI；步长 20 B；校验 0x93A9；电压 2.9 V。
 
 ## 关联阅读（pmhbnn）
 
-- R06 基础页：[r06-014-goose.md](r06-014-goose.md)
-- 同模块 R06 关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 基础页：[r06-014-goose.md](r06-014-goose.md)
+- 同模块关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 toj33：样本 65 条，阈值 80%，超时 219 ms，校验 0x01C3，I2C 总线 36 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 toj33：样本 14 条，阈值 62%，超时 427 ms，校验 0x041C，DMA 总线 150 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 toj33：样本 19 条，阈值 77%，超时 72 ms，校验 0x0860，ADC 总线 33 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 toj33：样本 80 条，阈值 61%，超时 343 ms，校验 0x0999，CAN 总线 214 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 toj33：样本 63 条，阈值 63%，超时 418 ms，校验 0x0A6C，GPIO 总线 82 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 toj33：样本 57 条，阈值 68%，超时 69 ms，校验 0x0F4A，SPI 总线 21 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 toj33：样本 65 条，阈值 80%，超时 219 ms，校验 0x01C3，I2C 总线 36 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 toj33：样本 14 条，阈值 62%，超时 427 ms，校验 0x041C，DMA 总线 150 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 toj33：样本 19 条，阈值 77%，超时 72 ms，校验 0x0860，ADC 总线 33 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 toj33：样本 80 条，阈值 61%，超时 343 ms，校验 0x0999，CAN 总线 214 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 toj33：样本 63 条，阈值 63%，超时 418 ms，校验 0x0A6C，GPIO 总线 82 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 toj33：样本 57 条，阈值 68%，超时 69 ms，校验 0x0F4A，SPI 总线 21 MHz，主题 Goose 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（pmhbnn）
 
-跟踪 rkpk03：电压 3.1 V，接口 UART，阈值 61 %，温度 60 °C。 核对 rkpk03：样本 109 组、掩码 0xE800、频率 595 kHz、温度 56 °C。 复核 rkpk03：样本 97 份，温度 74 °C，偏移 0xF592，电压 2.2 V，频率 657 kHz。 验收 rkpk03：超时 455 ms，频率 159 kHz，总线 I2C，掩码 0x0DD1。 提醒 rkpk03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 rkpk03：记录 D01-deepen-014 的主题为「Goose 的测试门禁、失败回退与许可核验」，命令 goose --version 的退出码与原始输出需一并归档。
+跟踪 rkpk03：电压 3.1 V，接口 UART，阈值 61 %，温度 60 °C。核对 rkpk03：样本 109 组、掩码 0xE800、频率 595 kHz、温度 56 °C。复核 rkpk03：样本 97 份，温度 74 °C，偏移 0xF592，电压 2.2 V，频率 657 kHz。验收 rkpk03：超时 455 ms，频率 159 kHz，总线 I2C，掩码 0x0DD1。提醒 rkpk03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 rkpk03：记录 D01-deepen-014 的主题为「Goose 的测试门禁、失败回退与许可核验」，命令 goose --version 的退出码与原始输出需一并归档。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Qwen Code 的测试门禁、失败回退与许可核验](./r06-deepen-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenHands 的测试门禁、失败回退与许可核验](./r06-deepen-015-openhands.md)

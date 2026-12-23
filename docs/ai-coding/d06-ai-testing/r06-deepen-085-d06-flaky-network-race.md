@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·网络竞态 的 AI 生成测试审查与失败修复——工厂不确定"
-description: "测试数据、夹具与测试替身·网络竞态 的测试审查与失败修复（工厂不确定）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·网络竞态的 AI 生成测试审查与失败修复——工厂不确定"
+description: "测试数据、夹具与测试替身·网络竞态的测试审查与失败修复（工厂不确定）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-085-d06-flaky-network-race.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest --setup-show"
@@ -20,9 +18,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·网络竞态 的 AI 生成测试审查与失败修复——工厂不确定
+# 测试数据、夹具与测试替身·网络竞态的 AI 生成测试审查与失败修复——工厂不确定
 
-归档 lzsp87：重试 8 轮；功率 459 mW；电压 2.2 V；温度 53 °C；步长 32 KB；电流 594 mA。 跟踪 lzsp87：偏移 0x5F2C、阈值 67 %、频率 706 kHz、样本 115 份、功率 190 mW、重试 8 次；主题 测试数据、夹具与测试替身·网络竞态 的测试审查与失败修复工厂不确定。 示例 lzsp87：功率 157 mW，电压 2.8 V，时钟 41 MHz，步长 26 B。
+归档 lzsp87：重试 8 轮；功率 459 mW；电压 2.2 V；温度 53 °C；步长 32 KB；电流 594 mA。跟踪 lzsp87：偏移 0x5F2C、阈值 67 %、频率 706 kHz、样本 115 份、功率 190 mW、重试 8 次；主题测试数据、夹具与测试替身·网络竞态的测试审查与失败修复工厂不确定。示例 lzsp87：功率 157 mW，电压 2.8 V，时钟 41 MHz，步长 26 B。
 
 ## 适用范围与核验口径（akzkza）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 lzsp87：总线 CAN；样本 38 份；接口 SPI；校验 0x1689。 归档 lzsp87：掩码 0x32FA，功率 561 mW，总线 SPI，校验 0x1689。 基线 lzsp87：功率 626 mW，掩码 0x7406，阈值 94 %，温度 85 °C，步长 13 B。
+样例 lzsp87：总线 CAN；样本 38 份；接口 SPI；校验 0x1689。归档 lzsp87：掩码 0x32FA，功率 561 mW，总线 SPI，校验 0x1689。基线 lzsp87：功率 626 mW，掩码 0x7406，阈值 94 %，温度 85 °C，步长 13 B。
 
 ## 核心要点（8 条）（akzkza）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-085） |
 | `pytest -q -k network_race --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-085） |
 
-示例 lzsp87：电流 106 mA、样本 12 条、重试 5 轮、掩码 0xDE5F、超时 205 ms、偏移 0x2E9D。 样例 lzsp87：校验 0x611F；时钟 10 MHz；偏移 0x2DD9；步长 9 KB。 跟踪 lzsp87：偏移 0x5F2C，样本 61 份，掩码 0x2220，温度 17 °C，步长 47 B。
+示例 lzsp87：电流 106 mA、样本 12 条、重试 5 轮、掩码 0xDE5F、超时 205 ms、偏移 0x2E9D。样例 lzsp87：校验 0x611F；时钟 10 MHz；偏移 0x2DD9；步长 9 KB。跟踪 lzsp87：偏移 0x5F2C，样本 61 份，掩码 0x2220，温度 17 °C，步长 47 B。
 
 ```python
 # AI 生成测试审查与修复（网络竞态，问题：工厂不确定）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=79%, record=D06-deepen-085"
 
 ## 可核验事实清单（10 条）（akzkza）
 
-- **事实 1：** 记录 D06-deepen-085：网络竞态 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x0B6E / 9 ms / 2.9 V / DMA / E0111 / 核验日期：2026-12-17）（D06-deepen-085）
+- **事实 1：** 记录 D06-deepen-085：网络竞态使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x0B6E / 9 ms / 2.9 V / DMA / E0111 / 核验日期：2026-12-17）（D06-deepen-085）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「网络竞态」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AD9 / 22 ms / 3.0 V / DMA / E0114 / 核验日期：2026-12-17）（D06-deepen-085）
 - **事实 3：** 失败模式：AI 生成测试出现「工厂不确定」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x056E / 35 ms / 3.1 V / DMA / E0117 / 核验日期：2026-12-17）（D06-deepen-085）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0BAB / 48 ms / 3.2 V / GPIO / E0120 / 核验日期：2026-12-17）（D06-deepen-085）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=79%, record=D06-deepen-085"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000707A / 72 MHz / 132 ms / 3.4 V / 66% / 186 KB / R06-D06 / E0631 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000707A / 72 MHz / 132 ms / 3.4 V / 66% / 186 KB / E0631 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（akzkza）
 
-配置 lzsp87：总线 SPI，步长 28 B，超时 284 ms，温度 54 °C，频率 27 kHz，校验 0x8EB4。 基线 lzsp87：功率 824 mW，校验 0xC7EC，步长 5 KB，频率 654 kHz。 样例 lzsp87：时钟 42 MHz；频率 715 kHz；校验 0xB1DE；重试 8 次；命令 pytest --setup-show。
+配置 lzsp87：总线 SPI，步长 28 B，超时 284 ms，温度 54 °C，频率 27 kHz，校验 0x8EB4。基线 lzsp87：功率 824 mW，校验 0xC7EC，步长 5 KB，频率 654 kHz。样例 lzsp87：时钟 42 MHz；频率 715 kHz；校验 0xB1DE；重试 8 次；命令 pytest --setup-show。
 
-基线 lzsp87：总线 UART；重试 3 次；接口 DMA；电流 247 mA；超时 209 ms。 复核 lzsp87：电压 2.8 V；总线 CAN；电流 289 mA；超时 427 ms；重试 8 次。 配置 lzsp87：电流 165 mA；接口 UART；校验 0xB1DE；偏移 0xBBFF；时钟 183 MHz。
+基线 lzsp87：总线 UART；重试 3 次；接口 DMA；电流 247 mA；超时 209 ms。复核 lzsp87：电压 2.8 V；总线 CAN；电流 289 mA；超时 427 ms；重试 8 次。配置 lzsp87：电流 165 mA；接口 UART；校验 0xB1DE；偏移 0xBBFF；时钟 183 MHz。
 
-样例 lzsp87：功率 171 mW；偏移 0xB2D8；步长 45 B；校验 0x1689。 对照 lzsp87：样本 90 条，电压 2.7 V，阈值 79 %，步长 38 KB。 配置 lzsp87：超时 238 ms、温度 85 °C、样本 115 条、阈值 66 %、电流 140 mA、步长 54 KB。 示例 lzsp87：重试 1 次、样本 92 条、电流 342 mA、功率 569 mW、步长 60 KB。 配置 lzsp87：电压 2.0 V、温度 39 °C、掩码 0x2220、阈值 91 %、时钟 83 MHz、重试 5 次。
+样例 lzsp87：功率 171 mW；偏移 0xB2D8；步长 45 B；校验 0x1689。对照 lzsp87：样本 90 条，电压 2.7 V，阈值 79 %，步长 38 KB。配置 lzsp87：超时 238 ms、温度 85 °C、样本 115 条、阈值 66 %、电流 140 mA、步长 54 KB。示例 lzsp87：重试 1 次、样本 92 条、电流 342 mA、功率 569 mW、步长 60 KB。配置 lzsp87：电压 2.0 V、温度 39 °C、掩码 0x2220、阈值 91 %、时钟 83 MHz、重试 5 次。
 
 ## 关联阅读（akzkza）
 
-- R06 基础页：[r06-085-d06-flaky-network-race.md](r06-085-d06-flaky-network-race.md)
-- 同模块 R06 关联页（D06-new-001）：[r06-001-d06-unit-ring-buffer.md](r06-001-d06-unit-ring-buffer.md)
+- 基础页：[r06-085-d06-flaky-network-race.md](r06-085-d06-flaky-network-race.md)
+- 同模块关联页（D06-new-001）：[r06-001-d06-unit-ring-buffer.md](r06-001-d06-unit-ring-buffer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（akzkza）
 
-记录 lzsp87：阈值 71 %；时钟 70 MHz；样本 30 条；电压 3.6 V。 归档 lzsp87：电压 2.7 V；重试 5 次；总线 DMA；接口 UART；温度 21 °C；时钟 137 MHz。 示例 lzsp87：接口 DMA，温度 59 °C，电压 2.9 V，样本 30 份。 口径 lzsp87：温度 83 °C，步长 39 B，电压 3.0 V，总线 DMA，阈值 71 %，频率 645 kHz。 提醒 lzsp87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·网络竞态 的测试审查与失败修复工厂不确定」记录不符以官方最新页面为准。 核对 lzsp87：记录 D06-deepen-085 的主题为「测试数据、夹具与测试替身·网络竞态 的测试审查与失败修复工厂不确定」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
+记录 lzsp87：阈值 71 %；时钟 70 MHz；样本 30 条；电压 3.6 V。归档 lzsp87：电压 2.7 V；重试 5 次；总线 DMA；接口 UART；温度 21 °C；时钟 137 MHz。示例 lzsp87：接口 DMA，温度 59 °C，电压 2.9 V，样本 30 份。口径 lzsp87：温度 83 °C，步长 39 B，电压 3.0 V，总线 DMA，阈值 71 %，频率 645 kHz。提醒 lzsp87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·网络竞态的测试审查与失败修复工厂不确定」记录不符以官方最新页面为准。核对 lzsp87：记录 D06-deepen-085 的主题为「测试数据、夹具与测试替身·网络竞态的测试审查与失败修复工厂不确定」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·临时目录的 AI 生成测试审查与失败修复——快照未归一化](./r06-deepen-084-d06-flaky-temp-dir.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·执行顺序依赖的 AI 生成测试审查与失败修复——全局单例残留](./r06-deepen-086-d06-flaky-order-dependency.md)

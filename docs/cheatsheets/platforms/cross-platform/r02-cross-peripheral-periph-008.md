@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ STM32F1 · R02-008）"
-description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ STM32F1）"
+description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-peripheral"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32F1 / ESP32 classic ↔ STM32F1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ STM32F1 · R02-008）
+# 跨平台外设/寄存器对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32 classic ↔ STM32F1）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：GPIO_INTR_POSEDGE 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **ADC/比较器触发与采样寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F1；HardFault_Handler（未对齐访问/非法内存访问/栈溢出） 是「ADC/比较器触发与采样寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：使用 idf.py --version、idf.py set-target esp32 或调试器读回 AVR DDRx/PORTx/PINx 与外设状态寄存器；结合 GPIO34（仅输入 ADC1_CH6） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性复核 · ADC/比较器触发与采样寄存器**：本表为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 等目标寄存器逐项测试。
+11. **迁移与兼容性复核 · ADC/比较器触发与采样寄存器**：本表为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 等目标寄存器逐项测试。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；参照 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ STM32F1 · R02-008
+// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ STM32F1 · 
 // 主题: ADC/比较器触发与采样寄存器 | 焦点: AVR DDRx/PORTx/PINx
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -91,7 +89,7 @@ void r02_pwm_init(void) {
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · R02-008
+/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · 
  * 主题: ADC/比较器触发与采样寄存器 | 焦点: AVR DDRx/PORTx/PINx */
 #include "stm32f1xx_hal.h"
 void r02_pwm_init(void) {
@@ -108,7 +106,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic ↔ STM32F1（ESP32 classic ↔ STM32F1）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 AVR DDRx/PORTx/PINx 与 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL，再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic ↔ STM32F1（ESP32 classic ↔ STM32F1）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 AVR DDRx/PORTx/PINx 与 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL，再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -122,21 +120,21 @@ void r02_pwm_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；迁移前先比对本表「ADC/比较器触发与采样寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32F1）：围绕「ADC/比较器触发与采样寄存器」在 AVR DDRx/PORTx/PINx 上搭建最小测试，记录 `idf.py size-components` 的输出，并比对 `STM32F1：GPIOA_BSRR` 的读回值。
-- 任务 B：以 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 作交叉排查，对照 `TIM1_CR1` 与 `GPIO_INTR_HIGH_LEVEL` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 作交叉排查，对照 `TIM1_CR1` 与 `GPIO_INTR_HIGH_LEVEL` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 偏差）」边界场景，按本篇定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
+#  复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
 # 主题: ADC/比较器触发与采样寄存器 | 焦点: AVR DDRx/PORTx/PINx
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -155,4 +153,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-peripheral-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-periph-001.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平](./r02-cross-peripheral-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出](./r02-cross-peripheral-pinout-001.md)

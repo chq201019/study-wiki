@@ -1,15 +1,13 @@
 ---
-title: "STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC89C58RD+ · R01-002）"
-description: "STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时；适用 STC89C58RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC89C58RD+）"
+description: "STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时；适用 STC89C58RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C58RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC89C58RD+ · R01-002）
+# STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC89C58RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC89C58RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C58RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **安全/量产配置与回归归档**：源（STC8）STC8：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0；目标（STM32F1）STM32F1：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容；迁移动作/验收：对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明。
 2. **工具链构建** — STC8 侧：STC8：`UV4 -b project.uvproj -o build_log.txt`；STM32F1 侧：STM32F1：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；从 STC8 迁到 STM32F1 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 3. **错误码与诊断**：源（STC8）STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；目标（STM32F1）STM32F1 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
-4. **GPIO 与外设 API** — STC8 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；STM32F1 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 STC8 迁到 STM32F1 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+4. **GPIO 与外设 API** — STC8 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；STM32F1 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；从 STC8 迁到 STM32F1 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 5. **中断优先级与实时性**：源（STC8）STC8 中断/RTOS：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0；目标（STM32F1）STM32F1 中断/RTOS：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容；迁移动作/验收：重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位。
 6. **存储与配置迁移** — STC8 侧：STC8：8–64 KB Flash，1–8 KB SRAM，EEPROM/IAP 按型号；STM32F1 侧：STM32F1：64–512 KB Flash，20–64 KB SRAM（按型号）；从 STC8 迁到 STM32F1 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 7. **RTC/低功耗时钟**：源（STC8）STC8：8051 1T 架构，最高 45 MHz（STC8H）；部分型号带硬件 USB；目标（STM32F1）STM32F1：Cortex-M3 72 MHz；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
@@ -55,7 +53,7 @@ sources:
 | 安全/量产配置与回归归档 | STC8：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 | STM32F1：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 | 对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明 |
 | 工具链构建 | STC8：'UV4 -b project.uvproj -o build_log.txt' | STM32F1：'arm-none-eabi-gcc --version && arm-none-eabi-size --version' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | 错误码与诊断 | STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动 | STM32F1 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
-| GPIO 与外设 API | Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
+| GPIO 与外设 API | Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
 | 中断优先级与实时性 | STC8 中断/RTOS：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 | STM32F1 中断/RTOS：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 | 重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位 |
 | 存储与配置迁移 | STC8：8–64 KB Flash，1–8 KB SRAM，EEPROM/IAP 按型号 | STM32F1：64–512 KB Flash，20–64 KB SRAM（按型号） | 迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份 |
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc89-porting-003](./r01-stc89-porting-003.md)
+
+---
+
+**上一篇**：[STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射（STC89C](./r01-stc89-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 移植/验证速查表：从经典 8051 迁到 STC89：UART/I2C/SPI 外](./r01-stc89-porting-003.md)

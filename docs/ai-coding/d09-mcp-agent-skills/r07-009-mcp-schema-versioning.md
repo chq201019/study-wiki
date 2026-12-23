@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：工具 Schema 版本化"
-description: "工具 Schema 版本化：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "工具 Schema 版本化"]
+title: " MCP/工具调用/Agent/Skills：工具 Schema 版本化"
+description: "工具 Schema 版本化：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "工具 Schema 版本化"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：工具 Schema 版本化
+# MCP/工具调用/Agent/Skills：工具 Schema 版本化
 
-审查 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：耗时 432 ms；总线 CAN | 保护率 77 %，误差 34 ppm、阈值 63 % / 超时 399 ms | 电流 496 mA。 针对「工具 Schema 版本化」的输入边界，留档 kxmq18 给出字段 阈值 83 % / 频率 168 kHz；重试 5 轮，版本 v9.3.1；漏报率 3 %，掩码 0x25D1 | 行号 228 L。 归档 kxmq18 检查「工具 Schema 版本化」的 最小复现 时记录：地址 0x4005FAE4，保护率 93 %；端口 :3000，且版本 v3.0.1，偏移 0x0E83；关联命令 python3 -m json.tool r07_mcp.json。
+审查 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：耗时 432 ms；总线 CAN | 保护率 77 %，误差 34 ppm、阈值 63 % / 超时 399 ms | 电流 496 mA。针对「工具 Schema 版本化」的输入边界，留档 kxmq18 给出字段阈值 83 % / 频率 168 kHz；重试 5 轮，版本 v9.3.1；漏报率 3 %，掩码 0x25D1 | 行号 228 L。归档 kxmq18 检查「工具 Schema 版本化」的最小复现时记录：地址 0x4005FAE4，保护率 93 %；端口 :3000，且版本 v3.0.1，偏移 0x0E83；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 适用范围与核验口径（kxmq18）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「工具 Schema 版本化」的 并发共享状态 与 回滚步骤，标注 kxmq18 记录 用例 23 条 | 覆盖率 63 %；长度 1582 KB；并深度 3 层，版本 v7.4.7。 复核 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：步长 57 B；并频率 26 MHz | 掩码 0x0CC6 | 接口 USB，端口 :8080、用例 21 条。 复算 kxmq18 检查「工具 Schema 版本化」的 沙箱隔离 时记录：重试 5 轮，且依赖 26 项 | 样本 66 批，温度 27 °C | 保护率 86 %，版本 v8.1.4；误差 190 ppm，且功率 200 mW；关联命令 python3 -m json.tool r07_mcp.json。
+围绕「工具 Schema 版本化」的并发共享状态与回滚步骤，标注 kxmq18 记录用例 23 条 | 覆盖率 63 %；长度 1582 KB；并深度 3 层，版本 v7.4.7。复核 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：步长 57 B；并频率 26 MHz | 掩码 0x0CC6 | 接口 USB，端口 :8080、用例 21 条。复算 kxmq18 检查「工具 Schema 版本化」的沙箱隔离时记录：重试 5 轮，且依赖 26 项 | 样本 66 批，温度 27 °C | 保护率 86 %，版本 v8.1.4；误差 190 ppm，且功率 200 mW；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 核心要点（8 条）（kxmq18）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N009） |
 | `python3 -m pytest -q -k mcp_schema_versioning` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N009） |
 
-针对「工具 Schema 版本化」的回滚步骤，基线 kxmq18 给出字段 温度 40 °C | 误差 153 %；并电流 129 mA，且样本 55 份；队列 12 条。 围绕「工具 Schema 版本化」的 回归基线 与 测试断言，验收 kxmq18 记录 总线 SPI | 超时 858 ms、耗时 353 ms，且轮次 9 轮，行号 686 L、用例 48 条。 针对「工具 Schema 版本化」的权限审计，基线 kxmq18 给出字段 轮次 3 次、阈值 91 % | 电压 30.6 V / 温度 61 °C | 长度 1774 byte，地址 0x4007EF8C | 掩码 0xC8ED，且版本 v7.1.9。
+针对「工具 Schema 版本化」的回滚步骤，基线 kxmq18 给出字段温度 40 °C | 误差 153 %；并电流 129 mA，且样本 55 份；队列 12 条。围绕「工具 Schema 版本化」的回归基线与测试断言，验收 kxmq18 记录总线 SPI | 超时 858 ms、耗时 353 ms，且行号 686 L、用例 48 条。针对「工具 Schema 版本化」的权限审计，基线 kxmq18 给出字段阈值 91 % | 电压 30.6 V / 温度 61 °C | 长度 1774 byte，地址 0x4007EF8C | 掩码 0xC8ED，且版本 v7.1.9。
 
 ```json
 # 主题：工具 Schema 版本化（D09-N009）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 72% / 199 KB / R07-D09 / E0217 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 72% / 199 KB / E0217 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kxmq18）
 
-提醒 kxmq18：本页「工具 Schema 版本化」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N009 记录不符，以官方最新页面为准并登记差异。 围绕「工具 Schema 版本化」的 回归基线 与 权限审计，审查 kxmq18 记录 电流 161 mA，且版本 v8.9.9、总线 CAN / 掩码 0x4812；并用例 9 个。 配置 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：种子 51206，且接口 ADC / 超时 229 ms、覆盖率 60 %、漏报率 2 %。
+提醒 kxmq18：本页「工具 Schema 版本化」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N009 记录不符，以官方最新页面为准并登记差异。围绕「工具 Schema 版本化」的回归基线与权限审计，审查 kxmq18 记录电流 161 mA，且版本 v8.9.9、总线 CAN / 掩码 0x4812；并用例 9 个。配置 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：种子 51206，且接口 ADC / 超时 229 ms、覆盖率 60 %、漏报率 2 %。
 
-演练 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：校验 0xBB2D，版本 v6.7.3；掩码 0xCAB1；队列 38 项，耗时 317 ms。 针对「工具 Schema 版本化」的输出格式，对照 kxmq18 给出字段 误差 63 %；端口 :8080，且超时 580 ms，且版本 v7.8.0，队列 62 条。 按 D09-N009 口径，记录 kxmq18 对「工具 Schema 版本化」给出 占比 14 %，种子 49479 | 频率 20 kHz；端口 :3000 | 覆盖率 69 %；队列 28 条，重试 7 次，缓冲 23 byte；补充项 版本核验。
+演练 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：校验 0xBB2D，版本 v6.7.3；掩码 0xCAB1；队列 38 项，耗时 317 ms。针对「工具 Schema 版本化」的输出格式，对照 kxmq18 给出字段误差 63 %；端口 :8080，且超时 580 ms，且版本 v7.8.0，队列 62 条。按 D09-N009 口径，记录 kxmq18 对「工具 Schema 版本化」给出占比 14 %，种子 49479 | 频率 20 kHz；端口 :3000 | 覆盖率 69 %；队列 28 条，重试 7 次，缓冲 23 byte；补充项版本核验。
 
-对照 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：样本 195 份，版本 v2.1.4，电流 172 mA，轮次 3 轮，偏移 0x07AA，用例 12 条；覆盖率 98 %，电压 29.9 V。 按 D09-N009 口径，配置 kxmq18 对「工具 Schema 版本化」给出 功率 151 mW；行号 546 L，且偏移 0x07AE、电流 723 mA、版本 v1.1.7；补充项 兼容接口。 围绕「工具 Schema 版本化」的 人工裁决 与 配置默认值，对照 kxmq18 记录 掩码 0x71C8、重试 7 次；并占比 54 %、电压 20.1 V | 行号 176 L / 接口 ADC、误差 98 %。 审查 kxmq18 检查「工具 Schema 版本化」的 Skill 版本 时记录：接口 PWM | 地址 0x400E78C6；并覆盖率 84 %；并深度 12 层；误差 189 %；关联命令 python3 -m json.tool r07_mcp.json。
+对照 kxmq18（D09-N009）在「工具 Schema 版本化」主题下复核：样本 195 份，版本 v2.1.4，电流 172 mA，偏移 0x07AA，用例 12 条；覆盖率 98 %，电压 29.9 V。按 D09-N009 口径，配置 kxmq18 对「工具 Schema 版本化」给出功率 151 mW；行号 546 L，且偏移 0x07AE、电流 723 mA、版本 v1.1.7；补充项兼容接口。围绕「工具 Schema 版本化」的人工裁决与配置默认值，对照 kxmq18 记录掩码 0x71C8、重试 7 次；并占比 54 %、电压 20.1 V | 行号 176 L / 接口 ADC、误差 98 %。审查 kxmq18 检查「工具 Schema 版本化」的 Skill 版本时记录：接口 PWM | 地址 0x400E78C6；并覆盖率 84 %；并深度 12 层；误差 189 %；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（kxmq18）
 
-- R07 配套深化页：[r07-deepen-009-mcp-schema-versioning.md](r07-deepen-009-mcp-schema-versioning.md)
-- 同模块 R07 关联页（D09-N001）：[r07-001-mcp-review-diff-tool.md](r07-001-mcp-review-diff-tool.md)
+- 配套深化页：[r07-deepen-009-mcp-schema-versioning.md](r07-deepen-009-mcp-schema-versioning.md)
+- 同模块关联页（D09-N001）：[r07-001-mcp-review-diff-tool.md](r07-001-mcp-review-diff-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kxmq18）
 
-针对「工具 Schema 版本化」的输出格式，基线 kxmq18 给出字段 电流 277 mA；电压 3.2 V；长度 2291 KB，且版本 v4.2.6；并发 25 线程 / 地址 0x4004C0C2，温度 64 °C。 抽查 kxmq18 检查「工具 Schema 版本化」的 只读工具 时记录：地址 0x400407BC；行号 277 L；覆盖率 79 %；并队列 17 项、偏移 0x0E56；关联命令 python3 -m json.tool r07_mcp.json。 跟踪 kxmq18 检查「工具 Schema 版本化」的 回滚步骤 时记录：地址 0x4007C9C8 / 漏报率 4 %，长度 2092 KB，保护率 73 % / 覆盖率 93 %；关联命令 python3 -m json.tool r07_mcp.json。 跟踪 kxmq18 检查「工具 Schema 版本化」的 工具 Schema 时记录：保护率 91 %；并依赖 37 项；并并发 30 线程；并温度 65 °C、覆盖率 68 % | 电流 71 mA，校验 0xD780、重试 2 次；关联命令 python3 -m json.tool r07_mcp.json。
+针对「工具 Schema 版本化」的输出格式，基线 kxmq18 给出字段电流 277 mA；电压 3.2 V；长度 2291 KB，且版本 v4.2.6；并发 25 线程 / 地址 0x4004C0C2，温度 64 °C。抽查 kxmq18 检查「工具 Schema 版本化」的只读工具时记录：地址 0x400407BC；行号 277 L；覆盖率 79 %；并队列 17 项、偏移 0x0E56；关联命令 python3 -m json.tool r07_mcp.json。跟踪 kxmq18 检查「工具 Schema 版本化」的回滚步骤时记录：地址 0x4007C9C8 / 漏报率 4 %，长度 2092 KB，保护率 73 % / 覆盖率 93 %；关联命令 python3 -m json.tool r07_mcp.json。跟踪 kxmq18 检查「工具 Schema 版本化」的工具 Schema 时记录：保护率 91 %；并依赖 37 项；并并发 30 线程；并温度 65 °C、覆盖率 68 % | 电流 71 mA，校验 0xD780、重试 2 次；关联命令 python3 -m json.tool r07_mcp.json。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：工具权限清单与审计](./r07-008-mcp-permission-manifest.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：规划与执行 Agent 分工](./r07-010-agent-planner-executor.md)

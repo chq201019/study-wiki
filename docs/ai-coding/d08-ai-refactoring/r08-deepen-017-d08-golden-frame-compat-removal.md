@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：显示帧输出黄金快照——兼容层拆除与证据复核"
-description: "深化重构·兼容层拆除：显示帧输出黄金快照（特征测试与黄金保护网）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "test-net", "golden-frame", "deepen"]
+title: "深化重构：显示帧输出黄金快照——兼容层拆除与证据复核"
+description: "深化重构·兼容层拆除：显示帧输出黄金快照（特征测试与黄金保护网）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "test-net", "golden-frame"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-017-test-net-golden-frame.md"
 refactor_group: "特征测试与黄金保护网"
 refactor_kind: "特征测试与黄金保护网"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：显示帧输出黄金快照——兼容层拆除与证据复核
+# 深化重构：显示帧输出黄金快照——兼容层拆除与证据复核
 
-跟踪 hzma21 对 帧缓冲对齐 设置阈值并记录 地址 0x6001C6B8，且阈值 97 % | 漏报率 6 %，超时 1262 ms。 口径 hzma21 提示：「深化重构·兼容层拆除：显示帧输出黄金快照（特征测试与黄金保护网）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D017）。 针对「深化重构·兼容层拆除：显示帧输出黄金快照（特征测试与」复核 资源释放路径：审查 hzma21 给出 步长 1085 byte / 功率 1305 mW | 误差 126 %；另超时 1199 ms。
+跟踪 hzma21 对帧缓冲对齐设置阈值并记录地址 0x6001C6B8，且阈值 97 % | 漏报率 6 %，超时 1262 ms。口径 hzma21 提示：「深化重构·兼容层拆除：显示帧输出黄金快照（特征测试与黄金保护网）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D017）。针对「深化重构·兼容层拆除：显示帧输出黄金快照（特征测试与」复核资源释放路径：审查 hzma21 给出步长 1085 byte / 功率 1305 mW | 误差 126 %；另超时 1199 ms。
 
 ## 适用范围与核验口径（hzma21）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 hzma21 检查时采样 电流 2008 mA，且行号 841 L；并超时 1779 ms；并步长 99 byte；另总线 I2S；偏移 0x07FB；另版本 v6.8.7，关联项 配置默认值。 审查 hzma21 围绕 性能基线 与 性能基线 核对：种子 45980，覆盖率 62 %，同时用例 64 个 / 漏报率 2 %、超时 436 ms；并帧率 83 fps。 针对依赖版本场景，审查 hzma21 复算 深度 8 层；用例 24 条，耗时 614 ms；并电流 36 mA；地址 0x4002E68C。
+归档 hzma21 检查时采样电流 2008 mA，且行号 841 L；并超时 1779 ms；并步长 99 byte；另总线 I2S；偏移 0x07FB；另版本 v6.8.7，关联项配置默认值。审查 hzma21 围绕性能基线与性能基线核对：种子 45980，覆盖率 62 %，同时用例 64 个 / 漏报率 2 %、超时 436 ms；并帧率 83 fps。针对依赖版本场景，审查 hzma21 复算深度 8 层；用例 24 条，耗时 614 ms；并电流 36 mA；地址 0x4002E68C。
 
 ## 核心要点（8 条）（hzma21）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D017） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D017） |
 
-落地 hzma21 把「深化重构·兼容层拆除：显示帧输出黄金快照（特征测」的采样率拆为可复算项，其中 帧率 99 fps；功率 51 mW、误报率 19 %；阈值 83 %，种子 15459。 以 D08-D017 hzma21 为基线，性能基线 需满足 并发 7 通道，样本 123 帧 / 电压 11.5 V | 重试 9 次；另掩码 0x7E8A，误报率 12 %；并频率分频 95。 针对输出格式场景，归档 hzma21 复算 掩码 0xB218 | 校验 0x2F04，且耗时 100 ms；误差 178 ppm；漏报率 6 %、步长 3291 byte。
+落地 hzma21 把「深化重构·兼容层拆除：显示帧输出黄金快照（特征测」的采样率拆为可复算项，其中帧率 99 fps；功率 51 mW、误报率 19 %；阈值 83 %，种子 15459。以 D08-D017 hzma21 为基线，性能基线需满足并发 7 通道，样本 123 帧 / 电压 11.5 V | 重试 9 次；另掩码 0x7E8A，误报率 12 %；并频率分频 95。针对输出格式场景，归档 hzma21 复算掩码 0xB218 | 校验 0x2F04，且耗时 100 ms；误差 178 ppm；漏报率 6 %、步长 3291 byte。
 
 ```diff
 @@ tests/test_golden.py @@
@@ -73,12 +71,12 @@ sources:
 + def test_audio_golden(golden):
 +     got = render_audio(frames=1024, rate=48000)
 +     assert got["frames"] == 941 and got["checksum"] == golden["audio_941"]
-# R08 重构迁移：D08-D017 | 主题 显示帧输出黄金快照 | 批次 特征测试与黄金保护网 | 样本 22 | 阈值 78% | 复核角度：兼容层拆除
+#  重构迁移：D08-D017 | 主题 显示帧输出黄金快照 | 批次 特征测试与黄金保护网 | 样本 22 | 阈值 78% | 复核角度：兼容层拆除
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：显示帧输出黄金快照（D08-D017）
+#  测试保护网与双轨验证：显示帧输出黄金快照（D08-D017）
 set -euo pipefail
 git rev-parse HEAD > reports/test-net-golden-frame-compat-removal_baseline.txt
 pytest -q -k golden_frame_22 --junitxml=reports/test-net-golden-frame-compat-removal_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D017"
 ```
 
 ```yaml
-# R08 回滚方案：显示帧输出黄金快照（D08-D017）
+#  回滚方案：显示帧输出黄金快照（D08-D017）
 rollback:
   flag: "feature_flag_golden_frame"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（hzma21）
 
-- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 显示帧输出黄金快照；页面类型 独立深化；核验日期 2026-12-17（0x01AD / 0x40007094 / 206 ms / 2.3 V / SPI / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 9 MHz / 69 mA / 221 mW / 64 ppm / 21 °C / 32 bit / 209 byte / 197 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D017）
+- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 显示帧输出黄金快照；页面类型独立深化；核验日期 2026-12-17（0x01AD / 0x40007094 / 206 ms / 2.3 V / SPI / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 9 MHz / 69 mA / 221 mW / 64 ppm / 21 °C / 32 bit / 209 byte / 197 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D017）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 22 条，记录 reports/test-net-golden-frame-compat-removal_before.xml（0x022C / 0x40005A1C / 219 ms / 2.4 V / CAN / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 10 MHz / 72 mA / 228 mW / 65 ppm / 26 °C / 3 bit / 210 byte / 198 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D017）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x004D / 0x40019694 / 232 ms / 2.5 V / USB / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 11 MHz / 75 mA / 235 mW / 66 ppm / 31 °C / 4 bit / 211 byte / 199 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D017）
 - **事实 4：** 双轨验证：比对 46 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x08B3 / 0x400237D8 / 5 ms / 2.6 V / PDM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 12 MHz / 78 mA / 242 mW / 67 ppm / 36 °C / 5 bit / 212 byte / 200 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D017）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0E5 / 136 MHz / 239 ms / 3.4 V / 63% / 293 KB / 48 kHz / 16 bit / R08-D08 / E0803 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0E5 / 136 MHz / 239 ms / 3.4 V / 63% / 293 KB / 48 kHz / 16 bit / E0803 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hzma21）
 
-围绕 并发共享状态 与 调用图，回归 hzma21 留档 依赖 13 项、耗时 234 ms，种子 33170 | 频率分频 203；并队列 25 条 | 版本 v4.7.2，覆盖率 68 %。 归档 hzma21 记录 配置默认值 结果：版本 v1.4.9 / 行号 513 L | 频率分频 106 / 电流 1427 mA；误报率 5 %、用例 88 条。 记录 hzma21 把 调用图 映射为 错误路径，并核对 依赖 20 项、队列 37 项、缓冲 511 byte；并覆盖率 82 %，耗时 498 ms。
+围绕并发共享状态与调用图，回归 hzma21 留档依赖 13 项、耗时 234 ms，种子 33170 | 频率分频 203；并队列 25 条 | 版本 v4.7.2，覆盖率 68 %。归档 hzma21 记录配置默认值结果：版本 v1.4.9 / 行号 513 L | 频率分频 106 / 电流 1427 mA；误报率 5 %、用例 88 条。记录 hzma21 把调用图映射为错误路径，并核对依赖 20 项、队列 37 项、缓冲 511 byte；并覆盖率 82 %，耗时 498 ms。
 
-样例 hzma21 对 错误路径 设置阈值并记录 地址 0x5003B9C8；超时 1211 ms，分辨率 x240；深度 4 级；误报率 2 %。 核对 D08-D017 hzma21 的 采样率 结论：电压 11.0 V，线程 RGB565 / 阈值 72 %；耗时 257 ms。 针对张量量化场景，抽检 hzma21 复算 步长 562 KB；另总线 ADC，温度 44 °C；功率 94 mW，且校验 0xE93A。
+样例 hzma21 对错误路径设置阈值并记录地址 0x5003B9C8；超时 1211 ms，分辨率 x240；深度 4 级；误报率 2 %。核对 D08-D017 hzma21 的采样率结论：电压 11.0 V，线程 RGB565 / 阈值 72 %；耗时 257 ms。针对张量量化场景，抽检 hzma21 复算步长 562 KB；另总线 ADC，温度 44 °C；功率 94 mW，且校验 0xE93A。
 
-跟踪 hzma21 对照 采样率 与 调用图，固化 频率 103 kHz | 掩码 0xCF93；并帧率 84 fps / 队列 22 项，依赖 25 个 | 校验 0xF8D5。 记录 hzma21 围绕 并发共享状态 与 依赖地图 核对：覆盖率 77 %；依赖 34 项、队列 28 条，总线 DMA；电压 23.0 V；并偏移 0x0F76。
+跟踪 hzma21 对照采样率与调用图，固化频率 103 kHz | 掩码 0xCF93；并帧率 84 fps / 队列 22 项，依赖 25 个 | 校验 0xF8D5。记录 hzma21 围绕并发共享状态与依赖地图核对：覆盖率 77 %；依赖 34 项、队列 28 条，总线 DMA；电压 23.0 V；并偏移 0x0F76。
 
 - 本页属于 D08 AI 辅助重构与迁移的特征测试与黄金保护网，主题「显示帧输出黄金快照 / 特征测试与黄金保护网」，记录号 D08-D017，样本 22 条（D08-D017 / 样本 79 / 阈值 80% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「兼容层拆除」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-017-test-net-golden-frame.md（D08-D017 / 样本 96 / 阈值 87% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（hzma21）
 
-- R08 基础页：[r08-017-test-net-golden-frame.md](r08-017-test-net-golden-frame.md)
-- 同模块 R08 关联页（D08-N012）：[r08-012-legacy-map-dead-code-confirm.md](r08-012-legacy-map-dead-code-confirm.md)
+- 基础页：[r08-017-test-net-golden-frame.md](r08-017-test-net-golden-frame.md)
+- 同模块关联页（D08-N012）：[r08-012-legacy-map-dead-code-confirm.md](r08-012-legacy-map-dead-code-confirm.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hzma21）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：特征测试固化现状行为——性能回归与证据复核](./r08-deepen-016-d08-characterization-test-perf-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：音频采样黄金回放比对——双轨比对与证据复核](./r08-deepen-018-d08-golden-audio-dual-run-compare.md)

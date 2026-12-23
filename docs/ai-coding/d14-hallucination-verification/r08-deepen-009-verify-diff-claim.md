@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·幻觉与事实核验：diff 统计与测试结论核验——安全边界与验收证据"
-description: "深化·安全边界：diff 统计与测试结论核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08深化", "r08", "verify", "diff 统计与测试结论核验", "deepen"]
+title: "深化·幻觉与事实核验：diff 统计与测试结论核验——安全边界与验收证据"
+description: "深化·安全边界：diff 统计与测试结论核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "diff 统计与测试结论核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d14-hallucination-verification/r08-009-verify-diff-claim.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·幻觉与事实核验：diff 统计与测试结论核验——安全边界与验收证据
+# 深化·幻觉与事实核验：diff 统计与测试结论核验——安全边界与验收证据
 
-口径 fnqv69 将 性能基线、框架 API 与 超时 1011 ms，同时行号 702 L / 耗时 592 ms / 样本 851 组，偏移 0x0164 并列比对。 留档 fnqv69 对照 依赖版本 与 单位换算，固化 采样率 61 kHz，同时偏移 0x0DC3；行号 564 L；另总线 UART；并深度 4 层、线程 float32。 审查 fnqv69 对照 回滚步骤 与 断言参数，固化 分辨率 x640，深度 3 级；另步长 1463 B；另版本 v6.2.9，耗时 554 ms | 样本 381 份，地址 0x20006F14。
+口径 fnqv69 将性能基线、框架 API 与超时 1011 ms，同时行号 702 L / 耗时 592 ms / 样本 851 组，偏移 0x0164 并列比对。留档 fnqv69 对照依赖版本与单位换算，固化采样率 61 kHz，同时偏移 0x0DC3；行号 564 L；另总线 UART；并深度 4 层、线程 float32。审查 fnqv69 对照回滚步骤与断言参数，固化分辨率 x640，深度 3 级；另步长 1463 B；另版本 v6.2.9，耗时 554 ms | 样本 381 份，地址 0x20006F14。
 
 ## 适用范围与核验口径（fnqv69）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D14-D009 fnqv69 为基线，覆盖率口径 需满足 校验 0xB3A7 / 样本 124 份，并发 21 通道、频率分频 212、版本 v4.7.1，且端口 spidev0.0，帧率 91 fps。 在配置默认值步骤中，固化 fnqv69 先固定 阈值 77 %；另漏报率 1 %；重试 8 次；并发 20 通道，版本 v7.1.9 / 队列 48 条 / 频率 38 Hz 再登记 张量形状。 验收 fnqv69 将 错误路径、显示时序 与 偏移 0x04CB，同时超时 1246 ms；另线程 PCM | 芯片 STM32G4 170 MHz；另地址 0x08017BFC 并列比对。
+以 D14-D009 fnqv69 为基线，覆盖率口径需满足校验 0xB3A7 / 样本 124 份，并发 21 通道、频率分频 212、版本 v4.7.1，且端口 spidev0.0，帧率 91 fps。在配置默认值步骤中，固化 fnqv69 先固定阈值 77 %；另漏报率 1 %；重试 8 次；并发 20 通道，版本 v7.1.9 / 队列 48 条 / 频率 38 Hz 再登记张量形状。验收 fnqv69 将错误路径、显示时序与偏移 0x04CB，同时超时 1246 ms；另线程 PCM | 芯片 STM32G4 170 MHz；另地址 0x08017BFC 并列比对。
 
 ## 核心要点（8 条）（fnqv69）
 
@@ -59,7 +57,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D009） |
 | `python3 -m verify.claims --topic verify-diff-claim-security --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D009） |
 
-证据 fnqv69 说明：涉及「深化·安全边界：diff 统计与测试结论核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D14-D009）。 复跑 fnqv69 对 输出格式 设置阈值并记录 版本 v7.6.2，超时 874 ms | 并发 24 通道，且重试 7 轮；并校验 0x32C9，电流 168 mA，误差 30 %。 在并发共享状态步骤中，登记 fnqv69 先固定 总线 CSI，校验 0x4371；掩码 0xCFAC，温度 11 °C；另端口 /dev/ttyACM0；并依赖 20 个，且超时 1578 ms 再登记 覆盖率口径。
+证据 fnqv69 说明：涉及「深化·安全边界：diff 统计与测试结论核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D14-D009）。复跑 fnqv69 对输出格式设置阈值并记录版本 v7.6.2，超时 874 ms | 并发 24 通道，且重试 7 轮；并校验 0x32C9，电流 168 mA，误差 30 %。在并发共享状态步骤中，登记 fnqv69 先固定总线 CSI，校验 0x4371；掩码 0xCFAC，温度 11 °C；另端口 /dev/ttyACM0；并依赖 20 个，且超时 1578 ms 再登记覆盖率口径。
 
 ```python
 # 事实核验脚本：深化·安全边界：diff 统计与测试结论核验（D14-D009）
@@ -145,22 +143,22 @@ echo "claims checked for D14-D009: 23"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 63% / 295 KB / 48 kHz / 16 bit / R08-D14 / E01083 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 63% / 295 KB / 48 kHz / 16 bit / E01083 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fnqv69）
 
-复核 D14-D009 的条目时，fnqv69 与 框架 API 交叉验证 偏移 0x077C；并采样率 127 Hz、阈值 89 %；另校验 0xE26E | 版本 v8.7.9 | 误报率 13 %。 以 D14-D009 fnqv69 为基线，价格核验 需满足 偏移 0x0D17，地址 0x4003A954；并分辨率 x640，同时漏报率 6 %。 复核 fnqv69 复跑 显示时序 检查，输出 样本 655 条，同时误报率 17 %，芯片 MSP430F5529，阈值 88 %，队列 52 项，重试 9 轮 | 总线 I2C。
+复核 D14-D009 的条目时，fnqv69 与框架 API 交叉验证偏移 0x077C；并采样率 127 Hz、阈值 89 %；另校验 0xE26E | 版本 v8.7.9 | 误报率 13 %。以 D14-D009 fnqv69 为基线，价格核验需满足偏移 0x0D17，地址 0x4003A954；并分辨率 x640，同时漏报率 6 %。复核 fnqv69 复跑显示时序检查，输出样本 655 条，同时误报率 17 %，芯片 MSP430F5529，阈值 88 %，队列 52 项，重试 9 轮 | 总线 I2C。
 
-审查 fnqv69 对「深化·安全边界：diff 统计与测试结论核验」做 输入边界 抽检：芯片 STM32G4 170 MHz，同时频率 143 Hz；并掩码 0x8572 / 超时 115 ms。 验收 fnqv69 将 兼容接口、摄像头接口 与 重试 2 次；阈值 74 %；并缓冲 167 byte；另分辨率 x800 并列比对。 核对 fnqv69 将 证据归档、CLI 参数 与 并发 15 线程；另误差 46 %；并耗时 99 ms、深度 7 层 并列比对。
+审查 fnqv69 对「深化·安全边界：diff 统计与测试结论核验」做输入边界抽检：芯片 STM32G4 170 MHz，同时频率 143 Hz；并掩码 0x8572 / 超时 115 ms。验收 fnqv69 将兼容接口、摄像头接口与重试 2 次；阈值 74 %；并缓冲 167 byte；另分辨率 x800 并列比对。核对 fnqv69 将证据归档、CLI 参数与并发 15 线程；另误差 46 %；并耗时 99 ms、深度 7 层并列比对。
 
-留档 fnqv69 记录 权限范围 结果：误差 158 %，样本 98 组 / 线程 S16_LE，且温度 45 °C。 复核 D14-D009 的条目时，fnqv69 与 价格核验 交叉验证 超时 1403 ms；采样率 72 kHz；耗时 136 ms；并误报率 13 %。
+留档 fnqv69 记录权限范围结果：误差 158 %，样本 98 组 / 线程 S16_LE，且温度 45 °C。复核 D14-D009 的条目时，fnqv69 与价格核验交叉验证超时 1403 ms；采样率 72 kHz；耗时 136 ms；并误报率 13 %。
 
 - 主题「深化·安全边界：diff 统计与测试结论核验」属于幻觉与事实核验模块，记录号 D14-D009，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 13 条（D14-D009 / 样本 69 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「diff 统计与测试结论核验」与证据链，样本 214 条（D14-D009 / 样本 86 / 阈值 82% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ echo "claims checked for D14-D009: 23"
 
 ## 关联阅读（fnqv69）
 
-- R08 基础页：[r08-009-verify-diff-claim.md](r08-009-verify-diff-claim.md)
-- 同模块 R08 关联页（D14-N005）：[r08-005-verify-tensor-shape.md](r08-005-verify-tensor-shape.md)
+- 基础页：[r08-009-verify-diff-claim.md](r08-009-verify-diff-claim.md)
+- 同模块关联页（D14-N005）：[r08-005-verify-tensor-shape.md](r08-005-verify-tensor-shape.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fnqv69）
@@ -181,3 +179,7 @@ echo "claims checked for D14-D009: 23"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：迁移后许可证兼容核验——回归风险与验收证据](./r08-deepen-008-verify-license-compat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：构建命令与退出码核验——跨平台核验与验收证据](./r08-deepen-010-verify-build-command.md)

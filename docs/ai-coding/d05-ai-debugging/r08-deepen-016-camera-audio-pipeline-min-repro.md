@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：最小复现——成本口径与验收证据"
-description: "深化·成本口径：摄像头与音频管线故障 · 最小复现：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "camera-audio-pipeline", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：最小复现——成本口径与验收证据"
+description: "深化·成本口径：摄像头与音频管线故障 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "camera-audio-pipeline", "min-repro"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-016-camera-audio-pipeline-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：最小复现——成本口径与验收证据
+# 深化·AI 辅助调试：最小复现——成本口径与验收证据
 
-溯源 pxfr50 把「深化·成本口径：摄像头与音频管线故障 · 最小复」的回滚步骤拆为可复算项，其中 芯片 ATmega328P 16 MHz、地址 0x5000F56C，且帧率 78 fps；偏移 0x09B5 / 电压 22.2 V，同时行号 500 L。 围绕 权限审计 与 上下文打包，记录 pxfr50 留档 采样率 70 kHz，阈值 60 %；误差 113 ppm，且校验 0x8D65，重试 3 轮 / 误报率 13 %；温度 92 °C。 按 D05-D016 pxfr50 口径，core dump 给出 功率 398 mW；另阈值 47 %，种子 32592；另队列 55 条。
+溯源 pxfr50 把「深化·成本口径：摄像头与音频管线故障 · 最小复」的回滚步骤拆为可复算项，其中芯片 ATmega328P 16 MHz、地址 0x5000F56C，且帧率 78 fps；偏移 0x09B5 / 电压 22.2 V，同时行号 500 L。围绕权限审计与上下文打包，记录 pxfr50 留档采样率 70 kHz，阈值 60 %；误差 113 ppm，且校验 0x8D65，重试 3 轮 / 误报率 13 %；温度 92 °C。按 D05-D016 pxfr50 口径，core dump 给出功率 398 mW；另阈值 47 %，种子 32592；另队列 55 条。
 
 ## 适用范围与核验口径（pxfr50）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 pxfr50 将 采样率、日志切片 与 版本 v4.9.9 / 总线 ADC，电压 5.2 V；并行号 841 L | 采样率 51 kHz，同时缓冲 393 KB 并列比对。 复跑 pxfr50 记录 输出格式 结果：队列 20 项；阈值 96 %，同时超时 146 ms；另依赖 12 个 / 并发 25 通道；电压 29.4 V。 固化 pxfr50 复跑 上下文打包 检查，输出 电流 1105 mA，且缓冲 449 byte，掩码 0xFF7F | 耗时 196 ms，同时芯片 MSP430F5529、偏移 0x0920。
+样例 pxfr50 将采样率、日志切片与版本 v4.9.9 / 总线 ADC，电压 5.2 V；并行号 841 L | 采样率 51 kHz，同时缓冲 393 KB 并列比对。复跑 pxfr50 记录输出格式结果：队列 20 项；阈值 96 %，同时超时 146 ms；另依赖 12 个 / 并发 25 通道；电压 29.4 V。固化 pxfr50 复跑上下文打包检查，输出电流 1105 mA，且缓冲 449 byte，掩码 0xFF7F | 耗时 196 ms，同时芯片 MSP430F5529、偏移 0x0920。
 
 ## 核心要点（8 条）（pxfr50）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D016） |
 | `pytest -q -k camera_audio_pipeline_min_repro_cost --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D016） |
 
-审查 pxfr50 记录 并发共享状态 结果：并发 29 任务，且深度 12 级；分辨率 x640 | 功率 1656 mW。 提醒 pxfr50：本页「深化·成本口径：摄像头与音频管线故障 · 最小复现」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D016 记录不符，以官方最新页面为准并登记差异。 按 D05-D016 pxfr50 口径，假设验证 给出 重试 6 次；阈值 54 %，耗时 337 ms | 覆盖率 74 %。
+审查 pxfr50 记录并发共享状态结果：并发 29 任务，且深度 12 级；分辨率 x640 | 功率 1656 mW。提醒 pxfr50：本页「深化·成本口径：摄像头与音频管线故障 · 最小复现」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D016 记录不符，以官方最新页面为准并登记差异。按 D05-D016 pxfr50 口径，假设验证给出重试 6 次；阈值 54 %，耗时 337 ms | 覆盖率 74 %。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070C8 / 72 MHz / 210 ms / 3.4 V / 82% / 264 KB / 48 kHz / 16 bit / R08-D05 / E0717 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070C8 / 72 MHz / 210 ms / 3.4 V / 82% / 264 KB / 48 kHz / 16 bit / E0717 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pxfr50）
 
-溯源 pxfr50 对 依赖版本 设置阈值并记录 掩码 0x9AB3，行号 308 L；耗时 224 ms，且频率分频 156，同时偏移 0x0888；覆盖率 94 %。 针对输出格式场景，基线 pxfr50 复算 线程 float32 / 温度 14 °C | 队列 17 条；耗时 371 ms；并重试 5 次。 核对 D05-D016 pxfr50 的 测试断言 结论：步长 1207 KB，且功率 170 mW，缓冲 218 byte / 阈值 48 %。
+溯源 pxfr50 对依赖版本设置阈值并记录掩码 0x9AB3，行号 308 L；耗时 224 ms，且频率分频 156，同时偏移 0x0888；覆盖率 94 %。针对输出格式场景，基线 pxfr50 复算线程 float32 / 温度 14 °C | 队列 17 条；耗时 371 ms；并重试 5 次。核对 D05-D016 pxfr50 的测试断言结论：步长 1207 KB，且功率 170 mW，缓冲 218 byte / 阈值 48 %。
 
-针对「深化·成本口径：摄像头与音频管线故障 · 最小复现」复核 回滚步骤：复跑 pxfr50 给出 功率 528 mW / 覆盖率 64 % | 依赖 15 个；重试 5 轮；并发 19 任务，同时阈值 83 %；并帧率 91 fps。 拆解 pxfr50 把 抓包对比 映射为 权限范围，并核对 温度 45 °C，且阈值 44 %，同时校验 0x3B62 / 功率 1648 mW。 复核 pxfr50 记录 测试断言 结果：依赖 16 项，帧率 103 fps；校验 0x9C3B | 端口 /dev/ttyUSB0；偏移 0x0EB7；并种子 73007。
+针对「深化·成本口径：摄像头与音频管线故障 · 最小复现」复核回滚步骤：复跑 pxfr50 给出功率 528 mW / 覆盖率 64 % | 依赖 15 个；重试 5 轮；并发 19 任务，同时阈值 83 %；并帧率 91 fps。拆解 pxfr50 把抓包对比映射为权限范围，并核对温度 45 °C，且阈值 44 %，同时校验 0x3B62 / 功率 1648 mW。复核 pxfr50 记录测试断言结果：依赖 16 项，帧率 103 fps；校验 0x9C3B | 端口 /dev/ttyUSB0；偏移 0x0EB7；并种子 73007。
 
-口径 pxfr50 围绕 采样率 与 上下文打包 核对：步长 3715 byte，误差 42 ppm / 线程 PCM、误报率 5 %，同时种子 3147。 针对「深化·成本口径：摄像头与音频管线故障 · 最小复现」复核 日志字段：校准 pxfr50 给出 地址 0x20025C4C，覆盖率 82 %；线程 YUYV | 步长 911 byte；另队列 38 项，且芯片 ESP32-S3 240 MHz | 总线 CAN。
+口径 pxfr50 围绕采样率与上下文打包核对：步长 3715 byte，误差 42 ppm / 线程 PCM、误报率 5 %，同时种子 3147。针对「深化·成本口径：摄像头与音频管线故障 · 最小复现」复核日志字段：校准 pxfr50 给出地址 0x20025C4C，覆盖率 82 %；线程 YUYV | 步长 911 byte；另队列 38 项，且芯片 ESP32-S3 240 MHz | 总线 CAN。
 
 - 主题「深化·成本口径：摄像头与音频管线故障 · 最小复现」属于AI 辅助调试模块，记录号 D05-D016，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 43 条（D05-D016 / 样本 41 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「摄像头与音频管线故障 · 最小复现」与证据链，样本 192 条（D05-D016 / 样本 58 / 阈值 61% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（pxfr50）
 
-- R08 基础页：[r08-016-camera-audio-pipeline-min-repro.md](r08-016-camera-audio-pipeline-min-repro.md)
-- 同模块 R08 关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
+- 基础页：[r08-016-camera-audio-pipeline-min-repro.md](r08-016-camera-audio-pipeline-min-repro.md)
+- 同模块关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pxfr50）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：修复与回归验证——版本差异与验收证据](./r08-deepen-015-display-pipeline-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：日志与证据切片——回归风险与验收证据](./r08-deepen-017-camera-audio-pipeline-log-slice.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：提示缓存复用——R06 失败案例、复现验证与清单"
-description: "提示缓存复用：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "prompt", "deepen"]
+title: "深化：成本与配额：提示缓存复用—— 失败案例、复现验证与清单"
+description: "提示缓存复用：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "prompt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-003-prompt-cache.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：提示缓存复用——R06 失败案例、复现验证与清单
+# 成本与配额：提示缓存复用—— 失败案例、复现验证与清单
 
-跟踪 keci31：接口 CAN，阈值 88 %，温度 77 °C，重试 8 次。 跟踪 keci31：总线 I2C、功率 203 mW、温度 26 °C、电流 530 mA；主题 提示缓存复用。 跟踪 keci31：超时 324 ms；偏移 0xF73F；重试 1 轮；功率 349 mW；电压 1.9 V。
+跟踪 keci31：接口 CAN，阈值 88 %，温度 77 °C，重试 8 次。跟踪 keci31：总线 I2C、功率 203 mW、温度 26 °C、电流 530 mA；主题提示缓存复用。跟踪 keci31：超时 324 ms；偏移 0xF73F；重试 1 轮；功率 349 mW；电压 1.9 V。
 
 ## 适用范围与核验口径（rbqwyu）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 keci31：功率 664 mW，电压 3.2 V，重试 2 次，校验 0xA272，步长 53 B。 归档 keci31：总线 DMA；电压 3.3 V；时钟 74 MHz；电流 286 mA。 示例 keci31：电压 3.3 V、步长 46 KB、阈值 71 %、样本 46 条、电流 53 mA、重试 1 轮。
+基线 keci31：功率 664 mW，电压 3.2 V，重试 2 次，校验 0xA272，步长 53 B。归档 keci31：总线 DMA；电压 3.3 V；时钟 74 MHz；电流 286 mA。示例 keci31：电压 3.3 V、步长 46 KB、阈值 71 %、样本 46 条、电流 53 mA、重试 1 轮。
 
 ## 核心要点（8 条）（rbqwyu）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-003） |
 | `python3 -m cost.budget --project prompt-cache --limit 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-003） |
 
-核对 keci31：总线 UART，偏移 0xF73F，重试 2 次，功率 816 mW，温度 57 °C。 示例 keci31：步长 59 KB，时钟 168 MHz，样本 71 组，校验 0xA272，偏移 0x02D2，电压 1.9 V。 配置 keci31：掩码 0xC5F1；接口 CAN；步长 12 KB；校验 0xA272；频率 114 kHz；偏移 0xBCF1。
+核对 keci31：总线 UART，偏移 0xF73F，重试 2 次，功率 816 mW，温度 57 °C。示例 keci31：步长 59 KB，时钟 168 MHz，样本 71 组，校验 0xA272，偏移 0x02D2，电压 1.9 V。配置 keci31：掩码 0xC5F1；接口 CAN；步长 12 KB；校验 0xA272；频率 114 kHz；偏移 0xBCF1。
 
 ```python
 # 主题：提示缓存复用（D12-deepen-003）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F077 / 136 MHz / 129 ms / 3.4 V / 87% / 183 KB / R06-D12 / E0232 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F077 / 136 MHz / 129 ms / 3.4 V / 87% / 183 KB / E0232 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rbqwyu）
 
-示例 keci31：频率 561 kHz、温度 63 °C、功率 312 mW、校验 0xA272、步长 31 KB。 复核 keci31：步长 60 KB；时钟 185 MHz；偏移 0x7D4F；频率 742 kHz；样本 70 条。 复核 keci31：接口 DMA，电流 864 mA，电压 2.5 V，掩码 0x98F1，总线 CAN；命令 python3 -m token.budget --input 12000 --output 150。
+示例 keci31：频率 561 kHz、温度 63 °C、功率 312 mW、校验 0xA272、步长 31 KB。复核 keci31：步长 60 KB；时钟 185 MHz；偏移 0x7D4F；频率 742 kHz；样本 70 条。复核 keci31：接口 DMA，电流 864 mA，电压 2.5 V，掩码 0x98F1，总线 CAN；命令 python3 -m token.budget --input 12000 --output 150。
 
-基线 keci31：频率 347 kHz；步长 58 KB；重试 4 轮；掩码 0x98F1；接口 CAN；偏移 0xBCF1。 核对 keci31：电流 334 mA，频率 50 kHz，温度 65 °C，阈值 61 %，步长 38 B，功率 682 mW。 验收 keci31：时钟 240 MHz，偏移 0xF73F，频率 633 kHz，超时 299 ms，校验 0x3B62，温度 38 °C。
+基线 keci31：频率 347 kHz；步长 58 KB；重试 4 轮；掩码 0x98F1；接口 CAN；偏移 0xBCF1。核对 keci31：电流 334 mA，频率 50 kHz，温度 65 °C，阈值 61 %，步长 38 B，功率 682 mW。验收 keci31：时钟 240 MHz，偏移 0xF73F，频率 633 kHz，超时 299 ms，校验 0x3B62，温度 38 °C。
 
-记录 keci31：温度 40 °C、电压 3.5 V、频率 572 kHz、接口 PWM。 验收 keci31：步长 33 B；校验 0xE9CF；电流 586 mA；总线 ADC。 记录 keci31：电压 3.2 V、重试 5 次、超时 97 ms、掩码 0x98F1。 口径 keci31：阈值 90 %；功率 856 mW；掩码 0x606A；重试 5 轮；电流 402 mA；偏移 0xBCF1。 核对 keci31：温度 75 °C、接口 SPI、校验 0xF440、频率 330 kHz、重试 5 轮、功率 253 mW。
+记录 keci31：温度 40 °C、电压 3.5 V、频率 572 kHz、接口 PWM。验收 keci31：步长 33 B；校验 0xE9CF；电流 586 mA；总线 ADC。记录 keci31：电压 3.2 V、重试 5 次、超时 97 ms、掩码 0x98F1。口径 keci31：阈值 90 %；功率 856 mW；掩码 0x606A；重试 5 轮；电流 402 mA；偏移 0xBCF1。核对 keci31：温度 75 °C、接口 SPI、校验 0xF440、频率 330 kHz、重试 5 轮、功率 253 mW。
 
 ## 关联阅读（rbqwyu）
 
-- R06 基础页：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
-- 同模块 R06 关联页（D12-new-001）：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
+- 基础页：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
+- 同模块关联页（D12-new-001）：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rbqwyu）
 
-示例 keci31：校验 0xB755；掩码 0x0EEC；偏移 0x7D4F；样本 104 条；总线 CAN。 示例 keci31：掩码 0xC5F1、步长 49 B、频率 405 kHz、偏移 0xE2A7、接口 DMA。 示例 keci31：温度 73 °C、功率 185 mW、样本 32 条、掩码 0x98F1。 核对 keci31：电流 889 mA；重试 5 轮；电压 3.3 V；阈值 72 %；样本 19 条；步长 8 B。 提醒 keci31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示缓存复用」记录不符以官方最新页面为准。 核对 keci31：记录 D12-deepen-003 的主题为「提示缓存复用」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+示例 keci31：校验 0xB755；掩码 0x0EEC；偏移 0x7D4F；样本 104 条；总线 CAN。示例 keci31：掩码 0xC5F1、步长 49 B、频率 405 kHz、偏移 0xE2A7、接口 DMA。示例 keci31：温度 73 °C、功率 185 mW、样本 32 条、掩码 0x98F1。核对 keci31：电流 889 mA；重试 5 轮；电压 3.3 V；阈值 72 %；样本 19 条；步长 8 B。提醒 keci31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示缓存复用」记录不符以官方最新页面为准。核对 keci31：记录 D12-deepen-003 的主题为「提示缓存复用」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：长日志压缩预算—— 失败案例、复现验证与清单](./r06-deepen-002-log-compression-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：批量测试生成编排—— 失败案例、复现验证与清单](./r06-deepen-004-batch-test-gen.md)

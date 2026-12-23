@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·LEB128 变长整数 的 AI 生成测试审查与失败修复——参数化缺失"
-description: "单元测试生成·LEB128 变长整数 的测试审查与失败修复（参数化缺失）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·LEB128 变长整数的 AI 生成测试审查与失败修复——参数化缺失"
+description: "单元测试生成·LEB128 变长整数的测试审查与失败修复（参数化缺失）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-003-d06-unit-varint.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·LEB128 变长整数 的 AI 生成测试审查与失败修复——参数化缺失
+# 单元测试生成·LEB128 变长整数的 AI 生成测试审查与失败修复——参数化缺失
 
-配置 qsep44：频率 674 kHz；步长 40 B；校验 0xC1CF；电流 508 mA。 归档 qsep44：重试 3 轮，样本 82 条，功率 51 mW，时钟 75 MHz；主题 单元测试生成·LEB128 变长整数 的测试审查与失败修复参数化缺失。 样例 qsep44：频率 53 kHz、接口 SPI、校验 0xC1CF、功率 301 mW、重试 6 轮、电流 241 mA。
+配置 qsep44：频率 674 kHz；步长 40 B；校验 0xC1CF；电流 508 mA。归档 qsep44：重试 3 轮，样本 82 条，功率 51 mW，时钟 75 MHz；主题单元测试生成·LEB128 变长整数的测试审查与失败修复参数化缺失。样例 qsep44：频率 53 kHz、接口 SPI、校验 0xC1CF、功率 301 mW、重试 6 轮、电流 241 mA。
 
 ## 适用范围与核验口径（oyrhap）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 qsep44：温度 21 °C，步长 18 B，超时 56 ms，频率 81 kHz，电压 2.6 V，功率 203 mW。 基线 qsep44：电压 2.5 V，重试 7 次，步长 18 KB，阈值 78 %，校验 0xAC76。 配置 qsep44：频率 178 kHz；温度 55 °C；电流 390 mA；电压 3.0 V；偏移 0x3BF5。
+复核 qsep44：温度 21 °C，步长 18 B，超时 56 ms，频率 81 kHz，电压 2.6 V，功率 203 mW。基线 qsep44：电压 2.5 V，重试 7 次，步长 18 KB，阈值 78 %，校验 0xAC76。配置 qsep44：频率 178 kHz；温度 55 °C；电流 390 mA；电压 3.0 V；偏移 0x3BF5。
 
 ## 核心要点（8 条）（oyrhap）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-003） |
 | `pytest -q -k varint --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-003） |
 
-口径 qsep44：电流 546 mA，超时 52 ms，接口 SPI，偏移 0x1651，时钟 145 MHz。 归档 qsep44：温度 74 °C，样本 86 组，偏移 0x143A，接口 ADC。 口径 qsep44：校验 0xA370，总线 CAN，功率 385 mW，样本 48 组，阈值 80 %，接口 PWM。
+口径 qsep44：电流 546 mA，超时 52 ms，接口 SPI，偏移 0x1651，时钟 145 MHz。归档 qsep44：温度 74 °C，样本 86 组，偏移 0x143A，接口 ADC。口径 qsep44：校验 0xA370，总线 CAN，功率 385 mW，样本 48 组，阈值 80 %，接口 PWM。
 
 ```python
 # AI 生成测试审查与修复（LEB128 变长整数，问题：参数化缺失）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-003"
 
 ## 可核验事实清单（10 条）（oyrhap）
 
-- **事实 1：** 记录 D06-deepen-003：LEB128 变长整数 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ceedling test:all`（0x0E93 / 231 ms / 1.8 V / GPIO / E0154 / 核验日期：2026-12-17）（D06-deepen-003）
+- **事实 1：** 记录 D06-deepen-003：LEB128 变长整数使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ceedling test:all`（0x0E93 / 231 ms / 1.8 V / GPIO / E0154 / 核验日期：2026-12-17）（D06-deepen-003）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「LEB128 变长整数」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x03F5 / 244 ms / 1.9 V / DMA / E0157 / 核验日期：2026-12-17）（D06-deepen-003）
 - **事实 3：** 失败模式：AI 生成测试出现「参数化缺失」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0F05 / 17 ms / 2.0 V / SPI / E0160 / 核验日期：2026-12-17）（D06-deepen-003）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0CF0 / 30 ms / 2.1 V / DMA / E0163 / 核验日期：2026-12-17）（D06-deepen-003）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-003"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0F4 / 104 MHz / 254 ms / 3.4 V / 60% / 308 KB / R06-D06 / E0660 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0F4 / 104 MHz / 254 ms / 3.4 V / 60% / 308 KB / E0660 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oyrhap）
 
-跟踪 qsep44：偏移 0x2BC2，样本 86 组，功率 476 mW，校验 0x5E7E，重试 3 次。 归档 qsep44：阈值 77 %、超时 441 ms、频率 260 kHz、样本 72 组。 示例 qsep44：校验 0xA370，超时 102 ms，温度 32 °C，接口 CAN；命令 ceedling test:all。
+跟踪 qsep44：偏移 0x2BC2，样本 86 组，功率 476 mW，校验 0x5E7E，重试 3 次。归档 qsep44：阈值 77 %、超时 441 ms、频率 260 kHz、样本 72 组。示例 qsep44：校验 0xA370，超时 102 ms，温度 32 °C，接口 CAN；命令 ceedling test:all。
 
-记录 qsep44：校验 0xA370，功率 616 mW，超时 350 ms，重试 6 次，电流 244 mA，偏移 0x2BA5。 口径 qsep44：功率 583 mW，频率 554 kHz，步长 55 B，掩码 0x7369。 示例 qsep44：校验 0xA370，电压 2.8 V，时钟 42 MHz，电流 315 mA，重试 3 次。
+记录 qsep44：校验 0xA370，功率 616 mW，超时 350 ms，重试 6 次，电流 244 mA，偏移 0x2BA5。口径 qsep44：功率 583 mW，频率 554 kHz，步长 55 B，掩码 0x7369。示例 qsep44：校验 0xA370，电压 2.8 V，时钟 42 MHz，电流 315 mA，重试 3 次。
 
-复核 qsep44：偏移 0x2BC2、步长 19 KB、温度 79 °C、时钟 193 MHz、功率 624 mW。 配置 qsep44：超时 396 ms、电流 162 mA、掩码 0xF34E、时钟 139 MHz。 核对 qsep44：温度 30 °C、样本 53 份、接口 I2C、总线 I2C、偏移 0x3BF5。 核对 qsep44：步长 54 B，校验 0x67F2，掩码 0xF34E，频率 309 kHz，样本 20 组，电压 3.0 V。 归档 qsep44：功率 578 mW，超时 502 ms，偏移 0x143A，步长 30 KB，校验 0xAC76。
+复核 qsep44：偏移 0x2BC2、步长 19 KB、温度 79 °C、时钟 193 MHz、功率 624 mW。配置 qsep44：超时 396 ms、电流 162 mA、掩码 0xF34E、时钟 139 MHz。核对 qsep44：温度 30 °C、样本 53 份、接口 I2C、总线 I2C、偏移 0x3BF5。核对 qsep44：步长 54 B，校验 0x67F2，掩码 0xF34E，频率 309 kHz，样本 20 组，电压 3.0 V。归档 qsep44：功率 578 mW，超时 502 ms，偏移 0x143A，步长 30 KB，校验 0xAC76。
 
 ## 关联阅读（oyrhap）
 
-- R06 基础页：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
-- 同模块 R06 关联页（D06-new-085）：[r06-085-d06-flaky-network-race.md](r06-085-d06-flaky-network-race.md)
+- 基础页：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
+- 同模块关联页（D06-new-085）：[r06-085-d06-flaky-network-race.md](r06-085-d06-flaky-network-race.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oyrhap）
 
-口径 qsep44：电压 3.6 V，电流 105 mA，温度 39 °C，样本 30 组，频率 476 kHz，重试 3 轮。 验收 qsep44：超时 336 ms，样本 29 条，步长 31 KB，功率 352 mW，阈值 60 %。 归档 qsep44：样本 44 组，校验 0x67F2，电流 418 mA，接口 CAN，偏移 0x3BF5。 验收 qsep44：重试 2 次、接口 UART、步长 23 KB、时钟 145 MHz、电流 774 mA。 提醒 qsep44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·LEB128 变长整数 的测试审查与失败修复参数化缺失」记录不符以官方最新页面为准。 核对 qsep44：记录 D06-deepen-003 的主题为「单元测试生成·LEB128 变长整数 的测试审查与失败修复参数化缺失」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+口径 qsep44：电压 3.6 V，电流 105 mA，温度 39 °C，样本 30 组，频率 476 kHz，重试 3 轮。验收 qsep44：超时 336 ms，样本 29 条，步长 31 KB，功率 352 mW，阈值 60 %。归档 qsep44：样本 44 组，校验 0x67F2，电流 418 mA，接口 CAN，偏移 0x3BF5。验收 qsep44：重试 2 次、接口 UART、步长 23 KB、时钟 145 MHz、电流 774 mA。提醒 qsep44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·LEB128 变长整数的测试审查与失败修复参数化缺失」记录不符以官方最新页面为准。核对 qsep44：记录 D06-deepen-003 的主题为「单元测试生成·LEB128 变长整数的测试审查与失败修复参数化缺失」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·CRC16 帧校验的 AI 生成测试审查与失败修复——断言过弱](./r06-deepen-002-d06-unit-crc16.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·UART 波特率分频的 AI 生成测试审查与失败修复——异常路径遗漏](./r06-deepen-004-d06-unit-baud-divisor.md)

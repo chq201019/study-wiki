@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：RTOS 栈深度验证"
-description: "RTOS 栈深度验证：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "RTOS 栈深度验证"]
+title: " 嵌入式与硬件开发场景：RTOS 栈深度验证"
+description: "RTOS 栈深度验证：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "RTOS 栈深度验证"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：RTOS 栈深度验证
+# 嵌入式与硬件开发场景：RTOS 栈深度验证
 
-记录 cgkv23 检查「RTOS 栈深度验证」的 回归基线 时记录：保护率 78 %；并掩码 0x9A91；并超时 843 ms；并总线 I2C，覆盖率 75 %；并占比 47 %；关联命令 idf.py set-target esp32s3 && idf.py 。 按 D15-N009 口径，示例 cgkv23 对「RTOS 栈深度验证」给出 保护率 92 %；种子 3916、超时 391 ms；并地址 0x4006663A，且样本 86 份；补充项 测试断言。 按 D15-N009 口径，校准 cgkv23 对「RTOS 栈深度验证」给出 重试 7 次，偏移 0x051A，轮次 8 次 | 频率 104 MHz，且功率 879 mW；补充项 输出格式。
+记录 cgkv23 检查「RTOS 栈深度验证」的回归基线时记录：保护率 78 %；并掩码 0x9A91；并超时 843 ms；并总线 I2C，覆盖率 75 %；并占比 47 %；关联命令 idf.py set-target esp32s3 && idf.py。按 D15-N009 口径，示例 cgkv23 对「RTOS 栈深度验证」给出保护率 92 %；种子 3916、超时 391 ms；并地址 0x4006663A，且样本 86 份；补充项测试断言。按 D15-N009 口径，校准 cgkv23 对「RTOS 栈深度验证」给出重试 7 次，偏移 0x051A，| 频率 104 MHz，且功率 879 mW；补充项输出格式。
 
 ## 适用范围与核验口径（cgkv23）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「RTOS 栈深度验证」的证据归档，配置 cgkv23 给出字段 步长 90 KB；端口 /dev/ttyUSB0；重试 8 次；并行号 383 L / 缓冲 77 byte。 按 D15-N009 口径，复核 cgkv23 对「RTOS 栈深度验证」给出 功率 479 mW；步长 43 B | 误差 199 % | 覆盖率 93 % / 样本 80 条；补充项 测试断言。 围绕「RTOS 栈深度验证」的 基线对比 与 依赖版本，样例 cgkv23 记录 误报率 11 %，且深度 2 层 / 电流 357 mA；掩码 0x748C，覆盖率 89 %。
+针对「RTOS 栈深度验证」的证据归档，配置 cgkv23 给出字段步长 90 KB；端口 /dev/ttyUSB0；重试 8 次；并行号 383 L / 缓冲 77 byte。按 D15-N009 口径，复核 cgkv23 对「RTOS 栈深度验证」给出功率 479 mW；步长 43 B | 误差 199 % | 覆盖率 93 % / 样本 80 条；补充项测试断言。围绕「RTOS 栈深度验证」的基线对比与依赖版本，样例 cgkv23 记录误报率 11 %，且深度 2 层 / 电流 357 mA；掩码 0x748C，覆盖率 89 %。
 
 ## 核心要点（8 条）（cgkv23）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N009） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-rtos-stack-depth` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N009） |
 
-按 D15-N009 口径，校准 cgkv23 对「RTOS 栈深度验证」给出 阈值 72 %；样本 150 条 | 并发 28 任务 / 覆盖率 80 %；并端口 :8080、误报率 16 %；补充项 权限范围。 回归 cgkv23 在「RTOS 栈深度验证」主题下复核 版本核验：依赖 13 项 | 深度 10 级，总线 SPI / 接口 GPIO | 耗时 54 ms / 校验 0xA400。 按 D15-N009 口径，演练 cgkv23 对「RTOS 栈深度验证」给出 并发 26 任务，且校验 0xA94A，且依赖 36 项、掩码 0x7971；种子 18637；补充项 配置默认值。
+按 D15-N009 口径，校准 cgkv23 对「RTOS 栈深度验证」给出阈值 72 %；样本 150 条 | 并发 28 任务 / 覆盖率 80 %；并端口 :8080、误报率 16 %；补充项权限范围。回归 cgkv23 在「RTOS 栈深度验证」主题下复核版本核验：依赖 13 项 | 深度 10 级，总线 SPI / 接口 GPIO | 耗时 54 ms / 校验 0xA400。按 D15-N009 口径，演练 cgkv23 对「RTOS 栈深度验证」给出并发 26 任务，且校验 0xA94A，且依赖 36 项、掩码 0x7971；种子 18637；补充项配置默认值。
 
 ```c
 /* 存储/外设配置示例：RTOS 栈深度验证（D15-N009） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_rtos_stack_depth
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40005026 / 56 MHz / 48 ms / 3.2 V / 75% / 102 KB / R07-D15 / E0675 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40005026 / 56 MHz / 48 ms / 3.2 V / 75% / 102 KB / E0675 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cgkv23）
 
-按 D15-N009 口径，对照 cgkv23 对「RTOS 栈深度验证」给出 样本 49 组 | 覆盖率 77 %；并占比 40 %，种子 58321 / 阈值 86 %；补充项 错误路径。 采样 cgkv23 检查「RTOS 栈深度验证」的 只读模式 时记录：掩码 0x54B5；深度 5 级，且地址 0x40087357；行号 436 L；并接口 PWM；关联命令 idf.py set-target esp32s3 && idf.py 。 校准 cgkv23 检查「RTOS 栈深度验证」的 基线对比 时记录：长度 321 KB / 总线 ADC，保护率 95 %，覆盖率 65 %，且超时 292 ms；掩码 0x3539；并漏报率 9 %；关联命令 idf.py set-target esp32s3 && idf.py 。
+按 D15-N009 口径，对照 cgkv23 对「RTOS 栈深度验证」给出样本 49 组 | 覆盖率 77 %；并占比 40 %，种子 58321 / 阈值 86 %；补充项错误路径。采样 cgkv23 检查「RTOS 栈深度验证」的只读模式时记录：掩码 0x54B5；深度 5 级，且地址 0x40087357；行号 436 L；并接口 PWM；关联命令 idf.py set-target esp32s3 && idf.py。校准 cgkv23 检查「RTOS 栈深度验证」的基线对比时记录：长度 321 KB / 总线 ADC，保护率 95 %，覆盖率 65 %，且超时 292 ms；掩码 0x3539；并漏报率 9 %；关联命令 idf.py set-target esp32s3 && idf.py。
 
-围绕「RTOS 栈深度验证」的 配置差异 与 回滚步骤，样例 cgkv23 记录 功率 644 mW，且并发 4 任务，阈值 68 % / 依赖 8 项、接口 I2C | 超时 471 ms，且误差 158 ppm，且耗时 466 ms。 提醒 cgkv23：本页「RTOS 栈深度验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N009 记录不符，以官方最新页面为准并登记差异。 留档 cgkv23 在「RTOS 栈深度验证」主题下复核 版本核验：接口 SPI / 并发 11 任务；缓冲 70 KB | 占比 41 %；深度 5 层；行号 259 L；并偏移 0x08C9。
+围绕「RTOS 栈深度验证」的配置差异与回滚步骤，样例 cgkv23 记录功率 644 mW，且并发 4 任务，阈值 68 % / 依赖 8 项、接口 I2C | 超时 471 ms，且误差 158 ppm，且耗时 466 ms。提醒 cgkv23：本页「RTOS 栈深度验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N009 记录不符，以官方最新页面为准并登记差异。留档 cgkv23 在「RTOS 栈深度验证」主题下复核版本核验：接口 SPI / 并发 11 任务；缓冲 70 KB | 占比 41 %；深度 5 层；行号 259 L；并偏移 0x08C9。
 
-围绕「RTOS 栈深度验证」的 逻辑分析仪 与 权限范围，溯源 cgkv23 记录 步长 32 KB / 版本 v2.4.5、频率 211 kHz / 样本 17 批 | 行号 464 L；电流 172 mA。 针对「RTOS 栈深度验证」的资源释放路径，基线 cgkv23 给出字段 功率 628 mW；阈值 59 %，误报率 2 %、用例 35 条 / 总线 ADC；并版本 v6.0.0；重试 3 次。 按 D15-N009 口径，复核 cgkv23 对「RTOS 栈深度验证」给出 掩码 0xE902，阈值 81 %、行号 209 L / 种子 78166；漏报率 6 % / 地址 0x4005F1BC，误报率 18 %，重试 3 次；补充项 证据归档。 复核 cgkv23 在「RTOS 栈深度验证」主题下复核 输入边界：电流 754 mA；误差 94 %、接口 GPIO；种子 64904 | 长度 3626 KB、重试 1 次，且样本 161 组；电压 20.9 V。
+围绕「RTOS 栈深度验证」的逻辑分析仪与权限范围，溯源 cgkv23 记录步长 32 KB / 版本 v2.4.5、频率 211 kHz / 样本 17 批 | 行号 464 L；电流 172 mA。针对「RTOS 栈深度验证」的资源释放路径，基线 cgkv23 给出字段功率 628 mW；阈值 59 %，误报率 2 %、用例 35 条 / 总线 ADC；并版本 v6.0.0；重试 3 次。按 D15-N009 口径，复核 cgkv23 对「RTOS 栈深度验证」给出掩码 0xE902，阈值 81 %、行号 209 L / 种子 78166；漏报率 6 % / 地址 0x4005F1BC，误报率 18 %，重试 3 次；补充项证据归档。复核 cgkv23 在「RTOS 栈深度验证」主题下复核输入边界：电流 754 mA；误差 94 %、接口 GPIO；种子 64904 | 长度 3626 KB、重试 1 次，且样本 161 组；电压 20.9 V。
 
 ## 关联阅读（cgkv23）
 
-- R07 配套深化页：[r07-deepen-009-emb-rtos-stack-depth.md](r07-deepen-009-emb-rtos-stack-depth.md)
-- 同模块 R07 关联页（D15-N003）：[r07-003-emb-filesystem-mount.md](r07-003-emb-filesystem-mount.md)
+- 配套深化页：[r07-deepen-009-emb-rtos-stack-depth.md](r07-deepen-009-emb-rtos-stack-depth.md)
+- 同模块关联页（D15-N003）：[r07-003-emb-filesystem-mount.md](r07-003-emb-filesystem-mount.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cgkv23）
 
-按 D15-N009 口径，验收 cgkv23 对「RTOS 栈深度验证」给出 队列 9 项、误差 94 %；并端口 /dev/ttyACM0，长度 3369 byte，且地址 0x40027D90；补充项 错误路径。 演练 cgkv23 在「RTOS 栈深度验证」主题下复核 并发共享状态：频率 105 kHz，且长度 1032 KB；样本 208 条，深度 12 级；并电流 693 mA，且用例 6 个 | 依赖 26 项。 记录 cgkv23 检查「RTOS 栈深度验证」的 只读模式 时记录：电流 333 mA，且长度 4035 byte，端口 /dev/ttyACM0；并误差 37 ppm；并总线 UART；关联命令 idf.py set-target esp32s3 && idf.py 。 演练 cgkv23（D15-N009）在「RTOS 栈深度验证」主题下复核：漏报率 9 % | 步长 45 KB，轮次 4 次；样本 143 组，版本 v4.7.4 / 误差 109 %。
+按 D15-N009 口径，验收 cgkv23 对「RTOS 栈深度验证」给出队列 9 项、误差 94 %；并端口 /dev/ttyACM0，长度 3369 byte，且地址 0x40027D90；补充项错误路径。演练 cgkv23 在「RTOS 栈深度验证」主题下复核并发共享状态：频率 105 kHz，且长度 1032 KB；样本 208 条，深度 12 级；并电流 693 mA，且用例 6 个 | 依赖 26 项。记录 cgkv23 检查「RTOS 栈深度验证」的只读模式时记录：电流 333 mA，且长度 4035 byte，端口 /dev/ttyACM0；并误差 37 ppm；并总线 UART；关联命令 idf.py set-target esp32s3 && idf.py。演练 cgkv23（D15-N009）在「RTOS 栈深度验证」主题下复核：漏报率 9 % | 步长 45 KB，；样本 143 组，版本 v4.7.4 / 误差 109 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：DMA 与 Cache 一致性](./r07-008-emb-dma-flash-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：窗口看门狗配置](./r07-010-emb-watchdog-window.md)

@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：调试寄存器与断点观测（Orange Pi Zero 3/Orange Pi 3B · R02-013）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：调试寄存器与断点观测；适用 Orange Pi Zero 3/Orange Pi 3B 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：调试寄存器与断点观测（Orange Pi Zero 3/Orange Pi 3B）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：调试寄存器与断点观测；适用 Orange Pi Zero 3/Orange Pi 3B 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/other-sbc"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "other-sbc"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / Orange Pi Zero 3/Orange Pi 3B / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：调试寄存器与断点观测（Orange Pi Zero 3/Orange Pi 3B · R02-013）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存器速查表：调试寄存器与断点观测（Orange Pi Zero 3/Orange Pi 3B）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：Orange Pi Zero 3/Orange Pi 3B）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-013
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：Orange Pi Zero 3/Orange Pi 3B）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,24 +46,24 @@ sources:
 8. **中断优先级与并发 · 调试寄存器与断点观测**：timerfd（用户态定时） 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（调试寄存器与断点观测）**：禁止把其他系列寄存器/位域套用到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson；Jetson jetson-io.py 不可用（JetPack 版本/硬件不支持） 是「调试寄存器与断点观测」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试寄存器与断点观测｜调试观测与读回**：使用 gpioget -c gpiochip0 17、gpioset -c gpiochip0 17=1 或调试器读回 Lichee RV：D1 pinctrl-sunxi（不同） 与外设状态寄存器；结合 Orange Pi 40-pin 排针（3.3V，兼容布局但编号不同） 的实测波形/电平判断是设置异常还是电气异常。
-11. **调试寄存器与断点观测 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库 等目标寄存器逐项测试。
+11. **调试寄存器与断点观测 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库等目标寄存器逐项测试。
 12. **来源与边界说明 · 调试寄存器与断点观测**：核验日期 2026-12-16；基于 NVIDIA Jetson Orin Nano/Nano Developer Guide（40-pin GPIO、jetson-io、Jetson.GPIO） 与 Orange Pi / NanoPi / Lichee RV 官方板级文档与 Device Tree；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本篇焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库 | GPIO 模式/数据（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；I2C/SPI/UART 中断 标志需按手册清除 |
+| Jetson：Tegra GPIO 控制器 + jetson-io.py（DT overlay）+ Jetson.GPIO 库 | GPIO 模式/数据（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；I2C/SPI/UART 中断标志需按手册清除 |
 | Orange Pi/NanoPi：Allwinner H616/H618 或 Rockchip pinctrl + DT overlay | 中断/复用设置（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；watchdog（/dev/watchdog） 标志需按手册清除 |
 | Lichee RV：D1 pinctrl-sunxi（不同） | 定时器/PWM（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；timerfd（用户态定时） 标志需按手册清除 |
 | BeagleBone：EHRPWM + config-pin/DT overlay | 低功耗/唤醒（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；gpio-keys（DT） 标志需按手册清除 |
-| Jetson：PWM 节点 + jetson-io.py | 外设时钟/状态（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
-| BeagleBone：/sys/devices/system/cpu/cpufreq/、HDMI 关闭 overlay | 看门狗/复位（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；Jetson.GPIO add_event_detect() 标志需按手册清除 |
+| Jetson：PWM 节点 + jetson-io.py | 外设时钟/状态（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
+| BeagleBone：/sys/devices/system/cpu/cpufreq/、HDMI 关闭 overlay | 看门狗/复位（调试寄存器与断点观测） | Lichee RV：D1 pinctrl-sunxi（不同） | 写前查明时钟已使能；Jetson.GPIO add_event_detect 标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```bash
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · Orange Pi Zero 3/Orange Pi 3B · R02-013 | 主题: 调试寄存器与断点观测
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · Orange Pi Zero 3/Orange Pi 3B ·  | 主题: 调试寄存器与断点观测
 # 焦点: Lichee RV：D1 pinctrl-sunxi（不同） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioinfo
 gpioget -c gpiochip0 17
@@ -75,7 +73,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（Orange Pi Zero 3/Orange Pi 3B）的「调试寄存器与断点观测」时，把 Lichee RV：D1 pinctrl-sunxi（不同） 作为入口、sysfs /sys/class/gpio（已弃用） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（Orange Pi Zero 3/Orange Pi 3B）的「调试寄存器与断点观测」时，把 Lichee RV：D1 pinctrl-sunxi（不同） 作为入口、sysfs /sys/class/gpio（已弃用） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「调试寄存器与断点观测」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-013）
+## 实作任务单
 
 - 任务 A（Orange Pi Zero 3/Orange Pi 3B）：围绕「调试寄存器与断点观测」在 Lichee RV：D1 pinctrl-sunxi（不同） 上搭建最小测试，记录 `cat /sys/kernel/debug/gpio` 的输出，并复核 `Orange Pi/NanoPi：Allwinner H616/H618 或 Rockchip pinctrl + DT overlay` 的读回值。
-- 任务 B：以 sysfs /sys/class/gpio（已弃用） 作交叉复核，对照 `timerfd_settime()（用户态）` 与 `Jetson.GPIO add_event_detect()` 复核周期、触发沿与标志清除，记录 R02-013 实测波形。
+- 任务 B：以 sysfs /sys/class/gpio（已弃用） 作交叉复核，对照 `timerfd_settime()（用户态）` 与 `Jetson.GPIO add_event_detect()` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「gpioset EBUSY（被 gpio-keys/LED/驱动占用）」边界场景，按本页定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Orange Pi Zero 3/Orange Pi 3B｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-013｜核验人/日期：______。
+- 验收记录：型号 Orange Pi Zero 3/Orange Pi 3B｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-013 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | Orange Pi Zero 3/Orange Pi 3B
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | Orange Pi Zero 3/Orange Pi 3B
 # 主题: 调试寄存器与断点观测 | 焦点: Lichee RV：D1 pinctrl-sunxi（不同）
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 config-pin -q P9.12（BeagleBone）
-echo 'verify R02-013 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-013 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-014（同系列同表型）](./r02-other-sbc-periph-014.md)
+- [相关速查表：（同系列同表型）](./r02-other-sbc-periph-014.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存](./r02-other-sbc-periph-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 外设/寄存](./r02-other-sbc-periph-014.md)

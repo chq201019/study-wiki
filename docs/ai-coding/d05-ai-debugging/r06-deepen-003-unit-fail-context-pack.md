@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：单元测试失败定位 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单"
-description: "单元测试失败定位 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "unit-fail", "context-pack", "deepen"]
+title: "深化：AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证—— 失败案例、复现验证与清单"
+description: "单元测试失败定位 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-003-unit-fail-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：单元测试失败定位 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单
+# AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证—— 失败案例、复现验证与清单
 
-验收 qahj07：时钟 202 MHz，偏移 0x90BD，重试 7 次，总线 PWM。 样例 qahj07：接口 ADC、阈值 55 %、温度 95 °C、频率 218 kHz、电压 1.8 V；主题 单元测试失败定位 · 调试上下文打包与修复验证。 配置 qahj07：样本 57 条，电流 78 mA，时钟 29 MHz，步长 34 B，频率 547 kHz。
+验收 qahj07：时钟 202 MHz，偏移 0x90BD，重试 7 次，总线 PWM。样例 qahj07：接口 ADC、阈值 55 %、温度 95 °C、频率 218 kHz、电压 1.8 V；主题单元测试失败定位 · 调试上下文打包与修复验证。配置 qahj07：样本 57 条，电流 78 mA，时钟 29 MHz，步长 34 B，频率 547 kHz。
 
 ## 适用范围与核验口径（ohotby）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 qahj07：阈值 58 %；总线 PWM；接口 DMA；样本 85 条；频率 277 kHz；电流 672 mA。 基线 qahj07：校验 0x478D，偏移 0x90BD，时钟 49 MHz，掩码 0x35F8，步长 11 B，超时 542 ms。 样例 qahj07：步长 31 B；频率 271 kHz；阈值 72 %；校验 0xF206；总线 ADC；掩码 0xDA3D。
+示例 qahj07：阈值 58 %；总线 PWM；接口 DMA；样本 85 条；频率 277 kHz；电流 672 mA。基线 qahj07：校验 0x478D，偏移 0x90BD，时钟 49 MHz，掩码 0x35F8，步长 11 B，超时 542 ms。样例 qahj07：步长 31 B；频率 271 kHz；阈值 72 %；校验 0xF206；总线 ADC；掩码 0xDA3D。
 
 ## 核心要点（8 条）（ohotby）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-003） |
 | `pytest -q -k unit_fail_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-003） |
 
-记录 qahj07：电流 824 mA、电压 3.5 V、超时 54 ms、时钟 149 MHz。 示例 qahj07：样本 77 份、偏移 0x90BD、总线 ADC、重试 8 次、接口 CAN、电流 743 mA。 验收 qahj07：重试 4 轮，温度 85 °C，阈值 93 %，功率 841 mW，频率 672 kHz，接口 ADC。
+记录 qahj07：电流 824 mA、电压 3.5 V、超时 54 ms、时钟 149 MHz。示例 qahj07：样本 77 份、偏移 0x90BD、总线 ADC、重试 8 次、接口 CAN、电流 743 mA。验收 qahj07：重试 4 轮，温度 85 °C，阈值 93 %，功率 841 mW，频率 672 kHz，接口 ADC。
 
 ```python
 # 主题：单元测试失败定位 · 调试上下文打包与修复验证（D05-deepen-003）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008044 / 80 MHz / 78 ms / 3.1 V / 91% / 132 KB / R06-D05 / E0481 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008044 / 80 MHz / 78 ms / 3.1 V / 91% / 132 KB / E0481 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ohotby）
 
-记录 qahj07：温度 69 °C、重试 6 次、接口 ADC、时钟 213 MHz。 记录 qahj07：温度 63 °C；电压 2.2 V；功率 625 mW；样本 50 组；频率 225 kHz；接口 UART。 对照 qahj07：电压 2.4 V；校验 0x0C45；接口 UART；步长 30 KB；时钟 84 MHz；偏移 0x1AAD；命令 pytest -q -x --tb=short。
+记录 qahj07：温度 69 °C、重试 6 次、接口 ADC、时钟 213 MHz。记录 qahj07：温度 63 °C；电压 2.2 V；功率 625 mW；样本 50 组；频率 225 kHz；接口 UART。对照 qahj07：电压 2.4 V；校验 0x0C45；接口 UART；步长 30 KB；时钟 84 MHz；偏移 0x1AAD；命令 pytest -q -x --tb=short。
 
-跟踪 qahj07：重试 1 轮；接口 GPIO；掩码 0xFCC1；偏移 0x2D80；步长 8 B。 记录 qahj07：电流 677 mA、阈值 55 %、功率 215 mW、校验 0xF206。 复核 qahj07：超时 166 ms，频率 646 kHz，电压 3.2 V，掩码 0x35F8，电流 752 mA。
+跟踪 qahj07：重试 1 轮；接口 GPIO；掩码 0xFCC1；偏移 0x2D80；步长 8 B。记录 qahj07：电流 677 mA、阈值 55 %、功率 215 mW、校验 0xF206。复核 qahj07：超时 166 ms，频率 646 kHz，电压 3.2 V，掩码 0x35F8，电流 752 mA。
 
-配置 qahj07：接口 UART，总线 DMA，电压 1.8 V，掩码 0x35F8，阈值 61 %，时钟 97 MHz。 口径 qahj07：电压 3.4 V；时钟 95 MHz；重试 1 次；频率 680 kHz；超时 370 ms；步长 46 KB。 样例 qahj07：功率 410 mW，频率 549 kHz，总线 CAN，掩码 0x35F8，温度 27 °C。 示例 qahj07：校验 0x478D；接口 I2C；频率 731 kHz；功率 571 mW；偏移 0xF3D5。 记录 qahj07：偏移 0x31D1，电流 125 mA，步长 61 B，功率 709 mW。
+配置 qahj07：接口 UART，总线 DMA，电压 1.8 V，掩码 0x35F8，阈值 61 %，时钟 97 MHz。口径 qahj07：电压 3.4 V；时钟 95 MHz；重试 1 次；频率 680 kHz；超时 370 ms；步长 46 KB。样例 qahj07：功率 410 mW，频率 549 kHz，总线 CAN，掩码 0x35F8，温度 27 °C。示例 qahj07：校验 0x478D；接口 I2C；频率 731 kHz；功率 571 mW；偏移 0xF3D5。记录 qahj07：偏移 0x31D1，电流 125 mA，步长 61 B，功率 709 mW。
 
 ## 关联阅读（ohotby）
 
-- R06 基础页：[r06-003-unit-fail-context-pack.md](r06-003-unit-fail-context-pack.md)
-- 同模块 R06 关联页（D05-new-026）：[r06-026-hardfault-hil-hypothesis-bisect.md](r06-026-hardfault-hil-hypothesis-bisect.md)
+- 基础页：[r06-003-unit-fail-context-pack.md](r06-003-unit-fail-context-pack.md)
+- 同模块关联页（D05-new-026）：[r06-026-hardfault-hil-hypothesis-bisect.md](r06-026-hardfault-hil-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ohotby）
 
-样例 qahj07：电压 3.5 V，样本 45 条，校验 0x989A，重试 8 次。 归档 qahj07：超时 579 ms、电流 58 mA、重试 4 轮、样本 14 组、功率 58 mW。 验收 qahj07：重试 4 轮；总线 CAN；电流 133 mA；电压 2.7 V。 记录 qahj07：时钟 53 MHz，电流 586 mA，超时 144 ms，电压 2.5 V。 提醒 qahj07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 qahj07：记录 D05-deepen-003 的主题为「单元测试失败定位 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+样例 qahj07：电压 3.5 V，样本 45 条，校验 0x989A，重试 8 次。归档 qahj07：超时 579 ms、电流 58 mA、重试 4 轮、样本 14 组、功率 58 mW。验收 qahj07：重试 4 轮；总线 CAN；电流 133 mA；电压 2.7 V。记录 qahj07：时钟 53 MHz，电流 586 mA，超时 144 ms，电压 2.5 V。提醒 qahj07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 qahj07：记录 D05-deepen-003 的主题为「单元测试失败定位 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：单元测试失败定位的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-002-unit-fail-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：集成与契约失败的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-004-contract-fail-min-repro.md)

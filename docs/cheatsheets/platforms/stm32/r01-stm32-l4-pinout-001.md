@@ -1,15 +1,13 @@
 ---
-title: "STM32L4/L4+ 引脚映射速查表：PB9（STM32L432KC · R01-001）"
-description: "STM32L4/L4+ 引脚映射速查表：PB9；适用 STM32L432KC 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L4/L4+ 引脚映射速查表：PB9（STM32L432KC）"
+description: "STM32L4/L4+ 引脚映射速查表：PB9；适用 STM32L432KC 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L432KC / STM32CubeL4 v1.18.1 / HAL v1.18.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L4/L4+ Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 引脚映射速查表：PB9（STM32L432KC · R01-001）
+# STM32L4/L4+ 引脚映射速查表：PB9（STM32L432KC）
 
-> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L432KC）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L4/L4+（代表型号：STM32L432KC）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **PB7**：复用/功能为 GPIOB_7 / I2C1_SDA / USART1_RX（重映射）；电气与使用约束：I2C SDA 常用；上拉电阻按总线电容与速率选择；现代系列用 MODER/OSPEEDR/PUPDR/AFR 配置，注意 GPIO 复位后模拟模式。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **PA2**（GPIOA_2 / USART2_TX / ADC1_IN2 / TIM2_CH3）：默认串口 TX 常用；连接 USB-TTL 交叉到 RX；现代系列用 MODER/OSPEEDR/PUPDR/AFR 配置，注意 GPIO 复位后模拟模式；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **串口/总线默认引脚（STM32L4/L4+）** 支持 UART TX=PA9（USART1_TX）、RX=PA10（USART1_RX）；I2C SDA=PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）、SCL=PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR）；SPI MOSI=PA7（SPI1_MOSI）、SCK=PA5（SPI1_SCK）；边界条件：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **引脚分配与 strapping 检查（STM32L4/L4+）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 STM32L432KC；1.71–3.6V；GPIO 多数 5V 容忍（FT）；按 ST RM0351 STM32L4x5/x6 Reference Manual Rev 9 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+7. **引脚分配与 strapping 检查（STM32L4/L4+）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 STM32L432KC；1.71–3.6V；GPIO 多数 5V 容忍（FT）；按 ST RM0351 STM32L4x5/x6 Reference Manual Rev 9 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **PWM/定时器资源（STM32L4/L4+）**（Cortex-M4F 80 MHz（L4+ 120 MHz） 的定时器/PWM 通道）：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **PA10** 支持 GPIOA_10 / USART1_RX / TIM1_CH3 / USB_ID（部分）；边界条件：常用调试串口 RX；接 USB-TTL 交叉连接；现代系列用 MODER/OSPEEDR/PUPDR/AFR 配置，注意 GPIO 复位后模拟模式；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **PA5**：复用/功能为 GPIOA_5 / SPI1_SCK / ADC1_IN5 / TIM2_CH1；电气与使用约束：SPI 时钟；高速时缩短走线并配置 GPIO 速度等级；现代系列用 MODER/OSPEEDR/PUPDR/AFR 配置，注意 GPIO 复位后模拟模式。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-l4-pinout-002](./r01-stm32-l4-pinout-002.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 外设/寄存器速查表：Flash 与启动（STM32L432KC · R0](./r01-stm32-l4-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 引脚映射速查表：PB8（STM32L476RGT6）](./r01-stm32-l4-pinout-002.md)

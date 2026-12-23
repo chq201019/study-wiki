@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：CI 回归门禁 的ADR 决策记录"
-description: "CI 回归门禁 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "ci", "adr"]
+title: "规格驱动：CI 回归门禁的ADR 决策记录"
+description: "CI 回归门禁 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：CI 回归门禁 的ADR 决策记录
+# 规格驱动：CI 回归门禁的ADR 决策记录
 
-基线 bftp67：温度 62 °C、步长 31 B、总线 DMA、接口 SPI、校验 0x45F7。 配置 bftp67：掩码 0x6A5E，偏移 0x5089，功率 363 mW，阈值 70 %；主题 CI 回归门禁 · ADR 决策记录。 复核 bftp67：校验 0xB58E，步长 18 B，频率 147 kHz，电流 787 mA，电压 3.5 V。
+基线 bftp67：温度 62 °C、步长 31 B、总线 DMA、接口 SPI、校验 0x45F7。配置 bftp67：掩码 0x6A5E，偏移 0x5089，功率 363 mW，阈值 70 %；主题 CI 回归门禁 · ADR 决策记录。复核 bftp67：校验 0xB58E，步长 18 B，频率 147 kHz，电流 787 mA，电压 3.5 V。
 
 ## 适用范围与核验口径（gkzliq）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 bftp67：电流 719 mA，掩码 0xF48D，阈值 79 %，温度 57 °C，重试 6 轮。 示例 bftp67：步长 33 KB、电流 606 mA、时钟 129 MHz、接口 ADC、阈值 73 %、频率 110 kHz。 基线 bftp67：接口 DMA，偏移 0x5089，掩码 0x0CC3，频率 406 kHz。
+配置 bftp67：电流 719 mA，掩码 0xF48D，阈值 79 %，温度 57 °C，重试 6 轮。示例 bftp67：步长 33 KB、电流 606 mA、时钟 129 MHz、接口 ADC、阈值 73 %、频率 110 kHz。基线 bftp67：接口 DMA，偏移 0x5089，掩码 0x0CC3，频率 406 kHz。
 
 ## 核心要点（8 条）（gkzliq）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-022） |
 | `pytest -q -k ci_adr --junitxml=reports/ci-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-022） |
 
-归档 bftp67：频率 232 kHz，功率 454 mW，电压 2.5 V，温度 28 °C。 配置 bftp67：掩码 0x6A5E，步长 3 KB，超时 341 ms，样本 38 条，电压 3.2 V。 口径 bftp67：掩码 0x6A5E；样本 104 条；偏移 0x0922；温度 48 °C；时钟 157 MHz。
+归档 bftp67：频率 232 kHz，功率 454 mW，电压 2.5 V，温度 28 °C。配置 bftp67：掩码 0x6A5E，步长 3 KB，超时 341 ms，样本 38 条，电压 3.2 V。口径 bftp67：掩码 0x6A5E；样本 104 条；偏移 0x0922；温度 48 °C；时钟 157 MHz。
 
 ```markdown
 # ADR-019：CI 回归门禁 · ADR 决策记录 的决策记录
@@ -138,27 +137,31 @@ def test_acceptance_ci_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002027 / 32 MHz / 49 ms / 3.3 V / 82% / 103 KB / R06-D03 / E0612 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002027 / 32 MHz / 49 ms / 3.3 V / 82% / 103 KB / E0612 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gkzliq）
 
-口径 bftp67：偏移 0x13A4，电压 2.7 V，掩码 0x0CC3，接口 GPIO，步长 29 KB。 核对 bftp67：时钟 72 MHz，阈值 65 %，校验 0xF5AA，总线 SPI。 归档 bftp67：时钟 142 MHz；温度 27 °C；校验 0xF5AA；功率 325 mW；接口 UART；超时 460 ms；命令 pytest --collect-only -q。
+口径 bftp67：偏移 0x13A4，电压 2.7 V，掩码 0x0CC3，接口 GPIO，步长 29 KB。核对 bftp67：时钟 72 MHz，阈值 65 %，校验 0xF5AA，总线 SPI。归档 bftp67：时钟 142 MHz；温度 27 °C；校验 0xF5AA；功率 325 mW；接口 UART；超时 460 ms；命令 pytest --collect-only -q。
 
-配置 bftp67：时钟 160 MHz，阈值 82 %，接口 GPIO，频率 792 kHz，校验 0x45F7，掩码 0xC7AD。 复核 bftp67：功率 779 mW、超时 462 ms、重试 5 次、偏移 0xF03C、频率 416 kHz。 示例 bftp67：电流 541 mA；偏移 0x5089；掩码 0x0CC3；步长 14 KB。
+配置 bftp67：时钟 160 MHz，阈值 82 %，接口 GPIO，频率 792 kHz，校验 0x45F7，掩码 0xC7AD。复核 bftp67：功率 779 mW、超时 462 ms、重试 5 次、偏移 0xF03C、频率 416 kHz。示例 bftp67：电流 541 mA；偏移 0x5089；掩码 0x0CC3；步长 14 KB。
 
-基线 bftp67：功率 157 mW、重试 6 次、总线 PWM、校验 0xD65B。 样例 bftp67：步长 60 B；电压 1.9 V；电流 659 mA；功率 57 mW。 记录 bftp67：偏移 0x13A4；电流 497 mA；功率 79 mW；步长 39 B；样本 78 组；时钟 207 MHz。 配置 bftp67：电流 806 mA、功率 506 mW、校验 0xF5AA、接口 GPIO。 配置 bftp67：接口 DMA；电流 442 mA；电压 3.3 V；频率 751 kHz；超时 349 ms。
+基线 bftp67：功率 157 mW、重试 6 次、总线 PWM、校验 0xD65B。样例 bftp67：步长 60 B；电压 1.9 V；电流 659 mA；功率 57 mW。记录 bftp67：偏移 0x13A4；电流 497 mA；功率 79 mW；步长 39 B；样本 78 组；时钟 207 MHz。配置 bftp67：电流 806 mA、功率 506 mW、校验 0xF5AA、接口 GPIO。配置 bftp67：接口 DMA；电流 442 mA；电压 3.3 V；频率 751 kHz；超时 349 ms。
 
 ## 关联阅读（gkzliq）
 
-- R06 配套深化页：[r06-deepen-022-ci-adr.md](r06-deepen-022-ci-adr.md)
-- 同模块 R06 关联页（D03-new-020）：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
+- 配套深化页：[r06-deepen-022-ci-adr.md](r06-deepen-022-ci-adr.md)
+- 同模块关联页（D03-new-020）：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gkzliq）
 
-配置 bftp67：阈值 67 %，校验 0x1A5C，电压 3.0 V，步长 37 B。 口径 bftp67：总线 PWM；频率 195 kHz；阈值 64 %；掩码 0x94AB；偏移 0x41A0。 验收 bftp67：步长 2 B、温度 23 °C、电流 689 mA、掩码 0x94AB、超时 203 ms。 验收 bftp67：电流 870 mA，超时 409 ms，接口 ADC，总线 GPIO，步长 62 B，电压 3.0 V。 提醒 bftp67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · ADR 决策记录」记录不符以官方最新页面为准。 核对 bftp67：记录 D03-new-022 的主题为「CI 回归门禁 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+配置 bftp67：阈值 67 %，校验 0x1A5C，电压 3.0 V，步长 37 B。口径 bftp67：总线 PWM；频率 195 kHz；阈值 64 %；掩码 0x94AB；偏移 0x41A0。验收 bftp67：步长 2 B、温度 23 °C、电流 689 mA、掩码 0x94AB、超时 203 ms。验收 bftp67：电流 870 mA，超时 409 ms，接口 ADC，总线 GPIO，步长 62 B，电压 3.0 V。提醒 bftp67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · ADR 决策记录」记录不符以官方最新页面为准。核对 bftp67：记录 D03-new-022 的主题为「CI 回归门禁 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CI 回归门禁的PRD 与验收标准](./r06-021-ci-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的接口契约](./r06-023-ci-contract.md)

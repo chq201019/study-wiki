@@ -1,15 +1,13 @@
 ---
-title: "STM32L1 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L152RET6 · R01-002）"
-description: "STM32L1 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32L152RET6 与 STM32CubeL1 v1.10.4 / HAL v1.10.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L1 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L152RET6）"
+description: "STM32L1 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32L152RET6 与 STM32CubeL1 v1.10.4 / HAL v1.10.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / STM32L152RET6 / STM32CubeL1 v1.10.4 / HAL v1.10.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32L1 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L152RET6 · R01-002）
+# STM32L1 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32L152RET6）
 
-> **适用型号/版本**：STM32L1（代表型号：STM32L152RET6）｜ **SDK/工具链**：STM32CubeL1 v1.10.4 / HAL v1.10.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L1（代表型号：STM32L152RET6）｜ **SDK/工具链**：STM32CubeL1 v1.10.4 / HAL v1.10.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-l1-porting-003](./r01-stm32-l1-porting-003.md)
+
+---
+
+**上一篇**：[STM32L1 移植/验证速查表：从 STM32F1 迁到 STM32L4/L4+：GPIO 与](./r01-stm32-l1-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 移植/验证速查表：从 STM32F4 迁到 ESP32-S3：UART/I2C/](./r01-stm32-l1-porting-003.md)

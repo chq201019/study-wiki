@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32-DevKitC V4 · R02-008）"
-description: "ESP32 classic 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32-DevKitC V4）"
+description: "ESP32 classic 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-classic"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-classic"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-DevKitC V4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32-DevKitC V4 · R02-008）
+# ESP32 classic 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32-DevKitC V4）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：GPIO_INTR_HIGH_LEVEL 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **ADC/比较器触发与采样寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic；E (xxx) ledc: ledc_set_duty: channel not configured 是「ADC/比较器触发与采样寄存器」高发异常；对照本页手册与勘误表比对寄存器复位值、保留位和写入顺序。
 10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：运用 openocd -f board/esp32-wrover-kit-3.3v.cfg、xtensa-esp32-elf-gdb build/app.elf 或调试器读回 GPIO_IN_REG 与外设状态寄存器；结合 GPIO1/GPIO3（UART0 TX/RX） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT_W1TS_REG 等目标寄存器逐项测试。
+11. **迁移与兼容性查验 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT_W1TS_REG 等目标寄存器逐项测试。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 Espressif ESP32 Errata List（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -58,14 +56,14 @@ sources:
 | GPIO_OUT_W1TS_REG | GPIO 模式/数据（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | GPIO_OUT_W1TC_REG | 中断/复用设置（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | GPIO_IN_REG | 定时器/PWM（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前校验时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| LEDC_HSTIMER0_CONF_REG | 低功耗/唤醒（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前核实时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| LEDC_HSTIMER0_CONF_REG | 低功耗/唤醒（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前核实时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | LEDC_HSTIMER1_CONF_REG | 外设时钟/状态（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前查明时钟已使能；RTC WDT 标志需按手册清除 |
-| RTC_CNTL_STATE0_REG | 看门狗/复位（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前查明时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| RTC_CNTL_STATE0_REG | 看门狗/复位（ADC/比较器触发与采样寄存器） | GPIO_IN_REG | 写前查明时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32-DevKitC V4 · R02-008
+// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32-DevKitC V4 · 
 // 主题: ADC/比较器触发与采样寄存器 | 焦点: GPIO_IN_REG
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -88,7 +86,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic（ESP32-DevKitC V4）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 GPIO_IN_REG 与 IO_MUX_GPIOx_REG，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic（ESP32-DevKitC V4）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 GPIO_IN_REG 与 IO_MUX_GPIOx_REG，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,21 +100,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「ADC/比较器触发与采样寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ESP32-DevKitC V4）：围绕「ADC/比较器触发与采样寄存器」在 GPIO_IN_REG 上搭建最小复验，记录 `esptool.py --chip esp32 read_mac` 的输出，并比对 `GPIO_OUT_REG` 的读回值。
-- 任务 B：以 IO_MUX_GPIOx_REG 作交叉排查，对照 `LEDC_HSTIMER1_CONF_REG` 与 `RTC_CNTL 唤醒中断` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 IO_MUX_GPIOx_REG 作交叉排查，对照 `LEDC_HSTIMER1_CONF_REG` 与 `RTC_CNTL 唤醒中断` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（gpio_config 参数越界）」边界场景，按本篇定位步骤排查并用 `xtensa-esp32-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ESP32 classic | ESP32-DevKitC V4
+#  复核命令单 | ESP32 classic | ESP32-DevKitC V4
 # 主题: ADC/比较器触发与采样寄存器 | 焦点: GPIO_IN_REG
 idf.py --version
 idf.py set-target esp32
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -135,4 +133,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-esp32-classic-periph-009.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-classic-periph-009.md)
+
+---
+
+**上一篇**：[ESP32 classic 外设/寄存器速查表：PCNT 脉冲计数与输入捕获（ESP32-WRO](./r02-esp32-classic-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-PICO](./r02-esp32-classic-periph-009.md)

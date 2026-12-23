@@ -1,18 +1,16 @@
 ---
-title: "STM32F7 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32F722RET6 · R02-003）"
-description: "STM32F7 引脚映射速查表：定时器通道与 PWM 输出引脚；适用 STM32F722RET6 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F7 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32F722RET6）"
+description: "STM32F7 引脚映射速查表：定时器通道与 PWM 输出引脚；适用 STM32F722RET6 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f7"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f7"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F7 / STM32F722RET6 / STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F7 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F7 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32F722RET6 · R02-003）
+# STM32F7 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32F722RET6）
 
-> **适用型号/版本**：STM32F7（代表：STM32F722RET6）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：STM32F7（代表：STM32F722RET6）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **定时器通道与 PWM 输出引脚｜典型模块引脚选择**：SPI TFT（PA5/PA6/PA7）、SDRAM/FMC 显示屏（FMC 引脚按封装）、以太网 RMII（PA1/PA2/PA7 等） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **定时器通道与 PWM 输出引脚 / 低功耗与定时引脚约束**：Cache 在低功耗切换时需维护；低功耗唤醒引脚需来自 PWR_CR1 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异 · 定时器通道与 PWM 输出引脚**：同系列不同封装或板卡（Nucleo-F767ZI、STM32F746ZGT6）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用查验（定时器通道与 PWM 输出引脚）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **迁移与原理图复用查验（定时器通道与 PWM 输出引脚）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **定时器通道与 PWM 输出引脚｜核验与来源**：核验日期 2026-12-16；参照 ST STM32F7 系列 Errata（2026-12 核验） 与 ST RM0410 STM32F76xxx/77xxx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR/Cache）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F7 EXTI · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · STM32F722RET6 · R02-003
+/* STM32Cube STM32F7 EXTI · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · STM32F722RET6 · 
  * 主题: 定时器通道与 PWM 输出引脚 | 焦点: PE0–PE15（FMC/定时器复用） */
 #include "stm32f7xx_hal.h"
 void r02_exti_init(void) {
@@ -80,35 +78,35 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F7 的「定时器通道与 PWM 输出引脚」，先在实板或仿真中复验 PE0–PE15（FMC/定时器复用），再对照 PH0/PH1（HSE 晶振） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F7 的「定时器通道与 PWM 输出引脚」，先在实板或仿真中复验 PE0–PE15（FMC/定时器复用），再对照 PH0/PH1（HSE 晶振） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - DMA 缓冲数据陈旧（D-Cache 未 invalidate）。
 - Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错。
 - RCC 外设时钟未使能，寄存器写入无效。
-- 复现边界：R02-003 的结论以 STM32CubeF7 v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF7 v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF7 v1.17.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「定时器通道与 PWM 输出引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（STM32F722RET6）：围绕「定时器通道与 PWM 输出引脚」在 PE0–PE15（FMC/定时器复用） 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32f7x.cfg` 的输出，并查验 `GPIOA_OSPEEDR` 的读回值。
-- 任务 B：以 PH0/PH1（HSE 晶振） 作交叉查验，对照 `TIM1_PSC` 与 `EXTI15_10` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 PH0/PH1（HSE 晶振） 作交叉查验，对照 `TIM1_PSC` 与 `EXTI15_10` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「EXTI 中断不进（SYSCFGEN 未开或 EXTICR 未写）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F722RET6｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 STM32F722RET6｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | STM32F7 | STM32F722RET6
+#  复核命令单 | STM32F7 | STM32F722RET6
 # 主题: 定时器通道与 PWM 输出引脚 | 焦点: PE0–PE15（FMC/定时器复用）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-stm32-f7-pinout-004.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f7-pinout-004.md)
+
+---
+
+**上一篇**：[STM32F7 引脚映射速查表：中断引脚与边沿触发映射（STM32F767ZIT6 ·](./r02-stm32-f7-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F7 引脚映射速查表：GPIO 复用 AF 与调试引脚（STM32F746G-DISC](./r02-stm32-f7-pinout-004.md)

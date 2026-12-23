@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/boards/linux/raspberry-pi.mdx
-deepened_in: 第2层R08
 description: 跑完整 Linux 的 ARM 单板机：Pi 5 用 BCM2712 四核 A76 @2.4GHz、用户 GPIO 归 RP1 南桥管、RPi.GPIO 与 pigpio 在 Pi 5 上直接失效、排针全是 3.3V 且没有 ADC、5V 进 GPIO 会烧板
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sidebar_position: 1
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
@@ -41,17 +35,13 @@ tags:
 - hardware
 - hw-01
 - 基座与快速上手
-- r04
 - 模拟电源电机电池
 - power
 - adc
 - inplace
-- r06
 - RTOS并发调度
 - rtos-kernel
 - lowpower
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/audio
 - audio
@@ -70,13 +60,9 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「图像/音频/帧率/延迟质量测量」对《树莓派（Raspberry Pi 5 / 4B）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-HW-01-235）。
 
-> **第 2 层 R06 深化说明**：围绕「晶振频偏与时钟抖动」对《树莓派（Raspberry Pi 5 / 4B）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-01-228）。
 
-> **第 2 层 R04 深化说明**：围绕「上电时序与软启动」对《树莓派（Raspberry Pi 5 / 4B）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-01-218）。
 
-> **第 2 层 R01 深化说明**：围绕「故障复盘与维护」对《树莓派（Raspberry Pi 5 / 4B）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 树莓派（Raspberry Pi 5 / 4B）
 
@@ -166,7 +152,7 @@ Zero 2 W     RP3A0 SiP（BCM2710A1），四核 Cortex-A53 @1GHz，512MB
 | 项目 | Pi 5 | Pi 4B | Zero 2 W |
 | --- | --- | --- | --- |
 | 系统存储 | microSD 卡槽（高速 SDR104 模式） | microSD 卡槽 | microSD 卡槽 |
-| GPIO 排针 | 标准 40-pin，28 个用户 GPIO | 标准 40-pin，28 个用户 GPIO | 40-pin  footprint（排针通常未焊接） |
+| GPIO 排针 | 标准 40-pin，28 个用户 GPIO | 标准 40-pin，28 个用户 GPIO | 40-pin footprint（排针通常未焊接） |
 | PCIe | 1 × PCIe 2.0 x1 | 无 | 无 |
 | MIPI 座形式 | 22-way、0.5 mm 间距 “mini” FPC | 15-way、1 mm 间距 “standard” FPC | 15-way CSI 座 |
 | PoE | 支持 PoE+，需独立 PoE+ HAT | 支持 PoE，需 PoE HAT | 不支持 |
@@ -602,7 +588,7 @@ Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接�
 补充事实（官方 USB PD 白皮书口径）：
 
 - Pi 5 在 5 V / 5 A 电源下，可为下游 USB 设备提供约 1.6 A；使用其他兼容电源时，USB 设备电流被限制到 600 mA。
-- Pi 5 通过 USB PD 协商 5 V 5A；协商不到 5A PDO 时回落到 3A，只要外设负载在 3A  envelope 内可平稳运行。
+- Pi 5 通过 USB PD 协商 5 V 5A；协商不到 5A PDO 时回落到 3A，只要外设负载在 3A envelope 内可平稳运行。
 - 所有 SBC 只使用 5 V 电源档位，不协商其他电压档。
 
 ### 热管理与降频
@@ -787,16 +773,15 @@ Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接�
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《树莓派（Raspberry Pi 5 / 4B）》** 的 **故障复盘与维护**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：故障复盘与维护的结论与适用边界
 
-故障复盘要保留现场波形、日志、批次和修改记录，用鱼骨图或五问法找到可验证根因；维护文档写明症状、定位步骤、临时措施和永久修复。 在「《树莓派（Raspberry Pi 5 / 4B）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+故障复盘要保留现场波形、日志、批次和修改记录，用鱼骨图或五问法找到可验证根因；维护文档写明症状、定位步骤、临时措施和永久修复。在「《树莓派（Raspberry Pi 5 / 4B）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-学习与实施《树莓派（Raspberry Pi 5 / 4B）》的故障复盘与维护时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「故障复盘与维护」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+学习与实施《树莓派（Raspberry Pi 5 / 4B）》的故障复盘与维护时，先建立最小可复现基线，再逐步扩展到真实场景。本文以「故障复盘与维护」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 涉及 3.3V 与 5V 混合系统时，逐脚核对器件是否 5V 容忍，开漏输出需要上拉到目标电压域，电平转换芯片要确认方向、速率与上电高阻状态。
 
@@ -804,7 +789,7 @@ Pi 5 提供两个 **4-lane MIPI 收发器**，摄像头和显示屏都可以接�
 
 故障复盘要保留现场波形、日志、批次和修改记录，用鱼骨图或五问法找到可验证根因；维护文档写明症状、定位步骤、临时措施和永久修复。
 
-从《树莓派（Raspberry Pi 5 / 4B）》的规格来看，关键事实包括：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；树莓派是一块 跑完整 Linux 操作系统 的单板计算机（SBC，Single Board Computer），和 ESP32 S3 ../esp/esp32 s3 、 STM32 H7 ../stm/h7 那种“烧录固件的单片机”是。这些参数在「故障复盘与维护」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《树莓派（Raspberry Pi 5 / 4B）》的规格来看，关键事实包括：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；树莓派是一块跑完整 Linux 操作系统的单板计算机（SBC，Single Board Computer），和 ESP32 S3 ../esp/esp32 s3、STM32 H7 ../stm/h7 那种“烧录固件的单片机”是。这些参数在「故障复盘与维护」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
 
@@ -840,7 +825,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-记录时至少保留正常样本与异常样本各一组，注明如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买对应的引脚、寄存器或配置项。 特别要确认 `如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+记录时至少保留正常样本与异常样本各一组，注明如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买对应的引脚、寄存器或配置项。特别要确认 `如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -867,8 +852,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《树莓派（Raspberry Pi 5 / 4B）》 参数 | 如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 故障复盘与维护 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《树莓派（Raspberry Pi 5 / 4B）》 参数 | 如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 故障复盘与维护实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -917,143 +902,142 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 - [SQLite 本地库：数据处理与持久化（进阶）](/docs/software/r01-sw09-gui-iot-data/017-obj09-asp27)（软件编程·SW-09）
 - [网络核与低功耗域：定时器与PWM输出（复盘）](/docs/chips/r01-ch04-nrf52-53-54/007-obj15-asp13)（芯片专栏·CH-04）
-- [深化：menuconfig 配置：编译构建与产物检查](/docs/quickstart/qs-01-deepen/022-shenhua-obj05-asp05)（快速上手·QS-01）
+- [menuconfig 配置：编译构建与产物检查](/docs/quickstart/qs-01-deepen/022-shenhua-obj05-asp05)（快速上手·QS-01）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：RP2350 Pico 2：移植适配与兼容（对照）](/docs/hardware/hw-01-deepen/025-shenhua-obj09-asp23)
-
----
-
-### R03 独立深化页互链
-
-- [深化：STC89C52 最小系统板：跨型号总线复用对照（清单）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-023)
-
+- [RP2350 Pico 2：移植适配与兼容（对照）](/docs/hardware/hw-01-deepen/025-shenhua-obj09-asp23)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 核心结论：《树莓派（Raspberry Pi 5 / 4B）》 的 上电时序与软启动 必须同时核对 GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 状态与 pwm_enable 返回值，R04-HW-01-218 给出完整证据链。
+- [STC89C52 最小系统板：跨型号总线复用对照（清单）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-023)
+
+
+---
+
+
+> 核心结论：《树莓派（Raspberry Pi 5 / 4B）》 的上电时序与软启动必须同时核对 GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 状态与 pwm_enable 返回值，给出完整证据链。
 
 ## 知识点 1：《树莓派（Raspberry Pi 5 / 4B）》 · 上电时序与软启动：安全结论与边界
 
-面向 《树莓派（Raspberry Pi 5 / 4B）》 的 上电时序与软启动，R04-HW-01-218 不采用“应该能通”的判断，而要求给出 GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 读回与误差记录三类证据。围绕 《树莓派（Raspberry Pi 5 / 4B）》 的 上电时序与软启动，R04-HW-01-218 把验收条件固定为：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；所有数值都绑定 Linux 开发板（树莓派/RK3568/全志） 与 2026-12-16 资料版本。
+面向 《树莓派（Raspberry Pi 5 / 4B）》 的上电时序与软启动，不采用“应该能通”的判断，而要求给出 GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 读回与误差记录三类证据。围绕 《树莓派（Raspberry Pi 5 / 4B）》 的上电时序与软启动，把验收条件固定为：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；所有数值都绑定 Linux 开发板（树莓派/RK3568/全志） 与 2026-12-16 资料版本。
 
-记录号 R04-HW-01-218 中，本页对象「《树莓派（Raspberry Pi 5 / 4B）》」在 HW-01 的关键约束为：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-01-218 将主题 电源与保护 与 安全 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《树莓派（Raspberry Pi 5 / 4B）》」在 HW-01 的关键约束为：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与安全模式绑定，所有结论都带适用条件。
 
 - 适用对象：《树莓派（Raspberry Pi 5 / 4B）》（HW-01 / 电源与保护）。
 - 目标模式：安全；主参考：Linux 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 读回与 82.1% 效率/误差目标同时成立（R04-HW-01-218）。
+- 核心判据：GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 读回与 82.1% 效率/误差目标同时成立。
 
-下表把 R04-HW-01-218 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《树莓派（Raspberry Pi 5 / 4B）》（HW-01）：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《树莓派（Raspberry Pi 5 / 4B）》（HW-01）：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 12 V 输入转 3.3 V/3 A，开关 1200 kHz，纹波 50 mVpp，目标效率 82.1% |
 | F3 寄存器/配置 | /sys/class/regulator/regulator.0/microvolts 与 CRU_CLKSEL；接口调用 pwm_enable / regulator_set_voltage |
 | F4 引脚/通道 | GPIO25/MOTOR_EN；中断/事件 I2C 中断 |
 | F5 异常与边界 | -EINVAL period/duty 配置非法；-EBUSY PWM 已被占用 |
 | F6 公式/判据 | η=Pout/Pin，输出 9.9 W；若效率 82.1%，输入约 12.1 W，损耗 2.2 W |
-| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + iio-tools/libiio + sysfs + 示波器；记录号 R04-HW-01-218 |
+| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + iio-tools/libiio + sysfs + 示波器；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《树莓派（Raspberry Pi 5 / 4B）》的上电时序与软启动边界与恢复
 
-对 《树莓派（Raspberry Pi 5 / 4B）》 做边界注入，R04-HW-01-218 覆盖断线、短路、过压、欠压、过温与 I2C 中断 抢占，记录检测时间与恢复动作。遇到 《树莓派（Raspberry Pi 5 / 4B）》 的 -EBUSY PWM 已被占用，R04-HW-01-218 用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。
+对 《树莓派（Raspberry Pi 5 / 4B）》 做边界注入，覆盖断线、短路、过压、欠压、过温与 I2C 中断抢占，记录检测时间与恢复动作。遇到 《树莓派（Raspberry Pi 5 / 4B）》 的 -EBUSY PWM 已被占用，用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。
 
-R04-HW-01-218 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-01-218） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO25/MOTOR_EN 复用、时钟门控、/sys/class/regulator/regulator.0/microvolts 未使能 | 读回 /sys/class/regulator/regulator.0/microvolts 与 CRU_CLKSEL，量供电 12 V | 按初始化顺序修复并回归 |
-| -EINVAL period/duty 配置非法 | 标志未清/模式不匹配/外围过载 | 查 I2C 中断 计数与 GPIO25/MOTOR_EN 波形 | 清标志、降额或重配 |
+| -EINVAL period/duty 配置非法 | 标志未清/模式不匹配/外围过载 | 查 I2C 中断计数与 GPIO25/MOTOR_EN 波形 | 清标志、降额或重配 |
 | -EBUSY PWM 已被占用 | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 20°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-01-218）：至少覆盖 12 V ±10%、3.3 V 负载 3 A、环境 25°C 至 125°C、-EINVAL period/duty 配置非法 与 -EBUSY PWM 已被占用 两类异常；每次只改一个变量，并把修复前后 GPIO25/MOTOR_EN 波形与 /sys/class/regulator/regulator.0/microvolts 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、3.3 V 负载 3 A、环境 25°C 至 125°C、-EINVAL period/duty 配置非法与 -EBUSY PWM 已被占用两类异常；每次只改一个变量，并把修复前后 GPIO25/MOTOR_EN 波形与 /sys/class/regulator/regulator.0/microvolts 读回写入复盘表。
 
 ## 知识点 3：上电时序与软启动背后的电路、公式与/sys/class/regulator/regulator.0/microvolts
 
-对于 《树莓派（Raspberry Pi 5 / 4B）》，R04-HW-01-218 提醒模式与量程是两件事：pwm_enable 的配置参数需与 GPIO25/MOTOR_EN 的硬件分压/增益匹配，否则满量程会被误判。从数据手册视角，《树莓派（Raspberry Pi 5 / 4B）》 的 上电时序与软启动 对应 /sys/class/regulator/regulator.0/microvolts、CRU_CLKSEL 与 I2C 中断 三组资源，R04-HW-01-218 逐项列出位域、复位值与写入条件。
+对于 《树莓派（Raspberry Pi 5 / 4B）》，提醒模式与量程是两件事：pwm_enable 的配置参数需与 GPIO25/MOTOR_EN 的硬件分压/增益匹配，否则满量程会被误判。从数据手册视角，《树莓派（Raspberry Pi 5 / 4B）》 的上电时序与软启动对应 /sys/class/regulator/regulator.0/microvolts、CRU_CLKSEL 与 I2C 中断三组资源，逐项列出位域、复位值与写入条件。
 
-平台事实（R04-HW-01-218）：regulator 框架通过设备树与约束配置电压/电流，/sys/class/regulator/regulator.N/microvolts 可读当前电压。本页对象 《树莓派（Raspberry Pi 5 / 4B）》（R04-HW-01-218）的 上电时序与软启动 因此必须同时核对 GPIO25/MOTOR_EN、/sys/class/regulator/regulator.0/microvolts 与 CRU_CLKSEL 的实测/读回条件。
+平台事实：regulator 框架通过设备树与约束配置电压/电流，/sys/class/regulator/regulator.N/microvolts 可读当前电压。本页对象 《树莓派（Raspberry Pi 5 / 4B）》的上电时序与软启动因此必须同时核对 GPIO25/MOTOR_EN、/sys/class/regulator/regulator.0/microvolts 与 CRU_CLKSEL 的实测/读回条件。
 
-公式与口径（R04-HW-01-218）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 4：上电时序与软启动选型：《树莓派（Raspberry Pi 5 / 4B）》的替代与边界
 
-与纯软件滤波相比，R04-HW-01-218 指出 《树莓派（Raspberry Pi 5 / 4B）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 50.0 µs 采样窗口与 DMA 带宽。对照实验 R04-HW-01-218 显示，《树莓派（Raspberry Pi 5 / 4B）》 在 10 kHz 与 1.8 V 参考下的表现优于通用轮询方案，但占用 /sys/class/regulator/regulator.0/microvolts 与 GPIO25/MOTOR_EN 资源。
+与纯软件滤波相比，指出 《树莓派（Raspberry Pi 5 / 4B）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 50.0 µs 采样窗口与 DMA 带宽。对照实验显示，《树莓派（Raspberry Pi 5 / 4B）》 在 10 kHz 与 1.8 V 参考下的表现优于通用轮询方案，但占用 /sys/class/regulator/regulator.0/microvolts 与 GPIO25/MOTOR_EN 资源。
 
-R04-HW-01-218 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-01-218） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Linux 开发板（树莓派/RK3568/全志） + pwm_enable + GPIO25/MOTOR_EN | Linux 6.x + iio-tools/libiio + sysfs + 示波器 验证 |
+| 本页方案 | Linux 开发板（树莓派/RK3568/全志） + pwm_enable + GPIO25/MOTOR_EN | Linux 6.x + iio-tools/libiio + sysfs + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
-| 移植注意 | /sys/class/regulator/regulator.0/microvolts、I2C 中断 与 regulator_set_voltage 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | /sys/class/regulator/regulator.0/microvolts、I2C 中断与 regulator_set_voltage 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-01-218）：本页所引 Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO25/MOTOR_EN 后，R04-HW-01-218 要求用同一组 1.8 V / 10 kHz / 20 kSPS 用例重跑，确认 pwm_enable 行为与 -EINVAL period/duty 配置非法 处理不变。
+版本与兼容提醒：本页所引 Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO25/MOTOR_EN 后，要求用同一组 1.8 V / 10 kHz / 20 kSPS 用例重跑，确认 pwm_enable 行为与 -EINVAL period/duty 配置非法处理不变。
 
 ## 知识点 5：可复现步骤：《树莓派（Raspberry Pi 5 / 4B）》的上电时序与软启动
 
-在 R04-HW-01-218 的 安全 版本里，参数按 12 V 输入、3.3 V 输出、3 A 负载写入，并在串口输出中打印实际读数。为避免把配置错误误判为硬件故障，R04-HW-01-218 先用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 检查时钟、复位与引脚复用，再观察 GPIO25/MOTOR_EN 的输出。
+在的安全版本里，参数按 12 V 输入、3.3 V 输出、3 A 负载写入，并在串口输出中打印实际读数。为避免把配置错误误判为硬件故障，先用 Linux 6.x + iio-tools/libiio + sysfs + 示波器检查时钟、复位与引脚复用，再观察 GPIO25/MOTOR_EN 的输出。
 
-可复现步骤（R04-HW-01-218）：
-1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + iio-tools/libiio + sysfs + 示波器）版本与目标型号，记录 R04-HW-01-218 的 HW-01 基线。
+可复现步骤：
+1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + iio-tools/libiio + sysfs + 示波器）版本与目标型号，记录的 HW-01 基线。
 2. 核对 GPIO25/MOTOR_EN 的复用、外围分压/上拉与共地，先测 12 V 输入与 1.8 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 /sys/class/regulator/regulator.0/microvolts、CRU_CLKSEL，调用 pwm_enable 并立即读回。
-4. 以 10 kHz / 20 kSPS 条件触发测试，保存 GPIO25/MOTOR_EN 波形与 regulator_set_voltage 输出，按 R04-HW-01-218 记录偏差。
-5. 注入 -EINVAL period/duty 配置非法 对应异常，确认 I2C 中断 计数、保护动作与恢复时间符合本页故障树（R04-HW-01-218）。
+4. 以 10 kHz / 20 kSPS 条件触发测试，保存 GPIO25/MOTOR_EN 波形与 regulator_set_voltage 输出，按记录偏差。
+5. 注入 -EINVAL period/duty 配置非法对应异常，确认 I2C 中断计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-01-218，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
-# R04-HW-01-218 | 《树莓派（Raspberry Pi 5 / 4B）》 | 12V->3.3V/3A | thermal/regulator
+#  | 《树莓派（Raspberry Pi 5 / 4B）》 | 12V->3.3V/3A | thermal/regulator
 echo "thermal_zone0=$(cat /sys/class/thermal/thermal_zone0/temp) mC"
 for r in /sys/class/regulator/regulator.*; do
   echo "$(basename $r) $(cat $r/name 2>/dev/null) $(cat $r/microvolts 2>/dev/null)"
 done
-python3 -c "vin,vout,iout,eff=12,3.3,3,82.1; print('R04-HW-01-218','eff',eff,'pout_W',round(vout*iout,2),'ripple_limit_mV',50)"
+python3 -c "vin,vout,iout,eff=12,3.3,3,82.1; print('','eff',eff,'pout_W',round(vout*iout,2),'ripple_limit_mV',50)"
 # -EINVAL period/duty 配置非法 时查 dmesg 与设备树 regulator/thermal 节点
 ```
 
-配套台架检查命令（R04-HW-01-218，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-01-218 台架检查：《树莓派（Raspberry Pi 5 / 4B）》 / 上电时序与软启动
+#  台架检查：《树莓派（Raspberry Pi 5 / 4B）》 / 上电时序与软启动
 # 期望：GPIO25/MOTOR_EN 满足 1.8 V 参考、10 kHz / 20 kSPS 条件，/sys/class/regulator/regulator.0/microvolts 读回与写入一致
 # 若失败：先查 CRU_CLKSEL 状态位、-EINVAL period/duty 配置非法 与 -EBUSY PWM 已被占用，再记录输入 12 V / 负载 3 A
-echo "case=R04-HW-01-218 batch=HW-01 topic=power pin=GPIO25/MOTOR_EN tool=Linux 6.x + iio-tools/libiio + sysfs + 示波器"
+echo "case= batch=HW-01 topic=power pin=GPIO25/MOTOR_EN tool=Linux 6.x + iio-tools/libiio + sysfs + 示波器"
 ```
 
 
-案例记录 R04-HW-01-218：在某次 安全 验证中，《树莓派（Raspberry Pi 5 / 4B）》 出现“-EINVAL period/duty 配置非法”。在 R04-HW-01-218 现场，工程师先测量 12 V 供电与 GPIO25/MOTOR_EN 对地阻抗，再用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 观察 I2C 中断 是否有边沿/错误帧，随后读回 /sys/class/regulator/regulator.0/microvolts 发现目标位未按预期生效。该 R04-HW-01-218 案例的根因是初始化顺序与 pwm_enable 的调用时机冲突；修正后恢复到 10 kHz/70% 设定，误差降至容差内，温升 20°C。
+案例记录：在某次安全验证中，《树莓派（Raspberry Pi 5 / 4B）》 出现“-EINVAL period/duty 配置非法”。在现场，工程师先测量 12 V 供电与 GPIO25/MOTOR_EN 对地阻抗，再用 Linux 6.x + iio-tools/libiio + sysfs + 示波器观察 I2C 中断是否有边沿/错误帧，随后读回 /sys/class/regulator/regulator.0/microvolts 发现目标位未按预期生效。该案例的根因是初始化顺序与 pwm_enable 的调用时机冲突；修正后恢复到 10 kHz/70% 设定，误差降至容差内，温升 20°C。
 
 ## 知识点 6：验收与来源：《树莓派（Raspberry Pi 5 / 4B）》的上电时序与软启动
 
-归档 《树莓派（Raspberry Pi 5 / 4B）》 的 上电时序与软启动 时，R04-HW-01-218 把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。量产前复核 《树莓派（Raspberry Pi 5 / 4B）》，R04-HW-01-218 建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。
+归档 《树莓派（Raspberry Pi 5 / 4B）》 的上电时序与软启动时，把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。量产前复核 《树莓派（Raspberry Pi 5 / 4B）》，建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。
 
-R04-HW-01-218 交付前逐项勾选：
-- [ ] 确认 《树莓派（Raspberry Pi 5 / 4B）》 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + iio-tools/libiio + sysfs + 示波器）与记录号 R04-HW-01-218 已归档。
-- [ ] 核对 R04-HW-01-218 的 GPIO25/MOTOR_EN 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《树莓派（Raspberry Pi 5 / 4B）》 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + iio-tools/libiio + sysfs + 示波器）与记录号已归档。
+- [ ] 核对的 GPIO25/MOTOR_EN 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 /sys/class/regulator/regulator.0/microvolts 与 CRU_CLKSEL，确认 pwm_enable 调用成功且无 -EINVAL period/duty 配置非法。
-- [ ] 用示波器/万用表实测 R04-HW-01-218 的 10 kHz、70%、800 ns 死区与 50 mVpp 纹波条件。
-- [ ] 完成 安全 边界测试：12 V 拉偏、3 A 负载、125°C 过温与 -EBUSY PWM 已被占用 注入。
-- [ ] 保存 R04-HW-01-218 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 10 kHz、70%、800 ns 死区与 50 mVpp 纹波条件。
+- [ ] 完成安全边界测试：12 V 拉偏、3 A 负载、125°C 过温与 -EBUSY PWM 已被占用注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-01-218）：Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《树莓派（Raspberry Pi 5 / 4B）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《树莓派（Raspberry Pi 5 / 4B）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 7：《树莓派（Raspberry Pi 5 / 4B）》的上电时序与软启动：期望值、容差与实测位
 
-对 《树莓派（Raspberry Pi 5 / 4B）》 的 上电时序与软启动 做温升测试，R04-HW-01-218 记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。为了让第二个人复现 R04-HW-01-218，每次调整只改一个变量，并保存调整前后 GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 读回与串口日志。
+对 《树莓派（Raspberry Pi 5 / 4B）》 的上电时序与软启动做温升测试，记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。为了让第二个人复现，每次调整只改一个变量，并保存调整前后 GPIO25/MOTOR_EN 波形、/sys/class/regulator/regulator.0/microvolts 读回与串口日志。
 
-R04-HW-01-218 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-HW-01-218） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 12 V → 3.3 V/3 A | Pout=9.9 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 82.1% | Pin≈12.1 W，损耗≈2.2 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -1061,11 +1045,11 @@ R04-HW-01-218 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤20°C | 过温 125°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-HW-01-218）：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在 R04-HW-01-218 中实际测试需在 12 V 输入、3 A 负载、25±2°C 环境下用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 复核；若 R04-HW-01-218 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在中实际测试需在 12 V 输入、3 A 负载、25±2°C 环境下用 Linux 6.x + iio-tools/libiio + sysfs + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
-## 交叉链接（R04-HW-01-218）
+## 交叉链接
 
-以下链接用于把 R04-HW-01-218 中的 《树莓派（Raspberry Pi 5 / 4B）》 与 上电时序与软启动 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《树莓派（Raspberry Pi 5 / 4B）》 与上电时序与软启动放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [PWM 占空比验证：采样触发、定时器与 DMA（低功耗）](/docs/software/r04-sw07-test-calibration/015-pwm-03-03-timer-dma)（软件编程 · SW-07）
 - [Linux PWM 与电机：电路/波形直觉（边界与异常）](/docs/course/r04-cr07-linux-iio-route/003-motor-02-04-circuit-intuition)（课程路线 · CR-07）
@@ -1073,46 +1057,45 @@ R04-HW-01-218 的测量/复核表（电源与保护，环境 25±2°C）：
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-S3-DevKitC-1 Wi-Fi/BLE 与天线区：量产校准与测试点（安全）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-006)
+- [ESP32-S3-DevKitC-1 Wi-Fi/BLE 与天线区：量产校准与测试点（安全）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-006)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 核心结论：《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 需同时核对 GPIO17/TASK_TP 波形、sched_setscheduler 读回与 epoll 计数（R06-HW-01-228），缺一不可。
+> 核心结论：《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动需同时核对 GPIO17/TASK_TP 波形、sched_setscheduler 读回与 epoll 计数，缺一不可。
 
 ## 知识点 1：晶振频偏与时钟抖动落点：《树莓派（Raspberry Pi 5 / 4B）》判定口径
 
-R06-HW-01-228 将 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 视为实时性问题：任何超时、抖动或阻塞都要落到 /proc/sys/kernel/sched_rt_runtime_us 与 epoll 的具体证据。在 R06-HW-01-228 中，《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 被量化为 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB，并按 datasheet 口径分开记录。
+ 将 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动视为实时性问题：任何超时、抖动或阻塞都要落到 /proc/sys/kernel/sched_rt_runtime_us 与 epoll 的具体证据。在中，《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动被量化为 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB，并按 datasheet 口径分开记录。
 
-- 记录号：R06-HW-01-228；对象：《树莓派（Raspberry Pi 5 / 4B）》（HW-01 / RTOS 内核与任务）。
-- 关键约束：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《树莓派（Raspberry Pi 5 / 4B）》（HW-01 / RTOS 内核与任务）。
+- 关键约束：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：看门狗；主参考：Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO17/TASK_TP 波形、sched_setscheduler 读回与 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB 同时成立（R06-HW-01-228）。
+- 核心判据：GPIO17/TASK_TP 波形、sched_setscheduler 读回与 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB 同时成立。
 
-- R06-HW-01-228 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《树莓派（Raspberry Pi 5 / 4B）》（HW-01）：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《树莓派（Raspberry Pi 5 / 4B）》（HW-01）：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），tick 200 Hz（5 ms）、最大优先级 7、当前任务优先级 2、栈 192 words（768 B）、堆余 16 KB |
 | F3 寄存器/配置 | sched_setscheduler 与 /proc/sys/kernel/sched_rt_runtime_us；接口调用 pthread_create / mlockall |
 | F4 引脚/通道 | GPIO17/TASK_TP；中断/事件 epoll |
 | F5 异常与边界 | EPERM sched_setscheduler；EAGAIN pthread_create |
 | F6 公式/判据 | tick 周期=1/200 s=5000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 16 KB |
-| F7 工具链/平台 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；Linux 6.x + chrt/taskset/cyclictest/perf/ftrace；记录号 R06-HW-01-228 |
+| F7 工具链/平台 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；Linux 6.x + chrt/taskset/cyclictest/perf/ftrace；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《树莓派（Raspberry Pi 5 / 4B）》的晶振频偏与时钟抖动数据表与误差
 
-复核 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 时，R06-HW-01-228 对照 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 核对版本与测试条件，确认数值适用于 2026-12-17。测量 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 前，R06-HW-01-228 先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。
+复核 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动时，对照 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 核对版本与测试条件，确认数值适用于 2026-12-17。测量 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动前，先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。
 
-- R06-HW-01-228 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-01-228） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 200 Hz / 5000 µs | tick 5 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 24 words，余量 672 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -1120,52 +1103,52 @@ R06-HW-01-228 将 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与�
 | 堆与分配 | 16 KB | 最低水位 ≥4 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | EPERM sched_setscheduler | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-01-228 的数值口径为 datasheet，在 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 条件下用 Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 复核；超差时按故障树核对 GPIO17/TASK_TP 与 /proc/sys/kernel/sched_rt_runtime_us。
+- 的数值口径为 datasheet，在 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 条件下用 Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 复核；超差时按故障树核对 GPIO17/TASK_TP 与 /proc/sys/kernel/sched_rt_runtime_us。
 
 ## 知识点 3：晶振频偏与时钟抖动选型：《树莓派（Raspberry Pi 5 / 4B）》的替代与边界
 
-从 看门狗 角度看，R06-HW-01-228 认为 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 应保留裸机回退路径，便于定位 RTOS 配置问题。在 R06-HW-01-228 中比较 《树莓派（Raspberry Pi 5 / 4B）》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
+从看门狗角度看，认为 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动应保留裸机回退路径，便于定位 RTOS 配置问题。在中比较 《树莓派（Raspberry Pi 5 / 4B）》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
 
-- R06-HW-01-228 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-01-228） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） + pthread_create + GPIO17/TASK_TP | Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 验证 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | sched_setscheduler、epoll 与 mlockall 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-01-228 所引 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 回归 pthread_create 与 EPERM sched_setscheduler。
+- 所引 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 回归 pthread_create 与 EPERM sched_setscheduler。
 
-- 兼容提醒（R06-HW-01-228）：核对 GPIO17/TASK_TP 复用、sched_setscheduler//proc/sys/kernel/sched_rt_runtime_us 位域与 epoll 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO17/TASK_TP 复用、sched_setscheduler / proc/sys/kernel/sched_rt_runtime_us 位域与 epoll 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：《树莓派（Raspberry Pi 5 / 4B）》原理：晶振频偏与时钟抖动与/proc/sys/kernel/sched_rt_runtime_us
 
-在 R06-HW-01-228 中，《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 依赖 pthread_create 与 mlockall 的协作，任一返回错误都会让 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB 偏离预期。对 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动，R06-HW-01-228 把执行链拆成时钟、sched_setscheduler 配置、mlockall 任务逻辑与 epoll 通知四段。
+在中，《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动依赖 pthread_create 与 mlockall 的协作，任一返回错误都会让 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB 偏离预期。对 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动，把执行链拆成时钟、sched_setscheduler 配置、mlockall 任务逻辑与 epoll 通知四段。
 
-- 平台事实（R06-HW-01-228）：PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。
-- 对象与接口（R06-HW-01-228）：《树莓派（Raspberry Pi 5 / 4B）》 须同时核对 GPIO17/TASK_TP、sched_setscheduler 与 /proc/sys/kernel/sched_rt_runtime_us 的读回条件。
-- 公式展开（R06-HW-01-228）：tick 周期=1/200 s=5000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 16 KB。
+- 平台事实：PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。
+- 对象与接口：《树莓派（Raspberry Pi 5 / 4B）》 须同时核对 GPIO17/TASK_TP、sched_setscheduler 与 /proc/sys/kernel/sched_rt_runtime_us 的读回条件。
+- 公式展开：tick 周期=1/200 s=5000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 16 KB。
 
-- R06-HW-01-228 的公式口径按 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-01-228 的平台参数速查（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-01-228） | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） · RTOS 内核与任务 |
+| 平台参数速查 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | sched_setscheduler、pthread_attr_t、/proc/sys/kernel/sched_rt_runtime_us、RLIMIT_RTPRIO |
 | 接口调用 | pthread_create、sched_setscheduler、pthread_join、mlockall |
 | 引脚/通道 | /dev/cpu_dma_latency、/proc/self/status、GPIO17/TASK_TP |
 | 中断/事件 | timerfd、epoll、SIGALRM |
 | 错误/边界 | EPERM sched_setscheduler、EAGAIN pthread_create、ENOMEM mlockall |
-| 平台事实 | Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。；PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。 |
+| 平台事实 | Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。；PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。|
 | 关键数值 | 1.8 V、168 MHz、tick 200 Hz（5000 µs）、优先级 2/7、栈 192 words（768 B）、堆 16 KB、tick 周期 5 ms、周期 2 ms、WCET 420 µs、抖动 5.0 µs、ISR 4.6 µs、切换 6.8 µs、互斥 4.0 ms、临界区 8.0 µs、队列 16×16 B、负载 48 %、看门狗 1000 ms、休眠 3.0 µA、唤醒 40 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 256 KB、RAM 64 KB、主频 168 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±20 ppm、容差 ±1% |
 
-- R06-HW-01-228 的核对基线（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
 
-| 基线项（R06-HW-01-228） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 168 MHz 主频，tick 200 Hz（5000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 3 任务，优先级 2/7，栈 192 words，水位 24 words |
@@ -1176,79 +1159,79 @@ R06-HW-01-228 将 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与�
 
 ## 知识点 5：《树莓派（Raspberry Pi 5 / 4B）》的晶振频偏与时钟抖动边界与恢复
 
-在 R06-HW-01-228 中，《树莓派（Raspberry Pi 5 / 4B）》 的 EPERM sched_setscheduler 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。遇到 《树莓派（Raspberry Pi 5 / 4B）》 的 EAGAIN pthread_create，R06-HW-01-228 用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。
+在中，《树莓派（Raspberry Pi 5 / 4B）》 的 EPERM sched_setscheduler 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。遇到 《树莓派（Raspberry Pi 5 / 4B）》 的 EAGAIN pthread_create，用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。
 
-- R06-HW-01-228 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-01-228） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO17/TASK_TP 复用、时钟未起、sched_setscheduler 未使能 | 读回 sched_setscheduler 与 /proc/sys/kernel/sched_rt_runtime_us，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | EPERM sched_setscheduler | 优先级/栈/超时配置或远端错误 | 查 epoll 计数、GPIO17/TASK_TP 波形与 pthread_create 返回值 | 修正配置、栈大小或超时 |
 | EAGAIN pthread_create | 负载过高/互斥竞争/时序抖动 | 记录 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-01-228 的边界测试覆盖 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 与 EPERM sched_setscheduler / EAGAIN pthread_create，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 与 EPERM sched_setscheduler / EAGAIN pthread_create，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-01-228）：1.8 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 EPERM sched_setscheduler 与 EAGAIN pthread_create；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 EPERM sched_setscheduler 与 EAGAIN pthread_create；修复前后写回复盘表。
 
 ## 知识点 6：交付前检查：《树莓派（Raspberry Pi 5 / 4B）》的晶振频偏与时钟抖动
 
-对 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 签署验收时，R06-HW-01-228 要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。归档 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 时，R06-HW-01-228 把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。
+对 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动签署验收时，要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。归档 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动时，把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。
 
-- R06-HW-01-228 交付前逐项勾选：
-- [ ] 确认 《树莓派（Raspberry Pi 5 / 4B）》 型号/修订版、Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）与记录号 R06-HW-01-228 已归档。
-- [ ] 核对 R06-HW-01-228 的 GPIO17/TASK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《树莓派（Raspberry Pi 5 / 4B）》 型号/修订版、Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）与记录号已归档。
+- [ ] 核对的 GPIO17/TASK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 sched_setscheduler 与 /proc/sys/kernel/sched_rt_runtime_us，确认 pthread_create 调用成功且无 EPERM sched_setscheduler。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-01-228 的 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 与 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB。
-- [ ] 完成 看门狗 边界测试：1.8 V 拉偏、负载 48% 与异常注入、EAGAIN pthread_create 注入。
-- [ ] 保存 R06-HW-01-228 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 与 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB。
+- [ ] 完成看门狗边界测试：1.8 V 拉偏、负载 48% 与异常注入、EAGAIN pthread_create 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-01-228 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-01-228）：Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《树莓派（Raspberry Pi 5 / 4B）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《树莓派（Raspberry Pi 5 / 4B）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 7：《树莓派（Raspberry Pi 5 / 4B）》接线、配置与代码
 
-代码按 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 的 pthread_create 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑（R06-HW-01-228）。R06-HW-01-228 将 《树莓派（Raspberry Pi 5 / 4B）》 的 晶振频偏与时钟抖动 实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。
+代码按 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 的 pthread_create 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑。将 《树莓派（Raspberry Pi 5 / 4B）》 的晶振频偏与时钟抖动实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。
 
-- 可复现步骤（R06-HW-01-228）：
-1. 确认 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）版本与目标型号，记录 R06-HW-01-228 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GPIO17/TASK_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 sched_setscheduler、/proc/sys/kernel/sched_rt_runtime_us，调用 pthread_create 并立即读回。
-4. 以 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 条件触发测试，保存 GPIO17/TASK_TP 波形或日志与 mlockall 输出，按 R06-HW-01-228 记录 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB。
-5. 注入 EPERM sched_setscheduler 对应异常，确认 epoll 计数、恢复动作与恢复时间符合本页故障树（R06-HW-01-228）。
+4. 以 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 条件触发测试，保存 GPIO17/TASK_TP 波形或日志与 mlockall 输出，按记录 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB。
+5. 注入 EPERM sched_setscheduler 对应异常，确认 epoll 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-01-228，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R06-HW-01-228 | 《树莓派（Raspberry Pi 5 / 4B）》 | 晶振频偏与时钟抖动 | tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B
+#  | 《树莓派（Raspberry Pi 5 / 4B）》 | 晶振频偏与时钟抖动 | tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B
 # 平台：Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；工具链：Linux 6.x + chrt/taskset/cyclictest/perf/ftrace
 set -euo pipefail
 # reg=sched_setscheduler reg2=/proc/sys/kernel/sched_rt_runtime_us pin=GPIO17/TASK_TP irq=epoll；pthread_create / mlockall
-echo "case=R06-HW-01-228 tick_hz=200 prio=2/7 wdt_ms=1000"
+echo "case= tick_hz=200 prio=2/7 wdt_ms=1000"
 chrt -f 2 true 2>/dev/null || true
 taskset -c 3 true 2>/dev/null || true
 # 失败检查：EPERM sched_setscheduler / EAGAIN pthread_create；期望 tick 200 Hz、优先级 2/7、栈水位 24 words、堆余 16 KB
 echo "cond=tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B stack_margin_bytes=672"
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-01-228，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-01-228 台架/跟踪检查：《树莓派（Raspberry Pi 5 / 4B）》 / 晶振频偏与时钟抖动
+#  台架/跟踪检查：《树莓派（Raspberry Pi 5 / 4B）》 / 晶振频偏与时钟抖动
 # 期望：tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B；sched_setscheduler 读回与写入一致，GPIO17/TASK_TP 波形/电平正常
 # 若失败：先查 /proc/sys/kernel/sched_rt_runtime_us 状态位、EPERM sched_setscheduler 与 EAGAIN pthread_create，再记录 RTOS 内核 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），tick 200 Hz（5 ms）、最大优先级 7、当前任务优先级 2、栈 192 words（768 B）、堆余 16 KB
-echo "case=R06-HW-01-228 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=epoll tool=Linux 6.x + chrt/taskset/cyclictest/perf/ftrace"
+echo "case= batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=epoll tool=Linux 6.x + chrt/taskset/cyclictest/perf/ftrace"
 ```
 
 
-> 复盘 R06-HW-01-228：《树莓派（Raspberry Pi 5 / 4B）》 在 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 下偶发失败，错误 EPERM sched_setscheduler；日志对齐定位到 /proc/sys/kernel/sched_rt_runtime_us 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《树莓派（Raspberry Pi 5 / 4B）》 在 tick 200 Hz（5 ms）、优先级 2/7、栈 192×4 B 下偶发失败，错误 EPERM sched_setscheduler；日志对齐定位到 /proc/sys/kernel/sched_rt_runtime_us 状态位未清，清理后重试 1 s 恢复。
 
-## 交叉链接（R06-HW-01-228）
+## 交叉链接
 
-> 以下链接把 R06-HW-01-228 中的 《树莓派（Raspberry Pi 5 / 4B）》 与 晶振频偏与时钟抖动 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《树莓派（Raspberry Pi 5 / 4B）》 与晶振频偏与时钟抖动放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [上下文切换时间测量：软件定时器与 tickless（排错）](/docs/software/r06-sw07-rtos-test-debug/015-scheduling-03-09-softtimer-tickless)（软件编程 · SW-07）
 - [RCU 与无锁读路线：中英术语与文档阅读](/docs/course/r06-cr07-linux-rt-kernel-route/003-concurrency-03-19-bilingual-datasheet-terms)（课程路线 · CR-07）
@@ -1256,184 +1239,187 @@ echo "case=R06-HW-01-228 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=ep
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：nRF5340 DK 双核存储与排针：存储故障根因与复位恢复（双分区）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-018)
+- [nRF5340 DK 双核存储与排针：存储故障根因与复位恢复（双分区）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-018)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 核心结论：树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量 必须同时核对 /dev/snd/controlC0 波形、I2S_TX_CTRL 读回与 DMA_CFG 状态（R08-HW-01-235），缺一不可。
+> 核心结论：树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量必须同时核对 /dev/snd/controlC0 波形、I2S_TX_CTRL 读回与 DMA_CFG 状态，缺一不可。
 
-R08-HW-01-235 索引：hw-quality-measurement；图像/音频/帧率/延迟质量测量；时序；树莓派（Raspberry Pi 5 / 4B）；I2S_TX_CTRL；DMA_CFG；snd_pcm_writei；snd_mixer_selem_set_playback_volume；/dev/snd/controlC0；I2S_IRQ；EPIPE；bba6c746bfdb；校验 cd8ac24b6dc67cc0343d0131；指纹 92a14a57d34a86b49cae048c。 0xcd8ac24b6dc67cc0343d0131 0x92a14a57d34a86b49cae048c 0xbba6c746bfdb 0xcd8ac24b6dc6bba6c7。
+ 索引：hw-quality-measurement；图像/音频/帧率/延迟质量测量；时序；树莓派（Raspberry Pi 5 / 4B）；I2S_TX_CTRL；DMA_CFG；snd_pcm_writei；snd_mixer_selem_set_playback_volume；/dev/snd/controlC0；I2S_IRQ；EPIPE；bba6c746bfdb；校验 cd8ac24b6dc67cc0343d0131；指纹 92a14a57d34a86b49cae048c。0xcd8ac24b6dc67cc0343d0131 0x92a14a57d34a86b49cae048c 0xbba6c746bfdb 0xcd8ac24b6dc6bba6c7。
 
-## 知识点 1：图像/音频/帧率/延迟质量测量落点：树莓派（Raspberry Pi 5 / 4B）判定口径（R08-HW-01-235）
+## 知识点 1：图像/音频/帧率/延迟质量测量落点：树莓派（Raspberry Pi 5 / 4B）判定口径
 
-R08-HW-01-235 针对 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，把 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523% 作为判据，对 如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买 复核。R08-HW-01-235 针对 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，检查 EPIPE 边界，记录 DMA_CFG 状态。
+ 针对树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，把 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523% 作为判据，对如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买复核。针对树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，检查 EPIPE 边界，记录 DMA_CFG 状态。
 
-- 记录号：R08-HW-01-235；对象：树莓派（Raspberry Pi 5 / 4B）（HW-01 / 音频采集与回放）。
-- 关键约束：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；R08 参照模块：I2S 48 kHz/24 bit/1 声道，SNR 61.4 dB，THD 0.9523%，麦克风（无功率级），MCLK 12.288 MHz；全向 MEMS，L/R 选择声道；I2S2 全双工。
+- 记录号：；对象：树莓派（Raspberry Pi 5 / 4B）（HW-01 / 音频采集与回放）。
+- 关键约束：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；参照模块：I2S 48 kHz/24 bit/1 声道，SNR 61.4 dB，THD 0.9523%，麦克风（无功率级），MCLK 12.288 MHz；全向 MEMS，L/R 选择声道；I2S2 全双工。
 - 目标模式：时序；主参考：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）。
-- 核心判据：/dev/snd/controlC0 波形、I2S_TX_CTRL 读回与 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523% 同时成立（R08-HW-01-235）。
+- 核心判据：/dev/snd/controlC0 波形、I2S_TX_CTRL 读回与 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523% 同时成立。
 
-- R08-HW-01-235 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 树莓派（Raspberry Pi 5 / 4B）（HW-01）：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；R08 参照模块：I2S 48 kHz/24 bit/1 声道，SNR 61.4 dB，THD 0.9523%，麦克风（无功率级），MCLK 12.288 MHz；全向 MEMS，L/R 选择声道；I2S2 全双工 |
-| F2 关键条件 | I2S 48 kHz/24 bit/1 声道，MCLK 12.288 MHz，BCLK 1.152 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1152 kbps，SNR 61.4 dB，THD 0.9523%（-40.4 dB），麦克风 无功率级，峰值电流按模块 30 mA 估算 |
+| F1 对象与型号 | 树莓派（Raspberry Pi 5 / 4B）（HW-01）：如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买；要硬实时、要微安级功耗、要毫秒级确定性控制，别买；如果你已经在用：这一页要帮你避开 Pi 5 上最容易翻车的四个反直觉点；参照模块：I2S 48 kHz/24 bit/1 声道，SNR 61.4 dB，THD 0.9523%，麦克风（无功率级），MCLK 12.288 MHz；全向 MEMS，L/R 选择声道；I2S2 全双工 |
+| F2 关键条件 | I2S 48 kHz/24 bit/1 声道，MCLK 12.288 MHz，BCLK 1.152 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1152 kbps，SNR 61.4 dB，THD 0.9523%（-40.4 dB），麦克风无功率级，峰值电流按模块 30 mA 估算 |
 | F3 寄存器/配置 | I2S_TX_CTRL 与 DMA_CFG；接口调用 snd_pcm_writei / snd_mixer_selem_set_playback_volume |
 | F4 引脚/通道 | /dev/snd/controlC0；中断/事件 I2S_IRQ |
 | F5 异常与边界 | EPIPE；ENODEV |
-| F6 公式/判据 | BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9523%=-40.4 dB；麦克风 无功率级，峰值电流按模块 30 mA 估算 |
-| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 R08-HW-01-235 |
+| F6 公式/判据 | BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9523%=-40.4 dB；麦克风无功率级，峰值电流按模块 30 mA 估算 |
+| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：对照与取舍：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量（R08-HW-01-235）
+## 知识点 2：对照与取舍：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量
 
-移植 树莓派（Raspberry Pi 5 / 4B） 时，R08-HW-01-235 先对齐 3.3 V、/dev/snd/controlC0 与 I2S_TX_CTRL。记录 R08-HW-01-235 显示 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，先对齐 3.3 V 与 /dev/snd/controlC0，对照 snd_mixer_selem_set_playback_volume 能力。
+移植树莓派（Raspberry Pi 5 / 4B） 时，先对齐 3.3 V、/dev/snd/controlC0 与 I2S_TX_CTRL。记录显示树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，先对齐 3.3 V 与 /dev/snd/controlC0，对照 snd_mixer_selem_set_playback_volume 能力。
 
-- R08-HW-01-235 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-01-235） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） + snd_pcm_writei + /dev/snd/controlC0 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 验证 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | I2S_TX_CTRL、I2S_IRQ 与 snd_mixer_selem_set_playback_volume 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-01-235 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 回归 snd_pcm_writei 与 EPIPE。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类回归 snd_pcm_writei 与 EPIPE。
 
-- 兼容提醒（R08-HW-01-235）：核对 /dev/snd/controlC0 复用、I2S_TX_CTRL/DMA_CFG 位域与 I2S_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/snd/controlC0 复用、I2S_TX_CTRL/DMA_CFG 位域与 I2S_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 3：机制拆解：图像/音频/帧率/延迟质量测量如何作用于树莓派（Raspberry Pi 5 / 4B）（R08-HW-01-235）
+## 知识点 3：机制拆解：图像/音频/帧率/延迟质量测量如何作用于树莓派（Raspberry Pi 5 / 4B）
 
-在 R08-HW-01-235 中，树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，区分典型值与保证值，否则触发 EPIPE。围绕 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，R08-HW-01-235，复核 I2S 48 kHz/24 bit/1 ch/61.4 dB 预算，对照 Linux 6.x 开发板 手册。
+在中，树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，区分典型值与保证值，否则触发 EPIPE。围绕树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，复核 I2S 48 kHz/24 bit/1 ch/61.4 dB 预算，对照 Linux 6.x 开发板手册。
 
-- 平台事实（R08-HW-01-235）：GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。
-- 补充事实（R08-HW-01-235）：Linux ALSA SoC 把 CPU DAI（I2S/SAI）、Codec 与 machine driver 绑定为声卡，aplay/arecord 或 tinyalsa 可验证播放与录音；ASoC 链路需在设备树配置 dai-link 与 mclk。
-- 对象与接口（R08-HW-01-235）：树莓派（Raspberry Pi 5 / 4B） 须同时核对 /dev/snd/controlC0、I2S_TX_CTRL 与 DMA_CFG 的读回条件。
-- 公式展开（R08-HW-01-235）：BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9523%=-40.4 dB；麦克风 无功率级，峰值电流按模块 30 mA 估算。
+- 平台事实：GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。
+- 补充事实：Linux ALSA SoC 把 CPU DAI（I2S/SAI）、Codec 与 machine driver 绑定为声卡，aplay/arecord 或 tinyalsa 可验证播放与录音；ASoC 链路需在设备树配置 dai-link 与 mclk。
+- 对象与接口：树莓派（Raspberry Pi 5 / 4B） 须同时核对 /dev/snd/controlC0、I2S_TX_CTRL 与 DMA_CFG 的读回条件。
+- 公式展开：BCLK=48 kHz×24×1=1.152 MHz；MCLK/FS=0.3；码率=48×24×1=1152 kbps；帧周期=1000/48=20.83 µs；THD 0.9523%=-40.4 dB；麦克风无功率级，峰值电流按模块 30 mA 估算。
 
-- R08-HW-01-235 的公式口径按 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-01-235 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-01-235） | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 音频采集与回放 |
+| 平台参数速查 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | I2S_TX_CTRL、CODEC_CTRL、DMA_CFG、SAI_CTRL |
 | 接口调用 | snd_pcm_writei、snd_pcm_readi、snd_pcm_set_params、snd_mixer_selem_set_playback_volume |
 | 引脚/通道 | /dev/snd/pcmC0D0p、/dev/snd/pcmC0D0c、/dev/snd/controlC0 |
 | 中断/事件 | SAI_IRQ、I2S_IRQ、DMA_IRQ |
 | 错误/边界 | EPIPE、ENODEV、EIO |
-| 平台事实 | Linux ALSA SoC 把 CPU DAI（I2S/SAI）、Codec 与 machine driver 绑定为声卡，aplay/arecord 或 tinyalsa 可验证播放与录音；ASoC 链路需在设备树配置 dai-link 与 mclk。；GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。 |
-| 关键数值 | 接口与格式 I2S 48 kHz/24 bit/1 声道，麦克风 类；时钟与码率 BCLK 1.152 MHz，码率 1152 kbps，帧 20.83 µs；音质与功放 SNR 61.4 dB，THD 0.9523%，输出 0 W/0 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
+| 平台事实 | Linux ALSA SoC 把 CPU DAI（I2S/SAI）、Codec 与 machine driver 绑定为声卡，aplay/arecord 或 tinyalsa 可验证播放与录音；ASoC 链路需在设备树配置 dai-link 与 mclk。；GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。|
+| 关键数值 | 接口与格式 I2S 48 kHz/24 bit/1 声道，麦克风类；时钟与码率 BCLK 1.152 MHz，码率 1152 kbps，帧 20.83 µs；音质与功放 SNR 61.4 dB，THD 0.9523%，输出 0 W/0 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 树莓派（Raspberry Pi 5 / 4B） 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以树莓派（Raspberry Pi 5 / 4B） 数据手册为准 |
 
-- R08-HW-01-235 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 基线项（R08-HW-01-235） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
-| 接口与格式 | I2S 48 kHz/24 bit/1 声道，麦克风 类 |
+| 接口与格式 | I2S 48 kHz/24 bit/1 声道，麦克风类 |
 | 时钟与码率 | BCLK 1.152 MHz，码率 1152 kbps，帧 20.83 µs |
 | 音质与功放 | SNR 61.4 dB，THD 0.9523%，输出 0 W/0 Ω |
 | 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 30 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
 
-## 知识点 4：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量数据表与误差（R08-HW-01-235）
+## 知识点 4：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量数据表与误差
 
-检查 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量：R08-HW-01-235，做 30 min 稳定性，绑定 snd_mixer_selem_set_playback_volume 输出。记录 R08-HW-01-235 显示 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，对比前后 I2S_TX_CTRL 读回，记录 P95 延迟。
+检查树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量：，做 30 min 稳定性，绑定 snd_mixer_selem_set_playback_volume 输出。记录显示树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，对比前后 I2S_TX_CTRL 读回，记录 P95 延迟。
 
-- R08-HW-01-235 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-HW-01-235） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | I2S 48 kHz/24 bit/1 ch | BCLK 1.152 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | I2S，61.4 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
 | 失真/噪声 | THD 0.9523%，SNR 61.4 dB | THD≈-40.4 dB，底噪按 A 计权 | ≤0.9523% | APx515/消声箱 + 1 kHz |
-| 功放/温升 | 0 W/0 Ω 麦克风 类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
+| 功放/温升 | 0 W/0 Ω 麦克风类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | EPIPE | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-HW-01-235 的数值口径为 datasheet，在 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/snd/controlC0 与 DMA_CFG。
+- 的数值口径为 datasheet，在 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/snd/controlC0 与 DMA_CFG。
 
-## 知识点 5：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量边界与恢复（R08-HW-01-235）
+## 知识点 5：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量边界与恢复
 
-R08-HW-01-235 对比空载与满载下的 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%，定位 DMA_CFG 差异。遇到 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量 时，R08-HW-01-235，回到最小配置复现，补测 ENODEV 回归。
+ 对比空载与满载下的 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%，定位 DMA_CFG 差异。遇到树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量时，回到最小配置复现，补测 ENODEV 回归。
 
-- R08-HW-01-235 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-01-235） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | /dev/snd/controlC0 I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 I2S_TX_CTRL，抓 BCLK/LRCK 与 I2S_IRQ | 按初始化顺序修复并回归 |
 | EPIPE | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 snd_pcm_writei 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | ENODEV | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-HW-01-235 的边界测试覆盖 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 与 EPIPE / ENODEV，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类与 EPIPE / ENODEV，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-01-235）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 EPIPE 与 ENODEV；修复前后写回复盘表。
+- 边界清单：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 EPIPE 与 ENODEV；修复前后写回复盘表。
 
-## 知识点 6：可复现步骤：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量（R08-HW-01-235）
+## 知识点 6：可复现步骤：树莓派（Raspberry Pi 5 / 4B）的图像/音频/帧率/延迟质量测量
 
-检查 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量：R08-HW-01-235，固定 如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买 参数，核对 3.3 V 供电。检查 树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量：R08-HW-01-235，保留 Linux 6.x 日志，一次只改一变量。
+检查树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量：，固定如果你现在只想知道该不该买：要界面、要视觉、要跑 Python 全家桶，买参数，核对 3.3 V 供电。检查树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量：，保留 Linux 6.x 日志，一次只改一变量。
 
-- 可复现步骤（R08-HW-01-235）：
-1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录 R08-HW-01-235 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 /dev/snd/controlC0 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 I2S_TX_CTRL、DMA_CFG，调用 snd_pcm_writei 并立即读回。
-4. 以 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 条件触发数据流/采集/推理测试，保存 /dev/snd/controlC0 波形或日志与 snd_mixer_selem_set_playback_volume 输出，按 R08-HW-01-235 记录 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%。
-5. 注入 EPIPE 对应异常，确认 I2S_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-01-235）。
+4. 以 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类条件触发数据流/采集/推理测试，保存 /dev/snd/controlC0 波形或日志与 snd_mixer_selem_set_playback_volume 输出，按记录 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%。
+5. 注入 EPIPE 对应异常，确认 I2S_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-01-235，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-HW-01-235 | 树莓派（Raspberry Pi 5 / 4B） | 图像/音频/帧率/延迟质量测量 | I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类
+#  | 树莓派（Raspberry Pi 5 / 4B） | 图像/音频/帧率/延迟质量测量 | I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类
 # 平台：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；工具链：Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；reg=I2S_TX_CTRL reg2=DMA_CFG pin=/dev/snd/controlC0 irq=I2S_IRQ
 set -euo pipefail
 # 参考命令：snd_pcm_writei / snd_mixer_selem_set_playback_volume；错误：EPIPE / ENODEV；判据：48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%
-echo "case=R08-HW-01-235 value=1152 timeout_ms=100 pin=/dev/snd/controlC0"
+echo "case= value=1152 timeout_ms=100 pin=/dev/snd/controlC0"
 echo "device=/dev/video0 /dev/dri/card0 /dev/snd/pcmC0D0p"
 echo "done: verify 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%"
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-01-235，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-01-235 台架/跟踪检查：树莓派（Raspberry Pi 5 / 4B） / 图像/音频/帧率/延迟质量测量
+#  台架/跟踪检查：树莓派（Raspberry Pi 5 / 4B） / 图像/音频/帧率/延迟质量测量
 # 期望：I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类；I2S_TX_CTRL 读回与写入一致，/dev/snd/controlC0 波形/电平正常
 # 若失败：先查 DMA_CFG 状态位、EPIPE 与 ENODEV，再记录 I2S 48 kHz/24 bit/1 声道，MCLK 12.288 MHz，BCLK 1.152 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1152 kbps，SNR 61.4 dB，THD 0.9523%（-40.4 dB），麦克风 无功率级，峰值电流按模块 30 mA 估算
-echo "case=R08-HW-01-235 batch=HW-01 topic=audio pin=/dev/snd/controlC0 irq=I2S_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
+echo "case= batch=HW-01 topic=audio pin=/dev/snd/controlC0 irq=I2S_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
 ```
 
 
-> 复盘 R08-HW-01-235：树莓派（Raspberry Pi 5 / 4B） 在 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 下偶发失败，错误 EPIPE；日志对齐定位到 DMA_CFG 状态位未清，清理后重试 1 s 恢复。
+> 复盘：树莓派（Raspberry Pi 5 / 4B） 在 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类下偶发失败，错误 EPIPE；日志对齐定位到 DMA_CFG 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 7：树莓派（Raspberry Pi 5 / 4B）的时序证据链与复盘（R08-HW-01-235）
+## 知识点 7：树莓派（Raspberry Pi 5 / 4B）的时序证据链与复盘
 
-在 R08-HW-01-235 中，树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，检查 /dev/snd/controlC0 波形与 I2S_TX_CTRL，核对 snd_mixer_selem_set_playback_volume 输出。按 R08-HW-01-235 的复核，树莓派（Raspberry Pi 5 / 4B） 的 图像/音频/帧率/延迟质量测量，加入 72 h 压测，核对 snd_mixer_selem_set_playback_volume 输出。
+在中，树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，检查 /dev/snd/controlC0 波形与 I2S_TX_CTRL，核对 snd_mixer_selem_set_playback_volume 输出。按的复核，树莓派（Raspberry Pi 5 / 4B） 的图像/音频/帧率/延迟质量测量，加入 72 h 压测，核对 snd_mixer_selem_set_playback_volume 输出。
 
-- R08-HW-01-235 交付前逐项勾选：
-- [ ] 确认 树莓派（Raspberry Pi 5 / 4B） 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号 R08-HW-01-235 已归档。
-- [ ] 核对 R08-HW-01-235 的 /dev/snd/controlC0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认树莓派（Raspberry Pi 5 / 4B） 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号已归档。
+- [ ] 核对的 /dev/snd/controlC0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 I2S_TX_CTRL 与 DMA_CFG，确认 snd_pcm_writei 调用成功且无 EPIPE。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-01-235 的 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风 类 与 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%。
-- [ ] 完成 时序 边界测试：3.3 V 拉偏、满载/断电与异常注入、ENODEV 注入。
-- [ ] 保存 R08-HW-01-235 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 I2S 48 kHz/24 bit/1 ch、SNR 61.4 dB、THD 0.9523%、0 W/0 Ω 麦克风类与 48 kHz/24 bit/1 ch、BCLK 1.152 MHz、1152 kbps、SNR 61.4 dB、THD 0.9523%。
+- [ ] 完成时序边界测试：3.3 V 拉偏、满载/断电与异常注入、ENODEV 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-01-235 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-01-235）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 树莓派（Raspberry Pi 5 / 4B） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向树莓派（Raspberry Pi 5 / 4B） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R08-HW-01-235）
+## 交叉链接
 
-> 以下链接把 R08-HW-01-235 中的 树莓派（Raspberry Pi 5 / 4B） 与 图像/音频/帧率/延迟质量测量 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的树莓派（Raspberry Pi 5 / 4B） 与图像/音频/帧率/延迟质量测量放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Linux DSI page flip 延迟与丢帧测试：低功耗采集与唤醒策略（时序）](/docs/software/r08-sw07-test-debug-perf/015-display-03-14-sw-lowpower-capture-wake)（软件编程 · SW-07）
 - [Linux 路线·UVC 与 GStreamer 推流：验收标准与自测清单（验收）](/docs/course/r08-cr07-linux-driver-route/003-camera-09-13-course-acceptance-check)（课程路线 · CR-07）
 - [STM32F407 + ES8388 Codec：跨系列能力差异对照（散热）](/docs/chips/r08-ch01-stm32-media/023-audio-09-13-chip-cross-series-diff)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[orange-pi](./orange-pi.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[rk3568-board](./rk3568-board.mdx)

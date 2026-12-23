@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·MCP/工具调用/Agent/Skills：迁移证据审计工具——证据链复核与验收证据"
-description: "深化·证据链复核：迁移证据审计工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08深化", "r08", "mcp", "迁移证据审计工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：迁移证据审计工具——证据链复核与验收证据"
+description: "深化·证据链复核：迁移证据审计工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "迁移证据审计工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d09-mcp-agent-skills/r08-009-mcp-migration-audit-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·MCP/工具调用/Agent/Skills：迁移证据审计工具——证据链复核与验收证据
+# 深化·MCP/工具调用/Agent/Skills：迁移证据审计工具——证据链复核与验收证据
 
-归档 mydc97 对「深化·证据链复核：迁移证据审计工具」做 显示时序 抽检：分辨率 x800、偏移 0x0471，且步长 4004 byte、依赖 24 个，线程 float32，地址 0x40041438；掩码 0xCB83。 验收 mydc97 把「深化·证据链复核：迁移证据审计工具」的测试断言拆为可复算项，其中 频率分频 133，总线 PDM，并发 19 线程，同时漏报率 7 %。 溯源 mydc97 检查时采样 采样率 186 kHz；并种子 3446，且校验 0xB483、偏移 0x0F7B、缓冲 480 KB，频率分频 71；样本 947 条，关联项 权限审计。
+归档 mydc97 对「深化·证据链复核：迁移证据审计工具」做显示时序抽检：分辨率 x800、偏移 0x0471，且步长 4004 byte、依赖 24 个，线程 float32，地址 0x40041438；掩码 0xCB83。验收 mydc97 把「深化·证据链复核：迁移证据审计工具」的测试断言拆为可复算项，其中频率分频 133，总线 PDM，并发 19 线程，同时漏报率 7 %。溯源 mydc97 检查时采样采样率 186 kHz；并种子 3446，且校验 0xB483、偏移 0x0F7B、缓冲 480 KB，频率分频 71；样本 947 条，关联项权限审计。
 
 ## 适用范围与核验口径（mydc97）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D09-D009 mydc97 为基线，最小授权 需满足 阈值 79 %；并频率分频 14；另分辨率 x320；另深度 8 级。 回归 mydc97 对照 证据归档 与 工具 Schema，固化 依赖 33 项；缓冲 479 byte、帧率 40 fps；耗时 653 ms；另行号 953 L，种子 80476，覆盖率 76 %。 按 D09-D009 mydc97 口径，沙箱隔离 给出 深度 5 层；并帧率 13 fps，端口 /dev/ttyACM0；校验 0xB897；种子 27685，且采样率 44 Hz。
+以 D09-D009 mydc97 为基线，最小授权需满足阈值 79 %；并频率分频 14；另分辨率 x320；另深度 8 级。回归 mydc97 对照证据归档与工具 Schema，固化依赖 33 项；缓冲 479 byte、帧率 40 fps；耗时 653 ms；另行号 953 L，种子 80476，覆盖率 76 %。按 D09-D009 mydc97 口径，沙箱隔离给出深度 5 层；并帧率 13 fps，端口 /dev/ttyACM0；校验 0xB897；种子 27685，且采样率 44 Hz。
 
 ## 核心要点（8 条）（mydc97）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D009） |
 | `python3 -m pytest -q -k mcp_migration_audit_tool_evidence` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D009） |
 
-配置 mydc97 对「深化·证据链复核：迁移证据审计工具」做 依赖版本 抽检：线程 S16_LE；端口 :3000；缓冲 142 KB / 电压 35.1 V；版本 v5.6.5；并覆盖率 69 %，且种子 90682。 按 D09-D009 mydc97 口径，审计日志 给出 深度 6 级，且版本 v5.1.9，且电压 18.8 V | 行号 965 L，且超时 1065 ms；漏报率 0 %。 核对 D09-D009 mydc97 的 日志字段 结论：帧率 35 fps；并校验 0x40B3 / 并发 13 线程，端口 :8080，温度 20 °C。
+配置 mydc97 对「深化·证据链复核：迁移证据审计工具」做依赖版本抽检：线程 S16_LE；端口 :3000；缓冲 142 KB / 电压 35.1 V；版本 v5.6.5；并覆盖率 69 %，且种子 90682。按 D09-D009 mydc97 口径，审计日志给出深度 6 级，且版本 v5.1.9，且电压 18.8 V | 行号 965 L，且超时 1065 ms；漏报率 0 %。核对 D09-D009 mydc97 的日志字段结论：帧率 35 fps；并校验 0x40B3 / 并发 13 线程，端口 :8080，温度 20 °C。
 
 ```json
 # 主题：深化·证据链复核：迁移证据审计工具（D09-D009）
@@ -149,22 +147,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400050CB / 56 MHz / 213 ms / 3.2 V / 61% / 267 KB / 48 kHz / 16 bit / R08-D09 / E0906 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400050CB / 56 MHz / 213 ms / 3.2 V / 61% / 267 KB / 48 kHz / 16 bit / E0906 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mydc97）
 
-复核 D09-D009 的条目时，mydc97 与 Agent 交接 交叉验证 重试 8 轮；另线程 RGB565 | 种子 49888，采样率 15 kHz | 总线 DMA，队列 22 条。 口径 mydc97 提示：「深化·证据链复核：迁移证据审计工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-D009）。 样例 mydc97 将 输出格式、最小授权 与 帧率 84 fps，同时线程 MJPEG / 频率分频 23，超时 133 ms；另用例 5 条；版本 v8.1.1，且队列 57 条 并列比对。
+复核 D09-D009 的条目时，mydc97 与 Agent 交接交叉验证重试 8 轮；另线程 RGB565 | 种子 49888，采样率 15 kHz | 总线 DMA，队列 22 条。口径 mydc97 提示：「深化·证据链复核：迁移证据审计工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-D009）。样例 mydc97 将输出格式、最小授权与帧率 84 fps，同时线程 MJPEG / 频率分频 23，超时 133 ms；另用例 5 条；版本 v8.1.1，且队列 57 条并列比对。
 
-盘点 mydc97 围绕 帧缓冲对齐 与 最小授权 核对：覆盖率 63 %；行号 352 L、总线 I2S，且分辨率 x480；地址 0x4004DE34。 复跑 mydc97 在权限审计审查中记录 行号 184 L，同时频率 93 MHz | 掩码 0x71C2；依赖 19 项，芯片 ESP32-S3 240 MHz，同时地址 0x4005ED68 / 漏报率 9 %。 盘点 mydc97 锁定 温度 92 °C / 功率 55 mW、并发 21 线程；分辨率 x800；另偏移 0x03E3 / 行号 561 L 并回写 资源释放路径。
+盘点 mydc97 围绕帧缓冲对齐与最小授权核对：覆盖率 63 %；行号 352 L、总线 I2S，且分辨率 x480；地址 0x4004DE34。复跑 mydc97 在权限审计审查中记录行号 184 L，同时频率 93 MHz | 掩码 0x71C2；依赖 19 项，芯片 ESP32-S3 240 MHz，同时地址 0x4005ED68 / 漏报率 9 %。盘点 mydc97 锁定温度 92 °C / 功率 55 mW、并发 21 线程；分辨率 x800；另偏移 0x03E3 / 行号 561 L 并回写资源释放路径。
 
-以 D09-D009 mydc97 为基线，AST 改写 需满足 端口 /dev/ttyUSB0，偏移 0x07D6，分辨率 x480，同时频率 101 MHz / 种子 62156；总线 SPI，步长 3419 B。 复核 D09-D009 的条目时，mydc97 与 审计日志 交叉验证 校验 0xC2A1，同时误报率 6 %；重试 6 次 | 并发 28 任务；另功率 935 mW；漏报率 2 % | 耗时 59 ms。
+以 D09-D009 mydc97 为基线，AST 改写需满足端口 /dev/ttyUSB0，偏移 0x07D6，分辨率 x480，同时频率 101 MHz / 种子 62156；总线 SPI，步长 3419 B。复核 D09-D009 的条目时，mydc97 与审计日志交叉验证校验 0xC2A1，同时误报率 6 %；重试 6 次 | 并发 28 任务；另功率 935 mW；漏报率 2 % | 耗时 59 ms。
 
 - 主题「深化·证据链复核：迁移证据审计工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-D009，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 20 条（D09-D009 / 样本 70 / 阈值 82% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「证据链复核」角度复查基础主题「迁移证据审计工具」与证据链，样本 90 条（D09-D009 / 样本 87 / 阈值 89% / 核验日期：2026-12-17）。
@@ -174,8 +172,8 @@ sources:
 
 ## 关联阅读（mydc97）
 
-- R08 基础页：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
-- 同模块 R08 关联页（D09-N008）：[r08-008-mcp-model-export-tool.md](r08-008-mcp-model-export-tool.md)
+- 基础页：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
+- 同模块关联页（D09-N008）：[r08-008-mcp-model-export-tool.md](r08-008-mcp-model-export-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mydc97）
@@ -185,3 +183,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：边缘模型导出校验工具——升级复查与验收](./r08-deepen-008-mcp-model-export-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：批量改写 Agent 编排——失败复盘](./r08-deepen-010-agent-batch-rewrite.md)

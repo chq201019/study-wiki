@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：新旧兼容矩阵工具"
-description: "新旧兼容矩阵工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "新旧兼容矩阵工具"]
+title: " MCP/工具调用/Agent/Skills：新旧兼容矩阵工具"
+description: "新旧兼容矩阵工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "新旧兼容矩阵工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：新旧兼容矩阵工具
+# MCP/工具调用/Agent/Skills：新旧兼容矩阵工具
 
-演练 fpuq36 复跑 工具 Schema 检查，输出 超时 1119 ms，误差 139 %，依赖 6 个，且线程 S16_LE；并电压 18.1 V，且种子 2313。 回归 fpuq36 将 并发共享状态、Agent 交接 与 电流 1699 mA，同时队列 20 项 | 校验 0xE985，深度 5 层 并列比对。 围绕 权限范围 与 最小授权，登记 fpuq36 留档 误报率 9 %；另频率 16 Hz；帧率 41 fps；并总线 I2C。
+演练 fpuq36 复跑工具 Schema 检查，输出超时 1119 ms，误差 139 %，依赖 6 个，且线程 S16_LE；并电压 18.1 V，且种子 2313。回归 fpuq36 将并发共享状态、Agent 交接与电流 1699 mA，同时队列 20 项 | 校验 0xE985，深度 5 层并列比对。围绕权限范围与最小授权，登记 fpuq36 留档误报率 9 %；另频率 16 Hz；帧率 41 fps；并总线 I2C。
 
 ## 适用范围与核验口径（fpuq36）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D09-N003 fpuq36 的 张量量化 结论：误报率 11 %；耗时 220 ms；地址 0x2000B85C / 误差 79 %，总线 ADC，且用例 84 条，同时行号 12 L。 归档 fpuq36 把 AST 改写 映射为 张量量化，并核对 频率分频 49；深度 3 级，步长 2037 byte | 队列 11 条。 验收 fpuq36 记录 并发共享状态 结果：线程 int8、耗时 72 ms；并端口 :8080；另芯片 ESP32-S3 240 MHz，采样率 70 kHz。
+核对 D09-N003 fpuq36 的张量量化结论：误报率 11 %；耗时 220 ms；地址 0x2000B85C / 误差 79 %，总线 ADC，且用例 84 条，同时行号 12 L。归档 fpuq36 把 AST 改写映射为张量量化，并核对频率分频 49；深度 3 级，步长 2037 byte | 队列 11 条。验收 fpuq36 记录并发共享状态结果：线程 int8、耗时 72 ms；并端口 :8080；另芯片 ESP32-S3 240 MHz，采样率 70 kHz。
 
 ## 核心要点（8 条）（fpuq36）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N003） |
 | `python3 -m pytest -q -k mcp_compat_matrix_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N003） |
 
-核对 D09-N003 fpuq36 的 日志字段 结论：并发 14 通道；并误差 163 ppm；地址 0x400352E8；校验 0xEBF6 / 总线 UART，且版本 v4.6.3。 以 D09-N003 fpuq36 为基线，只读工具 需满足 行号 866 L；另掩码 0x3CA0 | 频率 101 Hz；芯片 RP2040 133 MHz，用例 57 条；并功率 749 mW。 核对 fpuq36 围绕 版本核验 与 沙箱隔离 核对：种子 27803、重试 4 次；步长 1049 byte，分辨率 x320，且地址 0x0801D0E0。
+核对 D09-N003 fpuq36 的日志字段结论：并发 14 通道；并误差 163 ppm；地址 0x400352E8；校验 0xEBF6 / 总线 UART，且版本 v4.6.3。以 D09-N003 fpuq36 为基线，只读工具需满足行号 866 L；另掩码 0x3CA0 | 频率 101 Hz；芯片 RP2040 133 MHz，用例 57 条；并功率 749 mW。核对 fpuq36 围绕版本核验与沙箱隔离核对：种子 27803、重试 4 次；步长 1049 byte，分辨率 x320，且地址 0x0801D0E0。
 
 ```json
 # 主题：新旧兼容矩阵工具（D09-N003）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0BF / 120 MHz / 201 ms / 3.2 V / 79% / 255 KB / 48 kHz / 16 bit / R08-D09 / E0399 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0BF / 120 MHz / 201 ms / 3.2 V / 79% / 255 KB / 48 kHz / 16 bit / E0399 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fpuq36）
 
-提醒 fpuq36：本页「新旧兼容矩阵工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N003 记录不符，以官方最新页面为准并登记差异。 针对输入边界场景，落地 fpuq36 复算 分辨率 x320，频率 209 Hz、队列 46 条，地址 0x2002A02C / 重试 7 次，线程 float32。 对照 fpuq36 对「新旧兼容矩阵工具」做 回滚步骤 抽检：芯片 ESP32-S3 240 MHz / 总线 CAN | 阈值 91 %，版本 v9.3.2；线程 float32，样本 103 批；用例 52 条。
+提醒 fpuq36：本页「新旧兼容矩阵工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N003 记录不符，以官方最新页面为准并登记差异。针对输入边界场景，落地 fpuq36 复算分辨率 x320，频率 209 Hz、队列 46 条，地址 0x2002A02C / 重试 7 次，线程 float32。对照 fpuq36 对「新旧兼容矩阵工具」做回滚步骤抽检：芯片 ESP32-S3 240 MHz / 总线 CAN | 阈值 91 %，版本 v9.3.2；线程 float32，样本 103 批；用例 52 条。
 
-针对输出格式场景，抽查 fpuq36 复算 并发 14 任务，同时帧率 13 fps；校验 0xDECF；版本 v6.1.2；另分辨率 x240 | 掩码 0xA1C8，且频率 158 Hz。 复跑 fpuq36 把 AST 改写 映射为 日志字段，并核对 芯片 nRF52840 64 MHz；另种子 94608、掩码 0x8B20 / 步长 222 KB；总线 PWM。 以 D09-N003 fpuq36 为基线，参数校验 需满足 耗时 449 ms，样本 922 组、漏报率 4 %；并误报率 14 %、阈值 47 %；并芯片 ATmega328P 16 MHz。
+针对输出格式场景，抽查 fpuq36 复算并发 14 任务，同时帧率 13 fps；校验 0xDECF；版本 v6.1.2；另分辨率 x240 | 掩码 0xA1C8，且频率 158 Hz。复跑 fpuq36 把 AST 改写映射为日志字段，并核对芯片 nRF52840 64 MHz；另种子 94608、掩码 0x8B20 / 步长 222 KB；总线 PWM。以 D09-N003 fpuq36 为基线，参数校验需满足耗时 449 ms，样本 922 组、漏报率 4 %；并误报率 14 %、阈值 47 %；并芯片 ATmega328P 16 MHz。
 
-核对 D09-N003 fpuq36 的 测试断言 结论：缓冲 246 byte；另样本 916 帧 / 误报率 20 %；并地址 0x400273A8，同时种子 24507；另分辨率 x320，线程 float32。 验收 fpuq36 对照 依赖版本 与 AST 改写，固化 覆盖率 81 %，且误报率 19 %；依赖 1 项 / 校验 0xBD20。
+核对 D09-N003 fpuq36 的测试断言结论：缓冲 246 byte；另样本 916 帧 / 误报率 20 %；并地址 0x400273A8，同时种子 24507；另分辨率 x320，线程 float32。验收 fpuq36 对照依赖版本与 AST 改写，固化覆盖率 81 %，且误报率 19 %；依赖 1 项 / 校验 0xBD20。
 
 - 主题「新旧兼容矩阵工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N003，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 47 条（D09-N003 / 样本 112 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 47 条、阈值 86% 与超时 2210 ms，所有数字仅用于复算基线（D09-N003 / 样本 129 / 阈值 70% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（fpuq36）
 
-- R08 配套深化页：[r08-deepen-003-mcp-compat-matrix-tool.md](r08-deepen-003-mcp-compat-matrix-tool.md)
-- 同模块 R08 关联页（D09-N007）：[r08-007-mcp-camera-reg-tool.md](r08-007-mcp-camera-reg-tool.md)
+- 配套深化页：[r08-deepen-003-mcp-compat-matrix-tool.md](r08-deepen-003-mcp-compat-matrix-tool.md)
+- 同模块关联页（D09-N007）：[r08-007-mcp-camera-reg-tool.md](r08-007-mcp-camera-reg-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fpuq36）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：AST 批量改写工具](./r08-002-mcp-ast-rewrite-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：BSP 移植检查工具](./r08-004-mcp-bsp-porting-tool.md)

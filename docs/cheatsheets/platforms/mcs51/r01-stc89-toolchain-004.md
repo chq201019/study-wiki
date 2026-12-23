@@ -1,15 +1,13 @@
 ---
-title: "STC89 工具链命令速查表：固件校验/备份（STC89LE52RC (3.3V) · R01-004）"
-description: "STC89 工具链命令速查表：固件校验/备份；适用 STC89LE52RC (3.3V) 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 工具链命令速查表：固件校验/备份（STC89LE52RC (3.3V)）"
+description: "STC89 工具链命令速查表：固件校验/备份；适用 STC89LE52RC (3.3V) 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89LE52RC (3.3V) / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC89 工具链命令速查表：固件校验/备份（STC89LE52RC (3.3V) · R01-004）
+# STC89 工具链命令速查表：固件校验/备份（STC89LE52RC (3.3V)）
 
-> **适用型号/版本**：STC89（代表型号：STC89LE52RC (3.3V)）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89LE52RC (3.3V)）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ stcgal -P stc8 -b 115200 -p /dev/ttyUSB0 main.hex
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc89-toolchain-005](./r01-stc89-toolchain-005.md)
+
+---
+
+**上一篇**：[STC89 工具链命令速查表：烧录失败排查（STC90C516RD+）](./r01-stc89-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 工具链命令速查表：编译错误定位（STC89C52RC）](./r01-stc89-toolchain-005.md)

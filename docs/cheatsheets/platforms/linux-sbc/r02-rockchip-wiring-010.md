@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线（RK3568 EVB · R02-010）"
-description: "RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线；适用 RK3568 EVB 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线（RK3568 EVB）"
+description: "RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线；适用 RK3568 EVB 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/rockchip"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3568 EVB / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线（RK3568 EVB · R02-010）
+# RK3568/RK3566/RK3588 模块接线速查表：RTC/时钟模块与唤醒接线（RK3568 EVB）
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568 EVB）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-010
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568 EVB）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,33 +36,33 @@ sources:
 
 ## 12 个核心要点
 
-1. **模块与平台匹配 · RTC/时钟模块与唤醒接线**：RK3568/RK3566/RK3588（RK3568 EVB）接「RTC/时钟模块与唤醒接线」模块前，先校验模块供电/逻辑电平与 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 一致；本篇以 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
-2. **信号与电源接线表（RTC/时钟模块与唤醒接线）**：模块 VCC/GND 与开发板共地，信号线接 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 或 PWM 调光 LED（PWM 节点 + pinmux）；以免占用启动/程序存储/USB/调试引脚；调试串口 UART2（通常 1500000 8N1）、GPIO0_A0–GPIO0_D7（bank0） 可作候选但需复核复用。
+1. **模块与平台匹配 · RTC/时钟模块与唤醒接线**：RK3568/RK3566/RK3588（RK3568 EVB）接「RTC/时钟模块与唤醒接线」模块前，先校验模块供电/逻辑电平与 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 一致；本篇以按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
+2. **信号与电源接线表（RTC/时钟模块与唤醒接线）**：模块 VCC/GND 与开发板共地，信号线接按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 或 PWM 调光 LED（PWM 节点 + pinmux）；以免占用启动/程序存储/USB/调试引脚；调试串口 UART2（通常 1500000 8N1）、GPIO0_A0–GPIO0_D7（bank0） 可作候选但需复核复用。
 3. **RTC/时钟模块与唤醒接线｜GPIO 设置与驱动方式**：/sys/kernel/debug/pinctrl/ 设置方向/上下拉/开漏/推挽；GPIO 功能为 RK_FUNC_GPIO；内核 pinctrl-rockchip 负责 pinmux 与上下拉/驱动强度。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
-4. **RTC/时钟模块与唤醒接线 / 中断与去抖接线**：中断需在 pinctrl 中设为 GPIO 功能并设定上下拉，防止悬浮抖动 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚防止长线悬浮；典型中断源 rk808/rk806 PMIC 中断，ISR 中只置标志，消抖与业务放到主循环/任务。
+4. **RTC/时钟模块与唤醒接线 / 中断与去抖接线**：中断需在 pinctrl 中设为 GPIO 功能并设定上下拉，防止悬浮抖动用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚防止长线悬浮；典型中断源 rk808/rk806 PMIC 中断，ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **定时器/PWM 接线 · RTC/时钟模块与唤醒接线**：RTC（rk808/rk806 或内部 RTC）支持唤醒（按 PMIC/固件）；Rockchip 也有 PWM 风扇/背光控制；将模块控制脚接到相应定时器/PWM 通道，复核频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **电平转换与保护电路（RTC/时钟模块与唤醒接线）**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
 7. **RTC/时钟模块与唤醒接线｜低功耗与唤醒接线**：注意 eMMC/SD 数据落盘；须低功耗唤醒的按键/传感器接到可唤醒引脚（参考 /sys/class/thermal/），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
-8. **RTC/时钟模块与唤醒接线 / 多模块引脚冲突规划**：SPI TFT（spidev + GPIO DC/RST） 与 超声波 HC-SR04（GPIO + 分压/电平转换） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；PWM 调光 LED（PWM 节点 + pinmux） 与 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
+8. **RTC/时钟模块与唤醒接线 / 多模块引脚冲突规划**：SPI TFT（spidev + GPIO DC/RST） 与超声波 HC-SR04（GPIO + 分压/电平转换） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；PWM 调光 LED（PWM 节点 + pinmux） 与按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **上电与复位行为查验 · RTC/时钟模块与唤醒接线**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
-10. **调试与测量步骤（RTC/时钟模块与唤醒接线）**：先断开负载测 VCC/GND/信号电平，再接模块用 ls /sys/class/pwm/ 核实目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 设备树 pwm 节点（rockchip,rk3568-pwm / rk3588-pwm） 设定与实测频率。
-11. **RTC/时钟模块与唤醒接线｜迁移与替换模块比对**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
-12. **RTC/时钟模块与唤醒接线 / 来源与核验边界**：核验日期 2026-12-16；基于 libgpiod 2.1.x / Linux gpio+pwm 子系统文档 与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止使用。
+10. **调试与测量步骤（RTC/时钟模块与唤醒接线）**：先断开负载测 VCC/GND/信号电平，再接模块用 ls /sys/class/pwm/ 核实目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录设备树 pwm 节点（rockchip,rk3568-pwm / rk3588-pwm） 设定与实测频率。
+11. **RTC/时钟模块与唤醒接线｜迁移与替换模块比对**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+12. **RTC/时钟模块与唤醒接线 / 来源与核验边界**：核验日期 2026-12-16；基于 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止使用。
 
 ## 对照表
 
 | 模块/场景 | 信号/引脚选择 | 电气与设定 | 注意事项 |
 | --- | --- | --- | --- |
-| SPI TFT（spidev + GPIO DC/RST） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 上拉/限流/去抖 | RK3568 EVB：查验引脚复用与 rk808/rk806 PMIC 中断 边界 |
+| SPI TFT（spidev + GPIO DC/RST） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 上拉/限流/去抖 | RK3568 EVB：查验引脚复用与 rk808/rk806 PMIC 中断边界 |
 | 超声波 HC-SR04（GPIO + 分压/电平转换） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | PWM 通道与频率 | RK3568 EVB：比对引脚复用与 gpio-keys 中断（设备树） 边界 |
-| 风扇 PWM 温控（pwm + thermal） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 独立供电共地 | RK3568 EVB：比对引脚复用与 libgpiod gpiomon 边沿事件 边界 |
+| 风扇 PWM 温控（pwm + thermal） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 独立供电共地 | RK3568 EVB：比对引脚复用与 libgpiod gpiomon 边沿事件边界 |
 | RTC 定时唤醒（/dev/rtc0 wakealarm） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 续流/电平转换 | RK3568 EVB：复核引脚复用与 GPIO0–GPIO4 IRQ 汇总到 GIC 边界 |
-| 看门狗守护（/dev/watchdog + systemd watchdog） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | ADC 分压与参考 | RK3568 EVB：查验引脚复用与 pwm-rockchip 中断 边界 |
+| 看门狗守护（/dev/watchdog + systemd watchdog） | 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | ADC 分压与参考 | RK3568 EVB：查验引脚复用与 pwm-rockchip 中断边界 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · RK3568 EVB · R02-010 | 主题: RTC/时钟模块与唤醒接线
+# RK3568/RK3566/RK3588 · RK3568 EVB ·  | 主题: RTC/时钟模块与唤醒接线
 # 焦点: 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） | 工具版本: libgpiod 2.x / Linux 6.6+
 ls /sys/class/pwm/
 echo 0 > /sys/class/pwm/pwmchip0/export
@@ -74,7 +72,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-阅读本页后可直接按 RK3568 EVB 的「RTC/时钟模块与唤醒接线」比对清单排查 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 与 PWM 调光 LED（PWM 节点 + pinmux），以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 RK3568 EVB 的「RTC/时钟模块与唤醒接线」比对清单排查按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 与 PWM 调光 LED（PWM 节点 + pinmux），以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「RTC/时钟模块与唤醒接线」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-010）
+## 实作任务单
 
-- 任务 A（RK3568 EVB）：围绕「RTC/时钟模块与唤醒接线」在 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 上搭建最小复验，记录 `gpiomon -c gpiochip0 42` 的输出，并查验 `/sys/kernel/debug/pinctrl/` 的读回值。
-- 任务 B：以 PWM 调光 LED（PWM 节点 + pinmux） 作交叉查验，对照 `/dev/watchdog（dw_wdt）` 与 `I2C/SPI/UART DMA 中断` 查验周期、触发沿与标志清除，记录 R02-010 实测波形。
+- 任务 A（RK3568 EVB）：围绕「RTC/时钟模块与唤醒接线」在按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 上搭建最小复验，记录 `gpiomon -c gpiochip0 42` 的输出，并查验 `/sys/kernel/debug/pinctrl/` 的读回值。
+- 任务 B：以 PWM 调光 LED（PWM 节点 + pinmux） 作交叉查验，对照 `/dev/watchdog（dw_wdt）` 与 `I2C/SPI/UART DMA 中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED）」边界场景，按本篇定位步骤排查并用 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-010｜核验人/日期：______。
+- 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-010 复核命令单 | RK3568/RK3566/RK3588 | RK3568 EVB
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3568 EVB
 # 主题: RTC/时钟模块与唤醒接线 | 焦点: 按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon）
 echo 0 > /sys/class/pwm/pwmchip0/export
 cat /sys/class/gpio/gpiochip0/label
 wdctl / systemctl status watchdog（查看看门狗状态）
 dmesg | grep -i pinctrl
-echo 'verify R02-010 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-011（同系列同表型）](./r02-rockchip-wiring-011.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-wiring-011.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 模块接线速查表：模拟传感器 I2C/SPI 读取（RK](./r02-rockchip-wiring-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 模块接线速查表：按键上拉与硬件去抖（RK3568（Ro](./r02-rockchip-wiring-011.md)

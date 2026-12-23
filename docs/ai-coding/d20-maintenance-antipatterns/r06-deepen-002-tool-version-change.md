@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：工具版本变更——R06 失败案例、复现验证与清单"
-description: "工具版本变更：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "tool", "deepen"]
+title: "深化：维护与误区：工具版本变更—— 失败案例、复现验证与清单"
+description: "工具版本变更：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-002-tool-version-change.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：工具版本变更——R06 失败案例、复现验证与清单
+# 维护与误区：工具版本变更—— 失败案例、复现验证与清单
 
-核对 fygh39：步长 30 B；样本 92 条；重试 1 轮；校验 0x0F0E。 跟踪 fygh39：频率 153 kHz、总线 PWM、接口 I2C、步长 53 B；主题 工具版本变更。 对照 fygh39：掩码 0x4113、总线 CAN、功率 835 mW、温度 73 °C、接口 DMA。
+核对 fygh39：步长 30 B；样本 92 条；重试 1 轮；校验 0x0F0E。跟踪 fygh39：频率 153 kHz、总线 PWM、接口 I2C、步长 53 B；主题工具版本变更。对照 fygh39：掩码 0x4113、总线 CAN、功率 835 mW、温度 73 °C、接口 DMA。
 
 ## 适用范围与核验口径（rgipbp）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 fygh39：偏移 0xC921，接口 SPI，功率 654 mW，掩码 0x0F16，时钟 142 MHz。 基线 fygh39：步长 38 KB，电流 723 mA，功率 311 mW，阈值 67 %，温度 66 °C。 基线 fygh39：温度 79 °C、电流 108 mA、总线 CAN、时钟 73 MHz。
+口径 fygh39：偏移 0xC921，接口 SPI，功率 654 mW，掩码 0x0F16，时钟 142 MHz。基线 fygh39：步长 38 KB，电流 723 mA，功率 311 mW，阈值 67 %，温度 66 °C。基线 fygh39：温度 79 °C、电流 108 mA、总线 CAN、时钟 73 MHz。
 
 ## 核心要点（8 条）（rgipbp）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-002） |
 | `python3 scripts/linkcheck.py --page tool-version-change` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-002） |
 
-对照 fygh39：时钟 124 MHz，功率 346 mW，掩码 0x293D，温度 19 °C，超时 337 ms，步长 12 KB。 口径 fygh39：总线 I2C；接口 UART；电流 176 mA；时钟 198 MHz；阈值 65 %。 跟踪 fygh39：电压 2.2 V、偏移 0xD9A1、步长 5 B、电流 402 mA、温度 71 °C。
+对照 fygh39：时钟 124 MHz，功率 346 mW，掩码 0x293D，温度 19 °C，超时 337 ms，步长 12 KB。口径 fygh39：总线 I2C；接口 UART；电流 176 mA；时钟 198 MHz；阈值 65 %。跟踪 fygh39：电压 2.2 V、偏移 0xD9A1、步长 5 B、电流 402 mA、温度 71 °C。
 
 ```python
 # 主题：工具版本变更（D20-deepen-002）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004015 / 48 MHz / 31 ms / 3.1 V / 64% / 85 KB / R06-D20 / E0349 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004015 / 48 MHz / 31 ms / 3.1 V / 64% / 85 KB / E0349 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rgipbp）
 
-样例 fygh39：电流 208 mA，温度 88 °C，掩码 0x293D，阈值 78 %。 记录 fygh39：步长 23 B；掩码 0x94BC；校验 0x6AB8；总线 UART。 对照 fygh39：阈值 85 %、样本 51 份、接口 ADC、校验 0x0F0E、超时 224 ms、功率 400 mW；命令 curl -sI https://docs.example/page。
+样例 fygh39：电流 208 mA，温度 88 °C，掩码 0x293D，阈值 78 %。记录 fygh39：步长 23 B；掩码 0x94BC；校验 0x6AB8；总线 UART。对照 fygh39：阈值 85 %、样本 51 份、接口 ADC、校验 0x0F0E、超时 224 ms、功率 400 mW；命令 curl -sI https://docs.example/page。
 
-归档 fygh39：温度 72 °C；接口 UART；样本 16 条；掩码 0x0F16；超时 46 ms；功率 411 mW。 样例 fygh39：功率 129 mW，超时 400 ms，温度 44 °C，掩码 0x0F16，阈值 55 %。 口径 fygh39：阈值 78 %，功率 55 mW，电压 1.8 V，重试 8 次，样本 18 组。
+归档 fygh39：温度 72 °C；接口 UART；样本 16 条；掩码 0x0F16；超时 46 ms；功率 411 mW。样例 fygh39：功率 129 mW，超时 400 ms，温度 44 °C，掩码 0x0F16，阈值 55 %。口径 fygh39：阈值 78 %，功率 55 mW，电压 1.8 V，重试 8 次，样本 18 组。
 
-口径 fygh39：总线 CAN，电压 2.3 V，时钟 65 MHz，频率 310 kHz，样本 93 组，重试 3 轮。 示例 fygh39：时钟 24 MHz、温度 17 °C、校验 0x6AB8、步长 31 B、功率 424 mW。 验收 fygh39：接口 CAN，超时 99 ms，校验 0x6AB8，重试 5 次，样本 86 条。 样例 fygh39：超时 477 ms，样本 90 份，频率 329 kHz，时钟 176 MHz，重试 6 次，偏移 0x176E。 核对 fygh39：功率 452 mW，样本 37 组，时钟 23 MHz，偏移 0x05E7，超时 277 ms，接口 PWM。
+口径 fygh39：总线 CAN，电压 2.3 V，时钟 65 MHz，频率 310 kHz，样本 93 组，重试 3 轮。示例 fygh39：时钟 24 MHz、温度 17 °C、校验 0x6AB8、步长 31 B、功率 424 mW。验收 fygh39：接口 CAN，超时 99 ms，校验 0x6AB8，重试 5 次，样本 86 条。样例 fygh39：超时 477 ms，样本 90 份，频率 329 kHz，时钟 176 MHz，重试 6 次，偏移 0x176E。核对 fygh39：功率 452 mW，样本 37 组，时钟 23 MHz，偏移 0x05E7，超时 277 ms，接口 PWM。
 
 ## 关联阅读（rgipbp）
 
-- R06 基础页：[r06-002-tool-version-change.md](r06-002-tool-version-change.md)
-- 同模块 R06 关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
+- 基础页：[r06-002-tool-version-change.md](r06-002-tool-version-change.md)
+- 同模块关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rgipbp）
 
-示例 fygh39：掩码 0x4113，偏移 0xD9A1，步长 60 B，时钟 63 MHz，频率 300 kHz，温度 49 °C。 基线 fygh39：温度 91 °C，时钟 183 MHz，电流 541 mA，频率 377 kHz。 验收 fygh39：温度 89 °C，重试 8 次，掩码 0x293D，电流 393 mA。 验收 fygh39：样本 94 份；温度 68 °C；超时 441 ms；偏移 0x05E7；步长 22 KB；频率 255 kHz。 提醒 fygh39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具版本变更」记录不符以官方最新页面为准。 核对 fygh39：记录 D20-deepen-002 的主题为「工具版本变更」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+示例 fygh39：掩码 0x4113，偏移 0xD9A1，步长 60 B，时钟 63 MHz，频率 300 kHz，温度 49 °C。基线 fygh39：温度 91 °C，时钟 183 MHz，电流 541 mA，频率 377 kHz。验收 fygh39：温度 89 °C，重试 8 次，掩码 0x293D，电流 393 mA。验收 fygh39：样本 94 份；温度 68 °C；超时 441 ms；偏移 0x05E7；步长 22 KB；频率 255 kHz。提醒 fygh39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具版本变更」记录不符以官方最新页面为准。核对 fygh39：记录 D20-deepen-002 的主题为「工具版本变更」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：易变信息巡查—— 失败案例、复现验证与清单](./r06-deepen-001-volatile-info-patrol.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：模型下线与迁移—— 失败案例、复现验证与清单](./r06-deepen-003-model-deprecation.md)

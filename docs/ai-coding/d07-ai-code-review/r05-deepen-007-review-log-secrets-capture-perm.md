@@ -1,12 +1,10 @@
 ---
 title: "深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱"
-description: "抓包/串口命令审批与沙箱：围绕「BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查」补充 BLE GATT/GAP 连接与通知 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r05", "AI 辅助代码审查", "深化", "r05-独立深化", "ble-gatt", "topic/ble"]
+description: "抓包/串口命令审批与沙箱：围绕「BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查」补充 BLE GATT/GAP 连接与通知场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d07-ai-code-review/r05-007-review-log-secrets.md"
 sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF ESP32-C6 蓝牙文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱
+# BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱
 
-「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-deepen-007）。 本页按 抓包/串口命令审批与沙箱 组织：验收命令为 `grep -rnE 'password|passwd|token|secret|private_key' --include…`，通过标准为「日志中无明文凭据」，核验日期 2026-12-16；算例口径 种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。
+「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-deepen-007）。本页按抓包/串口命令审批与沙箱组织：验收命令为 `grep -rnE 'password|passwd|token|secret|private_key' --include…`，通过标准为「日志中无明文凭据」，核验日期 2026-12-16；算例口径种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。
 
 ## 对象、参数与验收锚点：深化：BLE GATT/GAP…（D07-deepen-007）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | BLE GATT/GAP 连接与通知 · 记录 D07-deepen-007 |
-| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查」补充 BLE GATT/GAP 连接与通知 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D07-deepen-007 |
+| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查」补充 BLE GATT/GAP 连接与通知场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D07-deepen-007 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D07-deepen-007 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D07-deepen-007 |
 | 主验证命令 | `grep -rnE 'password\|passwd\|token\|secret\|private_key' --include…` · 记录 D07-deepen-007 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** BLE 经典广播 PDU 载荷 37 字节 = AdvA 6 字节 + AdvData 31 字节；扩展广播由 BLE 5 扩展链路支持。（D07-deepen-007）
 - **事实 7：** CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D07-deepen-007）
 - **事实 8：** 连接参数必须满足 supervision_timeout > (1 + slave_latency) × connection_interval × 2，例如 interval=30 ms、latency=4 时 timeout 应 >300 ms。（D07-deepen-007）
-- **事实 9：** 审查日志、错误上报、抓包与 AI 上下文中的密钥、口令与隐私脱敏：本页采用 BLE GATT/GAP 连接与通知 作为落地对象，示例值均标注条件（D07-deepen-007）
+- **事实 9：** 审查日志、错误上报、抓包与 AI 上下文中的密钥、口令与隐私脱敏：本页采用 BLE GATT/GAP 连接与通知作为落地对象，示例值均标注条件（D07-deepen-007）
 - **事实 10：** 种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）（D07-deepen-007）
 
 ## 对象拆解与边界：深化：BLE GATT/GAP…（D07-deepen-007）
 
-页面 D07-deepen-007 以 BLE GATT/GAP 连接与通知 为中心，不做范围外改动；主线 抓包/串口命令审批与沙箱，种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。（记录 S7755-3234/1） 团队复用时把本页的检查清单和模板放入 BLE GATT/GAP 连接与通知 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7755-3234/2）
+页面 D07-deepen-007 以 BLE GATT/GAP 连接与通知为中心，不做范围外改动；主线抓包/串口命令审批与沙箱，种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。（记录 S7755-3234/1） 团队复用时把本页的检查清单和模板放入 BLE GATT/GAP 连接与通知的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7755-3234/2）
 
-复核 D07-deepen-007 时逐字确认：连接事件每 interval 一次；supervision timeout >(1+latency)×interval×2；广播 3 信道 37/38/39（2402/2426/2480 MHz）；LL PDU 最大 251 字节（DLE）（S7755-3234）。 本页证据要求写明：典型故障现象：连接后约 30 s 断开，并据此记录 S7755-3234。 具体到 D07-deepen-007：典型故障现象：notify 不触发或丢包。
+复核 D07-deepen-007 时逐字确认：连接事件每 interval 一次；supervision timeout >(1+latency)×interval×2；广播 3 信道 37/38/39（2402/2426/2480 MHz）；LL PDU 最大 251 字节（DLE）（S7755-3234）。本页证据要求写明：典型故障现象：连接后约 30 s 断开，并据此记录 S7755-3234。具体到 D07-deepen-007：典型故障现象：notify 不触发或丢包。
 
-从 BLE GATT/GAP 连接与通知 的观测点出发，日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms；D07-deepen-007 的复跑结果记入 S7755-3234。 在执行记录中补充：日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024，并由 D07-deepen-007 的验收清单核对（S7755-3234）。 本页 D07-deepen-007 的种子算例（S7755-3234）：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（USD 0.000556）。
+从 BLE GATT/GAP 连接与通知的观测点出发，日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms；D07-deepen-007 的复跑结果记入 S7755-3234。在执行记录中补充：日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024，并由 D07-deepen-007 的验收清单核对（S7755-3234）。本页 D07-deepen-007 的种子算例（S7755-3234）：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（USD 0.000556）。
 
-把正常与异常现象都转为可判定条目，并保存到 BLE GATT/GAP 连接与通知 的证据目录；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（补充：见「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」）。（记录 S7755-3234/3） 记录 D07-deepen-007 的下一步：按 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 复跑并保存输出；若仍失败，把 调试日志打印完整 MQTT CONNECT 报文 写成最小反例。（记录 S7755-3234/4）
+把正常与异常现象都转为可判定条目，并保存到 BLE GATT/GAP 连接与通知的证据目录；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（补充：见「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」）。（记录 S7755-3234/3） 记录 D07-deepen-007 的下一步：按 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 复跑并保存输出；若仍失败，把调试日志打印完整 MQTT CONNECT 报文写成最小反例。（记录 S7755-3234/4）
 
-现场核对项（D07-deepen-007）：异常堆栈回传环境变量含 token，同时保留 S7755-3234 的原始输出。 另一条可核验信息：AI 对话粘贴含密钥的完整配置；它决定 BLE GATT/GAP 连接与通知 的排错顺序与回退点（D07-deepen-007 / S7755-3234）。 在 D07-deepen-007 的核查（编号 S7755-3234）中，脱敏脚本纳入 CI 门禁。 记录 D07-deepen-007/S7755-3234 的示例参数：83 B 帧、0x64DB 校验、-40 dBm、1 s 退避、1075/195 token（USD 0.000556）。
+现场核对项（D07-deepen-007）：异常堆栈回传环境变量含 token，同时保留 S7755-3234 的原始输出。另一条可核验信息：AI 对话粘贴含密钥的完整配置；它决定 BLE GATT/GAP 连接与通知的排错顺序与回退点（D07-deepen-007 / S7755-3234）。在 D07-deepen-007 的核查（编号 S7755-3234）中，脱敏脚本纳入 CI 门禁。记录 D07-deepen-007/S7755-3234 的示例参数：83 B 帧、0x64DB 校验、-40 dBm、1 s 退避、1075/195 token（USD 0.000556）。
 
-D07-deepen-007 记录的对象为 BLE GATT/GAP 连接与通知，主验证命令 `grep -rnE 'password|passwd|token|secret|private_key' --include…`；本文用 抓包/串口命令审批与沙箱 组织事实、操作与反例，种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。（记录 S7755-3234/5） 编号 S7755-3234（D07-deepen-007）的算例条件：CRC16=0x64DB，帧长 83 B，信号 -40 dBm，重试退避 1 s，预算 1075+195 token（USD 0.000556）。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」）。（记录 S7755-3234/6）
+D07-deepen-007 记录的对象为 BLE GATT/GAP 连接与通知，主验证命令 `grep -rnE 'password|passwd|token|secret|private_key' --include…`；本文用抓包/串口命令审批与沙箱组织事实、操作与反例，种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。（记录 S7755-3234/5） 编号 S7755-3234（D07-deepen-007）的算例条件：CRC16=0x64DB，帧长 83 B，信号 -40 dBm，重试退避 1 s，预算 1075+195 token（USD 0.000556）。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」）。（记录 S7755-3234/6）
 
-复核清单第 D07-deepen-007 项：运行日志脱敏脚本检查输出是否含模式命中（编号 S7755-3234）。 从 BLE GATT/GAP 连接与通知 的观测点出发，禁止日志打印 Wi-Fi 密码、MQTT password、TLS 私钥、Authorization header、session token 与完整 MAC/IMEI。（D07-deepen-007）；D07-deepen-007 的复跑结果记入 S7755-3234。 在 D07-deepen-007 的证据表中补一行：抓包归档前用脚本脱敏或仅保存协议头，pcap 中 EAPOL/HTTP Basic/MQTT CONNECT 可能含凭据。（D07-deepen-007）（编号 S7755-3234）。
+复核清单第 D07-deepen-007 项：运行日志脱敏脚本检查输出是否含模式命中（编号 S7755-3234）。从 BLE GATT/GAP 连接与通知的观测点出发，禁止日志打印 Wi-Fi 密码、MQTT password、TLS 私钥、Authorization header、session token 与完整 MAC/IMEI。（D07-deepen-007）；D07-deepen-007 的复跑结果记入 S7755-3234。在 D07-deepen-007 的证据表中补一行：抓包归档前用脚本脱敏或仅保存协议头，pcap 中 EAPOL/HTTP Basic/MQTT CONNECT 可能含凭据。（D07-deepen-007）（编号 S7755-3234）。
 
 ## 方法要点（8 条）（D07-deepen-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D07-deepen-007：对象 BLE GATT/GAP 连接与通知，方法 抓包/串口命令审批与沙箱，验收命令 `grep -rnE 'password|passwd|token|secret|private_key' --include…`。
-2. **输入证据与上下文。** 把 Bluetooth SIG 规范页 的适用版本、章节与本地 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 review-log-secrets-capture-perm，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556） 仅用于说明计算口径。 核验口径 D07-deepen-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -rnE 'password|passwd|token|secret|private_key' --include…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D07-deepen-007：先执行 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D07-deepen-007）：日志中无明文凭据；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D07-deepen-007）：调试日志打印完整 MQTT CONNECT 报文；次级风险 异常堆栈回传环境变量含 token。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D07-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D07-deepen-007）：下次重跑 `grep -rnE 'password|passwd|token|secret|private_key' --include…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 的退出码/摘要，再决定是否修改配置或代码。记录 D07-deepen-007：对象 BLE GATT/GAP 连接与通知，方法抓包/串口命令审批与沙箱，验收命令 `grep -rnE 'password|passwd|token|secret|private_key' --include…`。
+2. **输入证据与上下文。** 把 Bluetooth SIG 规范页的适用版本、章节与本地 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 review-log-secrets-capture-perm，来源锚点 Bluetooth SIG 规范页，算例/预算种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556） 仅用于说明计算口径。核验口径 D07-deepen-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -rnE 'password|passwd|token|secret|private_key' --include…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D07-deepen-007：先执行 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D07-deepen-007）：日志中无明文凭据；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D07-deepen-007）：调试日志打印完整 MQTT CONNECT 报文；次级风险异常堆栈回传环境变量含 token。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D07-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D07-deepen-007）：下次重跑 `grep -rnE 'password|passwd|token|secret|private_key' --include…`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D07-deepen-007）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 抓包/串口命令审批与沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-deepen-007）（补充：见「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」）。
+以下命令按 BLE GATT/GAP 连接与通知与抓包/串口命令审批与沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D07-deepen-007）（补充：见「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的凭据泄漏审查——抓包/串口命令审批与沙箱」）。
 
 ```bash
 grep -rnE 'password|passwd|token|secret|private_key' --include='*.c' --include='*.py' .
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D07-deepen-007）
 
-- **误区 1：** 把「调试日志打印完整 MQTT CONNECT 报文」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-deepen-007）。 纠正：异常堆栈回传环境变量含 token（记录 D07-deepen-007）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D07-deepen-007）。 纠正：pcap 含 WPA 握手可离线爆破弱口令（记录 D07-deepen-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 异常堆栈回传环境变量含 token，必须保留失败输出与 diff（D07-deepen-007）。 纠正：AI 对话粘贴含密钥的完整配置（记录 D07-deepen-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556） 仅作口径说明，上板需仪器与环境记录（D07-deepen-007）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D07-deepen-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-deepen-007）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D07-deepen-007）。
+- **误区 1：** 把「调试日志打印完整 MQTT CONNECT 报文」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-deepen-007）。纠正：异常堆栈回传环境变量含 token（记录 D07-deepen-007）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D07-deepen-007）。纠正：pcap 含 WPA 握手可离线爆破弱口令（记录 D07-deepen-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖异常堆栈回传环境变量含 token，必须保留失败输出与 diff（D07-deepen-007）。纠正：AI 对话粘贴含密钥的完整配置（记录 D07-deepen-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7755 示例：帧长 83 B、CRC16=0x64DB、RSSI -40 dBm、退避 1 s、输入约 1075 token/输出约 195 token（示例单价折算 USD 0.000556） 仅作口径说明，上板需仪器与环境记录（D07-deepen-007）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D07-deepen-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-deepen-007）。纠正：CCCD 没有写入或写入了错误句柄（记录 D07-deepen-007）。
 
 ## 交付前自查（D07-deepen-007）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 连接保持 10 min 无断开（D07-deepen-007）
 - [ ] ATT 错误码在异常注入时稳定返回 0x0D（D07-deepen-007）
 - [ ] 已保存 `grep -rnE 'password|passwd|token|secret|private_key' --include…` 的原始输出、退出码与版本/日期（2026-12-16…（D07-deepen-007）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D07-deepen-007）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D07-deepen-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-deepen-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-deepen-007）
 
 ## 相关页面（D07-deepen-007）
 
-- R05 基础页：[r05-007-review-log-secrets.md](r05-007-review-log-secrets.md)
+- 基础页：[r05-007-review-log-secrets.md](r05-007-review-log-secrets.md)
 - 同模块关联：[r05-deepen-009-review-isr-dma-race-routing-context.md](r05-deepen-009-review-isr-dma-race-routing-context.md)
 - 跨模块阅读 D10：[r05-001-rag-protocol-spec-chunking.md](../d10-knowledge-rag/r05-001-rag-protocol-spec-chunking.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D07-deepen-007）
 
-以下来源用于「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的…」R05 口径核对（记录 D07-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：BLE GATT/GAP 连接与通知场景下的日志与抓包中的…」 口径核对（记录 D07-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-deepen-007）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-deepen-007）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-deepen-007）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-deepen-007）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-deepen-007）
+
+---
+
+**上一篇**：[Socket/句柄/内存泄漏审查：RTOS 网络崩溃实战——网络出口、代理与离线](./r05-deepen-006-review-socket-leak-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OTA 签名/回滚/分区审查——面向LoRaWAN的操作与验收——MCP 工具权限与数据外](./r05-deepen-008-review-ota-signature-mcp-perm.md)

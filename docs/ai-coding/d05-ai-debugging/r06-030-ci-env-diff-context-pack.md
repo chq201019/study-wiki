@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：CI 环境差异 的调试上下文打包与修复验证"
-description: "CI 环境差异 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "ci-env-diff", "context-pack"]
+title: "AI 辅助调试：CI 环境差异的调试上下文打包与修复验证"
+description: "CI 环境差异 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "ci-env-diff", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：CI 环境差异 的调试上下文打包与修复验证
+# AI 辅助调试：CI 环境差异的调试上下文打包与修复验证
 
-口径 mmgm48：频率 378 kHz；温度 45 °C；掩码 0x5E9D；功率 569 mW。 验收 mmgm48：掩码 0x839A、样本 39 份、接口 SPI、电压 2.7 V；主题 CI 环境差异 · 调试上下文打包与修复验证。 复核 mmgm48：样本 14 条，步长 36 B，频率 118 kHz，掩码 0xB8C2，总线 SPI。
+口径 mmgm48：频率 378 kHz；温度 45 °C；掩码 0x5E9D；功率 569 mW。验收 mmgm48：掩码 0x839A、样本 39 份、接口 SPI、电压 2.7 V；主题 CI 环境差异 · 调试上下文打包与修复验证。复核 mmgm48：样本 14 条，步长 36 B，频率 118 kHz，掩码 0xB8C2，总线 SPI。
 
 ## 适用范围与核验口径（ekjfit）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 mmgm48：电压 3.3 V；接口 PWM；时钟 31 MHz；偏移 0x45E6。 对照 mmgm48：阈值 62 %、时钟 39 MHz、校验 0xB329、电流 456 mA。 跟踪 mmgm48：功率 134 mW；偏移 0x2F92；频率 55 kHz；电流 298 mA。
+记录 mmgm48：电压 3.3 V；接口 PWM；时钟 31 MHz；偏移 0x45E6。对照 mmgm48：阈值 62 %、时钟 39 MHz、校验 0xB329、电流 456 mA。跟踪 mmgm48：功率 134 mW；偏移 0x2F92；频率 55 kHz；电流 298 mA。
 
 ## 核心要点（8 条）（ekjfit）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-030） |
 | `pytest -q -k ci_env_diff_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-030） |
 
-示例 mmgm48：温度 94 °C；偏移 0x2F92；重试 4 轮；功率 656 mW；总线 ADC。 样例 mmgm48：超时 549 ms；总线 I2C；功率 127 mW；频率 153 kHz；温度 69 °C；接口 GPIO。 验收 mmgm48：步长 13 B，电压 2.4 V，样本 45 组，功率 96 mW，总线 DMA。
+示例 mmgm48：温度 94 °C；偏移 0x2F92；重试 4 轮；功率 656 mW；总线 ADC。样例 mmgm48：超时 549 ms；总线 I2C；功率 127 mW；频率 153 kHz；温度 69 °C；接口 GPIO。验收 mmgm48：步长 13 B，电压 2.4 V，样本 45 组，功率 96 mW，总线 DMA。
 
 ```python
 # 主题：CI 环境差异 · 调试上下文打包与修复验证（D05-new-030）
@@ -142,27 +141,30 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C022 / 112 MHz / 44 ms / 3.1 V / 79% / 98 KB / R06-D05 / E0924 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C022 / 112 MHz / 44 ms / 3.1 V / 79% / 98 KB / E0924 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ekjfit）
 
-复核 mmgm48：时钟 199 MHz、电流 250 mA、超时 594 ms、频率 543 kHz。 归档 mmgm48：总线 UART，超时 552 ms，温度 70 °C，频率 585 kHz，样本 109 组。 复核 mmgm48：频率 205 kHz、掩码 0x1A94、温度 52 °C、偏移 0x45E6、时钟 191 MHz、校验 0xCC29；命令 pytest -q -x --tb=short。
+复核 mmgm48：时钟 199 MHz、电流 250 mA、超时 594 ms、频率 543 kHz。归档 mmgm48：总线 UART，超时 552 ms，温度 70 °C，频率 585 kHz，样本 109 组。复核 mmgm48：频率 205 kHz、掩码 0x1A94、温度 52 °C、偏移 0x45E6、时钟 191 MHz、校验 0xCC29；命令 pytest -q -x --tb=short。
 
-样例 mmgm48：电流 461 mA，掩码 0x1A94，功率 221 mW，阈值 70 %，电压 3.2 V，温度 88 °C。 复核 mmgm48：超时 500 ms，电压 2.3 V，偏移 0x7D3E，掩码 0xB8C2，总线 SPI。 示例 mmgm48：电流 423 mA、频率 729 kHz、接口 SPI、重试 7 轮。
+样例 mmgm48：电流 461 mA，掩码 0x1A94，功率 221 mW，阈值 70 %，电压 3.2 V，温度 88 °C。复核 mmgm48：超时 500 ms，电压 2.3 V，偏移 0x7D3E，掩码 0xB8C2，总线 SPI。示例 mmgm48：电流 423 mA、频率 729 kHz、接口 SPI、重试 7 轮。
 
-跟踪 mmgm48：温度 15 °C；功率 691 mW；阈值 71 %；校验 0xA275；频率 443 kHz。 配置 mmgm48：步长 49 KB、总线 CAN、接口 DMA、掩码 0xB8C2、功率 662 mW。 记录 mmgm48：总线 SPI，重试 4 轮，功率 529 mW，电压 3.6 V，阈值 75 %，接口 I2C。 复核 mmgm48：总线 I2C、步长 14 B、超时 161 ms、样本 30 条、校验 0xF65E、阈值 80 %。 跟踪 mmgm48：电流 744 mA；超时 388 ms；时钟 205 MHz；温度 35 °C；功率 312 mW。
+跟踪 mmgm48：温度 15 °C；功率 691 mW；阈值 71 %；校验 0xA275；频率 443 kHz。配置 mmgm48：步长 49 KB、总线 CAN、接口 DMA、掩码 0xB8C2、功率 662 mW。记录 mmgm48：总线 SPI，重试 4 轮，功率 529 mW，电压 3.6 V，阈值 75 %，接口 I2C。复核 mmgm48：总线 I2C、步长 14 B、超时 161 ms、样本 30 条、校验 0xF65E、阈值 80 %。跟踪 mmgm48：电流 744 mA；超时 388 ms；时钟 205 MHz；温度 35 °C；功率 312 mW。
 
 ## 关联阅读（ekjfit）
 
-- R06 原位补强原页：[r01-009-debugging.md](r01-009-debugging.md)
-- 同模块 R06 关联页（D05-new-006）：[r06-006-contract-fail-context-pack.md](r06-006-contract-fail-context-pack.md)
+- 同模块关联页（D05-new-006）：[r06-006-contract-fail-context-pack.md](r06-006-contract-fail-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ekjfit）
 
-口径 mmgm48：时钟 95 MHz；频率 597 kHz；校验 0xB329；接口 CAN；偏移 0xE6F4；掩码 0xD519。 跟踪 mmgm48：电流 415 mA、功率 185 mW、超时 226 ms、接口 DMA、样本 89 份、掩码 0xD519。 配置 mmgm48：阈值 91 %，样本 97 组，频率 49 kHz，接口 SPI，步长 56 B，温度 22 °C。 记录 mmgm48：温度 85 °C，功率 307 mW，步长 51 KB，电压 2.3 V。 提醒 mmgm48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 环境差异 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 mmgm48：记录 D05-new-030 的主题为「CI 环境差异 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+口径 mmgm48：时钟 95 MHz；频率 597 kHz；校验 0xB329；接口 CAN；偏移 0xE6F4；掩码 0xD519。跟踪 mmgm48：电流 415 mA、功率 185 mW、超时 226 ms、接口 DMA、样本 89 份、掩码 0xD519。配置 mmgm48：阈值 91 %，样本 97 组，频率 49 kHz，接口 SPI，步长 56 B，温度 22 °C。记录 mmgm48：温度 85 °C，功率 307 mW，步长 51 KB，电压 2.3 V。提醒 mmgm48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 环境差异 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 mmgm48：记录 D05-new-030 的主题为「CI 环境差异 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：CI 环境差异的假设迭代与二分定位](./r06-029-ci-env-diff-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：单元测试失败定位的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-001-unit-fail-min-repro.md)

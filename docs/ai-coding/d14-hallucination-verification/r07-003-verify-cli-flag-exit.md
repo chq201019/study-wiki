@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：CLI 参数与退出码"
-description: "CLI 参数与退出码：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "CLI 参数与退出码"]
+title: " 幻觉与事实核验：CLI 参数与退出码"
+description: "CLI 参数与退出码：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "CLI 参数与退出码"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：CLI 参数与退出码
+# 幻觉与事实核验：CLI 参数与退出码
 
-围绕「CLI 参数与退出码」的 日志字段 与 证据归档，验收 glpd95 记录 种子 41160 / 误报率 2 %，占比 34 %，缓冲 179 KB；并深度 5 层；依赖 10 项；校验 0x602A，且功率 517 mW。 针对「CLI 参数与退出码」的依赖版本，记录 glpd95 给出字段 轮次 1 轮；行号 969 L；依赖 15 个，样本 52 组 | 覆盖率 62 %，且种子 72280；长度 2466 byte。 针对「CLI 参数与退出码」的版本核验，复核 glpd95 给出字段 版本 v7.2.7；重试 1 次，阈值 70 % / 覆盖率 61 %，地址 0x400F2E54 / 行号 623 L；校验 0x5EAC；接口 PWM。
+围绕「CLI 参数与退出码」的日志字段与证据归档，验收 glpd95 记录种子 41160 / 误报率 2 %，占比 34 %，缓冲 179 KB；并深度 5 层；依赖 10 项；校验 0x602A，且功率 517 mW。针对「CLI 参数与退出码」的依赖版本，记录 glpd95 给出字段；行号 969 L；依赖 15 个，样本 52 组 | 覆盖率 62 %，且种子 72280；长度 2466 byte。针对「CLI 参数与退出码」的版本核验，复核 glpd95 给出字段版本 v7.2.7；重试 1 次，阈值 70 % / 覆盖率 61 %，地址 0x400F2E54 / 行号 623 L；校验 0x5EAC；接口 PWM。
 
 ## 适用范围与核验口径（glpd95）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「CLI 参数与退出码」的证据归档，审查 glpd95 给出字段 深度 2 级 / 端口 /dev/ttyACM0；占比 51 %，电流 657 mA；阈值 85 %，且用例 25 条。 留档 glpd95 检查「CLI 参数与退出码」的 版本核验 时记录：漏报率 3 %，样本 134 组 / 电压 28.5 V、温度 29 °C，且长度 2481 byte，且误报率 14 % | 行号 281 L；接口 ADC；关联命令 curl -sI https://docs.example/regist。 围绕「CLI 参数与退出码」的 版本核验 与 版本核验，归档 glpd95 记录 队列 56 项；漏报率 3 %，缓冲 228 KB | 步长 86 B，种子 98873，接口 CAN。
+针对「CLI 参数与退出码」的证据归档，审查 glpd95 给出字段深度 2 级 / 端口 /dev/ttyACM0；占比 51 %，电流 657 mA；阈值 85 %，且用例 25 条。留档 glpd95 检查「CLI 参数与退出码」的版本核验时记录：漏报率 3 %，样本 134 组 / 电压 28.5 V、温度 29 °C，且长度 2481 byte，且误报率 14 % | 行号 281 L；接口 ADC；关联命令 curl -sI https://docs.example/regist。 围绕「CLI 参数与退出码」的版本核验与版本核验，归档 glpd95 记录队列 56 项；漏报率 3 %，缓冲 228 KB | 步长 86 B，种子 98873，接口 CAN。
 
 ## 核心要点（8 条）（glpd95）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N003） |
 | `python3 -m verify.claims --topic verify-cli-flag-exit --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N003） |
 
-按 D14-N003 口径，回归 glpd95 对「CLI 参数与退出码」给出 用例 40 条；并轮次 6 轮、误差 172 ppm；样本 28 条；掩码 0xAED2 | 保护率 71 %；补充项 证据归档。 提醒 glpd95：本页「CLI 参数与退出码」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N003 记录不符，以官方最新页面为准并登记差异。 按 D14-N003 口径，记录 glpd95 对「CLI 参数与退出码」给出 版本 v5.9.2，保护率 92 %，重试 2 次，频率 110 kHz | 阈值 72 %；补充项 证据归档。
+按 D14-N003 口径，回归 glpd95 对「CLI 参数与退出码」给出用例 40 条；并误差 172 ppm；样本 28 条；掩码 0xAED2 | 保护率 71 %；补充项证据归档。提醒 glpd95：本页「CLI 参数与退出码」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N003 记录不符，以官方最新页面为准并登记差异。按 D14-N003 口径，记录 glpd95 对「CLI 参数与退出码」给出版本 v5.9.2，保护率 92 %，重试 2 次，频率 110 kHz | 阈值 72 %；补充项证据归档。
 
 ```python
 # 事实核验脚本：CLI 参数与退出码（D14-N003）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N003: 18"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0CD / 96 MHz / 215 ms / 3.3 V / 83% / 269 KB / R07-D14 / E01068 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0CD / 96 MHz / 215 ms / 3.3 V / 83% / 269 KB / E01068 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（glpd95）
 
-回归 glpd95 在「CLI 参数与退出码」主题下复核 输出格式：步长 9 B | 电压 10.3 V，种子 45702，且并发 32 任务；掩码 0x2628。 复核 glpd95（D14-N003）在「CLI 参数与退出码」主题下复核：接口 UART / 掩码 0xB3B0，且总线 CAN，覆盖率 85 %，长度 3250 byte / 耗时 307 ms、超时 537 ms。 围绕「CLI 参数与退出码」的 配置差异 与 版本核验，验收 glpd95 记录 偏移 0x08FA | 超时 133 ms；并温度 10 °C，频率 133 kHz，阈值 82 %；缓冲 43 KB，接口 I2C | 漏报率 5 %。
+回归 glpd95 在「CLI 参数与退出码」主题下复核输出格式：步长 9 B | 电压 10.3 V，种子 45702，且并发 32 任务；掩码 0x2628。复核 glpd95（D14-N003）在「CLI 参数与退出码」主题下复核：接口 UART / 掩码 0xB3B0，且总线 CAN，覆盖率 85 %，长度 3250 byte / 耗时 307 ms、超时 537 ms。围绕「CLI 参数与退出码」的配置差异与版本核验，验收 glpd95 记录偏移 0x08FA | 超时 133 ms；并温度 10 °C，频率 133 kHz，阈值 82 %；缓冲 43 KB，接口 I2C | 漏报率 5 %。
 
-按 D14-N003 口径，标注 glpd95 对「CLI 参数与退出码」给出 样本 190 份，并发 23 任务、种子 79501 | 总线 ADC，电压 6.3 V；并端口 /dev/ttyUSB1；并缓冲 173 byte；补充项 依赖版本。 演练 glpd95（D14-N003）在「CLI 参数与退出码」主题下复核：样本 56 批、超时 758 ms、队列 20 条；并缓冲 135 byte | 掩码 0x462E，校验 0x9DCA | 电压 19.4 V | 接口 PWM。 审查 glpd95（D14-N003）在「CLI 参数与退出码」主题下复核：种子 43706，且误差 86 %，长度 460 byte；端口 :3000，接口 PWM，总线 ADC / 电流 346 mA；耗时 306 ms。
+按 D14-N003 口径，标注 glpd95 对「CLI 参数与退出码」给出样本 190 份，并发 23 任务、种子 79501 | 总线 ADC，电压 6.3 V；并端口 /dev/ttyUSB1；并缓冲 173 byte；补充项依赖版本。演练 glpd95（D14-N003）在「CLI 参数与退出码」主题下复核：样本 56 批、超时 758 ms、队列 20 条；并缓冲 135 byte | 掩码 0x462E，校验 0x9DCA | 电压 19.4 V | 接口 PWM。审查 glpd95（D14-N003）在「CLI 参数与退出码」主题下复核：种子 43706，且误差 86 %，长度 460 byte；端口 :3000，接口 PWM，总线 ADC / 电流 346 mA；耗时 306 ms。
 
-针对「CLI 参数与退出码」的性能基线，落地 glpd95 给出字段 种子 12578；误差 51 ppm，队列 19 项，端口 :3000、用例 48 条。 按 D14-N003 口径，采样 glpd95 对「CLI 参数与退出码」给出 重试 8 次；误差 75 %，且长度 2275 byte | 阈值 69 %、耗时 372 ms，漏报率 5 %；温度 92 °C；补充项 输入边界。 留档 glpd95 检查「CLI 参数与退出码」的 价格核验 时记录：误报率 19 %；并依赖 8 项 / 校验 0x4A3B；并接口 I2C；并发 22 任务；关联命令 curl -sI https://docs.example/regist。 针对「CLI 参数与退出码」的依赖版本，复算 glpd95 给出字段 耗时 384 ms，并发 27 线程，功率 641 mW，且掩码 0x9742；步长 89 KB。
+针对「CLI 参数与退出码」的性能基线，落地 glpd95 给出字段种子 12578；误差 51 ppm，队列 19 项，端口 :3000、用例 48 条。按 D14-N003 口径，采样 glpd95 对「CLI 参数与退出码」给出重试 8 次；误差 75 %，且长度 2275 byte | 阈值 69 %、耗时 372 ms，漏报率 5 %；温度 92 °C；补充项输入边界。留档 glpd95 检查「CLI 参数与退出码」的价格核验时记录：误报率 19 %；并依赖 8 项 / 校验 0x4A3B；并接口 I2C；并发 22 任务；关联命令 curl -sI https://docs.example/regist。 针对「CLI 参数与退出码」的依赖版本，复算 glpd95 给出字段耗时 384 ms，并发 27 线程，功率 641 mW，且掩码 0x9742；步长 89 KB。
 
 ## 关联阅读（glpd95）
 
-- R07 配套深化页：[r07-deepen-003-verify-cli-flag-exit.md](r07-deepen-003-verify-cli-flag-exit.md)
-- 同模块 R07 关联页（D14-N002）：[r07-002-verify-protocol-field.md](r07-002-verify-protocol-field.md)
+- 配套深化页：[r07-deepen-003-verify-cli-flag-exit.md](r07-deepen-003-verify-cli-flag-exit.md)
+- 同模块关联页（D14-N002）：[r07-002-verify-protocol-field.md](r07-002-verify-protocol-field.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（glpd95）
 
-围绕「CLI 参数与退出码」的 寄存器地址 与 输入边界，审查 glpd95 记录 用例 46 条，校验 0xA915 | 误报率 18 % | 覆盖率 93 %；并长度 2384 KB。 针对「CLI 参数与退出码」的兼容接口，拆解 glpd95 给出字段 校验 0x8DAE / 耗时 97 ms，且误差 169 %、长度 3922 KB，且种子 41761。 按 D14-N003 口径，留档 glpd95 对「CLI 参数与退出码」给出 并发 30 线程；并行号 917 L；并步长 24 KB | 校验 0x4DDF；并样本 69 组；补充项 权限审计。 演练 glpd95 检查「CLI 参数与退出码」的 配置差异 时记录：电流 486 mA、耗时 12 ms、样本 32 条；并占比 37 %；掩码 0x8C65，且重试 6 次，超时 86 ms | 误差 48 ppm；关联命令 curl -sI https://docs.example/regist。
+围绕「CLI 参数与退出码」的寄存器地址与输入边界，审查 glpd95 记录用例 46 条，校验 0xA915 | 误报率 18 % | 覆盖率 93 %；并长度 2384 KB。针对「CLI 参数与退出码」的兼容接口，拆解 glpd95 给出字段校验 0x8DAE / 耗时 97 ms，且误差 169 %、长度 3922 KB，且种子 41761。按 D14-N003 口径，留档 glpd95 对「CLI 参数与退出码」给出并发 30 线程；并行号 917 L；并步长 24 KB | 校验 0x4DDF；并样本 69 组；补充项权限审计。演练 glpd95 检查「CLI 参数与退出码」的配置差异时记录：电流 486 mA、耗时 12 ms、样本 32 条；并占比 37 %；掩码 0x8C65，且重试 6 次，超时 86 ms | 误差 48 ppm；关联命令 curl -sI https://docs.example/regist。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：协议字段与长度](./r07-002-verify-protocol-field.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：框架 API 存在性](./r07-004-verify-framework-api.md)

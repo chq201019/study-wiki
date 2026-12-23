@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·Modbus RTU 主从通信 的 AI 生成测试审查与失败修复——重试掩盖"
-description: "集成与端到端测试生成·Modbus RTU 主从通信 的测试审查与失败修复（重试掩盖）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·Modbus RTU 主从通信的 AI 生成测试审查与失败修复——重试掩盖"
+description: "集成与端到端测试生成·Modbus RTU 主从通信的测试审查与失败修复（重试掩盖）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-014-d06-integration-e2e-modbus-rtu.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "k6 run --vus 10 --duration 30s load.js"
@@ -20,9 +18,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·Modbus RTU 主从通信 的 AI 生成测试审查与失败修复——重试掩盖
+# 集成与端到端测试生成·Modbus RTU 主从通信的 AI 生成测试审查与失败修复——重试掩盖
 
-复核 paro94：偏移 0x1D60；温度 74 °C；重试 5 轮；功率 264 mW。 验收 paro94：时钟 218 MHz，功率 383 mW，掩码 0xF1DB，超时 173 ms，样本 22 条，电压 2.7 V；主题 集成与端到端测试生成·Modbus RTU 主从通信 的测试审查与失败修复重试掩盖。 基线 paro94：样本 67 组，阈值 55 %，掩码 0xF1DB，功率 511 mW，接口 GPIO。
+复核 paro94：偏移 0x1D60；温度 74 °C；重试 5 轮；功率 264 mW。验收 paro94：时钟 218 MHz，功率 383 mW，掩码 0xF1DB，超时 173 ms，样本 22 条，电压 2.7 V；主题集成与端到端测试生成·Modbus RTU 主从通信的测试审查与失败修复重试掩盖。基线 paro94：样本 67 组，阈值 55 %，掩码 0xF1DB，功率 511 mW，接口 GPIO。
 
 ## 适用范围与核验口径（wcnoop）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 paro94：接口 I2C、样本 33 条、总线 GPIO、步长 4 B。 口径 paro94：接口 PWM，时钟 169 MHz，重试 6 次，总线 I2C，校验 0x1297，频率 651 kHz。 口径 paro94：接口 I2C；总线 UART；电压 3.5 V；样本 69 组；掩码 0x4A8A；阈值 61 %。
+对照 paro94：接口 I2C、样本 33 条、总线 GPIO、步长 4 B。口径 paro94：接口 PWM，时钟 169 MHz，重试 6 次，总线 I2C，校验 0x1297，频率 651 kHz。口径 paro94：接口 I2C；总线 UART；电压 3.5 V；样本 69 组；掩码 0x4A8A；阈值 61 %。
 
 ## 核心要点（8 条）（wcnoop）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-014） |
 | `pytest -q -k modbus_rtu --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-014） |
 
-对照 paro94：电压 3.0 V、重试 7 次、接口 GPIO、步长 59 KB。 示例 paro94：超时 397 ms；电流 522 mA；样本 25 条；接口 ADC；校验 0x1297；步长 6 KB。 核对 paro94：电压 3.0 V；步长 51 KB；超时 334 ms；功率 705 mW。
+对照 paro94：电压 3.0 V、重试 7 次、接口 GPIO、步长 59 KB。示例 paro94：超时 397 ms；电流 522 mA；样本 25 条；接口 ADC；校验 0x1297；步长 6 KB。核对 paro94：电压 3.0 V；步长 51 KB；超时 334 ms；功率 705 mW。
 
 ```python
 # AI 生成测试审查与修复（Modbus RTU 主从通信，问题：重试掩盖）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-014"
 
 ## 可核验事实清单（10 条）（wcnoop）
 
-- **事实 1：** 记录 D06-deepen-014：Modbus RTU 主从通信 使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x0095 / 152 ms / 2.1 V / UART / E0121 / 核验日期：2026-12-17）（D06-deepen-014）
+- **事实 1：** 记录 D06-deepen-014：Modbus RTU 主从通信使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x0095 / 152 ms / 2.1 V / UART / E0121 / 核验日期：2026-12-17）（D06-deepen-014）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「Modbus RTU 主从通信」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x00BB / 165 ms / 2.2 V / UART / E0124 / 核验日期：2026-12-17）（D06-deepen-014）
 - **事实 3：** 失败模式：AI 生成测试出现「重试掩盖」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0CC2 / 178 ms / 2.3 V / ADC / E0127 / 核验日期：2026-12-17）（D06-deepen-014）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0C88 / 191 ms / 2.4 V / PWM / E0130 / 核验日期：2026-12-17）（D06-deepen-014）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-014"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C03D / 112 MHz / 71 ms / 3.1 V / 91% / 125 KB / R06-D06 / E0551 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C03D / 112 MHz / 71 ms / 3.1 V / 91% / 125 KB / E0551 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wcnoop）
 
-验收 paro94：重试 2 次；接口 PWM；温度 53 °C；偏移 0x57FB；超时 468 ms；阈值 61 %。 跟踪 paro94：偏移 0x1D60、电流 513 mA、时钟 40 MHz、校验 0x3E91、重试 7 轮、接口 UART。 样例 paro94：步长 60 KB、电压 2.6 V、时钟 68 MHz、校验 0x3E91、阈值 72 %；命令 k6 run --vus 10 --duration 30s load.js。
+验收 paro94：重试 2 次；接口 PWM；温度 53 °C；偏移 0x57FB；超时 468 ms；阈值 61 %。跟踪 paro94：偏移 0x1D60、电流 513 mA、时钟 40 MHz、校验 0x3E91、重试 7 轮、接口 UART。样例 paro94：步长 60 KB、电压 2.6 V、时钟 68 MHz、校验 0x3E91、阈值 72 %；命令 k6 run --vus 10 --duration 30s load.js。
 
-归档 paro94：步长 30 KB，电流 634 mA，温度 80 °C，阈值 76 %，接口 GPIO，校验 0x1647。 配置 paro94：重试 2 次；时钟 150 MHz；超时 101 ms；校验 0x3E91。 核对 paro94：温度 90 °C，电流 225 mA，总线 ADC，步长 14 KB。
+归档 paro94：步长 30 KB，电流 634 mA，温度 80 °C，阈值 76 %，接口 GPIO，校验 0x1647。配置 paro94：重试 2 次；时钟 150 MHz；超时 101 ms；校验 0x3E91。核对 paro94：温度 90 °C，电流 225 mA，总线 ADC，步长 14 KB。
 
-样例 paro94：功率 680 mW、阈值 88 %、电压 3.4 V、偏移 0x57FB、重试 8 轮、接口 UART。 复核 paro94：温度 28 °C，频率 265 kHz，偏移 0xF857，电流 82 mA，接口 CAN，掩码 0xC345。 验收 paro94：频率 274 kHz；电流 502 mA；接口 UART；总线 UART；阈值 77 %。 记录 paro94：阈值 74 %，重试 3 轮，电压 3.1 V，校验 0x3E91。 验收 paro94：功率 637 mW，步长 53 KB，电流 725 mA，时钟 186 MHz。
+样例 paro94：功率 680 mW、阈值 88 %、电压 3.4 V、偏移 0x57FB、重试 8 轮、接口 UART。复核 paro94：温度 28 °C，频率 265 kHz，偏移 0xF857，电流 82 mA，接口 CAN，掩码 0xC345。验收 paro94：频率 274 kHz；电流 502 mA；接口 UART；总线 UART；阈值 77 %。记录 paro94：阈值 74 %，重试 3 轮，电压 3.1 V，校验 0x3E91。验收 paro94：功率 637 mW，步长 53 KB，电流 725 mA，时钟 186 MHz。
 
 ## 关联阅读（wcnoop）
 
-- R06 基础页：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
-- 同模块 R06 关联页（D06-new-062）：[r06-062-d06-mutation-boolean-negate.md](r06-062-d06-mutation-boolean-negate.md)
+- 基础页：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
+- 同模块关联页（D06-new-062）：[r06-062-d06-mutation-boolean-negate.md](r06-062-d06-mutation-boolean-negate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wcnoop）
 
-验收 paro94：接口 SPI；频率 258 kHz；校验 0x6EA4；电流 130 mA；阈值 93 %。 口径 paro94：样本 65 条、电压 2.6 V、掩码 0xF1DB、时钟 9 MHz。 基线 paro94：电压 2.9 V，超时 421 ms，总线 SPI，接口 ADC。 核对 paro94：功率 492 mW；总线 SPI；频率 735 kHz；掩码 0x776C；温度 57 °C；重试 6 轮。 提醒 paro94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·Modbus RTU 主从通信 的测试审查与失败修复重试掩」记录不符以官方最新页面为准。 核对 paro94：记录 D06-deepen-014 的主题为「集成与端到端测试生成·Modbus RTU 主从通信 的测试审查与失败修复重试掩」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
+验收 paro94：接口 SPI；频率 258 kHz；校验 0x6EA4；电流 130 mA；阈值 93 %。口径 paro94：样本 65 条、电压 2.6 V、掩码 0xF1DB、时钟 9 MHz。基线 paro94：电压 2.9 V，超时 421 ms，总线 SPI，接口 ADC。核对 paro94：功率 492 mW；总线 SPI；频率 735 kHz；掩码 0x776C；温度 57 °C；重试 6 轮。提醒 paro94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·Modbus RTU 主从通信的测试审查与失败修复重试掩」记录不符以官方最新页面为准。核对 paro94：记录 D06-deepen-014 的主题为「集成与端到端测试生成·Modbus RTU 主从通信的测试审查与失败修复重试掩」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·UART 回显链路的 AI 生成测试审查与失败修复——超时缺失](./r06-deepen-013-d06-integration-e2e-uart-echo.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·I2C 传感器读取的 AI 生成测试审查与失败修复——契约漂移](./r06-deepen-015-d06-integration-e2e-i2c-sensor.md)

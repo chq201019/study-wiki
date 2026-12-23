@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15 · R01-001）"
-description: "nRF52/53/54 跨系列 引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15）"
+description: "nRF52/53/54 跨系列引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52840 vs nRF5340 vs nRF54L15 / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15 · R01-001）
+# nRF52/53/54 跨系列引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **电源与去耦（nRF52/53/54 跨系列）**：复用/功能为 VDD/GND/VDDA/IO 电压域与去耦；电气与使用约束：3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **USB**（nRF52840/nRF5340 有 USB；nRF54L 无 USB（按型号））：USB CDC 控制台/DFU 方案需按型号替换为串口或无线 DFU；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **内存** 支持 Flash/RAM 从 nRF52 256KB–1MB 到 nRF53/54 多核/更大 RAM；边界条件：迁移后调整分区表、堆栈与 MCUboot 配置；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **引脚分配与 strapping 检查（nRF52/53/54 跨系列）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 nRF52840 vs nRF5340 vs nRF54L15；3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；按 Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **引脚分配与 strapping 检查（nRF52/53/54 跨系列）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 nRF52840 vs nRF5340 vs nRF54L15；3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；按 Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **ADC/模拟输入（nRF52/53/54 跨系列）**（按数据手册）：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **低功耗** 支持 nRF52 System ON idle / System OFF；nRF53/54 多电源域与 System OFF；边界条件：低功耗模式进入/唤醒源迁移需重测电流；注意调试器连接会抬高电流；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **PPI/DPPIC**：复用/功能为 nRF52 PPI；nRF53/54 DPPIC 与分布式 DPPIC；电气与使用约束：事件-任务联动配置方式不同；NCS 下用 nrfx_dppi 或设备树。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 电源与去耦（nRF52/53/54 跨系列） | VDD/GND/VDDA/IO 电压域与去耦 | 3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| USB | nRF52840/nRF5340 有 USB；nRF54L 无 USB（按型号） | USB CDC 控制台/DFU 方案需按型号替换为串口或无线 DFU | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 内存 | Flash/RAM 从 nRF52 256KB–1MB 到 nRF53/54 多核/更大 RAM | 迁移后调整分区表、堆栈与 MCUboot 配置 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 引脚分配与 strapping 检查（nRF52/53/54 跨系列） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 nRF52840 vs nRF5340 vs nRF54L15；3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；按 Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| ADC/模拟输入（nRF52/53/54 跨系列） | 按数据手册 | 核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 低功耗 | nRF52 System ON idle / System OFF；nRF53/54 多电源域与 System OFF | 低功耗模式进入/唤醒源迁移需重测电流；注意调试器连接会抬高电流 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
+| 电源与去耦（nRF52/53/54 跨系列） | VDD/GND/VDDA/IO 电压域与去耦 | 3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| USB | nRF52840/nRF5340 有 USB；nRF54L 无 USB（按型号） | USB CDC 控制台/DFU 方案需按型号替换为串口或无线 DFU | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 内存 | Flash/RAM 从 nRF52 256KB–1MB 到 nRF53/54 多核/更大 RAM | 迁移后调整分区表、堆栈与 MCUboot 配置 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 引脚分配与 strapping 检查（nRF52/53/54 跨系列） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 nRF52840 vs nRF5340 vs nRF54L15；3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；按 Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| ADC/模拟输入（nRF52/53/54 跨系列） | 按数据手册 | 核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 低功耗 | nRF52 System ON idle / System OFF；nRF53/54 多电源域与 System OFF | 低功耗模式进入/唤醒源迁移需重测电流；注意调试器连接会抬高电流 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -77,13 +75,13 @@ void board_init(void) {
 
 ## 使用与核验建议
 
-排查 nRF52/53/54 跨系列 的「电源与去耦（nRF52/53/54 跨系列）」问题时，先对照本表确认 nRF52840 vs nRF5340 vs nRF54L15 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 nRF52/53/54 跨系列的「电源与去耦（nRF52/53/54 跨系列）」问题时，先对照本表确认 nRF52840 vs nRF5340 vs nRF54L15 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。
 - 边界条件：USB CDC 控制台/DFU 方案需按型号替换为串口或无线 DFU。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-nrf-cross-pinout-005](./r01-nrf-cross-pinout-005.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列外设/寄存器速查表：PWM（按型号）（nRF52-DK vs n](./r01-nrf-cross-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列引脚映射速查表：电源与去耦（nRF52/53/54 跨系列）（n](./r01-nrf-cross-pinout-002.md)

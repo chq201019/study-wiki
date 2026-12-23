@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 错误码速查表：低功耗无法唤醒/电流偏高（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） · R02-006）"
-description: "Linux pinmux/设备树/工具 错误码速查表：低功耗无法唤醒/电流偏高；适用 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具错误码速查表：低功耗无法唤醒/电流偏高（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））"
+description: "Linux pinmux/设备树/工具错误码速查表：低功耗无法唤醒/电流偏高；适用 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/linux-tools"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "linux-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 错误码速查表：低功耗无法唤醒/电流偏高（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） · R02-006）
+# Linux pinmux/设备树/工具错误码速查表：低功耗无法唤醒/电流偏高（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗无法唤醒/电流偏高 / 低功耗/看门狗/复位错误边界**：测量功耗用外接电流表/USB 功率计，注意调试串口/网口耗电；唤醒失败查验唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单 · 低功耗无法唤醒/电流偏高**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 ls /sys/class/pwm/ 的构建产物与日志用于比对。
 10. **与其他错误区分（低功耗无法唤醒/电流偏高）**：勿把「低功耗无法唤醒/电流偏高」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； SDK/芯片升级后重新测试 dtc: ERROR (phandle_references) 或语法错误（DT 编译失败） 是否仍存在、echo 0 > /sys/class/pwm/pwmchip0/export 工具参数是否变化，并对比修改前后寄存器读值。
+11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；SDK/芯片升级后重新测试 dtc: ERROR (phandle_references) 或语法错误（DT 编译失败） 是否仍存在、echo 0 > /sys/class/pwm/pwmchip0/export 工具参数是否变化，并对比修改前后寄存器读值。
 12. **低功耗无法唤醒/电流偏高 / 来源与核验边界**：核验日期 2026-12-16；参照 Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验） 与 Linux Kernel Documentation：GPIO（gpiolib/libgpiod v2）、PWM、pinctrl、Device Tree；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 DT：gpio-line-names / gpio-keys / gpio-leds 与日志；pinctrl 中断调试（/proc/interrupts） | 先复核时钟/复位；参考 gpionotify -c gpiochip0 17 |
-| dtc: ERROR (phandle_references) 或语法错误（DT 编译失败） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 pinctrl（Raspberry Pi 5/raspi-utils） 与日志；libgpiod gpiomon/gpionotify 边沿事件 | 回读状态寄存器；参考 ls /dev/gpiochip* |
-| DT overlay 应用失败（fragment/兼容字符串与内核版本不匹配） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 /sys/kernel/debug/pinctrl/（pinmux 调试） 与日志；DT gpio-keys 中断（IRQ_TYPE_EDGE_FALLING/RISING/BOTH） | 复核引脚复用；参考 ls /sys/class/pwm/ |
-| pwm export 写 EINVAL（通道未在 DT 启用或 duty>period） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 /dev/gpiochipN（字符设备） 与日志；epoll_wait 监听 GPIO fd | 清标志后重测；参考 echo 0 > /sys/class/pwm/pwmchip0/export |
-| pwmchip 编号与文档不一致（按当前内核/DT 重新核实） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 gpioinfo 显示 line offset/name/direction/consumer 与日志；PWM/定时器中断（驱动） | 对照勘误表；参考 dtc -I dtb -O dts /boot/dtb/board.dtb > board.dts |
+| sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 DT：gpio-line-names / gpio-keys / gpio-leds 与日志；pinctrl 中断调试（/proc/interrupts） | 先复核时钟/复位；参考 gpionotify -c gpiochip0 17 |
+| dtc: ERROR (phandle_references) 或语法错误（DT 编译失败） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 pinctrl（Raspberry Pi 5/raspi-utils） 与日志；libgpiod gpiomon/gpionotify 边沿事件 | 回读状态寄存器；参考 ls /dev/gpiochip* |
+| DT overlay 应用失败（fragment/兼容字符串与内核版本不匹配） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 /sys/kernel/debug/pinctrl/（pinmux 调试） 与日志；DT gpio-keys 中断（IRQ_TYPE_EDGE_FALLING/RISING/BOTH） | 复核引脚复用；参考 ls /sys/class/pwm/ |
+| pwm export 写 EINVAL（通道未在 DT 启用或 duty>period） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 /dev/gpiochipN（字符设备） 与日志；epoll_wait 监听 GPIO fd | 清标志后重测；参考 echo 0 > /sys/class/pwm/pwmchip0/export |
+| pwmchip 编号与文档不一致（按当前内核/DT 重新核实） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 gpioinfo 显示 line offset/name/direction/consumer 与日志；PWM/定时器中断（驱动） | 对照勘误表；参考 dtc -I dtb -O dts /boot/dtb/board.dtb > board.dts |
 
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 · libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） · R02-006 | 主题: 低功耗无法唤醒/电流偏高
+# Linux pinmux/设备树/工具 · libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） ·  | 主题: 低功耗无法唤醒/电流偏高
 # 焦点: sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpionotify -c gpiochip0 17
 ls /dev/gpiochip*
@@ -74,7 +72,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 的「低功耗无法唤醒/电流偏高」查验清单查验 sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） 与 DT overlay 应用失败（fragment/兼容字符串与内核版本不匹配），以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify） 的「低功耗无法唤醒/电流偏高」查验清单查验 sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） 与 DT overlay 应用失败（fragment/兼容字符串与内核版本不匹配），以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「低功耗无法唤醒/电流偏高」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））：围绕「低功耗无法唤醒/电流偏高」在 sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） 上搭建最小复验，记录 `gpiodetect --version` 的输出，并查验 `DT：gpio-line-names / gpio-keys / gpio-leds` 的读回值。
-- 任务 B：以 DT overlay 应用失败（fragment/兼容字符串与内核版本不匹配） 作交叉排查，对照 `/proc/interrupts` 与 `watchdog 中断/复位` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 DT overlay 应用失败（fragment/兼容字符串与内核版本不匹配） 作交叉排查，对照 `/proc/interrupts` 与 `watchdog 中断/复位` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「权限不足写 /dev/mem/devmem2（需 root 且内核允许）」边界场景，按本篇定位步骤排查并用 `gpioinfo` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | Linux pinmux/设备树/工具 | libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）
+#  复核命令单 | Linux pinmux/设备树/工具 | libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）
 # 主题: 低功耗无法唤醒/电流偏高 | 焦点: sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用）
 gpioset -c gpiochip0 17=1
 gpioset --mode=wait -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-linux-tools-error-001.md)
+- [相关速查表：（同系列同表型）](./r02-linux-tools-error-001.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具错误码速查表：时钟/波特率偏差（Linux pwm/pi](./r02-linux-tools-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：pwmchip sysfs 通道配置](./r02-linux-tools-periph-001.md)

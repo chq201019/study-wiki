@@ -1,15 +1,13 @@
 ---
-title: "STC15 外设/寄存器速查表：UART 串口（STC15W408AS · R01-001）"
-description: "STC15 外设/寄存器速查表：UART 串口；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 外设/寄存器速查表：UART 串口（STC15W408AS）"
+description: "STC15 外设/寄存器速查表：UART 串口；适用 STC15W408AS 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W408AS / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STC15 外设/寄存器速查表：UART 串口（STC15W408AS · R01-001）
+# STC15 外设/寄存器速查表：UART 串口（STC15W408AS）
 
-> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W408AS）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **定时器/串口扩展（STC15/8）** — 配置入口 AUXR / T4T3M / S2CON / S3CON / S4CON / 定时器 3/4；STC15/8 有 Timer3/4 与多路 UART；STC8 中断源更多；边界条件：寄存器名/位定义随型号不同；需用对应型号头文件与手册；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **电源管理 / 时钟**：关键寄存器/接口 PCON（IDL/PD/GF0-2）；STC8 PCON2；IRC_TRIM/CLKDIV（STC15/8）；配置与用法：空闲/掉电模式；STC15/8 内部 IRC 可配频率并省晶振；低电压复位 LVD；易错/边界：掉电唤醒仅特定中断/复位；内部 IRC 精度影响串口/定时；STC-ISP 选项设置 IRC 频率。
 5. **定时器 0/1** 寄存器组：TMOD / TCON / TH0 / TL0 / TH1 / TL1；AUXR（STC15/8 分频与 1T 控制）；使用要点：16-bit/8-bit 自动重装/13-bit 模式；GATE 门控；12T/1T 时钟可选（STC）；限制条件：STC15/8 默认 1T 或 IRC 分频与经典 12T 不同；重算初值与波特率；初始化前先确认外设时钟/引脚复用与复位值。
-6. **比较器 / LVD / 复位** — 配置入口 比较器控制寄存器（按型号）；RST 高有效；LVD 寄存器；STC 部分型号有比较器/低压检测；复位脚可配置为 IO（慎用）；边界条件：复位脚作 GPIO 后无法常规下载；LVD 阈值/中断需配置；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+6. **比较器 / LVD / 复位** — 配置入口比较器控制寄存器（按型号）；RST 高有效；LVD 寄存器；STC 部分型号有比较器/低压检测；复位脚可配置为 IO（慎用）；边界条件：复位脚作 GPIO 后无法常规下载；LVD 阈值/中断需配置；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **I2C**：关键寄存器/接口 STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSR/I2CDR；其他多软件模拟；配置与用法：硬件 I2C 主机/从机（STC8）；软件 I2C 需严格时序与延时；易错/边界：硬件 I2C 需外部上拉与时钟配置；软件 I2C 在中断中可能被打断；SCL 拉低检测。
 8. **硬件乘除法 MDU（STC8 等）** 寄存器组：MD0–MD5 / MDU 控制寄存器；使用要点：16/32-bit 乘除法硬件加速；用于计量/控制算法；限制条件：仅部分型号支持；寄存器读写顺序与符号扩展需按手册；初始化前先确认外设时钟/引脚复用与复位值。
 9. **ADC（STC15/STC8）** — 配置入口 ADC_CONTR / ADC_RES / ADC_RESL / P1ASF（STC15）/ ADCCFG（STC8）；STC15 10-bit，STC8 12-bit；输入 0–VCC；通道映射 P1.x/P0.x 按型号；边界条件：经典 STC89 无内置 ADC；ADC 输入阻抗与采样时间影响精度；不要超 VCC；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stc15-periph-002](./r01-stc15-periph-002.md)
+
+---
+
+**上一篇**：[STC15 错误码速查表：STC89/经典 8051 程序超 64KB 或 XDATA 溢出（S](./r01-stc15-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 外设/寄存器速查表：PWM / PCA（STC15F2K60S2](./r01-stc15-periph-002.md)

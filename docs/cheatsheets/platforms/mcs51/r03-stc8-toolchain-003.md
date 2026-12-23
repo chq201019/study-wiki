@@ -1,18 +1,16 @@
 ---
-title: "STC8 工具链命令速查表：SPI 回环/读写测试命令（STC8G1K08A · R03-003）"
-description: "STC8 工具链命令速查表：SPI 回环/读写测试命令；适用 STC8G1K08A 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STC8 工具链命令速查表：SPI 回环/读写测试命令（STC8G1K08A）"
+description: "STC8 工具链命令速查表：SPI 回环/读写测试命令；适用 STC8G1K08A 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
   - "series/stc8"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
 series: "stc8"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8G1K08A / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 工具链命令速查表：SPI 回环/读写测试命令（STC8G1K08A · R03-003）
+# STC8 工具链命令速查表：SPI 回环/读写测试命令（STC8G1K08A）
 
-> **适用型号/版本**：STC8（代表：STC8G1K08A）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STC8（代表：STC8G1K08A）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -50,22 +48,22 @@ sources:
 9. **SPI 回环/读写测试命令｜四类总线命令交叉查验**：同页还需复核 I2C：s51 -t 8051 firmware.ihx；UART：sdcc --version；CAN：sdcc -mmcs51 --model-large -o firmware.ihx main.c；切换总线时校验引脚复用、时钟与电源域无冲突。
 10. **SPI 回环/读写测试命令｜批量复现与回归**：把 sdcc -mmcs51 --model-large -o firmware.ihx main.c 与设置版本写入脚本/CI，保存 s51 -t 8051 firmware.ihx 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI 回环/读写测试命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
-12. **SPI 回环/读写测试命令｜来源与核验**：核验日期 2026-12-16；依据 STC-ISP v6.9x 下载与 USB 下载说明 与 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+12. **SPI 回环/读写测试命令｜来源与核验**：核验日期 2026-12-16；依据 STC-ISP v6.9x 下载与 USB 下载说明与 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 回环/读写测试命令） | `s51 -t 8051 firmware.ihx` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | R03-003 焦点: SPI 屏/Flash（硬件 SPI）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 回环/读写测试命令） | `sdcc --version` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | R03-003 焦点: P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 回环/读写测试命令） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | R03-003 焦点: SPI 引脚可由 P_SW2/P_SW3 重映射；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 回环/读写测试命令） | `packihx firmware.ihx > firmware.hex` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | R03-003 焦点: SPI 屏/Flash（硬件 SPI）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 回环/读写测试命令） | `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | R03-003 焦点: P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 回环/读写测试命令） | `s51 -t 8051 firmware.ihx` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | 焦点: SPI 屏/Flash（硬件 SPI）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 回环/读写测试命令） | `sdcc --version` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | 焦点: P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 回环/读写测试命令） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | 焦点: SPI 引脚可由 P_SW2/P_SW3 重映射；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 回环/读写测试命令） | `packihx firmware.ihx > firmware.hex` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | 焦点: SPI 屏/Flash（硬件 SPI）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 回环/读写测试命令） | `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` | STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 | 焦点: P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-003 · STC8 · SPI 工具链 | 核验日期 2026-12-16
+#  · STC8 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6
 s51 -t 8051 firmware.ihx
 sdcc --version
@@ -73,12 +71,12 @@ sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
 stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex
-echo 'verify R03-003 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STC8G1K08A 的「SPI 回环/读写测试命令」查验清单比对 s51 -t 8051 firmware.ihx 与 sdcc -mmcs51 --model-large -o firmware.ihx main.c，以免把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STC8G1K08A 的「SPI 回环/读写测试命令」查验清单比对 s51 -t 8051 firmware.ihx 与 sdcc -mmcs51 --model-large -o firmware.ihx main.c，以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-003 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 回环/读写测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（STC8G1K08A）：围绕「SPI 回环/读写测试命令」在 s51 -t 8051 firmware.ihx 上搭建最小复验，记录 `sdcc --version` 的输出，并查验 `SPCTL` 的读回值。
-- 任务 B：以 sdcc -mmcs51 --model-large -o firmware.ihx main.c 作交叉比对，对照 `SPSTAT` 与 `SPI 引脚可由 P_SW2/P_SW3 重映射` 比对波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 sdcc -mmcs51 --model-large -o firmware.ihx main.c 作交叉比对，对照 `SPSTAT` 与 `SPI 引脚可由 P_SW2/P_SW3 重映射` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 无输出（SPCTL 使能位/主从位/P_SW 重映射错）」边界场景，按本篇定位步骤排查并用 `packihx firmware.ihx > firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STC8G1K08A｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 STC8G1K08A｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STC8 | STC8G1K08A
+#  复核命令单 | STC8 | STC8G1K08A
 # 主题: SPI 回环/读写测试命令 | 总线: SPI | 焦点: s51 -t 8051 firmware.ihx
 stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex
 STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI 引脚可由 P_SW2/P_SW3 重映射；P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例） | s51 -t 8051 firmware.ihx / sdcc -mmcs51 --model-large -o firmware.ihx main.c 复用与电平核对 | R03-003-P936 |
-| 寄存器与标志 | P_SW3 / SPSTAT | 示例地址 0x3F；按 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 读回 | R03-003-R946 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T012 |
-| 错误注入与恢复 | P3.0/P3.1 下载/串口与 SPI 外设复用冲突 | 轮询超时 33 ms；清标志后重试并记录波形 | R03-003-E140 |
-| 复核命令与证据 | `packihx firmware.ihx > firmware.hex` | STC8G1K08A；保留日志/抓包/寄存器读回 | R03-003-C748 |
+| 本页引脚组合 | SPI 引脚可由 P_SW2/P_SW3 重映射；P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例） | s51 -t 8051 firmware.ihx / sdcc -mmcs51 --model-large -o firmware.ihx main.c 复用与电平核对 | |
+| 寄存器与标志 | P_SW3 / SPSTAT | 示例地址 0x3F；按 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | P3.0/P3.1 下载/串口与 SPI 外设复用冲突 | 轮询超时 33 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `packihx firmware.ihx > firmware.hex` | STC8G1K08A；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：SPI 引脚可由 P_SW2/P_SW3 重映射 → P_SW3 → P3.0/P3.1 下载/串口与 SPI 外设复用冲突 → `packihx firmware.ihx > firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-stc8-spi-4187；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x79 0xC6 0x4C 0xFB` | SPI 命令/回读字节比对 | R03-003-V454 |
-| V2 | `0x9F 0x2E 0x30 0x0A 0xA4` | SPI 命令/回读字节比对 | R03-003-V340 |
-| V3 | `0x9F 0xCC 0x07 0xB7 0x16` | SPI 命令/回读字节比对 | R03-003-V828 |
-| V4 | `0x9F 0x2F 0x14 0x35 0xF9` | SPI 命令/回读字节比对 | R03-003-V804 |
-| V5 | `0x9F 0xBC 0xFF 0xD8 0x63` | SPI 命令/回读字节比对 | R03-003-V169 |
-| V6 | `0x9F 0x96 0x31 0xE4 0x52` | SPI 命令/回读字节比对 | R03-003-V285 |
-| V7 | `0x9F 0xA9 0x72 0x42 0x07` | SPI 命令/回读字节比对 | R03-003-V059 |
-| V8 | `0x9F 0x0F 0xE5 0xCA 0xFA` | SPI 命令/回读字节比对 | R03-003-V982 |
+| V1 | `0x9F 0x79 0xC6 0x4C 0xFB` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2E 0x30 0x0A 0xA4` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xCC 0x07 0xB7 0x16` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x2F 0x14 0x35 0xF9` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xBC 0xFF 0xD8 0x63` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x96 0x31 0xE4 0x52` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xA9 0x72 0x42 0x07` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x0F 0xE5 0xCA 0xFA` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3F; SPEED=300000; BITRATE=500k; SAMPLE=83; TIMEOUT_MS=33
-echo 'R03-003 spi stc8 518464'
+echo ' spi stc8 518464'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-003 spi stc8 518464'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-stc8-toolchain-004.md)
-- [上一轮同类速查表 R02](./r02-stc8-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r03-stc8-toolchain-004.md)
+- [上一轮同类速查表](./r02-stc8-toolchain-003.md)
+
+---
+
+**上一篇**：[STC8 工具链命令速查表：I2C 超时/错误码回归测试命令（STC8A8K64D4](./r03-stc8-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 工具链命令速查表：SPI SDK 主机初始化与传输命令（STC8H4K64TL · R](./r03-stc8-toolchain-004.md)

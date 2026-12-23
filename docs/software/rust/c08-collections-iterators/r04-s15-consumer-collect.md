@@ -1,18 +1,14 @@
 ---
-title: "C08 集合与迭代器 r04-s15：collect 目标类型推断与 Turbofish"
-description: "C08 集合与迭代器 r04-s15：collect 目标类型推断与 Turbofish：collect 目标类型推断与 Turbofish（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C08 集合与迭代器 collect 目标类型推断与 Turbofish"
+description: "C08 集合与迭代器 r04-s15：collect 目标类型推断与 Turbofish：collect 目标类型推断与 Turbofish（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c08"
   - "main-section"
   - "topic/collections"
   - "topic/iterators"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -25,7 +21,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C08 集合与迭代器 r04-s15：collect 目标类型推断与 Turbofish
+# C08 集合与迭代器 collect 目标类型推断与 Turbofish
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C08 集合与迭代器｜类型：主章节｜节号：r04-s15｜主题：collect 目标类型推断与 Turbofish
 
@@ -66,7 +62,7 @@ verified_at: "2026-12-16"
 
 ### 要点 6：collect 目标类型推断与 Turbofish 的所有权视角
 
-针对「collect 目标类型推断与 Turbofish」的「collect 目标类型推断与 Turbofish 的所有权视角」，准备一个正确样例与一个反例，对照编译器反馈即可。「collect 目标类型推断与 Turbofish」的正确行为依赖这条事实：iter() 产生 Item=&T，iter_mut() 产生 Item=&mut T，into_iter() 按值消费集合并产生 T。在「collect 目标类型推断与 Turbofish」的复盘里区分语言规则、库 API 与实现错误三类原因，更容易找到根因。若「collect 目标类型推断与 Turbofish」用于项目，请把关键假设写成测试或文档注释。
+针对「collect 目标类型推断与 Turbofish」的「collect 目标类型推断与 Turbofish 的所有权视角」，准备一个正确样例与一个反例，对照编译器反馈即可。「collect 目标类型推断与 Turbofish」的正确行为依赖这条事实：iter 产生 Item=&T，iter_mut 产生 Item=&mut T，into_iter 按值消费集合并产生 T。在「collect 目标类型推断与 Turbofish」的复盘里区分语言规则、库 API 与实现错误三类原因，更容易找到根因。若「collect 目标类型推断与 Turbofish」用于项目，请把关键假设写成测试或文档注释。
 
 ### 本节关键事实核对（collect 目标类型推断与 Turbofish）
 
@@ -77,7 +73,7 @@ verified_at: "2026-12-16"
 
 ## 两个主机示例
 
-### 代码片段 1：collect 目标类型推断与 Turbofish 的 主机程序
+### 代码片段 1：collect 目标类型推断与 Turbofish 的主机程序
 
 ```rust
 // 主题：collect 目标类型推断与 Turbofish（r04-055 示例 · edition 2024 · rustc 1.85）
@@ -140,7 +136,7 @@ fn main() {
 
 围绕「collect 目标类型推断与 Turbofish」的可复现实验在示例 2 中给出，先只看注释与类型，再执行。对照「collect 目标类型推断与 Turbofish」的预期输出：`tag=r04-055 area=104`。
 
-### 验证步骤 3：collect 目标类型推断与 Turbofish 的 命令核验
+### 验证步骤 3：collect 目标类型推断与 Turbofish 的命令核验
 
 ```bash
 # 核验命令（r04-055 · collect 目标类型推断与 Turbofish · edition 2024 / rustc 1.85）
@@ -154,11 +150,11 @@ cargo test --all-targets
 
 ## 常见坑与坑点排查
 
-1. 评审「collect 目标类型推断与 Turbofish」代码时要留意：遍历 Vec 时在循环体内 push 或 remove，导致迭代器借用与集合可变借用冲突 不要只改表面报错，要同时检查类型与所有权约束。
+1. 评审「collect 目标类型推断与 Turbofish」代码时要留意：遍历 Vec 时在循环体内 push 或 remove，导致迭代器借用与集合可变借用冲突不要只改表面报错，要同时检查类型与所有权约束。
 
 2. 练习「collect 目标类型推断与 Turbofish」时如果遇到：对 String 使用字节下标切片，遇到多字节 UTF-8 字符时运行时 panic 建议对照官方文档逐项核对签名与约束。
 
-3. 「collect 目标类型推断与 Turbofish」的边界风险包括：把 HashMap 遍历结果直接与固定顺序比较，测试随哈希随机种子偶发失败 在示例中刻意复现它有助于理解编译器反馈。
+3. 「collect 目标类型推断与 Turbofish」的边界风险包括：把 HashMap 遍历结果直接与固定顺序比较，测试随哈希随机种子偶发失败在示例中刻意复现它有助于理解编译器反馈。
 
 4. 如果「collect 目标类型推断与 Turbofish」的实验结果异常，先检查是否踩中：在借用元素上直接赋值移动非 Copy 值，触发 E0507，应改用引用或 swap/take 记录完整报错再决定修复方式。
 
@@ -222,3 +218,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「collect 目标类型推断与 Turbofish」参考 std crate 文档（doc.rust-lang.org/std）：std::collections（index.html（核验日期 2026-12-16））、std crate 文档（doc.rust-lang.org/std）：Iterator trait（iter/trait.Iterator.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Closure types（types/closure.html（核验日期 2026-12-16））、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「collect 目标类型推断与 Turbofish」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C08 集合与迭代器 zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C08 集合与迭代器 fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md)

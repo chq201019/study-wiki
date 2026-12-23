@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·时钟偏移 的 AI 生成测试审查与失败修复——共享夹具污染"
-description: "测试数据、夹具与测试替身·时钟偏移 的测试审查与失败修复（共享夹具污染）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·时钟偏移的 AI 生成测试审查与失败修复——共享夹具污染"
+description: "测试数据、夹具与测试替身·时钟偏移的测试审查与失败修复（共享夹具污染）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-090-d06-flaky-clock-skew.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·时钟偏移 的 AI 生成测试审查与失败修复——共享夹具污染
+# 测试数据、夹具与测试替身·时钟偏移的 AI 生成测试审查与失败修复——共享夹具污染
 
-基线 bxwe68：电流 95 mA、步长 22 KB、校验 0x4532、偏移 0x225F、功率 697 mW。 跟踪 bxwe68：步长 48 KB，阈值 62 %，电压 2.7 V，超时 301 ms，功率 440 mW；主题 测试数据、夹具与测试替身·时钟偏移 的测试审查与失败修复共享夹具污染。 基线 bxwe68：频率 80 kHz；接口 GPIO；校验 0x4532；重试 5 次；偏移 0xE320；超时 355 ms。
+基线 bxwe68：电流 95 mA、步长 22 KB、校验 0x4532、偏移 0x225F、功率 697 mW。跟踪 bxwe68：步长 48 KB，阈值 62 %，电压 2.7 V，超时 301 ms，功率 440 mW；主题测试数据、夹具与测试替身·时钟偏移的测试审查与失败修复共享夹具污染。基线 bxwe68：频率 80 kHz；接口 GPIO；校验 0x4532；重试 5 次；偏移 0xE320；超时 355 ms。
 
 ## 适用范围与核验口径（eyyrbd）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 bxwe68：总线 PWM；超时 53 ms；重试 7 次；功率 341 mW。 口径 bxwe68：重试 7 次；电压 2.0 V；掩码 0xD4F7；时钟 13 MHz；超时 59 ms；校验 0x1386。 配置 bxwe68：时钟 43 MHz；样本 80 组；功率 691 mW；阈值 75 %。
+基线 bxwe68：总线 PWM；超时 53 ms；重试 7 次；功率 341 mW。口径 bxwe68：重试 7 次；电压 2.0 V；掩码 0xD4F7；时钟 13 MHz；超时 59 ms；校验 0x1386。配置 bxwe68：时钟 43 MHz；样本 80 组；功率 691 mW；阈值 75 %。
 
 ## 核心要点（8 条）（eyyrbd）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-090） |
 | `pytest -q -k clock_skew --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-090） |
 
-示例 bxwe68：校验 0x153E、阈值 55 %、电压 2.1 V、频率 408 kHz。 口径 bxwe68：步长 62 B，接口 DMA，校验 0x4532，偏移 0x225F，电压 2.9 V。 跟踪 bxwe68：偏移 0xEC75、超时 388 ms、电压 2.9 V、阈值 94 %。
+示例 bxwe68：校验 0x153E、阈值 55 %、电压 2.1 V、频率 408 kHz。口径 bxwe68：步长 62 B，接口 DMA，校验 0x4532，偏移 0x225F，电压 2.9 V。跟踪 bxwe68：偏移 0xEC75、超时 388 ms、电压 2.9 V、阈值 94 %。
 
 ```python
 # AI 生成测试审查与修复（时钟偏移，问题：共享夹具污染）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-090"
 
 ## 可核验事实清单（10 条）（eyyrbd）
 
-- **事实 1：** 记录 D06-deepen-090：时钟偏移 使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x0F54 / 165 ms / 2.7 V / I2C / E0163 / 核验日期：2026-12-17）（D06-deepen-090）
+- **事实 1：** 记录 D06-deepen-090：时钟偏移使用 pytest fixture / unittest.mock / CMock，主命令 `ceedling test:all`（0x0F54 / 165 ms / 2.7 V / I2C / E0163 / 核验日期：2026-12-17）（D06-deepen-090）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「时钟偏移」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0749 / 178 ms / 2.8 V / ADC / E0166 / 核验日期：2026-12-17）（D06-deepen-090）
 - **事实 3：** 失败模式：AI 生成测试出现「共享夹具污染」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x03B8 / 191 ms / 2.9 V / CAN / E0169 / 核验日期：2026-12-17）（D06-deepen-090）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0D9C / 204 ms / 3.0 V / SPI / E0172 / 核验日期：2026-12-17）（D06-deepen-090）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-090"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000101F / 24 MHz / 41 ms / 3.2 V / 67% / 95 KB / R06-D06 / E0282 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000101F / 24 MHz / 41 ms / 3.2 V / 67% / 95 KB / E0282 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eyyrbd）
 
-归档 bxwe68：重试 1 次；掩码 0xE8E7；接口 GPIO；校验 0xFF41；超时 570 ms；样本 12 组。 跟踪 bxwe68：偏移 0xEC75，掩码 0xE8E7，样本 58 份，时钟 107 MHz。 样例 bxwe68：重试 1 轮、时钟 21 MHz、步长 63 KB、掩码 0xD2C4；命令 ceedling test:all。
+归档 bxwe68：重试 1 次；掩码 0xE8E7；接口 GPIO；校验 0xFF41；超时 570 ms；样本 12 组。跟踪 bxwe68：偏移 0xEC75，掩码 0xE8E7，样本 58 份，时钟 107 MHz。样例 bxwe68：重试 1 轮、时钟 21 MHz、步长 63 KB、掩码 0xD2C4；命令 ceedling test:all。
 
-记录 bxwe68：接口 GPIO，重试 8 次，频率 709 kHz，超时 418 ms。 对照 bxwe68：电流 172 mA；样本 118 条；功率 76 mW；重试 1 轮；步长 34 KB。 复核 bxwe68：样本 89 份；阈值 57 %；重试 7 轮；超时 343 ms；总线 PWM；偏移 0x0186。
+记录 bxwe68：接口 GPIO，重试 8 次，频率 709 kHz，超时 418 ms。对照 bxwe68：电流 172 mA；样本 118 条；功率 76 mW；重试 1 轮；步长 34 KB。复核 bxwe68：样本 89 份；阈值 57 %；重试 7 轮；超时 343 ms；总线 PWM；偏移 0x0186。
 
-样例 bxwe68：频率 143 kHz；温度 92 °C；接口 SPI；偏移 0x225F。 配置 bxwe68：步长 13 B、阈值 66 %、掩码 0xD4F7、时钟 106 MHz、接口 UART、校验 0x1386。 示例 bxwe68：总线 DMA，电流 179 mA，时钟 27 MHz，超时 60 ms，步长 29 B，掩码 0x697F。 示例 bxwe68：温度 59 °C，超时 141 ms，偏移 0x28E5，功率 75 mW，频率 51 kHz，阈值 56 %。 对照 bxwe68：校验 0x153E；时钟 20 MHz；总线 PWM；掩码 0xD2C4；电压 1.8 V。
+样例 bxwe68：频率 143 kHz；温度 92 °C；接口 SPI；偏移 0x225F。配置 bxwe68：步长 13 B、阈值 66 %、掩码 0xD4F7、时钟 106 MHz、接口 UART、校验 0x1386。示例 bxwe68：总线 DMA，电流 179 mA，时钟 27 MHz，超时 60 ms，步长 29 B，掩码 0x697F。示例 bxwe68：温度 59 °C，超时 141 ms，偏移 0x28E5，功率 75 mW，频率 51 kHz，阈值 56 %。对照 bxwe68：校验 0x153E；时钟 20 MHz；总线 PWM；掩码 0xD2C4；电压 1.8 V。
 
 ## 关联阅读（eyyrbd）
 
-- R06 基础页：[r06-090-d06-flaky-clock-skew.md](r06-090-d06-flaky-clock-skew.md)
-- 同模块 R06 关联页（D06-new-036）：[r06-036-d06-boundary-timeout-zero.md](r06-036-d06-boundary-timeout-zero.md)
+- 基础页：[r06-090-d06-flaky-clock-skew.md](r06-090-d06-flaky-clock-skew.md)
+- 同模块关联页（D06-new-036）：[r06-036-d06-boundary-timeout-zero.md](r06-036-d06-boundary-timeout-zero.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eyyrbd）
 
-样例 bxwe68：校验 0x153E，掩码 0xE8E7，阈值 93 %，电压 3.6 V，接口 ADC，功率 295 mW。 样例 bxwe68：电压 2.1 V；重试 7 次；温度 76 °C；偏移 0x225F；电流 844 mA；时钟 161 MHz。 口径 bxwe68：功率 421 mW；接口 CAN；偏移 0x28E5；电流 43 mA；温度 25 °C；掩码 0x697F。 核对 bxwe68：校验 0x153E，接口 GPIO，时钟 125 MHz，阈值 63 %。 提醒 bxwe68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·时钟偏移 的测试审查与失败修复共享夹具污染」记录不符以官方最新页面为准。 核对 bxwe68：记录 D06-deepen-090 的主题为「测试数据、夹具与测试替身·时钟偏移 的测试审查与失败修复共享夹具污染」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+样例 bxwe68：校验 0x153E，掩码 0xE8E7，阈值 93 %，电压 3.6 V，接口 ADC，功率 295 mW。样例 bxwe68：电压 2.1 V；重试 7 次；温度 76 °C；偏移 0x225F；电流 844 mA；时钟 161 MHz。口径 bxwe68：功率 421 mW；接口 CAN；偏移 0x28E5；电流 43 mA；温度 25 °C；掩码 0x697F。核对 bxwe68：校验 0x153E，接口 GPIO，时钟 125 MHz，阈值 63 %。提醒 bxwe68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·时钟偏移的测试审查与失败修复共享夹具污染」记录不符以官方最新页面为准。核对 bxwe68：记录 D06-deepen-090 的主题为「测试数据、夹具与测试替身·时钟偏移的测试审查与失败修复共享夹具污染」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·区域与编码的 AI 生成测试审查与失败修复——私有接口 moc](./r06-deepen-089-d06-flaky-locale-unicode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的 AI 生成测试审查与失败修](./r06-deepen-091-d06-data-record-factory.md)

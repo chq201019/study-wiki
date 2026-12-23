@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：属性与变异测试 的ADR 决策记录"
-description: "属性与变异测试 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "property", "adr"]
+title: "规格驱动：属性与变异测试的ADR 决策记录"
+description: "属性与变异测试 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：属性与变异测试 的ADR 决策记录
+# 规格驱动：属性与变异测试的ADR 决策记录
 
-归档 xfmn64：电流 201 mA；超时 428 ms；温度 77 °C；接口 UART；时钟 111 MHz。 基线 xfmn64：重试 1 次；电压 2.0 V；步长 31 B；功率 229 mW；样本 62 份；主题 属性与变异测试 · ADR 决策记录。 验收 xfmn64：阈值 95 %；电流 358 mA；时钟 200 MHz；校验 0x47C1；掩码 0x8AF7。
+归档 xfmn64：电流 201 mA；超时 428 ms；温度 77 °C；接口 UART；时钟 111 MHz。基线 xfmn64：重试 1 次；电压 2.0 V；步长 31 B；功率 229 mW；样本 62 份；主题属性与变异测试 · ADR 决策记录。验收 xfmn64：阈值 95 %；电流 358 mA；时钟 200 MHz；校验 0x47C1；掩码 0x8AF7。
 
 ## 适用范围与核验口径（ddstbm）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 xfmn64：功率 378 mW；偏移 0xED55；步长 25 KB；阈值 60 %；重试 8 轮。 核对 xfmn64：阈值 60 %；偏移 0xED55；校验 0xECEF；频率 408 kHz；接口 PWM；温度 85 °C。 配置 xfmn64：温度 15 °C，接口 SPI，步长 37 B，超时 423 ms，电压 1.9 V。
+记录 xfmn64：功率 378 mW；偏移 0xED55；步长 25 KB；阈值 60 %；重试 8 轮。核对 xfmn64：阈值 60 %；偏移 0xED55；校验 0xECEF；频率 408 kHz；接口 PWM；温度 85 °C。配置 xfmn64：温度 15 °C，接口 SPI，步长 37 B，超时 423 ms，电压 1.9 V。
 
 ## 核心要点（8 条）（ddstbm）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-012） |
 | `pytest -q -k property_adr --junitxml=reports/property-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-012） |
 
-基线 xfmn64：偏移 0x6AE7、功率 239 mW、总线 SPI、步长 41 KB。 口径 xfmn64：温度 50 °C；偏移 0xED55；样本 35 条；重试 3 轮；校验 0xAE86。 归档 xfmn64：时钟 178 MHz；温度 89 °C；电流 692 mA；掩码 0xA6F6；校验 0xAE86。
+基线 xfmn64：偏移 0x6AE7、功率 239 mW、总线 SPI、步长 41 KB。口径 xfmn64：温度 50 °C；偏移 0xED55；样本 35 条；重试 3 轮；校验 0xAE86。归档 xfmn64：时钟 178 MHz；温度 89 °C；电流 692 mA；掩码 0xA6F6；校验 0xAE86。
 
 ```markdown
 # ADR-047：属性与变异测试 · ADR 决策记录 的决策记录
@@ -138,27 +137,31 @@ def test_acceptance_property_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090BC / 88 MHz / 198 ms / 3.2 V / 73% / 252 KB / R06-D03 / E0498 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090BC / 88 MHz / 198 ms / 3.2 V / 73% / 252 KB / E0498 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ddstbm）
 
-配置 xfmn64：时钟 67 MHz，功率 124 mW，掩码 0x8C34，重试 8 次，总线 ADC。 配置 xfmn64：步长 36 B；阈值 63 %；校验 0xECEF；功率 756 mW；温度 22 °C。 对照 xfmn64：频率 776 kHz；校验 0xF660；接口 CAN；步长 34 B；温度 18 °C；命令 pytest --collect-only -q。
+配置 xfmn64：时钟 67 MHz，功率 124 mW，掩码 0x8C34，重试 8 次，总线 ADC。配置 xfmn64：步长 36 B；阈值 63 %；校验 0xECEF；功率 756 mW；温度 22 °C。对照 xfmn64：频率 776 kHz；校验 0xF660；接口 CAN；步长 34 B；温度 18 °C；命令 pytest --collect-only -q。
 
-归档 xfmn64：步长 25 KB，校验 0xF660，总线 ADC，温度 80 °C，重试 1 轮，电流 27 mA。 复核 xfmn64：校验 0xCC88、接口 DMA、掩码 0x8C34、重试 1 轮。 示例 xfmn64：电流 822 mA；阈值 67 %；功率 492 mW；偏移 0x63E2；步长 59 B。
+归档 xfmn64：步长 25 KB，校验 0xF660，总线 ADC，温度 80 °C，重试 1 轮，电流 27 mA。复核 xfmn64：校验 0xCC88、接口 DMA、掩码 0x8C34、重试 1 轮。示例 xfmn64：电流 822 mA；阈值 67 %；功率 492 mW；偏移 0x63E2；步长 59 B。
 
-对照 xfmn64：步长 64 KB；样本 88 份；偏移 0xB90B；重试 1 次；频率 750 kHz；功率 563 mW。 示例 xfmn64：电流 399 mA，阈值 95 %，掩码 0x8C34，温度 15 °C，重试 1 次。 验收 xfmn64：阈值 65 %、超时 354 ms、偏移 0xB90B、温度 73 °C、时钟 134 MHz。 示例 xfmn64：温度 72 °C；总线 ADC；重试 6 次；接口 DMA。 归档 xfmn64：校验 0xCC88；重试 4 轮；超时 393 ms；电流 441 mA。
+对照 xfmn64：步长 64 KB；样本 88 份；偏移 0xB90B；重试 1 次；频率 750 kHz；功率 563 mW。示例 xfmn64：电流 399 mA，阈值 95 %，掩码 0x8C34，温度 15 °C，重试 1 次。验收 xfmn64：阈值 65 %、超时 354 ms、偏移 0xB90B、温度 73 °C、时钟 134 MHz。示例 xfmn64：温度 72 °C；总线 ADC；重试 6 次；接口 DMA。归档 xfmn64：校验 0xCC88；重试 4 轮；超时 393 ms；电流 441 mA。
 
 ## 关联阅读（ddstbm）
 
-- R06 配套深化页：[r06-deepen-012-property-adr.md](r06-deepen-012-property-adr.md)
-- 同模块 R06 关联页（D03-new-010）：[r06-010-integration-test-plan.md](r06-010-integration-test-plan.md)
+- 配套深化页：[r06-deepen-012-property-adr.md](r06-deepen-012-property-adr.md)
+- 同模块关联页（D03-new-010）：[r06-010-integration-test-plan.md](r06-010-integration-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ddstbm）
 
-示例 xfmn64：功率 159 mW、偏移 0xED55、掩码 0x8C34、电压 2.8 V、总线 UART、电流 866 mA。 记录 xfmn64：校验 0xCC88；超时 531 ms；温度 67 °C；阈值 88 %；掩码 0x8AF7；电流 425 mA。 示例 xfmn64：功率 730 mW，超时 232 ms，电压 3.5 V，步长 63 KB，接口 PWM，阈值 75 %。 口径 xfmn64：电压 2.7 V；时钟 93 MHz；样本 58 组；电流 832 mA。 提醒 xfmn64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · ADR 决策记录」记录不符以官方最新页面为准。 核对 xfmn64：记录 D03-new-012 的主题为「属性与变异测试 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 xfmn64：功率 159 mW、偏移 0xED55、掩码 0x8C34、电压 2.8 V、总线 UART、电流 866 mA。记录 xfmn64：校验 0xCC88；超时 531 ms；温度 67 °C；阈值 88 %；掩码 0x8AF7；电流 425 mA。示例 xfmn64：功率 730 mW，超时 232 ms，电压 3.5 V，步长 63 KB，接口 PWM，阈值 75 %。口径 xfmn64：电压 2.7 V；时钟 93 MHz；样本 58 组；电流 832 mA。提醒 xfmn64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · ADR 决策记录」记录不符以官方最新页面为准。核对 xfmn64：记录 D03-new-012 的主题为「属性与变异测试 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的PRD 与验收标准](./r06-011-property-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的接口契约](./r06-013-property-contract.md)

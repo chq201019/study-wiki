@@ -1,12 +1,10 @@
 ---
 title: "深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀"
-description: "团队交接与知识沉淀：围绕「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」补充规格变更影响、证据链审计、反例与跨平台迁移检查表（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "深化", "r05-独立深化", "coap-thread", "topic/coap", "topic/thread"]
+description: "团队交接与知识沉淀：围绕「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」补充规格变更影响、证据链审计、反例与跨平台迁移检查表（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d03-spec-driven/r05-017-coap-thread-adr.md"
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
 sources:
@@ -18,9 +16,9 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀
+# 架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀
 
-「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-deepen-017）。 本页按 架构决策记录 ADR 组织：验收命令为 `ot-ctl state`，通过标准为「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。」，核验日期 2026-12-16；算例口径 种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829）。
+「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-deepen-017）。本页按架构决策记录 ADR 组织：验收命令为 `ot-ctl state`，通过标准为「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。」，核验日期 2026-12-16；算例口径种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829）。
 
 ## 事实速查与参数表：深化：架构决策记录 ADR模板：CoAP…（D03-deepen-017）
 
@@ -31,7 +29,7 @@ sources:
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D03-deepen-017 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D03-deepen-017 |
 | 主验证命令 | `ot-ctl state` · 记录 D03-deepen-017 |
-| 验收指标 | ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。 · 记录 D03-deepen-017 |
+| 验收指标 | ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。· 记录 D03-deepen-017 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D03-deepen-017 |
 
 ## 关键字段与命令速查表：深化：架构决策记录 ADR模板：CoAP…（D03-deepen-017）
@@ -64,34 +62,34 @@ sources:
 
 ## 问题背景与适用边界：深化：架构决策记录 ADR模板：CoAP…（D03-deepen-017）
 
-页面 D03-deepen-017 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网 的 架构决策记录 ADR，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829）。（记录 S4689-9392/1） 团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S4689-9392/2）
+页面 D03-deepen-017 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网的架构决策记录 ADR，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829）。（记录 S4689-9392/1） 团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S4689-9392/2）
 
-对 D03-deepen-017 的验收而言，CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-deepen-017）；核对通过后登记 S4689-9392。 本页证据要求写明：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，并据此记录 S4689-9392。 检查 D03-deepen-017 时不要漏掉：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；把它对应到编号 S4689-9392 的命令输出。
+对 D03-deepen-017 的验收而言，CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-deepen-017）；核对通过后登记 S4689-9392。本页证据要求写明：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，并据此记录 S4689-9392。检查 D03-deepen-017 时不要漏掉：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；把它对应到编号 S4689-9392 的命令输出。
 
-在执行记录中补充：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端，并由 D03-deepen-017 的验收清单核对（S4689-9392）。 另一条可核验信息：典型故障现象：CoAP 4.04 或超时无响应；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D03-deepen-017 / S4689-9392）（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。 本页 D03-deepen-017 的种子算例（S4689-9392）：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（USD 0.000829）。
+在执行记录中补充：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端，并由 D03-deepen-017 的验收清单核对（S4689-9392）。另一条可核验信息：典型故障现象：CoAP 4.04 或超时无响应；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D03-deepen-017 / S4689-9392）（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。本页 D03-deepen-017 的种子算例（S4689-9392）：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（USD 0.000829）。
 
-风险前置检查：ADR 缺少可测字段或版本引用；同时避免 规格与测试/接口契约不一致（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。两项都要写成失败注入或回归用例（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。（记录 S4689-9392/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S4689-9392/4）
+风险前置检查：ADR 缺少可测字段或版本引用；同时避免规格与测试/接口契约不一致（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。两项都要写成失败注入或回归用例（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。（记录 S4689-9392/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S4689-9392/4）
 
-把以下内容写入 D03-deepen-017 的复现记录：日志样例：I (2330) openthread: State: detached -> child（S4689-9392）。 从风险控制角度，日志样例：W (8000) coap: retransmission #4 timeout；在 D03-deepen-017 中把它写成失败注入或回归用例（S4689-9392）。 在 D03-deepen-017 的证据表中补一行：规格与测试/接口契约不一致（编号 S4689-9392）。 示例值核对行（D03-deepen-017 / S4689-9392）：17 B、CRC16=0xF301、-54 dBm、退避 16 s、token 809/489、费用 USD 0.000829。
+把以下内容写入 D03-deepen-017 的复现记录：日志样例：I (2330) openthread: State: detached -> child（S4689-9392）。从风险控制角度，日志样例：W (8000) coap: retransmission #4 timeout；在 D03-deepen-017 中把它写成失败注入或回归用例（S4689-9392）。在 D03-deepen-017 的证据表中补一行：规格与测试/接口契约不一致（编号 S4689-9392）。示例值核对行（D03-deepen-017 / S4689-9392）：17 B、CRC16=0xF301、-54 dBm、退避 16 s、token 809/489、费用 USD 0.000829。
 
-「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」（D03-deepen-017）不假设读者记住手册细节，先把 CoAP 与 Thread/Matter 入网 的寄存器/协议字段与 架构决策记录 ADR 的观测点放到同一证据目录。（记录 S4689-9392/5） 本页 D03-deepen-017 的种子算例（S4689-9392）：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（USD 0.000829）。 最终交付包含：证据包、命令记录、种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829） 的预算说明、风险清单与验收签字。（记录 S4689-9392/6）
+「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」（D03-deepen-017）不假设读者记住手册细节，先把 CoAP 与 Thread/Matter 入网的寄存器/协议字段与架构决策记录 ADR 的观测点放到同一证据目录。（记录 S4689-9392/5） 本页 D03-deepen-017 的种子算例（S4689-9392）：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（USD 0.000829）。最终交付包含：证据包、命令记录、种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829） 的预算说明、风险清单与验收签字。（记录 S4689-9392/6）
 
-本页证据要求写明：CoAP 选项 delta 编码错误导致解析失败，并据此记录 S4689-9392。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：嵌入 ADR 需写明资源约束数字：RAM/Flash/功耗/外设，如 TLS 占用内部 RAM 约 40–60 KB（按配置变化），与 S4689-9392 对应的日志/抓包时间窗一并归档（D03-deepen-017）。 现场记录要点：ADR 与代码同仓库评审，决策变更需新 ADR 而非直接改旧文；填写时附上 D03-deepen-017 与编号 S4689-9392。
+本页证据要求写明：CoAP 选项 delta 编码错误导致解析失败，并据此记录 S4689-9392。面向 CoAP 与 Thread/Matter 入网的交叉验证：嵌入 ADR 需写明资源约束数字：RAM/Flash/功耗/外设，如 TLS 占用内部 RAM 约 40–60 KB（按配置变化），与 S4689-9392 对应的日志/抓包时间窗一并归档（D03-deepen-017）。现场记录要点：ADR 与代码同仓库评审，决策变更需新 ADR 而非直接改旧文；填写时附上 D03-deepen-017 与编号 S4689-9392。
 
 ## 操作要点（8 条）（D03-deepen-017）
 
-1. **范围与完成定义。** 处理「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」时先固定完成定义：以 `ot-ctl state` 复跑并满足「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D03-deepen-017：对象 CoAP 与 Thread/Matter 入网，方法 架构决策记录 ADR，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 coap-thread-adr-handoff，来源锚点 RFC 7252 CoAP，算例/预算 种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829）。
-3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D03-deepen-017：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D03-deepen-017：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D03-deepen-017）：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D03-deepen-017）：ADR 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D03-deepen-017）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D03-deepen-017）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」时先固定完成定义：以 `ot-ctl state` 复跑并满足「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D03-deepen-017：对象 CoAP 与 Thread/Matter 入网，方法架构决策记录 ADR，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 coap-thread-adr-handoff，来源锚点 RFC 7252 CoAP，算例/预算种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829）。
+3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D03-deepen-017：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D03-deepen-017：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D03-deepen-017）：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D03-deepen-017）：ADR 缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D03-deepen-017）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D03-deepen-017）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D03-deepen-017）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 架构决策记录 ADR 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-deepen-017）（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。
+以下命令按 CoAP 与 Thread/Matter 入网与架构决策记录 ADR 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-deepen-017）（补充：见「深化：架构决策记录 ADR模板：CoAP/Thread协议栈规格包——团队交接与知识沉淀」）。
 
 ```bash
 ot-ctl state
@@ -141,11 +139,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D03-deepen-017）
 
-- **误区 1：** 把「ADR 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-deepen-017）。 纠正：规格与测试/接口契约不一致（记录 D03-deepen-017）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D03-deepen-017）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-deepen-017）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-deepen-017）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-deepen-017）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829） 仅作口径说明，上板需仪器与环境记录（D03-deepen-017）。 纠正：ADR 缺少可测字段或版本引用（记录 D03-deepen-017）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-deepen-017）。 纠正：规格与测试/接口契约不一致（记录 D03-deepen-017）。
+- **误区 1：** 把「ADR 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-deepen-017）。纠正：规格与测试/接口契约不一致（记录 D03-deepen-017）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D03-deepen-017）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-deepen-017）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-deepen-017）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-deepen-017）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4689 示例：帧长 17 B、CRC16=0xF301、RSSI -54 dBm、退避 16 s、输入约 809 token/输出约 489 token（示例单价折算 USD 0.000829） 仅作口径说明，上板需仪器与环境记录（D03-deepen-017）。纠正：ADR 缺少可测字段或版本引用（记录 D03-deepen-017）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-deepen-017）。纠正：规格与测试/接口契约不一致（记录 D03-deepen-017）。
 
 ## 放行检查（D03-deepen-017）
 
@@ -162,7 +160,7 @@ git diff --stat && git diff --check
 
 ## 相关条目（D03-deepen-017）
 
-- R05 基础页：[r05-017-coap-thread-adr.md](r05-017-coap-thread-adr.md)
+- 基础页：[r05-017-coap-thread-adr.md](r05-017-coap-thread-adr.md)
 - 同模块关联：[r05-deepen-021-lwip-tcp-prd-routing-context.md](r05-deepen-021-lwip-tcp-prd-routing-context.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -171,7 +169,7 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D03-deepen-017）
 
-以下来源用于「深化：架构决策记录 ADR模板：CoAP…」R05 口径核对（记录 D03-deepen-017），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：架构决策记录 ADR模板：CoAP…」 口径核对（记录 D03-deepen-017），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-017）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-017）
@@ -179,3 +177,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-017）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-017）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-deepen-017）
+
+---
+
+**上一篇**：[r05-deepen-016-coap-thread-prd-automation](./r05-deepen-016-coap-thread-prd-automation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r05-deepen-018-coap-thread-contract-egress-offli](./r05-deepen-018-coap-thread-contract-egress-offline.md)

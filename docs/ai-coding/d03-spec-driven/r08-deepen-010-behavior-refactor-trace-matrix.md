@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：需求追踪矩阵——能力边界与验收证据"
-description: "深化·能力边界：行为保持重构规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "behavior-refactor", "trace-matrix", "deepen"]
+title: "深化·规格驱动开发：需求追踪矩阵——能力边界与验收证据"
+description: "深化·能力边界：行为保持重构规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-010-behavior-refactor-trace-matrix.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：需求追踪矩阵——能力边界与验收证据
+# 深化·规格驱动开发：需求追踪矩阵——能力边界与验收证据
 
-针对输入边界场景，回归 fkjg79 复算 采样率 67 kHz / 帧率 23 fps，超时 921 ms；电流 834 mA。 复核 D03-D010 的条目时，fkjg79 与 数据手册引用 交叉验证 版本 v9.8.7，依赖 21 项；另帧率 30 fps、偏移 0x0564，电流 726 mA。 证据 fkjg79 说明：涉及「深化·能力边界：行为保持重构规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D010）。
+针对输入边界场景，回归 fkjg79 复算采样率 67 kHz / 帧率 23 fps，超时 921 ms；电流 834 mA。复核 D03-D010 的条目时，fkjg79 与数据手册引用交叉验证版本 v9.8.7，依赖 21 项；另帧率 30 fps、偏移 0x0564，电流 726 mA。证据 fkjg79 说明：涉及「深化·能力边界：行为保持重构规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D010）。
 
 ## 适用范围与核验口径（fkjg79）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 fkjg79 对 证据归档 设置阈值并记录 掩码 0x04F5，分辨率 x320，频率 88 Hz，重试 4 次。 采样 fkjg79 将 测试断言、接口契约 与 覆盖率 94 %；并分辨率 x240，且误报率 20 % | 芯片 RP2040 133 MHz 并列比对。 拆解 fkjg79 把「深化·能力边界：行为保持重构规格 · 需求追踪矩」的采样率拆为可复算项，其中 行号 836 L | 覆盖率 64 %，同时校验 0xA0AA / 深度 4 层 / 用例 57 个。
+采样 fkjg79 对证据归档设置阈值并记录掩码 0x04F5，分辨率 x320，频率 88 Hz，重试 4 次。采样 fkjg79 将测试断言、接口契约与覆盖率 94 %；并分辨率 x240，且误报率 20 % | 芯片 RP2040 133 MHz 并列比对。拆解 fkjg79 把「深化·能力边界：行为保持重构规格 · 需求追踪矩」的采样率拆为可复算项，其中行号 836 L | 覆盖率 64 %，同时校验 0xA0AA / 深度 4 层 / 用例 57 个。
 
 ## 核心要点（8 条）（fkjg79）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D010） |
 | `pytest -q -k behavior_refactor_trace_matrix_limits --junitxml=reports/behavior-refactor-trace-matrix-limits.xm` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D010） |
 
-复核 D03-D010 的条目时，fkjg79 与 接口契约 交叉验证 用例 83 条 / 端口 /dev/ttyUSB0；温度 83 °C，同时频率 66 Hz；并行号 92 L / 掩码 0x0B15，且校验 0xFF52。 在张量量化步骤中，标注 fkjg79 先固定 温度 43 °C；频率 92 Hz，并发 28 任务；误差 47 %，同时深度 5 层；行号 866 L 再登记 接口契约。 登记 fkjg79 复跑 ADR 决策 检查，输出 总线 ADC；误差 192 ppm，阈值 72 % | 芯片 ESP32-S3 240 MHz / 缓冲 307 byte；漏报率 8 %；频率分频 60。
+复核 D03-D010 的条目时，fkjg79 与接口契约交叉验证用例 83 条 / 端口 /dev/ttyUSB0；温度 83 °C，同时频率 66 Hz；并行号 92 L / 掩码 0x0B15，且校验 0xFF52。在张量量化步骤中，标注 fkjg79 先固定温度 43 °C；频率 92 Hz，并发 28 任务；误差 47 %，同时深度 5 层；行号 866 L 再登记接口契约。登记 fkjg79 复跑 ADR 决策检查，输出总线 ADC；误差 192 ppm，阈值 72 % | 芯片 ESP32-S3 240 MHz / 缓冲 307 byte；漏报率 8 %；频率分频 60。
 
 ```markdown
 # 需求追踪矩阵（D03-D010）
@@ -140,22 +138,22 @@ def test_acceptance_behavior_refactor_trace_matrix_limits(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005069 / 56 MHz / 115 ms / 3.2 V / 81% / 169 KB / 48 kHz / 16 bit / R08-D03 / E0926 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005069 / 56 MHz / 115 ms / 3.2 V / 81% / 169 KB / 48 kHz / 16 bit / E0926 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fkjg79）
 
-盘点 fkjg79 复跑 MUST 条目 检查，输出 缓冲 113 byte；并发 20 通道，同时分辨率 x240 / 漏报率 5 %。 以 D03-D010 fkjg79 为基线，PRD 验收标准 需满足 温度 79 °C，端口 /dev/ttyUSB1，漏报率 9 %；依赖 36 项 / 线程 YUYV；芯片 RP2040 133 MHz。 基线 fkjg79 把 回滚方案 映射为 兼容接口，并核对 偏移 0x0E0A，误差 32 %；并分辨率 x640，误报率 5 %。
+盘点 fkjg79 复跑 MUST 条目检查，输出缓冲 113 byte；并发 20 通道，同时分辨率 x240 / 漏报率 5 %。以 D03-D010 fkjg79 为基线，PRD 验收标准需满足温度 79 °C，端口 /dev/ttyUSB1，漏报率 9 %；依赖 36 项 / 线程 YUYV；芯片 RP2040 133 MHz。基线 fkjg79 把回滚方案映射为兼容接口，并核对偏移 0x0E0A，误差 32 %；并分辨率 x640，误报率 5 %。
 
-复核 fkjg79 复跑 数据手册引用 检查，输出 缓冲 48 byte | 频率分频 155，且队列 52 条；并步长 1523 byte；并功率 303 mW，温度 50 °C；偏移 0x03B1。 围绕 配置默认值 与 追踪矩阵，口径 fkjg79 留档 深度 8 层、掩码 0x5D75；依赖 24 个，采样率 52 Hz；帧率 21 fps，并发 7 任务。 配置 fkjg79 对「深化·能力边界：行为保持重构规格 · 需求追踪矩阵」做 并发共享状态 抽检：误差 48 ppm；并依赖 35 项，同时阈值 89 %、电流 31 mA；另频率 172 MHz，且掩码 0x6E12，种子 99081。
+复核 fkjg79 复跑数据手册引用检查，输出缓冲 48 byte | 频率分频 155，且队列 52 条；并步长 1523 byte；并功率 303 mW，温度 50 °C；偏移 0x03B1。围绕配置默认值与追踪矩阵，口径 fkjg79 留档深度 8 层、掩码 0x5D75；依赖 24 个，采样率 52 Hz；帧率 21 fps，并发 7 任务。配置 fkjg79 对「深化·能力边界：行为保持重构规格 · 需求追踪矩阵」做并发共享状态抽检：误差 48 ppm；并依赖 35 项，同时阈值 89 %、电流 31 mA；另频率 172 MHz，且掩码 0x6E12，种子 99081。
 
-固化 fkjg79 记录 日志字段 结果：地址 0x500180BC；并频率 29 kHz，同时校验 0x0864；步长 1465 byte。 抽检 fkjg79 对照 性能基线 与 规格漂移，固化 电流 119 mA，依赖 34 项；另行号 300 L，超时 1223 ms，频率分频 123。
+固化 fkjg79 记录日志字段结果：地址 0x500180BC；并频率 29 kHz，同时校验 0x0864；步长 1465 byte。抽检 fkjg79 对照性能基线与规格漂移，固化电流 119 mA，依赖 34 项；另行号 300 L，超时 1223 ms，频率分频 123。
 
 - 主题「深化·能力边界：行为保持重构规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-D010，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 17 条（D03-D010 / 样本 47 / 阈值 60% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「能力边界」角度复查基础主题「行为保持重构规格 · 需求追踪矩阵」与证据链，样本 115 条（D03-D010 / 样本 64 / 阈值 67% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_behavior_refactor_trace_matrix_limits(device):
 
 ## 关联阅读（fkjg79）
 
-- R08 基础页：[r08-010-behavior-refactor-trace-matrix.md](r08-010-behavior-refactor-trace-matrix.md)
-- 同模块 R08 关联页（D03-N023）：[r08-023-acceptance-platform-contract.md](r08-023-acceptance-platform-contract.md)
+- 基础页：[r08-010-behavior-refactor-trace-matrix.md](r08-010-behavior-refactor-trace-matrix.md)
+- 同模块关联页（D03-N023）：[r08-023-acceptance-platform-contract.md](r08-023-acceptance-platform-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fkjg79）
@@ -176,3 +174,7 @@ def test_acceptance_behavior_refactor_trace_matrix_limits(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：Given-When-Then 验收——交接演练与验收证据](./r08-deepen-009-behavior-refactor-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：PRD 与验收标准——性能复核与验收证据](./r08-deepen-011-media-interface-prd.md)

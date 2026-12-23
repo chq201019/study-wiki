@@ -1,15 +1,13 @@
 ---
-title: "MSP430FR59xx 模块接线速查表：I2C OLED SSD1306（MSP-EXP430FR5969 LaunchPad · R01-003）"
-description: "MSP430FR59xx 模块接线速查表：I2C OLED SSD1306；适用 MSP-EXP430FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430FR59xx 模块接线速查表：I2C OLED SSD1306（MSP-EXP430FR5969 LaunchPad）"
+description: "MSP430FR59xx 模块接线速查表：I2C OLED SSD1306；适用 MSP-EXP430FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP-EXP430FR5969 LaunchPad / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia"
@@ -20,9 +18,9 @@ sources:
   - "MSP430FR59xx 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# MSP430FR59xx 模块接线速查表：I2C OLED SSD1306（MSP-EXP430FR5969 LaunchPad · R01-003）
+# MSP430FR59xx 模块接线速查表：I2C OLED SSD1306（MSP-EXP430FR5969 LaunchPad）
 
-> **适用型号/版本**：MSP430FR59xx（代表型号：MSP-EXP430FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430FR59xx（代表型号：MSP-EXP430FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430FR59xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430FR59xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-msp430fr59-wiring-002](./r01-msp430fr59-wiring-002.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 模块接线速查表：SG90/MG996R 舵机（MSP430FR5994](./r01-msp430fr59-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad API 对照速查表：USB（F5529/F6xx）（MSP](./r01-msp430g2-api-001.md)

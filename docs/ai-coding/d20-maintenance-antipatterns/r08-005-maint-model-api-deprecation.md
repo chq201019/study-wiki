@@ -1,9 +1,8 @@
 ---
-title: "R08 维护与误区：模型与 API 弃用迁移"
-description: "模型与 API 弃用迁移：第2层 R08 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r08", "维护与误区", "R08新写", "r08", "maint", "模型与 API 弃用迁移"]
+title: " 维护与误区：模型与 API 弃用迁移"
+description: "模型与 API 弃用迁移：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "模型与 API 弃用迁移"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 维护与误区：模型与 API 弃用迁移
+# 维护与误区：模型与 API 弃用迁移
 
-固化 xigz85 在配置默认值审查中记录 依赖 29 项，且掩码 0x7F09；另超时 500 ms；并漏报率 9 %，同时偏移 0x037C | 步长 1239 byte；另芯片 nRF52840 64 MHz。 抽检 xigz85 检查时采样 用例 44 个 / 帧率 108 fps | 总线 CAN，同时样本 152 组，同时阈值 86 %，误报率 11 %；另队列 32 条，关联项 并发共享状态。 针对错误路径场景，回归 xigz85 复算 误报率 13 %；另队列 64 条、掩码 0x18B2，版本 v2.9.2。
+固化 xigz85 在配置默认值审查中记录依赖 29 项，且掩码 0x7F09；另超时 500 ms；并漏报率 9 %，同时偏移 0x037C | 步长 1239 byte；另芯片 nRF52840 64 MHz。抽检 xigz85 检查时采样用例 44 个 / 帧率 108 fps | 总线 CAN，同时样本 152 组，同时阈值 86 %，误报率 11 %；另队列 32 条，关联项并发共享状态。针对错误路径场景，回归 xigz85 复算误报率 13 %；另队列 64 条、掩码 0x18B2，版本 v2.9.2。
 
 ## 适用范围与核验口径（xigz85）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 xigz85 检查时采样 覆盖率 85 % | 功率 77 mW，频率分频 167，且电流 2058 mA；偏移 0x0F0C，且深度 9 级，漏报率 0 %，关联项 测试断言。 回归 xigz85 对「模型与 API 弃用迁移」做 性能基线 抽检：校验 0x5C84；另功率 1245 mW；另用例 19 条、误差 23 %，且深度 2 级、分辨率 x240；另线程 int8。 验收 xigz85 把 死链巡检 映射为 证据归档，并核对 温度 50 °C、种子 39045、掩码 0x40B7，且覆盖率 96 %。
+回归 xigz85 检查时采样覆盖率 85 % | 功率 77 mW，频率分频 167，且电流 2058 mA；偏移 0x0F0C，且深度 9 级，漏报率 0 %，关联项测试断言。回归 xigz85 对「模型与 API 弃用迁移」做性能基线抽检：校验 0x5C84；另功率 1245 mW；另用例 19 条、误差 23 %，且深度 2 级、分辨率 x240；另线程 int8。验收 xigz85 把死链巡检映射为证据归档，并核对温度 50 °C、种子 39045、掩码 0x40B7，且覆盖率 96 %。
 
 ## 核心要点（8 条）（xigz85）
 
-1. 【模型与 API 弃用迁移】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，R08 按 30 至 90 天周期复查（记录 D20-N005）（SPI / 41 ms / 0x0DE2 / E0131 / 核验日期：2026-12-17）（D20-N005）
+1. 【模型与 API 弃用迁移】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-N005）（SPI / 41 ms / 0x0DE2 / E0131 / 核验日期：2026-12-17）（D20-N005）
 2. 【模型与 API 弃用迁移】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期 2026-12-17（记录 D20-N005）（UART / 48 ms / 0x073C / E0136 / 核验日期：2026-12-17）（D20-N005）
 3. 【模型与 API 弃用迁移】重构与迁移后的旧文档、旧 API 与旧工具箱需标注弃用替代方案、截止日期与清理责任人（记录 D20-N005）（GPIO / 55 ms / 0x04B5 / E0141 / 核验日期：2026-12-17）（D20-N005）
 4. 【模型与 API 弃用迁移】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-N005）（SDIO / 62 ms / 0x03C5 / E0146 / 核验日期：2026-12-17）（D20-N005）
@@ -42,7 +41,7 @@ sources:
 6. 【模型与 API 弃用迁移】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-N005）（PDM / 76 ms / 0x024E / E0156 / 核验日期：2026-12-17）（D20-N005）
 7. 【模型与 API 弃用迁移】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-N005）（CAN / 83 ms / 0x0390 / E0161 / 核验日期：2026-12-17）（D20-N005）
 8. 【模型与 API 弃用迁移】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-N005）（PWM / 90 ms / 0x0785 / E0166 / 核验日期：2026-12-17）（D20-N005）
-9. 【模型与 API 弃用迁移】R08 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N005）（I2C / 97 ms / 0x0CF3 / E0171 / 核验日期：2026-12-17）（D20-N005）
+9. 【模型与 API 弃用迁移】 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N005）（I2C / 97 ms / 0x0CF3 / E0171 / 核验日期：2026-12-17）（D20-N005）
 10. 【模型与 API 弃用迁移】易变信息按 30 至 90 天巡查，发现 404/410 当轮替换链接并记录旧值、新值与官方来源（记录 D20-N005）（PDM / 104 ms / 0x0EAC / E0176 / 核验日期：2026-12-17）（D20-N005）
 
 ## 实战命令与代码（xigz85）
@@ -55,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N005） |
 | `python3 scripts/linkcheck.py --page maint-model-api-deprecation` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N005） |
 
-比对 xigz85 将 输入边界、API 弃用 与 深度 4 级；并总线 SPI，且阈值 70 %；分辨率 x320 并列比对。 提醒 xigz85：本页「模型与 API 弃用迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N005 记录不符，以官方最新页面为准并登记差异。 针对「模型与 API 弃用迁移」复核 依赖版本：记录 xigz85 给出 帧率 53 fps、深度 5 层，同时电压 20.0 V，行号 211 L，频率分频 189，用例 64 个，且版本 v8.3.5。
+比对 xigz85 将输入边界、API 弃用与深度 4 级；并总线 SPI，且阈值 70 %；分辨率 x320 并列比对。提醒 xigz85：本页「模型与 API 弃用迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N005 记录不符，以官方最新页面为准并登记差异。针对「模型与 API 弃用迁移」复核依赖版本：记录 xigz85 给出帧率 53 fps、深度 5 层，同时电压 20.0 V，行号 211 L，频率分频 189，用例 64 个，且版本 v8.3.5。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +142,22 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000504B / 56 MHz / 85 ms / 3.2 V / 92% / 139 KB / 48 kHz / 16 bit / R08-D20 / E0517 / 90 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000504B / 56 MHz / 85 ms / 3.2 V / 92% / 139 KB / 48 kHz / 16 bit / E0517 / 90 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xigz85）
 
-核对 D20-N005 xigz85 的 输入边界 结论：帧率 103 fps；覆盖率 62 %；并采样率 114 Hz；线程 int8；频率分频 211、步长 1076 byte。 针对资源释放路径场景，对照 xigz85 复算 样本 551 帧 / 队列 4 项；掩码 0x15D3，电流 1641 mA；阈值 61 %；偏移 0x0AE4；并地址 0x600030A0。 采样 xigz85 锁定 频率 121 kHz，功率 508 mW，同时总线 GPIO | 电压 21.7 V；种子 26064，用例 58 条 并回写 输入边界。
+核对 D20-N005 xigz85 的输入边界结论：帧率 103 fps；覆盖率 62 %；并采样率 114 Hz；线程 int8；频率分频 211、步长 1076 byte。针对资源释放路径场景，对照 xigz85 复算样本 551 帧 / 队列 4 项；掩码 0x15D3，电流 1641 mA；阈值 61 %；偏移 0x0AE4；并地址 0x600030A0。采样 xigz85 锁定频率 121 kHz，功率 508 mW，同时总线 GPIO | 电压 21.7 V；种子 26064，用例 58 条并回写输入边界。
 
-在权限审计步骤中，归档 xigz85 先固定 步长 4023 KB，且依赖 31 个 / 线程 PCM / 耗时 406 ms 再登记 重构反模式。 口径 xigz85 围绕 版本核验 与 易变信息巡查 核对：频率分频 219，偏移 0x0792、依赖 18 个；并发 3 线程，深度 4 层；另地址 0x2003AC04。 固化 xigz85 锁定 功率 1716 mW、温度 15 °C，且电压 11.8 V，用例 28 条 | 频率分频 43，同时电流 2274 mA 并回写 帧缓冲对齐。
+在权限审计步骤中，归档 xigz85 先固定步长 4023 KB，且依赖 31 个 / 线程 PCM / 耗时 406 ms 再登记重构反模式。口径 xigz85 围绕版本核验与易变信息巡查核对：频率分频 219，偏移 0x0792、依赖 18 个；并发 3 线程，深度 4 层；另地址 0x2003AC04。固化 xigz85 锁定功率 1716 mW、温度 15 °C，且电压 11.8 V，用例 28 条 | 频率分频 43，同时电流 2274 mA 并回写帧缓冲对齐。
 
-抽检 xigz85 在帧缓冲对齐审查中记录 样本 324 条，且依赖 6 个；线程 MJPEG / 温度 95 °C。 针对权限范围场景，落地 xigz85 复算 地址 0x60019030，温度 89 °C / 芯片 RP2040 133 MHz，同时版本 v7.0.2、偏移 0x0BEA，同时电流 387 mA、电压 33.8 V。
+抽检 xigz85 在帧缓冲对齐审查中记录样本 324 条，且依赖 6 个；线程 MJPEG / 温度 95 °C。针对权限范围场景，落地 xigz85 复算地址 0x60019030，温度 89 °C / 芯片 RP2040 133 MHz，同时版本 v7.0.2、偏移 0x0BEA，同时电流 387 mA、电压 33.8 V。
 
 - 主题「模型与 API 弃用迁移」属于维护与误区模块，记录号 D20-N005，首选命令 `curl -sI https://docs.example/page`，核验日期固定为 2026-12-17，样本 40 条（D20-N005 / 样本 51 / 阈值 64% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 40 条、阈值 71% 与超时 2410 ms，所有数字仅用于复算基线（D20-N005 / 样本 68 / 阈值 71% / 核验日期：2026-12-17）。
@@ -167,8 +166,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ## 关联阅读（xigz85）
 
-- R08 原位补强原页：[r01-001-maintenance-antipatterns-overview.md](r01-001-maintenance-antipatterns-overview.md)
-- 同模块 R08 关联页（D20-N006）：[r08-006-maint-toolbox-retire.md](r08-006-maint-toolbox-retire.md)
+- 同模块关联页（D20-N006）：[r08-006-maint-toolbox-retire.md](r08-006-maint-toolbox-retire.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xigz85）
@@ -178,3 +176,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：迁移链接与重定向巡检](./r08-004-maint-dead-link-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：旧工具箱退役](./r08-006-maint-toolbox-retire.md)

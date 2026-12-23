@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件（nRF5340 Audio DK · R02-007）"
-description: "nRF5340 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF5340 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件（nRF5340 Audio DK）"
+description: "nRF5340 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf53"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf53"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 Audio DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件（nRF5340 Audio DK · R02-007）
+# nRF5340 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件（nRF5340 Audio DK）
 
-> **适用型号/版本**：nRF5340（代表：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：nRF5340（代表：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **TIMER 捕获与 GPIOTE 事件｜中断优先级与并发**：RTC0_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **TIMER 捕获与 GPIOTE 事件 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF5340；west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） 是「TIMER 捕获与 GPIOTE 事件」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · TIMER 捕获与 GPIOTE 事件**：使用 west --version、west build -b nrf5340dk/nrf5340/cpuapp -p 或调试器读回 GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 与外设状态寄存器；结合 P0.11–P0.16（GPIOTE/普通 IO） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性复核（TIMER 捕获与 GPIOTE 事件）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOTE0/1 CONFIG[n]（应用核） 等目标寄存器逐项复验。
+11. **迁移与兼容性复核（TIMER 捕获与 GPIOTE 事件）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOTE0/1 CONFIG[n]（应用核） 等目标寄存器逐项复验。
 12. **TIMER 捕获与 GPIOTE 事件｜来源与边界说明**：核验日期 2026-12-16；依据 Nordic nRF5340 Errata 与 PCN（2026-12 核验） 与 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 Audio DK · R02-007
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 Audio DK · 
  * 主题: TIMER 捕获与 GPIOTE 事件 | 焦点: GPIO_PIN_CNF[n]（DIR/INPUT/PULL） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -79,35 +77,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-围绕 nRF5340 的「TIMER 捕获与 GPIOTE 事件」，先在实板或仿真中复验 GPIO_PIN_CNF[n]（DIR/INPUT/PULL），再对照 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF5340 的「TIMER 捕获与 GPIOTE 事件」，先在实板或仿真中复验 GPIO_PIN_CNF[n]（DIR/INPUT/PULL），再对照 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开）。
 - DPPIC 通道未使能导致事件不触发任务。
 - TrustZone 非安全代码访问安全外设触发 SecureFault。
-- 复现边界：R02-007 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「TIMER 捕获与 GPIOTE 事件」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（nRF5340 Audio DK）：围绕「TIMER 捕获与 GPIOTE 事件」在 GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 上搭建最小测试，记录 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 的输出，并比对 `GPIO_PIN_CNF[n]（DIR/INPUT/PULL）` 的读回值。
-- 任务 B：以 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 作交叉比对，对照 `DPPIC_CHEN` 与 `CLOCK_IRQn` 比对周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 作交叉比对，对照 `DPPIC_CHEN` 与 `CLOCK_IRQn` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NO_MEM（GPIOTE/DPPIC 通道耗尽）」边界场景，按本页定位步骤排查并用 `west build -b nrf5340dk/nrf5340/cpuapp -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF5340 Audio DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 nRF5340 Audio DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | nRF5340 | nRF5340 Audio DK
+#  复核命令单 | nRF5340 | nRF5340 Audio DK
 # 主题: TIMER 捕获与 GPIOTE 事件 | 焦点: GPIO_PIN_CNF[n]（DIR/INPUT/PULL）
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --recover --family NRF53
 nrfutil device list
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-nrf53-periph-008.md)
+- [相关速查表：（同系列同表型）](./r02-nrf53-periph-008.md)
+
+---
+
+**上一篇**：[nRF5340 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置（nRF5340](./r02-nrf53-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 外设/寄存器速查表：ADC/比较器触发与采样寄存器（nRF5340 Dongle](./r02-nrf53-periph-008.md)

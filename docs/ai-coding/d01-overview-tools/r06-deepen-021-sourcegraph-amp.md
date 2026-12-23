@@ -1,12 +1,10 @@
 ---
 title: "深化：Sourcegraph Amp 的测试门禁、失败回退与许可核验"
-description: "Sourcegraph Amp 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "sourcegraph-amp", "deepen"]
+description: "Sourcegraph Amp 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-021-sourcegraph-amp.md"
 fact_card: true
 official_page: "https://ampcode.com/manual"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Sourcegraph Amp 的测试门禁、失败回退与许可核验
+# Sourcegraph Amp 的测试门禁、失败回退与许可核验
 
-验收 uzin92：样本 31 条、频率 691 kHz、校验 0x21FA、重试 5 轮。 记录 uzin92：电流 597 mA；总线 CAN；阈值 75 %；功率 349 mW；偏移 0x4929；校验 0x92DB；主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验。 记录 uzin92：阈值 59 %，频率 112 kHz，样本 56 组，总线 I2C，时钟 145 MHz，步长 48 KB。
+验收 uzin92：样本 31 条、频率 691 kHz、校验 0x21FA、重试 5 轮。记录 uzin92：电流 597 mA；总线 CAN；阈值 75 %；功率 349 mW；偏移 0x4929；校验 0x92DB；主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验。记录 uzin92：阈值 59 %，频率 112 kHz，样本 56 组，总线 I2C，时钟 145 MHz，步长 48 KB。
 
 ## 适用范围与核验口径（ykxvkc）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 uzin92：超时 474 ms，温度 82 °C，掩码 0x63C1，重试 7 次，频率 49 kHz，时钟 224 MHz。 跟踪 uzin92：温度 71 °C；接口 CAN；步长 18 B；样本 114 组；电流 363 mA。 记录 uzin92：掩码 0x04AF、频率 57 kHz、温度 23 °C、偏移 0xC6CE。
+示例 uzin92：超时 474 ms，温度 82 °C，掩码 0x63C1，重试 7 次，频率 49 kHz，时钟 224 MHz。跟踪 uzin92：温度 71 °C；接口 CAN；步长 18 B；样本 114 组；电流 363 mA。记录 uzin92：掩码 0x04AF、频率 57 kHz、温度 23 °C、偏移 0xC6CE。
 
 ## 核心要点（8 条）（ykxvkc）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（GPIO / 48 ms / 核验日期：2026-12-17）（D01-deepen-021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（GPIO / 48 ms / 核验日期：2026-12-17）（D01-deepen-021）
 2. 非交互调用可用于 CI 与批量修复：`amp run --non-interactive --timeout 77`，需设置最大轮数与超时避免失控（PWM / 55 ms / 核验日期：2026-12-17）（D01-deepen-021）
 3. 配置文件位置为 amp 配置，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 62 ms / 核验日期：2026-12-17）（D01-deepen-021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 69 ms / 核验日期：2026-12-17）（D01-deepen-021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（SPI / 76 ms / 核验日期：2026-12-17）（D01-deepen-021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 83 ms / 核验日期：2026-12-17）（D01-deepen-021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（SPI / 76 ms / 核验日期：2026-12-17）（D01-deepen-021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 83 ms / 核验日期：2026-12-17）（D01-deepen-021）
 7. 自动化测试任务将输入上下文控制在 20000 tokens 内，输出保留 20% 余量并记录费用口径（UART / 90 ms / 核验日期：2026-12-17）（D01-deepen-021）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（GPIO / 97 ms / 核验日期：2026-12-17）（D01-deepen-021）
 
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-021） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-021） |
 
-记录 uzin92：总线 GPIO，步长 58 KB，样本 103 份，阈值 63 %。 记录 uzin92：步长 61 KB、电压 2.1 V、时钟 35 MHz、超时 595 ms、重试 8 轮、总线 I2C。 基线 uzin92：阈值 76 %、步长 27 KB、掩码 0x63C1、样本 104 份。
+记录 uzin92：总线 GPIO，步长 58 KB，样本 103 份，阈值 63 %。记录 uzin92：步长 61 KB、电压 2.1 V、时钟 35 MHz、超时 595 ms、重试 8 轮、总线 I2C。基线 uzin92：阈值 76 %、步长 27 KB、掩码 0x63C1、样本 104 份。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D01-deepen-021）
@@ -122,7 +120,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（ykxvkc）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D01-deepen-021）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D01-deepen-021）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D01-deepen-021）
 - [ ] 已确认非交互命令 `amp run --non-interactive --timeout 77` 的最大轮数与超时设置（D01-deepen-021）
 - [ ] 已在只读沙箱中运行 `amp --version` 并保存退出码（D01-deepen-021）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D01-deepen-021）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C034 / 112 MHz / 62 ms / 3.1 V / 74% / 116 KB / R06-D01 / E0954 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C034 / 112 MHz / 62 ms / 3.1 V / 74% / 116 KB / E0954 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ykxvkc）
 
-样例 uzin92：阈值 72 %，温度 91 °C，超时 430 ms，功率 714 mW，电流 855 mA。 验收 uzin92：功率 900 mW、总线 UART、样本 71 组、偏移 0xC6CE、频率 632 kHz、掩码 0x24FE。 配置 uzin92：频率 397 kHz；超时 231 ms；接口 UART；样本 86 份；命令 amp --version。
+样例 uzin92：阈值 72 %，温度 91 °C，超时 430 ms，功率 714 mW，电流 855 mA。验收 uzin92：功率 900 mW、总线 UART、样本 71 组、偏移 0xC6CE、频率 632 kHz、掩码 0x24FE。配置 uzin92：频率 397 kHz；超时 231 ms；接口 UART；样本 86 份；命令 amp --version。
 
-样例 uzin92：功率 604 mW，重试 5 次，阈值 60 %，样本 117 组，校验 0xF66C，温度 28 °C。 核对 uzin92：校验 0xD767，偏移 0xC4C3，时钟 65 MHz，重试 5 轮，总线 DMA。 复核 uzin92：功率 798 mW、总线 PWM、时钟 153 MHz、温度 55 °C。
+样例 uzin92：功率 604 mW，重试 5 次，阈值 60 %，样本 117 组，校验 0xF66C，温度 28 °C。核对 uzin92：校验 0xD767，偏移 0xC4C3，时钟 65 MHz，重试 5 轮，总线 DMA。复核 uzin92：功率 798 mW、总线 PWM、时钟 153 MHz、温度 55 °C。
 
-验收 uzin92：偏移 0xCEF4，时钟 75 MHz，样本 69 组，接口 UART。 对照 uzin92：温度 44 °C、电压 2.5 V、偏移 0x2800、样本 112 份、功率 325 mW、掩码 0x24FE。 归档 uzin92：校验 0xD767，温度 56 °C，样本 75 组，频率 118 kHz，步长 6 KB，时钟 101 MHz。 示例 uzin92：样本 90 组；偏移 0xC4C3；重试 5 次；总线 DMA；电流 209 mA。 核对 uzin92：温度 75 °C；频率 293 kHz；总线 CAN；阈值 91 %。
+验收 uzin92：偏移 0xCEF4，时钟 75 MHz，样本 69 组，接口 UART。对照 uzin92：温度 44 °C、电压 2.5 V、偏移 0x2800、样本 112 份、功率 325 mW、掩码 0x24FE。归档 uzin92：校验 0xD767，温度 56 °C，样本 75 组，频率 118 kHz，步长 6 KB，时钟 101 MHz。示例 uzin92：样本 90 组；偏移 0xC4C3；重试 5 次；总线 DMA；电流 209 mA。核对 uzin92：温度 75 °C；频率 293 kHz；总线 CAN；阈值 91 %。
 
 ## 关联阅读（ykxvkc）
 
-- R06 基础页：[r06-021-sourcegraph-amp.md](r06-021-sourcegraph-amp.md)
-- 同模块 R06 关联页（D01-new-006）：[r06-006-windsurf.md](r06-006-windsurf.md)
+- 基础页：[r06-021-sourcegraph-amp.md](r06-021-sourcegraph-amp.md)
+- 同模块关联页（D01-new-006）：[r06-006-windsurf.md](r06-006-windsurf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 onx32：样本 82 条，阈值 61%，超时 154 ms，校验 0x0D18，I2C 总线 23 MHz，主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 onx32：样本 76 条，阈值 94%，超时 382 ms，校验 0x02CB，GPIO 总线 218 MHz，主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 onx32：样本 93 条，阈值 93%，超时 495 ms，校验 0x0C17，CAN 总线 214 MHz，主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 onx32：样本 82 条，阈值 61%，超时 154 ms，校验 0x0D18，I2C 总线 23 MHz，主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 onx32：样本 76 条，阈值 94%，超时 382 ms，校验 0x02CB，GPIO 总线 218 MHz，主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 onx32：样本 93 条，阈值 93%，超时 495 ms，校验 0x0C17，CAN 总线 214 MHz，主题 Sourcegraph Amp 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ykxvkc）
 
-样例 uzin92：校验 0xD767，时钟 28 MHz，重试 7 轮，总线 SPI。 对照 uzin92：电流 607 mA、掩码 0x4D48、偏移 0x2800、超时 421 ms、重试 6 轮。 复核 uzin92：偏移 0xCEF4；重试 1 轮；校验 0x21FA；频率 79 kHz；样本 57 组；时钟 122 MHz。 记录 uzin92：总线 SPI；频率 401 kHz；温度 56 °C；校验 0xB54C；步长 12 KB。 提醒 uzin92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 uzin92：记录 D01-deepen-021 的主题为「Sourcegraph Amp 的测试门禁、失败回退与许可核验」，命令 amp --version 的退出码与原始输出需一并归档。
+样例 uzin92：校验 0xD767，时钟 28 MHz，重试 7 轮，总线 SPI。对照 uzin92：电流 607 mA、掩码 0x4D48、偏移 0x2800、超时 421 ms、重试 6 轮。复核 uzin92：偏移 0xCEF4；重试 1 轮；校验 0x21FA；频率 79 kHz；样本 57 组；时钟 122 MHz。记录 uzin92：总线 SPI；频率 401 kHz；温度 56 °C；校验 0xB54C；步长 12 KB。提醒 uzin92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 uzin92：记录 D01-deepen-021 的主题为「Sourcegraph Amp 的测试门禁、失败回退与许可核验」，命令 amp --version 的退出码与原始输出需一并归档。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Tabnine 的测试门禁、失败回退与许可核验](./r06-deepen-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Claude Code 的代码审查、审计与核验边界](./r07-001-claude.md)

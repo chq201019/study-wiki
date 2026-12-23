@@ -1,6 +1,6 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：外置 EEPROM 页写与写周期（ESP32-S3 ↔ STM32F4 · R07-002）"
-description: "ESP32-S3 ↔ STM32F4 引脚映射速查表：外置 EEPROM 页写与写周期；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、双平台对照表与存储差异表、双侧代码、易错边界与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：外置 EEPROM 页写与写周期（ESP32-S3 ↔ STM32F4）"
+description: "ESP32-S3 ↔ STM32F4 引脚映射速查表：外置 EEPROM 页写与写周期；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、双平台对照表与存储差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-pin"
   - "topic/eeprom"
   - "eeprom"
-  - "round/r07"
   - "flash"
   - "ota"
   - "partition"
@@ -17,10 +16,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-pin"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "ESP32-S3 (ESP32-S3-WROOM-1 N16R8) ↔ STM32F4 (STM32F407VGT6) / R07 跨平台"
+applies_to: "ESP32-S3 (ESP32-S3-WROOM-1 N16R8) ↔ STM32F4 (STM32F407VGT6) / 跨平台"
 sources:
   - "Espressif ESP32-S3 Technical Reference Manual v1.7（SPI Flash/SPI 控制器/eFuse）"
   - "STM32F4 Reference Manual（FLASH/QSPI/SDMMC 章节，2026-12 核验）"
@@ -28,37 +26,37 @@ sources:
   - "STM32CubeF4 HAL/LL Flash 驱动文档（HAL_FLASHEx_Erase / HAL_FLASH_Program）"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：外置 EEPROM 页写与写周期（ESP32-S3 ↔ STM32F4 · R07-002）
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：外置 EEPROM 页写与写周期（ESP32-S3 ↔ STM32F4）
 
-> **适用型号/版本**：ESP32-S3 ↔ STM32F4（代表：ESP32-S3 ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-002 ｜ **本页**：R07-002-cross-pin-pinout-eeprom
+> **适用型号/版本**：ESP32-S3 ↔ STM32F4（代表：ESP32-S3 ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32-S3 ↔ STM32F4（本页 R07-002-cross-pin-pinout-eeprom）
-- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / Cortex-M4F 84–180 MHz（F407 168 MHz）（本页 R07-002-cross-pin-pinout-eeprom）
-- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / 128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x（本页 R07-002-cross-pin-pinout-eeprom）
-- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册（本页 R07-002-cross-pin-pinout-eeprom）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：外置 EEPROM 页写与写周期（本页 R07-002-cross-pin-pinout-eeprom）
-- 能力口径 A：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选（本页 R07-002-cross-pin-pinout-eeprom）
-- 能力口径 B：无片内 EEPROM；EEPROM 模拟（AN4894 双扇区 + CRC/序列号）或外置 AT24C256（本页 R07-002-cross-pin-pinout-eeprom）
-- 表型/平台组：引脚映射（cross-platform / cross-pin）（本页 R07-002-cross-pin-pinout-eeprom）
-- 核验日期：2026-12-17（本页 R07-002-cross-pin-pinout-eeprom）
-- 本页编号：R07-002-cross-pin-pinout-eeprom
+- 适用型号：ESP32-S3 ↔ STM32F4（本页）
+- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / Cortex-M4F 84–180 MHz（F407 168 MHz）（本页）
+- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / 128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x（本页）
+- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：外置 EEPROM 页写与写周期（本页）
+- 能力口径 A：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选（本页）
+- 能力口径 B：无片内 EEPROM；EEPROM 模拟（AN4894 双扇区 + CRC/序列号）或外置 AT24C256（本页）
+- 表型/平台组：引脚映射（cross-platform / cross-pin）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「外置 EEPROM 页写与写周期」，本表对照 ESP32-S3 与 STM32F4 的 EEPROM/NVS 设定存储 差异：ESP32-S3 侧重 NVS 键值分区（默认 0x9000 起）存设定、Wi-Fi 与校准，STM32F4 侧重 EEPROM/设定存储：无片内 EEPROM；首先锁定焦点 EFUSE_BLK3_RDATA（用户 eFuse 位） 与 备份寄存器 RTC_BKPxR（按系列）（本表 R07-002-cross-pin-pinout-eeprom）。
-2. ESP32-S3（ESP32-S3 ↔ STM32F4）的 Flash 画像：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；STM32F4 的 Flash 画像：外接存储：无 QSPI，SPI1/2/3/4/5 外接 SPI NOR，SDIO 4-bit（PC8–PC12/PD2）；两侧页扇区、擦除命令与写保护策略不可直接照搬（本表 R07-002-cross-pin-pinout-eeprom）。
-3. Flash 读写对照：ESP32-S3 采用 esp_flash_erase_region() 并关注 E (log) flash_parts: partition 0 invalid: no bootable app partitions；STM32F4 采用 HAL_FLASH_OB_Launch() 并关注 HAL_FLASH_ERROR_RD（读保护错误）；对照两侧寄存器与状态位回读（本篇 R07-002-cross-pin-pinout-eeprom）。
-4. EEPROM/设置存储对照：ESP32-S3 为 NVS 键值分区（默认 0x9000 起）存设置、Wi-Fi 与校准；STM32F4 为 EEPROM/设置存储：无片内 EEPROM；查验写入周期、掉电双备份与 CRC 校验（本表 R07-002-cross-pin-pinout-eeprom） 复现向量：偏移 0x0AF000，长度 0x4000，标签 F69A5B。（本页 R07-002-cross-pin-pinout-eeprom）。
-5. OTA/升级对照：ESP32-S3 为 双 OTA 槽 ota_0/ota_1 + otadata；STM32F4 为 OTA/IAP：IAP/USB DFU（BOOT0=1）/自制 Bootloader；迁移时保留回滚槽并复验校验和与启动标志（本篇 R07-002-cross-pin-pinout-eeprom）。
-6. 分区表/布局对照：ESP32-S3 为 分区表 0x8000，bootloader 0x0（S3 从 0 开始）；STM32F4 为 参数放独立扇区并做 CRC 双份；逐项对齐偏移、标签与镜像大小（本篇 R07-002-cross-pin-pinout-eeprom）。
-7. 文件系统对照：ESP32-S3 为 LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；STM32F4 为 文件系统：外置 SPI Flash/SD 卡用 LittleFS/FATFS（FatFs R0.15）；挂载点、块大小与掉电一致性测试需重跑（本篇 R07-002-cross-pin-pinout-eeprom） 复现向量：校验 CRC16 0x8E84，模式字 0x9B8D504A。（本页 R07-002-cross-pin-pinout-eeprom）。
-8. 寄存器与状态回读：ESP32-S3 首先查 nvs::Page 页头（32 B），STM32F4 首先查 FLASH_OPTCR/OPTCR1（RDP、扇区 WRP、PCROP、BORLEVEL）；对照 nvs_commit() 与 memcpy() 读回设定 + CRC32 校验 的返回值（本表 R07-002-cross-pin-pinout-eeprom） 复现向量：配置地址 0x2904，重试 2 次。（本页 R07-002-cross-pin-pinout-eeprom）。
-9. 可复现命令对照：ESP32-S3 执行 `idf.py -p /dev/ttyUSB0 flash monitor`；STM32F4 执行 `STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v`；留存两侧输出与版本号（本表 R07-002-cross-pin-pinout-eeprom）。
-10. 错误码对照：ESP32-S3 关注 ESP_ERR_NVS_NOT_FOUND；STM32F4 关注 HAL_FLASH_ERROR_WRP（设置页写保护）；优先断电测电平/接线，再按日志或寄存器定位（本表 R07-002-cross-pin-pinout-eeprom） 复现向量：超时 833 ms，块大小 1024 B，标签 F69A5B。（本页 R07-002-cross-pin-pinout-eeprom）。
-11. 接线与引脚对照：ESP32-S3 复核 GPIO19/GPIO20（USB D-/D+）；STM32F4 复核 3V3/GND（SPI Flash/SD 卡 3.3V 供电与去耦）；注意电平、上拉与共地差异（本篇 R07-002-cross-pin-pinout-eeprom）。
-12. 验收：在 STM32F4 侧按「外置 EEPROM 页写与写周期」完成 Flash/EEPROM/OTA/分区表/文件系统 最小用例，并与 ESP32-S3 实测对比，记下 ESP32-S3 Technical Reference Manual v1.7 版本与波形/日志（本表 R07-002-cross-pin-pinout-eeprom）。
+1. 围绕「外置 EEPROM 页写与写周期」，本表对照 ESP32-S3 与 STM32F4 的 EEPROM/NVS 设定存储差异：ESP32-S3 侧重 NVS 键值分区（默认 0x9000 起）存设定、Wi-Fi 与校准，STM32F4 侧重 EEPROM/设定存储：无片内 EEPROM；首先锁定焦点 EFUSE_BLK3_RDATA（用户 eFuse 位） 与备份寄存器 RTC_BKPxR（按系列）（本表）。
+2. ESP32-S3（ESP32-S3 ↔ STM32F4）的 Flash 画像：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；STM32F4 的 Flash 画像：外接存储：无 QSPI，SPI1/2/3/4/5 外接 SPI NOR，SDIO 4-bit（PC8–PC12/PD2）；两侧页扇区、擦除命令与写保护策略不可直接照搬（本表）。
+3. Flash 读写对照：ESP32-S3 采用 esp_flash_erase_region 并关注 E (log) flash_parts: partition 0 invalid: no bootable app partitions；STM32F4 采用 HAL_FLASH_OB_Launch 并关注 HAL_FLASH_ERROR_RD（读保护错误）；对照两侧寄存器与状态位回读（本篇）。
+4. EEPROM/设置存储对照：ESP32-S3 为 NVS 键值分区（默认 0x9000 起）存设置、Wi-Fi 与校准；STM32F4 为 EEPROM/设置存储：无片内 EEPROM；查验写入周期、掉电双备份与 CRC 校验（本表） 复现向量：偏移 0x0AF000，长度 0x4000，标签 F69A5B。（本页）。
+5. OTA/升级对照：ESP32-S3 为双 OTA 槽 ota_0/ota_1 + otadata；STM32F4 为 OTA/IAP：IAP/USB DFU（BOOT0=1）/自制 Bootloader；迁移时保留回滚槽并复验校验和与启动标志（本篇）。
+6. 分区表/布局对照：ESP32-S3 为分区表 0x8000，bootloader 0x0（S3 从 0 开始）；STM32F4 为参数放独立扇区并做 CRC 双份；逐项对齐偏移、标签与镜像大小（本篇）。
+7. 文件系统对照：ESP32-S3 为 LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；STM32F4 为文件系统：外置 SPI Flash/SD 卡用 LittleFS/FATFS（FatFs R0.15）；挂载点、块大小与掉电一致性测试需重跑（本篇） 复现向量：校验 CRC16 0x8E84，模式字 0x9B8D504A。（本页）。
+8. 寄存器与状态回读：ESP32-S3 首先查 nvs::Page 页头（32 B），STM32F4 首先查 FLASH_OPTCR/OPTCR1（RDP、扇区 WRP、PCROP、BORLEVEL）；对照 nvs_commit 与 memcpy 读回设定 + CRC32 校验的返回值（本表） 复现向量：配置地址 0x2904，重试 2 次。（本页）。
+9. 可复现命令对照：ESP32-S3 执行 `idf.py -p /dev/ttyUSB0 flash monitor`；STM32F4 执行 `STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v`；留存两侧输出与版本号（本表）。
+10. 错误码对照：ESP32-S3 关注 ESP_ERR_NVS_NOT_FOUND；STM32F4 关注 HAL_FLASH_ERROR_WRP（设置页写保护）；优先断电测电平/接线，再按日志或寄存器定位（本表） 复现向量：超时 833 ms，块大小 1024 B，标签 F69A5B。（本页）。
+11. 接线与引脚对照：ESP32-S3 复核 GPIO19/GPIO20（USB D-/D+）；STM32F4 复核 3V3/GND（SPI Flash/SD 卡 3.3V 供电与去耦）；注意电平、上拉与共地差异（本篇）。
+12. 验收：在 STM32F4 侧按「外置 EEPROM 页写与写周期」完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，并与 ESP32-S3 实测对比，记下 ESP32-S3 Technical Reference Manual v1.7 版本与波形/日志（本表）。
 
 ## 对照表
 
@@ -74,18 +72,18 @@ sources:
 
 | 存储主题维度 | ESP32-S3 事实 | STM32F4 事实 | 差异与验证动作 |
 | --- | --- | --- | --- |
-| Flash 读写与擦除 | ESP32-S3：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页 | STM32F4：内部 Flash：512 KB–2 MB（F405/407/411/429；2 MB 型号双 Bank）；页/扇区：512 KB：16 KB×4+64 KB×1+128 KB×3；1 MB：16 KB×4+64 KB×1+128 KB×7；2 MB 双 Bank 各 1 MB；擦除粒度：按扇区擦除（SER）或整片/整 Bank 擦除；擦除时间：扇区擦除按大小约 0.5–4 s 级（查 DS 表，受温度/电压影响）；外接存储：无 QSPI，SPI1/2/3/4/5 外接 SPI NOR，SDIO 4-bit（PC8–PC12/PD2） | 把页/扇区大小、擦除命令与写保护策略迁移到目标侧并回读验证（外置 EEPROM 页写与写周期，R07-002） |
-| EEPROM/FRAM/NVS 配置 | ESP32-S3：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选 | STM32F4：无片内 EEPROM；EEPROM 模拟（AN4894 双扇区 + CRC/序列号）或外置 AT24C256 | 核对配置存储介质、写周期与掉电双备份方案（外置 EEPROM 页写与写周期，R07-002） |
-| OTA/DFU/IAP 升级 | ESP32-S3：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入、回滚与签名校验；N16R8 模组需保证 OTA 分区不超过 16 MB Flash 规划 | STM32F4：IAP/USB DFU（BOOT0=1）/自制 Bootloader；2 MB 双 Bank 可用 Bank 交换或 A/B 双区 | 对照升级通道、镜像校验与回滚槽位，先跑一次失败回滚（外置 EEPROM 页写与写周期，R07-002） |
-| 分区表与启动布局 | ESP32-S3：分区表 0x8000，bootloader 0x0（S3 从 0 开始）；NVS 0x9000/0x6000、应用 0x10000 起；Octal PSRAM 模组避免把 GPIO33–37 分配给外部存储 | STM32F4：应用 0x08000000 起，2 MB 双 Bank 第二 Bank 0x08100000；参数放独立扇区并做 CRC 双份 | 重排分区偏移/标签/大小并同步链接脚本与烧录脚本（外置 EEPROM 页写与写周期，R07-002） |
-| 文件系统与掉电一致性 | ESP32-S3：LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载 /littlefs、/sdcard | STM32F4：外置 SPI Flash/SD 卡用 LittleFS/FATFS（FatFs R0.15）；片内 EEPROM 模拟键值 | 确认文件系统类型、挂载点与 fsync+rename 掉电测试（外置 EEPROM 页写与写周期，R07-002） |
+| Flash 读写与擦除 | ESP32-S3：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页 | STM32F4：内部 Flash：512 KB–2 MB（F405/407/411/429；2 MB 型号双 Bank）；页/扇区：512 KB：16 KB×4+64 KB×1+128 KB×3；1 MB：16 KB×4+64 KB×1+128 KB×7；2 MB 双 Bank 各 1 MB；擦除粒度：按扇区擦除（SER）或整片/整 Bank 擦除；擦除时间：扇区擦除按大小约 0.5–4 s 级（查 DS 表，受温度/电压影响）；外接存储：无 QSPI，SPI1/2/3/4/5 外接 SPI NOR，SDIO 4-bit（PC8–PC12/PD2） | 把页/扇区大小、擦除命令与写保护策略迁移到目标侧并回读验证（外置 EEPROM 页写与写周期） |
+| EEPROM/FRAM/NVS 配置 | ESP32-S3：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选 | STM32F4：无片内 EEPROM；EEPROM 模拟（AN4894 双扇区 + CRC/序列号）或外置 AT24C256 | 核对配置存储介质、写周期与掉电双备份方案（外置 EEPROM 页写与写周期） |
+| OTA/DFU/IAP 升级 | ESP32-S3：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入、回滚与签名校验；N16R8 模组需保证 OTA 分区不超过 16 MB Flash 规划 | STM32F4：IAP/USB DFU（BOOT0=1）/自制 Bootloader；2 MB 双 Bank 可用 Bank 交换或 A/B 双区 | 对照升级通道、镜像校验与回滚槽位，先跑一次失败回滚（外置 EEPROM 页写与写周期） |
+| 分区表与启动布局 | ESP32-S3：分区表 0x8000，bootloader 0x0（S3 从 0 开始）；NVS 0x9000/0x6000、应用 0x10000 起；Octal PSRAM 模组避免把 GPIO33–37 分配给外部存储 | STM32F4：应用 0x08000000 起，2 MB 双 Bank 第二 Bank 0x08100000；参数放独立扇区并做 CRC 双份 | 重排分区偏移/标签/大小并同步链接脚本与烧录脚本（外置 EEPROM 页写与写周期） |
+| 文件系统与掉电一致性 | ESP32-S3：LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载 /littlefs、/sdcard | STM32F4：外置 SPI Flash/SD 卡用 LittleFS/FATFS（FatFs R0.15）；片内 EEPROM 模拟键值 | 确认文件系统类型、挂载点与 fsync+rename 掉电测试（外置 EEPROM 页写与写周期） |
 
 ## 命令 / 代码片段
 
 ### ESP32-S3 侧片段
 
 ```c
-/* R07-002-esp32-s3-pinout-eeprom | 外置 EEPROM 页写与写周期 */
+/*  | 外置 EEPROM 页写与写周期 */
 #include "nvs_flash.h"
 void r07_nvs_write(void) {
   nvs_handle_t h;
@@ -101,17 +99,17 @@ void r07_nvs_write(void) {
 ### ESP32-S3 侧片段
 
 ```bash
-# R07-002 | ESP32-S3 | eeprom | 外置 EEPROM 页写与写周期
+#  | ESP32-S3 | eeprom | 外置 EEPROM 页写与写周期
 idf.py -p /dev/ttyUSB0 flash monitor
 idf.py partition-table
-echo "R07-002 verify done"
+echo " verify done"
 
 ```
 
 ### STM32F4 侧片段
 
 ```c
-/* R07-002-stm32-f4-pinout-eeprom | 外置 EEPROM 页写与写周期 */
+/*  | 外置 EEPROM 页写与写周期 */
 #include "stm32f4xx_hal.h"
 void r07_cfg_write(void) {
   uint32_t cfg = 0x0002U;
@@ -125,53 +123,53 @@ void r07_cfg_write(void) {
 ### STM32F4 侧片段
 
 ```bash
-# R07-002 | STM32F4 | eeprom | 外置 EEPROM 页写与写周期
+#  | STM32F4 | eeprom | 外置 EEPROM 页写与写周期
 STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v
 STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin
-echo "R07-002 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-围绕 ESP32-S3 ↔ STM32F4 的「外置 EEPROM 页写与写周期」，首先在实板或仿真中测试 PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉），再对照 HAL_FLASH_Lock() 与下方表格完成 Flash、EEPROM、OTA、分区表与文件系统复核（本表 R07-002-cross-pin-pinout-eeprom）。 本页为跨平台对照，涉及 ESP32-S3 与 STM32F4；迁移前首先比较两侧 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与电平，再按 5 步测试；推荐首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R07-002 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号 R07-002-cross-pin-pinout-eeprom）。
+围绕 ESP32-S3 ↔ STM32F4 的「外置 EEPROM 页写与写周期」，首先在实板或仿真中测试 PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉），再对照 HAL_FLASH_Lock 与下方表格完成 Flash、EEPROM、OTA、分区表与文件系统复核（本表）。本页为跨平台对照，涉及 ESP32-S3 与 STM32F4；迁移前首先比较两侧 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与电平，再按 5 步测试；推荐首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 读回校验不一致（重试）（本篇 R07-002-cross-pin-pinout-eeprom 观察项）
-- HAL_FLASH_ERROR_WRP（设置页写保护）（本篇 R07-002-cross-pin-pinout-eeprom 观察项）
-- 模拟页写一半掉电（需双备份 + CRC）（本篇 R07-002-cross-pin-pinout-eeprom 观察项）
-- 复现边界：R07-002 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本篇 R07-002-cross-pin-pinout-eeprom）
-- 版本边界：R07-002-cross-pin-pinout-eeprom 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R07-002-cross-pin-pinout-eeprom）
+- 读回校验不一致（重试）（本篇观察项）
+- HAL_FLASH_ERROR_WRP（设置页写保护）（本篇观察项）
+- 模拟页写一半掉电（需双备份 + CRC）（本篇观察项）
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32-S3 与 STM32F4；迁移前先比较两侧 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与电平，再按 5 步验证；本页 R07-002-cross-pin-pinout-eeprom 先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
+- 本表为跨平台对照，涉及 ESP32-S3 与 STM32F4；迁移前先比较两侧 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与电平，再按 5 步验证；本页先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
 
 ## 从 ESP32-S3 平台迁到 STM32F4 平台（5 步）
 
-- 步骤 1（引脚/调试/电平/供电）：核对 ESP32-S3 与 STM32F4 的引脚/调试接口/电平/供电，建立引脚对照表，标出 PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉） 与 HAL_FLASH_Lock() 的目标接口差异（R07-002-cross-pin-pinout-eeprom）。
-- 步骤 2（存储控制器/寄存器/写保护）：把源侧 备份寄存器 RTC_BKPxR（按系列） 改写为目标侧对应寄存器，重排页/扇区参数、分区偏移与写保护，并回读验证（R07-002-cross-pin-pinout-eeprom）。
-- 步骤 3（Flash/EEPROM/OTA API 与命令）：把源侧 HAL_FLASH_Lock() 改写为目标侧 memcpy() 读回配置 + CRC32 校验，重写擦写/升级/挂载流程与错误恢复（R07-002-cross-pin-pinout-eeprom）。
-- 步骤 4（工具链/实测/定位）：按目标侧 `STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v` 构建/烧录/挂载，用串口日志/逻辑分析仪/示波器验证擦写、升级与掉电恢复（R07-002-cross-pin-pinout-eeprom）。
-- 步骤 5（回归验收）：依次验证 Flash 擦写校验、EEPROM 配置回读、OTA 失败回滚、分区边界与文件系统掉电一致性，记录 STM32F4 版本、实测数据与遗留差异（R07-002-cross-pin-pinout-eeprom）。
+- 步骤 1（引脚/调试/电平/供电）：核对 ESP32-S3 与 STM32F4 的引脚/调试接口/电平/供电，建立引脚对照表，标出 PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉） 与 HAL_FLASH_Lock 的目标接口差异。
+- 步骤 2（存储控制器/寄存器/写保护）：把源侧备份寄存器 RTC_BKPxR（按系列） 改写为目标侧对应寄存器，重排页/扇区参数、分区偏移与写保护，并回读验证。
+- 步骤 3（Flash/EEPROM/OTA API 与命令）：把源侧 HAL_FLASH_Lock 改写为目标侧 memcpy 读回配置 + CRC32 校验，重写擦写/升级/挂载流程与错误恢复。
+- 步骤 4（工具链/实测/定位）：按目标侧 `STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v` 构建/烧录/挂载，用串口日志/逻辑分析仪/示波器验证擦写、升级与掉电恢复。
+- 步骤 5（回归验收）：依次验证 Flash 擦写校验、EEPROM 配置回读、OTA 失败回滚、分区边界与文件系统掉电一致性，记录 STM32F4 版本、实测数据与遗留差异。
 
-## R07 存储实作任务单（R07-002）
+## 存储实作任务单
 
-- 任务 A（ESP32-S3 ↔ STM32F4）：围绕「外置 EEPROM 页写与写周期」在 PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉） 上搭建最小测试，记下 `STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin` 的输出，并回读 `FLASH_KEYR/OPTKEYR`（R07-002-cross-pin-pinout-eeprom）。
-- 任务 B：以 HAL_FLASH_Lock() 作交叉核对，对照 `备份寄存器 RTC_BKPxR（按系列）` 与 `PA11/PA12（USB DM/DP，USB DFU/MSC 烧录，按封装）` 核对电平/上拉/页扇区参数/写保护状态，留存 R07-002 实测数据与日志（R07-002-cross-pin-pinout-eeprom）。
-- 任务 C：构造「模拟页写一半掉电（需双备份 + CRC）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin` 复验，保留修改前后寄存器/日志/波形截图（R07-002-cross-pin-pinout-eeprom）。
-- 验收留存：型号 ESP32-S3 ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜R07-002｜本篇 R07-002-cross-pin-pinout-eeprom｜核验人/日期：______。
+- 任务 A（ESP32-S3 ↔ STM32F4）：围绕「外置 EEPROM 页写与写周期」在 PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉） 上搭建最小测试，记下 `STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin` 的输出，并回读 `FLASH_KEYR/OPTKEYR`。
+- 任务 B：以 HAL_FLASH_Lock 作交叉核对，对照 `备份寄存器 RTC_BKPxR（按系列）` 与 `PA11/PA12（USB DM/DP，USB DFU/MSC 烧录，按封装）` 核对电平/上拉/页扇区参数/写保护状态，留存实测数据与日志。
+- 任务 C：构造「模拟页写一半掉电（需双备份 + CRC）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收留存：型号 ESP32-S3 ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-002 复核命令单 | ESP32-S3 ↔ STM32F4 | ESP32-S3 ↔ STM32F4
+#  复核命令单 | ESP32-S3 ↔ STM32F4 | ESP32-S3 ↔ STM32F4
 # 主题: 外置 EEPROM 页写与写周期 | 域: EEPROM/NVS 配置存储 | 焦点: PB6/PB7（I2C1 SCL/SDA，外接 AT24C EEPROM，4.7k 上拉）
 # 复现向量: off=0x0AF000 len=0x4000 crc=0x8E84 tag=F69A5B
 STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin
 STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v
 STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x400 cfg_dump.bin
 STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v
-echo 'verify R07-002 F69A5B done'
+echo 'verify  F69A5B done'
 ```
 
 ## 存储核对卡与快照
@@ -179,23 +177,23 @@ echo 'verify R07-002 F69A5B done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | ESP32-S3 ↔ STM32F4 | 按 ESP32-S3 Technical Reference Manual v1.7 核对 |
-| 主题焦点 | EEPROM/NVS 配置存储：外置 EEPROM 页写与写周期 | 页编号 R07-002-cross-pin-pinout-eeprom |
+| 主题焦点 | EEPROM/NVS 配置存储：外置 EEPROM 页写与写周期 | 页编号 |
 | 关键寄存器/接口 | 备份寄存器 RTC_BKPxR（按系列） | 读回 FLASH_OPTCR/OPTCR1（RDP、扇区 WRP、PCROP、BORLEVEL） |
-| 关键 API/命令 | HAL_FLASH_Lock() | 对应命令 STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v |
+| 关键 API/命令 | HAL_FLASH_Lock | 对应命令 STM32_Programmer_CLI -c port=SWD -w cfg.bin 0x08000000 -v |
 | 错误码/边界 | 读回校验不一致（重试） | 复核 HAL_FLASH_ERROR_WRP（配置页写保护） |
-| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17（R07-002-cross-pin-pinout-eeprom） |
+| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 外接存储：无 QSPI，SPI1/2/3/4/5 外接 SPI NOR，SDIO 4-bit（PC8–PC12/PD2） | R07-002 快照 1｜R07-002-cross-pin-pinout-eeprom |
-| EEPROM/NVS 配置存储 | EEPROM 模拟（AN4894 双扇区 + CRC/序列号）或外置 AT24C256 | R07-002 快照 2｜R07-002-cross-pin-pinout-eeprom |
-| OTA/DFU/IAP 固件升级 | OTA/IAP：IAP/USB DFU（BOOT0=1）/自制 Bootloader | R07-002 快照 3｜R07-002-cross-pin-pinout-eeprom |
-| 分区表与启动布局 | 2 MB 双 Bank 各 1 MB | R07-002 快照 4｜R07-002-cross-pin-pinout-eeprom |
-| 文件系统与掉电一致性 | 片内 EEPROM 模拟键值 | R07-002 快照 5｜R07-002-cross-pin-pinout-eeprom |
+| Flash 读写与擦除 | 外接存储：无 QSPI，SPI1/2/3/4/5 外接 SPI NOR，SDIO 4-bit（PC8–PC12/PD2） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | EEPROM 模拟（AN4894 双扇区 + CRC/序列号）或外置 AT24C256 | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | OTA/IAP：IAP/USB DFU（BOOT0=1）/自制 Bootloader | 快照 3｜ |
+| 分区表与启动布局 | 2 MB 双 Bank 各 1 MB | 快照 4｜ |
+| 文件系统与掉电一致性 | 片内 EEPROM 模拟键值 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x0AF000 / 0x4000 | 扇区对齐 0x1000（R07-002-cross-pin-pinout-eeprom） | 复现标签 F69A5B-A |
+| Flash 偏移/长度 | 0x0AF000 / 0x4000 | 扇区对齐 0x1000 | 复现标签 F69A5B-A |
 | Flash 校验向量 | CRC16 0x8E84 | 模式字 0x9B8D504A | 复现标签 F69A5B-B |
 | EEPROM/配置地址 | 0x2904 | 写周期/重试 10 ms | 复现标签 F69A5B-C |
 | OTA/槽位参数 | 重试上限 2 次 | 超时 833 ms | 复现标签 F69A5B-D |
@@ -203,11 +201,11 @@ echo 'verify R07-002 F69A5B done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 717d5991fb45d2c4096261aeb0147813061528bddf0289a6a2dc390f1aff6092 | 校验 R07-002-cross-pin-pinout-eeprom 的页面指纹与 R07-002 记录 |
-| 向量指纹 | 4100a8a46483f59a80513fe5a9f76c0d01cd6139120ffc989a06071220723b42 | 校验 R07-002-cross-pin-pinout-eeprom 的向量指纹与 R07-002 记录 |
-| 参数指纹 | 84f881ff5da7fb85c928ceb1cb765504d2d0981c279874afcb70ec9c4fce5bf8 | 校验 R07-002-cross-pin-pinout-eeprom 的参数指纹与 R07-002 记录 |
-| 命令指纹 | ad054c49220a73fc446a26ef592b52a663e304e2318a1720d1817a3cd7b9dbbb | 校验 R07-002-cross-pin-pinout-eeprom 的命令指纹与 R07-002 记录 |
-| 来源指纹 | e7c1e561e07d71e2b51b6d5fa81571763332a0a318e4c40cd133599dd6fedcb5 | 校验 R07-002-cross-pin-pinout-eeprom 的来源指纹与 R07-002 记录 |
+| 页面指纹 | 717d5991fb45d2c4096261aeb0147813061528bddf0289a6a2dc390f1aff6092 | 校验的页面指纹与记录 |
+| 向量指纹 | 4100a8a46483f59a80513fe5a9f76c0d01cd6139120ffc989a06071220723b42 | 校验的向量指纹与记录 |
+| 参数指纹 | 84f881ff5da7fb85c928ceb1cb765504d2d0981c279874afcb70ec9c4fce5bf8 | 校验的参数指纹与记录 |
+| 命令指纹 | ad054c49220a73fc446a26ef592b52a663e304e2318a1720d1817a3cd7b9dbbb | 校验的命令指纹与记录 |
+| 来源指纹 | e7c1e561e07d71e2b51b6d5fa81571763332a0a318e4c40cd133599dd6fedcb5 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -216,7 +214,7 @@ echo 'verify R07-002 F69A5B done'
 - ESP-IDF v5.5.x Programming Guide：Partition Tables / Over-the-Air Updates / NVS / SPIFFS & LittleFS / SPI Flash
 - STM32CubeF4 HAL/LL Flash 驱动文档（HAL_FLASHEx_Erase / HAL_FLASH_Program）
 
-- 口径说明（R07-002-cross-pin-pinout-eeprom）：适用 ESP32-S3 ↔ STM32F4，主题「外置 EEPROM 页写与写周期」，域 EEPROM/NVS 配置存储 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S3 ↔ STM32F4，主题「外置 EEPROM 页写与写周期」，域 EEPROM/NVS 配置存储与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -225,5 +223,9 @@ echo 'verify R07-002 F69A5B done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-003（同系列同表型）](./r07-cross-pin-pinout-003.md)
-- [上一轮同类速查表 R06](./r06-cross-pin-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r07-cross-pin-pinout-003.md)
+- [上一轮同类速查表](./r06-cross-pin-pinout-002.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ ESP32-C3 引脚映射速查表：SPI NOR 读](./r07-cross-pin-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F1 引脚映射速查表：A/B 双分区 OT](./r07-cross-pin-pinout-003.md)

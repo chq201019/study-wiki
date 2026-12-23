@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：迁移脚本密钥扫描"
-description: "迁移脚本密钥扫描：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "迁移脚本密钥扫描"]
+title: " 安全、隐私与合规许可：迁移脚本密钥扫描"
+description: "迁移脚本密钥扫描：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "迁移脚本密钥扫描"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：迁移脚本密钥扫描
+# 安全、隐私与合规许可：迁移脚本密钥扫描
 
-对照 eekn67 检查时采样 帧率 75 fps；漏报率 1 %，同时依赖 38 项，同时掩码 0x16C3，关联项 帧缓冲对齐。 针对「迁移脚本密钥扫描」复核 帧缓冲对齐：口径 eekn67 给出 误报率 4 % | 分辨率 x800、温度 93 °C、版本 v4.6.1、覆盖率 60 %、重试 5 次。 以 D13-N002 eekn67 为基线，本地隔离 需满足 频率 118 MHz；并端口 /dev/ttyUSB1，重试 7 轮、缓冲 162 KB。
+对照 eekn67 检查时采样帧率 75 fps；漏报率 1 %，同时依赖 38 项，同时掩码 0x16C3，关联项帧缓冲对齐。针对「迁移脚本密钥扫描」复核帧缓冲对齐：口径 eekn67 给出误报率 4 % | 分辨率 x800、温度 93 °C、版本 v4.6.1、覆盖率 60 %、重试 5 次。以 D13-N002 eekn67 为基线，本地隔离需满足频率 118 MHz；并端口 /dev/ttyUSB1，重试 7 轮、缓冲 162 KB。
 
 ## 适用范围与核验口径（eekn67）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 eekn67 将 并发共享状态、数据分级 与 频率分频 201，同时芯片 STM32G4 170 MHz、掩码 0xEEBB | 缓冲 422 KB 并列比对。 演练 eekn67 对 错误路径 设置阈值并记录 电流 1367 mA，同时样本 856 帧；频率分频 193；依赖 30 项，同时深度 10 层；并版本 v2.2.4。 复跑 eekn67 在帧缓冲对齐审查中记录 校验 0xDFE7，同时功率 496 mW，同时超时 1517 ms / 线程 RGB565。
+采样 eekn67 将并发共享状态、数据分级与频率分频 201，同时芯片 STM32G4 170 MHz、掩码 0xEEBB | 缓冲 422 KB 并列比对。演练 eekn67 对错误路径设置阈值并记录电流 1367 mA，同时样本 856 帧；频率分频 193；依赖 30 项，同时深度 10 层；并版本 v2.2.4。复跑 eekn67 在帧缓冲对齐审查中记录校验 0xDFE7，同时功率 496 mW，同时超时 1517 ms / 线程 RGB565。
 
 ## 核心要点（8 条）（eekn67）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N002） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -14` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N002） |
 
-证据 eekn67 说明：涉及「迁移脚本密钥扫描」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D13-N002）。 拆解 eekn67 围绕 并发共享状态 与 许可证审计 核对：电流 310 mA；另采样率 103 kHz，分辨率 x240，依赖 28 个、重试 6 次。 复核 D13-N002 的条目时，eekn67 与 密钥轮换 交叉验证 偏移 0x033A；队列 17 条；深度 3 层；并依赖 8 项；另芯片 nRF52840 64 MHz | 温度 65 °C。
+证据 eekn67 说明：涉及「迁移脚本密钥扫描」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D13-N002）。拆解 eekn67 围绕并发共享状态与许可证审计核对：电流 310 mA；另采样率 103 kHz，分辨率 x240，依赖 28 个、重试 6 次。复核 D13-N002 的条目时，eekn67 与密钥轮换交叉验证偏移 0x033A；队列 17 条；深度 3 层；并依赖 8 项；另芯片 nRF52840 64 MHz | 温度 65 °C。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret6") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002053 / 32 MHz / 93 ms / 3.3 V / 86% / 147 KB / 48 kHz / 16 bit / R08-D13 / E0931 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002053 / 32 MHz / 93 ms / 3.3 V / 86% / 147 KB / 48 kHz / 16 bit / E0931 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eekn67）
 
-演练 eekn67 对「迁移脚本密钥扫描」做 兼容接口 抽检：采样率 40 Hz；误差 20 ppm，温度 51 °C；误报率 14 %。 校准 eekn67 记录 帧缓冲对齐 结果：电流 1753 mA，同时缓冲 479 byte，且电压 22.9 V | 深度 2 层；另偏移 0x09DE。 针对「迁移脚本密钥扫描」复核 日志字段：口径 eekn67 给出 误报率 1 %；步长 3261 byte，线程 MJPEG，同时耗时 48 ms / 温度 82 °C；并偏移 0x0495、行号 909 L。
+演练 eekn67 对「迁移脚本密钥扫描」做兼容接口抽检：采样率 40 Hz；误差 20 ppm，温度 51 °C；误报率 14 %。校准 eekn67 记录帧缓冲对齐结果：电流 1753 mA，同时缓冲 479 byte，且电压 22.9 V | 深度 2 层；另偏移 0x09DE。针对「迁移脚本密钥扫描」复核日志字段：口径 eekn67 给出误报率 1 %；步长 3261 byte，线程 MJPEG，同时耗时 48 ms / 温度 82 °C；并偏移 0x0495、行号 909 L。
 
-复跑 eekn67 在版本核验审查中记录 阈值 77 %，同时功率 120 mW / 芯片 STM32G4 170 MHz；另总线 I2C / 深度 10 层；另用例 54 个。 核对 D13-N002 eekn67 的 权限范围 结论：种子 5970，且覆盖率 93 %，频率分频 190，依赖 23 个，同时地址 0x6002B550 | 误报率 6 %；队列 63 项。 复核 D13-N002 的条目时，eekn67 与 数据分级 交叉验证 覆盖率 88 %、芯片 STM32G4 170 MHz，且总线 CAN，温度 89 °C；样本 885 份。
+复跑 eekn67 在版本核验审查中记录阈值 77 %，同时功率 120 mW / 芯片 STM32G4 170 MHz；另总线 I2C / 深度 10 层；另用例 54 个。核对 D13-N002 eekn67 的权限范围结论：种子 5970，且覆盖率 93 %，频率分频 190，依赖 23 个，同时地址 0x6002B550 | 误报率 6 %；队列 63 项。复核 D13-N002 的条目时，eekn67 与数据分级交叉验证覆盖率 88 %、芯片 STM32G4 170 MHz，且总线 CAN，温度 89 °C；样本 885 份。
 
-核对 eekn67 对照 兼容接口 与 审计留存，固化 队列 58 条；样本 657 批；并深度 4 级，芯片 STM32G4 170 MHz；采样率 190 kHz，用例 27 条。 核对 D13-N002 eekn67 的 测试断言 结论：电压 8.7 V；并频率 137 kHz，功率 713 mW，深度 5 级；另线程 S16_LE。
+核对 eekn67 对照兼容接口与审计留存，固化队列 58 条；样本 657 批；并深度 4 级，芯片 STM32G4 170 MHz；采样率 190 kHz，用例 27 条。核对 D13-N002 eekn67 的测试断言结论：电压 8.7 V；并频率 137 kHz，功率 713 mW，深度 5 级；另线程 S16_LE。
 
 - 主题「迁移脚本密钥扫描」属于安全、隐私与合规许可模块，记录号 D13-N002，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 6 条（D13-N002 / 样本 105 / 阈值 60% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 6 条、阈值 91% 与超时 2260 ms，所有数字仅用于复算基线（D13-N002 / 样本 122 / 阈值 67% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ assert redact("password=secret6") == "<REDACTED_1>"
 
 ## 关联阅读（eekn67）
 
-- R08 配套深化页：[r08-deepen-002-sec-migration-secrets.md](r08-deepen-002-sec-migration-secrets.md)
-- 同模块 R08 关联页（D13-N001）：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
+- 配套深化页：[r08-deepen-002-sec-migration-secrets.md](r08-deepen-002-sec-migration-secrets.md)
+- 同模块关联页（D13-N001）：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eekn67）
@@ -176,3 +175,7 @@ assert redact("password=secret6") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：重构引入的暴露面](./r08-001-sec-refactor-expose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：数据手册与原理图外发](./r08-003-sec-datasheet-egress.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·8 位校验和 的 AI 生成测试审查与失败修复——测试逻辑分支"
-description: "单元测试生成·8 位校验和 的测试审查与失败修复（测试逻辑分支）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·8 位校验和的 AI 生成测试审查与失败修复——测试逻辑分支"
+description: "单元测试生成·8 位校验和的测试审查与失败修复（测试逻辑分支）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-008-d06-unit-checksum8.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest -q --maxfail=1"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·8 位校验和 的 AI 生成测试审查与失败修复——测试逻辑分支
+# 单元测试生成·8 位校验和的 AI 生成测试审查与失败修复——测试逻辑分支
 
-口径 zueo17：超时 68 ms、掩码 0x3A3A、总线 GPIO、步长 5 B、温度 26 °C、偏移 0xA6BD。 样例 zueo17：频率 465 kHz；电压 3.6 V；重试 4 轮；样本 73 组；主题 单元测试生成·8 位校验和 的测试审查与失败修复测试逻辑分支。 验收 zueo17：频率 635 kHz；掩码 0x3A3A；功率 760 mW；阈值 90 %；步长 36 KB；校验 0x50ED。
+口径 zueo17：超时 68 ms、掩码 0x3A3A、总线 GPIO、步长 5 B、温度 26 °C、偏移 0xA6BD。样例 zueo17：频率 465 kHz；电压 3.6 V；重试 4 轮；样本 73 组；主题单元测试生成·8 位校验和的测试审查与失败修复测试逻辑分支。验收 zueo17：频率 635 kHz；掩码 0x3A3A；功率 760 mW；阈值 90 %；步长 36 KB；校验 0x50ED。
 
 ## 适用范围与核验口径（qukbrq）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 zueo17：掩码 0x8581；电压 3.3 V；步长 51 B；功率 839 mW；温度 25 °C；超时 168 ms。 归档 zueo17：温度 29 °C，步长 46 KB，功率 652 mW，校验 0xC881，超时 358 ms。 复核 zueo17：重试 1 轮、温度 87 °C、功率 767 mW、偏移 0xC313。
+复核 zueo17：掩码 0x8581；电压 3.3 V；步长 51 B；功率 839 mW；温度 25 °C；超时 168 ms。归档 zueo17：温度 29 °C，步长 46 KB，功率 652 mW，校验 0xC881，超时 358 ms。复核 zueo17：重试 1 轮、温度 87 °C、功率 767 mW、偏移 0xC313。
 
 ## 核心要点（8 条）（qukbrq）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-008） |
 | `pytest -q -k checksum8 --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-008） |
 
-口径 zueo17：频率 219 kHz，偏移 0x4434，阈值 73 %，时钟 173 MHz。 核对 zueo17：时钟 97 MHz，超时 551 ms，温度 78 °C，样本 91 条，功率 514 mW，重试 4 轮。 口径 zueo17：步长 7 B，电流 428 mA，样本 41 组，掩码 0x6CBC，校验 0x4621。
+口径 zueo17：频率 219 kHz，偏移 0x4434，阈值 73 %，时钟 173 MHz。核对 zueo17：时钟 97 MHz，超时 551 ms，温度 78 °C，样本 91 条，功率 514 mW，重试 4 轮。口径 zueo17：步长 7 B，电流 428 mA，样本 41 组，掩码 0x6CBC，校验 0x4621。
 
 ```python
 # AI 生成测试审查与修复（8 位校验和，问题：测试逻辑分支）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-008"
 
 ## 可核验事实清单（10 条）（qukbrq）
 
-- **事实 1：** 记录 D06-deepen-008：8 位校验和 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --maxfail=1`（0x02C8 / 180 ms / 3.0 V / ADC / E0166 / 核验日期：2026-12-17）（D06-deepen-008）
+- **事实 1：** 记录 D06-deepen-008：8 位校验和使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --maxfail=1`（0x02C8 / 180 ms / 3.0 V / ADC / E0166 / 核验日期：2026-12-17）（D06-deepen-008）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「8 位校验和」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B79 / 193 ms / 3.1 V / PWM / E0169 / 核验日期：2026-12-17）（D06-deepen-008）
 - **事实 3：** 失败模式：AI 生成测试出现「测试逻辑分支」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x08FD / 206 ms / 3.2 V / ADC / E0172 / 核验日期：2026-12-17）（D06-deepen-008）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x02C6 / 219 ms / 3.3 V / SPI / E0175 / 核验日期：2026-12-17）（D06-deepen-008）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-008"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0AD / 104 MHz / 183 ms / 3.4 V / 82% / 237 KB / R06-D06 / E0787 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0AD / 104 MHz / 183 ms / 3.4 V / 82% / 237 KB / E0787 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qukbrq）
 
-记录 zueo17：重试 1 次，阈值 78 %，电流 443 mA，校验 0xC881。 记录 zueo17：掩码 0x8581，温度 23 °C，步长 12 B，电流 343 mA，阈值 57 %。 基线 zueo17：超时 337 ms；校验 0xDE80；温度 84 °C；偏移 0xC313；命令 pytest -q --maxfail=1。
+记录 zueo17：重试 1 次，阈值 78 %，电流 443 mA，校验 0xC881。记录 zueo17：掩码 0x8581，温度 23 °C，步长 12 B，电流 343 mA，阈值 57 %。基线 zueo17：超时 337 ms；校验 0xDE80；温度 84 °C；偏移 0xC313；命令 pytest -q --maxfail=1。
 
-跟踪 zueo17：温度 82 °C；阈值 66 %；校验 0xF5C2；电压 2.7 V；掩码 0xA3D6；接口 I2C。 跟踪 zueo17：接口 ADC；校验 0xDE80；步长 26 KB；总线 PWM；电压 2.6 V。 复核 zueo17：频率 426 kHz；电压 2.8 V；步长 27 KB；接口 SPI。
+跟踪 zueo17：温度 82 °C；阈值 66 %；校验 0xF5C2；电压 2.7 V；掩码 0xA3D6；接口 I2C。跟踪 zueo17：接口 ADC；校验 0xDE80；步长 26 KB；总线 PWM；电压 2.6 V。复核 zueo17：频率 426 kHz；电压 2.8 V；步长 27 KB；接口 SPI。
 
-配置 zueo17：步长 5 B；接口 ADC；电流 75 mA；掩码 0x6CBC；温度 43 °C。 核对 zueo17：温度 57 °C；校验 0xDE80；重试 4 次；接口 CAN。 验收 zueo17：阈值 81 %，重试 1 次，超时 489 ms，样本 84 条，频率 339 kHz。 样例 zueo17：样本 52 份；功率 451 mW；总线 I2C；温度 26 °C；偏移 0x898C；电流 584 mA。 口径 zueo17：阈值 87 %、超时 79 ms、步长 15 KB、重试 4 轮、电流 452 mA。
+配置 zueo17：步长 5 B；接口 ADC；电流 75 mA；掩码 0x6CBC；温度 43 °C。核对 zueo17：温度 57 °C；校验 0xDE80；重试 4 次；接口 CAN。验收 zueo17：阈值 81 %，重试 1 次，超时 489 ms，样本 84 条，频率 339 kHz。样例 zueo17：样本 52 份；功率 451 mW；总线 I2C；温度 26 °C；偏移 0x898C；电流 584 mA。口径 zueo17：阈值 87 %、超时 79 ms、步长 15 KB、重试 4 轮、电流 452 mA。
 
 ## 关联阅读（qukbrq）
 
-- R06 基础页：[r06-008-d06-unit-checksum8.md](r06-008-d06-unit-checksum8.md)
-- 同模块 R06 关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
+- 基础页：[r06-008-d06-unit-checksum8.md](r06-008-d06-unit-checksum8.md)
+- 同模块关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qukbrq）
 
-复核 zueo17：时钟 75 MHz，温度 18 °C，阈值 56 %，超时 141 ms，校验 0x4621。 口径 zueo17：样本 55 组，温度 26 °C，超时 596 ms，校验 0xC881。 跟踪 zueo17：电流 511 mA，电压 3.1 V，样本 114 组，阈值 57 %，重试 6 次，掩码 0x96AD。 口径 zueo17：校验 0x53CA；超时 335 ms；总线 GPIO；重试 2 次。 提醒 zueo17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·8 位校验和 的测试审查与失败修复测试逻辑分支」记录不符以官方最新页面为准。 核对 zueo17：记录 D06-deepen-008 的主题为「单元测试生成·8 位校验和 的测试审查与失败修复测试逻辑分支」，命令 pytest -q --maxfail=1 的退出码与原始输出需一并归档。
+复核 zueo17：时钟 75 MHz，温度 18 °C，阈值 56 %，超时 141 ms，校验 0x4621。口径 zueo17：样本 55 组，温度 26 °C，超时 596 ms，校验 0xC881。跟踪 zueo17：电流 511 mA，电压 3.1 V，样本 114 组，阈值 57 %，重试 6 次，掩码 0x96AD。口径 zueo17：校验 0x53CA；超时 335 ms；总线 GPIO；重试 2 次。提醒 zueo17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·8 位校验和的测试审查与失败修复测试逻辑分支」记录不符以官方最新页面为准。核对 zueo17：记录 D06-deepen-008 的主题为「单元测试生成·8 位校验和的测试审查与失败修复测试逻辑分支」，命令 pytest -q --maxfail=1 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·重试策略的 AI 生成测试审查与失败修复——私有方法耦合](./r06-deepen-007-d06-unit-retry-policy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·版本号比较的 AI 生成测试审查与失败修复——魔法常量](./r06-deepen-009-d06-unit-version-compare.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32F4 · R02-001）"
-description: "ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-S3 ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32F4）"
+description: "ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉；适用 ESP32-S3 ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-error"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ STM32F4 / ESP32-S3 ↔ STM32F4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台错误码对照｜ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32F4 · R02-001）
+# 跨平台错误码对照｜ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下拉（ESP32-S3 ↔ STM32F4）
 
-> **适用型号/版本**：ESP32-S3 ↔ STM32F4（代表：ESP32-S3 ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-S3 ↔ STM32F4（代表：ESP32-S3 ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：SPI TFT（SCK=12/MOSI=11/CS=10/DC=9）、超声波 HC-SR04（TRIG=5，ECHO=6 分压）、USB-HID 按键（GPIO19/20 保留 USB） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；低功耗唤醒引脚需来自 RCC_CSR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（STM32 HardFault CFSR ↔ ARM Cortex-M 通用故障寄存器、Linux EACCES/EBUSY/EINVAL ↔ MCU 外设未使能/未初始化）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用比对**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用比对**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ STM32F4 · R02-001
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ STM32F4 · 
 // 主题: GPIO 输入输出与上下拉 | 焦点: PE0–PE15（FSMC/定时器复用，按封装） | 参考: GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -87,7 +85,7 @@ void r02_gpio_init(void) {
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · ESP32-S3 ↔ STM32F4 · R02-001
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · ESP32-S3 ↔ STM32F4 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: PE0–PE15（FSMC/定时器复用，按封装） */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -103,7 +101,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ STM32F4（ESP32-S3 ↔ STM32F4）的「GPIO 输入输出与上下拉」时，把 PE0–PE15（FSMC/定时器复用，按封装） 作为入口、NRST/BOOT0 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ STM32F4（ESP32-S3 ↔ STM32F4）的「GPIO 输入输出与上下拉」时，把 PE0–PE15（FSMC/定时器复用，按封装） 作为入口、NRST/BOOT0 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ void r02_gpio_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4 两侧；迁移前先比对本表「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ STM32F4）：围绕「GPIO 输入输出与上下拉」在 PE0–PE15（FSMC/定时器复用，按封装） 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并复核 `AVR DDRx/PORTx/PINx` 的读回值。
-- 任务 B：以 NRST/BOOT0 作交叉排查，对照 `TIMG_T0ALARMLO_REG` 与 `EXTI0` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 NRST/BOOT0 作交叉排查，对照 `TIMG_T0ALARMLO_REG` 与 `EXTI0` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Flash latency 与主频不匹配导致取指 HardFault」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-S3 ↔ STM32F4 | ESP32-S3 ↔ STM32F4
+#  复核命令单 | ESP32-S3 ↔ STM32F4 | ESP32-S3 ↔ STM32F4
 # 主题: GPIO 输入输出与上下拉 | 焦点: PE0–PE15（FSMC/定时器复用，按封装）
 STM32CubeMX -q project.ioc
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-error-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-pinout-002.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：ADC/比](./r02-cross-error-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射（](./r02-cross-error-pinout-002.md)

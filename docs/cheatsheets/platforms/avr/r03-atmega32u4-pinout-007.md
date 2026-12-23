@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（Arduino Micro · R03-007）"
-description: "ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（Arduino Micro）"
+description: "ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega32u4"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega32u4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（Arduino Micro · R03-007）
+# ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,10 +45,10 @@ sources:
 6. **CAN 低功耗唤醒与待机控制引脚｜启动、调试与下载避让**：RESET（独立复位引脚）、XTAL1/XTAL2（16 MHz 晶振） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 arduino-cli compile --fqbn arduino:avr:leonardo。
 7. **CAN 低功耗唤醒与待机控制引脚｜四类总线交叉比对**：同页还需比对 I2C：TWI0（兼容 I2C，最高 400 kHz）；SPI：SPI0（主机/从机，最高 F_CPU/2）；UART：USART1（D2/D3）+ USB CDC（Serial）；防止同一引脚被多总线/多外设占用。
 8. **CAN 低功耗唤醒与待机控制引脚｜典型模块引脚选择**：PWM 调光 LED（D9/PB5，Timer1）、舵机 SG90（D9/PB5，Timer1 50 Hz） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 低功耗唤醒与待机控制引脚｜中断/DMA 引脚限制**：mcp2515_reset()（外置驱动） 与 TXB0CTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 低功耗唤醒与待机控制引脚｜中断/DMA 引脚限制**：mcp2515_reset（外置驱动） 与 TXB0CTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 低功耗唤醒与待机控制引脚｜封装/板卡差异**：同系列不同封装或板卡（Arduino Leonardo 等）排针引出不同；以板级原理图和 Microchip ATmega32U4 Datasheet DS40002166 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **CAN 低功耗唤醒与待机控制引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **CAN 低功耗唤醒与待机控制引脚｜来源与核验边界**：核验日期 2026-12-16；依据 avr-libc 2.2.0 User Manual 与 LUFA 文档 与 Microchip ATmega32U4 Errata（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
+12. **CAN 低功耗唤醒与待机控制引脚｜来源与核验边界**：核验日期 2026-12-16；依据 avr-libc 2.2.0 User Manual 与 LUFA 文档与 Microchip ATmega32U4 Errata（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · R03-007
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · 
  * 主题: CAN 低功耗唤醒与待机控制引脚 | 适用: Arduino Micro | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,68 +77,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Micro 的「CAN 低功耗唤醒与待机控制引脚」查验清单复核 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 与 SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Micro 的「CAN 低功耗唤醒与待机控制引脚」查验清单复核 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 与 SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - INT 引脚未接或未开外部中断导致丢帧。
 - MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）。
 - CANINTF.TX0IF/RX0IF 未清导致重复中断。
-- 设定边界：D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 与 SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 不可直接照搬其他型号的复用/时钟/中断设置，需按 Microchip ATmega32U4 Datasheet DS40002166 对照复位值与保留位。
+- 设定边界：D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 与 SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器不可直接照搬其他型号的复用/时钟/中断设置，需按 Microchip ATmega32U4 Datasheet DS40002166 对照复位值与保留位。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 低功耗唤醒与待机控制引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（Arduino Micro）：围绕「CAN 低功耗唤醒与待机控制引脚」在 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 上搭建最小测试，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并比对 `CNF2` 的读回值。
-- 任务 B：以 SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 作交叉排查，对照 `CNF3` 与 `D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器作交叉排查，对照 `CNF3` 与 `D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | ATmega32U4 | Arduino Micro
+#  复核命令单 | ATmega32U4 | Arduino Micro
 # 主题: CAN 低功耗唤醒与待机控制引脚 | 总线: CAN | 焦点: D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:leonardo
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）；SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 | D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） / SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 复用与电平核对 | R03-007-P124 |
-| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x50；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R03-007-R474 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T354 |
-| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-007-E220 |
-| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Micro；保留日志/抓包/寄存器读回 | R03-007-C861 |
+| 本页引脚组合 | D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK）；SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 | D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） / SPI（D15/D16/D14）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器复用与电平核对 | |
+| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x50；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Micro；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） → CNF2 → INT 引脚未接或未开外部中断导致丢帧 → `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-atmega32u4-can-7879；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x3BB DLC=3 BC 4E B9 58 C9` | CAN 2.0B 收发抓包比对 | R03-007-V766 |
-| V2 | `ID 0x7E8 DLC=6 EB 21 59 32 A0` | CAN 2.0B 收发抓包比对 | R03-007-V347 |
-| V3 | `ID 0x1DF DLC=3 52 11 38 23 B7` | CAN 2.0B 收发抓包比对 | R03-007-V786 |
-| V4 | `ID 0x2F6 DLC=7 71 E1 FE 32 5F` | CAN 2.0B 收发抓包比对 | R03-007-V000 |
-| V5 | `ID 0x679 DLC=4 A1 C7 C5 B4 5A` | CAN 2.0B 收发抓包比对 | R03-007-V582 |
-| V6 | `ID 0x3B5 DLC=6 81 E6 05 31 71` | CAN 2.0B 收发抓包比对 | R03-007-V275 |
-| V7 | `ID 0x468 DLC=6 49 21 8F B5 07` | CAN 2.0B 收发抓包比对 | R03-007-V745 |
-| V8 | `ID 0x22C DLC=3 54 B9 4A 86 DF` | CAN 2.0B 收发抓包比对 | R03-007-V629 |
+| V1 | `ID 0x3BB DLC=3 BC 4E B9 58 C9` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x7E8 DLC=6 EB 21 59 32 A0` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x1DF DLC=3 52 11 38 23 B7` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x2F6 DLC=7 71 E1 FE 32 5F` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x679 DLC=4 A1 C7 C5 B4 5A` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x3B5 DLC=6 81 E6 05 31 71` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x468 DLC=6 49 21 8F B5 07` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x22C DLC=3 54 B9 4A 86 DF` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x50; SPEED=400000; BITRATE=500k; SAMPLE=82; TIMEOUT_MS=35
-echo 'R03-007 can atmega32u4 539633'
+echo ' can atmega32u4 539633'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-007 can atmega32u4 539633'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-atmega32u4-pinout-008.md)
-- [上一轮同类速查表 R02](./r02-atmega32u4-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r03-atmega32u4-pinout-008.md)
+- [上一轮同类速查表](./r02-atmega32u4-pinout-007.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用（Arduino Leonar](./r03-atmega32u4-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（Pro Micro](./r03-atmega32u4-pinout-008.md)

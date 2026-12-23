@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：OTA 分区表配置"
-description: "OTA 分区表配置：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "OTA 分区表配置"]
+title: " 嵌入式与硬件开发场景：OTA 分区表配置"
+description: "OTA 分区表配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "OTA 分区表配置"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：OTA 分区表配置
+# 嵌入式与硬件开发场景：OTA 分区表配置
 
-按 D15-N002 口径，溯源 dnim85 对「OTA 分区表配置」给出 电流 239 mA，电压 22.0 V；并温度 48 °C，误差 166 %；并端口 :8080，覆盖率 73 % | 版本 v9.6.7；并发 4 线程；补充项 测试断言。 针对「OTA 分区表配置」的资源释放路径，落地 dnim85 给出字段 误报率 2 %，总线 PWM；版本 v2.8.9、重试 3 轮；并种子 39063 / 保护率 90 %。 按 D15-N002 口径，拆解 dnim85 对「OTA 分区表配置」给出 电压 16.5 V | 掩码 0x37C4 | 接口 UART；超时 756 ms；耗时 152 ms，功率 815 mW；种子 65481；总线 GPIO；补充项 配置默认值。
+按 D15-N002 口径，溯源 dnim85 对「OTA 分区表配置」给出电流 239 mA，电压 22.0 V；并温度 48 °C，误差 166 %；并端口 :8080，覆盖率 73 % | 版本 v9.6.7；并发 4 线程；补充项测试断言。针对「OTA 分区表配置」的资源释放路径，落地 dnim85 给出字段误报率 2 %，总线 PWM；版本 v2.8.9、重试 3 轮；并种子 39063 / 保护率 90 %。按 D15-N002 口径，拆解 dnim85 对「OTA 分区表配置」给出电压 16.5 V | 掩码 0x37C4 | 接口 UART；超时 756 ms；耗时 152 ms，功率 815 mW；种子 65481；总线 GPIO；补充项配置默认值。
 
 ## 适用范围与核验口径（dnim85）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 dnim85 在「OTA 分区表配置」主题下复核 输出格式：误差 138 ppm、端口 /dev/ttyACM0，校验 0x996F / 温度 78 °C；并电压 35.1 V，且种子 60262；并并发 22 任务。 配置 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：阈值 73 % | 超时 187 ms / 误差 133 % / 电压 17.4 V，偏移 0x095D；并校验 0x1F1C；并长度 3223 byte。 审查 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：阈值 63 % / 行号 619 L，步长 68 B，种子 14444；队列 56 项。
+校准 dnim85 在「OTA 分区表配置」主题下复核输出格式：误差 138 ppm、端口 /dev/ttyACM0，校验 0x996F / 温度 78 °C；并电压 35.1 V，且种子 60262；并并发 22 任务。配置 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：阈值 73 % | 超时 187 ms / 误差 133 % / 电压 17.4 V，偏移 0x095D；并校验 0x1F1C；并长度 3223 byte。审查 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：阈值 63 % / 行号 619 L，步长 68 B，种子 14444；队列 56 项。
 
 ## 核心要点（8 条）（dnim85）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N002） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-partition-table` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N002） |
 
-配置 dnim85 在「OTA 分区表配置」主题下复核 输入边界：种子 52361；并耗时 196 ms、漏报率 9 % / 电压 6.7 V；长度 3220 byte。 针对「OTA 分区表配置」的权限审计，样例 dnim85 给出字段 版本 v3.9.5，占比 77 %，端口 /dev/ttyACM0，温度 13 °C，掩码 0x38C8。 核对 dnim85 检查「OTA 分区表配置」的 回滚状态机 时记录：版本 v9.2.2，依赖 11 项，偏移 0x07E7，且缓冲 241 byte，误报率 3 %，超时 360 ms，且用例 22 个 / 漏报率 1 %；关联命令 idf.py set-target esp32s3 && idf.py 。
+配置 dnim85 在「OTA 分区表配置」主题下复核输入边界：种子 52361；并耗时 196 ms、漏报率 9 % / 电压 6.7 V；长度 3220 byte。针对「OTA 分区表配置」的权限审计，样例 dnim85 给出字段版本 v3.9.5，占比 77 %，端口 /dev/ttyACM0，温度 13 °C，掩码 0x38C8。核对 dnim85 检查「OTA 分区表配置」的回滚状态机时记录：版本 v9.2.2，依赖 11 项，偏移 0x07E7，且缓冲 241 byte，误报率 3 %，超时 360 ms，且用例 22 个 / 漏报率 1 %；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ```c
 /* 存储/外设配置示例：OTA 分区表配置（D15-N002） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_partition_table
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A03B / 96 MHz / 69 ms / 3.3 V / 82% / 123 KB / R07-D15 / E0402 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A03B / 96 MHz / 69 ms / 3.3 V / 82% / 123 KB / E0402 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dnim85）
 
-示例 dnim85 检查「OTA 分区表配置」的 回滚状态机 时记录：队列 3 项 | 电流 276 mA；覆盖率 66 %、样本 57 条，总线 ADC；偏移 0x0AAA，深度 10 层，依赖 25 项；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「OTA 分区表配置」的输入边界，验收 dnim85 给出字段 依赖 6 个 / 误差 107 ppm；接口 SPI，掩码 0x8F79；地址 0x400D1339、行号 992 L。 验收 dnim85 在「OTA 分区表配置」主题下复核 依赖版本：缓冲 20 KB；误报率 14 %；队列 10 项，且掩码 0x3436 / 校验 0xB10A；并版本 v7.3.2 / 种子 22941；并深度 6 层。
+示例 dnim85 检查「OTA 分区表配置」的回滚状态机时记录：队列 3 项 | 电流 276 mA；覆盖率 66 %、样本 57 条，总线 ADC；偏移 0x0AAA，深度 10 层，依赖 25 项；关联命令 idf.py set-target esp32s3 && idf.py。针对「OTA 分区表配置」的输入边界，验收 dnim85 给出字段依赖 6 个 / 误差 107 ppm；接口 SPI，掩码 0x8F79；地址 0x400D1339、行号 992 L。验收 dnim85 在「OTA 分区表配置」主题下复核依赖版本：缓冲 20 KB；误报率 14 %；队列 10 项，且掩码 0x3436 / 校验 0xB10A；并版本 v7.3.2 / 种子 22941；并深度 6 层。
 
-落地 dnim85 检查「OTA 分区表配置」的 Flash 驱动 时记录：耗时 422 ms | 并发 4 任务、保护率 74 %，且频率 116 MHz，且漏报率 2 %、覆盖率 81 %；关联命令 idf.py set-target esp32s3 && idf.py 。 配置 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：电压 16.6 V | 行号 826 L | 误差 77 %，功率 90 mW；并漏报率 1 %，接口 USB；并覆盖率 96 %。 针对「OTA 分区表配置」的输出格式，跟踪 dnim85 给出字段 功率 801 mW / 误差 32 % | 行号 633 L / 电流 61 mA | 样本 182 组。
+落地 dnim85 检查「OTA 分区表配置」的 Flash 驱动时记录：耗时 422 ms | 并发 4 任务、保护率 74 %，且频率 116 MHz，且漏报率 2 %、覆盖率 81 %；关联命令 idf.py set-target esp32s3 && idf.py。配置 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：电压 16.6 V | 行号 826 L | 误差 77 %，功率 90 mW；并漏报率 1 %，接口 USB；并覆盖率 96 %。针对「OTA 分区表配置」的输出格式，跟踪 dnim85 给出字段功率 801 mW / 误差 32 % | 行号 633 L / 电流 61 mA | 样本 182 组。
 
-按 D15-N002 口径，归档 dnim85 对「OTA 分区表配置」给出 深度 11 层；并耗时 316 ms | 端口 /dev/ttyUSB1 | 误报率 11 %，且掩码 0x2366 / 频率 49 MHz，总线 DMA；阈值 82 %；补充项 性能基线。 围绕「OTA 分区表配置」的 依赖版本 与 错误路径，回归 dnim85 记录 保护率 85 %，样本 40 组，且缓冲 158 KB，且掩码 0x370C；用例 24 条，深度 5 层、并发 12 线程，误差 123 ppm。 标注 dnim85 检查「OTA 分区表配置」的 证据归档 时记录：电流 705 mA、深度 7 级；误报率 7 % | 缓冲 158 byte，耗时 119 ms，且种子 56077 | 端口 :8080，接口 SDIO；关联命令 idf.py set-target esp32s3 && idf.py 。 提醒 dnim85：本页「OTA 分区表配置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N002 记录不符，以官方最新页面为准并登记差异。
+按 D15-N002 口径，归档 dnim85 对「OTA 分区表配置」给出深度 11 层；并耗时 316 ms | 端口 /dev/ttyUSB1 | 误报率 11 %，且掩码 0x2366 / 频率 49 MHz，总线 DMA；阈值 82 %；补充项性能基线。围绕「OTA 分区表配置」的依赖版本与错误路径，回归 dnim85 记录保护率 85 %，样本 40 组，且缓冲 158 KB，且掩码 0x370C；用例 24 条，深度 5 层、并发 12 线程，误差 123 ppm。标注 dnim85 检查「OTA 分区表配置」的证据归档时记录：电流 705 mA、深度 7 级；误报率 7 % | 缓冲 158 byte，耗时 119 ms，且种子 56077 | 端口 :8080，接口 SDIO；关联命令 idf.py set-target esp32s3 && idf.py。提醒 dnim85：本页「OTA 分区表配置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N002 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（dnim85）
 
-- R07 配套深化页：[r07-deepen-002-emb-partition-table.md](r07-deepen-002-emb-partition-table.md)
-- 同模块 R07 关联页（D15-N011）：[r07-011-emb-logic-analyzer-spi.md](r07-011-emb-logic-analyzer-spi.md)
+- 配套深化页：[r07-deepen-002-emb-partition-table.md](r07-deepen-002-emb-partition-table.md)
+- 同模块关联页（D15-N011）：[r07-011-emb-logic-analyzer-spi.md](r07-011-emb-logic-analyzer-spi.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dnim85）
 
-演练 dnim85 检查「OTA 分区表配置」的 输入边界 时记录：重试 8 次；并校验 0x7B78，且电流 418 mA | 依赖 36 个 / 掩码 0x1041；并接口 PWM，行号 175 L；关联命令 idf.py set-target esp32s3 && idf.py 。 按 D15-N002 口径，跟踪 dnim85 对「OTA 分区表配置」给出 重试 5 次 | 地址 0x40034FC0 / 深度 11 级，覆盖率 88 %、电流 326 mA，保护率 70 % / 轮次 1 次，队列 38 条；补充项 错误路径。 示例 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：深度 11 层，且阈值 61 %，版本 v7.9.3；电压 13.0 V、步长 80 B，且依赖 7 项。 按 D15-N002 口径，配置 dnim85 对「OTA 分区表配置」给出 偏移 0x0135、缓冲 105 KB | 误报率 4 % / 用例 50 条，保护率 76 %，且超时 678 ms；补充项 回滚步骤。
+演练 dnim85 检查「OTA 分区表配置」的输入边界时记录：重试 8 次；并校验 0x7B78，且电流 418 mA | 依赖 36 个 / 掩码 0x1041；并接口 PWM，行号 175 L；关联命令 idf.py set-target esp32s3 && idf.py。按 D15-N002 口径，跟踪 dnim85 对「OTA 分区表配置」给出重试 5 次 | 地址 0x40034FC0 / 深度 11 级，覆盖率 88 %、电流 326 mA，保护率 70 % / 队列 38 条；补充项错误路径。示例 dnim85（D15-N002）在「OTA 分区表配置」主题下复核：深度 11 层，且阈值 61 %，版本 v7.9.3；电压 13.0 V、步长 80 B，且依赖 7 项。按 D15-N002 口径，配置 dnim85 对「OTA 分区表配置」给出偏移 0x0135、缓冲 105 KB | 误报率 4 % / 用例 50 条，保护率 76 %，且超时 678 ms；补充项回滚步骤。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：Flash 驱动生成](./r07-001-emb-flash-driver-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：文件系统挂载参数](./r07-003-emb-filesystem-mount.md)

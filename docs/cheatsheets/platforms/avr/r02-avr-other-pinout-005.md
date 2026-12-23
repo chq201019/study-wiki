@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 引脚映射速查表：低功耗唤醒引脚（ATmega128A · R02-005）"
-description: "其他 AVR 引脚映射速查表：低功耗唤醒引脚；适用 ATmega128A 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 引脚映射速查表：低功耗唤醒引脚（ATmega128A）"
+description: "其他 AVR 引脚映射速查表：低功耗唤醒引脚；适用 ATmega128A 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/avr-other"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "avr-other"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega128A / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 引脚映射速查表：低功耗唤醒引脚（ATmega128A · R02-005）
+# 其他 AVR 引脚映射速查表：低功耗唤醒引脚（ATmega128A）
 
-> **适用型号/版本**：其他 AVR（代表：ATmega128A）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：其他 AVR（代表：ATmega128A）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,11 +43,11 @@ sources:
 5. **GPIO 电气与驱动能力（低功耗唤醒引脚）**：评审与测试时重点看 ATmega4809 PD0–PD7（PWM/ADC） 的输入阈值/输出电流/上下拉设置；AT90USB1286 带 USB 控制器（LUFA），USB 引脚与 PORTD 复用需按原理图；ATmega168PA/1284P 沿用 DDRx/PORTx/PINx 模型；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
 6. **低功耗唤醒引脚｜调试、烧录与启动复用**：调试/烧录接口条件见 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；RESET/XTAL1/XTAL2/ICSP 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前查明 avr-gcc 14.2 + avr-libc 2.2.0 的目标设定。
 7. **低功耗唤醒引脚 / 焦点引脚/资源细查**：ATmega4809 PD0–PD7（PWM/ADC） —— 对照本篇版本手册复核其复用编号、上下拉、封装引脚号与可路由的外设；与 ATmega4809 PF0–PF5（ADC/PWM） 组合使用时，比对是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **典型模块引脚选择 · 低功耗唤醒引脚**：I2C OLED（TWI/USI）、SPI TFT（经典 SPI 或 UPDI 型号的 SPI）、USB HID（AT90USB1286 + LUFA） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额 设计电平与限流。
+8. **典型模块引脚选择 · 低功耗唤醒引脚**：I2C OLED（TWI/USI）、SPI TFT（经典 SPI 或 UPDI 型号的 SPI）、USB HID（AT90USB1286 + LUFA） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V（多数经典 megaAVR）；ATmega4809 1.8–5.5 V 按频率降额设计电平与限流。
 9. **低功耗与定时引脚约束（低功耗唤醒引脚）**：经典 megaAVR：Idle/Power-down/Power-save/Standby；低功耗唤醒引脚需来自 SMCR（经典） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **低功耗唤醒引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（ATmega1284P、ATmega4809（megaAVR 0-series））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **低功耗唤醒引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
-12. **核验与来源 · 低功耗唤醒引脚**：核验日期 2026-12-16；依据 avr-libc 2.2.0 与 megaAVR Core（ATmega4809）文档 与 Microchip 8-bit AVR Errata 汇总（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
+11. **低功耗唤醒引脚 / 迁移与原理图复用复核**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+12. **核验与来源 · 低功耗唤醒引脚**：核验日期 2026-12-16；依据 avr-libc 2.2.0 与 megaAVR Core（ATmega4809）文档与 Microchip 8-bit AVR Errata 汇总（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · 其他 AVR · ATmega128A · R02-005
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · 其他 AVR · ATmega128A · 
  * 主题: 低功耗唤醒引脚 | 焦点: ATmega4809 PD0–PD7（PWM/ADC） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,7 +77,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-处理 其他 AVR（ATmega128A）的「低功耗唤醒引脚」时，把 ATmega4809 PD0–PD7（PWM/ADC） 作为入口、ATmega4809 PF0–PF5（ADC/PWM） 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理其他 AVR（ATmega128A）的「低功耗唤醒引脚」时，把 ATmega4809 PD0–PD7（PWM/ADC） 作为入口、ATmega4809 PF0–PF5（ADC/PWM） 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「低功耗唤醒引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ATmega128A）：围绕「低功耗唤醒引脚」在 ATmega4809 PD0–PD7（PWM/ADC） 上搭建最小测试，记录 `avr-size --format=avr --mcu=atmega1284p firmware.elf` 的输出，并查验 `PCICR/PCMSKx（经典）` 的读回值。
-- 任务 B：以 ATmega4809 PF0–PF5（ADC/PWM） 作交叉查验，对照 `TCA0_CTRLA/CTRLB/PER/CCMP0–2（ATmega4809）` 与 `USB_GEN_vect（AT90USB1286）` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 ATmega4809 PF0–PF5（ADC/PWM） 作交叉查验，对照 `TCA0_CTRLA/CTRLB/PER/CCMP0–2（ATmega4809）` 与 `USB_GEN_vect（AT90USB1286）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「所选器件型号与 avr-gcc -mmcu 参数不一致（ATmega4809 需 -mmcu=atmega4809 并链接 megaAVR core 启动）」边界场景，按本篇定位步骤排查并用 `avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega128A｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ATmega128A｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | 其他 AVR | ATmega128A
+#  复核命令单 | 其他 AVR | ATmega128A
 # 主题: 低功耗唤醒引脚 | 焦点: ATmega4809 PD0–PD7（PWM/ADC）
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-avr-other-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r02-avr-other-pinout-006.md)
+
+---
+
+**上一篇**：[其他 AVR 引脚映射速查表：AVR 引脚复用与 ISP 调试引脚（AT90USB1286](./r02-avr-other-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 引脚映射速查表：启动/Strapping 与复位引脚（ATtiny412 · R0](./r02-avr-other-pinout-006.md)

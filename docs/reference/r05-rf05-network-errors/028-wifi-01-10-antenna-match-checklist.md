@@ -1,7 +1,6 @@
 ---
 category: reference
-description: Wi-Fi 错误码与状态索引的天线/匹配/净空清单：面向 RF-05 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-RF-05-042）。
-round: R05
+description: Wi-Fi 错误码与状态索引的天线/匹配/净空清单：面向 RF-05 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
@@ -9,8 +8,6 @@ sources:
 - Linux Kernel Documentation（cfg80211/mac80211、Bluetooth、networking、phylib、Device Tree）与 wpa_supplicant、BlueZ、iproute2、nftables、tcpdump、Raspberry Pi / Rockchip RK3568 TRM / 全志文档
 - OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - reference
 - rf-05
 - 无线网络协议
@@ -28,20 +25,20 @@ verified_at: '2026-12-16'
 
 # Wi-Fi 错误码与状态索引：天线/匹配/净空清单（排错）
 
-> 本页速览：围绕 **Wi-Fi 错误码与状态索引** 的 **天线/匹配/净空清单**，以记录号 R05-RF-05-042 固定 RF-05 主题，所有示例值标注数值口径与适用条件。
+> 本页速览：围绕 **Wi-Fi 错误码与状态索引** 的 **天线/匹配/净空清单**，以记录号固定 RF-05 主题，所有示例值标注数值口径与适用条件。
 
-## 知识点 1：先定边界：Wi-Fi 错误码与状态索引的天线/匹配/净空清单（R05-RF-05-042）
+## 知识点 1：先定边界：Wi-Fi 错误码与状态索引的天线/匹配/净空清单
 
-在 R05-RF-05-042 中，Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单 被量化成可测指标：20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms，并按 datasheet 口径分开记录。在 排错 阶段处理 Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单，R05-RF-05-042 建议先做最小系统验证，再逐项接入射频前端、网络负载与安全策略。
+在中，Wi-Fi 错误码与状态索引的天线/匹配/净空清单被量化成可测指标：20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms，并按 datasheet 口径分开记录。在排错阶段处理 Wi-Fi 错误码与状态索引的天线/匹配/净空清单，建议先做最小系统验证，再逐项接入射频前端、网络负载与安全策略。
 
-R05-RF-05-042 将主题 Wi-Fi 无线局域网 与 排错 模式绑定，所有结论都带 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 的适用条件。
+ 将主题 Wi-Fi 无线局域网与排错模式绑定，所有结论都带信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 的适用条件。
 
-- 记录号：R05-RF-05-042；对象：Wi-Fi 错误码与状态索引（RF-05 / Wi-Fi 无线局域网）。
+- 记录号：；对象：Wi-Fi 错误码与状态索引（RF-05 / Wi-Fi 无线局域网）。
 - 关键约束：ESP_ERR_WIFI_NOT_INIT/CONN/TIMEOUT/CHANNEL/PASSWORD，Pico CYW43_WIFI_JOIN_FAIL，wpa_supplicant reason=3/15/17/201。
 - 目标模式：排错；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP24/SPI_DI 电平/波形、cyw43_arch_init 读回与 20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 同时成立（R05-RF-05-042）。
+- 核心判据：GP24/SPI_DI 电平/波形、cyw43_arch_init 读回与 20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 同时成立。
 
-下表把 R05-RF-05-042 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -51,24 +48,24 @@ R05-RF-05-042 将主题 Wi-Fi 无线局域网 与 排错 模式绑定，所有�
 | F4 引脚/通道 | GP24/SPI_DI；中断/事件 IO_IRQ_BANK0 |
 | F5 异常与边界 | PICO_ERROR_TIMEOUT；CYW43_WIFI_JOIN_FAIL |
 | F6 公式/判据 | FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 20+0−54.2=-34.2 dBm，相对灵敏度 -95 dBm 余量 60.8 dB |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP；记录号 R05-RF-05-042 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；器件官方数据手册、参考手册、协议规范与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：从cyw43_arch_init到cyw43_arch_wifi_connect_timeout_ms：Wi-Fi 错误码与状态索引配置
 
-对 Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单，R05-RF-05-042 把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。在 R05-RF-05-042 的 排错 版本里，参数按 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 写入，并在串口或日志输出中打印实际读数与状态字。
+对 Wi-Fi 错误码与状态索引的天线/匹配/净空清单，把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。在的排错版本里，参数按信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 写入，并在串口或日志输出中打印实际读数与状态字。
 
-可复现步骤（R05-RF-05-042）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）版本与目标型号，记录 R05-RF-05-042 的 RF-05 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）版本与目标型号，记录的 RF-05 基线与 2026-12-16 资料版本。
 2. 核对 GP24/SPI_DI 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 cyw43_arch_init、WIFI_STA_JOIN，调用 cyw43_arch_wifi_connect_timeout_ms 并立即读回。
-4. 以 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 条件触发测试，保存 GP24/SPI_DI 波形或抓包与 cyw43_wifi_link_status 输出，按 R05-RF-05-042 记录延迟/吞吐/误差。
-5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 IO_IRQ_BANK0 计数、重连/保护动作与恢复时间符合本页故障树（R05-RF-05-042）。
+4. 以信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 条件触发测试，保存 GP24/SPI_DI 波形或抓包与 cyw43_wifi_link_status 输出，按记录延迟/吞吐/误差。
+5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 IO_IRQ_BANK0 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-RF-05-042，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-RF-05-042 | Wi-Fi 错误码与状态索引 | LabNet-982 | ch 1 (20 MHz) | 20 dBm
+//  | Wi-Fi 错误码与状态索引 | LabNet-982 | ch 1 (20 MHz) | 20 dBm
 /* 目标：cyw43_arch_wifi_connect_timeout_ms 连接热点并读回 cyw43_arch_init / WIFI_STA_JOIN，引脚 GP24/SPI_DI */
 int r05_wifi_join(void) {
     /* 1) 初始化射频与 NVS/配置：cyw43_arch_wifi_connect_timeout_ms */
@@ -78,34 +75,34 @@ int r05_wifi_join(void) {
     return (int)1000;
 }
 /* 调试：cyw43_wifi_link_status；天线 GP24/SPI_DI 需 50Ω 匹配与净空 */
-/* platform=rp cid=R05-RF-05-042 obj=Wi-Fi 错误码与状态索引 api=cyw43_arch_wifi_connect_timeout_ms reg=cyw43_arch_init pin=GP24/SPI_DI */
+/* platform=rp cid= obj=Wi-Fi 错误码与状态索引 api=cyw43_arch_wifi_connect_timeout_ms reg=cyw43_arch_init pin=GP24/SPI_DI */
 ```
 
-配套台架/网络检查命令（R05-RF-05-042，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-RF-05-042 台架/网络检查：Wi-Fi 错误码与状态索引 / 天线/匹配/净空清单
+#  台架/网络检查：Wi-Fi 错误码与状态索引 / 天线/匹配/净空清单
 # 期望：信道 1/20 MHz、20 dBm、RSSI -34.2 dBm；cyw43_arch_init 读回与写入一致，GP24/SPI_DI 电平/波形正常
 # 若失败：先查 WIFI_STA_JOIN 状态位、PICO_ERROR_TIMEOUT 与 CYW43_WIFI_JOIN_FAIL，再记录 SSID LabNet-982、信道 1（20 MHz）、发射 20 dBm、天线 0 dBi、5 m 处 RSSI -34.2 dBm
-echo "case=R05-RF-05-042 batch=RF-05 topic=wifi pin=GP24/SPI_DI tool=Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP"
+echo "case= batch=RF-05 topic=wifi pin=GP24/SPI_DI tool=Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP"
 ```
 
 
-现场记录 R05-RF-05-042：Wi-Fi 错误码与状态索引 的 排错 版本首次联网即报 PICO_ERROR_TIMEOUT；检查发现 GP24/SPI_DI 复用与默认配置冲突、cyw43_arch_init 写入顺序错误；按 cyw43_wifi_link_status → cyw43_arch_wifi_connect_timeout_ms 的顺序修正并复测 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm，30 分钟无断连。
+现场记录：Wi-Fi 错误码与状态索引的排错版本首次联网即报 PICO_ERROR_TIMEOUT；检查发现 GP24/SPI_DI 复用与默认配置冲突、cyw43_arch_init 写入顺序错误；按 cyw43_wifi_link_status → cyw43_arch_wifi_connect_timeout_ms 的顺序修正并复测信道 1/20 MHz、20 dBm、RSSI -34.2 dBm，30 分钟无断连。
 
 ## 知识点 3：天线/匹配/净空清单背后的射频/协议与cyw43_arch_init
 
-R05-RF-05-042 给出的 Wi-Fi 错误码与状态索引 关键参数是：信道 1/20 MHz、20 dBm、RSSI -34.2 dBm，公式口径见下方第 6 条事实。从数据手册与协议规范视角，Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单 对应 cyw43_arch_init、WIFI_STA_JOIN 与 IO_IRQ_BANK0 三组资源，R05-RF-05-042 逐项列出位域、复位值与触发条件。
+ 给出的 Wi-Fi 错误码与状态索引关键参数是：信道 1/20 MHz、20 dBm、RSSI -34.2 dBm，公式口径见下方第 6 条事实。从数据手册与协议规范视角，Wi-Fi 错误码与状态索引的天线/匹配/净空清单对应 cyw43_arch_init、WIFI_STA_JOIN 与 IO_IRQ_BANK0 三组资源，逐项列出位域、复位值与触发条件。
 
-- 平台事实（R05-RF-05-042）：Pico W 的 CYW43439 通过 SPI 连接 RP2040，占用 GP23–GP25、GP29 与 GP26（WL_ON），峰值电流约 300 mA。
-- 对象与接口（R05-RF-05-042）：Wi-Fi 错误码与状态索引 必须同时核对 GP24/SPI_DI、cyw43_arch_init 与 WIFI_STA_JOIN 的实测/读回条件。
-- 公式展开（R05-RF-05-042）：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 20+0−54.2=-34.2 dBm，相对灵敏度 -95 dBm 余量 60.8 dB。
+- 平台事实：Pico W 的 CYW43439 通过 SPI 连接 RP2040，占用 GP23–GP25、GP29 与 GP26（WL_ON），峰值电流约 300 mA。
+- 对象与接口：Wi-Fi 错误码与状态索引必须同时核对 GP24/SPI_DI、cyw43_arch_init 与 WIFI_STA_JOIN 的实测/读回条件。
+- 公式展开：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 20+0−54.2=-34.2 dBm，相对灵敏度 -95 dBm 余量 60.8 dB。
 
-R05-RF-05-042 的公式口径按 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-RF-05-042 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料口径）：
+ 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料口径）：
 
-| 基线项（R05-RF-05-042） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 250 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 64 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
@@ -116,45 +113,45 @@ R05-RF-05-042 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料
 
 ## 知识点 4：Wi-Fi 错误码与状态索引的排错版本差异与兼容
 
-在 R05-RF-05-042 的方案对比中，Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单 以 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 为共同基准，比较吞吐、功耗、成本与认证难度。把 Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单 与其他方案对照时，R05-RF-05-042 比较 cyw43_arch_init、cyw43_arch_wifi_connect_timeout_ms、速率、功耗与物料成本，而不是只比较引脚数量。
+在的方案对比中，Wi-Fi 错误码与状态索引的天线/匹配/净空清单以信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 为共同基准，比较吞吐、功耗、成本与认证难度。把 Wi-Fi 错误码与状态索引的天线/匹配/净空清单与其他方案对照时，比较 cyw43_arch_init、cyw43_arch_wifi_connect_timeout_ms、速率、功耗与物料成本，而不是只比较引脚数量。
 
-R05-RF-05-042 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-RF-05-042） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + cyw43_arch_wifi_connect_timeout_ms + GP24/SPI_DI | Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | cyw43_arch_init、IO_IRQ_BANK0 与 cyw43_wifi_link_status 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-RF-05-042 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；器件官方数据手册、参考手册、协议规范与应用笔记 以 2026-12-16 核验；升级 SDK 或更换修订版后用 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 回归 cyw43_arch_wifi_connect_timeout_ms 与 PICO_ERROR_TIMEOUT。
+ 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；器件官方数据手册、参考手册、协议规范与应用笔记以 2026-12-16 核验；升级 SDK 或更换修订版后用信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 回归 cyw43_arch_wifi_connect_timeout_ms 与 PICO_ERROR_TIMEOUT。
 
-- 兼容提醒（R05-RF-05-042）：核对 GP24/SPI_DI 复用、cyw43_arch_init/WIFI_STA_JOIN 位域与 IO_IRQ_BANK0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP24/SPI_DI 复用、cyw43_arch_init/WIFI_STA_JOIN 位域与 IO_IRQ_BANK0 语义，升级后按同一组用例重跑。
 
 ## 知识点 5：从IO_IRQ_BANK0查Wi-Fi 错误码与状态索引的天线/匹配/净空清单异常
 
-如果 Wi-Fi 错误码与状态索引 出现 PICO_ERROR_TIMEOUT，R05-RF-05-042 建议先保存 WIFI_STA_JOIN 状态与 GP24/SPI_DI 波形/抓包，再用最小配置复现以隔离外围电路。遇到 Wi-Fi 错误码与状态索引 的 CYW43_WIFI_JOIN_FAIL，R05-RF-05-042 用排除法依次断开前端、外设与网络对端，确认是链路质量、证书/时间还是软件标志未清。
+如果 Wi-Fi 错误码与状态索引出现 PICO_ERROR_TIMEOUT，建议先保存 WIFI_STA_JOIN 状态与 GP24/SPI_DI 波形/抓包，再用最小配置复现以隔离外围电路。遇到 Wi-Fi 错误码与状态索引的 CYW43_WIFI_JOIN_FAIL，用排除法依次断开前端、外设与网络对端，确认是链路质量、证书/时间还是软件标志未清。
 
-R05-RF-05-042 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-RF-05-042） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | GP24/SPI_DI 复用、时钟/供电、cyw43_arch_init 未使能 | 读回 cyw43_arch_init 与 WIFI_STA_JOIN，量供电 3.3 V | 按初始化顺序修复并回归 |
 | PICO_ERROR_TIMEOUT | 配置错误/天线匹配/远端不可达/证书问题 | 查 IO_IRQ_BANK0 计数、GP24/SPI_DI 波形与抓包 | 修正配置、匹配或证书后重试 |
-| CYW43_WIFI_JOIN_FAIL | 信号弱/信道干扰/时序或超时不匹配 | 记录 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
+| CYW43_WIFI_JOIN_FAIL | 信号弱/信道干扰/时序或超时不匹配 | 记录信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-RF-05-042 的边界测试覆盖 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 与 PICO_ERROR_TIMEOUT / CYW43_WIFI_JOIN_FAIL，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 与 PICO_ERROR_TIMEOUT / CYW43_WIFI_JOIN_FAIL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-RF-05-042）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 PICO_ERROR_TIMEOUT 与 CYW43_WIFI_JOIN_FAIL；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 PICO_ERROR_TIMEOUT 与 CYW43_WIFI_JOIN_FAIL；修复前后写回复盘表。
 
 ## 知识点 6：测量记录：天线/匹配/净空清单在Wi-Fi 错误码与状态索引上的表现
 
-测量 Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单 时，R05-RF-05-042 记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。在 R05-RF-05-042 的 排错 实测卡里，Wi-Fi 错误码与状态索引 的期望值来自数据手册/协议公式，台架复核值与误差分开列出，禁止把计算值写成实测值。
+测量 Wi-Fi 错误码与状态索引的天线/匹配/净空清单时，记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。在的排错实测卡里，Wi-Fi 错误码与状态索引的期望值来自数据手册/协议公式，台架复核值与误差分开列出，禁止把计算值写成实测值。
 
-R05-RF-05-042 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
+ 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
 
-| 测量项（R05-RF-05-042） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 射频/天线 | ch 1 / 20 MHz | VSWR 1.2 (S11 20.8 dB) | 回波损耗 ＜-10 dB | VNA SOLT 校准到天线口 |
 | 发射/接收 | TX 20 dBm + 0 dBi | 5 m 处 -34.2 dBm | 余量 ≥60.8 dB | 频谱仪 + iperf3 拉距 |
@@ -162,29 +159,33 @@ R05-RF-05-042 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）�
 | 连接/省电 | DTIM 省电 | 连接保持 ≥30 min | 无异常断开 | 串口日志 + 电流探头 |
 | 边界/合规 | PICO_ERROR_TIMEOUT | EIRP 不超法规限值 | 温升与功耗在预算内 | 传导测试 + 热像仪 |
 
-R05-RF-05-042 的数值口径为 datasheet，在 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 条件下用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 复核；超差时按故障树核对 GP24/SPI_DI 与 WIFI_STA_JOIN。
+ 的数值口径为 datasheet，在信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 条件下用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 复核；超差时按故障树核对 GP24/SPI_DI 与 WIFI_STA_JOIN。
 
 ## 知识点 7：Wi-Fi 错误码与状态索引验收清单与归档
 
-如果 Wi-Fi 错误码与状态索引 涉及射频或安全配置，R05-RF-05-042 放行前额外确认天线连接、发射功率合规、证书私钥保护与调试口锁定。对 Wi-Fi 错误码与状态索引 的 天线/匹配/净空清单 做复盘，R05-RF-05-042 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形/抓包。
+如果 Wi-Fi 错误码与状态索引涉及射频或安全配置，放行前额外确认天线连接、发射功率合规、证书私钥保护与调试口锁定。对 Wi-Fi 错误码与状态索引的天线/匹配/净空清单做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形/抓包。
 
-R05-RF-05-042 交付前逐项勾选：
-- [ ] 确认 Wi-Fi 错误码与状态索引 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）与记录号 R05-RF-05-042 已归档。
-- [ ] 核对 R05-RF-05-042 的 GP24/SPI_DI 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 Wi-Fi 错误码与状态索引型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）与记录号已归档。
+- [ ] 核对的 GP24/SPI_DI 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 cyw43_arch_init 与 WIFI_STA_JOIN，确认 cyw43_arch_wifi_connect_timeout_ms 调用成功且无 PICO_ERROR_TIMEOUT。
-- [ ] 用频谱仪/示波器/抓包实测 R05-RF-05-042 的 信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 与 20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms。
-- [ ] 完成 排错 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 CYW43_WIFI_JOIN_FAIL 注入。
-- [ ] 保存 R05-RF-05-042 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的信道 1/20 MHz、20 dBm、RSSI -34.2 dBm 与 20 MHz/6 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms。
+- [ ] 完成排错边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 CYW43_WIFI_JOIN_FAIL 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-RF-05-042 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-RF-05-042）：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；器件官方数据手册、参考手册、协议规范与应用笔记；寄存器、引脚、射频/协议参数均为面向 Wi-Fi 错误码与状态索引 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；器件官方数据手册、参考手册、协议规范与应用笔记；寄存器、引脚、射频/协议参数均为面向 Wi-Fi 错误码与状态索引的工程示例/复核基线，核验日期 2026-12-16。
 
-## 交叉链接（R05-RF-05-042）
+## 交叉链接
 
-以下链接用于把 R05-RF-05-042 中的 Wi-Fi 错误码与状态索引 与 天线/匹配/净空清单 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 Wi-Fi 错误码与状态索引与天线/匹配/净空清单放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [GNSS 不定位案例：台架测量与验收判据（实战）](/docs/hardware/r05-hw10-wireless-debug/022-lorawan-05-20-bench-acceptance)（硬件开发 · HW-10）
 - [Zigbee 3.0 入网与 ZCL：测试台架与验收清单（量产）](/docs/software/r05-sw05-wireless-provisioning/024-ble-09-20-test-acceptance)（软件编程 · SW-05）
-- [深化：无线/网络/协议能力自评矩阵：低功耗/距离测量（认证）](/docs/course/r05-cr-02-deepen/r05-deepen-cr-02-001)（课程路线 · CR-02）
+- [无线/网络/协议能力自评矩阵：低功耗/距离测量（认证）](/docs/course/r05-cr-02-deepen/r05-deepen-cr-02-001)（课程路线 · CR-02）
+
+---
+
+**上一篇**：[LoRaWAN/NFC/以太网错误索引：命令与验证记录（安全）](./027-lorawan-05-20-command-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT/TLS 错误码索引：仪器与测试点清单](./029-mqtt-04-15-instrument-testpoints.md)

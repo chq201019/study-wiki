@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·需求追踪 的 AI 生成测试审查与失败修复——追踪断裂"
-description: "规格驱动测试设计·需求追踪 的测试审查与失败修复（追踪断裂）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·需求追踪的 AI 生成测试审查与失败修复——追踪断裂"
+description: "规格驱动测试设计·需求追踪的测试审查与失败修复（追踪断裂）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-021-d06-spec-requirements-trace.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest -q -k acceptance"
@@ -20,9 +18,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·需求追踪 的 AI 生成测试审查与失败修复——追踪断裂
+# 规格驱动测试设计·需求追踪的 AI 生成测试审查与失败修复——追踪断裂
 
-验收 mzzz90：掩码 0x5C19；时钟 189 MHz；校验 0x9D38；总线 ADC；接口 GPIO。 示例 mzzz90：阈值 81 %，频率 263 kHz，电流 852 mA，偏移 0x5656，接口 I2C；主题 规格驱动测试设计·需求追踪 的测试审查与失败修复追踪断裂。 验收 mzzz90：频率 369 kHz；掩码 0xDFBD；温度 84 °C；时钟 141 MHz；步长 35 B；功率 422 mW。
+验收 mzzz90：掩码 0x5C19；时钟 189 MHz；校验 0x9D38；总线 ADC；接口 GPIO。示例 mzzz90：阈值 81 %，频率 263 kHz，电流 852 mA，偏移 0x5656，接口 I2C；主题规格驱动测试设计·需求追踪的测试审查与失败修复追踪断裂。验收 mzzz90：频率 369 kHz；掩码 0xDFBD；温度 84 °C；时钟 141 MHz；步长 35 B；功率 422 mW。
 
 ## 适用范围与核验口径（yjbnun）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 mzzz90：总线 I2C；超时 284 ms；校验 0x9D38；接口 UART。 配置 mzzz90：偏移 0xE552，电压 2.2 V，校验 0x9D38，掩码 0xC75B，温度 40 °C。 样例 mzzz90：样本 116 份，时钟 33 MHz，阈值 69 %，总线 CAN，频率 297 kHz。
+对照 mzzz90：总线 I2C；超时 284 ms；校验 0x9D38；接口 UART。配置 mzzz90：偏移 0xE552，电压 2.2 V，校验 0x9D38，掩码 0xC75B，温度 40 °C。样例 mzzz90：样本 116 份，时钟 33 MHz，阈值 69 %，总线 CAN，频率 297 kHz。
 
 ## 核心要点（8 条）（yjbnun）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-021） |
 | `pytest -q -k requirements_trace --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-021） |
 
-基线 mzzz90：阈值 56 %，电压 3.3 V，电流 598 mA，功率 237 mW，偏移 0x2C92，超时 102 ms。 样例 mzzz90：电压 2.1 V、重试 1 次、功率 246 mW、总线 GPIO。 验收 mzzz90：阈值 71 %、样本 65 条、重试 2 轮、电压 3.2 V、接口 UART。
+基线 mzzz90：阈值 56 %，电压 3.3 V，电流 598 mA，功率 237 mW，偏移 0x2C92，超时 102 ms。样例 mzzz90：电压 2.1 V、重试 1 次、功率 246 mW、总线 GPIO。验收 mzzz90：阈值 71 %、样本 65 条、重试 2 轮、电压 3.2 V、接口 UART。
 
 ```python
 # AI 生成测试审查与修复（需求追踪，问题：追踪断裂）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-021"
 
 ## 可核验事实清单（10 条）（yjbnun）
 
-- **事实 1：** 记录 D06-deepen-021：需求追踪 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x01D7 / 137 ms / 3.4 V / CAN / E0152 / 核验日期：2026-12-17）（D06-deepen-021）
+- **事实 1：** 记录 D06-deepen-021：需求追踪使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x01D7 / 137 ms / 3.4 V / CAN / E0152 / 核验日期：2026-12-17）（D06-deepen-021）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「需求追踪」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A39 / 150 ms / 3.5 V / ADC / E0155 / 核验日期：2026-12-17）（D06-deepen-021）
 - **事实 3：** 失败模式：AI 生成测试出现「追踪断裂」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0251 / 163 ms / 1.8 V / ADC / E0158 / 核验日期：2026-12-17）（D06-deepen-021）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0A78 / 176 ms / 1.9 V / GPIO / E0161 / 核验日期：2026-12-17）（D06-deepen-021）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-021"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0C9 / 104 MHz / 211 ms / 3.4 V / 94% / 265 KB / R06-D06 / E0624 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0C9 / 104 MHz / 211 ms / 3.4 V / 94% / 265 KB / E0624 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yjbnun）
 
-核对 mzzz90：超时 457 ms，步长 20 B，电流 732 mA，校验 0x79CD，阈值 58 %。 核对 mzzz90：电压 2.8 V、步长 55 KB、频率 258 kHz、接口 I2C。 对照 mzzz90：功率 71 mW，掩码 0xDFBD，样本 15 份，步长 53 B，频率 632 kHz，电流 151 mA；命令 pytest -q -k acceptance。
+核对 mzzz90：超时 457 ms，步长 20 B，电流 732 mA，校验 0x79CD，阈值 58 %。核对 mzzz90：电压 2.8 V、步长 55 KB、频率 258 kHz、接口 I2C。对照 mzzz90：功率 71 mW，掩码 0xDFBD，样本 15 份，步长 53 B，频率 632 kHz，电流 151 mA；命令 pytest -q -k acceptance。
 
-复核 mzzz90：温度 92 °C，时钟 48 MHz，偏移 0x00C7，重试 7 次，电压 1.9 V。 复核 mzzz90：偏移 0xE552、步长 14 B、掩码 0xA31B、电流 801 mA、校验 0xE0A6。 口径 mzzz90：步长 58 KB，校验 0x9BB4，阈值 72 %，超时 489 ms，功率 750 mW。
+复核 mzzz90：温度 92 °C，时钟 48 MHz，偏移 0x00C7，重试 7 次，电压 1.9 V。复核 mzzz90：偏移 0xE552、步长 14 B、掩码 0xA31B、电流 801 mA、校验 0xE0A6。口径 mzzz90：步长 58 KB，校验 0x9BB4，阈值 72 %，超时 489 ms，功率 750 mW。
 
-配置 mzzz90：温度 81 °C；偏移 0x7754；频率 690 kHz；超时 371 ms；阈值 84 %。 记录 mzzz90：功率 427 mW，总线 DMA，步长 34 B，重试 5 轮，样本 27 份。 记录 mzzz90：时钟 130 MHz，超时 552 ms，电压 2.7 V，电流 386 mA，频率 612 kHz。 跟踪 mzzz90：重试 7 轮；掩码 0xDFBD；功率 853 mW；样本 86 份；电压 2.2 V。 跟踪 mzzz90：频率 540 kHz，重试 7 轮，温度 71 °C，总线 UART，电流 54 mA。
+配置 mzzz90：温度 81 °C；偏移 0x7754；频率 690 kHz；超时 371 ms；阈值 84 %。记录 mzzz90：功率 427 mW，总线 DMA，步长 34 B，重试 5 轮，样本 27 份。记录 mzzz90：时钟 130 MHz，超时 552 ms，电压 2.7 V，电流 386 mA，频率 612 kHz。跟踪 mzzz90：重试 7 轮；掩码 0xDFBD；功率 853 mW；样本 86 份；电压 2.2 V。跟踪 mzzz90：频率 540 kHz，重试 7 轮，温度 71 °C，总线 UART，电流 54 mA。
 
 ## 关联阅读（yjbnun）
 
-- R06 基础页：[r06-021-d06-spec-requirements-trace.md](r06-021-d06-spec-requirements-trace.md)
-- 同模块 R06 关联页（D06-new-004）：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
+- 基础页：[r06-021-d06-spec-requirements-trace.md](r06-021-d06-spec-requirements-trace.md)
+- 同模块关联页（D06-new-004）：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yjbnun）
 
-配置 mzzz90：功率 249 mW；时钟 60 MHz；频率 56 kHz；电压 2.4 V；超时 98 ms。 复核 mzzz90：总线 ADC；阈值 77 %；步长 63 KB；偏移 0x5656。 样例 mzzz90：接口 GPIO；超时 46 ms；温度 26 °C；功率 638 mW。 基线 mzzz90：电压 2.1 V，频率 305 kHz，偏移 0x00C7，样本 27 组。 提醒 mzzz90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·需求追踪 的测试审查与失败修复追踪断裂」记录不符以官方最新页面为准。 核对 mzzz90：记录 D06-deepen-021 的主题为「规格驱动测试设计·需求追踪 的测试审查与失败修复追踪断裂」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
+配置 mzzz90：功率 249 mW；时钟 60 MHz；频率 56 kHz；电压 2.4 V；超时 98 ms。复核 mzzz90：总线 ADC；阈值 77 %；步长 63 KB；偏移 0x5656。样例 mzzz90：接口 GPIO；超时 46 ms；温度 26 °C；功率 638 mW。基线 mzzz90：电压 2.1 V，频率 305 kHz，偏移 0x00C7，样本 27 组。提醒 mzzz90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·需求追踪的测试审查与失败修复追踪断裂」记录不符以官方最新页面为准。核对 mzzz90：记录 D06-deepen-021 的主题为「规格驱动测试设计·需求追踪的测试审查与失败修复追踪断裂」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·看门狗复位流程的 AI 生成测试审查与失败修复——失败截图缺失](./r06-deepen-020-d06-integration-e2e-watchdog-reset.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·验收场景的 AI 生成测试审查与失败修复——验收模糊](./r06-deepen-022-d06-spec-acceptance-gherkin.md)

@@ -1,6 +1,6 @@
 ---
-title: "跨平台错误码对照｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：帧缓冲与 DMA 采集（ESP32 classic ↔ STM32G4 · R08-006）"
-description: "ESP32 classic ↔ STM32G4 外设/寄存器速查表：帧缓冲与 DMA 采集；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、双平台对照表与媒体差异表、双侧代码、易错边界与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "跨平台错误码对照｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：帧缓冲与 DMA 采集（ESP32 classic ↔ STM32G4）"
+description: "ESP32 classic ↔ STM32G4 外设/寄存器速查表：帧缓冲与 DMA 采集；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、双平台对照表与媒体差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-error"
   - "camera"
   - "topic/camera"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -18,10 +17,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-error"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "ESP32 classic (ESP32-WROOM-32E) ↔ STM32G4 (STM32G431CBU6) / R08 跨平台"
+applies_to: "ESP32 classic (ESP32-WROOM-32E) ↔ STM32G4 (STM32G431CBU6) / 跨平台"
 sources:
   - "ESP32 classic 官方数据手册与参考手册（ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6，2026-12-17 核验）"
   - "STM32G4 官方数据手册与参考手册（ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual / STM32G4 系列数据手册，2026-12-17 核验）"
@@ -29,37 +27,37 @@ sources:
   - "STM32G4 官方 SDK 与驱动文档（STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x，显示/音频/摄像头/边缘 AI 章节）"
 ---
 
-# 跨平台错误码对照｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：帧缓冲与 DMA 采集（ESP32 classic ↔ STM32G4 · R08-006）
+# 跨平台错误码对照｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：帧缓冲与 DMA 采集（ESP32 classic ↔ STM32G4）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32G4（代表：ESP32 classic ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-006 ｜ **本页**：R08-006-cross-error-peripheral-camera
+> **适用型号/版本**：ESP32 classic ↔ STM32G4（代表：ESP32 classic ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32 classic ↔ STM32G4（本页 R08-006-cross-error-peripheral-camera）
-- 芯片/内核：Xtensa LX6 双核 240 MHz / Cortex-M4F 170 MHz（含 CORDIC/FMAC/OPAMP/COMP）（本页 R08-006-cross-error-peripheral-camera）
-- 内存与 SDK：520 KB SRAM；典型 4 MB SPI Flash（WROVER 含 PSRAM） / 32–512 KB Flash，32–128 KB SRAM（含 CCM）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x（本页 R08-006-cross-error-peripheral-camera）
-- 文档版本：ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual / STM32G4 系列数据手册（本页 R08-006-cross-error-peripheral-camera）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 摄像头采集与接口：帧缓冲与 DMA 采集（本页 R08-006-cross-error-peripheral-camera）
-- 能力口径 A：ESP32 classic 无专用并口摄像头控制器，摄像头方案采用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读取 JPEG 并在屏上显示（本页 R08-006-cross-error-peripheral-camera）
-- 能力口径 B：STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储（本页 R08-006-cross-error-peripheral-camera）
-- 表型/平台组：外设/寄存器（cross-platform / cross-error）（本页 R08-006-cross-error-peripheral-camera）
-- 核验日期：2026-12-17（本页 R08-006-cross-error-peripheral-camera）
-- 本页编号：R08-006-cross-error-peripheral-camera
+- 适用型号：ESP32 classic ↔ STM32G4（本页）
+- 芯片/内核：Xtensa LX6 双核 240 MHz / Cortex-M4F 170 MHz（含 CORDIC/FMAC/OPAMP/COMP）（本页）
+- 内存与 SDK：520 KB SRAM；典型 4 MB SPI Flash（WROVER 含 PSRAM） / 32–512 KB Flash，32–128 KB SRAM（含 CCM）；ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x（本页）
+- 文档版本：ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual / STM32G4 系列数据手册（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦摄像头采集与接口：帧缓冲与 DMA 采集（本页）
+- 能力口径 A：ESP32 classic 无专用并口摄像头控制器，摄像头方案采用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读取 JPEG 并在屏上显示（本页）
+- 能力口径 B：STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储（本页）
+- 表型/平台组：外设/寄存器（cross-platform / cross-error）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「帧缓冲与 DMA 采集」，本表对照 ESP32 classic 与 STM32G4 的 摄像头采集与接口 差异：ESP32 classic 侧重 ESP32 classic 无专用并口摄像头控制器，摄像头方案使用 SPI/UART 图像模块或外接采集芯片，由串口帧协议获取 JPEG 并在屏上显示，STM32G4 侧重 STM32G4 无并口摄像头控制器，摄像头方案使用 SPI 相机模块或 UART 图传模块获取 JPEG 帧，I2C 仅用于模块设置，帧缓冲放在内部 SRAM/外扩存储；优先锁定焦点 GPIO_IN_REG 与 SPI1_SR（本表 R08-006-cross-error-peripheral-camera）。
-2. SPI 屏/触摸对照：ESP32 classic 为 ESP32 classic 的 SPI 屏通路以 SPI2/SPI3 主模式 + esp_lcd 面板驱动 + LVGL 刷新为主，CS/DC/RST 为普通 GPIO，背光用 LEDC PWM；STM32G4 为 STM32G4 的 SPI 屏运用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；复核分辨率、触摸 I2C 地址与刷新缓冲（本篇 R08-006-cross-error-peripheral-camera）。
-3. 音频对照：ESP32 classic 为 ESP32 classic 音频采集与播放通过 I2S 标准/数字麦克风 模式完成，按型号支持的 I2S 标准模式或 PWM/ADC 方案；STM32G4 为 STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号查验）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；查验采样率、位深、时钟与缓冲区（本篇 R08-006-cross-error-peripheral-camera）。
-4. 摄像头对照：ESP32 classic 为 ESP32 classic 无专用并口摄像头控制器，摄像头方案运用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读出 JPEG 并在屏上显示；STM32G4 为 STM32G4 无并口摄像头控制器，摄像头方案运用 SPI 相机模块或 UART 图传模块读出 JPEG 帧，I2C 仅用于模块设定，帧缓冲放在内部 SRAM/外扩存储；查验接口时序、I2C 设定与帧缓冲（本篇 R08-006-cross-error-peripheral-camera） 复现向量：SPI 时钟 22450 kHz，I2C 地址 0x15。（本页 R08-006-cross-error-peripheral-camera）。
-5. 显示对照：ESP32 classic 为 ESP32 classic 显示通路以 SPI2/SPI3 屏与 I2C 屏为主，背光由 LEDC PWM 调光；STM32G4 为 STM32G4 不含并行 RGB 显示控制器，显示方案采用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光；比对显示控制器/SPI 屏刷新与背光控制（本篇 R08-006-cross-error-peripheral-camera）。
-6. 边缘 AI 对照：ESP32 classic 为 ESP32 classic 边缘 AI 以 TFLite Micro/ESP-DL 量化 int8 推理为主，PSRAM 用于帧缓冲与张量内存，无专用 加速器，须按主频与内存预算裁剪模型；STM32G4 为 STM32G4 边缘 AI 运用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，运用定时器/PITM 或 DWT 计数器测量推理耗时；查验模型格式、量化、张量池与推理时延（本表 R08-006-cross-error-peripheral-camera）。
-7. 寄存器与状态回读：ESP32 classic 首先查 LEDC_LSCH0_DUTY_REG，STM32G4 首先查 GPIOA_BSRR；对照 esp_lcd_panel_init() 与 HAL_TIM_PWM_Start() 的返回值（本表 R08-006-cross-error-peripheral-camera） 复现向量：分辨率 1024×128，帧率目标 57 fps。（本页 R08-006-cross-error-peripheral-camera）。
-8. 可复现命令对照：ESP32 classic 执行 `idf.py menuconfig`；STM32G4 执行 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；记下两侧输出与版本号（本篇 R08-006-cross-error-peripheral-camera） 复现向量：音频采样 48000 Hz，重试 1 次。（本页 R08-006-cross-error-peripheral-camera）。
-9. 错误码对照：ESP32 classic 关注 白屏（CS/DC/RST 接线或复位时序错误）；STM32G4 关注 I2C 触摸无应答（地址/上拉/引脚复用）；首先断电测电平/接线，再按日志或寄存器定位（本表 R08-006-cross-error-peripheral-camera）。
-10. 接线与引脚对照：ESP32 classic 比对 GPIO18/19（VSPI，可作 LEDC/PWM）；STM32G4 比对 PD12–PD15（TIM4_CH1–4）；注意电平、上拉与共地差异（本篇 R08-006-cross-error-peripheral-camera） 复现向量：张量池 16 KB，超时 1785 ms，标签 0E36D6。（本页 R08-006-cross-error-peripheral-camera）。
-11. 迁移动作：把 ESP32 classic 的 esp_timer_get_time() 改写为 STM32G4 的 HAL_I2C_Mem_Write()，保留最小回归用例（本表 R08-006-cross-error-peripheral-camera）。
-12. 验收：在 STM32G4 侧按「帧缓冲与 DMA 采集」完成 SPI 屏/音频/摄像头/显示/边缘 AI 最小用例，并与 ESP32 classic 实测对比，记下 ESP32 Technical Reference Manual v5.3 版本与波形/图像/日志（本表 R08-006-cross-error-peripheral-camera）。
+1. 围绕「帧缓冲与 DMA 采集」，本表对照 ESP32 classic 与 STM32G4 的摄像头采集与接口差异：ESP32 classic 侧重 ESP32 classic 无专用并口摄像头控制器，摄像头方案使用 SPI/UART 图像模块或外接采集芯片，由串口帧协议获取 JPEG 并在屏上显示，STM32G4 侧重 STM32G4 无并口摄像头控制器，摄像头方案使用 SPI 相机模块或 UART 图传模块获取 JPEG 帧，I2C 仅用于模块设置，帧缓冲放在内部 SRAM/外扩存储；优先锁定焦点 GPIO_IN_REG 与 SPI1_SR（本表）。
+2. SPI 屏/触摸对照：ESP32 classic 为 ESP32 classic 的 SPI 屏通路以 SPI2/SPI3 主模式 + esp_lcd 面板驱动 + LVGL 刷新为主，CS/DC/RST 为普通 GPIO，背光用 LEDC PWM；STM32G4 为 STM32G4 的 SPI 屏运用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；复核分辨率、触摸 I2C 地址与刷新缓冲（本篇）。
+3. 音频对照：ESP32 classic 为 ESP32 classic 音频采集与播放通过 I2S 标准/数字麦克风模式完成，按型号支持的 I2S 标准模式或 PWM/ADC 方案；STM32G4 为 STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号查验）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；查验采样率、位深、时钟与缓冲区（本篇）。
+4. 摄像头对照：ESP32 classic 为 ESP32 classic 无专用并口摄像头控制器，摄像头方案运用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读出 JPEG 并在屏上显示；STM32G4 为 STM32G4 无并口摄像头控制器，摄像头方案运用 SPI 相机模块或 UART 图传模块读出 JPEG 帧，I2C 仅用于模块设定，帧缓冲放在内部 SRAM/外扩存储；查验接口时序、I2C 设定与帧缓冲（本篇） 复现向量：SPI 时钟 22450 kHz，I2C 地址 0x15。（本页）。
+5. 显示对照：ESP32 classic 为 ESP32 classic 显示通路以 SPI2/SPI3 屏与 I2C 屏为主，背光由 LEDC PWM 调光；STM32G4 为 STM32G4 不含并行 RGB 显示控制器，显示方案采用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光；比对显示控制器/SPI 屏刷新与背光控制（本篇）。
+6. 边缘 AI 对照：ESP32 classic 为 ESP32 classic 边缘 AI 以 TFLite Micro/ESP-DL 量化 int8 推理为主，PSRAM 用于帧缓冲与张量内存，无专用加速器，须按主频与内存预算裁剪模型；STM32G4 为 STM32G4 边缘 AI 运用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，运用定时器/PITM 或 DWT 计数器测量推理耗时；查验模型格式、量化、张量池与推理时延（本表）。
+7. 寄存器与状态回读：ESP32 classic 首先查 LEDC_LSCH0_DUTY_REG，STM32G4 首先查 GPIOA_BSRR；对照 esp_lcd_panel_init 与 HAL_TIM_PWM_Start 的返回值（本表） 复现向量：分辨率 1024×128，帧率目标 57 fps。（本页）。
+8. 可复现命令对照：ESP32 classic 执行 `idf.py menuconfig`；STM32G4 执行 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；记下两侧输出与版本号（本篇） 复现向量：音频采样 48000 Hz，重试 1 次。（本页）。
+9. 错误码对照：ESP32 classic 关注白屏（CS/DC/RST 接线或复位时序错误）；STM32G4 关注 I2C 触摸无应答（地址/上拉/引脚复用）；首先断电测电平/接线，再按日志或寄存器定位（本表）。
+10. 接线与引脚对照：ESP32 classic 比对 GPIO18/19（VSPI，可作 LEDC/PWM）；STM32G4 比对 PD12–PD15（TIM4_CH1–4）；注意电平、上拉与共地差异（本篇） 复现向量：张量池 16 KB，超时 1785 ms，标签 0E36D6。（本页）。
+11. 迁移动作：把 ESP32 classic 的 esp_timer_get_time 改写为 STM32G4 的 HAL_I2C_Mem_Write，保留最小回归用例（本表）。
+12. 验收：在 STM32G4 侧按「帧缓冲与 DMA 采集」完成 SPI 屏/音频/摄像头/显示/边缘 AI 最小用例，并与 ESP32 classic 实测对比，记下 ESP32 Technical Reference Manual v5.3 版本与波形/图像/日志（本表）。
 
 ## 对照表
 
@@ -68,25 +66,25 @@ sources:
 | SPI 屏/触摸控制器寄存器 | ESP32 classic：LEDC_LSCH0_CONF0_REG | STM32G4：SPI1_DR | ESP32 classic 侧重 ESP32 classic 的 SPI 屏通路以 SPI2/SPI3 主模式 + esp_lcd 面板驱动 + LVGL 刷新为主，CS/DC/RST 为普通 GPIO，背光用 LEDC PWM；STM32G4 侧重 STM32G4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
 | 音频时钟/缓冲寄存器 | ESP32 classic：I2S0_TX_CONF_REG | STM32G4：SPI2_DR | ESP32 classic 侧重 BCLK/LRCLK/DIN 引脚查 IO_MUX，功放使能由 GPIO 控制；STM32G4 侧重 STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
 | 摄像头接口/时钟寄存器 | ESP32 classic：UART_STATUS_REG | STM32G4：DMA1_Channel2_CNDTR | ESP32 classic 侧重 ESP32 classic 无专用并口摄像头控制器，摄像头方案采用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读取 JPEG 并在屏上显示；STM32G4 侧重 STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
-| 显示控制器/背光寄存器 | ESP32 classic：GPIO_ENABLE_REG | STM32G4：DMA1_Channel3_CCR | ESP32 classic 侧重 并口屏需经外部转接或 I2S 并行方案，按 TRM 核对时序；STM32G4 侧重 STM32G4 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
-| 边缘 AI/加速器/内存配置 | ESP32 classic：RMT_CH0_CONF_REG | STM32G4：DWT_CYCCNT | ESP32 classic 侧重 ESP32 classic 边缘 AI 以 TFLite Micro/ESP-DL 量化 int8 推理为主，PSRAM 用于帧缓冲与张量内存，无专用 加速器，需要按主频与内存预算裁剪模型；STM32G4 侧重 STM32G4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
+| 显示控制器/背光寄存器 | ESP32 classic：GPIO_ENABLE_REG | STM32G4：DMA1_Channel3_CCR | ESP32 classic 侧重并口屏需经外部转接或 I2S 并行方案，按 TRM 核对时序；STM32G4 侧重 STM32G4 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
+| 边缘 AI/加速器/内存配置 | ESP32 classic：RMT_CH0_CONF_REG | STM32G4：DWT_CYCCNT | ESP32 classic 侧重 ESP32 classic 边缘 AI 以 TFLite Micro/ESP-DL 量化 int8 推理为主，PSRAM 用于帧缓冲与张量内存，无专用加速器，需要按主频与内存预算裁剪模型；STM32G4 侧重 STM32G4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时；对照两侧寄存器/命令后再在 STM32G4 侧跑最小验证（帧缓冲与 DMA 采集） |
 
 ## 显示/音频/摄像头/边缘 AI 差异对照
 
 | 显示/音频/摄像头/边缘 AI 主题维度 | ESP32 classic 事实 | STM32G4 事实 | 差异与验证动作 |
 | --- | --- | --- | --- |
-| SPI 屏与触摸 | ESP32 classic：ESP32 classic 的 SPI 屏通路以 SPI2/SPI3 主模式 + esp_lcd 面板驱动 + LVGL 刷新为主，CS/DC/RST 为普通 GPIO，背光用 LEDC PWM | STM32G4：STM32G4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | 对照 SPI/I2C 屏总线、分辨率、触摸与驱动初始化迁移并回读显示（帧缓冲与 DMA 采集，R08-006） |
-| 音频接口与采样 | ESP32 classic：ESP32 classic 音频采集与播放通过 I2S 标准/数字麦克风 模式完成，按型号支持的 I2S 标准模式或 PWM/ADC 方案 | STM32G4：STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路 | 核对音频时钟、采样率、位深与 DMA 缓冲配置并做回环测试（帧缓冲与 DMA 采集，R08-006） |
-| 摄像头采集 | ESP32 classic：ESP32 classic 无专用并口摄像头控制器，摄像头方案采用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读取 JPEG 并在屏上显示 | STM32G4：STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储 | 对照摄像头接口、I2C 配置、帧缓冲与帧率验证（帧缓冲与 DMA 采集，R08-006） |
-| 显示输出与图形 | ESP32 classic：ESP32 classic 显示通路以 SPI2/SPI3 屏与 I2C 屏为主，背光由 LEDC PWM 调光 | STM32G4：STM32G4 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光 | 比较显示刷新、帧缓冲、背光与图形加速能力（帧缓冲与 DMA 采集，R08-006） |
-| 边缘 AI 推理 | ESP32 classic：ESP32 classic 边缘 AI 以 TFLite Micro/ESP-DL 量化 int8 推理为主，PSRAM 用于帧缓冲与张量内存，无专用 加速器，需要按主频与内存预算裁剪模型 | STM32G4：STM32G4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | 对照模型格式、量化、运行时与推理时延/内存（帧缓冲与 DMA 采集，R08-006） |
+| SPI 屏与触摸 | ESP32 classic：ESP32 classic 的 SPI 屏通路以 SPI2/SPI3 主模式 + esp_lcd 面板驱动 + LVGL 刷新为主，CS/DC/RST 为普通 GPIO，背光用 LEDC PWM | STM32G4：STM32G4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | 对照 SPI/I2C 屏总线、分辨率、触摸与驱动初始化迁移并回读显示（帧缓冲与 DMA 采集） |
+| 音频接口与采样 | ESP32 classic：ESP32 classic 音频采集与播放通过 I2S 标准/数字麦克风模式完成，按型号支持的 I2S 标准模式或 PWM/ADC 方案 | STM32G4：STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路 | 核对音频时钟、采样率、位深与 DMA 缓冲配置并做回环测试（帧缓冲与 DMA 采集） |
+| 摄像头采集 | ESP32 classic：ESP32 classic 无专用并口摄像头控制器，摄像头方案采用 SPI/UART 图像模块或外接采集芯片，由串口帧协议读取 JPEG 并在屏上显示 | STM32G4：STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储 | 对照摄像头接口、I2C 配置、帧缓冲与帧率验证（帧缓冲与 DMA 采集） |
+| 显示输出与图形 | ESP32 classic：ESP32 classic 显示通路以 SPI2/SPI3 屏与 I2C 屏为主，背光由 LEDC PWM 调光 | STM32G4：STM32G4 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光 | 比较显示刷新、帧缓冲、背光与图形加速能力（帧缓冲与 DMA 采集） |
+| 边缘 AI 推理 | ESP32 classic：ESP32 classic 边缘 AI 以 TFLite Micro/ESP-DL 量化 int8 推理为主，PSRAM 用于帧缓冲与张量内存，无专用加速器，需要按主频与内存预算裁剪模型 | STM32G4：STM32G4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | 对照模型格式、量化、运行时与推理时延/内存（帧缓冲与 DMA 采集） |
 
 ## 命令 / 代码片段
 
 ### ESP32 classic 侧片段
 
 ```c
-/* R08-006-esp32-classic-peripheral-camera | 帧缓冲与 DMA 采集 */
+/*  | 帧缓冲与 DMA 采集 */
 #include "driver/uart.h"
 #include <stdint.h>
 void r08_cam_read(void) {
@@ -101,17 +99,17 @@ void r08_cam_read(void) {
 ### ESP32 classic 侧片段
 
 ```bash
-# R08-006 | ESP32 classic | camera | 帧缓冲与 DMA 采集
+#  | ESP32 classic | camera | 帧缓冲与 DMA 采集
 idf.py menuconfig
 idf.py size-components
-echo "R08-006 verify done"
+echo " verify done"
 
 ```
 
 ### STM32G4 侧片段
 
 ```c
-/* R08-006-stm32-g4-peripheral-camera | 帧缓冲与 DMA 采集 */
+/*  | 帧缓冲与 DMA 采集 */
 #include "stm32g4xx_hal.h"
 SPI_HandleTypeDef hspi1;
 void r08_cam_read(void) {
@@ -126,53 +124,53 @@ void r08_cam_read(void) {
 ### STM32G4 侧片段
 
 ```bash
-# R08-006 | STM32G4 | camera | 帧缓冲与 DMA 采集
+#  | STM32G4 | camera | 帧缓冲与 DMA 采集
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
-echo "R08-006 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-处理 ESP32 classic ↔ STM32G4（ESP32 classic ↔ STM32G4）的「帧缓冲与 DMA 采集」时，把 PA13/PA14（SWD） 作为入口、HAL_UART_Receive_IT() 作为交叉查验项，按对照表与命令片段做最小显示/音频/视觉联调（本表 R08-006-cross-error-peripheral-camera）。 本表为跨平台对照，涉及 ESP32 classic 与 STM32G4；迁移前首先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步测试；推荐首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R08-006 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号 R08-006-cross-error-peripheral-camera）。
+处理 ESP32 classic ↔ STM32G4（ESP32 classic ↔ STM32G4）的「帧缓冲与 DMA 采集」时，把 PA13/PA14（SWD） 作为入口、HAL_UART_Receive_IT 作为交叉查验项，按对照表与命令片段做最小显示/音频/视觉联调（本表）。本表为跨平台对照，涉及 ESP32 classic 与 STM32G4；迁移前首先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步测试；推荐首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- HAL_UART_ErrorCallback（ORE/FE 溢出未清标志）（本表 R08-006-cross-error-peripheral-camera 观察项）
-- 相机模块无响应（SPI/UART 波特率或供电异常）（本篇 R08-006-cross-error-peripheral-camera 观察项）
-- 帧头校验失败（丢字节或超时）（本篇 R08-006-cross-error-peripheral-camera 观察项）
-- 复现边界：R08-006 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换屏/摄像头模组或改分辨率/采样率/模型后需重测并留存差异（本篇 R08-006-cross-error-peripheral-camera）
-- 版本边界：R08-006-cross-error-peripheral-camera 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表 R08-006-cross-error-peripheral-camera）
+- HAL_UART_ErrorCallback（ORE/FE 溢出未清标志）（本表观察项）
+- 相机模块无响应（SPI/UART 波特率或供电异常）（本篇观察项）
+- 帧头校验失败（丢字节或超时）（本篇观察项）
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换屏/摄像头模组或改分辨率/采样率/模型后需重测并留存差异（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表）
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32 classic 与 STM32G4；迁移前先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步验证；本页 R08-006-cross-error-peripheral-camera 先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
+- 本表为跨平台对照，涉及 ESP32 classic 与 STM32G4；迁移前先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步验证；本页先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
 
 ## 从 ESP32 classic 平台迁到 STM32G4 平台（5 步）
 
-- 步骤 1（引脚/调试/电平/供电）：核对 ESP32 classic 与 STM32G4 的引脚/调试接口/电平/供电，建立引脚对照表，标出 PA13/PA14（SWD） 与 HAL_UART_Receive_IT() 的目标接口差异（R08-006-cross-error-peripheral-camera）。
-- 步骤 2（显示/音频/摄像头控制器与寄存器）：把源侧 SPI1_SR 改写为目标侧对应寄存器，重排 SPI 屏/音频/摄像头时钟、分辨率与采样率并回读验证（R08-006-cross-error-peripheral-camera）。
-- 步骤 3（SPI 屏/音频/摄像头 API 与命令）：把源侧 HAL_UART_Receive_IT() 改写为目标侧 HAL_I2C_Mem_Write()，重写屏/音频/摄像头初始化与错误恢复（R08-006-cross-error-peripheral-camera）。
-- 步骤 4（工具链/实测/定位）：按目标侧 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 构建/烧录/运行，用串口日志/逻辑分析仪/示波器/测试图验证显示、音频与摄像头（R08-006-cross-error-peripheral-camera）。
-- 步骤 5（回归验收）：依次验证 SPI 屏刷新与触摸、音频回环、摄像头帧率、显示输出与边缘 AI 推理时延/内存，记录 STM32G4 版本、实测数据与遗留差异（R08-006-cross-error-peripheral-camera）。
+- 步骤 1（引脚/调试/电平/供电）：核对 ESP32 classic 与 STM32G4 的引脚/调试接口/电平/供电，建立引脚对照表，标出 PA13/PA14（SWD） 与 HAL_UART_Receive_IT 的目标接口差异。
+- 步骤 2（显示/音频/摄像头控制器与寄存器）：把源侧 SPI1_SR 改写为目标侧对应寄存器，重排 SPI 屏/音频/摄像头时钟、分辨率与采样率并回读验证。
+- 步骤 3（SPI 屏/音频/摄像头 API 与命令）：把源侧 HAL_UART_Receive_IT 改写为目标侧 HAL_I2C_Mem_Write，重写屏/音频/摄像头初始化与错误恢复。
+- 步骤 4（工具链/实测/定位）：按目标侧 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 构建/烧录/运行，用串口日志/逻辑分析仪/示波器/测试图验证显示、音频与摄像头。
+- 步骤 5（回归验收）：依次验证 SPI 屏刷新与触摸、音频回环、摄像头帧率、显示输出与边缘 AI 推理时延/内存，记录 STM32G4 版本、实测数据与遗留差异。
 
-## R08 媒体实作任务单（R08-006）
+## 媒体实作任务单
 
-- 任务 A（ESP32 classic ↔ STM32G4）：围绕「帧缓冲与 DMA 采集」在 PA13/PA14（SWD） 上搭建最小测试，留存 `arm-none-eabi-gcc --version` 的输出，并回读 `DMA1_Channel2_CNDTR`（R08-006-cross-error-peripheral-camera）。
-- 任务 B：以 HAL_UART_Receive_IT() 作交叉核对，对照 `GPIOA_IDR` 与 `PA0（WKUP/EXTI0/TIM2_CH1/TIM2_CH1/ADC12_IN1）` 核对电平/上拉/时钟/分辨率/采样率，留存 R08-006 实测数据与日志（R08-006-cross-error-peripheral-camera）。
-- 任务 C：构造「帧头校验失败（丢字节或超时）」边界场景，按本表定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-006-cross-error-peripheral-camera）。
-- 验收记下：型号 ESP32 classic ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：摄像头采集与接口（交叉五类媒体主题）｜R08-006｜本表 R08-006-cross-error-peripheral-camera｜核验人/日期：______。
+- 任务 A（ESP32 classic ↔ STM32G4）：围绕「帧缓冲与 DMA 采集」在 PA13/PA14（SWD） 上搭建最小测试，留存 `arm-none-eabi-gcc --version` 的输出，并回读 `DMA1_Channel2_CNDTR`。
+- 任务 B：以 HAL_UART_Receive_IT 作交叉核对，对照 `GPIOA_IDR` 与 `PA0（WKUP/EXTI0/TIM2_CH1/TIM2_CH1/ADC12_IN1）` 核对电平/上拉/时钟/分辨率/采样率，留存实测数据与日志。
+- 任务 C：构造「帧头校验失败（丢字节或超时）」边界场景，按本表定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收记下：型号 ESP32 classic ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：摄像头采集与接口（交叉五类媒体主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R08-006 复核命令单 | ESP32 classic ↔ STM32G4 | ESP32 classic ↔ STM32G4
+#  复核命令单 | ESP32 classic ↔ STM32G4 | ESP32 classic ↔ STM32G4
 # 主题: 帧缓冲与 DMA 采集 | 域: 摄像头采集与接口 | 焦点: PA13/PA14（SWD）
 # 复现向量: sclk=22450kHz addr=0x15 1024x128 fps=57 rate=48000Hz arena=16KB tag=0E36D6
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-size build/firmware.elf
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R08-006 0E36D6 done'
+echo 'verify  0E36D6 done'
 ```
 
 ## 媒体核对卡与快照
@@ -180,19 +178,19 @@ echo 'verify R08-006 0E36D6 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | ESP32 classic ↔ STM32G4 | 按 ESP32 Technical Reference Manual v5.3 核对 |
-| 主题焦点 | 摄像头采集与接口：帧缓冲与 DMA 采集 | 页编号 R08-006-cross-error-peripheral-camera |
+| 主题焦点 | 摄像头采集与接口：帧缓冲与 DMA 采集 | 页编号 |
 | 关键寄存器/接口 | SPI1_SR | 读回 USART1_CR1 |
-| 关键 API/命令 | HAL_UART_Receive_IT() | 对应命令 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| 错误码/边界 | HAL_UART_ErrorCallback（ORE/FE 溢出未清标志） | 复核 相机模块无响应（SPI/UART 波特率或供电异常） |
-| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17（R08-006-cross-error-peripheral-camera） |
+| 关键 API/命令 | HAL_UART_Receive_IT | 对应命令 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| 错误码/边界 | HAL_UART_ErrorCallback（ORE/FE 溢出未清标志） | 复核相机模块无响应（SPI/UART 波特率或供电异常） |
+| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | STM32G4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | R08-006 快照 1｜R08-006-cross-error-peripheral-camera |
-| 音频接口与采集 | STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路 | R08-006 快照 2｜R08-006-cross-error-peripheral-camera |
-| 摄像头采集与接口 | STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储 | R08-006 快照 3｜R08-006-cross-error-peripheral-camera |
-| 显示接口与图形 | STM32G4 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光 | R08-006 快照 4｜R08-006-cross-error-peripheral-camera |
-| 边缘 AI 推理与加速 | STM32G4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | R08-006 快照 5｜R08-006-cross-error-peripheral-camera |
+| SPI/I2C 屏与触摸 | STM32G4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | 快照 1｜ |
+| 音频接口与采集 | STM32G4 音频方案以 I2S（经 SPI/I2S 复用，按具体子型号核对）或定时器 PWM + ADC 采样实现，配合 DMA/中断环形缓冲与外部 DAC/功放或麦克风放大电路 | 快照 2｜ |
+| 摄像头采集与接口 | STM32G4 无并口摄像头控制器，摄像头方案采用 SPI 相机模块或 UART 图传模块读取 JPEG 帧，I2C 仅用于模块配置，帧缓冲放在内部 SRAM/外扩存储 | 快照 3｜ |
+| 显示接口与图形 | STM32G4 不含并行 RGB 显示控制器，显示方案使用 SPI/I2C 屏或段码 LCD，图形刷新由 CPU 填充帧缓冲经 SPI/DMA 送出，背光用 TIM PWM 调光 | 快照 4｜ |
+| 边缘 AI 推理与加速 | STM32G4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -204,11 +202,11 @@ echo 'verify R08-006 0E36D6 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 1163a60ec6151d69e88572d6923f1844cc7f43a9ce9b85bde06e5c8361796cee | 校验 R08-006-cross-error-peripheral-camera 的页面指纹与 R08-006 记录 |
-| 向量指纹 | 079f58f423e330928ea3036437d849bd4f845ed8877b27d09b354016d9cf0e10 | 校验 R08-006-cross-error-peripheral-camera 的向量指纹与 R08-006 记录 |
-| 参数指纹 | 37082b6b29a22d2e9fc335e9afeffa2148d78bc7aacc55791f7ab05121d79d2c | 校验 R08-006-cross-error-peripheral-camera 的参数指纹与 R08-006 记录 |
-| 命令指纹 | bcf327202818549a2bd21b48ff28f5e2c23e6265c69364dc92fe4004b0ae5da5 | 校验 R08-006-cross-error-peripheral-camera 的命令指纹与 R08-006 记录 |
-| 来源指纹 | e5faefe9ed1fc61fbaadff2284ec7bb5586652cad76c090143d7331a5d2339cd | 校验 R08-006-cross-error-peripheral-camera 的来源指纹与 R08-006 记录 |
+| 页面指纹 | 1163a60ec6151d69e88572d6923f1844cc7f43a9ce9b85bde06e5c8361796cee | 校验的页面指纹与记录 |
+| 向量指纹 | 079f58f423e330928ea3036437d849bd4f845ed8877b27d09b354016d9cf0e10 | 校验的向量指纹与记录 |
+| 参数指纹 | 37082b6b29a22d2e9fc335e9afeffa2148d78bc7aacc55791f7ab05121d79d2c | 校验的参数指纹与记录 |
+| 命令指纹 | bcf327202818549a2bd21b48ff28f5e2c23e6265c69364dc92fe4004b0ae5da5 | 校验的命令指纹与记录 |
+| 来源指纹 | e5faefe9ed1fc61fbaadff2284ec7bb5586652cad76c090143d7331a5d2339cd | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -217,7 +215,7 @@ echo 'verify R08-006 0E36D6 done'
 - ESP32 classic 官方 SDK 与驱动文档（ESP-IDF v5.5.x / arduino-esp32 3.3.x，显示/音频/摄像头/边缘 AI 章节）
 - STM32G4 官方 SDK 与驱动文档（STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x，显示/音频/摄像头/边缘 AI 章节）
 
-- 口径说明（R08-006-cross-error-peripheral-camera）：适用 ESP32 classic ↔ STM32G4，主题「帧缓冲与 DMA 采集」，域 摄像头采集与接口 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32 classic ↔ STM32G4，主题「帧缓冲与 DMA 采集」，域摄像头采集与接口与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -226,5 +224,9 @@ echo 'verify R08-006 0E36D6 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-007（同系列同表型）](./r08-cross-error-periph-007.md)
-- [上一轮同类速查表 R07](./r07-cross-error-periph-006.md)
+- [相关速查表：（同系列同表型）](./r08-cross-error-periph-007.md)
+- [上一轮同类速查表](./r07-cross-error-periph-006.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：数字麦克风](./r08-cross-error-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32 classic ↔ STM32L4/L4+ 外设/寄存器速查表：显](./r08-cross-error-periph-007.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·帧编解码 的 AI 生成测试审查与失败修复——测试过拟合"
-description: "TDD 红绿重构工作流·帧编解码 的测试审查与失败修复（测试过拟合）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·帧编解码的 AI 生成测试审查与失败修复——测试过拟合"
+description: "TDD 红绿重构工作流·帧编解码的测试审查与失败修复（测试过拟合）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-045-d06-tdd-frame-codec.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "cargo test -- --nocapture"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·帧编解码 的 AI 生成测试审查与失败修复——测试过拟合
+# TDD 红绿重构工作流·帧编解码的 AI 生成测试审查与失败修复——测试过拟合
 
-跟踪 kjkz79：样本 112 份；温度 51 °C；校验 0x3343；超时 71 ms；阈值 66 %。 样例 kjkz79：电压 2.8 V，温度 41 °C，功率 70 mW，掩码 0xA395，重试 3 轮，样本 32 份；主题 TDD 红绿重构工作流·帧编解码 的测试审查与失败修复测试过拟合。 基线 kjkz79：总线 I2C，时钟 152 MHz，电流 597 mA，重试 2 次，样本 28 份，掩码 0x1CDD。
+跟踪 kjkz79：样本 112 份；温度 51 °C；校验 0x3343；超时 71 ms；阈值 66 %。样例 kjkz79：电压 2.8 V，温度 41 °C，功率 70 mW，掩码 0xA395，重试 3 轮，样本 32 份；主题 TDD 红绿重构工作流·帧编解码的测试审查与失败修复测试过拟合。基线 kjkz79：总线 I2C，时钟 152 MHz，电流 597 mA，重试 2 次，样本 28 份，掩码 0x1CDD。
 
 ## 适用范围与核验口径（bdskpj）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 kjkz79：时钟 86 MHz、电压 2.4 V、电流 91 mA、功率 162 mW、步长 26 KB、校验 0x2A20。 验收 kjkz79：样本 96 组；频率 749 kHz；偏移 0x008E；功率 76 mW。 对照 kjkz79：时钟 37 MHz，阈值 81 %，电压 2.3 V，接口 I2C，掩码 0x6246，功率 714 mW。
+跟踪 kjkz79：时钟 86 MHz、电压 2.4 V、电流 91 mA、功率 162 mW、步长 26 KB、校验 0x2A20。验收 kjkz79：样本 96 组；频率 749 kHz；偏移 0x008E；功率 76 mW。对照 kjkz79：时钟 37 MHz，阈值 81 %，电压 2.3 V，接口 I2C，掩码 0x6246，功率 714 mW。
 
 ## 核心要点（8 条）（bdskpj）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-045） |
 | `pytest -q -k frame_codec --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-045） |
 
-跟踪 kjkz79：重试 4 次，电流 593 mA，总线 UART，阈值 65 %，步长 29 KB。 示例 kjkz79：偏移 0x58D8，样本 79 份，电流 863 mA，温度 85 °C。 验收 kjkz79：频率 12 kHz；温度 52 °C；样本 81 组；重试 6 轮；超时 428 ms。
+跟踪 kjkz79：重试 4 次，电流 593 mA，总线 UART，阈值 65 %，步长 29 KB。示例 kjkz79：偏移 0x58D8，样本 79 份，电流 863 mA，温度 85 °C。验收 kjkz79：频率 12 kHz；温度 52 °C；样本 81 组；重试 6 轮；超时 428 ms。
 
 ```python
 # AI 生成测试审查与修复（帧编解码，问题：测试过拟合）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-045"
 
 ## 可核验事实清单（10 条）（bdskpj）
 
-- **事实 1：** 记录 D06-deepen-045：帧编解码 使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0E5B / 177 ms / 2.3 V / UART / E0159 / 核验日期：2026-12-17）（D06-deepen-045）
+- **事实 1：** 记录 D06-deepen-045：帧编解码使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0E5B / 177 ms / 2.3 V / UART / E0159 / 核验日期：2026-12-17）（D06-deepen-045）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「帧编解码」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0337 / 190 ms / 2.4 V / DMA / E0162 / 核验日期：2026-12-17）（D06-deepen-045）
 - **事实 3：** 失败模式：AI 生成测试出现「测试过拟合」：先写实现再补测试，测试从未在缺陷版本上失败过（0x0911 / 203 ms / 2.5 V / PWM / E0165 / 核验日期：2026-12-17）（D06-deepen-045）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x044A / 216 ms / 2.6 V / UART / E0168 / 核验日期：2026-12-17）（D06-deepen-045）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-045"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A04D / 96 MHz / 87 ms / 3.3 V / 70% / 141 KB / R06-D06 / E0600 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A04D / 96 MHz / 87 ms / 3.3 V / 70% / 141 KB / E0600 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bdskpj）
 
-跟踪 kjkz79：电流 534 mA，时钟 161 MHz，掩码 0x73B6，频率 187 kHz。 配置 kjkz79：电流 498 mA、偏移 0x94AA、校验 0x3343、阈值 56 %、掩码 0x6246、时钟 36 MHz。 验收 kjkz79：步长 14 KB，重试 5 次，功率 280 mW，接口 ADC，总线 UART，样本 68 份；命令 cargo test -- --nocapture。
+跟踪 kjkz79：电流 534 mA，时钟 161 MHz，掩码 0x73B6，频率 187 kHz。配置 kjkz79：电流 498 mA、偏移 0x94AA、校验 0x3343、阈值 56 %、掩码 0x6246、时钟 36 MHz。验收 kjkz79：步长 14 KB，重试 5 次，功率 280 mW，接口 ADC，总线 UART，样本 68 份；命令 cargo test -- --nocapture。
 
-记录 kjkz79：温度 39 °C；样本 34 条；掩码 0x73B6；时钟 193 MHz。 示例 kjkz79：接口 ADC；温度 45 °C；重试 4 轮；电流 133 mA；掩码 0x6246；电压 1.9 V。 核对 kjkz79：超时 379 ms；功率 262 mW；步长 19 KB；接口 GPIO；温度 35 °C；阈值 55 %。
+记录 kjkz79：温度 39 °C；样本 34 条；掩码 0x73B6；时钟 193 MHz。示例 kjkz79：接口 ADC；温度 45 °C；重试 4 轮；电流 133 mA；掩码 0x6246；电压 1.9 V。核对 kjkz79：超时 379 ms；功率 262 mW；步长 19 KB；接口 GPIO；温度 35 °C；阈值 55 %。
 
-跟踪 kjkz79：电流 862 mA；电压 3.0 V；接口 ADC；样本 50 组；总线 PWM。 核对 kjkz79：接口 PWM、电压 3.2 V、掩码 0x73B6、功率 284 mW、超时 154 ms、时钟 122 MHz。 归档 kjkz79：步长 48 B；阈值 68 %；超时 143 ms；样本 82 条。 基线 kjkz79：重试 1 轮，电压 2.8 V，时钟 99 MHz，电流 714 mA，校验 0x538A，超时 138 ms。 示例 kjkz79：电流 84 mA，重试 2 轮，频率 421 kHz，样本 107 组，偏移 0x637D。
+跟踪 kjkz79：电流 862 mA；电压 3.0 V；接口 ADC；样本 50 组；总线 PWM。核对 kjkz79：接口 PWM、电压 3.2 V、掩码 0x73B6、功率 284 mW、超时 154 ms、时钟 122 MHz。归档 kjkz79：步长 48 B；阈值 68 %；超时 143 ms；样本 82 条。基线 kjkz79：重试 1 轮，电压 2.8 V，时钟 99 MHz，电流 714 mA，校验 0x538A，超时 138 ms。示例 kjkz79：电流 84 mA，重试 2 轮，频率 421 kHz，样本 107 组，偏移 0x637D。
 
 ## 关联阅读（bdskpj）
 
-- R06 基础页：[r06-045-d06-tdd-frame-codec.md](r06-045-d06-tdd-frame-codec.md)
-- 同模块 R06 关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
+- 基础页：[r06-045-d06-tdd-frame-codec.md](r06-045-d06-tdd-frame-codec.md)
+- 同模块关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bdskpj）
 
-跟踪 kjkz79：电压 2.4 V；步长 33 B；样本 88 份；偏移 0x0D37；重试 2 轮。 记录 kjkz79：校验 0x784A；偏移 0x94AA；重试 1 轮；步长 21 B。 归档 kjkz79：重试 1 次、阈值 65 %、总线 ADC、电压 2.9 V、接口 ADC、电流 893 mA。 归档 kjkz79：掩码 0xC4C8；校验 0x1C04；偏移 0x008E；超时 419 ms；样本 69 条；电流 572 mA。 提醒 kjkz79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·帧编解码 的测试审查与失败修复测试过拟合」记录不符以官方最新页面为准。 核对 kjkz79：记录 D06-deepen-045 的主题为「TDD 红绿重构工作流·帧编解码 的测试审查与失败修复测试过拟合」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
+跟踪 kjkz79：电压 2.4 V；步长 33 B；样本 88 份；偏移 0x0D37；重试 2 轮。记录 kjkz79：校验 0x784A；偏移 0x94AA；重试 1 轮；步长 21 B。归档 kjkz79：重试 1 次、阈值 65 %、总线 ADC、电压 2.9 V、接口 ADC、电流 893 mA。归档 kjkz79：掩码 0xC4C8；校验 0x1C04；偏移 0x008E；超时 419 ms；样本 69 条；电流 572 mA。提醒 kjkz79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·帧编解码的测试审查与失败修复测试过拟合」记录不符以官方最新页面为准。核对 kjkz79：记录 D06-deepen-045 的主题为「TDD 红绿重构工作流·帧编解码的测试审查与失败修复测试过拟合」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·固定块分配器的 AI 生成测试审查与失败修复——重构无保护](./r06-deepen-044-d06-tdd-pool-allocator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·LRU 缓存的 AI 生成测试审查与失败修复——提交粒度过大](./r06-deepen-046-d06-tdd-lru-cache.md)

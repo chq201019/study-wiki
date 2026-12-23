@@ -1,17 +1,13 @@
 ---
-title: "C11 模块与 Crate r06-s27：cargo doc 私有项与跨 crate 链接检查"
-description: "C11 模块与 Crate r06-s27：cargo doc 私有项与跨 crate 链接检查：cargo doc 私有项与跨 crate 链接检查（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate cargo doc 私有项与跨 crate 链接检查"
+description: "C11 模块与 Crate r06-s27：cargo doc 私有项与跨 crate 链接检查：cargo doc 私有项与跨 crate 链接检查（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s27：cargo doc 私有项与跨 crate 链接检查
+# C11 模块与 Crate cargo doc 私有项与跨 crate 链接检查
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s27｜主题：cargo doc 私有项与跨 crate 链接检查
 
@@ -46,31 +42,31 @@ verified_at: "2026-12-17"
 
 「cargo doc 私有项与跨 crate 链接检查」把模块与 Crate 的「cargo doc 私有项与跨 crate 链接检查」相关规则中的多个概念编织在一起，讲清「cargo doc 私有项与跨 crate 链接检查」时，适合作为阶段复习的抓手。「cargo doc 私有项与跨 crate 链接检查」看似局部技巧，提示「cargo doc 私有项与跨 crate 链接检查」的实现，实际牵动模块与 Crate 的「cargo doc 私有项与跨 crate 链接检查」相关规则的类型关系与错误处理策略。把「cargo doc 私有项与跨 crate 链接检查」的结论写成检查表并请同伴复跑，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，可以发现遗漏的边界输入与平台假设。围绕「cargo doc 私有项与跨 crate 链接检查」的示例不含隐式环境变量或固定端口，从「cargo doc 私有项与跨 crate 链接检查」出发，避免并行测试与离线环境互相干扰。把「cargo doc 私有项与跨 crate 链接检查」的测试分成单元、集成与文档三层，提示「cargo doc 私有项与跨 crate 链接检查」的实现，可以更清楚看到每层约束边界。
 
-#### 概念地图：cargo doc 私有项与跨 crate 链接检查 的输入、约束与输出
+#### 概念地图：cargo doc 私有项与跨 crate 链接检查的输入、约束与输出
 
-### 要点 1：cargo doc 私有项与跨 crate 链接检查 的版本差异
+### 要点 1：cargo doc 私有项与跨 crate 链接检查的版本差异
 
-「cargo doc 私有项与跨 crate 链接检查 的版本差异」决定「cargo doc 私有项与跨 crate 链接检查」的适用边界，梳理「cargo doc 私有项与跨 crate 链接检查」的约束，越界时编译器通常给出明确错误码或帮助信息。评审「cargo doc 私有项与跨 crate 链接检查」相关代码时请核对，复盘「cargo doc 私有项与跨 crate 链接检查」时，workspace 用一个 Cargo.lock 统一成员依赖版本，结合「cargo doc 私有项与跨 crate 链接检查」，放到「cargo doc 私有项与跨 crate 链接检查」里也要核对，成员 crate 之间可以用路径依赖共享协议类型。完成「cargo doc 私有项与跨 crate 链接检查」示例后尝试删去一处关键行，评估「cargo doc 私有项与跨 crate 链接检查」边界时，记录诊断变化以确认该行职责。复习「cargo doc 私有项与跨 crate 链接检查」时尝试不看示例重写核心函数，按「cargo doc 私有项与跨 crate 链接检查」的规则，再运行测试确认行为一致。
+「cargo doc 私有项与跨 crate 链接检查的版本差异」决定「cargo doc 私有项与跨 crate 链接检查」的适用边界，梳理「cargo doc 私有项与跨 crate 链接检查」的约束，越界时编译器通常给出明确错误码或帮助信息。评审「cargo doc 私有项与跨 crate 链接检查」相关代码时请核对，复盘「cargo doc 私有项与跨 crate 链接检查」时，workspace 用一个 Cargo.lock 统一成员依赖版本，结合「cargo doc 私有项与跨 crate 链接检查」，放到「cargo doc 私有项与跨 crate 链接检查」里也要核对，成员 crate 之间可以用路径依赖共享协议类型。完成「cargo doc 私有项与跨 crate 链接检查」示例后尝试删去一处关键行，评估「cargo doc 私有项与跨 crate 链接检查」边界时，记录诊断变化以确认该行职责。复习「cargo doc 私有项与跨 crate 链接检查」时尝试不看示例重写核心函数，按「cargo doc 私有项与跨 crate 链接检查」的规则，再运行测试确认行为一致。
 
-### 要点 2：cargo doc 私有项与跨 crate 链接检查 的工程经验
+### 要点 2：cargo doc 私有项与跨 crate 链接检查的工程经验
 
-把「cargo doc 私有项与跨 crate 链接检查 的工程经验」的规则映射到「cargo doc 私有项与跨 crate 链接检查」示例的每一行，在「cargo doc 私有项与跨 crate 链接检查」场景里，可以验证理解是否准确。把「cargo doc 私有项与跨 crate 链接检查」落到类型与规则层面，提示「cargo doc 私有项与跨 crate 链接检查」的实现，关键是理解，分析「cargo doc 私有项与跨 crate 链接检查」数据流时，pub(crate)、pub(super) 与私有项控制可见性边界，回到「cargo doc 私有项与跨 crate 链接检查」的验收清单，外部只能访问明确公开的接口。「cargo doc 私有项与跨 crate 链接检查」的实践价值在于让不变量显式化，对「cargo doc 私有项与跨 crate 链接检查」来说，后续维护者能通过类型与测试确认意图。遇到「cargo doc 私有项与跨 crate 链接检查」的疑问时，复现「cargo doc 私有项与跨 crate 链接检查」失败时，先对照本页要点与官方文档，讨论「cargo doc 私有项与跨 crate 链接检查」时，再缩小到最小复现。
+把「cargo doc 私有项与跨 crate 链接检查的工程经验」的规则映射到「cargo doc 私有项与跨 crate 链接检查」示例的每一行，在「cargo doc 私有项与跨 crate 链接检查」场景里，可以验证理解是否准确。把「cargo doc 私有项与跨 crate 链接检查」落到类型与规则层面，提示「cargo doc 私有项与跨 crate 链接检查」的实现，关键是理解，分析「cargo doc 私有项与跨 crate 链接检查」数据流时，pub(crate)、pub(super) 与私有项控制可见性边界，回到「cargo doc 私有项与跨 crate 链接检查」的验收清单，外部只能访问明确公开的接口。「cargo doc 私有项与跨 crate 链接检查」的实践价值在于让不变量显式化，对「cargo doc 私有项与跨 crate 链接检查」来说，后续维护者能通过类型与测试确认意图。遇到「cargo doc 私有项与跨 crate 链接检查」的疑问时，复现「cargo doc 私有项与跨 crate 链接检查」失败时，先对照本页要点与官方文档，讨论「cargo doc 私有项与跨 crate 链接检查」时，再缩小到最小复现。
 
-### 要点 3：cargo doc 私有项与跨 crate 链接检查 的工程落点
+### 要点 3：cargo doc 私有项与跨 crate 链接检查的工程落点
 
-从「cargo doc 私有项与跨 crate 链接检查 的工程落点」切入「cargo doc 私有项与跨 crate 链接检查」，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，可把语言规则、编译器反馈与工程实践串成推理链。「cargo doc 私有项与跨 crate 链接检查」的正确用法建立在这条事实上，对照「cargo doc 私有项与跨 crate 链接检查」要点时，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，针对「cargo doc 私有项与跨 crate 链接检查」，这也是「cargo doc 私有项与跨 crate 链接检查」要守住的边界，所有成员共享一个 Cargo.lock。如果「cargo doc 私有项与跨 crate 链接检查」用于嵌入式或并发场景，梳理「cargo doc 私有项与跨 crate 链接检查」的约束，请另外标注目标平台与内存序假设。如果「cargo doc 私有项与跨 crate 链接检查」的结论依赖版本特性，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，请在页脚或笔记中记录核验日期与官方来源。
+从「cargo doc 私有项与跨 crate 链接检查的工程落点」切入「cargo doc 私有项与跨 crate 链接检查」，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，可把语言规则、编译器反馈与工程实践串成推理链。「cargo doc 私有项与跨 crate 链接检查」的正确用法建立在这条事实上，对照「cargo doc 私有项与跨 crate 链接检查」要点时，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，针对「cargo doc 私有项与跨 crate 链接检查」，这也是「cargo doc 私有项与跨 crate 链接检查」要守住的边界，所有成员共享一个 Cargo.lock。如果「cargo doc 私有项与跨 crate 链接检查」用于嵌入式或并发场景，梳理「cargo doc 私有项与跨 crate 链接检查」的约束，请另外标注目标平台与内存序假设。如果「cargo doc 私有项与跨 crate 链接检查」的结论依赖版本特性，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，请在页脚或笔记中记录核验日期与官方来源。
 
-### 要点 4：cargo doc 私有项与跨 crate 链接检查 的迁移要点
+### 要点 4：cargo doc 私有项与跨 crate 链接检查的迁移要点
 
-「cargo doc 私有项与跨 crate 链接检查 的迁移要点」决定「cargo doc 私有项与跨 crate 链接检查」能否安全复用，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，也决定测试需要覆盖哪些路径。「cargo doc 私有项与跨 crate 链接检查」相关的评审意见常围绕这条事实展开，整理「cargo doc 私有项与跨 crate 链接检查」笔记时，cargo build --bin name 只构建指定二进制，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，回到「cargo doc 私有项与跨 crate 链接检查」的验收清单，--lib 只构建库目标，这也是「cargo doc 私有项与跨 crate 链接检查」要守住的边界，--all-targets 包含测试与示例。在「cargo doc 私有项与跨 crate 链接检查」的复盘里区分语言规则、库 API 与实现错误三类原因，评估「cargo doc 私有项与跨 crate 链接检查」边界时，更容易找到根因。为「cargo doc 私有项与跨 crate 链接检查」准备一个可重复运行的脚本，对「cargo doc 私有项与跨 crate 链接检查」来说，减少手工拷贝命令造成的环境差异。
+「cargo doc 私有项与跨 crate 链接检查的迁移要点」决定「cargo doc 私有项与跨 crate 链接检查」能否安全复用，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，也决定测试需要覆盖哪些路径。「cargo doc 私有项与跨 crate 链接检查」相关的评审意见常围绕这条事实展开，整理「cargo doc 私有项与跨 crate 链接检查」笔记时，cargo build --bin name 只构建指定二进制，定位「cargo doc 私有项与跨 crate 链接检查」诊断时，回到「cargo doc 私有项与跨 crate 链接检查」的验收清单，--lib 只构建库目标，这也是「cargo doc 私有项与跨 crate 链接检查」要守住的边界，--all-targets 包含测试与示例。在「cargo doc 私有项与跨 crate 链接检查」的复盘里区分语言规则、库 API 与实现错误三类原因，评估「cargo doc 私有项与跨 crate 链接检查」边界时，更容易找到根因。为「cargo doc 私有项与跨 crate 链接检查」准备一个可重复运行的脚本，对「cargo doc 私有项与跨 crate 链接检查」来说，减少手工拷贝命令造成的环境差异。
 
-### 要点 5：cargo doc 私有项与跨 crate 链接检查 的平台前提
+### 要点 5：cargo doc 私有项与跨 crate 链接检查的平台前提
 
-研究「cargo doc 私有项与跨 crate 链接检查 的平台前提」时，检查「cargo doc 私有项与跨 crate 链接检查」前，可把「cargo doc 私有项与跨 crate 链接检查」示例故意改错一处，分析「cargo doc 私有项与跨 crate 链接检查」数据流时，观察第一条编译诊断。关于「cargo doc 私有项与跨 crate 链接检查」的实现细节，复现「cargo doc 私有项与跨 crate 链接检查」失败时，一条重要事实是，整理「cargo doc 私有项与跨 crate 链接检查」笔记时，no_std crate 若依赖树中有 crate 默认启用 std，放到「cargo doc 私有项与跨 crate 链接检查」里也要核对，需要显式 default-features = false 并选择兼容特性。围绕「cargo doc 私有项与跨 crate 链接检查」做抽象时，讨论「cargo doc 私有项与跨 crate 链接检查」时，先保证小函数可测试，按「cargo doc 私有项与跨 crate 链接检查」的规则，再决定是否引入 trait 或宏。「cargo doc 私有项与跨 crate 链接检查」的示例整理后可直接放进实验报告，检查「cargo doc 私有项与跨 crate 链接检查」前，但请同时记录工具链版本。
+研究「cargo doc 私有项与跨 crate 链接检查的平台前提」时，检查「cargo doc 私有项与跨 crate 链接检查」前，可把「cargo doc 私有项与跨 crate 链接检查」示例故意改错一处，分析「cargo doc 私有项与跨 crate 链接检查」数据流时，观察第一条编译诊断。关于「cargo doc 私有项与跨 crate 链接检查」的实现细节，复现「cargo doc 私有项与跨 crate 链接检查」失败时，一条重要事实是，整理「cargo doc 私有项与跨 crate 链接检查」笔记时，no_std crate 若依赖树中有 crate 默认启用 std，放到「cargo doc 私有项与跨 crate 链接检查」里也要核对，需要显式 default-features = false 并选择兼容特性。围绕「cargo doc 私有项与跨 crate 链接检查」做抽象时，讨论「cargo doc 私有项与跨 crate 链接检查」时，先保证小函数可测试，按「cargo doc 私有项与跨 crate 链接检查」的规则，再决定是否引入 trait 或宏。「cargo doc 私有项与跨 crate 链接检查」的示例整理后可直接放进实验报告，检查「cargo doc 私有项与跨 crate 链接检查」前，但请同时记录工具链版本。
 
-### 要点 6：cargo doc 私有项与跨 crate 链接检查 的常见误区
+### 要点 6：cargo doc 私有项与跨 crate 链接检查的常见误区
 
-理解「cargo doc 私有项与跨 crate 链接检查」的「cargo doc 私有项与跨 crate 链接检查 的常见误区」需要同时看类型签名与数据流，对照「cargo doc 私有项与跨 crate 链接检查」要点时，而不是只记结论。「cargo doc 私有项与跨 crate 链接检查」的边界测试应围绕这条事实设计，针对「cargo doc 私有项与跨 crate 链接检查」，[patch.crates-io] 可把依赖临时替换为本地路径做调试，讨论「cargo doc 私有项与跨 crate 链接检查」时，这也是「cargo doc 私有项与跨 crate 链接检查」要守住的边界，发布前必须移除或在说明中标注，与「cargo doc 私有项与跨 crate 链接检查」的规则对照，避免下游解析到意外来源。因此在C11 模块与 Crate里处理「cargo doc 私有项与跨 crate 链接检查」时，对照「cargo doc 私有项与跨 crate 链接检查」要点时，应把验证命令写进日常流程，复盘「cargo doc 私有项与跨 crate 链接检查」时，而不是依赖记忆。如果「cargo doc 私有项与跨 crate 链接检查」涉及外部设备或网络，复盘「cargo doc 私有项与跨 crate 链接检查」时，请注明本页内容属于主机模型还是目标板验证。
+理解「cargo doc 私有项与跨 crate 链接检查」的「cargo doc 私有项与跨 crate 链接检查的常见误区」需要同时看类型签名与数据流，对照「cargo doc 私有项与跨 crate 链接检查」要点时，而不是只记结论。「cargo doc 私有项与跨 crate 链接检查」的边界测试应围绕这条事实设计，针对「cargo doc 私有项与跨 crate 链接检查」，[patch.crates-io] 可把依赖临时替换为本地路径做调试，讨论「cargo doc 私有项与跨 crate 链接检查」时，这也是「cargo doc 私有项与跨 crate 链接检查」要守住的边界，发布前必须移除或在说明中标注，与「cargo doc 私有项与跨 crate 链接检查」的规则对照，避免下游解析到意外来源。因此在C11 模块与 Crate里处理「cargo doc 私有项与跨 crate 链接检查」时，对照「cargo doc 私有项与跨 crate 链接检查」要点时，应把验证命令写进日常流程，复盘「cargo doc 私有项与跨 crate 链接检查」时，而不是依赖记忆。如果「cargo doc 私有项与跨 crate 链接检查」涉及外部设备或网络，复盘「cargo doc 私有项与跨 crate 链接检查」时，请注明本页内容属于主机模型还是目标板验证。
 
 ### 本节关键事实核对（cargo doc 私有项与跨 crate 链接检查）
 
@@ -81,7 +77,7 @@ verified_at: "2026-12-17"
 
 ## 示例验证
 
-#### 实作 1：cargo doc 私有项与跨 crate 链接检查 的命令核验记录
+#### 实作 1：cargo doc 私有项与跨 crate 链接检查的命令核验记录
 
 ```bash
 # 核验命令（r06-027 · cargo doc 私有项与跨 crate 链接检查 · edition 2024 / rustc 1.85）
@@ -93,7 +89,7 @@ cargo test --doc
 
 这段代码围绕「cargo doc 私有项与跨 crate 链接检查」给出可直接保存到临时文件编译的完整入口，无第三方依赖。对「cargo doc 私有项与跨 crate 链接检查」而言，命令在 rustc 1.85 环境依次执行，记录实际版本与输出摘要。
 
-#### 实作 2：cargo doc 私有项与跨 crate 链接检查 的主机程序记录
+#### 实作 2：cargo doc 私有项与跨 crate 链接检查的主机程序记录
 
 ```rust
 // 主题：cargo doc 私有项与跨 crate 链接检查（r06-027 示例 · edition 2024 · rustc 1.85）
@@ -132,7 +128,7 @@ fn main() {
 
 示例 2 把「cargo doc 私有项与跨 crate 链接检查」拆成初始化、核心操作与结果输出三段，便于逐段验证假设。核对「cargo doc 私有项与跨 crate 链接检查」程序输出：`tag=r06-027 kinds=mem+flash total=19`。
 
-#### 示例 3：cargo doc 私有项与跨 crate 链接检查 的主机程序
+#### 示例 3：cargo doc 私有项与跨 crate 链接检查的主机程序
 
 ```rust
 // 主题：cargo doc 私有项与跨 crate 链接检查（r06-027 示例 · edition 2024 · rustc 1.85）
@@ -154,7 +150,7 @@ fn main() {
 
 为帮助建立直觉，示例 3 把「cargo doc 私有项与跨 crate 链接检查」的数据流打印出来，并与预期输出一一对应。在「cargo doc 私有项与跨 crate 链接检查」示例中应打印：`tag=r06-027 i2c=3 spi=1 uart=1 bonus=4`。
 
-#### 验证 4：cargo doc 私有项与跨 crate 链接检查 的诊断或说明
+#### 验证 4：cargo doc 私有项与跨 crate 链接检查的诊断或说明
 
 ```text
 # 版本记录（r06-027 · cargo doc 私有项与跨 crate 链接检查）
@@ -166,13 +162,13 @@ fn main() {
 
 ## 常见坑与编译错误
 
-1. 与「cargo doc 私有项与跨 crate 链接检查」相关的易错点是：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面 修复后补一条测试，避免相近写法再次触发。
+1. 与「cargo doc 私有项与跨 crate 链接检查」相关的易错点是：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面修复后补一条测试，避免相近写法再次触发。
 
-2. 「cargo doc 私有项与跨 crate 链接检查」的调试经验表明：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层 先缩小复现范围，再判断是规则误用还是逻辑错误。
+2. 「cargo doc 私有项与跨 crate 链接检查」的调试经验表明：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-3. 运行「cargo doc 私有项与跨 crate 链接检查」相关命令前，先确认没有：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库 否则本机输出无法代表目标结论。
+3. 运行「cargo doc 私有项与跨 crate 链接检查」相关命令前，先确认没有：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库否则本机输出无法代表目标结论。
 
-4. 「cargo doc 私有项与跨 crate 链接检查」的边界风险包括：公开 API 直接暴露内部模块路径，重构目录后外部调用全部失效 在示例中刻意复现它有助于理解编译器反馈。
+4. 「cargo doc 私有项与跨 crate 链接检查」的边界风险包括：公开 API 直接暴露内部模块路径，重构目录后外部调用全部失效在示例中刻意复现它有助于理解编译器反馈。
 
 围绕「cargo doc 私有项与跨 crate 链接检查」的常见坑与编译错误，理解「cargo doc 私有项与跨 crate 链接检查」后，先核对「cargo doc 私有项与跨 crate 链接检查」的诊断线索，检查「cargo doc 私有项与跨 crate 链接检查」前，再回到「cargo doc 私有项与跨 crate 链接检查」的构建与运行结果逐项排查。
 
@@ -198,13 +194,13 @@ fn main() {
 
 参考答案，提示「cargo doc 私有项与跨 crate 链接检查」的实现，按「cargo doc 私有项与跨 crate 链接检查」示例中的数值变换手算中间结果，运行「cargo doc 私有项与跨 crate 链接检查」示例时，再与实际输出逐字段比对，讨论「cargo doc 私有项与跨 crate 链接检查」时，差异通常来自取整或边界判断。记录「cargo doc 私有项与跨 crate 链接检查」结论时注明「cargo doc 私有项与跨 crate 链接检查」所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：cargo doc 私有项与跨 crate 链接检查 的代码审查
+### 练习 4（代码阅读与找错）：cargo doc 私有项与跨 crate 链接检查的代码审查
 
 找错题，整理「cargo doc 私有项与跨 crate 链接检查」笔记时，检查「cargo doc 私有项与跨 crate 链接检查」示例中的边界条件，迁移「cargo doc 私有项与跨 crate 链接检查」到项目时，若输入变为 0、最大值或空集合会发生什么，评审「cargo doc 私有项与跨 crate 链接检查」改动时，请给出修复并说明边界依据。
 
 参考答案，从「cargo doc 私有项与跨 crate 链接检查」出发，「cargo doc 私有项与跨 crate 链接检查」的测试应避免固定端口、共享全局状态与时间依赖，测试「cargo doc 私有项与跨 crate 链接检查」边界时，必要时注入时钟或使用临时资源。
 
-### 练习 5（编程与调试）：cargo doc 私有项与跨 crate 链接检查 的落地任务
+### 练习 5（编程与调试）：cargo doc 私有项与跨 crate 链接检查的落地任务
 
 重构任务，回到「cargo doc 私有项与跨 crate 链接检查」，找出「cargo doc 私有项与跨 crate 链接检查」示例中可以简化的克隆、临时变量或重复匹配，提示「cargo doc 私有项与跨 crate 链接检查」的实现，重构后保证输出不变并补充一条回归测试。
 
@@ -236,3 +232,7 @@ fn main() {
 ---
 
 **资料来源与核验**，复盘「cargo doc 私有项与跨 crate 链接检查」时，关于「cargo doc 私有项与跨 crate 链接检查」，复现「cargo doc 私有项与跨 crate 链接检查」失败时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「cargo doc 私有项与跨 crate 链接检查」命令以 rustc 1.85 与 edition 2024 为准，整理「cargo doc 私有项与跨 crate 链接检查」笔记时，核对「cargo doc 私有项与跨 crate 链接检查」的寄存器、引脚或时钟时，检查「cargo doc 私有项与跨 crate 链接检查」前，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s26-cargo-tree-feature-duplicate-audit](./r06-s26-cargo-tree-feature-duplicate-audit.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s28-crate-license-dependency-audit](./r06-s28-crate-license-dependency-audit.md)

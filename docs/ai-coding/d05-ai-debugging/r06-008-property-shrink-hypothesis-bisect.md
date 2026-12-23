@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：属性反例缩小 的假设迭代与二分定位"
-description: "属性反例缩小 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "property-shrink", "hypothesis-bisect"]
+title: "AI 辅助调试：属性反例缩小的假设迭代与二分定位"
+description: "属性反例缩小 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "property-shrink", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：属性反例缩小 的假设迭代与二分定位
+# AI 辅助调试：属性反例缩小的假设迭代与二分定位
 
-跟踪 sbrw50：步长 32 KB；校验 0x3182；功率 306 mW；总线 DMA。 示例 sbrw50：超时 318 ms，接口 PWM，阈值 62 %，频率 126 kHz，样本 90 组，掩码 0x178F；主题 属性反例缩小 · 假设迭代与二分定位。 记录 sbrw50：电流 870 mA；步长 58 KB；时钟 90 MHz；阈值 57 %。
+跟踪 sbrw50：步长 32 KB；校验 0x3182；功率 306 mW；总线 DMA。示例 sbrw50：超时 318 ms，接口 PWM，阈值 62 %，频率 126 kHz，样本 90 组，掩码 0x178F；主题属性反例缩小 · 假设迭代与二分定位。记录 sbrw50：电流 870 mA；步长 58 KB；时钟 90 MHz；阈值 57 %。
 
 ## 适用范围与核验口径（tztgmy）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 sbrw50：超时 447 ms；频率 432 kHz；电压 3.3 V；偏移 0xA80A。 跟踪 sbrw50：掩码 0x3E0A，电压 3.4 V，总线 I2C，温度 88 °C，偏移 0x3089，步长 28 KB。 示例 sbrw50：样本 38 条；掩码 0x9349；校验 0xE3B6；功率 135 mW。
+样例 sbrw50：超时 447 ms；频率 432 kHz；电压 3.3 V；偏移 0xA80A。跟踪 sbrw50：掩码 0x3E0A，电压 3.4 V，总线 I2C，温度 88 °C，偏移 0x3089，步长 28 KB。示例 sbrw50：样本 38 条；掩码 0x9349；校验 0xE3B6；功率 135 mW。
 
 ## 核心要点（8 条）（tztgmy）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-008） |
 | `pytest -q -k property_shrink_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-008） |
 
-示例 sbrw50：样本 109 份；阈值 86 %；掩码 0x6A4B；步长 14 B。 跟踪 sbrw50：阈值 95 %，步长 19 B，时钟 173 MHz，电流 836 mA。 基线 sbrw50：步长 11 B；校验 0x3182；功率 556 mW；接口 CAN。
+示例 sbrw50：样本 109 份；阈值 86 %；掩码 0x6A4B；步长 14 B。跟踪 sbrw50：阈值 95 %，步长 19 B，时钟 173 MHz，电流 836 mA。基线 sbrw50：步长 11 B；校验 0x3182；功率 556 mW；接口 CAN。
 
 ```python
 # 主题：属性反例缩小 · 假设迭代与二分定位（D05-new-008）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E047 / 128 MHz / 81 ms / 3.3 V / 78% / 135 KB / R06-D05 / E0258 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E047 / 128 MHz / 81 ms / 3.3 V / 78% / 135 KB / E0258 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tztgmy）
 
-对照 sbrw50：阈值 68 %，超时 297 ms，样本 85 条，功率 392 mW，掩码 0x9807。 配置 sbrw50：电压 3.2 V；重试 4 轮；功率 674 mW；总线 SPI；阈值 88 %。 归档 sbrw50：时钟 119 MHz；频率 154 kHz；步长 58 KB；样本 21 份；命令 pytest -q -x --tb=short。
+对照 sbrw50：阈值 68 %，超时 297 ms，样本 85 条，功率 392 mW，掩码 0x9807。配置 sbrw50：电压 3.2 V；重试 4 轮；功率 674 mW；总线 SPI；阈值 88 %。归档 sbrw50：时钟 119 MHz；频率 154 kHz；步长 58 KB；样本 21 份；命令 pytest -q -x --tb=short。
 
-基线 sbrw50：接口 UART；阈值 90 %；校验 0xE3B6；电流 250 mA；功率 667 mW；偏移 0x74EC。 验收 sbrw50：校验 0xE2D0；掩码 0x9349；时钟 193 MHz；重试 2 轮；阈值 95 %；超时 474 ms。 核对 sbrw50：重试 3 轮；接口 CAN；温度 48 °C；电压 1.8 V。
+基线 sbrw50：接口 UART；阈值 90 %；校验 0xE3B6；电流 250 mA；功率 667 mW；偏移 0x74EC。验收 sbrw50：校验 0xE2D0；掩码 0x9349；时钟 193 MHz；重试 2 轮；阈值 95 %；超时 474 ms。核对 sbrw50：重试 3 轮；接口 CAN；温度 48 °C；电压 1.8 V。
 
-基线 sbrw50：时钟 149 MHz、电流 577 mA、总线 ADC、功率 628 mW、偏移 0x3089、步长 44 KB。 核对 sbrw50：总线 DMA、频率 720 kHz、超时 288 ms、重试 4 次、掩码 0x9807。 样例 sbrw50：时钟 238 MHz，阈值 70 %，频率 698 kHz，功率 262 mW，超时 173 ms。 示例 sbrw50：电流 633 mA，频率 654 kHz，超时 427 ms，接口 PWM。 对照 sbrw50：偏移 0x9CB2、样本 20 条、功率 256 mW、频率 162 kHz。
+基线 sbrw50：时钟 149 MHz、电流 577 mA、总线 ADC、功率 628 mW、偏移 0x3089、步长 44 KB。核对 sbrw50：总线 DMA、频率 720 kHz、超时 288 ms、重试 4 次、掩码 0x9807。样例 sbrw50：时钟 238 MHz，阈值 70 %，频率 698 kHz，功率 262 mW，超时 173 ms。示例 sbrw50：电流 633 mA，频率 654 kHz，超时 427 ms，接口 PWM。对照 sbrw50：偏移 0x9CB2、样本 20 条、功率 256 mW、频率 162 kHz。
 
 ## 关联阅读（tztgmy）
 
-- R06 配套深化页：[r06-deepen-008-property-shrink-hypothesis-bisect.md](r06-deepen-008-property-shrink-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
+- 配套深化页：[r06-deepen-008-property-shrink-hypothesis-bisect.md](r06-deepen-008-property-shrink-hypothesis-bisect.md)
+- 同模块关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tztgmy）
 
-基线 sbrw50：超时 83 ms、频率 676 kHz、重试 5 轮、时钟 238 MHz、校验 0xA075、总线 PWM。 归档 sbrw50：电流 215 mA；总线 PWM；超时 529 ms；频率 610 kHz；校验 0xA075；接口 ADC。 核对 sbrw50：偏移 0x9CB2；样本 28 条；电流 659 mA；总线 UART。 示例 sbrw50：接口 PWM；校验 0x3182；超时 411 ms；阈值 59 %。 提醒 sbrw50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 sbrw50：记录 D05-new-008 的主题为「属性反例缩小 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+基线 sbrw50：超时 83 ms、频率 676 kHz、重试 5 轮、时钟 238 MHz、校验 0xA075、总线 PWM。归档 sbrw50：电流 215 mA；总线 PWM；超时 529 ms；频率 610 kHz；校验 0xA075；接口 ADC。核对 sbrw50：偏移 0x9CB2；样本 28 条；电流 659 mA；总线 UART。示例 sbrw50：接口 PWM；校验 0x3182；超时 411 ms；阈值 59 %。提醒 sbrw50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 sbrw50：记录 D05-new-008 的主题为「属性反例缩小 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：属性反例缩小的最小复现已观测证据](./r06-007-property-shrink-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：属性反例缩小的调试上下文打包与修复验证](./r06-009-property-shrink-context-pack.md)

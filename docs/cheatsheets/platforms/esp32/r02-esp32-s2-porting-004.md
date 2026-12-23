@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 移植/验证速查表：从 ESP32 classic 迁到 ESP32-S2——RTC/低功耗定时迁移（ESP32 classic → ESP32-S2 · R02-004）"
-description: "ESP32-S2 移植/验证速查表：RTC/低功耗定时迁移；适用 ESP32 classic → ESP32-S2 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 移植/验证速查表：从 ESP32 classic 迁到 ESP32-S2——RTC/低功耗定时迁移（ESP32 classic → ESP32-S2）"
+description: "ESP32-S2 移植/验证速查表：RTC/低功耗定时迁移；适用 ESP32 classic → ESP32-S2 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
   - "series/esp32-s2"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
 series: "esp32-s2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32 classic → ESP32-S2 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 移植/验证速查表：从 ESP32 classic 迁到 ESP32-S2——RTC/低功耗定时迁移（ESP32 classic → ESP32-S2 · R02-004）
+# ESP32-S2 移植/验证速查表：从 ESP32 classic 迁到 ESP32-S2——RTC/低功耗定时迁移（ESP32 classic → ESP32-S2）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32 classic → ESP32-S2）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32-S2（代表：ESP32 classic → ESP32-S2）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **从 ESP32 classic 平台迁到 ESP32-S2 平台｜迁移范围与版本基线**：目标为 ESP32-S2（ESP32 classic → ESP32-S2），目标 SDK 为 ESP-IDF v5.5.x；源平台为 ESP32 classic（ESP-IDF v5.5.x）。本篇围绕「RTC/低功耗定时迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **从 ESP32 classic 平台迁到 ESP32-S2 平台 / 核心差异总览**：源 GPIO 模型 GPIO_PINn_REG（INT_ENA/WAKEUP）；目标 GPIO 模型 GPIO_PINn_REG（INT_ENA/WAKEUP）；源中断：CPU 中断经 Xtensa 中断矩阵分发，ISR 需 IRAM_ATTR；目标中断：支持级别/边沿触发。重点标记不能直接映射的引脚、寄存器与 API。
 3. **引脚/封装/电气复核 · 从 ESP32 classic 平台迁到 ESP32-S2 平台**：源引脚条件 GPIO6–GPIO11（SPI Flash 占用），电平 3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；目标引脚条件 GPIO45（strapping，VDD_SPI 电压选择），电平 3.3 V；GPIO 非 5 V 耐压。先建立引脚对照表并复核启动/调试/复用/驱动能力，必要时加电平转换。
-4. **GPIO 初始化改写（从 ESP32 classic 平台迁到 ESP32-S2 平台）**：把源侧 ledc_set_duty() 改写为目标侧 ledc_set_duty()，并按 GPIO_PINn_REG（INT_ENA/WAKEUP） 设定方向/上下拉/复用；目标侧 模组内部 Flash/PSRAM 占用引脚须查模组规格书
+4. **GPIO 初始化改写（从 ESP32 classic 平台迁到 ESP32-S2 平台）**：把源侧 ledc_set_duty 改写为目标侧 ledc_set_duty，并按 GPIO_PINn_REG（INT_ENA/WAKEUP） 设定方向/上下拉/复用；目标侧模组内部 Flash/PSRAM 占用引脚须查模组规格书
 5. **从 ESP32 classic 平台迁到 ESP32-S2 平台｜中断与回调改写**：源运用 TWDT 任务看门狗，目标运用 TWDT 任务看门狗；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项复核。
 6. **从 ESP32 classic 平台迁到 ESP32-S2 平台 / 定时器/PWM/时钟改写**：源定时器 TIMG0/TIMG1 通用定时器（T0/T1，64-bit 计数）+ 2 个 RTC 定时器；目标定时器 esp_timer 高分辨率软件定时器；将源寄存器 TIMG_T0CONFIG_REG 与目标 TIMG_T0ALARMHI_REG 对照，按目标时钟源重算分频/周期/比较值并复核 PWM 极性。
 7. **低功耗/看门狗改写 · 从 ESP32 classic 平台迁到 ESP32-S2 平台**：源低功耗 Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；目标低功耗 S2 支持 USB OTG 唤醒设定；重写唤醒源、时钟门控与状态保存，复核看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIO_PINn_REG（INT_ENA/WAKEUP） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 ESP32-S2 |
-| 中断与回调 | TWDT 任务看门狗 | TWDT 任务看门狗 | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 ESP32-S2 |
-| 定时器/PWM | TIMG_T0CONFIG_REG | TIMG_T0ALARMHI_REG | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 ESP32-S2 |
-| 低功耗/唤醒 | RTC_CNTL_WAKEUP_STATE_REG | RTC_CNTL_POWER_CNTL_REG | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 ESP32-S2 |
-| 工具链/烧录 | xtensa-esp32-elf-gdb build/app.elf | xtensa-esp32s2-elf-gdb build/app.elf | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 ESP32-S2 |
+| GPIO 引脚/复用 | GPIO_PINn_REG（INT_ENA/WAKEUP） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 按 RTC/低功耗定时迁移改写并回归测试；目标 ESP32-S2 |
+| 中断与回调 | TWDT 任务看门狗 | TWDT 任务看门狗 | 按 RTC/低功耗定时迁移改写并回归复验；目标 ESP32-S2 |
+| 定时器/PWM | TIMG_T0CONFIG_REG | TIMG_T0ALARMHI_REG | 按 RTC/低功耗定时迁移改写并回归复验；目标 ESP32-S2 |
+| 低功耗/唤醒 | RTC_CNTL_WAKEUP_STATE_REG | RTC_CNTL_POWER_CNTL_REG | 按 RTC/低功耗定时迁移改写并回归测试；目标 ESP32-S2 |
+| 工具链/烧录 | xtensa-esp32-elf-gdb build/app.elf | xtensa-esp32s2-elf-gdb build/app.elf | 按 RTC/低功耗定时迁移改写并回归测试；目标 ESP32-S2 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · ESP32 classic → ESP32-S2 · R02-004
+// ESP-IDF v5.5.x · ESP32-S2 · ESP32 classic → ESP32-S2 · 
 // 主题: RTC/低功耗定时迁移 | 焦点: GPIO12–GPIO17（Touch/ADC，按模组确认） | 参考: GPIO45（strapping，VDD_SPI 电压选择）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -84,7 +82,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S2（ESP32 classic → ESP32-S2）的「RTC/低功耗定时迁移」场景，先锁定焦点资源 GPIO12–GPIO17（Touch/ADC，按模组核实） 与 GPIO21（RMT/I2C 常用），再用下方对照表规划引脚/寄存器/命令。 宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S2（ESP32 classic → ESP32-S2）的「RTC/低功耗定时迁移」场景，先锁定焦点资源 GPIO12–GPIO17（Touch/ADC，按模组核实） 与 GPIO21（RMT/I2C 常用），再用下方对照表规划引脚/寄存器/命令。宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,26 +95,26 @@ void r02_gpio_init(void) {
 ## 从 ESP32 classic 平台迁到 ESP32-S2 平台（5 步）
 
 - 步骤 1（引脚与电气）：复核 ESP32 classic 与 ESP32-S2 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 GPIO12–GPIO17（Touch/ADC，按模组核实） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIO_PINn_REG（INT_ENA/WAKEUP） / ledc_set_duty() 改为目标侧 GPIO_PINn_REG（INT_ENA/WAKEUP） / ledc_set_duty()，并测试上下拉、开漏与方向。
-- 步骤 3（中断/定时器/PWM）：重写 TWDT 任务看门狗 到 TWDT 任务看门狗、TIMG_T0CONFIG_REG 到 TIMG_T0ALARMHI_REG，按目标时钟重算分频/周期/占空比并测波形。
+- 步骤 2（GPIO 与复用）：把源侧 GPIO_PINn_REG（INT_ENA/WAKEUP） / ledc_set_duty 改为目标侧 GPIO_PINn_REG（INT_ENA/WAKEUP） / ledc_set_duty，并测试上下拉、开漏与方向。
+- 步骤 3（中断/定时器/PWM）：重写 TWDT 任务看门狗到 TWDT 任务看门狗、TIMG_T0CONFIG_REG 到 TIMG_T0ALARMHI_REG，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 RTC_CNTL_POWER_CNTL_REG 设置低功耗与唤醒，按 xtensa-esp32s2-elf-gdb build/app.elf 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 ESP32-S2 Technical Reference Manual v1.5 / ESP32-S2 Series Datasheet v1.5 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ESP32 classic → ESP32-S2）：围绕「RTC/低功耗定时迁移」在 GPIO12–GPIO17（Touch/ADC，按模组核实） 上搭建最小测试，记录 `xtensa-esp32s2-elf-gdb build/app.elf` 的输出，并复核 `GPIO_IN_REG` 的读回值。
-- 任务 B：以 GPIO21（RMT/I2C 常用） 作交叉比对，对照 `TIMG_T0CONFIG_REG` 与 `GPIO_INTR_NEGEDGE` 比对周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIO21（RMT/I2C 常用） 作交叉比对，对照 `TIMG_T0CONFIG_REG` 与 `GPIO_INTR_NEGEDGE` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: no free RMT TX channel」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic → ESP32-S2｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic → ESP32-S2｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32-S2 | ESP32 classic → ESP32-S2
+#  复核命令单 | ESP32-S2 | ESP32 classic → ESP32-S2
 # 主题: RTC/低功耗定时迁移 | 焦点: GPIO12–GPIO17（Touch/ADC，按模组确认）
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32s2 chip_id
 esptool.py --chip esp32s2 read_mac
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -135,4 +133,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-esp32-s2-porting-001.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s2-porting-001.md)
+
+---
+
+**上一篇**：[ESP32-S2 移植/验证速查表：从 STM32F4 迁到 ESP32-S2——调试引脚与烧录](./r02-esp32-s2-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 工具链命令速查表：CMake/Kconfig 配置（ESP32-S2-WROV](./r02-esp32-s2-toolchain-001.md)

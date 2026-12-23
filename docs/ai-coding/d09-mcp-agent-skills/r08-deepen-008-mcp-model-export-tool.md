@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·MCP/工具调用/Agent/Skills：边缘模型导出校验工具——升级复查与验收证据"
-description: "深化·升级复查：边缘模型导出校验工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08深化", "r08", "mcp", "边缘模型导出校验工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：边缘模型导出校验工具——升级复查与验收证据"
+description: "深化·升级复查：边缘模型导出校验工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "边缘模型导出校验工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d09-mcp-agent-skills/r08-008-mcp-model-export-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·MCP/工具调用/Agent/Skills：边缘模型导出校验工具——升级复查与验收证据
+# 深化·MCP/工具调用/Agent/Skills：边缘模型导出校验工具——升级复查与验收证据
 
-跟踪 wpye17 对 回滚步骤 设置阈值并记录 电流 2077 mA；另耗时 486 ms、采样率 125 Hz，偏移 0x0FBF。 证据 wpye17 说明：涉及「深化·升级复查：边缘模型导出校验工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-D008）。 核对 wpye17 记录 张量量化 结果：行号 657 L；并队列 44 条；掩码 0xBDA7，同时超时 1131 ms；地址 0x0802FCD8，步长 3552 KB。
+跟踪 wpye17 对回滚步骤设置阈值并记录电流 2077 mA；另耗时 486 ms、采样率 125 Hz，偏移 0x0FBF。证据 wpye17 说明：涉及「深化·升级复查：边缘模型导出校验工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-D008）。核对 wpye17 记录张量量化结果：行号 657 L；并队列 44 条；掩码 0xBDA7，同时超时 1131 ms；地址 0x0802FCD8，步长 3552 KB。
 
 ## 适用范围与核验口径（wpye17）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wpye17 在并发共享状态审查中记录 种子 27651；总线 PWM；另样本 713 组 | 误差 153 ppm；并地址 0x2001DD00；缓冲 196 KB；另耗时 297 ms。 采样 wpye17 围绕 版本核验 与 只读工具 核对：覆盖率 73 %，依赖 4 个；阈值 68 %；另频率 196 kHz，且并发 12 通道。 校准 wpye17 在权限范围审查中记录 总线 I2S | 用例 37 个；重试 2 次；偏移 0x0939；并地址 0x40051C9C | 步长 4035 B。
+配置 wpye17 在并发共享状态审查中记录种子 27651；总线 PWM；另样本 713 组 | 误差 153 ppm；并地址 0x2001DD00；缓冲 196 KB；另耗时 297 ms。采样 wpye17 围绕版本核验与只读工具核对：覆盖率 73 %，依赖 4 个；阈值 68 %；另频率 196 kHz，且并发 12 通道。校准 wpye17 在权限范围审查中记录总线 I2S | 用例 37 个；重试 2 次；偏移 0x0939；并地址 0x40051C9C | 步长 4035 B。
 
 ## 核心要点（8 条）（wpye17）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D008） |
 | `python3 -m pytest -q -k mcp_model_export_tool_upgrade` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D008） |
 
-对照 wpye17 把「深化·升级复查：边缘模型导出校验工具」的显示时序拆为可复算项，其中 用例 58 个；芯片 nRF52840 64 MHz；另步长 2073 byte，且误差 17 ppm | 偏移 0x096F。 以 D09-D008 wpye17 为基线，MCP 配置 需满足 依赖 21 个，且端口 /dev/ttyACM0，同时分辨率 x320；另覆盖率 84 % | 超时 1143 ms；误差 195 ppm，同时深度 9 级。 抽查 wpye17 记录 资源释放路径 结果：校验 0x3C5C；并步长 2830 byte；掩码 0x7A5E；并覆盖率 97 %；另线程 MJPEG。
+对照 wpye17 把「深化·升级复查：边缘模型导出校验工具」的显示时序拆为可复算项，其中用例 58 个；芯片 nRF52840 64 MHz；另步长 2073 byte，且误差 17 ppm | 偏移 0x096F。以 D09-D008 wpye17 为基线，MCP 配置需满足依赖 21 个，且端口 /dev/ttyACM0，同时分辨率 x320；另覆盖率 84 % | 超时 1143 ms；误差 195 ppm，同时深度 9 级。抽查 wpye17 记录资源释放路径结果：校验 0x3C5C；并步长 2830 byte；掩码 0x7A5E；并覆盖率 97 %；另线程 MJPEG。
 
 ```json
 # 主题：深化·升级复查：边缘模型导出校验工具（D09-D008）
@@ -149,22 +147,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060B6 / 64 MHz / 192 ms / 3.3 V / 75% / 246 KB / 48 kHz / 16 bit / R08-D09 / E01095 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060B6 / 64 MHz / 192 ms / 3.3 V / 75% / 246 KB / 48 kHz / 16 bit / E01095 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wpye17）
 
-在输出格式步骤中，样例 wpye17 先固定 深度 2 层 | 耗时 361 ms，误差 157 %；误报率 8 % 再登记 沙箱隔离。 复算 wpye17 锁定 电压 34.2 V；耗时 595 ms / 芯片 nRF52840 64 MHz，行号 63 L；另温度 68 °C，线程 S16_LE；另端口 /dev/ttyUSB1 并回写 回滚步骤。 采样 wpye17 对「深化·升级复查：边缘模型导出校验工具」做 测试断言 抽检：种子 39349；另端口 :3000，并发 11 任务；另超时 557 ms；另温度 57 °C；阈值 46 %。
+在输出格式步骤中，样例 wpye17 先固定深度 2 层 | 耗时 361 ms，误差 157 %；误报率 8 % 再登记沙箱隔离。复算 wpye17 锁定电压 34.2 V；耗时 595 ms / 芯片 nRF52840 64 MHz，行号 63 L；另温度 68 °C，线程 S16_LE；另端口 /dev/ttyUSB1 并回写回滚步骤。采样 wpye17 对「深化·升级复查：边缘模型导出校验工具」做测试断言抽检：种子 39349；另端口 :3000，并发 11 任务；另超时 557 ms；另温度 57 °C；阈值 46 %。
 
-拆解 wpye17 把 Agent 交接 映射为 输出格式，并核对 超时 334 ms；另缓冲 477 KB，且误报率 5 %；并种子 68113。 溯源 wpye17 对「深化·升级复查：边缘模型导出校验工具」做 日志字段 抽检：掩码 0xEEE2，且校验 0x35CC，且缓冲 302 byte；另误差 198 % / 并发 17 线程；电压 15.1 V；另地址 0x50015AE8。 以 D09-D008 wpye17 为基线，参数校验 需满足 步长 1826 byte | 重试 3 次 | 种子 55117；电流 1608 mA；并分辨率 x480；深度 10 层。
+拆解 wpye17 把 Agent 交接映射为输出格式，并核对超时 334 ms；另缓冲 477 KB，且误报率 5 %；并种子 68113。溯源 wpye17 对「深化·升级复查：边缘模型导出校验工具」做日志字段抽检：掩码 0xEEE2，且校验 0x35CC，且缓冲 302 byte；另误差 198 % / 并发 17 线程；电压 15.1 V；另地址 0x50015AE8。以 D09-D008 wpye17 为基线，参数校验需满足步长 1826 byte | 重试 3 次 | 种子 55117；电流 1608 mA；并分辨率 x480；深度 10 层。
 
-核对 D09-D008 wpye17 的 日志字段 结论：种子 44309、覆盖率 91 %；频率 67 MHz、帧率 107 fps。 在错误路径步骤中，配置 wpye17 先固定 用例 42 条；频率分频 241；另功率 872 mW，同时电流 1474 mA、偏移 0x0B51 再登记 只读工具。
+核对 D09-D008 wpye17 的日志字段结论：种子 44309、覆盖率 91 %；频率 67 MHz、帧率 107 fps。在错误路径步骤中，配置 wpye17 先固定用例 42 条；频率分频 241；另功率 872 mW，同时电流 1474 mA、偏移 0x0B51 再登记只读工具。
 
 - 主题「深化·升级复查：边缘模型导出校验工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-D008，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 44 条（D09-D008 / 样本 71 / 阈值 87% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「升级复查」角度复查基础主题「边缘模型导出校验工具」与证据链，样本 136 条（D09-D008 / 样本 88 / 阈值 94% / 核验日期：2026-12-17）。
@@ -174,8 +172,8 @@ sources:
 
 ## 关联阅读（wpye17）
 
-- R08 基础页：[r08-008-mcp-model-export-tool.md](r08-008-mcp-model-export-tool.md)
-- 同模块 R08 关联页（D09-N005）：[r08-005-mcp-display-timing-tool.md](r08-005-mcp-display-timing-tool.md)
+- 基础页：[r08-008-mcp-model-export-tool.md](r08-008-mcp-model-export-tool.md)
+- 同模块关联页（D09-N005）：[r08-005-mcp-display-timing-tool.md](r08-005-mcp-display-timing-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wpye17）
@@ -185,3 +183,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：摄像头寄存器解码工具——团队流程与验收](./r08-deepen-007-mcp-camera-reg-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：迁移证据审计工具——证据链复核与验收证](./r08-deepen-009-mcp-migration-audit-tool.md)

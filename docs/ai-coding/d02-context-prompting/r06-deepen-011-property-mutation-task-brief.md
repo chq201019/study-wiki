@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：属性与变异测试 的任务书五件套——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "property-mutation", "task-brief", "deepen"]
+title: "深化：提示工程：属性与变异测试的任务书五件套—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-011-property-mutation-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：属性与变异测试 的任务书五件套——R06 失败案例、复现验证与清单
+# 提示工程：属性与变异测试的任务书五件套—— 失败案例、复现验证与清单
 
-对照 pojs85：接口 I2C；重试 4 轮；频率 249 kHz；步长 56 KB。 跟踪 pojs85：阈值 81 %；步长 31 B；校验 0x008C；样本 33 条；主题 属性与变异测试 · 任务书五件套。 验收 pojs85：重试 1 次；电压 2.5 V；样本 33 份；总线 I2C；步长 24 KB。
+对照 pojs85：接口 I2C；重试 4 轮；频率 249 kHz；步长 56 KB。跟踪 pojs85：阈值 81 %；步长 31 B；校验 0x008C；样本 33 条；主题属性与变异测试 · 任务书五件套。验收 pojs85：重试 1 次；电压 2.5 V；样本 33 份；总线 I2C；步长 24 KB。
 
 ## 适用范围与核验口径（lmkisd）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 pojs85：重试 8 次；偏移 0xBB02；电流 417 mA；阈值 74 %。 口径 pojs85：步长 59 B；电流 322 mA；总线 I2C；时钟 116 MHz；频率 287 kHz。 归档 pojs85：时钟 112 MHz，校验 0x91F2，超时 143 ms，温度 24 °C，电压 3.2 V，功率 621 mW。
+配置 pojs85：重试 8 次；偏移 0xBB02；电流 417 mA；阈值 74 %。口径 pojs85：步长 59 B；电流 322 mA；总线 I2C；时钟 116 MHz；频率 287 kHz。归档 pojs85：时钟 112 MHz，校验 0x91F2，超时 143 ms，温度 24 °C，电压 3.2 V，功率 621 mW。
 
 ## 核心要点（8 条）（lmkisd）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-011） |
 | `promptfoo eval -c eval_property-mutation-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-011） |
 
-验收 pojs85：偏移 0x4776，电压 2.4 V，步长 58 KB，样本 27 份。 基线 pojs85：频率 28 kHz，总线 DMA，样本 74 份，超时 515 ms。 示例 pojs85：电流 356 mA；功率 565 mW；总线 DMA；超时 233 ms；温度 56 °C。
+验收 pojs85：偏移 0x4776，电压 2.4 V，步长 58 KB，样本 27 份。基线 pojs85：频率 28 kHz，总线 DMA，样本 74 份，超时 515 ms。示例 pojs85：电流 356 mA；功率 565 mW；总线 DMA；超时 233 ms；温度 56 °C。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 任务书五件套（D02-deepen-011）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E077 / 128 MHz / 129 ms / 3.3 V / 81% / 183 KB / R06-D02 / E01066 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E077 / 128 MHz / 129 ms / 3.3 V / 81% / 183 KB / E01066 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lmkisd）
 
-核对 pojs85：重试 8 次；接口 PWM；时钟 148 MHz；阈值 87 %；校验 0xD97F。 对照 pojs85：电压 2.1 V、校验 0x91F2、频率 571 kHz、步长 54 B、电流 684 mA。 跟踪 pojs85：电压 2.6 V；校验 0x91F2；阈值 86 %；超时 280 ms；偏移 0x1AEC；掩码 0x0D47；命令 promptfoo eval -c promptfooconfig.yaml。
+核对 pojs85：重试 8 次；接口 PWM；时钟 148 MHz；阈值 87 %；校验 0xD97F。对照 pojs85：电压 2.1 V、校验 0x91F2、频率 571 kHz、步长 54 B、电流 684 mA。跟踪 pojs85：电压 2.6 V；校验 0x91F2；阈值 86 %；超时 280 ms；偏移 0x1AEC；掩码 0x0D47；命令 promptfoo eval -c promptfooconfig.yaml。
 
-验收 pojs85：样本 69 条，温度 75 °C，电压 3.2 V，掩码 0x8BF8。 样例 pojs85：掩码 0xC16B；样本 90 条；电压 2.1 V；重试 7 次；电流 345 mA。 样例 pojs85：步长 34 KB，重试 6 轮，偏移 0xA989，功率 135 mW，样本 118 组，频率 600 kHz。
+验收 pojs85：样本 69 条，温度 75 °C，电压 3.2 V，掩码 0x8BF8。样例 pojs85：掩码 0xC16B；样本 90 条；电压 2.1 V；重试 7 次；电流 345 mA。样例 pojs85：步长 34 KB，重试 6 轮，偏移 0xA989，功率 135 mW，样本 118 组，频率 600 kHz。
 
-验收 pojs85：电压 1.8 V，接口 SPI，温度 55 °C，时钟 195 MHz。 归档 pojs85：重试 2 次、频率 489 kHz、接口 PWM、电压 1.8 V。 验收 pojs85：偏移 0x4776；步长 46 KB；掩码 0xA9DE；温度 20 °C。 核对 pojs85：电压 3.4 V，步长 57 B，阈值 85 %，偏移 0x7411。 核对 pojs85：电压 3.5 V、阈值 57 %、偏移 0xA989、步长 11 KB、接口 CAN、掩码 0x0D47。
+验收 pojs85：电压 1.8 V，接口 SPI，温度 55 °C，时钟 195 MHz。归档 pojs85：重试 2 次、频率 489 kHz、接口 PWM、电压 1.8 V。验收 pojs85：偏移 0x4776；步长 46 KB；掩码 0xA9DE；温度 20 °C。核对 pojs85：电压 3.4 V，步长 57 B，阈值 85 %，偏移 0x7411。核对 pojs85：电压 3.5 V、阈值 57 %、偏移 0xA989、步长 11 KB、接口 CAN、掩码 0x0D47。
 
 ## 关联阅读（lmkisd）
 
-- R06 基础页：[r06-011-property-mutation-task-brief.md](r06-011-property-mutation-task-brief.md)
-- 同模块 R06 关联页（D02-new-015）：[r06-015-property-mutation-injection-gate.md](r06-015-property-mutation-injection-gate.md)
+- 基础页：[r06-011-property-mutation-task-brief.md](r06-011-property-mutation-task-brief.md)
+- 同模块关联页（D02-new-015）：[r06-015-property-mutation-injection-gate.md](r06-015-property-mutation-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lmkisd）
 
-配置 pojs85：阈值 59 %，偏移 0xBB02，功率 884 mW，接口 DMA，时钟 84 MHz，掩码 0x0D47。 跟踪 pojs85：时钟 167 MHz，温度 25 °C，功率 565 mW，接口 GPIO，频率 590 kHz。 口径 pojs85：步长 32 KB；阈值 95 %；掩码 0xA9DE；校验 0xC94C。 配置 pojs85：步长 23 B、接口 PWM、校验 0x008C、掩码 0x8BF8、电流 758 mA。 提醒 pojs85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 任务书五件套」记录不符以官方最新页面为准。 核对 pojs85：记录 D02-deepen-011 的主题为「属性与变异测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 pojs85：阈值 59 %，偏移 0xBB02，功率 884 mW，接口 DMA，时钟 84 MHz，掩码 0x0D47。跟踪 pojs85：时钟 167 MHz，温度 25 °C，功率 565 mW，接口 GPIO，频率 590 kHz。口径 pojs85：步长 32 KB；阈值 95 %；掩码 0xA9DE；校验 0xC94C。配置 pojs85：步长 23 B、接口 PWM、校验 0x008C、掩码 0x8BF8、电流 758 mA。提醒 pojs85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 任务书五件套」记录不符以官方最新页面为准。核对 pojs85：记录 D02-deepen-011 的主题为「属性与变异测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-010-integration-e2e-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-012-property-mutation-context-budget.md)

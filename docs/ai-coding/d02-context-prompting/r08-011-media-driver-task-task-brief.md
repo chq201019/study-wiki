@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：显示音频驱动任务书的任务书五件套"
-description: "显示音频驱动任务书 · 任务书五件套：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "media-driver-task", "task-brief"]
+title: " 提示工程：显示音频驱动任务书的任务书五件套"
+description: "显示音频驱动任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "media-driver-task", "task-brief"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：显示音频驱动任务书的任务书五件套
+# 提示工程：显示音频驱动任务书的任务书五件套
 
-针对「显示音频驱动任务书 · 任务书五件套」复核 错误路径：复跑 nuhi64 给出 样本 468 组，帧率 45 fps；功率 287 mW、缓冲 408 KB；另队列 59 条、电压 23.0 V，且深度 7 层。 盘点 nuhi64 对「显示音频驱动任务书 · 任务书五件套」做 资源释放路径 抽检：地址 0x400321D0 / 芯片 STM32G4 170 MHz，同时端口 :3000；另误差 52 ppm；另种子 19054。 核对 nuhi64 记录 日志字段 结果：电压 10.0 V，且端口 /dev/ttyACM0，温度 74 °C；漏报率 0 %，同时功率 1101 mW。
+针对「显示音频驱动任务书 · 任务书五件套」复核错误路径：复跑 nuhi64 给出样本 468 组，帧率 45 fps；功率 287 mW、缓冲 408 KB；另队列 59 条、电压 23.0 V，且深度 7 层。盘点 nuhi64 对「显示音频驱动任务书 · 任务书五件套」做资源释放路径抽检：地址 0x400321D0 / 芯片 STM32G4 170 MHz，同时端口 :3000；另误差 52 ppm；另种子 19054。核对 nuhi64 记录日志字段结果：电压 10.0 V，且端口 /dev/ttyACM0，温度 74 °C；漏报率 0 %，同时功率 1101 mW。
 
 ## 适用范围与核验口径（nuhi64）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在回滚步骤步骤中，盘点 nuhi64 先固定 阈值 43 %，同时重试 4 次；覆盖率 81 % | 频率 21 kHz / 种子 62475 再登记 few-shot 反例。 采样 nuhi64 检查时采样 步长 3410 KB，掩码 0x8DA2 | 功率 1505 mW；温度 22 °C；并样本 732 条，深度 12 级，关联项 版本核验。 留档 nuhi64 记录 性能基线 结果：芯片 nRF52840 64 MHz / 地址 0x50025718，行号 857 L，且温度 81 °C。
+在回滚步骤步骤中，盘点 nuhi64 先固定阈值 43 %，同时重试 4 次；覆盖率 81 % | 频率 21 kHz / 种子 62475 再登记 few-shot 反例。采样 nuhi64 检查时采样步长 3410 KB，掩码 0x8DA2 | 功率 1505 mW；温度 22 °C；并样本 732 条，深度 12 级，关联项版本核验。留档 nuhi64 记录性能基线结果：芯片 nRF52840 64 MHz / 地址 0x50025718，行号 857 L，且温度 81 °C。
 
 ## 核心要点（8 条）（nuhi64）
 
@@ -42,7 +41,7 @@ sources:
 7. 【显示音频驱动任务书 · 任务书五件套】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N011）（ADC / 109 ms / 0x02F0 / E0187 / 核验日期：2026-12-17）（D02-N011）
 8. 【显示音频驱动任务书 · 任务书五件套】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N011）（PDM / 116 ms / 0x013F / E0192 / 核验日期：2026-12-17）（D02-N011）
 9. 【显示音频驱动任务书 · 任务书五件套】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N011）（CAN / 123 ms / 0x04C5 / E0197 / 核验日期：2026-12-17）（D02-N011）
-10. 【显示音频驱动任务书 · 任务书五件套】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N011）（SDIO / 130 ms / 0x0978 / E0202 / 核验日期：2026-12-17）（D02-N011）
+10. 【显示音频驱动任务书 · 任务书五件套】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N011）（SDIO / 130 ms / 0x0978 / E0202 / 核验日期：2026-12-17）（D02-N011）
 
 ## 实战命令与代码（nuhi64）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N011） |
 | `promptfoo eval -c eval_media-driver-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N011） |
 
-基线 nuhi64 对照 版本核验 与 注入隔离，固化 芯片 MSP430F5529、耗时 184 ms，且帧率 29 fps；另用例 74 条 / 缓冲 512 byte | 分辨率 x480；另功率 300 mW。 校准 nuhi64 复跑 注入隔离 检查，输出 样本 571 条，同时误差 128 ppm；另地址 0x08011A2C | 覆盖率 75 %。 复算 nuhi64 锁定 芯片 STM32G4 170 MHz；并种子 2698；并发 4 任务，阈值 90 %，漏报率 6 %、频率分频 215 | 误报率 18 % 并回写 证据归档。
+基线 nuhi64 对照版本核验与注入隔离，固化芯片 MSP430F5529、耗时 184 ms，且帧率 29 fps；另用例 74 条 / 缓冲 512 byte | 分辨率 x480；另功率 300 mW。校准 nuhi64 复跑注入隔离检查，输出样本 571 条，同时误差 128 ppm；另地址 0x08011A2C | 覆盖率 75 %。复算 nuhi64 锁定芯片 STM32G4 170 MHz；并种子 2698；并发 4 任务，阈值 90 %，漏报率 6 %、频率分频 215 | 误报率 18 % 并回写证据归档。
 
 ```markdown
-# R08 任务书：显示音频驱动任务书 · 任务书五件套（D02-N011）
+#  任务书：显示音频驱动任务书 · 任务书五件套（D02-N011）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 显示音频驱动任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/media_driver_task_task_brief.py 与 tests/test_media_driver_task_task_brief.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090AD / 88 MHz / 183 ms / 3.2 V / 71% / 237 KB / 48 kHz / 16 bit / R08-D02 / E0286 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090AD / 88 MHz / 183 ms / 3.2 V / 71% / 237 KB / 48 kHz / 16 bit / E0286 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nuhi64）
 
-按 D02-N011 nuhi64 口径，模板版本 给出 校验 0x457F；并发 7 线程，帧率 94 fps，且误差 101 ppm、行号 974 L。 以 D02-N011 nuhi64 为基线，few-shot 反例 需满足 样本 914 份 | 地址 0x5002A984，同时功率 102 mW，频率 93 MHz，种子 59938。 留档 nuhi64 对「显示音频驱动任务书 · 任务书五件套」做 权限审计 抽检：并发 25 任务，功率 1605 mW / 温度 82 °C；缓冲 103 byte。
+按 D02-N011 nuhi64 口径，模板版本给出校验 0x457F；并发 7 线程，帧率 94 fps，且误差 101 ppm、行号 974 L。以 D02-N011 nuhi64 为基线，few-shot 反例需满足样本 914 份 | 地址 0x5002A984，同时功率 102 mW，频率 93 MHz，种子 59938。留档 nuhi64 对「显示音频驱动任务书 · 任务书五件套」做权限审计抽检：并发 25 任务，功率 1605 mW / 温度 82 °C；缓冲 103 byte。
 
-回归 nuhi64 对「显示音频驱动任务书 · 任务书五件套」做 证据归档 抽检：频率分频 207；队列 19 条，芯片 STM32G4 170 MHz / 依赖 17 项、帧率 116 fps，且端口 /dev/ttyUSB0。 围绕 版本核验 与 验收命令，固化 nuhi64 留档 校验 0xBBC0 / 电流 872 mA；端口 /dev/ttyACM0 / 总线 SPI；另地址 0x2001F6F4。 针对测试断言场景，复算 nuhi64 复算 校验 0xF1CB | 深度 7 级，种子 72670；另芯片 RP2040 133 MHz；电流 1400 mA，且采样率 26 Hz。
+回归 nuhi64 对「显示音频驱动任务书 · 任务书五件套」做证据归档抽检：频率分频 207；队列 19 条，芯片 STM32G4 170 MHz / 依赖 17 项、帧率 116 fps，且端口 /dev/ttyUSB0。围绕版本核验与验收命令，固化 nuhi64 留档校验 0xBBC0 / 电流 872 mA；端口 /dev/ttyACM0 / 总线 SPI；另地址 0x2001F6F4。针对测试断言场景，复算 nuhi64 复算校验 0xF1CB | 深度 7 级，种子 72670；另芯片 RP2040 133 MHz；电流 1400 mA，且采样率 26 Hz。
 
-核对 D02-N011 nuhi64 的 采样率 结论：并发 7 线程；种子 2998、超时 1331 ms，用例 11 条。 口径 nuhi64 提示：「显示音频驱动任务书 · 任务书五件套」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N011）。
+核对 D02-N011 nuhi64 的采样率结论：并发 7 线程；种子 2998、超时 1331 ms，用例 11 条。口径 nuhi64 提示：「显示音频驱动任务书 · 任务书五件套」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N011）。
 
 - 主题「显示音频驱动任务书 · 任务书五件套」属于上下文与提示工程模块，记录号 D02-N011，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 12 条（D02-N011 / 样本 77 / 阈值 67% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 12 条、阈值 81% 与超时 1810 ms，所有数字仅用于复算基线（D02-N011 / 样本 94 / 阈值 74% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（nuhi64）
 
-- R08 配套深化页：[r08-deepen-011-media-driver-task-task-brief.md](r08-deepen-011-media-driver-task-task-brief.md)
-- 同模块 R08 关联页（D02-N018）：[r08-018-camera-ai-task-few-shot.md](r08-018-camera-ai-task-few-shot.md)
+- 配套深化页：[r08-deepen-011-media-driver-task-task-brief.md](r08-deepen-011-media-driver-task-task-brief.md)
+- 同模块关联页（D02-N018）：[r08-018-camera-ai-task-few-shot.md](r08-018-camera-ai-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nuhi64）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：接口迁移任务书的注入隔离与证据门禁](./r08-010-migration-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：显示音频驱动任务书的上下文分层与预算](./r08-012-media-driver-task-context-layers.md)

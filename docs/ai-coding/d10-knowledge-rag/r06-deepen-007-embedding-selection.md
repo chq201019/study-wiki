@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：Embedding 模型选型——R06 失败案例、复现验证与清单"
-description: "Embedding 模型选型：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "embedding", "deepen"]
+title: "深化：知识库与 RAG：Embedding 模型选型—— 失败案例、复现验证与清单"
+description: "Embedding 模型选型：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "embedding"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-007-embedding-selection.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：Embedding 模型选型——R06 失败案例、复现验证与清单
+# 知识库与 RAG：Embedding 模型选型—— 失败案例、复现验证与清单
 
-配置 ownt85：温度 45 °C，步长 46 B，电流 432 mA，掩码 0x9C09。 基线 ownt85：掩码 0x571A、接口 UART、校验 0xA3DF、频率 21 kHz、功率 879 mW；主题 Embedding 模型选型。 示例 ownt85：功率 759 mW；重试 2 轮；偏移 0x97F3；接口 DMA；总线 SPI。
+配置 ownt85：温度 45 °C，步长 46 B，电流 432 mA，掩码 0x9C09。基线 ownt85：掩码 0x571A、接口 UART、校验 0xA3DF、频率 21 kHz、功率 879 mW；主题 Embedding 模型选型。示例 ownt85：功率 759 mW；重试 2 轮；偏移 0x97F3；接口 DMA；总线 SPI。
 
 ## 适用范围与核验口径（igopfr）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ownt85：功率 437 mW；超时 289 ms；电压 2.2 V；步长 56 B。 样例 ownt85：校验 0xD387；时钟 65 MHz；功率 572 mW；频率 365 kHz；电压 2.6 V。 复核 ownt85：总线 SPI、校验 0xED16、电压 3.1 V、温度 27 °C。
+记录 ownt85：功率 437 mW；超时 289 ms；电压 2.2 V；步长 56 B。样例 ownt85：校验 0xD387；时钟 65 MHz；功率 572 mW；频率 365 kHz；电压 2.6 V。复核 ownt85：总线 SPI、校验 0xED16、电压 3.1 V、温度 27 °C。
 
 ## 核心要点（8 条）（igopfr）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-007） |
 | `python3 -m rag.query --question 'Embedding 模型选型' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-007） |
 
-对照 ownt85：电流 642 mA；频率 168 kHz；偏移 0x97F3；接口 CAN；电压 2.8 V。 核对 ownt85：电流 214 mA；总线 DMA；掩码 0x6B12；步长 48 KB；温度 52 °C。 配置 ownt85：接口 DMA；阈值 69 %；频率 265 kHz；温度 29 °C；校验 0x2C0A；电流 451 mA。
+对照 ownt85：电流 642 mA；频率 168 kHz；偏移 0x97F3；接口 CAN；电压 2.8 V。核对 ownt85：电流 214 mA；总线 DMA；掩码 0x6B12；步长 48 KB；温度 52 °C。配置 ownt85：接口 DMA；阈值 69 %；频率 265 kHz；温度 29 °C；校验 0x2C0A；电流 451 mA。
 
 ```python
 # 主题：Embedding 模型选型（D10-deepen-007）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 11, vector_k: 9, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 64% / 116 KB / R06-D10 / E0594 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008034 / 80 MHz / 62 ms / 3.1 V / 64% / 116 KB / E0594 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（igopfr）
 
-样例 ownt85：时钟 129 MHz；步长 58 KB；偏移 0x97F3；接口 PWM。 对照 ownt85：超时 361 ms；温度 27 °C；偏移 0x97F3；阈值 85 %。 示例 ownt85：电流 824 mA，总线 PWM，偏移 0x97F3，重试 1 次；命令 python3 -m rag.index --incremental。
+样例 ownt85：时钟 129 MHz；步长 58 KB；偏移 0x97F3；接口 PWM。对照 ownt85：超时 361 ms；温度 27 °C；偏移 0x97F3；阈值 85 %。示例 ownt85：电流 824 mA，总线 PWM，偏移 0x97F3，重试 1 次；命令 python3 -m rag.index --incremental。
 
-记录 ownt85：接口 GPIO，电压 2.9 V，样本 37 份，步长 3 B，总线 UART，阈值 66 %。 跟踪 ownt85：时钟 65 MHz，总线 I2C，样本 115 条，电压 2.5 V，阈值 91 %。 对照 ownt85：接口 UART；偏移 0xD88E；功率 221 mW；样本 47 组；电压 3.6 V。
+记录 ownt85：接口 GPIO，电压 2.9 V，样本 37 份，步长 3 B，总线 UART，阈值 66 %。跟踪 ownt85：时钟 65 MHz，总线 I2C，样本 115 条，电压 2.5 V，阈值 91 %。对照 ownt85：接口 UART；偏移 0xD88E；功率 221 mW；样本 47 组；电压 3.6 V。
 
-口径 ownt85：电压 3.6 V；阈值 73 %；电流 420 mA；步长 14 B；功率 853 mW。 复核 ownt85：校验 0xD387、阈值 83 %、电压 3.1 V、功率 206 mW。 配置 ownt85：掩码 0x571A、超时 340 ms、总线 I2C、电流 314 mA、样本 78 份。 配置 ownt85：样本 66 组；电流 418 mA；温度 36 °C；步长 57 B。 归档 ownt85：电流 458 mA，偏移 0xD88E，步长 61 KB，总线 I2C，功率 628 mW。
+口径 ownt85：电压 3.6 V；阈值 73 %；电流 420 mA；步长 14 B；功率 853 mW。复核 ownt85：校验 0xD387、阈值 83 %、电压 3.1 V、功率 206 mW。配置 ownt85：掩码 0x571A、超时 340 ms、总线 I2C、电流 314 mA、样本 78 份。配置 ownt85：样本 66 组；电流 418 mA；温度 36 °C；步长 57 B。归档 ownt85：电流 458 mA，偏移 0xD88E，步长 61 KB，总线 I2C，功率 628 mW。
 
 ## 关联阅读（igopfr）
 
-- R06 基础页：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
-- 同模块 R06 关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
+- 基础页：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
+- 同模块关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（igopfr）
 
-核对 ownt85：总线 CAN；接口 CAN；偏移 0x97F3；电流 716 mA。 验收 ownt85：超时 114 ms，重试 4 轮，步长 59 KB，电压 1.9 V，电流 800 mA。 样例 ownt85：电压 2.8 V，超时 587 ms，偏移 0x97F3，温度 68 °C，频率 766 kHz，样本 61 组。 示例 ownt85：超时 205 ms；接口 PWM；频率 82 kHz；样本 96 份。 提醒 ownt85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Embedding 模型选型」记录不符以官方最新页面为准。 核对 ownt85：记录 D10-deepen-007 的主题为「Embedding 模型选型」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+核对 ownt85：总线 CAN；接口 CAN；偏移 0x97F3；电流 716 mA。验收 ownt85：超时 114 ms，重试 4 轮，步长 59 KB，电压 1.9 V，电流 800 mA。样例 ownt85：电压 2.8 V，超时 587 ms，偏移 0x97F3，温度 68 °C，频率 766 kHz，样本 61 组。示例 ownt85：超时 205 ms；接口 PWM；频率 82 kHz；样本 96 份。提醒 ownt85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Embedding 模型选型」记录不符以官方最新页面为准。核对 ownt85：记录 D10-deepen-007 的主题为「Embedding 模型选型」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：引用溯源与拒答—— 失败案例、复现验证与清单](./r06-deepen-006-citation-grounding.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：混合检索与重排—— 失败案例、复现验证与清单](./r06-deepen-008-hybrid-rerank.md)

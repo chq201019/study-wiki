@@ -1,18 +1,16 @@
 ---
-title: "经典 8051 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（AT89S52（8052 兼容） · R03-003）"
-description: "经典 8051 工具链命令速查表：SPI 时钟/CS 波形与示波器测量；适用 AT89S52（8052 兼容） 与 SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "经典 8051 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（AT89S52（8052 兼容））"
+description: "经典 8051 工具链命令速查表：SPI 时钟/CS 波形与示波器测量；适用 AT89S52（8052 兼容） 与 SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
   - "series/classic51"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
 series: "classic51"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "经典 8051 / AT89S52（8052 兼容） / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -23,9 +21,9 @@ sources:
   - "Keil C51 User's Guide（寄存器/中断/存储器模型）"
 ---
 
-# 经典 8051 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（AT89S52（8052 兼容） · R03-003）
+# 经典 8051 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（AT89S52（8052 兼容））
 
-> **适用型号/版本**：经典 8051（代表：AT89S52（8052 兼容））｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：经典 8051（代表：AT89S52（8052 兼容））｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 4. **SPI 时钟/CS 波形与示波器测量｜目标/总线设定**：记录与复现时保留 sdcc --version 相应的 SPI 外设启用、引脚与时钟设定；P1（软件 SPI 位操作）、P3（AT89S51 ISP：P1.5/P1.4/P1.7） 在菜单/设备树/初始化代码中查明。
 5. **SPI 时钟/CS 波形与示波器测量｜构建与烧录命令**：sdcc -mmcs51 --model-large -o firmware.ihx main.c；packihx firmware.ihx > firmware.hex。构建目录保持独立，修改设定后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **SPI 时钟/CS 波形与示波器测量｜调试与寄存器查看**：makebin -p firmware.ihx firmware.bin；用调试器 halt 后读 P1（软件 SPI 位操作） 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **SPI 时钟/CS 波形与示波器测量｜抓包与波形复验**：经典 51 无硬件 SPI，软件 SPI 通过 P1/P3 位操作，注意移位顺序与 CS 时序；用示波器/逻辑分析仪/SDK 监视器查验 P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚） 与 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作） 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **SPI 时钟/CS 波形与示波器测量｜抓包与波形复验**：经典 51 无硬件 SPI，软件 SPI 通过 P1/P3 位操作，注意移位顺序与 CS 时序；用示波器/逻辑分析仪/SDK 监视器查验 P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚） 与软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI 时钟/CS 波形与示波器测量｜日志与错误定位**：AT89S51 ISP 接线/供电异常导致下载签名 0x000000；5V 从机与 3.3V 电平混用时未做电平转换；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **SPI 时钟/CS 波形与示波器测量｜四类总线命令交叉排查**：同页还需比对 I2C：sdcc --version；UART：sdobjcopy -O ihex firmware.ihx；CAN：sdcc -mmcs51 --model-large -o firmware.ihx main.c；切换总线时查明引脚复用、时钟与电源域无冲突。
 10. **SPI 时钟/CS 波形与示波器测量｜批量复现与回归**：把 sdcc -mmcs51 --model-large -o firmware.ihx main.c 与设置版本写入脚本/CI，保存 sdcc --version 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 时钟/CS 波形与示波器测量） | `sdcc --version` | SDCC 4.4.0 | R03-003 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 时钟/CS 波形与示波器测量） | `sdobjcopy -O ihex firmware.ihx` | SDCC 4.4.0 | R03-003 焦点: 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 时钟/CS 波形与示波器测量） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | SDCC 4.4.0 | R03-003 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 时钟/CS 波形与示波器测量） | `packihx firmware.ihx > firmware.hex` | SDCC 4.4.0 | R03-003 焦点: 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 时钟/CS 波形与示波器测量） | `makebin -p firmware.ihx firmware.bin` | SDCC 4.4.0 | R03-003 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 时钟/CS 波形与示波器测量） | `sdcc --version` | SDCC 4.4.0 | 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 时钟/CS 波形与示波器测量） | `sdobjcopy -O ihex firmware.ihx` | SDCC 4.4.0 | 焦点: 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 时钟/CS 波形与示波器测量） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | SDCC 4.4.0 | 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 时钟/CS 波形与示波器测量） | `packihx firmware.ihx > firmware.hex` | SDCC 4.4.0 | 焦点: 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 时钟/CS 波形与示波器测量） | `makebin -p firmware.ihx firmware.bin` | SDCC 4.4.0 | 焦点: P1.5 MOSI / P1.4 MISO / P1.7 SCK（AT89S51 ISP 引脚）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-003 · 经典 8051 · SPI 工具链 | 核验日期 2026-12-16
+#  · 经典 8051 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）
 sdcc --version
 sdobjcopy -O ihex firmware.ihx
@@ -73,12 +71,12 @@ sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
 uv4 -b project.uvproj -o build.log（Keil C51）
-echo 'verify R03-003 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 AT89S52（8052 兼容） 的「SPI 时钟/CS 波形与示波器测量」比对清单复核 sdcc --version 与 sdcc -mmcs51 --model-large -o firmware.ihx main.c，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 AT89S52（8052 兼容） 的「SPI 时钟/CS 波形与示波器测量」比对清单复核 sdcc --version 与 sdcc -mmcs51 --model-large -o firmware.ihx main.c，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-003 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 时钟/CS 波形与示波器测量」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（AT89S52（8052 兼容））：围绕「SPI 时钟/CS 波形与示波器测量」在 sdcc --version 上搭建最小复验，记录 `sdobjcopy -O ihex firmware.ihx` 的输出，并查验 `P3（AT89S51 ISP：P1.5/P1.4/P1.7）` 的读回值。
-- 任务 B：以 sdcc -mmcs51 --model-large -o firmware.ihx main.c 作交叉排查，对照 `P1（软件 SPI 位操作）` 与 `软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）` 排查波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 sdcc -mmcs51 --model-large -o firmware.ihx main.c 作交叉排查，对照 `P1（软件 SPI 位操作）` 与 `软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「软件 SPI 时序延时不匹配/CS 未拉低导致数据错」边界场景，按本页定位步骤排查并用 `packihx firmware.ihx > firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 AT89S52（8052 兼容）｜SDK SDCC 4.4.0｜文档 Atmel/Microchip AT89S51/AT89C51 Datasheet｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 AT89S52（8052 兼容）｜SDK SDCC 4.4.0｜文档 Atmel/Microchip AT89S51/AT89C51 Datasheet｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | 经典 8051 | AT89S52（8052 兼容）
+#  复核命令单 | 经典 8051 | AT89S52（8052 兼容）
 # 主题: SPI 时钟/CS 波形与示波器测量 | 总线: SPI | 焦点: sdcc --version
 uv4 -b project.uvproj -o build.log（Keil C51）
 AT89S51 ISP 下载器（SPI）或通用编程器烧录
 s51 -t 8051 firmware.ihx（uCsim 仿真）
 sdcc --version
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）；软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作） | sdcc --version / sdcc -mmcs51 --model-large -o firmware.ihx main.c 复用与电平核对 | R03-003-P405 |
-| 寄存器与标志 | P3（AT89S51 ISP：P1.5/P1.4/P1.7） / P3（AT89S51 ISP：P1.5/P1.4/P1.7） | 示例地址 0x25；按 Atmel/Microchip AT89S51/AT89C51 Datasheet 读回 | R03-003-R705 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T018 |
-| 错误注入与恢复 | 5V 从机与 3.3V 电平混用时未做电平转换 | 轮询超时 42 ms；清标志后重试并记录波形 | R03-003-E889 |
-| 复核命令与证据 | `packihx firmware.ihx > firmware.hex` | AT89S52（8052 兼容）；保留日志/抓包/寄存器读回 | R03-003-C662 |
+| 本页引脚组合 | 软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作）；软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作） | sdcc --version / sdcc -mmcs51 --model-large -o firmware.ihx main.c 复用与电平核对 | |
+| 寄存器与标志 | P3（AT89S51 ISP：P1.5/P1.4/P1.7） / P3（AT89S51 ISP：P1.5/P1.4/P1.7） | 示例地址 0x25；按 Atmel/Microchip AT89S51/AT89C51 Datasheet 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | 5V 从机与 3.3V 电平混用时未做电平转换 | 轮询超时 42 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `packihx firmware.ihx > firmware.hex` | AT89S52（8052 兼容）；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：软件 SPI 可用 P3.0/P3.1/P3.2（需自行位操作） → P3（AT89S51 ISP：P1.5/P1.4/P1.7） → 5V 从机与 3.3V 电平混用时未做电平转换 → `packihx firmware.ihx > firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-classic51-spi-9741；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x67 0xCF 0x52 0x3C` | SPI 命令/回读字节比对 | R03-003-V764 |
-| V2 | `0x9F 0xFF 0x91 0xC9 0xB1` | SPI 命令/回读字节比对 | R03-003-V630 |
-| V3 | `0x9F 0xED 0xFB 0xD4 0xCC` | SPI 命令/回读字节比对 | R03-003-V681 |
-| V4 | `0x9F 0xAE 0xC0 0xDA 0x91` | SPI 命令/回读字节比对 | R03-003-V131 |
-| V5 | `0x9F 0x6F 0xE1 0x61 0x5B` | SPI 命令/回读字节比对 | R03-003-V290 |
-| V6 | `0x9F 0x35 0xBF 0x46 0x90` | SPI 命令/回读字节比对 | R03-003-V822 |
-| V7 | `0x9F 0xF7 0x67 0xD6 0xC2` | SPI 命令/回读字节比对 | R03-003-V135 |
-| V8 | `0x9F 0xD9 0xF9 0xF4 0x0F` | SPI 命令/回读字节比对 | R03-003-V297 |
+| V1 | `0x9F 0x67 0xCF 0x52 0x3C` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xFF 0x91 0xC9 0xB1` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xED 0xFB 0xD4 0xCC` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xAE 0xC0 0xDA 0x91` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x6F 0xE1 0x61 0x5B` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x35 0xBF 0x46 0x90` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xF7 0x67 0xD6 0xC2` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xD9 0xF9 0xF4 0x0F` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x25; SPEED=400000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=42
-echo 'R03-003 spi classic51 456888'
+echo ' spi classic51 456888'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-003 spi classic51 456888'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-classic51-toolchain-004.md)
-- [上一轮同类速查表 R02](./r02-classic51-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r03-classic51-toolchain-004.md)
+- [上一轮同类速查表](./r02-classic51-toolchain-003.md)
+
+---
+
+**上一篇**：[经典 8051 工具链命令速查表：SPI Flash ID/读写擦除命令（AT89C51 · R](./r03-classic51-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[经典 8051 工具链命令速查表：SPI DMA 吞吐测试与性能命令（8051 最小系统板](./r03-classic51-toolchain-004.md)

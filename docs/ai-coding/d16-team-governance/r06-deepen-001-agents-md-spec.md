@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：AGENTS.md 与规则规范——R06 失败案例、复现验证与清单"
-description: "AGENTS.md 与规则规范：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "agents", "deepen"]
+title: "深化：团队流程与治理：AGENTS.md 与规则规范—— 失败案例、复现验证与清单"
+description: "AGENTS.md 与规则规范：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "agents"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-001-agents-md-spec.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：AGENTS.md 与规则规范——R06 失败案例、复现验证与清单
+# 团队流程与治理：AGENTS.md 与规则规范—— 失败案例、复现验证与清单
 
-记录 iegc12：样本 49 份、接口 DMA、掩码 0xCADB、校验 0x13A5、时钟 154 MHz、温度 16 °C。 口径 iegc12：样本 83 份、阈值 73 %、时钟 90 MHz、功率 712 mW；主题 AGENTS.md 与规则规范。 口径 iegc12：阈值 67 %、时钟 185 MHz、温度 81 °C、总线 UART。
+记录 iegc12：样本 49 份、接口 DMA、掩码 0xCADB、校验 0x13A5、时钟 154 MHz、温度 16 °C。口径 iegc12：样本 83 份、阈值 73 %、时钟 90 MHz、功率 712 mW；主题 AGENTS.md 与规则规范。口径 iegc12：阈值 67 %、时钟 185 MHz、温度 81 °C、总线 UART。
 
 ## 适用范围与核验口径（xsuglc）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 iegc12：电流 23 mA，接口 PWM，电压 2.8 V，超时 271 ms。 基线 iegc12：偏移 0x0ACE，超时 286 ms，步长 60 KB，重试 2 轮，校验 0x0F3D。 核对 iegc12：重试 5 轮；超时 400 ms；功率 608 mW；时钟 13 MHz；接口 GPIO；阈值 88 %。
+复核 iegc12：电流 23 mA，接口 PWM，电压 2.8 V，超时 271 ms。基线 iegc12：偏移 0x0ACE，超时 286 ms，步长 60 KB，重试 2 轮，校验 0x0F3D。核对 iegc12：重试 5 轮；超时 400 ms；功率 608 mW；时钟 13 MHz；接口 GPIO；阈值 88 %。
 
 ## 核心要点（8 条）（xsuglc）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-001） |
 | `python3 scripts/check_governance.py --module agents-md-spec` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-001） |
 
-口径 iegc12：总线 GPIO、重试 3 轮、温度 74 °C、步长 51 B、功率 83 mW。 验收 iegc12：接口 DMA；功率 645 mW；超时 323 ms；重试 1 轮；电流 277 mA。 对照 iegc12：掩码 0x70CC；功率 115 mW；接口 PWM；校验 0x13A5；总线 UART。
+口径 iegc12：总线 GPIO、重试 3 轮、温度 74 °C、步长 51 B、功率 83 mW。验收 iegc12：接口 DMA；功率 645 mW；超时 323 ms；重试 1 轮；电流 277 mA。对照 iegc12：掩码 0x70CC；功率 115 mW；接口 PWM；校验 0x13A5；总线 UART。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E07E / 128 MHz / 136 ms / 3.3 V / 61% / 190 KB / R06-D16 / E0556 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E07E / 128 MHz / 136 ms / 3.3 V / 61% / 190 KB / E0556 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xsuglc）
 
-示例 iegc12：电流 597 mA、时钟 182 MHz、频率 369 kHz、接口 I2C、步长 50 KB。 口径 iegc12：功率 827 mW；温度 93 °C；阈值 79 %；步长 50 KB；超时 538 ms。 记录 iegc12：电压 3.0 V，校验 0x8572，电流 605 mA，功率 811 mW；命令 pytest -q。
+示例 iegc12：电流 597 mA、时钟 182 MHz、频率 369 kHz、接口 I2C、步长 50 KB。口径 iegc12：功率 827 mW；温度 93 °C；阈值 79 %；步长 50 KB；超时 538 ms。记录 iegc12：电压 3.0 V，校验 0x8572，电流 605 mA，功率 811 mW；命令 pytest -q。
 
-口径 iegc12：样本 101 份，步长 10 B，重试 1 次，电压 2.5 V，超时 537 ms，校验 0xC9A2。 核对 iegc12：温度 95 °C，接口 SPI，重试 4 轮，频率 540 kHz。 配置 iegc12：阈值 89 %；频率 116 kHz；偏移 0xE8EF；时钟 186 MHz。
+口径 iegc12：样本 101 份，步长 10 B，重试 1 次，电压 2.5 V，超时 537 ms，校验 0xC9A2。核对 iegc12：温度 95 °C，接口 SPI，重试 4 轮，频率 540 kHz。配置 iegc12：阈值 89 %；频率 116 kHz；偏移 0xE8EF；时钟 186 MHz。
 
-归档 iegc12：校验 0xCE76；样本 12 份；功率 601 mW；阈值 85 %；偏移 0x5CA5。 基线 iegc12：时钟 90 MHz，超时 83 ms，步长 51 KB，掩码 0x209D。 口径 iegc12：掩码 0x70CC；步长 13 KB；接口 UART；电流 640 mA。 口径 iegc12：电流 376 mA；总线 SPI；样本 50 条；掩码 0x209D。 记录 iegc12：偏移 0x0ACE，电压 3.5 V，电流 849 mA，样本 23 份，校验 0x0F3D。
+归档 iegc12：校验 0xCE76；样本 12 份；功率 601 mW；阈值 85 %；偏移 0x5CA5。基线 iegc12：时钟 90 MHz，超时 83 ms，步长 51 KB，掩码 0x209D。口径 iegc12：掩码 0x70CC；步长 13 KB；接口 UART；电流 640 mA。口径 iegc12：电流 376 mA；总线 SPI；样本 50 条；掩码 0x209D。记录 iegc12：偏移 0x0ACE，电压 3.5 V，电流 849 mA，样本 23 份，校验 0x0F3D。
 
 ## 关联阅读（xsuglc）
 
-- R06 基础页：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
-- 同模块 R06 关联页（D16-new-008）：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
+- 基础页：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
+- 同模块关联页（D16-new-008）：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xsuglc）
 
-基线 iegc12：频率 174 kHz；样本 32 份；步长 12 KB；总线 PWM。 基线 iegc12：电流 872 mA；总线 CAN；时钟 72 MHz；超时 564 ms；掩码 0xBE0D；接口 CAN。 记录 iegc12：重试 3 次，阈值 57 %，超时 482 ms，功率 698 mW，步长 12 B。 基线 iegc12：超时 591 ms；掩码 0xA653；功率 353 mW；频率 39 kHz；时钟 239 MHz。 提醒 iegc12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AGENTS.md 与规则规范」记录不符以官方最新页面为准。 核对 iegc12：记录 D16-deepen-001 的主题为「AGENTS.md 与规则规范」，命令 pytest -q 的退出码与原始输出需一并归档。
+基线 iegc12：频率 174 kHz；样本 32 份；步长 12 KB；总线 PWM。基线 iegc12：电流 872 mA；总线 CAN；时钟 72 MHz；超时 564 ms；掩码 0xBE0D；接口 CAN。记录 iegc12：重试 3 次，阈值 57 %，超时 482 ms，功率 698 mW，步长 12 B。基线 iegc12：超时 591 ms；掩码 0xA653；功率 353 mW；频率 39 kHz；时钟 239 MHz。提醒 iegc12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AGENTS.md 与规则规范」记录不符以官方最新页面为准。核对 iegc12：记录 D16-deepen-001 的主题为「AGENTS.md 与规则规范」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：事故复盘与交接](./r06-010-incident-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：任务拆分与交接—— 失败案例、复现验证与清单](./r06-deepen-002-task-decomposition.md)

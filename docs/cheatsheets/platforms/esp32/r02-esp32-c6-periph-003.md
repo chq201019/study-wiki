@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C6 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-C6-DevKitM-1 · R02-003）"
-description: "ESP32-C6 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32-C6-DevKitM-1 与 ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-C6-DevKitM-1）"
+description: "ESP32-C6 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32-C6-DevKitM-1 与 ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-c6"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c6"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-DevKitM-1 / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-C6-DevKitM-1 · R02-003）
+# ESP32-C6 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-C6-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **低功耗模式与唤醒寄存器｜中断优先级与并发**：GPIO_INTR_NEGEDGE 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **低功耗模式与唤醒寄存器 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-C6；ESP_ERR_INVALID_ARG（GPIO 编号超出 C6 0–30） 是「低功耗模式与唤醒寄存器」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：运用 esptool.py --chip esp32c6 read_mac、openocd -f board/esp32c6-builtin.cfg 或调试器读回 GPIO_OUT_W1TS_REG 与外设状态寄存器；结合 GPIO12–GPIO17（SPI Flash 占用） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性比对（低功耗模式与唤醒寄存器）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项测试。
+11. **迁移与兼容性比对（低功耗模式与唤醒寄存器）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项测试。
 12. **低功耗模式与唤醒寄存器｜来源与边界说明**：核验日期 2026-12-16；依据 Espressif ESP32-C6 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL/LP 域） 与 Espressif ESP32-C6 Series Datasheet v1.6 Pin Definitions；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -60,12 +58,12 @@ sources:
 | GPIO_OUT_W1TS_REG | 定时器/PWM（低功耗模式与唤醒寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | TIMG_RTCCALICFG_REG | 低功耗/唤醒（低功耗模式与唤醒寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | LP_TIMER 寄存器（按 TRM） | 外设时钟/状态（低功耗模式与唤醒寄存器） | GPIO_OUT_W1TS_REG | 写前校验时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| RTC_CNTL_STATE0_REG | 看门狗/复位（低功耗模式与唤醒寄存器） | GPIO_OUT_W1TS_REG | 写前核实时钟已使能；LP_GPIO 唤醒中断 标志需按手册清除 |
+| RTC_CNTL_STATE0_REG | 看门狗/复位（低功耗模式与唤醒寄存器） | GPIO_OUT_W1TS_REG | 写前核实时钟已使能；LP_GPIO 唤醒中断标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C6 · ESP32-C6-DevKitM-1 · R02-003
+// ESP-IDF v5.5.x GPTimer · ESP32-C6 · ESP32-C6-DevKitM-1 · 
 // 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_OUT_W1TS_REG
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -84,35 +82,35 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-C6 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 GPIO_OUT_W1TS_REG，再对照 GPIO_IN_REG 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-C6 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 GPIO_OUT_W1TS_REG，再对照 GPIO_IN_REG 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP_ERR_INVALID_ARG（GPIO 编号超出 C6 0–30）。
 - E (xxx) gpio: GPIO 12–17 被 SPI Flash 占用。
 - E (xxx) ledc: ledc_set_duty: channel not configured。
-- 复现边界：R02-003 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「低功耗模式与唤醒寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（ESP32-C6-DevKitM-1）：围绕「低功耗模式与唤醒寄存器」在 GPIO_OUT_W1TS_REG 上搭建最小测试，记录 `esptool.py --chip esp32c6 chip_id` 的输出，并复核 `LP_GPIO 相关寄存器（按 TRM）` 的读回值。
-- 任务 B：以 GPIO_IN_REG 作交叉查验，对照 `TIMG_T0CONFIG_REG` 与 `LP_GPIO 唤醒中断` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 GPIO_IN_REG 作交叉查验，对照 `TIMG_T0CONFIG_REG` 与 `LP_GPIO 唤醒中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_STATE（LP 核镜像未加载）」边界场景，按本篇定位步骤排查并用 `openocd -f board/esp32c6-builtin.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C6-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | ESP32-C6 | ESP32-C6-DevKitM-1
+#  复核命令单 | ESP32-C6 | ESP32-C6-DevKitM-1
 # 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_OUT_W1TS_REG
 idf.py size
 idf.py --version
 idf.py set-target esp32c6
 idf.py build
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-esp32-c6-periph-004.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-c6-periph-004.md)
+
+---
+
+**上一篇**：[ESP32-C6 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界（ESP32-C6-WRO](./r02-esp32-c6-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 外设/寄存器速查表：TWDT/RTC WDT 看门狗寄存器（ESP32-C6](./r02-esp32-c6-periph-004.md)

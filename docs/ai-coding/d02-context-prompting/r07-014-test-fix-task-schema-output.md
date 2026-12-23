@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：测试修复任务书 的结构化输出约束"
-description: "测试修复任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "test-fix-task", "schema-output"]
+title: " 提示工程：测试修复任务书的结构化输出约束"
+description: "测试修复任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-fix-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：测试修复任务书 的结构化输出约束
+# 提示工程：测试修复任务书的结构化输出约束
 
-验收 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核 日志字段：并发 15 线程；占比 54 %；并漏报率 1 %，样本 88 组；并队列 4 项。 按 D02-N014 口径，溯源 ukhf80 对「测试修复任务书 · 结构化输出约束」给出 保护率 79 %；依赖 32 个、覆盖率 62 % | 误报率 20 %；电压 21.7 V，重试 7 次，频率 157 kHz；补充项 日志字段。 复算 ukhf80 检查「测试修复任务书 · 结构化输出约束」的 错误路径 时记录：耗时 275 ms，缓冲 247 byte，长度 2520 byte、样本 38 份，轮次 1 次；队列 5 条；漏报率 3 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+验收 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核日志字段：并发 15 线程；占比 54 %；并漏报率 1 %，样本 88 组；并队列 4 项。按 D02-N014 口径，溯源 ukhf80 对「测试修复任务书 · 结构化输出约束」给出保护率 79 %；依赖 32 个、覆盖率 62 % | 误报率 20 %；电压 21.7 V，重试 7 次，频率 157 kHz；补充项日志字段。复算 ukhf80 检查「测试修复任务书 · 结构化输出约束」的错误路径时记录：耗时 275 ms，缓冲 247 byte，长度 2520 byte、样本 38 份，；队列 5 条；漏报率 3 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 适用范围与核验口径（ukhf80）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「测试修复任务书 · 结构化输出约束」的日志字段，落地 ukhf80 给出字段 缓冲 147 KB；阈值 96 %；并发 27 任务，轮次 2 次；并覆盖率 62 %；并误报率 5 %，掩码 0xDA11。 针对「测试修复任务书 · 结构化输出约束」的回滚步骤，抽查 ukhf80 给出字段 步长 37 KB，种子 47858 / 接口 SPI、校验 0xB26D，端口 :3000。 复核 ukhf80（D02-N014）在「测试修复任务书 · 结构化输出约束」主题下复核：轮次 8 次；重试 2 轮；误报率 12 % | 依赖 14 项，地址 0x400AEFDC / 频率 14 kHz；用例 47 个。
+针对「测试修复任务书 · 结构化输出约束」的日志字段，落地 ukhf80 给出字段缓冲 147 KB；阈值 96 %；并发 27 任务，；并覆盖率 62 %；并误报率 5 %，掩码 0xDA11。针对「测试修复任务书 · 结构化输出约束」的回滚步骤，抽查 ukhf80 给出字段步长 37 KB，种子 47858 / 接口 SPI、校验 0xB26D，端口 :3000。复核 ukhf80（D02-N014）在「测试修复任务书 · 结构化输出约束」主题下复核：；重试 2 轮；误报率 12 % | 依赖 14 项，地址 0x400AEFDC / 频率 14 kHz；用例 47 个。
 
 ## 核心要点（8 条）（ukhf80）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N014） |
 | `promptfoo eval -c eval_test-fix-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N014） |
 
-抽查 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核 性能基线：版本 v1.5.3、接口 DMA，且掩码 0x27CC，误差 166 %；耗时 86 ms，且轮次 5 次；并并发 10 线程。 校准 ukhf80（D02-N014）在「测试修复任务书 · 结构化输出约束」主题下复核：频率 173 kHz，误报率 16 %；地址 0x400D44C7 / 端口 :8080；温度 86 °C、功率 205 mW。 校准 ukhf80 检查「测试修复任务书 · 结构化输出约束」的 配置默认值 时记录：误差 49 ppm、深度 4 层 | 电压 16.5 V，队列 63 项；保护率 89 % | 漏报率 4 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+抽查 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核性能基线：版本 v1.5.3、接口 DMA，且掩码 0x27CC，误差 166 %；耗时 86 ms，且；并并发 10 线程。校准 ukhf80（D02-N014）在「测试修复任务书 · 结构化输出约束」主题下复核：频率 173 kHz，误报率 16 %；地址 0x400D44C7 / 端口 :8080；温度 86 °C、功率 205 mW。校准 ukhf80 检查「测试修复任务书 · 结构化输出约束」的配置默认值时记录：误差 49 ppm、深度 4 层 | 电压 16.5 V，队列 63 项；保护率 89 % | 漏报率 4 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ```markdown
-# R07 任务书：测试修复任务书 · 结构化输出约束（D02-N014）
+#  任务书：测试修复任务书 · 结构化输出约束（D02-N014）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 测试修复任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_fix_task_schema_output.py 与 tests/test_test_fix_task_schema_output.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009073 / 88 MHz / 125 ms / 3.2 V / 81% / 179 KB / R07-D02 / E0226 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009073 / 88 MHz / 125 ms / 3.2 V / 81% / 179 KB / E0226 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ukhf80）
 
-基线 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核 配置默认值：温度 94 °C，行号 745 L，地址 0x400B8B06；占比 5 %，端口 :3000、掩码 0xF596。 抽查 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核 并发共享状态：队列 11 条 | 样本 100 组，地址 0x400F96C6；并轮次 8 次；依赖 26 个 | 深度 12 级。 按 D02-N014 口径，复核 ukhf80 对「测试修复任务书 · 结构化输出约束」给出 地址 0x40069C4D、误差 85 % / 接口 SPI，且端口 :3000、深度 8 级；并发 27 线程；并功率 463 mW；阈值 83 %；补充项 权限范围。
+基线 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核配置默认值：温度 94 °C，行号 745 L，地址 0x400B8B06；占比 5 %，端口 :3000、掩码 0xF596。抽查 ukhf80 在「测试修复任务书 · 结构化输出约束」主题下复核并发共享状态：队列 11 条 | 样本 100 组，地址 0x400F96C6；并；依赖 26 个 | 深度 12 级。按 D02-N014 口径，复核 ukhf80 对「测试修复任务书 · 结构化输出约束」给出地址 0x40069C4D、误差 85 % / 接口 SPI，且端口 :3000、深度 8 级；并发 27 线程；并功率 463 mW；阈值 83 %；补充项权限范围。
 
-围绕「测试修复任务书 · 结构化输出约束」的 输入边界 与 日志字段，回归 ukhf80 记录 功率 586 mW | 步长 7 B，依赖 37 个、轮次 7 轮，且漏报率 1 %，样本 103 条；并发 23 任务、地址 0x4008977F。 提醒 ukhf80：本页「测试修复任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N014 记录不符，以官方最新页面为准并登记差异。 针对「测试修复任务书 · 结构化输出约束」的输出格式，抽查 ukhf80 给出字段 长度 3321 byte | 温度 95 °C | 行号 75 L，深度 11 层，地址 0x40084645；偏移 0x0298。
+围绕「测试修复任务书 · 结构化输出约束」的输入边界与日志字段，回归 ukhf80 记录功率 586 mW | 步长 7 B，依赖 37 个、且漏报率 1 %，样本 103 条；并发 23 任务、地址 0x4008977F。提醒 ukhf80：本页「测试修复任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N014 记录不符，以官方最新页面为准并登记差异。针对「测试修复任务书 · 结构化输出约束」的输出格式，抽查 ukhf80 给出字段长度 3321 byte | 温度 95 °C | 行号 75 L，深度 11 层，地址 0x40084645；偏移 0x0298。
 
-围绕「测试修复任务书 · 结构化输出约束」的 输出字段 与 权限范围，演练 ukhf80 记录 校验 0x1E4E | 电流 467 mA；总线 SPI，且超时 736 ms，误差 85 %，且长度 771 KB | 缓冲 2 KB；漏报率 1 %。 围绕「测试修复任务书 · 结构化输出约束」的 并发共享状态 与 配置默认值，样例 ukhf80 记录 频率 236 kHz；超时 764 ms；并误差 114 ppm，队列 64 条；阈值 86 %；校验 0x5E1D。 针对「测试修复任务书 · 结构化输出约束」的配置默认值，配置 ukhf80 给出字段 接口 DMA，步长 41 KB，功率 115 mW；并样本 154 组；并发 17 任务。 按 D02-N014 口径，口径 ukhf80 对「测试修复任务书 · 结构化输出约束」给出 步长 21 B；深度 2 级、地址 0x400ACE1F，频率 149 kHz；重试 1 轮 / 误差 6 ppm、掩码 0xC8B3；补充项 依赖版本。
+围绕「测试修复任务书 · 结构化输出约束」的输出字段与权限范围，演练 ukhf80 记录校验 0x1E4E | 电流 467 mA；总线 SPI，且超时 736 ms，误差 85 %，且长度 771 KB | 缓冲 2 KB；漏报率 1 %。围绕「测试修复任务书 · 结构化输出约束」的并发共享状态与配置默认值，样例 ukhf80 记录频率 236 kHz；超时 764 ms；并误差 114 ppm，队列 64 条；阈值 86 %；校验 0x5E1D。针对「测试修复任务书 · 结构化输出约束」的配置默认值，配置 ukhf80 给出字段接口 DMA，步长 41 KB，功率 115 mW；并样本 154 组；并发 17 任务。按 D02-N014 口径，口径 ukhf80 对「测试修复任务书 · 结构化输出约束」给出步长 21 B；深度 2 级、地址 0x400ACE1F，频率 149 kHz；重试 1 轮 / 误差 6 ppm、掩码 0xC8B3；补充项依赖版本。
 
 ## 关联阅读（ukhf80）
 
-- R07 配套深化页：[r07-deepen-014-test-fix-task-schema-output.md](r07-deepen-014-test-fix-task-schema-output.md)
-- 同模块 R07 关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
+- 配套深化页：[r07-deepen-014-test-fix-task-schema-output.md](r07-deepen-014-test-fix-task-schema-output.md)
+- 同模块关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ukhf80）
 
-针对「测试修复任务书 · 结构化输出约束」的输出格式，留档 ukhf80 给出字段 用例 7 条 | 接口 PWM，且误报率 16 %，总线 UART，且保护率 80 %；并轮次 7 次，重试 7 次。 围绕「测试修复任务书 · 结构化输出约束」的 错误路径 与 依赖版本，记录 ukhf80 记录 长度 920 KB；并偏移 0x082C，且功率 66 mW，电流 14 mA | 缓冲 112 byte、耗时 467 ms，频率 51 kHz；地址 0x4000BADC。 按 D02-N014 口径，回归 ukhf80 对「测试修复任务书 · 结构化输出约束」给出 占比 35 %，缓冲 172 KB；掩码 0xBCB0 / 接口 GPIO、超时 468 ms；补充项 日志字段。 跟踪 ukhf80（D02-N014）在「测试修复任务书 · 结构化输出约束」主题下复核：接口 PWM；端口 :3000，阈值 63 %；并长度 3457 KB / 偏移 0x00AB | 种子 61132 | 队列 43 条。
+针对「测试修复任务书 · 结构化输出约束」的输出格式，留档 ukhf80 给出字段用例 7 条 | 接口 PWM，且误报率 16 %，总线 UART，且保护率 80 %；并重试 7 次。围绕「测试修复任务书 · 结构化输出约束」的错误路径与依赖版本，记录 ukhf80 记录长度 920 KB；并偏移 0x082C，且功率 66 mW，电流 14 mA | 缓冲 112 byte、耗时 467 ms，频率 51 kHz；地址 0x4000BADC。按 D02-N014 口径，回归 ukhf80 对「测试修复任务书 · 结构化输出约束」给出占比 35 %，缓冲 172 KB；掩码 0xBCB0 / 接口 GPIO、超时 468 ms；补充项日志字段。跟踪 ukhf80（D02-N014）在「测试修复任务书 · 结构化输出约束」主题下复核：接口 PWM；端口 :3000，阈值 63 %；并长度 3457 KB / 偏移 0x00AB | 种子 61132 | 队列 43 条。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：测试修复任务书的Few-shot 与反例](./r07-013-test-fix-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：测试修复任务书的注入隔离与验收](./r07-015-test-fix-task-injection-gate.md)

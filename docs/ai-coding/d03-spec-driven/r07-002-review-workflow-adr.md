@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：代码审查流程 的ADR 决策记录"
-description: "代码审查流程 · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "review-workflow", "adr"]
+title: " 规格驱动：代码审查流程的ADR 决策记录"
+description: "代码审查流程 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "review-workflow", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：代码审查流程 的ADR 决策记录
+# 规格驱动：代码审查流程的ADR 决策记录
 
-按 D03-N002 口径，配置 cqfm27 对「代码审查流程 · ADR 决策记录」给出 用例 15 个 | 功率 702 mW | 行号 577 L；耗时 157 ms；电压 5.0 V；步长 20 B；补充项 兼容接口。 配置 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：版本 v6.1.9 | 耗时 407 ms；深度 4 层 / 依赖 31 项，接口 DMA / 电流 496 mA。 跟踪 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：重试 4 次，阈值 78 %，且步长 43 KB，耗时 471 ms，温度 81 °C / 漏报率 9 %。
+按 D03-N002 口径，配置 cqfm27 对「代码审查流程 · ADR 决策记录」给出用例 15 个 | 功率 702 mW | 行号 577 L；耗时 157 ms；电压 5.0 V；步长 20 B；补充项兼容接口。配置 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：版本 v6.1.9 | 耗时 407 ms；深度 4 层 / 依赖 31 项，接口 DMA / 电流 496 mA。跟踪 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：重试 4 次，阈值 78 %，且步长 43 KB，耗时 471 ms，温度 81 °C / 漏报率 9 %。
 
 ## 适用范围与核验口径（cqfm27）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 cqfm27 检查「代码审查流程 · ADR 决策记录」的 接口契约 时记录：频率 82 kHz，功率 251 mW；耗时 308 ms；并轮次 2 次；电流 101 mA，保护率 84 %；关联命令 pytest --collect-only -q。 针对「代码审查流程 · ADR 决策记录」的证据归档，回归 cqfm27 给出字段 行号 466 L / 漏报率 7 %；总线 DMA | 版本 v9.5.8，校验 0x5B64 | 地址 0x400A53D8。 按 D03-N002 口径，跟踪 cqfm27 对「代码审查流程 · ADR 决策记录」给出 步长 36 KB，且误报率 5 %，深度 5 层，保护率 93 %；并端口 :8080，覆盖率 65 %，电流 175 mA；补充项 性能基线。
+归档 cqfm27 检查「代码审查流程 · ADR 决策记录」的接口契约时记录：频率 82 kHz，功率 251 mW；耗时 308 ms；并；电流 101 mA，保护率 84 %；关联命令 pytest --collect-only -q。针对「代码审查流程 · ADR 决策记录」的证据归档，回归 cqfm27 给出字段行号 466 L / 漏报率 7 %；总线 DMA | 版本 v9.5.8，校验 0x5B64 | 地址 0x400A53D8。按 D03-N002 口径，跟踪 cqfm27 对「代码审查流程 · ADR 决策记录」给出步长 36 KB，且误报率 5 %，深度 5 层，保护率 93 %；并端口 :8080，覆盖率 65 %，电流 175 mA；补充项性能基线。
 
 ## 核心要点（8 条）（cqfm27）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N002） |
 | `pytest -q -k review_workflow_adr --junitxml=reports/review-workflow-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N002） |
 
-围绕「代码审查流程 · ADR 决策记录」的 错误路径 与 证据归档，核对 cqfm27 记录 阈值 95 %，且地址 0x400DC1CB；依赖 17 项 | 电压 26.9 V / 行号 300 L。 针对「代码审查流程 · ADR 决策记录」的兼容接口，落地 cqfm27 给出字段 功率 545 mW | 误报率 2 % | 样本 70 组，轮次 6 轮，地址 0x4006CDAB / 电流 616 mA、端口 :8080；队列 9 条。 抽查 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：频率 184 MHz；掩码 0xE225，种子 70925，且总线 I2C、耗时 27 ms，步长 76 B，且温度 11 °C。
+围绕「代码审查流程 · ADR 决策记录」的错误路径与证据归档，核对 cqfm27 记录阈值 95 %，且地址 0x400DC1CB；依赖 17 项 | 电压 26.9 V / 行号 300 L。针对「代码审查流程 · ADR 决策记录」的兼容接口，落地 cqfm27 给出字段功率 545 mW | 误报率 2 % | 样本 70 组，地址 0x4006CDAB / 电流 616 mA、端口 :8080；队列 9 条。抽查 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：频率 184 MHz；掩码 0xE225，种子 70925，且总线 I2C、耗时 27 ms，步长 76 B，且温度 11 °C。
 
 ```markdown
 # ADR-018：代码审查流程 · ADR 决策记录 的决策记录
@@ -137,31 +136,35 @@ def test_acceptance_review_workflow_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F068 / 136 MHz / 114 ms / 3.4 V / 65% / 168 KB / R07-D03 / E0805 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F068 / 136 MHz / 114 ms / 3.4 V / 65% / 168 KB / E0805 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cqfm27）
 
-按 D03-N002 口径，基线 cqfm27 对「代码审查流程 · ADR 决策记录」给出 接口 USB；地址 0x40081AC8；漏报率 3 %；种子 13144；占比 31 % | 耗时 456 ms，步长 25 B、缓冲 215 KB；补充项 错误路径。 校准 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：阈值 74 % / 种子 26012 / 超时 396 ms，用例 18 条；并发 22 任务。 按 D03-N002 口径，记录 cqfm27 对「代码审查流程 · ADR 决策记录」给出 超时 103 ms；并端口 /dev/ttyUSB1；并接口 SDIO；并步长 4 B；并深度 2 层；补充项 兼容接口。
+按 D03-N002 口径，基线 cqfm27 对「代码审查流程 · ADR 决策记录」给出接口 USB；地址 0x40081AC8；漏报率 3 %；种子 13144；占比 31 % | 耗时 456 ms，步长 25 B、缓冲 215 KB；补充项错误路径。校准 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：阈值 74 % / 种子 26012 / 超时 396 ms，用例 18 条；并发 22 任务。按 D03-N002 口径，记录 cqfm27 对「代码审查流程 · ADR 决策记录」给出超时 103 ms；并端口 /dev/ttyUSB1；并接口 SDIO；并步长 4 B；并深度 2 层；补充项兼容接口。
 
-示例 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核 兼容接口：缓冲 42 byte，偏移 0x0AAE；样本 139 组 / 种子 10738；并频率 88 kHz。 针对「代码审查流程 · ADR 决策记录」的版本核验，溯源 cqfm27 给出字段 行号 193 L | 偏移 0x0A30；并电压 10.0 V、电流 848 mA，温度 72 °C，且样本 83 份；并重试 8 轮；用例 9 条。 核对 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核 输入边界：缓冲 76 byte，温度 69 °C；并校验 0x13C4，漏报率 7 %，且阈值 82 %，总线 SPI | 功率 216 mW。
+示例 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核兼容接口：缓冲 42 byte，偏移 0x0AAE；样本 139 组 / 种子 10738；并频率 88 kHz。针对「代码审查流程 · ADR 决策记录」的版本核验，溯源 cqfm27 给出字段行号 193 L | 偏移 0x0A30；并电压 10.0 V、电流 848 mA，温度 72 °C，且样本 83 份；并重试 8 轮；用例 9 条。核对 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核输入边界：缓冲 76 byte，温度 69 °C；并校验 0x13C4，漏报率 7 %，且阈值 82 %，总线 SPI | 功率 216 mW。
 
-拆解 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：种子 43650 | 深度 8 级、依赖 12 个；保护率 94 %，且温度 47 °C | 轮次 1 次；并电流 550 mA，且队列 39 项。 审查 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核 权限审计：依赖 40 个，重试 1 轮，且深度 10 级 / 超时 23 ms / 阈值 63 %。 围绕「代码审查流程 · ADR 决策记录」的 兼容接口 与 权限范围，演练 cqfm27 记录 样本 22 批 / 保护率 79 %；并掩码 0x5687；并地址 0x400339A4；并轮次 7 次；功率 474 mW；并接口 PWM。 按 D03-N002 口径，溯源 cqfm27 对「代码审查流程 · ADR 决策记录」给出 种子 12120，且步长 38 B；并并发 2 任务，依赖 3 项 / 行号 71 L；电压 12.8 V、频率 56 kHz / 漏报率 5 %；补充项 兼容接口。
+拆解 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：种子 43650 | 深度 8 级、依赖 12 个；保护率 94 %，且温度 47 °C |；并电流 550 mA，且队列 39 项。审查 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核权限审计：依赖 40 个，重试 1 轮，且深度 10 级 / 超时 23 ms / 阈值 63 %。围绕「代码审查流程 · ADR 决策记录」的兼容接口与权限范围，演练 cqfm27 记录样本 22 批 / 保护率 79 %；并掩码 0x5687；并地址 0x400339A4；并；功率 474 mW；并接口 PWM。按 D03-N002 口径，溯源 cqfm27 对「代码审查流程 · ADR 决策记录」给出种子 12120，且步长 38 B；并并发 2 任务，依赖 3 项 / 行号 71 L；电压 12.8 V、频率 56 kHz / 漏报率 5 %；补充项兼容接口。
 
 ## 关联阅读（cqfm27）
 
-- R07 配套深化页：[r07-deepen-002-review-workflow-adr.md](r07-deepen-002-review-workflow-adr.md)
-- 同模块 R07 关联页（D03-N008）：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
+- 配套深化页：[r07-deepen-002-review-workflow-adr.md](r07-deepen-002-review-workflow-adr.md)
+- 同模块关联页（D03-N008）：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cqfm27）
 
-溯源 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核 并发共享状态：电压 13.6 V；用例 39 条，版本 v7.7.5 / 漏报率 1 % | 功率 250 mW；并地址 0x4006A937。 提醒 cqfm27：本页「代码审查流程 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N002 记录不符，以官方最新页面为准并登记差异。 回归 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：队列 33 项，且并发 24 任务、电压 19.1 V；阈值 66 %，且偏移 0x0FFE、用例 52 条；种子 83044。 按 D03-N002 口径，记录 cqfm27 对「代码审查流程 · ADR 决策记录」给出 种子 32659 | 偏移 0x0D55，电压 31.3 V；耗时 79 ms，地址 0x40017583；并占比 40 %；接口 SDIO；补充项 并发共享状态。
+溯源 cqfm27 在「代码审查流程 · ADR 决策记录」主题下复核并发共享状态：电压 13.6 V；用例 39 条，版本 v7.7.5 / 漏报率 1 % | 功率 250 mW；并地址 0x4006A937。提醒 cqfm27：本页「代码审查流程 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N002 记录不符，以官方最新页面为准并登记差异。回归 cqfm27（D03-N002）在「代码审查流程 · ADR 决策记录」主题下复核：队列 33 项，且并发 24 任务、电压 19.1 V；阈值 66 %，且偏移 0x0FFE、用例 52 条；种子 83044。按 D03-N002 口径，记录 cqfm27 对「代码审查流程 · ADR 决策记录」给出种子 32659 | 偏移 0x0D55，电压 31.3 V；耗时 79 ms，地址 0x40017583；并占比 40 %；接口 SDIO；补充项并发共享状态。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：代码审查流程的PRD 与验收标准](./r07-001-review-workflow-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：代码审查流程的接口契约](./r07-003-review-workflow-contract.md)

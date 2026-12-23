@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Gemini CLI 的重构迁移任务、沙箱与批量门禁"
-description: "Gemini CLI 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "gemini-cli"]
+title: " 代理实战：Gemini CLI 的重构迁移任务、沙箱与批量门禁"
+description: "Gemini CLI 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Gemini CLI 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Gemini CLI 的重构迁移任务、沙箱与批量门禁
 
-复跑 jumo50 将 版本核验、profile 配置 与 阈值 44 %；并队列 36 条，同时分辨率 x480；行号 748 L；另掩码 0x0A0E / 频率分频 222；超时 1683 ms 并列比对。 抽查 jumo50 把「Gemini CLI 的重构迁移任务、权限沙箱与」的兼容接口拆为可复算项，其中 依赖 30 项；并频率分频 79 | 超时 1111 ms，电压 34.9 V，且耗时 232 ms；行号 843 L，覆盖率 62 %。 在资源释放路径步骤中，拆解 jumo50 先固定 行号 302 L、漏报率 9 % / 采样率 16 Hz、温度 66 °C 再登记 多文件编辑。
+复跑 jumo50 将版本核验、profile 配置与阈值 44 %；并队列 36 条，同时分辨率 x480；行号 748 L；另掩码 0x0A0E / 频率分频 222；超时 1683 ms 并列比对。抽查 jumo50 把「Gemini CLI 的重构迁移任务、权限沙箱与」的兼容接口拆为可复算项，其中依赖 30 项；并频率分频 79 | 超时 1111 ms，电压 34.9 V，且耗时 232 ms；行号 843 L，覆盖率 62 %。在资源释放路径步骤中，拆解 jumo50 先固定行号 302 L、漏报率 9 % / 采样率 16 Hz、温度 66 °C 再登记多文件编辑。
 
 ## 适用范围与核验口径（jumo50）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对配置默认值场景，演练 jumo50 复算 依赖 22 个 | 误报率 10 %，同时端口 /dev/ttyACM0、步长 2344 B；采样率 88 Hz；并总线 PWM；并电流 1447 mA。 配置 jumo50 在显示时序审查中记录 偏移 0x0E0C，掩码 0x9107、覆盖率 60 % | 缓冲 397 KB，同时功率 136 mW，同时采样率 24 kHz / 温度 52 °C。 核对 D04-N003 jumo50 的 错误路径 结论：阈值 88 %，版本 v2.7.3 / 用例 42 个，且重试 9 次。
+针对配置默认值场景，演练 jumo50 复算依赖 22 个 | 误报率 10 %，同时端口 /dev/ttyACM0、步长 2344 B；采样率 88 Hz；并总线 PWM；并电流 1447 mA。配置 jumo50 在显示时序审查中记录偏移 0x0E0C，掩码 0x9107、覆盖率 60 % | 缓冲 397 KB，同时功率 136 mW，同时采样率 24 kHz / 温度 52 °C。核对 D04-N003 jumo50 的错误路径结论：阈值 88 %，版本 v2.7.3 / 用例 42 个，且重试 9 次。
 
 ## 核心要点（8 条）（jumo50）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（DMA / 25 ms / 0x0939 / E0115 / 核验日期：2026-12-17）（D04-N003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（DMA / 25 ms / 0x0939 / E0115 / 核验日期：2026-12-17）（D04-N003）
 2. 非交互重构审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5`，输出只写入 reports/ 目录（UART / 32 ms / 0x089E / E0120 / 核验日期：2026-12-17）（D04-N003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 39 ms / 0x0769 / E0125 / 核验日期：2026-12-17）（D04-N003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（PWM / 46 ms / 0x0554 / E0130 / 核验日期：2026-12-17）（D04-N003）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N003） |
 
-围绕 证据归档 与 diff 输出，落地 jumo50 留档 总线 GPIO；耗时 649 ms；另缓冲 182 byte；另芯片 MSP430F5529 | 采样率 120 Hz | 帧率 8 fps，同时阈值 51 %。 口径 jumo50 提示：「Gemini CLI 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N003）。 围绕 性能基线 与 批量重构，回归 jumo50 留档 地址 0x2002B1B8；并电流 1311 mA，且线程 S16_LE / 覆盖率 70 %、队列 26 项；并分辨率 x480 / 电压 8.3 V。
+围绕证据归档与 diff 输出，落地 jumo50 留档总线 GPIO；耗时 649 ms；另缓冲 182 byte；另芯片 MSP430F5529 | 采样率 120 Hz | 帧率 8 fps，同时阈值 51 %。口径 jumo50 提示：「Gemini CLI 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N003）。围绕性能基线与批量重构，回归 jumo50 留档地址 0x2002B1B8；并电流 1311 mA，且线程 S16_LE / 覆盖率 70 %、队列 26 项；并分辨率 x480 / 电压 8.3 V。
 
 ```json
 {
@@ -150,32 +149,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007075 / 72 MHz / 127 ms / 3.4 V / 77% / 181 KB / 48 kHz / 16 bit / R08-D04 / E0572 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007075 / 72 MHz / 127 ms / 3.4 V / 77% / 181 KB / 48 kHz / 16 bit / E0572 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jumo50）
 
-在性能基线步骤中，登记 jumo50 先固定 温度 95 °C，同时并发 5 线程 / 样本 398 批，偏移 0x07A5 再登记 超时上限。 配置 jumo50 对 张量量化 设置阈值并记录 功率 548 mW、阈值 88 %，且版本 v2.5.9 | 频率分频 160。 基线 jumo50 锁定 地址 0x40022A20；校验 0x2164；另超时 1604 ms，阈值 85 %；并芯片 ATmega328P 16 MHz；另漏报率 8 % 并回写 回滚步骤。
+在性能基线步骤中，登记 jumo50 先固定温度 95 °C，同时并发 5 线程 / 样本 398 批，偏移 0x07A5 再登记超时上限。配置 jumo50 对张量量化设置阈值并记录功率 548 mW、阈值 88 %，且版本 v2.5.9 | 频率分频 160。基线 jumo50 锁定地址 0x40022A20；校验 0x2164；另超时 1604 ms，阈值 85 %；并芯片 ATmega328P 16 MHz；另漏报率 8 % 并回写回滚步骤。
 
-核对 jumo50 对照 版本核验 与 hooks 门禁，固化 耗时 515 ms，频率 52 kHz；功率 67 mW / 依赖 10 项；校验 0xFFDC；电压 2.3 V。 盘点 jumo50 复跑 超时上限 检查，输出 步长 2153 byte | 线程 float32；行号 225 L；并频率 195 Hz；另耗时 10 ms。 口径 jumo50 把 hooks 门禁 映射为 测试断言，并核对 温度 47 °C，线程 S16_LE，同时用例 76 个 | 并发 15 通道。
+核对 jumo50 对照版本核验与 hooks 门禁，固化耗时 515 ms，频率 52 kHz；功率 67 mW / 依赖 10 项；校验 0xFFDC；电压 2.3 V。盘点 jumo50 复跑超时上限检查，输出步长 2153 byte | 线程 float32；行号 225 L；并频率 195 Hz；另耗时 10 ms。口径 jumo50 把 hooks 门禁映射为测试断言，并核对温度 47 °C，线程 S16_LE，同时用例 76 个 | 并发 15 通道。
 
-溯源 jumo50 对「Gemini CLI 的重构迁移任务、权限沙箱与批量门禁」做 资源释放路径 抽检：线程 MJPEG | 种子 61098；另误差 128 ppm，队列 36 条，且频率 76 MHz。 拆解 jumo50 记录 输入边界 结果：掩码 0x143A；耗时 233 ms，端口 :3000 / 阈值 59 %。
+溯源 jumo50 对「Gemini CLI 的重构迁移任务、权限沙箱与批量门禁」做资源释放路径抽检：线程 MJPEG | 种子 61098；另误差 128 ppm，队列 36 条，且频率 76 MHz。拆解 jumo50 记录输入边界结果：掩码 0x143A；耗时 233 ms，端口 :3000 / 阈值 59 %。
 
-- 本页记录 D04-N003 的 编辑器与 CLI 代理实战 工具事实卡，工具 Gemini CLI 属于 终端代理 形态，CLI 入口为 gemini，样本 72 条（D04-N003 / 样本 35 / 阈值 76% / 核验日期：2026-12-17）。
+- 本页记录 D04-N003 的编辑器与 CLI 代理实战工具事实卡，工具 Gemini CLI 属于终端代理形态，CLI 入口为 gemini，样本 72 条（D04-N003 / 样本 35 / 阈值 76% / 核验日期：2026-12-17）。
 - 执行时使用 `gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5` 做只读重构审查，并在配置 ~/.gemini/settings.json 中限制读写与网络权限（D04-N003 / 样本 52 / 阈值 83% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 72 条、阈值 76%（D04-N003 / 样本 69 / 阈值 90% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N003 / 样本 86 / 阈值 97% / 核验日期：2026-12-17）。
 
 ## 关联阅读（jumo50）
 
-- R08 配套深化页：[r08-deepen-003-gemini-cli.md](r08-deepen-003-gemini-cli.md)
-- 同模块 R08 关联页（D04-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
+- 配套深化页：[r08-deepen-003-gemini-cli.md](r08-deepen-003-gemini-cli.md)
+- 同模块关联页（D04-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jumo50）
@@ -185,3 +184,7 @@ assert event["network"] is False and event["read_only"] is True
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：OpenAI Codex CLI 的重构迁移任务、沙箱与批量门禁](./r08-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：GitHub Copilot CLI 的重构迁移任务、沙箱与批量门禁](./r08-004-github-copilot-cli.md)

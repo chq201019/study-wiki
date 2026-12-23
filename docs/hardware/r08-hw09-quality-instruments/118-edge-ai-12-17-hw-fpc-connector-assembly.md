@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配：面向 HW-09 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-09-152）。
-round: R08
+description: Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配：面向 HW-09 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-09
 - 显示音频摄像头边缘AI
@@ -38,20 +35,20 @@ verified_at: '2026-12-17'
 
 # Jetson Orin Nano 40 TOPS 开发套件：排线连接器与整机装配（移植）
 
-> 实测导向（R08-HW-09-152）：Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配 采用 calculated 口径，数值条件为 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W，禁止把计算值当实测。
+> 实测导向：Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配采用 calculated 口径，数值条件为 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W，禁止把计算值当实测。
 
-R08-HW-09-152 索引：hw-fpc-connector-assembly；排线连接器与整机装配；移植；Jetson Orin Nano 40 TOPS 开发套件；tb_la_sample_rate；tb_power_analyzer；export_csv；measure_temperature；CH4/DDR；ext_trig；trigger_missed；1c870423742d；校验 c6bb2d8d88484e2c28f7362a；指纹 3f686b4d7d6dd4264d4b7699。 0xc6bb2d8d88484e2c28f7362a 0x3f686b4d7d6dd4264d4b7699 0x1c870423742d 0xc6bb2d8d88481c8704。
+ 索引：hw-fpc-connector-assembly；排线连接器与整机装配；移植；Jetson Orin Nano 40 TOPS 开发套件；tb_la_sample_rate；tb_power_analyzer；export_csv；measure_temperature；CH4/DDR；ext_trig；trigger_missed；1c870423742d；校验 c6bb2d8d88484e2c28f7362a；指纹 3f686b4d7d6dd4264d4b7699。0xc6bb2d8d88484e2c28f7362a 0x3f686b4d7d6dd4264d4b7699 0x1c870423742d 0xc6bb2d8d88481c8704。
 
-## 知识点 1：Jetson Orin Nano 40 TOPS 开发套件：移植场景下的排线连接器与整机装配结论（R08-HW-09-152）
+## 知识点 1：Jetson Orin Nano 40 TOPS 开发套件：移植场景下的排线连接器与整机装配结论
 
-按 R08-HW-09-152 的复核，Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配，把 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 作为判据，留 72 h 余量。Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配 在 R08-HW-09-152 里，核对 export_csv 返回，绑定 export_csv 返回。
+按的复核，Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配，把 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 作为判据，留 72 h 余量。Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配在里，核对 export_csv 返回，绑定 export_csv 返回。
 
-- 记录号：R08-HW-09-152；对象：Jetson Orin Nano 40 TOPS 开发套件（HW-09 / 边缘 AI 与模型推理）。
+- 记录号：；对象：Jetson Orin Nano 40 TOPS 开发套件（HW-09 / 边缘 AI 与模型推理）。
 - 关键约束：Jetson Orin Nano GPU 39.144 TOPS（INT8），模型 YOLOv8s 640×640 输入 640×640，11.18 M 参数/11.66 MB，内存 8192 MB，带宽 68.746 GB/s，推理 8.72 ms，功耗 15.14 W；TensorRT，15 W 模式；GPU 推理延迟与功耗。
 - 目标模式：移植；主参考：多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）。
-- 核心判据：CH4/DDR 波形、tb_la_sample_rate 读回与 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 同时成立（R08-HW-09-152）。
+- 核心判据：CH4/DDR 波形、tb_la_sample_rate 读回与 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 同时成立。
 
-- R08-HW-09-152 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -61,76 +58,76 @@ R08-HW-09-152 索引：hw-fpc-connector-assembly；排线连接器与整机装�
 | F4 引脚/通道 | CH4/DDR；中断/事件 ext_trig |
 | F5 异常与边界 | trigger_missed；sample_rate_overflow |
 | F6 公式/判据 | 吞吐上限=1000/8.72=114.68 fps；能效=39.144/15.14=2.585 TOPS/W；模型/内存=11.66/8192=0.14%；权重流=11.66 MB/8.72 ms=1337.2 MB/s（1.337 GB/s），占带宽 1.95%；输入像素=640×640=409600 |
-| F7 工具链/平台 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；记录号 R08-HW-09-152 |
+| F7 工具链/平台 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；记录号 |
 | F8 资料与版本 | Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitr；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：可复现步骤：Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配（R08-HW-09-152）
+## 知识点 2：可复现步骤：Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配
 
-R08-HW-09-152 处理 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配 时，按 export_csv 顺序初始化，一次只改一变量。Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配 在 R08-HW-09-152 里，按 Jetson Orin Nano GPU/INT8/8.72 ms/15.14 W 写 tb_la_sample_rate，失败进 trigger_missed 分支。
+ 处理 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配时，按 export_csv 顺序初始化，一次只改一变量。Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配在里，按 Jetson Orin Nano GPU/INT8/8.72 ms/15.14 W 写 tb_la_sample_rate，失败进 trigger_missed 分支。
 
-- 可复现步骤（R08-HW-09-152）：
-1. 确认 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）版本与目标型号，记录 R08-HW-09-152 的 HW-09 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）版本与目标型号，记录的 HW-09 基线与 2026-12-17 资料版本。
 2. 核对 CH4/DDR 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 tb_la_sample_rate、tb_power_analyzer，调用 export_csv 并立即读回。
-4. 以 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 条件触发数据流/采集/推理测试，保存 CH4/DDR 波形或日志与 measure_temperature 输出，按 R08-HW-09-152 记录 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W。
-5. 注入 trigger_missed 对应异常，确认 ext_trig 计数、恢复动作与恢复时间符合本页故障树（R08-HW-09-152）。
+4. 以 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 条件触发数据流/采集/推理测试，保存 CH4/DDR 波形或日志与 measure_temperature 输出，按记录 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W。
+5. 注入 trigger_missed 对应异常，确认 ext_trig 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-09-152，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-HW-09-152 | Jetson Orin Nano 40 TOPS 开发套件 | 排线连接器与整机装配 | Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W
+#  | Jetson Orin Nano 40 TOPS 开发套件 | 排线连接器与整机装配 | Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W
 # 台架：多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；工具链：示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；reg=tb_la_sample_rate reg2=tb_power_analyzer pin=CH4/DDR irq=ext_trig
 set -uo pipefail
 # 触发/采集：export_csv / measure_temperature；错误：trigger_missed / sample_rate_overflow
-echo "case=R08-HW-09-152 bench value=87 pin=CH4/DDR timeout_ms=100"
+echo "case= bench value=87 pin=CH4/DDR timeout_ms=100"
 python3 - <<'PY'
-print("R08-HW-09-152", "metric", "39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W")
+print("", "metric", "39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W")
 print("errors", "trigger_missed", "sample_rate_overflow")
 PY
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-09-152，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-09-152 台架/跟踪检查：Jetson Orin Nano 40 TOPS 开发套件 / 排线连接器与整机装配
+#  台架/跟踪检查：Jetson Orin Nano 40 TOPS 开发套件 / 排线连接器与整机装配
 # 期望：Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W；tb_la_sample_rate 读回与写入一致，CH4/DDR 波形/电平正常
 # 若失败：先查 tb_power_analyzer 状态位、trigger_missed 与 sample_rate_overflow，再记录 Jetson Orin Nano GPU，39.144 TOPS（INT8），模型 YOLOv8s 640×640，输入 640×640，11.18 M 参数/11.66 MB，内存 8192 MB，带宽 68.746 GB/s，单帧推理 8.72 ms，功耗 15.14 W
-echo "case=R08-HW-09-152 batch=HW-09 topic=edge-ai pin=CH4/DDR irq=ext_trig tool=示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源"
+echo "case= batch=HW-09 topic=edge-ai pin=CH4/DDR irq=ext_trig tool=示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源"
 ```
 
 
-> 案例 R08-HW-09-152：移植 验证中 Jetson Orin Nano 40 TOPS 开发套件 触发“trigger_missed”；现场先量 5.0 V 与 CH4/DDR，再用 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 观察 ext_trig 与日志，读回 tb_la_sample_rate 发现配置位未生效，修正后恢复 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W。
+> 案例：移植验证中 Jetson Orin Nano 40 TOPS 开发套件触发“trigger_missed”；现场先量 5.0 V 与 CH4/DDR，再用示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源观察 ext_trig 与日志，读回 tb_la_sample_rate 发现配置位未生效，修正后恢复 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W。
 
-## 知识点 3：公式与事实：Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配（R08-HW-09-152）
+## 知识点 3：公式与事实：Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配
 
-R08-HW-09-152 的状态机覆盖上电、配置、流式、暂停与恢复，异常为 trigger_missed。R08-HW-09-152 针对 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配，追踪 export_csv 返回路径，否则触发 trigger_missed。
+ 的状态机覆盖上电、配置、流式、暂停与恢复，异常为 trigger_missed。针对 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配，追踪 export_csv 返回路径，否则触发 trigger_missed。
 
-- 平台事实（R08-HW-09-152）：AI 推理性能用 GPIO 标记推理开始/结束配合示波器测端到端延迟，功耗仪同步记录推理窗口的平均/峰值电流；热像仪记录 SoC/PMIC/DDR 温升。
-- 补充事实（R08-HW-09-152）：比较不同量化/加速器时必须固定模型版本、输入尺寸、batch=1、环境温度与散热条件，报告 P50/P95 延迟与每帧能耗，而非单次最快值。
-- 对象与接口（R08-HW-09-152）：Jetson Orin Nano 40 TOPS 开发套件 须同时核对 CH4/DDR、tb_la_sample_rate 与 tb_power_analyzer 的读回条件。
-- 公式展开（R08-HW-09-152）：吞吐上限=1000/8.72=114.68 fps；能效=39.144/15.14=2.585 TOPS/W；模型/内存=11.66/8192=0.14%；权重流=11.66 MB/8.72 ms=1337.2 MB/s（1.337 GB/s），占带宽 1.95%；输入像素=640×640=409600。
+- 平台事实：AI 推理性能用 GPIO 标记推理开始/结束配合示波器测端到端延迟，功耗仪同步记录推理窗口的平均/峰值电流；热像仪记录 SoC/PMIC/DDR 温升。
+- 补充事实：比较不同量化/加速器时必须固定模型版本、输入尺寸、batch=1、环境温度与散热条件，报告 P50/P95 延迟与每帧能耗，而非单次最快值。
+- 对象与接口：Jetson Orin Nano 40 TOPS 开发套件须同时核对 CH4/DDR、tb_la_sample_rate 与 tb_power_analyzer 的读回条件。
+- 公式展开：吞吐上限=1000/8.72=114.68 fps；能效=39.144/15.14=2.585 TOPS/W；模型/内存=11.66/8192=0.14%；权重流=11.66 MB/8.72 ms=1337.2 MB/s（1.337 GB/s），占带宽 1.95%；输入像素=640×640=409600。
 
-- R08-HW-09-152 的公式口径按 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-HW-09-152 的平台参数速查（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
+- 的平台参数速查（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-09-152） | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） · 边缘 AI 与模型推理 |
+| 平台参数速查 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） · 边缘 AI 与模型推理 |
 | --- | --- |
 | 寄存器/配置 | tb_power_analyzer、tb_scope_bw、tb_thermal_cam、tb_la_sample_rate |
 | 接口调用 | measure_inference_latency、measure_power、measure_temperature、export_csv |
 | 引脚/通道 | CH1/AI_TRIG、CH2/AI_READY、CH3/VDD_CORE、CH4/DDR |
 | 中断/事件 | ext_trig、CH1_rising、CH3_falling |
 | 错误/边界 | trigger_missed、probe_ground_loop、sample_rate_overflow |
-| 平台事实 | AI 推理性能用 GPIO 标记推理开始/结束配合示波器测端到端延迟，功耗仪同步记录推理窗口的平均/峰值电流；热像仪记录 SoC/PMIC/DDR 温升。；比较不同量化/加速器时必须固定模型版本、输入尺寸、batch=1、环境温度与散热条件，报告 P50/P95 延迟与每帧能耗，而非单次最快值。 |
-| 关键数值 | 加速器与模型 Jetson Orin Nano GPU 39.144 TOPS（INT8），YOLOv8s 640×640，输入 640×640；内存与带宽 模型 11.66 MB / 内存 8192 MB，带宽 68.746 GB/s，权重流 1337.2 MB/s；延迟与功耗 单帧 8.72 ms（114.68 fps），15.14 W，能效 2.585 TOPS/W；参数规模 11.18 M 参数，11.66 MB（INT8），模型/内存比 0.14% |
+| 平台事实 | AI 推理性能用 GPIO 标记推理开始/结束配合示波器测端到端延迟，功耗仪同步记录推理窗口的平均/峰值电流；热像仪记录 SoC/PMIC/DDR 温升。；比较不同量化/加速器时必须固定模型版本、输入尺寸、batch=1、环境温度与散热条件，报告 P50/P95 延迟与每帧能耗，而非单次最快值。|
+| 关键数值 | 加速器与模型 Jetson Orin Nano GPU 39.144 TOPS（INT8），YOLOv8s 640×640，输入 640×640；内存与带宽模型 11.66 MB / 内存 8192 MB，带宽 68.746 GB/s，权重流 1337.2 MB/s；延迟与功耗单帧 8.72 ms（114.68 fps），15.14 W，能效 2.585 TOPS/W；参数规模 11.18 M 参数，11.66 MB（INT8），模型/内存比 0.14% |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 4136 mA；具体资源以 Jetson Orin Nano 40 TOPS 开发套件 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 4136 mA；具体资源以 Jetson Orin Nano 40 TOPS 开发套件数据手册为准 |
 
-- R08-HW-09-152 的核对基线（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
+- 的核对基线（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
 
-| 基线项（R08-HW-09-152） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 加速器与模型 | Jetson Orin Nano GPU 39.144 TOPS（INT8），YOLOv8s 640×640，输入 640×640 |
 | 内存与带宽 | 模型 11.66 MB / 内存 8192 MB，带宽 68.746 GB/s，权重流 1337.2 MB/s |
@@ -138,30 +135,30 @@ R08-HW-09-152 的状态机覆盖上电、配置、流式、暂停与恢复，异
 | 参数规模 | 11.18 M 参数，11.66 MB（INT8），模型/内存比 0.14% |
 | 环境/验收 | 供电 5 V ±5%、峰值 4136 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±0.5% |
 
-## 知识点 4：Jetson Orin Nano 40 TOPS 开发套件验收清单与归档（R08-HW-09-152）
+## 知识点 4：Jetson Orin Nano 40 TOPS 开发套件验收清单与归档
 
-记录 R08-HW-09-152 显示 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配，写明 tb_la_sample_rate 敏感位，追加 72 h 压测。R08-HW-09-152 交接材料含接线图、CH4/DDR 复用冲突与 tb_la_sample_rate 敏感位。
+记录显示 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配，写明 tb_la_sample_rate 敏感位，追加 72 h 压测。交接材料含接线图、CH4/DDR 复用冲突与 tb_la_sample_rate 敏感位。
 
-- R08-HW-09-152 交付前逐项勾选：
-- [ ] 确认 Jetson Orin Nano 40 TOPS 开发套件 型号/修订版、多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）与记录号 R08-HW-09-152 已归档。
-- [ ] 核对 R08-HW-09-152 的 CH4/DDR 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 Jetson Orin Nano 40 TOPS 开发套件型号/修订版、多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）与记录号已归档。
+- [ ] 核对的 CH4/DDR 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 tb_la_sample_rate 与 tb_power_analyzer，确认 export_csv 调用成功且无 trigger_missed。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-09-152 的 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 与 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W。
-- [ ] 完成 移植 边界测试：5.0 V 拉偏、满载/断电与异常注入、sample_rate_overflow 注入。
-- [ ] 保存 R08-HW-09-152 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 与 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W。
+- [ ] 完成移植边界测试：5.0 V 拉偏、满载/断电与异常注入、sample_rate_overflow 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-09-152 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-09-152）：Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 Jetson Orin Nano 40 TOPS 开发套件 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 Jetson Orin Nano 40 TOPS 开发套件的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：测量记录：排线连接器与整机装配在Jetson Orin Nano 40 TOPS 开发套件上的表现（R08-HW-09-152）
+## 知识点 5：测量记录：排线连接器与整机装配在Jetson Orin Nano 40 TOPS 开发套件上的表现
 
-检查 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配：R08-HW-09-152，记录 25±2°C 环境，与 吞吐 114.68 fps、能效 2.585 TOPS/W、权重流 1337.2 MB/s 并列。R08-HW-09-152 针对 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配，对 5.0 V 做 ±0.5% 拉偏，口径标 calculated。
+检查 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配：，记录 25±2°C 环境，与吞吐 114.68 fps、能效 2.585 TOPS/W、权重流 1337.2 MB/s 并列。针对 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配，对 5.0 V 做 ±0.5% 拉偏，口径标 calculated。
 
-- R08-HW-09-152 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
+- 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
 
-| 测量项（R08-HW-09-152） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 模型/输入 | YOLOv8s 640×640 输入 640×640 | 11.18 M 参数，11.66 MB，INT8 | 模型校验与算子齐全 | 模型哈希 + 逐层日志 |
 | 内存/带宽 | 内存 8192 MB，带宽 68.746 GB/s | 模型占比 0.14%，权重流 1337.2 MB/s | 无 OOM/溢出 | 内存统计 + PMU/带宽计数 |
@@ -169,46 +166,50 @@ R08-HW-09-152 的状态机覆盖上电、配置、流式、暂停与恢复，异
 | 精度/功耗/热 | 39.144 TOPS，15.14 W | 能效 2.585 TOPS/W，连续推理温升 | 精度下降在阈值内、无降频 | 校准集 + 功耗仪 + 热像仪 |
 | 边界/异常 | trigger_missed | 加载失败、算子/内存不足、超时可检出 | 回退/重试后恢复 | 故障注入 + 日志 |
 
-- R08-HW-09-152 的数值口径为 calculated，在 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 条件下用 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 复核；超差时按故障树核对 CH4/DDR 与 tb_power_analyzer。
+- 的数值口径为 calculated，在 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 条件下用示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源复核；超差时按故障树核对 CH4/DDR 与 tb_power_analyzer。
 
-## 知识点 6：异常定位：Jetson Orin Nano 40 TOPS 开发套件的trigger_missed（R08-HW-09-152）
+## 知识点 6：异常定位：Jetson Orin Nano 40 TOPS 开发套件的trigger_missed
 
-R08-HW-09-152 记录恢复时间、ext_trig 计数与 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 前后差异。就 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配 而言，R08-HW-09-152，回到最小配置复现，验证 ext_trig 与日志。
+ 记录恢复时间、ext_trig 计数与 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 前后差异。就 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配而言，回到最小配置复现，验证 ext_trig 与日志。
 
-- R08-HW-09-152 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-09-152） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 模型加载失败 | 模型格式/算子不支持、CH4/DDR 存储/时钟异常 | 读回 tb_la_sample_rate，核对 export_csv 返回与模型哈希 | 转换/量化匹配并校验模型头 |
 | trigger_missed | tensor arena/内存不足、DMA 缓冲重叠 | 查 ext_trig 与内存统计、抓 CH4/DDR 日志 | 缩小模型/缓冲或改内存布局 |
 | sample_rate_overflow | 量化校准偏差、前后处理不一致、超时 | 记录 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W 与 100 次延迟 | 对齐预处理/阈值并增加超时 |
 | 推理慢/过热降频 | 带宽瓶颈、CPU 回退、散热不足 | 测 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 与 30 min 温升 | 启用 NPU/零拷贝、降频/加散热 |
 
-- R08-HW-09-152 的边界测试覆盖 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 与 trigger_missed / sample_rate_overflow，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 与 trigger_missed / sample_rate_overflow，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-09-152）：5.0 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 trigger_missed 与 sample_rate_overflow；修复前后写回复盘表。
+- 边界清单：5.0 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 trigger_missed 与 sample_rate_overflow；修复前后写回复盘表。
 
-## 知识点 7：Jetson Orin Nano 40 TOPS 开发套件跨平台对照与选型（R08-HW-09-152）
+## 知识点 7：Jetson Orin Nano 40 TOPS 开发套件跨平台对照与选型
 
-在 R08-HW-09-152 中，Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配，检查 ext_trig 语义，隔离 CH4/DDR 差异。R08-HW-09-152 面向 Jetson Orin Nano 40 TOPS 开发套件 的 排线连接器与整机装配，核对 measure_temperature 返回码，复测 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W。
+在中，Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配，检查 ext_trig 语义，隔离 CH4/DDR 差异。面向 Jetson Orin Nano 40 TOPS 开发套件的排线连接器与整机装配，核对 measure_temperature 返回码，复测 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W。
 
-- R08-HW-09-152 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-09-152） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） + export_csv + CH4/DDR | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 验证 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W |
+| 本页方案 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） + export_csv + CH4/DDR | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源验证 39.144 TOPS、8.72 ms、114.68 fps、11.66 MB、15.14 W、2.585 TOPS/W |
 | 相邻方案 | MCU TinyML vs NPU/GPU/Edge TPU 加速 | MCU 低功耗小模型；NPU/GPU 高吞吐但需内存带宽、驱动与散热 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | tb_la_sample_rate、ext_trig 与 measure_temperature 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-09-152 所引 Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 回归 export_csv 与 trigger_missed。
+- 所引 Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Jetson Orin Nano GPU 39.144 TOPS、INT8、YOLOv8s 640×640 输入 640×640、11.66 MB 模型、内存 8192 MB、8.72 ms、15.14 W 回归 export_csv 与 trigger_missed。
 
-- 兼容提醒（R08-HW-09-152）：核对 CH4/DDR 复用、tb_la_sample_rate/tb_power_analyzer 位域与 ext_trig 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CH4/DDR 复用、tb_la_sample_rate/tb_power_analyzer 位域与 ext_trig 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R08-HW-09-152）
+## 交叉链接
 
-> 以下链接把 R08-HW-09-152 中的 Jetson Orin Nano 40 TOPS 开发套件 与 排线连接器与整机装配 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 Jetson Orin Nano 40 TOPS 开发套件与排线连接器与整机装配放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [14 阶段实战：猜数字游戏（Python）](/docs/software/python-basics/14-project-guess)（软件编程 · SW-08）
 - [实战路线·白屏/花屏定位与修复：常见卡点与突破路径（干扰）](/docs/course/r08-cr09-project-fault-route/072-display-01-14-course-stuck-points)（课程路线 · CR-09）
-- [深化：STM32L4 系列：定时器与PWM输出（清单）：性能基线与实测（双缓冲）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-006)（芯片专栏 · CH-01）
+- [STM32L4 系列：定时器与PWM输出（清单）：性能基线与实测（双缓冲）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-006)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[117-audio-05-18-hw-fault-rootcause](./117-audio-05-18-hw-fault-rootcause.md) ｜ **返回目录**：[目录](./index.md)

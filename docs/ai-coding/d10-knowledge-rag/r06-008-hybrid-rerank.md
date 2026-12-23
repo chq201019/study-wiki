@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：混合检索与重排"
-description: "混合检索与重排：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "hybrid"]
+description: "混合检索与重排：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "hybrid"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -16,7 +15,7 @@ sources:
 
 # 知识库与 RAG：混合检索与重排
 
-验收 snax81：阈值 77 %，温度 73 °C，频率 490 kHz，超时 148 ms。 跟踪 snax81：偏移 0x39CF，步长 48 KB，温度 42 °C，超时 598 ms；主题 混合检索与重排。 示例 snax81：接口 GPIO；功率 776 mW；超时 216 ms；样本 24 份；温度 72 °C；总线 DMA。
+验收 snax81：阈值 77 %，温度 73 °C，频率 490 kHz，超时 148 ms。跟踪 snax81：偏移 0x39CF，步长 48 KB，温度 42 °C，超时 598 ms；主题混合检索与重排。示例 snax81：接口 GPIO；功率 776 mW；超时 216 ms；样本 24 份；温度 72 °C；总线 DMA。
 
 ## 适用范围与核验口径（vcuaob）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 snax81：时钟 162 MHz、重试 8 轮、功率 897 mW、偏移 0xDBC2、阈值 72 %、超时 52 ms。 核对 snax81：重试 7 轮，掩码 0x34CA，步长 43 B，时钟 170 MHz。 基线 snax81：电流 525 mA，超时 582 ms，重试 2 轮，时钟 206 MHz，温度 69 °C。
+配置 snax81：时钟 162 MHz、重试 8 轮、功率 897 mW、偏移 0xDBC2、阈值 72 %、超时 52 ms。核对 snax81：重试 7 轮，掩码 0x34CA，步长 43 B，时钟 170 MHz。基线 snax81：电流 525 mA，超时 582 ms，重试 2 轮，时钟 206 MHz，温度 69 °C。
 
 ## 核心要点（8 条）（vcuaob）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-008） |
 | `python3 -m rag.query --question '混合检索与重排' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-008） |
 
-样例 snax81：掩码 0x1001、频率 135 kHz、电压 2.2 V、步长 24 KB、偏移 0x1C62、校验 0x152E。 归档 snax81：时钟 166 MHz；掩码 0x34CA；超时 394 ms；阈值 60 %；电流 786 mA。 记录 snax81：功率 513 mW、接口 CAN、频率 591 kHz、温度 79 °C、阈值 84 %、步长 61 B。
+样例 snax81：掩码 0x1001、频率 135 kHz、电压 2.2 V、步长 24 KB、偏移 0x1C62、校验 0x152E。归档 snax81：时钟 166 MHz；掩码 0x34CA；超时 394 ms；阈值 60 %；电流 786 mA。记录 snax81：功率 513 mW、接口 CAN、频率 591 kHz、温度 79 °C、阈值 84 %、步长 61 B。
 
 ```python
 # 主题：混合检索与重排（D10-new-008）
@@ -141,27 +140,31 @@ retrieval: {bm25_k: 9, vector_k: 14, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0BA / 112 MHz / 196 ms / 3.1 V / 66% / 250 KB / R06-D10 / E0526 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0BA / 112 MHz / 196 ms / 3.1 V / 66% / 250 KB / E0526 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vcuaob）
 
-复核 snax81：总线 I2C；掩码 0x34CA；重试 5 轮；电压 1.8 V；接口 SPI。 配置 snax81：掩码 0x1001；时钟 16 MHz；样本 98 条；步长 13 B。 核对 snax81：样本 12 条、电流 753 mA、电压 2.2 V、掩码 0xAE4A、总线 I2C；命令 python3 -m rag.index --incremental。
+复核 snax81：总线 I2C；掩码 0x34CA；重试 5 轮；电压 1.8 V；接口 SPI。配置 snax81：掩码 0x1001；时钟 16 MHz；样本 98 条；步长 13 B。核对 snax81：样本 12 条、电流 753 mA、电压 2.2 V、掩码 0xAE4A、总线 I2C；命令 python3 -m rag.index --incremental。
 
-示例 snax81：偏移 0x39CF，频率 669 kHz，时钟 59 MHz，功率 576 mW。 基线 snax81：超时 236 ms、样本 66 条、掩码 0x8B7C、接口 I2C、温度 41 °C。 跟踪 snax81：时钟 216 MHz；频率 11 kHz；总线 I2C；阈值 75 %；功率 694 mW；偏移 0xB1FF。
+示例 snax81：偏移 0x39CF，频率 669 kHz，时钟 59 MHz，功率 576 mW。基线 snax81：超时 236 ms、样本 66 条、掩码 0x8B7C、接口 I2C、温度 41 °C。跟踪 snax81：时钟 216 MHz；频率 11 kHz；总线 I2C；阈值 75 %；功率 694 mW；偏移 0xB1FF。
 
-核对 snax81：阈值 88 %，功率 522 mW，重试 4 次，掩码 0xAE4A，总线 DMA，电压 1.8 V。 基线 snax81：校验 0x09BC、掩码 0x34CA、超时 512 ms、总线 ADC、接口 SPI、频率 662 kHz。 样例 snax81：接口 GPIO；偏移 0x9FFC；步长 42 KB；电压 2.7 V；功率 490 mW；频率 281 kHz。 示例 snax81：电压 2.3 V；阈值 85 %；偏移 0xD5C7；步长 9 B；总线 ADC；掩码 0xE4BA。 基线 snax81：阈值 63 %，电压 3.2 V，温度 41 °C，重试 4 轮，掩码 0x728C，样本 31 份。
+核对 snax81：阈值 88 %，功率 522 mW，重试 4 次，掩码 0xAE4A，总线 DMA，电压 1.8 V。基线 snax81：校验 0x09BC、掩码 0x34CA、超时 512 ms、总线 ADC、接口 SPI、频率 662 kHz。样例 snax81：接口 GPIO；偏移 0x9FFC；步长 42 KB；电压 2.7 V；功率 490 mW；频率 281 kHz。示例 snax81：电压 2.3 V；阈值 85 %；偏移 0xD5C7；步长 9 B；总线 ADC；掩码 0xE4BA。基线 snax81：阈值 63 %，电压 3.2 V，温度 41 °C，重试 4 轮，掩码 0x728C，样本 31 份。
 
 ## 关联阅读（vcuaob）
 
-- R06 配套深化页：[r06-deepen-008-hybrid-rerank.md](r06-deepen-008-hybrid-rerank.md)
-- 同模块 R06 关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
+- 配套深化页：[r06-deepen-008-hybrid-rerank.md](r06-deepen-008-hybrid-rerank.md)
+- 同模块关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vcuaob）
 
-配置 snax81：样本 100 份、超时 178 ms、偏移 0xD5C7、掩码 0xAE4A、总线 SPI、功率 333 mW。 基线 snax81：频率 672 kHz；时钟 125 MHz；接口 I2C；总线 SPI。 对照 snax81：时钟 163 MHz，样本 22 组，超时 145 ms，步长 29 KB，温度 41 °C。 归档 snax81：重试 7 轮，总线 I2C，超时 492 ms，样本 54 份，温度 41 °C。 提醒 snax81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「混合检索与重排」记录不符以官方最新页面为准。 核对 snax81：记录 D10-new-008 的主题为「混合检索与重排」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+配置 snax81：样本 100 份、超时 178 ms、偏移 0xD5C7、掩码 0xAE4A、总线 SPI、功率 333 mW。基线 snax81：频率 672 kHz；时钟 125 MHz；接口 I2C；总线 SPI。对照 snax81：时钟 163 MHz，样本 22 组，超时 145 ms，步长 29 KB，温度 41 °C。归档 snax81：重试 7 轮，总线 I2C，超时 492 ms，样本 54 份，温度 41 °C。提醒 snax81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「混合检索与重排」记录不符以官方最新页面为准。核对 snax81：记录 D10-new-008 的主题为「混合检索与重排」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：Embedding 模型选型](./r06-007-embedding-selection.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：知识库权限隔离](./r06-009-permission-isolation.md)

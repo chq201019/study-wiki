@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：Fake 显示总线——成本口径与验收证据"
-description: "深化·成本口径：Fake 显示总线 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "data-mock", "fake-display-bus", "deepen"]
+title: "深化·AI 辅助测试：Fake 显示总线——成本口径与验收证据"
+description: "深化·成本口径：Fake 显示总线的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-display-bus"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-031-data-mock-fake-display-bus.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest --collect-only -q -k fake_display_bus"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：Fake 显示总线——成本口径与验收证据
+# 深化·AI 辅助测试：Fake 显示总线——成本口径与验收证据
 
-演练 fcbi15 围绕 权限范围 与 属性不变量 核对：种子 33608 / 漏报率 9 %；超时 611 ms；用例 51 个；阈值 56 %；地址 0x080350CC。 标注 fcbi15 把 变异杀死率 映射为 权限审计，并核对 误差 71 % / 芯片 ESP32-S3 240 MHz；并队列 22 条；并帧率 106 fps；并依赖 24 项。 核对 fcbi15 对 证据归档 设置阈值并记录 阈值 75 % / 采样率 47 kHz；误差 59 ppm；并耗时 549 ms | 缓冲 449 KB，覆盖率 96 %，且重试 5 次。
+演练 fcbi15 围绕权限范围与属性不变量核对：种子 33608 / 漏报率 9 %；超时 611 ms；用例 51 个；阈值 56 %；地址 0x080350CC。标注 fcbi15 把变异杀死率映射为权限审计，并核对误差 71 % / 芯片 ESP32-S3 240 MHz；并队列 22 条；并帧率 106 fps；并依赖 24 项。核对 fcbi15 对证据归档设置阈值并记录阈值 75 % / 采样率 47 kHz；误差 59 ppm；并耗时 549 ms | 缓冲 449 KB，覆盖率 96 %，且重试 5 次。
 
 ## 适用范围与核验口径（fcbi15）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 fcbi15 说明：涉及「深化·成本口径：Fake 显示总线 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D031）。 针对「深化·成本口径：Fake 显示总线 的测试审查与失败」复核 日志字段：复核 fcbi15 给出 队列 52 条，且覆盖率 92 %；漏报率 4 %、电压 16.3 V。 拆解 fcbi15 把「深化·成本口径：Fake 显示总线 的测试审查与」的帧缓冲对齐拆为可复算项，其中 超时 864 ms；频率 187 MHz、误差 107 ppm；另电流 2231 mA。
+证据 fcbi15 说明：涉及「深化·成本口径：Fake 显示总线的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D031）。针对「深化·成本口径：Fake 显示总线的测试审查与失败」复核日志字段：复核 fcbi15 给出队列 52 条，且覆盖率 92 %；漏报率 4 %、电压 16.3 V。拆解 fcbi15 把「深化·成本口径：Fake 显示总线的测试审查与」的帧缓冲对齐拆为可复算项，其中超时 864 ms；频率 187 MHz、误差 107 ppm；另电流 2231 mA。
 
 ## 核心要点（8 条）（fcbi15）
 
 1. 【Fake 显示总线】框架与命令：pytest fixture / unittest.mock / CMock；主验证命令 `pytest --collect-only -q -k fake_display_bus`，核验日期 2026-12-17（GPIO / 62 ms / 0x0B00 / E0152 / 核验日期：2026-12-17）（D06-D031）
 2. 测试目标：Fake 显示总线；断言口径为「data-mock；针对「Fake 显示总线」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（ADC / 69 ms / 0x0341 / E0157 / 核验日期：2026-12-17）（D06-D031）
-3. 失败案例：成本口径：Fake 显示总线 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 76 ms / 0x0432 / E0162 / 核验日期：2026-12-17）（D06-D031）
+3. 失败案例：成本口径：Fake 显示总线审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 76 ms / 0x0432 / E0162 / 核验日期：2026-12-17）（D06-D031）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 7 个用例（CAN / 83 ms / 0x06A9 / E0167 / 核验日期：2026-12-17）（D06-D031）
 5. 确定性：固定随机种子 1026、清理临时目录、禁用外网，重复运行 20 次结果一致（DMA / 90 ms / 0x087A / E0172 / 核验日期：2026-12-17）（D06-D031）
 6. 覆盖率与有效性：变更行覆盖率不低于 80%，变异杀死率不低于 75%（PWM / 97 ms / 0x02A9 / E0177 / 核验日期：2026-12-17）（D06-D031）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D031） |
 | `pytest -q -k fake_display_bus --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D031） |
 
-围绕 证据归档 与 断言强度，基线 fcbi15 留档 采样率 177 Hz；覆盖率 92 %，地址 0x40021840，分辨率 x240。 对照 fcbi15 对「深化·成本口径：Fake 显示总线 的测试审查与失败修复」做 张量量化 抽检：耗时 508 ms；温度 34 °C，且总线 CAN | 偏移 0x0EB3、超时 284 ms；掩码 0x074A，端口 :3000。 比对 fcbi15 复跑 媒体夹具 检查，输出 功率 167 mW；频率分频 102 | 偏移 0x0411，帧率 120 fps；漏报率 2 %，且误差 110 %。
+围绕证据归档与断言强度，基线 fcbi15 留档采样率 177 Hz；覆盖率 92 %，地址 0x40021840，分辨率 x240。对照 fcbi15 对「深化·成本口径：Fake 显示总线的测试审查与失败修复」做张量量化抽检：耗时 508 ms；温度 34 °C，且总线 CAN | 偏移 0x0EB3、超时 284 ms；掩码 0x074A，端口 :3000。比对 fcbi15 复跑媒体夹具检查，输出功率 167 mW；频率分频 102 | 偏移 0x0411，帧率 120 fps；漏报率 2 %，且误差 110 %。
 
 ```python
 # Fake 显示总线 夹具与替身（D06-D031）
@@ -80,7 +78,7 @@ def test_fake_display_bus_26_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-D031）
+#  夹具与清理核验（D06-D031）
 set -euo pipefail
 pytest -q -k fake_display_bus --setup-show
 pytest -q -k fake_display_bus --basetemp=/tmp/opencode/r08_pytest_data-mock-fake-display-bus-cost
@@ -101,9 +99,9 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 
 ## 可核验事实清单（10 条）（fcbi15）
 
-- **事实 1：** 记录 D06-D031：Fake 显示总线 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --collect-only -q -k fake_display_bus`（0x08BE / 0x40012528 / 130 ms / 3.4 V / PWM / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 133 MHz / 62 mA / 145 mW / 57 ppm / 40 °C / 25 bit / 133 byte / 176 Hz / 15 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
+- **事实 1：** 记录 D06-D031：Fake 显示总线使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --collect-only -q -k fake_display_bus`（0x08BE / 0x40012528 / 130 ms / 3.4 V / PWM / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 133 MHz / 62 mA / 145 mW / 57 ppm / 40 °C / 25 bit / 133 byte / 176 Hz / 15 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
 - **事实 2：** 测试断言：data-mock；针对「Fake 显示总线」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0125 / 0x4001B20C / 143 ms / 3.5 V / USB / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 134 MHz / 65 mA / 152 mW / 58 ppm / 45 °C / 26 bit / 134 byte / 177 Hz / 18 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
-- **事实 3：** 失败模式：成本口径：Fake 显示总线 审查发现断言过弱、边界遗漏或夹具残留（0x0187 / 0x40021798 / 156 ms / 1.8 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 135 MHz / 68 mA / 159 mW / 59 ppm / 50 °C / 27 bit / 135 byte / 178 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
+- **事实 3：** 失败模式：成本口径：Fake 显示总线审查发现断言过弱、边界遗漏或夹具残留（0x0187 / 0x40021798 / 156 ms / 1.8 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 135 MHz / 68 mA / 159 mW / 59 ppm / 50 °C / 27 bit / 135 byte / 178 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0DDB / 0x400225C4 / 169 ms / 1.9 V / PDM / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 136 MHz / 71 mA / 166 mW / 60 ppm / 55 °C / 28 bit / 136 byte / 179 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
 - **事实 5：** 随机种子固定为 1026，重复运行 20 次目标 0 次抖动（0x083D / 0x4002EC14 / 182 ms / 2.0 V / I2C / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 137 MHz / 74 mA / 173 mW / 61 ppm / 60 °C / 29 bit / 137 byte / 180 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
 - **事实 6：** 变更行覆盖率目标 0.80，变异杀死率目标 0.75（0x0515 / 0x40017784 / 195 ms / 2.1 V / ADC / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 138 MHz / 77 mA / 180 mW / 62 ppm / 65 °C / 30 bit / 138 byte / 181 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D031）
@@ -149,32 +147,32 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003042 / 40 MHz / 76 ms / 3.4 V / 82% / 130 KB / 48 kHz / 16 bit / R08-D06 / E0332 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003042 / 40 MHz / 76 ms / 3.4 V / 82% / 130 KB / 48 kHz / 16 bit / E0332 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fcbi15）
 
-核对 fcbi15 把「深化·成本口径：Fake 显示总线 的测试审查与」的输出格式拆为可复算项，其中 步长 2718 B；并地址 0x5001E744；阈值 47 %，超时 368 ms。 标注 fcbi15 把「深化·成本口径：Fake 显示总线 的测试审查与」的资源释放路径拆为可复算项，其中 超时 62 ms；另帧率 117 fps；并频率分频 201，同时行号 367 L。 样例 fcbi15 检查时采样 端口 spidev0.0；样本 939 组；并深度 12 层 | 芯片 STM32G4 170 MHz，电流 1824 mA，误差 136 ppm，关联项 证据归档。
+核对 fcbi15 把「深化·成本口径：Fake 显示总线的测试审查与」的输出格式拆为可复算项，其中步长 2718 B；并地址 0x5001E744；阈值 47 %，超时 368 ms。标注 fcbi15 把「深化·成本口径：Fake 显示总线的测试审查与」的资源释放路径拆为可复算项，其中超时 62 ms；另帧率 117 fps；并频率分频 201，同时行号 367 L。样例 fcbi15 检查时采样端口 spidev0.0；样本 939 组；并深度 12 层 | 芯片 STM32G4 170 MHz，电流 1824 mA，误差 136 ppm，关联项证据归档。
 
-留档 fcbi15 在帧缓冲对齐审查中记录 误报率 6 %；另依赖 26 个 | 覆盖率 70 %，端口 /dev/ttyACM0；帧率 74 fps；总线 CSI、频率 13 Hz。 样例 fcbi15 对照 采样率 与 断言强度，固化 耗时 234 ms，电压 13.0 V；并温度 76 °C / 地址 0x500026F0；漏报率 7 %；误报率 17 %；并总线 PWM。 以 D06-D031 fcbi15 为基线，断言强度 需满足 误差 37 ppm；缓冲 204 byte，耗时 362 ms / 温度 54 °C；另频率 213 kHz；并阈值 93 %，同时偏移 0x0683。
+留档 fcbi15 在帧缓冲对齐审查中记录误报率 6 %；另依赖 26 个 | 覆盖率 70 %，端口 /dev/ttyACM0；帧率 74 fps；总线 CSI、频率 13 Hz。样例 fcbi15 对照采样率与断言强度，固化耗时 234 ms，电压 13.0 V；并温度 76 °C / 地址 0x500026F0；漏报率 7 %；误报率 17 %；并总线 PWM。以 D06-D031 fcbi15 为基线，断言强度需满足误差 37 ppm；缓冲 204 byte，耗时 362 ms / 温度 54 °C；另频率 213 kHz；并阈值 93 %，同时偏移 0x0683。
 
-样例 fcbi15 记录 输出格式 结果：误报率 5 %；种子 99732 | 偏移 0x05B2 | 超时 1130 ms；行号 52 L，功率 588 mW。 针对「深化·成本口径：Fake 显示总线 的测试审查与失败」复核 配置默认值：复跑 fcbi15 给出 电流 2259 mA；温度 65 °C，电压 17.4 V；并步长 2298 byte；采样率 188 Hz。
+样例 fcbi15 记录输出格式结果：误报率 5 %；种子 99732 | 偏移 0x05B2 | 超时 1130 ms；行号 52 L，功率 588 mW。针对「深化·成本口径：Fake 显示总线的测试审查与失败」复核配置默认值：复跑 fcbi15 给出电流 2259 mA；温度 65 °C，电压 17.4 V；并步长 2298 byte；采样率 188 Hz。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「Fake 显示总线」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest --collect-only -q -k fake_display_bus`，样本 26 条（D06-D031 / 样本 72 / 阈值 92% / 核验日期：2026-12-17）。
-- 失败案例为「成本口径：Fake 显示总线 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-fake-display-bus-cost.xml` 重跑并检查 JUnit 报告（D06-D031 / 样本 89 / 阈值 55% / 核验日期：2026-12-17）。
+- 失败案例为「成本口径：Fake 显示总线审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-fake-display-bus-cost.xml` 重跑并检查 JUnit 报告（D06-D031 / 样本 89 / 阈值 55% / 核验日期：2026-12-17）。
 - 关键阈值：样本 26 条、变更行覆盖 0.80、变异杀死 0.75、种子 1026（D06-D031 / 样本 106 / 阈值 62% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D031 / 样本 123 / 阈值 69% / 核验日期：2026-12-17）。
 
 ## 关联阅读（fcbi15）
 
-- R08 基础页：[r08-031-data-mock-fake-display-bus.md](r08-031-data-mock-fake-display-bus.md)
-- 同模块 R08 关联页（D06-N034）：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
+- 基础页：[r08-031-data-mock-fake-display-bus.md](r08-031-data-mock-fake-display-bus.md)
+- 同模块关联页（D06-N034）：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fcbi15）
@@ -184,3 +182,7 @@ python3 -m pytest -q -k fake_display_bus --junitxml=reports/data-mock-fake-displ
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：摄像头超时隔离——版本差异与验收证据](./r08-deepen-030-coverage-flaky-camera-timeout-test.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：Fake I2S Codec——回归风险与验收证据](./r08-deepen-032-data-mock-fake-i2s-codec.md)

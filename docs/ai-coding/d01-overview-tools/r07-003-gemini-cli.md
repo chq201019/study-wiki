@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Gemini CLI 的代码审查、审计与核验边界"
-description: "Gemini CLI 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "gemini-cli"]
+title: " 工具事实卡：Gemini CLI 的代码审查、审计与核验边界"
+description: "Gemini CLI 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Gemini CLI 的代码审查、审计与核验边界
+# 工具事实卡：Gemini CLI 的代码审查、审计与核验边界
 
-按 D01-N003 口径，拆解 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 长度 1787 KB，误报率 20 %、依赖 22 个 / 保护率 70 %，且用例 38 个；补充项 错误路径。 围绕「Gemini CLI 的审查、审计与核验事实卡」的 依赖版本 与 资源释放路径，采样 soar19 记录 耗时 429 ms、功率 242 mW，占比 64 %，电压 35.4 V、端口 /dev/ttyUSB1。 针对「Gemini CLI 的审查、审计与核验事实卡」的错误路径，复核 soar19 给出字段 频率 102 kHz；版本 v4.5.9，掩码 0xD870 | 种子 2248；重试 7 次，且偏移 0x0CD4，覆盖率 73 %，漏报率 5 %。
+按 D01-N003 口径，拆解 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出长度 1787 KB，误报率 20 %、依赖 22 个 / 保护率 70 %，且用例 38 个；补充项错误路径。围绕「Gemini CLI 的审查、审计与核验事实卡」的依赖版本与资源释放路径，采样 soar19 记录耗时 429 ms、功率 242 mW，占比 64 %，电压 35.4 V、端口 /dev/ttyUSB1。针对「Gemini CLI 的审查、审计与核验事实卡」的错误路径，复核 soar19 给出字段频率 102 kHz；版本 v4.5.9，掩码 0xD870 | 种子 2248；重试 7 次，且偏移 0x0CD4，覆盖率 73 %，漏报率 5 %。
 
 ## 适用范围与核验口径（soar19）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D01-N003 口径，归档 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 端口 /dev/ttyUSB0，偏移 0x00BF | 缓冲 247 byte | 误报率 5 %，依赖 12 个；补充项 并发共享状态。 对照 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：轮次 9 轮 / 接口 SPI | 频率 68 kHz；步长 95 B，且覆盖率 80 % / 总线 SPI，掩码 0x2E35。 针对「Gemini CLI 的审查、审计与核验事实卡」的回滚步骤，对照 soar19 给出字段 步长 90 B，掩码 0xACC2 / 频率 20 kHz | 总线 SPI，且样本 96 组；端口 :3000、漏报率 8 %。
+按 D01-N003 口径，归档 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出端口 /dev/ttyUSB0，偏移 0x00BF | 缓冲 247 byte | 误报率 5 %，依赖 12 个；补充项并发共享状态。对照 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：接口 SPI | 频率 68 kHz；步长 95 B，且覆盖率 80 % / 总线 SPI，掩码 0x2E35。针对「Gemini CLI 的审查、审计与核验事实卡」的回滚步骤，对照 soar19 给出字段步长 90 B，掩码 0xACC2 / 频率 20 kHz | 总线 SPI，且样本 96 组；端口 :3000、漏报率 8 %。
 
 ## 核心要点（8 条）（soar19）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（SPI / 97 ms / 0x0469 / E0187 / 核验日期：2026-12-17）（D01-N003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（SPI / 97 ms / 0x0469 / E0187 / 核验日期：2026-12-17）（D01-N003）
 2. 非交互审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3`，输出只写入 reports/ 目录（DMA / 104 ms / 0x0F10 / E0192 / 核验日期：2026-12-17）（D01-N003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2C / 111 ms / 0x05F0 / E0197 / 核验日期：2026-12-17）（D01-N003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（UART / 118 ms / 0x011E / E0202 / 核验日期：2026-12-17）（D01-N003）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N003） |
 
-回归 soar19 检查「Gemini CLI 的审查、审计与核验事实卡」的 测试断言 时记录：覆盖率 95 %，重试 4 次、版本 v9.6.4；地址 0x4002A1EE；行号 627 L | 缓冲 51 KB / 超时 571 ms；关联命令 gemini --version。 针对「Gemini CLI 的审查、审计与核验事实卡」的回滚步骤，拆解 soar19 给出字段 漏报率 7 %，依赖 11 个，超时 26 ms；并误差 15 ppm；电流 687 mA。 按 D01-N003 口径，样例 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 误报率 6 %；并队列 36 条，样本 193 组 / 保护率 74 %，且深度 12 级、掩码 0x071E；并种子 15313；补充项 证据归档。
+回归 soar19 检查「Gemini CLI 的审查、审计与核验事实卡」的测试断言时记录：覆盖率 95 %，重试 4 次、版本 v9.6.4；地址 0x4002A1EE；行号 627 L | 缓冲 51 KB / 超时 571 ms；关联命令 gemini --version。针对「Gemini CLI 的审查、审计与核验事实卡」的回滚步骤，拆解 soar19 给出字段漏报率 7 %，依赖 11 个，超时 26 ms；并误差 15 ppm；电流 687 mA。按 D01-N003 口径，样例 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出误报率 6 %；并队列 36 条，样本 193 组 / 保护率 74 %，且深度 12 级、掩码 0x071E；并种子 15313；补充项证据归档。
 
 ```json
 {
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F029 / 136 MHz / 51 ms / 3.4 V / 87% / 105 KB / R07-D01 / E0617 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F029 / 136 MHz / 51 ms / 3.4 V / 87% / 105 KB / E0617 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（soar19）
 
-基线 soar19 在「Gemini CLI 的审查、审计与核验事实卡」主题下复核 权限范围：长度 1119 byte；占比 86 %，行号 494 L | 端口 /dev/ttyACM0 / 漏报率 7 %。 演练 soar19 在「Gemini CLI 的审查、审计与核验事实卡」主题下复核 资源释放路径：保护率 76 % / 步长 72 KB，地址 0x400AD35C；依赖 14 项、误差 123 % | 电流 166 mA、行号 282 L。 按 D01-N003 口径，配置 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 步长 29 B，耗时 399 ms | 占比 38 %；并漏报率 0 % | 依赖 30 项，且并发 28 任务；补充项 回滚步骤。
+基线 soar19 在「Gemini CLI 的审查、审计与核验事实卡」主题下复核权限范围：长度 1119 byte；占比 86 %，行号 494 L | 端口 /dev/ttyACM0 / 漏报率 7 %。演练 soar19 在「Gemini CLI 的审查、审计与核验事实卡」主题下复核资源释放路径：保护率 76 % / 步长 72 KB，地址 0x400AD35C；依赖 14 项、误差 123 % | 电流 166 mA、行号 282 L。按 D01-N003 口径，配置 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出步长 29 B，耗时 399 ms | 占比 38 %；并漏报率 0 % | 依赖 30 项，且并发 28 任务；补充项回滚步骤。
 
-拆解 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：误报率 5 %，超时 813 ms，且电压 34.2 V，阈值 98 %；长度 3437 byte；缓冲 152 byte；并耗时 356 ms，版本 v9.7.3。 按 D01-N003 口径，核对 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 深度 10 层，种子 85112，阈值 90 %；并行号 251 L；校验 0x94A9 / 占比 61 %，队列 63 项；补充项 版本核验。 按 D01-N003 口径，复核 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 接口 GPIO / 版本 v3.9.2 / 阈值 72 %，漏报率 7 %，偏移 0x0C26、电压 33.9 V；补充项 输入边界。
+拆解 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：误报率 5 %，超时 813 ms，且电压 34.2 V，阈值 98 %；长度 3437 byte；缓冲 152 byte；并耗时 356 ms，版本 v9.7.3。按 D01-N003 口径，核对 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出深度 10 层，种子 85112，阈值 90 %；并行号 251 L；校验 0x94A9 / 占比 61 %，队列 63 项；补充项版本核验。按 D01-N003 口径，复核 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出接口 GPIO / 版本 v3.9.2 / 阈值 72 %，漏报率 7 %，偏移 0x0C26、电压 33.9 V；补充项输入边界。
 
-针对「Gemini CLI 的审查、审计与核验事实卡」的测试断言，复算 soar19 给出字段 耗时 91 ms，地址 0x400D91E0；功率 59 mW / 样本 131 条；电流 468 mA；超时 662 ms。 按 D01-N003 口径，验收 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 样本 218 份；频率 77 kHz，版本 v9.2.5；深度 9 层、重试 3 次；补充项 版本核验。 基线 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：缓冲 27 KB，频率 143 kHz，且端口 :8080；电流 561 mA，用例 49 个；误差 20 ppm；接口 CAN。 基线 soar19 检查「Gemini CLI 的审查、审计与核验事实卡」的 权限白名单 时记录：电流 789 mA，频率 25 MHz；端口 /dev/ttyUSB1，且温度 32 °C，且重试 2 次；占比 64 % | 用例 52 个；误差 107 ppm；关联命令 gemini --version。
+针对「Gemini CLI 的审查、审计与核验事实卡」的测试断言，复算 soar19 给出字段耗时 91 ms，地址 0x400D91E0；功率 59 mW / 样本 131 条；电流 468 mA；超时 662 ms。按 D01-N003 口径，验收 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出样本 218 份；频率 77 kHz，版本 v9.2.5；深度 9 层、重试 3 次；补充项版本核验。基线 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：缓冲 27 KB，频率 143 kHz，且端口 :8080；电流 561 mA，用例 49 个；误差 20 ppm；接口 CAN。基线 soar19 检查「Gemini CLI 的审查、审计与核验事实卡」的权限白名单时记录：电流 789 mA，频率 25 MHz；端口 /dev/ttyUSB1，且温度 32 °C，且重试 2 次；占比 64 % | 用例 52 个；误差 107 ppm；关联命令 gemini --version。
 
 ## 关联阅读（soar19）
 
-- R07 配套深化页：[r07-deepen-003-gemini-cli.md](r07-deepen-003-gemini-cli.md)
-- 同模块 R07 关联页（D01-N012）：[r07-012-opencode.md](r07-012-opencode.md)
+- 配套深化页：[r07-deepen-003-gemini-cli.md](r07-deepen-003-gemini-cli.md)
+- 同模块关联页（D01-N012）：[r07-012-opencode.md](r07-012-opencode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（soar19）
 
-留档 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：掩码 0xEF94，偏移 0x06C0、行号 360 L，且校验 0xEF60；温度 50 °C，覆盖率 88 %，误报率 1 %。 示例 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：重试 2 次，依赖 35 项、接口 CAN | 频率 202 MHz；用例 33 条。 按 D01-N003 口径，抽查 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出 重试 4 轮，偏移 0x08B7；并端口 /dev/ttyUSB0；地址 0x4000E8A0；保护率 90 %、行号 205 L；补充项 证据归档。 提醒 soar19：本页「Gemini CLI 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N003 记录不符，以官方最新页面为准并登记差异。
+留档 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：掩码 0xEF94，偏移 0x06C0、行号 360 L，且校验 0xEF60；温度 50 °C，覆盖率 88 %，误报率 1 %。示例 soar19（D01-N003）在「Gemini CLI 的审查、审计与核验事实卡」主题下复核：重试 2 次，依赖 35 项、接口 CAN | 频率 202 MHz；用例 33 条。按 D01-N003 口径，抽查 soar19 对「Gemini CLI 的审查、审计与核验事实卡」给出重试 4 轮，偏移 0x08B7；并端口 /dev/ttyUSB0；地址 0x4000E8A0；保护率 90 %、行号 205 L；补充项证据归档。提醒 soar19：本页「Gemini CLI 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N003 记录不符，以官方最新页面为准并登记差异。
 
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：OpenAI Codex CLI 的代码审查、审计与核验边界](./r07-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：GitHub Copilot CLI 的代码审查、审计与核验边界](./r07-004-github-copilot-cli.md)

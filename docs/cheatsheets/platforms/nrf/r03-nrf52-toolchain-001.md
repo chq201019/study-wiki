@@ -1,18 +1,16 @@
 ---
-title: "nRF52 工具链命令速查表：CAN 固件烧录与回环测试命令（nRF52840-DK · R03-001）"
-description: "nRF52 工具链命令速查表：CAN 固件烧录与回环测试命令；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：CAN 固件烧录与回环测试命令（nRF52840-DK）"
+description: "nRF52 工具链命令速查表：CAN 固件烧录与回环测试命令；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf52"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：CAN 固件烧录与回环测试命令（nRF52840-DK · R03-001）
+# nRF52 工具链命令速查表：CAN 固件烧录与回环测试命令（nRF52840-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 固件烧录与回环测试命令） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-001 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 固件烧录与回环测试命令） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-001 焦点: P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 固件烧录与回环测试命令） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-001 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 固件烧录与回环测试命令） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-001 焦点: WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 固件烧录与回环测试命令） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-001 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 固件烧录与回环测试命令） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 固件烧录与回环测试命令） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 固件烧录与回环测试命令） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 固件烧录与回环测试命令） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 固件烧录与回环测试命令） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-001 · nRF52 · CAN 工具链 | 核验日期 2026-12-16
+#  · nRF52 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）
 west build -t menuconfig
 west --version
@@ -73,73 +71,73 @@ west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'verify R03-001 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-围绕 nRF52 的「CAN 固件烧录与回环测试命令」，先在实板或仿真中测试 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，再对照 west build -b nrf52840dk/nrf52840 -p 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「CAN 固件烧录与回环测试命令」，先在实板或仿真中测试 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，再对照 west build -b nrf52840dk/nrf52840 -p 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_BUSY（SPIM 事务未结束就读结果）。
 - MCP2515 CANINTF.TX0IF/RX0IF 未清。
 - MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）。
-- 复现边界：R03-001 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「CAN 固件烧录与回环测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（nRF52840-DK）：围绕「CAN 固件烧录与回环测试命令」在 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 上搭建最小测试，记录 `west --version` 的输出，并复核 `TXB0CTRL` 的读回值。
-- 任务 B：以 west build -b nrf52840dk/nrf52840 -p 作交叉查验，对照 `RXB0CTRL` 与 `P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 west build -b nrf52840dk/nrf52840 -p 作交叉查验，对照 `RXB0CTRL` 与 `P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 CANINTF.TX0IF/RX0IF 未清」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | nRF52 | nRF52840-DK
+#  复核命令单 | nRF52 | nRF52840-DK
 # 主题: CAN 固件烧录与回环测试命令 | 总线: CAN | 焦点: arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE；WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） | arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' / west build -b nrf52840dk/nrf52840 -p 复用与电平核对 | R03-001-P277 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x18；按 nRF52840 Product Specification v1.11 读回 | R03-001-R224 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T838 |
-| 错误注入与恢复 | NRF_ERROR_BUSY（SPIM 事务未结束就读结果） | 轮询超时 14 ms；清标志后重试并记录波形 | R03-001-E455 |
-| 复核命令与证据 | `west flash --runner nrfjprog` | nRF52840-DK；保留日志/抓包/寄存器读回 | R03-001-C657 |
+| 本页引脚组合 | P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE；WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） | arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' / west build -b nrf52840dk/nrf52840 -p 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x18；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_BUSY（SPIM 事务未结束就读结果） | 轮询超时 14 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west flash --runner nrfjprog` | nRF52840-DK；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE → TXB0CTRL → NRF_ERROR_BUSY（SPIM 事务未结束就读结果） → `west flash --runner nrfjprog`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-nrf52-can-6877；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x464 DLC=1 B9 CA FA 03 17` | CAN 2.0B 收发抓包比对 | R03-001-V617 |
-| V2 | `ID 0x5A7 DLC=2 1D 1D E3 97 DF` | CAN 2.0B 收发抓包比对 | R03-001-V712 |
-| V3 | `ID 0x7BF DLC=2 3F F3 54 C8 6D` | CAN 2.0B 收发抓包比对 | R03-001-V428 |
-| V4 | `ID 0x5CC DLC=4 D0 83 01 BD 74` | CAN 2.0B 收发抓包比对 | R03-001-V922 |
-| V5 | `ID 0x4A0 DLC=7 9A 47 90 42 18` | CAN 2.0B 收发抓包比对 | R03-001-V229 |
-| V6 | `ID 0x71D DLC=2 7B 94 7F 41 F9` | CAN 2.0B 收发抓包比对 | R03-001-V193 |
-| V7 | `ID 0x1A5 DLC=7 AD 41 D5 8D 9A` | CAN 2.0B 收发抓包比对 | R03-001-V227 |
-| V8 | `ID 0x542 DLC=8 9F 1F A6 A5 1D` | CAN 2.0B 收发抓包比对 | R03-001-V124 |
+| V1 | `ID 0x464 DLC=1 B9 CA FA 03 17` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x5A7 DLC=2 1D 1D E3 97 DF` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x7BF DLC=2 3F F3 54 C8 6D` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x5CC DLC=4 D0 83 01 BD 74` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x4A0 DLC=7 9A 47 90 42 18` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x71D DLC=2 7B 94 7F 41 F9` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x1A5 DLC=7 AD 41 D5 8D 9A` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x542 DLC=8 9F 1F A6 A5 1D` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x18; SPEED=300000; BITRATE=375k; SAMPLE=80; TIMEOUT_MS=14
-echo 'R03-001 can nrf52 022005'
+echo ' can nrf52 022005'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 can nrf52 022005'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-nrf52-toolchain-002.md)
-- [上一轮同类速查表 R02](./r02-nrf52-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-toolchain-002.md)
+- [上一轮同类速查表](./r02-nrf52-toolchain-001.md)
+
+---
+
+**上一篇**：[nRF52 移植/验证速查表：从 ESP32-S3 迁到 nRF52——I2C 中断/DMA 迁](./r03-nrf52-porting-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：I2C 扫描与寄存器读写命令（nRF52840 Dongle](./r03-nrf52-toolchain-002.md)

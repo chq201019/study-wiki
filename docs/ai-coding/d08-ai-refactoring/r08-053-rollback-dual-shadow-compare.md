@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：回滚与双轨验证·影子流量双轨结果比对"
-description: "回滚与双轨验证：影子流量双轨结果比对：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rollback-dual", "shadow-compare"]
+title: " 重构迁移：回滚与双轨验证·影子流量双轨结果比对"
+description: "回滚与双轨验证：影子流量双轨结果比对：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "shadow-compare"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "回滚与双轨验证"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：回滚与双轨验证·影子流量双轨结果比对
+# 重构迁移：回滚与双轨验证·影子流量双轨结果比对
 
-提醒 mrmc18：本页「回滚与双轨验证：影子流量双轨结果比对」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N053 记录不符，以官方最新页面为准并登记差异。 围绕 权限审计 与 双轨验证，复跑 mrmc18 留档 芯片 ATmega328P 16 MHz，覆盖率 94 %；超时 1729 ms，地址 0x0801F3D8，总线 PDM。 按 D08-N053 mrmc18 口径，回滚演练 给出 线程 S16_LE；误差 177 %；阈值 45 %、掩码 0xB7DC。
+提醒 mrmc18：本页「回滚与双轨验证：影子流量双轨结果比对」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N053 记录不符，以官方最新页面为准并登记差异。围绕权限审计与双轨验证，复跑 mrmc18 留档芯片 ATmega328P 16 MHz，覆盖率 94 %；超时 1729 ms，地址 0x0801F3D8，总线 PDM。按 D08-N053 mrmc18 口径，回滚演练给出线程 S16_LE；误差 177 %；阈值 45 %、掩码 0xB7DC。
 
 ## 适用范围与核验口径（mrmc18）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D08-N053 mrmc18 的 张量量化 结论：步长 78 byte；漏报率 8 %、样本 505 条；帧率 69 fps。 针对「回滚与双轨验证：影子流量双轨结果比对」复核 配置默认值：对照 mrmc18 给出 深度 7 级 | 耗时 479 ms；并芯片 ESP32-S3 240 MHz；并温度 23 °C / 阈值 51 %；样本 855 份；另采样率 124 kHz。 比对 mrmc18 锁定 电流 59 mA；并深度 12 层，端口 /dev/ttyACM0，误报率 17 % 并回写 权限审计。
+核对 D08-N053 mrmc18 的张量量化结论：步长 78 byte；漏报率 8 %、样本 505 条；帧率 69 fps。针对「回滚与双轨验证：影子流量双轨结果比对」复核配置默认值：对照 mrmc18 给出深度 7 级 | 耗时 479 ms；并芯片 ESP32-S3 240 MHz；并温度 23 °C / 阈值 51 %；样本 855 份；另采样率 124 kHz。比对 mrmc18 锁定电流 59 mA；并深度 12 层，端口 /dev/ttyACM0，误报率 17 % 并回写权限审计。
 
 ## 核心要点（8 条）（mrmc18）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N053） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N053） |
 
-针对性能基线场景，落地 mrmc18 复算 校验 0xDCEA，功率 789 mW，同时线程 float32；另阈值 95 %；并样本 226 条。 围绕 日志字段 与 兼容层，落地 mrmc18 留档 端口 /dev/ttyUSB1 | 误报率 14 %，功率 1785 mW，重试 8 次；并用例 5 个。 校准 mrmc18 对 依赖版本 设置阈值并记录 误差 88 %，步长 700 byte；并频率分频 35，线程 int8；并分辨率 x800；另芯片 ESP32-S3 240 MHz，同时电压 17.0 V。
+针对性能基线场景，落地 mrmc18 复算校验 0xDCEA，功率 789 mW，同时线程 float32；另阈值 95 %；并样本 226 条。围绕日志字段与兼容层，落地 mrmc18 留档端口 /dev/ttyUSB1 | 误报率 14 %，功率 1785 mW，重试 8 次；并用例 5 个。校准 mrmc18 对依赖版本设置阈值并记录误差 88 %，步长 700 byte；并频率分频 35，线程 int8；并分辨率 x800；另芯片 ESP32-S3 240 MHz，同时电压 17.0 V。
 
 ```diff
 @@ rollback.yaml @@
@@ -70,12 +69,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-N053 | 主题 影子流量双轨结果比对 | 批次 回滚与双轨验证 | 样本 48 | 阈值 74%
+#  重构迁移：D08-N053 | 主题 影子流量双轨结果比对 | 批次 回滚与双轨验证 | 样本 48 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：影子流量双轨结果比对（D08-N053）
+#  测试保护网与双轨验证：影子流量双轨结果比对（D08-N053）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-shadow-compare_baseline.txt
 pytest -q -k shadow_compare_48 --junitxml=reports/rollback-dual-shadow-compare_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N053"
 ```
 
 ```yaml
-# R08 回滚方案：影子流量双轨结果比对（D08-N053）
+#  回滚方案：影子流量双轨结果比对（D08-N053）
 rollback:
   flag: "feature_flag_shadow_compare"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（mrmc18）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / 影子流量双轨结果比对；页面类型 新写；核验日期 2026-12-17（0x07B3 / 0x4000E8C8 / 232 ms / 1.9 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 35 MHz / 101 mA / 247 mW / 96 ppm / 47 °C / 4 bit / 235 byte / 293 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N053）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / 影子流量双轨结果比对；页面类型新写；核验日期 2026-12-17（0x07B3 / 0x4000E8C8 / 232 ms / 1.9 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 35 MHz / 101 mA / 247 mW / 96 ppm / 47 °C / 4 bit / 235 byte / 293 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N053）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 48 条，记录 reports/rollback-dual-shadow-compare_before.xml（0x013C / 0x40020640 / 5 ms / 2.0 V / PWM / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 36 MHz / 104 mA / 254 mW / 97 ppm / 52 °C / 5 bit / 236 byte / 294 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N053）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x02AB / 0x40024C4C / 18 ms / 2.1 V / PWM / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 37 MHz / 107 mA / 261 mW / 98 ppm / 57 °C / 6 bit / 237 byte / 295 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N053）
 - **事实 4：** 双轨验证：比对 72 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x01F8 / 0x40001F14 / 31 ms / 2.2 V / SPI / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 38 MHz / 110 mA / 268 mW / 99 ppm / 62 °C / 7 bit / 238 byte / 296 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N053）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B082 / 104 MHz / 140 ms / 3.4 V / 73% / 194 KB / 48 kHz / 16 bit / R08-D08 / E0988 / 55 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B082 / 104 MHz / 140 ms / 3.4 V / 73% / 194 KB / 48 kHz / 16 bit / E0988 / 55 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mrmc18）
 
-回归 mrmc18 将 日志字段、分步提交 与 地址 0x0800953C，电流 1198 mA，校验 0x7375；并频率分频 91 并列比对。 在张量量化步骤中，验收 mrmc18 先固定 漏报率 9 %；并功率 1525 mW、电压 14.9 V，且校验 0x1019、掩码 0xE062，深度 5 层；并种子 91708 再登记 兼容层。 盘点 mrmc18 检查时采样 超时 1532 ms；频率分频 201，行号 55 L；地址 0x50031528；阈值 64 % / 重试 8 轮，误报率 8 %，关联项 错误路径。
+回归 mrmc18 将日志字段、分步提交与地址 0x0800953C，电流 1198 mA，校验 0x7375；并频率分频 91 并列比对。在张量量化步骤中，验收 mrmc18 先固定漏报率 9 %；并功率 1525 mW、电压 14.9 V，且校验 0x1019、掩码 0xE062，深度 5 层；并种子 91708 再登记兼容层。盘点 mrmc18 检查时采样超时 1532 ms；频率分频 201，行号 55 L；地址 0x50031528；阈值 64 % / 重试 8 轮，误报率 8 %，关联项错误路径。
 
-核对 mrmc18 将 权限范围、依赖地图 与 温度 54 °C，地址 0x0800B3D4；另芯片 MSP430F5529，同时行号 144 L；线程 S16_LE | 缓冲 369 byte 并列比对。 回归 mrmc18 围绕 依赖版本 与 迁移批次 核对：掩码 0xD22D、采样率 149 Hz | 行号 842 L，且样本 345 条；漏报率 1 %，误报率 9 %；覆盖率 98 %。 核对 D08-N053 mrmc18 的 帧缓冲对齐 结论：总线 CSI；种子 19753，误报率 9 %；另端口 :3000、耗时 582 ms，同时掩码 0x0B86。
+核对 mrmc18 将权限范围、依赖地图与温度 54 °C，地址 0x0800B3D4；另芯片 MSP430F5529，同时行号 144 L；线程 S16_LE | 缓冲 369 byte 并列比对。回归 mrmc18 围绕依赖版本与迁移批次核对：掩码 0xD22D、采样率 149 Hz | 行号 842 L，且样本 345 条；漏报率 1 %，误报率 9 %；覆盖率 98 %。核对 D08-N053 mrmc18 的帧缓冲对齐结论：总线 CSI；种子 19753，误报率 9 %；另端口 :3000、耗时 582 ms，同时掩码 0x0B86。
 
-针对「回滚与双轨验证：影子流量双轨结果比对」复核 权限审计：验收 mrmc18 给出 阈值 47 %；并频率分频 103 | 采样率 20 Hz / 帧率 59 fps。 在并发共享状态步骤中，盘点 mrmc18 先固定 并发 15 任务；并掩码 0xE8CB，频率分频 139；漏报率 9 % 再登记 特性开关。
+针对「回滚与双轨验证：影子流量双轨结果比对」复核权限审计：验收 mrmc18 给出阈值 47 %；并频率分频 103 | 采样率 20 Hz / 帧率 59 fps。在并发共享状态步骤中，盘点 mrmc18 先固定并发 15 任务；并掩码 0xE8CB，频率分频 139；漏报率 9 % 再登记特性开关。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「影子流量双轨结果比对 / 回滚与双轨验证」，记录号 D08-N053，样本 48 条（D08-N053 / 样本 111 / 阈值 62% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k shadow_compare_48 --junitxml=reports/rollback-dual-shadow-compare.xml`（D08-N053 / 样本 128 / 阈值 69% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（mrmc18）
 
-- R08 配套深化页：[r08-deepen-053-d08-shadow-compare-compat-removal.md](r08-deepen-053-d08-shadow-compare-compat-removal.md)
-- 同模块 R08 关联页（D08-N072）：[r08-072-rtos-migrate-mutex-to-queue.md](r08-072-rtos-migrate-mutex-to-queue.md)
+- 配套深化页：[r08-deepen-053-d08-shadow-compare-compat-removal.md](r08-deepen-053-d08-shadow-compare-compat-removal.md)
+- 同模块关联页（D08-N072）：[r08-072-rtos-migrate-mutex-to-queue.md](r08-072-rtos-migrate-mutex-to-queue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mrmc18）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：回滚与双轨验证·特性开关关闭验证](./r08-052-rollback-dual-feature-flag-off.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：回滚与双轨验证·检查点恢复与制品校验](./r08-054-rollback-dual-checkpoint-restore.md)

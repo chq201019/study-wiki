@@ -1,16 +1,12 @@
 ---
-title: "C12 测试与质量 r06-s18：cargo llvm-cov 行覆盖与分支覆盖"
-description: "C12 测试与质量 r06-s18：cargo llvm-cov 行覆盖与分支覆盖：cargo llvm-cov 行覆盖与分支覆盖（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C12 测试与质量 cargo llvm-cov 行覆盖与分支覆盖"
+description: "C12 测试与质量 r06-s18：cargo llvm-cov 行覆盖与分支覆盖：cargo llvm-cov 行覆盖与分支覆盖（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c12"
   - "main-section"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -27,7 +23,7 @@ sources:
   - "The rustdoc Book：Documentation tests（doc.rust-lang.org/rustdoc/documentation-tests.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C12 测试与质量 r06-s18：cargo llvm-cov 行覆盖与分支覆盖
+# C12 测试与质量 cargo llvm-cov 行覆盖与分支覆盖
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C12 测试与质量｜类型：主章节｜节号：r06-s18｜主题：cargo llvm-cov 行覆盖与分支覆盖
 
@@ -43,35 +39,35 @@ verified_at: "2026-12-17"
 
 ## 原理解析
 
-将「cargo llvm-cov 行覆盖与分支覆盖」与测试与质量 的「cargo llvm-cov 行覆盖与分支覆盖」相关规则的相邻知识对照，对照「cargo llvm-cov 行覆盖与分支覆盖」要点时，可以更快看出适用场景与替代方案。本节从「cargo llvm-cov 行覆盖与分支覆盖」的最小场景出发，结合「cargo llvm-cov 行覆盖与分支覆盖」，逐步扩展到错误处理、测试与工程复盘。讨论「cargo llvm-cov 行覆盖与分支覆盖」的性能时先固定输入规模与构建配置，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，再用测量数据支持结论。本页「cargo llvm-cov 行覆盖与分支覆盖」的最小程序不引入第三方依赖，整理「cargo llvm-cov 行覆盖与分支覆盖」笔记时，任何安装 rustc 1.85 的主机都能复跑。若「cargo llvm-cov 行覆盖与分支覆盖」涉及外部设备或网络，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，请附上输入数据、超时设置与环境说明再给出结论。
+将「cargo llvm-cov 行覆盖与分支覆盖」与测试与质量的「cargo llvm-cov 行覆盖与分支覆盖」相关规则的相邻知识对照，对照「cargo llvm-cov 行覆盖与分支覆盖」要点时，可以更快看出适用场景与替代方案。本节从「cargo llvm-cov 行覆盖与分支覆盖」的最小场景出发，结合「cargo llvm-cov 行覆盖与分支覆盖」，逐步扩展到错误处理、测试与工程复盘。讨论「cargo llvm-cov 行覆盖与分支覆盖」的性能时先固定输入规模与构建配置，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，再用测量数据支持结论。本页「cargo llvm-cov 行覆盖与分支覆盖」的最小程序不引入第三方依赖，整理「cargo llvm-cov 行覆盖与分支覆盖」笔记时，任何安装 rustc 1.85 的主机都能复跑。若「cargo llvm-cov 行覆盖与分支覆盖」涉及外部设备或网络，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，请附上输入数据、超时设置与环境说明再给出结论。
 
-#### 边界说明：cargo llvm-cov 行覆盖与分支覆盖 与相邻知识点的关系
+#### 边界说明：cargo llvm-cov 行覆盖与分支覆盖与相邻知识点的关系
 
-### 要点 1：cargo llvm-cov 行覆盖与分支覆盖 的诊断线索
+### 要点 1：cargo llvm-cov 行覆盖与分支覆盖的诊断线索
 
-「cargo llvm-cov 行覆盖与分支覆盖」在「cargo llvm-cov 行覆盖与分支覆盖 的诊断线索」上的表现可通过最小输入快速观察，检查「cargo llvm-cov 行覆盖与分支覆盖」前，无需完整项目。具体到「cargo llvm-cov 行覆盖与分支覆盖」，对照「cargo llvm-cov 行覆盖与分支覆盖」要点时，需要记住，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，clippy 能发现冗余借用、可简化模式匹配与潜在错误，放到「cargo llvm-cov 行覆盖与分支覆盖」里也要核对，比编译器默认警告覆盖更多风格问题。在「cargo llvm-cov 行覆盖与分支覆盖」的实验中记录失败输入与修复 diff，记录「cargo llvm-cov 行覆盖与分支覆盖」结论时，比只保留最终代码更有复习价值。「cargo llvm-cov 行覆盖与分支覆盖」落地到C12 测试与质量项目时，在「cargo llvm-cov 行覆盖与分支覆盖」场景里，把关键假设写成注释或测试名，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，后续维护者能直接看见。
+「cargo llvm-cov 行覆盖与分支覆盖」在「cargo llvm-cov 行覆盖与分支覆盖的诊断线索」上的表现可通过最小输入快速观察，检查「cargo llvm-cov 行覆盖与分支覆盖」前，无需完整项目。具体到「cargo llvm-cov 行覆盖与分支覆盖」，对照「cargo llvm-cov 行覆盖与分支覆盖」要点时，需要记住，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，clippy 能发现冗余借用、可简化模式匹配与潜在错误，放到「cargo llvm-cov 行覆盖与分支覆盖」里也要核对，比编译器默认警告覆盖更多风格问题。在「cargo llvm-cov 行覆盖与分支覆盖」的实验中记录失败输入与修复 diff，记录「cargo llvm-cov 行覆盖与分支覆盖」结论时，比只保留最终代码更有复习价值。「cargo llvm-cov 行覆盖与分支覆盖」落地到C12 测试与质量项目时，在「cargo llvm-cov 行覆盖与分支覆盖」场景里，把关键假设写成注释或测试名，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，后续维护者能直接看见。
 
-### 要点 2：cargo llvm-cov 行覆盖与分支覆盖 的接口契约
+### 要点 2：cargo llvm-cov 行覆盖与分支覆盖的接口契约
 
-用一个小实验观察「cargo llvm-cov 行覆盖与分支覆盖」在「cargo llvm-cov 行覆盖与分支覆盖 的接口契约」下的行为，梳理「cargo llvm-cov 行覆盖与分支覆盖」的约束，再把结论补充到笔记。把「cargo llvm-cov 行覆盖与分支覆盖」用于项目之前，对「cargo llvm-cov 行覆盖与分支覆盖」来说，应确认自己理解，从「cargo llvm-cov 行覆盖与分支覆盖」出发，assert_eq感叹号 要求比较类型实现 PartialEq 与 Debug，回到「cargo llvm-cov 行覆盖与分支覆盖」的验收清单，否则触发 E0277，回到「cargo llvm-cov 行覆盖与分支覆盖」的验收清单，可自定义断言宏避免 Debug 约束。把「cargo llvm-cov 行覆盖与分支覆盖」的结论放回真实输入规模再检查一次，围绕「cargo llvm-cov 行覆盖与分支覆盖」，避免只在小样例上成立。「cargo llvm-cov 行覆盖与分支覆盖」在小数据量下通过不代表规模扩大后仍安全，验证「cargo llvm-cov 行覆盖与分支覆盖」输出时，必要时补压力与边界测试。
+用一个小实验观察「cargo llvm-cov 行覆盖与分支覆盖」在「cargo llvm-cov 行覆盖与分支覆盖的接口契约」下的行为，梳理「cargo llvm-cov 行覆盖与分支覆盖」的约束，再把结论补充到笔记。把「cargo llvm-cov 行覆盖与分支覆盖」用于项目之前，对「cargo llvm-cov 行覆盖与分支覆盖」来说，应确认自己理解，从「cargo llvm-cov 行覆盖与分支覆盖」出发，assert_eq感叹号要求比较类型实现 PartialEq 与 Debug，回到「cargo llvm-cov 行覆盖与分支覆盖」的验收清单，否则触发 E0277，回到「cargo llvm-cov 行覆盖与分支覆盖」的验收清单，可自定义断言宏避免 Debug 约束。把「cargo llvm-cov 行覆盖与分支覆盖」的结论放回真实输入规模再检查一次，围绕「cargo llvm-cov 行覆盖与分支覆盖」，避免只在小样例上成立。「cargo llvm-cov 行覆盖与分支覆盖」在小数据量下通过不代表规模扩大后仍安全，验证「cargo llvm-cov 行覆盖与分支覆盖」输出时，必要时补压力与边界测试。
 
-### 要点 3：cargo llvm-cov 行覆盖与分支覆盖 与类型系统
+### 要点 3：cargo llvm-cov 行覆盖与分支覆盖与类型系统
 
-把「cargo llvm-cov 行覆盖与分支覆盖」的「cargo llvm-cov 行覆盖与分支覆盖 与类型系统」交给静态检查与运行时断言，记录「cargo llvm-cov 行覆盖与分支覆盖」结论时，两道防线缺一不可。若要把「cargo llvm-cov 行覆盖与分支覆盖」写成可复用函数或类型，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，先落实，按「cargo llvm-cov 行覆盖与分支覆盖」的规则，cargo llvm-cov --summary-only 生成覆盖率摘要，与「cargo llvm-cov 行覆盖与分支覆盖」的规则对照，lcov 报告可交给 CI 做行覆盖与分支覆盖门禁。把「cargo llvm-cov 行覆盖与分支覆盖」与测试与质量 的「cargo llvm-cov 行覆盖与分支覆盖」相关规则中的相邻知识点对照，围绕「cargo llvm-cov 行覆盖与分支覆盖」，可更清楚看到适用场景与替代方案。为「cargo llvm-cov 行覆盖与分支覆盖」补一条输入长度上限测试，评审「cargo llvm-cov 行覆盖与分支覆盖」改动时，可提前发现缓冲与分配假设的漏洞。
+把「cargo llvm-cov 行覆盖与分支覆盖」的「cargo llvm-cov 行覆盖与分支覆盖与类型系统」交给静态检查与运行时断言，记录「cargo llvm-cov 行覆盖与分支覆盖」结论时，两道防线缺一不可。若要把「cargo llvm-cov 行覆盖与分支覆盖」写成可复用函数或类型，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，先落实，按「cargo llvm-cov 行覆盖与分支覆盖」的规则，cargo llvm-cov --summary-only 生成覆盖率摘要，与「cargo llvm-cov 行覆盖与分支覆盖」的规则对照，lcov 报告可交给 CI 做行覆盖与分支覆盖门禁。把「cargo llvm-cov 行覆盖与分支覆盖」与测试与质量的「cargo llvm-cov 行覆盖与分支覆盖」相关规则中的相邻知识点对照，围绕「cargo llvm-cov 行覆盖与分支覆盖」，可更清楚看到适用场景与替代方案。为「cargo llvm-cov 行覆盖与分支覆盖」补一条输入长度上限测试，评审「cargo llvm-cov 行覆盖与分支覆盖」改动时，可提前发现缓冲与分配假设的漏洞。
 
-### 要点 4：cargo llvm-cov 行覆盖与分支覆盖 的抽象层次
+### 要点 4：cargo llvm-cov 行覆盖与分支覆盖的抽象层次
 
-面对「cargo llvm-cov 行覆盖与分支覆盖 的抽象层次」，讨论「cargo llvm-cov 行覆盖与分支覆盖」时，不要只背「cargo llvm-cov 行覆盖与分支覆盖」的结论，检查「cargo llvm-cov 行覆盖与分支覆盖」前，要追问规则设计与编译器提示。核对「cargo llvm-cov 行覆盖与分支覆盖」时请记住，梳理「cargo llvm-cov 行覆盖与分支覆盖」的约束，测试夹具可通过 Drop 清理临时文件与全局状态，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，这也是「cargo llvm-cov 行覆盖与分支覆盖」要守住的边界，避免测试并行时相互污染。围绕「cargo llvm-cov 行覆盖与分支覆盖」做性能评估前，对「cargo llvm-cov 行覆盖与分支覆盖」来说，先固定编译器配置与输入规模，定位「cargo llvm-cov 行覆盖与分支覆盖」诊断时，避免把噪声当成收益。复习「cargo llvm-cov 行覆盖与分支覆盖」时先遮住答案预测输出，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，再运行示例核对偏差与原因。
+面对「cargo llvm-cov 行覆盖与分支覆盖的抽象层次」，讨论「cargo llvm-cov 行覆盖与分支覆盖」时，不要只背「cargo llvm-cov 行覆盖与分支覆盖」的结论，检查「cargo llvm-cov 行覆盖与分支覆盖」前，要追问规则设计与编译器提示。核对「cargo llvm-cov 行覆盖与分支覆盖」时请记住，梳理「cargo llvm-cov 行覆盖与分支覆盖」的约束，测试夹具可通过 Drop 清理临时文件与全局状态，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，这也是「cargo llvm-cov 行覆盖与分支覆盖」要守住的边界，避免测试并行时相互污染。围绕「cargo llvm-cov 行覆盖与分支覆盖」做性能评估前，对「cargo llvm-cov 行覆盖与分支覆盖」来说，先固定编译器配置与输入规模，定位「cargo llvm-cov 行覆盖与分支覆盖」诊断时，避免把噪声当成收益。复习「cargo llvm-cov 行覆盖与分支覆盖」时先遮住答案预测输出，评估「cargo llvm-cov 行覆盖与分支覆盖」边界时，再运行示例核对偏差与原因。
 
-### 要点 5：cargo llvm-cov 行覆盖与分支覆盖 的约束传递
+### 要点 5：cargo llvm-cov 行覆盖与分支覆盖的约束传递
 
-在「cargo llvm-cov 行覆盖与分支覆盖」的「cargo llvm-cov 行覆盖与分支覆盖 的约束传递」里，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，最易出错的是把编译期保证与运行期检查混为一谈。调试「cargo llvm-cov 行覆盖与分支覆盖」时可用这条事实判断输出是否合理，按「cargo llvm-cov 行覆盖与分支覆盖」的规则，#[ignore = "原因"] 默认跳过测试，分析「cargo llvm-cov 行覆盖与分支覆盖」数据流时，这也是「cargo llvm-cov 行覆盖与分支覆盖」要守住的边界，cargo test -- --ignored 只跑被忽略项，放到「cargo llvm-cov 行覆盖与分支覆盖」里也要核对，--include-ignored 则把普通与忽略项一起运行。把「cargo llvm-cov 行覆盖与分支覆盖」的规则写进测试后，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，后续重构就能自动发现对约束的破坏。在「cargo llvm-cov 行覆盖与分支覆盖」的总结里写明适用版本、已知限制与下一步阅读，围绕「cargo llvm-cov 行覆盖与分支覆盖」，方便日后回查。
+在「cargo llvm-cov 行覆盖与分支覆盖」的「cargo llvm-cov 行覆盖与分支覆盖的约束传递」里，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，最易出错的是把编译期保证与运行期检查混为一谈。调试「cargo llvm-cov 行覆盖与分支覆盖」时可用这条事实判断输出是否合理，按「cargo llvm-cov 行覆盖与分支覆盖」的规则，#[ignore = "原因"] 默认跳过测试，分析「cargo llvm-cov 行覆盖与分支覆盖」数据流时，这也是「cargo llvm-cov 行覆盖与分支覆盖」要守住的边界，cargo test -- --ignored 只跑被忽略项，放到「cargo llvm-cov 行覆盖与分支覆盖」里也要核对，--include-ignored 则把普通与忽略项一起运行。把「cargo llvm-cov 行覆盖与分支覆盖」的规则写进测试后，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，后续重构就能自动发现对约束的破坏。在「cargo llvm-cov 行覆盖与分支覆盖」的总结里写明适用版本、已知限制与下一步阅读，围绕「cargo llvm-cov 行覆盖与分支覆盖」，方便日后回查。
 
-### 要点 6：cargo llvm-cov 行覆盖与分支覆盖 的运行期代价
+### 要点 6：cargo llvm-cov 行覆盖与分支覆盖的运行期代价
 
-针对「cargo llvm-cov 行覆盖与分支覆盖」的「cargo llvm-cov 行覆盖与分支覆盖 的运行期代价」，讲清「cargo llvm-cov 行覆盖与分支覆盖」时，准备一个正确样例与一个反例，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，对照编译器反馈即可。「cargo llvm-cov 行覆盖与分支覆盖」依赖的核心规则可概括为，验证「cargo llvm-cov 行覆盖与分支覆盖」输出时，cargo test 的过滤字符串按测试全名做子串匹配，对照「cargo llvm-cov 行覆盖与分支覆盖」要点时，这一点对「cargo llvm-cov 行覆盖与分支覆盖」同样关键，--exact 要求完整匹配，这一点对「cargo llvm-cov 行覆盖与分支覆盖」同样关键，--nocapture 让 println 输出直接显示在终端。把「cargo llvm-cov 行覆盖与分支覆盖」与相邻章节知识点对照，回到「cargo llvm-cov 行覆盖与分支覆盖」，能看出哪些约束由类型系统承担。「cargo llvm-cov 行覆盖与分支覆盖」相关的编译输出与运行日志应成对保存，讨论「cargo llvm-cov 行覆盖与分支覆盖」时，方便对比规则与行为差异。
+针对「cargo llvm-cov 行覆盖与分支覆盖」的「cargo llvm-cov 行覆盖与分支覆盖的运行期代价」，讲清「cargo llvm-cov 行覆盖与分支覆盖」时，准备一个正确样例与一个反例，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，对照编译器反馈即可。「cargo llvm-cov 行覆盖与分支覆盖」依赖的核心规则可概括为，验证「cargo llvm-cov 行覆盖与分支覆盖」输出时，cargo test 的过滤字符串按测试全名做子串匹配，对照「cargo llvm-cov 行覆盖与分支覆盖」要点时，这一点对「cargo llvm-cov 行覆盖与分支覆盖」同样关键，--exact 要求完整匹配，这一点对「cargo llvm-cov 行覆盖与分支覆盖」同样关键，--nocapture 让 println 输出直接显示在终端。把「cargo llvm-cov 行覆盖与分支覆盖」与相邻章节知识点对照，回到「cargo llvm-cov 行覆盖与分支覆盖」，能看出哪些约束由类型系统承担。「cargo llvm-cov 行覆盖与分支覆盖」相关的编译输出与运行日志应成对保存，讨论「cargo llvm-cov 行覆盖与分支覆盖」时，方便对比规则与行为差异。
 
-#### 补充练习：cargo llvm-cov 行覆盖与分支覆盖 的反例观察
+#### 补充练习：cargo llvm-cov 行覆盖与分支覆盖的反例观察
 
 尝试为「cargo llvm-cov 行覆盖与分支覆盖」构造一个反例，记录「cargo llvm-cov 行覆盖与分支覆盖」结论时，记录「cargo llvm-cov 行覆盖与分支覆盖」的编译器或运行时输出，对「cargo llvm-cov 行覆盖与分支覆盖」来说，再把「cargo llvm-cov 行覆盖与分支覆盖」的失败现象逐条对应本节要点。能说清「cargo llvm-cov 行覆盖与分支覆盖」违反哪条约束，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，就说明掌握了「cargo llvm-cov 行覆盖与分支覆盖」的核心边界。
 
@@ -84,7 +80,7 @@ verified_at: "2026-12-17"
 
 ## 运行示例
 
-#### 实作 1：cargo llvm-cov 行覆盖与分支覆盖 的命令核验记录
+#### 实作 1：cargo llvm-cov 行覆盖与分支覆盖的命令核验记录
 
 ```bash
 # 核验命令（r06-058 · cargo llvm-cov 行覆盖与分支覆盖 · edition 2024 / rustc 1.85）
@@ -96,7 +92,7 @@ cargo llvm-cov report --lcov --output-path lcov.info
 
 示例 1 聚焦「cargo llvm-cov 行覆盖与分支覆盖」在主机侧的行为模型，目标板相关步骤另见后续说明。「cargo llvm-cov 行覆盖与分支覆盖」的核验备注：命令在 rustc 1.85 环境依次执行，记录实际版本与输出摘要。
 
-#### 示例 2：cargo llvm-cov 行覆盖与分支覆盖 的主机程序
+#### 示例 2：cargo llvm-cov 行覆盖与分支覆盖的主机程序
 
 ```rust
 // 主题：cargo llvm-cov 行覆盖与分支覆盖（r06-058 示例 · edition 2024 · rustc 1.85）
@@ -127,7 +123,7 @@ fn main() {
 
 示例 2 演示如何把「cargo llvm-cov 行覆盖与分支覆盖」写成自包含程序，便于实验课后快速复跑。在「cargo llvm-cov 行覆盖与分支覆盖」示例中应打印：`tag=r06-058 dev=A reg5=22 | tag=r06-058 dev=B reg5=11`。
 
-#### 验证 3：cargo llvm-cov 行覆盖与分支覆盖 的主机程序
+#### 验证 3：cargo llvm-cov 行覆盖与分支覆盖的主机程序
 
 ```rust
 // 主题：cargo llvm-cov 行覆盖与分支覆盖（r06-058 示例 · edition 2024 · rustc 1.85）
@@ -155,7 +151,7 @@ fn main() {
 
 示例 3 的「cargo llvm-cov 行覆盖与分支覆盖」输出包含标签与关键数值，可用于与本节预期输出逐项核对。「cargo llvm-cov 行覆盖与分支覆盖」运行后输出文本为：`tag=r06-058 first=Ok(51) second=Err(2)`。
 
-#### 示例 4：cargo llvm-cov 行覆盖与分支覆盖 的诊断或说明
+#### 示例 4：cargo llvm-cov 行覆盖与分支覆盖的诊断或说明
 
 ```text
 # 版本记录（r06-058 · cargo llvm-cov 行覆盖与分支覆盖）
@@ -167,11 +163,11 @@ fn main() {
 
 ## 常见坑与编译错误诊断
 
-1. 从「cargo llvm-cov 行覆盖与分支覆盖」的经验看，以下问题最容易被忽略：测试之间共享全局可变状态，cargo test 并行执行时出现随机失败 修复后记得补上自检步骤。
+1. 从「cargo llvm-cov 行覆盖与分支覆盖」的经验看，以下问题最容易被忽略：测试之间共享全局可变状态，cargo test 并行执行时出现随机失败修复后记得补上自检步骤。
 
-2. 把「cargo llvm-cov 行覆盖与分支覆盖」用到项目里之前，确认没有忽略：mock HAL 没有断言调用顺序，驱动重复初始化或漏写寄存器时测试仍然通过 这类问题常在输入变化后暴露。
+2. 把「cargo llvm-cov 行覆盖与分支覆盖」用到项目里之前，确认没有忽略：mock HAL 没有断言调用顺序，驱动重复初始化或漏写寄存器时测试仍然通过这类问题常在输入变化后暴露。
 
-3. 写「cargo llvm-cov 行覆盖与分支覆盖」的测试时，若忽略：属性测试或随机测试不固定种子也不打印收缩后反例，失败后无法复现与回归 错误分支可能被成功用例完全掩盖。
+3. 写「cargo llvm-cov 行覆盖与分支覆盖」的测试时，若忽略：属性测试或随机测试不固定种子也不打印收缩后反例，失败后无法复现与回归错误分支可能被成功用例完全掩盖。
 
 4. 评审「cargo llvm-cov 行覆盖与分支覆盖」代码时要留意：只测成功路径不测截断、边界与错误分支，覆盖率看起来很高但解析器仍在异常输入上 panic 不要只改表面报错，要同时检查类型与所有权约束。
 
@@ -199,13 +195,13 @@ fn main() {
 
 参考答案，对「cargo llvm-cov 行覆盖与分支覆盖」来说，针对「cargo llvm-cov 行覆盖与分支覆盖」构造空输入、边界值与错误输入三类用例，测试「cargo llvm-cov 行覆盖与分支覆盖」边界时，说明每类触发编译错误、返回 Err 还是 panic。记录「cargo llvm-cov 行覆盖与分支覆盖」结论时注明「cargo llvm-cov 行覆盖与分支覆盖」所用工具链与版本，回到「cargo llvm-cov 行覆盖与分支覆盖」，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：cargo llvm-cov 行覆盖与分支覆盖 的代码审查
+### 练习 4（代码阅读与找错）：cargo llvm-cov 行覆盖与分支覆盖的代码审查
 
 找错题，整理「cargo llvm-cov 行覆盖与分支覆盖」笔记时，为「cargo llvm-cov 行覆盖与分支覆盖」构造一个违反本节规则的输入，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，记录第一条诊断文本与错误编号，就「cargo llvm-cov 行覆盖与分支覆盖」而言，再写出最小修复。
 
 参考答案，运行「cargo llvm-cov 行覆盖与分支覆盖」示例时，对照「cargo llvm-cov 行覆盖与分支覆盖」的规则逐项检查输入、所有权与错误分支，复现「cargo llvm-cov 行覆盖与分支覆盖」失败时，修复后重跑示例与命令并核对预期输出。
 
-### 练习 5（编程与调试）：cargo llvm-cov 行覆盖与分支覆盖 的落地任务
+### 练习 5（编程与调试）：cargo llvm-cov 行覆盖与分支覆盖的落地任务
 
 调试任务，对「cargo llvm-cov 行覆盖与分支覆盖」来说，先复现一个与「cargo llvm-cov 行覆盖与分支覆盖」相关的失败示例，回到「cargo llvm-cov 行覆盖与分支覆盖」，记录完整错误信息与触发行号，就「cargo llvm-cov 行覆盖与分支覆盖」而言，再逐步修改使其通过检查，并解释每一步对应的规则依据。
 
@@ -233,3 +229,7 @@ fn main() {
 ---
 
 **资料来源与核验**，针对「cargo llvm-cov 行覆盖与分支覆盖」，关于「cargo llvm-cov 行覆盖与分支覆盖」，提示「cargo llvm-cov 行覆盖与分支覆盖」的实现，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「cargo llvm-cov 行覆盖与分支覆盖」命令以 rustc 1.85 与 edition 2024 为准，观察「cargo llvm-cov 行覆盖与分支覆盖」的行为，核对「cargo llvm-cov 行覆盖与分支覆盖」的寄存器、引脚或时钟时，理解「cargo llvm-cov 行覆盖与分支覆盖」后，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C12 测试与质量 cargo nextest 进程隔离与重试配置](./r06-s17-nextest-process-isolation-retry.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s19-doctest-no-run-compile-fail](./r06-s19-doctest-no-run-compile-fail.md)

@@ -1,16 +1,14 @@
 ---
-title: "R08 深化实测：NPU 张量池 16 字节对齐（边缘 AI）"
-description: "深化实测·证据链复核：NPU 张量池 16 字节对齐（边缘 AI）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08深化", "r08", "host-model", "measured", "deepen", "npu-arena-align"]
+title: "深化实测：NPU 张量池 16 字节对齐（边缘 AI）"
+description: "深化实测·证据链复核：NPU 张量池 16 字节对齐（边缘 AI）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "npu-arena-align"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d17-case-studies/r08-001-d17-spi-lcd-window-clamp.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "npu-arena-align · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "npu-arena-align · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "npu-arena-align"
@@ -25,9 +23,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化实测：NPU 张量池 16 字节对齐（边缘 AI）
+# 深化实测：NPU 张量池 16 字节对齐（边缘 AI）
 
-基线 sxuv03 在证据归档审查中记录 校验 0x178D；并耗时 565 ms；另样本 111 份，同时分辨率 x320。 围绕 张量量化 与 原始输出，采样 sxuv03 留档 线程 YUYV；采样率 8 Hz，误差 9 %，且版本 v7.5.3，频率分频 250，且频率 171 kHz。 以 D17-D001 sxuv03 为基线，墙钟耗时 需满足 队列 37 项，并发 6 任务，芯片 ATmega328P 16 MHz | 端口 /dev/ttyUSB0，温度 62 °C；电压 3.6 V，且功率 1567 mW。
+基线 sxuv03 在证据归档审查中记录校验 0x178D；并耗时 565 ms；另样本 111 份，同时分辨率 x320。围绕张量量化与原始输出，采样 sxuv03 留档线程 YUYV；采样率 8 Hz，误差 9 %，且版本 v7.5.3，频率分频 250，且频率 171 kHz。以 D17-D001 sxuv03 为基线，墙钟耗时需满足队列 37 项，并发 6 任务，芯片 ATmega328P 16 MHz | 端口 /dev/ttyUSB0，温度 62 °C；电压 3.6 V，且功率 1567 mW。
 
 ## 适用范围与核验口径（sxuv03）
 
@@ -41,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对采样率场景，固化 sxuv03 复算 深度 10 层；另依赖 5 个；另采样率 157 kHz、电流 1366 mA；端口 :8080，同时漏报率 8 %；并种子 48664。 针对「深化实测·证据链复核：NPU 张量池 16 字节对齐」复核 并发共享状态：盘点 sxuv03 给出 线程 S16_LE，掩码 0x0228 / 深度 4 级；并采样率 18 kHz / 频率分频 132，依赖 17 项。 复跑 sxuv03 对「深化实测·证据链复核：NPU 张量池 16 字节对齐（边」做 资源释放路径 抽检：依赖 26 项；另版本 v1.5.3；并频率 202 MHz；总线 UART | 步长 952 byte。
+针对采样率场景，固化 sxuv03 复算深度 10 层；另依赖 5 个；另采样率 157 kHz、电流 1366 mA；端口 :8080，同时漏报率 8 %；并种子 48664。针对「深化实测·证据链复核：NPU 张量池 16 字节对齐」复核并发共享状态：盘点 sxuv03 给出线程 S16_LE，掩码 0x0228 / 深度 4 级；并采样率 18 kHz / 频率分频 132，依赖 17 项。复跑 sxuv03 对「深化实测·证据链复核：NPU 张量池 16 字节对齐（边」做资源释放路径抽检：依赖 26 项；另版本 v1.5.3；并频率 202 MHz；总线 UART | 步长 952 byte。
 
 ## 核心要点（8 条）（sxuv03）
 
 1. 【npu-arena-align】进入目录 /tmp/opencode/ai_r08_cases/npu-arena-align，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/5 通过，rc=1，尾行 `2/5 passed`（SPI / 65 ms / 0x0043 / E0155 / 核验日期：2026-12-17）（D17-D001）
-2. 缺陷与修复：align_arena 向下取整到 16 字节，100 字节需求返回 96，导致张量池容量不足。 修复做法：向上对齐到 16 字节倍数，需求为 0 时返回 0，容量比较使用对齐后的需求值。（CAN / 72 ms / 0x0F39 / E0160 / 核验日期：2026-12-17）（D17-D001）
+2. 缺陷与修复：align_arena 向下取整到 16 字节，100 字节需求返回 96，导致张量池容量不足。修复做法：向上对齐到 16 字节倍数，需求为 0 时返回 0，容量比较使用对齐后的需求值。（CAN / 72 ms / 0x0F39 / E0160 / 核验日期：2026-12-17）（D17-D001）
 3. 修复后重跑同一命令：5/5 通过，rc=0，尾行 `5/5 passed`，说明修复覆盖全部断言（USB / 79 ms / 0x07DB / E0165 / 核验日期：2026-12-17）（D17-D001）
 4. diff 统计：+3/-1 行，hunks=1，源码 7 行、测试 18 行（SDIO / 86 ms / 0x0A63 / E0170 / 核验日期：2026-12-17）（D17-D001）
 5. 耗时（本机墙钟）：修复前 29.54 ms、修复后 163.77 ms，合计 193.31 ms，复跑结果与记录一致（PDM / 93 ms / 0x07E1 / E0175 / 核验日期：2026-12-17）（D17-D001）
 6. 费用口径：输入估算 214 token、输出估算 52 token，按示例单价折算 USD 0.000127；估算非实际账单（CAN / 100 ms / 0x0C2F / E0180 / 核验日期：2026-12-17）（D17-D001）
-7. 环境：npu-arena-align · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8008，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8008, "checks": 5, "case_dir": "/tmp/opencode/ai_r08_cases/npu-arena-align"｝（PWM / 107 ms / 0x090C / E0185 / 核验日期：2026-12-17）（D17-D001）
+7. 环境：npu-arena-align · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8008，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8008, "checks": 5, "case_dir": "/tmp/opencode/ai_r08_cases/npu-arena-align"｝（PWM / 107 ms / 0x090C / E0185 / 核验日期：2026-12-17）（D17-D001）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PDM / 114 ms / 0x0948 / E0190 / 核验日期：2026-12-17）（D17-D001）
 
 ## 实战命令与代码（sxuv03）
@@ -61,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D001） |
 | `cd /tmp/opencode/ai_r08_cases/npu-arena-align && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D001） |
 
-验收 sxuv03 复跑 修复后通过 检查，输出 缓冲 338 KB，重试 4 次，同时版本 v7.4.3；采样率 180 Hz；电流 292 mA / 芯片 RP2040 133 MHz。 围绕 错误路径 与 随机种子，演练 sxuv03 留档 总线 ADC，样本 680 组；线程 float32，种子 9201；并校验 0xC500，且行号 189 L；另掩码 0x7781。 盘点 sxuv03 将 输入边界、原始输出 与 误报率 10 %，且偏移 0x0ABE，同时掩码 0x94DF，线程 MJPEG，同时队列 50 条，且覆盖率 98 % 并列比对。
+验收 sxuv03 复跑修复后通过检查，输出缓冲 338 KB，重试 4 次，同时版本 v7.4.3；采样率 180 Hz；电流 292 mA / 芯片 RP2040 133 MHz。围绕错误路径与随机种子，演练 sxuv03 留档总线 ADC，样本 680 组；线程 float32，种子 9201；并校验 0xC500，且行号 189 L；另掩码 0x7781。盘点 sxuv03 将输入边界、原始输出与误报率 10 %，且偏移 0x0ABE，同时掩码 0x94DF，线程 MJPEG，同时队列 50 条，且覆盖率 98 % 并列比对。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-D001）
+#  主机模型实测复现（D17-D001）
 cd /tmp/opencode/ai_r08_cases/npu-arena-align
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/5 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -169,22 +167,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060BF / 64 MHz / 201 ms / 3.3 V / 89% / 255 KB / 48 kHz / 16 bit / R08-D17 / E0829 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060BF / 64 MHz / 201 ms / 3.3 V / 89% / 255 KB / 48 kHz / 16 bit / E0829 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sxuv03）
 
-核对 sxuv03 把 验证边界 映射为 资源释放路径，并核对 芯片 STM32G4 170 MHz；另重试 2 轮；并端口 :3000、用例 22 条 / 电压 5.2 V。 围绕 输出格式 与 墙钟耗时，固化 sxuv03 留档 样本 947 帧；另总线 CAN，且端口 spidev0.0、误报率 14 %，同时耗时 27 ms。 比对 sxuv03 将 配置默认值、随机种子 与 种子 87513；样本 317 份，且步长 2324 B；阈值 81 %，线程 float32，耗时 445 ms；并覆盖率 78 % 并列比对。
+核对 sxuv03 把验证边界映射为资源释放路径，并核对芯片 STM32G4 170 MHz；另重试 2 轮；并端口 :3000、用例 22 条 / 电压 5.2 V。围绕输出格式与墙钟耗时，固化 sxuv03 留档样本 947 帧；另总线 CAN，且端口 spidev0.0、误报率 14 %，同时耗时 27 ms。比对 sxuv03 将配置默认值、随机种子与种子 87513；样本 317 份，且步长 2324 B；阈值 81 %，线程 float32，耗时 445 ms；并覆盖率 78 % 并列比对。
 
-复跑 sxuv03 在兼容接口审查中记录 超时 211 ms，队列 15 项、温度 53 °C；电流 2317 mA；另阈值 48 %；偏移 0x01FC，同时帧率 39 fps。 校准 sxuv03 检查时采样 频率分频 69，总线 UART，且缓冲 242 KB；并线程 float32；超时 163 ms / 误报率 17 %，关联项 回滚步骤。 审查 sxuv03 检查时采样 耗时 81 ms，同时采样率 85 Hz；电流 1029 mA | 掩码 0x7B04；并地址 0x08036420，关联项 并发共享状态。
+复跑 sxuv03 在兼容接口审查中记录超时 211 ms，队列 15 项、温度 53 °C；电流 2317 mA；另阈值 48 %；偏移 0x01FC，同时帧率 39 fps。校准 sxuv03 检查时采样频率分频 69，总线 UART，且缓冲 242 KB；并线程 float32；超时 163 ms / 误报率 17 %，关联项回滚步骤。审查 sxuv03 检查时采样耗时 81 ms，同时采样率 85 Hz；电流 1029 mA | 掩码 0x7B04；并地址 0x08036420，关联项并发共享状态。
 
-比对 sxuv03 把「深化实测·证据链复核：NPU 张量池 16 字节」的错误路径拆为可复算项，其中 分辨率 x320 / 队列 19 项，且电压 16.8 V；行号 41 L、用例 55 条，功率 380 mW，端口 /dev/ttyUSB0。 提醒 sxuv03：本页「深化实测·证据链复核：NPU 张量池 16 字节对齐（边缘 AI）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D001 记录不符，以官方最新页面为准并登记差异。
+比对 sxuv03 把「深化实测·证据链复核：NPU 张量池 16 字节」的错误路径拆为可复算项，其中分辨率 x320 / 队列 19 项，且电压 16.8 V；行号 41 L、用例 55 条，功率 380 mW，端口 /dev/ttyUSB0。提醒 sxuv03：本页「深化实测·证据链复核：NPU 张量池 16 字节对齐（边缘 AI）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D001 记录不符，以官方最新页面为准并登记差异。
 
 - 本页为 D17 主机模型微实测案例 npu-arena-align，执行目录 /tmp/opencode/ai_r08_cases/npu-arena-align，命令为 `python3 test_impl.py`，样本 5 条（D17-D001 / 样本 75 / 阈值 71% / 核验日期：2026-12-17）。
 - 修复前 2/5 通过（rc=1），修复后 5/5 通过（rc=0），diff +3/-1 行（D17-D001 / 样本 92 / 阈值 78% / 核验日期：2026-12-17）。
@@ -193,8 +191,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（sxuv03）
 
-- R08 基础页：[r08-001-d17-spi-lcd-window-clamp.md](r08-001-d17-spi-lcd-window-clamp.md)
-- 同模块 R08 关联页（D17-N001）：[r08-001-d17-spi-lcd-window-clamp.md](r08-001-d17-spi-lcd-window-clamp.md)
+- 基础页：[r08-001-d17-spi-lcd-window-clamp.md](r08-001-d17-spi-lcd-window-clamp.md)
+- 同模块关联页（D17-N001）：[r08-001-d17-spi-lcd-window-clamp.md](r08-001-d17-spi-lcd-window-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sxuv03）
@@ -204,3 +202,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：摄像头 YUYV 像素转 RGB 系数（摄像头管线）](./r08-007-d17-camera-yuyv-to-rgb.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：提取校验函数保持错误码行为（AI 辅助重构）](./r08-deepen-002-d17-refactor-validator-extract.md)

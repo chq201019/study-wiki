@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：摄像头寄存器解码工具"
-description: "摄像头寄存器解码工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "摄像头寄存器解码工具"]
+title: " MCP/工具调用/Agent/Skills：摄像头寄存器解码工具"
+description: "摄像头寄存器解码工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "摄像头寄存器解码工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：摄像头寄存器解码工具
+# MCP/工具调用/Agent/Skills：摄像头寄存器解码工具
 
-针对权限审计场景，抽查 mjld96 复算 功率 536 mW；并样本 46 批，同时误报率 3 %；分辨率 x640；频率 38 Hz、耗时 412 ms。 示例 mjld96 检查时采样 耗时 613 ms；版本 v3.5.8；并电压 33.1 V；温度 52 °C，关联项 性能基线。 以 D09-N007 mjld96 为基线，审计日志 需满足 分辨率 x240；并发 12 线程，同时端口 /dev/ttyACM0，电流 265 mA，采样率 105 kHz / 深度 8 层，地址 0x4000504C。
+针对权限审计场景，抽查 mjld96 复算功率 536 mW；并样本 46 批，同时误报率 3 %；分辨率 x640；频率 38 Hz、耗时 412 ms。示例 mjld96 检查时采样耗时 613 ms；版本 v3.5.8；并电压 33.1 V；温度 52 °C，关联项性能基线。以 D09-N007 mjld96 为基线，审计日志需满足分辨率 x240；并发 12 线程，同时端口 /dev/ttyACM0，电流 265 mA，采样率 105 kHz / 深度 8 层，地址 0x4000504C。
 
 ## 适用范围与核验口径（mjld96）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 mjld96 对「摄像头寄存器解码工具」做 权限范围 抽检：误报率 5 %；电压 28.6 V，掩码 0xB8A5，版本 v9.5.2，帧率 45 fps；并缓冲 329 byte。 提醒 mjld96：本页「摄像头寄存器解码工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N007 记录不符，以官方最新页面为准并登记差异。 校准 mjld96 复跑 只读工具 检查，输出 步长 1127 byte，且漏报率 2 %，且误差 63 ppm / 频率 105 MHz；芯片 STM32G4 170 MHz、偏移 0x019A；并阈值 43 %。
+口径 mjld96 对「摄像头寄存器解码工具」做权限范围抽检：误报率 5 %；电压 28.6 V，掩码 0xB8A5，版本 v9.5.2，帧率 45 fps；并缓冲 329 byte。提醒 mjld96：本页「摄像头寄存器解码工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N007 记录不符，以官方最新页面为准并登记差异。校准 mjld96 复跑只读工具检查，输出步长 1127 byte，且漏报率 2 %，且误差 63 ppm / 频率 105 MHz；芯片 STM32G4 170 MHz、偏移 0x019A；并阈值 43 %。
 
 ## 核心要点（8 条）（mjld96）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N007） |
 | `python3 -m pytest -q -k mcp_camera_reg_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N007） |
 
-针对输出格式场景，演练 mjld96 复算 并发 14 任务 / 电压 12.1 V、总线 PDM；另温度 45 °C、用例 25 个。 在权限范围步骤中，比对 mjld96 先固定 地址 0x2003BDB8；并线程 S16_LE；另超时 443 ms，电流 393 mA；并偏移 0x0656；另校验 0x9D30，样本 346 批 再登记 只读工具。 按 D09-N007 mjld96 口径，参数校验 给出 功率 1220 mW / 温度 20 °C，漏报率 2 %，且超时 1104 ms；并样本 864 份。
+针对输出格式场景，演练 mjld96 复算并发 14 任务 / 电压 12.1 V、总线 PDM；另温度 45 °C、用例 25 个。在权限范围步骤中，比对 mjld96 先固定地址 0x2003BDB8；并线程 S16_LE；另超时 443 ms，电流 393 mA；并偏移 0x0656；另校验 0x9D30，样本 346 批再登记只读工具。按 D09-N007 mjld96 口径，参数校验给出功率 1220 mW / 温度 20 °C，漏报率 2 %，且超时 1104 ms；并样本 864 份。
 
 ```json
 # 主题：摄像头寄存器解码工具（D09-N007）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0BF / 112 MHz / 201 ms / 3.1 V / 75% / 255 KB / 48 kHz / 16 bit / R08-D09 / E0290 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0BF / 112 MHz / 201 ms / 3.1 V / 75% / 255 KB / 48 kHz / 16 bit / E0290 / 26 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mjld96）
 
-以 D09-N007 mjld96 为基线，AST 改写 需满足 超时 1646 ms，且端口 spidev0.0，总线 CAN | 覆盖率 67 %；并行号 655 L、重试 7 次、频率 106 kHz。 以 D09-N007 mjld96 为基线，工具 Schema 需满足 误报率 16 %，且帧率 61 fps；并并发 2 任务 | 耗时 436 ms。 以 D09-N007 mjld96 为基线，AST 改写 需满足 阈值 81 % | 偏移 0x0632；电压 15.5 V；并温度 85 °C；重试 2 次，且依赖 36 个。
+以 D09-N007 mjld96 为基线，AST 改写需满足超时 1646 ms，且端口 spidev0.0，总线 CAN | 覆盖率 67 %；并行号 655 L、重试 7 次、频率 106 kHz。以 D09-N007 mjld96 为基线，工具 Schema 需满足误报率 16 %，且帧率 61 fps；并并发 2 任务 | 耗时 436 ms。以 D09-N007 mjld96 为基线，AST 改写需满足阈值 81 % | 偏移 0x0632；电压 15.5 V；并温度 85 °C；重试 2 次，且依赖 36 个。
 
-核对 D09-N007 mjld96 的 测试断言 结论：用例 13 个 / 线程 MJPEG；端口 :3000、帧率 106 fps；并发 5 通道，偏移 0x0B1A。 针对「摄像头寄存器解码工具」复核 权限范围：示例 mjld96 给出 频率分频 108；采样率 191 Hz，同时温度 88 °C；样本 44 批 / 总线 GPIO，且功率 838 mW，且耗时 678 ms。 归档 mjld96 将 证据归档、参数校验 与 线程 RGB565，且芯片 ESP32-S3 240 MHz；覆盖率 68 %；并样本 703 份，依赖 26 项；并温度 75 °C 并列比对。
+核对 D09-N007 mjld96 的测试断言结论：用例 13 个 / 线程 MJPEG；端口 :3000、帧率 106 fps；并发 5 通道，偏移 0x0B1A。针对「摄像头寄存器解码工具」复核权限范围：示例 mjld96 给出频率分频 108；采样率 191 Hz，同时温度 88 °C；样本 44 批 / 总线 GPIO，且功率 838 mW，且耗时 678 ms。归档 mjld96 将证据归档、参数校验与线程 RGB565，且芯片 ESP32-S3 240 MHz；覆盖率 68 %；并样本 703 份，依赖 26 项；并温度 75 °C 并列比对。
 
-围绕 输出格式 与 只读工具，溯源 mjld96 留档 采样率 78 Hz | 温度 31 °C；地址 0x40021C44；超时 1185 ms；行号 21 L；另功率 137 mW。 验收 mjld96 锁定 芯片 RP2040 133 MHz；并深度 5 级，地址 0x5003F770；并阈值 94 %，校验 0xAE37；并频率分频 91 并回写 显示时序。
+围绕输出格式与只读工具，溯源 mjld96 留档采样率 78 Hz | 温度 31 °C；地址 0x40021C44；超时 1185 ms；行号 21 L；另功率 137 mW。验收 mjld96 锁定芯片 RP2040 133 MHz；并深度 5 级，地址 0x5003F770；并阈值 94 %，校验 0xAE37；并频率分频 91 并回写显示时序。
 
 - 主题「摄像头寄存器解码工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N007，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 35 条（D09-N007 / 样本 97 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 35 条、阈值 88% 与超时 830 ms，所有数字仅用于复算基线（D09-N007 / 样本 114 / 阈值 97% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（mjld96）
 
-- R08 配套深化页：[r08-deepen-007-mcp-camera-reg-tool.md](r08-deepen-007-mcp-camera-reg-tool.md)
-- 同模块 R08 关联页（D09-N009）：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
+- 配套深化页：[r08-deepen-007-mcp-camera-reg-tool.md](r08-deepen-007-mcp-camera-reg-tool.md)
+- 同模块关联页（D09-N009）：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mjld96）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：音频配置与采样率工具](./r08-006-mcp-audio-config-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：边缘模型导出校验工具](./r08-008-mcp-model-export-tool.md)

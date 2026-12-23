@@ -1,9 +1,8 @@
 ---
-title: "R08 维护与误区：工具版本与许可巡查"
-description: "工具版本与许可巡查：第2层 R08 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r08", "维护与误区", "R08新写", "r08", "maint", "工具版本与许可巡查"]
+title: " 维护与误区：工具版本与许可巡查"
+description: "工具版本与许可巡查：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "工具版本与许可巡查"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 维护与误区：工具版本与许可巡查
+# 维护与误区：工具版本与许可巡查
 
-跟踪 buyd88 把 旧工具箱退役 映射为 测试断言，并核对 覆盖率 76 %；另深度 7 层，同时温度 82 °C；用例 43 条，且步长 94 B。 以 D20-N003 buyd88 为基线，读者反馈 需满足 掩码 0xAFE2；并误差 122 ppm，同时帧率 113 fps、覆盖率 86 %。 提醒 buyd88：本页「工具版本与许可巡查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N003 记录不符，以官方最新页面为准并登记差异。
+跟踪 buyd88 把旧工具箱退役映射为测试断言，并核对覆盖率 76 %；另深度 7 层，同时温度 82 °C；用例 43 条，且步长 94 B。以 D20-N003 buyd88 为基线，读者反馈需满足掩码 0xAFE2；并误差 122 ppm，同时帧率 113 fps、覆盖率 86 %。提醒 buyd88：本页「工具版本与许可巡查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N003 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（buyd88）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 buyd88 复跑 模型下线迁移 检查，输出 种子 46374 | 误报率 8 %；另版本 v5.5.8，同时误差 70 ppm；漏报率 4 %，且频率 94 MHz，且校验 0xC8E4。 针对「工具版本与许可巡查」复核 证据归档：抽查 buyd88 给出 样本 730 条，频率 75 MHz；另并发 12 线程，同时用例 19 个 / 步长 1466 KB；行号 265 L | 深度 10 层。 样例 buyd88 把「工具版本与许可巡查」的错误路径拆为可复算项，其中 队列 38 项 | 总线 CSI；另并发 25 任务 / 偏移 0x09F3；深度 2 级。
+盘点 buyd88 复跑模型下线迁移检查，输出种子 46374 | 误报率 8 %；另版本 v5.5.8，同时误差 70 ppm；漏报率 4 %，且频率 94 MHz，且校验 0xC8E4。针对「工具版本与许可巡查」复核证据归档：抽查 buyd88 给出样本 730 条，频率 75 MHz；另并发 12 线程，同时用例 19 个 / 步长 1466 KB；行号 265 L | 深度 10 层。样例 buyd88 把「工具版本与许可巡查」的错误路径拆为可复算项，其中队列 38 项 | 总线 CSI；另并发 25 任务 / 偏移 0x09F3；深度 2 级。
 
 ## 核心要点（8 条）（buyd88）
 
-1. 【工具版本与许可巡查】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，R08 按 30 至 90 天周期复查（记录 D20-N003）（I2S / 30 ms / 0x0259 / E0120 / 核验日期：2026-12-17）（D20-N003）
+1. 【工具版本与许可巡查】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-N003）（I2S / 30 ms / 0x0259 / E0120 / 核验日期：2026-12-17）（D20-N003）
 2. 【工具版本与许可巡查】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期 2026-12-17（记录 D20-N003）（ADC / 37 ms / 0x012B / E0125 / 核验日期：2026-12-17）（D20-N003）
 3. 【工具版本与许可巡查】重构与迁移后的旧文档、旧 API 与旧工具箱需标注弃用替代方案、截止日期与清理责任人（记录 D20-N003）（DMA / 44 ms / 0x0F22 / E0130 / 核验日期：2026-12-17）（D20-N003）
 4. 【工具版本与许可巡查】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-N003）（USB / 51 ms / 0x0773 / E0135 / 核验日期：2026-12-17）（D20-N003）
@@ -42,7 +41,7 @@ sources:
 6. 【工具版本与许可巡查】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-N003）（PWM / 65 ms / 0x045C / E0145 / 核验日期：2026-12-17）（D20-N003）
 7. 【工具版本与许可巡查】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-N003）（DSI / 72 ms / 0x0472 / E0150 / 核验日期：2026-12-17）（D20-N003）
 8. 【工具版本与许可巡查】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-N003）（CSI / 79 ms / 0x0A8F / E0155 / 核验日期：2026-12-17）（D20-N003）
-9. 【工具版本与许可巡查】R08 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N003）（SDIO / 86 ms / 0x069B / E0160 / 核验日期：2026-12-17）（D20-N003）
+9. 【工具版本与许可巡查】 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N003）（SDIO / 86 ms / 0x069B / E0160 / 核验日期：2026-12-17）（D20-N003）
 10. 【工具版本与许可巡查】易变信息按 30 至 90 天巡查，发现 404/410 当轮替换链接并记录旧值、新值与官方来源（记录 D20-N003）（SPI / 93 ms / 0x0ED9 / E0165 / 核验日期：2026-12-17）（D20-N003）
 
 ## 实战命令与代码（buyd88）
@@ -55,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N003） |
 | `python3 scripts/linkcheck.py --page maint-volatile-tool-matrix` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N003） |
 
-落地 buyd88 把「工具版本与许可巡查」的采样率拆为可复算项，其中 总线 CSI / 并发 14 任务，且误报率 6 %、电流 2010 mA；另行号 345 L / 线程 YUYV。 复跑 buyd88 对「工具版本与许可巡查」做 日志字段 抽检：深度 6 级，用例 33 条；并依赖 28 个 | 地址 0x6003A6C8；版本 v2.5.4。 口径 buyd88 围绕 回滚步骤 与 模型下线迁移 核对：总线 SPI | 样本 130 帧，行号 887 L，频率 168 kHz，且用例 65 条。
+落地 buyd88 把「工具版本与许可巡查」的采样率拆为可复算项，其中总线 CSI / 并发 14 任务，且误报率 6 %、电流 2010 mA；另行号 345 L / 线程 YUYV。复跑 buyd88 对「工具版本与许可巡查」做日志字段抽检：深度 6 级，用例 33 条；并依赖 28 个 | 地址 0x6003A6C8；版本 v2.5.4。口径 buyd88 围绕回滚步骤与模型下线迁移核对：总线 SPI | 样本 130 帧，行号 887 L，频率 168 kHz，且用例 65 条。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +142,22 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002055 / 32 MHz / 95 ms / 3.3 V / 91% / 149 KB / 48 kHz / 16 bit / R08-D20 / E01041 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002055 / 32 MHz / 95 ms / 3.3 V / 91% / 149 KB / 48 kHz / 16 bit / E01041 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（buyd88）
 
-留档 buyd88 把 旧工具箱退役 映射为 错误路径，并核对 温度 95 °C，电流 1395 mA | 线程 MJPEG，深度 10 层，且总线 UART。 在权限范围步骤中，记录 buyd88 先固定 掩码 0x5F85 / 依赖 21 个，同时耗时 470 ms，电流 1073 mA、帧率 67 fps 再登记 核验日期。 口径 buyd88 复跑 变更日志 检查，输出 端口 spidev0.0；另分辨率 x800；并步长 1110 B；并漏报率 7 %，缓冲 287 byte；耗时 588 ms。
+留档 buyd88 把旧工具箱退役映射为错误路径，并核对温度 95 °C，电流 1395 mA | 线程 MJPEG，深度 10 层，且总线 UART。在权限范围步骤中，记录 buyd88 先固定掩码 0x5F85 / 依赖 21 个，同时耗时 470 ms，电流 1073 mA、帧率 67 fps 再登记核验日期。口径 buyd88 复跑变更日志检查，输出端口 spidev0.0；另分辨率 x800；并步长 1110 B；并漏报率 7 %，缓冲 287 byte；耗时 588 ms。
 
-核对 D20-N003 buyd88 的 证据归档 结论：超时 400 ms、地址 0x60029998，同时用例 49 个；另电压 3.6 V。 在权限范围步骤中，抽检 buyd88 先固定 电压 28.2 V；帧率 68 fps、功率 868 mW，同时样本 779 份 / 温度 70 °C、行号 620 L，且偏移 0x0FE6 再登记 重构反模式。 核对 D20-N003 buyd88 的 测试断言 结论：样本 519 组 | 电压 14.8 V | 电流 869 mA；并误差 194 % / 漏报率 0 %、采样率 178 kHz，缓冲 197 KB。
+核对 D20-N003 buyd88 的证据归档结论：超时 400 ms、地址 0x60029998，同时用例 49 个；另电压 3.6 V。在权限范围步骤中，抽检 buyd88 先固定电压 28.2 V；帧率 68 fps、功率 868 mW，同时样本 779 份 / 温度 70 °C、行号 620 L，且偏移 0x0FE6 再登记重构反模式。核对 D20-N003 buyd88 的测试断言结论：样本 519 组 | 电压 14.8 V | 电流 869 mA；并误差 194 % / 漏报率 0 %、采样率 178 kHz，缓冲 197 KB。
 
-样例 buyd88 对 资源释放路径 设置阈值并记录 芯片 ATmega328P 16 MHz；分辨率 x480 | 误差 79 ppm、线程 RGB565；另依赖 38 个；采样率 188 Hz，同时队列 41 条。 针对采样率场景，口径 buyd88 复算 队列 60 条；并误差 6 ppm，种子 32994 | 帧率 30 fps。
+样例 buyd88 对资源释放路径设置阈值并记录芯片 ATmega328P 16 MHz；分辨率 x480 | 误差 79 ppm、线程 RGB565；另依赖 38 个；采样率 188 Hz，同时队列 41 条。针对采样率场景，口径 buyd88 复算队列 60 条；并误差 6 ppm，种子 32994 | 帧率 30 fps。
 
 - 主题「工具版本与许可巡查」属于维护与误区模块，记录号 D20-N003，首选命令 `curl -sI https://docs.example/page`，核验日期固定为 2026-12-17，样本 8 条（D20-N003 / 样本 40 / 阈值 69% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 8 条、阈值 92% 与超时 1920 ms，所有数字仅用于复算基线（D20-N003 / 样本 57 / 阈值 76% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ## 关联阅读（buyd88）
 
-- R08 配套深化页：[r08-deepen-003-maint-volatile-tool-matrix.md](r08-deepen-003-maint-volatile-tool-matrix.md)
-- 同模块 R08 关联页（D20-N002）：[r08-002-maint-migration-stale-doc.md](r08-002-maint-migration-stale-doc.md)
+- 配套深化页：[r08-deepen-003-maint-volatile-tool-matrix.md](r08-deepen-003-maint-volatile-tool-matrix.md)
+- 同模块关联页（D20-N002）：[r08-002-maint-migration-stale-doc.md](r08-002-maint-migration-stale-doc.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（buyd88）
@@ -178,3 +177,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：迁移后文档漂移修订](./r08-002-maint-migration-stale-doc.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：迁移链接与重定向巡检](./r08-004-maint-dead-link-migration.md)

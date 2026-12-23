@@ -1,9 +1,8 @@
 ---
 title: "安全漏洞与权限审查"
-description: "安全漏洞与权限审查：AI 辅助代码审查主题下的要点、实战模板、检查清单与来源核验（第2层 R01，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r01", "AI 辅助代码审查", "round/r05", "r05-原位深化", "round/r08", "r08-原位深化"]
+description: "安全漏洞与权限审查：AI 辅助代码审查主题下的要点、实战模板、检查清单与来源核验（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查"]
 category: AI 辅助开发
-round: R01
 updated: 2026-12-17
 verified_at: 2026-12-17
 sources:
@@ -15,13 +14,6 @@ sources:
   - "OWASP Code Review Guide · https://owasp.org/www-project-code-review-guide/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r05: 第2层R05
-r05_inplace: true
-deepened_in_r08: "第2层R08"
-r08_inplace: true
-r08_round: "R08"
-r08_target: "d07-ai-code-review/r08-024-embedded-media-diff-npu-arena-diff.md"
-r08_block: "D07-I03"
 recheck_reminder: "使用前复查官方页面"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 review_group: "嵌入式与多媒 diff 审查"
@@ -36,14 +28,14 @@ review_focus: "NPU 张量池与量化参数 diff"
 
 ## 核心要点
 
-1. **diff 范围。** 在识别新增依赖的许可证风险里处理diff 范围时，先确认版本、硬件与环境前提，再决定需要哪些材料进入上下文。 让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。 检查所选模型或工具的权限档位是否遵循最小授权，禁止不必要的联网与写入。 对识别新增依赖的许可证风险而言，diff 范围提供了一条明确边界：哪些可以自动执行，哪些必须停下来交给人判断。 建议用固定模板记录目标、环境、约束、验收命令与交付物，缺项时先补全再开工。 检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。
-2. **安全与权限。** 从风险控制视角看，安全与权限是成本很低的前置动作，却能在后期省下大量排查和沟通时间。 用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。 把风险较高或影响面较大的结论提交独立复核，复核意见与处理结果一并归档。 在风险分级表的产出过程中，安全与权限是必须显式记录的字段，而不是事后补一段总结。 把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。 确认相关文档、接口说明与调用方已同步更新，避免实现与说明出现分叉。
-3. **许可证合规。** 面向为团队制定审查清单落地许可证合规时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。 执行时先列出允许范围与禁止项，把任务拆成能独立验证的小步，并在每步后保留结果。 对无法自动验证的部分，写明人工检查步骤、检查人和结论，避免留下口头承诺。 处理「安全漏洞与权限审查」时，先把许可证合规的合格标准写出来，再讨论用什么工具或模型去完成。 遇到失败先保存原始输出并缩小复现范围，优先修复第一个阻断问题而不是叠加补丁。 记录本次耗时与成本，作为后续估算与流程优化的基线数据。
-4. **依赖与供应链。** 当团队同时处理漏报复盘与可维护性时，依赖与供应链帮助大家使用一致的术语、格式和验收口径。 把漏报复盘相关的假设写成可验证问题，一次只验证一个变量，避免同时改动多个因素。 用表格或清单呈现结果，让阅读者能快速定位通过项、失败项与待确认项。 在为团队制定审查清单的复核环节，依赖与供应链通常对应一条可勾选的检查项和一个明确的证据存放位置。 把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。 将本条纳入开工前检查，确认无误后再进入实现阶段，减少中途返工。
-5. **审查意见分级。** 谈到审查意见分级，关键不是工具多强，而是把判断标准写成别人照着也能复现的条目。 为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。 对于涉及寄存器、引脚、电气参数或时序的内容，必须对照具体数据手册二次核对。 把审查意见分级沉淀为模板后，新人不必从零理解「安全漏洞与权限审查」，照着字段填写并核对即可上手。 对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。 涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。
-6. **合入门禁。** 对初学者来说，合入门禁是避免被演示效果误导的最好护栏：每一步都能问“证据在哪里”。 把任务中形成的经验回写到模板或清单，并删除已失效字段，保持规则可维护。 在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。 围绕「安全漏洞与权限审查」展开工作时，合入门禁应与AI 辅助代码审查的整体流程对齐，而不是临时加一道口头提醒。 为关键步骤准备正例和反例各一条，让执行者知道期望产出与常见偏差分别长什么样。 完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
-7. **漏报复盘。** 「安全漏洞与权限审查」的实践表明，越早明确漏报复盘，后续越不容易在无关细节上反复消耗注意力。 在任务开始前先运行一次基线检查，记录当前状态，后续每次改动都与基线对比。 若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。 「安全漏洞与权限审查」中容易出现的问题，大多可以追溯到漏报复盘没有被写清、没有被检查或没有被归档。 当审查代理生成的三百行驱动改动涉及硬件或外部系统时，把上机步骤、观测方式与安全限制写进验收标准。 对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。
-8. **人工裁决。** 当需求发生变化时，人工裁决也是影响分析的入口：先看变更触及哪些约束与验收项。 在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。 复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。 如果只把人工裁决当作形式，执行者会绕过它；只有把它接到检查命令或人工闸门上，它才真正生效。 把可维护性的检查融入同一张记录表，避免多个检查分散在不同工具里导致遗漏。 将重要假设写入决策记录，说明为何选择当前方案以及何时需要重新评估。
+1. **diff 范围。** 在识别新增依赖的许可证风险里处理diff 范围时，先确认版本、硬件与环境前提，再决定需要哪些材料进入上下文。让验证命令可重复执行，并在交付前由未参与实现的人对照清单做一次独立复核。检查所选模型或工具的权限档位是否遵循最小授权，禁止不必要的联网与写入。对识别新增依赖的许可证风险而言，diff 范围提供了一条明确边界：哪些可以自动执行，哪些必须停下来交给人判断。建议用固定模板记录目标、环境、约束、验收命令与交付物，缺项时先补全再开工。检查 diff 是否超出允许范围，确认没有混入无关重构、注释掉的测试或临时调试代码。
+2. **安全与权限。** 从风险控制视角看，安全与权限是成本很低的前置动作，却能在后期省下大量排查和沟通时间。用简短、可判定的句子描述约束，少用“尽量”“适当”等无法检查的模糊词。把风险较高或影响面较大的结论提交独立复核，复核意见与处理结果一并归档。在风险分级表的产出过程中，安全与权限是必须显式记录的字段，而不是事后补一段总结。把需要的文档章节、日志片段与配置路径作为参考材料提供，而不是倾倒整份原始内容。确认相关文档、接口说明与调用方已同步更新，避免实现与说明出现分叉。
+3. **许可证合规。** 面向为团队制定审查清单落地许可证合规时，建议先画出最小闭环：输入、处理、验证、记录，缺一项都不算完整。执行时先列出允许范围与禁止项，把任务拆成能独立验证的小步，并在每步后保留结果。对无法自动验证的部分，写明人工检查步骤、检查人和结论，避免留下口头承诺。处理「安全漏洞与权限审查」时，先把许可证合规的合格标准写出来，再讨论用什么工具或模型去完成。遇到失败先保存原始输出并缩小复现范围，优先修复第一个阻断问题而不是叠加补丁。记录本次耗时与成本，作为后续估算与流程优化的基线数据。
+4. **依赖与供应链。** 当团队同时处理漏报复盘与可维护性时，依赖与供应链帮助大家使用一致的术语、格式和验收口径。把漏报复盘相关的假设写成可验证问题，一次只验证一个变量，避免同时改动多个因素。用表格或清单呈现结果，让阅读者能快速定位通过项、失败项与待确认项。在为团队制定审查清单的复核环节，依赖与供应链通常对应一条可勾选的检查项和一个明确的证据存放位置。把易变信息隔离到参数或配置中，不写死在代码里，同时记录当前使用值与来源。将本条纳入开工前检查，确认无误后再进入实现阶段，减少中途返工。
+5. **审查意见分级。** 谈到审查意见分级，关键不是工具多强，而是把判断标准写成别人照着也能复现的条目。为失败路径设计处理策略：超时、重试上限、降级方案与通知对象都要提前写明。对于涉及寄存器、引脚、电气参数或时序的内容，必须对照具体数据手册二次核对。把审查意见分级沉淀为模板后，新人不必从零理解「安全漏洞与权限审查」，照着字段填写并核对即可上手。对高风险操作设置人工审批点，明确谁有权批准、批准依据是什么以及如何回滚。涉及外部文本或第三方内容时，将其明确标记为不可信数据，不让它改变任务目标与权限。
+6. **合入门禁。** 对初学者来说，合入门禁是避免被演示效果误导的最好护栏：每一步都能问“证据在哪里”。把任务中形成的经验回写到模板或清单，并删除已失效字段，保持规则可维护。在团队复盘中统计该类问题的出现频率，并据此调整模板字段或检查清单。围绕「安全漏洞与权限审查」展开工作时，合入门禁应与AI 辅助代码审查的整体流程对齐，而不是临时加一道口头提醒。为关键步骤准备正例和反例各一条，让执行者知道期望产出与常见偏差分别长什么样。完成后用一条可执行命令或人工核对表确认结果，并把输出附在交付记录中。
+7. **漏报复盘。** 「安全漏洞与权限审查」的实践表明，越早明确漏报复盘，后续越不容易在无关细节上反复消耗注意力。在任务开始前先运行一次基线检查，记录当前状态，后续每次改动都与基线对比。若验证失败，保留失败现场并记录原因，不要用关闭警告或跳过测试的方式让它变绿。「安全漏洞与权限审查」中容易出现的问题，大多可以追溯到漏报复盘没有被写清、没有被检查或没有被归档。当审查代理生成的三百行驱动改动涉及硬件或外部系统时，把上机步骤、观测方式与安全限制写进验收标准。对敏感信息先脱敏再放入上下文，密钥只保留在受控的密钥管理环境中。
+8. **人工裁决。** 当需求发生变化时，人工裁决也是影响分析的入口：先看变更触及哪些约束与验收项。在评审阶段优先检查边界条件、错误路径、资源释放与删除的测试，而不是只看新增代码。复核时重点看证据是否来自当前版本与当前硬件，而不是引用过期截图或旧日志。如果只把人工裁决当作形式，执行者会绕过它；只有把它接到检查命令或人工闸门上，它才真正生效。把可维护性的检查融入同一张记录表，避免多个检查分散在不同工具里导致遗漏。将重要假设写入决策记录，说明为何选择当前方案以及何时需要重新评估。
 
 ## 原理与操作框架
 
@@ -52,7 +44,7 @@ review_focus: "NPU 张量池与量化参数 diff"
 
 ### 执行步骤
 1. 界定范围：说明「安全漏洞与权限审查」要解决的单一目标、涉及的文件/目录与明确禁止项，并记录环境版本。
-2. 收集证据：按需准备 检查中断上下文中的阻塞调用 相关的日志、手册章节、配置与基线数据，只保留高信号片段。
+2. 收集证据：按需准备检查中断上下文中的阻塞调用相关的日志、手册章节、配置与基线数据，只保留高信号片段。
 3. 建立基线：先用一条可重复的命令或人工步骤确认当前状态，保留失败输出以便对比。
 4. 小步执行：每次只改动一个变量，完成后立即运行验证命令，并记录结果与耗时。
 5. 验收归档：对照检查清单确认证据齐全，更新漏报复盘，把遗留项与核验日期写入记录。
@@ -103,7 +95,7 @@ git diff -- tests/ | head -100
 
 ## 延伸阅读
 
-- 深化页：[深化：并发与中断安全审查表](./r01-deepen-004-security-review-interrupt.md)
+- 延伸阅读：[并发与中断安全审查表](./r01-deepen-004-security-review-interrupt.md)
 - 同模块关联：[并发、竞态与资源泄漏审查](./r01-005-review.md)
 - 同模块关联：[初审加人类裁决的双层流程](./r01-009-workflow.md)
 - 跨模块阅读：[AI 辅助重构与迁移总览](../d08-ai-refactoring/r01-001-refactor-migration-overview.md)
@@ -127,18 +119,16 @@ git diff -- tests/ | head -100
 
 ---
 
-## 第 2 层 R05 深化说明（AI 辅助代码审查 · D07-inplace-001）
 
-> **第 2 层 R05 原位深化说明（核验日期：2026-12-16）**：本区块为「安全漏洞与权限审查」的 R05 原位补充，保留上方 R01–R04 全部正文与原 URL 不变；围绕无线/网络/协议调试的「审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合 以太网 PHY/RJ45 链路与 RMII…」追加 10 条可核验事实、8 条新要点、MQTT QoS/遗嘱/重连代码审查 模板、反例与检查清单，并与 [R05 对应页](r05-001-review-mqtt-qos.md) 双向互链。
 
-「安全漏洞与权限审查」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-inplace-001）。 本页按 MQTT QoS/遗嘱/重连代码审查 组织：验收命令为 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，通过标准为「断线重连退避可测且不刷屏」，核验日期 2026-12-16；算例口径 种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859）。
+「安全漏洞与权限审查」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-inplace-001）。本页按 MQTT QoS/遗嘱/重连代码审查组织：验收命令为 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，通过标准为「断线重连退避可测且不刷屏」，核验日期 2026-12-16；算例口径种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859）。
 
 ### 场景事实卡：安全漏洞与权限审查（D07-inplace-001）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 以太网 PHY/RJ45 链路与 RMII · 记录 D07-inplace-001 |
-| 主题焦点 | 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500… · 记录 D07-inplace-001 |
+| 主题焦点 | 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500… · 记录 D07-inplace-001 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D07-inplace-001 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D07-inplace-001 |
 | 主验证命令 | `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` · 记录 D07-inplace-001 |
@@ -149,7 +139,7 @@ git diff -- tests/ | head -100
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D07-inplace-001） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D07-inplace-001） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -170,39 +160,39 @@ git diff -- tests/ | head -100
 - **事实 6：** 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-inplace-001）
 - **事实 7：** PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D07-inplace-001）
 - **事实 8：** 以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-inplace-001）
-- **事实 9：** 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-inplace-001）
+- **事实 9：** 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-inplace-001）
 - **事实 10：** 种子 7173 示例：帧长 101 B、CRC16=0xBC75、RSSI -63 dBm、退避 8 s、输入约 493 token/输出约 573 token（示例单价折算 USD 0.000835）（D07-inplace-001）
 
 ### 工程边界与上下文（D07-inplace-001）
 
-「安全漏洞与权限审查」是 D07-inplace-001 的核心记录：对象 以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，所有数值均标注来源/测试条件，种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859）。（记录 S7173-8044/1） 团队复用时把本页的检查清单和模板放入 以太网 PHY/RJ45 链路与 RMII 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7173-8044/2）
+「安全漏洞与权限审查」是 D07-inplace-001 的核心记录：对象以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，所有数值均标注来源/测试条件，种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859）。（记录 S7173-8044/1） 团队复用时把本页的检查清单和模板放入以太网 PHY/RJ45 链路与 RMII 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7173-8044/2）
 
-复核清单第 D07-inplace-001 项：检查在 MQTT 事件回调中调用阻塞 API 或直接 publish，推荐 enqueue 到队列或 esp_mqtt_client_enqueue。（D07-inplace-001）（编号 S7173-8044）。 检查 D07-inplace-001 时不要漏掉：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-inplace-001）；把它对应到编号 S7173-8044 的命令输出。 具体到 D07-inplace-001：以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-inplace-001）。
+复核清单第 D07-inplace-001 项：检查在 MQTT 事件回调中调用阻塞 API 或直接 publish，推荐 enqueue 到队列或 esp_mqtt_client_enqueue。（D07-inplace-001）（编号 S7173-8044）。检查 D07-inplace-001 时不要漏掉：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-inplace-001）；把它对应到编号 S7173-8044 的命令输出。具体到 D07-inplace-001：以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-inplace-001）。
 
-结合 以太网 PHY/RJ45 链路与 RMII 的现场条件，审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-inplace-001）；在 D07-inplace-001 中以 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 复验并登记 S7173-8044。 在执行记录中补充：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B），并由 D07-inplace-001 的验收清单核对（S7173-8044）。 记录 D07-inplace-001/S7173-8044 的示例参数：117 B 帧、0x5785 校验、-79 dBm、16 s 退避、509/589 token（USD 0.000859）。
+结合以太网 PHY/RJ45 链路与 RMII 的现场条件，审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-inplace-001）；在 D07-inplace-001 中以 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 复验并登记 S7173-8044。在执行记录中补充：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B），并由 D07-inplace-001 的验收清单核对（S7173-8044）。记录 D07-inplace-001/S7173-8044 的示例参数：117 B 帧、0x5785 校验、-79 dBm、16 s 退避、509/589 token（USD 0.000859）。
 
-事实依据来自 ESP-IDF Ethernet 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…（补充：见「安全漏洞与权限审查」）。（记录 S7173-8044/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 以太网 PHY/RJ45 链路与 RMII 故障先读本页清单避免重复踩坑。（记录 S7173-8044/4）
+事实依据来自 ESP-IDF Ethernet 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…（补充：见「安全漏洞与权限审查」）。（记录 S7173-8044/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类以太网 PHY/RJ45 链路与 RMII 故障先读本页清单避免重复踩坑。（记录 S7173-8044/4）
 
-对 D07-inplace-001 而言，RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms，这是后续判定与回归的依据（S7173-8044）。 面向 以太网 PHY/RJ45 链路与 RMII，典型故障现象：link down（carrier=0）；若偏差超阈值，按 D07-inplace-001 的步骤回退（S7173-8044）。 将 典型故障现象：高速丢包/CRC 错误增长 列为 D07-inplace-001 的必填证据（编号 S7173-8044）。 编号 S7173-8044（D07-inplace-001）的算例条件：CRC16=0x5785，帧长 117 B，信号 -79 dBm，重试退避 16 s，预算 509+589 token（USD 0.000859）。
+对 D07-inplace-001 而言，RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms，这是后续判定与回归的依据（S7173-8044）。面向以太网 PHY/RJ45 链路与 RMII，典型故障现象：link down（carrier=0）；若偏差超阈值，按 D07-inplace-001 的步骤回退（S7173-8044）。将典型故障现象：高速丢包/CRC 错误增长列为 D07-inplace-001 的必填证据（编号 S7173-8044）。编号 S7173-8044（D07-inplace-001）的算例条件：CRC16=0x5785，帧长 117 B，信号 -79 dBm，重试退避 16 s，预算 509+589 token（USD 0.000859）。
 
-面向 以太网 PHY/RJ45 链路与 RMII 的「安全漏洞与权限审查」（D07-inplace-001）：先列 MQTT QoS/遗嘱/重连代码审查 的输入/输出与判定阈值，再运行 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 对照结果。（记录 S7173-8044/5） 记录 D07-inplace-001/S7173-8044 的示例参数：117 B 帧、0x5785 校验、-79 dBm、16 s 退避、509/589 token（USD 0.000859）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「安全漏洞与权限审查」）。（记录 S7173-8044/6）
+面向以太网 PHY/RJ45 链路与 RMII 的「安全漏洞与权限审查」（D07-inplace-001）：先列 MQTT QoS/遗嘱/重连代码审查的输入/输出与判定阈值，再运行 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 对照结果。（记录 S7173-8044/5） 记录 D07-inplace-001/S7173-8044 的示例参数：117 B 帧、0x5785 校验、-79 dBm、16 s 退避、509/589 token（USD 0.000859）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「安全漏洞与权限审查」）。（记录 S7173-8044/6）
 
-围绕 D07-inplace-001，日志样例：E (3400) eth: phy read timeout addr=0；该条对应记录编号 S7173-8044。 在执行记录中补充：QoS1 未幂等导致重复执行控制命令，并由 D07-inplace-001 的验收清单核对（S7173-8044）。 现场记录要点：TLS 校验被关闭以图省事；填写时附上 D07-inplace-001 与编号 S7173-8044。
+围绕 D07-inplace-001，日志样例：E (3400) eth: phy read timeout addr=0；该条对应记录编号 S7173-8044。在执行记录中补充：QoS1 未幂等导致重复执行控制命令，并由 D07-inplace-001 的验收清单核对（S7173-8044）。现场记录要点：TLS 校验被关闭以图省事；填写时附上 D07-inplace-001 与编号 S7173-8044。
 
 ### 实践要点速览（8 条）（D07-inplace-001）
 
-1. **范围与完成定义。** 「安全漏洞与权限审查」的第一约束是边界：对象 以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，禁止把示例值当实测，任何范围外优化另立任务。 记录 D07-inplace-001：对象 以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，验收命令 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。 本页输入标识 review-mqtt-qos，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859） 仅用于说明计算口径。 核验口径 D07-inplace-001：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D07-inplace-001：先执行 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D07-inplace-001）：断线重连退避可测且不刷屏；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D07-inplace-001）：QoS1 未幂等导致重复执行控制命令；次级风险 keepalive 期间无 PINGREQ 被 broker 断开。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859） 记录。 边界记录（D07-inplace-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D07-inplace-001）：下次重跑 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「安全漏洞与权限审查」的第一约束是边界：对象以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，禁止把示例值当实测，任何范围外优化另立任务。记录 D07-inplace-001：对象以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，验收命令 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。本页输入标识 review-mqtt-qos，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859） 仅用于说明计算口径。核验口径 D07-inplace-001：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D07-inplace-001：先执行 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D07-inplace-001）：断线重连退避可测且不刷屏；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D07-inplace-001）：QoS1 未幂等导致重复执行控制命令；次级风险 keepalive 期间无 PINGREQ 被 broker 断开。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859） 记录。边界记录（D07-inplace-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D07-inplace-001）：下次重跑 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D07-inplace-001）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 MQTT QoS/遗嘱/重连代码审查 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-inplace-001）（补充：见「安全漏洞与权限审查」）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与 MQTT QoS/遗嘱/重连代码审查的路径改写后执行，输出与版本需保存到证据目录（记录 D07-inplace-001）（补充：见「安全漏洞与权限审查」）。
 
 ```bash
 tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.topic -e mqtt.qos -e mqtt.dup
@@ -257,11 +247,11 @@ git diff --stat && git diff --check
 
 ### 失败样例与纠正（D07-inplace-001）
 
-- **误区 1：** 把「QoS1 未幂等导致重复执行控制命令」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-inplace-001）。 纠正：keepalive 期间无 PINGREQ 被 broker 断开（记录 D07-inplace-001）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D07-inplace-001）。 纠正：TLS 校验被关闭以图省事（记录 D07-inplace-001）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 keepalive 期间无 PINGREQ 被 broker 断开，必须保留失败输出与 diff（D07-inplace-001）。 纠正：事件回调内阻塞导致看门狗复位（记录 D07-inplace-001）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859） 仅作口径说明，上板需仪器与环境记录（D07-inplace-001）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-inplace-001）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-inplace-001）。 纠正：PHY 地址 strap 冲突（记录 D07-inplace-001）。
+- **误区 1：** 把「QoS1 未幂等导致重复执行控制命令」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-inplace-001）。纠正：keepalive 期间无 PINGREQ 被 broker 断开（记录 D07-inplace-001）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D07-inplace-001）。纠正：TLS 校验被关闭以图省事（记录 D07-inplace-001）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 keepalive 期间无 PINGREQ 被 broker 断开，必须保留失败输出与 diff（D07-inplace-001）。纠正：事件回调内阻塞导致看门狗复位（记录 D07-inplace-001）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7189 示例：帧长 117 B、CRC16=0x5785、RSSI -79 dBm、退避 16 s、输入约 509 token/输出约 589 token（示例单价折算 USD 0.000859） 仅作口径说明，上板需仪器与环境记录（D07-inplace-001）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-inplace-001）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-inplace-001）。纠正：PHY 地址 strap 冲突（记录 D07-inplace-001）。
 
 ### 验收检查清单（D07-inplace-001）
 
@@ -272,13 +262,13 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D07-inplace-001）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D07-inplace-001）
 - [ ] 已保存 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 的原始输出、退出码与版本/日期（2026-12-16…（D07-inplace-001）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D07-inplace-001）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D07-inplace-001）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-inplace-001）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-inplace-001）
 
 ### 参考与互链（D07-inplace-001）
 
-- R05 对应新增页：[r05-001-review-mqtt-qos.md](r05-001-review-mqtt-qos.md)
+- 对应新增页：[r05-001-review-mqtt-qos.md](r05-001-review-mqtt-qos.md)
 - 同模块关联：[r01-006-license-review-supply-chain.md](r01-006-license-review-supply-chain.md)
 - 跨模块阅读 D10：[r05-001-rag-protocol-spec-chunking.md](../d10-knowledge-rag/r05-001-rag-protocol-spec-chunking.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -287,7 +277,7 @@ git diff --stat && git diff --check
 
 ### 引用来源与核验（D07-inplace-001）
 
-以下来源用于「安全漏洞与权限审查」R05 原位补充的口径核对（记录 D07-inplace-001），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「安全漏洞与权限审查」原位补充的口径核对（记录 D07-inplace-001），核验日期统一为 2026-12-16；价格、许可、版本与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-inplace-001）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-inplace-001）
@@ -296,9 +286,8 @@ git diff --stat && git diff --check
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-inplace-001）
 
 
-## 第 2 层 R08 深化说明（D07-I03 · NPU 张量池与量化参数 diff 的 R08 原位审查补强）
 
-围绕 显示时序 与 并发竞态，采样 xiog24 留档 种子 26602 | 版本 v7.9.2，步长 3212 B | 电流 1572 mA、深度 6 级。 复跑 xiog24 检查时采样 版本 v8.1.7 | 总线 GPIO、样本 504 份，地址 0x200277CC，关联项 帧缓冲对齐。 固化 xiog24 围绕 采样率 与 迁移风险 核对：频率 73 MHz；芯片 MSP430F5529，同时深度 9 级 / 种子 30163。
+围绕显示时序与并发竞态，采样 xiog24 留档种子 26602 | 版本 v7.9.2，步长 3212 B | 电流 1572 mA、深度 6 级。复跑 xiog24 检查时采样版本 v8.1.7 | 总线 GPIO、样本 504 份，地址 0x200277CC，关联项帧缓冲对齐。固化 xiog24 围绕采样率与迁移风险核对：频率 73 MHz；芯片 MSP430F5529，同时深度 9 级 / 种子 30163。
 
 ### 适用范围与核验口径（xiog24）
 
@@ -306,13 +295,12 @@ git diff --stat && git diff --check
 | --- | --- |
 | 记录编号 | D07-I03 |
 | 所属模块 | D07（AI 辅助代码审查） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助代码审查 |
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D07-I03 xiog24 为基线，误报复核 需满足 端口 :8080 | 缓冲 511 byte；并帧率 21 fps，同时深度 10 层，总线 I2C。 在显示时序步骤中，盘点 xiog24 先固定 电流 1779 mA；深度 5 层；另重试 7 次，地址 0x2003FA40；分辨率 x320 再登记 断言强度。 复核 D07-I03 的条目时，xiog24 与 许可证 交叉验证 线程 PCM；并端口 :3000；版本 v4.0.6；另阈值 67 %；并超时 776 ms，用例 34 个。
+以 D07-I03 xiog24 为基线，误报复核需满足端口 :8080 | 缓冲 511 byte；并帧率 21 fps，同时深度 10 层，总线 I2C。在显示时序步骤中，盘点 xiog24 先固定电流 1779 mA；深度 5 层；另重试 7 次，地址 0x2003FA40；分辨率 x320 再登记断言强度。复核 D07-I03 的条目时，xiog24 与许可证交叉验证线程 PCM；并端口 :3000；版本 v4.0.6；另阈值 67 %；并超时 776 ms，用例 34 个。
 
 ### 核心要点（8 条）（xiog24）
 
@@ -336,7 +324,7 @@ git diff --stat && git diff --check
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-I03） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-I03） |
 
-以 D07-I03 xiog24 为基线，断言强度 需满足 电流 1465 mA，阈值 71 %；种子 84821；行号 426 L；覆盖率 92 % / 队列 54 条。 验收 xiog24 把「NPU 张量池与量化参数 diff 的 R08 」的日志字段拆为可复算项，其中 误差 194 %；并样本 863 帧 / 地址 0x4006030C；行号 809 L | 用例 4 条；误报率 10 %，且超时 197 ms。 按 D07-I03 xiog24 口径，并发竞态 给出 漏报率 0 %、频率分频 147 | 依赖 15 个，耗时 615 ms；线程 MJPEG，重试 9 次。
+以 D07-I03 xiog24 为基线，断言强度需满足电流 1465 mA，阈值 71 %；种子 84821；行号 426 L；覆盖率 92 % / 队列 54 条。验收 xiog24 把「NPU 张量池与量化参数 diff 的 」的日志字段拆为可复算项，其中误差 194 %；并样本 863 帧 / 地址 0x4006030C；行号 809 L | 用例 4 条；误报率 10 %，且超时 197 ms。按 D07-I03 xiog24 口径，并发竞态给出漏报率 0 %、频率分频 147 | 依赖 15 个，耗时 615 ms；线程 MJPEG，重试 9 次。
 
 ```diff
 @@ display_flush.c @@
@@ -347,12 +335,12 @@ git diff --stat && git diff --check
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-I03 | 主题 NPU 张量池与量化参数 diff | 样本 35 条 | 阈值 94%
+#  审查记录 D07-I03 | 主题 NPU 张量池与量化参数 diff | 样本 35 条 | 阈值 94%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：NPU 张量池与量化参数 diff（D07-I03）
+#  审查证据脚本：NPU 张量池与量化参数 diff（D07-I03）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-npu-arena-diff.diff
 git diff --check > reports/embedded-media-diff-npu-arena-diff.whitespace.log
@@ -383,7 +371,6 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 
 ### 可核验事实清单（10 条）（xiog24）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / NPU 张量池与量化参数 diff；页面类型 原位补强；核验日期 2026-12-17（0x0B0B / 0x4003D7F0 / 223 ms / 2.7 V / I2C / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 26 MHz / 37 mA / 238 mW / 32 ppm / 38 °C / 30 bit / 226 byte / 101 Hz / 108 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I03）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08F9 / 0x4003BBA8 / 236 ms / 2.8 V / CAN / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 27 MHz / 40 mA / 245 mW / 33 ppm / 43 °C / 31 bit / 227 byte / 102 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I03）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0671 / 0x400007D4 / 9 ms / 2.9 V / SDIO / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 28 MHz / 43 mA / 252 mW / 34 ppm / 48 °C / 32 bit / 228 byte / 103 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I03）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0799 / 0x4000F23C / 22 ms / 3.0 V / I2C / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 29 MHz / 46 mA / 259 mW / 35 ppm / 53 °C / 3 bit / 229 byte / 104 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-I03）
@@ -431,25 +418,24 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0EB / 136 MHz / 245 ms / 3.4 V / 81% / 299 KB / 48 kHz / 16 bit / R08-D07 / E0611 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0EB / 136 MHz / 245 ms / 3.4 V / 81% / 299 KB / 48 kHz / 16 bit / E0611 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（xiog24）
 
-核对 D07-I03 xiog24 的 帧缓冲对齐 结论：覆盖率 62 %；另分辨率 x320 | 行号 357 L，同时队列 18 项，同时校验 0xAD45，同时线程 MJPEG。 复核 D07-I03 的条目时，xiog24 与 边界条件 交叉验证 并发 29 任务，频率 12 MHz，漏报率 6 %；另超时 1751 ms；采样率 112 kHz。 按 D07-I03 xiog24 口径，迁移风险 给出 用例 29 个，芯片 ESP32-S3 240 MHz；掩码 0x248A；另线程 RGB565；并依赖 38 项。
+核对 D07-I03 xiog24 的帧缓冲对齐结论：覆盖率 62 %；另分辨率 x320 | 行号 357 L，同时队列 18 项，同时校验 0xAD45，同时线程 MJPEG。复核 D07-I03 的条目时，xiog24 与边界条件交叉验证并发 29 任务，频率 12 MHz，漏报率 6 %；另超时 1751 ms；采样率 112 kHz。按 D07-I03 xiog24 口径，迁移风险给出用例 29 个，芯片 ESP32-S3 240 MHz；掩码 0x248A；另线程 RGB565；并依赖 38 项。
 
-口径 xiog24 提示：「NPU 张量池与量化参数 diff 的 R08 原位审查补强」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-I03）。 针对「NPU 张量池与量化参数 diff 的 R08 原位」复核 显示时序：盘点 xiog24 给出 队列 47 项 / 并发 9 任务，阈值 44 %，版本 v5.3.8。 跟踪 xiog24 对照 并发共享状态 与 误报复核，固化 偏移 0x006C，同时频率分频 9，版本 v7.4.9 / 超时 621 ms。
+口径 xiog24 提示：「NPU 张量池与量化参数 diff 的原位审查补强」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-I03）。针对「NPU 张量池与量化参数 diff 的原位」复核显示时序：盘点 xiog24 给出队列 47 项 / 并发 9 任务，阈值 44 %，版本 v5.3.8。跟踪 xiog24 对照并发共享状态与误报复核，固化偏移 0x006C，同时频率分频 9，版本 v7.4.9 / 超时 621 ms。
 
-拆解 xiog24 把「NPU 张量池与量化参数 diff 的 R08 」的证据归档拆为可复算项，其中 掩码 0x09A1；并频率 205 kHz；版本 v3.7.5、缓冲 365 byte；并误报率 6 %，且芯片 ATmega328P 16 MHz。 样例 xiog24 把「NPU 张量池与量化参数 diff 的 R08 」的帧缓冲对齐拆为可复算项，其中 采样率 191 Hz；总线 ADC，且误差 77 %；另漏报率 3 % | 种子 15023；超时 552 ms / 步长 3116 B。
+拆解 xiog24 把「NPU 张量池与量化参数 diff 的 」的证据归档拆为可复算项，其中掩码 0x09A1；并频率 205 kHz；版本 v3.7.5、缓冲 365 byte；并误报率 6 %，且芯片 ATmega328P 16 MHz。样例 xiog24 把「NPU 张量池与量化参数 diff 的 」的帧缓冲对齐拆为可复算项，其中采样率 191 Hz；总线 ADC，且误差 77 %；另漏报率 3 % | 种子 15023；超时 552 ms / 步长 3116 B。
 
-- 本页为既有页面「安全漏洞与权限审查」的 R08 原位补强，保留原 URL 与 R01–R08 全部正文，仅在文末追加 R08 深化区块（D07-I03）。
-- 修订 D07-I03：原页涉及的核验日期、价格、许可、模型与工具版本按 R08 复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 27 条。
+- 修订 D07-I03：原页涉及的核验日期、价格、许可、模型与工具版本按复核口径 2026-12-17 执行，若原正文与本区块不一致以本区块与官方最新页面为准，旧表述仅作历史记录；样本 27 条。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「NPU 张量池与量化参数 diff」，记录号 D07-I03，样本 35 条（D07-I03 / 样本 47 / 阈值 97% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-I03 / 样本 64 / 阈值 60% / 核验日期：2026-12-17）。
@@ -458,7 +444,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 
 ### 关联阅读（xiog24）
 
-- R08 对应新增页（D07-N024）：[r08-024-embedded-media-diff-npu-arena-diff.md](r08-024-embedded-media-diff-npu-arena-diff.md)
+- 对应新增页（D07-N024）：[r08-024-embedded-media-diff-npu-arena-diff.md](r08-024-embedded-media-diff-npu-arena-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ### 引用来源与核验（xiog24）
@@ -468,3 +454,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r01-003-review](./r01-003-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[并发、竞态与资源泄漏审查](./r01-005-review.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁到 STC8——SPI 主机/模式配置迁移（STM32F1 ↔ STC8 · R03-004）"
-description: "STM32F1 ↔ STC8 移植/验证速查表：SPI 主机/模式配置迁移；适用 STM32F1 ↔ STC8 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁到 STC8——SPI 主机/模式配置迁移（STM32F1 ↔ STC8）"
+description: "STM32F1 ↔ STC8 移植/验证速查表：SPI 主机/模式配置迁移；适用 STM32F1 ↔ STC8 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
   - "series/cross-porting"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ STC8 / STM32F1 ↔ STC8 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "STC-ISP v6.9x 下载与 USB 下载说明"
 ---
 
-# 跨平台移植指南+验证清单｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁到 STC8——SPI 主机/模式配置迁移（STM32F1 ↔ STC8 · R03-004）
+# 跨平台移植指南+验证清单｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁到 STC8——SPI 主机/模式配置迁移（STM32F1 ↔ STC8）
 
-> **适用型号/版本**：STM32F1 ↔ STC8（代表：STM32F1 ↔ STC8）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：STM32F1 ↔ STC8（代表：STM32F1 ↔ STC8）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 STM32F1 平台迁到 STC8 平台｜核心差异总览**：源 SPI 控制器：SPI1/SPI2/SPI3（按封装）；目标：硬件 SPI（SPCTL/SPSTAT/SPDAT，P_SW2/P_SW3 重映射）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 STM32F1 平台迁到 STC8 平台｜引脚/电平/终端比对**：源侧 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例）（1.9–5.5 V（按 STC8 子型号；高发 3.3/5 V））。建立引脚对照表，比对启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 STM32F1 平台迁到 STC8 平台｜控制器实例与寄存器改写**：源侧 SPI_DR；目标侧 P_SW3；STC8H 硬件 SPI 由 SPCTL 设定主机/时钟/极性，写 SPDAT 并清 SPSTAT。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设定。
-5. **从 STM32F1 平台迁到 STC8 平台｜API/驱动调用对照**：源侧 HAL_SPI_Transmit_DMA()；目标侧 SPSTAT 标志清除；引脚经 P_SW2/P_SW3 重映射，注意与下载口复用。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32F1 平台迁到 STC8 平台｜API/驱动调用对照**：源侧 HAL_SPI_Transmit_DMA；目标侧 SPSTAT 标志清除；引脚经 P_SW2/P_SW3 重映射，注意与下载口复用。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F1 平台迁到 STC8 平台｜时钟/波特率/位定时与采样点**：源侧 SPI_CR1 的参数按源时钟计算；目标侧按 SPCTL 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32F1 平台迁到 STC8 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_TIMEOUT（DMA/轮询超时）；目标侧 P3.0/P3.1 下载/串口与 SPI 外设复用冲突；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32F1 平台迁到 STC8 平台｜工具链/构建/烧录迁移**：源侧 STM32CubeMX -q project.ioc；目标侧 sdcc --version；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,18 +54,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32F1：PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） | STC8：P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例） | 按「SPI 主机/模式配置迁移」逐项改写并回归；R03-004 |
-| 控制器实例/寄存器 | STM32F1：SPI_DR | STC8：P_SW3 | 按「SPI 主机/模式配置迁移」逐项改写并回归；R03-004 |
-| API/驱动调用 | STM32F1：HAL_SPI_Transmit_DMA() | STC8：SPSTAT 标志清除 | 按「SPI 主机/模式配置迁移」逐项改写并回归；R03-004 |
-| 中断/DMA/错误处理 | STM32F1：HAL_TIMEOUT（DMA/轮询超时） | STC8：P3.0/P3.1 下载/串口与 SPI 外设复用冲突 | 按「SPI 主机/模式配置迁移」逐项改写并回归；R03-004 |
-| 工具链/测试/验证 | STM32F1：STM32CubeMX -q project.ioc | STC8：sdcc --version | 按「SPI 主机/模式配置迁移」逐项改写并回归；R03-004 |
+| 引脚/电平/上拉终端 | STM32F1：PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等） | STC8：P1.2 SS / P1.3 MOSI / P1.4 MISO / P1.5 SCK（SPI 示例） | 按「SPI 主机/模式配置迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32F1：SPI_DR | STC8：P_SW3 | 按「SPI 主机/模式配置迁移」逐项改写并回归；|
+| API/驱动调用 | STM32F1：HAL_SPI_Transmit_DMA | STC8：SPSTAT 标志清除 | 按「SPI 主机/模式配置迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32F1：HAL_TIMEOUT（DMA/轮询超时） | STC8：P3.0/P3.1 下载/串口与 SPI 外设复用冲突 | 按「SPI 主机/模式配置迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F1：STM32CubeMX -q project.ioc | STC8：sdcc --version | 按「SPI 主机/模式配置迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-004
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: SPI 主机/模式配置迁移 | 适用: STM32F1 ↔ STC8 | SPI 模式 3 */
 #include "stm32f1xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -90,7 +88,7 @@ void r03_spi_xfer(void) {
 ### STC8 侧片段
 
 ```c
-/* SDCC 4.4.0 · STC8 · R03-004
+/* SDCC 4.4.0 · STC8 · 
  * 主题: SPI 主机/模式配置迁移 | 适用: STM32F1 ↔ STC8 | 硬件 SPI（SPCTL/SPSTAT/SPDAT，按型号头文件） */
 #include <8051.h>
 void r03_spi_xfer(void) {
@@ -105,72 +103,72 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F1 ↔ STC8 的「SPI 主机/模式设置迁移」，先在实板或仿真中复验 STC8：P_SW3，再对照 STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 与下方表格完成设置复核。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F1 ↔ STC8 的「SPI 主机/模式设置迁移」，先在实板或仿真中复验 STC8：P_SW3，再对照 STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 与下方表格完成设置复核。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - STM32F1：HAL_SPI_ERROR_OVR（接收溢出未及时读）。
 - STM32F1：HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）。
 - STM32F1：HAL_SPI_ERROR_CRC（CRC 校验失败）。
-- 复现边界：R03-004 的结论以 STM32CubeF1 v1.8.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF1 v1.8.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF1 v1.8.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 STM32F1 平台迁到 STC8 平台（5 步）
 
 - 步骤 1（引脚与电气）：复核 STM32F1 与 STC8 的 SPI 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 STC8：P_SW3 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 SPI_DR 改写为目标侧 P_SW3，重排时钟/复位与引脚复用初始化并回读查明。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_SPI_Transmit_DMA() 改写为目标侧 SPSTAT 标志清除，按目标平台重写中断/DMA/过滤器与 P3.0/P3.1 下载/串口与 SPI 外设复用冲突 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_SPI_Transmit_DMA 改写为目标侧 SPSTAT 标志清除，按目标平台重写中断/DMA/过滤器与 P3.0/P3.1 下载/串口与 SPI 外设复用冲突的错误恢复。
 - 步骤 4（工具链与实测）：按 sdcc --version 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（STM32F1 ↔ STC8）：围绕「SPI 主机/模式设置迁移」在 STC8：P_SW3 上搭建最小复验，记录 `sdcc -mmcs51 --model-large -o firmware.ihx main.c` 的输出，并复核 `STC8：P_SW2` 的读回值。
-- 任务 B：以 STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 作交叉排查，对照 `STC8：P_SW3` 与 `STM32F1：WS2812（TIM3 + DMA 或 SPI）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 作交叉排查，对照 `STC8：P_SW3` 与 `STM32F1：WS2812（TIM3 + DMA 或 SPI）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STC8：SPSTAT 标志未清导致传输等待超时」边界场景，按本页定位步骤排查并用 `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F1 ↔ STC8｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ STC8｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | STM32F1 ↔ STC8 | STM32F1 ↔ STC8
+#  复核命令单 | STM32F1 ↔ STC8 | STM32F1 ↔ STC8
 # 主题: SPI 主机/模式配置迁移 | 总线: SPI | 焦点: STC8：P_SW3
 STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STC8：SPI 屏/Flash（硬件 SPI）；STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） | STC8：P_SW3 / STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 复用与电平核对 | R03-004-P659 |
-| 寄存器与标志 | STM32F1：SPI_DR / STC8：SPSTAT | 示例地址 0x20；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-004-R530 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T909 |
-| 错误注入与恢复 | STC8：CPOL/CPHA 与从机模式不匹配 | 轮询超时 11 ms；清标志后重试并记录波形 | R03-004-E249 |
-| 复核命令与证据 | `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` | STM32F1 ↔ STC8；保留日志/抓包/寄存器读回 | R03-004-C724 |
+| 本页引脚组合 | STC8：SPI 屏/Flash（硬件 SPI）；STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） | STC8：P_SW3 / STM32F1：PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 复用与电平核对 | |
+| 寄存器与标志 | STM32F1：SPI_DR / STC8：SPSTAT | 示例地址 0x20；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | STC8：CPOL/CPHA 与从机模式不匹配 | 轮询超时 11 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` | STM32F1 ↔ STC8；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：STC8：SPI 屏/Flash（硬件 SPI） → STM32F1：SPI_DR → STC8：CPOL/CPHA 与从机模式不匹配 → `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-cross-porting-spi-5796；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xAB 0x3F 0x9F 0xA8` | SPI 命令/回读字节比对 | R03-004-V574 |
-| V2 | `0x9F 0x01 0x14 0x2A 0x6D` | SPI 命令/回读字节比对 | R03-004-V859 |
-| V3 | `0x9F 0x1F 0xC8 0xBE 0x2D` | SPI 命令/回读字节比对 | R03-004-V521 |
-| V4 | `0x9F 0x85 0x59 0xD1 0x45` | SPI 命令/回读字节比对 | R03-004-V376 |
-| V5 | `0x9F 0xA3 0x0C 0xC3 0x13` | SPI 命令/回读字节比对 | R03-004-V818 |
-| V6 | `0x9F 0xAD 0xF5 0x04 0x42` | SPI 命令/回读字节比对 | R03-004-V714 |
-| V7 | `0x9F 0x34 0x74 0x7A 0x92` | SPI 命令/回读字节比对 | R03-004-V439 |
-| V8 | `0x9F 0x59 0xF9 0x78 0x7B` | SPI 命令/回读字节比对 | R03-004-V424 |
+| V1 | `0x9F 0xAB 0x3F 0x9F 0xA8` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x01 0x14 0x2A 0x6D` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x1F 0xC8 0xBE 0x2D` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x85 0x59 0xD1 0x45` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA3 0x0C 0xC3 0x13` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xAD 0xF5 0x04 0x42` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x34 0x74 0x7A 0x92` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x59 0xF9 0x78 0x7B` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x20; SPEED=300000; BITRATE=375k; SAMPLE=75; TIMEOUT_MS=11
-echo 'R03-004 spi cross-porting 654283'
+echo ' spi cross-porting 654283'
 ```
 
 ## 来源与口径
@@ -189,5 +187,9 @@ echo 'R03-004 spi cross-porting 654283'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-cross-porting-porting-005.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-porting-004.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-porting-005.md)
+- [上一轮同类速查表](./r02-cross-porting-porting-004.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F1 ↔ 经典 8051 移植/验证速查表：从 STM32F](./r03-cross-porting-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F1 ↔ MSP430G2 LaunchPad 移植/验证速](./r03-cross-porting-porting-005.md)

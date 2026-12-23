@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：Flaky 复现 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "Flaky 复现 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "flaky-repro", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：Flaky 复现的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "Flaky 复现 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "flaky-repro", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-016-flaky-repro-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：Flaky 复现 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：Flaky 复现的最小复现已观测证据—— 失败案例、复现验证与清单
 
-验收 algb89：阈值 84 %；校验 0x53C5；样本 41 份；接口 DMA；步长 38 B。 配置 algb89：接口 DMA、校验 0x53C5、总线 UART、偏移 0x6814；主题 Flaky 复现 · 最小复现已观测证据。 基线 algb89：阈值 91 %，总线 I2C，功率 114 mW，电流 790 mA，掩码 0xFDD3。
+验收 algb89：阈值 84 %；校验 0x53C5；样本 41 份；接口 DMA；步长 38 B。配置 algb89：接口 DMA、校验 0x53C5、总线 UART、偏移 0x6814；主题 Flaky 复现 · 最小复现已观测证据。基线 algb89：阈值 91 %，总线 I2C，功率 114 mW，电流 790 mA，掩码 0xFDD3。
 
 ## 适用范围与核验口径（ovoual）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 algb89：步长 57 KB，频率 411 kHz，总线 CAN，电压 2.3 V。 示例 algb89：掩码 0x1585，阈值 70 %，时钟 132 MHz，步长 52 B，接口 PWM。 样例 algb89：校验 0x4691、偏移 0xD672、阈值 60 %、接口 CAN、掩码 0xFDD3。
+跟踪 algb89：步长 57 KB，频率 411 kHz，总线 CAN，电压 2.3 V。示例 algb89：掩码 0x1585，阈值 70 %，时钟 132 MHz，步长 52 B，接口 PWM。样例 algb89：校验 0x4691、偏移 0xD672、阈值 60 %、接口 CAN、掩码 0xFDD3。
 
 ## 核心要点（8 条）（ovoual）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-016） |
 | `pytest -q -k flaky_repro_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-016） |
 
-样例 algb89：步长 4 B，掩码 0x403A，校验 0xD598，电流 308 mA，样本 62 份，频率 341 kHz。 归档 algb89：样本 93 组；校验 0x53C5；频率 578 kHz；重试 8 轮。 配置 algb89：电流 88 mA，接口 SPI，掩码 0x1C9E，总线 GPIO。
+样例 algb89：步长 4 B，掩码 0x403A，校验 0xD598，电流 308 mA，样本 62 份，频率 341 kHz。归档 algb89：样本 93 组；校验 0x53C5；频率 578 kHz；重试 8 轮。配置 algb89：电流 88 mA，接口 SPI，掩码 0x1C9E，总线 GPIO。
 
 ```python
 # 主题：Flaky 复现 · 最小复现已观测证据（D05-deepen-016）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002049 / 32 MHz / 83 ms / 3.3 V / 78% / 137 KB / R06-D05 / E0573 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002049 / 32 MHz / 83 ms / 3.3 V / 78% / 137 KB / E0573 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ovoual）
 
-配置 algb89：温度 18 °C；步长 56 KB；掩码 0x1C9E；阈值 75 %；时钟 18 MHz。 配置 algb89：样本 96 份；掩码 0x403A；重试 7 次；接口 GPIO；校验 0xA41E。 复核 algb89：偏移 0xFD0B，阈值 59 %，步长 29 B，总线 CAN；命令 pytest -q -x --tb=short。
+配置 algb89：温度 18 °C；步长 56 KB；掩码 0x1C9E；阈值 75 %；时钟 18 MHz。配置 algb89：样本 96 份；掩码 0x403A；重试 7 次；接口 GPIO；校验 0xA41E。复核 algb89：偏移 0xFD0B，阈值 59 %，步长 29 B，总线 CAN；命令 pytest -q -x --tb=short。
 
-示例 algb89：掩码 0x1585；总线 GPIO；接口 CAN；步长 54 B。 核对 algb89：电流 837 mA，校验 0x53C5，总线 DMA，样本 33 条，功率 631 mW，重试 1 轮。 配置 algb89：总线 PWM；步长 44 KB；偏移 0x090C；掩码 0x9A89；样本 46 份。
+示例 algb89：掩码 0x1585；总线 GPIO；接口 CAN；步长 54 B。核对 algb89：电流 837 mA，校验 0x53C5，总线 DMA，样本 33 条，功率 631 mW，重试 1 轮。配置 algb89：总线 PWM；步长 44 KB；偏移 0x090C；掩码 0x9A89；样本 46 份。
 
-记录 algb89：时钟 12 MHz，电压 3.3 V，超时 414 ms，总线 ADC，接口 I2C。 验收 algb89：步长 37 B、阈值 95 %、偏移 0x090C、掩码 0x9A89。 配置 algb89：总线 DMA，掩码 0x403A，校验 0xD598，接口 I2C，温度 64 °C，时钟 56 MHz。 口径 algb89：功率 733 mW，温度 23 °C，阈值 88 %，频率 512 kHz。 核对 algb89：温度 68 °C，总线 I2C，重试 1 轮，电压 3.0 V。
+记录 algb89：时钟 12 MHz，电压 3.3 V，超时 414 ms，总线 ADC，接口 I2C。验收 algb89：步长 37 B、阈值 95 %、偏移 0x090C、掩码 0x9A89。配置 algb89：总线 DMA，掩码 0x403A，校验 0xD598，接口 I2C，温度 64 °C，时钟 56 MHz。口径 algb89：功率 733 mW，温度 23 °C，阈值 88 %，频率 512 kHz。核对 algb89：温度 68 °C，总线 I2C，重试 1 轮，电压 3.0 V。
 
 ## 关联阅读（ovoual）
 
-- R06 基础页：[r06-016-flaky-repro-min-repro.md](r06-016-flaky-repro-min-repro.md)
-- 同模块 R06 关联页（D05-new-011）：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
+- 基础页：[r06-016-flaky-repro-min-repro.md](r06-016-flaky-repro-min-repro.md)
+- 同模块关联页（D05-new-011）：[r06-011-mutation-survivor-hypothesis-bisect.md](r06-011-mutation-survivor-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ovoual）
 
-口径 algb89：温度 28 °C；接口 CAN；功率 515 mW；总线 ADC；重试 7 轮；时钟 112 MHz。 口径 algb89：接口 DMA；阈值 63 %；时钟 205 MHz；校验 0xB478；电流 668 mA；样本 30 条。 跟踪 algb89：重试 2 轮，接口 CAN，温度 22 °C，阈值 66 %，校验 0xA41E。 跟踪 algb89：重试 6 次；电流 225 mA；接口 I2C；功率 641 mW。 提醒 algb89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 algb89：记录 D05-deepen-016 的主题为「Flaky 复现 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+口径 algb89：温度 28 °C；接口 CAN；功率 515 mW；总线 ADC；重试 7 轮；时钟 112 MHz。口径 algb89：接口 DMA；阈值 63 %；时钟 205 MHz；校验 0xB478；电流 668 mA；样本 30 条。跟踪 algb89：重试 2 轮，接口 CAN，温度 22 °C，阈值 66 %，校验 0xA41E。跟踪 algb89：重试 6 次；电流 225 mA；接口 I2C；功率 641 mW。提醒 algb89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 algb89：记录 D05-deepen-016 的主题为「Flaky 复现 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：覆盖率盲区定位的调试上下文打包与修复验证—— 失败案例、复现验证与](./r06-deepen-015-coverage-blindspot-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：Flaky 复现的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-017-flaky-repro-hypothesis-bisect.md)

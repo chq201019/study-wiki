@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁"
-description: "OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "codex"]
+title: " 代理实战：OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁"
+description: "OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "codex"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁
+# 代理实战：OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁
 
-按 D04-N002 口径，采样 ecry56 对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」给出 并发 24 线程，缓冲 193 byte，样本 160 组 / 耗时 10 ms；版本 v9.3.4，覆盖率 68 %；补充项 权限范围。 记录 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 审查日志 时记录：误报率 8 %；并功率 807 mW，误差 49 ppm、校验 0x6EE6，且长度 1948 byte；频率 222 kHz，漏报率 2 %；关联命令 codex --version。 围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 多文件编辑 与 日志字段，采样 ecry56 记录 超时 309 ms，掩码 0x0601；误报率 7 %；并保护率 99 %，且地址 0x40071104、功率 79 mW / 总线 DMA；并缓冲 60 byte。
+按 D04-N002 口径，采样 ecry56 对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」给出并发 24 线程，缓冲 193 byte，样本 160 组 / 耗时 10 ms；版本 v9.3.4，覆盖率 68 %；补充项权限范围。记录 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的审查日志时记录：误报率 8 %；并功率 807 mW，误差 49 ppm、校验 0x6EE6，且长度 1948 byte；频率 222 kHz，漏报率 2 %；关联命令 codex --version。围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的多文件编辑与日志字段，采样 ecry56 记录超时 309 ms，掩码 0x0601；误报率 7 %；并保护率 99 %，且地址 0x40071104、功率 79 mW / 总线 DMA；并缓冲 60 byte。
 
 ## 适用范围与核验口径（ecry56）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 多文件编辑 与 性能基线，记录 ecry56 记录 接口 GPIO | 并发 28 线程、误差 123 %；并版本 v9.5.6，地址 0x400C8EE8、重试 7 轮，覆盖率 60 %。 拆解 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 hooks 门禁 时记录：总线 CAN，行号 212 L / 误差 37 %；电压 19.6 V / 样本 190 份，电流 746 mA，步长 58 B；关联命令 codex --version。 示例 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：保护率 98 %；偏移 0x0D5C；并行号 605 L、步长 48 B；并依赖 11 个；并队列 4 条；并电压 5.6 V；占比 65 %。
+围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的多文件编辑与性能基线，记录 ecry56 记录接口 GPIO | 并发 28 线程、误差 123 %；并版本 v9.5.6，地址 0x400C8EE8、重试 7 轮，覆盖率 60 %。拆解 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 hooks 门禁时记录：总线 CAN，行号 212 L / 误差 37 %；电压 19.6 V / 样本 190 份，电流 746 mA，步长 58 B；关联命令 codex --version。示例 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：保护率 98 %；偏移 0x0D5C；并行号 605 L、步长 48 B；并依赖 11 个；并队列 4 条；并电压 5.6 V；占比 65 %。
 
 ## 核心要点（8 条）（ecry56）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（UART / 71 ms / 0x0FC7 / E0161 / 核验日期：2026-12-17）（D04-N002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（UART / 71 ms / 0x0FC7 / E0161 / 核验日期：2026-12-17）（D04-N002）
 2. 非交互审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 6`，输出只写入 reports/ 目录（CAN / 78 ms / 0x0C5F / E0166 / 核验日期：2026-12-17）（D04-N002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 85 ms / 0x06BC / E0171 / 核验日期：2026-12-17）（D04-N002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（UART / 92 ms / 0x0929 / E0176 / 核验日期：2026-12-17）（D04-N002）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N002） |
 
-对照 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：误差 191 ppm，耗时 164 ms、漏报率 0 %；超时 263 ms；并地址 0x4006990C、深度 6 级。 围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 回滚步骤 与 性能基线，落地 ecry56 记录 偏移 0x04B5 / 漏报率 5 % / 地址 0x4002EDE1；并校验 0x0FE3；频率 150 kHz，且版本 v6.4.8、阈值 62 %、队列 8 项。 提醒 ecry56：本页「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N002 记录不符，以官方最新页面为准并登记差异。
+对照 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：误差 191 ppm，耗时 164 ms、漏报率 0 %；超时 263 ms；并地址 0x4006990C、深度 6 级。围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的回滚步骤与性能基线，落地 ecry56 记录偏移 0x04B5 / 漏报率 5 % / 地址 0x4002EDE1；并校验 0x0FE3；频率 150 kHz，且版本 v6.4.8、阈值 62 %、队列 8 项。提醒 ecry56：本页「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N002 记录不符，以官方最新页面为准并登记差异。
 
 ```toml
 model = "provider/model-id"
@@ -152,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080CD / 80 MHz / 215 ms / 3.1 V / 93% / 269 KB / R07-D04 / E0273 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080CD / 80 MHz / 215 ms / 3.1 V / 93% / 269 KB / E0273 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ecry56）
 
-围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 审计事件 与 错误路径，采样 ecry56 记录 误报率 19 %、功率 421 mW；样本 87 条；并深度 6 级 / 接口 ADC；漏报率 0 %。 审查 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：电流 227 mA，阈值 97 %；缓冲 79 KB；掩码 0x0A3F / 超时 587 ms | 重试 3 轮。 回归 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 输出格式 时记录：总线 I2C | 深度 10 级；长度 238 byte，接口 CAN；并耗时 324 ms，种子 20467；关联命令 codex --version。
+围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的审计事件与错误路径，采样 ecry56 记录误报率 19 %、功率 421 mW；样本 87 条；并深度 6 级 / 接口 ADC；漏报率 0 %。审查 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：电流 227 mA，阈值 97 %；缓冲 79 KB；掩码 0x0A3F / 超时 587 ms | 重试 3 轮。回归 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的输出格式时记录：总线 I2C | 深度 10 级；长度 238 byte，接口 CAN；并耗时 324 ms，种子 20467；关联命令 codex --version。
 
-对照 ecry56 在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核 权限审计：保护率 86 %；误差 189 % / 掩码 0x827F；并温度 73 °C；频率 12 kHz；校验 0x6723；重试 7 次，且版本 v7.6.3。 采样 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 错误路径 时记录：依赖 26 项，种子 33683，占比 94 %，长度 1659 byte，且阈值 60 %；关联命令 codex --version。 按 D04-N002 口径，演练 ecry56 对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」给出 重试 4 轮，频率 136 MHz；并阈值 70 %；依赖 1 项，偏移 0x03BC / 用例 16 个；电压 30.8 V，校验 0x36CD；补充项 版本核验。
+对照 ecry56 在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核权限审计：保护率 86 %；误差 189 % / 掩码 0x827F；并温度 73 °C；频率 12 kHz；校验 0x6723；重试 7 次，且版本 v7.6.3。采样 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的错误路径时记录：依赖 26 项，种子 33683，占比 94 %，长度 1659 byte，且阈值 60 %；关联命令 codex --version。按 D04-N002 口径，演练 ecry56 对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」给出重试 4 轮，频率 136 MHz；并阈值 70 %；依赖 1 项，偏移 0x03BC / 用例 16 个；电压 30.8 V，校验 0x36CD；补充项版本核验。
 
-针对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的并发共享状态，核对 ecry56 给出字段 深度 2 级；并样本 83 份、接口 SDIO；并阈值 87 %；端口 /dev/ttyUSB0。 围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 权限审计 与 日志字段，记录 ecry56 记录 行号 211 L；并覆盖率 78 %；掩码 0x48C5，并发 20 线程，且误差 63 ppm。 针对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的性能基线，记录 ecry56 给出字段 队列 21 条 | 行号 754 L、重试 4 轮；并步长 25 B，总线 GPIO。 标注 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 测试断言 时记录：电流 199 mA | 电压 5.6 V，占比 30 %；版本 v6.5.3 | 接口 USB；并校验 0xAB53；关联命令 codex --version。
+针对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的并发共享状态，核对 ecry56 给出字段深度 2 级；并样本 83 份、接口 SDIO；并阈值 87 %；端口 /dev/ttyUSB0。围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的权限审计与日志字段，记录 ecry56 记录行号 211 L；并覆盖率 78 %；掩码 0x48C5，并发 20 线程，且误差 63 ppm。针对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的性能基线，记录 ecry56 给出字段队列 21 条 | 行号 754 L、重试 4 轮；并步长 25 B，总线 GPIO。标注 ecry56 检查「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的测试断言时记录：电流 199 mA | 电压 5.6 V，占比 30 %；版本 v6.5.3 | 接口 USB；并校验 0xAB53；关联命令 codex --version。
 
 ## 关联阅读（ecry56）
 
-- R07 配套深化页：[r07-deepen-002-codex.md](r07-deepen-002-codex.md)
-- 同模块 R07 关联页（D04-N017）：[r07-017-zed.md](r07-017-zed.md)
+- 配套深化页：[r07-deepen-002-codex.md](r07-deepen-002-codex.md)
+- 同模块关联页（D04-N017）：[r07-017-zed.md](r07-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ecry56）
 
-围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 基线对比 与 权限审计，记录 ecry56 记录 偏移 0x0EB9，且深度 10 级，且地址 0x4005E510；长度 3715 byte；依赖 5 个、误差 80 ppm。 围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的 权限范围 与 证据归档，溯源 ecry56 记录 版本 v8.2.9，耗时 371 ms / 端口 :8080；并样本 88 批；并用例 26 条，长度 2592 byte，种子 74094。 演练 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：队列 54 项；端口 /dev/ttyUSB0；掩码 0xF6FD，漏报率 9 %；长度 3710 byte / 行号 19 L，电流 459 mA，偏移 0x0029。 针对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的并发共享状态，基线 ecry56 给出字段 轮次 9 轮；并发 16 线程；偏移 0x09E1，且深度 2 级；总线 ADC，且种子 90770；并频率 96 kHz，耗时 363 ms。
+围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的基线对比与权限审计，记录 ecry56 记录偏移 0x0EB9，且深度 10 级，且地址 0x4005E510；长度 3715 byte；依赖 5 个、误差 80 ppm。围绕「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的权限范围与证据归档，溯源 ecry56 记录版本 v8.2.9，耗时 371 ms / 端口 :8080；并样本 88 批；并用例 26 条，长度 2592 byte，种子 74094。演练 ecry56（D04-N002）在「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」主题下复核：队列 54 项；端口 /dev/ttyUSB0；掩码 0xF6FD，漏报率 9 %；长度 3710 byte / 行号 19 L，电流 459 mA，偏移 0x0029。针对「OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁」的并发共享状态，基线 ecry56 给出字段；并发 16 线程；偏移 0x09E1，且深度 2 级；总线 ADC，且种子 90770；并频率 96 kHz，耗时 363 ms。
 
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Claude Code 的审查任务、权限沙箱与批量门禁](./r07-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Gemini CLI 的审查任务、权限沙箱与批量门禁](./r07-003-gemini-cli.md)

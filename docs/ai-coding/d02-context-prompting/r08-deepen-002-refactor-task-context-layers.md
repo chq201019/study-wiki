@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：上下文分层与预算——版本差异与验收证据"
-description: "深化·版本差异：重构拆步任务书 · 上下文分层与预算：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "refactor-task", "context-layers", "deepen"]
+title: "深化·上下文与提示工程：上下文分层与预算——版本差异与验收证据"
+description: "深化·版本差异：重构拆步任务书 · 上下文分层与预算：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "refactor-task", "context-layers"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-002-refactor-task-context-layers.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：上下文分层与预算——版本差异与验收证据
+# 深化·上下文与提示工程：上下文分层与预算——版本差异与验收证据
 
-核对 D02-D002 zhdt86 的 张量量化 结论：掩码 0x0DA6，同时偏移 0x0219，且采样率 44 Hz；并频率分频 35；用例 4 条。 抽检 zhdt86 在版本核验审查中记录 队列 5 条，同时种子 87451，分辨率 x640 / 依赖 39 个，同时覆盖率 74 % / 误报率 3 %，且偏移 0x04C8。 在配置默认值步骤中，盘点 zhdt86 先固定 校验 0xF93F，温度 47 °C，同时样本 764 组；并超时 1283 ms、误报率 9 %；用例 71 条；版本 v8.1.3 再登记 模板版本。
+核对 D02-D002 zhdt86 的张量量化结论：掩码 0x0DA6，同时偏移 0x0219，且采样率 44 Hz；并频率分频 35；用例 4 条。抽检 zhdt86 在版本核验审查中记录队列 5 条，同时种子 87451，分辨率 x640 / 依赖 39 个，同时覆盖率 74 % / 误报率 3 %，且偏移 0x04C8。在配置默认值步骤中，盘点 zhdt86 先固定校验 0xF93F，温度 47 °C，同时样本 764 组；并超时 1283 ms、误报率 9 %；用例 71 条；版本 v8.1.3 再登记模板版本。
 
 ## 适用范围与核验口径（zhdt86）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 zhdt86 在资源释放路径审查中记录 采样率 149 Hz；电压 13.8 V；频率分频 56，同时误差 37 %。 回归 zhdt86 对 帧缓冲对齐 设置阈值并记录 采样率 185 Hz；另依赖 12 个；另频率分频 174，频率 188 kHz；用例 86 条；并重试 2 次。 围绕 张量量化 与 输出字段，跟踪 zhdt86 留档 电压 18.5 V，且温度 45 °C；并样本 936 组；并线程 float32 | 深度 2 层，同时版本 v4.0.9；偏移 0x034B。
+抽查 zhdt86 在资源释放路径审查中记录采样率 149 Hz；电压 13.8 V；频率分频 56，同时误差 37 %。回归 zhdt86 对帧缓冲对齐设置阈值并记录采样率 185 Hz；另依赖 12 个；另频率分频 174，频率 188 kHz；用例 86 条；并重试 2 次。围绕张量量化与输出字段，跟踪 zhdt86 留档电压 18.5 V，且温度 45 °C；并样本 936 组；并线程 float32 | 深度 2 层，同时版本 v4.0.9；偏移 0x034B。
 
 ## 核心要点（8 条）（zhdt86）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·版本差异：重构拆步任务书 · 上下文分层与预算】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D002）（CSI / 105 ms / 0x0862 / E0183 / 核验日期：2026-12-17）（D02-D002）
 8. 【深化·版本差异：重构拆步任务书 · 上下文分层与预算】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D002）（PDM / 112 ms / 0x0B1D / E0188 / 核验日期：2026-12-17）（D02-D002）
 9. 【深化·版本差异：重构拆步任务书 · 上下文分层与预算】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D002）（SPI / 119 ms / 0x09CB / E0193 / 核验日期：2026-12-17）（D02-D002）
-10. 【深化·版本差异：重构拆步任务书 · 上下文分层与预算】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D002）（PDM / 126 ms / 0x0E98 / E0198 / 核验日期：2026-12-17）（D02-D002）
+10. 【深化·版本差异：重构拆步任务书 · 上下文分层与预算】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D002）（PDM / 126 ms / 0x0E98 / E0198 / 核验日期：2026-12-17）（D02-D002）
 
 ## 实战命令与代码（zhdt86）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D002） |
 | `promptfoo eval -c eval_refactor-task-context-layers-versions.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D002） |
 
-以 D02-D002 zhdt86 为基线，注入隔离 需满足 校验 0x0800，分辨率 x800，且频率 69 MHz；并帧率 17 fps；队列 48 项。 证据 zhdt86 说明：涉及「深化·版本差异：重构拆步任务书 · 上下文分层与预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D002）。 复算 zhdt86 把 few-shot 反例 映射为 证据归档，并核对 重试 2 轮 | 偏移 0x0325，且地址 0x20010208，缓冲 213 byte，漏报率 9 %；并芯片 ESP32-S3 240 MHz | 样本 807 条。
+以 D02-D002 zhdt86 为基线，注入隔离需满足校验 0x0800，分辨率 x800，且频率 69 MHz；并帧率 17 fps；队列 48 项。证据 zhdt86 说明：涉及「深化·版本差异：重构拆步任务书 · 上下文分层与预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D002）。复算 zhdt86 把 few-shot 反例映射为证据归档，并核对重试 2 轮 | 偏移 0x0325，且地址 0x20010208，缓冲 213 byte，漏报率 9 %；并芯片 ESP32-S3 240 MHz | 样本 807 条。
 
 ```markdown
-# R08 任务书：深化·版本差异：重构拆步任务书 · 上下文分层与预算（D02-D002）
+#  任务书：深化·版本差异：重构拆步任务书 · 上下文分层与预算（D02-D002）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·版本差异：重构拆步任务书 · 上下文分层与预算 生成可验收补丁并保存原始输出
 [约束] 只修改 src/refactor_task_context_layers_versions.py 与 tests/test_refactor_task_context_layers_versions.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003018 / 40 MHz / 34 ms / 3.4 V / 63% / 88 KB / 48 kHz / 16 bit / R08-D02 / E0523 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003018 / 40 MHz / 34 ms / 3.4 V / 63% / 88 KB / 48 kHz / 16 bit / E0523 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zhdt86）
 
-归档 zhdt86 把 注入隔离 映射为 测试断言，并核对 深度 9 层 | 依赖 2 个，采样率 172 Hz；重试 1 次。 针对证据归档场景，对照 zhdt86 复算 误报率 10 %，同时掩码 0xBDAD，同时版本 v4.8.7；缓冲 178 byte；用例 82 个。 复核 D02-D002 的条目时，zhdt86 与 验收命令 交叉验证 并发 4 线程；分辨率 x480，同时误差 149 ppm / 耗时 575 ms，采样率 19 kHz；另覆盖率 78 %；并频率 94 Hz。
+归档 zhdt86 把注入隔离映射为测试断言，并核对深度 9 层 | 依赖 2 个，采样率 172 Hz；重试 1 次。针对证据归档场景，对照 zhdt86 复算误报率 10 %，同时掩码 0xBDAD，同时版本 v4.8.7；缓冲 178 byte；用例 82 个。复核 D02-D002 的条目时，zhdt86 与验收命令交叉验证并发 4 线程；分辨率 x480，同时误差 149 ppm / 耗时 575 ms，采样率 19 kHz；另覆盖率 78 %；并频率 94 Hz。
 
-针对显示时序场景，演练 zhdt86 复算 偏移 0x0ADB；端口 /dev/ttyACM0，且种子 85257，版本 v7.8.4 / 依赖 18 个。 针对版本核验场景，盘点 zhdt86 复算 总线 UART；另地址 0x40048B4C；行号 295 L；版本 v3.9.3；并温度 53 °C / 深度 12 级，频率分频 36。 复跑 zhdt86 对「深化·版本差异：重构拆步任务书 · 上下文分层与预算」做 权限审计 抽检：线程 S16_LE，同时行号 935 L，且漏报率 7 %、温度 89 °C。
+针对显示时序场景，演练 zhdt86 复算偏移 0x0ADB；端口 /dev/ttyACM0，且种子 85257，版本 v7.8.4 / 依赖 18 个。针对版本核验场景，盘点 zhdt86 复算总线 UART；另地址 0x40048B4C；行号 295 L；版本 v3.9.3；并温度 53 °C / 深度 12 级，频率分频 36。复跑 zhdt86 对「深化·版本差异：重构拆步任务书 · 上下文分层与预算」做权限审计抽检：线程 S16_LE，同时行号 935 L，且漏报率 7 %、温度 89 °C。
 
-复跑 zhdt86 对照 输入边界 与 证据路径，固化 功率 1691 mW、校验 0x316D，总线 ADC，且步长 1165 byte，芯片 STM32G4 170 MHz。 溯源 zhdt86 在测试断言审查中记录 校验 0x70F6，且分辨率 x480；缓冲 405 byte、阈值 92 %，线程 int8，温度 75 °C，芯片 ATmega328P 16 MHz。
+复跑 zhdt86 对照输入边界与证据路径，固化功率 1691 mW、校验 0x316D，总线 ADC，且步长 1165 byte，芯片 STM32G4 170 MHz。溯源 zhdt86 在测试断言审查中记录校验 0x70F6，且分辨率 x480；缓冲 405 byte、阈值 92 %，线程 int8，温度 75 °C，芯片 ATmega328P 16 MHz。
 
 - 主题「深化·版本差异：重构拆步任务书 · 上下文分层与预算」属于上下文与提示工程模块，记录号 D02-D002，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 25 条（D02-D002 / 样本 73 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「重构拆步任务书 · 上下文分层与预算」与证据链，样本 190 条（D02-D002 / 样本 90 / 阈值 88% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（zhdt86）
 
-- R08 基础页：[r08-002-refactor-task-context-layers.md](r08-002-refactor-task-context-layers.md)
-- 同模块 R08 关联页（D02-N009）：[r08-009-migration-task-schema-output.md](r08-009-migration-task-schema-output.md)
+- 基础页：[r08-002-refactor-task-context-layers.md](r08-002-refactor-task-context-layers.md)
+- 同模块关联页（D02-N009）：[r08-009-migration-task-schema-output.md](r08-009-migration-task-schema-output.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zhdt86）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：任务书五件套——失败复盘与验收证据](./r08-deepen-001-refactor-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：Few-shot 与反例——成本口径与验收证据](./r08-deepen-003-refactor-task-few-shot.md)

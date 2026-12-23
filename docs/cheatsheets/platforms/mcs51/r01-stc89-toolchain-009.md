@@ -1,15 +1,13 @@
 ---
-title: "STC89 工具链命令速查表：反汇编/列表（STC89C52RC · R01-009）"
-description: "STC89 工具链命令速查表：反汇编/列表；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 工具链命令速查表：反汇编/列表（STC89C52RC）"
+description: "STC89 工具链命令速查表：反汇编/列表；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C52RC / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC89 工具链命令速查表：反汇编/列表（STC89C52RC · R01-009）
+# STC89 工具链命令速查表：反汇编/列表（STC89C52RC）
 
-> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -54,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | 反汇编/列表 | sdcc --debug main.c && s51 -t 8052 main.ihx | SDCC 4.4.0 | 仿真单步看 SFR/内存；Keil 用 .lst/.map 查看 |
 | 串口监控 | minicom -D /dev/ttyUSB0 -b 9600 | minicom 2.9 | 5V TTL；确认单片机发送格式与波特率；退出 Ctrl+A Ctrl+Q |
-| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
+| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
 | SDCC 编译选项 | sdcc -mmcs51 --model-small --opt-code-size main.c | SDCC 4.4.0 | --model-small 默认内部 RAM，变量多会溢出；--stack-auto 支持重入 |
 | 选项字节/熔丝 | STC-ISP 选项：IRC 频率、复位脚作 IO、WDT、EEPROM、LVD | STC-ISP v6.92 | 选项在下载时写入；不要把复位脚设 IO/启用 WDT 后忘记；保留恢复手段 |
 | printf/串口调试 | Keil: 重定向 putchar 到 SBUF；SDCC: 实现 putchar 或自行发送 | Keil C51 / SDCC | 8051 栈小，printf 可能占大量 Flash/RAM；量产日志精简 |
@@ -107,3 +105,7 @@ STC-ISP 选项：IRC 频率、复位脚作 IO、WDT、EEPROM、LVD
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc89-toolchain-006](./r01-stc89-toolchain-006.md)
+
+---
+
+**上一篇**：[STC89 工具链命令速查表：串口监控（STC89LE52RC (3.3V)](./r01-stc89-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 模块接线速查表：L298N/TB6612 电机驱动（STC89C52RC](./r01-stc89-wiring-001.md)

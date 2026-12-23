@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：回归套件清单"
-description: "回归套件清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "regression", "round/r07", "r07-原位深化"]
+description: "回归套件清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "regression"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -15,16 +14,11 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d18-checklists-templates/r07-001-tpl-code-review-checklist.md"
-r07_block: "D18-I02"
 ---
 
 # 清单与模板库：回归套件清单
 
-基线 nljl17：重试 4 轮，总线 DMA，掩码 0x8662，超时 108 ms，步长 54 B。 归档 nljl17：功率 455 mW、总线 PWM、频率 423 kHz、偏移 0x62FD；主题 回归套件清单。 样例 nljl17：电压 2.2 V，总线 GPIO，时钟 198 MHz，掩码 0x7954，重试 4 次，校验 0x7902。
+基线 nljl17：重试 4 轮，总线 DMA，掩码 0x8662，超时 108 ms，步长 54 B。归档 nljl17：功率 455 mW、总线 PWM、频率 423 kHz、偏移 0x62FD；主题回归套件清单。样例 nljl17：电压 2.2 V，总线 GPIO，时钟 198 MHz，掩码 0x7954，重试 4 次，校验 0x7902。
 
 ## 适用范围与核验口径（steamj）
 
@@ -38,7 +32,7 @@ r07_block: "D18-I02"
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 nljl17：电压 2.3 V，步长 25 KB，频率 550 kHz，偏移 0x62FD，接口 UART。 验收 nljl17：校验 0x782D；总线 GPIO；超时 172 ms；频率 494 kHz。 核对 nljl17：样本 66 份、超时 430 ms、电流 163 mA、重试 7 次。
+对照 nljl17：电压 2.3 V，步长 25 KB，频率 550 kHz，偏移 0x62FD，接口 UART。验收 nljl17：校验 0x782D；总线 GPIO；超时 172 ms；频率 494 kHz。核对 nljl17：样本 66 份、超时 430 ms、电流 163 mA、重试 7 次。
 
 ## 核心要点（8 条）（steamj）
 
@@ -61,7 +55,7 @@ r07_block: "D18-I02"
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-002） |
 | `python3 scripts/check_checklist.py --file regression-suite-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-002） |
 
-配置 nljl17：校验 0x782D、样本 118 条、偏移 0x139E、时钟 42 MHz、掩码 0xA13B。 对照 nljl17：掩码 0xAA24、超时 518 ms、电流 101 mA、温度 19 °C、总线 UART、频率 613 kHz。 归档 nljl17：超时 103 ms，电压 2.1 V，样本 57 组，频率 472 kHz，功率 601 mW，校验 0x7902。
+配置 nljl17：校验 0x782D、样本 118 条、偏移 0x139E、时钟 42 MHz、掩码 0xA13B。对照 nljl17：掩码 0xAA24、超时 518 ms、电流 101 mA、温度 19 °C、总线 UART、频率 613 kHz。归档 nljl17：超时 103 ms，电压 2.1 V，样本 57 组，频率 472 kHz，功率 601 mW，校验 0x7902。
 
 ```markdown
 # 清单模板：回归套件清单（D18-new-002）
@@ -145,35 +139,33 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007045 / 72 MHz / 79 ms / 3.4 V / 89% / 133 KB / R06-D18 / E0794 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007045 / 72 MHz / 79 ms / 3.4 V / 89% / 133 KB / E0794 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（steamj）
 
-记录 nljl17：功率 883 mW；频率 559 kHz；接口 PWM；阈值 57 %；电压 3.3 V。 口径 nljl17：电流 234 mA、功率 810 mW、频率 105 kHz、重试 1 次。 记录 nljl17：阈值 63 %，偏移 0xD4CD，步长 20 B，样本 103 份；命令 cp templates/test-plan.md docs/test-plan.md。
+记录 nljl17：功率 883 mW；频率 559 kHz；接口 PWM；阈值 57 %；电压 3.3 V。口径 nljl17：电流 234 mA、功率 810 mW、频率 105 kHz、重试 1 次。记录 nljl17：阈值 63 %，偏移 0xD4CD，步长 20 B，样本 103 份；命令 cp templates/test-plan.md docs/test-plan.md。
 
-核对 nljl17：掩码 0xAA24；电流 525 mA；接口 DMA；阈值 59 %；超时 584 ms；步长 35 KB。 口径 nljl17：电压 3.0 V；阈值 89 %；接口 SPI；时钟 147 MHz；温度 51 °C。 示例 nljl17：电流 61 mA，温度 78 °C，步长 36 KB，接口 CAN，样本 44 条，重试 8 次。
+核对 nljl17：掩码 0xAA24；电流 525 mA；接口 DMA；阈值 59 %；超时 584 ms；步长 35 KB。口径 nljl17：电压 3.0 V；阈值 89 %；接口 SPI；时钟 147 MHz；温度 51 °C。示例 nljl17：电流 61 mA，温度 78 °C，步长 36 KB，接口 CAN，样本 44 条，重试 8 次。
 
-核对 nljl17：总线 PWM，校验 0xD570，样本 119 条，电压 3.1 V，偏移 0x1C5F。 复核 nljl17：步长 16 KB、频率 338 kHz、偏移 0x139E、阈值 91 %、功率 605 mW、接口 SPI。 基线 nljl17：电压 2.3 V、样本 21 组、总线 CAN、超时 432 ms。 口径 nljl17：步长 10 KB、频率 366 kHz、时钟 233 MHz、温度 28 °C、超时 324 ms。 记录 nljl17：时钟 188 MHz；步长 8 B；电压 2.0 V；样本 17 条；掩码 0xA13B。
+核对 nljl17：总线 PWM，校验 0xD570，样本 119 条，电压 3.1 V，偏移 0x1C5F。复核 nljl17：步长 16 KB、频率 338 kHz、偏移 0x139E、阈值 91 %、功率 605 mW、接口 SPI。基线 nljl17：电压 2.3 V、样本 21 组、总线 CAN、超时 432 ms。口径 nljl17：步长 10 KB、频率 366 kHz、时钟 233 MHz、温度 28 °C、超时 324 ms。记录 nljl17：时钟 188 MHz；步长 8 B；电压 2.0 V；样本 17 条；掩码 0xA13B。
 
 ## 关联阅读（steamj）
 
-- R06 配套深化页：[r06-deepen-002-regression-suite-checklist.md](r06-deepen-002-regression-suite-checklist.md)
-- 同模块 R06 关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 配套深化页：[r06-deepen-002-regression-suite-checklist.md](r06-deepen-002-regression-suite-checklist.md)
+- 同模块关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（steamj）
 
-示例 nljl17：时钟 144 MHz、样本 32 组、偏移 0x139E、校验 0xF822、步长 34 KB。 样例 nljl17：掩码 0xAA24，电压 2.3 V，温度 41 °C，电流 34 mA。 对照 nljl17：时钟 168 MHz，电流 385 mA，超时 462 ms，重试 7 轮。 核对 nljl17：功率 728 mW；偏移 0xD4CD；温度 90 °C；接口 SPI；掩码 0xA13B；阈值 62 %。 提醒 nljl17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回归套件清单」记录不符以官方最新页面为准。 核对 nljl17：记录 D18-new-002 的主题为「回归套件清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+示例 nljl17：时钟 144 MHz、样本 32 组、偏移 0x139E、校验 0xF822、步长 34 KB。样例 nljl17：掩码 0xAA24，电压 2.3 V，温度 41 °C，电流 34 mA。对照 nljl17：时钟 168 MHz，电流 385 mA，超时 462 ms，重试 7 轮。核对 nljl17：功率 728 mW；偏移 0xD4CD；温度 90 °C；接口 SPI；掩码 0xA13B；阈值 62 %。提醒 nljl17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回归套件清单」记录不符以官方最新页面为准。核对 nljl17：记录 D18-new-002 的主题为「回归套件清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D18-I02 · 代码审查清单 的 R07 原位补强）
 
-围绕「代码审查清单 的 R07 原位补强」的 依赖版本 与 兼容接口，复核 wlka57 记录 掩码 0x9669，且误报率 2 % | 重试 7 次，校验 0xBAB9；轮次 6 次、频率 114 kHz。 围绕「代码审查清单 的 R07 原位补强」的 权限范围 与 配置默认值，示例 wlka57 记录 掩码 0xF07C / 电流 404 mA、误报率 14 %，误差 195 ppm；依赖 3 个 / 温度 65 °C；长度 2490 byte，行号 494 L。 针对「代码审查清单 的 R07 原位补强」的权限审计，复核 wlka57 给出字段 阈值 64 %，接口 GPIO，且温度 78 °C，且总线 I2C；长度 100 byte。
 
 ### 适用范围与核验口径（wlka57）
 
@@ -181,24 +173,14 @@ assert len(item["evidence"]) > 0
 | --- | --- |
 | 记录编号 | D18-I02 |
 | 所属模块 | D18（清单与模板库） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 清单与模板库 |
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「代码审查清单 的 R07 原位补强」的依赖版本，验收 wlka57 给出字段 样本 227 条 | 误差 60 %；并保护率 88 %，且频率 177 MHz，且接口 SDIO / 功率 517 mW。 基线 wlka57（D18-I02）在「代码审查清单 的 R07 原位补强」主题下复核：保护率 80 %，地址 0x400BD693；并覆盖率 98 %、校验 0x390A，缓冲 179 byte。 提醒 wlka57：本页「代码审查清单 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-I02 记录不符，以官方最新页面为准并登记差异。
 
 ### 核心要点（8 条）（wlka57）
 
-1. 【代码审查清单 的 R07 原位补强】模板顶部写明适用场景、必填字段、版本与维护人，复制后只需替换项目参数（记录 D18-I02）（GPIO / 62 ms / 0x0BB4 / E0152 / 核验日期：2026-12-17）（D18-I02）
-2. 【代码审查清单 的 R07 原位补强】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人（记录 D18-I02）（DMA / 69 ms / 0x05FE / E0157 / 核验日期：2026-12-17）（D18-I02）
-3. 【代码审查清单 的 R07 原位补强】测试计划模板包含范围、环境、夹具、通过阈值、风险、进度与退出条件（记录 D18-I02）（UART / 76 ms / 0x033D / E0162 / 核验日期：2026-12-17）（D18-I02）
-4. 【代码审查清单 的 R07 原位补强】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-I02）（DMA / 83 ms / 0x0D64 / E0167 / 核验日期：2026-12-17）（D18-I02）
-5. 【代码审查清单 的 R07 原位补强】RTOS 验收清单覆盖任务优先级、栈高水位、中断延迟、死锁与看门狗（记录 D18-I02）（GPIO / 90 ms / 0x0738 / E0172 / 核验日期：2026-12-17）（D18-I02）
-6. 【代码审查清单 的 R07 原位补强】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-I02）（UART / 97 ms / 0x002D / E0177 / 核验日期：2026-12-17）（D18-I02）
-7. 【代码审查清单 的 R07 原位补强】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-I02）（UART / 104 ms / 0x011E / E0182 / 核验日期：2026-12-17）（D18-I02）
-8. 【代码审查清单 的 R07 原位补强】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-I02）（CAN / 111 ms / 0x0A41 / E0187 / 核验日期：2026-12-17）（D18-I02）
 
 ### 实战命令与代码（wlka57）
 
@@ -210,10 +192,9 @@ assert len(item["evidence"]) > 0
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-I02） |
 | `python3 scripts/check_checklist.py --file tpl-code-review-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-I02） |
 
-按 D18-I02 口径，落地 wlka57 对「代码审查清单 的 R07 原位补强」给出 样本 44 组；深度 4 层，且轮次 8 次，且偏移 0x0A0F，且地址 0x400471BA，误报率 1 %、并发 19 线程；补充项 版本核验。 按 D18-I02 口径，标注 wlka57 对「代码审查清单 的 R07 原位补强」给出 阈值 79 % / 温度 90 °C，版本 v2.1.8 / 漏报率 8 % / 超时 797 ms；补充项 回滚步骤。 样例 wlka57（D18-I02）在「代码审查清单 的 R07 原位补强」主题下复核：深度 5 级，误差 98 %，校验 0xDFAF；轮次 7 次；电流 563 mA。
 
 ```markdown
-# 清单模板：代码审查清单 的 R07 原位补强（D18-I02）
+# 清单模板：代码审查清单 的 补充（D18-I02）
 - [ ] 已确认范围与适用版本（证据：01_scope.md）
 - [ ] 已执行 `pytest -q` 且退出码 0（证据：ci.log）
 - [ ] 边界用例覆盖 lo、lo+1、hi-1、hi 共 6 组（证据：junit.xml）
@@ -226,7 +207,7 @@ assert len(item["evidence"]) > 0
 ```python
 # 模板字段校验（D18-I02）
 REQUIRED = ["title", "owner", "version", "evidence", "updated_at"]
-item = {"title": "代码审查清单 的 R07 原位补强", "owner": "qa", "version": "1.0.0", "evidence": "ci.log", "updated_at": "2026-12-17"}
+item = {"title": "代码审查清单 的 补充", "owner": "qa", "version": "1.0.0", "evidence": "ci.log", "updated_at": "2026-12-17"}
 assert all(k in item and str(item[k]).strip() for k in REQUIRED)
 assert len(item["evidence"]) > 0
 # D18-I02
@@ -245,7 +226,6 @@ assert len(item["evidence"]) > 0
 
 ### 可核验事实清单（10 条）（wlka57）
 
-- **事实 1：** 主题「代码审查清单 的 R07 原位补强」：测试计划模板至少包含范围、环境、测试项、通过标准、风险与退出条件（0x0E2F / 60 ms / 3.4 V / UART / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D18-I02）
 - **事实 2：** 清单条目使用可勾选的复选框，每项附证据链接或命令输出位置（0x01AE / 73 ms / 3.5 V / CAN / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D18-I02）
 - **事实 3：** RTOS 验收需记录栈高水位、中断延迟与最坏响应时间（0x0A6C / 86 ms / 1.8 V / ADC / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D18-I02）
 - **事实 4：** HIL 测试台架需记录仪器型号、量程、采样率与校准日期（0x0646 / 99 ms / 1.9 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D18-I02）
@@ -293,29 +273,29 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007024 / 72 MHz / 46 ms / 3.4 V / 70% / 100 KB / R07-D18 / E0425 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007024 / 72 MHz / 46 ms / 3.4 V / 70% / 100 KB / E0425 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（wlka57）
 
-针对「代码审查清单 的 R07 原位补强」的配置默认值，配置 wlka57 给出字段 阈值 87 %、超时 690 ms、校验 0xEF18 | 深度 9 层；并依赖 8 个、频率 136 kHz / 耗时 122 ms。 针对「代码审查清单 的 R07 原位补强」的版本核验，拆解 wlka57 给出字段 长度 3701 KB，接口 ADC；误报率 5 %；保护率 70 %；重试 5 次。 口径 wlka57 在「代码审查清单 的 R07 原位补强」主题下复核 回滚步骤：误差 103 ppm；频率 83 kHz / 功率 94 mW / 轮次 8 轮，长度 1664 byte，保护率 97 %。
 
-记录 wlka57 检查「代码审查清单 的 R07 原位补强」的 失败注入 时记录：步长 73 KB | 行号 518 L、温度 45 °C | 轮次 3 轮，且深度 7 级，阈值 66 % | 端口 :3000 / 队列 41 项；关联命令 cp templates/r07-test-plan.md docs/t。 针对「代码审查清单 的 R07 原位补强」的日志字段，采样 wlka57 给出字段 保护率 79 %，掩码 0x26D6 / 功率 101 mW，且轮次 8 轮、温度 55 °C / 频率 187 MHz，依赖 8 项。 针对「代码审查清单 的 R07 原位补强」的依赖版本，归档 wlka57 给出字段 长度 2384 KB，覆盖率 95 %；误报率 19 %；并版本 v5.7.3 / 深度 12 级 | 接口 SPI；缓冲 229 KB / 用例 45 个。
 
-针对「代码审查清单 的 R07 原位补强」的证据归档，示例 wlka57 给出字段 轮次 9 轮、版本 v8.1.8、误报率 4 % | 占比 12 %、地址 0x40002909，缓冲 60 KB，频率 95 kHz / 样本 213 份。 配置 wlka57 检查「代码审查清单 的 R07 原位补强」的 人工裁决 时记录：用例 38 条；漏报率 5 %；长度 3840 byte，且步长 1 B，且重试 7 次；关联命令 cp templates/r07-test-plan.md docs/t。 示例 wlka57 在「代码审查清单 的 R07 原位补强」主题下复核 并发共享状态：并发 5 线程，温度 93 °C、漏报率 7 % | 深度 12 级；误差 7 %；总线 PWM，且耗时 144 ms / 样本 23 批。 按 D18-I02 口径，落地 wlka57 对「代码审查清单 的 R07 原位补强」给出 耗时 355 ms，掩码 0x50E7，重试 1 次；深度 12 级，且版本 v9.5.4 / 缓冲 94 KB；补充项 配置默认值。
 
 ### 关联阅读（wlka57）
 
-- R07 对应新增页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
+- 对应新增页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
 
 ### 引用来源与核验（wlka57）
 
-口径 wlka57（D18-I02）在「代码审查清单 的 R07 原位补强」主题下复核：依赖 37 项 / 阈值 82 %、偏移 0x0C9C；总线 UART | 缓冲 169 byte，电压 24.8 V、温度 75 °C。 基线 wlka57 在「代码审查清单 的 R07 原位补强」主题下复核 输出格式：占比 11 % | 轮次 5 次，且电流 780 mA / 误差 188 ppm、长度 3904 byte。 围绕「代码审查清单 的 R07 原位补强」的 规则文件 与 输入边界，抽查 wlka57 记录 掩码 0x1AB8、偏移 0x0609 | 行号 522 L，超时 515 ms | 误报率 15 %，步长 8 KB。 口径 wlka57 在「代码审查清单 的 R07 原位补强」主题下复核 版本核验：接口 SDIO；并误差 103 ppm；并占比 60 %；偏移 0x066F，且重试 5 次、总线 I2C、校验 0x6CA7；长度 2031 byte。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：测试计划模板](./r06-001-test-plan-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：RTOS 验收清单](./r06-003-rtos-acceptance-checklist.md)

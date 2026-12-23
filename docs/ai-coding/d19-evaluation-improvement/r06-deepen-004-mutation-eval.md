@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：变异评测——R06 失败案例、复现验证与清单"
-description: "变异评测：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "mutation", "deepen"]
+title: "深化：评测与持续改进：变异评测—— 失败案例、复现验证与清单"
+description: "变异评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "mutation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-004-mutation-eval.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "LangSmith 文档 · https://docs.smith.langchain.com/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：变异评测——R06 失败案例、复现验证与清单
+# 评测与持续改进：变异评测—— 失败案例、复现验证与清单
 
-复核 ivtv67：校验 0xFD6E，温度 92 °C，频率 165 kHz，阈值 80 %，重试 1 轮，电压 2.1 V。 归档 ivtv67：电压 3.4 V、校验 0x7E3B、总线 SPI、接口 UART、阈值 90 %、时钟 151 MHz；主题 变异评测。 对照 ivtv67：温度 24 °C、电压 2.1 V、功率 315 mW、样本 87 份、偏移 0x3D8A、时钟 203 MHz。
+复核 ivtv67：校验 0xFD6E，温度 92 °C，频率 165 kHz，阈值 80 %，重试 1 轮，电压 2.1 V。归档 ivtv67：电压 3.4 V、校验 0x7E3B、总线 SPI、接口 UART、阈值 90 %、时钟 151 MHz；主题变异评测。对照 ivtv67：温度 24 °C、电压 2.1 V、功率 315 mW、样本 87 份、偏移 0x3D8A、时钟 203 MHz。
 
 ## 适用范围与核验口径（rufsme）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ivtv67：阈值 70 %、时钟 28 MHz、偏移 0xC7AA、频率 711 kHz。 记录 ivtv67：温度 56 °C；步长 12 KB；样本 102 组；电压 1.9 V；功率 706 mW。 跟踪 ivtv67：超时 336 ms、步长 25 KB、总线 UART、偏移 0xD7CE、时钟 115 MHz。
+配置 ivtv67：阈值 70 %、时钟 28 MHz、偏移 0xC7AA、频率 711 kHz。记录 ivtv67：温度 56 °C；步长 12 KB；样本 102 组；电压 1.9 V；功率 706 mW。跟踪 ivtv67：超时 336 ms、步长 25 KB、总线 UART、偏移 0xD7CE、时钟 115 MHz。
 
 ## 核心要点（8 条）（rufsme）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-004） |
 | `promptfoo eval -c eval_mutation-eval.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-004） |
 
-归档 ivtv67：电流 665 mA；超时 544 ms；掩码 0xC8CF；偏移 0xD7CE；时钟 105 MHz。 记录 ivtv67：电压 3.1 V，电流 835 mA，温度 37 °C，频率 351 kHz，超时 143 ms。 样例 ivtv67：时钟 191 MHz；频率 525 kHz；总线 DMA；接口 GPIO；电压 3.1 V。
+归档 ivtv67：电流 665 mA；超时 544 ms；掩码 0xC8CF；偏移 0xD7CE；时钟 105 MHz。记录 ivtv67：电压 3.1 V，电流 835 mA，温度 37 °C，频率 351 kHz，超时 143 ms。样例 ivtv67：时钟 191 MHz；频率 525 kHz；总线 DMA；接口 GPIO；电压 3.1 V。
 
 ```yaml
 # 评测配置：变异评测（D19-deepen-004）
@@ -148,31 +146,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0AC / 112 MHz / 182 ms / 3.1 V / 62% / 236 KB / R06-D19 / E01012 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0AC / 112 MHz / 182 ms / 3.1 V / 62% / 236 KB / E01012 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rufsme）
 
-样例 ivtv67：电流 743 mA；掩码 0xCA21；超时 262 ms；频率 49 kHz；时钟 162 MHz。 归档 ivtv67：电流 73 mA；阈值 57 %；偏移 0xC7AA；超时 259 ms；掩码 0x4C13；总线 SPI。 基线 ivtv67：掩码 0x3139、频率 718 kHz、总线 PWM、时钟 99 MHz；命令 promptfoo eval -c eval.yaml。
+样例 ivtv67：电流 743 mA；掩码 0xCA21；超时 262 ms；频率 49 kHz；时钟 162 MHz。归档 ivtv67：电流 73 mA；阈值 57 %；偏移 0xC7AA；超时 259 ms；掩码 0x4C13；总线 SPI。基线 ivtv67：掩码 0x3139、频率 718 kHz、总线 PWM、时钟 99 MHz；命令 promptfoo eval -c eval.yaml。
 
-配置 ivtv67：超时 416 ms；电压 3.4 V；频率 662 kHz；步长 48 KB；电流 828 mA；阈值 60 %。 样例 ivtv67：超时 144 ms，偏移 0xA5A3，总线 SPI，功率 180 mW，温度 71 °C，阈值 59 %。 归档 ivtv67：电压 3.2 V；功率 113 mW；偏移 0xC7AA；阈值 69 %；样本 51 份。
+配置 ivtv67：超时 416 ms；电压 3.4 V；频率 662 kHz；步长 48 KB；电流 828 mA；阈值 60 %。样例 ivtv67：超时 144 ms，偏移 0xA5A3，总线 SPI，功率 180 mW，温度 71 °C，阈值 59 %。归档 ivtv67：电压 3.2 V；功率 113 mW；偏移 0xC7AA；阈值 69 %；样本 51 份。
 
-对照 ivtv67：频率 220 kHz、总线 DMA、时钟 188 MHz、阈值 73 %、接口 CAN。 记录 ivtv67：样本 47 组、时钟 113 MHz、电流 79 mA、校验 0xD263、温度 22 °C。 核对 ivtv67：总线 DMA，重试 6 次，接口 CAN，频率 468 kHz，偏移 0x3D8A，功率 466 mW。 复核 ivtv67：超时 274 ms；阈值 55 %；温度 49 °C；接口 ADC；校验 0x7BB3。 记录 ivtv67：阈值 67 %，重试 2 轮，步长 8 B，总线 SPI。
+对照 ivtv67：频率 220 kHz、总线 DMA、时钟 188 MHz、阈值 73 %、接口 CAN。记录 ivtv67：样本 47 组、时钟 113 MHz、电流 79 mA、校验 0xD263、温度 22 °C。核对 ivtv67：总线 DMA，重试 6 次，接口 CAN，频率 468 kHz，偏移 0x3D8A，功率 466 mW。复核 ivtv67：超时 274 ms；阈值 55 %；温度 49 °C；接口 ADC；校验 0x7BB3。记录 ivtv67：阈值 67 %，重试 2 轮，步长 8 B，总线 SPI。
 
 ## 关联阅读（rufsme）
 
-- R06 基础页：[r06-004-mutation-eval.md](r06-004-mutation-eval.md)
-- 同模块 R06 关联页（D19-new-007）：[r06-007-regression-gate.md](r06-007-regression-gate.md)
+- 基础页：[r06-004-mutation-eval.md](r06-004-mutation-eval.md)
+- 同模块关联页（D19-new-007）：[r06-007-regression-gate.md](r06-007-regression-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 sag82：样本 69 条，阈值 82%，超时 99 ms，校验 0x0F02，PWM 总线 147 MHz，主题 变异评测，核验日期 2026-12-17。 记录 sag82：样本 17 条，阈值 68%，超时 327 ms，校验 0x0491，SPI 总线 109 MHz，主题 变异评测，核验日期 2026-12-17。
+记录 sag82：样本 69 条，阈值 82%，超时 99 ms，校验 0x0F02，PWM 总线 147 MHz，主题变异评测，核验日期 2026-12-17。记录 sag82：样本 17 条，阈值 68%，超时 327 ms，校验 0x0491，SPI 总线 109 MHz，主题变异评测，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rufsme）
 
-配置 ivtv67：校验 0xFD6E；掩码 0xCA21；功率 359 mW；电压 2.7 V。 核对 ivtv67：超时 338 ms；温度 24 °C；电压 2.7 V；阈值 91 %；校验 0x7BB3；步长 5 KB。 样例 ivtv67：电压 2.9 V；掩码 0xCA21；偏移 0xC7AA；样本 87 组。 样例 ivtv67：掩码 0x3139；总线 ADC；功率 632 mW；步长 26 B；电流 880 mA。 提醒 ivtv67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异评测」记录不符以官方最新页面为准。 核对 ivtv67：记录 D19-deepen-004 的主题为「变异评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+配置 ivtv67：校验 0xFD6E；掩码 0xCA21；功率 359 mW；电压 2.7 V。核对 ivtv67：超时 338 ms；温度 24 °C；电压 2.7 V；阈值 91 %；校验 0x7BB3；步长 5 KB。样例 ivtv67：电压 2.9 V；掩码 0xCA21；偏移 0xC7AA；样本 87 组。样例 ivtv67：掩码 0x3139；总线 ADC；功率 632 mW；步长 26 B；电流 880 mA。提醒 ivtv67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异评测」记录不符以官方最新页面为准。核对 ivtv67：记录 D19-deepen-004 的主题为「变异评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：修复成功率—— 失败案例、复现验证与清单](./r06-deepen-003-repair-success-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：覆盖率评测—— 失败案例、复现验证与清单](./r06-deepen-005-coverage-eval.md)

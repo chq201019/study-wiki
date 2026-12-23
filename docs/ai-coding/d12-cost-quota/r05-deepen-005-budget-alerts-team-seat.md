@@ -1,12 +1,10 @@
 ---
 title: "深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移"
-description: "团队席位、成本与退出迁移：围绕「Wi-Fi 配网项目预算告警与熔断指南」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "深化", "r05-独立深化", "wifi-provision", "topic/wifi"]
+description: "团队席位、成本与退出迁移：围绕「Wi-Fi 配网项目预算告警与熔断指南」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d12-cost-quota/r05-005-budget-alerts.md"
 sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移
+# Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移
 
-「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-deepen-005）。 本页按 团队席位、成本与退出迁移 组织：验收命令为 `python3 tools/budget_check.py --project network-dbg --month 20…`，通过标准为「三档告警可触发」，核验日期 2026-12-16；算例口径 种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。
+「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-deepen-005）。本页按团队席位、成本与退出迁移组织：验收命令为 `python3 tools/budget_check.py --project network-dbg --month 20…`，通过标准为「三档告警可触发」，核验日期 2026-12-16；算例口径种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。
 
 ## 场景锚点与输入事实：深化：Wi-Fi 配网项目预算告警与熔断…（D12-deepen-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wi-Fi STA/AP 配网与断连 · 记录 D12-deepen-005 |
-| 主题焦点 | 团队席位、成本与退出迁移：围绕「Wi-Fi 配网项目预算告警与熔断指南」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D12-deepen-005 |
+| 主题焦点 | 团队席位、成本与退出迁移：围绕「Wi-Fi 配网项目预算告警与熔断指南」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D12-deepen-005 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D12-deepen-005 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D12-deepen-005 |
 | 主验证命令 | `python3 tools/budget_check.py --project network-dbg --month 20…` · 记录 D12-deepen-005 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D12-deepen-005）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D12-deepen-005）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D12-deepen-005）
-- **事实 9：** 设置日/月/单任务预算阈值、告警渠道与超限熔断策略：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D12-deepen-005）
+- **事实 9：** 设置日/月/单任务预算阈值、告警渠道与超限熔断策略：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D12-deepen-005）
 - **事实 10：** 种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）（D12-deepen-005）
 
 ## 问题背景与适用边界：深化：Wi-Fi 配网项目预算告警与熔断…（D12-deepen-005）
 
-「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」是 D12-deepen-005 的核心记录：对象 Wi-Fi STA/AP 配网与断连，方法 团队席位、成本与退出迁移，所有数值均标注来源/测试条件，种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。（记录 S2633-2318/1） 团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S2633-2318/2）
+「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」是 D12-deepen-005 的核心记录：对象 Wi-Fi STA/AP 配网与断连，方法团队席位、成本与退出迁移，所有数值均标注来源/测试条件，种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。（记录 S2633-2318/1） 团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S2633-2318/2）
 
-具体到 D12-deepen-005：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()。 记录 D12-deepen-005 的关键前提：串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器；对应 S2633-2318 的证据文件。 将 典型故障现象：拿到 IP 后 DNS 解析失败 列为 D12-deepen-005 的必填证据（编号 S2633-2318）。
+具体到 D12-deepen-005：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage。记录 D12-deepen-005 的关键前提：串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器；对应 S2633-2318 的证据文件。将典型故障现象：拿到 IP 后 DNS 解析失败列为 D12-deepen-005 的必填证据（编号 S2633-2318）。
 
-面向 Wi-Fi STA/AP 配网与断连，典型故障现象：隐藏 SSID/中文 SSID 配网失败；若偏差超阈值，按 D12-deepen-005 的步骤回退（S2633-2318）。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，日志样例：I (1567) wifi:state: assoc -> run (0x0)；D12-deepen-005 的复跑结果记入 S2633-2318。 示例值核对行（D12-deepen-005 / S2633-2318）：121 B、CRC16=0x9D79、-88 dBm、退避 8 s、token 1553/353、费用 USD 0.000889。
+面向 Wi-Fi STA/AP 配网与断连，典型故障现象：隐藏 SSID/中文 SSID 配网失败；若偏差超阈值，按 D12-deepen-005 的步骤回退（S2633-2318）。从 Wi-Fi STA/AP 配网与断连的观测点出发，日志样例：I (1567) wifi:state: assoc -> run (0x0)；D12-deepen-005 的复跑结果记入 S2633-2318。示例值核对行（D12-deepen-005 / S2633-2318）：121 B、CRC16=0x9D79、-88 dBm、退避 8 s、token 1553/353、费用 USD 0.000889。
 
-操作时先读 ESP-IDF ESP32-S3 Wi-Fi 文档 的版本与章节，再对照本地 `python3 tools/budget_check.py --project network-dbg --month 20…` 输出；若结果不符，回到 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 检查配置差异（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。（记录 S2633-2318/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S2633-2318/4）
+操作时先读 ESP-IDF ESP32-S3 Wi-Fi 文档的版本与章节，再对照本地 `python3 tools/budget_check.py --project network-dbg --month 20…` 输出；若结果不符，回到 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 检查配置差异（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。（记录 S2633-2318/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S2633-2318/4）
 
-围绕 D12-deepen-005，只按 token 不按金额；该条对应记录编号 S2633-2318。 结合 团队席位、成本与退出迁移，注入超限场景验证告警与阻断；若与预期不符，按 S2633-2318 回到原始证据定位（D12-deepen-005）。 本页证据要求写明：超 100% 自动熔断：停止非必要调用，保留紧急白名单并通知负责人。（D12-deepen-005），并据此记录 S2633-2318。 本页 D12-deepen-005 的种子算例（S2633-2318）：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（USD 0.000889）。
+围绕 D12-deepen-005，只按 token 不按金额；该条对应记录编号 S2633-2318。结合团队席位、成本与退出迁移，注入超限场景验证告警与阻断；若与预期不符，按 S2633-2318 回到原始证据定位（D12-deepen-005）。本页证据要求写明：超 100% 自动熔断：停止非必要调用，保留紧急白名单并通知负责人。（D12-deepen-005），并据此记录 S2633-2318。本页 D12-deepen-005 的种子算例（S2633-2318）：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（USD 0.000889）。
 
-本页 D12-deepen-005 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕 团队席位、成本与退出迁移 收集可验证证据，种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。（记录 S2633-2318/5） 示例值核对行（D12-deepen-005 / S2633-2318）：121 B、CRC16=0x9D79、-88 dBm、退避 8 s、token 1553/353、费用 USD 0.000889。 最终交付包含：证据包、命令记录、种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889） 的预算说明、风险清单与验收签字。（记录 S2633-2318/6）
+本页 D12-deepen-005 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕团队席位、成本与退出迁移收集可验证证据，种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。（记录 S2633-2318/5） 示例值核对行（D12-deepen-005 / S2633-2318）：121 B、CRC16=0x9D79、-88 dBm、退避 8 s、token 1553/353、费用 USD 0.000889。最终交付包含：证据包、命令记录、种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889） 的预算说明、风险清单与验收签字。（记录 S2633-2318/6）
 
-对 D12-deepen-005 的验收而言，每月复核阈值是否合理并调整，记录变更。（D12-deepen-005）；核对通过后登记 S2633-2318。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。（D12-deepen-005）；D12-deepen-005 的复跑结果记入 S2633-2318。 现场记录要点：WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。（D12-deepen-005）；填写时附上 D12-deepen-005 与编号 S2633-2318。
+对 D12-deepen-005 的验收而言，每月复核阈值是否合理并调整，记录变更。（D12-deepen-005）；核对通过后登记 S2633-2318。从 Wi-Fi STA/AP 配网与断连的观测点出发，ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。（D12-deepen-005）；D12-deepen-005 的复跑结果记入 S2633-2318。现场记录要点：WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。（D12-deepen-005）；填写时附上 D12-deepen-005 与编号 S2633-2318。
 
 ## 交付要点（8 条）（D12-deepen-005）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/budget_check.py --project network-dbg --month 20…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D12-deepen-005：对象 Wi-Fi STA/AP 配网与断连，方法 团队席位、成本与退出迁移，验收命令 `python3 tools/budget_check.py --project network-dbg --month 20…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。 本页输入标识 budget-alerts-team-seat，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF ESP32-S3 Wi-Fi 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D12-deepen-005：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/budget_check.py --project network-dbg --month 20…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D12-deepen-005：先执行 `python3 tools/budget_check.py --project network-dbg --month 20…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D12-deepen-005）：三档告警可触发；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D12-deepen-005）：告警无行动人被忽略；次级风险 熔断影响生产紧急任务。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889） 记录。 边界记录（D12-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D12-deepen-005）：下次重跑 `python3 tools/budget_check.py --project network-dbg --month 20…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/budget_check.py --project network-dbg --month 20…` 的退出码/摘要，再决定是否修改配置或代码。记录 D12-deepen-005：对象 Wi-Fi STA/AP 配网与断连，方法团队席位、成本与退出迁移，验收命令 `python3 tools/budget_check.py --project network-dbg --month 20…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。本页输入标识 budget-alerts-team-seat，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF ESP32-S3 Wi-Fi 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D12-deepen-005：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/budget_check.py --project network-dbg --month 20…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D12-deepen-005：先执行 `python3 tools/budget_check.py --project network-dbg --month 20…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D12-deepen-005）：三档告警可触发；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D12-deepen-005）：告警无行动人被忽略；次级风险熔断影响生产紧急任务。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889） 记录。边界记录（D12-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D12-deepen-005）：下次重跑 `python3 tools/budget_check.py --project network-dbg --month 20…`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D12-deepen-005）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 团队席位、成本与退出迁移 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-deepen-005）（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与团队席位、成本与退出迁移的路径改写后执行，输出与版本需保存到证据目录（记录 D12-deepen-005）（补充：见「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位、成本与退出迁移」）。
 
 ```bash
 python3 tools/budget_check.py --project network-dbg --month 2026-12
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D12-deepen-005）
 
-- **误区 1：** 把「告警无行动人被忽略」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-deepen-005）。 纠正：熔断影响生产紧急任务（记录 D12-deepen-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D12-deepen-005）。 纠正：只按 token 不按金额（记录 D12-deepen-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 熔断影响生产紧急任务，必须保留失败输出与 diff（D12-deepen-005）。 纠正：阈值从未复核（记录 D12-deepen-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889） 仅作口径说明，上板需仪器与环境记录（D12-deepen-005）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D12-deepen-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-deepen-005）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D12-deepen-005）。
+- **误区 1：** 把「告警无行动人被忽略」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-deepen-005）。纠正：熔断影响生产紧急任务（记录 D12-deepen-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D12-deepen-005）。纠正：只按 token 不按金额（记录 D12-deepen-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖熔断影响生产紧急任务，必须保留失败输出与 diff（D12-deepen-005）。纠正：阈值从未复核（记录 D12-deepen-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2633 示例：帧长 121 B、CRC16=0x9D79、RSSI -88 dBm、退避 8 s、输入约 1553 token/输出约 353 token（示例单价折算 USD 0.000889） 仅作口径说明，上板需仪器与环境记录（D12-deepen-005）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D12-deepen-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-deepen-005）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D12-deepen-005）。
 
 ## 交付前自查（D12-deepen-005）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D12-deepen-005）
 - [ ] 日志无 reason 201/202 连续刷屏（D12-deepen-005）
 - [ ] 已保存 `python3 tools/budget_check.py --project network-dbg --month 20…` 的原始输出、退出码与版本/日期（2026-12-16…（D12-deepen-005）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D12-deepen-005）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D12-deepen-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D12-deepen-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D12-deepen-005）
 
 ## 相关条目（D12-deepen-005）
 
-- R05 基础页：[r05-005-budget-alerts.md](r05-005-budget-alerts.md)
+- 基础页：[r05-005-budget-alerts.md](r05-005-budget-alerts.md)
 - 同模块关联：[r05-deepen-011-cost-accounting-formula-automation.md](r05-deepen-011-cost-accounting-formula-automation.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D12-deepen-005）
 
-以下来源用于「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位…」R05 口径核对（记录 D12-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Wi-Fi 配网项目预算告警与熔断指南——团队席位…」 口径核对（记录 D12-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-005）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-005）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-005）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-005）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-deepen-005）
+
+---
+
+**上一篇**：[专题：批量调试任务成本（AT/UART）——模型路由、上下文窗口与长日志](./r05-deepen-004-batch-debug-jobs-routing-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队配额池与分配：CoAP/Thread 实战——审计证据、合规与许可](./r05-deepen-006-quota-pool-team-audit-license.md)

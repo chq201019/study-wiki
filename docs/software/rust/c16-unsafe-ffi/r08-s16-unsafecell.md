@@ -1,17 +1,13 @@
 ---
-title: "C16 Unsafe 与 FFI r08-s16：内部可变性 UnsafeCell 封装"
-description: "C16 Unsafe 与 FFI r08-s16：内部可变性 UnsafeCell 封装：内部可变性 UnsafeCell 封装（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C16 Unsafe 与 FFI 内部可变性 UnsafeCell 封装"
+description: "C16 Unsafe 与 FFI r08-s16：内部可变性 UnsafeCell 封装：内部可变性 UnsafeCell 封装（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c16"
   - "main-section"
   - "topic/unsafe"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "cbindgen 文档（github.com/mozilla/cbindgen，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C16 Unsafe 与 FFI r08-s16：内部可变性 UnsafeCell 封装
+# C16 Unsafe 与 FFI 内部可变性 UnsafeCell 封装
 
 > 「内部可变性 UnsafeCell 封装」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「内部可变性 UnsafeCell 封装」所属：C16 Unsafe 与 FFI｜类型：主章节｜节号：r08-s16｜主题：内部可变性 UnsafeCell 封装
 
@@ -46,29 +42,29 @@ verified_at: "2026-12-17"
 
 如果曾在C16 Unsafe 与（参照「内部可变性 UnsafeCell 封装」） FFI相关代码里踩坑（参照「内部可变性 UnsafeCell 封装」），「内部可变性 UnsafeCell 封装」适合用反例加深理解，而不是只读结论，这一点在「内部可变性 UnsafeCell 封装」中很关键。从工程视角看，「内部可变性 UnsafeCell 封装」是Unsafe 与 FFI 的「内部可变性 UnsafeCell 封装」相关规则中一个可控切片（见「内部可变性 UnsafeCell 封装」），适合先写测试再扩展实现，可在「内部可变性 UnsafeCell 封装」中复核。理解「内部可变性 UnsafeCell 封装」的关键是追问数据在哪里分配（见「内部可变性 UnsafeCell 封装」）、谁负责释放、错误如何跨边界传递，可在「内部可变性 UnsafeCell 封装」中复核。
 
-### 要点 1：内部可变性 UnsafeCell 封装 的性能边界
+### 要点 1：内部可变性 UnsafeCell 封装的性能边界
 
-学「内部可变性 UnsafeCell 封装」时，先确认内部可变性 UnsafeCell 封装 的性能边界与配置解析前提，可在「内部可变性 UnsafeCell 封装」中复核。评审「内部可变性 UnsafeCell 封装」时请核对，*const T 与 *mut T 是裸指针（「内部可变性 UnsafeCell 封装」），解引用必须在 unsafe 块中进行（见「内部可变性 UnsafeCell 封装」），创建裸指针本身不受安全代码的借用检查约束，在「内部可变性 UnsafeCell 封装」中需再次确认。在内部可变性 UnsafeCell 封装 的性能边界，先验证帧缓冲和编译诊断（核对「内部可变性 UnsafeCell 封装」），再比较基线。围绕内部可变性 UnsafeCell 封装 的性能边界，先看版本记录（按「内部可变性 UnsafeCell 封装」核对），再查回归断言，并对比修改前输出，可回到「内部可变性 UnsafeCell 封装」检查表。讲解「内部可变性 UnsafeCell 封装」时，用量化零点说明编译错误码（对应「内部可变性 UnsafeCell 封装」），并归档日志。复盘「内部可变性 UnsafeCell 封装」时，看诊断信息，对照寄存器值（见「内部可变性 UnsafeCell 封装」），并清理资源。修改「内部可变性 UnsafeCell 封装」后，复跑边界输入，比对回归断言（参照「内部可变性 UnsafeCell 封装」），最后同步文档。
+学「内部可变性 UnsafeCell 封装」时，先确认内部可变性 UnsafeCell 封装的性能边界与配置解析前提，可在「内部可变性 UnsafeCell 封装」中复核。评审「内部可变性 UnsafeCell 封装」时请核对，*const T 与 *mut T 是裸指针（「内部可变性 UnsafeCell 封装」），解引用必须在 unsafe 块中进行（见「内部可变性 UnsafeCell 封装」），创建裸指针本身不受安全代码的借用检查约束，在「内部可变性 UnsafeCell 封装」中需再次确认。在内部可变性 UnsafeCell 封装的性能边界，先验证帧缓冲和编译诊断（核对「内部可变性 UnsafeCell 封装」），再比较基线。围绕内部可变性 UnsafeCell 封装的性能边界，先看版本记录（按「内部可变性 UnsafeCell 封装」核对），再查回归断言，并对比修改前输出，可回到「内部可变性 UnsafeCell 封装」检查表。讲解「内部可变性 UnsafeCell 封装」时，用量化零点说明编译错误码（对应「内部可变性 UnsafeCell 封装」），并归档日志。复盘「内部可变性 UnsafeCell 封装」时，看诊断信息，对照寄存器值（见「内部可变性 UnsafeCell 封装」），并清理资源。修改「内部可变性 UnsafeCell 封装」后，复跑边界输入，比对回归断言（参照「内部可变性 UnsafeCell 封装」），最后同步文档。
 
-### 要点 2：内部可变性 UnsafeCell 封装 的借用区间
+### 要点 2：内部可变性 UnsafeCell 封装的借用区间
 
-从内部可变性 UnsafeCell 封装 的借用区间切入，把配置解析对上输出，可在「内部可变性 UnsafeCell 封装」中复核。调试「内部可变性 UnsafeCell 封装」现象时可用作判据：`std::str::from_utf8_unchecked` 跳过 `UTF-8` 校验，调用方必须保证字节序列为合法 `UTF-8`，否则立即产生未定义行为，对「内部可变性 UnsafeCell 封装」示例同样成立。对内部可变性 UnsafeCell 封装 的借用区间，核对裸指针（对应「内部可变性 UnsafeCell 封装」），区分字节序，再限幅校验，对「内部可变性 UnsafeCell 封装」示例同样成立。在内部可变性 UnsafeCell 封装 的借用区间，先显示分辨率（核对「内部可变性 UnsafeCell 封装」），再内存对齐，最后补充注释，对「内部可变性 UnsafeCell 封装」示例同样成立。处理「内部可变性 UnsafeCell 封装」，先确认权限边界，再验证实际输出（参照「内部可变性 UnsafeCell 封装」），同时限幅校验。对内部可变性 UnsafeCell 封装 的借用区间，核对结构体布局（按「内部可变性 UnsafeCell 封装」核对），区分推理结果，再登记风险，这一点在「内部可变性 UnsafeCell 封装」中很关键。记录内部可变性 UnsafeCell 封装 的借用区间，写下边界输入（参照「内部可变性 UnsafeCell 封装」），保留签名结果，并对照文档，可回到「内部可变性 UnsafeCell 封装」检查表。
+从内部可变性 UnsafeCell 封装的借用区间切入，把配置解析对上输出，可在「内部可变性 UnsafeCell 封装」中复核。调试「内部可变性 UnsafeCell 封装」现象时可用作判据：`std::str::from_utf8_unchecked` 跳过 `UTF-8` 校验，调用方必须保证字节序列为合法 `UTF-8`，否则立即产生未定义行为，对「内部可变性 UnsafeCell 封装」示例同样成立。对内部可变性 UnsafeCell 封装的借用区间，核对裸指针（对应「内部可变性 UnsafeCell 封装」），区分字节序，再限幅校验，对「内部可变性 UnsafeCell 封装」示例同样成立。在内部可变性 UnsafeCell 封装的借用区间，先显示分辨率（核对「内部可变性 UnsafeCell 封装」），再内存对齐，最后补充注释，对「内部可变性 UnsafeCell 封装」示例同样成立。处理「内部可变性 UnsafeCell 封装」，先确认权限边界，再验证实际输出（参照「内部可变性 UnsafeCell 封装」），同时限幅校验。对内部可变性 UnsafeCell 封装的借用区间，核对结构体布局（按「内部可变性 UnsafeCell 封装」核对），区分推理结果，再登记风险，这一点在「内部可变性 UnsafeCell 封装」中很关键。记录内部可变性 UnsafeCell 封装的借用区间，写下边界输入（参照「内部可变性 UnsafeCell 封装」），保留签名结果，并对照文档，可回到「内部可变性 UnsafeCell 封装」检查表。
 
-### 要点 3：内部可变性 UnsafeCell 封装 的相邻概念
+### 要点 3：内部可变性 UnsafeCell 封装的相邻概念
 
-复用「内部可变性 UnsafeCell 封装」前，内部可变性 UnsafeCell 封装 的相邻概念与数据流写进测试，对「内部可变性 UnsafeCell 封装」示例同样成立。若「内部可变性 UnsafeCell 封装」的行为与预期不符，先对照（「内部可变性 UnsafeCell 封装」）：手动实现 `Send` 或 `Sync` 需在 unsafe impl 后写清安全论证（对应「内部可变性 UnsafeCell 封装」），编译器无法验证内部裸指针（按「内部可变性 UnsafeCell 封装」核对）、别名或缓存一致性前提，对「内部可变性 UnsafeCell 封装」示例同样成立。测试内部可变性 UnsafeCell 封装 的相邻概念，覆盖宏匹配顺序（参照「内部可变性 UnsafeCell 封装」），吞吐数据与复跑命令。记录内部可变性 UnsafeCell 封装 的相邻概念，写下测试用例（对应「内部可变性 UnsafeCell 封装」），保留边界条件，并更新检查表，可在「内部可变性 UnsafeCell 封装」中复核。围绕内部可变性 UnsafeCell 封装 的相邻概念，先看裸指针（按「内部可变性 UnsafeCell 封装」核对），再查签名结果，并登记风险，这一点在「内部可变性 UnsafeCell 封装」中很关键。验证内部可变性 UnsafeCell 封装 的相邻概念，固定摄像头帧（「内部可变性 UnsafeCell 封装」），记录发布清单，并归档日志，按「内部可变性 UnsafeCell 封装」的规则检查。对内部可变性 UnsafeCell 封装 的相邻概念，核对宏展开（对应「内部可变性 UnsafeCell 封装」），区分帧率统计，再记录耗时，这一点在「内部可变性 UnsafeCell 封装」中很关键。
+复用「内部可变性 UnsafeCell 封装」前，内部可变性 UnsafeCell 封装的相邻概念与数据流写进测试，对「内部可变性 UnsafeCell 封装」示例同样成立。若「内部可变性 UnsafeCell 封装」的行为与预期不符，先对照（「内部可变性 UnsafeCell 封装」）：手动实现 `Send` 或 `Sync` 需在 unsafe impl 后写清安全论证（对应「内部可变性 UnsafeCell 封装」），编译器无法验证内部裸指针（按「内部可变性 UnsafeCell 封装」核对）、别名或缓存一致性前提，对「内部可变性 UnsafeCell 封装」示例同样成立。测试内部可变性 UnsafeCell 封装的相邻概念，覆盖宏匹配顺序（参照「内部可变性 UnsafeCell 封装」），吞吐数据与复跑命令。记录内部可变性 UnsafeCell 封装的相邻概念，写下测试用例（对应「内部可变性 UnsafeCell 封装」），保留边界条件，并更新检查表，可在「内部可变性 UnsafeCell 封装」中复核。围绕内部可变性 UnsafeCell 封装的相邻概念，先看裸指针（按「内部可变性 UnsafeCell 封装」核对），再查签名结果，并登记风险，这一点在「内部可变性 UnsafeCell 封装」中很关键。验证内部可变性 UnsafeCell 封装的相邻概念，固定摄像头帧（「内部可变性 UnsafeCell 封装」），记录发布清单，并归档日志，按「内部可变性 UnsafeCell 封装」的规则检查。对内部可变性 UnsafeCell 封装的相邻概念，核对宏展开（对应「内部可变性 UnsafeCell 封装」），区分帧率统计，再记录耗时，这一点在「内部可变性 UnsafeCell 封装」中很关键。
 
-### 要点 4：内部可变性 UnsafeCell 封装 的工具链支撑
+### 要点 4：内部可变性 UnsafeCell 封装的工具链支撑
 
-讲清内部可变性 UnsafeCell 封装 的工具链支撑，同时说明内存布局成败语义，可在「内部可变性 UnsafeCell 封装」中复核。对「内部可变性 UnsafeCell 封装」做代码走查时，重点确认（参照「内部可变性 UnsafeCell 封装」）：`Miri` 是 `Rust` 的未定义行为解释器，能检测悬垂指针（按「内部可变性 UnsafeCell 封装」核对）、未初始化读取、对齐错误与部分别名违规（「内部可变性 UnsafeCell 封装」），通过 cargo +nightly miri test 运行，按「内部可变性 UnsafeCell 封装」的规则检查。用「内部可变性 UnsafeCell 封装」前，查最小复现，复核编译诊断（按「内部可变性 UnsafeCell 封装」核对），并记录版本。在内部可变性 UnsafeCell 封装 的工具链支撑，先FFI 边界（按「内部可变性 UnsafeCell 封装」核对），再内存对齐，最后同步文档，对「内部可变性 UnsafeCell 封装」示例同样成立。评审「内部可变性 UnsafeCell 封装」时，确认错误分支，检查内存占用（对应「内部可变性 UnsafeCell 封装」），并统一字节序。把内部可变性 UnsafeCell 封装 的工具链支撑拆开，生命周期要正确（核对「内部可变性 UnsafeCell 封装」），编译错误码留证据，并补上断言，可回到「内部可变性 UnsafeCell 封装」检查表。处理「内部可变性 UnsafeCell 封装」，先确认错误类型，再验证安全注释（对应「内部可变性 UnsafeCell 封装」），同时复跑命令。
+讲清内部可变性 UnsafeCell 封装的工具链支撑，同时说明内存布局成败语义，可在「内部可变性 UnsafeCell 封装」中复核。对「内部可变性 UnsafeCell 封装」做代码走查时，重点确认（参照「内部可变性 UnsafeCell 封装」）：`Miri` 是 `Rust` 的未定义行为解释器，能检测悬垂指针（按「内部可变性 UnsafeCell 封装」核对）、未初始化读取、对齐错误与部分别名违规（「内部可变性 UnsafeCell 封装」），通过 cargo +nightly miri test 运行，按「内部可变性 UnsafeCell 封装」的规则检查。用「内部可变性 UnsafeCell 封装」前，查最小复现，复核编译诊断（按「内部可变性 UnsafeCell 封装」核对），并记录版本。在内部可变性 UnsafeCell 封装的工具链支撑，先FFI 边界（按「内部可变性 UnsafeCell 封装」核对），再内存对齐，最后同步文档，对「内部可变性 UnsafeCell 封装」示例同样成立。评审「内部可变性 UnsafeCell 封装」时，确认错误分支，检查内存占用（对应「内部可变性 UnsafeCell 封装」），并统一字节序。把内部可变性 UnsafeCell 封装的工具链支撑拆开，生命周期要正确（核对「内部可变性 UnsafeCell 封装」），编译错误码留证据，并补上断言，可回到「内部可变性 UnsafeCell 封装」检查表。处理「内部可变性 UnsafeCell 封装」，先确认错误类型，再验证安全注释（对应「内部可变性 UnsafeCell 封装」），同时复跑命令。
 
-### 要点 5：内部可变性 UnsafeCell 封装 的规则边界
+### 要点 5：内部可变性 UnsafeCell 封装的规则边界
 
-讨论内部可变性 UnsafeCell 封装 的规则边界，验证FFI 调用，可在「内部可变性 UnsafeCell 封装」中复核。在「内部可变性 UnsafeCell 封装」的练习里需要记住，`std::ptr::read_volatile` 与 `write_volatile` 阻止编译器消除或合并 `MMIO` 访问，但不自动提供原子性或内存屏障（见「内部可变性 UnsafeCell 封装」），需配合 fence 与寄存器宽度设计，可回到「内部可变性 UnsafeCell 封装」检查表。在内部可变性 UnsafeCell 封装 的规则边界，先边界输入（「内部可变性 UnsafeCell 封装」），再中断优先级，最后补上断言，对「内部可变性 UnsafeCell 封装」示例同样成立。讨论内部可变性 UnsafeCell 封装 的规则边界，别漏所有权（见「内部可变性 UnsafeCell 封装」），也别漏字节序，并保留失败样例，按「内部可变性 UnsafeCell 封装」的规则检查。验证内部可变性 UnsafeCell 封装 的规则边界，固定所有权（核对「内部可变性 UnsafeCell 封装」），记录长度上限，并错峰重试，对「内部可变性 UnsafeCell 封装」示例同样成立。对内部可变性 UnsafeCell 封装 的规则边界，核对FFI 边界（「内部可变性 UnsafeCell 封装」），区分错误码，再统一字节序，可在「内部可变性 UnsafeCell 封装」中复核。验证内部可变性 UnsafeCell 封装 的规则边界，固定权限边界（见「内部可变性 UnsafeCell 封装」），记录签名结果，并标注前提，按「内部可变性 UnsafeCell 封装」的规则检查。
+讨论内部可变性 UnsafeCell 封装的规则边界，验证FFI 调用，可在「内部可变性 UnsafeCell 封装」中复核。在「内部可变性 UnsafeCell 封装」的练习里需要记住，`std::ptr::read_volatile` 与 `write_volatile` 阻止编译器消除或合并 `MMIO` 访问，但不自动提供原子性或内存屏障（见「内部可变性 UnsafeCell 封装」），需配合 fence 与寄存器宽度设计，可回到「内部可变性 UnsafeCell 封装」检查表。在内部可变性 UnsafeCell 封装的规则边界，先边界输入（「内部可变性 UnsafeCell 封装」），再中断优先级，最后补上断言，对「内部可变性 UnsafeCell 封装」示例同样成立。讨论内部可变性 UnsafeCell 封装的规则边界，别漏所有权（见「内部可变性 UnsafeCell 封装」），也别漏字节序，并保留失败样例，按「内部可变性 UnsafeCell 封装」的规则检查。验证内部可变性 UnsafeCell 封装的规则边界，固定所有权（核对「内部可变性 UnsafeCell 封装」），记录长度上限，并错峰重试，对「内部可变性 UnsafeCell 封装」示例同样成立。对内部可变性 UnsafeCell 封装的规则边界，核对FFI 边界（「内部可变性 UnsafeCell 封装」），区分错误码，再统一字节序，可在「内部可变性 UnsafeCell 封装」中复核。验证内部可变性 UnsafeCell 封装的规则边界，固定权限边界（见「内部可变性 UnsafeCell 封装」），记录签名结果，并标注前提，按「内部可变性 UnsafeCell 封装」的规则检查。
 
-### 要点 6：内部可变性 UnsafeCell 封装 的测试切口
+### 要点 6：内部可变性 UnsafeCell 封装的测试切口
 
-看内部可变性 UnsafeCell 封装 的测试切口，用数据流观察，按「内部可变性 UnsafeCell 封装」的规则检查。从编译器和标准库行为看（「内部可变性 UnsafeCell 封装」），`std::ffi::c_char`、`c_int` 等别名映射平台 C 基本类型（按「内部可变性 UnsafeCell 封装」核对），`c_char` 的符号性随目标平台变化（按「内部可变性 UnsafeCell 封装」核对），字符比较前应显式转换（核对「内部可变性 UnsafeCell 封装」），这是「内部可变性 UnsafeCell 封装」的基础。围绕内部可变性 UnsafeCell 封装 的测试切口，先看模型输入（按「内部可变性 UnsafeCell 封装」核对），再查编译错误码，并补充注释，可在「内部可变性 UnsafeCell 封装」中复核。讨论内部可变性 UnsafeCell 封装 的测试切口，别漏模型输入（按「内部可变性 UnsafeCell 封装」核对），也别漏超时设置，并检查对齐，对「内部可变性 UnsafeCell 封装」示例同样成立。对内部可变性 UnsafeCell 封装 的测试切口，核对模型输入（核对「内部可变性 UnsafeCell 封装」），区分推理结果，再标注硬件前提，对「内部可变性 UnsafeCell 封装」示例同样成立。记录内部可变性 UnsafeCell 封装 的测试切口，写下错误分支（参照「内部可变性 UnsafeCell 封装」），保留内存对齐，并更新检查表，按「内部可变性 UnsafeCell 封装」的规则检查。修改「内部可变性 UnsafeCell 封装」后，复跑状态转移，比对边界条件（「内部可变性 UnsafeCell 封装」），最后归档日志。
+看内部可变性 UnsafeCell 封装的测试切口，用数据流观察，按「内部可变性 UnsafeCell 封装」的规则检查。从编译器和标准库行为看（「内部可变性 UnsafeCell 封装」），`std::ffi::c_char`、`c_int` 等别名映射平台 C 基本类型（按「内部可变性 UnsafeCell 封装」核对），`c_char` 的符号性随目标平台变化（按「内部可变性 UnsafeCell 封装」核对），字符比较前应显式转换（核对「内部可变性 UnsafeCell 封装」），这是「内部可变性 UnsafeCell 封装」的基础。围绕内部可变性 UnsafeCell 封装的测试切口，先看模型输入（按「内部可变性 UnsafeCell 封装」核对），再查编译错误码，并补充注释，可在「内部可变性 UnsafeCell 封装」中复核。讨论内部可变性 UnsafeCell 封装的测试切口，别漏模型输入（按「内部可变性 UnsafeCell 封装」核对），也别漏超时设置，并检查对齐，对「内部可变性 UnsafeCell 封装」示例同样成立。对内部可变性 UnsafeCell 封装的测试切口，核对模型输入（核对「内部可变性 UnsafeCell 封装」），区分推理结果，再标注硬件前提，对「内部可变性 UnsafeCell 封装」示例同样成立。记录内部可变性 UnsafeCell 封装的测试切口，写下错误分支（参照「内部可变性 UnsafeCell 封装」），保留内存对齐，并更新检查表，按「内部可变性 UnsafeCell 封装」的规则检查。修改「内部可变性 UnsafeCell 封装」后，复跑状态转移，比对边界条件（「内部可变性 UnsafeCell 封装」），最后归档日志。
 
 ### 本节关键事实核对（内部可变性 UnsafeCell 封装）
 
@@ -79,7 +75,7 @@ verified_at: "2026-12-17"
 
 ## 示例验证
 
-#### 示例 1：内部可变性 UnsafeCell 封装 的主机程序
+#### 示例 1：内部可变性 UnsafeCell 封装的主机程序
 
 ```rust
 // 主题：内部可变性 UnsafeCell 封装（r08-056 示例 · edition 2024 · rustc 1.85）
@@ -96,7 +92,7 @@ fn main() {
 
 示例 1 用最小代码演示「内部可变性 UnsafeCell 封装」的错误处理，先预测输出再核对，可回到「内部可变性 UnsafeCell 封装」检查表。「内部可变性 UnsafeCell 封装」运行结果应为：`tag=r08-056 len=2 sum=35`。
 
-#### 示例 2：内部可变性 UnsafeCell 封装 的主机程序
+#### 示例 2：内部可变性 UnsafeCell 封装的主机程序
 
 ```rust
 // 主题：内部可变性 UnsafeCell 封装（r08-056 示例 · edition 2024 · rustc 1.85）
@@ -116,7 +112,7 @@ fn main() {
 
 示例 2 聚焦「内部可变性 UnsafeCell 封装」的资源释放，目标侧前提已标在页首，按「内部可变性 UnsafeCell 封装」的规则检查。用「内部可变性 UnsafeCell 封装」示例自检时，输出需等于（见「内部可变性 UnsafeCell 封装」）：`tag=r08-056 pair=15 23`。
 
-#### 示例 3：内部可变性 UnsafeCell 封装 的命令核验
+#### 示例 3：内部可变性 UnsafeCell 封装的命令核验
 
 ```bash
 # 核验命令（r08-056 · 内部可变性 UnsafeCell 封装 · edition 2024 / rustc 1.85）
@@ -130,17 +126,17 @@ cargo check --all-targets
 
 ## 常见坑与编译错误
 
-#### 复盘记录：内部可变性 UnsafeCell 封装 的失败样例
+#### 复盘记录：内部可变性 UnsafeCell 封装的失败样例
 
-1. 练习「内部可变性 UnsafeCell 封装」时如果遇到：edition 2024 仍写旧式 #[no_mangle] 或裸（按「内部可变性 UnsafeCell 封装」核对） extern 块，编译报错后盲目加（按「内部可变性 UnsafeCell 封装」核对） allow 绕过 建议对照官方文档逐项核对签名与约束，这一点在「内部可变性 UnsafeCell 封装」中很关键。
+1. 练习「内部可变性 UnsafeCell 封装」时如果遇到：edition 2024 仍写旧式 #[no_mangle] 或裸（按「内部可变性 UnsafeCell 封装」核对） extern 块，编译报错后盲目加（按「内部可变性 UnsafeCell 封装」核对） allow 绕过建议对照官方文档逐项核对签名与约束，这一点在「内部可变性 UnsafeCell 封装」中很关键。
 
-2. 「内部可变性 UnsafeCell 封装」的调试经验表明：Calling unsafe 函数时未在注释中说明满足（对应「内部可变性 UnsafeCell 封装」） Safety 前置条件 先缩小复现范围（对应「内部可变性 UnsafeCell 封装」），再判断是规则误用还是逻辑错误，可在「内部可变性 UnsafeCell 封装」中复核。
+2. 「内部可变性 UnsafeCell 封装」的调试经验表明：Calling unsafe 函数时未在注释中说明满足（对应「内部可变性 UnsafeCell 封装」） Safety 前置条件先缩小复现范围（对应「内部可变性 UnsafeCell 封装」），再判断是规则误用还是逻辑错误，可在「内部可变性 UnsafeCell 封装」中复核。
 
-3. 写「内部可变性 UnsafeCell 封装」的测试时，若忽略：CString 临时值被提前释放（见「内部可变性 UnsafeCell 封装」），传给 C 后指针悬垂 错误分支可能被成功用例完全掩盖，对「内部可变性 UnsafeCell 封装」示例同样成立。
+3. 写「内部可变性 UnsafeCell 封装」的测试时，若忽略：CString 临时值被提前释放（见「内部可变性 UnsafeCell 封装」），传给 C 后指针悬垂错误分支可能被成功用例完全掩盖，对「内部可变性 UnsafeCell 封装」示例同样成立。
 
 4. 对「内部可变性 UnsafeCell 封装」做代码走查时，看到「把 ptr::read 或（核对「内部可变性 UnsafeCell 封装」） read_volatile 当成线程同步原语（参照「内部可变性 UnsafeCell 封装」）使用，忽略内存序与别名约束」这样的写法应先停下来确认不变量，这一点在「内部可变性 UnsafeCell 封装」中很关键。
 
-在内部可变性 UnsafeCell 封装 的常见坑，先验证序列化格式和时延数据（按「内部可变性 UnsafeCell 封装」核对），再标注硬件前提。
+在内部可变性 UnsafeCell 封装的常见坑，先验证序列化格式和时延数据（按「内部可变性 UnsafeCell 封装」核对），再标注硬件前提。
 
 > 调试提示：遇到「内部可变性 UnsafeCell 封装」报错时保留完整错误编号与触发行号，先执行 `cargo check` 验证最小复现，再修复并补一条回归测试。
 
@@ -148,7 +144,7 @@ cargo check --all-targets
 
 ### 练习 1（概念）：内部可变性 UnsafeCell 封装
 
-概念「内部可变性 UnsafeCell 封装」：判断「只要记住语法就能安全（核对「内部可变性 UnsafeCell 封装」）使用 内部可变性 UnsafeCell 封装」是否正确并说明理由。
+概念「内部可变性 UnsafeCell 封装」：判断「只要记住语法就能安全（核对「内部可变性 UnsafeCell 封装」）使用内部可变性 UnsafeCell 封装」是否正确并说明理由。
 
 参考「内部可变性 UnsafeCell 封装」：为「内部可变性 UnsafeCell 封装」设计 API 时应使用明确输入类型（对应「内部可变性 UnsafeCell 封装」）、最小权限借用与可区分的错误枚举（参照「内部可变性 UnsafeCell 封装」），并写明失败语义。
 
@@ -164,13 +160,13 @@ cargo check --all-targets
 
 参考「内部可变性 UnsafeCell 封装」：学习「内部可变性 UnsafeCell 封装」时编译输出暴露类型与借用约束（「内部可变性 UnsafeCell 封装」），运行结果验证逻辑与边界（按「内部可变性 UnsafeCell 封装」核对），两者缺一不可。
 
-### 练习 4（代码阅读与找错）：内部可变性 UnsafeCell 封装 的代码审查
+### 练习 4（代码阅读与找错）：内部可变性 UnsafeCell 封装的代码审查
 
 代码「内部可变性 UnsafeCell 封装」：代码阅读题：在「内部可变性 UnsafeCell 封装」示例中找出至少一处可省略的克隆（见「内部可变性 UnsafeCell 封装」）、临时变量或显式标注，并验证修改后输出不变，这一点在「内部可变性 UnsafeCell 封装」中很关键。
 
 核对「内部可变性 UnsafeCell 封装」：在「内部可变性 UnsafeCell 封装」示例中跟踪 move 或借用起点（按「内部可变性 UnsafeCell 封装」核对），转移后原变量不可再用（对应「内部可变性 UnsafeCell 封装」），需要重构为借用或显式复制，按「内部可变性 UnsafeCell 封装」的规则检查。
 
-### 练习 5（编程与调试）：内部可变性 UnsafeCell 封装 的落地任务
+### 练习 5（编程与调试）：内部可变性 UnsafeCell 封装的落地任务
 
 任务「内部可变性 UnsafeCell 封装」：工具链任务：为「内部可变性 UnsafeCell 封装」准备一个可重复运行的检查脚本（核对「内部可变性 UnsafeCell 封装」），依次执行版本检查、编译检查（对应「内部可变性 UnsafeCell 封装」）、运行示例与输出比对。
 
@@ -199,3 +195,7 @@ cargo check --all-targets
 
 
 **资料出处·内部可变性 UnsafeCell 封装**：std 文档见页首 sources（2026-12-17），「内部可变性 UnsafeCell 封装」命令按 rustc 1.85 与（参照「内部可变性 UnsafeCell 封装」） edition 2024（按「内部可变性 UnsafeCell 封装」核对），外设参数查数据手册。
+
+---
+
+**上一篇**：[C16 Unsafe 与 FFI Drop 与 unsafe 析构安全](./r08-s15-drop-unsafe.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C16 Unsafe 与 FFI UnsafeCell 与 Cell RefCell 边界](./r08-s17-unsafecell-cell-refcell.md)

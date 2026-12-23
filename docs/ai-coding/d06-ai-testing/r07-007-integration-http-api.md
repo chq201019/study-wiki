@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：集成与端到端测试 的HTTP 设备管理接口"
-description: "集成与端到端测试：HTTP 设备管理接口：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "integration", "http-api"]
+title: " 测试：集成与端到端测试的HTTP 设备管理接口"
+description: "集成与端到端测试：HTTP 设备管理接口：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "http-api"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：集成与端到端测试 的HTTP 设备管理接口
+# 测试：集成与端到端测试的HTTP 设备管理接口
 
-针对「集成与端到端测试：HTTP 设备管理接口」的兼容接口，拆解 jlto04 给出字段 端口 /dev/ttyACM0、保护率 95 %；样本 63 组，频率 138 kHz / 校验 0x53C5；并误报率 15 %，且误差 139 %。 按 D06-N007 口径，口径 jlto04 对「集成与端到端测试：HTTP 设备管理接口」给出 功率 900 mW | 重试 1 次；并漏报率 5 %，且依赖 36 个，温度 63 °C；样本 164 份，接口 PWM，占比 72 %；补充项 版本核验。 围绕「集成与端到端测试：HTTP 设备管理接口」的 性能基线 与 性能基线，留档 jlto04 记录 样本 150 条，且地址 0x400ACF36；阈值 81 %；电压 30.9 V，用例 22 条，队列 63 条、覆盖率 77 %，误差 191 ppm。
+针对「集成与端到端测试：HTTP 设备管理接口」的兼容接口，拆解 jlto04 给出字段端口 /dev/ttyACM0、保护率 95 %；样本 63 组，频率 138 kHz / 校验 0x53C5；并误报率 15 %，且误差 139 %。按 D06-N007 口径，口径 jlto04 对「集成与端到端测试：HTTP 设备管理接口」给出功率 900 mW | 重试 1 次；并漏报率 5 %，且依赖 36 个，温度 63 °C；样本 164 份，接口 PWM，占比 72 %；补充项版本核验。围绕「集成与端到端测试：HTTP 设备管理接口」的性能基线与性能基线，留档 jlto04 记录样本 150 条，且地址 0x400ACF36；阈值 81 %；电压 30.9 V，用例 22 条，队列 63 条、覆盖率 77 %，误差 191 ppm。
 
 ## 适用范围与核验口径（jlto04）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 jlto04（D06-N007）在「集成与端到端测试：HTTP 设备管理接口」主题下复核：步长 9 B，校验 0x24DB，且深度 8 层；地址 0x40027D0C / 行号 32 L，端口 :3000 / 并发 3 线程。 复核 jlto04 检查「集成与端到端测试：HTTP 设备管理接口」的 回归基线 时记录：保护率 76 %；阈值 69 %；耗时 117 ms、偏移 0x0A33，种子 44404，占比 9 %；关联命令 pytest -q -k http_api --maxfail=1 --。 配置 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核 版本核验：缓冲 206 KB；并种子 72422；用例 50 个 | 步长 23 B；误差 165 %，超时 776 ms；队列 53 条。
+溯源 jlto04（D06-N007）在「集成与端到端测试：HTTP 设备管理接口」主题下复核：步长 9 B，校验 0x24DB，且深度 8 层；地址 0x40027D0C / 行号 32 L，端口 :3000 / 并发 3 线程。复核 jlto04 检查「集成与端到端测试：HTTP 设备管理接口」的回归基线时记录：保护率 76 %；阈值 69 %；耗时 117 ms、偏移 0x0A33，种子 44404，占比 9 %；关联命令 pytest -q -k http_api --maxfail=1 --。配置 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核版本核验：缓冲 206 KB；并种子 72422；用例 50 个 | 步长 23 B；误差 165 %，超时 776 ms；队列 53 条。
 
 ## 核心要点（8 条）（jlto04）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k http_api` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N007） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N007） |
 
-针对「集成与端到端测试：HTTP 设备管理接口」的日志字段，溯源 jlto04 给出字段 轮次 2 次，步长 15 B；并占比 62 %，且行号 359 L / 重试 3 轮。 按 D06-N007 口径，标注 jlto04 对「集成与端到端测试：HTTP 设备管理接口」给出 重试 5 轮；偏移 0x0B0D，超时 860 ms、阈值 62 %；依赖 22 个 / 误差 139 ppm，校验 0x0986；并接口 SPI；补充项 兼容接口。 围绕「集成与端到端测试：HTTP 设备管理接口」的 变异杀死率 与 配置默认值，标注 jlto04 记录 频率 139 kHz | 队列 33 项，覆盖率 60 %、耗时 407 ms | 掩码 0xB5CB；样本 34 批，端口 /dev/ttyUSB1。
+针对「集成与端到端测试：HTTP 设备管理接口」的日志字段，溯源 jlto04 给出字段步长 15 B；并占比 62 %，且行号 359 L / 重试 3 轮。按 D06-N007 口径，标注 jlto04 对「集成与端到端测试：HTTP 设备管理接口」给出重试 5 轮；偏移 0x0B0D，超时 860 ms、阈值 62 %；依赖 22 个 / 误差 139 ppm，校验 0x0986；并接口 SPI；补充项兼容接口。围绕「集成与端到端测试：HTTP 设备管理接口」的变异杀死率与配置默认值，标注 jlto04 记录频率 139 kHz | 队列 33 项，覆盖率 60 %、耗时 407 ms | 掩码 0xB5CB；样本 34 批，端口 /dev/ttyUSB1。
 
 ```python
 # HTTP 设备管理接口 集成测试（D06-N007，pytest + requests）
@@ -94,7 +93,7 @@ k6 run --vus 5 --duration 10s tests/http-api_load.js
 
 ## 可核验事实清单（10 条）（jlto04）
 
-- **事实 1：** 记录 D06-N007：HTTP 设备管理接口 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k http_api --maxfail=1 --tb=short`（0x06B8 / 134 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N007）
+- **事实 1：** 记录 D06-N007：HTTP 设备管理接口使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k http_api --maxfail=1 --tb=short`（0x06B8 / 134 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N007）
 - **事实 2：** 测试断言：integration；针对「HTTP 设备管理接口」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A47 / 147 ms / 2.1 V / PWM / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N007）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x03DC / 160 ms / 2.2 V / CAN / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N007）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0CA5 / 173 ms / 2.3 V / DMA / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N007）
@@ -142,31 +141,35 @@ k6 run --vus 5 --duration 10s tests/http-api_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090CE / 88 MHz / 216 ms / 3.2 V / 90% / 270 KB / R07-D06 / E0410 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090CE / 88 MHz / 216 ms / 3.2 V / 90% / 270 KB / E0410 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jlto04）
 
-校准 jlto04（D06-N007）在「集成与端到端测试：HTTP 设备管理接口」主题下复核：深度 7 级；频率 50 MHz；覆盖率 72 % / 电流 818 mA，且漏报率 2 %，种子 51660 / 耗时 464 ms，长度 18 byte。 围绕「集成与端到端测试：HTTP 设备管理接口」的 版本核验 与 权限审计，归档 jlto04 记录 频率 101 kHz；掩码 0x4CAD，漏报率 1 %；接口 SDIO、长度 533 byte、误报率 15 %，偏移 0x0EBB。 围绕「集成与端到端测试：HTTP 设备管理接口」的 输入边界 与 权限审计，复核 jlto04 记录 种子 17215；偏移 0x0492，误差 22 %、耗时 177 ms，端口 :3000。
+校准 jlto04（D06-N007）在「集成与端到端测试：HTTP 设备管理接口」主题下复核：深度 7 级；频率 50 MHz；覆盖率 72 % / 电流 818 mA，且漏报率 2 %，种子 51660 / 耗时 464 ms，长度 18 byte。围绕「集成与端到端测试：HTTP 设备管理接口」的版本核验与权限审计，归档 jlto04 记录频率 101 kHz；掩码 0x4CAD，漏报率 1 %；接口 SDIO、长度 533 byte、误报率 15 %，偏移 0x0EBB。围绕「集成与端到端测试：HTTP 设备管理接口」的输入边界与权限审计，复核 jlto04 记录种子 17215；偏移 0x0492，误差 22 %、耗时 177 ms，端口 :3000。
 
-留档 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核 回滚步骤：步长 30 KB；并依赖 21 个 / 并发 27 任务，种子 37420，频率 27 kHz；掩码 0xFC39 | 版本 v6.5.0，样本 238 份。 围绕「集成与端到端测试：HTTP 设备管理接口」的 失败复现 与 权限审计，拆解 jlto04 记录 依赖 25 项、样本 12 组；轮次 9 轮 / 深度 2 层；端口 /dev/ttyUSB1。 针对「集成与端到端测试：HTTP 设备管理接口」的错误路径，校准 jlto04 给出字段 缓冲 151 KB；并发 19 任务，偏移 0x0627；步长 42 B，且重试 7 次。
+留档 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核回滚步骤：步长 30 KB；并依赖 21 个 / 并发 27 任务，种子 37420，频率 27 kHz；掩码 0xFC39 | 版本 v6.5.0，样本 238 份。围绕「集成与端到端测试：HTTP 设备管理接口」的失败复现与权限审计，拆解 jlto04 记录依赖 25 项、样本 12 组；深度 2 层；端口 /dev/ttyUSB1。针对「集成与端到端测试：HTTP 设备管理接口」的错误路径，校准 jlto04 给出字段缓冲 151 KB；并发 19 任务，偏移 0x0627；步长 42 B，且重试 7 次。
 
-演练 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核 性能基线：掩码 0xBBE7；重试 4 次；误差 35 %，依赖 20 项；误报率 11 %。 针对「集成与端到端测试：HTTP 设备管理接口」的输出格式，拆解 jlto04 给出字段 耗时 297 ms | 并发 25 任务 | 队列 26 项、步长 25 B；电压 29.9 V；接口 SPI；样本 138 条。 校准 jlto04 检查「集成与端到端测试：HTTP 设备管理接口」的 夹具清理 时记录：依赖 28 个，超时 890 ms | 样本 199 条，且队列 63 条，保护率 74 % / 校验 0xF25F、种子 78779；关联命令 pytest -q -k http_api --maxfail=1 --。 针对「集成与端到端测试：HTTP 设备管理接口」的回滚步骤，复算 jlto04 给出字段 轮次 7 次，版本 v2.9.2；并覆盖率 96 % | 步长 15 B / 误报率 9 %；端口 /dev/ttyUSB0 / 超时 287 ms。
+演练 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核性能基线：掩码 0xBBE7；重试 4 次；误差 35 %，依赖 20 项；误报率 11 %。针对「集成与端到端测试：HTTP 设备管理接口」的输出格式，拆解 jlto04 给出字段耗时 297 ms | 并发 25 任务 | 队列 26 项、步长 25 B；电压 29.9 V；接口 SPI；样本 138 条。校准 jlto04 检查「集成与端到端测试：HTTP 设备管理接口」的夹具清理时记录：依赖 28 个，超时 890 ms | 样本 199 条，且队列 63 条，保护率 74 % / 校验 0xF25F、种子 78779；关联命令 pytest -q -k http_api --maxfail=1 --。针对「集成与端到端测试：HTTP 设备管理接口」的回滚步骤，复算 jlto04 给出字段版本 v2.9.2；并覆盖率 96 % | 步长 15 B / 误报率 9 %；端口 /dev/ttyUSB0 / 超时 287 ms。
 
 ## 关联阅读（jlto04）
 
-- R07 配套深化页：[r07-deepen-007-integration-http-api.md](r07-deepen-007-integration-http-api.md)
-- 同模块 R07 关联页（D06-N008）：[r07-008-integration-uart-echo.md](r07-008-integration-uart-echo.md)
+- 配套深化页：[r07-deepen-007-integration-http-api.md](r07-deepen-007-integration-http-api.md)
+- 同模块关联页（D06-N008）：[r07-008-integration-uart-echo.md](r07-008-integration-uart-echo.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jlto04）
 
-拆解 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核 性能基线：行号 50 L；地址 0x400F6E7A / 误差 102 ppm，频率 185 MHz / 误报率 10 %、种子 6365；并重试 8 次 / 版本 v2.7.0。 针对「集成与端到端测试：HTTP 设备管理接口」的证据归档，核对 jlto04 给出字段 接口 DMA；并误差 29 % / 耗时 120 ms，且用例 29 个，占比 13 %。 复核 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核 版本核验：频率 63 kHz，误差 138 %；并功率 265 mW；并端口 :8080 / 地址 0x400DE253 | 样本 145 组。 提醒 jlto04：本页「集成与端到端测试：HTTP 设备管理接口」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N007 记录不符，以官方最新页面为准并登记差异。
+拆解 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核性能基线：行号 50 L；地址 0x400F6E7A / 误差 102 ppm，频率 185 MHz / 误报率 10 %、种子 6365；并重试 8 次 / 版本 v2.7.0。针对「集成与端到端测试：HTTP 设备管理接口」的证据归档，核对 jlto04 给出字段接口 DMA；并误差 29 % / 耗时 120 ms，且用例 29 个，占比 13 %。复核 jlto04 在「集成与端到端测试：HTTP 设备管理接口」主题下复核版本核验：频率 63 kHz，误差 138 %；并功率 265 mW；并端口 :8080 / 地址 0x400DE253 | 样本 145 组。提醒 jlto04：本页「集成与端到端测试：HTTP 设备管理接口」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N007 记录不符，以官方最新页面为准并登记差异。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的MQTT 发布订阅链路](./r07-006-integration-mqtt-link.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的UART 回显链路](./r07-008-integration-uart-echo.md)

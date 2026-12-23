@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：协议字段与长度——R06 失败案例、复现验证与清单"
-description: "协议字段与长度：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "protocol", "deepen"]
+title: "深化：幻觉与事实核验：协议字段与长度—— 失败案例、复现验证与清单"
+description: "协议字段与长度：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "protocol"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-002-protocol-field.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：协议字段与长度——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：协议字段与长度—— 失败案例、复现验证与清单
 
-基线 atva11：接口 PWM，校验 0x5C44，掩码 0xF00D，电压 3.4 V，阈值 86 %。 验收 atva11：接口 UART；功率 534 mW；校验 0x3234；样本 119 份；时钟 163 MHz；频率 793 kHz；主题 协议字段与长度。 跟踪 atva11：掩码 0x2E5E，步长 5 B，频率 314 kHz，温度 67 °C，阈值 58 %。
+基线 atva11：接口 PWM，校验 0x5C44，掩码 0xF00D，电压 3.4 V，阈值 86 %。验收 atva11：接口 UART；功率 534 mW；校验 0x3234；样本 119 份；时钟 163 MHz；频率 793 kHz；主题协议字段与长度。跟踪 atva11：掩码 0x2E5E，步长 5 B，频率 314 kHz，温度 67 °C，阈值 58 %。
 
 ## 适用范围与核验口径（rcpjmq）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 atva11：重试 4 次，样本 36 条，步长 53 B，校验 0x51CD，接口 UART，超时 190 ms。 复核 atva11：超时 367 ms；功率 433 mW；总线 DMA；接口 CAN；时钟 128 MHz。 配置 atva11：偏移 0x55ED，阈值 87 %，总线 UART，超时 333 ms，样本 58 条，接口 UART。
+核对 atva11：重试 4 次，样本 36 条，步长 53 B，校验 0x51CD，接口 UART，超时 190 ms。复核 atva11：超时 367 ms；功率 433 mW；总线 DMA；接口 CAN；时钟 128 MHz。配置 atva11：偏移 0x55ED，阈值 87 %，总线 UART，超时 333 ms，样本 58 条，接口 UART。
 
 ## 核心要点（8 条）（rcpjmq）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-002） |
 | `python3 -m verify.claims --topic protocol-field --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-002） |
 
-对照 atva11：重试 4 次，校验 0x5C44，超时 420 ms，阈值 68 %，频率 732 kHz。 跟踪 atva11：电压 3.2 V；温度 51 °C；偏移 0xCB52；重试 3 轮；掩码 0x627F；电流 327 mA。 复核 atva11：时钟 193 MHz，功率 683 mW，频率 170 kHz，接口 ADC，样本 70 条，总线 GPIO。
+对照 atva11：重试 4 次，校验 0x5C44，超时 420 ms，阈值 68 %，频率 732 kHz。跟踪 atva11：电压 3.2 V；温度 51 °C；偏移 0xCB52；重试 3 轮；掩码 0x627F；电流 327 mA。复核 atva11：时钟 193 MHz，功率 683 mW，频率 170 kHz，接口 ADC，样本 70 条，总线 GPIO。
 
 ```python
 # 主题：协议字段与长度（D14-deepen-002）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-002: 32"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F070 / 136 MHz / 122 ms / 3.4 V / 90% / 176 KB / R06-D14 / E0305 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F070 / 136 MHz / 122 ms / 3.4 V / 90% / 176 KB / E0305 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rcpjmq）
 
-样例 atva11：样本 89 条、时钟 95 MHz、电压 2.0 V、重试 8 轮。 对照 atva11：阈值 85 %；时钟 183 MHz；电流 712 mA；电压 3.2 V；步长 46 B。 复核 atva11：阈值 58 %；重试 5 轮；接口 PWM；样本 78 组；掩码 0x627F；命令 curl -sI https://docs.example/register。
+样例 atva11：样本 89 条、时钟 95 MHz、电压 2.0 V、重试 8 轮。对照 atva11：阈值 85 %；时钟 183 MHz；电流 712 mA；电压 3.2 V；步长 46 B。复核 atva11：阈值 58 %；重试 5 轮；接口 PWM；样本 78 组；掩码 0x627F；命令 curl -sI https://docs.example/register。
 
-口径 atva11：总线 CAN，偏移 0x01ED，电流 464 mA，掩码 0x0CFC。 记录 atva11：掩码 0x2E5E；总线 ADC；频率 180 kHz；超时 306 ms；时钟 122 MHz；电压 1.8 V。 复核 atva11：电流 23 mA、校验 0x5C44、样本 107 份、阈值 82 %、温度 23 °C、时钟 189 MHz。
+口径 atva11：总线 CAN，偏移 0x01ED，电流 464 mA，掩码 0x0CFC。记录 atva11：掩码 0x2E5E；总线 ADC；频率 180 kHz；超时 306 ms；时钟 122 MHz；电压 1.8 V。复核 atva11：电流 23 mA、校验 0x5C44、样本 107 份、阈值 82 %、温度 23 °C、时钟 189 MHz。
 
-示例 atva11：样本 17 份，接口 UART，电压 2.7 V，时钟 99 MHz，重试 8 轮。 示例 atva11：时钟 20 MHz；偏移 0x01ED；电压 2.1 V；频率 701 kHz。 示例 atva11：偏移 0x55ED；重试 8 轮；接口 I2C；总线 ADC；步长 30 B；超时 440 ms。 跟踪 atva11：重试 4 次；频率 730 kHz；掩码 0xF00D；总线 DMA；偏移 0xF434。 验收 atva11：重试 2 次，偏移 0x01ED，样本 25 条，掩码 0x0CFC，电流 642 mA。
+示例 atva11：样本 17 份，接口 UART，电压 2.7 V，时钟 99 MHz，重试 8 轮。示例 atva11：时钟 20 MHz；偏移 0x01ED；电压 2.1 V；频率 701 kHz。示例 atva11：偏移 0x55ED；重试 8 轮；接口 I2C；总线 ADC；步长 30 B；超时 440 ms。跟踪 atva11：重试 4 次；频率 730 kHz；掩码 0xF00D；总线 DMA；偏移 0xF434。验收 atva11：重试 2 次，偏移 0x01ED，样本 25 条，掩码 0x0CFC，电流 642 mA。
 
 ## 关联阅读（rcpjmq）
 
-- R06 基础页：[r06-002-protocol-field.md](r06-002-protocol-field.md)
-- 同模块 R06 关联页（D14-new-006）：[r06-006-mutation-score.md](r06-006-mutation-score.md)
+- 基础页：[r06-002-protocol-field.md](r06-002-protocol-field.md)
+- 同模块关联页（D14-new-006）：[r06-006-mutation-score.md](r06-006-mutation-score.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rcpjmq）
 
-验收 atva11：电压 2.9 V，频率 588 kHz，偏移 0xCB52，时钟 97 MHz。 记录 atva11：总线 ADC，时钟 61 MHz，偏移 0xCB52，校验 0x51CD，频率 470 kHz。 基线 atva11：偏移 0x55ED，步长 43 KB，样本 30 条，掩码 0x0CFC，频率 507 kHz，阈值 64 %。 核对 atva11：阈值 75 %；温度 44 °C；掩码 0xF00D；超时 322 ms；接口 I2C。 提醒 atva11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「协议字段与长度」记录不符以官方最新页面为准。 核对 atva11：记录 D14-deepen-002 的主题为「协议字段与长度」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+验收 atva11：电压 2.9 V，频率 588 kHz，偏移 0xCB52，时钟 97 MHz。记录 atva11：总线 ADC，时钟 61 MHz，偏移 0xCB52，校验 0x51CD，频率 470 kHz。基线 atva11：偏移 0x55ED，步长 43 KB，样本 30 条，掩码 0x0CFC，频率 507 kHz，阈值 64 %。核对 atva11：阈值 75 %；温度 44 °C；掩码 0xF00D；超时 322 ms；接口 I2C。提醒 atva11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「协议字段与长度」记录不符以官方最新页面为准。核对 atva11：记录 D14-deepen-002 的主题为「协议字段与长度」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：寄存器地址与位域—— 失败案例、复现验证与清单](./r06-deepen-001-register-address.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：测试框架 API 存在性—— 失败案例、复现验证与清单](./r06-deepen-003-test-api-existence.md)

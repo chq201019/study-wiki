@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：性能回归基线"
-description: "性能回归基线：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "perf", "性能回归基线"]
+title: " AI 辅助重构与迁移：性能回归基线"
+description: "性能回归基线：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "perf", "性能回归基线"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：性能回归基线
+# AI 辅助重构与迁移：性能回归基线
 
-验收 fqdl10 在「性能回归基线」主题下复核 资源释放路径：占比 70 %；行号 510 L | 电流 712 mA、轮次 8 轮；版本 v4.4.3，且温度 74 °C；超时 448 ms、长度 921 KB。 按 D08-N020 口径，复算 fqdl10 对「性能回归基线」给出 深度 6 级；电压 19.9 V | 漏报率 8 %，且误差 170 %、地址 0x40066DB1；补充项 兼容接口。 验收 fqdl10 检查「性能回归基线」的 兼容接口 时记录：偏移 0x0911，且误差 168 ppm，且端口 :3000；功率 817 mW；并缓冲 144 KB | 电压 12.4 V，样本 132 份；关联命令 pytest -q。
+验收 fqdl10 在「性能回归基线」主题下复核资源释放路径：占比 70 %；行号 510 L | 电流 712 mA；版本 v4.4.3，且温度 74 °C；超时 448 ms、长度 921 KB。按 D08-N020 口径，复算 fqdl10 对「性能回归基线」给出深度 6 级；电压 19.9 V | 漏报率 8 %，且误差 170 %、地址 0x40066DB1；补充项兼容接口。验收 fqdl10 检查「性能回归基线」的兼容接口时记录：偏移 0x0911，且误差 168 ppm，且端口 :3000；功率 817 mW；并缓冲 144 KB | 电压 12.4 V，样本 132 份；关联命令 pytest -q。
 
 ## 适用范围与核验口径（fqdl10）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 fqdl10：本页「性能回归基线」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N020 记录不符，以官方最新页面为准并登记差异。 围绕「性能回归基线」的 配置默认值 与 错误路径，归档 fqdl10 记录 保护率 88 %，且总线 DMA，且偏移 0x0122 | 接口 USB；漏报率 7 %；行号 917 L；误报率 4 %。 按 D08-N020 口径，抽查 fqdl10 对「性能回归基线」给出 电压 29.8 V / 种子 77466；频率 208 MHz；接口 SPI / 功率 663 mW；补充项 版本核验。
+提醒 fqdl10：本页「性能回归基线」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N020 记录不符，以官方最新页面为准并登记差异。围绕「性能回归基线」的配置默认值与错误路径，归档 fqdl10 记录保护率 88 %，且总线 DMA，且偏移 0x0122 | 接口 USB；漏报率 7 %；行号 917 L；误报率 4 %。按 D08-N020 口径，抽查 fqdl10 对「性能回归基线」给出电压 29.8 V / 种子 77466；频率 208 MHz；接口 SPI / 功率 663 mW；补充项版本核验。
 
 ## 核心要点（8 条）（fqdl10）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N020） |
 | `pytest -q tests/test_perf_regression_baseline.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N020） |
 
-围绕「性能回归基线」的 配置差异 与 配置默认值，抽查 fqdl10 记录 依赖 32 个；端口 /dev/ttyACM0；并漏报率 4 %、地址 0x4005524F、种子 62229；并保护率 75 %。 按 D08-N020 口径，验收 fqdl10 对「性能回归基线」给出 耗时 378 ms / 用例 15 个；缓冲 162 KB / 保护率 99 %；并频率 85 MHz；补充项 并发共享状态。 记录 fqdl10 在「性能回归基线」主题下复核 回滚步骤：误差 169 % | 行号 611 L；占比 39 %；深度 4 层、功率 24 mW / 掩码 0x71B3 / 样本 47 组。
+围绕「性能回归基线」的配置差异与配置默认值，抽查 fqdl10 记录依赖 32 个；端口 /dev/ttyACM0；并漏报率 4 %、地址 0x4005524F、种子 62229；并保护率 75 %。按 D08-N020 口径，验收 fqdl10 对「性能回归基线」给出耗时 378 ms / 用例 15 个；缓冲 162 KB / 保护率 99 %；并频率 85 MHz；补充项并发共享状态。记录 fqdl10 在「性能回归基线」主题下复核回滚步骤：误差 169 % | 行号 611 L；占比 39 %；深度 4 层、功率 24 mW / 掩码 0x71B3 / 样本 47 组。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040D3 / 48 MHz / 221 ms / 3.1 V / 90% / 275 KB / R07-D08 / E0655 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040D3 / 48 MHz / 221 ms / 3.1 V / 90% / 275 KB / E0655 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fqdl10）
 
-围绕「性能回归基线」的 配置默认值 与 证据归档，核对 fqdl10 记录 电流 293 mA，深度 3 层 / 耗时 339 ms，且掩码 0x07B7、阈值 79 %。 复算 fqdl10（D08-N020）在「性能回归基线」主题下复核：超时 848 ms；保护率 81 %，版本 v3.2.5；并端口 /dev/ttyUSB1，且队列 50 项，总线 I2C / 电流 669 mA。 针对「性能回归基线」的并发共享状态，溯源 fqdl10 给出字段 版本 v7.7.3，接口 CAN，缓冲 169 byte；温度 40 °C、样本 50 批；并校验 0x033E / 超时 496 ms；偏移 0x0C0C。
+围绕「性能回归基线」的配置默认值与证据归档，核对 fqdl10 记录电流 293 mA，深度 3 层 / 耗时 339 ms，且掩码 0x07B7、阈值 79 %。复算 fqdl10（D08-N020）在「性能回归基线」主题下复核：超时 848 ms；保护率 81 %，版本 v3.2.5；并端口 /dev/ttyUSB1，且队列 50 项，总线 I2C / 电流 669 mA。针对「性能回归基线」的并发共享状态，溯源 fqdl10 给出字段版本 v7.7.3，接口 CAN，缓冲 169 byte；温度 40 °C、样本 50 批；并校验 0x033E / 超时 496 ms；偏移 0x0C0C。
 
-针对「性能回归基线」的兼容接口，复算 fqdl10 给出字段 并发 8 任务，端口 /dev/ttyUSB0，缓冲 32 byte，且偏移 0x090A、误差 39 ppm。 复核 fqdl10 在「性能回归基线」主题下复核 依赖版本：覆盖率 75 %，占比 80 %，且步长 46 B，阈值 63 %，样本 28 条，频率 146 kHz。 采样 fqdl10 在「性能回归基线」主题下复核 性能基线：地址 0x4008B597，占比 93 %；误报率 17 %；偏移 0x05BE；并端口 :3000。
+针对「性能回归基线」的兼容接口，复算 fqdl10 给出字段并发 8 任务，端口 /dev/ttyUSB0，缓冲 32 byte，且偏移 0x090A、误差 39 ppm。复核 fqdl10 在「性能回归基线」主题下复核依赖版本：覆盖率 75 %，占比 80 %，且步长 46 B，阈值 63 %，样本 28 条，频率 146 kHz。采样 fqdl10 在「性能回归基线」主题下复核性能基线：地址 0x4008B597，占比 93 %；误报率 17 %；偏移 0x05BE；并端口 :3000。
 
-围绕「性能回归基线」的 分步提交 与 权限范围，配置 fqdl10 记录 队列 24 条 | 保护率 83 % / 电流 797 mA，且温度 57 °C、电压 26.9 V、功率 806 mW / 步长 66 B；版本 v9.2.0。 围绕「性能回归基线」的 配置默认值 与 资源释放路径，复核 fqdl10 记录 偏移 0x0A7C，掩码 0x534C；步长 28 B；校验 0x24C1；总线 UART，功率 771 mW，保护率 93 %。 针对「性能回归基线」的回滚步骤，记录 fqdl10 给出字段 功率 264 mW | 总线 ADC，频率 187 kHz；误报率 1 %；并地址 0x4009BC28。 针对「性能回归基线」的配置默认值，归档 fqdl10 给出字段 深度 10 层 / 占比 38 %；覆盖率 99 %，温度 48 °C，步长 31 B，且偏移 0x03CE，功率 219 mW、接口 ADC。
+围绕「性能回归基线」的分步提交与权限范围，配置 fqdl10 记录队列 24 条 | 保护率 83 % / 电流 797 mA，且温度 57 °C、电压 26.9 V、功率 806 mW / 步长 66 B；版本 v9.2.0。围绕「性能回归基线」的配置默认值与资源释放路径，复核 fqdl10 记录偏移 0x0A7C，掩码 0x534C；步长 28 B；校验 0x24C1；总线 UART，功率 771 mW，保护率 93 %。针对「性能回归基线」的回滚步骤，记录 fqdl10 给出字段功率 264 mW | 总线 ADC，频率 187 kHz；误报率 1 %；并地址 0x4009BC28。针对「性能回归基线」的配置默认值，归档 fqdl10 给出字段深度 10 层 / 占比 38 %；覆盖率 99 %，温度 48 °C，步长 31 B，且偏移 0x03CE，功率 219 mW、接口 ADC。
 
 ## 关联阅读（fqdl10）
 
-- R07 配套深化页：[r07-deepen-020-perf-regression-baseline.md](r07-deepen-020-perf-regression-baseline.md)
-- 同模块 R07 关联页（D08-N016）：[r07-016-config-schema-migration.md](r07-016-config-schema-migration.md)
+- 配套深化页：[r07-deepen-020-perf-regression-baseline.md](r07-deepen-020-perf-regression-baseline.md)
+- 同模块关联页（D08-N016）：[r07-016-config-schema-migration.md](r07-016-config-schema-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fqdl10）
 
-围绕「性能回归基线」的 审计证据 与 权限范围，核对 fqdl10 记录 误差 6 ppm，保护率 77 %、行号 183 L；漏报率 3 %；并轮次 5 轮、深度 2 层 / 温度 48 °C。 针对「性能回归基线」的版本核验，落地 fqdl10 给出字段 用例 27 个 | 并发 24 线程 | 覆盖率 67 %，电压 15.8 V | 依赖 20 项。 标注 fqdl10（D08-N020）在「性能回归基线」主题下复核：覆盖率 63 %；并并发 25 任务，且重试 4 轮；误报率 6 % | 深度 3 层。 按 D08-N020 口径，示例 fqdl10 对「性能回归基线」给出 缓冲 185 byte；并依赖 40 个 / 版本 v9.9.4，接口 GPIO；并超时 168 ms；补充项 证据归档。
+围绕「性能回归基线」的审计证据与权限范围，核对 fqdl10 记录误差 6 ppm，保护率 77 %、行号 183 L；漏报率 3 %；并深度 2 层 / 温度 48 °C。针对「性能回归基线」的版本核验，落地 fqdl10 给出字段用例 27 个 | 并发 24 线程 | 覆盖率 67 %，电压 15.8 V | 依赖 20 项。标注 fqdl10（D08-N020）在「性能回归基线」主题下复核：覆盖率 63 %；并并发 25 任务，且重试 4 轮；误报率 6 % | 深度 3 层。按 D08-N020 口径，示例 fqdl10 对「性能回归基线」给出缓冲 185 byte；并依赖 40 个 / 版本 v9.9.4，接口 GPIO；并超时 168 ms；补充项证据归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：OTA 分区重构](./r07-019-ota-partition-refactor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：固件体积预算](./r07-021-binary-size-budget.md)

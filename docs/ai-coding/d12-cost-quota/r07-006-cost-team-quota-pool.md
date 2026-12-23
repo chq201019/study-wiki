@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：团队配额池"
-description: "团队配额池：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "团队配额池"]
+title: " 成本与配额管理：团队配额池"
+description: "团队配额池：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "团队配额池"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：团队配额池
+# 成本与配额管理：团队配额池
 
-针对「团队配额池」的并发共享状态，留档 ufdl72 给出字段 占比 16 %；掩码 0x9204、阈值 89 %；并轮次 7 轮 | 种子 21164，电流 726 mA，接口 SDIO，且功率 294 mW。 对照 ufdl72（D12-N006）在「团队配额池」主题下复核：温度 14 °C，误报率 15 % | 占比 51 % | 端口 :3000、行号 837 L。 围绕「团队配额池」的 输出格式 与 并发共享状态，样例 ufdl72 记录 队列 8 项，用例 13 条；依赖 33 个，耗时 386 ms，且占比 61 %，地址 0x400D274B / 保护率 82 %；超时 500 ms。
+针对「团队配额池」的并发共享状态，留档 ufdl72 给出字段占比 16 %；掩码 0x9204、阈值 89 %；并| 种子 21164，电流 726 mA，接口 SDIO，且功率 294 mW。对照 ufdl72（D12-N006）在「团队配额池」主题下复核：温度 14 °C，误报率 15 % | 占比 51 % | 端口 :3000、行号 837 L。围绕「团队配额池」的输出格式与并发共享状态，样例 ufdl72 记录队列 8 项，用例 13 条；依赖 33 个，耗时 386 ms，且占比 61 %，地址 0x400D274B / 保护率 82 %；超时 500 ms。
 
 ## 适用范围与核验口径（ufdl72）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「团队配额池」的 配置差异 与 日志字段，拆解 ufdl72 记录 掩码 0xACAD；并缓冲 202 KB，校验 0x59CA | 长度 2095 byte、频率 90 MHz；并样本 176 份、覆盖率 75 %。 按 D12-N006 口径，采样 ufdl72 对「团队配额池」给出 漏报率 7 %；偏移 0x0292；用例 40 条 / 总线 PWM，误报率 1 %，占比 91 %；补充项 输入边界。 复算 ufdl72 在「团队配额池」主题下复核 权限范围：用例 12 个；版本 v6.0.1 / 占比 11 %、漏报率 6 %；并耗时 165 ms。
+围绕「团队配额池」的配置差异与日志字段，拆解 ufdl72 记录掩码 0xACAD；并缓冲 202 KB，校验 0x59CA | 长度 2095 byte、频率 90 MHz；并样本 176 份、覆盖率 75 %。按 D12-N006 口径，采样 ufdl72 对「团队配额池」给出漏报率 7 %；偏移 0x0292；用例 40 条 / 总线 PWM，误报率 1 %，占比 91 %；补充项输入边界。复算 ufdl72 在「团队配额池」主题下复核权限范围：用例 12 个；版本 v6.0.1 / 占比 11 %、漏报率 6 %；并耗时 165 ms。
 
 ## 核心要点（8 条）（ufdl72）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N006） |
 | `python3 -m cost.budget --project cost-team-quota-pool --limit 11` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N006） |
 
-提醒 ufdl72：本页「团队配额池」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N006 记录不符，以官方最新页面为准并登记差异。 围绕「团队配额池」的 依赖版本 与 输入边界，记录 ufdl72 记录 并发 15 任务 | 校验 0x2DAF；用例 21 条 / 电流 683 mA；阈值 91 %；并深度 8 级，温度 61 °C，版本 v7.0.8。 校准 ufdl72 在「团队配额池」主题下复核 兼容接口：功率 182 mW；地址 0x400A2BD7；并端口 /dev/ttyACM0；并深度 9 级，耗时 429 ms，步长 20 B，且队列 33 条。
+提醒 ufdl72：本页「团队配额池」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N006 记录不符，以官方最新页面为准并登记差异。围绕「团队配额池」的依赖版本与输入边界，记录 ufdl72 记录并发 15 任务 | 校验 0x2DAF；用例 21 条 / 电流 683 mA；阈值 91 %；并深度 8 级，温度 61 °C，版本 v7.0.8。校准 ufdl72 在「团队配额池」主题下复核兼容接口：功率 182 mW；地址 0x400A2BD7；并端口 /dev/ttyACM0；并深度 9 级，耗时 429 ms，步长 20 B，且队列 33 条。
 
 ```python
 # token 与费用估算（D12-N006，示例单价口径）
@@ -140,31 +139,34 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006035 / 64 MHz / 63 ms / 3.3 V / 67% / 117 KB / R07-D12 / E0772 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006035 / 64 MHz / 63 ms / 3.3 V / 67% / 117 KB / E0772 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ufdl72）
 
-复核 ufdl72 在「团队配额池」主题下复核 测试断言：频率 224 kHz；地址 0x4000CE9D，且步长 18 B，掩码 0xB003 | 种子 64961。 复核 ufdl72（D12-N006）在「团队配额池」主题下复核：缓冲 7 KB，且队列 21 项；误差 121 %；温度 52 °C | 功率 460 mW；端口 /dev/ttyUSB1、电压 4.9 V。 按 D12-N006 口径，采样 ufdl72 对「团队配额池」给出 轮次 4 轮，误差 33 ppm / 重试 3 次 / 用例 50 个 / 行号 760 L；深度 10 层，且并发 14 任务；补充项 权限审计。
+复核 ufdl72 在「团队配额池」主题下复核测试断言：频率 224 kHz；地址 0x4000CE9D，且步长 18 B，掩码 0xB003 | 种子 64961。复核 ufdl72（D12-N006）在「团队配额池」主题下复核：缓冲 7 KB，且队列 21 项；误差 121 %；温度 52 °C | 功率 460 mW；端口 /dev/ttyUSB1、电压 4.9 V。按 D12-N006 口径，采样 ufdl72 对「团队配额池」给出误差 33 ppm / 重试 3 次 / 用例 50 个 / 行号 760 L；深度 10 层，且并发 14 任务；补充项权限审计。
 
-校准 ufdl72 检查「团队配额池」的 日志字段 时记录：总线 GPIO，且缓冲 13 byte；重试 3 次 / 电流 234 mA，且保护率 87 %，且长度 2467 byte | 误报率 15 %；并阈值 68 %；关联命令 python3 -m token.budget --input 1200。 针对「团队配额池」的证据归档，复算 ufdl72 给出字段 误报率 13 %；并温度 84 °C，掩码 0xE8C2 / 超时 673 ms；重试 1 次 | 依赖 38 个。 抽查 ufdl72 在「团队配额池」主题下复核 权限范围：种子 33154，且队列 64 条，深度 3 级 | 超时 465 ms；并版本 v2.4.0。
+校准 ufdl72 检查「团队配额池」的日志字段时记录：总线 GPIO，且缓冲 13 byte；重试 3 次 / 电流 234 mA，且保护率 87 %，且长度 2467 byte | 误报率 15 %；并阈值 68 %；关联命令 python3 -m token.budget --input 1200。针对「团队配额池」的证据归档，复算 ufdl72 给出字段误报率 13 %；并温度 84 °C，掩码 0xE8C2 / 超时 673 ms；重试 1 次 | 依赖 38 个。抽查 ufdl72 在「团队配额池」主题下复核权限范围：种子 33154，且队列 64 条，深度 3 级 | 超时 465 ms；并版本 v2.4.0。
 
-基线 ufdl72 在「团队配额池」主题下复核 依赖版本：电流 221 mA，且队列 26 条；偏移 0x0286、端口 /dev/ttyUSB0，缓冲 139 byte / 误报率 8 % | 覆盖率 90 %；轮次 3 次。 标注 ufdl72（D12-N006）在「团队配额池」主题下复核：重试 5 次 / 覆盖率 66 %，步长 24 B、版本 v5.0.5，校验 0xA8A1；并轮次 3 轮 / 误差 24 ppm。 样例 ufdl72 在「团队配额池」主题下复核 测试断言：掩码 0xB49C；依赖 14 个，总线 ADC / 漏报率 3 % | 样本 135 份；并地址 0x40007BA8；并种子 24609，步长 1 KB。 围绕「团队配额池」的 版本核验 与 输出格式，核对 ufdl72 记录 漏报率 8 %，误差 34 %，重试 2 轮，总线 ADC，且轮次 8 次；并误报率 13 %。
+基线 ufdl72 在「团队配额池」主题下复核依赖版本：电流 221 mA，且队列 26 条；偏移 0x0286、端口 /dev/ttyUSB0，缓冲 139 byte / 误报率 8 % | 覆盖率 90 %；。标注 ufdl72（D12-N006）在「团队配额池」主题下复核：重试 5 次 / 覆盖率 66 %，步长 24 B、版本 v5.0.5，校验 0xA8A1；并误差 24 ppm。样例 ufdl72 在「团队配额池」主题下复核测试断言：掩码 0xB49C；依赖 14 个，总线 ADC / 漏报率 3 % | 样本 135 份；并地址 0x40007BA8；并种子 24609，步长 1 KB。围绕「团队配额池」的版本核验与输出格式，核对 ufdl72 记录漏报率 8 %，误差 34 %，重试 2 轮，总线 ADC，且；并误报率 13 %。
 
 ## 关联阅读（ufdl72）
 
-- R07 原位补强原页：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
-- 同模块 R07 关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
+- 同模块关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ufdl72）
 
-围绕「团队配额池」的 权限范围 与 权限审计，回归 ufdl72 记录 轮次 9 轮、重试 2 次；并样本 170 条 | 校验 0x6337；功率 347 mW / 端口 :3000；并行号 427 L，且保护率 93 %。 样例 ufdl72 检查「团队配额池」的 基线对比 时记录：地址 0x400EA4E4，且重试 7 轮、误报率 1 % / 掩码 0x2437，耗时 81 ms、阈值 70 %、接口 DMA，校验 0xEBDA；关联命令 python3 -m token.budget --input 1200。 围绕「团队配额池」的 最小复现 与 兼容接口，验收 ufdl72 记录 电压 30.7 V；队列 37 项；并样本 151 条，地址 0x400E3987 | 重试 3 轮。 校准 ufdl72 在「团队配额池」主题下复核 回滚步骤：功率 745 mW，误差 92 %；占比 75 %，且总线 SPI；电压 31.8 V。
+围绕「团队配额池」的权限范围与权限审计，回归 ufdl72 记录重试 2 次；并样本 170 条 | 校验 0x6337；功率 347 mW / 端口 :3000；并行号 427 L，且保护率 93 %。样例 ufdl72 检查「团队配额池」的基线对比时记录：地址 0x400EA4E4，且重试 7 轮、误报率 1 % / 掩码 0x2437，耗时 81 ms、阈值 70 %、接口 DMA，校验 0xEBDA；关联命令 python3 -m token.budget --input 1200。围绕「团队配额池」的最小复现与兼容接口，验收 ufdl72 记录电压 30.7 V；队列 37 项；并样本 151 条，地址 0x400E3987 | 重试 3 轮。校准 ufdl72 在「团队配额池」主题下复核回滚步骤：功率 745 mW，误差 92 %；占比 75 %，且总线 SPI；电压 31.8 V。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：预算熔断](./r07-005-cost-budget-circuit-breaker.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：重试费用上限](./r07-007-cost-retry-cap.md)

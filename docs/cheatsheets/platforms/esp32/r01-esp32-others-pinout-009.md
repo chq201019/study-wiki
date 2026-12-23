@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO10（ESP32-H2 · R01-009）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO10；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO10（ESP32-H2）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO10；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO10（ESP32-H2 · R01-009）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO10（ESP32-H2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **GPIO10**：复用/功能为 通用 GPIO / SPI CS；电气与使用约束：片选上拉 10k 防上电误选。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **GPIO10**：复用/功能为通用 GPIO / SPI CS；电气与使用约束：片选上拉 10k 防上电误选。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **GPIO12 / GPIO13**（USB D-/D+（部分型号）/ 通用）：C5/C61/部分 C2 模组支持 USB Serial/JTAG，使用 USB 时不可复用；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **封装/模组** 支持 ESP32-C2/C5/C61/H2/P4 的模组与裸片封装/引脚/Flash 配置不同；边界条件：PCB 设计与贴片前核对模组 datasheet/封装图；不要直接替换模组；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **Flash/PSRAM/存储占用（ESP32-C2/C5/C61/H2/P4）**：复用/功能为 Flash/PSRAM 容量按具体模组型号；P4 支持大容量 PSRAM 与 MIPI-DSI/CSI；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -46,7 +44,7 @@ sources:
 9. **下载与调试接口（ESP32-C2/C5/C61/H2/P4）** 支持 GPIO9 / USB Serial/JTAG（按型号）；边界条件：记录 ESP32-C2/C5/C61/H2/P4 下载/调试引脚、电平与工具链（ESP-IDF v5.5.x（按型号支持矩阵））；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **GPIO8**：复用/功能为 strapping（C2/C5/C6 等）/ 通用；电气与使用约束：上电电平影响启动；外部避免强驱动。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **电源与去耦（ESP32-C2/C5/C61/H2/P4）**（VDD/GND/VDDA/IO 电压域与去耦）：3.3V 逻辑；P4 为高性能应用处理器，GPIO 非 5V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **MIPI-DSI / CSI（P4）** 支持 显示/摄像头差分接口；边界条件：P4 专用；差分对 100Ω 阻抗、等长、少过孔；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **MIPI-DSI / CSI（P4）** 支持显示/摄像头差分接口；边界条件：P4 专用；差分对 100Ω 阻抗、等长、少过孔；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-others-pinout-012](./r01-esp32-others-pinout-012.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：GPIO18–GPIO23（ESP3](./r01-esp32-others-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：ADC/模拟输入（ESP32-C2/](./r01-esp32-others-pinout-010.md)

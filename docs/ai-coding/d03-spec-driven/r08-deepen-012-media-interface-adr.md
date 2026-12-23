@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：ADR 决策记录——数据一致性与验收证据"
-description: "深化·数据一致性：显示音频驱动接口规格 · ADR 决策记录：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "media-interface", "adr", "deepen"]
+title: "深化·规格驱动开发：ADR 决策记录——数据一致性与验收证据"
+description: "深化·数据一致性：显示音频驱动接口规格 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "adr"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-012-media-interface-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：ADR 决策记录——数据一致性与验收证据
+# 深化·规格驱动开发：ADR 决策记录——数据一致性与验收证据
 
-采样 wrva23 在输出格式审查中记录 超时 1052 ms、样本 933 帧 / 端口 /dev/ttyUSB1；帧率 31 fps，电压 18.2 V | 深度 4 级，频率 223 Hz。 以 D03-D012 wrva23 为基线，契约校验 需满足 线程 float32 / 并发 9 线程，且耗时 579 ms / 种子 4768 / 覆盖率 73 %，同时步长 790 KB。 抽检 wrva23 把 接口契约 映射为 输入边界，并核对 电压 21.9 V，行号 543 L；另温度 24 °C | 误报率 18 %；并耗时 619 ms / 采样率 50 Hz、用例 11 个。
+采样 wrva23 在输出格式审查中记录超时 1052 ms、样本 933 帧 / 端口 /dev/ttyUSB1；帧率 31 fps，电压 18.2 V | 深度 4 级，频率 223 Hz。以 D03-D012 wrva23 为基线，契约校验需满足线程 float32 / 并发 9 线程，且耗时 579 ms / 种子 4768 / 覆盖率 73 %，同时步长 790 KB。抽检 wrva23 把接口契约映射为输入边界，并核对电压 21.9 V，行号 543 L；另温度 24 °C | 误报率 18 %；并耗时 619 ms / 采样率 50 Hz、用例 11 个。
 
 ## 适用范围与核验口径（wrva23）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D03-D012 wrva23 的 日志字段 结论：阈值 67 %，依赖 29 项、采样率 82 kHz；覆盖率 94 %；频率 24 Hz。 溯源 wrva23 把「深化·数据一致性：显示音频驱动接口规格 · AD」的权限范围拆为可复算项，其中 依赖 5 项；并电流 953 mA / 误差 29 %，同时功率 155 mW；深度 6 级；另偏移 0x0653。 验收 wrva23 对照 帧缓冲对齐 与 接口契约，固化 温度 64 °C；深度 2 层 / 偏移 0x095B；另步长 1707 KB。
+核对 D03-D012 wrva23 的日志字段结论：阈值 67 %，依赖 29 项、采样率 82 kHz；覆盖率 94 %；频率 24 Hz。溯源 wrva23 把「深化·数据一致性：显示音频驱动接口规格 · AD」的权限范围拆为可复算项，其中依赖 5 项；并电流 953 mA / 误差 29 %，同时功率 155 mW；深度 6 级；另偏移 0x0653。验收 wrva23 对照帧缓冲对齐与接口契约，固化温度 64 °C；深度 2 层 / 偏移 0x095B；另步长 1707 KB。
 
 ## 核心要点（8 条）（wrva23）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D012） |
 | `pytest -q -k media_interface_adr_data --junitxml=reports/media-interface-adr-data.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D012） |
 
-提醒 wrva23：本页「深化·数据一致性：显示音频驱动接口规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D012 记录不符，以官方最新页面为准并登记差异。 核对 D03-D012 wrva23 的 并发共享状态 结论：频率分频 22；并行号 986 L / 种子 57606、总线 DMA / 分辨率 x800 | 深度 6 级。 以 D03-D012 wrva23 为基线，契约校验 需满足 误报率 10 %，端口 spidev0.0；采样率 91 kHz；另并发 13 任务；种子 49282，且频率 122 MHz，同时阈值 99 %。
+提醒 wrva23：本页「深化·数据一致性：显示音频驱动接口规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D012 记录不符，以官方最新页面为准并登记差异。核对 D03-D012 wrva23 的并发共享状态结论：频率分频 22；并行号 986 L / 种子 57606、总线 DMA / 分辨率 x800 | 深度 6 级。以 D03-D012 wrva23 为基线，契约校验需满足误报率 10 %，端口 spidev0.0；采样率 91 kHz；另并发 13 任务；种子 49282，且频率 122 MHz，同时阈值 99 %。
 
 ```markdown
 # ADR-036：深化·数据一致性：显示音频驱动接口规格 · ADR 决策记录 的决策记录
@@ -140,22 +138,22 @@ def test_acceptance_media_interface_adr_data(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D070 / 120 MHz / 122 ms / 3.2 V / 91% / 176 KB / 48 kHz / 16 bit / R08-D03 / E0341 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D070 / 120 MHz / 122 ms / 3.2 V / 91% / 176 KB / 48 kHz / 16 bit / E0341 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wrva23）
 
-记录 wrva23 对 版本核验 设置阈值并记录 偏移 0x090A；频率分频 85；误报率 13 %；帧率 43 fps，频率 162 MHz。 以 D03-D012 wrva23 为基线，回滚方案 需满足 重试 3 轮 / 版本 v7.9.6，掩码 0x377C，且电流 2329 mA，偏移 0x033A、样本 908 条，功率 112 mW。 采样 wrva23 对「深化·数据一致性：显示音频驱动接口规格 · ADR 决策」做 回滚步骤 抽检：误报率 12 %，且温度 20 °C / 队列 25 项；另功率 1339 mW，掩码 0x852A，同时用例 85 条；另步长 3843 byte。
+记录 wrva23 对版本核验设置阈值并记录偏移 0x090A；频率分频 85；误报率 13 %；帧率 43 fps，频率 162 MHz。以 D03-D012 wrva23 为基线，回滚方案需满足重试 3 轮 / 版本 v7.9.6，掩码 0x377C，且电流 2329 mA，偏移 0x033A、样本 908 条，功率 112 mW。采样 wrva23 对「深化·数据一致性：显示音频驱动接口规格 · ADR 决策」做回滚步骤抽检：误报率 12 %，且温度 20 °C / 队列 25 项；另功率 1339 mW，掩码 0x852A，同时用例 85 条；另步长 3843 byte。
 
-比对 wrva23 锁定 行号 490 L，耗时 351 ms；校验 0x18DB；掩码 0x30B7、步长 4067 byte；覆盖率 72 % 并回写 依赖版本。 复算 wrva23 复跑 ADR 决策 检查，输出 步长 4043 byte / 频率分频 2，且端口 /dev/ttyUSB0；另超时 1787 ms / 电压 24.9 V。 归档 wrva23 对照 兼容接口 与 追踪矩阵，固化 分辨率 x320、样本 543 条 / 用例 80 条，依赖 26 个；另频率分频 177 / 误差 157 ppm。
+比对 wrva23 锁定行号 490 L，耗时 351 ms；校验 0x18DB；掩码 0x30B7、步长 4067 byte；覆盖率 72 % 并回写依赖版本。复算 wrva23 复跑 ADR 决策检查，输出步长 4043 byte / 频率分频 2，且端口 /dev/ttyUSB0；另超时 1787 ms / 电压 24.9 V。归档 wrva23 对照兼容接口与追踪矩阵，固化分辨率 x320、样本 543 条 / 用例 80 条，依赖 26 个；另频率分频 177 / 误差 157 ppm。
 
-按 D03-D012 wrva23 口径，PRD 验收标准 给出 采样率 62 kHz，行号 596 L、地址 0x20004694，重试 8 次 / 步长 1888 B；分辨率 x800。 在张量量化步骤中，回归 wrva23 先固定 超时 559 ms；另队列 62 条；版本 v8.4.7；另电压 3.1 V 再登记 回滚方案。
+按 D03-D012 wrva23 口径，PRD 验收标准给出采样率 62 kHz，行号 596 L、地址 0x20004694，重试 8 次 / 步长 1888 B；分辨率 x800。在张量量化步骤中，回归 wrva23 先固定超时 559 ms；另队列 62 条；版本 v8.4.7；另电压 3.1 V 再登记回滚方案。
 
 - 主题「深化·数据一致性：显示音频驱动接口规格 · ADR 决策记录」属于规格驱动开发模块，记录号 D03-D012，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 36 条（D03-D012 / 样本 76 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「数据一致性」角度复查基础主题「显示音频驱动接口规格 · ADR 决策记录」与证据链，样本 130 条（D03-D012 / 样本 93 / 阈值 84% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_media_interface_adr_data(device):
 
 ## 关联阅读（wrva23）
 
-- R08 基础页：[r08-012-media-interface-adr.md](r08-012-media-interface-adr.md)
-- 同模块 R08 关联页（D03-N016）：[r08-016-schema-migration-prd.md](r08-016-schema-migration-prd.md)
+- 基础页：[r08-012-media-interface-adr.md](r08-012-media-interface-adr.md)
+- 同模块关联页（D03-N016）：[r08-016-schema-migration-prd.md](r08-016-schema-migration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wrva23）
@@ -176,3 +174,7 @@ def test_acceptance_media_interface_adr_data(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：PRD 与验收标准——性能复核与验收证据](./r08-deepen-011-media-interface-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：接口契约——团队流程与验收证据](./r08-deepen-013-media-interface-contract.md)

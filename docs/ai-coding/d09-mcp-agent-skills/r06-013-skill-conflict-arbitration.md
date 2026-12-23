@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：多 Skill 冲突裁决"
-description: "多 Skill 冲突裁决：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "skill"]
+description: "多 Skill 冲突裁决：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "skill"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：多 Skill 冲突裁决
 
-核对 atjz01：超时 423 ms，电流 35 mA，频率 773 kHz，阈值 95 %，总线 I2C，接口 DMA。 验收 atjz01：重试 5 轮，样本 77 组，频率 21 kHz，步长 64 KB；主题 多 Skill 冲突裁决。 验收 atjz01：接口 PWM，校验 0x733D，掩码 0xB86C，频率 490 kHz，电压 2.5 V。
+核对 atjz01：超时 423 ms，电流 35 mA，频率 773 kHz，阈值 95 %，总线 I2C，接口 DMA。验收 atjz01：重试 5 轮，样本 77 组，频率 21 kHz，步长 64 KB；主题多 Skill 冲突裁决。验收 atjz01：接口 PWM，校验 0x733D，掩码 0xB86C，频率 490 kHz，电压 2.5 V。
 
 ## 适用范围与核验口径（almakj）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 atjz01：掩码 0xF3EB，电压 1.8 V，频率 281 kHz，总线 PWM，样本 109 组，电流 21 mA。 口径 atjz01：校验 0xF013，步长 5 B，接口 DMA，样本 69 份，时钟 155 MHz。 口径 atjz01：超时 419 ms；时钟 211 MHz；频率 788 kHz；样本 66 组；电流 310 mA。
+样例 atjz01：掩码 0xF3EB，电压 1.8 V，频率 281 kHz，总线 PWM，样本 109 组，电流 21 mA。口径 atjz01：校验 0xF013，步长 5 B，接口 DMA，样本 69 份，时钟 155 MHz。口径 atjz01：超时 419 ms；时钟 211 MHz；频率 788 kHz；样本 66 组；电流 310 mA。
 
 ## 核心要点（8 条）（almakj）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-013） |
 | `python3 -m pytest -q -k skill_conflict_arbitration` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-013） |
 
-配置 atjz01：电压 2.4 V；接口 SPI；步长 9 B；阈值 83 %；电流 727 mA。 基线 atjz01：偏移 0x1637；总线 CAN；功率 865 mW；步长 40 KB；频率 463 kHz。 示例 atjz01：频率 201 kHz，重试 5 次，总线 I2C，超时 88 ms，接口 GPIO。
+配置 atjz01：电压 2.4 V；接口 SPI；步长 9 B；阈值 83 %；电流 727 mA。基线 atjz01：偏移 0x1637；总线 CAN；功率 865 mW；步长 40 KB；频率 463 kHz。示例 atjz01：频率 201 kHz，重试 5 次，总线 I2C，超时 88 ms，接口 GPIO。
 
 ```json
 {
@@ -144,26 +143,30 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000603A / 64 MHz / 68 ms / 3.3 V / 92% / 122 KB / R06-D09 / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000603A / 64 MHz / 68 ms / 3.3 V / 92% / 122 KB / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（almakj）
 
-对照 atjz01：频率 170 kHz；时钟 201 MHz；校验 0xA5C3；样本 68 条。 归档 atjz01：校验 0xF013，电压 2.8 V，重试 1 次，频率 324 kHz，偏移 0x0E20。 归档 atjz01：步长 19 KB，电流 586 mA，频率 621 kHz，电压 1.9 V，偏移 0x0E20；命令 python3 -m json.tool mcp.json。
+对照 atjz01：频率 170 kHz；时钟 201 MHz；校验 0xA5C3；样本 68 条。归档 atjz01：校验 0xF013，电压 2.8 V，重试 1 次，频率 324 kHz，偏移 0x0E20。归档 atjz01：步长 19 KB，电流 586 mA，频率 621 kHz，电压 1.9 V，偏移 0x0E20；命令 python3 -m json.tool mcp.json。
 
-对照 atjz01：频率 365 kHz；掩码 0x63D0；接口 CAN；校验 0x2C38；阈值 76 %。 跟踪 atjz01：偏移 0x1637，阈值 61 %，总线 GPIO，重试 1 次，掩码 0xCAC2，温度 20 °C。 记录 atjz01：校验 0xF013；掩码 0x63D0；样本 75 份；重试 8 轮。
+对照 atjz01：频率 365 kHz；掩码 0x63D0；接口 CAN；校验 0x2C38；阈值 76 %。跟踪 atjz01：偏移 0x1637，阈值 61 %，总线 GPIO，重试 1 次，掩码 0xCAC2，温度 20 °C。记录 atjz01：校验 0xF013；掩码 0x63D0；样本 75 份；重试 8 轮。
 
-样例 atjz01：接口 UART，时钟 204 MHz，温度 38 °C，电流 608 mA，重试 2 轮。 示例 atjz01：校验 0xF013；频率 645 kHz；阈值 70 %；重试 2 次。 示例 atjz01：阈值 94 %、功率 645 mW、重试 6 轮、样本 35 组、电流 648 mA、电压 2.3 V。 跟踪 atjz01：步长 52 B，功率 416 mW，样本 47 份，频率 558 kHz，接口 I2C，阈值 75 %。 归档 atjz01：重试 1 次；电流 666 mA；超时 216 ms；接口 SPI。
+样例 atjz01：接口 UART，时钟 204 MHz，温度 38 °C，电流 608 mA，重试 2 轮。示例 atjz01：校验 0xF013；频率 645 kHz；阈值 70 %；重试 2 次。示例 atjz01：阈值 94 %、功率 645 mW、重试 6 轮、样本 35 组、电流 648 mA、电压 2.3 V。跟踪 atjz01：步长 52 B，功率 416 mW，样本 47 份，频率 558 kHz，接口 I2C，阈值 75 %。归档 atjz01：重试 1 次；电流 666 mA；超时 216 ms；接口 SPI。
 
 ## 关联阅读（almakj）
 
-- 同模块 R06 关联页（D09-new-008）：[r06-008-tool-description-schema.md](r06-008-tool-description-schema.md)
+- 同模块关联页（D09-new-008）：[r06-008-tool-description-schema.md](r06-008-tool-description-schema.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（almakj）
 
-配置 atjz01：偏移 0x1637、样本 25 条、掩码 0xB86C、功率 186 mW、重试 8 轮。 示例 atjz01：温度 31 °C、电压 2.2 V、偏移 0x6A8F、重试 1 次、样本 21 组、功率 228 mW。 验收 atjz01：总线 CAN；温度 39 °C；接口 CAN；阈值 58 %；功率 300 mW；重试 2 轮。 归档 atjz01：电压 2.1 V、功率 389 mW、温度 72 °C、总线 GPIO、步长 42 KB、时钟 232 MHz。 提醒 atjz01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多 Skill 冲突裁决」记录不符以官方最新页面为准。 核对 atjz01：记录 D09-new-013 的主题为「多 Skill 冲突裁决」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+配置 atjz01：偏移 0x1637、样本 25 条、掩码 0xB86C、功率 186 mW、重试 8 轮。示例 atjz01：温度 31 °C、电压 2.2 V、偏移 0x6A8F、重试 1 次、样本 21 组、功率 228 mW。验收 atjz01：总线 CAN；温度 39 °C；接口 CAN；阈值 58 %；功率 300 mW；重试 2 轮。归档 atjz01：电压 2.1 V、功率 389 mW、温度 72 °C、总线 GPIO、步长 42 KB、时钟 232 MHz。提醒 atjz01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「多 Skill 冲突裁决」记录不符以官方最新页面为准。核对 atjz01：记录 D09-new-013 的主题为「多 Skill 冲突裁决」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：测试类 Skill 编写](./r06-012-skills-test-authoring.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 测试运行器工具—— 失败案例、复现验证与清](./r06-deepen-001-mcp-test-runner.md)

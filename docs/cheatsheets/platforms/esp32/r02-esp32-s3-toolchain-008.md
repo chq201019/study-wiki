@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 工具链命令速查表：构建与编译命令（ESP32-S3-DevKitM-1 · R02-008）"
-description: "ESP32-S3 工具链命令速查表：构建与编译命令；适用 ESP32-S3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 工具链命令速查表：构建与编译命令（ESP32-S3-DevKitM-1）"
+description: "ESP32-S3 工具链命令速查表：构建与编译命令；适用 ESP32-S3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-s3"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-s3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 工具链命令速查表：构建与编译命令（ESP32-S3-DevKitM-1 · R02-008）
+# ESP32-S3 工具链命令速查表：构建与编译命令（ESP32-S3-DevKitM-1）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位（构建与编译命令）**：xtensa-esp32s3-elf-gdb build/app.elf；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **构建与编译命令｜固件校验、熔丝/选项与回读**：先查验 idf.py set-target esp32s3 的校验/回读选项；E (xxx) gpio: Output is not enabled 高发于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **构建与编译命令 / 低功耗与功耗测量命令**：支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 xtensa-esp32s3-elf-gdb build/app.elf 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移与复现构建 · 构建与编译命令**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移与复现构建 · 构建与编译命令**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验（构建与编译命令）**：核验日期 2026-12-16；参照 Espressif ESP32-S3 Series Datasheet v1.9 Pin Definitions 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（构建与编译命令） | `esptool.py --chip esp32s3 read_mac` | ESP-IDF v5.5.x / arduino-esp32 3.3.x | R02-008 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
-| 构建/编译（构建与编译命令） | `openocd -f board/esp32s3-builtin.cfg` | ESP-IDF v5.5.x（按本篇版本） | R02-008 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
-| 烧录/下载（构建与编译命令） | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP-IDF v5.5.x（按本表版本） | R02-008 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
-| 调试/寄存器查看（构建与编译命令） | `idf.py flash` | ESP-IDF v5.5.x（按本篇版本） | R02-008 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
-| 日志/产物核验（构建与编译命令） | `idf.py --version` | ESP-IDF v5.5.x（按本篇版本） | R02-008 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
+| 版本/环境查验（构建与编译命令） | `esptool.py --chip esp32s3 read_mac` | ESP-IDF v5.5.x / arduino-esp32 3.3.x | 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
+| 构建/编译（构建与编译命令） | `openocd -f board/esp32s3-builtin.cfg` | ESP-IDF v5.5.x（按本篇版本） | 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
+| 烧录/下载（构建与编译命令） | `xtensa-esp32s3-elf-gdb build/app.elf` | ESP-IDF v5.5.x（按本表版本） | 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
+| 调试/寄存器查看（构建与编译命令） | `idf.py flash` | ESP-IDF v5.5.x（按本篇版本） | 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
+| 日志/产物核验（构建与编译命令） | `idf.py --version` | ESP-IDF v5.5.x（按本篇版本） | 焦点: esptool.py --chip esp32s3 chip_id；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ESP32-S3 · 工具链命令 · 构建与编译命令（R02-008）
+# ESP32-S3 · 工具链命令 · 构建与编译命令（）
 # 适用: ESP32-S3-DevKitM-1 | SDK: ESP-IDF v5.5.x / arduino-esp32 3.3.x | 核验: 2026-12-16
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
@@ -74,7 +72,7 @@ idf.py flash
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3（ESP32-S3-DevKitM-1）的「构建与编译命令」场景，先锁定焦点资源 esptool.py --chip esp32s3 chip_id 与 openocd -f board/esp32s3-builtin.cfg，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3（ESP32-S3-DevKitM-1）的「构建与编译命令」场景，先锁定焦点资源 esptool.py --chip esp32s3 chip_id 与 openocd -f board/esp32s3-builtin.cfg，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ idf.py flash
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「构建与编译命令」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ESP32-S3-DevKitM-1）：围绕「构建与编译命令」在 esptool.py --chip esp32s3 chip_id 上搭建最小复验，记录 `esptool.py --chip esp32s3 read_mac` 的输出，并查验 `GPIO_ENABLE_REG` 的读回值。
-- 任务 B：以 openocd -f board/esp32s3-builtin.cfg 作交叉排查，对照 `TIMG_T0ALARMLO_REG` 与 `RTC WDT` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 openocd -f board/esp32s3-builtin.cfg 作交叉排查，对照 `TIMG_T0ALARMLO_REG` 与 `RTC WDT` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) usb_serial_jtag: 未启用 USB Serial/JTAG 驱动」边界场景，按本篇定位步骤排查并用 `xtensa-esp32s3-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ESP32-S3 | ESP32-S3-DevKitM-1
+#  复核命令单 | ESP32-S3 | ESP32-S3-DevKitM-1
 # 主题: 构建与编译命令 | 焦点: esptool.py --chip esp32s3 chip_id
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-esp32-s3-toolchain-009.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s3-toolchain-009.md)
+
+---
+
+**上一篇**：[ESP32-S3 工具链命令速查表：目标芯片/板级选择（ESP32-S3-DevKitC-1](./r02-esp32-s3-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 工具链命令速查表：烧录与下载命令（ESP32-S3-Zero](./r02-esp32-s3-toolchain-009.md)

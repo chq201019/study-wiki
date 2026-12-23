@@ -1,6 +1,6 @@
 ---
-title: "STM32F4 工具链命令速查表：PWM 舵机 50Hz 控制（命令与验证）（Discovery STM32F407G-DISC1 · R04-005）"
-description: "STM32F4 工具链命令速查表：PWM 舵机 50Hz 控制（命令与验证）；适用 Discovery STM32F407G-DISC1 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "STM32F4 工具链命令速查表：PWM 舵机 50Hz 控制（命令与验证）（Discovery STM32F407G-DISC1）"
+description: "STM32F4 工具链命令速查表：PWM 舵机 50Hz 控制（命令与验证）；适用 Discovery STM32F407G-DISC1 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
@@ -8,12 +8,10 @@ tags:
   - "series/stm32-f4"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-f4"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / Discovery STM32F407G-DISC1 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -24,9 +22,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 工具链命令速查表：PWM 舵机 50Hz 控制（命令与验证）（Discovery STM32F407G-DISC1 · R04-005）
+# STM32F4 工具链命令速查表：PWM 舵机 50Hz 控制（命令与验证）（Discovery STM32F407G-DISC1）
 
-> **适用型号/版本**：STM32F4（代表：Discovery STM32F407G-DISC1）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-005 ｜ **本页**：R04-005-stm32-f4-toolchain-pwm
+> **适用型号/版本**：STM32F4（代表：Discovery STM32F407G-DISC1）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,14 +35,14 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 PWM/定时输出：TIM1/TIM8 高级互补 PWM、TIM2/TIM3/TIM4/TIM5 通用 PWM
 - 表型/平台组：工具链命令（stm32 / stm32-f4）
 - 核验日期：2026-12-16
-- 本表编号：R04-005-stm32-f4-toolchain-pwm
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜PWM 舵机 50Hz 控制（命令与复验）**：STM32F4（适用 Discovery STM32F407G-DISC1）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「PWM 舵机 50Hz 控制（命令与复验）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-005-stm32-f4-toolchain-pwm。
+1. **主题定位与适用范围｜PWM 舵机 50Hz 控制（命令与复验）**：STM32F4（适用 Discovery STM32F407G-DISC1）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「PWM 舵机 50Hz 控制（命令与复验）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **PWM 舵机 50Hz 控制（命令与测试）｜工具链与版本基线**：STM32F4 运用 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x；Cortex-M4F 84–180 MHz（F407 168 MHz），128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **PWM 舵机 50Hz 控制（命令与测试）｜安装与版本排查**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；openocd -f interface/stlink.cfg -f target/stm32f4x.cfg。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **PWM 舵机 50Hz 控制（命令与复验）｜目标/外设设定**：评审与测试时重点看 cmake --build build --target firmware 相应的 PWM/定时输出 外设启用、引脚与时钟设定；TIM1_CR1、TIM1_PSC 在菜单/设备树/初始化代码中核实。
+4. **PWM 舵机 50Hz 控制（命令与复验）｜目标/外设设定**：评审与测试时重点看 cmake --build build --target firmware 相应的 PWM/定时输出外设启用、引脚与时钟设定；TIM1_CR1、TIM1_PSC 在菜单/设备树/初始化代码中核实。
 5. **PWM 舵机 50Hz 控制（命令与测试）｜构建与烧录命令**：arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler；arm-none-eabi-size build/firmware.elf。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **PWM 舵机 50Hz 控制（命令与测试）｜调试与寄存器查看**：STM32CubeMX -q project.ioc；用调试器 halt 后读 TIM1_CR1 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **PWM 舵机 50Hz 控制（命令与测试）｜波形与日志测试**：PWM 频率 = TIMxCLK / ((PSC+1)(ARR+1))；用示波器/万用表/逻辑分析仪比对 PB13–PB15（TIM1_CH1N–3N） 与 PA0–PA3（TIM2/TIM5_CH1–4） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
@@ -58,16 +56,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（PWM 舵机 50Hz 控制（命令与验证）） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF4 v1.28.x | R04-005 焦点: PB13–PB15（TIM1_CH1N–3N）；版本 2026-12-16 核验 |
-| 目标配置/编译（PWM 舵机 50Hz 控制（命令与验证）） | `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` | STM32CubeF4 v1.28.x | R04-005 焦点: PA0–PA3（TIM2/TIM5_CH1–4）；版本 2026-12-16 核验 |
-| 烧录/下载（PWM 舵机 50Hz 控制（命令与验证）） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | STM32CubeF4 v1.28.x | R04-005 焦点: PA6/PA7（TIM3_CH1/2）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（PWM 舵机 50Hz 控制（命令与验证）） | `arm-none-eabi-size build/firmware.elf` | STM32CubeF4 v1.28.x | R04-005 焦点: PB6–PB9（TIM4_CH1–4）；版本 2026-12-16 核验 |
-| 波形/日志验证（PWM 舵机 50Hz 控制（命令与验证）） | `STM32CubeMX -q project.ioc` | STM32CubeF4 v1.28.x | R04-005 焦点: PC6–PC9（TIM8_CH1–4）；版本 2026-12-16 核验 |
+| 版本/环境检查（PWM 舵机 50Hz 控制（命令与验证）） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF4 v1.28.x | 焦点: PB13–PB15（TIM1_CH1N–3N）；版本 2026-12-16 核验 |
+| 目标配置/编译（PWM 舵机 50Hz 控制（命令与验证）） | `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` | STM32CubeF4 v1.28.x | 焦点: PA0–PA3（TIM2/TIM5_CH1–4）；版本 2026-12-16 核验 |
+| 烧录/下载（PWM 舵机 50Hz 控制（命令与验证）） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | STM32CubeF4 v1.28.x | 焦点: PA6/PA7（TIM3_CH1/2）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（PWM 舵机 50Hz 控制（命令与验证）） | `arm-none-eabi-size build/firmware.elf` | STM32CubeF4 v1.28.x | 焦点: PB6–PB9（TIM4_CH1–4）；版本 2026-12-16 核验 |
+| 波形/日志验证（PWM 舵机 50Hz 控制（命令与验证）） | `STM32CubeMX -q project.ioc` | STM32CubeF4 v1.28.x | 焦点: PC6–PC9（TIM8_CH1–4）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-005 · STM32F4 · PWM/定时输出 工具链 | 核验日期 2026-12-16
+#  · STM32F4 · PWM/定时输出 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x
 # 主题: PWM 舵机 50Hz 控制（命令与验证） | 适用: Discovery STM32F407G-DISC1
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
@@ -76,85 +74,85 @@ arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 STM32CubeMX -q project.ioc  # TIM/PWM 配置
-echo 'verify R04-005 pwm stm32-f4 done'
+echo 'verify  pwm stm32-f4 done'
 ```
 
 ## 使用与核验建议
 
-处理 STM32F4（Discovery STM32F407G-DISC1）的「PWM 舵机 50Hz 控制（命令与复验）」时，把 cmake --build build --target firmware 作为入口、openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-005-stm32-f4-toolchain-pwm）。
+处理 STM32F4（Discovery STM32F407G-DISC1）的「PWM 舵机 50Hz 控制（命令与复验）」时，把 cmake --build build --target firmware 作为入口、openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解）（本页 R04-005-stm32-f4-toolchain-pwm 观察项）。
-- 模拟引脚未设 analog 导致 ADC 读数异常（本篇 R04-005-stm32-f4-toolchain-pwm 观察项）。
-- 电池电压测量偏差（分压电阻/采样时间/参考电压设定错）（本篇 R04-005-stm32-f4-toolchain-pwm 观察项）。
-- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准），焦点 cmake --build build --target firmware 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。（本篇 R04-005-stm32-f4-toolchain-pwm）
-- 版本边界：R04-005-stm32-f4-toolchain-pwm 以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解）（本页观察项）。
+- 模拟引脚未设 analog 导致 ADC 读数异常（本篇观察项）。
+- 电池电压测量偏差（分压电阻/采样时间/参考电压设定错）（本篇观察项）。
+- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准），焦点 cmake --build build --target firmware 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。（本篇）
+- 版本边界：以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-005-stm32-f4-toolchain-pwm 迁移前先查验「PWM 舵机 50Hz 控制（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake --build build --target firmware 与 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「PWM 舵机 50Hz 控制（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake --build build --target firmware 与 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-005）
+## 模拟/功率实作任务单
 
 - 任务 A（Discovery STM32F407G-DISC1）：围绕「PWM 舵机 50Hz 控制（命令与复验）」在 cmake --build build --target firmware 上搭建最小复验，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并复核 `TIM1_CR1` 的读回值。
-- 任务 B：以 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 作交叉查验，对照 `TIM1_PSC` 与 `PA8–PA11（TIM1_CH1–4）` 查验波形、电平与状态标志，记录 R04-005 实测数据。
+- 任务 B：以 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 作交叉查验，对照 `TIM1_PSC` 与 `PA8–PA11（TIM1_CH1–4）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Discovery STM32F407G-DISC1｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-005｜本页 R04-005-stm32-f4-toolchain-pwm｜核验人/日期：______。
+- 验收记录：型号 Discovery STM32F407G-DISC1｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-005 复核命令单 | STM32F4 | Discovery STM32F407G-DISC1
+#  复核命令单 | STM32F4 | Discovery STM32F407G-DISC1
 # 主题: PWM 舵机 50Hz 控制（命令与验证） | 域: PWM/定时输出 | 焦点: cmake --build build --target firmware
 STM32CubeMX -q project.ioc
 STM32CubeMX -q project.ioc  # TIM/PWM 配置
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R04-005 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA8–PA11（TIM1_CH1–4）；PA0–PA3（TIM2/TIM5_CH1–4） | cmake --build build --target firmware / openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 复用与电平/量程核对 | R04-005-P686 |
-| 寄存器与标志 | TIM1_CR1 / TIM1_ARR | 示例配置值 0x3C；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R04-005-R844 |
-| 时序/功率参数（示例） | PWM 示例 150 Hz；占空比 57%；采样周期 32 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-005-T902 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2843 mV；模拟引脚未设 analog 导致 ADC 读数异常 | 断电检查接线与极性后重试并记录波形 | R04-005-E898 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | Discovery STM32F407G-DISC1；保留日志/波形/寄存器读回 | R04-005-C088 |
+| 本页引脚组合 | PA8–PA11（TIM1_CH1–4）；PA0–PA3（TIM2/TIM5_CH1–4） | cmake --build build --target firmware / openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 复用与电平/量程核对 | |
+| 寄存器与标志 | TIM1_CR1 / TIM1_ARR | 示例配置值 0x3C；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 150 Hz；占空比 57%；采样周期 32 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2843 mV；模拟引脚未设 analog 导致 ADC 读数异常 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | Discovery STM32F407G-DISC1；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：PA8–PA11（TIM1_CH1–4） → TIM1_CR1 → 模拟引脚未设 analog 导致 ADC 读数异常 → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-005-stm32-f4-pwm-9403；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-005-stm32-f4-toolchain-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 cmake --build build --target firmware。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 cmake --build build --target firmware。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | PA0–PA3（TIM2/TIM5_CH1–4） | TIM2_CCMR1 | HAL_TIM_PWM_Start() | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-005-stm32-f4-toolchain-pwm-S1-4679 |
-| 快照 2（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM8_CCMR1 | HAL_TIM_PWM_Start_DMA() | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | R04-005-stm32-f4-toolchain-pwm-S2-1111 |
-| 快照 3（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM1_CR1 | HAL_TIM_PWM_ConfigChannel() | PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | R04-005-stm32-f4-toolchain-pwm-S3-7981 |
-| 快照 4（PWM/定时输出） | PC6–PC9（TIM8_CH1–4） | TIM1_PSC | __HAL_TIM_SET_COMPARE() | PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | R04-005-stm32-f4-toolchain-pwm-S4-0992 |
-| 快照 5（PWM/定时输出） | PA8–PA11（TIM1_CH1–4） | TIM1_ARR | __HAL_TIM_SET_AUTORELOAD() | 模拟引脚未设 analog 导致 ADC 读数异常 | R04-005-stm32-f4-toolchain-pwm-S5-0459 |
-| 快照 6（PWM/定时输出） | PB13–PB15（TIM1_CH1N–3N） | TIM1_CCMR1 | HAL_TIM_Base_Start_IT() | 电池电压测量偏差（分压电阻/采样时间/参考电压配置错） | R04-005-stm32-f4-toolchain-pwm-S6-8216 |
-| 快照 7（PWM/定时输出） | PA0–PA3（TIM2/TIM5_CH1–4） | TIM1_BDTR | HAL_TIM_PWM_Stop() | ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | R04-005-stm32-f4-toolchain-pwm-S7-6941 |
-| 快照 8（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM2_CCMR1 | HAL_TIM_PWM_Start() | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-005-stm32-f4-toolchain-pwm-S8-2122 |
-| 快照 9（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM8_CCMR1 | HAL_TIM_PWM_Start_DMA() | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-005-stm32-f4-toolchain-pwm-S9-4449 |
-| 快照 10（PWM/定时输出） | PC6–PC9（TIM8_CH1–4） | TIM1_CR1 | HAL_TIM_PWM_ConfigChannel() | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | R04-005-stm32-f4-toolchain-pwm-S10-5523 |
+| 快照 1（PWM/定时输出） | PA0–PA3（TIM2/TIM5_CH1–4） | TIM2_CCMR1 | HAL_TIM_PWM_Start | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 2（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM8_CCMR1 | HAL_TIM_PWM_Start_DMA | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | |
+| 快照 3（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM1_CR1 | HAL_TIM_PWM_ConfigChannel | PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | |
+| 快照 4（PWM/定时输出） | PC6–PC9（TIM8_CH1–4） | TIM1_PSC | __HAL_TIM_SET_COMPARE | PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | |
+| 快照 5（PWM/定时输出） | PA8–PA11（TIM1_CH1–4） | TIM1_ARR | __HAL_TIM_SET_AUTORELOAD | 模拟引脚未设 analog 导致 ADC 读数异常 | |
+| 快照 6（PWM/定时输出） | PB13–PB15（TIM1_CH1N–3N） | TIM1_CCMR1 | HAL_TIM_Base_Start_IT | 电池电压测量偏差（分压电阻/采样时间/参考电压配置错） | |
+| 快照 7（PWM/定时输出） | PA0–PA3（TIM2/TIM5_CH1–4） | TIM1_BDTR | HAL_TIM_PWM_Stop | ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | |
+| 快照 8（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM2_CCMR1 | HAL_TIM_PWM_Start | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 9（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM8_CCMR1 | HAL_TIM_PWM_Start_DMA | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 10（PWM/定时输出） | PC6–PC9（TIM8_CH1–4） | TIM1_CR1 | HAL_TIM_PWM_ConfigChannel | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 2 PSC=43 ARR=4347 CCR=1489 0xBA` | PWM 频率/占空比计算模板 | R04-005-V231 |
-| V2 | `TIM/CH 3 PSC=53 ARR=1338 CCR=606 0xB7` | PWM 频率/占空比计算模板 | R04-005-V397 |
-| V3 | `TIM/CH 1 PSC=52 ARR=755 CCR=782 0x7A` | PWM 频率/占空比计算模板 | R04-005-V778 |
-| V4 | `TIM/CH 4 PSC=45 ARR=3331 CCR=1542 0x8E` | PWM 频率/占空比计算模板 | R04-005-V217 |
-| V5 | `TIM/CH 1 PSC=61 ARR=2591 CCR=1205 0x72` | PWM 频率/占空比计算模板 | R04-005-V691 |
-| V6 | `TIM/CH 1 PSC=25 ARR=3754 CCR=339 0x9A` | PWM 频率/占空比计算模板 | R04-005-V298 |
-| V7 | `TIM/CH 1 PSC=36 ARR=4388 CCR=501 0xC7` | PWM 频率/占空比计算模板 | R04-005-V298 |
-| V8 | `TIM/CH 4 PSC=30 ARR=3350 CCR=881 0x75` | PWM 频率/占空比计算模板 | R04-005-V531 |
-| V9 | `TIM/CH 2 PSC=16 ARR=1030 CCR=1110 0x7D` | PWM 频率/占空比计算模板 | R04-005-V423 |
-| V10 | `TIM/CH 4 PSC=64 ARR=3359 CCR=615 0x9A` | PWM 频率/占空比计算模板 | R04-005-V651 |
+| V1 | `TIM/CH 2 PSC=43 ARR=4347 CCR=1489 0xBA` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 3 PSC=53 ARR=1338 CCR=606 0xB7` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 1 PSC=52 ARR=755 CCR=782 0x7A` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 4 PSC=45 ARR=3331 CCR=1542 0x8E` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 1 PSC=61 ARR=2591 CCR=1205 0x72` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 1 PSC=25 ARR=3754 CCR=339 0x9A` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 1 PSC=36 ARR=4388 CCR=501 0xC7` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 4 PSC=30 ARR=3350 CCR=881 0x75` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 2 PSC=16 ARR=1030 CCR=1110 0x7D` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 4 PSC=64 ARR=3359 CCR=615 0x9A` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-005 done'
 - ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation
 - ST STM32F4 系列 Errata（2026-12 核验）
 
-- 口径说明（R04-005-stm32-f4-toolchain-pwm）：适用 Discovery STM32F407G-DISC1，主题「PWM 舵机 50Hz 控制（命令与测试）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Discovery STM32F407G-DISC1，主题「PWM 舵机 50Hz 控制（命令与测试）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-006（同系列同表型）](./r04-stm32-f4-toolchain-006.md)
-- [上一轮同类速查表 R03](./r03-stm32-f4-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r04-stm32-f4-toolchain-006.md)
+- [上一轮同类速查表](./r03-stm32-f4-toolchain-005.md)
+
+---
+
+**上一篇**：[STM32F4 工具链命令速查表：PWM 互补输出与死区（命令与验证）（STM32F429IGT](./r04-stm32-f4-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 工具链命令速查表：PWM 调光与限流（命令与验证）（STM32F407VGT6](./r04-stm32-f4-toolchain-006.md)

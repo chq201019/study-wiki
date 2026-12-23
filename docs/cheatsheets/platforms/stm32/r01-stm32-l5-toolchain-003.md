@@ -1,15 +1,13 @@
 ---
-title: "STM32L5 工具链命令速查表：读保护/选项字节（Nucleo-L552ZE-Q · R01-003）"
-description: "STM32L5 工具链命令速查表：读保护/选项字节；适用 Nucleo-L552ZE-Q 与 STM32CubeL5 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L5 工具链命令速查表：读保护/选项字节（Nucleo-L552ZE-Q）"
+description: "STM32L5 工具链命令速查表：读保护/选项字节；适用 Nucleo-L552ZE-Q 与 STM32CubeL5 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L5 / Nucleo-L552ZE-Q / STM32CubeL5 v1.6.0 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L5 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32L5 工具链命令速查表：读保护/选项字节（Nucleo-L552ZE-Q · R01-003）
+# STM32L5 工具链命令速查表：读保护/选项字节（Nucleo-L552ZE-Q）
 
-> **适用型号/版本**：STM32L5（代表型号：Nucleo-L552ZE-Q）｜ **SDK/工具链**：STM32CubeL5 v1.6.0 / HAL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L5（代表型号：Nucleo-L552ZE-Q）｜ **SDK/工具链**：STM32CubeL5 v1.6.0 / HAL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ bear -- make -j && clangd --check=build/compile_commands.json
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-l5-toolchain-001](./r01-stm32-l5-toolchain-001.md)
+
+---
+
+**上一篇**：[STM32L5 工具链命令速查表：STM32CubeProgrammer DFU/UART（ST](./r01-stm32-l5-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L5 工具链命令速查表：OpenOCD 烧录（STM32L552CCT6 ·](./r01-stm32-l5-toolchain-004.md)

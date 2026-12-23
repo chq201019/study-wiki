@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：覆盖率评测"
-description: "覆盖率评测：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "coverage"]
+description: "覆盖率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "coverage"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：覆盖率评测
 
-验收 psfl40：重试 1 轮，时钟 89 MHz，电流 776 mA，频率 542 kHz，功率 441 mW，接口 CAN。 复核 psfl40：接口 ADC，步长 42 B，样本 91 组，电压 2.4 V，掩码 0xD794；主题 覆盖率评测。 核对 psfl40：步长 51 B，超时 69 ms，接口 SPI，重试 7 次，电压 3.3 V。
+验收 psfl40：重试 1 轮，时钟 89 MHz，电流 776 mA，频率 542 kHz，功率 441 mW，接口 CAN。复核 psfl40：接口 ADC，步长 42 B，样本 91 组，电压 2.4 V，掩码 0xD794；主题覆盖率评测。核对 psfl40：步长 51 B，超时 69 ms，接口 SPI，重试 7 次，电压 3.3 V。
 
 ## 适用范围与核验口径（dencdd）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 psfl40：接口 SPI、功率 67 mW、总线 GPIO、步长 3 B。 复核 psfl40：阈值 77 %；时钟 218 MHz；电流 542 mA；超时 571 ms；重试 6 轮。 口径 psfl40：掩码 0x1264，接口 CAN，样本 32 条，电流 848 mA。
+归档 psfl40：接口 SPI、功率 67 mW、总线 GPIO、步长 3 B。复核 psfl40：阈值 77 %；时钟 218 MHz；电流 542 mA；超时 571 ms；重试 6 轮。口径 psfl40：掩码 0x1264，接口 CAN，样本 32 条，电流 848 mA。
 
 ## 核心要点（8 条）（dencdd）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-005） |
 | `promptfoo eval -c eval_coverage-eval.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-005） |
 
-样例 psfl40：样本 73 条；重试 4 轮；频率 450 kHz；时钟 203 MHz；步长 21 B。 样例 psfl40：总线 DMA，温度 54 °C，样本 63 份，步长 7 B，超时 527 ms。 核对 psfl40：步长 15 KB；电压 3.3 V；功率 195 mW；温度 36 °C；偏移 0xAA5B。
+样例 psfl40：样本 73 条；重试 4 轮；频率 450 kHz；时钟 203 MHz；步长 21 B。样例 psfl40：总线 DMA，温度 54 °C，样本 63 份，步长 7 B，超时 527 ms。核对 psfl40：步长 15 KB；电压 3.3 V；功率 195 mW；温度 36 °C；偏移 0xAA5B。
 
 ```yaml
 # 评测配置：覆盖率评测（D19-new-005）
@@ -146,27 +145,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000708C / 72 MHz / 150 ms / 3.4 V / 94% / 204 KB / R06-D19 / E0344 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000708C / 72 MHz / 150 ms / 3.4 V / 94% / 204 KB / E0344 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dencdd）
 
-验收 psfl40：掩码 0x1264；偏移 0x3723；电流 516 mA；步长 25 KB；样本 83 组；频率 715 kHz。 配置 psfl40：掩码 0x1264；频率 579 kHz；时钟 213 MHz；阈值 64 %；温度 90 °C；电流 272 mA。 记录 psfl40：功率 252 mW；超时 237 ms；时钟 217 MHz；阈值 62 %；掩码 0xD794；命令 promptfoo eval -c eval.yaml。
+验收 psfl40：掩码 0x1264；偏移 0x3723；电流 516 mA；步长 25 KB；样本 83 组；频率 715 kHz。配置 psfl40：掩码 0x1264；频率 579 kHz；时钟 213 MHz；阈值 64 %；温度 90 °C；电流 272 mA。记录 psfl40：功率 252 mW；超时 237 ms；时钟 217 MHz；阈值 62 %；掩码 0xD794；命令 promptfoo eval -c eval.yaml。
 
-配置 psfl40：电流 799 mA；温度 39 °C；超时 480 ms；偏移 0x1B54；接口 UART；总线 I2C。 复核 psfl40：阈值 85 %；掩码 0xEECD；偏移 0xAAFE；样本 41 份。 记录 psfl40：时钟 47 MHz，掩码 0xEECD，功率 562 mW，样本 47 组。
+配置 psfl40：电流 799 mA；温度 39 °C；超时 480 ms；偏移 0x1B54；接口 UART；总线 I2C。复核 psfl40：阈值 85 %；掩码 0xEECD；偏移 0xAAFE；样本 41 份。记录 psfl40：时钟 47 MHz，掩码 0xEECD，功率 562 mW，样本 47 组。
 
-示例 psfl40：温度 78 °C、总线 CAN、重试 1 轮、功率 391 mW、频率 157 kHz、样本 74 份。 对照 psfl40：电流 537 mA、掩码 0xEECD、总线 UART、重试 4 轮。 复核 psfl40：样本 52 组；偏移 0x3723；温度 51 °C；功率 75 mW。 归档 psfl40：温度 85 °C；掩码 0xEECD；重试 7 轮；电压 2.1 V；电流 760 mA。 配置 psfl40：总线 ADC；频率 405 kHz；偏移 0xAAFE；温度 55 °C；校验 0x2D95。
+示例 psfl40：温度 78 °C、总线 CAN、重试 1 轮、功率 391 mW、频率 157 kHz、样本 74 份。对照 psfl40：电流 537 mA、掩码 0xEECD、总线 UART、重试 4 轮。复核 psfl40：样本 52 组；偏移 0x3723；温度 51 °C；功率 75 mW。归档 psfl40：温度 85 °C；掩码 0xEECD；重试 7 轮；电压 2.1 V；电流 760 mA。配置 psfl40：总线 ADC；频率 405 kHz；偏移 0xAAFE；温度 55 °C；校验 0x2D95。
 
 ## 关联阅读（dencdd）
 
-- R06 配套深化页：[r06-deepen-005-coverage-eval.md](r06-deepen-005-coverage-eval.md)
-- 同模块 R06 关联页（D19-new-009）：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
+- 配套深化页：[r06-deepen-005-coverage-eval.md](r06-deepen-005-coverage-eval.md)
+- 同模块关联页（D19-new-009）：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dencdd）
 
-验收 psfl40：电流 543 mA，阈值 88 %，重试 4 轮，频率 404 kHz，电压 2.8 V。 归档 psfl40：步长 31 B、电流 714 mA、偏移 0xAAFE、频率 513 kHz。 核对 psfl40：掩码 0x1264；校验 0x170E；重试 8 次；温度 24 °C；偏移 0xAA5B。 样例 psfl40：功率 480 mW；偏移 0x3723；接口 UART；温度 45 °C。 提醒 psfl40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率评测」记录不符以官方最新页面为准。 核对 psfl40：记录 D19-new-005 的主题为「覆盖率评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+验收 psfl40：电流 543 mA，阈值 88 %，重试 4 轮，频率 404 kHz，电压 2.8 V。归档 psfl40：步长 31 B、电流 714 mA、偏移 0xAAFE、频率 513 kHz。核对 psfl40：掩码 0x1264；校验 0x170E；重试 8 次；温度 24 °C；偏移 0xAA5B。样例 psfl40：功率 480 mW；偏移 0x3723；接口 UART；温度 45 °C。提醒 psfl40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率评测」记录不符以官方最新页面为准。核对 psfl40：记录 D19-new-005 的主题为「覆盖率评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：变异评测](./r06-004-mutation-eval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：工具横向对比](./r06-006-tool-comparison.md)

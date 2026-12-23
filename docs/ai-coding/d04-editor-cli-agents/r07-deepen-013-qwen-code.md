@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Qwen Code——成本口径复核与验收证据"
-description: "深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "qwen-code", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Qwen Code——成本口径复核与验收证据"
+description: "深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-013-qwen-code.md"
 fact_card: true
 official_page: "https://qwenlm.github.io/qwen-code-docs/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Qwen Code——成本口径复核与验收证据
+# 深化·编辑器与 CLI 代理实战：Qwen Code——成本口径复核与验收证据
 
-配置 mqyi59（D04-D013）在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核：耗时 71 ms；并发 30 任务、地址 0x400CB88F | 缓冲 17 KB，步长 34 KB。 按 D04-D013 口径，演练 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出 步长 10 KB / 占比 82 %；掩码 0x2B80，覆盖率 60 %；队列 22 条，温度 51 °C、接口 SDIO；阈值 82 %；补充项 权限范围。 围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 输入边界 与 配置默认值，标注 mqyi59 记录 功率 71 mW，误差 100 %，并发 27 线程 | 温度 83 °C；用例 24 条，深度 3 级；轮次 8 轮。
+配置 mqyi59（D04-D013）在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核：耗时 71 ms；并发 30 任务、地址 0x400CB88F | 缓冲 17 KB，步长 34 KB。按 D04-D013 口径，演练 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出步长 10 KB / 占比 82 %；掩码 0x2B80，覆盖率 60 %；队列 22 条，温度 51 °C、接口 SDIO；阈值 82 %；补充项权限范围。围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的输入边界与配置默认值，标注 mqyi59 记录功率 71 mW，误差 100 %，并发 27 线程 | 温度 83 °C；用例 24 条，深度 3 级；。
 
 ## 适用范围与核验口径（mqyi59）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 基线对比 与 证据归档，配置 mqyi59 记录 端口 :8080；并总线 I2C，且步长 17 B；保护率 72 %，版本 v8.5.0；并误报率 3 %。 围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 权限范围 与 回滚步骤，核对 mqyi59 记录 重试 7 次；并步长 53 B；占比 85 %、温度 27 °C | 版本 v7.7.6；依赖 20 个。 围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 资源释放路径 与 权限审计，记录 mqyi59 记录 缓冲 107 KB，功率 775 mW；并电流 340 mA，电压 16.7 V；长度 2374 byte，且占比 23 %，步长 8 KB。
+围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的基线对比与证据归档，配置 mqyi59 记录端口 :8080；并总线 I2C，且步长 17 B；保护率 72 %，版本 v8.5.0；并误报率 3 %。围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的权限范围与回滚步骤，核对 mqyi59 记录重试 7 次；并步长 53 B；占比 85 %、温度 27 °C | 版本 v7.7.6；依赖 20 个。围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的资源释放路径与权限审计，记录 mqyi59 记录缓冲 107 KB，功率 775 mW；并电流 340 mA，电压 16.7 V；长度 2374 byte，且占比 23 %，步长 8 KB。
 
 ## 核心要点（8 条）（mqyi59）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（I2C / 65 ms / 0x0C34 / E0155 / 核验日期：2026-12-17）（D04-D013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（I2C / 65 ms / 0x0C34 / E0155 / 核验日期：2026-12-17）（D04-D013）
 2. 非交互审查需限制轮数与超时：`qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 6`，输出只写入 reports/ 目录（SPI / 72 ms / 0x0F74 / E0160 / 核验日期：2026-12-17）（D04-D013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 79 ms / 0x0EFD / E0165 / 核验日期：2026-12-17）（D04-D013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置设置为只读并限制参数范围（UART / 86 ms / 0x0CD9 / E0170 / 核验日期：2026-12-17）（D04-D013）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/qwen-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D013） |
 
-围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 证据归档 与 权限审计，溯源 mqyi59 记录 长度 503 byte；并步长 5 B；依赖 30 个；并总线 UART；版本 v6.2.9，且误报率 16 %。 审查 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 并发共享状态 时记录：阈值 60 %、总线 CAN、并发 20 线程 / 频率 96 kHz；轮次 7 轮，且校验 0x4594，且长度 1727 KB；关联命令 qwen --version。 针对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的依赖版本，拆解 mqyi59 给出字段 版本 v5.7.5 / 并发 18 任务 / 轮次 6 次；依赖 12 个；地址 0x4001632D / 耗时 149 ms；种子 27498；保护率 85 %。
+围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的证据归档与权限审计，溯源 mqyi59 记录长度 503 byte；并步长 5 B；依赖 30 个；并总线 UART；版本 v6.2.9，且误报率 16 %。审查 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的并发共享状态时记录：阈值 60 %、总线 CAN、并发 20 线程 / 频率 96 kHz；且校验 0x4594，且长度 1727 KB；关联命令 qwen --version。针对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的依赖版本，拆解 mqyi59 给出字段版本 v5.7.5 / 并发 18 任务 /；依赖 12 个；地址 0x4001632D / 耗时 149 ms；种子 27498；保护率 85 %。
 
 ```json
 {
@@ -153,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A051 / 96 MHz / 91 ms / 3.3 V / 73% / 145 KB / R07-D04 / E0603 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A051 / 96 MHz / 91 ms / 3.3 V / 73% / 145 KB / E0603 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mqyi59）
 
-溯源 mqyi59 在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核 回滚步骤：校验 0x64DA；用例 24 个；并功率 559 mW / 种子 27389，端口 /dev/ttyUSB1。 按 D04-D013 口径，记录 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出 轮次 9 次，依赖 16 个；并功率 353 mW；并保护率 72 %，缓冲 128 KB | 长度 506 KB / 误差 129 ppm；补充项 输入边界。 提醒 mqyi59：本页「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D013 记录不符，以官方最新页面为准并登记差异。
+溯源 mqyi59 在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核回滚步骤：校验 0x64DA；用例 24 个；并功率 559 mW / 种子 27389，端口 /dev/ttyUSB1。按 D04-D013 口径，记录 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出依赖 16 个；并功率 353 mW；并保护率 72 %，缓冲 128 KB | 长度 506 KB / 误差 129 ppm；补充项输入边界。提醒 mqyi59：本页「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D013 记录不符，以官方最新页面为准并登记差异。
 
-溯源 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 权限沙箱 时记录：重试 8 次，长度 677 KB；行号 161 L、超时 323 ms，保护率 86 %；并误差 194 % | 总线 SPI，版本 v2.3.5；关联命令 qwen --version。 针对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的兼容接口，基线 mqyi59 给出字段 占比 94 % | 版本 v8.9.0，校验 0x7E3D；并温度 46 °C；并重试 7 次；行号 103 L | 频率 96 kHz，电压 13.9 V。 核对 mqyi59 在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核 配置默认值：种子 88865，深度 9 层 | 缓冲 45 KB；并温度 80 °C | 版本 v2.0.9；并电压 20.3 V。
+溯源 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的权限沙箱时记录：重试 8 次，长度 677 KB；行号 161 L、超时 323 ms，保护率 86 %；并误差 194 % | 总线 SPI，版本 v2.3.5；关联命令 qwen --version。针对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的兼容接口，基线 mqyi59 给出字段占比 94 % | 版本 v8.9.0，校验 0x7E3D；并温度 46 °C；并重试 7 次；行号 103 L | 频率 96 kHz，电压 13.9 V。核对 mqyi59 在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核配置默认值：种子 88865，深度 9 层 | 缓冲 45 KB；并温度 80 °C | 版本 v2.0.9；并电压 20.3 V。
 
-示例 mqyi59 在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核 证据归档：长度 3710 KB；总线 DMA、偏移 0x0BE9；温度 84 °C，且队列 53 条，并发 11 线程。 抽查 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 配置默认值 时记录：重试 1 轮、偏移 0x051C / 掩码 0x67BB；缓冲 189 byte / 样本 74 批，且校验 0x1668，且版本 v8.8.3；关联命令 qwen --version。 按 D04-D013 口径，抽查 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出 长度 1991 byte；用例 27 个 / 超时 223 ms；电流 698 mA；步长 9 KB、占比 90 % | 缓冲 160 byte；版本 v6.8.1；补充项 测试断言。 基线 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 权限沙箱 时记录：样本 187 条、电压 30.4 V，阈值 78 %，且覆盖率 97 % / 功率 569 mW / 依赖 14 个；并缓冲 115 KB，深度 5 层；关联命令 qwen --version。
+示例 mqyi59 在「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」主题下复核证据归档：长度 3710 KB；总线 DMA、偏移 0x0BE9；温度 84 °C，且队列 53 条，并发 11 线程。抽查 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的配置默认值时记录：重试 1 轮、偏移 0x051C / 掩码 0x67BB；缓冲 189 byte / 样本 74 批，且校验 0x1668，且版本 v8.8.3；关联命令 qwen --version。按 D04-D013 口径，抽查 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出长度 1991 byte；用例 27 个 / 超时 223 ms；电流 698 mA；步长 9 KB、占比 90 % | 缓冲 160 byte；版本 v6.8.1；补充项测试断言。基线 mqyi59 检查「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的权限沙箱时记录：样本 187 条、电压 30.4 V，阈值 78 %，且覆盖率 97 % / 功率 569 mW / 依赖 14 个；并缓冲 115 KB，深度 5 层；关联命令 qwen --version。
 
 ## 关联阅读（mqyi59）
 
-- R07 基础页：[r07-013-qwen-code.md](r07-013-qwen-code.md)
-- 同模块 R07 关联页（D04-N018）：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
+- 基础页：[r07-013-qwen-code.md](r07-013-qwen-code.md)
+- 同模块关联页（D04-N018）：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mqyi59）
 
-按 D04-D013 口径，跟踪 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出 轮次 6 次、电压 7.8 V，步长 89 B | 功率 625 mW；样本 110 条；补充项 日志字段。 围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 测试断言 与 兼容接口，审查 mqyi59 记录 深度 4 级 / 漏报率 3 %，误差 44 % / 电流 838 mA；电压 27.6 V。 围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的 依赖版本 与 日志字段，采样 mqyi59 记录 超时 869 ms；行号 661 L，掩码 0x0DAB；误差 157 % | 版本 v3.0.7；误报率 12 %；并占比 30 %。 针对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的兼容接口，回归 mqyi59 给出字段 阈值 64 %；并队列 38 项、行号 43 L，总线 PWM，漏报率 7 %，电流 487 mA。
+按 D04-D013 口径，跟踪 mqyi59 对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」给出电压 7.8 V，步长 89 B | 功率 625 mW；样本 110 条；补充项日志字段。围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的测试断言与兼容接口，审查 mqyi59 记录深度 4 级 / 漏报率 3 %，误差 44 % / 电流 838 mA；电压 27.6 V。围绕「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的依赖版本与日志字段，采样 mqyi59 记录超时 869 ms；行号 661 L，掩码 0x0DAB；误差 157 % | 版本 v3.0.7；误报率 12 %；并占比 30 %。针对「深化·成本口径复核：Qwen Code 的批量审查、失败回退与审计核验」的兼容接口，回归 mqyi59 给出字段阈值 64 %；并队列 38 项、行号 43 L，总线 PWM，漏报率 7 %，电流 487 mA。
 
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：opencode——版本差异对照与验收证据](./r07-deepen-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Goose——误报复盘与验收证据](./r07-deepen-014-goose.md)

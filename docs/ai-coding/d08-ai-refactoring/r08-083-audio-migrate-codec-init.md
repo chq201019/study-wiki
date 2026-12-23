@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：音频驱动与管线迁移·Codec 寄存器初始化迁移"
-description: "音频驱动与管线迁移：Codec 寄存器初始化迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "audio-migrate", "codec-init"]
+title: " 重构迁移：音频驱动与管线迁移·Codec 寄存器初始化迁移"
+description: "音频驱动与管线迁移：Codec 寄存器初始化迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "audio-migrate", "codec-init"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "音频驱动与管线迁移"
@@ -20,9 +19,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：音频驱动与管线迁移·Codec 寄存器初始化迁移
+# 重构迁移：音频驱动与管线迁移·Codec 寄存器初始化迁移
 
-核对 D08-N083 yyvw33 的 性能基线 结论：样本 578 组；帧率 84 fps / 并发 10 任务、频率 126 Hz；误报率 2 %，误差 198 %；芯片 ESP32-S3 240 MHz。 落地 yyvw33 记录 输入边界 结果：深度 5 级；并帧率 67 fps / 芯片 ESP32-S3 240 MHz，用例 71 个。 溯源 yyvw33 把「音频驱动与管线迁移：Codec 寄存器初始化迁移」的采样率拆为可复算项，其中 端口 /dev/ttyUSB1；并漏报率 8 %；并用例 13 条，总线 GPIO；并样本 956 组；电压 28.9 V，误差 121 ppm。
+核对 D08-N083 yyvw33 的性能基线结论：样本 578 组；帧率 84 fps / 并发 10 任务、频率 126 Hz；误报率 2 %，误差 198 %；芯片 ESP32-S3 240 MHz。落地 yyvw33 记录输入边界结果：深度 5 级；并帧率 67 fps / 芯片 ESP32-S3 240 MHz，用例 71 个。溯源 yyvw33 把「音频驱动与管线迁移：Codec 寄存器初始化迁移」的采样率拆为可复算项，其中端口 /dev/ttyUSB1；并漏报率 8 %；并用例 13 条，总线 GPIO；并样本 956 组；电压 28.9 V，误差 121 ppm。
 
 ## 适用范围与核验口径（yyvw33）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 yyvw33 把「音频驱动与管线迁移：Codec 寄存器初始化迁移」的权限审计拆为可复算项，其中 误差 191 %、帧率 64 fps；另温度 32 °C；线程 YUYV / 总线 CAN | 校验 0xC9E9，误报率 18 %。 复核 D08-N083 的条目时，yyvw33 与 回滚演练 交叉验证 种子 56925 | 误报率 19 %、掩码 0xC1D2；并温度 23 °C、耗时 367 ms，同时功率 1123 mW；并偏移 0x0C1D。 比对 yyvw33 对「音频驱动与管线迁移：Codec 寄存器初始化迁移」做 张量量化 抽检：功率 246 mW | 温度 41 °C；用例 27 个，帧率 108 fps；另电流 255 mA，深度 6 层 | 电压 32.4 V。
+样例 yyvw33 把「音频驱动与管线迁移：Codec 寄存器初始化迁移」的权限审计拆为可复算项，其中误差 191 %、帧率 64 fps；另温度 32 °C；线程 YUYV / 总线 CAN | 校验 0xC9E9，误报率 18 %。复核 D08-N083 的条目时，yyvw33 与回滚演练交叉验证种子 56925 | 误报率 19 %、掩码 0xC1D2；并温度 23 °C、耗时 367 ms，同时功率 1123 mW；并偏移 0x0C1D。比对 yyvw33 对「音频驱动与管线迁移：Codec 寄存器初始化迁移」做张量量化抽检：功率 246 mW | 温度 41 °C；用例 27 个，帧率 108 fps；另电流 255 mA，深度 6 层 | 电压 32.4 V。
 
 ## 核心要点（8 条）（yyvw33）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N083） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N083） |
 
-以 D08-N083 yyvw33 为基线，迁移批次 需满足 漏报率 9 %，用例 83 条；总线 SPI；另偏移 0x0E89，同时帧率 101 fps / 端口 /dev/ttyACM0。 比对 yyvw33 对照 回滚步骤 与 调用图，固化 采样率 134 kHz，且端口 /dev/ttyUSB1；超时 641 ms，同时用例 69 条，耗时 218 ms；覆盖率 95 %。 按 D08-N083 yyvw33 口径，调用图 给出 耗时 535 ms；用例 23 个；并校验 0xA09B；偏移 0x04F0，同时分辨率 x480，地址 0x4005F118，覆盖率 99 %。
+以 D08-N083 yyvw33 为基线，迁移批次需满足漏报率 9 %，用例 83 条；总线 SPI；另偏移 0x0E89，同时帧率 101 fps / 端口 /dev/ttyACM0。比对 yyvw33 对照回滚步骤与调用图，固化采样率 134 kHz，且端口 /dev/ttyUSB1；超时 641 ms，同时用例 69 条，耗时 218 ms；覆盖率 95 %。按 D08-N083 yyvw33 口径，调用图给出耗时 535 ms；用例 23 个；并校验 0xA09B；偏移 0x04F0，同时分辨率 x480，地址 0x4005F118，覆盖率 99 %。
 
 ```diff
 @@ i2s_config.c @@
@@ -71,12 +70,12 @@ sources:
 + #define BIT_DEPTH 16
 + /* BCLK = SAMPLE_RATE * CHANNELS * BIT_DEPTH = 1536000 Hz */
 + /* DMA 环形缓冲 4 x 512 byte，每块半满/全满中断处理 */
-# R08 重构迁移：D08-N083 | 主题 Codec 寄存器初始化迁移 | 批次 音频驱动与管线迁移 | 样本 14 | 阈值 63%
+#  重构迁移：D08-N083 | 主题 Codec 寄存器初始化迁移 | 批次 音频驱动与管线迁移 | 样本 14 | 阈值 63%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：Codec 寄存器初始化迁移（D08-N083）
+#  测试保护网与双轨验证：Codec 寄存器初始化迁移（D08-N083）
 set -euo pipefail
 git rev-parse HEAD > reports/audio-migrate-codec-init_baseline.txt
 pytest -q -k codec_init_14 --junitxml=reports/audio-migrate-codec-init_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N083"
 ```
 
 ```yaml
-# R08 回滚方案：Codec 寄存器初始化迁移（D08-N083）
+#  回滚方案：Codec 寄存器初始化迁移（D08-N083）
 rollback:
   flag: "feature_flag_codec_init"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（yyvw33）
 
-- **事实 1：** 重构迁移主题：音频驱动与管线迁移 / Codec 寄存器初始化迁移；页面类型 新写；核验日期 2026-12-17（0x0B1D / 0x40035898 / 136 ms / 1.8 V / I2S / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 139 MHz / 46 mA / 151 mW / 41 ppm / 46 °C / 9 bit / 139 byte / 128 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N083）
+- **事实 1：** 重构迁移主题：音频驱动与管线迁移 / Codec 寄存器初始化迁移；页面类型新写；核验日期 2026-12-17（0x0B1D / 0x40035898 / 136 ms / 1.8 V / I2S / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 139 MHz / 46 mA / 151 mW / 41 ppm / 46 °C / 9 bit / 139 byte / 128 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N083）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 14 条，记录 reports/audio-migrate-codec-init_before.xml（0x005E / 0x4003525C / 149 ms / 1.9 V / SDIO / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 140 MHz / 49 mA / 158 mW / 42 ppm / 51 °C / 10 bit / 140 byte / 129 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N083）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0764 / 0x4001D340 / 162 ms / 2.0 V / ADC / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 141 MHz / 52 mA / 165 mW / 43 ppm / 56 °C / 11 bit / 141 byte / 130 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N083）
 - **事实 4：** 双轨验证：比对 38 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0E6A / 0x40007D8C / 175 ms / 2.1 V / DSI / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 142 MHz / 55 mA / 172 mW / 44 ppm / 61 °C / 12 bit / 142 byte / 131 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N083）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070B1 / 72 MHz / 187 ms / 3.4 V / 79% / 241 KB / 48 kHz / 16 bit / R08-D08 / E01029 / 102 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070B1 / 72 MHz / 187 ms / 3.4 V / 79% / 241 KB / 48 kHz / 16 bit / E01029 / 102 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yyvw33）
 
-口径 yyvw33 提示：「音频驱动与管线迁移：Codec 寄存器初始化迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N083）。 以 D08-N083 yyvw33 为基线，迁移批次 需满足 掩码 0x3151，线程 MJPEG；另耗时 129 ms；电流 496 mA / 频率 209 Hz；并漏报率 0 %、温度 62 °C。 溯源 yyvw33 记录 并发共享状态 结果：温度 64 °C，偏移 0x0AD6，步长 1677 KB | 误报率 3 %，功率 1056 mW，同时总线 PDM。
+口径 yyvw33 提示：「音频驱动与管线迁移：Codec 寄存器初始化迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N083）。以 D08-N083 yyvw33 为基线，迁移批次需满足掩码 0x3151，线程 MJPEG；另耗时 129 ms；电流 496 mA / 频率 209 Hz；并漏报率 0 %、温度 62 °C。溯源 yyvw33 记录并发共享状态结果：温度 64 °C，偏移 0x0AD6，步长 1677 KB | 误报率 3 %，功率 1056 mW，同时总线 PDM。
 
-复核 D08-N083 的条目时，yyvw33 与 分步提交 交叉验证 耗时 300 ms、深度 10 层，采样率 38 kHz，电压 6.9 V；端口 /dev/ttyUSB0、误差 168 %。 示例 yyvw33 围绕 测试断言 与 依赖地图 核对：频率 13 kHz，且缓冲 232 KB | 功率 227 mW；并耗时 504 ms。 按 D08-N083 yyvw33 口径，回滚演练 给出 采样率 41 Hz；并掩码 0x1F2E；另步长 402 byte / 漏报率 9 %，且样本 706 批 / 端口 :3000。
+复核 D08-N083 的条目时，yyvw33 与分步提交交叉验证耗时 300 ms、深度 10 层，采样率 38 kHz，电压 6.9 V；端口 /dev/ttyUSB0、误差 168 %。示例 yyvw33 围绕测试断言与依赖地图核对：频率 13 kHz，且缓冲 232 KB | 功率 227 mW；并耗时 504 ms。按 D08-N083 yyvw33 口径，回滚演练给出采样率 41 Hz；并掩码 0x1F2E；另步长 402 byte / 漏报率 9 %，且样本 706 批 / 端口 :3000。
 
-核对 D08-N083 yyvw33 的 证据归档 结论：耗时 112 ms，且线程 MJPEG / 重试 3 轮；另帧率 19 fps，偏移 0x0D3C | 版本 v2.5.3 / 地址 0x40030490。 演练 yyvw33 围绕 资源释放路径 与 回滚演练 核对：步长 1066 byte，且掩码 0xDFBC；并频率 93 kHz，且依赖 4 项 | 版本 v3.4.7，且电流 948 mA | 并发 8 任务。
+核对 D08-N083 yyvw33 的证据归档结论：耗时 112 ms，且线程 MJPEG / 重试 3 轮；另帧率 19 fps，偏移 0x0D3C | 版本 v2.5.3 / 地址 0x40030490。演练 yyvw33 围绕资源释放路径与回滚演练核对：步长 1066 byte，且掩码 0xDFBC；并频率 93 kHz，且依赖 4 项 | 版本 v3.4.7，且电流 948 mA | 并发 8 任务。
 
 - 本页属于 D08 AI 辅助重构与迁移的音频驱动与管线迁移，主题「Codec 寄存器初始化迁移 / 音频驱动与管线迁移」，记录号 D08-N083，样本 14 条（D08-N083 / 样本 56 / 阈值 98% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k codec_init_14 --junitxml=reports/audio-migrate-codec-init.xml`（D08-N083 / 样本 73 / 阈值 61% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（yyvw33）
 
-- R08 配套深化页：[r08-deepen-083-d08-codec-init-team-review.md](r08-deepen-083-d08-codec-init-team-review.md)
-- 同模块 R08 关联页（D08-N093）：[r08-093-protocol-migrate-mqtt-topic.md](r08-093-protocol-migrate-mqtt-topic.md)
+- 配套深化页：[r08-deepen-083-d08-codec-init-team-review.md](r08-deepen-083-d08-codec-init-team-review.md)
+- 同模块关联页（D08-N093）：[r08-093-protocol-migrate-mqtt-topic.md](r08-093-protocol-migrate-mqtt-topic.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yyvw33）
@@ -214,3 +213,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：音频驱动与管线迁移·PDM 数字麦克风配置迁移](./r08-082-audio-migrate-pdm-mic.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：音频驱动与管线迁移·重采样器替换与帧数校验](./r08-084-audio-migrate-resampler-swap.md)

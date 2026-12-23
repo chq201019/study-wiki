@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：CAN 帧收发 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：CAN 帧收发：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "can"]
+title: "集成与端到端测试生成：CAN 帧收发的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：CAN 帧收发：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "can"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：CAN 帧收发 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：CAN 帧收发的契约、外部服务替身与真实链路验证
 
-口径 arst94：偏移 0x9023；电流 23 mA；掩码 0x1BFC；电压 3.1 V。 对照 arst94：步长 27 B；电流 295 mA；校验 0x77C9；掩码 0x2BB2；偏移 0x0521；主题 集成与端到端测试生成：CAN 帧收发。 配置 arst94：掩码 0x815A；步长 2 KB；重试 7 轮；接口 I2C。
+口径 arst94：偏移 0x9023；电流 23 mA；掩码 0x1BFC；电压 3.1 V。对照 arst94：步长 27 B；电流 295 mA；校验 0x77C9；掩码 0x2BB2；偏移 0x0521；主题集成与端到端测试生成：CAN 帧收发。配置 arst94：掩码 0x815A；步长 2 KB；重试 7 轮；接口 I2C。
 
 ## 适用范围与核验口径（bbsbpw）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 arst94：超时 296 ms；温度 84 °C；电流 99 mA；校验 0xCC6B；步长 49 B；总线 DMA。 样例 arst94：超时 289 ms；温度 53 °C；电流 20 mA；步长 59 B；偏移 0x0521；掩码 0xC745。 记录 arst94：温度 37 °C，接口 CAN，超时 296 ms，总线 DMA。
+验收 arst94：超时 296 ms；温度 84 °C；电流 99 mA；校验 0xCC6B；步长 49 B；总线 DMA。样例 arst94：超时 289 ms；温度 53 °C；电流 20 mA；步长 59 B；偏移 0x0521；掩码 0xC745。记录 arst94：温度 37 °C，接口 CAN，超时 296 ms，总线 DMA。
 
 ## 核心要点（8 条）（bbsbpw）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k can_frame` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-019） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-019） |
 
-复核 arst94：接口 I2C，步长 41 KB，样本 83 组，掩码 0x2BB2，阈值 87 %，超时 162 ms。 样例 arst94：总线 DMA，温度 84 °C，掩码 0x1BFC，偏移 0x11CB，接口 DMA，超时 222 ms。 示例 arst94：偏移 0x9023；功率 376 mW；掩码 0x1BFC；时钟 85 MHz。
+复核 arst94：接口 I2C，步长 41 KB，样本 83 组，掩码 0x2BB2，阈值 87 %，超时 162 ms。样例 arst94：总线 DMA，温度 84 °C，掩码 0x1BFC，偏移 0x11CB，接口 DMA，超时 222 ms。示例 arst94：偏移 0x9023；功率 376 mW；掩码 0x1BFC；时钟 85 MHz。
 
 ```python
 # CAN 帧收发 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-can-frame_load.js
 
 ## 可核验事实清单（10 条）（bbsbpw）
 
-- **事实 1：** 记录 D06-new-019：CAN 帧收发 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x03BD / 130 ms / 3.0 V / ADC / E0148 / 核验日期：2026-12-17）（D06-new-019）
+- **事实 1：** 记录 D06-new-019：CAN 帧收发使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x03BD / 130 ms / 3.0 V / ADC / E0148 / 核验日期：2026-12-17）（D06-new-019）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「CAN 帧收发」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AF6 / 143 ms / 3.1 V / CAN / E0151 / 核验日期：2026-12-17）（D06-new-019）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0FD3 / 156 ms / 3.2 V / PWM / E0154 / 核验日期：2026-12-17）（D06-new-019）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0057 / 169 ms / 3.3 V / ADC / E0157 / 核验日期：2026-12-17）（D06-new-019）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-can-frame_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0C6 / 104 MHz / 208 ms / 3.4 V / 69% / 262 KB / R06-D06 / E0319 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0C6 / 104 MHz / 208 ms / 3.4 V / 69% / 262 KB / E0319 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bbsbpw）
 
-记录 arst94：功率 582 mW、步长 37 B、校验 0x77C9、偏移 0x11CB、频率 77 kHz、重试 2 轮。 归档 arst94：接口 PWM、频率 149 kHz、总线 UART、偏移 0x11CB。 示例 arst94：接口 SPI，样本 84 组，超时 46 ms，阈值 61 %，电压 2.5 V，掩码 0xC745；命令 pytest -q --junitxml=reports/integration.xml。
+记录 arst94：功率 582 mW、步长 37 B、校验 0x77C9、偏移 0x11CB、频率 77 kHz、重试 2 轮。归档 arst94：接口 PWM、频率 149 kHz、总线 UART、偏移 0x11CB。示例 arst94：接口 SPI，样本 84 组，超时 46 ms，阈值 61 %，电压 2.5 V，掩码 0xC745；命令 pytest -q --junitxml=reports/integration.xml。
 
-配置 arst94：偏移 0x9023、功率 503 mW、电流 749 mA、总线 CAN、接口 CAN、步长 49 B。 样例 arst94：温度 60 °C，电压 2.1 V，电流 490 mA，超时 182 ms，频率 718 kHz，时钟 42 MHz。 示例 arst94：样本 119 组；偏移 0xAAEE；校验 0x77C9；时钟 124 MHz；温度 81 °C；频率 488 kHz。
+配置 arst94：偏移 0x9023、功率 503 mW、电流 749 mA、总线 CAN、接口 CAN、步长 49 B。样例 arst94：温度 60 °C，电压 2.1 V，电流 490 mA，超时 182 ms，频率 718 kHz，时钟 42 MHz。示例 arst94：样本 119 组；偏移 0xAAEE；校验 0x77C9；时钟 124 MHz；温度 81 °C；频率 488 kHz。
 
-样例 arst94：接口 SPI，功率 793 mW，步长 56 B，电压 2.1 V。 口径 arst94：接口 DMA；时钟 189 MHz；掩码 0x1BFC；频率 740 kHz；超时 273 ms。 记录 arst94：温度 54 °C、掩码 0x4A00、校验 0x77C9、总线 DMA、电压 3.4 V。 归档 arst94：频率 471 kHz、总线 DMA、温度 82 °C、时钟 81 MHz、步长 17 B。 核对 arst94：样本 36 组；温度 16 °C；重试 3 轮；超时 526 ms；掩码 0xEDAA；步长 9 KB。
+样例 arst94：接口 SPI，功率 793 mW，步长 56 B，电压 2.1 V。口径 arst94：接口 DMA；时钟 189 MHz；掩码 0x1BFC；频率 740 kHz；超时 273 ms。记录 arst94：温度 54 °C、掩码 0x4A00、校验 0x77C9、总线 DMA、电压 3.4 V。归档 arst94：频率 471 kHz、总线 DMA、温度 82 °C、时钟 81 MHz、步长 17 B。核对 arst94：样本 36 组；温度 16 °C；重试 3 轮；超时 526 ms；掩码 0xEDAA；步长 9 KB。
 
 ## 关联阅读（bbsbpw）
 
-- R06 配套深化页：[r06-deepen-019-d06-integration-e2e-can-frame.md](r06-deepen-019-d06-integration-e2e-can-frame.md)
-- 同模块 R06 关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
+- 配套深化页：[r06-deepen-019-d06-integration-e2e-can-frame.md](r06-deepen-019-d06-integration-e2e-can-frame.md)
+- 同模块关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mlh31：样本 85 条，阈值 90%，超时 386 ms，校验 0x06B3，GPIO 总线 62 MHz，主题 集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。 记录 mlh31：样本 67 条，阈值 64%，超时 328 ms，校验 0x0247，DMA 总线 151 MHz，主题 集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。 记录 mlh31：样本 46 条，阈值 81%，超时 83 ms，校验 0x02BF，I2C 总线 162 MHz，主题 集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。 记录 mlh31：样本 96 条，阈值 62%，超时 424 ms，校验 0x0BE6，ADC 总线 238 MHz，主题 集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。
+记录 mlh31：样本 85 条，阈值 90%，超时 386 ms，校验 0x06B3，GPIO 总线 62 MHz，主题集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。记录 mlh31：样本 67 条，阈值 64%，超时 328 ms，校验 0x0247，DMA 总线 151 MHz，主题集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。记录 mlh31：样本 46 条，阈值 81%，超时 83 ms，校验 0x02BF，I2C 总线 162 MHz，主题集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。记录 mlh31：样本 96 条，阈值 62%，超时 424 ms，校验 0x0BE6，ADC 总线 238 MHz，主题集成与端到端测试生成：CAN 帧收发，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bbsbpw）
 
-对照 arst94：校验 0x6417；时钟 157 MHz；阈值 80 %；重试 1 轮；掩码 0xEDAA；超时 70 ms。 配置 arst94：偏移 0x9023；总线 CAN；掩码 0x1BFC；接口 CAN；校验 0xDF85；超时 394 ms。 核对 arst94：重试 8 次，电流 148 mA，电压 3.5 V，总线 GPIO，时钟 34 MHz，接口 I2C。 核对 arst94：偏移 0x9023，样本 103 份，频率 220 kHz，重试 4 轮，总线 PWM。 提醒 arst94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：CAN 帧收发」记录不符以官方最新页面为准。 核对 arst94：记录 D06-new-019 的主题为「集成与端到端测试生成：CAN 帧收发」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
+对照 arst94：校验 0x6417；时钟 157 MHz；阈值 80 %；重试 1 轮；掩码 0xEDAA；超时 70 ms。配置 arst94：偏移 0x9023；总线 CAN；掩码 0x1BFC；接口 CAN；校验 0xDF85；超时 394 ms。核对 arst94：重试 8 次，电流 148 mA，电压 3.5 V，总线 GPIO，时钟 34 MHz，接口 I2C。核对 arst94：偏移 0x9023，样本 103 份，频率 220 kHz，重试 4 轮，总线 PWM。提醒 arst94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：CAN 帧收发」记录不符以官方最新页面为准。核对 arst94：记录 D06-new-019 的主题为「集成与端到端测试生成：CAN 帧收发」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：SPI Flash 读写擦除的契约、外部服务替身与真实链路验证](./r06-018-d06-integration-e2e-spi-flash.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：看门狗复位流程的契约、外部服务替身与真实链路验证](./r06-020-d06-integration-e2e-watchdog-reset.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：Flaky 测试治理·平台条件编译 的 AI 生成测试审查与失败修复——随机无种子"
-description: "Flaky 测试治理·平台条件编译 的测试审查与失败修复（随机无种子）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+title: "深化：Flaky 测试治理·平台条件编译的 AI 生成测试审查与失败修复——随机无种子"
+description: "Flaky 测试治理·平台条件编译的测试审查与失败修复（随机无种子）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-079-d06-coverage-platform-ifdef.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest -q --lf"
@@ -20,9 +18,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·平台条件编译 的 AI 生成测试审查与失败修复——随机无种子
+# Flaky 测试治理·平台条件编译的 AI 生成测试审查与失败修复——随机无种子
 
-核对 ikkt23：超时 590 ms，时钟 64 MHz，功率 88 mW，频率 796 kHz，温度 66 °C，电流 840 mA。 验收 ikkt23：电流 380 mA；温度 32 °C；步长 3 KB；阈值 55 %；掩码 0xB9B5；主题 Flaky 测试治理·平台条件编译 的测试审查与失败修复随机无种子。 跟踪 ikkt23：频率 604 kHz、样本 13 条、步长 23 KB、温度 64 °C、阈值 75 %。
+核对 ikkt23：超时 590 ms，时钟 64 MHz，功率 88 mW，频率 796 kHz，温度 66 °C，电流 840 mA。验收 ikkt23：电流 380 mA；温度 32 °C；步长 3 KB；阈值 55 %；掩码 0xB9B5；主题 Flaky 测试治理·平台条件编译的测试审查与失败修复随机无种子。跟踪 ikkt23：频率 604 kHz、样本 13 条、步长 23 KB、温度 64 °C、阈值 75 %。
 
 ## 适用范围与核验口径（ekdwbg）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ikkt23：样本 78 份、重试 6 轮、电压 3.5 V、超时 537 ms、功率 864 mW。 验收 ikkt23：时钟 20 MHz；电流 778 mA；掩码 0xFE17；偏移 0xBD06；阈值 66 %。 复核 ikkt23：样本 82 条；阈值 86 %；掩码 0xFE17；时钟 20 MHz。
+记录 ikkt23：样本 78 份、重试 6 轮、电压 3.5 V、超时 537 ms、功率 864 mW。验收 ikkt23：时钟 20 MHz；电流 778 mA；掩码 0xFE17；偏移 0xBD06；阈值 66 %。复核 ikkt23：样本 82 条；阈值 86 %；掩码 0xFE17；时钟 20 MHz。
 
 ## 核心要点（8 条）（ekdwbg）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-079） |
 | `pytest -q -k platform_ifdef --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-079） |
 
-复核 ikkt23：阈值 70 %、频率 82 kHz、总线 GPIO、步长 63 KB、掩码 0xB9B5、时钟 114 MHz。 配置 ikkt23：温度 70 °C、总线 ADC、超时 336 ms、电流 349 mA、偏移 0x58AC、频率 217 kHz。 样例 ikkt23：掩码 0x9A98；电流 829 mA；功率 539 mW；总线 ADC；超时 248 ms。
+复核 ikkt23：阈值 70 %、频率 82 kHz、总线 GPIO、步长 63 KB、掩码 0xB9B5、时钟 114 MHz。配置 ikkt23：温度 70 °C、总线 ADC、超时 336 ms、电流 349 mA、偏移 0x58AC、频率 217 kHz。样例 ikkt23：掩码 0x9A98；电流 829 mA；功率 539 mW；总线 ADC；超时 248 ms。
 
 ```python
 # AI 生成测试审查与修复（平台条件编译，问题：随机无种子）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-079"
 
 ## 可核验事实清单（10 条）（ekdwbg）
 
-- **事实 1：** 记录 D06-deepen-079：平台条件编译 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --lf`（0x0C51 / 202 ms / 3.0 V / PWM / E0112 / 核验日期：2026-12-17）（D06-deepen-079）
+- **事实 1：** 记录 D06-deepen-079：平台条件编译使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --lf`（0x0C51 / 202 ms / 3.0 V / PWM / E0112 / 核验日期：2026-12-17）（D06-deepen-079）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「平台条件编译」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04F3 / 215 ms / 3.1 V / ADC / E0115 / 核验日期：2026-12-17）（D06-deepen-079）
 - **事实 3：** 失败模式：AI 生成测试出现「随机无种子」：重试后偶尔通过就算修复，没有定位根因（0x07CF / 228 ms / 3.2 V / I2C / E0118 / 核验日期：2026-12-17）（D06-deepen-079）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x02E5 / 241 ms / 3.3 V / DMA / E0121 / 核验日期：2026-12-17）（D06-deepen-079）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-079"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A028 / 96 MHz / 50 ms / 3.3 V / 86% / 104 KB / R06-D06 / E0651 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A028 / 96 MHz / 50 ms / 3.3 V / 86% / 104 KB / E0651 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ekdwbg）
 
-对照 ikkt23：重试 1 次，阈值 70 %，校验 0xFB6B，频率 563 kHz，偏移 0x58AC，超时 214 ms。 示例 ikkt23：总线 UART、偏移 0x671F、接口 SPI、校验 0x99A2、温度 70 °C。 样例 ikkt23：阈值 71 %；超时 273 ms；偏移 0xC631；步长 45 B；命令 pytest -q --lf。
+对照 ikkt23：重试 1 次，阈值 70 %，校验 0xFB6B，频率 563 kHz，偏移 0x58AC，超时 214 ms。示例 ikkt23：总线 UART、偏移 0x671F、接口 SPI、校验 0x99A2、温度 70 °C。样例 ikkt23：阈值 71 %；超时 273 ms；偏移 0xC631；步长 45 B；命令 pytest -q --lf。
 
-配置 ikkt23：功率 218 mW，电流 436 mA，频率 405 kHz，电压 2.5 V，接口 PWM，阈值 93 %。 基线 ikkt23：功率 556 mW，超时 235 ms，重试 3 轮，频率 492 kHz，时钟 64 MHz。 归档 ikkt23：校验 0xD131、时钟 208 MHz、样本 65 组、偏移 0xBD06。
+配置 ikkt23：功率 218 mW，电流 436 mA，频率 405 kHz，电压 2.5 V，接口 PWM，阈值 93 %。基线 ikkt23：功率 556 mW，超时 235 ms，重试 3 轮，频率 492 kHz，时钟 64 MHz。归档 ikkt23：校验 0xD131、时钟 208 MHz、样本 65 组、偏移 0xBD06。
 
-跟踪 ikkt23：总线 CAN，电压 2.9 V，掩码 0xFE17，偏移 0xBD06，温度 69 °C，接口 I2C。 样例 ikkt23：功率 212 mW、掩码 0x4670、温度 92 °C、电压 1.8 V、阈值 93 %、接口 ADC。 归档 ikkt23：阈值 90 %、电流 397 mA、频率 792 kHz、重试 7 轮、掩码 0xB9B5、接口 UART。 归档 ikkt23：接口 PWM，校验 0xBFFF，掩码 0xFE17，电压 2.7 V。 示例 ikkt23：接口 CAN；偏移 0x671F；步长 45 B；阈值 90 %；温度 60 °C。
+跟踪 ikkt23：总线 CAN，电压 2.9 V，掩码 0xFE17，偏移 0xBD06，温度 69 °C，接口 I2C。样例 ikkt23：功率 212 mW、掩码 0x4670、温度 92 °C、电压 1.8 V、阈值 93 %、接口 ADC。归档 ikkt23：阈值 90 %、电流 397 mA、频率 792 kHz、重试 7 轮、掩码 0xB9B5、接口 UART。归档 ikkt23：接口 PWM，校验 0xBFFF，掩码 0xFE17，电压 2.7 V。示例 ikkt23：接口 CAN；偏移 0x671F；步长 45 B；阈值 90 %；温度 60 °C。
 
 ## 关联阅读（ekdwbg）
 
-- R06 基础页：[r06-079-d06-coverage-platform-ifdef.md](r06-079-d06-coverage-platform-ifdef.md)
-- 同模块 R06 关联页（D06-new-076）：[r06-076-d06-coverage-interrupt-path.md](r06-076-d06-coverage-interrupt-path.md)
+- 基础页：[r06-079-d06-coverage-platform-ifdef.md](r06-079-d06-coverage-platform-ifdef.md)
+- 同模块关联页（D06-new-076）：[r06-076-d06-coverage-interrupt-path.md](r06-076-d06-coverage-interrupt-path.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ekdwbg）
 
-对照 ikkt23：电压 1.9 V；掩码 0x4670；接口 I2C；温度 49 °C；电流 726 mA；频率 43 kHz。 核对 ikkt23：总线 I2C，频率 461 kHz，阈值 94 %，功率 664 mW，接口 GPIO，温度 64 °C。 示例 ikkt23：温度 49 °C；步长 27 KB；校验 0xFB6B；掩码 0x723E；功率 193 mW；重试 7 轮。 样例 ikkt23：校验 0xD131；温度 61 °C；偏移 0xC631；阈值 86 %；时钟 114 MHz；重试 3 次。 提醒 ikkt23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·平台条件编译 的测试审查与失败修复随机无种子」记录不符以官方最新页面为准。 核对 ikkt23：记录 D06-deepen-079 的主题为「Flaky 测试治理·平台条件编译 的测试审查与失败修复随机无种子」，命令 pytest -q --lf 的退出码与原始输出需一并归档。
+对照 ikkt23：电压 1.9 V；掩码 0x4670；接口 I2C；温度 49 °C；电流 726 mA；频率 43 kHz。核对 ikkt23：总线 I2C，频率 461 kHz，阈值 94 %，功率 664 mW，接口 GPIO，温度 64 °C。示例 ikkt23：温度 49 °C；步长 27 KB；校验 0xFB6B；掩码 0x723E；功率 193 mW；重试 7 轮。样例 ikkt23：校验 0xD131；温度 61 °C；偏移 0xC631；阈值 86 %；时钟 114 MHz；重试 3 次。提醒 ikkt23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·平台条件编译的测试审查与失败修复随机无种子」记录不符以官方最新页面为准。核对 ikkt23：记录 D06-deepen-079 的主题为「Flaky 测试治理·平台条件编译的测试审查与失败修复随机无种子」，命令 pytest -q --lf 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·配置矩阵的 AI 生成测试审查与失败修复——外部网络依赖](./r06-deepen-078-d06-coverage-config-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·故障恢复路径的 AI 生成测试审查与失败修复——未隔离用户目录](./r06-deepen-080-d06-coverage-recovery-path.md)

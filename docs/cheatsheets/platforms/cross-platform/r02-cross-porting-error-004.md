@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2350 · R02-004）"
-description: "STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出；适用 STM32F4 ↔ RP2350 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2350）"
+description: "STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出；适用 STM32F4 ↔ RP2350 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-porting"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ RP2350 / STM32F4 ↔ RP2350 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台移植指南+验证清单｜STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2350 · R02-004）
+# 跨平台移植指南+验证清单｜STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2350）
 
-> **适用型号/版本**：STM32F4 ↔ RP2350（代表：STM32F4 ↔ RP2350）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32F4 ↔ RP2350（代表：STM32F4 ↔ RP2350）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,9 +36,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **定时器/PWM 无输出｜错误域与排查总览**：STM32F4 ↔ RP2350（STM32F4 ↔ RP2350）在 STM32CubeF4 v1.28.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设置五类异常；本篇以 RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） 与 RCC 外设时钟未使能，寄存器写入无效 为入口，结合本页版本手册定位。
+1. **定时器/PWM 无输出｜错误域与排查总览**：STM32F4 ↔ RP2350（STM32F4 ↔ RP2350）在 STM32CubeF4 v1.28.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设置五类异常；本篇以 RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） 与 RCC 外设时钟未使能，寄存器写入无效为入口，结合本页版本手册定位。
 2. **定时器/PWM 无输出 / 典型错误与触发条件**：STM32F4：HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问）；RP2350：RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避）；STM32F4：EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误）；RP2350：hardware_alarm_claim: no free alarms（alarm_pool 用尽）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
-3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 RCC 外设时钟未使能，寄存器写入无效 与 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） 的设定是否与目标系列匹配；STM32F4：GPIOA_MODER；RP2350：IO_BANK0_GPIOx_INTR0–3、STM32F4：TIM2_CR1；RP2350：WATCHDOG_CTRL/TICK/LOAD 与 PWM_IRQ_WRAP_1 标志位需回读；比对外设时钟/复位、引脚复用与启动设定。
+3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 RCC 外设时钟未使能，寄存器写入无效与 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） 的设定是否与目标系列匹配；STM32F4：GPIOA_MODER；RP2350：IO_BANK0_GPIOx_INTR0–3、STM32F4：TIM2_CR1；RP2350：WATCHDOG_CTRL/TICK/LOAD 与 PWM_IRQ_WRAP_1 标志位需回读；比对外设时钟/复位、引脚复用与启动设定。
 4. **定位命令与日志（定时器/PWM 无输出）**：picotool reboot -u；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **定时器/PWM 无输出｜修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设定方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **定时器/PWM 无输出 / 中断相关错误边界**：STM32F4：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU 自动压栈、尾链；EXTI0–15 经 SYSCFG_EXTICR 路由；向量表可重定位（SCB->VTOR），Bootloader 跳转需设置 MSP/VTOR；RP2350：Cortex-M33 NVIC（RISC-V 模式使用 PLIC/CLINT）：每 GPIO 4 种中断，经 IO_BANK0 INTR0–3 汇聚；新增 SECCFG/TrustZone 中断归属；TIMER_IRQ_0–3、PWM_IRQ_WRAP_0/1、PIO0–2 IRQ；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；唤醒失败查验唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发复核清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧； SDK/芯片升级后重新测试 hardware_alarm_claim: no free alarms（alarm_pool 用尽） 是否仍存在、arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；SDK/芯片升级后重新测试 hardware_alarm_claim: no free alarms（alarm_pool 用尽） 是否仍存在、arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） | 定时器/PWM 无输出 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；PWM_IRQ_WRAP_1 | 先复核时钟/复位；参考 picotool reboot -u |
-| hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 定时器/PWM 无输出 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；PIO0_IRQ_0 | 回读状态寄存器；参考 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg |
-| picotool: no RP2350 found in BOOTSEL mode | 定时器/PWM 无输出 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；PIO1_IRQ_0 | 复核引脚复用；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
-| OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） | 定时器/PWM 无输出 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO2_IRQ_0 | 清标志后重测；参考 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ |
-| OTP 写保护/安全启动设定错误导致无法启动或无法调试 | 定时器/PWM 无输出 相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；EXTI0 | 对照勘误表；参考 minicom -D /dev/ttyACM0 -b 115200 |
+| RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） | 定时器/PWM 无输出相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；PWM_IRQ_WRAP_1 | 先复核时钟/复位；参考 picotool reboot -u |
+| hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 定时器/PWM 无输出相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；PIO0_IRQ_0 | 回读状态寄存器；参考 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg |
+| picotool: no RP2350 found in BOOTSEL mode | 定时器/PWM 无输出相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；PIO1_IRQ_0 | 复核引脚复用；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
+| OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） | 定时器/PWM 无输出相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO2_IRQ_0 | 清标志后重测；参考 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ |
+| OTP 写保护/安全启动设定错误导致无法启动或无法调试 | 定时器/PWM 无输出相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；EXTI0 | 对照勘误表；参考 minicom -D /dev/ttyACM0 -b 115200 |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2350 · R02-004
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2350 · 
  * 主题: 定时器/PWM 无输出 | 焦点: RCC 外设时钟未使能，寄存器写入无效 */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · STM32F4 ↔ RP2350 · R02-004
+// pico-sdk 2.1.x · RP2350 · STM32F4 ↔ RP2350 · 
 // 主题: 定时器/PWM 无输出 | 焦点: RCC 外设时钟未使能，寄存器写入无效 | PICO_BOARD=pico2
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
@@ -99,7 +97,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F4 ↔ RP2350（STM32F4 ↔ RP2350）的「定时器/PWM 无输出」场景，先锁定焦点资源 RCC 外设时钟未使能，寄存器写入无效 与 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F4 ↔ RP2350（STM32F4 ↔ RP2350）的「定时器/PWM 无输出」场景，先锁定焦点资源 RCC 外设时钟未使能，寄存器写入无效与 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,21 +111,21 @@ int main(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 RP2350 两侧；迁移前先复核本篇「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
-- 任务 A（STM32F4 ↔ RP2350）：围绕「定时器/PWM 无输出」在 RCC 外设时钟未使能，寄存器写入无效 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 的输出，并复核 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） 作交叉排查，对照 `TIM1_CR1` 与 `EXTI1` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 A（STM32F4 ↔ RP2350）：围绕「定时器/PWM 无输出」在 RCC 外设时钟未使能，寄存器写入无效上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 的输出，并复核 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
+- 任务 B：以 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） 作交叉排查，对照 `TIM1_CR1` 与 `EXTI1` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「PWM 无输出（slice 未使能或 TOP=0）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ RP2350｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ RP2350｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32F4 ↔ RP2350 | STM32F4 ↔ RP2350
+#  复核命令单 | STM32F4 ↔ RP2350 | STM32F4 ↔ RP2350
 # 主题: 定时器/PWM 无输出 | 焦点: RCC 外设时钟未使能，寄存器写入无效
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -146,4 +144,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-porting-error-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-error-005.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ RP2040 错误码速查表：中断不进与中断风暴（S](./r02-cross-porting-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差（STM](./r02-cross-porting-error-005.md)

@@ -1,9 +1,8 @@
 ---
-title: "R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）"
-description: "实现 TCP/UDP 客户端/服务端：socket 生命周期、超时、组帧与并发；结合 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r05", "嵌入式与硬件开发场景", "新写", "wifi-provision", "topic/wifi"]
+title: " 专题：固件 LwIP Socket 服务（Wi-Fi 配网）"
+description: "实现 TCP/UDP 客户端/服务端：socket 生命周期、超时、组帧与并发；结合 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()"
@@ -15,11 +14,11 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）
+# 专题：固件 LwIP Socket 服务（Wi-Fi 配网）
 
-「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-new-004）。 本页按 固件 LwIP Socket 服务 组织：验收命令为 `ss -tanp | head -20`，通过标准为「分片/粘包测试通过」，核验日期 2026-12-16；算例口径 种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）。
+「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-new-004）。本页按固件 LwIP Socket 服务组织：验收命令为 `ss -tanp | head -20`，通过标准为「分片/粘包测试通过」，核验日期 2026-12-16；算例口径种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）。
 
-## 工程锚点表：R05 专题：固件 LwIP…（D15-new-004）
+## 工程锚点表：专题：固件 LwIP…（D15-new-004）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
@@ -31,7 +30,7 @@ sources:
 | 验收指标 | 分片/粘包测试通过 · 记录 D15-new-004 |
 | 适用版本/核验日期 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…；核验日期：2026-12-16 · 记录 D15-new-004 |
 
-## 现场速查卡：R05 专题：固件 LwIP Socket…（D15-new-004）
+## 现场速查卡：专题：固件 LwIP Socket…（D15-new-004）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D15-new-004）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D15-new-004）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D15-new-004）
-- **事实 9：** 实现 TCP/UDP 客户端/服务端：socket 生命周期、超时、组帧与并发：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D15-new-004）
+- **事实 9：** 实现 TCP/UDP 客户端/服务端：socket 生命周期、超时、组帧与并发：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D15-new-004）
 - **事实 10：** 种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）（D15-new-004）
 
-## 场景拆解与适用边界：R05 专题：固件 LwIP…（D15-new-004）
+## 场景拆解与适用边界：专题：固件 LwIP…（D15-new-004）
 
-页面 D15-new-004 面向需要交付结果的读者：核心是 Wi-Fi STA/AP 配网与断连 的 固件 LwIP Socket 服务，参数按 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 核对，种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）（补充：见「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。（记录 S5550-7759/1） 把正常与异常现象都转为可判定条目，并保存到 Wi-Fi STA/AP 配网与断连 的证据目录；参数 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…。（记录 S5550-7759/2）
+页面 D15-new-004 面向需要交付结果的读者：核心是 Wi-Fi STA/AP 配网与断连的固件 LwIP Socket 服务，参数按 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 核对，种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）（补充：见「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。（记录 S5550-7759/1） 把正常与异常现象都转为可判定条目，并保存到 Wi-Fi STA/AP 配网与断连的证据目录；参数 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…。（记录 S5550-7759/2）
 
-复核清单第 D15-new-004 项：2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D15-new-004）（编号 S5550-7759）（补充：见「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。 将 实现 TCP/UDP 客户端/服务端：socket 生命周期、超时、组帧与并发：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D15-new-004） 列为 D15-new-004 的必填证据（编号 S5550-7759）。 在 D15-new-004 的核查（编号 S5550-7759）中，SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE。
+复核清单第 D15-new-004 项：2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D15-new-004）（编号 S5550-7759）（补充：见「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。将实现 TCP/UDP 客户端/服务端：socket 生命周期、超时、组帧与并发：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D15-new-004） 列为 D15-new-004 的必填证据（编号 S5550-7759）。在 D15-new-004 的核查（编号 S5550-7759）中，SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE。
 
-从风险控制角度，ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()；在 D15-new-004 中把它写成失败注入或回归用例（S5550-7759）。 把上述事实落到 Wi-Fi STA/AP 配网与断连 场景：串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器，最终以 `ss -tanp | head -20` 输出复核（D15-new-004 / S5550-7759）（补充：见「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。 示例值核对行（D15-new-004 / S5550-7759）：38 B、CRC16=0x3B4E、-90 dBm、退避 1 s、token 1670/390、费用 USD 0.000969。
+从风险控制角度，ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage；在 D15-new-004 中把它写成失败注入或回归用例（S5550-7759）。把上述事实落到 Wi-Fi STA/AP 配网与断连场景：串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器，最终以 `ss -tanp | head -20` 输出复核（D15-new-004 / S5550-7759）（补充：见「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。示例值核对行（D15-new-004 / S5550-7759）：38 B、CRC16=0x3B4E、-90 dBm、退避 1 s、token 1670/390、费用 USD 0.000969。
 
-每条结论都对应 ESP-IDF ESP32-S3 Wi-Fi 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-new-004）（补充：见「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。（记录 S5550-7759/3） 最终交付包含：证据包、命令记录、种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969） 的预算说明、风险清单与验收签字。（记录 S5550-7759/4）
+每条结论都对应 ESP-IDF ESP32-S3 Wi-Fi 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-new-004）（补充：见「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。（记录 S5550-7759/3） 最终交付包含：证据包、命令记录、种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969） 的预算说明、风险清单与验收签字。（记录 S5550-7759/4）
 
-在 D15-new-004 的证据表中补一行：典型故障现象：拿到 IP 后 DNS 解析失败（编号 S5550-7759）。 在 Wi-Fi STA/AP 配网与断连 任务里，日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1，随后用 D15-new-004/S5550-7759 的记录对照预期。 对 D15-new-004 的验收而言，日志样例：W (3200) wifi:reason 204 handshake timeout；核对通过后登记 S5550-7759。 编号 S5550-7759（D15-new-004）的算例条件：CRC16=0x3B4E，帧长 38 B，信号 -90 dBm，重试退避 1 s，预算 1670+390 token（USD 0.000969）。
+在 D15-new-004 的证据表中补一行：典型故障现象：拿到 IP 后 DNS 解析失败（编号 S5550-7759）。在 Wi-Fi STA/AP 配网与断连任务里，日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1，随后用 D15-new-004/S5550-7759 的记录对照预期。对 D15-new-004 的验收而言，日志样例：W (3200) wifi:reason 204 handshake timeout；核对通过后登记 S5550-7759。编号 S5550-7759（D15-new-004）的算例条件：CRC16=0x3B4E，帧长 38 B，信号 -90 dBm，重试退避 1 s，预算 1670+390 token（USD 0.000969）。
 
-页面 D15-new-004 面向需要交付结果的读者：核心是 Wi-Fi STA/AP 配网与断连 的 固件 LwIP Socket 服务，参数按 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 核对，种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）（补充：见「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。（记录 S5550-7759/5） 记录 D15-new-004/S5550-7759 的示例参数：38 B 帧、0x3B4E 校验、-90 dBm、1 s 退避、1670/390 token（USD 0.000969）。 最终交付包含：证据包、命令记录、种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969） 的预算说明、风险清单与验收签字。（记录 S5550-7759/6）
+页面 D15-new-004 面向需要交付结果的读者：核心是 Wi-Fi STA/AP 配网与断连的固件 LwIP Socket 服务，参数按 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 核对，种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）（补充：见「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。（记录 S5550-7759/5） 记录 D15-new-004/S5550-7759 的示例参数：38 B 帧、0x3B4E 校验、-90 dBm、1 s 退避、1670/390 token（USD 0.000969）。最终交付包含：证据包、命令记录、种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969） 的预算说明、风险清单与验收签字。（记录 S5550-7759/6）
 
-在 D15-new-004 的证据表中补一行：TLS+大缓冲导致内存不足（编号 S5550-7759）。 针对 固件 LwIP Socket 服务 的落地：边界/分片/并发注入测试；把 D15-new-004 的判定结果写入 S5550-7759。 在 D15-new-004 的证据表中补一行：TCP 流按长度/分隔符组帧，限制单帧与总缓冲大小；部分写循环发送。（D15-new-004）（编号 S5550-7759）（补充：见「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。
+在 D15-new-004 的证据表中补一行：TLS+大缓冲导致内存不足（编号 S5550-7759）。针对固件 LwIP Socket 服务的落地：边界/分片/并发注入测试；把 D15-new-004 的判定结果写入 S5550-7759。在 D15-new-004 的证据表中补一行：TCP 流按长度/分隔符组帧，限制单帧与总缓冲大小；部分写循环发送。（D15-new-004）（编号 S5550-7759）（补充：见「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」）。
 
 ## 核心操作要点（8 条）（D15-new-004）
 
-1. **范围与完成定义。** 「R05 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法 固件 LwIP Socket 服务，禁止把示例值当实测，任何范围外优化另立任务。 记录 D15-new-004：对象 Wi-Fi STA/AP 配网与断连，方法 固件 LwIP Socket 服务，验收命令 `ss -tanp | head -20`。
-2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本、章节与本地 `ss -tanp | head -20` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 fw-lwip-socket，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF ESP32-S3 Wi-Fi 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D15-new-004：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `ss -tanp | head -20` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D15-new-004：先执行 `ss -tanp | head -20` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 分片/粘包测试通过 与异常路径；保留 `ss -tanp | head -20` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D15-new-004）：分片/粘包测试通过；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D15-new-004）：recv 返回 0/EAGAIN 当错误重连；次级风险 缓冲无限增长。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D15-new-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D15-new-004）：下次重跑 `ss -tanp | head -20`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「 专题：固件 LwIP Socket 服务（Wi-Fi 配网）」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法固件 LwIP Socket 服务，禁止把示例值当实测，任何范围外优化另立任务。记录 D15-new-004：对象 Wi-Fi STA/AP 配网与断连，方法固件 LwIP Socket 服务，验收命令 `ss -tanp | head -20`。
+2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本、章节与本地 `ss -tanp | head -20` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 fw-lwip-socket，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF ESP32-S3 Wi-Fi 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D15-new-004：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `ss -tanp | head -20` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D15-new-004：先执行 `ss -tanp | head -20` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖分片/粘包测试通过与异常路径；保留 `ss -tanp | head -20` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D15-new-004）：分片/粘包测试通过；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D15-new-004）：recv 返回 0/EAGAIN 当错误重连；次级风险缓冲无限增长。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D15-new-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D15-new-004）：下次重跑 `ss -tanp | head -20`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D15-new-004）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 固件 LwIP Socket 服务 的路径改写后执行，输出与版本需保存到证据目录（记录 D15-new-004）。
+以下命令按 Wi-Fi STA/AP 配网与断连与固件 LwIP Socket 服务的路径改写后执行，输出与版本需保存到证据目录（记录 D15-new-004）。
 
 ```bash
 ss -tanp | head -20
@@ -125,11 +124,11 @@ git diff --stat && git diff --check
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「R05 专题：固件 LwIP Socket 服务…」核对：STA 反复断连 reason=201 | 扫描列表为空或目标 BSSID 不在信道内 | esp_wifi_scan_start + 空口抓包 beacon | 确认 AP 2.4 GHz 开启、信道一致、RSSI≥−80 dBm |
-| 检查维度 2 | 「R05 专题：固件 LwIP Socket 服务…」核对：认证失败 reason=202 | 密码/安全模式错误或 AP 开了 MAC 过滤 | 串口日志 + AP 侧关联日志 | 同 SSID 用手机连接成功并核对安全模式 WPA2/WPA3 |
-| 检查维度 3 | 「R05 专题：固件 LwIP Socket 服务…」核对：握手超时 reason=15/204 | PMF/加密套件兼容性或信号过弱 | 空口抓 EAPOL 四步握手 | 四步握手完整且重试 <3 次 |
-| 检查维度 4 | 「R05 专题：固件 LwIP Socket 服务…」核对：分片/粘包测试通过 | 是否满足「分片/粘包测试通过」 | 命令 `ss -tanp \| head -20` 输出/日志 | 通过 / 需复核（D15-new-004） |
-| 检查维度 5 | 「R05 专题：固件 LwIP Socket 服务…」核对：fd/heap 稳定 | 是否满足「fd/heap 稳定」 | 命令 `ss -tanp \| head -20` 输出/日志 | 通过 / 需复核（D15-new-004） |
+| 检查维度 1 | 「 专题：固件 LwIP Socket 服务…」核对：STA 反复断连 reason=201 | 扫描列表为空或目标 BSSID 不在信道内 | esp_wifi_scan_start + 空口抓包 beacon | 确认 AP 2.4 GHz 开启、信道一致、RSSI≥−80 dBm |
+| 检查维度 2 | 「 专题：固件 LwIP Socket 服务…」核对：认证失败 reason=202 | 密码/安全模式错误或 AP 开了 MAC 过滤 | 串口日志 + AP 侧关联日志 | 同 SSID 用手机连接成功并核对安全模式 WPA2/WPA3 |
+| 检查维度 3 | 「 专题：固件 LwIP Socket 服务…」核对：握手超时 reason=15/204 | PMF/加密套件兼容性或信号过弱 | 空口抓 EAPOL 四步握手 | 四步握手完整且重试 <3 次 |
+| 检查维度 4 | 「 专题：固件 LwIP Socket 服务…」核对：分片/粘包测试通过 | 是否满足「分片/粘包测试通过」 | 命令 `ss -tanp \| head -20` 输出/日志 | 通过 / 需复核（D15-new-004） |
+| 检查维度 5 | 「 专题：固件 LwIP Socket 服务…」核对：fd/heap 稳定 | 是否满足「fd/heap 稳定」 | 命令 `ss -tanp \| head -20` 输出/日志 | 通过 / 需复核（D15-new-004） |
 
 ## token/重试预算表（D15-new-004）
 
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D15-new-004）
 
-- **误区 1：** 把「recv 返回 0/EAGAIN 当错误重连」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-new-004）。 纠正：缓冲无限增长（记录 D15-new-004）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D15-new-004）。 纠正：并发超限无拒绝（记录 D15-new-004）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缓冲无限增长，必须保留失败输出与 diff（D15-new-004）。 纠正：TLS+大缓冲导致内存不足（记录 D15-new-004）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969） 仅作口径说明，上板需仪器与环境记录（D15-new-004）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D15-new-004）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-new-004）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D15-new-004）。
+- **误区 1：** 把「recv 返回 0/EAGAIN 当错误重连」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-new-004）。纠正：缓冲无限增长（记录 D15-new-004）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D15-new-004）。纠正：并发超限无拒绝（记录 D15-new-004）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缓冲无限增长，必须保留失败输出与 diff（D15-new-004）。纠正：TLS+大缓冲导致内存不足（记录 D15-new-004）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5550 示例：帧长 38 B、CRC16=0x3B4E、RSSI -90 dBm、退避 1 s、输入约 1670 token/输出约 390 token（示例单价折算 USD 0.000969） 仅作口径说明，上板需仪器与环境记录（D15-new-004）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D15-new-004）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-new-004）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D15-new-004）。
 
 ## 签字前检查（D15-new-004）
 
@@ -158,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D15-new-004）
 - [ ] 日志无 reason 201/202 连续刷屏（D15-new-004）
 - [ ] 已保存 `ss -tanp | head -20` 的原始输出、退出码与版本/日期（2026-12-16）（D15-new-004）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D15-new-004）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D15-new-004）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D15-new-004）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D15-new-004）
 
 ## 相关页面（D15-new-004）
 
-- R05 配套深化页：[r05-deepen-004-fw-lwip-socket-upgrade-regression.md](r05-deepen-004-fw-lwip-socket-upgrade-regression.md)
+- 配套深化页：[r05-deepen-004-fw-lwip-socket-upgrade-regression.md](r05-deepen-004-fw-lwip-socket-upgrade-regression.md)
 - 同模块关联：[r05-009-fw-lorawan-node.md](r05-009-fw-lorawan-node.md)
 - 跨模块阅读 D18：[r05-001-checklist-wifi-provision.md](../d18-checklists-templates/r05-001-checklist-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D15-new-004）
 
-以下来源用于「R05 专题：固件 LwIP Socket 服务（Wi-Fi…」R05 口径核对（记录 D15-new-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「 专题：固件 LwIP Socket 服务（Wi-Fi…」 口径核对（记录 D15-new-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-004）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-004）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-004）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-004）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-004）
+
+---
+
+**上一篇**：[固件 MQTT 客户端实现——面向AT/UART的操作与验收](./r05-003-fw-mqtt-client.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CoAP/Thread项目固件 HTTP/HTTPS 客户端指南](./r05-005-fw-http-client.md)

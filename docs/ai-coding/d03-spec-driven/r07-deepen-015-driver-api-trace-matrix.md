@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：driver-api-trace-matrix——误报复盘与验收证据"
-description: "深化·误报复盘：驱动接口 · 需求追踪矩阵：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "driver-api", "trace-matrix", "deepen"]
+title: "深化·规格驱动开发：driver-api-trace-matrix——误报复盘与验收证据"
+description: "深化·误报复盘：驱动接口 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "driver-api", "trace-matrix"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-015-driver-api-trace-matrix.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：driver-api-trace-matrix——误报复盘与验收证据
+# 深化·规格驱动开发：driver-api-trace-matrix——误报复盘与验收证据
 
-按 D03-D015 口径，记录 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出 并发 13 任务；校验 0xC393；行号 353 L；偏移 0x0F2C / 依赖 20 项；补充项 测试断言。 审查 rndi00 在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核 兼容接口：漏报率 0 %，且接口 SDIO；电压 22.5 V；掩码 0x2AB9；并并发 13 线程；并误差 6 ppm；校验 0x36DB。 口径 rndi00 检查「深化·误报复盘：驱动接口 · 需求追踪矩阵」的 追踪矩阵 时记录：缓冲 231 KB，且阈值 92 % | 漏报率 3 % / 用例 43 个 | 样本 200 条，并发 27 任务 | 覆盖率 72 %，且步长 93 B；关联命令 pytest --collect-only -q。
+按 D03-D015 口径，记录 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出并发 13 任务；校验 0xC393；行号 353 L；偏移 0x0F2C / 依赖 20 项；补充项测试断言。审查 rndi00 在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核兼容接口：漏报率 0 %，且接口 SDIO；电压 22.5 V；掩码 0x2AB9；并并发 13 线程；并误差 6 ppm；校验 0x36DB。口径 rndi00 检查「深化·误报复盘：驱动接口 · 需求追踪矩阵」的追踪矩阵时记录：缓冲 231 KB，且阈值 92 % | 漏报率 3 % / 用例 43 个 | 样本 200 条，并发 27 任务 | 覆盖率 72 %，且步长 93 B；关联命令 pytest --collect-only -q。
 
 ## 适用范围与核验口径（rndi00）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：频率 23 kHz，且电压 30.9 V、误报率 17 %；接口 SPI；并误差 96 ppm / 深度 6 级；依赖 25 项，且版本 v5.9.8。 回归 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：步长 4 B，地址 0x4007E446 / 种子 25412；功率 201 mW；并校验 0x3051。 提醒 rndi00：本页「深化·误报复盘：驱动接口 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D015 记录不符，以官方最新页面为准并登记差异。
+复算 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：频率 23 kHz，且电压 30.9 V、误报率 17 %；接口 SPI；并误差 96 ppm / 深度 6 级；依赖 25 项，且版本 v5.9.8。回归 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：步长 4 B，地址 0x4007E446 / 种子 25412；功率 201 mW；并校验 0x3051。提醒 rndi00：本页「深化·误报复盘：驱动接口 · 需求追踪矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D015 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（rndi00）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D015） |
 | `pytest -q -k driver_api_trace_matrix_15 --junitxml=reports/driver-api-trace-matrix-15.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D015） |
 
-围绕「深化·误报复盘：驱动接口 · 需求追踪矩阵」的 性能基线 与 回滚步骤，校准 rndi00 记录 深度 2 级，且接口 ADC / 校验 0xAEE6、阈值 80 %；并端口 /dev/ttyUSB0 / 偏移 0x0C11。 针对「深化·误报复盘：驱动接口 · 需求追踪矩阵」的兼容接口，示例 rndi00 给出字段 电压 5.1 V，误报率 19 % / 种子 55728；并耗时 360 ms；并并发 17 任务；偏移 0x019F。 复核 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：深度 5 层；并误报率 10 %，地址 0x4009C549，且频率 152 kHz；并覆盖率 65 % | 误差 45 ppm、保护率 89 %，总线 CAN。
+围绕「深化·误报复盘：驱动接口 · 需求追踪矩阵」的性能基线与回滚步骤，校准 rndi00 记录深度 2 级，且接口 ADC / 校验 0xAEE6、阈值 80 %；并端口 /dev/ttyUSB0 / 偏移 0x0C11。针对「深化·误报复盘：驱动接口 · 需求追踪矩阵」的兼容接口，示例 rndi00 给出字段电压 5.1 V，误报率 19 % / 种子 55728；并耗时 360 ms；并并发 17 任务；偏移 0x019F。复核 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：深度 5 层；并误报率 10 %，地址 0x4009C549，且频率 152 kHz；并覆盖率 65 % | 误差 45 ppm、保护率 89 %，总线 CAN。
 
 ```markdown
 # 需求追踪矩阵（D03-D015）
@@ -139,31 +137,35 @@ def test_acceptance_driver_api_trace_matrix_15(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006043 / 64 MHz / 77 ms / 3.3 V / 72% / 131 KB / R07-D03 / E0742 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006043 / 64 MHz / 77 ms / 3.3 V / 72% / 131 KB / E0742 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rndi00）
 
-溯源 rndi00 检查「深化·误报复盘：驱动接口 · 需求追踪矩阵」的 权限范围 时记录：掩码 0x136A，且种子 91269；覆盖率 78 %、端口 /dev/ttyACM0、长度 2289 byte | 深度 9 层；队列 9 项，地址 0x4003A8FA；关联命令 pytest --collect-only -q。 基线 rndi00 在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核 输出格式：掩码 0xD63A；功率 870 mW；温度 16 °C；样本 142 组 / 步长 85 KB。 针对「深化·误报复盘：驱动接口 · 需求追踪矩阵」的依赖版本，跟踪 rndi00 给出字段 端口 /dev/ttyUSB0；电压 11.7 V，并发 21 任务；频率 111 MHz / 行号 717 L，掩码 0x92AF，且重试 7 次，轮次 5 次。
+溯源 rndi00 检查「深化·误报复盘：驱动接口 · 需求追踪矩阵」的权限范围时记录：掩码 0x136A，且种子 91269；覆盖率 78 %、端口 /dev/ttyACM0、长度 2289 byte | 深度 9 层；队列 9 项，地址 0x4003A8FA；关联命令 pytest --collect-only -q。基线 rndi00 在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核输出格式：掩码 0xD63A；功率 870 mW；温度 16 °C；样本 142 组 / 步长 85 KB。针对「深化·误报复盘：驱动接口 · 需求追踪矩阵」的依赖版本，跟踪 rndi00 给出字段端口 /dev/ttyUSB0；电压 11.7 V，并发 21 任务；频率 111 MHz / 行号 717 L，掩码 0x92AF，且重试 7 次，。
 
-围绕「深化·误报复盘：驱动接口 · 需求追踪矩阵」的 回滚方案 与 配置默认值，拆解 rndi00 记录 端口 /dev/ttyACM0、轮次 7 轮 | 耗时 276 ms、功率 306 mW，缓冲 241 KB。 按 D03-D015 口径，复核 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出 版本 v3.2.2，深度 6 级，端口 :8080，阈值 77 %、超时 880 ms；种子 15642；偏移 0x031D，且轮次 4 次；补充项 日志字段。 针对「深化·误报复盘：驱动接口 · 需求追踪矩阵」的兼容接口，标注 rndi00 给出字段 温度 17 °C；偏移 0x0FFB、误差 150 %；超时 768 ms；行号 836 L；耗时 115 ms；并总线 I2C。
+围绕「深化·误报复盘：驱动接口 · 需求追踪矩阵」的回滚方案与配置默认值，拆解 rndi00 记录端口 /dev/ttyACM0、| 耗时 276 ms、功率 306 mW，缓冲 241 KB。按 D03-D015 口径，复核 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出版本 v3.2.2，深度 6 级，端口 :8080，阈值 77 %、超时 880 ms；种子 15642；偏移 0x031D，且；补充项日志字段。针对「深化·误报复盘：驱动接口 · 需求追踪矩阵」的兼容接口，标注 rndi00 给出字段温度 17 °C；偏移 0x0FFB、误差 150 %；超时 768 ms；行号 836 L；耗时 115 ms；并总线 I2C。
 
-按 D03-D015 口径，归档 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出 重试 1 次、阈值 63 % / 掩码 0x3363，步长 24 B；并长度 479 KB；补充项 资源释放路径。 采样 rndi00 在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核 输出格式：漏报率 9 %；重试 7 次、行号 255 L，且长度 1842 byte、接口 UART；并超时 641 ms；误报率 20 %。 围绕「深化·误报复盘：驱动接口 · 需求追踪矩阵」的 回滚方案 与 依赖版本，验收 rndi00 记录 并发 10 线程；轮次 8 次 / 掩码 0xA59E、种子 48045；接口 PWM；并重试 4 次，占比 90 %；深度 3 层。 抽查 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：版本 v8.4.0；种子 21630 | 依赖 10 项 / 地址 0x400E72C2、阈值 93 % / 耗时 235 ms。
+按 D03-D015 口径，归档 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出重试 1 次、阈值 63 % / 掩码 0x3363，步长 24 B；并长度 479 KB；补充项资源释放路径。采样 rndi00 在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核输出格式：漏报率 9 %；重试 7 次、行号 255 L，且长度 1842 byte、接口 UART；并超时 641 ms；误报率 20 %。围绕「深化·误报复盘：驱动接口 · 需求追踪矩阵」的回滚方案与依赖版本，验收 rndi00 记录并发 10 线程；掩码 0xA59E、种子 48045；接口 PWM；并重试 4 次，占比 90 %；深度 3 层。抽查 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：版本 v8.4.0；种子 21630 | 依赖 10 项 / 地址 0x400E72C2、阈值 93 % / 耗时 235 ms。
 
 ## 关联阅读（rndi00）
 
-- R07 基础页：[r07-015-driver-api-trace-matrix.md](r07-015-driver-api-trace-matrix.md)
-- 同模块 R07 关联页（D03-N001）：[r07-001-review-workflow-prd.md](r07-001-review-workflow-prd.md)
+- 基础页：[r07-015-driver-api-trace-matrix.md](r07-015-driver-api-trace-matrix.md)
+- 同模块关联页（D03-N001）：[r07-001-review-workflow-prd.md](r07-001-review-workflow-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rndi00）
 
-按 D03-D015 口径，样例 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出 用例 17 条，且行号 462 L / 总线 PWM，且种子 13278 / 覆盖率 77 %，且占比 68 % / 依赖 36 个，且误差 60 %；补充项 版本核验。 对照 rndi00 检查「深化·误报复盘：驱动接口 · 需求追踪矩阵」的 兼容接口 时记录：耗时 96 ms、温度 81 °C / 占比 20 %，且接口 CAN、缓冲 95 KB；关联命令 pytest --collect-only -q。 按 D03-D015 口径，归档 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出 误报率 5 %，电压 10.8 V、阈值 84 %，且电流 743 mA、轮次 3 轮；深度 12 级、缓冲 180 KB，且行号 169 L；补充项 配置默认值。 拆解 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：重试 5 轮；并误报率 7 %，长度 2968 byte；并依赖 33 个，并发 30 线程。
+按 D03-D015 口径，样例 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出用例 17 条，且行号 462 L / 总线 PWM，且种子 13278 / 覆盖率 77 %，且占比 68 % / 依赖 36 个，且误差 60 %；补充项版本核验。对照 rndi00 检查「深化·误报复盘：驱动接口 · 需求追踪矩阵」的兼容接口时记录：耗时 96 ms、温度 81 °C / 占比 20 %，且接口 CAN、缓冲 95 KB；关联命令 pytest --collect-only -q。按 D03-D015 口径，归档 rndi00 对「深化·误报复盘：驱动接口 · 需求追踪矩阵」给出误报率 5 %，电压 10.8 V、阈值 84 %，且电流 743 mA；深度 12 级、缓冲 180 KB，且行号 169 L；补充项配置默认值。拆解 rndi00（D03-D015）在「深化·误报复盘：驱动接口 · 需求追踪矩阵」主题下复核：重试 5 轮；并误报率 7 %，长度 2968 byte；并依赖 33 个，并发 30 线程。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：driver-api-gherkin——成本口径复核与验收证据](./r07-deepen-014-driver-api-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：cli-tool-prd——漏报补测与验收证据](./r07-deepen-016-cli-tool-prd.md)

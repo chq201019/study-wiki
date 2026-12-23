@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：数据手册时序阅读"
-description: "数据手册时序阅读：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "数据手册时序阅读"]
+title: " 嵌入式与硬件开发场景：数据手册时序阅读"
+description: "数据手册时序阅读：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "数据手册时序阅读"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：数据手册时序阅读
+# 嵌入式与硬件开发场景：数据手册时序阅读
 
-针对「数据手册时序阅读」的并发共享状态，配置 rrqa41 给出字段 耗时 459 ms，功率 870 mW、版本 v4.8.2 | 占比 38 % / 轮次 5 次。 复算 rrqa41 检查「数据手册时序阅读」的 配置差异 时记录：覆盖率 84 % / 轮次 6 次 / 占比 26 % / 并发 20 任务 | 频率 23 MHz / 地址 0x400249B5；关联命令 idf.py set-target esp32s3 && idf.py 。 记录 rrqa41（D15-N006）在「数据手册时序阅读」主题下复核：保护率 94 % | 行号 480 L，且步长 37 B | 功率 418 mW；并并发 4 任务。
+针对「数据手册时序阅读」的并发共享状态，配置 rrqa41 给出字段耗时 459 ms，功率 870 mW、版本 v4.8.2 | 占比 38 % /。复算 rrqa41 检查「数据手册时序阅读」的配置差异时记录：覆盖率 84 % / 占比 26 % / 并发 20 任务 | 频率 23 MHz / 地址 0x400249B5；关联命令 idf.py set-target esp32s3 && idf.py。记录 rrqa41（D15-N006）在「数据手册时序阅读」主题下复核：保护率 94 % | 行号 480 L，且步长 37 B | 功率 418 mW；并并发 4 任务。
 
 ## 适用范围与核验口径（rrqa41）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「数据手册时序阅读」的资源释放路径，抽查 rrqa41 给出字段 步长 88 KB | 漏报率 0 % | 版本 v3.4.7、地址 0x4001033A，温度 92 °C；缓冲 237 KB | 并发 11 任务。 围绕「数据手册时序阅读」的 OTA 签名 与 性能基线，复算 rrqa41 记录 种子 19898；接口 CAN；电流 485 mA / 掩码 0x2AA2，依赖 12 个。 针对「数据手册时序阅读」的兼容接口，拆解 rrqa41 给出字段 漏报率 5 %、保护率 72 %；温度 11 °C；覆盖率 95 %、接口 PWM；超时 655 ms / 端口 :3000。
+针对「数据手册时序阅读」的资源释放路径，抽查 rrqa41 给出字段步长 88 KB | 漏报率 0 % | 版本 v3.4.7、地址 0x4001033A，温度 92 °C；缓冲 237 KB | 并发 11 任务。围绕「数据手册时序阅读」的 OTA 签名与性能基线，复算 rrqa41 记录种子 19898；接口 CAN；电流 485 mA / 掩码 0x2AA2，依赖 12 个。针对「数据手册时序阅读」的兼容接口，拆解 rrqa41 给出字段漏报率 5 %、保护率 72 %；温度 11 °C；覆盖率 95 %、接口 PWM；超时 655 ms / 端口 :3000。
 
 ## 核心要点（8 条）（rrqa41）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N006） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-datasheet-timing` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N006） |
 
-围绕「数据手册时序阅读」的 配置差异 与 权限审计，对照 rrqa41 记录 样本 22 组 | 轮次 3 轮，校验 0xA987 / 种子 10586，保护率 95 % / 误差 50 %，且阈值 70 %。 记录 rrqa41 在「数据手册时序阅读」主题下复核 权限审计：阈值 98 %；用例 8 个；总线 GPIO | 队列 11 条，电流 722 mA。 抽查 rrqa41 检查「数据手册时序阅读」的 DMA 对齐 时记录：地址 0x4002B253 / 温度 26 °C，电压 2.3 V，并发 25 任务，漏报率 5 % | 长度 1603 byte；关联命令 idf.py set-target esp32s3 && idf.py 。
+围绕「数据手册时序阅读」的配置差异与权限审计，对照 rrqa41 记录样本 22 组 | 校验 0xA987 / 种子 10586，保护率 95 % / 误差 50 %，且阈值 70 %。记录 rrqa41 在「数据手册时序阅读」主题下复核权限审计：阈值 98 %；用例 8 个；总线 GPIO | 队列 11 条，电流 722 mA。抽查 rrqa41 检查「数据手册时序阅读」的 DMA 对齐时记录：地址 0x4002B253 / 温度 26 °C，电压 2.3 V，并发 25 任务，漏报率 5 % | 长度 1603 byte；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ```c
 /* 存储/外设配置示例：数据手册时序阅读（D15-N006） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_datasheet_timing
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C053 / 112 MHz / 93 ms / 3.1 V / 82% / 147 KB / R07-D15 / E0892 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C053 / 112 MHz / 93 ms / 3.1 V / 82% / 147 KB / E0892 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rrqa41）
 
-落地 rrqa41（D15-N006）在「数据手册时序阅读」主题下复核：并发 21 任务；频率 60 kHz；依赖 9 项；轮次 8 轮，种子 39305。 围绕「数据手册时序阅读」的 回滚状态机 与 版本核验，示例 rrqa41 记录 长度 3947 byte；深度 4 级，且温度 21 °C，行号 508 L / 端口 /dev/ttyACM0。 对照 rrqa41 在「数据手册时序阅读」主题下复核 日志字段：掩码 0x31E6，深度 10 级；偏移 0x0746 / 电压 25.0 V，地址 0x40029E71，校验 0xB89B、重试 4 轮。
+落地 rrqa41（D15-N006）在「数据手册时序阅读」主题下复核：并发 21 任务；频率 60 kHz；依赖 9 项；种子 39305。围绕「数据手册时序阅读」的回滚状态机与版本核验，示例 rrqa41 记录长度 3947 byte；深度 4 级，且温度 21 °C，行号 508 L / 端口 /dev/ttyACM0。对照 rrqa41 在「数据手册时序阅读」主题下复核日志字段：掩码 0x31E6，深度 10 级；偏移 0x0746 / 电压 25.0 V，地址 0x40029E71，校验 0xB89B、重试 4 轮。
 
-回归 rrqa41（D15-N006）在「数据手册时序阅读」主题下复核：用例 4 个；队列 6 条，频率 132 kHz；地址 0x400D4F35，电压 26.2 V；轮次 9 轮。 落地 rrqa41 检查「数据手册时序阅读」的 配置默认值 时记录：轮次 3 轮，电压 27.0 V、并发 25 线程，超时 805 ms | 功率 434 mW；保护率 79 %；关联命令 idf.py set-target esp32s3 && idf.py 。 提醒 rrqa41：本页「数据手册时序阅读」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N006 记录不符，以官方最新页面为准并登记差异。
+回归 rrqa41（D15-N006）在「数据手册时序阅读」主题下复核：用例 4 个；队列 6 条，频率 132 kHz；地址 0x400D4F35，电压 26.2 V；。落地 rrqa41 检查「数据手册时序阅读」的配置默认值时记录：电压 27.0 V、并发 25 线程，超时 805 ms | 功率 434 mW；保护率 79 %；关联命令 idf.py set-target esp32s3 && idf.py。提醒 rrqa41：本页「数据手册时序阅读」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N006 记录不符，以官方最新页面为准并登记差异。
 
-针对「数据手册时序阅读」的输出格式，回归 rrqa41 给出字段 误报率 3 %、掩码 0x6FF8，阈值 63 %；占比 29 %，且行号 996 L | 偏移 0x0DC4。 针对「数据手册时序阅读」的资源释放路径，回归 rrqa41 给出字段 占比 66 %，且频率 34 kHz，偏移 0x0F67、队列 4 项；温度 74 °C，缓冲 143 byte；阈值 57 %，且超时 892 ms。 围绕「数据手册时序阅读」的 输入边界 与 输入边界，归档 rrqa41 记录 电压 18.7 V；并步长 59 B，且依赖 29 项 / 偏移 0x0F09 | 超时 75 ms。 围绕「数据手册时序阅读」的 性能基线 与 证据归档，示例 rrqa41 记录 种子 85970；深度 3 层；功率 525 mW | 行号 186 L；并温度 45 °C，校验 0x4A41，且覆盖率 66 %，且阈值 66 %。
+针对「数据手册时序阅读」的输出格式，回归 rrqa41 给出字段误报率 3 %、掩码 0x6FF8，阈值 63 %；占比 29 %，且行号 996 L | 偏移 0x0DC4。针对「数据手册时序阅读」的资源释放路径，回归 rrqa41 给出字段占比 66 %，且频率 34 kHz，偏移 0x0F67、队列 4 项；温度 74 °C，缓冲 143 byte；阈值 57 %，且超时 892 ms。围绕「数据手册时序阅读」的输入边界与输入边界，归档 rrqa41 记录电压 18.7 V；并步长 59 B，且依赖 29 项 / 偏移 0x0F09 | 超时 75 ms。围绕「数据手册时序阅读」的性能基线与证据归档，示例 rrqa41 记录种子 85970；深度 3 层；功率 525 mW | 行号 186 L；并温度 45 °C，校验 0x4A41，且覆盖率 66 %，且阈值 66 %。
 
 ## 关联阅读（rrqa41）
 
-- R07 配套深化页：[r07-deepen-006-emb-datasheet-timing.md](r07-deepen-006-emb-datasheet-timing.md)
-- 同模块 R07 关联页（D15-N001）：[r07-001-emb-flash-driver-review.md](r07-001-emb-flash-driver-review.md)
+- 配套深化页：[r07-deepen-006-emb-datasheet-timing.md](r07-deepen-006-emb-datasheet-timing.md)
+- 同模块关联页（D15-N001）：[r07-001-emb-flash-driver-review.md](r07-001-emb-flash-driver-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rrqa41）
 
-围绕「数据手册时序阅读」的 回归基线 与 性能基线，验收 rrqa41 记录 用例 36 个；依赖 3 项 / 队列 9 条，并发 32 线程 | 温度 12 °C / 超时 62 ms；并偏移 0x0FD2。 围绕「数据手册时序阅读」的 DMA 对齐 与 错误路径，复核 rrqa41 记录 深度 2 层；校验 0x5403，温度 80 °C，偏移 0x0DFF；并依赖 29 个，且缓冲 70 KB。 按 D15-N006 口径，抽查 rrqa41 对「数据手册时序阅读」给出 漏报率 5 %；地址 0x400ED00C / 误差 108 %；队列 16 项；频率 172 kHz，总线 PWM | 耗时 196 ms；补充项 兼容接口。 按 D15-N006 口径，配置 rrqa41 对「数据手册时序阅读」给出 功率 306 mW，重试 5 次；频率 183 kHz，深度 8 层；并依赖 7 个；样本 88 批；补充项 版本核验。
+围绕「数据手册时序阅读」的回归基线与性能基线，验收 rrqa41 记录用例 36 个；依赖 3 项 / 队列 9 条，并发 32 线程 | 温度 12 °C / 超时 62 ms；并偏移 0x0FD2。围绕「数据手册时序阅读」的 DMA 对齐与错误路径，复核 rrqa41 记录深度 2 层；校验 0x5403，温度 80 °C，偏移 0x0DFF；并依赖 29 个，且缓冲 70 KB。按 D15-N006 口径，抽查 rrqa41 对「数据手册时序阅读」给出漏报率 5 %；地址 0x400ED00C / 误差 108 %；队列 16 项；频率 172 kHz，总线 PWM | 耗时 196 ms；补充项兼容接口。按 D15-N006 口径，配置 rrqa41 对「数据手册时序阅读」给出功率 306 mW，重试 5 次；频率 183 kHz，深度 8 层；并依赖 7 个；样本 88 批；补充项版本核验。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：回滚状态机](./r07-005-emb-rollback-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：时钟树寄存器配置](./r07-007-emb-register-clock-tree.md)

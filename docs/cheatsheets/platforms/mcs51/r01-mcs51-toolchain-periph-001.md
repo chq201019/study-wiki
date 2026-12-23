@@ -1,15 +1,13 @@
 ---
-title: "8051 工具链与下载 外设/寄存器速查表：定时器 2（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-001）"
-description: "8051 工具链与下载 外设/寄存器速查表：定时器 2；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "8051 工具链与下载外设/寄存器速查表：定时器 2（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）"
+description: "8051 工具链与下载外设/寄存器速查表：定时器 2；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6"
@@ -20,9 +18,9 @@ sources:
   - "8051 工具链与下载 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 8051 工具链与下载 外设/寄存器速查表：定时器 2（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-001）
+# 8051 工具链与下载外设/寄存器速查表：定时器 2（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）
 
-> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* 8051 工具链与下载 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* 8051 工具链与下载 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -84,13 +82,13 @@ void timer0_isr(void) interrupt 1 {
 
 ## 使用与核验建议
 
-用于 8051 工具链与下载 项目评审时，可按「定时器 2」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 8051 工具链与下载项目评审时，可按「定时器 2」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：不是所有 8051/STC 型号都有 Timer2；T2 作波特率发生器时不能作定时中断。
 - 边界条件：定时器初值/时钟/ SMOD 计算错误导致乱码；STC 多串口用 S2CON/S3CON/S4CON。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-mcs51-toolchain-periph-005](./r01-mcs51-toolchain-periph-005.md)
+
+---
+
+**上一篇**：[8051 工具链与下载错误码速查表：中断不触发/程序跑飞（Keil C51 / SDCC /](./r01-mcs51-toolchain-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载外设/寄存器速查表：定时器 0/1/2（Keil C51 / SDCC](./r01-mcs51-toolchain-periph-002.md)

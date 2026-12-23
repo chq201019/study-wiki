@@ -1,15 +1,13 @@
 ---
-title: "STM32G0 工具链命令速查表：Clangd/静态检查（Nucleo-G071RB · R01-004）"
-description: "STM32G0 工具链命令速查表：Clangd/静态检查；适用 Nucleo-G071RB 与 STM32CubeG0 v1.6.1 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32G0 工具链命令速查表：Clangd/静态检查（Nucleo-G071RB）"
+description: "STM32G0 工具链命令速查表：Clangd/静态检查；适用 Nucleo-G071RB 与 STM32CubeG0 v1.6.1 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G0 / Nucleo-G071RB / STM32CubeG0 v1.6.1 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32G0 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32G0 工具链命令速查表：Clangd/静态检查（Nucleo-G071RB · R01-004）
+# STM32G0 工具链命令速查表：Clangd/静态检查（Nucleo-G071RB）
 
-> **适用型号/版本**：STM32G0（代表型号：Nucleo-G071RB）｜ **SDK/工具链**：STM32CubeG0 v1.6.1 / HAL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32G0（代表型号：Nucleo-G071RB）｜ **SDK/工具链**：STM32CubeG0 v1.6.1 / HAL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ arm-none-eabi-size -A build/app.elf && arm-none-eabi-nm --size-sort -S build/app
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-g0-toolchain-002](./r01-stm32-g0-toolchain-002.md)
+
+---
+
+**上一篇**：[STM32G0 工具链命令速查表：Clangd/静态检查（STM32G0B1RET6](./r01-stm32-g0-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G0 工具链命令速查表：st-flash 烧录（STM32G030F6P6](./r01-stm32-g0-toolchain-005.md)

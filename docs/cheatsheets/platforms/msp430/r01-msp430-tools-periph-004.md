@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 外设/寄存器速查表：SYS / 复位 / 中断（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R01-004）"
-description: "MSP430 工具与低功耗 外设/寄存器速查表：SYS / 复位 / 中断；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗外设/寄存器速查表：SYS / 复位 / 中断（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）"
+description: "MSP430 工具与低功耗外设/寄存器速查表：SYS / 复位 / 中断；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "MSP430 工具与低功耗 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 外设/寄存器速查表：SYS / 复位 / 中断（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R01-004）
+# MSP430 工具与低功耗外设/寄存器速查表：SYS / 复位 / 中断（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -80,13 +78,13 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 
 ## 使用与核验建议
 
-排查 MSP430 工具与低功耗 的「SYS / 复位 / 中断」问题时，先对照本表确认 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 MSP430 工具与低功耗的「SYS / 复位 / 中断」问题时，先对照本表确认 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：读 SYSRSTIV 清复位源；中断函数用 __interrupt 声明；GIE 使能顺序。
 - 边界条件：BRW/MCTL 计算需按 BRCLK；G2 与 F5xx 寄存器名不同；TX/RX 引脚映射查端口表。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-msp430-tools-periph-006](./r01-msp430-tools-periph-006.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗外设/寄存器速查表：USCI/eUSCI I2C（MSP430G25](./r01-msp430-tools-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗外设/寄存器速查表：USB（F5529/F6xx 等）（MSP430](./r01-msp430-tools-periph-005.md)

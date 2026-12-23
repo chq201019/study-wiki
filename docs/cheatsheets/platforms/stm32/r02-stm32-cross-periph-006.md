@@ -1,18 +1,16 @@
 ---
-title: "STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32F4 ↔ STM32L4/L4+ · R02-006）"
-description: "STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32F4 ↔ STM32L4/L4+）"
+description: "STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-cross"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ STM32L4/L4+ / STM32F4 ↔ STM32L4/L4+ / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表"
 ---
 
-# STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32F4 ↔ STM32L4/L4+ · R02-006）
+# STM32 跨系列｜STM32F4 ↔ STM32L4/L4+ 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32F4 ↔ STM32L4/L4+）
 
-> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **引脚复用 AFR 寄存器 / 中断优先级与并发**：TIMx_CCx 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 引脚复用 AFR 寄存器**：禁止把其他系列寄存器/位域套用到 STM32F4 ↔ STM32L4/L4+；Stop 2 唤醒后 SRAM2 内容丢失（未设置 SRAM2 保持） 是「引脚复用 AFR 寄存器」高发异常；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（引脚复用 AFR 寄存器）**：运用 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler、arm-none-eabi-size build/firmware.elf 或调试器读回 SYSCFG_EXTICR（F4/H7 等） 与外设状态寄存器；结合 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 的实测波形/电平判断是设定故障还是电气故障。
-11. **引脚复用 AFR 寄存器｜迁移与兼容性查验**：本表为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOx_AFRL/AFRH（F4/G4/H7/L4/G0） 等目标寄存器逐项复验。
+11. **引脚复用 AFR 寄存器｜迁移与兼容性查验**：本表为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOx_AFRL/AFRH（F4/G4/H7/L4/G0） 等目标寄存器逐项复验。
 12. **引脚复用 AFR 寄存器 / 来源与边界说明**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST RM0351 STM32L47x/48x Reference Manual（GPIO/EXTI/NVIC/TIM/LPTIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ STM32L4/L4+ · R02-006
+/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ STM32L4/L4+ · 
  * 主题: 引脚复用 AFR 寄存器 | 焦点: SYSCFG_EXTICR（F4/H7 等） */
 #include "stm32f4xx_hal.h"
 void r02_exti_init(void) {
@@ -84,7 +82,7 @@ void r02_exti_init(void) {
 ### STM32L4/L4+ 侧片段
 
 ```c
-/* STM32Cube STM32L4/L4+ EXTI · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32F4 ↔ STM32L4/L4+ · R02-006
+/* STM32Cube STM32L4/L4+ EXTI · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32F4 ↔ STM32L4/L4+ · 
  * 主题: 引脚复用 AFR 寄存器 | 焦点: SYSCFG_EXTICR（F4/H7 等） */
 #include "stm32l4xx_hal.h"
 void r02_exti_init(void) {
@@ -100,7 +98,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32F4 ↔ STM32L4/L4+ 的「引脚复用 AFR 寄存器」比对清单查验 SYSCFG_EXTICR（F4/H7 等） 与 STM32F4：GPIOA_OSPEEDR，以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32F4 ↔ STM32L4/L4+ 的「引脚复用 AFR 寄存器」比对清单查验 SYSCFG_EXTICR（F4/H7 等） 与 STM32F4：GPIOA_OSPEEDR，以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -114,21 +112,21 @@ void r02_exti_init(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 STM32L4/L4+ 两侧；迁移前先查验本篇「引脚复用 AFR 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ STM32L4/L4+）：围绕「引脚复用 AFR 寄存器」在 SYSCFG_EXTICR（F4/H7 等） 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并查验 `GPIOx_MODER/OSPEEDR/PUPDR（F4/G4/H7/L4/G0）` 的读回值。
-- 任务 B：以 STM32F4：GPIOA_OSPEEDR 作交叉查验，对照 `TIM2_ARR` 与 `EXTI2` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 STM32F4：GPIOA_OSPEEDR 作交叉查验，对照 `TIM2_ARR` 与 `EXTI2` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
+#  复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
 # 主题: 引脚复用 AFR 寄存器 | 焦点: SYSCFG_EXTICR（F4/H7 等）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -147,4 +145,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-cross-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-cross-periph-001.md)
+
+---
+
+**上一篇**：[STM32 跨系列｜STM32F4 ↔ STM32H7 外设/寄存器速查表：外设时钟使能与复位（](./r02-stm32-cross-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 跨系列｜STM32F1 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下](./r02-stm32-cross-pinout-001.md)

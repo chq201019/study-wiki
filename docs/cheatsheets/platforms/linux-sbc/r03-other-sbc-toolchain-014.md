@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：I2C 超时/错误码回归测试命令（NanoPi NEO3/R6S · R03-014）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：I2C 超时/错误码回归测试命令；适用 NanoPi NEO3/R6S 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：I2C 超时/错误码回归测试命令（NanoPi NEO3/R6S）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：I2C 超时/错误码回归测试命令；适用 NanoPi NEO3/R6S 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/other-sbc"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "other-sbc"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / NanoPi NEO3/R6S / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：I2C 超时/错误码回归测试命令（NanoPi NEO3/R6S · R03-014）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令速查表：I2C 超时/错误码回归测试命令（NanoPi NEO3/R6S）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-014
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NanoPi NEO3/R6S）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -50,22 +48,22 @@ sources:
 9. **I2C 超时/错误码回归测试命令｜四类总线命令交叉排查**：同页还需比对 SPI：sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）；UART：gpiodetect；CAN：gpioinfo；切换总线时核实引脚复用、时钟与电源域无冲突。
 10. **I2C 超时/错误码回归测试命令｜批量复现与回归**：把 gpioinfo 与设定版本写入脚本/CI，保存 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） 输出；每次升级 SDK/换板重跑并对比结果。
 11. **I2C 超时/错误码回归测试命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
-12. **I2C 超时/错误码回归测试命令｜来源与核验**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档 与 BeagleBone Black（TI AM335x）System Reference Manual 与 P8/P9 Pinout；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+12. **I2C 超时/错误码回归测试命令｜来源与核验**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档与 BeagleBone Black（TI AM335x）System Reference Manual 与 P8/P9 Pinout；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 超时/错误码回归测试命令） | `sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | R03-014 焦点: Jetson 40-pin I2C（GPIO 对应引脚按载板 pinmux）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 超时/错误码回归测试命令） | `gpiodetect` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | R03-014 焦点: OrangePi/NanoPi/LicheeRV 40-pin I2C（按板级原理图与 DT）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 超时/错误码回归测试命令） | `gpioinfo` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | R03-014 焦点: BeagleBone P9 排针（46-pin，3.3V/5V/GND/GPIO/PWM/I2C/SPI）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 超时/错误码回归测试命令） | `gpioget -c gpiochip0 17` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | R03-014 焦点: Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 超时/错误码回归测试命令） | `gpioset -c gpiochip0 17=1` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | R03-014 焦点: I2C/SPI 排针复用引脚；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 超时/错误码回归测试命令） | `sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 焦点: Jetson 40-pin I2C（GPIO 对应引脚按载板 pinmux）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 超时/错误码回归测试命令） | `gpiodetect` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 焦点: OrangePi/NanoPi/LicheeRV 40-pin I2C（按板级原理图与 DT）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 超时/错误码回归测试命令） | `gpioinfo` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 焦点: BeagleBone P9 排针（46-pin，3.3V/5V/GND/GPIO/PWM/I2C/SPI）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 超时/错误码回归测试命令） | `gpioget -c gpiochip0 17` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 焦点: Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 超时/错误码回归测试命令） | `gpioset -c gpiochip0 17=1` | Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO | 焦点: I2C/SPI 排针复用引脚；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-014 · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · I2C 工具链 | 核验日期 2026-12-16
+#  · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO
 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
 dtc -I fs -O dts /proc/device-tree > board.dts
@@ -73,73 +71,73 @@ ls /sys/class/pwm/
 cat /sys/kernel/debug/gpio
 dmesg | grep -i gpio
 gpiodetect
-echo 'verify R03-014 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-围绕 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「I2C 超时/错误码回归测试命令」，先在实板或仿真中测试 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson），再对照 gpioinfo 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「I2C 超时/错误码回归测试命令」，先在实板或仿真中测试 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson），再对照 gpioinfo 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - Jetson 40-pin 引脚编号按 BOARD/BCM 混用导致控制错引脚。
 - i2cdetect 总线不存在（DT/overlay 未启用或 pinmux 冲突）。
 - Remote I/O error/NACK（地址/上拉/供电错）。
-- 复现边界：R03-014 的结论以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 超时/错误码回归测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-014）
+## 总线实作任务单
 
 - 任务 A（NanoPi NEO3/R6S）：围绕「I2C 超时/错误码回归测试命令」在 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） 上搭建最小测试，记录 `gpiodetect` 的输出，并复核 `i2c-tools` 的读回值。
-- 任务 B：以 gpioinfo 作交叉复核，对照 `DT i2c 节点` 与 `I2C OLED（i2c-dev，先用 i2cdetect 找总线）` 复核波形、电平与状态标志，记录 R03-014 实测数据。
+- 任务 B：以 gpioinfo 作交叉复核，对照 `DT i2c 节点` 与 `I2C OLED（i2c-dev，先用 i2cdetect 找总线）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「Remote I/O error/NACK（地址/上拉/供电错）」边界场景，按本页定位步骤排查并用 `gpioget -c gpiochip0 17` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 NanoPi NEO3/R6S｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-014｜核验人/日期：______。
+- 验收记录：型号 NanoPi NEO3/R6S｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-014 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NanoPi NEO3/R6S
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NanoPi NEO3/R6S
 # 主题: I2C 超时/错误码回归测试命令 | 总线: I2C | 焦点: sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
 gpiomon -c gpiochip0 17
 config-pin -q P9.12（BeagleBone）
 config-pin P9.12 gpio（BeagleBone）
 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
-echo 'verify R03-014 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；I2C OLED（i2c-dev，先用 i2cdetect 找总线） | sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） / gpioinfo 复用与电平核对 | R03-014-P697 |
-| 寄存器与标志 | i2c-core / DT i2c 节点 | 示例地址 0x13；按 BeagleBone Black SRM 读回 | R03-014-R698 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-014-T062 |
-| 错误注入与恢复 | i2cdetect 总线不存在（DT/overlay 未启用或 pinmux 冲突） | 轮询超时 12 ms；清标志后重试并记录波形 | R03-014-E665 |
-| 复核命令与证据 | `gpioget -c gpiochip0 17` | NanoPi NEO3/R6S；保留日志/抓包/寄存器读回 | R03-014-C147 |
+| 本页引脚组合 | Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；I2C OLED（i2c-dev，先用 i2cdetect 找总线） | sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson） / gpioinfo 复用与电平核对 | |
+| 寄存器与标志 | i2c-core / DT i2c 节点 | 示例地址 0x13；按 BeagleBone Black SRM 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | i2cdetect 总线不存在（DT/overlay 未启用或 pinmux 冲突） | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioget -c gpiochip0 17` | NanoPi NEO3/R6S；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） → i2c-core → i2cdetect 总线不存在（DT/overlay 未启用或 pinmux 冲突） → `gpioget -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-014-other-sbc-i2c-3331；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x44 0x17 0x37 0xCD [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V269 |
-| V2 | `[S] 0x3A 0x5D 0x7C 0xF1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V357 |
-| V3 | `[S] 0x32 0xF1 0x61 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V554 |
-| V4 | `[S] 0x23 0x69 0xB1 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V699 |
-| V5 | `[S] 0x5B 0xD0 0x43 0x1C [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V741 |
-| V6 | `[S] 0x61 0xC2 0xD6 0xE3 [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V500 |
-| V7 | `[S] 0x3C 0xF1 0x51 0x07 [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V639 |
-| V8 | `[S] 0x6A 0x02 0x46 0x32 [P]` | I2C 地址/寄存器读写抓包比对 | R03-014-V084 |
+| V1 | `[S] 0x44 0x17 0x37 0xCD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x3A 0x5D 0x7C 0xF1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x32 0xF1 0x61 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x23 0x69 0xB1 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x5B 0xD0 0x43 0x1C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x61 0xC2 0xD6 0xE3 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x3C 0xF1 0x51 0x07 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x6A 0x02 0x46 0x32 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-014 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x13; SPEED=100000; BITRATE=375k; SAMPLE=83; TIMEOUT_MS=12
-echo 'R03-014 i2c other-sbc 312503'
+echo ' i2c other-sbc 312503'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-014 i2c other-sbc 312503'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-015（同系列同表型）](./r03-other-sbc-toolchain-015.md)
-- [上一轮同类速查表 R02](./r02-other-sbc-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r03-other-sbc-toolchain-015.md)
+- [上一轮同类速查表](./r02-other-sbc-toolchain-014.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令](./r03-other-sbc-toolchain-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 工具链命令](./r03-other-sbc-toolchain-015.md)

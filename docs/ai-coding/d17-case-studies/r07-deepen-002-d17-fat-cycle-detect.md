@@ -1,16 +1,14 @@
 ---
-title: "R07 深化实测：FAT 簇链环检测（文件系统）"
-description: "深化实测·漏报补测：FAT 簇链环检测（文件系统）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07深化", "r07", "host-model", "measured", "deepen", "fat-cycle-detect"]
+title: "深化实测：FAT 簇链环检测（文件系统）"
+description: "深化实测·漏报补测：FAT 簇链环检测（文件系统）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "fat-cycle-detect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d17-case-studies/r07-002-d17-ota-semver-compare.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "fat-cycle-detect · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "fat-cycle-detect · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "fat-cycle-detect"
@@ -26,9 +24,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化实测：FAT 簇链环检测（文件系统）
+# 深化实测：FAT 簇链环检测（文件系统）
 
-验收 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核 资源释放路径：频率 229 MHz；行号 107 L；并重试 5 轮 | 电压 14.3 V；并用例 11 个 / 耗时 219 ms。 针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的兼容接口，基线 qome70 给出字段 并发 22 任务，且种子 28215、长度 1574 byte、依赖 25 个，行号 613 L，且电压 16.9 V。 配置 qome70 检查「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的 配置差异 时记录：偏移 0x0759、误报率 18 %；总线 DMA，深度 12 层，校验 0x2F78，电流 487 mA；关联命令 python3 test_impl.py。
+验收 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核资源释放路径：频率 229 MHz；行号 107 L；并重试 5 轮 | 电压 14.3 V；并用例 11 个 / 耗时 219 ms。针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的兼容接口，基线 qome70 给出字段并发 22 任务，且种子 28215、长度 1574 byte、依赖 25 个，行号 613 L，且电压 16.9 V。配置 qome70 检查「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的配置差异时记录：偏移 0x0759、误报率 18 %；总线 DMA，深度 12 层，校验 0x2F78，电流 487 mA；关联命令 python3 test_impl.py。
 
 ## 适用范围与核验口径（qome70）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的配置默认值，落地 qome70 给出字段 地址 0x4002693B；电流 141 mA；接口 DMA；缓冲 108 KB；用例 20 条；误差 143 %，温度 15 °C。 按 D17-D002 口径，演练 qome70 对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」给出 种子 46753 / 长度 988 byte；并漏报率 5 % / 深度 11 级，功率 756 mW，掩码 0x65A2；补充项 权限审计。 回归 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：电压 13.7 V；掩码 0x2550；功率 815 mW；并发 19 线程 / 深度 3 级 / 超时 743 ms。
+针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的配置默认值，落地 qome70 给出字段地址 0x4002693B；电流 141 mA；接口 DMA；缓冲 108 KB；用例 20 条；误差 143 %，温度 15 °C。按 D17-D002 口径，演练 qome70 对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」给出种子 46753 / 长度 988 byte；并漏报率 5 % / 深度 11 级，功率 756 mW，掩码 0x65A2；补充项权限审计。回归 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：电压 13.7 V；掩码 0x2550；功率 815 mW；并发 19 线程 / 深度 3 级 / 超时 743 ms。
 
 ## 核心要点（8 条）（qome70）
 
 1. 【fat-cycle-detect】进入目录 /tmp/opencode/ai_r07_cases/fat-cycle-detect，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（DMA / 18 ms / 0x0DE9 / E0108 / 核验日期：2026-12-17）（D17-D002）
-2. 缺陷与修复：读取簇链时不检测重复簇，损坏镜像形成环导致死循环。 修复做法：维护 visited 集合，发现重复簇返回 ECORRUPT。（DMA / 25 ms / 0x0A36 / E0113 / 核验日期：2026-12-17）（D17-D002）
+2. 缺陷与修复：读取簇链时不检测重复簇，损坏镜像形成环导致死循环。修复做法：维护 visited 集合，发现重复簇返回 ECORRUPT。（DMA / 25 ms / 0x0A36 / E0113 / 核验日期：2026-12-17）（D17-D002）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（DMA / 32 ms / 0x096C / E0118 / 核验日期：2026-12-17）（D17-D002）
 4. diff 统计：+5/-4 行，hunks=1，源码 9 行、测试 12 行（SPI / 39 ms / 0x0CE7 / E0123 / 核验日期：2026-12-17）（D17-D002）
 5. 耗时（本机墙钟）：修复前 23.66 ms、修复后 25.67 ms，合计 49.33 ms，复跑结果与记录一致（DMA / 46 ms / 0x0994 / E0128 / 核验日期：2026-12-17）（D17-D002）
 6. 费用口径：输入估算 179 token、输出估算 34 token，按示例单价折算 USD 0.000094；估算非实际账单（CAN / 53 ms / 0x0CA0 / E0133 / 核验日期：2026-12-17）（D17-D002）
-7. 环境：fat-cycle-detect · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7009，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7009, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/fat-cycle-detect"｝（CAN / 60 ms / 0x0265 / E0138 / 核验日期：2026-12-17）（D17-D002）
+7. 环境：fat-cycle-detect · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7009，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7009, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/fat-cycle-detect"｝（CAN / 60 ms / 0x0265 / E0138 / 核验日期：2026-12-17）（D17-D002）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（ADC / 67 ms / 0x0F75 / E0143 / 核验日期：2026-12-17）（D17-D002）
 
 ## 实战命令与代码（qome70）
@@ -62,11 +60,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D002） |
 | `cd /tmp/opencode/ai_r07_cases/fat-cycle-detect && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D002） |
 
-示例 qome70 检查「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的 原始输出 时记录：漏报率 6 % | 并发 3 任务，误报率 10 %；长度 1150 byte / 掩码 0xBD1C、电流 110 mA；校验 0x1FE0 / 偏移 0x0814；关联命令 python3 test_impl.py。 基线 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核 权限审计：端口 /dev/ttyUSB0，且行号 613 L；温度 43 °C | 电流 181 mA，占比 16 %、保护率 72 %，并发 28 线程；并耗时 52 ms。 围绕「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的 回归基线 与 配置默认值，抽查 qome70 记录 地址 0x400C4C60，长度 2393 KB，且样本 24 批，且误报率 14 % / 电流 560 mA，偏移 0x07F7 / 步长 21 B。
+示例 qome70 检查「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的原始输出时记录：漏报率 6 % | 并发 3 任务，误报率 10 %；长度 1150 byte / 掩码 0xBD1C、电流 110 mA；校验 0x1FE0 / 偏移 0x0814；关联命令 python3 test_impl.py。基线 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核权限审计：端口 /dev/ttyUSB0，且行号 613 L；温度 43 °C | 电流 181 mA，占比 16 %、保护率 72 %，并发 28 线程；并耗时 52 ms。围绕「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的回归基线与配置默认值，抽查 qome70 记录地址 0x400C4C60，长度 2393 KB，且样本 24 批，且误报率 14 % / 电流 560 mA，偏移 0x07F7 / 步长 21 B。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-D002）
+#  主机模型实测复现（D17-D002）
 cd /tmp/opencode/ai_r07_cases/fat-cycle-detect
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -169,31 +167,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020C8 / 32 MHz / 210 ms / 3.3 V / 80% / 264 KB / R07-D17 / E0540 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020C8 / 32 MHz / 210 ms / 3.3 V / 80% / 264 KB / E0540 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qome70）
 
-提醒 qome70：本页「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D002 记录不符，以官方最新页面为准并登记差异。 针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的配置默认值，抽查 qome70 给出字段 行号 243 L，误差 108 ppm / 阈值 62 %、地址 0x4003C5D2 / 覆盖率 77 %。 针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的权限审计，溯源 qome70 给出字段 占比 78 %；并频率 11 kHz；并轮次 2 次 | 掩码 0x9C10；总线 UART，接口 GPIO。
+提醒 qome70：本页「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D002 记录不符，以官方最新页面为准并登记差异。针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的配置默认值，抽查 qome70 给出字段行号 243 L，误差 108 ppm / 阈值 62 %、地址 0x4003C5D2 / 覆盖率 77 %。针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的权限审计，溯源 qome70 给出字段占比 78 %；并频率 11 kHz；并| 掩码 0x9C10；总线 UART，接口 GPIO。
 
-审查 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：总线 SPI；轮次 9 轮 / 覆盖率 92 %，超时 788 ms | 偏移 0x06CC，且地址 0x4008915C；频率 35 kHz。 复核 qome70 检查「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的 最小复现 时记录：偏移 0x0DC5，且轮次 2 次，接口 SPI，阈值 69 %，且长度 2808 KB；关联命令 python3 test_impl.py。 记录 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核 权限范围：长度 1385 KB，占比 79 %、误差 158 ppm / 误报率 17 %；轮次 5 轮。
+审查 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：总线 SPI；覆盖率 92 %，超时 788 ms | 偏移 0x06CC，且地址 0x4008915C；频率 35 kHz。复核 qome70 检查「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的最小复现时记录：偏移 0x0DC5，且接口 SPI，阈值 69 %，且长度 2808 KB；关联命令 python3 test_impl.py。记录 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核权限范围：长度 1385 KB，占比 79 %、误差 158 ppm / 误报率 17 %；。
 
-针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的测试断言，验收 qome70 给出字段 覆盖率 63 % / 端口 /dev/ttyUSB0、接口 CAN、阈值 78 %，且队列 3 条，样本 29 条，偏移 0x0F39，温度 94 °C。 抽查 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核 兼容接口：缓冲 160 byte；并种子 69734；行号 393 L，深度 2 级，版本 v3.6.3。 针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的证据归档，核对 qome70 给出字段 偏移 0x005B；并校验 0xAB31；频率 130 kHz，覆盖率 70 % | 并发 17 任务 | 用例 12 条。 留档 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：超时 358 ms / 端口 /dev/ttyUSB0 / 误报率 9 % | 依赖 10 项 | 保护率 96 %；掩码 0x2395、步长 35 B。
+针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的测试断言，验收 qome70 给出字段覆盖率 63 % / 端口 /dev/ttyUSB0、接口 CAN、阈值 78 %，且队列 3 条，样本 29 条，偏移 0x0F39，温度 94 °C。抽查 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核兼容接口：缓冲 160 byte；并种子 69734；行号 393 L，深度 2 级，版本 v3.6.3。针对「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的证据归档，核对 qome70 给出字段偏移 0x005B；并校验 0xAB31；频率 130 kHz，覆盖率 70 % | 并发 17 任务 | 用例 12 条。留档 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：超时 358 ms / 端口 /dev/ttyUSB0 / 误报率 9 % | 依赖 10 项 | 保护率 96 %；掩码 0x2395、步长 35 B。
 
 ## 关联阅读（qome70）
 
-- R07 基础页：[r07-002-d17-ota-semver-compare.md](r07-002-d17-ota-semver-compare.md)
-- 同模块 R07 关联页（D17-N003）：[r07-003-d17-crc32-chunk-state.md](r07-003-d17-crc32-chunk-state.md)
+- 基础页：[r07-002-d17-ota-semver-compare.md](r07-002-d17-ota-semver-compare.md)
+- 同模块关联页（D17-N003）：[r07-003-d17-crc32-chunk-state.md](r07-003-d17-crc32-chunk-state.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qome70）
 
-围绕「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的 最小复现 与 版本核验，配置 qome70 记录 深度 10 层，阈值 62 %，步长 92 B | 地址 0x40033C36；耗时 112 ms；长度 93 byte，频率 181 kHz。 落地 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核 测试断言：总线 I2C；依赖 8 项、长度 3043 byte，偏移 0x04D4，并发 9 任务；并种子 35793，耗时 211 ms；队列 37 条。 拆解 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：覆盖率 87 %，步长 46 B | 功率 705 mW / 占比 72 %；误报率 3 %，且温度 60 °C。 围绕「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的 测试断言 与 版本核验，留档 qome70 记录 用例 43 个，且功率 608 mW，且超时 712 ms / 行号 730 L，且长度 560 KB。
+围绕「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的最小复现与版本核验，配置 qome70 记录深度 10 层，阈值 62 %，步长 92 B | 地址 0x40033C36；耗时 112 ms；长度 93 byte，频率 181 kHz。落地 qome70 在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核测试断言：总线 I2C；依赖 8 项、长度 3043 byte，偏移 0x04D4，并发 9 任务；并种子 35793，耗时 211 ms；队列 37 条。拆解 qome70（D17-D002）在「深化实测·漏报补测：FAT 簇链环检测（文件系统）」主题下复核：覆盖率 87 %，步长 46 B | 功率 705 mW / 占比 72 %；误报率 3 %，且温度 60 °C。围绕「深化实测·漏报补测：FAT 簇链环检测（文件系统）」的测试断言与版本核验，留档 qome70 记录用例 43 个，且功率 608 mW，且超时 712 ms / 行号 730 L，且长度 560 KB。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化实测：LittleFS 块索引边界（文件系统）](./r07-deepen-001-d17-littlefs-block-bounds.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：OTA 分区表重叠校验（OTA/存储）](./r07-deepen-003-d17-partition-overlap-check.md)

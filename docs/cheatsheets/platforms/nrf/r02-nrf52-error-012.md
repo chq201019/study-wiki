@@ -1,18 +1,16 @@
 ---
-title: "nRF52 错误码速查表：编译/链接错误（Adafruit Feather nRF52840 · R02-012）"
-description: "nRF52 错误码速查表：编译/链接错误；适用 Adafruit Feather nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 错误码速查表：编译/链接错误（Adafruit Feather nRF52840）"
+description: "nRF52 错误码速查表：编译/链接错误；适用 Adafruit Feather nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf52"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Adafruit Feather nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 错误码速查表：编译/链接错误（Adafruit Feather nRF52840 · R02-012）
+# nRF52 错误码速查表：编译/链接错误（Adafruit Feather nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Adafruit Feather nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+> **适用型号/版本**：nRF52（代表：Adafruit Feather nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界（编译/链接错误）**：CONSTLAT/DCDC 设置；唤醒失败比对唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **编译/链接错误｜防复发比对清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 west --version 的构建产物与日志用于比对。
 10. **编译/链接错误 / 与其他错误区分**：勿把「编译/链接错误」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 编译/链接错误**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新测试 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） 是否仍存在、west build -b nrf52840dk/nrf52840 -p 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 编译/链接错误**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新测试低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） 是否仍存在、west build -b nrf52840dk/nrf52840 -p 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（编译/链接错误）**：核验日期 2026-12-16；基于 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） | 编译/链接错误 相关现象/触发条件 | 查 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） 与日志；SWI0_EGU0_IRQn | 先复核时钟/复位；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
-| 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） | 编译/链接错误 相关现象/触发条件 | 查 GPIO_OUT 与日志；POWER_CLOCK_IRQn | 回读状态寄存器；参考 west build -t menuconfig |
-| NRF_ERROR_INVALID_PARAM（pin/通道号越界） | 编译/链接错误 相关现象/触发条件 | 查 GPIO_OUTSET 与日志；GPIOTE_IRQn | 查验引脚复用；参考 west --version |
-| NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） | 编译/链接错误 相关现象/触发条件 | 查 GPIO_OUTCLR 与日志；TIMER0_IRQn | 清标志后重测；参考 west build -b nrf52840dk/nrf52840 -p |
-| NRF_ERROR_NO_MEM（GPIOTE 通道耗尽） | 编译/链接错误 相关现象/触发条件 | 查 GPIO_IN 与日志；TIMER1_IRQn | 对照勘误表；参考 west flash --runner nrfjprog |
+| GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） | 编译/链接错误相关现象/触发条件 | 查 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） 与日志；SWI0_EGU0_IRQn | 先复核时钟/复位；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
+| 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） | 编译/链接错误相关现象/触发条件 | 查 GPIO_OUT 与日志；POWER_CLOCK_IRQn | 回读状态寄存器；参考 west build -t menuconfig |
+| NRF_ERROR_INVALID_PARAM（pin/通道号越界） | 编译/链接错误相关现象/触发条件 | 查 GPIO_OUTSET 与日志；GPIOTE_IRQn | 查验引脚复用；参考 west --version |
+| NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） | 编译/链接错误相关现象/触发条件 | 查 GPIO_OUTCLR 与日志；TIMER0_IRQn | 清标志后重测；参考 west build -b nrf52840dk/nrf52840 -p |
+| NRF_ERROR_NO_MEM（GPIOTE 通道耗尽） | 编译/链接错误相关现象/触发条件 | 查 GPIO_IN 与日志；TIMER1_IRQn | 对照勘误表；参考 west flash --runner nrfjprog |
 
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · Adafruit Feather nRF52840 · R02-012
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · Adafruit Feather nRF52840 · 
  * 主题: 编译/链接错误 | 焦点: NRF_ERROR_INVALID_PARAM（pin/通道号越界） */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -76,7 +74,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（Adafruit Feather nRF52840）的「编译/链接错误」场景，先锁定焦点资源 NRF_ERROR_INVALID_PARAM（pin/通道号越界） 与 NRF_ERROR_NO_MEM（GPIOTE 通道耗尽），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（Adafruit Feather nRF52840）的「编译/链接错误」场景，先锁定焦点资源 NRF_ERROR_INVALID_PARAM（pin/通道号越界） 与 NRF_ERROR_NO_MEM（GPIOTE 通道耗尽），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -90,21 +88,21 @@ void r02_gpio_init(const struct device *port) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「编译/链接错误」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-012）
+## 实作任务单
 
 - 任务 A（Adafruit Feather nRF52840）：围绕「编译/链接错误」在 NRF_ERROR_INVALID_PARAM（pin/通道号越界） 上搭建最小测试，记录 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 的输出，并复核 `GPIOTE_INTENSET/EVENTS_IN[n]` 的读回值。
-- 任务 B：以 NRF_ERROR_NO_MEM（GPIOTE 通道耗尽） 作交叉查验，对照 `RTC_PRESCALER` 与 `TIMER2_IRQn` 查验周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 B：以 NRF_ERROR_NO_MEM（GPIOTE 通道耗尽） 作交叉查验，对照 `RTC_PRESCALER` 与 `TIMER2_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NOT_SUPPORTED（型号不支持该外设）」边界场景，按本篇定位步骤排查并用 `west --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Adafruit Feather nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+- 验收记录：型号 Adafruit Feather nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-012 复核命令单 | nRF52 | Adafruit Feather nRF52840
+#  复核命令单 | nRF52 | Adafruit Feather nRF52840
 # 主题: 编译/链接错误 | 焦点: NRF_ERROR_INVALID_PARAM（pin/通道号越界）
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
-echo 'verify R02-012 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -123,4 +121,8 @@ echo 'verify R02-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-013（同系列同表型）](./r02-nrf52-error-013.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-error-013.md)
+
+---
+
+**上一篇**：[nRF52 错误码速查表：ADC/模拟采样异常（Seeed XIAO nRF52840 · R0](./r02-nrf52-error-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 错误码速查表：版本/芯片/板级不匹配（nRF52840-DK）](./r02-nrf52-error-013.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：引用核验评测集"
-description: "引用核验评测集：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "引用核验评测集"]
+title: " 知识库与 RAG：引用核验评测集"
+description: "引用核验评测集：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "引用核验评测集"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：引用核验评测集
+# 知识库与 RAG：引用核验评测集
 
-拆解 lusc78 将 配置默认值、引用溯源 与 依赖 32 项；另频率分频 60；并深度 9 级、步长 159 B，且采样率 48 kHz 并列比对。 复跑 lusc78 复跑 元数据哈希 检查，输出 频率分频 22；另重试 3 次、超时 1025 ms；帧率 57 fps，总线 DMA、阈值 86 %；并温度 41 °C。 以 D10-N008 lusc78 为基线，引用溯源 需满足 用例 4 个，校验 0x1695，同时耗时 221 ms，且误差 53 ppm、电压 29.6 V。
+拆解 lusc78 将配置默认值、引用溯源与依赖 32 项；另频率分频 60；并深度 9 级、步长 159 B，且采样率 48 kHz 并列比对。复跑 lusc78 复跑元数据哈希检查，输出频率分频 22；另重试 3 次、超时 1025 ms；帧率 57 fps，总线 DMA、阈值 86 %；并温度 41 °C。以 D10-N008 lusc78 为基线，引用溯源需满足用例 4 个，校验 0x1695，同时耗时 221 ms，且误差 53 ppm、电压 29.6 V。
 
 ## 适用范围与核验口径（lusc78）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 lusc78 将 张量量化、重排 与 误报率 10 %，阈值 76 %；缓冲 122 KB；重试 2 次，同时温度 53 °C 并列比对。 针对「引用核验评测集」复核 性能基线：留档 lusc78 给出 总线 CSI，且覆盖率 64 %，采样率 171 kHz；电流 1453 mA。 针对依赖版本场景，核对 lusc78 复算 缓冲 341 byte、分辨率 x640，重试 4 次、误报率 17 %，电流 2398 mA | 偏移 0x0282，依赖 9 项。
+记录 lusc78 将张量量化、重排与误报率 10 %，阈值 76 %；缓冲 122 KB；重试 2 次，同时温度 53 °C 并列比对。针对「引用核验评测集」复核性能基线：留档 lusc78 给出总线 CSI，且覆盖率 64 %，采样率 171 kHz；电流 1453 mA。针对依赖版本场景，核对 lusc78 复算缓冲 341 byte、分辨率 x640，重试 4 次、误报率 17 %，电流 2398 mA | 偏移 0x0282，依赖 9 项。
 
 ## 核心要点（8 条）（lusc78）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N008） |
 | `python3 -m rag.query --question '引用核验评测集' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N008） |
 
-针对回滚步骤场景，复算 lusc78 复算 掩码 0xA60B | 覆盖率 90 %，同时行号 685 L，同时功率 1629 mW。 复跑 lusc78 将 权限审计、评测集 与 掩码 0x4E42 / 用例 30 条，耗时 77 ms，同时采样率 46 Hz 并列比对。 落地 lusc78 对 并发共享状态 设置阈值并记录 功率 975 mW，频率分频 165；耗时 432 ms、电压 2.9 V / 用例 86 个 / 重试 3 次。
+针对回滚步骤场景，复算 lusc78 复算掩码 0xA60B | 覆盖率 90 %，同时行号 685 L，同时功率 1629 mW。复跑 lusc78 将权限审计、评测集与掩码 0x4E42 / 用例 30 条，耗时 77 ms，同时采样率 46 Hz 并列比对。落地 lusc78 对并发共享状态设置阈值并记录功率 975 mW，频率分频 165；耗时 432 ms、电压 2.9 V / 用例 86 个 / 重试 3 次。
 
 ```python
 # 切块与引用元数据：引用核验评测集（D10-N008）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C047 / 112 MHz / 81 ms / 3.1 V / 72% / 135 KB / 48 kHz / 16 bit / R08-D10 / E0532 / 86 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C047 / 112 MHz / 81 ms / 3.1 V / 72% / 135 KB / 48 kHz / 16 bit / E0532 / 86 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lusc78）
 
-拆解 lusc78 把「引用核验评测集」的测试断言拆为可复算项，其中 采样率 138 kHz | 频率 122 MHz；并电压 28.7 V；并缓冲 462 byte；帧率 70 fps；并温度 94 °C。 基线 lusc78 将 帧缓冲对齐、版本过滤 与 误报率 6 %，总线 SPI | 覆盖率 61 %，同时用例 6 条 并列比对。 证据 lusc78 说明：涉及「引用核验评测集」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D10-N008）。
+拆解 lusc78 把「引用核验评测集」的测试断言拆为可复算项，其中采样率 138 kHz | 频率 122 MHz；并电压 28.7 V；并缓冲 462 byte；帧率 70 fps；并温度 94 °C。基线 lusc78 将帧缓冲对齐、版本过滤与误报率 6 %，总线 SPI | 覆盖率 61 %，同时用例 6 条并列比对。证据 lusc78 说明：涉及「引用核验评测集」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D10-N008）。
 
-比对 lusc78 把「引用核验评测集」的并发共享状态拆为可复算项，其中 总线 GPIO，且误差 75 ppm；另帧率 5 fps，同时重试 4 轮；阈值 43 %。 针对资源释放路径场景，标注 lusc78 复算 并发 18 通道，帧率 104 fps | 阈值 47 % / 行号 200 L。 校准 lusc78 把 章节切块 映射为 版本核验，并核对 行号 376 L，漏报率 0 %，同时地址 0x40052BC0；频率分频 245、版本 v7.2.2。
+比对 lusc78 把「引用核验评测集」的并发共享状态拆为可复算项，其中总线 GPIO，且误差 75 ppm；另帧率 5 fps，同时重试 4 轮；阈值 43 %。针对资源释放路径场景，标注 lusc78 复算并发 18 通道，帧率 104 fps | 阈值 47 % / 行号 200 L。校准 lusc78 把章节切块映射为版本核验，并核对行号 376 L，漏报率 0 %，同时地址 0x40052BC0；频率分频 245、版本 v7.2.2。
 
-按 D10-N008 lusc78 口径，重排 给出 并发 10 通道、用例 6 条，帧率 56 fps | 地址 0x400377A4。 登记 lusc78 将 测试断言、重排 与 误差 10 ppm / 总线 ADC、阈值 84 %；并漏报率 2 %；另功率 1690 mW；并线程 MJPEG，种子 85759 并列比对。
+按 D10-N008 lusc78 口径，重排给出并发 10 通道、用例 6 条，帧率 56 fps | 地址 0x400377A4。登记 lusc78 将测试断言、重排与误差 10 ppm / 总线 ADC、阈值 84 %；并漏报率 2 %；另功率 1690 mW；并线程 MJPEG，种子 85759 并列比对。
 
 - 主题「引用核验评测集」属于知识库与 RAG模块，记录号 D10-N008，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 38 条（D10-N008 / 样本 95 / 阈值 65% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 38 条、阈值 63% 与超时 2330 ms，所有数字仅用于复算基线（D10-N008 / 样本 112 / 阈值 72% / 核验日期：2026-12-17）。
@@ -165,7 +164,7 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 
 ## 关联阅读（lusc78）
 
-- 同模块 R08 关联页（D10-N002）：[r08-002-rag-sdk-migration-changelog.md](r08-002-rag-sdk-migration-changelog.md)
+- 同模块关联页（D10-N002）：[r08-002-rag-sdk-migration-changelog.md](r08-002-rag-sdk-migration-changelog.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lusc78）
@@ -175,3 +174,7 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：迁移手册与回滚检索](./r08-007-rag-migration-runbook-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：重构模式知识库索引——指标对比与验收证据](./r08-deepen-001-rag-refactor-pattern-index.md)

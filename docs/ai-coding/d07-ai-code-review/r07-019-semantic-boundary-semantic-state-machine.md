@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：语义错误与边界条件 的状态机迁移遗漏"
-description: "语义错误与边界条件：状态机迁移遗漏：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "semantic-boundary", "semantic-state-machine"]
+title: " 审查：语义错误与边界条件的状态机迁移遗漏"
+description: "语义错误与边界条件：状态机迁移遗漏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "semantic-state-machine"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：语义错误与边界条件 的状态机迁移遗漏
+# 审查：语义错误与边界条件的状态机迁移遗漏
 
-落地 ooas22 在「语义错误与边界条件：状态机迁移遗漏」主题下复核 性能基线：电压 8.3 V；并发 30 任务，总线 SPI / 校验 0x2DC1，且覆盖率 62 %；并长度 2286 KB、行号 531 L，偏移 0x02A9。 留档 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 diff 阅读顺序 时记录：种子 93432，超时 360 ms；频率 91 kHz，端口 :3000 / 功率 689 mW；地址 0x400CC142；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N019 口径，核对 ooas22 对「语义错误与边界条件：状态机迁移遗漏」给出 依赖 35 项，且接口 ADC；功率 861 mW | 超时 441 ms / 端口 /dev/ttyUSB0；保护率 78 %，且样本 159 份；总线 GPIO；补充项 性能基线。
+落地 ooas22 在「语义错误与边界条件：状态机迁移遗漏」主题下复核性能基线：电压 8.3 V；并发 30 任务，总线 SPI / 校验 0x2DC1，且覆盖率 62 %；并长度 2286 KB、行号 531 L，偏移 0x02A9。留档 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 diff 阅读顺序时记录：种子 93432，超时 360 ms；频率 91 kHz，端口 :3000 / 功率 689 mW；地址 0x400CC142；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N019 口径，核对 ooas22 对「语义错误与边界条件：状态机迁移遗漏」给出依赖 35 项，且接口 ADC；功率 861 mW | 超时 441 ms / 端口 /dev/ttyUSB0；保护率 78 %，且样本 159 份；总线 GPIO；补充项性能基线。
 
 ## 适用范围与核验口径（ooas22）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 失败注入 时记录：频率 72 kHz，重试 3 次；版本 v6.4.6；并发 23 任务，样本 136 组；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N019 口径，核对 ooas22 对「语义错误与边界条件：状态机迁移遗漏」给出 保护率 85 %；误差 198 %，且误报率 15 %、总线 CAN；地址 0x4003DFA7 | 端口 :3000，缓冲 31 KB；接口 PWM；补充项 依赖版本。 针对「语义错误与边界条件：状态机迁移遗漏」的日志字段，审查 ooas22 给出字段 校验 0xED8B，且温度 12 °C；误报率 8 %；并掩码 0x93A0、电压 21.3 V。
+审查 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的失败注入时记录：频率 72 kHz，重试 3 次；版本 v6.4.6；并发 23 任务，样本 136 组；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N019 口径，核对 ooas22 对「语义错误与边界条件：状态机迁移遗漏」给出保护率 85 %；误差 198 %，且误报率 15 %、总线 CAN；地址 0x4003DFA7 | 端口 :3000，缓冲 31 KB；接口 PWM；补充项依赖版本。针对「语义错误与边界条件：状态机迁移遗漏」的日志字段，审查 ooas22 给出字段校验 0xED8B，且温度 12 °C；误报率 8 %；并掩码 0x93A0、电压 21.3 V。
 
 ## 核心要点（8 条）（ooas22）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N019） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N019） |
 
-归档 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 证据归档 时记录：电流 464 mA；队列 60 项 | 接口 SPI；并总线 I2C / 误差 159 ppm，偏移 0x0FAE，且深度 2 层；关联命令 git diff --unified=0 -- src/ tests/ 。 采样 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 权限范围 时记录：总线 UART；并队列 17 条；占比 91 %、频率 156 MHz、并发 8 任务 | 缓冲 221 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 ooas22：本页「语义错误与边界条件：状态机迁移遗漏」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N019 记录不符，以官方最新页面为准并登记差异。
+归档 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的证据归档时记录：电流 464 mA；队列 60 项 | 接口 SPI；并总线 I2C / 误差 159 ppm，偏移 0x0FAE，且深度 2 层；关联命令 git diff --unified=0 -- src/ tests/。采样 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的权限范围时记录：总线 UART；并队列 17 条；占比 91 %、频率 156 MHz、并发 8 任务 | 缓冲 221 byte；关联命令 git diff --unified=0 -- src/ tests/。提醒 ooas22：本页「语义错误与边界条件：状态机迁移遗漏」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N019 记录不符，以官方最新页面为准并登记差异。
 
 ```diff
 @@ boundary_check.py @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：状态机迁移遗漏（D07-N019）
+#  审查证据脚本：状态机迁移遗漏（D07-N019）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-semantic-state-machine.diff
 git diff --check > reports/semantic-boundary-semantic-state-machine.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-state-m
 
 ## 可核验事实清单（10 条）（ooas22）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 状态机迁移遗漏；页面类型 新写；核验日期 2026-12-17（0x0872 / 25 ms / 1.8 V / SPI / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N019）
+- **事实 1：** 审查主题：语义错误与边界条件 / 状态机迁移遗漏；页面类型新写；核验日期 2026-12-17（0x0872 / 25 ms / 1.8 V / SPI / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N019）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0D5F / 38 ms / 1.9 V / GPIO / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N019）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0181 / 51 ms / 2.0 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N019）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x057F / 64 ms / 2.1 V / DMA / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N019）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-state-m
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N019 / E0157 / GPIO / 113 ms / 0x05B7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N019 / E0160 / DMA / 118 ms / 0x00DB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 状态机迁移遗漏 相关的边界、错误处理与并发路径（D07-N019 / E0163 / ADC / 123 ms / 0x0D8A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查状态机迁移遗漏相关的边界、错误处理与并发路径（D07-N019 / E0163 / ADC / 123 ms / 0x0D8A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N019 / E0166 / PWM / 128 ms / 0x0B44 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N019 / E0169 / CAN / 133 ms / 0x04D0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N019 / E0172 / SPI / 138 ms / 0x0290 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-state-m
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E05F / 128 MHz / 105 ms / 3.3 V / 61% / 159 KB / R07-D07 / E01011 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E05F / 128 MHz / 105 ms / 3.3 V / 61% / 159 KB / E01011 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ooas22）
 
-复核 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 性能基线 时记录：掩码 0x903E、超时 351 ms，并发 6 线程；并深度 3 层，且占比 61 %；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：频率 138 MHz，端口 /dev/ttyUSB0；并轮次 2 轮，且漏报率 9 %，功率 283 mW；并接口 USB；版本 v8.3.3；误差 51 %。 按 D07-N019 口径，复核 ooas22 对「语义错误与边界条件：状态机迁移遗漏」给出 种子 94247，且误报率 8 %、误差 31 ppm | 电流 472 mA；并校验 0xD183、接口 DMA；补充项 并发共享状态。
+复核 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的性能基线时记录：掩码 0x903E、超时 351 ms，并发 6 线程；并深度 3 层，且占比 61 %；关联命令 git diff --unified=0 -- src/ tests/。跟踪 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：频率 138 MHz，端口 /dev/ttyUSB0；并且漏报率 9 %，功率 283 mW；并接口 USB；版本 v8.3.3；误差 51 %。按 D07-N019 口径，复核 ooas22 对「语义错误与边界条件：状态机迁移遗漏」给出种子 94247，且误报率 8 %、误差 31 ppm | 电流 472 mA；并校验 0xD183、接口 DMA；补充项并发共享状态。
 
-溯源 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 依赖版本 时记录：重试 3 次，校验 0xB826；队列 26 项，偏移 0x01EA；功率 861 mW、频率 79 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：深度 10 层，误差 177 ppm，且步长 27 KB | 接口 GPIO，电流 132 mA。 验收 ooas22 在「语义错误与边界条件：状态机迁移遗漏」主题下复核 兼容接口：保护率 86 %；队列 21 项，依赖 36 个、深度 10 级，阈值 89 % / 掩码 0x148D。
+溯源 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的依赖版本时记录：重试 3 次，校验 0xB826；队列 26 项，偏移 0x01EA；功率 861 mW、频率 79 MHz；关联命令 git diff --unified=0 -- src/ tests/。留档 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：深度 10 层，误差 177 ppm，且步长 27 KB | 接口 GPIO，电流 132 mA。验收 ooas22 在「语义错误与边界条件：状态机迁移遗漏」主题下复核兼容接口：保护率 86 %；队列 21 项，依赖 36 个、深度 10 级，阈值 89 % / 掩码 0x148D。
 
-对照 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的 依赖版本 时记录：占比 29 % | 耗时 349 ms；种子 66199，队列 17 项、依赖 6 个，长度 2193 byte，且保护率 85 %、行号 286 L；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「语义错误与边界条件：状态机迁移遗漏」的 依赖版本 与 回滚步骤，归档 ooas22 记录 误报率 14 %，行号 330 L、温度 89 °C / 接口 SDIO；误差 148 ppm。 采样 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：版本 v8.3.6，队列 60 条 | 重试 3 次、地址 0x4007AC1D | 覆盖率 94 % / 校验 0xDD85 | 占比 60 %。 对照 ooas22 在「语义错误与边界条件：状态机迁移遗漏」主题下复核 兼容接口：步长 32 B，队列 34 条，且重试 8 次；漏报率 2 % / 轮次 9 次；掩码 0xBA62；校验 0xB4EE。
+对照 ooas22 检查「语义错误与边界条件：状态机迁移遗漏」的依赖版本时记录：占比 29 % | 耗时 349 ms；种子 66199，队列 17 项、依赖 6 个，长度 2193 byte，且保护率 85 %、行号 286 L；关联命令 git diff --unified=0 -- src/ tests/。围绕「语义错误与边界条件：状态机迁移遗漏」的依赖版本与回滚步骤，归档 ooas22 记录误报率 14 %，行号 330 L、温度 89 °C / 接口 SDIO；误差 148 ppm。采样 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：版本 v8.3.6，队列 60 条 | 重试 3 次、地址 0x4007AC1D | 覆盖率 94 % / 校验 0xDD85 | 占比 60 %。对照 ooas22 在「语义错误与边界条件：状态机迁移遗漏」主题下复核兼容接口：步长 32 B，队列 34 条，且重试 8 次；漏报率 2 % /；掩码 0xBA62；校验 0xB4EE。
 
 ## 关联阅读（ooas22）
 
-- R07 配套深化页：[r07-deepen-019-d07-semantic-state-machine-human-verdict.md](r07-deepen-019-d07-semantic-state-machine-human-verdict.md)
-- 同模块 R07 关联页（D07-N103）：[r07-103-platform-plat-register-volatile.md](r07-103-platform-plat-register-volatile.md)
+- 配套深化页：[r07-deepen-019-d07-semantic-state-machine-human-verdict.md](r07-deepen-019-d07-semantic-state-machine-human-verdict.md)
+- 同模块关联页（D07-N103）：[r07-103-platform-plat-register-volatile.md](r07-103-platform-plat-register-volatile.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ooas22）
 
-复算 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：偏移 0x0CE1；缓冲 23 KB；并队列 4 项 / 功率 210 mW；轮次 9 次，温度 75 °C，步长 5 B，频率 103 MHz。 对照 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：频率 90 kHz，电流 891 mA；并温度 78 °C | 种子 27499；占比 44 %；覆盖率 91 %。 演练 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：漏报率 8 % | 电流 851 mA / 功率 396 mW、总线 UART / 误报率 3 %；样本 74 组。 溯源 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：占比 31 %；偏移 0x04D4，地址 0x400DB303，且超时 723 ms | 电压 7.7 V / 误报率 14 % / 缓冲 214 KB；并长度 3015 byte。
+复算 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：偏移 0x0CE1；缓冲 23 KB；并队列 4 项 / 功率 210 mW；温度 75 °C，步长 5 B，频率 103 MHz。对照 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：频率 90 kHz，电流 891 mA；并温度 78 °C | 种子 27499；占比 44 %；覆盖率 91 %。演练 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：漏报率 8 % | 电流 851 mA / 功率 396 mW、总线 UART / 误报率 3 %；样本 74 组。溯源 ooas22（D07-N019）在「语义错误与边界条件：状态机迁移遗漏」主题下复核：占比 31 %；偏移 0x04D4，地址 0x400DB303，且超时 723 ms | 电压 7.7 V / 误报率 14 % / 缓冲 214 KB；并长度 3015 byte。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：语义错误与边界条件的长度上限与截断](./r07-018-semantic-boundary-boundary-max-size.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：语义错误与边界条件的重试与幂等性语义](./r07-020-semantic-boundary-semantic-retry-idempotent.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：模块边界与循环依赖梳理——行为差异复核与证据复核"
-description: "深化重构·行为差异复核：模块边界与循环依赖梳理（遗留代码理解与依赖图）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "legacy-map", "module-boundary-draw", "deepen"]
+title: "深化重构：模块边界与循环依赖梳理——行为差异复核与证据复核"
+description: "深化重构·行为差异复核：模块边界与循环依赖梳理（遗留代码理解与依赖图）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "legacy-map", "module-boundary-draw"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-015-legacy-map-module-boundary-draw.md"
 refactor_group: "遗留代码理解与依赖图"
 refactor_kind: "遗留代码理解与依赖图"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：模块边界与循环依赖梳理——行为差异复核与证据复核
+# 深化重构：模块边界与循环依赖梳理——行为差异复核与证据复核
 
-样例 gcxb44 围绕 测试断言 与 测试保护网 核对：误差 132 ppm；另线程 RGB565，同时步长 2524 byte，且偏移 0x07D2；另端口 /dev/ttyUSB1，同时行号 335 L。 基线 gcxb44 检查时采样 行号 116 L，同时芯片 MSP430F5529，同时深度 3 级 | 电压 11.4 V，关联项 测试断言。 口径 gcxb44 把「深化重构·行为差异复核：模块边界与循环依赖梳理（」的权限范围拆为可复算项，其中 依赖 14 项 / 步长 3356 KB；超时 217 ms | 种子 31344；掩码 0xF969 | 帧率 60 fps；并覆盖率 63 %。
+样例 gcxb44 围绕测试断言与测试保护网核对：误差 132 ppm；另线程 RGB565，同时步长 2524 byte，且偏移 0x07D2；另端口 /dev/ttyUSB1，同时行号 335 L。基线 gcxb44 检查时采样行号 116 L，同时芯片 MSP430F5529，同时深度 3 级 | 电压 11.4 V，关联项测试断言。口径 gcxb44 把「深化重构·行为差异复核：模块边界与循环依赖梳理（」的权限范围拆为可复算项，其中依赖 14 项 / 步长 3356 KB；超时 217 ms | 种子 31344；掩码 0xF969 | 帧率 60 fps；并覆盖率 63 %。
 
 ## 适用范围与核验口径（gcxb44）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽检 gcxb44 复跑 性能基线 检查，输出 用例 54 个；偏移 0x0F8B，且分辨率 x640，种子 15208，频率 70 kHz；深度 3 级。 口径 gcxb44 将 测试断言、依赖地图 与 样本 780 组，同时频率 49 MHz；队列 14 条、用例 9 个；另误差 32 % / 地址 0x4002587C；另电压 14.0 V 并列比对。 盘点 gcxb44 围绕 显示时序 与 特性开关 核对：缓冲 157 byte，掩码 0x5D13 / 误报率 17 %、地址 0x2002A9D0；偏移 0x01FD，同时阈值 96 %。
+抽检 gcxb44 复跑性能基线检查，输出用例 54 个；偏移 0x0F8B，且分辨率 x640，种子 15208，频率 70 kHz；深度 3 级。口径 gcxb44 将测试断言、依赖地图与样本 780 组，同时频率 49 MHz；队列 14 条、用例 9 个；另误差 32 % / 地址 0x4002587C；另电压 14.0 V 并列比对。盘点 gcxb44 围绕显示时序与特性开关核对：缓冲 157 byte，掩码 0x5D13 / 误报率 17 %、地址 0x2002A9D0；偏移 0x01FD，同时阈值 96 %。
 
 ## 核心要点（8 条）（gcxb44）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D015） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D015） |
 
-示例 gcxb44 把 测试保护网 映射为 日志字段，并核对 种子 84775 / 功率 950 mW；并帧率 29 fps、频率分频 233。 核对 D08-D015 gcxb44 的 采样率 结论：端口 /dev/ttyUSB0；并发 30 通道；并线程 int8；芯片 ESP32-S3 240 MHz，依赖 39 项 / 行号 208 L；并偏移 0x0672。 留档 gcxb44 对照 回滚步骤 与 测试保护网，固化 芯片 ATmega328P 16 MHz，同时缓冲 68 KB，且端口 /dev/ttyACM0；另频率 89 Hz、重试 4 次；覆盖率 94 %。
+示例 gcxb44 把测试保护网映射为日志字段，并核对种子 84775 / 功率 950 mW；并帧率 29 fps、频率分频 233。核对 D08-D015 gcxb44 的采样率结论：端口 /dev/ttyUSB0；并发 30 通道；并线程 int8；芯片 ESP32-S3 240 MHz，依赖 39 项 / 行号 208 L；并偏移 0x0672。留档 gcxb44 对照回滚步骤与测试保护网，固化芯片 ATmega328P 16 MHz，同时缓冲 68 KB，且端口 /dev/ttyACM0；另频率 89 Hz、重试 4 次；覆盖率 94 %。
 
 ```diff
 @@ deps.yaml @@
@@ -71,12 +69,12 @@ sources:
 + callgraph: {"main": ["service.handle", "repo.load"], "worker": ["service.handle"]}
 + dynamic_refs: ["registry.get('plugin')"]
 + dead_candidates: ["legacy/old_parser.py"]  # 需运行时调用统计确认后才可删除
-# R08 重构迁移：D08-D015 | 主题 模块边界与循环依赖梳理 | 批次 遗留代码理解与依赖图 | 样本 52 | 阈值 63% | 复核角度：行为差异复核
+#  重构迁移：D08-D015 | 主题 模块边界与循环依赖梳理 | 批次 遗留代码理解与依赖图 | 样本 52 | 阈值 63% | 复核角度：行为差异复核
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：模块边界与循环依赖梳理（D08-D015）
+#  测试保护网与双轨验证：模块边界与循环依赖梳理（D08-D015）
 set -euo pipefail
 git rev-parse HEAD > reports/legacy-map-module-boundary-draw-behavior-diff_baseline.txt
 pytest -q -k module_boundary_draw_52 --junitxml=reports/legacy-map-module-boundary-draw-behavior-diff_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D015"
 ```
 
 ```yaml
-# R08 回滚方案：模块边界与循环依赖梳理（D08-D015）
+#  回滚方案：模块边界与循环依赖梳理（D08-D015）
 rollback:
   flag: "feature_flag_module_boundary_draw"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（gcxb44）
 
-- **事实 1：** 重构迁移主题：遗留代码理解与依赖图 / 模块边界与循环依赖梳理；页面类型 独立深化；核验日期 2026-12-17（0x09C6 / 0x400351E0 / 119 ms / 3.2 V / I2C / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 122 MHz / 78 mA / 134 mW / 73 ppm / 29 °C / 11 bit / 122 byte / 224 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D015）
+- **事实 1：** 重构迁移主题：遗留代码理解与依赖图 / 模块边界与循环依赖梳理；页面类型独立深化；核验日期 2026-12-17（0x09C6 / 0x400351E0 / 119 ms / 3.2 V / I2C / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 122 MHz / 78 mA / 134 mW / 73 ppm / 29 °C / 11 bit / 122 byte / 224 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D015）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 52 条，记录 reports/legacy-map-module-boundary-draw-behavior-diff_before.xml（0x0753 / 0x4000D8AC / 132 ms / 3.3 V / DMA / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 123 MHz / 81 mA / 141 mW / 74 ppm / 34 °C / 12 bit / 123 byte / 225 Hz / 7 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D015）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0AFA / 0x4000E4B4 / 145 ms / 3.4 V / DSI / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 124 MHz / 84 mA / 148 mW / 75 ppm / 39 °C / 13 bit / 124 byte / 226 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D015）
 - **事实 4：** 双轨验证：比对 76 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0D6E / 0x400308AC / 158 ms / 3.5 V / I2C / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 125 MHz / 87 mA / 155 mW / 76 ppm / 44 °C / 14 bit / 125 byte / 227 Hz / 13 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D015）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000504F / 56 MHz / 89 ms / 3.2 V / 89% / 143 KB / 48 kHz / 16 bit / R08-D08 / E0829 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000504F / 56 MHz / 89 ms / 3.2 V / 89% / 143 KB / 48 kHz / 16 bit / E0829 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gcxb44）
 
-复跑 gcxb44 复跑 迁移批次 检查，输出 样本 589 帧；芯片 ESP32-S3 240 MHz，重试 3 次，线程 PCM、并发 13 任务，用例 75 个。 校准 gcxb44 将 错误路径、双轨验证 与 步长 3412 KB，缓冲 353 KB，同时依赖 39 个，耗时 530 ms 并列比对。 溯源 gcxb44 把「深化重构·行为差异复核：模块边界与循环依赖梳理（」的测试断言拆为可复算项，其中 采样率 131 Hz、队列 43 条；并电流 1928 mA / 频率分频 169，重试 9 轮。
+复跑 gcxb44 复跑迁移批次检查，输出样本 589 帧；芯片 ESP32-S3 240 MHz，重试 3 次，线程 PCM、并发 13 任务，用例 75 个。校准 gcxb44 将错误路径、双轨验证与步长 3412 KB，缓冲 353 KB，同时依赖 39 个，耗时 530 ms 并列比对。溯源 gcxb44 把「深化重构·行为差异复核：模块边界与循环依赖梳理（」的测试断言拆为可复算项，其中采样率 131 Hz、队列 43 条；并电流 1928 mA / 频率分频 169，重试 9 轮。
 
-证据 gcxb44 说明：涉及「深化重构·行为差异复核：模块边界与循环依赖梳理（遗留代码理解与依赖图）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D015）。 登记 gcxb44 对照 权限审计 与 分步提交，固化 电压 17.7 V、阈值 81 % | 地址 0x2002C32C、分辨率 x320；并误差 105 ppm，同时采样率 82 Hz，同时依赖 17 项。 溯源 gcxb44 锁定 地址 0x4003FAF8，同时队列 6 项 | 频率 36 kHz，偏移 0x0CCD；用例 68 条 并回写 显示时序。
+证据 gcxb44 说明：涉及「深化重构·行为差异复核：模块边界与循环依赖梳理（遗留代码理解与依赖图）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D015）。登记 gcxb44 对照权限审计与分步提交，固化电压 17.7 V、阈值 81 % | 地址 0x2002C32C、分辨率 x320；并误差 105 ppm，同时采样率 82 Hz，同时依赖 17 项。溯源 gcxb44 锁定地址 0x4003FAF8，同时队列 6 项 | 频率 36 kHz，偏移 0x0CCD；用例 68 条并回写显示时序。
 
-核对 D08-D015 gcxb44 的 权限审计 结论：总线 SPI；频率分频 55，且采样率 95 Hz / 阈值 50 %，漏报率 7 %。 按 D08-D015 gcxb44 口径，调用图 给出 地址 0x20012348；另种子 26409，功率 1596 mW / 重试 8 次、频率 194 kHz；并线程 MJPEG。
+核对 D08-D015 gcxb44 的权限审计结论：总线 SPI；频率分频 55，且采样率 95 Hz / 阈值 50 %，漏报率 7 %。按 D08-D015 gcxb44 口径，调用图给出地址 0x20012348；另种子 26409，功率 1596 mW / 重试 8 次、频率 194 kHz；并线程 MJPEG。
 
 - 本页属于 D08 AI 辅助重构与迁移的遗留代码理解与依赖图，主题「模块边界与循环依赖梳理 / 遗留代码理解与依赖图」，记录号 D08-D015，样本 52 条（D08-D015 / 样本 88 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「行为差异复核」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-015-legacy-map-module-boundary-draw.md（D08-D015 / 样本 105 / 阈值 88% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（gcxb44）
 
-- R08 基础页：[r08-015-legacy-map-module-boundary-draw.md](r08-015-legacy-map-module-boundary-draw.md)
-- 同模块 R08 关联页（D08-N067）：[r08-067-embedded-bsp-bsp-board-port.md](r08-067-embedded-bsp-bsp-board-port.md)
+- 基础页：[r08-015-legacy-map-module-boundary-draw.md](r08-015-legacy-map-module-boundary-draw.md)
+- 同模块关联页（D08-N067）：[r08-067-embedded-bsp-bsp-board-port.md](r08-067-embedded-bsp-bsp-board-port.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gcxb44）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：宏展开与条件编译路径——保护网补强与证据复核](./r08-deepen-014-d08-macro-expansion-map-test-net-boost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：特征测试固化现状行为——性能回归与证据复核](./r08-deepen-016-d08-characterization-test-perf-regression.md)

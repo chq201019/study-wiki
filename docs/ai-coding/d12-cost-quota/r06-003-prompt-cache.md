@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：提示缓存复用"
-description: "提示缓存复用：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "prompt"]
+description: "提示缓存复用：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "prompt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：提示缓存复用
 
-基线 ypfi50：步长 41 KB，样本 59 组，频率 279 kHz，重试 7 轮，时钟 215 MHz。 验收 ypfi50：功率 875 mW；重试 3 轮；温度 68 °C；电流 726 mA；样本 86 份；主题 提示缓存复用。 归档 ypfi50：时钟 225 MHz，掩码 0x7AD9，重试 3 次，偏移 0x0666。
+基线 ypfi50：步长 41 KB，样本 59 组，频率 279 kHz，重试 7 轮，时钟 215 MHz。验收 ypfi50：功率 875 mW；重试 3 轮；温度 68 °C；电流 726 mA；样本 86 份；主题提示缓存复用。归档 ypfi50：时钟 225 MHz，掩码 0x7AD9，重试 3 次，偏移 0x0666。
 
 ## 适用范围与核验口径（romkfz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ypfi50：电流 484 mA；阈值 64 %；时钟 117 MHz；样本 16 组；频率 190 kHz。 复核 ypfi50：功率 680 mW、重试 7 轮、温度 52 °C、电流 718 mA、步长 16 KB。 复核 ypfi50：阈值 70 %；掩码 0x7AD9；功率 395 mW；超时 312 ms；频率 126 kHz；偏移 0x1514。
+核对 ypfi50：电流 484 mA；阈值 64 %；时钟 117 MHz；样本 16 组；频率 190 kHz。复核 ypfi50：功率 680 mW、重试 7 轮、温度 52 °C、电流 718 mA、步长 16 KB。复核 ypfi50：阈值 70 %；掩码 0x7AD9；功率 395 mW；超时 312 ms；频率 126 kHz；偏移 0x1514。
 
 ## 核心要点（8 条）（romkfz）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-003） |
 | `python3 -m cost.budget --project prompt-cache --limit 22` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-003） |
 
-归档 ypfi50：总线 CAN；重试 1 次；步长 35 KB；频率 253 kHz；超时 495 ms。 跟踪 ypfi50：电压 1.9 V，频率 26 kHz，温度 71 °C，接口 UART，样本 32 组。 跟踪 ypfi50：总线 SPI；掩码 0x7AD9；功率 425 mW；电压 2.6 V。
+归档 ypfi50：总线 CAN；重试 1 次；步长 35 KB；频率 253 kHz；超时 495 ms。跟踪 ypfi50：电压 1.9 V，频率 26 kHz，温度 71 °C，接口 UART，样本 32 组。跟踪 ypfi50：总线 SPI；掩码 0x7AD9；功率 425 mW；电压 2.6 V。
 
 ```python
 # 主题：提示缓存复用（D12-new-003）
@@ -141,27 +140,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B01B / 104 MHz / 37 ms / 3.4 V / 61% / 91 KB / R06-D12 / E0626 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B01B / 104 MHz / 37 ms / 3.4 V / 61% / 91 KB / E0626 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（romkfz）
 
-口径 ypfi50：重试 2 轮、步长 7 B、掩码 0x8A22、电压 2.0 V、样本 55 组。 口径 ypfi50：时钟 204 MHz；电流 765 mA；步长 7 KB；功率 195 mW；接口 CAN。 验收 ypfi50：校验 0xD017，温度 72 °C，偏移 0xA88E，重试 8 轮，电压 2.0 V，接口 SPI；命令 python3 -m token.budget --input 12000 --output 150。
+口径 ypfi50：重试 2 轮、步长 7 B、掩码 0x8A22、电压 2.0 V、样本 55 组。口径 ypfi50：时钟 204 MHz；电流 765 mA；步长 7 KB；功率 195 mW；接口 CAN。验收 ypfi50：校验 0xD017，温度 72 °C，偏移 0xA88E，重试 8 轮，电压 2.0 V，接口 SPI；命令 python3 -m token.budget --input 12000 --output 150。
 
-配置 ypfi50：电流 414 mA；偏移 0x32C0；掩码 0x8A22；接口 PWM；重试 4 次。 归档 ypfi50：电流 48 mA、校验 0x5850、阈值 93 %、时钟 106 MHz。 验收 ypfi50：电压 3.2 V；功率 457 mW；接口 CAN；时钟 149 MHz；掩码 0x39B1。
+配置 ypfi50：电流 414 mA；偏移 0x32C0；掩码 0x8A22；接口 PWM；重试 4 次。归档 ypfi50：电流 48 mA、校验 0x5850、阈值 93 %、时钟 106 MHz。验收 ypfi50：电压 3.2 V；功率 457 mW；接口 CAN；时钟 149 MHz；掩码 0x39B1。
 
-归档 ypfi50：电压 3.1 V，超时 196 ms，电流 99 mA，步长 57 B，阈值 82 %，总线 CAN。 跟踪 ypfi50：重试 7 轮；电压 1.8 V；样本 69 份；超时 53 ms。 示例 ypfi50：步长 14 B、校验 0x5850、功率 627 mW、频率 468 kHz、超时 323 ms、接口 I2C。 核对 ypfi50：校验 0xD017，掩码 0x7AD9，接口 DMA，频率 763 kHz，偏移 0xD150。 记录 ypfi50：时钟 125 MHz；总线 CAN；阈值 63 %；频率 504 kHz；超时 348 ms；校验 0xCE81。
+归档 ypfi50：电压 3.1 V，超时 196 ms，电流 99 mA，步长 57 B，阈值 82 %，总线 CAN。跟踪 ypfi50：重试 7 轮；电压 1.8 V；样本 69 份；超时 53 ms。示例 ypfi50：步长 14 B、校验 0x5850、功率 627 mW、频率 468 kHz、超时 323 ms、接口 I2C。核对 ypfi50：校验 0xD017，掩码 0x7AD9，接口 DMA，频率 763 kHz，偏移 0xD150。记录 ypfi50：时钟 125 MHz；总线 CAN；阈值 63 %；频率 504 kHz；超时 348 ms；校验 0xCE81。
 
 ## 关联阅读（romkfz）
 
-- R06 配套深化页：[r06-deepen-003-prompt-cache.md](r06-deepen-003-prompt-cache.md)
-- 同模块 R06 关联页（D12-new-002）：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
+- 配套深化页：[r06-deepen-003-prompt-cache.md](r06-deepen-003-prompt-cache.md)
+- 同模块关联页（D12-new-002）：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（romkfz）
 
-样例 ypfi50：电流 700 mA；功率 714 mW；频率 37 kHz；偏移 0x0666。 示例 ypfi50：电压 2.5 V，掩码 0x7AD9，电流 783 mA，频率 553 kHz，温度 81 °C，接口 SPI。 样例 ypfi50：接口 DMA；电压 2.7 V；总线 ADC；掩码 0x9DBB；阈值 59 %。 口径 ypfi50：时钟 71 MHz，温度 62 °C，超时 148 ms，功率 88 mW，掩码 0x39B1，样本 25 份。 提醒 ypfi50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示缓存复用」记录不符以官方最新页面为准。 核对 ypfi50：记录 D12-new-003 的主题为「提示缓存复用」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+样例 ypfi50：电流 700 mA；功率 714 mW；频率 37 kHz；偏移 0x0666。示例 ypfi50：电压 2.5 V，掩码 0x7AD9，电流 783 mA，频率 553 kHz，温度 81 °C，接口 SPI。样例 ypfi50：接口 DMA；电压 2.7 V；总线 ADC；掩码 0x9DBB；阈值 59 %。口径 ypfi50：时钟 71 MHz，温度 62 °C，超时 148 ms，功率 88 mW，掩码 0x39B1，样本 25 份。提醒 ypfi50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示缓存复用」记录不符以官方最新页面为准。核对 ypfi50：记录 D12-new-003 的主题为「提示缓存复用」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：长日志压缩预算](./r06-002-log-compression-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：批量测试生成编排](./r06-004-batch-test-gen.md)

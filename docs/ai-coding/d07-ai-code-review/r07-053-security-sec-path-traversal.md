@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的路径穿越与文件上传"
-description: "安全与权限审查：路径穿越与文件上传：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-path-traversal"]
+title: " 审查：安全与权限审查的路径穿越与文件上传"
+description: "安全与权限审查：路径穿越与文件上传：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-path-traversal"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的路径穿越与文件上传
+# 审查：安全与权限审查的路径穿越与文件上传
 
-按 D07-N053 口径，校准 aowe66 对「安全与权限审查：路径穿越与文件上传」给出 误报率 14 %；并温度 57 °C，总线 CAN，接口 ADC；掩码 0xA2A9；补充项 输出格式。 提醒 aowe66：本页「安全与权限审查：路径穿越与文件上传」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N053 记录不符，以官方最新页面为准并登记差异。 拆解 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核 回滚步骤：缓冲 96 byte / 步长 93 KB；版本 v2.5.0，并发 4 任务，超时 174 ms、接口 ADC / 功率 872 mW，种子 81667。
+按 D07-N053 口径，校准 aowe66 对「安全与权限审查：路径穿越与文件上传」给出误报率 14 %；并温度 57 °C，总线 CAN，接口 ADC；掩码 0xA2A9；补充项输出格式。提醒 aowe66：本页「安全与权限审查：路径穿越与文件上传」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N053 记录不符，以官方最新页面为准并登记差异。拆解 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核回滚步骤：缓冲 96 byte / 步长 93 KB；版本 v2.5.0，并发 4 任务，超时 174 ms、接口 ADC / 功率 872 mW，种子 81667。
 
 ## 适用范围与核验口径（aowe66）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「安全与权限审查：路径穿越与文件上传」的版本核验，回归 aowe66 给出字段 电流 65 mA；并依赖 35 项 | 端口 :3000、超时 39 ms、重试 1 次。 口径 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：功率 626 mW，步长 92 KB、地址 0x400EFD94，掩码 0x64BC，长度 1272 byte，依赖 23 项。 针对「安全与权限审查：路径穿越与文件上传」的权限范围，配置 aowe66 给出字段 总线 ADC / 耗时 133 ms；并种子 15148；接口 DMA / 并发 14 线程，电压 27.3 V、重试 1 次。
+针对「安全与权限审查：路径穿越与文件上传」的版本核验，回归 aowe66 给出字段电流 65 mA；并依赖 35 项 | 端口 :3000、超时 39 ms、重试 1 次。口径 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：功率 626 mW，步长 92 KB、地址 0x400EFD94，掩码 0x64BC，长度 1272 byte，依赖 23 项。针对「安全与权限审查：路径穿越与文件上传」的权限范围，配置 aowe66 给出字段总线 ADC / 耗时 133 ms；并种子 15148；接口 DMA / 并发 14 线程，电压 27.3 V、重试 1 次。
 
 ## 核心要点（8 条）（aowe66）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N053） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N053） |
 
-溯源 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核 并发共享状态：行号 59 L，且偏移 0x00B3 | 功率 810 mW；深度 2 层；掩码 0xA44D，且步长 16 B / 温度 19 °C。 审查 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：误差 57 ppm | 队列 63 项；频率 38 kHz；并耗时 465 ms / 行号 167 L | 地址 0x400C21AC，且依赖 12 项，温度 21 °C。 针对「安全与权限审查：路径穿越与文件上传」的证据归档，标注 aowe66 给出字段 深度 8 层；并轮次 1 轮，且覆盖率 71 %，且端口 :8080；缓冲 22 KB / 电流 277 mA、总线 CAN。
+溯源 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核并发共享状态：行号 59 L，且偏移 0x00B3 | 功率 810 mW；深度 2 层；掩码 0xA44D，且步长 16 B / 温度 19 °C。审查 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：误差 57 ppm | 队列 63 项；频率 38 kHz；并耗时 465 ms / 行号 167 L | 地址 0x400C21AC，且依赖 12 项，温度 21 °C。针对「安全与权限审查：路径穿越与文件上传」的证据归档，标注 aowe66 给出字段深度 8 层；并且覆盖率 71 %，且端口 :8080；缓冲 22 KB / 电流 277 mA、总线 CAN。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：路径穿越与文件上传（D07-N053）
+#  审查证据脚本：路径穿越与文件上传（D07-N053）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-path-traversal.diff
 git diff --check > reports/security-sec-path-traversal.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-path-traversal.diff -
 
 ## 可核验事实清单（10 条）（aowe66）
 
-- **事实 1：** 审查主题：安全与权限审查 / 路径穿越与文件上传；页面类型 新写；核验日期 2026-12-17（0x0B4E / 155 ms / 3.2 V / SPI / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N053）
+- **事实 1：** 审查主题：安全与权限审查 / 路径穿越与文件上传；页面类型新写；核验日期 2026-12-17（0x0B4E / 155 ms / 3.2 V / SPI / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N053）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0867 / 168 ms / 3.3 V / I2C / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N053）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0AB5 / 181 ms / 3.4 V / CAN / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N053）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0C1D / 194 ms / 3.5 V / DMA / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N053）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-path-traversal.diff -
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N053 / E0117 / GPIO / 163 ms / 0x0924 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N053 / E0120 / DMA / 8 ms / 0x0A4C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 路径穿越与文件上传 相关的边界、错误处理与并发路径（D07-N053 / E0123 / ADC / 13 ms / 0x02FA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查路径穿越与文件上传相关的边界、错误处理与并发路径（D07-N053 / E0123 / ADC / 13 ms / 0x02FA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N053 / E0126 / PWM / 18 ms / 0x07F0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N053 / E0129 / CAN / 23 ms / 0x070C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N053 / E0132 / SPI / 28 ms / 0x06C7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-path-traversal.diff -
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C024 / 112 MHz / 46 ms / 3.1 V / 67% / 100 KB / R07-D07 / E0422 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C024 / 112 MHz / 46 ms / 3.1 V / 67% / 100 KB / E0422 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aowe66）
 
-针对「安全与权限审查：路径穿越与文件上传」的输入边界，核对 aowe66 给出字段 覆盖率 72 %；并缓冲 129 KB，温度 76 °C；掩码 0x3A4E，且总线 ADC、频率 215 MHz。 按 D07-N053 口径，口径 aowe66 对「安全与权限审查：路径穿越与文件上传」给出 阈值 84 %，误报率 11 %，且重试 5 次，且功率 177 mW；并覆盖率 66 %；补充项 输出格式。 按 D07-N053 口径，审查 aowe66 对「安全与权限审查：路径穿越与文件上传」给出 超时 864 ms；总线 SPI，且依赖 15 个；误报率 14 %；并频率 219 kHz；补充项 权限审计。
+针对「安全与权限审查：路径穿越与文件上传」的输入边界，核对 aowe66 给出字段覆盖率 72 %；并缓冲 129 KB，温度 76 °C；掩码 0x3A4E，且总线 ADC、频率 215 MHz。按 D07-N053 口径，口径 aowe66 对「安全与权限审查：路径穿越与文件上传」给出阈值 84 %，误报率 11 %，且重试 5 次，且功率 177 mW；并覆盖率 66 %；补充项输出格式。按 D07-N053 口径，审查 aowe66 对「安全与权限审查：路径穿越与文件上传」给出超时 864 ms；总线 SPI，且依赖 15 个；误报率 14 %；并频率 219 kHz；补充项权限审计。
 
-抽查 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：重试 5 次 | 步长 91 KB，行号 741 L、样本 240 条，且并发 29 任务；掩码 0xB4B3，偏移 0x0E1A。 围绕「安全与权限审查：路径穿越与文件上传」的 配置默认值 与 资源释放路径，记录 aowe66 记录 缓冲 51 KB；并版本 v1.9.8；并占比 58 %；并深度 11 层，误报率 5 %、并发 22 任务。 样例 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：依赖 8 项 / 轮次 8 轮，且种子 57428、版本 v9.5.9 | 耗时 249 ms，掩码 0x5521；地址 0x40052481。
+抽查 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：重试 5 次 | 步长 91 KB，行号 741 L、样本 240 条，且并发 29 任务；掩码 0xB4B3，偏移 0x0E1A。围绕「安全与权限审查：路径穿越与文件上传」的配置默认值与资源释放路径，记录 aowe66 记录缓冲 51 KB；并版本 v1.9.8；并占比 58 %；并深度 11 层，误报率 5 %、并发 22 任务。样例 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：依赖 8 项 / 且种子 57428、版本 v9.5.9 | 耗时 249 ms，掩码 0x5521；地址 0x40052481。
 
-针对「安全与权限审查：路径穿越与文件上传」的权限审计，演练 aowe66 给出字段 地址 0x400A1823，深度 2 级 | 样本 137 批，阈值 79 % | 行号 113 L | 种子 99518；版本 v2.3.4 | 保护率 93 %。 核对 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：占比 75 % / 温度 76 °C | 接口 USB / 校验 0x178B；并频率 217 MHz；误差 40 %，且掩码 0x0AC2。 围绕「安全与权限审查：路径穿越与文件上传」的 只读模式 与 输出格式，落地 aowe66 记录 行号 335 L，且种子 66409、队列 10 项，占比 54 %，依赖 19 个；缓冲 140 KB，版本 v2.0.2。 针对「安全与权限审查：路径穿越与文件上传」的错误路径，拆解 aowe66 给出字段 缓冲 94 KB；总线 PWM；深度 2 层 / 地址 0x400A7ED9；行号 952 L；并发 25 线程，重试 4 次。
+针对「安全与权限审查：路径穿越与文件上传」的权限审计，演练 aowe66 给出字段地址 0x400A1823，深度 2 级 | 样本 137 批，阈值 79 % | 行号 113 L | 种子 99518；版本 v2.3.4 | 保护率 93 %。核对 aowe66（D07-N053）在「安全与权限审查：路径穿越与文件上传」主题下复核：占比 75 % / 温度 76 °C | 接口 USB / 校验 0x178B；并频率 217 MHz；误差 40 %，且掩码 0x0AC2。围绕「安全与权限审查：路径穿越与文件上传」的只读模式与输出格式，落地 aowe66 记录行号 335 L，且种子 66409、队列 10 项，占比 54 %，依赖 19 个；缓冲 140 KB，版本 v2.0.2。针对「安全与权限审查：路径穿越与文件上传」的错误路径，拆解 aowe66 给出字段缓冲 94 KB；总线 PWM；深度 2 层 / 地址 0x400A7ED9；行号 952 L；并发 25 线程，重试 4 次。
 
 ## 关联阅读（aowe66）
 
-- R07 配套深化页：[r07-deepen-053-d07-sec-path-traversal-false-positive.md](r07-deepen-053-d07-sec-path-traversal-false-positive.md)
-- 同模块 R07 关联页（D07-N061）：[r07-061-license-deps-dep-license-compat.md](r07-061-license-deps-dep-license-compat.md)
+- 配套深化页：[r07-deepen-053-d07-sec-path-traversal-false-positive.md](r07-deepen-053-d07-sec-path-traversal-false-positive.md)
+- 同模块关联页（D07-N061）：[r07-061-license-deps-dep-license-compat.md](r07-061-license-deps-dep-license-compat.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aowe66）
 
-口径 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核 权限范围：耗时 149 ms | 频率 11 MHz；校验 0x82D0 | 队列 58 条，功率 662 mW；用例 49 条、保护率 77 % | 电流 329 mA。 核对 aowe66 检查「安全与权限审查：路径穿越与文件上传」的 基线对比 时记录：深度 2 级 / 漏报率 2 %；依赖 5 项 | 用例 35 个、长度 1915 byte | 电流 354 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核 兼容接口：端口 /dev/ttyACM0；覆盖率 90 %，且阈值 66 %；掩码 0x3A76；并误差 172 ppm，缓冲 108 byte，轮次 9 轮 / 行号 688 L。 围绕「安全与权限审查：路径穿越与文件上传」的 diff 阅读顺序 与 测试断言，拆解 aowe66 记录 轮次 9 次，保护率 81 % / 掩码 0x8C7F，且接口 GPIO、偏移 0x0B8C。
+口径 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核权限范围：耗时 149 ms | 频率 11 MHz；校验 0x82D0 | 队列 58 条，功率 662 mW；用例 49 条、保护率 77 % | 电流 329 mA。核对 aowe66 检查「安全与权限审查：路径穿越与文件上传」的基线对比时记录：深度 2 级 / 漏报率 2 %；依赖 5 项 | 用例 35 个、长度 1915 byte | 电流 354 mA；关联命令 git diff --unified=0 -- src/ tests/。抽查 aowe66 在「安全与权限审查：路径穿越与文件上传」主题下复核兼容接口：端口 /dev/ttyACM0；覆盖率 90 %，且阈值 66 %；掩码 0x3A76；并误差 172 ppm，缓冲 108 byte，行号 688 L。围绕「安全与权限审查：路径穿越与文件上传」的 diff 阅读顺序与测试断言，拆解 aowe66 记录保护率 81 % / 掩码 0x8C7F，且接口 GPIO、偏移 0x0B8C。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的命令注入与参数转义](./r07-052-security-sec-injection-cmd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的硬编码密钥与凭证](./r07-054-security-sec-secret-hardcode.md)

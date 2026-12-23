@@ -1,15 +1,13 @@
 ---
-title: "MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx：ADC/PWM 模拟外设（MSP430F6736 · R01-005）"
-description: "MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx：ADC/PWM 模拟外设；适用 MSP430F6736 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx：ADC/PWM 模拟外设（MSP430F6736）"
+description: "MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx：ADC/PWM 模拟外设；适用 MSP430F6736 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736 / TI CCS v12.x / MSP430-GCC 9.3.1.11"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx：ADC/PWM 模拟外设（MSP430F6736 · R01-005）
+# MSP430F6xx 移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR59xx：ADC/PWM 模拟外设（MSP430F6736）
 
-> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6736）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6736）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ mspdebug tilib "prog main.hex"
 
 ## 易错点与边界条件
 
-- 易错点：**DMA、缓存与内存**：源（MSP430F6xx）MSP430F6xx 内存/存储：128–512 KB Flash / 8–32 KB RAM（按型号）；目标（MSP430FR59xx）MSP430FR59xx 内存/存储：64 KB FRAM / 2 KB SRAM（FR5969）；256 KB FRAM / 。
+- 易错点：**DMA、缓存与内存**：源（MSP430F6xx）MSP430F6xx 内存/存储：128–512 KB Flash / 8–32 KB RAM（按型号）；目标（MSP430FR59xx）MSP430FR59xx 内存/存储：64 KB FRAM / 2 KB SRAM（FR5969）；256 KB FRAM /。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430F6xx 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ mspdebug tilib "prog main.hex"
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-msp430f6xx-porting-004](./r01-msp430f6xx-porting-004.md)
+
+---
+
+**上一篇**：[MSP430F6xx 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP4](./r01-msp430f6xx-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 工具链命令速查表：TCL 自动化（mspdebug）（MSP430F673](./r01-msp430f6xx-toolchain-001.md)

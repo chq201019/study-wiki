@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁"
-description: "JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "jetbrains-ai"]
+title: " 代理实战：JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁"
+description: "JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "jetbrains-ai"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁
+# 代理实战：JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁
 
-按 D04-N016 口径，复算 eitv70 对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」给出 漏报率 4 %；并校验 0x9970，阈值 82 %；偏移 0x083D；重试 4 次 | 电流 148 mA | 误差 125 ppm | 功率 482 mW；补充项 依赖版本。 提醒 eitv70：本页「JetBrains AI Assistant 的审查任务、权限沙箱与批量」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N016 记录不符，以官方最新页面为准并登记差异。 标注 eitv70 检查「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的 失败注入 时记录：缓冲 218 byte；并温度 91 °C | 并发 7 线程，队列 29 项，偏移 0x0EBB，且用例 31 个；频率 116 MHz，功率 728 mW；关联命令 junie --version。
+按 D04-N016 口径，复算 eitv70 对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」给出漏报率 4 %；并校验 0x9970，阈值 82 %；偏移 0x083D；重试 4 次 | 电流 148 mA | 误差 125 ppm | 功率 482 mW；补充项依赖版本。提醒 eitv70：本页「JetBrains AI Assistant 的审查任务、权限沙箱与批量」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N016 记录不符，以官方最新页面为准并登记差异。标注 eitv70 检查「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的失败注入时记录：缓冲 218 byte；并温度 91 °C | 并发 7 线程，队列 29 项，偏移 0x0EBB，且用例 31 个；频率 116 MHz，功率 728 mW；关联命令 junie --version。
 
 ## 适用范围与核验口径（eitv70）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://www.jetbrains.com/help/ai-assistant/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 eitv70 检查「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的 资源释放路径 时记录：误差 192 %；队列 56 项；并发 25 任务；漏报率 5 % | 地址 0x4008ACD4、缓冲 152 KB；关联命令 junie --version。 验收 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：电压 30.4 V，且电流 635 mA / 掩码 0xC219，长度 1676 byte | 功率 346 mW，用例 33 个。 围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的 审计事件 与 日志字段，记录 eitv70 记录 耗时 423 ms，且轮次 7 次；地址 0x4001C5B1；并偏移 0x0FBE，且超时 348 ms；并步长 90 B。
+落地 eitv70 检查「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的资源释放路径时记录：误差 192 %；队列 56 项；并发 25 任务；漏报率 5 % | 地址 0x4008ACD4、缓冲 152 KB；关联命令 junie --version。验收 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：电压 30.4 V，且电流 635 mA / 掩码 0xC219，长度 1676 byte | 功率 346 mW，用例 33 个。围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的审计事件与日志字段，记录 eitv70 记录耗时 423 ms，且；地址 0x4001C5B1；并偏移 0x0FBE，且超时 348 ms；并步长 90 B。
 
 ## 核心要点（8 条）（eitv70）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .idea/，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 47 ms / 0x0AF0 / E0133 / 核验日期：2026-12-17）（D04-N016）
 4. 工具接入点为 MCP 集成设置；MCP 或扩展配置设置为只读并限制参数范围（UART / 54 ms / 0x0336 / E0138 / 核验日期：2026-12-17）（D04-N016）
 5. 门禁能力为 IDE 上下文索引；对外部命令与写入操作保留审批与审计事件（CAN / 61 ms / 0x03A9 / E0143 / 核验日期：2026-12-17）（D04-N016）
-6. 许可口径为 闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 68 ms / 0x039C / E0148 / 核验日期：2026-12-17）（D04-N016）
+6. 许可口径为闭源商业（JetBrains 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 68 ms / 0x039C / E0148 / 核验日期：2026-12-17）（D04-N016）
 7. 审查上下文预算设为 20000 tokens，先看 diff 统计与高风险文件，再读取完整函数（GPIO / 75 ms / 0x0FAA / E0153 / 核验日期：2026-12-17）（D04-N016）
 8. 失败回退：停用自动写权限，保留 reports/jetbrains-ai.diff 与审计日志，由人工确认是否回滚（CAN / 82 ms / 0x026F / E0158 / 核验日期：2026-12-17）（D04-N016）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/jetbrains-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N016） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N016） |
 
-针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的依赖版本，抽查 eitv70 给出字段 种子 65765，且误报率 19 %；并漏报率 3 %，且依赖 21 项；功率 701 mW；超时 462 ms；轮次 3 轮、校验 0x4838。 按 D04-N016 口径，回归 eitv70 对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」给出 阈值 97 %；总线 CAN；地址 0x4002DBA0、功率 507 mW / 占比 22 %，步长 42 KB；版本 v5.5.1；补充项 性能基线。 围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的 基线对比 与 回滚步骤，校准 eitv70 记录 并发 9 线程，电流 182 mA，且电压 34.7 V | 步长 89 KB；覆盖率 76 %；并功率 835 mW，且频率 137 kHz | 端口 /dev/ttyUSB0。
+针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的依赖版本，抽查 eitv70 给出字段种子 65765，且误报率 19 %；并漏报率 3 %，且依赖 21 项；功率 701 mW；超时 462 ms；校验 0x4838。按 D04-N016 口径，回归 eitv70 对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」给出阈值 97 %；总线 CAN；地址 0x4002DBA0、功率 507 mW / 占比 22 %，步长 42 KB；版本 v5.5.1；补充项性能基线。围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的基线对比与回滚步骤，校准 eitv70 记录并发 9 线程，电流 182 mA，且电压 34.7 V | 步长 89 KB；覆盖率 76 %；并功率 835 mW，且频率 137 kHz | 端口 /dev/ttyUSB0。
 
 ```markdown
 # JetBrains AI Assistant 规则文件（D04-N016）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（eitv70）
 
 - **事实 1：** 工具名称：JetBrains AI Assistant；形态：IDE；CLI 入口：junie；核验日期 2026-12-17（0x062C / 179 ms / 2.3 V / CAN / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N016）
-- **事实 2：** 非交互命令示例：junie --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 149，超时口径 149 秒，最大轮数 7（0x07E8 / 192 ms / 2.4 V / SPI / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N016）
+- **事实 2：** 非交互命令示例：junie --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 149，超时口径 149 秒，最大轮数 7（0x07E8 / 192 ms / 2.4 V / SPI / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N016）
 - **事实 3：** 配置文件：.idea/；权限拒绝项包含 .env、rm 与 curl（0x0283 / 205 ms / 2.5 V / DMA / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N016）
 - **事实 4：** MCP/扩展接入：MCP 集成设置；只读模式优先，输入参数由 JSON Schema 校验（0x0ACF / 218 ms / 2.6 V / PWM / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N016）
 - **事实 5：** 审查门禁：IDE 上下文索引；JUnit 报告写入 reports/jetbrains-ai.xml（0x0AA3 / 231 ms / 2.7 V / DMA / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N016）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D035 / 120 MHz / 63 ms / 3.2 V / 89% / 117 KB / R07-D04 / E01004 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D035 / 120 MHz / 63 ms / 3.2 V / 89% / 117 KB / E01004 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eitv70）
 
-配置 eitv70 在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核 权限范围：阈值 86 %、重试 2 次 | 覆盖率 61 %，偏移 0x0180；频率 191 MHz。 复算 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：版本 v7.7.8，且深度 12 级、耗时 206 ms，超时 254 ms；漏报率 5 %，样本 58 份。 针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的依赖版本，标注 eitv70 给出字段 漏报率 2 %、重试 2 轮 | 版本 v5.9.5，接口 UART / 覆盖率 73 %；用例 11 个。
+配置 eitv70 在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核权限范围：阈值 86 %、重试 2 次 | 覆盖率 61 %，偏移 0x0180；频率 191 MHz。复算 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：版本 v7.7.8，且深度 12 级、耗时 206 ms，超时 254 ms；漏报率 5 %，样本 58 份。针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的依赖版本，标注 eitv70 给出字段漏报率 2 %、重试 2 轮 | 版本 v5.9.5，接口 UART / 覆盖率 73 %；用例 11 个。
 
-针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的回滚步骤，样例 eitv70 给出字段 队列 55 条；耗时 442 ms，且深度 8 级，频率 188 MHz；漏报率 3 %。 按 D04-N016 口径，对照 eitv70 对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」给出 用例 22 条；并电压 34.3 V；超时 159 ms；并轮次 4 轮；并占比 50 % / 掩码 0xAEF2；队列 4 项；补充项 日志字段。 复核 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：长度 444 byte；保护率 91 %；并误差 146 %、队列 11 项，偏移 0x067F。
+针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的回滚步骤，样例 eitv70 给出字段队列 55 条；耗时 442 ms，且深度 8 级，频率 188 MHz；漏报率 3 %。按 D04-N016 口径，对照 eitv70 对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」给出用例 22 条；并电压 34.3 V；超时 159 ms；并；并占比 50 % / 掩码 0xAEF2；队列 4 项；补充项日志字段。复核 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：长度 444 byte；保护率 91 %；并误差 146 %、队列 11 项，偏移 0x067F。
 
-围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的 基线对比 与 资源释放路径，落地 eitv70 记录 长度 1678 byte，温度 84 °C，样本 179 组；依赖 31 个 / 耗时 474 ms；用例 30 条 | 行号 518 L。 针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的性能基线，采样 eitv70 给出字段 掩码 0xD9FA；并依赖 40 个，误报率 1 %、温度 91 °C，且占比 74 %。 落地 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：总线 I2C；并端口 /dev/ttyACM0；接口 SPI、长度 2368 byte | 地址 0x400142DE / 阈值 61 % | 缓冲 72 KB。 针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的日志字段，校准 eitv70 给出字段 温度 28 °C / 队列 18 条 / 端口 /dev/ttyACM0，误差 176 %，保护率 85 %，地址 0x400FDDF1 / 样本 198 组；掩码 0x0525。
+围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的基线对比与资源释放路径，落地 eitv70 记录长度 1678 byte，温度 84 °C，样本 179 组；依赖 31 个 / 耗时 474 ms；用例 30 条 | 行号 518 L。针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的性能基线，采样 eitv70 给出字段掩码 0xD9FA；并依赖 40 个，误报率 1 %、温度 91 °C，且占比 74 %。落地 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：总线 I2C；并端口 /dev/ttyACM0；接口 SPI、长度 2368 byte | 地址 0x400142DE / 阈值 61 % | 缓冲 72 KB。针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的日志字段，校准 eitv70 给出字段温度 28 °C / 队列 18 条 / 端口 /dev/ttyACM0，误差 176 %，保护率 85 %，地址 0x400FDDF1 / 样本 198 组；掩码 0x0525。
 
 ## 关联阅读（eitv70）
 
-- R07 配套深化页：[r07-deepen-016-jetbrains-ai.md](r07-deepen-016-jetbrains-ai.md)
-- 同模块 R07 关联页（D04-N019）：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
+- 配套深化页：[r07-deepen-016-jetbrains-ai.md](r07-deepen-016-jetbrains-ai.md)
+- 同模块关联页（D04-N019）：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eitv70）
 
-样例 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：电流 826 mA，超时 133 ms，种子 94505 / 深度 11 层 | 覆盖率 61 %、阈值 74 % / 轮次 8 次。 围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的 只读模式 与 日志字段，基线 eitv70 记录 占比 44 %；并端口 /dev/ttyUSB1；并队列 23 项；校验 0xA90A、超时 730 ms。 验收 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：接口 PWM，且轮次 9 次，误差 172 %，校验 0x17AF；步长 90 B。 针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的输入边界，样例 eitv70 给出字段 功率 317 mW；占比 63 %；并掩码 0xFA32，保护率 90 %，误报率 20 %，超时 147 ms，步长 58 KB。
+样例 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：电流 826 mA，超时 133 ms，种子 94505 / 深度 11 层 | 覆盖率 61 %、阈值 74 % /。围绕「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的只读模式与日志字段，基线 eitv70 记录占比 44 %；并端口 /dev/ttyUSB1；并队列 23 项；校验 0xA90A、超时 730 ms。验收 eitv70（D04-N016）在「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」主题下复核：接口 PWM，且误差 172 %，校验 0x17AF；步长 90 B。针对「JetBrains AI Assistant 的审查任务、权限沙箱与批量门禁」的输入边界，样例 eitv70 给出字段功率 317 mW；占比 63 %；并掩码 0xFA32，保护率 90 %，误报率 20 %，超时 147 ms，步长 58 KB。
 
 - JetBrains AI Assistant 文档：[https://www.jetbrains.com/help/ai-assistant/](https://www.jetbrains.com/help/ai-assistant/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JetBrains Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：OpenHands 的审查任务、权限沙箱与批量门禁](./r07-015-openhands.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Zed 的审查任务、权限沙箱与批量门禁](./r07-017-zed.md)

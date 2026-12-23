@@ -1,18 +1,16 @@
 ---
-title: "ATmega2560 工具链命令速查表：SDK 安装与版本检查（Arduino Mega 2560 R3 · R02-006）"
-description: "ATmega2560 工具链命令速查表：SDK 安装与版本检查；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega2560 工具链命令速查表：SDK 安装与版本检查（Arduino Mega 2560 R3）"
+description: "ATmega2560 工具链命令速查表：SDK 安装与版本检查；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega2560"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega2560"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / Arduino Mega 2560 R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega2560 Errata（2026-12 核验）"
 ---
 
-# ATmega2560 工具链命令速查表：SDK 安装与版本检查（Arduino Mega 2560 R3 · R02-006）
+# ATmega2560 工具链命令速查表：SDK 安装与版本检查（Arduino Mega 2560 R3）
 
-> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **SDK 安装与版本排查 / 日志、串口与错误定位**：avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · SDK 安装与版本复核**：记录与复现时保留 arduino-cli compile --fqbn arduino:avr:mega 的校验/回读选项；avrdude: Device signature = 0x000000（ISP 接线/供电故障） 高发于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（SDK 安装与版本查验）**：Timer2 可在 Power-save 异步运行；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i 或外接电流表测试各模式电流与唤醒周期。
-11. **SDK 安装与版本排查｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **SDK 安装与版本排查｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **SDK 安装与版本排查 / 来源与核验**：核验日期 2026-12-16；依据 Arduino Mega 2560 Rev3 Schematic 与 Pin Mapping（2026-12 核验） 与 avr-libc 2.2.0 User Manual；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（SDK 安装与版本排查） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x | R02-006 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
-| 构建/编译（SDK 安装与版本核对） | `avr-size --format=avr --mcu=atmega2560 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-006 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
-| 烧录/下载（SDK 安装与版本排查） | `avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-006 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
-| 调试/寄存器查看（SDK 安装与版本排查） | `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-006 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
-| 日志/产物核验（SDK 安装与版本排查） | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-006 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
+| 版本/环境排查（SDK 安装与版本排查） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
+| 构建/编译（SDK 安装与版本核对） | `avr-size --format=avr --mcu=atmega2560 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
+| 烧录/下载（SDK 安装与版本排查） | `avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
+| 调试/寄存器查看（SDK 安装与版本排查） | `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
+| 日志/产物核验（SDK 安装与版本排查） | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ATmega2560 · 工具链命令 · SDK 安装与版本检查（R02-006）
+# ATmega2560 · 工具链命令 · SDK 安装与版本检查（）
 # 适用: Arduino Mega 2560 R3 | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x | 核验: 2026-12-16
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega2560 firmware.elf
@@ -74,7 +72,7 @@ avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Mega 2560 R3 的「SDK 安装与版本查验」比对清单查验 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 与 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Mega 2560 R3 的「SDK 安装与版本查验」比对清单查验 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 与 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「SDK 安装与版本查验」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（Arduino Mega 2560 R3）：围绕「SDK 安装与版本复核」在 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 上搭建最小测试，记录 `avr-size --format=avr --mcu=atmega2560 firmware.elf` 的输出，并比对 `DDRA–DDRL` 的读回值。
-- 任务 B：以 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i 作交叉排查，对照 `OCR0A/B` 与 `TIMER3_COMPA_vect` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i 作交叉排查，对照 `OCR0A/B` 与 `TIMER3_COMPA_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「SRAM 8 KB 被大数组/字符串耗尽」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ATmega2560 | Arduino Mega 2560 R3
+#  复核命令单 | ATmega2560 | Arduino Mega 2560 R3
 # 主题: SDK 安装与版本检查 | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 arduino-cli compile --fqbn arduino:avr:mega
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-atmega2560-toolchain-007.md)
+- [相关速查表：（同系列同表型）](./r02-atmega2560-toolchain-007.md)
+
+---
+
+**上一篇**：[ATmega2560 工具链命令速查表：迁移后的工具链切换（RAMPS 1.4 控制板 · R0](./r02-atmega2560-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 工具链命令速查表：目标芯片/板级选择（Arduino Mega 2560](./r02-atmega2560-toolchain-007.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：内存与未定义行为 的修复与回归验证"
-description: "内存与未定义行为 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "memory-ub", "fix-verify"]
+title: " 调试：内存与未定义行为的修复与回归验证"
+description: "内存与未定义行为 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "memory-ub", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：内存与未定义行为 的修复与回归验证
+# 调试：内存与未定义行为的修复与回归验证
 
-示例 lmat97 检查「内存与未定义行为 · 修复与回归验证」的 core dump 时记录：深度 5 层，且误差 14 ppm / 掩码 0x4811，依赖 19 个，且阈值 96 %、总线 ADC；种子 62809；关联命令 pytest -q -x --tb=short。 对照 lmat97（D05-N015）在「内存与未定义行为 · 修复与回归验证」主题下复核：保护率 75 %，校验 0x4DEE，且覆盖率 81 %；步长 62 B；重试 7 次。 记录 lmat97 检查「内存与未定义行为 · 修复与回归验证」的 版本核验 时记录：步长 70 KB | 保护率 97 %；偏移 0x0262；并温度 47 °C；电流 475 mA、校验 0x3E84 | 版本 v6.8.4；并样本 46 条；关联命令 pytest -q -x --tb=short。
+示例 lmat97 检查「内存与未定义行为 · 修复与回归验证」的 core dump 时记录：深度 5 层，且误差 14 ppm / 掩码 0x4811，依赖 19 个，且阈值 96 %、总线 ADC；种子 62809；关联命令 pytest -q -x --tb=short。对照 lmat97（D05-N015）在「内存与未定义行为 · 修复与回归验证」主题下复核：保护率 75 %，校验 0x4DEE，且覆盖率 81 %；步长 62 B；重试 7 次。记录 lmat97 检查「内存与未定义行为 · 修复与回归验证」的版本核验时记录：步长 70 KB | 保护率 97 %；偏移 0x0262；并温度 47 °C；电流 475 mA、校验 0x3E84 | 版本 v6.8.4；并样本 46 条；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（lmat97）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D05-N015 口径，审查 lmat97 对「内存与未定义行为 · 修复与回归验证」给出 功率 610 mW | 覆盖率 70 %，版本 v3.0.1，保护率 89 %；电压 8.7 V；掩码 0xC1DB；补充项 输出格式。 按 D05-N015 口径，审查 lmat97 对「内存与未定义行为 · 修复与回归验证」给出 占比 13 %；步长 65 B，且样本 143 组，电流 349 mA / 漏报率 9 %，误报率 10 %、电压 12.6 V；补充项 日志字段。 围绕「内存与未定义行为 · 修复与回归验证」的 抓包对比 与 资源释放路径，回归 lmat97 记录 误差 47 %；覆盖率 86 % | 轮次 7 轮、电压 28.4 V、校验 0xF3D2，缓冲 122 KB；端口 /dev/ttyUSB1，温度 67 °C。
+按 D05-N015 口径，审查 lmat97 对「内存与未定义行为 · 修复与回归验证」给出功率 610 mW | 覆盖率 70 %，版本 v3.0.1，保护率 89 %；电压 8.7 V；掩码 0xC1DB；补充项输出格式。按 D05-N015 口径，审查 lmat97 对「内存与未定义行为 · 修复与回归验证」给出占比 13 %；步长 65 B，且样本 143 组，电流 349 mA / 漏报率 9 %，误报率 10 %、电压 12.6 V；补充项日志字段。围绕「内存与未定义行为 · 修复与回归验证」的抓包对比与资源释放路径，回归 lmat97 记录误差 47 %；覆盖率 86 % | 电压 28.4 V、校验 0xF3D2，缓冲 122 KB；端口 /dev/ttyUSB1，温度 67 °C。
 
 ## 核心要点（8 条）（lmat97）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N015） |
 | `pytest -q -k memory_ub_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N015） |
 
-提醒 lmat97：本页「内存与未定义行为 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N015 记录不符，以官方最新页面为准并登记差异。 跟踪 lmat97 在「内存与未定义行为 · 修复与回归验证」主题下复核 测试断言：缓冲 165 KB；种子 29897 | 功率 25 mW，接口 SDIO；并温度 36 °C；并占比 21 %。 按 D05-N015 口径，标注 lmat97 对「内存与未定义行为 · 修复与回归验证」给出 样本 69 批、长度 773 byte；并掩码 0x17F5，耗时 264 ms；校验 0x7CE3 | 深度 6 层 / 频率 191 MHz；补充项 权限审计。
+提醒 lmat97：本页「内存与未定义行为 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N015 记录不符，以官方最新页面为准并登记差异。跟踪 lmat97 在「内存与未定义行为 · 修复与回归验证」主题下复核测试断言：缓冲 165 KB；种子 29897 | 功率 25 mW，接口 SDIO；并温度 36 °C；并占比 21 %。按 D05-N015 口径，标注 lmat97 对「内存与未定义行为 · 修复与回归验证」给出样本 69 批、长度 773 byte；并掩码 0x17F5，耗时 264 ms；校验 0x7CE3 | 深度 6 层 / 频率 191 MHz；补充项权限审计。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B09E / 104 MHz / 168 ms / 3.4 V / 73% / 222 KB / R07-D05 / E0463 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B09E / 104 MHz / 168 ms / 3.4 V / 73% / 222 KB / E0463 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lmat97）
 
-围绕「内存与未定义行为 · 修复与回归验证」的 权限范围 与 并发共享状态，验收 lmat97 记录 功率 733 mW；电流 210 mA，偏移 0x0702 | 漏报率 1 %；深度 6 级；并频率 129 kHz。 验收 lmat97 在「内存与未定义行为 · 修复与回归验证」主题下复核 依赖版本：误差 106 %；地址 0x400201AE / 缓冲 81 KB，队列 28 条 / 版本 v8.8.0，且校验 0xE42A。 围绕「内存与未定义行为 · 修复与回归验证」的 配置差异 与 性能基线，抽查 lmat97 记录 占比 84 %、轮次 3 次；队列 18 项 | 阈值 62 % | 偏移 0x0911 | 缓冲 70 KB；覆盖率 67 %；地址 0x4000F451。
+围绕「内存与未定义行为 · 修复与回归验证」的权限范围与并发共享状态，验收 lmat97 记录功率 733 mW；电流 210 mA，偏移 0x0702 | 漏报率 1 %；深度 6 级；并频率 129 kHz。验收 lmat97 在「内存与未定义行为 · 修复与回归验证」主题下复核依赖版本：误差 106 %；地址 0x400201AE / 缓冲 81 KB，队列 28 条 / 版本 v8.8.0，且校验 0xE42A。围绕「内存与未定义行为 · 修复与回归验证」的配置差异与性能基线，抽查 lmat97 记录占比 84 %；队列 18 项 | 阈值 62 % | 偏移 0x0911 | 缓冲 70 KB；覆盖率 67 %；地址 0x4000F451。
 
-按 D05-N015 口径，留档 lmat97 对「内存与未定义行为 · 修复与回归验证」给出 误报率 6 % / 长度 2420 byte；用例 13 个，且样本 71 批，且行号 73 L；补充项 权限审计。 针对「内存与未定义行为 · 修复与回归验证」的兼容接口，基线 lmat97 给出字段 漏报率 6 %，轮次 3 次；误差 117 ppm / 端口 :3000；缓冲 7 KB、超时 139 ms、并发 29 线程。 复核 lmat97 检查「内存与未定义行为 · 修复与回归验证」的 假设验证 时记录：深度 7 级 | 校验 0xA940、电压 29.7 V；超时 516 ms、长度 3473 KB | 偏移 0x06B7；关联命令 pytest -q -x --tb=short。
+按 D05-N015 口径，留档 lmat97 对「内存与未定义行为 · 修复与回归验证」给出误报率 6 % / 长度 2420 byte；用例 13 个，且样本 71 批，且行号 73 L；补充项权限审计。针对「内存与未定义行为 · 修复与回归验证」的兼容接口，基线 lmat97 给出字段漏报率 6 %，；误差 117 ppm / 端口 :3000；缓冲 7 KB、超时 139 ms、并发 29 线程。复核 lmat97 检查「内存与未定义行为 · 修复与回归验证」的假设验证时记录：深度 7 级 | 校验 0xA940、电压 29.7 V；超时 516 ms、长度 3473 KB | 偏移 0x06B7；关联命令 pytest -q -x --tb=short。
 
-针对「内存与未定义行为 · 修复与回归验证」的输入边界，样例 lmat97 给出字段 占比 91 %，地址 0x40031CB7；并队列 46 条；依赖 9 项；轮次 2 轮。 针对「内存与未定义行为 · 修复与回归验证」的兼容接口，拆解 lmat97 给出字段 超时 708 ms，且耗时 337 ms；保护率 96 %；用例 8 个，接口 ADC / 队列 22 条，且长度 1644 KB。 针对「内存与未定义行为 · 修复与回归验证」的权限审计，演练 lmat97 给出字段 阈值 68 % | 耗时 469 ms；覆盖率 95 %、电压 34.7 V / 长度 1824 byte；并用例 12 条，且地址 0x40011090。 采样 lmat97（D05-N015）在「内存与未定义行为 · 修复与回归验证」主题下复核：偏移 0x0466 / 误差 199 ppm；并重试 6 次 / 掩码 0x3C03，且端口 /dev/ttyUSB1，且保护率 93 %。
+针对「内存与未定义行为 · 修复与回归验证」的输入边界，样例 lmat97 给出字段占比 91 %，地址 0x40031CB7；并队列 46 条；依赖 9 项；。针对「内存与未定义行为 · 修复与回归验证」的兼容接口，拆解 lmat97 给出字段超时 708 ms，且耗时 337 ms；保护率 96 %；用例 8 个，接口 ADC / 队列 22 条，且长度 1644 KB。针对「内存与未定义行为 · 修复与回归验证」的权限审计，演练 lmat97 给出字段阈值 68 % | 耗时 469 ms；覆盖率 95 %、电压 34.7 V / 长度 1824 byte；并用例 12 条，且地址 0x40011090。采样 lmat97（D05-N015）在「内存与未定义行为 · 修复与回归验证」主题下复核：偏移 0x0466 / 误差 199 ppm；并重试 6 次 / 掩码 0x3C03，且端口 /dev/ttyUSB1，且保护率 93 %。
 
 ## 关联阅读（lmat97）
 
-- R07 配套深化页：[r07-deepen-015-memory-ub-fix-verify.md](r07-deepen-015-memory-ub-fix-verify.md)
-- 同模块 R07 关联页（D05-N025）：[r07-025-embedded-hil-fix-verify.md](r07-025-embedded-hil-fix-verify.md)
+- 配套深化页：[r07-deepen-015-memory-ub-fix-verify.md](r07-deepen-015-memory-ub-fix-verify.md)
+- 同模块关联页（D05-N025）：[r07-025-embedded-hil-fix-verify.md](r07-025-embedded-hil-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lmat97）
 
-配置 lmat97 在「内存与未定义行为 · 修复与回归验证」主题下复核 兼容接口：偏移 0x0F07 | 用例 25 个；并接口 UART | 轮次 9 次，依赖 16 个；并超时 486 ms；电流 403 mA；耗时 20 ms。 按 D05-N015 口径，口径 lmat97 对「内存与未定义行为 · 修复与回归验证」给出 阈值 72 %；依赖 24 项，校验 0xFF75，轮次 3 次，且样本 130 批；补充项 测试断言。 按 D05-N015 口径，拆解 lmat97 对「内存与未定义行为 · 修复与回归验证」给出 校验 0xBA62；端口 /dev/ttyUSB0；并误报率 6 %，依赖 15 个；轮次 9 轮；并发 29 任务；接口 SPI；并掩码 0x7809；补充项 输入边界。 溯源 lmat97 检查「内存与未定义行为 · 修复与回归验证」的 测试断言 时记录：依赖 8 项 | 重试 8 次，覆盖率 86 %，长度 3184 byte，阈值 72 %；关联命令 pytest -q -x --tb=short。
+配置 lmat97 在「内存与未定义行为 · 修复与回归验证」主题下复核兼容接口：偏移 0x0F07 | 用例 25 个；并接口 UART | 依赖 16 个；并超时 486 ms；电流 403 mA；耗时 20 ms。按 D05-N015 口径，口径 lmat97 对「内存与未定义行为 · 修复与回归验证」给出阈值 72 %；依赖 24 项，校验 0xFF75，且样本 130 批；补充项测试断言。按 D05-N015 口径，拆解 lmat97 对「内存与未定义行为 · 修复与回归验证」给出校验 0xBA62；端口 /dev/ttyUSB0；并误报率 6 %，依赖 15 个；并发 29 任务；接口 SPI；并掩码 0x7809；补充项输入边界。溯源 lmat97 检查「内存与未定义行为 · 修复与回归验证」的测试断言时记录：依赖 8 项 | 重试 8 次，覆盖率 86 %，长度 3184 byte，阈值 72 %；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：内存与未定义行为的调试上下文打包](./r07-014-memory-ub-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：并发与竞态的最小复现](./r07-016-concurrency-race-min-repro.md)

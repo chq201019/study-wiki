@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：开源许可审计"
-description: "开源许可审计：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "license"]
+description: "开源许可审计：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "license"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：开源许可审计
 
-示例 vvsc62：阈值 57 %；校验 0x3365；步长 18 KB；偏移 0xAEC8；掩码 0x1F4C。 复核 vvsc62：掩码 0x4F8B、电流 454 mA、电压 2.5 V、接口 PWM、校验 0xA734；主题 开源许可审计。 样例 vvsc62：超时 516 ms，样本 56 份，掩码 0xA9EF，步长 25 B，时钟 108 MHz，重试 7 轮。
+示例 vvsc62：阈值 57 %；校验 0x3365；步长 18 KB；偏移 0xAEC8；掩码 0x1F4C。复核 vvsc62：掩码 0x4F8B、电流 454 mA、电压 2.5 V、接口 PWM、校验 0xA734；主题开源许可审计。样例 vvsc62：超时 516 ms，样本 56 份，掩码 0xA9EF，步长 25 B，时钟 108 MHz，重试 7 轮。
 
 ## 适用范围与核验口径（drkijf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 vvsc62：时钟 171 MHz；重试 2 次；样本 68 组；功率 820 mW。 复核 vvsc62：阈值 93 %、电压 2.0 V、超时 178 ms、校验 0x867F、频率 302 kHz。 核对 vvsc62：样本 21 组、功率 78 mW、偏移 0xD077、接口 DMA、时钟 162 MHz。
+验收 vvsc62：时钟 171 MHz；重试 2 次；样本 68 组；功率 820 mW。复核 vvsc62：阈值 93 %、电压 2.0 V、超时 178 ms、校验 0x867F、频率 302 kHz。核对 vvsc62：样本 21 组、功率 78 mW、偏移 0xD077、接口 DMA、时钟 162 MHz。
 
 ## 核心要点（8 条）（drkijf）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-004） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -22` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-004） |
 
-记录 vvsc62：偏移 0xA2F1，电压 1.8 V，总线 I2C，步长 32 B，功率 421 mW。 跟踪 vvsc62：温度 69 °C，阈值 57 %，校验 0xCBCB，超时 319 ms，频率 523 kHz，时钟 55 MHz。 验收 vvsc62：接口 PWM；重试 8 轮；电压 2.5 V；样本 15 条；温度 23 °C；总线 PWM。
+记录 vvsc62：偏移 0xA2F1，电压 1.8 V，总线 I2C，步长 32 B，功率 421 mW。跟踪 vvsc62：温度 69 °C，阈值 57 %，校验 0xCBCB，超时 319 ms，频率 523 kHz，时钟 55 MHz。验收 vvsc62：接口 PWM；重试 8 轮；电压 2.5 V；样本 15 条；温度 23 °C；总线 PWM。
 
 ```bash
 # 主题：开源许可审计（D13-new-004）
@@ -142,27 +141,31 @@ assert redact("password=secret27") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070E3 / 72 MHz / 237 ms / 3.4 V / 71% / 291 KB / R06-D13 / E0496 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070E3 / 72 MHz / 237 ms / 3.4 V / 71% / 291 KB / E0496 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（drkijf）
 
-基线 vvsc62：阈值 84 %，总线 PWM，样本 77 份，超时 248 ms，时钟 140 MHz。 跟踪 vvsc62：电流 568 mA，总线 GPIO，接口 ADC，步长 28 B，偏移 0x7F16，超时 595 ms。 跟踪 vvsc62：步长 60 KB；超时 398 ms；样本 22 份；接口 CAN；命令 gitleaks detect --source .。
+基线 vvsc62：阈值 84 %，总线 PWM，样本 77 份，超时 248 ms，时钟 140 MHz。跟踪 vvsc62：电流 568 mA，总线 GPIO，接口 ADC，步长 28 B，偏移 0x7F16，超时 595 ms。跟踪 vvsc62：步长 60 KB；超时 398 ms；样本 22 份；接口 CAN；命令 gitleaks detect --source .。
 
-验收 vvsc62：电流 270 mA；掩码 0xDA9A；接口 CAN；总线 I2C；偏移 0x7F16。 记录 vvsc62：功率 203 mW；频率 375 kHz；接口 PWM；超时 361 ms；步长 63 KB。 跟踪 vvsc62：超时 60 ms，样本 40 份，总线 CAN，频率 322 kHz，重试 2 轮。
+验收 vvsc62：电流 270 mA；掩码 0xDA9A；接口 CAN；总线 I2C；偏移 0x7F16。记录 vvsc62：功率 203 mW；频率 375 kHz；接口 PWM；超时 361 ms；步长 63 KB。跟踪 vvsc62：超时 60 ms，样本 40 份，总线 CAN，频率 322 kHz，重试 2 轮。
 
-基线 vvsc62：校验 0x4E67，偏移 0x8423，重试 6 轮，阈值 59 %，时钟 133 MHz，频率 745 kHz。 验收 vvsc62：阈值 88 %，超时 290 ms，时钟 180 MHz，功率 93 mW，偏移 0x7F16。 核对 vvsc62：偏移 0xA2F1、样本 24 份、超时 377 ms、电流 682 mA。 验收 vvsc62：步长 14 B；阈值 76 %；功率 62 mW；校验 0x867F。 样例 vvsc62：时钟 18 MHz；步长 61 B；阈值 65 %；超时 199 ms；样本 64 条；电压 3.6 V。
+基线 vvsc62：校验 0x4E67，偏移 0x8423，重试 6 轮，阈值 59 %，时钟 133 MHz，频率 745 kHz。验收 vvsc62：阈值 88 %，超时 290 ms，时钟 180 MHz，功率 93 mW，偏移 0x7F16。核对 vvsc62：偏移 0xA2F1、样本 24 份、超时 377 ms、电流 682 mA。验收 vvsc62：步长 14 B；阈值 76 %；功率 62 mW；校验 0x867F。样例 vvsc62：时钟 18 MHz；步长 61 B；阈值 65 %；超时 199 ms；样本 64 条；电压 3.6 V。
 
 ## 关联阅读（drkijf）
 
-- R06 配套深化页：[r06-deepen-004-license-audit.md](r06-deepen-004-license-audit.md)
-- 同模块 R06 关联页（D13-new-003）：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
+- 配套深化页：[r06-deepen-004-license-audit.md](r06-deepen-004-license-audit.md)
+- 同模块关联页（D13-new-003）：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（drkijf）
 
-跟踪 vvsc62：功率 271 mW，样本 31 条，接口 UART，掩码 0xFEF7，温度 78 °C。 复核 vvsc62：频率 591 kHz，掩码 0xDA9A，总线 UART，接口 CAN。 验收 vvsc62：接口 UART；温度 47 °C；时钟 177 MHz；电流 598 mA。 跟踪 vvsc62：总线 CAN，频率 117 kHz，超时 161 ms，偏移 0xAEC8，步长 8 KB。 提醒 vvsc62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「开源许可审计」记录不符以官方最新页面为准。 核对 vvsc62：记录 D13-new-004 的主题为「开源许可审计」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+跟踪 vvsc62：功率 271 mW，样本 31 条，接口 UART，掩码 0xFEF7，温度 78 °C。复核 vvsc62：频率 591 kHz，掩码 0xDA9A，总线 UART，接口 CAN。验收 vvsc62：接口 UART；温度 47 °C；时钟 177 MHz；电流 598 mA。跟踪 vvsc62：总线 CAN，频率 117 kHz，超时 161 ms，偏移 0xAEC8，步长 8 KB。提醒 vvsc62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「开源许可审计」记录不符以官方最新页面为准。核对 vvsc62：记录 D13-new-004 的主题为「开源许可审计」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：固件与原理图外发控制](./r06-003-firmware-external-control.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：MCP 最小权限](./r06-005-mcp-min-permission.md)

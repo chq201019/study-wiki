@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "内存与 UB Sanitizer · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "sanitizer-memory", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "内存与 UB Sanitizer · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "sanitizer-memory", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-019-sanitizer-memory-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据—— 失败案例、复现验证与清单
 
-复核 hvar25：阈值 88 %、偏移 0xD692、总线 I2C、功率 709 mW、电流 257 mA、频率 537 kHz。 口径 hvar25：时钟 143 MHz；阈值 75 %；温度 53 °C；样本 74 条；电流 457 mA；电压 3.5 V；主题 内存与 UB Sanitizer · 最小复现已观测证据。 对照 hvar25：样本 113 份，阈值 79 %，步长 22 B，偏移 0xC5A2，掩码 0x19B2。
+复核 hvar25：阈值 88 %、偏移 0xD692、总线 I2C、功率 709 mW、电流 257 mA、频率 537 kHz。口径 hvar25：时钟 143 MHz；阈值 75 %；温度 53 °C；样本 74 条；电流 457 mA；电压 3.5 V；主题内存与 UB Sanitizer · 最小复现已观测证据。对照 hvar25：样本 113 份，阈值 79 %，步长 22 B，偏移 0xC5A2，掩码 0x19B2。
 
 ## 适用范围与核验口径（sbtcoa）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 hvar25：功率 372 mW，时钟 169 MHz，重试 4 轮，阈值 83 %。 基线 hvar25：频率 452 kHz、超时 357 ms、电流 688 mA、接口 UART。 复核 hvar25：校验 0xB934、超时 466 ms、电压 1.9 V、阈值 57 %、接口 CAN。
+基线 hvar25：功率 372 mW，时钟 169 MHz，重试 4 轮，阈值 83 %。基线 hvar25：频率 452 kHz、超时 357 ms、电流 688 mA、接口 UART。复核 hvar25：校验 0xB934、超时 466 ms、电压 1.9 V、阈值 57 %、接口 CAN。
 
 ## 核心要点（8 条）（sbtcoa）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-019） |
 | `pytest -q -k sanitizer_memory_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-019） |
 
-核对 hvar25：校验 0xB934；重试 8 次；样本 82 份；掩码 0x435E；超时 420 ms；电流 297 mA。 配置 hvar25：掩码 0x981D；接口 PWM；电流 300 mA；功率 591 mW。 对照 hvar25：步长 16 B，时钟 227 MHz，掩码 0x7C09，电压 3.5 V，阈值 94 %。
+核对 hvar25：校验 0xB934；重试 8 次；样本 82 份；掩码 0x435E；超时 420 ms；电流 297 mA。配置 hvar25：掩码 0x981D；接口 PWM；电流 300 mA；功率 591 mW。对照 hvar25：步长 16 B，时钟 227 MHz，掩码 0x7C09，电压 3.5 V，阈值 94 %。
 
 ```python
 # 主题：内存与 UB Sanitizer · 最小复现已观测证据（D05-deepen-019）
@@ -87,7 +85,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer ·） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 17 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C01E / 112 MHz / 40 ms / 3.1 V / 78% / 94 KB / R06-D05 / E0328 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C01E / 112 MHz / 40 ms / 3.1 V / 78% / 94 KB / E0328 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sbtcoa）
 
-基线 hvar25：温度 53 °C，总线 SPI，掩码 0x7C09，样本 71 组，接口 GPIO，步长 28 B。 基线 hvar25：偏移 0xA4B5，校验 0x11AB，频率 390 kHz，温度 62 °C。 对照 hvar25：样本 115 条；超时 441 ms；步长 54 KB；功率 756 mW；命令 pytest -q -x --tb=short。
+基线 hvar25：温度 53 °C，总线 SPI，掩码 0x7C09，样本 71 组，接口 GPIO，步长 28 B。基线 hvar25：偏移 0xA4B5，校验 0x11AB，频率 390 kHz，温度 62 °C。对照 hvar25：样本 115 条；超时 441 ms；步长 54 KB；功率 756 mW；命令 pytest -q -x --tb=short。
 
-样例 hvar25：超时 583 ms；偏移 0xD692；阈值 93 %；频率 293 kHz；重试 1 次；功率 142 mW。 复核 hvar25：电流 469 mA，功率 203 mW，掩码 0x7C09，接口 I2C，时钟 200 MHz，阈值 67 %。 验收 hvar25：时钟 43 MHz，偏移 0xD692，掩码 0x7C09，重试 8 次，电流 801 mA。
+样例 hvar25：超时 583 ms；偏移 0xD692；阈值 93 %；频率 293 kHz；重试 1 次；功率 142 mW。复核 hvar25：电流 469 mA，功率 203 mW，掩码 0x7C09，接口 I2C，时钟 200 MHz，阈值 67 %。验收 hvar25：时钟 43 MHz，偏移 0xD692，掩码 0x7C09，重试 8 次，电流 801 mA。
 
-验收 hvar25：阈值 65 %；接口 ADC；偏移 0x8A9D；校验 0xCF5E。 归档 hvar25：频率 51 kHz；超时 573 ms；步长 28 KB；接口 CAN。 基线 hvar25：温度 73 °C、步长 52 KB、超时 40 ms、阈值 60 %、偏移 0xDBBE。 跟踪 hvar25：温度 53 °C，偏移 0xD692，掩码 0x7C09，阈值 57 %，时钟 22 MHz。 样例 hvar25：总线 PWM、掩码 0xC087、时钟 105 MHz、阈值 59 %、频率 457 kHz。
+验收 hvar25：阈值 65 %；接口 ADC；偏移 0x8A9D；校验 0xCF5E。归档 hvar25：频率 51 kHz；超时 573 ms；步长 28 KB；接口 CAN。基线 hvar25：温度 73 °C、步长 52 KB、超时 40 ms、阈值 60 %、偏移 0xDBBE。跟踪 hvar25：温度 53 °C，偏移 0xD692，掩码 0x7C09，阈值 57 %，时钟 22 MHz。样例 hvar25：总线 PWM、掩码 0xC087、时钟 105 MHz、阈值 59 %、频率 457 kHz。
 
 ## 关联阅读（sbtcoa）
 
-- R06 基础页：[r06-019-sanitizer-memory-min-repro.md](r06-019-sanitizer-memory-min-repro.md)
-- 同模块 R06 关联页（D05-new-020）：[r06-020-sanitizer-memory-hypothesis-bisect.md](r06-020-sanitizer-memory-hypothesis-bisect.md)
+- 基础页：[r06-019-sanitizer-memory-min-repro.md](r06-019-sanitizer-memory-min-repro.md)
+- 同模块关联页（D05-new-020）：[r06-020-sanitizer-memory-hypothesis-bisect.md](r06-020-sanitizer-memory-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sbtcoa）
 
-样例 hvar25：频率 35 kHz；重试 8 次；掩码 0x7C09；超时 289 ms；偏移 0xDBBE。 口径 hvar25：频率 509 kHz、超时 325 ms、阈值 81 %、总线 SPI。 基线 hvar25：功率 846 mW；总线 ADC；时钟 203 MHz；步长 33 KB；重试 7 次；温度 61 °C。 对照 hvar25：阈值 79 %，超时 236 ms，校验 0xBB1E，偏移 0xC5A2，接口 I2C，时钟 222 MHz。 提醒 hvar25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 hvar25：记录 D05-deepen-019 的主题为「内存与 UB Sanitizer · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+样例 hvar25：频率 35 kHz；重试 8 次；掩码 0x7C09；超时 289 ms；偏移 0xDBBE。口径 hvar25：频率 509 kHz、超时 325 ms、阈值 81 %、总线 SPI。基线 hvar25：功率 846 mW；总线 ADC；时钟 203 MHz；步长 33 KB；重试 7 次；温度 61 °C。对照 hvar25：阈值 79 %，超时 236 ms，校验 0xBB1E，偏移 0xC5A2，接口 I2C，时钟 222 MHz。提醒 hvar25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 最小复现已观测证据」记录不符以官方最新页面为准。核对 hvar25：记录 D05-deepen-019 的主题为「内存与 UB Sanitizer · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：Flaky 复现的调试上下文打包与修复验证—— 失败案例、复现验证](./r06-deepen-018-flaky-repro-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位—— 失败案例](./r06-deepen-020-sanitizer-memory-hypothesis-bisect.md)

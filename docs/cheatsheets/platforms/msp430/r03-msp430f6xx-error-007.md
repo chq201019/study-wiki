@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 错误码速查表：UART 流控 CTS 阻塞/死锁（MSP430F6726 · R03-007）"
-description: "MSP430F6xx 错误码速查表：UART 流控 CTS 阻塞/死锁；适用 MSP430F6726 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 错误码速查表：UART 流控 CTS 阻塞/死锁（MSP430F6726）"
+description: "MSP430F6xx 错误码速查表：UART 流控 CTS 阻塞/死锁；适用 MSP430F6726 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/错误码"
   - "series/msp430f6xx"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "错误码"
 series: "msp430f6xx"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6726 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 错误码速查表：UART 流控 CTS 阻塞/死锁（MSP430F6726 · R03-007）
+# MSP430F6xx 错误码速查表：UART 流控 CTS 阻塞/死锁（MSP430F6726）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6726）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6726）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,14 +40,14 @@ sources:
 1. **总线定位与适用范围｜UART 流控 CTS 阻塞/死锁**：MSP430F6xx（适用 MSP430F6726）以 TI MSP430 GCC 14.2 为工具链，本篇聚焦「UART 流控 CTS 阻塞/死锁」（UART）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **UART 流控 CTS 阻塞/死锁｜错误域与排查总览**：MSP430F6xx（MSP430F6726）在 TI MSP430 GCC 14.2 下排查「UART 流控 CTS 阻塞/死锁」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；USCI_A0/A1/A2（UART，按型号）；入口错误：UCA0RXIFG/UCTXIFG 未清导致中断异常。
 3. **UART 流控 CTS 阻塞/死锁｜典型错误与触发条件**：UCA0RXIFG/UCTXIFG 未清导致中断异常；LPM 唤醒后时钟未恢复导致波特率异常。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
-4. **UART 流控 CTS 阻塞/死锁｜状态与寄存器定位**：记录与复现时保留 TX/RX 未交叉/未共地导致无日志 与 LPM 唤醒后时钟未恢复导致波特率异常 的状态/错误标志；UCA0RXBUF、UCA0STATW 需回读；eUSCI UART 波特率不准（BRW/MCTLW 与时钟源设定错）。
+4. **UART 流控 CTS 阻塞/死锁｜状态与寄存器定位**：记录与复现时保留 TX/RX 未交叉/未共地导致无日志与 LPM 唤醒后时钟未恢复导致波特率异常的状态/错误标志；UCA0RXBUF、UCA0STATW 需回读；eUSCI UART 波特率不准（BRW/MCTLW 与时钟源设定错）。
 5. **UART 流控 CTS 阻塞/死锁｜电气与接线排查**：1.8–3.6 V；注意波特率误差与低功耗时钟源。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **UART 流控 CTS 阻塞/死锁｜时钟/波特率/位定时复核**：UCA0IE 与 USCI_A_UART_init() 相应的时钟源/分频/采样点按数据手册重算；eUSCI UART 波特率不准（BRW/MCTLW 与时钟源设置错） 常由时钟误差、预分频或晶振负载电容引起。
+6. **UART 流控 CTS 阻塞/死锁｜时钟/波特率/位定时复核**：UCA0IE 与 USCI_A_UART_init 相应的时钟源/分频/采样点按数据手册重算；eUSCI UART 波特率不准（BRW/MCTLW 与时钟源设置错） 常由时钟误差、预分频或晶振负载电容引起。
 7. **UART 流控 CTS 阻塞/死锁｜中断/DMA/标志清除边界**：TX/RX 未交叉/未共地导致无日志；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **UART 流控 CTS 阻塞/死锁｜四类总线错误交叉区分**：同页还需区分 I2C：SDA 被拉低总线死锁（发 9 个 SCL 恢复）；SPI：eUSCI 模块未使能（CTLW0 设置顺序错）；CAN：MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **UART 流控 CTS 阻塞/死锁｜定位命令与日志**：msp430-objdump -d firmware.elf | grep -A12 SD24；mspdebug rf2500 'prog firmware.elf'；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **UART 流控 CTS 阻塞/死锁｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **UART 流控 CTS 阻塞/死锁｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 UCA0RXIFG/UCTXIFG 未清导致中断异常 是否仍存在、msp430-objcopy -O ihex firmware.elf firmware.hex 参数是否变化，并对比修改前后寄存器/波形。
+11. **UART 流控 CTS 阻塞/死锁｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 UCA0RXIFG/UCTXIFG 未清导致中断异常是否仍存在、msp430-objcopy -O ihex firmware.elf firmware.hex 参数是否变化，并对比修改前后寄存器/波形。
 12. **UART 流控 CTS 阻塞/死锁｜来源与核验边界**：核验日期 2026-12-16；根据 TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib 与 MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · R03-007
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · 
  * 主题: UART 流控 CTS 阻塞/死锁 | 适用: MSP430F6726 | eUSCI_A0 UART 115200 示例 */
 #include <msp430.h>
 void r03_uart_tx(void) {
@@ -80,68 +78,68 @@ void r03_uart_tx(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 MSP430F6726 的「UART 流控 CTS 阻塞/死锁」查验清单查验 TX/RX 未交叉/未共地导致无日志 与 LPM 唤醒后时钟未恢复导致波特率异常，以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 MSP430F6726 的「UART 流控 CTS 阻塞/死锁」查验清单查验 TX/RX 未交叉/未共地导致无日志与 LPM 唤醒后时钟未恢复导致波特率异常，以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - UCA0RXIFG/UCTXIFG 未清导致中断异常。
 - LPM 唤醒后时钟未恢复导致波特率异常。
 - eUSCI UART 波特率不准（BRW/MCTLW 与时钟源设定错）。
-- 设定边界：TX/RX 未交叉/未共地导致无日志 与 LPM 唤醒后时钟未恢复导致波特率异常 不可直接照搬其他型号的复用/时钟/中断设置，需按 MSP430F673x/F672x Datasheet SLAS731 对照复位值与保留位。
+- 设定边界：TX/RX 未交叉/未共地导致无日志与 LPM 唤醒后时钟未恢复导致波特率异常不可直接照搬其他型号的复用/时钟/中断设置，需按 MSP430F673x/F672x Datasheet SLAS731 对照复位值与保留位。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「UART 流控 CTS 阻塞/死锁」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
-- 任务 A（MSP430F6726）：围绕「UART 流控 CTS 阻塞/死锁」在 TX/RX 未交叉/未共地导致无日志 上搭建最小复验，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并复核 `UCA0RXBUF` 的读回值。
-- 任务 B：以 LPM 唤醒后时钟未恢复导致波特率异常 作交叉查验，对照 `UCA0STATW` 与 `P3.3 TX / P3.4 RX（UCA0 UART）` 查验波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 A（MSP430F6726）：围绕「UART 流控 CTS 阻塞/死锁」在 TX/RX 未交叉/未共地导致无日志上搭建最小复验，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并复核 `UCA0RXBUF` 的读回值。
+- 任务 B：以 LPM 唤醒后时钟未恢复导致波特率异常作交叉查验，对照 `UCA0STATW` 与 `P3.3 TX / P3.4 RX（UCA0 UART）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「eUSCI UART 波特率不准（BRW/MCTLW 与时钟源设置错）」边界场景，按本页定位步骤排查并用 `msp430-objcopy -O ihex firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F6726｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 MSP430F6726｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | MSP430F6xx | MSP430F6726
+#  复核命令单 | MSP430F6xx | MSP430F6726
 # 主题: UART 流控 CTS 阻塞/死锁 | 总线: UART | 焦点: TX/RX 未交叉/未共地导致无日志
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 SD24
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P3.0–P3.7（USCI/GPIO，按封装）；SPI TFT（USCI_A0/B0 SPI） | TX/RX 未交叉/未共地导致无日志 / LPM 唤醒后时钟未恢复导致波特率异常 复用与电平核对 | R03-007-P457 |
-| 寄存器与标志 | UCA0RXBUF / UCA0IE | 示例地址 0x1D；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R03-007-R735 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T828 |
-| 错误注入与恢复 | LPM 唤醒后时钟未恢复导致波特率异常 | 轮询超时 36 ms；清标志后重试并记录波形 | R03-007-E422 |
-| 复核命令与证据 | `msp430-objcopy -O ihex firmware.elf firmware.hex` | MSP430F6726；保留日志/抓包/寄存器读回 | R03-007-C651 |
+| 本页引脚组合 | P3.0–P3.7（USCI/GPIO，按封装）；SPI TFT（USCI_A0/B0 SPI） | TX/RX 未交叉/未共地导致无日志 / LPM 唤醒后时钟未恢复导致波特率异常复用与电平核对 | |
+| 寄存器与标志 | UCA0RXBUF / UCA0IE | 示例地址 0x1D；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | LPM 唤醒后时钟未恢复导致波特率异常 | 轮询超时 36 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-objcopy -O ihex firmware.elf firmware.hex` | MSP430F6726；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：P3.0–P3.7（USCI/GPIO，按封装） → UCA0RXBUF → LPM 唤醒后时钟未恢复导致波特率异常 → `msp430-objcopy -O ihex firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-007-msp430f6xx-uart-7767；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xB3 0x81 0x84 0xB8 41` | UART 回显/帧解析比对 | R03-007-V862 |
-| V2 | `3F 0D 0A 0x52 0x19 0xBD 0x8E 41` | UART 回显/帧解析比对 | R03-007-V025 |
-| V3 | `3F 0D 0A 0x1E 0x1F 0x5F 0x6D 41` | UART 回显/帧解析比对 | R03-007-V672 |
-| V4 | `3F 0D 0A 0x08 0xCB 0x82 0x07 41` | UART 回显/帧解析比对 | R03-007-V895 |
-| V5 | `3F 0D 0A 0x5F 0xFD 0xB9 0xEE 41` | UART 回显/帧解析比对 | R03-007-V162 |
-| V6 | `3F 0D 0A 0x0F 0xE2 0x4A 0x74 41` | UART 回显/帧解析比对 | R03-007-V739 |
-| V7 | `3F 0D 0A 0x1F 0x79 0x5D 0x03 41` | UART 回显/帧解析比对 | R03-007-V277 |
-| V8 | `3F 0D 0A 0x8A 0x52 0x48 0xEC 41` | UART 回显/帧解析比对 | R03-007-V829 |
+| V1 | `3F 0D 0A 0xB3 0x81 0x84 0xB8 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x52 0x19 0xBD 0x8E 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x1E 0x1F 0x5F 0x6D 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x08 0xCB 0x82 0x07 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x5F 0xFD 0xB9 0xEE 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x0F 0xE2 0x4A 0x74 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x1F 0x79 0x5D 0x03 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x8A 0x52 0x48 0xEC 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1D; SPEED=400000; BITRATE=250k; SAMPLE=82; TIMEOUT_MS=36
-echo 'R03-007 uart msp430f6xx 034911'
+echo ' uart msp430f6xx 034911'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-007 uart msp430f6xx 034911'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-msp430f6xx-error-001.md)
-- [上一轮同类速查表 R02](./r02-msp430f6xx-error-007.md)
+- [相关速查表：（同系列同表型）](./r03-msp430f6xx-error-001.md)
+- [上一轮同类速查表](./r02-msp430f6xx-error-007.md)
+
+---
+
+**上一篇**：[MSP430F6xx 错误码速查表：UART TX/RX 接反/未共地错误（MSP430F673](./r03-msp430f6xx-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器（MSP430F673](./r03-msp430f6xx-periph-001.md)

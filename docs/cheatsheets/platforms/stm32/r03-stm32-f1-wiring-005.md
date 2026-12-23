@@ -1,18 +1,16 @@
 ---
-title: "STM32F1 模块接线速查表：SPI 多从机片选与共用总线（Nucleo-F103RB · R03-005）"
-description: "STM32F1 模块接线速查表：SPI 多从机片选与共用总线；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F1 模块接线速查表：SPI 多从机片选与共用总线（Nucleo-F103RB）"
+description: "STM32F1 模块接线速查表：SPI 多从机片选与共用总线；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
   - "series/stm32-f1"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
 series: "stm32-f1"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Nucleo-F103RB / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F103 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F1 模块接线速查表：SPI 多从机片选与共用总线（Nucleo-F103RB · R03-005）
+# STM32F1 模块接线速查表：SPI 多从机片选与共用总线（Nucleo-F103RB）
 
-> **适用型号/版本**：STM32F1（代表：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32F1（代表：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **SPI 多从机片选与共用总线｜电平转换与保护**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI 多从机片选与共用总线｜四类总线接线交叉查验**：同页还需查验 I2C：PB6 SCL / PB7 SDA（I2C1）；UART：PA9/PA10（USART1 TX/RX）；CAN：PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）；以免同一排针/跳帽并占用或电平冲突。
 7. **SPI 多从机片选与共用总线｜典型模块接线示例**：按键（PA0 上拉输入 + EXTI0，或 PB0）、旋转编码器 EC11（TIM2 编码器模式 PA0/PA1）、PWM 调光 LED（TIM2_CH1 PA0 或 TIM3_CH1 PA6）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **SPI 多从机片选与共用总线｜驱动设定与软件配合**：HAL_SPI_Transmit() 与 SPI_CR1 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_SPI_ERROR_CRC（CRC 校验失败） 出现时先断线量电平，再查寄存器与日志。
+8. **SPI 多从机片选与共用总线｜驱动设定与软件配合**：HAL_SPI_Transmit 与 SPI_CR1 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_SPI_ERROR_CRC（CRC 校验失败） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI 多从机片选与共用总线｜时钟/终端/走线约束**：NSS 软件管理时从机 CS 由 GPIO 控制，以免 MODF；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI 多从机片选与共用总线｜多模块冲突规划**：并且运用 舵机 SG90（TIM2_CH2 PA1 50 Hz） 与 无源蜂鸣器（TIM3_CH1 PA6） 时列出各自占用引脚/地址/片选/总线实例；查验 SPI_CR2 冲突并分配独立 CS/中断/电源使能。
+10. **SPI 多从机片选与共用总线｜多模块冲突规划**：并且运用舵机 SG90（TIM2_CH2 PA1 50 Hz） 与无源蜂鸣器（TIM3_CH1 PA6） 时列出各自占用引脚/地址/片选/总线实例；查验 SPI_CR2 冲突并分配独立 CS/中断/电源使能。
 11. **SPI 多从机片选与共用总线｜测量、抓包与复用比对**：用 arm-none-eabi-gcc --version 校验设定，用示波器/逻辑分析仪看 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） 波形；迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI 多从机片选与共用总线｜来源与核验边界**：核验日期 2026-12-16；根据 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F103 系列 Datasheet Pin Definitions 与 Alternate function 表；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止使用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-005
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: SPI 多从机片选与共用总线 | 适用: Nucleo-F103RB | SPI 模式 0 */
 #include "stm32f1xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F1（Nucleo-F103RB）的「SPI 多从机片选与共用总线」场景，先锁定焦点资源 WS2812（TIM3 + DMA 或 SPI） 与 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F1（Nucleo-F103RB）的「SPI 多从机片选与共用总线」场景，先锁定焦点资源 WS2812（TIM3 + DMA 或 SPI） 与 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI 多从机片选与共用总线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（Nucleo-F103RB）：围绕「SPI 多从机片选与共用总线」在 WS2812（TIM3 + DMA 或 SPI） 上搭建最小复验，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并查验 `SPI_DR` 的读回值。
-- 任务 B：以 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 作交叉查验，对照 `SPI_CR1` 与 `WS2812（TIM3 + DMA 或 SPI）` 查验波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 作交叉查验，对照 `SPI_CR1` 与 `WS2812（TIM3 + DMA 或 SPI）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Nucleo-F103RB｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 Nucleo-F103RB｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32F1 | Nucleo-F103RB
+#  复核命令单 | STM32F1 | Nucleo-F103RB
 # 主题: SPI 多从机片选与共用总线 | 总线: SPI | 焦点: WS2812（TIM3 + DMA 或 SPI）
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812（TIM3 + DMA 或 SPI）；PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） | WS2812（TIM3 + DMA 或 SPI） / PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 复用与电平核对 | R03-005-P828 |
-| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x26；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | R03-005-R755 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T903 |
-| 错误注入与恢复 | HAL_SPI_ERROR_CRC（CRC 校验失败） | 轮询超时 20 ms；清标志后重试并记录波形 | R03-005-E486 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | Nucleo-F103RB；保留日志/抓包/寄存器读回 | R03-005-C685 |
+| 本页引脚组合 | WS2812（TIM3 + DMA 或 SPI）；PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） | WS2812（TIM3 + DMA 或 SPI） / PB13 SCK / PB14 MISO / PB15 MOSI（SPI2） 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x26；按 ST RM0008 STM32F101/102/103/105/107 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_CRC（CRC 校验失败） | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | Nucleo-F103RB；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：WS2812（TIM3 + DMA 或 SPI） → SPI_CR2 → HAL_SPI_ERROR_CRC（CRC 校验失败） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-005-stm32-f1-spi-9377；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x4A 0xA2 0xE7 0xC8` | SPI 命令/回读字节比对 | R03-005-V328 |
-| V2 | `0x9F 0x55 0xA0 0xCC 0xCE` | SPI 命令/回读字节比对 | R03-005-V933 |
-| V3 | `0x9F 0x24 0x9B 0x08 0x9A` | SPI 命令/回读字节比对 | R03-005-V303 |
-| V4 | `0x9F 0x44 0x70 0xD1 0x55` | SPI 命令/回读字节比对 | R03-005-V407 |
-| V5 | `0x9F 0x11 0xD4 0xF9 0x1C` | SPI 命令/回读字节比对 | R03-005-V476 |
-| V6 | `0x9F 0x12 0x16 0x1E 0x45` | SPI 命令/回读字节比对 | R03-005-V539 |
-| V7 | `0x9F 0x90 0x5C 0x81 0x73` | SPI 命令/回读字节比对 | R03-005-V798 |
-| V8 | `0x9F 0xB9 0x72 0xF2 0x5E` | SPI 命令/回读字节比对 | R03-005-V678 |
+| V1 | `0x9F 0x4A 0xA2 0xE7 0xC8` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x55 0xA0 0xCC 0xCE` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x24 0x9B 0x08 0x9A` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x44 0x70 0xD1 0x55` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x11 0xD4 0xF9 0x1C` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x12 0x16 0x1E 0x45` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x90 0x5C 0x81 0x73` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xB9 0x72 0xF2 0x5E` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x26; SPEED=200000; BITRATE=125k; SAMPLE=76; TIMEOUT_MS=20
-echo 'R03-005 spi stm32-f1 635259'
+echo ' spi stm32-f1 635259'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-005 spi stm32-f1 635259'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-stm32-f1-wiring-006.md)
-- [上一轮同类速查表 R02](./r02-stm32-f1-wiring-005.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f1-wiring-006.md)
+- [上一轮同类速查表](./r02-stm32-f1-wiring-005.md)
+
+---
+
+**上一篇**：[STM32F1 模块接线速查表：SPI Flash/EEPROM 模块接线（Blue Pill](./r03-stm32-f1-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 模块接线速查表：SPI 电平转换与串联电阻接线（STM32F103C8T6](./r03-stm32-f1-wiring-006.md)

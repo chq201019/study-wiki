@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 工具链命令速查表：Arduino 库管理（ATmega16/32 · R01-001）"
-description: "其他 AVR 工具链命令速查表：Arduino 库管理；适用 ATmega16/32 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：Arduino 库管理（ATmega16/32）"
+description: "其他 AVR 工具链命令速查表：Arduino 库管理；适用 ATmega16/32 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega16/32 / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：Arduino 库管理（ATmega16/32 · R01-001）
+# 其他 AVR 工具链命令速查表：Arduino 库管理（ATmega16/32）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega16/32）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega16/32）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -83,11 +81,11 @@ arduino-cli board list && arduino-cli board listall | grep -i avr
 
 - 易错点：库版本锁定；AVR 资源有限，避免大库；检查库与核心兼容。
 - 边界条件：USB-TTL 接 D0/D1 交叉 + GND；DTR 复位电容；波特率匹配 bootloader。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「Arduino 库管理」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「Arduino 库管理」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「Arduino 库管理」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ arduino-cli board list && arduino-cli board listall | grep -i avr
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-avr-other-toolchain-007](./r01-avr-other-toolchain-007.md)
+
+---
+
+**上一篇**：[其他 AVR 移植/验证速查表：从 ATmega328P 迁到 RP2040：DMA 与缓冲（A](./r01-avr-other-porting-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 工具链命令速查表：avrdude 读取 Flash（ATmega1284P · R](./r01-avr-other-toolchain-002.md)

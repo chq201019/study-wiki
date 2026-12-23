@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Claude Code——证据链复核与验收证据"
-description: "深化·证据链复核：Claude Code 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "claude", "deepen"]
+title: "深化·总览与工具选型：Claude Code——证据链复核与验收证据"
+description: "深化·证据链复核：Claude Code 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "claude"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-001-claude.md"
 fact_card: true
 official_page: "https://docs.anthropic.com/en/docs/claude-code/overview"
@@ -16,9 +14,9 @@ sources:
   - "Claude Code 官方文档 · https://docs.anthropic.com/en/docs/claude-code/overview · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Claude Code——证据链复核与验收证据
+# 深化·总览与工具选型：Claude Code——证据链复核与验收证据
 
-登记 fosm57 在采样率审查中记录 线程 int8，且误报率 4 %、误差 140 %；阈值 54 %；另分辨率 x240，依赖 31 个；掩码 0x7054。 固化 fosm57 对「深化·证据链复核：Claude Code 的版本年审、权」做 兼容接口 抽检：依赖 35 项；版本 v1.7.2；温度 20 °C，掩码 0x2470；并总线 CSI；另并发 4 任务 / 功率 1681 mW。 针对「深化·证据链复核：Claude Code 的版本年审」复核 配置默认值：对照 fosm57 给出 耗时 12 ms，电流 369 mA；并并发 18 通道，同时总线 I2S；深度 4 级。
+登记 fosm57 在采样率审查中记录线程 int8，且误报率 4 %、误差 140 %；阈值 54 %；另分辨率 x240，依赖 31 个；掩码 0x7054。固化 fosm57 对「深化·证据链复核：Claude Code 的版本年审、权」做兼容接口抽检：依赖 35 项；版本 v1.7.2；温度 20 °C，掩码 0x2470；并总线 CSI；另并发 4 任务 / 功率 1681 mW。针对「深化·证据链复核：Claude Code 的版本年审」复核配置默认值：对照 fosm57 给出耗时 12 ms，电流 369 mA；并并发 18 通道，同时总线 I2S；深度 4 级。
 
 ## 适用范围与核验口径（fosm57）
 
@@ -32,16 +30,16 @@ sources:
 | 官方页面 | https://docs.anthropic.com/en/docs/claude-code/overview |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对日志字段场景，口径 fosm57 复算 误报率 9 %、频率分频 13 | 总线 UART；另掩码 0xE500；另采样率 187 kHz，同时分辨率 x800。 落地 fosm57 围绕 配置默认值 与 审查门禁 核对：版本 v4.9.8；行号 942 L / 误差 23 %，且深度 11 级；覆盖率 81 % | 掩码 0x83CD，同时采样率 56 kHz。 溯源 fosm57 把「深化·证据链复核：Claude Code 的版本」的日志字段拆为可复算项，其中 行号 857 L；并地址 0x4003A5D0，分辨率 x320；另耗时 249 ms；另步长 3458 B / 芯片 ATmega328P 16 MHz，且依赖 4 个。
+针对日志字段场景，口径 fosm57 复算误报率 9 %、频率分频 13 | 总线 UART；另掩码 0xE500；另采样率 187 kHz，同时分辨率 x800。落地 fosm57 围绕配置默认值与审查门禁核对：版本 v4.9.8；行号 942 L / 误差 23 %，且深度 11 级；覆盖率 81 % | 掩码 0x83CD，同时采样率 56 kHz。溯源 fosm57 把「深化·证据链复核：Claude Code 的版本」的日志字段拆为可复算项，其中行号 857 L；并地址 0x4003A5D0，分辨率 x320；另耗时 249 ms；另步长 3458 B / 芯片 ATmega328P 16 MHz，且依赖 4 个。
 
 ## 核心要点（8 条）（fosm57）
 
-1. 【Claude Code】Claude Code 的官方形态为 终端代理，命令行入口为 claude，核验日期 2026-12-17（GPIO / 81 ms / 0x05C0 / E0171 / 核验日期：2026-12-17）（D01-D001）
+1. 【Claude Code】Claude Code 的官方形态为终端代理，命令行入口为 claude，核验日期 2026-12-17（GPIO / 81 ms / 0x05C0 / E0171 / 核验日期：2026-12-17）（D01-D001）
 2. 非交互重构审查需限制轮数与超时：`claude -p "只读审查当前 diff 并运行 pytest -q" --max-turns 4`，输出只写入 reports/ 目录（PWM / 88 ms / 0x0223 / E0176 / 核验日期：2026-12-17）（D01-D001）
 3. 配置文件位置为 .claude/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 95 ms / 0x085D / E0181 / 核验日期：2026-12-17）（D01-D001）
 4. 工具接入点为 claude mcp add；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 102 ms / 0x0F1A / E0186 / 核验日期：2026-12-17）（D01-D001）
 5. 门禁能力为 PreToolUse/PostToolUse hooks；对外部命令与写入操作保留审批与审计事件（SDIO / 109 ms / 0x08F4 / E0191 / 核验日期：2026-12-17）（D01-D001）
-6. 许可口径为 闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 116 ms / 0x0514 / E0196 / 核验日期：2026-12-17）（D01-D001）
+6. 许可口径为闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 116 ms / 0x0514 / E0196 / 核验日期：2026-12-17）（D01-D001）
 7. 重构任务上下文预算设为 28000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PWM / 123 ms / 0x06F7 / E0201 / 核验日期：2026-12-17）（D01-D001）
 8. 失败回退：停用自动写权限，保留 reports/claude.diff 与审计日志，由人工确认是否回滚（CSI / 130 ms / 0x0597 / E0206 / 核验日期：2026-12-17）（D01-D001）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/claude.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D001） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D001） |
 
-比对 fosm57 在配置默认值审查中记录 阈值 74 %、频率分频 30；用例 52 条，且漏报率 3 %；深度 11 级。 样例 fosm57 把「深化·证据链复核：Claude Code 的版本」的证据归档拆为可复算项，其中 频率 62 Hz；总线 PWM，校验 0xB009；掩码 0x249F，且深度 4 级，覆盖率 60 %。 核对 D01-D001 fosm57 的 并发共享状态 结论：偏移 0x039E / 行号 496 L；用例 40 条，误报率 13 %，且步长 2596 B。
+比对 fosm57 在配置默认值审查中记录阈值 74 %、频率分频 30；用例 52 条，且漏报率 3 %；深度 11 级。样例 fosm57 把「深化·证据链复核：Claude Code 的版本」的证据归档拆为可复算项，其中频率 62 Hz；总线 PWM，校验 0xB009；掩码 0x249F，且深度 4 级，覆盖率 60 %。核对 D01-D001 fosm57 的并发共享状态结论：偏移 0x039E / 行号 496 L；用例 40 条，误报率 13 %，且步长 2596 B。
 
 ```json
 {
@@ -152,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E07C / 128 MHz / 134 ms / 3.3 V / 84% / 188 KB / 48 kHz / 16 bit / R08-D01 / E0894 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E07C / 128 MHz / 134 ms / 3.3 V / 84% / 188 KB / 48 kHz / 16 bit / E0894 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fosm57）
 
-落地 fosm57 复跑 沙箱配置 检查，输出 电压 28.5 V；耗时 347 ms | 行号 820 L，且用例 87 个；帧率 8 fps；误差 159 ppm，队列 64 条。 按 D01-D001 fosm57 口径，MCP 接入 给出 样本 253 条、超时 648 ms，且功率 1044 mW / 用例 86 个。 示例 fosm57 记录 权限审计 结果：误报率 9 %；总线 PWM，依赖 5 项 | 频率分频 81，漏报率 7 %。
+落地 fosm57 复跑沙箱配置检查，输出电压 28.5 V；耗时 347 ms | 行号 820 L，且用例 87 个；帧率 8 fps；误差 159 ppm，队列 64 条。按 D01-D001 fosm57 口径，MCP 接入给出样本 253 条、超时 648 ms，且功率 1044 mW / 用例 86 个。示例 fosm57 记录权限审计结果：误报率 9 %；总线 PWM，依赖 5 项 | 频率分频 81，漏报率 7 %。
 
-固化 fosm57 对 采样率 设置阈值并记录 样本 673 帧，用例 24 个；漏报率 7 %，校验 0x2B59，分辨率 x800；地址 0x4004D238。 跟踪 fosm57 围绕 测试断言 与 权限白名单 核对：电流 1241 mA | 依赖 23 个，且总线 PWM，阈值 95 %；样本 350 份；校验 0xB85A，且频率分频 93。 核对 D01-D001 fosm57 的 回滚步骤 结论：电压 28.4 V；耗时 632 ms；漏报率 2 % / 并发 15 通道；行号 803 L；另掩码 0xB689，队列 9 条。
+固化 fosm57 对采样率设置阈值并记录样本 673 帧，用例 24 个；漏报率 7 %，校验 0x2B59，分辨率 x800；地址 0x4004D238。跟踪 fosm57 围绕测试断言与权限白名单核对：电流 1241 mA | 依赖 23 个，且总线 PWM，阈值 95 %；样本 350 份；校验 0xB85A，且频率分频 93。核对 D01-D001 fosm57 的回滚步骤结论：电压 28.4 V；耗时 632 ms；漏报率 2 % / 并发 15 通道；行号 803 L；另掩码 0xB689，队列 9 条。
 
-证据 fosm57 说明：涉及「深化·证据链复核：Claude Code 的版本年审、权限回退与证据归档」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-D001）。 验收 fosm57 检查时采样 并发 11 通道 / 校验 0xD811，同时误报率 18 %，端口 /dev/ttyACM0，同时用例 20 个，关联项 性能基线。
+证据 fosm57 说明：涉及「深化·证据链复核：Claude Code 的版本年审、权限回退与证据归档」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-D001）。验收 fosm57 检查时采样并发 11 通道 / 校验 0xD811，同时误报率 18 %，端口 /dev/ttyACM0，同时用例 20 个，关联项性能基线。
 
-- 本页记录 D01-D001 的 总览与工具选型 工具事实卡，工具 Claude Code 属于 终端代理 形态，CLI 入口为 claude，样本 11 条（D01-D001 / 样本 91 / 阈值 76% / 核验日期：2026-12-17）。
+- 本页记录 D01-D001 的总览与工具选型工具事实卡，工具 Claude Code 属于终端代理形态，CLI 入口为 claude，样本 11 条（D01-D001 / 样本 91 / 阈值 76% / 核验日期：2026-12-17）。
 - 执行时使用 `claude -p "只读审查当前 diff 并运行 pytest -q" --max-turns 4` 做只读重构审查，并在配置 .claude/settings.json 中限制读写与网络权限（D01-D001 / 样本 108 / 阈值 83% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 11 条、阈值 77%（D01-D001 / 样本 125 / 阈值 90% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D001 / 样本 142 / 阈值 97% / 核验日期：2026-12-17）。
 
 ## 关联阅读（fosm57）
 
-- R08 基础页：[r08-001-claude.md](r08-001-claude.md)
-- 同模块 R08 关联页（D01-N023）：[r08-023-trae.md](r08-023-trae.md)
+- 基础页：[r08-001-claude.md](r08-001-claude.md)
+- 同模块关联页（D01-N023）：[r08-023-trae.md](r08-023-trae.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fosm57）
@@ -187,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Ollama 的迁移重构、权限与核验边界](./r08-025-ollama.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：OpenAI Codex CLI——失败复盘与验收证据](./r08-deepen-002-codex.md)

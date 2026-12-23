@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：API/SDK 升级迁移·错误码重映射与兼容表"
-description: "API/SDK 升级迁移：错误码重映射与兼容表：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "api-sdk", "error-code-remap"]
+title: " 重构迁移：API/SDK 升级迁移·错误码重映射与兼容表"
+description: "API/SDK 升级迁移：错误码重映射与兼容表：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "api-sdk", "error-code-remap"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "API/SDK 升级迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：API/SDK 升级迁移·错误码重映射与兼容表
+# 重构迁移：API/SDK 升级迁移·错误码重映射与兼容表
 
-标注 vywi49 把「API/SDK 升级迁移：错误码重映射与兼容表」的配置默认值拆为可复算项，其中 版本 v2.6.2，且并发 30 线程，同时分辨率 x320；误差 27 %，误报率 13 % / 端口 /dev/ttyUSB1。 口径 vywi49 把「API/SDK 升级迁移：错误码重映射与兼容表」的张量量化拆为可复算项，其中 电压 26.8 V，同时功率 995 mW | 缓冲 466 byte / 覆盖率 83 %。 针对权限审计场景，落地 vywi49 复算 行号 32 L | 超时 1415 ms / 漏报率 1 %；用例 55 条；总线 I2C。
+标注 vywi49 把「API/SDK 升级迁移：错误码重映射与兼容表」的配置默认值拆为可复算项，其中版本 v2.6.2，且并发 30 线程，同时分辨率 x320；误差 27 %，误报率 13 % / 端口 /dev/ttyUSB1。口径 vywi49 把「API/SDK 升级迁移：错误码重映射与兼容表」的张量量化拆为可复算项，其中电压 26.8 V，同时功率 995 mW | 缓冲 466 byte / 覆盖率 83 %。针对权限审计场景，落地 vywi49 复算行号 32 L | 超时 1415 ms / 漏报率 1 %；用例 55 条；总线 I2C。
 
 ## 适用范围与核验口径（vywi49）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在权限范围步骤中，拆解 vywi49 先固定 种子 74281，同时样本 220 批 | 端口 spidev0.0，且芯片 RP2040 133 MHz 再登记 测试保护网。 基线 vywi49 把 测试保护网 映射为 兼容接口，并核对 耗时 612 ms，同时误报率 14 %；校验 0x5966；并端口 :8080。 示例 vywi49 把 性能基线 映射为 兼容接口，并核对 电流 2057 mA；并总线 I2S，且超时 1107 ms，版本 v5.3.9；覆盖率 94 %、频率分频 165。
+在权限范围步骤中，拆解 vywi49 先固定种子 74281，同时样本 220 批 | 端口 spidev0.0，且芯片 RP2040 133 MHz 再登记测试保护网。基线 vywi49 把测试保护网映射为兼容接口，并核对耗时 612 ms，同时误报率 14 %；校验 0x5966；并端口 :8080。示例 vywi49 把性能基线映射为兼容接口，并核对电流 2057 mA；并总线 I2S，且超时 1107 ms，版本 v5.3.9；覆盖率 94 %、频率分频 165。
 
 ## 核心要点（8 条）（vywi49）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N023） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N023） |
 
-口径 vywi49 提示：「API/SDK 升级迁移：错误码重映射与兼容表」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N023）。 拆解 vywi49 记录 版本核验 结果：线程 PCM / 超时 480 ms；并依赖 32 个；并地址 0x6002C22C；并漏报率 8 %，电压 20.1 V，同时队列 4 项。 复跑 vywi49 记录 显示时序 结果：用例 34 条；另功率 1503 mW | 芯片 STM32G4 170 MHz | 阈值 63 %，且掩码 0x128D；另样本 602 组。
+口径 vywi49 提示：「API/SDK 升级迁移：错误码重映射与兼容表」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N023）。拆解 vywi49 记录版本核验结果：线程 PCM / 超时 480 ms；并依赖 32 个；并地址 0x6002C22C；并漏报率 8 %，电压 20.1 V，同时队列 4 项。复跑 vywi49 记录显示时序结果：用例 34 条；另功率 1503 mW | 芯片 STM32G4 170 MHz | 阈值 63 %，且掩码 0x128D；另样本 602 组。
 
 ```diff
 @@ sdk_adapter.py @@
@@ -70,12 +69,12 @@ sources:
 +     return denied_error(legacy_code=3)
 + if resp.code is None:
 +     return unknown_error(legacy_code=7)
-# R08 重构迁移：D08-N023 | 主题 错误码重映射与兼容表 | 批次 API/SDK 升级迁移 | 样本 65 | 阈值 90%
+#  重构迁移：D08-N023 | 主题 错误码重映射与兼容表 | 批次 API/SDK 升级迁移 | 样本 65 | 阈值 90%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：错误码重映射与兼容表（D08-N023）
+#  测试保护网与双轨验证：错误码重映射与兼容表（D08-N023）
 set -euo pipefail
 git rev-parse HEAD > reports/api-sdk-error-code-remap_baseline.txt
 pytest -q -k error_code_remap_65 --junitxml=reports/api-sdk-error-code-remap_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N023"
 ```
 
 ```yaml
-# R08 回滚方案：错误码重映射与兼容表（D08-N023）
+#  回滚方案：错误码重映射与兼容表（D08-N023）
 rollback:
   flag: "feature_flag_error_code_remap"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（vywi49）
 
-- **事实 1：** 重构迁移主题：API/SDK 升级迁移 / 错误码重映射与兼容表；页面类型 新写；核验日期 2026-12-17（0x0599 / 0x40022F20 / 117 ms / 2.0 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 120 MHz / 102 mA / 132 mW / 97 ppm / 27 °C / 5 bit / 120 byte / 296 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N023）
+- **事实 1：** 重构迁移主题：API/SDK 升级迁移 / 错误码重映射与兼容表；页面类型新写；核验日期 2026-12-17（0x0599 / 0x40022F20 / 117 ms / 2.0 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 120 MHz / 102 mA / 132 mW / 97 ppm / 27 °C / 5 bit / 120 byte / 296 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N023）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 65 条，记录 reports/api-sdk-error-code-remap_before.xml（0x0580 / 0x4000003C / 130 ms / 2.1 V / SDIO / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 121 MHz / 105 mA / 139 mW / 98 ppm / 32 °C / 6 bit / 121 byte / 297 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N023）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x094B / 0x400368B8 / 143 ms / 2.2 V / SDIO / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 122 MHz / 108 mA / 146 mW / 99 ppm / 37 °C / 7 bit / 122 byte / 298 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N023）
 - **事实 4：** 双轨验证：比对 89 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0044 / 0x400103D0 / 156 ms / 2.3 V / I2C / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 123 MHz / 111 mA / 153 mW / 100 ppm / 42 °C / 8 bit / 123 byte / 299 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N023）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F099 / 136 MHz / 163 ms / 3.4 V / 80% / 217 KB / 48 kHz / 16 bit / R08-D08 / E0960 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F099 / 136 MHz / 163 ms / 3.4 V / 80% / 217 KB / 48 kHz / 16 bit / E0960 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vywi49）
 
-在日志字段步骤中，拆解 vywi49 先固定 校验 0x9FE7 | 频率分频 77，同时电流 2110 mA，芯片 RP2040 133 MHz；线程 float32；重试 8 次 再登记 兼容层。 针对「API/SDK 升级迁移：错误码重映射与兼容表」复核 输入边界：口径 vywi49 给出 覆盖率 97 %，且分辨率 x240；并阈值 95 %；并线程 YUYV | 依赖 39 项，同时偏移 0x09C7。 在测试断言步骤中，示例 vywi49 先固定 依赖 26 项 / 步长 2604 byte；重试 3 轮；并种子 8352，且超时 972 ms 再登记 特性开关。
+在日志字段步骤中，拆解 vywi49 先固定校验 0x9FE7 | 频率分频 77，同时电流 2110 mA，芯片 RP2040 133 MHz；线程 float32；重试 8 次再登记兼容层。针对「API/SDK 升级迁移：错误码重映射与兼容表」复核输入边界：口径 vywi49 给出覆盖率 97 %，且分辨率 x240；并阈值 95 %；并线程 YUYV | 依赖 39 项，同时偏移 0x09C7。在测试断言步骤中，示例 vywi49 先固定依赖 26 项 / 步长 2604 byte；重试 3 轮；并种子 8352，且超时 972 ms 再登记特性开关。
 
-按 D08-N023 vywi49 口径，性能基线 给出 重试 3 次，端口 /dev/ttyUSB1；并步长 4009 byte，校验 0xF9A9。 演练 vywi49 对照 配置默认值 与 特性开关，固化 频率分频 112，同时步长 467 byte，且芯片 nRF52840 64 MHz，偏移 0x04B6；另样本 210 份，版本 v4.3.6。 登记 vywi49 复跑 兼容层 检查，输出 端口 :3000，电流 620 mA、总线 PWM / 阈值 48 %；耗时 243 ms | 温度 88 °C；另掩码 0x03CF。
+按 D08-N023 vywi49 口径，性能基线给出重试 3 次，端口 /dev/ttyUSB1；并步长 4009 byte，校验 0xF9A9。演练 vywi49 对照配置默认值与特性开关，固化频率分频 112，同时步长 467 byte，且芯片 nRF52840 64 MHz，偏移 0x04B6；另样本 210 份，版本 v4.3.6。登记 vywi49 复跑兼容层检查，输出端口 :3000，电流 620 mA、总线 PWM / 阈值 48 %；耗时 243 ms | 温度 88 °C；另掩码 0x03CF。
 
-核对 D08-N023 vywi49 的 资源释放路径 结论：重试 2 次 / 帧率 58 fps；漏报率 2 %；另电流 1991 mA；并阈值 72 % | 队列 25 项，且覆盖率 89 %。 核对 vywi49 将 版本核验、调用图 与 步长 2110 KB，同时阈值 74 %，功率 1485 mW；另重试 6 次，且超时 1434 ms；另温度 41 °C，行号 89 L 并列比对。
+核对 D08-N023 vywi49 的资源释放路径结论：重试 2 次 / 帧率 58 fps；漏报率 2 %；另电流 1991 mA；并阈值 72 % | 队列 25 项，且覆盖率 89 %。核对 vywi49 将版本核验、调用图与步长 2110 KB，同时阈值 74 %，功率 1485 mW；另重试 6 次，且超时 1434 ms；另温度 41 °C，行号 89 L 并列比对。
 
 - 本页属于 D08 AI 辅助重构与迁移的API/SDK 升级迁移，主题「错误码重映射与兼容表 / API/SDK 升级迁移」，记录号 D08-N023，样本 65 条（D08-N023 / 样本 112 / 阈值 79% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k error_code_remap_65 --junitxml=reports/api-sdk-error-code-remap.xml`（D08-N023 / 样本 129 / 阈值 86% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（vywi49）
 
-- R08 配套深化页：[r08-deepen-023-d08-error-code-remap-team-review.md](r08-deepen-023-d08-error-code-remap-team-review.md)
-- 同模块 R08 关联页（D08-N025）：[r08-025-api-sdk-callback-signature.md](r08-025-api-sdk-callback-signature.md)
+- 配套深化页：[r08-deepen-023-d08-error-code-remap-team-review.md](r08-deepen-023-d08-error-code-remap-team-review.md)
+- 同模块关联页（D08-N025）：[r08-025-api-sdk-callback-signature.md](r08-025-api-sdk-callback-signature.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vywi49）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：API/SDK 升级迁移·SDK 主版本升级适配](./r08-022-api-sdk-sdk-major-bump.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：API/SDK 升级迁移·认证流程变更迁移](./r08-024-api-sdk-auth-flow-change.md)

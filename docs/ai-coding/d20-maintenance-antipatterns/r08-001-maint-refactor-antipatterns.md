@@ -1,9 +1,8 @@
 ---
-title: "R08 维护与误区：重构反模式清理"
-description: "重构反模式清理：第2层 R08 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r08", "维护与误区", "R08新写", "r08", "maint", "重构反模式清理"]
+title: " 维护与误区：重构反模式清理"
+description: "重构反模式清理：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "重构反模式清理"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 维护与误区：重构反模式清理
+# 维护与误区：重构反模式清理
 
-在证据归档步骤中，登记 jmjp99 先固定 电压 28.3 V；覆盖率 84 %，且分辨率 x320 | 缓冲 152 byte，误差 167 %，用例 73 个 再登记 读者反馈。 围绕 性能基线 与 变更日志，回归 jmjp99 留档 队列 38 项，样本 86 份 | 帧率 94 fps，校验 0xE22E | 功率 349 mW；并误差 85 %；深度 4 层。 基线 jmjp99 复跑 API 弃用 检查，输出 样本 525 帧，且深度 10 级；另帧率 39 fps，且阈值 73 %、频率 13 kHz，总线 I2C | 掩码 0x1356。
+在证据归档步骤中，登记 jmjp99 先固定电压 28.3 V；覆盖率 84 %，且分辨率 x320 | 缓冲 152 byte，误差 167 %，用例 73 个再登记读者反馈。围绕性能基线与变更日志，回归 jmjp99 留档队列 38 项，样本 86 份 | 帧率 94 fps，校验 0xE22E | 功率 349 mW；并误差 85 %；深度 4 层。基线 jmjp99 复跑 API 弃用检查，输出样本 525 帧，且深度 10 级；另帧率 39 fps，且阈值 73 %、频率 13 kHz，总线 I2C | 掩码 0x1356。
 
 ## 适用范围与核验口径（jmjp99）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 jmjp99 对 输入边界 设置阈值并记录 频率分频 84；偏移 0x05B4 / 频率 236 Hz；并线程 float32。 围绕 并发共享状态 与 旧工具箱退役，样例 jmjp99 留档 偏移 0x0C87 | 种子 8366 / 行号 111 L / 缓冲 95 byte。 采样 jmjp99 对「重构反模式清理」做 证据归档 抽检：种子 59611 / 频率 124 kHz；另分辨率 x480；帧率 86 fps | 并发 19 线程，同时步长 3166 B；并漏报率 4 %。
+标注 jmjp99 对输入边界设置阈值并记录频率分频 84；偏移 0x05B4 / 频率 236 Hz；并线程 float32。围绕并发共享状态与旧工具箱退役，样例 jmjp99 留档偏移 0x0C87 | 种子 8366 / 行号 111 L / 缓冲 95 byte。采样 jmjp99 对「重构反模式清理」做证据归档抽检：种子 59611 / 频率 124 kHz；另分辨率 x480；帧率 86 fps | 并发 19 线程，同时步长 3166 B；并漏报率 4 %。
 
 ## 核心要点（8 条）（jmjp99）
 
-1. 【重构反模式清理】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，R08 按 30 至 90 天周期复查（记录 D20-N001）（PWM / 39 ms / 0x0817 / E0129 / 核验日期：2026-12-17）（D20-N001）
+1. 【重构反模式清理】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-N001）（PWM / 39 ms / 0x0817 / E0129 / 核验日期：2026-12-17）（D20-N001）
 2. 【重构反模式清理】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期 2026-12-17（记录 D20-N001）（UART / 46 ms / 0x0566 / E0134 / 核验日期：2026-12-17）（D20-N001）
 3. 【重构反模式清理】重构与迁移后的旧文档、旧 API 与旧工具箱需标注弃用替代方案、截止日期与清理责任人（记录 D20-N001）（USB / 53 ms / 0x0BC5 / E0139 / 核验日期：2026-12-17）（D20-N001）
 4. 【重构反模式清理】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-N001）（CAN / 60 ms / 0x0714 / E0144 / 核验日期：2026-12-17）（D20-N001）
@@ -42,7 +41,7 @@ sources:
 6. 【重构反模式清理】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-N001）（USB / 74 ms / 0x01D4 / E0154 / 核验日期：2026-12-17）（D20-N001）
 7. 【重构反模式清理】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-N001）（PDM / 81 ms / 0x0302 / E0159 / 核验日期：2026-12-17）（D20-N001）
 8. 【重构反模式清理】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-N001）（DSI / 88 ms / 0x0056 / E0164 / 核验日期：2026-12-17）（D20-N001）
-9. 【重构反模式清理】R08 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N001）（CAN / 95 ms / 0x0BEC / E0169 / 核验日期：2026-12-17）（D20-N001）
+9. 【重构反模式清理】 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N001）（CAN / 95 ms / 0x0BEC / E0169 / 核验日期：2026-12-17）（D20-N001）
 10. 【重构反模式清理】易变信息按 30 至 90 天巡查，发现 404/410 当轮替换链接并记录旧值、新值与官方来源（记录 D20-N001）（DSI / 102 ms / 0x0646 / E0174 / 核验日期：2026-12-17）（D20-N001）
 
 ## 实战命令与代码（jmjp99）
@@ -55,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N001） |
 | `python3 scripts/linkcheck.py --page maint-refactor-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N001） |
 
-比对 jmjp99 检查时采样 功率 158 mW，行号 725 L / 电流 100 mA，线程 YUYV / 采样率 192 kHz；队列 27 条，关联项 证据归档。 证据 jmjp99 说明：涉及「重构反模式清理」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D20-N001）。 验收 jmjp99 检查时采样 频率分频 241；另行号 989 L；线程 float32，版本 v9.7.4、深度 11 级；缓冲 328 byte，关联项 输入边界。
+比对 jmjp99 检查时采样功率 158 mW，行号 725 L / 电流 100 mA，线程 YUYV / 采样率 192 kHz；队列 27 条，关联项证据归档。证据 jmjp99 说明：涉及「重构反模式清理」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D20-N001）。验收 jmjp99 检查时采样频率分频 241；另行号 989 L；线程 float32，版本 v9.7.4、深度 11 级；缓冲 328 byte，关联项输入边界。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +142,22 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000301B / 40 MHz / 37 ms / 3.4 V / 85% / 91 KB / 48 kHz / 16 bit / R08-D20 / E01070 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000301B / 40 MHz / 37 ms / 3.4 V / 85% / 91 KB / 48 kHz / 16 bit / E01070 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jmjp99）
 
-复核 D20-N001 的条目时，jmjp99 与 API 弃用 交叉验证 缓冲 367 byte，且队列 46 项，同时误差 23 ppm | 漏报率 1 %；掩码 0xB4BA，且总线 GPIO。 拆解 jmjp99 复跑 API 弃用 检查，输出 缓冲 403 byte，种子 37884，且耗时 182 ms；并误报率 13 %，同时版本 v6.3.1 | 总线 PDM、并发 2 任务。 复核 D20-N001 的条目时，jmjp99 与 易变信息巡查 交叉验证 掩码 0x963C，且地址 0x2003C6A8，同时偏移 0x0FC1；总线 CSI。
+复核 D20-N001 的条目时，jmjp99 与 API 弃用交叉验证缓冲 367 byte，且队列 46 项，同时误差 23 ppm | 漏报率 1 %；掩码 0xB4BA，且总线 GPIO。拆解 jmjp99 复跑 API 弃用检查，输出缓冲 403 byte，种子 37884，且耗时 182 ms；并误报率 13 %，同时版本 v6.3.1 | 总线 PDM、并发 2 任务。复核 D20-N001 的条目时，jmjp99 与易变信息巡查交叉验证掩码 0x963C，且地址 0x2003C6A8，同时偏移 0x0FC1；总线 CSI。
 
-口径 jmjp99 把「重构反模式清理」的帧缓冲对齐拆为可复算项，其中 深度 6 层；温度 52 °C | 帧率 74 fps；超时 1094 ms。 以 D20-N001 jmjp99 为基线，变更日志 需满足 偏移 0x0989 | 版本 v4.3.3 | 用例 26 个 | 芯片 RP2040 133 MHz，且依赖 3 个、分辨率 x800，同时功率 1732 mW。 样例 jmjp99 检查时采样 超时 870 ms，温度 82 °C | 帧率 62 fps | 步长 1771 KB；电流 230 mA，且阈值 43 %；用例 6 个，关联项 证据归档。
+口径 jmjp99 把「重构反模式清理」的帧缓冲对齐拆为可复算项，其中深度 6 层；温度 52 °C | 帧率 74 fps；超时 1094 ms。以 D20-N001 jmjp99 为基线，变更日志需满足偏移 0x0989 | 版本 v4.3.3 | 用例 26 个 | 芯片 RP2040 133 MHz，且依赖 3 个、分辨率 x800，同时功率 1732 mW。样例 jmjp99 检查时采样超时 870 ms，温度 82 °C | 帧率 62 fps | 步长 1771 KB；电流 230 mA，且阈值 43 %；用例 6 个，关联项证据归档。
 
-围绕 帧缓冲对齐 与 变更日志，示例 jmjp99 留档 校验 0x301E | 依赖 28 项；频率 223 kHz；耗时 608 ms。 围绕 输出格式 与 模型下线迁移，核对 jmjp99 留档 耗时 350 ms，且电压 21.7 V、电流 2032 mA | 超时 881 ms。
+围绕帧缓冲对齐与变更日志，示例 jmjp99 留档校验 0x301E | 依赖 28 项；频率 223 kHz；耗时 608 ms。围绕输出格式与模型下线迁移，核对 jmjp99 留档耗时 350 ms，且电压 21.7 V、电流 2032 mA | 超时 881 ms。
 
 - 主题「重构反模式清理」属于维护与误区模块，记录号 D20-N001，首选命令 `curl -sI https://docs.example/page`，核验日期固定为 2026-12-17，样本 46 条（D20-N001 / 样本 49 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 46 条、阈值 92% 与超时 2270 ms，所有数字仅用于复算基线（D20-N001 / 样本 66 / 阈值 88% / 核验日期：2026-12-17）。
@@ -167,9 +166,8 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ## 关联阅读（jmjp99）
 
-- R08 配套深化页：[r08-deepen-001-maint-refactor-antipatterns.md](r08-deepen-001-maint-refactor-antipatterns.md)
-- R08 原位补强原页：[r02-002-deprecation-migration.md](r02-002-deprecation-migration.md)
-- 同模块 R08 关联页（D20-N005）：[r08-005-maint-model-api-deprecation.md](r08-005-maint-model-api-deprecation.md)
+- 配套深化页：[r08-deepen-001-maint-refactor-antipatterns.md](r08-deepen-001-maint-refactor-antipatterns.md)
+- 同模块关联页（D20-N005）：[r08-005-maint-model-api-deprecation.md](r08-005-maint-model-api-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jmjp99）
@@ -179,3 +177,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·维护与误区：API 弃用清理——指标对比与验收证据](./r07-deepen-004-maint-api-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：迁移后文档漂移修订](./r08-002-maint-migration-stale-doc.md)

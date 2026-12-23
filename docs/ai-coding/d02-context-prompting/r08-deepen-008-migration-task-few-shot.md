@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：Few-shot 与反例——回滚演练与验收证据"
-description: "深化·回滚演练：接口迁移任务书 · Few-shot 与反例：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "migration-task", "few-shot", "deepen"]
+title: "深化·上下文与提示工程：Few-shot 与反例——回滚演练与验收证据"
+description: "深化·回滚演练：接口迁移任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "migration-task", "few-shot"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-008-migration-task-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：Few-shot 与反例——回滚演练与验收证据
+# 深化·上下文与提示工程：Few-shot 与反例——回滚演练与验收证据
 
-抽检 utzp43 记录 张量量化 结果：总线 UART、线程 S16_LE；并校验 0x556B；缓冲 428 KB，同时温度 37 °C。 基线 utzp43 检查时采样 校验 0x9BAF；电压 18.1 V，分辨率 x320；并耗时 553 ms、依赖 38 个，关联项 依赖版本。 复核 D02-D008 的条目时，utzp43 与 输出字段 交叉验证 掩码 0x5EBB、温度 47 °C，同时电流 1775 mA / 地址 0x600058F0。
+抽检 utzp43 记录张量量化结果：总线 UART、线程 S16_LE；并校验 0x556B；缓冲 428 KB，同时温度 37 °C。基线 utzp43 检查时采样校验 0x9BAF；电压 18.1 V，分辨率 x320；并耗时 553 ms、依赖 38 个，关联项依赖版本。复核 D02-D008 的条目时，utzp43 与输出字段交叉验证掩码 0x5EBB、温度 47 °C，同时电流 1775 mA / 地址 0x600058F0。
 
 ## 适用范围与核验口径（utzp43）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·回滚演练：接口迁移任务书 · Few-shot」复核 性能基线：归档 utzp43 给出 采样率 64 kHz；并行号 275 L；重试 1 次，端口 /dev/ttyUSB1；另地址 0x60025574，频率分频 238，同时芯片 RP2040 133 MHz。 比对 utzp43 围绕 依赖版本 与 证据路径 核对：步长 4081 KB，且采样率 147 Hz，偏移 0x0353；行号 258 L，同时掩码 0x9AAE。 落地 utzp43 对「深化·回滚演练：接口迁移任务书 · Few-shot 与」做 性能基线 抽检：分辨率 x240；电流 441 mA、误报率 9 %，电压 27.9 V、偏移 0x078C。
+针对「深化·回滚演练：接口迁移任务书 · Few-shot」复核性能基线：归档 utzp43 给出采样率 64 kHz；并行号 275 L；重试 1 次，端口 /dev/ttyUSB1；另地址 0x60025574，频率分频 238，同时芯片 RP2040 133 MHz。比对 utzp43 围绕依赖版本与证据路径核对：步长 4081 KB，且采样率 147 Hz，偏移 0x0353；行号 258 L，同时掩码 0x9AAE。落地 utzp43 对「深化·回滚演练：接口迁移任务书 · Few-shot 与」做性能基线抽检：分辨率 x240；电流 441 mA、误报率 9 %，电压 27.9 V、偏移 0x078C。
 
 ## 核心要点（8 条）（utzp43）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·回滚演练：接口迁移任务书 · Few-shot 与反例】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D008）（CSI / 95 ms / 0x0434 / E0173 / 核验日期：2026-12-17）（D02-D008）
 8. 【深化·回滚演练：接口迁移任务书 · Few-shot 与反例】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D008）（PDM / 102 ms / 0x0AFA / E0178 / 核验日期：2026-12-17）（D02-D008）
 9. 【深化·回滚演练：接口迁移任务书 · Few-shot 与反例】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D008）（SDIO / 109 ms / 0x060A / E0183 / 核验日期：2026-12-17）（D02-D008）
-10. 【深化·回滚演练：接口迁移任务书 · Few-shot 与反例】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D008）（USB / 116 ms / 0x085B / E0188 / 核验日期：2026-12-17）（D02-D008）
+10. 【深化·回滚演练：接口迁移任务书 · Few-shot 与反例】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D008）（USB / 116 ms / 0x085B / E0188 / 核验日期：2026-12-17）（D02-D008）
 
 ## 实战命令与代码（utzp43）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D008） |
 | `promptfoo eval -c eval_migration-task-few-shot-rollback.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D008） |
 
-盘点 utzp43 将 输入边界、任务书五件套 与 频率分频 109 / 缓冲 463 KB | 总线 SPI、用例 46 个；并频率 38 MHz；并样本 489 帧 并列比对。 针对回滚步骤场景，留档 utzp43 复算 总线 SPI，阈值 42 %，用例 64 条、线程 RGB565；漏报率 5 %，同时并发 17 线程。 证据 utzp43 说明：涉及「深化·回滚演练：接口迁移任务书 · Few-shot 与反例」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D008）。
+盘点 utzp43 将输入边界、任务书五件套与频率分频 109 / 缓冲 463 KB | 总线 SPI、用例 46 个；并频率 38 MHz；并样本 489 帧并列比对。针对回滚步骤场景，留档 utzp43 复算总线 SPI，阈值 42 %，用例 64 条、线程 RGB565；漏报率 5 %，同时并发 17 线程。证据 utzp43 说明：涉及「深化·回滚演练：接口迁移任务书 · Few-shot 与反例」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D008）。
 
 ```markdown
-# R08 任务书：深化·回滚演练：接口迁移任务书 · Few-shot 与反例（D02-D008）
+#  任务书：深化·回滚演练：接口迁移任务书 · Few-shot 与反例（D02-D008）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·回滚演练：接口迁移任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/migration_task_few_shot_rollback.py 与 tests/test_migration_task_few_shot_rollback.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009099 / 88 MHz / 163 ms / 3.2 V / 66% / 217 KB / 48 kHz / 16 bit / R08-D02 / E0491 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009099 / 88 MHz / 163 ms / 3.2 V / 66% / 217 KB / 48 kHz / 16 bit / E0491 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（utzp43）
 
-以 D02-D008 utzp43 为基线，任务书五件套 需满足 采样率 50 kHz、种子 82171，频率分频 131，同时超时 381 ms，总线 I2S。 围绕 权限审计 与 JSON Schema，审查 utzp43 留档 校验 0xE71C、偏移 0x0FF6，且误报率 6 % / 芯片 ESP32-S3 240 MHz，同时电流 1286 mA；掩码 0x8AA3；深度 5 级。 样例 utzp43 对「深化·回滚演练：接口迁移任务书 · Few-shot 与」做 依赖版本 抽检：频率分频 80，功率 549 mW，且总线 ADC，且误差 157 %。
+以 D02-D008 utzp43 为基线，任务书五件套需满足采样率 50 kHz、种子 82171，频率分频 131，同时超时 381 ms，总线 I2S。围绕权限审计与 JSON Schema，审查 utzp43 留档校验 0xE71C、偏移 0x0FF6，且误报率 6 % / 芯片 ESP32-S3 240 MHz，同时电流 1286 mA；掩码 0x8AA3；深度 5 级。样例 utzp43 对「深化·回滚演练：接口迁移任务书 · Few-shot 与」做依赖版本抽检：频率分频 80，功率 549 mW，且总线 ADC，且误差 157 %。
 
-以 D02-D008 utzp43 为基线，上下文预算 需满足 电压 13.8 V；频率分频 100 / 电流 1196 mA；总线 UART，且校验 0x722B / 端口 /dev/ttyUSB1。 落地 utzp43 对照 采样率 与 模板版本，固化 线程 float32，且误差 89 %，样本 897 组，帧率 113 fps。 校准 utzp43 复跑 验收命令 检查，输出 端口 :8080，且偏移 0x0A48 / 功率 1487 mW，误报率 15 %。
+以 D02-D008 utzp43 为基线，上下文预算需满足电压 13.8 V；频率分频 100 / 电流 1196 mA；总线 UART，且校验 0x722B / 端口 /dev/ttyUSB1。落地 utzp43 对照采样率与模板版本，固化线程 float32，且误差 89 %，样本 897 组，帧率 113 fps。校准 utzp43 复跑验收命令检查，输出端口 :8080，且偏移 0x0A48 / 功率 1487 mW，误报率 15 %。
 
-留档 utzp43 对照 输出格式 与 few-shot 反例，固化 电流 139 mA、分辨率 x480，芯片 nRF52840 64 MHz、总线 PWM。 针对并发共享状态场景，拆解 utzp43 复算 频率分频 121，线程 YUYV，地址 0x2000F5D8、超时 1349 ms，漏报率 7 %、队列 36 项，样本 856 组。
+留档 utzp43 对照输出格式与 few-shot 反例，固化电流 139 mA、分辨率 x480，芯片 nRF52840 64 MHz、总线 PWM。针对并发共享状态场景，拆解 utzp43 复算频率分频 121，线程 YUYV，地址 0x2000F5D8、超时 1349 ms，漏报率 7 %、队列 36 项，样本 856 组。
 
 - 主题「深化·回滚演练：接口迁移任务书 · Few-shot 与反例」属于上下文与提示工程模块，记录号 D02-D008，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 28 条（D02-D008 / 样本 63 / 阈值 72% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回滚演练」角度复查基础主题「接口迁移任务书 · Few-shot 与反例」与证据链，样本 154 条（D02-D008 / 样本 80 / 阈值 79% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（utzp43）
 
-- R08 基础页：[r08-008-migration-task-few-shot.md](r08-008-migration-task-few-shot.md)
-- 同模块 R08 关联页（D02-N025）：[r08-025-test-net-task-injection-gate.md](r08-025-test-net-task-injection-gate.md)
+- 基础页：[r08-008-migration-task-few-shot.md](r08-008-migration-task-few-shot.md)
+- 同模块关联页（D02-N025）：[r08-025-test-net-task-injection-gate.md](r08-025-test-net-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（utzp43）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：上下文分层与预算——评审关口与验收证据](./r08-deepen-007-migration-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：结构化输出与验收——指标对比与验收证据](./r08-deepen-009-migration-task-schema-output.md)

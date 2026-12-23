@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：测试与交付度量"
-description: "测试与交付度量：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "metrics"]
+description: "测试与交付度量：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "metrics"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -16,7 +15,7 @@ sources:
 
 # 团队流程与治理：测试与交付度量
 
-口径 vakp21：电压 2.9 V、掩码 0x0F5D、样本 76 条、频率 398 kHz。 跟踪 vakp21：偏移 0xAF17，重试 1 次，阈值 85 %，频率 521 kHz；主题 测试与交付度量。 样例 vakp21：频率 781 kHz，校验 0x2937，电压 1.9 V，偏移 0x6260。
+口径 vakp21：电压 2.9 V、掩码 0x0F5D、样本 76 条、频率 398 kHz。跟踪 vakp21：偏移 0xAF17，重试 1 次，阈值 85 %，频率 521 kHz；主题测试与交付度量。样例 vakp21：频率 781 kHz，校验 0x2937，电压 1.9 V，偏移 0x6260。
 
 ## 适用范围与核验口径（vzfioz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 vakp21：总线 ADC；时钟 49 MHz；步长 15 B；电流 781 mA；掩码 0x6768。 验收 vakp21：电压 2.6 V，步长 11 KB，温度 48 °C，校验 0x54E0，偏移 0xF8F7，阈值 71 %。 记录 vakp21：阈值 78 %；电压 2.7 V；总线 GPIO；掩码 0xDA87；接口 DMA；偏移 0x4CE5。
+口径 vakp21：总线 ADC；时钟 49 MHz；步长 15 B；电流 781 mA；掩码 0x6768。验收 vakp21：电压 2.6 V，步长 11 KB，温度 48 °C，校验 0x54E0，偏移 0xF8F7，阈值 71 %。记录 vakp21：阈值 78 %；电压 2.7 V；总线 GPIO；掩码 0xDA87；接口 DMA；偏移 0x4CE5。
 
 ## 核心要点（8 条）（vzfioz）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-006） |
 | `python3 scripts/check_governance.py --module metrics` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-006） |
 
-口径 vakp21：掩码 0xB121，重试 2 轮，偏移 0xDE3B，频率 254 kHz，接口 PWM，总线 PWM。 核对 vakp21：功率 417 mW，电压 2.5 V，时钟 63 MHz，温度 36 °C。 归档 vakp21：超时 259 ms，功率 496 mW，时钟 227 MHz，温度 90 °C，掩码 0x6768。
+口径 vakp21：掩码 0xB121，重试 2 轮，偏移 0xDE3B，频率 254 kHz，接口 PWM，总线 PWM。核对 vakp21：功率 417 mW，电压 2.5 V，时钟 63 MHz，温度 36 °C。归档 vakp21：超时 259 ms，功率 496 mW，时钟 227 MHz，温度 90 °C，掩码 0x6768。
 
 ```markdown
 # AGENTS.md（%s）
@@ -144,27 +143,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000601F / 64 MHz / 41 ms / 3.3 V / 92% / 95 KB / R06-D16 / E0727 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000601F / 64 MHz / 41 ms / 3.3 V / 92% / 95 KB / E0727 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vzfioz）
 
-对照 vakp21：超时 210 ms；总线 UART；电压 1.8 V；掩码 0xDA87；频率 761 kHz；样本 30 份。 口径 vakp21：时钟 8 MHz，超时 193 ms，重试 5 次，接口 I2C，电流 337 mA。 跟踪 vakp21：总线 GPIO、功率 196 mW、步长 61 B、重试 7 次、温度 46 °C；命令 pytest -q。
+对照 vakp21：超时 210 ms；总线 UART；电压 1.8 V；掩码 0xDA87；频率 761 kHz；样本 30 份。口径 vakp21：时钟 8 MHz，超时 193 ms，重试 5 次，接口 I2C，电流 337 mA。跟踪 vakp21：总线 GPIO、功率 196 mW、步长 61 B、重试 7 次、温度 46 °C；命令 pytest -q。
 
-样例 vakp21：校验 0x24A0，接口 DMA，掩码 0xD04E，总线 I2C。 口径 vakp21：超时 530 ms，接口 UART，功率 739 mW，频率 764 kHz，温度 27 °C，电压 3.0 V。 示例 vakp21：重试 7 轮；时钟 146 MHz；样本 94 份；步长 15 KB；掩码 0x6768。
+样例 vakp21：校验 0x24A0，接口 DMA，掩码 0xD04E，总线 I2C。口径 vakp21：超时 530 ms，接口 UART，功率 739 mW，频率 764 kHz，温度 27 °C，电压 3.0 V。示例 vakp21：重试 7 轮；时钟 146 MHz；样本 94 份；步长 15 KB；掩码 0x6768。
 
-样例 vakp21：功率 772 mW，总线 GPIO，超时 325 ms，掩码 0xDA87。 验收 vakp21：步长 59 KB；重试 1 次；温度 84 °C；掩码 0xDA87。 样例 vakp21：重试 4 次；样本 24 份；总线 DMA；超时 87 ms；时钟 92 MHz。 归档 vakp21：掩码 0xB121、接口 UART、温度 79 °C、重试 2 轮、偏移 0xF8F7。 口径 vakp21：校验 0x24A0，频率 720 kHz，温度 90 °C，功率 743 mW，步长 58 KB。
+样例 vakp21：功率 772 mW，总线 GPIO，超时 325 ms，掩码 0xDA87。验收 vakp21：步长 59 KB；重试 1 次；温度 84 °C；掩码 0xDA87。样例 vakp21：重试 4 次；样本 24 份；总线 DMA；超时 87 ms；时钟 92 MHz。归档 vakp21：掩码 0xB121、接口 UART、温度 79 °C、重试 2 轮、偏移 0xF8F7。口径 vakp21：校验 0x24A0，频率 720 kHz，温度 90 °C，功率 743 mW，步长 58 KB。
 
 ## 关联阅读（vzfioz）
 
-- R06 配套深化页：[r06-deepen-006-metrics.md](r06-deepen-006-metrics.md)
-- 同模块 R06 关联页（D16-new-008）：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
+- 配套深化页：[r06-deepen-006-metrics.md](r06-deepen-006-metrics.md)
+- 同模块关联页（D16-new-008）：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vzfioz）
 
-归档 vakp21：总线 PWM、样本 54 份、时钟 234 MHz、功率 100 mW。 复核 vakp21：步长 5 B，温度 15 °C，总线 PWM，重试 7 次。 对照 vakp21：温度 71 °C、接口 UART、偏移 0xDE3B、总线 I2C、频率 176 kHz。 配置 vakp21：掩码 0xB121、时钟 138 MHz、总线 CAN、阈值 62 %、样本 76 组、温度 76 °C。 提醒 vakp21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试与交付度量」记录不符以官方最新页面为准。 核对 vakp21：记录 D16-new-006 的主题为「测试与交付度量」，命令 pytest -q 的退出码与原始输出需一并归档。
+归档 vakp21：总线 PWM、样本 54 份、时钟 234 MHz、功率 100 mW。复核 vakp21：步长 5 B，温度 15 °C，总线 PWM，重试 7 次。对照 vakp21：温度 71 °C、接口 UART、偏移 0xDE3B、总线 I2C、频率 176 kHz。配置 vakp21：掩码 0xB121、时钟 138 MHz、总线 CAN、阈值 62 %、样本 76 组、温度 76 °C。提醒 vakp21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试与交付度量」记录不符以官方最新页面为准。核对 vakp21：记录 D16-new-006 的主题为「测试与交付度量」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：代码所有权与评审责任](./r06-005-code-ownership.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：团队培训与能力矩阵](./r06-007-training.md)

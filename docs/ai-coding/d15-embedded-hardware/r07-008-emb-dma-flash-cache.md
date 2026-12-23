@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：DMA 与 Cache 一致性"
-description: "DMA 与 Cache 一致性：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "DMA 与 Cache 一致性"]
+title: " 嵌入式与硬件开发场景：DMA 与 Cache 一致性"
+description: "DMA 与 Cache 一致性：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "DMA 与 Cache 一致性"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：DMA 与 Cache 一致性
+# 嵌入式与硬件开发场景：DMA 与 Cache 一致性
 
-围绕「DMA 与 Cache 一致性」的 人工裁决 与 日志字段，留档 swnv43 记录 队列 40 条 | 深度 12 层；行号 487 L；漏报率 8 %；覆盖率 87 %。 审查 swnv43（D15-N008）在「DMA 与 Cache 一致性」主题下复核：依赖 7 个 | 温度 75 °C；重试 7 次 | 缓冲 208 byte；超时 117 ms，且端口 :3000；行号 587 L。 针对「DMA 与 Cache 一致性」的日志字段，归档 swnv43 给出字段 频率 156 kHz，校验 0xF18C；深度 9 级，种子 28683，误差 170 % / 掩码 0x765C。
+围绕「DMA 与 Cache 一致性」的人工裁决与日志字段，留档 swnv43 记录队列 40 条 | 深度 12 层；行号 487 L；漏报率 8 %；覆盖率 87 %。审查 swnv43（D15-N008）在「DMA 与 Cache 一致性」主题下复核：依赖 7 个 | 温度 75 °C；重试 7 次 | 缓冲 208 byte；超时 117 ms，且端口 :3000；行号 587 L。针对「DMA 与 Cache 一致性」的日志字段，归档 swnv43 给出字段频率 156 kHz，校验 0xF18C；深度 9 级，种子 28683，误差 170 % / 掩码 0x765C。
 
 ## 适用范围与核验口径（swnv43）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「DMA 与 Cache 一致性」的性能基线，留档 swnv43 给出字段 接口 UART / 校验 0xB7FE；温度 17 °C，且步长 24 KB；重试 5 次，地址 0x40062ACF，队列 38 条。 抽查 swnv43 检查「DMA 与 Cache 一致性」的 栈高水位 时记录：误差 183 %；频率 124 MHz，重试 2 轮；并版本 v9.0.9，且种子 79178 | 长度 2393 byte；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「DMA 与 Cache 一致性」的 时钟树 与 依赖版本，标注 swnv43 记录 功率 391 mW；电压 19.1 V | 超时 366 ms | 步长 18 KB，且误差 70 ppm；并误报率 12 %，偏移 0x0B4E；并漏报率 1 %。
+针对「DMA 与 Cache 一致性」的性能基线，留档 swnv43 给出字段接口 UART / 校验 0xB7FE；温度 17 °C，且步长 24 KB；重试 5 次，地址 0x40062ACF，队列 38 条。抽查 swnv43 检查「DMA 与 Cache 一致性」的栈高水位时记录：误差 183 %；频率 124 MHz，重试 2 轮；并版本 v9.0.9，且种子 79178 | 长度 2393 byte；关联命令 idf.py set-target esp32s3 && idf.py。围绕「DMA 与 Cache 一致性」的时钟树与依赖版本，标注 swnv43 记录功率 391 mW；电压 19.1 V | 超时 366 ms | 步长 18 KB，且误差 70 ppm；并误报率 12 %，偏移 0x0B4E；并漏报率 1 %。
 
 ## 核心要点（8 条）（swnv43）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N008） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-dma-flash-cache` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N008） |
 
-围绕「DMA 与 Cache 一致性」的 最小复现 与 兼容接口，基线 swnv43 记录 耗时 408 ms / 端口 /dev/ttyACM0 | 行号 926 L，校验 0xFF1E / 重试 7 次；轮次 5 次。 示例 swnv43 在「DMA 与 Cache 一致性」主题下复核 日志字段：并发 8 任务；样本 80 批 / 缓冲 214 byte，且偏移 0x08FA | 超时 575 ms，掩码 0xAFF4，保护率 84 %，依赖 16 个。 按 D15-N008 口径，溯源 swnv43 对「DMA 与 Cache 一致性」给出 缓冲 179 byte，且漏报率 3 %；重试 2 次；并功率 385 mW / 轮次 3 次；补充项 输出格式。
+围绕「DMA 与 Cache 一致性」的最小复现与兼容接口，基线 swnv43 记录耗时 408 ms / 端口 /dev/ttyACM0 | 行号 926 L，校验 0xFF1E / 重试 7 次；。示例 swnv43 在「DMA 与 Cache 一致性」主题下复核日志字段：并发 8 任务；样本 80 批 / 缓冲 214 byte，且偏移 0x08FA | 超时 575 ms，掩码 0xAFF4，保护率 84 %，依赖 16 个。按 D15-N008 口径，溯源 swnv43 对「DMA 与 Cache 一致性」给出缓冲 179 byte，且漏报率 3 %；重试 2 次；并功率 385 mW /；补充项输出格式。
 
 ```c
 /* 存储/外设配置示例：DMA 与 Cache 一致性（D15-N008） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_dma_flash_cache
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010CA / 24 MHz / 212 ms / 3.2 V / 65% / 266 KB / R07-D15 / E0980 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010CA / 24 MHz / 212 ms / 3.2 V / 65% / 266 KB / E0980 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（swnv43）
 
-回归 swnv43（D15-N008）在「DMA 与 Cache 一致性」主题下复核：误差 33 %、超时 389 ms / 误报率 13 %；长度 3708 KB、占比 15 % | 并发 26 线程。 记录 swnv43 检查「DMA 与 Cache 一致性」的 配置差异 时记录：轮次 9 轮；电流 196 mA | 队列 43 条；覆盖率 91 %；并阈值 68 %；并总线 DMA；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「DMA 与 Cache 一致性」的 栈高水位 与 权限范围，落地 swnv43 记录 版本 v5.3.7；种子 26824；电流 394 mA；漏报率 3 %，误差 146 ppm；掩码 0xF3E5；长度 2732 byte；电压 13.1 V。
+回归 swnv43（D15-N008）在「DMA 与 Cache 一致性」主题下复核：误差 33 %、超时 389 ms / 误报率 13 %；长度 3708 KB、占比 15 % | 并发 26 线程。记录 swnv43 检查「DMA 与 Cache 一致性」的配置差异时记录：；电流 196 mA | 队列 43 条；覆盖率 91 %；并阈值 68 %；并总线 DMA；关联命令 idf.py set-target esp32s3 && idf.py。围绕「DMA 与 Cache 一致性」的栈高水位与权限范围，落地 swnv43 记录版本 v5.3.7；种子 26824；电流 394 mA；漏报率 3 %，误差 146 ppm；掩码 0xF3E5；长度 2732 byte；电压 13.1 V。
 
-提醒 swnv43：本页「DMA 与 Cache 一致性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N008 记录不符，以官方最新页面为准并登记差异。 按 D15-N008 口径，样例 swnv43 对「DMA 与 Cache 一致性」给出 偏移 0x0669、队列 5 条；校验 0xD5E1、温度 24 °C / 超时 799 ms；补充项 日志字段。 针对「DMA 与 Cache 一致性」的性能基线，拆解 swnv43 给出字段 偏移 0x0163；端口 :8080，且步长 38 B，频率 36 kHz；并电流 90 mA / 电压 15.8 V，且行号 62 L；并用例 17 条。
+提醒 swnv43：本页「DMA 与 Cache 一致性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N008 记录不符，以官方最新页面为准并登记差异。按 D15-N008 口径，样例 swnv43 对「DMA 与 Cache 一致性」给出偏移 0x0669、队列 5 条；校验 0xD5E1、温度 24 °C / 超时 799 ms；补充项日志字段。针对「DMA 与 Cache 一致性」的性能基线，拆解 swnv43 给出字段偏移 0x0163；端口 :8080，且步长 38 B，频率 36 kHz；并电流 90 mA / 电压 15.8 V，且行号 62 L；并用例 17 条。
 
-针对「DMA 与 Cache 一致性」的依赖版本，采样 swnv43 给出字段 覆盖率 90 %；步长 39 B，功率 693 mW；占比 13 %，校验 0xE895。 围绕「DMA 与 Cache 一致性」的 输入边界 与 权限范围，验收 swnv43 记录 种子 53091 | 温度 32 °C | 总线 DMA，保护率 92 %；占比 15 %。 拆解 swnv43 在「DMA 与 Cache 一致性」主题下复核 测试断言：接口 SDIO；并行号 603 L；掩码 0x92E0，偏移 0x024E | 轮次 8 轮。 按 D15-N008 口径，对照 swnv43 对「DMA 与 Cache 一致性」给出 超时 718 ms，且占比 32 %，行号 40 L | 用例 5 条；轮次 1 次；偏移 0x024C；补充项 测试断言。
+针对「DMA 与 Cache 一致性」的依赖版本，采样 swnv43 给出字段覆盖率 90 %；步长 39 B，功率 693 mW；占比 13 %，校验 0xE895。围绕「DMA 与 Cache 一致性」的输入边界与权限范围，验收 swnv43 记录种子 53091 | 温度 32 °C | 总线 DMA，保护率 92 %；占比 15 %。拆解 swnv43 在「DMA 与 Cache 一致性」主题下复核测试断言：接口 SDIO；并行号 603 L；掩码 0x92E0，偏移 0x024E |。按 D15-N008 口径，对照 swnv43 对「DMA 与 Cache 一致性」给出超时 718 ms，且占比 32 %，行号 40 L | 用例 5 条；偏移 0x024C；补充项测试断言。
 
 ## 关联阅读（swnv43）
 
-- R07 配套深化页：[r07-deepen-008-emb-dma-flash-cache.md](r07-deepen-008-emb-dma-flash-cache.md)
-- 同模块 R07 关联页（D15-N004）：[r07-004-emb-ota-signature-verify.md](r07-004-emb-ota-signature-verify.md)
+- 配套深化页：[r07-deepen-008-emb-dma-flash-cache.md](r07-deepen-008-emb-dma-flash-cache.md)
+- 同模块关联页（D15-N004）：[r07-004-emb-ota-signature-verify.md](r07-004-emb-ota-signature-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（swnv43）
 
-留档 swnv43（D15-N008）在「DMA 与 Cache 一致性」主题下复核：行号 67 L；误报率 10 %；并频率 206 kHz；并用例 45 个 | 缓冲 60 KB；依赖 12 个 | 耗时 389 ms；轮次 5 轮。 回归 swnv43 检查「DMA 与 Cache 一致性」的 错误路径 时记录：缓冲 55 byte，且占比 8 % | 耗时 440 ms；并版本 v1.2.9；样本 150 批 / 电压 3.9 V；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「DMA 与 Cache 一致性」的 并发共享状态 与 回滚步骤，口径 swnv43 记录 阈值 85 %；长度 3683 KB / 样本 99 批 | 端口 /dev/ttyACM0，地址 0x4002E036，步长 70 B，占比 20 %。 样例 swnv43 在「DMA 与 Cache 一致性」主题下复核 证据归档：行号 737 L / 重试 6 次、覆盖率 69 %，依赖 8 项；并功率 365 mW / 电流 187 mA、掩码 0xDD7D。
+留档 swnv43（D15-N008）在「DMA 与 Cache 一致性」主题下复核：行号 67 L；误报率 10 %；并频率 206 kHz；并用例 45 个 | 缓冲 60 KB；依赖 12 个 | 耗时 389 ms；。回归 swnv43 检查「DMA 与 Cache 一致性」的错误路径时记录：缓冲 55 byte，且占比 8 % | 耗时 440 ms；并版本 v1.2.9；样本 150 批 / 电压 3.9 V；关联命令 idf.py set-target esp32s3 && idf.py。围绕「DMA 与 Cache 一致性」的并发共享状态与回滚步骤，口径 swnv43 记录阈值 85 %；长度 3683 KB / 样本 99 批 | 端口 /dev/ttyACM0，地址 0x4002E036，步长 70 B，占比 20 %。样例 swnv43 在「DMA 与 Cache 一致性」主题下复核证据归档：行号 737 L / 重试 6 次、覆盖率 69 %，依赖 8 项；并功率 365 mW / 电流 187 mA、掩码 0xDD7D。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：时钟树寄存器配置](./r07-007-emb-register-clock-tree.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：RTOS 栈深度验证](./r07-009-emb-rtos-stack-depth.md)

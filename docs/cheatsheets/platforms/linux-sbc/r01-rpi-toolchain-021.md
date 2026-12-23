@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：Jetson 引脚配置（Raspberry Pi 3B+ · R01-021）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：Jetson 引脚配置；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：Jetson 引脚配置（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：Jetson 引脚配置；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：Jetson 引脚配置（Raspberry Pi 3B+ · R01-021）
+# 树莓派 3/4/5/Zero 工具链命令速查表：Jetson 引脚配置（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ i2cget -y 1 0x3c 0x00 && i2cset -y 1 0x3c 0x00 0xAE
 
 ## 使用与核验建议
 
-把本表当作 树莓派 3/4/5/Zero 的「Jetson 引脚配置」检查单：硬件上先查 Raspberry Pi 3B+ 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作树莓派 3/4/5/Zero 的「Jetson 引脚配置」检查单：硬件上先查 Raspberry Pi 3B+ 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：载板 pinmux/overlay；Jetson.GPIO；重启生效；核对载板型号。
 - 边界条件：检查 overlay/引脚复用/GPIO 极性；修改后重新编译部署并重启。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时：先核对目标平台 Pin Definitions/设备树中与「Jetson 引脚配置」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时：先核对目标平台 Pin Definitions/设备树中与「Jetson 引脚配置」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「Jetson 引脚配置」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ i2cget -y 1 0x3c 0x00 && i2cset -y 1 0x3c 0x00 0xAE
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rpi-toolchain-019](./r01-rpi-toolchain-019.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：交叉编译（Raspberry Pi Zero W](./r01-rpi-toolchain-020.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：BeagleBone pinmux（Raspbe](./r01-rpi-toolchain-022.md)

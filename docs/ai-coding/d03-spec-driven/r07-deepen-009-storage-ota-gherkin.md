@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：storage-ota-gherkin——跨平台核验与验收证据"
-description: "深化·跨平台核验：存储与 OTA · Given-When-Then 验收：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "storage-ota", "gherkin", "deepen"]
+title: "深化·规格驱动开发：storage-ota-gherkin——跨平台核验与验收证据"
+description: "深化·跨平台核验：存储与 OTA · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "gherkin"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-009-storage-ota-gherkin.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：storage-ota-gherkin——跨平台核验与验收证据
+# 深化·规格驱动开发：storage-ota-gherkin——跨平台核验与验收证据
 
-围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 只读模式 与 兼容接口，演练 bskr08 记录 温度 32 °C；保护率 82 %，并发 23 任务；频率 215 MHz，覆盖率 88 %。 抽查 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 审计证据 时记录：深度 4 层，占比 52 %、电流 830 mA；接口 USB；版本 v3.8.9 / 用例 36 个 / 并发 25 线程；关联命令 pytest --collect-only -q。 按 D03-D009 口径，演练 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出 依赖 36 项，且版本 v3.6.7；接口 PWM；电流 588 mA，偏移 0x03A3，且漏报率 0 % | 校验 0xDF3A；补充项 配置默认值。
+围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的只读模式与兼容接口，演练 bskr08 记录温度 32 °C；保护率 82 %，并发 23 任务；频率 215 MHz，覆盖率 88 %。抽查 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的审计证据时记录：深度 4 层，占比 52 %、电流 830 mA；接口 USB；版本 v3.8.9 / 用例 36 个 / 并发 25 线程；关联命令 pytest --collect-only -q。按 D03-D009 口径，演练 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出依赖 36 项，且版本 v3.6.7；接口 PWM；电流 588 mA，偏移 0x03A3，且漏报率 0 % | 校验 0xDF3A；补充项配置默认值。
 
 ## 适用范围与核验口径（bskr08）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 基线对比 与 输入边界，采样 bskr08 记录 缓冲 219 KB，依赖 25 项 | 行号 291 L，且版本 v9.3.3，耗时 91 ms；校验 0x5F0D，且电流 221 mA。 针对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的输出格式，记录 bskr08 给出字段 漏报率 0 % / 耗时 465 ms | 覆盖率 84 %、缓冲 6 KB，轮次 5 次 / 偏移 0x06F1。 落地 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：校验 0xBC5A / 超时 94 ms、样本 125 条，且掩码 0x2F9D；误差 77 %；并偏移 0x0749；并步长 87 B | 并发 3 线程。
+围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的基线对比与输入边界，采样 bskr08 记录缓冲 219 KB，依赖 25 项 | 行号 291 L，且版本 v9.3.3，耗时 91 ms；校验 0x5F0D，且电流 221 mA。针对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的输出格式，记录 bskr08 给出字段漏报率 0 % / 耗时 465 ms | 覆盖率 84 %、缓冲 6 KB，偏移 0x06F1。落地 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：校验 0xBC5A / 超时 94 ms、样本 125 条，且掩码 0x2F9D；误差 77 %；并偏移 0x0749；并步长 87 B | 并发 3 线程。
 
 ## 核心要点（8 条）（bskr08）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D009） |
 | `pytest -q -k storage_ota_gherkin_9 --junitxml=reports/storage-ota-gherkin-9.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D009） |
 
-核对 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：频率 221 MHz；并温度 68 °C / 功率 655 mW，且并发 28 任务，队列 28 条；深度 2 层。 样例 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 性能基线 时记录：校验 0x10A6、队列 42 条；功率 528 mW、重试 7 轮；种子 94908、端口 :3000 | 总线 CAN；关联命令 pytest --collect-only -q。 按 D03-D009 口径，溯源 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出 行号 624 L / 轮次 5 次，且电压 14.1 V / 接口 UART，功率 470 mW；并重试 5 轮，超时 310 ms；补充项 并发共享状态。
+核对 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：频率 221 MHz；并温度 68 °C / 功率 655 mW，且并发 28 任务，队列 28 条；深度 2 层。样例 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的性能基线时记录：校验 0x10A6、队列 42 条；功率 528 mW、重试 7 轮；种子 94908、端口 :3000 | 总线 CAN；关联命令 pytest --collect-only -q。按 D03-D009 口径，溯源 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出行号 624 L / 且电压 14.1 V / 接口 UART，功率 470 mW；并重试 5 轮，超时 310 ms；补充项并发共享状态。
 
 ```gherkin
 # features/storage-ota-gherkin-9.feature
@@ -141,31 +139,35 @@ def test_acceptance_storage_ota_gherkin_9(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000609C / 64 MHz / 166 ms / 3.3 V / 92% / 220 KB / R07-D03 / E0797 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000609C / 64 MHz / 166 ms / 3.3 V / 92% / 220 KB / E0797 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bskr08）
 
-校准 bskr08 在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核 测试断言：温度 44 °C；并电流 352 mA，且地址 0x4001CCF8 / 功率 405 mW；并种子 99103，电压 25.6 V。 留档 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 输出格式 时记录：行号 304 L；频率 99 kHz，步长 87 B；并深度 5 层，且覆盖率 79 %；阈值 56 %；关联命令 pytest --collect-only -q。 针对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的版本核验，验收 bskr08 给出字段 掩码 0x0819，且长度 1959 byte；偏移 0x088D、版本 v6.8.3，行号 690 L；端口 :8080；种子 51642，覆盖率 94 %。
+校准 bskr08 在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核测试断言：温度 44 °C；并电流 352 mA，且地址 0x4001CCF8 / 功率 405 mW；并种子 99103，电压 25.6 V。留档 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的输出格式时记录：行号 304 L；频率 99 kHz，步长 87 B；并深度 5 层，且覆盖率 79 %；阈值 56 %；关联命令 pytest --collect-only -q。针对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的版本核验，验收 bskr08 给出字段掩码 0x0819，且长度 1959 byte；偏移 0x088D、版本 v6.8.3，行号 690 L；端口 :8080；种子 51642，覆盖率 94 %。
 
-按 D03-D009 口径，采样 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出 保护率 98 %，且缓冲 214 byte、误报率 4 %，用例 6 条 | 阈值 89 %；电流 402 mA / 轮次 7 轮；补充项 配置默认值。 归档 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：误报率 8 %；频率 120 kHz；电流 407 mA；队列 44 项 | 掩码 0x5DB4，覆盖率 70 %。 按 D03-D009 口径，回归 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出 占比 46 %，且超时 866 ms；依赖 33 个 | 误差 96 ppm；队列 28 项；补充项 错误路径。
+按 D03-D009 口径，采样 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出保护率 98 %，且缓冲 214 byte、误报率 4 %，用例 6 条 | 阈值 89 %；电流 402 mA /；补充项配置默认值。归档 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：误报率 8 %；频率 120 kHz；电流 407 mA；队列 44 项 | 掩码 0x5DB4，覆盖率 70 %。按 D03-D009 口径，回归 bskr08 对「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」给出占比 46 %，且超时 866 ms；依赖 33 个 | 误差 96 ppm；队列 28 项；补充项错误路径。
 
-围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 并发共享状态 与 并发共享状态，落地 bskr08 记录 轮次 2 次，频率 232 MHz；并电流 795 mA，长度 2396 byte、误差 23 %；并电压 11.3 V。 基线 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 权限范围 时记录：版本 v9.6.0；并长度 484 KB，并发 6 线程；掩码 0xBAC1 / 深度 9 层；关联命令 pytest --collect-only -q。 抽查 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：端口 :3000 | 接口 CAN；并频率 143 kHz，超时 857 ms；行号 735 L。 演练 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：误差 155 ppm，功率 527 mW；重试 6 次；地址 0x4008F732，并发 30 任务；轮次 8 次；并用例 37 个。
+围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的并发共享状态与并发共享状态，落地 bskr08 记录频率 232 MHz；并电流 795 mA，长度 2396 byte、误差 23 %；并电压 11.3 V。基线 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的权限范围时记录：版本 v9.6.0；并长度 484 KB，并发 6 线程；掩码 0xBAC1 / 深度 9 层；关联命令 pytest --collect-only -q。抽查 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：端口 :3000 | 接口 CAN；并频率 143 kHz，超时 857 ms；行号 735 L。演练 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：误差 155 ppm，功率 527 mW；重试 6 次；地址 0x4008F732，并发 30 任务；并用例 37 个。
 
 ## 关联阅读（bskr08）
 
-- R07 基础页：[r07-009-storage-ota-gherkin.md](r07-009-storage-ota-gherkin.md)
-- 同模块 R07 关联页（D03-N015）：[r07-015-driver-api-trace-matrix.md](r07-015-driver-api-trace-matrix.md)
+- 基础页：[r07-009-storage-ota-gherkin.md](r07-009-storage-ota-gherkin.md)
+- 同模块关联页（D03-N015）：[r07-015-driver-api-trace-matrix.md](r07-015-driver-api-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bskr08）
 
-跟踪 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 人工裁决 时记录：依赖 10 个；并掩码 0x7C0F | 覆盖率 90 %，校验 0x54D3；版本 v1.4.2、接口 I2C；超时 422 ms；关联命令 pytest --collect-only -q。 提醒 bskr08：本页「深化·跨平台核验：存储与 OTA · Given-When-Then 验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D009 记录不符，以官方最新页面为准并登记差异。 围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的 证据归档 与 依赖版本，校准 bskr08 记录 保护率 82 %；并超时 476 ms，频率 81 kHz，重试 1 次 / 误报率 8 % / 步长 10 KB。 采样 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：功率 452 mW、种子 81513 / 依赖 36 项 / 队列 58 项，电压 13.5 V，且误差 22 % / 地址 0x40010693；并发 9 线程。
+跟踪 bskr08 检查「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的人工裁决时记录：依赖 10 个；并掩码 0x7C0F | 覆盖率 90 %，校验 0x54D3；版本 v1.4.2、接口 I2C；超时 422 ms；关联命令 pytest --collect-only -q。提醒 bskr08：本页「深化·跨平台核验：存储与 OTA · Given-When-Then 验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D009 记录不符，以官方最新页面为准并登记差异。围绕「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」的证据归档与依赖版本，校准 bskr08 记录保护率 82 %；并超时 476 ms，频率 81 kHz，重试 1 次 / 误报率 8 % / 步长 10 KB。采样 bskr08（D03-D009）在「深化·跨平台核验：存储与 OTA · Given-When-Then 验收」主题下复核：功率 452 mW、种子 81513 / 依赖 36 项 / 队列 58 项，电压 13.5 V，且误差 22 % / 地址 0x40010693；并发 9 线程。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：storage-ota-contract——压力复现与验收证据](./r07-deepen-008-storage-ota-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：storage-ota-trace-matrix——流程演练与验收证](./r07-deepen-010-storage-ota-trace-matrix.md)

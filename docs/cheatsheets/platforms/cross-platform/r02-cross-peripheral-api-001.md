@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜STM32F4 ↔ 经典 8051 API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ 经典 8051 · R02-001）"
-description: "STM32F4 ↔ 经典 8051 API 对照速查表：低功耗进入与唤醒 API；适用 STM32F4 ↔ 经典 8051 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜STM32F4 ↔ 经典 8051 API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ 经典 8051）"
+description: "STM32F4 ↔ 经典 8051 API 对照速查表：低功耗进入与唤醒 API；适用 STM32F4 ↔ 经典 8051 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/API 对照"
   - "series/cross-peripheral"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ 经典 8051 / STM32F4 ↔ 经典 8051 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt）"
 ---
 
-# 跨平台外设/寄存器对照｜STM32F4 ↔ 经典 8051 API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ 经典 8051 · R02-001）
+# 跨平台外设/寄存器对照｜STM32F4 ↔ 经典 8051 API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ 经典 8051）
 
-> **适用型号/版本**：STM32F4 ↔ 经典 8051（代表：STM32F4 ↔ 经典 8051）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32F4 ↔ 经典 8051（代表：STM32F4 ↔ 经典 8051）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **ISR、RTOS 与并发模型 · 低功耗进入与唤醒 API**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 使用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **不同层/框架 API 对照（低功耗进入与唤醒 API）**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STM32F4 ↔ 经典 8051 相应 SDK 名称，跨平台对照表单独成表以免混用。
 10. **低功耗进入与唤醒 API｜调试与复验 API 用法**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；结合 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **低功耗进入与唤醒 API / 迁移与 API 替换**：本篇为跨平台对照，涉及 STM32F4 与 经典 8051 两侧； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
+11. **低功耗进入与唤醒 API / 迁移与 API 替换**：本篇为跨平台对照，涉及 STM32F4 与经典 8051 两侧；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
 12. **来源与核验 · 低功耗进入与唤醒 API**：核验日期 2026-12-16；基于 SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
 | 功能 | API A | API B/LL 对照 | 注意 |
 | --- | --- | --- | --- |
-| 低功耗进入与唤醒 API 功能 1 | `if (P1 & 0x01)` | `TMOD = 0x01;` | 本篇 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 2 | `TMOD = 0x01;` | `TH0 = (65536-50000)/256;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 3 | `TH0 = (65536-50000)/256;` | `TL0 = (65536-50000)%256;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 4 | `TL0 = (65536-50000)%256;` | `TR0 = 1;` | 本篇 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 5 | `TR0 = 1;` | `ET0 = 1; EA = 1;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 1 | `if (P1 & 0x01)` | `TMOD = 0x01;` | 本篇 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 2 | `TMOD = 0x01;` | `TH0 = (65536-50000)/256;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 3 | `TH0 = (65536-50000)/256;` | `TL0 = (65536-50000)%256;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 4 | `TL0 = (65536-50000)%256;` | `TR0 = 1;` | 本篇 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 5 | `TR0 = 1;` | `ET0 = 1; EA = 1;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ 经典 8051 · R02-001
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ 经典 8051 · 
  * 主题: 低功耗进入与唤醒 API | 焦点: HAL_GPIO_WritePin() */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### 经典 8051 侧片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) · 经典 8051 · STM32F4 ↔ 经典 8051 · R02-001
+/* SDCC 4.4.0 (mcs51) · 经典 8051 · STM32F4 ↔ 经典 8051 · 
  * 主题: 低功耗进入与唤醒 API | 焦点: HAL_GPIO_WritePin() */
 #include <8051.h>
 void r02_timer_init(void) {
@@ -97,35 +95,35 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ 经典 8051（STM32F4 ↔ 经典 8051）的「低功耗进入与唤醒 API」时，把 HAL_GPIO_WritePin() 作为入口、HAL_GPIO_TogglePin() 作为交叉查验项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 STM32F4 与 经典 8051 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ 经典 8051（STM32F4 ↔ 经典 8051）的「低功耗进入与唤醒 API」时，把 HAL_GPIO_WritePin 作为入口、HAL_GPIO_TogglePin 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 STM32F4 与经典 8051 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - RCC 外设时钟未使能，寄存器写入无效。
 - Stop 唤醒后 HSE 未就绪导致 USART 波特率异常。
 - HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）。
-- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；经典 8051：5 V（AT89S51/AT89C51 高发）；3.3 V 派生型号按 DS，焦点 HAL_GPIO_WritePin() 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
+- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；经典 8051：5 V（AT89S51/AT89C51 高发）；3.3 V 派生型号按 DS，焦点 HAL_GPIO_WritePin 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 STM32F4 与 经典 8051 两侧；迁移前先复核本表「低功耗进入与唤醒 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 STM32F4 与经典 8051 两侧；迁移前先复核本表「低功耗进入与唤醒 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
-- 任务 A（STM32F4 ↔ 经典 8051）：围绕「低功耗进入与唤醒 API」在 HAL_GPIO_WritePin() 上搭建最小测试，记录 `AT89S51 ISP 下载器（SPI）或通用编程器烧录` 的输出，并比对 `RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO` 的读回值。
-- 任务 B：以 HAL_GPIO_TogglePin() 作交叉比对，对照 `TH1（0x8D）/TL1（0x8B）` 与 `EXTI3` 比对周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 A（STM32F4 ↔ 经典 8051）：围绕「低功耗进入与唤醒 API」在 HAL_GPIO_WritePin 上搭建最小测试，记录 `AT89S51 ISP 下载器（SPI）或通用编程器烧录` 的输出，并比对 `RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO` 的读回值。
+- 任务 B：以 HAL_GPIO_TogglePin 作交叉比对，对照 `TH1（0x8D）/TL1（0x8B）` 与 `EXTI3` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Keil C51: L104: MULTIPLE PUBLIC DEFINITIONS（重复定义/头文件重复包含）」边界场景，按本篇定位步骤排查并用 `sdcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ 经典 8051｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ 经典 8051｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32F4 ↔ 经典 8051 | STM32F4 ↔ 经典 8051
+#  复核命令单 | STM32F4 ↔ 经典 8051 | STM32F4 ↔ 经典 8051
 # 主题: 低功耗进入与唤醒 API | 焦点: HAL_GPIO_WritePin()
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-peripheral-api-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-api-002.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32 classic ↔ STC8 模块接线速查表：多模块共地与电源分配](./r02-cross-error-wiring-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ STC8 API 对照速查表：看门狗 API（STM](./r02-cross-peripheral-api-002.md)

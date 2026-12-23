@@ -1,18 +1,16 @@
 ---
-title: "STC15 错误码速查表：UART 溢出 ORE/接收丢失（STC15F2K60S2 · R03-001）"
-description: "STC15 错误码速查表：UART 溢出 ORE/接收丢失；适用 STC15F2K60S2 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STC15 错误码速查表：UART 溢出 ORE/接收丢失（STC15F2K60S2）"
+description: "STC15 错误码速查表：UART 溢出 ORE/接收丢失；适用 STC15F2K60S2 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/错误码"
   - "series/stc15"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "错误码"
 series: "stc15"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15F2K60S2 / STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC15 协议支持）"
 ---
 
-# STC15 错误码速查表：UART 溢出 ORE/接收丢失（STC15F2K60S2 · R03-001）
+# STC15 错误码速查表：UART 溢出 ORE/接收丢失（STC15F2K60S2）
 
-> **适用型号/版本**：STC15（代表：STC15F2K60S2）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STC15（代表：STC15F2K60S2）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,15 +40,15 @@ sources:
 1. **总线定位与适用范围｜UART 溢出 ORE/接收丢失**：STC15（适用 STC15F2K60S2）以 STC-ISP v6.9x 为工具链，本表聚焦「UART 溢出 ORE/接收丢失」（UART）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **UART 溢出 ORE/接收丢失｜错误域与排查总览**：STC15（STC15F2K60S2）在 STC-ISP v6.9x 下排查「UART 溢出 ORE/接收丢失」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；UART1（P3.0/P3.1）+ 扩展 UART2–UART4（按 STC15W4K 等型号）；入口错误：1T 模式定时初值按 12T 算导致波特率偏 12 倍。
 3. **UART 溢出 ORE/接收丢失｜典型错误与触发条件**：1T 模式定时初值按 12T 算导致波特率偏 12 倍；UART2–4 未设定 S2CON/S3CON/S4CON 或引脚未重映射。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
-4. **UART 溢出 ORE/接收丢失｜状态与寄存器定位**：评审与测试时重点看 STC-ISP 下载失败（冷启动/波特率/COM 口选错） 与 UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射 的状态/错误标志；SBUF、AUXR 需回读；TI/RI 未清导致中断重复/发送卡死。
+4. **UART 溢出 ORE/接收丢失｜状态与寄存器定位**：评审与测试时重点看 STC-ISP 下载失败（冷启动/波特率/COM 口选错） 与 UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射的状态/错误标志；SBUF、AUXR 需回读；TI/RI 未清导致中断重复/发送卡死。
 5. **UART 溢出 ORE/接收丢失｜电气与接线排查**：5 V 或 3.3 V（按 STC15 子型号，如 STC15W4K 为 2.5–5.5 V）；STC15 为 1T 内核，波特率发生器与 12T 计算不同。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **UART 溢出 ORE/接收丢失｜时钟/波特率/位定时查验**：T2H 与 uart_send() 相应的时钟源/分频/采样点按数据手册重算；TI/RI 未清导致中断重复/发送卡死 常由时钟误差、预分频或晶振负载电容引起。
+6. **UART 溢出 ORE/接收丢失｜时钟/波特率/位定时查验**：T2H 与 uart_send 相应的时钟源/分频/采样点按数据手册重算；TI/RI 未清导致中断重复/发送卡死常由时钟误差、预分频或晶振负载电容引起。
 7. **UART 溢出 ORE/接收丢失｜中断/DMA/标志清除边界**：STC-ISP 下载失败（冷启动/波特率/COM 口选错）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **UART 溢出 ORE/接收丢失｜四类总线错误交叉区分**：同页还需区分 I2C：SDA 被拉低导致总线死锁；SPI：CPOL/CPHA 与从机模式不匹配；CAN：SPI 引脚被 P_SW 重映射到与外围不符的端口；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **UART 溢出 ORE/接收丢失｜定位命令与日志**：makebin -p firmware.ihx firmware.bin；s51 -t 8051 firmware.ihx；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **UART 溢出 ORE/接收丢失｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **UART 溢出 ORE/接收丢失｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 1T 模式定时初值按 12T 算导致波特率偏 12 倍 是否仍存在、sdcc -mmcs51 --model-large -o firmware.ihx main.c 参数是否变化，并对比修改前后寄存器/波形。
-12. **UART 溢出 ORE/接收丢失｜来源与核验边界**：核验日期 2026-12-16；依据 STC-ISP v6.9x 下载说明与时钟/选项设置 与 STC15 定时器/PCA/PWM/ADC/串口章节；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **UART 溢出 ORE/接收丢失｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 1T 模式定时初值按 12T 算导致波特率偏 12 倍是否仍存在、sdcc -mmcs51 --model-large -o firmware.ihx main.c 参数是否变化，并对比修改前后寄存器/波形。
+12. **UART 溢出 ORE/接收丢失｜来源与核验边界**：核验日期 2026-12-16；依据 STC-ISP v6.9x 下载说明与时钟/选项设置与 STC15 定时器/PCA/PWM/ADC/串口章节；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 · STC15 · R03-001
+/* SDCC 4.4.0 · STC15 · 
  * 主题: UART 溢出 ORE/接收丢失 | 适用: STC15F2K60S2 | UART1 波特率（1T 内核，Timer2） */
 #include <8051.h>
 void r03_uart1_tx(void) {
@@ -80,7 +78,7 @@ void r03_uart1_tx(void) {
 
 ## 使用与核验建议
 
-处理 STC15（STC15F2K60S2）的「UART 溢出 ORE/接收丢失」时，把 STC-ISP 下载失败（冷启动/波特率/COM 口选错） 作为入口、UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STC15（STC15F2K60S2）的「UART 溢出 ORE/接收丢失」时，把 STC-ISP 下载失败（冷启动/波特率/COM 口选错） 作为入口、UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,54 +92,54 @@ void r03_uart1_tx(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「UART 溢出 ORE/接收丢失」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STC15F2K60S2）：围绕「UART 溢出 ORE/接收丢失」在 STC-ISP 下载失败（冷启动/波特率/COM 口选错） 上搭建最小复验，记录 `s51 -t 8051 firmware.ihx` 的输出，并查验 `S3BUF` 的读回值。
-- 任务 B：以 UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射 作交叉查验，对照 `S4CON` 与 `P3.0/RXD、P3.1/TXD（UART1 下载串口）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射作交叉查验，对照 `S4CON` 与 `P3.0/RXD、P3.1/TXD（UART1 下载串口）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TI/RI 未清导致中断重复/发送卡死」边界场景，按本页定位步骤排查并用 `sdcc -mmcs51 --model-large -o firmware.ihx main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STC15F2K60S2｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STC15F2K60S2｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STC15 | STC15F2K60S2
+#  复核命令单 | STC15 | STC15F2K60S2
 # 主题: UART 溢出 ORE/接收丢失 | 总线: UART | 焦点: STC-ISP 下载失败（冷启动/波特率/COM 口选错）
 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex
 stcgal -P stc15 -p /dev/ttyUSB0 firmware.hex
 STC-ISP GUI：选择 STC15 型号/IRC 频率/PCA/PWM 选项/冷启动下载
 makebin -p firmware.ihx firmware.bin
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P3.0/RXD、P3.1/TXD（UART1 下载串口）；P3.0/RXD、P3.1/TXD（UART1 下载/日志） | STC-ISP 下载失败（冷启动/波特率/COM 口选错） / UART2–4 未配置 S2CON/S3CON/S4CON 或引脚未重映射 复用与电平核对 | R03-001-P121 |
-| 寄存器与标志 | S4CON / P_SW1 | 示例地址 0x31；按 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验） 读回 | R03-001-R564 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T107 |
-| 错误注入与恢复 | UART2–4 未配置 S2CON/S3CON/S4CON 或引脚未重映射 | 轮询超时 38 ms；清标志后重试并记录波形 | R03-001-E656 |
-| 复核命令与证据 | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC15F2K60S2；保留日志/抓包/寄存器读回 | R03-001-C110 |
+| 本页引脚组合 | P3.0/RXD、P3.1/TXD（UART1 下载串口）；P3.0/RXD、P3.1/TXD（UART1 下载/日志） | STC-ISP 下载失败（冷启动/波特率/COM 口选错） / UART2–4 未配置 S2CON/S3CON/S4CON 或引脚未重映射复用与电平核对 | |
+| 寄存器与标志 | S4CON / P_SW1 | 示例地址 0x31；按 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验） 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | UART2–4 未配置 S2CON/S3CON/S4CON 或引脚未重映射 | 轮询超时 38 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | STC15F2K60S2；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：P3.0/RXD、P3.1/TXD（UART1 下载串口） → S4CON → UART2–4 未设置 S2CON/S3CON/S4CON 或引脚未重映射 → `sdcc -mmcs51 --model-large -o firmware.ihx main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-stc15-uart-7574；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xF1 0x01 0x7F 0x72 41` | UART 回显/帧解析比对 | R03-001-V138 |
-| V2 | `3F 0D 0A 0xBE 0xD6 0x49 0xB6 41` | UART 回显/帧解析比对 | R03-001-V357 |
-| V3 | `3F 0D 0A 0xCD 0x45 0xEF 0xE4 41` | UART 回显/帧解析比对 | R03-001-V188 |
-| V4 | `3F 0D 0A 0x6D 0xFB 0xAC 0x8D 41` | UART 回显/帧解析比对 | R03-001-V261 |
-| V5 | `3F 0D 0A 0x31 0xBC 0x28 0xBC 41` | UART 回显/帧解析比对 | R03-001-V416 |
-| V6 | `3F 0D 0A 0x69 0x2B 0x43 0x0B 41` | UART 回显/帧解析比对 | R03-001-V634 |
-| V7 | `3F 0D 0A 0xD9 0x50 0x08 0x89 41` | UART 回显/帧解析比对 | R03-001-V682 |
-| V8 | `3F 0D 0A 0xD4 0x89 0x02 0xDF 41` | UART 回显/帧解析比对 | R03-001-V724 |
+| V1 | `3F 0D 0A 0xF1 0x01 0x7F 0x72 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xBE 0xD6 0x49 0xB6 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xCD 0x45 0xEF 0xE4 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x6D 0xFB 0xAC 0x8D 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x31 0xBC 0x28 0xBC 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x69 0x2B 0x43 0x0B 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xD9 0x50 0x08 0x89 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xD4 0x89 0x02 0xDF 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x31; SPEED=200000; BITRATE=125k; SAMPLE=82; TIMEOUT_MS=38
-echo 'R03-001 uart stc15 903181'
+echo ' uart stc15 903181'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-001 uart stc15 903181'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stc15-error-002.md)
-- [上一轮同类速查表 R02](./r02-stc15-error-001.md)
+- [相关速查表：（同系列同表型）](./r03-stc15-error-002.md)
+- [上一轮同类速查表](./r02-stc15-error-001.md)
+
+---
+
+**上一篇**：[STC15 API 对照速查表：CAN 2.0B 帧格式与发送 API（STC15W204S](./r03-stc15-api-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 错误码速查表：UART 校验错误 PE 与配置不匹配（STC15W4K58S4](./r03-stc15-error-002.md)

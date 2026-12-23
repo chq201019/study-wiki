@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：属性测试模板"
-description: "属性测试模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "property"]
+description: "属性测试模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "property"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：属性测试模板
 
-复核 ngep32：超时 276 ms；阈值 91 %；温度 71 °C；步长 56 B；样本 97 条。 复核 ngep32：时钟 114 MHz，校验 0x7ADA，阈值 64 %，超时 421 ms，接口 CAN；主题 属性测试模板。 核对 ngep32：功率 442 mW；掩码 0x2F69；温度 31 °C；电压 2.7 V；总线 ADC；步长 2 KB。
+复核 ngep32：超时 276 ms；阈值 91 %；温度 71 °C；步长 56 B；样本 97 条。复核 ngep32：时钟 114 MHz，校验 0x7ADA，阈值 64 %，超时 421 ms，接口 CAN；主题属性测试模板。核对 ngep32：功率 442 mW；掩码 0x2F69；温度 31 °C；电压 2.7 V；总线 ADC；步长 2 KB。
 
 ## 适用范围与核验口径（rtbjnb）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ngep32：超时 114 ms；频率 181 kHz；电压 3.5 V；时钟 65 MHz；样本 48 条；电流 832 mA。 对照 ngep32：电流 50 mA，电压 2.5 V，时钟 146 MHz，掩码 0xB400，重试 5 轮。 示例 ngep32：步长 6 B、接口 UART、阈值 57 %、重试 4 次、校验 0x0D91。
+示例 ngep32：超时 114 ms；频率 181 kHz；电压 3.5 V；时钟 65 MHz；样本 48 条；电流 832 mA。对照 ngep32：电流 50 mA，电压 2.5 V，时钟 146 MHz，掩码 0xB400，重试 5 轮。示例 ngep32：步长 6 B、接口 UART、阈值 57 %、重试 4 次、校验 0x0D91。
 
 ## 核心要点（8 条）（rtbjnb）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-005） |
 | `python3 scripts/check_checklist.py --file property-test-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-005） |
 
-示例 ngep32：功率 282 mW、样本 40 份、步长 29 B、频率 280 kHz、电流 726 mA、电压 2.1 V。 跟踪 ngep32：阈值 75 %、校验 0x7ADA、时钟 180 MHz、步长 51 KB。 示例 ngep32：掩码 0x35A7；超时 206 ms；样本 110 份；校验 0xC000。
+示例 ngep32：功率 282 mW、样本 40 份、步长 29 B、频率 280 kHz、电流 726 mA、电压 2.1 V。跟踪 ngep32：阈值 75 %、校验 0x7ADA、时钟 180 MHz、步长 51 KB。示例 ngep32：掩码 0x35A7；超时 206 ms；样本 110 份；校验 0xC000。
 
 ```markdown
 # 清单模板：属性测试模板（D18-new-005）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F017 / 136 MHz / 33 ms / 3.4 V / 87% / 87 KB / R06-D18 / E01002 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F017 / 136 MHz / 33 ms / 3.4 V / 87% / 87 KB / E01002 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rtbjnb）
 
-基线 ngep32：温度 66 °C、校验 0x7ADA、重试 5 次、步长 5 KB、接口 ADC。 示例 ngep32：偏移 0xF52F；步长 11 KB；超时 43 ms；重试 6 轮。 基线 ngep32：偏移 0xF52F、时钟 184 MHz、掩码 0x8612、功率 436 mW；命令 cp templates/test-plan.md docs/test-plan.md。
+基线 ngep32：温度 66 °C、校验 0x7ADA、重试 5 次、步长 5 KB、接口 ADC。示例 ngep32：偏移 0xF52F；步长 11 KB；超时 43 ms；重试 6 轮。基线 ngep32：偏移 0xF52F、时钟 184 MHz、掩码 0x8612、功率 436 mW；命令 cp templates/test-plan.md docs/test-plan.md。
 
-基线 ngep32：功率 651 mW，阈值 73 %，重试 6 轮，超时 277 ms，步长 31 B。 配置 ngep32：掩码 0x35A7；阈值 86 %；重试 8 次；校验 0xC000。 配置 ngep32：频率 256 kHz；掩码 0x2F69；超时 480 ms；时钟 173 MHz；电压 2.9 V。
+基线 ngep32：功率 651 mW，阈值 73 %，重试 6 轮，超时 277 ms，步长 31 B。配置 ngep32：掩码 0x35A7；阈值 86 %；重试 8 次；校验 0xC000。配置 ngep32：频率 256 kHz；掩码 0x2F69；超时 480 ms；时钟 173 MHz；电压 2.9 V。
 
-跟踪 ngep32：样本 35 份；接口 CAN；总线 CAN；掩码 0xB400。 验收 ngep32：样本 13 份，电流 133 mA，功率 409 mW，接口 ADC，温度 93 °C，电压 2.4 V。 基线 ngep32：电压 3.6 V；超时 356 ms；功率 736 mW；步长 58 B；阈值 63 %。 归档 ngep32：温度 28 °C；总线 CAN；电压 3.2 V；校验 0xC000。 验收 ngep32：温度 89 °C；电压 2.6 V；样本 79 组；接口 SPI；功率 898 mW；超时 361 ms。
+跟踪 ngep32：样本 35 份；接口 CAN；总线 CAN；掩码 0xB400。验收 ngep32：样本 13 份，电流 133 mA，功率 409 mW，接口 ADC，温度 93 °C，电压 2.4 V。基线 ngep32：电压 3.6 V；超时 356 ms；功率 736 mW；步长 58 B；阈值 63 %。归档 ngep32：温度 28 °C；总线 CAN；电压 3.2 V；校验 0xC000。验收 ngep32：温度 89 °C；电压 2.6 V；样本 79 组；接口 SPI；功率 898 mW；超时 361 ms。
 
 ## 关联阅读（rtbjnb）
 
-- R06 配套深化页：[r06-deepen-005-property-test-template.md](r06-deepen-005-property-test-template.md)
-- 同模块 R06 关联页（D18-new-012）：[r06-012-task-brief-template.md](r06-012-task-brief-template.md)
+- 配套深化页：[r06-deepen-005-property-test-template.md](r06-deepen-005-property-test-template.md)
+- 同模块关联页（D18-new-012）：[r06-012-task-brief-template.md](r06-012-task-brief-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rtbjnb）
 
-配置 ngep32：总线 ADC，时钟 162 MHz，接口 UART，电流 461 mA，重试 3 次。 核对 ngep32：温度 73 °C，偏移 0x19C7，功率 580 mW，步长 43 KB，电流 611 mA，样本 101 份。 记录 ngep32：温度 30 °C；样本 24 组；功率 569 mW；总线 SPI。 复核 ngep32：掩码 0x35A7、步长 44 KB、阈值 87 %、接口 SPI、样本 76 份。 提醒 ngep32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试模板」记录不符以官方最新页面为准。 核对 ngep32：记录 D18-new-005 的主题为「属性测试模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+配置 ngep32：总线 ADC，时钟 162 MHz，接口 UART，电流 461 mA，重试 3 次。核对 ngep32：温度 73 °C，偏移 0x19C7，功率 580 mW，步长 43 KB，电流 611 mA，样本 101 份。记录 ngep32：温度 30 °C；样本 24 组；功率 569 mW；总线 SPI。复核 ngep32：掩码 0x35A7、步长 44 KB、阈值 87 %、接口 SPI、样本 76 份。提醒 ngep32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试模板」记录不符以官方最新页面为准。核对 ngep32：记录 D18-new-005 的主题为「属性测试模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：HAL mock 检查清单](./r06-004-hal-mock-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：变异测试报告模板](./r06-006-mutation-report-template.md)

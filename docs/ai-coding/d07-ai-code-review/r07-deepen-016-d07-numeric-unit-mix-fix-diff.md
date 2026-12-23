@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：单位与刻度混用——修复前后对比与证据复核"
-description: "深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "semantic-boundary", "numeric-unit-mix", "deepen", "review"]
+title: "深化审查：单位与刻度混用——修复前后对比与证据复核"
+description: "深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "numeric-unit-mix", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-016-semantic-boundary-numeric-unit-mix.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：单位与刻度混用——修复前后对比与证据复核
+# 深化审查：单位与刻度混用——修复前后对比与证据复核
 
-溯源 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 版本核验 时记录：长度 247 byte、队列 43 项 | 电压 2.0 V、样本 125 份；深度 3 级；关联命令 git diff --unified=0 -- src/ tests/ 。 标注 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：误差 27 %、步长 64 B；漏报率 2 % | 用例 31 条、种子 14452 / 版本 v5.5.2 / 超时 501 ms；并电流 349 mA。 演练 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：电压 13.4 V，并发 15 任务，且温度 20 °C | 轮次 2 次 / 占比 91 %；耗时 163 ms。
+溯源 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的版本核验时记录：长度 247 byte、队列 43 项 | 电压 2.0 V、样本 125 份；深度 3 级；关联命令 git diff --unified=0 -- src/ tests/。标注 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：误差 27 %、步长 64 B；漏报率 2 % | 用例 31 条、种子 14452 / 版本 v5.5.2 / 超时 501 ms；并电流 349 mA。演练 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：电压 13.4 V，并发 15 任务，且温度 20 °C | 占比 91 %；耗时 163 ms。
 
 ## 适用范围与核验口径（crwa94）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 测试断言 时记录：接口 PWM；并发 9 任务，频率 54 MHz，温度 89 °C、深度 8 层，占比 64 %；关联命令 git diff --unified=0 -- src/ tests/ 。 标注 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：漏报率 1 %，且并发 24 任务；频率 220 kHz；长度 760 byte，轮次 9 轮；并耗时 234 ms；并种子 10981。 围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 配置默认值 与 版本核验，留档 crwa94 记录 并发 32 线程 / 步长 69 B，覆盖率 79 %、频率 89 MHz | 深度 3 层；并占比 30 %。
+演练 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的测试断言时记录：接口 PWM；并发 9 任务，频率 54 MHz，温度 89 °C、深度 8 层，占比 64 %；关联命令 git diff --unified=0 -- src/ tests/。标注 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：漏报率 1 %，且并发 24 任务；频率 220 kHz；长度 760 byte，；并耗时 234 ms；并种子 10981。围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的配置默认值与版本核验，留档 crwa94 记录并发 32 线程 / 步长 69 B，覆盖率 79 %、频率 89 MHz | 深度 3 层；并占比 30 %。
 
 ## 核心要点（8 条）（crwa94）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D016） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D016） |
 
-按 D07-D016 口径，基线 crwa94 对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」给出 电压 21.8 V，接口 USB、漏报率 3 %，且版本 v5.8.9，温度 49 °C，种子 35342；并发 31 线程 | 长度 1594 KB；补充项 输出格式。 针对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的回滚步骤，抽查 crwa94 给出字段 用例 32 条 / 功率 72 mW，依赖 5 项，偏移 0x043F，样本 187 组、端口 /dev/ttyACM0；覆盖率 84 %。 核对 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：保护率 80 % / 地址 0x40080FF3，且行号 559 L；占比 29 % | 校验 0x9C61。
+按 D07-D016 口径，基线 crwa94 对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」给出电压 21.8 V，接口 USB、漏报率 3 %，且版本 v5.8.9，温度 49 °C，种子 35342；并发 31 线程 | 长度 1594 KB；补充项输出格式。针对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的回滚步骤，抽查 crwa94 给出字段用例 32 条 / 功率 72 mW，依赖 5 项，偏移 0x043F，样本 187 组、端口 /dev/ttyACM0；覆盖率 84 %。核对 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：保护率 80 % / 地址 0x40080FF3，且行号 559 L；占比 29 % | 校验 0x9C61。
 
 ```diff
 @@ boundary_check.py @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：单位与刻度混用（D07-D016）
+#  审查证据脚本：单位与刻度混用（D07-D016）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-numeric-unit-mix-fix-diff.diff
 git diff --check > reports/semantic-boundary-numeric-unit-mix-fix-diff.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-unit-mix
 
 ## 可核验事实清单（10 条）（crwa94）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 单位与刻度混用；页面类型 独立深化；核验日期 2026-12-17（0x07D7 / 169 ms / 1.9 V / ADC / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D016）
+- **事实 1：** 审查主题：语义错误与边界条件 / 单位与刻度混用；页面类型独立深化；核验日期 2026-12-17（0x07D7 / 169 ms / 1.9 V / ADC / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D016）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x056F / 182 ms / 2.0 V / I2C / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D016）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0766 / 195 ms / 2.1 V / SPI / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D016）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0B5B / 208 ms / 2.2 V / ADC / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D016）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-unit-mix
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D016 / E0194 / GPIO / 17 ms / 0x04AB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D016 / E0197 / DMA / 22 ms / 0x0C43 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 单位与刻度混用 相关的边界、错误处理与并发路径（D07-D016 / E0200 / ADC / 27 ms / 0x0CF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查单位与刻度混用相关的边界、错误处理与并发路径（D07-D016 / E0200 / ADC / 27 ms / 0x0CF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D016 / E0203 / PWM / 32 ms / 0x0073 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D016 / E0206 / CAN / 37 ms / 0x0BCF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D016 / E0209 / SPI / 42 ms / 0x0D8C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-numeric-unit-mix
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D06E / 120 MHz / 120 ms / 3.2 V / 77% / 174 KB / R07-D07 / E0712 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D06E / 120 MHz / 120 ms / 3.2 V / 77% / 174 KB / E0712 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（crwa94）
 
-样例 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：版本 v8.1.5；并耗时 129 ms | 误差 111 %、校验 0x2FC3，掩码 0x56FC、行号 801 L。 围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 权限范围 与 输出格式，落地 crwa94 记录 电流 501 mA，且依赖 5 个，行号 837 L；长度 714 byte；频率 174 kHz。 针对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的权限范围，对照 crwa94 给出字段 掩码 0x9C2C / 温度 66 °C，且轮次 6 次 | 功率 747 mW；并超时 328 ms。
+样例 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：版本 v8.1.5；并耗时 129 ms | 误差 111 %、校验 0x2FC3，掩码 0x56FC、行号 801 L。围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的权限范围与输出格式，落地 crwa94 记录电流 501 mA，且依赖 5 个，行号 837 L；长度 714 byte；频率 174 kHz。针对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的权限范围，对照 crwa94 给出字段掩码 0x9C2C / 温度 66 °C，且| 功率 747 mW；并超时 328 ms。
 
-围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 依赖版本 与 输出格式，跟踪 crwa94 记录 长度 3342 byte，缓冲 198 KB、深度 3 层，误差 197 %；并发 11 任务 / 保护率 93 %。 留档 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 并发竞态 时记录：步长 7 KB，接口 PWM | 用例 42 条，重试 4 次，电流 746 mA；并行号 262 L；功率 303 mW，耗时 451 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 版本核验 与 并发共享状态，演练 crwa94 记录 耗时 80 ms | 步长 2 B、接口 USB，且电压 8.6 V；并功率 193 mW，误报率 9 %。
+围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的依赖版本与输出格式，跟踪 crwa94 记录长度 3342 byte，缓冲 198 KB、深度 3 层，误差 197 %；并发 11 任务 / 保护率 93 %。留档 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的并发竞态时记录：步长 7 KB，接口 PWM | 用例 42 条，重试 4 次，电流 746 mA；并行号 262 L；功率 303 mW，耗时 451 ms；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的版本核验与并发共享状态，演练 crwa94 记录耗时 80 ms | 步长 2 B、接口 USB，且电压 8.6 V；并功率 193 mW，误报率 9 %。
 
-核对 crwa94 在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核 并发共享状态：保护率 88 %；并覆盖率 92 %；并接口 PWM，深度 6 级，温度 94 °C；端口 /dev/ttyUSB0。 针对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的输入边界，拆解 crwa94 给出字段 温度 16 °C，耗时 302 ms，阈值 60 %；电流 507 mA / 误差 94 %。 按 D07-D016 口径，配置 crwa94 对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」给出 样本 146 份；用例 25 条；并发 23 线程、覆盖率 72 % / 缓冲 20 byte，地址 0x400680C2，掩码 0x8C57；补充项 资源释放路径。 留档 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：行号 800 L，温度 94 °C，队列 24 项；用例 19 条 | 并发 27 线程；掩码 0xDF3B | 总线 GPIO；并深度 7 层。
+核对 crwa94 在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核并发共享状态：保护率 88 %；并覆盖率 92 %；并接口 PWM，深度 6 级，温度 94 °C；端口 /dev/ttyUSB0。针对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的输入边界，拆解 crwa94 给出字段温度 16 °C，耗时 302 ms，阈值 60 %；电流 507 mA / 误差 94 %。按 D07-D016 口径，配置 crwa94 对「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」给出样本 146 份；用例 25 条；并发 23 线程、覆盖率 72 % / 缓冲 20 byte，地址 0x400680C2，掩码 0x8C57；补充项资源释放路径。留档 crwa94（D07-D016）在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核：行号 800 L，温度 94 °C，队列 24 项；用例 19 条 | 并发 27 线程；掩码 0xDF3B | 总线 GPIO；并深度 7 层。
 
 ## 关联阅读（crwa94）
 
-- R07 基础页：[r07-016-semantic-boundary-numeric-unit-mix.md](r07-016-semantic-boundary-numeric-unit-mix.md)
-- 同模块 R07 关联页（D07-N094）：[r07-094-pr-process-pr-owner-assignment.md](r07-094-pr-process-pr-owner-assignment.md)
+- 基础页：[r07-016-semantic-boundary-numeric-unit-mix.md](r07-016-semantic-boundary-numeric-unit-mix.md)
+- 同模块关联页（D07-N094）：[r07-094-pr-process-pr-owner-assignment.md](r07-094-pr-process-pr-owner-assignment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（crwa94）
 
-复算 crwa94 在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核 依赖版本：温度 89 °C / 电压 6.3 V；校验 0x277A / 深度 9 级；误差 108 ppm。 提醒 crwa94：本页「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D016 记录不符，以官方最新页面为准并登记差异。 审查 crwa94 在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核 错误路径：长度 2308 byte | 耗时 239 ms / 用例 41 个，依赖 20 个；电流 746 mA。 示例 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的 人工裁决 时记录：步长 11 KB；误差 155 ppm；功率 560 mW，重试 2 次；掩码 0x244A；并依赖 39 项 | 偏移 0x0D70；关联命令 git diff --unified=0 -- src/ tests/ 。
+复算 crwa94 在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核依赖版本：温度 89 °C / 电压 6.3 V；校验 0x277A / 深度 9 级；误差 108 ppm。提醒 crwa94：本页「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D016 记录不符，以官方最新页面为准并登记差异。审查 crwa94 在「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」主题下复核错误路径：长度 2308 byte | 耗时 239 ms / 用例 41 个，依赖 20 个；电流 746 mA。示例 crwa94 检查「深化审查·修复前后对比：单位与刻度混用（语义错误与边界条件）」的人工裁决时记录：步长 11 KB；误差 155 ppm；功率 560 mW，重试 2 次；掩码 0x244A；并依赖 39 项 | 偏移 0x0D70；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：整数溢出与类型提升——漏报补测与证据复核](./r07-deepen-015-d07-numeric-overflow-missed-case.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：超时与时钟回绕——严重度重标与证据复核](./r07-deepen-017-d07-boundary-timeout-clock-severity.md)

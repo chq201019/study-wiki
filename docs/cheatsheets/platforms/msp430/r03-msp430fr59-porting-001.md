@@ -1,18 +1,16 @@
 ---
-title: "MSP430FR59xx 移植/验证速查表：从 MSP430F5525 迁到 MSP430FR59xx——SPI 多从机/设备模型迁移（MSP430F5525 → MSP430FR59xx · R03-001）"
-description: "MSP430FR59xx 移植/验证速查表：SPI 多从机/设备模型迁移；适用 MSP430F5525 → MSP430FR59xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430FR59xx 移植/验证速查表：从 MSP430F5525 迁到 MSP430FR59xx——SPI 多从机/设备模型迁移（MSP430F5525 → MSP430FR59xx）"
+description: "MSP430FR59xx 移植/验证速查表：SPI 多从机/设备模型迁移；适用 MSP430F5525 → MSP430FR59xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
   - "series/msp430fr59"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
 series: "msp430fr59"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430F5525 → MSP430FR59xx / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 移植/验证速查表：从 MSP430F5525 迁到 MSP430FR59xx——SPI 多从机/设备模型迁移（MSP430F5525 → MSP430FR59xx · R03-001）
+# MSP430FR59xx 移植/验证速查表：从 MSP430F5525 迁到 MSP430FR59xx——SPI 多从机/设备模型迁移（MSP430F5525 → MSP430FR59xx）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430F5525 → MSP430FR59xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430F5525 → MSP430FR59xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜核心差异总览**：源 SPI 控制器：USCI_A0/A1、USCI_B0/B1（eUSCI SPI）；目标：USCI_A0/A1、USCI_B0（eUSCI SPI）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜引脚/电平/终端查验**：源侧 SPI TFT（USCI_A0/B0 SPI）（1.8–3.6 V）；目标侧 P2.0/P2.1（UART/SPI 常用）（1.8–3.6 V）。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜控制器实例与寄存器改写**：源侧 UCA0RXBUF；目标侧 UCA0RXBUF；eUSCI SPI 需设置 CTLW0（时钟源/极性/相位/MSB）、BRW 波特率与 UCA0CTLW0 主从模式。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜API/驱动调用对照**：源侧 USCI_A_SPI_transmitData()；目标侧 USCI_A_SPI_transmitData()；CS 用 GPIO 控制。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜API/驱动调用对照**：源侧 USCI_A_SPI_transmitData；目标侧 USCI_A_SPI_transmitData；CS 用 GPIO 控制。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜时钟/波特率/位定时与采样点**：源侧 UCB0CTLW0 的参数按源时钟计算；目标侧按 UCB0CTLW0 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 eUSCI 中断标志未清导致传输阻塞；目标侧 eUSCI 中断标志未清导致传输阻塞；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 MSP430F5525 平台迁到 MSP430FR59xx 平台｜工具链/构建/烧录迁移**：源侧 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）；目标侧 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | MSP430F5525：SPI TFT（USCI_A0/B0 SPI） | MSP430FR59xx：P2.0/P2.1（UART/SPI 常用） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-001 |
-| 控制器实例/寄存器 | MSP430F5525：UCA0RXBUF | MSP430FR59xx：UCA0RXBUF | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-001 |
-| API/驱动调用 | MSP430F5525：USCI_A_SPI_transmitData() | MSP430FR59xx：USCI_A_SPI_transmitData() | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-001 |
-| 中断/DMA/错误处理 | MSP430F5525：eUSCI 中断标志未清导致传输阻塞 | MSP430FR59xx：eUSCI 中断标志未清导致传输阻塞 | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-001 |
-| 工具链/测试/验证 | MSP430F5525：mspdebug tilib gdb（配合 msp430-gdb firmware.elf） | MSP430FR59xx：mspdebug tilib gdb（配合 msp430-gdb firmware.elf） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；R03-001 |
+| 引脚/电平/上拉终端 | MSP430F5525：SPI TFT（USCI_A0/B0 SPI） | MSP430FR59xx：P2.0/P2.1（UART/SPI 常用） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | MSP430F5525：UCA0RXBUF | MSP430FR59xx：UCA0RXBUF | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| API/驱动调用 | MSP430F5525：USCI_A_SPI_transmitData | MSP430FR59xx：USCI_A_SPI_transmitData | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | MSP430F5525：eUSCI 中断标志未清导致传输阻塞 | MSP430FR59xx：eUSCI 中断标志未清导致传输阻塞 | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
+| 工具链/测试/验证 | MSP430F5525：mspdebug tilib gdb（配合 msp430-gdb firmware.elf） | MSP430FR59xx：mspdebug tilib gdb（配合 msp430-gdb firmware.elf） | 按「SPI 多从机/设备模型迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · R03-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · 
  * 主题: SPI 多从机/设备模型迁移 | 适用: MSP430F5525 → MSP430FR59xx | eUSCI_A0 SPI 主机 */
 #include <msp430.h>
 void r03_spi_xfer(void) {
@@ -81,7 +79,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 MSP430FR59xx（MSP430F5525 → MSP430FR59xx）的「SPI 多从机/设备模型迁移」时，把 P1.2/P1.3（UART/SPI/I2C 常用） 作为入口、I2C OLED（USCI_B0/B1） 作为交叉比对项，按对照表与代码片段做最小复验。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430FR59xx（MSP430F5525 → MSP430FR59xx）的「SPI 多从机/设备模型迁移」时，把 P1.2/P1.3（UART/SPI/I2C 常用） 作为入口、I2C OLED（USCI_B0/B1） 作为交叉比对项，按对照表与代码片段做最小复验。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,58 +93,58 @@ void r03_spi_xfer(void) {
 
 - 步骤 1（引脚与电气）：查验 MSP430F5525 与 MSP430FR59xx 的 SPI 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 P1.2/P1.3（UART/SPI/I2C 常用） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 UCA0RXBUF 改写为目标侧 UCA0RXBUF，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 USCI_A_SPI_transmitData() 改写为目标侧 USCI_A_SPI_transmitData()，按目标平台重写中断/DMA/过滤器与 eUSCI 中断标志未清导致传输阻塞 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 USCI_A_SPI_transmitData 改写为目标侧 USCI_A_SPI_transmitData，按目标平台重写中断/DMA/过滤器与 eUSCI 中断标志未清导致传输阻塞的错误恢复。
 - 步骤 4（工具链与实测）：按 mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 MSP430FR5969 Datasheet SLAS704 / MSP430FR58xx/FR59xx Family User's Guide SLAU367 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（MSP430F5525 → MSP430FR59xx）：围绕「SPI 多从机/设备模型迁移」在 P1.2/P1.3（UART/SPI/I2C 常用） 上搭建最小复验，记录 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 的输出，并复核 `UCA0RXBUF` 的读回值。
-- 任务 B：以 I2C OLED（USCI_B0/B1） 作交叉比对，对照 `UCB0CTLW0` 与 `P1.2/P1.3（UART/SPI/I2C 常用）` 比对波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 I2C OLED（USCI_B0/B1） 作交叉比对，对照 `UCB0CTLW0` 与 `P1.2/P1.3（UART/SPI/I2C 常用）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「eUSCI 模块未使能（CTLW0 设置顺序错）」边界场景，按本页定位步骤排查并用 `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F5525 → MSP430FR59xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 MSP430F5525 → MSP430FR59xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | MSP430FR59xx | MSP430F5525 → MSP430FR59xx
+#  复核命令单 | MSP430FR59xx | MSP430F5525 → MSP430FR59xx
 # 主题: SPI 多从机/设备模型迁移 | 总线: SPI | 焦点: P1.2/P1.3（UART/SPI/I2C 常用）
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P1.2/P1.3（UART/SPI/I2C 常用）；I2C OLED（USCI_B0/B1） | P1.2/P1.3（UART/SPI/I2C 常用） / I2C OLED（USCI_B0/B1） 复用与电平核对 | R03-001-P430 |
-| 寄存器与标志 | UCA0RXBUF / UCB0BRW | 示例地址 0x39；按 MSP430FR5969 Datasheet SLAS704 读回 | R03-001-R931 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T971 |
-| 错误注入与恢复 | CS 未由 GPIO 控制/未拉低 | 轮询超时 29 ms；清标志后重试并记录波形 | R03-001-E237 |
-| 复核命令与证据 | `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c` | MSP430F5525 → MSP430FR59xx；保留日志/抓包/寄存器读回 | R03-001-C357 |
+| 本页引脚组合 | P1.2/P1.3（UART/SPI/I2C 常用）；I2C OLED（USCI_B0/B1） | P1.2/P1.3（UART/SPI/I2C 常用） / I2C OLED（USCI_B0/B1） 复用与电平核对 | |
+| 寄存器与标志 | UCA0RXBUF / UCB0BRW | 示例地址 0x39；按 MSP430FR5969 Datasheet SLAS704 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CS 未由 GPIO 控制/未拉低 | 轮询超时 29 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c` | MSP430F5525 → MSP430FR59xx；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：P1.2/P1.3（UART/SPI/I2C 常用） → UCA0RXBUF → CS 未由 GPIO 控制/未拉低 → `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-msp430fr59-spi-9956；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xEB 0xA5 0x63 0x0F` | SPI 命令/回读字节比对 | R03-001-V767 |
-| V2 | `0x9F 0x21 0xC2 0xBF 0x00` | SPI 命令/回读字节比对 | R03-001-V142 |
-| V3 | `0x9F 0xD2 0x1C 0xA5 0xBB` | SPI 命令/回读字节比对 | R03-001-V968 |
-| V4 | `0x9F 0xC3 0x11 0x0E 0xA1` | SPI 命令/回读字节比对 | R03-001-V788 |
-| V5 | `0x9F 0xB8 0x15 0x2E 0xCC` | SPI 命令/回读字节比对 | R03-001-V957 |
-| V6 | `0x9F 0x77 0xF2 0x61 0xC9` | SPI 命令/回读字节比对 | R03-001-V744 |
-| V7 | `0x9F 0xB1 0xD9 0x5D 0xF3` | SPI 命令/回读字节比对 | R03-001-V982 |
-| V8 | `0x9F 0x0E 0x81 0x1D 0x9E` | SPI 命令/回读字节比对 | R03-001-V270 |
+| V1 | `0x9F 0xEB 0xA5 0x63 0x0F` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x21 0xC2 0xBF 0x00` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xD2 0x1C 0xA5 0xBB` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xC3 0x11 0x0E 0xA1` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xB8 0x15 0x2E 0xCC` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x77 0xF2 0x61 0xC9` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xB1 0xD9 0x5D 0xF3` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x0E 0x81 0x1D 0x9E` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x39; SPEED=400000; BITRATE=125k; SAMPLE=80; TIMEOUT_MS=29
-echo 'R03-001 spi msp430fr59 743186'
+echo ' spi msp430fr59 743186'
 ```
 
 ## 来源与口径
@@ -165,5 +163,9 @@ echo 'R03-001 spi msp430fr59 743186'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-msp430fr59-porting-002.md)
-- [上一轮同类速查表 R02](./r02-msp430fr59-porting-001.md)
+- [相关速查表：（同系列同表型）](./r03-msp430fr59-porting-002.md)
+- [上一轮同类速查表](./r02-msp430fr59-porting-001.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置（MSP43](./r03-msp430fr59-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 移植/验证速查表：从 STM32L4/L4+ 迁到 MSP430FR5](./r03-msp430fr59-porting-002.md)

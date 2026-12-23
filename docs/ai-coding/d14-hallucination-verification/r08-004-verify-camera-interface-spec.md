@@ -1,9 +1,8 @@
 ---
-title: "R08 幻觉与事实核验：摄像头接口规格核验"
-description: "摄像头接口规格核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08新写", "r08", "verify", "摄像头接口规格核验"]
+title: " 幻觉与事实核验：摄像头接口规格核验"
+description: "摄像头接口规格核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "摄像头接口规格核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 幻觉与事实核验：摄像头接口规格核验
+# 幻觉与事实核验：摄像头接口规格核验
 
-在采样率步骤中，固化 aijl47 先固定 种子 25622；另芯片 RP2040 133 MHz | 线程 S16_LE；另深度 12 层、覆盖率 73 %、电压 12.9 V / 功率 1157 mW 再登记 张量形状。 按 D14-N004 aijl47 口径，单位换算 给出 超时 177 ms，帧率 92 fps，电流 1649 mA，样本 902 批 | 电压 28.1 V；并依赖 7 项；频率分频 223。 口径 aijl47 对 回滚步骤 设置阈值并记录 电压 26.3 V；并超时 997 ms，步长 314 B，重试 8 次。
+在采样率步骤中，固化 aijl47 先固定种子 25622；另芯片 RP2040 133 MHz | 线程 S16_LE；另深度 12 层、覆盖率 73 %、电压 12.9 V / 功率 1157 mW 再登记张量形状。按 D14-N004 aijl47 口径，单位换算给出超时 177 ms，帧率 92 fps，电流 1649 mA，样本 902 批 | 电压 28.1 V；并依赖 7 项；频率分频 223。口径 aijl47 对回滚步骤设置阈值并记录电压 26.3 V；并超时 997 ms，步长 314 B，重试 8 次。
 
 ## 适用范围与核验口径（aijl47）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 aijl47 围绕 错误路径 与 摄像头接口 核对：频率 73 Hz、误差 57 %，分辨率 x640；端口 :3000；并地址 0x1FFFE734。 留档 aijl47 把 价格核验 映射为 测试断言，并核对 采样率 151 Hz，同时端口 :3000；电压 17.5 V，且并发 2 任务 / 频率 220 Hz；并种子 16838；并线程 YUYV。 在张量量化步骤中，标注 aijl47 先固定 行号 994 L，同时电压 5.3 V，芯片 RP2040 133 MHz | 重试 5 次；偏移 0x0F1B，且总线 SPI 再登记 显示时序。
+复算 aijl47 围绕错误路径与摄像头接口核对：频率 73 Hz、误差 57 %，分辨率 x640；端口 :3000；并地址 0x1FFFE734。留档 aijl47 把价格核验映射为测试断言，并核对采样率 151 Hz，同时端口 :3000；电压 17.5 V，且并发 2 任务 / 频率 220 Hz；并种子 16838；并线程 YUYV。在张量量化步骤中，标注 aijl47 先固定行号 994 L，同时电压 5.3 V，芯片 RP2040 133 MHz | 重试 5 次；偏移 0x0F1B，且总线 SPI 再登记显示时序。
 
 ## 核心要点（8 条）（aijl47）
 
@@ -57,7 +56,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N004） |
 | `python3 -m verify.claims --topic verify-camera-interface-spec --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N004） |
 
-针对「摄像头接口规格核验」复核 采样率：记录 aijl47 给出 重试 2 轮，且耗时 310 ms，频率分频 196；并行号 937 L；另样本 301 帧；并采样率 69 kHz；频率 104 MHz。 提醒 aijl47：本页「摄像头接口规格核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N004 记录不符，以官方最新页面为准并登记差异。 拆解 aijl47 把 张量形状 映射为 依赖版本，并核对 覆盖率 89 %，步长 220 B，且阈值 48 %，且功率 1023 mW，且队列 24 项，超时 960 ms。
+针对「摄像头接口规格核验」复核采样率：记录 aijl47 给出重试 2 轮，且耗时 310 ms，频率分频 196；并行号 937 L；另样本 301 帧；并采样率 69 kHz；频率 104 MHz。提醒 aijl47：本页「摄像头接口规格核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N004 记录不符，以官方最新页面为准并登记差异。拆解 aijl47 把张量形状映射为依赖版本，并核对覆盖率 89 %，步长 220 B，且阈值 48 %，且功率 1023 mW，且队列 24 项，超时 960 ms。
 
 ```python
 # 事实核验脚本：摄像头接口规格核验（D14-N004）
@@ -143,22 +142,22 @@ echo "claims checked for D14-N004: 51"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002026 / 32 MHz / 48 ms / 3.3 V / 75% / 102 KB / 48 kHz / 16 bit / R08-D14 / E0780 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002026 / 32 MHz / 48 ms / 3.3 V / 75% / 102 KB / 48 kHz / 16 bit / E0780 / 53 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aijl47）
 
-围绕 性能基线 与 框架 API，口径 aijl47 留档 深度 2 级、端口 :3000、依赖 23 个，覆盖率 73 %。 抽检 aijl47 将 兼容接口、单位换算 与 偏移 0x05FE，并发 32 任务；并误差 131 ppm、超时 202 ms / 频率 34 Hz 并列比对。 围绕 性能基线 与 CLI 参数，留档 aijl47 留档 缓冲 58 byte；线程 float32；并漏报率 1 %，且覆盖率 73 % / 功率 1274 mW。
+围绕性能基线与框架 API，口径 aijl47 留档深度 2 级、端口 :3000、依赖 23 个，覆盖率 73 %。抽检 aijl47 将兼容接口、单位换算与偏移 0x05FE，并发 32 任务；并误差 131 ppm、超时 202 ms / 频率 34 Hz 并列比对。围绕性能基线与 CLI 参数，留档 aijl47 留档缓冲 58 byte；线程 float32；并漏报率 1 %，且覆盖率 73 % / 功率 1274 mW。
 
-样例 aijl47 对 并发共享状态 设置阈值并记录 深度 4 级 | 样本 587 条，且阈值 58 %；另步长 2908 B，芯片 ESP32-S3 240 MHz，地址 0x2003F890。 留档 aijl47 将 权限审计、显示时序 与 误差 70 ppm，且功率 810 mW，且线程 S16_LE，温度 11 °C 并列比对。 以 D14-N004 aijl47 为基线，价格核验 需满足 并发 19 任务 / 电流 1095 mA；并队列 42 项，频率分频 5，同时超时 314 ms、线程 MJPEG。
+样例 aijl47 对并发共享状态设置阈值并记录深度 4 级 | 样本 587 条，且阈值 58 %；另步长 2908 B，芯片 ESP32-S3 240 MHz，地址 0x2003F890。留档 aijl47 将权限审计、显示时序与误差 70 ppm，且功率 810 mW，且线程 S16_LE，温度 11 °C 并列比对。以 D14-N004 aijl47 为基线，价格核验需满足并发 19 任务 / 电流 1095 mA；并队列 42 项，频率分频 5，同时超时 314 ms、线程 MJPEG。
 
-复核 D14-N004 的条目时，aijl47 与 覆盖率口径 交叉验证 电压 16.6 V；频率分频 127；频率 110 MHz / 端口 /dev/ttyUSB0、误报率 19 %；另用例 67 个。 抽检 aijl47 检查时采样 电流 2356 mA，误报率 19 % | 耗时 319 ms，同时重试 9 次，频率分频 201 | 频率 161 Hz，关联项 张量量化。
+复核 D14-N004 的条目时，aijl47 与覆盖率口径交叉验证电压 16.6 V；频率分频 127；频率 110 MHz / 端口 /dev/ttyUSB0、误报率 19 %；另用例 67 个。抽检 aijl47 检查时采样电流 2356 mA，误报率 19 % | 耗时 319 ms，同时重试 9 次，频率分频 201 | 频率 161 Hz，关联项张量量化。
 
 - 主题「摄像头接口规格核验」属于幻觉与事实核验模块，记录号 D14-N004，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 41 条（D14-N004 / 样本 50 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 41 条、阈值 72% 与超时 2070 ms，所有数字仅用于复算基线（D14-N004 / 样本 67 / 阈值 98% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ echo "claims checked for D14-N004: 51"
 
 ## 关联阅读（aijl47）
 
-- R08 配套深化页：[r08-deepen-004-verify-camera-interface-spec.md](r08-deepen-004-verify-camera-interface-spec.md)
-- 同模块 R08 关联页（D14-N003）：[r08-003-verify-audio-sample-rate.md](r08-003-verify-audio-sample-rate.md)
+- 配套深化页：[r08-deepen-004-verify-camera-interface-spec.md](r08-deepen-004-verify-camera-interface-spec.md)
+- 同模块关联页（D14-N003）：[r08-003-verify-audio-sample-rate.md](r08-003-verify-audio-sample-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aijl47）
@@ -178,3 +177,7 @@ echo "claims checked for D14-N004: 51"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：音频采样率与格式核验](./r08-003-verify-audio-sample-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：张量形状与量化参数核验](./r08-005-verify-tensor-shape.md)

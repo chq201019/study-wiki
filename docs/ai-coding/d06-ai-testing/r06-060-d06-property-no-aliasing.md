@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：无别名副作用 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：无别名副作用：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "no"]
+title: "属性测试与不变量：无别名副作用的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：无别名副作用：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "no"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：无别名副作用 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：无别名副作用的随机生成、收缩反例与固定种子复现
 
-对照 dupl18：校验 0xB480；总线 GPIO；样本 66 组；时钟 238 MHz；掩码 0x09BB。 记录 dupl18：频率 316 kHz，超时 307 ms，样本 69 份，时钟 105 MHz，总线 CAN，接口 PWM；主题 属性测试与不变量：无别名副作用。 验收 dupl18：掩码 0xB9E9；超时 335 ms；步长 61 KB；偏移 0x8481。
+对照 dupl18：校验 0xB480；总线 GPIO；样本 66 组；时钟 238 MHz；掩码 0x09BB。记录 dupl18：频率 316 kHz，超时 307 ms，样本 69 份，时钟 105 MHz，总线 CAN，接口 PWM；主题属性测试与不变量：无别名副作用。验收 dupl18：掩码 0xB9E9；超时 335 ms；步长 61 KB；偏移 0x8481。
 
 ## 适用范围与核验口径（pvabnk）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 dupl18：阈值 80 %、功率 451 mW、电流 59 mA、总线 PWM、样本 47 组。 记录 dupl18：超时 436 ms，电流 861 mA，温度 43 °C，步长 52 KB，阈值 69 %，时钟 210 MHz。 基线 dupl18：总线 ADC，阈值 93 %，功率 860 mW，校验 0x19B6。
+验收 dupl18：阈值 80 %、功率 451 mW、电流 59 mA、总线 PWM、样本 47 组。记录 dupl18：超时 436 ms，电流 861 mA，温度 43 °C，步长 52 KB，阈值 69 %，时钟 210 MHz。基线 dupl18：总线 ADC，阈值 93 %，功率 860 mW，校验 0x19B6。
 
 ## 核心要点（8 条）（pvabnk）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k no_aliasing` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-060） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-060） |
 
-跟踪 dupl18：阈值 91 %，掩码 0xC58B，接口 CAN，电流 326 mA，频率 740 kHz，重试 3 次。 验收 dupl18：时钟 49 MHz；步长 16 B；样本 18 条；接口 PWM；阈值 95 %。 验收 dupl18：电压 3.4 V、超时 202 ms、步长 25 B、时钟 27 MHz、温度 30 °C。
+跟踪 dupl18：阈值 91 %，掩码 0xC58B，接口 CAN，电流 326 mA，频率 740 kHz，重试 3 次。验收 dupl18：时钟 49 MHz；步长 16 B；样本 18 条；接口 PWM；阈值 95 %。验收 dupl18：电压 3.4 V、超时 202 ms、步长 25 B、时钟 27 MHz、温度 30 °C。
 
 ```python
 # 无别名副作用 属性测试（Hypothesis 6.x，D06-new-060）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1015 record=D06-new-060"
 
 ## 可核验事实清单（10 条）（pvabnk）
 
-- **事实 1：** 记录 D06-new-060：无别名副作用 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0488 / 79 ms / 2.7 V / DMA / E0163 / 核验日期：2026-12-17）（D06-new-060）
+- **事实 1：** 记录 D06-new-060：无别名副作用使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0488 / 79 ms / 2.7 V / DMA / E0163 / 核验日期：2026-12-17）（D06-new-060）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「无别名副作用」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0723 / 92 ms / 2.8 V / UART / E0166 / 核验日期：2026-12-17）（D06-new-060）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x0741 / 105 ms / 2.9 V / DMA / E0169 / 核验日期：2026-12-17）（D06-new-060）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0E9D / 118 ms / 3.0 V / SPI / E0172 / 核验日期：2026-12-17）（D06-new-060）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1015 record=D06-new-060"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030BB / 40 MHz / 197 ms / 3.4 V / 80% / 251 KB / R06-D06 / E0960 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030BB / 40 MHz / 197 ms / 3.4 V / 80% / 251 KB / E0960 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pvabnk）
 
-核对 dupl18：掩码 0xB9E9；温度 75 °C；频率 686 kHz；电压 3.0 V。 验收 dupl18：温度 19 °C；电流 487 mA；偏移 0x97AD；频率 753 kHz；样本 91 条；接口 DMA。 记录 dupl18：功率 446 mW，偏移 0x00E3，阈值 72 %，步长 4 B；命令 pytest -q -k property。
+核对 dupl18：掩码 0xB9E9；温度 75 °C；频率 686 kHz；电压 3.0 V。验收 dupl18：温度 19 °C；电流 487 mA；偏移 0x97AD；频率 753 kHz；样本 91 条；接口 DMA。记录 dupl18：功率 446 mW，偏移 0x00E3，阈值 72 %，步长 4 B；命令 pytest -q -k property。
 
-核对 dupl18：步长 62 B，掩码 0xC58B，时钟 178 MHz，超时 185 ms，阈值 60 %，功率 717 mW。 核对 dupl18：超时 453 ms，掩码 0xC58B，时钟 134 MHz，功率 741 mW。 示例 dupl18：频率 517 kHz，接口 SPI，重试 1 次，阈值 71 %。
+核对 dupl18：步长 62 B，掩码 0xC58B，时钟 178 MHz，超时 185 ms，阈值 60 %，功率 717 mW。核对 dupl18：超时 453 ms，掩码 0xC58B，时钟 134 MHz，功率 741 mW。示例 dupl18：频率 517 kHz，接口 SPI，重试 1 次，阈值 71 %。
 
-样例 dupl18：电压 3.2 V，功率 642 mW，偏移 0x97AD，总线 SPI。 对照 dupl18：功率 597 mW；温度 24 °C；校验 0x86E1；接口 I2C；重试 8 次。 记录 dupl18：超时 433 ms，功率 719 mW，电流 127 mA，样本 50 份。 基线 dupl18：电流 186 mA，温度 93 °C，频率 708 kHz，步长 6 KB，偏移 0x6888，样本 70 条。 配置 dupl18：电流 617 mA；阈值 88 %；接口 PWM；校验 0x19B6；步长 21 KB。
+样例 dupl18：电压 3.2 V，功率 642 mW，偏移 0x97AD，总线 SPI。对照 dupl18：功率 597 mW；温度 24 °C；校验 0x86E1；接口 I2C；重试 8 次。记录 dupl18：超时 433 ms，功率 719 mW，电流 127 mA，样本 50 份。基线 dupl18：电流 186 mA，温度 93 °C，频率 708 kHz，步长 6 KB，偏移 0x6888，样本 70 条。配置 dupl18：电流 617 mA；阈值 88 %；接口 PWM；校验 0x19B6；步长 21 KB。
 
 ## 关联阅读（pvabnk）
 
-- R06 配套深化页：[r06-deepen-060-d06-property-no-aliasing.md](r06-deepen-060-d06-property-no-aliasing.md)
-- 同模块 R06 关联页（D06-new-013）：[r06-013-d06-integration-e2e-uart-echo.md](r06-013-d06-integration-e2e-uart-echo.md)
+- 配套深化页：[r06-deepen-060-d06-property-no-aliasing.md](r06-deepen-060-d06-property-no-aliasing.md)
+- 同模块关联页（D06-new-013）：[r06-013-d06-integration-e2e-uart-echo.md](r06-013-d06-integration-e2e-uart-echo.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vtk77：样本 36 条，阈值 68%，超时 290 ms，校验 0x0865，GPIO 总线 147 MHz，主题 属性测试与不变量：无别名副作用，核验日期 2026-12-17。 记录 vtk77：样本 84 条，阈值 80%，超时 156 ms，校验 0x0D5D，UART 总线 233 MHz，主题 属性测试与不变量：无别名副作用，核验日期 2026-12-17。 记录 vtk77：样本 17 条，阈值 87%，超时 283 ms，校验 0x0A50，CAN 总线 113 MHz，主题 属性测试与不变量：无别名副作用，核验日期 2026-12-17。 记录 vtk77：样本 61 条，阈值 68%，超时 391 ms，校验 0x0CF0，I2C 总线 201 MHz，主题 属性测试与不变量：无别名副作用，核验日期 2026-12-17。
+记录 vtk77：样本 36 条，阈值 68%，超时 290 ms，校验 0x0865，GPIO 总线 147 MHz，主题属性测试与不变量：无别名副作用，核验日期 2026-12-17。记录 vtk77：样本 84 条，阈值 80%，超时 156 ms，校验 0x0D5D，UART 总线 233 MHz，主题属性测试与不变量：无别名副作用，核验日期 2026-12-17。记录 vtk77：样本 17 条，阈值 87%，超时 283 ms，校验 0x0A50，CAN 总线 113 MHz，主题属性测试与不变量：无别名副作用，核验日期 2026-12-17。记录 vtk77：样本 61 条，阈值 68%，超时 391 ms，校验 0x0CF0，I2C 总线 201 MHz，主题属性测试与不变量：无别名副作用，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（pvabnk）
 
-示例 dupl18：功率 127 mW、接口 PWM、重试 4 轮、掩码 0xA9B6、电流 247 mA、温度 61 °C。 基线 dupl18：偏移 0xDA36，步长 21 KB，接口 CAN，时钟 137 MHz。 示例 dupl18：接口 I2C；步长 33 KB；温度 81 °C；掩码 0xA9B6；阈值 56 %。 基线 dupl18：掩码 0xB9E9、电压 3.5 V、校验 0x86E1、步长 52 KB、总线 PWM、电流 875 mA。 提醒 dupl18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：无别名副作用」记录不符以官方最新页面为准。 核对 dupl18：记录 D06-new-060 的主题为「属性测试与不变量：无别名副作用」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
+示例 dupl18：功率 127 mW、接口 PWM、重试 4 轮、掩码 0xA9B6、电流 247 mA、温度 61 °C。基线 dupl18：偏移 0xDA36，步长 21 KB，接口 CAN，时钟 137 MHz。示例 dupl18：接口 I2C；步长 33 KB；温度 81 °C；掩码 0xA9B6；阈值 56 %。基线 dupl18：掩码 0xB9E9、电压 3.5 V、校验 0x86E1、步长 52 KB、总线 PWM、电流 875 mA。提醒 dupl18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：无别名副作用」记录不符以官方最新页面为准。核对 dupl18：记录 D06-new-060 的主题为「属性测试与不变量：无别名副作用」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：状态可达性的随机生成、收缩反例与固定种子复现](./r06-059-d06-property-state-reachable.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：比较运算符边界的运算符/边界/返回值变异体与杀死率](./r06-061-d06-mutation-boundary-operator.md)

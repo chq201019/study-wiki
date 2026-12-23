@@ -1,15 +1,13 @@
 ---
-title: "STM32G0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/SPI 外设（STM32G0B1RET6 · R01-003）"
-description: "STM32G0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/SPI 外设；适用 STM32G0B1RET6 与 STM32CubeG0 v1.6.1 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32G0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/SPI 外设（STM32G0B1RET6）"
+description: "STM32G0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/SPI 外设；适用 STM32G0B1RET6 与 STM32CubeG0 v1.6.1 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G0 / STM32G0B1RET6 / STM32CubeG0 v1.6.1 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32G0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/SPI 外设（STM32G0B1RET6 · R01-003）
+# STM32G0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/SPI 外设（STM32G0B1RET6）
 
-> **适用型号/版本**：STM32G0（代表型号：STM32G0B1RET6）｜ **SDK/工具链**：STM32CubeG0 v1.6.1 / HAL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32G0（代表型号：STM32G0B1RET6）｜ **SDK/工具链**：STM32CubeG0 v1.6.1 / HAL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 8. **回归验证与验收** — STM32F0 侧：源平台基线：STM32F0；STM32G0 侧：目标平台：STM32G0；从 STM32F0 迁到 STM32G0 时执行并验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 9. **引脚复用表与原理图核对**：源（STM32F0）STM32F0 引脚示例：PA0、PA1、PA2；目标（STM32G0）STM32G0 引脚示例：PA0、PA1、PA2；迁移动作/验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
 10. **时钟与主频** — STM32F0 侧：STM32F0：Cortex-M0 48 MHz；STM32G0 侧：STM32G0：Cortex-M0+ 64 MHz；从 STM32F0 迁到 STM32G0 时执行并验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
-11. **GPIO 与外设 API**：源（STM32F0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（STM32G0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+11. **GPIO 与外设 API**：源（STM32F0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（STM32G0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 12. **DMA 通道与缓存一致性** — STM32F0 侧：STM32F0 存储/DMA：16–256 KB Flash，4–32 KB SRAM（按型号）；STM32G0 侧：STM32G0 存储/DMA：16–512 KB Flash，8–144 KB SRAM；从 STM32F0 迁到 STM32G0 时执行并验收：核对 DMA 通道/请求/触发源、缓冲区地址对齐与可访问区域；有 Cache 的目标做 clean/invalidate；用轮询/中断结果对比 DMA 数据。
 
 ## 对照表
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-g0-porting-001](./r01-stm32-g0-porting-001.md)
+
+---
+
+**上一篇**：[STM32G0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32](./r01-stm32-g0-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G0 工具链命令速查表：st-flash 烧录（STM32G030F6P6](./r01-stm32-g0-toolchain-001.md)

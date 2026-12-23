@@ -1,15 +1,13 @@
 ---
-title: "跨平台错误码对照 移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-007）"
-description: "跨平台错误码对照 移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与 各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台错误码对照移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）"
+description: "跨平台错误码对照移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台错误码对照 / ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC / 各平台官方工具链与 SDK 文档 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台错误码对照 移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-007）
+# 跨平台错误码对照移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）
 
-> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **回归验证与验收**：源（ATmega328P）源平台基线：ATmega328P；目标（STC8）目标平台：STC8；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 4. **中断与定时器** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的中断/定时器体系；STC8 侧：STC8：8051 1T 架构，最高 45 MHz（STC8H）；部分型号带硬件 USB 的中断/定时器体系；从 ATmega328P 迁到 STC8 时执行并验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
 5. **GPIO 上电默认态与输出驱动**：源（ATmega328P）ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册；目标（STC8）STC8 上电默认：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；输出能力见数据手册；迁移动作/验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
-6. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；STC8 侧：STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；从 ATmega328P 迁到 STC8 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+6. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；STC8 侧：STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；从 ATmega328P 迁到 STC8 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 7. **GPIO 与外设 API**：源（ATmega328P）Arduino AVR：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；目标（STC8）Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Keil C51 实现；保留统一超时/错误码。
 8. **存储与配置迁移** — ATmega328P 侧：ATmega328P：32 KB Flash，2 KB SRAM，1 KB EEPROM；STC8 侧：STC8：8–64 KB Flash，1–8 KB SRAM，EEPROM/IAP 按型号；从 ATmega328P 迁到 STC8 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 9. **引脚复用表与原理图核对**：源（ATmega328P）ATmega328P 引脚示例：D0 (PD0)、D1 (PD1)、D2 (PD2)；目标（STC8）STC8 引脚示例：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；迁移动作/验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
@@ -57,7 +55,7 @@ sources:
 | 回归验证与验收 | 源平台基线：ATmega328P | 目标平台：STC8 | 按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号 |
 | 中断与定时器 | ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） 的中断/定时器体系 | STC8：8051 1T 架构，最高 45 MHz（STC8H）；部分型号带硬件 USB 的中断/定时器体系 | 重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语 |
 | GPIO 上电默认态与输出驱动 | ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册 | STC8 上电默认：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；输出能力见数据手册 | 列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换 |
-| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding | STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动 | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
+| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv: programmer is not responding | STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动 | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 
 ## 命令 / 代码片段
 
@@ -76,13 +74,13 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 
 ## 使用与核验建议
 
-本页聚焦 跨平台错误码对照 的「从 ATmega328P 迁到 STC8：低功耗与唤醒」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦跨平台错误码对照的「从 ATmega328P 迁到 STC8：低功耗与唤醒」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：**DMA、缓存与内存**：源（ATmega328P）ATmega328P 内存/存储：32 KB Flash，2 KB SRAM，1 KB EEPROM；目标（STC8）STC8 内存/存储：8–64 KB Flash，1–8 KB SRAM，EEPROM/IAP 按型号；迁移动作/验收：核对 DMA 通道/请求映射。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台错误码对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台错误码对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 ATmega328P 迁到 STC8）
 
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-error-porting-006](./r01-cross-error-porting-006.md)
+
+---
+
+**上一篇**：[跨平台错误码对照移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（ESP](./r01-cross-error-porting-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照移植/验证速查表：从 STC8 迁到 ATmega328P：存储/NVS 与掉](./r01-cross-error-porting-008.md)

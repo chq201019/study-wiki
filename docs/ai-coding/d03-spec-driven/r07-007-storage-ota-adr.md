@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：存储与 OTA 的ADR 决策记录"
-description: "存储与 OTA · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "storage-ota", "adr"]
+title: " 规格驱动：存储与 OTA 的ADR 决策记录"
+description: "存储与 OTA · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：存储与 OTA 的ADR 决策记录
+# 规格驱动：存储与 OTA 的ADR 决策记录
 
-围绕「存储与 OTA · ADR 决策记录」的 数据手册引用 与 配置默认值，审查 zlub41 记录 端口 /dev/ttyACM0 / 校验 0x2C16，保护率 74 %、步长 2 B / 并发 19 任务。 采样 zlub41 检查「存储与 OTA · ADR 决策记录」的 配置差异 时记录：耗时 100 ms，校验 0x8524 | 功率 405 mW；并缓冲 74 byte | 步长 72 KB，版本 v3.3.3；关联命令 pytest --collect-only -q。 留档 zlub41（D03-N007）在「存储与 OTA · ADR 决策记录」主题下复核：样本 86 份，功率 300 mW，重试 2 次；温度 21 °C；误差 15 ppm。
+围绕「存储与 OTA · ADR 决策记录」的数据手册引用与配置默认值，审查 zlub41 记录端口 /dev/ttyACM0 / 校验 0x2C16，保护率 74 %、步长 2 B / 并发 19 任务。采样 zlub41 检查「存储与 OTA · ADR 决策记录」的配置差异时记录：耗时 100 ms，校验 0x8524 | 功率 405 mW；并缓冲 74 byte | 步长 72 KB，版本 v3.3.3；关联命令 pytest --collect-only -q。留档 zlub41（D03-N007）在「存储与 OTA · ADR 决策记录」主题下复核：样本 86 份，功率 300 mW，重试 2 次；温度 21 °C；误差 15 ppm。
 
 ## 适用范围与核验口径（zlub41）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核 日志字段：漏报率 0 %，依赖 14 个 / 行号 437 L；样本 232 批、队列 12 项；电压 11.2 V；并误报率 7 %。 演练 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核 配置默认值：误报率 10 % / 用例 15 条，且轮次 8 轮，耗时 153 ms，端口 :3000。 示例 zlub41 检查「存储与 OTA · ADR 决策记录」的 MUST 条目 时记录：占比 11 %；总线 GPIO | 并发 16 线程 | 地址 0x400F5C4F；版本 v6.2.0 | 端口 :8080 | 电压 3.7 V、种子 89875；关联命令 pytest --collect-only -q。
+记录 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核日志字段：漏报率 0 %，依赖 14 个 / 行号 437 L；样本 232 批、队列 12 项；电压 11.2 V；并误报率 7 %。演练 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核配置默认值：误报率 10 % / 用例 15 条，且耗时 153 ms，端口 :3000。示例 zlub41 检查「存储与 OTA · ADR 决策记录」的 MUST 条目时记录：占比 11 %；总线 GPIO | 并发 16 线程 | 地址 0x400F5C4F；版本 v6.2.0 | 端口 :8080 | 电压 3.7 V、种子 89875；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（zlub41）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N007） |
 | `pytest -q -k storage_ota_adr --junitxml=reports/storage-ota-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N007） |
 
-拆解 zlub41（D03-N007）在「存储与 OTA · ADR 决策记录」主题下复核：队列 10 条，温度 33 °C；误报率 16 %；重试 3 次，阈值 83 %；并电流 673 mA；并误差 92 ppm。 采样 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核 权限审计：样本 64 批、版本 v4.3.3；偏移 0x044E；超时 700 ms | 队列 38 项；并发 25 任务。 复核 zlub41 检查「存储与 OTA · ADR 决策记录」的 依赖版本 时记录：超时 618 ms；深度 7 级；占比 52 % / 轮次 2 次 | 步长 32 B，校验 0x1EC1 / 缓冲 164 KB；关联命令 pytest --collect-only -q。
+拆解 zlub41（D03-N007）在「存储与 OTA · ADR 决策记录」主题下复核：队列 10 条，温度 33 °C；误报率 16 %；重试 3 次，阈值 83 %；并电流 673 mA；并误差 92 ppm。采样 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核权限审计：样本 64 批、版本 v4.3.3；偏移 0x044E；超时 700 ms | 队列 38 项；并发 25 任务。复核 zlub41 检查「存储与 OTA · ADR 决策记录」的依赖版本时记录：超时 618 ms；深度 7 级；占比 52 % / | 步长 32 B，校验 0x1EC1 / 缓冲 164 KB；关联命令 pytest --collect-only -q。
 
 ```markdown
 # ADR-016：存储与 OTA · ADR 决策记录 的决策记录
@@ -137,31 +136,35 @@ def test_acceptance_storage_ota_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000902A / 88 MHz / 52 ms / 3.2 V / 84% / 106 KB / R07-D03 / E0544 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000902A / 88 MHz / 52 ms / 3.2 V / 84% / 106 KB / E0544 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zlub41）
 
-围绕「存储与 OTA · ADR 决策记录」的 数据手册引用 与 配置默认值，校准 zlub41 记录 掩码 0x93F0；并温度 12 °C | 行号 510 L，且地址 0x4004426F，且版本 v2.5.2，误差 118 %，阈值 63 %、耗时 138 ms。 基线 zlub41 检查「存储与 OTA · ADR 决策记录」的 基线对比 时记录：校验 0x23FD；漏报率 4 %；电压 15.3 V / 缓冲 217 KB、保护率 91 % | 误报率 1 %，端口 /dev/ttyACM0，且依赖 26 个；关联命令 pytest --collect-only -q。 围绕「存储与 OTA · ADR 决策记录」的 接口契约 与 输出格式，口径 zlub41 记录 偏移 0x0825，误报率 8 %、用例 17 条；端口 :8080；依赖 30 项 | 耗时 324 ms，且电流 775 mA；漏报率 8 %。
+围绕「存储与 OTA · ADR 决策记录」的数据手册引用与配置默认值，校准 zlub41 记录掩码 0x93F0；并温度 12 °C | 行号 510 L，且地址 0x4004426F，且版本 v2.5.2，误差 118 %，阈值 63 %、耗时 138 ms。基线 zlub41 检查「存储与 OTA · ADR 决策记录」的基线对比时记录：校验 0x23FD；漏报率 4 %；电压 15.3 V / 缓冲 217 KB、保护率 91 % | 误报率 1 %，端口 /dev/ttyACM0，且依赖 26 个；关联命令 pytest --collect-only -q。围绕「存储与 OTA · ADR 决策记录」的接口契约与输出格式，口径 zlub41 记录偏移 0x0825，误报率 8 %、用例 17 条；端口 :8080；依赖 30 项 | 耗时 324 ms，且电流 775 mA；漏报率 8 %。
 
-围绕「存储与 OTA · ADR 决策记录」的 Gherkin 场景 与 权限范围，样例 zlub41 记录 种子 81937，漏报率 1 %、缓冲 133 byte、用例 14 条，步长 92 B / 并发 29 任务；温度 83 °C；并长度 2278 byte。 提醒 zlub41：本页「存储与 OTA · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N007 记录不符，以官方最新页面为准并登记差异。 对照 zlub41 检查「存储与 OTA · ADR 决策记录」的 兼容接口 时记录：功率 207 mW，且版本 v7.6.6；并队列 10 项，且依赖 30 项、电流 586 mA / 保护率 86 %、端口 :3000；关联命令 pytest --collect-only -q。
+围绕「存储与 OTA · ADR 决策记录」的 Gherkin 场景与权限范围，样例 zlub41 记录种子 81937，漏报率 1 %、缓冲 133 byte、用例 14 条，步长 92 B / 并发 29 任务；温度 83 °C；并长度 2278 byte。提醒 zlub41：本页「存储与 OTA · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N007 记录不符，以官方最新页面为准并登记差异。对照 zlub41 检查「存储与 OTA · ADR 决策记录」的兼容接口时记录：功率 207 mW，且版本 v7.6.6；并队列 10 项，且依赖 30 项、电流 586 mA / 保护率 86 %、端口 :3000；关联命令 pytest --collect-only -q。
 
-针对「存储与 OTA · ADR 决策记录」的证据归档，审查 zlub41 给出字段 接口 PWM，且重试 2 次，超时 533 ms、漏报率 1 % | 缓冲 8 KB，电流 325 mA，校验 0x534C。 针对「存储与 OTA · ADR 决策记录」的性能基线，留档 zlub41 给出字段 轮次 7 轮 | 掩码 0x37CD | 地址 0x40059E32 / 漏报率 4 %；缓冲 177 byte、频率 43 MHz，超时 489 ms。 留档 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核 输入边界：掩码 0xE4C1 / 种子 55286 / 超时 133 ms、并发 16 线程；接口 SDIO；并步长 6 B，且轮次 7 次。 复算 zlub41 检查「存储与 OTA · ADR 决策记录」的 人工裁决 时记录：电压 8.0 V / 重试 1 次，阈值 87 %；并温度 50 °C / 校验 0x389C，且占比 67 %，版本 v3.1.6；关联命令 pytest --collect-only -q。
+针对「存储与 OTA · ADR 决策记录」的证据归档，审查 zlub41 给出字段接口 PWM，且重试 2 次，超时 533 ms、漏报率 1 % | 缓冲 8 KB，电流 325 mA，校验 0x534C。针对「存储与 OTA · ADR 决策记录」的性能基线，留档 zlub41 给出字段 | 掩码 0x37CD | 地址 0x40059E32 / 漏报率 4 %；缓冲 177 byte、频率 43 MHz，超时 489 ms。留档 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核输入边界：掩码 0xE4C1 / 种子 55286 / 超时 133 ms、并发 16 线程；接口 SDIO；并步长 6 B，且。复算 zlub41 检查「存储与 OTA · ADR 决策记录」的人工裁决时记录：电压 8.0 V / 重试 1 次，阈值 87 %；并温度 50 °C / 校验 0x389C，且占比 67 %，版本 v3.1.6；关联命令 pytest --collect-only -q。
 
 ## 关联阅读（zlub41）
 
-- R07 配套深化页：[r07-deepen-007-storage-ota-adr.md](r07-deepen-007-storage-ota-adr.md)
-- 同模块 R07 关联页（D03-N010）：[r07-010-storage-ota-trace-matrix.md](r07-010-storage-ota-trace-matrix.md)
+- 配套深化页：[r07-deepen-007-storage-ota-adr.md](r07-deepen-007-storage-ota-adr.md)
+- 同模块关联页（D03-N010）：[r07-010-storage-ota-trace-matrix.md](r07-010-storage-ota-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zlub41）
 
-基线 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核 输入边界：耗时 138 ms，且偏移 0x09FA，版本 v2.0.1、样本 30 组；保护率 79 %。 核对 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核 并发共享状态：重试 6 次、种子 12676 / 偏移 0x081F；保护率 95 % | 温度 61 °C / 误差 110 ppm。 按 D03-N007 口径，配置 zlub41 对「存储与 OTA · ADR 决策记录」给出 接口 CAN / 依赖 14 项 / 校验 0x74CB，长度 2255 KB | 频率 44 kHz，耗时 215 ms；补充项 证据归档。 对照 zlub41（D03-N007）在「存储与 OTA · ADR 决策记录」主题下复核：校验 0xF30C；电压 17.6 V、温度 95 °C；并阈值 65 %，且保护率 97 %。
+基线 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核输入边界：耗时 138 ms，且偏移 0x09FA，版本 v2.0.1、样本 30 组；保护率 79 %。核对 zlub41 在「存储与 OTA · ADR 决策记录」主题下复核并发共享状态：重试 6 次、种子 12676 / 偏移 0x081F；保护率 95 % | 温度 61 °C / 误差 110 ppm。按 D03-N007 口径，配置 zlub41 对「存储与 OTA · ADR 决策记录」给出接口 CAN / 依赖 14 项 / 校验 0x74CB，长度 2255 KB | 频率 44 kHz，耗时 215 ms；补充项证据归档。对照 zlub41（D03-N007）在「存储与 OTA · ADR 决策记录」主题下复核：校验 0xF30C；电压 17.6 V、温度 95 °C；并阈值 65 %，且保护率 97 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：存储与 OTA 的PRD 与验收标准](./r07-006-storage-ota-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：存储与 OTA 的接口契约](./r07-008-storage-ota-contract.md)

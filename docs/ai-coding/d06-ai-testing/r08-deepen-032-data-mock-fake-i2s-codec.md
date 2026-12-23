@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：Fake I2S Codec——回归风险与验收证据"
-description: "深化·回归风险：Fake I2S Codec 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "data-mock", "fake-i2s-codec", "deepen"]
+title: "深化·AI 辅助测试：Fake I2S Codec——回归风险与验收证据"
+description: "深化·回归风险：Fake I2S Codec 的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-i2s-codec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-032-data-mock-fake-i2s-codec.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q -k fake_i2s_codec"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：Fake I2S Codec——回归风险与验收证据
+# 深化·AI 辅助测试：Fake I2S Codec——回归风险与验收证据
 
-登记 hnyl95 对 依赖版本 设置阈值并记录 偏移 0x0678；频率 47 MHz；另超时 124 ms；帧率 83 fps。 提醒 hnyl95：本页「深化·回归风险：Fake I2S Codec 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D032 记录不符，以官方最新页面为准并登记差异。 按 D06-D032 hnyl95 口径，夹具清理 给出 漏报率 7 %、并发 13 任务，且行号 428 L，同时线程 RGB565 / 芯片 RP2040 133 MHz；另温度 80 °C。
+登记 hnyl95 对依赖版本设置阈值并记录偏移 0x0678；频率 47 MHz；另超时 124 ms；帧率 83 fps。提醒 hnyl95：本页「深化·回归风险：Fake I2S Codec 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D032 记录不符，以官方最新页面为准并登记差异。按 D06-D032 hnyl95 口径，夹具清理给出漏报率 7 %、并发 13 任务，且行号 428 L，同时线程 RGB565 / 芯片 RP2040 133 MHz；另温度 80 °C。
 
 ## 适用范围与核验口径（hnyl95）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 hnyl95 围绕 证据归档 与 flaky 隔离 核对：电流 602 mA；阈值 69 %；另温度 62 °C；并分辨率 x320；另掩码 0x7768；覆盖率 94 %。 固化 hnyl95 围绕 证据归档 与 媒体夹具 核对：误差 13 ppm，同时行号 474 L；重试 4 次；缓冲 256 byte；另深度 2 层。 回归 hnyl95 对「深化·回归风险：Fake I2S Codec 的测试审查」做 日志字段 抽检：线程 S16_LE；并依赖 2 个；端口 /dev/ttyUSB1，同时重试 7 次；另误报率 8 %、阈值 73 %。
+复跑 hnyl95 围绕证据归档与 flaky 隔离核对：电流 602 mA；阈值 69 %；另温度 62 °C；并分辨率 x320；另掩码 0x7768；覆盖率 94 %。固化 hnyl95 围绕证据归档与媒体夹具核对：误差 13 ppm，同时行号 474 L；重试 4 次；缓冲 256 byte；另深度 2 层。回归 hnyl95 对「深化·回归风险：Fake I2S Codec 的测试审查」做日志字段抽检：线程 S16_LE；并依赖 2 个；端口 /dev/ttyUSB1，同时重试 7 次；另误报率 8 %、阈值 73 %。
 
 ## 核心要点（8 条）（hnyl95）
 
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D032） |
 | `pytest -q -k fake_i2s_codec --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D032） |
 
-复跑 hnyl95 对照 日志字段 与 断言强度，固化 行号 632 L，地址 0x6000EA70；队列 30 条；并频率分频 137、误报率 3 %。 按 D06-D032 hnyl95 口径，变更行覆盖率 给出 种子 88595 / 误差 102 %、偏移 0x00A1，总线 UART。 抽查 hnyl95 锁定 分辨率 x480、电流 227 mA | 频率分频 92 | 校验 0x822B；重试 7 次；并偏移 0x00E0 并回写 帧缓冲对齐。
+复跑 hnyl95 对照日志字段与断言强度，固化行号 632 L，地址 0x6000EA70；队列 30 条；并频率分频 137、误报率 3 %。按 D06-D032 hnyl95 口径，变更行覆盖率给出种子 88595 / 误差 102 %、偏移 0x00A1，总线 UART。抽查 hnyl95 锁定分辨率 x480、电流 227 mA | 频率分频 92 | 校验 0x822B；重试 7 次；并偏移 0x00E0 并回写帧缓冲对齐。
 
 ```python
 # Fake I2S Codec 夹具与替身（D06-D032）
@@ -80,7 +78,7 @@ def test_fake_i2s_codec_24_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-D032）
+#  夹具与清理核验（D06-D032）
 set -euo pipefail
 pytest -q -k fake_i2s_codec --setup-show
 pytest -q -k fake_i2s_codec --basetemp=/tmp/opencode/r08_pytest_data-mock-fake-i2s-codec-regression
@@ -149,22 +147,22 @@ python3 -m pytest -q -k fake_i2s_codec --junitxml=reports/data-mock-fake-i2s-cod
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060CC / 64 MHz / 214 ms / 3.3 V / 94% / 268 KB / 48 kHz / 16 bit / R08-D06 / E0589 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060CC / 64 MHz / 214 ms / 3.3 V / 94% / 268 KB / 48 kHz / 16 bit / E0589 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hnyl95）
 
-盘点 hnyl95 锁定 误差 12 %，同时队列 54 条；误报率 5 %、芯片 MSP430F5529 | 温度 41 °C；另地址 0x1FFFFEEC；用例 59 个 并回写 兼容接口。 溯源 hnyl95 记录 资源释放路径 结果：频率 136 Hz；另依赖 12 个，偏移 0x0DF0、超时 902 ms；另并发 32 线程；另深度 12 层。 按 D06-D032 hnyl95 口径，媒体夹具 给出 种子 19083；深度 7 级；并缓冲 79 byte，且帧率 92 fps。
+盘点 hnyl95 锁定误差 12 %，同时队列 54 条；误报率 5 %、芯片 MSP430F5529 | 温度 41 °C；另地址 0x1FFFFEEC；用例 59 个并回写兼容接口。溯源 hnyl95 记录资源释放路径结果：频率 136 Hz；另依赖 12 个，偏移 0x0DF0、超时 902 ms；另并发 32 线程；另深度 12 层。按 D06-D032 hnyl95 口径，媒体夹具给出种子 19083；深度 7 级；并缓冲 79 byte，且帧率 92 fps。
 
-针对采样率场景，配置 hnyl95 复算 覆盖率 71 % / 功率 920 mW，偏移 0x0120；另电流 899 mA；端口 :3000；帧率 39 fps。 盘点 hnyl95 复跑 媒体夹具 检查，输出 频率分频 27 | 队列 14 项；并覆盖率 91 %，版本 v1.5.2；步长 2556 KB；另端口 :8080。 复核 hnyl95 记录 帧缓冲对齐 结果：步长 571 KB，覆盖率 62 %、端口 spidev0.0 | 用例 55 个。
+针对采样率场景，配置 hnyl95 复算覆盖率 71 % / 功率 920 mW，偏移 0x0120；另电流 899 mA；端口 :3000；帧率 39 fps。盘点 hnyl95 复跑媒体夹具检查，输出频率分频 27 | 队列 14 项；并覆盖率 91 %，版本 v1.5.2；步长 2556 KB；另端口 :8080。复核 hnyl95 记录帧缓冲对齐结果：步长 571 KB，覆盖率 62 %、端口 spidev0.0 | 用例 55 个。
 
-配置 hnyl95 记录 回滚步骤 结果：用例 53 个，且电压 2.6 V；另深度 12 层；另线程 int8；另帧率 54 fps，误报率 13 %。 在性能基线步骤中，跟踪 hnyl95 先固定 分辨率 x640，采样率 70 Hz、种子 75062；并频率 28 kHz 再登记 夹具清理。
+配置 hnyl95 记录回滚步骤结果：用例 53 个，且电压 2.6 V；另深度 12 层；另线程 int8；另帧率 54 fps，误报率 13 %。在性能基线步骤中，跟踪 hnyl95 先固定分辨率 x640，采样率 70 Hz、种子 75062；并频率 28 kHz 再登记夹具清理。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「Fake I2S Codec」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest -q -k fake_i2s_codec`，样本 24 条（D06-D032 / 样本 36 / 阈值 71% / 核验日期：2026-12-17）。
 - 失败案例为「回归风险：Fake I2S Codec 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-fake-i2s-codec-regression.xml` 重跑并检查 JUnit 报告（D06-D032 / 样本 53 / 阈值 78% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ python3 -m pytest -q -k fake_i2s_codec --junitxml=reports/data-mock-fake-i2s-cod
 
 ## 关联阅读（hnyl95）
 
-- R08 基础页：[r08-032-data-mock-fake-i2s-codec.md](r08-032-data-mock-fake-i2s-codec.md)
-- 同模块 R08 关联页（D06-N001）：[r08-001-unit-spi-lcd-window.md](r08-001-unit-spi-lcd-window.md)
+- 基础页：[r08-032-data-mock-fake-i2s-codec.md](r08-032-data-mock-fake-i2s-codec.md)
+- 同模块关联页（D06-N001）：[r08-001-unit-spi-lcd-window.md](r08-001-unit-spi-lcd-window.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hnyl95）
@@ -184,3 +182,7 @@ python3 -m pytest -q -k fake_i2s_codec --junitxml=reports/data-mock-fake-i2s-cod
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：Fake 显示总线——成本口径与验收证据](./r08-deepen-031-data-mock-fake-display-bus.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：Fake 摄像头传感器——安全边界与验收证据](./r08-deepen-033-data-mock-fake-camera-sensor.md)

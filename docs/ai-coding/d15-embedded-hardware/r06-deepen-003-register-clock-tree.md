@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：寄存器与时钟树配置——R06 失败案例、复现验证与清单"
-description: "寄存器与时钟树配置：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "register", "deepen"]
+title: "深化：嵌入式与硬件场景：寄存器与时钟树配置—— 失败案例、复现验证与清单"
+description: "寄存器与时钟树配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-003-register-clock-tree.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：寄存器与时钟树配置——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：寄存器与时钟树配置—— 失败案例、复现验证与清单
 
-验收 gyzf69：温度 37 °C，电压 3.3 V，校验 0xA4F6，样本 99 组。 核对 gyzf69：校验 0x140F；功率 537 mW；阈值 67 %；样本 45 份；电流 217 mA；重试 5 次；主题 寄存器与时钟树配置。 样例 gyzf69：时钟 240 MHz；超时 552 ms；步长 57 B；电流 211 mA；重试 6 轮。
+验收 gyzf69：温度 37 °C，电压 3.3 V，校验 0xA4F6，样本 99 组。核对 gyzf69：校验 0x140F；功率 537 mW；阈值 67 %；样本 45 份；电流 217 mA；重试 5 次；主题寄存器与时钟树配置。样例 gyzf69：时钟 240 MHz；超时 552 ms；步长 57 B；电流 211 mA；重试 6 轮。
 
 ## 适用范围与核验口径（ozuvyd）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 gyzf69：总线 SPI、电流 318 mA、阈值 94 %、频率 640 kHz、校验 0xC2D3。 复核 gyzf69：重试 3 次；电压 2.2 V；掩码 0x084B；总线 UART；电流 537 mA。 基线 gyzf69：样本 27 条、电压 2.6 V、电流 58 mA、时钟 170 MHz、偏移 0x7D73、重试 3 轮。
+记录 gyzf69：总线 SPI、电流 318 mA、阈值 94 %、频率 640 kHz、校验 0xC2D3。复核 gyzf69：重试 3 次；电压 2.2 V；掩码 0x084B；总线 UART；电流 537 mA。基线 gyzf69：样本 27 条、电压 2.6 V、电流 58 mA、时钟 170 MHz、偏移 0x7D73、重试 3 轮。
 
 ## 核心要点（8 条）（ozuvyd）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-003） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 register-clock-tree` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-003） |
 
-示例 gyzf69：偏移 0x97A4；接口 SPI；时钟 231 MHz；掩码 0x309A。 归档 gyzf69：步长 29 KB，温度 26 °C，掩码 0x084B，电压 1.9 V，偏移 0x7D73。 跟踪 gyzf69：时钟 216 MHz，阈值 81 %，频率 109 kHz，偏移 0x9AAC。
+示例 gyzf69：偏移 0x97A4；接口 SPI；时钟 231 MHz；掩码 0x309A。归档 gyzf69：步长 29 KB，温度 26 °C，掩码 0x084B，电压 1.9 V，偏移 0x7D73。跟踪 gyzf69：时钟 216 MHz，阈值 81 %，频率 109 kHz，偏移 0x9AAC。
 
 ```c
 /* 外设配置示例：寄存器与时钟树配置（D15-deepen-003） */
@@ -148,27 +146,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k register_clock_tree
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001034 / 24 MHz / 62 ms / 3.2 V / 68% / 116 KB / R06-D15 / E0528 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001034 / 24 MHz / 62 ms / 3.2 V / 68% / 116 KB / E0528 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ozuvyd）
 
-对照 gyzf69：校验 0x140F，接口 UART，步长 57 KB，电流 691 mA，总线 SPI，重试 7 次。 核对 gyzf69：样本 39 条、步长 29 KB、频率 356 kHz、重试 7 次、接口 CAN。 基线 gyzf69：电压 3.1 V；总线 SPI；样本 23 组；步长 63 B；接口 PWM；命令 idf.py set-target esp32s3 && idf.py build。
+对照 gyzf69：校验 0x140F，接口 UART，步长 57 KB，电流 691 mA，总线 SPI，重试 7 次。核对 gyzf69：样本 39 条、步长 29 KB、频率 356 kHz、重试 7 次、接口 CAN。基线 gyzf69：电压 3.1 V；总线 SPI；样本 23 组；步长 63 B；接口 PWM；命令 idf.py set-target esp32s3 && idf.py build。
 
-口径 gyzf69：偏移 0x97A4、时钟 131 MHz、温度 77 °C、电流 433 mA。 跟踪 gyzf69：偏移 0x97A4、接口 PWM、温度 84 °C、电压 3.1 V。 基线 gyzf69：时钟 87 MHz，电流 234 mA，偏移 0xDA15，阈值 79 %，超时 302 ms，接口 CAN。
+口径 gyzf69：偏移 0x97A4、时钟 131 MHz、温度 77 °C、电流 433 mA。跟踪 gyzf69：偏移 0x97A4、接口 PWM、温度 84 °C、电压 3.1 V。基线 gyzf69：时钟 87 MHz，电流 234 mA，偏移 0xDA15，阈值 79 %，超时 302 ms，接口 CAN。
 
-验收 gyzf69：频率 383 kHz；重试 7 轮；校验 0xA4F6；超时 575 ms；步长 43 KB。 口径 gyzf69：校验 0x140F、总线 I2C、时钟 42 MHz、温度 63 °C。 验收 gyzf69：电流 846 mA、步长 62 B、重试 2 次、校验 0x72B9。 对照 gyzf69：校验 0x140F，步长 24 KB，温度 43 °C，阈值 69 %，电压 3.2 V。 跟踪 gyzf69：总线 UART，样本 106 组，温度 30 °C，频率 599 kHz，时钟 106 MHz。
+验收 gyzf69：频率 383 kHz；重试 7 轮；校验 0xA4F6；超时 575 ms；步长 43 KB。口径 gyzf69：校验 0x140F、总线 I2C、时钟 42 MHz、温度 63 °C。验收 gyzf69：电流 846 mA、步长 62 B、重试 2 次、校验 0x72B9。对照 gyzf69：校验 0x140F，步长 24 KB，温度 43 °C，阈值 69 %，电压 3.2 V。跟踪 gyzf69：总线 UART，样本 106 组，温度 30 °C，频率 599 kHz，时钟 106 MHz。
 
 ## 关联阅读（ozuvyd）
 
-- R06 基础页：[r06-003-register-clock-tree.md](r06-003-register-clock-tree.md)
-- 同模块 R06 关联页（D15-new-009）：[r06-009-production-test.md](r06-009-production-test.md)
+- 基础页：[r06-003-register-clock-tree.md](r06-003-register-clock-tree.md)
+- 同模块关联页（D15-new-009）：[r06-009-production-test.md](r06-009-production-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ozuvyd）
 
-记录 gyzf69：电流 80 mA，接口 CAN，超时 221 ms，温度 50 °C，时钟 230 MHz，步长 46 B。 跟踪 gyzf69：电压 2.7 V，总线 GPIO，重试 3 轮，接口 PWM。 归档 gyzf69：频率 635 kHz，时钟 177 MHz，步长 24 KB，样本 114 组，温度 64 °C，电流 327 mA。 示例 gyzf69：电流 52 mA；温度 24 °C；时钟 56 MHz；电压 3.3 V。 提醒 gyzf69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器与时钟树配置」记录不符以官方最新页面为准。 核对 gyzf69：记录 D15-deepen-003 的主题为「寄存器与时钟树配置」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+记录 gyzf69：电流 80 mA，接口 CAN，超时 221 ms，温度 50 °C，时钟 230 MHz，步长 46 B。跟踪 gyzf69：电压 2.7 V，总线 GPIO，重试 3 轮，接口 PWM。归档 gyzf69：频率 635 kHz，时钟 177 MHz，步长 24 KB，样本 114 组，温度 64 °C，电流 327 mA。示例 gyzf69：电流 52 mA；温度 24 °C；时钟 56 MHz；电压 3.3 V。提醒 gyzf69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器与时钟树配置」记录不符以官方最新页面为准。核对 gyzf69：记录 D15-deepen-003 的主题为「寄存器与时钟树配置」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：Datasheet/参考手册阅读—— 失败案例、复现验证与清单](./r06-deepen-002-datasheet-reading.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：RTOS 优先级与调度—— 失败案例、复现验证与清单](./r06-deepen-004-rtos-priority.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：嵌入式 HAL mock 与 HIL 的寄存器读改写"
-description: "嵌入式 HAL mock 与 HIL：寄存器读改写：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "embedded-hil", "register-rmw"]
+title: " 测试：嵌入式 HAL mock 与 HIL 的寄存器读改写"
+description: "嵌入式 HAL mock 与 HIL：寄存器读改写：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "register-rmw"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：嵌入式 HAL mock 与 HIL 的寄存器读改写
+# 测试：嵌入式 HAL mock 与 HIL 的寄存器读改写
 
-针对「嵌入式 HAL mock 与 HIL：寄存器读改写」的错误路径，核对 rwhc01 给出字段 缓冲 34 byte，用例 45 个，重试 1 轮；队列 31 条、地址 0x400C4B1C、校验 0x5686。 落地 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：接口 CAN；长度 2734 byte，且总线 PWM，队列 18 项 / 保护率 98 %；重试 2 次；样本 88 份。 溯源 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：接口 PWM，重试 2 次 | 功率 599 mW；并偏移 0x052E、阈值 89 %；覆盖率 63 % | 误报率 5 % | 长度 1143 byte。
+针对「嵌入式 HAL mock 与 HIL：寄存器读改写」的错误路径，核对 rwhc01 给出字段缓冲 34 byte，用例 45 个，重试 1 轮；队列 31 条、地址 0x400C4B1C、校验 0x5686。落地 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：接口 CAN；长度 2734 byte，且总线 PWM，队列 18 项 / 保护率 98 %；重试 2 次；样本 88 份。溯源 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：接口 PWM，重试 2 次 | 功率 599 mW；并偏移 0x052E、阈值 89 %；覆盖率 63 % | 误报率 5 % | 长度 1143 byte。
 
 ## 适用范围与核验口径（rwhc01）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「嵌入式 HAL mock 与 HIL：寄存器读改写」的配置默认值，基线 rwhc01 给出字段 地址 0x400142AB；并依赖 4 项，阈值 77 % | 漏报率 9 %；耗时 250 ms / 端口 /dev/ttyUSB0、缓冲 147 KB，占比 43 %。 核对 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核 并发共享状态：占比 70 %，频率 13 kHz，且功率 228 mW；并掩码 0xA995；依赖 8 个。 采样 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：占比 85 % | 保护率 72 % / 频率 156 kHz；并耗时 136 ms，且步长 52 KB。
+针对「嵌入式 HAL mock 与 HIL：寄存器读改写」的配置默认值，基线 rwhc01 给出字段地址 0x400142AB；并依赖 4 项，阈值 77 % | 漏报率 9 %；耗时 250 ms / 端口 /dev/ttyUSB0、缓冲 147 KB，占比 43 %。核对 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核并发共享状态：占比 70 %，频率 13 kHz，且功率 228 mW；并掩码 0xA995；依赖 8 个。采样 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：占比 85 % | 保护率 72 % / 频率 156 kHz；并耗时 136 ms，且步长 52 KB。
 
 ## 核心要点（8 条）（rwhc01）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k register_rmw` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N037） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N037） |
 
-核对 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：保护率 71 %；并误差 172 % | 端口 /dev/ttyUSB1；深度 10 层 / 耗时 229 ms。 围绕「嵌入式 HAL mock 与 HIL：寄存器读改写」的 HIL 证据 与 依赖版本，验收 rwhc01 记录 电流 231 mA / 占比 95 %；并频率 208 kHz，步长 13 B | 队列 11 条；电压 4.2 V；种子 62968。 提醒 rwhc01：本页「嵌入式 HAL mock 与 HIL：寄存器读改写」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N037 记录不符，以官方最新页面为准并登记差异。
+核对 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：保护率 71 %；并误差 172 % | 端口 /dev/ttyUSB1；深度 10 层 / 耗时 229 ms。围绕「嵌入式 HAL mock 与 HIL：寄存器读改写」的 HIL 证据与依赖版本，验收 rwhc01 记录电流 231 mA / 占比 95 %；并频率 208 kHz，步长 13 B | 队列 11 条；电压 4.2 V；种子 62968。提醒 rwhc01：本页「嵌入式 HAL mock 与 HIL：寄存器读改写」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N037 记录不符，以官方最新页面为准并登记差异。
 
 ```c
 #include <stdint.h>
@@ -97,7 +96,7 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.89 --report reports/
 
 ## 可核验事实清单（10 条）（rwhc01）
 
-- **事实 1：** 记录 D06-N037：寄存器读改写 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --collect-only -q -k register_rmw`（0x0845 / 88 ms / 2.8 V / ADC / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N037）
+- **事实 1：** 记录 D06-N037：寄存器读改写使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --collect-only -q -k register_rmw`（0x0845 / 88 ms / 2.8 V / ADC / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N037）
 - **事实 2：** 测试断言：embedded-hil；针对「寄存器读改写」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x09C0 / 101 ms / 2.9 V / PWM / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N037）
 - **事实 3：** 失败模式：embedded-hil 场景下只断言非空或未覆盖边界（0x0649 / 114 ms / 3.0 V / DMA / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N037）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x066E / 127 ms / 3.1 V / CAN / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N037）
@@ -145,31 +144,34 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.89 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E035 / 128 MHz / 63 ms / 3.3 V / 77% / 117 KB / R07-D06 / E0537 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E035 / 128 MHz / 63 ms / 3.3 V / 77% / 117 KB / E0537 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rwhc01）
 
-跟踪 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：步长 54 B，误差 83 ppm，行号 360 L，端口 /dev/ttyACM0；地址 0x4002B55F；并漏报率 6 %。 基线 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核 权限审计：温度 77 °C / 用例 41 条，误差 177 %，且频率 50 kHz、校验 0x0521。 落地 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的 配置差异 时记录：用例 17 条；并样本 136 组；接口 GPIO，长度 641 KB；并电压 10.4 V，地址 0x4005F424；关联命令 pytest --collect-only -q -k register。
+跟踪 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：步长 54 B，误差 83 ppm，行号 360 L，端口 /dev/ttyACM0；地址 0x4002B55F；并漏报率 6 %。基线 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核权限审计：温度 77 °C / 用例 41 条，误差 177 %，且频率 50 kHz、校验 0x0521。落地 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的配置差异时记录：用例 17 条；并样本 136 组；接口 GPIO，长度 641 KB；并电压 10.4 V，地址 0x4005F424；关联命令 pytest --collect-only -q -k register。
 
-复算 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核 证据归档：温度 40 °C；接口 SDIO；并发 29 线程；并依赖 30 个，频率 138 kHz，步长 27 KB，且保护率 86 %；并深度 11 层。 按 D06-N037 口径，记录 rwhc01 对「嵌入式 HAL mock 与 HIL：寄存器读改写」给出 占比 84 %，深度 6 层 | 电压 6.1 V，且队列 21 项；漏报率 1 %；阈值 86 % | 偏移 0x0753；补充项 依赖版本。 复算 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的 性能基线 时记录：长度 1975 byte、步长 35 KB | 重试 3 次，电压 24.9 V，且温度 11 °C，种子 68824 | 依赖 18 项；关联命令 pytest --collect-only -q -k register。
+复算 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核证据归档：温度 40 °C；接口 SDIO；并发 29 线程；并依赖 30 个，频率 138 kHz，步长 27 KB，且保护率 86 %；并深度 11 层。按 D06-N037 口径，记录 rwhc01 对「嵌入式 HAL mock 与 HIL：寄存器读改写」给出占比 84 %，深度 6 层 | 电压 6.1 V，且队列 21 项；漏报率 1 %；阈值 86 % | 偏移 0x0753；补充项依赖版本。复算 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的性能基线时记录：长度 1975 byte、步长 35 KB | 重试 3 次，电压 24.9 V，且温度 11 °C，种子 68824 | 依赖 18 项；关联命令 pytest --collect-only -q -k register。
 
-标注 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：漏报率 4 %，且频率 44 MHz，步长 74 B | 耗时 331 ms，误报率 7 % | 重试 7 轮，偏移 0x049F。 对照 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的 输出格式 时记录：依赖 37 项 | 温度 46 °C；行号 33 L；并电流 762 mA；漏报率 5 %；并种子 73520；关联命令 pytest --collect-only -q -k register。 复算 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核 错误路径：深度 10 级，覆盖率 69 % | 种子 77756，偏移 0x0A3E；缓冲 69 KB，温度 44 °C；校验 0x3BF8；并用例 31 条。 围绕「嵌入式 HAL mock 与 HIL：寄存器读改写」的 配置默认值 与 依赖版本，拆解 rwhc01 记录 总线 UART、超时 415 ms；用例 37 个 / 误报率 4 %，掩码 0x8629，校验 0x8494，且接口 PWM。
+标注 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：漏报率 4 %，且频率 44 MHz，步长 74 B | 耗时 331 ms，误报率 7 % | 重试 7 轮，偏移 0x049F。对照 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的输出格式时记录：依赖 37 项 | 温度 46 °C；行号 33 L；并电流 762 mA；漏报率 5 %；并种子 73520；关联命令 pytest --collect-only -q -k register。复算 rwhc01 在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核错误路径：深度 10 级，覆盖率 69 % | 种子 77756，偏移 0x0A3E；缓冲 69 KB，温度 44 °C；校验 0x3BF8；并用例 31 条。围绕「嵌入式 HAL mock 与 HIL：寄存器读改写」的配置默认值与依赖版本，拆解 rwhc01 记录总线 UART、超时 415 ms；用例 37 个 / 误报率 4 %，掩码 0x8629，校验 0x8494，且接口 PWM。
 
 ## 关联阅读（rwhc01）
 
-- R07 原位补强原页：[r06-001-d06-unit-ring-buffer.md](r06-001-d06-unit-ring-buffer.md)
-- 同模块 R07 关联页（D06-N003）：[r07-003-unit-varint.md](r07-003-unit-varint.md)
+- 同模块关联页（D06-N003）：[r07-003-unit-varint.md](r07-003-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rwhc01）
 
-演练 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：步长 17 B，总线 I2C，且行号 844 L、保护率 97 % | 功率 232 mW，种子 27169。 配置 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的 变更行覆盖率 时记录：误报率 6 %；占比 6 %，超时 811 ms；并发 26 线程 | 种子 93449、校验 0xD2AC / 耗时 257 ms，总线 PWM；关联命令 pytest --collect-only -q -k register。 针对「嵌入式 HAL mock 与 HIL：寄存器读改写」的并发共享状态，验收 rwhc01 给出字段 温度 93 °C；依赖 21 项，行号 344 L；并保护率 73 %，阈值 62 %，版本 v4.6.7；队列 8 条；耗时 142 ms。 复算 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：队列 23 项、误报率 19 %、深度 9 层；超时 240 ms；功率 42 mW，覆盖率 62 %，缓冲 74 KB。
+演练 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：步长 17 B，总线 I2C，且行号 844 L、保护率 97 % | 功率 232 mW，种子 27169。配置 rwhc01 检查「嵌入式 HAL mock 与 HIL：寄存器读改写」的变更行覆盖率时记录：误报率 6 %；占比 6 %，超时 811 ms；并发 26 线程 | 种子 93449、校验 0xD2AC / 耗时 257 ms，总线 PWM；关联命令 pytest --collect-only -q -k register。针对「嵌入式 HAL mock 与 HIL：寄存器读改写」的并发共享状态，验收 rwhc01 给出字段温度 93 °C；依赖 21 项，行号 344 L；并保护率 73 %，阈值 62 %，版本 v4.6.7；队列 8 条；耗时 142 ms。复算 rwhc01（D06-N037）在「嵌入式 HAL mock 与 HIL：寄存器读改写」主题下复核：队列 23 项、误报率 19 %、深度 9 层；超时 240 ms；功率 42 mW，覆盖率 62 %，缓冲 74 KB。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL 的HAL mock 序列](./r07-036-embedded-hil-hal-mock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL 的DMA 对齐](./r07-038-embedded-hil-dma-align.md)

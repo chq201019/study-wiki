@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ MSP430F5529 · R02-002）"
-description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/刹车/安全停机对照；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ MSP430F5529）"
+description: "ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/刹车/安全停机对照；适用 ESP32-S3 ↔ MSP430F5529 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-peripheral"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ MSP430F5529 / ESP32-S3 ↔ MSP430F5529 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ MSP430F5529 · R02-002）
+# 跨平台外设/寄存器对照｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32-S3 ↔ MSP430F5529）
 
-> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32-S3 ↔ MSP430F5529（代表：ESP32-S3 ↔ MSP430F5529）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **低功耗控制寄存器 · 跨平台死区/刹车/安全停机对照**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；MSP430F5529：Active / LPM0–LPM4（5xx 系列，F5529 无 LPM3.5）；LPM3 下 ACLK 常开，LPM4 所有时钟关；借助 SR 位进入；USB 挂起与唤醒需设置 PMM/系统时钟；唤醒源含 P1/P2 中断、Timer、RTC_A、WDT、USB；相关寄存器 RTC_GPIO_ENABLE_W1TS_REG、LP_AON 相关寄存器（按 TRM）；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
 6. **时钟使能、复位与访问前提（跨平台死区/刹车/安全停机对照）**：调试时优先查明 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS 的外设时钟/复位是否已使能；mspdebug tilib 'prog firmware.elf' 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **跨平台死区/刹车/安全停机对照｜寄存器设定顺序（焦点 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS 与 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 核实写入生效。
-8. **跨平台死区/刹车/安全停机对照 / 中断优先级与并发**：USCI_A0/A1/B0/B1 向量 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **跨平台死区/刹车/安全停机对照 / 中断优先级与并发**：USCI_A0/A1/B0/B1 向量等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · 跨平台死区/刹车/安全停机对照**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ MSP430F5529；USB 枚举失败（UCS 时钟/PLL 设定，USB 模块未初始化） 是「跨平台死区/刹车/安全停机对照」高发异常；对照本页手册与勘误表比对寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（跨平台死区/刹车/安全停机对照）**：使用 mspdebug tilib 'erase'、mspdebug tilib gdb（配合 msp430-gdb firmware.elf） 或调试器读回 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS 与外设状态寄存器；结合 GPIO45/GPIO46（strapping，供电/启动） 的实测波形/电平判断是设定故障还是电气故障。
-11. **跨平台死区/刹车/安全停机对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 等目标寄存器逐项复验。
+11. **跨平台死区/刹车/安全停机对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 等目标寄存器逐项复验。
 12. **跨平台死区/刹车/安全停机对照 / 来源与边界说明**：核验日期 2026-12-16；依据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -57,7 +55,7 @@ sources:
 | --- | --- | --- | --- |
 | MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL | GPIO 模式/数据（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前核实时钟已使能；TIMER2_A0/A1_VECTOR 标志需按手册清除 |
 | Linux /dev/gpiochipN + libgpiod/pinctrl/DT | 中断/复用设置（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前查明时钟已使能；TIMERB0_VECTOR / TIMERB1_VECTOR（Timer_B7） 标志需按手册清除 |
-| ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 定时器/PWM（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前核实时钟已使能；USCI_A0/A1/B0/B1 向量 标志需按手册清除 |
+| ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 定时器/PWM（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前核实时钟已使能；USCI_A0/A1/B0/B1 向量标志需按手册清除 |
 | TA0CTL/TA0CCTL0–4/TA0R/TA0CCR0–4/TA0EX0 | 低功耗/唤醒（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；ADC12_VECTOR 标志需按手册清除 |
 | TA1CTL/TA1CCTL0–2/TA1CCR0–2 | 外设时钟/状态（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；USB_UBM_VECTOR 标志需按手册清除 |
 | RTC_GPIO_ENABLE_W1TS_REG | 看门狗/复位（跨平台死区/刹车/安全停机对照） | ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS | 写前查明时钟已使能；RTC_A_VECTOR 标志需按手册清除 |
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ MSP430F5529 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ MSP430F5529 · 
 // 主题: 跨平台死区/刹车/安全停机对照 | 焦点: ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -91,7 +89,7 @@ void r02_pwm_init(void) {
 ### MSP430F5529 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430F5529 · ESP32-S3 ↔ MSP430F5529 · R02-002
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430F5529 · ESP32-S3 ↔ MSP430F5529 · 
  * 主题: 跨平台死区/刹车/安全停机对照 | 焦点: ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -108,7 +106,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ MSP430F5529 的「跨平台死区/刹车/安全停机对照」查验清单查验 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS 与 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX，以免把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ MSP430F5529 的「跨平台死区/刹车/安全停机对照」查验清单查验 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS 与 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX，以免把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -122,21 +120,21 @@ void r02_exti_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 MSP430F5529 两侧；迁移前先比对本表「跨平台死区/刹车/安全停机对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ MSP430F5529）：围绕「跨平台死区/刹车/安全停机对照」在 ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS 上搭建最小复验，记录 `esptool.py --chip esp32s3 chip_id` 的输出，并查验 `nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC` 的读回值。
-- 任务 B：以 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 作交叉查验，对照 `TIMG_T0ALARMLO_REG` 与 `RTC_A_VECTOR` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 作交叉查验，对照 `TIMG_T0ALARMLO_REG` 与 `RTC_A_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) gpio: Output is not enabled」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32s3-builtin.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ MSP430F5529｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
+#  复核命令单 | ESP32-S3 ↔ MSP430F5529 | ESP32-S3 ↔ MSP430F5529
 # 主题: 跨平台死区/刹车/安全停机对照 | 焦点: ESP32-S3：RTC_GPIO_OUT/ENABLE/STATUS
 idf.py flash
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -155,4 +153,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-peripheral-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-periph-003.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器](./r02-cross-peripheral-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ 树莓派 3/4/5/Zero 外设/寄存器速查表](./r02-cross-peripheral-periph-003.md)

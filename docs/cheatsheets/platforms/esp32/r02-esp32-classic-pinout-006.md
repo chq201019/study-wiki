@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-WROOM-32E · R02-006）"
-description: "ESP32 classic 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-WROOM-32E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-WROOM-32E）"
+description: "ESP32 classic 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-WROOM-32E 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-classic"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-classic"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-WROOM-32E / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-WROOM-32E · R02-006）
+# ESP32 classic 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-WROOM-32E）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-WROOM-32E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32 classic（代表：ESP32-WROOM-32E）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：按键（GPIO0 启动脚慎用，选 GPIO4）、旋转编码器 EC11（A=GPIO18/B=GPIO19）、PWM 调光 LED（GPIO16，LEDC） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实） 设计电平与限流。
 9. **低功耗与定时引脚约束 · 启动/Strapping 与复位引脚**：Modem-sleep / Light-sleep / Deep-sleep；低功耗唤醒引脚需来自 RTC_CNTL_WAKEUP_STATE_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（启动/Strapping 与复位引脚）**：同系列不同封装或板卡（ESP32-PICO-D4、ESP32-WROOM-32UE）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **启动/Strapping 与复位引脚｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **启动/Strapping 与复位引脚｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **启动/Strapping 与复位引脚 / 核验与来源**：核验日期 2026-12-16；依据 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32 Series Datasheet v4.6 Pin Definitions；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32-WROOM-32E · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32-WROOM-32E · 
 // 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO23/25/26/27（VSPI/LEDC/普通 IO）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -83,7 +81,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-WROOM-32E 的「启动/Strapping 与复位引脚」复核清单复核 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 与 EN（复位，10k 上拉 + 100nF 对地），防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-WROOM-32E 的「启动/Strapping 与复位引脚」复核清单复核 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 与 EN（复位，10k 上拉 + 100nF 对地），防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,21 +95,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「启动/Strapping 与复位引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-WROOM-32E）：围绕「启动/Strapping 与复位引脚」在 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 上搭建最小测试，记录 `idf.py --version` 的输出，并比对 `RTC_GPIO_OUT/ENABLE/STATUS` 的读回值。
-- 任务 B：以 EN（复位，10k 上拉 + 100nF 对地） 作交叉复核，对照 `LEDC_HSTIMER1_CONF_REG` 与 `TWDT 任务看门狗` 复核周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 EN（复位，10k 上拉 + 100nF 对地） 作交叉复核，对照 `LEDC_HSTIMER1_CONF_REG` 与 `TWDT 任务看门狗` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「rst:0x1 (POWERON_RESET), boot:0x8 (SPI_FAST_FLASH_BOOT) strapping 异常」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-WROOM-32E｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-WROOM-32E｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32 classic | ESP32-WROOM-32E
+#  复核命令单 | ESP32 classic | ESP32-WROOM-32E
 # 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO23/25/26/27（VSPI/LEDC/普通 IO）
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-esp32-classic-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-classic-pinout-007.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：低功耗唤醒引脚（ESP32-WROOM-32UE](./r02-esp32-classic-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 引脚映射速查表：ADC/模拟输入与参考电压（ESP32-WROVER](./r02-esp32-classic-pinout-007.md)

@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/boards/esp/esp32-c3.mdx
-deepened_in: 第2层R06
 description: 单核 RISC-V 160MHz、400KB SRAM、22 个 GPIO 里 12 到 17 给 Flash、18/19 是 USB、20/21 是串口、没有 PSRAM 也没有 DAC、ADC2 与 WiFi 共享且部分批次不稳
-previous_deepened_in: 第2层R03
-previous_round: R03
-round: R06
 sidebar_position: 3
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
@@ -26,18 +20,13 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-01
 - 基座与快速上手
-- round/r03
-- r03
 - 通信总线
 - bus
 - platform/esp
 - spi
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -50,11 +39,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「EMC 与信号完整性」对《ESP32-C3（ESP32-C3-DevKitM-1）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-01-230）。
 
-> **第 2 层 R03 深化说明**：围绕「终端电阻与匹配拓扑」对《ESP32-C3（ESP32-C3-DevKitM-1）》进行原位深化，补充 7 个通信总线（I2C/SPI/UART/CAN）知识点、实测卡、排错表与验收清单，R01/R02 深化块与原正文全部保留。
 
-> **第 2 层 R01 深化说明**：围绕「性能评估与优化」对《ESP32-C3（ESP32-C3-DevKitM-1）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # ESP32-C3
 
@@ -99,7 +85,7 @@ ESP32-C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 �
 | 跑严格周期的电机环、脉冲测量 | 可以分核规避 | 必须把中断和关键循环写短，或考虑换 STM32 等硬实时平台 |
 | 普通传感器上报、点灯、联网通信 | 无所谓 | 完全够用，感知不到差别 |
 
-C3 上不存在"把任务钉到 Core 1"这种写法——`xTaskCreatePinnedToCore` 指定第二个核会出错。所有任务都在这一颗核上由 FreeRTOS 按优先级调度。
+C3 上不存在"把任务钉到 Core 1"这种写法—`xTaskCreatePinnedToCore` 指定第二个核会出错。所有任务都在这一颗核上由 FreeRTOS 按优先级调度。
 
 ### 家族里的第几代
 
@@ -286,7 +272,7 @@ ESP32-C3 的 GPIO 编号是连续的 **0～21**，一共 22 个。我核对了 E
 但"编号存在"不等于"能自由用"，下面四类脚要先扣掉：
 
 ```text
-可用编号：0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+可用0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
 
 GPIO11  : VDD_SPI 电源脚，默认不作 IO（数据手册 Table 2-1 注 8）
 GPIO12～17: 接片内 Flash 的 SPI 总线，禁止当普通 IO
@@ -1132,16 +1118,15 @@ C3 只有一个物理 USB 口，但板内走线分两种：
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《ESP32-C3（ESP32-C3-DevKitM-1）》** 的 **性能评估与优化**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：性能评估与优化的结论与适用边界
 
-性能评估先建立可重复的基线测试，记录吞吐、延迟、CPU 占用、内存峰值与功耗，再按瓶颈定位优化；每次优化后复测并保存数据，避免凭感觉改动。 在「《ESP32-C3（ESP32-C3-DevKitM-1）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+性能评估先建立可重复的基线测试，记录吞吐、延迟、CPU 占用、内存峰值与功耗，再按瓶颈定位优化；每次优化后复测并保存数据，避免凭感觉改动。在「《ESP32-C3（ESP32-C3-DevKitM-1）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕《ESP32-C3（ESP32-C3-DevKitM-1）》做性能评估与优化时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「性能评估与优化」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+围绕《ESP32-C3（ESP32-C3-DevKitM-1）》做性能评估与优化时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「性能评估与优化」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -1185,7 +1170,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-记录时至少保留正常样本与异常样本各一组，注明如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够对应的引脚、寄存器或配置项。 特别要确认 `如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+记录时至少保留正常样本与异常样本各一组，注明如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够对应的引脚、寄存器或配置项。特别要确认 `如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
 
@@ -1212,8 +1197,8 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《ESP32-C3（ESP32-C3-DevKitM-1）》 参数 | 如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 性能评估与优化 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《ESP32-C3（ESP32-C3-DevKitM-1）》 参数 | 如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 性能评估与优化实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -1260,117 +1245,116 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 ## 交叉链接
 
-- [深化：定时器中断首例：编译构建与产物检查（清单）](/docs/quickstart/qs-07-deepen/021-shenhua-obj10-asp05)（快速上手·QS-07）
+- [定时器中断首例：编译构建与产物检查（清单）](/docs/quickstart/qs-07-deepen/021-shenhua-obj10-asp05)（快速上手·QS-07）
 - [CCC 认证基础：面试题与工程问答](/docs/course/r01-cr10-production-cert-interview/006-obj03-asp21)（课程路线·CR-10）
-- [深化：AVR 与 8051 勘误：启动流程与阶段划分](/docs/reference/rf-08-deepen/009-shenhua-obj05-asp25)（参考速查·RF-08）
+- [AVR 与 8051 勘误：启动流程与阶段划分](/docs/reference/rf-08-deepen/009-shenhua-obj05-asp25)（参考速查·RF-08）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：CH32V307VCT6 开发板：模拟前端与信号链（清单）](/docs/hardware/hw-01-deepen/014-shenhua-obj21-asp29)
-- [深化：STM32F407VET6 黑板：固件升级与量产部署](/docs/hardware/hw-01-deepen/043-shenhua-obj20-asp18)
+- [CH32V307VCT6 开发板：模拟前端与信号链（清单）](/docs/hardware/hw-01-deepen/014-shenhua-obj21-asp29)
+- [STM32F407VET6 黑板：固件升级与量产部署](/docs/hardware/hw-01-deepen/043-shenhua-obj20-asp18)
 
 
 
 ---
 
-## 第 2 层 R03 深化说明
 
-> 结论先行：本文面向 **《ESP32-C3（ESP32-C3-DevKitM-1）》** 的 **终端电阻与匹配拓扑**，以 R03-HW-01-227 为可复现案例，给出 ESP-IDF 与 ESP32 系列 下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
-> 主题归属：硬件开发 · HW-01「开发板总线接口与排针/复用入门」，专题 通信总线I2C/SPI/UART/CAN，模式：边界与异常，编号 R03-HW-01-227。
+> 结论先行：本文面向 **《ESP32-C3（ESP32-C3-DevKitM-1）》** 的 **终端电阻与匹配拓扑**，给出 ESP-IDF 与 ESP32 系列下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
+> 主题归属：硬件开发 · HW-01「开发板总线接口与排针/复用入门」，专题通信总线I2C/SPI/UART/CAN，模式：边界与异常，编号。
 
 ## 知识点 1：《ESP32-C3（ESP32-C3-DevKitM-1）》 · 终端电阻与匹配拓扑：结论与边界
 
-围绕《ESP32-C3（ESP32-C3-DevKitM-1）》开展终端电阻与匹配拓扑时，R03-HW-01-227 采用 ESP-IDF 与 ESP32 系列 平台、3.3 V 供电与 GPIO10–GPIO13 引脚，速率 1000 kHz、负载 100 pF，所有结论绑定这组条件。针对《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑，本文把边界与异常验收标准写成“如果你已经在用：这一页要帮你省掉两天”这一条硬约束，不满足时直接判为失败，不在错误的总线参数上继续调参。把《ESP32-C3（ESP32-C3-DevKitM-1）》用于边界与异常场景的终端电阻与匹配拓扑之前，先明确哪些引脚可复用为 SPI、哪些被调试口或启动配置占用，R03-HW-01-227 已把它们列入核对表。
+围绕《ESP32-C3（ESP32-C3-DevKitM-1）》开展终端电阻与匹配拓扑时，采用 ESP-IDF 与 ESP32 系列平台、3.3 V 供电与 GPIO10–GPIO13 引脚，速率 1000 kHz、负载 100 pF，所有结论绑定这组条件。针对《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑，本文把边界与异常验收标准写成“如果你已经在用：这一页要帮你省掉两天”这一条硬约束，不满足时直接判为失败，不在错误的总线参数上继续调参。把《ESP32-C3（ESP32-C3-DevKitM-1）》用于边界与异常场景的终端电阻与匹配拓扑之前，先明确哪些引脚可复用为 SPI、哪些被调试口或启动配置占用，已把它们列入核对表。
 
-对象「《ESP32-C3（ESP32-C3-DevKitM-1）》」在 R03-HW-01-227 中的关键约束为：如果你已经在用：这一页要帮你省掉两天，ESP32 C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年之后推出的 WiFi + BLE 双模低成本 SoC。围绕终端电阻与匹配拓扑的边界与异常记录统一使用编号 R03-HW-01-227，便于与 HW-01 同批次页面交叉核对。
+对象「《ESP32-C3（ESP32-C3-DevKitM-1）》」在中的关键约束为：如果你已经在用：这一页要帮你省掉两天，ESP32 C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年之后推出的 WiFi + BLE 双模低成本 SoC。围绕终端电阻与匹配拓扑的边界与异常记录统一使用编号，便于与 HW-01 同批次页面交叉核对。
 
-- 适用对象：《ESP32-C3（ESP32-C3-DevKitM-1）》（HW-01，通信总线I2C/SPI/UART/CAN，记录 R03-HW-01-227）。
-- 目标主题：终端电阻与匹配拓扑，模式：边界与异常，总线侧重：SPI，记录 R03-HW-01-227。
-- 验收判据：GPIO10–GPIO13 波形与协议帧正确、SPI2_INTR 计数可复现、速率 1000 kHz 下抖动不超过 135 ns（R03-HW-01-227）。
+- 适用对象：《ESP32-C3（ESP32-C3-DevKitM-1）》（HW-01，通信总线I2C/SPI/UART/CAN，记录）。
+- 目标主题：终端电阻与匹配拓扑，模式：边界与异常，总线侧重：SPI，记录。
+- 验收判据：GPIO10–GPIO13 波形与协议帧正确、SPI2_INTR 计数可复现、速率 1000 kHz 下抖动不超过 135 ns。
 
 ## 知识点 2：《ESP32-C3（ESP32-C3-DevKitM-1）》的验收清单与复盘
 
-对《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑做复盘，不只记录最终配置，还要保存失败版本、SPI 传输长度超限 现场日志与修改前后 SPI_W0 的差异。归档《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑时，保留源码版本、SPI_W0 初始化快照、示波器截图与测试脚本，确保持续集成可重复执行。
+对《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑做复盘，不只记录最终配置，还要保存失败版本、SPI 传输长度超限现场日志与修改前后 SPI_W0 的差异。归档《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑时，保留源码版本、SPI_W0 初始化快照、示波器截图与测试脚本，确保持续集成可重复执行。
 
-R03-HW-01-227 交付前逐项勾选：
-- [ ] 确认 《ESP32-C3（ESP32-C3-DevKitM-1）》 的型号/修订版、ESP-IDF 与 ESP32 系列 版本与 R03-HW-01-227 基线已记录。
-- [ ] 核对 R03-HW-01-227 的 GPIO10–GPIO13 复用、上下拉/终端、电平与 3.3 V 供电，未用引脚处理完毕。
-- [ ] 读回 SPI_W0 与 SPI_CMD，确认 R03-HW-01-227 的 spi_bus_initialize 调用成功且无 SPI 传输长度超限。
-- [ ] 示波器/逻辑分析仪实测 R03-HW-01-227 的 1000 kHz/19200 时序与 6800 Ω 上拉或 60 Ω 终端，保存《ESP32-C3（ESP32-C3-DevKitM-1）》的原始截图。
-- [ ] 验证《ESP32-C3（ESP32-C3-DevKitM-1）》的 SPI2_INTR 触发次数、边界输入与 SPI 传输长度超限 恢复路径（R03-HW-01-227）。
-- [ ] 记录 R03-HW-01-227 的休眠电流 571 µA、唤醒延迟 84 µs 与《ESP32-C3（ESP32-C3-DevKitM-1）》的看门狗复位行为。
-- [ ] 完成《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑回归与跨平台对照，归档 R03-HW-01-227 的代码、日志、资料版本与回滚方案。
+ 交付前逐项勾选：
+- [ ] 确认 《ESP32-C3（ESP32-C3-DevKitM-1）》 的型号/修订版、ESP-IDF 与 ESP32 系列版本与基线已记录。
+- [ ] 核对的 GPIO10–GPIO13 复用、上下拉/终端、电平与 3.3 V 供电，未用引脚处理完毕。
+- [ ] 读回 SPI_W0 与 SPI_CMD，确认的 spi_bus_initialize 调用成功且无 SPI 传输长度超限。
+- [ ] 示波器/逻辑分析仪实测的 1000 kHz/19200 时序与 6800 Ω 上拉或 60 Ω 终端，保存《ESP32-C3（ESP32-C3-DevKitM-1）》的原始截图。
+- [ ] 验证《ESP32-C3（ESP32-C3-DevKitM-1）》的 SPI2_INTR 触发次数、边界输入与 SPI 传输长度超限恢复路径。
+- [ ] 记录的休眠电流 571 µA、唤醒延迟 84 µs 与《ESP32-C3（ESP32-C3-DevKitM-1）》的看门狗复位行为。
+- [ ] 完成《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑回归与跨平台对照，归档的代码、日志、资料版本与回滚方案。
 
-资料与版本口径（R03-HW-01-227，《ESP32-C3（ESP32-C3-DevKitM-1）》）：HW-01 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 ESP-IDF 与 ESP32 系列 的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
+资料与版本口径（《ESP32-C3（ESP32-C3-DevKitM-1）》）：HW-01 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 ESP-IDF 与 ESP32 系列的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
 
-## 知识点 3：《ESP32-C3（ESP32-C3-DevKitM-1）》的实测与 终端电阻与匹配拓扑 验证
+## 知识点 3：《ESP32-C3（ESP32-C3-DevKitM-1）》的实测与终端电阻与匹配拓扑验证
 
-如果《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑出现偶发异常，R03-HW-01-227 会用长时间浸泡与错误计数对比，区分是 SPI_W0 配置漂移、焊接不良还是外部 GPIO10–GPIO13 信号抖动。验证《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑不能只看一次成功波形，R03-HW-01-227 采用常温、低压与满载三点测试，并把 571 µA 休眠电流一并记入表格。
+如果《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑出现偶发异常，会用长时间浸泡与错误计数对比，区分是 SPI_W0 配置漂移、焊接不良还是外部 GPIO10–GPIO13 信号抖动。验证《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑不能只看一次成功波形，采用常温、低压与满载三点测试，并把 571 µA 休眠电流一并记入表格。
 
-下表为 R03-HW-01-227 的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
+下表为的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
 
 | 记录项 | 设定/期望 | 实测/读回示例 | 判定 |
 | --- | --- | --- | --- |
-| 速率/位宽 R03-HW-01-227 | 1000 kHz / 19200 bit/s（位宽约 52083 ns） | 偏差 5% 以内 | 同时看采样点与逻辑分析仪阈值 |
+| 速率/位宽 | 1000 kHz / 19200 bit/s（位宽约 52083 ns） | 偏差 5% 以内 | 同时看采样点与逻辑分析仪阈值 |
 | 上拉/终端 | 6800 Ω 上拉 / 60 Ω 终端 | 断电实测接近标称值 | 核对总线电容 100 pF |
 | 响应/抖动 | ≤ 135 ns（示例上限） | 135 ns（SPI2_INTR 标记） | 连续 100 帧统计 |
-| 帧错误/NACK 率 | 0 次（示例目标） | 2 次/1000 帧 | 核对 SPI 传输长度超限 日志 |
+| 帧错误/NACK 率 | 0 次（示例目标） | 2 次/1000 帧 | 核对 SPI 传输长度超限日志 |
 | 休眠/静态电流 | 预算 571 µA | 575 µA | 核对收发器与上拉漏电 |
 
-判定 R03-HW-01-227 时把《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 GPIO10–GPIO13 波形正常但 SPI2_INTR 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 SPI_CMD。
+判定时把《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 GPIO10–GPIO13 波形正常但 SPI2_INTR 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 SPI_CMD。
 
-案例记录 R03-HW-01-227：在某次边界与异常验证中，《ESP32-C3（ESP32-C3-DevKitM-1）》出现“SPI 传输长度超限”。现场先测量 3.3 V 供电与 GPIO10–GPIO13 对地阻抗，按 R03-HW-01-227 流程再用逻辑分析仪确认《ESP32-C3（ESP32-C3-DevKitM-1）》的 SPI2_INTR 是否有边沿或错误帧，随后读回 SPI_W0 发现目标位未生效，原因是初始化顺序与 spi_bus_initialize 的调用时机冲突。修正 R03-HW-01-227 后速率恢复到 1000 kHz、波特率 19200 bit/s，抖动降至 135 ns，休眠电流回到 571 µA。
+案例记录：在某次边界与异常验证中，《ESP32-C3（ESP32-C3-DevKitM-1）》出现“SPI 传输长度超限”。现场先测量 3.3 V 供电与 GPIO10–GPIO13 对地阻抗，按流程再用逻辑分析仪确认《ESP32-C3（ESP32-C3-DevKitM-1）》的 SPI2_INTR 是否有边沿或错误帧，随后读回 SPI_W0 发现目标位未生效，原因是初始化顺序与 spi_bus_initialize 的调用时机冲突。修正后速率恢复到 1000 kHz、波特率 19200 bit/s，抖动降至 135 ns，休眠电流回到 571 µA。
 
 ## 知识点 4：终端电阻与匹配拓扑背后的硬件时序与寄存器
 
-面向《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑，本文用 R03-HW-01-227 的示例值说明：标称 1000 kHz 与实测位宽之间还可能存在 84 µs 的软件延迟与 135 ns 抖动。把《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑写成初始化序列时，关键顺序是：使能外设时钟、设置引脚复用与电平、配置速率与地址、最后打开中断与收发使能。结合平台资料与 R03-HW-01-227 的检查项，ESP32 的 SPI DMA 缓冲需要片内 RAM 对齐并受 max_transfer_sz 限制，超过阈值时应分段传输，因此检查《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑时必须把 SPI_W0 读回值与外部 GPIO10–GPIO13 波形放在同一时间轴核对。
+面向《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑，本文用的示例值说明：标称 1000 kHz 与实测位宽之间还可能存在 84 µs 的软件延迟与 135 ns 抖动。把《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑写成初始化序列时，关键顺序是：使能外设时钟、设置引脚复用与电平、配置速率与地址、最后打开中断与收发使能。结合平台资料与的检查项，ESP32 的 SPI DMA 缓冲需要片内 RAM 对齐并受 max_transfer_sz 限制，超过阈值时应分段传输，因此检查《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑时必须把 SPI_W0 读回值与外部 GPIO10–GPIO13 波形放在同一时间轴核对。
 
-寄存器与接口速查（R03-HW-01-227）：SPI_W0、SPI_CMD 负责配置与状态，spi_bus_initialize 与 spi_device_transmit 用于初始化或收发刷新。本页 R03-HW-01-227 针对《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑示例速率 1000 kHz、波特率 19200 bit/s、上拉 6800 Ω 与终端 60 Ω，理论值与实测值需分别记录。
+寄存器与接口速查：SPI_W0、SPI_CMD 负责配置与状态，spi_bus_initialize 与 spi_device_transmit 用于初始化或收发刷新。本页针对《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑示例速率 1000 kHz、波特率 19200 bit/s、上拉 6800 Ω 与终端 60 Ω，理论值与实测值需分别记录。
 
-在信号链路上，R03-HW-01-227 所示《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑先由 GPIO10–GPIO13 完成电平转换或复用选择，再由 SPI_W0 采样或移位，最终触发 SPI2_INTR 或置状态标志。若《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑在边界与异常场景遇到长线或高阻节点，应在 GPIO10–GPIO13 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
+在信号链路上，所示《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑先由 GPIO10–GPIO13 完成电平转换或复用选择，再由 SPI_W0 采样或移位，最终触发 SPI2_INTR 或置状态标志。若《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑在边界与异常场景遇到长线或高阻节点，应在 GPIO10–GPIO13 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
 
-## 知识点 5：异常定位：终端电阻与匹配拓扑 常见失败模式
+## 知识点 5：异常定位：终端电阻与匹配拓扑常见失败模式
 
-当《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑表现异常，按“供电 3.3 V → 共地 → 引脚复用 → 上拉/终端 → 地址/模式 → 错误标志”六层排查，不要直接更换芯片。在 R03-HW-01-227 的故障复现中，《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑由 SPI 传输长度超限 暴露：先保存现场寄存器与波形，再用最小配置逐项恢复以锁定根因。
+当《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑表现异常，按“供电 3.3 V → 共地 → 引脚复用 → 上拉/终端 → 地址/模式 → 错误标志”六层排查，不要直接更换芯片。在的故障复现中，《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑由 SPI 传输长度超限暴露：先保存现场寄存器与波形，再用最小配置逐项恢复以锁定根因。
 
-下面给出《ESP32-C3（ESP32-C3-DevKitM-1）》在终端电阻与匹配拓扑上的高频故障对照表，表中数值与编号 R03-HW-01-227 绑定，便于在日志中检索：
+下面给出《ESP32-C3（ESP32-C3-DevKitM-1）》在终端电阻与匹配拓扑上的高频故障对照表，表中数值与编号绑定，便于在日志中检索：
 
 | 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
-| SPI 传输长度超限 | 时钟门控、GPIO10–GPIO13 复用或 SPI_W0 配置 | 读回 SPI_W0，量 3.3 V 与共地 | 修正初始化顺序并回归 R03-HW-01-227 |
+| SPI 传输长度超限 | 时钟门控、GPIO10–GPIO13 复用或 SPI_W0 配置 | 读回 SPI_W0，量 3.3 V 与共地 | 修正初始化顺序并回归 |
 | SPI 传输长度超限 | 标志未清、SPI2_INTR 屏蔽或地址/模式错 | 逻辑分析仪抓帧并计中断次数 | 缩短 ISR、按序清挂起位 |
 | 位宽漂移或偶发错帧 | 时钟源、波特率分频或高优先级抢占 | 对照 1000 kHz / 19200 理论值 | 固定时钟源、测最大抖动 |
 | 功耗高于 571 µA | 未用引脚悬空、上拉或收发器漏电 | 逐脚断开并设模拟输入测电流 | 关闭无用外设与上拉，复测唤醒 |
 
-边界条件方面，R03-HW-01-227 至少覆盖 3.3 V 的 ±10%、总线电容 100 pF、连续错误帧与重复上电，每次只改变一个变量，并把 SPI 传输长度超限 的处理结果写回 HW-01 复盘记录。
+边界条件方面，至少覆盖 3.3 V 的 ±10%、总线电容 100 pF、连续错误帧与重复上电，每次只改变一个变量，并把 SPI 传输长度超限的处理结果写回 HW-01 复盘记录。
 
 ## 知识点 6：《ESP32-C3（ESP32-C3-DevKitM-1）》在速率、功耗与版本间的权衡
 
-在 ESP-IDF 与 ESP32 系列 中，《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑的典型取舍是：硬件外设速率高且抖动小但实例有限，软件模拟或轮询灵活却受任务调度与 135 ns 抖动影响。如果《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑需要跨平台复用，记录 SPI_CMD 的位域差异、SPI2_INTR 优先级位数与低功耗唤醒源限制，再决定是否引入 RTOS 或 HAL。
+在 ESP-IDF 与 ESP32 系列中，《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑的典型取舍是：硬件外设速率高且抖动小但实例有限，软件模拟或轮询灵活却受任务调度与 135 ns 抖动影响。如果《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑需要跨平台复用，记录 SPI_CMD 的位域差异、SPI2_INTR 优先级位数与低功耗唤醒源限制，再决定是否引入 RTOS 或 HAL。
 
-跨平台与版本对照（以 R03-HW-01-227 为准）：
+跨平台与版本对照（以为准）：
 
 | 对照维度 | 本页方案 | 备选/相邻平台做法 | 取舍结论 |
 | --- | --- | --- | --- |
 | 触发与收发 | SPI_W0 + SPI2_INTR | 软件轮询或另一平台 spi_bus_initialize | 实时性优先硬件外设 |
 | 速率与精度 | 目标 1000 kHz / 19200 bit/s，抖动 135 ns | 软件模拟或低速兼容档 | 抖动敏感时改用硬件外设 |
 | 功耗 | 休眠 571 µA，唤醒 84 µs | 常开时钟或高频轮询 | 按占空比核算平均电流 |
-| 移植成本 | ESP-IDF 与 ESP32 系列 的 spi_bus_initialize | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
+| 移植成本 | ESP-IDF 与 ESP32 系列的 spi_bus_initialize | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
 
-升级 SDK、切换芯片修订版或更换 GPIO10–GPIO13 后，重新执行 R03-HW-01-227 的同一组 1000 kHz/19200 用例，若 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 终端电阻与匹配拓扑 涉及低功耗唤醒，还需复测 84 µs 唤醒延迟与静态电流。
+升级 SDK、切换芯片修订版或更换 GPIO10–GPIO13 后，重新执行的同一组 1000 kHz/19200 用例，若 《ESP32-C3（ESP32-C3-DevKitM-1）》 的终端电阻与匹配拓扑涉及低功耗唤醒，还需复测 84 µs 唤醒延迟与静态电流。
 
-## 知识点 7：可复现步骤：终端电阻与匹配拓扑 的 《ESP32-C3（ESP32-C3-DevKitM-1）》 配置
+## 知识点 7：可复现步骤：终端电阻与匹配拓扑的 《ESP32-C3（ESP32-C3-DevKitM-1）》 配置
 
-面向《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑，按以下 边界与异常 步骤执行（编号 R03-HW-01-227，顺序可按板卡调整，但不得跳过读回与波形验证）：
-1. 保存 R03-HW-01-227 的接线图、寄存器转储、原始波形与协议帧日志，按验收清单复核并更新《ESP32-C3（ESP32-C3-DevKitM-1）》的跨栏目链接。
-2. 核对 R03-HW-01-227 对应 SPI_W0 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
+面向《ESP32-C3（ESP32-C3-DevKitM-1）》的终端电阻与匹配拓扑，按以下边界与异常步骤执行（编号，顺序可按板卡调整，但不得跳过读回与波形验证）：
+1. 保存的接线图、寄存器转储、原始波形与协议帧日志，按验收清单复核并更新《ESP32-C3（ESP32-C3-DevKitM-1）》的跨栏目链接。
+2. 核对对应 SPI_W0 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
 3. 为《ESP32-C3（ESP32-C3-DevKitM-1）》配置 1000 kHz 或 19200 bit/s 与地址 0x58，调用 spi_bus_initialize 启动收发并立即读回 SPI_CMD 确认生效。
-4. 确认 ESP-IDF 与 ESP32 系列 工具链版本与目标芯片型号，记录 R03-HW-01-227 的 HW-01 基线，先做 GPIO10–GPIO13 最小扫描或回环验证。
+4. 确认 ESP-IDF 与 ESP32 系列工具链版本与目标芯片型号，记录的 HW-01 基线，先做 GPIO10–GPIO13 最小扫描或回环验证。
 
-代码示例（编号 R03-HW-01-227，平台 ESP-IDF 与 ESP32 系列，对象 《ESP32-C3（ESP32-C3-DevKitM-1）》）：
+代码示例（编号，平台 ESP-IDF 与 ESP32 系列，对象 《ESP32-C3（ESP32-C3-DevKitM-1）》）：
 
 ```c
-// R03-HW-01-227 | 《ESP32-C3（ESP32-C3-DevKitM-1）》 | 终端电阻与匹配拓扑 | GPIO10–GPIO13
+//  | 《ESP32-C3（ESP32-C3-DevKitM-1）》 | 终端电阻与匹配拓扑 | GPIO10–GPIO13
 spi_bus_config_t buscfg = { .mosi_io_num = 11, .miso_io_num = 13,
                             .sclk_io_num = 12, .quadwp_io_num = -1, .quadhd_io_num = -1,
                             .max_transfer_sz = 4096 };
@@ -1383,71 +1367,70 @@ spi_transaction_t t = { .length = 24, .tx_buffer = tx, .rx_buffer = rx };
 ESP_ERROR_CHECK(spi_device_transmit(dev, &t));
 ```
 
-配套检查命令（编号 R03-HW-01-227，对象 《ESP32-C3（ESP32-C3-DevKitM-1）》，输出仅作教学示例，需按实物复核）：
+配套检查命令（编号，对象 《ESP32-C3（ESP32-C3-DevKitM-1）》，输出仅作教学示例，需按实物复核）：
 
 ```bash
-# R03-HW-01-227 对照检查：《ESP32-C3（ESP32-C3-DevKitM-1）》 / 终端电阻与匹配拓扑
+#  对照检查：《ESP32-C3（ESP32-C3-DevKitM-1）》 / 终端电阻与匹配拓扑
 # 期望：GPIO10–GPIO13 以 1000 kHz 或 19200 bit/s 通信，SPI2_INTR 正常触发，SPI_W0 读回与写入一致
 # 若失败：先查 SPI_CMD 状态位、上拉 6800 ohm/终端 60 ohm、共地与 SPI 传输长度超限
-echo "case=R03-HW-01-227 bus=spi vdd=3.3V load=100pF addr=0x58"
+echo "case= bus=spi vdd=3.3V load=100pF addr=0x58"
 ```
 
 ## 交叉链接
 
-以下链接用于把 R03-HW-01-227 中的《ESP32-C3（ESP32-C3-DevKitM-1）》与终端电阻与匹配拓扑放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
+以下链接用于把中的《ESP32-C3（ESP32-C3-DevKitM-1）》与终端电阻与匹配拓扑放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
 
-- [深化：crate 与模块系统：架构分层与解耦](/docs/software/sw-02-deepen/033-shenhua-obj07-asp17)（软件编程 · SW-02）
+- [crate 与模块系统：架构分层与解耦](/docs/software/sw-02-deepen/033-shenhua-obj07-asp17)（软件编程 · SW-02）
 - [主机测试与 mock 总线：工具清单与环境准备（量产）](/docs/course/r03-cr06-rust-bus-route/001-cr-06-09-16)（课程路线 · CR-06）
 - [nRF52 SPIM 主机：协议特性与模式差异（对照）](/docs/chips/r03-ch04-nrf-bus/026-ch-04-03-10)（芯片专栏 · CH-04）
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：MSP430G2553 LaunchPad 模拟口：环路稳定性与负载瞬态（边界与异常）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-014)
-
----
-
-### R05 独立深化页互链
-
-- [深化：nRF5340 DK 双核网络核与外部天线：线圈/天线调谐与 Q 值（弱网）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-043)
-
+- [MSP430G2553 LaunchPad 模拟口：环路稳定性与负载瞬态（边界与异常）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-014)
 
 ---
 
-## 第 2 层 R06 深化说明
+### 延伸阅读
 
-> 适用边界：R06-HW-01-230 讨论 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性，RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 250 Hz（4 ms）、最大优先级 7、当前任务优先级 1、栈 256 words（1024 B）、堆余 12 KB，超出边界需按新条件重算。
+- [nRF5340 DK 双核网络核与外部天线：线圈/天线调谐与 Q 值（弱网）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-043)
 
-## 知识点 1：R06-HW-01-230：《ESP32-C3（ESP32-C3-DevKitM-1）》与EMC 与信号完整性的边界
 
-在 低功耗 阶段处理 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性，R06-HW-01-230 建议先做最小系统验证，再逐项接入外设、负载与安全策略。从工程判定看，《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性 在 R06-HW-01-230 中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。
+---
 
-- 记录号：R06-HW-01-230；对象：《ESP32-C3（ESP32-C3-DevKitM-1）》（HW-01 / RTOS 内核与任务）。
-- 关键约束：如果你已经在用：这一页要帮你省掉两天；ESP32 C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年之后推出的 WiFi + BLE 双模低成本 SoC；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+
+> 适用边界：讨论 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性，RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 250 Hz（4 ms）、最大优先级 7、当前任务优先级 1、栈 256 words（1024 B）、堆余 12 KB，超出边界需按新条件重算。
+
+## 知识点 1：《ESP32-C3（ESP32-C3-DevKitM-1）》与EMC 与信号完整性的边界
+
+在低功耗阶段处理 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性，建议先做最小系统验证，再逐项接入外设、负载与安全策略。从工程判定看，《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性在中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。
+
+- 记录号：；对象：《ESP32-C3（ESP32-C3-DevKitM-1）》（HW-01 / RTOS 内核与任务）。
+- 关键约束：如果你已经在用：这一页要帮你省掉两天；ESP32 C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年之后推出的 WiFi + BLE 双模低成本 SoC；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：低功耗；主参考：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP。
-- 核心判据：GPIO4/TASK_LED 波形、pxCurrentTCB 读回与 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB 同时成立（R06-HW-01-230）。
+- 核心判据：GPIO4/TASK_LED 波形、pxCurrentTCB 读回与 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB 同时成立。
 
-- R06-HW-01-230 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《ESP32-C3（ESP32-C3-DevKitM-1）》（HW-01）：如果你已经在用：这一页要帮你省掉两天；ESP32 C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年之后推出的 WiFi + BLE 双模低成本 SoC；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《ESP32-C3（ESP32-C3-DevKitM-1）》（HW-01）：如果你已经在用：这一页要帮你省掉两天；ESP32 C3 是乐鑫（Espressif，上海的无晶圆厂芯片公司）在 2020 年之后推出的 WiFi + BLE 双模低成本 SoC；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 250 Hz（4 ms）、最大优先级 7、当前任务优先级 1、栈 256 words（1024 B）、堆余 12 KB |
 | F3 寄存器/配置 | pxCurrentTCB 与 xTaskCreate；接口调用 vTaskDelete / xTaskCreatePinnedToCore |
 | F4 引脚/通道 | GPIO4/TASK_LED；中断/事件 SVC_IRQn |
 | F5 异常与边界 | ESP_ERR_TIMEOUT；ESP_ERR_NO_MEM |
 | F6 公式/判据 | tick 周期=1/250 s=4000 µs；栈余=256−32=224 words（896 B，87.5%）；堆余 12 KB |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R06-HW-01-230 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《ESP32-C3（ESP32-C3-DevKitM-1）》的EMC 与信号完整性数据表与误差
 
-对 《ESP32-C3（ESP32-C3-DevKitM-1）》 做拉偏，R06-HW-01-230 把供电调到 1.8 V 的 ±10%、负载按 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 扩展 1.5 倍观察容差。对 《ESP32-C3（ESP32-C3-DevKitM-1）》 的延迟测试，R06-HW-01-230 以 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。
+对 《ESP32-C3（ESP32-C3-DevKitM-1）》 做拉偏，把供电调到 1.8 V 的 ±10%、负载按 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 扩展 1.5 倍观察容差。对 《ESP32-C3（ESP32-C3-DevKitM-1）》 的延迟测试，以 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。
 
-- R06-HW-01-230 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-01-230） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 250 Hz / 4000 µs | tick 4 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 256 words（1024 B） | 水位 32 words，余量 896 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -1455,52 +1438,52 @@ echo "case=R03-HW-01-227 bus=spi vdd=3.3V load=100pF addr=0x58"
 | 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | ESP_ERR_TIMEOUT | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-01-230 的数值口径为 datasheet，在 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO4/TASK_LED 与 xTaskCreate。
+- 的数值口径为 datasheet，在 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO4/TASK_LED 与 xTaskCreate。
 
 ## 知识点 3：《ESP32-C3（ESP32-C3-DevKitM-1）》的EMC 与信号完整性边界与恢复
 
-面对 《ESP32-C3（ESP32-C3-DevKitM-1）》 的异常，R06-HW-01-230 按“供电 1.8 V→共地→GPIO4/TASK_LED→pxCurrentTCB→SVC_IRQn→任务状态”六层排查。处理 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性 故障时，R06-HW-01-230 先设重试退避与保护阈值，避免反复复位掩盖真实问题。
+面对 《ESP32-C3（ESP32-C3-DevKitM-1）》 的异常，按“供电 1.8 V→共地→GPIO4/TASK_LED→pxCurrentTCB→SVC_IRQn→任务状态”六层排查。处理 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性故障时，先设重试退避与保护阈值，避免反复复位掩盖真实问题。
 
-- R06-HW-01-230 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-01-230） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO4/TASK_LED 复用、时钟未起、pxCurrentTCB 未使能 | 读回 pxCurrentTCB 与 xTaskCreate，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_TIMEOUT | 优先级/栈/超时配置或远端错误 | 查 SVC_IRQn 计数、GPIO4/TASK_LED 波形与 vTaskDelete 返回值 | 修正配置、栈大小或超时 |
 | ESP_ERR_NO_MEM | 负载过高/互斥竞争/时序抖动 | 记录 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-01-230 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-01-230）：1.8 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
 
 ## 知识点 4：《ESP32-C3（ESP32-C3-DevKitM-1）》原理：EMC 与信号完整性与xTaskCreate
 
-在 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 上配置 《ESP32-C3（ESP32-C3-DevKitM-1）》，R06-HW-01-230 先经 vTaskDelete 初始化，再读回 pxCurrentTCB 确认时钟与优先级设置生效。对 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性，R06-HW-01-230 指出不能用单次成功证明，需覆盖冷启动、满载、异常注入与长时间运行。
+在 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 上配置 《ESP32-C3（ESP32-C3-DevKitM-1）》，先经 vTaskDelete 初始化，再读回 pxCurrentTCB 确认时钟与优先级设置生效。对 《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性，指出不能用单次成功证明，需覆盖冷启动、满载、异常注入与长时间运行。
 
-- 平台事实（R06-HW-01-230）：ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。
-- 对象与接口（R06-HW-01-230）：《ESP32-C3（ESP32-C3-DevKitM-1）》 须同时核对 GPIO4/TASK_LED、pxCurrentTCB 与 xTaskCreate 的读回条件。
-- 公式展开（R06-HW-01-230）：tick 周期=1/250 s=4000 µs；栈余=256−32=224 words（896 B，87.5%）；堆余 12 KB。
+- 平台事实：ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。
+- 对象与接口：《ESP32-C3（ESP32-C3-DevKitM-1）》 须同时核对 GPIO4/TASK_LED、pxCurrentTCB 与 xTaskCreate 的读回条件。
+- 公式展开：tick 周期=1/250 s=4000 µs；栈余=256−32=224 words（896 B，87.5%）；堆余 12 KB。
 
-- R06-HW-01-230 的公式口径按 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-01-230 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-01-230） | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | xTaskCreate、configMAX_PRIORITIES、pxCurrentTCB、configTICK_RATE_HZ |
 | 接口调用 | xTaskCreatePinnedToCore、vTaskDelete、vTaskDelay、xTaskGetTickCount |
 | 引脚/通道 | GPIO4/TASK_LED、GPIO5/STACK_TP、GPIO6/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | ESP_ERR_NO_MEM、ESP_ERR_INVALID_ARG、ESP_ERR_TIMEOUT |
-| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。 |
+| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。|
 | 关键数值 | 1.8 V、480 MHz、tick 250 Hz（4000 µs）、优先级 1/7、栈 256 words（1024 B）、堆 12 KB、tick 周期 4 ms、周期 50 ms、WCET 320 µs、抖动 12.5 µs、ISR 3.2 µs、切换 10.2 µs、互斥 2.5 ms、临界区 8.0 µs、队列 8×32 B、负载 71 %、看门狗 200 ms、休眠 3.0 µA、唤醒 40 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 512 KB、RAM 256 KB、主频 480 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±50 ppm、容差 ±2% |
 
-- R06-HW-01-230 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-01-230） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 480 MHz 主频，tick 250 Hz（4000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 6 任务，优先级 1/7，栈 256 words，水位 32 words |
@@ -1511,26 +1494,26 @@ echo "case=R03-HW-01-227 bus=spi vdd=3.3V load=100pF addr=0x58"
 
 ## 知识点 5：代码路径：《ESP32-C3（ESP32-C3-DevKitM-1）》的EMC 与信号完整性
 
-下方主代码给出 《ESP32-C3（ESP32-C3-DevKitM-1）》 在 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 上的最小实现骨架，R06-HW-01-230 的寄存器与 API 均按该平台命名。复现步骤里 R06-HW-01-230 固定使用 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B，每次只改一个变量并保存前后日志与波形。
+下方主代码给出 《ESP32-C3（ESP32-C3-DevKitM-1）》 在 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 上的最小实现骨架，的寄存器与 API 均按该平台命名。复现步骤里固定使用 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B，每次只改一个变量并保存前后日志与波形。
 
-- 可复现步骤（R06-HW-01-230）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R06-HW-01-230 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GPIO4/TASK_LED 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 pxCurrentTCB、xTaskCreate，调用 vTaskDelete 并立即读回。
-4. 以 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 条件触发测试，保存 GPIO4/TASK_LED 波形或日志与 xTaskCreatePinnedToCore 输出，按 R06-HW-01-230 记录 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB。
-5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SVC_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-01-230）。
+4. 以 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 条件触发测试，保存 GPIO4/TASK_LED 波形或日志与 xTaskCreatePinnedToCore 输出，按记录 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SVC_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-01-230，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-01-230 | 《ESP32-C3（ESP32-C3-DevKitM-1）》 | EMC 与信号完整性 | tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B */
+/*  | 《ESP32-C3（ESP32-C3-DevKitM-1）》 | EMC 与信号完整性 | tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；工具链：ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      250
-#define R06_STACK_WORDS  256
-#define R06_PRIO_USER    1
-#define R06_PERIOD_MS    50
-#define R06_WDT_MS       200
+#define TICK_HZ      250
+#define STACK_WORDS  256
+#define PRIO_USER    1
+#define PERIOD_MS    50
+#define WDT_MS       200
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -1548,8 +1531,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=250 Hz (4000 us), prio=1/7, stack=256 words (1024 B) */
     /* 条件：tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B；队列 8 x 32 B，临界区 8.0 us */
@@ -1558,60 +1541,60 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=esp cid=R06-HW-01-230 reg=pxCurrentTCB pin=GPIO4/TASK_LED irq=SVC_IRQn */
+/* platform=esp cid= reg=pxCurrentTCB pin=GPIO4/TASK_LED irq=SVC_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-01-230，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-01-230 台架/跟踪检查：《ESP32-C3（ESP32-C3-DevKitM-1）》 / EMC 与信号完整性
+#  台架/跟踪检查：《ESP32-C3（ESP32-C3-DevKitM-1）》 / EMC 与信号完整性
 # 期望：tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B；pxCurrentTCB 读回与写入一致，GPIO4/TASK_LED 波形/电平正常
 # 若失败：先查 xTaskCreate 状态位、ESP_ERR_TIMEOUT 与 ESP_ERR_NO_MEM，再记录 RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 250 Hz（4 ms）、最大优先级 7、当前任务优先级 1、栈 256 words（1024 B）、堆余 12 KB
-echo "case=R06-HW-01-230 batch=HW-01 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SVC_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=HW-01 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SVC_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 排障 R06-HW-01-230：《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性 出现 ESP_ERR_TIMEOUT，复现条件 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B；保存 xTaskCreate 状态与 GPIO4/TASK_LED 波形后排除外围，确认 vTaskDelete 返回值被忽略，补错误检查后通过。
+> 排障：《ESP32-C3（ESP32-C3-DevKitM-1）》 的 EMC 与信号完整性出现 ESP_ERR_TIMEOUT，复现条件 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B；保存 xTaskCreate 状态与 GPIO4/TASK_LED 波形后排除外围，确认 vTaskDelete 返回值被忽略，补错误检查后通过。
 
 ## 知识点 6：交付前检查：《ESP32-C3（ESP32-C3-DevKitM-1）》的EMC 与信号完整性
 
-在 R06-HW-01-230 的 sign-off 清单里，任何未解释的 ESP_ERR_NO_MEM 日志、未关闭的警告或临时跳线都不得进入下一阶段。把 《ESP32-C3（ESP32-C3-DevKitM-1）》 交接给团队时，R06-HW-01-230 附上接线图、物料清单、固件版本、ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 版本与 2026-12-17 核验日期。
+在的 sign-off 清单里，任何未解释的 ESP_ERR_NO_MEM 日志、未关闭的警告或临时跳线都不得进入下一阶段。把 《ESP32-C3（ESP32-C3-DevKitM-1）》 交接给团队时，附上接线图、物料清单、固件版本、ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪版本与 2026-12-17 核验日期。
 
-- R06-HW-01-230 交付前逐项勾选：
-- [ ] 确认 《ESP32-C3（ESP32-C3-DevKitM-1）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R06-HW-01-230 已归档。
-- [ ] 核对 R06-HW-01-230 的 GPIO4/TASK_LED 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《ESP32-C3（ESP32-C3-DevKitM-1）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO4/TASK_LED 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 pxCurrentTCB 与 xTaskCreate，确认 vTaskDelete 调用成功且无 ESP_ERR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-01-230 的 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 与 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB。
-- [ ] 完成 低功耗 边界测试：1.8 V 拉偏、负载 71% 与异常注入、ESP_ERR_NO_MEM 注入。
-- [ ] 保存 R06-HW-01-230 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 与 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB。
+- [ ] 完成低功耗边界测试：1.8 V 拉偏、负载 71% 与异常注入、ESP_ERR_NO_MEM 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-01-230 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-01-230）：FreeRTOS Kernel V11.1 Reference Manual；Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；寄存器、引脚、RTOS 参数均为面向 《ESP32-C3（ESP32-C3-DevKitM-1）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；寄存器、引脚、RTOS 参数均为面向 《ESP32-C3（ESP32-C3-DevKitM-1）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 7：对照与取舍：《ESP32-C3（ESP32-C3-DevKitM-1）》的EMC 与信号完整性
 
-在 R06-HW-01-230 的兼容矩阵中，《ESP32-C3（ESP32-C3-DevKitM-1）》 的寄存器位域、SVC_IRQn 语义与 xTaskCreatePinnedToCore 返回码是迁移最易错的三处。若将 《ESP32-C3（ESP32-C3-DevKitM-1）》 用于量产，R06-HW-01-230 提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。
+在的兼容矩阵中，《ESP32-C3（ESP32-C3-DevKitM-1）》 的寄存器位域、SVC_IRQn 语义与 xTaskCreatePinnedToCore 返回码是迁移最易错的三处。若将 《ESP32-C3（ESP32-C3-DevKitM-1）》 用于量产，提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。
 
-- R06-HW-01-230 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-01-230） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + vTaskDelete + GPIO4/TASK_LED | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 验证 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + vTaskDelete + GPIO4/TASK_LED | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪验证 tick 250 Hz、优先级 1/7、栈水位 32 words、堆余 12 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | pxCurrentTCB、SVC_IRQn 与 xTaskCreatePinnedToCore 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-01-230 所引 FreeRTOS Kernel V11.1 Reference Manual；Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 回归 vTaskDelete 与 ESP_ERR_TIMEOUT。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 1/7、栈 256×4 B 回归 vTaskDelete 与 ESP_ERR_TIMEOUT。
 
-- 兼容提醒（R06-HW-01-230）：核对 GPIO4/TASK_LED 复用、pxCurrentTCB/xTaskCreate 位域与 SVC_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO4/TASK_LED 复用、pxCurrentTCB/xTaskCreate 位域与 SVC_IRQn 语义，升级后按同一组用例重跑。
 
-- 复核补充 1（R06-HW-01-230）：对比 《ESP32-C3（ESP32-C3-DevKitM-1）》 运行与休眠下的 xTaskCreate 读回，确认静态电流来源并关闭未用外设。
+- 复核补充 1：对比 《ESP32-C3（ESP32-C3-DevKitM-1）》 运行与休眠下的 xTaskCreate 读回，确认静态电流来源并关闭未用外设。
 
-## 交叉链接（R06-HW-01-230）
+## 交叉链接
 
-> 以下链接把 R06-HW-01-230 中的 《ESP32-C3（ESP32-C3-DevKitM-1）》 与 EMC 与信号完整性 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《ESP32-C3（ESP32-C3-DevKitM-1）》 与 EMC 与信号完整性放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [栈水位检测：ISR 延后处理与中断下半部（跟踪）](/docs/software/r06-sw05-memory-stack/003-rtos-kernel-03-10-isr-deferred-work)（软件编程 · SW-05）
 - [Rust async/tokio 路线：内核概念与术语表（排错）](/docs/course/r06-cr06-rust-concurrency-route/016-scheduling-02-02-rtos-concepts-terms)（课程路线 · CR-06）
@@ -1619,12 +1602,16 @@ echo "case=R06-HW-01-230 batch=HW-01 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SV
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：Arduino Uno R3 ATmega328P 存储入门：卡检测/写保护/热插拔 ESD（满盘）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-001)
+- [Arduino Uno R3 ATmega328P 存储入门：卡检测/写保护/热插拔 ESD（满盘）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-001)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C3（ESP32-C3-DevKitM-1）：接口引脚与供电电平（验收）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-028)
+- [ESP32-C3（ESP32-C3-DevKitM-1）：接口引脚与供电电平（验收）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-028)
+
+---
+
+**上一篇**：[devkitc-1](./devkitc-1.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[esp32-c6](./esp32-c6.mdx)

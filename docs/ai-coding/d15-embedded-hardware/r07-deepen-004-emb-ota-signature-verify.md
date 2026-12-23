@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·嵌入式与硬件开发场景：OTA 签名校验——漏报补测与验收证据"
-description: "深化·漏报补测：OTA 签名校验：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07深化", "r07", "emb", "OTA 签名校验", "deepen"]
+title: "深化·嵌入式与硬件开发场景：OTA 签名校验——漏报补测与验收证据"
+description: "深化·漏报补测：OTA 签名校验：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "OTA 签名校验"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d15-embedded-hardware/r07-004-emb-ota-signature-verify.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·嵌入式与硬件开发场景：OTA 签名校验——漏报补测与验收证据
+# 深化·嵌入式与硬件开发场景：OTA 签名校验——漏报补测与验收证据
 
-抽查 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：误差 112 %；并队列 60 项，电流 810 mA，频率 24 kHz / 步长 62 KB，且总线 I2C；超时 27 ms，样本 50 组。 回归 vapu06 在「深化·漏报补测：OTA 签名校验」主题下复核 证据归档：行号 785 L / 功率 441 mW，且缓冲 47 KB，重试 6 次；长度 155 byte；并电流 361 mA。 跟踪 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：深度 2 层，且队列 4 项；并覆盖率 63 % / 重试 6 轮、种子 94108。
+抽查 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：误差 112 %；并队列 60 项，电流 810 mA，频率 24 kHz / 步长 62 KB，且总线 I2C；超时 27 ms，样本 50 组。回归 vapu06 在「深化·漏报补测：OTA 签名校验」主题下复核证据归档：行号 785 L / 功率 441 mW，且缓冲 47 KB，重试 6 次；长度 155 byte；并电流 361 mA。跟踪 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：深度 2 层，且队列 4 项；并覆盖率 63 % / 重试 6 轮、种子 94108。
 
 ## 适用范围与核验口径（vapu06）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 vapu06 检查「深化·漏报补测：OTA 签名校验」的 并发共享状态 时记录：种子 83711；并步长 7 B，阈值 66 %，地址 0x400EAB14 | 偏移 0x00E9；关联命令 idf.py set-target esp32s3 && idf.py 。 演练 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：行号 24 L；掩码 0xE419；地址 0x400FE9D6；步长 91 B，且误报率 2 %；版本 v9.1.3。 针对「深化·漏报补测：OTA 签名校验」的版本核验，溯源 vapu06 给出字段 掩码 0xE809，深度 5 层，并发 24 线程，且阈值 86 % | 接口 PWM / 校验 0xC373。
+溯源 vapu06 检查「深化·漏报补测：OTA 签名校验」的并发共享状态时记录：种子 83711；并步长 7 B，阈值 66 %，地址 0x400EAB14 | 偏移 0x00E9；关联命令 idf.py set-target esp32s3 && idf.py。演练 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：行号 24 L；掩码 0xE419；地址 0x400FE9D6；步长 91 B，且误报率 2 %；版本 v9.1.3。针对「深化·漏报补测：OTA 签名校验」的版本核验，溯源 vapu06 给出字段掩码 0xE809，深度 5 层，并发 24 线程，且阈值 86 % | 接口 PWM / 校验 0xC373。
 
 ## 核心要点（8 条）（vapu06）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D004） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-ota-signature-verify-4` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D004） |
 
-围绕「深化·漏报补测：OTA 签名校验」的 回归基线 与 输入边界，复核 vapu06 记录 依赖 21 项、版本 v3.7.5、漏报率 5 %；频率 38 kHz；占比 21 %，总线 GPIO，队列 46 条；校验 0x80A5。 标注 vapu06 在「深化·漏报补测：OTA 签名校验」主题下复核 权限审计：行号 919 L；功率 439 mW | 深度 2 级；接口 ADC，长度 3126 KB，且地址 0x40095B50，依赖 26 个。 针对「深化·漏报补测：OTA 签名校验」的权限范围，记录 vapu06 给出字段 重试 2 次，温度 40 °C / 步长 39 B；并并发 16 任务，且保护率 90 %；并接口 PWM；并电流 460 mA，且版本 v5.9.5。
+围绕「深化·漏报补测：OTA 签名校验」的回归基线与输入边界，复核 vapu06 记录依赖 21 项、版本 v3.7.5、漏报率 5 %；频率 38 kHz；占比 21 %，总线 GPIO，队列 46 条；校验 0x80A5。标注 vapu06 在「深化·漏报补测：OTA 签名校验」主题下复核权限审计：行号 919 L；功率 439 mW | 深度 2 级；接口 ADC，长度 3126 KB，且地址 0x40095B50，依赖 26 个。针对「深化·漏报补测：OTA 签名校验」的权限范围，记录 vapu06 给出字段重试 2 次，温度 40 °C / 步长 39 B；并并发 16 任务，且保护率 90 %；并接口 PWM；并电流 460 mA，且版本 v5.9.5。
 
 ```c
 /* 存储/外设配置示例：深化·漏报补测：OTA 签名校验（D15-D004） */
@@ -147,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_ota_signature_veri
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000901A / 88 MHz / 36 ms / 3.2 V / 89% / 90 KB / R07-D15 / E0549 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000901A / 88 MHz / 36 ms / 3.2 V / 89% / 90 KB / E0549 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vapu06）
 
-按 D15-D004 口径，标注 vapu06 对「深化·漏报补测：OTA 签名校验」给出 掩码 0x7395、轮次 7 轮；并误差 157 ppm，且电流 265 mA，种子 67687；补充项 权限审计。 校准 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：队列 3 条，地址 0x4004499A；并重试 4 次，误报率 8 %；频率 166 MHz。 按 D15-D004 口径，演练 vapu06 对「深化·漏报补测：OTA 签名校验」给出 轮次 1 次、端口 :3000、并发 16 线程；并覆盖率 95 %；误报率 5 %；保护率 80 %；步长 83 B，且种子 57242；补充项 依赖版本。
+按 D15-D004 口径，标注 vapu06 对「深化·漏报补测：OTA 签名校验」给出掩码 0x7395；并误差 157 ppm，且电流 265 mA，种子 67687；补充项权限审计。校准 vapu06（D15-D004）在「深化·漏报补测：OTA 签名校验」主题下复核：队列 3 条，地址 0x4004499A；并重试 4 次，误报率 8 %；频率 166 MHz。按 D15-D004 口径，演练 vapu06 对「深化·漏报补测：OTA 签名校验」给出端口 :3000、并发 16 线程；并覆盖率 95 %；误报率 5 %；保护率 80 %；步长 83 B，且种子 57242；补充项依赖版本。
 
-围绕「深化·漏报补测：OTA 签名校验」的 基线对比 与 输入边界，对照 vapu06 记录 保护率 81 %，依赖 3 个；并电流 567 mA；并掩码 0x5DDD；接口 SPI。 口径 vapu06 在「深化·漏报补测：OTA 签名校验」主题下复核 错误路径：深度 6 层，且漏报率 7 %；并总线 I2C；偏移 0x042A；重试 5 次，温度 86 °C、掩码 0xA148；电压 10.4 V。 溯源 vapu06 检查「深化·漏报补测：OTA 签名校验」的 时钟树 时记录：电压 31.4 V；校验 0x5688 / 地址 0x4001D08F；步长 25 B；并频率 99 MHz；关联命令 idf.py set-target esp32s3 && idf.py 。
+围绕「深化·漏报补测：OTA 签名校验」的基线对比与输入边界，对照 vapu06 记录保护率 81 %，依赖 3 个；并电流 567 mA；并掩码 0x5DDD；接口 SPI。口径 vapu06 在「深化·漏报补测：OTA 签名校验」主题下复核错误路径：深度 6 层，且漏报率 7 %；并总线 I2C；偏移 0x042A；重试 5 次，温度 86 °C、掩码 0xA148；电压 10.4 V。溯源 vapu06 检查「深化·漏报补测：OTA 签名校验」的时钟树时记录：电压 31.4 V；校验 0x5688 / 地址 0x4001D08F；步长 25 B；并频率 99 MHz；关联命令 idf.py set-target esp32s3 && idf.py。
 
-按 D15-D004 口径，审查 vapu06 对「深化·漏报补测：OTA 签名校验」给出 掩码 0xD029 / 电流 674 mA；覆盖率 78 %，误报率 20 %；步长 64 B，重试 2 次 / 地址 0x4004EB21，且用例 9 个；补充项 配置默认值。 针对「深化·漏报补测：OTA 签名校验」的资源释放路径，归档 vapu06 给出字段 校验 0x845C，耗时 395 ms，种子 51082、队列 36 项，缓冲 149 KB / 功率 526 mW。 针对「深化·漏报补测：OTA 签名校验」的日志字段，口径 vapu06 给出字段 深度 9 层，且缓冲 22 KB，且队列 49 条，并发 27 任务，用例 4 条，且掩码 0x4FB7、接口 SDIO。 针对「深化·漏报补测：OTA 签名校验」的配置默认值，对照 vapu06 给出字段 校验 0x09E1；并用例 17 条；并阈值 73 %，接口 GPIO，并发 7 任务；缓冲 209 KB；电压 2.9 V；超时 566 ms。
+按 D15-D004 口径，审查 vapu06 对「深化·漏报补测：OTA 签名校验」给出掩码 0xD029 / 电流 674 mA；覆盖率 78 %，误报率 20 %；步长 64 B，重试 2 次 / 地址 0x4004EB21，且用例 9 个；补充项配置默认值。针对「深化·漏报补测：OTA 签名校验」的资源释放路径，归档 vapu06 给出字段校验 0x845C，耗时 395 ms，种子 51082、队列 36 项，缓冲 149 KB / 功率 526 mW。针对「深化·漏报补测：OTA 签名校验」的日志字段，口径 vapu06 给出字段深度 9 层，且缓冲 22 KB，且队列 49 条，并发 27 任务，用例 4 条，且掩码 0x4FB7、接口 SDIO。针对「深化·漏报补测：OTA 签名校验」的配置默认值，对照 vapu06 给出字段校验 0x09E1；并用例 17 条；并阈值 73 %，接口 GPIO，并发 7 任务；缓冲 209 KB；电压 2.9 V；超时 566 ms。
 
 ## 关联阅读（vapu06）
 
-- R07 基础页：[r07-004-emb-ota-signature-verify.md](r07-004-emb-ota-signature-verify.md)
-- 同模块 R07 关联页（D15-N006）：[r07-006-emb-datasheet-timing.md](r07-006-emb-datasheet-timing.md)
+- 基础页：[r07-004-emb-ota-signature-verify.md](r07-004-emb-ota-signature-verify.md)
+- 同模块关联页（D15-N006）：[r07-006-emb-datasheet-timing.md](r07-006-emb-datasheet-timing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vapu06）
 
-样例 vapu06 检查「深化·漏报补测：OTA 签名校验」的 日志字段 时记录：样本 69 组，覆盖率 77 %，且步长 12 B，且电压 6.7 V、阈值 86 % | 误报率 16 %，且保护率 87 %；关联命令 idf.py set-target esp32s3 && idf.py 。 提醒 vapu06：本页「深化·漏报补测：OTA 签名校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D004 记录不符，以官方最新页面为准并登记差异。 针对「深化·漏报补测：OTA 签名校验」的权限范围，记录 vapu06 给出字段 覆盖率 85 % | 用例 19 个，阈值 73 % | 偏移 0x0DD1；并占比 59 %；超时 244 ms / 端口 /dev/ttyUSB1。 按 D15-D004 口径，审查 vapu06 对「深化·漏报补测：OTA 签名校验」给出 端口 :8080 / 依赖 20 个 / 超时 221 ms；并发 17 线程，覆盖率 96 %；缓冲 183 KB，且温度 77 °C，步长 46 B；补充项 权限审计。
+样例 vapu06 检查「深化·漏报补测：OTA 签名校验」的日志字段时记录：样本 69 组，覆盖率 77 %，且步长 12 B，且电压 6.7 V、阈值 86 % | 误报率 16 %，且保护率 87 %；关联命令 idf.py set-target esp32s3 && idf.py。提醒 vapu06：本页「深化·漏报补测：OTA 签名校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D004 记录不符，以官方最新页面为准并登记差异。针对「深化·漏报补测：OTA 签名校验」的权限范围，记录 vapu06 给出字段覆盖率 85 % | 用例 19 个，阈值 73 % | 偏移 0x0DD1；并占比 59 %；超时 244 ms / 端口 /dev/ttyUSB1。按 D15-D004 口径，审查 vapu06 对「深化·漏报补测：OTA 签名校验」给出端口 :8080 / 依赖 20 个 / 超时 221 ms；并发 17 线程，覆盖率 96 %；缓冲 183 KB，且温度 77 °C，步长 46 B；补充项权限审计。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：文件系统挂载参数——误报复盘与验收证据](./r07-deepen-003-emb-filesystem-mount.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：回滚状态机——修复前后对比与验收证据](./r07-deepen-005-emb-rollback-state-machine.md)

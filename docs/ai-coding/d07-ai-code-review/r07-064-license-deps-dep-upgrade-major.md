@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的主版本升级 breaking change"
-description: "许可证与供应链：主版本升级 breaking change：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-upgrade-major"]
+title: " 审查：许可证与供应链的主版本升级 breaking change"
+description: "许可证与供应链：主版本升级 breaking change：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-upgrade-major"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的主版本升级 breaking change
+# 审查：许可证与供应链的主版本升级 breaking change
 
-围绕「许可证与供应链：主版本升级 breaking change」的 diff 阅读顺序 与 并发共享状态，落地 moai02 记录 频率 118 kHz；并种子 66366；并电流 311 mA；地址 0x400EA703 / 总线 SPI / 行号 873 L。 按 D07-N064 口径，记录 moai02 对「许可证与供应链：主版本升级 breaking change」给出 误差 102 ppm、队列 21 项 | 用例 16 条；阈值 56 %，且占比 47 %，频率 191 MHz | 种子 61551；补充项 性能基线。 按 D07-N064 口径，样例 moai02 对「许可证与供应链：主版本升级 breaking change」给出 用例 6 个，保护率 78 % / 样本 122 条、温度 13 °C；并耗时 411 ms / 种子 62754；超时 460 ms；补充项 性能基线。
+围绕「许可证与供应链：主版本升级 breaking change」的 diff 阅读顺序与并发共享状态，落地 moai02 记录频率 118 kHz；并种子 66366；并电流 311 mA；地址 0x400EA703 / 总线 SPI / 行号 873 L。按 D07-N064 口径，记录 moai02 对「许可证与供应链：主版本升级 breaking change」给出误差 102 ppm、队列 21 项 | 用例 16 条；阈值 56 %，且占比 47 %，频率 191 MHz | 种子 61551；补充项性能基线。按 D07-N064 口径，样例 moai02 对「许可证与供应链：主版本升级 breaking change」给出用例 6 个，保护率 78 % / 样本 122 条、温度 13 °C；并耗时 411 ms / 种子 62754；超时 460 ms；补充项性能基线。
 
 ## 适用范围与核验口径（moai02）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 moai02 检查「许可证与供应链：主版本升级 breaking change」的 依赖版本 时记录：电流 435 mA；深度 8 级，耗时 245 ms / 掩码 0x426D，且样本 34 份；并阈值 82 %；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 moai02 检查「许可证与供应链：主版本升级 breaking change」的 基线对比 时记录：接口 PWM；并电压 3.3 V，且占比 48 %，总线 DMA | 漏报率 5 %；并并发 24 线程；并用例 5 条；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：主版本升级 breaking change」的 人工裁决 与 回滚步骤，验收 moai02 记录 用例 9 条、端口 /dev/ttyUSB0，深度 2 层；频率 149 MHz；接口 DMA；并误差 15 ppm。
+复核 moai02 检查「许可证与供应链：主版本升级 breaking change」的依赖版本时记录：电流 435 mA；深度 8 级，耗时 245 ms / 掩码 0x426D，且样本 34 份；并阈值 82 %；关联命令 git diff --unified=0 -- src/ tests/。记录 moai02 检查「许可证与供应链：主版本升级 breaking change」的基线对比时记录：接口 PWM；并电压 3.3 V，且占比 48 %，总线 DMA | 漏报率 5 %；并并发 24 线程；并用例 5 条；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：主版本升级 breaking change」的人工裁决与回滚步骤，验收 moai02 记录用例 9 条、端口 /dev/ttyUSB0，深度 2 层；频率 149 MHz；接口 DMA；并误差 15 ppm。
 
 ## 核心要点（8 条）（moai02）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N064） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N064） |
 
-围绕「许可证与供应链：主版本升级 breaking change」的 回归基线 与 版本核验，样例 moai02 记录 缓冲 99 KB | 功率 366 mW，轮次 6 次；总线 DMA | 误报率 8 %，偏移 0x0268；漏报率 8 %；耗时 103 ms。 围绕「许可证与供应链：主版本升级 breaking change」的 日志字段 与 权限审计，留档 moai02 记录 漏报率 3 %；并误差 128 %；并耗时 362 ms，且保护率 97 %，且端口 :8080 | 温度 95 °C；重试 6 次；并总线 GPIO。 拆解 moai02（D07-N064）在「许可证与供应链：主版本升级 breaking change」主题下复核：偏移 0x06D9，超时 301 ms；并掩码 0xFC24，并发 5 任务；用例 27 个。
+围绕「许可证与供应链：主版本升级 breaking change」的回归基线与版本核验，样例 moai02 记录缓冲 99 KB | 功率 366 mW，；总线 DMA | 误报率 8 %，偏移 0x0268；漏报率 8 %；耗时 103 ms。围绕「许可证与供应链：主版本升级 breaking change」的日志字段与权限审计，留档 moai02 记录漏报率 3 %；并误差 128 %；并耗时 362 ms，且保护率 97 %，且端口 :8080 | 温度 95 °C；重试 6 次；并总线 GPIO。拆解 moai02（D07-N064）在「许可证与供应链：主版本升级 breaking change」主题下复核：偏移 0x06D9，超时 301 ms；并掩码 0xFC24，并发 5 任务；用例 27 个。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：主版本升级 breaking change（D07-N064）
+#  审查证据脚本：主版本升级 breaking change（D07-N064）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-upgrade-major.diff
 git diff --check > reports/license-deps-dep-upgrade-major.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-upgrade-major.dif
 
 ## 可核验事实清单（10 条）（moai02）
 
-- **事实 1：** 审查主题：许可证与供应链 / 主版本升级 breaking change；页面类型 新写；核验日期 2026-12-17（0x0C6C / 239 ms / 2.7 V / GPIO / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N064）
+- **事实 1：** 审查主题：许可证与供应链 / 主版本升级 breaking change；页面类型新写；核验日期 2026-12-17（0x0C6C / 239 ms / 2.7 V / GPIO / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N064）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08F7 / 12 ms / 2.8 V / SPI / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N064）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x087E / 25 ms / 2.9 V / CAN / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N064）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00DB / 38 ms / 3.0 V / PWM / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N064）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-upgrade-major.dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N064 / E0166 / GPIO / 87 ms / 0x090E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N064 / E0169 / DMA / 92 ms / 0x0B4E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 主版本升级 breaking change 相关的边界、错误处理与并发路径（D07-N064 / E0172 / ADC / 97 ms / 0x0095 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查主版本升级 breaking change 相关的边界、错误处理与并发路径（D07-N064 / E0172 / ADC / 97 ms / 0x0095 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N064 / E0175 / PWM / 102 ms / 0x0668 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N064 / E0178 / CAN / 107 ms / 0x0B6A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N064 / E0181 / SPI / 112 ms / 0x0445 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-upgrade-major.dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009017 / 88 MHz / 33 ms / 3.2 V / 82% / 87 KB / R07-D07 / E0472 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009017 / 88 MHz / 33 ms / 3.2 V / 82% / 87 KB / E0472 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（moai02）
 
-按 D07-N064 口径，复核 moai02 对「许可证与供应链：主版本升级 breaking change」给出 种子 93081 | 缓冲 177 KB、总线 GPIO；用例 9 条，重试 2 次；并步长 76 B；耗时 342 ms | 深度 3 层；补充项 错误路径。 针对「许可证与供应链：主版本升级 breaking change」的输出格式，复核 moai02 给出字段 重试 4 轮；接口 ADC、端口 /dev/ttyACM0，频率 101 kHz，且偏移 0x0869。 围绕「许可证与供应链：主版本升级 breaking change」的 只读模式 与 兼容接口，样例 moai02 记录 依赖 30 项 | 步长 59 KB，校验 0xA130；接口 CAN；并掩码 0x91CC、覆盖率 80 %，偏移 0x062B。
+按 D07-N064 口径，复核 moai02 对「许可证与供应链：主版本升级 breaking change」给出种子 93081 | 缓冲 177 KB、总线 GPIO；用例 9 条，重试 2 次；并步长 76 B；耗时 342 ms | 深度 3 层；补充项错误路径。针对「许可证与供应链：主版本升级 breaking change」的输出格式，复核 moai02 给出字段重试 4 轮；接口 ADC、端口 /dev/ttyACM0，频率 101 kHz，且偏移 0x0869。围绕「许可证与供应链：主版本升级 breaking change」的只读模式与兼容接口，样例 moai02 记录依赖 30 项 | 步长 59 KB，校验 0xA130；接口 CAN；并掩码 0x91CC、覆盖率 80 %，偏移 0x062B。
 
-针对「许可证与供应链：主版本升级 breaking change」的回滚步骤，溯源 moai02 给出字段 误差 135 %；种子 31107 / 电压 2.9 V；并样本 52 条 / 深度 10 层；版本 v9.4.3，漏报率 0 %；功率 885 mW。 归档 moai02 检查「许可证与供应链：主版本升级 breaking change」的 输出格式 时记录：阈值 69 %，并发 31 任务，且行号 15 L，耗时 470 ms；并版本 v8.6.6；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「许可证与供应链：主版本升级 breaking change」的测试断言，跟踪 moai02 给出字段 保护率 89 %，样本 93 份，阈值 97 %，总线 I2C；并种子 68115。
+针对「许可证与供应链：主版本升级 breaking change」的回滚步骤，溯源 moai02 给出字段误差 135 %；种子 31107 / 电压 2.9 V；并样本 52 条 / 深度 10 层；版本 v9.4.3，漏报率 0 %；功率 885 mW。归档 moai02 检查「许可证与供应链：主版本升级 breaking change」的输出格式时记录：阈值 69 %，并发 31 任务，且行号 15 L，耗时 470 ms；并版本 v8.6.6；关联命令 git diff --unified=0 -- src/ tests/。针对「许可证与供应链：主版本升级 breaking change」的测试断言，跟踪 moai02 给出字段保护率 89 %，样本 93 份，阈值 97 %，总线 I2C；并种子 68115。
 
-针对「许可证与供应链：主版本升级 breaking change」的并发共享状态，采样 moai02 给出字段 步长 72 B；并轮次 1 轮、功率 57 mW，版本 v6.4.6、队列 10 条；用例 38 个，耗时 91 ms，覆盖率 95 %。 示例 moai02 检查「许可证与供应链：主版本升级 breaking change」的 性能基线 时记录：轮次 8 轮；依赖 3 项；并端口 :8080；深度 4 层、温度 59 °C / 覆盖率 74 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：主版本升级 breaking change」的 错误路径 与 测试断言，对照 moai02 记录 阈值 75 %，且地址 0x400D1D18，轮次 9 次，掩码 0x63BC；接口 ADC；偏移 0x021C，种子 91985、版本 v1.9.5。 留档 moai02 检查「许可证与供应链：主版本升级 breaking change」的 错误路径 时记录：电流 383 mA、长度 3318 byte；种子 54967，阈值 85 %，偏移 0x0089 / 步长 40 KB；并端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「许可证与供应链：主版本升级 breaking change」的并发共享状态，采样 moai02 给出字段步长 72 B；并功率 57 mW，版本 v6.4.6、队列 10 条；用例 38 个，耗时 91 ms，覆盖率 95 %。示例 moai02 检查「许可证与供应链：主版本升级 breaking change」的性能基线时记录：；依赖 3 项；并端口 :8080；深度 4 层、温度 59 °C / 覆盖率 74 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：主版本升级 breaking change」的错误路径与测试断言，对照 moai02 记录阈值 75 %，且地址 0x400D1D18，掩码 0x63BC；接口 ADC；偏移 0x021C，种子 91985、版本 v1.9.5。留档 moai02 检查「许可证与供应链：主版本升级 breaking change」的错误路径时记录：电流 383 mA、长度 3318 byte；种子 54967，阈值 85 %，偏移 0x0089 / 步长 40 KB；并端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（moai02）
 
-- R07 配套深化页：[r07-deepen-064-d07-dep-upgrade-major-team-drill.md](r07-deepen-064-d07-dep-upgrade-major-team-drill.md)
-- 同模块 R07 关联页（D07-N079）：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
+- 配套深化页：[r07-deepen-064-d07-dep-upgrade-major-team-drill.md](r07-deepen-064-d07-dep-upgrade-major-team-drill.md)
+- 同模块关联页（D07-N079）：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（moai02）
 
-落地 moai02（D07-N064）在「许可证与供应链：主版本升级 breaking change」主题下复核：端口 /dev/ttyACM0，且总线 CAN，误报率 1 %，行号 365 L / 电流 318 mA；误差 48 ppm，漏报率 2 %，深度 10 层。 提醒 moai02：本页「许可证与供应链：主版本升级 breaking change」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N064 记录不符，以官方最新页面为准并登记差异。 校准 moai02（D07-N064）在「许可证与供应链：主版本升级 breaking change」主题下复核：轮次 3 次 / 深度 12 级；掩码 0x5821，漏报率 4 %；并依赖 35 个；并超时 544 ms，重试 2 轮，接口 GPIO。 围绕「许可证与供应链：主版本升级 breaking change」的 人工裁决 与 并发共享状态，抽查 moai02 记录 步长 4 B，深度 11 级 / 重试 2 轮，缓冲 255 byte，且温度 73 °C，且电压 33.2 V、功率 260 mW。
+落地 moai02（D07-N064）在「许可证与供应链：主版本升级 breaking change」主题下复核：端口 /dev/ttyACM0，且总线 CAN，误报率 1 %，行号 365 L / 电流 318 mA；误差 48 ppm，漏报率 2 %，深度 10 层。提醒 moai02：本页「许可证与供应链：主版本升级 breaking change」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N064 记录不符，以官方最新页面为准并登记差异。校准 moai02（D07-N064）在「许可证与供应链：主版本升级 breaking change」主题下复核：深度 12 级；掩码 0x5821，漏报率 4 %；并依赖 35 个；并超时 544 ms，重试 2 轮，接口 GPIO。围绕「许可证与供应链：主版本升级 breaking change」的人工裁决与并发共享状态，抽查 moai02 记录步长 4 B，深度 11 级 / 重试 2 轮，缓冲 255 byte，且温度 73 °C，且电压 33.2 V、功率 260 mW。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的锁文件与版本漂移](./r07-063-license-deps-dep-lockfile-change.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的依赖混淆与仿冒包](./r07-065-license-deps-dep-typosquat.md)

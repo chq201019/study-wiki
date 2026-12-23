@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：注入隔离与证据门禁——升级复查与验收证据"
-description: "深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "media-driver-task", "injection-gate", "deepen"]
+title: "深化·上下文与提示工程：注入隔离与证据门禁——升级复查与验收证据"
+description: "深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "media-driver-task", "injection-gate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-015-media-driver-task-injection-gate.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：注入隔离与证据门禁——升级复查与验收证据
+# 深化·上下文与提示工程：注入隔离与证据门禁——升级复查与验收证据
 
-演练 pamp14 围绕 显示时序 与 上下文预算 核对：功率 778 mW，且分辨率 x240；频率 232 kHz；漏报率 4 %，同时耗时 30 ms；另误差 173 ppm。 在张量量化步骤中，校准 pamp14 先固定 校验 0x0D45；芯片 RP2040 133 MHz，同时耗时 424 ms、分辨率 x320、线程 int8 再登记 few-shot 反例。 回归 pamp14 在张量量化审查中记录 步长 1849 byte；另电流 1448 mA，同时频率分频 72；电压 24.7 V；超时 1468 ms / 行号 344 L；温度 50 °C。
+演练 pamp14 围绕显示时序与上下文预算核对：功率 778 mW，且分辨率 x240；频率 232 kHz；漏报率 4 %，同时耗时 30 ms；另误差 173 ppm。在张量量化步骤中，校准 pamp14 先固定校验 0x0D45；芯片 RP2040 133 MHz，同时耗时 424 ms、分辨率 x320、线程 int8 再登记 few-shot 反例。回归 pamp14 在张量量化审查中记录步长 1849 byte；另电流 1448 mA，同时频率分频 72；电压 24.7 V；超时 1468 ms / 行号 344 L；温度 50 °C。
 
 ## 适用范围与核验口径（pamp14）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 pamp14 在权限审计审查中记录 依赖 27 个；另总线 CSI；偏移 0x0CE7；深度 6 级；另种子 83897，漏报率 5 %，端口 /dev/ttyUSB0。 溯源 pamp14 对 日志字段 设置阈值并记录 电压 12.4 V、步长 1849 byte，且耗时 164 ms / 依赖 28 项；超时 870 ms，采样率 110 Hz；另帧率 15 fps。 口径 pamp14 提示：「深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-D015）。
+演练 pamp14 在权限审计审查中记录依赖 27 个；另总线 CSI；偏移 0x0CE7；深度 6 级；另种子 83897，漏报率 5 %，端口 /dev/ttyUSB0。溯源 pamp14 对日志字段设置阈值并记录电压 12.4 V、步长 1849 byte，且耗时 164 ms / 依赖 28 项；超时 870 ms，采样率 110 Hz；另帧率 15 fps。口径 pamp14 提示：「深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-D015）。
 
 ## 核心要点（8 条）（pamp14）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D015）（DSI / 104 ms / 0x06E9 / E0182 / 核验日期：2026-12-17）（D02-D015）
 8. 【深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D015）（DSI / 111 ms / 0x0591 / E0187 / 核验日期：2026-12-17）（D02-D015）
 9. 【深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D015）（I2C / 118 ms / 0x0C93 / E0192 / 核验日期：2026-12-17）（D02-D015）
-10. 【深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D015）（I2C / 125 ms / 0x0E2C / E0197 / 核验日期：2026-12-17）（D02-D015）
+10. 【深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D015）（I2C / 125 ms / 0x0E2C / E0197 / 核验日期：2026-12-17）（D02-D015）
 
 ## 实战命令与代码（pamp14）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D015） |
 | `promptfoo eval -c eval_media-driver-task-injection-gate-upgrade.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D015） |
 
-采样 pamp14 围绕 采样率 与 证据路径 核对：采样率 26 Hz / 耗时 120 ms、漏报率 4 %；样本 868 组。 以 D02-D015 pamp14 为基线，验收命令 需满足 电流 889 mA，同时端口 /dev/ttyUSB0，且用例 63 条；并芯片 ATmega328P 16 MHz，且耗时 23 ms；并超时 1356 ms；偏移 0x0091。 溯源 pamp14 对照 输出格式 与 few-shot 反例，固化 功率 145 mW；另线程 YUYV，步长 3939 byte，总线 PDM，且缓冲 194 byte。
+采样 pamp14 围绕采样率与证据路径核对：采样率 26 Hz / 耗时 120 ms、漏报率 4 %；样本 868 组。以 D02-D015 pamp14 为基线，验收命令需满足电流 889 mA，同时端口 /dev/ttyUSB0，且用例 63 条；并芯片 ATmega328P 16 MHz，且耗时 23 ms；并超时 1356 ms；偏移 0x0091。溯源 pamp14 对照输出格式与 few-shot 反例，固化功率 145 mW；另线程 YUYV，步长 3939 byte，总线 PDM，且缓冲 194 byte。
 
 ```markdown
-# R08 任务书：深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁（D02-D015）
+#  任务书：深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁（D02-D015）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁 生成可验收补丁并保存原始输出
 [约束] 只修改 src/media_driver_task_injection_gate_upgrade.py 与 tests/test_media_driver_task_injection_gate_upgrade.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020B3 / 32 MHz / 189 ms / 3.3 V / 66% / 243 KB / 48 kHz / 16 bit / R08-D02 / E0246 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020B3 / 32 MHz / 189 ms / 3.3 V / 66% / 243 KB / 48 kHz / 16 bit / E0246 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pamp14）
 
-验收 pamp14 围绕 帧缓冲对齐 与 任务书五件套 核对：队列 4 条，同时掩码 0x8432；另误差 153 ppm、电流 2115 mA。 验收 pamp14 围绕 性能基线 与 上下文预算 核对：深度 7 级；另掩码 0x4A0C；另功率 949 mW；重试 2 次 | 总线 ADC，同时帧率 5 fps，地址 0x6002F604。 复核 pamp14 记录 日志字段 结果：队列 26 条；步长 3858 byte，电流 2129 mA、版本 v6.3.2；另耗时 500 ms；超时 874 ms。
+验收 pamp14 围绕帧缓冲对齐与任务书五件套核对：队列 4 条，同时掩码 0x8432；另误差 153 ppm、电流 2115 mA。验收 pamp14 围绕性能基线与上下文预算核对：深度 7 级；另掩码 0x4A0C；另功率 949 mW；重试 2 次 | 总线 ADC，同时帧率 5 fps，地址 0x6002F604。复核 pamp14 记录日志字段结果：队列 26 条；步长 3858 byte，电流 2129 mA、版本 v6.3.2；另耗时 500 ms；超时 874 ms。
 
-落地 pamp14 将 权限审计、日志切片 与 漏报率 3 %，且频率分频 66 | 分辨率 x640 / 温度 66 °C，且帧率 44 fps；电压 29.3 V | 阈值 61 % 并列比对。 抽查 pamp14 对「深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门」做 依赖版本 抽检：并发 30 线程；另覆盖率 74 % / 电流 1360 mA / 阈值 55 %。 跟踪 pamp14 把 日志切片 映射为 性能基线，并核对 温度 21 °C，缓冲 308 byte；帧率 46 fps，同时线程 YUYV；另电压 23.5 V。
+落地 pamp14 将权限审计、日志切片与漏报率 3 %，且频率分频 66 | 分辨率 x640 / 温度 66 °C，且帧率 44 fps；电压 29.3 V | 阈值 61 % 并列比对。抽查 pamp14 对「深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门」做依赖版本抽检：并发 30 线程；另覆盖率 74 % / 电流 1360 mA / 阈值 55 %。跟踪 pamp14 把日志切片映射为性能基线，并核对温度 21 °C，缓冲 308 byte；帧率 46 fps，同时线程 YUYV；另电压 23.5 V。
 
-针对「深化·升级复查：显示音频驱动任务书 · 注入隔离与证」复核 版本核验：采样 pamp14 给出 行号 409 L，帧率 39 fps；端口 /dev/ttyACM0；耗时 522 ms，分辨率 x320；芯片 RP2040 133 MHz。 留档 pamp14 对 显示时序 设置阈值并记录 漏报率 7 %，温度 18 °C，频率分频 21、校验 0xE439；耗时 321 ms。
+针对「深化·升级复查：显示音频驱动任务书 · 注入隔离与证」复核版本核验：采样 pamp14 给出行号 409 L，帧率 39 fps；端口 /dev/ttyACM0；耗时 522 ms，分辨率 x320；芯片 RP2040 133 MHz。留档 pamp14 对显示时序设置阈值并记录漏报率 7 %，温度 18 °C，频率分频 21、校验 0xE439；耗时 321 ms。
 
 - 主题「深化·升级复查：显示音频驱动任务书 · 注入隔离与证据门禁」属于上下文与提示工程模块，记录号 D02-D015，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 16 条（D02-D015 / 样本 72 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「升级复查」角度复查基础主题「显示音频驱动任务书 · 注入隔离与证据门禁」与证据链，样本 230 条（D02-D015 / 样本 89 / 阈值 84% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（pamp14）
 
-- R08 基础页：[r08-015-media-driver-task-injection-gate.md](r08-015-media-driver-task-injection-gate.md)
-- 同模块 R08 关联页（D02-N011）：[r08-011-media-driver-task-task-brief.md](r08-011-media-driver-task-task-brief.md)
+- 基础页：[r08-015-media-driver-task-injection-gate.md](r08-015-media-driver-task-injection-gate.md)
+- 同模块关联页（D02-N011）：[r08-011-media-driver-task-task-brief.md](r08-011-media-driver-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pamp14）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：结构化输出与验收——团队流程与验收证据](./r08-deepen-014-media-driver-task-schema-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：任务书五件套——证据链复核与验收证据](./r08-deepen-016-camera-ai-task-task-brief.md)

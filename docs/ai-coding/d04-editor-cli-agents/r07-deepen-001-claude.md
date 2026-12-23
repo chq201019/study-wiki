@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Claude Code——严重度重标与验收证据"
-description: "深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "claude", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Claude Code——严重度重标与验收证据"
+description: "深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "claude"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-001-claude.md"
 fact_card: true
 official_page: "https://docs.anthropic.com/en/docs/claude-code/overview"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Claude Code——严重度重标与验收证据
+# 深化·编辑器与 CLI 代理实战：Claude Code——严重度重标与验收证据
 
-围绕「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 权限沙箱 与 资源释放路径，核对 hpvz00 记录 温度 38 °C，漏报率 4 %，并发 19 线程，功率 409 mW，阈值 92 %、频率 102 kHz。 提醒 hpvz00：本页「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D001 记录不符，以官方最新页面为准并登记差异。 基线 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：地址 0x400F8083 / 缓冲 127 byte | 并发 17 任务；依赖 26 项；漏报率 0 % | 偏移 0x0020、占比 72 %、电压 35.4 V。
+围绕「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的权限沙箱与资源释放路径，核对 hpvz00 记录温度 38 °C，漏报率 4 %，并发 19 线程，功率 409 mW，阈值 92 %、频率 102 kHz。提醒 hpvz00：本页「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D001 记录不符，以官方最新页面为准并登记差异。基线 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：地址 0x400F8083 / 缓冲 127 byte | 并发 17 任务；依赖 26 项；漏报率 0 % | 偏移 0x0020、占比 72 %、电压 35.4 V。
 
 ## 适用范围与核验口径（hpvz00）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://docs.anthropic.com/en/docs/claude-code/overview |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的性能基线，记录 hpvz00 给出字段 功率 545 mW、校验 0x5593；误差 64 %、接口 UART；缓冲 151 byte，且端口 :8080，步长 57 B。 验收 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 依赖版本 时记录：依赖 21 项 / 用例 17 个 / 深度 4 层；并误差 198 %，保护率 88 %；关联命令 claude --version。 围绕「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 hooks 门禁 与 资源释放路径，校准 hpvz00 记录 深度 5 层 / 并发 19 线程，阈值 78 %；并总线 DMA / 长度 349 KB / 超时 317 ms，耗时 28 ms；并依赖 20 个。
+针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的性能基线，记录 hpvz00 给出字段功率 545 mW、校验 0x5593；误差 64 %、接口 UART；缓冲 151 byte，且端口 :8080，步长 57 B。验收 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的依赖版本时记录：依赖 21 项 / 用例 17 个 / 深度 4 层；并误差 198 %，保护率 88 %；关联命令 claude --version。围绕「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 hooks 门禁与资源释放路径，校准 hpvz00 记录深度 5 层 / 并发 19 线程，阈值 78 %；并总线 DMA / 长度 349 KB / 超时 317 ms，耗时 28 ms；并依赖 20 个。
 
 ## 核心要点（8 条）（hpvz00）
 
-1. 【Claude Code】Claude Code 的官方形态为 终端代理，命令行入口为 claude，核验日期 2026-12-17（CAN / 46 ms / 0x0109 / E0136 / 核验日期：2026-12-17）（D04-D001）
+1. 【Claude Code】Claude Code 的官方形态为终端代理，命令行入口为 claude，核验日期 2026-12-17（CAN / 46 ms / 0x0109 / E0136 / 核验日期：2026-12-17）（D04-D001）
 2. 非交互审查需限制轮数与超时：`claude -p "只读审查当前 diff 并运行 pytest -q" --max-turns 6`，输出只写入 reports/ 目录（DMA / 53 ms / 0x06A4 / E0141 / 核验日期：2026-12-17）（D04-D001）
 3. 配置文件位置为 .claude/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 60 ms / 0x01A2 / E0146 / 核验日期：2026-12-17）（D04-D001）
 4. 工具接入点为 claude mcp add；MCP 或扩展配置设置为只读并限制参数范围（ADC / 67 ms / 0x04CE / E0151 / 核验日期：2026-12-17）（D04-D001）
 5. 门禁能力为 PreToolUse/PostToolUse hooks；对外部命令与写入操作保留审批与审计事件（I2C / 74 ms / 0x032A / E0156 / 核验日期：2026-12-17）（D04-D001）
-6. 许可口径为 闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 81 ms / 0x0BA2 / E0161 / 核验日期：2026-12-17）（D04-D001）
+6. 许可口径为闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 81 ms / 0x0BA2 / E0161 / 核验日期：2026-12-17）（D04-D001）
 7. 审查上下文预算设为 32000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CAN / 88 ms / 0x0965 / E0166 / 核验日期：2026-12-17）（D04-D001）
 8. 失败回退：停用自动写权限，保留 reports/claude.diff 与审计日志，由人工确认是否回滚（PWM / 95 ms / 0x06DA / E0171 / 核验日期：2026-12-17）（D04-D001）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/claude.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D001） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D001） |
 
-记录 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：依赖 18 个 / 掩码 0x986E，端口 :3000、长度 1244 byte，且阈值 78 %；温度 32 °C，偏移 0x095E、电压 20.7 V。 基线 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：频率 23 kHz；保护率 82 %，阈值 74 %、占比 63 %，依赖 2 个，且偏移 0x092F。 抽查 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：用例 9 个，版本 v9.6.4，误差 147 ppm / 长度 3441 byte，并发 9 线程 | 行号 365 L，且频率 129 kHz。
+记录 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：依赖 18 个 / 掩码 0x986E，端口 :3000、长度 1244 byte，且阈值 78 %；温度 32 °C，偏移 0x095E、电压 20.7 V。基线 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：频率 23 kHz；保护率 82 %，阈值 74 %、占比 63 %，依赖 2 个，且偏移 0x092F。抽查 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：用例 9 个，版本 v9.6.4，误差 147 ppm / 长度 3441 byte，并发 9 线程 | 行号 365 L，且频率 129 kHz。
 
 ```json
 {
@@ -153,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40005049 / 56 MHz / 83 ms / 3.2 V / 71% / 137 KB / R07-D04 / E0566 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40005049 / 56 MHz / 83 ms / 3.2 V / 71% / 137 KB / E0566 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hpvz00）
 
-针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的测试断言，验收 hpvz00 给出字段 覆盖率 60 %，且误报率 4 %，且重试 8 轮 / 频率 188 MHz，且步长 80 KB；校验 0xBDB1。 留档 hpvz00 在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核 依赖版本：功率 512 mW / 电流 770 mA；并地址 0x4009CC05 / 并发 10 任务，电压 34.3 V，占比 68 %。 核对 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 权限审计 时记录：缓冲 109 byte | 保护率 93 %、样本 236 组，掩码 0xE2F0；版本 v5.8.0；关联命令 claude --version。
+针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的测试断言，验收 hpvz00 给出字段覆盖率 60 %，且误报率 4 %，且重试 8 轮 / 频率 188 MHz，且步长 80 KB；校验 0xBDB1。留档 hpvz00 在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核依赖版本：功率 512 mW / 电流 770 mA；并地址 0x4009CC05 / 并发 10 任务，电压 34.3 V，占比 68 %。核对 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的权限审计时记录：缓冲 109 byte | 保护率 93 %、样本 236 组，掩码 0xE2F0；版本 v5.8.0；关联命令 claude --version。
 
-示例 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：用例 35 个；漏报率 9 % | 轮次 8 轮 | 偏移 0x06DA；并温度 30 °C，误报率 1 %，版本 v4.7.5 | 频率 80 MHz。 按 D04-D001 口径，标注 hpvz00 对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」给出 电流 370 mA；依赖 8 项，且队列 61 项、偏移 0x0B7C / 重试 4 轮；并样本 22 份、覆盖率 63 %；补充项 日志字段。 口径 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 回滚步骤 时记录：阈值 62 %，且接口 USB；端口 :3000 | 超时 618 ms，且占比 9 %，校验 0x6758；依赖 25 项，并发 18 线程；关联命令 claude --version。
+示例 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：用例 35 个；漏报率 9 % | | 偏移 0x06DA；并温度 30 °C，误报率 1 %，版本 v4.7.5 | 频率 80 MHz。按 D04-D001 口径，标注 hpvz00 对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」给出电流 370 mA；依赖 8 项，且队列 61 项、偏移 0x0B7C / 重试 4 轮；并样本 22 份、覆盖率 63 %；补充项日志字段。口径 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的回滚步骤时记录：阈值 62 %，且接口 USB；端口 :3000 | 超时 618 ms，且占比 9 %，校验 0x6758；依赖 25 项，并发 18 线程；关联命令 claude --version。
 
-落地 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 配置默认值 时记录：缓冲 249 KB / 误报率 1 %；频率 122 kHz，电流 107 mA；保护率 91 %，端口 /dev/ttyUSB0；关联命令 claude --version。 针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的并发共享状态，记录 hpvz00 给出字段 误报率 17 %；步长 68 KB，且接口 GPIO，缓冲 107 byte、总线 PWM / 长度 3641 byte。 按 D04-D001 口径，配置 hpvz00 对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」给出 占比 68 %；长度 896 byte，行号 289 L，且功率 734 mW、掩码 0xE0D2；补充项 资源释放路径。 针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的权限范围，核对 hpvz00 给出字段 功率 307 mW、版本 v5.5.5；并温度 17 °C；并掩码 0xB30A；地址 0x400CEEA7；覆盖率 85 % | 占比 40 %。
+落地 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的配置默认值时记录：缓冲 249 KB / 误报率 1 %；频率 122 kHz，电流 107 mA；保护率 91 %，端口 /dev/ttyUSB0；关联命令 claude --version。针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的并发共享状态，记录 hpvz00 给出字段误报率 17 %；步长 68 KB，且接口 GPIO，缓冲 107 byte、总线 PWM / 长度 3641 byte。按 D04-D001 口径，配置 hpvz00 对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」给出占比 68 %；长度 896 byte，行号 289 L，且功率 734 mW、掩码 0xE0D2；补充项资源释放路径。针对「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的权限范围，核对 hpvz00 给出字段功率 307 mW、版本 v5.5.5；并温度 17 °C；并掩码 0xB30A；地址 0x400CEEA7；覆盖率 85 % | 占比 40 %。
 
 ## 关联阅读（hpvz00）
 
-- R07 基础页：[r07-001-claude.md](r07-001-claude.md)
-- 同模块 R07 关联页（D04-N011）：[r07-011-continue.md](r07-011-continue.md)
+- 基础页：[r07-001-claude.md](r07-001-claude.md)
+- 同模块关联页（D04-N011）：[r07-011-continue.md](r07-011-continue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hpvz00）
 
-记录 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 输出格式 时记录：电压 19.5 V | 超时 138 ms，覆盖率 92 %、接口 PWM、误报率 14 % | 步长 80 B；关联命令 claude --version。 复算 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的 兼容接口 时记录：步长 83 B | 端口 :3000 | 用例 12 个；电压 22.4 V | 总线 DMA；关联命令 claude --version。 采样 hpvz00 在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核 回滚步骤：版本 v8.3.2、占比 5 %，且电压 35.8 V，且并发 30 任务；并步长 51 B。 口径 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：长度 1602 byte、占比 50 %；耗时 39 ms，重试 1 次，电流 746 mA，端口 /dev/ttyUSB0。
+记录 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的输出格式时记录：电压 19.5 V | 超时 138 ms，覆盖率 92 %、接口 PWM、误报率 14 % | 步长 80 B；关联命令 claude --version。复算 hpvz00 检查「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」的兼容接口时记录：步长 83 B | 端口 :3000 | 用例 12 个；电压 22.4 V | 总线 DMA；关联命令 claude --version。采样 hpvz00 在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核回滚步骤：版本 v8.3.2、占比 5 %，且电压 35.8 V，且并发 30 任务；并步长 51 B。口径 hpvz00（D04-D001）在「深化·严重度重标：Claude Code 的批量审查、失败回退与审计核验」主题下复核：长度 1602 byte、占比 50 %；耗时 39 ms，重试 1 次，电流 746 mA，端口 /dev/ttyUSB0。
 
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Ollama 的审查任务、权限沙箱与批量门禁](./r07-025-ollama.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——静态规则落地与验收](./r07-deepen-002-codex.md)

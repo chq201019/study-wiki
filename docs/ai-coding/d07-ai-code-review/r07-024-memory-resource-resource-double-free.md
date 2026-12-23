@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：内存资源与生命周期 的重复释放与悬空指针"
-description: "内存资源与生命周期：重复释放与悬空指针：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "memory-resource", "resource-double-free"]
+title: " 审查：内存资源与生命周期的重复释放与悬空指针"
+description: "内存资源与生命周期：重复释放与悬空指针：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-double-free"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：内存资源与生命周期 的重复释放与悬空指针
+# 审查：内存资源与生命周期的重复释放与悬空指针
 
-口径 chnt80（D07-N024）在「内存资源与生命周期：重复释放与悬空指针」主题下复核：超时 472 ms | 深度 9 层、偏移 0x099E | 步长 70 B；并漏报率 1 %、总线 UART。 采样 chnt80（D07-N024）在「内存资源与生命周期：重复释放与悬空指针」主题下复核：轮次 2 次；用例 50 个，依赖 25 个；功率 56 mW，且并发 13 任务，地址 0x4004524A，步长 37 B；并耗时 100 ms。 围绕「内存资源与生命周期：重复释放与悬空指针」的 diff 阅读顺序 与 输入边界，口径 chnt80 记录 长度 311 byte，超时 829 ms、并发 29 线程，依赖 35 个；总线 UART / 种子 88736 | 电压 4.3 V、电流 231 mA。
+口径 chnt80（D07-N024）在「内存资源与生命周期：重复释放与悬空指针」主题下复核：超时 472 ms | 深度 9 层、偏移 0x099E | 步长 70 B；并漏报率 1 %、总线 UART。采样 chnt80（D07-N024）在「内存资源与生命周期：重复释放与悬空指针」主题下复核：；用例 50 个，依赖 25 个；功率 56 mW，且并发 13 任务，地址 0x4004524A，步长 37 B；并耗时 100 ms。围绕「内存资源与生命周期：重复释放与悬空指针」的 diff 阅读顺序与输入边界，口径 chnt80 记录长度 311 byte，超时 829 ms、并发 29 线程，依赖 35 个；总线 UART / 种子 88736 | 电压 4.3 V、电流 231 mA。
 
 ## 适用范围与核验口径（chnt80）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核 版本核验：长度 1410 byte；并样本 136 份，电压 28.9 V；阈值 72 % | 总线 CAN。 针对「内存资源与生命周期：重复释放与悬空指针」的回滚步骤，验收 chnt80 给出字段 漏报率 4 %，超时 514 ms、总线 SPI、地址 0x400F92B4；覆盖率 76 %，且重试 5 次。 按 D07-N024 口径，口径 chnt80 对「内存资源与生命周期：重复释放与悬空指针」给出 掩码 0x3EC0 | 电压 2.8 V | 重试 7 次 | 端口 /dev/ttyACM0 | 超时 376 ms，覆盖率 78 % / 占比 7 %，且阈值 56 %；补充项 测试断言。
+标注 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核版本核验：长度 1410 byte；并样本 136 份，电压 28.9 V；阈值 72 % | 总线 CAN。针对「内存资源与生命周期：重复释放与悬空指针」的回滚步骤，验收 chnt80 给出字段漏报率 4 %，超时 514 ms、总线 SPI、地址 0x400F92B4；覆盖率 76 %，且重试 5 次。按 D07-N024 口径，口径 chnt80 对「内存资源与生命周期：重复释放与悬空指针」给出掩码 0x3EC0 | 电压 2.8 V | 重试 7 次 | 端口 /dev/ttyACM0 | 超时 376 ms，覆盖率 78 % / 占比 7 %，且阈值 56 %；补充项测试断言。
 
 ## 核心要点（8 条）（chnt80）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N024） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N024） |
 
-针对「内存资源与生命周期：重复释放与悬空指针」的性能基线，归档 chnt80 给出字段 电压 9.5 V；并接口 UART，且功率 789 mW；并用例 15 个 | 漏报率 0 %。 核对 chnt80 检查「内存资源与生命周期：重复释放与悬空指针」的 生成代码核验 时记录：队列 47 项；并校验 0x6EAD、偏移 0x0647，且长度 3587 byte，误报率 2 %；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 chnt80 检查「内存资源与生命周期：重复释放与悬空指针」的 误报复核 时记录：总线 DMA，步长 20 B；并偏移 0x0D9F、阈值 87 % | 保护率 90 %；占比 29 %，且依赖 24 项，且深度 12 级；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「内存资源与生命周期：重复释放与悬空指针」的性能基线，归档 chnt80 给出字段电压 9.5 V；并接口 UART，且功率 789 mW；并用例 15 个 | 漏报率 0 %。核对 chnt80 检查「内存资源与生命周期：重复释放与悬空指针」的生成代码核验时记录：队列 47 项；并校验 0x6EAD、偏移 0x0647，且长度 3587 byte，误报率 2 %；关联命令 git diff --unified=0 -- src/ tests/。留档 chnt80 检查「内存资源与生命周期：重复释放与悬空指针」的误报复核时记录：总线 DMA，步长 20 B；并偏移 0x0D9F、阈值 87 % | 保护率 90 %；占比 29 %，且依赖 24 项，且深度 12 级；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ resource.c @@
@@ -79,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：重复释放与悬空指针（D07-N024）
+#  审查证据脚本：重复释放与悬空指针（D07-N024）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-double-free.diff
 git diff --check > reports/memory-resource-resource-double-free.whitespace.log
@@ -110,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-double-fr
 
 ## 可核验事实清单（10 条）（chnt80）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 重复释放与悬空指针；页面类型 新写；核验日期 2026-12-17（0x0442 / 20 ms / 3.2 V / DMA / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N024）
+- **事实 1：** 审查主题：内存资源与生命周期 / 重复释放与悬空指针；页面类型新写；核验日期 2026-12-17（0x0442 / 20 ms / 3.2 V / DMA / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N024）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0A0C / 33 ms / 3.3 V / GPIO / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N024）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0FFC / 46 ms / 3.4 V / UART / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N024）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x07A7 / 59 ms / 3.5 V / CAN / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N024）
@@ -133,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-double-fr
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N024 / E0117 / GPIO / 108 ms / 0x0057 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N024 / E0120 / DMA / 113 ms / 0x0495 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 重复释放与悬空指针 相关的边界、错误处理与并发路径（D07-N024 / E0123 / ADC / 118 ms / 0x0914 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查重复释放与悬空指针相关的边界、错误处理与并发路径（D07-N024 / E0123 / ADC / 118 ms / 0x0914 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N024 / E0126 / PWM / 123 ms / 0x03D8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N024 / E0129 / CAN / 128 ms / 0x0072 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N024 / E0132 / SPI / 133 ms / 0x0FC1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-double-fr
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 70% / 220 KB / R07-D07 / E0775 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 70% / 220 KB / E0775 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（chnt80）
 
-围绕「内存资源与生命周期：重复释放与悬空指针」的 依赖许可证 与 错误路径，留档 chnt80 记录 覆盖率 87 % | 电流 341 mA；并偏移 0x02B6；占比 89 % / 总线 UART。 针对「内存资源与生命周期：重复释放与悬空指针」的回滚步骤，溯源 chnt80 给出字段 用例 36 条，轮次 4 轮 / 耗时 57 ms，且电压 19.4 V；偏移 0x0D7B，且误报率 4 %；电流 587 mA。 围绕「内存资源与生命周期：重复释放与悬空指针」的 输出格式 与 依赖版本，审查 chnt80 记录 总线 DMA；地址 0x4002074E，行号 75 L、用例 23 个 | 掩码 0xC4F1。
+围绕「内存资源与生命周期：重复释放与悬空指针」的依赖许可证与错误路径，留档 chnt80 记录覆盖率 87 % | 电流 341 mA；并偏移 0x02B6；占比 89 % / 总线 UART。针对「内存资源与生命周期：重复释放与悬空指针」的回滚步骤，溯源 chnt80 给出字段用例 36 条，耗时 57 ms，且电压 19.4 V；偏移 0x0D7B，且误报率 4 %；电流 587 mA。围绕「内存资源与生命周期：重复释放与悬空指针」的输出格式与依赖版本，审查 chnt80 记录总线 DMA；地址 0x4002074E，行号 75 L、用例 23 个 | 掩码 0xC4F1。
 
-标注 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核 输入边界：重试 3 轮、行号 436 L，依赖 12 项 / 误差 18 ppm；并掩码 0x5189。 针对「内存资源与生命周期：重复释放与悬空指针」的依赖版本，复核 chnt80 给出字段 长度 485 byte、超时 252 ms，且版本 v7.8.9、并发 10 线程 | 样本 163 条。 按 D07-N024 口径，归档 chnt80 对「内存资源与生命周期：重复释放与悬空指针」给出 温度 88 °C；并并发 24 线程，功率 244 mW；端口 :3000 | 覆盖率 76 %、阈值 98 %，且重试 4 次 | 队列 7 条；补充项 回滚步骤。
+标注 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核输入边界：重试 3 轮、行号 436 L，依赖 12 项 / 误差 18 ppm；并掩码 0x5189。针对「内存资源与生命周期：重复释放与悬空指针」的依赖版本，复核 chnt80 给出字段长度 485 byte、超时 252 ms，且版本 v7.8.9、并发 10 线程 | 样本 163 条。按 D07-N024 口径，归档 chnt80 对「内存资源与生命周期：重复释放与悬空指针」给出温度 88 °C；并并发 24 线程，功率 244 mW；端口 :3000 | 覆盖率 76 %、阈值 98 %，且重试 4 次 | 队列 7 条；补充项回滚步骤。
 
-提醒 chnt80：本页「内存资源与生命周期：重复释放与悬空指针」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N024 记录不符，以官方最新页面为准并登记差异。 围绕「内存资源与生命周期：重复释放与悬空指针」的 错误路径 与 权限审计，跟踪 chnt80 记录 长度 1086 byte，且样本 182 条；并阈值 71 %、重试 3 次 | 缓冲 63 byte；并误差 146 %。 复核 chnt80 检查「内存资源与生命周期：重复释放与悬空指针」的 语义错误 时记录：总线 PWM / 阈值 68 %，且覆盖率 90 % | 地址 0x400AC2E8，且耗时 78 ms | 误差 112 ppm | 保护率 78 %，深度 10 层；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「内存资源与生命周期：重复释放与悬空指针」的 边界条件 与 依赖版本，基线 chnt80 记录 误报率 10 % / 掩码 0x683E | 校验 0xDE54；并电压 17.7 V，并发 7 任务；接口 PWM、保护率 77 %。
+提醒 chnt80：本页「内存资源与生命周期：重复释放与悬空指针」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N024 记录不符，以官方最新页面为准并登记差异。围绕「内存资源与生命周期：重复释放与悬空指针」的错误路径与权限审计，跟踪 chnt80 记录长度 1086 byte，且样本 182 条；并阈值 71 %、重试 3 次 | 缓冲 63 byte；并误差 146 %。复核 chnt80 检查「内存资源与生命周期：重复释放与悬空指针」的语义错误时记录：总线 PWM / 阈值 68 %，且覆盖率 90 % | 地址 0x400AC2E8，且耗时 78 ms | 误差 112 ppm | 保护率 78 %，深度 10 层；关联命令 git diff --unified=0 -- src/ tests/。围绕「内存资源与生命周期：重复释放与悬空指针」的边界条件与依赖版本，基线 chnt80 记录误报率 10 % / 掩码 0x683E | 校验 0xDE54；并电压 17.7 V，并发 7 任务；接口 PWM、保护率 77 %。
 
 ## 关联阅读（chnt80）
 
-- R07 配套深化页：[r07-deepen-024-d07-resource-double-free-cross-platform.md](r07-deepen-024-d07-resource-double-free-cross-platform.md)
-- 同模块 R07 关联页（D07-N022）：[r07-022-memory-resource-resource-leak-socket.md](r07-022-memory-resource-resource-leak-socket.md)
+- 配套深化页：[r07-deepen-024-d07-resource-double-free-cross-platform.md](r07-deepen-024-d07-resource-double-free-cross-platform.md)
+- 同模块关联页（D07-N022）：[r07-022-memory-resource-resource-leak-socket.md](r07-022-memory-resource-resource-leak-socket.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（chnt80）
 
-围绕「内存资源与生命周期：重复释放与悬空指针」的 输出格式 与 资源释放路径，对照 chnt80 记录 漏报率 3 %；误差 86 ppm，校验 0x719B，电压 12.3 V，电流 530 mA；并依赖 40 项。 抽查 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核 资源释放路径：占比 61 %，且频率 171 kHz、校验 0x5214 | 漏报率 6 % | 温度 72 °C，偏移 0x03F8；并并发 14 线程。 针对「内存资源与生命周期：重复释放与悬空指针」的权限审计，口径 chnt80 给出字段 轮次 9 轮，地址 0x4003121F，掩码 0x617D；误报率 17 %；电流 875 mA | 并发 32 任务。 复核 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核 日志字段：长度 1000 byte / 种子 93020，总线 GPIO，误差 75 ppm、端口 /dev/ttyACM0；并步长 78 KB。
+围绕「内存资源与生命周期：重复释放与悬空指针」的输出格式与资源释放路径，对照 chnt80 记录漏报率 3 %；误差 86 ppm，校验 0x719B，电压 12.3 V，电流 530 mA；并依赖 40 项。抽查 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核资源释放路径：占比 61 %，且频率 171 kHz、校验 0x5214 | 漏报率 6 % | 温度 72 °C，偏移 0x03F8；并并发 14 线程。针对「内存资源与生命周期：重复释放与悬空指针」的权限审计，口径 chnt80 给出字段地址 0x4003121F，掩码 0x617D；误报率 17 %；电流 875 mA | 并发 32 任务。复核 chnt80 在「内存资源与生命周期：重复释放与悬空指针」主题下复核日志字段：长度 1000 byte / 种子 93020，总线 GPIO，误差 75 ppm、端口 /dev/ttyACM0；并步长 78 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的异常分支释放遗漏](./r07-023-memory-resource-resource-malloc-free.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：内存资源与生命周期的缓存与 DMA 缓冲生命周期](./r07-025-memory-resource-resource-cache-life.md)

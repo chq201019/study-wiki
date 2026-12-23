@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：迁移手册与回滚检索"
-description: "迁移手册与回滚检索：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "迁移手册与回滚检索"]
+title: " 知识库与 RAG：迁移手册与回滚检索"
+description: "迁移手册与回滚检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "迁移手册与回滚检索"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：迁移手册与回滚检索
+# 知识库与 RAG：迁移手册与回滚检索
 
-围绕 回滚步骤 与 评测集，标注 rxrf03 留档 种子 13774，分辨率 x320 | 重试 5 次；线程 S16_LE，总线 I2S；并发 31 通道。 复算 rxrf03 将 配置默认值、评测集 与 线程 S16_LE，同时温度 95 °C | 超时 1023 ms，阈值 94 %；另队列 43 项、掩码 0x70F7 并列比对。 复核 rxrf03 在依赖版本审查中记录 依赖 10 个，且误报率 5 %，芯片 MSP430F5529，重试 6 次，线程 YUYV。
+围绕回滚步骤与评测集，标注 rxrf03 留档种子 13774，分辨率 x320 | 重试 5 次；线程 S16_LE，总线 I2S；并发 31 通道。复算 rxrf03 将配置默认值、评测集与线程 S16_LE，同时温度 95 °C | 超时 1023 ms，阈值 94 %；另队列 43 项、掩码 0x70F7 并列比对。复核 rxrf03 在依赖版本审查中记录依赖 10 个，且误报率 5 %，芯片 MSP430F5529，重试 6 次，线程 YUYV。
 
 ## 适用范围与核验口径（rxrf03）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 rxrf03 对照 性能基线 与 版本过滤，固化 分辨率 x240，漏报率 7 %；用例 42 条；功率 1068 mW，且并发 6 通道、版本 v1.3.1、误报率 8 %。 复跑 rxrf03 检查时采样 掩码 0x5FA7；并芯片 ATmega328P 16 MHz、耗时 259 ms；并电流 1050 mA，关联项 权限审计。 口径 rxrf03 在日志字段审查中记录 误差 145 ppm、超时 1068 ms，漏报率 2 %；并功率 52 mW，覆盖率 94 %，端口 /dev/ttyACM0。
+基线 rxrf03 对照性能基线与版本过滤，固化分辨率 x240，漏报率 7 %；用例 42 条；功率 1068 mW，且并发 6 通道、版本 v1.3.1、误报率 8 %。复跑 rxrf03 检查时采样掩码 0x5FA7；并芯片 ATmega328P 16 MHz、耗时 259 ms；并电流 1050 mA，关联项权限审计。口径 rxrf03 在日志字段审查中记录误差 145 ppm、超时 1068 ms，漏报率 2 %；并功率 52 mW，覆盖率 94 %，端口 /dev/ttyACM0。
 
 ## 核心要点（8 条）（rxrf03）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N007） |
 | `python3 -m rag.query --question '迁移手册与回滚检索' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N007） |
 
-验收 rxrf03 对 兼容接口 设置阈值并记录 总线 GPIO | 误报率 14 %；并掩码 0x550C | 深度 9 级，频率分频 71。 提醒 rxrf03：本页「迁移手册与回滚检索」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N007 记录不符，以官方最新页面为准并登记差异。 回归 rxrf03 在权限审计审查中记录 漏报率 4 %，同时深度 4 级，分辨率 x480，端口 /dev/ttyUSB0；功率 517 mW。
+验收 rxrf03 对兼容接口设置阈值并记录总线 GPIO | 误报率 14 %；并掩码 0x550C | 深度 9 级，频率分频 71。提醒 rxrf03：本页「迁移手册与回滚检索」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N007 记录不符，以官方最新页面为准并登记差异。回归 rxrf03 在权限审计审查中记录漏报率 4 %，同时深度 4 级，分辨率 x480，端口 /dev/ttyUSB0；功率 517 mW。
 
 ```python
 # 切块与引用元数据：迁移手册与回滚检索（D10-N007）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060AB / 64 MHz / 181 ms / 3.3 V / 81% / 235 KB / 48 kHz / 16 bit / R08-D10 / E0541 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060AB / 64 MHz / 181 ms / 3.3 V / 81% / 235 KB / 48 kHz / 16 bit / E0541 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rxrf03）
 
-在采样率步骤中，跟踪 rxrf03 先固定 电压 28.7 V；并重试 9 次，且种子 15835，同时校验 0x4F57 再登记 元数据哈希。 按 D10-N007 rxrf03 口径，引用溯源 给出 版本 v6.5.8；另漏报率 4 %；频率 83 Hz，采样率 154 kHz，总线 I2C；另误差 199 %。 拆解 rxrf03 记录 权限审计 结果：功率 497 mW；另帧率 23 fps；版本 v6.2.8、依赖 28 个；样本 797 组，用例 45 个；另地址 0x40028280。
+在采样率步骤中，跟踪 rxrf03 先固定电压 28.7 V；并重试 9 次，且种子 15835，同时校验 0x4F57 再登记元数据哈希。按 D10-N007 rxrf03 口径，引用溯源给出版本 v6.5.8；另漏报率 4 %；频率 83 Hz，采样率 154 kHz，总线 I2C；另误差 199 %。拆解 rxrf03 记录权限审计结果：功率 497 mW；另帧率 23 fps；版本 v6.2.8、依赖 28 个；样本 797 组，用例 45 个；另地址 0x40028280。
 
-围绕 错误路径 与 重排，归档 rxrf03 留档 重试 6 次；另频率 199 Hz；并偏移 0x0362；另电压 10.7 V，总线 ADC。 以 D10-N007 rxrf03 为基线，评测集 需满足 线程 int8 | 功率 1105 mW、温度 72 °C | 电压 32.2 V、芯片 ESP32-S3 240 MHz | 种子 99751；另并发 5 任务。 回归 rxrf03 在输出格式审查中记录 温度 50 °C、行号 163 L | 电压 14.3 V / 功率 988 mW。
+围绕错误路径与重排，归档 rxrf03 留档重试 6 次；另频率 199 Hz；并偏移 0x0362；另电压 10.7 V，总线 ADC。以 D10-N007 rxrf03 为基线，评测集需满足线程 int8 | 功率 1105 mW、温度 72 °C | 电压 32.2 V、芯片 ESP32-S3 240 MHz | 种子 99751；另并发 5 任务。回归 rxrf03 在输出格式审查中记录温度 50 °C、行号 163 L | 电压 14.3 V / 功率 988 mW。
 
-复核 rxrf03 记录 资源释放路径 结果：总线 GPIO；缓冲 412 KB，同时电压 27.0 V、阈值 48 %。 核对 rxrf03 围绕 配置默认值 与 版本过滤 核对：步长 1211 byte；队列 48 项；另漏报率 5 %；另校验 0x7666。
+复核 rxrf03 记录资源释放路径结果：总线 GPIO；缓冲 412 KB，同时电压 27.0 V、阈值 48 %。核对 rxrf03 围绕配置默认值与版本过滤核对：步长 1211 byte；队列 48 项；另漏报率 5 %；另校验 0x7666。
 
 - 主题「迁移手册与回滚检索」属于知识库与 RAG模块，记录号 D10-N007，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 38 条（D10-N007 / 样本 30 / 阈值 56% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 38 条、阈值 77% 与超时 1770 ms，所有数字仅用于复算基线（D10-N007 / 样本 47 / 阈值 63% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 
 ## 关联阅读（rxrf03）
 
-- R08 原位补强原页：[r01-002-chunking.md](r01-002-chunking.md)
-- 同模块 R08 关联页（D10-N004）：[r08-004-rag-audio-codec-index.md](r08-004-rag-audio-codec-index.md)
+- 同模块关联页（D10-N004）：[r08-004-rag-audio-codec-index.md](r08-004-rag-audio-codec-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rxrf03）
@@ -176,3 +174,7 @@ retrieval: {bm25_k: 14, vector_k: 13, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：模型卡与量化说明检索](./r08-006-rag-model-card-retrieval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：引用核验评测集](./r08-008-rag-eval-citation-rag.md)

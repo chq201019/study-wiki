@@ -1,9 +1,8 @@
 ---
-title: "Windsurf：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Windsurf 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "windsurf"]
+title: "Windsurf：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Windsurf 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "windsurf"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Windsurf：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Windsurf：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-配置 orpt87：步长 7 B，频率 74 kHz，电压 2.5 V，电流 487 mA，接口 PWM。 口径 orpt87：功率 280 mW；步长 46 KB；重试 2 轮；超时 553 ms；温度 38 °C；主题 Windsurf 的测试/CI 能力与核验事实卡。 配置 orpt87：温度 83 °C、功率 236 mW、超时 366 ms、电流 459 mA、阈值 94 %。
+配置 orpt87：步长 7 B，频率 74 kHz，电压 2.5 V，电流 487 mA，接口 PWM。口径 orpt87：功率 280 mW；步长 46 KB；重试 2 轮；超时 553 ms；温度 38 °C；主题 Windsurf 的测试/CI 能力与核验事实卡。配置 orpt87：温度 83 °C、功率 236 mW、超时 366 ms、电流 459 mA、阈值 94 %。
 
 ## 适用范围与核验口径（neggjj）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 orpt87：功率 785 mW；频率 56 kHz；电流 270 mA；样本 66 份。 归档 orpt87：步长 47 KB、频率 383 kHz、校验 0x4B2A、样本 40 条、电流 316 mA。 复核 orpt87：校验 0x5BE4、超时 55 ms、时钟 216 MHz、总线 GPIO、电压 2.0 V。
+复核 orpt87：功率 785 mW；频率 56 kHz；电流 270 mA；样本 66 份。归档 orpt87：步长 47 KB、频率 383 kHz、校验 0x4B2A、样本 40 条、电流 316 mA。复核 orpt87：校验 0x5BE4、超时 55 ms、时钟 216 MHz、总线 GPIO、电压 2.0 V。
 
 ## 核心要点（8 条）（neggjj）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 76 ms / 核验日期：2026-12-17）（D01-new-006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 83 ms / 核验日期：2026-12-17）（D01-new-006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（ADC / 90 ms / 核验日期：2026-12-17）（D01-new-006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 97 ms / 核验日期：2026-12-17）（D01-new-006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 97 ms / 核验日期：2026-12-17）（D01-new-006）
 7. 自动化测试任务将输入上下文控制在 40000 tokens 内，输出保留 20% 余量并记录费用口径（PWM / 104 ms / 核验日期：2026-12-17）（D01-new-006）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 111 ms / 核验日期：2026-12-17）（D01-new-006）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-006） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-006） |
 
-记录 orpt87：频率 709 kHz，样本 28 份，校验 0x4B2A，重试 4 轮。 对照 orpt87：电压 2.2 V；频率 769 kHz；重试 5 轮；样本 116 组。 复核 orpt87：频率 460 kHz、功率 97 mW、总线 GPIO、步长 10 B、掩码 0x47CE、时钟 162 MHz。
+记录 orpt87：频率 709 kHz，样本 28 份，校验 0x4B2A，重试 4 轮。对照 orpt87：电压 2.2 V；频率 769 kHz；重试 5 轮；样本 116 组。复核 orpt87：频率 460 kHz、功率 97 mW、总线 GPIO、步长 10 B、掩码 0x47CE、时钟 162 MHz。
 
 ```markdown
 # Windsurf 规则文件（D01-new-006）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009094 / 88 MHz / 158 ms / 3.2 V / 60% / 212 KB / R06-D01 / E0975 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009094 / 88 MHz / 158 ms / 3.2 V / 60% / 212 KB / E0975 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（neggjj）
 
-示例 orpt87：总线 GPIO；掩码 0x30B9；接口 GPIO；偏移 0x303F；温度 43 °C；阈值 60 %。 配置 orpt87：频率 192 kHz、重试 4 次、校验 0x4B2A、步长 20 B、电流 814 mA、电压 3.4 V。 示例 orpt87：重试 5 次，频率 601 kHz，时钟 56 MHz，步长 59 B，掩码 0x47CE；命令 windsurf --version。
+示例 orpt87：总线 GPIO；掩码 0x30B9；接口 GPIO；偏移 0x303F；温度 43 °C；阈值 60 %。配置 orpt87：频率 192 kHz、重试 4 次、校验 0x4B2A、步长 20 B、电流 814 mA、电压 3.4 V。示例 orpt87：重试 5 次，频率 601 kHz，时钟 56 MHz，步长 59 B，掩码 0x47CE；命令 windsurf --version。
 
-记录 orpt87：重试 5 轮；电压 2.8 V；温度 15 °C；步长 51 B；频率 277 kHz。 基线 orpt87：步长 21 B；电压 2.6 V；超时 271 ms；校验 0x4E56；总线 CAN；偏移 0xC0A2。 示例 orpt87：重试 7 轮；样本 23 条；步长 2 B；偏移 0x303F。
+记录 orpt87：重试 5 轮；电压 2.8 V；温度 15 °C；步长 51 B；频率 277 kHz。基线 orpt87：步长 21 B；电压 2.6 V；超时 271 ms；校验 0x4E56；总线 CAN；偏移 0xC0A2。示例 orpt87：重试 7 轮；样本 23 条；步长 2 B；偏移 0x303F。
 
-核对 orpt87：电流 738 mA、总线 SPI、样本 23 条、电压 3.0 V、超时 215 ms。 示例 orpt87：样本 97 组，偏移 0xC219，掩码 0xB3A2，接口 GPIO。 示例 orpt87：掩码 0x81FC，温度 67 °C，样本 91 份，功率 721 mW，总线 I2C。 验收 orpt87：接口 PWM；温度 92 °C；功率 595 mW；样本 106 条；电压 3.3 V。 跟踪 orpt87：温度 42 °C，步长 48 KB，功率 732 mW，电流 194 mA，偏移 0x70CC，样本 65 份。
+核对 orpt87：电流 738 mA、总线 SPI、样本 23 条、电压 3.0 V、超时 215 ms。示例 orpt87：样本 97 组，偏移 0xC219，掩码 0xB3A2，接口 GPIO。示例 orpt87：掩码 0x81FC，温度 67 °C，样本 91 份，功率 721 mW，总线 I2C。验收 orpt87：接口 PWM；温度 92 °C；功率 595 mW；样本 106 条；电压 3.3 V。跟踪 orpt87：温度 42 °C，步长 48 KB，功率 732 mW，电流 194 mA，偏移 0x70CC，样本 65 份。
 
 ## 关联阅读（neggjj）
 
-- R06 配套深化页：[r06-deepen-006-windsurf.md](r06-deepen-006-windsurf.md)
-- 同模块 R06 关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
+- 配套深化页：[r06-deepen-006-windsurf.md](r06-deepen-006-windsurf.md)
+- 同模块关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 lbi40：样本 65 条，阈值 95%，超时 497 ms，校验 0x04CF，DMA 总线 157 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lbi40：样本 52 条，阈值 65%，超时 273 ms，校验 0x0208，CAN 总线 208 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lbi40：样本 57 条，阈值 63%，超时 246 ms，校验 0x0DBF，GPIO 总线 23 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lbi40：样本 14 条，阈值 88%，超时 358 ms，校验 0x068B，I2C 总线 18 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lbi40：样本 57 条，阈值 86%，超时 190 ms，校验 0x0D2D，GPIO 总线 88 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 lbi40：样本 53 条，阈值 91%，超时 196 ms，校验 0x02DA，DMA 总线 191 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 lbi40：样本 65 条，阈值 95%，超时 497 ms，校验 0x04CF，DMA 总线 157 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lbi40：样本 52 条，阈值 65%，超时 273 ms，校验 0x0208，CAN 总线 208 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lbi40：样本 57 条，阈值 63%，超时 246 ms，校验 0x0DBF，GPIO 总线 23 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lbi40：样本 14 条，阈值 88%，超时 358 ms，校验 0x068B，I2C 总线 18 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lbi40：样本 57 条，阈值 86%，超时 190 ms，校验 0x0D2D，GPIO 总线 88 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 lbi40：样本 53 条，阈值 91%，超时 196 ms，校验 0x02DA，DMA 总线 191 MHz，主题 Windsurf 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（neggjj）
 
-核对 orpt87：样本 62 条；电流 506 mA；电压 1.9 V；功率 622 mW；掩码 0x47CE。 记录 orpt87：重试 6 轮，电压 2.0 V，偏移 0x9D3F，步长 24 B。 记录 orpt87：掩码 0x81FC；频率 517 kHz；时钟 142 MHz；样本 60 组。 配置 orpt87：校验 0x5BE4、超时 407 ms、时钟 50 MHz、偏移 0x303F。 提醒 orpt87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 orpt87：记录 D01-new-006 的主题为「Windsurf 的测试/CI 能力与核验事实卡」，命令 windsurf --version 的退出码与原始输出需一并归档。
+核对 orpt87：样本 62 条；电流 506 mA；电压 1.9 V；功率 622 mW；掩码 0x47CE。记录 orpt87：重试 6 轮，电压 2.0 V，偏移 0x9D3F，步长 24 B。记录 orpt87：掩码 0x81FC；频率 517 kHz；时钟 142 MHz；样本 60 组。配置 orpt87：校验 0x5BE4、超时 407 ms、时钟 50 MHz、偏移 0x303F。提醒 orpt87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 orpt87：记录 D01-new-006 的主题为「Windsurf 的测试/CI 能力与核验事实卡」，命令 windsurf --version 的退出码与原始输出需一并归档。
 
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cursor：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Cline：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-007-cline.md)

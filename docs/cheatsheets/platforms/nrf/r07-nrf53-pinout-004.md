@@ -1,6 +1,6 @@
 ---
-title: "nRF5340 引脚映射速查表：MBR/Bootloader 偏移与页对齐（Nordic Thingy:53 · R07-004）"
-description: "nRF5340 引脚映射速查表：MBR/Bootloader 偏移与页对齐；适用 Nordic Thingy:53 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "nRF5340 引脚映射速查表：MBR/Bootloader 偏移与页对齐（Nordic Thingy:53）"
+description: "nRF5340 引脚映射速查表：MBR/Bootloader 偏移与页对齐；适用 Nordic Thingy:53 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
@@ -8,7 +8,6 @@ tags:
   - "series/nrf53"
   - "topic/partition"
   - "partition"
-  - "round/r07"
   - "flash"
   - "eeprom"
   - "ota"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf53"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "nRF5340 / Nordic Thingy:53 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -28,51 +26,51 @@ sources:
   - "nrfutil / nrfjprog 命令文档（2026-12 核验）"
 ---
 
-# nRF5340 引脚映射速查表：MBR/Bootloader 偏移与页对齐（Nordic Thingy:53 · R07-004）
+# nRF5340 引脚映射速查表：MBR/Bootloader 偏移与页对齐（Nordic Thingy:53）
 
-> **适用型号/版本**：nRF5340（代表：Nordic Thingy:53）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-004 ｜ **本页**：R07-004-nrf53-pinout-partition
+> **适用型号/版本**：nRF5340（代表：Nordic Thingy:53）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：Nordic Thingy:53（本页 R07-004-nrf53-pinout-partition）
-- 芯片/内核：应用核 Cortex-M33 128 MHz（TrustZone + FPU/DSP）+ 网络核 Cortex-M33 64 MHz（本页 R07-004-nrf53-pinout-partition）
-- 存储与 SDK：应用核 1 MB Flash/512 KB RAM；网络核 256 KB Flash/64 KB RAM；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本页 R07-004-nrf53-pinout-partition）
-- 文档版本：nRF5340 Product Specification v1.8 / nRF5340 Errata（本页 R07-004-nrf53-pinout-partition）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 分区表与启动布局：MBR/Bootloader 偏移与页对齐（本页 R07-004-nrf53-pinout-partition）
-- 能力口径：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述（本页 R07-004-nrf53-pinout-partition）
-- 表型/平台组：引脚映射（nrf / nrf53）（本页 R07-004-nrf53-pinout-partition）
-- 核验日期：2026-12-17（本页 R07-004-nrf53-pinout-partition）
-- 本页编号：R07-004-nrf53-pinout-partition
+- 适用型号：Nordic Thingy:53（本页）
+- 芯片/内核：应用核 Cortex-M33 128 MHz（TrustZone + FPU/DSP）+ 网络核 Cortex-M33 64 MHz（本页）
+- 存储与 SDK：应用核 1 MB Flash/512 KB RAM；网络核 256 KB Flash/64 KB RAM；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本页）
+- 文档版本：nRF5340 Product Specification v1.8 / nRF5340 Errata（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦分区表与启动布局：MBR/Bootloader 偏移与页对齐（本页）
+- 能力口径：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述（本页）
+- 表型/平台组：引脚映射（nrf / nrf53）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「MBR/Bootloader 偏移与页对齐」，本篇聚焦 nRF5340 的 分区表与启动布局：分区表布局：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述；适用 Nordic Thingy:53 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本篇 R07-004-nrf53-pinout-partition）。
-2. nRF5340（Nordic Thingy:53）存储画像：4 KB 页擦除（NVMC ERASEPAGE）；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇 R07-004-nrf53-pinout-partition）。
-3. Flash 要点：片内非易失存储：应用核 1 MB Flash + 网络核 256 KB Flash（nRF5340，双核各 4 KB 页）；32-bit 字写入（NVMC WRITE，两核独立）；擦写前核实解锁/写保护与页扇区对齐，关注 NRF_ERROR_TIMEOUT（NVMC READY 未置位）（本篇 R07-004-nrf53-pinout-partition）。
-4. EEPROM/设置区要点：EEPROM/设置存储：Zephyr Settings/NVS 分区或 FDS 模拟键值；外置 AT24C/FRAM 可选；查验写周期、地址与双备份 CRC，防止 NVS 留存地址未对齐（本表 R07-004-nrf53-pinout-partition） 复现向量：偏移 0x070000，长度 0x4000，标签 69E39A。（本页 R07-004-nrf53-pinout-partition）。
-5. OTA/升级要点：OTA/DFU：MCUboot dual-slot（应用核）+ 网络核镜像 DFU；nrfutil/BLE SMP 升级，镜像签名校验与回滚；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-004-nrf53-pinout-partition）。
-6. 分区表/布局要点：分区表布局：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表 R07-004-nrf53-pinout-partition）。
-7. 文件系统要点：文件系统：Zephyr LittleFS/FATFS on 外置 QSPI（nRF5340-DK 板载 MX25R64）；片内 settings/NVS；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇 R07-004-nrf53-pinout-partition） 复现向量：校验 CRC16 0x1149，模式字 0xF7AC2AD7。（本页 R07-004-nrf53-pinout-partition）。
-8. 寄存器/控制器焦点：Settings/NVS 与数据页布局 与 Flash 起始 0x00000000；配合 nrfutil settings generate 完成初始化与读回校验（本表 R07-004-nrf53-pinout-partition） 复现向量：配置地址 0x7402，重试 3 次。（本页 R07-004-nrf53-pinout-partition）。
-9. 命令/API 入口：`nrfutil settings generate` 配合 `nrfjprog --readcode flash_dump.hex`；留存 SDK 版本、参数与返回状态，便于复现「MBR/Bootloader 偏移与页对齐」（本篇 R07-004-nrf53-pinout-partition）。
-10. 错误码与边界：Zephyr 分区标签与 DTS 不匹配、应用超出 Flash 末尾（region FLASH overflowed）；优先比对 MBR 引导区（按 nRF5340 Product Specification） 与供电/接线，再按日志定位（本篇 R07-004-nrf53-pinout-partition） 复现向量：超时 876 ms，块大小 4096 B，标签 69E39A。（本页 R07-004-nrf53-pinout-partition）。
-11. 接线/引脚约束：SWDIO/SWCLK（应用核/网络核调试，nRF5340-DK 板载 J-Link）；模块示例 nrfutil DFU（USB/UART/BLE SMP）；注意 3.3V/5V 电平、上拉与共地（本表 R07-004-nrf53-pinout-partition）。
-12. 验收：在 Nordic Thingy:53 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 nRF5340 Product Specification v1.8 版本、校验和与串口/逻辑分析仪证据（本表 R07-004-nrf53-pinout-partition）。
+1. 围绕「MBR/Bootloader 偏移与页对齐」，本篇聚焦 nRF5340 的分区表与启动布局：分区表布局：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述；适用 Nordic Thingy:53 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（本篇）。
+2. nRF5340（Nordic Thingy:53）存储画像：4 KB 页擦除（NVMC ERASEPAGE）；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇）。
+3. Flash 要点：片内非易失存储：应用核 1 MB Flash + 网络核 256 KB Flash（nRF5340，双核各 4 KB 页）；32-bit 字写入（NVMC WRITE，两核独立）；擦写前核实解锁/写保护与页扇区对齐，关注 NRF_ERROR_TIMEOUT（NVMC READY 未置位）（本篇）。
+4. EEPROM/设置区要点：EEPROM/设置存储：Zephyr Settings/NVS 分区或 FDS 模拟键值；外置 AT24C/FRAM 可选；查验写周期、地址与双备份 CRC，防止 NVS 留存地址未对齐（本表） 复现向量：偏移 0x070000，长度 0x4000，标签 69E39A。（本页）。
+5. OTA/升级要点：OTA/DFU：MCUboot dual-slot（应用核）+ 网络核镜像 DFU；nrfutil/BLE SMP 升级，镜像签名校验与回滚；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：分区表布局：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表）。
+7. 文件系统要点：文件系统：Zephyr LittleFS/FATFS on 外置 QSPI（nRF5340-DK 板载 MX25R64）；片内 settings/NVS；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇） 复现向量：校验 CRC16 0x1149，模式字 0xF7AC2AD7。（本页）。
+8. 寄存器/控制器焦点：Settings/NVS 与数据页布局与 Flash 起始 0x00000000；配合 nrfutil settings generate 完成初始化与读回校验（本表） 复现向量：配置地址 0x7402，重试 3 次。（本页）。
+9. 命令/API 入口：`nrfutil settings generate` 配合 `nrfjprog --readcode flash_dump.hex`；留存 SDK 版本、参数与返回状态，便于复现「MBR/Bootloader 偏移与页对齐」（本篇）。
+10. 错误码与边界：Zephyr 分区标签与 DTS 不匹配、应用超出 Flash 末尾（region FLASH overflowed）；优先比对 MBR 引导区（按 nRF5340 Product Specification） 与供电/接线，再按日志定位（本篇） 复现向量：超时 876 ms，块大小 4096 B，标签 69E39A。（本页）。
+11. 接线/引脚约束：SWDIO/SWCLK（应用核/网络核调试，nRF5340-DK 板载 J-Link）；模块示例 nrfutil DFU（USB/UART/BLE SMP）；注意 3.3V/5V 电平、上拉与共地（本表）。
+12. 验收：在 Nordic Thingy:53 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 nRF5340 Product Specification v1.8 版本、校验和与串口/逻辑分析仪证据（本表）。
 
 ## 对照表
 
 | 存储接口/信号 | 引脚/焊盘与复用（本页焦点） | 电平/上拉/供电约束 | 核对与易错提示 |
 | --- | --- | --- | --- |
 | Flash 片选/时钟/数据引脚（MBR/Bootloader 偏移与页对齐） | SWDIO/SWCLK（应用核/网络核调试，nRF5340-DK 板载 J-Link） | 3.3V/5V 电平核对、CS 10k 上拉、共地 | 按 nRF5340 Product Specification v1.8 与 Nordic Thingy:53 核对；排查 NRF_ERROR_TIMEOUT（NVMC READY 未置位） |
-| Flash 读写控制器与状态引脚 | NVMC_WRITE（32-bit 字写） | nrfx_nvmc_flash_size_get() | 焦点 QSPI CS/SCK/IO0–IO3（按 DTS pinctrl）；错误 NRF_ERROR_INVALID_ADDR（未按页/字对齐） |
-| EEPROM/I2C 配置引脚 | NVM 控制器擦写寄存器 | i2c_write_read() | 排查 NVS 记录地址未对齐；上拉 4.7k |
+| Flash 读写控制器与状态引脚 | NVMC_WRITE（32-bit 字写） | nrfx_nvmc_flash_size_get | 焦点 QSPI CS/SCK/IO0–IO3（按 DTS pinctrl）；错误 NRF_ERROR_INVALID_ADDR（未按页/字对齐） |
+| EEPROM/I2C 配置引脚 | NVM 控制器擦写寄存器 | i2c_write_read | 排查 NVS 记录地址未对齐；上拉 4.7k |
 | OTA/BOOT/升级触发引脚 | GPREGRET 寄存器（DFU 进入标志） | nrfutil pkg generate --hw-version 52 --sd-req 0x100 --application app.hex --application-version 1 app.zip | 检查 slot 空间不足（slot1 小于 slot0 镜像） |
-| 分区表/地址与调试保留引脚 | Settings/NVS 与数据页布局 | nrfutil settings generate | 页 R07-004-nrf53-pinout-partition；Zephyr 分区标签与 DTS 不匹配 |
+| 分区表/地址与调试保留引脚 | Settings/NVS 与数据页布局 | nrfutil settings generate | 页；Zephyr 分区标签与 DTS 不匹配 |
 
 ## 命令 / 代码片段
 
 ```c
-/* R07-004-nrf53-pinout-partition | MBR/Bootloader 偏移与页对齐 */
+/*  | MBR/Bootloader 偏移与页对齐 */
 #include "nrfx_nvmc.h"
 void r07_nvm_step(void) {
   uint32_t addr = 0x3F000UL + (uint32_t)(4 % 4) * 0x1000UL;
@@ -84,45 +82,45 @@ void r07_nvm_step(void) {
 ```
 
 ```bash
-# R07-004 | nRF5340 | partition | MBR/Bootloader 偏移与页对齐
+#  | nRF5340 | partition | MBR/Bootloader 偏移与页对齐
 nrfjprog --readcode flash_dump.hex
 dtc -I dtb -O dts build/zephyr/zephyr.dts
-echo "R07-004 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-本篇面向 nRF5340（Nordic Thingy:53）的「MBR/Bootloader 偏移与页对齐」场景，优先锁定焦点接口 MBR 引导区（按 nRF5340 Product Specification） 与 应用超出 Flash 末尾（region FLASH overflowed），再按对照表比对 Flash、EEPROM、OTA、分区表与文件系统复验点（本篇 R07-004-nrf53-pinout-partition）。 迁移到同系列相邻型号或其他平台前，优先比对 nRF5340 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-004 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R07-004-nrf53-pinout-partition）。
+本篇面向 nRF5340（Nordic Thingy:53）的「MBR/Bootloader 偏移与页对齐」场景，优先锁定焦点接口 MBR 引导区（按 nRF5340 Product Specification） 与应用超出 Flash 末尾（region FLASH overflowed），再按对照表比对 Flash、EEPROM、OTA、分区表与文件系统复验点（本篇）。迁移到同系列相邻型号或其他平台前，优先比对 nRF5340 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- Zephyr 分区标签与 DTS 不匹配（本篇 R07-004-nrf53-pinout-partition 观察项）
-- 应用超出 Flash 末尾（region FLASH overflowed）（本表 R07-004-nrf53-pinout-partition 观察项）
-- MBR 参数页与 Bootloader 重叠（本表 R07-004-nrf53-pinout-partition 观察项）
-- 复现边界：R07-004 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本表 R07-004-nrf53-pinout-partition）
-- 版本边界：R07-004-nrf53-pinout-partition 以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R07-004-nrf53-pinout-partition）
+- Zephyr 分区标签与 DTS 不匹配（本篇观察项）
+- 应用超出 Flash 末尾（region FLASH overflowed）（本表观察项）
+- MBR 参数页与 Bootloader 重叠（本表观察项）
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本表）
+- 版本边界：以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 nRF5340 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-004-nrf53-pinout-partition 迁移前先核对「MBR/Bootloader 偏移与页对齐」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 MBR 引导区（按 nRF5340 Product Specification） 与 应用超出 Flash 末尾（region FLASH overflowed）），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 nRF5340 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「MBR/Bootloader 偏移与页对齐」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 MBR 引导区（按 nRF5340 Product Specification） 与应用超出 Flash 末尾（region FLASH overflowed）），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-004）
+## 存储实作任务单
 
-- 任务 A（Nordic Thingy:53）：围绕「MBR/Bootloader 偏移与页对齐」在 MBR 引导区（按 nRF5340 Product Specification） 上搭建最小测试，记下 `nrfjprog --readcode flash_dump.hex` 的输出，并回读 `Bootloader/应用起始偏移`（R07-004-nrf53-pinout-partition）。
-- 任务 B：以 应用超出 Flash 末尾（region FLASH overflowed） 作交叉查验，对照 `Settings/NVS 与数据页布局` 与 `SWDIO/SWCLK（应用核/网络核调试，nRF5340-DK 板载 J-Link）` 查验电平/上拉/页扇区参数/写保护状态，留存 R07-004 实测数据与日志（R07-004-nrf53-pinout-partition）。
-- 任务 C：构造「MBR 参数页与 Bootloader 重叠」边界场景，按本表定位步骤排查并用 `arm-none-eabi-size build/zephyr/zephyr.elf` 复验，保留修改前后寄存器/日志/波形截图（R07-004-nrf53-pinout-partition）。
-- 验收记下：型号 Nordic Thingy:53｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜主题：分区表与启动布局（交叉五类存储主题）｜R07-004｜本表 R07-004-nrf53-pinout-partition｜核验人/日期：______。
+- 任务 A（Nordic Thingy:53）：围绕「MBR/Bootloader 偏移与页对齐」在 MBR 引导区（按 nRF5340 Product Specification） 上搭建最小测试，记下 `nrfjprog --readcode flash_dump.hex` 的输出，并回读 `Bootloader/应用起始偏移`。
+- 任务 B：以应用超出 Flash 末尾（region FLASH overflowed） 作交叉查验，对照 `Settings/NVS 与数据页布局` 与 `SWDIO/SWCLK（应用核/网络核调试，nRF5340-DK 板载 J-Link）` 查验电平/上拉/页扇区参数/写保护状态，留存实测数据与日志。
+- 任务 C：构造「MBR 参数页与 Bootloader 重叠」边界场景，按本表定位步骤排查并用 `arm-none-eabi-size build/zephyr/zephyr.elf` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 Nordic Thingy:53｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜主题：分区表与启动布局（交叉五类存储主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R07-004 复核命令单 | nRF5340 | Nordic Thingy:53
+#  复核命令单 | nRF5340 | Nordic Thingy:53
 # 主题: MBR/Bootloader 偏移与页对齐 | 域: 分区表与启动布局 | 焦点: MBR 引导区（按 nRF5340 Product Specification）
 # 复现向量: off=0x070000 len=0x4000 crc=0x1149 tag=69E39A
 dtc -I dtb -O dts build/zephyr/zephyr.dts
 arm-none-eabi-size build/zephyr/zephyr.elf
 nrfjprog --readcode flash_dump.hex
 dtc -I dtb -O dts build/zephyr/zephyr.dts
-echo 'verify R07-004 69E39A done'
+echo 'verify  69E39A done'
 ```
 
 ## 存储核对卡与快照
@@ -130,23 +128,23 @@ echo 'verify R07-004 69E39A done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | Nordic Thingy:53 | 按 nRF5340 Product Specification v1.8 核对 |
-| 主题焦点 | 分区表与启动布局：MBR/Bootloader 偏移与页对齐 | 页编号 R07-004-nrf53-pinout-partition |
+| 主题焦点 | 分区表与启动布局：MBR/Bootloader 偏移与页对齐 | 页编号 |
 | 关键寄存器/接口 | Settings/NVS 与数据页布局 | 读回 Flash 起始 0x00000000 |
 | 关键 API/命令 | nrfutil settings generate | 对应命令 nrfjprog --readcode flash_dump.hex |
-| 错误码/边界 | Zephyr 分区标签与 DTS 不匹配 | 复核 应用超出 Flash 末尾（region FLASH overflowed） |
-| 来源版本 | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验日期 2026-12-17（R07-004-nrf53-pinout-partition） |
+| 错误码/边界 | Zephyr 分区标签与 DTS 不匹配 | 复核应用超出 Flash 末尾（region FLASH overflowed） |
+| 来源版本 | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 4 KB 页擦除（NVMC ERASEPAGE） | R07-004 快照 1｜R07-004-nrf53-pinout-partition |
-| EEPROM/NVS 配置存储 | 外置 AT24C/FRAM 可选 | R07-004 快照 2｜R07-004-nrf53-pinout-partition |
-| OTA/DFU/IAP 固件升级 | OTA/DFU：MCUboot dual-slot（应用核）+ 网络核镜像 DFU | R07-004 快照 3｜R07-004-nrf53-pinout-partition |
-| 分区表与启动布局 | 分区表布局：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述 | R07-004 快照 4｜R07-004-nrf53-pinout-partition |
-| 文件系统与掉电一致性 | 文件系统：Zephyr LittleFS/FATFS on 外置 QSPI（nRF5340-DK 板载 MX25R64） | R07-004 快照 5｜R07-004-nrf53-pinout-partition |
+| Flash 读写与擦除 | 4 KB 页擦除（NVMC ERASEPAGE） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 外置 AT24C/FRAM 可选 | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | OTA/DFU：MCUboot dual-slot（应用核）+ 网络核镜像 DFU | 快照 3｜ |
+| 分区表与启动布局 | 分区表布局：MBR + 应用核 MCUboot/slot0/slot1 + 网络核镜像 + settings/storage 分区，Zephyr DTS fixed-partitions 描述 | 快照 4｜ |
+| 文件系统与掉电一致性 | 文件系统：Zephyr LittleFS/FATFS on 外置 QSPI（nRF5340-DK 板载 MX25R64） | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x070000 / 0x4000 | 扇区对齐 0x1000（R07-004-nrf53-pinout-partition） | 复现标签 69E39A-A |
+| Flash 偏移/长度 | 0x070000 / 0x4000 | 扇区对齐 0x1000 | 复现标签 69E39A-A |
 | Flash 校验向量 | CRC16 0x1149 | 模式字 0xF7AC2AD7 | 复现标签 69E39A-B |
 | EEPROM/配置地址 | 0x7402 | 写周期/重试 15 ms | 复现标签 69E39A-C |
 | OTA/槽位参数 | 重试上限 3 次 | 超时 876 ms | 复现标签 69E39A-D |
@@ -154,11 +152,11 @@ echo 'verify R07-004 69E39A done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 9eff0a6610649d90f5325b72096d783f2729d9ee5a822ce9eeec666fef7ead21 | 校验 R07-004-nrf53-pinout-partition 的页面指纹与 R07-004 记录 |
-| 向量指纹 | e1589cb39a87ce59d55a879c13d5eb91ebc764b1f29d4ef80bec98f853a173f9 | 校验 R07-004-nrf53-pinout-partition 的向量指纹与 R07-004 记录 |
-| 参数指纹 | cb706f909cec63c3afc9452bd1a886fc4095926d7d75d2e9bc79fe511d9d4593 | 校验 R07-004-nrf53-pinout-partition 的参数指纹与 R07-004 记录 |
-| 命令指纹 | e5e57eded40f456ab8205d4d0e6de1666beced272863064095d80c8e18bd1251 | 校验 R07-004-nrf53-pinout-partition 的命令指纹与 R07-004 记录 |
-| 来源指纹 | c227c8a91976c66346b7bec6a927732aba39ca9cba5b4c279dab2bda72c14385 | 校验 R07-004-nrf53-pinout-partition 的来源指纹与 R07-004 记录 |
+| 页面指纹 | 9eff0a6610649d90f5325b72096d783f2729d9ee5a822ce9eeec666fef7ead21 | 校验的页面指纹与记录 |
+| 向量指纹 | e1589cb39a87ce59d55a879c13d5eb91ebc764b1f29d4ef80bec98f853a173f9 | 校验的向量指纹与记录 |
+| 参数指纹 | cb706f909cec63c3afc9452bd1a886fc4095926d7d75d2e9bc79fe511d9d4593 | 校验的参数指纹与记录 |
+| 命令指纹 | e5e57eded40f456ab8205d4d0e6de1666beced272863064095d80c8e18bd1251 | 校验的命令指纹与记录 |
+| 来源指纹 | c227c8a91976c66346b7bec6a927732aba39ca9cba5b4c279dab2bda72c14385 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -167,7 +165,7 @@ echo 'verify R07-004 69E39A done'
 - nRF5340-DK 原理图与 nrfx QSPI/NVMC 驱动文档
 - nrfutil / nrfjprog 命令文档（2026-12 核验）
 
-- 口径说明（R07-004-nrf53-pinout-partition）：适用 Nordic Thingy:53，主题「MBR/Bootloader 偏移与页对齐」，域 分区表与启动布局 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Nordic Thingy:53，主题「MBR/Bootloader 偏移与页对齐」，域分区表与启动布局与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -176,5 +174,9 @@ echo 'verify R07-004 69E39A done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-005（同系列同表型）](./r07-nrf53-pinout-005.md)
-- [上一轮同类速查表 R06](./r06-nrf53-pinout-004.md)
+- [相关速查表：（同系列同表型）](./r07-nrf53-pinout-005.md)
+- [上一轮同类速查表](./r06-nrf53-pinout-004.md)
+
+---
+
+**上一篇**：[nRF5340 引脚映射速查表：A/B 双分区 OTA（nRF5340 Dongle](./r07-nrf53-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 引脚映射速查表：LittleFS 挂载与恢复（nRF5340 SoC（QKAA）](./r07-nrf53-pinout-005.md)

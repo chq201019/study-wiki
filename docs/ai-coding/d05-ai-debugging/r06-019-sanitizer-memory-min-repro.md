@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据"
-description: "内存与 UB Sanitizer · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "sanitizer-memory", "min-repro"]
+description: "内存与 UB Sanitizer · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "sanitizer-memory", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据
 
-口径 kpna60：偏移 0xB707；校验 0x52A8；功率 498 mW；样本 93 组。 验收 kpna60：重试 2 次、掩码 0xC582、偏移 0xE236、校验 0xE367、电流 37 mA；主题 内存与 UB Sanitizer · 最小复现已观测证据。 配置 kpna60：超时 58 ms、频率 784 kHz、温度 17 °C、电流 469 mA。
+口径 kpna60：偏移 0xB707；校验 0x52A8；功率 498 mW；样本 93 组。验收 kpna60：重试 2 次、掩码 0xC582、偏移 0xE236、校验 0xE367、电流 37 mA；主题内存与 UB Sanitizer · 最小复现已观测证据。配置 kpna60：超时 58 ms、频率 784 kHz、温度 17 °C、电流 469 mA。
 
 ## 适用范围与核验口径（zsiuwl）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 kpna60：温度 68 °C，重试 4 轮，偏移 0xE236，阈值 82 %，掩码 0x5229，电压 1.9 V。 核对 kpna60：时钟 42 MHz，样本 59 份，温度 27 °C，掩码 0xDF76。 核对 kpna60：重试 8 次，时钟 126 MHz，总线 PWM，样本 110 条。
+对照 kpna60：温度 68 °C，重试 4 轮，偏移 0xE236，阈值 82 %，掩码 0x5229，电压 1.9 V。核对 kpna60：时钟 42 MHz，样本 59 份，温度 27 °C，掩码 0xDF76。核对 kpna60：重试 8 次，时钟 126 MHz，总线 PWM，样本 110 条。
 
 ## 核心要点（8 条）（zsiuwl）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-019） |
 | `pytest -q -k sanitizer_memory_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-019） |
 
-示例 kpna60：电压 3.5 V，阈值 91 %，温度 53 °C，接口 CAN，总线 PWM。 对照 kpna60：偏移 0xB707，总线 I2C，超时 153 ms，接口 DMA，温度 70 °C。 验收 kpna60：掩码 0xDA3A；超时 237 ms；偏移 0xE236；电流 124 mA；频率 734 kHz；总线 CAN。
+示例 kpna60：电压 3.5 V，阈值 91 %，温度 53 °C，接口 CAN，总线 PWM。对照 kpna60：偏移 0xB707，总线 I2C，超时 153 ms，接口 DMA，温度 70 °C。验收 kpna60：掩码 0xDA3A；超时 237 ms；偏移 0xE236；电流 124 mA；频率 734 kHz；总线 CAN。
 
 ```python
 # 主题：内存与 UB Sanitizer · 最小复现已观测证据（D05-new-019）
@@ -85,7 +84,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer ·） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 15 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090FA / 88 MHz / 260 ms / 3.2 V / 70% / 314 KB / R06-D05 / E0880 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090FA / 88 MHz / 260 ms / 3.2 V / 70% / 314 KB / E0880 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zsiuwl）
 
-口径 kpna60：时钟 39 MHz；超时 436 ms；校验 0x2484；电压 2.3 V；接口 PWM；掩码 0x2752。 对照 kpna60：步长 20 KB、偏移 0x5C8F、校验 0x2484、样本 37 组、掩码 0x5229。 验收 kpna60：校验 0x2F9B，阈值 76 %，温度 39 °C，样本 106 条，频率 528 kHz；命令 pytest -q -x --tb=short。
+口径 kpna60：时钟 39 MHz；超时 436 ms；校验 0x2484；电压 2.3 V；接口 PWM；掩码 0x2752。对照 kpna60：步长 20 KB、偏移 0x5C8F、校验 0x2484、样本 37 组、掩码 0x5229。验收 kpna60：校验 0x2F9B，阈值 76 %，温度 39 °C，样本 106 条，频率 528 kHz；命令 pytest -q -x --tb=short。
 
-示例 kpna60：超时 441 ms；步长 59 B；偏移 0xE236；功率 746 mW；样本 36 组。 样例 kpna60：电流 111 mA，电压 2.8 V，样本 110 组，频率 712 kHz，总线 GPIO，功率 711 mW。 对照 kpna60：步长 39 B、温度 58 °C、频率 602 kHz、接口 PWM、样本 51 组、超时 185 ms。
+示例 kpna60：超时 441 ms；步长 59 B；偏移 0xE236；功率 746 mW；样本 36 组。样例 kpna60：电流 111 mA，电压 2.8 V，样本 110 组，频率 712 kHz，总线 GPIO，功率 711 mW。对照 kpna60：步长 39 B、温度 58 °C、频率 602 kHz、接口 PWM、样本 51 组、超时 185 ms。
 
-基线 kpna60：时钟 187 MHz，电流 113 mA，偏移 0xE236，超时 328 ms，样本 108 组。 跟踪 kpna60：时钟 129 MHz、频率 778 kHz、步长 47 B、功率 136 mW、超时 521 ms、样本 24 组。 核对 kpna60：掩码 0xDA3A；接口 SPI；电流 348 mA；功率 496 mW；电压 3.5 V。 口径 kpna60：步长 63 B，样本 110 条，重试 4 次，频率 735 kHz，电流 900 mA。 核对 kpna60：电压 3.3 V，温度 41 °C，样本 61 条，重试 7 轮，总线 I2C，频率 224 kHz。
+基线 kpna60：时钟 187 MHz，电流 113 mA，偏移 0xE236，超时 328 ms，样本 108 组。跟踪 kpna60：时钟 129 MHz、频率 778 kHz、步长 47 B、功率 136 mW、超时 521 ms、样本 24 组。核对 kpna60：掩码 0xDA3A；接口 SPI；电流 348 mA；功率 496 mW；电压 3.5 V。口径 kpna60：步长 63 B，样本 110 条，重试 4 次，频率 735 kHz，电流 900 mA。核对 kpna60：电压 3.3 V，温度 41 °C，样本 61 条，重试 7 轮，总线 I2C，频率 224 kHz。
 
 ## 关联阅读（zsiuwl）
 
-- R06 配套深化页：[r06-deepen-019-sanitizer-memory-min-repro.md](r06-deepen-019-sanitizer-memory-min-repro.md)
-- 同模块 R06 关联页（D05-new-015）：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
+- 配套深化页：[r06-deepen-019-sanitizer-memory-min-repro.md](r06-deepen-019-sanitizer-memory-min-repro.md)
+- 同模块关联页（D05-new-015）：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zsiuwl）
 
-配置 kpna60：总线 UART；重试 6 次；温度 81 °C；掩码 0xDF76；频率 643 kHz。 记录 kpna60：温度 48 °C，频率 399 kHz，阈值 92 %，步长 58 B，掩码 0x5229，时钟 220 MHz。 基线 kpna60：样本 86 条；校验 0x52A8；电压 3.3 V；总线 CAN；掩码 0x5229。 记录 kpna60：电压 2.4 V，时钟 164 MHz，重试 2 轮，接口 I2C，掩码 0x5229，总线 SPI。 提醒 kpna60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 kpna60：记录 D05-new-019 的主题为「内存与 UB Sanitizer · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+配置 kpna60：总线 UART；重试 6 次；温度 81 °C；掩码 0xDF76；频率 643 kHz。记录 kpna60：温度 48 °C，频率 399 kHz，阈值 92 %，步长 58 B，掩码 0x5229，时钟 220 MHz。基线 kpna60：样本 86 条；校验 0x52A8；电压 3.3 V；总线 CAN；掩码 0x5229。记录 kpna60：电压 2.4 V，时钟 164 MHz，重试 2 轮，接口 I2C，掩码 0x5229，总线 SPI。提醒 kpna60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 最小复现已观测证据」记录不符以官方最新页面为准。核对 kpna60：记录 D05-new-019 的主题为「内存与 UB Sanitizer · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：Flaky 复现的调试上下文打包与修复验证](./r06-018-flaky-repro-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位](./r06-020-sanitizer-memory-hypothesis-bisect.md)

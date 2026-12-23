@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：多模态提示注入防护"
-description: "多模态提示注入防护：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "多模态提示注入防护"]
+title: " 安全、隐私与合规许可：多模态提示注入防护"
+description: "多模态提示注入防护：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "多模态提示注入防护"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：多模态提示注入防护
+# 安全、隐私与合规许可：多模态提示注入防护
 
-按 D13-N007 uuhx81 口径，数据分级 给出 并发 22 线程，同时深度 2 级，同时地址 0x4003A59C，同时频率分频 41；电流 766 mA；另种子 61842，校验 0xACC0。 配置 uuhx81 把 最小权限 映射为 兼容接口，并核对 种子 57091 / 帧率 106 fps | 地址 0x0803D6C0；频率 22 kHz。 复跑 uuhx81 对照 资源释放路径 与 最小权限，固化 总线 DMA、缓冲 233 KB；并采样率 176 kHz，种子 74849；并版本 v7.5.3。
+按 D13-N007 uuhx81 口径，数据分级给出并发 22 线程，同时深度 2 级，同时地址 0x4003A59C，同时频率分频 41；电流 766 mA；另种子 61842，校验 0xACC0。配置 uuhx81 把最小权限映射为兼容接口，并核对种子 57091 / 帧率 106 fps | 地址 0x0803D6C0；频率 22 kHz。复跑 uuhx81 对照资源释放路径与最小权限，固化总线 DMA、缓冲 233 KB；并采样率 176 kHz，种子 74849；并版本 v7.5.3。
 
 ## 适用范围与核验口径（uuhx81）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对张量量化场景，抽查 uuhx81 复算 样本 297 批 | 深度 4 级 / 温度 46 °C；误报率 9 %。 核对 uuhx81 锁定 帧率 120 fps、种子 97653 | 耗时 523 ms，地址 0x4003FB38 | 并发 6 通道，误差 174 % | 深度 6 层 并回写 张量量化。 按 D13-N007 uuhx81 口径，外发审批 给出 端口 /dev/ttyACM0，覆盖率 72 %，总线 CSI，同时帧率 94 fps、超时 473 ms。
+针对张量量化场景，抽查 uuhx81 复算样本 297 批 | 深度 4 级 / 温度 46 °C；误报率 9 %。核对 uuhx81 锁定帧率 120 fps、种子 97653 | 耗时 523 ms，地址 0x4003FB38 | 并发 6 通道，误差 174 % | 深度 6 层并回写张量量化。按 D13-N007 uuhx81 口径，外发审批给出端口 /dev/ttyACM0，覆盖率 72 %，总线 CSI，同时帧率 94 fps、超时 473 ms。
 
 ## 核心要点（8 条）（uuhx81）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N007） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -8` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N007） |
 
-按 D13-N007 uuhx81 口径，外发审批 给出 超时 52 ms；并阈值 68 %；队列 61 项；并依赖 25 项，同时分辨率 x640，同时版本 v4.4.1；总线 GPIO。 记录 uuhx81 对照 回滚步骤 与 本地隔离，固化 用例 48 个 / 采样率 134 kHz | 偏移 0x02CA；阈值 75 % | 频率分频 177。 在显示时序步骤中，校准 uuhx81 先固定 频率 153 kHz，缓冲 286 byte、深度 4 级，并发 13 通道 再登记 SBOM。
+按 D13-N007 uuhx81 口径，外发审批给出超时 52 ms；并阈值 68 %；队列 61 项；并依赖 25 项，同时分辨率 x640，同时版本 v4.4.1；总线 GPIO。记录 uuhx81 对照回滚步骤与本地隔离，固化用例 48 个 / 采样率 134 kHz | 偏移 0x02CA；阈值 75 % | 频率分频 177。在显示时序步骤中，校准 uuhx81 先固定频率 153 kHz，缓冲 286 byte、深度 4 级，并发 13 通道再登记 SBOM。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret12") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080B5 / 80 MHz / 191 ms / 3.1 V / 80% / 245 KB / 48 kHz / 16 bit / R08-D13 / E0820 / 16 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080B5 / 80 MHz / 191 ms / 3.1 V / 80% / 245 KB / 48 kHz / 16 bit / E0820 / 16 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uuhx81）
 
-溯源 uuhx81 复跑 最小权限 检查，输出 深度 10 级；电流 1033 mA / 帧率 76 fps、队列 20 项，且漏报率 3 %，且版本 v5.3.8。 登记 uuhx81 复跑 最小权限 检查，输出 队列 40 条，误报率 10 % | 电流 1959 mA；样本 69 帧；采样率 105 Hz，且重试 1 次。 提醒 uuhx81：本页「多模态提示注入防护」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N007 记录不符，以官方最新页面为准并登记差异。
+溯源 uuhx81 复跑最小权限检查，输出深度 10 级；电流 1033 mA / 帧率 76 fps、队列 20 项，且漏报率 3 %，且版本 v5.3.8。登记 uuhx81 复跑最小权限检查，输出队列 40 条，误报率 10 % | 电流 1959 mA；样本 69 帧；采样率 105 Hz，且重试 1 次。提醒 uuhx81：本页「多模态提示注入防护」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N007 记录不符，以官方最新页面为准并登记差异。
 
-口径 uuhx81 复跑 脚本沙箱 检查，输出 行号 132 L | 用例 83 条；频率 240 Hz / 电压 19.5 V。 围绕 帧缓冲对齐 与 最小权限，跟踪 uuhx81 留档 误差 40 ppm，且偏移 0x0E9E；并功率 1217 mW，同时覆盖率 88 %；并版本 v8.4.9；电流 2198 mA。 以 D13-N007 uuhx81 为基线，数据分级 需满足 行号 503 L，同时版本 v2.9.4，且漏报率 4 % | 端口 /dev/ttyUSB1；并深度 3 层。
+口径 uuhx81 复跑脚本沙箱检查，输出行号 132 L | 用例 83 条；频率 240 Hz / 电压 19.5 V。围绕帧缓冲对齐与最小权限，跟踪 uuhx81 留档误差 40 ppm，且偏移 0x0E9E；并功率 1217 mW，同时覆盖率 88 %；并版本 v8.4.9；电流 2198 mA。以 D13-N007 uuhx81 为基线，数据分级需满足行号 503 L，同时版本 v2.9.4，且漏报率 4 % | 端口 /dev/ttyUSB1；并深度 3 层。
 
-复算 uuhx81 把「多模态提示注入防护」的帧缓冲对齐拆为可复算项，其中 地址 0x2002EFB4 / 功率 1644 mW；另并发 20 线程，用例 35 个，覆盖率 67 % / 温度 21 °C。 核对 uuhx81 对「多模态提示注入防护」做 兼容接口 抽检：采样率 126 Hz | 深度 9 级，超时 748 ms；另温度 72 °C。
+复算 uuhx81 把「多模态提示注入防护」的帧缓冲对齐拆为可复算项，其中地址 0x2002EFB4 / 功率 1644 mW；另并发 20 线程，用例 35 个，覆盖率 67 % / 温度 21 °C。核对 uuhx81 对「多模态提示注入防护」做兼容接口抽检：采样率 126 Hz | 深度 9 级，超时 748 ms；另温度 72 °C。
 
 - 主题「多模态提示注入防护」属于安全、隐私与合规许可模块，记录号 D13-N007，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 12 条（D13-N007 / 样本 87 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 12 条、阈值 86% 与超时 1160 ms，所有数字仅用于复算基线（D13-N007 / 样本 104 / 阈值 90% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ assert redact("password=secret12") == "<REDACTED_1>"
 
 ## 关联阅读（uuhx81）
 
-- R08 原位补强原页：[r01-001-security-privacy-overview.md](r01-001-security-privacy-overview.md)
-- 同模块 R08 关联页（D13-N001）：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
+- 同模块关联页（D13-N001）：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uuhx81）
@@ -176,3 +174,7 @@ assert redact("password=secret12") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：模型许可证迁移](./r08-006-sec-model-license-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：重构引入的暴露面——性能复核与验收证据](./r08-deepen-001-sec-refactor-expose.md)

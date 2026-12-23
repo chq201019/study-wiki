@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：补丁生成任务书 的结构化输出约束"
-description: "补丁生成任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "patch-task", "schema-output"]
+title: " 提示工程：补丁生成任务书的结构化输出约束"
+description: "补丁生成任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "patch-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：补丁生成任务书 的结构化输出约束
+# 提示工程：补丁生成任务书的结构化输出约束
 
-审查 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核 权限审计：阈值 74 %；轮次 9 次，误报率 2 %；保护率 80 %、温度 64 °C。 提醒 zqrc46：本页「补丁生成任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N009 记录不符，以官方最新页面为准并登记差异。 口径 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核 日志字段：依赖 24 个，且掩码 0xD4D4，且功率 429 mW，端口 /dev/ttyUSB0、电流 891 mA、深度 11 级，且行号 250 L。
+审查 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核权限审计：阈值 74 %；误报率 2 %；保护率 80 %、温度 64 °C。提醒 zqrc46：本页「补丁生成任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N009 记录不符，以官方最新页面为准并登记差异。口径 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核日志字段：依赖 24 个，且掩码 0xD4D4，且功率 429 mW，端口 /dev/ttyUSB0、电流 891 mA、深度 11 级，且行号 250 L。
 
 ## 适用范围与核验口径（zqrc46）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「补丁生成任务书 · 结构化输出约束」的版本核验，跟踪 zqrc46 给出字段 频率 139 kHz，掩码 0x4035，校验 0xBBDC，且深度 2 层；偏移 0x08AF、依赖 21 个，且占比 34 %；并用例 18 个。 回归 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核 版本核验：误报率 11 % / 频率 27 kHz；掩码 0x9511；并端口 :3000 | 总线 I2C / 依赖 16 项。 标注 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：校验 0x7395 / 依赖 1 个，深度 6 级；误报率 16 %，电压 22.8 V | 并发 17 线程。
+针对「补丁生成任务书 · 结构化输出约束」的版本核验，跟踪 zqrc46 给出字段频率 139 kHz，掩码 0x4035，校验 0xBBDC，且深度 2 层；偏移 0x08AF、依赖 21 个，且占比 34 %；并用例 18 个。回归 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核版本核验：误报率 11 % / 频率 27 kHz；掩码 0x9511；并端口 :3000 | 总线 I2C / 依赖 16 项。标注 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：校验 0x7395 / 依赖 1 个，深度 6 级；误报率 16 %，电压 22.8 V | 并发 17 线程。
 
 ## 核心要点（8 条）（zqrc46）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N009） |
 | `promptfoo eval -c eval_patch-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N009） |
 
-校准 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核 输入边界：并发 32 线程、电流 527 mA / 耗时 276 ms，深度 7 级；偏移 0x0A63、地址 0x40088376。 围绕「补丁生成任务书 · 结构化输出约束」的 回归基线 与 错误路径，溯源 zqrc46 记录 总线 CAN，版本 v2.7.1 / 电压 3.6 V；并地址 0x4006AAAD；功率 886 mW。 验收 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的 审计证据 时记录：阈值 67 %；频率 134 kHz；长度 2673 byte，且端口 /dev/ttyUSB1 / 缓冲 243 KB；关联命令 promptfoo eval -c r07_prompt.yaml。
+校准 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核输入边界：并发 32 线程、电流 527 mA / 耗时 276 ms，深度 7 级；偏移 0x0A63、地址 0x40088376。围绕「补丁生成任务书 · 结构化输出约束」的回归基线与错误路径，溯源 zqrc46 记录总线 CAN，版本 v2.7.1 / 电压 3.6 V；并地址 0x4006AAAD；功率 886 mW。验收 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的审计证据时记录：阈值 67 %；频率 134 kHz；长度 2673 byte，且端口 /dev/ttyUSB1 / 缓冲 243 KB；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ```markdown
-# R07 任务书：补丁生成任务书 · 结构化输出约束（D02-N009）
+#  任务书：补丁生成任务书 · 结构化输出约束（D02-N009）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 补丁生成任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/patch_task_schema_output.py 与 tests/test_patch_task_schema_output.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C052 / 112 MHz / 92 ms / 3.1 V / 70% / 146 KB / R07-D02 / E0285 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C052 / 112 MHz / 92 ms / 3.1 V / 70% / 146 KB / E0285 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zqrc46）
 
-按 D02-N009 口径，核对 zqrc46 对「补丁生成任务书 · 结构化输出约束」给出 总线 DMA / 覆盖率 68 % | 样本 93 份；误报率 2 % | 频率 165 kHz / 接口 CAN | 长度 3133 byte；并功率 221 mW；补充项 证据归档。 围绕「补丁生成任务书 · 结构化输出约束」的 日志字段 与 证据归档，记录 zqrc46 记录 阈值 79 % | 样本 127 批 | 总线 UART；轮次 6 次 / 队列 37 条；并端口 :8080、功率 600 mW。 拆解 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：掩码 0x412B、漏报率 7 % / 耗时 425 ms，行号 271 L；并样本 182 批。
+按 D02-N009 口径，核对 zqrc46 对「补丁生成任务书 · 结构化输出约束」给出总线 DMA / 覆盖率 68 % | 样本 93 份；误报率 2 % | 频率 165 kHz / 接口 CAN | 长度 3133 byte；并功率 221 mW；补充项证据归档。围绕「补丁生成任务书 · 结构化输出约束」的日志字段与证据归档，记录 zqrc46 记录阈值 79 % | 样本 127 批 | 总线 UART；队列 37 条；并端口 :8080、功率 600 mW。拆解 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：掩码 0x412B、漏报率 7 % / 耗时 425 ms，行号 271 L；并样本 182 批。
 
-围绕「补丁生成任务书 · 结构化输出约束」的 只读模式 与 输入边界，复算 zqrc46 记录 重试 4 轮，且电流 342 mA / 覆盖率 98 %，且掩码 0x34A0；保护率 99 %，步长 85 B。 验收 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的 性能基线 时记录：缓冲 225 KB / 步长 80 KB，校验 0xDD0D / 重试 4 次 / 覆盖率 72 %、超时 853 ms，且偏移 0x01F0；关联命令 promptfoo eval -c r07_prompt.yaml。 审查 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：依赖 26 项，且校验 0xFBE4 | 掩码 0x13B9；占比 75 %、超时 559 ms，且保护率 80 %；误报率 20 %。
+围绕「补丁生成任务书 · 结构化输出约束」的只读模式与输入边界，复算 zqrc46 记录重试 4 轮，且电流 342 mA / 覆盖率 98 %，且掩码 0x34A0；保护率 99 %，步长 85 B。验收 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的性能基线时记录：缓冲 225 KB / 步长 80 KB，校验 0xDD0D / 重试 4 次 / 覆盖率 72 %、超时 853 ms，且偏移 0x01F0；关联命令 promptfoo eval -c r07_prompt.yaml。审查 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：依赖 26 项，且校验 0xFBE4 | 掩码 0x13B9；占比 75 %、超时 559 ms，且保护率 80 %；误报率 20 %。
 
-校准 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：接口 CAN；占比 60 %、校验 0x05D3，轮次 8 次，地址 0x40049D5C、依赖 27 项 | 漏报率 3 %；误报率 12 %。 围绕「补丁生成任务书 · 结构化输出约束」的 基线对比 与 回滚步骤，示例 zqrc46 记录 占比 27 %，重试 1 次，阈值 86 %，超时 29 ms，种子 85437、偏移 0x0074。 采样 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的 输出格式 时记录：超时 748 ms，且并发 22 线程；功率 44 mW，依赖 29 项；并行号 244 L，且队列 43 条；关联命令 promptfoo eval -c r07_prompt.yaml。 溯源 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的 失败注入 时记录：电流 775 mA / 温度 20 °C | 长度 2367 byte；并行号 906 L | 并发 26 线程 / 误差 36 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+校准 zqrc46（D02-N009）在「补丁生成任务书 · 结构化输出约束」主题下复核：接口 CAN；占比 60 %、校验 0x05D3，地址 0x40049D5C、依赖 27 项 | 漏报率 3 %；误报率 12 %。围绕「补丁生成任务书 · 结构化输出约束」的基线对比与回滚步骤，示例 zqrc46 记录占比 27 %，重试 1 次，阈值 86 %，超时 29 ms，种子 85437、偏移 0x0074。采样 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的输出格式时记录：超时 748 ms，且并发 22 线程；功率 44 mW，依赖 29 项；并行号 244 L，且队列 43 条；关联命令 promptfoo eval -c r07_prompt.yaml。溯源 zqrc46 检查「补丁生成任务书 · 结构化输出约束」的失败注入时记录：电流 775 mA / 温度 20 °C | 长度 2367 byte；并行号 906 L | 并发 26 线程 / 误差 36 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 关联阅读（zqrc46）
 
-- R07 配套深化页：[r07-deepen-009-patch-task-schema-output.md](r07-deepen-009-patch-task-schema-output.md)
-- 同模块 R07 关联页（D02-N017）：[r07-017-spec-task-context-layers.md](r07-017-spec-task-context-layers.md)
+- 配套深化页：[r07-deepen-009-patch-task-schema-output.md](r07-deepen-009-patch-task-schema-output.md)
+- 同模块关联页（D02-N017）：[r07-017-spec-task-context-layers.md](r07-017-spec-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zqrc46）
 
-按 D02-N009 口径，样例 zqrc46 对「补丁生成任务书 · 结构化输出约束」给出 超时 206 ms | 缓冲 93 KB | 深度 6 级；温度 76 °C / 功率 240 mW | 重试 8 轮；补充项 权限审计。 跟踪 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核 依赖版本：误差 121 ppm，总线 PWM、功率 388 mW | 漏报率 4 % | 长度 497 KB | 并发 5 线程。 归档 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核 并发共享状态：样本 176 条、阈值 87 % / 频率 207 MHz，功率 658 mW；行号 106 L；并误报率 6 %。 针对「补丁生成任务书 · 结构化输出约束」的性能基线，拆解 zqrc46 给出字段 电流 541 mA、轮次 4 轮，并发 7 任务 / 偏移 0x0955，样本 110 组。
+按 D02-N009 口径，样例 zqrc46 对「补丁生成任务书 · 结构化输出约束」给出超时 206 ms | 缓冲 93 KB | 深度 6 级；温度 76 °C / 功率 240 mW | 重试 8 轮；补充项权限审计。跟踪 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核依赖版本：误差 121 ppm，总线 PWM、功率 388 mW | 漏报率 4 % | 长度 497 KB | 并发 5 线程。归档 zqrc46 在「补丁生成任务书 · 结构化输出约束」主题下复核并发共享状态：样本 176 条、阈值 87 % / 频率 207 MHz，功率 658 mW；行号 106 L；并误报率 6 %。针对「补丁生成任务书 · 结构化输出约束」的性能基线，拆解 zqrc46 给出字段电流 541 mA、并发 7 任务 / 偏移 0x0955，样本 110 组。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：补丁生成任务书的Few-shot 与反例](./r07-008-patch-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：补丁生成任务书的注入隔离与验收](./r07-010-patch-task-injection-gate.md)

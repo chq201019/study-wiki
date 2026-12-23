@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：边界与等价类测试的采样率上下界"
-description: "边界与等价类测试：采样率上下界：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "boundary", "sample-rate-limit"]
+title: " 测试：边界与等价类测试的采样率上下界"
+description: "边界与等价类测试：采样率上下界：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "sample-rate-limit"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / Ceedling"
@@ -17,9 +16,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：边界与等价类测试的采样率上下界
+# 测试：边界与等价类测试的采样率上下界
 
-复核 D06-N017 的条目时，yfnv23 与 失败复现 交叉验证 帧率 103 fps，同时线程 MJPEG、掩码 0xEAC1；并种子 27991；步长 1752 byte / 版本 v6.1.4。 归档 yfnv23 复跑 flaky 隔离 检查，输出 缓冲 464 byte，同时样本 631 帧；漏报率 6 %；另频率分频 199。 登记 yfnv23 将 资源释放路径、变异杀死率 与 误差 151 %，且线程 RGB565；版本 v7.6.4；另功率 489 mW，同时种子 58269 并列比对。
+复核 D06-N017 的条目时，yfnv23 与失败复现交叉验证帧率 103 fps，同时线程 MJPEG、掩码 0xEAC1；并种子 27991；步长 1752 byte / 版本 v6.1.4。归档 yfnv23 复跑 flaky 隔离检查，输出缓冲 464 byte，同时样本 631 帧；漏报率 6 %；另频率分频 199。登记 yfnv23 将资源释放路径、变异杀死率与误差 151 %，且线程 RGB565；版本 v7.6.4；另功率 489 mW，同时种子 58269 并列比对。
 
 ## 适用范围与核验口径（yfnv23）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 yfnv23 提示：「边界与等价类测试：采样率上下界」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N017）。 对照 yfnv23 对「边界与等价类测试：采样率上下界」做 权限范围 抽检：线程 YUYV，队列 42 条，芯片 MSP430F5529，且温度 60 °C。 标注 yfnv23 记录 权限范围 结果：深度 8 层，且校验 0x1653 / 电流 1037 mA，同时频率分频 145，样本 548 批，同时端口 /dev/ttyACM0，线程 YUYV。
+口径 yfnv23 提示：「边界与等价类测试：采样率上下界」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N017）。对照 yfnv23 对「边界与等价类测试：采样率上下界」做权限范围抽检：线程 YUYV，队列 42 条，芯片 MSP430F5529，且温度 60 °C。标注 yfnv23 记录权限范围结果：深度 8 层，且校验 0x1653 / 电流 1037 mA，同时频率分频 145，样本 548 批，同时端口 /dev/ttyACM0，线程 YUYV。
 
 ## 核心要点（8 条）（yfnv23）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k sample_rate_limit` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N017） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N017） |
 
-校准 yfnv23 锁定 线程 S16_LE | 温度 44 °C；阈值 84 %，版本 v4.0.7；地址 0x1FFF75B0，且分辨率 x480 并回写 性能基线。 归档 yfnv23 对「边界与等价类测试：采样率上下界」做 测试断言 抽检：缓冲 11 KB，样本 693 份；温度 17 °C，依赖 16 个；并频率 99 MHz，同时线程 MJPEG；另版本 v9.4.5。 核对 D06-N017 yfnv23 的 帧缓冲对齐 结论：用例 39 条；校验 0x8976；队列 18 项、功率 795 mW。
+校准 yfnv23 锁定线程 S16_LE | 温度 44 °C；阈值 84 %，版本 v4.0.7；地址 0x1FFF75B0，且分辨率 x480 并回写性能基线。归档 yfnv23 对「边界与等价类测试：采样率上下界」做测试断言抽检：缓冲 11 KB，样本 693 份；温度 17 °C，依赖 16 个；并频率 99 MHz，同时线程 MJPEG；另版本 v9.4.5。核对 D06-N017 yfnv23 的帧缓冲对齐结论：用例 39 条；校验 0x8976；队列 18 项、功率 795 mW。
 
 ```python
 # 采样率上下界 边界值参数化（D06-N017）
@@ -70,7 +69,7 @@ def test_sample_rate_limit_37_boundary(value, valid):
 
 ```bash
 #!/usr/bin/env bash
-# R08 边界用例收集与执行（D06-N017）
+#  边界用例收集与执行（D06-N017）
 set -euo pipefail
 pytest --collect-only -q -k sample_rate_limit | tail -n 3
 pytest -q -k sample_rate_limit --maxfail=1
@@ -91,7 +90,7 @@ pytest -q -k sample_rate_limit -o junit_family=xunit2 --junitxml=reports/boundar
 
 ## 可核验事实清单（10 条）（yfnv23）
 
-- **事实 1：** 记录 D06-N017：采样率上下界 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-sample-rate-limit.xml`（0x0FF7 / 0x4003F9E0 / 202 ms / 2.2 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 205 MHz / 68 mA / 217 mW / 63 ppm / 17 °C / 31 bit / 205 byte / 194 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N017）
+- **事实 1：** 记录 D06-N017：采样率上下界使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-sample-rate-limit.xml`（0x0FF7 / 0x4003F9E0 / 202 ms / 2.2 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 205 MHz / 68 mA / 217 mW / 63 ppm / 17 °C / 31 bit / 205 byte / 194 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N017）
 - **事实 2：** 测试断言：boundary；针对「采样率上下界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0080 / 0x40017218 / 215 ms / 2.3 V / UART / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 206 MHz / 71 mA / 224 mW / 64 ppm / 22 °C / 32 bit / 206 byte / 195 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N017）
 - **事实 3：** 失败模式：boundary 场景下只断言非空或未覆盖边界（0x0A0E / 0x4000F944 / 228 ms / 2.4 V / CSI / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 207 MHz / 74 mA / 231 mW / 65 ppm / 27 °C / 3 bit / 207 byte / 196 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N017）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x04AC / 0x40028534 / 241 ms / 2.5 V / SDIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 8 MHz / 77 mA / 238 mW / 66 ppm / 32 °C / 4 bit / 208 byte / 197 Hz / 96 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N017）
@@ -139,22 +138,22 @@ pytest -q -k sample_rate_limit -o junit_family=xunit2 --junitxml=reports/boundar
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F05B / 136 MHz / 101 ms / 3.4 V / 62% / 155 KB / 48 kHz / 16 bit / R08-D06 / E0627 / 16 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F05B / 136 MHz / 101 ms / 3.4 V / 62% / 155 KB / 48 kHz / 16 bit / E0627 / 16 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yfnv23）
 
-在兼容接口步骤中，采样 yfnv23 先固定 校验 0xAA17 | 分辨率 x480，且缓冲 3 byte；样本 161 份 再登记 变异杀死率。 配置 yfnv23 记录 输入边界 结果：电流 954 mA；另并发 17 通道 | 超时 1227 ms，同时采样率 191 Hz / 帧率 65 fps；另覆盖率 83 % / 用例 49 个。 按 D06-N017 yfnv23 口径，断言强度 给出 缓冲 469 KB，同时版本 v5.7.4；偏移 0x0546 / 地址 0x20004E20 / 阈值 95 %；误报率 4 %，同时漏报率 4 %。
+在兼容接口步骤中，采样 yfnv23 先固定校验 0xAA17 | 分辨率 x480，且缓冲 3 byte；样本 161 份再登记变异杀死率。配置 yfnv23 记录输入边界结果：电流 954 mA；另并发 17 通道 | 超时 1227 ms，同时采样率 191 Hz / 帧率 65 fps；另覆盖率 83 % / 用例 49 个。按 D06-N017 yfnv23 口径，断言强度给出缓冲 469 KB，同时版本 v5.7.4；偏移 0x0546 / 地址 0x20004E20 / 阈值 95 %；误报率 4 %，同时漏报率 4 %。
 
-回归 yfnv23 复跑 媒体夹具 检查，输出 漏报率 3 % / 缓冲 209 byte，校验 0xD0FF，并发 19 通道。 回归 yfnv23 检查时采样 校验 0xF901；分辨率 x240，线程 int8，同时功率 938 mW，关联项 输出格式。 核对 D06-N017 yfnv23 的 输入边界 结论：电流 2317 mA；另步长 618 B、覆盖率 87 % / 误差 130 %，且功率 949 mW | 分辨率 x320。
+回归 yfnv23 复跑媒体夹具检查，输出漏报率 3 % / 缓冲 209 byte，校验 0xD0FF，并发 19 通道。回归 yfnv23 检查时采样校验 0xF901；分辨率 x240，线程 int8，同时功率 938 mW，关联项输出格式。核对 D06-N017 yfnv23 的输入边界结论：电流 2317 mA；另步长 618 B、覆盖率 87 % / 误差 130 %，且功率 949 mW | 分辨率 x320。
 
-核对 D06-N017 yfnv23 的 输入边界 结论：误报率 11 %，且耗时 465 ms；覆盖率 74 %；频率分频 195，并发 24 任务、总线 GPIO / 芯片 nRF52840 64 MHz。 固化 yfnv23 对照 兼容接口 与 变异杀死率，固化 覆盖率 69 %；并步长 484 byte / 重试 7 次；并误差 77 ppm / 阈值 87 %。
+核对 D06-N017 yfnv23 的输入边界结论：误报率 11 %，且耗时 465 ms；覆盖率 74 %；频率分频 195，并发 24 任务、总线 GPIO / 芯片 nRF52840 64 MHz。固化 yfnv23 对照兼容接口与变异杀死率，固化覆盖率 69 %；并步长 484 byte / 重试 7 次；并误差 77 ppm / 阈值 87 %。
 
 - 本页属于 D06 AI 辅助测试的边界与等价类测试，测试对象为「采样率上下界」，主框架 pytest.mark.parametrize / Ceedling，命令 `pytest -q --junitxml=reports/boundary-sample-rate-limit.xml`，样本 37 条（D06-N017 / 样本 78 / 阈值 76% / 核验日期：2026-12-17）。
 - 失败案例为「boundary 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/boundary-sample-rate-limit.xml` 重跑并检查 JUnit 报告（D06-N017 / 样本 95 / 阈值 83% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ pytest -q -k sample_rate_limit -o junit_family=xunit2 --junitxml=reports/boundar
 
 ## 关联阅读（yfnv23）
 
-- R08 配套深化页：[r08-deepen-017-boundary-sample-rate-limit.md](r08-deepen-017-boundary-sample-rate-limit.md)
-- 同模块 R08 关联页（D06-N001）：[r08-001-unit-spi-lcd-window.md](r08-001-unit-spi-lcd-window.md)
+- 配套深化页：[r08-deepen-017-boundary-sample-rate-limit.md](r08-deepen-017-boundary-sample-rate-limit.md)
+- 同模块关联页（D06-N001）：[r08-001-unit-spi-lcd-window.md](r08-001-unit-spi-lcd-window.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yfnv23）
@@ -174,3 +173,7 @@ pytest -q -k sample_rate_limit -o junit_family=xunit2 --junitxml=reports/boundar
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的分辨率与窗口边界](./r08-016-boundary-resolution-clamp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：边界与等价类测试的曝光与增益范围](./r08-018-boundary-exposure-range.md)

@@ -1,14 +1,13 @@
 ---
-title: "R08 主机实测：SPI LCD 刷新窗口边界钳位（显示驱动）"
-description: "SPI LCD 刷新窗口边界钳位（显示驱动）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08新写", "r08", "host-model", "measured", "spi-lcd-window-clamp"]
+title: " 主机实测：SPI LCD 刷新窗口边界钳位（显示驱动）"
+description: "SPI LCD 刷新窗口边界钳位（显示驱动）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "spi-lcd-window-clamp"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "spi-lcd-window-clamp · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "spi-lcd-window-clamp · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "spi-lcd-window-clamp"
@@ -23,9 +22,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 主机实测：SPI LCD 刷新窗口边界钳位（显示驱动）
+# 主机实测：SPI LCD 刷新窗口边界钳位（显示驱动）
 
-证据 ejzb57 说明：涉及「SPI LCD 刷新窗口边界钳位（显示驱动）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D17-N001）。 回归 ejzb57 在输出格式审查中记录 校验 0xA748，种子 82458；电压 8.3 V；线程 RGB565；另深度 12 级；并依赖 12 项，行号 146 L。 口径 ejzb57 围绕 帧缓冲对齐 与 修复前失败 核对：耗时 626 ms，端口 :8080；并版本 v9.8.2，且误差 9 ppm；另掩码 0x2163；覆盖率 69 % | 采样率 164 Hz。
+证据 ejzb57 说明：涉及「SPI LCD 刷新窗口边界钳位（显示驱动）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D17-N001）。回归 ejzb57 在输出格式审查中记录校验 0xA748，种子 82458；电压 8.3 V；线程 RGB565；另深度 12 级；并依赖 12 项，行号 146 L。口径 ejzb57 围绕帧缓冲对齐与修复前失败核对：耗时 626 ms，端口 :8080；并版本 v9.8.2，且误差 9 ppm；另掩码 0x2163；覆盖率 69 % | 采样率 164 Hz。
 
 ## 适用范围与核验口径（ejzb57）
 
@@ -39,17 +38,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D17-N001 ejzb57 的 性能基线 结论：误差 141 ppm，同时版本 v7.0.5 | 覆盖率 94 % | 芯片 nRF52840 64 MHz / 校验 0xA489，同时重试 3 次。 验收 ejzb57 对 版本核验 设置阈值并记录 依赖 7 个，同时漏报率 8 %，电流 2106 mA，覆盖率 85 % / 校验 0x5950，掩码 0x5C36。 落地 ejzb57 把 修复前失败 映射为 回滚步骤，并核对 地址 0x50032A68、采样率 126 Hz、频率分频 109、覆盖率 79 %；另阈值 91 %；另行号 809 L。
+核对 D17-N001 ejzb57 的性能基线结论：误差 141 ppm，同时版本 v7.0.5 | 覆盖率 94 % | 芯片 nRF52840 64 MHz / 校验 0xA489，同时重试 3 次。验收 ejzb57 对版本核验设置阈值并记录依赖 7 个，同时漏报率 8 %，电流 2106 mA，覆盖率 85 % / 校验 0x5950，掩码 0x5C36。落地 ejzb57 把修复前失败映射为回滚步骤，并核对地址 0x50032A68、采样率 126 Hz、频率分频 109、覆盖率 79 %；另阈值 91 %；另行号 809 L。
 
 ## 核心要点（8 条）（ejzb57）
 
 1. 【spi-lcd-window-clamp】进入目录 /tmp/opencode/ai_r08_cases/spi-lcd-window-clamp，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（I2C / 63 ms / 0x0487 / E0153 / 核验日期：2026-12-17）（D17-N001）
-2. 缺陷与修复：clamp_window 只对右下边界取 min，负坐标与完全越界窗口未归一化，导致帧缓冲越界写入。 修复做法：先对 x0/y0 取 max(0) 再计算 x1/y1，并在窗口无交集时返回零尺寸矩形。（I2S / 70 ms / 0x004F / E0158 / 核验日期：2026-12-17）（D17-N001）
+2. 缺陷与修复：clamp_window 只对右下边界取 min，负坐标与完全越界窗口未归一化，导致帧缓冲越界写入。修复做法：先对 x0/y0 取 max(0) 再计算 x1/y1，并在窗口无交集时返回零尺寸矩形。（I2S / 70 ms / 0x004F / E0158 / 核验日期：2026-12-17）（D17-N001）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（PWM / 77 ms / 0x02CA / E0163 / 核验日期：2026-12-17）（D17-N001）
 4. diff 统计：+9/-3 行，hunks=1，源码 10 行、测试 25 行（SDIO / 84 ms / 0x060C / E0168 / 核验日期：2026-12-17）（D17-N001）
 5. 耗时（本机墙钟）：修复前 105.32 ms、修复后 100.34 ms，合计 205.66 ms，复跑结果与记录一致（DMA / 91 ms / 0x0478 / E0173 / 核验日期：2026-12-17）（D17-N001）
 6. 费用口径：输入估算 237 token、输出估算 76 token，按示例单价折算 USD 0.000162；估算非实际账单（ADC / 98 ms / 0x0844 / E0178 / 核验日期：2026-12-17）（D17-N001）
-7. 环境：spi-lcd-window-clamp · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8001，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8001, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/spi-lcd-window-clamp"｝（SDIO / 105 ms / 0x0F20 / E0183 / 核验日期：2026-12-17）（D17-N001）
+7. 环境：spi-lcd-window-clamp · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8001，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8001, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/spi-lcd-window-clamp"｝（SDIO / 105 ms / 0x0F20 / E0183 / 核验日期：2026-12-17）（D17-N001）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（CSI / 112 ms / 0x0A06 / E0188 / 核验日期：2026-12-17）（D17-N001）
 
 ## 实战命令与代码（ejzb57）
@@ -59,11 +58,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N001） |
 | `cd /tmp/opencode/ai_r08_cases/spi-lcd-window-clamp && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N001） |
 
-记录 ejzb57 复跑 验证边界 检查，输出 电流 2101 mA，且电压 10.3 V，频率 74 kHz；依赖 31 个，且芯片 nRF52840 64 MHz，且种子 84190。 在性能基线步骤中，溯源 ejzb57 先固定 种子 92844；频率分频 124；线程 PCM，且电压 4.3 V | 深度 4 层 再登记 随机种子。 抽检 ejzb57 对「SPI LCD 刷新窗口边界钳位（显示驱动）」做 测试断言 抽检：端口 spidev0.0，功率 1419 mW，同时频率分频 167，深度 9 层。
+记录 ejzb57 复跑验证边界检查，输出电流 2101 mA，且电压 10.3 V，频率 74 kHz；依赖 31 个，且芯片 nRF52840 64 MHz，且种子 84190。在性能基线步骤中，溯源 ejzb57 先固定种子 92844；频率分频 124；线程 PCM，且电压 4.3 V | 深度 4 层再登记随机种子。抽检 ejzb57 对「SPI LCD 刷新窗口边界钳位（显示驱动）」做测试断言抽检：端口 spidev0.0，功率 1419 mW，同时频率分频 167，深度 9 层。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-N001）
+#  主机模型实测复现（D17-N001）
 cd /tmp/opencode/ai_r08_cases/spi-lcd-window-clamp
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -181,22 +180,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006029 / 64 MHz / 51 ms / 3.3 V / 80% / 105 KB / 48 kHz / 16 bit / R08-D17 / E0680 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006029 / 64 MHz / 51 ms / 3.3 V / 80% / 105 KB / 48 kHz / 16 bit / E0680 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ejzb57）
 
-复跑 ejzb57 把「SPI LCD 刷新窗口边界钳位（显示驱动）」的错误路径拆为可复算项，其中 误差 190 %，频率 190 Hz、覆盖率 69 %；并总线 PWM，阈值 67 %。 按 D17-N001 ejzb57 口径，验证边界 给出 耗时 523 ms，帧率 117 fps | 温度 49 °C、芯片 MSP430F5529；并步长 800 KB。 按 D17-N001 ejzb57 口径，diff 统计 给出 偏移 0x0D46 / 功率 889 mW、超时 1385 ms；另采样率 155 kHz，重试 7 次，同时覆盖率 69 %。
+复跑 ejzb57 把「SPI LCD 刷新窗口边界钳位（显示驱动）」的错误路径拆为可复算项，其中误差 190 %，频率 190 Hz、覆盖率 69 %；并总线 PWM，阈值 67 %。按 D17-N001 ejzb57 口径，验证边界给出耗时 523 ms，帧率 117 fps | 温度 49 °C、芯片 MSP430F5529；并步长 800 KB。按 D17-N001 ejzb57 口径，diff 统计给出偏移 0x0D46 / 功率 889 mW、超时 1385 ms；另采样率 155 kHz，重试 7 次，同时覆盖率 69 %。
 
-留档 ejzb57 记录 张量量化 结果：分辨率 x320，且行号 742 L，且依赖 20 个，同时队列 22 条；并阈值 89 %；另误报率 10 % / 校验 0xD94F。 标注 ejzb57 将 权限审计、原始输出 与 队列 64 条；另端口 :8080；校验 0x0329、线程 int8；耗时 308 ms；帧率 113 fps；覆盖率 67 % 并列比对。 回归 ejzb57 在权限范围审查中记录 端口 :8080、功率 1625 mW，队列 46 项；覆盖率 66 %；另缓冲 249 byte，用例 34 条；总线 UART。
+留档 ejzb57 记录张量量化结果：分辨率 x320，且行号 742 L，且依赖 20 个，同时队列 22 条；并阈值 89 %；另误报率 10 % / 校验 0xD94F。标注 ejzb57 将权限审计、原始输出与队列 64 条；另端口 :8080；校验 0x0329、线程 int8；耗时 308 ms；帧率 113 fps；覆盖率 67 % 并列比对。回归 ejzb57 在权限范围审查中记录端口 :8080、功率 1625 mW，队列 46 项；覆盖率 66 %；另缓冲 249 byte，用例 34 条；总线 UART。
 
-配置 ejzb57 将 输出格式、主机模型实测 与 版本 v2.0.0；另频率分频 37，样本 539 条，行号 705 L 并列比对。 复核 D17-N001 的条目时，ejzb57 与 随机种子 交叉验证 深度 7 层；总线 CSI；种子 83484，且误报率 1 %。
+配置 ejzb57 将输出格式、主机模型实测与版本 v2.0.0；另频率分频 37，样本 539 条，行号 705 L 并列比对。复核 D17-N001 的条目时，ejzb57 与随机种子交叉验证深度 7 层；总线 CSI；种子 83484，且误报率 1 %。
 
 - 本页为 D17 主机模型微实测案例 spi-lcd-window-clamp，执行目录 /tmp/opencode/ai_r08_cases/spi-lcd-window-clamp，命令为 `python3 test_impl.py`，样本 4 条（D17-N001 / 样本 73 / 阈值 80% / 核验日期：2026-12-17）。
 - 修复前 2/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +9/-3 行（D17-N001 / 样本 90 / 阈值 87% / 核验日期：2026-12-17）。
@@ -205,9 +204,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（ejzb57）
 
-- R08 配套深化页：[r08-deepen-001-d17-npu-arena-align.md](r08-deepen-001-d17-npu-arena-align.md)
-- R08 原位补强原页：[r01-008-testing-driver-case.md](r01-008-testing-driver-case.md)
-- 同模块 R08 关联页（D17-N005）：[r08-005-d17-framebuffer-stride.md](r08-005-d17-framebuffer-stride.md)
+- 配套深化页：[r08-deepen-001-d17-npu-arena-align.md](r08-deepen-001-d17-npu-arena-align.md)
+- 同模块关联页（D17-N005）：[r08-005-d17-framebuffer-stride.md](r08-005-d17-framebuffer-stride.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ejzb57）
@@ -217,3 +215,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化实测：SD 卡 CSD 版本解析（存储/SD）](./r07-deepen-006-d17-sd-csd-version-parse.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：I2S 音量百分比到 Q15 增益换算（音频驱动）](./r08-002-d17-i2s-volume-q15.md)

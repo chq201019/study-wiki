@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 错误码速查表：SPI DMA 缓冲/缓存一致性错误（RK3588（Rock 5B / Orange Pi 5） · R03-008）"
-description: "RK3568/RK3566/RK3588 错误码速查表：SPI DMA 缓冲/缓存一致性错误；适用 RK3588（Rock 5B / Orange Pi 5） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 错误码速查表：SPI DMA 缓冲/缓存一致性错误（RK3588（Rock 5B / Orange Pi 5））"
+description: "RK3568/RK3566/RK3588 错误码速查表：SPI DMA 缓冲/缓存一致性错误；适用 RK3588（Rock 5B / Orange Pi 5） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/rockchip"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "rockchip"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3588（Rock 5B / Orange Pi 5） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 错误码速查表：SPI DMA 缓冲/缓存一致性错误（RK3588（Rock 5B / Orange Pi 5） · R03-008）
+# RK3568/RK3566/RK3588 错误码速查表：SPI DMA 缓冲/缓存一致性错误（RK3588（Rock 5B / Orange Pi 5））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588（Rock 5B / Orange Pi 5））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588（Rock 5B / Orange Pi 5））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -49,8 +47,8 @@ sources:
 8. **SPI DMA 缓冲/缓存一致性错误｜四类总线错误交叉区分**：同页还需区分 I2C：i2cdetect Permission denied（用户组/udev 权限）；UART：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同）；CAN：ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI DMA 缓冲/缓存一致性错误｜定位命令与日志**：ls /sys/class/pwm/；gpiodetect；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI DMA 缓冲/缓存一致性错误｜修复步骤（按顺序）**：先核实供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **SPI DMA 缓冲/缓存一致性错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 mainline 与 BSP 设备树 SPI 节点命名/引脚不一致 是否仍存在、gpioget -c gpiochip0 42 参数是否变化，并对比修改前后寄存器/波形。
-12. **SPI DMA 缓冲/缓存一致性错误｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档 与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **SPI DMA 缓冲/缓存一致性错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 mainline 与 BSP 设备树 SPI 节点命名/引脚不一致是否仍存在、gpioget -c gpiochip0 42 参数是否变化，并对比修改前后寄存器/波形。
+12. **SPI DMA 缓冲/缓存一致性错误｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
@@ -59,13 +57,13 @@ sources:
 | mainline 与 BSP 设备树 SPI 节点命名/引脚不一致 | 地址/模式不匹配（SPI DMA 缓冲/缓存一致性错误） | 查 spidev_test 与日志；ls /sys/class/pwm/ | 先硬件接线/电平；SPI TFT（spidev + GPIO DC/RST） |
 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 电气/终端/上拉问题（SPI DMA 缓冲/缓存一致性错误） | 查 spidev 与日志；gpiodetect | 回读状态寄存器；spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT |
 | SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） | 时钟/波特率/位定时误差（SPI DMA 缓冲/缓存一致性错误） | 查 spi-core 与日志；gpioinfo | 重算时钟/位定时；SPI NOR Flash 占用引脚不得外接 |
-| SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） | 标志未清/FIFO 溢出（SPI DMA 缓冲/缓存一致性错误） | 查 DT spi 节点 与日志；gpioget -c gpiochip0 42 | 清标志后重测；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） |
-| mainline 与 BSP 设备树 SPI 节点命名/引脚不一致 | 引脚复用/驱动配置错（SPI DMA 缓冲/缓存一致性错误） | 查 pinctrl spi 复用 与日志；gpioset -c gpiochip0 42=1 | 对照勘误与手册；SPI TFT（spidev + GPIO DC/RST） |
+| SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） | 标志未清/FIFO 溢出（SPI DMA 缓冲/缓存一致性错误） | 查 DT spi 节点与日志；gpioget -c gpiochip0 42 | 清标志后重测；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） |
+| mainline 与 BSP 设备树 SPI 节点命名/引脚不一致 | 引脚复用/驱动配置错（SPI DMA 缓冲/缓存一致性错误） | 查 pinctrl spi 复用与日志；gpioset -c gpiochip0 42=1 | 对照勘误与手册；SPI TFT（spidev + GPIO DC/RST） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-008 · RK3568/RK3566/RK3588 · SPI · RK3588（Rock 5B / Orange Pi 5）
+#  · RK3568/RK3566/RK3588 · SPI · RK3588（Rock 5B / Orange Pi 5）
 # 主题: SPI DMA 缓冲/缓存一致性错误
 ls /sys/class/spidev/
 spidev_test -D /dev/spidev0.0 -s 1000000
@@ -74,73 +72,73 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
-echo 'verify R03-008'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-围绕 RK3568/RK3566/RK3588 的「SPI DMA 缓冲/缓存一致性错误」，先在实板或仿真中测试 SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突），再对照 /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RK3568/RK3566/RK3588 的「SPI DMA 缓冲/缓存一致性错误」，先在实板或仿真中测试 SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突），再对照 /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - mainline 与 BSP 设备树 SPI 节点命名/引脚不一致。
 - /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用）。
 - SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）。
-- 复现边界：R03-008 的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI DMA 缓冲/缓存一致性错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（RK3588（Rock 5B / Orange Pi 5））：围绕「SPI DMA 缓冲/缓存一致性错误」在 SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） 上搭建最小复验，记录 `gpiodetect` 的输出，并比对 `spi-core` 的读回值。
-- 任务 B：以 /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 作交叉排查，对照 `DT spi 节点` 与 `spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT` 排查波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 作交叉排查，对照 `DT spi 节点` 与 `spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 42` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RK3588（Rock 5B / Orange Pi 5）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 RK3588（Rock 5B / Orange Pi 5）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | RK3568/RK3566/RK3588 | RK3588（Rock 5B / Orange Pi 5）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3588（Rock 5B / Orange Pi 5）
 # 主题: SPI DMA 缓冲/缓存一致性错误 | 总线: SPI | 焦点: SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突）
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） | SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） / /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 复用与电平核对 | R03-008-P810 |
-| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x62；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-008-R212 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T283 |
-| 错误注入与恢复 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 轮询超时 28 ms；清标志后重试并记录波形 | R03-008-E757 |
-| 复核命令与证据 | `gpioget -c gpiochip0 42` | RK3588（Rock 5B / Orange Pi 5）；保留日志/抓包/寄存器读回 | R03-008-C167 |
+| 本页引脚组合 | spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） | SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） / dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 复用与电平核对 | |
+| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x62；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 轮询超时 28 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpioget -c gpiochip0 42` | RK3588（Rock 5B / Orange Pi 5）；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT → spidev → /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） → `gpioget -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-rockchip-spi-5553；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xF4 0xDB 0xFB 0xB9` | SPI 命令/回读字节比对 | R03-008-V963 |
-| V2 | `0x9F 0xAF 0x07 0x53 0xEF` | SPI 命令/回读字节比对 | R03-008-V801 |
-| V3 | `0x9F 0x1B 0xD9 0x68 0x26` | SPI 命令/回读字节比对 | R03-008-V713 |
-| V4 | `0x9F 0xE6 0x20 0x57 0x5B` | SPI 命令/回读字节比对 | R03-008-V547 |
-| V5 | `0x9F 0x6D 0x08 0x45 0xDE` | SPI 命令/回读字节比对 | R03-008-V475 |
-| V6 | `0x9F 0x6F 0xCF 0xDB 0xC4` | SPI 命令/回读字节比对 | R03-008-V918 |
-| V7 | `0x9F 0xB4 0x90 0x03 0x35` | SPI 命令/回读字节比对 | R03-008-V968 |
-| V8 | `0x9F 0x5D 0x37 0x9D 0x9D` | SPI 命令/回读字节比对 | R03-008-V633 |
+| V1 | `0x9F 0xF4 0xDB 0xFB 0xB9` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xAF 0x07 0x53 0xEF` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x1B 0xD9 0x68 0x26` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xE6 0x20 0x57 0x5B` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x6D 0x08 0x45 0xDE` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x6F 0xCF 0xDB 0xC4` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xB4 0x90 0x03 0x35` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x5D 0x37 0x9D 0x9D` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x62; SPEED=400000; BITRATE=125k; SAMPLE=80; TIMEOUT_MS=28
-echo 'R03-008 spi rockchip 271985'
+echo ' spi rockchip 271985'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-008 spi rockchip 271985'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-rockchip-error-009.md)
-- [上一轮同类速查表 R02](./r02-rockchip-error-008.md)
+- [相关速查表：（同系列同表型）](./r03-rockchip-error-009.md)
+- [上一轮同类速查表](./r02-rockchip-error-008.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 错误码速查表：SPI 接收溢出 OVR 与数据丢失（R](./r03-rockchip-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 错误码速查表：SPI 多从机冲突与 MISO 争用（R](./r03-rockchip-error-009.md)

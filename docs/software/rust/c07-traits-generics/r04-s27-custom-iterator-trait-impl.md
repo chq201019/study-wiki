@@ -1,18 +1,14 @@
 ---
-title: "C07 Trait 与泛型 r04-s27：为自定义类型实现 Iterator 与 Item"
-description: "C07 Trait 与泛型 r04-s27：为自定义类型实现 Iterator 与 Item：为自定义类型实现 Iterator 与 Item（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C07 Trait 与泛型为自定义类型实现 Iterator 与 Item"
+description: "C07 Trait 与泛型 r04-s27：为自定义类型实现 Iterator 与 Item：为自定义类型实现 Iterator 与 Item（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c07"
   - "main-section"
   - "topic/trait"
   - "topic/generics"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -25,7 +21,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C07 Trait 与泛型 r04-s27：为自定义类型实现 Iterator 与 Item
+# C07 Trait 与泛型为自定义类型实现 Iterator 与 Item
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C07 Trait 与泛型｜类型：主章节｜节号：r04-s27｜主题：为自定义类型实现 Iterator 与 Item
 
@@ -40,9 +36,9 @@ verified_at: "2026-12-16"
 
 ## 原理与实现要点
 
-「为自定义类型实现 Iterator 与 Item」是C07 Trait 与泛型中承上启下的一节，既复用前置知识，也服务后续工程化内容。本节把「为自定义类型实现 Iterator 与 Item」拆成规则、示例、坑点与练习四块，帮助把trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，R04 追加模拟/电源/电机/电池与 trait/集合深化实验变成手感。讨论「为自定义类型实现 Iterator 与 Item」时先区分编译期约束与运行期行为，再看trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，R04 追加模拟/电源/电机/电池与 trait/集合深化实验在代码中的体现。把「为自定义类型实现 Iterator 与 Item」迁移到自己的项目前，先核对依赖版本与目标三元组，避免把环境差异误判为语言行为。围绕「为自定义类型实现 Iterator 与 Item」做实验时，记录编译器版本、命令与输出三项，能让结论在另一台机器复现。本节把「为自定义类型实现 Iterator 与 Item」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
+「为自定义类型实现 Iterator 与 Item」是C07 Trait 与泛型中承上启下的一节，既复用前置知识，也服务后续工程化内容。本节把「为自定义类型实现 Iterator 与 Item」拆成规则、示例、坑点与练习四块，帮助把trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，追加模拟/电源/电机/电池与 trait/集合深化实验变成手感。讨论「为自定义类型实现 Iterator 与 Item」时先区分编译期约束与运行期行为，再看trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，追加模拟/电源/电机/电池与 trait/集合深化实验在代码中的体现。把「为自定义类型实现 Iterator 与 Item」迁移到自己的项目前，先核对依赖版本与目标三元组，避免把环境差异误判为语言行为。围绕「为自定义类型实现 Iterator 与 Item」做实验时，记录编译器版本、命令与输出三项，能让结论在另一台机器复现。本节把「为自定义类型实现 Iterator 与 Item」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
 
-### 学习铺垫：理解 为自定义类型实现 Iterator 与 Item 前需要的前置
+### 学习铺垫：理解为自定义类型实现 Iterator 与 Item 前需要的前置
 
 ### 要点 1：为自定义类型实现 Iterator 与 Item 的规则边界
 
@@ -71,7 +67,7 @@ verified_at: "2026-12-16"
 ### 本节关键事实核对（为自定义类型实现 Iterator 与 Item）
 
 1. 技术事实：在「为自定义类型实现 Iterator 与 Item」的语境下，运算符重载通过 std::ops::Add::add 等 trait 方法实现，Add 的 Output 关联类型决定加法结果类型，评审时应逐条核对。
-2. 依据记录：「为自定义类型实现 Iterator 与 Item」涉及trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，R04 追加模拟/电源/电机/电池与 trait/集合深化实验，其中关联类型把每个实现绑定到一个具体类型，例如总线地址宽度或定时器计数类型，避免泛型参数在签名中扩散，建议保存复现命令。
+2. 依据记录：「为自定义类型实现 Iterator 与 Item」涉及trait 对象生命周期、泛型 I2C/SPI 总线驱动抽象、关联类型与对象安全，追加模拟/电源/电机/电池与 trait/集合深化实验，其中关联类型把每个实现绑定到一个具体类型，例如总线地址宽度或定时器计数类型，避免泛型参数在签名中扩散，建议保存复现命令。
 3. 规则核对：「为自定义类型实现 Iterator 与 Item」的练习需要记住默认方法可给总线 trait 提供通用重试或批量写封装，实现者只需给出底层单次读写，并用断言固定行为。
 4. 实现事实：编写「为自定义类型实现 Iterator 与 Item」相关代码时，supertrait 可以把读写能力组合成完整总线约束，调用方只需写一个泛型边界即可访问父 trait 方法，出错可先检查输入边界。
 
@@ -95,7 +91,7 @@ fn main() {
 
 这段「为自定义类型实现 Iterator 与 Item」示例不依赖网络或硬件，适合在 CI 中重复执行。「为自定义类型实现 Iterator 与 Item」的参考输出是：`tag=r04-027 pick=r04-027-beta-long len=17`。
 
-### 验证步骤 2：为自定义类型实现 Iterator 与 Item 的 主机程序
+### 验证步骤 2：为自定义类型实现 Iterator 与 Item 的主机程序
 
 ```rust
 // 主题：为自定义类型实现 Iterator 与 Item（r04-027 示例 · edition 2024 · rustc 1.85）
@@ -110,7 +106,7 @@ fn main() {
 
 示例 2 为「为自定义类型实现 Iterator 与 Item」构造了最小验证场景，建议先读代码预测输出再运行对照。「为自定义类型实现 Iterator 与 Item」预期输出：`tag=r04-027 out=r04-027-pfx-4 len=13`。
 
-### 验证步骤 3：为自定义类型实现 Iterator 与 Item 的 命令核验
+### 验证步骤 3：为自定义类型实现 Iterator 与 Item 的命令核验
 
 ```bash
 # 核验命令（r04-027 · 为自定义类型实现 Iterator 与 Item · edition 2024 / rustc 1.85）
@@ -124,13 +120,13 @@ cargo test --all-targets
 
 ## 常见坑与错误诊断
 
-1. 把「为自定义类型实现 Iterator 与 Item」用到项目里之前，确认没有忽略：泛型约束写得过窄导致调用方类型无法满足，或过宽导致方法体内缺少所需能力 这类问题常在输入变化后暴露。
+1. 把「为自定义类型实现 Iterator 与 Item」用到项目里之前，确认没有忽略：泛型约束写得过窄导致调用方类型无法满足，或过宽导致方法体内缺少所需能力这类问题常在输入变化后暴露。
 
 2. 围绕「为自定义类型实现 Iterator 与 Item」做代码审查时，把这一条列为检查项：认为 impl Trait 返回值可以按 if 分支返回两种不同驱动类型，实际应使用枚举或 Box&lt;dyn Trait> 必要时用断言固定约束。
 
-3. 「为自定义类型实现 Iterator 与 Item」的调试经验表明：为满足 trait 约束盲目派生 Copy、Clone 或 Default，忽略字段语义与资源所有权 先缩小复现范围，再判断是规则误用还是逻辑错误。
+3. 「为自定义类型实现 Iterator 与 Item」的调试经验表明：为满足 trait 约束盲目派生 Copy、Clone 或 Default，忽略字段语义与资源所有权先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-4. 在处理「为自定义类型实现 Iterator 与 Item」时，请特别警惕：只给泛型函数加了 T: Trait，却忘记在 impl 块或结构体定义处也补上同样约束，导致方法体内无法调用 trait 方法 修改后重跑同一组命令确认现象消失。
+4. 在处理「为自定义类型实现 Iterator 与 Item」时，请特别警惕：只给泛型函数加了 T: Trait，却忘记在 impl 块或结构体定义处也补上同样约束，导致方法体内无法调用 trait 方法修改后重跑同一组命令确认现象消失。
 
 围绕「为自定义类型实现 Iterator 与 Item」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -192,3 +188,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「为自定义类型实现 Iterator 与 Item」参考 The Rust Programming Language（doc.rust-lang.org/book）：Generic Types, Traits, and Lifetimes（ch10-00-generics.html（核验日期 2026-12-16））、The Rust Programming Language（doc.rust-lang.org/book）：Using Trait Objects That Allow for Values of Different Types（ch18-02-trait-objects.html（核验日期 2026-12-16））、embedded-hal 文档（docs.rs/embedded-hal/latest/embedded_hal/）（核验日期 2026-12-16）、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「为自定义类型实现 Iterator 与 Item」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C07 Trait 与泛型 TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C07 Trait 与泛型插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md)

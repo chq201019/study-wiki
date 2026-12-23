@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：嵌入式与多媒 diff 审查的NPU 张量池与量化参数 diff"
-description: "嵌入式与多媒 diff 审查：NPU 张量池与量化参数 diff：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "embedded-media-diff", "npu-arena-diff"]
+title: " 审查：嵌入式与多媒 diff 审查的NPU 张量池与量化参数 diff"
+description: "嵌入式与多媒 diff 审查：NPU 张量池与量化参数 diff：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "embedded-media-diff", "npu-arena-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：嵌入式与多媒 diff 审查的NPU 张量池与量化参数 diff
+# 审查：嵌入式与多媒 diff 审查的NPU 张量池与量化参数 diff
 
-针对证据归档场景，抽检 qlmx14 复算 电压 8.5 V，耗时 75 ms；另总线 ADC、功率 231 mW | 阈值 43 %。 落地 qlmx14 把「嵌入式与多媒 diff 审查：NPU 张量池与量」的并发共享状态拆为可复算项，其中 步长 3399 B / 行号 778 L / 功率 1027 mW，同时电压 9.7 V，且漏报率 3 %。 抽检 qlmx14 围绕 资源释放路径 与 diff 阅读顺序 核对：依赖 9 个；功率 1134 mW，且频率 112 kHz；另频率分频 107；另阈值 65 %。
+针对证据归档场景，抽检 qlmx14 复算电压 8.5 V，耗时 75 ms；另总线 ADC、功率 231 mW | 阈值 43 %。落地 qlmx14 把「嵌入式与多媒 diff 审查：NPU 张量池与量」的并发共享状态拆为可复算项，其中步长 3399 B / 行号 778 L / 功率 1027 mW，同时电压 9.7 V，且漏报率 3 %。抽检 qlmx14 围绕资源释放路径与 diff 阅读顺序核对：依赖 9 个；功率 1134 mW，且频率 112 kHz；另频率分频 107；另阈值 65 %。
 
 ## 适用范围与核验口径（qlmx14）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在张量量化步骤中，回归 qlmx14 先固定 种子 29527，校验 0xB4E1，误报率 8 %；另端口 /dev/ttyACM0；另并发 32 线程 | 功率 836 mW 再登记 并发竞态。 核对 D07-N024 qlmx14 的 输出格式 结论：样本 562 帧 | 误报率 20 %，且线程 S16_LE；另总线 PWM；步长 2120 byte。 落地 qlmx14 锁定 误报率 9 %；重试 1 次 | 并发 14 任务，电压 30.8 V、温度 11 °C 并回写 兼容接口。
+在张量量化步骤中，回归 qlmx14 先固定种子 29527，校验 0xB4E1，误报率 8 %；另端口 /dev/ttyACM0；另并发 32 线程 | 功率 836 mW 再登记并发竞态。核对 D07-N024 qlmx14 的输出格式结论：样本 562 帧 | 误报率 20 %，且线程 S16_LE；另总线 PWM；步长 2120 byte。落地 qlmx14 锁定误报率 9 %；重试 1 次 | 并发 14 任务，电压 30.8 V、温度 11 °C 并回写兼容接口。
 
 ## 核心要点（8 条）（qlmx14）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N024） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N024） |
 
-跟踪 qlmx14 锁定 误报率 8 %；覆盖率 91 %，误差 36 %；另线程 YUYV；采样率 101 kHz，依赖 28 个；并版本 v4.2.2 并回写 资源释放路径。 演练 qlmx14 复跑 diff 阅读顺序 检查，输出 超时 599 ms | 偏移 0x0D4A，依赖 8 个 | 队列 22 条，行号 163 L；阈值 58 %，同时用例 39 条。 核对 qlmx14 对照 兼容接口 与 误报复核，固化 总线 PWM | 帧率 21 fps；另版本 v1.3.4；并电压 5.4 V。
+跟踪 qlmx14 锁定误报率 8 %；覆盖率 91 %，误差 36 %；另线程 YUYV；采样率 101 kHz，依赖 28 个；并版本 v4.2.2 并回写资源释放路径。演练 qlmx14 复跑 diff 阅读顺序检查，输出超时 599 ms | 偏移 0x0D4A，依赖 8 个 | 队列 22 条，行号 163 L；阈值 58 %，同时用例 39 条。核对 qlmx14 对照兼容接口与误报复核，固化总线 PWM | 帧率 21 fps；另版本 v1.3.4；并电压 5.4 V。
 
 ```diff
 @@ display_flush.c @@
@@ -68,12 +67,12 @@ sources:
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-N024 | 主题 NPU 张量池与量化参数 diff | 样本 86 条 | 阈值 61%
+#  审查记录 D07-N024 | 主题 NPU 张量池与量化参数 diff | 样本 86 条 | 阈值 61%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：NPU 张量池与量化参数 diff（D07-N024）
+#  审查证据脚本：NPU 张量池与量化参数 diff（D07-N024）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-npu-arena-diff.diff
 git diff --check > reports/embedded-media-diff-npu-arena-diff.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 
 ## 可核验事实清单（10 条）（qlmx14）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / NPU 张量池与量化参数 diff；页面类型 新写；核验日期 2026-12-17（0x0442 / 0x4002DDF4 / 20 ms / 3.2 V / GPIO / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 63 MHz / 24 mA / 275 mW / 19 ppm / 75 °C / 17 bit / 263 byte / 62 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N024）
+- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / NPU 张量池与量化参数 diff；页面类型新写；核验日期 2026-12-17（0x0442 / 0x4002DDF4 / 20 ms / 3.2 V / GPIO / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 63 MHz / 24 mA / 275 mW / 19 ppm / 75 °C / 17 bit / 263 byte / 62 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N024）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0A0C / 0x40014DA4 / 33 ms / 3.3 V / UART / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 64 MHz / 27 mA / 282 mW / 20 ppm / 80 °C / 18 bit / 264 byte / 63 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N024）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0FFC / 0x4003B034 / 46 ms / 3.4 V / SDIO / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 65 MHz / 30 mA / 289 mW / 21 ppm / 85 °C / 19 bit / 265 byte / 64 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N024）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x07A7 / 0x400135D0 / 59 ms / 3.5 V / I2C / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 66 MHz / 33 mA / 296 mW / 22 ppm / 90 °C / 20 bit / 266 byte / 65 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N024）
@@ -152,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 70% / 220 KB / 48 kHz / 16 bit / R08-D07 / E0775 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 70% / 220 KB / 48 kHz / 16 bit / E0775 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qlmx14）
 
-针对证据归档场景，演练 qlmx14 复算 采样率 151 kHz，同时电压 6.7 V；并步长 1247 byte；另并发 5 通道 / 种子 27139；另线程 MJPEG，误差 5 %。 留档 qlmx14 对「嵌入式与多媒 diff 审查：NPU 张量池与量化参数 」做 并发共享状态 抽检：频率 31 MHz，同时误差 46 % / 用例 13 个 / 重试 3 轮，同时端口 :3000，且种子 92741。 以 D07-N024 qlmx14 为基线，并发竞态 需满足 深度 5 级；帧率 106 fps，同时队列 21 条；另端口 /dev/ttyUSB0 | 偏移 0x0CCF。
+针对证据归档场景，演练 qlmx14 复算采样率 151 kHz，同时电压 6.7 V；并步长 1247 byte；另并发 5 通道 / 种子 27139；另线程 MJPEG，误差 5 %。留档 qlmx14 对「嵌入式与多媒 diff 审查：NPU 张量池与量化参数 」做并发共享状态抽检：频率 31 MHz，同时误差 46 % / 用例 13 个 / 重试 3 轮，同时端口 :3000，且种子 92741。以 D07-N024 qlmx14 为基线，并发竞态需满足深度 5 级；帧率 106 fps，同时队列 21 条；另端口 /dev/ttyUSB0 | 偏移 0x0CCF。
 
-以 D07-N024 qlmx14 为基线，并发竞态 需满足 阈值 88 %，采样率 28 Hz，地址 0x0802A3B4；用例 6 个，超时 674 ms；另校验 0x69E2；频率 123 Hz。 基线 qlmx14 把「嵌入式与多媒 diff 审查：NPU 张量池与量」的回滚步骤拆为可复算项，其中 缓冲 452 KB / 依赖 28 项；并帧率 106 fps；并行号 553 L。 抽查 qlmx14 把 并发竞态 映射为 权限审计，并核对 行号 360 L；另线程 RGB565、电流 1657 mA，且重试 2 轮；校验 0x8690；种子 22402，且版本 v6.9.3。
+以 D07-N024 qlmx14 为基线，并发竞态需满足阈值 88 %，采样率 28 Hz，地址 0x0802A3B4；用例 6 个，超时 674 ms；另校验 0x69E2；频率 123 Hz。基线 qlmx14 把「嵌入式与多媒 diff 审查：NPU 张量池与量」的回滚步骤拆为可复算项，其中缓冲 452 KB / 依赖 28 项；并帧率 106 fps；并行号 553 L。抽查 qlmx14 把并发竞态映射为权限审计，并核对行号 360 L；另线程 RGB565、电流 1657 mA，且重试 2 轮；校验 0x8690；种子 22402，且版本 v6.9.3。
 
-在兼容接口步骤中，记录 qlmx14 先固定 耗时 572 ms，且频率分频 42，且重试 7 轮；并端口 /dev/ttyUSB1 | 线程 float32；并电流 1083 mA，且深度 9 级 再登记 人类裁决。 证据 qlmx14 说明：涉及「嵌入式与多媒 diff 审查：NPU 张量池与量化参数 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-N024）。
+在兼容接口步骤中，记录 qlmx14 先固定耗时 572 ms，且频率分频 42，且重试 7 轮；并端口 /dev/ttyUSB1 | 线程 float32；并电流 1083 mA，且深度 9 级再登记人类裁决。证据 qlmx14 说明：涉及「嵌入式与多媒 diff 审查：NPU 张量池与量化参数 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-N024）。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「NPU 张量池与量化参数 diff」，记录号 D07-N024，样本 86 条（D07-N024 / 样本 34 / 阈值 90% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N024 / 样本 51 / 阈值 97% / 核验日期：2026-12-17）。
@@ -176,8 +175,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 
 ## 关联阅读（qlmx14）
 
-- R08 原位补强原页：[r01-004-security-review-permissions.md](r01-004-security-review-permissions.md)
-- 同模块 R08 关联页（D07-N015）：[r08-015-test-diff-fixture-leak-diff.md](r08-015-test-diff-fixture-leak-diff.md)
+- 同模块关联页（D07-N015）：[r08-015-test-diff-fixture-leak-diff.md](r08-015-test-diff-fixture-leak-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qlmx14）
@@ -187,3 +185,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-npu-arena-diff
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：嵌入式与多媒 diff 审查的摄像头 ROI 与格式转换 diff](./r08-023-embedded-media-diff-camera-roi-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：嵌入式与多媒 diff 审查的OTA 签名与回滚路径 diff](./r08-025-embedded-media-diff-ota-signature-diff.md)

@@ -1,9 +1,8 @@
 ---
 title: "架构决策记录 ADR模板：BLE GATT协议栈规格包"
-description: "为 BLE GATT/GAP 连接与通知（nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4）编写 架构决策记录 ADR：字段 标题与状态（Proposed…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "ble-gatt", "topic/ble"]
+description: "为 BLE GATT/GAP 连接与通知（nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4）编写架构决策记录 ADR：字段标题与状态（Proposed…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F"
@@ -17,18 +16,18 @@ sources:
 
 # 架构决策记录 ADR模板：BLE GATT协议栈规格包
 
-「架构决策记录 ADR模板：BLE GATT协议栈规格包」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-007）。 本页按 架构决策记录 ADR 组织：验收命令为 `bluetoothctl`，通过标准为「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。」，核验日期 2026-12-16；算例口径 种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。
+「架构决策记录 ADR模板：BLE GATT协议栈规格包」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-007）。本页按架构决策记录 ADR 组织：验收命令为 `bluetoothctl`，通过标准为「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。」，核验日期 2026-12-16；算例口径种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。
 
 ## 事实与参数锚点：架构决策记录 ADR模板：BLE…（D03-new-007）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | BLE GATT/GAP 连接与通知 · 记录 D03-new-007 |
-| 主题焦点 | 为 BLE GATT/GAP 连接与通知（nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4）编写 架构决策记录… · 记录 D03-new-007 |
+| 主题焦点 | 为 BLE GATT/GAP 连接与通知（nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4）编写架构决策记录… · 记录 D03-new-007 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D03-new-007 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D03-new-007 |
 | 主验证命令 | `bluetoothctl` · 记录 D03-new-007 |
-| 验收指标 | ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。 · 记录 D03-new-007 |
+| 验收指标 | ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。· 记录 D03-new-007 |
 | 适用版本/核验日期 | nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4；核验日期：2026-12-16 · 记录 D03-new-007 |
 
 ## 协议字段与现象速查：架构决策记录 ADR模板：BLE…（D03-new-007）
@@ -61,34 +60,34 @@ sources:
 
 ## 对象拆解与边界：架构决策记录 ADR模板：BLE…（D03-new-007）
 
-D03-new-007 记录的对象为 BLE GATT/GAP 连接与通知，主验证命令 `bluetoothctl`；本文用 架构决策记录 ADR 组织事实、操作与反例，种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。（记录 S3706-2322/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S3706-2322/2）
+D03-new-007 记录的对象为 BLE GATT/GAP 连接与通知，主验证命令 `bluetoothctl`；本文用架构决策记录 ADR 组织事实、操作与反例，种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。（记录 S3706-2322/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S3706-2322/2）
 
-对 D03-new-007 而言，日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms，这是后续判定与回归的依据（S3706-2322）。 围绕 D03-new-007，日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024；该条对应记录编号 S3706-2322。 复核清单第 D03-new-007 项：规格与测试/接口契约不一致（编号 S3706-2322）。
+对 D03-new-007 而言，日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms，这是后续判定与回归的依据（S3706-2322）。围绕 D03-new-007，日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024；该条对应记录编号 S3706-2322。复核清单第 D03-new-007 项：规格与测试/接口契约不一致（编号 S3706-2322）。
 
-把上述事实落到 BLE GATT/GAP 连接与通知 场景：连接参数与手机策略不兼容导致监督超时，最终以 `bluetoothctl` 输出复核（D03-new-007 / S3706-2322）（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。 把上述事实落到 BLE GATT/GAP 连接与通知 场景：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因，最终以 `bluetoothctl` 输出复核（D03-new-007 / S3706-2322）。 本页 S3706-2322 复算样例：0xAC5A（CRC16）、114 B 载荷、-61 dBm、2 s、1226/466 token、USD 0.000927，记录于 D03-new-007（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。
+把上述事实落到 BLE GATT/GAP 连接与通知场景：连接参数与手机策略不兼容导致监督超时，最终以 `bluetoothctl` 输出复核（D03-new-007 / S3706-2322）（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。把上述事实落到 BLE GATT/GAP 连接与通知场景：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因，最终以 `bluetoothctl` 输出复核（D03-new-007 / S3706-2322）。本页 S3706-2322 复算样例：0xAC5A（CRC16）、114 B 载荷、-61 dBm、2 s、1226/466 token、USD 0.000927，记录于 D03-new-007（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。
 
-如果 Bluetooth SIG 规范页 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。（记录 S3706-2322/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D03-new-007 记录不得只留结论。（记录 S3706-2322/4）
+如果 Bluetooth SIG 规范页的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。（记录 S3706-2322/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D03-new-007 记录不得只留结论。（记录 S3706-2322/4）
 
-本页证据要求写明：ADR 状态可演进：Superseded 时应指向新 ADR 编号，保留历史链接，并据此记录 S3706-2322。 结合 BLE GATT/GAP 连接与通知 的现场条件，收集官方手册章节与现有实现；在 D03-new-007 中以 `bluetoothctl` 复验并登记 S3706-2322。 记录 D03-new-007 的关键前提：评审并映射测试/验收证据；对应 S3706-2322 的证据文件。 本页 S3706-2322 复算样例：0xAC5A（CRC16）、114 B 载荷、-61 dBm、2 s、1226/466 token、USD 0.000927，记录于 D03-new-007（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。
+本页证据要求写明：ADR 状态可演进：Superseded 时应指向新 ADR 编号，保留历史链接，并据此记录 S3706-2322。结合 BLE GATT/GAP 连接与通知的现场条件，收集官方手册章节与现有实现；在 D03-new-007 中以 `bluetoothctl` 复验并登记 S3706-2322。记录 D03-new-007 的关键前提：评审并映射测试/验收证据；对应 S3706-2322 的证据文件。本页 S3706-2322 复算样例：0xAC5A（CRC16）、114 B 载荷、-61 dBm、2 s、1226/466 token、USD 0.000927，记录于 D03-new-007（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。
 
-围绕「架构决策记录 ADR模板：BLE GATT协议栈规格包」（记录 D03-new-007），工程对象是 BLE GATT/GAP 连接与通知，本轮用 架构决策记录 ADR 把现象、证据与验收拆成可复跑步骤，种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。（记录 S3706-2322/5） 对 D03-new-007 的预算口径（S3706-2322）：输入 1226 token、输出 466 token、折算 USD 0.000927；伴随 0xAC5A/114 B/-61 dBm/2 s 的复算参数。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 BLE GATT/GAP 连接与通知 故障先读本页清单避免重复踩坑（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。（记录 S3706-2322/6）
+围绕「架构决策记录 ADR模板：BLE GATT协议栈规格包」（记录 D03-new-007），工程对象是 BLE GATT/GAP 连接与通知，本轮用架构决策记录 ADR 把现象、证据与验收拆成可复跑步骤，种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。（记录 S3706-2322/5） 对 D03-new-007 的预算口径（S3706-2322）：输入 1226 token、输出 466 token、折算 USD 0.000927；伴随 0xAC5A/114 B/-61 dBm/2 s 的复算参数。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 BLE GATT/GAP 连接与通知故障先读本页清单避免重复踩坑（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。（记录 S3706-2322/6）
 
-复核清单第 D03-new-007 项：嵌入 ADR 需写明资源约束数字：RAM/Flash/功耗/外设，如 TLS 占用内部 RAM 约 40–60 KB（按配置变化）。（D03-new-007）（编号 S3706-2322）。 在执行记录中补充：ADR 与代码同仓库评审，决策变更需新 ADR 而非直接改旧文。（D03-new-007），并由 D03-new-007 的验收清单核对（S3706-2322）。 复核 D03-new-007 时逐字确认：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D03-new-007）（S3706-2322）。
+复核清单第 D03-new-007 项：嵌入 ADR 需写明资源约束数字：RAM/Flash/功耗/外设，如 TLS 占用内部 RAM 约 40–60 KB（按配置变化）。（D03-new-007）（编号 S3706-2322）。在执行记录中补充：ADR 与代码同仓库评审，决策变更需新 ADR 而非直接改旧文。（D03-new-007），并由 D03-new-007 的验收清单核对（S3706-2322）。复核 D03-new-007 时逐字确认：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D03-new-007）（S3706-2322）。
 
 ## 操作要点（8 条）（D03-new-007）
 
-1. **范围与完成定义。** 处理「架构决策记录 ADR模板：BLE GATT协议栈规格包」时先固定完成定义：以 `bluetoothctl` 复跑并满足「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。」，改动范围限定在 BLE GATT/GAP 连接与通知，不顺手修改无关模块。 记录 D03-new-007：对象 BLE GATT/GAP 连接与通知，方法 架构决策记录 ADR，验收命令 `bluetoothctl`。
-2. **输入证据与上下文。** 把 Bluetooth SIG 规范页 的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 ble-gatt-adr，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。
-3. **事实参数与口径。** 引用官方来源 Bluetooth SIG 规范页 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D03-new-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D03-new-007：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。 与异常路径；保留 `bluetoothctl` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D03-new-007）：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D03-new-007）：ADR 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927） 记录。 边界记录（D03-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D03-new-007）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「架构决策记录 ADR模板：BLE GATT协议栈规格包」时先固定完成定义：以 `bluetoothctl` 复跑并满足「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。」，改动范围限定在 BLE GATT/GAP 连接与通知，不顺手修改无关模块。记录 D03-new-007：对象 BLE GATT/GAP 连接与通知，方法架构决策记录 ADR，验收命令 `bluetoothctl`。
+2. **输入证据与上下文。** 把 Bluetooth SIG 规范页的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 ble-gatt-adr，来源锚点 Bluetooth SIG 规范页，算例/预算种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927）。
+3. **事实参数与口径。** 引用官方来源 Bluetooth SIG 规范页时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D03-new-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D03-new-007：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖 ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。与异常路径；保留 `bluetoothctl` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D03-new-007）：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D03-new-007）：ADR 缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927） 记录。边界记录（D03-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D03-new-007）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D03-new-007）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 架构决策记录 ADR 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-007）（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。
+以下命令按 BLE GATT/GAP 连接与通知与架构决策记录 ADR 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-007）（补充：见「架构决策记录 ADR模板：BLE GATT协议栈规格包」）。
 
 ```bash
 bluetoothctl
@@ -138,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D03-new-007）
 
-- **误区 1：** 把「ADR 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-007）。 纠正：规格与测试/接口契约不一致（记录 D03-new-007）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D03-new-007）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D03-new-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-007）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D03-new-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927） 仅作口径说明，上板需仪器与环境记录（D03-new-007）。 纠正：ADR 缺少可测字段或版本引用（记录 D03-new-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-007）。 纠正：规格与测试/接口契约不一致（记录 D03-new-007）。
+- **误区 1：** 把「ADR 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-007）。纠正：规格与测试/接口契约不一致（记录 D03-new-007）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D03-new-007）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D03-new-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-007）。纠正：CCCD 没有写入或写入了错误句柄（记录 D03-new-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3706 示例：帧长 114 B、CRC16=0xAC5A、RSSI -61 dBm、退避 2 s、输入约 1226 token/输出约 466 token（示例单价折算 USD 0.000927） 仅作口径说明，上板需仪器与环境记录（D03-new-007）。纠正：ADR 缺少可测字段或版本引用（记录 D03-new-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-007）。纠正：规格与测试/接口契约不一致（记录 D03-new-007）。
 
 ## 放行检查（D03-new-007）
 
@@ -153,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 协议栈选择 ADR 示例：LwIP vs W5500 硬件栈、Mosquitto 桥接 vs 直连、Thread vs Zigbee。（D03-new-007）
 - [ ] 字段带型号/版本/来源章节（D03-new-007）
 - [ ] 已保存 `bluetoothctl` 的原始输出、退出码与版本/日期（2026-12-16）（D03-new-007）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D03-new-007）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D03-new-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D03-new-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D03-new-007）
 
 ## 参考与互链（D03-new-007）
 
-- R05 配套深化页：[r05-deepen-007-ble-gatt-adr-capture-perm.md](r05-deepen-007-ble-gatt-adr-capture-perm.md)
+- 配套深化页：[r05-deepen-007-ble-gatt-adr-capture-perm.md](r05-deepen-007-ble-gatt-adr-capture-perm.md)
 - 同模块关联：[r05-021-lwip-tcp-prd.md](r05-021-lwip-tcp-prd.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -168,10 +167,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D03-new-007）
 
-以下来源用于「架构决策记录 ADR模板：BLE GATT协议栈规格包」R05 口径核对（记录 D03-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「架构决策记录 ADR模板：BLE GATT协议栈规格包」 口径核对（记录 D03-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-007）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-007）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-007）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-007）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-007）
+
+---
+
+**上一篇**：[BLE GATT/GAP 连接与通知产品需求文档 PRD：规格与验收](./r05-006-ble-gatt-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BLE GATT/GAP 连接与通知接口契约撰写指南](./r05-008-ble-gatt-contract.md)

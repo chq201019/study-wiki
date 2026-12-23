@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：重试定时器 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：重试定时器：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "retry"]
+title: "TDD 红绿重构工作流：重试定时器的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：重试定时器：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "retry"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：重试定时器 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：重试定时器的先写失败测试、最小实现与重构防回归
 
-样例 lzbg58：频率 358 kHz，总线 DMA，接口 ADC，步长 22 KB，样本 81 组。 基线 lzbg58：电流 468 mA；样本 77 份；超时 565 ms；校验 0x1532；总线 DMA；阈值 66 %；主题 TDD 红绿重构工作流：重试定时器。 记录 lzbg58：校验 0xCCC0、电压 2.3 V、阈值 72 %、偏移 0xE0FD、电流 716 mA、掩码 0x7C40。
+样例 lzbg58：频率 358 kHz，总线 DMA，接口 ADC，步长 22 KB，样本 81 组。基线 lzbg58：电流 468 mA；样本 77 份；超时 565 ms；校验 0x1532；总线 DMA；阈值 66 %；主题 TDD 红绿重构工作流：重试定时器。记录 lzbg58：校验 0xCCC0、电压 2.3 V、阈值 72 %、偏移 0xE0FD、电流 716 mA、掩码 0x7C40。
 
 ## 适用范围与核验口径（tpkcah）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 lzbg58：接口 SPI；频率 146 kHz；样本 52 条；重试 7 轮。 复核 lzbg58：电流 416 mA；电压 3.1 V；超时 433 ms；样本 110 组；重试 5 轮；偏移 0xE67B。 示例 lzbg58：功率 312 mW；电流 323 mA；步长 47 KB；接口 SPI。
+基线 lzbg58：接口 SPI；频率 146 kHz；样本 52 条；重试 7 轮。复核 lzbg58：电流 416 mA；电压 3.1 V；超时 433 ms；样本 110 组；重试 5 轮；偏移 0xE67B。示例 lzbg58：功率 312 mW；电流 323 mA；步长 47 KB；接口 SPI。
 
 ## 核心要点（8 条）（tpkcah）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k retry_timer` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-047） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-047） |
 
-归档 lzbg58：样本 101 份，总线 PWM，偏移 0xEBC3，步长 17 KB，时钟 197 MHz。 复核 lzbg58：电压 2.5 V，总线 I2C，偏移 0xEBC3，掩码 0x0DC9，校验 0xA0B8，阈值 93 %。 核对 lzbg58：温度 59 °C；电流 246 mA；偏移 0xEBC3；校验 0x1532；接口 UART；总线 DMA。
+归档 lzbg58：样本 101 份，总线 PWM，偏移 0xEBC3，步长 17 KB，时钟 197 MHz。复核 lzbg58：电压 2.5 V，总线 I2C，偏移 0xEBC3，掩码 0x0DC9，校验 0xA0B8，阈值 93 %。核对 lzbg58：温度 59 °C；电流 246 mA；偏移 0xEBC3；校验 0x1532；接口 UART；总线 DMA。
 
 ```python
 # Red 阶段：重试定时器（D06-new-047）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k retry_timer && git diff --stat
 
 ## 可核验事实清单（10 条）（tpkcah）
 
-- **事实 1：** 记录 D06-new-047：重试定时器 使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x00B5 / 240 ms / 2.3 V / PWM / E0195 / 核验日期：2026-12-17）（D06-new-047）
+- **事实 1：** 记录 D06-new-047：重试定时器使用 pytest / cargo test / JUnit 5，主命令 `git diff --stat`（0x00B5 / 240 ms / 2.3 V / PWM / E0195 / 核验日期：2026-12-17）（D06-new-047）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「重试定时器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0349 / 13 ms / 2.4 V / CAN / E0198 / 核验日期：2026-12-17）（D06-new-047）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x0D31 / 26 ms / 2.5 V / SPI / E0201 / 核验日期：2026-12-17）（D06-new-047）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x01F1 / 39 ms / 2.6 V / SPI / E0204 / 核验日期：2026-12-17）（D06-new-047）
@@ -141,31 +140,35 @@ pytest -q -k retry_timer && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070D2 / 72 MHz / 220 ms / 3.4 V / 87% / 274 KB / R06-D06 / E0652 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070D2 / 72 MHz / 220 ms / 3.4 V / 87% / 274 KB / E0652 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tpkcah）
 
-验收 lzbg58：步长 60 KB，时钟 36 MHz，频率 788 kHz，电压 2.9 V。 核对 lzbg58：频率 87 kHz、总线 CAN、电流 694 mA、重试 2 轮、超时 413 ms。 归档 lzbg58：电流 842 mA，电压 2.7 V，接口 DMA，超时 346 ms，重试 7 次；命令 git diff --stat。
+验收 lzbg58：步长 60 KB，时钟 36 MHz，频率 788 kHz，电压 2.9 V。核对 lzbg58：频率 87 kHz、总线 CAN、电流 694 mA、重试 2 轮、超时 413 ms。归档 lzbg58：电流 842 mA，电压 2.7 V，接口 DMA，超时 346 ms，重试 7 次；命令 git diff --stat。
 
-样例 lzbg58：样本 37 组，时钟 109 MHz，偏移 0xEBC3，频率 645 kHz，电压 3.0 V。 配置 lzbg58：接口 CAN，掩码 0x00D5，步长 14 B，样本 68 组，校验 0xA0B8。 样例 lzbg58：超时 97 ms、掩码 0x00D5、电流 565 mA、样本 67 组、步长 27 B、偏移 0xE67B。
+样例 lzbg58：样本 37 组，时钟 109 MHz，偏移 0xEBC3，频率 645 kHz，电压 3.0 V。配置 lzbg58：接口 CAN，掩码 0x00D5，步长 14 B，样本 68 组，校验 0xA0B8。样例 lzbg58：超时 97 ms、掩码 0x00D5、电流 565 mA、样本 67 组、步长 27 B、偏移 0xE67B。
 
-口径 lzbg58：频率 42 kHz；校验 0xA532；电流 705 mA；温度 94 °C；功率 437 mW；阈值 87 %。 验收 lzbg58：时钟 179 MHz，掩码 0x00D5，电压 2.9 V，阈值 73 %。 记录 lzbg58：电流 691 mA，偏移 0x2563，频率 350 kHz，超时 434 ms，温度 44 °C，掩码 0x7C40。 记录 lzbg58：电流 532 mA、校验 0xA532、重试 7 次、样本 59 条。 记录 lzbg58：接口 GPIO、样本 47 条、超时 509 ms、掩码 0x0DC9、重试 1 轮、电压 2.1 V。
+口径 lzbg58：频率 42 kHz；校验 0xA532；电流 705 mA；温度 94 °C；功率 437 mW；阈值 87 %。验收 lzbg58：时钟 179 MHz，掩码 0x00D5，电压 2.9 V，阈值 73 %。记录 lzbg58：电流 691 mA，偏移 0x2563，频率 350 kHz，超时 434 ms，温度 44 °C，掩码 0x7C40。记录 lzbg58：电流 532 mA、校验 0xA532、重试 7 次、样本 59 条。记录 lzbg58：接口 GPIO、样本 47 条、超时 509 ms、掩码 0x0DC9、重试 1 轮、电压 2.1 V。
 
 ## 关联阅读（tpkcah）
 
-- R06 配套深化页：[r06-deepen-047-d06-tdd-retry-timer.md](r06-deepen-047-d06-tdd-retry-timer.md)
-- 同模块 R06 关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
+- 配套深化页：[r06-deepen-047-d06-tdd-retry-timer.md](r06-deepen-047-d06-tdd-retry-timer.md)
+- 同模块关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yok33：样本 92 条，阈值 70%，超时 299 ms，校验 0x042B，UART 总线 158 MHz，主题 TDD 红绿重构工作流：重试定时器，核验日期 2026-12-17。 记录 yok33：样本 17 条，阈值 93%，超时 357 ms，校验 0x0E6B，DMA 总线 167 MHz，主题 TDD 红绿重构工作流：重试定时器，核验日期 2026-12-17。
+记录 yok33：样本 92 条，阈值 70%，超时 299 ms，校验 0x042B，UART 总线 158 MHz，主题 TDD 红绿重构工作流：重试定时器，核验日期 2026-12-17。记录 yok33：样本 17 条，阈值 93%，超时 357 ms，校验 0x0E6B，DMA 总线 167 MHz，主题 TDD 红绿重构工作流：重试定时器，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（tpkcah）
 
-基线 lzbg58：电压 3.3 V、时钟 93 MHz、重试 3 次、功率 371 mW。 验收 lzbg58：阈值 61 %，电压 2.2 V，超时 54 ms，功率 361 mW，样本 32 组。 基线 lzbg58：重试 2 轮，功率 205 mW，电流 572 mA，电压 2.3 V，步长 19 KB，偏移 0xE67B。 记录 lzbg58：电压 2.0 V，阈值 57 %，重试 3 轮，掩码 0x0DC9，步长 41 B。 提醒 lzbg58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：重试定时器」记录不符以官方最新页面为准。 核对 lzbg58：记录 D06-new-047 的主题为「TDD 红绿重构工作流：重试定时器」，命令 git diff --stat 的退出码与原始输出需一并归档。
+基线 lzbg58：电压 3.3 V、时钟 93 MHz、重试 3 次、功率 371 mW。验收 lzbg58：阈值 61 %，电压 2.2 V，超时 54 ms，功率 361 mW，样本 32 组。基线 lzbg58：重试 2 轮，功率 205 mW，电流 572 mA，电压 2.3 V，步长 19 KB，偏移 0xE67B。记录 lzbg58：电压 2.0 V，阈值 57 %，重试 3 轮，掩码 0x0DC9，步长 41 B。提醒 lzbg58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：重试定时器」记录不符以官方最新页面为准。核对 lzbg58：记录 D06-new-047 的主题为「TDD 红绿重构工作流：重试定时器」，命令 git diff --stat 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：LRU 缓存的先写失败测试、最小实现与重构防回归](./r06-046-d06-tdd-lru-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：配置校验的先写失败测试、最小实现与重构防回归](./r06-048-d06-tdd-config-validator.md)

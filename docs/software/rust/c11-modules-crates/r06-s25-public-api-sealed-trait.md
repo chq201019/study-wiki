@@ -1,16 +1,12 @@
 ---
-title: "C11 模块与 Crate r06-s25：公开 API 最小暴露与 sealed trait 模式"
-description: "C11 模块与 Crate r06-s25：公开 API 最小暴露与 sealed trait 模式：公开 API 最小暴露与 sealed trait 模式（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate 公开 API 最小暴露与 sealed trait 模式"
+description: "C11 模块与 Crate r06-s25：公开 API 最小暴露与 sealed trait 模式：公开 API 最小暴露与 sealed trait 模式（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -27,7 +23,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s25：公开 API 最小暴露与 sealed trait 模式
+# C11 模块与 Crate 公开 API 最小暴露与 sealed trait 模式
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s25｜主题：公开 API 最小暴露与 sealed trait 模式
 
@@ -45,31 +41,31 @@ verified_at: "2026-12-17"
 
 「公开 API 最小暴露与 sealed trait 模式」的验证顺序建议是先类型后逻辑，检查「公开 API 最小暴露与 sealed trait 模式」前，先主机后目标板，整理「公开 API 最小暴露与 sealed trait 模式」笔记时，先成功路径后失败路径。这一节以「公开 API 最小暴露与 sealed trait 模式」为切入口，评审「公开 API 最小暴露与 sealed trait 模式」改动时，练习从规则到代码再到验证的闭环。对「公开 API 最小暴露与 sealed trait 模式」做测试设计时先列边界再写正常路径，测试「公开 API 最小暴露与 sealed trait 模式」边界时，通常能更早暴露约束误解。本节把「公开 API 最小暴露与 sealed trait 模式」的验证基线固定在 edition 2024 与 rustc 1.85.0，复现「公开 API 最小暴露与 sealed trait 模式」失败时，所有输出均由可重复命令产生。把「公开 API 最小暴露与 sealed trait 模式」的结论写成检查表并请同伴复跑，针对「公开 API 最小暴露与 sealed trait 模式」，可以发现遗漏的边界输入与平台假设。
 
-#### 概念地图：公开 API 最小暴露与 sealed trait 模式 的输入、约束与输出
+#### 概念地图：公开 API 最小暴露与 sealed trait 模式的输入、约束与输出
 
-### 要点 1：公开 API 最小暴露与 sealed trait 模式 的工具链支撑
+### 要点 1：公开 API 最小暴露与 sealed trait 模式的工具链支撑
 
-学习「公开 API 最小暴露与 sealed trait 模式」时把「公开 API 最小暴露与 sealed trait 模式 的工具链支撑」拆成输入、约束与输出，测试「公开 API 最小暴露与 sealed trait 模式」边界时，逐项核对更容易发现偏差。与「公开 API 最小暴露与 sealed trait 模式」相关的一条基础事实是，观察「公开 API 最小暴露与 sealed trait 模式」的行为，cargo doc --document-private-items 把私有模块也纳入文档，定位「公开 API 最小暴露与 sealed trait 模式」诊断时，在「公开 API 最小暴露与 sealed trait 模式」中也要按此检查，适合内部 crate 做架构梳理，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，但不应作为公开 API 说明。「公开 API 最小暴露与 sealed trait 模式」的实践价值在于让不变量显式化，就「公开 API 最小暴露与 sealed trait 模式」而言，后续维护者能通过类型与测试确认意图。复习「公开 API 最小暴露与 sealed trait 模式」时先遮住答案预测输出，针对「公开 API 最小暴露与 sealed trait 模式」，再运行示例核对偏差与原因。
+学习「公开 API 最小暴露与 sealed trait 模式」时把「公开 API 最小暴露与 sealed trait 模式的工具链支撑」拆成输入、约束与输出，测试「公开 API 最小暴露与 sealed trait 模式」边界时，逐项核对更容易发现偏差。与「公开 API 最小暴露与 sealed trait 模式」相关的一条基础事实是，观察「公开 API 最小暴露与 sealed trait 模式」的行为，cargo doc --document-private-items 把私有模块也纳入文档，定位「公开 API 最小暴露与 sealed trait 模式」诊断时，在「公开 API 最小暴露与 sealed trait 模式」中也要按此检查，适合内部 crate 做架构梳理，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，但不应作为公开 API 说明。「公开 API 最小暴露与 sealed trait 模式」的实践价值在于让不变量显式化，就「公开 API 最小暴露与 sealed trait 模式」而言，后续维护者能通过类型与测试确认意图。复习「公开 API 最小暴露与 sealed trait 模式」时先遮住答案预测输出，针对「公开 API 最小暴露与 sealed trait 模式」，再运行示例核对偏差与原因。
 
-### 要点 2：公开 API 最小暴露与 sealed trait 模式 的验证顺序
+### 要点 2：公开 API 最小暴露与 sealed trait 模式的验证顺序
 
-对于「公开 API 最小暴露与 sealed trait 模式」的「公开 API 最小暴露与 sealed trait 模式 的验证顺序」，回到「公开 API 最小暴露与 sealed trait 模式」，先问数据归谁所有、借用到哪里结束，迁移「公开 API 最小暴露与 sealed trait 模式」到项目时，再讨论写法。只要涉及「公开 API 最小暴露与 sealed trait 模式」，核对「公开 API 最小暴露与 sealed trait 模式」时，就需要把这条规则放在心上，评审「公开 API 最小暴露与 sealed trait 模式」改动时，feature 在 [features] 中声明，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，default 可被 --no-default-features 关闭，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，用于裁剪无线协议栈或驱动实现。如果「公开 API 最小暴露与 sealed trait 模式」用于嵌入式或并发场景，针对「公开 API 最小暴露与 sealed trait 模式」，请另外标注目标平台与内存序假设。在「公开 API 最小暴露与 sealed trait 模式」的总结里写明适用版本、已知限制与下一步阅读，复盘「公开 API 最小暴露与 sealed trait 模式」时，方便日后回查。
+对于「公开 API 最小暴露与 sealed trait 模式」的「公开 API 最小暴露与 sealed trait 模式的验证顺序」，回到「公开 API 最小暴露与 sealed trait 模式」，先问数据归谁所有、借用到哪里结束，迁移「公开 API 最小暴露与 sealed trait 模式」到项目时，再讨论写法。只要涉及「公开 API 最小暴露与 sealed trait 模式」，核对「公开 API 最小暴露与 sealed trait 模式」时，就需要把这条规则放在心上，评审「公开 API 最小暴露与 sealed trait 模式」改动时，feature 在 [features] 中声明，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，default 可被 --no-default-features 关闭，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，用于裁剪无线协议栈或驱动实现。如果「公开 API 最小暴露与 sealed trait 模式」用于嵌入式或并发场景，针对「公开 API 最小暴露与 sealed trait 模式」，请另外标注目标平台与内存序假设。在「公开 API 最小暴露与 sealed trait 模式」的总结里写明适用版本、已知限制与下一步阅读，复盘「公开 API 最小暴露与 sealed trait 模式」时，方便日后回查。
 
-### 要点 3：公开 API 最小暴露与 sealed trait 模式 的测试切口
+### 要点 3：公开 API 最小暴露与 sealed trait 模式的测试切口
 
-从「公开 API 最小暴露与 sealed trait 模式 的测试切口」出发复盘「公开 API 最小暴露与 sealed trait 模式」，就「公开 API 最小暴露与 sealed trait 模式」而言，应能说出至少一个适用与一个应避免的场景。在「公开 API 最小暴露与 sealed trait 模式」的实验记录里，检查「公开 API 最小暴露与 sealed trait 模式」前，应把这条依据写清楚，复盘「公开 API 最小暴露与 sealed trait 模式」时，文档测试默认编译运行 lib 文档中标记为 rust 的代码块，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，cargo test --doc 可单独执行并验证示例输出。在「公开 API 最小暴露与 sealed trait 模式」的复盘里区分语言规则、库 API 与实现错误三类原因，整理「公开 API 最小暴露与 sealed trait 模式」笔记时，更容易找到根因。「公开 API 最小暴露与 sealed trait 模式」相关的编译输出与运行日志应成对保存，针对「公开 API 最小暴露与 sealed trait 模式」，方便对比规则与行为差异。
+从「公开 API 最小暴露与 sealed trait 模式的测试切口」出发复盘「公开 API 最小暴露与 sealed trait 模式」，就「公开 API 最小暴露与 sealed trait 模式」而言，应能说出至少一个适用与一个应避免的场景。在「公开 API 最小暴露与 sealed trait 模式」的实验记录里，检查「公开 API 最小暴露与 sealed trait 模式」前，应把这条依据写清楚，复盘「公开 API 最小暴露与 sealed trait 模式」时，文档测试默认编译运行 lib 文档中标记为 rust 的代码块，与「公开 API 最小暴露与 sealed trait 模式」的规则对照，cargo test --doc 可单独执行并验证示例输出。在「公开 API 最小暴露与 sealed trait 模式」的复盘里区分语言规则、库 API 与实现错误三类原因，整理「公开 API 最小暴露与 sealed trait 模式」笔记时，更容易找到根因。「公开 API 最小暴露与 sealed trait 模式」相关的编译输出与运行日志应成对保存，针对「公开 API 最小暴露与 sealed trait 模式」，方便对比规则与行为差异。
 
-### 要点 4：公开 API 最小暴露与 sealed trait 模式 的版本差异
+### 要点 4：公开 API 最小暴露与 sealed trait 模式的版本差异
 
-「公开 API 最小暴露与 sealed trait 模式」在「公开 API 最小暴露与 sealed trait 模式 的版本差异」上有明确边界，提示「公开 API 最小暴露与 sealed trait 模式」的实现，越界时要么编译失败，围绕「公开 API 最小暴露与 sealed trait 模式」，要么必须显式改写设计。「公开 API 最小暴露与 sealed trait 模式」的正确行为依赖这条事实，运行「公开 API 最小暴露与 sealed trait 模式」示例时，workspace 用一个 Cargo.lock 统一成员依赖版本，评审「公开 API 最小暴露与 sealed trait 模式」改动时，这也是「公开 API 最小暴露与 sealed trait 模式」要守住的边界，成员 crate 之间可以用路径依赖共享协议类型。围绕「公开 API 最小暴露与 sealed trait 模式」做抽象时，结合「公开 API 最小暴露与 sealed trait 模式」，先保证小函数可测试，迁移「公开 API 最小暴露与 sealed trait 模式」到项目时，再决定是否引入 trait 或宏。将「公开 API 最小暴露与 sealed trait 模式」的检查项并入团队评审模板，按「公开 API 最小暴露与 sealed trait 模式」的规则，能让同类问题在提交前被发现。
+「公开 API 最小暴露与 sealed trait 模式」在「公开 API 最小暴露与 sealed trait 模式的版本差异」上有明确边界，提示「公开 API 最小暴露与 sealed trait 模式」的实现，越界时要么编译失败，围绕「公开 API 最小暴露与 sealed trait 模式」，要么必须显式改写设计。「公开 API 最小暴露与 sealed trait 模式」的正确行为依赖这条事实，运行「公开 API 最小暴露与 sealed trait 模式」示例时，workspace 用一个 Cargo.lock 统一成员依赖版本，评审「公开 API 最小暴露与 sealed trait 模式」改动时，这也是「公开 API 最小暴露与 sealed trait 模式」要守住的边界，成员 crate 之间可以用路径依赖共享协议类型。围绕「公开 API 最小暴露与 sealed trait 模式」做抽象时，结合「公开 API 最小暴露与 sealed trait 模式」，先保证小函数可测试，迁移「公开 API 最小暴露与 sealed trait 模式」到项目时，再决定是否引入 trait 或宏。将「公开 API 最小暴露与 sealed trait 模式」的检查项并入团队评审模板，按「公开 API 最小暴露与 sealed trait 模式」的规则，能让同类问题在提交前被发现。
 
-### 要点 5：公开 API 最小暴露与 sealed trait 模式 的工程经验
+### 要点 5：公开 API 最小暴露与 sealed trait 模式的工程经验
 
-先画出「公开 API 最小暴露与 sealed trait 模式」在「公开 API 最小暴露与 sealed trait 模式 的工程经验」下的数据流，讲清「公开 API 最小暴露与 sealed trait 模式」时，再决定函数签名与错误类型，复盘「公开 API 最小暴露与 sealed trait 模式」时，能少走弯路。从类型系统角度看「公开 API 最小暴露与 sealed trait 模式」，定位「公开 API 最小暴露与 sealed trait 模式」诊断时，需要掌握，讨论「公开 API 最小暴露与 sealed trait 模式」时，pub(crate)、pub(super) 与私有项控制可见性边界，在「公开 API 最小暴露与 sealed trait 模式」中也要按此检查，外部只能访问明确公开的接口。因此在C11 模块与 Crate里处理「公开 API 最小暴露与 sealed trait 模式」时，结合「公开 API 最小暴露与 sealed trait 模式」，应把验证命令写进日常流程，就「公开 API 最小暴露与 sealed trait 模式」而言，而不是依赖记忆。「公开 API 最小暴露与 sealed trait 模式」的示例常量应标注为演示数据，检查「公开 API 最小暴露与 sealed trait 模式」前，真实部署前按硬件或协议规范重新取值。
+先画出「公开 API 最小暴露与 sealed trait 模式」在「公开 API 最小暴露与 sealed trait 模式的工程经验」下的数据流，讲清「公开 API 最小暴露与 sealed trait 模式」时，再决定函数签名与错误类型，复盘「公开 API 最小暴露与 sealed trait 模式」时，能少走弯路。从类型系统角度看「公开 API 最小暴露与 sealed trait 模式」，定位「公开 API 最小暴露与 sealed trait 模式」诊断时，需要掌握，讨论「公开 API 最小暴露与 sealed trait 模式」时，pub(crate)、pub(super) 与私有项控制可见性边界，在「公开 API 最小暴露与 sealed trait 模式」中也要按此检查，外部只能访问明确公开的接口。因此在C11 模块与 Crate里处理「公开 API 最小暴露与 sealed trait 模式」时，结合「公开 API 最小暴露与 sealed trait 模式」，应把验证命令写进日常流程，就「公开 API 最小暴露与 sealed trait 模式」而言，而不是依赖记忆。「公开 API 最小暴露与 sealed trait 模式」的示例常量应标注为演示数据，检查「公开 API 最小暴露与 sealed trait 模式」前，真实部署前按硬件或协议规范重新取值。
 
-### 要点 6：公开 API 最小暴露与 sealed trait 模式 的工程落点
+### 要点 6：公开 API 最小暴露与 sealed trait 模式的工程落点
 
-「公开 API 最小暴露与 sealed trait 模式 的工程落点」决定「公开 API 最小暴露与 sealed trait 模式」的适用边界，从「公开 API 最小暴露与 sealed trait 模式」出发，越界时编译器通常给出明确错误码或帮助信息。「公开 API 最小暴露与 sealed trait 模式」之所以这样工作，核对「公开 API 最小暴露与 sealed trait 模式」时，底层原因在于，分析「公开 API 最小暴露与 sealed trait 模式」数据流时，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，这也是「公开 API 最小暴露与 sealed trait 模式」要守住的边界，所有成员共享一个 Cargo.lock。在「公开 API 最小暴露与 sealed trait 模式」的排错过程中，测试「公开 API 最小暴露与 sealed trait 模式」边界时，把失败样例保留为测试或注释，定位「公开 API 最小暴露与 sealed trait 模式」诊断时，能防止同类问题再次出现。「公开 API 最小暴露与 sealed trait 模式」的测试名应描述行为与边界，观察「公开 API 最小暴露与 sealed trait 模式」的行为，失败时无需打开实现就能判断预期。
+「公开 API 最小暴露与 sealed trait 模式的工程落点」决定「公开 API 最小暴露与 sealed trait 模式」的适用边界，从「公开 API 最小暴露与 sealed trait 模式」出发，越界时编译器通常给出明确错误码或帮助信息。「公开 API 最小暴露与 sealed trait 模式」之所以这样工作，核对「公开 API 最小暴露与 sealed trait 模式」时，底层原因在于，分析「公开 API 最小暴露与 sealed trait 模式」数据流时，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，这也是「公开 API 最小暴露与 sealed trait 模式」要守住的边界，所有成员共享一个 Cargo.lock。在「公开 API 最小暴露与 sealed trait 模式」的排错过程中，测试「公开 API 最小暴露与 sealed trait 模式」边界时，把失败样例保留为测试或注释，定位「公开 API 最小暴露与 sealed trait 模式」诊断时，能防止同类问题再次出现。「公开 API 最小暴露与 sealed trait 模式」的测试名应描述行为与边界，观察「公开 API 最小暴露与 sealed trait 模式」的行为，失败时无需打开实现就能判断预期。
 
 ### 本节关键事实核对（公开 API 最小暴露与 sealed trait 模式）
 
@@ -80,7 +76,7 @@ verified_at: "2026-12-17"
 
 ## 主机示例
 
-#### 示例 1：公开 API 最小暴露与 sealed trait 模式 的主机程序
+#### 示例 1：公开 API 最小暴露与 sealed trait 模式的主机程序
 
 ```rust
 // 主题：公开 API 最小暴露与 sealed trait 模式（r06-025 示例 · edition 2024 · rustc 1.85）
@@ -99,7 +95,7 @@ fn main() {
 
 示例 1 的「公开 API 最小暴露与 sealed trait 模式」输出包含标签与关键数值，可用于与本节预期输出逐项核对。用「公开 API 最小暴露与 sealed trait 模式」示例自检时，输出需等于：`tag=r06-025 checksum=26 test=pass`。
 
-#### 示例 2：公开 API 最小暴露与 sealed trait 模式 的主机程序
+#### 示例 2：公开 API 最小暴露与 sealed trait 模式的主机程序
 
 ```rust
 // 主题：公开 API 最小暴露与 sealed trait 模式（r06-025 示例 · edition 2024 · rustc 1.85）
@@ -120,7 +116,7 @@ fn main() {
 
 示例 2 为「公开 API 最小暴露与 sealed trait 模式」构造了最小验证场景，建议先读代码预测输出再运行对照。「公开 API 最小暴露与 sealed trait 模式」预期输出：`tag=r06-025 frame=r06-025:7 version=r06-025-v1`。
 
-#### 代码 3：公开 API 最小暴露与 sealed trait 模式 的命令核验验证
+#### 代码 3：公开 API 最小暴露与 sealed trait 模式的命令核验验证
 
 ```bash
 # 核验命令（r06-025 · 公开 API 最小暴露与 sealed trait 模式 · edition 2024 / rustc 1.85）
@@ -134,13 +130,13 @@ cargo test --all-targets
 
 ## 常见坑与编译错误案例
 
-1. 「公开 API 最小暴露与 sealed trait 模式」里常见的问题是：workspace 所有成员共享依赖解析，某个成员的 feature 可能通过特性合并影响其他成员，必须用 cargo tree 检查实际启用组合 排查时先写最小复现并核对第一条诊断。
+1. 「公开 API 最小暴露与 sealed trait 模式」里常见的问题是：workspace 所有成员共享依赖解析，某个成员的 feature 可能通过特性合并影响其他成员，必须用 cargo tree 检查实际启用组合排查时先写最小复现并核对第一条诊断。
 
-2. 围绕「公开 API 最小暴露与 sealed trait 模式」做代码审查时，把这一条列为检查项：成员用 dep.workspace = true 但根 workspace.dependencies 未声明该依赖，或成员写错继承字段导致解析错误 必要时用断言固定约束。
+2. 围绕「公开 API 最小暴露与 sealed trait 模式」做代码审查时，把这一条列为检查项：成员用 dep.workspace = true 但根 workspace.dependencies 未声明该依赖，或成员写错继承字段导致解析错误必要时用断言固定约束。
 
-3. 在「公开 API 最小暴露与 sealed trait 模式」的评审中，出现：模块私有项没有通过 pub use 暴露，外部调用方只能写又长又脆的内部路径 通常说明实现者没有核对类型签名或运行期前提。
+3. 在「公开 API 最小暴露与 sealed trait 模式」的评审中，出现：模块私有项没有通过 pub use 暴露，外部调用方只能写又长又脆的内部路径通常说明实现者没有核对类型签名或运行期前提。
 
-4. 练习「公开 API 最小暴露与 sealed trait 模式」时如果遇到：workspace 成员之间版本约束不一致，cargo tree 中出现同一内部 crate 的多个版本 建议对照官方文档逐项核对签名与约束。
+4. 练习「公开 API 最小暴露与 sealed trait 模式」时如果遇到：workspace 成员之间版本约束不一致，cargo tree 中出现同一内部 crate 的多个版本建议对照官方文档逐项核对签名与约束。
 
 围绕「公开 API 最小暴露与 sealed trait 模式」的常见坑与编译错误，按「公开 API 最小暴露与 sealed trait 模式」的规则，先核对「公开 API 最小暴露与 sealed trait 模式」的诊断线索，检查「公开 API 最小暴露与 sealed trait 模式」前，再回到「公开 API 最小暴露与 sealed trait 模式」的构建与运行结果逐项排查。
 
@@ -156,7 +152,7 @@ cargo test --all-targets
 
 ### 练习 2（概念）：公开 API 最小暴露与 sealed trait 模式
 
-概念题，梳理「公开 API 最小暴露与 sealed trait 模式」的约束，判断「只要记住语法就能安全使用 公开 API 最小暴露与 sealed trait 模式」是否正确并说明理由。
+概念题，梳理「公开 API 最小暴露与 sealed trait 模式」的约束，判断「只要记住语法就能安全使用公开 API 最小暴露与 sealed trait 模式」是否正确并说明理由。
 
 参考答案，围绕「公开 API 最小暴露与 sealed trait 模式」，比较「公开 API 最小暴露与 sealed trait 模式」两个示例的差异可发现它们分别覆盖正常路径与边界路径，分析「公开 API 最小暴露与 sealed trait 模式」数据流时，输出字段的一一对应关系就是验收依据。针对「公开 API 最小暴露与 sealed trait 模式」的答案同时给出「公开 API 最小暴露与 sealed trait 模式」的适用前提与一个反例，运行「公开 API 最小暴露与 sealed trait 模式」示例时，便于同伴核对。
 
@@ -166,13 +162,13 @@ cargo test --all-targets
 
 参考答案，围绕「公开 API 最小暴露与 sealed trait 模式」，围绕「公开 API 最小暴露与 sealed trait 模式」做复盘时，结合「公开 API 最小暴露与 sealed trait 模式」，把失败输入、实际诊断、修复差异与回归测试合并成一条可追溯记录。记录「公开 API 最小暴露与 sealed trait 模式」结论时注明「公开 API 最小暴露与 sealed trait 模式」所用工具链与版本，评审「公开 API 最小暴露与 sealed trait 模式」改动时，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：公开 API 最小暴露与 sealed trait 模式 的代码审查
+### 练习 4（代码阅读与找错）：公开 API 最小暴露与 sealed trait 模式的代码审查
 
 代码阅读题，整理「公开 API 最小暴露与 sealed trait 模式」笔记时，在「公开 API 最小暴露与 sealed trait 模式」示例中找出至少一处可省略的克隆、临时变量或显式标注，就「公开 API 最小暴露与 sealed trait 模式」而言，并验证修改后输出不变。
 
 参考答案，迁移「公开 API 最小暴露与 sealed trait 模式」到项目时，为「公开 API 最小暴露与 sealed trait 模式」设计数据结构时先确定所有权与生命周期，提示「公开 API 最小暴露与 sealed trait 模式」的实现，再选择借用、智能指针或内部可变性方案。
 
-### 练习 5（编程与调试）：公开 API 最小暴露与 sealed trait 模式 的落地任务
+### 练习 5（编程与调试）：公开 API 最小暴露与 sealed trait 模式的落地任务
 
 嵌入式模型任务，理解「公开 API 最小暴露与 sealed trait 模式」后，在主机上用固定输入模拟「公开 API 最小暴露与 sealed trait 模式」涉及的采样、配置或错误恢复流程，复现「公开 API 最小暴露与 sealed trait 模式」失败时，明确标注哪些结论仍需目标板确认。
 
@@ -193,7 +189,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 学习收尾：公开 API 最小暴露与 sealed trait 模式 的验收标准
+#### 学习收尾：公开 API 最小暴露与 sealed trait 模式的验收标准
 
 想更扎实掌握「公开 API 最小暴露与 sealed trait 模式」，验证「公开 API 最小暴露与 sealed trait 模式」输出时，可继续追问「公开 API 最小暴露与 sealed trait 模式」在更大项目中的边界、性能与错误处理，观察「公开 API 最小暴露与 sealed trait 模式」的行为，再把「公开 API 最小暴露与 sealed trait 模式」与下一节主题连接成知识网络。
 
@@ -204,3 +200,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，记录「公开 API 最小暴露与 sealed trait 模式」结论时，关于「公开 API 最小暴露与 sealed trait 模式」，核对「公开 API 最小暴露与 sealed trait 模式」时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「公开 API 最小暴露与 sealed trait 模式」命令以 rustc 1.85 与 edition 2024 为准，检查「公开 API 最小暴露与 sealed trait 模式」前，核对「公开 API 最小暴露与 sealed trait 模式」的寄存器、引脚或时钟时，讨论「公开 API 最小暴露与 sealed trait 模式」时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s24-rustdoc-doctest-readme-include](./r06-s24-rustdoc-doctest-readme-include.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s26-cargo-tree-feature-duplicate-audit](./r06-s26-cargo-tree-feature-duplicate-audit.md)

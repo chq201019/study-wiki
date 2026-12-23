@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：版本日志与读者反馈"
-description: "版本日志与读者反馈：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "changelog"]
+description: "版本日志与读者反馈：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "changelog"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：版本日志与读者反馈
 
-核对 dutx79：偏移 0xF716，校验 0xB8FA，电流 32 mA，温度 23 °C，总线 I2C，步长 52 B。 复核 dutx79：时钟 27 MHz，阈值 79 %，超时 490 ms，频率 733 kHz，接口 DMA，样本 69 条；主题 版本日志与读者反馈。 验收 dutx79：重试 6 轮，功率 686 mW，步长 10 B，超时 568 ms，时钟 223 MHz。
+核对 dutx79：偏移 0xF716，校验 0xB8FA，电流 32 mA，温度 23 °C，总线 I2C，步长 52 B。复核 dutx79：时钟 27 MHz，阈值 79 %，超时 490 ms，频率 733 kHz，接口 DMA，样本 69 条；主题版本日志与读者反馈。验收 dutx79：重试 6 轮，功率 686 mW，步长 10 B，超时 568 ms，时钟 223 MHz。
 
 ## 适用范围与核验口径（dobyph）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 dutx79：步长 7 KB、重试 1 轮、功率 154 mW、温度 92 °C、阈值 64 %。 口径 dutx79：阈值 60 %，功率 505 mW，温度 46 °C，超时 333 ms，电流 853 mA，时钟 205 MHz。 复核 dutx79：电流 141 mA；时钟 65 MHz；频率 499 kHz；功率 223 mW。
+归档 dutx79：步长 7 KB、重试 1 轮、功率 154 mW、温度 92 °C、阈值 64 %。口径 dutx79：阈值 60 %，功率 505 mW，温度 46 °C，超时 333 ms，电流 853 mA，时钟 205 MHz。复核 dutx79：电流 141 mA；时钟 65 MHz；频率 499 kHz；功率 223 mW。
 
 ## 核心要点（8 条）（dobyph）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-010） |
 | `python3 scripts/linkcheck.py --page changelog-feedback` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-010） |
 
-样例 dutx79：样本 93 份；超时 198 ms；重试 6 轮；偏移 0x2DEB。 核对 dutx79：总线 UART；时钟 122 MHz；频率 447 kHz；功率 844 mW；重试 3 轮；样本 104 条。 复核 dutx79：电流 625 mA，掩码 0x70F9，样本 22 份，超时 237 ms。
+样例 dutx79：样本 93 份；超时 198 ms；重试 6 轮；偏移 0x2DEB。核对 dutx79：总线 UART；时钟 122 MHz；频率 447 kHz；功率 844 mW；重试 3 轮；样本 104 条。复核 dutx79：电流 625 mA，掩码 0x70F9，样本 22 份，超时 237 ms。
 
 ```python
 # 主题：版本日志与读者反馈（D20-new-010）
@@ -143,27 +142,30 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050F2 / 56 MHz / 252 ms / 3.2 V / 73% / 306 KB / R06-D20 / E0708 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050F2 / 56 MHz / 252 ms / 3.2 V / 73% / 306 KB / E0708 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dobyph）
 
-基线 dutx79：温度 57 °C、阈值 77 %、时钟 150 MHz、掩码 0xCFA6、总线 GPIO、重试 4 次。 归档 dutx79：电流 84 mA，时钟 188 MHz，总线 I2C，样本 119 组，步长 16 B。 样例 dutx79：样本 78 条、时钟 153 MHz、接口 I2C、重试 6 轮；命令 curl -sI https://docs.example/page。
+基线 dutx79：温度 57 °C、阈值 77 %、时钟 150 MHz、掩码 0xCFA6、总线 GPIO、重试 4 次。归档 dutx79：电流 84 mA，时钟 188 MHz，总线 I2C，样本 119 组，步长 16 B。样例 dutx79：样本 78 条、时钟 153 MHz、接口 I2C、重试 6 轮；命令 curl -sI https://docs.example/page。
 
-口径 dutx79：电压 2.4 V；超时 345 ms；接口 GPIO；重试 8 次；校验 0x868A。 口径 dutx79：电压 1.8 V；校验 0xB8FA；时钟 172 MHz；超时 445 ms；温度 86 °C。 样例 dutx79：校验 0x6D4D；电压 2.2 V；接口 UART；阈值 58 %。
+口径 dutx79：电压 2.4 V；超时 345 ms；接口 GPIO；重试 8 次；校验 0x868A。口径 dutx79：电压 1.8 V；校验 0xB8FA；时钟 172 MHz；超时 445 ms；温度 86 °C。样例 dutx79：校验 0x6D4D；电压 2.2 V；接口 UART；阈值 58 %。
 
-核对 dutx79：步长 10 B、总线 CAN、接口 ADC、样本 119 份、阈值 80 %。 对照 dutx79：超时 587 ms、步长 64 KB、校验 0x23E1、时钟 176 MHz、电流 503 mA。 验收 dutx79：超时 257 ms，电流 829 mA，重试 5 轮，温度 43 °C，频率 197 kHz，掩码 0xBF1B。 对照 dutx79：掩码 0x81A6、样本 62 份、电压 1.8 V、时钟 155 MHz、重试 7 轮。 跟踪 dutx79：超时 143 ms，时钟 160 MHz，掩码 0xDB01，总线 I2C，电流 644 mA。
+核对 dutx79：步长 10 B、总线 CAN、接口 ADC、样本 119 份、阈值 80 %。对照 dutx79：超时 587 ms、步长 64 KB、校验 0x23E1、时钟 176 MHz、电流 503 mA。验收 dutx79：超时 257 ms，电流 829 mA，重试 5 轮，温度 43 °C，频率 197 kHz，掩码 0xBF1B。对照 dutx79：掩码 0x81A6、样本 62 份、电压 1.8 V、时钟 155 MHz、重试 7 轮。跟踪 dutx79：超时 143 ms，时钟 160 MHz，掩码 0xDB01，总线 I2C，电流 644 mA。
 
 ## 关联阅读（dobyph）
 
-- R06 原位补强原页：[pitfalls.mdx](../pitfalls.mdx)
-- 同模块 R06 关联页（D20-new-003）：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
+- 同模块关联页（D20-new-003）：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dobyph）
 
-样例 dutx79：步长 60 B，超时 483 ms，样本 40 份，校验 0x8254。 样例 dutx79：步长 20 KB；超时 131 ms；电流 363 mA；偏移 0x2DEB；频率 481 kHz。 记录 dutx79：阈值 84 %、超时 82 ms、时钟 47 MHz、频率 374 kHz、电压 2.2 V。 配置 dutx79：超时 311 ms，总线 GPIO，温度 93 °C，频率 625 kHz，步长 13 B。 提醒 dutx79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「版本日志与读者反馈」记录不符以官方最新页面为准。 核对 dutx79：记录 D20-new-010 的主题为「版本日志与读者反馈」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+样例 dutx79：步长 60 B，超时 483 ms，样本 40 份，校验 0x8254。样例 dutx79：步长 20 KB；超时 131 ms；电流 363 mA；偏移 0x2DEB；频率 481 kHz。记录 dutx79：阈值 84 %、超时 82 ms、时钟 47 MHz、频率 374 kHz、电压 2.2 V。配置 dutx79：超时 311 ms，总线 GPIO，温度 93 °C，频率 625 kHz，步长 13 B。提醒 dutx79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「版本日志与读者反馈」记录不符以官方最新页面为准。核对 dutx79：记录 D20-new-010 的主题为「版本日志与读者反馈」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：审查反模式修订](./r06-009-review-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：易变信息巡查—— 失败案例、复现验证与清单](./r06-deepen-001-volatile-info-patrol.md)

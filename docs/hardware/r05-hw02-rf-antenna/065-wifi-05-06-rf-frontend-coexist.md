@@ -1,15 +1,12 @@
 ---
 category: hardware
-description: IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存：面向 HW-02 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-HW-02-119）。
-round: R05
+description: IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存：面向 HW-02 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
 - IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - hardware
 - hw-02
 - 无线网络协议
@@ -27,73 +24,73 @@ verified_at: '2026-12-16'
 
 # IPEX/U.FL 馈线与同轴转接：射频前端 PA/LNA 与共存（清单）
 
-> 主题记录 R05-HW-02-119：HW-02 的 IPEX/U.FL 馈线与同轴转接 在 射频前端 PA/LNA 与共存 上涉及 Wi-Fi 无线局域网，本文把公式、代码、测量卡与错误码放在同一页。
+> 主题记录：HW-02 的 IPEX/U.FL 馈线与同轴转接在射频前端 PA/LNA 与共存上涉及 Wi-Fi 无线局域网，本文把公式、代码、测量卡与错误码放在同一页。
 
 ## 知识点 1：边界先行：IPEX/U.FL 馈线与同轴转接与射频前端 PA/LNA 与共存
 
-如果只保留一条关于 IPEX/U.FL 馈线与同轴转接 的结论，R05-HW-02-119 认为是先量清 UFL/ANT 的电平与 5.0 V 供电，再读回 RF_MATCH_PI，不要直接在软件里反复改参数。若只能保留一项验收证据，R05-HW-02-119 选择 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
+如果只保留一条关于 IPEX/U.FL 馈线与同轴转接的结论，认为是先量清 UFL/ANT 的电平与 5.0 V 供电，再读回 RF_MATCH_PI，不要直接在软件里反复改参数。若只能保留一项验收证据，选择信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。
 
-R05-HW-02-119 将主题 Wi-Fi 无线局域网 与 清单 模式绑定，所有结论都带 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 的适用条件。
+ 将主题 Wi-Fi 无线局域网与清单模式绑定，所有结论都带信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 的适用条件。
 
-- 记录号：R05-HW-02-119；对象：IPEX/U.FL 馈线与同轴转接（HW-02 / Wi-Fi 无线局域网）。
+- 记录号：；对象：IPEX/U.FL 馈线与同轴转接（HW-02 / Wi-Fi 无线局域网）。
 - 关键约束：U.FL 连接器特征阻抗 50 Ω，1.13 mm 线径 2.4 GHz 衰减约 0.6 dB/m，SMA 转接体需锁紧并做应力释放。
 - 目标模式：清单；主参考：通用无线/网络硬件设计与测量。
-- 核心判据：UFL/ANT 电平/波形、RF_MATCH_PI 读回与 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 同时成立（R05-HW-02-119）。
+- 核心判据：UFL/ANT 电平/波形、RF_MATCH_PI 读回与 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 同时成立。
 
-下表把 R05-HW-02-119 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
 | F1 对象与型号 | IPEX/U.FL 馈线与同轴转接（HW-02）：U.FL 连接器特征阻抗 50 Ω，1.13 mm 线径 2.4 GHz 衰减约 0.6 dB/m，SMA 转接体需锁紧并做应力释放 |
 | F2 关键条件 | SSID LabNet-729、信道 11（20 MHz）、发射 20 dBm、天线 0 dBi、5 m 处 RSSI -34.2 dBm |
-| F3 寄存器/配置 | RF_MATCH_PI 与 WIFI_MODULE_EN；接口调用 wifi_conducted_measure() / antenna_clearance_check() |
+| F3 寄存器/配置 | RF_MATCH_PI 与 WIFI_MODULE_EN；接口调用 wifi_conducted_measure / antenna_clearance_check |
 | F4 引脚/通道 | UFL/ANT；中断/事件 WIFI_EN_IRQ |
 | F5 异常与边界 | EIRP 超限；VSWR > 2:1 |
 | F6 公式/判据 | FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 20+0−54.2=-34.2 dBm，相对灵敏度 -92 dBm 余量 57.8 dB |
-| F7 工具链/平台 | 通用无线/网络硬件设计与测量；数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪；记录号 R05-HW-02-119 |
+| F7 工具链/平台 | 通用无线/网络硬件设计与测量；数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪；记录号 |
 | F8 资料与版本 | ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记；IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：异常定位：IPEX/U.FL 馈线与同轴转接的EIRP 超限
 
-面对 IPEX/U.FL 馈线与同轴转接 的异常，R05-HW-02-119 按“供电 5.0 V→共地→引脚/天线→RF_MATCH_PI 配置→WIFI_EN_IRQ 计数→协议状态”六层排查。若 IPEX/U.FL 馈线与同轴转接 的 射频前端 PA/LNA 与共存 只在带载或远距离失败，R05-HW-02-119 会对比空载与满载、近场与远场的 RF_MATCH_PI 读回、RSSI/SNR 与日志差异。
+面对 IPEX/U.FL 馈线与同轴转接的异常，按“供电 5.0 V→共地→引脚/天线→RF_MATCH_PI 配置→WIFI_EN_IRQ 计数→协议状态”六层排查。若 IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存只在带载或远距离失败，会对比空载与满载、近场与远场的 RF_MATCH_PI 读回、RSSI/SNR 与日志差异。
 
-R05-HW-02-119 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-HW-02-119） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | UFL/ANT 复用、时钟/供电、RF_MATCH_PI 未使能 | 读回 RF_MATCH_PI 与 WIFI_MODULE_EN，量供电 5.0 V | 按初始化顺序修复并回归 |
 | EIRP 超限 | 配置错误/天线匹配/远端不可达/证书问题 | 查 WIFI_EN_IRQ 计数、UFL/ANT 波形与抓包 | 修正配置、匹配或证书后重试 |
-| VSWR > 2:1 | 信号弱/信道干扰/时序或超时不匹配 | 记录 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
+| VSWR > 2:1 | 信号弱/信道干扰/时序或超时不匹配 | 记录信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-HW-02-119 的边界测试覆盖 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 与 EIRP 超限 / VSWR > 2:1，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 与 EIRP 超限 / VSWR > 2:1，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-HW-02-119）：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 EIRP 超限 与 VSWR > 2:1；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 EIRP 超限与 VSWR > 2:1；修复前后写回复盘表。
 
 ## 知识点 3：IPEX/U.FL 馈线与同轴转接与相邻方案的对照
 
-从选型看，R05-HW-02-119 认为 IPEX/U.FL 馈线与同轴转接 适合 清单 场景的前提是 U.FL 连接器特征阻抗 50 Ω，1.13 mm 线径 2.4 GHz 衰减约 0.6 dB/m，SMA 转接体需锁紧并做应力释放；若条件变化，需重新核算 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 余量。与纯软件方案相比，R05-HW-02-119 指出 IPEX/U.FL 馈线与同轴转接 的硬件卸载/专用模组能降低 CPU 与内存占用，但需要匹配协议版本与认证要求。
+从选型看，认为 IPEX/U.FL 馈线与同轴转接适合清单场景的前提是 U.FL 连接器特征阻抗 50 Ω，1.13 mm 线径 2.4 GHz 衰减约 0.6 dB/m，SMA 转接体需锁紧并做应力释放；若条件变化，需重新核算 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms 余量。与纯软件方案相比，指出 IPEX/U.FL 馈线与同轴转接的硬件卸载/专用模组能降低 CPU 与内存占用，但需要匹配协议版本与认证要求。
 
-R05-HW-02-119 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-HW-02-119） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用无线/网络硬件设计与测量 + wifi_conducted_measure() + UFL/ANT | 数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪 验证 |
+| 本页方案 | 通用无线/网络硬件设计与测量 + wifi_conducted_measure + UFL/ANT | 数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
-| 移植注意 | RF_MATCH_PI、WIFI_EN_IRQ 与 antenna_clearance_check() 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | RF_MATCH_PI、WIFI_EN_IRQ 与 antenna_clearance_check 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-HW-02-119 所引 ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记；IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记 以 2026-12-16 核验；升级 SDK 或更换修订版后用 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 回归 wifi_conducted_measure() 与 EIRP 超限。
+ 所引 ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记；IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记以 2026-12-16 核验；升级 SDK 或更换修订版后用信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 回归 wifi_conducted_measure 与 EIRP 超限。
 
-- 兼容提醒（R05-HW-02-119）：核对 UFL/ANT 复用、RF_MATCH_PI/WIFI_MODULE_EN 位域与 WIFI_EN_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 UFL/ANT 复用、RF_MATCH_PI/WIFI_MODULE_EN 位域与 WIFI_EN_IRQ 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存实测与复核
 
-在 R05-HW-02-119 的复核表中，IPEX/U.FL 馈线与同轴转接 的台架读数与理论值并列，误差按相对值或 dB 给出，超差必须能追溯到接线、固件或环境。复核 IPEX/U.FL 馈线与同轴转接 的 射频前端 PA/LNA 与共存（R05-HW-02-119）需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms。
+在的复核表中，IPEX/U.FL 馈线与同轴转接的台架读数与理论值并列，误差按相对值或 dB 给出，超差必须能追溯到接线、固件或环境。复核 IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms。
 
-R05-HW-02-119 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
+ 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
 
-| 测量项（R05-HW-02-119） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 射频/天线 | ch 11 / 20 MHz | VSWR 1.2 (S11 20.8 dB) | 回波损耗 ＜-10 dB | VNA SOLT 校准到天线口 |
 | 发射/接收 | TX 20 dBm + 0 dBi | 5 m 处 -34.2 dBm | 余量 ≥57.8 dB | 频谱仪 + iperf3 拉距 |
@@ -101,21 +98,21 @@ R05-HW-02-119 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）�
 | 连接/省电 | DTIM 省电 | 连接保持 ≥30 min | 无异常断开 | 串口日志 + 电流探头 |
 | 边界/合规 | EIRP 超限 | EIRP 不超法规限值 | 温升与功耗在预算内 | 传导测试 + 热像仪 |
 
-R05-HW-02-119 的数值口径为 datasheet，在 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 条件下用 数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪 复核；超差时按故障树核对 UFL/ANT 与 WIFI_MODULE_EN。
+ 的数值口径为 datasheet，在信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 条件下用数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪复核；超差时按故障树核对 UFL/ANT 与 WIFI_MODULE_EN。
 
 ## 知识点 5：机制拆解：射频前端 PA/LNA 与共存如何作用于IPEX/U.FL 馈线与同轴转接
 
-R05-HW-02-119 特别指出 IPEX/U.FL 馈线与同轴转接 的 射频前端 PA/LNA 与共存 不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。对于 IPEX/U.FL 馈线与同轴转接，R05-HW-02-119 提醒量程与协议参数是两件事：wifi_conducted_measure() 的配置参数需与 UFL/ANT 的硬件电平和 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 匹配，否则会误判为链路故障。
+ 特别指出 IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。对于 IPEX/U.FL 馈线与同轴转接，提醒量程与协议参数是两件事：wifi_conducted_measure 的配置参数需与 UFL/ANT 的硬件电平和信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 匹配，否则会误判为链路故障。
 
-- 平台事实（R05-HW-02-119）：2.4 GHz λ/4=31.2 mm，PCB 天线净空区需 ≥15 mm×10 mm，π 型匹配把回波损耗调到 ＜-10 dB。
-- 对象与接口（R05-HW-02-119）：IPEX/U.FL 馈线与同轴转接 必须同时核对 UFL/ANT、RF_MATCH_PI 与 WIFI_MODULE_EN 的实测/读回条件。
-- 公式展开（R05-HW-02-119）：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 20+0−54.2=-34.2 dBm，相对灵敏度 -92 dBm 余量 57.8 dB。
+- 平台事实：2.4 GHz λ/4=31.2 mm，PCB 天线净空区需 ≥15 mm×10 mm，π 型匹配把回波损耗调到 ＜-10 dB。
+- 对象与接口：IPEX/U.FL 馈线与同轴转接必须同时核对 UFL/ANT、RF_MATCH_PI 与 WIFI_MODULE_EN 的实测/读回条件。
+- 公式展开：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 20+0−54.2=-34.2 dBm，相对灵敏度 -92 dBm 余量 57.8 dB。
 
-R05-HW-02-119 的公式口径按 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-HW-02-119 的核对基线（通用无线/网络硬件设计与测量，2026-12-16 资料口径）：
+ 的核对基线（通用无线/网络硬件设计与测量，2026-12-16 资料口径）：
 
-| 基线项（R05-HW-02-119） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 5.0 V ±5%，峰值电流 450 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 64 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
@@ -126,19 +123,19 @@ R05-HW-02-119 的核对基线（通用无线/网络硬件设计与测量，2026-
 
 ## 知识点 6：射频前端 PA/LNA 与共存实操：IPEX/U.FL 馈线与同轴转接接线与初始化
 
-接线前在 R05-HW-02-119 中用万用表确认 5.0 V 电源极性、共地与 UFL/ANT 无短路，再上电执行 wifi_conducted_measure() 初始化。对 IPEX/U.FL 馈线与同轴转接 的 射频前端 PA/LNA 与共存，R05-HW-02-119 把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。
+接线前在中用万用表确认 5.0 V 电源极性、共地与 UFL/ANT 无短路，再上电执行 wifi_conducted_measure 初始化。对 IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存，把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。
 
-可复现步骤（R05-HW-02-119）：
-1. 确认 通用无线/网络硬件设计与测量 工具链（数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪）版本与目标型号，记录 R05-HW-02-119 的 HW-02 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认通用无线/网络硬件设计与测量工具链（数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪）版本与目标型号，记录的 HW-02 基线与 2026-12-16 资料版本。
 2. 核对 UFL/ANT 的复用、外围匹配/上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
-3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 RF_MATCH_PI、WIFI_MODULE_EN，调用 wifi_conducted_measure() 并立即读回。
-4. 以 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 条件触发测试，保存 UFL/ANT 波形或抓包与 antenna_clearance_check() 输出，按 R05-HW-02-119 记录延迟/吞吐/误差。
-5. 注入 EIRP 超限 对应异常，确认 WIFI_EN_IRQ 计数、重连/保护动作与恢复时间符合本页故障树（R05-HW-02-119）。
+3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 RF_MATCH_PI、WIFI_MODULE_EN，调用 wifi_conducted_measure 并立即读回。
+4. 以信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 条件触发测试，保存 UFL/ANT 波形或抓包与 antenna_clearance_check 输出，按记录延迟/吞吐/误差。
+5. 注入 EIRP 超限对应异常，确认 WIFI_EN_IRQ 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-HW-02-119，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-HW-02-119 | IPEX/U.FL 馈线与同轴转接 | LabNet-729 | ch 11 (20 MHz) | 20 dBm
+//  | IPEX/U.FL 馈线与同轴转接 | LabNet-729 | ch 11 (20 MHz) | 20 dBm
 /* 目标：wifi_conducted_measure() 连接热点并读回 RF_MATCH_PI / WIFI_MODULE_EN，引脚 UFL/ANT */
 int r05_wifi_join(void) {
     /* 1) 初始化射频与 NVS/配置：wifi_conducted_measure() */
@@ -148,42 +145,46 @@ int r05_wifi_join(void) {
     return (int)1000;
 }
 /* 调试：antenna_clearance_check()；天线 UFL/ANT 需 50Ω 匹配与净空 */
-/* platform=hwgen cid=R05-HW-02-119 obj=IPEX/U.FL 馈线与同轴转接 api=wifi_conducted_measure() reg=RF_MATCH_PI pin=UFL/ANT */
+/* platform=hwgen cid= obj=IPEX/U.FL 馈线与同轴转接 api=wifi_conducted_measure() reg=RF_MATCH_PI pin=UFL/ANT */
 ```
 
-配套台架/网络检查命令（R05-HW-02-119，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-HW-02-119 台架/网络检查：IPEX/U.FL 馈线与同轴转接 / 射频前端 PA/LNA 与共存
+#  台架/网络检查：IPEX/U.FL 馈线与同轴转接 / 射频前端 PA/LNA 与共存
 # 期望：信道 11/20 MHz、20 dBm、RSSI -34.2 dBm；RF_MATCH_PI 读回与写入一致，UFL/ANT 电平/波形正常
 # 若失败：先查 WIFI_MODULE_EN 状态位、EIRP 超限 与 VSWR > 2:1，再记录 SSID LabNet-729、信道 11（20 MHz）、发射 20 dBm、天线 0 dBi、5 m 处 RSSI -34.2 dBm
-echo "case=R05-HW-02-119 batch=HW-02 topic=wifi pin=UFL/ANT tool=数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪"
+echo "case= batch=HW-02 topic=wifi pin=UFL/ANT tool=数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪"
 ```
 
 
-现场记录 R05-HW-02-119：IPEX/U.FL 馈线与同轴转接 的 清单 版本首次联网即报 EIRP 超限；检查发现 UFL/ANT 复用与默认配置冲突、RF_MATCH_PI 写入顺序错误；按 antenna_clearance_check() → wifi_conducted_measure() 的顺序修正并复测 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm，30 分钟无断连。
+现场记录：IPEX/U.FL 馈线与同轴转接的清单版本首次联网即报 EIRP 超限；检查发现 UFL/ANT 复用与默认配置冲突、RF_MATCH_PI 写入顺序错误；按 antenna_clearance_check → wifi_conducted_measure 的顺序修正并复测信道 11/20 MHz、20 dBm、RSSI -34.2 dBm，30 分钟无断连。
 
 ## 知识点 7：IPEX/U.FL 馈线与同轴转接验收清单与归档
 
-在 R05-HW-02-119 的最终归档中，IPEX/U.FL 馈线与同轴转接 的 射频前端 PA/LNA 与共存 必须保留原始日志/CSV、频谱或示波器截图、寄存器转储与测试脚本。把 IPEX/U.FL 馈线与同轴转接 交接给团队时，R05-HW-02-119 附上接线图、物料清单、固件版本、数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪 版本与 2026-12-16 核验日期。
+在的最终归档中，IPEX/U.FL 馈线与同轴转接的射频前端 PA/LNA 与共存必须保留原始日志/CSV、频谱或示波器截图、寄存器转储与测试脚本。把 IPEX/U.FL 馈线与同轴转接交接给团队时，附上接线图、物料清单、固件版本、数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪版本与 2026-12-16 核验日期。
 
-R05-HW-02-119 交付前逐项勾选：
-- [ ] 确认 IPEX/U.FL 馈线与同轴转接 型号/修订版、通用无线/网络硬件设计与测量 工具链版本（数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪）与记录号 R05-HW-02-119 已归档。
-- [ ] 核对 R05-HW-02-119 的 UFL/ANT 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
-- [ ] 读回 RF_MATCH_PI 与 WIFI_MODULE_EN，确认 wifi_conducted_measure() 调用成功且无 EIRP 超限。
-- [ ] 用频谱仪/示波器/抓包实测 R05-HW-02-119 的 信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 与 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms。
-- [ ] 完成 清单 边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 VSWR > 2:1 注入。
-- [ ] 保存 R05-HW-02-119 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+ 交付前逐项勾选：
+- [ ] 确认 IPEX/U.FL 馈线与同轴转接型号/修订版、通用无线/网络硬件设计与测量工具链版本（数据手册 + 频谱仪/矢网/示波器/抓包 + 网络分析仪）与记录号已归档。
+- [ ] 核对的 UFL/ANT 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- [ ] 读回 RF_MATCH_PI 与 WIFI_MODULE_EN，确认 wifi_conducted_measure 调用成功且无 EIRP 超限。
+- [ ] 用频谱仪/示波器/抓包实测的信道 11/20 MHz、20 dBm、RSSI -34.2 dBm 与 20 MHz/12 Mbps、RSSI -34.2 dBm、重传上限 3 次、Beacon 100 ms。
+- [ ] 完成清单边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 VSWR > 2:1 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-HW-02-119 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-HW-02-119）：ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记；IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记；寄存器、引脚、射频/协议参数均为面向 IPEX/U.FL 馈线与同轴转接 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记；IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记；寄存器、引脚、射频/协议参数均为面向 IPEX/U.FL 馈线与同轴转接的工程示例/复核基线，核验日期 2026-12-16。
 
-## 交叉链接（R05-HW-02-119）
+## 交叉链接
 
-以下链接用于把 R05-HW-02-119 中的 IPEX/U.FL 馈线与同轴转接 与 射频前端 PA/LNA 与共存 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 IPEX/U.FL 馈线与同轴转接与射频前端 PA/LNA 与共存放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [LoRaWAN OTAA 入网流程：OTA 升级与回滚（抓包）](/docs/software/r05-sw05-wireless-provisioning/090-lorawan-10-13-ota-rollback)（软件编程 · SW-05）
-- [深化：l1 硬件阶段：工程习惯与代码规范（实战）](/docs/course/cr-01-deepen/165-shenhua-obj02-asp22)（课程路线 · CR-01）
-- [深化：STM32WB/WL 内置无线 SoC：固件/SDK 版本对照（清单）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-011)（芯片专栏 · CH-01）
+- [l1 硬件阶段：工程习惯与代码规范（实战）](/docs/course/cr-01-deepen/165-shenhua-obj02-asp22)（课程路线 · CR-01）
+- [STM32WB/WL 内置无线 SoC：固件/SDK 版本对照（清单）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-011)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[天线匹配器件布局与寄生：屏蔽罩与接地回流](./064-wifi-10-14-shield-ground.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[IPEX/U.FL 馈线与同轴转接：EMC 预测试与认证项（低功耗）](./066-wifi-05-15-emc-pre-cert.md)

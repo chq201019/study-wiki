@@ -1,15 +1,13 @@
 ---
-title: "跨平台移植指南+验证清单 外设/寄存器速查表：音频 / I2S / PDM（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-007）"
-description: "跨平台移植指南+验证清单 外设/寄存器速查表：音频 / I2S / PDM；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 与 源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单外设/寄存器速查表：音频 / I2S / PDM（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）"
+description: "跨平台移植指南+验证清单外设/寄存器速查表：音频 / I2S / PDM；适用 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号与源/目标平台官方 SDK 与工具链 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台移植指南+验证清单 / ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 / 源/目标平台官方 SDK 与工具链 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台移植指南+验证清单 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台移植指南+验证清单 外设/寄存器速查表：音频 / I2S / PDM（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 · R01-007）
+# 跨平台移植指南+验证清单外设/寄存器速查表：音频 / I2S / PDM（ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）
 
-> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台移植指南+验证清单（代表型号：ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号）｜ **SDK/工具链**：源/目标平台官方 SDK 与工具链 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **音频 / I2S / PDM**：关键寄存器/接口 ESP32 I2S/PDM（按型号）；STM32 I2S/SAI（部分）；RP2040 PIO I2S/PDM；nRF I2S/PDM（按型号）；AVR/8051 无（PWM/外部 DAC）；MSP430 无（PWM/定时）；Linux ALSA/I2S；配置与用法：音频需要稳定时钟（MCLK/BCLK/LRCLK）与缓冲/DMA；易错/边界：I2S 时钟/格式（Philips/左对齐）、主从配置；功放电源/爆音；PDM 需抽取滤波。
 2. **以太网 MAC / PHY** 寄存器组：ESP32 无内置 Ethernet（部分模组/外部 PHY）；STM32 ETH MAC（部分系列）；RP2040 无（PIO/SPI ENC28J60/W5500）；nRF 无（外接）；AVR/8051 外接 W5100/W5500；MSP430 无；Linux 原生以太网 PHY；使用要点：高速接口差异大：RMII/MII/SPI；PHY 时钟/复位/中断；限制条件：PCB 差分走线/RJ45 变压器；PHY 地址/MDIO；链路自协商；SPI 以太网吞吐受限；初始化前先确认外设时钟/引脚复用与复位值。
 3. **跨平台 I2C 配置** — 配置入口 ESP32 i2c_master_bus_config/i2c_master_transmit；STM32 HAL_I2C_Mem_Read/Write；RP2040 i2c_write_blocking；nRF TWIM；AVR TWI 状态机；8051 软件 I2C；MSP430 UCB I2C；Linux /dev/i2c-N；上拉电阻 1.8k–10k 到 3.3V；时钟 100k/400k；从机地址 7-bit 左移；边界条件：I2C 挂死需 9 时钟恢复；地址冲突；SMBus 与 I2C 差异；上拉电压不能超过主控耐压；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-4. **跨平台电气/模块接线**：关键寄存器/接口 见各平台模块接线表：电平/上拉/限流/共地/驱动电流；配置与用法：3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；易错/边界：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证。
+4. **跨平台电气/模块接线**：关键寄存器/接口见各平台模块接线表：电平/上拉/限流/共地/驱动电流；配置与用法：3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；易错/边界：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证。
 5. **跨平台低功耗** 寄存器组：ESP32 deep/light sleep；STM32 Sleep/Stop/Standby；RP2040 dormant；nRF System ON idle/System OFF；AVR power-down；STC 空闲/掉电；MSP430 LPM0–4.5；Linux suspend；使用要点：各模式关闭的时钟域/唤醒源不同；外设漏电需单独优化；限制条件：实测 µA 电流；拆除调试器/LED/上拉；唤醒后重配时钟与外设；初始化前先确认外设时钟/引脚复用与复位值。
 6. **USB 控制器** — 配置入口 ESP32-S2/S3 OTG + C3/C6/S3 Serial-JTAG；STM32 USB FS/HS（按系列）；RP2040 USB 1.1 FS；nRF52840/5340 USB FS；AVR ATmega32U4 USB；8051 STC8H USB（部分）；MSP430F5529 USB；Linux USB 主/设备控制器；统一使用 TinyUSB/设备栈或厂商库；注意时钟/端点/描述符/枚举；边界条件：D+/D- 差分走线/ESD/供电；USB 时钟精度；不同芯片控制器版本/端点数量不同；使用 USB 时相关 GPIO 被占用；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **DAC / 模拟输出**：关键寄存器/接口 ESP32 classic/S2 DAC 8-bit；STM32 DAC 12-bit（部分）；RP2040 无 DAC（PWM+RC/PIO）；nRF 无 DAC；AVR 无 DAC；8051 外接 DAC；MSP430 无 DAC（PWM/比较器）；Linux 外接 I2C/SPI DAC 或 PWM；配置与用法：无 DAC 平台用 PWM+RC/I2S/I2C DAC 替代；注意分辨率/带宽/带载；易错/边界：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台移植指南+验证清单（R01）
+# 跨平台检查片段：跨平台移植指南+验证清单
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：音频 / I2S / PDM
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-排查 跨平台移植指南+验证清单 的「音频 / I2S / PDM」问题时，先对照本表确认 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查跨平台移植指南+验证清单的「音频 / I2S / PDM」问题时，先对照本表确认 ESP32 ↔ STM32 / RP2040 ↔ STM32 / AVR ↔ 8051 / nRF ↔ STM32 / MCU ↔ Linux SBC / 同系列跨型号的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：I2S 时钟/格式（Philips/左对齐）、主从配置；功放电源/爆音；PDM 需抽取滤波。
 - 边界条件：PCB 差分走线/RJ45 变压器；PHY 地址/MDIO；链路自协商；SPI 以太网吞吐受限。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台移植指南+验证清单 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台移植指南+验证清单对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-porting-periph-001](./r01-cross-porting-periph-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单外设/寄存器速查表：跨平台 Timer/中断（ESP32 ↔ STM3](./r01-cross-porting-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单外设/寄存器速查表：GPIO 矩阵 / 复用功能（AF）（ESP32](./r01-cross-porting-periph-008.md)

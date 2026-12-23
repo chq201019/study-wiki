@@ -1,15 +1,13 @@
 ---
-title: "STM32WB/WL API 对照速查表：RTC 时间/闹钟（STM32WB5MMG · R01-002）"
-description: "STM32WB/WL API 对照速查表：RTC 时间/闹钟；适用 STM32WB5MMG 与 STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32WB/WL API 对照速查表：RTC 时间/闹钟（STM32WB5MMG）"
+description: "STM32WB/WL API 对照速查表：RTC 时间/闹钟；适用 STM32WB5MMG 与 STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32WB/WL / STM32WB5MMG / STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STM32WB/WL 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# STM32WB/WL API 对照速查表：RTC 时间/闹钟（STM32WB5MMG · R01-002）
+# STM32WB/WL API 对照速查表：RTC 时间/闹钟（STM32WB5MMG）
 
-> **适用型号/版本**：STM32WB/WL（代表型号：STM32WB5MMG）｜ **SDK/工具链**：STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32WB/WL（代表型号：STM32WB5MMG）｜ **SDK/工具链**：STM32CubeWB v1.19.0 / STM32CubeWL v1.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,33 +34,33 @@ sources:
 ## 12 个核心要点
 
 1. **RTC 时间/闹钟**：STM32 HAL：`HAL: HAL_RTC_SetTime/SetDate(); HAL_RTC_SetAlarm_IT(); HAL_RTC_GetTime/Date()`；LL/寄存器：`LL/寄存器: RTC_TR/DR/CR/PRER/ISR；RCC_BDCR 使能 LSE；解锁备份域`；差异/注意：备份域写保护 DBP；LSE 起振；HAL RTC 读时间/日期顺序要求；VBAT 供电。
-2. **低功耗进入/唤醒** — STM32 HAL 写法：HAL: HAL_PWR_EnterSLEEPMode()/STOPMode()/STANDBYMode(); HAL_SuspendTick()；LL/寄存器 写法：LL/寄存器: PWR_CR/CSR 配置；WFI/WFE；RTC 唤醒配置；迁移边界：Stop/Standby 时钟/内存保持不同；唤醒后时钟/外设需重配；调试器连接影响功耗；注意初始化顺序/时钟与错误返回。
-3. **ADC 采样**：STM32 HAL → HAL: HAL_ADC_Start(&hadc); HAL_ADC_PollForConversion(); HAL_ADC_GetValue()；DMA 多通道；LL/寄存器 → LL/寄存器: 配置 ADC_CR/SQR/SMPR；启动转换等 EOC；读 DR；关键差异：校准/参考电压/采样时间；ADC 时钟限制；DMA 缓冲；不同系列寄存器（F1/F4/H7）差异；封装时保留统一错误码与超时。
+2. **低功耗进入/唤醒** — STM32 HAL 写法：HAL: HAL_PWR_EnterSLEEPMode/STOPMode/STANDBYMode; HAL_SuspendTick；LL/寄存器写法：LL/寄存器: PWR_CR/CSR 配置；WFI/WFE；RTC 唤醒配置；迁移边界：Stop/Standby 时钟/内存保持不同；唤醒后时钟/外设需重配；调试器连接影响功耗；注意初始化顺序/时钟与错误返回。
+3. **ADC 采样**：STM32 HAL → HAL: HAL_ADC_Start(&hadc); HAL_ADC_PollForConversion; HAL_ADC_GetValue；DMA 多通道；LL/寄存器 → LL/寄存器: 配置 ADC_CR/SQR/SMPR；启动转换等 EOC；读 DR；关键差异：校准/参考电压/采样时间；ADC 时钟限制；DMA 缓冲；不同系列寄存器（F1/F4/H7）差异；封装时保留统一错误码与超时。
 4. **SPI 收发**：STM32 HAL：`HAL: HAL_SPI_Transmit(&hspi, tx, len, timeout); HAL_SPI_Receive(); HAL_SPI_TransmitReceive()`；LL/寄存器：`LL/寄存器: SPI_CR1/CR2/SR/DR + 等待 TXE/RXNE；DMA`；差异/注意：CPOL/CPHA/位宽/NSS 配置；HAL 阻塞超时；SPI 时钟上限 ≤PCLK/2；片选手动控制时序。
-5. **RCC 时钟配置** — STM32 HAL 写法：CubeMX 图形化时钟树生成 SystemClock_Config()；HAL_RCC_OscConfig/ClockConfig；LL/寄存器 写法：LL/寄存器: RCC_CR/PLLCFGR/CFGR/xxxENR；Flash latency 与 Cache；迁移边界：HSE 起振/负载电容；PLL 配置与目标主频；外设时钟使能；F7/H7 Cache/MPU；注意初始化顺序/时钟与错误返回。
-6. **外部中断**：STM32 HAL → HAL: HAL_GPIO_EXTI_Callback(uint16_t pin) 中处理；HAL_NVIC_EnableIRQ()；LL/寄存器 → LL/寄存器: 配置 SYSCFG_EXTICR + EXTI_IMR/RTSR/FTSR + NVIC；EXTIx_IRQHandler 清 PR；关键差异：EXTI 线按引脚编号共享（PA0/PB0 不能同时）；回调在 ISR 上下文，避免阻塞；共享变量 volatile；封装时保留统一错误码与超时。
+5. **RCC 时钟配置** — STM32 HAL 写法：CubeMX 图形化时钟树生成 SystemClock_Config；HAL_RCC_OscConfig/ClockConfig；LL/寄存器写法：LL/寄存器: RCC_CR/PLLCFGR/CFGR/xxxENR；Flash latency 与 Cache；迁移边界：HSE 起振/负载电容；PLL 配置与目标主频；外设时钟使能；F7/H7 Cache/MPU；注意初始化顺序/时钟与错误返回。
+6. **外部中断**：STM32 HAL → HAL: HAL_GPIO_EXTI_Callback(uint16_t pin) 中处理；HAL_NVIC_EnableIRQ；LL/寄存器 → LL/寄存器: 配置 SYSCFG_EXTICR + EXTI_IMR/RTSR/FTSR + NVIC；EXTIx_IRQHandler 清 PR；关键差异：EXTI 线按引脚编号共享（PA0/PB0 不能同时）；回调在 ISR 上下文，避免阻塞；共享变量 volatile；封装时保留统一错误码与超时。
 7. **USB CDC/设备**：STM32 HAL：`HAL: MX_USB_DEVICE_Init(); CDC_Transmit_FS(); CDC_Receive_FS 回调`；LL/寄存器：`LL/寄存器/自定义 USB 栈: USB 外设寄存器 + 端点/描述符`；差异/注意：时钟 48MHz 精度；D+/D- 走线；VBUS 检测；不同系列 USB 外设差异；驱动/描述符。
-8. **GPIO 初始化/输出** — STM32 HAL 写法：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；LL/寄存器 写法：LL/寄存器: LL_GPIO_SetPinMode/gpio MODER; GPIOx->BSRR = pin; GPIOx->ODR ^= pin；迁移边界：HAL 带参数检查/句柄开销；LL/寄存器更快更小；现代系列复位默认模拟模式；F1 与 F4+ 复用配置不同；注意初始化顺序/时钟与错误返回。
+8. **GPIO 初始化/输出** — STM32 HAL 写法：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；LL/寄存器写法：LL/寄存器: LL_GPIO_SetPinMode/gpio MODER; GPIOx->BSRR = pin; GPIOx->ODR ^= pin；迁移边界：HAL 带参数检查/句柄开销；LL/寄存器更快更小；现代系列复位默认模拟模式；F1 与 F4+ 复用配置不同；注意初始化顺序/时钟与错误返回。
 9. **STM32duino/Arduino 兼容**：STM32 HAL → Arduino: pinMode/digitalWrite/analogRead/Serial/Wire/SPI（STM32duino 核心）；LL/寄存器 → HAL/LL: 直接 HAL/LL 或寄存器；STM32duino 底层调用 HAL；关键差异：STM32duino 板型/核心版本差异；引脚编号映射（PA0 = digital pin，映射按板卡核对）；定时器/库占用资源；封装时保留统一错误码与超时。
 10. **GPIO 读取/上下拉**：STM32 HAL：`HAL: HAL_GPIO_ReadPin(GPIOx, pin) == GPIO_PIN_SET`；LL/寄存器：`LL: LL_GPIO_IsInputPinSet(); 寄存器 GPIOx->IDR & pin`；差异/注意：确认已配置输入/上拉；FT 引脚 5V 容忍不等于 ADC 引脚；机械按键消抖。
-11. **IWDG 看门狗** — STM32 HAL 写法：HAL: HAL_IWDG_Init(&hiwdg); HAL_IWDG_Refresh(&hiwdg)；LL/寄存器 写法：LL/寄存器: IWDG_KR=0xCCCC 启动，PR/RLR 配置，KR=0xAAAA 喂狗；迁移边界：IWDG 启动后不可关闭；LSI 频率偏差；调试暂停冻结需 DBGMCU；不要只在中断喂狗；注意初始化顺序/时钟与错误返回。
-12. **定时器中断/延时**：STM32 HAL → HAL: HAL_TIM_Base_Start_IT(&htim); HAL_TIM_PeriodElapsedCallback()；HAL_Delay(ms)；LL/寄存器 → LL/寄存器: TIMx_PSC/ARR/DIER + NVIC；SysTick 直接配置；关键差异：HAL_Delay 依赖 SysTick/中断；RTOS 中用 osDelay；回调中避免阻塞；优先级；封装时保留统一错误码与超时。
+11. **IWDG 看门狗** — STM32 HAL 写法：HAL: HAL_IWDG_Init(&hiwdg); HAL_IWDG_Refresh(&hiwdg)；LL/寄存器写法：LL/寄存器: IWDG_KR=0xCCCC 启动，PR/RLR 配置，KR=0xAAAA 喂狗；迁移边界：IWDG 启动后不可关闭；LSI 频率偏差；调试暂停冻结需 DBGMCU；不要只在中断喂狗；注意初始化顺序/时钟与错误返回。
+12. **定时器中断/延时**：STM32 HAL → HAL: HAL_TIM_Base_Start_IT(&htim); HAL_TIM_PeriodElapsedCallback；HAL_Delay(ms)；LL/寄存器 → LL/寄存器: TIMx_PSC/ARR/DIER + NVIC；SysTick 直接配置；关键差异：HAL_Delay 依赖 SysTick/中断；RTOS 中用 osDelay；回调中避免阻塞；优先级；封装时保留统一错误码与超时。
 
 ## 对照表
 
 | 功能 | API A（STM32 HAL） | API B（LL/寄存器） | 差异/注意 |
 | --- | --- | --- | --- |
-| RTC 时间/闹钟 | HAL: HAL_RTC_SetTime/SetDate(); HAL_RTC_SetAlarm_IT(); HAL_RTC_GetTime/Date() | LL/寄存器: RTC_TR/DR/CR/PRER/ISR；RCC_BDCR 使能 LSE；解锁备份域 | 备份域写保护 DBP；LSE 起振；HAL RTC 读时间/日期顺序要求；VBAT 供电 |
-| 低功耗进入/唤醒 | HAL: HAL_PWR_EnterSLEEPMode()/STOPMode()/STANDBYMode(); HAL_SuspendTick() | LL/寄存器: PWR_CR/CSR 配置；WFI/WFE；RTC 唤醒配置 | Stop/Standby 时钟/内存保持不同；唤醒后时钟/外设需重配；调试器连接影响功耗 |
-| ADC 采样 | HAL: HAL_ADC_Start(&hadc); HAL_ADC_PollForConversion(); HAL_ADC_GetValue()；DMA 多通道 | LL/寄存器: 配置 ADC_CR/SQR/SMPR；启动转换等 EOC；读 DR | 校准/参考电压/采样时间；ADC 时钟限制；DMA 缓冲；不同系列寄存器（F1/F4/H7）差异 |
-| SPI 收发 | HAL: HAL_SPI_Transmit(&hspi, tx, len, timeout); HAL_SPI_Receive(); HAL_SPI_TransmitReceive() | LL/寄存器: SPI_CR1/CR2/SR/DR + 等待 TXE/RXNE；DMA | CPOL/CPHA/位宽/NSS 配置；HAL 阻塞超时；SPI 时钟上限 ≤PCLK/2；片选手动控制时序 |
-| RCC 时钟配置 | CubeMX 图形化时钟树生成 SystemClock_Config()；HAL_RCC_OscConfig/ClockConfig | LL/寄存器: RCC_CR/PLLCFGR/CFGR/xxxENR；Flash latency 与 Cache | HSE 起振/负载电容；PLL 配置与目标主频；外设时钟使能；F7/H7 Cache/MPU |
-| 外部中断 | HAL: HAL_GPIO_EXTI_Callback(uint16_t pin) 中处理；HAL_NVIC_EnableIRQ() | LL/寄存器: 配置 SYSCFG_EXTICR + EXTI_IMR/RTSR/FTSR + NVIC；EXTIx_IRQHandler 清 PR | EXTI 线按引脚编号共享（PA0/PB0 不能同时）；回调在 ISR 上下文，避免阻塞；共享变量 volatile |
+| RTC 时间/闹钟 | HAL: HAL_RTC_SetTime/SetDate; HAL_RTC_SetAlarm_IT; HAL_RTC_GetTime/Date | LL/寄存器: RTC_TR/DR/CR/PRER/ISR；RCC_BDCR 使能 LSE；解锁备份域 | 备份域写保护 DBP；LSE 起振；HAL RTC 读时间/日期顺序要求；VBAT 供电 |
+| 低功耗进入/唤醒 | HAL: HAL_PWR_EnterSLEEPMode/STOPMode/STANDBYMode; HAL_SuspendTick | LL/寄存器: PWR_CR/CSR 配置；WFI/WFE；RTC 唤醒配置 | Stop/Standby 时钟/内存保持不同；唤醒后时钟/外设需重配；调试器连接影响功耗 |
+| ADC 采样 | HAL: HAL_ADC_Start(&hadc); HAL_ADC_PollForConversion; HAL_ADC_GetValue；DMA 多通道 | LL/寄存器: 配置 ADC_CR/SQR/SMPR；启动转换等 EOC；读 DR | 校准/参考电压/采样时间；ADC 时钟限制；DMA 缓冲；不同系列寄存器（F1/F4/H7）差异 |
+| SPI 收发 | HAL: HAL_SPI_Transmit(&hspi, tx, len, timeout); HAL_SPI_Receive; HAL_SPI_TransmitReceive | LL/寄存器: SPI_CR1/CR2/SR/DR + 等待 TXE/RXNE；DMA | CPOL/CPHA/位宽/NSS 配置；HAL 阻塞超时；SPI 时钟上限 ≤PCLK/2；片选手动控制时序 |
+| RCC 时钟配置 | CubeMX 图形化时钟树生成 SystemClock_Config；HAL_RCC_OscConfig/ClockConfig | LL/寄存器: RCC_CR/PLLCFGR/CFGR/xxxENR；Flash latency 与 Cache | HSE 起振/负载电容；PLL 配置与目标主频；外设时钟使能；F7/H7 Cache/MPU |
+| 外部中断 | HAL: HAL_GPIO_EXTI_Callback(uint16_t pin) 中处理；HAL_NVIC_EnableIRQ | LL/寄存器: 配置 SYSCFG_EXTICR + EXTI_IMR/RTSR/FTSR + NVIC；EXTIx_IRQHandler 清 PR | EXTI 线按引脚编号共享（PA0/PB0 不能同时）；回调在 ISR 上下文，避免阻塞；共享变量 volatile |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32WB/WL GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32WB/WL GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-stm32-wb-wl-api-004](./r01-stm32-wb-wl-api-004.md)
+
+---
+
+**上一篇**：[STM32WB/WL API 对照速查表：GPIO 读取/上下拉（STM32WB55CGU6](./r01-stm32-wb-wl-api-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB/WL API 对照速查表：外部中断（STM32WL55JCI6](./r01-stm32-wb-wl-api-003.md)

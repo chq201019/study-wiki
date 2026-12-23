@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（ATmega168PA · R02-007）"
-description: "其他 AVR 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码；适用 ATmega168PA 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（ATmega168PA）"
+description: "其他 AVR 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码；适用 ATmega168PA 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/avr-other"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "avr-other"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega168PA / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（ATmega168PA · R02-007）
+# 其他 AVR 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（ATmega168PA）
 
-> **适用型号/版本**：其他 AVR（代表：ATmega168PA）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：其他 AVR（代表：ATmega168PA）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提 · ICP1 输入捕获与 Timer 编码**：量产签核前复核 DDRx/PORTx/PINx（经典 megaAVR） 的外设时钟/复位是否已使能；avr-size --format=avr --mcu=atmega1284p firmware.elf 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设置顺序（焦点 DDRx/PORTx/PINx（经典 megaAVR））（ICP1 输入捕获与 Timer 编码）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 DDRx/PORTx/PINx（经典 megaAVR） 与 PCICR/PCMSKx（经典） 校验写入生效。
 8. **ICP1 输入捕获与 Timer 编码｜中断优先级与并发**：WDT_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **ICP1 输入捕获与 Timer 编码 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 其他 AVR；ATmega4809 烧录需 UPDI 而非 ISP（用错编程器接口） 是「ICP1 输入捕获与 Timer 编码」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **ICP1 输入捕获与 Timer 编码 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到其他 AVR；ATmega4809 烧录需 UPDI 而非 ISP（用错编程器接口） 是「ICP1 输入捕获与 Timer 编码」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · ICP1 输入捕获与 Timer 编码**：运用 avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i、avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 或调试器读回 DDRx/PORTx/PINx（经典 megaAVR） 与外设状态寄存器；结合 ATmega168PA D0–D13（兼容 Uno 布局） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验（ICP1 输入捕获与 Timer 编码）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PORTA–F PINnCTRL（ATmega4809） 等目标寄存器逐项测试。
+11. **迁移与兼容性查验（ICP1 输入捕获与 Timer 编码）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 PORTA–F PINnCTRL（ATmega4809） 等目标寄存器逐项测试。
 12. **ICP1 输入捕获与 Timer 编码｜来源与边界说明**：核验日期 2026-12-16；基于 Microchip 8-bit AVR Errata 汇总（2026-12 核验） 与 Microchip ATmega48A/48PA/88A/88PA/168A/168PA/328/P Datasheet DS40002061；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · ATmega168PA · R02-007
+/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · ATmega168PA · 
  * 主题: ICP1 输入捕获与 Timer 编码 | 焦点: DDRx/PORTx/PINx（经典 megaAVR） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,35 +78,35 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-围绕 其他 AVR 的「ICP1 输入捕获与 Timer 编码」，先在实板或仿真中复验 DDRx/PORTx/PINx（经典 megaAVR），再对照 PCICR/PCMSKx（经典） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕其他 AVR 的「ICP1 输入捕获与 Timer 编码」，先在实板或仿真中复验 DDRx/PORTx/PINx（经典 megaAVR），再对照 PCICR/PCMSKx（经典） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ATmega4809 烧录需 UPDI 而非 ISP（用错编程器接口）。
 - fuse 设定错误导致晶振/时钟异常。
 - AT90USB1286 USB 不枚举（晶振/PLL/LUFA 时钟设定）。
-- 复现边界：R02-007 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「ICP1 输入捕获与 Timer 编码」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（ATmega168PA）：围绕「ICP1 输入捕获与 Timer 编码」在 DDRx/PORTx/PINx（经典 megaAVR） 上搭建最小测试，记录 `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` 的输出，并查验 `DDRx/PORTx/PINx（经典 megaAVR）` 的读回值。
-- 任务 B：以 PCICR/PCMSKx（经典） 作交叉排查，对照 `TCB0_CTRLA/CCMP（ATmega4809）` 与 `INT0_vect` 排查周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 PCICR/PCMSKx（经典） 作交叉排查，对照 `TCB0_CTRLA/CCMP（ATmega4809）` 与 `INT0_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ATmega4809 运用经典 DDRB/PORTB 寄存器写不生效（应运用 PORTB_DIR/OUT）」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega168PA｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 ATmega168PA｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | 其他 AVR | ATmega168PA
+#  复核命令单 | 其他 AVR | ATmega168PA
 # 主题: ICP1 输入捕获与 Timer 编码 | 焦点: DDRx/PORTx/PINx（经典 megaAVR）
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega1284p firmware.elf
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-avr-other-periph-008.md)
+- [相关速查表：（同系列同表型）](./r02-avr-other-periph-008.md)
+
+---
+
+**上一篇**：[其他 AVR 外设/寄存器速查表：DDRx/PORTx 方向与上拉寄存器（ATtiny412](./r02-avr-other-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATmega1284P · R](./r02-avr-other-periph-008.md)

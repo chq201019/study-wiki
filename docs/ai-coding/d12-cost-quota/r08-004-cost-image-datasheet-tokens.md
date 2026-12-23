@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：图像数据手册 token 核算"
-description: "图像数据手册 token 核算：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "图像数据手册 token 核算"]
+title: " 成本与配额管理：图像数据手册 token 核算"
+description: "图像数据手册 token 核算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "图像数据手册 token 核算"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：图像数据手册 token 核算
+# 成本与配额管理：图像数据手册 token 核算
 
-拆解 wydk31 检查时采样 步长 2006 byte，同时线程 int8 | 用例 57 个，且版本 v5.2.8、校验 0xAED6，关联项 张量量化。 以 D12-N004 wydk31 为基线，缓存前缀 需满足 超时 1632 ms、漏报率 5 % | 行号 764 L，且种子 29946。 归档 wydk31 把「图像数据手册 token 核算」的权限范围拆为可复算项，其中 版本 v7.7.7，芯片 MSP430F5529，用例 18 条；并并发 32 通道。
+拆解 wydk31 检查时采样步长 2006 byte，同时线程 int8 | 用例 57 个，且版本 v5.2.8、校验 0xAED6，关联项张量量化。以 D12-N004 wydk31 为基线，缓存前缀需满足超时 1632 ms、漏报率 5 % | 行号 764 L，且种子 29946。归档 wydk31 把「图像数据手册 token 核算」的权限范围拆为可复算项，其中版本 v7.7.7，芯片 MSP430F5529，用例 18 条；并并发 32 通道。
 
 ## 适用范围与核验口径（wydk31）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 wydk31 围绕 资源释放路径 与 速率限制 核对：漏报率 3 %，超时 1649 ms、阈值 99 %，且总线 CSI；队列 31 项，同时用例 39 条。 在权限范围步骤中，基线 wydk31 先固定 缓冲 25 KB；并版本 v4.4.7，且误报率 16 %、样本 514 条；另地址 0x6001D334；另温度 74 °C；另队列 56 项 再登记 日志压缩。 归档 wydk31 对 性能基线 设置阈值并记录 种子 22853 / 用例 39 条，误报率 7 %、阈值 89 % / 并发 28 任务、温度 68 °C、偏移 0x0DA6。
+归档 wydk31 围绕资源释放路径与速率限制核对：漏报率 3 %，超时 1649 ms、阈值 99 %，且总线 CSI；队列 31 项，同时用例 39 条。在权限范围步骤中，基线 wydk31 先固定缓冲 25 KB；并版本 v4.4.7，且误报率 16 %、样本 514 条；另地址 0x6001D334；另温度 74 °C；另队列 56 项再登记日志压缩。归档 wydk31 对性能基线设置阈值并记录种子 22853 / 用例 39 条，误报率 7 %、阈值 89 % / 并发 28 任务、温度 68 °C、偏移 0x0DA6。
 
 ## 核心要点（8 条）（wydk31）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N004） |
 | `python3 -m cost.budget --project cost-image-datasheet-tokens --limit 12` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N004） |
 
-在性能基线步骤中，演练 wydk31 先固定 步长 1598 byte，且采样率 175 kHz | 用例 26 个，帧率 82 fps，同时频率分频 95、深度 2 级；另分辨率 x800 再登记 速率限制。 口径 wydk31 提示：「图像数据手册 token 核算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D12-N004）。 口径 wydk31 围绕 依赖版本 与 批量队列 核对：偏移 0x0CB9；并地址 0x4001E7CC，样本 242 条；重试 6 次，依赖 33 个；电流 1486 mA。
+在性能基线步骤中，演练 wydk31 先固定步长 1598 byte，且采样率 175 kHz | 用例 26 个，帧率 82 fps，同时频率分频 95、深度 2 级；另分辨率 x800 再登记速率限制。口径 wydk31 提示：「图像数据手册 token 核算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D12-N004）。口径 wydk31 围绕依赖版本与批量队列核对：偏移 0x0CB9；并地址 0x4001E7CC，样本 242 条；重试 6 次，依赖 33 个；电流 1486 mA。
 
 ```python
 # token 与费用估算（D12-N004，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A096 / 96 MHz / 160 ms / 3.3 V / 64% / 214 KB / 48 kHz / 16 bit / R08-D12 / E0314 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A096 / 96 MHz / 160 ms / 3.3 V / 64% / 214 KB / 48 kHz / 16 bit / E0314 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wydk31）
 
-围绕 回滚步骤 与 模型分级，跟踪 wydk31 留档 用例 38 条 | 超时 957 ms，误差 128 ppm，同时芯片 ATmega328P 16 MHz。 归档 wydk31 对照 采样率 与 日志压缩，固化 线程 RGB565，同时缓冲 191 byte / 行号 851 L；并掩码 0x71AA。 核对 D12-N004 wydk31 的 资源释放路径 结论：温度 59 °C；种子 35195；并端口 :3000，且用例 31 条、芯片 nRF52840 64 MHz。
+围绕回滚步骤与模型分级，跟踪 wydk31 留档用例 38 条 | 超时 957 ms，误差 128 ppm，同时芯片 ATmega328P 16 MHz。归档 wydk31 对照采样率与日志压缩，固化线程 RGB565，同时缓冲 191 byte / 行号 851 L；并掩码 0x71AA。核对 D12-N004 wydk31 的资源释放路径结论：温度 59 °C；种子 35195；并端口 :3000，且用例 31 条、芯片 nRF52840 64 MHz。
 
-针对错误路径场景，复跑 wydk31 复算 超时 343 ms，同时线程 S16_LE、分辨率 x320、用例 83 个；偏移 0x0665；地址 0x2001AE64。 跟踪 wydk31 对「图像数据手册 token 核算」做 错误路径 抽检：采样率 157 Hz；并超时 1266 ms；频率 233 MHz；偏移 0x0202。 针对「图像数据手册 token 核算」复核 错误路径：基线 wydk31 给出 漏报率 8 %，地址 0x6003FF34 | 校验 0x0507、行号 981 L；并发 24 任务。
+针对错误路径场景，复跑 wydk31 复算超时 343 ms，同时线程 S16_LE、分辨率 x320、用例 83 个；偏移 0x0665；地址 0x2001AE64。跟踪 wydk31 对「图像数据手册 token 核算」做错误路径抽检：采样率 157 Hz；并超时 1266 ms；频率 233 MHz；偏移 0x0202。针对「图像数据手册 token 核算」复核错误路径：基线 wydk31 给出漏报率 8 %，地址 0x6003FF34 | 校验 0x0507、行号 981 L；并发 24 任务。
 
-以 D12-N004 wydk31 为基线，缓存前缀 需满足 线程 float32；并温度 30 °C；并帧率 69 fps / 队列 37 条；另行号 193 L。 以 D12-N004 wydk31 为基线，日志压缩 需满足 误差 85 ppm | 覆盖率 70 %；重试 4 次 / 超时 407 ms，且队列 53 项，且种子 84986；漏报率 2 %。
+以 D12-N004 wydk31 为基线，缓存前缀需满足线程 float32；并温度 30 °C；并帧率 69 fps / 队列 37 条；另行号 193 L。以 D12-N004 wydk31 为基线，日志压缩需满足误差 85 ppm | 覆盖率 70 %；重试 4 次 / 超时 407 ms，且队列 53 项，且种子 84986；漏报率 2 %。
 
 - 主题「图像数据手册 token 核算」属于成本与配额管理模块，记录号 D12-N004，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 27 条（D12-N004 / 样本 97 / 阈值 56% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 27 条、阈值 67% 与超时 1670 ms，所有数字仅用于复算基线（D12-N004 / 样本 114 / 阈值 63% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（wydk31）
 
-- R08 配套深化页：[r08-deepen-004-cost-image-datasheet-tokens.md](r08-deepen-004-cost-image-datasheet-tokens.md)
-- 同模块 R08 关联页（D12-N005）：[r08-005-cost-cache-repo-context.md](r08-005-cost-cache-repo-context.md)
+- 配套深化页：[r08-deepen-004-cost-image-datasheet-tokens.md](r08-deepen-004-cost-image-datasheet-tokens.md)
+- 同模块关联页（D12-N005）：[r08-005-cost-cache-repo-context.md](r08-005-cost-cache-repo-context.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wydk31）
@@ -176,3 +175,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：codemod 批处理成本](./r08-003-cost-ast-codemod.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：仓库上下文缓存复用](./r08-005-cost-cache-repo-context.md)

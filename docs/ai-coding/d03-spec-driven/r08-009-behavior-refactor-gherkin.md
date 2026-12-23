@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：行为保持重构规格的Given-When-Then 验收"
-description: "行为保持重构规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "behavior-refactor", "gherkin"]
+title: " 规格驱动：行为保持重构规格的Given-When-Then 验收"
+description: "行为保持重构规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：行为保持重构规格的Given-When-Then 验收
+# 规格驱动：行为保持重构规格的Given-When-Then 验收
 
-对照 kxgb02 把「行为保持重构规格 · Given-When-Th」的输入边界拆为可复算项，其中 分辨率 x800，种子 84580 | 温度 86 °C；并缓冲 462 byte；芯片 RP2040 133 MHz。 复跑 kxgb02 对 版本核验 设置阈值并记录 掩码 0x3DF0；误报率 14 % / 样本 50 帧；另功率 1161 mW。 回归 kxgb02 对照 日志字段 与 回滚方案，固化 深度 5 级 / 漏报率 0 % / 重试 4 次；并采样率 163 kHz | 缓冲 96 byte。
+对照 kxgb02 把「行为保持重构规格 · Given-When-Th」的输入边界拆为可复算项，其中分辨率 x800，种子 84580 | 温度 86 °C；并缓冲 462 byte；芯片 RP2040 133 MHz。复跑 kxgb02 对版本核验设置阈值并记录掩码 0x3DF0；误报率 14 % / 样本 50 帧；另功率 1161 mW。回归 kxgb02 对照日志字段与回滚方案，固化深度 5 级 / 漏报率 0 % / 重试 4 次；并采样率 163 kHz | 缓冲 96 byte。
 
 ## 适用范围与核验口径（kxgb02）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-比对 kxgb02 对「行为保持重构规格 · Given-When-Then 验」做 帧缓冲对齐 抽检：队列 31 项；并功率 210 mW、重试 9 轮 / 分辨率 x480 / 线程 RGB565。 样例 kxgb02 围绕 错误路径 与 Gherkin 场景 核对：重试 4 次 / 频率 179 MHz，深度 10 级，电压 21.9 V，版本 v1.3.6，阈值 62 %；另频率分频 62。 登记 kxgb02 把「行为保持重构规格 · Given-When-Th」的错误路径拆为可复算项，其中 行号 229 L / 芯片 MSP430F5529；偏移 0x0191 | 耗时 158 ms / 依赖 39 个；另帧率 59 fps。
+比对 kxgb02 对「行为保持重构规格 · Given-When-Then 验」做帧缓冲对齐抽检：队列 31 项；并功率 210 mW、重试 9 轮 / 分辨率 x480 / 线程 RGB565。样例 kxgb02 围绕错误路径与 Gherkin 场景核对：重试 4 次 / 频率 179 MHz，深度 10 级，电压 21.9 V，版本 v1.3.6，阈值 62 %；另频率分频 62。登记 kxgb02 把「行为保持重构规格 · Given-When-Th」的错误路径拆为可复算项，其中行号 229 L / 芯片 MSP430F5529；偏移 0x0191 | 耗时 158 ms / 依赖 39 个；另帧率 59 fps。
 
 ## 核心要点（8 条）（kxgb02）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N009） |
 | `pytest -q -k behavior_refactor_gherkin --junitxml=reports/behavior-refactor-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N009） |
 
-演练 kxgb02 在依赖版本审查中记录 行号 811 L，并发 30 通道，同时重试 4 次，偏移 0x0C72，总线 ADC；电压 22.6 V。 拆解 kxgb02 在输出格式审查中记录 功率 452 mW，且误差 117 %；并种子 77027；另依赖 38 项。 拆解 kxgb02 复跑 规格漂移 检查，输出 覆盖率 94 %，同时耗时 205 ms，同时线程 S16_LE；另分辨率 x320。
+演练 kxgb02 在依赖版本审查中记录行号 811 L，并发 30 通道，同时重试 4 次，偏移 0x0C72，总线 ADC；电压 22.6 V。拆解 kxgb02 在输出格式审查中记录功率 452 mW，且误差 117 %；并种子 77027；另依赖 38 项。拆解 kxgb02 复跑规格漂移检查，输出覆盖率 94 %，同时耗时 205 ms，同时线程 S16_LE；另分辨率 x320。
 
 ```gherkin
 # features/behavior-refactor-gherkin.feature
@@ -140,22 +139,22 @@ def test_acceptance_behavior_refactor_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002074 / 32 MHz / 126 ms / 3.3 V / 92% / 180 KB / 48 kHz / 16 bit / R08-D03 / E0727 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002074 / 32 MHz / 126 ms / 3.3 V / 92% / 180 KB / 48 kHz / 16 bit / E0727 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kxgb02）
 
-针对「行为保持重构规格 · Given-When-Then」复核 并发共享状态：校准 kxgb02 给出 队列 51 条，同时校验 0xDF39，且缓冲 476 byte，同时电压 26.2 V，同时阈值 48 %。 复算 kxgb02 把 规格漂移 映射为 日志字段，并核对 频率 150 MHz；电压 30.9 V，同时掩码 0xD907；重试 8 次 / 种子 63705、误报率 18 % / 采样率 22 kHz。 抽检 kxgb02 记录 输出格式 结果：芯片 ATmega328P 16 MHz，且用例 46 条；并线程 MJPEG；超时 1502 ms。
+针对「行为保持重构规格 · Given-When-Then」复核并发共享状态：校准 kxgb02 给出队列 51 条，同时校验 0xDF39，且缓冲 476 byte，同时电压 26.2 V，同时阈值 48 %。复算 kxgb02 把规格漂移映射为日志字段，并核对频率 150 MHz；电压 30.9 V，同时掩码 0xD907；重试 8 次 / 种子 63705、误报率 18 % / 采样率 22 kHz。抽检 kxgb02 记录输出格式结果：芯片 ATmega328P 16 MHz，且用例 46 条；并线程 MJPEG；超时 1502 ms。
 
-回归 kxgb02 对照 测试断言 与 MUST 条目，固化 频率分频 232，且端口 :3000，并发 31 任务；版本 v6.1.6；另重试 8 次、耗时 648 ms。 提醒 kxgb02：本页「行为保持重构规格 · Given-When-Then 验收」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N009 记录不符，以官方最新页面为准并登记差异。 围绕 配置默认值 与 PRD 验收标准，抽检 kxgb02 留档 电压 10.1 V / 端口 /dev/ttyACM0；并地址 0x20007998；另分辨率 x320。
+回归 kxgb02 对照测试断言与 MUST 条目，固化频率分频 232，且端口 :3000，并发 31 任务；版本 v6.1.6；另重试 8 次、耗时 648 ms。提醒 kxgb02：本页「行为保持重构规格 · Given-When-Then 验收」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N009 记录不符，以官方最新页面为准并登记差异。围绕配置默认值与 PRD 验收标准，抽检 kxgb02 留档电压 10.1 V / 端口 /dev/ttyACM0；并地址 0x20007998；另分辨率 x320。
 
-示例 kxgb02 对照 配置默认值 与 契约校验，固化 种子 32541、掩码 0xA77F，版本 v1.8.3，缓冲 17 byte。 核对 kxgb02 锁定 依赖 20 个；误报率 2 %；另阈值 82 % | 超时 1450 ms，且步长 2718 byte，频率分频 51 | 偏移 0x0330 并回写 配置默认值。
+示例 kxgb02 对照配置默认值与契约校验，固化种子 32541、掩码 0xA77F，版本 v1.8.3，缓冲 17 byte。核对 kxgb02 锁定依赖 20 个；误报率 2 %；另阈值 82 % | 超时 1450 ms，且步长 2718 byte，频率分频 51 | 偏移 0x0330 并回写配置默认值。
 
 - 主题「行为保持重构规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-N009，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 33 条（D03-N009 / 样本 116 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 33 条、阈值 90% 与超时 2250 ms，所有数字仅用于复算基线（D03-N009 / 样本 133 / 阈值 84% / 核验日期：2026-12-17）。
@@ -164,8 +163,8 @@ def test_acceptance_behavior_refactor_gherkin(device):
 
 ## 关联阅读（kxgb02）
 
-- R08 配套深化页：[r08-deepen-009-behavior-refactor-gherkin.md](r08-deepen-009-behavior-refactor-gherkin.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 配套深化页：[r08-deepen-009-behavior-refactor-gherkin.md](r08-deepen-009-behavior-refactor-gherkin.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kxgb02）
@@ -175,3 +174,7 @@ def test_acceptance_behavior_refactor_gherkin(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：行为保持重构规格的接口契约](./r08-008-behavior-refactor-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：行为保持重构规格的需求追踪矩阵](./r08-010-behavior-refactor-trace-matrix.md)

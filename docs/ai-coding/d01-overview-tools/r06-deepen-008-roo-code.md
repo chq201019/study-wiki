@@ -1,12 +1,10 @@
 ---
 title: "深化：Roo Code 的测试门禁、失败回退与许可核验"
-description: "Roo Code 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "roo-code", "deepen"]
+description: "Roo Code 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "roo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-008-roo-code.md"
 fact_card: true
 official_page: "https://docs.roocode.com/"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Roo Code 的测试门禁、失败回退与许可核验
+# Roo Code 的测试门禁、失败回退与许可核验
 
-配置 llvu66：电压 2.3 V，重试 1 次，超时 342 ms，频率 660 kHz。 归档 llvu66：超时 530 ms；步长 42 B；功率 735 mW；电流 115 mA；频率 47 kHz；主题 Roo Code 的测试门禁、失败回退与许可核验。 对照 llvu66：电压 2.5 V，温度 92 °C，时钟 112 MHz，步长 51 KB，样本 48 条，重试 2 轮。
+配置 llvu66：电压 2.3 V，重试 1 次，超时 342 ms，频率 660 kHz。归档 llvu66：超时 530 ms；步长 42 B；功率 735 mW；电流 115 mA；频率 47 kHz；主题 Roo Code 的测试门禁、失败回退与许可核验。对照 llvu66：电压 2.5 V，温度 92 °C，时钟 112 MHz，步长 51 KB，样本 48 条，重试 2 轮。
 
 ## 适用范围与核验口径（fxstdn）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.roocode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 llvu66：时钟 141 MHz；步长 2 B；阈值 59 %；偏移 0x842D；超时 473 ms；掩码 0x37F4。 复核 llvu66：超时 384 ms，接口 PWM，步长 57 B，功率 334 mW。 核对 llvu66：频率 658 kHz、样本 47 条、掩码 0xD0E3、校验 0xA50F。
+示例 llvu66：时钟 141 MHz；步长 2 B；阈值 59 %；偏移 0x842D；超时 473 ms；掩码 0x37F4。复核 llvu66：超时 384 ms，接口 PWM，步长 57 B，功率 334 mW。核对 llvu66：频率 658 kHz、样本 47 条、掩码 0xD0E3、校验 0xA50F。
 
 ## 核心要点（8 条）（fxstdn）
 
@@ -41,7 +39,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`roo run --non-interactive --timeout 112`，需设置最大轮数与超时避免失控（UART / 110 ms / 核验日期：2026-12-17）（D01-deepen-008）
 3. 配置文件位置为 .roo/rules，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 117 ms / 核验日期：2026-12-17）（D01-deepen-008）
 4. 工具接入点为 .roo/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（ADC / 124 ms / 核验日期：2026-12-17）（D01-deepen-008）
-5. 门禁能力为 自定义模式与规则；对外部命令与写入操作保留审批与审计事件（CAN / 131 ms / 核验日期：2026-12-17）（D01-deepen-008）
+5. 门禁能力为自定义模式与规则；对外部命令与写入操作保留审批与审计事件（CAN / 131 ms / 核验日期：2026-12-17）（D01-deepen-008）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 138 ms / 核验日期：2026-12-17）（D01-deepen-008）
 7. 自动化测试任务将输入上下文控制在 32000 tokens 内，输出保留 20% 余量并记录费用口径（GPIO / 145 ms / 核验日期：2026-12-17）（D01-deepen-008）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（GPIO / 152 ms / 核验日期：2026-12-17）（D01-deepen-008）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-008） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-008） |
 
-核对 llvu66：接口 PWM，阈值 93 %，重试 3 轮，步长 42 B，电压 3.4 V。 样例 llvu66：电流 43 mA，电压 2.1 V，偏移 0xF36C，步长 15 KB。 复核 llvu66：接口 ADC；时钟 53 MHz；校验 0x801D；温度 92 °C。
+核对 llvu66：接口 PWM，阈值 93 %，重试 3 轮，步长 42 B，电压 3.4 V。样例 llvu66：电流 43 mA，电压 2.1 V，偏移 0xF36C，步长 15 KB。复核 llvu66：接口 ADC；时钟 53 MHz；校验 0x801D；温度 92 °C。
 
 ```markdown
 # Roo Code 规则文件（D01-deepen-008）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030E5 / 40 MHz / 239 ms / 3.4 V / 69% / 293 KB / R06-D01 / E0704 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030E5 / 40 MHz / 239 ms / 3.4 V / 69% / 293 KB / E0704 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fxstdn）
 
-基线 llvu66：频率 205 kHz，电压 2.3 V，电流 262 mA，时钟 11 MHz，超时 209 ms。 归档 llvu66：频率 623 kHz；温度 41 °C；重试 8 次；功率 670 mW；接口 DMA；超时 426 ms。 对照 llvu66：电压 3.2 V、温度 27 °C、校验 0x801D、功率 645 mW、时钟 231 MHz、超时 333 ms；命令 roo --version。
+基线 llvu66：频率 205 kHz，电压 2.3 V，电流 262 mA，时钟 11 MHz，超时 209 ms。归档 llvu66：频率 623 kHz；温度 41 °C；重试 8 次；功率 670 mW；接口 DMA；超时 426 ms。对照 llvu66：电压 3.2 V、温度 27 °C、校验 0x801D、功率 645 mW、时钟 231 MHz、超时 333 ms；命令 roo --version。
 
-对照 llvu66：电流 586 mA，接口 GPIO，超时 420 ms，重试 7 次，电压 3.3 V。 基线 llvu66：校验 0x9F9B，频率 577 kHz，时钟 20 MHz，重试 4 轮。 验收 llvu66：电压 3.6 V；步长 21 B；样本 93 份；接口 I2C；偏移 0x9C69。
+对照 llvu66：电流 586 mA，接口 GPIO，超时 420 ms，重试 7 次，电压 3.3 V。基线 llvu66：校验 0x9F9B，频率 577 kHz，时钟 20 MHz，重试 4 轮。验收 llvu66：电压 3.6 V；步长 21 B；样本 93 份；接口 I2C；偏移 0x9C69。
 
-示例 llvu66：掩码 0xBEB3，接口 DMA，功率 526 mW，重试 3 次，电压 2.2 V，总线 SPI。 归档 llvu66：校验 0x9F9B；超时 211 ms；步长 5 KB；电流 702 mA；温度 72 °C；重试 6 次。 归档 llvu66：功率 253 mW，频率 495 kHz，电流 108 mA，偏移 0x842D。 复核 llvu66：电压 2.5 V；频率 553 kHz；校验 0x801D；功率 405 mW；偏移 0x9C69；电流 533 mA。 样例 llvu66：时钟 95 MHz；电流 857 mA；温度 29 °C；偏移 0x842D；掩码 0xD6D4；接口 PWM。
+示例 llvu66：掩码 0xBEB3，接口 DMA，功率 526 mW，重试 3 次，电压 2.2 V，总线 SPI。归档 llvu66：校验 0x9F9B；超时 211 ms；步长 5 KB；电流 702 mA；温度 72 °C；重试 6 次。归档 llvu66：功率 253 mW，频率 495 kHz，电流 108 mA，偏移 0x842D。复核 llvu66：电压 2.5 V；频率 553 kHz；校验 0x801D；功率 405 mW；偏移 0x9C69；电流 533 mA。样例 llvu66：时钟 95 MHz；电流 857 mA；温度 29 °C；偏移 0x842D；掩码 0xD6D4；接口 PWM。
 
 ## 关联阅读（fxstdn）
 
-- R06 基础页：[r06-008-roo-code.md](r06-008-roo-code.md)
-- 同模块 R06 关联页（D01-new-001）：[r06-001-claude.md](r06-001-claude.md)
+- 基础页：[r06-008-roo-code.md](r06-008-roo-code.md)
+- 同模块关联页（D01-new-001）：[r06-001-claude.md](r06-001-claude.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 fbq44：样本 73 条，阈值 68%，超时 137 ms，校验 0x09E1，ADC 总线 35 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 fbq44：样本 51 条，阈值 79%，超时 471 ms，校验 0x044F，CAN 总线 85 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 fbq44：样本 87 条，阈值 67%，超时 125 ms，校验 0x059A，ADC 总线 96 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 fbq44：样本 84 条，阈值 70%，超时 276 ms，校验 0x0E01，GPIO 总线 113 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 fbq44：样本 73 条，阈值 68%，超时 137 ms，校验 0x09E1，ADC 总线 35 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 fbq44：样本 51 条，阈值 79%，超时 471 ms，校验 0x044F，CAN 总线 85 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 fbq44：样本 87 条，阈值 67%，超时 125 ms，校验 0x059A，ADC 总线 96 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 fbq44：样本 84 条，阈值 70%，超时 276 ms，校验 0x0E01，GPIO 总线 113 MHz，主题 Roo Code 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（fxstdn）
 
-归档 llvu66：接口 I2C；温度 93 °C；校验 0x801D；步长 63 KB。 跟踪 llvu66：总线 SPI，样本 27 条，接口 SPI，重试 5 次。 核对 llvu66：温度 30 °C；频率 43 kHz；偏移 0xF36C；掩码 0x76BC。 验收 llvu66：温度 67 °C、偏移 0x17E3、掩码 0xD0E3、重试 6 次、电压 1.9 V。 提醒 llvu66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 llvu66：记录 D01-deepen-008 的主题为「Roo Code 的测试门禁、失败回退与许可核验」，命令 roo --version 的退出码与原始输出需一并归档。
+归档 llvu66：接口 I2C；温度 93 °C；校验 0x801D；步长 63 KB。跟踪 llvu66：总线 SPI，样本 27 条，接口 SPI，重试 5 次。核对 llvu66：温度 30 °C；频率 43 kHz；偏移 0xF36C；掩码 0x76BC。验收 llvu66：温度 67 °C、偏移 0x17E3、掩码 0xD0E3、重试 6 次、电压 1.9 V。提醒 llvu66：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 llvu66：记录 D01-deepen-008 的主题为「Roo Code 的测试门禁、失败回退与许可核验」，命令 roo --version 的退出码与原始输出需一并归档。
 
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cline 的测试门禁、失败回退与许可核验](./r06-deepen-007-cline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Kilo Code 的测试门禁、失败回退与许可核验](./r06-deepen-009-kilo-code.md)

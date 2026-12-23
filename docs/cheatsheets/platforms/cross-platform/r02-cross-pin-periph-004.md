@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-004）"
-description: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台看门狗寄存器对照；适用 ESP32-S3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1）"
+description: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台看门狗寄存器对照；适用 ESP32-S3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-pin"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-pin"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 / ESP32-S3 ↔ 全志 H3/H6/A64/D1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-004）
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1）
 
-> **适用型号/版本**：ESP32-S3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-S3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32-S3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-S3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,21 +43,21 @@ sources:
 5. **跨平台看门狗寄存器对照｜低功耗控制寄存器**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；全志 H3/H6/A64/D1：Linux SBC：`poweroff`/`reboot`、关闭外设（HDMI/USB/以太网/Wi-Fi）、CPU 调频、温控；AXP PMIC 管理电源与 RTC 唤醒（H3/H6/A64 板）；D1 板（Lichee RV）低功耗支持取决于 Tina/mainline 与 PMIC；深度 suspend 支持因板/内核而异，先 `cat /sys/power/state` 查明；注意 SD/eMMC 落盘；相关寄存器 AXP PMIC 节点与 rtc wakealarm、/sys/power/state；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并查明唤醒后的时钟恢复。
 6. **跨平台看门狗寄存器对照 / 时钟使能、复位与访问前提**：写代码前先锁定 8051 P0–P3 / PxM0/PxM1（STC） 的外设时钟/复位是否已使能；xtensa-esp32s3-elf-gdb build/app.elf 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设定顺序（焦点 8051 P0–P3 / PxM0/PxM1（STC）） · 跨平台看门狗寄存器对照**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 8051 P0–P3 / PxM0/PxM1（STC） 与 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 核实写入生效。
-8. **中断优先级与并发（跨平台看门狗寄存器对照）**：LP_GPIO 唤醒中断 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **中断优先级与并发（跨平台看门狗寄存器对照）**：LP_GPIO 唤醒中断等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **跨平台看门狗寄存器对照｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ 全志 H3/H6/A64/D1；dtc 编译 overlays 报错（phandle/属性名错误） 是「跨平台看门狗寄存器对照」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **跨平台看门狗寄存器对照 / 调试观测与读回**：使用 idf.py flash、gpiodetect 或调试器读回 8051 P0–P3 / PxM0/PxM1（STC） 与外设状态寄存器；结合 D1：PB/PC/PD/PE/PF/PG 分组（引脚复用按 D1 User Manual） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验 · 跨平台看门狗寄存器对照**：本篇为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 等目标寄存器逐项测试。
+11. **迁移与兼容性查验 · 跨平台看门狗寄存器对照**：本篇为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 等目标寄存器逐项测试。
 12. **来源与边界说明（跨平台看门狗寄存器对照）**：核验日期 2026-12-16；参照 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本篇焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | GPIO 模式/数据（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | GPIO 模式/数据（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | AVR DDRx/PORTx/PINx | 中断/复用设置（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；RTC WDT 标志需按手册清除 |
-| 8051 P0–P3 / PxM0/PxM1（STC） | 定时器/PWM（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；LP_GPIO 唤醒中断 标志需按手册清除 |
+| 8051 P0–P3 / PxM0/PxM1（STC） | 定时器/PWM（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；LP_GPIO 唤醒中断标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 低功耗/唤醒（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；gpio-keys 中断（DT） 标志需按手册清除 |
-| TIMG_T0ALARMHI_REG | 外设时钟/状态（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
+| TIMG_T0ALARMHI_REG | 外设时钟/状态（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
 | AXP PMIC 节点与 rtc wakealarm | 看门狗/复位（跨平台看门狗寄存器对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；PIO 端口中断（PA/PC/PD/PE/PF/PG/PL） 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-004
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · 
 // 主题: 跨平台看门狗寄存器对照 | 焦点: 8051 P0–P3 / PxM0/PxM1（STC） | 参考: GPIO4/GPIO5/GPIO6/GPIO7（通用 GPIO，避让 strapping）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### 全志 H3/H6/A64/D1 侧片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-004 | 主题: 跨平台看门狗寄存器对照
+# 全志 H3/H6/A64/D1 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 ·  | 主题: 跨平台看门狗寄存器对照
 # 焦点: 8051 P0–P3 / PxM0/PxM1（STC） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioinfo
 gpioget -c gpiochip0 6
@@ -98,7 +96,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-本页面向 ESP32-S3 ↔ 全志 H3/H6/A64/D1（ESP32-S3 ↔ 全志 H3/H6/A64/D1）的「跨平台看门狗寄存器对照」场景，先锁定焦点资源 8051 P0–P3 / PxM0/PxM1（STC） 与 Linux /dev/gpiochipN + libgpiod/pinctrl/DT，再用下方对照表规划引脚/寄存器/命令。 本表为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-S3 ↔ 全志 H3/H6/A64/D1（ESP32-S3 ↔ 全志 H3/H6/A64/D1）的「跨平台看门狗寄存器对照」场景，先锁定焦点资源 8051 P0–P3 / PxM0/PxM1（STC） 与 Linux /dev/gpiochipN + libgpiod/pinctrl/DT，再用下方对照表规划引脚/寄存器/命令。本表为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -110,23 +108,23 @@ dmesg | tail -n 20
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧；迁移前先查验本篇「跨平台看门狗寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；迁移前先查验本篇「跨平台看门狗寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ 全志 H3/H6/A64/D1）：围绕「跨平台看门狗寄存器对照」在 8051 P0–P3 / PxM0/PxM1（STC） 上搭建最小复验，记录 `ls /sys/class/pwm/` 的输出，并查验 `ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX` 的读回值。
-- 任务 B：以 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 作交叉复核，对照 `/dev/watchdog（sunxi-wdt）` 与 `PIO 端口中断（PA/PC/PD/PE/PF/PG/PL）` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 作交叉复核，对照 `/dev/watchdog（sunxi-wdt）` 与 `PIO 端口中断（PA/PC/PD/PE/PF/PG/PL）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: rmt_new_tx_channel: no free channels」边界场景，按本篇定位步骤排查并用 `cat /sys/class/thermal/thermal_zone0/temp` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32-S3 ↔ 全志 H3/H6/A64/D1 | ESP32-S3 ↔ 全志 H3/H6/A64/D1
+#  复核命令单 | ESP32-S3 ↔ 全志 H3/H6/A64/D1 | ESP32-S3 ↔ 全志 H3/H6/A64/D1
 # 主题: 跨平台看门狗寄存器对照 | 焦点: 8051 P0–P3 / PxM0/PxM1（STC）
 xfel version（D1 HID/FEL 工具）
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -145,4 +143,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-pin-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-pin-periph-005.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存](./r02-cross-pin-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：外设](./r02-cross-pin-periph-005.md)

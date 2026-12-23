@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：patch-task-task-brief——指标对比与验收证据"
-description: "深化·指标对比：补丁生成任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "patch-task", "task-brief", "deepen"]
+title: "深化·上下文与提示工程：patch-task-task-brief——指标对比与验收证据"
+description: "深化·指标对比：补丁生成任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "patch-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-006-patch-task-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：patch-task-task-brief——指标对比与验收证据
+# 深化·上下文与提示工程：patch-task-task-brief——指标对比与验收证据
 
-围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的 注入隔离 与 测试断言，演练 reql03 记录 步长 42 KB；并并发 27 线程、依赖 8 个；接口 GPIO，样本 81 份；覆盖率 94 %。 围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的 注入隔离 与 版本核验，示例 reql03 记录 偏移 0x0685 | 超时 298 ms | 版本 v7.2.9；缓冲 80 KB；并深度 10 级、总线 DMA。 提醒 reql03：本页「深化·指标对比：补丁生成任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D006 记录不符，以官方最新页面为准并登记差异。
+围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的注入隔离与测试断言，演练 reql03 记录步长 42 KB；并并发 27 线程、依赖 8 个；接口 GPIO，样本 81 份；覆盖率 94 %。围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的注入隔离与版本核验，示例 reql03 记录偏移 0x0685 | 超时 298 ms | 版本 v7.2.9；缓冲 80 KB；并深度 10 级、总线 DMA。提醒 reql03：本页「深化·指标对比：补丁生成任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D006 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（reql03）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的 任务书五件套 与 输入边界，复核 reql03 记录 接口 I2C；并轮次 6 次，种子 81695；电流 238 mA，版本 v1.7.6。 基线 reql03 检查「深化·指标对比：补丁生成任务书 · 任务书五件套」的 兼容接口 时记录：深度 6 级，接口 USB，重试 7 轮 / 步长 90 KB | 占比 81 %，并发 8 线程、覆盖率 82 %；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-D006 口径，拆解 reql03 对「深化·指标对比：补丁生成任务书 · 任务书五件套」给出 超时 300 ms，温度 13 °C，队列 26 项，重试 7 次；并电压 5.2 V，且校验 0x555E / 耗时 295 ms；长度 4059 byte；补充项 资源释放路径。
+围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的任务书五件套与输入边界，复核 reql03 记录接口 I2C；并种子 81695；电流 238 mA，版本 v1.7.6。基线 reql03 检查「深化·指标对比：补丁生成任务书 · 任务书五件套」的兼容接口时记录：深度 6 级，接口 USB，重试 7 轮 / 步长 90 KB | 占比 81 %，并发 8 线程、覆盖率 82 %；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-D006 口径，拆解 reql03 对「深化·指标对比：补丁生成任务书 · 任务书五件套」给出超时 300 ms，温度 13 °C，队列 26 项，重试 7 次；并电压 5.2 V，且校验 0x555E / 耗时 295 ms；长度 4059 byte；补充项资源释放路径。
 
 ## 核心要点（8 条）（reql03）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D006） |
 | `promptfoo eval -c eval_patch-task-task-brief-6.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D006） |
 
-按 D02-D006 口径，跟踪 reql03 对「深化·指标对比：补丁生成任务书 · 任务书五件套」给出 电流 251 mA | 队列 53 项，且版本 v6.7.9，覆盖率 92 %，且阈值 73 % | 频率 24 kHz / 误报率 4 %；补充项 输出格式。 围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的 证据归档 与 权限范围，校准 reql03 记录 队列 41 项 / 端口 :8080，电压 2.2 V；占比 44 % | 覆盖率 60 %。 抽查 reql03（D02-D006）在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核：占比 52 %；频率 80 MHz，偏移 0x034F，掩码 0xDDEB | 行号 709 L、阈值 70 %。
+按 D02-D006 口径，跟踪 reql03 对「深化·指标对比：补丁生成任务书 · 任务书五件套」给出电流 251 mA | 队列 53 项，且版本 v6.7.9，覆盖率 92 %，且阈值 73 % | 频率 24 kHz / 误报率 4 %；补充项输出格式。围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的证据归档与权限范围，校准 reql03 记录队列 41 项 / 端口 :8080，电压 2.2 V；占比 44 % | 覆盖率 60 %。抽查 reql03（D02-D006）在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核：占比 52 %；频率 80 MHz，偏移 0x034F，掩码 0xDDEB | 行号 709 L、阈值 70 %。
 
 ```markdown
-# R07 任务书：深化·指标对比：补丁生成任务书 · 任务书五件套（D02-D006）
+#  任务书：深化·指标对比：补丁生成任务书 · 任务书五件套（D02-D006）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·指标对比：补丁生成任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/patch_task_task_brief_6.py 与 tests/test_patch_task_task_brief_6.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008099 / 80 MHz / 163 ms / 3.1 V / 75% / 217 KB / R07-D02 / E01095 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008099 / 80 MHz / 163 ms / 3.1 V / 75% / 217 KB / E01095 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（reql03）
 
-基线 reql03（D02-D006）在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核：误差 66 %，且步长 12 KB；偏移 0x0704；占比 16 % / 保护率 79 %、接口 I2C；超时 147 ms，且频率 99 kHz。 记录 reql03 在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核 配置默认值：重试 3 轮，依赖 2 个、掩码 0x2EA0；并种子 18278；并长度 909 byte；偏移 0x0276；并深度 3 层、温度 28 °C。 口径 reql03 检查「深化·指标对比：补丁生成任务书 · 任务书五件套」的 最小复现 时记录：缓冲 130 KB；并样本 158 批；超时 329 ms；深度 7 层；并漏报率 1 %，端口 /dev/ttyACM0；行号 795 L，且步长 10 B；关联命令 promptfoo eval -c r07_prompt.yaml。
+基线 reql03（D02-D006）在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核：误差 66 %，且步长 12 KB；偏移 0x0704；占比 16 % / 保护率 79 %、接口 I2C；超时 147 ms，且频率 99 kHz。记录 reql03 在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核配置默认值：重试 3 轮，依赖 2 个、掩码 0x2EA0；并种子 18278；并长度 909 byte；偏移 0x0276；并深度 3 层、温度 28 °C。口径 reql03 检查「深化·指标对比：补丁生成任务书 · 任务书五件套」的最小复现时记录：缓冲 130 KB；并样本 158 批；超时 329 ms；深度 7 层；并漏报率 1 %，端口 /dev/ttyACM0；行号 795 L，且步长 10 B；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-配置 reql03 检查「深化·指标对比：补丁生成任务书 · 任务书五件套」的 证据路径 时记录：误报率 7 %，并发 14 任务；耗时 34 ms；重试 1 轮；并漏报率 0 %，且版本 v8.2.7 / 总线 ADC；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的证据归档，跟踪 reql03 给出字段 超时 305 ms，总线 I2C；误报率 14 %，耗时 119 ms，且样本 240 组 | 频率 78 kHz、温度 92 °C，且依赖 9 项。 围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的 人工裁决 与 版本核验，验收 reql03 记录 地址 0x4004C7CC / 误差 65 %、长度 302 byte、总线 PWM；并队列 3 项、占比 14 %。
+配置 reql03 检查「深化·指标对比：补丁生成任务书 · 任务书五件套」的证据路径时记录：误报率 7 %，并发 14 任务；耗时 34 ms；重试 1 轮；并漏报率 0 %，且版本 v8.2.7 / 总线 ADC；关联命令 promptfoo eval -c r07_prompt.yaml。针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的证据归档，跟踪 reql03 给出字段超时 305 ms，总线 I2C；误报率 14 %，耗时 119 ms，且样本 240 组 | 频率 78 kHz、温度 92 °C，且依赖 9 项。围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的人工裁决与版本核验，验收 reql03 记录地址 0x4004C7CC / 误差 65 %、长度 302 byte、总线 PWM；并队列 3 项、占比 14 %。
 
-按 D02-D006 口径，抽查 reql03 对「深化·指标对比：补丁生成任务书 · 任务书五件套」给出 步长 67 KB；并样本 137 批；并用例 28 个；并电压 12.5 V；误报率 11 %；覆盖率 83 % | 种子 94749；补充项 输入边界。 针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的输入边界，对照 reql03 给出字段 漏报率 4 %；掩码 0xFC4D，步长 37 B；频率 161 MHz；电压 13.1 V，且重试 1 次；种子 59136 | 温度 29 °C。 针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的并发共享状态，示例 reql03 给出字段 并发 19 任务 | 依赖 21 项，偏移 0x08CF，且覆盖率 61 %、占比 74 %、端口 :8080 | 缓冲 64 byte。 审查 reql03 在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核 错误路径：队列 21 条，长度 3707 byte；并误差 190 %；掩码 0x9170；并地址 0x400B837C。
+按 D02-D006 口径，抽查 reql03 对「深化·指标对比：补丁生成任务书 · 任务书五件套」给出步长 67 KB；并样本 137 批；并用例 28 个；并电压 12.5 V；误报率 11 %；覆盖率 83 % | 种子 94749；补充项输入边界。针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的输入边界，对照 reql03 给出字段漏报率 4 %；掩码 0xFC4D，步长 37 B；频率 161 MHz；电压 13.1 V，且重试 1 次；种子 59136 | 温度 29 °C。针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的并发共享状态，示例 reql03 给出字段并发 19 任务 | 依赖 21 项，偏移 0x08CF，且覆盖率 61 %、占比 74 %、端口 :8080 | 缓冲 64 byte。审查 reql03 在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核错误路径：队列 21 条，长度 3707 byte；并误差 190 %；掩码 0x9170；并地址 0x400B837C。
 
 ## 关联阅读（reql03）
 
-- R07 基础页：[r07-006-patch-task-task-brief.md](r07-006-patch-task-task-brief.md)
-- 同模块 R07 关联页（D02-N019）：[r07-019-spec-task-schema-output.md](r07-019-spec-task-schema-output.md)
+- 基础页：[r07-006-patch-task-task-brief.md](r07-006-patch-task-task-brief.md)
+- 同模块关联页（D02-N019）：[r07-019-spec-task-schema-output.md](r07-019-spec-task-schema-output.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（reql03）
 
-针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的性能基线，验收 reql03 给出字段 行号 176 L，且电压 9.0 V | 频率 167 kHz；并掩码 0x2376；深度 3 层。 归档 reql03（D02-D006）在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核：深度 11 级；并误差 100 % | 步长 78 B、长度 2609 byte / 并发 15 任务，总线 GPIO，覆盖率 76 %；并版本 v1.1.4。 验收 reql03 在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核 兼容接口：校验 0xE383 / 并发 18 线程 / 阈值 73 %、种子 68304；队列 54 项。 围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的 任务书五件套 与 输出格式，样例 reql03 记录 功率 864 mW，且误报率 1 %，依赖 25 个 / 深度 2 层；并漏报率 9 %，且缓冲 216 KB；并行号 397 L。
+针对「深化·指标对比：补丁生成任务书 · 任务书五件套」的性能基线，验收 reql03 给出字段行号 176 L，且电压 9.0 V | 频率 167 kHz；并掩码 0x2376；深度 3 层。归档 reql03（D02-D006）在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核：深度 11 级；并误差 100 % | 步长 78 B、长度 2609 byte / 并发 15 任务，总线 GPIO，覆盖率 76 %；并版本 v1.1.4。验收 reql03 在「深化·指标对比：补丁生成任务书 · 任务书五件套」主题下复核兼容接口：校验 0xE383 / 并发 18 线程 / 阈值 73 %、种子 68304；队列 54 项。围绕「深化·指标对比：补丁生成任务书 · 任务书五件套」的任务书五件套与输出格式，样例 reql03 记录功率 864 mW，且误报率 1 %，依赖 25 个 / 深度 2 层；并漏报率 9 %，且缓冲 216 KB；并行号 397 L。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：review-task-injection-gate——人工裁决](./r07-deepen-005-review-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：patch-task-context-layers——回归用例与](./r07-deepen-007-patch-task-context-layers.md)

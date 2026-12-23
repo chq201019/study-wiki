@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-S3 ↔ RP2350 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2350 · R02-005）"
-description: "ESP32-S3 ↔ RP2350 引脚映射速查表：低功耗唤醒引脚；适用 ESP32-S3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ RP2350 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2350）"
+description: "ESP32-S3 ↔ RP2350 引脚映射速查表：低功耗唤醒引脚；适用 ESP32-S3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-pin"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-pin"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2350 / ESP32-S3 ↔ RP2350 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-S3 ↔ RP2350 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2350 · R02-005）
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ RP2350 引脚映射速查表：低功耗唤醒引脚（ESP32-S3 ↔ RP2350）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2350（代表：ESP32-S3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：ESP32-S3 ↔ RP2350（代表：ESP32-S3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **GPIO 电气与驱动能力（低功耗唤醒引脚）**：评审与测试时重点看 SWDIO/SWCLK（SWD 调试，TrustZone 可限制） 的输入阈值/输出电流/上下拉设置；ESP32-S3：S3 支持数字 GPIO 0–48 与 RTC GPIO 0–21；Octal PSRAM 模组占用 GPIO33–37；strapping 引脚 GPIO0/3/45/46；GPIO19/20 可作 USB 或普通 IO，需与 USB-OTG 设置一致；RP2350：RP2350 GPIO 运用 IO_BANK0/PADS_BANK0/SIO 结构，FUNCSEL 增加 HSTX、CORESIGHT 等；RP2350-E9 勘误影响输入引脚在中间电平时漏电/读值，需启用内部上拉/下拉或外部确定电平并升级芯片步进/按勘误规避；GPIO 0–47 在 RP2350B 上可用；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
 6. **低功耗唤醒引脚｜调试、烧录与启动复用**：调试/烧录接口条件见 minicom -D /dev/ttyACM0 -b 115200；GPIO19/GPIO20（USB D-/D+） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前查明 ESP-IDF v5.5.x 的目标设定。
 7. **低功耗唤醒引脚 / 焦点引脚/资源细查**：SWDIO/SWCLK（SWD 调试，TrustZone 可限制） —— 对照本篇版本手册查验其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO0（strapping/BOOT） 组合运用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **典型模块引脚选择 · 低功耗唤醒引脚**：USB-HID 按键（GPIO19/20 保留 USB）、按键（GPIO15 上拉 + 边沿中断）、旋转编码器 EC11（GPIO18/19 + 中断/PIO） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误 设计电平与限流。
+8. **典型模块引脚选择 · 低功耗唤醒引脚**：USB-HID 按键（GPIO19/20 保留 USB）、按键（GPIO15 上拉 + 边沿中断）、旋转编码器 EC11（GPIO18/19 + 中断/PIO） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误设计电平与限流。
 9. **低功耗与定时引脚约束（低功耗唤醒引脚）**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；低功耗唤醒引脚需来自 RESETS_RESET 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **低功耗唤醒引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（ESP32 ↔ STM32 引脚复用/电平、STM32 ↔ RP2040 引脚复用）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **低功耗唤醒引脚 / 迁移与原理图复用复核**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **低功耗唤醒引脚 / 迁移与原理图复用复核**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **核验与来源 · 低功耗唤醒引脚**：核验日期 2026-12-16；参照 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ RP2350 · R02-005
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ RP2350 · 
 // 主题: 低功耗唤醒引脚 | 焦点: SWDIO/SWCLK（SWD 调试，TrustZone 可限制）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -90,7 +88,7 @@ void r02_pwm_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2350 · ESP32-S3 ↔ RP2350 · R02-005
+// pico-sdk 2.1.x IRQ · RP2350 · ESP32-S3 ↔ RP2350 · 
 // 主题: 低功耗唤醒引脚 | 焦点: SWDIO/SWCLK（SWD 调试，TrustZone 可限制）
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -109,7 +107,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ RP2350（ESP32-S3 ↔ RP2350）的「低功耗唤醒引脚」时，把 SWDIO/SWCLK（SWD 调试，TrustZone 可限制） 作为入口、GPIO0（strapping/BOOT） 作为交叉比对项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ RP2350（ESP32-S3 ↔ RP2350）的「低功耗唤醒引脚」时，把 SWDIO/SWCLK（SWD 调试，TrustZone 可限制） 作为入口、GPIO0（strapping/BOOT） 作为交叉比对项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -123,21 +121,21 @@ int main(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；迁移前先查验本篇「低功耗唤醒引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2350）：围绕「低功耗唤醒引脚」在 SWDIO/SWCLK（SWD 调试，TrustZone 可限制） 上搭建最小复验，记录 `idf.py flash` 的输出，并比对 `ESP32-S3：GPIO_ENABLE_REG` 的读回值。
-- 任务 B：以 GPIO0（strapping/BOOT） 作交叉复核，对照 `TIMER_ALARM0–3` 与 `RTC WDT` 复核周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 GPIO0（strapping/BOOT） 作交叉复核，对照 `TIMER_ALARM0–3` 与 `RTC WDT` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「hardware_alarm_claim: no free alarms（alarm_pool 用尽）」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | ESP32-S3 ↔ RP2350 | ESP32-S3 ↔ RP2350
+#  复核命令单 | ESP32-S3 ↔ RP2350 | ESP32-S3 ↔ RP2350
 # 主题: 低功耗唤醒引脚 | 焦点: SWDIO/SWCLK（SWD 调试，TrustZone 可限制）
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -156,4 +154,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-pin-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-pin-pinout-006.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ RP2040 引脚映射速查表：跨平台引脚复用与调试接](./r02-cross-pin-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ nRF52 引脚映射速查表：启动/Strapping](./r02-cross-pin-pinout-006.md)

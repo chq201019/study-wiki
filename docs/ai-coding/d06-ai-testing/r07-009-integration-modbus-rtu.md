@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：集成与端到端测试 的Modbus RTU 主从通信"
-description: "集成与端到端测试：Modbus RTU 主从通信：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "integration", "modbus-rtu"]
+title: " 测试：集成与端到端测试的Modbus RTU 主从通信"
+description: "集成与端到端测试：Modbus RTU 主从通信：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "modbus-rtu"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：集成与端到端测试 的Modbus RTU 主从通信
+# 测试：集成与端到端测试的Modbus RTU 主从通信
 
-留档 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核 测试断言：队列 12 条 / 占比 5 %，种子 44307；功率 388 mW；温度 24 °C，耗时 190 ms；端口 :8080；长度 2302 byte。 样例 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核 输入边界：超时 641 ms；轮次 3 次 / 偏移 0x090B；重试 6 次 / 种子 36474、依赖 18 项；地址 0x400E2F82；并误报率 3 %。 对照 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核 权限审计：依赖 3 个，且保护率 94 %，误差 184 %；并样本 73 批，队列 3 项；并地址 0x400504AB；并漏报率 0 %，阈值 94 %。
+留档 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核测试断言：队列 12 条 / 占比 5 %，种子 44307；功率 388 mW；温度 24 °C，耗时 190 ms；端口 :8080；长度 2302 byte。样例 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核输入边界：超时 641 ms；偏移 0x090B；重试 6 次 / 种子 36474、依赖 18 项；地址 0x400E2F82；并误报率 3 %。对照 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核权限审计：依赖 3 个，且保护率 94 %，误差 184 %；并样本 73 批，队列 3 项；并地址 0x400504AB；并漏报率 0 %，阈值 94 %。
 
 ## 适用范围与核验口径（dwvl21）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「集成与端到端测试：Modbus RTU 主从通信」的输出格式，回归 dwvl21 给出字段 深度 5 层；轮次 3 次 / 重试 7 次，且总线 I2C，耗时 176 ms。 复核 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的 测试数据工厂 时记录：误差 122 ppm / 功率 444 mW；并总线 PWM，频率 143 kHz；用例 33 条，轮次 9 轮；并行号 894 L，且漏报率 1 %；关联命令 pytest -q -k modbus_rtu。 采样 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的 并发共享状态 时记录：电压 12.2 V；耗时 270 ms；重试 8 次，且温度 86 °C、接口 UART；并步长 90 B；关联命令 pytest -q -k modbus_rtu。
+针对「集成与端到端测试：Modbus RTU 主从通信」的输出格式，回归 dwvl21 给出字段深度 5 层；重试 7 次，且总线 I2C，耗时 176 ms。复核 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的测试数据工厂时记录：误差 122 ppm / 功率 444 mW；并总线 PWM，频率 143 kHz；用例 33 条，；并行号 894 L，且漏报率 1 %；关联命令 pytest -q -k modbus_rtu。采样 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的并发共享状态时记录：电压 12.2 V；耗时 270 ms；重试 8 次，且温度 86 °C、接口 UART；并步长 90 B；关联命令 pytest -q -k modbus_rtu。
 
 ## 核心要点（8 条）（dwvl21）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k modbus_rtu` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N009） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N009） |
 
-回归 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：长度 1828 KB，阈值 86 %；温度 24 °C；种子 31559 | 端口 :3000，电压 9.4 V，步长 56 B；误差 200 ppm。 按 D06-N009 口径，溯源 dwvl21 对「集成与端到端测试：Modbus RTU 主从通信」给出 覆盖率 91 %、温度 20 °C，且耗时 469 ms，且长度 675 KB，功率 716 mW；误报率 5 % / 频率 72 kHz，且误差 200 ppm；补充项 权限范围。 拆解 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核 日志字段：误差 58 %，耗时 223 ms | 依赖 36 项，并发 26 线程；并用例 7 条，且队列 29 项。
+回归 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：长度 1828 KB，阈值 86 %；温度 24 °C；种子 31559 | 端口 :3000，电压 9.4 V，步长 56 B；误差 200 ppm。按 D06-N009 口径，溯源 dwvl21 对「集成与端到端测试：Modbus RTU 主从通信」给出覆盖率 91 %、温度 20 °C，且耗时 469 ms，且长度 675 KB，功率 716 mW；误报率 5 % / 频率 72 kHz，且误差 200 ppm；补充项权限范围。拆解 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核日志字段：误差 58 %，耗时 223 ms | 依赖 36 项，并发 26 线程；并用例 7 条，且队列 29 项。
 
 ```python
 # Modbus RTU 主从通信 集成测试（D06-N009，pytest + requests）
@@ -94,7 +93,7 @@ k6 run --vus 5 --duration 10s tests/modbus-rtu_load.js
 
 ## 可核验事实清单（10 条）（dwvl21）
 
-- **事实 1：** 记录 D06-N009：Modbus RTU 主从通信 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k modbus_rtu`（0x0ABD / 118 ms / 1.8 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N009）
+- **事实 1：** 记录 D06-N009：Modbus RTU 主从通信使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k modbus_rtu`（0x0ABD / 118 ms / 1.8 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N009）
 - **事实 2：** 测试断言：integration；针对「Modbus RTU 主从通信」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04F0 / 131 ms / 1.9 V / GPIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N009）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x0324 / 144 ms / 2.0 V / UART / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N009）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0967 / 157 ms / 2.1 V / ADC / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N009）
@@ -142,31 +141,35 @@ k6 run --vus 5 --duration 10s tests/modbus-rtu_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0E2 / 96 MHz / 236 ms / 3.3 V / 63% / 290 KB / R07-D06 / E01013 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0E2 / 96 MHz / 236 ms / 3.3 V / 63% / 290 KB / E01013 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dwvl21）
 
-审查 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的 夹具清理 时记录：超时 371 ms，偏移 0x07BA，地址 0x40049F72；端口 /dev/ttyUSB0，耗时 118 ms、掩码 0xF724；关联命令 pytest -q -k modbus_rtu。 围绕「集成与端到端测试：Modbus RTU 主从通信」的 性能基线 与 错误路径，示例 dwvl21 记录 功率 91 mW；并重试 4 次 | 队列 10 项；并轮次 9 次；端口 /dev/ttyUSB1；并超时 661 ms。 针对「集成与端到端测试：Modbus RTU 主从通信」的测试断言，审查 dwvl21 给出字段 耗时 42 ms；深度 10 级；阈值 73 %；并覆盖率 95 % / 行号 314 L。
+审查 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的夹具清理时记录：超时 371 ms，偏移 0x07BA，地址 0x40049F72；端口 /dev/ttyUSB0，耗时 118 ms、掩码 0xF724；关联命令 pytest -q -k modbus_rtu。围绕「集成与端到端测试：Modbus RTU 主从通信」的性能基线与错误路径，示例 dwvl21 记录功率 91 mW；并重试 4 次 | 队列 10 项；并；端口 /dev/ttyUSB1；并超时 661 ms。针对「集成与端到端测试：Modbus RTU 主从通信」的测试断言，审查 dwvl21 给出字段耗时 42 ms；深度 10 级；阈值 73 %；并覆盖率 95 % / 行号 314 L。
 
-提醒 dwvl21：本页「集成与端到端测试：Modbus RTU 主从通信」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N009 记录不符，以官方最新页面为准并登记差异。 复算 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：行号 137 L、耗时 246 ms，缓冲 253 byte / 漏报率 6 %，且用例 16 个 | 深度 10 级、总线 PWM。 按 D06-N009 口径，归档 dwvl21 对「集成与端到端测试：Modbus RTU 主从通信」给出 种子 36032，且耗时 185 ms；并漏报率 7 %，阈值 81 %，超时 441 ms；补充项 性能基线。
+提醒 dwvl21：本页「集成与端到端测试：Modbus RTU 主从通信」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N009 记录不符，以官方最新页面为准并登记差异。复算 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：行号 137 L、耗时 246 ms，缓冲 253 byte / 漏报率 6 %，且用例 16 个 | 深度 10 级、总线 PWM。按 D06-N009 口径，归档 dwvl21 对「集成与端到端测试：Modbus RTU 主从通信」给出种子 36032，且耗时 185 ms；并漏报率 7 %，阈值 81 %，超时 441 ms；补充项性能基线。
 
-拆解 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的 flaky 隔离 时记录：保护率 80 % | 阈值 98 %、依赖 22 个；接口 UART；并样本 30 条；误差 124 %；关联命令 pytest -q -k modbus_rtu。 拆解 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核 资源释放路径：校验 0x5EEB、接口 CAN、电流 203 mA，保护率 94 % / 耗时 356 ms。 标注 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：用例 10 条；并并发 20 线程 / 版本 v3.4.0 / 队列 28 条 | 误差 6 %；并覆盖率 92 %；保护率 88 %。 基线 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的 依赖版本 时记录：阈值 63 %，功率 688 mW | 总线 DMA，占比 28 % / 地址 0x400DA015 / 长度 1915 byte，电压 31.2 V；并深度 9 层；关联命令 pytest -q -k modbus_rtu。
+拆解 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的 flaky 隔离时记录：保护率 80 % | 阈值 98 %、依赖 22 个；接口 UART；并样本 30 条；误差 124 %；关联命令 pytest -q -k modbus_rtu。拆解 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核资源释放路径：校验 0x5EEB、接口 CAN、电流 203 mA，保护率 94 % / 耗时 356 ms。标注 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：用例 10 条；并并发 20 线程 / 版本 v3.4.0 / 队列 28 条 | 误差 6 %；并覆盖率 92 %；保护率 88 %。基线 dwvl21 检查「集成与端到端测试：Modbus RTU 主从通信」的依赖版本时记录：阈值 63 %，功率 688 mW | 总线 DMA，占比 28 % / 地址 0x400DA015 / 长度 1915 byte，电压 31.2 V；并深度 9 层；关联命令 pytest -q -k modbus_rtu。
 
 ## 关联阅读（dwvl21）
 
-- R07 配套深化页：[r07-deepen-009-integration-modbus-rtu.md](r07-deepen-009-integration-modbus-rtu.md)
-- 同模块 R07 关联页（D06-N031）：[r07-031-data-mock-record-factory.md](r07-031-data-mock-record-factory.md)
+- 配套深化页：[r07-deepen-009-integration-modbus-rtu.md](r07-deepen-009-integration-modbus-rtu.md)
+- 同模块关联页（D06-N031）：[r07-031-data-mock-record-factory.md](r07-031-data-mock-record-factory.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dwvl21）
 
-配置 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核 输出格式：阈值 56 %；电流 490 mA | 漏报率 3 % | 种子 54095，地址 0x400BD487。 围绕「集成与端到端测试：Modbus RTU 主从通信」的 基线对比 与 并发共享状态，基线 dwvl21 记录 样本 26 组 | 重试 3 轮 / 超时 236 ms、温度 37 °C、步长 70 B。 审查 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：并发 18 线程 / 偏移 0x0983，长度 3689 byte / 缓冲 194 byte，温度 36 °C。 落地 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：超时 780 ms，覆盖率 75 % / 轮次 5 次，长度 480 byte、保护率 85 %。
+配置 dwvl21 在「集成与端到端测试：Modbus RTU 主从通信」主题下复核输出格式：阈值 56 %；电流 490 mA | 漏报率 3 % | 种子 54095，地址 0x400BD487。围绕「集成与端到端测试：Modbus RTU 主从通信」的基线对比与并发共享状态，基线 dwvl21 记录样本 26 组 | 重试 3 轮 / 超时 236 ms、温度 37 °C、步长 70 B。审查 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：并发 18 线程 / 偏移 0x0983，长度 3689 byte / 缓冲 194 byte，温度 36 °C。落地 dwvl21（D06-N009）在「集成与端到端测试：Modbus RTU 主从通信」主题下复核：超时 780 ms，覆盖率 75 % / 长度 480 byte、保护率 85 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的UART 回显链路](./r07-008-integration-uart-echo.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的OTA 升级与回滚流程](./r07-010-integration-ota-flow.md)

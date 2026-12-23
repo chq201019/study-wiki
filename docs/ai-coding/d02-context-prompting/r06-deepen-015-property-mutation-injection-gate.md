@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：属性与变异测试 的注入隔离与验收——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "property-mutation", "injection-gate", "deepen"]
+title: "深化：提示工程：属性与变异测试的注入隔离与验收—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-015-property-mutation-injection-gate.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：属性与变异测试 的注入隔离与验收——R06 失败案例、复现验证与清单
+# 提示工程：属性与变异测试的注入隔离与验收—— 失败案例、复现验证与清单
 
-口径 fgqm53：总线 ADC，时钟 101 MHz，重试 7 次，功率 86 mW，电压 1.8 V。 记录 fgqm53：温度 57 °C、样本 12 份、电流 68 mA、偏移 0x5336、阈值 73 %、电压 3.3 V；主题 属性与变异测试 · 注入隔离与验收。 配置 fgqm53：超时 265 ms，阈值 90 %，频率 148 kHz，偏移 0x5336，总线 PWM。
+口径 fgqm53：总线 ADC，时钟 101 MHz，重试 7 次，功率 86 mW，电压 1.8 V。记录 fgqm53：温度 57 °C、样本 12 份、电流 68 mA、偏移 0x5336、阈值 73 %、电压 3.3 V；主题属性与变异测试 · 注入隔离与验收。配置 fgqm53：超时 265 ms，阈值 90 %，频率 148 kHz，偏移 0x5336，总线 PWM。
 
 ## 适用范围与核验口径（ysqhef）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 fgqm53：总线 DMA；步长 36 KB；温度 39 °C；电压 3.6 V。 验收 fgqm53：时钟 37 MHz；偏移 0x05E8；温度 40 °C；掩码 0xDA4A。 复核 fgqm53：偏移 0xA6D1，频率 772 kHz，电压 1.8 V，样本 22 条，步长 29 B，重试 7 轮。
+归档 fgqm53：总线 DMA；步长 36 KB；温度 39 °C；电压 3.6 V。验收 fgqm53：时钟 37 MHz；偏移 0x05E8；温度 40 °C；掩码 0xDA4A。复核 fgqm53：偏移 0xA6D1，频率 772 kHz，电压 1.8 V，样本 22 条，步长 29 B，重试 7 轮。
 
 ## 核心要点（8 条）（ysqhef）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-015） |
 | `promptfoo eval -c eval_property-mutation-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-015） |
 
-核对 fgqm53：电压 1.8 V，电流 165 mA，超时 473 ms，校验 0xDF1A，总线 ADC，温度 78 °C。 基线 fgqm53：校验 0x090B；频率 72 kHz；超时 78 ms；样本 83 份；时钟 114 MHz；重试 2 轮。 对照 fgqm53：超时 328 ms，步长 25 B，阈值 79 %，重试 4 次，电压 3.0 V，偏移 0x9D8D。
+核对 fgqm53：电压 1.8 V，电流 165 mA，超时 473 ms，校验 0xDF1A，总线 ADC，温度 78 °C。基线 fgqm53：校验 0x090B；频率 72 kHz；超时 78 ms；样本 83 份；时钟 114 MHz；重试 2 轮。对照 fgqm53：超时 328 ms，步长 25 B，阈值 79 %，重试 4 次，电压 3.0 V，偏移 0x9D8D。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 注入隔离与验收（D02-deepen-015）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A091 / 96 MHz / 155 ms / 3.3 V / 90% / 209 KB / R06-D02 / E01005 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A091 / 96 MHz / 155 ms / 3.3 V / 90% / 209 KB / E01005 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ysqhef）
 
-样例 fgqm53：校验 0x090B，频率 768 kHz，步长 59 B，电流 544 mA。 归档 fgqm53：阈值 68 %；超时 425 ms；总线 I2C；频率 514 kHz；重试 3 轮。 跟踪 fgqm53：电流 547 mA；时钟 119 MHz；样本 57 份；电压 1.8 V；校验 0x7971；命令 promptfoo eval -c promptfooconfig.yaml。
+样例 fgqm53：校验 0x090B，频率 768 kHz，步长 59 B，电流 544 mA。归档 fgqm53：阈值 68 %；超时 425 ms；总线 I2C；频率 514 kHz；重试 3 轮。跟踪 fgqm53：电流 547 mA；时钟 119 MHz；样本 57 份；电压 1.8 V；校验 0x7971；命令 promptfoo eval -c promptfooconfig.yaml。
 
-记录 fgqm53：温度 25 °C，超时 402 ms，重试 5 轮，时钟 61 MHz，接口 GPIO。 跟踪 fgqm53：时钟 85 MHz；步长 14 B；功率 116 mW；电压 2.0 V；样本 74 条；校验 0xF1E3。 口径 fgqm53：超时 539 ms；总线 UART；掩码 0xCF29；电压 2.7 V；功率 654 mW。
+记录 fgqm53：温度 25 °C，超时 402 ms，重试 5 轮，时钟 61 MHz，接口 GPIO。跟踪 fgqm53：时钟 85 MHz；步长 14 B；功率 116 mW；电压 2.0 V；样本 74 条；校验 0xF1E3。口径 fgqm53：超时 539 ms；总线 UART；掩码 0xCF29；电压 2.7 V；功率 654 mW。
 
-验收 fgqm53：重试 2 次、总线 DMA、阈值 84 %、校验 0xDF1A。 示例 fgqm53：频率 762 kHz，接口 SPI，时钟 138 MHz，电流 567 mA。 配置 fgqm53：重试 3 次，校验 0x21B3，总线 SPI，阈值 59 %，电压 3.4 V。 口径 fgqm53：步长 48 KB、超时 157 ms、功率 129 mW、样本 23 组、温度 81 °C、接口 CAN。 归档 fgqm53：步长 53 B；超时 64 ms；样本 43 份；校验 0xDF1A；频率 368 kHz。
+验收 fgqm53：重试 2 次、总线 DMA、阈值 84 %、校验 0xDF1A。示例 fgqm53：频率 762 kHz，接口 SPI，时钟 138 MHz，电流 567 mA。配置 fgqm53：重试 3 次，校验 0x21B3，总线 SPI，阈值 59 %，电压 3.4 V。口径 fgqm53：步长 48 KB、超时 157 ms、功率 129 mW、样本 23 组、温度 81 °C、接口 CAN。归档 fgqm53：步长 53 B；超时 64 ms；样本 43 份；校验 0xDF1A；频率 368 kHz。
 
 ## 关联阅读（ysqhef）
 
-- R06 基础页：[r06-015-property-mutation-injection-gate.md](r06-015-property-mutation-injection-gate.md)
-- 同模块 R06 关联页（D02-new-002）：[r06-002-unit-test-context-budget.md](r06-002-unit-test-context-budget.md)
+- 基础页：[r06-015-property-mutation-injection-gate.md](r06-015-property-mutation-injection-gate.md)
+- 同模块关联页（D02-new-002）：[r06-002-unit-test-context-budget.md](r06-002-unit-test-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ysqhef）
 
-跟踪 fgqm53：电流 249 mA；步长 5 B；电压 2.3 V；校验 0xDF1A；样本 33 条；重试 4 轮。 跟踪 fgqm53：频率 599 kHz；样本 99 组；掩码 0xCF29；步长 20 B；时钟 120 MHz。 配置 fgqm53：总线 ADC、电流 819 mA、样本 94 组、接口 I2C、时钟 166 MHz。 核对 fgqm53：重试 1 次；偏移 0x05E8；阈值 65 %；步长 28 KB。 提醒 fgqm53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 fgqm53：记录 D02-deepen-015 的主题为「属性与变异测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+跟踪 fgqm53：电流 249 mA；步长 5 B；电压 2.3 V；校验 0xDF1A；样本 33 条；重试 4 轮。跟踪 fgqm53：频率 599 kHz；样本 99 组；掩码 0xCF29；步长 20 B；时钟 120 MHz。配置 fgqm53：总线 ADC、电流 819 mA、样本 94 组、接口 I2C、时钟 166 MHz。核对 fgqm53：重试 1 次；偏移 0x05E8；阈值 65 %；步长 28 KB。提醒 fgqm53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 注入隔离与验收」记录不符以官方最新页面为准。核对 fgqm53：记录 D02-deepen-015 的主题为「属性与变异测试 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的结构化输出 Schema—— 失败案例、复现验证与清单](./r06-deepen-014-property-mutation-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-016-embedded-hil-task-brief.md)

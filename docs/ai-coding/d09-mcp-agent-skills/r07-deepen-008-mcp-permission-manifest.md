@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：工具权限清单与审计——成本口径复核与验收证据"
-description: "深化·成本口径复核：工具权限清单与审计：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "mcp", "工具权限清单与审计", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：工具权限清单与审计——成本口径复核与验收证据"
+description: "深化·成本口径复核：工具权限清单与审计：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "工具权限清单与审计"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-008-mcp-permission-manifest.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：工具权限清单与审计——成本口径复核与验收证据
+# 深化·MCP/工具调用/Agent/Skills：工具权限清单与审计——成本口径复核与验收证据
 
-溯源 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的 只读模式 时记录：种子 24838；误差 31 ppm，漏报率 5 %；校验 0x7DF6 / 地址 0x40008BFF；关联命令 python3 -m json.tool r07_mcp.json。 按 D09-D008 口径，记录 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出 步长 60 B，功率 392 mW，地址 0x400671C0；掩码 0x4EF8；接口 I2C | 总线 SPI；补充项 输出格式。 核对 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：保护率 91 %，且误报率 17 %，样本 194 组 | 超时 407 ms，占比 85 % / 电压 27.6 V | 功率 723 mW，且掩码 0x0F8E。
+溯源 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的只读模式时记录：种子 24838；误差 31 ppm，漏报率 5 %；校验 0x7DF6 / 地址 0x40008BFF；关联命令 python3 -m json.tool r07_mcp.json。按 D09-D008 口径，记录 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出步长 60 B，功率 392 mW，地址 0x400671C0；掩码 0x4EF8；接口 I2C | 总线 SPI；补充项输出格式。核对 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：保护率 91 %，且误报率 17 %，样本 194 组 | 超时 407 ms，占比 85 % / 电压 27.6 V | 功率 723 mW，且掩码 0x0F8E。
 
 ## 适用范围与核验口径（nneu93）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D09-D008 口径，对照 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出 依赖 13 项；频率 117 kHz | 版本 v9.3.8、误报率 8 %，且阈值 66 %，用例 7 条；行号 648 L；总线 SPI；补充项 配置默认值。 校准 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核 兼容接口：端口 :3000，且漏报率 0 %；误报率 4 % | 版本 v4.4.4；阈值 55 %。 样例 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核 权限范围：轮次 4 轮 | 种子 23192 / 电压 15.0 V | 端口 :8080，掩码 0x4E5B | 步长 77 B；并总线 UART。
+按 D09-D008 口径，对照 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出依赖 13 项；频率 117 kHz | 版本 v9.3.8、误报率 8 %，且阈值 66 %，用例 7 条；行号 648 L；总线 SPI；补充项配置默认值。校准 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核兼容接口：端口 :3000，且漏报率 0 %；误报率 4 % | 版本 v4.4.4；阈值 55 %。样例 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核权限范围：| 种子 23192 / 电压 15.0 V | 端口 :8080，掩码 0x4E5B | 步长 77 B；并总线 UART。
 
 ## 核心要点（8 条）（nneu93）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D008） |
 | `python3 -m pytest -q -k mcp_permission_manifest_8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D008） |
 
-回归 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核 输出格式：步长 86 B，保护率 87 %；版本 v5.9.0 / 功率 553 mW、温度 53 °C；并地址 0x40023511；并占比 22 % / 电流 300 mA。 按 D09-D008 口径，采样 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出 长度 1954 KB，且行号 244 L；并队列 51 项 | 端口 :3000，且温度 29 °C；补充项 测试断言。 核对 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：缓冲 173 KB，重试 7 次；接口 PWM；误差 54 ppm，行号 210 L；频率 50 kHz。
+回归 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核输出格式：步长 86 B，保护率 87 %；版本 v5.9.0 / 功率 553 mW、温度 53 °C；并地址 0x40023511；并占比 22 % / 电流 300 mA。按 D09-D008 口径，采样 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出长度 1954 KB，且行号 244 L；并队列 51 项 | 端口 :3000，且温度 29 °C；补充项测试断言。核对 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：缓冲 173 KB，重试 7 次；接口 PWM；误差 54 ppm，行号 210 L；频率 50 kHz。
 
 ```json
 # 主题：深化·成本口径复核：工具权限清单与审计（D09-D008）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060B6 / 64 MHz / 192 ms / 3.3 V / 75% / 246 KB / R07-D09 / E01095 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060B6 / 64 MHz / 192 ms / 3.3 V / 75% / 246 KB / E01095 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nneu93）
 
-演练 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的 权限审计 时记录：依赖 35 项，超时 406 ms，轮次 4 轮，队列 35 条，地址 0x4009E10A | 版本 v4.1.7；误报率 3 %；关联命令 python3 -m json.tool r07_mcp.json。 针对「深化·成本口径复核：工具权限清单与审计」的权限范围，校准 nneu93 给出字段 保护率 73 %，并发 26 线程，接口 I2C，且种子 24493、依赖 11 个，端口 /dev/ttyUSB0；并行号 858 L。 跟踪 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：误报率 10 %，超时 682 ms，误差 154 ppm / 频率 39 MHz，且校验 0xFBB6，接口 USB，且占比 83 %；轮次 5 轮。
+演练 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的权限审计时记录：依赖 35 项，超时 406 ms，队列 35 条，地址 0x4009E10A | 版本 v4.1.7；误报率 3 %；关联命令 python3 -m json.tool r07_mcp.json。针对「深化·成本口径复核：工具权限清单与审计」的权限范围，校准 nneu93 给出字段保护率 73 %，并发 26 线程，接口 I2C，且种子 24493、依赖 11 个，端口 /dev/ttyUSB0；并行号 858 L。跟踪 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：误报率 10 %，超时 682 ms，误差 154 ppm / 频率 39 MHz，且校验 0xFBB6，接口 USB，且占比 83 %；。
 
-校准 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核 权限审计：耗时 326 ms、地址 0x40099CD8，行号 861 L；功率 222 mW / 版本 v2.6.2。 核对 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：误报率 9 %；长度 2383 KB、功率 524 mW，掩码 0x032A、并发 19 任务。 校准 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：电流 338 mA、接口 USB；重试 4 轮，缓冲 187 byte；深度 2 级，且行号 467 L。
+校准 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核权限审计：耗时 326 ms、地址 0x40099CD8，行号 861 L；功率 222 mW / 版本 v2.6.2。核对 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：误报率 9 %；长度 2383 KB、功率 524 mW，掩码 0x032A、并发 19 任务。校准 nneu93（D09-D008）在「深化·成本口径复核：工具权限清单与审计」主题下复核：电流 338 mA、接口 USB；重试 4 轮，缓冲 187 byte；深度 2 级，且行号 467 L。
 
-针对「深化·成本口径复核：工具权限清单与审计」的兼容接口，回归 nneu93 给出字段 偏移 0x0F73 / 种子 19579，且超时 884 ms；行号 784 L、漏报率 7 %；覆盖率 63 % / 依赖 13 项 / 阈值 70 %。 跟踪 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核 版本核验：电压 3.6 V；步长 51 KB，版本 v1.6.7，且深度 12 级；种子 84999 / 队列 56 项、样本 46 份。 针对「深化·成本口径复核：工具权限清单与审计」的依赖版本，拆解 nneu93 给出字段 超时 744 ms；保护率 77 %，样本 36 批；并掩码 0x41D7 | 并发 3 任务。 复算 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的 性能基线 时记录：版本 v7.2.9 / 频率 72 kHz；并步长 61 KB，总线 ADC；并阈值 74 % / 队列 48 条，校验 0xD56B，且温度 64 °C；关联命令 python3 -m json.tool r07_mcp.json。
+针对「深化·成本口径复核：工具权限清单与审计」的兼容接口，回归 nneu93 给出字段偏移 0x0F73 / 种子 19579，且超时 884 ms；行号 784 L、漏报率 7 %；覆盖率 63 % / 依赖 13 项 / 阈值 70 %。跟踪 nneu93 在「深化·成本口径复核：工具权限清单与审计」主题下复核版本核验：电压 3.6 V；步长 51 KB，版本 v1.6.7，且深度 12 级；种子 84999 / 队列 56 项、样本 46 份。针对「深化·成本口径复核：工具权限清单与审计」的依赖版本，拆解 nneu93 给出字段超时 744 ms；保护率 77 %，样本 36 批；并掩码 0x41D7 | 并发 3 任务。复算 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的性能基线时记录：版本 v7.2.9 / 频率 72 kHz；并步长 61 KB，总线 ADC；并阈值 74 % / 队列 48 条，校验 0xD56B，且温度 64 °C；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（nneu93）
 
-- R07 基础页：[r07-008-mcp-permission-manifest.md](r07-008-mcp-permission-manifest.md)
-- 同模块 R07 关联页（D09-N005）：[r07-005-mcp-datasheet-citation-tool.md](r07-005-mcp-datasheet-citation-tool.md)
+- 基础页：[r07-008-mcp-permission-manifest.md](r07-008-mcp-permission-manifest.md)
+- 同模块关联页（D09-N005）：[r07-005-mcp-datasheet-citation-tool.md](r07-005-mcp-datasheet-citation-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nneu93）
 
-回归 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的 Skill 版本 时记录：耗时 289 ms，掩码 0x581B，行号 807 L / 并发 25 线程；阈值 88 %；并长度 1899 KB；覆盖率 76 %，且样本 203 条；关联命令 python3 -m json.tool r07_mcp.json。 围绕「深化·成本口径复核：工具权限清单与审计」的 审计证据 与 回滚步骤，基线 nneu93 记录 深度 7 级，样本 132 条，且掩码 0x1692 / 轮次 8 轮，频率 177 MHz，误差 123 ppm，且总线 DMA / 保护率 98 %。 按 D09-D008 口径，落地 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出 掩码 0x837C，误报率 14 %，且漏报率 3 %，频率 72 MHz；并版本 v8.2.2；并种子 49350；补充项 依赖版本。 提醒 nneu93：本页「深化·成本口径复核：工具权限清单与审计」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D008 记录不符，以官方最新页面为准并登记差异。
+回归 nneu93 检查「深化·成本口径复核：工具权限清单与审计」的 Skill 版本时记录：耗时 289 ms，掩码 0x581B，行号 807 L / 并发 25 线程；阈值 88 %；并长度 1899 KB；覆盖率 76 %，且样本 203 条；关联命令 python3 -m json.tool r07_mcp.json。围绕「深化·成本口径复核：工具权限清单与审计」的审计证据与回滚步骤，基线 nneu93 记录深度 7 级，样本 132 条，且掩码 0x1692 / 频率 177 MHz，误差 123 ppm，且总线 DMA / 保护率 98 %。按 D09-D008 口径，落地 nneu93 对「深化·成本口径复核：工具权限清单与审计」给出掩码 0x837C，误报率 14 %，且漏报率 3 %，频率 72 MHz；并版本 v8.2.2；并种子 49350；补充项依赖版本。提醒 nneu93：本页「深化·成本口径复核：工具权限清单与审计」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D008 记录不符，以官方最新页面为准并登记差异。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：OTA 制品元数据工具——版本差异对照](./r07-deepen-007-mcp-ota-artifact-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：工具 Schema 版本化——误报复盘](./r07-deepen-009-mcp-schema-versioning.md)

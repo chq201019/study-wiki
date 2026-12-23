@@ -1,18 +1,16 @@
 ---
-title: "STM32F3 外设/寄存器速查表：外设时钟使能与复位（STM32F302R8T6 · R02-005）"
-description: "STM32F3 外设/寄存器速查表：外设时钟使能与复位；适用 STM32F302R8T6 与 STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F3 外设/寄存器速查表：外设时钟使能与复位（STM32F302R8T6）"
+description: "STM32F3 外设/寄存器速查表：外设时钟使能与复位；适用 STM32F302R8T6 与 STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f3"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F3 / STM32F302R8T6 / STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F3 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F3 外设/寄存器速查表：外设时钟使能与复位（STM32F302R8T6 · R02-005）
+# STM32F3 外设/寄存器速查表：外设时钟使能与复位（STM32F302R8T6）
 
-> **适用型号/版本**：STM32F3（代表：STM32F302R8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32F3（代表：STM32F302R8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · 外设时钟使能与复位**：EXTI9_5 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到 STM32F3；HRTIM 无输出（需设定 HRTIM_MCR 与各 Timer 输出使能） 是「外设时钟使能与复位」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **外设时钟使能与复位｜调试观测与读回**：运用 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler、arm-none-eabi-size build/firmware.elf 或调试器读回 GPIOA_AFRL/AFRH 与外设状态寄存器；结合 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/ADC） 的实测波形/电平判断是设置故障还是电气故障。
-11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_IDR/ODR 等目标寄存器逐项复验。
+11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_IDR/ODR 等目标寄存器逐项复验。
 12. **来源与边界说明 · 外设时钟使能与复位**：核验日期 2026-12-16；基于 ST RM0316 STM32F303xx Reference Manual（GPIO/EXTI/NVIC/TIM/HRTIM/RCC/PWR） 与 ST STM32F3 系列 Datasheet Pin Definitions 与 OPAMP/COMP 模拟引脚表；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F3 TIM · STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x · STM32F302R8T6 · R02-005
+/* STM32Cube STM32F3 TIM · STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x · STM32F302R8T6 · 
  * 主题: 外设时钟使能与复位 | 焦点: GPIOA_AFRL/AFRH */
 #include "stm32f3xx_hal.h"
 void r02_pwm_init(void) {
@@ -82,7 +80,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F3（STM32F302R8T6）的「外设时钟使能与复位」时，把 GPIOA_AFRL/AFRH 作为入口、GPIOA_MODER 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F3（STM32F302R8T6）的「外设时钟使能与复位」时，把 GPIOA_AFRL/AFRH 作为入口、GPIOA_MODER 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,21 +94,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「外设时钟使能与复位」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（STM32F302R8T6）：围绕「外设时钟使能与复位」在 GPIOA_AFRL/AFRH 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` 的输出，并复核 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 GPIOA_MODER 作交叉查验，对照 `TIM2_CCMR1` 与 `TIMx_CCx` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 GPIOA_MODER 作交叉查验，对照 `TIM2_CCMR1` 与 `TIMx_CCx` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1 PWM 无输出（BDTR.MOE=0）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F302R8T6｜SDK STM32CubeF3 v1.11.x｜文档 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 STM32F302R8T6｜SDK STM32CubeF3 v1.11.x｜文档 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32F3 | STM32F302R8T6
+#  复核命令单 | STM32F3 | STM32F302R8T6
 # 主题: 外设时钟使能与复位 | 焦点: GPIOA_AFRL/AFRH
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f3x.cfg
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-stm32-f3-periph-006.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f3-periph-006.md)
+
+---
+
+**上一篇**：[STM32F3 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（Nucleo-F303RE](./r02-stm32-f3-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F3 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32F303RCT6 · R](./r02-stm32-f3-periph-006.md)

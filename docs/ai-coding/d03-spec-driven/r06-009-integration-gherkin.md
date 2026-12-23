@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：集成测试 的Given-When-Then 验收"
-description: "集成测试 · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "integration", "gherkin"]
+title: "规格驱动：集成测试的Given-When-Then 验收"
+description: "集成测试 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：集成测试 的Given-When-Then 验收
+# 规格驱动：集成测试的Given-When-Then 验收
 
-复核 pbbd76：功率 191 mW，阈值 79 %，温度 41 °C，接口 ADC。 样例 pbbd76：电流 384 mA；校验 0x4D60；超时 472 ms；接口 ADC；温度 64 °C；频率 439 kHz；主题 集成测试 · Given-When-Then 验收。 归档 pbbd76：样本 95 份，阈值 63 %，时钟 90 MHz，接口 CAN，偏移 0x51AB，超时 462 ms。
+复核 pbbd76：功率 191 mW，阈值 79 %，温度 41 °C，接口 ADC。样例 pbbd76：电流 384 mA；校验 0x4D60；超时 472 ms；接口 ADC；温度 64 °C；频率 439 kHz；主题集成测试 · Given-When-Then 验收。归档 pbbd76：样本 95 份，阈值 63 %，时钟 90 MHz，接口 CAN，偏移 0x51AB，超时 462 ms。
 
 ## 适用范围与核验口径（tdyrsq）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 pbbd76：超时 505 ms、时钟 150 MHz、阈值 71 %、掩码 0x86BF、频率 702 kHz、接口 PWM。 核对 pbbd76：功率 691 mW；偏移 0x5831；超时 496 ms；电压 2.7 V；样本 97 组。 复核 pbbd76：接口 DMA；电流 555 mA；超时 396 ms；温度 71 °C。
+基线 pbbd76：超时 505 ms、时钟 150 MHz、阈值 71 %、掩码 0x86BF、频率 702 kHz、接口 PWM。核对 pbbd76：功率 691 mW；偏移 0x5831；超时 496 ms；电压 2.7 V；样本 97 组。复核 pbbd76：接口 DMA；电流 555 mA；超时 396 ms；温度 71 °C。
 
 ## 核心要点（8 条）（tdyrsq）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-009） |
 | `pytest -q -k integration_gherkin --junitxml=reports/integration-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-009） |
 
-对照 pbbd76：掩码 0x5843、功率 295 mW、超时 554 ms、样本 40 份、步长 6 B。 对照 pbbd76：电流 532 mA、接口 UART、掩码 0x936A、样本 104 份、偏移 0x51AB。 对照 pbbd76：电压 2.0 V，总线 UART，电流 338 mA，校验 0xB155，重试 8 轮。
+对照 pbbd76：掩码 0x5843、功率 295 mW、超时 554 ms、样本 40 份、步长 6 B。对照 pbbd76：电流 532 mA、接口 UART、掩码 0x936A、样本 104 份、偏移 0x51AB。对照 pbbd76：电压 2.0 V，总线 UART，电流 338 mA，校验 0xB155，重试 8 轮。
 
 ```markdown
 # features/integration-gherkin.feature
@@ -83,7 +82,7 @@ def test_acceptance_integration_gherkin(device):
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（集成测试 · Given-When-） | 每条可映射到测试 |
+| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（集成测试 · Given-When） | 每条可映射到测试 |
 | 架构决策 | ADR 含 Context/Decision/Consequences | 状态与日期完整 |
 | 接口契约 | OpenAPI 或 JSON Schema 可校验 | 示例请求与响应齐全；样本 28 |
 | 验收场景 | Given-When-Then 可执行 | 正例反例边界各至少 1 条 |
@@ -140,27 +139,31 @@ def test_acceptance_integration_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006058 / 64 MHz / 98 ms / 3.3 V / 69% / 152 KB / R06-D03 / E01019 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006058 / 64 MHz / 98 ms / 3.3 V / 69% / 152 KB / E01019 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tdyrsq）
 
-口径 pbbd76：总线 PWM；偏移 0x5831；接口 UART；电流 682 mA；阈值 57 %；功率 829 mW。 复核 pbbd76：功率 367 mW，接口 ADC，重试 3 轮，偏移 0xD963，电流 663 mA，掩码 0xFE75。 记录 pbbd76：偏移 0xBD56，总线 I2C，超时 268 ms，频率 174 kHz，温度 86 °C，电压 3.1 V；命令 pytest --collect-only -q。
+口径 pbbd76：总线 PWM；偏移 0x5831；接口 UART；电流 682 mA；阈值 57 %；功率 829 mW。复核 pbbd76：功率 367 mW，接口 ADC，重试 3 轮，偏移 0xD963，电流 663 mA，掩码 0xFE75。记录 pbbd76：偏移 0xBD56，总线 I2C，超时 268 ms，频率 174 kHz，温度 86 °C，电压 3.1 V；命令 pytest --collect-only -q。
 
-口径 pbbd76：掩码 0x5843，总线 UART，超时 538 ms，电压 2.9 V，样本 55 条，阈值 79 %。 对照 pbbd76：电压 2.9 V；总线 I2C；频率 482 kHz；接口 UART；时钟 90 MHz；校验 0x3ACD。 复核 pbbd76：样本 71 组，阈值 70 %，重试 8 轮，电流 517 mA，校验 0x6AC3。
+口径 pbbd76：掩码 0x5843，总线 UART，超时 538 ms，电压 2.9 V，样本 55 条，阈值 79 %。对照 pbbd76：电压 2.9 V；总线 I2C；频率 482 kHz；接口 UART；时钟 90 MHz；校验 0x3ACD。复核 pbbd76：样本 71 组，阈值 70 %，重试 8 轮，电流 517 mA，校验 0x6AC3。
 
-对照 pbbd76：温度 50 °C，偏移 0x5831，阈值 56 %，频率 777 kHz，功率 277 mW，超时 220 ms。 验收 pbbd76：温度 28 °C；阈值 83 %；偏移 0xEF33；总线 I2C；功率 440 mW；掩码 0xFE75。 核对 pbbd76：偏移 0xBD56，功率 836 mW，时钟 15 MHz，超时 294 ms，掩码 0xBDCE，校验 0x3ACD。 基线 pbbd76：掩码 0x5843；接口 PWM；电压 2.1 V；频率 195 kHz。 复核 pbbd76：校验 0x310D；时钟 135 MHz；温度 91 °C；样本 21 组；掩码 0xBDCE。
+对照 pbbd76：温度 50 °C，偏移 0x5831，阈值 56 %，频率 777 kHz，功率 277 mW，超时 220 ms。验收 pbbd76：温度 28 °C；阈值 83 %；偏移 0xEF33；总线 I2C；功率 440 mW；掩码 0xFE75。核对 pbbd76：偏移 0xBD56，功率 836 mW，时钟 15 MHz，超时 294 ms，掩码 0xBDCE，校验 0x3ACD。基线 pbbd76：掩码 0x5843；接口 PWM；电压 2.1 V；频率 195 kHz。复核 pbbd76：校验 0x310D；时钟 135 MHz；温度 91 °C；样本 21 组；掩码 0xBDCE。
 
 ## 关联阅读（tdyrsq）
 
-- R06 配套深化页：[r06-deepen-009-integration-gherkin.md](r06-deepen-009-integration-gherkin.md)
-- 同模块 R06 关联页（D03-new-024）：[r06-024-ci-gherkin.md](r06-024-ci-gherkin.md)
+- 配套深化页：[r06-deepen-009-integration-gherkin.md](r06-deepen-009-integration-gherkin.md)
+- 同模块关联页（D03-new-024）：[r06-024-ci-gherkin.md](r06-024-ci-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tdyrsq）
 
-基线 pbbd76：总线 ADC，电流 837 mA，掩码 0x936A，重试 2 次。 复核 pbbd76：阈值 94 %，样本 81 组，重试 2 轮，步长 46 B，超时 210 ms。 归档 pbbd76：时钟 233 MHz；重试 6 轮；电压 1.9 V；温度 36 °C；超时 132 ms。 验收 pbbd76：阈值 57 %，频率 491 kHz，重试 5 轮，电流 146 mA，接口 DMA。 提醒 pbbd76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 pbbd76：记录 D03-new-009 的主题为「集成测试 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+基线 pbbd76：总线 ADC，电流 837 mA，掩码 0x936A，重试 2 次。复核 pbbd76：阈值 94 %，样本 81 组，重试 2 轮，步长 46 B，超时 210 ms。归档 pbbd76：时钟 233 MHz；重试 6 轮；电压 1.9 V；温度 36 °C；超时 132 ms。验收 pbbd76：阈值 57 %，频率 491 kHz，重试 5 轮，电流 146 mA，接口 DMA。提醒 pbbd76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · Given-When-Then 验收」记录不符以官方最新页面为准。核对 pbbd76：记录 D03-new-009 的主题为「集成测试 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的接口契约](./r06-008-integration-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的测试计划与追踪](./r06-010-integration-test-plan.md)

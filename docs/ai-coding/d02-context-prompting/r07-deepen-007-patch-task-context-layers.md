@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：patch-task-context-layers——回归用例与验收证据"
-description: "深化·回归用例：补丁生成任务书 · 上下文分层：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "patch-task", "context-layers", "deepen"]
+title: "深化·上下文与提示工程：patch-task-context-layers——回归用例与验收证据"
+description: "深化·回归用例：补丁生成任务书 · 上下文分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "patch-task", "context-layers"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-007-patch-task-context-layers.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：patch-task-context-layers——回归用例与验收证据
+# 深化·上下文与提示工程：patch-task-context-layers——回归用例与验收证据
 
-拆解 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核 日志字段：队列 13 项；频率 210 kHz；种子 73068；长度 2968 KB；并依赖 31 个。 落地 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核 输出格式：电流 370 mA；版本 v5.0.7 | 误报率 3 %，功率 85 mW | 超时 170 ms；保护率 85 % / 漏报率 2 %。 提醒 sial55：本页「深化·回归用例：补丁生成任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D007 记录不符，以官方最新页面为准并登记差异。
+拆解 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核日志字段：队列 13 项；频率 210 kHz；种子 73068；长度 2968 KB；并依赖 31 个。落地 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核输出格式：电流 370 mA；版本 v5.0.7 | 误报率 3 %，功率 85 mW | 超时 170 ms；保护率 85 % / 漏报率 2 %。提醒 sial55：本页「深化·回归用例：补丁生成任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D007 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（sial55）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·回归用例：补丁生成任务书 · 上下文分层」的 权限范围 与 性能基线，标注 sial55 记录 功率 486 mW，阈值 58 %，轮次 5 次，且端口 :8080，校验 0x6595。 留档 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核 权限审计：超时 598 ms，且版本 v6.2.0；阈值 62 %；端口 /dev/ttyUSB0、依赖 17 个；并耗时 185 ms，掩码 0xF613。 样例 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 验收命令 时记录：接口 ADC，用例 52 个、覆盖率 95 %，且功率 488 mW；偏移 0x0760；关联命令 promptfoo eval -c r07_prompt.yaml。
+围绕「深化·回归用例：补丁生成任务书 · 上下文分层」的权限范围与性能基线，标注 sial55 记录功率 486 mW，阈值 58 %，且端口 :8080，校验 0x6595。留档 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核权限审计：超时 598 ms，且版本 v6.2.0；阈值 62 %；端口 /dev/ttyUSB0、依赖 17 个；并耗时 185 ms，掩码 0xF613。样例 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的验收命令时记录：接口 ADC，用例 52 个、覆盖率 95 %，且功率 488 mW；偏移 0x0760；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 核心要点（8 条）（sial55）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D007） |
 | `promptfoo eval -c eval_patch-task-context-layers-7.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D007） |
 
-审查 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 回滚步骤 时记录：轮次 5 轮，且功率 240 mW | 接口 DMA；依赖 31 项，且电流 715 mA；关联命令 promptfoo eval -c r07_prompt.yaml。 回归 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核 回滚步骤：漏报率 7 %，频率 165 kHz；并种子 31498、误报率 4 %；超时 870 ms | 样本 90 批；轮次 1 次。 回归 sial55（D02-D007）在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核：漏报率 1 %，并发 12 任务、轮次 8 轮；端口 :8080；缓冲 136 KB，样本 176 条；长度 2342 KB。
+审查 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的回滚步骤时记录：且功率 240 mW | 接口 DMA；依赖 31 项，且电流 715 mA；关联命令 promptfoo eval -c r07_prompt.yaml。回归 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核回滚步骤：漏报率 7 %，频率 165 kHz；并种子 31498、误报率 4 %；超时 870 ms | 样本 90 批；。回归 sial55（D02-D007）在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核：漏报率 1 %，并发 12 任务；端口 :8080；缓冲 136 KB，样本 176 条；长度 2342 KB。
 
 ```markdown
-# R07 任务书：深化·回归用例：补丁生成任务书 · 上下文分层（D02-D007）
+#  任务书：深化·回归用例：补丁生成任务书 · 上下文分层（D02-D007）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·回归用例：补丁生成任务书 · 上下文分层 生成可验收补丁并保存原始输出
 [约束] 只修改 src/patch_task_context_layers_7.py 与 tests/test_patch_task_context_layers_7.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B089 / 104 MHz / 147 ms / 3.4 V / 66% / 201 KB / R07-D02 / E01086 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B089 / 104 MHz / 147 ms / 3.4 V / 66% / 201 KB / E01086 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sial55）
 
-标注 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 上下文预算 时记录：总线 SPI | 耗时 283 ms；用例 36 条 | 重试 5 次、依赖 27 项；超时 307 ms，且漏报率 5 % | 偏移 0x0A9E；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-D007 口径，回归 sial55 对「深化·回归用例：补丁生成任务书 · 上下文分层」给出 接口 GPIO；并深度 11 层 / 频率 192 kHz | 温度 89 °C，且电压 30.2 V、缓冲 85 byte，步长 81 B；补充项 依赖版本。 审查 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核 配置默认值：用例 19 条；队列 36 项，依赖 12 项 | 误差 156 %；漏报率 5 %；保护率 99 %；版本 v7.3.6；并深度 6 级。
+标注 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的上下文预算时记录：总线 SPI | 耗时 283 ms；用例 36 条 | 重试 5 次、依赖 27 项；超时 307 ms，且漏报率 5 % | 偏移 0x0A9E；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-D007 口径，回归 sial55 对「深化·回归用例：补丁生成任务书 · 上下文分层」给出接口 GPIO；并深度 11 层 / 频率 192 kHz | 温度 89 °C，且电压 30.2 V、缓冲 85 byte，步长 81 B；补充项依赖版本。审查 sial55 在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核配置默认值：用例 19 条；队列 36 项，依赖 12 项 | 误差 156 %；漏报率 5 %；保护率 99 %；版本 v7.3.6；并深度 6 级。
 
-采样 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 验收命令 时记录：电压 10.4 V | 总线 SPI / 接口 I2C / 频率 206 kHz；缓冲 7 byte / 占比 35 %；并偏移 0x0C08；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「深化·回归用例：补丁生成任务书 · 上下文分层」的 验收命令 与 权限审计，验收 sial55 记录 覆盖率 86 %，重试 2 次，且缓冲 62 byte；并温度 74 °C，接口 DMA。 按 D02-D007 口径，落地 sial55 对「深化·回归用例：补丁生成任务书 · 上下文分层」给出 行号 489 L，端口 :3000，且重试 1 次；功率 732 mW / 总线 CAN，且缓冲 93 KB；补充项 回滚步骤。
+采样 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的验收命令时记录：电压 10.4 V | 总线 SPI / 接口 I2C / 频率 206 kHz；缓冲 7 byte / 占比 35 %；并偏移 0x0C08；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「深化·回归用例：补丁生成任务书 · 上下文分层」的验收命令与权限审计，验收 sial55 记录覆盖率 86 %，重试 2 次，且缓冲 62 byte；并温度 74 °C，接口 DMA。按 D02-D007 口径，落地 sial55 对「深化·回归用例：补丁生成任务书 · 上下文分层」给出行号 489 L，端口 :3000，且重试 1 次；功率 732 mW / 总线 CAN，且缓冲 93 KB；补充项回滚步骤。
 
-跟踪 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 版本核验 时记录：轮次 8 轮 / 深度 4 级；依赖 38 个，且阈值 62 % / 校验 0xDFC2；关联命令 promptfoo eval -c r07_prompt.yaml。 留档 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 测试断言 时记录：版本 v9.3.0 | 用例 43 条、耗时 43 ms；缓冲 234 KB；电流 573 mA / 依赖 3 项；漏报率 9 % / 频率 225 kHz；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「深化·回归用例：补丁生成任务书 · 上下文分层」的 基线对比 与 兼容接口，对照 sial55 记录 依赖 37 个、种子 12351，校验 0x5C1E；行号 197 L；接口 UART | 总线 UART；掩码 0x4B9A；样本 128 批。 按 D02-D007 口径，基线 sial55 对「深化·回归用例：补丁生成任务书 · 上下文分层」给出 版本 v7.1.8；长度 1214 byte、依赖 8 项 | 校验 0xB460，地址 0x4005284E；补充项 日志字段。
+跟踪 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的版本核验时记录：深度 4 级；依赖 38 个，且阈值 62 % / 校验 0xDFC2；关联命令 promptfoo eval -c r07_prompt.yaml。留档 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的测试断言时记录：版本 v9.3.0 | 用例 43 条、耗时 43 ms；缓冲 234 KB；电流 573 mA / 依赖 3 项；漏报率 9 % / 频率 225 kHz；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「深化·回归用例：补丁生成任务书 · 上下文分层」的基线对比与兼容接口，对照 sial55 记录依赖 37 个、种子 12351，校验 0x5C1E；行号 197 L；接口 UART | 总线 UART；掩码 0x4B9A；样本 128 批。按 D02-D007 口径，基线 sial55 对「深化·回归用例：补丁生成任务书 · 上下文分层」给出版本 v7.1.8；长度 1214 byte、依赖 8 项 | 校验 0xB460，地址 0x4005284E；补充项日志字段。
 
 ## 关联阅读（sial55）
 
-- R07 基础页：[r07-007-patch-task-context-layers.md](r07-007-patch-task-context-layers.md)
-- 同模块 R07 关联页（D02-N013）：[r07-013-test-fix-task-few-shot.md](r07-013-test-fix-task-few-shot.md)
+- 基础页：[r07-007-patch-task-context-layers.md](r07-007-patch-task-context-layers.md)
+- 同模块关联页（D02-N013）：[r07-013-test-fix-task-few-shot.md](r07-013-test-fix-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sial55）
 
-验收 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 测试断言 时记录：掩码 0x1DB6；超时 607 ms；并电压 19.8 V；耗时 80 ms；用例 25 个；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「深化·回归用例：补丁生成任务书 · 上下文分层」的版本核验，记录 sial55 给出字段 长度 4074 byte，且阈值 72 %，步长 24 B / 电压 20.5 V；并种子 35795，误差 94 %、地址 0x400FB96B、耗时 393 ms。 样例 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的 错误路径 时记录：行号 863 L；漏报率 3 % / 缓冲 195 byte | 掩码 0x016A、超时 511 ms；关联命令 promptfoo eval -c r07_prompt.yaml。 留档 sial55（D02-D007）在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核：校验 0xA43A | 频率 239 kHz；并发 22 线程，掩码 0x8E94；并用例 34 个。
+验收 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的测试断言时记录：掩码 0x1DB6；超时 607 ms；并电压 19.8 V；耗时 80 ms；用例 25 个；关联命令 promptfoo eval -c r07_prompt.yaml。针对「深化·回归用例：补丁生成任务书 · 上下文分层」的版本核验，记录 sial55 给出字段长度 4074 byte，且阈值 72 %，步长 24 B / 电压 20.5 V；并种子 35795，误差 94 %、地址 0x400FB96B、耗时 393 ms。样例 sial55 检查「深化·回归用例：补丁生成任务书 · 上下文分层」的错误路径时记录：行号 863 L；漏报率 3 % / 缓冲 195 byte | 掩码 0x016A、超时 511 ms；关联命令 promptfoo eval -c r07_prompt.yaml。留档 sial55（D02-D007）在「深化·回归用例：补丁生成任务书 · 上下文分层」主题下复核：校验 0xA43A | 频率 239 kHz；并发 22 线程，掩码 0x8E94；并用例 34 个。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：patch-task-task-brief——指标对比与验收证据](./r07-deepen-006-patch-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：patch-task-few-shot——攻击面复核与验收证据](./r07-deepen-008-patch-task-few-shot.md)

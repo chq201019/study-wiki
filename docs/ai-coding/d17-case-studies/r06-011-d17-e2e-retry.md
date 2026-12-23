@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义）"
-description: "E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "e2e-retry"]
+description: "E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "e2e-retry"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义）
 
-记录 hzfe18：总线 DMA；掩码 0x6D9F；电流 637 mA；步长 7 B。 对照 hzfe18：阈值 63 %；重试 7 轮；时钟 128 MHz；温度 92 °C；掩码 0x575F；主题 E2E 重试策略：瞬态重试与永久错误止损集成/E2E / 重试语义。 验收 hzfe18：阈值 66 %；步长 49 KB；校验 0x7AE4；掩码 0xCAE1；偏移 0xD86B；接口 CAN。
+记录 hzfe18：总线 DMA；掩码 0x6D9F；电流 637 mA；步长 7 B。对照 hzfe18：阈值 63 %；重试 7 轮；时钟 128 MHz；温度 92 °C；掩码 0x575F；主题 E2E 重试策略：瞬态重试与永久错误止损集成/E2E / 重试语义。验收 hzfe18：阈值 66 %；步长 49 KB；校验 0x7AE4；掩码 0xCAE1；偏移 0xD86B；接口 CAN。
 
 ## 适用范围与核验口径（zoguxj）
 
@@ -40,12 +39,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 hzfe18：温度 74 °C、样本 48 组、电压 2.3 V、掩码 0xCAE1、步长 6 KB。 复核 hzfe18：样本 32 组；阈值 68 %；时钟 204 MHz；电压 2.5 V。 配置 hzfe18：掩码 0xDB43，电压 3.5 V，偏移 0xC999，校验 0x1430。
+示例 hzfe18：温度 74 °C、样本 48 组、电压 2.3 V、掩码 0xCAE1、步长 6 KB。复核 hzfe18：样本 32 组；阈值 68 %；时钟 204 MHz；电压 2.5 V。配置 hzfe18：掩码 0xDB43，电压 3.5 V，偏移 0xC999，校验 0x1430。
 
 ## 核心要点（8 条）（zoguxj）
 
 1. 【e2e-retry】进入目录 /tmp/opencode/ai_r06_cases/e2e-retry，修复前运行 `python3 test_impl.py`：1/8 通过，rc=1，尾行 `PASS 1/8`（PWM / 19 ms / 核验日期：2026-12-17）（D17-new-011）
-2. 缺陷与修复：首版对永久错误继续重试并在次数上多跑一轮，制造额外延迟与重复副作用。 修复做法：按错误类别区分 transient/permanent，最多 attempts 次且只对瞬态重试。（GPIO / 26 ms / 核验日期：2026-12-17）（D17-new-011）
+2. 缺陷与修复：首版对永久错误继续重试并在次数上多跑一轮，制造额外延迟与重复副作用。修复做法：按错误类别区分 transient/permanent，最多 attempts 次且只对瞬态重试。（GPIO / 26 ms / 核验日期：2026-12-17）（D17-new-011）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（UART / 33 ms / 核验日期：2026-12-17）（D17-new-011）
 4. diff 统计：+6/-4 行，hunks=1，源码 10 行、测试 28 行（SPI / 40 ms / 核验日期：2026-12-17）（D17-new-011）
 5. 耗时（本机墙钟）：修复前 45.20 ms、修复后 78.72 ms，合计 123.92 ms，复跑结果与记录一致（UART / 47 ms / 核验日期：2026-12-17）（D17-new-011）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-011） |
 | `cd /tmp/opencode/ai_r06_cases/e2e-retry && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-011） |
 
-核对 hzfe18：电压 3.4 V、重试 6 轮、掩码 0xB636、频率 319 kHz。 示例 hzfe18：接口 I2C，频率 680 kHz，掩码 0xB636，功率 322 mW。 样例 hzfe18：频率 672 kHz；掩码 0x6D9F；步长 25 KB；重试 1 轮；温度 40 °C。
+核对 hzfe18：电压 3.4 V、重试 6 轮、掩码 0xB636、频率 319 kHz。示例 hzfe18：接口 I2C，频率 680 kHz，掩码 0xB636，功率 322 mW。样例 hzfe18：频率 672 kHz；掩码 0x6D9F；步长 25 KB；重试 1 轮；温度 40 °C。
 
 ```bash
 #!/usr/bin/env bash
@@ -185,32 +184,36 @@ def t_single_attempt(): assert impl.call_with_retry(lambda i: "ok", 1, ERR, [1])
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006096 / 64 MHz / 160 ms / 3.3 V / 66% / 214 KB / R06-D17 / E0736 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006096 / 64 MHz / 160 ms / 3.3 V / 66% / 214 KB / E0736 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zoguxj）
 
-对照 hzfe18：接口 UART；功率 269 mW；超时 235 ms；步长 57 B；时钟 163 MHz；校验 0x88FB。 记录 hzfe18：样本 13 组，超时 136 ms，掩码 0xB636，总线 GPIO。 口径 hzfe18：偏移 0x1E1D；样本 26 份；接口 PWM；掩码 0xCAE1；功率 514 mW；总线 GPIO；命令 python3 test_impl.py。
+对照 hzfe18：接口 UART；功率 269 mW；超时 235 ms；步长 57 B；时钟 163 MHz；校验 0x88FB。记录 hzfe18：样本 13 组，超时 136 ms，掩码 0xB636，总线 GPIO。口径 hzfe18：偏移 0x1E1D；样本 26 份；接口 PWM；掩码 0xCAE1；功率 514 mW；总线 GPIO；命令 python3 test_impl.py。
 
-口径 hzfe18：偏移 0x1E1D，温度 85 °C，时钟 150 MHz，频率 729 kHz，重试 2 次，电流 581 mA。 配置 hzfe18：阈值 73 %；温度 39 °C；电流 135 mA；偏移 0x7EF9；时钟 166 MHz；电压 2.3 V。 验收 hzfe18：掩码 0xDB43；接口 I2C；步长 58 B；总线 I2C。
+口径 hzfe18：偏移 0x1E1D，温度 85 °C，时钟 150 MHz，频率 729 kHz，重试 2 次，电流 581 mA。配置 hzfe18：阈值 73 %；温度 39 °C；电流 135 mA；偏移 0x7EF9；时钟 166 MHz；电压 2.3 V。验收 hzfe18：掩码 0xDB43；接口 I2C；步长 58 B；总线 I2C。
 
-验收 hzfe18：重试 8 次，步长 47 B，电压 3.0 V，偏移 0x7EF9，时钟 196 MHz。 复核 hzfe18：样本 109 条，总线 CAN，掩码 0xB636，重试 8 轮，超时 199 ms，校验 0x88FB。 验收 hzfe18：样本 72 条；步长 12 B；接口 ADC；阈值 77 %。 基线 hzfe18：掩码 0xDB43；阈值 84 %；总线 DMA；校验 0x1430；功率 332 mW；频率 560 kHz。 口径 hzfe18：校验 0x681B，频率 55 kHz，超时 235 ms，接口 PWM，掩码 0x575F。
+验收 hzfe18：重试 8 次，步长 47 B，电压 3.0 V，偏移 0x7EF9，时钟 196 MHz。复核 hzfe18：样本 109 条，总线 CAN，掩码 0xB636，重试 8 轮，超时 199 ms，校验 0x88FB。验收 hzfe18：样本 72 条；步长 12 B；接口 ADC；阈值 77 %。基线 hzfe18：掩码 0xDB43；阈值 84 %；总线 DMA；校验 0x1430；功率 332 mW；频率 560 kHz。口径 hzfe18：校验 0x681B，频率 55 kHz，超时 235 ms，接口 PWM，掩码 0x575F。
 
 ## 关联阅读（zoguxj）
 
-- R06 配套深化页：[r06-deepen-011-d17-rtos-priority.md](r06-deepen-011-d17-rtos-priority.md)
-- R06 配套深化页：[r06-deepen-011-d17-rtos-priority.md](r06-deepen-011-d17-rtos-priority.md)
-- 同模块 R06 关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
+- 配套深化页：[r06-deepen-011-d17-rtos-priority.md](r06-deepen-011-d17-rtos-priority.md)
+- 配套深化页：[r06-deepen-011-d17-rtos-priority.md](r06-deepen-011-d17-rtos-priority.md)
+- 同模块关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 fhb96：样本 91 条，阈值 79%，超时 114 ms，校验 0x0B53，DMA 总线 10 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。 记录 fhb96：样本 89 条，阈值 77%，超时 396 ms，校验 0x0DE7，GPIO 总线 227 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。 记录 fhb96：样本 50 条，阈值 72%，超时 394 ms，校验 0x0D20，PWM 总线 100 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。 记录 fhb96：样本 67 条，阈值 63%，超时 86 ms，校验 0x0089，UART 总线 74 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。 记录 fhb96：样本 63 条，阈值 76%，超时 349 ms，校验 0x06D8，ADC 总线 193 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。 记录 fhb96：样本 28 条，阈值 81%，超时 400 ms，校验 0x0FAA，ADC 总线 219 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。
+记录 fhb96：样本 91 条，阈值 79%，超时 114 ms，校验 0x0B53，DMA 总线 10 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。记录 fhb96：样本 89 条，阈值 77%，超时 396 ms，校验 0x0DE7，GPIO 总线 227 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。记录 fhb96：样本 50 条，阈值 72%，超时 394 ms，校验 0x0D20，PWM 总线 100 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。记录 fhb96：样本 67 条，阈值 63%，超时 86 ms，校验 0x0089，UART 总线 74 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。记录 fhb96：样本 63 条，阈值 76%，超时 349 ms，校验 0x06D8，ADC 总线 193 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。记录 fhb96：样本 28 条，阈值 81%，超时 400 ms，校验 0x0FAA，ADC 总线 219 MHz，主题 E2E 重试策略：瞬态重试与永久错误止损（集成/E2E / 重试语义），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zoguxj）
 
-验收 hzfe18：功率 191 mW；时钟 200 MHz；样本 45 组；掩码 0xCAE1；阈值 95 %。 样例 hzfe18：步长 48 B、重试 3 次、频率 296 kHz、接口 DMA、总线 UART。 记录 hzfe18：时钟 23 MHz，掩码 0x6D9F，超时 540 ms，重试 8 次，样本 69 份。 样例 hzfe18：超时 117 ms；样本 104 份；校验 0x7AE4；接口 I2C；重试 8 次。 提醒 hzfe18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「E2E 重试策略：瞬态重试与永久错误止损集成/E2E / 重试语义」记录不符以官方最新页面为准。 核对 hzfe18：记录 D17-new-011 的主题为「E2E 重试策略：瞬态重试与永久错误止损集成/E2E / 重试语义」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+验收 hzfe18：功率 191 mW；时钟 200 MHz；样本 45 组；掩码 0xCAE1；阈值 95 %。样例 hzfe18：步长 48 B、重试 3 次、频率 296 kHz、接口 DMA、总线 UART。记录 hzfe18：时钟 23 MHz，掩码 0x6D9F，超时 540 ms，重试 8 次，样本 69 份。样例 hzfe18：超时 117 ms；样本 104 份；校验 0x7AE4；接口 I2C；重试 8 次。提醒 hzfe18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「E2E 重试策略：瞬态重试与永久错误止损集成/E2E / 重试语义」记录不符以官方最新页面为准。核对 hzfe18：记录 D17-new-011 的主题为「E2E 重试策略：瞬态重试与永久错误止损集成/E2E / 重试语义」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：传感器测试数据工厂的确定性与唯一性（测试数据 / 工厂函数）](./r06-010-d17-test-data-factory.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：设备上报 JSON 契约的必填/可选字段校验（契约测试 / Schema 语义）](./r06-012-d17-contract-schema.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Gemini CLI——版本差异与验收证据"
-description: "深化·版本差异：Gemini CLI 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "gemini-cli", "deepen"]
+title: "深化·总览与工具选型：Gemini CLI——版本差异与验收证据"
+description: "深化·版本差异：Gemini CLI 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-003-gemini-cli.md"
 fact_card: true
 official_page: "https://google-gemini.github.io/gemini-cli/"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Gemini CLI——版本差异与验收证据
+# 深化·总览与工具选型：Gemini CLI——版本差异与验收证据
 
-回归 uqrh12 围绕 权限范围 与 迁移重构任务 核对：行号 251 L；并重试 5 轮；步长 2845 byte；另电流 516 mA，同时帧率 33 fps，同时分辨率 x320；校验 0xB9E9。 围绕 回滚步骤 与 迁移重构任务，复核 uqrh12 留档 覆盖率 80 %，芯片 nRF52840 64 MHz，同时线程 int8；误报率 14 %，同时阈值 78 %；深度 10 级 / 帧率 46 fps。 复跑 uqrh12 把 许可条款 映射为 权限审计，并核对 超时 591 ms；另芯片 MSP430F5529；缓冲 478 byte；另偏移 0x0021 / 电流 1898 mA，阈值 61 %，同时深度 7 级。
+回归 uqrh12 围绕权限范围与迁移重构任务核对：行号 251 L；并重试 5 轮；步长 2845 byte；另电流 516 mA，同时帧率 33 fps，同时分辨率 x320；校验 0xB9E9。围绕回滚步骤与迁移重构任务，复核 uqrh12 留档覆盖率 80 %，芯片 nRF52840 64 MHz，同时线程 int8；误报率 14 %，同时阈值 78 %；深度 10 级 / 帧率 46 fps。复跑 uqrh12 把许可条款映射为权限审计，并核对超时 591 ms；另芯片 MSP430F5529；缓冲 478 byte；另偏移 0x0021 / 电流 1898 mA，阈值 61 %，同时深度 7 级。
 
 ## 适用范围与核验口径（uqrh12）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 uqrh12 把「深化·版本差异：Gemini CLI 的版本年审」的权限审计拆为可复算项，其中 队列 16 条 / 分辨率 x800；并漏报率 4 %，频率 225 Hz；芯片 STM32G4 170 MHz；另阈值 90 %。 针对「深化·版本差异：Gemini CLI 的版本年审、权」复核 帧缓冲对齐：归档 uqrh12 给出 地址 0x500202C0 | 总线 SPI，线程 MJPEG，且偏移 0x0528、深度 4 层；另芯片 ESP32-S3 240 MHz | 依赖 29 项。 核对 D01-D003 uqrh12 的 资源释放路径 结论：误差 100 ppm，覆盖率 72 %；耗时 171 ms，用例 57 个，芯片 ESP32-S3 240 MHz。
+配置 uqrh12 把「深化·版本差异：Gemini CLI 的版本年审」的权限审计拆为可复算项，其中队列 16 条 / 分辨率 x800；并漏报率 4 %，频率 225 Hz；芯片 STM32G4 170 MHz；另阈值 90 %。针对「深化·版本差异：Gemini CLI 的版本年审、权」复核帧缓冲对齐：归档 uqrh12 给出地址 0x500202C0 | 总线 SPI，线程 MJPEG，且偏移 0x0528、深度 4 层；另芯片 ESP32-S3 240 MHz | 依赖 29 项。核对 D01-D003 uqrh12 的资源释放路径结论：误差 100 ppm，覆盖率 72 %；耗时 171 ms，用例 57 个，芯片 ESP32-S3 240 MHz。
 
 ## 核心要点（8 条）（uqrh12）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（PWM / 20 ms / 0x04D9 / E0110 / 核验日期：2026-12-17）（D01-D003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（PWM / 20 ms / 0x04D9 / E0110 / 核验日期：2026-12-17）（D01-D003）
 2. 非交互重构审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 4`，输出只写入 reports/ 目录（I2S / 27 ms / 0x00B7 / E0115 / 核验日期：2026-12-17）（D01-D003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 34 ms / 0x0479 / E0120 / 核验日期：2026-12-17）（D01-D003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（CAN / 41 ms / 0x0050 / E0125 / 核验日期：2026-12-17）（D01-D003）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D003） |
 
-演练 uqrh12 将 张量量化、迁移重构任务 与 耗时 60 ms / 误差 118 %，且采样率 112 kHz，频率分频 64；另分辨率 x640；另步长 1121 KB / 超时 482 ms 并列比对。 围绕 权限范围 与 审计日志，抽检 uqrh12 留档 行号 820 L，且线程 S16_LE，频率分频 192；样本 180 条。 复核 D01-D003 的条目时，uqrh12 与 审计日志 交叉验证 依赖 20 个 | 温度 84 °C；版本 v5.8.9，同时缓冲 155 byte。
+演练 uqrh12 将张量量化、迁移重构任务与耗时 60 ms / 误差 118 %，且采样率 112 kHz，频率分频 64；另分辨率 x640；另步长 1121 KB / 超时 482 ms 并列比对。围绕权限范围与审计日志，抽检 uqrh12 留档行号 820 L，且线程 S16_LE，频率分频 192；样本 180 条。复核 D01-D003 的条目时，uqrh12 与审计日志交叉验证依赖 20 个 | 温度 84 °C；版本 v5.8.9，同时缓冲 155 byte。
 
 ```json
 {
@@ -152,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E0B7 / 128 MHz / 193 ms / 3.3 V / 85% / 247 KB / 48 kHz / 16 bit / R08-D01 / E0825 / 18 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E0B7 / 128 MHz / 193 ms / 3.3 V / 85% / 247 KB / 48 kHz / 16 bit / E0825 / 18 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uqrh12）
 
-提醒 uqrh12：本页「深化·版本差异：Gemini CLI 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D003 记录不符，以官方最新页面为准并登记差异。 留档 uqrh12 对「深化·版本差异：Gemini CLI 的版本年审、权限回」做 证据归档 抽检：缓冲 280 byte，且种子 74675；并频率 118 kHz；芯片 ATmega328P 16 MHz；重试 2 次。 验收 uqrh12 把 工具事实卡 映射为 帧缓冲对齐，并核对 掩码 0xB671 / 缓冲 426 KB | 校验 0x8CDF；另漏报率 5 %；另超时 182 ms / 采样率 150 kHz，同时频率 25 Hz。
+提醒 uqrh12：本页「深化·版本差异：Gemini CLI 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D003 记录不符，以官方最新页面为准并登记差异。留档 uqrh12 对「深化·版本差异：Gemini CLI 的版本年审、权限回」做证据归档抽检：缓冲 280 byte，且种子 74675；并频率 118 kHz；芯片 ATmega328P 16 MHz；重试 2 次。验收 uqrh12 把工具事实卡映射为帧缓冲对齐，并核对掩码 0xB671 / 缓冲 426 KB | 校验 0x8CDF；另漏报率 5 %；另超时 182 ms / 采样率 150 kHz，同时频率 25 Hz。
 
-在配置默认值步骤中，对照 uqrh12 先固定 依赖 21 项，且分辨率 x320，同时线程 float32、用例 84 个；温度 21 °C 再登记 迁移重构任务。 围绕 帧缓冲对齐 与 成本口径，标注 uqrh12 留档 电流 972 mA，同时端口 :8080；校验 0xD274；并耗时 179 ms，且误报率 8 %。 回归 uqrh12 把「深化·版本差异：Gemini CLI 的版本年审」的测试断言拆为可复算项，其中 步长 2570 byte，且依赖 12 项，同时行号 805 L；另线程 PCM；另分辨率 x320、重试 1 轮。
+在配置默认值步骤中，对照 uqrh12 先固定依赖 21 项，且分辨率 x320，同时线程 float32、用例 84 个；温度 21 °C 再登记迁移重构任务。围绕帧缓冲对齐与成本口径，标注 uqrh12 留档电流 972 mA，同时端口 :8080；校验 0xD274；并耗时 179 ms，且误报率 8 %。回归 uqrh12 把「深化·版本差异：Gemini CLI 的版本年审」的测试断言拆为可复算项，其中步长 2570 byte，且依赖 12 项，同时行号 805 L；另线程 PCM；另分辨率 x320、重试 1 轮。
 
-围绕 显示时序 与 权限白名单，口径 uqrh12 留档 深度 8 级；并漏报率 8 %，频率分频 141 / 电流 1251 mA。 复跑 uqrh12 锁定 深度 3 层；并样本 64 组；并电流 2371 mA；线程 RGB565 并回写 权限范围。
+围绕显示时序与权限白名单，口径 uqrh12 留档深度 8 级；并漏报率 8 %，频率分频 141 / 电流 1251 mA。复跑 uqrh12 锁定深度 3 层；并样本 64 组；并电流 2371 mA；线程 RGB565 并回写权限范围。
 
-- 本页记录 D01-D003 的 总览与工具选型 工具事实卡，工具 Gemini CLI 属于 终端代理 形态，CLI 入口为 gemini，样本 31 条（D01-D003 / 样本 30 / 阈值 86% / 核验日期：2026-12-17）。
+- 本页记录 D01-D003 的总览与工具选型工具事实卡，工具 Gemini CLI 属于终端代理形态，CLI 入口为 gemini，样本 31 条（D01-D003 / 样本 30 / 阈值 86% / 核验日期：2026-12-17）。
 - 执行时使用 `gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 4` 做只读重构审查，并在配置 ~/.gemini/settings.json 中限制读写与网络权限（D01-D003 / 样本 47 / 阈值 93% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 31 条、阈值 60%（D01-D003 / 样本 64 / 阈值 56% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D003 / 样本 81 / 阈值 63% / 核验日期：2026-12-17）。
 
 ## 关联阅读（uqrh12）
 
-- R08 基础页：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
-- 同模块 R08 关联页（D01-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 基础页：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
+- 同模块关联页（D01-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uqrh12）
@@ -187,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：OpenAI Codex CLI——失败复盘与验收证据](./r08-deepen-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：GitHub Copilot CLI——成本口径与验收证据](./r08-deepen-004-github-copilot-cli.md)

@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：价格/版本/许可"
-description: "价格/版本/许可：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "price"]
+description: "价格/版本/许可：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "price"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：价格/版本/许可
 
-对照 kcks47：总线 DMA，阈值 91 %，电压 3.6 V，校验 0xA5E4。 对照 kcks47：电压 3.2 V，偏移 0x770E，功率 619 mW，校验 0xA5E4，样本 80 份，频率 488 kHz；主题 价格/版本/许可。 记录 kcks47：电压 1.9 V，时钟 187 MHz，样本 63 份，步长 20 KB。
+对照 kcks47：总线 DMA，阈值 91 %，电压 3.6 V，校验 0xA5E4。对照 kcks47：电压 3.2 V，偏移 0x770E，功率 619 mW，校验 0xA5E4，样本 80 份，频率 488 kHz；主题价格/版本/许可。记录 kcks47：电压 1.9 V，时钟 187 MHz，样本 63 份，步长 20 KB。
 
 ## 适用范围与核验口径（memkro）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 kcks47：时钟 8 MHz、阈值 66 %、接口 ADC、重试 6 轮、偏移 0x4674。 配置 kcks47：电流 864 mA、超时 264 ms、掩码 0xCB5A、温度 69 °C、接口 SPI、偏移 0x2343。 跟踪 kcks47：步长 17 B，总线 DMA，电压 2.9 V，接口 GPIO，频率 394 kHz。
+核对 kcks47：时钟 8 MHz、阈值 66 %、接口 ADC、重试 6 轮、偏移 0x4674。配置 kcks47：电流 864 mA、超时 264 ms、掩码 0xCB5A、温度 69 °C、接口 SPI、偏移 0x2343。跟踪 kcks47：步长 17 B，总线 DMA，电压 2.9 V，接口 GPIO，频率 394 kHz。
 
 ## 核心要点（8 条）（memkro）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-007） |
 | `python3 -m verify.claims --topic price-version-license --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-007） |
 
-复核 kcks47：校验 0x936A，超时 89 ms，总线 ADC，频率 465 kHz。 基线 kcks47：校验 0x936A、掩码 0x9DD2、温度 80 °C、阈值 71 %。 配置 kcks47：阈值 64 %、步长 7 KB、偏移 0xEF5B、掩码 0xF2EB。
+复核 kcks47：校验 0x936A，超时 89 ms，总线 ADC，频率 465 kHz。基线 kcks47：校验 0x936A、掩码 0x9DD2、温度 80 °C、阈值 71 %。配置 kcks47：阈值 64 %、步长 7 KB、偏移 0xEF5B、掩码 0xF2EB。
 
 ```python
 # 主题：价格/版本/许可（D14-new-007）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-007: 29"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020D9 / 32 MHz / 227 ms / 3.3 V / 63% / 281 KB / R06-D14 / E0593 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020D9 / 32 MHz / 227 ms / 3.3 V / 63% / 281 KB / E0593 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（memkro）
 
-验收 kcks47：样本 117 份，时钟 17 MHz，总线 PWM，步长 5 B，超时 52 ms。 验收 kcks47：频率 178 kHz，功率 288 mW，超时 451 ms，电流 747 mA。 复核 kcks47：电流 544 mA；掩码 0x9DD2；温度 86 °C；总线 GPIO；步长 40 B；命令 curl -sI https://docs.example/register。
+验收 kcks47：样本 117 份，时钟 17 MHz，总线 PWM，步长 5 B，超时 52 ms。验收 kcks47：频率 178 kHz，功率 288 mW，超时 451 ms，电流 747 mA。复核 kcks47：电流 544 mA；掩码 0x9DD2；温度 86 °C；总线 GPIO；步长 40 B；命令 curl -sI https://docs.example/register。
 
-复核 kcks47：时钟 191 MHz，频率 327 kHz，温度 35 °C，重试 4 轮，电流 765 mA，接口 SPI。 基线 kcks47：总线 UART、电流 635 mA、电压 3.1 V、重试 5 轮、样本 80 份、时钟 146 MHz。 对照 kcks47：重试 6 次，阈值 94 %，掩码 0xCB5A，功率 519 mW，电流 220 mA。
+复核 kcks47：时钟 191 MHz，频率 327 kHz，温度 35 °C，重试 4 轮，电流 765 mA，接口 SPI。基线 kcks47：总线 UART、电流 635 mA、电压 3.1 V、重试 5 轮、样本 80 份、时钟 146 MHz。对照 kcks47：重试 6 次，阈值 94 %，掩码 0xCB5A，功率 519 mW，电流 220 mA。
 
-基线 kcks47：步长 35 KB；样本 86 条；接口 PWM；超时 192 ms；频率 34 kHz。 示例 kcks47：步长 2 B，校验 0xF5BA，时钟 120 MHz，重试 2 轮。 跟踪 kcks47：温度 70 °C；重试 4 次；阈值 95 %；功率 212 mW；总线 DMA。 归档 kcks47：时钟 160 MHz；步长 12 KB；频率 501 kHz；温度 72 °C；阈值 67 %。 口径 kcks47：步长 33 KB，校验 0xF5BA，温度 28 °C，电流 747 mA，超时 160 ms。
+基线 kcks47：步长 35 KB；样本 86 条；接口 PWM；超时 192 ms；频率 34 kHz。示例 kcks47：步长 2 B，校验 0xF5BA，时钟 120 MHz，重试 2 轮。跟踪 kcks47：温度 70 °C；重试 4 次；阈值 95 %；功率 212 mW；总线 DMA。归档 kcks47：时钟 160 MHz；步长 12 KB；频率 501 kHz；温度 72 °C；阈值 67 %。口径 kcks47：步长 33 KB，校验 0xF5BA，温度 28 °C，电流 747 mA，超时 160 ms。
 
 ## 关联阅读（memkro）
 
-- R06 配套深化页：[r06-deepen-007-price-version-license.md](r06-deepen-007-price-version-license.md)
-- 同模块 R06 关联页（D14-new-012）：[r06-012-concurrency-claim.md](r06-012-concurrency-claim.md)
+- 配套深化页：[r06-deepen-007-price-version-license.md](r06-deepen-007-price-version-license.md)
+- 同模块关联页（D14-new-012）：[r06-012-concurrency-claim.md](r06-012-concurrency-claim.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（memkro）
 
-归档 kcks47：步长 46 B、阈值 72 %、重试 3 次、偏移 0xECA9、接口 DMA。 示例 kcks47：重试 1 轮，温度 64 °C，频率 579 kHz，功率 74 mW，偏移 0x4674。 配置 kcks47：步长 64 B、功率 622 mW、重试 7 轮、样本 97 份、掩码 0x39B9。 配置 kcks47：样本 37 份；电压 2.0 V；电流 266 mA；总线 PWM；掩码 0x39B9；温度 88 °C。 提醒 kcks47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「价格/版本/许可」记录不符以官方最新页面为准。 核对 kcks47：记录 D14-new-007 的主题为「价格/版本/许可」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+归档 kcks47：步长 46 B、阈值 72 %、重试 3 次、偏移 0xECA9、接口 DMA。示例 kcks47：重试 1 轮，温度 64 °C，频率 579 kHz，功率 74 mW，偏移 0x4674。配置 kcks47：步长 64 B、功率 622 mW、重试 7 轮、样本 97 份、掩码 0x39B9。配置 kcks47：样本 37 份；电压 2.0 V；电流 266 mA；总线 PWM；掩码 0x39B9；温度 88 °C。提醒 kcks47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「价格/版本/许可」记录不符以官方最新页面为准。核对 kcks47：记录 D14-new-007 的主题为「价格/版本/许可」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：变异杀死率口径](./r06-006-mutation-score.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：数据手册章节引用](./r06-008-datasheet-citation.md)

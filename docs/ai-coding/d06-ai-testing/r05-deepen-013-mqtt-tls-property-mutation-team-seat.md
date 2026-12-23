@@ -1,12 +1,10 @@
 ---
 title: "深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移"
-description: "团队席位、成本与退出迁移：围绕「MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "团队席位、成本与退出迁移：围绕「MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-013-mqtt-tls-property-mutation.md"
 sources:
   - "OASIS MQTT 3.1.1 规范 · https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,9 +15,9 @@ sources:
   - "RFC 8446 TLS 1.3 · https://www.rfc-editor.org/rfc/rfc8446.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移
+# MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移
 
-「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-013）。 本页按 属性测试与变异测试 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。」，核验日期 2026-12-16；算例口径 种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492）。
+「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-013）。本页按属性测试与变异测试组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。」，核验日期 2026-12-16；算例口径种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492）。
 
 ## 对象、参数与验收锚点：深化：MQTT 3.1.1/5 over…（D06-deepen-013）
 
@@ -30,7 +28,7 @@ sources:
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D06-deepen-013 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D06-deepen-013 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D06-deepen-013 |
-| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。 · 记录 D06-deepen-013 |
+| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。· 记录 D06-deepen-013 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D06-deepen-013 |
 
 ## 协议字段与现象速查：深化：MQTT 3.1.1/5 over…（D06-deepen-013）
@@ -63,34 +61,34 @@ sources:
 
 ## 适用场景与风险边界：深化：MQTT 3.1.1/5 over…（D06-deepen-013）
 
-页面 D06-deepen-013 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连 的 属性测试与变异测试，参数按 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492）。（记录 S7328-9318/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 OASIS MQTT 3.1.1 规范 的版本与访问日期。（记录 S7328-9318/2）
+页面 D06-deepen-013 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试，参数按明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492）。（记录 S7328-9318/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 OASIS MQTT 3.1.1 规范的版本与访问日期。（记录 S7328-9318/2）
 
-对 D06-deepen-013 而言，keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1，这是后续判定与回归的依据（S7328-9318）。 检查 D06-deepen-013 时不要漏掉：典型故障现象：CONNACK 0x05 not authorized；把它对应到编号 S7328-9318 的命令输出。 把以下内容写入 D06-deepen-013 的复现记录：典型故障现象：每 90 s 断线重连（S7328-9318）。
+对 D06-deepen-013 而言，keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1，这是后续判定与回归的依据（S7328-9318）。检查 D06-deepen-013 时不要漏掉：典型故障现象：CONNACK 0x05 not authorized；把它对应到编号 S7328-9318 的命令输出。把以下内容写入 D06-deepen-013 的复现记录：典型故障现象：每 90 s 断线重连（S7328-9318）。
 
-把上述事实落到 MQTT 3.1.1/5 over TLS 联网与重连 场景：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280，最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D06-deepen-013 / S7328-9318）（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。 在 MQTT 3.1.1/5 over TLS 联网与重连 任务里，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0，随后用 D06-deepen-013/S7328-9318 的记录对照预期。 对 D06-deepen-013 的预算口径（S7328-9318）：输入 648 token、输出 248 token、折算 USD 0.000492；伴随 0x6AA0/16 B/-53 dBm/8 s 的复算参数。
+把上述事实落到 MQTT 3.1.1/5 over TLS 联网与重连场景：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280，最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D06-deepen-013 / S7328-9318）（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。在 MQTT 3.1.1/5 over TLS 联网与重连任务里，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0，随后用 D06-deepen-013/S7328-9318 的记录对照预期。对 D06-deepen-013 的预算口径（S7328-9318）：输入 648 token、输出 248 token、折算 USD 0.000492；伴随 0x6AA0/16 B/-53 dBm/8 s 的复算参数。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 OASIS MQTT 3.1.1 规范 的版本与访问日期（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。（记录 S7328-9318/3） 最终交付包含：证据包、命令记录、种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492） 的预算说明、风险清单与验收签字。（记录 S7328-9318/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 OASIS MQTT 3.1.1 规范的版本与访问日期（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。（记录 S7328-9318/3） 最终交付包含：证据包、命令记录、种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492） 的预算说明、风险清单与验收签字。（记录 S7328-9318/4）
 
-记录 D06-deepen-013 的关键前提：未做 SNTP 时间同步导致证书有效期检查失败；对应 S7328-9318 的证据文件。 结合 属性测试与变异测试，keepalive 过短且 PINGREQ 被阻塞；若与预期不符，按 S7328-9318 回到原始证据定位（D06-deepen-013）。 复核 D06-deepen-013 时逐字确认：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%（S7328-9318）。 示例值核对行（D06-deepen-013 / S7328-9318）：16 B、CRC16=0x6AA0、-53 dBm、退避 8 s、token 648/248、费用 USD 0.000492。
+记录 D06-deepen-013 的关键前提：未做 SNTP 时间同步导致证书有效期检查失败；对应 S7328-9318 的证据文件。结合属性测试与变异测试，keepalive 过短且 PINGREQ 被阻塞；若与预期不符，按 S7328-9318 回到原始证据定位（D06-deepen-013）。复核 D06-deepen-013 时逐字确认：变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%（S7328-9318）。示例值核对行（D06-deepen-013 / S7328-9318）：16 B、CRC16=0x6AA0、-53 dBm、退避 8 s、token 648/248、费用 USD 0.000492。
 
-面向 MQTT 3.1.1/5 over TLS 联网与重连 的「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位…」（D06-deepen-013）：先列 属性测试与变异测试 的输入/输出与判定阈值，再运行 `openssl s_client -connect broker.example:8883 -servername brok…` 对照结果。（记录 S7328-9318/5） 对 D06-deepen-013 的预算口径（S7328-9318）：输入 648 token、输出 248 token、折算 USD 0.000492；伴随 0x6AA0/16 B/-53 dBm/8 s 的复算参数。 完成后把本页 D06-deepen-013 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7328-9318/6）
+面向 MQTT 3.1.1/5 over TLS 联网与重连的「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位…」（D06-deepen-013）：先列属性测试与变异测试的输入/输出与判定阈值，再运行 `openssl s_client -connect broker.example:8883 -servername brok…` 对照结果。（记录 S7328-9318/5） 对 D06-deepen-013 的预算口径（S7328-9318）：输入 648 token、输出 248 token、折算 USD 0.000492；伴随 0x6AA0/16 B/-53 dBm/8 s 的复算参数。完成后把本页 D06-deepen-013 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7328-9318/6）
 
-在 D06-deepen-013 的核查（编号 S7328-9318）中，断网恢复后 30 s 内自动重连并收到离线消息。 结合 MQTT 3.1.1/5 over TLS 联网与重连 的现场条件，写属性测试并固定种子运行 1000 次；在 D06-deepen-013 中以 `openssl s_client -connect broker.example:8883 -servername brok…` 复验并登记 S7328-9318。 记录 D06-deepen-013 的关键前提：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。（D06-deepen-013）；对应 S7328-9318 的证据文件。
+在 D06-deepen-013 的核查（编号 S7328-9318）中，断网恢复后 30 s 内自动重连并收到离线消息。结合 MQTT 3.1.1/5 over TLS 联网与重连的现场条件，写属性测试并固定种子运行 1000 次；在 D06-deepen-013 中以 `openssl s_client -connect broker.example:8883 -servername brok…` 复验并登记 S7328-9318。记录 D06-deepen-013 的关键前提：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。（D06-deepen-013）；对应 S7328-9318 的证据文件。
 
 ## 关键结论与口径（8 条）（D06-deepen-013）
 
-1. **范围与完成定义。** 处理「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位…」时先固定完成定义：以 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并满足「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。」，改动范围限定在 MQTT 3.1.1/5 over TLS 联网与重连，不顺手修改无关模块。 记录 D06-deepen-013：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 属性测试与变异测试，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 mqtt-tls-property-mutation-team-seat，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492）。
-3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D06-deepen-013：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D06-deepen-013：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D06-deepen-013）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险：未做 SNTP 时间同步导致证书有效期检查失败。两者都应写成反例/失败注入并加入回归集。 反例记录（D06-deepen-013）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险 未做 SNTP 时间同步导致证书有效期检查失败。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492） 记录。 边界记录（D06-deepen-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D06-deepen-013）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位…」时先固定完成定义：以 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并满足「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。」，改动范围限定在 MQTT 3.1.1/5 over TLS 联网与重连，不顺手修改无关模块。记录 D06-deepen-013：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法属性测试与变异测试，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 mqtt-tls-property-mutation-team-seat，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492）。
+3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D06-deepen-013：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D06-deepen-013：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D06-deepen-013）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险：未做 SNTP 时间同步导致证书有效期检查失败。两者都应写成反例/失败注入并加入回归集。反例记录（D06-deepen-013）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险未做 SNTP 时间同步导致证书有效期检查失败。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492） 记录。边界记录（D06-deepen-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D06-deepen-013）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D06-deepen-013）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 属性测试与变异测试 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-013）（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与属性测试与变异测试的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-013）（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -141,11 +139,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 反例与修正（D06-deepen-013）
 
-- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-013）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-013）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D06-deepen-013）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D06-deepen-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未做 SNTP 时间同步导致证书有效期检查失败，必须保留失败输出与 diff（D06-deepen-013）。 纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D06-deepen-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492） 仅作口径说明，上板需仪器与环境记录（D06-deepen-013）。 纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-deepen-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-013）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-013）。
+- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-013）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-013）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D06-deepen-013）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D06-deepen-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未做 SNTP 时间同步导致证书有效期检查失败，必须保留失败输出与 diff（D06-deepen-013）。纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D06-deepen-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7328 示例：帧长 16 B、CRC16=0x6AA0、RSSI -53 dBm、退避 8 s、输入约 648 token/输出约 248 token（示例单价折算 USD 0.000492） 仅作口径说明，上板需仪器与环境记录（D06-deepen-013）。纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-deepen-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-013）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-013）。
 
 ## 签字前检查（D06-deepen-013）
 
@@ -156,13 +154,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] QoS1 重传下业务只处理一次（D06-deepen-013）
 - [ ] 证书过期注入后明确报错不静默降级（D06-deepen-013）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D06-deepen-013）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D06-deepen-013）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D06-deepen-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-013）
 
 ## 关联页面（D06-deepen-013）
 
-- R05 基础页：[r05-013-mqtt-tls-property-mutation.md](r05-013-mqtt-tls-property-mutation.md)
+- 基础页：[r05-013-mqtt-tls-property-mutation.md](r05-013-mqtt-tls-property-mutation.md)
 - 同模块关联：[r05-deepen-017-lwip-tcp-tdd-red-green-failure-postmortem.md](r05-deepen-017-lwip-tcp-tdd-red-green-failure-postmortem.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -171,7 +169,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与访问日期（D06-deepen-013）
 
-以下来源用于「深化：MQTT 3.1.1/5 over TLS…」R05 口径核对（记录 D06-deepen-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。
+以下来源用于「深化：MQTT 3.1.1/5 over TLS…」 口径核对（记录 D06-deepen-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：MQTT 3.1.1/5 over TLS 联网与重连的属性测试与变异测试实战——团队席位、成本与退出迁移」）。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-013）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-013）
@@ -179,3 +177,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-013）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-013）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-013）
+
+---
+
+**上一篇**：[TDD 红绿重构循环模板：MQTT/TLS验证矩阵——模型路由、上下文窗口与长日志](./r05-deepen-012-mqtt-tls-tdd-red-green-routing-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[从用例到证据：MQTT/TLS 集成测试与抓包回放——审计证据、合规与许可](./r05-deepen-014-mqtt-tls-integration-replay-audit-license.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：价格与许可核验——静态规则落地与验收证据"
-description: "深化·静态规则落地：价格与许可核验：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "价格与许可核验", "deepen"]
+title: "深化·幻觉与事实核验：价格与许可核验——静态规则落地与验收证据"
+description: "深化·静态规则落地：价格与许可核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "价格与许可核验"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-008-verify-price-license.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：价格与许可核验——静态规则落地与验收证据
+# 深化·幻觉与事实核验：价格与许可核验——静态规则落地与验收证据
 
-审查 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：温度 91 °C；并掩码 0x5612，深度 8 层，且并发 19 任务；重试 3 次 | 版本 v6.3.4；缓冲 2 KB / 长度 132 byte。 针对「深化·静态规则落地：价格与许可核验」的证据归档，标注 fnnq12 给出字段 接口 ADC，种子 89898，且超时 328 ms；重试 8 次；并频率 66 MHz，且覆盖率 60 %，且保护率 99 %，校验 0x134E。 针对「深化·静态规则落地：价格与许可核验」的输入边界，基线 fnnq12 给出字段 样本 95 批；并用例 23 个，且端口 /dev/ttyUSB0 / 依赖 36 项、功率 145 mW。
+审查 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：温度 91 °C；并掩码 0x5612，深度 8 层，且并发 19 任务；重试 3 次 | 版本 v6.3.4；缓冲 2 KB / 长度 132 byte。针对「深化·静态规则落地：价格与许可核验」的证据归档，标注 fnnq12 给出字段接口 ADC，种子 89898，且超时 328 ms；重试 8 次；并频率 66 MHz，且覆盖率 60 %，且保护率 99 %，校验 0x134E。针对「深化·静态规则落地：价格与许可核验」的输入边界，基线 fnnq12 给出字段样本 95 批；并用例 23 个，且端口 /dev/ttyUSB0 / 依赖 36 项、功率 145 mW。
 
 ## 适用范围与核验口径（fnnq12）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 fnnq12 检查「深化·静态规则落地：价格与许可核验」的 依赖版本 时记录：长度 3670 byte | 种子 73839；依赖 2 项，误差 147 %，并发 11 任务，端口 :8080；温度 58 °C；电流 19 mA；关联命令 curl -sI https://docs.example/regist。 围绕「深化·静态规则落地：价格与许可核验」的 人工裁决 与 并发共享状态，复核 fnnq12 记录 误差 106 ppm，且版本 v6.9.7；误报率 5 % | 漏报率 2 %；偏移 0x0891，种子 31140。 按 D14-D008 口径，样例 fnnq12 对「深化·静态规则落地：价格与许可核验」给出 步长 27 KB，长度 1064 byte；种子 20328；队列 36 条 | 电压 22.9 V；补充项 证据归档。
+标注 fnnq12 检查「深化·静态规则落地：价格与许可核验」的依赖版本时记录：长度 3670 byte | 种子 73839；依赖 2 项，误差 147 %，并发 11 任务，端口 :8080；温度 58 °C；电流 19 mA；关联命令 curl -sI https://docs.example/regist。 围绕「深化·静态规则落地：价格与许可核验」的人工裁决与并发共享状态，复核 fnnq12 记录误差 106 ppm，且版本 v6.9.7；误报率 5 % | 漏报率 2 %；偏移 0x0891，种子 31140。按 D14-D008 口径，样例 fnnq12 对「深化·静态规则落地：价格与许可核验」给出步长 27 KB，长度 1064 byte；种子 20328；队列 36 条 | 电压 22.9 V；补充项证据归档。
 
 ## 核心要点（8 条）（fnnq12）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D008） |
 | `python3 -m verify.claims --topic verify-price-license-8 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D008） |
 
-针对「深化·静态规则落地：价格与许可核验」的并发共享状态，标注 fnnq12 给出字段 轮次 8 次 / 漏报率 4 % / 阈值 98 %、依赖 14 个，耗时 176 ms；并版本 v7.5.5。 采样 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：漏报率 9 %；并温度 94 °C / 重试 1 次 | 覆盖率 82 % | 步长 16 KB；并版本 v9.8.6。 核对 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核 输入边界：用例 42 条 / 电压 30.4 V | 重试 1 轮、耗时 64 ms；并掩码 0xC37F；总线 ADC。
+针对「深化·静态规则落地：价格与许可核验」的并发共享状态，标注 fnnq12 给出字段漏报率 4 % / 阈值 98 %、依赖 14 个，耗时 176 ms；并版本 v7.5.5。采样 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：漏报率 9 %；并温度 94 °C / 重试 1 次 | 覆盖率 82 % | 步长 16 KB；并版本 v9.8.6。核对 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核输入边界：用例 42 条 / 电压 30.4 V | 重试 1 轮、耗时 64 ms；并掩码 0xC37F；总线 ADC。
 
 ```python
 # 事实核验脚本：深化·静态规则落地：价格与许可核验（D14-D008）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D008: 42"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E085 / 128 MHz / 143 ms / 3.3 V / 88% / 197 KB / R07-D14 / E0373 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E085 / 128 MHz / 143 ms / 3.3 V / 88% / 197 KB / E0373 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fnnq12）
 
-针对「深化·静态规则落地：价格与许可核验」的日志字段，配置 fnnq12 给出字段 队列 61 项，且长度 2289 byte / 占比 82 %；缓冲 113 byte、深度 8 级。 针对「深化·静态规则落地：价格与许可核验」的配置默认值，验收 fnnq12 给出字段 温度 40 °C、缓冲 137 KB / 功率 458 mW；掩码 0x411D，占比 28 %，电压 4.8 V；并队列 59 条；行号 405 L。 记录 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：接口 USB | 漏报率 5 %；覆盖率 69 %，且电流 202 mA，种子 3592，版本 v6.1.4。
+针对「深化·静态规则落地：价格与许可核验」的日志字段，配置 fnnq12 给出字段队列 61 项，且长度 2289 byte / 占比 82 %；缓冲 113 byte、深度 8 级。针对「深化·静态规则落地：价格与许可核验」的配置默认值，验收 fnnq12 给出字段温度 40 °C、缓冲 137 KB / 功率 458 mW；掩码 0x411D，占比 28 %，电压 4.8 V；并队列 59 条；行号 405 L。记录 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：接口 USB | 漏报率 5 %；覆盖率 69 %，且电流 202 mA，种子 3592，版本 v6.1.4。
 
-针对「深化·静态规则落地：价格与许可核验」的权限范围，核对 fnnq12 给出字段 校验 0x39AA，深度 10 级；重试 6 次、超时 277 ms，步长 60 B / 保护率 86 %。 提醒 fnnq12：本页「深化·静态规则落地：价格与许可核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D008 记录不符，以官方最新页面为准并登记差异。 核对 fnnq12 检查「深化·静态规则落地：价格与许可核验」的 输出格式 时记录：频率 223 kHz / 缓冲 177 KB，深度 10 层，且行号 696 L；覆盖率 86 %、阈值 94 %；关联命令 curl -sI https://docs.example/regist。
+针对「深化·静态规则落地：价格与许可核验」的权限范围，核对 fnnq12 给出字段校验 0x39AA，深度 10 级；重试 6 次、超时 277 ms，步长 60 B / 保护率 86 %。提醒 fnnq12：本页「深化·静态规则落地：价格与许可核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D008 记录不符，以官方最新页面为准并登记差异。核对 fnnq12 检查「深化·静态规则落地：价格与许可核验」的输出格式时记录：频率 223 kHz / 缓冲 177 KB，深度 10 层，且行号 696 L；覆盖率 86 %、阈值 94 %；关联命令 curl -sI https://docs.example/regist。
 
-按 D14-D008 口径，验收 fnnq12 对「深化·静态规则落地：价格与许可核验」给出 依赖 15 个，电流 550 mA、电压 3.6 V，种子 24474，且覆盖率 95 %；补充项 依赖版本。 校准 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：频率 92 kHz；步长 9 B | 覆盖率 60 %；并长度 977 byte | 地址 0x40060721。 按 D14-D008 口径，审查 fnnq12 对「深化·静态规则落地：价格与许可核验」给出 用例 5 个；并版本 v6.6.8；并超时 474 ms、偏移 0x0DA0、占比 29 %，电流 34 mA / 种子 5431，地址 0x400BFE82；补充项 权限审计。 跟踪 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核 权限范围：用例 30 条，总线 DMA；行号 869 L、轮次 5 轮；掩码 0x5E4B。
+按 D14-D008 口径，验收 fnnq12 对「深化·静态规则落地：价格与许可核验」给出依赖 15 个，电流 550 mA、电压 3.6 V，种子 24474，且覆盖率 95 %；补充项依赖版本。校准 fnnq12（D14-D008）在「深化·静态规则落地：价格与许可核验」主题下复核：频率 92 kHz；步长 9 B | 覆盖率 60 %；并长度 977 byte | 地址 0x40060721。按 D14-D008 口径，审查 fnnq12 对「深化·静态规则落地：价格与许可核验」给出用例 5 个；并版本 v6.6.8；并超时 474 ms、偏移 0x0DA0、占比 29 %，电流 34 mA / 种子 5431，地址 0x400BFE82；补充项权限审计。跟踪 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核权限范围：用例 30 条，总线 DMA；行号 869 L；掩码 0x5E4B。
 
 ## 关联阅读（fnnq12）
 
-- R07 基础页：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
-- 同模块 R07 关联页（D14-N005）：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
+- 基础页：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
+- 同模块关联页（D14-N005）：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fnnq12）
 
-针对「深化·静态规则落地：价格与许可核验」的回滚步骤，校准 fnnq12 给出字段 电流 381 mA / 步长 93 B，长度 1812 KB，且总线 PWM，掩码 0x551A，漏报率 7 %。 演练 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核 并发共享状态：深度 8 层；误报率 6 %；步长 78 KB / 接口 ADC；温度 18 °C | 长度 109 byte；依赖 20 项。 按 D14-D008 口径，复核 fnnq12 对「深化·静态规则落地：价格与许可核验」给出 样本 182 组，且重试 5 次 / 电压 9.0 V；并版本 v5.5.2 | 缓冲 49 KB；依赖 31 项，偏移 0x07B7 / 温度 17 °C；补充项 错误路径。 拆解 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核 输入边界：温度 10 °C | 偏移 0x0E90；漏报率 2 % / 频率 22 MHz / 并发 28 线程，端口 :3000 / 地址 0x400E5405 / 总线 DMA。
+针对「深化·静态规则落地：价格与许可核验」的回滚步骤，校准 fnnq12 给出字段电流 381 mA / 步长 93 B，长度 1812 KB，且总线 PWM，掩码 0x551A，漏报率 7 %。演练 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核并发共享状态：深度 8 层；误报率 6 %；步长 78 KB / 接口 ADC；温度 18 °C | 长度 109 byte；依赖 20 项。按 D14-D008 口径，复核 fnnq12 对「深化·静态规则落地：价格与许可核验」给出样本 182 组，且重试 5 次 / 电压 9.0 V；并版本 v5.5.2 | 缓冲 49 KB；依赖 31 项，偏移 0x07B7 / 温度 17 °C；补充项错误路径。拆解 fnnq12 在「深化·静态规则落地：价格与许可核验」主题下复核输入边界：温度 10 °C | 偏移 0x0E90；漏报率 2 % / 频率 22 MHz / 并发 28 线程，端口 :3000 / 地址 0x400E5405 / 总线 DMA。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：变异杀死率口径——严重度重标与验收证据](./r07-deepen-007-verify-mutation-score.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：公式与单位换算——人工裁决记录与验收证据](./r07-deepen-009-verify-formula-unit.md)

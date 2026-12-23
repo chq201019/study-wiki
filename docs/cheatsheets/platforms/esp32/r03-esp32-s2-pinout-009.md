@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S2-MINI-1 · R03-009）"
-description: "ESP32-S2 引脚映射速查表：UART 波特率误差与晶振时钟引脚；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S2-MINI-1）"
+description: "ESP32-S2 引脚映射速查表：UART 波特率误差与晶振时钟引脚；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-s2"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-s2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S2-MINI-1 · R03-009）
+# ESP32-S2 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S2-MINI-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **UART 波特率误差与晶振时钟引脚｜启动、调试与下载避让**：GPIO46（仅输入 strapping）、GPIO9/GPIO10（ADC1_CH6/CH7） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 esptool.py --chip esp32s2 read_mac。
 7. **UART 波特率误差与晶振时钟引脚｜四类总线交叉比对**：同页还需比对 I2C：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：SPI2/SPI3（SPI1 通常用于内部 Flash，不推荐外设；CAN：常用外置 MCP2515/SPI + CAN 收发器）；防止同一引脚被多总线/多外设占用。
 8. **UART 波特率误差与晶振时钟引脚｜典型模块引脚选择**：旋转编码器 EC11（GPIO33/34）、红外接收头（GPIO26，RMT RX） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **UART 波特率误差与晶振时钟引脚｜中断/DMA 引脚限制**：uart_flush_input() 与 UART_CONF1_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **UART 波特率误差与晶振时钟引脚｜中断/DMA 引脚限制**：uart_flush_input 与 UART_CONF1_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **UART 波特率误差与晶振时钟引脚｜封装/板卡差异**：同系列不同封装或板卡（ESP32-S2-Kaluga-1 等）排针引出不同；以板级原理图和 ESP32-S2 Technical Reference Manual v1.5 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **UART 波特率误差与晶振时钟引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **UART 波特率误差与晶振时钟引脚｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-S2 Series Datasheet v1.5 Pin Definitions 与 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · R03-009
+// ESP-IDF v5.5.x · ESP32-S2 · 
 // 主题: UART 波特率误差与晶振时钟引脚 | 适用: ESP32-S2-MINI-1 | TX=GPIO43 RX=GPIO44
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -84,7 +82,7 @@ void r03_uart_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S2（ESP32-S2-MINI-1）的「UART 波特率误差与晶振时钟引脚」时，把 WS2812 灯带（GPIO21，RMT TX） 作为入口、GPIO43 TX / GPIO44 RX（UART0） 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S2（ESP32-S2-MINI-1）的「UART 波特率误差与晶振时钟引脚」时，把 WS2812 灯带（GPIO21，RMT TX） 作为入口、GPIO43 TX / GPIO44 RX（UART0） 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,54 +96,54 @@ void r03_uart_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「UART 波特率误差与晶振时钟引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（ESP32-S2-MINI-1）：围绕「UART 波特率误差与晶振时钟引脚」在 WS2812 灯带（GPIO21，RMT TX） 上搭建最小复验，记录 `openocd -f board/esp32s2-kaluga-1.cfg` 的输出，并比对 `UART_CONF0_REG` 的读回值。
-- 任务 B：以 GPIO43 TX / GPIO44 RX（UART0） 作交叉复核，对照 `UART_CONF1_REG` 与 `WS2812 灯带（GPIO21，RMT TX）` 复核波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 GPIO43 TX / GPIO44 RX（UART0） 作交叉复核，对照 `UART_CONF1_REG` 与 `WS2812 灯带（GPIO21，RMT TX）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「E (xxx) uart: uart_driver_install: ... already installed」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
 # 主题: UART 波特率误差与晶振时钟引脚 | 总线: UART | 焦点: WS2812 灯带（GPIO21，RMT TX）
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32s2 chip_id
 esptool.py --chip esp32s2 read_mac
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（GPIO21，RMT TX）；GPIO43 TX / GPIO44 RX（UART0） | WS2812 灯带（GPIO21，RMT TX） / GPIO43 TX / GPIO44 RX（UART0） 复用与电平核对 | R03-009-P195 |
-| 寄存器与标志 | UART_CLKDIV_REG / UART_FIFO_REG | 示例地址 0x1A；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R03-009-R854 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T113 |
-| 错误注入与恢复 | UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） | 轮询超时 20 ms；清标志后重试并记录波形 | R03-009-E760 |
-| 复核命令与证据 | `idf.py --version` | ESP32-S2-MINI-1；保留日志/抓包/寄存器读回 | R03-009-C828 |
+| 本页引脚组合 | WS2812 灯带（GPIO21，RMT TX）；GPIO43 TX / GPIO44 RX（UART0） | WS2812 灯带（GPIO21，RMT TX） / GPIO43 TX / GPIO44 RX（UART0） 复用与电平核对 | |
+| 寄存器与标志 | UART_CLKDIV_REG / UART_FIFO_REG | 示例地址 0x1A；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py --version` | ESP32-S2-MINI-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：WS2812 灯带（GPIO21，RMT TX） → UART_CLKDIV_REG → UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） → `idf.py --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-009-esp32-s2-uart-6584；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x8D 0x44 0xD9 0x41 41` | UART 回显/帧解析比对 | R03-009-V690 |
-| V2 | `3F 0D 0A 0xFF 0xC3 0x8B 0x6B 41` | UART 回显/帧解析比对 | R03-009-V067 |
-| V3 | `3F 0D 0A 0xBF 0x2F 0xB9 0x52 41` | UART 回显/帧解析比对 | R03-009-V004 |
-| V4 | `3F 0D 0A 0x76 0xE6 0x43 0x8F 41` | UART 回显/帧解析比对 | R03-009-V663 |
-| V5 | `3F 0D 0A 0x39 0xAB 0xA3 0x42 41` | UART 回显/帧解析比对 | R03-009-V228 |
-| V6 | `3F 0D 0A 0xF3 0xC2 0x95 0x27 41` | UART 回显/帧解析比对 | R03-009-V331 |
-| V7 | `3F 0D 0A 0xCD 0x6B 0x08 0x72 41` | UART 回显/帧解析比对 | R03-009-V185 |
-| V8 | `3F 0D 0A 0x7D 0xD7 0x59 0xA1 41` | UART 回显/帧解析比对 | R03-009-V946 |
+| V1 | `3F 0D 0A 0x8D 0x44 0xD9 0x41 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xFF 0xC3 0x8B 0x6B 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xBF 0x2F 0xB9 0x52 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x76 0xE6 0x43 0x8F 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x39 0xAB 0xA3 0x42 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xF3 0xC2 0x95 0x27 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xCD 0x6B 0x08 0x72 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x7D 0xD7 0x59 0xA1 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1A; SPEED=400000; BITRATE=125k; SAMPLE=79; TIMEOUT_MS=20
-echo 'R03-009 uart esp32-s2 633651'
+echo ' uart esp32-s2 633651'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-009 uart esp32-s2 633651'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-esp32-s2-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-esp32-s2-pinout-009.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s2-pinout-001.md)
+- [上一轮同类速查表](./r02-esp32-s2-pinout-009.md)
+
+---
+
+**上一篇**：[ESP32-S2 引脚映射速查表：UART 隔离/浪涌保护与共地引脚（ESP32-S2-DevK](./r03-esp32-s2-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 移植/验证速查表：从 ESP32 classic 迁到 ESP32-S2——C](./r03-esp32-s2-porting-001.md)

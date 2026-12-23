@@ -1,18 +1,16 @@
 ---
-title: "nRF52 模块接线速查表：按键上拉与硬件去抖（Seeed XIAO nRF52840 · R02-011）"
-description: "nRF52 模块接线速查表：按键上拉与硬件去抖；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 模块接线速查表：按键上拉与硬件去抖（Seeed XIAO nRF52840）"
+description: "nRF52 模块接线速查表：按键上拉与硬件去抖；适用 Seeed XIAO nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
   - "series/nrf52"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Seeed XIAO nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 模块接线速查表：按键上拉与硬件去抖（Seeed XIAO nRF52840 · R02-011）
+# nRF52 模块接线速查表：按键上拉与硬件去抖（Seeed XIAO nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-011
+> **适用型号/版本**：nRF52（代表：Seeed XIAO nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **按键上拉与硬件去抖 / 定时器/PWM 接线**：Watchdog（WDT）；nRF5 SDK 的 PWM 驱动与 Zephyr PWM 由 TIMER + GPIOTE 软件模拟，或运用 I2S/PDM 等；将模块控制脚接到相应定时器/PWM 通道，复核频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **电平转换与保护电路 · 按键上拉与硬件去抖**：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
 7. **低功耗与唤醒接线（按键上拉与硬件去抖）**：CONSTLAT/DCDC 设置；需低功耗唤醒的按键/传感器接到可唤醒引脚（参考 POWER_SYSTEMOFF），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
-8. **按键上拉与硬件去抖｜多模块引脚冲突规划**：按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 与 旋转编码器 EC11（P0.13/P0.14 + GPIOTE） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 与 WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
+8. **按键上拉与硬件去抖｜多模块引脚冲突规划**：按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 与旋转编码器 EC11（P0.13/P0.14 + GPIOTE） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 与 WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **按键上拉与硬件去抖 / 上电与复位行为排查**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；P0.05–P0.08（GPIOTE/普通 IO） 等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **调试与测量步骤 · 按键上拉与硬件去抖**：先断开负载测 VCC/GND/信号电平，再接模块用 west --version 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 RTC_EVENTS_COMPARE[n] 设置与实测频率。
-11. **迁移与替换模块复核（按键上拉与硬件去抖）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+11. **迁移与替换模块复核（按键上拉与硬件去抖）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **按键上拉与硬件去抖｜来源与核验边界**：核验日期 2026-12-16；基于 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · Seeed XIAO nRF52840 · R02-011
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · Seeed XIAO nRF52840 · 
  * 主题: 按键上拉与硬件去抖 | 焦点: WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -78,35 +76,35 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-围绕 nRF52 的「按键上拉与硬件去抖」，先在实板或仿真中测试 WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16），再对照 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「按键上拉与硬件去抖」，先在实板或仿真中测试 WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16），再对照 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_INVALID_PARAM（pin/通道号越界）。
 - NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）。
 - NRF_ERROR_NO_MEM（GPIOTE 通道耗尽）。
-- 复现边界：R02-011 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「按键上拉与硬件去抖」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-011）
+## 实作任务单
 
 - 任务 A（Seeed XIAO nRF52840）：围绕「按键上拉与硬件去抖」在 WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 上搭建最小测试，记录 `west --version` 的输出，并比对 `GPIO_OUTCLR` 的读回值。
-- 任务 B：以 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 作交叉复核，对照 `RTC_PRESCALER` 与 `TIMER2_IRQn` 复核周期、触发沿与标志清除，记录 R02-011 实测波形。
+- 任务 B：以 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 作交叉复核，对照 `RTC_PRESCALER` 与 `TIMER2_IRQn` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「HardFault_Handler（栈溢出/未初始化时钟访问）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-011｜核验人/日期：______。
+- 验收记录：型号 Seeed XIAO nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-011 复核命令单 | nRF52 | Seeed XIAO nRF52840
+#  复核命令单 | nRF52 | Seeed XIAO nRF52840
 # 主题: 按键上拉与硬件去抖 | 焦点: WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-011 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-011 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-012（同系列同表型）](./r02-nrf52-wiring-012.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-wiring-012.md)
+
+---
+
+**上一篇**：[nRF52 模块接线速查表：RTC/时钟模块与唤醒接线（nRF52833-DK](./r02-nrf52-wiring-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 模块接线速查表：旋转编码器 EC11 接线（Adafruit Feather nRF](./r02-nrf52-wiring-012.md)

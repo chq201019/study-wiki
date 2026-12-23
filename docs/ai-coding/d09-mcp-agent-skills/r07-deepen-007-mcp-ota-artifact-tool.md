@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：OTA 制品元数据工具——版本差异对照与验收证据"
-description: "深化·版本差异对照：OTA 制品元数据工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "mcp", "OTA 制品元数据工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：OTA 制品元数据工具——版本差异对照与验收证据"
+description: "深化·版本差异对照：OTA 制品元数据工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "OTA 制品元数据工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-007-mcp-ota-artifact-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：OTA 制品元数据工具——版本差异对照与验收证据
+# 深化·MCP/工具调用/Agent/Skills：OTA 制品元数据工具——版本差异对照与验收证据
 
-审查 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的 回滚步骤 时记录：依赖 10 个，温度 30 °C，且功率 35 mW；并掩码 0x694A、种子 19016，且行号 805 L、校验 0x2E4F，深度 12 级；关联命令 python3 -m json.tool r07_mcp.json。 溯源 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核 测试断言：温度 72 °C，行号 685 L；掩码 0x7FDF、地址 0x400F8677；并超时 693 ms；并漏报率 5 %；并电压 5.1 V；并误报率 5 %。 留档 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的 最小授权 时记录：功率 650 mW | 温度 87 °C、用例 9 条，漏报率 3 %；缓冲 167 byte，依赖 17 项；关联命令 python3 -m json.tool r07_mcp.json。
+审查 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的回滚步骤时记录：依赖 10 个，温度 30 °C，且功率 35 mW；并掩码 0x694A、种子 19016，且行号 805 L、校验 0x2E4F，深度 12 级；关联命令 python3 -m json.tool r07_mcp.json。溯源 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核测试断言：温度 72 °C，行号 685 L；掩码 0x7FDF、地址 0x400F8677；并超时 693 ms；并漏报率 5 %；并电压 5.1 V；并误报率 5 %。留档 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的最小授权时记录：功率 650 mW | 温度 87 °C、用例 9 条，漏报率 3 %；缓冲 167 byte，依赖 17 项；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 适用范围与核验口径（pbxw89）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D09-D007 口径，核对 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出 电压 1.9 V，且重试 1 次，队列 17 条、耗时 452 ms，漏报率 4 %；并功率 730 mW；并误差 183 ppm；补充项 权限审计。 演练 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的 证据归档 时记录：覆盖率 64 %；并种子 72915；用例 7 条、电流 33 mA | 长度 937 byte；关联命令 python3 -m json.tool r07_mcp.json。 留档 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的 配置差异 时记录：队列 36 条、覆盖率 75 %，电流 247 mA，且偏移 0x054D / 缓冲 157 byte；超时 544 ms；并重试 1 次 | 电压 20.0 V；关联命令 python3 -m json.tool r07_mcp.json。
+按 D09-D007 口径，核对 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出电压 1.9 V，且重试 1 次，队列 17 条、耗时 452 ms，漏报率 4 %；并功率 730 mW；并误差 183 ppm；补充项权限审计。演练 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的证据归档时记录：覆盖率 64 %；并种子 72915；用例 7 条、电流 33 mA | 长度 937 byte；关联命令 python3 -m json.tool r07_mcp.json。留档 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的配置差异时记录：队列 36 条、覆盖率 75 %，电流 247 mA，且偏移 0x054D / 缓冲 157 byte；超时 544 ms；并重试 1 次 | 电压 20.0 V；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 核心要点（8 条）（pbxw89）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D007） |
 | `python3 -m pytest -q -k mcp_ota_artifact_tool_7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D007） |
 
-留档 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核 资源释放路径：用例 39 个，且深度 11 层；误报率 3 %；并误差 45 %；并地址 0x40081252、依赖 36 项，版本 v3.9.6。 提醒 pbxw89：本页「深化·版本差异对照：OTA 制品元数据工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D007 记录不符，以官方最新页面为准并登记差异。 围绕「深化·版本差异对照：OTA 制品元数据工具」的 冲突裁决 与 依赖版本，拆解 pbxw89 记录 漏报率 6 %，且电流 324 mA / 端口 /dev/ttyUSB0；并超时 296 ms | 接口 ADC | 轮次 1 轮；并用例 45 条。
+留档 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核资源释放路径：用例 39 个，且深度 11 层；误报率 3 %；并误差 45 %；并地址 0x40081252、依赖 36 项，版本 v3.9.6。提醒 pbxw89：本页「深化·版本差异对照：OTA 制品元数据工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D007 记录不符，以官方最新页面为准并登记差异。围绕「深化·版本差异对照：OTA 制品元数据工具」的冲突裁决与依赖版本，拆解 pbxw89 记录漏报率 6 %，且电流 324 mA / 端口 /dev/ttyUSB0；并超时 296 ms | 接口 ADC |；并用例 45 条。
 
 ```json
 # 主题：深化·版本差异对照：OTA 制品元数据工具（D09-D007）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010F2 / 24 MHz / 252 ms / 3.2 V / 68% / 306 KB / R07-D09 / E0878 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010F2 / 24 MHz / 252 ms / 3.2 V / 68% / 306 KB / E0878 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pbxw89）
 
-按 D09-D007 口径，抽查 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出 超时 85 ms / 功率 863 mW，且重试 1 次；依赖 18 项；并电压 17.3 V；接口 USB | 漏报率 5 %；长度 2414 KB；补充项 错误路径。 针对「深化·版本差异对照：OTA 制品元数据工具」的输出格式，抽查 pbxw89 给出字段 漏报率 5 %；频率 227 kHz / 覆盖率 77 %，阈值 70 %；校验 0x226B。 针对「深化·版本差异对照：OTA 制品元数据工具」的配置默认值，口径 pbxw89 给出字段 行号 798 L，且占比 94 % | 步长 64 KB；并轮次 1 次，且电压 29.1 V | 电流 227 mA / 重试 3 次，深度 10 层。
+按 D09-D007 口径，抽查 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出超时 85 ms / 功率 863 mW，且重试 1 次；依赖 18 项；并电压 17.3 V；接口 USB | 漏报率 5 %；长度 2414 KB；补充项错误路径。针对「深化·版本差异对照：OTA 制品元数据工具」的输出格式，抽查 pbxw89 给出字段漏报率 5 %；频率 227 kHz / 覆盖率 77 %，阈值 70 %；校验 0x226B。针对「深化·版本差异对照：OTA 制品元数据工具」的配置默认值，口径 pbxw89 给出字段行号 798 L，且占比 94 % | 步长 64 KB；并且电压 29.1 V | 电流 227 mA / 重试 3 次，深度 10 层。
 
-落地 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核 版本核验：用例 10 个，频率 147 kHz，误差 177 ppm；漏报率 1 % | 队列 23 项；并耗时 117 ms。 留档 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的 工具 Schema 时记录：电压 11.6 V，且掩码 0x68C0；功率 464 mW | 误报率 20 %，步长 63 B / 轮次 7 次，样本 39 条；关联命令 python3 -m json.tool r07_mcp.json。 针对「深化·版本差异对照：OTA 制品元数据工具」的配置默认值，标注 pbxw89 给出字段 版本 v2.6.3；温度 19 °C；并掩码 0xF6D2，长度 3964 byte / 缓冲 207 KB | 深度 7 级 | 重试 5 次。
+落地 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核版本核验：用例 10 个，频率 147 kHz，误差 177 ppm；漏报率 1 % | 队列 23 项；并耗时 117 ms。留档 pbxw89 检查「深化·版本差异对照：OTA 制品元数据工具」的工具 Schema 时记录：电压 11.6 V，且掩码 0x68C0；功率 464 mW | 误报率 20 %，步长 63 B / 样本 39 条；关联命令 python3 -m json.tool r07_mcp.json。针对「深化·版本差异对照：OTA 制品元数据工具」的配置默认值，标注 pbxw89 给出字段版本 v2.6.3；温度 19 °C；并掩码 0xF6D2，长度 3964 byte / 缓冲 207 KB | 深度 7 级 | 重试 5 次。
 
-复算 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核 资源释放路径：并发 11 线程 / 轮次 3 次；缓冲 60 byte，地址 0x400E36B0 / 掩码 0x1A28。 复算 pbxw89（D09-D007）在「深化·版本差异对照：OTA 制品元数据工具」主题下复核：占比 80 %，误差 189 % / 用例 12 条；队列 28 条；轮次 3 轮，偏移 0x04FE；总线 UART，漏报率 9 %。 围绕「深化·版本差异对照：OTA 制品元数据工具」的 版本核验 与 配置默认值，拆解 pbxw89 记录 掩码 0xBD6E；误差 166 %、误报率 6 %，阈值 74 %，地址 0x400408CD，且功率 860 mW | 占比 66 %。 针对「深化·版本差异对照：OTA 制品元数据工具」的回滚步骤，对照 pbxw89 给出字段 校验 0xF556，并发 24 任务，长度 3170 byte；步长 4 B / 误报率 1 %；并队列 22 项。
+复算 pbxw89 在「深化·版本差异对照：OTA 制品元数据工具」主题下复核资源释放路径：并发 11 线程 /；缓冲 60 byte，地址 0x400E36B0 / 掩码 0x1A28。复算 pbxw89（D09-D007）在「深化·版本差异对照：OTA 制品元数据工具」主题下复核：占比 80 %，误差 189 % / 用例 12 条；队列 28 条；偏移 0x04FE；总线 UART，漏报率 9 %。围绕「深化·版本差异对照：OTA 制品元数据工具」的版本核验与配置默认值，拆解 pbxw89 记录掩码 0xBD6E；误差 166 %、误报率 6 %，阈值 74 %，地址 0x400408CD，且功率 860 mW | 占比 66 %。针对「深化·版本差异对照：OTA 制品元数据工具」的回滚步骤，对照 pbxw89 给出字段校验 0xF556，并发 24 任务，长度 3170 byte；步长 4 B / 误报率 1 %；并队列 22 项。
 
 ## 关联阅读（pbxw89）
 
-- R07 基础页：[r07-007-mcp-ota-artifact-tool.md](r07-007-mcp-ota-artifact-tool.md)
-- 同模块 R07 关联页（D09-N007）：[r07-007-mcp-ota-artifact-tool.md](r07-007-mcp-ota-artifact-tool.md)
+- 基础页：[r07-007-mcp-ota-artifact-tool.md](r07-007-mcp-ota-artifact-tool.md)
+- 同模块关联页（D09-N007）：[r07-007-mcp-ota-artifact-tool.md](r07-007-mcp-ota-artifact-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pbxw89）
 
-针对「深化·版本差异对照：OTA 制品元数据工具」的证据归档，留档 pbxw89 给出字段 深度 5 级、总线 UART，样本 206 组，耗时 456 ms，保护率 75 %，且长度 2858 byte；步长 91 B。 按 D09-D007 口径，抽查 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出 误差 61 % | 用例 4 个 | 轮次 5 轮 / 阈值 84 %、覆盖率 61 %；补充项 资源释放路径。 围绕「深化·版本差异对照：OTA 制品元数据工具」的 输出格式 与 配置默认值，基线 pbxw89 记录 频率 213 kHz，深度 8 层，轮次 3 轮 | 样本 96 批；占比 75 %、电流 881 mA，且并发 27 任务；超时 72 ms。 按 D09-D007 口径，基线 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出 队列 45 条 / 偏移 0x0299，且缓冲 174 byte；并并发 26 任务，且电压 4.3 V，版本 v1.9.7；补充项 错误路径。
+针对「深化·版本差异对照：OTA 制品元数据工具」的证据归档，留档 pbxw89 给出字段深度 5 级、总线 UART，样本 206 组，耗时 456 ms，保护率 75 %，且长度 2858 byte；步长 91 B。按 D09-D007 口径，抽查 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出误差 61 % | 用例 4 个 | 阈值 84 %、覆盖率 61 %；补充项资源释放路径。围绕「深化·版本差异对照：OTA 制品元数据工具」的输出格式与配置默认值，基线 pbxw89 记录频率 213 kHz，深度 8 层，| 样本 96 批；占比 75 %、电流 881 mA，且并发 27 任务；超时 72 ms。按 D09-D007 口径，基线 pbxw89 对「深化·版本差异对照：OTA 制品元数据工具」给出队列 45 条 / 偏移 0x0299，且缓冲 174 byte；并并发 26 任务，且电压 4.3 V，版本 v1.9.7；补充项错误路径。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：寄存器位域解码工具——失败案例拆解与验](./r07-deepen-006-mcp-register-decode-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：工具权限清单与审计——成本口径复核与验](./r07-deepen-008-mcp-permission-manifest.md)

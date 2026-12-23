@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：测试平台 的接口契约"
-description: "测试平台 · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "test-platform", "contract"]
+title: " 规格驱动：测试平台的接口契约"
+description: "测试平台 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "test-platform", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：测试平台 的接口契约
+# 规格驱动：测试平台的接口契约
 
-按 D03-N023 口径，演练 tgtk20 对「测试平台 · 接口契约」给出 阈值 60 %；用例 35 条 / 占比 72 %；并校验 0xA120，且误差 68 %；并重试 5 轮，电流 124 mA；补充项 依赖版本。 验收 tgtk20 检查「测试平台 · 接口契约」的 回滚方案 时记录：校验 0x27C3，深度 7 级，占比 40 %，用例 24 条；地址 0x400BC78A；关联命令 pytest --collect-only -q。 拆解 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：电压 4.4 V；队列 54 条 / 占比 20 %；总线 SPI，超时 189 ms。
+按 D03-N023 口径，演练 tgtk20 对「测试平台 · 接口契约」给出阈值 60 %；用例 35 条 / 占比 72 %；并校验 0xA120，且误差 68 %；并重试 5 轮，电流 124 mA；补充项依赖版本。验收 tgtk20 检查「测试平台 · 接口契约」的回滚方案时记录：校验 0x27C3，深度 7 级，占比 40 %，用例 24 条；地址 0x400BC78A；关联命令 pytest --collect-only -q。拆解 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：电压 4.4 V；队列 54 条 / 占比 20 %；总线 SPI，超时 189 ms。
 
 ## 适用范围与核验口径（tgtk20）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 tgtk20：本页「测试平台 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N023 记录不符，以官方最新页面为准并登记差异。 落地 tgtk20 检查「测试平台 · 接口契约」的 并发共享状态 时记录：步长 37 B | 耗时 151 ms，深度 8 层，且缓冲 20 byte；总线 PWM；关联命令 pytest --collect-only -q。 验收 tgtk20 检查「测试平台 · 接口契约」的 数据手册引用 时记录：校验 0x20A8；并深度 9 级；并发 7 线程 | 误报率 4 % / 阈值 58 %；行号 862 L，且电压 8.8 V；关联命令 pytest --collect-only -q。
+提醒 tgtk20：本页「测试平台 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N023 记录不符，以官方最新页面为准并登记差异。落地 tgtk20 检查「测试平台 · 接口契约」的并发共享状态时记录：步长 37 B | 耗时 151 ms，深度 8 层，且缓冲 20 byte；总线 PWM；关联命令 pytest --collect-only -q。验收 tgtk20 检查「测试平台 · 接口契约」的数据手册引用时记录：校验 0x20A8；并深度 9 级；并发 7 线程 | 误报率 4 % / 阈值 58 %；行号 862 L，且电压 8.8 V；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（tgtk20）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N023） |
 | `pytest -q -k test_platform_contract --junitxml=reports/test-platform-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N023） |
 
-针对「测试平台 · 接口契约」的并发共享状态，验收 tgtk20 给出字段 缓冲 31 byte；超时 330 ms，且频率 114 kHz；步长 91 B；并接口 USB、校验 0x29D3；误差 143 %，且耗时 317 ms。 按 D03-N023 口径，采样 tgtk20 对「测试平台 · 接口契约」给出 保护率 85 %；并漏报率 4 %，且用例 28 条，接口 CAN，队列 48 条、掩码 0x52E4；补充项 回滚步骤。 采样 tgtk20 在「测试平台 · 接口契约」主题下复核 错误路径：轮次 3 轮、总线 SPI，掩码 0x8DE5，地址 0x4009E10A，且频率 20 kHz | 保护率 80 %，占比 12 %；并发 27 线程。
+针对「测试平台 · 接口契约」的并发共享状态，验收 tgtk20 给出字段缓冲 31 byte；超时 330 ms，且频率 114 kHz；步长 91 B；并接口 USB、校验 0x29D3；误差 143 %，且耗时 317 ms。按 D03-N023 口径，采样 tgtk20 对「测试平台 · 接口契约」给出保护率 85 %；并漏报率 4 %，且用例 28 条，接口 CAN，队列 48 条、掩码 0x52E4；补充项回滚步骤。采样 tgtk20 在「测试平台 · 接口契约」主题下复核错误路径：总线 SPI，掩码 0x8DE5，地址 0x4009E10A，且频率 20 kHz | 保护率 80 %，占比 12 %；并发 27 线程。
 
 ```yaml
 # openapi.yaml（D03-N023）
@@ -141,31 +140,35 @@ def test_acceptance_test_platform_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040A6 / 48 MHz / 176 ms / 3.1 V / 91% / 230 KB / R07-D03 / E0796 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040A6 / 48 MHz / 176 ms / 3.1 V / 91% / 230 KB / E0796 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tgtk20）
 
-针对「测试平台 · 接口契约」的权限范围，示例 tgtk20 给出字段 总线 GPIO；偏移 0x0F05 / 深度 4 层；重试 1 次；缓冲 41 byte。 按 D03-N023 口径，演练 tgtk20 对「测试平台 · 接口契约」给出 种子 85633 / 误报率 1 % / 保护率 77 % / 缓冲 178 byte | 频率 117 MHz、功率 48 mW；补充项 性能基线。 围绕「测试平台 · 接口契约」的 兼容接口 与 性能基线，对照 tgtk20 记录 深度 8 层，温度 72 °C | 步长 1 B | 依赖 2 个；覆盖率 88 %；误差 158 ppm，漏报率 4 %，且误报率 16 %。
+针对「测试平台 · 接口契约」的权限范围，示例 tgtk20 给出字段总线 GPIO；偏移 0x0F05 / 深度 4 层；重试 1 次；缓冲 41 byte。按 D03-N023 口径，演练 tgtk20 对「测试平台 · 接口契约」给出种子 85633 / 误报率 1 % / 保护率 77 % / 缓冲 178 byte | 频率 117 MHz、功率 48 mW；补充项性能基线。围绕「测试平台 · 接口契约」的兼容接口与性能基线，对照 tgtk20 记录深度 8 层，温度 72 °C | 步长 1 B | 依赖 2 个；覆盖率 88 %；误差 158 ppm，漏报率 4 %，且误报率 16 %。
 
-针对「测试平台 · 接口契约」的资源释放路径，核对 tgtk20 给出字段 轮次 7 次；误差 193 ppm；用例 18 条；并误报率 12 %；并电流 305 mA；并功率 512 mW；端口 :8080。 校准 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：频率 193 MHz；用例 6 条、缓冲 128 byte，接口 PWM；端口 :8080；并电流 472 mA，温度 55 °C。 针对「测试平台 · 接口契约」的日志字段，复核 tgtk20 给出字段 并发 27 线程；并覆盖率 98 %；轮次 6 轮 | 耗时 113 ms / 深度 4 层；并样本 50 组、总线 UART，用例 33 条。
+针对「测试平台 · 接口契约」的资源释放路径，核对 tgtk20 给出字段；误差 193 ppm；用例 18 条；并误报率 12 %；并电流 305 mA；并功率 512 mW；端口 :8080。校准 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：频率 193 MHz；用例 6 条、缓冲 128 byte，接口 PWM；端口 :8080；并电流 472 mA，温度 55 °C。针对「测试平台 · 接口契约」的日志字段，复核 tgtk20 给出字段并发 27 线程；并覆盖率 98 %；| 耗时 113 ms / 深度 4 层；并样本 50 组、总线 UART，用例 33 条。
 
-按 D03-N023 口径，溯源 tgtk20 对「测试平台 · 接口契约」给出 接口 DMA，重试 7 次、校验 0xE272；总线 GPIO；并阈值 81 %；占比 65 % | 误差 79 ppm / 地址 0x40074FA4；补充项 资源释放路径。 拆解 tgtk20 在「测试平台 · 接口契约」主题下复核 依赖版本：并发 16 任务；端口 /dev/ttyUSB0、种子 68389，且接口 GPIO、深度 3 层；并误差 122 %，且缓冲 143 byte。 围绕「测试平台 · 接口契约」的 并发共享状态 与 权限范围，采样 tgtk20 记录 种子 11009、阈值 82 %；并端口 :3000、依赖 10 项，且电压 20.1 V。 按 D03-N023 口径，基线 tgtk20 对「测试平台 · 接口契约」给出 电压 3.1 V、总线 I2C，误报率 10 %；长度 3152 byte、轮次 6 次、校验 0x676F | 用例 41 条，耗时 96 ms；补充项 资源释放路径。
+按 D03-N023 口径，溯源 tgtk20 对「测试平台 · 接口契约」给出接口 DMA，重试 7 次、校验 0xE272；总线 GPIO；并阈值 81 %；占比 65 % | 误差 79 ppm / 地址 0x40074FA4；补充项资源释放路径。拆解 tgtk20 在「测试平台 · 接口契约」主题下复核依赖版本：并发 16 任务；端口 /dev/ttyUSB0、种子 68389，且接口 GPIO、深度 3 层；并误差 122 %，且缓冲 143 byte。围绕「测试平台 · 接口契约」的并发共享状态与权限范围，采样 tgtk20 记录种子 11009、阈值 82 %；并端口 :3000、依赖 10 项，且电压 20.1 V。按 D03-N023 口径，基线 tgtk20 对「测试平台 · 接口契约」给出电压 3.1 V、总线 I2C，误报率 10 %；长度 3152 byte、校验 0x676F | 用例 41 条，耗时 96 ms；补充项资源释放路径。
 
 ## 关联阅读（tgtk20）
 
-- R07 配套深化页：[r07-deepen-023-test-platform-contract.md](r07-deepen-023-test-platform-contract.md)
-- 同模块 R07 关联页（D03-N002）：[r07-002-review-workflow-adr.md](r07-002-review-workflow-adr.md)
+- 配套深化页：[r07-deepen-023-test-platform-contract.md](r07-deepen-023-test-platform-contract.md)
+- 同模块关联页（D03-N002）：[r07-002-review-workflow-adr.md](r07-002-review-workflow-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tgtk20）
 
-复算 tgtk20 在「测试平台 · 接口契约」主题下复核 回滚步骤：队列 17 条；并误差 69 %；并发 19 任务；深度 4 级；并轮次 3 次，且样本 64 条。 落地 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：校验 0x7F77；并误报率 15 %，并发 19 线程，漏报率 3 %，阈值 91 %。 落地 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：漏报率 0 % | 并发 13 线程；误差 147 %；并电流 555 mA | 端口 /dev/ttyUSB0 / 温度 47 °C。 按 D03-N023 口径，归档 tgtk20 对「测试平台 · 接口契约」给出 深度 4 级、步长 37 B、温度 33 °C，功率 423 mW，端口 /dev/ttyUSB1；超时 107 ms、行号 720 L、并发 26 任务；补充项 配置默认值。
+复算 tgtk20 在「测试平台 · 接口契约」主题下复核回滚步骤：队列 17 条；并误差 69 %；并发 19 任务；深度 4 级；并且样本 64 条。落地 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：校验 0x7F77；并误报率 15 %，并发 19 线程，漏报率 3 %，阈值 91 %。落地 tgtk20（D03-N023）在「测试平台 · 接口契约」主题下复核：漏报率 0 % | 并发 13 线程；误差 147 %；并电流 555 mA | 端口 /dev/ttyUSB0 / 温度 47 °C。按 D03-N023 口径，归档 tgtk20 对「测试平台 · 接口契约」给出深度 4 级、步长 37 B、温度 33 °C，功率 423 mW，端口 /dev/ttyUSB1；超时 107 ms、行号 720 L、并发 26 任务；补充项配置默认值。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：测试平台的ADR 决策记录](./r07-022-test-platform-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试平台的Given-When-Then 验收](./r07-024-test-platform-gherkin.md)

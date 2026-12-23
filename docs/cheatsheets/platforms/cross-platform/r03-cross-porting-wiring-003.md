@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ ATtiny · R03-003）"
-description: "ESP32 classic ↔ ATtiny 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ ATtiny）"
+description: "ESP32 classic ↔ ATtiny 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/模块接线"
   - "series/cross-porting"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ATtiny / ESP32 classic ↔ ATtiny / ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ ATtiny · R03-003）
+# 跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ ATtiny）
 
-> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 5. **I2C 逻辑分析仪抓包接线｜电平转换与保护**：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 逻辑分析仪抓包接线｜四类总线接线交叉复核**：同页还需复核 SPI：ESP32 classic：GPIO18/19（VSPI，可作 LEDC/PWM）；UART：ATtiny：ATtiny1616 PB0–PB5（PWM/串口）；CAN：ESP32 classic：GPIO4 TX / GPIO5 RX（TWAI 经 CAN 收发器）；以免同一排针/跳帽并且占用或电平冲突。
 7. **I2C 逻辑分析仪抓包接线｜典型模块接线示例**：ATtiny：WS2812 灯带（PB1 软件时序，ATtiny85）、ATtiny：低功耗唤醒按键（PCINT + Power-down）、ESP32 classic：按键（GPIO0 启动脚慎用，选 GPIO4）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **I2C 逻辑分析仪抓包接线｜驱动设定与软件配合**：ATtiny：Wire.read() 与 ATtiny：DDRB 配合设定引脚方向/开漏/上下拉/波特率/模式；ATtiny：TWINT 未清/未轮询导致总线挂起 出现时先断线量电平，再查寄存器与日志。
+8. **I2C 逻辑分析仪抓包接线｜驱动设定与软件配合**：ATtiny：Wire.read 与 ATtiny：DDRB 配合设定引脚方向/开漏/上下拉/波特率/模式；ATtiny：TWINT 未清/未轮询导致总线挂起出现时先断线量电平，再查寄存器与日志。
 9. **I2C 逻辑分析仪抓包接线｜时钟/终端/走线约束**：每次操作后查 TWSR 状态码而不是只轮询 TWINT；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
 10. **I2C 逻辑分析仪抓包接线｜多模块冲突规划**：并且运用 ESP32 classic：旋转编码器 EC11（A=GPIO18/B=GPIO19） 与 ESP32 classic：PWM 调光 LED（GPIO16，LEDC） 时列出各自占用引脚/地址/片选/总线实例；比对 ATtiny：PORTB 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 逻辑分析仪抓包接线｜测量、抓包与复用查验**：用 openocd -f board/esp32-wrover-kit-3.3v.cfg 核实设置，用示波器/逻辑分析仪看 ATtiny：I2C OLED（USI：PB0 SDA/PB2 SCL，ATtiny85） 波形；本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-003
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: I2C 逻辑分析仪抓包接线 | 适用: ESP32 classic ↔ ATtiny | SDA=GPIO21 SCL=GPIO22
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -99,7 +97,7 @@ void r03_i2c_probe(void) {
 ### ATtiny 侧片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · R03-003
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · 
  * 主题: I2C 逻辑分析仪抓包接线 | 适用: ESP32 classic ↔ ATtiny | USI/TWI 按具体型号 */
 #include <avr/io.h>
 void r03_i2c_start(void) {
@@ -113,7 +111,7 @@ void r03_i2c_start(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32 classic ↔ ATtiny 的「I2C 逻辑分析仪抓包接线」查验清单复核 ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C） 与 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0），以免把其他系列或旧版本的设定套用到本页对象。 本表为跨平台对照，涉及 ESP32 classic 与 ATtiny；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32 classic ↔ ATtiny 的「I2C 逻辑分析仪抓包接线」查验清单复核 ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C） 与 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0），以免把其他系列或旧版本的设定套用到本页对象。本表为跨平台对照，涉及 ESP32 classic 与 ATtiny；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -127,54 +125,54 @@ void r03_i2c_start(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny；迁移前先复核本表「I2C 逻辑分析仪抓包接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32 classic ↔ ATtiny）：围绕「I2C 逻辑分析仪抓包接线」在 ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C） 上搭建最小测试，记录 `avr-objdump -d firmware.elf / grep -A12 __vector_1` 的输出，并复核 `ESP32 classic：I2C_FIFO_CONF_REG` 的读回值。
-- 任务 B：以 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 作交叉查验，对照 `ATtiny：USICR` 与 `ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
-- 任务 C：构造「ESP32 classic：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 任务 B：以 ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 作交叉查验，对照 `ATtiny：USICR` 与 `ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C）` 查验波形、电平与状态标志，记录实测数据。
+- 任务 C：构造「ESP32 classic：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32` 复验，保留修改前后寄存器/日志/抓包截图。
+- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
+#  复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
 # 主题: I2C 逻辑分析仪抓包接线 | 总线: I2C | 焦点: ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C）
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0）；ATtiny：ATtiny1616 PC0–PC3（I2C/普通 IO） | ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C） / ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 复用与电平核对 | R03-003-P381 |
-| 寄存器与标志 | ATtiny：USISR / ATtiny：USIBR | 示例地址 0x52；按 ESP32 Technical Reference Manual v5.3 读回 | R03-003-R311 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T276 |
-| 错误注入与恢复 | ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） | 轮询超时 38 ms；清标志后重试并记录波形 | R03-003-E054 |
-| 复核命令与证据 | `idf.py set-target esp32` | ESP32 classic ↔ ATtiny；保留日志/抓包/寄存器读回 | R03-003-C165 |
+| 本页引脚组合 | ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0）；ATtiny：ATtiny1616 PC0–PC3（I2C/普通 IO） | ATtiny：ATtiny85：PB0 SDA(USI) / PB2 SCL(USI)（软件/USI I2C） / ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 复用与电平核对 | |
+| 寄存器与标志 | ATtiny：USISR / ATtiny：USIBR | 示例地址 0x52；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） | 轮询超时 38 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32` | ESP32 classic ↔ ATtiny；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） → ATtiny：USISR → ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） → `idf.py set-target esp32`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-cross-porting-i2c-6181；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x51 0xA7 0xE4 0x9D [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V823 |
-| V2 | `[S] 0x38 0x49 0xCE 0xFD [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V189 |
-| V3 | `[S] 0x25 0x44 0xB6 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V198 |
-| V4 | `[S] 0x34 0xED 0x0D 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V343 |
-| V5 | `[S] 0x45 0x56 0xD0 0xFA [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V914 |
-| V6 | `[S] 0x37 0x46 0x35 0x04 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V538 |
-| V7 | `[S] 0x63 0xFC 0x48 0x34 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V319 |
-| V8 | `[S] 0x62 0x0A 0xE3 0xB0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V622 |
+| V1 | `[S] 0x51 0xA7 0xE4 0x9D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x38 0x49 0xCE 0xFD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x25 0x44 0xB6 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x34 0xED 0x0D 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x45 0x56 0xD0 0xFA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x37 0x46 0x35 0x04 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x63 0xFC 0x48 0x34 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x62 0x0A 0xE3 0xB0 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x52; SPEED=200000; BITRATE=250k; SAMPLE=82; TIMEOUT_MS=38
-echo 'R03-003 i2c cross-porting 878104'
+echo ' i2c cross-porting 878104'
 ```
 
 ## 来源与口径
@@ -193,5 +191,9 @@ echo 'R03-003 i2c cross-porting 878104'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-cross-porting-wiring-004.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-wiring-003.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-wiring-004.md)
+- [上一轮同类速查表](./r02-cross-porting-wiring-003.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ ATmega328P 模块接线速查表](./r03-cross-porting-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ 经典 8051 模块接线速查表：SPI](./r03-cross-porting-wiring-004.md)

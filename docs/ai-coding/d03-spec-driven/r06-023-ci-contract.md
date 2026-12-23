@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：CI 回归门禁 的接口契约"
-description: "CI 回归门禁 · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "ci", "contract"]
+title: "规格驱动：CI 回归门禁的接口契约"
+description: "CI 回归门禁 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：CI 回归门禁 的接口契约
+# 规格驱动：CI 回归门禁的接口契约
 
-配置 ywtu12：电压 3.2 V，温度 46 °C，校验 0x9176，功率 85 mW，时钟 40 MHz，步长 24 KB。 口径 ywtu12：温度 21 °C，样本 106 条，校验 0x9176，时钟 208 MHz，阈值 61 %；主题 CI 回归门禁 · 接口契约。 记录 ywtu12：频率 329 kHz、阈值 91 %、样本 64 组、时钟 95 MHz、步长 39 B、超时 118 ms。
+配置 ywtu12：电压 3.2 V，温度 46 °C，校验 0x9176，功率 85 mW，时钟 40 MHz，步长 24 KB。口径 ywtu12：温度 21 °C，样本 106 条，校验 0x9176，时钟 208 MHz，阈值 61 %；主题 CI 回归门禁 · 接口契约。记录 ywtu12：频率 329 kHz、阈值 91 %、样本 64 组、时钟 95 MHz、步长 39 B、超时 118 ms。
 
 ## 适用范围与核验口径（yjfvdb）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 ywtu12：步长 62 B；重试 3 次；样本 85 组；校验 0x55D3；电压 3.3 V。 核对 ywtu12：总线 SPI，超时 183 ms，掩码 0x8CDB，接口 I2C，样本 21 条，重试 2 次。 核对 ywtu12：接口 UART、掩码 0x8085、样本 17 组、时钟 190 MHz、电压 3.6 V、偏移 0x8659。
+验收 ywtu12：步长 62 B；重试 3 次；样本 85 组；校验 0x55D3；电压 3.3 V。核对 ywtu12：总线 SPI，超时 183 ms，掩码 0x8CDB，接口 I2C，样本 21 条，重试 2 次。核对 ywtu12：接口 UART、掩码 0x8085、样本 17 组、时钟 190 MHz、电压 3.6 V、偏移 0x8659。
 
 ## 核心要点（8 条）（yjfvdb）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-023） |
 | `pytest -q -k ci_contract --junitxml=reports/ci-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-023） |
 
-跟踪 ywtu12：重试 2 轮，总线 CAN，时钟 131 MHz，掩码 0xF1D1。 归档 ywtu12：偏移 0x3306，电压 2.2 V，步长 16 KB，校验 0x55D3，阈值 94 %，电流 546 mA。 验收 ywtu12：校验 0x7848；频率 434 kHz；时钟 16 MHz；步长 60 KB；电流 185 mA；样本 54 份。
+跟踪 ywtu12：重试 2 轮，总线 CAN，时钟 131 MHz，掩码 0xF1D1。归档 ywtu12：偏移 0x3306，电压 2.2 V，步长 16 KB，校验 0x55D3，阈值 94 %，电流 546 mA。验收 ywtu12：校验 0x7848；频率 434 kHz；时钟 16 MHz；步长 60 KB；电流 185 mA；样本 54 份。
 
 ```yaml
 # openapi.yaml（D03-new-023）
@@ -142,27 +141,30 @@ def test_acceptance_ci_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005058 / 56 MHz / 98 ms / 3.2 V / 93% / 152 KB / R06-D03 / E0553 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005058 / 56 MHz / 98 ms / 3.2 V / 93% / 152 KB / E0553 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yjfvdb）
 
-归档 ywtu12：频率 419 kHz、电流 886 mA、功率 120 mW、总线 GPIO、偏移 0xD262、样本 117 份。 复核 ywtu12：样本 76 条，超时 132 ms，功率 84 mW，时钟 143 MHz。 归档 ywtu12：电压 2.7 V；接口 GPIO；时钟 8 MHz；频率 466 kHz；命令 pytest --collect-only -q。
+归档 ywtu12：频率 419 kHz、电流 886 mA、功率 120 mW、总线 GPIO、偏移 0xD262、样本 117 份。复核 ywtu12：样本 76 条，超时 132 ms，功率 84 mW，时钟 143 MHz。归档 ywtu12：电压 2.7 V；接口 GPIO；时钟 8 MHz；频率 466 kHz；命令 pytest --collect-only -q。
 
-口径 ywtu12：步长 8 B；掩码 0x8085；温度 90 °C；电流 827 mA。 归档 ywtu12：超时 435 ms；电流 233 mA；样本 79 条；重试 4 轮；掩码 0xE594。 口径 ywtu12：步长 42 B，重试 5 次，掩码 0x8CDB，功率 311 mW，偏移 0xD262。
+口径 ywtu12：步长 8 B；掩码 0x8085；温度 90 °C；电流 827 mA。归档 ywtu12：超时 435 ms；电流 233 mA；样本 79 条；重试 4 轮；掩码 0xE594。口径 ywtu12：步长 42 B，重试 5 次，掩码 0x8CDB，功率 311 mW，偏移 0xD262。
 
-示例 ywtu12：掩码 0x7D15；超时 394 ms；阈值 76 %；偏移 0x2DB6；电流 538 mA；样本 46 条。 配置 ywtu12：总线 I2C；频率 452 kHz；接口 UART；样本 120 份；阈值 78 %。 记录 ywtu12：偏移 0x3306；超时 202 ms；样本 89 份；阈值 66 %；功率 776 mW。 示例 ywtu12：温度 53 °C，偏移 0x2F2E，电流 623 mA，步长 46 B，超时 168 ms。 示例 ywtu12：电流 892 mA；功率 636 mW；接口 SPI；偏移 0x2DB6；校验 0xA22A；阈值 82 %。
+示例 ywtu12：掩码 0x7D15；超时 394 ms；阈值 76 %；偏移 0x2DB6；电流 538 mA；样本 46 条。配置 ywtu12：总线 I2C；频率 452 kHz；接口 UART；样本 120 份；阈值 78 %。记录 ywtu12：偏移 0x3306；超时 202 ms；样本 89 份；阈值 66 %；功率 776 mW。示例 ywtu12：温度 53 °C，偏移 0x2F2E，电流 623 mA，步长 46 B，超时 168 ms。示例 ywtu12：电流 892 mA；功率 636 mW；接口 SPI；偏移 0x2DB6；校验 0xA22A；阈值 82 %。
 
 ## 关联阅读（yjfvdb）
 
-- R06 原位补强原页：[r01-012-testing.md](r01-012-testing.md)
-- 同模块 R06 关联页（D03-new-015）：[r06-015-property-test-plan.md](r06-015-property-test-plan.md)
+- 同模块关联页（D03-new-015）：[r06-015-property-test-plan.md](r06-015-property-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yjfvdb）
 
-示例 ywtu12：电流 736 mA，重试 5 轮，掩码 0x8CDB，超时 123 ms，温度 19 °C，阈值 91 %。 归档 ywtu12：重试 3 轮；校验 0xE98D；接口 SPI；样本 25 条。 口径 ywtu12：时钟 71 MHz；电压 2.5 V；温度 59 °C；样本 41 组。 验收 ywtu12：总线 DMA、频率 781 kHz、掩码 0x8CDB、步长 41 KB、电流 763 mA、重试 7 次。 提醒 ywtu12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 接口契约」记录不符以官方最新页面为准。 核对 ywtu12：记录 D03-new-023 的主题为「CI 回归门禁 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 ywtu12：电流 736 mA，重试 5 轮，掩码 0x8CDB，超时 123 ms，温度 19 °C，阈值 91 %。归档 ywtu12：重试 3 轮；校验 0xE98D；接口 SPI；样本 25 条。口径 ywtu12：时钟 71 MHz；电压 2.5 V；温度 59 °C；样本 41 组。验收 ywtu12：总线 DMA、频率 781 kHz、掩码 0x8CDB、步长 41 KB、电流 763 mA、重试 7 次。提醒 ywtu12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 接口契约」记录不符以官方最新页面为准。核对 ywtu12：记录 D03-new-023 的主题为「CI 回归门禁 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CI 回归门禁的ADR 决策记录](./r06-022-ci-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的Given-When-Then 验收](./r06-024-ci-gherkin.md)

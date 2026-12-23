@@ -1,12 +1,10 @@
 ---
 title: "深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化）"
-description: "深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "snapshot-normalize"]
+description: "深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "snapshot-normalize"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-004-d17-crc16-modbus.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化）
 
-配置 mlyh28：功率 679 mW、掩码 0xA9C1、步长 10 B、时钟 33 MHz。 复核 mlyh28：重试 8 轮、功率 802 mW、样本 23 组、掩码 0x1745；主题 深化实测：日志快照归一化：时间戳、地址与十六进制快照测试 / 归一化。 样例 mlyh28：校验 0xA072、电压 3.4 V、时钟 60 MHz、阈值 89 %、温度 73 °C、样本 49 份。
+配置 mlyh28：功率 679 mW、掩码 0xA9C1、步长 10 B、时钟 33 MHz。复核 mlyh28：重试 8 轮、功率 802 mW、样本 23 组、掩码 0x1745；主题深化实测：日志快照归一化：时间戳、地址与十六进制快照测试 / 归一化。样例 mlyh28：校验 0xA072、电压 3.4 V、时钟 60 MHz、阈值 89 %、温度 73 °C、样本 49 份。
 
 ## 适用范围与核验口径（begaap）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 mlyh28：校验 0xA072、超时 329 ms、重试 8 轮、电压 3.0 V、时钟 73 MHz、接口 CAN。 核对 mlyh28：掩码 0xEE8D、电流 874 mA、阈值 73 %、温度 29 °C、样本 47 份、步长 49 B。 验收 mlyh28：超时 256 ms；阈值 74 %；校验 0x1865；时钟 198 MHz。
+验收 mlyh28：校验 0xA072、超时 329 ms、重试 8 轮、电压 3.0 V、时钟 73 MHz、接口 CAN。核对 mlyh28：掩码 0xEE8D、电流 874 mA、阈值 73 %、温度 29 °C、样本 47 份、步长 49 B。验收 mlyh28：超时 256 ms；阈值 74 %；校验 0x1865；时钟 198 MHz。
 
 ## 核心要点（8 条）（begaap）
 
 1. 【snapshot-normalize】进入目录 /tmp/opencode/ai_r06_cases/snapshot-normalize，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（GPIO / 44 ms / 核验日期：2026-12-17）（D17-deepen-004）
-2. 缺陷与修复：首版只替换 ISO 时间戳，0x 地址、十六进制与行尾空白残留导致快照每天漂移。 修复做法：归一化 ISO 时间、0x 十六进制地址、MAC 风格地址与行尾空白，保留可读消息主体。（DMA / 51 ms / 核验日期：2026-12-17）（D17-deepen-004）
+2. 缺陷与修复：首版只替换 ISO 时间戳，0x 地址、十六进制与行尾空白残留导致快照每天漂移。修复做法：归一化 ISO 时间、0x 十六进制地址、MAC 风格地址与行尾空白，保留可读消息主体。（DMA / 51 ms / 核验日期：2026-12-17）（D17-deepen-004）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（GPIO / 58 ms / 核验日期：2026-12-17）（D17-deepen-004）
 4. diff 统计：+5/-1 行，hunks=1，源码 7 行、测试 17 行（CAN / 65 ms / 核验日期：2026-12-17）（D17-deepen-004）
 5. 耗时（本机墙钟）：修复前 46.16 ms、修复后 49.86 ms，合计 96.02 ms，复跑结果与记录一致（ADC / 72 ms / 核验日期：2026-12-17）（D17-deepen-004）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-004） |
 | `cd /tmp/opencode/ai_r06_cases/snapshot-normalize && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-004） |
 
-配置 mlyh28：超时 282 ms，功率 691 mW，重试 5 轮，接口 CAN，掩码 0x2015。 口径 mlyh28：掩码 0xEE8D；校验 0xD9B1；频率 773 kHz；接口 DMA；电流 550 mA；功率 110 mW。 核对 mlyh28：总线 CAN；掩码 0xA9C1；重试 2 轮；电压 3.3 V。
+配置 mlyh28：超时 282 ms，功率 691 mW，重试 5 轮，接口 CAN，掩码 0x2015。口径 mlyh28：掩码 0xEE8D；校验 0xD9B1；频率 773 kHz；接口 DMA；电流 550 mA；功率 110 mW。核对 mlyh28：总线 CAN；掩码 0xA9C1；重试 2 轮；电压 3.3 V。
 
 ```bash
 #!/usr/bin/env bash
@@ -169,31 +167,35 @@ def t_combined(): assert impl.normalize("2026-12-17T00:00:00Z 0x10 AA:BB:CC:DD:E
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060B0 / 64 MHz / 186 ms / 3.3 V / 83% / 240 KB / R06-D17 / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060B0 / 64 MHz / 186 ms / 3.3 V / 83% / 240 KB / E0718 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（begaap）
 
-口径 mlyh28：时钟 188 MHz、超时 68 ms、电流 166 mA、阈值 89 %。 跟踪 mlyh28：总线 UART；电流 731 mA；掩码 0x7D2C；功率 86 mW；电压 3.3 V。 示例 mlyh28：阈值 91 %；时钟 184 MHz；重试 1 次；总线 PWM；命令 python3 test_impl.py。
+口径 mlyh28：时钟 188 MHz、超时 68 ms、电流 166 mA、阈值 89 %。跟踪 mlyh28：总线 UART；电流 731 mA；掩码 0x7D2C；功率 86 mW；电压 3.3 V。示例 mlyh28：阈值 91 %；时钟 184 MHz；重试 1 次；总线 PWM；命令 python3 test_impl.py。
 
-样例 mlyh28：频率 725 kHz，掩码 0xA9C1，电压 3.5 V，偏移 0x2820，超时 473 ms。 对照 mlyh28：温度 35 °C；接口 CAN；阈值 79 %；掩码 0x1745。 记录 mlyh28：总线 PWM，时钟 156 MHz，温度 94 °C，阈值 73 %，重试 7 轮，功率 900 mW。
+样例 mlyh28：频率 725 kHz，掩码 0xA9C1，电压 3.5 V，偏移 0x2820，超时 473 ms。对照 mlyh28：温度 35 °C；接口 CAN；阈值 79 %；掩码 0x1745。记录 mlyh28：总线 PWM，时钟 156 MHz，温度 94 °C，阈值 73 %，重试 7 轮，功率 900 mW。
 
-复核 mlyh28：接口 I2C、频率 347 kHz、时钟 40 MHz、电压 2.8 V、偏移 0x7E57、掩码 0xD9E2。 对照 mlyh28：功率 793 mW、接口 CAN、步长 11 KB、重试 6 次、温度 75 °C。 配置 mlyh28：偏移 0xB7A5，超时 300 ms，温度 59 °C，步长 36 B。 归档 mlyh28：频率 486 kHz；电压 2.2 V；偏移 0x68DF；时钟 26 MHz；接口 UART。 记录 mlyh28：阈值 85 %；电压 1.9 V；总线 DMA；重试 1 轮。
+复核 mlyh28：接口 I2C、频率 347 kHz、时钟 40 MHz、电压 2.8 V、偏移 0x7E57、掩码 0xD9E2。对照 mlyh28：功率 793 mW、接口 CAN、步长 11 KB、重试 6 次、温度 75 °C。配置 mlyh28：偏移 0xB7A5，超时 300 ms，温度 59 °C，步长 36 B。归档 mlyh28：频率 486 kHz；电压 2.2 V；偏移 0x68DF；时钟 26 MHz；接口 UART。记录 mlyh28：阈值 85 %；电压 1.9 V；总线 DMA；重试 1 轮。
 
 ## 关联阅读（begaap）
 
-- R06 基础页：[r06-004-d17-crc16-modbus.md](r06-004-d17-crc16-modbus.md)
-- 同模块 R06 关联页（D17-new-011）：[r06-011-d17-e2e-retry.md](r06-011-d17-e2e-retry.md)
+- 基础页：[r06-004-d17-crc16-modbus.md](r06-004-d17-crc16-modbus.md)
+- 同模块关联页（D17-new-011）：[r06-011-d17-e2e-retry.md](r06-011-d17-e2e-retry.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qdt45：样本 40 条，阈值 89%，超时 319 ms，校验 0x09F4，I2C 总线 127 MHz，主题 深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。 记录 qdt45：样本 84 条，阈值 89%，超时 361 ms，校验 0x0BF5，PWM 总线 82 MHz，主题 深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。 记录 qdt45：样本 24 条，阈值 64%，超时 457 ms，校验 0x069A，PWM 总线 12 MHz，主题 深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。 记录 qdt45：样本 15 条，阈值 65%，超时 165 ms，校验 0x0210，SPI 总线 132 MHz，主题 深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。 记录 qdt45：样本 52 条，阈值 62%，超时 95 ms，校验 0x078B，GPIO 总线 130 MHz，主题 深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。
+记录 qdt45：样本 40 条，阈值 89%，超时 319 ms，校验 0x09F4，I2C 总线 127 MHz，主题深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。记录 qdt45：样本 84 条，阈值 89%，超时 361 ms，校验 0x0BF5，PWM 总线 82 MHz，主题深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。记录 qdt45：样本 24 条，阈值 64%，超时 457 ms，校验 0x069A，PWM 总线 12 MHz，主题深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。记录 qdt45：样本 15 条，阈值 65%，超时 165 ms，校验 0x0210，SPI 总线 132 MHz，主题深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。记录 qdt45：样本 52 条，阈值 62%，超时 95 ms，校验 0x078B，GPIO 总线 130 MHz，主题深化实测：日志快照归一化：时间戳、地址与十六进制（快照测试 / 归一化），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（begaap）
 
-配置 mlyh28：样本 98 组，频率 145 kHz，校验 0x1865，超时 366 ms，步长 42 B。 示例 mlyh28：阈值 64 %，温度 54 °C，时钟 42 MHz，超时 558 ms，校验 0x3C78，功率 464 mW。 示例 mlyh28：频率 221 kHz；校验 0xD9B1；重试 3 次；电压 2.9 V；电流 848 mA；样本 97 条。 口径 mlyh28：校验 0xA072，步长 36 KB，电压 2.0 V，接口 ADC，频率 553 kHz，功率 766 mW。 提醒 mlyh28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：日志快照归一化：时间戳、地址与十六进制快照测试 / 归一化」记录不符以官方最新页面为准。 核对 mlyh28：记录 D17-deepen-004 的主题为「深化实测：日志快照归一化：时间戳、地址与十六进制快照测试 / 归一化」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+配置 mlyh28：样本 98 组，频率 145 kHz，校验 0x1865，超时 366 ms，步长 42 B。示例 mlyh28：阈值 64 %，温度 54 °C，时钟 42 MHz，超时 558 ms，校验 0x3C78，功率 464 mW。示例 mlyh28：频率 221 kHz；校验 0xD9B1；重试 3 次；电压 2.9 V；电流 848 mA；样本 97 条。口径 mlyh28：校验 0xA072，步长 36 KB，电压 2.0 V，接口 ADC，频率 553 kHz，功率 766 mW。提醒 mlyh28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：日志快照归一化：时间戳、地址与十六进制快照测试 / 归一化」记录不符以官方最新页面为准。核对 mlyh28：记录 D17-deepen-004 的主题为「深化实测：日志快照归一化：时间戳、地址与十六进制快照测试 / 归一化」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-003-d17-input-partition](./r06-deepen-003-d17-input-partition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-005-d17-timeout-budget](./r06-deepen-005-d17-timeout-budget.md)

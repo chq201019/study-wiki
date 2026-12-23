@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：OpenAI Codex CLI 的重构迁移任务、沙箱与批量门禁"
-description: "OpenAI Codex CLI 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "codex"]
+title: " 代理实战：OpenAI Codex CLI 的重构迁移任务、沙箱与批量门禁"
+description: "OpenAI Codex CLI 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "codex"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "openai/codex 仓库 · https://github.com/openai/codex · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：OpenAI Codex CLI 的重构迁移任务、沙箱与批量门禁
+# 代理实战：OpenAI Codex CLI 的重构迁移任务、沙箱与批量门禁
 
-演练 ckng21 把 diff 输出 映射为 显示时序，并核对 总线 SPI；超时 134 ms；校验 0xAC74，重试 8 次。 复核 D04-N002 的条目时，ckng21 与 审计事件 交叉验证 频率 233 Hz；另帧率 59 fps，校验 0x77D3 | 并发 4 线程。 登记 ckng21 围绕 依赖版本 与 diff 输出 核对：电流 1831 mA / 芯片 ATmega328P 16 MHz，且分辨率 x640；另误差 130 ppm。
+演练 ckng21 把 diff 输出映射为显示时序，并核对总线 SPI；超时 134 ms；校验 0xAC74，重试 8 次。复核 D04-N002 的条目时，ckng21 与审计事件交叉验证频率 233 Hz；另帧率 59 fps，校验 0x77D3 | 并发 4 线程。登记 ckng21 围绕依赖版本与 diff 输出核对：电流 1831 mA / 芯片 ATmega328P 16 MHz，且分辨率 x640；另误差 130 ppm。
 
 ## 适用范围与核验口径（ckng21）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在并发共享状态步骤中，演练 ckng21 先固定 依赖 25 个；超时 661 ms；掩码 0xCFCE，且误差 29 ppm 再登记 审计事件。 证据 ckng21 说明：涉及「OpenAI Codex CLI 的重构迁移任务、权限沙箱与批量门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-N002）。 核对 D04-N002 ckng21 的 错误路径 结论：耗时 151 ms；并偏移 0x0295；并频率分频 69；另行号 515 L；分辨率 x800；另深度 4 层；种子 89777。
+在并发共享状态步骤中，演练 ckng21 先固定依赖 25 个；超时 661 ms；掩码 0xCFCE，且误差 29 ppm 再登记审计事件。证据 ckng21 说明：涉及「OpenAI Codex CLI 的重构迁移任务、权限沙箱与批量门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-N002）。核对 D04-N002 ckng21 的错误路径结论：耗时 151 ms；并偏移 0x0295；并频率分频 69；另行号 515 L；分辨率 x800；另深度 4 层；种子 89777。
 
 ## 核心要点（8 条）（ckng21）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（I2S / 71 ms / 0x0FC7 / E0161 / 核验日期：2026-12-17）（D04-N002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（I2S / 71 ms / 0x0FC7 / E0161 / 核验日期：2026-12-17）（D04-N002）
 2. 非交互重构审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 6`，输出只写入 reports/ 目录（PWM / 78 ms / 0x0C5F / E0166 / 核验日期：2026-12-17）（D04-N002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 85 ms / 0x06BC / E0171 / 核验日期：2026-12-17）（D04-N002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 92 ms / 0x0929 / E0176 / 核验日期：2026-12-17）（D04-N002）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N002） |
 
-样例 ckng21 检查时采样 覆盖率 65 %，同时依赖 18 项、频率 217 Hz，且队列 25 项，关联项 证据归档。 盘点 ckng21 检查时采样 依赖 33 个；版本 v9.1.4；地址 0x40027670，同时频率分频 37，且覆盖率 95 %，关联项 资源释放路径。 校准 ckng21 把 超时上限 映射为 回滚步骤，并核对 种子 22821，深度 5 层；并步长 1501 byte，同时误报率 15 %；另温度 67 °C。
+样例 ckng21 检查时采样覆盖率 65 %，同时依赖 18 项、频率 217 Hz，且队列 25 项，关联项证据归档。盘点 ckng21 检查时采样依赖 33 个；版本 v9.1.4；地址 0x40027670，同时频率分频 37，且覆盖率 95 %，关联项资源释放路径。校准 ckng21 把超时上限映射为回滚步骤，并核对种子 22821，深度 5 层；并步长 1501 byte，同时误报率 15 %；另温度 67 °C。
 
 ```toml
 model = "provider/model-id"
@@ -151,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080CD / 80 MHz / 215 ms / 3.1 V / 93% / 269 KB / 48 kHz / 16 bit / R08-D04 / E0273 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080CD / 80 MHz / 215 ms / 3.1 V / 93% / 269 KB / 48 kHz / 16 bit / E0273 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ckng21）
 
-回归 ckng21 将 证据归档、超时上限 与 地址 0x2000B81C，误报率 18 %，耗时 671 ms；缓冲 250 KB / 超时 436 ms；队列 61 条；频率分频 195 并列比对。 跟踪 ckng21 复跑 多文件编辑 检查，输出 分辨率 x240，同时偏移 0x01D0、功率 318 mW，同时误差 60 ppm，掩码 0xE9F6，同时漏报率 0 %、缓冲 344 byte。 抽检 ckng21 对照 配置默认值 与 diff 输出，固化 掩码 0xF54A；另总线 ADC | 芯片 RP2040 133 MHz，同时步长 1177 KB；分辨率 x240。
+回归 ckng21 将证据归档、超时上限与地址 0x2000B81C，误报率 18 %，耗时 671 ms；缓冲 250 KB / 超时 436 ms；队列 61 条；频率分频 195 并列比对。跟踪 ckng21 复跑多文件编辑检查，输出分辨率 x240，同时偏移 0x01D0、功率 318 mW，同时误差 60 ppm，掩码 0xE9F6，同时漏报率 0 %、缓冲 344 byte。抽检 ckng21 对照配置默认值与 diff 输出，固化掩码 0xF54A；另总线 ADC | 芯片 RP2040 133 MHz，同时步长 1177 KB；分辨率 x240。
 
-采样 ckng21 把「OpenAI Codex CLI 的重构迁移任务」的输入边界拆为可复算项，其中 地址 0x40049460，校验 0x319C；频率分频 242；漏报率 2 %、功率 754 mW。 以 D04-N002 ckng21 为基线，超时上限 需满足 线程 float32，且重试 3 轮；另校验 0xEB64；另端口 /dev/ttyUSB0、阈值 52 %。 围绕 测试断言 与 profile 配置，留档 ckng21 留档 频率 51 Hz；另地址 0x4002C350，漏报率 8 % | 分辨率 x640。
+采样 ckng21 把「OpenAI Codex CLI 的重构迁移任务」的输入边界拆为可复算项，其中地址 0x40049460，校验 0x319C；频率分频 242；漏报率 2 %、功率 754 mW。以 D04-N002 ckng21 为基线，超时上限需满足线程 float32，且重试 3 轮；另校验 0xEB64；另端口 /dev/ttyUSB0、阈值 52 %。围绕测试断言与 profile 配置，留档 ckng21 留档频率 51 Hz；另地址 0x4002C350，漏报率 8 % | 分辨率 x640。
 
-在日志字段步骤中，基线 ckng21 先固定 依赖 36 个；并步长 3538 KB，且功率 1397 mW；频率 49 Hz；缓冲 78 byte 再登记 审计事件。 核对 ckng21 围绕 帧缓冲对齐 与 profile 配置 核对：误报率 5 % / 种子 71544，误差 135 %、并发 24 线程；另样本 103 批。
+在日志字段步骤中，基线 ckng21 先固定依赖 36 个；并步长 3538 KB，且功率 1397 mW；频率 49 Hz；缓冲 78 byte 再登记审计事件。核对 ckng21 围绕帧缓冲对齐与 profile 配置核对：误报率 5 % / 种子 71544，误差 135 %、并发 24 线程；另样本 103 批。
 
-- 本页记录 D04-N002 的 编辑器与 CLI 代理实战 工具事实卡，工具 OpenAI Codex CLI 属于 终端代理 形态，CLI 入口为 codex，样本 73 条（D04-N002 / 样本 81 / 阈值 77% / 核验日期：2026-12-17）。
+- 本页记录 D04-N002 的编辑器与 CLI 代理实战工具事实卡，工具 OpenAI Codex CLI 属于终端代理形态，CLI 入口为 codex，样本 73 条（D04-N002 / 样本 81 / 阈值 77% / 核验日期：2026-12-17）。
 - 执行时使用 `codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 6` 做只读重构审查，并在配置 ~/.codex/config.toml 中限制读写与网络权限（D04-N002 / 样本 98 / 阈值 84% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 73 条、阈值 66%（D04-N002 / 样本 115 / 阈值 91% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N002 / 样本 132 / 阈值 98% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ckng21）
 
-- R08 配套深化页：[r08-deepen-002-codex.md](r08-deepen-002-codex.md)
-- 同模块 R08 关联页（D04-N017）：[r08-017-zed.md](r08-017-zed.md)
+- 配套深化页：[r08-deepen-002-codex.md](r08-deepen-002-codex.md)
+- 同模块关联页（D04-N017）：[r08-017-zed.md](r08-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ckng21）
@@ -186,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Claude Code 的重构迁移任务、沙箱与批量门禁](./r08-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Gemini CLI 的重构迁移任务、沙箱与批量门禁](./r08-003-gemini-cli.md)

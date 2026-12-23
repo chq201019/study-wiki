@@ -1,12 +1,10 @@
 ---
-title: "深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归"
-description: "版本升级回归：围绕「MQTT/TLS项目 弱网与 Flaky 治理 清单」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "mqtt-tls", "topic/mqtt", "topic/tls"]
+title: "深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归"
+description: "版本升级回归：围绕「MQTT/TLS项目弱网与 Flaky 治理清单」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-015-mqtt-tls-weaknet-flaky.md"
 sources:
   - "OASIS MQTT 3.1.1 规范 · https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,23 +15,23 @@ sources:
   - "RFC 8446 TLS 1.3 · https://www.rfc-editor.org/rfc/rfc8446.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归
+# MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归
 
-「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-015）。 本页按 弱网与 Flaky 治理 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%（补充：见「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」）。」，核验日期 2026-12-16；算例口径 种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）。
+「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-015）。本页按弱网与 Flaky 治理组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%（补充：见「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」）。」，核验日期 2026-12-16；算例口径种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）。
 
-## 事实速查与参数表：深化：MQTT/TLS项目 弱网与…（D06-deepen-015）
+## 事实速查与参数表：深化：MQTT/TLS项目弱网与…（D06-deepen-015）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | MQTT 3.1.1/5 over TLS 联网与重连 · 记录 D06-deepen-015 |
-| 主题焦点 | 版本升级回归：围绕「MQTT/TLS项目 弱网与 Flaky 治理 清单」补边界/变异/弱网用例、稳定性复跑与证据归档 · 记录 D06-deepen-015 |
+| 主题焦点 | 版本升级回归：围绕「MQTT/TLS项目弱网与 Flaky 治理清单」补边界/变异/弱网用例、稳定性复跑与证据归档 · 记录 D06-deepen-015 |
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D06-deepen-015 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D06-deepen-015 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D06-deepen-015 |
-| 验收指标 | 弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。 · 记录 D06-deepen-015 |
+| 验收指标 | 弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。· 记录 D06-deepen-015 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D06-deepen-015 |
 
-## 协议字段与现象速查：深化：MQTT/TLS项目 弱网与…（D06-deepen-015）
+## 协议字段与现象速查：深化：MQTT/TLS项目弱网与…（D06-deepen-015）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
@@ -61,36 +59,36 @@ sources:
 - **事实 9：** MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D06-deepen-015）
 - **事实 10：** 种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）（D06-deepen-015）
 
-## 场景拆解与适用边界：深化：MQTT/TLS项目 弱网与…（D06-deepen-015）
+## 场景拆解与适用边界：深化：MQTT/TLS项目弱网与…（D06-deepen-015）
 
-页面 D06-deepen-015 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连 的 弱网与 Flaky 治理，参数按 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）（补充：见「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」）。（记录 S7522-6706/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S7522-6706/2）
+页面 D06-deepen-015 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连的弱网与 Flaky 治理，参数按明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）（补充：见「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」）。（记录 S7522-6706/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S7522-6706/2）
 
-将 用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI 列为 D06-deepen-015 的必填证据（编号 S7522-6706）。 复核 D06-deepen-015 时逐字确认：CA 证书未烧录或用错 SNI/域名（S7522-6706）。 把以下内容写入 D06-deepen-015 的复现记录：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%（S7522-6706）。
+将用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI 列为 D06-deepen-015 的必填证据（编号 S7522-6706）。复核 D06-deepen-015 时逐字确认：CA 证书未烧录或用错 SNI/域名（S7522-6706）。把以下内容写入 D06-deepen-015 的复现记录：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%（S7522-6706）。
 
-另一条可核验信息：Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包；它决定 MQTT 3.1.1/5 over TLS 联网与重连 的排错顺序与回退点（D06-deepen-015 / S7522-6706）。 在 MQTT 3.1.1/5 over TLS 联网与重连 任务里，断网恢复后 30 s 内自动重连并收到离线消息，随后用 D06-deepen-015/S7522-6706 的记录对照预期。 记录 D06-deepen-015/S7522-6706 的示例参数：90 B 帧、0xA2C2 校验、-82 dBm、4 s 退避、842/442 token（USD 0.000783）。
+另一条可核验信息：Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包；它决定 MQTT 3.1.1/5 over TLS 联网与重连的排错顺序与回退点（D06-deepen-015 / S7522-6706）。在 MQTT 3.1.1/5 over TLS 联网与重连任务里，断网恢复后 30 s 内自动重连并收到离线消息，随后用 D06-deepen-015/S7522-6706 的记录对照预期。记录 D06-deepen-015/S7522-6706 的示例参数：90 B 帧、0xA2C2 校验、-82 dBm、4 s 退避、842/442 token（USD 0.000783）。
 
-如果 OASIS MQTT 3.1.1 规范 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」）。（记录 S7522-6706/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S7522-6706/4）
+如果 OASIS MQTT 3.1.1 规范的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」）。（记录 S7522-6706/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S7522-6706/4）
 
-在 D06-deepen-015 的核查（编号 S7522-6706）中，定位不稳定来源（时序、端口、共享状态、外部服务）。 面向 MQTT 3.1.1/5 over TLS 联网与重连 的交叉验证：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。（D06-deepen-015），与 S7522-6706 对应的日志/抓包时间窗一并归档（D06-deepen-015）。 具体到 D06-deepen-015：治理顺序：去除时间/网络/顺序依赖 → 加显式等待条件（轮询事件而非 sleep）→ 固定随机种子/时钟。（D06-deepen-015）。 本页 S7522-6706 复算样例：0xA2C2（CRC16）、90 B 载荷、-82 dBm、4 s、842/442 token、USD 0.000783，记录于 D06-deepen-015。
+在 D06-deepen-015 的核查（编号 S7522-6706）中，定位不稳定来源（时序、端口、共享状态、外部服务）。面向 MQTT 3.1.1/5 over TLS 联网与重连的交叉验证：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。（D06-deepen-015），与 S7522-6706 对应的日志/抓包时间窗一并归档（D06-deepen-015）。具体到 D06-deepen-015：治理顺序：去除时间/网络/顺序依赖 → 加显式等待条件（轮询事件而非 sleep）→ 固定随机种子/时钟。（D06-deepen-015）。本页 S7522-6706 复算样例：0xA2C2（CRC16）、90 B 载荷、-82 dBm、4 s、842/442 token、USD 0.000783，记录于 D06-deepen-015。
 
-页面 D06-deepen-015 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连 的 弱网与 Flaky 治理，参数按 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）（补充：见「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」）。（记录 S7522-6706/5） 本页 S7522-6706 复算样例：0xA2C2（CRC16）、90 B 载荷、-82 dBm、4 s、842/442 token、USD 0.000783，记录于 D06-deepen-015。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」）。（记录 S7522-6706/6）
+页面 D06-deepen-015 面向需要交付结果的读者：核心是 MQTT 3.1.1/5 over TLS 联网与重连的弱网与 Flaky 治理，参数按明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 核对，种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）（补充：见「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」）。（记录 S7522-6706/5） 本页 S7522-6706 复算样例：0xA2C2（CRC16）、90 B 载荷、-82 dBm、4 s、842/442 token、USD 0.000783，记录于 D06-deepen-015。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」）。（记录 S7522-6706/6）
 
-复核 D06-deepen-015 时逐字确认：修复后连续 50 次运行 0 失败才移出隔离名单。（D06-deepen-015）（S7522-6706）。 在 MQTT 3.1.1/5 over TLS 联网与重连 任务里，Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D06-deepen-015），随后用 D06-deepen-015/S7522-6706 的记录对照预期。 把以下内容写入 D06-deepen-015 的复现记录：MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D06-deepen-015）（S7522-6706）。
+复核 D06-deepen-015 时逐字确认：修复后连续 50 次运行 0 失败才移出隔离名单。（D06-deepen-015）（S7522-6706）。在 MQTT 3.1.1/5 over TLS 联网与重连任务里，Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D06-deepen-015），随后用 D06-deepen-015/S7522-6706 的记录对照预期。把以下内容写入 D06-deepen-015 的复现记录：MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D06-deepen-015）（S7522-6706）。
 
 ## 落地步骤要点（8 条）（D06-deepen-015）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `openssl s_client -connect broker.example:8883 -servername brok…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D06-deepen-015：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 弱网与 Flaky 治理，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 OASIS MQTT 3.1.1 规范，噪声日志先裁剪并保留行号。 本页输入标识 mqtt-tls-weaknet-flaky-upgrade-regression，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）。
-3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D06-deepen-015：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `openssl s_client -connect broker.example:8883 -servername brok…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D06-deepen-015：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。 与异常路径；保留 `openssl s_client -connect broker.example:8883 -servername brok…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D06-deepen-015）：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI；次级风险：未做 SNTP 时间同步导致证书有效期检查失败。两者都应写成反例/失败注入并加入回归集。 反例记录（D06-deepen-015）：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI；次级风险 未做 SNTP 时间同步导致证书有效期检查失败。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783） 记录。 边界记录（D06-deepen-015）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D06-deepen-015）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `openssl s_client -connect broker.example:8883 -servername brok…` 的退出码/摘要，再决定是否修改配置或代码。记录 D06-deepen-015：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法弱网与 Flaky 治理，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 OASIS MQTT 3.1.1 规范，噪声日志先裁剪并保留行号。本页输入标识 mqtt-tls-weaknet-flaky-upgrade-regression，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783）。
+3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D06-deepen-015：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `openssl s_client -connect broker.example:8883 -servername brok…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D06-deepen-015：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。与异常路径；保留 `openssl s_client -connect broker.example:8883 -servername brok…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D06-deepen-015）：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI；次级风险：未做 SNTP 时间同步导致证书有效期检查失败。两者都应写成反例/失败注入并加入回归集。反例记录（D06-deepen-015）：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI；次级风险未做 SNTP 时间同步导致证书有效期检查失败。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783） 记录。边界记录（D06-deepen-015）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D06-deepen-015）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D06-deepen-015）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 弱网与 Flaky 治理 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-015）（补充：见「深化：MQTT/TLS项目 弱网与 Flaky 治理 清单——版本升级回归」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与弱网与 Flaky 治理的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-015）（补充：见「深化：MQTT/TLS项目弱网与 Flaky 治理清单——版本升级回归」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -123,11 +121,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「深化：MQTT/TLS项目 弱网与 Flaky 治理…」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
-| 检查维度 2 | 「深化：MQTT/TLS项目 弱网与 Flaky 治理…」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
-| 检查维度 3 | 「深化：MQTT/TLS项目 弱网与 Flaky 治理…」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
-| 检查维度 4 | 「深化：MQTT/TLS项目 弱网与 Flaky 治理…」核对：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动… | 是否满足「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包… | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D06-deepen-015） |
-| 检查维度 5 | 「深化：MQTT/TLS项目 弱网与 Flaky 治理…」核对：Flaky 测试首先隔离：同一提交重复运行 20 次… | 是否满足「Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包… | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D06-deepen-015） |
+| 检查维度 1 | 「深化：MQTT/TLS项目弱网与 Flaky 治理…」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
+| 检查维度 2 | 「深化：MQTT/TLS项目弱网与 Flaky 治理…」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
+| 检查维度 3 | 「深化：MQTT/TLS项目弱网与 Flaky 治理…」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
+| 检查维度 4 | 「深化：MQTT/TLS项目弱网与 Flaky 治理…」核对：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动… | 是否满足「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包… | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D06-deepen-015） |
+| 检查维度 5 | 「深化：MQTT/TLS项目弱网与 Flaky 治理…」核对：Flaky 测试首先隔离：同一提交重复运行 20 次… | 是否满足「Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包… | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D06-deepen-015） |
 
 ## 时间窗口与预算（D06-deepen-015）
 
@@ -141,11 +139,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 常见误区（D06-deepen-015）
 
-- **误区 1：** 把「用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-015）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-015）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D06-deepen-015）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D06-deepen-015）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未做 SNTP 时间同步导致证书有效期检查失败，必须保留失败输出与 diff（D06-deepen-015）。 纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D06-deepen-015）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783） 仅作口径说明，上板需仪器与环境记录（D06-deepen-015）。 纠正：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI（记录 D06-deepen-015）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-015）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-015）。
+- **误区 1：** 把「用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-015）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-015）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D06-deepen-015）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D06-deepen-015）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未做 SNTP 时间同步导致证书有效期检查失败，必须保留失败输出与 diff（D06-deepen-015）。纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D06-deepen-015）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7522 示例：帧长 90 B、CRC16=0xA2C2、RSSI -82 dBm、退避 4 s、输入约 842 token/输出约 442 token（示例单价折算 USD 0.000783） 仅作口径说明，上板需仪器与环境记录（D06-deepen-015）。纠正：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI（记录 D06-deepen-015）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-015）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D06-deepen-015）。
 
 ## 签字前检查（D06-deepen-015）
 
@@ -156,13 +154,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] QoS1 重传下业务只处理一次（D06-deepen-015）
 - [ ] 证书过期注入后明确报错不静默降级（D06-deepen-015）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D06-deepen-015）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D06-deepen-015）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D06-deepen-015）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-015）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-015）
 
 ## 关联阅读（D06-deepen-015）
 
-- R05 基础页：[r05-015-mqtt-tls-weaknet-flaky.md](r05-015-mqtt-tls-weaknet-flaky.md)
+- 基础页：[r05-015-mqtt-tls-weaknet-flaky.md](r05-015-mqtt-tls-weaknet-flaky.md)
 - 同模块关联：[r05-deepen-023-ota-update-property-mutation-mcp-perm.md](r05-deepen-023-ota-update-property-mutation-mcp-perm.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -171,7 +169,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与访问日期（D06-deepen-015）
 
-以下来源用于「深化：MQTT/TLS项目 弱网与 Flaky 治理…」R05 口径核对（记录 D06-deepen-015），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：MQTT/TLS项目弱网与 Flaky 治理…」 口径核对（记录 D06-deepen-015），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-015）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-015）
@@ -179,3 +177,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-015）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-015）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-015）
+
+---
+
+**上一篇**：[从用例到证据：MQTT/TLS 集成测试与抓包回放——审计证据、合规与许可](./r05-deepen-014-mqtt-tls-integration-replay-audit-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[LwIP/TCP 协议栈与 Socket 排错边界值与等价类测试：测试设计——跨](./r05-deepen-016-lwip-tcp-boundary-equivalence-cross-tool.md)

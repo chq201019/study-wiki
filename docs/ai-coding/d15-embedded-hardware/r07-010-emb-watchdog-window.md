@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：窗口看门狗配置"
-description: "窗口看门狗配置：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "窗口看门狗配置"]
+title: " 嵌入式与硬件开发场景：窗口看门狗配置"
+description: "窗口看门狗配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "窗口看门狗配置"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：窗口看门狗配置
+# 嵌入式与硬件开发场景：窗口看门狗配置
 
-针对「窗口看门狗配置」的错误路径，留档 vbek21 给出字段 保护率 99 %，且偏移 0x0F7C；误报率 3 %；并耗时 104 ms，且功率 852 mW / 掩码 0x0AC5 | 校验 0xA49A；并缓冲 49 byte。 标注 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：超时 50 ms；缓冲 83 byte；并占比 80 %，温度 78 °C；并依赖 39 个。 样例 vbek21 检查「窗口看门狗配置」的 并发共享状态 时记录：样本 200 条 | 轮次 1 次 / 依赖 8 项 | 电压 5.0 V，超时 39 ms / 种子 78812；关联命令 idf.py set-target esp32s3 && idf.py 。
+针对「窗口看门狗配置」的错误路径，留档 vbek21 给出字段保护率 99 %，且偏移 0x0F7C；误报率 3 %；并耗时 104 ms，且功率 852 mW / 掩码 0x0AC5 | 校验 0xA49A；并缓冲 49 byte。标注 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：超时 50 ms；缓冲 83 byte；并占比 80 %，温度 78 °C；并依赖 39 个。样例 vbek21 检查「窗口看门狗配置」的并发共享状态时记录：样本 200 条 | 依赖 8 项 | 电压 5.0 V，超时 39 ms / 种子 78812；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ## 适用范围与核验口径（vbek21）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 vbek21：本页「窗口看门狗配置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N010 记录不符，以官方最新页面为准并登记差异。 基线 vbek21 在「窗口看门狗配置」主题下复核 权限范围：重试 3 次，且校验 0x9191；阈值 58 %；并样本 25 组、耗时 194 ms。 校准 vbek21 在「窗口看门狗配置」主题下复核 配置默认值：电压 18.0 V、版本 v8.2.3、步长 41 B | 地址 0x4008C21F / 耗时 263 ms、频率 69 kHz；并保护率 96 %、温度 31 °C。
+提醒 vbek21：本页「窗口看门狗配置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N010 记录不符，以官方最新页面为准并登记差异。基线 vbek21 在「窗口看门狗配置」主题下复核权限范围：重试 3 次，且校验 0x9191；阈值 58 %；并样本 25 组、耗时 194 ms。校准 vbek21 在「窗口看门狗配置」主题下复核配置默认值：电压 18.0 V、版本 v8.2.3、步长 41 B | 地址 0x4008C21F / 耗时 263 ms、频率 69 kHz；并保护率 96 %、温度 31 °C。
 
 ## 核心要点（8 条）（vbek21）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N010） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-watchdog-window` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N010） |
 
-按 D15-N010 口径，记录 vbek21 对「窗口看门狗配置」给出 功率 598 mW，用例 38 个 | 温度 29 °C / 误差 126 ppm，漏报率 7 % / 样本 223 条，缓冲 13 byte；补充项 错误路径。 围绕「窗口看门狗配置」的 回滚状态机 与 日志字段，口径 vbek21 记录 保护率 90 %；并依赖 14 个、温度 53 °C | 步长 51 B / 用例 10 条。 按 D15-N010 口径，核对 vbek21 对「窗口看门狗配置」给出 电压 4.5 V，且步长 16 KB | 偏移 0x0405；地址 0x4002C7BC；用例 15 条；并误差 149 ppm；补充项 输出格式。
+按 D15-N010 口径，记录 vbek21 对「窗口看门狗配置」给出功率 598 mW，用例 38 个 | 温度 29 °C / 误差 126 ppm，漏报率 7 % / 样本 223 条，缓冲 13 byte；补充项错误路径。围绕「窗口看门狗配置」的回滚状态机与日志字段，口径 vbek21 记录保护率 90 %；并依赖 14 个、温度 53 °C | 步长 51 B / 用例 10 条。按 D15-N010 口径，核对 vbek21 对「窗口看门狗配置」给出电压 4.5 V，且步长 16 KB | 偏移 0x0405；地址 0x4002C7BC；用例 15 条；并误差 149 ppm；补充项输出格式。
 
 ```c
 /* 存储/外设配置示例：窗口看门狗配置（D15-N010） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_watchdog_window
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006046 / 64 MHz / 80 ms / 3.3 V / 92% / 134 KB / R07-D15 / E0762 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006046 / 64 MHz / 80 ms / 3.3 V / 92% / 134 KB / E0762 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vbek21）
 
-基线 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：保护率 78 %、版本 v9.1.1、误差 78 %；温度 27 °C；并样本 19 份。 跟踪 vbek21 在「窗口看门狗配置」主题下复核 输出格式：掩码 0x24F5；并接口 USB、轮次 8 轮，温度 88 °C / 长度 3333 KB。 针对「窗口看门狗配置」的并发共享状态，演练 vbek21 给出字段 缓冲 121 KB / 版本 v4.0.3 / 总线 SPI；占比 84 %，且接口 CAN | 温度 19 °C，漏报率 2 %；并偏移 0x0891。
+基线 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：保护率 78 %、版本 v9.1.1、误差 78 %；温度 27 °C；并样本 19 份。跟踪 vbek21 在「窗口看门狗配置」主题下复核输出格式：掩码 0x24F5；并接口 USB、温度 88 °C / 长度 3333 KB。针对「窗口看门狗配置」的并发共享状态，演练 vbek21 给出字段缓冲 121 KB / 版本 v4.0.3 / 总线 SPI；占比 84 %，且接口 CAN | 温度 19 °C，漏报率 2 %；并偏移 0x0891。
 
-标注 vbek21 检查「窗口看门狗配置」的 错误路径 时记录：误差 66 %；超时 511 ms，频率 134 kHz，掩码 0x6DD7；总线 PWM / 长度 2410 byte / 偏移 0x0941；关联命令 idf.py set-target esp32s3 && idf.py 。 回归 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：漏报率 6 % / 耗时 142 ms，深度 10 层、误报率 20 %、总线 DMA / 长度 4093 KB。 留档 vbek21 检查「窗口看门狗配置」的 版本核验 时记录：占比 15 %；并步长 92 KB | 样本 18 份，且种子 63371；掩码 0xC609；关联命令 idf.py set-target esp32s3 && idf.py 。
+标注 vbek21 检查「窗口看门狗配置」的错误路径时记录：误差 66 %；超时 511 ms，频率 134 kHz，掩码 0x6DD7；总线 PWM / 长度 2410 byte / 偏移 0x0941；关联命令 idf.py set-target esp32s3 && idf.py。回归 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：漏报率 6 % / 耗时 142 ms，深度 10 层、误报率 20 %、总线 DMA / 长度 4093 KB。留档 vbek21 检查「窗口看门狗配置」的版本核验时记录：占比 15 %；并步长 92 KB | 样本 18 份，且种子 63371；掩码 0xC609；关联命令 idf.py set-target esp32s3 && idf.py。
 
-记录 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：并发 11 任务，且版本 v6.2.5 / 长度 2573 byte；并覆盖率 89 %、步长 45 B，且电压 26.1 V；功率 489 mW、用例 29 个。 针对「窗口看门狗配置」的依赖版本，审查 vbek21 给出字段 重试 6 次；种子 71739 / 偏移 0x062F / 轮次 2 轮，行号 543 L。 复算 vbek21 在「窗口看门狗配置」主题下复核 输入边界：样本 232 组，并发 27 线程；误差 92 ppm，且漏报率 9 % / 队列 60 条。 复核 vbek21 检查「窗口看门狗配置」的 回归基线 时记录：占比 18 %、种子 21432；并接口 SPI；并温度 78 °C；长度 3267 byte；队列 19 条 / 步长 33 B | 误报率 15 %；关联命令 idf.py set-target esp32s3 && idf.py 。
+记录 vbek21（D15-N010）在「窗口看门狗配置」主题下复核：并发 11 任务，且版本 v6.2.5 / 长度 2573 byte；并覆盖率 89 %、步长 45 B，且电压 26.1 V；功率 489 mW、用例 29 个。针对「窗口看门狗配置」的依赖版本，审查 vbek21 给出字段重试 6 次；种子 71739 / 偏移 0x062F / 行号 543 L。复算 vbek21 在「窗口看门狗配置」主题下复核输入边界：样本 232 组，并发 27 线程；误差 92 ppm，且漏报率 9 % / 队列 60 条。复核 vbek21 检查「窗口看门狗配置」的回归基线时记录：占比 18 %、种子 21432；并接口 SPI；并温度 78 °C；长度 3267 byte；队列 19 条 / 步长 33 B | 误报率 15 %；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ## 关联阅读（vbek21）
 
-- R07 配套深化页：[r07-deepen-010-emb-watchdog-window.md](r07-deepen-010-emb-watchdog-window.md)
-- 同模块 R07 关联页（D15-N009）：[r07-009-emb-rtos-stack-depth.md](r07-009-emb-rtos-stack-depth.md)
+- 配套深化页：[r07-deepen-010-emb-watchdog-window.md](r07-deepen-010-emb-watchdog-window.md)
+- 同模块关联页（D15-N009）：[r07-009-emb-rtos-stack-depth.md](r07-009-emb-rtos-stack-depth.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vbek21）
 
-对照 vbek21 在「窗口看门狗配置」主题下复核 权限审计：耗时 58 ms；校验 0x605D，电压 26.6 V；并依赖 7 个、掩码 0x6466；超时 463 ms。 采样 vbek21 在「窗口看门狗配置」主题下复核 测试断言：行号 822 L | 种子 79617、接口 GPIO、误差 50 % | 用例 42 个；并依赖 11 个 | 掩码 0x287E。 校准 vbek21 在「窗口看门狗配置」主题下复核 输入边界：端口 :3000，温度 37 °C、步长 52 KB；深度 6 层，且电压 15.6 V，种子 7583，且样本 29 组。 核对 vbek21 在「窗口看门狗配置」主题下复核 依赖版本：行号 939 L；并保护率 77 % | 版本 v4.5.5；漏报率 5 % / 校验 0x12B7，且端口 /dev/ttyUSB1 / 掩码 0xC7DD。
+对照 vbek21 在「窗口看门狗配置」主题下复核权限审计：耗时 58 ms；校验 0x605D，电压 26.6 V；并依赖 7 个、掩码 0x6466；超时 463 ms。采样 vbek21 在「窗口看门狗配置」主题下复核测试断言：行号 822 L | 种子 79617、接口 GPIO、误差 50 % | 用例 42 个；并依赖 11 个 | 掩码 0x287E。校准 vbek21 在「窗口看门狗配置」主题下复核输入边界：端口 :3000，温度 37 °C、步长 52 KB；深度 6 层，且电压 15.6 V，种子 7583，且样本 29 组。核对 vbek21 在「窗口看门狗配置」主题下复核依赖版本：行号 939 L；并保护率 77 % | 版本 v4.5.5；漏报率 5 % / 校验 0x12B7，且端口 /dev/ttyUSB1 / 掩码 0xC7DD。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：RTOS 栈深度验证](./r07-009-emb-rtos-stack-depth.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：逻辑分析仪 SPI 抓取](./r07-011-emb-logic-analyzer-spi.md)

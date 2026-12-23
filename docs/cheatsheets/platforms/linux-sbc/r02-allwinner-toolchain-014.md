@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：串口监视与日志过滤（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） · R02-014）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：串口监视与日志过滤；适用 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：串口监视与日志过滤（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：串口监视与日志过滤；适用 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/allwinner"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：串口监视与日志过滤（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） · R02-014）
+# 全志 H3/H6/A64/D1 工具链命令速查表：串口监视与日志过滤（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-014
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **串口监视与日志过滤 / 日志、串口与错误定位**：gpioinfo；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · 串口监视与日志过滤**：记录与复现时保留 gpiomon -c gpiochip0 6 的校验/回读选项；pinctrl 设定冲突导致引脚无输出（DT 中同一引脚功能重复） 高发于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（串口监视与日志过滤）**：AXP PMIC 管理电源与 RTC 唤醒（H3/H6/A64 板）；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 gpioinfo 或外接电流表复验各模式电流与唤醒周期。
-11. **串口监视与日志过滤｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **串口监视与日志过滤 / 来源与核验**：核验日期 2026-12-16；依据 xfel / sunxi-fel 工具与 Linux 6.6 文档 与 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **串口监视与日志过滤｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **串口监视与日志过滤 / 来源与核验**：核验日期 2026-12-16；依据 xfel / sunxi-fel 工具与 Linux 6.6 文档与 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（串口监视与日志过滤） | `xfel version（D1 HID/FEL 工具）` | Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | R02-014 焦点: ls /sys/class/pwm/；接线按板级原理图 |
-| 构建/编译（串口监视与日志过滤） | `gpiodetect` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | R02-014 焦点: ls /sys/class/pwm/；接线按板级原理图 |
-| 烧录/下载（串口监视与日志过滤） | `gpioinfo` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | R02-014 焦点: ls /sys/class/pwm/；接线按板级原理图 |
-| 调试/寄存器查看（串口监视与日志过滤） | `gpioget -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | R02-014 焦点: ls /sys/class/pwm/；接线按板级原理图 |
-| 日志/产物核验（串口监视与日志过滤） | `gpioset -c gpiochip0 6=1` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-014 焦点: ls /sys/class/pwm/；接线按板级原理图 |
+| 版本/环境排查（串口监视与日志过滤） | `xfel version（D1 HID/FEL 工具）` | Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | 焦点: ls /sys/class/pwm/；接线按板级原理图 |
+| 构建/编译（串口监视与日志过滤） | `gpiodetect` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | 焦点: ls /sys/class/pwm/；接线按板级原理图 |
+| 烧录/下载（串口监视与日志过滤） | `gpioinfo` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | 焦点: ls /sys/class/pwm/；接线按板级原理图 |
+| 调试/寄存器查看（串口监视与日志过滤） | `gpioget -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | 焦点: ls /sys/class/pwm/；接线按板级原理图 |
+| 日志/产物核验（串口监视与日志过滤） | `gpioset -c gpiochip0 6=1` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: ls /sys/class/pwm/；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · 工具链命令 · 串口监视与日志过滤（R02-014）
+# 全志 H3/H6/A64/D1 · 工具链命令 · 串口监视与日志过滤（）
 # 适用: Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） | SDK: Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | 核验: 2026-12-16
 xfel version（D1 HID/FEL 工具）
 gpiodetect
@@ -74,7 +72,7 @@ gpioget -c gpiochip0 6
 
 ## 使用与核验建议
 
-阅读本页后可直接按 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） 的「串口监视与日志过滤」复核清单查验 ls /sys/class/pwm/ 与 cat /sys/class/thermal/thermal_zone0/temp，以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock） 的「串口监视与日志过滤」复核清单查验 ls /sys/class/pwm/ 与 cat /sys/class/thermal/thermal_zone0/temp，以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ gpioget -c gpiochip0 6
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「串口监视与日志过滤」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-014）
+## 实作任务单
 
 - 任务 A（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock））：围绕「串口监视与日志过滤」在 ls /sys/class/pwm/ 上搭建最小复验，记录 `echo 0 > /sys/class/pwm/pwmchip0/export` 的输出，并复核 `pinctrl-sunxi 设备树（allwinner,pins / function / bias）` 的读回值。
-- 任务 B：以 cat /sys/class/thermal/thermal_zone0/temp 作交叉查验，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `TWI/SPI/UART 中断` 查验周期、触发沿与标志清除，记录 R02-014 实测波形。
+- 任务 B：以 cat /sys/class/thermal/thermal_zone0/temp 作交叉查验，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `TWI/SPI/UART 中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「watchdog 重启（未喂狗或默认启用）」边界场景，按本页定位步骤排查并用 `dmesg / grep -i sunxi` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-014｜核验人/日期：______。
+- 验收记录：型号 Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-014 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）
 # 主题: 串口监视与日志过滤 | 焦点: ls /sys/class/pwm/
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
 gpioset -c gpiochip0 6=1
-echo 'verify R02-014 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-014 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-allwinner-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-toolchain-001.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：配置菜单与宏开关（Allwinner A64（](./r02-allwinner-toolchain-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 模块接线速查表：光敏/LDR 与 ADC 分压（Allwinne](./r02-allwinner-wiring-001.md)

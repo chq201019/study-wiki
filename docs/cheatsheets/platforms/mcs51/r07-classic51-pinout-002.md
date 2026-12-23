@@ -1,6 +1,6 @@
 ---
-title: "经典 8051 引脚映射速查表：AT24C 外置 EEPROM 页写（AT89C51 · R07-002）"
-description: "经典 8051 引脚映射速查表：AT24C 外置 EEPROM 页写；适用 AT89C51 与 SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "经典 8051 引脚映射速查表：AT24C 外置 EEPROM 页写（AT89C51）"
+description: "经典 8051 引脚映射速查表：AT24C 外置 EEPROM 页写；适用 AT89C51 与 SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
@@ -8,7 +8,6 @@ tags:
   - "series/classic51"
   - "topic/eeprom"
   - "eeprom"
-  - "round/r07"
   - "flash"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
 series: "classic51"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "经典 8051 / AT89C51 / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -28,51 +26,51 @@ sources:
   - "minipro / uCsim（s51）命令文档（2026-12 核验）"
 ---
 
-# 经典 8051 引脚映射速查表：AT24C 外置 EEPROM 页写（AT89C51 · R07-002）
+# 经典 8051 引脚映射速查表：AT24C 外置 EEPROM 页写（AT89C51）
 
-> **适用型号/版本**：经典 8051（代表：AT89C51）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-002 ｜ **本页**：R07-002-classic51-pinout-eeprom
+> **适用型号/版本**：经典 8051（代表：AT89C51）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：AT89C51（本页 R07-002-classic51-pinout-eeprom）
-- 芯片/内核：12T 8051 8-bit（每机器周期 12 个振荡周期）（本页 R07-002-classic51-pinout-eeprom）
-- 存储与 SDK：4 KB Flash（AT89S51）或 8 KB（AT89S52）；128 B RAM（8051）/256 B（8052）；无内部 EEPROM（AT89 系列）；SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）（本页 R07-002-classic51-pinout-eeprom）
-- 文档版本：Atmel/Microchip AT89S51/AT89C51 Datasheet / Intel MCS-51 Family User's Manual（本页 R07-002-classic51-pinout-eeprom）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：AT24C 外置 EEPROM 页写（本页 R07-002-classic51-pinout-eeprom）
-- 能力口径：无片内 EEPROM；外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash（本页 R07-002-classic51-pinout-eeprom）
-- 表型/平台组：引脚映射（mcs51 / classic51）（本页 R07-002-classic51-pinout-eeprom）
-- 核验日期：2026-12-17（本页 R07-002-classic51-pinout-eeprom）
-- 本页编号：R07-002-classic51-pinout-eeprom
+- 适用型号：AT89C51（本页）
+- 芯片/内核：12T 8051 8-bit（每机器周期 12 个振荡周期）（本页）
+- 存储与 SDK：4 KB Flash（AT89S51）或 8 KB（AT89S52）；128 B RAM（8051）/256 B（8052）；无内部 EEPROM（AT89 系列）；SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）（本页）
+- 文档版本：Atmel/Microchip AT89S51/AT89C51 Datasheet / Intel MCS-51 Family User's Manual（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 EEPROM/NVS 配置存储：AT24C 外置 EEPROM 页写（本页）
+- 能力口径：无片内 EEPROM；外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash（本页）
+- 表型/平台组：引脚映射（mcs51 / classic51）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「AT24C 外置 EEPROM 页写」，本表聚焦 经典 8051 的 EEPROM/NVS 设定存储：EEPROM/设定存储：无片内 EEPROM；外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash；适用 AT89C51 与 SDCC 4.4.0（本表 R07-002-classic51-pinout-eeprom）。
-2. 经典 8051（AT89C51）存储画像：编程/擦除：按字节/页编程（并行或 ISP 下载器）；并且覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇 R07-002-classic51-pinout-eeprom）。
-3. Flash 要点：编程器整片擦除秒级（按下载器）；片内 Flash：4–8 KB Flash（AT89S51 4 KB / AT89S52 8 KB）；擦写前核实解锁/写保护与页扇区对齐，关注 EA 未接高电平导致取指错误（本表 R07-002-classic51-pinout-eeprom）。
-4. EEPROM/设定区要点：EEPROM/设定存储：无片内 EEPROM；外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash；比对写周期、地址与双备份 CRC，防止 P2 口上电默认高电平导致 I2C 从机忙（本表 R07-002-classic51-pinout-eeprom） 复现向量：偏移 0x0C9000，长度 0x2000，标签 82435A。（本页 R07-002-classic51-pinout-eeprom）。
-5. OTA/升级要点：ISP/IAP 升级：无片内 Bootloader（可自定义 1–2 KB 引导区）；通过串口/编程器 ISP 升级，或外置 SPI Flash 存固件镜像 + 引导加载；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-002-classic51-pinout-eeprom）。
-6. 分区表/布局要点：存储布局：程序从 0x0000 起，中断向量位于 0x0003–0x0033；内部 RAM 0x00–0x7F/0x80–0xFF（按型号）；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本篇 R07-002-classic51-pinout-eeprom）。
-7. 文件系统要点：文件系统：无文件系统；外置 AT24C/SPI Flash 存定长设置块与 CRC；重点测试挂载、fsync+rename 原子替换与掉电恢复（本表 R07-002-classic51-pinout-eeprom） 复现向量：校验 CRC16 0x0C83，模式字 0xEC70A717。（本页 R07-002-classic51-pinout-eeprom）。
-8. 寄存器/控制器焦点：SBUF/SCON（串口 ISP 或日志） 与 DPTR（外部数据访问）；配合 AT24C 页写（64 B 页） 完成初始化与读回校验（本表 R07-002-classic51-pinout-eeprom） 复现向量：配置地址 0x196E，重试 2 次。（本页 R07-002-classic51-pinout-eeprom）。
-9. 命令/API 入口：`AT24C 页写（64 B 页）` 配合 `packihx app.ihx > app.hex`；记下 SDK 版本、参数与返回状态，便于复现「AT24C 外置 EEPROM 页写」（本表 R07-002-classic51-pinout-eeprom）。
-10. 错误码与边界：P2 口上电默认高电平导致 I2C 从机忙、未加 4.7k 上拉导致波形上升沿过缓；优先查验 P2 口位操作（SDA/SCL 软件时序） 与供电/接线，再按日志定位（本篇 R07-002-classic51-pinout-eeprom） 复现向量：超时 1553 ms，块大小 2048 B，标签 82435A。（本页 R07-002-classic51-pinout-eeprom）。
-11. 接线/引脚约束：RESET（高电平复位，10uF+10k）；模块示例 microSD 卡座（SPI 模式，3.3V 电平转换）；注意 3.3V/5V 电平、上拉与共地（本篇 R07-002-classic51-pinout-eeprom）。
-12. 验收：在 AT89C51 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 Atmel/Microchip AT89S51/AT89C51 Datasheet 版本、校验和与串口/逻辑分析仪证据（本篇 R07-002-classic51-pinout-eeprom）。
+1. 围绕「AT24C 外置 EEPROM 页写」，本表聚焦经典 8051 的 EEPROM/NVS 设定存储：EEPROM/设定存储：无片内 EEPROM；外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash；适用 AT89C51 与 SDCC 4.4.0（本表）。
+2. 经典 8051（AT89C51）存储画像：编程/擦除：按字节/页编程（并行或 ISP 下载器）；并且覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇）。
+3. Flash 要点：编程器整片擦除秒级（按下载器）；片内 Flash：4–8 KB Flash（AT89S51 4 KB / AT89S52 8 KB）；擦写前核实解锁/写保护与页扇区对齐，关注 EA 未接高电平导致取指错误（本表）。
+4. EEPROM/设定区要点：EEPROM/设定存储：无片内 EEPROM；外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash；比对写周期、地址与双备份 CRC，防止 P2 口上电默认高电平导致 I2C 从机忙（本表） 复现向量：偏移 0x0C9000，长度 0x2000，标签 82435A。（本页）。
+5. OTA/升级要点：ISP/IAP 升级：无片内 Bootloader（可自定义 1–2 KB 引导区）；通过串口/编程器 ISP 升级，或外置 SPI Flash 存固件镜像 + 引导加载；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：存储布局：程序从 0x0000 起，中断向量位于 0x0003–0x0033；内部 RAM 0x00–0x7F/0x80–0xFF（按型号）；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本篇）。
+7. 文件系统要点：文件系统：无文件系统；外置 AT24C/SPI Flash 存定长设置块与 CRC；重点测试挂载、fsync+rename 原子替换与掉电恢复（本表） 复现向量：校验 CRC16 0x0C83，模式字 0xEC70A717。（本页）。
+8. 寄存器/控制器焦点：SBUF/SCON（串口 ISP 或日志） 与 DPTR（外部数据访问）；配合 AT24C 页写（64 B 页） 完成初始化与读回校验（本表） 复现向量：配置地址 0x196E，重试 2 次。（本页）。
+9. 命令/API 入口：`AT24C 页写（64 B 页）` 配合 `packihx app.ihx > app.hex`；记下 SDK 版本、参数与返回状态，便于复现「AT24C 外置 EEPROM 页写」（本表）。
+10. 错误码与边界：P2 口上电默认高电平导致 I2C 从机忙、未加 4.7k 上拉导致波形上升沿过缓；优先查验 P2 口位操作（SDA/SCL 软件时序） 与供电/接线，再按日志定位（本篇） 复现向量：超时 1553 ms，块大小 2048 B，标签 82435A。（本页）。
+11. 接线/引脚约束：RESET（高电平复位，10uF+10k）；模块示例 microSD 卡座（SPI 模式，3.3V 电平转换）；注意 3.3V/5V 电平、上拉与共地（本篇）。
+12. 验收：在 AT89C51 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，留存 Atmel/Microchip AT89S51/AT89C51 Datasheet 版本、校验和与串口/逻辑分析仪证据（本篇）。
 
 ## 对照表
 
 | 存储接口/信号 | 引脚/焊盘与复用（本页焦点） | 电平/上拉/供电约束 | 核对与易错提示 |
 | --- | --- | --- | --- |
 | Flash 片选/时钟/数据引脚（AT24C 外置 EEPROM 页写） | RESET（高电平复位，10uF+10k） | 3.3V/5V 电平核对、CS 10k 上拉、共地 | 按 Atmel/Microchip AT89S51/AT89C51 Datasheet 与 AT89C51 核对；排查 EA 未接高电平导致取指错误 |
-| Flash 读写控制器与状态引脚 | ISP/并行编程器控制（按型号） | 校验和/CRC16 校验 | 焦点 VCC/GND（5V）；错误 程序超出 8 KB 空间 |
+| Flash 读写控制器与状态引脚 | ISP/并行编程器控制（按型号） | 校验和/CRC16 校验 | 焦点 VCC/GND（5V）；错误程序超出 8 KB 空间 |
 | EEPROM/I2C 配置引脚 | SBUF/SCON（串口 ISP 或日志） | AT24C 页写（64 B 页） | 排查 P2 口上电默认高电平导致 I2C 从机忙；上拉 4.7k |
-| OTA/BOOT/升级触发引脚 | ISP 下载触发（冷启动/上电握手） | s51 app.hex（uCsim 仿真） | 检查 升级后未校验 CRC 直接跳转 |
-| 分区表/地址与调试保留引脚 | 外部数据空间 64 KB（MOVX/DPTR） | IAP 地址计算（扇区对齐） | 页 R07-002-classic51-pinout-eeprom；IAP 扇区未按手册对齐 |
+| OTA/BOOT/升级触发引脚 | ISP 下载触发（冷启动/上电握手） | s51 app.hex（uCsim 仿真） | 检查升级后未校验 CRC 直接跳转 |
+| 分区表/地址与调试保留引脚 | 外部数据空间 64 KB（MOVX/DPTR） | IAP 地址计算（扇区对齐） | 页；IAP 扇区未按手册对齐 |
 
 ## 命令 / 代码片段
 
 ```c
-/* R07-002-classic51-pinout-eeprom | AT24C 外置 EEPROM 页写 */
+/*  | AT24C 外置 EEPROM 页写 */
 #include <mcs51/8051.h>
 void r07_cfg_step(void) {
   P2_0 = 0;
@@ -84,45 +82,45 @@ void r07_cfg_step(void) {
 ```
 
 ```bash
-# R07-002 | 经典 8051 | eeprom | AT24C 外置 EEPROM 页写
+#  | 经典 8051 | eeprom | AT24C 外置 EEPROM 页写
 packihx app.ihx > app.hex
 s51 app.hex（uCsim 仿真）
-echo "R07-002 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-围绕 经典 8051 的「AT24C 外置 EEPROM 页写」，优先在实板或仿真中复验 VCC/GND（5V），再对照 P2 口上电默认高电平导致 I2C 从机忙 与下方表格完成 Flash、EEPROM、OTA、分区表与文件系统复核（本表 R07-002-classic51-pinout-eeprom）。 迁移到同系列相邻型号或其他平台前，优先复核 经典 8051 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-002 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R07-002-classic51-pinout-eeprom）。
+围绕经典 8051 的「AT24C 外置 EEPROM 页写」，优先在实板或仿真中复验 VCC/GND（5V），再对照 P2 口上电默认高电平导致 I2C 从机忙与下方表格完成 Flash、EEPROM、OTA、分区表与文件系统复核（本表）。迁移到同系列相邻型号或其他平台前，优先复核经典 8051 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例复验；推荐优先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- P2 口上电默认高电平导致 I2C 从机忙（本篇 R07-002-classic51-pinout-eeprom 观察项）
-- 未加 4.7k 上拉导致波形上升沿过缓（本表 R07-002-classic51-pinout-eeprom 观察项）
-- AT24C 无 ACK（地址/上拉/时序错误）（本篇 R07-002-classic51-pinout-eeprom 观察项）
-- 设定边界：VCC/GND（5V） 与 P2 口上电默认高电平导致 I2C 从机忙 不可直接照搬其他型号/版本的分区表、页扇区大小、擦除时间或 OTA 槽位，需按 Atmel/Microchip AT89S51/AT89C51 Datasheet 对照复位值与保留位（本篇 R07-002-classic51-pinout-eeprom）
-- 版本边界：R07-002-classic51-pinout-eeprom 以 SDCC 4.4.0 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表 R07-002-classic51-pinout-eeprom）
+- P2 口上电默认高电平导致 I2C 从机忙（本篇观察项）
+- 未加 4.7k 上拉导致波形上升沿过缓（本表观察项）
+- AT24C 无 ACK（地址/上拉/时序错误）（本篇观察项）
+- 设定边界：VCC/GND（5V） 与 P2 口上电默认高电平导致 I2C 从机忙不可直接照搬其他型号/版本的分区表、页扇区大小、擦除时间或 OTA 槽位，需按 Atmel/Microchip AT89S51/AT89C51 Datasheet 对照复位值与保留位（本篇）
+- 版本边界：以 SDCC 4.4.0 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 经典 8051 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-002-classic51-pinout-eeprom 迁移前先核对「AT24C 外置 EEPROM 页写」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 VCC/GND（5V） 与 P2 口上电默认高电平导致 I2C 从机忙），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对经典 8051 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「AT24C 外置 EEPROM 页写」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 VCC/GND（5V） 与 P2 口上电默认高电平导致 I2C 从机忙），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-002）
+## 存储实作任务单
 
-- 任务 A（AT89C51）：围绕「AT24C 外置 EEPROM 页写」在 VCC/GND（5V） 上搭建最小复验，留存 `s51 app.hex（uCsim 仿真）` 的输出，并回读 `DPTR（外部数据访问）`（R07-002-classic51-pinout-eeprom）。
-- 任务 B：以 P2 口上电默认高电平导致 I2C 从机忙 作交叉排查，对照 `P2 口位操作（SDA/SCL 软件时序）` 与 `P3.0(RXD)/P3.1(TXD)（串口下载/日志，交叉接线）` 排查电平/上拉/页扇区参数/写保护状态，记下 R07-002 实测数据与日志（R07-002-classic51-pinout-eeprom）。
-- 任务 C：构造「AT24C 无 ACK（地址/上拉/时序错误）」边界场景，按本篇定位步骤排查并用 `sdcc --model-small app.c` 复验，保留修改前后寄存器/日志/波形截图（R07-002-classic51-pinout-eeprom）。
-- 验收记下：型号 AT89C51｜SDK SDCC 4.4.0｜文档 Atmel/Microchip AT89S51/AT89C51 Datasheet｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜R07-002｜本篇 R07-002-classic51-pinout-eeprom｜核验人/日期：______。
+- 任务 A（AT89C51）：围绕「AT24C 外置 EEPROM 页写」在 VCC/GND（5V） 上搭建最小复验，留存 `s51 app.hex（uCsim 仿真）` 的输出，并回读 `DPTR（外部数据访问）`。
+- 任务 B：以 P2 口上电默认高电平导致 I2C 从机忙作交叉排查，对照 `P2 口位操作（SDA/SCL 软件时序）` 与 `P3.0(RXD)/P3.1(TXD)（串口下载/日志，交叉接线）` 排查电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「AT24C 无 ACK（地址/上拉/时序错误）」边界场景，按本篇定位步骤排查并用 `sdcc --model-small app.c` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 AT89C51｜SDK SDCC 4.4.0｜文档 Atmel/Microchip AT89S51/AT89C51 Datasheet｜主题：EEPROM/NVS 设定存储（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-002 复核命令单 | 经典 8051 | AT89C51
+#  复核命令单 | 经典 8051 | AT89C51
 # 主题: AT24C 外置 EEPROM 页写 | 域: EEPROM/NVS 配置存储 | 焦点: VCC/GND（5V）
 # 复现向量: off=0x0C9000 len=0x2000 crc=0x0C83 tag=82435A
 s51 app.hex（uCsim 仿真）
 minipro -p AT89S52 -w app.hex
 sdcc --model-small app.c
 packihx app.ihx > app.hex
-echo 'verify R07-002 82435A done'
+echo 'verify  82435A done'
 ```
 
 ## 存储核对卡与快照
@@ -130,23 +128,23 @@ echo 'verify R07-002 82435A done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | AT89C51 | 按 Atmel/Microchip AT89S51/AT89C51 Datasheet 核对 |
-| 主题焦点 | EEPROM/NVS 配置存储：AT24C 外置 EEPROM 页写 | 页编号 R07-002-classic51-pinout-eeprom |
+| 主题焦点 | EEPROM/NVS 配置存储：AT24C 外置 EEPROM 页写 | 页编号 |
 | 关键寄存器/接口 | SBUF/SCON（串口 ISP 或日志） | 读回 DPTR（外部数据访问） |
 | 关键 API/命令 | AT24C 页写（64 B 页） | 对应命令 packihx app.ihx > app.hex |
-| 错误码/边界 | P2 口上电默认高电平导致 I2C 从机忙 | 复核 未加 4.7k 上拉导致波形上升沿过缓 |
-| 来源版本 | SDCC 4.4.0 | 核验日期 2026-12-17（R07-002-classic51-pinout-eeprom） |
+| 错误码/边界 | P2 口上电默认高电平导致 I2C 从机忙 | 复核未加 4.7k 上拉导致波形上升沿过缓 |
+| 来源版本 | SDCC 4.4.0 | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 编程/擦除：按字节/页编程（并行或 ISP 下载器） | R07-002 快照 1｜R07-002-classic51-pinout-eeprom |
-| EEPROM/NVS 配置存储 | 外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash | R07-002 快照 2｜R07-002-classic51-pinout-eeprom |
-| OTA/DFU/IAP 固件升级 | ISP/IAP 升级：无片内 Bootloader（可自定义 1–2 KB 引导区） | R07-002 快照 3｜R07-002-classic51-pinout-eeprom |
-| 分区表与启动布局 | 存储布局：程序从 0x0000 起，中断向量位于 0x0003–0x0033 | R07-002 快照 4｜R07-002-classic51-pinout-eeprom |
-| 文件系统与掉电一致性 | 外置 AT24C/SPI Flash 存定长配置块与 CRC | R07-002 快照 5｜R07-002-classic51-pinout-eeprom |
+| Flash 读写与擦除 | 编程/擦除：按字节/页编程（并行或 ISP 下载器） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 外置 I2C EEPROM（AT24C256，P2.0/P2.1 软件 I2C）或 SPI Flash | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | ISP/IAP 升级：无片内 Bootloader（可自定义 1–2 KB 引导区） | 快照 3｜ |
+| 分区表与启动布局 | 存储布局：程序从 0x0000 起，中断向量位于 0x0003–0x0033 | 快照 4｜ |
+| 文件系统与掉电一致性 | 外置 AT24C/SPI Flash 存定长配置块与 CRC | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x0C9000 / 0x2000 | 扇区对齐 0x1000（R07-002-classic51-pinout-eeprom） | 复现标签 82435A-A |
+| Flash 偏移/长度 | 0x0C9000 / 0x2000 | 扇区对齐 0x1000 | 复现标签 82435A-A |
 | Flash 校验向量 | CRC16 0x0C83 | 模式字 0xEC70A717 | 复现标签 82435A-B |
 | EEPROM/配置地址 | 0x196E | 写周期/重试 10 ms | 复现标签 82435A-C |
 | OTA/槽位参数 | 重试上限 2 次 | 超时 1553 ms | 复现标签 82435A-D |
@@ -154,11 +152,11 @@ echo 'verify R07-002 82435A done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 7bff5c2aedafb057ba9a3743d5f640ed7561b5a41d4cf8c28d43651024254935 | 校验 R07-002-classic51-pinout-eeprom 的页面指纹与 R07-002 记录 |
-| 向量指纹 | 286978f34252b43710140b59c3dfd99feba40814ec4f9a5a5b44f8befd299e4f | 校验 R07-002-classic51-pinout-eeprom 的向量指纹与 R07-002 记录 |
-| 参数指纹 | 83b0e33914d842a6cc318cd2089d97b5937e20b8127df4bb8bf522cd9b9242db | 校验 R07-002-classic51-pinout-eeprom 的参数指纹与 R07-002 记录 |
-| 命令指纹 | aa64f4e510f396930400a9469cd27aaf96dc9f128a11cdedaf5759916b316c5b | 校验 R07-002-classic51-pinout-eeprom 的命令指纹与 R07-002 记录 |
-| 来源指纹 | a3a5d6dd82c62df99a91c33141e8d89b1ff646f93eb89556cc52dccf20c7ee3a | 校验 R07-002-classic51-pinout-eeprom 的来源指纹与 R07-002 记录 |
+| 页面指纹 | 7bff5c2aedafb057ba9a3743d5f640ed7561b5a41d4cf8c28d43651024254935 | 校验的页面指纹与记录 |
+| 向量指纹 | 286978f34252b43710140b59c3dfd99feba40814ec4f9a5a5b44f8befd299e4f | 校验的向量指纹与记录 |
+| 参数指纹 | 83b0e33914d842a6cc318cd2089d97b5937e20b8127df4bb8bf522cd9b9242db | 校验的参数指纹与记录 |
+| 命令指纹 | aa64f4e510f396930400a9469cd27aaf96dc9f128a11cdedaf5759916b316c5b | 校验的命令指纹与记录 |
+| 来源指纹 | a3a5d6dd82c62df99a91c33141e8d89b1ff646f93eb89556cc52dccf20c7ee3a | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -167,7 +165,7 @@ echo 'verify R07-002 82435A done'
 - SDCC 4.4 用户手册（--model-small/存储类型/链接）
 - minipro / uCsim（s51）命令文档（2026-12 核验）
 
-- 口径说明（R07-002-classic51-pinout-eeprom）：适用 AT89C51，主题「AT24C 外置 EEPROM 页写」，域 EEPROM/NVS 配置存储 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 AT89C51，主题「AT24C 外置 EEPROM 页写」，域 EEPROM/NVS 配置存储与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -176,5 +174,9 @@ echo 'verify R07-002 82435A done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-003（同系列同表型）](./r07-classic51-pinout-003.md)
-- [上一轮同类速查表 R06](./r06-classic51-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r07-classic51-pinout-003.md)
+- [上一轮同类速查表](./r06-classic51-pinout-002.md)
+
+---
+
+**上一篇**：[经典 8051 引脚映射速查表：SPI NOR 读 JEDEC ID（AT89S51](./r07-classic51-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[经典 8051 引脚映射速查表：A/B 双分区 OTA（AT89S52（8052 兼容） · R](./r07-classic51-pinout-003.md)

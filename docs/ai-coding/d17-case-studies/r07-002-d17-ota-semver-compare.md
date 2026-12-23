@@ -1,14 +1,13 @@
 ---
-title: "R07 主机实测：OTA 语义化版本比较（OTA）"
-description: "OTA 语义化版本比较（OTA）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07新写", "r07", "host-model", "measured", "ota-semver-compare"]
+title: " 主机实测：OTA 语义化版本比较（OTA）"
+description: "OTA 语义化版本比较（OTA）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "ota-semver-compare"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "ota-semver-compare · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "ota-semver-compare · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "ota-semver-compare"
@@ -24,9 +23,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 主机实测：OTA 语义化版本比较（OTA）
+# 主机实测：OTA 语义化版本比较（OTA）
 
-围绕「OTA 语义化版本比较（OTA）」的 依赖版本 与 配置默认值，对照 dxgm37 记录 电流 761 mA，步长 3 B | 轮次 5 轮 | 用例 23 条；并长度 1117 KB / 并发 20 任务、温度 13 °C。 提醒 dxgm37：本页「OTA 语义化版本比较（OTA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N002 记录不符，以官方最新页面为准并登记差异。 针对「OTA 语义化版本比较（OTA）」的权限审计，采样 dxgm37 给出字段 电流 385 mA，耗时 369 ms；行号 252 L | 超时 896 ms；并版本 v1.8.5，且轮次 4 轮 / 误差 149 %。
+围绕「OTA 语义化版本比较（OTA）」的依赖版本与配置默认值，对照 dxgm37 记录电流 761 mA，步长 3 B | | 用例 23 条；并长度 1117 KB / 并发 20 任务、温度 13 °C。提醒 dxgm37：本页「OTA 语义化版本比较（OTA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N002 记录不符，以官方最新页面为准并登记差异。针对「OTA 语义化版本比较（OTA）」的权限审计，采样 dxgm37 给出字段电流 385 mA，耗时 369 ms；行号 252 L | 超时 896 ms；并版本 v1.8.5，且误差 149 %。
 
 ## 适用范围与核验口径（dxgm37）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核 配置默认值：功率 154 mW；队列 16 条，且耗时 155 ms；漏报率 2 % / 占比 20 %，依赖 39 项；保护率 97 %。 对照 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核 并发共享状态：地址 0x40069031，且并发 10 任务；并电流 296 mA；偏移 0x0704 | 队列 7 项；并缓冲 247 byte，种子 25138。 针对「OTA 语义化版本比较（OTA）」的资源释放路径，拆解 dxgm37 给出字段 长度 2743 byte；掩码 0x4EAB，步长 56 KB；并发 30 任务，缓冲 160 byte；保护率 99 %；并占比 71 %。
+口径 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核配置默认值：功率 154 mW；队列 16 条，且耗时 155 ms；漏报率 2 % / 占比 20 %，依赖 39 项；保护率 97 %。对照 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核并发共享状态：地址 0x40069031，且并发 10 任务；并电流 296 mA；偏移 0x0704 | 队列 7 项；并缓冲 247 byte，种子 25138。针对「OTA 语义化版本比较（OTA）」的资源释放路径，拆解 dxgm37 给出字段长度 2743 byte；掩码 0x4EAB，步长 56 KB；并发 30 任务，缓冲 160 byte；保护率 99 %；并占比 71 %。
 
 ## 核心要点（8 条）（dxgm37）
 
 1. 【ota-semver-compare】进入目录 /tmp/opencode/ai_r07_cases/ota-semver-compare，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：3/4 通过，rc=1，尾行 `3/4 passed`（DMA / 96 ms / 0x0CEE / E0186 / 核验日期：2026-12-17）（D17-N002）
-2. 缺陷与修复：版本比较按字符串字典序，v1.10.0 被判为小于 v1.9.0 导致拒绝合法升级。 修复做法：按点分数字元组比较主/次/修订号，并忽略前缀 v。（SPI / 103 ms / 0x0CA8 / E0191 / 核验日期：2026-12-17）（D17-N002）
+2. 缺陷与修复：版本比较按字符串字典序，v1.10.0 被判为小于 v1.9.0 导致拒绝合法升级。修复做法：按点分数字元组比较主/次/修订号，并忽略前缀 v。（SPI / 103 ms / 0x0CA8 / E0191 / 核验日期：2026-12-17）（D17-N002）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（UART / 110 ms / 0x0ACF / E0196 / 核验日期：2026-12-17）（D17-N002）
 4. diff 统计：+3/-1 行，hunks=1，源码 4 行、测试 12 行（ADC / 117 ms / 0x0208 / E0201 / 核验日期：2026-12-17）（D17-N002）
 5. 耗时（本机墙钟）：修复前 27.08 ms、修复后 23.00 ms，合计 50.08 ms，复跑结果与记录一致（GPIO / 124 ms / 0x02AB / E0206 / 核验日期：2026-12-17）（D17-N002）
 6. 费用口径：输入估算 142 token、输出估算 38 token，按示例单价折算 USD 0.000088；估算非实际账单（I2C / 131 ms / 0x033A / E0211 / 核验日期：2026-12-17）（D17-N002）
-7. 环境：ota-semver-compare · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7002，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7002, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/ota-semver-compare"｝（ADC / 138 ms / 0x0D77 / E0216 / 核验日期：2026-12-17）（D17-N002）
+7. 环境：ota-semver-compare · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7002，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7002, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/ota-semver-compare"｝（ADC / 138 ms / 0x0D77 / E0216 / 核验日期：2026-12-17）（D17-N002）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（GPIO / 145 ms / 0x0A82 / E0221 / 核验日期：2026-12-17）（D17-N002）
 
 ## 实战命令与代码（dxgm37）
@@ -60,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N002） |
 | `cd /tmp/opencode/ai_r07_cases/ota-semver-compare && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N002） |
 
-对照 dxgm37 检查「OTA 语义化版本比较（OTA）」的 性能基线 时记录：占比 25 %，且行号 397 L，且阈值 71 %、保护率 71 % | 用例 52 个；关联命令 python3 test_impl.py。 按 D17-N002 口径，记录 dxgm37 对「OTA 语义化版本比较（OTA）」给出 种子 46001，接口 DMA，且长度 176 byte | 掩码 0xD5A2，行号 316 L，队列 12 项；并覆盖率 91 %；补充项 输出格式。 示例 dxgm37 检查「OTA 语义化版本比较（OTA）」的 回归基线 时记录：长度 1500 KB；并电压 22.8 V，并发 26 线程；电流 628 mA；温度 82 °C，且占比 19 % | 重试 7 次；关联命令 python3 test_impl.py。
+对照 dxgm37 检查「OTA 语义化版本比较（OTA）」的性能基线时记录：占比 25 %，且行号 397 L，且阈值 71 %、保护率 71 % | 用例 52 个；关联命令 python3 test_impl.py。按 D17-N002 口径，记录 dxgm37 对「OTA 语义化版本比较（OTA）」给出种子 46001，接口 DMA，且长度 176 byte | 掩码 0xD5A2，行号 316 L，队列 12 项；并覆盖率 91 %；补充项输出格式。示例 dxgm37 检查「OTA 语义化版本比较（OTA）」的回归基线时记录：长度 1500 KB；并电压 22.8 V，并发 26 线程；电流 628 mA；温度 82 °C，且占比 19 % | 重试 7 次；关联命令 python3 test_impl.py。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-N002）
+#  主机模型实测复现（D17-N002）
 cd /tmp/opencode/ai_r07_cases/ota-semver-compare
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=3/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -161,31 +160,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003053 / 40 MHz / 93 ms / 3.4 V / 71% / 147 KB / R07-D17 / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003053 / 40 MHz / 93 ms / 3.4 V / 71% / 147 KB / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dxgm37）
 
-按 D17-N002 口径，复算 dxgm37 对「OTA 语义化版本比较（OTA）」给出 电流 666 mA / 并发 30 任务，且重试 1 次，且漏报率 0 %，长度 1824 byte；并样本 111 组 | 阈值 55 %；电压 22.2 V；补充项 资源释放路径。 归档 dxgm37（D17-N002）在「OTA 语义化版本比较（OTA）」主题下复核：行号 923 L，偏移 0x0746 / 步长 10 KB、缓冲 164 KB，队列 59 条；种子 69507；误报率 3 %。 采样 dxgm37（D17-N002）在「OTA 语义化版本比较（OTA）」主题下复核：电压 10.3 V、功率 645 mW / 总线 PWM / 重试 2 次；并发 27 线程 | 行号 435 L。
+按 D17-N002 口径，复算 dxgm37 对「OTA 语义化版本比较（OTA）」给出电流 666 mA / 并发 30 任务，且重试 1 次，且漏报率 0 %，长度 1824 byte；并样本 111 组 | 阈值 55 %；电压 22.2 V；补充项资源释放路径。归档 dxgm37（D17-N002）在「OTA 语义化版本比较（OTA）」主题下复核：行号 923 L，偏移 0x0746 / 步长 10 KB、缓冲 164 KB，队列 59 条；种子 69507；误报率 3 %。采样 dxgm37（D17-N002）在「OTA 语义化版本比较（OTA）」主题下复核：电压 10.3 V、功率 645 mW / 总线 PWM / 重试 2 次；并发 27 线程 | 行号 435 L。
 
-跟踪 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核 资源释放路径：占比 43 % / 超时 212 ms，且依赖 19 个、耗时 58 ms，且校验 0x26E2。 口径 dxgm37（D17-N002）在「OTA 语义化版本比较（OTA）」主题下复核：功率 501 mW、电流 467 mA，且地址 0x400948A5、占比 44 %，误报率 14 %。 按 D17-N002 口径，审查 dxgm37 对「OTA 语义化版本比较（OTA）」给出 长度 2207 KB / 掩码 0x4774 | 功率 863 mW；校验 0x4678 | 缓冲 162 KB；补充项 权限范围。
+跟踪 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核资源释放路径：占比 43 % / 超时 212 ms，且依赖 19 个、耗时 58 ms，且校验 0x26E2。口径 dxgm37（D17-N002）在「OTA 语义化版本比较（OTA）」主题下复核：功率 501 mW、电流 467 mA，且地址 0x400948A5、占比 44 %，误报率 14 %。按 D17-N002 口径，审查 dxgm37 对「OTA 语义化版本比较（OTA）」给出长度 2207 KB / 掩码 0x4774 | 功率 863 mW；校验 0x4678 | 缓冲 162 KB；补充项权限范围。
 
-基线 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核 资源释放路径：缓冲 44 byte；掩码 0xAB68；超时 99 ms | 样本 41 条，且步长 71 KB，轮次 4 轮；并温度 19 °C；并接口 CAN。 校准 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核 错误路径：缓冲 15 KB / 轮次 4 次，占比 90 %；并温度 17 °C / 电流 411 mA，功率 757 mW / 掩码 0x17DB，地址 0x400511D4。 标注 dxgm37 检查「OTA 语义化版本比较（OTA）」的 日志字段 时记录：误差 84 ppm；地址 0x4009CD1E | 温度 49 °C，且用例 19 个，且行号 755 L；并种子 2521 | 电流 205 mA；关联命令 python3 test_impl.py。 针对「OTA 语义化版本比较（OTA）」的测试断言，基线 dxgm37 给出字段 阈值 89 % | 误报率 17 %、偏移 0x00CB；并保护率 75 %，电压 35.5 V，种子 24124。
+基线 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核资源释放路径：缓冲 44 byte；掩码 0xAB68；超时 99 ms | 样本 41 条，且步长 71 KB，；并温度 19 °C；并接口 CAN。校准 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核错误路径：缓冲 15 KB / 占比 90 %；并温度 17 °C / 电流 411 mA，功率 757 mW / 掩码 0x17DB，地址 0x400511D4。标注 dxgm37 检查「OTA 语义化版本比较（OTA）」的日志字段时记录：误差 84 ppm；地址 0x4009CD1E | 温度 49 °C，且用例 19 个，且行号 755 L；并种子 2521 | 电流 205 mA；关联命令 python3 test_impl.py。针对「OTA 语义化版本比较（OTA）」的测试断言，基线 dxgm37 给出字段阈值 89 % | 误报率 17 %、偏移 0x00CB；并保护率 75 %，电压 35.5 V，种子 24124。
 
 ## 关联阅读（dxgm37）
 
-- R07 配套深化页：[r07-deepen-002-d17-fat-cycle-detect.md](r07-deepen-002-d17-fat-cycle-detect.md)
-- 同模块 R07 关联页（D17-N007）：[r07-007-d17-ota-rollback-flag.md](r07-007-d17-ota-rollback-flag.md)
+- 配套深化页：[r07-deepen-002-d17-fat-cycle-detect.md](r07-deepen-002-d17-fat-cycle-detect.md)
+- 同模块关联页（D17-N007）：[r07-007-d17-ota-rollback-flag.md](r07-007-d17-ota-rollback-flag.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dxgm37）
 
-围绕「OTA 语义化版本比较（OTA）」的 资源释放路径 与 权限审计，溯源 dxgm37 记录 温度 79 °C；保护率 97 % / 误差 103 ppm；轮次 8 次，行号 537 L。 溯源 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核 权限审计：掩码 0x7D3D | 漏报率 2 %，且轮次 6 次；并频率 22 kHz；并电流 836 mA / 覆盖率 97 %，且用例 6 个。 校准 dxgm37 检查「OTA 语义化版本比较（OTA）」的 配置差异 时记录：温度 66 °C；接口 DMA，用例 23 个；并轮次 7 轮；偏移 0x060F；关联命令 python3 test_impl.py。 针对「OTA 语义化版本比较（OTA）」的测试断言，演练 dxgm37 给出字段 掩码 0x6681 | 耗时 452 ms，且地址 0x400A9385；并超时 668 ms；偏移 0x04C2，电压 31.9 V；占比 89 %。
+围绕「OTA 语义化版本比较（OTA）」的资源释放路径与权限审计，溯源 dxgm37 记录温度 79 °C；保护率 97 % / 误差 103 ppm；行号 537 L。溯源 dxgm37 在「OTA 语义化版本比较（OTA）」主题下复核权限审计：掩码 0x7D3D | 漏报率 2 %，且；并频率 22 kHz；并电流 836 mA / 覆盖率 97 %，且用例 6 个。校准 dxgm37 检查「OTA 语义化版本比较（OTA）」的配置差异时记录：温度 66 °C；接口 DMA，用例 23 个；并；偏移 0x060F；关联命令 python3 test_impl.py。针对「OTA 语义化版本比较（OTA）」的测试断言，演练 dxgm37 给出字段掩码 0x6681 | 耗时 452 ms，且地址 0x400A9385；并超时 668 ms；偏移 0x04C2，电压 31.9 V；占比 89 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：Flash 擦除地址对齐校验（存储/OTA）](./r07-001-d17-flash-erase-align.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：分块 CRC32 状态延续（文件系统/校验）](./r07-003-d17-crc32-chunk-state.md)

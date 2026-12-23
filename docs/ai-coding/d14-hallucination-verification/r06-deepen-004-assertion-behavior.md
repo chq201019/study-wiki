@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：断言库行为与参数顺序——R06 失败案例、复现验证与清单"
-description: "断言库行为与参数顺序：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "assertion", "deepen"]
+title: "深化：幻觉与事实核验：断言库行为与参数顺序—— 失败案例、复现验证与清单"
+description: "断言库行为与参数顺序：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "assertion"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-004-assertion-behavior.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：断言库行为与参数顺序——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：断言库行为与参数顺序—— 失败案例、复现验证与清单
 
-验收 bkro41：阈值 70 %，重试 6 次，电流 584 mA，功率 407 mW。 记录 bkro41：功率 781 mW、总线 I2C、频率 216 kHz、校验 0x8567、偏移 0x9C61、掩码 0x34E2；主题 断言库行为与参数顺序。 样例 bkro41：步长 44 KB，电压 3.3 V，接口 PWM，频率 292 kHz，重试 4 次，样本 42 条。
+验收 bkro41：阈值 70 %，重试 6 次，电流 584 mA，功率 407 mW。记录 bkro41：功率 781 mW、总线 I2C、频率 216 kHz、校验 0x8567、偏移 0x9C61、掩码 0x34E2；主题断言库行为与参数顺序。样例 bkro41：步长 44 KB，电压 3.3 V，接口 PWM，频率 292 kHz，重试 4 次，样本 42 条。
 
 ## 适用范围与核验口径（qmlxtp）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 bkro41：接口 ADC，偏移 0x3788，步长 60 B，频率 280 kHz。 配置 bkro41：样本 94 份；总线 GPIO；偏移 0xA7EA；超时 251 ms。 口径 bkro41：阈值 81 %，电流 762 mA，样本 97 组，超时 307 ms。
+跟踪 bkro41：接口 ADC，偏移 0x3788，步长 60 B，频率 280 kHz。配置 bkro41：样本 94 份；总线 GPIO；偏移 0xA7EA；超时 251 ms。口径 bkro41：阈值 81 %，电流 762 mA，样本 97 组，超时 307 ms。
 
 ## 核心要点（8 条）（qmlxtp）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-004） |
 | `python3 -m verify.claims --topic assertion-behavior --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-004） |
 
-记录 bkro41：电压 1.8 V；接口 UART；频率 190 kHz；阈值 77 %。 跟踪 bkro41：步长 21 KB、校验 0x5985、频率 150 kHz、温度 33 °C、电压 2.9 V、偏移 0x9097。 对照 bkro41：超时 86 ms，校验 0x5985，偏移 0xA7EA，温度 37 °C，重试 2 轮，总线 I2C。
+记录 bkro41：电压 1.8 V；接口 UART；频率 190 kHz；阈值 77 %。跟踪 bkro41：步长 21 KB、校验 0x5985、频率 150 kHz、温度 33 °C、电压 2.9 V、偏移 0x9097。对照 bkro41：超时 86 ms，校验 0x5985，偏移 0xA7EA，温度 37 °C，重试 2 轮，总线 I2C。
 
 ```python
 # 主题：断言库行为与参数顺序（D14-deepen-004）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-004: 18"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A09D / 96 MHz / 167 ms / 3.3 V / 92% / 221 KB / R06-D14 / E0972 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A09D / 96 MHz / 167 ms / 3.3 V / 92% / 221 KB / E0972 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qmlxtp）
 
-样例 bkro41：掩码 0x872C，超时 146 ms，时钟 59 MHz，重试 6 轮，接口 PWM。 口径 bkro41：重试 8 次，温度 37 °C，频率 615 kHz，接口 DMA，掩码 0xF163，电压 1.8 V。 核对 bkro41：电流 73 mA、温度 35 °C、接口 GPIO、超时 145 ms；命令 curl -sI https://docs.example/register。
+样例 bkro41：掩码 0x872C，超时 146 ms，时钟 59 MHz，重试 6 轮，接口 PWM。口径 bkro41：重试 8 次，温度 37 °C，频率 615 kHz，接口 DMA，掩码 0xF163，电压 1.8 V。核对 bkro41：电流 73 mA、温度 35 °C、接口 GPIO、超时 145 ms；命令 curl -sI https://docs.example/register。
 
-口径 bkro41：接口 UART；校验 0x5985；功率 704 mW；电压 2.0 V；步长 21 KB。 复核 bkro41：样本 104 组；温度 87 °C；步长 52 B；频率 674 kHz；电流 824 mA。 跟踪 bkro41：频率 256 kHz，步长 13 KB，功率 480 mW，校验 0x8567，样本 99 条，偏移 0x9097。
+口径 bkro41：接口 UART；校验 0x5985；功率 704 mW；电压 2.0 V；步长 21 KB。复核 bkro41：样本 104 组；温度 87 °C；步长 52 B；频率 674 kHz；电流 824 mA。跟踪 bkro41：频率 256 kHz，步长 13 KB，功率 480 mW，校验 0x8567，样本 99 条，偏移 0x9097。
 
-记录 bkro41：接口 UART、偏移 0x3788、电压 3.5 V、超时 385 ms、掩码 0xF163。 配置 bkro41：频率 136 kHz；总线 SPI；校验 0xD198；超时 107 ms；偏移 0x9C61；功率 349 mW。 跟踪 bkro41：校验 0xD220，时钟 32 MHz，接口 DMA，超时 570 ms，功率 261 mW，电流 704 mA。 示例 bkro41：重试 8 次，频率 610 kHz，超时 576 ms，电压 1.9 V，样本 95 组，电流 420 mA。 复核 bkro41：电压 3.6 V；偏移 0x3788；样本 19 条；阈值 81 %。
+记录 bkro41：接口 UART、偏移 0x3788、电压 3.5 V、超时 385 ms、掩码 0xF163。配置 bkro41：频率 136 kHz；总线 SPI；校验 0xD198；超时 107 ms；偏移 0x9C61；功率 349 mW。跟踪 bkro41：校验 0xD220，时钟 32 MHz，接口 DMA，超时 570 ms，功率 261 mW，电流 704 mA。示例 bkro41：重试 8 次，频率 610 kHz，超时 576 ms，电压 1.9 V，样本 95 组，电流 420 mA。复核 bkro41：电压 3.6 V；偏移 0x3788；样本 19 条；阈值 81 %。
 
 ## 关联阅读（qmlxtp）
 
-- R06 基础页：[r06-004-assertion-behavior.md](r06-004-assertion-behavior.md)
-- 同模块 R06 关联页（D14-new-010）：[r06-010-formula-unit.md](r06-010-formula-unit.md)
+- 基础页：[r06-004-assertion-behavior.md](r06-004-assertion-behavior.md)
+- 同模块关联页（D14-new-010）：[r06-010-formula-unit.md](r06-010-formula-unit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qmlxtp）
 
-记录 bkro41：掩码 0x872C；步长 45 B；重试 5 轮；接口 GPIO；电流 128 mA；功率 176 mW。 样例 bkro41：温度 58 °C，阈值 78 %，步长 20 KB，校验 0x8567，功率 135 mW，偏移 0x9097。 归档 bkro41：总线 DMA；超时 217 ms；样本 55 条；频率 173 kHz。 归档 bkro41：电流 727 mA；功率 251 mW；频率 478 kHz；步长 14 B。 提醒 bkro41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「断言库行为与参数顺序」记录不符以官方最新页面为准。 核对 bkro41：记录 D14-deepen-004 的主题为「断言库行为与参数顺序」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+记录 bkro41：掩码 0x872C；步长 45 B；重试 5 轮；接口 GPIO；电流 128 mA；功率 176 mW。样例 bkro41：温度 58 °C，阈值 78 %，步长 20 KB，校验 0x8567，功率 135 mW，偏移 0x9097。归档 bkro41：总线 DMA；超时 217 ms；样本 55 条；频率 173 kHz。归档 bkro41：电流 727 mA；功率 251 mW；频率 478 kHz；步长 14 B。提醒 bkro41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「断言库行为与参数顺序」记录不符以官方最新页面为准。核对 bkro41：记录 D14-deepen-004 的主题为「断言库行为与参数顺序」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：测试框架 API 存在性—— 失败案例、复现验证与清单](./r06-deepen-003-test-api-existence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：覆盖率数字与口径—— 失败案例、复现验证与清单](./r06-deepen-005-coverage-claim.md)

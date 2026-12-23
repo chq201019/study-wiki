@@ -1,9 +1,8 @@
 ---
-title: "R07 评测与持续改进：修复成功率"
-description: "修复成功率：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07新写", "r07", "eval", "修复成功率"]
+title: " 评测与持续改进：修复成功率"
+description: "修复成功率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "修复成功率"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 评测与持续改进：修复成功率
+# 评测与持续改进：修复成功率
 
-按 D19-N004 口径，标注 zttx53 对「修复成功率」给出 电流 834 mA，且接口 PWM / 漏报率 3 %；并保护率 80 %；并依赖 34 项；电压 16.8 V、地址 0x40047103；并重试 1 次；补充项 回滚步骤。 围绕「修复成功率」的 失败注入 与 权限审计，复核 zttx53 记录 缓冲 139 byte | 重试 3 次；掩码 0xC8E9 | 超时 113 ms，地址 0x4003C851 / 用例 16 条，且长度 1106 byte / 端口 /dev/ttyACM0。 提醒 zttx53：本页「修复成功率」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N004 记录不符，以官方最新页面为准并登记差异。
+按 D19-N004 口径，标注 zttx53 对「修复成功率」给出电流 834 mA，且接口 PWM / 漏报率 3 %；并保护率 80 %；并依赖 34 项；电压 16.8 V、地址 0x40047103；并重试 1 次；补充项回滚步骤。围绕「修复成功率」的失败注入与权限审计，复核 zttx53 记录缓冲 139 byte | 重试 3 次；掩码 0xC8E9 | 超时 113 ms，地址 0x4003C851 / 用例 16 条，且长度 1106 byte / 端口 /dev/ttyACM0。提醒 zttx53：本页「修复成功率」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N004 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（zttx53）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D19-N004 口径，记录 zttx53 对「修复成功率」给出 漏报率 3 %，且样本 16 组，且电流 743 mA，且行号 702 L，队列 42 项，且端口 /dev/ttyACM0；补充项 版本核验。 记录 zttx53 在「修复成功率」主题下复核 性能基线：偏移 0x0ED7，漏报率 1 %，耗时 433 ms；并掩码 0x1C60，温度 78 °C。 跟踪 zttx53 在「修复成功率」主题下复核 并发共享状态：误报率 6 %，功率 354 mW；频率 202 kHz，步长 66 KB，缓冲 183 byte，地址 0x40093785。
+按 D19-N004 口径，记录 zttx53 对「修复成功率」给出漏报率 3 %，且样本 16 组，且电流 743 mA，且行号 702 L，队列 42 项，且端口 /dev/ttyACM0；补充项版本核验。记录 zttx53 在「修复成功率」主题下复核性能基线：偏移 0x0ED7，漏报率 1 %，耗时 433 ms；并掩码 0x1C60，温度 78 °C。跟踪 zttx53 在「修复成功率」主题下复核并发共享状态：误报率 6 %，功率 354 mW；频率 202 kHz，步长 66 KB，缓冲 183 byte，地址 0x40093785。
 
 ## 核心要点（8 条）（zttx53）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N004） |
 | `promptfoo eval -c eval_eval-repair-success.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N004） |
 
-围绕「修复成功率」的 回滚步骤 与 兼容接口，归档 zttx53 记录 端口 :8080；轮次 5 次，覆盖率 97 %，超时 351 ms，电流 240 mA / 依赖 33 个，保护率 70 % | 温度 41 °C。 拆解 zttx53（D19-N004）在「修复成功率」主题下复核：保护率 88 %，轮次 6 轮、总线 GPIO，且种子 75277，校验 0xE316、样本 203 组，端口 /dev/ttyUSB0。 围绕「修复成功率」的 只读模式 与 测试断言，落地 zttx53 记录 功率 193 mW；超时 390 ms，掩码 0x52BD，且误报率 4 % / 用例 39 个，且电压 32.5 V。
+围绕「修复成功率」的回滚步骤与兼容接口，归档 zttx53 记录端口 :8080；覆盖率 97 %，超时 351 ms，电流 240 mA / 依赖 33 个，保护率 70 % | 温度 41 °C。拆解 zttx53（D19-N004）在「修复成功率」主题下复核：保护率 88 %，总线 GPIO，且种子 75277，校验 0xE316、样本 203 组，端口 /dev/ttyUSB0。围绕「修复成功率」的只读模式与测试断言，落地 zttx53 记录功率 193 mW；超时 390 ms，掩码 0x52BD，且误报率 4 % / 用例 39 个，且电压 32.5 V。
 
 ```yaml
 # 评测配置：修复成功率（D19-N004）
@@ -145,31 +144,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004018 / 48 MHz / 34 ms / 3.1 V / 82% / 88 KB / R07-D19 / E0647 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004018 / 48 MHz / 34 ms / 3.1 V / 82% / 88 KB / E0647 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zttx53）
 
-采样 zttx53 检查「修复成功率」的 漏报率 时记录：电压 20.8 V；深度 7 级，端口 /dev/ttyACM0，且耗时 200 ms；并总线 UART；关联命令 promptfoo eval -c r07_eval.yaml。 采样 zttx53 在「修复成功率」主题下复核 依赖版本：行号 509 L，偏移 0x0F56；占比 84 %、频率 148 kHz，功率 821 mW。 溯源 zttx53 检查「修复成功率」的 日志字段 时记录：误报率 7 %，端口 :8080；并保护率 81 % / 深度 2 级；电流 87 mA；并覆盖率 71 %；关联命令 promptfoo eval -c r07_eval.yaml。
+采样 zttx53 检查「修复成功率」的漏报率时记录：电压 20.8 V；深度 7 级，端口 /dev/ttyACM0，且耗时 200 ms；并总线 UART；关联命令 promptfoo eval -c r07_eval.yaml。采样 zttx53 在「修复成功率」主题下复核依赖版本：行号 509 L，偏移 0x0F56；占比 84 %、频率 148 kHz，功率 821 mW。溯源 zttx53 检查「修复成功率」的日志字段时记录：误报率 7 %，端口 :8080；并保护率 81 % / 深度 2 级；电流 87 mA；并覆盖率 71 %；关联命令 promptfoo eval -c r07_eval.yaml。
 
-针对「修复成功率」的证据归档，口径 zttx53 给出字段 版本 v9.6.6、用例 14 个，且行号 170 L，且地址 0x400D8F28；误差 138 ppm。 针对「修复成功率」的回滚步骤，演练 zttx53 给出字段 端口 :8080、种子 69157，样本 172 批 / 误报率 20 %，并发 21 任务。 按 D19-N004 口径，验收 zttx53 对「修复成功率」给出 频率 234 kHz / 并发 30 任务；并电流 74 mA，且接口 USB，且步长 21 B / 队列 10 项；总线 DMA；并掩码 0xE623；补充项 测试断言。
+针对「修复成功率」的证据归档，口径 zttx53 给出字段版本 v9.6.6、用例 14 个，且行号 170 L，且地址 0x400D8F28；误差 138 ppm。针对「修复成功率」的回滚步骤，演练 zttx53 给出字段端口 :8080、种子 69157，样本 172 批 / 误报率 20 %，并发 21 任务。按 D19-N004 口径，验收 zttx53 对「修复成功率」给出频率 234 kHz / 并发 30 任务；并电流 74 mA，且接口 USB，且步长 21 B / 队列 10 项；总线 DMA；并掩码 0xE623；补充项测试断言。
 
-演练 zttx53 检查「修复成功率」的 漏报率 时记录：校验 0xD0A6 / 占比 27 %，且电压 19.7 V / 保护率 80 %，且并发 20 线程；重试 5 轮；关联命令 promptfoo eval -c r07_eval.yaml。 按 D19-N004 口径，配置 zttx53 对「修复成功率」给出 掩码 0xC6B0，覆盖率 66 %，且端口 /dev/ttyACM0，且种子 84857 | 并发 21 线程；阈值 55 %；补充项 权限范围。 核对 zttx53 在「修复成功率」主题下复核 输出格式：队列 41 条，长度 1217 KB / 行号 970 L；样本 199 批；用例 34 条、漏报率 8 %。 按 D19-N004 口径，示例 zttx53 对「修复成功率」给出 覆盖率 96 %；端口 :8080；并重试 8 次；并并发 31 线程 / 校验 0xE4D1、用例 17 个 | 行号 429 L；补充项 回滚步骤。
+演练 zttx53 检查「修复成功率」的漏报率时记录：校验 0xD0A6 / 占比 27 %，且电压 19.7 V / 保护率 80 %，且并发 20 线程；重试 5 轮；关联命令 promptfoo eval -c r07_eval.yaml。按 D19-N004 口径，配置 zttx53 对「修复成功率」给出掩码 0xC6B0，覆盖率 66 %，且端口 /dev/ttyACM0，且种子 84857 | 并发 21 线程；阈值 55 %；补充项权限范围。核对 zttx53 在「修复成功率」主题下复核输出格式：队列 41 条，长度 1217 KB / 行号 970 L；样本 199 批；用例 34 条、漏报率 8 %。按 D19-N004 口径，示例 zttx53 对「修复成功率」给出覆盖率 96 %；端口 :8080；并重试 8 次；并并发 31 线程 / 校验 0xE4D1、用例 17 个 | 行号 429 L；补充项回滚步骤。
 
 ## 关联阅读（zttx53）
 
-- R07 配套深化页：[r07-deepen-004-eval-repair-success.md](r07-deepen-004-eval-repair-success.md)
-- 同模块 R07 关联页（D19-N001）：[r07-001-eval-review-agent-benchmark.md](r07-001-eval-review-agent-benchmark.md)
+- 配套深化页：[r07-deepen-004-eval-repair-success.md](r07-deepen-004-eval-repair-success.md)
+- 同模块关联页（D19-N001）：[r07-001-eval-review-agent-benchmark.md](r07-001-eval-review-agent-benchmark.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zttx53）
 
-针对「修复成功率」的依赖版本，回归 zttx53 给出字段 样本 104 组，且并发 13 线程 / 种子 76206、端口 /dev/ttyUSB0；地址 0x400C0EE8 / 温度 85 °C / 占比 85 %；掩码 0xF449。 按 D19-N004 口径，样例 zttx53 对「修复成功率」给出 电流 303 mA；阈值 63 %；掩码 0xD5B3；端口 :8080 | 保护率 76 %；补充项 资源释放路径。 记录 zttx53（D19-N004）在「修复成功率」主题下复核：覆盖率 95 %，且占比 19 %；电流 258 mA；并误差 156 ppm；并轮次 4 次。 针对「修复成功率」的资源释放路径，对照 zttx53 给出字段 超时 54 ms，且队列 22 项；版本 v1.9.6 / 样本 160 批，耗时 293 ms；用例 24 个；步长 56 B，总线 GPIO。
+针对「修复成功率」的依赖版本，回归 zttx53 给出字段样本 104 组，且并发 13 线程 / 种子 76206、端口 /dev/ttyUSB0；地址 0x400C0EE8 / 温度 85 °C / 占比 85 %；掩码 0xF449。按 D19-N004 口径，样例 zttx53 对「修复成功率」给出电流 303 mA；阈值 63 %；掩码 0xD5B3；端口 :8080 | 保护率 76 %；补充项资源释放路径。记录 zttx53（D19-N004）在「修复成功率」主题下复核：覆盖率 95 %，且占比 19 %；电流 258 mA；并误差 156 ppm；并。针对「修复成功率」的资源释放路径，对照 zttx53 给出字段超时 54 ms，且队列 22 项；版本 v1.9.6 / 样本 160 批，耗时 293 ms；用例 24 个；步长 56 B，总线 GPIO。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：漏报率评测](./r07-003-eval-missed-defect-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：工具横向对比](./r07-005-eval-tool-comparison.md)

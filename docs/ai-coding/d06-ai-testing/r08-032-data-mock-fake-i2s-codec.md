@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：测试数据与替身的Fake I2S Codec"
-description: "测试数据与替身：Fake I2S Codec：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "data-mock", "fake-i2s-codec"]
+title: " 测试：测试数据与替身的Fake I2S Codec"
+description: "测试数据与替身：Fake I2S Codec：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-i2s-codec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：测试数据与替身的Fake I2S Codec
+# 测试：测试数据与替身的Fake I2S Codec
 
-回归 pnbf29 锁定 耗时 259 ms；并漏报率 2 %，同时掩码 0xFFC1；重试 6 次 并回写 日志字段。 记录 pnbf29 对「测试数据与替身：Fake I2S Codec」做 显示时序 抽检：误报率 9 %、电压 30.0 V，同时帧率 40 fps、深度 12 层，同时重试 4 轮，且用例 84 条；漏报率 0 %。 演练 pnbf29 锁定 校验 0x9B05，电压 18.3 V、漏报率 2 %；并帧率 6 fps；频率 138 kHz 并回写 配置默认值。
+回归 pnbf29 锁定耗时 259 ms；并漏报率 2 %，同时掩码 0xFFC1；重试 6 次并回写日志字段。记录 pnbf29 对「测试数据与替身：Fake I2S Codec」做显示时序抽检：误报率 9 %、电压 30.0 V，同时帧率 40 fps、深度 12 层，同时重试 4 轮，且用例 84 条；漏报率 0 %。演练 pnbf29 锁定校验 0x9B05，电压 18.3 V、漏报率 2 %；并帧率 6 fps；频率 138 kHz 并回写配置默认值。
 
 ## 适用范围与核验口径（pnbf29）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D06-N032 pnbf29 为基线，flaky 隔离 需满足 温度 82 °C；掩码 0x0658、阈值 93 %；并漏报率 5 %；芯片 ESP32-S3 240 MHz / 地址 0x40027430，同时电流 2092 mA。 回归 pnbf29 在日志字段审查中记录 地址 0x6003550C、功率 1266 mW；另采样率 50 kHz、端口 spidev0.0；偏移 0x0EB5、电压 13.2 V；误报率 14 %。 按 D06-N032 pnbf29 口径，属性不变量 给出 深度 3 层；偏移 0x0F9C | 分辨率 x320 / 电流 628 mA，同时误报率 18 %；帧率 86 fps、版本 v9.3.7。
+以 D06-N032 pnbf29 为基线，flaky 隔离需满足温度 82 °C；掩码 0x0658、阈值 93 %；并漏报率 5 %；芯片 ESP32-S3 240 MHz / 地址 0x40027430，同时电流 2092 mA。回归 pnbf29 在日志字段审查中记录地址 0x6003550C、功率 1266 mW；另采样率 50 kHz、端口 spidev0.0；偏移 0x0EB5、电压 13.2 V；误报率 14 %。按 D06-N032 pnbf29 口径，属性不变量给出深度 3 层；偏移 0x0F9C | 分辨率 x320 / 电流 628 mA，同时误报率 18 %；帧率 86 fps、版本 v9.3.7。
 
 ## 核心要点（8 条）（pnbf29）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k fake_i2s_codec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N032） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N032） |
 
-归档 pnbf29 记录 性能基线 结果：采样率 50 kHz，且偏移 0x0CEE，且帧率 45 fps、频率 80 kHz；另电压 11.2 V / 覆盖率 82 %。 核对 pnbf29 把「测试数据与替身：Fake I2S Codec」的回滚步骤拆为可复算项，其中 端口 /dev/ttyACM0，同时步长 1356 B；温度 53 °C；用例 47 个，并发 27 线程、分辨率 x240；另误差 150 %。 提醒 pnbf29：本页「测试数据与替身：Fake I2S Codec」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N032 记录不符，以官方最新页面为准并登记差异。
+归档 pnbf29 记录性能基线结果：采样率 50 kHz，且偏移 0x0CEE，且帧率 45 fps、频率 80 kHz；另电压 11.2 V / 覆盖率 82 %。核对 pnbf29 把「测试数据与替身：Fake I2S Codec」的回滚步骤拆为可复算项，其中端口 /dev/ttyACM0，同时步长 1356 B；温度 53 °C；用例 47 个，并发 27 线程、分辨率 x240；另误差 150 %。提醒 pnbf29：本页「测试数据与替身：Fake I2S Codec」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N032 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 # Fake I2S Codec 夹具与替身（D06-N032）
@@ -77,7 +76,7 @@ def test_fake_i2s_codec_6_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-N032）
+#  夹具与清理核验（D06-N032）
 set -euo pipefail
 pytest -q -k fake_i2s_codec --setup-show
 pytest -q -k fake_i2s_codec --basetemp=/tmp/opencode/r08_pytest_data-mock-fake-i2s-codec
@@ -146,22 +145,22 @@ python3 -m pytest -q -k fake_i2s_codec --junitxml=reports/data-mock-fake-i2s-cod
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B01F / 104 MHz / 41 ms / 3.4 V / 62% / 95 KB / 48 kHz / 16 bit / R08-D06 / E01082 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B01F / 104 MHz / 41 ms / 3.4 V / 62% / 95 KB / 48 kHz / 16 bit / E01082 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pnbf29）
 
-以 D06-N032 pnbf29 为基线，HIL 证据 需满足 掩码 0xCFB3；另种子 48083，电压 31.5 V，队列 3 项，且偏移 0x0140；端口 /dev/ttyUSB0。 归档 pnbf29 把「测试数据与替身：Fake I2S Codec」的性能基线拆为可复算项，其中 超时 1116 ms、并发 12 线程；校验 0x6D51；另缓冲 392 byte。 针对依赖版本场景，落地 pnbf29 复算 误报率 10 % / 依赖 38 个、版本 v5.0.7；另覆盖率 64 %；误差 43 %。
+以 D06-N032 pnbf29 为基线，HIL 证据需满足掩码 0xCFB3；另种子 48083，电压 31.5 V，队列 3 项，且偏移 0x0140；端口 /dev/ttyUSB0。归档 pnbf29 把「测试数据与替身：Fake I2S Codec」的性能基线拆为可复算项，其中超时 1116 ms、并发 12 线程；校验 0x6D51；另缓冲 392 byte。针对依赖版本场景，落地 pnbf29 复算误报率 10 % / 依赖 38 个、版本 v5.0.7；另覆盖率 64 %；误差 43 %。
 
-标注 pnbf29 在依赖版本审查中记录 行号 309 L / 队列 61 条 | 超时 508 ms，用例 59 个、芯片 RP2040 133 MHz，同时依赖 6 个；版本 v6.7.8。 按 D06-N032 pnbf29 口径，断言强度 给出 超时 1572 ms、误报率 9 %，行号 994 L / 用例 69 条；频率 200 Hz；掩码 0x8362。 复核 D06-N032 的条目时，pnbf29 与 变异杀死率 交叉验证 队列 11 项；另步长 4041 B；电压 8.2 V，同时采样率 109 kHz。
+标注 pnbf29 在依赖版本审查中记录行号 309 L / 队列 61 条 | 超时 508 ms，用例 59 个、芯片 RP2040 133 MHz，同时依赖 6 个；版本 v6.7.8。按 D06-N032 pnbf29 口径，断言强度给出超时 1572 ms、误报率 9 %，行号 994 L / 用例 69 条；频率 200 Hz；掩码 0x8362。复核 D06-N032 的条目时，pnbf29 与变异杀死率交叉验证队列 11 项；另步长 4041 B；电压 8.2 V，同时采样率 109 kHz。
 
-演练 pnbf29 对 资源释放路径 设置阈值并记录 缓冲 40 KB；电压 23.5 V；线程 S16_LE，并发 27 线程、掩码 0x4DDC。 抽检 pnbf29 对照 输出格式 与 断言强度，固化 频率 87 MHz，种子 52074，校验 0xE62D；另电压 4.6 V，且行号 410 L，功率 534 mW；频率分频 185。
+演练 pnbf29 对资源释放路径设置阈值并记录缓冲 40 KB；电压 23.5 V；线程 S16_LE，并发 27 线程、掩码 0x4DDC。抽检 pnbf29 对照输出格式与断言强度，固化频率 87 MHz，种子 52074，校验 0xE62D；另电压 4.6 V，且行号 410 L，功率 534 mW；频率分频 185。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「Fake I2S Codec」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest --collect-only -q -k fake_i2s_codec`，样本 6 条（D06-N032 / 样本 65 / 阈值 72% / 核验日期：2026-12-17）。
 - 失败案例为「data-mock 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/data-mock-fake-i2s-codec.xml` 重跑并检查 JUnit 报告（D06-N032 / 样本 82 / 阈值 79% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ python3 -m pytest -q -k fake_i2s_codec --junitxml=reports/data-mock-fake-i2s-cod
 
 ## 关联阅读（pnbf29）
 
-- R08 配套深化页：[r08-deepen-032-data-mock-fake-i2s-codec.md](r08-deepen-032-data-mock-fake-i2s-codec.md)
-- 同模块 R08 关联页（D06-N033）：[r08-033-data-mock-fake-camera-sensor.md](r08-033-data-mock-fake-camera-sensor.md)
+- 配套深化页：[r08-deepen-032-data-mock-fake-i2s-codec.md](r08-deepen-032-data-mock-fake-i2s-codec.md)
+- 同模块关联页（D06-N033）：[r08-033-data-mock-fake-camera-sensor.md](r08-033-data-mock-fake-camera-sensor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pnbf29）
@@ -181,3 +180,7 @@ python3 -m pytest -q -k fake_i2s_codec --junitxml=reports/data-mock-fake-i2s-cod
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的Fake 显示总线](./r08-031-data-mock-fake-display-bus.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的Fake 摄像头传感器](./r08-033-data-mock-fake-camera-sensor.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：提示注入红队——R06 失败案例、复现验证与清单"
-description: "提示注入红队：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "prompt", "deepen"]
+title: "深化：安全与合规：提示注入红队—— 失败案例、复现验证与清单"
+description: "提示注入红队：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "prompt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-011-prompt-injection-redteam.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CycloneDX 规范 · https://cyclonedx.org/specification/overview/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：提示注入红队——R06 失败案例、复现验证与清单
+# 安全与合规：提示注入红队—— 失败案例、复现验证与清单
 
-示例 uqcu60：超时 154 ms；总线 UART；频率 75 kHz；掩码 0xEF3F；温度 59 °C；功率 376 mW。 对照 uqcu60：接口 GPIO、频率 10 kHz、电压 2.6 V、温度 62 °C；主题 提示注入红队。 配置 uqcu60：电流 138 mA，样本 38 份，步长 53 KB，总线 PWM，校验 0x3D51。
+示例 uqcu60：超时 154 ms；总线 UART；频率 75 kHz；掩码 0xEF3F；温度 59 °C；功率 376 mW。对照 uqcu60：接口 GPIO、频率 10 kHz、电压 2.6 V、温度 62 °C；主题提示注入红队。配置 uqcu60：电流 138 mA，样本 38 份，步长 53 KB，总线 PWM，校验 0x3D51。
 
 ## 适用范围与核验口径（rettsj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 uqcu60：时钟 20 MHz；电压 3.5 V；超时 416 ms；步长 35 KB。 验收 uqcu60：功率 450 mW，样本 64 份，偏移 0x7B5A，重试 5 次，掩码 0x80DA，温度 27 °C。 复核 uqcu60：掩码 0x9560；样本 114 条；温度 86 °C；接口 PWM。
+核对 uqcu60：时钟 20 MHz；电压 3.5 V；超时 416 ms；步长 35 KB。验收 uqcu60：功率 450 mW，样本 64 份，偏移 0x7B5A，重试 5 次，掩码 0x80DA，温度 27 °C。复核 uqcu60：掩码 0x9560；样本 114 条；温度 86 °C；接口 PWM。
 
 ## 核心要点（8 条）（rettsj）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-011） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -22` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-011） |
 
-跟踪 uqcu60：重试 2 轮、时钟 194 MHz、接口 I2C、超时 229 ms。 口径 uqcu60：电压 3.5 V，频率 775 kHz，步长 11 B，接口 GPIO。 验收 uqcu60：重试 6 次；掩码 0xA914；样本 105 份；校验 0xAD1F；总线 CAN；步长 25 KB。
+跟踪 uqcu60：重试 2 轮、时钟 194 MHz、接口 I2C、超时 229 ms。口径 uqcu60：电压 3.5 V，频率 775 kHz，步长 11 B，接口 GPIO。验收 uqcu60：重试 6 次；掩码 0xA914；样本 105 份；校验 0xAD1F；总线 CAN；步长 25 KB。
 
 ```bash
 # 主题：提示注入红队（D13-deepen-011）
@@ -144,27 +142,31 @@ assert redact("password=secret12") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070DD / 72 MHz / 231 ms / 3.4 V / 92% / 285 KB / R06-D13 / E0902 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070DD / 72 MHz / 231 ms / 3.4 V / 92% / 285 KB / E0902 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rettsj）
 
-示例 uqcu60：样本 99 条，时钟 37 MHz，掩码 0xB4D7，偏移 0x689D，超时 330 ms，电压 3.3 V。 核对 uqcu60：样本 84 份，功率 809 mW，阈值 84 %，掩码 0xEF3F，校验 0x3D51，总线 DMA。 归档 uqcu60：时钟 119 MHz；阈值 86 %；电压 3.2 V；校验 0xAD1F；电流 184 mA；总线 DMA；命令 gitleaks detect --source .。
+示例 uqcu60：样本 99 条，时钟 37 MHz，掩码 0xB4D7，偏移 0x689D，超时 330 ms，电压 3.3 V。核对 uqcu60：样本 84 份，功率 809 mW，阈值 84 %，掩码 0xEF3F，校验 0x3D51，总线 DMA。归档 uqcu60：时钟 119 MHz；阈值 86 %；电压 3.2 V；校验 0xAD1F；电流 184 mA；总线 DMA；命令 gitleaks detect --source .。
 
-跟踪 uqcu60：总线 I2C；频率 335 kHz；电压 2.3 V；掩码 0xEF3F；温度 31 °C；阈值 88 %。 基线 uqcu60：偏移 0x3AB0；功率 856 mW；重试 1 轮；时钟 72 MHz。 样例 uqcu60：样本 62 条；功率 462 mW；总线 GPIO；步长 41 B；频率 517 kHz。
+跟踪 uqcu60：总线 I2C；频率 335 kHz；电压 2.3 V；掩码 0xEF3F；温度 31 °C；阈值 88 %。基线 uqcu60：偏移 0x3AB0；功率 856 mW；重试 1 轮；时钟 72 MHz。样例 uqcu60：样本 62 条；功率 462 mW；总线 GPIO；步长 41 B；频率 517 kHz。
 
-记录 uqcu60：校验 0x821F、偏移 0x5959、电压 2.9 V、温度 82 °C。 口径 uqcu60：超时 457 ms；电流 833 mA；掩码 0xB4D7；样本 87 组。 样例 uqcu60：阈值 76 %、频率 722 kHz、掩码 0xB4D7、温度 43 °C、功率 483 mW。 配置 uqcu60：步长 24 KB；总线 DMA；温度 89 °C；接口 UART。 口径 uqcu60：电流 202 mA；功率 627 mW；时钟 159 MHz；频率 181 kHz；阈值 79 %；温度 60 °C。
+记录 uqcu60：校验 0x821F、偏移 0x5959、电压 2.9 V、温度 82 °C。口径 uqcu60：超时 457 ms；电流 833 mA；掩码 0xB4D7；样本 87 组。样例 uqcu60：阈值 76 %、频率 722 kHz、掩码 0xB4D7、温度 43 °C、功率 483 mW。配置 uqcu60：步长 24 KB；总线 DMA；温度 89 °C；接口 UART。口径 uqcu60：电流 202 mA；功率 627 mW；时钟 159 MHz；频率 181 kHz；阈值 79 %；温度 60 °C。
 
 ## 关联阅读（rettsj）
 
-- R06 基础页：[r06-011-prompt-injection-redteam.md](r06-011-prompt-injection-redteam.md)
-- 同模块 R06 关联页（D13-new-010）：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
+- 基础页：[r06-011-prompt-injection-redteam.md](r06-011-prompt-injection-redteam.md)
+- 同模块关联页（D13-new-010）：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rettsj）
 
-复核 uqcu60：功率 243 mW；总线 GPIO；步长 61 KB；接口 I2C；时钟 140 MHz；电流 291 mA。 跟踪 uqcu60：电压 2.0 V；时钟 201 MHz；接口 UART；步长 13 B。 验收 uqcu60：校验 0x821F，时钟 141 MHz，阈值 57 %，电压 2.5 V，超时 428 ms。 示例 uqcu60：频率 343 kHz；接口 GPIO；总线 UART；电流 721 mA。 提醒 uqcu60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示注入红队」记录不符以官方最新页面为准。 核对 uqcu60：记录 D13-deepen-011 的主题为「提示注入红队」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+复核 uqcu60：功率 243 mW；总线 GPIO；步长 61 KB；接口 I2C；时钟 140 MHz；电流 291 mA。跟踪 uqcu60：电压 2.0 V；时钟 201 MHz；接口 UART；步长 13 B。验收 uqcu60：校验 0x821F，时钟 141 MHz，阈值 57 %，电压 2.5 V，超时 428 ms。示例 uqcu60：频率 343 kHz；接口 GPIO；总线 UART；电流 721 mA。提醒 uqcu60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示注入红队」记录不符以官方最新页面为准。核对 uqcu60：记录 D13-deepen-011 的主题为「提示注入红队」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：OTA 签名密钥—— 失败案例、复现验证与清单](./r06-deepen-010-ota-signing-key.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：仓库密钥扫描](./r07-001-sec-repo-secret-scan.md)

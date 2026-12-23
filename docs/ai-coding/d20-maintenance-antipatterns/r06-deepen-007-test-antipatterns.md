@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：测试反模式修订——R06 失败案例、复现验证与清单"
-description: "测试反模式修订：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "test", "deepen"]
+title: "深化：维护与误区：测试反模式修订—— 失败案例、复现验证与清单"
+description: "测试反模式修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-007-test-antipatterns.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：测试反模式修订——R06 失败案例、复现验证与清单
+# 维护与误区：测试反模式修订—— 失败案例、复现验证与清单
 
-示例 ywoa63：阈值 59 %、超时 600 ms、温度 67 °C、重试 3 轮、校验 0x999E。 配置 ywoa63：掩码 0xA7ED，接口 SPI，电流 448 mA，校验 0x4B0C，频率 271 kHz，重试 1 次；主题 测试反模式修订。 验收 ywoa63：电压 2.9 V，时钟 46 MHz，掩码 0xF57D，接口 UART，电流 68 mA，校验 0x8CD8。
+示例 ywoa63：阈值 59 %、超时 600 ms、温度 67 °C、重试 3 轮、校验 0x999E。配置 ywoa63：掩码 0xA7ED，接口 SPI，电流 448 mA，校验 0x4B0C，频率 271 kHz，重试 1 次；主题测试反模式修订。验收 ywoa63：电压 2.9 V，时钟 46 MHz，掩码 0xF57D，接口 UART，电流 68 mA，校验 0x8CD8。
 
 ## 适用范围与核验口径（zhitpi）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ywoa63：样本 104 份，阈值 83 %，步长 24 B，接口 UART，电压 2.4 V，功率 338 mW。 归档 ywoa63：超时 468 ms、样本 54 组、接口 DMA、掩码 0xE484、电流 796 mA、校验 0x8CD8。 复核 ywoa63：掩码 0xA7ED、温度 78 °C、重试 5 次、偏移 0x6D60、频率 290 kHz、电压 2.1 V。
+示例 ywoa63：样本 104 份，阈值 83 %，步长 24 B，接口 UART，电压 2.4 V，功率 338 mW。归档 ywoa63：超时 468 ms、样本 54 组、接口 DMA、掩码 0xE484、电流 796 mA、校验 0x8CD8。复核 ywoa63：掩码 0xA7ED、温度 78 °C、重试 5 次、偏移 0x6D60、频率 290 kHz、电压 2.1 V。
 
 ## 核心要点（8 条）（zhitpi）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-007） |
 | `python3 scripts/linkcheck.py --page test-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-007） |
 
-口径 ywoa63：温度 56 °C；步长 3 KB；时钟 198 MHz；总线 SPI；阈值 73 %。 对照 ywoa63：频率 445 kHz；电流 276 mA；样本 17 份；阈值 69 %；重试 3 轮；偏移 0x0C23。 样例 ywoa63：重试 8 次；偏移 0xABAD；超时 105 ms；样本 19 份；功率 533 mW。
+口径 ywoa63：温度 56 °C；步长 3 KB；时钟 198 MHz；总线 SPI；阈值 73 %。对照 ywoa63：频率 445 kHz；电流 276 mA；样本 17 份；阈值 69 %；重试 3 轮；偏移 0x0C23。样例 ywoa63：重试 8 次；偏移 0xABAD；超时 105 ms；样本 19 份；功率 533 mW。
 
 ```python
 # 主题：测试反模式修订（D20-deepen-007）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C05D / 112 MHz / 103 ms / 3.1 V / 77% / 157 KB / R06-D20 / E0537 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C05D / 112 MHz / 103 ms / 3.1 V / 77% / 157 KB / E0537 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zhitpi）
 
-对照 ywoa63：步长 45 KB；样本 18 份；掩码 0xF57D；时钟 18 MHz。 复核 ywoa63：频率 511 kHz，超时 432 ms，偏移 0x207B，步长 5 KB，阈值 83 %。 样例 ywoa63：校验 0xC89C；时钟 165 MHz；步长 21 B；偏移 0x6D60；命令 curl -sI https://docs.example/page。
+对照 ywoa63：步长 45 KB；样本 18 份；掩码 0xF57D；时钟 18 MHz。复核 ywoa63：频率 511 kHz，超时 432 ms，偏移 0x207B，步长 5 KB，阈值 83 %。样例 ywoa63：校验 0xC89C；时钟 165 MHz；步长 21 B；偏移 0x6D60；命令 curl -sI https://docs.example/page。
 
-验收 ywoa63：电流 714 mA，掩码 0x61A9，总线 ADC，阈值 85 %。 跟踪 ywoa63：掩码 0xA7ED；偏移 0xABAD；温度 80 °C；超时 275 ms；接口 PWM。 示例 ywoa63：超时 75 ms；偏移 0xABAD；校验 0xC3B9；接口 ADC；总线 UART。
+验收 ywoa63：电流 714 mA，掩码 0x61A9，总线 ADC，阈值 85 %。跟踪 ywoa63：掩码 0xA7ED；偏移 0xABAD；温度 80 °C；超时 275 ms；接口 PWM。示例 ywoa63：超时 75 ms；偏移 0xABAD；校验 0xC3B9；接口 ADC；总线 UART。
 
-跟踪 ywoa63：时钟 119 MHz；接口 UART；温度 43 °C；超时 249 ms；掩码 0x73FB。 配置 ywoa63：时钟 42 MHz、接口 DMA、偏移 0x207B、电压 2.2 V、步长 60 KB。 示例 ywoa63：电流 862 mA、总线 CAN、时钟 184 MHz、步长 14 B、温度 79 °C、校验 0x8CD8。 核对 ywoa63：掩码 0xA7ED，频率 110 kHz，超时 350 ms，阈值 73 %，功率 897 mW，电流 832 mA。 核对 ywoa63：样本 106 条；温度 17 °C；总线 ADC；阈值 63 %；接口 DMA；偏移 0x0C23。
+跟踪 ywoa63：时钟 119 MHz；接口 UART；温度 43 °C；超时 249 ms；掩码 0x73FB。配置 ywoa63：时钟 42 MHz、接口 DMA、偏移 0x207B、电压 2.2 V、步长 60 KB。示例 ywoa63：电流 862 mA、总线 CAN、时钟 184 MHz、步长 14 B、温度 79 °C、校验 0x8CD8。核对 ywoa63：掩码 0xA7ED，频率 110 kHz，超时 350 ms，阈值 73 %，功率 897 mW，电流 832 mA。核对 ywoa63：样本 106 条；温度 17 °C；总线 ADC；阈值 63 %；接口 DMA；偏移 0x0C23。
 
 ## 关联阅读（zhitpi）
 
-- R06 基础页：[r06-007-test-antipatterns.md](r06-007-test-antipatterns.md)
-- 同模块 R06 关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
+- 基础页：[r06-007-test-antipatterns.md](r06-007-test-antipatterns.md)
+- 同模块关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zhitpi）
 
-跟踪 ywoa63：频率 425 kHz，掩码 0x61A9，电流 412 mA，功率 809 mW，时钟 186 MHz，样本 43 组。 跟踪 ywoa63：掩码 0xA7ED、总线 DMA、重试 1 次、功率 80 mW。 核对 ywoa63：超时 515 ms；电压 2.0 V；偏移 0x207B；总线 DMA；重试 7 轮；步长 8 KB。 记录 ywoa63：电压 2.5 V、电流 631 mA、接口 GPIO、步长 20 KB。 提醒 ywoa63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试反模式修订」记录不符以官方最新页面为准。 核对 ywoa63：记录 D20-deepen-007 的主题为「测试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+跟踪 ywoa63：频率 425 kHz，掩码 0x61A9，电流 412 mA，功率 809 mW，时钟 186 MHz，样本 43 组。跟踪 ywoa63：掩码 0xA7ED、总线 DMA、重试 1 次、功率 80 mW。核对 ywoa63：超时 515 ms；电压 2.0 V；偏移 0x207B；总线 DMA；重试 7 轮；步长 8 KB。记录 ywoa63：电压 2.5 V、电流 631 mA、接口 GPIO、步长 20 KB。提醒 ywoa63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试反模式修订」记录不符以官方最新页面为准。核对 ywoa63：记录 D20-deepen-007 的主题为「测试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：过期价格与许可清理—— 失败案例、复现验证与清单](./r06-deepen-006-stale-price-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：调试反模式修订—— 失败案例、复现验证与清单](./r06-deepen-008-debug-antipatterns.md)

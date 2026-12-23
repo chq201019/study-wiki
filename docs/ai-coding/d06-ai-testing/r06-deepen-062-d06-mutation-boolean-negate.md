@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·布尔条件取反 的 AI 生成测试审查与失败修复——忽略分支"
-description: "覆盖率与盲区治理·布尔条件取反 的测试审查与失败修复（忽略分支）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·布尔条件取反的 AI 生成测试审查与失败修复——忽略分支"
+description: "覆盖率与盲区治理·布尔条件取反的测试审查与失败修复（忽略分支）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-062-d06-mutation-boolean-negate.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "llvm-cov export -summary-only build/coverage.json"
@@ -20,9 +18,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·布尔条件取反 的 AI 生成测试审查与失败修复——忽略分支
+# 覆盖率与盲区治理·布尔条件取反的 AI 生成测试审查与失败修复——忽略分支
 
-样例 vzob61：超时 270 ms，时钟 25 MHz，电流 795 mA，功率 226 mW。 复核 vzob61：接口 GPIO、电压 2.7 V、温度 37 °C、时钟 32 MHz、频率 729 kHz、校验 0x4622；主题 覆盖率与盲区治理·布尔条件取反 的测试审查与失败修复忽略分支。 配置 vzob61：偏移 0x0B86，频率 305 kHz，校验 0x34F8，总线 I2C，电压 2.3 V，重试 6 轮。
+样例 vzob61：超时 270 ms，时钟 25 MHz，电流 795 mA，功率 226 mW。复核 vzob61：接口 GPIO、电压 2.7 V、温度 37 °C、时钟 32 MHz、频率 729 kHz、校验 0x4622；主题覆盖率与盲区治理·布尔条件取反的测试审查与失败修复忽略分支。配置 vzob61：偏移 0x0B86，频率 305 kHz，校验 0x34F8，总线 I2C，电压 2.3 V，重试 6 轮。
 
 ## 适用范围与核验口径（qgmvjw）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 vzob61：电流 408 mA、温度 61 °C、接口 UART、阈值 69 %、掩码 0xAA05、样本 59 组。 基线 vzob61：掩码 0x2998；步长 45 B；温度 76 °C；总线 CAN；超时 54 ms。 基线 vzob61：重试 5 轮；样本 48 组；偏移 0x3230；超时 562 ms。
+样例 vzob61：电流 408 mA、温度 61 °C、接口 UART、阈值 69 %、掩码 0xAA05、样本 59 组。基线 vzob61：掩码 0x2998；步长 45 B；温度 76 °C；总线 CAN；超时 54 ms。基线 vzob61：重试 5 轮；样本 48 组；偏移 0x3230；超时 562 ms。
 
 ## 核心要点（8 条）（qgmvjw）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-062） |
 | `pytest -q -k boolean_negate --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-062） |
 
-归档 vzob61：阈值 84 %；偏移 0x145F；电流 207 mA；样本 65 条；温度 18 °C。 口径 vzob61：温度 84 °C，阈值 70 %，总线 UART，重试 1 轮。 核对 vzob61：时钟 64 MHz、阈值 67 %、总线 PWM、超时 427 ms、频率 282 kHz。
+归档 vzob61：阈值 84 %；偏移 0x145F；电流 207 mA；样本 65 条；温度 18 °C。口径 vzob61：温度 84 °C，阈值 70 %，总线 UART，重试 1 轮。核对 vzob61：时钟 64 MHz、阈值 67 %、总线 PWM、超时 427 ms、频率 282 kHz。
 
 ```python
 # AI 生成测试审查与修复（布尔条件取反，问题：忽略分支）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-062"
 
 ## 可核验事实清单（10 条）（qgmvjw）
 
-- **事实 1：** 记录 D06-deepen-062：布尔条件取反 使用 coverage.py / gcov / llvm-cov，主命令 `llvm-cov export -summary-only build/coverage.json`（0x0911 / 188 ms / 3.0 V / I2C / E0166 / 核验日期：2026-12-17）（D06-deepen-062）
+- **事实 1：** 记录 D06-deepen-062：布尔条件取反使用 coverage.py / gcov / llvm-cov，主命令 `llvm-cov export -summary-only build/coverage.json`（0x0911 / 188 ms / 3.0 V / I2C / E0166 / 核验日期：2026-12-17）（D06-deepen-062）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「布尔条件取反」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0CCD / 201 ms / 3.1 V / ADC / E0169 / 核验日期：2026-12-17）（D06-deepen-062）
 - **事实 3：** 失败模式：AI 生成测试出现「忽略分支」：总覆盖率 82% 但本次新增分支一行未测（0x0C47 / 214 ms / 3.2 V / DMA / E0172 / 核验日期：2026-12-17）（D06-deepen-062）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x00AF / 227 ms / 3.3 V / DMA / E0175 / 核验日期：2026-12-17）（D06-deepen-062）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-062"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009078 / 88 MHz / 130 ms / 3.2 V / 62% / 184 KB / R06-D06 / E01082 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009078 / 88 MHz / 130 ms / 3.2 V / 62% / 184 KB / E01082 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qgmvjw）
 
-样例 vzob61：超时 70 ms，总线 SPI，偏移 0x3230，接口 I2C，时钟 115 MHz。 归档 vzob61：步长 28 B，接口 UART，阈值 88 %，超时 511 ms。 跟踪 vzob61：掩码 0x2998，总线 SPI，电流 407 mA，功率 323 mW，电压 2.5 V；命令 llvm-cov export -summary-only build/coverage.json。
+样例 vzob61：超时 70 ms，总线 SPI，偏移 0x3230，接口 I2C，时钟 115 MHz。归档 vzob61：步长 28 B，接口 UART，阈值 88 %，超时 511 ms。跟踪 vzob61：掩码 0x2998，总线 SPI，电流 407 mA，功率 323 mW，电压 2.5 V；命令 llvm-cov export -summary-only build/coverage.json。
 
-示例 vzob61：样本 93 份，频率 385 kHz，超时 315 ms，校验 0x04FE，重试 3 轮，时钟 238 MHz。 复核 vzob61：重试 2 轮，接口 PWM，时钟 182 MHz，偏移 0x7684。 核对 vzob61：阈值 76 %、接口 UART、电压 2.1 V、电流 287 mA、总线 UART、偏移 0x9DC8。
+示例 vzob61：样本 93 份，频率 385 kHz，超时 315 ms，校验 0x04FE，重试 3 轮，时钟 238 MHz。复核 vzob61：重试 2 轮，接口 PWM，时钟 182 MHz，偏移 0x7684。核对 vzob61：阈值 76 %、接口 UART、电压 2.1 V、电流 287 mA、总线 UART、偏移 0x9DC8。
 
-示例 vzob61：重试 7 次，频率 437 kHz，电流 833 mA，功率 489 mW。 复核 vzob61：重试 2 轮、时钟 115 MHz、校验 0x34F8、总线 UART、样本 65 组。 核对 vzob61：功率 227 mW，校验 0xB101，频率 459 kHz，电压 2.9 V，步长 43 KB，阈值 79 %。 复核 vzob61：电流 881 mA，频率 55 kHz，样本 42 组，校验 0x04FE，掩码 0xAA05。 对照 vzob61：阈值 80 %、校验 0xB101、温度 95 °C、样本 20 份、频率 53 kHz、功率 465 mW。
+示例 vzob61：重试 7 次，频率 437 kHz，电流 833 mA，功率 489 mW。复核 vzob61：重试 2 轮、时钟 115 MHz、校验 0x34F8、总线 UART、样本 65 组。核对 vzob61：功率 227 mW，校验 0xB101，频率 459 kHz，电压 2.9 V，步长 43 KB，阈值 79 %。复核 vzob61：电流 881 mA，频率 55 kHz，样本 42 组，校验 0x04FE，掩码 0xAA05。对照 vzob61：阈值 80 %、校验 0xB101、温度 95 °C、样本 20 份、频率 53 kHz、功率 465 mW。
 
 ## 关联阅读（qgmvjw）
 
-- R06 基础页：[r06-062-d06-mutation-boolean-negate.md](r06-062-d06-mutation-boolean-negate.md)
-- 同模块 R06 关联页（D06-new-004）：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
+- 基础页：[r06-062-d06-mutation-boolean-negate.md](r06-062-d06-mutation-boolean-negate.md)
+- 同模块关联页（D06-new-004）：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qgmvjw）
 
-核对 vzob61：掩码 0x2998，超时 383 ms，温度 39 °C，接口 GPIO，电流 884 mA，样本 34 份。 归档 vzob61：接口 CAN；校验 0xB101；温度 40 °C；样本 37 条；超时 508 ms。 样例 vzob61：样本 13 条，电压 1.8 V，时钟 80 MHz，阈值 65 %，步长 63 B。 口径 vzob61：频率 665 kHz，时钟 59 MHz，偏移 0x3230，温度 78 °C，步长 55 KB。 提醒 vzob61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·布尔条件取反 的测试审查与失败修复忽略分支」记录不符以官方最新页面为准。 核对 vzob61：记录 D06-deepen-062 的主题为「覆盖率与盲区治理·布尔条件取反 的测试审查与失败修复忽略分支」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
+核对 vzob61：掩码 0x2998，超时 383 ms，温度 39 °C，接口 GPIO，电流 884 mA，样本 34 份。归档 vzob61：接口 CAN；校验 0xB101；温度 40 °C；样本 37 条；超时 508 ms。样例 vzob61：样本 13 条，电压 1.8 V，时钟 80 MHz，阈值 65 %，步长 63 B。口径 vzob61：频率 665 kHz，时钟 59 MHz，偏移 0x3230，温度 78 °C，步长 55 KB。提醒 vzob61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·布尔条件取反的测试审查与失败修复忽略分支」记录不符以官方最新页面为准。核对 vzob61：记录 D06-deepen-062 的主题为「覆盖率与盲区治理·布尔条件取反的测试审查与失败修复忽略分支」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·比较运算符边界的 AI 生成测试审查与失败修复——总覆盖误判](./r06-deepen-061-d06-mutation-boundary-operator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·返回值替换的 AI 生成测试审查与失败修复——忽略异常](./r06-deepen-063-d06-mutation-return-value.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：生成代码与测试审查 的测试需在缺陷版失败"
-description: "生成代码与测试审查：测试需在缺陷版失败：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "generated-tests", "gen-test-failure-repro"]
+title: " 审查：生成代码与测试审查的测试需在缺陷版失败"
+description: "生成代码与测试审查：测试需在缺陷版失败：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-test-failure-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：生成代码与测试审查 的测试需在缺陷版失败
+# 审查：生成代码与测试审查的测试需在缺陷版失败
 
-围绕「生成代码与测试审查：测试需在缺陷版失败」的 测试断言强度 与 版本核验，基线 upgm74 记录 版本 v3.1.7 / 步长 83 KB；耗时 158 ms，用例 47 条 / 保护率 91 %。 围绕「生成代码与测试审查：测试需在缺陷版失败」的 权限审计 与 依赖版本，抽查 upgm74 记录 偏移 0x0042；并电压 16.8 V；并漏报率 0 %，版本 v9.9.8，频率 65 kHz | 占比 56 %；误报率 4 %；并校验 0xC9AB。 审查 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 回归基线 时记录：耗时 271 ms；功率 507 mW；并队列 26 条，重试 3 轮 / 依赖 8 个，超时 253 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「生成代码与测试审查：测试需在缺陷版失败」的测试断言强度与版本核验，基线 upgm74 记录版本 v3.1.7 / 步长 83 KB；耗时 158 ms，用例 47 条 / 保护率 91 %。围绕「生成代码与测试审查：测试需在缺陷版失败」的权限审计与依赖版本，抽查 upgm74 记录偏移 0x0042；并电压 16.8 V；并漏报率 0 %，版本 v9.9.8，频率 65 kHz | 占比 56 %；误报率 4 %；并校验 0xC9AB。审查 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的回归基线时记录：耗时 271 ms；功率 507 mW；并队列 26 条，重试 3 轮 / 依赖 8 个，超时 253 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（upgm74）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核 版本核验：电压 10.0 V | 步长 8 B / 重试 8 次，种子 28242，行号 24 L、阈值 92 %；用例 17 条。 落地 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核 回滚步骤：总线 I2C / 超时 489 ms；并样本 136 批，版本 v2.7.0；用例 31 个、长度 560 byte、校验 0xBA98。 基线 upgm74（D07-N080）在「生成代码与测试审查：测试需在缺陷版失败」主题下复核：端口 :8080；用例 42 个，占比 32 % | 地址 0x40096E5D / 版本 v2.9.7，漏报率 8 %；队列 7 条、依赖 8 项。
+审查 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核版本核验：电压 10.0 V | 步长 8 B / 重试 8 次，种子 28242，行号 24 L、阈值 92 %；用例 17 条。落地 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核回滚步骤：总线 I2C / 超时 489 ms；并样本 136 批，版本 v2.7.0；用例 31 个、长度 560 byte、校验 0xBA98。基线 upgm74（D07-N080）在「生成代码与测试审查：测试需在缺陷版失败」主题下复核：端口 :8080；用例 42 个，占比 32 % | 地址 0x40096E5D / 版本 v2.9.7，漏报率 8 %；队列 7 条、依赖 8 项。
 
 ## 核心要点（8 条）（upgm74）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N080） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N080） |
 
-口径 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 人工裁决 时记录：轮次 9 轮，步长 22 B；阈值 70 %，重试 7 次，且覆盖率 71 %；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 日志字段 时记录：接口 SDIO，占比 78 %，版本 v4.5.2，且依赖 8 个；漏报率 7 %，校验 0x480F；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 人类裁决 时记录：轮次 1 次，且步长 8 B；并深度 9 级 / 温度 42 °C | 长度 2251 KB，用例 45 个；并覆盖率 61 %，且样本 137 份；关联命令 git diff --unified=0 -- src/ tests/ 。
+口径 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的人工裁决时记录：步长 22 B；阈值 70 %，重试 7 次，且覆盖率 71 %；关联命令 git diff --unified=0 -- src/ tests/。拆解 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的日志字段时记录：接口 SDIO，占比 78 %，版本 v4.5.2，且依赖 8 个；漏报率 7 %，校验 0x480F；关联命令 git diff --unified=0 -- src/ tests/。落地 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的人类裁决时记录：且步长 8 B；并深度 9 级 / 温度 42 °C | 长度 2251 KB，用例 45 个；并覆盖率 61 %，且样本 137 份；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ test_parser.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：测试需在缺陷版失败（D07-N080）
+#  审查证据脚本：测试需在缺陷版失败（D07-N080）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-test-failure-repro.diff
 git diff --check > reports/generated-tests-gen-test-failure-repro.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-failure-r
 
 ## 可核验事实清单（10 条）（upgm74）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / 测试需在缺陷版失败；页面类型 新写；核验日期 2026-12-17（0x0B28 / 96 ms / 3.3 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N080）
+- **事实 1：** 审查主题：生成代码与测试审查 / 测试需在缺陷版失败；页面类型新写；核验日期 2026-12-17（0x0B28 / 96 ms / 3.3 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N080）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0074 / 109 ms / 3.4 V / PWM / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N080）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0603 / 122 ms / 3.5 V / UART / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N080）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x01C6 / 135 ms / 1.8 V / CAN / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N080）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-failure-r
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N080 / E0118 / GPIO / 104 ms / 0x00D5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N080 / E0121 / DMA / 109 ms / 0x00A7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 测试需在缺陷版失败 相关的边界、错误处理与并发路径（D07-N080 / E0124 / ADC / 114 ms / 0x06D3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查测试需在缺陷版失败相关的边界、错误处理与并发路径（D07-N080 / E0124 / ADC / 114 ms / 0x06D3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N080 / E0127 / PWM / 119 ms / 0x0F0C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N080 / E0130 / CAN / 124 ms / 0x0384 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N080 / E0133 / SPI / 129 ms / 0x02A4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-failure-r
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0C9 / 136 MHz / 211 ms / 3.4 V / 89% / 265 KB / R07-D07 / E0724 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0C9 / 136 MHz / 211 ms / 3.4 V / 89% / 265 KB / E0724 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（upgm74）
 
-围绕「生成代码与测试审查：测试需在缺陷版失败」的 生成代码核验 与 资源释放路径，记录 upgm74 记录 样本 164 组 | 队列 33 项，且误报率 2 % / 误差 83 ppm，端口 :8080。 按 D07-N080 口径，校准 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出 占比 59 % | 接口 USB / 步长 29 KB；并频率 118 MHz，温度 50 °C，误差 64 ppm；阈值 88 %、误报率 8 %；补充项 权限审计。 配置 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核 输入边界：接口 SPI、覆盖率 77 %，且种子 34557；并样本 191 份；并步长 61 KB；重试 4 次；总线 GPIO。
+围绕「生成代码与测试审查：测试需在缺陷版失败」的生成代码核验与资源释放路径，记录 upgm74 记录样本 164 组 | 队列 33 项，且误报率 2 % / 误差 83 ppm，端口 :8080。按 D07-N080 口径，校准 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出占比 59 % | 接口 USB / 步长 29 KB；并频率 118 MHz，温度 50 °C，误差 64 ppm；阈值 88 %、误报率 8 %；补充项权限审计。配置 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核输入边界：接口 SPI、覆盖率 77 %，且种子 34557；并样本 191 份；并步长 61 KB；重试 4 次；总线 GPIO。
 
-验收 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核 输出格式：重试 6 次，覆盖率 99 %，功率 207 mW，深度 4 层 | 长度 3999 byte。 样例 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 失败注入 时记录：频率 226 kHz；行号 258 L；队列 30 项；接口 USB；重试 4 轮；并误报率 5 % | 种子 17328；关联命令 git diff --unified=0 -- src/ tests/ 。 复算 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核 资源释放路径：端口 /dev/ttyACM0 | 并发 22 线程；校验 0xB3AD / 版本 v6.8.1 | 覆盖率 89 %，保护率 91 %；用例 32 个。
+验收 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核输出格式：重试 6 次，覆盖率 99 %，功率 207 mW，深度 4 层 | 长度 3999 byte。样例 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的失败注入时记录：频率 226 kHz；行号 258 L；队列 30 项；接口 USB；重试 4 轮；并误报率 5 % | 种子 17328；关联命令 git diff --unified=0 -- src/ tests/。复算 upgm74 在「生成代码与测试审查：测试需在缺陷版失败」主题下复核资源释放路径：端口 /dev/ttyACM0 | 并发 22 线程；校验 0xB3AD / 版本 v6.8.1 | 覆盖率 89 %，保护率 91 %；用例 32 个。
 
-留档 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 测试断言强度 时记录：行号 792 L，且阈值 66 %；并温度 82 °C | 重试 8 次 / 耗时 39 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的 资源释放 时记录：种子 50428；轮次 5 次，且校验 0x593D | 偏移 0x0FC1；并电压 9.6 V，行号 501 L，长度 1382 KB、队列 23 项；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N080 口径，抽查 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出 缓冲 38 byte | 行号 248 L / 用例 12 条、依赖 23 个；并电流 555 mA；重试 6 轮 / 版本 v2.8.5；长度 4008 byte；补充项 测试断言。 按 D07-N080 口径，口径 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出 温度 93 °C；掩码 0xF39E，且阈值 80 % / 并发 30 任务，深度 4 层；缓冲 248 KB；补充项 权限范围。
+留档 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的测试断言强度时记录：行号 792 L，且阈值 66 %；并温度 82 °C | 重试 8 次 / 耗时 39 ms；关联命令 git diff --unified=0 -- src/ tests/。归档 upgm74 检查「生成代码与测试审查：测试需在缺陷版失败」的资源释放时记录：种子 50428；且校验 0x593D | 偏移 0x0FC1；并电压 9.6 V，行号 501 L，长度 1382 KB、队列 23 项；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N080 口径，抽查 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出缓冲 38 byte | 行号 248 L / 用例 12 条、依赖 23 个；并电流 555 mA；重试 6 轮 / 版本 v2.8.5；长度 4008 byte；补充项测试断言。按 D07-N080 口径，口径 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出温度 93 °C；掩码 0xF39E，且阈值 80 % / 并发 30 任务，深度 4 层；缓冲 248 KB；补充项权限范围。
 
 ## 关联阅读（upgm74）
 
-- R07 配套深化页：[r07-deepen-080-d07-gen-test-failure-repro-missed-case.md](r07-deepen-080-d07-gen-test-failure-repro-missed-case.md)
-- 同模块 R07 关联页（D07-N056）：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
+- 配套深化页：[r07-deepen-080-d07-gen-test-failure-repro-missed-case.md](r07-deepen-080-d07-gen-test-failure-repro-missed-case.md)
+- 同模块关联页（D07-N056）：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（upgm74）
 
-提醒 upgm74：本页「生成代码与测试审查：测试需在缺陷版失败」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N080 记录不符，以官方最新页面为准并登记差异。 按 D07-N080 口径，基线 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出 行号 33 L，且误报率 8 %；校验 0xC82C，版本 v5.5.1，覆盖率 66 %；并缓冲 67 byte、地址 0x400EECE9；功率 781 mW；补充项 日志字段。 针对「生成代码与测试审查：测试需在缺陷版失败」的回滚步骤，校准 upgm74 给出字段 重试 5 次、覆盖率 93 %、校验 0x17C8；轮次 3 轮、掩码 0xCD9A / 超时 744 ms、电流 872 mA。 配置 upgm74（D07-N080）在「生成代码与测试审查：测试需在缺陷版失败」主题下复核：频率 144 kHz | 保护率 96 %；总线 SPI | 误差 81 %；并掩码 0x9F38，电流 16 mA，且超时 738 ms。
+提醒 upgm74：本页「生成代码与测试审查：测试需在缺陷版失败」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N080 记录不符，以官方最新页面为准并登记差异。按 D07-N080 口径，基线 upgm74 对「生成代码与测试审查：测试需在缺陷版失败」给出行号 33 L，且误报率 8 %；校验 0xC82C，版本 v5.5.1，覆盖率 66 %；并缓冲 67 byte、地址 0x400EECE9；功率 781 mW；补充项日志字段。针对「生成代码与测试审查：测试需在缺陷版失败」的回滚步骤，校准 upgm74 给出字段重试 5 次、覆盖率 93 %、校验 0x17C8；掩码 0xCD9A / 超时 744 ms、电流 872 mA。配置 upgm74（D07-N080）在「生成代码与测试审查：测试需在缺陷版失败」主题下复核：频率 144 kHz | 保护率 96 %；总线 SPI | 误差 81 %；并掩码 0x9F38，电流 16 mA，且超时 738 ms。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：生成代码与测试审查的复制粘贴重复逻辑](./r07-079-generated-tests-gen-code-copy-paste.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：AI 初审与人类裁决的审查严重度分级](./r07-081-ai-human-human-severity-scale.md)

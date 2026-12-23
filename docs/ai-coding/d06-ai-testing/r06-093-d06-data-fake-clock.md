@@ -1,9 +1,8 @@
 ---
-title: "测试数据、夹具与测试替身：假时钟 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：假时钟：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "fake"]
+title: "测试数据、夹具与测试替身：假时钟的工厂、假时钟、Fake HAL、快照与 teardown"
+description: "测试数据、夹具与测试替身：假时钟：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "fake"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 测试数据、夹具与测试替身：假时钟 的工厂、假时钟、Fake HAL、快照与 teardown
+# 测试数据、夹具与测试替身：假时钟的工厂、假时钟、Fake HAL、快照与 teardown
 
-样例 nwfp95：功率 706 mW，频率 476 kHz，电压 1.9 V，步长 27 B，样本 81 组，阈值 94 %。 对照 nwfp95：偏移 0xAD2A，总线 PWM，样本 90 条，重试 2 次，频率 66 kHz，超时 433 ms；主题 测试数据、夹具与测试替身：假时钟。 示例 nwfp95：超时 479 ms，偏移 0xEF03，频率 160 kHz，阈值 94 %，电压 3.1 V，掩码 0xB751。
+样例 nwfp95：功率 706 mW，频率 476 kHz，电压 1.9 V，步长 27 B，样本 81 组，阈值 94 %。对照 nwfp95：偏移 0xAD2A，总线 PWM，样本 90 条，重试 2 次，频率 66 kHz，超时 433 ms；主题测试数据、夹具与测试替身：假时钟。示例 nwfp95：超时 479 ms，偏移 0xEF03，频率 160 kHz，阈值 94 %，电压 3.1 V，掩码 0xB751。
 
 ## 适用范围与核验口径（rlvgee）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nwfp95：掩码 0x2DCE，总线 GPIO，校验 0x0F39，频率 195 kHz，电压 2.8 V，电流 346 mA。 对照 nwfp95：时钟 42 MHz，样本 78 组，温度 74 °C，频率 566 kHz，总线 CAN，掩码 0xB751。 验收 nwfp95：温度 87 °C，校验 0x93BE，功率 140 mW，电流 26 mA，总线 PWM，超时 326 ms。
+记录 nwfp95：掩码 0x2DCE，总线 GPIO，校验 0x0F39，频率 195 kHz，电压 2.8 V，电流 346 mA。对照 nwfp95：时钟 42 MHz，样本 78 组，温度 74 °C，频率 566 kHz，总线 CAN，掩码 0xB751。验收 nwfp95：温度 87 °C，校验 0x93BE，功率 140 mW，电流 26 mA，总线 PWM，超时 326 ms。
 
 ## 核心要点（8 条）（rlvgee）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k fake_clock` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-093） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-093） |
 
-核对 nwfp95：步长 31 B，频率 315 kHz，超时 301 ms，样本 87 条。 对照 nwfp95：重试 1 次；步长 54 B；功率 461 mW；时钟 35 MHz；电流 498 mA；样本 22 条。 口径 nwfp95：时钟 131 MHz；超时 231 ms；校验 0x0F39；频率 11 kHz。
+核对 nwfp95：步长 31 B，频率 315 kHz，超时 301 ms，样本 87 条。对照 nwfp95：重试 1 次；步长 54 B；功率 461 mW；时钟 35 MHz；电流 498 mA；样本 22 条。口径 nwfp95：时钟 131 MHz；超时 231 ms；校验 0x0F39；频率 11 kHz。
 
 ```python
 # 假时钟 夹具与替身（D06-new-093）
@@ -97,7 +96,7 @@ python3 -m pytest -q -k fake_clock --junitxml=reports/data-fake-clock.xml
 
 ## 可核验事实清单（10 条）（rlvgee）
 
-- **事实 1：** 记录 D06-new-093：假时钟 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x00F0 / 236 ms / 2.2 V / ADC / E0122 / 核验日期：2026-12-17）（D06-new-093）
+- **事实 1：** 记录 D06-new-093：假时钟使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x00F0 / 236 ms / 2.2 V / ADC / E0122 / 核验日期：2026-12-17）（D06-new-093）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「假时钟」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0333 / 9 ms / 2.3 V / CAN / E0125 / 核验日期：2026-12-17）（D06-new-093）
 - **事实 3：** 失败模式：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0926 / 22 ms / 2.4 V / SPI / E0128 / 核验日期：2026-12-17）（D06-new-093）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0619 / 35 ms / 2.5 V / I2C / E0131 / 核验日期：2026-12-17）（D06-new-093）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k fake_clock --junitxml=reports/data-fake-clock.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C074 / 112 MHz / 126 ms / 3.1 V / 73% / 180 KB / R06-D06 / E0778 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C074 / 112 MHz / 126 ms / 3.1 V / 73% / 180 KB / E0778 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rlvgee）
 
-示例 nwfp95：总线 UART，频率 72 kHz，阈值 70 %，接口 I2C，温度 76 °C。 跟踪 nwfp95：接口 UART，重试 1 轮，偏移 0x8091，超时 477 ms。 跟踪 nwfp95：校验 0x336D，接口 I2C，步长 11 KB，偏移 0x42BC，功率 453 mW；命令 pytest --setup-show。
+示例 nwfp95：总线 UART，频率 72 kHz，阈值 70 %，接口 I2C，温度 76 °C。跟踪 nwfp95：接口 UART，重试 1 轮，偏移 0x8091，超时 477 ms。跟踪 nwfp95：校验 0x336D，接口 I2C，步长 11 KB，偏移 0x42BC，功率 453 mW；命令 pytest --setup-show。
 
-验收 nwfp95：功率 287 mW；步长 60 KB；超时 269 ms；频率 620 kHz；校验 0x9D1E。 复核 nwfp95：偏移 0xAD2A，功率 66 mW，温度 89 °C，阈值 68 %。 口径 nwfp95：电流 523 mA、总线 PWM、频率 506 kHz、掩码 0xD815。
+验收 nwfp95：功率 287 mW；步长 60 KB；超时 269 ms；频率 620 kHz；校验 0x9D1E。复核 nwfp95：偏移 0xAD2A，功率 66 mW，温度 89 °C，阈值 68 %。口径 nwfp95：电流 523 mA、总线 PWM、频率 506 kHz、掩码 0xD815。
 
-口径 nwfp95：电流 319 mA；频率 486 kHz；时钟 234 MHz；样本 76 份。 基线 nwfp95：接口 DMA；阈值 73 %；时钟 132 MHz；掩码 0xD815；超时 257 ms。 口径 nwfp95：时钟 111 MHz，电流 534 mA，步长 50 B，总线 DMA。 归档 nwfp95：超时 62 ms；阈值 65 %；总线 SPI；重试 2 次。 归档 nwfp95：超时 587 ms，样本 49 组，功率 101 mW，电流 38 mA，阈值 77 %，偏移 0xCF94。
+口径 nwfp95：电流 319 mA；频率 486 kHz；时钟 234 MHz；样本 76 份。基线 nwfp95：接口 DMA；阈值 73 %；时钟 132 MHz；掩码 0xD815；超时 257 ms。口径 nwfp95：时钟 111 MHz，电流 534 mA，步长 50 B，总线 DMA。归档 nwfp95：超时 62 ms；阈值 65 %；总线 SPI；重试 2 次。归档 nwfp95：超时 587 ms，样本 49 组，功率 101 mW，电流 38 mA，阈值 77 %，偏移 0xCF94。
 
 ## 关联阅读（rlvgee）
 
-- R06 配套深化页：[r06-deepen-093-d06-data-fake-clock.md](r06-deepen-093-d06-data-fake-clock.md)
-- 同模块 R06 关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
+- 配套深化页：[r06-deepen-093-d06-data-fake-clock.md](r06-deepen-093-d06-data-fake-clock.md)
+- 同模块关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 zwf68：样本 83 条，阈值 81%，超时 441 ms，校验 0x05DF，DMA 总线 71 MHz，主题 测试数据、夹具与测试替身：假时钟，核验日期 2026-12-17。 记录 zwf68：样本 61 条，阈值 80%，超时 162 ms，校验 0x0101，DMA 总线 201 MHz，主题 测试数据、夹具与测试替身：假时钟，核验日期 2026-12-17。 记录 zwf68：样本 19 条，阈值 61%，超时 182 ms，校验 0x09CD，UART 总线 155 MHz，主题 测试数据、夹具与测试替身：假时钟，核验日期 2026-12-17。
+记录 zwf68：样本 83 条，阈值 81%，超时 441 ms，校验 0x05DF，DMA 总线 71 MHz，主题测试数据、夹具与测试替身：假时钟，核验日期 2026-12-17。记录 zwf68：样本 61 条，阈值 80%，超时 162 ms，校验 0x0101，DMA 总线 201 MHz，主题测试数据、夹具与测试替身：假时钟，核验日期 2026-12-17。记录 zwf68：样本 19 条，阈值 61%，超时 182 ms，校验 0x09CD，UART 总线 155 MHz，主题测试数据、夹具与测试替身：假时钟，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rlvgee）
 
-验收 nwfp95：总线 UART、重试 7 次、步长 49 B、功率 52 mW。 复核 nwfp95：电压 3.6 V；重试 6 次；超时 538 ms；校验 0x5A84；电流 120 mA。 基线 nwfp95：重试 6 轮；功率 874 mW；频率 562 kHz；温度 91 °C；掩码 0xCF67；总线 DMA。 记录 nwfp95：功率 756 mW，频率 342 kHz，电压 2.0 V，阈值 66 %，接口 CAN，电流 653 mA。 提醒 nwfp95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：假时钟」记录不符以官方最新页面为准。 核对 nwfp95：记录 D06-new-093 的主题为「测试数据、夹具与测试替身：假时钟」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
+验收 nwfp95：总线 UART、重试 7 次、步长 49 B、功率 52 mW。复核 nwfp95：电压 3.6 V；重试 6 次；超时 538 ms；校验 0x5A84；电流 120 mA。基线 nwfp95：重试 6 轮；功率 874 mW；频率 562 kHz；温度 91 °C；掩码 0xCF67；总线 DMA。记录 nwfp95：功率 756 mW，频率 342 kHz，电压 2.0 V，阈值 66 %，接口 CAN，电流 653 mA。提醒 nwfp95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：假时钟」记录不符以官方最新页面为准。核对 nwfp95：记录 D06-new-093 的主题为「测试数据、夹具与测试替身：假时钟」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：夹具清理的工厂、假时钟、Fake HAL、快照与 teardown](./r06-092-d06-data-fixture-teardown.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：Fake GPIO HAL 的工厂、假时钟、Fake HAL、快照与](./r06-094-d06-data-fake-gpio.md)

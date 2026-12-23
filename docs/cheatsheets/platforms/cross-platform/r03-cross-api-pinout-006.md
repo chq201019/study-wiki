@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-S3 ↔ ATmega328P 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S3 ↔ ATmega328P · R03-006）"
-description: "ESP32-S3 ↔ ATmega328P 引脚映射速查表：UART 波特率误差与晶振时钟引脚；适用 ESP32-S3 ↔ ATmega328P 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-S3 ↔ ATmega328P 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S3 ↔ ATmega328P）"
+description: "ESP32-S3 ↔ ATmega328P 引脚映射速查表：UART 波特率误差与晶振时钟引脚；适用 ESP32-S3 ↔ ATmega328P 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-api"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ ATmega328P / ESP32-S3 ↔ ATmega328P / ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h）"
 ---
 
-# 跨平台 API 对照｜ESP32-S3 ↔ ATmega328P 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S3 ↔ ATmega328P · R03-006）
+# 跨平台 API 对照｜ESP32-S3 ↔ ATmega328P 引脚映射速查表：UART 波特率误差与晶振时钟引脚（ESP32-S3 ↔ ATmega328P）
 
-> **适用型号/版本**：ESP32-S3 ↔ ATmega328P（代表：ESP32-S3 ↔ ATmega328P）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ESP32-S3 ↔ ATmega328P（代表：ESP32-S3 ↔ ATmega328P）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-006
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: UART 波特率误差与晶振时钟引脚 | 适用: ESP32-S3 ↔ ATmega328P | TX=GPIO43 RX=GPIO44
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### ATmega328P 侧片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: UART 波特率误差与晶振时钟引脚 | 适用: ESP32-S3 ↔ ATmega328P | USART0 115200@16MHz */
 #include <avr/io.h>
 void r03_usart0_tx(void) {
@@ -101,68 +99,68 @@ void r03_usart0_tx(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-S3 ↔ ATmega328P 的「UART 波特率误差与晶振时钟引脚」，先在实板或仿真中复验 ATmega328P：D0/RX（PD0，串口下载占时勿用），再对照 ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32-S3 与 ATmega328P；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S3 ↔ ATmega328P 的「UART 波特率误差与晶振时钟引脚」，先在实板或仿真中复验 ATmega328P：D0/RX（PD0，串口下载占时勿用），再对照 ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32-S3 与 ATmega328P；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ATmega328P：UDR 写入前未查 UDRE/未清 TXC 导致丢字节/中断重复。
 - ATmega328P：UART 帧错误/数据溢出（DOR）未读 UDR 清标志。
 - ATmega328P：UBRR 计算与 F_CPU 不一致导致波特率偏差/乱码。
-- 复现边界：R03-006 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 ATmega328P；迁移前先比对本表「UART 波特率误差与晶振时钟引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ ATmega328P）：围绕「UART 波特率误差与晶振时钟引脚」在 ATmega328P：D0/RX（PD0，串口下载占时勿用） 上搭建最小复验，记录 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 的输出，并查验 `ATmega328P：UCSR0A` 的读回值。
-- 任务 B：以 ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） 作交叉比对，对照 `ATmega328P：UCSR0B` 与 `ESP32-S3：WS2812 灯带（GPIO21，RMT TX）` 比对波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） 作交叉比对，对照 `ATmega328P：UCSR0B` 与 `ESP32-S3：WS2812 灯带（GPIO21，RMT TX）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-S3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）」边界场景，按本页定位步骤排查并用 `arduino-cli compile --fqbn arduino:avr:uno` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ ATmega328P｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ ATmega328P｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ESP32-S3 ↔ ATmega328P | ESP32-S3 ↔ ATmega328P
+#  复核命令单 | ESP32-S3 ↔ ATmega328P | ESP32-S3 ↔ ATmega328P
 # 主题: UART 波特率误差与晶振时钟引脚 | 总线: UART | 焦点: ATmega328P：D0/RX（PD0，串口下载占时勿用）
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATmega328P：D0/RX（PD0，串口下载占时勿用）；ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） | ATmega328P：D0/RX（PD0，串口下载占时勿用） / ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） 复用与电平核对 | R03-006-P426 |
-| 寄存器与标志 | ATmega328P：UCSR0C / ATmega328P：UBRR0H | 示例地址 0x6C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-006-R141 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T086 |
-| 错误注入与恢复 | ESP32-S3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） | 轮询超时 11 ms；清标志后重试并记录波形 | R03-006-E005 |
-| 复核命令与证据 | `arduino-cli compile --fqbn arduino:avr:uno` | ESP32-S3 ↔ ATmega328P；保留日志/抓包/寄存器读回 | R03-006-C970 |
+| 本页引脚组合 | ATmega328P：D0/RX（PD0，串口下载占时勿用）；ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） | ATmega328P：D0/RX（PD0，串口下载占时勿用） / ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） 复用与电平核对 | |
+| 寄存器与标志 | ATmega328P：UCSR0C / ATmega328P：UBRR0H | 示例地址 0x6C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） | 轮询超时 11 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arduino-cli compile --fqbn arduino:avr:uno` | ESP32-S3 ↔ ATmega328P；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：ATmega328P：D0/RX（PD0，串口下载占时勿用） → ATmega328P：UCSR0C → ESP32-S3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） → `arduino-cli compile --fqbn arduino:avr:uno`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-cross-api-uart-3283；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x3C 0x25 0x75 0x1D 41` | UART 回显/帧解析比对 | R03-006-V522 |
-| V2 | `3F 0D 0A 0xE6 0x5A 0xB2 0xB5 41` | UART 回显/帧解析比对 | R03-006-V904 |
-| V3 | `3F 0D 0A 0x7E 0xAB 0x50 0x8E 41` | UART 回显/帧解析比对 | R03-006-V418 |
-| V4 | `3F 0D 0A 0x86 0x83 0x7F 0x6A 41` | UART 回显/帧解析比对 | R03-006-V925 |
-| V5 | `3F 0D 0A 0x2C 0x9A 0x22 0xC0 41` | UART 回显/帧解析比对 | R03-006-V269 |
-| V6 | `3F 0D 0A 0xE5 0x43 0x20 0x8B 41` | UART 回显/帧解析比对 | R03-006-V911 |
-| V7 | `3F 0D 0A 0xBD 0x57 0x63 0x62 41` | UART 回显/帧解析比对 | R03-006-V936 |
-| V8 | `3F 0D 0A 0x4C 0x10 0x36 0x06 41` | UART 回显/帧解析比对 | R03-006-V353 |
+| V1 | `3F 0D 0A 0x3C 0x25 0x75 0x1D 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xE6 0x5A 0xB2 0xB5 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x7E 0xAB 0x50 0x8E 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x86 0x83 0x7F 0x6A 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x2C 0x9A 0x22 0xC0 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xE5 0x43 0x20 0x8B 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xBD 0x57 0x63 0x62 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x4C 0x10 0x36 0x06 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6C; SPEED=300000; BITRATE=125k; SAMPLE=77; TIMEOUT_MS=11
-echo 'R03-006 uart cross-api 306667'
+echo ' uart cross-api 306667'
 ```
 
 ## 来源与口径
@@ -181,5 +179,9 @@ echo 'R03-006 uart cross-api 306667'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-cross-api-pinout-007.md)
-- [上一轮同类速查表 R02](./r02-cross-api-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-pinout-007.md)
+- [上一轮同类速查表](./r02-cross-api-pinout-006.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32-S3 ↔ nRF54 引脚映射速查表：UART 隔离/浪涌保护](./r03-cross-api-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-S3 ↔ ATtiny 引脚映射速查表：CAN TX/RX 收](./r03-cross-api-pinout-007.md)

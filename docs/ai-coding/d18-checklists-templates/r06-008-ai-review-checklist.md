@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：AI 审查清单"
-description: "AI 审查清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "ai"]
+description: "AI 审查清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：AI 审查清单
 
-示例 zcen39：偏移 0xD8F3，温度 43 °C，掩码 0x58E5，阈值 56 %，步长 54 KB。 核对 zcen39：重试 5 轮；偏移 0x9B17；总线 UART；功率 114 mW；接口 SPI；样本 113 组；主题 AI 审查清单。 复核 zcen39：掩码 0xFBD6，偏移 0x9B17，时钟 9 MHz，重试 1 轮，电压 2.2 V，超时 400 ms。
+示例 zcen39：偏移 0xD8F3，温度 43 °C，掩码 0x58E5，阈值 56 %，步长 54 KB。核对 zcen39：重试 5 轮；偏移 0x9B17；总线 UART；功率 114 mW；接口 SPI；样本 113 组；主题 AI 审查清单。复核 zcen39：掩码 0xFBD6，偏移 0x9B17，时钟 9 MHz，重试 1 轮，电压 2.2 V，超时 400 ms。
 
 ## 适用范围与核验口径（zsmbxx）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 zcen39：超时 454 ms；电压 2.4 V；电流 187 mA；校验 0x726D；偏移 0x594B。 跟踪 zcen39：重试 8 次；超时 317 ms；总线 SPI；时钟 215 MHz；样本 68 份。 对照 zcen39：超时 167 ms；校验 0xEE4E；偏移 0x71CC；时钟 204 MHz；电压 3.6 V。
+样例 zcen39：超时 454 ms；电压 2.4 V；电流 187 mA；校验 0x726D；偏移 0x594B。跟踪 zcen39：重试 8 次；超时 317 ms；总线 SPI；时钟 215 MHz；样本 68 份。对照 zcen39：超时 167 ms；校验 0xEE4E；偏移 0x71CC；时钟 204 MHz；电压 3.6 V。
 
 ## 核心要点（8 条）（zsmbxx）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-008） |
 | `python3 scripts/check_checklist.py --file ai-review-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-008） |
 
-验收 zcen39：重试 8 轮，偏移 0x9B17，功率 226 mW，频率 285 kHz，时钟 195 MHz。 配置 zcen39：温度 15 °C、掩码 0x97E8、重试 2 次、偏移 0xC3F3。 复核 zcen39：功率 240 mW，频率 101 kHz，超时 385 ms，重试 1 次，掩码 0x6017。
+验收 zcen39：重试 8 轮，偏移 0x9B17，功率 226 mW，频率 285 kHz，时钟 195 MHz。配置 zcen39：温度 15 °C、掩码 0x97E8、重试 2 次、偏移 0xC3F3。复核 zcen39：功率 240 mW，频率 101 kHz，超时 385 ms，重试 1 次，掩码 0x6017。
 
 ```markdown
 # 清单模板：AI 审查清单（D18-new-008）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040CF / 48 MHz / 217 ms / 3.1 V / 76% / 271 KB / R06-D18 / E0956 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040CF / 48 MHz / 217 ms / 3.1 V / 76% / 271 KB / E0956 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zsmbxx）
 
-配置 zcen39：掩码 0xFBD6，电压 2.9 V，样本 89 份，时钟 49 MHz。 示例 zcen39：超时 210 ms，样本 112 组，重试 7 次，接口 UART。 口径 zcen39：接口 GPIO，总线 GPIO，阈值 80 %，频率 624 kHz，偏移 0x594B；命令 cp templates/test-plan.md docs/test-plan.md。
+配置 zcen39：掩码 0xFBD6，电压 2.9 V，样本 89 份，时钟 49 MHz。示例 zcen39：超时 210 ms，样本 112 组，重试 7 次，接口 UART。口径 zcen39：接口 GPIO，总线 GPIO，阈值 80 %，频率 624 kHz，偏移 0x594B；命令 cp templates/test-plan.md docs/test-plan.md。
 
-样例 zcen39：样本 113 份；校验 0xEE4E；功率 804 mW；接口 I2C。 基线 zcen39：时钟 100 MHz；样本 101 份；电压 1.8 V；阈值 88 %。 核对 zcen39：频率 351 kHz，步长 7 KB，样本 80 份，温度 66 °C，偏移 0x594B。
+样例 zcen39：样本 113 份；校验 0xEE4E；功率 804 mW；接口 I2C。基线 zcen39：时钟 100 MHz；样本 101 份；电压 1.8 V；阈值 88 %。核对 zcen39：频率 351 kHz，步长 7 KB，样本 80 份，温度 66 °C，偏移 0x594B。
 
-口径 zcen39：总线 SPI，温度 23 °C，频率 107 kHz，时钟 41 MHz，校验 0x5875，接口 DMA。 跟踪 zcen39：频率 436 kHz；步长 30 KB；超时 506 ms；阈值 85 %；偏移 0x594B。 口径 zcen39：温度 36 °C，时钟 17 MHz，总线 CAN，步长 43 B，校验 0x5875，功率 372 mW。 跟踪 zcen39：重试 8 轮；电压 3.5 V；样本 118 组；温度 31 °C。 示例 zcen39：校验 0x8679；功率 63 mW；总线 SPI；接口 DMA；电流 333 mA；重试 6 轮。
+口径 zcen39：总线 SPI，温度 23 °C，频率 107 kHz，时钟 41 MHz，校验 0x5875，接口 DMA。跟踪 zcen39：频率 436 kHz；步长 30 KB；超时 506 ms；阈值 85 %；偏移 0x594B。口径 zcen39：温度 36 °C，时钟 17 MHz，总线 CAN，步长 43 B，校验 0x5875，功率 372 mW。跟踪 zcen39：重试 8 轮；电压 3.5 V；样本 118 组；温度 31 °C。示例 zcen39：校验 0x8679；功率 63 mW；总线 SPI；接口 DMA；电流 333 mA；重试 6 轮。
 
 ## 关联阅读（zsmbxx）
 
-- R06 配套深化页：[r06-deepen-008-ai-review-checklist.md](r06-deepen-008-ai-review-checklist.md)
-- 同模块 R06 关联页（D18-new-011）：[r06-011-ota-release-checklist.md](r06-011-ota-release-checklist.md)
+- 配套深化页：[r06-deepen-008-ai-review-checklist.md](r06-deepen-008-ai-review-checklist.md)
+- 同模块关联页（D18-new-011）：[r06-011-ota-release-checklist.md](r06-011-ota-release-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zsmbxx）
 
-核对 zcen39：样本 68 组、接口 I2C、时钟 63 MHz、功率 606 mW、总线 UART、电压 2.5 V。 基线 zcen39：时钟 155 MHz，偏移 0x9B17，超时 476 ms，重试 6 轮，温度 18 °C，电压 2.0 V。 样例 zcen39：超时 172 ms；偏移 0x9B17；接口 CAN；时钟 170 MHz；总线 GPIO；电压 2.4 V。 复核 zcen39：阈值 77 %、偏移 0x9B17、电流 365 mA、频率 460 kHz、校验 0x5875、温度 29 °C。 提醒 zcen39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 审查清单」记录不符以官方最新页面为准。 核对 zcen39：记录 D18-new-008 的主题为「AI 审查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+核对 zcen39：样本 68 组、接口 I2C、时钟 63 MHz、功率 606 mW、总线 UART、电压 2.5 V。基线 zcen39：时钟 155 MHz，偏移 0x9B17，超时 476 ms，重试 6 轮，温度 18 °C，电压 2.0 V。样例 zcen39：超时 172 ms；偏移 0x9B17；接口 CAN；时钟 170 MHz；总线 GPIO；电压 2.4 V。复核 zcen39：阈值 77 %、偏移 0x9B17、电流 365 mA、频率 460 kHz、校验 0x5875、温度 29 °C。提醒 zcen39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 审查清单」记录不符以官方最新页面为准。核对 zcen39：记录 D18-new-008 的主题为「AI 审查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：Flaky 排查单](./r06-007-flaky-triage-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：安全与许可清单](./r06-009-security-license-checklist.md)

@@ -1,9 +1,8 @@
 ---
 title: "LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板"
-description: "搭建包含成功率、成本、延迟、失败分布与回归趋势的看板；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r05", "评测与持续改进", "新写", "lorawan", "topic/lorawan"]
+description: "搭建包含成功率、成本、延迟、失败分布与回归趋势的看板；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板
 
-「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-new-012）。 本页按 评测与质量看板 组织：验收命令为 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…`，通过标准为「指标口径文档化」，核验日期 2026-12-16；算例口径 种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）。
+「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-new-012）。本页按评测与质量看板组织：验收命令为 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…`，通过标准为「指标口径文档化」，核验日期 2026-12-16；算例口径种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）。
 
 ## 输入与约束锚点：LoRa/LoRaWAN 入网与距离排错…（D19-new-012）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D19-new-012）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D19-new-012）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D19-new-012）
-- **事实 9：** 搭建包含成功率、成本、延迟、失败分布与回归趋势的看板：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D19-new-012）
+- **事实 9：** 搭建包含成功率、成本、延迟、失败分布与回归趋势的看板：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D19-new-012）
 - **事实 10：** 种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）（D19-new-012）
 
 ## 问题背景与适用边界：LoRa/LoRaWAN 入网与距离排错…（D19-new-012）
 
-把「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」当作一次可复跑的小工程（D19-new-012）：对象 LoRa/LoRaWAN 入网与距离排错，关键约束 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，并用 评测与质量看板 固定变量。（记录 S0389-8721/1） 操作时先读 Semtech SX1276 产品页 的版本与章节，再对照本地 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异。（记录 S0389-8721/2）
+把「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」当作一次可复跑的小工程（D19-new-012）：对象 LoRa/LoRaWAN 入网与距离排错，关键约束 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，并用评测与质量看板固定变量。（记录 S0389-8721/1） 操作时先读 Semtech SX1276 产品页的版本与章节，再对照本地 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异。（记录 S0389-8721/2）
 
-现场核对项（D19-new-012）：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00，同时保留 S0389-8721 的原始输出。 现场记录要点：SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；填写时附上 D19-new-012 与编号 S0389-8721。 工作底稿里应保留这一条：典型故障现象：上报距离只有 200 m（D19-new-012 / S0389-8721）。
+现场核对项（D19-new-012）：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00，同时保留 S0389-8721 的原始输出。现场记录要点：SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；填写时附上 D19-new-012 与编号 S0389-8721。工作底稿里应保留这一条：典型故障现象：上报距离只有 200 m（D19-new-012 / S0389-8721）。
 
-结合 LoRa/LoRaWAN 入网与距离排错 的现场条件，典型故障现象：网关收不到 uplink；在 D19-new-012 中以 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 复验并登记 S0389-8721。 面向 LoRa/LoRaWAN 入网与距离排错，日志样例：W (6500) lorawan: JoinAccept not received, retry 1；若偏差超阈值，按 D19-new-012 的步骤回退（S0389-8721）。 本页 D19-new-012 的种子算例（S0389-8721）：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（USD 0.000824）。
+结合 LoRa/LoRaWAN 入网与距离排错的现场条件，典型故障现象：网关收不到 uplink；在 D19-new-012 中以 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 复验并登记 S0389-8721。面向 LoRa/LoRaWAN 入网与距离排错，日志样例：W (6500) lorawan: JoinAccept not received, retry 1；若偏差超阈值，按 D19-new-012 的步骤回退（S0389-8721）。本页 D19-new-012 的种子算例（S0389-8721）：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（USD 0.000824）。
 
-风险前置检查：指标口径不一致；同时避免 看板无下钻无法定位。两项都要写成失败注入或回归用例（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」）。（记录 S0389-8721/3） 完成后把本页 D19-new-012 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S0389-8721/4）
+风险前置检查：指标口径不一致；同时避免看板无下钻无法定位。两项都要写成失败注入或回归用例（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」）。（记录 S0389-8721/3） 完成后把本页 D19-new-012 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S0389-8721/4）
 
-检查 D19-new-012 时不要漏掉：接入评测/调用/CI 数据；把它对应到编号 S0389-8721 的命令输出。 把上述事实落到 LoRa/LoRaWAN 入网与距离排错 场景：异常阈值告警到负责人，支持点击下钻到失败样本与轨迹。（D19-new-012），最终以 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 输出复核（D19-new-012 / S0389-8721）。 工作底稿里应保留这一条：看板指标定期评审，淘汰无用指标避免噪声。（D19-new-012）（D19-new-012 / S0389-8721）。 记录 D19-new-012/S0389-8721 的示例参数：37 B 帧、0xE9F5 校验、-44 dBm、16 s 退避、709/509 token（USD 0.000824）。
+检查 D19-new-012 时不要漏掉：接入评测/调用/CI 数据；把它对应到编号 S0389-8721 的命令输出。把上述事实落到 LoRa/LoRaWAN 入网与距离排错场景：异常阈值告警到负责人，支持点击下钻到失败样本与轨迹。（D19-new-012），最终以 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 输出复核（D19-new-012 / S0389-8721）。工作底稿里应保留这一条：看板指标定期评审，淘汰无用指标避免噪声。（D19-new-012）（D19-new-012 / S0389-8721）。记录 D19-new-012/S0389-8721 的示例参数：37 B 帧、0xE9F5 校验、-44 dBm、16 s 退避、709/509 token（USD 0.000824）。
 
-「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」（D19-new-012）不假设读者记住手册细节，先把 LoRa/LoRaWAN 入网与距离排错 的寄存器/协议字段与 评测与质量看板 的观测点放到同一证据目录。（记录 S0389-8721/5） 编号 S0389-8721（D19-new-012）的算例条件：CRC16=0xE9F5，帧长 37 B，信号 -44 dBm，重试退避 16 s，预算 709+509 token（USD 0.000824）。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LoRa/LoRaWAN 入网与距离排错 故障先读本页清单避免重复踩坑（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」）。（记录 S0389-8721/6）
+「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」（D19-new-012）不假设读者记住手册细节，先把 LoRa/LoRaWAN 入网与距离排错的寄存器/协议字段与评测与质量看板的观测点放到同一证据目录。（记录 S0389-8721/5） 编号 S0389-8721（D19-new-012）的算例条件：CRC16=0xE9F5，帧长 37 B，信号 -44 dBm，重试退避 16 s，预算 709+509 token（USD 0.000824）。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LoRa/LoRaWAN 入网与距离排错故障先读本页清单避免重复踩坑（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」）。（记录 S0389-8721/6）
 
-工作底稿里应保留这一条：SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D19-new-012）（D19-new-012 / S0389-8721）。 把上述事实落到 LoRa/LoRaWAN 入网与距离排错 场景：LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D19-new-012），最终以 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 输出复核（D19-new-012 / S0389-8721）。 复核清单第 D19-new-012 项：种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）（D19-new-012）（编号 S0389-8721）。
+工作底稿里应保留这一条：SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D19-new-012）（D19-new-012 / S0389-8721）。把上述事实落到 LoRa/LoRaWAN 入网与距离排错场景：LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D19-new-012），最终以 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 输出复核（D19-new-012 / S0389-8721）。复核清单第 D19-new-012 项：种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）（D19-new-012）（编号 S0389-8721）。
 
 ## 操作要点（8 条）（D19-new-012）
 
-1. **范围与完成定义。** 「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」的第一约束是边界：对象 LoRa/LoRaWAN 入网与距离排错，方法 评测与质量看板，禁止把示例值当实测，任何范围外优化另立任务。 记录 D19-new-012：对象 LoRa/LoRaWAN 入网与距离排错，方法 评测与质量看板，验收命令 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 eval-dashboard，来源锚点 Semtech SX1276 产品页，算例/预算 种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）。
-3. **事实参数与口径。** 引用官方来源 Semtech SX1276 产品页 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D19-new-012：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D19-new-012：先执行 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D19-new-012）：指标口径文档化；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D19-new-012）：指标口径不一致；次级风险 看板无下钻无法定位。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D19-new-012）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D19-new-012）：下次重跑 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」的第一约束是边界：对象 LoRa/LoRaWAN 入网与距离排错，方法评测与质量看板，禁止把示例值当实测，任何范围外优化另立任务。记录 D19-new-012：对象 LoRa/LoRaWAN 入网与距离排错，方法评测与质量看板，验收命令 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 eval-dashboard，来源锚点 Semtech SX1276 产品页，算例/预算种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824）。
+3. **事实参数与口径。** 引用官方来源 Semtech SX1276 产品页时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D19-new-012：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D19-new-012：先执行 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D19-new-012）：指标口径文档化；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D19-new-012）：指标口径不一致；次级风险看板无下钻无法定位。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D19-new-012）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D19-new-012）：下次重跑 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D19-new-012）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 评测与质量看板 的路径改写后执行，输出与版本需保存到证据目录（记录 D19-new-012）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与评测与质量看板的路径改写后执行，输出与版本需保存到证据目录（记录 D19-new-012）。
 
 ```bash
 python3 tools/dashboard_export.py --since 2026-12-01 --out dashboard.json
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D19-new-012）
 
-- **误区 1：** 把「指标口径不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-new-012）。 纠正：看板无下钻无法定位（记录 D19-new-012）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D19-new-012）。 纠正：告警过多疲劳（记录 D19-new-012）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 看板无下钻无法定位，必须保留失败输出与 diff（D19-new-012）。 纠正：数据缺失未发现（记录 D19-new-012）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824） 仅作口径说明，上板需仪器与环境记录（D19-new-012）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D19-new-012）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-new-012）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D19-new-012）。
+- **误区 1：** 把「指标口径不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-new-012）。纠正：看板无下钻无法定位（记录 D19-new-012）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D19-new-012）。纠正：告警过多疲劳（记录 D19-new-012）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖看板无下钻无法定位，必须保留失败输出与 diff（D19-new-012）。纠正：数据缺失未发现（记录 D19-new-012）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 389 示例：帧长 37 B、CRC16=0xE9F5、RSSI -44 dBm、退避 16 s、输入约 709 token/输出约 509 token（示例单价折算 USD 0.000824） 仅作口径说明，上板需仪器与环境记录（D19-new-012）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D19-new-012）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-new-012）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D19-new-012）。
 
 ## 核对清单（D19-new-012）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D19-new-012）
 - [ ] 连续 100 帧上报丢包 <2%（D19-new-012）
 - [ ] 已保存 `python3 tools/dashboard_export.py --since 2026-12-01 --out das…` 的原始输出、退出码与版本/日期（2026-12-16…（D19-new-012）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D19-new-012）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D19-new-012）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D19-new-012）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D19-new-012）
 
 ## 关联页面（D19-new-012）
 
-- R05 配套深化页：[r05-deepen-012-eval-dashboard-upgrade-regression.md](r05-deepen-012-eval-dashboard-upgrade-regression.md)
+- 配套深化页：[r05-deepen-012-eval-dashboard-upgrade-regression.md](r05-deepen-012-eval-dashboard-upgrade-regression.md)
 - 同模块关联：[r05-002-eval-wireless-agent.md](r05-002-eval-wireless-agent.md)
 - 跨模块阅读 D02：[r05-001-task-brief-wifi-provision.md](../d02-context-prompting/r05-001-task-brief-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D19-new-012）
 
-以下来源用于「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」R05 口径核对（记录 D19-new-012），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「LoRa/LoRaWAN 入网与距离排错场景下的评测与质量看板」 口径核对（记录 D19-new-012），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-012）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-012）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-012）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-012）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-012）
+
+---
+
+**上一篇**：[A/B 实验与灰度：BLE GATT 实战](./r05-011-eval-ab-experiment.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测集设计：以太网 PHY 实战——跨工具同任务对照](./r05-deepen-001-eval-set-design-cross-tool.md)

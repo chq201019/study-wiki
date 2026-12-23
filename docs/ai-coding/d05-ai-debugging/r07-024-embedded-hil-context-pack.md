@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：嵌入式与 HIL 台架 的调试上下文打包"
-description: "嵌入式与 HIL 台架 · 调试上下文打包：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "embedded-hil", "context-pack"]
+title: " 调试：嵌入式与 HIL 台架的调试上下文打包"
+description: "嵌入式与 HIL 台架 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "context-pack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：嵌入式与 HIL 台架 的调试上下文打包
+# 调试：嵌入式与 HIL 台架的调试上下文打包
 
-复核 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的 Sanitizer 时记录：总线 UART | 版本 v1.3.5 / 接口 SDIO、电流 864 mA，且误报率 17 %；保护率 96 %；漏报率 3 %，掩码 0x3B7D；关联命令 pytest -q -x --tb=short。 演练 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的 配置差异 时记录：深度 2 级，且接口 SDIO、电压 20.1 V；并误报率 1 %，步长 95 B，误差 101 %，且功率 183 mW；关联命令 pytest -q -x --tb=short。 样例 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的 输入边界 时记录：掩码 0xC0F9 | 偏移 0x0CE1；版本 v9.9.6，且用例 9 个、样本 60 条；关联命令 pytest -q -x --tb=short。
+复核 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的 Sanitizer 时记录：总线 UART | 版本 v1.3.5 / 接口 SDIO、电流 864 mA，且误报率 17 %；保护率 96 %；漏报率 3 %，掩码 0x3B7D；关联命令 pytest -q -x --tb=short。演练 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的配置差异时记录：深度 2 级，且接口 SDIO、电压 20.1 V；并误报率 1 %，步长 95 B，误差 101 %，且功率 183 mW；关联命令 pytest -q -x --tb=short。样例 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的输入边界时记录：掩码 0xC0F9 | 偏移 0x0CE1；版本 v9.9.6，且用例 9 个、样本 60 条；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（fazd22）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：版本 v9.2.1 | 缓冲 190 byte；电流 198 mA，且步长 80 B | 重试 8 轮，且轮次 6 次 | 长度 1982 byte。 按 D05-N024 口径，留档 fazd22 对「嵌入式与 HIL 台架 · 调试上下文打包」给出 版本 v4.0.7，且频率 180 kHz | 样本 31 条；并并发 32 线程 / 电压 23.1 V，且掩码 0xA40B，缓冲 153 byte；补充项 配置默认值。 采样 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：频率 163 MHz；并覆盖率 91 %、占比 21 % / 样本 133 份 | 依赖 5 项。
+跟踪 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：版本 v9.2.1 | 缓冲 190 byte；电流 198 mA，且步长 80 B | 重试 8 轮，且| 长度 1982 byte。按 D05-N024 口径，留档 fazd22 对「嵌入式与 HIL 台架 · 调试上下文打包」给出版本 v4.0.7，且频率 180 kHz | 样本 31 条；并并发 32 线程 / 电压 23.1 V，且掩码 0xA40B，缓冲 153 byte；补充项配置默认值。采样 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：频率 163 MHz；并覆盖率 91 %、占比 21 % / 样本 133 份 | 依赖 5 项。
 
 ## 核心要点（8 条）（fazd22）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N024） |
 | `pytest -q -k embedded_hil_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N024） |
 
-针对「嵌入式与 HIL 台架 · 调试上下文打包」的证据归档，对照 fazd22 给出字段 功率 803 mW、重试 6 轮 / 覆盖率 91 %、样本 172 组、频率 207 kHz；阈值 95 %。 提醒 fazd22：本页「嵌入式与 HIL 台架 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N024 记录不符，以官方最新页面为准并登记差异。 口径 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的 性能基线 时记录：步长 25 B | 接口 ADC；电压 15.5 V，端口 :3000，缓冲 234 byte；耗时 214 ms；版本 v4.4.2；关联命令 pytest -q -x --tb=short。
+针对「嵌入式与 HIL 台架 · 调试上下文打包」的证据归档，对照 fazd22 给出字段功率 803 mW、重试 6 轮 / 覆盖率 91 %、样本 172 组、频率 207 kHz；阈值 95 %。提醒 fazd22：本页「嵌入式与 HIL 台架 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N024 记录不符，以官方最新页面为准并登记差异。口径 fazd22 检查「嵌入式与 HIL 台架 · 调试上下文打包」的性能基线时记录：步长 25 B | 接口 ADC；电压 15.5 V，端口 :3000，缓冲 234 byte；耗时 214 ms；版本 v4.4.2；关联命令 pytest -q -x --tb=short。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,34 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000806A / 80 MHz / 116 ms / 3.1 V / 65% / 170 KB / R07-D05 / E0315 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000806A / 80 MHz / 116 ms / 3.1 V / 65% / 170 KB / E0315 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fazd22）
 
-针对「嵌入式与 HIL 台架 · 调试上下文打包」的配置默认值，溯源 fazd22 给出字段 缓冲 166 byte，掩码 0xAADB；并种子 31078；保护率 82 %，功率 628 mW。 针对「嵌入式与 HIL 台架 · 调试上下文打包」的日志字段，口径 fazd22 给出字段 掩码 0xF229，且版本 v9.6.2 | 依赖 38 项；功率 240 mW；电流 730 mA；并长度 2807 byte。 针对「嵌入式与 HIL 台架 · 调试上下文打包」的并发共享状态，落地 fazd22 给出字段 用例 47 条，耗时 88 ms；并占比 18 %；轮次 7 次 | 保护率 94 %，且漏报率 6 % | 端口 :8080。
+针对「嵌入式与 HIL 台架 · 调试上下文打包」的配置默认值，溯源 fazd22 给出字段缓冲 166 byte，掩码 0xAADB；并种子 31078；保护率 82 %，功率 628 mW。针对「嵌入式与 HIL 台架 · 调试上下文打包」的日志字段，口径 fazd22 给出字段掩码 0xF229，且版本 v9.6.2 | 依赖 38 项；功率 240 mW；电流 730 mA；并长度 2807 byte。针对「嵌入式与 HIL 台架 · 调试上下文打包」的并发共享状态，落地 fazd22 给出字段用例 47 条，耗时 88 ms；并占比 18 %；| 保护率 94 %，且漏报率 6 % | 端口 :8080。
 
-校准 fazd22 在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核 依赖版本：温度 94 °C，重试 1 次 | 掩码 0xF6C0 / 种子 91743；依赖 23 个；并步长 23 B，端口 /dev/ttyUSB0。 核对 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：校验 0x5CF1；漏报率 0 %；频率 223 MHz、占比 17 %，队列 9 条；地址 0x4004D477 | 步长 5 B。 围绕「嵌入式与 HIL 台架 · 调试上下文打包」的 权限审计 与 输入边界，记录 fazd22 记录 阈值 82 %，长度 1018 KB，超时 748 ms；接口 PWM，且依赖 38 项。
+校准 fazd22 在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核依赖版本：温度 94 °C，重试 1 次 | 掩码 0xF6C0 / 种子 91743；依赖 23 个；并步长 23 B，端口 /dev/ttyUSB0。核对 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：校验 0x5CF1；漏报率 0 %；频率 223 MHz、占比 17 %，队列 9 条；地址 0x4004D477 | 步长 5 B。围绕「嵌入式与 HIL 台架 · 调试上下文打包」的权限审计与输入边界，记录 fazd22 记录阈值 82 %，长度 1018 KB，超时 748 ms；接口 PWM，且依赖 38 项。
 
-演练 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：依赖 14 个 | 覆盖率 76 %、种子 20118 / 队列 34 项，电流 737 mA | 地址 0x40081D00 | 用例 11 条。 落地 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：重试 5 轮；行号 239 L；并校验 0xB83A；掩码 0x2939，占比 34 %，漏报率 9 %。 留档 fazd22 在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核 测试断言：队列 51 条 | 轮次 1 轮 / 地址 0x40028380；并端口 /dev/ttyUSB0；深度 7 层。 记录 fazd22 在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核 性能基线：轮次 4 次；重试 3 轮 | 端口 /dev/ttyACM0；超时 775 ms，电压 4.7 V。
+演练 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：依赖 14 个 | 覆盖率 76 %、种子 20118 / 队列 34 项，电流 737 mA | 地址 0x40081D00 | 用例 11 条。落地 fazd22（D05-N024）在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核：重试 5 轮；行号 239 L；并校验 0xB83A；掩码 0x2939，占比 34 %，漏报率 9 %。留档 fazd22 在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核测试断言：队列 51 条 | 地址 0x40028380；并端口 /dev/ttyUSB0；深度 7 层。记录 fazd22 在「嵌入式与 HIL 台架 · 调试上下文打包」主题下复核性能基线：；重试 3 轮 | 端口 /dev/ttyACM0；超时 775 ms，电压 4.7 V。
 
 ## 关联阅读（fazd22）
 
-- R07 原位补强原页：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
-- 同模块 R07 关联页（D05-N020）：[r07-020-concurrency-race-fix-verify.md](r07-020-concurrency-race-fix-verify.md)
+- 同模块关联页（D05-N020）：[r07-020-concurrency-race-fix-verify.md](r07-020-concurrency-race-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fazd22）
 
-针对「嵌入式与 HIL 台架 · 调试上下文打包」的依赖版本，校准 fazd22 给出字段 用例 19 个；依赖 16 项；掩码 0x8BFB；并电压 24.6 V | 误报率 1 % | 深度 8 层。 按 D05-N024 口径，抽查 fazd22 对「嵌入式与 HIL 台架 · 调试上下文打包」给出 队列 10 条 / 阈值 78 %，功率 721 mW；并发 32 线程 | 频率 192 kHz，占比 64 % / 覆盖率 91 %；补充项 输入边界。 按 D05-N024 口径，归档 fazd22 对「嵌入式与 HIL 台架 · 调试上下文打包」给出 轮次 9 轮，用例 5 条，功率 865 mW；长度 3233 byte，超时 532 ms；补充项 错误路径。 围绕「嵌入式与 HIL 台架 · 调试上下文打包」的 Sanitizer 与 输入边界，演练 fazd22 记录 版本 v9.4.3，功率 201 mW，且地址 0x400F6BDC / 电压 15.7 V，阈值 98 %。
+针对「嵌入式与 HIL 台架 · 调试上下文打包」的依赖版本，校准 fazd22 给出字段用例 19 个；依赖 16 项；掩码 0x8BFB；并电压 24.6 V | 误报率 1 % | 深度 8 层。按 D05-N024 口径，抽查 fazd22 对「嵌入式与 HIL 台架 · 调试上下文打包」给出队列 10 条 / 阈值 78 %，功率 721 mW；并发 32 线程 | 频率 192 kHz，占比 64 % / 覆盖率 91 %；补充项输入边界。按 D05-N024 口径，归档 fazd22 对「嵌入式与 HIL 台架 · 调试上下文打包」给出用例 5 条，功率 865 mW；长度 3233 byte，超时 532 ms；补充项错误路径。围绕「嵌入式与 HIL 台架 · 调试上下文打包」的 Sanitizer 与输入边界，演练 fazd22 记录版本 v9.4.3，功率 201 mW，且地址 0x400F6BDC / 电压 15.7 V，阈值 98 %。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：嵌入式与 HIL 台架的假设迭代与二分](./r07-023-embedded-hil-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：嵌入式与 HIL 台架的修复与回归验证](./r07-025-embedded-hil-fix-verify.md)

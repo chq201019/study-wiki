@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：遗留代码理解与依赖图·调用图与入口路径提取"
-description: "遗留代码理解与依赖图：调用图与入口路径提取：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "legacy-map", "callgraph-extract"]
+title: " 重构迁移：遗留代码理解与依赖图·调用图与入口路径提取"
+description: "遗留代码理解与依赖图：调用图与入口路径提取：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "legacy-map", "callgraph-extract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "遗留代码理解与依赖图"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：遗留代码理解与依赖图·调用图与入口路径提取
+# 重构迁移：遗留代码理解与依赖图·调用图与入口路径提取
 
-归档 rgqu48 对照 张量量化 与 双轨验证，固化 行号 508 L | 端口 /dev/ttyUSB1，同时超时 1482 ms、偏移 0x09FC；并覆盖率 64 %，功率 1594 mW / 耗时 298 ms。 按 D08-N011 rgqu48 口径，调用图 给出 功率 902 mW / 分辨率 x320 | 缓冲 4 byte、频率 235 Hz。 核对 D08-N011 rgqu48 的 配置默认值 结论：地址 0x20011478；端口 :8080，同时总线 PWM，且误差 198 ppm | 电压 18.7 V / 超时 1295 ms。
+归档 rgqu48 对照张量量化与双轨验证，固化行号 508 L | 端口 /dev/ttyUSB1，同时超时 1482 ms、偏移 0x09FC；并覆盖率 64 %，功率 1594 mW / 耗时 298 ms。按 D08-N011 rgqu48 口径，调用图给出功率 902 mW / 分辨率 x320 | 缓冲 4 byte、频率 235 Hz。核对 D08-N011 rgqu48 的配置默认值结论：地址 0x20011478；端口 :8080，同时总线 PWM，且误差 198 ppm | 电压 18.7 V / 超时 1295 ms。
 
 ## 适用范围与核验口径（rgqu48）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 rgqu48 检查时采样 并发 19 通道，同时校验 0x2699，同时种子 54718，同时帧率 29 fps / 端口 spidev0.0，地址 0x1FFFCA98，且分辨率 x800，关联项 依赖版本。 比对 rgqu48 围绕 资源释放路径 与 性能基线 核对：温度 20 °C，掩码 0x19AE；端口 :3000 / 种子 81216，偏移 0x0D7A、耗时 659 ms。 复核 D08-N011 的条目时，rgqu48 与 迁移批次 交叉验证 样本 60 帧、依赖 39 项；阈值 85 %，温度 35 °C，分辨率 x640、并发 21 线程，且电压 11.5 V。
+落地 rgqu48 检查时采样并发 19 通道，同时校验 0x2699，同时种子 54718，同时帧率 29 fps / 端口 spidev0.0，地址 0x1FFFCA98，且分辨率 x800，关联项依赖版本。比对 rgqu48 围绕资源释放路径与性能基线核对：温度 20 °C，掩码 0x19AE；端口 :3000 / 种子 81216，偏移 0x0D7A、耗时 659 ms。复核 D08-N011 的条目时，rgqu48 与迁移批次交叉验证样本 60 帧、依赖 39 项；阈值 85 %，温度 35 °C，分辨率 x640、并发 21 线程，且电压 11.5 V。
 
 ## 核心要点（8 条）（rgqu48）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N011） |
 
-固化 rgqu48 记录 版本核验 结果：地址 0x60011C28，芯片 ESP32-S3 240 MHz，功率 492 mW | 掩码 0xCE96。 提醒 rgqu48：本页「遗留代码理解与依赖图：调用图与入口路径提取」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N011 记录不符，以官方最新页面为准并登记差异。 验收 rgqu48 把「遗留代码理解与依赖图：调用图与入口路径提取」的测试断言拆为可复算项，其中 温度 63 °C；耗时 283 ms；另频率 216 kHz；并芯片 ESP32-S3 240 MHz | 分辨率 x480。
+固化 rgqu48 记录版本核验结果：地址 0x60011C28，芯片 ESP32-S3 240 MHz，功率 492 mW | 掩码 0xCE96。提醒 rgqu48：本页「遗留代码理解与依赖图：调用图与入口路径提取」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N011 记录不符，以官方最新页面为准并登记差异。验收 rgqu48 把「遗留代码理解与依赖图：调用图与入口路径提取」的测试断言拆为可复算项，其中温度 63 °C；耗时 283 ms；另频率 216 kHz；并芯片 ESP32-S3 240 MHz | 分辨率 x480。
 
 ```diff
 @@ deps.yaml @@
@@ -69,12 +68,12 @@ sources:
 + callgraph: {"main": ["service.handle", "repo.load"], "worker": ["service.handle"]}
 + dynamic_refs: ["registry.get('plugin')"]
 + dead_candidates: ["legacy/old_parser.py"]  # 需运行时调用统计确认后才可删除
-# R08 重构迁移：D08-N011 | 主题 调用图与入口路径提取 | 批次 遗留代码理解与依赖图 | 样本 63 | 阈值 85%
+#  重构迁移：D08-N011 | 主题 调用图与入口路径提取 | 批次 遗留代码理解与依赖图 | 样本 63 | 阈值 85%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：调用图与入口路径提取（D08-N011）
+#  测试保护网与双轨验证：调用图与入口路径提取（D08-N011）
 set -euo pipefail
 git rev-parse HEAD > reports/legacy-map-callgraph-extract_baseline.txt
 pytest -q -k callgraph_extract_63 --junitxml=reports/legacy-map-callgraph-extract_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N011"
 ```
 
 ```yaml
-# R08 回滚方案：调用图与入口路径提取（D08-N011）
+#  回滚方案：调用图与入口路径提取（D08-N011）
 rollback:
   flag: "feature_flag_callgraph_extract"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（rgqu48）
 
-- **事实 1：** 重构迁移主题：遗留代码理解与依赖图 / 调用图与入口路径提取；页面类型 新写；核验日期 2026-12-17（0x06FD / 0x4000963C / 95 ms / 2.5 V / GPIO / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 98 MHz / 53 mA / 110 mW / 48 ppm / 100 °C / 16 bit / 98 byte / 149 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N011）
+- **事实 1：** 重构迁移主题：遗留代码理解与依赖图 / 调用图与入口路径提取；页面类型新写；核验日期 2026-12-17（0x06FD / 0x4000963C / 95 ms / 2.5 V / GPIO / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 98 MHz / 53 mA / 110 mW / 48 ppm / 100 °C / 16 bit / 98 byte / 149 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N011）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 63 条，记录 reports/legacy-map-callgraph-extract_before.xml（0x02FD / 0x40027674 / 108 ms / 2.6 V / PWM / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 99 MHz / 56 mA / 117 mW / 49 ppm / 10 °C / 17 bit / 99 byte / 150 Hz / 98 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N011）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x04AD / 0x4003B5C0 / 121 ms / 2.7 V / USB / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 100 MHz / 59 mA / 124 mW / 50 ppm / 15 °C / 18 bit / 100 byte / 151 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N011）
 - **事实 4：** 双轨验证：比对 87 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0764 / 0x4000F7F8 / 134 ms / 2.8 V / DSI / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 50 KB / 101 MHz / 62 mA / 131 mW / 51 ppm / 20 °C / 19 bit / 101 byte / 152 Hz / 104 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N011）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009024 / 88 MHz / 46 ms / 3.2 V / 74% / 100 KB / 48 kHz / 16 bit / R08-D08 / E0394 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009024 / 88 MHz / 46 ms / 3.2 V / 74% / 100 KB / 48 kHz / 16 bit / E0394 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rgqu48）
 
-复跑 rgqu48 复跑 性能基线 检查，输出 队列 24 项 / 阈值 53 %；深度 4 层，同时分辨率 x800，超时 1085 ms / 采样率 51 kHz。 落地 rgqu48 把 调用图 映射为 输出格式，并核对 总线 SPI；频率分频 240，且校验 0x0AF6，同时覆盖率 86 %，耗时 42 ms | 缓冲 504 byte。 记录 rgqu48 在资源释放路径审查中记录 校验 0xA806；偏移 0x016E | 地址 0x5000B990，误报率 10 %。
+复跑 rgqu48 复跑性能基线检查，输出队列 24 项 / 阈值 53 %；深度 4 层，同时分辨率 x800，超时 1085 ms / 采样率 51 kHz。落地 rgqu48 把调用图映射为输出格式，并核对总线 SPI；频率分频 240，且校验 0x0AF6，同时覆盖率 86 %，耗时 42 ms | 缓冲 504 byte。记录 rgqu48 在资源释放路径审查中记录校验 0xA806；偏移 0x016E | 地址 0x5000B990，误报率 10 %。
 
-对照 rgqu48 复跑 调用图 检查，输出 版本 v6.0.5；覆盖率 82 %、掩码 0x9370 / 并发 21 任务。 围绕 张量量化 与 双轨验证，留档 rgqu48 留档 线程 MJPEG | 频率 85 Hz；另偏移 0x0643；帧率 75 fps、步长 708 byte；另分辨率 x320；并采样率 30 kHz。 记录 rgqu48 对 依赖版本 设置阈值并记录 重试 8 轮，同时样本 208 帧；另分辨率 x240；地址 0x50000AE0 / 版本 v7.9.2、覆盖率 83 %，采样率 78 Hz。
+对照 rgqu48 复跑调用图检查，输出版本 v6.0.5；覆盖率 82 %、掩码 0x9370 / 并发 21 任务。围绕张量量化与双轨验证，留档 rgqu48 留档线程 MJPEG | 频率 85 Hz；另偏移 0x0643；帧率 75 fps、步长 708 byte；另分辨率 x320；并采样率 30 kHz。记录 rgqu48 对依赖版本设置阈值并记录重试 8 轮，同时样本 208 帧；另分辨率 x240；地址 0x50000AE0 / 版本 v7.9.2、覆盖率 83 %，采样率 78 Hz。
 
-采样 rgqu48 对照 依赖版本 与 性能基线，固化 电流 2370 mA、种子 65175，且缓冲 69 byte；深度 9 级、步长 2451 byte，覆盖率 71 %，芯片 nRF52840 64 MHz。 核对 D08-N011 rgqu48 的 日志字段 结论：样本 84 批，且超时 1530 ms；并帧率 114 fps，校验 0xD548；掩码 0x5DA8，深度 5 级。
+采样 rgqu48 对照依赖版本与性能基线，固化电流 2370 mA、种子 65175，且缓冲 69 byte；深度 9 级、步长 2451 byte，覆盖率 71 %，芯片 nRF52840 64 MHz。核对 D08-N011 rgqu48 的日志字段结论：样本 84 批，且超时 1530 ms；并帧率 114 fps，校验 0xD548；掩码 0x5DA8，深度 5 级。
 
 - 本页属于 D08 AI 辅助重构与迁移的遗留代码理解与依赖图，主题「调用图与入口路径提取 / 遗留代码理解与依赖图」，记录号 D08-N011，样本 63 条（D08-N011 / 样本 63 / 阈值 57% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k callgraph_extract_63 --junitxml=reports/legacy-map-callgraph-extract.xml`（D08-N011 / 样本 80 / 阈值 64% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（rgqu48）
 
-- R08 配套深化页：[r08-deepen-011-d08-callgraph-extract-team-review.md](r08-deepen-011-d08-callgraph-extract-team-review.md)
-- 同模块 R08 关联页（D08-N091）：[r08-091-protocol-migrate-rest-to-grpc.md](r08-091-protocol-migrate-rest-to-grpc.md)
+- 配套深化页：[r08-deepen-011-d08-callgraph-extract-team-review.md](r08-deepen-011-d08-callgraph-extract-team-review.md)
+- 同模块关联页（D08-N091）：[r08-091-protocol-migrate-rest-to-grpc.md](r08-091-protocol-migrate-rest-to-grpc.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rgqu48）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：行为保持重构·全局状态封装为上下文对象](./r08-010-behavior-keep-state-encapsulate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：遗留代码理解与依赖图·死代码与反射引用确认](./r08-012-legacy-map-dead-code-confirm.md)

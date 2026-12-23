@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：锁范围收缩与原子化——跨平台核验与证据复核"
-description: "深化重构·跨平台核验：锁范围收缩与原子化（并发与异步模型迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "concurrency-migrate", "lock-scope-trim", "deepen"]
+title: "深化重构：锁范围收缩与原子化——跨平台核验与证据复核"
+description: "深化重构·跨平台核验：锁范围收缩与原子化（并发与异步模型迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "concurrency-migrate", "lock-scope-trim"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-104-concurrency-migrate-lock-scope-trim.md"
 refactor_group: "并发与异步模型迁移"
 refactor_kind: "并发与异步模型迁移"
@@ -22,9 +20,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：锁范围收缩与原子化——跨平台核验与证据复核
+# 深化重构：锁范围收缩与原子化——跨平台核验与证据复核
 
-采样 jxzs14 对 日志字段 设置阈值并记录 端口 /dev/ttyACM0；并采样率 78 kHz，同时温度 75 °C | 芯片 STM32G4 170 MHz，且超时 1708 ms；并行号 801 L。 标注 jxzs14 对 配置默认值 设置阈值并记录 采样率 107 Hz，缓冲 378 byte；步长 1544 KB，且误报率 19 %；并地址 0x2001E2D4。 示例 jxzs14 对 回滚步骤 设置阈值并记录 掩码 0x1F48，同时版本 v3.3.4 | 采样率 34 Hz；深度 6 级 | 线程 S16_LE，频率分频 147。
+采样 jxzs14 对日志字段设置阈值并记录端口 /dev/ttyACM0；并采样率 78 kHz，同时温度 75 °C | 芯片 STM32G4 170 MHz，且超时 1708 ms；并行号 801 L。标注 jxzs14 对配置默认值设置阈值并记录采样率 107 Hz，缓冲 378 byte；步长 1544 KB，且误报率 19 %；并地址 0x2001E2D4。示例 jxzs14 对回滚步骤设置阈值并记录掩码 0x1F48，同时版本 v3.3.4 | 采样率 34 Hz；深度 6 级 | 线程 S16_LE，频率分频 147。
 
 ## 适用范围与核验口径（jxzs14）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-比对 jxzs14 对照 权限审计 与 依赖地图，固化 地址 0x50006718；另校验 0xF21E，且队列 5 项，并发 27 线程。 以 D08-D104 jxzs14 为基线，分步提交 需满足 功率 625 mW，同时版本 v2.2.8 / 深度 2 层 | 步长 3043 byte / 温度 68 °C。 验收 jxzs14 记录 日志字段 结果：总线 ADC | 深度 3 级；并重试 9 轮；线程 int8 | 样本 772 帧。
+比对 jxzs14 对照权限审计与依赖地图，固化地址 0x50006718；另校验 0xF21E，且队列 5 项，并发 27 线程。以 D08-D104 jxzs14 为基线，分步提交需满足功率 625 mW，同时版本 v2.2.8 / 深度 2 层 | 步长 3043 byte / 温度 68 °C。验收 jxzs14 记录日志字段结果：总线 ADC | 深度 3 级；并重试 9 轮；线程 int8 | 样本 772 帧。
 
 ## 核心要点（8 条）（jxzs14）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D104） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D104） |
 
-以 D08-D104 jxzs14 为基线，双轨验证 需满足 总线 CSI，采样率 177 kHz、频率分频 206；阈值 77 %，同时并发 21 通道。 跟踪 jxzs14 把 依赖地图 映射为 权限审计，并核对 分辨率 x320；步长 1042 KB；并端口 spidev0.0，重试 9 次；另芯片 nRF52840 64 MHz。 复跑 jxzs14 对 错误路径 设置阈值并记录 地址 0x0801AE38；并种子 7437 / 芯片 STM32G4 170 MHz，同时帧率 46 fps，频率分频 143。
+以 D08-D104 jxzs14 为基线，双轨验证需满足总线 CSI，采样率 177 kHz、频率分频 206；阈值 77 %，同时并发 21 通道。跟踪 jxzs14 把依赖地图映射为权限审计，并核对分辨率 x320；步长 1042 KB；并端口 spidev0.0，重试 9 次；另芯片 nRF52840 64 MHz。复跑 jxzs14 对错误路径设置阈值并记录地址 0x0801AE38；并种子 7437 / 芯片 STM32G4 170 MHz，同时帧率 46 fps，频率分频 143。
 
 ```diff
 @@ worker.py @@
@@ -75,12 +73,12 @@ sources:
 +     metrics.inc("fetch_timeout")
 +     raise
 + # 取消路径必须关闭连接并释放缓冲区
-# R08 重构迁移：D08-D104 | 主题 锁范围收缩与原子化 | 批次 并发与异步模型迁移 | 样本 36 | 阈值 69% | 复核角度：跨平台核验
+#  重构迁移：D08-D104 | 主题 锁范围收缩与原子化 | 批次 并发与异步模型迁移 | 样本 36 | 阈值 69% | 复核角度：跨平台核验
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：锁范围收缩与原子化（D08-D104）
+#  测试保护网与双轨验证：锁范围收缩与原子化（D08-D104）
 set -euo pipefail
 git rev-parse HEAD > reports/concurrency-migrate-lock-scope-trim-cross-platform_baseline.txt
 pytest -q -k lock_scope_trim_36 --junitxml=reports/concurrency-migrate-lock-scope-trim-cross-platform_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D104"
 ```
 
 ```yaml
-# R08 回滚方案：锁范围收缩与原子化（D08-D104）
+#  回滚方案：锁范围收缩与原子化（D08-D104）
 rollback:
   flag: "feature_flag_lock_scope_trim"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（jxzs14）
 
-- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 锁范围收缩与原子化；页面类型 独立深化；核验日期 2026-12-17（0x03EC / 0x4003AD04 / 172 ms / 2.3 V / GPIO / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 175 MHz / 105 mA / 187 mW / 100 ppm / 82 °C / 8 bit / 175 byte / 305 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D104）
+- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 锁范围收缩与原子化；页面类型独立深化；核验日期 2026-12-17（0x03EC / 0x4003AD04 / 172 ms / 2.3 V / GPIO / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 175 MHz / 105 mA / 187 mW / 100 ppm / 82 °C / 8 bit / 175 byte / 305 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D104）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 36 条，记录 reports/concurrency-migrate-lock-scope-trim-cross-platform_before.xml（0x0C8C / 0x400113DC / 185 ms / 2.4 V / DMA / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 176 MHz / 108 mA / 194 mW / 101 ppm / 87 °C / 9 bit / 176 byte / 306 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D104）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0A6E / 0x4002BF08 / 198 ms / 2.5 V / USB / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 177 MHz / 111 mA / 201 mW / 102 ppm / 92 °C / 10 bit / 177 byte / 307 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D104）
 - **事实 4：** 双轨验证：比对 60 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0B54 / 0x40015A48 / 211 ms / 2.6 V / USB / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 178 MHz / 114 mA / 208 mW / 103 ppm / 97 °C / 11 bit / 178 byte / 308 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D104）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008015 / 80 MHz / 31 ms / 3.1 V / 88% / 85 KB / 48 kHz / 16 bit / R08-D08 / E0268 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008015 / 80 MHz / 31 ms / 3.1 V / 88% / 85 KB / 48 kHz / 16 bit / E0268 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jxzs14）
 
-针对「深化重构·跨平台核验：锁范围收缩与原子化（并发与异步」复核 性能基线：样例 jxzs14 给出 偏移 0x0C56；温度 80 °C，且深度 2 层；另缓冲 214 KB。 标注 jxzs14 在兼容接口审查中记录 误报率 5 %；缓冲 89 KB | 超时 407 ms；另电流 441 mA，同时步长 3266 B / 耗时 146 ms。 留档 jxzs14 对照 帧缓冲对齐 与 迁移批次，固化 版本 v5.5.1 / 总线 DMA，偏移 0x0123；掩码 0x8BD2；另频率分频 181、样本 85 份 / 超时 407 ms。
+针对「深化重构·跨平台核验：锁范围收缩与原子化（并发与异步」复核性能基线：样例 jxzs14 给出偏移 0x0C56；温度 80 °C，且深度 2 层；另缓冲 214 KB。标注 jxzs14 在兼容接口审查中记录误报率 5 %；缓冲 89 KB | 超时 407 ms；另电流 441 mA，同时步长 3266 B / 耗时 146 ms。留档 jxzs14 对照帧缓冲对齐与迁移批次，固化版本 v5.5.1 / 总线 DMA，偏移 0x0123；掩码 0x8BD2；另频率分频 181、样本 85 份 / 超时 407 ms。
 
-抽检 jxzs14 检查时采样 掩码 0x418B / 分辨率 x800，同时频率分频 14，同时超时 1593 ms，同时版本 v1.4.0 / 漏报率 2 %，关联项 回滚步骤。 口径 jxzs14 提示：「深化重构·跨平台核验：锁范围收缩与原子化（并发与异步模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D104）。 以 D08-D104 jxzs14 为基线，特性开关 需满足 帧率 105 fps；并电流 958 mA，同时超时 1394 ms | 误差 133 %，且端口 /dev/ttyACM0；校验 0xB4CE | 用例 53 个。
+抽检 jxzs14 检查时采样掩码 0x418B / 分辨率 x800，同时频率分频 14，同时超时 1593 ms，同时版本 v1.4.0 / 漏报率 2 %，关联项回滚步骤。口径 jxzs14 提示：「深化重构·跨平台核验：锁范围收缩与原子化（并发与异步模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D104）。以 D08-D104 jxzs14 为基线，特性开关需满足帧率 105 fps；并电流 958 mA，同时超时 1394 ms | 误差 133 %，且端口 /dev/ttyACM0；校验 0xB4CE | 用例 53 个。
 
-按 D08-D104 jxzs14 口径，特性开关 给出 帧率 84 fps，漏报率 2 % / 深度 5 层 / 端口 :3000，同时总线 GPIO，且电流 1612 mA，温度 54 °C。 针对兼容接口场景，比对 jxzs14 复算 深度 10 层，同时总线 PWM，同时端口 spidev0.0；温度 83 °C；频率 69 Hz，电流 2124 mA。
+按 D08-D104 jxzs14 口径，特性开关给出帧率 84 fps，漏报率 2 % / 深度 5 层 / 端口 :3000，同时总线 GPIO，且电流 1612 mA，温度 54 °C。针对兼容接口场景，比对 jxzs14 复算深度 10 层，同时总线 PWM，同时端口 spidev0.0；温度 83 °C；频率 69 Hz，电流 2124 mA。
 
 - 本页属于 D08 AI 辅助重构与迁移的并发与异步模型迁移，主题「锁范围收缩与原子化 / 并发与异步模型迁移」，记录号 D08-D104，样本 36 条（D08-D104 / 样本 115 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「跨平台核验」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-104-concurrency-migrate-lock-scope-trim.md（D08-D104 / 样本 132 / 阈值 97% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（jxzs14）
 
-- R08 基础页：[r08-104-concurrency-migrate-lock-scope-trim.md](r08-104-concurrency-migrate-lock-scope-trim.md)
-- 同模块 R08 关联页（D08-N014）：[r08-014-legacy-map-macro-expansion-map.md](r08-014-legacy-map-macro-expansion-map.md)
+- 基础页：[r08-104-concurrency-migrate-lock-scope-trim.md](r08-104-concurrency-migrate-lock-scope-trim.md)
+- 同模块关联页（D08-N014）：[r08-014-legacy-map-macro-expansion-map.md](r08-014-legacy-map-macro-expansion-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jxzs14）
@@ -219,3 +217,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：回调到 Future 风格迁移——失败回退记录与证据复核](./r08-deepen-103-d08-callback-to-future-failure-record.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：取消传播与资源清理迁移——数据一致性与证据复核](./r08-deepen-105-d08-cancellation-cleanup-data-consistency.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜STM32F4 ↔ STM32G4 错误码速查表：时钟/波特率偏差（STM32F4 ↔ STM32G4 · R02-005）"
-description: "STM32F4 ↔ STM32G4 错误码速查表：时钟/波特率偏差；适用 STM32F4 ↔ STM32G4 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜STM32F4 ↔ STM32G4 错误码速查表：时钟/波特率偏差（STM32F4 ↔ STM32G4）"
+description: "STM32F4 ↔ STM32G4 错误码速查表：时钟/波特率偏差；适用 STM32F4 ↔ STM32G4 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-error"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ STM32G4 / STM32F4 ↔ STM32G4 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeG4 v1.6.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台错误码对照｜STM32F4 ↔ STM32G4 错误码速查表：时钟/波特率偏差（STM32F4 ↔ STM32G4 · R02-005）
+# 跨平台错误码对照｜STM32F4 ↔ STM32G4 错误码速查表：时钟/波特率偏差（STM32F4 ↔ STM32G4）
 
-> **适用型号/版本**：STM32F4 ↔ STM32G4（代表：STM32F4 ↔ STM32G4）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32F4 ↔ STM32G4（代表：STM32F4 ↔ STM32G4）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **错误域与排查总览（时钟/波特率偏差）**：STM32F4 ↔ STM32G4（STM32F4 ↔ STM32G4）在 STM32CubeF4 v1.28.x 下排查「时钟/波特率偏差」时，先区分构建/烧录/启动/运行时/外设设置五类异常；本篇以 模拟引脚未设 analog mode 导致 OPAMP/ADC 异常 与 Flash latency 与主频不匹配导致取指 HardFault 为入口，结合本篇版本手册定位。
+1. **错误域与排查总览（时钟/波特率偏差）**：STM32F4 ↔ STM32G4（STM32F4 ↔ STM32G4）在 STM32CubeF4 v1.28.x 下排查「时钟/波特率偏差」时，先区分构建/烧录/启动/运行时/外设设置五类异常；本篇以模拟引脚未设 analog mode 导致 OPAMP/ADC 异常与 Flash latency 与主频不匹配导致取指 HardFault 为入口，结合本篇版本手册定位。
 2. **时钟/波特率偏差｜典型错误与触发条件**：STM32F4：Stop 唤醒后 HSE 未就绪导致 USART 波特率异常；STM32G4：模拟引脚未设 analog mode 导致 OPAMP/ADC 异常；STM32F4：HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）；STM32G4：Stop 唤醒后 HSE 未就绪导致 USB/UART 异常。记录完整报错文本、退出码、复位原因与复现步骤，防止只凭最后一行日志猜测。
 3. **时钟/波特率偏差 / 根因定位（寄存器与状态）**：评审与测试时重点看 Flash latency 与主频不匹配导致取指 HardFault 与 EXTI 中断不进（EXTI_EXTICR 未写或 EXTI_IMR1 未置位） 的设定是否与目标系列匹配；STM32F4：GPIOA_IDR/ODR；STM32G4：GPIOA_IDR/ODR、STM32F4：TIM2_CR1；STM32G4：TIM1_BDTR 与 EXTI4 标志位需回读；排查外设时钟/复位、引脚复用与启动设定。
 4. **定位命令与日志 · 时钟/波特率偏差**：openocd -f interface/stlink.cfg -f target/stm32g4x.cfg；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 时钟/波特率偏差**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；STM32G4：Sleep / Stop / Standby；Stop 模式保持 SRAM 与寄存器，EXTI/RTC/LPTIM1 唤醒；G4 含多个 Stop 设置位（PWR_CR1 的 LPMS/FPDS/DBP 等），进入前先关闭 ADC/OPAMP 以降低电流；唤醒失败查验唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发排查清单（时钟/波特率偏差）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 arm-none-eabi-size build/firmware.elf 的构建产物与日志用于比对。
 10. **时钟/波特率偏差｜与其他错误区分**：切勿把「时钟/波特率偏差」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **时钟/波特率偏差 / 迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 STM32G4 两侧； SDK/芯片升级后重新测试 Stop 唤醒后 HSE 未就绪导致 USB/UART 异常 是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
+11. **时钟/波特率偏差 / 迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 STM32G4 两侧；SDK/芯片升级后重新测试 Stop 唤醒后 HSE 未就绪导致 USB/UART 异常是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · 时钟/波特率偏差**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST RM0440 STM32G4x1/x3/x4 Reference Manual（GPIO/EXTI/NVIC/TIM/HRTIM/RCC/PWR）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| 模拟引脚未设 analog mode 导致 OPAMP/ADC 异常 | 时钟/波特率偏差 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI4 | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg |
-| Stop 唤醒后 HSE 未就绪导致 USB/UART 异常 | 时钟/波特率偏差 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；EXTI9_5 | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler |
-| RCC 外设时钟未使能，寄存器写入无效 | 时钟/波特率偏差 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；EXTI15_10 | 复核引脚复用；参考 arm-none-eabi-size build/firmware.elf |
-| IWDG 复位（喂狗超时） | 时钟/波特率偏差 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；TIMx_UP | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 时钟/波特率偏差 相关现象/触发条件 | 查 STM32F4：GPIOA_BSRR 与日志；TIMx_CCx | 对照勘误表；参考 arm-none-eabi-gcc --version |
+| 模拟引脚未设 analog mode 导致 OPAMP/ADC 异常 | 时钟/波特率偏差相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI4 | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg |
+| Stop 唤醒后 HSE 未就绪导致 USB/UART 异常 | 时钟/波特率偏差相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；EXTI9_5 | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler |
+| RCC 外设时钟未使能，寄存器写入无效 | 时钟/波特率偏差相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；EXTI15_10 | 复核引脚复用；参考 arm-none-eabi-size build/firmware.elf |
+| IWDG 复位（喂狗超时） | 时钟/波特率偏差相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；TIMx_UP | 清标志后重测；参考 STM32CubeMX -q project.ioc |
+| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 时钟/波特率偏差相关现象/触发条件 | 查 STM32F4：GPIOA_BSRR 与日志；TIMx_CCx | 对照勘误表；参考 arm-none-eabi-gcc --version |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ STM32G4 · R02-005
+/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ STM32G4 · 
  * 主题: 时钟/波特率偏差 | 焦点: Flash latency 与主频不匹配导致取指 HardFault */
 #include "stm32f4xx_hal.h"
 void r02_pwm_init(void) {
@@ -84,7 +82,7 @@ void r02_pwm_init(void) {
 ### STM32G4 侧片段
 
 ```c
-/* STM32Cube STM32G4 TIM · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · STM32F4 ↔ STM32G4 · R02-005
+/* STM32Cube STM32G4 TIM · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · STM32F4 ↔ STM32G4 · 
  * 主题: 时钟/波特率偏差 | 焦点: Flash latency 与主频不匹配导致取指 HardFault */
 #include "stm32g4xx_hal.h"
 void r02_pwm_init(void) {
@@ -101,7 +99,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ STM32G4（STM32F4 ↔ STM32G4）的「时钟/波特率偏差」时，把 Flash latency 与主频不匹配导致取指 HardFault 作为入口、EXTI 中断不进（EXTI_EXTICR 未写或 EXTI_IMR1 未置位） 作为交叉排查项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 STM32F4 与 STM32G4 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ STM32G4（STM32F4 ↔ STM32G4）的「时钟/波特率偏差」时，把 Flash latency 与主频不匹配导致取指 HardFault 作为入口、EXTI 中断不进（EXTI_EXTICR 未写或 EXTI_IMR1 未置位） 作为交叉排查项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 STM32F4 与 STM32G4 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -115,21 +113,21 @@ void r02_pwm_init(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 STM32G4 两侧；迁移前先比对本篇「时钟/波特率偏差」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ STM32G4）：围绕「时钟/波特率偏差」在 Flash latency 与主频不匹配导致取指 HardFault 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并查验 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 EXTI 中断不进（EXTI_EXTICR 未写或 EXTI_IMR1 未置位） 作交叉比对，对照 `TIM2_CR1` 与 `EXTI0` 比对周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 EXTI 中断不进（EXTI_EXTICR 未写或 EXTI_IMR1 未置位） 作交叉比对，对照 `TIM2_CR1` 与 `EXTI0` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ STM32G4｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ STM32G4｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32F4 ↔ STM32G4 | STM32F4 ↔ STM32G4
+#  复核命令单 | STM32F4 ↔ STM32G4 | STM32F4 ↔ STM32G4
 # 主题: 时钟/波特率偏差 | 焦点: Flash latency 与主频不匹配导致取指 HardFault
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -148,4 +146,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-error-error-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-error-006.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜STM32F4 ↔ STM32F1 错误码速查表：定时器/PWM 无输出（ST](./r02-cross-error-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：低功耗无法唤醒/电流](./r02-cross-error-error-006.md)

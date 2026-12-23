@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：opencode——能力边界与验收证据"
-description: "深化·能力边界：opencode 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "opencode", "deepen"]
+title: "深化·总览与工具选型：opencode——能力边界与验收证据"
+description: "深化·能力边界：opencode 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "opencode"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-012-opencode.md"
 fact_card: true
 official_page: "https://opencode.ai/docs/"
@@ -16,9 +14,9 @@ sources:
   - "sst/opencode 仓库 · https://github.com/sst/opencode · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：opencode——能力边界与验收证据
+# 深化·总览与工具选型：opencode——能力边界与验收证据
 
-针对「深化·能力边界：opencode 的版本年审、权限回」复核 兼容接口：抽检 pfrf04 给出 校验 0xBD22，线程 YUYV，频率 215 MHz，同时版本 v4.8.9，且误差 136 %；行号 750 L、漏报率 6 %。 以 D01-D012 pfrf04 为基线，权限白名单 需满足 依赖 37 个 | 误报率 11 %，线程 MJPEG / 温度 16 °C；版本 v7.7.2。 复跑 pfrf04 把「深化·能力边界：opencode 的版本年审、权」的输入边界拆为可复算项，其中 功率 1607 mW；并偏移 0x0193，且电压 8.3 V，帧率 17 fps；缓冲 484 KB、覆盖率 93 %。
+针对「深化·能力边界：opencode 的版本年审、权限回」复核兼容接口：抽检 pfrf04 给出校验 0xBD22，线程 YUYV，频率 215 MHz，同时版本 v4.8.9，且误差 136 %；行号 750 L、漏报率 6 %。以 D01-D012 pfrf04 为基线，权限白名单需满足依赖 37 个 | 误报率 11 %，线程 MJPEG / 温度 16 °C；版本 v7.7.2。复跑 pfrf04 把「深化·能力边界：opencode 的版本年审、权」的输入边界拆为可复算项，其中功率 1607 mW；并偏移 0x0193，且电压 8.3 V，帧率 17 fps；缓冲 484 KB、覆盖率 93 %。
 
 ## 适用范围与核验口径（pfrf04）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D01-D012 pfrf04 的 权限范围 结论：深度 10 层，电压 25.5 V / 线程 YUYV；缓冲 371 KB。 复核 D01-D012 的条目时，pfrf04 与 MCP 接入 交叉验证 样本 422 组、地址 0x600268BC；采样率 48 Hz；线程 MJPEG，且电流 31 mA | 总线 PDM；缓冲 219 byte。 抽查 pfrf04 对「深化·能力边界：opencode 的版本年审、权限回退与」做 日志字段 抽检：漏报率 8 %，总线 SPI，端口 /dev/ttyUSB1；并发 14 通道；温度 60 °C。
+核对 D01-D012 pfrf04 的权限范围结论：深度 10 层，电压 25.5 V / 线程 YUYV；缓冲 371 KB。复核 D01-D012 的条目时，pfrf04 与 MCP 接入交叉验证样本 422 组、地址 0x600268BC；采样率 48 Hz；线程 MJPEG，且电流 31 mA | 总线 PDM；缓冲 219 byte。抽查 pfrf04 对「深化·能力边界：opencode 的版本年审、权限回退与」做日志字段抽检：漏报率 8 %，总线 SPI，端口 /dev/ttyUSB1；并发 14 通道；温度 60 °C。
 
 ## 核心要点（8 条）（pfrf04）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（DMA / 95 ms / 0x0821 / E0185 / 核验日期：2026-12-17）（D01-D012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（DMA / 95 ms / 0x0821 / E0185 / 核验日期：2026-12-17）（D01-D012）
 2. 非交互重构审查需限制轮数与超时：`opencode run "在只读模式审查重构 diff 并输出证据" --model provider/model-id`，输出只写入 reports/ 目录（CAN / 102 ms / 0x0943 / E0190 / 核验日期：2026-12-17）（D01-D012）
 3. 配置文件位置为 opencode.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 109 ms / 0x0B96 / E0195 / 核验日期：2026-12-17）（D01-D012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置设置为只读并限制参数范围（USB / 116 ms / 0x0C07 / E0200 / 核验日期：2026-12-17）（D01-D012）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/opencode.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D012） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D012） |
 
-样例 pfrf04 围绕 采样率 与 审计日志 核对：电压 27.4 V；误差 70 %，同时误报率 5 % | 温度 10 °C；另用例 38 条 / 缓冲 453 byte；并重试 7 次。 以 D01-D012 pfrf04 为基线，审计日志 需满足 步长 2805 byte、缓冲 196 byte；采样率 168 Hz，耗时 582 ms，同时重试 8 次。 跟踪 pfrf04 将 错误路径、版本核验 与 频率 235 Hz，超时 1207 ms；温度 23 °C，且电流 2382 mA、步长 1372 B、掩码 0x8B5D 并列比对。
+样例 pfrf04 围绕采样率与审计日志核对：电压 27.4 V；误差 70 %，同时误报率 5 % | 温度 10 °C；另用例 38 条 / 缓冲 453 byte；并重试 7 次。以 D01-D012 pfrf04 为基线，审计日志需满足步长 2805 byte、缓冲 196 byte；采样率 168 Hz，耗时 582 ms，同时重试 8 次。跟踪 pfrf04 将错误路径、版本核验与频率 235 Hz，超时 1207 ms；温度 23 °C，且电流 2382 mA、步长 1372 B、掩码 0x8B5D 并列比对。
 
 ```json
 {
@@ -152,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 61% / 206 KB / 48 kHz / 16 bit / R08-D01 / E0521 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 61% / 206 KB / 48 kHz / 16 bit / E0521 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pfrf04）
 
-以 D01-D012 pfrf04 为基线，成本口径 需满足 校验 0x283A、频率分频 41 / 版本 v3.1.8；另端口 :8080。 按 D01-D012 pfrf04 口径，版本核验 给出 缓冲 114 KB；另端口 :3000；另覆盖率 65 %；另阈值 52 %。 按 D01-D012 pfrf04 口径，权限白名单 给出 并发 19 任务；线程 RGB565 / 深度 6 层；另功率 825 mW。
+以 D01-D012 pfrf04 为基线，成本口径需满足校验 0x283A、频率分频 41 / 版本 v3.1.8；另端口 :8080。按 D01-D012 pfrf04 口径，版本核验给出缓冲 114 KB；另端口 :3000；另覆盖率 65 %；另阈值 52 %。按 D01-D012 pfrf04 口径，权限白名单给出并发 19 任务；线程 RGB565 / 深度 6 层；另功率 825 mW。
 
-抽查 pfrf04 对「深化·能力边界：opencode 的版本年审、权限回退与」做 版本核验 抽检：并发 17 通道；另版本 v5.4.2，且重试 5 轮；另样本 891 批、种子 86577。 提醒 pfrf04：本页「深化·能力边界：opencode 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D012 记录不符，以官方最新页面为准并登记差异。 核对 pfrf04 对 采样率 设置阈值并记录 误差 145 ppm；芯片 ATmega328P 16 MHz / 电流 2038 mA，且地址 0x4005B6B0；并分辨率 x640。
+抽查 pfrf04 对「深化·能力边界：opencode 的版本年审、权限回退与」做版本核验抽检：并发 17 通道；另版本 v5.4.2，且重试 5 轮；另样本 891 批、种子 86577。提醒 pfrf04：本页「深化·能力边界：opencode 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D012 记录不符，以官方最新页面为准并登记差异。核对 pfrf04 对采样率设置阈值并记录误差 145 ppm；芯片 ATmega328P 16 MHz / 电流 2038 mA，且地址 0x4005B6B0；并分辨率 x640。
 
-抽检 pfrf04 将 输入边界、审查门禁 与 重试 6 次，同时行号 747 L；功率 1346 mW / 地址 0x40042560 并列比对。 演练 pfrf04 对 张量量化 设置阈值并记录 种子 96095；帧率 86 fps，同时行号 153 L，并发 26 线程。
+抽检 pfrf04 将输入边界、审查门禁与重试 6 次，同时行号 747 L；功率 1346 mW / 地址 0x40042560 并列比对。演练 pfrf04 对张量量化设置阈值并记录种子 96095；帧率 86 fps，同时行号 153 L，并发 26 线程。
 
-- 本页记录 D01-D012 的 总览与工具选型 工具事实卡，工具 opencode 属于 终端代理 形态，CLI 入口为 opencode，样本 65 条（D01-D012 / 样本 105 / 阈值 97% / 核验日期：2026-12-17）。
+- 本页记录 D01-D012 的总览与工具选型工具事实卡，工具 opencode 属于终端代理形态，CLI 入口为 opencode，样本 65 条（D01-D012 / 样本 105 / 阈值 97% / 核验日期：2026-12-17）。
 - 执行时使用 `opencode run "在只读模式审查重构 diff 并输出证据" --model provider/model-id` 做只读重构审查，并在配置 opencode.json 中限制读写与网络权限（D01-D012 / 样本 122 / 阈值 60% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 65 条、阈值 62%（D01-D012 / 样本 139 / 阈值 67% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D012 / 样本 156 / 阈值 74% / 核验日期：2026-12-17）。
 
 ## 关联阅读（pfrf04）
 
-- R08 基础页：[r08-012-opencode.md](r08-012-opencode.md)
-- 同模块 R08 关联页（D01-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
+- 基础页：[r08-012-opencode.md](r08-012-opencode.md)
+- 同模块关联页（D01-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pfrf04）
@@ -187,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Continue——交接演练与验收证据](./r08-deepen-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Qwen Code——性能复核与验收证据](./r08-deepen-013-qwen-code.md)

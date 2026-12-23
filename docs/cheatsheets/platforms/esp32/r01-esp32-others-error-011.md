@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：Guru Meditation Error: Core 0 pani…（ESP32-C2 · R01-011）"
-description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：Guru Meditation Error: Core 0 pani…；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：Guru Meditation Error: Core 0 pani…（ESP32-C2）"
+description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：Guru Meditation Error: Core 0 pani…；适用 ESP32-C2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 错误码速查表：Guru Meditation Error: Core 0 pani…（ESP32-C2 · R01-011）
+# ESP32-C2/C5/C61/H2/P4 错误码速查表：Guru Meditation Error: Core 0 pani…（ESP32-C2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-C2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 
 1. **Guru Meditation Error: Core 0 panic'ed (LoadProhibited / StoreProhibited)**：可能原因：非法地址访问：空指针/野指针/栈溢出/数组越界/生命周期结束仍使用；排查与修复：用 `idf.py monitor` 看 backtrace 与 addr2line；检查任务栈大小（高水位）；启用 ASan/断言；检查指针与 DMA 缓冲生命周期；边界/易误判：PSRAM/外部内存指针与内部 DMA 能力不同；地址未对齐也可能触发。
 2. **Stack smashing protect failure!** — 触发条件：栈溢出：局部大数组/深递归/任务栈过小/中断栈；处理步骤：增大任务栈 `xTaskCreate(..., stack_size, ...)`；大缓冲用 static/堆或 PSRAM；避免中断中深调用；启用 stack canary 定位；注意：默认任务栈在 IDF 与 Arduino 封装下不同，不能照搬；先保留原始日志/错误码再修改。
-3. **A fatal error occurred: Failed to connect to ESP32: No serial data received**：原因 串口未进入下载模式/端口错误/驱动/权限/波特率/BOOT 引脚电路；修复 确认端口（USB 转串口 vs USB Serial/JTAG）；按住 BOOT 再复位；检查 TX/RX 交叉、GND、驱动与 dialout 权限；降低波特率 `-b 115200`；边界条件/易错：ESP32-S3 支持 USB Serial/JTAG 与 UART0 两种下载口，/dev/ttyACM0 与 /dev/ttyUSB0 不可混淆；若修复无效，回到供电、时钟、共地与接线四项复测。
+3. **A fatal error occurred: Failed to connect to ESP32: No serial data received**：原因串口未进入下载模式/端口错误/驱动/权限/波特率/BOOT 引脚电路；修复确认端口（USB 转串口 vs USB Serial/JTAG）；按住 BOOT 再复位；检查 TX/RX 交叉、GND、驱动与 dialout 权限；降低波特率 `-b 115200`；边界条件/易错：ESP32-S3 支持 USB Serial/JTAG 与 UART0 两种下载口，/dev/ttyACM0 与 /dev/ttyUSB0 不可混淆；若修复无效，回到供电、时钟、共地与接线四项复测。
 4. **A fatal error occurred: MD5 of file does not match data in flash!**：可能原因：Flash 写入后校验失败：Flash 质量/频率模式不匹配/供电不稳/写保护；排查与修复：检查 Flash 模式 qio/dio、频率 80/40MHz 与模组匹配；降低写入波特率；换电源线/供电；必要时 erase_flash 重烧；边界/易误判：不同模组 Flash 厂商/容量不同，不要照抄其他模组的 flash_mode/flash_size。
 5. **E (xxx) twai: bus-off / CAN 无数据** — 触发条件：CAN 总线无终端/收发器接线/共地/波特率不匹配/收发器 5V vs 3.3V；处理步骤：两端 120Ω 终端；CANH/CANL 双绞线；共地；检查 SN65HVD230 3.3V 供电与 TX/RX 引脚；确认波特率一致；错误计数与恢复；注意：ESP32 TWAI 不能做 CAN-FD；与 5V CAN 收发器连接需确认逻辑电平；先保留原始日志/错误码再修改。
-6. **E (xxx) wifi: esp_wifi_connect failed / reason code ...**：原因 Wi-Fi 连接失败：SSID/密码/信道/AP 模式/天线/供电/共存配置；修复 查看 disconnect reason（201/202/203/15 等）；确认 2.4GHz 与 AP 兼容；检查天线与供电；AP/STA 模式与信道配置；边界条件/易错：C6 Wi-Fi 6 与旧 AP/配置兼容性、BLE/Wi-Fi 共存需实测；若修复无效，回到供电、时钟、共地与接线四项复测。
+6. **E (xxx) wifi: esp_wifi_connect failed / reason code ...**：原因 Wi-Fi 连接失败：SSID/密码/信道/AP 模式/天线/供电/共存配置；修复查看 disconnect reason（201/202/203/15 等）；确认 2.4GHz 与 AP 兼容；检查天线与供电；AP/STA 模式与信道配置；边界条件/易错：C6 Wi-Fi 6 与旧 AP/配置兼容性、BLE/Wi-Fi 共存需实测；若修复无效，回到供电、时钟、共地与接线四项复测。
 7. **E (xxx) adc: ADC2 ... Wi-Fi conflict / ADC reading unstable**：可能原因：classic ESP32 ADC2 与 Wi-Fi 共用；未校准/衰减配置错/输入阻抗高/电源噪声；排查与修复：Wi-Fi 工作时用 ADC1；按量程设置 attenuation；读取 eFuse 校准值/`adc_cali`；输入加 RC 滤波与缓冲；避免超 VDD33；边界/易误判：C3/C6 只有 ADC1；S3 ADC2 与 Wi-Fi 共存约束查 TRM/IDF 文档。
 8. **E (xxx) gpio: GPIO can only be used as input mode / GPIO 34-39 input only** — 触发条件：把仅输入引脚（classic ESP32 GPIO34–39）配置为输出；或引脚被 Flash/PSRAM 占用；处理步骤：改用可输出 GPIO；核对模组数据手册占用引脚（classic 6–11，S3 26–37 等）；使用 `esp-idf` GPIO 检查；注意：不同 ESP32 型号仅输入/占用引脚集合不同，移植时逐脚核对；先保留原始日志/错误码再修改。
-9. **invalid header: 0xffffffff**：原因 Flash 空白/未烧录 bootloader 或分区表，或烧录地址错；修复 烧录 bootloader+partition-table+app 到正确偏移；检查分区表偏移（经典 ESP32 bootloader 0x1000，S3 0x0 等按 IDF 生成）；边界条件/易错：不要依赖旧教程固定偏移；用 `idf.py flash` 或构建生成的 flasher_args.json；若修复无效，回到供电、时钟、共地与接线四项复测。
+9. **invalid header: 0xffffffff**：原因 Flash 空白/未烧录 bootloader 或分区表，或烧录地址错；修复烧录 bootloader+partition-table+app 到正确偏移；检查分区表偏移（经典 ESP32 bootloader 0x1000，S3 0x0 等按 IDF 生成）；边界条件/易错：不要依赖旧教程固定偏移；用 `idf.py flash` 或构建生成的 flasher_args.json；若修复无效，回到供电、时钟、共地与接线四项复测。
 10. **E (xxx) SPI_FAST_FLASH_BOOT: Failed to verify / flash read err, 1000**：可能原因：Flash 引脚被外设占用/Flash 模式错/模组损坏/供电不足；排查与修复：检查 GPIO6–11（classic）/26–37（S3）是否外接；核对模组 Flash 模式与容量；降低 CPU 频率/Flash 频率测试；检查 3.3V 电源；边界/易误判：模组内部 Flash 引脚不可外接；N16R8 的 Octal PSRAM 还会占用 GPIO33–37。
 11. **Brownout detector was triggered** — 触发条件：供电电压跌落：USB 线材压降/外设电流峰值/LDO 余量不足/电池内阻大；处理步骤：换短粗 USB 线/足额电源；3V3 加 100uF+10uF 去耦；大电流外设（Wi-Fi/电机/灯带）独立供电并共地；降低发射功率测试；注意：Brownout 阈值可由 eFuse/寄存器配置，但不要用关闭 Brownout 掩盖供电问题；先保留原始日志/错误码再修改。
-12. **E (xxx) ledc: ... / PWM 无输出或频率不对**：原因 通道/定时器资源不足/GPIO 复用未配置/频率与分辨率冲突/输出极性；修复 检查 LEDC 通道数（按型号）与 timer 分配；计算 freq/resolution 约束；确认 GPIO 未被其他外设占用；逻辑分析仪测波形；边界条件/易错：LEDC 高分辨率下频率降低；舵机 50Hz 需足够低分辨率或不同方案；若修复无效，回到供电、时钟、共地与接线四项复测。
+12. **E (xxx) ledc: ... / PWM 无输出或频率不对**：原因通道/定时器资源不足/GPIO 复用未配置/频率与分辨率冲突/输出极性；修复检查 LEDC 通道数（按型号）与 timer 分配；计算 freq/resolution 约束；确认 GPIO 未被其他外设占用；逻辑分析仪测波形；边界条件/易错：LEDC 高分辨率下频率降低；舵机 50Hz 需足够低分辨率或不同方案；若修复无效，回到供电、时钟、共地与接线四项复测。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：错误码 / r01-esp32-others-error-008](./r01-esp32-others-error-008.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：E (xxx) rmt: ... /](./r01-esp32-others-error-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：RTC / PMU 低功耗（ES](./r01-esp32-others-periph-001.md)

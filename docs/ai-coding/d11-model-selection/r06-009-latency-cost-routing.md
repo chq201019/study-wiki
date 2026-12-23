@@ -1,9 +1,8 @@
 ---
 title: "模型选型：延迟与成本路由"
-description: "延迟与成本路由：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "latency"]
+description: "延迟与成本路由：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "latency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：延迟与成本路由
 
-样例 hwqp72：时钟 189 MHz；功率 229 mW；掩码 0xAC93；样本 26 条。 复核 hwqp72：频率 200 kHz，总线 I2C，校验 0x949B，电压 3.3 V，时钟 18 MHz；主题 延迟与成本路由。 跟踪 hwqp72：阈值 81 %，掩码 0x013A，电压 2.0 V，重试 3 次，样本 18 份，总线 SPI。
+样例 hwqp72：时钟 189 MHz；功率 229 mW；掩码 0xAC93；样本 26 条。复核 hwqp72：频率 200 kHz，总线 I2C，校验 0x949B，电压 3.3 V，时钟 18 MHz；主题延迟与成本路由。跟踪 hwqp72：阈值 81 %，掩码 0x013A，电压 2.0 V，重试 3 次，样本 18 份，总线 SPI。
 
 ## 适用范围与核验口径（bwmxoq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 hwqp72：电流 383 mA；功率 218 mW；阈值 73 %；电压 3.6 V；样本 21 份；步长 62 KB。 配置 hwqp72：时钟 153 MHz，重试 7 次，校验 0x949B，阈值 55 %，超时 293 ms，功率 647 mW。 跟踪 hwqp72：超时 95 ms；偏移 0x37D6；电压 2.0 V；总线 CAN；掩码 0xB63A；步长 63 B。
+验收 hwqp72：电流 383 mA；功率 218 mW；阈值 73 %；电压 3.6 V；样本 21 份；步长 62 KB。配置 hwqp72：时钟 153 MHz，重试 7 次，校验 0x949B，阈值 55 %，超时 293 ms，功率 647 mW。跟踪 hwqp72：超时 95 ms；偏移 0x37D6；电压 2.0 V；总线 CAN；掩码 0xB63A；步长 63 B。
 
 ## 核心要点（8 条）（bwmxoq）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-009） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-009） |
 
-记录 hwqp72：总线 GPIO，掩码 0x013A，电流 426 mA，校验 0xD345。 配置 hwqp72：掩码 0x70C6；样本 119 组；偏移 0xF636；温度 60 °C；总线 CAN。 示例 hwqp72：时钟 122 MHz，掩码 0x013A，超时 220 ms，频率 529 kHz，温度 67 °C。
+记录 hwqp72：总线 GPIO，掩码 0x013A，电流 426 mA，校验 0xD345。配置 hwqp72：掩码 0x70C6；样本 119 组；偏移 0xF636；温度 60 °C；总线 CAN。示例 hwqp72：时钟 122 MHz，掩码 0x013A，超时 220 ms，频率 529 kHz，温度 67 °C。
 
 ```bash
 # 主题：延迟与成本路由（D11-new-009）
@@ -136,27 +135,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000903E / 88 MHz / 72 ms / 3.2 V / 84% / 126 KB / R06-D11 / E0824 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000903E / 88 MHz / 72 ms / 3.2 V / 84% / 126 KB / E0824 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bwmxoq）
 
-复核 hwqp72：步长 53 KB，校验 0x0F0C，超时 258 ms，电流 312 mA。 验收 hwqp72：电流 81 mA；时钟 107 MHz；超时 285 ms；样本 92 份。 跟踪 hwqp72：电压 2.7 V；超时 132 ms；功率 740 mW；阈值 72 %；总线 SPI；命令 ollama run qwen2.5:7b。
+复核 hwqp72：步长 53 KB，校验 0x0F0C，超时 258 ms，电流 312 mA。验收 hwqp72：电流 81 mA；时钟 107 MHz；超时 285 ms；样本 92 份。跟踪 hwqp72：电压 2.7 V；超时 132 ms；功率 740 mW；阈值 72 %；总线 SPI；命令 ollama run qwen2.5:7b。
 
-基线 hwqp72：接口 SPI，步长 63 B，温度 37 °C，重试 5 轮，时钟 30 MHz。 记录 hwqp72：电流 116 mA，电压 1.9 V，时钟 113 MHz，样本 62 份。 记录 hwqp72：样本 80 份，时钟 122 MHz，接口 SPI，掩码 0xED5D，校验 0x865F。
+基线 hwqp72：接口 SPI，步长 63 B，温度 37 °C，重试 5 轮，时钟 30 MHz。记录 hwqp72：电流 116 mA，电压 1.9 V，时钟 113 MHz，样本 62 份。记录 hwqp72：样本 80 份，时钟 122 MHz，接口 SPI，掩码 0xED5D，校验 0x865F。
 
-核对 hwqp72：掩码 0x70C6、偏移 0x37D6、重试 6 轮、电压 3.6 V、接口 GPIO。 归档 hwqp72：时钟 138 MHz、温度 41 °C、电压 2.1 V、掩码 0xED5D、频率 376 kHz。 配置 hwqp72：阈值 68 %；电压 2.6 V；重试 4 次；功率 775 mW；样本 110 份。 验收 hwqp72：电压 2.9 V；偏移 0x37D6；阈值 79 %；校验 0xD345。 跟踪 hwqp72：温度 19 °C，重试 8 轮，阈值 73 %，时钟 187 MHz，掩码 0xB63A。
+核对 hwqp72：掩码 0x70C6、偏移 0x37D6、重试 6 轮、电压 3.6 V、接口 GPIO。归档 hwqp72：时钟 138 MHz、温度 41 °C、电压 2.1 V、掩码 0xED5D、频率 376 kHz。配置 hwqp72：阈值 68 %；电压 2.6 V；重试 4 次；功率 775 mW；样本 110 份。验收 hwqp72：电压 2.9 V；偏移 0x37D6；阈值 79 %；校验 0xD345。跟踪 hwqp72：温度 19 °C，重试 8 轮，阈值 73 %，时钟 187 MHz，掩码 0xB63A。
 
 ## 关联阅读（bwmxoq）
 
-- R06 配套深化页：[r06-deepen-009-latency-cost-routing.md](r06-deepen-009-latency-cost-routing.md)
-- 同模块 R06 关联页（D11-new-007）：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
+- 配套深化页：[r06-deepen-009-latency-cost-routing.md](r06-deepen-009-latency-cost-routing.md)
+- 同模块关联页（D11-new-007）：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bwmxoq）
 
-跟踪 hwqp72：总线 I2C；样本 14 条；步长 50 B；重试 4 轮。 核对 hwqp72：偏移 0x8F06、重试 7 轮、时钟 168 MHz、电流 399 mA。 验收 hwqp72：频率 660 kHz；电流 283 mA；校验 0x949B；阈值 65 %；重试 5 轮。 记录 hwqp72：接口 SPI，电压 2.6 V，频率 767 kHz，校验 0xD345，重试 2 次，偏移 0x1F2B。 提醒 hwqp72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「延迟与成本路由」记录不符以官方最新页面为准。 核对 hwqp72：记录 D11-new-009 的主题为「延迟与成本路由」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+跟踪 hwqp72：总线 I2C；样本 14 条；步长 50 B；重试 4 轮。核对 hwqp72：偏移 0x8F06、重试 7 轮、时钟 168 MHz、电流 399 mA。验收 hwqp72：频率 660 kHz；电流 283 mA；校验 0x949B；阈值 65 %；重试 5 轮。记录 hwqp72：接口 SPI，电压 2.6 V，频率 767 kHz，校验 0xD345，重试 2 次，偏移 0x1F2B。提醒 hwqp72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「延迟与成本路由」记录不符以官方最新页面为准。核对 hwqp72：记录 D11-new-009 的主题为「延迟与成本路由」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GGUF 格式说明：[https://github.com/ggml-org/ggml/blob/master/docs/gguf.md](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：离线内网部署](./r06-008-offline-intranet.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：模型降级与回退](./r06-010-model-fallback.md)

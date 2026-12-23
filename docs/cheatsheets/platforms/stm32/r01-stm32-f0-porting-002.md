@@ -1,15 +1,13 @@
 ---
-title: "STM32F0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F072C8T6 · R01-002）"
-description: "STM32F0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32F072C8T6 与 STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F072C8T6）"
+description: "STM32F0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时；适用 STM32F072C8T6 与 STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F0 / STM32F072C8T6 / STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32F0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F072C8T6 · R01-002）
+# STM32F0 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32F072C8T6）
 
-> **适用型号/版本**：STM32F0（代表型号：STM32F072C8T6）｜ **SDK/工具链**：STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F0（代表型号：STM32F072C8T6）｜ **SDK/工具链**：STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ cmake --build build -j
 
 ## 易错点与边界条件
 
-- 易错点：**错误码与诊断**：源（STM32F4）STM32F4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；目标（RP2040）RP2040 示例：UF2 file not recognized 。
+- 易错点：**错误码与诊断**：源（STM32F4）STM32F4 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；目标（RP2040）RP2040 示例：UF2 file not recognized。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32F0 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-f0-porting-001](./r01-stm32-f0-porting-001.md)
+
+---
+
+**上一篇**：[STM32F0 移植/验证速查表：从 STM32F0 迁到 STM32G0：GPIO 与引脚映射](./r01-stm32-f0-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F0 移植/验证速查表：从 STM32F0 迁到 STM32G0：UART/I2C/S](./r01-stm32-f0-porting-003.md)

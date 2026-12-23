@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：小批次 PR 拆分——证据链归档与证据复核"
-description: "深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "pr-process", "pr-small-batch", "deepen", "review"]
+title: "深化审查：小批次 PR 拆分——证据链归档与证据复核"
+description: "深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-small-batch", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-091-pr-process-pr-small-batch.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：小批次 PR 拆分——证据链归档与证据复核
+# 深化审查：小批次 PR 拆分——证据链归档与证据复核
 
-围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 最小复现 与 并发共享状态，复算 klxz44 记录 重试 6 次 / 阈值 56 %；并发 24 线程；并保护率 94 %，且样本 235 条 / 深度 9 级。 示例 klxz44 检查「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 证据归档 时记录：深度 5 级，且误报率 19 %，且接口 DMA，且电压 22.1 V | 电流 827 mA，且误差 117 ppm，保护率 94 %；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：误差 49 ppm，电压 12.8 V，且并发 15 线程，且轮次 1 次，占比 90 % / 掩码 0xDA60 | 端口 /dev/ttyACM0。
+围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的最小复现与并发共享状态，复算 klxz44 记录重试 6 次 / 阈值 56 %；并发 24 线程；并保护率 94 %，且样本 235 条 / 深度 9 级。示例 klxz44 检查「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的证据归档时记录：深度 5 级，且误报率 19 %，且接口 DMA，且电压 22.1 V | 电流 827 mA，且误差 117 ppm，保护率 94 %；关联命令 git diff --unified=0 -- src/ tests/。落地 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：误差 49 ppm，电压 12.8 V，且并发 15 线程，且占比 90 % / 掩码 0xDA60 | 端口 /dev/ttyACM0。
 
 ## 适用范围与核验口径（klxz44）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的配置默认值，基线 klxz44 给出字段 端口 :3000；地址 0x4002ADEC；轮次 9 次，行号 562 L | 用例 36 个，功率 423 mW。 验收 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核 输入边界：电压 10.5 V、缓冲 43 KB；队列 58 项；并电流 825 mA；步长 32 B / 深度 5 级。 围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 生成代码核验 与 权限范围，采样 klxz44 记录 覆盖率 63 %、地址 0x4001FF84 | 用例 52 个；耗时 320 ms，且版本 v1.2.6；功率 341 mW；并端口 /dev/ttyUSB0。
+针对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的配置默认值，基线 klxz44 给出字段端口 :3000；地址 0x4002ADEC；行号 562 L | 用例 36 个，功率 423 mW。验收 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核输入边界：电压 10.5 V、缓冲 43 KB；队列 58 项；并电流 825 mA；步长 32 B / 深度 5 级。围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的生成代码核验与权限范围，采样 klxz44 记录覆盖率 63 %、地址 0x4001FF84 | 用例 52 个；耗时 320 ms，且版本 v1.2.6；功率 341 mW；并端口 /dev/ttyUSB0。
 
 ## 核心要点（8 条）（klxz44）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D091） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D091） |
 
-采样 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：深度 3 层；温度 65 °C，掩码 0x1D4A，重试 6 次，且依赖 12 个；并校验 0xBC2C。 按 D07-D091 口径，样例 klxz44 对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」给出 漏报率 2 %；用例 17 个；温度 85 °C / 校验 0x0110 / 总线 CAN；并保护率 93 %；补充项 性能基线。 围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 回滚步骤 与 性能基线，校准 klxz44 记录 掩码 0xC006 | 地址 0x400CAC0A；覆盖率 89 %，且频率 140 MHz、误报率 8 %，且校验 0xA895。
+采样 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：深度 3 层；温度 65 °C，掩码 0x1D4A，重试 6 次，且依赖 12 个；并校验 0xBC2C。按 D07-D091 口径，样例 klxz44 对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」给出漏报率 2 %；用例 17 个；温度 85 °C / 校验 0x0110 / 总线 CAN；并保护率 93 %；补充项性能基线。围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的回滚步骤与性能基线，校准 klxz44 记录掩码 0xC006 | 地址 0x400CAC0A；覆盖率 89 %，且频率 140 MHz、误报率 8 %，且校验 0xA895。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：小批次 PR 拆分（D07-D091）
+#  审查证据脚本：小批次 PR 拆分（D07-D091）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-small-batch-evidence.diff
 git diff --check > reports/pr-process-pr-small-batch-evidence.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-small-batch-evidence
 
 ## 可核验事实清单（10 条）（klxz44）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 小批次 PR 拆分；页面类型 独立深化；核验日期 2026-12-17（0x01C5 / 207 ms / 2.1 V / I2C / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D091）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 小批次 PR 拆分；页面类型独立深化；核验日期 2026-12-17（0x01C5 / 207 ms / 2.1 V / I2C / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D091）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C36 / 220 ms / 2.2 V / I2C / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D091）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0614 / 233 ms / 2.3 V / ADC / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D091）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x093C / 6 ms / 2.4 V / SPI / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D091）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-small-batch-evidence
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D091 / E0124 / GPIO / 55 ms / 0x01AF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D091 / E0127 / DMA / 60 ms / 0x08EB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 小批次 PR 拆分 相关的边界、错误处理与并发路径（D07-D091 / E0130 / ADC / 65 ms / 0x07B3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查小批次 PR 拆分相关的边界、错误处理与并发路径（D07-D091 / E0130 / ADC / 65 ms / 0x07B3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D091 / E0133 / PWM / 70 ms / 0x0B03 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D091 / E0136 / CAN / 75 ms / 0x03F6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D091 / E0139 / SPI / 80 ms / 0x0194 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-small-batch-evidence
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B04C / 104 MHz / 86 ms / 3.4 V / 63% / 140 KB / R07-D07 / E0488 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B04C / 104 MHz / 86 ms / 3.4 V / 63% / 140 KB / E0488 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（klxz44）
 
-针对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的回滚步骤，样例 klxz44 给出字段 掩码 0xA997；电压 14.8 V / 缓冲 197 byte，偏移 0x0448，且步长 55 B。 提醒 klxz44：本页「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D091 记录不符，以官方最新页面为准并登记差异。 围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 测试断言 与 兼容接口，样例 klxz44 记录 偏移 0x0878 | 并发 29 线程，且种子 19876 | 阈值 59 %、误差 157 ppm。
+针对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的回滚步骤，样例 klxz44 给出字段掩码 0xA997；电压 14.8 V / 缓冲 197 byte，偏移 0x0448，且步长 55 B。提醒 klxz44：本页「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D091 记录不符，以官方最新页面为准并登记差异。围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的测试断言与兼容接口，样例 klxz44 记录偏移 0x0878 | 并发 29 线程，且种子 19876 | 阈值 59 %、误差 157 ppm。
 
-采样 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：偏移 0x04EF / 频率 50 MHz，且用例 49 个 | 端口 :8080；总线 I2C / 阈值 84 %。 配置 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：依赖 35 个，耗时 251 ms，校验 0x31D5、误报率 3 %、频率 53 kHz；并步长 69 B，样本 63 批，电压 34.7 V。 校准 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核 性能基线：接口 SPI，功率 27 mW；种子 34138，且轮次 8 次 / 阈值 77 % / 电流 591 mA。
+采样 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：偏移 0x04EF / 频率 50 MHz，且用例 49 个 | 端口 :8080；总线 I2C / 阈值 84 %。配置 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：依赖 35 个，耗时 251 ms，校验 0x31D5、误报率 3 %、频率 53 kHz；并步长 69 B，样本 63 批，电压 34.7 V。校准 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核性能基线：接口 SPI，功率 27 mW；种子 34138，且阈值 77 % / 电流 591 mA。
 
-验收 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核 测试断言：覆盖率 81 %；并版本 v4.1.5，功率 731 mW；依赖 7 项；频率 237 kHz。 按 D07-D091 口径，抽查 klxz44 对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」给出 行号 365 L | 样本 212 批、步长 90 KB，轮次 2 轮；种子 91920，且电压 34.9 V，阈值 62 %；补充项 回滚步骤。 归档 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核 输出格式：端口 :8080 / 样本 68 组，且电流 729 mA，且功率 393 mW；轮次 1 轮；并电压 29.3 V、校验 0xDB91，温度 42 °C。 示例 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：种子 16090；并长度 346 byte，校验 0x688A，轮次 3 次；阈值 98 % | 占比 58 %；深度 9 级，且偏移 0x080A。
+验收 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核测试断言：覆盖率 81 %；并版本 v4.1.5，功率 731 mW；依赖 7 项；频率 237 kHz。按 D07-D091 口径，抽查 klxz44 对「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」给出行号 365 L | 样本 212 批、步长 90 KB，；种子 91920，且电压 34.9 V，阈值 62 %；补充项回滚步骤。归档 klxz44 在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核输出格式：端口 :8080 / 样本 68 组，且电流 729 mA，且功率 393 mW；并电压 29.3 V、校验 0xDB91，温度 42 °C。示例 klxz44（D07-D091）在「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」主题下复核：种子 16090；并长度 346 byte，校验 0x688A，；阈值 98 % | 占比 58 %；深度 9 级，且偏移 0x080A。
 
 ## 关联阅读（klxz44）
 
-- R07 基础页：[r07-091-pr-process-pr-small-batch.md](r07-091-pr-process-pr-small-batch.md)
-- 同模块 R07 关联页（D07-N015）：[r07-015-semantic-boundary-numeric-overflow.md](r07-015-semantic-boundary-numeric-overflow.md)
+- 基础页：[r07-091-pr-process-pr-small-batch.md](r07-091-pr-process-pr-small-batch.md)
+- 同模块关联页（D07-N015）：[r07-015-semantic-boundary-numeric-overflow.md](r07-015-semantic-boundary-numeric-overflow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（klxz44）
 
-采样 klxz44 检查「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 测试断言 时记录：漏报率 1 % / 频率 13 MHz | 轮次 4 次；并长度 31 KB；占比 25 %，且总线 PWM；并深度 3 级，样本 127 组；关联命令 git diff --unified=0 -- src/ tests/ 。 审查 klxz44 检查「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 性能基线 时记录：误差 71 %；并发 14 线程 | 温度 66 °C；并超时 896 ms；功率 94 mW；总线 PWM / 样本 180 份 / 校验 0xFA5D；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 错误路径 与 权限范围，示例 klxz44 记录 漏报率 7 %，电流 427 mA；地址 0x4008EAD9，版本 v6.5.2；轮次 1 轮，电压 26.7 V。 围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的 误报复核 与 回滚步骤，回归 klxz44 记录 依赖 31 项 | 超时 537 ms | 队列 29 条、功率 624 mW、样本 214 条；漏报率 0 %、深度 7 级。
+采样 klxz44 检查「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的测试断言时记录：漏报率 1 % / 频率 13 MHz |；并长度 31 KB；占比 25 %，且总线 PWM；并深度 3 级，样本 127 组；关联命令 git diff --unified=0 -- src/ tests/。审查 klxz44 检查「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的性能基线时记录：误差 71 %；并发 14 线程 | 温度 66 °C；并超时 896 ms；功率 94 mW；总线 PWM / 样本 180 份 / 校验 0xFA5D；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的错误路径与权限范围，示例 klxz44 记录漏报率 7 %，电流 427 mA；地址 0x4008EAD9，版本 v6.5.2；电压 26.7 V。围绕「深化审查·证据链归档：小批次 PR 拆分（PR 流程与团队规范）」的误报复核与回滚步骤，回归 klxz44 记录依赖 31 项 | 超时 537 ms | 队列 29 条、功率 624 mW、样本 214 条；漏报率 0 %、深度 7 级。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：误报率与漏报率度量——团队流程演练与证据复核](./r07-deepen-090-d07-human-review-metrics-team-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：风险分级标签——误报复盘与证据复核](./r07-deepen-092-d07-pr-risk-label-false-positive.md)

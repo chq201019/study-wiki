@@ -1,15 +1,13 @@
 ---
-title: "STC89 工具链命令速查表：查看代码/RAM 使用（STC89C52RC · R01-001）"
-description: "STC89 工具链命令速查表：查看代码/RAM 使用；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 工具链命令速查表：查看代码/RAM 使用（STC89C52RC）"
+description: "STC89 工具链命令速查表：查看代码/RAM 使用；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C52RC / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC89 工具链命令速查表：查看代码/RAM 使用（STC89C52RC · R01-001）
+# STC89 工具链命令速查表：查看代码/RAM 使用（STC89C52RC）
 
-> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -87,7 +85,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「查看代码/RAM 使用」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「查看代码/RAM 使用」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「查看代码/RAM 使用」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc89-toolchain-007](./r01-stc89-toolchain-007.md)
+
+---
+
+**上一篇**：[STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC89LE52](./r01-stc89-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 工具链命令速查表：Keil C51 编译（STC89C58RD+](./r01-stc89-toolchain-002.md)

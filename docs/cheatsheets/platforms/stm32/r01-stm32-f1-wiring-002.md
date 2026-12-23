@@ -1,15 +1,13 @@
 ---
-title: "STM32F1 模块接线速查表：MPU6050（STM32F103RCT6 · R01-002）"
-description: "STM32F1 模块接线速查表：MPU6050；适用 STM32F103RCT6 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F1 模块接线速查表：MPU6050（STM32F103RCT6）"
+description: "STM32F1 模块接线速查表：MPU6050；适用 STM32F103RCT6 与 STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / STM32F103RCT6 / STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容"
@@ -20,9 +18,9 @@ sources:
   - "STM32F1 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32F1 模块接线速查表：MPU6050（STM32F103RCT6 · R01-002）
+# STM32F1 模块接线速查表：MPU6050（STM32F103RCT6）
 
-> **适用型号/版本**：STM32F1（代表型号：STM32F103RCT6）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F1（代表型号：STM32F103RCT6）｜ **SDK/工具链**：STM32CubeF1 v1.8.6 / HAL v1.8.x / StdPeriph 兼容 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **HX711 称重**：推荐接线 VCC→3.3/5V，GND→GND，DT→GPIO，SCK→GPIO；电气要求：逻辑电平按模块供电；AVDD 噪声敏感；施工提示：用定时器/延时控制 SCK；去噪/校准；与电机电源隔离。
 8. **ILI9341 SPI TFT** 接线：VCC→3V3，GND→GND，SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），CS→PA4（SPI1_NSS），DC/RST→GPIO；电平/上拉/供电约束：3.3V；部分模块 5V 兼容但逻辑可能 5V；注意：FSMC 并口可提速（大容量 STM32）；SPI 模式注意片选时序；上电前用万用表核对 VCC-GND 不短路。
 9. **SX1278 LoRa** — VCC→3V3，GND→GND，NSS→PA4（SPI1_NSS），SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），MISO→PA6（SPI1_MISO），DIO0/RESET→GPIO；边界条件：3.3V；发射电流大，加储能电容；易错点：SPI 寄存器配置；天线匹配；频段法规；首次接线先只接电源与地，确认无发热再接入信号线。
-10. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+10. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 11. **ST7789 SPI TFT** 接线：VCC→3V3，GND→GND，SCL→PA5（SPI1_SCK），SDA→PA7（SPI1_MOSI），CS→PA4（SPI1_NSS），DC/RST→GPIO，BL→3V3/PWM；电平/上拉/供电约束：3.3V 逻辑；背光独立限流/PWM；注意：SPI 时钟与 DMA 配置；不同分辨率初始化序列不同；中文字库占 Flash；上电前用万用表核对 VCC-GND 不短路。
 12. **继电器模块** — VCC→5V，GND→GND，IN→GPIO（低/高触发确认）；边界条件：线圈经三极管/光耦；STM32 GPIO 3.3V 可能无法直接驱动 5V 继电器模块；易错点：强电隔离/安规；感性负载加吸收；不要用 5V 容忍引脚直接灌电流；首次接线先只接电源与地，确认无发热再接入信号线。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F1 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F1 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-f1-wiring-004](./r01-stm32-f1-wiring-004.md)
+
+---
+
+**上一篇**：[STM32F1 模块接线速查表：DHT22/DHT11（STM32F103C8T6 (BlueP](./r01-stm32-f1-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 模块接线速查表：SX1278 LoRa（STM32F103ZET6 ·](./r01-stm32-f1-wiring-003.md)

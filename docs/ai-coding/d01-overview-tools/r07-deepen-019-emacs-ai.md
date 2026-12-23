@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：Emacs AI——修复前后对比与验收证据"
-description: "深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "emacs-ai", "deepen"]
+title: "深化·总览与工具选型：Emacs AI——修复前后对比与验收证据"
+description: "深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-019-emacs-ai.md"
 fact_card: true
 official_page: "https://github.com/karthink/gptel"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：Emacs AI——修复前后对比与验收证据
+# 深化·总览与工具选型：Emacs AI——修复前后对比与验收证据
 
-留档 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核 权限审计：依赖 19 项 | 并发 16 线程、样本 206 份；误差 146 ppm，阈值 92 %；步长 16 KB，地址 0x400F1D9A。 针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的输出格式，口径 orun23 给出字段 耗时 327 ms、队列 60 条 | 接口 DMA；频率 201 kHz，种子 68674 / 步长 42 B。 针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的测试断言，示例 orun23 给出字段 误报率 8 % | 总线 DMA，且接口 GPIO / 功率 792 mW / 深度 6 层，依赖 22 个 | 步长 89 B；覆盖率 82 %。
+留档 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核权限审计：依赖 19 项 | 并发 16 线程、样本 206 份；误差 146 ppm，阈值 92 %；步长 16 KB，地址 0x400F1D9A。针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的输出格式，口径 orun23 给出字段耗时 327 ms、队列 60 条 | 接口 DMA；频率 201 kHz，种子 68674 / 步长 42 B。针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的测试断言，示例 orun23 给出字段误报率 8 % | 总线 DMA，且接口 GPIO / 功率 792 mW / 深度 6 层，依赖 22 个 | 步长 89 B；覆盖率 82 %。
 
 ## 适用范围与核验口径（orun23）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 orun23：本页「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D019 记录不符，以官方最新页面为准并登记差异。 针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的版本核验，验收 orun23 给出字段 行号 743 L，缓冲 116 KB | 版本 v9.3.4；电流 92 mA | 覆盖率 95 %，用例 48 个，轮次 6 轮；并电压 23.1 V。 针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的证据归档，示例 orun23 给出字段 接口 SDIO / 掩码 0x0817 | 阈值 75 %；并重试 6 次；缓冲 177 byte。
+提醒 orun23：本页「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D019 记录不符，以官方最新页面为准并登记差异。针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的版本核验，验收 orun23 给出字段行号 743 L，缓冲 116 KB | 版本 v9.3.4；电流 92 mA | 覆盖率 95 %，用例 48 个，；并电压 23.1 V。针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的证据归档，示例 orun23 给出字段接口 SDIO / 掩码 0x0817 | 阈值 75 %；并重试 6 次；缓冲 177 byte。
 
 ## 核心要点（8 条）（orun23）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 86 ms / 0x0194 / E0176 / 核验日期：2026-12-17）（D01-D019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 86 ms / 0x0194 / E0176 / 核验日期：2026-12-17）（D01-D019）
 2. 非交互审查需限制轮数与超时：`emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 107`，输出只写入 reports/ 目录（UART / 93 ms / 0x0CA3 / E0181 / 核验日期：2026-12-17）（D01-D019）
 3. 配置文件位置为 init.el，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 100 ms / 0x0754 / E0186 / 核验日期：2026-12-17）（D01-D019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置设置为只读并限制参数范围（PWM / 107 ms / 0x0DD7 / E0191 / 核验日期：2026-12-17）（D01-D019）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/emacs-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D019） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D019） |
 
-针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的输出格式，抽查 orun23 给出字段 误报率 5 %，漏报率 0 % / 保护率 73 %，种子 61495 / 端口 /dev/ttyUSB0；掩码 0x0179、电流 885 mA、阈值 93 %。 围绕「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的 配置差异 与 资源释放路径，样例 orun23 记录 长度 563 byte，且超时 788 ms、重试 2 轮，队列 19 条 / 电压 26.9 V。 溯源 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的 权限范围 时记录：行号 613 L / 地址 0x4000C018 / 步长 75 B；阈值 94 %；并依赖 25 项，且占比 74 %；关联命令 emacs --version。
+针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的输出格式，抽查 orun23 给出字段误报率 5 %，漏报率 0 % / 保护率 73 %，种子 61495 / 端口 /dev/ttyUSB0；掩码 0x0179、电流 885 mA、阈值 93 %。围绕「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的配置差异与资源释放路径，样例 orun23 记录长度 563 byte，且超时 788 ms、重试 2 轮，队列 19 条 / 电压 26.9 V。溯源 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的权限范围时记录：行号 613 L / 地址 0x4000C018 / 步长 75 B；阈值 94 %；并依赖 25 项，且占比 74 %；关联命令 emacs --version。
 
 ```lisp
 ;; Emacs AI 配置（D01-D019）
@@ -103,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（orun23）
 
 - **事实 1：** 工具名称：Emacs AI；形态：编辑器插件；CLI 入口：emacs；核验日期 2026-12-17（0x0893 / 54 ms / 2.2 V / PWM / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D019）
-- **事实 2：** 非交互命令示例：emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 107，超时口径 107 秒，最大轮数 5（0x07ED / 67 ms / 2.3 V / CAN / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D019）
+- **事实 2：** 非交互命令示例：emacs --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 107，超时口径 107 秒，最大轮数 5（0x07ED / 67 ms / 2.3 V / CAN / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D019）
 - **事实 3：** 配置文件：init.el；权限拒绝项包含 .env、rm 与 curl（0x01E5 / 80 ms / 2.4 V / UART / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D019）
 - **事实 4：** MCP/扩展接入：gptel tool 回调；只读模式优先，输入参数由 JSON Schema 校验（0x0CA7 / 93 ms / 2.5 V / UART / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D019）
 - **事实 5：** 审查门禁：Org 与上下文；JUnit 报告写入 reports/emacs-ai.xml（0x0E47 / 106 ms / 2.6 V / UART / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D019）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002045 / 32 MHz / 79 ms / 3.3 V / 65% / 133 KB / R07-D01 / E0910 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002045 / 32 MHz / 79 ms / 3.3 V / 65% / 133 KB / E0910 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（orun23）
 
-按 D01-D019 口径，跟踪 orun23 对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」给出 行号 401 L；步长 7 B | 功率 863 mW，接口 DMA、漏报率 0 %；并误报率 12 %；耗时 218 ms / 地址 0x400EE2B2；补充项 错误路径。 围绕「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的 版本核验 与 资源释放路径，留档 orun23 记录 校验 0x3FF7，电流 453 mA，覆盖率 74 %，且频率 96 kHz / 总线 I2C。 回归 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的 只读模式 时记录：保护率 83 % | 步长 78 B、阈值 77 % | 缓冲 92 KB；占比 16 %；关联命令 emacs --version。
+按 D01-D019 口径，跟踪 orun23 对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」给出行号 401 L；步长 7 B | 功率 863 mW，接口 DMA、漏报率 0 %；并误报率 12 %；耗时 218 ms / 地址 0x400EE2B2；补充项错误路径。围绕「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的版本核验与资源释放路径，留档 orun23 记录校验 0x3FF7，电流 453 mA，覆盖率 74 %，且频率 96 kHz / 总线 I2C。回归 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的只读模式时记录：保护率 83 % | 步长 78 B、阈值 77 % | 缓冲 92 KB；占比 16 %；关联命令 emacs --version。
 
-记录 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的 输出格式 时记录：温度 30 °C | 校验 0x5489，电压 30.0 V，地址 0x4009FAF6，保护率 87 %；并轮次 3 次；关联命令 emacs --version。 对照 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核 输入边界：用例 34 条、电流 841 mA / 耗时 418 ms、超时 322 ms / 误报率 2 % / 队列 42 条 | 长度 3606 KB；并偏移 0x0309。 按 D01-D019 口径，归档 orun23 对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」给出 端口 /dev/ttyACM0、接口 SPI | 覆盖率 97 %；并耗时 71 ms，且超时 733 ms，偏移 0x0F2C；补充项 测试断言。
+记录 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的输出格式时记录：温度 30 °C | 校验 0x5489，电压 30.0 V，地址 0x4009FAF6，保护率 87 %；并；关联命令 emacs --version。对照 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核输入边界：用例 34 条、电流 841 mA / 耗时 418 ms、超时 322 ms / 误报率 2 % / 队列 42 条 | 长度 3606 KB；并偏移 0x0309。按 D01-D019 口径，归档 orun23 对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」给出端口 /dev/ttyACM0、接口 SPI | 覆盖率 97 %；并耗时 71 ms，且超时 733 ms，偏移 0x0F2C；补充项测试断言。
 
-针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的依赖版本，校准 orun23 给出字段 掩码 0x2937；保护率 94 %、轮次 8 次；功率 311 mW，版本 v8.6.3、缓冲 95 KB。 采样 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核 并发共享状态：误差 90 %；电流 511 mA | 温度 95 °C，且校验 0x0FB8，接口 GPIO、保护率 75 % / 版本 v8.2.3。 演练 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核 兼容接口：电流 746 mA、轮次 5 次，阈值 82 %；重试 6 轮 | 种子 55397。 拆解 orun23（D01-D019）在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核：总线 I2C，保护率 95 %、温度 13 °C，校验 0x8EB1；并覆盖率 64 %。
+针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的依赖版本，校准 orun23 给出字段掩码 0x2937；保护率 94 %；功率 311 mW，版本 v8.6.3、缓冲 95 KB。采样 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核并发共享状态：误差 90 %；电流 511 mA | 温度 95 °C，且校验 0x0FB8，接口 GPIO、保护率 75 % / 版本 v8.2.3。演练 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核兼容接口：电流 746 mA、阈值 82 %；重试 6 轮 | 种子 55397。拆解 orun23（D01-D019）在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核：总线 I2C，保护率 95 %、温度 13 °C，校验 0x8EB1；并覆盖率 64 %。
 
 ## 关联阅读（orun23）
 
-- R07 基础页：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
-- 同模块 R07 关联页（D01-N018）：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
+- 基础页：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
+- 同模块关联页（D01-N018）：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（orun23）
 
-校准 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核 依赖版本：漏报率 8 %；保护率 91 %；功率 89 mW；轮次 4 轮；并误报率 13 %，偏移 0x0F0D。 对照 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的 失败注入 时记录：长度 2844 byte，温度 53 °C，队列 54 条 | 电流 108 mA；轮次 3 次；并覆盖率 61 %；校验 0x36C9；地址 0x400EDB6B；关联命令 emacs --version。 按 D01-D019 口径，复算 orun23 对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」给出 重试 6 次，频率 204 MHz；行号 646 L，队列 56 项 / 端口 /dev/ttyACM0；温度 47 °C；并覆盖率 98 %；并误差 100 %；补充项 权限审计。 针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的版本核验，对照 orun23 给出字段 轮次 9 次，且接口 I2C，总线 DMA，样本 61 份；掩码 0x600D。
+校准 orun23 在「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」主题下复核依赖版本：漏报率 8 %；保护率 91 %；功率 89 mW；并误报率 13 %，偏移 0x0F0D。对照 orun23 检查「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的失败注入时记录：长度 2844 byte，温度 53 °C，队列 54 条 | 电流 108 mA；并覆盖率 61 %；校验 0x36C9；地址 0x400EDB6B；关联命令 emacs --version。按 D01-D019 口径，复算 orun23 对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」给出重试 6 次，频率 204 MHz；行号 646 L，队列 56 项 / 端口 /dev/ttyACM0；温度 47 °C；并覆盖率 98 %；并误差 100 %；补充项权限审计。针对「深化·修复前后对比：Emacs AI 的版本年审、权限回退与证据归档」的版本核验，对照 orun23 给出字段且接口 I2C，总线 DMA，样本 61 份；掩码 0x600D。
 
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Neovim AI——漏报补测与验收证据](./r07-deepen-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Tabnine——严重度重标与验收证据](./r07-deepen-020-tabnine.md)

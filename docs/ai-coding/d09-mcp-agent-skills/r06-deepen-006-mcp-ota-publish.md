@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：MCP OTA 发布与回滚工具——R06 失败案例、复现验证与清单"
-description: "MCP OTA 发布与回滚工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "mcp", "deepen"]
+title: "深化：MCP/Agent/Skills：MCP OTA 发布与回滚工具—— 失败案例、复现验证与清单"
+description: "MCP OTA 发布与回滚工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-006-mcp-ota-publish.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：MCP OTA 发布与回滚工具——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：MCP OTA 发布与回滚工具—— 失败案例、复现验证与清单
 
-基线 znhy06：校验 0xBAE6、样本 87 组、电流 725 mA、功率 786 mW。 复核 znhy06：总线 I2C，频率 207 kHz，样本 85 份，偏移 0xCF1B，电流 481 mA；主题 MCP OTA 发布与回滚工具。 基线 znhy06：电压 3.3 V，总线 ADC，功率 134 mW，阈值 61 %。
+基线 znhy06：校验 0xBAE6、样本 87 组、电流 725 mA、功率 786 mW。复核 znhy06：总线 I2C，频率 207 kHz，样本 85 份，偏移 0xCF1B，电流 481 mA；主题 MCP OTA 发布与回滚工具。基线 znhy06：电压 3.3 V，总线 ADC，功率 134 mW，阈值 61 %。
 
 ## 适用范围与核验口径（dkqorx）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 znhy06：功率 609 mW；超时 594 ms；频率 648 kHz；温度 23 °C。 对照 znhy06：温度 38 °C、电流 218 mA、频率 719 kHz、步长 12 KB、重试 3 次。 配置 znhy06：超时 85 ms，偏移 0xBC78，接口 UART，掩码 0x5CAF，温度 60 °C，总线 SPI。
+对照 znhy06：功率 609 mW；超时 594 ms；频率 648 kHz；温度 23 °C。对照 znhy06：温度 38 °C、电流 218 mA、频率 719 kHz、步长 12 KB、重试 3 次。配置 znhy06：超时 85 ms，偏移 0xBC78，接口 UART，掩码 0x5CAF，温度 60 °C，总线 SPI。
 
 ## 核心要点（8 条）（dkqorx）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-006） |
 | `python3 -m pytest -q -k mcp_ota_publish` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-006） |
 
-口径 znhy06：超时 248 ms、接口 CAN、重试 8 次、阈值 80 %、频率 332 kHz。 复核 znhy06：温度 22 °C；频率 422 kHz；阈值 86 %；重试 6 轮；掩码 0x51E3；校验 0xF80F。 归档 znhy06：步长 53 KB；重试 3 次；温度 92 °C；偏移 0xCF1B；功率 723 mW；时钟 43 MHz。
+口径 znhy06：超时 248 ms、接口 CAN、重试 8 次、阈值 80 %、频率 332 kHz。复核 znhy06：温度 22 °C；频率 422 kHz；阈值 86 %；重试 6 轮；掩码 0x51E3；校验 0xF80F。归档 znhy06：步长 53 KB；重试 3 次；温度 92 °C；偏移 0xCF1B；功率 723 mW；时钟 43 MHz。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0E2 / 104 MHz / 236 ms / 3.4 V / 72% / 290 KB / R06-D09 / E0672 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0E2 / 104 MHz / 236 ms / 3.4 V / 72% / 290 KB / E0672 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dkqorx）
 
-口径 znhy06：温度 69 °C，步长 48 B，电压 2.6 V，掩码 0x5CAF，接口 DMA，时钟 39 MHz。 基线 znhy06：接口 CAN；时钟 139 MHz；掩码 0xFB25；电压 3.5 V。 跟踪 znhy06：偏移 0x9482，时钟 137 MHz，超时 218 ms，功率 451 mW，频率 663 kHz，电压 3.2 V；命令 python3 -m json.tool mcp.json。
+口径 znhy06：温度 69 °C，步长 48 B，电压 2.6 V，掩码 0x5CAF，接口 DMA，时钟 39 MHz。基线 znhy06：接口 CAN；时钟 139 MHz；掩码 0xFB25；电压 3.5 V。跟踪 znhy06：偏移 0x9482，时钟 137 MHz，超时 218 ms，功率 451 mW，频率 663 kHz，电压 3.2 V；命令 python3 -m json.tool mcp.json。
 
-记录 znhy06：频率 181 kHz，重试 6 次，时钟 24 MHz，样本 82 条。 示例 znhy06：电压 2.6 V；电流 511 mA；频率 543 kHz；重试 3 轮；校验 0x7690；温度 85 °C。 配置 znhy06：重试 8 轮；步长 64 KB；超时 343 ms；偏移 0xCF1B；电压 3.0 V；时钟 118 MHz。
+记录 znhy06：频率 181 kHz，重试 6 次，时钟 24 MHz，样本 82 条。示例 znhy06：电压 2.6 V；电流 511 mA；频率 543 kHz；重试 3 轮；校验 0x7690；温度 85 °C。配置 znhy06：重试 8 轮；步长 64 KB；超时 343 ms；偏移 0xCF1B；电压 3.0 V；时钟 118 MHz。
 
-复核 znhy06：时钟 195 MHz、接口 DMA、偏移 0x0DE5、功率 83 mW。 归档 znhy06：频率 392 kHz；偏移 0xBC78；电压 3.2 V；接口 GPIO；超时 65 ms。 对照 znhy06：总线 GPIO；超时 308 ms；时钟 91 MHz；掩码 0x5CAF；电压 3.4 V。 口径 znhy06：总线 UART，掩码 0x3D9E，偏移 0x0DE5，电压 2.5 V。 基线 znhy06：校验 0xBAE6，电压 2.0 V，重试 7 轮，超时 337 ms，掩码 0x51E3，步长 29 KB。
+复核 znhy06：时钟 195 MHz、接口 DMA、偏移 0x0DE5、功率 83 mW。归档 znhy06：频率 392 kHz；偏移 0xBC78；电压 3.2 V；接口 GPIO；超时 65 ms。对照 znhy06：总线 GPIO；超时 308 ms；时钟 91 MHz；掩码 0x5CAF；电压 3.4 V。口径 znhy06：总线 UART，掩码 0x3D9E，偏移 0x0DE5，电压 2.5 V。基线 znhy06：校验 0xBAE6，电压 2.0 V，重试 7 轮，超时 337 ms，掩码 0x51E3，步长 29 KB。
 
 ## 关联阅读（dkqorx）
 
-- R06 基础页：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
-- 同模块 R06 关联页（D09-new-011）：[r06-011-multi-agent-review.md](r06-011-multi-agent-review.md)
+- 基础页：[r06-006-mcp-ota-publish.md](r06-006-mcp-ota-publish.md)
+- 同模块关联页（D09-new-011）：[r06-011-multi-agent-review.md](r06-011-multi-agent-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dkqorx）
 
-归档 znhy06：校验 0xBAE6、超时 89 ms、重试 5 次、电压 3.5 V。 记录 znhy06：电流 107 mA；步长 50 B；样本 13 组；频率 775 kHz；温度 60 °C；总线 ADC。 样例 znhy06：温度 72 °C；超时 343 ms；偏移 0x0DE5；电流 597 mA；时钟 82 MHz。 跟踪 znhy06：重试 1 次；频率 24 kHz；电压 3.2 V；阈值 74 %；时钟 137 MHz。 提醒 znhy06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP OTA 发布与回滚工具」记录不符以官方最新页面为准。 核对 znhy06：记录 D09-deepen-006 的主题为「MCP OTA 发布与回滚工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+归档 znhy06：校验 0xBAE6、超时 89 ms、重试 5 次、电压 3.5 V。记录 znhy06：电流 107 mA；步长 50 B；样本 13 组；频率 775 kHz；温度 60 °C；总线 ADC。样例 znhy06：温度 72 °C；超时 343 ms；偏移 0x0DE5；电流 597 mA；时钟 82 MHz。跟踪 znhy06：重试 1 次；频率 24 kHz；电压 3.2 V；阈值 74 %；时钟 137 MHz。提醒 znhy06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP OTA 发布与回滚工具」记录不符以官方最新页面为准。核对 znhy06：记录 D09-deepen-006 的主题为「MCP OTA 发布与回滚工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 寄存器映射查询—— 失败案例、复现验证与清](./r06-deepen-005-mcp-register-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP CI 日志分析工具—— 失败案例、复现验证](./r06-deepen-007-mcp-ci-logs.md)

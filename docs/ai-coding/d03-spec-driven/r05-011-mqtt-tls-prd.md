@@ -1,9 +1,8 @@
 ---
-title: "MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收"
-description: "为 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 + Zephyr MQTT）编写 产品需求文档…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "mqtt-tls", "topic/mqtt", "topic/tls"]
+title: "MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收"
+description: "为 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 + Zephyr MQTT）编写产品需求文档…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16"
@@ -16,9 +15,9 @@ sources:
   - "RFC 8446 TLS 1.3 · https://www.rfc-editor.org/rfc/rfc8446.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收
+# MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收
 
-「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-011）。 本页按 产品需求文档 PRD 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。」，核验日期 2026-12-16；算例口径 种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933）。
+「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-011）。本页按产品需求文档 PRD 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。」，核验日期 2026-12-16；算例口径种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933）。
 
 ## 对象、参数与验收锚点：MQTT 3.1.1/5 over…（D03-new-011）
 
@@ -29,7 +28,7 @@ sources:
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D03-new-011 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D03-new-011 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D03-new-011 |
-| 验收指标 | PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。 · 记录 D03-new-011 |
+| 验收指标 | PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。· 记录 D03-new-011 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D03-new-011 |
 
 ## 协议参数与错误码速查：MQTT 3.1.1/5 over TLS…（D03-new-011）
@@ -62,34 +61,34 @@ sources:
 
 ## 对象拆解与边界：MQTT 3.1.1/5 over…（D03-new-011）
 
-阅读「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」（D03-new-011）前先确认 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按 产品需求文档 PRD 收集证据并运行 `openssl s_client -connect broker.example:8883 -servername brok…`（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。（记录 S4094-0534/1） 关键参数包括 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，寄存器/协议字段涉及 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S4094-0534/2）
+阅读「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」（D03-new-011）前先确认明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按产品需求文档 PRD 收集证据并运行 `openssl s_client -connect broker.example:8883 -servername brok…`（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。（记录 S4094-0534/1） 关键参数包括明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，寄存器/协议字段涉及固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S4094-0534/2）
 
-在 D03-new-011 的核查（编号 S4094-0534）中，PRD 明确协议版本：MQTT 3.1.1 或 5.0、TLS 1.2/1.3、CoAP RFC 7252、LoRaWAN 1.0.3。（D03-new-011）。 把以下内容写入 D03-new-011 的复现记录：不在范围（Out of Scope）单列，避免开发把 5 GHz Wi-Fi 等未支持能力当默认要求。（D03-new-011）（S4094-0534）。 将 Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。（D03-new-011） 列为 D03-new-011 的必填证据（编号 S4094-0534）。
+在 D03-new-011 的核查（编号 S4094-0534）中，PRD 明确协议版本：MQTT 3.1.1 或 5.0、TLS 1.2/1.3、CoAP RFC 7252、LoRaWAN 1.0.3。（D03-new-011）。把以下内容写入 D03-new-011 的复现记录：不在范围（Out of Scope）单列，避免开发把 5 GHz Wi-Fi 等未支持能力当默认要求。（D03-new-011）（S4094-0534）。将 Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。（D03-new-011） 列为 D03-new-011 的必填证据（编号 S4094-0534）。
 
-从 MQTT 3.1.1/5 over TLS 联网与重连 的观测点出发，MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。（D03-new-011）；D03-new-011 的复跑结果记入 S4094-0534。 执行 产品需求文档 PRD 时注意：种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933）（D03-new-011）；最终由 D03-new-011 的清单核验（S4094-0534）。 本页 D03-new-011 的种子算例（S4094-0534）：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（USD 0.000933）。
+从 MQTT 3.1.1/5 over TLS 联网与重连的观测点出发，MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。（D03-new-011）；D03-new-011 的复跑结果记入 S4094-0534。执行产品需求文档 PRD 时注意：种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933）（D03-new-011）；最终由 D03-new-011 的清单核验（S4094-0534）。本页 D03-new-011 的种子算例（S4094-0534）：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（USD 0.000933）。
 
-验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。（记录 S4094-0534/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D03-new-011 记录不得只留结论。（记录 S4094-0534/4）
+验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。（记录 S4094-0534/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D03-new-011 记录不得只留结论。（记录 S4094-0534/4）
 
-复核 D03-new-011 时逐字确认：固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16（S4094-0534）。 另一条可核验信息：Mosquitto broker + 自签 CA（openssl）+ Wireshark 抓 8883 + 可断网路由器 + 串口日志；它决定 MQTT 3.1.1/5 over TLS 联网与重连 的排错顺序与回退点（D03-new-011 / S4094-0534）。 对 D03-new-011 而言，典型故障现象：TLS 握手失败 -0x7280/cert verify failed，这是后续判定与回归的依据（S4094-0534）。 记录 D03-new-011/S4094-0534 的示例参数：22 B 帧、0x1C9E 校验、-64 dBm、16 s 退避、1614/374 token（USD 0.000933）。
+复核 D03-new-011 时逐字确认：固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16（S4094-0534）。另一条可核验信息：Mosquitto broker + 自签 CA（openssl）+ Wireshark 抓 8883 + 可断网路由器 + 串口日志；它决定 MQTT 3.1.1/5 over TLS 联网与重连的排错顺序与回退点（D03-new-011 / S4094-0534）。对 D03-new-011 而言，典型故障现象：TLS 握手失败 -0x7280/cert verify failed，这是后续判定与回归的依据（S4094-0534）。记录 D03-new-011/S4094-0534 的示例参数：22 B 帧、0x1C9E 校验、-64 dBm、16 s 退避、1614/374 token（USD 0.000933）。
 
-阅读「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」（D03-new-011）前先确认 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按 产品需求文档 PRD 收集证据并运行 `openssl s_client -connect broker.example:8883 -servername brok…`（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。（记录 S4094-0534/5） 本页 S4094-0534 复算样例：0x1C9E（CRC16）、22 B 载荷、-64 dBm、16 s、1614/374 token、USD 0.000933，记录于 D03-new-011。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。（记录 S4094-0534/6）
+阅读「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」（D03-new-011）前先确认明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按产品需求文档 PRD 收集证据并运行 `openssl s_client -connect broker.example:8883 -servername brok…`（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。（记录 S4094-0534/5） 本页 S4094-0534 复算样例：0x1C9E（CRC16）、22 B 载荷、-64 dBm、16 s、1614/374 token、USD 0.000933，记录于 D03-new-011。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。（记录 S4094-0534/6）
 
-在 D03-new-011 的核查（编号 S4094-0534）中，日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280。 从 MQTT 3.1.1/5 over TLS 联网与重连 的观测点出发，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0；D03-new-011 的复跑结果记入 S4094-0534。 现场核对项（D03-new-011）：规格与测试/接口契约不一致，同时保留 S4094-0534 的原始输出。
+在 D03-new-011 的核查（编号 S4094-0534）中，日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280。从 MQTT 3.1.1/5 over TLS 联网与重连的观测点出发，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0；D03-new-011 的复跑结果记入 S4094-0534。现场核对项（D03-new-011）：规格与测试/接口契约不一致，同时保留 S4094-0534 的原始输出。
 
 ## 实践要点速览（8 条）（D03-new-011）
 
-1. **范围与完成定义。** 「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」的第一约束是边界：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 产品需求文档 PRD，禁止把示例值当实测，任何范围外优化另立任务。 记录 D03-new-011：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 产品需求文档 PRD，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 mqtt-tls-prd，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933） 仅用于说明计算口径。 核验口径 D03-new-011：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `openssl s_client -connect broker.example:8883 -servername brok…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D03-new-011：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D03-new-011）：PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：PRD 缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。 反例记录（D03-new-011）：PRD 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D03-new-011）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D03-new-011）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」的第一约束是边界：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法产品需求文档 PRD，禁止把示例值当实测，任何范围外优化另立任务。记录 D03-new-011：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法产品需求文档 PRD，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 mqtt-tls-prd，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933） 仅用于说明计算口径。核验口径 D03-new-011：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `openssl s_client -connect broker.example:8883 -servername brok…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D03-new-011：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D03-new-011）：PRD 每条需求有唯一编号（FR-01），可被后续接口契约、测试用例与代码提交引用。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：PRD 缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。反例记录（D03-new-011）：PRD 缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D03-new-011）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D03-new-011）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D03-new-011）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 产品需求文档 PRD 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-011）（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与产品需求文档 PRD 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-011）（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -139,11 +138,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D03-new-011）
 
-- **误区 1：** 把「PRD 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-011）。 纠正：规格与测试/接口契约不一致（记录 D03-new-011）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D03-new-011）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D03-new-011）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-011）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D03-new-011）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933） 仅作口径说明，上板需仪器与环境记录（D03-new-011）。 纠正：PRD 缺少可测字段或版本引用（记录 D03-new-011）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-011）。 纠正：规格与测试/接口契约不一致（记录 D03-new-011）。
+- **误区 1：** 把「PRD 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-011）。纠正：规格与测试/接口契约不一致（记录 D03-new-011）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D03-new-011）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D03-new-011）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-011）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D03-new-011）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4094 示例：帧长 22 B、CRC16=0x1C9E、RSSI -64 dBm、退避 16 s、输入约 1614 token/输出约 374 token（示例单价折算 USD 0.000933） 仅作口径说明，上板需仪器与环境记录（D03-new-011）。纠正：PRD 缺少可测字段或版本引用（记录 D03-new-011）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-011）。纠正：规格与测试/接口契约不一致（记录 D03-new-011）。
 
 ## 签字前检查（D03-new-011）
 
@@ -154,13 +153,13 @@ git diff --stat && git diff --check
 - [ ] 不在范围（Out of Scope）单列，避免开发把 5 GHz Wi-Fi 等未支持能力当默认要求。（D03-new-011）
 - [ ] 字段带型号/版本/来源章节（D03-new-011）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D03-new-011）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D03-new-011）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D03-new-011）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D03-new-011）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D03-new-011）
 
 ## 相关页面（D03-new-011）
 
-- R05 配套深化页：[r05-deepen-011-mqtt-tls-prd-audit-license.md](r05-deepen-011-mqtt-tls-prd-audit-license.md)
+- 配套深化页：[r05-deepen-011-mqtt-tls-prd-audit-license.md](r05-deepen-011-mqtt-tls-prd-audit-license.md)
 - 同模块关联：[r05-008-ble-gatt-contract.md](r05-008-ble-gatt-contract.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D03-new-011）
 
-以下来源用于「MQTT 3.1.1/5 over TLS 联网与重连…」R05 口径核对（记录 D03-new-011），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「MQTT 3.1.1/5 over TLS 联网与重连 产品需求文档 PRD：R05 规格与验收」）。
+以下来源用于「MQTT 3.1.1/5 over TLS 联网与重连…」 口径核对（记录 D03-new-011），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「MQTT 3.1.1/5 over TLS 联网与重连产品需求文档 PRD：规格与验收」）。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-011）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-011）
@@ -177,3 +176,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-011）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-011）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-011）
+
+---
+
+**上一篇**：[BLE GATT项目测试计划字段与判定表](./r05-010-ble-gatt-testplan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[架构决策记录 ADR模板：MQTT/TLS协议栈规格包](./r05-012-mqtt-tls-adr.md)

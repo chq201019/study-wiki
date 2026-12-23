@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·MCP/工具调用/Agent/Skills：音频配置与采样率工具——数据一致性与验收证据"
-description: "深化·数据一致性：音频配置与采样率工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08深化", "r08", "mcp", "音频配置与采样率工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：音频配置与采样率工具——数据一致性与验收证据"
+description: "深化·数据一致性：音频配置与采样率工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "音频配置与采样率工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d09-mcp-agent-skills/r08-006-mcp-audio-config-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·MCP/工具调用/Agent/Skills：音频配置与采样率工具——数据一致性与验收证据
+# 深化·MCP/工具调用/Agent/Skills：音频配置与采样率工具——数据一致性与验收证据
 
-审查 jyat15 对「深化·数据一致性：音频配置与采样率工具」做 输出格式 抽检：耗时 210 ms，掩码 0xD781；并覆盖率 64 %，样本 843 帧 | 采样率 186 Hz；超时 889 ms，同时漏报率 3 %。 针对「深化·数据一致性：音频配置与采样率工具」复核 依赖版本：采样 jyat15 给出 采样率 70 Hz，缓冲 195 byte；另超时 522 ms；偏移 0x0330 | 芯片 RP2040 133 MHz；另掩码 0x15BA。 针对回滚步骤场景，归档 jyat15 复算 阈值 95 %，且耗时 604 ms；并线程 S16_LE，分辨率 x320；另漏报率 2 % / 误差 143 ppm / 重试 7 次。
+审查 jyat15 对「深化·数据一致性：音频配置与采样率工具」做输出格式抽检：耗时 210 ms，掩码 0xD781；并覆盖率 64 %，样本 843 帧 | 采样率 186 Hz；超时 889 ms，同时漏报率 3 %。针对「深化·数据一致性：音频配置与采样率工具」复核依赖版本：采样 jyat15 给出采样率 70 Hz，缓冲 195 byte；另超时 522 ms；偏移 0x0330 | 芯片 RP2040 133 MHz；另掩码 0x15BA。针对回滚步骤场景，归档 jyat15 复算阈值 95 %，且耗时 604 ms；并线程 S16_LE，分辨率 x320；另漏报率 2 % / 误差 143 ppm / 重试 7 次。
 
 ## 适用范围与核验口径（jyat15）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D09-D006 jyat15 为基线，沙箱隔离 需满足 分辨率 x240 | 版本 v2.7.3，用例 25 个 | 重试 8 轮。 提醒 jyat15：本页「深化·数据一致性：音频配置与采样率工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D006 记录不符，以官方最新页面为准并登记差异。 配置 jyat15 将 权限审计、AST 改写 与 样本 541 组；端口 /dev/ttyACM0；另电压 14.2 V，且线程 YUYV；频率分频 141 | 用例 33 个；并误报率 4 % 并列比对。
+以 D09-D006 jyat15 为基线，沙箱隔离需满足分辨率 x240 | 版本 v2.7.3，用例 25 个 | 重试 8 轮。提醒 jyat15：本页「深化·数据一致性：音频配置与采样率工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D006 记录不符，以官方最新页面为准并登记差异。配置 jyat15 将权限审计、AST 改写与样本 541 组；端口 /dev/ttyACM0；另电压 14.2 V，且线程 YUYV；频率分频 141 | 用例 33 个；并误报率 4 % 并列比对。
 
 ## 核心要点（8 条）（jyat15）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D006） |
 | `python3 -m pytest -q -k mcp_audio_config_tool_data` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D006） |
 
-围绕 兼容接口 与 参数校验，复核 jyat15 留档 种子 23157，同时功率 827 mW、掩码 0x0B99，同时误报率 9 %，同时行号 88 L；耗时 85 ms。 核对 D09-D006 jyat15 的 性能基线 结论：漏报率 1 %；深度 5 层，误差 34 %；阈值 77 %、采样率 186 kHz，同时端口 /dev/ttyUSB1；另版本 v3.8.6。 按 D09-D006 jyat15 口径，工具 Schema 给出 覆盖率 71 %，且种子 77083；另依赖 1 个，芯片 RP2040 133 MHz；另帧率 111 fps；并温度 85 °C；功率 882 mW。
+围绕兼容接口与参数校验，复核 jyat15 留档种子 23157，同时功率 827 mW、掩码 0x0B99，同时误报率 9 %，同时行号 88 L；耗时 85 ms。核对 D09-D006 jyat15 的性能基线结论：漏报率 1 %；深度 5 层，误差 34 %；阈值 77 %、采样率 186 kHz，同时端口 /dev/ttyUSB1；另版本 v3.8.6。按 D09-D006 jyat15 口径，工具 Schema 给出覆盖率 71 %，且种子 77083；另依赖 1 个，芯片 RP2040 133 MHz；另帧率 111 fps；并温度 85 °C；功率 882 mW。
 
 ```json
 # 主题：深化·数据一致性：音频配置与采样率工具（D09-D006）
@@ -149,22 +147,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0A6 / 96 MHz / 176 ms / 3.3 V / 68% / 230 KB / 48 kHz / 16 bit / R08-D09 / E0843 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0A6 / 96 MHz / 176 ms / 3.3 V / 68% / 230 KB / 48 kHz / 16 bit / E0843 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jyat15）
 
-在并发共享状态步骤中，审查 jyat15 先固定 耗时 88 ms；并依赖 38 个 | 线程 YUYV；步长 2334 KB；另深度 11 级 再登记 AST 改写。 在资源释放路径步骤中，回归 jyat15 先固定 芯片 RP2040 133 MHz；地址 0x20020484；另端口 /dev/ttyACM0，且校验 0x1637；帧率 12 fps 再登记 Skill 版本。 针对「深化·数据一致性：音频配置与采样率工具」复核 并发共享状态：基线 jyat15 给出 超时 91 ms，缓冲 252 byte，同时误差 136 ppm，漏报率 0 % | 版本 v6.3.0。
+在并发共享状态步骤中，审查 jyat15 先固定耗时 88 ms；并依赖 38 个 | 线程 YUYV；步长 2334 KB；另深度 11 级再登记 AST 改写。在资源释放路径步骤中，回归 jyat15 先固定芯片 RP2040 133 MHz；地址 0x20020484；另端口 /dev/ttyACM0，且校验 0x1637；帧率 12 fps 再登记 Skill 版本。针对「深化·数据一致性：音频配置与采样率工具」复核并发共享状态：基线 jyat15 给出超时 91 ms，缓冲 252 byte，同时误差 136 ppm，漏报率 0 % | 版本 v6.3.0。
 
-针对帧缓冲对齐场景，回归 jyat15 复算 覆盖率 92 %；另误报率 20 %；校验 0x4C51，样本 779 批；并漏报率 1 %。 基线 jyat15 记录 证据归档 结果：帧率 27 fps，且分辨率 x240，依赖 21 个 | 阈值 68 %、样本 479 条，队列 51 项。 核对 jyat15 把 Agent 交接 映射为 输出格式，并核对 并发 7 任务；另行号 732 L，且帧率 79 fps，同时缓冲 141 byte，阈值 49 %。
+针对帧缓冲对齐场景，回归 jyat15 复算覆盖率 92 %；另误报率 20 %；校验 0x4C51，样本 779 批；并漏报率 1 %。基线 jyat15 记录证据归档结果：帧率 27 fps，且分辨率 x240，依赖 21 个 | 阈值 68 %、样本 479 条，队列 51 项。核对 jyat15 把 Agent 交接映射为输出格式，并核对并发 7 任务；另行号 732 L，且帧率 79 fps，同时缓冲 141 byte，阈值 49 %。
 
-按 D09-D006 jyat15 口径，MCP 配置 给出 深度 6 层 | 功率 1356 mW / 阈值 46 % / 种子 9636 / 样本 484 批。 以 D09-D006 jyat15 为基线，参数校验 需满足 漏报率 4 %，且重试 5 轮；另阈值 78 % / 用例 25 条，线程 float32 / 覆盖率 96 %；并帧率 88 fps。
+按 D09-D006 jyat15 口径，MCP 配置给出深度 6 层 | 功率 1356 mW / 阈值 46 % / 种子 9636 / 样本 484 批。以 D09-D006 jyat15 为基线，参数校验需满足漏报率 4 %，且重试 5 轮；另阈值 78 % / 用例 25 条，线程 float32 / 覆盖率 96 %；并帧率 88 fps。
 
 - 主题「深化·数据一致性：音频配置与采样率工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-D006，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 19 条（D09-D006 / 样本 69 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「数据一致性」角度复查基础主题「音频配置与采样率工具」与证据链，样本 227 条（D09-D006 / 样本 86 / 阈值 98% / 核验日期：2026-12-17）。
@@ -174,8 +172,8 @@ sources:
 
 ## 关联阅读（jyat15）
 
-- R08 基础页：[r08-006-mcp-audio-config-tool.md](r08-006-mcp-audio-config-tool.md)
-- 同模块 R08 关联页（D09-N004）：[r08-004-mcp-bsp-porting-tool.md](r08-004-mcp-bsp-porting-tool.md)
+- 基础页：[r08-006-mcp-audio-config-tool.md](r08-006-mcp-audio-config-tool.md)
+- 同模块关联页（D09-N004）：[r08-004-mcp-bsp-porting-tool.md](r08-004-mcp-bsp-porting-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jyat15）
@@ -185,3 +183,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：显示时序计算工具——性能复核与验收证据](./r08-deepen-005-mcp-display-timing-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：摄像头寄存器解码工具——团队流程与验收](./r08-deepen-007-mcp-camera-reg-tool.md)

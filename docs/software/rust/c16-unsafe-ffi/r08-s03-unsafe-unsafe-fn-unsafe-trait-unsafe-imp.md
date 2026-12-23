@@ -1,17 +1,13 @@
 ---
-title: "C16 Unsafe 与 FFI r08-s03：unsafe 块 unsafe fn unsafe trait 与 unsafe impl"
-description: "C16 Unsafe 与 FFI r08-s03：unsafe 块 unsafe fn unsafe trait 与 unsafe impl：unsafe 块 unsafe fn unsafe trait 与 unsafe impl（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C16 Unsafe 与 FFI unsafe 块 unsafe fn unsafe trait 与 unsafe impl"
+description: "C16 Unsafe 与 FFI r08-s03：unsafe 块 unsafe fn unsafe trait 与 unsafe impl：unsafe 块 unsafe fn unsafe trait 与 unsafe impl（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c16"
   - "main-section"
   - "topic/unsafe"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "cbindgen 文档（github.com/mozilla/cbindgen，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C16 Unsafe 与 FFI r08-s03：unsafe 块 unsafe fn unsafe trait 与 unsafe impl
+# C16 Unsafe 与 FFI unsafe 块 unsafe fn unsafe trait 与 unsafe impl
 
 > 「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」所属：C16 Unsafe 与 FFI｜类型：主章节｜节号：r08-s03｜主题：unsafe 块 unsafe fn unsafe trait 与 unsafe impl
 
@@ -56,7 +52,7 @@ verified_at: "2026-12-17"
 
 ### 要点 3：unsafe 块 unsafe fn unsafe trait 与 unsafe impl 的错误建模
 
-对unsafe 块 unsafe fn unsafe trait 与 unsafe impl 的错误建模而言，先定错误处理边界，按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的规则检查。记录「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」实验结论时，应把依据写清（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」）：`std::mem::zeroed`() 只对全零位模式合法的类型安全（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），例如整数与裸指针，引用（「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」）、函数指针与非零枚举不能（见「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」）使用。评审「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，确认采样率，检查超时设置（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对），并写入测试。讲解「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，用量化零点说明数据手册（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并保留最小复现。评审「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，确认宏匹配顺序，检查线程调度（见「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并固定输入。用「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」前，查工具链，复核实际输出（参照「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并对比修改前输出。讨论unsafe 块 unsafe fn unsafe trait 与 unsafe impl 的错误建模，别漏FFI 边界（核对「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），也别漏时延数据，并拆分函数，这一点在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中很关键。
+对unsafe 块 unsafe fn unsafe trait 与 unsafe impl 的错误建模而言，先定错误处理边界，按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的规则检查。记录「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」实验结论时，应把依据写清（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」）：`std::mem::zeroed` 只对全零位模式合法的类型安全（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），例如整数与裸指针，引用（「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」）、函数指针与非零枚举不能（见「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」）使用。评审「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，确认采样率，检查超时设置（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对），并写入测试。讲解「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，用量化零点说明数据手册（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并保留最小复现。评审「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，确认宏匹配顺序，检查线程调度（见「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并固定输入。用「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」前，查工具链，复核实际输出（参照「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并对比修改前输出。讨论unsafe 块 unsafe fn unsafe trait 与 unsafe impl 的错误建模，别漏FFI 边界（核对「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），也别漏时延数据，并拆分函数，这一点在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中很关键。
 
 ### 要点 4：unsafe 块 unsafe fn unsafe trait 与 unsafe impl 的运行期代价
 
@@ -131,13 +127,13 @@ cargo check --all-targets
 
 ## 常见坑与编译错误案例
 
-1. 「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的实验若只测正常输入（核对「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），容易漏掉：edition 2024 仍写旧式 #[no_mangle] 或裸（参照「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） extern 块，编译报错后盲目加（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） allow 绕过 边界样例（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对）必须单独保留。
+1. 「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的实验若只测正常输入（核对「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），容易漏掉：edition 2024 仍写旧式 #[no_mangle] 或裸（参照「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） extern 块，编译报错后盲目加（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） allow 绕过边界样例（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对）必须单独保留。
 
-2. 「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的边界风险包括：Calling unsafe 函数时未在注释中说明满足（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对） Safety 前置条件 在示例中刻意复现它有助于理解编译器反馈，这一点在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中很关键。
+2. 「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的边界风险包括：Calling unsafe 函数时未在注释中说明满足（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对） Safety 前置条件在示例中刻意复现它有助于理解编译器反馈，这一点在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中很关键。
 
-3. 在处理「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，请特别警惕：CString 临时值被提前释放（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对），传给 C 后指针悬垂 修改后重跑同一组命令确认现象消失，这一点在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中很关键。
+3. 在处理「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」时，请特别警惕：CString 临时值被提前释放（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对），传给 C 后指针悬垂修改后重跑同一组命令确认现象消失，这一点在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中很关键。
 
-4. 在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的评审中，出现：把 ptr::read 或（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） read_volatile 当成线程同步原语（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对）使用，忽略内存序与别名约束 通常说明实现者没有核对类型签名或运行期前提，可在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中复核。
+4. 在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」的评审中，出现：把 ptr::read 或（对应「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） read_volatile 当成线程同步原语（按「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」核对）使用，忽略内存序与别名约束通常说明实现者没有核对类型签名或运行期前提，可在「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」中复核。
 
 用「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」前，查显示分辨率，复核吞吐数据（核对「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），并固定输入。
 
@@ -204,3 +200,7 @@ cargo check --all-targets
 
 
 **核验说明·unsafe 块 unsafe fn unsafe trait 与 unsafe impl**：工具链记录见页首 sources（2026-12-17），「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」命令按 rustc 1.85 与（参照「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」） edition 2024（「unsafe 块 unsafe fn unsafe trait 与 unsafe impl」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C16 Unsafe 与 FFI 裸指针 *const 与 *mut 基础操作](./r08-s02-const-mut.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C16 Unsafe 与 FFI addr_of 与 addr_of_mut 避免临时引用](./r08-s04-addr-of-addr-of-mut.md)

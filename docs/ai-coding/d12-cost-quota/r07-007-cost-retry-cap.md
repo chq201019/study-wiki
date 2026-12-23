@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：重试费用上限"
-description: "重试费用上限：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "重试费用上限"]
+title: " 成本与配额管理：重试费用上限"
+description: "重试费用上限：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "重试费用上限"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：重试费用上限
+# 成本与配额管理：重试费用上限
 
-审查 sgtl21（D12-N007）在「重试费用上限」主题下复核：电流 613 mA；并功率 483 mW，温度 67 °C / 样本 195 条；并总线 CAN，版本 v8.7.7、覆盖率 83 %、依赖 19 个。 归档 sgtl21 在「重试费用上限」主题下复核 输出格式：偏移 0x058C；功率 81 mW，深度 12 层，长度 3086 byte，且保护率 74 %，电流 732 mA。 留档 sgtl21 在「重试费用上限」主题下复核 资源释放路径：耗时 78 ms；总线 UART、电流 387 mA / 误报率 16 %，长度 2560 byte | 掩码 0x891C，频率 48 kHz。
+审查 sgtl21（D12-N007）在「重试费用上限」主题下复核：电流 613 mA；并功率 483 mW，温度 67 °C / 样本 195 条；并总线 CAN，版本 v8.7.7、覆盖率 83 %、依赖 19 个。归档 sgtl21 在「重试费用上限」主题下复核输出格式：偏移 0x058C；功率 81 mW，深度 12 层，长度 3086 byte，且保护率 74 %，电流 732 mA。留档 sgtl21 在「重试费用上限」主题下复核资源释放路径：耗时 78 ms；总线 UART、电流 387 mA / 误报率 16 %，长度 2560 byte | 掩码 0x891C，频率 48 kHz。
 
 ## 适用范围与核验口径（sgtl21）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「重试费用上限」的错误路径，采样 sgtl21 给出字段 轮次 8 轮；并误差 78 %，漏报率 6 %，电流 618 mA | 缓冲 35 KB、接口 GPIO | 阈值 63 %。 按 D12-N007 口径，留档 sgtl21 对「重试费用上限」给出 温度 66 °C，且用例 46 条、误差 116 %，种子 60005，地址 0x40004720；补充项 资源释放路径。 归档 sgtl21（D12-N007）在「重试费用上限」主题下复核：校验 0x120F，队列 30 项 | 依赖 20 个 | 缓冲 204 KB；功率 36 mW。
+针对「重试费用上限」的错误路径，采样 sgtl21 给出字段；并误差 78 %，漏报率 6 %，电流 618 mA | 缓冲 35 KB、接口 GPIO | 阈值 63 %。按 D12-N007 口径，留档 sgtl21 对「重试费用上限」给出温度 66 °C，且用例 46 条、误差 116 %，种子 60005，地址 0x40004720；补充项资源释放路径。归档 sgtl21（D12-N007）在「重试费用上限」主题下复核：校验 0x120F，队列 30 项 | 依赖 20 个 | 缓冲 204 KB；功率 36 mW。
 
 ## 核心要点（8 条）（sgtl21）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N007） |
 | `python3 -m cost.budget --project cost-retry-cap --limit 14` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N007） |
 
-围绕「重试费用上限」的 错误路径 与 回滚步骤，校准 sgtl21 记录 步长 51 B；并掩码 0xF2D3；校验 0xA6C0，且保护率 95 %；并用例 20 个。 提醒 sgtl21：本页「重试费用上限」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N007 记录不符，以官方最新页面为准并登记差异。 验收 sgtl21 检查「重试费用上限」的 配置差异 时记录：覆盖率 92 % | 总线 PWM | 温度 91 °C，版本 v8.5.3；漏报率 5 %；关联命令 python3 -m token.budget --input 1200。
+围绕「重试费用上限」的错误路径与回滚步骤，校准 sgtl21 记录步长 51 B；并掩码 0xF2D3；校验 0xA6C0，且保护率 95 %；并用例 20 个。提醒 sgtl21：本页「重试费用上限」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N007 记录不符，以官方最新页面为准并登记差异。验收 sgtl21 检查「重试费用上限」的配置差异时记录：覆盖率 92 % | 总线 PWM | 温度 91 °C，版本 v8.5.3；漏报率 5 %；关联命令 python3 -m token.budget --input 1200。
 
 ```python
 # token 与费用估算（D12-N007，示例单价口径）
@@ -140,31 +139,34 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006018 / 64 MHz / 34 ms / 3.3 V / 74% / 88 KB / R07-D12 / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006018 / 64 MHz / 34 ms / 3.3 V / 74% / 88 KB / E0394 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sgtl21）
 
-口径 sgtl21 在「重试费用上限」主题下复核 权限审计：总线 GPIO；并轮次 9 次、深度 9 级；并偏移 0x07D4，且依赖 20 个；超时 108 ms，占比 53 % / 功率 366 mW。 记录 sgtl21（D12-N007）在「重试费用上限」主题下复核：版本 v9.4.2，阈值 84 %；误差 146 ppm；超时 65 ms；并电压 28.1 V，且功率 343 mW | 耗时 27 ms，且长度 2066 byte。 围绕「重试费用上限」的 权限审计 与 依赖版本，留档 sgtl21 记录 误差 177 ppm / 总线 I2C，误报率 5 %；占比 41 %；电流 560 mA。
+口径 sgtl21 在「重试费用上限」主题下复核权限审计：总线 GPIO；并深度 9 级；并偏移 0x07D4，且依赖 20 个；超时 108 ms，占比 53 % / 功率 366 mW。记录 sgtl21（D12-N007）在「重试费用上限」主题下复核：版本 v9.4.2，阈值 84 %；误差 146 ppm；超时 65 ms；并电压 28.1 V，且功率 343 mW | 耗时 27 ms，且长度 2066 byte。围绕「重试费用上限」的权限审计与依赖版本，留档 sgtl21 记录误差 177 ppm / 总线 I2C，误报率 5 %；占比 41 %；电流 560 mA。
 
-按 D12-N007 口径，跟踪 sgtl21 对「重试费用上限」给出 校验 0x9B9B、用例 16 个 | 长度 4089 byte | 端口 /dev/ttyUSB0，队列 48 条，掩码 0xA27E；补充项 回滚步骤。 示例 sgtl21 在「重试费用上限」主题下复核 证据归档：深度 4 级 / 总线 CAN，覆盖率 61 %，且样本 114 份，且步长 8 KB。 围绕「重试费用上限」的 输出格式 与 证据归档，示例 sgtl21 记录 用例 36 个，依赖 3 个；步长 38 KB，偏移 0x0077，且频率 113 MHz、长度 1658 byte。
+按 D12-N007 口径，跟踪 sgtl21 对「重试费用上限」给出校验 0x9B9B、用例 16 个 | 长度 4089 byte | 端口 /dev/ttyUSB0，队列 48 条，掩码 0xA27E；补充项回滚步骤。示例 sgtl21 在「重试费用上限」主题下复核证据归档：深度 4 级 / 总线 CAN，覆盖率 61 %，且样本 114 份，且步长 8 KB。围绕「重试费用上限」的输出格式与证据归档，示例 sgtl21 记录用例 36 个，依赖 3 个；步长 38 KB，偏移 0x0077，且频率 113 MHz、长度 1658 byte。
 
-针对「重试费用上限」的输出格式，验收 sgtl21 给出字段 占比 70 %，样本 15 批，接口 SPI；步长 35 KB，且电压 4.4 V，版本 v1.7.1 / 总线 I2C。 按 D12-N007 口径，演练 sgtl21 对「重试费用上限」给出 版本 v7.1.1，且校验 0xDFF3，种子 50756；并超时 865 ms；并重试 4 轮 | 功率 54 mW、漏报率 7 %，且地址 0x400E0553；补充项 日志字段。 审查 sgtl21 在「重试费用上限」主题下复核 测试断言：覆盖率 97 %，长度 2512 KB；队列 36 条、保护率 89 % / 掩码 0x7D0B；并地址 0x4001C167，端口 :3000、误报率 3 %。 按 D12-N007 口径，口径 sgtl21 对「重试费用上限」给出 漏报率 0 %；并功率 670 mW；并缓冲 49 byte | 电压 32.7 V；并频率 59 MHz；补充项 资源释放路径。
+针对「重试费用上限」的输出格式，验收 sgtl21 给出字段占比 70 %，样本 15 批，接口 SPI；步长 35 KB，且电压 4.4 V，版本 v1.7.1 / 总线 I2C。按 D12-N007 口径，演练 sgtl21 对「重试费用上限」给出版本 v7.1.1，且校验 0xDFF3，种子 50756；并超时 865 ms；并重试 4 轮 | 功率 54 mW、漏报率 7 %，且地址 0x400E0553；补充项日志字段。审查 sgtl21 在「重试费用上限」主题下复核测试断言：覆盖率 97 %，长度 2512 KB；队列 36 条、保护率 89 % / 掩码 0x7D0B；并地址 0x4001C167，端口 :3000、误报率 3 %。按 D12-N007 口径，口径 sgtl21 对「重试费用上限」给出漏报率 0 %；并功率 670 mW；并缓冲 49 byte | 电压 32.7 V；并频率 59 MHz；补充项资源释放路径。
 
 ## 关联阅读（sgtl21）
 
-- R07 原位补强原页：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
-- 同模块 R07 关联页（D12-N005）：[r07-005-cost-budget-circuit-breaker.md](r07-005-cost-budget-circuit-breaker.md)
+- 同模块关联页（D12-N005）：[r07-005-cost-budget-circuit-breaker.md](r07-005-cost-budget-circuit-breaker.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sgtl21）
 
-按 D12-N007 口径，复算 sgtl21 对「重试费用上限」给出 长度 3695 byte、地址 0x40049349；频率 234 kHz | 行号 45 L，步长 83 KB；并并发 12 任务 / 掩码 0xC868；补充项 日志字段。 示例 sgtl21（D12-N007）在「重试费用上限」主题下复核：行号 15 L，样本 104 条；并重试 7 次，电压 14.6 V / 阈值 68 %；功率 627 mW；掩码 0x0796，漏报率 6 %。 对照 sgtl21 在「重试费用上限」主题下复核 资源释放路径：覆盖率 69 % / 依赖 7 个，深度 9 层，误报率 18 %，缓冲 17 byte，样本 30 条。 针对「重试费用上限」的错误路径，配置 sgtl21 给出字段 校验 0x615F；漏报率 0 %，且电压 34.5 V / 保护率 89 %；并发 6 线程，且功率 131 mW；并阈值 85 %。
+按 D12-N007 口径，复算 sgtl21 对「重试费用上限」给出长度 3695 byte、地址 0x40049349；频率 234 kHz | 行号 45 L，步长 83 KB；并并发 12 任务 / 掩码 0xC868；补充项日志字段。示例 sgtl21（D12-N007）在「重试费用上限」主题下复核：行号 15 L，样本 104 条；并重试 7 次，电压 14.6 V / 阈值 68 %；功率 627 mW；掩码 0x0796，漏报率 6 %。对照 sgtl21 在「重试费用上限」主题下复核资源释放路径：覆盖率 69 % / 依赖 7 个，深度 9 层，误报率 18 %，缓冲 17 byte，样本 30 条。针对「重试费用上限」的错误路径，配置 sgtl21 给出字段校验 0x615F；漏报率 0 %，且电压 34.5 V / 保护率 89 %；并发 6 线程，且功率 131 mW；并阈值 85 %。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：团队配额池](./r07-006-cost-team-quota-pool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：模型分级路由](./r07-008-cost-model-tier-routing.md)

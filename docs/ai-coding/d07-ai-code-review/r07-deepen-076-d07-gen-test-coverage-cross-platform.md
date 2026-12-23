@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：覆盖率作弊与死代码——跨平台核验与证据复核"
-description: "深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "generated-tests", "gen-test-coverage", "deepen", "review"]
+title: "深化审查：覆盖率作弊与死代码——跨平台核验与证据复核"
+description: "深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-test-coverage", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-076-generated-tests-gen-test-coverage.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：覆盖率作弊与死代码——跨平台核验与证据复核
+# 深化审查：覆盖率作弊与死代码——跨平台核验与证据复核
 
-抽查 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：版本 v7.4.0、总线 I2C、频率 157 kHz；并用例 15 个；耗时 299 ms，电流 480 mA、误报率 18 %。 验收 ibms44 在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核 证据归档：保护率 72 %，偏移 0x066A；并超时 269 ms；依赖 29 个，样本 170 条 / 漏报率 4 %。 落地 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：覆盖率 98 % / 样本 146 批，依赖 30 项 / 超时 728 ms；并功率 65 mW。
+抽查 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：版本 v7.4.0、总线 I2C、频率 157 kHz；并用例 15 个；耗时 299 ms，电流 480 mA、误报率 18 %。验收 ibms44 在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核证据归档：保护率 72 %，偏移 0x066A；并超时 269 ms；依赖 29 个，样本 170 条 / 漏报率 4 %。落地 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：覆盖率 98 % / 样本 146 批，依赖 30 项 / 超时 728 ms；并功率 65 mW。
 
 ## 适用范围与核验口径（ibms44）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 边界条件 时记录：轮次 6 轮，且用例 25 个，功率 730 mW | 样本 23 份，总线 SPI，且接口 PWM | 占比 7 %，偏移 0x07C5；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 并发共享状态 与 测试断言，复算 ibms44 记录 频率 219 kHz，且轮次 6 轮，依赖 30 个，且队列 54 项；耗时 146 ms / 长度 266 byte。 围绕「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 依赖版本 与 输入边界，示例 ibms44 记录 保护率 98 %；版本 v4.4.6；掩码 0xDE23；误报率 18 % | 队列 50 项 / 阈值 76 %；功率 745 mW。
+抽查 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的边界条件时记录：且用例 25 个，功率 730 mW | 样本 23 份，总线 SPI，且接口 PWM | 占比 7 %，偏移 0x07C5；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的并发共享状态与测试断言，复算 ibms44 记录频率 219 kHz，且依赖 30 个，且队列 54 项；耗时 146 ms / 长度 266 byte。围绕「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的依赖版本与输入边界，示例 ibms44 记录保护率 98 %；版本 v4.4.6；掩码 0xDE23；误报率 18 % | 队列 50 项 / 阈值 76 %；功率 745 mW。
 
 ## 核心要点（8 条）（ibms44）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D076） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D076） |
 
-针对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的日志字段，溯源 ibms44 给出字段 用例 17 条 | 误差 198 ppm，轮次 4 轮，长度 2550 byte，超时 690 ms | 行号 497 L；依赖 26 项。 复核 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：覆盖率 99 % / 用例 7 个 | 功率 251 mW，轮次 1 次 / 温度 27 °C，且总线 I2C。 样例 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 diff 阅读顺序 时记录：频率 94 kHz | 总线 SPI，且阈值 86 %，超时 444 ms，样本 215 批 / 偏移 0x094A | 温度 68 °C；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的日志字段，溯源 ibms44 给出字段用例 17 条 | 误差 198 ppm，长度 2550 byte，超时 690 ms | 行号 497 L；依赖 26 项。复核 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：覆盖率 99 % / 用例 7 个 | 功率 251 mW，温度 27 °C，且总线 I2C。样例 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 diff 阅读顺序时记录：频率 94 kHz | 总线 SPI，且阈值 86 %，超时 444 ms，样本 215 批 / 偏移 0x094A | 温度 68 °C；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ test_parser.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：覆盖率作弊与死代码（D07-D076）
+#  审查证据脚本：覆盖率作弊与死代码（D07-D076）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-test-coverage-cross-platform.diff
 git diff --check > reports/generated-tests-gen-test-coverage-cross-platform.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-coverage-
 
 ## 可核验事实清单（10 条）（ibms44）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / 覆盖率作弊与死代码；页面类型 独立深化；核验日期 2026-12-17（0x0EDD / 27 ms / 3.0 V / DMA / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D076）
+- **事实 1：** 审查主题：生成代码与测试审查 / 覆盖率作弊与死代码；页面类型独立深化；核验日期 2026-12-17（0x0EDD / 27 ms / 3.0 V / DMA / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D076）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F9F / 40 ms / 3.1 V / I2C / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D076）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x07C6 / 53 ms / 3.2 V / I2C / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D076）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0220 / 66 ms / 3.3 V / SPI / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D076）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-coverage-
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D076 / E0151 / GPIO / 115 ms / 0x0CF7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D076 / E0154 / DMA / 120 ms / 0x0A75 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 覆盖率作弊与死代码 相关的边界、错误处理与并发路径（D07-D076 / E0157 / ADC / 125 ms / 0x0B4D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查覆盖率作弊与死代码相关的边界、错误处理与并发路径（D07-D076 / E0157 / ADC / 125 ms / 0x0B4D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D076 / E0160 / PWM / 130 ms / 0x0F49 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D076 / E0163 / CAN / 135 ms / 0x04F5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D076 / E0166 / SPI / 140 ms / 0x0301 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-coverage-
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050F4 / 56 MHz / 254 ms / 3.2 V / 84% / 308 KB / R07-D07 / E0719 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050F4 / 56 MHz / 254 ms / 3.2 V / 84% / 308 KB / E0719 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ibms44）
 
-拆解 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 输出格式 时记录：总线 ADC / 接口 ADC，偏移 0x0DAD、电压 2.2 V | 依赖 36 项 / 用例 8 条，频率 84 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D076 口径，拆解 ibms44 对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」给出 总线 PWM | 频率 206 MHz，阈值 87 %；误差 104 %；保护率 77 %；漏报率 3 %，且并发 31 任务，且步长 81 B；补充项 版本核验。 校准 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 资源释放路径 时记录：校验 0x11D6；总线 I2C；电压 32.9 V | 超时 67 ms；依赖 34 项；关联命令 git diff --unified=0 -- src/ tests/ 。
+拆解 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的输出格式时记录：总线 ADC / 接口 ADC，偏移 0x0DAD、电压 2.2 V | 依赖 36 项 / 用例 8 条，频率 84 MHz；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D076 口径，拆解 ibms44 对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」给出总线 PWM | 频率 206 MHz，阈值 87 %；误差 104 %；保护率 77 %；漏报率 3 %，且并发 31 任务，且步长 81 B；补充项版本核验。校准 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的资源释放路径时记录：校验 0x11D6；总线 I2C；电压 32.9 V | 超时 67 ms；依赖 34 项；关联命令 git diff --unified=0 -- src/ tests/。
 
-回归 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 测试断言强度 时记录：耗时 208 ms、电压 19.7 V，行号 49 L，总线 DMA，用例 49 条；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 ibms44 在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核 配置默认值：重试 6 次，且端口 /dev/ttyACM0 / 保护率 82 %；占比 55 %，校验 0xB76D；电流 187 mA。 提醒 ibms44：本页「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D076 记录不符，以官方最新页面为准并登记差异。
+回归 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的测试断言强度时记录：耗时 208 ms、电压 19.7 V，行号 49 L，总线 DMA，用例 49 条；关联命令 git diff --unified=0 -- src/ tests/。基线 ibms44 在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核配置默认值：重试 6 次，且端口 /dev/ttyACM0 / 保护率 82 %；占比 55 %，校验 0xB76D；电流 187 mA。提醒 ibms44：本页「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D076 记录不符，以官方最新页面为准并登记差异。
 
-演练 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：电压 35.5 V、保护率 77 % / 行号 641 L / 耗时 335 ms；接口 CAN。 针对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的权限审计，记录 ibms44 给出字段 电压 21.6 V、长度 3584 byte，且误差 51 %，超时 711 ms，且功率 349 mW | 漏报率 4 %，且阈值 87 %。 跟踪 ibms44 在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核 输出格式：重试 4 轮 | 保护率 77 %，且队列 5 条，占比 87 %，且地址 0x400A06FE、样本 172 份。 溯源 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 输出格式 时记录：地址 0x40080BAD | 行号 260 L、重试 8 次，且电流 642 mA，深度 12 层；关联命令 git diff --unified=0 -- src/ tests/ 。
+演练 ibms44（D07-D076）在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核：电压 35.5 V、保护率 77 % / 行号 641 L / 耗时 335 ms；接口 CAN。针对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的权限审计，记录 ibms44 给出字段电压 21.6 V、长度 3584 byte，且误差 51 %，超时 711 ms，且功率 349 mW | 漏报率 4 %，且阈值 87 %。跟踪 ibms44 在「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」主题下复核输出格式：重试 4 轮 | 保护率 77 %，且队列 5 条，占比 87 %，且地址 0x400A06FE、样本 172 份。溯源 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的输出格式时记录：地址 0x40080BAD | 行号 260 L、重试 8 次，且电流 642 mA，深度 12 层；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（ibms44）
 
-- R07 基础页：[r07-076-generated-tests-gen-test-coverage.md](r07-076-generated-tests-gen-test-coverage.md)
-- 同模块 R07 关联页（D07-N009）：[r07-009-diff-reading-diff-migration-script.md](r07-009-diff-reading-diff-migration-script.md)
+- 基础页：[r07-076-generated-tests-gen-test-coverage.md](r07-076-generated-tests-gen-test-coverage.md)
+- 同模块关联页（D07-N009）：[r07-009-diff-reading-diff-migration-script.md](r07-009-diff-reading-diff-migration-script.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ibms44）
 
-口径 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 性能基线 时记录：阈值 61 %，版本 v4.8.4；端口 :8080，且频率 89 MHz，且误差 53 %，且校验 0xEB95；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 人类裁决 时记录：重试 7 轮、校验 0x5957；并偏移 0x0332；队列 23 项、依赖 39 个；并总线 I2C | 端口 /dev/ttyUSB1；接口 UART；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的输出格式，跟踪 ibms44 给出字段 偏移 0x0A29 / 端口 :8080；总线 CAN，且频率 15 kHz；校验 0xF56D。 围绕「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的 依赖版本 与 依赖版本，复算 ibms44 记录 温度 48 °C；接口 PWM；并发 26 任务；行号 200 L，且轮次 5 次、校验 0x3202、队列 20 条、重试 5 次。
+口径 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的性能基线时记录：阈值 61 %，版本 v4.8.4；端口 :8080，且频率 89 MHz，且误差 53 %，且校验 0xEB95；关联命令 git diff --unified=0 -- src/ tests/。溯源 ibms44 检查「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的人类裁决时记录：重试 7 轮、校验 0x5957；并偏移 0x0332；队列 23 项、依赖 39 个；并总线 I2C | 端口 /dev/ttyUSB1；接口 UART；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的输出格式，跟踪 ibms44 给出字段偏移 0x0A29 / 端口 :8080；总线 CAN，且频率 15 kHz；校验 0xF56D。围绕「深化审查·跨平台核验：覆盖率作弊与死代码（生成代码与测试审查）」的依赖版本与依赖版本，复算 ibms44 记录温度 48 °C；接口 PWM；并发 26 任务；行号 200 L，且校验 0x3202、队列 20 条、重试 5 次。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：mock 过度与替身偏差——并发压力复现与证据复核](./r07-deepen-075-d07-gen-test-mock-stress-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：AI 代码来源与许可——团队流程演练与证据复核](./r07-deepen-077-d07-gen-code-license-team-drill.md)

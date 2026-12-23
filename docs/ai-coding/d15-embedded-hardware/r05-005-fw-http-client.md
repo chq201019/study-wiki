@@ -1,9 +1,8 @@
 ---
 title: "CoAP/Thread项目固件 HTTP/HTTPS 客户端指南"
-description: "实现 esp_http_client/curl 风格请求：TLS、超时、重试、分块与错误处理；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r05", "嵌入式与硬件开发场景", "新写", "coap-thread", "topic/coap", "topic/thread"]
+description: "实现 esp_http_client/curl 风格请求：TLS、超时、重试、分块与错误处理；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
@@ -18,7 +17,7 @@ sources:
 
 # CoAP/Thread项目固件 HTTP/HTTPS 客户端指南
 
-「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-new-005）。 本页按 固件 HTTP/HTTPS 客户端 组织：验收命令为 `curl -v --max-time 10 https://httpbin.org/status/500`，通过标准为「状态码/超时/重试处理完整」，核验日期 2026-12-16；算例口径 种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）。
+「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-new-005）。本页按固件 HTTP/HTTPS 客户端组织：验收命令为 `curl -v --max-time 10 https://httpbin.org/status/500`，通过标准为「状态码/超时/重试处理完整」，核验日期 2026-12-16；算例口径种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）。
 
 ## 对象、参数与验收锚点：CoAP/Thread项目固件 HTTP…（D15-new-005）
 
@@ -57,39 +56,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D15-new-005）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D15-new-005）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D15-new-005）
-- **事实 9：** 实现 esp_http_client/curl 风格请求：TLS、超时、重试、分块与错误处理：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D15-new-005）
+- **事实 9：** 实现 esp_http_client/curl 风格请求：TLS、超时、重试、分块与错误处理：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D15-new-005）
 - **事实 10：** 种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）（D15-new-005）
 
 ## 工程边界与上下文：CoAP/Thread项目固件 HTTP…（D15-new-005）
 
-阅读「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」（D15-new-005）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按 固件 HTTP/HTTPS 客户端 收集证据并运行 `curl -v --max-time 10 https://httpbin.org/status/500`。（记录 S5647-1030/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S5647-1030/2）
+阅读「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」（D15-new-005）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按固件 HTTP/HTTPS 客户端收集证据并运行 `curl -v --max-time 10 https://httpbin.org/status/500`。（记录 S5647-1030/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S5647-1030/2）
 
-检查 D15-new-005 时不要漏掉：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D15-new-005）；把它对应到编号 S5647-1030 的命令输出。 具体到 D15-new-005：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D15-new-005）。 现场核对项（D15-new-005）：种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）（D15-new-005），同时保留 S5647-1030 的原始输出。
+检查 D15-new-005 时不要漏掉：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D15-new-005）；把它对应到编号 S5647-1030 的命令输出。具体到 D15-new-005：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D15-new-005）。现场核对项（D15-new-005）：种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）（D15-new-005），同时保留 S5647-1030 的原始输出。
 
-把上述事实落到 CoAP 与 Thread/Matter 入网 场景：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，最终以 `curl -v --max-time 10 https://httpbin.org/status/500` 输出复核（D15-new-005 / S5647-1030）（补充：见「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」）。 另一条可核验信息：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D15-new-005 / S5647-1030）。 编号 S5647-1030（D15-new-005）的算例条件：CRC16=0x575F，帧长 15 B，信号 -77 dBm，重试退避 4 s，预算 367+487 token（USD 0.000695）。
+把上述事实落到 CoAP 与 Thread/Matter 入网场景：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，最终以 `curl -v --max-time 10 https://httpbin.org/status/500` 输出复核（D15-new-005 / S5647-1030）（补充：见「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」）。另一条可核验信息：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D15-new-005 / S5647-1030）。编号 S5647-1030（D15-new-005）的算例条件：CRC16=0x575F，帧长 15 B，信号 -77 dBm，重试退避 4 s，预算 367+487 token（USD 0.000695）。
 
 事实依据来自 RFC 7252 CoAP 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…（补充：见「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」）。（记录 S5647-1030/3） 本页 D15-new-005 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5647-1030/4）
 
-围绕 D15-new-005，典型故障现象：ot-ctl state 一直是 detached；该条对应记录编号 S5647-1030。 从 CoAP 与 Thread/Matter 入网 的观测点出发，典型故障现象：节点加入后 1 min 内掉线；D15-new-005 的复跑结果记入 S5647-1030。 现场核对项（D15-new-005）：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b，同时保留 S5647-1030 的原始输出。 对 D15-new-005 的预算口径（S5647-1030）：输入 367 token、输出 487 token、折算 USD 0.000695；伴随 0x575F/15 B/-77 dBm/4 s 的复算参数。
+围绕 D15-new-005，典型故障现象：ot-ctl state 一直是 detached；该条对应记录编号 S5647-1030。从 CoAP 与 Thread/Matter 入网的观测点出发，典型故障现象：节点加入后 1 min 内掉线；D15-new-005 的复跑结果记入 S5647-1030。现场核对项（D15-new-005）：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b，同时保留 S5647-1030 的原始输出。对 D15-new-005 的预算口径（S5647-1030）：输入 367 token、输出 487 token、折算 USD 0.000695；伴随 0x575F/15 B/-77 dBm/4 s 的复算参数。
 
-页面 D15-new-005 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网 的 固件 HTTP/HTTPS 客户端，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）。（记录 S5647-1030/5） 编号 S5647-1030（D15-new-005）的算例条件：CRC16=0x575F，帧长 15 B，信号 -77 dBm，重试退避 4 s，预算 367+487 token（USD 0.000695）。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」）。（记录 S5647-1030/6）
+页面 D15-new-005 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网的固件 HTTP/HTTPS 客户端，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）。（记录 S5647-1030/5） 编号 S5647-1030（D15-new-005）的算例条件：CRC16=0x575F，帧长 15 B，信号 -77 dBm，重试退避 4 s，预算 367+487 token（USD 0.000695）。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」）。（记录 S5647-1030/6）
 
-将 TLS 未校验证书/未同步时间 列为 D15-new-005 的必填证据（编号 S5647-1030）。 结合 固件 HTTP/HTTPS 客户端，状态码/超时/重试处理完整；若与预期不符，按 S5647-1030 回到原始证据定位（D15-new-005）。 记录 D15-new-005 的关键前提：实现流式读取与超时/重试；对应 S5647-1030 的证据文件。
+将 TLS 未校验证书/未同步时间列为 D15-new-005 的必填证据（编号 S5647-1030）。结合固件 HTTP/HTTPS 客户端，状态码/超时/重试处理完整；若与预期不符，按 S5647-1030 回到原始证据定位（D15-new-005）。记录 D15-new-005 的关键前提：实现流式读取与超时/重试；对应 S5647-1030 的证据文件。
 
 ## 实践要点速览（8 条）（D15-new-005）
 
-1. **范围与完成定义。** 处理「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」时先固定完成定义：以 `curl -v --max-time 10 https://httpbin.org/status/500` 复跑并满足「状态码/超时/重试处理完整」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D15-new-005：对象 CoAP 与 Thread/Matter 入网，方法 固件 HTTP/HTTPS 客户端，验收命令 `curl -v --max-time 10 https://httpbin.org/status/500`。
-2. **输入证据与上下文。** 把 RFC 7252 CoAP 的适用版本、章节与本地 `curl -v --max-time 10 https://httpbin.org/status/500` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 fw-http-client，来源锚点 RFC 7252 CoAP，算例/预算 种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D15-new-005：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D15-new-005：先执行 `curl -v --max-time 10 https://httpbin.org/status/500` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 状态码/超时/重试处理完整 与异常路径；保留 `curl -v --max-time 10 https://httpbin.org/status/500` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D15-new-005）：状态码/超时/重试处理完整；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D15-new-005）：响应无限大撑爆内存；次级风险 TLS 未校验证书/未同步时间。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D15-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D15-new-005）：下次重跑 `curl -v --max-time 10 https://httpbin.org/status/500`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」时先固定完成定义：以 `curl -v --max-time 10 https://httpbin.org/status/500` 复跑并满足「状态码/超时/重试处理完整」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D15-new-005：对象 CoAP 与 Thread/Matter 入网，方法固件 HTTP/HTTPS 客户端，验收命令 `curl -v --max-time 10 https://httpbin.org/status/500`。
+2. **输入证据与上下文。** 把 RFC 7252 CoAP 的适用版本、章节与本地 `curl -v --max-time 10 https://httpbin.org/status/500` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 fw-http-client，来源锚点 RFC 7252 CoAP，算例/预算种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D15-new-005：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D15-new-005：先执行 `curl -v --max-time 10 https://httpbin.org/status/500` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖状态码/超时/重试处理完整与异常路径；保留 `curl -v --max-time 10 https://httpbin.org/status/500` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D15-new-005）：状态码/超时/重试处理完整；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D15-new-005）：响应无限大撑爆内存；次级风险 TLS 未校验证书/未同步时间。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D15-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D15-new-005）：下次重跑 `curl -v --max-time 10 https://httpbin.org/status/500`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D15-new-005）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 固件 HTTP/HTTPS 客户端 的路径改写后执行，输出与版本需保存到证据目录（记录 D15-new-005）。
+以下命令按 CoAP 与 Thread/Matter 入网与固件 HTTP/HTTPS 客户端的路径改写后执行，输出与版本需保存到证据目录（记录 D15-new-005）。
 
 ```bash
 curl -v --max-time 10 https://httpbin.org/status/500
@@ -144,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D15-new-005）
 
-- **误区 1：** 把「响应无限大撑爆内存」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-new-005）。 纠正：TLS 未校验证书/未同步时间（记录 D15-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D15-new-005）。 纠正：4xx 也无限重试（记录 D15-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 TLS 未校验证书/未同步时间，必须保留失败输出与 diff（D15-new-005）。 纠正：请求头打印 Authorization（记录 D15-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695） 仅作口径说明，上板需仪器与环境记录（D15-new-005）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D15-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-new-005）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D15-new-005）。
+- **误区 1：** 把「响应无限大撑爆内存」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-new-005）。纠正：TLS 未校验证书/未同步时间（记录 D15-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D15-new-005）。纠正：4xx 也无限重试（记录 D15-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 TLS 未校验证书/未同步时间，必须保留失败输出与 diff（D15-new-005）。纠正：请求头打印 Authorization（记录 D15-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5647 示例：帧长 15 B、CRC16=0x575F、RSSI -77 dBm、退避 4 s、输入约 367 token/输出约 487 token（示例单价折算 USD 0.000695） 仅作口径说明，上板需仪器与环境记录（D15-new-005）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D15-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-new-005）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D15-new-005）。
 
 ## 验收核对表（D15-new-005）
 
@@ -165,7 +164,7 @@ git diff --stat && git diff --check
 
 ## 相关条目（D15-new-005）
 
-- R05 配套深化页：[r05-deepen-005-fw-http-client-cross-tool.md](r05-deepen-005-fw-http-client-cross-tool.md)
+- 配套深化页：[r05-deepen-005-fw-http-client-cross-tool.md](r05-deepen-005-fw-http-client-cross-tool.md)
 - 同模块关联：[r05-012-fw-esp-now-mesh.md](r05-012-fw-esp-now-mesh.md)
 - 跨模块阅读 D18：[r05-001-checklist-wifi-provision.md](../d18-checklists-templates/r05-001-checklist-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,7 +173,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D15-new-005）
 
-以下来源用于「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」R05 口径核对（记录 D15-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「CoAP/Thread项目固件 HTTP/HTTPS 客户端指南」 口径核对（记录 D15-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-005）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-005）
@@ -182,3 +181,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-005）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-005）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-005）
+
+---
+
+**上一篇**：[专题：固件 LwIP Socket 服务（Wi-Fi 配网）](./r05-004-fw-lwip-socket.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[固件 OTA 升级实现：抓包分析实战](./r05-006-fw-ota-update.md)

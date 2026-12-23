@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：MCP 最小权限"
-description: "MCP 最小权限：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "mcp"]
+description: "MCP 最小权限：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：MCP 最小权限
 
-基线 bvfr12：温度 92 °C；频率 159 kHz；样本 28 组；重试 3 次。 样例 bvfr12：步长 63 KB，频率 773 kHz，重试 7 次，时钟 157 MHz，总线 I2C，接口 PWM；主题 MCP 最小权限。 验收 bvfr12：电压 2.5 V，样本 84 份，校验 0x7558，重试 6 轮，步长 16 KB。
+基线 bvfr12：温度 92 °C；频率 159 kHz；样本 28 组；重试 3 次。样例 bvfr12：步长 63 KB，频率 773 kHz，重试 7 次，时钟 157 MHz，总线 I2C，接口 PWM；主题 MCP 最小权限。验收 bvfr12：电压 2.5 V，样本 84 份，校验 0x7558，重试 6 轮，步长 16 KB。
 
 ## 适用范围与核验口径（orkwvj）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 bvfr12：温度 21 °C、电流 25 mA、重试 7 次、校验 0xF4EE。 复核 bvfr12：温度 26 °C、接口 GPIO、掩码 0x190E、超时 56 ms。 归档 bvfr12：电流 859 mA；总线 ADC；偏移 0x566B；时钟 177 MHz。
+验收 bvfr12：温度 21 °C、电流 25 mA、重试 7 次、校验 0xF4EE。复核 bvfr12：温度 26 °C、接口 GPIO、掩码 0x190E、超时 56 ms。归档 bvfr12：电流 859 mA；总线 ADC；偏移 0x566B；时钟 177 MHz。
 
 ## 核心要点（8 条）（orkwvj）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-005） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -18` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-005） |
 
-归档 bvfr12：电压 2.5 V；温度 53 °C；校验 0x7558；步长 8 KB；样本 106 份；时钟 25 MHz。 口径 bvfr12：超时 351 ms；偏移 0xB793；电流 88 mA；电压 2.6 V；校验 0x6008。 示例 bvfr12：频率 163 kHz，电流 369 mA，超时 161 ms，校验 0xF4EE，偏移 0xB901。
+归档 bvfr12：电压 2.5 V；温度 53 °C；校验 0x7558；步长 8 KB；样本 106 份；时钟 25 MHz。口径 bvfr12：超时 351 ms；偏移 0xB793；电流 88 mA；电压 2.6 V；校验 0x6008。示例 bvfr12：频率 163 kHz，电流 369 mA，超时 161 ms，校验 0xF4EE，偏移 0xB901。
 
 ```bash
 # 主题：MCP 最小权限（D13-new-005）
@@ -142,27 +141,31 @@ assert redact("password=secret8") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020B6 / 32 MHz / 192 ms / 3.3 V / 92% / 246 KB / R06-D13 / E0237 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020B6 / 32 MHz / 192 ms / 3.3 V / 92% / 246 KB / E0237 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（orkwvj）
 
-样例 bvfr12：校验 0xD6BB；阈值 61 %；步长 30 KB；温度 80 °C。 基线 bvfr12：总线 I2C；频率 269 kHz；功率 161 mW；温度 16 °C。 复核 bvfr12：掩码 0xAE89；超时 514 ms；温度 29 °C；功率 664 mW；命令 gitleaks detect --source .。
+样例 bvfr12：校验 0xD6BB；阈值 61 %；步长 30 KB；温度 80 °C。基线 bvfr12：总线 I2C；频率 269 kHz；功率 161 mW；温度 16 °C。复核 bvfr12：掩码 0xAE89；超时 514 ms；温度 29 °C；功率 664 mW；命令 gitleaks detect --source .。
 
-配置 bvfr12：功率 782 mW，电流 754 mA，步长 17 KB，样本 85 条，电压 2.6 V。 示例 bvfr12：校验 0xD6BB；时钟 117 MHz；样本 34 份；步长 3 KB。 归档 bvfr12：校验 0xD6BB，频率 758 kHz，步长 11 KB，阈值 55 %。
+配置 bvfr12：功率 782 mW，电流 754 mA，步长 17 KB，样本 85 条，电压 2.6 V。示例 bvfr12：校验 0xD6BB；时钟 117 MHz；样本 34 份；步长 3 KB。归档 bvfr12：校验 0xD6BB，频率 758 kHz，步长 11 KB，阈值 55 %。
 
-复核 bvfr12：重试 7 次；阈值 59 %；偏移 0x566B；温度 68 °C。 口径 bvfr12：超时 256 ms，偏移 0xB793，重试 2 轮，总线 PWM，频率 585 kHz，接口 UART。 对照 bvfr12：功率 690 mW，阈值 95 %，频率 37 kHz，接口 GPIO，重试 4 次，时钟 129 MHz。 记录 bvfr12：接口 UART；功率 478 mW；阈值 85 %；电流 773 mA；掩码 0xC50A；时钟 210 MHz。 示例 bvfr12：功率 150 mW；电压 3.5 V；样本 19 条；校验 0xF4EE；步长 13 KB；超时 320 ms。
+复核 bvfr12：重试 7 次；阈值 59 %；偏移 0x566B；温度 68 °C。口径 bvfr12：超时 256 ms，偏移 0xB793，重试 2 轮，总线 PWM，频率 585 kHz，接口 UART。对照 bvfr12：功率 690 mW，阈值 95 %，频率 37 kHz，接口 GPIO，重试 4 次，时钟 129 MHz。记录 bvfr12：接口 UART；功率 478 mW；阈值 85 %；电流 773 mA；掩码 0xC50A；时钟 210 MHz。示例 bvfr12：功率 150 mW；电压 3.5 V；样本 19 条；校验 0xF4EE；步长 13 KB；超时 320 ms。
 
 ## 关联阅读（orkwvj）
 
-- R06 配套深化页：[r06-deepen-005-mcp-min-permission.md](r06-deepen-005-mcp-min-permission.md)
-- 同模块 R06 关联页（D13-new-003）：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
+- 配套深化页：[r06-deepen-005-mcp-min-permission.md](r06-deepen-005-mcp-min-permission.md)
+- 同模块关联页（D13-new-003）：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（orkwvj）
 
-基线 bvfr12：时钟 185 MHz；电流 341 mA；阈值 80 %；功率 263 mW。 跟踪 bvfr12：电流 584 mA；频率 773 kHz；步长 37 KB；总线 SPI；接口 UART。 归档 bvfr12：功率 200 mW，步长 40 KB，阈值 95 %，校验 0xF4EE，接口 DMA。 核对 bvfr12：电压 2.2 V；阈值 69 %；校验 0x7558；掩码 0x196A；频率 36 kHz；功率 272 mW。 提醒 bvfr12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 最小权限」记录不符以官方最新页面为准。 核对 bvfr12：记录 D13-new-005 的主题为「MCP 最小权限」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+基线 bvfr12：时钟 185 MHz；电流 341 mA；阈值 80 %；功率 263 mW。跟踪 bvfr12：电流 584 mA；频率 773 kHz；步长 37 KB；总线 SPI；接口 UART。归档 bvfr12：功率 200 mW，步长 40 KB，阈值 95 %，校验 0xF4EE，接口 DMA。核对 bvfr12：电压 2.2 V；阈值 69 %；校验 0x7558；掩码 0x196A；频率 36 kHz；功率 272 mW。提醒 bvfr12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 最小权限」记录不符以官方最新页面为准。核对 bvfr12：记录 D13-new-005 的主题为「MCP 最小权限」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：开源许可审计](./r06-004-license-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：SBOM 与供应链](./r06-006-sbom-supply-chain.md)

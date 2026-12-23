@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·固定块分配器 的 AI 生成测试审查与失败修复——重构无保护"
-description: "TDD 红绿重构工作流·固定块分配器 的测试审查与失败修复（重构无保护）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·固定块分配器的 AI 生成测试审查与失败修复——重构无保护"
+description: "TDD 红绿重构工作流·固定块分配器的测试审查与失败修复（重构无保护）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-044-d06-tdd-pool-allocator.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "pytest -q"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·固定块分配器 的 AI 生成测试审查与失败修复——重构无保护
+# TDD 红绿重构工作流·固定块分配器的 AI 生成测试审查与失败修复——重构无保护
 
-对照 gpro46：电流 298 mA、重试 2 次、电压 3.3 V、频率 194 kHz、接口 I2C、总线 ADC。 复核 gpro46：校验 0x8253、掩码 0x23E1、接口 PWM、重试 6 次、时钟 73 MHz、温度 50 °C；主题 TDD 红绿重构工作流·固定块分配器 的测试审查与失败修复重构无保护。 复核 gpro46：阈值 86 %，电流 28 mA，频率 252 kHz，时钟 43 MHz，温度 78 °C，电压 3.3 V。
+对照 gpro46：电流 298 mA、重试 2 次、电压 3.3 V、频率 194 kHz、接口 I2C、总线 ADC。复核 gpro46：校验 0x8253、掩码 0x23E1、接口 PWM、重试 6 次、时钟 73 MHz、温度 50 °C；主题 TDD 红绿重构工作流·固定块分配器的测试审查与失败修复重构无保护。复核 gpro46：阈值 86 %，电流 28 mA，频率 252 kHz，时钟 43 MHz，温度 78 °C，电压 3.3 V。
 
 ## 适用范围与核验口径（sxvvmq）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 gpro46：总线 DMA、频率 478 kHz、步长 56 KB、温度 52 °C。 配置 gpro46：样本 103 条，电流 149 mA，步长 38 KB，重试 3 轮。 对照 gpro46：掩码 0xDC0B、频率 776 kHz、阈值 59 %、总线 CAN、偏移 0x4F75、重试 1 轮。
+基线 gpro46：总线 DMA、频率 478 kHz、步长 56 KB、温度 52 °C。配置 gpro46：样本 103 条，电流 149 mA，步长 38 KB，重试 3 轮。对照 gpro46：掩码 0xDC0B、频率 776 kHz、阈值 59 %、总线 CAN、偏移 0x4F75、重试 1 轮。
 
 ## 核心要点（8 条）（sxvvmq）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-044） |
 | `pytest -q -k pool_allocator --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-044） |
 
-复核 gpro46：接口 DMA、温度 79 °C、阈值 77 %、总线 DMA、时钟 97 MHz、重试 2 轮。 记录 gpro46：样本 117 条，功率 344 mW，温度 81 °C，校验 0xD0F2，步长 50 B，重试 3 轮。 基线 gpro46：频率 663 kHz；超时 316 ms；步长 56 KB；电流 290 mA；电压 2.9 V。
+复核 gpro46：接口 DMA、温度 79 °C、阈值 77 %、总线 DMA、时钟 97 MHz、重试 2 轮。记录 gpro46：样本 117 条，功率 344 mW，温度 81 °C，校验 0xD0F2，步长 50 B，重试 3 轮。基线 gpro46：频率 663 kHz；超时 316 ms；步长 56 KB；电流 290 mA；电压 2.9 V。
 
 ```python
 # AI 生成测试审查与修复（固定块分配器，问题：重构无保护）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=64%, record=D06-deepen-044"
 
 ## 可核验事实清单（10 条）（sxvvmq）
 
-- **事实 1：** 记录 D06-deepen-044：固定块分配器 使用 pytest / cargo test / JUnit 5，主命令 `pytest -q`（0x0ECD / 119 ms / 2.5 V / CAN / E0161 / 核验日期：2026-12-17）（D06-deepen-044）
+- **事实 1：** 记录 D06-deepen-044：固定块分配器使用 pytest / cargo test / JUnit 5，主命令 `pytest -q`（0x0ECD / 119 ms / 2.5 V / CAN / E0161 / 核验日期：2026-12-17）（D06-deepen-044）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「固定块分配器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0330 / 132 ms / 2.6 V / I2C / E0164 / 核验日期：2026-12-17）（D06-deepen-044）
 - **事实 3：** 失败模式：AI 生成测试出现「重构无保护」：先写实现再补测试，测试从未在缺陷版本上失败过（0x01B2 / 145 ms / 2.7 V / UART / E0167 / 核验日期：2026-12-17）（D06-deepen-044）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0461 / 158 ms / 2.8 V / CAN / E0170 / 核验日期：2026-12-17）（D06-deepen-044）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=64%, record=D06-deepen-044"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030BC / 40 MHz / 198 ms / 3.4 V / 61% / 252 KB / R06-D06 / E0801 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030BC / 40 MHz / 198 ms / 3.4 V / 61% / 252 KB / E0801 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sxvvmq）
 
-核对 gpro46：偏移 0x292C；校验 0x6093；步长 46 KB；掩码 0x92D1；接口 ADC；时钟 48 MHz。 记录 gpro46：频率 86 kHz，校验 0x6093，步长 56 B，重试 4 轮。 样例 gpro46：接口 I2C，重试 3 次，偏移 0x14B6，电流 766 mA，阈值 84 %；命令 pytest -q。
+核对 gpro46：偏移 0x292C；校验 0x6093；步长 46 KB；掩码 0x92D1；接口 ADC；时钟 48 MHz。记录 gpro46：频率 86 kHz，校验 0x6093，步长 56 B，重试 4 轮。样例 gpro46：接口 I2C，重试 3 次，偏移 0x14B6，电流 766 mA，阈值 84 %；命令 pytest -q。
 
-样例 gpro46：超时 425 ms、步长 35 B、接口 ADC、校验 0xD0F2。 归档 gpro46：偏移 0x292C，电流 743 mA，功率 874 mW，步长 52 B，样本 14 条。 复核 gpro46：校验 0x8253，样本 29 组，超时 280 ms，功率 60 mW。
+样例 gpro46：超时 425 ms、步长 35 B、接口 ADC、校验 0xD0F2。归档 gpro46：偏移 0x292C，电流 743 mA，功率 874 mW，步长 52 B，样本 14 条。复核 gpro46：校验 0x8253，样本 29 组，超时 280 ms，功率 60 mW。
 
-跟踪 gpro46：电流 255 mA；阈值 93 %；频率 686 kHz；掩码 0x92D1；温度 20 °C；功率 878 mW。 记录 gpro46：温度 47 °C，电流 130 mA，超时 76 ms，频率 204 kHz，时钟 234 MHz。 记录 gpro46：校验 0x8253、超时 280 ms、功率 772 mW、掩码 0x92D1。 配置 gpro46：时钟 93 MHz，电压 3.2 V，样本 100 组，功率 202 mW。 基线 gpro46：功率 779 mW、接口 GPIO、电流 158 mA、重试 5 次、偏移 0x4F75。
+跟踪 gpro46：电流 255 mA；阈值 93 %；频率 686 kHz；掩码 0x92D1；温度 20 °C；功率 878 mW。记录 gpro46：温度 47 °C，电流 130 mA，超时 76 ms，频率 204 kHz，时钟 234 MHz。记录 gpro46：校验 0x8253、超时 280 ms、功率 772 mW、掩码 0x92D1。配置 gpro46：时钟 93 MHz，电压 3.2 V，样本 100 组，功率 202 mW。基线 gpro46：功率 779 mW、接口 GPIO、电流 158 mA、重试 5 次、偏移 0x4F75。
 
 ## 关联阅读（sxvvmq）
 
-- R06 基础页：[r06-044-d06-tdd-pool-allocator.md](r06-044-d06-tdd-pool-allocator.md)
-- 同模块 R06 关联页（D06-new-079）：[r06-079-d06-coverage-platform-ifdef.md](r06-079-d06-coverage-platform-ifdef.md)
+- 基础页：[r06-044-d06-tdd-pool-allocator.md](r06-044-d06-tdd-pool-allocator.md)
+- 同模块关联页（D06-new-079）：[r06-079-d06-coverage-platform-ifdef.md](r06-079-d06-coverage-platform-ifdef.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sxvvmq）
 
-基线 gpro46：偏移 0x292C；总线 DMA；功率 426 mW；时钟 26 MHz；电压 1.9 V；超时 319 ms。 验收 gpro46：样本 15 份；重试 4 轮；阈值 85 %；接口 PWM。 样例 gpro46：频率 283 kHz、时钟 60 MHz、校验 0xC35C、偏移 0x3467、接口 GPIO。 跟踪 gpro46：时钟 59 MHz；阈值 71 %；样本 44 条；总线 PWM；校验 0x22EA。 提醒 gpro46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·固定块分配器 的测试审查与失败修复重构无保护」记录不符以官方最新页面为准。 核对 gpro46：记录 D06-deepen-044 的主题为「TDD 红绿重构工作流·固定块分配器 的测试审查与失败修复重构无保护」，命令 pytest -q 的退出码与原始输出需一并归档。
+基线 gpro46：偏移 0x292C；总线 DMA；功率 426 mW；时钟 26 MHz；电压 1.9 V；超时 319 ms。验收 gpro46：样本 15 份；重试 4 轮；阈值 85 %；接口 PWM。样例 gpro46：频率 283 kHz、时钟 60 MHz、校验 0xC35C、偏移 0x3467、接口 GPIO。跟踪 gpro46：时钟 59 MHz；阈值 71 %；样本 44 条；总线 PWM；校验 0x22EA。提醒 gpro46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·固定块分配器的测试审查与失败修复重构无保护」记录不符以官方最新页面为准。核对 gpro46：记录 D06-deepen-044 的主题为「TDD 红绿重构工作流·固定块分配器的测试审查与失败修复重构无保护」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·任务调度器的 AI 生成测试审查与失败修复——一次改太多](./r06-deepen-043-d06-tdd-scheduler.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·帧编解码的 AI 生成测试审查与失败修复——测试过拟合](./r06-deepen-045-d06-tdd-frame-codec.md)

@@ -1,15 +1,13 @@
 ---
-title: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：GPIO 与引脚映射（ATmega2560 (Arduino Mega 2560 R3) · R01-001）"
-description: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：GPIO 与引脚映射；适用 ATmega2560 (Arduino Mega 2560 R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：GPIO 与引脚映射（ATmega2560 (Arduino Mega 2560 R3)）"
+description: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：GPIO 与引脚映射；适用 ATmega2560 (Arduino Mega 2560 R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / ATmega2560 (Arduino Mega 2560 R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：GPIO 与引脚映射（ATmega2560 (Arduino Mega 2560 R3) · R01-001）
+# ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：GPIO 与引脚映射（ATmega2560 (Arduino Mega 2560 R3)）
 
-> **适用型号/版本**：ATmega2560（代表型号：ATmega2560 (Arduino Mega 2560 R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega2560（代表型号：ATmega2560 (Arduino Mega 2560 R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **时钟与主频**：源（ATmega328P）ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；目标（ATmega2560）ATmega2560：AVR 8-bit RISC，16 MHz；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
 2. **引脚复用表与原理图核对** — ATmega328P 侧：ATmega328P 引脚示例：D0 (PD0)、D1 (PD1)、D2 (PD2)；ATmega2560 侧：ATmega2560 引脚示例：D0–D1 (PE0/PE1)、D2–D3 (PE4/PE5)、D4–D7 (PG5/PG6 按引脚图)；从 ATmega328P 迁到 ATmega2560 时执行并验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
 3. **ADC/PWM/定时器精度**：源（ATmega328P）ATmega328P：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；目标（ATmega2560）ATmega2560：5V 逻辑；GPIO 非 3.3V 容忍，接 3.3V 模块需电平转换；迁移动作/验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
-4. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；ATmega2560 侧：ATmega2560 示例：avrdude: stk500_recv(): programmer is not responding；从 ATmega328P 迁到 ATmega2560 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+4. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；ATmega2560 侧：ATmega2560 示例：avrdude: stk500_recv: programmer is not responding；从 ATmega328P 迁到 ATmega2560 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 5. **工具链构建**：源（ATmega328P）ATmega328P：`arduino-cli compile --fqbn arduino:avr:uno .`；目标（ATmega2560）ATmega2560：`arduino-cli compile --fqbn arduino:avr:uno .`；迁移动作/验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 6. **存储与配置迁移** — ATmega328P 侧：ATmega328P：32 KB Flash，2 KB SRAM，1 KB EEPROM；ATmega2560 侧：ATmega2560：256 KB Flash，8 KB SRAM，4 KB EEPROM；从 ATmega328P 迁到 ATmega2560 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 7. **引脚/排针映射**：源（ATmega328P）源 ATmega328P 代表引脚：D0 (PD0)、D1 (PD1)、D2 (PD2)；目标（ATmega2560）目标 ATmega2560 代表引脚：D0–D1 (PE0/PE1)、D2–D3 (PE4/PE5)、D4–D7 (PG5/PG6 按引脚图)；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 Microchip ATmega2560 Datasheet DS40002211A (2020), I/O Ports / Timers / USART / ADC 复核。
@@ -55,7 +53,7 @@ sources:
 | 时钟与主频 | ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） | ATmega2560：AVR 8-bit RISC，16 MHz | 按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时 |
 | 引脚复用表与原理图核对 | ATmega328P 引脚示例：D0 (PD0)、D1 (PD1)、D2 (PD2) | ATmega2560 引脚示例：D0–D1 (PE0/PE1)、D2–D3 (PE4/PE5)、D4–D7 (PG5/PG6 按引脚图) | 在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接 |
 | ADC/PWM/定时器精度 | ATmega328P：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍 | ATmega2560：5V 逻辑；GPIO 非 3.3V 容忍，接 3.3V 模块需电平转换 | 核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准 |
-| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding | ATmega2560 示例：avrdude: stk500_recv(): programmer is not responding | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
+| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv: programmer is not responding | ATmega2560 示例：avrdude: stk500_recv: programmer is not responding | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 | 工具链构建 | ATmega328P：'arduino-cli compile --fqbn arduino:avr:uno .' | ATmega2560：'arduino-cli compile --fqbn arduino:avr:uno .' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | 存储与配置迁移 | ATmega328P：32 KB Flash，2 KB SRAM，1 KB EEPROM | ATmega2560：256 KB Flash，8 KB SRAM，4 KB EEPROM | 迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份 |
 
@@ -109,3 +107,7 @@ pio run -e uno -t upload && pio device monitor -b 115200
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-atmega2560-porting-002](./r01-atmega2560-porting-002.md)
+
+---
+
+**上一篇**：[ATmega2560 引脚映射速查表：USB 接口（ATmega16U2）（ATmega2560](./r01-atmega2560-pinout-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时](./r01-atmega2560-porting-002.md)

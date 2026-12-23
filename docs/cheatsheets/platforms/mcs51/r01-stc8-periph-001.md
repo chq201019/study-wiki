@@ -1,15 +1,13 @@
 ---
-title: "STC8 外设/寄存器速查表：硬件乘除法 MDU（STC8 等）（STC8H8K64U · R01-001）"
-description: "STC8 外设/寄存器速查表：硬件乘除法 MDU（STC8 等）；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 外设/寄存器速查表：硬件乘除法 MDU（STC8 等）（STC8H8K64U）"
+description: "STC8 外设/寄存器速查表：硬件乘除法 MDU（STC8 等）；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STC8 外设/寄存器速查表：硬件乘除法 MDU（STC8 等）（STC8H8K64U · R01-001）
+# STC8 外设/寄存器速查表：硬件乘除法 MDU（STC8 等）（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **SPI/I2C** — 配置入口 SPCTL/SPSTAT/SPDAT（STC8 SPI）；I2CCFG/I2CMSCR/I2CMSST/I2CDR（STC8 I2C）；STC8 硬件 SPI/I2C；STC15/STC89 多为软件模拟；边界条件：硬件 I2C 需外部上拉与正确时钟；软件模拟注意延时与中断抢占；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **GPIO 端口 P0–P3**：关键寄存器/接口 P0/P1/P2/P3 锁存器（SFR 0x80/0x90/0xA0/0xB0）；PnM0/PnM1（STC15/8 模式寄存器）；配置与用法：经典 8051 准双向口；P0 开漏；STC15/8 可配推挽/开漏/高阻/准双向；易错/边界：复位后 P0–P3 为高电平；读引脚前需先写 1；P0 输出高必须外接上拉。
 11. **UART 串口** 寄存器组：SCON / SBUF / PCON(SMOD) / T2CON(RCLK/TCLK)；STC15/8 额外 SxCON/SxADDR/AUXR；使用要点：模式 1（8-bit UART，可变波特率）常用；12T 波特率 = Fosc/(12*32*(256-TH1)) 等；限制条件：SMOD/定时器初值/时钟频率不匹配导致乱码；STC8 多串口寄存器名不同；初始化前先确认外设时钟/引脚复用与复位值。
-12. **比较器 / LVD / 复位** — 配置入口 比较器控制寄存器（按型号）；RST 高有效；LVD 寄存器；STC 部分型号有比较器/低压检测；复位脚可配置为 IO（慎用）；边界条件：复位脚作 GPIO 后无法常规下载；LVD 阈值/中断需配置；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+12. **比较器 / LVD / 复位** — 配置入口比较器控制寄存器（按型号）；RST 高有效；LVD 寄存器；STC 部分型号有比较器/低压检测；复位脚可配置为 IO（慎用）；边界条件：复位脚作 GPIO 后无法常规下载；LVD 阈值/中断需配置；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stc8-periph-007](./r01-stc8-periph-007.md)
+
+---
+
+**上一篇**：[STC8 错误码速查表：STC8 硬件 I2C 无应答/总线卡死（STC8A8K64S4A12](./r01-stc8-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 外设/寄存器速查表：硬件 MDU/乘除法（STC8G1K08A）](./r01-stc8-periph-002.md)

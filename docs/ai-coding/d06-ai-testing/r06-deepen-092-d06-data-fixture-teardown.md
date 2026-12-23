@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式 HAL mock、HIL 与协议测试·夹具清理 的 AI 生成测试审查与失败修复——变更行分母错误"
-description: "嵌入式 HAL mock、HIL 与协议测试·夹具清理 的测试审查与失败修复（变更行分母错误）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+title: "深化：嵌入式 HAL mock、HIL 与协议测试·夹具清理的 AI 生成测试审查与失败修复——变更行分母错误"
+description: "嵌入式 HAL mock、HIL 与协议测试·夹具清理的测试审查与失败修复（变更行分母错误）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-092-d06-data-fixture-teardown.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·夹具清理 的 AI 生成测试审查与失败修复——变更行分母错误
+# 嵌入式 HAL mock、HIL 与协议测试·夹具清理的 AI 生成测试审查与失败修复——变更行分母错误
 
-样例 ceny14：超时 539 ms；温度 85 °C；步长 51 KB；重试 8 次。 对照 ceny14：频率 224 kHz；时钟 71 MHz；偏移 0xD517；重试 6 次；样本 92 份；电压 2.5 V；主题 嵌入式 HAL mock、HIL 与协议测试·夹具清理 的测试审查与失败修复变更行分。 归档 ceny14：频率 661 kHz；功率 91 mW；时钟 92 MHz；样本 26 条。
+样例 ceny14：超时 539 ms；温度 85 °C；步长 51 KB；重试 8 次。对照 ceny14：频率 224 kHz；时钟 71 MHz；偏移 0xD517；重试 6 次；样本 92 份；电压 2.5 V；主题嵌入式 HAL mock、HIL 与协议测试·夹具清理的测试审查与失败修复变更行分。归档 ceny14：频率 661 kHz；功率 91 mW；时钟 92 MHz；样本 26 条。
 
 ## 适用范围与核验口径（lmvdan）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ceny14：电流 859 mA；超时 512 ms；接口 ADC；掩码 0x5BE5；总线 DMA；偏移 0x3B1B。 样例 ceny14：偏移 0x271F；接口 UART；步长 8 B；时钟 227 MHz；频率 704 kHz；电压 2.6 V。 验收 ceny14：电压 3.1 V、偏移 0x1DF8、时钟 20 MHz、温度 31 °C、电流 482 mA。
+记录 ceny14：电流 859 mA；超时 512 ms；接口 ADC；掩码 0x5BE5；总线 DMA；偏移 0x3B1B。样例 ceny14：偏移 0x271F；接口 UART；步长 8 B；时钟 227 MHz；频率 704 kHz；电压 2.6 V。验收 ceny14：电压 3.1 V、偏移 0x1DF8、时钟 20 MHz、温度 31 °C、电流 482 mA。
 
 ## 核心要点（8 条）（lmvdan）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-092） |
 | `pytest -q -k fixture_teardown --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-092） |
 
-归档 ceny14：阈值 72 %、样本 75 份、偏移 0xD517、校验 0x4A85、时钟 9 MHz、电压 2.8 V。 样例 ceny14：重试 4 轮，偏移 0x1DF8，掩码 0x430F，温度 75 °C，频率 133 kHz。 归档 ceny14：超时 242 ms，功率 786 mW，总线 GPIO，接口 ADC，频率 345 kHz，步长 19 B。
+归档 ceny14：阈值 72 %、样本 75 份、偏移 0xD517、校验 0x4A85、时钟 9 MHz、电压 2.8 V。样例 ceny14：重试 4 轮，偏移 0x1DF8，掩码 0x430F，温度 75 °C，频率 133 kHz。归档 ceny14：超时 242 ms，功率 786 mW，总线 GPIO，接口 ADC，频率 345 kHz，步长 19 B。
 
 ```python
 # AI 生成测试审查与修复（夹具清理，问题：变更行分母错误）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-092"
 
 ## 可核验事实清单（10 条）（lmvdan）
 
-- **事实 1：** 记录 D06-deepen-092：夹具清理 使用 Unity + CMock / pytest-embedded / Renode，主命令 `ceedling test:all`（0x0B8F / 129 ms / 1.9 V / CAN / E0155 / 核验日期：2026-12-17）（D06-deepen-092）
+- **事实 1：** 记录 D06-deepen-092：夹具清理使用 Unity + CMock / pytest-embedded / Renode，主命令 `ceedling test:all`（0x0B8F / 129 ms / 1.9 V / CAN / E0155 / 核验日期：2026-12-17）（D06-deepen-092）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「夹具清理」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0337 / 142 ms / 2.0 V / CAN / E0158 / 核验日期：2026-12-17）（D06-deepen-092）
 - **事实 3：** 失败模式：AI 生成测试出现「变更行分母错误」：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x083D / 155 ms / 2.1 V / PWM / E0161 / 核验日期：2026-12-17）（D06-deepen-092）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x079E / 168 ms / 2.2 V / DMA / E0164 / 核验日期：2026-12-17）（D06-deepen-092）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-092"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060BE / 64 MHz / 200 ms / 3.3 V / 94% / 254 KB / R06-D06 / E0939 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060BE / 64 MHz / 200 ms / 3.3 V / 94% / 254 KB / E0939 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lmvdan）
 
-跟踪 ceny14：温度 49 °C、样本 83 组、掩码 0x430F、功率 104 mW、总线 CAN、校验 0xFF16。 样例 ceny14：阈值 64 %，步长 7 B，温度 53 °C，掩码 0x5BE5。 跟踪 ceny14：超时 414 ms，接口 CAN，电压 2.2 V，偏移 0x4E9F，电流 491 mA；命令 ceedling test:all。
+跟踪 ceny14：温度 49 °C、样本 83 组、掩码 0x430F、功率 104 mW、总线 CAN、校验 0xFF16。样例 ceny14：阈值 64 %，步长 7 B，温度 53 °C，掩码 0x5BE5。跟踪 ceny14：超时 414 ms，接口 CAN，电压 2.2 V，偏移 0x4E9F，电流 491 mA；命令 ceedling test:all。
 
-示例 ceny14：超时 195 ms，接口 SPI，总线 ADC，电压 3.2 V，偏移 0x7BB0，重试 6 次。 样例 ceny14：超时 333 ms，校验 0xF14F，掩码 0x430F，温度 87 °C，总线 UART，电压 3.0 V。 核对 ceny14：重试 1 轮；电压 3.6 V；总线 CAN；功率 831 mW；校验 0x3708。
+示例 ceny14：超时 195 ms，接口 SPI，总线 ADC，电压 3.2 V，偏移 0x7BB0，重试 6 次。样例 ceny14：超时 333 ms，校验 0xF14F，掩码 0x430F，温度 87 °C，总线 UART，电压 3.0 V。核对 ceny14：重试 1 轮；电压 3.6 V；总线 CAN；功率 831 mW；校验 0x3708。
 
-口径 ceny14：功率 884 mW，掩码 0xBD33，校验 0x594B，步长 61 B，频率 112 kHz，重试 2 轮。 归档 ceny14：掩码 0xF110、重试 7 次、阈值 73 %、接口 GPIO、电流 388 mA。 复核 ceny14：阈值 70 %，电压 2.7 V，重试 6 次，超时 531 ms，步长 46 B。 复核 ceny14：电压 3.6 V，阈值 71 %，重试 3 次，超时 304 ms，电流 344 mA，校验 0xFF16。 口径 ceny14：校验 0x6788，阈值 91 %，重试 6 轮，掩码 0x5BE5。
+口径 ceny14：功率 884 mW，掩码 0xBD33，校验 0x594B，步长 61 B，频率 112 kHz，重试 2 轮。归档 ceny14：掩码 0xF110、重试 7 次、阈值 73 %、接口 GPIO、电流 388 mA。复核 ceny14：阈值 70 %，电压 2.7 V，重试 6 次，超时 531 ms，步长 46 B。复核 ceny14：电压 3.6 V，阈值 71 %，重试 3 次，超时 304 ms，电流 344 mA，校验 0xFF16。口径 ceny14：校验 0x6788，阈值 91 %，重试 6 轮，掩码 0x5BE5。
 
 ## 关联阅读（lmvdan）
 
-- R06 基础页：[r06-092-d06-data-fixture-teardown.md](r06-092-d06-data-fixture-teardown.md)
-- 同模块 R06 关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
+- 基础页：[r06-092-d06-data-fixture-teardown.md](r06-092-d06-data-fixture-teardown.md)
+- 同模块关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lmvdan）
 
-跟踪 ceny14：阈值 73 %；样本 64 组；偏移 0xD517；时钟 120 MHz；重试 2 轮。 复核 ceny14：超时 250 ms、温度 74 °C、重试 8 次、电压 2.7 V、阈值 65 %。 复核 ceny14：接口 GPIO，校验 0xF14F，样本 113 组，电流 164 mA。 基线 ceny14：校验 0x6788，掩码 0xBD33，重试 6 次，步长 47 B，温度 77 °C，功率 420 mW。 提醒 ceny14：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·夹具清理 的测试审查与失败修复变更」记录不符以官方最新页面为准。 核对 ceny14：记录 D06-deepen-092 的主题为「嵌入式 HAL mock、HIL 与协议测试·夹具清理 的测试审查与失败修复变更」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+跟踪 ceny14：阈值 73 %；样本 64 组；偏移 0xD517；时钟 120 MHz；重试 2 轮。复核 ceny14：超时 250 ms、温度 74 °C、重试 8 次、电压 2.7 V、阈值 65 %。复核 ceny14：接口 GPIO，校验 0xF14F，样本 113 组，电流 164 mA。基线 ceny14：校验 0x6788，掩码 0xBD33，重试 6 次，步长 47 B，温度 77 °C，功率 420 mW。提醒 ceny14：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·夹具清理的测试审查与失败修复变更」记录不符以官方最新页面为准。核对 ceny14：记录 D06-deepen-092 的主题为「嵌入式 HAL mock、HIL 与协议测试·夹具清理的测试审查与失败修复变更」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·测试数据工厂的 AI 生成测试审查与失败修](./r06-deepen-091-d06-data-record-factory.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·假时钟的 AI 生成测试审查与失败修复—](./r06-deepen-093-d06-data-fake-clock.md)

@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：算术运算符 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：算术运算符：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "arithmetic"]
+title: "变异测试与测试有效性：算术运算符的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：算术运算符：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "arithmetic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：算术运算符 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：算术运算符的运算符/边界/返回值变异体与杀死率
 
-示例 qmkq92：偏移 0xA3D7；接口 SPI；电压 1.8 V；掩码 0x0BB3。 记录 qmkq92：频率 686 kHz；掩码 0xE592；时钟 194 MHz；偏移 0x7E43；步长 63 B；电压 3.5 V；主题 变异测试与测试有效性：算术运算符。 示例 qmkq92：电流 546 mA，重试 4 轮，总线 UART，偏移 0x7E43。
+示例 qmkq92：偏移 0xA3D7；接口 SPI；电压 1.8 V；掩码 0x0BB3。记录 qmkq92：频率 686 kHz；掩码 0xE592；时钟 194 MHz；偏移 0x7E43；步长 63 B；电压 3.5 V；主题变异测试与测试有效性：算术运算符。示例 qmkq92：电流 546 mA，重试 4 轮，总线 UART，偏移 0x7E43。
 
 ## 适用范围与核验口径（hpobqc）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 qmkq92：样本 30 份；超时 71 ms；校验 0xCAD8；偏移 0x7E43。 复核 qmkq92：电流 404 mA，时钟 19 MHz，频率 340 kHz，接口 SPI，超时 449 ms，偏移 0x0207。 口径 qmkq92：接口 SPI、频率 762 kHz、总线 SPI、电压 3.2 V。
+核对 qmkq92：样本 30 份；超时 71 ms；校验 0xCAD8；偏移 0x7E43。复核 qmkq92：电流 404 mA，时钟 19 MHz，频率 340 kHz，接口 SPI，超时 449 ms，偏移 0x0207。口径 qmkq92：接口 SPI、频率 762 kHz、总线 SPI、电压 3.2 V。
 
 ## 核心要点（8 条）（hpobqc）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k arithmetic_op` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-064） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-064） |
 
-口径 qmkq92：时钟 202 MHz；频率 353 kHz；温度 28 °C；超时 396 ms。 验收 qmkq92：阈值 91 %，频率 87 kHz，接口 I2C，总线 GPIO。 配置 qmkq92：样本 15 份、电流 872 mA、总线 DMA、重试 5 轮。
+口径 qmkq92：时钟 202 MHz；频率 353 kHz；温度 28 °C；超时 396 ms。验收 qmkq92：阈值 91 %，频率 87 kHz，接口 I2C，总线 GPIO。配置 qmkq92：样本 15 份、电流 872 mA、总线 DMA、重试 5 轮。
 
 ```python
 # 算术运算符 变异测试用例（D06-new-064）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=77% record=D06-new-064"
 
 ## 可核验事实清单（10 条）（hpobqc）
 
-- **事实 1：** 记录 D06-new-064：算术运算符 使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut run`（0x0D18 / 139 ms / 3.5 V / SPI / E0135 / 核验日期：2026-12-17）（D06-new-064）
+- **事实 1：** 记录 D06-new-064：算术运算符使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut run`（0x0D18 / 139 ms / 3.5 V / SPI / E0135 / 核验日期：2026-12-17）（D06-new-064）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「算术运算符」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AA8 / 152 ms / 1.8 V / PWM / E0138 / 核验日期：2026-12-17）（D06-new-064）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x023C / 165 ms / 1.9 V / SPI / E0141 / 核验日期：2026-12-17）（D06-new-064）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0A78 / 178 ms / 2.0 V / GPIO / E0144 / 核验日期：2026-12-17）（D06-new-064）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=77% record=D06-new-064"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A025 / 96 MHz / 47 ms / 3.3 V / 88% / 101 KB / R06-D06 / E01038 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A025 / 96 MHz / 47 ms / 3.3 V / 88% / 101 KB / E01038 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hpobqc）
 
-记录 qmkq92：时钟 75 MHz；超时 572 ms；重试 5 次；偏移 0x7E43。 示例 qmkq92：总线 I2C，偏移 0x831D，功率 386 mW，超时 477 ms，重试 5 次，校验 0xC1A9。 核对 qmkq92：时钟 134 MHz；偏移 0x831D；阈值 88 %；功率 97 mW；温度 37 °C；接口 PWM；命令 mutmut run。
+记录 qmkq92：时钟 75 MHz；超时 572 ms；重试 5 次；偏移 0x7E43。示例 qmkq92：总线 I2C，偏移 0x831D，功率 386 mW，超时 477 ms，重试 5 次，校验 0xC1A9。核对 qmkq92：时钟 134 MHz；偏移 0x831D；阈值 88 %；功率 97 mW；温度 37 °C；接口 PWM；命令 mutmut run。
 
-验收 qmkq92：总线 PWM；电流 736 mA；时钟 155 MHz；功率 123 mW。 归档 qmkq92：功率 784 mW；重试 3 轮；电压 2.6 V；样本 87 份；步长 58 KB；时钟 239 MHz。 记录 qmkq92：重试 6 轮，时钟 136 MHz，超时 84 ms，校验 0xAE20，阈值 79 %。
+验收 qmkq92：总线 PWM；电流 736 mA；时钟 155 MHz；功率 123 mW。归档 qmkq92：功率 784 mW；重试 3 轮；电压 2.6 V；样本 87 份；步长 58 KB；时钟 239 MHz。记录 qmkq92：重试 6 轮，时钟 136 MHz，超时 84 ms，校验 0xAE20，阈值 79 %。
 
-跟踪 qmkq92：偏移 0xA3D7，掩码 0xE592，电流 148 mA，阈值 83 %，电压 3.5 V，功率 282 mW。 核对 qmkq92：接口 PWM；步长 50 B；功率 426 mW；阈值 84 %；掩码 0x523E；频率 762 kHz。 归档 qmkq92：超时 557 ms，偏移 0x831D，电压 3.4 V，时钟 193 MHz。 记录 qmkq92：掩码 0xEDA3；温度 87 °C；总线 GPIO；阈值 61 %。 对照 qmkq92：样本 68 份、步长 61 B、阈值 87 %、温度 52 °C、时钟 147 MHz。
+跟踪 qmkq92：偏移 0xA3D7，掩码 0xE592，电流 148 mA，阈值 83 %，电压 3.5 V，功率 282 mW。核对 qmkq92：接口 PWM；步长 50 B；功率 426 mW；阈值 84 %；掩码 0x523E；频率 762 kHz。归档 qmkq92：超时 557 ms，偏移 0x831D，电压 3.4 V，时钟 193 MHz。记录 qmkq92：掩码 0xEDA3；温度 87 °C；总线 GPIO；阈值 61 %。对照 qmkq92：样本 68 份、步长 61 B、阈值 87 %、温度 52 °C、时钟 147 MHz。
 
 ## 关联阅读（hpobqc）
 
-- R06 配套深化页：[r06-deepen-064-d06-mutation-arithmetic-op.md](r06-deepen-064-d06-mutation-arithmetic-op.md)
-- 同模块 R06 关联页（D06-new-011）：[r06-011-d06-integration-e2e-mqtt-publish.md](r06-011-d06-integration-e2e-mqtt-publish.md)
+- 配套深化页：[r06-deepen-064-d06-mutation-arithmetic-op.md](r06-deepen-064-d06-mutation-arithmetic-op.md)
+- 同模块关联页（D06-new-011）：[r06-011-d06-integration-e2e-mqtt-publish.md](r06-011-d06-integration-e2e-mqtt-publish.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ldb48：样本 89 条，阈值 81%，超时 251 ms，校验 0x0721，PWM 总线 233 MHz，主题 变异测试与测试有效性：算术运算符，核验日期 2026-12-17。 记录 ldb48：样本 60 条，阈值 86%，超时 453 ms，校验 0x0660，UART 总线 102 MHz，主题 变异测试与测试有效性：算术运算符，核验日期 2026-12-17。 记录 ldb48：样本 82 条，阈值 69%，超时 89 ms，校验 0x0B09，CAN 总线 139 MHz，主题 变异测试与测试有效性：算术运算符，核验日期 2026-12-17。
+记录 ldb48：样本 89 条，阈值 81%，超时 251 ms，校验 0x0721，PWM 总线 233 MHz，主题变异测试与测试有效性：算术运算符，核验日期 2026-12-17。记录 ldb48：样本 60 条，阈值 86%，超时 453 ms，校验 0x0660，UART 总线 102 MHz，主题变异测试与测试有效性：算术运算符，核验日期 2026-12-17。记录 ldb48：样本 82 条，阈值 69%，超时 89 ms，校验 0x0B09，CAN 总线 139 MHz，主题变异测试与测试有效性：算术运算符，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hpobqc）
 
-跟踪 qmkq92：掩码 0xEDA3；步长 31 KB；时钟 14 MHz；阈值 85 %。 基线 qmkq92：频率 513 kHz，重试 4 轮，超时 536 ms，总线 GPIO，步长 36 B，电流 543 mA。 配置 qmkq92：功率 402 mW，阈值 71 %，频率 563 kHz，温度 65 °C。 核对 qmkq92：时钟 192 MHz、步长 49 B、功率 715 mW、电流 254 mA、温度 71 °C、重试 2 次。 提醒 qmkq92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：算术运算符」记录不符以官方最新页面为准。 核对 qmkq92：记录 D06-new-064 的主题为「变异测试与测试有效性：算术运算符」，命令 mutmut run 的退出码与原始输出需一并归档。
+跟踪 qmkq92：掩码 0xEDA3；步长 31 KB；时钟 14 MHz；阈值 85 %。基线 qmkq92：频率 513 kHz，重试 4 轮，超时 536 ms，总线 GPIO，步长 36 B，电流 543 mA。配置 qmkq92：功率 402 mW，阈值 71 %，频率 563 kHz，温度 65 °C。核对 qmkq92：时钟 192 MHz、步长 49 B、功率 715 mW、电流 254 mA、温度 71 °C、重试 2 次。提醒 qmkq92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：算术运算符」记录不符以官方最新页面为准。核对 qmkq92：记录 D06-new-064 的主题为「变异测试与测试有效性：算术运算符」，命令 mutmut run 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：返回值替换的运算符/边界/返回值变异体与杀死率](./r06-063-d06-mutation-return-value.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：常量置零的运算符/边界/返回值变异体与杀死率](./r06-065-d06-mutation-constant-zero.md)

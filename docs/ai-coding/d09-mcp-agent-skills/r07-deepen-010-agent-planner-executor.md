@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：规划与执行 Agent 分工——漏报补测与验收证据"
-description: "深化·漏报补测：规划与执行 Agent 分工：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "agent", "规划与执行 Agent 分工", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：规划与执行 Agent 分工——漏报补测与验收证据"
+description: "深化·漏报补测：规划与执行 Agent 分工：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "agent", "规划与执行 Agent 分工"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-010-agent-planner-executor.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：规划与执行 Agent 分工——漏报补测与验收证据
+# 深化·MCP/工具调用/Agent/Skills：规划与执行 Agent 分工——漏报补测与验收证据
 
-采样 lgjy61 检查「深化·漏报补测：规划与执行 Agent 分工」的 版本核验 时记录：偏移 0x0473；并发 30 线程，占比 15 % / 队列 60 项；依赖 12 个 / 轮次 7 次，电压 23.4 V；关联命令 python3 -m json.tool r07_mcp.json。 示例 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：地址 0x400C2966 | 总线 CAN；并长度 2488 byte；并校验 0x2C8F；并掩码 0xBCF0 | 覆盖率 66 %；并用例 42 个。 记录 lgjy61 在「深化·漏报补测：规划与执行 Agent 分工」主题下复核 回滚步骤：占比 55 %；地址 0x40038991；掩码 0x0FF3 / 误差 56 ppm；总线 I2C | 用例 10 个。
+采样 lgjy61 检查「深化·漏报补测：规划与执行 Agent 分工」的版本核验时记录：偏移 0x0473；并发 30 线程，占比 15 % / 队列 60 项；依赖 12 个 / 电压 23.4 V；关联命令 python3 -m json.tool r07_mcp.json。示例 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：地址 0x400C2966 | 总线 CAN；并长度 2488 byte；并校验 0x2C8F；并掩码 0xBCF0 | 覆盖率 66 %；并用例 42 个。记录 lgjy61 在「深化·漏报补测：规划与执行 Agent 分工」主题下复核回滚步骤：占比 55 %；地址 0x40038991；掩码 0x0FF3 / 误差 56 ppm；总线 I2C | 用例 10 个。
 
 ## 适用范围与核验口径（lgjy61）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 lgjy61：本页「深化·漏报补测：规划与执行 Agent 分工」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D010 记录不符，以官方最新页面为准并登记差异。 针对「深化·漏报补测：规划与执行 Agent 分工」的依赖版本，回归 lgjy61 给出字段 种子 76724、保护率 83 %，掩码 0x5FF8，功率 465 mW；阈值 86 %、接口 UART，且电压 31.8 V；误差 182 ppm。 按 D09-D010 口径，回归 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出 掩码 0xEDD2 | 阈值 74 %，种子 35508，且电流 49 mA，温度 46 °C，版本 v4.4.3，长度 2031 byte；补充项 测试断言。
+提醒 lgjy61：本页「深化·漏报补测：规划与执行 Agent 分工」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D010 记录不符，以官方最新页面为准并登记差异。针对「深化·漏报补测：规划与执行 Agent 分工」的依赖版本，回归 lgjy61 给出字段种子 76724、保护率 83 %，掩码 0x5FF8，功率 465 mW；阈值 86 %、接口 UART，且电压 31.8 V；误差 182 ppm。按 D09-D010 口径，回归 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出掩码 0xEDD2 | 阈值 74 %，种子 35508，且电流 49 mA，温度 46 °C，版本 v4.4.3，长度 2031 byte；补充项测试断言。
 
 ## 核心要点（8 条）（lgjy61）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D010） |
 | `python3 -m pytest -q -k agent_planner_executor_10` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D010） |
 
-围绕「深化·漏报补测：规划与执行 Agent 分工」的 回归基线 与 输入边界，对照 lgjy61 记录 功率 57 mW，且轮次 6 轮、深度 9 级；并用例 32 条；并并发 15 任务；版本 v1.0.9、长度 2963 KB，误差 118 %。 验收 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：缓冲 119 KB；并发 8 线程 / 电流 10 mA；依赖 33 项，种子 93344。 样例 lgjy61 在「深化·漏报补测：规划与执行 Agent 分工」主题下复核 错误路径：样本 194 条，温度 29 °C，种子 25484；地址 0x400A007D，且端口 /dev/ttyUSB1；功率 639 mW。
+围绕「深化·漏报补测：规划与执行 Agent 分工」的回归基线与输入边界，对照 lgjy61 记录功率 57 mW，且深度 9 级；并用例 32 条；并并发 15 任务；版本 v1.0.9、长度 2963 KB，误差 118 %。验收 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：缓冲 119 KB；并发 8 线程 / 电流 10 mA；依赖 33 项，种子 93344。样例 lgjy61 在「深化·漏报补测：规划与执行 Agent 分工」主题下复核错误路径：样本 194 条，温度 29 °C，种子 25484；地址 0x400A007D，且端口 /dev/ttyUSB1；功率 639 mW。
 
 ```json
 # 主题：深化·漏报补测：规划与执行 Agent 分工（D09-D010）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0CD / 128 MHz / 215 ms / 3.3 V / 94% / 269 KB / R07-D09 / E01009 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0CD / 128 MHz / 215 ms / 3.3 V / 94% / 269 KB / E01009 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lgjy61）
 
-校准 lgjy61 检查「深化·漏报补测：规划与执行 Agent 分工」的 权限审计 时记录：频率 38 kHz；地址 0x400FB0A0；覆盖率 65 % | 总线 I2C，校验 0xF1A9 / 占比 14 % / 误报率 15 %；关联命令 python3 -m json.tool r07_mcp.json。 对照 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：样本 18 组，电流 57 mA，总线 DMA / 接口 CAN，缓冲 4 byte，且校验 0x4621。 按 D09-D010 口径，对照 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出 温度 80 °C，依赖 7 项，功率 416 mW；并长度 1512 KB，误报率 10 % / 校验 0x798A；并总线 I2C；补充项 性能基线。
+校准 lgjy61 检查「深化·漏报补测：规划与执行 Agent 分工」的权限审计时记录：频率 38 kHz；地址 0x400FB0A0；覆盖率 65 % | 总线 I2C，校验 0xF1A9 / 占比 14 % / 误报率 15 %；关联命令 python3 -m json.tool r07_mcp.json。对照 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：样本 18 组，电流 57 mA，总线 DMA / 接口 CAN，缓冲 4 byte，且校验 0x4621。按 D09-D010 口径，对照 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出温度 80 °C，依赖 7 项，功率 416 mW；并长度 1512 KB，误报率 10 % / 校验 0x798A；并总线 I2C；补充项性能基线。
 
-基线 lgjy61 检查「深化·漏报补测：规划与执行 Agent 分工」的 权限范围 时记录：用例 19 个；接口 USB、漏报率 6 %；并校验 0x4A62；覆盖率 72 % / 深度 9 级；依赖 17 个；关联命令 python3 -m json.tool r07_mcp.json。 拆解 lgjy61 在「深化·漏报补测：规划与执行 Agent 分工」主题下复核 权限审计：超时 419 ms，重试 3 次，误报率 6 %，用例 4 条、校验 0x6006；电流 872 mA、并发 30 任务。 针对「深化·漏报补测：规划与执行 Agent 分工」的日志字段，归档 lgjy61 给出字段 版本 v4.1.2，且地址 0x40053C28，且校验 0xE113；依赖 5 个；并阈值 97 %；并用例 4 个 | 深度 5 级。
+基线 lgjy61 检查「深化·漏报补测：规划与执行 Agent 分工」的权限范围时记录：用例 19 个；接口 USB、漏报率 6 %；并校验 0x4A62；覆盖率 72 % / 深度 9 级；依赖 17 个；关联命令 python3 -m json.tool r07_mcp.json。拆解 lgjy61 在「深化·漏报补测：规划与执行 Agent 分工」主题下复核权限审计：超时 419 ms，重试 3 次，误报率 6 %，用例 4 条、校验 0x6006；电流 872 mA、并发 30 任务。针对「深化·漏报补测：规划与执行 Agent 分工」的日志字段，归档 lgjy61 给出字段版本 v4.1.2，且地址 0x40053C28，且校验 0xE113；依赖 5 个；并阈值 97 %；并用例 4 个 | 深度 5 级。
 
-回归 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：偏移 0x0AD5，且长度 1026 KB；覆盖率 92 % | 端口 /dev/ttyUSB1；电压 22.2 V，阈值 84 %；并种子 63455 / 行号 21 L。 针对「深化·漏报补测：规划与执行 Agent 分工」的权限审计，验收 lgjy61 给出字段 超时 392 ms；并电压 5.9 V；电流 745 mA、用例 48 条、温度 22 °C；漏报率 2 %，接口 GPIO、重试 5 轮。 围绕「深化·漏报补测：规划与执行 Agent 分工」的 冲突裁决 与 回滚步骤，抽查 lgjy61 记录 校验 0x79CC，版本 v8.4.9 | 误报率 1 %；并轮次 7 轮，阈值 75 %，行号 154 L。 围绕「深化·漏报补测：规划与执行 Agent 分工」的 人工裁决 与 性能基线，留档 lgjy61 记录 长度 2160 byte | 用例 14 条 | 并发 5 任务；地址 0x4006A053；并误差 192 %；并校验 0xDFAB | 覆盖率 70 %。
+回归 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：偏移 0x0AD5，且长度 1026 KB；覆盖率 92 % | 端口 /dev/ttyUSB1；电压 22.2 V，阈值 84 %；并种子 63455 / 行号 21 L。针对「深化·漏报补测：规划与执行 Agent 分工」的权限审计，验收 lgjy61 给出字段超时 392 ms；并电压 5.9 V；电流 745 mA、用例 48 条、温度 22 °C；漏报率 2 %，接口 GPIO、重试 5 轮。围绕「深化·漏报补测：规划与执行 Agent 分工」的冲突裁决与回滚步骤，抽查 lgjy61 记录校验 0x79CC，版本 v8.4.9 | 误报率 1 %；并阈值 75 %，行号 154 L。围绕「深化·漏报补测：规划与执行 Agent 分工」的人工裁决与性能基线，留档 lgjy61 记录长度 2160 byte | 用例 14 条 | 并发 5 任务；地址 0x4006A053；并误差 192 %；并校验 0xDFAB | 覆盖率 70 %。
 
 ## 关联阅读（lgjy61）
 
-- R07 基础页：[r07-010-agent-planner-executor.md](r07-010-agent-planner-executor.md)
-- 同模块 R07 关联页（D09-N011）：[r07-011-agent-review-handoff.md](r07-011-agent-review-handoff.md)
+- 基础页：[r07-010-agent-planner-executor.md](r07-010-agent-planner-executor.md)
+- 同模块关联页（D09-N011）：[r07-011-agent-review-handoff.md](r07-011-agent-review-handoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lgjy61）
 
-回归 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：耗时 188 ms；并误报率 20 % / 功率 706 mW；漏报率 9 % / 误差 129 ppm；并电压 1.8 V | 校验 0xFB27。 按 D09-D010 口径，基线 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出 深度 12 级；行号 318 L | 长度 1721 KB，偏移 0x0BDC，且步长 95 B；补充项 资源释放路径。 记录 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：漏报率 5 %，且掩码 0x3A94；占比 73 % / 接口 SDIO / 总线 ADC；电压 3.9 V，样本 38 份。 按 D09-D010 口径，验收 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出 掩码 0x2465、偏移 0x090D、总线 PWM；占比 27 %，频率 118 kHz；并版本 v8.7.5 / 队列 17 条、端口 :8080；补充项 依赖版本。
+回归 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：耗时 188 ms；并误报率 20 % / 功率 706 mW；漏报率 9 % / 误差 129 ppm；并电压 1.8 V | 校验 0xFB27。按 D09-D010 口径，基线 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出深度 12 级；行号 318 L | 长度 1721 KB，偏移 0x0BDC，且步长 95 B；补充项资源释放路径。记录 lgjy61（D09-D010）在「深化·漏报补测：规划与执行 Agent 分工」主题下复核：漏报率 5 %，且掩码 0x3A94；占比 73 % / 接口 SDIO / 总线 ADC；电压 3.9 V，样本 38 份。按 D09-D010 口径，验收 lgjy61 对「深化·漏报补测：规划与执行 Agent 分工」给出掩码 0x2465、偏移 0x090D、总线 PWM；占比 27 %，频率 118 kHz；并版本 v8.7.5 / 队列 17 条、端口 :8080；补充项依赖版本。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：工具 Schema 版本化——误报复盘](./r07-deepen-009-mcp-schema-versioning.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：重构计划与依赖图工具](./r08-001-mcp-refactor-plan-tool.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·I2C 传感器读取 的 AI 生成测试审查与失败修复——契约漂移"
-description: "集成与端到端测试生成·I2C 传感器读取 的测试审查与失败修复（契约漂移）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·I2C 传感器读取的 AI 生成测试审查与失败修复——契约漂移"
+description: "集成与端到端测试生成·I2C 传感器读取的测试审查与失败修复（契约漂移）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-015-d06-integration-e2e-i2c-sensor.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q --junitxml=reports/integration.xml"
@@ -20,9 +18,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·I2C 传感器读取 的 AI 生成测试审查与失败修复——契约漂移
+# 集成与端到端测试生成·I2C 传感器读取的 AI 生成测试审查与失败修复——契约漂移
 
-口径 elub27：步长 11 KB，掩码 0x1356，温度 31 °C，校验 0x930C，阈值 93 %。 记录 elub27：时钟 174 MHz，阈值 63 %，电流 470 mA，功率 402 mW，样本 73 条，重试 2 轮；主题 集成与端到端测试生成·I2C 传感器读取 的测试审查与失败修复契约漂移。 归档 elub27：频率 778 kHz，步长 36 KB，电压 1.9 V，温度 47 °C。
+口径 elub27：步长 11 KB，掩码 0x1356，温度 31 °C，校验 0x930C，阈值 93 %。记录 elub27：时钟 174 MHz，阈值 63 %，电流 470 mA，功率 402 mW，样本 73 条，重试 2 轮；主题集成与端到端测试生成·I2C 传感器读取的测试审查与失败修复契约漂移。归档 elub27：频率 778 kHz，步长 36 KB，电压 1.9 V，温度 47 °C。
 
 ## 适用范围与核验口径（wkcqxc）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 elub27：电压 1.9 V；超时 175 ms；总线 CAN；温度 76 °C；掩码 0x0428。 跟踪 elub27：重试 2 轮；电流 327 mA；掩码 0x2E7D；电压 3.0 V；频率 400 kHz。 复核 elub27：接口 SPI，电压 2.6 V，时钟 48 MHz，样本 62 份，超时 139 ms，重试 3 次。
+示例 elub27：电压 1.9 V；超时 175 ms；总线 CAN；温度 76 °C；掩码 0x0428。跟踪 elub27：重试 2 轮；电流 327 mA；掩码 0x2E7D；电压 3.0 V；频率 400 kHz。复核 elub27：接口 SPI，电压 2.6 V，时钟 48 MHz，样本 62 份，超时 139 ms，重试 3 次。
 
 ## 核心要点（8 条）（wkcqxc）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-015） |
 | `pytest -q -k i2c_sensor --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-015） |
 
-复核 elub27：步长 53 KB，时钟 23 MHz，电流 799 mA，样本 30 组。 跟踪 elub27：偏移 0x4757、温度 19 °C、电流 114 mA、总线 I2C。 示例 elub27：掩码 0x7D54、阈值 57 %、总线 UART、接口 CAN、功率 226 mW、步长 54 KB。
+复核 elub27：步长 53 KB，时钟 23 MHz，电流 799 mA，样本 30 组。跟踪 elub27：偏移 0x4757、温度 19 °C、电流 114 mA、总线 I2C。示例 elub27：掩码 0x7D54、阈值 57 %、总线 UART、接口 CAN、功率 226 mW、步长 54 KB。
 
 ```python
 # AI 生成测试审查与修复（I2C 传感器读取，问题：契约漂移）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=79%, record=D06-deepen-015"
 
 ## 可核验事实清单（10 条）（wkcqxc）
 
-- **事实 1：** 记录 D06-deepen-015：I2C 传感器读取 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x0FCB / 11 ms / 3.1 V / GPIO / E0185 / 核验日期：2026-12-17）（D06-deepen-015）
+- **事实 1：** 记录 D06-deepen-015：I2C 传感器读取使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x0FCB / 11 ms / 3.1 V / GPIO / E0185 / 核验日期：2026-12-17）（D06-deepen-015）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「I2C 传感器读取」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x09E5 / 24 ms / 3.2 V / PWM / E0188 / 核验日期：2026-12-17）（D06-deepen-015）
 - **事实 3：** 失败模式：AI 生成测试出现「契约漂移」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0733 / 37 ms / 3.3 V / PWM / E0191 / 核验日期：2026-12-17）（D06-deepen-015）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0BBF / 50 ms / 3.4 V / ADC / E0194 / 核验日期：2026-12-17）（D06-deepen-015）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=79%, record=D06-deepen-015"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004066 / 48 MHz / 112 ms / 3.1 V / 80% / 166 KB / R06-D06 / E0260 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004066 / 48 MHz / 112 ms / 3.1 V / 80% / 166 KB / E0260 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wkcqxc）
 
-配置 elub27：电压 3.0 V；电流 551 mA；功率 706 mW；校验 0x930C；总线 DMA。 示例 elub27：总线 PWM；掩码 0x1356；温度 80 °C；重试 5 次；电流 545 mA；校验 0x3BFA。 配置 elub27：总线 PWM，超时 589 ms，接口 SPI，阈值 60 %，步长 63 B；命令 pytest -q --junitxml=reports/integration.xml。
+配置 elub27：电压 3.0 V；电流 551 mA；功率 706 mW；校验 0x930C；总线 DMA。示例 elub27：总线 PWM；掩码 0x1356；温度 80 °C；重试 5 次；电流 545 mA；校验 0x3BFA。配置 elub27：总线 PWM，超时 589 ms，接口 SPI，阈值 60 %，步长 63 B；命令 pytest -q --junitxml=reports/integration.xml。
 
-示例 elub27：电压 2.8 V，电流 173 mA，功率 494 mW，掩码 0x1EB4，频率 676 kHz。 核对 elub27：接口 CAN，温度 86 °C，校验 0xB187，掩码 0x1EB4，偏移 0x4741。 记录 elub27：超时 574 ms；掩码 0x1356；阈值 68 %；接口 UART；步长 38 KB；样本 81 份。
+示例 elub27：电压 2.8 V，电流 173 mA，功率 494 mW，掩码 0x1EB4，频率 676 kHz。核对 elub27：接口 CAN，温度 86 °C，校验 0xB187，掩码 0x1EB4，偏移 0x4741。记录 elub27：超时 574 ms；掩码 0x1356；阈值 68 %；接口 UART；步长 38 KB；样本 81 份。
 
-样例 elub27：步长 32 KB；校验 0x5EB1；超时 199 ms；接口 UART。 配置 elub27：超时 566 ms；接口 PWM；频率 175 kHz；样本 40 组；电流 468 mA；掩码 0x9123。 配置 elub27：功率 266 mW、频率 189 kHz、阈值 81 %、步长 25 KB、偏移 0x4741。 核对 elub27：校验 0xFE5A；总线 PWM；功率 464 mW；电流 333 mA；温度 25 °C。 示例 elub27：超时 200 ms；掩码 0x1356；温度 95 °C；校验 0x930C。
+样例 elub27：步长 32 KB；校验 0x5EB1；超时 199 ms；接口 UART。配置 elub27：超时 566 ms；接口 PWM；频率 175 kHz；样本 40 组；电流 468 mA；掩码 0x9123。配置 elub27：功率 266 mW、频率 189 kHz、阈值 81 %、步长 25 KB、偏移 0x4741。核对 elub27：校验 0xFE5A；总线 PWM；功率 464 mW；电流 333 mA；温度 25 °C。示例 elub27：超时 200 ms；掩码 0x1356；温度 95 °C；校验 0x930C。
 
 ## 关联阅读（wkcqxc）
 
-- R06 基础页：[r06-015-d06-integration-e2e-i2c-sensor.md](r06-015-d06-integration-e2e-i2c-sensor.md)
-- 同模块 R06 关联页（D06-new-086）：[r06-086-d06-flaky-order-dependency.md](r06-086-d06-flaky-order-dependency.md)
+- 基础页：[r06-015-d06-integration-e2e-i2c-sensor.md](r06-015-d06-integration-e2e-i2c-sensor.md)
+- 同模块关联页（D06-new-086）：[r06-086-d06-flaky-order-dependency.md](r06-086-d06-flaky-order-dependency.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wkcqxc）
 
-配置 elub27：总线 ADC，阈值 58 %，温度 81 °C，接口 GPIO，重试 8 次，频率 498 kHz。 配置 elub27：样本 50 条，偏移 0xE385，温度 67 °C，重试 5 轮，电流 588 mA。 验收 elub27：步长 51 KB、接口 DMA、时钟 9 MHz、超时 401 ms、总线 GPIO、校验 0x3BFA。 记录 elub27：频率 126 kHz；接口 PWM；样本 37 条；超时 282 ms。 提醒 elub27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·I2C 传感器读取 的测试审查与失败修复契约漂移」记录不符以官方最新页面为准。 核对 elub27：记录 D06-deepen-015 的主题为「集成与端到端测试生成·I2C 传感器读取 的测试审查与失败修复契约漂移」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
+配置 elub27：总线 ADC，阈值 58 %，温度 81 °C，接口 GPIO，重试 8 次，频率 498 kHz。配置 elub27：样本 50 条，偏移 0xE385，温度 67 °C，重试 5 轮，电流 588 mA。验收 elub27：步长 51 KB、接口 DMA、时钟 9 MHz、超时 401 ms、总线 GPIO、校验 0x3BFA。记录 elub27：频率 126 kHz；接口 PWM；样本 37 条；超时 282 ms。提醒 elub27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·I2C 传感器读取的测试审查与失败修复契约漂移」记录不符以官方最新页面为准。核对 elub27：记录 D06-deepen-015 的主题为「集成与端到端测试生成·I2C 传感器读取的测试审查与失败修复契约漂移」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·Modbus RTU 主从通信的 AI 生成测试审查与失败修复—](./r06-deepen-014-d06-integration-e2e-modbus-rtu.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·BLE GATT 特征读写的 AI 生成测试审查与失败修复——测试](./r06-deepen-016-d06-integration-e2e-ble-gatt.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32L4/L4+ 引脚映射速查表：GPIO 复用 AF 与调试引脚（Nucleo-L476RG · R02-004）"
-description: "STM32L4/L4+ 引脚映射速查表：GPIO 复用 AF 与调试引脚；适用 Nucleo-L476RG 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L4/L4+ 引脚映射速查表：GPIO 复用 AF 与调试引脚（Nucleo-L476RG）"
+description: "STM32L4/L4+ 引脚映射速查表：GPIO 复用 AF 与调试引脚；适用 Nucleo-L476RG 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-l4"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-l4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / Nucleo-L476RG / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4/L4+ 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 引脚映射速查表：GPIO 复用 AF 与调试引脚（Nucleo-L476RG · R02-004）
+# STM32L4/L4+ 引脚映射速查表：GPIO 复用 AF 与调试引脚（Nucleo-L476RG）
 
-> **适用型号/版本**：STM32L4/L4+（代表：Nucleo-L476RG）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32L4/L4+（代表：Nucleo-L476RG）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（GPIO 复用 AF 与调试引脚）**：按键（PA0 上拉 + EXTI0 唤醒）、旋转编码器 EC11（TIM2 编码器模式 PA0/PA1）、PWM 调光 LED（TIM2_CH1 PA0） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **GPIO 复用 AF 与调试引脚｜低功耗与定时引脚约束**：Sleep / Low-power run / Low-power sleep / Stop 0 / Stop 1 / Stop 2 / Standby / Shutdown；低功耗唤醒引脚需来自 PWR_CR1 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 复用 AF 与调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（STM32L476RGT6、STM32L476VGT6）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对 · GPIO 复用 AF 与调试引脚**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **迁移与原理图复用比对 · GPIO 复用 AF 与调试引脚**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源（GPIO 复用 AF 与调试引脚）**：核验日期 2026-12-16；参照 ST RM0351 STM32L47x/48x Reference Manual（GPIO/EXTI/NVIC/TIM/LPTIM/RCC/PWR） 与 ST RM0394 STM32L41x/42x/43x Reference Manual（L4+ 含 DMA2D/GFXMMU）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · Nucleo-L476RG · R02-004
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · Nucleo-L476RG · 
  * 主题: GPIO 复用 AF 与调试引脚 | 焦点: PB12–PB15（SPI2/TIM1_BKIN） */
 #include "stm32l4xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32L4/L4+（Nucleo-L476RG）的「GPIO 复用 AF 与调试引脚」场景，先锁定焦点资源 PB12–PB15（SPI2/TIM1_BKIN） 与 PD12–PD15（TIM4_CH1–4），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32L4/L4+（Nucleo-L476RG）的「GPIO 复用 AF 与调试引脚」场景，先锁定焦点资源 PB12–PB15（SPI2/TIM1_BKIN） 与 PD12–PD15（TIM4_CH1–4），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「GPIO 复用 AF 与调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（Nucleo-L476RG）：围绕「GPIO 复用 AF 与调试引脚」在 PB12–PB15（SPI2/TIM1_BKIN） 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 的输出，并查验 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 PD12–PD15（TIM4_CH1–4） 作交叉排查，对照 `TIM1_ARR` 与 `EXTI9_5` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 PD12–PD15（TIM4_CH1–4） 作交叉排查，对照 `TIM1_ARR` 与 `EXTI9_5` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 AF 编号错）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-L476RG｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-L476RG｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32L4/L4+ | Nucleo-L476RG
+#  复核命令单 | STM32L4/L4+ | Nucleo-L476RG
 # 主题: GPIO 复用 AF 与调试引脚 | 焦点: PB12–PB15（SPI2/TIM1_BKIN）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-stm32-l4-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l4-pinout-005.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32L431RCT](./r02-stm32-l4-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 引脚映射速查表：低功耗唤醒引脚（STM32L4R5ZI（L4+） · R](./r02-stm32-l4-pinout-005.md)

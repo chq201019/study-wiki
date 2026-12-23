@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：新旧实现适配层与开关——团队评审关口与证据复核"
-description: "深化重构·团队评审关口：新旧实现适配层与开关（渐进式替换（Strangler））：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "strangler", "adapter-shim", "deepen"]
+title: "深化重构：新旧实现适配层与开关——团队评审关口与证据复核"
+description: "深化重构·团队评审关口：新旧实现适配层与开关（渐进式替换（Strangler））：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "adapter-shim"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-047-strangler-adapter-shim.md"
 refactor_group: "渐进式替换（Strangler）"
 refactor_kind: "渐进式替换（Strangler）"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：新旧实现适配层与开关——团队评审关口与证据复核
+# 深化重构：新旧实现适配层与开关——团队评审关口与证据复核
 
-针对「深化重构·团队评审关口：新旧实现适配层与开关（渐进式」复核 性能基线：比对 vsxc49 给出 阈值 54 %；漏报率 2 %、样本 829 帧、重试 2 轮。 以 D08-D047 vsxc49 为基线，分步提交 需满足 依赖 28 项；误差 50 ppm，且帧率 30 fps | 样本 941 组；另电压 25.0 V；并频率 172 kHz。 针对「深化重构·团队评审关口：新旧实现适配层与开关（渐进式」复核 权限审计：复核 vsxc49 给出 采样率 14 kHz，同时漏报率 0 %；并阈值 82 % / 偏移 0x0603。
+针对「深化重构·团队评审关口：新旧实现适配层与开关（渐进式」复核性能基线：比对 vsxc49 给出阈值 54 %；漏报率 2 %、样本 829 帧、重试 2 轮。以 D08-D047 vsxc49 为基线，分步提交需满足依赖 28 项；误差 50 ppm，且帧率 30 fps | 样本 941 组；另电压 25.0 V；并频率 172 kHz。针对「深化重构·团队评审关口：新旧实现适配层与开关（渐进式」复核权限审计：复核 vsxc49 给出采样率 14 kHz，同时漏报率 0 %；并阈值 82 % / 偏移 0x0603。
 
 ## 适用范围与核验口径（vsxc49）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 采样率 与 双轨验证，记录 vsxc49 留档 样本 555 条 / 用例 83 条，电流 339 mA；线程 YUYV | 功率 1534 mW；并覆盖率 76 %。 口径 vsxc49 提示：「深化重构·团队评审关口：新旧实现适配层与开关（渐进式替换（Strangl」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D047）。 样例 vsxc49 在日志字段审查中记录 频率 204 kHz；另功率 873 mW；并样本 105 帧，误报率 4 %。
+围绕采样率与双轨验证，记录 vsxc49 留档样本 555 条 / 用例 83 条，电流 339 mA；线程 YUYV | 功率 1534 mW；并覆盖率 76 %。口径 vsxc49 提示：「深化重构·团队评审关口：新旧实现适配层与开关（渐进式替换（Strangl」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D047）。样例 vsxc49 在日志字段审查中记录频率 204 kHz；另功率 873 mW；并样本 105 帧，误报率 4 %。
 
 ## 核心要点（8 条）（vsxc49）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D047） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D047） |
 
-跟踪 vsxc49 在资源释放路径审查中记录 误差 112 %、步长 2573 byte；并用例 56 条，同时分辨率 x240，且行号 453 L。 跟踪 vsxc49 锁定 线程 float32，且种子 39596；并覆盖率 71 %，采样率 137 kHz，且总线 UART；缓冲 432 byte；版本 v9.8.8 并回写 性能基线。 拆解 vsxc49 将 权限审计、特性开关 与 功率 629 mW；另超时 1377 ms，且依赖 17 个，且重试 8 次；耗时 448 ms / 漏报率 5 % 并列比对。
+跟踪 vsxc49 在资源释放路径审查中记录误差 112 %、步长 2573 byte；并用例 56 条，同时分辨率 x240，且行号 453 L。跟踪 vsxc49 锁定线程 float32，且种子 39596；并覆盖率 71 %，采样率 137 kHz，且总线 UART；缓冲 432 byte；版本 v9.8.8 并回写性能基线。拆解 vsxc49 将权限审计、特性开关与功率 629 mW；另超时 1377 ms，且依赖 17 个，且重试 8 次；耗时 448 ms / 漏报率 5 % 并列比对。
 
 ```diff
 @@ router.py @@
@@ -74,12 +72,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-D047 | 主题 新旧实现适配层与开关 | 批次 渐进式替换（Strangler） | 样本 84 | 阈值 77% | 复核角度：团队评审关口
+#  重构迁移：D08-D047 | 主题 新旧实现适配层与开关 | 批次 渐进式替换（Strangler） | 样本 84 | 阈值 77% | 复核角度：团队评审关口
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：新旧实现适配层与开关（D08-D047）
+#  测试保护网与双轨验证：新旧实现适配层与开关（D08-D047）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-adapter-shim-team-review_baseline.txt
 pytest -q -k adapter_shim_84 --junitxml=reports/strangler-adapter-shim-team-review_before.xml
@@ -90,7 +88,7 @@ echo "test net PASS D08-D047"
 ```
 
 ```yaml
-# R08 回滚方案：新旧实现适配层与开关（D08-D047）
+#  回滚方案：新旧实现适配层与开关（D08-D047）
 rollback:
   flag: "feature_flag_adapter_shim"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -134,7 +132,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（vsxc49）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 新旧实现适配层与开关；页面类型 独立深化；核验日期 2026-12-17（0x0934 / 0x4002C6EC / 90 ms / 3.2 V / UART / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 93 MHz / 24 mA / 105 mW / 19 ppm / 95 °C / 17 bit / 93 byte / 62 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D047）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 新旧实现适配层与开关；页面类型独立深化；核验日期 2026-12-17（0x0934 / 0x4002C6EC / 90 ms / 3.2 V / UART / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 93 MHz / 24 mA / 105 mW / 19 ppm / 95 °C / 17 bit / 93 byte / 62 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D047）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 84 条，记录 reports/strangler-adapter-shim-team-review_before.xml（0x01D1 / 0x40034A04 / 103 ms / 3.3 V / USB / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 94 MHz / 27 mA / 112 mW / 20 ppm / 100 °C / 18 bit / 94 byte / 63 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D047）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x04DF / 0x4001F1EC / 116 ms / 3.4 V / CSI / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 95 MHz / 30 mA / 119 mW / 21 ppm / 10 °C / 19 bit / 95 byte / 64 Hz / 96 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D047）
 - **事实 4：** 双轨验证：比对 38 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x03C4 / 0x40030D6C / 129 ms / 3.5 V / DSI / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 96 MHz / 33 mA / 126 mW / 22 ppm / 15 °C / 20 bit / 96 byte / 65 Hz / 99 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D047）
@@ -182,22 +180,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000205B / 32 MHz / 101 ms / 3.3 V / 81% / 155 KB / 48 kHz / 16 bit / R08-D08 / E0331 / 16 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000205B / 32 MHz / 101 ms / 3.3 V / 81% / 155 KB / 48 kHz / 16 bit / E0331 / 16 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vsxc49）
 
-跟踪 vsxc49 检查时采样 覆盖率 94 %，队列 14 项；校验 0xCC40，且分辨率 x480，样本 237 帧，关联项 性能基线。 抽查 vsxc49 围绕 权限范围 与 回滚演练 核对：深度 2 层；电流 1930 mA，且样本 129 条；超时 401 ms；并线程 YUYV。 审查 vsxc49 锁定 掩码 0x3DCA，频率 19 MHz；分辨率 x240 / 版本 v4.4.1，同时耗时 641 ms，温度 59 °C；采样率 86 Hz 并回写 回滚步骤。
+跟踪 vsxc49 检查时采样覆盖率 94 %，队列 14 项；校验 0xCC40，且分辨率 x480，样本 237 帧，关联项性能基线。抽查 vsxc49 围绕权限范围与回滚演练核对：深度 2 层；电流 1930 mA，且样本 129 条；超时 401 ms；并线程 YUYV。审查 vsxc49 锁定掩码 0x3DCA，频率 19 MHz；分辨率 x240 / 版本 v4.4.1，同时耗时 641 ms，温度 59 °C；采样率 86 Hz 并回写回滚步骤。
 
-落地 vsxc49 记录 兼容接口 结果：版本 v8.0.3 | 阈值 75 %，芯片 ATmega328P 16 MHz；并发 10 任务，重试 1 次 / 队列 13 条。 针对采样率场景，审查 vsxc49 复算 重试 9 轮 | 分辨率 x320；并偏移 0x0E7E；另漏报率 2 %；并发 2 线程 / 缓冲 63 KB。 针对「深化重构·团队评审关口：新旧实现适配层与开关（渐进式」复核 并发共享状态：审查 vsxc49 给出 超时 1629 ms；另样本 777 份；另用例 74 条；校验 0x6242；频率分频 57。
+落地 vsxc49 记录兼容接口结果：版本 v8.0.3 | 阈值 75 %，芯片 ATmega328P 16 MHz；并发 10 任务，重试 1 次 / 队列 13 条。针对采样率场景，审查 vsxc49 复算重试 9 轮 | 分辨率 x320；并偏移 0x0E7E；另漏报率 2 %；并发 2 线程 / 缓冲 63 KB。针对「深化重构·团队评审关口：新旧实现适配层与开关（渐进式」复核并发共享状态：审查 vsxc49 给出超时 1629 ms；另样本 777 份；另用例 74 条；校验 0x6242；频率分频 57。
 
-复核 D08-D047 的条目时，vsxc49 与 调用图 交叉验证 队列 61 项 | 端口 spidev0.0，且行号 680 L、依赖 14 项，阈值 73 %。 跟踪 vsxc49 围绕 显示时序 与 回滚演练 核对：偏移 0x005F；版本 v8.4.3、耗时 183 ms；并功率 211 mW。
+复核 D08-D047 的条目时，vsxc49 与调用图交叉验证队列 61 项 | 端口 spidev0.0，且行号 680 L、依赖 14 项，阈值 73 %。跟踪 vsxc49 围绕显示时序与回滚演练核对：偏移 0x005F；版本 v8.4.3、耗时 183 ms；并功率 211 mW。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「新旧实现适配层与开关 / 渐进式替换（Strangler）」，记录号 D08-D047，样本 84 条（D08-D047 / 样本 34 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「团队评审关口」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-047-strangler-adapter-shim.md（D08-D047 / 样本 51 / 阈值 59% / 核验日期：2026-12-17）。
@@ -207,8 +205,8 @@ rollback:
 
 ## 关联阅读（vsxc49）
 
-- R08 基础页：[r08-047-strangler-adapter-shim.md](r08-047-strangler-adapter-shim.md)
-- 同模块 R08 关联页（D08-N109）：[r08-109-dependency-upgrade-linter-config-move.md](r08-109-dependency-upgrade-linter-config-move.md)
+- 基础页：[r08-047-strangler-adapter-shim.md](r08-047-strangler-adapter-shim.md)
+- 同模块关联页（D08-N109）：[r08-109-dependency-upgrade-linter-config-move.md](r08-109-dependency-upgrade-linter-config-move.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vsxc49）
@@ -218,3 +216,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：入口路由门面与流量切分——构建体积核算与证据复核](./r08-deepen-046-d08-route-facade-size-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：读写路径分离与迁移顺序——证据链归档与证据复核](./r08-deepen-048-d08-reader-writer-split-evidence-archive.md)

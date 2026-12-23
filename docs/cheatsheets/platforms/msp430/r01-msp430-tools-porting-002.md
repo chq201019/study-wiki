@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R01-002）"
-description: "MSP430 工具与低功耗 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）"
+description: "MSP430 工具与低功耗移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R01-002）
+# MSP430 工具与低功耗移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx：时钟与延时（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -82,7 +80,7 @@ mspdebug tilib "prog main.hex"
 
 - 易错点：**引脚复用表与原理图核对**：源（MSP430F5529）MSP430F5529 引脚示例：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7；目标（MSP430FR59xx）MSP430FR59xx 引脚示例：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7；迁移动作/验收：在原理图/引脚分配表逐。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 MSP430F5529 迁到 MSP430FR59xx）
 
@@ -109,3 +107,7 @@ mspdebug tilib "prog main.hex"
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-msp430-tools-porting-001](./r01-msp430-tools-porting-001.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗移植/验证速查表：从 MSP430G2 LaunchPad 迁到 S](./r01-msp430-tools-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗移植/验证速查表：从 MSP430F6xx 迁到 MSP430FR5](./r01-msp430-tools-porting-003.md)

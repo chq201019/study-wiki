@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32 classic ↔ ESP32-C3 · R02-002）"
-description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台死区/刹车/安全停机对照；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32 classic ↔ ESP32-C3）"
+description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台死区/刹车/安全停机对照；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-porting"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-C3 / ESP32 classic ↔ ESP32-C3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32 classic ↔ ESP32-C3 · R02-002）
+# 跨平台移植指南+验证清单｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台死区/刹车/安全停机对照（ESP32 classic ↔ ESP32-C3）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **低功耗控制寄存器 · 跨平台死区/刹车/安全停机对照**：ESP32 classic：Modem-sleep / Light-sleep / Deep-sleep；Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；ULP 协处理器可在 Deep-sleep 运行；ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设置需按 TRM 设置；相关寄存器 RTC_CNTL_DIG_ISO_REG、RTC_CNTL_STATE0_REG；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并校验唤醒后的时钟恢复。
 6. **时钟使能、复位与访问前提（跨平台死区/刹车/安全停机对照）**：调试时优先校验 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 的外设时钟/复位是否已使能；idf.py size 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **跨平台死区/刹车/安全停机对照｜寄存器设定顺序（焦点 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与 8051 P0–P3 / PxM0/PxM1（STC） 核实写入生效。
-8. **跨平台死区/刹车/安全停机对照 / 中断优先级与并发**：TWDT 任务看门狗 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **跨平台死区/刹车/安全停机对照 / 中断优先级与并发**：TWDT 任务看门狗等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · 跨平台死区/刹车/安全停机对照**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ ESP32-C3；E (xxx) rmt: no free RMT channel 是「跨平台死区/刹车/安全停机对照」高发异常；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（跨平台死区/刹车/安全停机对照）**：运用 idf.py --version、idf.py set-target esp32 或调试器读回 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与外设状态寄存器；结合 GPIO9（BOOT/strapping，I2C SCL 常用） 的实测波形/电平判断是设置故障还是电气故障。
-11. **跨平台死区/刹车/安全停机对照｜迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 等目标寄存器逐项测试。
+11. **跨平台死区/刹车/安全停机对照｜迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 等目标寄存器逐项测试。
 12. **跨平台死区/刹车/安全停机对照 / 来源与边界说明**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -57,9 +55,9 @@ sources:
 | --- | --- | --- | --- |
 | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | GPIO 模式/数据（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 中断/复用设置（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前校验时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 定时器/PWM（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前校验时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 定时器/PWM（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前校验时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | TIMG_RTCCALICFG_REG | 低功耗/唤醒（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前核实时钟已使能；RTC WDT 标志需按手册清除 |
-| TIMG_T0CONFIG_REG | 外设时钟/状态（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| TIMG_T0CONFIG_REG | 外设时钟/状态（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | RTC_CNTL_DIG_ISO_REG | 看门狗/复位（跨平台死区/刹车/安全停机对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ ESP32-C3 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32 classic · ESP32 classic ↔ ESP32-C3 · 
 // 主题: 跨平台死区/刹车/安全停机对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -91,7 +89,7 @@ void r02_pwm_init(void) {
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-C3 · ESP32 classic ↔ ESP32-C3 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-C3 · ESP32 classic ↔ ESP32-C3 · 
 // 主题: 跨平台死区/刹车/安全停机对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -114,7 +112,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32 classic ↔ ESP32-C3 的「跨平台死区/刹车/安全停机对照」复核清单复核 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与 8051 P0–P3 / PxM0/PxM1（STC），以免把其他系列或旧版本的设定套用到本篇对象。 本表为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32 classic ↔ ESP32-C3 的「跨平台死区/刹车/安全停机对照」复核清单复核 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与 8051 P0–P3 / PxM0/PxM1（STC），以免把其他系列或旧版本的设定套用到本篇对象。本表为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -128,21 +126,21 @@ void r02_pwm_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；迁移前先复核本篇「跨平台死区/刹车/安全停机对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-C3）：围绕「跨平台死区/刹车/安全停机对照」在 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 上搭建最小复验，记录 `idf.py size-components` 的输出，并比对 `ESP32 classic：GPIO_OUT_REG` 的读回值。
-- 任务 B：以 8051 P0–P3 / PxM0/PxM1（STC） 作交叉比对，对照 `TIMG_T0CONFIG_REG` 与 `GPIO_INTR_ANYEDGE` 比对周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 8051 P0–P3 / PxM0/PxM1（STC） 作交叉比对，对照 `TIMG_T0CONFIG_REG` 与 `GPIO_INTR_ANYEDGE` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) gpio: gpio_set_level: GPIO output not enabled」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32c3` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
+#  复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
 # 主题: 跨平台死区/刹车/安全停机对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -161,4 +159,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-porting-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-periph-003.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查](./r02-cross-porting-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：低](./r02-cross-porting-periph-003.md)

@@ -1,10 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-10
-deepened_from: hardware/hw-10-deepen/004-shenhua-obj02-asp16.md
-deepened_in: 第2层R08
-description: 《ST-Link 调试器：EMC与防护设计（进阶）》的排线连接器与整机装配：面向 HW-10 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-10-006）。
-round: R08
+description: 《ST-Link 调试器：EMC与防护设计（进阶）》的排线连接器与整机装配：面向 HW-10 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -13,8 +9,6 @@ sources:
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-10
 - 显示音频摄像头边缘AI
@@ -44,112 +38,112 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-# 深化：ST-Link 调试器：EMC与防护设计（进阶）：排线连接器与整机装配（散热）
+# ST-Link 调试器：EMC与防护设计（进阶）：排线连接器与整机装配（散热）
 
-> 记录 R08-HW-10-006：HW-10 的 《ST-Link 调试器：EMC与防护设计（进阶）》 在 排线连接器与整机装配 上围绕 音频采集与回放 展开，公式、代码、复核表与故障树同页可查。
+> 记录：HW-10 的 《ST-Link 调试器：EMC与防护设计（进阶）》 在排线连接器与整机装配上围绕音频采集与回放展开，公式、代码、复核表与故障树同页可查。
 
-R08-HW-10-006 索引：hw-fpc-connector-assembly；排线连接器与整机装配；散热；《ST-Link 调试器：EMC与防护设计（进阶）》；SAI_xCR2；SAI_xSR；HAL_SAI_Transmit_DMA；HAL_I2S_Receive_DMA；SAI1_SD_A；SAI1_IRQn；HAL_DMA_ERROR；dd658c42f4cb；校验 92c48320a72f8eb876afba89；指纹 03a425b7da4542a407ae0482。 0x92c48320a72f8eb876afba89 0x03a425b7da4542a407ae0482 0xdd658c42f4cb 0x92c48320a72fdd658c。
+ 索引：hw-fpc-connector-assembly；排线连接器与整机装配；散热；《ST-Link 调试器：EMC与防护设计（进阶）》；SAI_xCR2；SAI_xSR；HAL_SAI_Transmit_DMA；HAL_I2S_Receive_DMA；SAI1_SD_A；SAI1_IRQn；HAL_DMA_ERROR；dd658c42f4cb；校验 92c48320a72f8eb876afba89；指纹 03a425b7da4542a407ae0482。0x92c48320a72f8eb876afba89 0x03a425b7da4542a407ae0482 0xdd658c42f4cb 0x92c48320a72fdd658c。
 
-## 知识点 1：边界先行：《ST-Link 调试器：EMC与防护设计（进阶）》的排线连接器与整机装配（R08-HW-10-006）
+## 知识点 1：边界先行：《ST-Link 调试器：EMC与防护设计（进阶）》的排线连接器与整机装配
 
-记录 R08-HW-10-006 显示 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，检查 HAL_DMA_ERROR 边界，避免 HAL_I2S_ERROR 被掩盖。记录 R08-HW-10-006 显示 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，先核对 SAI1_SD_A 与 SAI_xCR2，以 STM32Cube HAL/LL 为准。
+记录显示 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，检查 HAL_DMA_ERROR 边界，避免 HAL_I2S_ERROR 被掩盖。记录显示 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，先核对 SAI1_SD_A 与 SAI_xCR2，以 STM32Cube HAL/LL 为准。
 
-- 记录号：R08-HW-10-006；对象：《ST-Link 调试器：EMC与防护设计（进阶）》（HW-10 / 音频采集与回放）。
-- 关键约束：把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单；工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号；R08 参照模块：I2S 48 kHz/24 bit/2 声道，SNR 94.1 dB，THD 0.0099%，输出 0.03 W/32 Ω AB 类，MCLK 12.288 MHz；录音/回放 Codec，I2C 配置；Codec I2C 配置失败与时钟错。
+- 记录号：；对象：《ST-Link 调试器：EMC与防护设计（进阶）》（HW-10 / 音频采集与回放）。
+- 关键约束：把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单；工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号；参照模块：I2S 48 kHz/24 bit/2 声道，SNR 94.1 dB，THD 0.0099%，输出 0.03 W/32 Ω AB 类，MCLK 12.288 MHz；录音/回放 Codec，I2C 配置；Codec I2C 配置失败与时钟错。
 - 目标模式：散热；主参考：STM32Cube HAL/LL 与 STM32 系列。
-- 核心判据：SAI1_SD_A 波形、SAI_xCR2 读回与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% 同时成立（R08-HW-10-006）。
+- 核心判据：SAI1_SD_A 波形、SAI_xCR2 读回与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% 同时成立。
 
-- R08-HW-10-006 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《ST-Link 调试器：EMC与防护设计（进阶）》（HW-10）：把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单；工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号；R08 参照模块：I2S 48 kHz/24 bit/2 声道，SNR 94.1 dB，THD 0.0099%，输出 0.03 W/32 Ω AB 类，MCLK 12.288 MHz；录音/回放 Codec，I2C 配置；Codec I2C 配置失败与时钟错 |
+| F1 对象与型号 | 《ST-Link 调试器：EMC与防护设计（进阶）》（HW-10）：把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单；工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号；参照模块：I2S 48 kHz/24 bit/2 声道，SNR 94.1 dB，THD 0.0099%，输出 0.03 W/32 Ω AB 类，MCLK 12.288 MHz；录音/回放 Codec，I2C 配置；Codec I2C 配置失败与时钟错 |
 | F2 关键条件 | I2S 48 kHz/24 bit/2 声道，MCLK 12.288 MHz，BCLK 2.304 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 2304 kbps，SNR 94.1 dB，THD 0.0099%（-80.1 dB），输出 0.03 W/32 Ω AB 类，效率按 0.60 估算，电源电流 10 mA，峰值 0.04 A |
 | F3 寄存器/配置 | SAI_xCR2 与 SAI_xSR；接口调用 HAL_SAI_Transmit_DMA / HAL_I2S_Receive_DMA |
 | F4 引脚/通道 | SAI1_SD_A；中断/事件 SAI1_IRQn |
 | F5 异常与边界 | HAL_DMA_ERROR；HAL_I2S_ERROR |
 | F6 公式/判据 | BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0099%=-80.1 dB；输出 0.03 W/32 Ω AB 类，效率按 0.60 估算，电源电流 10 mA，峰值 0.04 A |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 R08-HW-10-006 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitr；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：《ST-Link 调试器：EMC与防护设计（进阶）》：故障定位与保护动作（R08-HW-10-006）
+## 知识点 2：《ST-Link 调试器：EMC与防护设计（进阶）》：故障定位与保护动作
 
-对 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，R08-HW-10-006，按供电→SAI1_SD_A→SAI_xCR2 排查，核对 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% 偏差。R08-HW-10-006 针对 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，回溯 SAI1_IRQn 抢占，确认 5.0 V 稳定。
+对 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，按供电→SAI1_SD_A→SAI_xCR2 排查，核对 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% 偏差。针对 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，回溯 SAI1_IRQn 抢占，确认 5.0 V 稳定。
 
-- R08-HW-10-006 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-10-006） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | SAI1_SD_A I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 SAI_xCR2，抓 BCLK/LRCK 与 SAI1_IRQn | 按初始化顺序修复并回归 |
 | HAL_DMA_ERROR | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 HAL_SAI_Transmit_DMA 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | HAL_I2S_ERROR | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-HW-10-006 的边界测试覆盖 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 与 HAL_DMA_ERROR / HAL_I2S_ERROR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类与 HAL_DMA_ERROR / HAL_I2S_ERROR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-10-006）：5.0 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_DMA_ERROR 与 HAL_I2S_ERROR；修复前后写回复盘表。
+- 边界清单：5.0 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 HAL_DMA_ERROR 与 HAL_I2S_ERROR；修复前后写回复盘表。
 
-## 知识点 3：排线连接器与整机装配实操：《ST-Link 调试器：EMC与防护设计（进阶）》接线与初始化（R08-HW-10-006）
+## 知识点 3：排线连接器与整机装配实操：《ST-Link 调试器：EMC与防护设计（进阶）》接线与初始化
 
-遇到 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配 时，R08-HW-10-006，先调用 HAL_SAI_Transmit_DMA 初始化，条件固定 I2S 48 kHz/24 bit/2 ch/94.1 dB。R08-HW-10-006 以 STM32Cube HAL/LL 的 HAL_I2S_Receive_DMA 收尾，并保存 把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单 配置。
+遇到 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配时，先调用 HAL_SAI_Transmit_DMA 初始化，条件固定 I2S 48 kHz/24 bit/2 ch/94.1 dB。以 STM32Cube HAL/LL 的 HAL_I2S_Receive_DMA 收尾，并保存把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单配置。
 
-- 可复现步骤（R08-HW-10-006）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录 R08-HW-10-006 的 HW-10 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录的 HW-10 基线与 2026-12-17 资料版本。
 2. 核对 SAI1_SD_A 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 SAI_xCR2、SAI_xSR，调用 HAL_SAI_Transmit_DMA 并立即读回。
-4. 以 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 条件触发数据流/采集/推理测试，保存 SAI1_SD_A 波形或日志与 HAL_I2S_Receive_DMA 输出，按 R08-HW-10-006 记录 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099%。
-5. 注入 HAL_DMA_ERROR 对应异常，确认 SAI1_IRQn 计数、恢复动作与恢复时间符合本页故障树（R08-HW-10-006）。
+4. 以 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类条件触发数据流/采集/推理测试，保存 SAI1_SD_A 波形或日志与 HAL_I2S_Receive_DMA 输出，按记录 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099%。
+5. 注入 HAL_DMA_ERROR 对应异常，确认 SAI1_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-10-006，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-HW-10-006 | 《ST-Link 调试器：EMC与防护设计（进阶）》 | 排线连接器与整机装配 | I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 */
+/*  | 《ST-Link 调试器：EMC与防护设计（进阶）》 | 排线连接器与整机装配 | I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列；工具链：STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；reg=SAI_xCR2 reg2=SAI_xSR pin=SAI1_SD_A irq=SAI1_IRQn */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 2304
-#define R08_TIMEOUT_MS 100
+#define VALUE 2304
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：HAL_SAI_Transmit_DMA -> HAL_I2S_Receive_DMA；错误：HAL_DMA_ERROR / HAL_I2S_ERROR */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* HAL_DMA_ERROR */
     }
-    printf("R08-HW-10-006 value=%u timeout=%u pin=SAI1_SD_A\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=SAI1_SD_A\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-10-006 failed: HAL_DMA_ERROR / HAL_I2S_ERROR\n");
+        fprintf(stderr, " failed: HAL_DMA_ERROR / HAL_I2S_ERROR\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-10-006，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-10-006 台架/跟踪检查：《ST-Link 调试器：EMC与防护设计（进阶）》 / 排线连接器与整机装配
+#  台架/跟踪检查：《ST-Link 调试器：EMC与防护设计（进阶）》 / 排线连接器与整机装配
 # 期望：I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类；SAI_xCR2 读回与写入一致，SAI1_SD_A 波形/电平正常
 # 若失败：先查 SAI_xSR 状态位、HAL_DMA_ERROR 与 HAL_I2S_ERROR，再记录 I2S 48 kHz/24 bit/2 声道，MCLK 12.288 MHz，BCLK 2.304 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 2304 kbps，SNR 94.1 dB，THD 0.0099%（-80.1 dB），输出 0.03 W/32 Ω AB 类，效率按 0.60 估算，电源电流 10 mA，峰值 0.04 A
-echo "case=R08-HW-10-006 batch=HW-10 topic=audio pin=SAI1_SD_A irq=SAI1_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
+echo "case= batch=HW-10 topic=audio pin=SAI1_SD_A irq=SAI1_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
 ```
 
 
-> 排障 R08-HW-10-006：《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配 出现 HAL_DMA_ERROR，复现条件 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类；保存 SAI_xSR 状态与 SAI1_SD_A 波形后排除外围，确认 HAL_SAI_Transmit_DMA 返回值被忽略，补错误检查后通过。
+> 排障：《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配出现 HAL_DMA_ERROR，复现条件 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类；保存 SAI_xSR 状态与 SAI1_SD_A 波形后排除外围，确认 HAL_SAI_Transmit_DMA 返回值被忽略，补错误检查后通过。
 
-## 知识点 4：逻辑分析仪/示波器下的《ST-Link 调试器：EMC与防护设计（进阶）》（R08-HW-10-006）
+## 知识点 4：逻辑分析仪/示波器下的《ST-Link 调试器：EMC与防护设计（进阶）》
 
-检查 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配：R08-HW-10-006，记录 25±2°C 环境，与 BCLK 2.304 MHz、码率 2304 kbps、THD 0.0099%、0.03 W 并列。检查 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配：R08-HW-10-006，连续记录 100 次，在 25±2°C 采样。
+检查 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配：，记录 25±2°C 环境，与 BCLK 2.304 MHz、码率 2304 kbps、THD 0.0099%、0.03 W 并列。检查 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配：，连续记录 100 次，在 25±2°C 采样。
 
-- R08-HW-10-006 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-HW-10-006） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | I2S 48 kHz/24 bit/2 ch | BCLK 2.304 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | I2S，94.1 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
@@ -157,37 +151,37 @@ echo "case=R08-HW-10-006 batch=HW-10 topic=audio pin=SAI1_SD_A irq=SAI1_IRQn too
 | 功放/温升 | 0.03 W/32 Ω AB 类 | 峰值电流 32 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | HAL_DMA_ERROR | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-HW-10-006 的数值口径为 datasheet，在 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 复核；超差时按故障树核对 SAI1_SD_A 与 SAI_xSR。
+- 的数值口径为 datasheet，在 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪复核；超差时按故障树核对 SAI1_SD_A 与 SAI_xSR。
 
-## 知识点 5：排线连接器与整机装配背后的SAI_xCR2与I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类（R08-HW-10-006）
+## 知识点 5：排线连接器与整机装配背后的SAI_xCR2与I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类
 
-检查 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配：R08-HW-10-006，核对 SAI_xSR 使能位，受 I2S 48 kHz/24 bit/2 ch/94.1 dB 限制。围绕 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，R08-HW-10-006，用 SAI1_SD_A 解释 SAI1_IRQn，读回 SAI_xSR 确认。
+检查 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配：，核对 SAI_xSR 使能位，受 I2S 48 kHz/24 bit/2 ch/94.1 dB 限制。围绕 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，用 SAI1_SD_A 解释 SAI1_IRQn，读回 SAI_xSR 确认。
 
-- 平台事实（R08-HW-10-006）：STM32F4/F7/H7 的 SAI 支持 I2S/TDM/PCM，MCLK 可输出 256×FS；H7 的 SAI 支持多通道 TDM 与双缓冲 DMA。
-- 补充事实（R08-HW-10-006）：STM32 I2S 半双工模式需外接 Codec 才能同时录放，全双工可选用 SAI 或 I2S+独立通道；采样率误差由 PLLI2S/PLLSAI 分频决定。
-- 对象与接口（R08-HW-10-006）：《ST-Link 调试器：EMC与防护设计（进阶）》 须同时核对 SAI1_SD_A、SAI_xCR2 与 SAI_xSR 的读回条件。
-- 公式展开（R08-HW-10-006）：BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0099%=-80.1 dB；输出 0.03 W/32 Ω AB 类，效率按 0.60 估算，电源电流 10 mA，峰值 0.04 A。
+- 平台事实：STM32F4/F7/H7 的 SAI 支持 I2S/TDM/PCM，MCLK 可输出 256×FS；H7 的 SAI 支持多通道 TDM 与双缓冲 DMA。
+- 补充事实：STM32 I2S 半双工模式需外接 Codec 才能同时录放，全双工可选用 SAI 或 I2S+独立通道；采样率误差由 PLLI2S/PLLSAI 分频决定。
+- 对象与接口：《ST-Link 调试器：EMC与防护设计（进阶）》 须同时核对 SAI1_SD_A、SAI_xCR2 与 SAI_xSR 的读回条件。
+- 公式展开：BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0099%=-80.1 dB；输出 0.03 W/32 Ω AB 类，效率按 0.60 估算，电源电流 10 mA，峰值 0.04 A。
 
-- R08-HW-10-006 的公式口径按 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-10-006 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-10-006） | STM32Cube HAL/LL 与 STM32 系列 · 音频采集与回放 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | SAI_xCR1、SAI_xCR2、SAI_xSR、I2S_CFGR |
 | 接口调用 | HAL_SAI_Transmit_DMA、HAL_SAI_Receive_DMA、HAL_I2S_Transmit_DMA、HAL_I2S_Receive_DMA |
 | 引脚/通道 | SAI1_SCK、SAI1_FS、SAI1_SD_A、SAI1_MCLK |
 | 中断/事件 | SAI1_IRQn、I2S2_IRQn、DMA_IRQn |
 | 错误/边界 | HAL_SAI_ERROR_TIMEOUT、HAL_I2S_ERROR、HAL_DMA_ERROR |
-| 平台事实 | STM32F4/F7/H7 的 SAI 支持 I2S/TDM/PCM，MCLK 可输出 256×FS；H7 的 SAI 支持多通道 TDM 与双缓冲 DMA。；STM32 I2S 半双工模式需外接 Codec 才能同时录放，全双工可选用 SAI 或 I2S+独立通道；采样率误差由 PLLI2S/PLLSAI 分频决定。 |
+| 平台事实 | STM32F4/F7/H7 的 SAI 支持 I2S/TDM/PCM，MCLK 可输出 256×FS；H7 的 SAI 支持多通道 TDM 与双缓冲 DMA。；STM32 I2S 半双工模式需外接 Codec 才能同时录放，全双工可选用 SAI 或 I2S+独立通道；采样率误差由 PLLI2S/PLLSAI 分频决定。|
 | 关键数值 | 接口与格式 I2S 48 kHz/24 bit/2 声道，AB 类；时钟与码率 BCLK 2.304 MHz，码率 2304 kbps，帧 20.83 µs；音质与功放 SNR 94.1 dB，THD 0.0099%，输出 0.03 W/32 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 32 mA；具体资源以 《ST-Link 调试器：EMC与防护设计（进阶）》 数据手册为准 |
 
-- R08-HW-10-006 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-10-006） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 接口与格式 | I2S 48 kHz/24 bit/2 声道，AB 类 |
 | 时钟与码率 | BCLK 2.304 MHz，码率 2304 kbps，帧 20.83 µs |
@@ -195,45 +189,49 @@ echo "case=R08-HW-10-006 batch=HW-10 topic=audio pin=SAI1_SD_A irq=SAI1_IRQn too
 | 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 环境/验收 | 供电 5 V ±5%、峰值 32 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±2% |
 
-## 知识点 6：《ST-Link 调试器：EMC与防护设计（进阶）》在带宽、功耗与成本间的权衡（R08-HW-10-006）
+## 知识点 6：《ST-Link 调试器：EMC与防护设计（进阶）》在带宽、功耗与成本间的权衡
 
-在 R08-HW-10-006 中，《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，评估替代料与供货，按 I2S 48 kHz/24 bit/2 ch/94.1 dB 回归。围绕 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，R08-HW-10-006，比较 STM32Cube HAL/LL 能力，评估 HAL_DMA_ERROR 差异。
+在中，《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，评估替代料与供货，按 I2S 48 kHz/24 bit/2 ch/94.1 dB 回归。围绕 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，比较 STM32Cube HAL/LL 能力，评估 HAL_DMA_ERROR 差异。
 
-- R08-HW-10-006 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-10-006） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_SAI_Transmit_DMA + SAI1_SD_A | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 验证 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_SAI_Transmit_DMA + SAI1_SD_A | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪验证 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | SAI_xCR2、SAI1_IRQn 与 HAL_I2S_Receive_DMA 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-10-006 所引 Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 回归 HAL_SAI_Transmit_DMA 与 HAL_DMA_ERROR。
+- 所引 Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类回归 HAL_SAI_Transmit_DMA 与 HAL_DMA_ERROR。
 
-- 兼容提醒（R08-HW-10-006）：核对 SAI1_SD_A 复用、SAI_xCR2/SAI_xSR 位域与 SAI1_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 SAI1_SD_A 复用、SAI_xCR2/SAI_xSR 位域与 SAI1_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 7：《ST-Link 调试器：EMC与防护设计（进阶）》验收清单与归档（R08-HW-10-006）
+## 知识点 7：《ST-Link 调试器：EMC与防护设计（进阶）》验收清单与归档
 
-记录 R08-HW-10-006 显示 《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，归档 CSV 与寄存器转储，复测 I2S 48 kHz/24 bit/2 ch/94.1 dB。在 R08-HW-10-006 中，《ST-Link 调试器：EMC与防护设计（进阶）》 的 排线连接器与整机装配，移交 把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单 配置表，核对 2026-12-17 来源。
+记录显示 《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，归档 CSV 与寄存器转储，复测 I2S 48 kHz/24 bit/2 ch/94.1 dB。在中，《ST-Link 调试器：EMC与防护设计（进阶）》 的排线连接器与整机装配，移交把ST Link 调试器的EMC与防护设计落到可交付成果上，需要同时具备原理理解、实测数据和检查清单配置表，核对 2026-12-17 来源。
 
-- R08-HW-10-006 交付前逐项勾选：
-- [ ] 确认 《ST-Link 调试器：EMC与防护设计（进阶）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号 R08-HW-10-006 已归档。
-- [ ] 核对 R08-HW-10-006 的 SAI1_SD_A 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《ST-Link 调试器：EMC与防护设计（进阶）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 SAI1_SD_A 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 SAI_xCR2 与 SAI_xSR，确认 HAL_SAI_Transmit_DMA 调用成功且无 HAL_DMA_ERROR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-10-006 的 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类 与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099%。
-- [ ] 完成 散热 边界测试：5.0 V 拉偏、满载/断电与异常注入、HAL_I2S_ERROR 注入。
-- [ ] 保存 R08-HW-10-006 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 I2S 48 kHz/24 bit/2 ch、SNR 94.1 dB、THD 0.0099%、0.03 W/32 Ω AB 类与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 94.1 dB、THD 0.0099%。
+- [ ] 完成散热边界测试：5.0 V 拉偏、满载/断电与异常注入、HAL_I2S_ERROR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-10-006 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-10-006）：Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 《ST-Link 调试器：EMC与防护设计（进阶）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 《ST-Link 调试器：EMC与防护设计（进阶）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R08-HW-10-006）
+## 交叉链接
 
-> 以下链接把 R08-HW-10-006 中的 《ST-Link 调试器：EMC与防护设计（进阶）》 与 排线连接器与整机装配 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《ST-Link 调试器：EMC与防护设计（进阶）》 与排线连接器与整机装配放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [ESP-IDF I2S 驱动 MAX98357A 播放：I2S/PDM 录音与回放回路](/docs/software/r08-sw04-audio-driver-dsp/041-audio-01-04-sw-i2s-pdm-loopback)（软件编程 · SW-04）
-- [深化：l3 Arduino 阶段：错误排查与调试训练（排错）：学习目标与先修评估（干扰）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-008)（课程路线 · CR-01）
-- [深化：STM32F4 系列：外设资源与通道分配（对照）：时钟树与像素/音频时钟（低功耗）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-007)（芯片专栏 · CH-01）
-- 原页互链：[ST-Link 调试器：EMC与防护设计（进阶）](/docs/hardware/hw-10-deepen/004-shenhua-obj02-asp16)（同栏目基础页，R08 独立深化对应原页）
+- [l3 Arduino 阶段：错误排查与调试训练（排错）：学习目标与先修评估（干扰）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-008)（课程路线 · CR-01）
+- [STM32F4 系列：外设资源与通道分配（对照）：时钟树与像素/音频时钟（低功耗）](/docs/chips/r08-ch-01-deepen/r08-deepen-ch-01-007)（芯片专栏 · CH-01）
+- 原页互链：[ST-Link 调试器：EMC与防护设计（进阶）](/docs/hardware/hw-10-deepen/004-shenhua-obj02-asp16)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[r08-deepen-hw-10-005](./r08-deepen-hw-10-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r08-deepen-hw-10-007](./r08-deepen-hw-10-007.md)

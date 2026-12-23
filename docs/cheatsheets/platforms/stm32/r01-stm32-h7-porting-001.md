@@ -1,15 +1,13 @@
 ---
-title: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：GPIO 与引脚映射（STM32H743ZIT6 · R01-001）"
-description: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：GPIO 与引脚映射；适用 STM32H743ZIT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：GPIO 与引脚映射（STM32H743ZIT6）"
+description: "STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：GPIO 与引脚映射；适用 STM32H743ZIT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 / STM32H743ZIT6 / STM32CubeH7 v1.12.1 / HAL v1.12.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：GPIO 与引脚映射（STM32H743ZIT6 · R01-001）
+# STM32H7 移植/验证速查表：从 STM32F4 迁到 STM32H7：GPIO 与引脚映射（STM32H743ZIT6）
 
-> **适用型号/版本**：STM32H7（代表型号：STM32H743ZIT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H7（代表型号：STM32H743ZIT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **DMA、缓存与内存** — STM32F4 侧：STM32F4 内存/存储：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM）；STM32H7 侧：STM32H7 内存/存储：128 KB–2 MB Flash，512 KB–1 MB SRAM（多域）；从 STM32F4 迁到 STM32H7 时执行并验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
 5. **低功耗与唤醒**：源（STM32F4）STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍，按 SDK 低功耗模式配置；目标（STM32H7）STM32H7：1.62–3.6V；GPIO 多数 5V 容忍（FT），按 SDK 低功耗模式配置；迁移动作/验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
 6. **GPIO 上电默认态与输出驱动** — STM32F4 侧：STM32F4 上电默认：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；输出能力见数据手册；STM32H7 侧：STM32H7 上电默认：1.62–3.6V；GPIO 多数 5V 容忍（FT）；输出能力见数据手册；从 STM32F4 迁到 STM32H7 时执行并验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
-7. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（STM32H7）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+7. **GPIO 与外设 API**：源（STM32F4）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（STM32H7）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 8. **工具链构建** — STM32F4 侧：STM32F4：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；STM32H7 侧：STM32H7：`arm-none-eabi-gcc --version && arm-none-eabi-size --version`；从 STM32F4 迁到 STM32H7 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 9. **ADC/PWM/定时器精度**：源（STM32F4）STM32F4：1.8–3.6V；GPIO 多数 5V 容忍（FT），ADC 引脚非 5V 容忍；目标（STM32H7）STM32H7：1.62–3.6V；GPIO 多数 5V 容忍（FT）；迁移动作/验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
 10. **烧录与调试** — STM32F4 侧：STM32F4：`STM32CubeMX -q project.ioc`；STM32H7 侧：STM32H7：`STM32CubeMX -q project.ioc`；从 STM32F4 迁到 STM32H7 时执行并验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-h7-porting-005](./r01-stm32-h7-porting-005.md)
+
+---
+
+**上一篇**：[STM32H7 引脚映射速查表：PA14（STM32H723ZGT6）](./r01-stm32-h7-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H7 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（STM32](./r01-stm32-h7-porting-002.md)

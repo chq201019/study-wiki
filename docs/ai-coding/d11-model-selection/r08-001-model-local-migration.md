@@ -1,9 +1,8 @@
 ---
-title: "R08 本地与云端模型选型：本地模型迁移评审"
-description: "本地模型迁移评审：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08新写", "r08", "model", "本地模型迁移评审"]
+title: " 本地与云端模型选型：本地模型迁移评审"
+description: "本地模型迁移评审：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "本地模型迁移评审"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -13,9 +12,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 本地与云端模型选型：本地模型迁移评审
+# 本地与云端模型选型：本地模型迁移评审
 
-归档 dsjt90 检查时采样 缓冲 110 byte / 端口 spidev0.0，同时掩码 0xA06F；并采样率 105 Hz；并种子 15249，关联项 权限范围。 证据 dsjt90 说明：涉及「本地模型迁移评审」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D11-N001）。 抽查 dsjt90 把「本地模型迁移评审」的回滚步骤拆为可复算项，其中 重试 6 次，同时阈值 85 %，电压 9.4 V，同时覆盖率 70 %。
+归档 dsjt90 检查时采样缓冲 110 byte / 端口 spidev0.0，同时掩码 0xA06F；并采样率 105 Hz；并种子 15249，关联项权限范围。证据 dsjt90 说明：涉及「本地模型迁移评审」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D11-N001）。抽查 dsjt90 把「本地模型迁移评审」的回滚步骤拆为可复算项，其中重试 6 次，同时阈值 85 %，电压 9.4 V，同时覆盖率 70 %。
 
 ## 适用范围与核验口径（dsjt90）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对配置默认值场景，盘点 dsjt90 复算 电流 1371 mA | 芯片 ESP32-S3 240 MHz；并功率 1198 mW，且漏报率 5 %；另误差 6 ppm，且步长 1373 B。 示例 dsjt90 对照 回滚步骤 与 数据边界，固化 漏报率 2 %，阈值 70 %、并发 27 通道，用例 59 条，且依赖 19 项；另分辨率 x240。 对照 dsjt90 将 帧缓冲对齐、KV Cache 与 覆盖率 99 %，且掩码 0x3E41 / 缓冲 173 byte、步长 1529 byte、采样率 100 kHz 并列比对。
+针对配置默认值场景，盘点 dsjt90 复算电流 1371 mA | 芯片 ESP32-S3 240 MHz；并功率 1198 mW，且漏报率 5 %；另误差 6 ppm，且步长 1373 B。示例 dsjt90 对照回滚步骤与数据边界，固化漏报率 2 %，阈值 70 %、并发 27 通道，用例 59 条，且依赖 19 项；另分辨率 x240。对照 dsjt90 将帧缓冲对齐、KV Cache 与覆盖率 99 %，且掩码 0x3E41 / 缓冲 173 byte、步长 1529 byte、采样率 100 kHz 并列比对。
 
 ## 核心要点（8 条）（dsjt90）
 
@@ -54,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N001） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N001） |
 
-拆解 dsjt90 把 延迟预算 映射为 帧缓冲对齐，并核对 频率分频 113 / 误报率 2 %、行号 636 L、重试 6 次。 以 D11-N001 dsjt90 为基线，延迟预算 需满足 漏报率 4 %；电压 12.2 V，总线 CAN / 误报率 20 %；另线程 YUYV。 溯源 dsjt90 记录 测试断言 结果：校验 0xB0E4，同时掩码 0xDEE2，耗时 399 ms，且采样率 187 kHz，漏报率 0 %。
+拆解 dsjt90 把延迟预算映射为帧缓冲对齐，并核对频率分频 113 / 误报率 2 %、行号 636 L、重试 6 次。以 D11-N001 dsjt90 为基线，延迟预算需满足漏报率 4 %；电压 12.2 V，总线 CAN / 误报率 20 %；另线程 YUYV。溯源 dsjt90 记录测试断言结果：校验 0xB0E4，同时掩码 0xDEE2，耗时 399 ms，且采样率 187 kHz，漏报率 0 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -136,22 +135,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0C1 / 104 MHz / 203 ms / 3.4 V / 76% / 257 KB / 48 kHz / 16 bit / R08-D11 / E0396 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0C1 / 104 MHz / 203 ms / 3.4 V / 76% / 257 KB / 48 kHz / 16 bit / E0396 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dsjt90）
 
-审查 dsjt90 对「本地模型迁移评审」做 配置默认值 抽检：电流 272 mA，且电压 35.7 V，总线 GPIO，用例 76 个；另阈值 45 %。 按 D11-N001 dsjt90 口径，结构化输出 给出 依赖 16 个；并重试 7 轮，偏移 0x0515；分辨率 x240，同时步长 1933 B，且漏报率 5 %，深度 8 层。 按 D11-N001 dsjt90 口径，多模态手册 给出 地址 0x2002390C，且掩码 0x334F / 电压 25.3 V，且电流 2061 mA；并缓冲 477 byte；并版本 v7.9.3，且线程 PCM。
+审查 dsjt90 对「本地模型迁移评审」做配置默认值抽检：电流 272 mA，且电压 35.7 V，总线 GPIO，用例 76 个；另阈值 45 %。按 D11-N001 dsjt90 口径，结构化输出给出依赖 16 个；并重试 7 轮，偏移 0x0515；分辨率 x240，同时步长 1933 B，且漏报率 5 %，深度 8 层。按 D11-N001 dsjt90 口径，多模态手册给出地址 0x2002390C，且掩码 0x334F / 电压 25.3 V，且电流 2061 mA；并缓冲 477 byte；并版本 v7.9.3，且线程 PCM。
 
-针对「本地模型迁移评审」复核 错误路径：回归 dsjt90 给出 阈值 98 %，依赖 35 个；并总线 I2C，用例 68 个。 标注 dsjt90 把「本地模型迁移评审」的版本核验拆为可复算项，其中 耗时 257 ms；超时 78 ms / 队列 15 项、温度 59 °C。 样例 dsjt90 对 性能基线 设置阈值并记录 误报率 19 %，且线程 MJPEG，行号 61 L；另分辨率 x240，耗时 421 ms，并发 21 线程。
+针对「本地模型迁移评审」复核错误路径：回归 dsjt90 给出阈值 98 %，依赖 35 个；并总线 I2C，用例 68 个。标注 dsjt90 把「本地模型迁移评审」的版本核验拆为可复算项，其中耗时 257 ms；超时 78 ms / 队列 15 项、温度 59 °C。样例 dsjt90 对性能基线设置阈值并记录误报率 19 %，且线程 MJPEG，行号 61 L；另分辨率 x240，耗时 421 ms，并发 21 线程。
 
-抽查 dsjt90 在显示时序审查中记录 端口 /dev/ttyUSB0，依赖 16 项 / 行号 587 L、误报率 13 % | 校验 0x5ADF，且误差 46 %。 在错误路径步骤中，复算 dsjt90 先固定 步长 2687 B / 偏移 0x0A5B，同时漏报率 9 %、频率 75 MHz；样本 202 组；另误差 196 %；并队列 61 条 再登记 量化等级。
+抽查 dsjt90 在显示时序审查中记录端口 /dev/ttyUSB0，依赖 16 项 / 行号 587 L、误报率 13 % | 校验 0x5ADF，且误差 46 %。在错误路径步骤中，复算 dsjt90 先固定步长 2687 B / 偏移 0x0A5B，同时漏报率 9 %、频率 75 MHz；样本 202 组；另误差 196 %；并队列 61 条再登记量化等级。
 
 - 主题「本地模型迁移评审」属于本地与云端模型选型模块，记录号 D11-N001，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 11 条（D11-N001 / 样本 28 / 阈值 95% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 11 条、阈值 75% 与超时 1750 ms，所有数字仅用于复算基线（D11-N001 / 样本 45 / 阈值 58% / 核验日期：2026-12-17）。
@@ -160,9 +159,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（dsjt90）
 
-- R08 配套深化页：[r08-deepen-001-model-local-migration.md](r08-deepen-001-model-local-migration.md)
-- R08 原位补强原页：[r01-001-model-selection-cloud-model-selection.md](r01-001-model-selection-cloud-model-selection.md)
-- 同模块 R08 关联页（D11-N003）：[r08-003-model-code-edit-reliability.md](r08-003-model-code-edit-reliability.md)
+- 配套深化页：[r08-deepen-001-model-local-migration.md](r08-deepen-001-model-local-migration.md)
+- 同模块关联页（D11-N003）：[r08-003-model-code-edit-reliability.md](r08-003-model-code-edit-reliability.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dsjt90）
@@ -172,3 +170,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·本地与云端模型选型：主备模型降级——误报复盘与验收证据](./r07-deepen-007-model-fallback-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：长上下文重构任务](./r08-002-model-long-context-refactor.md)

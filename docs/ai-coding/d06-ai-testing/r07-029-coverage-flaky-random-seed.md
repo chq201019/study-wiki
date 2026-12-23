@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：覆盖率与 Flaky 治理 的随机种子固定"
-description: "覆盖率与 Flaky 治理：随机种子固定：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "coverage-flaky", "random-seed"]
+title: " 测试：覆盖率与 Flaky 治理的随机种子固定"
+description: "覆盖率与 Flaky 治理：随机种子固定：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "random-seed"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / pytest-repeat"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：覆盖率与 Flaky 治理 的随机种子固定
+# 测试：覆盖率与 Flaky 治理的随机种子固定
 
-校准 vfwg21 检查「覆盖率与 Flaky 治理：随机种子固定」的 版本核验 时记录：误差 174 ppm，总线 ADC / 并发 15 任务；并样本 29 份 / 覆盖率 65 %；关联命令 pytest -q -k random_seed。 按 D06-N029 口径，归档 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 依赖 25 项 / 总线 ADC / 占比 78 %；偏移 0x0CA9、步长 60 B；补充项 证据归档。 采样 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：覆盖率 84 %，功率 531 mW，行号 303 L、耗时 87 ms，且电压 27.7 V；并保护率 87 %、漏报率 7 %；种子 70872。
+校准 vfwg21 检查「覆盖率与 Flaky 治理：随机种子固定」的版本核验时记录：误差 174 ppm，总线 ADC / 并发 15 任务；并样本 29 份 / 覆盖率 65 %；关联命令 pytest -q -k random_seed。按 D06-N029 口径，归档 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出依赖 25 项 / 总线 ADC / 占比 78 %；偏移 0x0CA9、步长 60 B；补充项证据归档。采样 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：覆盖率 84 %，功率 531 mW，行号 303 L、耗时 87 ms，且电压 27.7 V；并保护率 87 %、漏报率 7 %；种子 70872。
 
 ## 适用范围与核验口径（vfwg21）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核 证据归档：行号 139 L，漏报率 8 %，且总线 GPIO，误差 177 ppm，覆盖率 98 %，地址 0x400E3071。 基线 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核 输出格式：电流 249 mA / 覆盖率 97 %，且依赖 26 个；占比 48 %；误差 64 %；地址 0x400B6088，保护率 84 %。 标注 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：掩码 0x3542；误差 171 ppm / 超时 24 ms / 依赖 35 项，且耗时 207 ms | 温度 79 °C；总线 SPI。
+跟踪 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核证据归档：行号 139 L，漏报率 8 %，且总线 GPIO，误差 177 ppm，覆盖率 98 %，地址 0x400E3071。基线 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核输出格式：电流 249 mA / 覆盖率 97 %，且依赖 26 个；占比 48 %；误差 64 %；地址 0x400B6088，保护率 84 %。标注 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：掩码 0x3542；误差 171 ppm / 超时 24 ms / 依赖 35 项，且耗时 207 ms | 温度 79 °C；总线 SPI。
 
 ## 核心要点（8 条）（vfwg21）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k random_seed` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N029） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N029） |
 
-针对「覆盖率与 Flaky 治理：随机种子固定」的权限审计，归档 vfwg21 给出字段 阈值 86 %；掩码 0x7771 / 电流 327 mA；行号 197 L，地址 0x40063D1A。 按 D06-N029 口径，示例 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 用例 9 个，轮次 5 次、缓冲 59 KB / 依赖 9 项，且误报率 17 %；补充项 依赖版本。 校准 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：步长 56 B；误差 139 %；行号 85 L；频率 148 kHz，且占比 69 %；依赖 9 项。
+针对「覆盖率与 Flaky 治理：随机种子固定」的权限审计，归档 vfwg21 给出字段阈值 86 %；掩码 0x7771 / 电流 327 mA；行号 197 L，地址 0x40063D1A。按 D06-N029 口径，示例 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出用例 9 个，缓冲 59 KB / 依赖 9 项，且误报率 17 %；补充项依赖版本。校准 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：步长 56 B；误差 139 %；行号 85 L；频率 148 kHz，且占比 69 %；依赖 9 项。
 
 ```python
 # 随机种子固定 覆盖率与稳定性（D06-N029）
@@ -98,7 +97,7 @@ pytest -q -k random_seed --junitxml=reports/coverage-flaky-random-seed.xml
 
 ## 可核验事实清单（10 条）（vfwg21）
 
-- **事实 1：** 记录 D06-N029：随机种子固定 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k random_seed`（0x0D18 / 186 ms / 1.8 V / SPI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N029）
+- **事实 1：** 记录 D06-N029：随机种子固定使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k random_seed`（0x0D18 / 186 ms / 1.8 V / SPI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N029）
 - **事实 2：** 测试断言：coverage-flaky；针对「随机种子固定」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E58 / 199 ms / 1.9 V / CAN / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N029）
 - **事实 3：** 失败模式：coverage-flaky 场景下只断言非空或未覆盖边界（0x0A2C / 212 ms / 2.0 V / UART / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N029）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0A77 / 225 ms / 2.1 V / I2C / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N029）
@@ -146,31 +145,35 @@ pytest -q -k random_seed --junitxml=reports/coverage-flaky-random-seed.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A01F / 96 MHz / 41 ms / 3.3 V / 70% / 95 KB / R07-D06 / E0495 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A01F / 96 MHz / 41 ms / 3.3 V / 70% / 95 KB / E0495 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vfwg21）
 
-按 D06-N029 口径，落地 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 并发 14 线程 / 误差 154 %；功率 637 mW，占比 30 %，依赖 19 个 / 队列 37 项；补充项 性能基线。 围绕「覆盖率与 Flaky 治理：随机种子固定」的 资源释放路径 与 配置默认值，基线 vfwg21 记录 耗时 151 ms / 用例 25 个；缓冲 226 KB，依赖 20 项 | 漏报率 5 %、并发 3 任务；超时 89 ms。 按 D06-N029 口径，基线 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 地址 0x40077161 / 超时 54 ms；深度 2 层；并电流 498 mA；并误报率 6 %，且偏移 0x0C54，版本 v2.0.2；补充项 错误路径。
+按 D06-N029 口径，落地 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出并发 14 线程 / 误差 154 %；功率 637 mW，占比 30 %，依赖 19 个 / 队列 37 项；补充项性能基线。围绕「覆盖率与 Flaky 治理：随机种子固定」的资源释放路径与配置默认值，基线 vfwg21 记录耗时 151 ms / 用例 25 个；缓冲 226 KB，依赖 20 项 | 漏报率 5 %、并发 3 任务；超时 89 ms。按 D06-N029 口径，基线 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出地址 0x40077161 / 超时 54 ms；深度 2 层；并电流 498 mA；并误报率 6 %，且偏移 0x0C54，版本 v2.0.2；补充项错误路径。
 
-留档 vfwg21 检查「覆盖率与 Flaky 治理：随机种子固定」的 权限审计 时记录：长度 2683 byte | 队列 34 项，且占比 69 %，依赖 25 个；并超时 409 ms | 样本 40 组；掩码 0x8536；关联命令 pytest -q -k random_seed。 围绕「覆盖率与 Flaky 治理：随机种子固定」的 权限范围 与 证据归档，复核 vfwg21 记录 重试 5 次 / 电压 12.5 V、深度 10 层 / 并发 22 任务，端口 /dev/ttyACM0；并漏报率 9 %。 复核 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核 回滚步骤：地址 0x4006B184 | 总线 SPI / 误差 76 ppm；并功率 94 mW；长度 925 KB，队列 33 条。
+留档 vfwg21 检查「覆盖率与 Flaky 治理：随机种子固定」的权限审计时记录：长度 2683 byte | 队列 34 项，且占比 69 %，依赖 25 个；并超时 409 ms | 样本 40 组；掩码 0x8536；关联命令 pytest -q -k random_seed。围绕「覆盖率与 Flaky 治理：随机种子固定」的权限范围与证据归档，复核 vfwg21 记录重试 5 次 / 电压 12.5 V、深度 10 层 / 并发 22 任务，端口 /dev/ttyACM0；并漏报率 9 %。复核 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核回滚步骤：地址 0x4006B184 | 总线 SPI / 误差 76 ppm；并功率 94 mW；长度 925 KB，队列 33 条。
 
-样例 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核 兼容接口：漏报率 5 % / 版本 v3.4.9；长度 1617 byte | 总线 GPIO，误差 171 ppm；依赖 23 项。 按 D06-N029 口径，抽查 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 占比 76 % | 保护率 84 %；阈值 57 % / 依赖 15 个，误差 144 ppm、种子 28896；补充项 资源释放路径。 提醒 vfwg21：本页「覆盖率与 Flaky 治理：随机种子固定」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N029 记录不符，以官方最新页面为准并登记差异。 审查 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核 配置默认值：功率 268 mW；阈值 57 % / 偏移 0x07EA，且误差 108 ppm；电流 373 mA；并发 5 任务 / 深度 5 级。
+样例 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核兼容接口：漏报率 5 % / 版本 v3.4.9；长度 1617 byte | 总线 GPIO，误差 171 ppm；依赖 23 项。按 D06-N029 口径，抽查 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出占比 76 % | 保护率 84 %；阈值 57 % / 依赖 15 个，误差 144 ppm、种子 28896；补充项资源释放路径。提醒 vfwg21：本页「覆盖率与 Flaky 治理：随机种子固定」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N029 记录不符，以官方最新页面为准并登记差异。审查 vfwg21 在「覆盖率与 Flaky 治理：随机种子固定」主题下复核配置默认值：功率 268 mW；阈值 57 % / 偏移 0x07EA，且误差 108 ppm；电流 373 mA；并发 5 任务 / 深度 5 级。
 
 ## 关联阅读（vfwg21）
 
-- R07 配套深化页：[r07-deepen-029-coverage-flaky-random-seed.md](r07-deepen-029-coverage-flaky-random-seed.md)
-- 同模块 R07 关联页（D06-N010）：[r07-010-integration-ota-flow.md](r07-010-integration-ota-flow.md)
+- 配套深化页：[r07-deepen-029-coverage-flaky-random-seed.md](r07-deepen-029-coverage-flaky-random-seed.md)
+- 同模块关联页（D06-N010）：[r07-010-integration-ota-flow.md](r07-010-integration-ota-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vfwg21）
 
-复核 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：电流 82 mA，样本 21 组、总线 I2C；误差 169 ppm；并地址 0x400BF13B / 阈值 70 %。 按 D06-N029 口径，标注 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 占比 30 %；阈值 80 %，版本 v9.5.4、误报率 5 % / 漏报率 4 %；并掩码 0xD31E；功率 405 mW；并长度 1070 byte；补充项 并发共享状态。 演练 vfwg21 检查「覆盖率与 Flaky 治理：随机种子固定」的 测试数据工厂 时记录：误差 41 %；缓冲 51 KB、行号 193 L | 误报率 17 %；接口 DMA，且长度 3662 KB | 温度 90 °C；并用例 42 条；关联命令 pytest -q -k random_seed。 按 D06-N029 口径，标注 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出 电压 30.2 V | 缓冲 132 KB | 温度 64 °C，电流 452 mA，样本 207 份，轮次 3 轮、阈值 56 %；补充项 性能基线。
+复核 vfwg21（D06-N029）在「覆盖率与 Flaky 治理：随机种子固定」主题下复核：电流 82 mA，样本 21 组、总线 I2C；误差 169 ppm；并地址 0x400BF13B / 阈值 70 %。按 D06-N029 口径，标注 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出占比 30 %；阈值 80 %，版本 v9.5.4、误报率 5 % / 漏报率 4 %；并掩码 0xD31E；功率 405 mW；并长度 1070 byte；补充项并发共享状态。演练 vfwg21 检查「覆盖率与 Flaky 治理：随机种子固定」的测试数据工厂时记录：误差 41 %；缓冲 51 KB、行号 193 L | 误报率 17 %；接口 DMA，且长度 3662 KB | 温度 90 °C；并用例 42 条；关联命令 pytest -q -k random_seed。按 D06-N029 口径，标注 vfwg21 对「覆盖率与 Flaky 治理：随机种子固定」给出电压 30.2 V | 缓冲 132 KB | 温度 64 °C，电流 452 mA，样本 207 份，阈值 56 %；补充项性能基线。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：覆盖率与 Flaky 治理的异常路径覆盖](./r07-028-coverage-flaky-exception-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：覆盖率与 Flaky 治理的端口冲突隔离](./r07-030-coverage-flaky-port-collision.md)

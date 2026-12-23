@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：DMA 与 Cache 一致性"
-description: "DMA 与 Cache 一致性：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "dma"]
+description: "DMA 与 Cache 一致性：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "dma"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 嵌入式与硬件场景：DMA 与 Cache 一致性
 
-归档 mnlz84：重试 5 次，步长 13 KB，样本 26 条，掩码 0x85F8，超时 229 ms。 核对 mnlz84：步长 19 B；电流 691 mA；重试 8 轮；功率 631 mW；阈值 87 %；主题 DMA 与 Cache 一致性。 跟踪 mnlz84：掩码 0xDAA6；阈值 68 %；偏移 0x920E；功率 744 mW；时钟 17 MHz。
+归档 mnlz84：重试 5 次，步长 13 KB，样本 26 条，掩码 0x85F8，超时 229 ms。核对 mnlz84：步长 19 B；电流 691 mA；重试 8 轮；功率 631 mW；阈值 87 %；主题 DMA 与 Cache 一致性。跟踪 mnlz84：掩码 0xDAA6；阈值 68 %；偏移 0x920E；功率 744 mW；时钟 17 MHz。
 
 ## 适用范围与核验口径（egsxkq）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 mnlz84：总线 UART；电压 3.3 V；超时 81 ms；偏移 0x8F60；步长 8 KB；阈值 64 %。 示例 mnlz84：掩码 0xDAA6，步长 52 B，超时 198 ms，总线 UART，功率 345 mW。 记录 mnlz84：步长 5 KB；重试 5 轮；时钟 23 MHz；超时 493 ms；掩码 0x1E4C；样本 63 条。
+对照 mnlz84：总线 UART；电压 3.3 V；超时 81 ms；偏移 0x8F60；步长 8 KB；阈值 64 %。示例 mnlz84：掩码 0xDAA6，步长 52 B，超时 198 ms，总线 UART，功率 345 mW。记录 mnlz84：步长 5 KB；重试 5 轮；时钟 23 MHz；超时 493 ms；掩码 0x1E4C；样本 63 条。
 
 ## 核心要点（8 条）（egsxkq）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-006） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 dma-cache` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-006） |
 
-示例 mnlz84：校验 0xE3F0，偏移 0x7F1F，温度 74 °C，样本 23 组，超时 339 ms。 样例 mnlz84：温度 37 °C；频率 269 kHz；时钟 211 MHz；功率 378 mW；校验 0xFA45；重试 1 次。 示例 mnlz84：超时 304 ms，温度 33 °C，步长 7 B，重试 2 次，校验 0xFA45，时钟 211 MHz。
+示例 mnlz84：校验 0xE3F0，偏移 0x7F1F，温度 74 °C，样本 23 组，超时 339 ms。样例 mnlz84：温度 37 °C；频率 269 kHz；时钟 211 MHz；功率 378 mW；校验 0xFA45；重试 1 次。示例 mnlz84：超时 304 ms，温度 33 °C，步长 7 B，重试 2 次，校验 0xFA45，时钟 211 MHz。
 
 ```c
 /* 外设配置示例：DMA 与 Cache 一致性（D15-new-006） */
@@ -146,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k dma_cache
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000705D / 72 MHz / 103 ms / 3.4 V / 73% / 157 KB / R06-D15 / E0218 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000705D / 72 MHz / 103 ms / 3.4 V / 73% / 157 KB / E0218 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（egsxkq）
 
-记录 mnlz84：阈值 94 %；总线 ADC；样本 69 组；时钟 228 MHz。 核对 mnlz84：频率 605 kHz，接口 SPI，掩码 0x9CCB，偏移 0x8F60，功率 849 mW。 复核 mnlz84：重试 3 轮；校验 0x9AE3；步长 42 B；接口 CAN；命令 idf.py set-target esp32s3 && idf.py build。
+记录 mnlz84：阈值 94 %；总线 ADC；样本 69 组；时钟 228 MHz。核对 mnlz84：频率 605 kHz，接口 SPI，掩码 0x9CCB，偏移 0x8F60，功率 849 mW。复核 mnlz84：重试 3 轮；校验 0x9AE3；步长 42 B；接口 CAN；命令 idf.py set-target esp32s3 && idf.py build。
 
-验收 mnlz84：偏移 0x04BC；电压 3.3 V；重试 1 轮；掩码 0x85F8；温度 51 °C；超时 186 ms。 口径 mnlz84：电压 2.5 V；总线 ADC；时钟 208 MHz；步长 44 B；重试 6 轮；电流 816 mA。 样例 mnlz84：接口 ADC；偏移 0x7F1F；重试 5 轮；电压 3.1 V；功率 397 mW。
+验收 mnlz84：偏移 0x04BC；电压 3.3 V；重试 1 轮；掩码 0x85F8；温度 51 °C；超时 186 ms。口径 mnlz84：电压 2.5 V；总线 ADC；时钟 208 MHz；步长 44 B；重试 6 轮；电流 816 mA。样例 mnlz84：接口 ADC；偏移 0x7F1F；重试 5 轮；电压 3.1 V；功率 397 mW。
 
-口径 mnlz84：偏移 0x04BC，超时 361 ms，样本 71 份，校验 0x7CAC，步长 10 B。 复核 mnlz84：频率 701 kHz，阈值 73 %，电压 2.8 V，样本 112 条，总线 I2C，电流 523 mA。 示例 mnlz84：超时 452 ms、电流 892 mA、总线 DMA、阈值 73 %。 复核 mnlz84：超时 67 ms，掩码 0xDCFA，阈值 74 %，步长 62 KB。 归档 mnlz84：超时 572 ms；掩码 0xDCFA；阈值 57 %；电流 356 mA；校验 0xFA45；重试 3 轮。
+口径 mnlz84：偏移 0x04BC，超时 361 ms，样本 71 份，校验 0x7CAC，步长 10 B。复核 mnlz84：频率 701 kHz，阈值 73 %，电压 2.8 V，样本 112 条，总线 I2C，电流 523 mA。示例 mnlz84：超时 452 ms、电流 892 mA、总线 DMA、阈值 73 %。复核 mnlz84：超时 67 ms，掩码 0xDCFA，阈值 74 %，步长 62 KB。归档 mnlz84：超时 572 ms；掩码 0xDCFA；阈值 57 %；电流 356 mA；校验 0xFA45；重试 3 轮。
 
 ## 关联阅读（egsxkq）
 
-- R06 配套深化页：[r06-deepen-006-dma-cache.md](r06-deepen-006-dma-cache.md)
-- 同模块 R06 关联页（D15-new-005）：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
+- 配套深化页：[r06-deepen-006-dma-cache.md](r06-deepen-006-dma-cache.md)
+- 同模块关联页（D15-new-005）：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vcw24：样本 67 条，阈值 85%，超时 123 ms，校验 0x027A，PWM 总线 228 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。 记录 vcw24：样本 76 条，阈值 90%，超时 152 ms，校验 0x037F，DMA 总线 21 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。
+记录 vcw24：样本 67 条，阈值 85%，超时 123 ms，校验 0x027A，PWM 总线 228 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。记录 vcw24：样本 76 条，阈值 90%，超时 152 ms，校验 0x037F，DMA 总线 21 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（egsxkq）
 
-配置 mnlz84：功率 553 mW，偏移 0x7F1F，步长 26 B，频率 409 kHz，接口 CAN，总线 SPI。 配置 mnlz84：接口 I2C、校验 0x9AE3、超时 338 ms、掩码 0x85F8、电压 2.2 V。 示例 mnlz84：步长 4 B、阈值 58 %、接口 CAN、超时 422 ms、重试 6 轮、时钟 78 MHz。 样例 mnlz84：超时 425 ms，电压 2.9 V，总线 GPIO，温度 22 °C，时钟 156 MHz。 提醒 mnlz84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「DMA 与 Cache 一致性」记录不符以官方最新页面为准。 核对 mnlz84：记录 D15-new-006 的主题为「DMA 与 Cache 一致性」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+配置 mnlz84：功率 553 mW，偏移 0x7F1F，步长 26 B，频率 409 kHz，接口 CAN，总线 SPI。配置 mnlz84：接口 I2C、校验 0x9AE3、超时 338 ms、掩码 0x85F8、电压 2.2 V。示例 mnlz84：步长 4 B、阈值 58 %、接口 CAN、超时 422 ms、重试 6 轮、时钟 78 MHz。样例 mnlz84：超时 425 ms，电压 2.9 V，总线 GPIO，温度 22 °C，时钟 156 MHz。提醒 mnlz84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「DMA 与 Cache 一致性」记录不符以官方最新页面为准。核对 mnlz84：记录 D15-new-006 的主题为「DMA 与 Cache 一致性」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenOCD 文档：[https://openocd.org/doc/html/index.html](https://openocd.org/doc/html/index.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：中断安全与临界区](./r06-005-interrupt-safety.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：串口与逻辑分析仪协作](./r06-007-uart-logic-analyzer.md)

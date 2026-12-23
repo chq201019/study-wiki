@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜STM32F4 ↔ nRF52 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF52 · R02-007）"
-description: "STM32F4 ↔ nRF52 错误码速查表：看门狗复位循环；适用 STM32F4 ↔ nRF52 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜STM32F4 ↔ nRF52 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF52）"
+description: "STM32F4 ↔ nRF52 错误码速查表：看门狗复位循环；适用 STM32F4 ↔ nRF52 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-toolchain"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ nRF52 / STM32F4 ↔ nRF52 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台工具链命令｜STM32F4 ↔ nRF52 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF52 · R02-007）
+# 跨平台工具链命令｜STM32F4 ↔ nRF52 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF52）
 
-> **适用型号/版本**：STM32F4 ↔ nRF52（代表：STM32F4 ↔ nRF52）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：STM32F4 ↔ nRF52（代表：STM32F4 ↔ nRF52）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **看门狗复位循环｜低功耗/看门狗/复位错误边界**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；nRF52：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；CONSTLAT/DCDC 设定；低频时钟可切 LFXO/LFRC 或合成时钟；唤醒失败复核唤醒源设定与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **看门狗复位循环 / 防复发查验清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 的构建产物与日志用于比对。
 10. **与其他错误区分 · 看门狗复位循环**：切勿把「看门狗复位循环」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归（看门狗复位循环）**：本篇为跨平台对照，涉及 STM32F4 与 nRF52 两侧； SDK/芯片升级后重新测试 NRF_ERROR_NOT_SUPPORTED（型号不支持该外设） 是否仍存在、nrfutil device list 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归（看门狗复位循环）**：本篇为跨平台对照，涉及 STM32F4 与 nRF52 两侧；SDK/芯片升级后重新测试 NRF_ERROR_NOT_SUPPORTED（型号不支持该外设） 是否仍存在、nrfutil device list 工具参数是否变化，并对比修改前后寄存器读值。
 12. **看门狗复位循环｜来源与核验边界**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） | 看门狗复位循环 相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；SAADC_IRQn | 先复核时钟/复位；参考 nrfjprog --ids |
-| NRF_ERROR_NOT_SUPPORTED（型号不支持该外设） | 看门狗复位循环 相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；PPI 无独立中断（事件经任务联动） | 回读状态寄存器；参考 nrfjprog --eraseall |
-| APP_ERROR_CHECK 触发断言/死循环 | 看门狗复位循环 相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；SWI0_EGU0_IRQn | 查验引脚复用；参考 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset |
-| HardFault_Handler（栈溢出/未初始化时钟访问） | 看门狗复位循环 相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；POWER_CLOCK_IRQn | 清标志后重测；参考 nrfutil device list |
-| GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） | 看门狗复位循环 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI0 | 对照勘误表；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
+| NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） | 看门狗复位循环相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；SAADC_IRQn | 先复核时钟/复位；参考 nrfjprog --ids |
+| NRF_ERROR_NOT_SUPPORTED（型号不支持该外设） | 看门狗复位循环相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；PPI 无独立中断（事件经任务联动） | 回读状态寄存器；参考 nrfjprog --eraseall |
+| APP_ERROR_CHECK 触发断言/死循环 | 看门狗复位循环相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；SWI0_EGU0_IRQn | 查验引脚复用；参考 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset |
+| HardFault_Handler（栈溢出/未初始化时钟访问） | 看门狗复位循环相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；POWER_CLOCK_IRQn | 清标志后重测；参考 nrfutil device list |
+| GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） | 看门狗复位循环相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI0 | 对照勘误表；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF52 · R02-007
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF52 · 
  * 主题: 看门狗复位循环 | 焦点: HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### nRF52 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · STM32F4 ↔ nRF52 · R02-007
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · STM32F4 ↔ nRF52 · 
  * 主题: 看门狗复位循环 | 焦点: HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -97,35 +95,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F4 ↔ nRF52 的「看门狗复位循环」，先在实板或仿真中测试 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化），再对照 Flash latency 与主频不匹配导致取指 HardFault 与下方表格完成设置复核。 本篇为跨平台对照，涉及 STM32F4 与 nRF52 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F4 ↔ nRF52 的「看门狗复位循环」，先在实板或仿真中测试 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化），再对照 Flash latency 与主频不匹配导致取指 HardFault 与下方表格完成设置复核。本篇为跨平台对照，涉及 STM32F4 与 nRF52 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输）。
 - NRF_ERROR_NOT_SUPPORTED（型号不支持该外设）。
 - APP_ERROR_CHECK 触发断言/死循环。
-- 复现边界：R02-007 的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 STM32F4 与 nRF52 两侧；迁移前先复核本表「看门狗复位循环」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ nRF52）：围绕「看门狗复位循环」在 HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） 上搭建最小复验，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并比对 `Linux /dev/gpiochipN + libgpiod/pinctrl/DT` 的读回值。
-- 任务 B：以 Flash latency 与主频不匹配导致取指 HardFault 作交叉查验，对照 `TIM1_CR1` 与 `EXTI1` 查验周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 Flash latency 与主频不匹配导致取指 HardFault 作交叉查验，对照 `TIM1_CR1` 与 `EXTI1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ nRF52｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ nRF52｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | STM32F4 ↔ nRF52 | STM32F4 ↔ nRF52
+#  复核命令单 | STM32F4 ↔ nRF52 | STM32F4 ↔ nRF52
 # 主题: 看门狗复位循环 | 焦点: HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）
 STM32CubeMX -q project.ioc
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-toolchain-error-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-toolchain-error-001.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜STM32F4 ↔ RP2350 错误码速查表：低功耗无法唤醒/电流偏高（ST](./r02-cross-toolchain-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜ESP32-S3 ↔ 树莓派 3/4/5/Zero 外设/寄存器速查表：跨平台](./r02-cross-toolchain-periph-001.md)

@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: ESP32-S3 SDMMC 与 SPI SD的存储写入/擦除功耗与热：面向 HW-04 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-HW-04-070）。
-round: R07
+description: ESP32-S3 SDMMC 与 SPI SD的存储写入/擦除功耗与热：面向 HW-04 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
 - Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - hardware
 - hw-04
 - 存储文件系统OTA
@@ -28,20 +25,20 @@ verified_at: '2026-12-17'
 
 # ESP32-S3 SDMMC 与 SPI SD：存储写入/擦除功耗与热（对照）
 
-> 一句话结论：先固定 ESP32-S3 SDMMC 与 SPI SD 的供电、时钟与接口，再谈 存储写入/擦除功耗与热；R07-HW-04-070 给出配置、测量与回归步骤。
+> 一句话结论：先固定 ESP32-S3 SDMMC 与 SPI SD 的供电、时钟与接口，再谈存储写入/擦除功耗与热；给出配置、测量与回归步骤。
 
-R07-HW-04-070 索引：storage-write-power-thermal；存储写入/擦除功耗与热；对照；ESP32-S3 SDMMC 与 SPI SD；SPI_MEM_CTRL_REG；OTA_DATA_SECTOR；esp_vfs_fat_sdmmc_mount；esp_flash_read；GPIO38/SD_CLK；SDIO_IRQn；ESP_ERR_FLASH_OP_TIMEOUT；762606e7ec15；校验 fedbf014aeefaa37b95a6e8c；指纹 375dee3789f0ec5cc199b9c8。 0xfedbf014aeefaa37b95a6e8c 0x375dee3789f0ec5cc199b9c8 0x762606e7ec15 0xfedbf014aeef762606。
+ 索引：storage-write-power-thermal；存储写入/擦除功耗与热；对照；ESP32-S3 SDMMC 与 SPI SD；SPI_MEM_CTRL_REG；OTA_DATA_SECTOR；esp_vfs_fat_sdmmc_mount；esp_flash_read；GPIO38/SD_CLK；SDIO_IRQn；ESP_ERR_FLASH_OP_TIMEOUT；762606e7ec15；校验 fedbf014aeefaa37b95a6e8c；指纹 375dee3789f0ec5cc199b9c8。0xfedbf014aeefaa37b95a6e8c 0x375dee3789f0ec5cc199b9c8 0x762606e7ec15 0xfedbf014aeef762606。
 
-## 知识点 1：ESP32-S3 SDMMC 与 SPI SD：对照场景下的存储写入/擦除功耗与热结论（R07-HW-04-070）
+## 知识点 1：ESP32-S3 SDMMC 与 SPI SD：对照场景下的存储写入/擦除功耗与热结论
 
-R07-HW-04-070 处理 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 时，以 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 作为验收边界，未满足边界时不得进入下一阶段。R07-HW-04-070 处理 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 时，先核对 SDMMC 4-bit 接 GPIO38–40/GPIO14–15，40 MHz，DMA 通道 0/1，PSRAM 与 SD 共存需管脚与 DMA 分配，SPI 模式 20 MHz，记录对象、固件版本与测试温度。
+ 处理 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热时，以 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 作为验收边界，未满足边界时不得进入下一阶段。处理 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热时，先核对 SDMMC 4-bit 接 GPIO38–40/GPIO14–15，40 MHz，DMA 通道 0/1，PSRAM 与 SD 共存需管脚与 DMA 分配，SPI 模式 20 MHz，记录对象、固件版本与测试温度。
 
-- 记录号：R07-HW-04-070；对象：ESP32-S3 SDMMC 与 SPI SD（HW-04 / SD/eMMC 卡与块存储）。
+- 记录号：；对象：ESP32-S3 SDMMC 与 SPI SD（HW-04 / SD/eMMC 卡与块存储）。
 - 关键约束：SDMMC 4-bit 接 GPIO38–40/GPIO14–15，40 MHz，DMA 通道 0/1，PSRAM 与 SD 共存需管脚与 DMA 分配，SPI 模式 20 MHz。
 - 目标模式：对照；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO38/SD_CLK 波形、SPI_MEM_CTRL_REG 读回与 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 同时成立（R07-HW-04-070）。
+- 核心判据：GPIO38/SD_CLK 波形、SPI_MEM_CTRL_REG 读回与 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 同时成立。
 
-- R07-HW-04-070 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -51,83 +48,83 @@ R07-HW-04-070 处理 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与�
 | F4 引脚/通道 | GPIO38/SD_CLK；中断/事件 SDIO_IRQn |
 | F5 异常与边界 | ESP_ERR_FLASH_OP_TIMEOUT；ESP_ERR_OTA_VALIDATE_FAILED |
 | F6 公式/判据 | 4-bit@40 MHz 理论=20.0 MB/s，实测 14.4 MB/s 效率 72%；512 B 块读 35.56 µs；容量 64 GB |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R07-HW-04-070 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；ST；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：机制拆解：存储写入/擦除功耗与热如何作用于ESP32-S3 SDMMC 与 SPI SD（R07-HW-04-070）
+## 知识点 2：机制拆解：存储写入/擦除功耗与热如何作用于ESP32-S3 SDMMC 与 SPI SD
 
-ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 在 R07-HW-04-070 里，把 SDMMC 4-bit 接 GPIO38–40/GPIO14–15，40 MHz，DMA 通道 0/1，PSRAM 与 SD 共存需管脚与 DMA 分配，SPI 模式 20 MHz 映射到块设备接口，并保留 1.8 V 与 25±2°C 条件。就 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 而言，R07-HW-04-070，从 SPI_MEM_CTRL_REG 与 OTA_DATA_SECTOR 的状态位入手，这样能解释 ESP_ERR_FLASH_OP_TIMEOUT 的出现条件。
+ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热在里，把 SDMMC 4-bit 接 GPIO38–40/GPIO14–15，40 MHz，DMA 通道 0/1，PSRAM 与 SD 共存需管脚与 DMA 分配，SPI 模式 20 MHz 映射到块设备接口，并保留 1.8 V 与 25±2°C 条件。就 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热而言，从 SPI_MEM_CTRL_REG 与 OTA_DATA_SECTOR 的状态位入手，这样能解释 ESP_ERR_FLASH_OP_TIMEOUT 的出现条件。
 
-- 平台事实（R07-HW-04-070）：ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。
-- 对象与接口（R07-HW-04-070）：ESP32-S3 SDMMC 与 SPI SD 须同时核对 GPIO38/SD_CLK、SPI_MEM_CTRL_REG 与 OTA_DATA_SECTOR 的读回条件。
-- 公式展开（R07-HW-04-070）：4-bit@40 MHz 理论=20.0 MB/s，实测 14.4 MB/s 效率 72%；512 B 块读 35.56 µs；容量 64 GB。
+- 平台事实：ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。
+- 对象与接口：ESP32-S3 SDMMC 与 SPI SD 须同时核对 GPIO38/SD_CLK、SPI_MEM_CTRL_REG 与 OTA_DATA_SECTOR 的读回条件。
+- 公式展开：4-bit@40 MHz 理论=20.0 MB/s，实测 14.4 MB/s 效率 72%；512 B 块读 35.56 µs；容量 64 GB。
 
-- R07-HW-04-070 的公式口径按 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-04-070 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-04-070） | ESP-IDF v5.5 与 ESP32 系列 · SD/eMMC 卡与块存储 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 · SD/eMMC 卡与块存储 |
 | --- | --- |
 | 寄存器/配置 | SPI_MEM_CTRL_REG、PARTITION_TABLE_OFFSET、NVS_FLASH_ERASE_REG、OTA_DATA_SECTOR |
 | 接口调用 | esp_flash_read、esp_ota_begin、nvs_set_str、esp_vfs_fat_sdmmc_mount |
 | 引脚/通道 | GPIO6/SPICS0、GPIO38/SD_CLK、GPIO0/BOOT |
 | 中断/事件 | SPI_FLASH_CACHE_IRQ、SDIO_IRQn、RTC_IRQn |
 | 错误/边界 | ESP_ERR_FLASH_OP_TIMEOUT、ESP_ERR_OTA_VALIDATE_FAILED、ESP_ERR_NVS_NOT_ENOUGH_SPACE |
-| 平台事实 | ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。；ESP-IDF 5.5 esp_ota_write 分块写入，esp_ota_end 校验镜像，未调用确认接口时 3 次复位回滚旧分区。 |
-| 关键数值 | 容量与总线 64 GB，4-bit，40 MHz；带宽与块 顺序读 14.4 MB/s（理论 20.0 MB/s），块 512 B；初始化与检测 CMD0/CMD8/ACMD41 400 kHz 起始，卡检测消抖 20 ms |
+| 平台事实 | ESP32-S3 内置 8 MB QIO Flash，分区表默认偏移 0x8000，ota_0/ota_1 各 1.5 MB，NVS 24 KB，SPI Flash 扇区 4 KB。；ESP-IDF 5.5 esp_ota_write 分块写入，esp_ota_end 校验镜像，未调用确认接口时 3 次复位回滚旧分区。|
+| 关键数值 | 容量与总线 64 GB，4-bit，40 MHz；带宽与块顺序读 14.4 MB/s（理论 20.0 MB/s），块 512 B；初始化与检测 CMD0/CMD8/ACMD41 400 kHz 起始，卡检测消抖 20 ms |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 ESP32-S3 SDMMC 与 SPI SD 数据手册为准 |
 
-- R07-HW-04-070 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-04-070） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与总线 | 64 GB，4-bit，40 MHz |
 | 带宽与块 | 顺序读 14.4 MB/s（理论 20.0 MB/s），块 512 B |
 | 初始化与检测 | CMD0/CMD8/ACMD41 400 kHz 起始，卡检测消抖 20 ms |
 | 环境/验收 | 供电 1.8 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±1% |
 
-## 知识点 3：存储写入/擦除功耗与热选型：ESP32-S3 SDMMC 与 SPI SD的替代与边界（R07-HW-04-070）
+## 知识点 3：存储写入/擦除功耗与热选型：ESP32-S3 SDMMC 与 SPI SD的替代与边界
 
-在 R07-HW-04-070 中，ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热，评估 对照 场景下的供电与掉电裕量，确保引脚与电平兼容后再切换。跨平台移植检查（R07-HW-04-070）：确认两端块大小、擦除粒度、写保护与启动模式一致后再切换业务。
+在中，ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热，评估对照场景下的供电与掉电裕量，确保引脚与电平兼容后再切换。跨平台移植检查：确认两端块大小、擦除粒度、写保护与启动模式一致后再切换业务。
 
-- R07-HW-04-070 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-04-070） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_vfs_fat_sdmmc_mount + GPIO38/SD_CLK | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 验证 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_vfs_fat_sdmmc_mount + GPIO38/SD_CLK | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪验证 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | SPI_MEM_CTRL_REG、SDIO_IRQn 与 esp_flash_read 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-04-070 所引 SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 回归 esp_vfs_fat_sdmmc_mount 与 ESP_ERR_FLASH_OP_TIMEOUT。
+- 所引 SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 回归 esp_vfs_fat_sdmmc_mount 与 ESP_ERR_FLASH_OP_TIMEOUT。
 
-- 兼容提醒（R07-HW-04-070）：核对 GPIO38/SD_CLK 复用、SPI_MEM_CTRL_REG/OTA_DATA_SECTOR 位域与 SDIO_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO38/SD_CLK 复用、SPI_MEM_CTRL_REG/OTA_DATA_SECTOR 位域与 SDIO_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 4：ESP32-S3 SDMMC 与 SPI SD的对照实现与代码（R07-HW-04-070）
+## 知识点 4：ESP32-S3 SDMMC 与 SPI SD的对照实现与代码
 
-在 R07-HW-04-070 的 对照 版本里，参数按 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 写入，并通过串口或 RTT 输出实际地址与状态字。R07-HW-04-070 针对 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热，把块大小 512 B 与页 256 B 对齐，将结果写入验收记录与归档。
+在的对照版本里，参数按 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 写入，并通过串口或 RTT 输出实际地址与状态字。针对 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热，把块大小 512 B 与页 256 B 对齐，将结果写入验收记录与归档。
 
-- 可复现步骤（R07-HW-04-070）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R07-HW-04-070 的 HW-04 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 HW-04 基线与 2026-12-17 资料版本。
 2. 核对 GPIO38/SD_CLK 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 SPI_MEM_CTRL_REG、OTA_DATA_SECTOR，调用 esp_vfs_fat_sdmmc_mount 并立即读回。
-4. 以 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 条件触发读写/挂载/升级测试，保存 GPIO38/SD_CLK 波形或日志与 esp_flash_read 输出，按 R07-HW-04-070 记录 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B。
-5. 注入 ESP_ERR_FLASH_OP_TIMEOUT 对应异常，确认 SDIO_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-HW-04-070）。
+4. 以 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 条件触发读写/挂载/升级测试，保存 GPIO38/SD_CLK 波形或日志与 esp_flash_read 输出，按记录 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B。
+5. 注入 ESP_ERR_FLASH_OP_TIMEOUT 对应异常，确认 SDIO_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-04-070，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-04-070 | ESP32-S3 SDMMC 与 SPI SD | 存储写入/擦除功耗与热 | 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B */
+/*  | ESP32-S3 SDMMC 与 SPI SD | 存储写入/擦除功耗与热 | 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列；工具链：ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     67108864
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     67108864
+#define PAGE_B     512
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -147,8 +144,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* ESP_ERR_FLASH_OP_TIMEOUT / ESP_ERR_OTA_VALIDATE_FAILED */
     }
@@ -156,29 +153,29 @@ int r07_storage_selftest(void) {
     /* 条件：64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B；页 512 B、块 512 B、容量 67108864 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=esp topic=sdcard cid=R07-HW-04-070 pin=GPIO38/SD_CLK reg=SPI_MEM_CTRL_REG irq=SDIO_IRQn */
+/* platform=esp topic=sdcard cid= pin=GPIO38/SD_CLK reg=SPI_MEM_CTRL_REG irq=SDIO_IRQn */
 /* SD/eMMC：64 GB、4-bit、40 MHz、14.4 MB/s */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-04-070，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-04-070 台架/跟踪检查：ESP32-S3 SDMMC 与 SPI SD / 存储写入/擦除功耗与热
+#  台架/跟踪检查：ESP32-S3 SDMMC 与 SPI SD / 存储写入/擦除功耗与热
 # 期望：64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B；SPI_MEM_CTRL_REG 读回与写入一致，GPIO38/SD_CLK 波形/电平正常
 # 若失败：先查 OTA_DATA_SECTOR 状态位、ESP_ERR_FLASH_OP_TIMEOUT 与 ESP_ERR_OTA_VALIDATE_FAILED，再记录 64 GB 4-bit SD/eMMC，时钟 40 MHz，顺序读 14.4 MB/s，块 512 B，卡检测消抖 20 ms
-echo "case=R07-HW-04-070 batch=HW-04 topic=sdcard pin=GPIO38/SD_CLK irq=SDIO_IRQn tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=HW-04 topic=sdcard pin=GPIO38/SD_CLK irq=SDIO_IRQn tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 现场 R07-HW-04-070：ESP32-S3 SDMMC 与 SPI SD 的 对照 版本首次运行报 ESP_ERR_FLASH_OP_TIMEOUT；检查发现 GPIO38/SD_CLK 复用与默认配置冲突、SPI_MEM_CTRL_REG 写入顺序错误，按 esp_flash_read→esp_vfs_fat_sdmmc_mount 修正并复测。
+> 现场：ESP32-S3 SDMMC 与 SPI SD 的对照版本首次运行报 ESP_ERR_FLASH_OP_TIMEOUT；检查发现 GPIO38/SD_CLK 复用与默认配置冲突、SPI_MEM_CTRL_REG 写入顺序错误，按 esp_flash_read→esp_vfs_fat_sdmmc_mount 修正并复测。
 
-## 知识点 5：ESP32-S3 SDMMC 与 SPI SD的对照台架与判据（R07-HW-04-070）
+## 知识点 5：ESP32-S3 SDMMC 与 SPI SD的对照台架与判据
 
-对 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热，R07-HW-04-070，同时记录 GPIO38/SD_CLK 波形与 SPI_MEM_CTRL_REG 读回，不把计算值冒充实测波形。就 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 而言，R07-HW-04-070，在 1.8 V 与 25±2°C 条件下测 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B，测量时长不少于 30 min。
+对 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热，同时记录 GPIO38/SD_CLK 波形与 SPI_MEM_CTRL_REG 读回，不把计算值冒充实测波形。就 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热而言，在 1.8 V 与 25±2°C 条件下测 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B，测量时长不少于 30 min。
 
-- R07-HW-04-070 的测量/复核表（SD/eMMC 卡与块存储，环境 25±2°C）：
+- 的测量/复核表（SD/eMMC 卡与块存储，环境 25±2°C）：
 
-| 测量项（R07-HW-04-070） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 初始化与识别 | 64 GB，4-bit | CMD0/CMD8/ACMD41 400 kHz 起始后切频 | 识别 ≤200 ms | 逻辑分析仪抓 CMD/DAT |
 | 读写带宽 | 40 MHz，14.4 MB/s | 512 B 块读 35.56 µs | ≥Class10 10 MB/s | dd/fio 计时 + CRC 校验 |
@@ -186,54 +183,58 @@ echo "case=R07-HW-04-070 batch=HW-04 topic=sdcard pin=GPIO38/SD_CLK irq=SDIO_IRQ
 | 掉电与块完整性 | 块 512 B | 断电 100 次后挂载成功 | FAT 损坏 0 | 程控电源掉电测试 |
 | 边界/异常 | ESP_ERR_FLASH_OP_TIMEOUT | CRC/超时/供电跌落可检出 | 重初始化恢复 | 拉低供电 + CRC 注入 |
 
-- R07-HW-04-070 的数值口径为 datasheet，在 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO38/SD_CLK 与 OTA_DATA_SECTOR。
+- 的数值口径为 datasheet，在 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO38/SD_CLK 与 OTA_DATA_SECTOR。
 
-## 知识点 6：ESP32-S3 SDMMC 与 SPI SD的存储写入/擦除功耗与热归档与下一步（R07-HW-04-070）
+## 知识点 6：ESP32-S3 SDMMC 与 SPI SD的存储写入/擦除功耗与热归档与下一步
 
-归档 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 时，R07-HW-04-070 把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。对 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 签署验收时，R07-HW-04-070 要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。
+归档 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热时，把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。对 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热签署验收时，要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。
 
-- R07-HW-04-070 交付前逐项勾选：
-- [ ] 确认 ESP32-S3 SDMMC 与 SPI SD 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R07-HW-04-070 已归档。
-- [ ] 核对 R07-HW-04-070 的 GPIO38/SD_CLK 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 ESP32-S3 SDMMC 与 SPI SD 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO38/SD_CLK 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 SPI_MEM_CTRL_REG 与 OTA_DATA_SECTOR，确认 esp_vfs_fat_sdmmc_mount 调用成功且无 ESP_ERR_FLASH_OP_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-04-070 的 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 与 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B。
-- [ ] 完成 对照 边界测试：1.8 V 拉偏、满盘/断电与异常注入、ESP_ERR_OTA_VALIDATE_FAILED 注入。
-- [ ] 保存 R07-HW-04-070 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 与 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B。
+- [ ] 完成对照边界测试：1.8 V 拉偏、满盘/断电与异常注入、ESP_ERR_OTA_VALIDATE_FAILED 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-04-070 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-04-070）：SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；寄存器、引脚、存储参数均为面向 ESP32-S3 SDMMC 与 SPI SD 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档；寄存器、引脚、存储参数均为面向 ESP32-S3 SDMMC 与 SPI SD 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：ESP32-S3 SDMMC 与 SPI SD常见失败模式与ESP_ERR_OTA_VALIDATE_FAILED（R07-HW-04-070）
+## 知识点 7：ESP32-S3 SDMMC 与 SPI SD常见失败模式与ESP_ERR_OTA_VALIDATE_FAILED
 
-处理 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 故障时，R07-HW-04-070 先设重试退避与保护阈值，避免反复复位掩盖真实问题。R07-HW-04-070 针对 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热，对比正常与失败现场的 SPI_MEM_CTRL_REG 读回，确认 SDIO_IRQn 计数与事件数一致。
+处理 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热故障时，先设重试退避与保护阈值，避免反复复位掩盖真实问题。针对 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热，对比正常与失败现场的 SPI_MEM_CTRL_REG 读回，确认 SDIO_IRQn 计数与事件数一致。
 
-- R07-HW-04-070 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-04-070） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | GPIO38/SD_CLK 复用、供电未起、SPI_MEM_CTRL_REG 未使能 | 读回 SPI_MEM_CTRL_REG 与 OTA_DATA_SECTOR，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_FLASH_OP_TIMEOUT | 页边界/写保护/超时配置或介质错误 | 查 SDIO_IRQn 事件计数、GPIO38/SD_CLK 波形与 esp_vfs_fat_sdmmc_mount 返回值 | 修正配置、擦除对齐或超时 |
 | ESP_ERR_OTA_VALIDATE_FAILED | 空间不足/校验失败/负载过高 | 记录 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 与日志时间戳 | 清空间、重新签名或降载 |
 | 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-04-070 的边界测试覆盖 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 与 ESP_ERR_FLASH_OP_TIMEOUT / ESP_ERR_OTA_VALIDATE_FAILED，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 与 ESP_ERR_FLASH_OP_TIMEOUT / ESP_ERR_OTA_VALIDATE_FAILED，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-04-070）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ESP_ERR_FLASH_OP_TIMEOUT 与 ESP_ERR_OTA_VALIDATE_FAILED；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 ESP_ERR_FLASH_OP_TIMEOUT 与 ESP_ERR_OTA_VALIDATE_FAILED；修复前后写回复盘表。
 
-- 复核补充 1（R07-HW-04-070）：在 ESP32-S3 SDMMC 与 SPI SD 的 对照 回归中增加 30 min 稳定性、100 次冷启动与 100 次掉电统计。
+- 复核补充 1：在 ESP32-S3 SDMMC 与 SPI SD 的对照回归中增加 30 min 稳定性、100 次冷启动与 100 次掉电统计。
 
-- 复核补充 2（R07-HW-04-070）：对 ESP32-S3 SDMMC 与 SPI SD 的 存储写入/擦除功耗与热 再做一次交叉验证，同时记录 GPIO38/SD_CLK 波形、SPI_MEM_CTRL_REG 读回与 SDIO_IRQn 计数。
+- 复核补充 2：对 ESP32-S3 SDMMC 与 SPI SD 的存储写入/擦除功耗与热再做一次交叉验证，同时记录 GPIO38/SD_CLK 波形、SPI_MEM_CTRL_REG 读回与 SDIO_IRQn 计数。
 
-- 复核补充 3（R07-HW-04-070）：把 ESP32-S3 SDMMC 与 SPI SD 放到 对照 场景按 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 拉偏，观察 ESP_ERR_FLASH_OP_TIMEOUT 是否出现并记录恢复时间。
+- 复核补充 3：把 ESP32-S3 SDMMC 与 SPI SD 放到对照场景按 64 GB、4-bit、40 MHz、14.4 MB/s、块 512 B 拉偏，观察 ESP_ERR_FLASH_OP_TIMEOUT 是否出现并记录恢复时间。
 
-- 复核补充 4（R07-HW-04-070）：核对 ESP32-S3 SDMMC 与 SPI SD 涉及的芯片与文件系统/协议手册版本及勘误，确认 SPI_MEM_CTRL_REG 位域在手中修订版一致。
+- 复核补充 4：核对 ESP32-S3 SDMMC 与 SPI SD 涉及的芯片与文件系统/协议手册版本及勘误，确认 SPI_MEM_CTRL_REG 位域在手中修订版一致。
 
-## 交叉链接（R07-HW-04-070）
+## 交叉链接
 
-> 以下链接把 R07-HW-04-070 中的 ESP32-S3 SDMMC 与 SPI SD 与 存储写入/擦除功耗与热 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 ESP32-S3 SDMMC 与 SPI SD 与存储写入/擦除功耗与热放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [scrubbing 后台巡检：Flash 吞吐/延迟与性能测量（验收）](/docs/software/r07-sw06-storage-reliability/093-filesystem-10-13-flash-perf-latency)（软件编程 · SW-06）
-- [深化：l1 硬件级存储专题：文件系统挂载实验（清单）](/docs/course/r07-cr-01-deepen/r07-deepen-cr-01-040)（课程路线 · CR-01）
+- [l1 硬件级存储专题：文件系统挂载实验（清单）](/docs/course/r07-cr-01-deepen/r07-deepen-cr-01-040)（课程路线 · CR-01）
 - [国产 MCU 与 STM32/ESP 替代对照：USB DFU/IAP/ISP 升级（回滚）](/docs/chips/r07-ch06-riscv-domestic-storage/039-spi-flash-10-05-usb-dfu-iap-map)（芯片专栏 · CH-06）
+
+---
+
+**上一篇**：[SD 卡 SPI 模式接线：存储故障根因与复位恢复（掉电）](./018-sdcard-02-20-storage-fault-rootcause.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[SD 卡 SPI 模式接线：SDIO/SPI 卡接口与上拉（坏块）](./020-sdcard-02-06-sdio-pullup.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：测试平台 的PRD 与验收标准"
-description: "测试平台 · PRD 与验收标准：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "test-platform", "prd"]
+title: " 规格驱动：测试平台的PRD 与验收标准"
+description: "测试平台 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "test-platform", "prd"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：测试平台 的PRD 与验收标准
+# 规格驱动：测试平台的PRD 与验收标准
 
-落地 sowz10（D03-N021）在「测试平台 · PRD 与验收标准」主题下复核：掩码 0x0419，且功率 895 mW，耗时 165 ms | 总线 CAN；轮次 5 次，端口 :8080，且种子 84782；覆盖率 75 %。 配置 sowz10 检查「测试平台 · PRD 与验收标准」的 MUST 条目 时记录：漏报率 7 %；频率 144 MHz；并版本 v2.5.5 | 阈值 91 % | 用例 11 个；依赖 1 项，且步长 51 KB；关联命令 pytest --collect-only -q。 基线 sowz10 在「测试平台 · PRD 与验收标准」主题下复核 资源释放路径：漏报率 5 %、依赖 10 项，电压 9.4 V、误报率 2 %；地址 0x400757C3，用例 18 个。
+落地 sowz10（D03-N021）在「测试平台 · PRD 与验收标准」主题下复核：掩码 0x0419，且功率 895 mW，耗时 165 ms | 总线 CAN；端口 :8080，且种子 84782；覆盖率 75 %。配置 sowz10 检查「测试平台 · PRD 与验收标准」的 MUST 条目时记录：漏报率 7 %；频率 144 MHz；并版本 v2.5.5 | 阈值 91 % | 用例 11 个；依赖 1 项，且步长 51 KB；关联命令 pytest --collect-only -q。基线 sowz10 在「测试平台 · PRD 与验收标准」主题下复核资源释放路径：漏报率 5 %、依赖 10 项，电压 9.4 V、误报率 2 %；地址 0x400757C3，用例 18 个。
 
 ## 适用范围与核验口径（sowz10）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-N021 口径，校准 sowz10 对「测试平台 · PRD 与验收标准」给出 覆盖率 74 % / 并发 20 任务，且种子 82149，且漏报率 7 %；保护率 72 %；校验 0xC6EC；补充项 权限审计。 按 D03-N021 口径，配置 sowz10 对「测试平台 · PRD 与验收标准」给出 端口 /dev/ttyACM0；功率 559 mW，缓冲 84 KB；轮次 8 轮；并电流 803 mA；补充项 测试断言。 演练 sowz10 检查「测试平台 · PRD 与验收标准」的 配置差异 时记录：电压 18.2 V，种子 10477，深度 5 层；行号 937 L；校验 0x8172；关联命令 pytest --collect-only -q。
+按 D03-N021 口径，校准 sowz10 对「测试平台 · PRD 与验收标准」给出覆盖率 74 % / 并发 20 任务，且种子 82149，且漏报率 7 %；保护率 72 %；校验 0xC6EC；补充项权限审计。按 D03-N021 口径，配置 sowz10 对「测试平台 · PRD 与验收标准」给出端口 /dev/ttyACM0；功率 559 mW，缓冲 84 KB；并电流 803 mA；补充项测试断言。演练 sowz10 检查「测试平台 · PRD 与验收标准」的配置差异时记录：电压 18.2 V，种子 10477，深度 5 层；行号 937 L；校验 0x8172；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（sowz10）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N021） |
 | `pytest -q -k test_platform_prd --junitxml=reports/test-platform-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N021） |
 
-抽查 sowz10 检查「测试平台 · PRD 与验收标准」的 兼容接口 时记录：校验 0x0E73 | 深度 4 层 / 温度 93 °C，电压 2.7 V，且功率 774 mW，占比 90 %、覆盖率 74 %；并依赖 35 个；关联命令 pytest --collect-only -q。 针对「测试平台 · PRD 与验收标准」的输入边界，基线 sowz10 给出字段 电流 763 mA，用例 26 条，队列 63 条，温度 63 °C；并误差 195 %。 围绕「测试平台 · PRD 与验收标准」的 失败注入 与 输出格式，复核 sowz10 记录 阈值 73 %；并保护率 71 %、超时 801 ms / 用例 14 个；样本 98 条。
+抽查 sowz10 检查「测试平台 · PRD 与验收标准」的兼容接口时记录：校验 0x0E73 | 深度 4 层 / 温度 93 °C，电压 2.7 V，且功率 774 mW，占比 90 %、覆盖率 74 %；并依赖 35 个；关联命令 pytest --collect-only -q。针对「测试平台 · PRD 与验收标准」的输入边界，基线 sowz10 给出字段电流 763 mA，用例 26 条，队列 63 条，温度 63 °C；并误差 195 %。围绕「测试平台 · PRD 与验收标准」的失败注入与输出格式，复核 sowz10 记录阈值 73 %；并保护率 71 %、超时 801 ms / 用例 14 个；样本 98 条。
 
 ```markdown
 # 测试计划：测试平台 · PRD 与验收标准（D03-N021）
@@ -138,31 +137,35 @@ def test_acceptance_test_platform_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000606C / 64 MHz / 118 ms / 3.3 V / 66% / 172 KB / R07-D03 / E0246 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000606C / 64 MHz / 118 ms / 3.3 V / 66% / 172 KB / E0246 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sowz10）
 
-复算 sowz10 检查「测试平台 · PRD 与验收标准」的 测试断言 时记录：缓冲 110 byte，且总线 I2C；偏移 0x03FF；覆盖率 77 %；并超时 179 ms；电流 553 mA | 版本 v2.8.4；关联命令 pytest --collect-only -q。 标注 sowz10 在「测试平台 · PRD 与验收标准」主题下复核 错误路径：温度 48 °C | 超时 497 ms | 保护率 72 % | 总线 SPI；并行号 286 L；并用例 34 个；长度 2132 KB。 提醒 sowz10：本页「测试平台 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N021 记录不符，以官方最新页面为准并登记差异。
+复算 sowz10 检查「测试平台 · PRD 与验收标准」的测试断言时记录：缓冲 110 byte，且总线 I2C；偏移 0x03FF；覆盖率 77 %；并超时 179 ms；电流 553 mA | 版本 v2.8.4；关联命令 pytest --collect-only -q。标注 sowz10 在「测试平台 · PRD 与验收标准」主题下复核错误路径：温度 48 °C | 超时 497 ms | 保护率 72 % | 总线 SPI；并行号 286 L；并用例 34 个；长度 2132 KB。提醒 sowz10：本页「测试平台 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N021 记录不符，以官方最新页面为准并登记差异。
 
-配置 sowz10 在「测试平台 · PRD 与验收标准」主题下复核 日志字段：样本 126 批、电流 888 mA | 轮次 9 次，重试 5 次；校验 0x8693、接口 GPIO | 掩码 0xA2B1。 跟踪 sowz10 检查「测试平台 · PRD 与验收标准」的 失败注入 时记录：电流 844 mA、阈值 93 % / 温度 28 °C，且误报率 7 % | 覆盖率 68 % / 深度 7 层；关联命令 pytest --collect-only -q。 演练 sowz10 检查「测试平台 · PRD 与验收标准」的 Gherkin 场景 时记录：轮次 7 次 | 用例 33 条；版本 v5.8.6；并接口 UART | 并发 22 任务，且步长 9 B；校验 0xCC3A；关联命令 pytest --collect-only -q。
+配置 sowz10 在「测试平台 · PRD 与验收标准」主题下复核日志字段：样本 126 批、电流 888 mA | 重试 5 次；校验 0x8693、接口 GPIO | 掩码 0xA2B1。跟踪 sowz10 检查「测试平台 · PRD 与验收标准」的失败注入时记录：电流 844 mA、阈值 93 % / 温度 28 °C，且误报率 7 % | 覆盖率 68 % / 深度 7 层；关联命令 pytest --collect-only -q。演练 sowz10 检查「测试平台 · PRD 与验收标准」的 Gherkin 场景时记录：| 用例 33 条；版本 v5.8.6；并接口 UART | 并发 22 任务，且步长 9 B；校验 0xCC3A；关联命令 pytest --collect-only -q。
 
-回归 sowz10 在「测试平台 · PRD 与验收标准」主题下复核 错误路径：超时 696 ms，阈值 79 %；缓冲 7 KB，且版本 v3.8.5；端口 /dev/ttyACM0；耗时 444 ms，长度 3786 byte。 记录 sowz10 在「测试平台 · PRD 与验收标准」主题下复核 回滚步骤：校验 0xF7BC，种子 64668；并电流 241 mA、队列 37 项；偏移 0x00D7。 溯源 sowz10 检查「测试平台 · PRD 与验收标准」的 接口契约 时记录：占比 89 %；功率 885 mW / 超时 146 ms | 端口 :8080；电压 33.8 V，耗时 243 ms；步长 8 B，且版本 v6.8.0；关联命令 pytest --collect-only -q。 按 D03-N021 口径，落地 sowz10 对「测试平台 · PRD 与验收标准」给出 频率 127 kHz、种子 49078，样本 133 条，重试 3 轮；步长 86 B，且依赖 27 项 / 总线 UART；轮次 4 次；补充项 并发共享状态。
+回归 sowz10 在「测试平台 · PRD 与验收标准」主题下复核错误路径：超时 696 ms，阈值 79 %；缓冲 7 KB，且版本 v3.8.5；端口 /dev/ttyACM0；耗时 444 ms，长度 3786 byte。记录 sowz10 在「测试平台 · PRD 与验收标准」主题下复核回滚步骤：校验 0xF7BC，种子 64668；并电流 241 mA、队列 37 项；偏移 0x00D7。溯源 sowz10 检查「测试平台 · PRD 与验收标准」的接口契约时记录：占比 89 %；功率 885 mW / 超时 146 ms | 端口 :8080；电压 33.8 V，耗时 243 ms；步长 8 B，且版本 v6.8.0；关联命令 pytest --collect-only -q。按 D03-N021 口径，落地 sowz10 对「测试平台 · PRD 与验收标准」给出频率 127 kHz、种子 49078，样本 133 条，重试 3 轮；步长 86 B，且依赖 27 项 / 总线 UART；补充项并发共享状态。
 
 ## 关联阅读（sowz10）
 
-- R07 配套深化页：[r07-deepen-021-test-platform-prd.md](r07-deepen-021-test-platform-prd.md)
-- 同模块 R07 关联页（D03-N016）：[r07-016-cli-tool-prd.md](r07-016-cli-tool-prd.md)
+- 配套深化页：[r07-deepen-021-test-platform-prd.md](r07-deepen-021-test-platform-prd.md)
+- 同模块关联页（D03-N016）：[r07-016-cli-tool-prd.md](r07-016-cli-tool-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sowz10）
 
-围绕「测试平台 · PRD 与验收标准」的 最小复现 与 日志字段，对照 sowz10 记录 行号 278 L，温度 50 °C；并重试 7 次，步长 67 B；并队列 51 条；并偏移 0x05AA；频率 76 kHz。 采样 sowz10（D03-N021）在「测试平台 · PRD 与验收标准」主题下复核：保护率 75 %、掩码 0x0171，覆盖率 87 %，且接口 DMA，超时 785 ms。 按 D03-N021 口径，配置 sowz10 对「测试平台 · PRD 与验收标准」给出 功率 68 mW，总线 DMA | 重试 5 次 / 电流 311 mA | 队列 38 项、漏报率 4 % | 依赖 6 个；补充项 权限审计。 针对「测试平台 · PRD 与验收标准」的日志字段，核对 sowz10 给出字段 轮次 8 轮；电流 718 mA；校验 0x2238；掩码 0xF575、端口 /dev/ttyUSB0，版本 v5.1.6；种子 13840。
+围绕「测试平台 · PRD 与验收标准」的最小复现与日志字段，对照 sowz10 记录行号 278 L，温度 50 °C；并重试 7 次，步长 67 B；并队列 51 条；并偏移 0x05AA；频率 76 kHz。采样 sowz10（D03-N021）在「测试平台 · PRD 与验收标准」主题下复核：保护率 75 %、掩码 0x0171，覆盖率 87 %，且接口 DMA，超时 785 ms。按 D03-N021 口径，配置 sowz10 对「测试平台 · PRD 与验收标准」给出功率 68 mW，总线 DMA | 重试 5 次 / 电流 311 mA | 队列 38 项、漏报率 4 % | 依赖 6 个；补充项权限审计。针对「测试平台 · PRD 与验收标准」的日志字段，核对 sowz10 给出字段；电流 718 mA；校验 0x2238；掩码 0xF575、端口 /dev/ttyUSB0，版本 v5.1.6；种子 13840。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CLI 工具的需求追踪矩阵](./r07-020-cli-tool-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试平台的ADR 决策记录](./r07-022-test-platform-adr.md)

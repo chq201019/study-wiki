@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·SPI Flash 读写擦除 的 AI 生成测试审查与失败修复——服务启动竞态"
-description: "集成与端到端测试生成·SPI Flash 读写擦除 的测试审查与失败修复（服务启动竞态）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·SPI Flash 读写擦除的 AI 生成测试审查与失败修复——服务启动竞态"
+description: "集成与端到端测试生成·SPI Flash 读写擦除的测试审查与失败修复（服务启动竞态）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-018-d06-integration-e2e-spi-flash.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "k6 run --vus 10 --duration 30s load.js"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·SPI Flash 读写擦除 的 AI 生成测试审查与失败修复——服务启动竞态
+# 集成与端到端测试生成·SPI Flash 读写擦除的 AI 生成测试审查与失败修复——服务启动竞态
 
-复核 dnbi16：功率 873 mW；样本 92 组；步长 60 KB；时钟 176 MHz。 核对 dnbi16：偏移 0x4F6B，时钟 13 MHz，频率 670 kHz，重试 4 次，电流 864 mA，温度 22 °C；主题 集成与端到端测试生成·SPI Flash 读写擦除 的测试审查与失败修复服务启动竞态。 口径 dnbi16：样本 113 条；掩码 0x2AF7；步长 18 KB；时钟 114 MHz。
+复核 dnbi16：功率 873 mW；样本 92 组；步长 60 KB；时钟 176 MHz。核对 dnbi16：偏移 0x4F6B，时钟 13 MHz，频率 670 kHz，重试 4 次，电流 864 mA，温度 22 °C；主题集成与端到端测试生成·SPI Flash 读写擦除的测试审查与失败修复服务启动竞态。口径 dnbi16：样本 113 条；掩码 0x2AF7；步长 18 KB；时钟 114 MHz。
 
 ## 适用范围与核验口径（dlswxt）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 dnbi16：温度 66 °C，步长 36 KB，超时 132 ms，频率 37 kHz，偏移 0xA3DE。 验收 dnbi16：步长 3 KB；样本 82 条；掩码 0x4E38；校验 0xB2A6；电流 509 mA；阈值 77 %。 样例 dnbi16：电流 703 mA；掩码 0x2AF7；重试 2 轮；电压 2.3 V；时钟 238 MHz。
+对照 dnbi16：温度 66 °C，步长 36 KB，超时 132 ms，频率 37 kHz，偏移 0xA3DE。验收 dnbi16：步长 3 KB；样本 82 条；掩码 0x4E38；校验 0xB2A6；电流 509 mA；阈值 77 %。样例 dnbi16：电流 703 mA；掩码 0x2AF7；重试 2 轮；电压 2.3 V；时钟 238 MHz。
 
 ## 核心要点（8 条）（dlswxt）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-018） |
 | `pytest -q -k spi_flash --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-018） |
 
-归档 dnbi16：超时 161 ms，接口 UART，电压 2.6 V，掩码 0x34BD，功率 469 mW，电流 146 mA。 配置 dnbi16：偏移 0x4F6B，电压 3.4 V，校验 0xCA29，重试 2 轮。 对照 dnbi16：重试 3 轮，频率 222 kHz，接口 GPIO，步长 33 B。
+归档 dnbi16：超时 161 ms，接口 UART，电压 2.6 V，掩码 0x34BD，功率 469 mW，电流 146 mA。配置 dnbi16：偏移 0x4F6B，电压 3.4 V，校验 0xCA29，重试 2 轮。对照 dnbi16：重试 3 轮，频率 222 kHz，接口 GPIO，步长 33 B。
 
 ```python
 # AI 生成测试审查与修复（SPI Flash 读写擦除，问题：服务启动竞态）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-018"
 
 ## 可核验事实清单（10 条）（dlswxt）
 
-- **事实 1：** 记录 D06-deepen-018：SPI Flash 读写擦除 使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x04D0 / 140 ms / 2.9 V / UART / E0183 / 核验日期：2026-12-17）（D06-deepen-018）
+- **事实 1：** 记录 D06-deepen-018：SPI Flash 读写擦除使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x04D0 / 140 ms / 2.9 V / UART / E0183 / 核验日期：2026-12-17）（D06-deepen-018）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「SPI Flash 读写擦除」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06AC / 153 ms / 3.0 V / DMA / E0186 / 核验日期：2026-12-17）（D06-deepen-018）
 - **事实 3：** 失败模式：AI 生成测试出现「服务启动竞态」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x018D / 166 ms / 3.1 V / ADC / E0189 / 核验日期：2026-12-17）（D06-deepen-018）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x003C / 179 ms / 3.2 V / DMA / E0192 / 核验日期：2026-12-17）（D06-deepen-018）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-018"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0C7 / 128 MHz / 209 ms / 3.3 V / 94% / 263 KB / R06-D06 / E0624 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0C7 / 128 MHz / 209 ms / 3.3 V / 94% / 263 KB / E0624 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dlswxt）
 
-跟踪 dnbi16：频率 304 kHz，步长 11 B，时钟 159 MHz，超时 414 ms。 记录 dnbi16：超时 451 ms，电流 360 mA，总线 SPI，重试 1 次。 样例 dnbi16：电流 851 mA，接口 UART，温度 79 °C，超时 55 ms，阈值 68 %；命令 k6 run --vus 10 --duration 30s load.js。
+跟踪 dnbi16：频率 304 kHz，步长 11 B，时钟 159 MHz，超时 414 ms。记录 dnbi16：超时 451 ms，电流 360 mA，总线 SPI，重试 1 次。样例 dnbi16：电流 851 mA，接口 UART，温度 79 °C，超时 55 ms，阈值 68 %；命令 k6 run --vus 10 --duration 30s load.js。
 
-记录 dnbi16：超时 573 ms、温度 86 °C、总线 DMA、阈值 82 %、步长 4 B、频率 486 kHz。 复核 dnbi16：掩码 0x0A52；超时 252 ms；电流 615 mA；接口 PWM。 基线 dnbi16：校验 0x9C8E、步长 51 B、电流 430 mA、时钟 13 MHz、总线 PWM、电压 1.9 V。
+记录 dnbi16：超时 573 ms、温度 86 °C、总线 DMA、阈值 82 %、步长 4 B、频率 486 kHz。复核 dnbi16：掩码 0x0A52；超时 252 ms；电流 615 mA；接口 PWM。基线 dnbi16：校验 0x9C8E、步长 51 B、电流 430 mA、时钟 13 MHz、总线 PWM、电压 1.9 V。
 
-归档 dnbi16：超时 144 ms，偏移 0x4944，样本 98 条，接口 ADC，电流 498 mA。 记录 dnbi16：重试 1 次；掩码 0x2AF7；电压 2.5 V；校验 0xB2A6；温度 21 °C；样本 28 份。 复核 dnbi16：电流 619 mA，重试 6 次，电压 2.7 V，掩码 0x34BD，频率 665 kHz。 对照 dnbi16：样本 96 条；掩码 0x2AF7；电流 604 mA；接口 PWM。 口径 dnbi16：超时 435 ms，电压 2.7 V，时钟 203 MHz，总线 ADC，重试 2 轮。
+归档 dnbi16：超时 144 ms，偏移 0x4944，样本 98 条，接口 ADC，电流 498 mA。记录 dnbi16：重试 1 次；掩码 0x2AF7；电压 2.5 V；校验 0xB2A6；温度 21 °C；样本 28 份。复核 dnbi16：电流 619 mA，重试 6 次，电压 2.7 V，掩码 0x34BD，频率 665 kHz。对照 dnbi16：样本 96 条；掩码 0x2AF7；电流 604 mA；接口 PWM。口径 dnbi16：超时 435 ms，电压 2.7 V，时钟 203 MHz，总线 ADC，重试 2 轮。
 
 ## 关联阅读（dlswxt）
 
-- R06 基础页：[r06-018-d06-integration-e2e-spi-flash.md](r06-018-d06-integration-e2e-spi-flash.md)
-- 同模块 R06 关联页（D06-new-027）：[r06-027-d06-spec-error-taxonomy.md](r06-027-d06-spec-error-taxonomy.md)
+- 基础页：[r06-018-d06-integration-e2e-spi-flash.md](r06-018-d06-integration-e2e-spi-flash.md)
+- 同模块关联页（D06-new-027）：[r06-027-d06-spec-error-taxonomy.md](r06-027-d06-spec-error-taxonomy.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dlswxt）
 
-跟踪 dnbi16：频率 241 kHz；总线 GPIO；电压 3.3 V；电流 482 mA；重试 7 次。 口径 dnbi16：总线 PWM；掩码 0x2AF7；阈值 65 %；偏移 0x595F；温度 55 °C。 口径 dnbi16：接口 ADC；重试 3 次；偏移 0x3893；步长 11 B；掩码 0x2B24；功率 416 mW。 记录 dnbi16：掩码 0x0A52，校验 0x2C16，偏移 0x3893，步长 28 KB。 提醒 dnbi16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·SPI Flash 读写擦除 的测试审查与失败修复服务启动」记录不符以官方最新页面为准。 核对 dnbi16：记录 D06-deepen-018 的主题为「集成与端到端测试生成·SPI Flash 读写擦除 的测试审查与失败修复服务启动」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
+跟踪 dnbi16：频率 241 kHz；总线 GPIO；电压 3.3 V；电流 482 mA；重试 7 次。口径 dnbi16：总线 PWM；掩码 0x2AF7；阈值 65 %；偏移 0x595F；温度 55 °C。口径 dnbi16：接口 ADC；重试 3 次；偏移 0x3893；步长 11 B；掩码 0x2B24；功率 416 mW。记录 dnbi16：掩码 0x0A52，校验 0x2C16，偏移 0x3893，步长 28 KB。提醒 dnbi16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·SPI Flash 读写擦除的测试审查与失败修复服务启动」记录不符以官方最新页面为准。核对 dnbi16：记录 D06-deepen-018 的主题为「集成与端到端测试生成·SPI Flash 读写擦除的测试审查与失败修复服务启动」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·OTA 升级与回滚的 AI 生成测试审查与失败修复——端口占用](./r06-deepen-017-d06-integration-e2e-ota-update.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·CAN 帧收发的 AI 生成测试审查与失败修复——响应只判状态](./r06-deepen-019-d06-integration-e2e-can-frame.md)

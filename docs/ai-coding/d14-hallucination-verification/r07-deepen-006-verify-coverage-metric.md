@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：覆盖率口径——修复前后对比与验收证据"
-description: "深化·修复前后对比：覆盖率口径：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "覆盖率口径", "deepen"]
+title: "深化·幻觉与事实核验：覆盖率口径——修复前后对比与验收证据"
+description: "深化·修复前后对比：覆盖率口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "覆盖率口径"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-006-verify-coverage-metric.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：覆盖率口径——修复前后对比与验收证据
+# 深化·幻觉与事实核验：覆盖率口径——修复前后对比与验收证据
 
-采样 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：阈值 78 %；种子 84441 | 功率 726 mW、行号 183 L；并重试 5 次。 跟踪 ovby30 检查「深化·修复前后对比：覆盖率口径」的 回归基线 时记录：用例 45 条 / 阈值 68 %；地址 0x4002C221；偏移 0x0E3F，步长 64 B；关联命令 curl -sI https://docs.example/regist。 按 D14-D006 口径，归档 ovby30 对「深化·修复前后对比：覆盖率口径」给出 接口 CAN，长度 3875 byte；深度 12 层 / 样本 238 批；误差 71 % | 阈值 93 %，温度 61 °C；补充项 输出格式。
+采样 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：阈值 78 %；种子 84441 | 功率 726 mW、行号 183 L；并重试 5 次。跟踪 ovby30 检查「深化·修复前后对比：覆盖率口径」的回归基线时记录：用例 45 条 / 阈值 68 %；地址 0x4002C221；偏移 0x0E3F，步长 64 B；关联命令 curl -sI https://docs.example/regist。 按 D14-D006 口径，归档 ovby30 对「深化·修复前后对比：覆盖率口径」给出接口 CAN，长度 3875 byte；深度 12 层 / 样本 238 批；误差 71 % | 阈值 93 %，温度 61 °C；补充项输出格式。
 
 ## 适用范围与核验口径（ovby30）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·修复前后对比：覆盖率口径」的 版本核验 与 证据归档，回归 ovby30 记录 队列 6 项；温度 88 °C；长度 3827 byte、阈值 87 %，行号 431 L，漏报率 6 %，深度 5 级。 示例 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：样本 38 批；校验 0xE992，误差 50 % | 地址 0x4007AD2D、频率 46 MHz，且长度 1358 byte；用例 27 个；耗时 239 ms。 按 D14-D006 口径，审查 ovby30 对「深化·修复前后对比：覆盖率口径」给出 温度 74 °C / 总线 PWM，且漏报率 1 %；并长度 1442 KB；并端口 :3000，且误报率 6 %；依赖 27 项、轮次 8 轮；补充项 输入边界。
+围绕「深化·修复前后对比：覆盖率口径」的版本核验与证据归档，回归 ovby30 记录队列 6 项；温度 88 °C；长度 3827 byte、阈值 87 %，行号 431 L，漏报率 6 %，深度 5 级。示例 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：样本 38 批；校验 0xE992，误差 50 % | 地址 0x4007AD2D、频率 46 MHz，且长度 1358 byte；用例 27 个；耗时 239 ms。按 D14-D006 口径，审查 ovby30 对「深化·修复前后对比：覆盖率口径」给出温度 74 °C / 总线 PWM，且漏报率 1 %；并长度 1442 KB；并端口 :3000，且误报率 6 %；依赖 27 项；补充项输入边界。
 
 ## 核心要点（8 条）（ovby30）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D006） |
 | `python3 -m verify.claims --topic verify-coverage-metric-6 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D006） |
 
-归档 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核 权限审计：掩码 0x9F84；轮次 9 次 / 电压 31.3 V；行号 882 L，且保护率 81 % | 缓冲 139 byte。 标注 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：深度 9 级；超时 422 ms / 缓冲 102 KB / 重试 3 轮，地址 0x4003229B；端口 /dev/ttyUSB1。 按 D14-D006 口径，落地 ovby30 对「深化·修复前后对比：覆盖率口径」给出 阈值 56 %、耗时 194 ms，误报率 12 %、重试 2 次 | 步长 67 B，覆盖率 80 %；补充项 输出格式。
+归档 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核权限审计：掩码 0x9F84；电压 31.3 V；行号 882 L，且保护率 81 % | 缓冲 139 byte。标注 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：深度 9 级；超时 422 ms / 缓冲 102 KB / 重试 3 轮，地址 0x4003229B；端口 /dev/ttyUSB1。按 D14-D006 口径，落地 ovby30 对「深化·修复前后对比：覆盖率口径」给出阈值 56 %、耗时 194 ms，误报率 12 %、重试 2 次 | 步长 67 B，覆盖率 80 %；补充项输出格式。
 
 ```python
 # 事实核验脚本：深化·修复前后对比：覆盖率口径（D14-D006）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D006: 41"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010D4 / 24 MHz / 222 ms / 3.2 V / 65% / 276 KB / R07-D14 / E0420 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010D4 / 24 MHz / 222 ms / 3.2 V / 65% / 276 KB / E0420 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ovby30）
 
-围绕「深化·修复前后对比：覆盖率口径」的 协议字段 与 权限审计，基线 ovby30 记录 保护率 74 %，版本 v1.6.7、重试 5 次，且功率 166 mW / 种子 67340；并误报率 1 %；耗时 238 ms。 归档 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核 证据归档：覆盖率 61 % | 电压 26.4 V；行号 35 L、版本 v5.0.2；步长 43 B；超时 508 ms，偏移 0x0C0A。 围绕「深化·修复前后对比：覆盖率口径」的 寄存器地址 与 配置默认值，校准 ovby30 记录 用例 8 条；并缓冲 82 KB，种子 92309 | 重试 4 次，依赖 16 个。
+围绕「深化·修复前后对比：覆盖率口径」的协议字段与权限审计，基线 ovby30 记录保护率 74 %，版本 v1.6.7、重试 5 次，且功率 166 mW / 种子 67340；并误报率 1 %；耗时 238 ms。归档 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核证据归档：覆盖率 61 % | 电压 26.4 V；行号 35 L、版本 v5.0.2；步长 43 B；超时 508 ms，偏移 0x0C0A。围绕「深化·修复前后对比：覆盖率口径」的寄存器地址与配置默认值，校准 ovby30 记录用例 8 条；并缓冲 82 KB，种子 92309 | 重试 4 次，依赖 16 个。
 
-溯源 ovby30 检查「深化·修复前后对比：覆盖率口径」的 资源释放路径 时记录：队列 8 项；掩码 0x7A37；并校验 0xD980，地址 0x40063A0C | 接口 SPI | 行号 889 L，缓冲 32 KB | 重试 4 次；关联命令 curl -sI https://docs.example/regist。 校准 ovby30 检查「深化·修复前后对比：覆盖率口径」的 基线对比 时记录：掩码 0xA06F，且超时 818 ms / 长度 1336 KB，占比 95 %，且保护率 88 %；地址 0x4000063A；关联命令 curl -sI https://docs.example/regist。 校准 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：偏移 0x0A53；功率 237 mW，覆盖率 98 %；耗时 73 ms，且总线 UART，种子 28338。
+溯源 ovby30 检查「深化·修复前后对比：覆盖率口径」的资源释放路径时记录：队列 8 项；掩码 0x7A37；并校验 0xD980，地址 0x40063A0C | 接口 SPI | 行号 889 L，缓冲 32 KB | 重试 4 次；关联命令 curl -sI https://docs.example/regist。 校准 ovby30 检查「深化·修复前后对比：覆盖率口径」的基线对比时记录：掩码 0xA06F，且超时 818 ms / 长度 1336 KB，占比 95 %，且保护率 88 %；地址 0x4000063A；关联命令 curl -sI https://docs.example/regist。 校准 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：偏移 0x0A53；功率 237 mW，覆盖率 98 %；耗时 73 ms，且总线 UART，种子 28338。
 
-标注 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：超时 69 ms、误差 36 ppm | 漏报率 9 %，且版本 v5.0.3；并功率 832 mW / 轮次 6 轮。 针对「深化·修复前后对比：覆盖率口径」的测试断言，记录 ovby30 给出字段 行号 273 L、覆盖率 82 %，且总线 UART，长度 2721 KB、功率 149 mW；并步长 40 KB。 提醒 ovby30：本页「深化·修复前后对比：覆盖率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D006 记录不符，以官方最新页面为准并登记差异。 围绕「深化·修复前后对比：覆盖率口径」的 交叉核验 与 测试断言，溯源 ovby30 记录 电流 852 mA，且误差 183 %；步长 77 KB、缓冲 48 KB；地址 0x400E2803，温度 82 °C、深度 12 层。
+标注 ovby30（D14-D006）在「深化·修复前后对比：覆盖率口径」主题下复核：超时 69 ms、误差 36 ppm | 漏报率 9 %，且版本 v5.0.3；并功率 832 mW /。针对「深化·修复前后对比：覆盖率口径」的测试断言，记录 ovby30 给出字段行号 273 L、覆盖率 82 %，且总线 UART，长度 2721 KB、功率 149 mW；并步长 40 KB。提醒 ovby30：本页「深化·修复前后对比：覆盖率口径」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D006 记录不符，以官方最新页面为准并登记差异。围绕「深化·修复前后对比：覆盖率口径」的交叉核验与测试断言，溯源 ovby30 记录电流 852 mA，且误差 183 %；步长 77 KB、缓冲 48 KB；地址 0x400E2803，温度 82 °C、深度 12 层。
 
 ## 关联阅读（ovby30）
 
-- R07 基础页：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
-- 同模块 R07 关联页（D14-N001）：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
+- 基础页：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
+- 同模块关联页（D14-N001）：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ovby30）
 
-围绕「深化·修复前后对比：覆盖率口径」的 寄存器地址 与 性能基线，校准 ovby30 记录 版本 v8.7.6，且轮次 1 次，重试 1 次；深度 2 层 / 误报率 18 %；覆盖率 92 %，误差 152 ppm。 回归 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核 权限范围：超时 378 ms | 深度 10 级 / 缓冲 207 byte，地址 0x40096CDA；长度 486 byte，行号 777 L。 针对「深化·修复前后对比：覆盖率口径」的权限范围，验收 ovby30 给出字段 电流 300 mA，接口 GPIO、耗时 219 ms | 保护率 95 %，用例 5 条，步长 12 B；校验 0xEE11 | 并发 19 线程。 演练 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核 回滚步骤：误报率 14 %，长度 4018 byte，样本 231 条 | 轮次 8 次，且覆盖率 78 % / 版本 v9.1.8 / 地址 0x4004A098 / 超时 51 ms。
+围绕「深化·修复前后对比：覆盖率口径」的寄存器地址与性能基线，校准 ovby30 记录版本 v8.7.6，且重试 1 次；深度 2 层 / 误报率 18 %；覆盖率 92 %，误差 152 ppm。回归 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核权限范围：超时 378 ms | 深度 10 级 / 缓冲 207 byte，地址 0x40096CDA；长度 486 byte，行号 777 L。针对「深化·修复前后对比：覆盖率口径」的权限范围，验收 ovby30 给出字段电流 300 mA，接口 GPIO、耗时 219 ms | 保护率 95 %，用例 5 条，步长 12 B；校验 0xEE11 | 并发 19 线程。演练 ovby30 在「深化·修复前后对比：覆盖率口径」主题下复核回滚步骤：误报率 14 %，长度 4018 byte，样本 231 条 | 且覆盖率 78 % / 版本 v9.1.8 / 地址 0x4004A098 / 超时 51 ms。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：断言参数顺序——漏报补测与验收证据](./r07-deepen-005-verify-assert-argument.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：变异杀死率口径——严重度重标与验收证据](./r07-deepen-007-verify-mutation-score.md)

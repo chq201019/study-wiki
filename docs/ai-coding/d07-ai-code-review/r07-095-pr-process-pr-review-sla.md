@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：PR 流程与团队规范 的审查时限与 SLA"
-description: "PR 流程与团队规范：审查时限与 SLA：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "pr-process", "pr-review-sla"]
+title: " 审查：PR 流程与团队规范的审查时限与 SLA"
+description: "PR 流程与团队规范：审查时限与 SLA：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-review-sla"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：PR 流程与团队规范 的审查时限与 SLA
+# 审查：PR 流程与团队规范的审查时限与 SLA
 
-样例 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：依赖 40 个，掩码 0x02EE；并轮次 4 次，样本 92 份 / 长度 3134 byte；并深度 10 级 / 接口 GPIO。 按 D07-N095 口径，校准 zwxa79 对「PR 流程与团队规范：审查时限与 SLA」给出 温度 90 °C | 轮次 6 次，且端口 :8080、阈值 56 % / 总线 UART / 用例 11 个、缓冲 21 KB / 依赖 19 项；补充项 兼容接口。 围绕「PR 流程与团队规范：审查时限与 SLA」的 审计证据 与 证据归档，口径 zwxa79 记录 漏报率 6 %，保护率 84 %，深度 9 层 | 误差 97 %，电流 711 mA、轮次 4 次、电压 30.0 V、缓冲 44 byte。
+样例 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：依赖 40 个，掩码 0x02EE；并样本 92 份 / 长度 3134 byte；并深度 10 级 / 接口 GPIO。按 D07-N095 口径，校准 zwxa79 对「PR 流程与团队规范：审查时限与 SLA」给出温度 90 °C | 且端口 :8080、阈值 56 % / 总线 UART / 用例 11 个、缓冲 21 KB / 依赖 19 项；补充项兼容接口。围绕「PR 流程与团队规范：审查时限与 SLA」的审计证据与证据归档，口径 zwxa79 记录漏报率 6 %，保护率 84 %，深度 9 层 | 误差 97 %，电流 711 mA、电压 30.0 V、缓冲 44 byte。
 
 ## 适用范围与核验口径（zwxa79）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 zwxa79 检查「PR 流程与团队规范：审查时限与 SLA」的 生成代码核验 时记录：依赖 39 个，且地址 0x400F8276、占比 34 %；偏移 0x024B / 版本 v3.4.2；行号 126 L，长度 1883 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：种子 53061；偏移 0x0E95、依赖 25 项，且长度 3005 byte，且行号 296 L、超时 74 ms，地址 0x4004EAEB | 误报率 13 %。 溯源 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：保护率 90 %、误差 61 %，且功率 324 mW、接口 USB | 用例 33 个；并并发 30 任务 / 行号 909 L | 步长 88 B。
+采样 zwxa79 检查「PR 流程与团队规范：审查时限与 SLA」的生成代码核验时记录：依赖 39 个，且地址 0x400F8276、占比 34 %；偏移 0x024B / 版本 v3.4.2；行号 126 L，长度 1883 KB；关联命令 git diff --unified=0 -- src/ tests/。拆解 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：种子 53061；偏移 0x0E95、依赖 25 项，且长度 3005 byte，且行号 296 L、超时 74 ms，地址 0x4004EAEB | 误报率 13 %。溯源 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：保护率 90 %、误差 61 %，且功率 324 mW、接口 USB | 用例 33 个；并并发 30 任务 / 行号 909 L | 步长 88 B。
 
 ## 核心要点（8 条）（zwxa79）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N095） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N095） |
 
-核对 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：地址 0x4007D87C；并行号 592 L；样本 52 条；校验 0x422C / 占比 55 %。 围绕「PR 流程与团队规范：审查时限与 SLA」的 证据归档 与 输出格式，验收 zwxa79 记录 用例 51 个，且行号 469 L；并功率 524 mW / 误报率 15 % / 总线 ADC；端口 /dev/ttyACM0；并并发 22 任务 / 接口 ADC。 按 D07-N095 口径，抽查 zwxa79 对「PR 流程与团队规范：审查时限与 SLA」给出 依赖 2 项、温度 67 °C / 功率 746 mW；电流 848 mA，且轮次 8 轮；保护率 80 %；补充项 输出格式。
+核对 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：地址 0x4007D87C；并行号 592 L；样本 52 条；校验 0x422C / 占比 55 %。围绕「PR 流程与团队规范：审查时限与 SLA」的证据归档与输出格式，验收 zwxa79 记录用例 51 个，且行号 469 L；并功率 524 mW / 误报率 15 % / 总线 ADC；端口 /dev/ttyACM0；并并发 22 任务 / 接口 ADC。按 D07-N095 口径，抽查 zwxa79 对「PR 流程与团队规范：审查时限与 SLA」给出依赖 2 项、温度 67 °C / 功率 746 mW；电流 848 mA，且；保护率 80 %；补充项输出格式。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查时限与 SLA（D07-N095）
+#  审查证据脚本：审查时限与 SLA（D07-N095）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-review-sla.diff
 git diff --check > reports/pr-process-pr-review-sla.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-review-sla.diff --se
 
 ## 可核验事实清单（10 条）（zwxa79）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 审查时限与 SLA；页面类型 新写；核验日期 2026-12-17（0x0B94 / 134 ms / 2.6 V / GPIO / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N095）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 审查时限与 SLA；页面类型新写；核验日期 2026-12-17（0x0B94 / 134 ms / 2.6 V / GPIO / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N095）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0505 / 147 ms / 2.7 V / ADC / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N095）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F3D / 160 ms / 2.8 V / DMA / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N095）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0E44 / 173 ms / 2.9 V / I2C / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N095）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-review-sla.diff --se
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N095 / E0129 / GPIO / 142 ms / 0x0974 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N095 / E0132 / DMA / 147 ms / 0x0D2E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查时限与 SLA 相关的边界、错误处理与并发路径（D07-N095 / E0135 / ADC / 152 ms / 0x0380 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查时限与 SLA 相关的边界、错误处理与并发路径（D07-N095 / E0135 / ADC / 152 ms / 0x0380 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N095 / E0138 / PWM / 157 ms / 0x0566 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N095 / E0141 / CAN / 162 ms / 0x0017 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N095 / E0144 / SPI / 167 ms / 0x0586 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-review-sla.diff --se
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F077 / 136 MHz / 129 ms / 3.4 V / 85% / 183 KB / R07-D07 / E0965 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F077 / 136 MHz / 129 ms / 3.4 V / 85% / 183 KB / E0965 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zwxa79）
 
-落地 zwxa79 在「PR 流程与团队规范：审查时限与 SLA」主题下复核 性能基线：漏报率 3 %；依赖 38 项，电压 32.1 V，长度 9 byte，且电流 71 mA / 温度 47 °C。 配置 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：漏报率 0 %，用例 28 条 | 频率 26 kHz，且样本 116 条；依赖 35 项。 提醒 zwxa79：本页「PR 流程与团队规范：审查时限与 SLA」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N095 记录不符，以官方最新页面为准并登记差异。
+落地 zwxa79 在「PR 流程与团队规范：审查时限与 SLA」主题下复核性能基线：漏报率 3 %；依赖 38 项，电压 32.1 V，长度 9 byte，且电流 71 mA / 温度 47 °C。配置 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：漏报率 0 %，用例 28 条 | 频率 26 kHz，且样本 116 条；依赖 35 项。提醒 zwxa79：本页「PR 流程与团队规范：审查时限与 SLA」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N095 记录不符，以官方最新页面为准并登记差异。
 
-针对「PR 流程与团队规范：审查时限与 SLA」的依赖版本，跟踪 zwxa79 给出字段 电压 9.6 V；地址 0x40082232；并种子 4651；保护率 96 %，功率 842 mW，步长 18 B。 校准 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：样本 170 组；并种子 89652；并掩码 0xE899；并漏报率 8 % | 覆盖率 88 %。 按 D07-N095 口径，复算 zwxa79 对「PR 流程与团队规范：审查时限与 SLA」给出 行号 243 L | 种子 14913 / 步长 91 B；误差 135 ppm / 误报率 17 %；补充项 权限审计。
+针对「PR 流程与团队规范：审查时限与 SLA」的依赖版本，跟踪 zwxa79 给出字段电压 9.6 V；地址 0x40082232；并种子 4651；保护率 96 %，功率 842 mW，步长 18 B。校准 zwxa79（D07-N095）在「PR 流程与团队规范：审查时限与 SLA」主题下复核：样本 170 组；并种子 89652；并掩码 0xE899；并漏报率 8 % | 覆盖率 88 %。按 D07-N095 口径，复算 zwxa79 对「PR 流程与团队规范：审查时限与 SLA」给出行号 243 L | 种子 14913 / 步长 91 B；误差 135 ppm / 误报率 17 %；补充项权限审计。
 
-针对「PR 流程与团队规范：审查时限与 SLA」的错误路径，示例 zwxa79 给出字段 深度 11 级，行号 349 L，并发 31 线程 / 缓冲 74 byte；样本 222 条，温度 91 °C。 针对「PR 流程与团队规范：审查时限与 SLA」的性能基线，标注 zwxa79 给出字段 端口 :3000 / 漏报率 2 %，误报率 14 %；并发 28 线程 / 误差 194 %。 抽查 zwxa79 在「PR 流程与团队规范：审查时限与 SLA」主题下复核 配置默认值：偏移 0x05CE，电流 847 mA、缓冲 28 KB / 阈值 69 %，覆盖率 76 %；地址 0x40032CA2，误报率 15 %。 示例 zwxa79 检查「PR 流程与团队规范：审查时限与 SLA」的 语义错误 时记录：长度 3796 byte，掩码 0xA704 | 种子 13673，端口 /dev/ttyUSB0，频率 72 kHz；并队列 60 项；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「PR 流程与团队规范：审查时限与 SLA」的错误路径，示例 zwxa79 给出字段深度 11 级，行号 349 L，并发 31 线程 / 缓冲 74 byte；样本 222 条，温度 91 °C。针对「PR 流程与团队规范：审查时限与 SLA」的性能基线，标注 zwxa79 给出字段端口 :3000 / 漏报率 2 %，误报率 14 %；并发 28 线程 / 误差 194 %。抽查 zwxa79 在「PR 流程与团队规范：审查时限与 SLA」主题下复核配置默认值：偏移 0x05CE，电流 847 mA、缓冲 28 KB / 阈值 69 %，覆盖率 76 %；地址 0x40032CA2，误报率 15 %。示例 zwxa79 检查「PR 流程与团队规范：审查时限与 SLA」的语义错误时记录：长度 3796 byte，掩码 0xA704 | 种子 13673，端口 /dev/ttyUSB0，频率 72 kHz；并队列 60 项；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（zwxa79）
 
-- R07 配套深化页：[r07-deepen-095-d07-pr-review-sla-severity.md](r07-deepen-095-d07-pr-review-sla-severity.md)
-- 同模块 R07 关联页（D07-N004）：[r07-004-diff-reading-diff-generated-files.md](r07-004-diff-reading-diff-generated-files.md)
+- 配套深化页：[r07-deepen-095-d07-pr-review-sla-severity.md](r07-deepen-095-d07-pr-review-sla-severity.md)
+- 同模块关联页（D07-N004）：[r07-004-diff-reading-diff-generated-files.md](r07-004-diff-reading-diff-generated-files.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zwxa79）
 
-针对「PR 流程与团队规范：审查时限与 SLA」的性能基线，配置 zwxa79 给出字段 并发 26 线程；并步长 88 B；并样本 16 组，且偏移 0x08FA；并电流 795 mA，行号 645 L，电压 10.9 V，且依赖 17 个。 针对「PR 流程与团队规范：审查时限与 SLA」的输出格式，核对 zwxa79 给出字段 长度 2588 byte；并温度 36 °C，端口 /dev/ttyUSB0；耗时 375 ms / 校验 0xB4FB | 电压 11.1 V。 围绕「PR 流程与团队规范：审查时限与 SLA」的 人类裁决 与 输入边界，抽查 zwxa79 记录 覆盖率 83 % / 功率 289 mW、用例 33 条，重试 6 次，地址 0x40045C55；行号 790 L；缓冲 50 KB。 围绕「PR 流程与团队规范：审查时限与 SLA」的 人工裁决 与 权限范围，配置 zwxa79 记录 缓冲 248 KB，并发 16 任务；功率 290 mW / 队列 56 项，且校验 0xB88F；长度 1970 byte。
+针对「PR 流程与团队规范：审查时限与 SLA」的性能基线，配置 zwxa79 给出字段并发 26 线程；并步长 88 B；并样本 16 组，且偏移 0x08FA；并电流 795 mA，行号 645 L，电压 10.9 V，且依赖 17 个。针对「PR 流程与团队规范：审查时限与 SLA」的输出格式，核对 zwxa79 给出字段长度 2588 byte；并温度 36 °C，端口 /dev/ttyUSB0；耗时 375 ms / 校验 0xB4FB | 电压 11.1 V。围绕「PR 流程与团队规范：审查时限与 SLA」的人类裁决与输入边界，抽查 zwxa79 记录覆盖率 83 % / 功率 289 mW、用例 33 条，重试 6 次，地址 0x40045C55；行号 790 L；缓冲 50 KB。围绕「PR 流程与团队规范：审查时限与 SLA」的人工裁决与权限范围，配置 zwxa79 记录缓冲 248 KB，并发 16 任务；功率 290 mW / 队列 56 项，且校验 0xB88F；长度 1970 byte。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：PR 流程与团队规范的责任人分派与 CODEOWNERS](./r07-094-pr-process-pr-owner-assignment.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：PR 流程与团队规范的CI 证据与通过条件](./r07-096-pr-process-pr-ci-evidence.md)

@@ -1,15 +1,13 @@
 ---
-title: "MSP430F6xx API 对照速查表：DMA 传输（MSP430F6736 · R01-001）"
-description: "MSP430F6xx API 对照速查表：DMA 传输；适用 MSP430F6736 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F6xx API 对照速查表：DMA 传输（MSP430F6736）"
+description: "MSP430F6xx API 对照速查表：DMA 传输；适用 MSP430F6736 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736 / TI CCS v12.x / MSP430-GCC 9.3.1.11"
@@ -20,9 +18,9 @@ sources:
   - "MSP430F6xx 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# MSP430F6xx API 对照速查表：DMA 传输（MSP430F6736 · R01-001）
+# MSP430F6xx API 对照速查表：DMA 传输（MSP430F6736）
 
-> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6736）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6736）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,10 +41,10 @@ sources:
 6. **USB（F5529/F6xx）**：Energia/Arduino → Energia: 有限 USB 支持；TI USB 栈/CDC 例程；寄存器/DriverLib → 寄存器: USBCTL、USBIEPCNF_0、USBIEPSIZXY_0、USBIEPBCNT_0 等 + 描述符/端点；DriverLib/CDC 库；关键差异：仅部分型号带 USB；3.3V 供电/D+/D- 走线；端点/缓冲描述符复杂；调试先枚举设备；封装时保留统一错误码与超时。
 7. **定时器中断/延时**：Energia/Arduino：`Energia: delay(ms); millis();（Timer 库）`；寄存器/DriverLib：`寄存器: TA0CTL = TASSEL_SMCLK|MC_UP|TACLR; TA0CCR0=...; TA0CCTL0=CCIE; ISR(TIMER0_A0_VECTOR)；delay loops`；差异/注意：延时循环受优化/时钟影响；低功耗定时用 ACLK；中断向量名/头文件查对应器件；DriverLib Timer_A_*。
 8. **RTC 日历（F5xx）** — Energia/Arduino 写法：Energia: RTC 库有限/自定义；寄存器/DriverLib 写法：寄存器: RTCCTL01、RTCSEC/MIN/HOUR/DAY/MON/YEAR；RTCIV；DriverLib: RTC_C_initCalendar/configCalendarAlarm；迁移边界：需要 LFXT1 或 VLO；初始化要等 RTCREADY；BCD 编码；闹钟中断/低功耗唤醒；注意初始化顺序/时钟与错误返回。
-9. **UART 初始化/发送**：Energia/Arduino → Energia: Serial.begin(9600); Serial.print("hi"); Serial.available()/read()；寄存器/DriverLib → G2: UCA0CTL0/1=...; UCA0BR0/1; UCA0MCTL; UCA0TXBUF; F5xx eUSCI: UCA0CTLW0/UCA0BRW/UCA0MCTLW/UCA0TXBUF；关键差异：G2 USCI 与 F5xx eUSCI 寄存器名/结构不同；PxSEL 配置引脚；LaunchPad 虚拟串口；时钟源/波特率；封装时保留统一错误码与超时。
+9. **UART 初始化/发送**：Energia/Arduino → Energia: Serial.begin(9600); Serial.print("hi"); Serial.available/read；寄存器/DriverLib → G2: UCA0CTL0/1=...; UCA0BR0/1; UCA0MCTL; UCA0TXBUF; F5xx eUSCI: UCA0CTLW0/UCA0BRW/UCA0MCTLW/UCA0TXBUF；关键差异：G2 USCI 与 F5xx eUSCI 寄存器名/结构不同；PxSEL 配置引脚；LaunchPad 虚拟串口；时钟源/波特率；封装时保留统一错误码与超时。
 10. **GPIO 输入/上拉**：Energia/Arduino：`Energia: pinMode(pin, INPUT_PULLUP); digitalRead(pin)`；寄存器/DriverLib：`寄存器: P1DIR &= ~BIT3; P1REN |= BIT3; P1OUT |= BIT3; if(P1IN & BIT3)...`；差异/注意：内部上下拉需 PxREN+PxOUT 选择；端口 1/2 支持边沿中断；数字/模拟复用 PxSEL。
-11. **定时器 PWM/捕获** — Energia/Arduino 写法：Energia: analogWrite/Tone/定时器库；寄存器/DriverLib 写法： Timer_A/B: TAxCCTLx 配置 CAP/OUTMOD/CCIS；TAxCCRx 比较/捕获值；迁移边界：输入捕获测脉宽/频率；输出比较 PWM；Timer_B 与 Timer_A 差异；时钟源 ACLK/SMCLK/TACLK；注意初始化顺序/时钟与错误返回。
-12. **看门狗**：Energia/Arduino → Energia: 看门狗库/手动寄存器；寄存器/DriverLib → 寄存器: WDTCTL = WDTPW | WDTHOLD; 喂狗/配置；DriverLib: WDT_A_hold(WDT_A_BASE) / WDT_A_initWatchdogTimer()；关键差异：上电默认 WDT 开启！启动先停狗；WDTCTL 写入必须带 WDTPW=0x5A00；超时周期按 SMCLK/ACLK 计算；封装时保留统一错误码与超时。
+11. **定时器 PWM/捕获** — Energia/Arduino 写法：Energia: analogWrite/Tone/定时器库；寄存器/DriverLib 写法：Timer_A/B: TAxCCTLx 配置 CAP/OUTMOD/CCIS；TAxCCRx 比较/捕获值；迁移边界：输入捕获测脉宽/频率；输出比较 PWM；Timer_B 与 Timer_A 差异；时钟源 ACLK/SMCLK/TACLK；注意初始化顺序/时钟与错误返回。
+12. **看门狗**：Energia/Arduino → Energia: 看门狗库/手动寄存器；寄存器/DriverLib → 寄存器: WDTCTL = WDTPW | WDTHOLD; 喂狗/配置；DriverLib: WDT_A_hold(WDT_A_BASE) / WDT_A_initWatchdogTimer；关键差异：上电默认 WDT 开启！启动先停狗；WDTCTL 写入必须带 WDTPW=0x5A00；超时周期按 SMCLK/ACLK 计算；封装时保留统一错误码与超时。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-msp430f6xx-api-003](./r01-msp430f6xx-api-003.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗模块接线速查表：继电器模块（MSP430G2553 / F5529](./r01-msp430-tools-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx API 对照速查表：UART 初始化/发送（MSP430F6779 · R](./r01-msp430f6xx-api-002.md)

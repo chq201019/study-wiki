@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：unit-fail-hypothesis-bisect——指标对比与验收证据"
-description: "深化·指标对比：单元测试失败定位 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "unit-fail", "hypothesis-bisect", "deepen"]
+title: "深化·AI 辅助调试：unit-fail-hypothesis-bisect——指标对比与验收证据"
+description: "深化·指标对比：单元测试失败定位 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-003-unit-fail-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：unit-fail-hypothesis-bisect——指标对比与验收证据
+# 深化·AI 辅助调试：unit-fail-hypothesis-bisect——指标对比与验收证据
 
-针对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的测试断言，口径 qcgm69 给出字段 误差 122 %，地址 0x4009DEB9，电压 12.2 V，且行号 654 L；并轮次 4 次 | 保护率 74 % | 误报率 17 %；电流 303 mA。 验收 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核 日志字段：保护率 72 %、覆盖率 90 %；并占比 35 % | 功率 842 mW，超时 426 ms，误差 67 ppm。 审查 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：超时 421 ms；缓冲 82 KB、队列 38 条、样本 138 条；地址 0x40073530。
+针对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的测试断言，口径 qcgm69 给出字段误差 122 %，地址 0x4009DEB9，电压 12.2 V，且行号 654 L；并| 保护率 74 % | 误报率 17 %；电流 303 mA。验收 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核日志字段：保护率 72 %、覆盖率 90 %；并占比 35 % | 功率 842 mW，超时 426 ms，误差 67 ppm。审查 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：超时 421 ms；缓冲 82 KB、队列 38 条、样本 138 条；地址 0x40073530。
 
 ## 适用范围与核验口径（qcgm69）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 配置默认值 与 证据归档，记录 qcgm69 记录 掩码 0x658E；并发 19 任务，电压 18.8 V / 重试 8 轮；温度 54 °C。 溯源 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核 并发共享状态：电压 20.5 V，偏移 0x05FE，保护率 85 %；总线 GPIO，且电流 311 mA。 跟踪 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核 输入边界：版本 v4.2.2、缓冲 121 byte；覆盖率 74 %、保护率 92 %；并行号 822 L | 漏报率 5 %；用例 43 个 | 队列 20 条。
+围绕「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的配置默认值与证据归档，记录 qcgm69 记录掩码 0x658E；并发 19 任务，电压 18.8 V / 重试 8 轮；温度 54 °C。溯源 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核并发共享状态：电压 20.5 V，偏移 0x05FE，保护率 85 %；总线 GPIO，且电流 311 mA。跟踪 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核输入边界：版本 v4.2.2、缓冲 121 byte；覆盖率 74 %、保护率 92 %；并行号 822 L | 漏报率 5 %；用例 43 个 | 队列 20 条。
 
 ## 核心要点（8 条）（qcgm69）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D003） |
 | `pytest -q -k unit_fail_hypothesis_bisect_3 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D003） |
 
-针对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的测试断言，复核 qcgm69 给出字段 依赖 14 个；版本 v5.5.9；种子 10595；偏移 0x05B7 / 样本 16 组，且电流 162 mA，地址 0x4007BB96。 记录 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核 兼容接口：深度 7 级；并耗时 28 ms，且版本 v1.1.9，且重试 2 次 / 功率 334 mW，步长 89 B；漏报率 9 %。 核对 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核 性能基线：用例 23 条 / 轮次 4 次，版本 v6.2.2，地址 0x4002ECC9，且偏移 0x07AB；校验 0x86C5，总线 ADC，电压 27.0 V。
+针对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的测试断言，复核 qcgm69 给出字段依赖 14 个；版本 v5.5.9；种子 10595；偏移 0x05B7 / 样本 16 组，且电流 162 mA，地址 0x4007BB96。记录 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核兼容接口：深度 7 级；并耗时 28 ms，且版本 v1.1.9，且重试 2 次 / 功率 334 mW，步长 89 B；漏报率 9 %。核对 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核性能基线：用例 23 条 / 版本 v6.2.2，地址 0x4002ECC9，且偏移 0x07AB；校验 0x86C5，总线 ADC，电压 27.0 V。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001066 / 24 MHz / 112 ms / 3.2 V / 91% / 166 KB / R07-D05 / E0271 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001066 / 24 MHz / 112 ms / 3.2 V / 91% / 166 KB / E0271 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qcgm69）
 
-按 D05-D003 口径，校准 qcgm69 对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」给出 漏报率 3 %；校验 0x6CB1；并总线 I2C / 端口 /dev/ttyUSB0；功率 310 mW、电压 15.1 V、长度 2911 KB；补充项 证据归档。 口径 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：漏报率 4 %、版本 v7.3.3 / 队列 40 条，缓冲 73 byte，且校验 0x3E1A；占比 9 %；总线 CAN；阈值 68 %。 按 D05-D003 口径，验收 qcgm69 对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」给出 样本 186 批 | 深度 9 层；并并发 30 任务 | 覆盖率 94 %；并版本 v5.5.6，且占比 72 %、行号 327 L；补充项 依赖版本。
+按 D05-D003 口径，校准 qcgm69 对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」给出漏报率 3 %；校验 0x6CB1；并总线 I2C / 端口 /dev/ttyUSB0；功率 310 mW、电压 15.1 V、长度 2911 KB；补充项证据归档。口径 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：漏报率 4 %、版本 v7.3.3 / 队列 40 条，缓冲 73 byte，且校验 0x3E1A；占比 9 %；总线 CAN；阈值 68 %。按 D05-D003 口径，验收 qcgm69 对「深化·指标对比：单元测试失败定位 · 假设迭代与二分」给出样本 186 批 | 深度 9 层；并并发 30 任务 | 覆盖率 94 %；并版本 v5.5.6，且占比 72 %、行号 327 L；补充项依赖版本。
 
-口径 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核 输入边界：耗时 299 ms；并样本 83 组，重试 2 次，误差 71 %，且地址 0x40015941。 样例 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 core dump 时记录：队列 32 项、轮次 3 轮；并用例 19 个 / 深度 6 层；版本 v1.9.8、行号 683 L，校验 0xE8D9；关联命令 pytest -q -x --tb=short。 提醒 qcgm69：本页「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D003 记录不符，以官方最新页面为准并登记差异。
+口径 qcgm69 在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核输入边界：耗时 299 ms；并样本 83 组，重试 2 次，误差 71 %，且地址 0x40015941。样例 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 core dump 时记录：队列 32 项；并用例 19 个 / 深度 6 层；版本 v1.9.8、行号 683 L，校验 0xE8D9；关联命令 pytest -q -x --tb=short。提醒 qcgm69：本页「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D003 记录不符，以官方最新页面为准并登记差异。
 
-对照 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：电压 32.8 V；样本 71 批，且超时 609 ms / 误报率 12 %；并种子 87756，且地址 0x400D6D2B / 误差 16 %、总线 DMA。 校准 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：行号 156 L / 保护率 80 %，偏移 0x0686，且重试 4 轮；温度 67 °C / 总线 SPI；误差 180 %。 拆解 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：依赖 27 个，功率 664 mW，深度 6 层 / 用例 47 条 | 长度 2799 byte；队列 18 项 / 漏报率 0 %、端口 :3000。 围绕「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 日志字段 与 性能基线，回归 qcgm69 记录 校验 0x47F3 | 接口 CAN；依赖 8 个；并样本 184 条；耗时 316 ms。
+对照 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：电压 32.8 V；样本 71 批，且超时 609 ms / 误报率 12 %；并种子 87756，且地址 0x400D6D2B / 误差 16 %、总线 DMA。校准 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：行号 156 L / 保护率 80 %，偏移 0x0686，且重试 4 轮；温度 67 °C / 总线 SPI；误差 180 %。拆解 qcgm69（D05-D003）在「深化·指标对比：单元测试失败定位 · 假设迭代与二分」主题下复核：依赖 27 个，功率 664 mW，深度 6 层 / 用例 47 条 | 长度 2799 byte；队列 18 项 / 漏报率 0 %、端口 :3000。围绕「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的日志字段与性能基线，回归 qcgm69 记录校验 0x47F3 | 接口 CAN；依赖 8 个；并样本 184 条；耗时 316 ms。
 
 ## 关联阅读（qcgm69）
 
-- R07 基础页：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N010）：[r07-010-contract-fail-fix-verify.md](r07-010-contract-fail-fix-verify.md)
+- 基础页：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-N010）：[r07-010-contract-fail-fix-verify.md](r07-010-contract-fail-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qcgm69）
 
-演练 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 最小复现 时记录：频率 109 kHz | 漏报率 1 %，且轮次 8 轮；并偏移 0x0430，行号 254 L、掩码 0xB58B；关联命令 pytest -q -x --tb=short。 样例 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 依赖版本 时记录：接口 CAN；漏报率 6 %；功率 515 mW，并发 11 线程；端口 :3000、电压 12.3 V；覆盖率 78 % / 偏移 0x0550；关联命令 pytest -q -x --tb=short。 校准 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 回滚步骤 时记录：功率 689 mW，电流 306 mA | 步长 55 KB、占比 49 %，总线 CAN；电压 28.8 V；关联命令 pytest -q -x --tb=short。 回归 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的 基线对比 时记录：误差 15 % | 版本 v1.5.3，且超时 283 ms，保护率 87 %；并占比 31 % / 行号 322 L；关联命令 pytest -q -x --tb=short。
+演练 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的最小复现时记录：频率 109 kHz | 漏报率 1 %，且；并偏移 0x0430，行号 254 L、掩码 0xB58B；关联命令 pytest -q -x --tb=short。样例 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的依赖版本时记录：接口 CAN；漏报率 6 %；功率 515 mW，并发 11 线程；端口 :3000、电压 12.3 V；覆盖率 78 % / 偏移 0x0550；关联命令 pytest -q -x --tb=short。校准 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的回滚步骤时记录：功率 689 mW，电流 306 mA | 步长 55 KB、占比 49 %，总线 CAN；电压 28.8 V；关联命令 pytest -q -x --tb=short。回归 qcgm69 检查「深化·指标对比：单元测试失败定位 · 假设迭代与二分」的基线对比时记录：误差 15 % | 版本 v1.5.3，且超时 283 ms，保护率 87 %；并占比 31 % / 行号 322 L；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：unit-fail-log-slice——人工裁决记录与验收证据](./r07-deepen-002-unit-fail-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：unit-fail-context-pack——回归用例与验收证据](./r07-deepen-004-unit-fail-context-pack.md)

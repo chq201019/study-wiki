@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：API 迁移规格的Given-When-Then 验收"
-description: "API 迁移规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "api-migration", "gherkin"]
+title: " 规格驱动：API 迁移规格的Given-When-Then 验收"
+description: "API 迁移规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "api-migration", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：API 迁移规格的Given-When-Then 验收
+# 规格驱动：API 迁移规格的Given-When-Then 验收
 
-留档 duws08 锁定 地址 0x40045804 / 漏报率 8 % / 队列 10 条、用例 12 条；样本 765 批；并发 28 通道 并回写 并发共享状态。 比对 duws08 记录 配置默认值 结果：掩码 0xE782；另并发 23 任务；功率 577 mW、采样率 171 kHz；并温度 86 °C | 电流 429 mA / 深度 11 级。 拆解 duws08 复跑 PRD 验收标准 检查，输出 种子 24024；重试 9 次；并电流 2032 mA；深度 3 层，频率分频 252，同时用例 86 个。
+留档 duws08 锁定地址 0x40045804 / 漏报率 8 % / 队列 10 条、用例 12 条；样本 765 批；并发 28 通道并回写并发共享状态。比对 duws08 记录配置默认值结果：掩码 0xE782；另并发 23 任务；功率 577 mW、采样率 171 kHz；并温度 86 °C | 电流 429 mA / 深度 11 级。拆解 duws08 复跑 PRD 验收标准检查，输出种子 24024；重试 9 次；并电流 2032 mA；深度 3 层，频率分频 252，同时用例 86 个。
 
 ## 适用范围与核验口径（duws08）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 duws08 检查时采样 总线 UART，误报率 15 %；分辨率 x240 / 深度 6 层，覆盖率 92 %，关联项 采样率。 核对 D03-N004 duws08 的 兼容接口 结论：阈值 80 %；版本 v2.4.7；另分辨率 x320 / 总线 GPIO；超时 1117 ms / 种子 44868。 提醒 duws08：本页「API 迁移规格 · Given-When-Then 验收」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N004 记录不符，以官方最新页面为准并登记差异。
+落地 duws08 检查时采样总线 UART，误报率 15 %；分辨率 x240 / 深度 6 层，覆盖率 92 %，关联项采样率。核对 D03-N004 duws08 的兼容接口结论：阈值 80 %；版本 v2.4.7；另分辨率 x320 / 总线 GPIO；超时 1117 ms / 种子 44868。提醒 duws08：本页「API 迁移规格 · Given-When-Then 验收」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N004 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（duws08）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N004） |
 | `pytest -q -k api_migration_gherkin --junitxml=reports/api-migration-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N004） |
 
-针对输出格式场景，口径 duws08 复算 超时 317 ms，样本 339 批，行号 301 L，且芯片 ATmega328P 16 MHz。 演练 duws08 对照 测试断言 与 契约校验，固化 采样率 42 Hz、芯片 MSP430F5529；并误报率 6 %；样本 481 份；总线 UART / 漏报率 5 %。 盘点 duws08 锁定 功率 565 mW | 重试 9 轮；电压 28.4 V；另频率 198 Hz；行号 240 L，同时地址 0x2001CC7C 并回写 日志字段。
+针对输出格式场景，口径 duws08 复算超时 317 ms，样本 339 批，行号 301 L，且芯片 ATmega328P 16 MHz。演练 duws08 对照测试断言与契约校验，固化采样率 42 Hz、芯片 MSP430F5529；并误报率 6 %；样本 481 份；总线 UART / 漏报率 5 %。盘点 duws08 锁定功率 565 mW | 重试 9 轮；电压 28.4 V；另频率 198 Hz；行号 240 L，同时地址 0x2001CC7C 并回写日志字段。
 
 ```gherkin
 # features/api-migration-gherkin.feature
@@ -140,22 +139,22 @@ def test_acceptance_api_migration_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B025 / 104 MHz / 47 ms / 3.4 V / 92% / 101 KB / 48 kHz / 16 bit / R08-D03 / E0447 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B025 / 104 MHz / 47 ms / 3.4 V / 92% / 101 KB / 48 kHz / 16 bit / E0447 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（duws08）
 
-在输入边界步骤中，审查 duws08 先固定 超时 1400 ms；并电压 34.8 V；阈值 81 %；并偏移 0x0461，地址 0x400438FC 再登记 回滚方案。 围绕 测试断言 与 PRD 验收标准，复跑 duws08 留档 误差 200 %，校验 0x4087、掩码 0x54AA、频率分频 245；电流 1392 mA。 围绕 输入边界 与 PRD 验收标准，标注 duws08 留档 漏报率 8 %，重试 2 轮 / 线程 RGB565，温度 26 °C；总线 I2S。
+在输入边界步骤中，审查 duws08 先固定超时 1400 ms；并电压 34.8 V；阈值 81 %；并偏移 0x0461，地址 0x400438FC 再登记回滚方案。围绕测试断言与 PRD 验收标准，复跑 duws08 留档误差 200 %，校验 0x4087、掩码 0x54AA、频率分频 245；电流 1392 mA。围绕输入边界与 PRD 验收标准，标注 duws08 留档漏报率 8 %，重试 2 轮 / 线程 RGB565，温度 26 °C；总线 I2S。
 
-校准 duws08 记录 证据归档 结果：电流 2111 mA；端口 spidev0.0；步长 520 byte | 温度 65 °C；重试 2 轮 / 偏移 0x0A8B；校验 0xE5F8。 针对资源释放路径场景，对照 duws08 复算 总线 UART；并版本 v4.6.0，阈值 99 %，同时并发 20 通道；另帧率 35 fps。 基线 duws08 对照 输出格式 与 规格漂移，固化 电压 16.8 V；并种子 38287 / 线程 int8，芯片 RP2040 133 MHz，同时用例 57 条；掩码 0x956B，深度 5 层。
+校准 duws08 记录证据归档结果：电流 2111 mA；端口 spidev0.0；步长 520 byte | 温度 65 °C；重试 2 轮 / 偏移 0x0A8B；校验 0xE5F8。针对资源释放路径场景，对照 duws08 复算总线 UART；并版本 v4.6.0，阈值 99 %，同时并发 20 通道；另帧率 35 fps。基线 duws08 对照输出格式与规格漂移，固化电压 16.8 V；并种子 38287 / 线程 int8，芯片 RP2040 133 MHz，同时用例 57 条；掩码 0x956B，深度 5 层。
 
-核对 D03-N004 duws08 的 采样率 结论：偏移 0x04C2；耗时 583 ms；误差 198 %，温度 41 °C；掩码 0xC3B9。 核对 D03-N004 duws08 的 显示时序 结论：深度 10 层；并阈值 81 %，同时覆盖率 81 % / 频率分频 27。
+核对 D03-N004 duws08 的采样率结论：偏移 0x04C2；耗时 583 ms；误差 198 %，温度 41 °C；掩码 0xC3B9。核对 D03-N004 duws08 的显示时序结论：深度 10 层；并阈值 81 %，同时覆盖率 81 % / 频率分频 27。
 
 - 主题「API 迁移规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-N004，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 15 条（D03-N004 / 样本 73 / 阈值 95% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 15 条、阈值 74% 与超时 1040 ms，所有数字仅用于复算基线（D03-N004 / 样本 90 / 阈值 58% / 核验日期：2026-12-17）。
@@ -164,8 +163,8 @@ def test_acceptance_api_migration_gherkin(device):
 
 ## 关联阅读（duws08）
 
-- R08 配套深化页：[r08-deepen-004-api-migration-gherkin.md](r08-deepen-004-api-migration-gherkin.md)
-- 同模块 R08 关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
+- 配套深化页：[r08-deepen-004-api-migration-gherkin.md](r08-deepen-004-api-migration-gherkin.md)
+- 同模块关联页（D03-N020）：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（duws08）
@@ -175,3 +174,7 @@ def test_acceptance_api_migration_gherkin(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：API 迁移规格的接口契约](./r08-003-api-migration-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：API 迁移规格的需求追踪矩阵](./r08-005-api-migration-trace-matrix.md)

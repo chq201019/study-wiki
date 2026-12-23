@@ -1,18 +1,16 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：IO_BANK0 FUNCSEL 复用寄存器（RP2040 ↔ RP2350 · R02-006）"
-description: "RP2040 ↔ RP2350 外设/寄存器速查表：IO_BANK0 FUNCSEL 复用寄存器；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：IO_BANK0 FUNCSEL 复用寄存器（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 外设/寄存器速查表：IO_BANK0 FUNCSEL 复用寄存器；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/外设/寄存器"
   - "series/rp2040-rp2350-cross"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
 series: "rp2040-rp2350-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：IO_BANK0 FUNCSEL 复用寄存器（RP2040 ↔ RP2350 · R02-006）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：IO_BANK0 FUNCSEL 复用寄存器（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **IO_BANK0 FUNCSEL 复用寄存器 / 中断优先级与并发**：PIO1_IRQ_0 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · IO_BANK0 FUNCSEL 复用寄存器**：禁止把其他系列寄存器/位域套用到 RP2040 ↔ RP2350；panic: ...（assert/内存越界） 是「IO_BANK0 FUNCSEL 复用寄存器」高发异常；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（IO_BANK0 FUNCSEL 复用寄存器）**：运用 picotool reboot -u、openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 或调试器读回 POWMAN 低功耗寄存器（仅 RP2350） 与外设状态寄存器；结合 3V3/VSYS/VBUS/GND（电源） 的实测波形/电平判断是设置故障还是电气故障。
-11. **IO_BANK0 FUNCSEL 复用寄存器｜迁移与兼容性查验**：本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 等目标寄存器逐项复验。
+11. **IO_BANK0 FUNCSEL 复用寄存器｜迁移与兼容性查验**：本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 等目标寄存器逐项复验。
 12. **IO_BANK0 FUNCSEL 复用寄存器 / 来源与边界说明**：核验日期 2026-12-16；参照 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x TIMER · RP2040 · RP2040 ↔ RP2350 · R02-006
+// pico-sdk 2.1.x TIMER · RP2040 · RP2040 ↔ RP2350 · 
 // 主题: IO_BANK0 FUNCSEL 复用寄存器 | 焦点: POWMAN 低功耗寄存器（仅 RP2350）
 #include "pico/stdlib.h"
 #include "hardware/timer.h"
@@ -85,7 +83,7 @@ int main(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x TIMER · RP2350 · RP2040 ↔ RP2350 · R02-006
+// pico-sdk 2.1.x TIMER · RP2350 · RP2040 ↔ RP2350 · 
 // 主题: IO_BANK0 FUNCSEL 复用寄存器 | 焦点: POWMAN 低功耗寄存器（仅 RP2350）
 #include "pico/stdlib.h"
 #include "hardware/timer.h"
@@ -102,7 +100,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 RP2040 ↔ RP2350 的「IO_BANK0 FUNCSEL 复用寄存器」复核清单排查 POWMAN 低功耗寄存器（仅 RP2350） 与 RP2350：IO_BANK0_GPIOx_INTR0–3，以免把其他系列或旧版本的设置套用到本页对象。 本表为跨平台对照，涉及 RP2040 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 RP2040 ↔ RP2350 的「IO_BANK0 FUNCSEL 复用寄存器」复核清单排查 POWMAN 低功耗寄存器（仅 RP2350） 与 RP2350：IO_BANK0_GPIOx_INTR0–3，以免把其他系列或旧版本的设置套用到本页对象。本表为跨平台对照，涉及 RP2040 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,21 +114,21 @@ int main(void) {
 
 - 本页为跨平台对照，涉及 RP2040 与 RP2350 两侧；迁移前先比对本篇「IO_BANK0 FUNCSEL 复用寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「IO_BANK0 FUNCSEL 复用寄存器」在 POWMAN 低功耗寄存器（仅 RP2350） 上搭建最小复验，记录 `picotool load -x build/blink.uf2` 的输出，并查验 `SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致）` 的读回值。
-- 任务 B：以 RP2350：IO_BANK0_GPIOx_INTR0–3 作交叉复核，对照 `WATCHDOG_CTRL/TICK/LOAD` 与 `IO_IRQ_BANK0_NS` 复核周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 RP2350：IO_BANK0_GPIOx_INTR0–3 作交叉复核，对照 `WATCHDOG_CTRL/TICK/LOAD` 与 `IO_IRQ_BANK0_NS` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「进入 BOOTSEL 失败（Flash 启动代码损坏）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: IO_BANK0 FUNCSEL 复用寄存器 | 焦点: POWMAN 低功耗寄存器（仅 RP2350）
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
 minicom -D /dev/ttyACM0 -b 115200
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -149,4 +147,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-rp2040-rp2350-cross-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-rp2040-rp2350-cross-periph-007.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：外设时钟使](./r02-rp2040-rp2350-cross-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：PIO 输](./r02-rp2040-rp2350-cross-periph-007.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF52 引脚映射速查表：PIN_CNF 复用与调试引脚（nRF52833-DK · R02-004）"
-description: "nRF52 引脚映射速查表：PIN_CNF 复用与调试引脚；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 引脚映射速查表：PIN_CNF 复用与调试引脚（nRF52833-DK）"
+description: "nRF52 引脚映射速查表：PIN_CNF 复用与调试引脚；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
   - "series/nrf52"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52833-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 引脚映射速查表：PIN_CNF 复用与调试引脚（nRF52833-DK · R02-004）
+# nRF52 引脚映射速查表：PIN_CNF 复用与调试引脚（nRF52833-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（PIN_CNF 复用与调试引脚）**：无源蜂鸣器（TIMER PWM）、WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）、I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD） 设计电平与限流。
 9. **PIN_CNF 复用与调试引脚｜低功耗与定时引脚约束**：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；低功耗唤醒引脚需来自 CLOCK_LFCLKSRC/LFCLKSTAT 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **PIN_CNF 复用与调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（Adafruit Feather nRF52840、nRF52840-DK）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对 · PIN_CNF 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **迁移与原理图复用比对 · PIN_CNF 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **核验与来源（PIN_CNF 复用与调试引脚）**：核验日期 2026-12-16；依据 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52833-DK · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52833-DK · 
  * 主题: PIN_CNF 复用与调试引脚 | 焦点: P0.02（AIN0，SAADC 输入） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -78,7 +76,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（nRF52833-DK）的「PIN_CNF 复用与调试引脚」场景，先锁定焦点资源 P0.02（AIN0，SAADC 输入） 与 P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（nRF52833-DK）的「PIN_CNF 复用与调试引脚」场景，先锁定焦点资源 P0.02（AIN0，SAADC 输入） 与 P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「PIN_CNF 复用与调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（nRF52833-DK）：围绕「PIN_CNF 复用与调试引脚」在 P0.02（AIN0，SAADC 输入） 上搭建最小测试，记录 `nrfjprog --eraseall` 的输出，并复核 `GPIOTE_INTENSET/EVENTS_IN[n]` 的读回值。
-- 任务 B：以 P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭） 作交叉查验，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭） 作交叉查验，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）」边界场景，按本篇定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | nRF52 | nRF52833-DK
+#  复核命令单 | nRF52 | nRF52833-DK
 # 主题: PIN_CNF 复用与调试引脚 | 焦点: P0.02（AIN0，SAADC 输入）
 west build -t menuconfig
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-nrf52-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-pinout-005.md)
+
+---
+
+**上一篇**：[nRF52 引脚映射速查表：定时器通道与 PWM 输出引脚（nRF52832-DK ·](./r02-nrf52-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 引脚映射速查表：低功耗唤醒引脚（Seeed XIAO nRF52840 ·](./r02-nrf52-pinout-005.md)

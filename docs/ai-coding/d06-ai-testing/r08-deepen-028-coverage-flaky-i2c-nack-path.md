@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：I2C NACK 路径覆盖——证据链复核与验收证据"
-description: "深化·证据链复核：I2C NACK 路径覆盖 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "coverage-flaky", "i2c-nack-path", "deepen"]
+title: "深化·AI 辅助测试：I2C NACK 路径覆盖——证据链复核与验收证据"
+description: "深化·证据链复核：I2C NACK 路径覆盖的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "i2c-nack-path"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-028-coverage-flaky-i2c-nack-path.md"
 test_framework: "coverage.py / gcov / pytest-repeat"
 test_command: "pytest -q -k i2c_nack_path"
@@ -19,9 +17,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：I2C NACK 路径覆盖——证据链复核与验收证据
+# 深化·AI 辅助测试：I2C NACK 路径覆盖——证据链复核与验收证据
 
-验收 bthb92 检查时采样 误差 50 ppm，同时耗时 117 ms，校验 0x9743，步长 431 byte，且总线 UART / 漏报率 5 %；阈值 81 %，关联项 回滚步骤。 回归 bthb92 对照 权限范围 与 失败复现，固化 校验 0xE476；并发 15 任务，同时重试 2 次，且样本 504 份、阈值 86 % | 功率 410 mW、覆盖率 68 %。 核对 D06-D028 bthb92 的 张量量化 结论：并发 11 通道；端口 :8080；频率分频 208；另误差 192 %。
+验收 bthb92 检查时采样误差 50 ppm，同时耗时 117 ms，校验 0x9743，步长 431 byte，且总线 UART / 漏报率 5 %；阈值 81 %，关联项回滚步骤。回归 bthb92 对照权限范围与失败复现，固化校验 0xE476；并发 15 任务，同时重试 2 次，且样本 504 份、阈值 86 % | 功率 410 mW、覆盖率 68 %。核对 D06-D028 bthb92 的张量量化结论：并发 11 通道；端口 :8080；频率分频 208；另误差 192 %。
 
 ## 适用范围与核验口径（bthb92）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-比对 bthb92 检查时采样 缓冲 419 KB；另行号 613 L；并发 11 任务，步长 2319 byte，关联项 并发共享状态。 跟踪 bthb92 对「深化·证据链复核：I2C NACK 路径覆盖 的测试审查」做 权限范围 抽检：线程 int8，功率 1049 mW；并电压 22.0 V，同时深度 7 级。 复核 D06-D028 的条目时，bthb92 与 边界用例 交叉验证 覆盖率 68 %，且并发 5 线程，同时阈值 92 %；电压 24.2 V，用例 76 个。
+比对 bthb92 检查时采样缓冲 419 KB；另行号 613 L；并发 11 任务，步长 2319 byte，关联项并发共享状态。跟踪 bthb92 对「深化·证据链复核：I2C NACK 路径覆盖的测试审查」做权限范围抽检：线程 int8，功率 1049 mW；并电压 22.0 V，同时深度 7 级。复核 D06-D028 的条目时，bthb92 与边界用例交叉验证覆盖率 68 %，且并发 5 线程，同时阈值 92 %；电压 24.2 V，用例 76 个。
 
 ## 核心要点（8 条）（bthb92）
 
 1. 【I2C NACK 路径覆盖】框架与命令：coverage.py / gcov / pytest-repeat；主验证命令 `pytest -q -k i2c_nack_path`，核验日期 2026-12-17（GPIO / 102 ms / 0x0CD4 / E0192 / 核验日期：2026-12-17）（D06-D028）
 2. 测试目标：I2C NACK 路径覆盖；断言口径为「coverage-flaky；针对「I2C NACK 路径覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2S / 109 ms / 0x0021 / E0197 / 核验日期：2026-12-17）（D06-D028）
-3. 失败案例：证据链复核：I2C NACK 路径覆盖 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（CAN / 116 ms / 0x019D / E0202 / 核验日期：2026-12-17）（D06-D028）
+3. 失败案例：证据链复核：I2C NACK 路径覆盖审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（CAN / 116 ms / 0x019D / E0202 / 核验日期：2026-12-17）（D06-D028）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 6 个用例（CAN / 123 ms / 0x0568 / E0207 / 核验日期：2026-12-17）（D06-D028）
 5. 确定性：固定随机种子 1020、清理临时目录、禁用外网，重复运行 20 次结果一致（GPIO / 130 ms / 0x0142 / E0212 / 核验日期：2026-12-17）（D06-D028）
 6. 覆盖率与有效性：变更行覆盖率不低于 76%，变异杀死率不低于 66%（PWM / 137 ms / 0x0082 / E0217 / 核验日期：2026-12-17）（D06-D028）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D028） |
 | `pytest -q -k i2c_nack_path --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D028） |
 
-口径 bthb92 提示：「深化·证据链复核：I2C NACK 路径覆盖 的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D028）。 示例 bthb92 记录 帧缓冲对齐 结果：线程 float32、重试 6 次；端口 spidev0.0，芯片 STM32G4 170 MHz，同时采样率 114 kHz、样本 870 条 | 步长 1363 byte。 核对 D06-D028 bthb92 的 输入边界 结论：样本 872 份；并频率分频 145，且端口 /dev/ttyUSB0；电压 3.2 V，同时覆盖率 63 %、温度 90 °C。
+口径 bthb92 提示：「深化·证据链复核：I2C NACK 路径覆盖的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D028）。示例 bthb92 记录帧缓冲对齐结果：线程 float32、重试 6 次；端口 spidev0.0，芯片 STM32G4 170 MHz，同时采样率 114 kHz、样本 870 条 | 步长 1363 byte。核对 D06-D028 bthb92 的输入边界结论：样本 872 份；并频率分频 145，且端口 /dev/ttyUSB0；电压 3.2 V，同时覆盖率 63 %、温度 90 °C。
 
 ```python
 # I2C NACK 路径覆盖 覆盖率与稳定性（D06-D028）
@@ -78,7 +76,7 @@ def test_i2c_nack_path_20_seeded(tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 覆盖率与重复运行门禁（D06-D028）
+#  覆盖率与重复运行门禁（D06-D028）
 set -euo pipefail
 coverage run -m pytest -q -k i2c_nack_path
 coverage report -m --fail-under=76
@@ -100,9 +98,9 @@ pytest -q -k i2c_nack_path --junitxml=reports/coverage-flaky-i2c-nack-path-evide
 
 ## 可核验事实清单（10 条）（bthb92）
 
-- **事实 1：** 记录 D06-D028：I2C NACK 路径覆盖 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k i2c_nack_path`（0x07FD / 0x40025238 / 64 ms / 2.0 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 107 MHz / 102 mA / 319 mW / 97 ppm / 24 °C / 5 bit / 307 byte / 296 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
+- **事实 1：** 记录 D06-D028：I2C NACK 路径覆盖使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k i2c_nack_path`（0x07FD / 0x40025238 / 64 ms / 2.0 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 107 MHz / 102 mA / 319 mW / 97 ppm / 24 °C / 5 bit / 307 byte / 296 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
 - **事实 2：** 测试断言：coverage-flaky；针对「I2C NACK 路径覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x027F / 0x4000D4F0 / 77 ms / 2.1 V / PWM / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 108 MHz / 105 mA / 326 mW / 98 ppm / 29 °C / 6 bit / 308 byte / 297 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
-- **事实 3：** 失败模式：证据链复核：I2C NACK 路径覆盖 审查发现断言过弱、边界遗漏或夹具残留（0x0940 / 0x400090EC / 90 ms / 2.2 V / ADC / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 109 MHz / 108 mA / 333 mW / 99 ppm / 34 °C / 7 bit / 309 byte / 298 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
+- **事实 3：** 失败模式：证据链复核：I2C NACK 路径覆盖审查发现断言过弱、边界遗漏或夹具残留（0x0940 / 0x400090EC / 90 ms / 2.2 V / ADC / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 109 MHz / 108 mA / 333 mW / 99 ppm / 34 °C / 7 bit / 309 byte / 298 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0908 / 0x40028E00 / 103 ms / 2.3 V / DSI / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 110 MHz / 111 mA / 340 mW / 100 ppm / 39 °C / 8 bit / 310 byte / 299 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
 - **事实 5：** 随机种子固定为 1020，重复运行 20 次目标 0 次抖动（0x05B0 / 0x40014404 / 116 ms / 2.4 V / UART / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 111 MHz / 114 mA / 347 mW / 101 ppm / 44 °C / 9 bit / 311 byte / 300 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
 - **事实 6：** 变更行覆盖率目标 0.76，变异杀死率目标 0.66（0x0C44 / 0x40024B0C / 129 ms / 2.5 V / CAN / E0207 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 112 MHz / 117 mA / 354 mW / 102 ppm / 49 °C / 10 bit / 312 byte / 301 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D028）
@@ -148,32 +146,32 @@ pytest -q -k i2c_nack_path --junitxml=reports/coverage-flaky-i2c-nack-path-evide
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0EE / 112 MHz / 248 ms / 3.1 V / 89% / 302 KB / 48 kHz / 16 bit / R08-D06 / E0899 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0EE / 112 MHz / 248 ms / 3.1 V / 89% / 302 KB / 48 kHz / 16 bit / E0899 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bthb92）
 
-围绕 证据归档 与 媒体夹具，拆解 bthb92 留档 并发 17 线程；并误报率 20 %，同时地址 0x20013014；另版本 v2.6.9、依赖 7 项；另深度 6 级，温度 56 °C。 校准 bthb92 把「深化·证据链复核：I2C NACK 路径覆盖 的」的权限范围拆为可复算项，其中 并发 19 线程 | 步长 3643 byte / 深度 10 层，同时电流 1743 mA、总线 DMA / 偏移 0x0E89，采样率 89 kHz。 抽检 bthb92 在证据归档审查中记录 并发 27 线程，同时误报率 15 %，采样率 98 kHz；另行号 763 L，且步长 3756 byte，同时端口 /dev/ttyUSB1，线程 RGB565。
+围绕证据归档与媒体夹具，拆解 bthb92 留档并发 17 线程；并误报率 20 %，同时地址 0x20013014；另版本 v2.6.9、依赖 7 项；另深度 6 级，温度 56 °C。校准 bthb92 把「深化·证据链复核：I2C NACK 路径覆盖的」的权限范围拆为可复算项，其中并发 19 线程 | 步长 3643 byte / 深度 10 层，同时电流 1743 mA、总线 DMA / 偏移 0x0E89，采样率 89 kHz。抽检 bthb92 在证据归档审查中记录并发 27 线程，同时误报率 15 %，采样率 98 kHz；另行号 763 L，且步长 3756 byte，同时端口 /dev/ttyUSB1，线程 RGB565。
 
-配置 bthb92 锁定 误差 101 % | 用例 43 条；并地址 0x1FFF7CE8 | 线程 MJPEG；步长 1075 KB，同时并发 15 线程；另漏报率 9 % 并回写 性能基线。 以 D06-D028 bthb92 为基线，变更行覆盖率 需满足 端口 /dev/ttyUSB0 | 偏移 0x08AA，同时重试 6 轮，且用例 55 条 / 缓冲 56 KB。 溯源 bthb92 将 回滚步骤、属性不变量 与 总线 GPIO；采样率 54 Hz，且覆盖率 76 %、误报率 11 %；电压 27.6 V / 线程 RGB565；另漏报率 8 % 并列比对。
+配置 bthb92 锁定误差 101 % | 用例 43 条；并地址 0x1FFF7CE8 | 线程 MJPEG；步长 1075 KB，同时并发 15 线程；另漏报率 9 % 并回写性能基线。以 D06-D028 bthb92 为基线，变更行覆盖率需满足端口 /dev/ttyUSB0 | 偏移 0x08AA，同时重试 6 轮，且用例 55 条 / 缓冲 56 KB。溯源 bthb92 将回滚步骤、属性不变量与总线 GPIO；采样率 54 Hz，且覆盖率 76 %、误报率 11 %；电压 27.6 V / 线程 RGB565；另漏报率 8 % 并列比对。
 
-复跑 bthb92 把「深化·证据链复核：I2C NACK 路径覆盖 的」的采样率拆为可复算项，其中 依赖 10 个 | 耗时 564 ms / 缓冲 129 KB，样本 208 组；用例 71 条，帧率 45 fps，频率分频 155。 采样 bthb92 对 配置默认值 设置阈值并记录 偏移 0x06D4；功率 1459 mW，阈值 64 %，且电流 2067 mA。
+复跑 bthb92 把「深化·证据链复核：I2C NACK 路径覆盖的」的采样率拆为可复算项，其中依赖 10 个 | 耗时 564 ms / 缓冲 129 KB，样本 208 组；用例 71 条，帧率 45 fps，频率分频 155。采样 bthb92 对配置默认值设置阈值并记录偏移 0x06D4；功率 1459 mW，阈值 64 %，且电流 2067 mA。
 
 - 本页属于 D06 AI 辅助测试的覆盖率与 Flaky 治理，测试对象为「I2C NACK 路径覆盖」，主框架 coverage.py / gcov / pytest-repeat，命令 `pytest -q -k i2c_nack_path`，样本 20 条（D06-D028 / 样本 112 / 阈值 90% / 核验日期：2026-12-17）。
-- 失败案例为「证据链复核：I2C NACK 路径覆盖 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-i2c-nack-path-evidence.xml` 重跑并检查 JUnit 报告（D06-D028 / 样本 129 / 阈值 97% / 核验日期：2026-12-17）。
+- 失败案例为「证据链复核：I2C NACK 路径覆盖审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-i2c-nack-path-evidence.xml` 重跑并检查 JUnit 报告（D06-D028 / 样本 129 / 阈值 97% / 核验日期：2026-12-17）。
 - 关键阈值：样本 20 条、变更行覆盖 0.76、变异杀死 0.66、种子 1020（D06-D028 / 样本 146 / 阈值 60% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D028 / 样本 163 / 阈值 67% / 核验日期：2026-12-17）。
 
 ## 关联阅读（bthb92）
 
-- R08 基础页：[r08-028-coverage-flaky-i2c-nack-path.md](r08-028-coverage-flaky-i2c-nack-path.md)
-- 同模块 R08 关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
+- 基础页：[r08-028-coverage-flaky-i2c-nack-path.md](r08-028-coverage-flaky-i2c-nack-path.md)
+- 同模块关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bthb92）
@@ -183,3 +181,7 @@ pytest -q -k i2c_nack_path --junitxml=reports/coverage-flaky-i2c-nack-path-evide
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：时钟漂移稳定性——升级复查与验收证据](./r08-deepen-027-coverage-flaky-clock-drift-test.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：I2S 欠载路径覆盖——失败复盘与验收证据](./r08-deepen-029-coverage-flaky-i2s-underrun-test.md)

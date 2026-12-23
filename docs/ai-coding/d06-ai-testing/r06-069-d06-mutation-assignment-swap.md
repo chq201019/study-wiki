@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：赋值目标互换 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：赋值目标互换：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "assignment"]
+title: "变异测试与测试有效性：赋值目标互换的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：赋值目标互换：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "assignment"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：赋值目标互换 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：赋值目标互换的运算符/边界/返回值变异体与杀死率
 
-样例 ptra26：重试 7 轮，总线 ADC，电流 27 mA，样本 53 条，时钟 38 MHz，温度 41 °C。 样例 ptra26：功率 208 mW，步长 29 B，阈值 83 %，校验 0x122A，样本 18 份，掩码 0x4BB3；主题 变异测试与测试有效性：赋值目标互换。 示例 ptra26：校验 0xA17B、频率 76 kHz、时钟 134 MHz、重试 8 轮。
+样例 ptra26：重试 7 轮，总线 ADC，电流 27 mA，样本 53 条，时钟 38 MHz，温度 41 °C。样例 ptra26：功率 208 mW，步长 29 B，阈值 83 %，校验 0x122A，样本 18 份，掩码 0x4BB3；主题变异测试与测试有效性：赋值目标互换。示例 ptra26：校验 0xA17B、频率 76 kHz、时钟 134 MHz、重试 8 轮。
 
 ## 适用范围与核验口径（uwfkas）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ptra26：重试 4 轮、电压 1.8 V、超时 479 ms、频率 250 kHz、掩码 0xBC46。 记录 ptra26：校验 0xA17B、步长 3 B、电流 194 mA、样本 40 组。 核对 ptra26：重试 2 轮、温度 89 °C、功率 146 mW、样本 49 条。
+口径 ptra26：重试 4 轮、电压 1.8 V、超时 479 ms、频率 250 kHz、掩码 0xBC46。记录 ptra26：校验 0xA17B、步长 3 B、电流 194 mA、样本 40 组。核对 ptra26：重试 2 轮、温度 89 °C、功率 146 mW、样本 49 条。
 
 ## 核心要点（8 条）（uwfkas）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k assignment_swap` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-069） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-069） |
 
-配置 ptra26：温度 48 °C，电流 675 mA，重试 3 轮，超时 236 ms。 示例 ptra26：频率 766 kHz；掩码 0x3FC2；偏移 0x296B；功率 162 mW；温度 71 °C；样本 13 条。 跟踪 ptra26：校验 0xA17B、温度 59 °C、接口 DMA、功率 123 mW。
+配置 ptra26：温度 48 °C，电流 675 mA，重试 3 轮，超时 236 ms。示例 ptra26：频率 766 kHz；掩码 0x3FC2；偏移 0x296B；功率 162 mW；温度 71 °C；样本 13 条。跟踪 ptra26：校验 0xA17B、温度 59 °C、接口 DMA、功率 123 mW。
 
 ```python
 # 赋值目标互换 变异测试用例（D06-new-069）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=75% record=D06-new-069"
 
 ## 可核验事实清单（10 条）（uwfkas）
 
-- **事实 1：** 记录 D06-new-069：赋值目标互换 使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut results`（0x0EE9 / 192 ms / 1.8 V / CAN / E0118 / 核验日期：2026-12-17）（D06-new-069）
+- **事实 1：** 记录 D06-new-069：赋值目标互换使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut results`（0x0EE9 / 192 ms / 1.8 V / CAN / E0118 / 核验日期：2026-12-17）（D06-new-069）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「赋值目标互换」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AA5 / 205 ms / 1.9 V / DMA / E0121 / 核验日期：2026-12-17）（D06-new-069）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x0825 / 218 ms / 2.0 V / GPIO / E0124 / 核验日期：2026-12-17）（D06-new-069）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0AB1 / 231 ms / 2.1 V / DMA / E0127 / 核验日期：2026-12-17）（D06-new-069）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=75% record=D06-new-069"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A087 / 96 MHz / 145 ms / 3.3 V / 77% / 199 KB / R06-D06 / E01062 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A087 / 96 MHz / 145 ms / 3.3 V / 77% / 199 KB / E01062 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uwfkas）
 
-核对 ptra26：步长 13 KB；功率 769 mW；总线 GPIO；电流 486 mA。 基线 ptra26：校验 0xA17B；掩码 0x3FC2；阈值 86 %；步长 38 KB；时钟 65 MHz。 跟踪 ptra26：样本 53 份；步长 3 B；接口 PWM；功率 190 mW；命令 mutmut results。
+核对 ptra26：步长 13 KB；功率 769 mW；总线 GPIO；电流 486 mA。基线 ptra26：校验 0xA17B；掩码 0x3FC2；阈值 86 %；步长 38 KB；时钟 65 MHz。跟踪 ptra26：样本 53 份；步长 3 B；接口 PWM；功率 190 mW；命令 mutmut results。
 
-验收 ptra26：功率 696 mW，阈值 68 %，偏移 0x296B，温度 44 °C，掩码 0xBC46。 配置 ptra26：接口 CAN；频率 507 kHz；超时 452 ms；时钟 193 MHz；掩码 0xBC46；总线 UART。 口径 ptra26：阈值 57 %；步长 14 KB；样本 73 条；功率 841 mW；时钟 225 MHz。
+验收 ptra26：功率 696 mW，阈值 68 %，偏移 0x296B，温度 44 °C，掩码 0xBC46。配置 ptra26：接口 CAN；频率 507 kHz；超时 452 ms；时钟 193 MHz；掩码 0xBC46；总线 UART。口径 ptra26：阈值 57 %；步长 14 KB；样本 73 条；功率 841 mW；时钟 225 MHz。
 
-核对 ptra26：电压 2.8 V；重试 1 轮；偏移 0x296B；功率 836 mW；步长 55 B。 样例 ptra26：超时 352 ms；总线 SPI；电流 477 mA；校验 0x122A；偏移 0xCAA0；步长 61 KB。 配置 ptra26：步长 54 KB；掩码 0x3FC2；超时 47 ms；时钟 30 MHz。 配置 ptra26：校验 0xA17B，接口 GPIO，总线 I2C，掩码 0x8536，电流 296 mA，偏移 0x72DD。 跟踪 ptra26：阈值 71 %，功率 272 mW，电压 2.5 V，温度 34 °C。
+核对 ptra26：电压 2.8 V；重试 1 轮；偏移 0x296B；功率 836 mW；步长 55 B。样例 ptra26：超时 352 ms；总线 SPI；电流 477 mA；校验 0x122A；偏移 0xCAA0；步长 61 KB。配置 ptra26：步长 54 KB；掩码 0x3FC2；超时 47 ms；时钟 30 MHz。配置 ptra26：校验 0xA17B，接口 GPIO，总线 I2C，掩码 0x8536，电流 296 mA，偏移 0x72DD。跟踪 ptra26：阈值 71 %，功率 272 mW，电压 2.5 V，温度 34 °C。
 
 ## 关联阅读（uwfkas）
 
-- R06 配套深化页：[r06-deepen-069-d06-mutation-assignment-swap.md](r06-deepen-069-d06-mutation-assignment-swap.md)
-- 同模块 R06 关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
+- 配套深化页：[r06-deepen-069-d06-mutation-assignment-swap.md](r06-deepen-069-d06-mutation-assignment-swap.md)
+- 同模块关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ogv69：样本 67 条，阈值 94%，超时 476 ms，校验 0x0C34，I2C 总线 57 MHz，主题 变异测试与测试有效性：赋值目标互换，核验日期 2026-12-17。 记录 ogv69：样本 62 条，阈值 71%，超时 274 ms，校验 0x0A1E，I2C 总线 155 MHz，主题 变异测试与测试有效性：赋值目标互换，核验日期 2026-12-17。 记录 ogv69：样本 77 条，阈值 60%，超时 437 ms，校验 0x0A2F，CAN 总线 214 MHz，主题 变异测试与测试有效性：赋值目标互换，核验日期 2026-12-17。
+记录 ogv69：样本 67 条，阈值 94%，超时 476 ms，校验 0x0C34，I2C 总线 57 MHz，主题变异测试与测试有效性：赋值目标互换，核验日期 2026-12-17。记录 ogv69：样本 62 条，阈值 71%，超时 274 ms，校验 0x0A1E，I2C 总线 155 MHz，主题变异测试与测试有效性：赋值目标互换，核验日期 2026-12-17。记录 ogv69：样本 77 条，阈值 60%，超时 437 ms，校验 0x0A2F，CAN 总线 214 MHz，主题变异测试与测试有效性：赋值目标互换，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uwfkas）
 
-基线 ptra26：频率 789 kHz，掩码 0x3FC2，温度 37 °C，校验 0x122A。 示例 ptra26：掩码 0xDBD8、重试 4 次、频率 51 kHz、时钟 129 MHz。 配置 ptra26：频率 621 kHz，校验 0x035A，电流 776 mA，阈值 83 %。 示例 ptra26：掩码 0xDBD8；步长 27 KB；频率 592 kHz；总线 UART。 提醒 ptra26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：赋值目标互换」记录不符以官方最新页面为准。 核对 ptra26：记录 D06-new-069 的主题为「变异测试与测试有效性：赋值目标互换」，命令 mutmut results 的退出码与原始输出需一并归档。
+基线 ptra26：频率 789 kHz，掩码 0x3FC2，温度 37 °C，校验 0x122A。示例 ptra26：掩码 0xDBD8、重试 4 次、频率 51 kHz、时钟 129 MHz。配置 ptra26：频率 621 kHz，校验 0x035A，电流 776 mA，阈值 83 %。示例 ptra26：掩码 0xDBD8；步长 27 KB；频率 592 kHz；总线 UART。提醒 ptra26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：赋值目标互换」记录不符以官方最新页面为准。核对 ptra26：记录 D06-new-069 的主题为「变异测试与测试有效性：赋值目标互换」，命令 mutmut results 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：循环边界的运算符/边界/返回值变异体与杀死率](./r06-068-d06-mutation-loop-bound.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：超时单位变异的运算符/边界/返回值变异体与杀死率](./r06-070-d06-mutation-timeout-unit.md)

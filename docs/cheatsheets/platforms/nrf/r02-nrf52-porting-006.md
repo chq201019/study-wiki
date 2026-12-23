@@ -1,18 +1,16 @@
 ---
-title: "nRF52 移植/验证速查表：从 STM32F4 迁到 nRF52——DMA/缓存一致性迁移（STM32F4 → nRF52 · R02-006）"
-description: "nRF52 移植/验证速查表：DMA/缓存一致性迁移；适用 STM32F4 → nRF52 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 移植/验证速查表：从 STM32F4 迁到 nRF52——DMA/缓存一致性迁移（STM32F4 → nRF52）"
+description: "nRF52 移植/验证速查表：DMA/缓存一致性迁移；适用 STM32F4 → nRF52 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/移植/验证"
   - "series/nrf52"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "移植/验证"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / STM32F4 → nRF52 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 移植/验证速查表：从 STM32F4 迁到 nRF52——DMA/缓存一致性迁移（STM32F4 → nRF52 · R02-006）
+# nRF52 移植/验证速查表：从 STM32F4 迁到 nRF52——DMA/缓存一致性迁移（STM32F4 → nRF52）
 
-> **适用型号/版本**：nRF52（代表：STM32F4 → nRF52）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：nRF52（代表：STM32F4 → nRF52）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,10 +39,10 @@ sources:
 1. **迁移范围与版本基线 · 从 STM32F4 平台迁到 nRF52 平台**：目标为 nRF52（STM32F4 → nRF52），目标 SDK 为 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；源平台为 STM32F4（STM32CubeF4 v1.28.x）。本篇围绕「DMA/缓存一致性迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **核心差异总览（从 STM32F4 平台迁到 nRF52 平台）**：源 GPIO 模型 GPIOA_MODER；目标 GPIO 模型 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等）；源中断：向量表可重定位（SCB->VTOR），Bootloader 跳转需设置 MSP/VTOR；目标中断：Cortex-M4F NVIC：16 级优先级（3 bit 实现，部分位固定）。重点标记不能直接映射的引脚、寄存器与 API。
 3. **从 STM32F4 平台迁到 nRF52 平台｜引脚/封装/电气复核**：源引脚条件 PE0–PE15（FSMC/定时器复用，按封装），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 P1.00–P1.15（仅 nRF52840/52833，GPIO 扩展），电平 1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）。先建立引脚对照表并复核启动/调试/复用/驱动能力，必要时加电平转换。
-4. **从 STM32F4 平台迁到 nRF52 平台 / GPIO 初始化改写**：把源侧 HAL_PWR_EnterSLEEPMode() 改写为目标侧 nrf_gpio_pin_set()，并按 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） 设置方向/上下拉/复用；目标侧 P0.18 在 nRF52840 复位后为 RESET 功能，需按 UICR 设置
+4. **从 STM32F4 平台迁到 nRF52 平台 / GPIO 初始化改写**：把源侧 HAL_PWR_EnterSLEEPMode 改写为目标侧 nrf_gpio_pin_set，并按 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） 设置方向/上下拉/复用；目标侧 P0.18 在 nRF52840 复位后为 RESET 功能，需按 UICR 设置
 5. **中断与回调改写 · 从 STM32F4 平台迁到 nRF52 平台**：源运用 EXTI4，目标运用 SAADC_IRQn；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项复核。
 6. **定时器/PWM/时钟改写（从 STM32F4 平台迁到 nRF52 平台）**：源定时器 TIM1/TIM8（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（部分型号）；目标定时器 Watchdog（WDT）；将源寄存器 TIM2_CR1 与目标 RTC_PRESCALER 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
-7. **从 STM32F4 平台迁到 nRF52 平台｜低功耗/看门狗改写**：源低功耗 唤醒后 HSE 需重新起振；目标低功耗 System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；重写唤醒源、时钟门控与状态保存，比对看门狗超时/喂狗与复位行为，测量各模式电流。
+7. **从 STM32F4 平台迁到 nRF52 平台｜低功耗/看门狗改写**：源低功耗唤醒后 HSE 需重新起振；目标低功耗 System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；重写唤醒源、时钟门控与状态保存，比对看门狗超时/喂狗与复位行为，测量各模式电流。
 8. **从 STM32F4 平台迁到 nRF52 平台 / 工具链/构建改写**：目标构建命令 nrfjprog --eraseall；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 arm-none-eabi-gcc --version）不得直接复用，更新启动文件/链接脚本/板级设置。
 9. **5 步迁移法（要点版） · 从 STM32F4 平台迁到 nRF52 平台**：① 引脚/电源/电平查验；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归复验与记录；相应下方 5 步清单逐项打勾。
 10. **测试用例与回归（从 STM32F4 平台迁到 nRF52 平台）**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项测试；对比迁移前后频率、占空比、响应延迟与电流；保留 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 的构建与烧录记录。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_MODER | GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） | 按 DMA/缓存一致性迁移 改写并回归复验；R02-006 目标 nRF52 |
-| 中断与回调 | EXTI4 | SAADC_IRQn | 按 DMA/缓存一致性迁移 改写并回归复验；R02-006 目标 nRF52 |
-| 定时器/PWM | TIM2_CR1 | RTC_PRESCALER | 按 DMA/缓存一致性迁移 改写并回归测试；R02-006 目标 nRF52 |
-| 低功耗/唤醒 | RCC_AHB1ENR | CLOCK_LFCLKSRC/LFCLKSTAT | 按 DMA/缓存一致性迁移 改写并回归复验；R02-006 目标 nRF52 |
-| 工具链/烧录 | arm-none-eabi-gcc --version | nrfjprog --eraseall | 按 DMA/缓存一致性迁移 改写并回归复验；R02-006 目标 nRF52 |
+| GPIO 引脚/复用 | GPIOA_MODER | GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） | 按 DMA/缓存一致性迁移改写并回归复验；目标 nRF52 |
+| 中断与回调 | EXTI4 | SAADC_IRQn | 按 DMA/缓存一致性迁移改写并回归复验；目标 nRF52 |
+| 定时器/PWM | TIM2_CR1 | RTC_PRESCALER | 按 DMA/缓存一致性迁移改写并回归测试；目标 nRF52 |
+| 低功耗/唤醒 | RCC_AHB1ENR | CLOCK_LFCLKSRC/LFCLKSTAT | 按 DMA/缓存一致性迁移改写并回归复验；目标 nRF52 |
+| 工具链/烧录 | arm-none-eabi-gcc --version | nrfjprog --eraseall | 按 DMA/缓存一致性迁移改写并回归复验；目标 nRF52 |
 
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · STM32F4 → nRF52 · R02-006
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · STM32F4 → nRF52 · 
  * 主题: DMA/缓存一致性迁移 | 焦点: DEC1–DEC6 去耦电容引脚（按参考设计） */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -76,7 +74,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32F4 → nRF52 的「DMA/缓存一致性迁移」查验清单查验 DEC1–DEC6 去耦电容引脚（按参考设计） 与 P0.02（AIN0，SAADC 输入），防止把其他系列或旧版本的设定套用到本篇对象。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32F4 → nRF52 的「DMA/缓存一致性迁移」查验清单查验 DEC1–DEC6 去耦电容引脚（按参考设计） 与 P0.02（AIN0，SAADC 输入），防止把其他系列或旧版本的设定套用到本篇对象。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,26 +87,26 @@ void r02_gpio_init(const struct device *port) {
 ## 从 STM32F4 平台迁到 nRF52 平台（5 步）
 
 - 步骤 1（引脚与电气）：比对 STM32F4 与 nRF52 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 DEC1–DEC6 去耦电容引脚（按参考设计） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_MODER / HAL_PWR_EnterSLEEPMode() 改为目标侧 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） / nrf_gpio_pin_set()，并复验上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_MODER / HAL_PWR_EnterSLEEPMode 改为目标侧 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） / nrf_gpio_pin_set，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI4 到 SAADC_IRQn、TIM2_CR1 到 RTC_PRESCALER，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 CLOCK_LFCLKSRC/LFCLKSTAT 设置低功耗与唤醒，按 nrfjprog --eraseall 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STM32F4 → nRF52）：围绕「DMA/缓存一致性迁移」在 DEC1–DEC6 去耦电容引脚（按参考设计） 上搭建最小复验，记录 `nrfjprog --eraseall` 的输出，并查验 `GPIOTE_INTENSET/EVENTS_IN[n]` 的读回值。
-- 任务 B：以 P0.02（AIN0，SAADC 输入） 作交叉排查，对照 `TIMER_EVENTS_COMPARE[n]` 与 `TIMER0_IRQn` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 P0.02（AIN0，SAADC 输入） 作交叉排查，对照 `TIMER_EVENTS_COMPARE[n]` 与 `TIMER0_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）」边界场景，按本篇定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 → nRF52｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STM32F4 → nRF52｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | nRF52 | STM32F4 → nRF52
+#  复核命令单 | nRF52 | STM32F4 → nRF52
 # 主题: DMA/缓存一致性迁移 | 焦点: DEC1–DEC6 去耦电容引脚（按参考设计）
 west build -t menuconfig
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-nrf52-porting-007.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-porting-007.md)
+
+---
+
+**上一篇**：[nRF52 移植/验证速查表：从 STM32F4 迁到 nRF52——ADC/比较器迁移（STM](./r02-nrf52-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 移植/验证速查表：从 nRF5340 迁到 nRF52——错误码/日志语义迁移（nR](./r02-nrf52-porting-007.md)

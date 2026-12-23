@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：集成与契约失败 的假设迭代与二分定位"
-description: "集成与契约失败 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "contract-fail", "hypothesis-bisect"]
+title: "AI 辅助调试：集成与契约失败的假设迭代与二分定位"
+description: "集成与契约失败 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：集成与契约失败 的假设迭代与二分定位
+# AI 辅助调试：集成与契约失败的假设迭代与二分定位
 
-验收 eqzp60：频率 316 kHz；总线 PWM；电流 633 mA；步长 59 B。 配置 eqzp60：时钟 191 MHz，超时 536 ms，阈值 57 %，电压 2.6 V，样本 116 份；主题 集成与契约失败 · 假设迭代与二分定位。 口径 eqzp60：接口 GPIO，重试 5 轮，掩码 0x593C，总线 SPI，功率 755 mW，电流 478 mA。
+验收 eqzp60：频率 316 kHz；总线 PWM；电流 633 mA；步长 59 B。配置 eqzp60：时钟 191 MHz，超时 536 ms，阈值 57 %，电压 2.6 V，样本 116 份；主题集成与契约失败 · 假设迭代与二分定位。口径 eqzp60：接口 GPIO，重试 5 轮，掩码 0x593C，总线 SPI，功率 755 mW，电流 478 mA。
 
 ## 适用范围与核验口径（erlnca）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 eqzp60：时钟 148 MHz；频率 536 kHz；阈值 81 %；接口 ADC；电流 29 mA；重试 8 轮。 基线 eqzp60：重试 2 次、样本 50 条、超时 153 ms、阈值 55 %、总线 SPI。 对照 eqzp60：接口 UART、电压 2.5 V、温度 23 °C、频率 590 kHz。
+记录 eqzp60：时钟 148 MHz；频率 536 kHz；阈值 81 %；接口 ADC；电流 29 mA；重试 8 轮。基线 eqzp60：重试 2 次、样本 50 条、超时 153 ms、阈值 55 %、总线 SPI。对照 eqzp60：接口 UART、电压 2.5 V、温度 23 °C、频率 590 kHz。
 
 ## 核心要点（8 条）（erlnca）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-005） |
 | `pytest -q -k contract_fail_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-005） |
 
-核对 eqzp60：时钟 65 MHz；接口 GPIO；步长 28 B；偏移 0xE2FB。 归档 eqzp60：电压 3.0 V；功率 667 mW；时钟 114 MHz；温度 95 °C；频率 75 kHz；步长 53 KB。 对照 eqzp60：接口 ADC、掩码 0x98E6、温度 29 °C、重试 8 轮、时钟 51 MHz、超时 80 ms。
+核对 eqzp60：时钟 65 MHz；接口 GPIO；步长 28 B；偏移 0xE2FB。归档 eqzp60：电压 3.0 V；功率 667 mW；时钟 114 MHz；温度 95 °C；频率 75 kHz；步长 53 KB。对照 eqzp60：接口 ADC、掩码 0x98E6、温度 29 °C、重试 8 轮、时钟 51 MHz、超时 80 ms。
 
 ```python
 # 主题：集成与契约失败 · 假设迭代与二分定位（D05-new-005）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020E7 / 32 MHz / 241 ms / 3.3 V / 93% / 295 KB / R06-D05 / E0623 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020E7 / 32 MHz / 241 ms / 3.3 V / 93% / 295 KB / E0623 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（erlnca）
 
-样例 eqzp60：时钟 66 MHz，接口 ADC，阈值 72 %，步长 38 KB。 复核 eqzp60：掩码 0xF64E，校验 0xE461，频率 528 kHz，重试 8 轮，阈值 83 %，样本 51 份。 配置 eqzp60：步长 40 KB；电流 559 mA；接口 SPI；温度 47 °C；阈值 76 %；电压 2.5 V；命令 pytest -q -x --tb=short。
+样例 eqzp60：时钟 66 MHz，接口 ADC，阈值 72 %，步长 38 KB。复核 eqzp60：掩码 0xF64E，校验 0xE461，频率 528 kHz，重试 8 轮，阈值 83 %，样本 51 份。配置 eqzp60：步长 40 KB；电流 559 mA；接口 SPI；温度 47 °C；阈值 76 %；电压 2.5 V；命令 pytest -q -x --tb=short。
 
-记录 eqzp60：超时 123 ms；接口 PWM；电压 3.5 V；步长 4 KB。 基线 eqzp60：步长 26 KB；温度 39 °C；校验 0x9AAF；时钟 27 MHz；掩码 0x19B3；总线 CAN。 示例 eqzp60：电流 301 mA；接口 PWM；频率 724 kHz；温度 89 °C；步长 61 B；时钟 169 MHz。
+记录 eqzp60：超时 123 ms；接口 PWM；电压 3.5 V；步长 4 KB。基线 eqzp60：步长 26 KB；温度 39 °C；校验 0x9AAF；时钟 27 MHz；掩码 0x19B3；总线 CAN。示例 eqzp60：电流 301 mA；接口 PWM；频率 724 kHz；温度 89 °C；步长 61 B；时钟 169 MHz。
 
-复核 eqzp60：阈值 71 %，时钟 217 MHz，功率 462 mW，频率 492 kHz。 复核 eqzp60：频率 333 kHz，偏移 0x75C6，温度 49 °C，样本 107 组，接口 GPIO。 口径 eqzp60：超时 532 ms；偏移 0x75C6；掩码 0x593C；时钟 240 MHz。 跟踪 eqzp60：掩码 0xF64E，电流 863 mA，偏移 0xB2AE，时钟 59 MHz，电压 2.6 V。 归档 eqzp60：接口 ADC，超时 216 ms，重试 7 轮，样本 74 组。
+复核 eqzp60：阈值 71 %，时钟 217 MHz，功率 462 mW，频率 492 kHz。复核 eqzp60：频率 333 kHz，偏移 0x75C6，温度 49 °C，样本 107 组，接口 GPIO。口径 eqzp60：超时 532 ms；偏移 0x75C6；掩码 0x593C；时钟 240 MHz。跟踪 eqzp60：掩码 0xF64E，电流 863 mA，偏移 0xB2AE，时钟 59 MHz，电压 2.6 V。归档 eqzp60：接口 ADC，超时 216 ms，重试 7 轮，样本 74 组。
 
 ## 关联阅读（erlnca）
 
-- R06 配套深化页：[r06-deepen-005-contract-fail-hypothesis-bisect.md](r06-deepen-005-contract-fail-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-001）：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
+- 配套深化页：[r06-deepen-005-contract-fail-hypothesis-bisect.md](r06-deepen-005-contract-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-new-001）：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（erlnca）
 
-配置 eqzp60：超时 491 ms；频率 636 kHz；电压 2.3 V；温度 30 °C；阈值 73 %；校验 0x5ADD。 复核 eqzp60：电压 2.7 V；掩码 0x98E6；校验 0x9AAF；频率 98 kHz。 基线 eqzp60：掩码 0xF64E、温度 88 °C、步长 20 KB、重试 3 次、样本 104 组。 示例 eqzp60：超时 103 ms、总线 DMA、温度 48 °C、电流 547 mA、接口 I2C、步长 50 KB。 提醒 eqzp60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 eqzp60：记录 D05-new-005 的主题为「集成与契约失败 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+配置 eqzp60：超时 491 ms；频率 636 kHz；电压 2.3 V；温度 30 °C；阈值 73 %；校验 0x5ADD。复核 eqzp60：电压 2.7 V；掩码 0x98E6；校验 0x9AAF；频率 98 kHz。基线 eqzp60：掩码 0xF64E、温度 88 °C、步长 20 KB、重试 3 次、样本 104 组。示例 eqzp60：超时 103 ms、总线 DMA、温度 48 °C、电流 547 mA、接口 I2C、步长 50 KB。提醒 eqzp60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 eqzp60：记录 D05-new-005 的主题为「集成与契约失败 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：集成与契约失败的最小复现已观测证据](./r06-004-contract-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：集成与契约失败的调试上下文打包与修复验证](./r06-006-contract-fail-context-pack.md)

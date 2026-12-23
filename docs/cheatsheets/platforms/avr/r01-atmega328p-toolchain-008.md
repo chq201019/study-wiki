@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 工具链命令速查表：串口/ISP 权限（ATmega328PB · R01-008）"
-description: "ATmega328P 工具链命令速查表：串口/ISP 权限；适用 ATmega328PB 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 工具链命令速查表：串口/ISP 权限（ATmega328PB）"
+description: "ATmega328P 工具链命令速查表：串口/ISP 权限；适用 ATmega328PB 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328PB / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ATmega328P 工具链命令速查表：串口/ISP 权限（ATmega328PB · R01-008）
+# ATmega328P 工具链命令速查表：串口/ISP 权限（ATmega328PB）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328PB）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328PB）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -87,7 +85,7 @@ arduino-cli lib install "Adafruit GFX Library" && arduino-cli lib list
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「串口/ISP 权限」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「串口/ISP 权限」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「串口/ISP 权限」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ arduino-cli lib install "Adafruit GFX Library" && arduino-cli lib list
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-atmega328p-toolchain-005](./r01-atmega328p-toolchain-005.md)
+
+---
+
+**上一篇**：[ATmega328P 工具链命令速查表：反汇编/调试（Pro Mini 3.3V/5V · R0](./r01-atmega328p-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 工具链命令速查表：熔丝计算/备份（ATmega328P-PU (Ardui](./r01-atmega328p-toolchain-009.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32 跨系列 工具链命令速查表：OpenOCD 烧录（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 · R01-002）"
-description: "STM32 跨系列 工具链命令速查表：OpenOCD 烧录；适用 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 与 STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32 跨系列工具链命令速查表：OpenOCD 烧录（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）"
+description: "STM32 跨系列工具链命令速查表：OpenOCD 烧录；适用 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 与 STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32 跨系列 / STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 / STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL"
@@ -20,9 +18,9 @@ sources:
   - "STM32 跨系列 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32 跨系列 工具链命令速查表：OpenOCD 烧录（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 · R01-002）
+# STM32 跨系列工具链命令速查表：OpenOCD 烧录（STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）
 
-> **适用型号/版本**：STM32 跨系列（代表型号：STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）｜ **SDK/工具链**：STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32 跨系列（代表型号：STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1）｜ **SDK/工具链**：STM32CubeMX v6.14.x / STM32CubeIDE v1.19.x / HAL+LL ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ minicom -D /dev/ttyACM0 -b 115200
 
 ## 使用与核验建议
 
-本页聚焦 STM32 跨系列 的「OpenOCD 烧录」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦 STM32 跨系列的「OpenOCD 烧录」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 STM32 F0/F1/F2/F3/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：ST-LINK/CMSIS-DAP 接线 SWDIO/SWCLK/GND/VCC；目标供电与 BOOT0。
 - 边界条件：脚本化生成代码；核对时钟树/引脚复用/外设初始化，生成后编译验证。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ minicom -D /dev/ttyACM0 -b 115200
 - ST STM32CubeMX v6.14.x User Manual UM1718
 - ST STM32CubeIDE v1.19.x User Guide UM2609
 - ST AN5093 / AN5396 跨系列迁移应用笔记（2026-12 核验）
-- STM32 跨系列 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- STM32 跨系列官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ minicom -D /dev/ttyACM0 -b 115200
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-cross-toolchain-003](./r01-stm32-cross-toolchain-003.md)
+
+---
+
+**上一篇**：[STM32 跨系列工具链命令速查表：probe-rs 烧录（STM32 F0/F1/F2/F3](./r01-stm32-cross-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 跨系列工具链命令速查表：生成 bin/hex（STM32 F0/F1/F2/F3/](./r01-stm32-cross-toolchain-003.md)

@@ -1,15 +1,12 @@
 ---
 category: hardware
-description: LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存：面向 HW-06 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-HW-06-083）。
-round: R05
+description: LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存：面向 HW-06 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
 - IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - hardware
 - hw-06
 - 无线网络协议
@@ -27,20 +24,20 @@ verified_at: '2026-12-16'
 
 # LoRa 网关 SX1302 核心板：射频前端 PA/LNA 与共存
 
-> 主题记录 R05-HW-06-083：HW-06 的 LoRa 网关 SX1302 核心板 在 射频前端 PA/LNA 与共存 上涉及 LoRaWAN 远距离无线，本文把公式、代码、测量卡与错误码放在同一页。
+> 主题记录：HW-06 的 LoRa 网关 SX1302 核心板在射频前端 PA/LNA 与共存上涉及 LoRaWAN 远距离无线，本文把公式、代码、测量卡与错误码放在同一页。
 
 ## 知识点 1：LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存：基础适用条件
 
-LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存 常见误区是把典型值当作保证值；R05-HW-06-083 明确区分数据手册典型值、公式计算值与台架复核基线。R05-HW-06-083 把 LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存 当作端到端链路问题处理：从 GPIO25/RESET 物理层到 chirpstack-gateway-bridge 应用层逐段留证，任何单点假设都要被测量推翻。
+LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存常见误区是把典型值当作保证值；明确区分数据手册典型值、公式计算值与台架复核基线。把 LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存当作端到端链路问题处理：从 GPIO25/RESET 物理层到 chirpstack-gateway-bridge 应用层逐段留证，任何单点假设都要被测量推翻。
 
-R05-HW-06-083 将主题 LoRaWAN 远距离无线 与 基础 模式绑定，所有结论都带 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 的适用条件。
+ 将主题 LoRaWAN 远距离无线与基础模式绑定，所有结论都带 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 的适用条件。
 
-- 记录号：R05-HW-06-083；对象：LoRa 网关 SX1302 核心板（HW-06 / LoRaWAN 远距离无线）。
+- 记录号：；对象：LoRa 网关 SX1302 核心板（HW-06 / LoRaWAN 远距离无线）。
 - 关键约束：SX1302 支持 8 路并行接收 + 1 路发送（SX1250 射频前端），SPI 接口，GPS 1PPS 用于网关时间戳，树莓派/RK3568 搭 lora_pkt_fwd。
 - 目标模式：基础；主参考：Linux 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO25/RESET 电平/波形、LORAWAN_CONF 读回与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 同时成立（R05-HW-06-083）。
+- 核心判据：GPIO25/RESET 电平/波形、LORAWAN_CONF 读回与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 同时成立。
 
-下表把 R05-HW-06-083 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -50,89 +47,89 @@ R05-HW-06-083 将主题 LoRaWAN 远距离无线 与 基础 模式绑定，所有
 | F4 引脚/通道 | GPIO25/RESET；中断/事件 spi_irq |
 | F5 异常与边界 | -EPROBE_DEFER；ERROR: CONNECTIVITY LOST |
 | F6 公式/判据 | Ts=2^7/125 kHz=1.024 ms，12 B 载荷空中时间≈36.9 ms；占空比 0.1% 时最小间隔≈36.9 s |
-| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3；记录号 R05-HW-06-083 |
+| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：代码路径：LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存
 
-面向 LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存，R05-HW-06-083 按以下 基础 步骤执行；顺序可按板卡调整，但读回与接口验证不得跳过。若 LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存 涉及安全配置，R05-HW-06-083 在代码中禁止关闭证书校验或硬编码口令，私钥与令牌仅从安全存储读取。
+面向 LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存，按以下基础步骤执行；顺序可按板卡调整，但读回与接口验证不得跳过。若 LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存涉及安全配置，在代码中禁止关闭证书校验或硬编码口令，私钥与令牌仅从安全存储读取。
 
-可复现步骤（R05-HW-06-083）：
-1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）版本与目标型号，记录 R05-HW-06-083 的 HW-06 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）版本与目标型号，记录的 HW-06 基线与 2026-12-16 资料版本。
 2. 核对 GPIO25/RESET 的复用、外围匹配/上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 LORAWAN_CONF、spidev，调用 lora_pkt_fwd 并立即读回。
-4. 以 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件触发测试，保存 GPIO25/RESET 波形或抓包与 chirpstack-gateway-bridge 输出，按 R05-HW-06-083 记录延迟/吞吐/误差。
-5. 注入 -EPROBE_DEFER 对应异常，确认 spi_irq 计数、重连/保护动作与恢复时间符合本页故障树（R05-HW-06-083）。
+4. 以 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件触发测试，保存 GPIO25/RESET 波形或抓包与 chirpstack-gateway-bridge 输出，按记录延迟/吞吐/误差。
+5. 注入 -EPROBE_DEFER 对应异常，确认 spi_irq 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-HW-06-083，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
-# R05-HW-06-083 | LoRa 网关 SX1302 核心板 | EU868 868.1 MHz | SF7/BW125
+#  | LoRa 网关 SX1302 核心板 | EU868 868.1 MHz | SF7/BW125
 ls -l /dev/spidev0.0
 # lora_pkt_fwd：启动网关/节点收发（lora_pkt_fwd 或 chirpstack）；ToA 36.9 ms
 # chirpstack-gateway-bridge：检查 GPIO25/RESET 与 LORAWAN_CONF/spidev；失败查 dmesg | grep -i spi 或 -EPROBE_DEFER
-echo "case=R05-HW-06-083 freq=868.1 sf=7 toa_ms=36.9"
+echo "case= freq=868.1 sf=7 toa_ms=36.9"
 ```
 
-配套台架/网络检查命令（R05-HW-06-083，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-HW-06-083 台架/网络检查：LoRa 网关 SX1302 核心板 / 射频前端 PA/LNA 与共存
+#  台架/网络检查：LoRa 网关 SX1302 核心板 / 射频前端 PA/LNA 与共存
 # 期望：EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms；LORAWAN_CONF 读回与写入一致，GPIO25/RESET 电平/波形正常
 # 若失败：先查 spidev 状态位、-EPROBE_DEFER 与 ERROR: CONNECTIVITY LOST，再记录 EU868 868.1 MHz、SF7/BW125 kHz、12 B、发射 2 dBm、占空比 0.1%、DR0、空中时间 36.9 ms
-echo "case=R05-HW-06-083 batch=HW-06 topic=lorawan pin=GPIO25/RESET tool=Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3"
+echo "case= batch=HW-06 topic=lorawan pin=GPIO25/RESET tool=Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3"
 ```
 
 
-调试记录 R05-HW-06-083：LoRa 网关 SX1302 核心板 连接 broker6.example.net 时出现 ERROR: CONNECTIVITY LOST；先核对系统时间、证书链与 GPIO25/RESET 电平，再读回 LORAWAN_CONF/spidev，发现 lora_pkt_fwd 配置与对端不匹配；修改后复测通过并留下抓包证据。
+调试记录：LoRa 网关 SX1302 核心板连接 broker6.example.net 时出现 ERROR: CONNECTIVITY LOST；先核对系统时间、证书链与 GPIO25/RESET 电平，再读回 LORAWAN_CONF/spidev，发现 lora_pkt_fwd 配置与对端不匹配；修改后复测通过并留下抓包证据。
 
 ## 知识点 3：交付前检查：LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存
 
-如果 LoRa 网关 SX1302 核心板 涉及射频或安全配置，R05-HW-06-083 放行前额外确认天线连接、发射功率合规、证书私钥保护与调试口锁定。对 LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存 做交付评审（R05-HW-06-083），需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
+如果 LoRa 网关 SX1302 核心板涉及射频或安全配置，放行前额外确认天线连接、发射功率合规、证书私钥保护与调试口锁定。对 LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存做交付评审，需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
 
-R05-HW-06-083 交付前逐项勾选：
-- [ ] 确认 LoRa 网关 SX1302 核心板 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）与记录号 R05-HW-06-083 已归档。
-- [ ] 核对 R05-HW-06-083 的 GPIO25/RESET 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 LoRa 网关 SX1302 核心板型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）与记录号已归档。
+- [ ] 核对的 GPIO25/RESET 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 LORAWAN_CONF 与 spidev，确认 lora_pkt_fwd 调用成功且无 -EPROBE_DEFER。
-- [ ] 用频谱仪/示波器/抓包实测 R05-HW-06-083 的 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm。
-- [ ] 完成 基础 边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 ERROR: CONNECTIVITY LOST 注入。
-- [ ] 保存 R05-HW-06-083 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm。
+- [ ] 完成基础边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 ERROR: CONNECTIVITY LOST 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-HW-06-083 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-HW-06-083）：Linux Kernel Documentation；LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记；寄存器、引脚、射频/协议参数均为面向 LoRa 网关 SX1302 核心板 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Linux Kernel Documentation；LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记；寄存器、引脚、射频/协议参数均为面向 LoRa 网关 SX1302 核心板的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 4：LoRa 网关 SX1302 核心板跨平台对照与选型
 
-R05-HW-06-083 提醒移植 LoRa 网关 SX1302 核心板 时不要只改引脚：LORAWAN_CONF 位域、spi_irq 触发条件与 chirpstack-gateway-bridge 错误码语义都要逐项核对。R05-HW-06-083 的兼容矩阵把 LoRa 网关 SX1302 核心板 与相邻方案的差异归到三类：寄存器/API 命名、协议默认参数与射频/电气边界。
+ 提醒移植 LoRa 网关 SX1302 核心板时不要只改引脚：LORAWAN_CONF 位域、spi_irq 触发条件与 chirpstack-gateway-bridge 错误码语义都要逐项核对。的兼容矩阵把 LoRa 网关 SX1302 核心板与相邻方案的差异归到三类：寄存器/API 命名、协议默认参数与射频/电气边界。
 
-R05-HW-06-083 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-HW-06-083） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 开发板（树莓派/RK3568/全志） + lora_pkt_fwd + GPIO25/RESET | Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | LORAWAN_CONF、spi_irq 与 chirpstack-gateway-bridge 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-HW-06-083 所引 Linux Kernel Documentation；LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记 以 2026-12-16 核验；升级 SDK 或更换修订版后用 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 回归 lora_pkt_fwd 与 -EPROBE_DEFER。
+ 所引 Linux Kernel Documentation；LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记以 2026-12-16 核验；升级 SDK 或更换修订版后用 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 回归 lora_pkt_fwd 与 -EPROBE_DEFER。
 
-- 兼容提醒（R05-HW-06-083）：核对 GPIO25/RESET 复用、LORAWAN_CONF/spidev 位域与 spi_irq 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO25/RESET 复用、LORAWAN_CONF/spidev 位域与 spi_irq 语义，升级后按同一组用例重跑。
 
 ## 知识点 5：LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存：数据手册与协议规范口径
 
-树莓派/RK3568 常作为 LoRaWAN 网关主机（SX1302 核心板 + 网关桥接），lora_pkt_fwd 监听 UDP 1700 端口；因此在 R05-HW-06-083 中检查 LoRa 网关 SX1302 核心板 时，GPIO25/RESET 的外部条件与 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 必须一起核对。R05-HW-06-083 特别指出 LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存 不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。
+树莓派/RK3568 常作为 LoRaWAN 网关主机（SX1302 核心板 + 网关桥接），lora_pkt_fwd 监听 UDP 1700 端口；因此在中检查 LoRa 网关 SX1302 核心板时，GPIO25/RESET 的外部条件与 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 必须一起核对。特别指出 LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。
 
-- 平台事实（R05-HW-06-083）：树莓派/RK3568 常作为 LoRaWAN 网关主机（SX1302 核心板 + 网关桥接），lora_pkt_fwd 监听 UDP 1700 端口。
-- 对象与接口（R05-HW-06-083）：LoRa 网关 SX1302 核心板 必须同时核对 GPIO25/RESET、LORAWAN_CONF 与 spidev 的实测/读回条件。
-- 公式展开（R05-HW-06-083）：Ts=2^7/125 kHz=1.024 ms，12 B 载荷空中时间≈36.9 ms；占空比 0.1% 时最小间隔≈36.9 s。
+- 平台事实：树莓派/RK3568 常作为 LoRaWAN 网关主机（SX1302 核心板 + 网关桥接），lora_pkt_fwd 监听 UDP 1700 端口。
+- 对象与接口：LoRa 网关 SX1302 核心板必须同时核对 GPIO25/RESET、LORAWAN_CONF 与 spidev 的实测/读回条件。
+- 公式展开：Ts=2^7/125 kHz=1.024 ms，12 B 载荷空中时间≈36.9 ms；占空比 0.1% 时最小间隔≈36.9 s。
 
-R05-HW-06-083 的公式口径按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-HW-06-083 的核对基线（Linux 开发板（树莓派/RK3568/全志），2026-12-16 资料口径）：
+ 的核对基线（Linux 开发板（树莓派/RK3568/全志），2026-12-16 资料口径）：
 
-| 基线项（R05-HW-06-083） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 1.8 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 80 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
@@ -143,11 +140,11 @@ R05-HW-06-083 的核对基线（Linux 开发板（树莓派/RK3568/全志），2
 
 ## 知识点 6：LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存数据表与误差
 
-对 LoRa 网关 SX1302 核心板 的 射频前端 PA/LNA 与共存 做拉偏测试，R05-HW-06-083 把供电调到 1.8 V 的 ±10%、距离/负载按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 变化，观察是否仍在容差内。在 R05-HW-06-083 的复核表中，LoRa 网关 SX1302 核心板 的台架读数与理论值并列，误差按相对值或 dB 给出，超差必须能追溯到接线、固件或环境。
+对 LoRa 网关 SX1302 核心板的射频前端 PA/LNA 与共存做拉偏测试，把供电调到 1.8 V 的 ±10%、距离/负载按 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 变化，观察是否仍在容差内。在的复核表中，LoRa 网关 SX1302 核心板的台架读数与理论值并列，误差按相对值或 dB 给出，超差必须能追溯到接线、固件或环境。
 
-R05-HW-06-083 的测量/复核表（LoRaWAN 远距离无线，环境 25±2°C）：
+ 的测量/复核表（LoRaWAN 远距离无线，环境 25±2°C）：
 
-| 测量项（R05-HW-06-083） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 频率/调制 | EU868 868.1 MHz | SF7 / BW125 kHz | 频偏 ＜±10 ppm | 频谱仪 + 网关日志 |
 | 空中时间/占空比 | 12 B | ToA 36.9 ms | 间隔 ≥36.9 s | 计算 + 抓包时间戳 |
@@ -155,29 +152,33 @@ R05-HW-06-083 的测量/复核表（LoRaWAN 远距离无线，环境 25±2°C）
 | 入网/重连 | OTAA/ABP | Join 重试退避 1 s | DevNonce 递增 | 网关抓 JoinRequest/Accept |
 | 天线/合规 | GPIO25/RESET | 50 Ω + 匹配网络 | 杂散满足法规 | VNA + 频谱仪传导 |
 
-R05-HW-06-083 的数值口径为 datasheet，在 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件下用 Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3 复核；超差时按故障树核对 GPIO25/RESET 与 spidev。
+ 的数值口径为 datasheet，在 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 条件下用 Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3 复核；超差时按故障树核对 GPIO25/RESET 与 spidev。
 
 ## 知识点 7：LoRa 网关 SX1302 核心板：故障定位与保护动作
 
-R05-HW-06-083 提醒：错误码 -EPROBE_DEFER 在不同 SDK/固件版本中的数值可能变化，排错时应同时打印可读错误名与十六进制值。面对 LoRa 网关 SX1302 核心板 的异常，R05-HW-06-083 按“供电 1.8 V→共地→引脚/天线→LORAWAN_CONF 配置→spi_irq 计数→协议状态”六层排查。
+ 提醒：错误码 -EPROBE_DEFER 在不同 SDK/固件版本中的数值可能变化，排错时应同时打印可读错误名与十六进制值。面对 LoRa 网关 SX1302 核心板的异常，按“供电 1.8 V→共地→引脚/天线→LORAWAN_CONF 配置→spi_irq 计数→协议状态”六层排查。
 
-R05-HW-06-083 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-HW-06-083） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | GPIO25/RESET 复用、时钟/供电、LORAWAN_CONF 未使能 | 读回 LORAWAN_CONF 与 spidev，量供电 1.8 V | 按初始化顺序修复并回归 |
 | -EPROBE_DEFER | 配置错误/天线匹配/远端不可达/证书问题 | 查 spi_irq 计数、GPIO25/RESET 波形与抓包 | 修正配置、匹配或证书后重试 |
 | ERROR: CONNECTIVITY LOST | 信号弱/信道干扰/时序或超时不匹配 | 记录 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 SF7/BW125、ToA 36.9 ms、占空比 0.1%、12 B、发射 2 dBm 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-HW-06-083 的边界测试覆盖 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 -EPROBE_DEFER / ERROR: CONNECTIVITY LOST，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 EU868 868.1 MHz、SF7/BW125、12 B、2 dBm、ToA 36.9 ms 与 -EPROBE_DEFER / ERROR: CONNECTIVITY LOST，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-HW-06-083）：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 -EPROBE_DEFER 与 ERROR: CONNECTIVITY LOST；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 -EPROBE_DEFER 与 ERROR: CONNECTIVITY LOST；修复前后写回复盘表。
 
-## 交叉链接（R05-HW-06-083）
+## 交叉链接
 
-以下链接用于把 R05-HW-06-083 中的 LoRa 网关 SX1302 核心板 与 射频前端 PA/LNA 与共存 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 LoRa 网关 SX1302 核心板与射频前端 PA/LNA 与共存放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [HTTP 客户端 GET/POST 报文：错误码映射与重试策略（排错）](/docs/software/r05-sw01-net-programming/084-mqtt-05-16-error-retry)（软件编程 · SW-01）
 - [Rust 网络基础阶段：案例拆解与对照（多节点）](/docs/course/r05-cr06-rust-network-route/045-mqtt-01-18-case-compare)（课程路线 · CR-06）
-- [深化：ESP32-C2/C61 低成本 Wi-Fi/BLE：HAL/LL/SDK API 映射（量产）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-028)（芯片专栏 · CH-02）
+- [ESP32-C2/C61 低成本 Wi-Fi/BLE：HAL/LL/SDK API 映射（量产）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-028)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[LoRa 与蜂窝低功耗节点：信道规划与干扰避让（抓包）](./025-lorawan-14-13-channel-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[SIM/eSIM 卡座与保护：台架测量与验收判据（清单）](./027-lorawan-03-20-bench-acceptance.md)

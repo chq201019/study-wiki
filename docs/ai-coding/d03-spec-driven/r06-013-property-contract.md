@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：属性与变异测试 的接口契约"
-description: "属性与变异测试 · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "property", "contract"]
+title: "规格驱动：属性与变异测试的接口契约"
+description: "属性与变异测试 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：属性与变异测试 的接口契约
+# 规格驱动：属性与变异测试的接口契约
 
-核对 qecw29：接口 GPIO；功率 369 mW；超时 574 ms；时钟 146 MHz；偏移 0x2D16；掩码 0x2292。 跟踪 qecw29：接口 UART；温度 83 °C；重试 5 次；超时 296 ms；偏移 0x2D16；步长 37 B；主题 属性与变异测试 · 接口契约。 复核 qecw29：频率 196 kHz，超时 147 ms，阈值 73 %，偏移 0xE10B，重试 8 次。
+核对 qecw29：接口 GPIO；功率 369 mW；超时 574 ms；时钟 146 MHz；偏移 0x2D16；掩码 0x2292。跟踪 qecw29：接口 UART；温度 83 °C；重试 5 次；超时 296 ms；偏移 0x2D16；步长 37 B；主题属性与变异测试 · 接口契约。复核 qecw29：频率 196 kHz，超时 147 ms，阈值 73 %，偏移 0xE10B，重试 8 次。
 
 ## 适用范围与核验口径（pjofay）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 qecw29：样本 40 组、重试 6 次、超时 42 ms、阈值 64 %。 核对 qecw29：总线 CAN，偏移 0x44EE，重试 5 轮，掩码 0x55B3。 归档 qecw29：掩码 0xF980；校验 0xDD19；阈值 89 %；超时 58 ms；温度 63 °C。
+跟踪 qecw29：样本 40 组、重试 6 次、超时 42 ms、阈值 64 %。核对 qecw29：总线 CAN，偏移 0x44EE，重试 5 轮，掩码 0x55B3。归档 qecw29：掩码 0xF980；校验 0xDD19；阈值 89 %；超时 58 ms；温度 63 °C。
 
 ## 核心要点（8 条）（pjofay）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-013） |
 | `pytest -q -k property_contract --junitxml=reports/property-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-013） |
 
-记录 qecw29：校验 0x3625；功率 837 mW；步长 21 KB；重试 7 轮；偏移 0x2D16；掩码 0x2292。 跟踪 qecw29：掩码 0xF980；功率 750 mW；重试 5 次；电压 3.1 V；总线 GPIO。 核对 qecw29：电流 774 mA；总线 SPI；电压 3.6 V；温度 78 °C；样本 90 组。
+记录 qecw29：校验 0x3625；功率 837 mW；步长 21 KB；重试 7 轮；偏移 0x2D16；掩码 0x2292。跟踪 qecw29：掩码 0xF980；功率 750 mW；重试 5 次；电压 3.1 V；总线 GPIO。核对 qecw29：电流 774 mA；总线 SPI；电压 3.6 V；温度 78 °C；样本 90 组。
 
 ```yaml
 # openapi.yaml（D03-new-013）
@@ -142,27 +141,31 @@ def test_acceptance_property_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006058 / 64 MHz / 98 ms / 3.3 V / 72% / 152 KB / R06-D03 / E0637 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006058 / 64 MHz / 98 ms / 3.3 V / 72% / 152 KB / E0637 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pjofay）
 
-口径 qecw29：功率 555 mW；电流 574 mA；超时 538 ms；电压 3.2 V；偏移 0x2D16。 基线 qecw29：电流 828 mA，时钟 145 MHz，校验 0x5479，频率 427 kHz，阈值 89 %。 示例 qecw29：阈值 86 %；温度 30 °C；功率 527 mW；电压 3.1 V；样本 17 组；总线 PWM；命令 pytest --collect-only -q。
+口径 qecw29：功率 555 mW；电流 574 mA；超时 538 ms；电压 3.2 V；偏移 0x2D16。基线 qecw29：电流 828 mA，时钟 145 MHz，校验 0x5479，频率 427 kHz，阈值 89 %。示例 qecw29：阈值 86 %；温度 30 °C；功率 527 mW；电压 3.1 V；样本 17 组；总线 PWM；命令 pytest --collect-only -q。
 
-复核 qecw29：功率 249 mW；掩码 0x84DF；样本 119 组；时钟 204 MHz；重试 2 次；电流 663 mA。 复核 qecw29：频率 791 kHz；电流 897 mA；超时 240 ms；校验 0x1BE7；掩码 0x9437。 记录 qecw29：校验 0x3625；步长 16 KB；超时 442 ms；重试 5 次；功率 505 mW；电流 785 mA。
+复核 qecw29：功率 249 mW；掩码 0x84DF；样本 119 组；时钟 204 MHz；重试 2 次；电流 663 mA。复核 qecw29：频率 791 kHz；电流 897 mA；超时 240 ms；校验 0x1BE7；掩码 0x9437。记录 qecw29：校验 0x3625；步长 16 KB；超时 442 ms；重试 5 次；功率 505 mW；电流 785 mA。
 
-样例 qecw29：电压 2.4 V，超时 284 ms，功率 388 mW，样本 44 组，温度 78 °C。 复核 qecw29：步长 64 KB；接口 ADC；电流 700 mA；重试 5 轮。 核对 qecw29：掩码 0xF980；功率 70 mW；重试 3 次；电流 282 mA；阈值 64 %；电压 3.3 V。 示例 qecw29：时钟 141 MHz，功率 832 mW，样本 12 组，超时 462 ms。 核对 qecw29：接口 CAN；阈值 67 %；步长 57 B；电流 321 mA。
+样例 qecw29：电压 2.4 V，超时 284 ms，功率 388 mW，样本 44 组，温度 78 °C。复核 qecw29：步长 64 KB；接口 ADC；电流 700 mA；重试 5 轮。核对 qecw29：掩码 0xF980；功率 70 mW；重试 3 次；电流 282 mA；阈值 64 %；电压 3.3 V。示例 qecw29：时钟 141 MHz，功率 832 mW，样本 12 组，超时 462 ms。核对 qecw29：接口 CAN；阈值 67 %；步长 57 B；电流 321 mA。
 
 ## 关联阅读（pjofay）
 
-- R06 配套深化页：[r06-deepen-013-property-contract.md](r06-deepen-013-property-contract.md)
-- 同模块 R06 关联页（D03-new-021）：[r06-021-ci-prd.md](r06-021-ci-prd.md)
+- 配套深化页：[r06-deepen-013-property-contract.md](r06-deepen-013-property-contract.md)
+- 同模块关联页（D03-new-021）：[r06-021-ci-prd.md](r06-021-ci-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pjofay）
 
-跟踪 qecw29：偏移 0xC057；时钟 111 MHz；接口 CAN；电流 344 mA；功率 150 mW。 归档 qecw29：超时 447 ms、样本 113 组、掩码 0x6AC8、偏移 0xE10B。 基线 qecw29：偏移 0xC057、校验 0xDD19、超时 463 ms、电流 663 mA、步长 47 B、总线 SPI。 口径 qecw29：偏移 0xC057、阈值 68 %、步长 46 B、电压 1.8 V。 提醒 qecw29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 接口契约」记录不符以官方最新页面为准。 核对 qecw29：记录 D03-new-013 的主题为「属性与变异测试 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+跟踪 qecw29：偏移 0xC057；时钟 111 MHz；接口 CAN；电流 344 mA；功率 150 mW。归档 qecw29：超时 447 ms、样本 113 组、掩码 0x6AC8、偏移 0xE10B。基线 qecw29：偏移 0xC057、校验 0xDD19、超时 463 ms、电流 663 mA、步长 47 B、总线 SPI。口径 qecw29：偏移 0xC057、阈值 68 %、步长 46 B、电压 1.8 V。提醒 qecw29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 接口契约」记录不符以官方最新页面为准。核对 qecw29：记录 D03-new-013 的主题为「属性与变异测试 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的ADR 决策记录](./r06-012-property-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的Given-When-Then 验收](./r06-014-property-gherkin.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF52 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（nRF52833-DK · R03-004）"
-description: "nRF52 工具链命令速查表：I2C 时钟/上拉测量与波形捕获；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（nRF52833-DK）"
+description: "nRF52 工具链命令速查表：I2C 时钟/上拉测量与波形捕获；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf52"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52833-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（nRF52833-DK · R03-004）
+# nRF52 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（nRF52833-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 时钟/上拉测量与波形捕获） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-004 焦点: I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 时钟/上拉测量与波形捕获） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-004 焦点: P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 时钟/上拉测量与波形捕获） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-004 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 时钟/上拉测量与波形捕获） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-004 焦点: P0.26/P0.27（TWIM0 SDA/SCL 常用）；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 时钟/上拉测量与波形捕获） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R03-004 焦点: I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 时钟/上拉测量与波形捕获） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 时钟/上拉测量与波形捕获） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 时钟/上拉测量与波形捕获） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 时钟/上拉测量与波形捕获） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.26/P0.27（TWIM0 SDA/SCL 常用）；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 时钟/上拉测量与波形捕获） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · nRF52 · I2C 工具链 | 核验日期 2026-12-16
+#  · nRF52 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）
 west flash --runner nrfjprog
 nrfjprog --ids
@@ -73,73 +71,73 @@ nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R03-004 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-围绕 nRF52 的「I2C 时钟/上拉测量与波形捕获」，先在实板或仿真中复验 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，再对照 west build -b nrf52840dk/nrf52840 -p 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「I2C 时钟/上拉测量与波形捕获」，先在实板或仿真中复验 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'，再对照 west build -b nrf52840dk/nrf52840 -p 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_BUSY（TWIM 传输开展中）。
 - NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低）。
 - TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位。
-- 复现边界：R03-004 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C 时钟/上拉测量与波形捕获」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（nRF52833-DK）：围绕「I2C 时钟/上拉测量与波形捕获」在 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 上搭建最小复验，记录 `west --version` 的输出，并复核 `TWIM_TASKS_STARTTX` 的读回值。
-- 任务 B：以 west build -b nrf52840dk/nrf52840 -p 作交叉查验，对照 `TWIM_TASKS_STARTRX` 与 `P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）` 查验波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 west build -b nrf52840dk/nrf52840 -p 作交叉查验，对照 `TWIM_TASKS_STARTRX` 与 `P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低）」边界场景，按本页定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | nRF52 | nRF52833-DK
+#  复核命令单 | nRF52 | nRF52833-DK
 # 主题: I2C 时钟/上拉测量与波形捕获 | 总线: I2C | 焦点: arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；P0.26/P0.27（TWIM0 SDA/SCL 常用） | arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' / west build -b nrf52840dk/nrf52840 -p 复用与电平核对 | R03-004-P171 |
-| 寄存器与标志 | TWIM_PSEL.SDA / TWIM_FREQUENCY | 示例地址 0x13；按 nRF52840 Product Specification v1.11 读回 | R03-004-R607 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T577 |
-| 错误注入与恢复 | NRF_ERROR_BUSY（TWIM 传输进行中） | 轮询超时 22 ms；清标志后重试并记录波形 | R03-004-E090 |
-| 复核命令与证据 | `west flash --runner nrfjprog` | nRF52833-DK；保留日志/抓包/寄存器读回 | R03-004-C896 |
+| 本页引脚组合 | P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；P0.26/P0.27（TWIM0 SDA/SCL 常用） | arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' / west build -b nrf52840dk/nrf52840 -p 复用与电平核对 | |
+| 寄存器与标志 | TWIM_PSEL.SDA / TWIM_FREQUENCY | 示例地址 0x13；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_BUSY（TWIM 传输进行中） | 轮询超时 22 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west flash --runner nrfjprog` | nRF52833-DK；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） → TWIM_PSEL.SDA → NRF_ERROR_BUSY（TWIM 传输开展中） → `west flash --runner nrfjprog`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-nrf52-i2c-4747；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x6A 0xA9 0x37 0x73 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V288 |
-| V2 | `[S] 0x5B 0x60 0xFA 0x70 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V736 |
-| V3 | `[S] 0x4F 0x6A 0x15 0x4A [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V002 |
-| V4 | `[S] 0x49 0x85 0x8E 0x72 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V369 |
-| V5 | `[S] 0x23 0xB4 0x98 0x06 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V551 |
-| V6 | `[S] 0x60 0xC7 0x0C 0xFB [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V322 |
-| V7 | `[S] 0x38 0x76 0x15 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V229 |
-| V8 | `[S] 0x5F 0x4A 0x66 0xFB [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V352 |
+| V1 | `[S] 0x6A 0xA9 0x37 0x73 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x5B 0x60 0xFA 0x70 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x4F 0x6A 0x15 0x4A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x49 0x85 0x8E 0x72 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x23 0xB4 0x98 0x06 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x60 0xC7 0x0C 0xFB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x38 0x76 0x15 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x5F 0x4A 0x66 0xFB [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x13; SPEED=100000; BITRATE=500k; SAMPLE=83; TIMEOUT_MS=22
-echo 'R03-004 i2c nrf52 412832'
+echo ' i2c nrf52 412832'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-004 i2c nrf52 412832'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-nrf52-toolchain-005.md)
-- [上一轮同类速查表 R02](./r02-nrf52-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-toolchain-005.md)
+- [上一轮同类速查表](./r02-nrf52-toolchain-004.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：I2C SDK 初始化与设备探测命令（nRF52832-DK](./r03-nrf52-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（Seeed XIAO nRF](./r03-nrf52-toolchain-005.md)

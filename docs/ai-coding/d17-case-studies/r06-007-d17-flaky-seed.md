@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定）"
-description: "随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "flaky-seed"]
+description: "随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "flaky-seed"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定）
 
-归档 pajo09：超时 564 ms；掩码 0x35D5；阈值 95 %；功率 520 mW。 核对 pajo09：总线 ADC；重试 5 次；时钟 189 MHz；接口 ADC；主题 随机退避序列确定性复现与抖动上限flaky 测试治理 / 种子固定。 样例 pajo09：超时 227 ms；温度 73 °C；掩码 0x98D9；步长 4 KB；阈值 67 %。
+归档 pajo09：超时 564 ms；掩码 0x35D5；阈值 95 %；功率 520 mW。核对 pajo09：总线 ADC；重试 5 次；时钟 189 MHz；接口 ADC；主题随机退避序列确定性复现与抖动上限flaky 测试治理 / 种子固定。样例 pajo09：超时 227 ms；温度 73 °C；掩码 0x98D9；步长 4 KB；阈值 67 %。
 
 ## 适用范围与核验口径（jptcoa）
 
@@ -40,12 +39,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 pajo09：样本 64 组；超时 188 ms；电压 2.9 V；总线 I2C；步长 38 KB。 复核 pajo09：阈值 92 %、频率 280 kHz、电压 2.1 V、功率 730 mW。 核对 pajo09：阈值 70 %；功率 177 mW；时钟 168 MHz；校验 0xC304。
+示例 pajo09：样本 64 组；超时 188 ms；电压 2.9 V；总线 I2C；步长 38 KB。复核 pajo09：阈值 92 %、频率 280 kHz、电压 2.1 V、功率 730 mW。核对 pajo09：阈值 70 %；功率 177 mW；时钟 168 MHz；校验 0xC304。
 
 ## 核心要点（8 条）（jptcoa）
 
 1. 【flaky-seed】进入目录 /tmp/opencode/ai_r06_cases/flaky-seed，修复前运行 `python3 test_impl.py`：4/8 通过，rc=1，尾行 `PASS 4/8`（PWM / 99 ms / 核验日期：2026-12-17）（D17-new-007）
-2. 缺陷与修复：首版每轮调用随机模块生成抖动，重跑 50 次得到不同退避序列且可能超过 30s 上限。 修复做法：用局部 random.Random(seed) 派生序列，抖动限制在 [0.5, 1.5]，重复调用输出一致。（UART / 106 ms / 核验日期：2026-12-17）（D17-new-007）
+2. 缺陷与修复：首版每轮调用随机模块生成抖动，重跑 50 次得到不同退避序列且可能超过 30s 上限。修复做法：用局部 random.Random(seed) 派生序列，抖动限制在 [0.5, 1.5]，重复调用输出一致。（UART / 106 ms / 核验日期：2026-12-17）（D17-new-007）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（I2C / 113 ms / 核验日期：2026-12-17）（D17-new-007）
 4. diff 统计：+8/-1 行，hunks=1，源码 10 行、测试 23 行（DMA / 120 ms / 核验日期：2026-12-17）（D17-new-007）
 5. 耗时（本机墙钟）：修复前 66.12 ms、修复后 46.38 ms，合计 112.51 ms，复跑结果与记录一致（SPI / 127 ms / 核验日期：2026-12-17）（D17-new-007）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-007） |
 | `cd /tmp/opencode/ai_r06_cases/flaky-seed && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-007） |
 
-验收 pajo09：温度 87 °C，时钟 81 MHz，样本 22 份，校验 0xC304，功率 301 mW。 归档 pajo09：步长 4 KB；电流 160 mA；时钟 179 MHz；超时 503 ms。 跟踪 pajo09：阈值 59 %，电压 1.8 V，总线 SPI，电流 428 mA，频率 13 kHz。
+验收 pajo09：温度 87 °C，时钟 81 MHz，样本 22 份，校验 0xC304，功率 301 mW。归档 pajo09：步长 4 KB；电流 160 mA；时钟 179 MHz；超时 503 ms。跟踪 pajo09：阈值 59 %，电压 1.8 V，总线 SPI，电流 428 mA，频率 13 kHz。
 
 ```bash
 #!/usr/bin/env bash
@@ -176,32 +175,36 @@ def t_lower_bound(): assert min(impl.backoff_seq(4, 2.0, 7)) >= 1.0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008064 / 80 MHz / 110 ms / 3.1 V / 71% / 164 KB / R06-D17 / E0776 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008064 / 80 MHz / 110 ms / 3.1 V / 71% / 164 KB / E0776 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jptcoa）
 
-复核 pajo09：接口 ADC，样本 70 条，总线 GPIO，超时 413 ms，电流 700 mA。 归档 pajo09：温度 71 °C；样本 58 条；校验 0x308A；超时 127 ms；功率 108 mW。 核对 pajo09：样本 63 份、电流 60 mA、频率 338 kHz、电压 3.0 V、阈值 93 %；命令 python3 test_impl.py。
+复核 pajo09：接口 ADC，样本 70 条，总线 GPIO，超时 413 ms，电流 700 mA。归档 pajo09：温度 71 °C；样本 58 条；校验 0x308A；超时 127 ms；功率 108 mW。核对 pajo09：样本 63 份、电流 60 mA、频率 338 kHz、电压 3.0 V、阈值 93 %；命令 python3 test_impl.py。
 
-对照 pajo09：超时 326 ms、校验 0x442C、阈值 64 %、重试 4 次、电流 347 mA、功率 285 mW。 口径 pajo09：重试 2 轮，时钟 122 MHz，阈值 64 %，超时 217 ms，样本 16 组，电流 384 mA。 示例 pajo09：超时 354 ms、功率 296 mW、电流 458 mA、校验 0xC304、时钟 205 MHz、总线 GPIO。
+对照 pajo09：超时 326 ms、校验 0x442C、阈值 64 %、重试 4 次、电流 347 mA、功率 285 mW。口径 pajo09：重试 2 轮，时钟 122 MHz，阈值 64 %，超时 217 ms，样本 16 组，电流 384 mA。示例 pajo09：超时 354 ms、功率 296 mW、电流 458 mA、校验 0xC304、时钟 205 MHz、总线 GPIO。
 
-核对 pajo09：阈值 79 %；超时 128 ms；电压 3.6 V；校验 0xC304。 归档 pajo09：温度 26 °C；步长 30 KB；频率 27 kHz；样本 61 份；接口 SPI；超时 548 ms。 配置 pajo09：时钟 209 MHz；样本 116 组；温度 15 °C；电压 1.8 V；步长 42 B；频率 295 kHz。 验收 pajo09：校验 0x68D5；频率 594 kHz；掩码 0x98D9；偏移 0x87A4；超时 198 ms。 核对 pajo09：功率 175 mW，时钟 100 MHz，电流 673 mA，偏移 0x87A4。
+核对 pajo09：阈值 79 %；超时 128 ms；电压 3.6 V；校验 0xC304。归档 pajo09：温度 26 °C；步长 30 KB；频率 27 kHz；样本 61 份；接口 SPI；超时 548 ms。配置 pajo09：时钟 209 MHz；样本 116 组；温度 15 °C；电压 1.8 V；步长 42 B；频率 295 kHz。验收 pajo09：校验 0x68D5；频率 594 kHz；掩码 0x98D9；偏移 0x87A4；超时 198 ms。核对 pajo09：功率 175 mW，时钟 100 MHz，电流 673 mA，偏移 0x87A4。
 
 ## 关联阅读（jptcoa）
 
-- R06 配套深化页：[r06-deepen-007-d17-junit-xml-gate.md](r06-deepen-007-d17-junit-xml-gate.md)
-- R06 配套深化页：[r06-deepen-007-d17-junit-xml-gate.md](r06-deepen-007-d17-junit-xml-gate.md)
-- 同模块 R06 关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
+- 配套深化页：[r06-deepen-007-d17-junit-xml-gate.md](r06-deepen-007-d17-junit-xml-gate.md)
+- 配套深化页：[r06-deepen-007-d17-junit-xml-gate.md](r06-deepen-007-d17-junit-xml-gate.md)
+- 同模块关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 lmj60：样本 23 条，阈值 93%，超时 67 ms，校验 0x07C7，I2C 总线 191 MHz，主题 随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。 记录 lmj60：样本 11 条，阈值 64%，超时 379 ms，校验 0x056D，I2C 总线 175 MHz，主题 随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。 记录 lmj60：样本 14 条，阈值 93%，超时 295 ms，校验 0x0B9B，SPI 总线 144 MHz，主题 随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。 记录 lmj60：样本 84 条，阈值 65%，超时 399 ms，校验 0x07EF，PWM 总线 8 MHz，主题 随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。 记录 lmj60：样本 24 条，阈值 89%，超时 107 ms，校验 0x0FFE，SPI 总线 46 MHz，主题 随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。
+记录 lmj60：样本 23 条，阈值 93%，超时 67 ms，校验 0x07C7，I2C 总线 191 MHz，主题随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。记录 lmj60：样本 11 条，阈值 64%，超时 379 ms，校验 0x056D，I2C 总线 175 MHz，主题随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。记录 lmj60：样本 14 条，阈值 93%，超时 295 ms，校验 0x0B9B，SPI 总线 144 MHz，主题随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。记录 lmj60：样本 84 条，阈值 65%，超时 399 ms，校验 0x07EF，PWM 总线 8 MHz，主题随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。记录 lmj60：样本 24 条，阈值 89%，超时 107 ms，校验 0x0FFE，SPI 总线 46 MHz，主题随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jptcoa）
 
-归档 pajo09：超时 108 ms；电流 89 mA；掩码 0x98D9；偏移 0x87A4。 样例 pajo09：阈值 55 %；重试 5 轮；时钟 21 MHz；总线 ADC；偏移 0xBBD3。 对照 pajo09：偏移 0x345D、掩码 0x35D5、总线 DMA、样本 56 组、阈值 91 %、频率 499 kHz。 记录 pajo09：步长 64 KB；样本 91 份；时钟 213 MHz；总线 I2C；电压 2.0 V；校验 0xCBC4。 提醒 pajo09：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「随机退避序列确定性复现与抖动上限flaky 测试治理 / 种子固定」记录不符以官方最新页面为准。 核对 pajo09：记录 D17-new-007 的主题为「随机退避序列确定性复现与抖动上限flaky 测试治理 / 种子固定」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+归档 pajo09：超时 108 ms；电流 89 mA；掩码 0x98D9；偏移 0x87A4。样例 pajo09：阈值 55 %；重试 5 轮；时钟 21 MHz；总线 ADC；偏移 0xBBD3。对照 pajo09：偏移 0x345D、掩码 0x35D5、总线 DMA、样本 56 组、阈值 91 %、频率 499 kHz。记录 pajo09：步长 64 KB；样本 91 份；时钟 213 MHz；总线 I2C；电压 2.0 V；校验 0xCBC4。提醒 pajo09：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「随机退避序列确定性复现与抖动上限flaky 测试治理 / 种子固定」记录不符以官方最新页面为准。核对 pajo09：记录 D17-new-007 的主题为「随机退避序列确定性复现与抖动上限flaky 测试治理 / 种子固定」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - FreeRTOS 文档：[https://www.freertos.org/Documentation/00-Overview](https://www.freertos.org/Documentation/00-Overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界）](./r06-006-d17-coverage-blindspot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：HAL GPIO mock 调用序列验证（测试替身 / HAL mock）](./r06-008-d17-mock-hal-gpio.md)

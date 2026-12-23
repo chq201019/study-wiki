@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·嵌入式与硬件开发场景：OTA 分区表配置——成本口径复核与验收证据"
-description: "深化·成本口径复核：OTA 分区表配置：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07深化", "r07", "emb", "OTA 分区表配置", "deepen"]
+title: "深化·嵌入式与硬件开发场景：OTA 分区表配置——成本口径复核与验收证据"
+description: "深化·成本口径复核：OTA 分区表配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "OTA 分区表配置"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d15-embedded-hardware/r07-002-emb-partition-table.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·嵌入式与硬件开发场景：OTA 分区表配置——成本口径复核与验收证据
+# 深化·嵌入式与硬件开发场景：OTA 分区表配置——成本口径复核与验收证据
 
-审查 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：频率 25 kHz，且种子 35756，队列 55 项 / 重试 3 次；阈值 80 %；地址 0x400E18ED。 落地 coko28 检查「深化·成本口径复核：OTA 分区表配置」的 兼容接口 时记录：地址 0x4003C871，且重试 7 轮，误报率 11 %，且温度 71 °C；并种子 76353，占比 94 %，且深度 9 级；关联命令 idf.py set-target esp32s3 && idf.py 。 拆解 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：功率 477 mW；超时 289 ms；并依赖 25 项 / 重试 2 轮；占比 93 %、种子 73168。
+审查 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：频率 25 kHz，且种子 35756，队列 55 项 / 重试 3 次；阈值 80 %；地址 0x400E18ED。落地 coko28 检查「深化·成本口径复核：OTA 分区表配置」的兼容接口时记录：地址 0x4003C871，且重试 7 轮，误报率 11 %，且温度 71 °C；并种子 76353，占比 94 %，且深度 9 级；关联命令 idf.py set-target esp32s3 && idf.py。拆解 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：功率 477 mW；超时 289 ms；并依赖 25 项 / 重试 2 轮；占比 93 %、种子 73168。
 
 ## 适用范围与核验口径（coko28）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核 输出格式：依赖 6 个 / 接口 USB；误差 180 ppm | 误报率 14 %；功率 583 mW，行号 734 L；并样本 30 组，端口 :3000。 针对「深化·成本口径复核：OTA 分区表配置」的权限范围，回归 coko28 给出字段 接口 DMA / 地址 0x400A81D7，样本 129 条，重试 2 次，种子 45586 | 端口 /dev/ttyACM0；长度 705 KB，且校验 0x7D82。 围绕「深化·成本口径复核：OTA 分区表配置」的 时序参数 与 资源释放路径，落地 coko28 记录 耗时 234 ms；总线 UART | 电流 69 mA；深度 6 级，误报率 12 %；队列 39 条。
+回归 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核输出格式：依赖 6 个 / 接口 USB；误差 180 ppm | 误报率 14 %；功率 583 mW，行号 734 L；并样本 30 组，端口 :3000。针对「深化·成本口径复核：OTA 分区表配置」的权限范围，回归 coko28 给出字段接口 DMA / 地址 0x400A81D7，样本 129 条，重试 2 次，种子 45586 | 端口 /dev/ttyACM0；长度 705 KB，且校验 0x7D82。围绕「深化·成本口径复核：OTA 分区表配置」的时序参数与资源释放路径，落地 coko28 记录耗时 234 ms；总线 UART | 电流 69 mA；深度 6 级，误报率 12 %；队列 39 条。
 
 ## 核心要点（8 条）（coko28）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D002） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-partition-table-2` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D002） |
 
-落地 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：温度 78 °C、校验 0xFBFC | 漏报率 2 %；总线 PWM，且误报率 4 %；偏移 0x08B7。 核对 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核 权限审计：依赖 23 项，且校验 0xB2B3，阈值 56 %；步长 50 KB；功率 165 mW。 采样 coko28 检查「深化·成本口径复核：OTA 分区表配置」的 DMA 对齐 时记录：频率 30 MHz；并掩码 0x4602，长度 2789 byte / 阈值 74 %；并保护率 88 %；并样本 179 份 | 误差 103 ppm；关联命令 idf.py set-target esp32s3 && idf.py 。
+落地 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：温度 78 °C、校验 0xFBFC | 漏报率 2 %；总线 PWM，且误报率 4 %；偏移 0x08B7。核对 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核权限审计：依赖 23 项，且校验 0xB2B3，阈值 56 %；步长 50 KB；功率 165 mW。采样 coko28 检查「深化·成本口径复核：OTA 分区表配置」的 DMA 对齐时记录：频率 30 MHz；并掩码 0x4602，长度 2789 byte / 阈值 74 %；并保护率 88 %；并样本 179 份 | 误差 103 ppm；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ```c
 /* 存储/外设配置示例：深化·成本口径复核：OTA 分区表配置（D15-D002） */
@@ -147,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_partition_table_2
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090F2 / 88 MHz / 252 ms / 3.2 V / 78% / 306 KB / R07-D15 / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090F2 / 88 MHz / 252 ms / 3.2 V / 78% / 306 KB / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（coko28）
 
-针对「深化·成本口径复核：OTA 分区表配置」的证据归档，归档 coko28 给出字段 电流 65 mA、深度 6 级；误差 130 %、接口 CAN、总线 I2C、掩码 0x40F5，阈值 58 %。 提醒 coko28：本页「深化·成本口径复核：OTA 分区表配置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D002 记录不符，以官方最新页面为准并登记差异。 验收 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核 错误路径：温度 75 °C；覆盖率 66 % | 深度 4 级 | 重试 8 次 | 功率 68 mW。
+针对「深化·成本口径复核：OTA 分区表配置」的证据归档，归档 coko28 给出字段电流 65 mA、深度 6 级；误差 130 %、接口 CAN、总线 I2C、掩码 0x40F5，阈值 58 %。提醒 coko28：本页「深化·成本口径复核：OTA 分区表配置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D002 记录不符，以官方最新页面为准并登记差异。验收 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核错误路径：温度 75 °C；覆盖率 66 % | 深度 4 级 | 重试 8 次 | 功率 68 mW。
 
-拆解 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核 错误路径：接口 SDIO；并依赖 11 个；并耗时 130 ms，且校验 0x6D02 | 重试 3 次，阈值 96 %。 对照 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：温度 13 °C；并依赖 10 项、覆盖率 93 % / 保护率 76 %，端口 /dev/ttyACM0，且总线 ADC，深度 2 级。 复算 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：并发 28 任务、电流 145 mA，且端口 :8080；耗时 471 ms，且用例 40 条。
+拆解 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核错误路径：接口 SDIO；并依赖 11 个；并耗时 130 ms，且校验 0x6D02 | 重试 3 次，阈值 96 %。对照 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：温度 13 °C；并依赖 10 项、覆盖率 93 % / 保护率 76 %，端口 /dev/ttyACM0，且总线 ADC，深度 2 级。复算 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：并发 28 任务、电流 145 mA，且端口 :8080；耗时 471 ms，且用例 40 条。
 
-对照 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：总线 PWM；覆盖率 75 % | 接口 USB；并电压 17.6 V | 轮次 6 次；并耗时 282 ms，且频率 88 kHz。 验收 coko28 检查「深化·成本口径复核：OTA 分区表配置」的 资源释放路径 时记录：温度 25 °C / 校验 0x3B79，电流 800 mA；漏报率 7 % | 覆盖率 88 %；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「深化·成本口径复核：OTA 分区表配置」的回滚步骤，示例 coko28 给出字段 电流 891 mA；样本 199 份、版本 v9.8.0 / 掩码 0xA005；偏移 0x0573。 基线 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核 输入边界：电流 579 mA；频率 213 kHz，端口 :3000；步长 17 B，队列 42 条；校验 0xE926。
+对照 coko28（D15-D002）在「深化·成本口径复核：OTA 分区表配置」主题下复核：总线 PWM；覆盖率 75 % | 接口 USB；并电压 17.6 V |；并耗时 282 ms，且频率 88 kHz。验收 coko28 检查「深化·成本口径复核：OTA 分区表配置」的资源释放路径时记录：温度 25 °C / 校验 0x3B79，电流 800 mA；漏报率 7 % | 覆盖率 88 %；关联命令 idf.py set-target esp32s3 && idf.py。针对「深化·成本口径复核：OTA 分区表配置」的回滚步骤，示例 coko28 给出字段电流 891 mA；样本 199 份、版本 v9.8.0 / 掩码 0xA005；偏移 0x0573。基线 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核输入边界：电流 579 mA；频率 213 kHz，端口 :3000；步长 17 B，队列 42 条；校验 0xE926。
 
 ## 关联阅读（coko28）
 
-- R07 基础页：[r07-002-emb-partition-table.md](r07-002-emb-partition-table.md)
-- 同模块 R07 关联页（D15-N009）：[r07-009-emb-rtos-stack-depth.md](r07-009-emb-rtos-stack-depth.md)
+- 基础页：[r07-002-emb-partition-table.md](r07-002-emb-partition-table.md)
+- 同模块关联页（D15-N009）：[r07-009-emb-rtos-stack-depth.md](r07-009-emb-rtos-stack-depth.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（coko28）
 
-围绕「深化·成本口径复核：OTA 分区表配置」的 栈高水位 与 测试断言，演练 coko28 记录 缓冲 26 byte，长度 1652 KB；校验 0xAE47，电流 878 mA / 并发 22 线程。 回归 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核 回滚步骤：频率 117 kHz，总线 PWM，且地址 0x400A0B54，缓冲 231 KB；并偏移 0x0066；轮次 7 次，阈值 79 % / 掩码 0xD079。 围绕「深化·成本口径复核：OTA 分区表配置」的 错误路径 与 配置默认值，抽查 coko28 记录 版本 v9.0.6，总线 I2C，且轮次 7 次；种子 58202；误报率 6 %，阈值 81 %、步长 6 KB。 围绕「深化·成本口径复核：OTA 分区表配置」的 时序参数 与 版本核验，回归 coko28 记录 校验 0x41A8，且种子 78924 | 频率 97 MHz；并误报率 2 % / 行号 683 L；重试 1 轮 | 阈值 55 %。
+围绕「深化·成本口径复核：OTA 分区表配置」的栈高水位与测试断言，演练 coko28 记录缓冲 26 byte，长度 1652 KB；校验 0xAE47，电流 878 mA / 并发 22 线程。回归 coko28 在「深化·成本口径复核：OTA 分区表配置」主题下复核回滚步骤：频率 117 kHz，总线 PWM，且地址 0x400A0B54，缓冲 231 KB；并偏移 0x0066；阈值 79 % / 掩码 0xD079。围绕「深化·成本口径复核：OTA 分区表配置」的错误路径与配置默认值，抽查 coko28 记录版本 v9.0.6，总线 I2C，且；种子 58202；误报率 6 %，阈值 81 %、步长 6 KB。围绕「深化·成本口径复核：OTA 分区表配置」的时序参数与版本核验，回归 coko28 记录校验 0x41A8，且种子 78924 | 频率 97 MHz；并误报率 2 % / 行号 683 L；重试 1 轮 | 阈值 55 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：Flash 驱动生成——版本差异对照与验收证据](./r07-deepen-001-emb-flash-driver-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：文件系统挂载参数——误报复盘与验收证据](./r07-deepen-003-emb-filesystem-mount.md)

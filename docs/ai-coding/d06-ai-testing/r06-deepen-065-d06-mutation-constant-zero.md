@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·常量置零 的 AI 生成测试审查与失败修复——忽略变更行"
-description: "覆盖率与盲区治理·常量置零 的测试审查与失败修复（忽略变更行）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·常量置零的 AI 生成测试审查与失败修复——忽略变更行"
+description: "覆盖率与盲区治理·常量置零的测试审查与失败修复（忽略变更行）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-065-d06-mutation-constant-zero.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "gcov -b -c build/obj/*.gcda"
@@ -20,9 +18,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·常量置零 的 AI 生成测试审查与失败修复——忽略变更行
+# 覆盖率与盲区治理·常量置零的 AI 生成测试审查与失败修复——忽略变更行
 
-记录 nxvw34：频率 688 kHz、偏移 0x6D7C、阈值 90 %、超时 448 ms、校验 0xE20E、时钟 123 MHz。 跟踪 nxvw34：时钟 225 MHz；频率 593 kHz；阈值 79 %；电压 3.4 V；主题 覆盖率与盲区治理·常量置零 的测试审查与失败修复忽略变更行。 跟踪 nxvw34：阈值 76 %；校验 0x8F24；电压 3.6 V；样本 45 组。
+记录 nxvw34：频率 688 kHz、偏移 0x6D7C、阈值 90 %、超时 448 ms、校验 0xE20E、时钟 123 MHz。跟踪 nxvw34：时钟 225 MHz；频率 593 kHz；阈值 79 %；电压 3.4 V；主题覆盖率与盲区治理·常量置零的测试审查与失败修复忽略变更行。跟踪 nxvw34：阈值 76 %；校验 0x8F24；电压 3.6 V；样本 45 组。
 
 ## 适用范围与核验口径（pxeeqi）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 nxvw34：温度 65 °C；掩码 0x08D3；电流 558 mA；电压 3.2 V；步长 6 KB；样本 60 份。 验收 nxvw34：掩码 0xD797，样本 116 份，电流 693 mA，重试 7 轮，接口 I2C。 记录 nxvw34：功率 583 mW、掩码 0x08D3、重试 2 轮、时钟 56 MHz、电流 667 mA。
+基线 nxvw34：温度 65 °C；掩码 0x08D3；电流 558 mA；电压 3.2 V；步长 6 KB；样本 60 份。验收 nxvw34：掩码 0xD797，样本 116 份，电流 693 mA，重试 7 轮，接口 I2C。记录 nxvw34：功率 583 mW、掩码 0x08D3、重试 2 轮、时钟 56 MHz、电流 667 mA。
 
 ## 核心要点（8 条）（pxeeqi）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-065） |
 | `pytest -q -k constant_zero --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-065） |
 
-归档 nxvw34：时钟 181 MHz，掩码 0x08D3，电流 874 mA，频率 418 kHz，步长 11 KB。 复核 nxvw34：频率 455 kHz，校验 0x8F24，总线 CAN，温度 83 °C，超时 595 ms。 跟踪 nxvw34：重试 1 次，接口 UART，电流 485 mA，温度 15 °C，总线 PWM，频率 446 kHz。
+归档 nxvw34：时钟 181 MHz，掩码 0x08D3，电流 874 mA，频率 418 kHz，步长 11 KB。复核 nxvw34：频率 455 kHz，校验 0x8F24，总线 CAN，温度 83 °C，超时 595 ms。跟踪 nxvw34：重试 1 次，接口 UART，电流 485 mA，温度 15 °C，总线 PWM，频率 446 kHz。
 
 ```python
 # AI 生成测试审查与修复（常量置零，问题：忽略变更行）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-065"
 
 ## 可核验事实清单（10 条）（pxeeqi）
 
-- **事实 1：** 记录 D06-deepen-065：常量置零 使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x067C / 106 ms / 2.8 V / UART / E0110 / 核验日期：2026-12-17）（D06-deepen-065）
+- **事实 1：** 记录 D06-deepen-065：常量置零使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x067C / 106 ms / 2.8 V / UART / E0110 / 核验日期：2026-12-17）（D06-deepen-065）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「常量置零」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0644 / 119 ms / 2.9 V / I2C / E0113 / 核验日期：2026-12-17）（D06-deepen-065）
 - **事实 3：** 失败模式：AI 生成测试出现「忽略变更行」：总覆盖率 82% 但本次新增分支一行未测（0x097F / 132 ms / 3.0 V / CAN / E0116 / 核验日期：2026-12-17）（D06-deepen-065）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x08A2 / 145 ms / 3.1 V / UART / E0119 / 核验日期：2026-12-17）（D06-deepen-065）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=65%, record=D06-deepen-065"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0D6 / 136 MHz / 224 ms / 3.4 V / 92% / 278 KB / R06-D06 / E0692 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0D6 / 136 MHz / 224 ms / 3.4 V / 92% / 278 KB / E0692 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pxeeqi）
 
-复核 nxvw34：温度 25 °C，电流 605 mA，校验 0x731A，阈值 84 %，偏移 0xD18D。 配置 nxvw34：接口 UART，超时 261 ms，温度 65 °C，掩码 0x53F9，电流 524 mA。 记录 nxvw34：频率 559 kHz，总线 PWM，偏移 0x57DC，步长 34 B，时钟 108 MHz；命令 gcov -b -c build/obj/*.gcda。
+复核 nxvw34：温度 25 °C，电流 605 mA，校验 0x731A，阈值 84 %，偏移 0xD18D。配置 nxvw34：接口 UART，超时 261 ms，温度 65 °C，掩码 0x53F9，电流 524 mA。记录 nxvw34：频率 559 kHz，总线 PWM，偏移 0x57DC，步长 34 B，时钟 108 MHz；命令 gcov -b -c build/obj/*.gcda。
 
-复核 nxvw34：总线 UART、时钟 41 MHz、接口 PWM、重试 6 轮。 口径 nxvw34：功率 731 mW，接口 UART，步长 2 KB，校验 0x24B8，频率 763 kHz。 核对 nxvw34：步长 59 KB，偏移 0x6D7C，电流 208 mA，校验 0x24B8，接口 SPI。
+复核 nxvw34：总线 UART、时钟 41 MHz、接口 PWM、重试 6 轮。口径 nxvw34：功率 731 mW，接口 UART，步长 2 KB，校验 0x24B8，频率 763 kHz。核对 nxvw34：步长 59 KB，偏移 0x6D7C，电流 208 mA，校验 0x24B8，接口 SPI。
 
-配置 nxvw34：重试 5 次，掩码 0x08D3，偏移 0x57DC，功率 844 mW，时钟 79 MHz，步长 32 KB。 示例 nxvw34：校验 0x37AD，重试 5 轮，功率 107 mW，偏移 0x567C，超时 400 ms，掩码 0xEF9C。 配置 nxvw34：校验 0x37AD，重试 8 轮，接口 I2C，时钟 149 MHz，步长 36 B。 复核 nxvw34：重试 2 轮，超时 396 ms，样本 91 组，校验 0x24B8。 复核 nxvw34：温度 57 °C；电流 479 mA；阈值 65 %；校验 0x24B8。
+配置 nxvw34：重试 5 次，掩码 0x08D3，偏移 0x57DC，功率 844 mW，时钟 79 MHz，步长 32 KB。示例 nxvw34：校验 0x37AD，重试 5 轮，功率 107 mW，偏移 0x567C，超时 400 ms，掩码 0xEF9C。配置 nxvw34：校验 0x37AD，重试 8 轮，接口 I2C，时钟 149 MHz，步长 36 B。复核 nxvw34：重试 2 轮，超时 396 ms，样本 91 组，校验 0x24B8。复核 nxvw34：温度 57 °C；电流 479 mA；阈值 65 %；校验 0x24B8。
 
 ## 关联阅读（pxeeqi）
 
-- R06 基础页：[r06-065-d06-mutation-constant-zero.md](r06-065-d06-mutation-constant-zero.md)
-- 同模块 R06 关联页（D06-new-104）：[r06-104-d06-embedded-w1c-flags.md](r06-104-d06-embedded-w1c-flags.md)
+- 基础页：[r06-065-d06-mutation-constant-zero.md](r06-065-d06-mutation-constant-zero.md)
+- 同模块关联页（D06-new-104）：[r06-104-d06-embedded-w1c-flags.md](r06-104-d06-embedded-w1c-flags.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pxeeqi）
 
-基线 nxvw34：接口 CAN、掩码 0x08D3、电流 756 mA、时钟 26 MHz、校验 0xE20E。 配置 nxvw34：校验 0x37AD；电压 2.1 V；温度 76 °C；样本 62 组；阈值 60 %；偏移 0xFFC9。 跟踪 nxvw34：样本 30 份，偏移 0x6D7C，频率 724 kHz，掩码 0x53F9。 示例 nxvw34：超时 154 ms、电压 3.5 V、重试 8 轮、样本 82 份。 提醒 nxvw34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·常量置零 的测试审查与失败修复忽略变更行」记录不符以官方最新页面为准。 核对 nxvw34：记录 D06-deepen-065 的主题为「覆盖率与盲区治理·常量置零 的测试审查与失败修复忽略变更行」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
+基线 nxvw34：接口 CAN、掩码 0x08D3、电流 756 mA、时钟 26 MHz、校验 0xE20E。配置 nxvw34：校验 0x37AD；电压 2.1 V；温度 76 °C；样本 62 组；阈值 60 %；偏移 0xFFC9。跟踪 nxvw34：样本 30 份，偏移 0x6D7C，频率 724 kHz，掩码 0x53F9。示例 nxvw34：超时 154 ms、电压 3.5 V、重试 8 轮、样本 82 份。提醒 nxvw34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·常量置零的测试审查与失败修复忽略变更行」记录不符以官方最新页面为准。核对 nxvw34：记录 D06-deepen-065 的主题为「覆盖率与盲区治理·常量置零的测试审查与失败修复忽略变更行」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·算术运算符的 AI 生成测试审查与失败修复——忽略平台条件](./r06-deepen-064-d06-mutation-arithmetic-op.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·条件分支删除的 AI 生成测试审查与失败修复——测试代码计入](./r06-deepen-066-d06-mutation-condition-remove.md)

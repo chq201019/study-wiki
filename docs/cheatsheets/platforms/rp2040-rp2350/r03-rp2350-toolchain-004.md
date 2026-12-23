@@ -1,18 +1,16 @@
 ---
-title: "RP2350 工具链命令速查表：CAN 终端电阻测量与拓扑检查（Adafruit Feather RP2350 · R03-004）"
-description: "RP2350 工具链命令速查表：CAN 终端电阻测量与拓扑检查；适用 Adafruit Feather RP2350 与 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RP2350 工具链命令速查表：CAN 终端电阻测量与拓扑检查（Adafruit Feather RP2350）"
+description: "RP2350 工具链命令速查表：CAN 终端电阻测量与拓扑检查；适用 Adafruit Feather RP2350 与 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
   - "series/rp2350"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
 series: "rp2350"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2350 / Adafruit Feather RP2350 / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "RP2350 Errata（含 RP2350-E9 GPIO 输入漏电勘误，2026-12 核验）"
 ---
 
-# RP2350 工具链命令速查表：CAN 终端电阻测量与拓扑检查（Adafruit Feather RP2350 · R03-004）
+# RP2350 工具链命令速查表：CAN 终端电阻测量与拓扑检查（Adafruit Feather RP2350）
 
-> **适用型号/版本**：RP2350（代表：Adafruit Feather RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：RP2350（代表：Adafruit Feather RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 终端电阻测量与拓扑检查） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | R03-004 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 终端电阻测量与拓扑检查） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | R03-004 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 终端电阻测量与拓扑检查） | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | R03-004 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 终端电阻测量与拓扑检查） | `ninja -C build` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | R03-004 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 终端电阻测量与拓扑检查） | `picotool info -a build/blink.uf2` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | R03-004 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 终端电阻测量与拓扑检查） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 终端电阻测量与拓扑检查） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 终端电阻测量与拓扑检查） | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 终端电阻测量与拓扑检查） | `ninja -C build` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 终端电阻测量与拓扑检查） | `picotool info -a build/blink.uf2` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · RP2350 · CAN 工具链 | 核验日期 2026-12-16
+#  · RP2350 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
@@ -73,12 +71,12 @@ picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
-echo 'verify R03-004 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Adafruit Feather RP2350 的「CAN 终端电阻测量与拓扑排查」排查清单比对 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Adafruit Feather RP2350 的「CAN 终端电阻测量与拓扑排查」排查清单比对 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-004 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 终端电阻测量与拓扑查验」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（Adafruit Feather RP2350）：围绕「CAN 终端电阻测量与拓扑比对」在 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 的输出，并复核 `TXB0CTRL` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉复核，对照 `RXB0CTRL` 与 `GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT` 复核波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉复核，对照 `RXB0CTRL` 与 `GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或 8 MHz 晶振未起振）」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Adafruit Feather RP2350｜SDK pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x｜文档 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 Adafruit Feather RP2350｜SDK pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x｜文档 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | RP2350 | Adafruit Feather RP2350
+#  复核命令单 | RP2350 | Adafruit Feather RP2350
 # 主题: CAN 终端电阻测量与拓扑检查 | 总线: CAN | 焦点: gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT | gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平核对 | R03-004-P979 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x43；按 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual 读回 | R03-004-R613 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T484 |
-| 错误注入与恢复 | INT 引脚未接或未配置边沿中断导致丢帧 | 轮询超时 48 ms；清标志后重试并记录波形 | R03-004-E861 |
-| 复核命令与证据 | `ninja -C build` | Adafruit Feather RP2350；保留日志/抓包/寄存器读回 | R03-004-C506 |
+| 本页引脚组合 | GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT | gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x43；按 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未接或未配置边沿中断导致丢帧 | 轮询超时 48 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `ninja -C build` | Adafruit Feather RP2350；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT → TXB0CTRL → INT 引脚未接或未设定边沿中断导致丢帧 → `ninja -C build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-rp2350-can-0978；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x3AE DLC=4 08 E4 46 FE 4F` | CAN 2.0B 收发抓包比对 | R03-004-V385 |
-| V2 | `ID 0x57E DLC=8 30 E4 C2 11 C8` | CAN 2.0B 收发抓包比对 | R03-004-V686 |
-| V3 | `ID 0x698 DLC=5 E2 DE 13 11 7E` | CAN 2.0B 收发抓包比对 | R03-004-V362 |
-| V4 | `ID 0x6C4 DLC=7 34 3D 46 7C 43` | CAN 2.0B 收发抓包比对 | R03-004-V162 |
-| V5 | `ID 0x1F2 DLC=1 F6 AD E0 74 5E` | CAN 2.0B 收发抓包比对 | R03-004-V125 |
-| V6 | `ID 0x6ED DLC=6 0F C8 D0 4D D1` | CAN 2.0B 收发抓包比对 | R03-004-V149 |
-| V7 | `ID 0x59E DLC=5 C7 1A D6 B5 DF` | CAN 2.0B 收发抓包比对 | R03-004-V952 |
-| V8 | `ID 0x33E DLC=5 EB 71 F1 40 5C` | CAN 2.0B 收发抓包比对 | R03-004-V587 |
+| V1 | `ID 0x3AE DLC=4 08 E4 46 FE 4F` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x57E DLC=8 30 E4 C2 11 C8` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x698 DLC=5 E2 DE 13 11 7E` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x6C4 DLC=7 34 3D 46 7C 43` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x1F2 DLC=1 F6 AD E0 74 5E` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x6ED DLC=6 0F C8 D0 4D D1` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x59E DLC=5 C7 1A D6 B5 DF` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x33E DLC=5 EB 71 F1 40 5C` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x43; SPEED=200000; BITRATE=125k; SAMPLE=80; TIMEOUT_MS=48
-echo 'R03-004 can rp2350 851459'
+echo ' can rp2350 851459'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-004 can rp2350 851459'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-rp2350-toolchain-005.md)
-- [上一轮同类速查表 R02](./r02-rp2350-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r03-rp2350-toolchain-005.md)
+- [上一轮同类速查表](./r02-rp2350-toolchain-004.md)
+
+---
+
+**上一篇**：[RP2350 工具链命令速查表：CAN 位定时/采样点计算命令（RP2350-Zero · R0](./r03-rp2350-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2350 工具链命令速查表：CAN 日志回放与总线负载测试（Pimoroni Pico Pl](./r03-rp2350-toolchain-005.md)

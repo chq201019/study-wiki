@@ -1,9 +1,8 @@
 ---
-title: "过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战"
-description: "清理文档中过期的价格档位、许可描述与套餐名称；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW 节点 / STM32G4 + NEO-M8N…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r05", "维护与误区", "新写", "gnss-nfc", "topic/gnss", "topic/nfc"]
+title: "过期价格/许可清理：GNSS/NFC/ESP-NOW 实战"
+description: "清理文档中过期的价格档位、许可描述与套餐名称；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW 节点 / STM32G4 + NEO-M8N…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF SPI Master 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战
+# 过期价格/许可清理：GNSS/NFC/ESP-NOW 实战
 
-「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D20-new-006）。 本页按 过期价格/许可清理 组织：验收命令为 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，通过标准为「价格含来源/日期」，核验日期 2026-12-16；算例口径 种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）。
+「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D20-new-006）。本页按过期价格/许可清理组织：验收命令为 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，通过标准为「价格含来源/日期」，核验日期 2026-12-16；算例口径种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）。
 
 ## 本页信息卡：过期价格/许可清理：GNSS/NFC…（D20-new-006）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D20-new-006）
 - **事实 7：** NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D20-new-006）
 - **事实 8：** NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D20-new-006）
-- **事实 9：** 清理文档中过期的价格档位、许可描述与套餐名称：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D20-new-006）
+- **事实 9：** 清理文档中过期的价格档位、许可描述与套餐名称：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D20-new-006）
 - **事实 10：** 种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）（D20-new-006）
 
 ## 场景拆解与工程边界：过期价格/许可清理：GNSS/NFC…（D20-new-006）
 
-阅读「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」（D20-new-006）前先确认 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…，再按 过期价格/许可清理 收集证据并运行 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`。（记录 S0816-7417/1） 执行顺序采用单变量：先记录基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S0816-7417/2）
+阅读「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」（D20-new-006）前先确认 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…，再按过期价格/许可清理收集证据并运行 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`。（记录 S0816-7417/1） 执行顺序采用单变量：先记录基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S0816-7417/2）
 
-对 D20-new-006 而言，区分客户端开源许可与模型/服务商业条款（如 opencode 以官方仓库 LICENSE 为准）。（D20-new-006），这是后续判定与回归的依据（S0816-7417）。 记录 D20-new-006 的关键前提：NMEA 0183 语句以 ＄ 起始，* 后跟 2 位十六进制 XOR 校验（对 ＄ 与 * 之间的字符逐字节异或），以 CRLF 结束，句子通常 ≤82 字符。（D20-new-006）；对应 S0816-7417 的证据文件。 现场记录要点：NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D20-new-006）；填写时附上 D20-new-006 与编号 S0816-7417。
+对 D20-new-006 而言，区分客户端开源许可与模型/服务商业条款（如 opencode 以官方仓库 LICENSE 为准）。（D20-new-006），这是后续判定与回归的依据（S0816-7417）。记录 D20-new-006 的关键前提：NMEA 0183 语句以 ＄ 起始，* 后跟 2 位十六进制 XOR 校验（对 ＄ 与 * 之间的字符逐字节异或），以 CRLF 结束，句子通常 ≤82 字符。（D20-new-006）；对应 S0816-7417 的证据文件。现场记录要点：NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D20-new-006）；填写时附上 D20-new-006 与编号 S0816-7417。
 
-执行 过期价格/许可清理 时注意：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D20-new-006）；最终由 D20-new-006 的清单核验（S0816-7417）。 把上述事实落到 GNSS/NFC/ESP-NOW 外设联调 场景：种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）（D20-new-006），最终以 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 输出复核（D20-new-006 / S0816-7417）。 示例值核对行（D20-new-006 / S0816-7417）：104 B、CRC16=0xE430、-86 dBm、退避 2 s、token 1136/456、费用 USD 0.000888。
+执行过期价格/许可清理时注意：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D20-new-006）；最终由 D20-new-006 的清单核验（S0816-7417）。把上述事实落到 GNSS/NFC/ESP-NOW 外设联调场景：种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）（D20-new-006），最终以 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 输出复核（D20-new-006 / S0816-7417）。示例值核对行（D20-new-006 / S0816-7417）：104 B、CRC16=0xE430、-86 dBm、退避 2 s、token 1136/456、费用 USD 0.000888。
 
-风险前置检查：复制旧文章价格；同时避免 开源许可与服务条款混淆。两项都要写成失败注入或回归用例（补充：见「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」）。（记录 S0816-7417/3） 记录 D20-new-006 的下一步：按 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 复跑并保存输出；若仍失败，把 复制旧文章价格 写成最小反例。（记录 S0816-7417/4）
+风险前置检查：复制旧文章价格；同时避免开源许可与服务条款混淆。两项都要写成失败注入或回归用例（补充：见「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」）。（记录 S0816-7417/3） 记录 D20-new-006 的下一步：按 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 复跑并保存输出；若仍失败，把复制旧文章价格写成最小反例。（记录 S0816-7417/4）
 
-复核 D20-new-006 时逐字确认：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t（S0816-7417）。 面向 GNSS/NFC/ESP-NOW 外设联调 的交叉验证：GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端，与 S0816-7417 对应的日志/抓包时间窗一并归档（D20-new-006）。 将 典型故障现象：NMEA 校验和错误被丢弃 列为 D20-new-006 的必填证据（编号 S0816-7417）。 编号 S0816-7417（D20-new-006）的算例条件：CRC16=0xE430，帧长 104 B，信号 -86 dBm，重试退避 2 s，预算 1136+456 token（USD 0.000888）。
+复核 D20-new-006 时逐字确认：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t（S0816-7417）。面向 GNSS/NFC/ESP-NOW 外设联调的交叉验证：GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端，与 S0816-7417 对应的日志/抓包时间窗一并归档（D20-new-006）。将典型故障现象：NMEA 校验和错误被丢弃列为 D20-new-006 的必填证据（编号 S0816-7417）。编号 S0816-7417（D20-new-006）的算例条件：CRC16=0xE430，帧长 104 B，信号 -86 dBm，重试退避 2 s，预算 1136+456 token（USD 0.000888）。
 
-D20-new-006 把「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」当作可验证工程：对象 GNSS/NFC/ESP-NOW 外设联调，方法 过期价格/许可清理，预算口径 种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）。（记录 S0816-7417/5） 本页 D20-new-006 的种子算例（S0816-7417）：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（USD 0.000888）。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」）。（记录 S0816-7417/6）
+D20-new-006 把「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」当作可验证工程：对象 GNSS/NFC/ESP-NOW 外设联调，方法过期价格/许可清理，预算口径种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）。（记录 S0816-7417/5） 本页 D20-new-006 的种子算例（S0816-7417）：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（USD 0.000888）。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」）。（记录 S0816-7417/6）
 
-具体到 D20-new-006：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47。 在执行记录中补充：日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47，并由 D20-new-006 的验收清单核对（S0816-7417）。 围绕 D20-new-006，追加修订说明并同步事实卡；该条对应记录编号 S0816-7417。
+具体到 D20-new-006：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47。在执行记录中补充：日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47，并由 D20-new-006 的验收清单核对（S0816-7417）。围绕 D20-new-006，追加修订说明并同步事实卡；该条对应记录编号 S0816-7417。
 
 ## 关键要点（8 条）（D20-new-006）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 的退出码/摘要，再决定是否修改配置或代码。 记录 D20-new-006：对象 GNSS/NFC/ESP-NOW 外设联调，方法 过期价格/许可清理，验收命令 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 stale-price-license，来源锚点 NMEA 0183 标准说明，算例/预算 种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）。
-3. **事实参数与口径。** 引用官方来源 NMEA 0183 标准说明 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D20-new-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D20-new-006：先执行 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 价格含来源/日期 与异常路径；保留 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D20-new-006）：价格含来源/日期；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D20-new-006）：复制旧文章价格；次级风险 开源许可与服务条款混淆。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D20-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D20-new-006）：下次重跑 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 的退出码/摘要，再决定是否修改配置或代码。记录 D20-new-006：对象 GNSS/NFC/ESP-NOW 外设联调，方法过期价格/许可清理，验收命令 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 stale-price-license，来源锚点 NMEA 0183 标准说明，算例/预算种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888）。
+3. **事实参数与口径。** 引用官方来源 NMEA 0183 标准说明时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D20-new-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D20-new-006：先执行 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖价格含来源/日期与异常路径；保留 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D20-new-006）：价格含来源/日期；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D20-new-006）：复制旧文章价格；次级风险开源许可与服务条款混淆。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D20-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D20-new-006）：下次重跑 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D20-new-006）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 过期价格/许可清理 的路径改写后执行，输出与版本需保存到证据目录（记录 D20-new-006）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与过期价格/许可清理的路径改写后执行，输出与版本需保存到证据目录（记录 D20-new-006）。
 
 ```bash
 grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D20-new-006）
 
-- **误区 1：** 把「复制旧文章价格」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D20-new-006）。 纠正：开源许可与服务条款混淆（记录 D20-new-006）。
-- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D20-new-006）。 纠正：只改新页不修旧页（记录 D20-new-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 开源许可与服务条款混淆，必须保留失败输出与 diff（D20-new-006）。 纠正：修订无日期/来源（记录 D20-new-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888） 仅作口径说明，上板需仪器与环境记录（D20-new-006）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D20-new-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D20-new-006）。 纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D20-new-006）。
+- **误区 1：** 把「复制旧文章价格」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D20-new-006）。纠正：开源许可与服务条款混淆（记录 D20-new-006）。
+- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D20-new-006）。纠正：只改新页不修旧页（记录 D20-new-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖开源许可与服务条款混淆，必须保留失败输出与 diff（D20-new-006）。纠正：修订无日期/来源（记录 D20-new-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 816 示例：帧长 104 B、CRC16=0xE430、RSSI -86 dBm、退避 2 s、输入约 1136 token/输出约 456 token（示例单价折算 USD 0.000888） 仅作口径说明，上板需仪器与环境记录（D20-new-006）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D20-new-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D20-new-006）。纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D20-new-006）。
 
 ## 交付前自查（D20-new-006）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 室外 GNSS 1 Hz 稳定输出且校验误差 0（D20-new-006）
 - [ ] NMEA 解析纬度/经度误差 <1e-4°（D20-new-006）
 - [ ] 已保存 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 的原始输出、退出码与版本/日期（2026-12-16）（D20-new-006）
-- [ ] 已核对 NMEA 0183 标准说明 的适用版本/章节并标注来源（D20-new-006）
+- [ ] 已核对 NMEA 0183 标准说明的适用版本/章节并标注来源（D20-new-006）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D20-new-006）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D20-new-006）
 
 ## 参考与互链（D20-new-006）
 
-- R05 配套深化页：[r05-deepen-006-stale-price-license-capture-perm.md](r05-deepen-006-stale-price-license-capture-perm.md)
+- 配套深化页：[r05-deepen-006-stale-price-license-capture-perm.md](r05-deepen-006-stale-price-license-capture-perm.md)
 - 同模块关联：[r05-005-dead-link-audit.md](r05-005-dead-link-audit.md)
 - 跨模块阅读 D03：[r05-001-wifi-provision-prd.md](../d03-spec-driven/r05-001-wifi-provision-prd.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D20-new-006）
 
-以下来源用于「过期价格/许可清理：GNSS/NFC/ESP-NOW R05…」R05 口径核对（记录 D20-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「过期价格/许可清理：GNSS/NFC/ESP-NOW …」 口径核对（记录 D20-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-006）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-006）
 - ESP-IDF ESP-NOW 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-006）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-006）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-new-006）
+
+---
+
+**上一篇**：[OTA 升级项目文档死链与来源审计指南](./r05-005-dead-link-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT 3.1.1/5 over TLS 联网与重连场景下的抓包/调试工具升级](./r05-007-capture-tool-upgrade.md)

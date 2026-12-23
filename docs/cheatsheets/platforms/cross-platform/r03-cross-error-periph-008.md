@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32 classic ↔ RP2040 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32 classic ↔ RP2040 · R03-008）"
-description: "ESP32 classic ↔ RP2040 外设/寄存器速查表：I2C 从机地址过滤与双地址配置；适用 ESP32 classic ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32 classic ↔ RP2040 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32 classic ↔ RP2040）"
+description: "ESP32 classic ↔ RP2040 外设/寄存器速查表：I2C 从机地址过滤与双地址配置；适用 ESP32 classic ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-error"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-error"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ RP2040 / ESP32 classic ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台错误码对照｜ESP32 classic ↔ RP2040 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32 classic ↔ RP2040 · R03-008）
+# 跨平台错误码对照｜ESP32 classic ↔ RP2040 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ESP32 classic ↔ RP2040）
 
-> **适用型号/版本**：ESP32 classic ↔ RP2040（代表：ESP32 classic ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ESP32 classic ↔ RP2040（代表：ESP32 classic ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 从机地址过滤与双地址设置｜控制与命令寄存器**：ESP32 classic：I2C_FIFO_CONF_REG、RP2040：I2C_IC_CON；设置前复核 RP2040：I2C_IC_TAR 的启停位、模式位与时钟使能；阻塞 API 在异常时会卡住，量产代码用带 timeout 版本。
 4. **I2C 从机地址过滤与双地址设定｜状态与错误标志**：RP2040：I2C_IC_TAR、RP2040：I2C_IC_DATA_CMD；RP2040：gpio_set_function 未设为 GPIO_FUNC_I2C 导致无波形；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **I2C 从机地址过滤与双地址设置｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；ESP32 classic：开漏总线需外部上拉（常用 4.7k，400 kHz 可减小）；RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） 与 RP2040：GPIO4/GPIO5（I2C0 SDA/SCL） 的复用编号要在初始化前锁定。
-6. **I2C 从机地址过滤与双地址设定｜中断/DMA/过滤器设定**：RP2040：I2C_IC_RAW_INTR_STAT、RP2040：I2C_IC_ENABLE 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32 classic：i2c_master_bus_reset() 与 RP2040：i2c_init() 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C 从机地址过滤与双地址设定｜中断/DMA/过滤器设定**：RP2040：I2C_IC_RAW_INTR_STAT、RP2040：I2C_IC_ENABLE 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32 classic：i2c_master_bus_reset 与 RP2040：i2c_init 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 从机地址过滤与双地址设定｜四类总线寄存器交叉比对**：同页还需比对 SPI：RP2040：SPI_SSPSR；UART：RP2040：UART_UARTDR；CAN：RP2040：CNF2；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 从机地址过滤与双地址设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 RP2040：I2C_IC_TAR 与 RP2040：I2C_IC_RAW_INTR_STAT 查明写入生效。
 9. **I2C 从机地址过滤与双地址设置｜寄存器读回与排错**：用调试器或 ninja -C build 读回关键寄存器；ESP32 classic：ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） 是「I2C 从机地址过滤与双地址设置」高发故障；对照 ESP32 Technical Reference Manual v5.3 的复位值与勘误表排查。
@@ -58,16 +56,16 @@ sources:
 | --- | --- | --- | --- |
 | ESP32 classic：I2C_FIFO_CONF_REG | 控制/使能寄存器（I2C 从机地址过滤与双地址配置） | ESP32 classic：开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 先时钟/复位再配置；查 RP2040：I2C_IC_CON 与 RP2040：gpio_set_function 未设为 GPIO_FUNC_I2C 导致无波形 |
 | RP2040：I2C_IC_CON | 状态/错误标志（I2C 从机地址过滤与双地址配置） | ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 先时钟/复位再配置；查 RP2040：I2C_IC_TAR 与 ESP32 classic：ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） |
-| RP2040：I2C_IC_TAR | 数据/FIFO 寄存器（I2C 从机地址过滤与双地址配置） | 先 i2c_master_probe() 扫地址再传数据 | 先时钟/复位再配置；查 RP2040：I2C_IC_DATA_CMD 与 ESP32 classic：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） |
+| RP2040：I2C_IC_TAR | 数据/FIFO 寄存器（I2C 从机地址过滤与双地址配置） | 先 i2c_master_probe 扫地址再传数据 | 先时钟/复位再配置；查 RP2040：I2C_IC_DATA_CMD 与 ESP32 classic：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） |
 | RP2040：I2C_IC_DATA_CMD | 时钟/引脚复用配置（I2C 从机地址过滤与双地址配置） | RP2040：I2C 引脚必须调用 gpio_set_function(pin, GPIO_FUNC_I2C) 并启用上拉（外部 4.7k 更稳） | 先时钟/复位再配置；查 RP2040：I2C_IC_RAW_INTR_STAT 与 ESP32 classic：ESP_FAIL（从机 NACK 设备地址或寄存器） |
-| RP2040：I2C_IC_RAW_INTR_STAT | 中断/DMA/过滤器（I2C 从机地址过滤与双地址配置） | i2c_init() 设置 100k/400k 波特率 | 先时钟/复位再配置；查 RP2040：I2C_IC_ENABLE 与 ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
+| RP2040：I2C_IC_RAW_INTR_STAT | 中断/DMA/过滤器（I2C 从机地址过滤与双地址配置） | i2c_init 设置 100k/400k 波特率 | 先时钟/复位再配置；查 RP2040：I2C_IC_ENABLE 与 ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
 
 ## 命令 / 代码片段
 
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-008
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: I2C 从机地址过滤与双地址配置 | 适用: ESP32 classic ↔ RP2040 | SDA=GPIO21 SCL=GPIO22
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -99,7 +97,7 @@ void r03_i2c_probe(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-008
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: I2C 从机地址过滤与双地址配置 | 适用: ESP32 classic ↔ RP2040 | SDA=GPIO4 SCL=GPIO5 | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
@@ -116,7 +114,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-处理 ESP32 classic ↔ RP2040（ESP32 classic ↔ RP2040）的「I2C 从机地址过滤与双地址设定」时，把 RP2040：I2C_IC_TAR 作为入口、RP2040：I2C_IC_RAW_INTR_STAT 作为交叉查验项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32 classic 与 RP2040；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32 classic ↔ RP2040（ESP32 classic ↔ RP2040）的「I2C 从机地址过滤与双地址设定」时，把 RP2040：I2C_IC_TAR 作为入口、RP2040：I2C_IC_RAW_INTR_STAT 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32 classic 与 RP2040；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -130,54 +128,54 @@ void r03_i2c_read(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 RP2040；迁移前先比对本表「I2C 从机地址过滤与双地址设置」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ESP32 classic ↔ RP2040）：围绕「I2C 从机地址过滤与双地址设置」在 RP2040：I2C_IC_TAR 上搭建最小复验，记录 `idf.py build` 的输出，并复核 `ESP32 classic：I2C_SCL_LOW_PERIOD_REG` 的读回值。
-- 任务 B：以 RP2040：I2C_IC_RAW_INTR_STAT 作交叉比对，对照 `ESP32 classic：I2C_SDA_HIGH_PERIOD_REG` 与 `RP2040：GPIO2 SDA / GPIO3 SCL（I2C1）` 比对波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 RP2040：I2C_IC_RAW_INTR_STAT 作交叉比对，对照 `ESP32 classic：I2C_SDA_HIGH_PERIOD_REG` 与 `RP2040：GPIO2 SDA / GPIO3 SCL（I2C1）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：PICO_ERROR_GENERIC（无 ACK/总线错误时返回）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32 classic ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ESP32 classic ↔ RP2040 | ESP32 classic ↔ RP2040
+#  复核命令单 | ESP32 classic ↔ RP2040 | ESP32 classic ↔ RP2040
 # 主题: I2C 从机地址过滤与双地址配置 | 总线: I2C | 焦点: RP2040：I2C_IC_TAR
 openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0）；RP2040：GPIO14/GPIO15（UART1/I2C1） | RP2040：I2C_IC_TAR / RP2040：I2C_IC_RAW_INTR_STAT 复用与电平核对 | R03-008-P961 |
-| 寄存器与标志 | ESP32 classic：I2C_CTR_REG / ESP32 classic：I2C_CMD0_REG | 示例地址 0x6E；按 ESP32 Technical Reference Manual v5.3 读回 | R03-008-R398 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T953 |
-| 错误注入与恢复 | ESP32 classic：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 | 轮询超时 18 ms；清标志后重试并记录波形 | R03-008-E075 |
-| 复核命令与证据 | `esptool.py --chip esp32 chip_id` | ESP32 classic ↔ RP2040；保留日志/抓包/寄存器读回 | R03-008-C846 |
+| 本页引脚组合 | RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0）；RP2040：GPIO14/GPIO15（UART1/I2C1） | RP2040：I2C_IC_TAR / RP2040：I2C_IC_RAW_INTR_STAT 复用与电平核对 | |
+| 寄存器与标志 | ESP32 classic：I2C_CTR_REG / ESP32 classic：I2C_CMD0_REG | 示例地址 0x6E；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 75% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32 classic：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 | 轮询超时 18 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32 chip_id` | ESP32 classic ↔ RP2040；保留日志/抓包/寄存器读回 | |
 
-- 本篇比对顺序：RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） → ESP32 classic：I2C_CTR_REG → ESP32 classic：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 → `esptool.py --chip esp32 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-cross-error-i2c-6420；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇比对顺序：RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） → ESP32 classic：I2C_CTR_REG → ESP32 classic：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 → `esptool.py --chip esp32 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x42 0xB9 0xEE 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V413 |
-| V2 | `[S] 0x4B 0xA3 0xD1 0x15 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V529 |
-| V3 | `[S] 0x27 0x5C 0xE5 0x9C [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V787 |
-| V4 | `[S] 0x1F 0xB8 0xEF 0xB8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V931 |
-| V5 | `[S] 0x1B 0xEA 0x85 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V625 |
-| V6 | `[S] 0x5C 0x4A 0x53 0x33 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V816 |
-| V7 | `[S] 0x2B 0x7F 0x0F 0xEA [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V062 |
-| V8 | `[S] 0x51 0xCF 0xF1 0x3A [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V435 |
+| V1 | `[S] 0x42 0xB9 0xEE 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x4B 0xA3 0xD1 0x15 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x27 0x5C 0xE5 0x9C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x1F 0xB8 0xEF 0xB8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1B 0xEA 0x85 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x5C 0x4A 0x53 0x33 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x2B 0x7F 0x0F 0xEA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x51 0xCF 0xF1 0x3A [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6E; SPEED=200000; BITRATE=250k; SAMPLE=75; TIMEOUT_MS=18
-echo 'R03-008 i2c cross-error 197310'
+echo ' i2c cross-error 197310'
 ```
 
 ## 来源与口径
@@ -196,5 +194,9 @@ echo 'R03-008 i2c cross-error 197310'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-cross-error-periph-001.md)
-- [上一轮同类速查表 R02](./r02-cross-error-periph-008.md)
+- [相关速查表：（同系列同表型）](./r03-cross-error-periph-001.md)
+- [上一轮同类速查表](./r02-cross-error-periph-008.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32 classic ↔ STM32L4/L4+ 外设/寄存器速查表：I](./r03-cross-error-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：CAN TX/R](./r03-cross-error-pinout-001.md)

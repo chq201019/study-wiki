@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：单元测试任务书 的结构化输出 Schema——R06 失败案例、复现验证与清单"
-description: "单元测试任务书 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "unit-test", "output-schema", "deepen"]
+title: "深化：提示工程：单元测试任务书的结构化输出 Schema—— 失败案例、复现验证与清单"
+description: "单元测试任务书 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-004-unit-test-output-schema.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：单元测试任务书 的结构化输出 Schema——R06 失败案例、复现验证与清单
+# 提示工程：单元测试任务书的结构化输出 Schema—— 失败案例、复现验证与清单
 
-基线 etzx32：校验 0xF34C；功率 388 mW；阈值 61 %；电压 2.1 V。 归档 etzx32：总线 UART；阈值 84 %；电压 2.3 V；掩码 0xC346；超时 458 ms；步长 63 KB；主题 单元测试任务书 · 结构化输出 Schema。 样例 etzx32：超时 571 ms；偏移 0xF296；接口 ADC；电压 2.4 V；掩码 0x459C；阈值 61 %。
+基线 etzx32：校验 0xF34C；功率 388 mW；阈值 61 %；电压 2.1 V。归档 etzx32：总线 UART；阈值 84 %；电压 2.3 V；掩码 0xC346；超时 458 ms；步长 63 KB；主题单元测试任务书 · 结构化输出 Schema。样例 etzx32：超时 571 ms；偏移 0xF296；接口 ADC；电压 2.4 V；掩码 0x459C；阈值 61 %。
 
 ## 适用范围与核验口径（lqadyg）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 etzx32：校验 0xF34C、电压 3.5 V、温度 50 °C、接口 CAN、电流 551 mA、重试 3 轮。 归档 etzx32：总线 I2C；温度 35 °C；阈值 84 %；超时 415 ms；重试 5 次；掩码 0x660C。 基线 etzx32：校验 0xF34C，温度 64 °C，电流 612 mA，掩码 0xC346，偏移 0x2209，电压 3.0 V。
+归档 etzx32：校验 0xF34C、电压 3.5 V、温度 50 °C、接口 CAN、电流 551 mA、重试 3 轮。归档 etzx32：总线 I2C；温度 35 °C；阈值 84 %；超时 415 ms；重试 5 次；掩码 0x660C。基线 etzx32：校验 0xF34C，温度 64 °C，电流 612 mA，掩码 0xC346，偏移 0x2209，电压 3.0 V。
 
 ## 核心要点（8 条）（lqadyg）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-004） |
 | `promptfoo eval -c eval_unit-test-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-004） |
 
-对照 etzx32：掩码 0x3297，电压 3.2 V，偏移 0xE13E，功率 658 mW，超时 499 ms，总线 UART。 记录 etzx32：功率 345 mW，样本 69 组，步长 6 B，电流 823 mA，温度 34 °C。 记录 etzx32：接口 I2C；重试 6 轮；功率 192 mW；电压 3.1 V；偏移 0x2209。
+对照 etzx32：掩码 0x3297，电压 3.2 V，偏移 0xE13E，功率 658 mW，超时 499 ms，总线 UART。记录 etzx32：功率 345 mW，样本 69 组，步长 6 B，电流 823 mA，温度 34 °C。记录 etzx32：接口 I2C；重试 6 轮；功率 192 mW；电压 3.1 V；偏移 0x2209。
 
 ```markdown
 # 任务书模板：单元测试任务书 · 结构化输出 Schema（D02-deepen-004）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E047 / 128 MHz / 81 ms / 3.3 V / 66% / 135 KB / R06-D02 / E0211 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E047 / 128 MHz / 81 ms / 3.3 V / 66% / 135 KB / E0211 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lqadyg）
 
-复核 etzx32：频率 300 kHz，电压 2.2 V，掩码 0x7999，校验 0xF1D5，总线 ADC，样本 87 组。 验收 etzx32：校验 0xF34C，频率 217 kHz，阈值 77 %，功率 298 mW。 复核 etzx32：功率 389 mW、校验 0xC84C、频率 274 kHz、电压 2.4 V；命令 promptfoo eval -c promptfooconfig.yaml。
+复核 etzx32：频率 300 kHz，电压 2.2 V，掩码 0x7999，校验 0xF1D5，总线 ADC，样本 87 组。验收 etzx32：校验 0xF34C，频率 217 kHz，阈值 77 %，功率 298 mW。复核 etzx32：功率 389 mW、校验 0xC84C、频率 274 kHz、电压 2.4 V；命令 promptfoo eval -c promptfooconfig.yaml。
 
-记录 etzx32：阈值 89 %；偏移 0xF296；功率 590 mW；超时 363 ms。 对照 etzx32：阈值 75 %，电流 412 mA，接口 SPI，步长 31 KB，电压 2.5 V，样本 21 条。 记录 etzx32：电压 2.3 V，样本 110 份，校验 0x079E，掩码 0xC346，功率 835 mW。
+记录 etzx32：阈值 89 %；偏移 0xF296；功率 590 mW；超时 363 ms。对照 etzx32：阈值 75 %，电流 412 mA，接口 SPI，步长 31 KB，电压 2.5 V，样本 21 条。记录 etzx32：电压 2.3 V，样本 110 份，校验 0x079E，掩码 0xC346，功率 835 mW。
 
-复核 etzx32：电流 599 mA；时钟 138 MHz；重试 7 轮；总线 DMA；温度 69 °C。 验收 etzx32：时钟 149 MHz，功率 334 mW，样本 65 条，频率 498 kHz，偏移 0x2209，超时 310 ms。 基线 etzx32：功率 218 mW；阈值 88 %；步长 3 B；偏移 0x6F66；温度 43 °C。 基线 etzx32：时钟 11 MHz、频率 647 kHz、样本 51 份、偏移 0x6F66、掩码 0x459C。 核对 etzx32：温度 60 °C；阈值 89 %；样本 39 条；电流 567 mA；重试 2 轮。
+复核 etzx32：电流 599 mA；时钟 138 MHz；重试 7 轮；总线 DMA；温度 69 °C。验收 etzx32：时钟 149 MHz，功率 334 mW，样本 65 条，频率 498 kHz，偏移 0x2209，超时 310 ms。基线 etzx32：功率 218 mW；阈值 88 %；步长 3 B；偏移 0x6F66；温度 43 °C。基线 etzx32：时钟 11 MHz、频率 647 kHz、样本 51 份、偏移 0x6F66、掩码 0x459C。核对 etzx32：温度 60 °C；阈值 89 %；样本 39 条；电流 567 mA；重试 2 轮。
 
 ## 关联阅读（lqadyg）
 
-- R06 基础页：[r06-004-unit-test-output-schema.md](r06-004-unit-test-output-schema.md)
-- 同模块 R06 关联页（D02-new-006）：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
+- 基础页：[r06-004-unit-test-output-schema.md](r06-004-unit-test-output-schema.md)
+- 同模块关联页（D02-new-006）：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lqadyg）
 
-验收 etzx32：样本 68 组，重试 1 次，超时 326 ms，电压 2.8 V。 样例 etzx32：接口 UART；总线 GPIO；电压 2.7 V；温度 60 °C；电流 129 mA；掩码 0x660C。 核对 etzx32：总线 CAN，校验 0xC84C，阈值 93 %，超时 460 ms。 配置 etzx32：超时 168 ms，阈值 61 %，校验 0x079E，电流 611 mA，掩码 0x459C。 提醒 etzx32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 etzx32：记录 D02-deepen-004 的主题为「单元测试任务书 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+验收 etzx32：样本 68 组，重试 1 次，超时 326 ms，电压 2.8 V。样例 etzx32：接口 UART；总线 GPIO；电压 2.7 V；温度 60 °C；电流 129 mA；掩码 0x660C。核对 etzx32：总线 CAN，校验 0xC84C，阈值 93 %，超时 460 ms。配置 etzx32：超时 168 ms，阈值 61 %，校验 0x079E，电流 611 mA，掩码 0x459C。提醒 etzx32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 etzx32：记录 D02-deepen-004 的主题为「单元测试任务书 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的Few-shot 与反例—— 失败案例、复现验证与清单](./r06-deepen-003-unit-test-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：单元测试任务书的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-005-unit-test-injection-gate.md)

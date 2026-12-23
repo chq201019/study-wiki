@@ -1,9 +1,8 @@
 ---
 title: "波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收"
-description: "索引示波器截图、逻辑分析仪与原理图 PDF，支持图像+文本联合检索；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r05", "知识库与 RAG", "新写", "rtos-net-crash", "topic/rtos"]
+description: "索引示波器截图、逻辑分析仪与原理图 PDF，支持图像+文本联合检索；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rtos-net-crash", "topic/rtos"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,14 +16,14 @@ sources:
 
 # 波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收
 
-「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-new-013）。 本页按 波形/原理图多模态检索 组织：验收命令为 `python3 tools/vision_index.py waveforms/ --meta meta.json`，通过标准为「描述与图像人工抽检一致」，核验日期 2026-12-16；算例口径 种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。
+「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-new-013）。本页按波形/原理图多模态检索组织：验收命令为 `python3 tools/vision_index.py waveforms/ --meta meta.json`，通过标准为「描述与图像人工抽检一致」，核验日期 2026-12-16；算例口径种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。
 
 ## 工程锚点表：波形/原理图多模态检索——面向RTOS…（D10-new-013）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 联网任务 HardFault/竞态/栈溢出 · 记录 D10-new-013 |
-| 主题焦点 | 索引示波器截图、逻辑分析仪与原理图 PDF，支持图像+文本联合检索；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4… · 记录 D10-new-013 |
+| 主题焦点 | 索引示波器截图、逻辑分析仪与原理图 PDF，支持图像+文本联合检索；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4… · 记录 D10-new-013 |
 | 关键参数/锚点 | 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… · 记录 D10-new-013 |
 | 寄存器/环境/约束 | Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED… · 记录 D10-new-013 |
 | 主验证命令 | `python3 tools/vision_index.py waveforms/ --meta meta.json` · 记录 D10-new-013 |
@@ -55,40 +54,40 @@ sources:
 - **事实 5：** Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D10-new-013）
 - **事实 6：** Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D10-new-013）
 - **事实 7：** CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D10-new-013）
-- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D10-new-013）
-- **事实 9：** 索引示波器截图、逻辑分析仪与原理图 PDF，支持图像+文本联合检索：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D10-new-013）
+- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D10-new-013）
+- **事实 9：** 索引示波器截图、逻辑分析仪与原理图 PDF，支持图像+文本联合检索：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D10-new-013）
 - **事实 10：** 种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）（D10-new-013）
 
 ## 场景拆解与工程边界：波形/原理图多模态检索——面向RTOS…（D10-new-013）
 
-页面 D10-new-013 面向需要交付结果的读者：核心是 联网任务 HardFault/竞态/栈溢出 的 波形/原理图多模态检索，参数按 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 核对，种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。（记录 S1378-0562/1） 如果 ESP-IDF Fatal Errors 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S1378-0562/2）
+页面 D10-new-013 面向需要交付结果的读者：核心是联网任务 HardFault/竞态/栈溢出的波形/原理图多模态检索，参数按任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 核对，种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。（记录 S1378-0562/1） 如果 ESP-IDF Fatal Errors 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S1378-0562/2）
 
-在 D10-new-013 的证据表中补一行：典型故障现象：HardFault 随机出现（网络负载高时）（编号 S1378-0562）。 将 典型故障现象：栈溢出覆盖相邻任务 列为 D10-new-013 的必填证据（编号 S1378-0562）。 检查 D10-new-013 时不要漏掉：日志样例：Core 0 register dump: PC : 0x42012345 PS : 0x00060033；把它对应到编号 S1378-0562 的命令输出。
+在 D10-new-013 的证据表中补一行：典型故障现象：HardFault 随机出现（网络负载高时）（编号 S1378-0562）。将典型故障现象：栈溢出覆盖相邻任务列为 D10-new-013 的必填证据（编号 S1378-0562）。检查 D10-new-013 时不要漏掉：日志样例：Core 0 register dump: PC : 0x42012345 PS : 0x00060033；把它对应到编号 S1378-0562 的命令输出。
 
-结合 波形/原理图多模态检索，日志样例：Backtrace: 0x42012345:0x3fc91234 0x4200abcd:0x3fc91260；若与预期不符，按 S1378-0562 回到原始证据定位（D10-new-013）。 执行 波形/原理图多模态检索 时注意：整理图像与采集参数元数据；最终由 D10-new-013 的清单核验（S1378-0562）。 示例值核对行（D10-new-013 / S1378-0562）：66 B、CRC16=0x0AC2、-43 dBm、退避 8 s、token 1698/538、费用 USD 0.001155。
+结合波形/原理图多模态检索，日志样例：Backtrace: 0x42012345:0x3fc91234 0x4200abcd:0x3fc91260；若与预期不符，按 S1378-0562 回到原始证据定位（D10-new-013）。执行波形/原理图多模态检索时注意：整理图像与采集参数元数据；最终由 D10-new-013 的清单核验（S1378-0562）。示例值核对行（D10-new-013 / S1378-0562）：66 B、CRC16=0x0AC2、-43 dBm、退避 8 s、token 1698/538、费用 USD 0.001155。
 
-每条结论都对应 ESP-IDF Fatal Errors 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D10-new-013）。（记录 S1378-0562/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D10-new-013 记录不得只留结论。（记录 S1378-0562/4）
+每条结论都对应 ESP-IDF Fatal Errors 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D10-new-013）。（记录 S1378-0562/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D10-new-013 记录不得只留结论。（记录 S1378-0562/4）
 
-在 D10-new-013 的核查（编号 S1378-0562）中，保留原图路径与采集条件（时基、电压档、探头衰减、采样率），避免脱离上下文误读。（D10-new-013）。 针对 波形/原理图多模态检索 的落地：涉及安全/认证的图纸标注密级并限制访问。（D10-new-013）；把 D10-new-013 的判定结果写入 S1378-0562。 复核 D10-new-013 时逐字确认：Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D10-new-013）（S1378-0562）。 本页 S1378-0562 复算样例：0x0AC2（CRC16）、66 B 载荷、-43 dBm、8 s、1698/538 token、USD 0.001155，记录于 D10-new-013。
+在 D10-new-013 的核查（编号 S1378-0562）中，保留原图路径与采集条件（时基、电压档、探头衰减、采样率），避免脱离上下文误读。（D10-new-013）。针对波形/原理图多模态检索的落地：涉及安全/认证的图纸标注密级并限制访问。（D10-new-013）；把 D10-new-013 的判定结果写入 S1378-0562。复核 D10-new-013 时逐字确认：Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D10-new-013）（S1378-0562）。本页 S1378-0562 复算样例：0x0AC2（CRC16）、66 B 载荷、-43 dBm、8 s、1698/538 token、USD 0.001155，记录于 D10-new-013。
 
-围绕「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」（记录 D10-new-013），工程对象是 联网任务 HardFault/竞态/栈溢出，本轮用 波形/原理图多模态检索 把现象、证据与验收拆成可复跑步骤，种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。（记录 S1378-0562/5） 编号 S1378-0562（D10-new-013）的算例条件：CRC16=0x0AC2，帧长 66 B，信号 -43 dBm，重试退避 8 s，预算 1698+538 token（USD 0.001155）。 本页 D10-new-013 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S1378-0562/6）
+围绕「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」（记录 D10-new-013），工程对象是联网任务 HardFault/竞态/栈溢出，本轮用波形/原理图多模态检索把现象、证据与验收拆成可复跑步骤，种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。（记录 S1378-0562/5） 编号 S1378-0562（D10-new-013）的算例条件：CRC16=0x0AC2，帧长 66 B，信号 -43 dBm，重试退避 8 s，预算 1698+538 token（USD 0.001155）。本页 D10-new-013 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S1378-0562/6）
 
-将 FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D10-new-013） 列为 D10-new-013 的必填证据（编号 S1378-0562）。 从 联网任务 HardFault/竞态/栈溢出 的观测点出发，种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）（D10-new-013）；D10-new-013 的复跑结果记入 S1378-0562。 具体到 D10-new-013：Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED；ESP32 异常打印 PC/EXCVADDR/Backtrace。
+将 FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D10-new-013） 列为 D10-new-013 的必填证据（编号 S1378-0562）。从联网任务 HardFault/竞态/栈溢出的观测点出发，种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）（D10-new-013）；D10-new-013 的复跑结果记入 S1378-0562。具体到 D10-new-013：Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED；ESP32 异常打印 PC/EXCVADDR/Backtrace。
 
 ## 关键要点（8 条）（D10-new-013）
 
-1. **范围与完成定义。** 处理「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」时先固定完成定义：以 `python3 tools/vision_index.py waveforms/ --meta meta.json` 复跑并满足「描述与图像人工抽检一致」，改动范围限定在 联网任务 HardFault/竞态/栈溢出，不顺手修改无关模块。 记录 D10-new-013：对象 联网任务 HardFault/竞态/栈溢出，方法 波形/原理图多模态检索，验收命令 `python3 tools/vision_index.py waveforms/ --meta meta.json`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Fatal Errors 文档，噪声日志先裁剪并保留行号。 本页输入标识 rag-waveform-multimodal，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算 种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF Fatal Errors 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D10-new-013：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D10-new-013：先执行 `python3 tools/vision_index.py waveforms/ --meta meta.json` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 描述与图像人工抽检一致 与异常路径；保留 `python3 tools/vision_index.py waveforms/ --meta meta.json` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D10-new-013）：描述与图像人工抽检一致；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D10-new-013）：图像描述编造波形数值；次级风险 丢失时基/探头衰减。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D10-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D10-new-013）：下次重跑 `python3 tools/vision_index.py waveforms/ --meta meta.json`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」时先固定完成定义：以 `python3 tools/vision_index.py waveforms/ --meta meta.json` 复跑并满足「描述与图像人工抽检一致」，改动范围限定在联网任务 HardFault/竞态/栈溢出，不顺手修改无关模块。记录 D10-new-013：对象联网任务 HardFault/竞态/栈溢出，方法波形/原理图多模态检索，验收命令 `python3 tools/vision_index.py waveforms/ --meta meta.json`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Fatal Errors 文档，噪声日志先裁剪并保留行号。本页输入标识 rag-waveform-multimodal，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF Fatal Errors 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D10-new-013：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D10-new-013：先执行 `python3 tools/vision_index.py waveforms/ --meta meta.json` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖描述与图像人工抽检一致与异常路径；保留 `python3 tools/vision_index.py waveforms/ --meta meta.json` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D10-new-013）：描述与图像人工抽检一致；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D10-new-013）：图像描述编造波形数值；次级风险丢失时基/探头衰减。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D10-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D10-new-013）：下次重跑 `python3 tools/vision_index.py waveforms/ --meta meta.json`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D10-new-013）
 
-以下命令按 联网任务 HardFault/竞态/栈溢出 与 波形/原理图多模态检索 的路径改写后执行，输出与版本需保存到证据目录（记录 D10-new-013）。
+以下命令按联网任务 HardFault/竞态/栈溢出与波形/原理图多模态检索的路径改写后执行，输出与版本需保存到证据目录（记录 D10-new-013）。
 
 ```bash
 python3 tools/vision_index.py waveforms/ --meta meta.json
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D10-new-013）
 
-- **误区 1：** 把「图像描述编造波形数值」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-new-013）。 纠正：丢失时基/探头衰减（记录 D10-new-013）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档 的适用版本/章节需与 联网任务 HardFault/竞态/栈溢出 匹配（D10-new-013）。 纠正：原理图网络名 OCR 错（记录 D10-new-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 丢失时基/探头衰减，必须保留失败输出与 diff（D10-new-013）。 纠正：机密图纸外泄（记录 D10-new-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155） 仅作口径说明，上板需仪器与环境记录（D10-new-013）。 纠正：网络回调中阻塞/递归导致栈溢出（记录 D10-new-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-new-013）。 纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D10-new-013）。
+- **误区 1：** 把「图像描述编造波形数值」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-new-013）。纠正：丢失时基/探头衰减（记录 D10-new-013）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档的适用版本/章节需与联网任务 HardFault/竞态/栈溢出匹配（D10-new-013）。纠正：原理图网络名 OCR 错（记录 D10-new-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖丢失时基/探头衰减，必须保留失败输出与 diff（D10-new-013）。纠正：机密图纸外泄（记录 D10-new-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1378 示例：帧长 66 B、CRC16=0x0AC2、RSSI -43 dBm、退避 8 s、输入约 1698 token/输出约 538 token（示例单价折算 USD 0.001155） 仅作口径说明，上板需仪器与环境记录（D10-new-013）。纠正：网络回调中阻塞/递归导致栈溢出（记录 D10-new-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-new-013）。纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D10-new-013）。
 
 ## 核对清单（D10-new-013）
 
@@ -158,7 +157,7 @@ git diff --stat && git diff --check
 - [ ] 24 h 压力测试 0 HardFault（D10-new-013）
 - [ ] 所有任务水线 ≥25%（D10-new-013）
 - [ ] 已保存 `python3 tools/vision_index.py waveforms/ --meta meta.json` 的原始输出、退出码与版本/日期（2026-12-16）（D10-new-013）
-- [ ] 已核对 ESP-IDF Fatal Errors 文档 的适用版本/章节并标注来源（D10-new-013）
+- [ ] 已核对 ESP-IDF Fatal Errors 文档的适用版本/章节并标注来源（D10-new-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D10-new-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D10-new-013）
 
@@ -172,7 +171,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D10-new-013）
 
-以下来源用于「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」R05 口径核对（记录 D10-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「波形/原理图多模态检索——面向RTOS 网络崩溃的操作与验收」 口径核对（记录 D10-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Fatal Errors 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-013）
 - ESP-IDF Core Dump 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-013）
@@ -180,3 +179,7 @@ git diff --stat && git diff --check
 - ESP-IDF 看门狗文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-013）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-013）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-013）
+
+---
+
+**上一篇**：[以太网 PHY/RJ45 链路与 RMII场景下的RAG 评估集与指标](./r05-012-rag-eval-set.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[协议规范切块策略：RTOS 网络崩溃实战——自动化脚本与批处理](./r05-deepen-001-rag-protocol-spec-chunking-automation.md)

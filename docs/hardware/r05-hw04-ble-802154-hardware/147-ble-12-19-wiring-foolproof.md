@@ -1,15 +1,12 @@
 ---
 category: hardware
-description: NFC 天线与 BLE 配对硬件的接线故障与防呆：面向 HW-04 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-HW-04-198）。
-round: R05
+description: NFC 天线与 BLE 配对硬件的接线故障与防呆：面向 HW-04 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - hardware
 - hw-04
 - 无线网络协议
@@ -31,20 +28,20 @@ verified_at: '2026-12-16'
 
 # NFC 天线与 BLE 配对硬件：接线故障与防呆（验收）
 
-> 主题记录 R05-HW-04-198：HW-04 的 NFC 天线与 BLE 配对硬件 在 接线故障与防呆 上涉及 低功耗蓝牙 BLE，本文把公式、代码、测量卡与错误码放在同一页。
+> 主题记录：HW-04 的 NFC 天线与 BLE 配对硬件在接线故障与防呆上涉及低功耗蓝牙 BLE，本文把公式、代码、测量卡与错误码放在同一页。
 
 ## 知识点 1：NFC 天线与 BLE 配对硬件的接线故障与防呆：验收适用条件
 
-面向 NFC 天线与 BLE 配对硬件 的 接线故障与防呆，R05-HW-04-198 不采用“应该能通”的判断，而要求给出 P0.28/BTN1 波形、GAP_PARAMS 读回与抓包/日志三类证据。R05-HW-04-198 把 NFC 天线与 BLE 配对硬件 的 接线故障与防呆 当作端到端链路问题处理：从 P0.28/BTN1 物理层到 bt_conn_le_param_update 应用层逐段留证，任何单点假设都要被测量推翻。
+面向 NFC 天线与 BLE 配对硬件的接线故障与防呆，不采用“应该能通”的判断，而要求给出 P0.28/BTN1 波形、GAP_PARAMS 读回与抓包/日志三类证据。把 NFC 天线与 BLE 配对硬件的接线故障与防呆当作端到端链路问题处理：从 P0.28/BTN1 物理层到 bt_conn_le_param_update 应用层逐段留证，任何单点假设都要被测量推翻。
 
-R05-HW-04-198 将主题 低功耗蓝牙 BLE 与 验收 模式绑定，所有结论都带 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 的适用条件。
+ 将主题低功耗蓝牙 BLE 与验收模式绑定，所有结论都带 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 的适用条件。
 
-- 记录号：R05-HW-04-198；对象：NFC 天线与 BLE 配对硬件（HW-04 / 低功耗蓝牙 BLE）。
+- 记录号：；对象：NFC 天线与 BLE 配对硬件（HW-04 / 低功耗蓝牙 BLE）。
 - 关键约束：NFC 13.56 MHz 线圈 2–4 匝约 1–2 µH 配 100–220 pF 谐振，nRF52840 NFCT 引脚 P0.09/P0.10，NFC 用于触碰配网与 OOB 配对。
 - 目标模式：验收；主参考：nRF Connect SDK v3.0.x / nRF52/53/54。
-- 核心判据：P0.28/BTN1 电平/波形、GAP_PARAMS 读回与 广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1% 同时成立（R05-HW-04-198）。
+- 核心判据：P0.28/BTN1 电平/波形、GAP_PARAMS 读回与广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1% 同时成立。
 
-下表把 R05-HW-04-198 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,39 +51,39 @@ R05-HW-04-198 将主题 低功耗蓝牙 BLE 与 验收 模式绑定，所有结�
 | F4 引脚/通道 | P0.28/BTN1；中断/事件 RADIO_IRQn |
 | F5 异常与边界 | NRF_ERROR_NO_MEM；NRF_ERROR_INVALID_STATE |
 | F6 公式/判据 | 监督超时下界=(1+0)×2×15=30 ms，取 100 ms；每包 ATT 载荷=23−3=20 B；灵敏度基准 -96 dBm |
-| F7 工具链/平台 | nRF Connect SDK v3.0.x / nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 R05-HW-04-198 |
+| F7 工具链/平台 | nRF Connect SDK v3.0.x / nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 |
 | F8 资料与版本 | Bluetooth Core Specification 5.4；Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：NFC 天线与 BLE 配对硬件与相邻方案的对照
 
-从选型看，R05-HW-04-198 认为 NFC 天线与 BLE 配对硬件 适合 验收 场景的前提是 NFC 13.56 MHz 线圈 2–4 匝约 1–2 µH 配 100–220 pF 谐振，nRF52840 NFCT 引脚 P0.09/P0.10，NFC 用于触碰配网与 OOB 配对；若条件变化，需重新核算 广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1% 余量。在 R05-HW-04-198 的对照表中，NFC 天线与 BLE 配对硬件 的静态/峰值电流、协议支持与认证状态是选型三要素，典型值仅作初选依据。
+从选型看，认为 NFC 天线与 BLE 配对硬件适合验收场景的前提是 NFC 13.56 MHz 线圈 2–4 匝约 1–2 µH 配 100–220 pF 谐振，nRF52840 NFCT 引脚 P0.09/P0.10，NFC 用于触碰配网与 OOB 配对；若条件变化，需重新核算广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1% 余量。在的对照表中，NFC 天线与 BLE 配对硬件的静态/峰值电流、协议支持与认证状态是选型三要素，典型值仅作初选依据。
 
-R05-HW-04-198 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-HW-04-198） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | nRF Connect SDK v3.0.x / nRF52/53/54 + bt_gatt_notify + P0.28/BTN1 | nRF Connect SDK west + J-Link/probe-rs + RTT 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | GAP_PARAMS、RADIO_IRQn 与 bt_conn_le_param_update 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-HW-04-198 所引 Bluetooth Core Specification 5.4；Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification 以 2026-12-16 核验；升级 SDK 或更换修订版后用 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 回归 bt_gatt_notify 与 NRF_ERROR_NO_MEM。
+ 所引 Bluetooth Core Specification 5.4；Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification 以 2026-12-16 核验；升级 SDK 或更换修订版后用 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 回归 bt_gatt_notify 与 NRF_ERROR_NO_MEM。
 
-- 兼容提醒（R05-HW-04-198）：核对 P0.28/BTN1 复用、GAP_PARAMS/RADIO_TXPOWER 位域与 RADIO_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 P0.28/BTN1 复用、GAP_PARAMS/RADIO_TXPOWER 位域与 RADIO_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：NFC 天线与 BLE 配对硬件原理：接线故障与防呆与RADIO_TXPOWER
 
-R05-HW-04-198 特别指出 NFC 天线与 BLE 配对硬件 的 接线故障与防呆 不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。R05-HW-04-198 提醒 NFC 天线与 BLE 配对硬件 的时序预算：监督超时 100 ms、ATT 20 B，超出后首当其冲的表现是 NRF_ERROR_NO_MEM。
+ 特别指出 NFC 天线与 BLE 配对硬件的接线故障与防呆不能用单次成功证明：需覆盖冷启动、重连、弱网与异常断电四个场景再下结论。提醒 NFC 天线与 BLE 配对硬件的时序预算：监督超时 100 ms、ATT 20 B，超出后首当其冲的表现是 NRF_ERROR_NO_MEM。
 
-- 平台事实（R05-HW-04-198）：nRF52840 支持 BLE 5.0、2M PHY 与 Coded PHY（S=8 时链路预算 +103 dBm），发射最高 +8 dBm。
-- 对象与接口（R05-HW-04-198）：NFC 天线与 BLE 配对硬件 必须同时核对 P0.28/BTN1、GAP_PARAMS 与 RADIO_TXPOWER 的实测/读回条件。
-- 公式展开（R05-HW-04-198）：监督超时下界=(1+0)×2×15=30 ms，取 100 ms；每包 ATT 载荷=23−3=20 B；灵敏度基准 -96 dBm。
+- 平台事实：nRF52840 支持 BLE 5.0、2M PHY 与 Coded PHY（S=8 时链路预算 +103 dBm），发射最高 +8 dBm。
+- 对象与接口：NFC 天线与 BLE 配对硬件必须同时核对 P0.28/BTN1、GAP_PARAMS 与 RADIO_TXPOWER 的实测/读回条件。
+- 公式展开：监督超时下界=(1+0)×2×15=30 ms，取 100 ms；每包 ATT 载荷=23−3=20 B；灵敏度基准 -96 dBm。
 
-R05-HW-04-198 的公式口径按 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-HW-04-198 的核对基线（nRF Connect SDK v3.0.x / nRF52/53/54，2026-12-16 资料口径）：
+ 的核对基线（nRF Connect SDK v3.0.x / nRF52/53/54，2026-12-16 资料口径）：
 
-| 基线项（R05-HW-04-198） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 24 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
@@ -97,53 +94,53 @@ R05-HW-04-198 的核对基线（nRF Connect SDK v3.0.x / nRF52/53/54，2026-12-1
 
 ## 知识点 4：NFC 天线与 BLE 配对硬件放行清单与维护要点
 
-面向后续维护，R05-HW-04-198 在文档中写明 GAP_PARAMS 的敏感位、P0.28/BTN1 的复用冲突与 NRF_ERROR_NO_MEM 的恢复步骤，避免误改。交付 NFC 天线与 BLE 配对硬件 的 接线故障与防呆 之前，R05-HW-04-198 要求两件事可复现：同一接线/配置重复上电结果一致，换人按清单操作也能得到相同数据。
+面向后续维护，在文档中写明 GAP_PARAMS 的敏感位、P0.28/BTN1 的复用冲突与 NRF_ERROR_NO_MEM 的恢复步骤，避免误改。交付 NFC 天线与 BLE 配对硬件的接线故障与防呆之前，要求两件事可复现：同一接线/配置重复上电结果一致，换人按清单操作也能得到相同数据。
 
-R05-HW-04-198 交付前逐项勾选：
-- [ ] 确认 NFC 天线与 BLE 配对硬件 型号/修订版、nRF Connect SDK v3.0.x / nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号 R05-HW-04-198 已归档。
-- [ ] 核对 R05-HW-04-198 的 P0.28/BTN1 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 NFC 天线与 BLE 配对硬件型号/修订版、nRF Connect SDK v3.0.x / nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号已归档。
+- [ ] 核对的 P0.28/BTN1 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 GAP_PARAMS 与 RADIO_TXPOWER，确认 bt_gatt_notify 调用成功且无 NRF_ERROR_NO_MEM。
-- [ ] 用频谱仪/示波器/抓包实测 R05-HW-04-198 的 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 与 广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1%。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 NRF_ERROR_INVALID_STATE 注入。
-- [ ] 保存 R05-HW-04-198 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 与广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1%。
+- [ ] 完成验收边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 NRF_ERROR_INVALID_STATE 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-HW-04-198 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-HW-04-198）：Bluetooth Core Specification 5.4；Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification；寄存器、引脚、射频/协议参数均为面向 NFC 天线与 BLE 配对硬件 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Bluetooth Core Specification 5.4；Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification；寄存器、引脚、射频/协议参数均为面向 NFC 天线与 BLE 配对硬件的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 5：NFC 天线与 BLE 配对硬件故障树与接线故障与防呆错误码
 
-面对 NFC 天线与 BLE 配对硬件 的异常，R05-HW-04-198 按“供电 3.3 V→共地→引脚/天线→GAP_PARAMS 配置→RADIO_IRQn 计数→协议状态”六层排查。R05-HW-04-198 的排错原则是先复现后修复：固定 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm，记录 NRF_ERROR_NO_MEM/NRF_ERROR_INVALID_STATE 的首次出现时间与前后日志。
+面对 NFC 天线与 BLE 配对硬件的异常，按“供电 3.3 V→共地→引脚/天线→GAP_PARAMS 配置→RADIO_IRQn 计数→协议状态”六层排查。的排错原则是先复现后修复：固定 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm，记录 NRF_ERROR_NO_MEM/NRF_ERROR_INVALID_STATE 的首次出现时间与前后日志。
 
-R05-HW-04-198 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-HW-04-198） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | P0.28/BTN1 复用、时钟/供电、GAP_PARAMS 未使能 | 读回 GAP_PARAMS 与 RADIO_TXPOWER，量供电 3.3 V | 按初始化顺序修复并回归 |
 | NRF_ERROR_NO_MEM | 配置错误/天线匹配/远端不可达/证书问题 | 查 RADIO_IRQn 计数、P0.28/BTN1 波形与抓包 | 修正配置、匹配或证书后重试 |
 | NRF_ERROR_INVALID_STATE | 信号弱/信道干扰/时序或超时不匹配 | 记录 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
-| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1% 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
+| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录广播 500 ms、连接间隔 15 ms、MTU 23、LE 1M、PER 目标 ＜1% 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-HW-04-198 的边界测试覆盖 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 与 NRF_ERROR_NO_MEM / NRF_ERROR_INVALID_STATE，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 与 NRF_ERROR_NO_MEM / NRF_ERROR_INVALID_STATE，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-HW-04-198）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 NRF_ERROR_NO_MEM 与 NRF_ERROR_INVALID_STATE；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 NRF_ERROR_NO_MEM 与 NRF_ERROR_INVALID_STATE；修复前后写回复盘表。
 
 ## 知识点 6：接线故障与防呆实操：NFC 天线与 BLE 配对硬件接线与初始化
 
-在 R05-HW-04-198 的 验收 版本里，参数按 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 写入，并在串口或日志输出中打印实际读数与状态字。为避免把配置错误误判为硬件故障，R05-HW-04-198 先用 nRF Connect SDK west + J-Link/probe-rs + RTT 检查时钟、复位与引脚复用，再观察 P0.28/BTN1 的电平/波形。
+在的验收版本里，参数按 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 写入，并在串口或日志输出中打印实际读数与状态字。为避免把配置错误误判为硬件故障，先用 nRF Connect SDK west + J-Link/probe-rs + RTT 检查时钟、复位与引脚复用，再观察 P0.28/BTN1 的电平/波形。
 
-可复现步骤（R05-HW-04-198）：
-1. 确认 nRF Connect SDK v3.0.x / nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录 R05-HW-04-198 的 HW-04 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 nRF Connect SDK v3.0.x / nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录的 HW-04 基线与 2026-12-16 资料版本。
 2. 核对 P0.28/BTN1 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 GAP_PARAMS、RADIO_TXPOWER，调用 bt_gatt_notify 并立即读回。
-4. 以 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 条件触发测试，保存 P0.28/BTN1 波形或抓包与 bt_conn_le_param_update 输出，按 R05-HW-04-198 记录延迟/吞吐/误差。
-5. 注入 NRF_ERROR_NO_MEM 对应异常，确认 RADIO_IRQn 计数、重连/保护动作与恢复时间符合本页故障树（R05-HW-04-198）。
+4. 以 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 条件触发测试，保存 P0.28/BTN1 波形或抓包与 bt_conn_le_param_update 输出，按记录延迟/吞吐/误差。
+5. 注入 NRF_ERROR_NO_MEM 对应异常，确认 RADIO_IRQn 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-HW-04-198，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-HW-04-198 | NFC 天线与 BLE 配对硬件 | LE 1M | adv 500 ms | CI 15 ms | MTU 23
+//  | NFC 天线与 BLE 配对硬件 | LE 1M | adv 500 ms | CI 15 ms | MTU 23
 /* 目标：广播 + GATT 通知，监督超时 100 ms（下界 30 ms），ATT 20 B */
 int r05_ble_start(void) {
     /* 1) bt_gatt_notify：设置设备名与广播数据（31 B 上限） */
@@ -152,28 +149,28 @@ int r05_ble_start(void) {
     /* 4) 读回 GAP_PARAMS/RADIO_TXPOWER 检查 NRF_ERROR_NO_MEM 与 P0.28/BTN1 状态 */
     return 0;
 }
-/* platform=nrf cid=R05-HW-04-198 obj=NFC 天线与 BLE 配对硬件 api=bt_gatt_notify reg=GAP_PARAMS pin=P0.28/BTN1 */
+/* platform=nrf cid= obj=NFC 天线与 BLE 配对硬件 api=bt_gatt_notify reg=GAP_PARAMS pin=P0.28/BTN1 */
 ```
 
-配套台架/网络检查命令（R05-HW-04-198，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-HW-04-198 台架/网络检查：NFC 天线与 BLE 配对硬件 / 接线故障与防呆
+#  台架/网络检查：NFC 天线与 BLE 配对硬件 / 接线故障与防呆
 # 期望：CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm；GAP_PARAMS 读回与写入一致，P0.28/BTN1 电平/波形正常
 # 若失败：先查 RADIO_TXPOWER 状态位、NRF_ERROR_NO_MEM 与 NRF_ERROR_INVALID_STATE，再记录 广播 500 ms、连接间隔 15 ms、从机延迟 0、监督超时 100 ms、MTU 23（ATT 20 B）、LE 1M、8 dBm
-echo "case=R05-HW-04-198 batch=HW-04 topic=ble pin=P0.28/BTN1 tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
+echo "case= batch=HW-04 topic=ble pin=P0.28/BTN1 tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
 ```
 
 
-调试记录 R05-HW-04-198：NFC 天线与 BLE 配对硬件 连接 broker1.example.net 时出现 NRF_ERROR_INVALID_STATE；先核对系统时间、证书链与 P0.28/BTN1 电平，再读回 GAP_PARAMS/RADIO_TXPOWER，发现 bt_gatt_notify 配置与对端不匹配；修改后复测通过并留下抓包证据。
+调试记录：NFC 天线与 BLE 配对硬件连接 broker1.example.net 时出现 NRF_ERROR_INVALID_STATE；先核对系统时间、证书链与 P0.28/BTN1 电平，再读回 GAP_PARAMS/RADIO_TXPOWER，发现 bt_gatt_notify 配置与对端不匹配；修改后复测通过并留下抓包证据。
 
 ## 知识点 7：测量记录：接线故障与防呆在NFC 天线与 BLE 配对硬件上的表现
 
-R05-HW-04-198 要求 NFC 天线与 BLE 配对硬件 的测试报告列出失败样本与复现步骤，特别是 NRF_ERROR_NO_MEM 出现时的 P0.28/BTN1 波形与 RADIO_TXPOWER 状态。针对 NFC 天线与 BLE 配对硬件 的 接线故障与防呆，R05-HW-04-198 建议同时保存“失败现场”的抓包与日志，因为成功路径往往掩盖边界条件。
+ 要求 NFC 天线与 BLE 配对硬件的测试报告列出失败样本与复现步骤，特别是 NRF_ERROR_NO_MEM 出现时的 P0.28/BTN1 波形与 RADIO_TXPOWER 状态。针对 NFC 天线与 BLE 配对硬件的接线故障与防呆，建议同时保存“失败现场”的抓包与日志，因为成功路径往往掩盖边界条件。
 
-R05-HW-04-198 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
+ 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
 
-| 测量项（R05-HW-04-198） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 广播/连接 | adv 500 ms | CI 15 ms / 延迟 0 | 监督超时 100 ms | BLE sniffer 看空口包 |
 | PHY/功率 | LE 1M | TX 8 dBm | 灵敏度 -96 dBm | 频谱仪传导 + PER 测试 |
@@ -181,12 +178,16 @@ R05-HW-04-198 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
 | 功耗/延迟 | CI 15 ms | 延迟 0 | 电流与延迟平衡 | 电流探头 + 手机/主机计时 |
 | 异常/稳定性 | NRF_ERROR_NO_MEM | NRF_ERROR_INVALID_STATE | 断开可自动重连 | 30 min 老化 + 抓包 |
 
-R05-HW-04-198 的数值口径为 datasheet，在 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 条件下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；超差时按故障树核对 P0.28/BTN1 与 RADIO_TXPOWER。
+ 的数值口径为 datasheet，在 CI 15 ms/延迟 0、MTU 23（20 B）、LE 1M、8 dBm 条件下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；超差时按故障树核对 P0.28/BTN1 与 RADIO_TXPOWER。
 
-## 交叉链接（R05-HW-04-198）
+## 交叉链接
 
-以下链接用于把 R05-HW-04-198 中的 NFC 天线与 BLE 配对硬件 与 接线故障与防呆 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 NFC 天线与 BLE 配对硬件与接线故障与防呆放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [BLE 到 MQTT 网关（Python bleak）：配网状态机与凭证存储（弱网）](/docs/software/r05-sw09-gateway-host/027-ble-03-07-provision-credential)（软件编程 · SW-09）
 - [边缘 AI 模型与联网协同部署：验收标准与自测（进阶）](/docs/course/r05-cr08-edge-ai-network-route/051-mqtt-04-14-acceptance-selfcheck)（课程路线 · CR-08）
 - [STM32F103 + ESP-AT Wi-Fi：PCB 天线/净空约束（抓包）](/docs/chips/r05-ch01-stm32-network/083-wifi-02-18-pcb-antenna-layout)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[BLE 唤醒引脚与低功耗外设：时钟/晶振频偏与载波（多节点）](./146-ble-13-05-clock-frequency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CC2652R/CC2530 Zigbee SoC 硬件：接口与引脚复用映射（弱网）](./148-ble-05-01-interface-pinmux.md)

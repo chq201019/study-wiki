@@ -1,17 +1,13 @@
 ---
-title: "C16 Unsafe 与 FFI r08-s12：未初始化内存与 MaybeUninit"
-description: "C16 Unsafe 与 FFI r08-s12：未初始化内存与 MaybeUninit：未初始化内存与 MaybeUninit（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C16 Unsafe 与 FFI 未初始化内存与 MaybeUninit"
+description: "C16 Unsafe 与 FFI r08-s12：未初始化内存与 MaybeUninit：未初始化内存与 MaybeUninit（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c16"
   - "main-section"
   - "topic/unsafe"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "cbindgen 文档（github.com/mozilla/cbindgen，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C16 Unsafe 与 FFI r08-s12：未初始化内存与 MaybeUninit
+# C16 Unsafe 与 FFI 未初始化内存与 MaybeUninit
 
 > 「未初始化内存与 MaybeUninit」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「未初始化内存与 MaybeUninit」所属：C16 Unsafe 与 FFI｜类型：主章节｜节号：r08-s12｜主题：未初始化内存与 MaybeUninit
 
@@ -144,11 +140,11 @@ cargo check --all-targets
 
 1. 对「未初始化内存与 MaybeUninit」做回归检查时，关注这一条（见「未初始化内存与 MaybeUninit」）：FFI 结构体只在一侧（参照「未初始化内存与 MaybeUninit」）使用 repr(C)，另一侧依赖默认布局或手动填充错误 （按「未初始化内存与 MaybeUninit」核对）避免在重构中重新引入，可在「未初始化内存与 MaybeUninit」中复核。
 
-2. 把「未初始化内存与 MaybeUninit」的失败案例整理进笔记时（按「未初始化内存与 MaybeUninit」核对），请重点记录：edition 2024 仍写旧式 #[no_mangle] 或裸（核对「未初始化内存与 MaybeUninit」） extern 块，编译报错后盲目加（核对「未初始化内存与 MaybeUninit」） allow 绕过 这比只抄结论更有复习价值，对「未初始化内存与 MaybeUninit」示例同样成立。
+2. 把「未初始化内存与 MaybeUninit」的失败案例整理进笔记时（按「未初始化内存与 MaybeUninit」核对），请重点记录：edition 2024 仍写旧式 #[no_mangle] 或裸（核对「未初始化内存与 MaybeUninit」） extern 块，编译报错后盲目加（核对「未初始化内存与 MaybeUninit」） allow 绕过这比只抄结论更有复习价值，对「未初始化内存与 MaybeUninit」示例同样成立。
 
-3. 与「未初始化内存与 MaybeUninit」相关的易错点是：Calling unsafe 函数时未在注释中说明满足（见「未初始化内存与 MaybeUninit」） Safety 前置条件 修复后补一条测试（「未初始化内存与 MaybeUninit」），避免相近写法再次触发，可回到「未初始化内存与 MaybeUninit」检查表。
+3. 与「未初始化内存与 MaybeUninit」相关的易错点是：Calling unsafe 函数时未在注释中说明满足（见「未初始化内存与 MaybeUninit」） Safety 前置条件修复后补一条测试（「未初始化内存与 MaybeUninit」），避免相近写法再次触发，可回到「未初始化内存与 MaybeUninit」检查表。
 
-4. 把「未初始化内存与 MaybeUninit」用到项目里之前，确认没有忽略（按「未初始化内存与 MaybeUninit」核对）：CString 临时值被提前释放（按「未初始化内存与 MaybeUninit」核对），传给 C 后指针悬垂 这类问题常在输入变化后暴露，可回到「未初始化内存与 MaybeUninit」检查表。
+4. 把「未初始化内存与 MaybeUninit」用到项目里之前，确认没有忽略（按「未初始化内存与 MaybeUninit」核对）：CString 临时值被提前释放（按「未初始化内存与 MaybeUninit」核对），传给 C 后指针悬垂这类问题常在输入变化后暴露，可回到「未初始化内存与 MaybeUninit」检查表。
 
 在未初始化内存与 MaybeUninit 的常见坑，先错误类型，再错误码（对应「未初始化内存与 MaybeUninit」），最后固定输入。
 
@@ -211,3 +207,7 @@ cargo check --all-targets
 
 
 **来源核验·未初始化内存与 MaybeUninit**：官方文档见页首 sources（2026-12-17），「未初始化内存与 MaybeUninit」命令按 rustc 1.85 与（参照「未初始化内存与 MaybeUninit」） edition 2024（「未初始化内存与 MaybeUninit」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C16 Unsafe 与 FFI 越界指针与切片长度不变量](./r08-s11-section.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C16 Unsafe 与 FFI MaybeUninit 初始化与 assume_init 审查](./r08-s13-maybeuninit-assume-init.md)

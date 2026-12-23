@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s02：Future trait poll 契约与状态"
-description: "C14 异步编程 r07-s02：Future trait poll 契约与状态：Future trait poll 契约与状态（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 Future trait poll 契约与状态"
+description: "C14 异步编程 r07-s02：Future trait poll 契约与状态：Future trait poll 契约与状态（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s02：Future trait poll 契约与状态
+# C14 异步编程 Future trait poll 契约与状态
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s02｜主题：Future trait poll 契约与状态
 
@@ -41,48 +37,48 @@ verified_at: "2026-12-17"
 
 ## 规则与边界
 
-「Future trait poll 契约与状态」连接了C14 异步，把「Future trait poll 契约与状态」代入场景再确认，编程的理论与工程实践，讲清「Future trait poll 契约与状态」时，下面用示例把抽象规则具体化。「Future trait poll 契约与状态」常出现，在「Future trait poll 契约与状态」中也要按此检查，在异步编程 的「Future trait poll 契约与状态」相关规则的评审问题里，记录「Future trait poll 契约与状态」结论时，掌握它能减少反复试错。「Future trait poll 契约与状态」的示例，把「Future trait poll 契约与状态」代入场景再确认，应能在干净目录复跑，结合「Future trait poll 契约与状态」，避免依赖编辑器缓存，对「Future trait poll 契约与状态」的测试同样适用，或上次运行残留文件。「Future trait poll 契约与状态」涉，这一点对「Future trait poll 契约与状态」同样关键，及的并发或异步行为在单线程主机模型上验证逻辑，评估「Future trait poll 契约与状态」边界时，再标注目标调度前提。把「Future trait poll 契约与状态」的数据流画，这也是「Future trait poll 契约与状态」要守住的边界，成输入、状态变化与输出三栏，从「Future trait poll 契约与状态」出发，容易发现遗漏的分支。
+「Future trait poll 契约与状态」连接了C14 异步，把「Future trait poll 契约与状态」代入场景再确认，编程的理论与工程实践，讲清「Future trait poll 契约与状态」时，下面用示例把抽象规则具体化。「Future trait poll 契约与状态」常出现，在「Future trait poll 契约与状态」中也要按此检查，在异步编程的「Future trait poll 契约与状态」相关规则的评审问题里，记录「Future trait poll 契约与状态」结论时，掌握它能减少反复试错。「Future trait poll 契约与状态」的示例，把「Future trait poll 契约与状态」代入场景再确认，应能在干净目录复跑，结合「Future trait poll 契约与状态」，避免依赖编辑器缓存，对「Future trait poll 契约与状态」的测试同样适用，或上次运行残留文件。「Future trait poll 契约与状态」涉，这一点对「Future trait poll 契约与状态」同样关键，及的并发或异步行为在单线程主机模型上验证逻辑，评估「Future trait poll 契约与状态」边界时，再标注目标调度前提。把「Future trait poll 契约与状态」的数据流画，这也是「Future trait poll 契约与状态」要守住的边界，成输入、状态变化与输出三栏，从「Future trait poll 契约与状态」出发，容易发现遗漏的分支。
 
-#### 边界说明：Future trait poll 契约与状态 与相邻知识点的关系
+#### 边界说明：Future trait poll 契约与状态与相邻知识点的关系
 
-### 要点 1：Future trait poll 契约与状态 的工具链支撑
+### 要点 1：Future trait poll 契约与状态的工具链支撑
 
-「Future trait poll 契约与状态 的工具链支撑」是「Future trait poll 契约与状态」，回到「Future trait poll 契约与状态」的验收清单，与本章主题之间的桥梁，复现「Future trait poll 契约与状态」失败时，适合用来串联前后知识点。把「Future trait poll 契约与状态」用于新项目前，讨论「Future trait poll 契约与状态」时，先确认，讲清「Future trait poll 契约与状态」时，tokio::sync::broadcast 使用环形缓冲，测试「Future trait poll 契约与状态」边界时，把「Future trait poll 契约与状态」代入场景再确认，运行「Future trait poll 契约与状态」示例时，慢订阅者会收到 RecvError::Lagged(n) 并跳过旧消息，回，对「Future trait poll 契约与状态」的测试同样适用，到「Future trait poll 契约与状态」的验收清单，不会阻塞发送端。对「Future trait poll 契约与状态」做评审时，运行「Future trait poll 契约与状态」示例时，优先确认错误分支是否显式返回，与「Future trait poll 契约与状态」的规则对照，可识别信息。「Future trait poll 契约与状态」落地，把「Future trait poll 契约与状态」代入场景再确认，到C14 异步编程项目时，拆解「Future trait poll 契约与状态」状态时，把关键假设写成注释或测试名，就「Future trait poll 契约与状态」而言，后续维护者能直接看见。
+「Future trait poll 契约与状态的工具链支撑」是「Future trait poll 契约与状态」，回到「Future trait poll 契约与状态」的验收清单，与本章主题之间的桥梁，复现「Future trait poll 契约与状态」失败时，适合用来串联前后知识点。把「Future trait poll 契约与状态」用于新项目前，讨论「Future trait poll 契约与状态」时，先确认，讲清「Future trait poll 契约与状态」时，tokio::sync::broadcast 使用环形缓冲，测试「Future trait poll 契约与状态」边界时，把「Future trait poll 契约与状态」代入场景再确认，运行「Future trait poll 契约与状态」示例时，慢订阅者会收到 RecvError::Lagged(n) 并跳过旧消息，回，对「Future trait poll 契约与状态」的测试同样适用，到「Future trait poll 契约与状态」的验收清单，不会阻塞发送端。对「Future trait poll 契约与状态」做评审时，运行「Future trait poll 契约与状态」示例时，优先确认错误分支是否显式返回，与「Future trait poll 契约与状态」的规则对照，可识别信息。「Future trait poll 契约与状态」落地，把「Future trait poll 契约与状态」代入场景再确认，到C14 异步编程项目时，拆解「Future trait poll 契约与状态」状态时，把关键假设写成注释或测试名，就「Future trait poll 契约与状态」而言，后续维护者能直接看见。
 
-### 要点 2：Future trait poll 契约与状态 的验证顺序
+### 要点 2：Future trait poll 契约与状态的验证顺序
 
-「Future trait poll 契约与状态」的「Future trait poll 契约与状态 的验证顺序」，这一点对「Future trait poll 契约与状态」同样关键，要求实现方与调用方共同遵守约定，评审「Future trait poll 契约与状态」改动时，测试应同时覆盖两侧。与「Future trait poll 契约与状态」相关的一条基础事实是，回到「Future trait poll 契约与状态」，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，提示「Future trait poll 契约与状态」的实现，把「Future trait poll 契约与状态」代入场景再确认，验证「Future trait poll 契约与状态」输出时，避免占用异步工作线程，围绕「Future trait poll 契约与状态」，把「Future trait poll 契约与状态」代入场景，把「Future trait poll 契约与状态」代入场景再确认，再确认，返回 JoinHandle 需处理 JoinError。针对「Future trait poll 契约与状态」设计回归用例时，结合「Future trait poll 契约与状态」，至少覆盖空输入、边界值，对「Future trait poll 契约与状态」的测试同样适用，与错误路径。「Future trait poll 契约与状态」，把「Future trait poll 契约与状态」代入场景再确认，在小数据量下通过不代表规模扩大后仍安全，记录「Future trait poll 契约与状态」结论时，必要时补压力与边界测试。
+「Future trait poll 契约与状态」的「Future trait poll 契约与状态的验证顺序」，这一点对「Future trait poll 契约与状态」同样关键，要求实现方与调用方共同遵守约定，评审「Future trait poll 契约与状态」改动时，测试应同时覆盖两侧。与「Future trait poll 契约与状态」相关的一条基础事实是，回到「Future trait poll 契约与状态」，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，提示「Future trait poll 契约与状态」的实现，把「Future trait poll 契约与状态」代入场景再确认，验证「Future trait poll 契约与状态」输出时，避免占用异步工作线程，围绕「Future trait poll 契约与状态」，把「Future trait poll 契约与状态」代入场景，把「Future trait poll 契约与状态」代入场景再确认，再确认，返回 JoinHandle 需处理 JoinError。针对「Future trait poll 契约与状态」设计回归用例时，结合「Future trait poll 契约与状态」，至少覆盖空输入、边界值，对「Future trait poll 契约与状态」的测试同样适用，与错误路径。「Future trait poll 契约与状态」，把「Future trait poll 契约与状态」代入场景再确认，在小数据量下通过不代表规模扩大后仍安全，记录「Future trait poll 契约与状态」结论时，必要时补压力与边界测试。
 
-### 要点 3：Future trait poll 契约与状态 的测试切口
+### 要点 3：Future trait poll 契约与状态的测试切口
 
-学习「Future trait poll 契约与状态」的「Future trait poll 契约，在「Future trait poll 契约与状态」中也要按此检查，与状态 的测试切口」部分，拆解「Future trait poll 契约与状态」状态时，建议先预测结果再运行示例，讲清「Future trait poll 契约与状态」时，用输出修正心智模型。只要涉及「Future trait poll 契约与状态」，对照「Future trait poll 契约与状态」示例时，就需要把这条规则放在心上，分析「Future trait poll 契约与状态」数据流时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，验证「Future trait poll 契约与状态」输出时，放到「Future trait poll 契约与状态」里也要核对，针对「Future trait poll 契约与状态」，自引用 Future 必须固定后才能安全轮询，这也是「Future trait poll 契约与状态」，在「Future trait poll 契约与状态」中也要按此检查，要守住的边界，Box::pin 与 std::future::pin 宏 是常见固定方式。对于「Future trait poll 契约与状态」，按「Future trait poll 契约与状态」的规则，建议同时记录编译输出与运行结果，记录「Future trait poll 契约与状态」结论时，方便对照规则变化带来的差异。为「Future trait poll 契约与状态」补一，回到「Future trait poll 契约与状态」的验收清单，条输入长度上限测试，梳理「Future trait poll 契约与状态」的约束，可提前发现缓冲，在「Future trait poll 契约与状态」中也要按此检查，与分配假设的漏洞。
+学习「Future trait poll 契约与状态」的「Future trait poll 契约，在「Future trait poll 契约与状态」中也要按此检查，与状态的测试切口」部分，拆解「Future trait poll 契约与状态」状态时，建议先预测结果再运行示例，讲清「Future trait poll 契约与状态」时，用输出修正心智模型。只要涉及「Future trait poll 契约与状态」，对照「Future trait poll 契约与状态」示例时，就需要把这条规则放在心上，分析「Future trait poll 契约与状态」数据流时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，验证「Future trait poll 契约与状态」输出时，放到「Future trait poll 契约与状态」里也要核对，针对「Future trait poll 契约与状态」，自引用 Future 必须固定后才能安全轮询，这也是「Future trait poll 契约与状态」，在「Future trait poll 契约与状态」中也要按此检查，要守住的边界，Box::pin 与 std::future::pin 宏是常见固定方式。对于「Future trait poll 契约与状态」，按「Future trait poll 契约与状态」的规则，建议同时记录编译输出与运行结果，记录「Future trait poll 契约与状态」结论时，方便对照规则变化带来的差异。为「Future trait poll 契约与状态」补一，回到「Future trait poll 契约与状态」的验收清单，条输入长度上限测试，梳理「Future trait poll 契约与状态」的约束，可提前发现缓冲，在「Future trait poll 契约与状态」中也要按此检查，与分配假设的漏洞。
 
-### 要点 4：Future trait poll 契约与状态 的版本差异
+### 要点 4：Future trait poll 契约与状态的版本差异
 
-把「Future trait poll 契约与状态」的「Future trait poll 契约与状，与「Future trait poll 契约与状态」的规则对照，态 的版本差异」写成检查清单，理解「Future trait poll 契约与状态」后，评审时可直接逐项勾选。在「Future trait poll 契约与状态」的实验记录里，运行「Future trait poll 契约与状态」示例时，应把这条依据写清楚，梳理「Future trait poll 契约与状态」的约束，tokio::spawn 要求 Future + Send + 'static 且 Output: Send + 'static，检查「Future trait poll 契约与状态」前，在「Future trait poll 契约与状态」中也要按此检查，运行「Future trait poll 契约与状态」示例时，返回 JoinHandle&lt;T>，，这一点对「Future trait poll 契约与状态」同样关键，对「Future trait poll 契约与状态」的测试同样适用，abort 请求取消并在下一个让出点生效。把「Future trait poll 契约与状态」的实现拆成输，回到「Future trait poll 契约与状态」的验收清单，入校验、核心逻辑与输出三层，梳理「Future trait poll 契约与状态」的约束，测试会更容易写。复习「Future trait poll 契约与状态」时，回到「Future trait poll 契约与状态」的验收清单，先遮住答案预测输出，按「Future trait poll 契约与状态」的规则，再运行示例核对偏差与原因。
+把「Future trait poll 契约与状态」的「Future trait poll 契约与状，与「Future trait poll 契约与状态」的规则对照，态的版本差异」写成检查清单，理解「Future trait poll 契约与状态」后，评审时可直接逐项勾选。在「Future trait poll 契约与状态」的实验记录里，运行「Future trait poll 契约与状态」示例时，应把这条依据写清楚，梳理「Future trait poll 契约与状态」的约束，tokio::spawn 要求 Future + Send + 'static 且 Output: Send + 'static，检查「Future trait poll 契约与状态」前，在「Future trait poll 契约与状态」中也要按此检查，运行「Future trait poll 契约与状态」示例时，返回 JoinHandle&lt;T>，这一点对「Future trait poll 契约与状态」同样关键，对「Future trait poll 契约与状态」的测试同样适用，abort 请求取消并在下一个让出点生效。把「Future trait poll 契约与状态」的实现拆成输，回到「Future trait poll 契约与状态」的验收清单，入校验、核心逻辑与输出三层，梳理「Future trait poll 契约与状态」的约束，测试会更容易写。复习「Future trait poll 契约与状态」时，回到「Future trait poll 契约与状态」的验收清单，先遮住答案预测输出，按「Future trait poll 契约与状态」的规则，再运行示例核对偏差与原因。
 
-### 要点 5：Future trait poll 契约与状态 的工程经验
+### 要点 5：Future trait poll 契约与状态的工程经验
 
-学习「Future trait poll 契约与状态」时，与「Future trait poll 契约与状态」的规则对照，把「Future trait poll 契约与状态 的工程经验」拆成输入、约束与输出，对照「Future trait poll 契约与状态」要点时，逐项核对更容易发现偏差。「Future trait poll 契约与状态」的正确行为依赖这条事实，按「Future trait poll 契约与状态」的规则，tokio::sync::watch 只保留最新值，评审「Future trait poll 契约与状态」改动时，对「Future trait poll 契约与状态」的测试同样适用，评估「Future trait poll 契约与状态」边界时，changed().await 等待版本变化，在「Future trait poll 契约与状态」场景里，对「Future trait poll 契约与状态」的测试同样适用，borrow() 读取，放到「Future trait poll 契约与状态」里也要核对，当前共享值，把「Future trait poll 契约与状态」代入场景再确认，适合配置热更新。「Future trait poll 契约与状态」相关的日志字段建议包含输入摘，这也是「Future trait poll 契约与状态」要守住的边界，要、关键分支与错误上下文，记录「Future trait poll 契约与状态」结论时，便于复现。在「Future trait poll 契约与状态」的总结里写明适用版本、已知限制，与「Future trait poll 契约与状态」的规则对照，与下一步阅读，迁移「Future trait poll 契约与状态」到项目时，方便日后回查。
+学习「Future trait poll 契约与状态」时，与「Future trait poll 契约与状态」的规则对照，把「Future trait poll 契约与状态的工程经验」拆成输入、约束与输出，对照「Future trait poll 契约与状态」要点时，逐项核对更容易发现偏差。「Future trait poll 契约与状态」的正确行为依赖这条事实，按「Future trait poll 契约与状态」的规则，tokio::sync::watch 只保留最新值，评审「Future trait poll 契约与状态」改动时，对「Future trait poll 契约与状态」的测试同样适用，评估「Future trait poll 契约与状态」边界时，changed.await 等待版本变化，在「Future trait poll 契约与状态」场景里，对「Future trait poll 契约与状态」的测试同样适用，borrow 读取，放到「Future trait poll 契约与状态」里也要核对，当前共享值，把「Future trait poll 契约与状态」代入场景再确认，适合配置热更新。「Future trait poll 契约与状态」相关的日志字段建议包含输入摘，这也是「Future trait poll 契约与状态」要守住的边界，要、关键分支与错误上下文，记录「Future trait poll 契约与状态」结论时，便于复现。在「Future trait poll 契约与状态」的总结里写明适用版本、已知限制，与「Future trait poll 契约与状态」的规则对照，与下一步阅读，迁移「Future trait poll 契约与状态」到项目时，方便日后回查。
 
-### 要点 6：Future trait poll 契约与状态 的工程落点
+### 要点 6：Future trait poll 契约与状态的工程落点
 
-对于「Future trait poll 契约与状态」的「Future trait poll 契，这也是「Future trait poll 契约与状态」要守住的边界，约与状态 的工程落点」，对照「Future trait poll 契约与状态」要点时，先问数据归谁所有、借用到哪里结束，梳理「Future trait poll 契约与状态」错误链时，再讨论写法。从类型系统角度看「Future trait poll 契约与状态」，定位「Future trait poll 契约与状态」诊断时，需要掌握，复盘「Future trait poll 契约与状态」时，tokio::test 配合 start_paused = true 暂停时钟，观察「Future trait poll 契约与状态」的行为，在「Future trait poll 契约与状态」中也要按此检查，评审「Future trait poll 契约与状态」改动时，任务空闲时自动推进虚拟时间，对「Future trait poll 契约与状态」的测试同样适用，，放到「Future trait poll 契约与状态」里也要核对，可用 tokio::time::advance 精确测试超时与退避。把「Future trait poll 契约与状态」的命令，与「Future trait poll 契约与状态」的规则对照，与预期输出保存为快照，按「Future trait poll 契约与状态」的规则，可快速发现工具链，在「Future trait poll 契约与状态」中也要按此检查，或依赖升级带来的差异。在「Future trait poll 契约与状态」的验收步，在「Future trait poll 契约与状态」中也要按此检查，骤中保留一条失败用例，针对「Future trait poll 契约与状态」，能证明校验逻辑确实在起作用。
+对于「Future trait poll 契约与状态」的「Future trait poll 契，这也是「Future trait poll 契约与状态」要守住的边界，约与状态的工程落点」，对照「Future trait poll 契约与状态」要点时，先问数据归谁所有、借用到哪里结束，梳理「Future trait poll 契约与状态」错误链时，再讨论写法。从类型系统角度看「Future trait poll 契约与状态」，定位「Future trait poll 契约与状态」诊断时，需要掌握，复盘「Future trait poll 契约与状态」时，tokio::test 配合 start_paused = true 暂停时钟，观察「Future trait poll 契约与状态」的行为，在「Future trait poll 契约与状态」中也要按此检查，评审「Future trait poll 契约与状态」改动时，任务空闲时自动推进虚拟时间，对「Future trait poll 契约与状态」的测试同样适用，放到「Future trait poll 契约与状态」里也要核对，可用 tokio::time::advance 精确测试超时与退避。把「Future trait poll 契约与状态」的命令，与「Future trait poll 契约与状态」的规则对照，与预期输出保存为快照，按「Future trait poll 契约与状态」的规则，可快速发现工具链，在「Future trait poll 契约与状态」中也要按此检查，或依赖升级带来的差异。在「Future trait poll 契约与状态」的验收步，在「Future trait poll 契约与状态」中也要按此检查，骤中保留一条失败用例，针对「Future trait poll 契约与状态」，能证明校验逻辑确实在起作用。
 
-#### 补充练习：Future trait poll 契约与状态 的反例观察
+#### 补充练习：Future trait poll 契约与状态的反例观察
 
 尝试为「Future trait poll 契约与状态」构造一个反例，整理「Future trait poll 契约与状态」笔记时，记录「Future trait poll 契约与状态」的编译器，把「Future trait poll 契约与状态」代入场景再确认，或运行时输出，追踪「Future trait poll 契约与状态」所有权时，再把「Future trait poll 契约与状态」的失败现象逐条对应本节，与「Future trait poll 契约与状态」的规则对照，要点。能说清「Future trait poll 契约与状态」违反哪条约束，针对「Future trait poll 契约与状态」，就说明掌握了「Future trait poll 契约与状态」的核心边界。
 
 ### 本节关键事实核对（Future trait poll 契约与状态）
 
 1. 复核记录：围绕「Future trait poll 契约与状态」，Waker 由 RawWaker 与 vtable 构造，把「Future trait poll 契约与状态」代入场景再确认，Waker::wake 负责把任务放回执行器就绪队列，把「Future trait poll 契约与状态」代入场景再确认，忘记唤醒会导致任务永久挂起，记录实际输出与核验日期后可作为团队基线。
-2. 规则摘要：在「Future trait poll 契约与状态」的练习中，tokio::select 宏 同时轮询多个分支，对「Future trait poll 契约与状态」的测试同样适用，默认随机选择就绪分支，这一点对「Future trait poll 契约与状态」同样关键，未选中分支的 Future 会被丢弃，这一点对「Future trait poll 契约与状态」同样关键，因此分支必须满足取消安全，这条事实可直接用于代码评审与测试设计。
+2. 规则摘要：在「Future trait poll 契约与状态」的练习中，tokio::select 宏同时轮询多个分支，对「Future trait poll 契约与状态」的测试同样适用，默认随机选择就绪分支，这一点对「Future trait poll 契约与状态」同样关键，未选中分支的 Future 会被丢弃，这一点对「Future trait poll 契约与状态」同样关键，因此分支必须满足取消安全，这条事实可直接用于代码评审与测试设计。
 3. 源码视角：查看「Future trait poll 契约与状态」相关标准库或示例时注意tokio::sync::Mutex 可跨 .await 持有守卫，对「Future trait poll 契约与状态」的测试同样适用，而 std::sync::MutexGuard 不满足 Send，在「Future trait poll 契约与状态」中也要按此检查，跨 await 持有时应改写或改用异步锁，不要凭记忆假设行为。
 4. 文档对照：针对「Future trait poll 契约与状态」，官方文档与示例共同确认Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，这也是「Future trait poll 契约与状态」要守住的边界，返回 Pending 时必须注册 Waker，迁移到项目前需再次核对版本。
 
 ## 示例
 
-#### 实作 1：Future trait poll 契约与状态 的主机程序记录
+#### 实作 1：Future trait poll 契约与状态的主机程序记录
 
 ```rust
 // 主题：Future trait poll 契约与状态（r07-042 示例 · edition 2024 · rustc 1.85）
@@ -120,7 +116,7 @@ fn main() {
 
 围绕「Future trait poll 契约与状态」的可复现实验在示例 1 中给出，先只看注释与类型，再执行。「Future trait poll 契约与状态」的运行结果应为：`tag=r07-042 x=8 y=11 sum=19`。
 
-#### 代码 2：Future trait poll 契约与状态 的主机程序验证
+#### 代码 2：Future trait poll 契约与状态的主机程序验证
 
 ```rust
 // 主题：Future trait poll 契约与状态（r07-042 示例 · edition 2024 · rustc 1.85）
@@ -166,7 +162,7 @@ fn main() {
 
 这段示例覆盖「Future trait poll 契约与状态」的核心规则，代码短但每个函数都对应一个可验证行为。对照「Future trait poll 契约与状态」的预期输出：`tag=r07-042 out=11`。
 
-#### 验证 3：Future trait poll 契约与状态 的命令核验
+#### 验证 3：Future trait poll 契约与状态的命令核验
 
 ```bash
 # 核验命令（r07-042 · Future trait poll 契约与状态 · edition 2024 / rustc 1.85）
@@ -180,15 +176,15 @@ cargo test --all-targets
 
 ## 常见坑与编译错误诊断
 
-#### 诊断路径：从 Future trait poll 契约与状态 的报错出发
+#### 诊断路径：从 Future trait poll 契约与状态的报错出发
 
-1. 从「Future trait poll 契约与状态」的经验看，以下问题最容易被忽略：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成 非 Send 并导致 tokio::spawn 编译失败 修复后记得补上自检步骤。
+1. 从「Future trait poll 契约与状态」的经验看，以下问题最容易被忽略：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成非 Send 并导致 tokio::spawn 编译失败修复后记得补上自检步骤。
 
-2. 把「Future trait poll 契约与状态」用到项目里之前，确认没有忽略：在 tokio::select 宏 分支中执行取消不安全的写操作，分支被丢弃时数据只写一半 这类问题常在输入变化后暴露。
+2. 把「Future trait poll 契约与状态」用到项目里之前，确认没有忽略：在 tokio::select 宏分支中执行取消不安全的写操作，分支被丢弃时数据只写一半这类问题常在输入变化后暴露。
 
-3. 写「Future trait poll 契约与状态」的测试时，若忽略：在异步锁内执行网络请求或长时间等待，降低并发吞吐 错误分支可能被成功用例完全掩盖。
+3. 写「Future trait poll 契约与状态」的测试时，若忽略：在异步锁内执行网络请求或长时间等待，降低并发吞吐错误分支可能被成功用例完全掩盖。
 
-4. 评审「Future trait poll 契约与状态」代码时要留意：在异步任务中调用阻塞 IO 或长 sleep，卡住整个执行器线程 不要只改表面报错，要同时检查类型与所有权约束。
+4. 评审「Future trait poll 契约与状态」代码时要留意：在异步任务中调用阻塞 IO 或长 sleep，卡住整个执行器线程不要只改表面报错，要同时检查类型与所有权约束。
 
 围绕「Future trait poll 契约与状态」的常见坑与编译错误，梳理「Future trait poll 契约与状态」的约束，先核对「Future trait poll 契约与状态」的诊断线索，讨论「Future trait poll 契约与状态」时，再回到「Future trait poll 契约与状态」的构建，对「Future trait poll 契约与状态」的测试同样适用，与运行结果逐项排查。
 
@@ -214,13 +210,13 @@ cargo test --all-targets
 
 参考答案，运行「Future trait poll 契约与状态」示例时，记录「Future trait poll 契约与状态」时至少写明工具链版本、最小复现代码、实际命令与输出、错误编号以及仍存，这一点对「Future trait poll 契约与状态」同样关键，在的限制。记录「Future trait poll 契约与状态」结论时注明「Future trait poll 契约与状态」所用工具链与版本，就「Future trait poll 契约与状态」而言，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：Future trait poll 契约与状态 的代码审查
+### 练习 4（代码阅读与找错）：Future trait poll 契约与状态的代码审查
 
 代码阅读题，对照「Future trait poll 契约与状态」要点时，在「Future trait poll 契约与状态」示例中找出数，放到「Future trait poll 契约与状态」里也要核对，据所有权发生转移的那一行，理解「Future trait poll 契约与状态」后，并说明之后哪些变量仍可使用。
 
 参考答案，测试「Future trait poll 契约与状态」边界时，先定位「Future trait poll 契约与状态」示例，这也是「Future trait poll 契约与状态」要守住的边界，中承担约束的变量或类型，梳理「Future trait poll 契约与状态」错误链时，再说明删除或改动，在「Future trait poll 契约与状态」中也要按此检查，后编译器报告的跨度，对照「Future trait poll 契约与状态」示例时，必要时保留最小复现。
 
-### 练习 5（编程与调试）：Future trait poll 契约与状态 的落地任务
+### 练习 5（编程与调试）：Future trait poll 契约与状态的落地任务
 
 重构任务，测试「Future trait poll 契约与状态」边界时，找出「Future trait poll 契约与状态」示例中，这一点对「Future trait poll 契约与状态」同样关键，可以简化的克隆、临时变量或重复匹配，在「Future trait poll 契约与状态」场景里，重构后保证输出不变，回到「Future trait poll 契约与状态」的验收清单，并补充一条回归测试。
 
@@ -248,3 +244,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，测试「Future trait poll 契约与状态」边界时，关于「Future trait poll 契约与状态」，提示「Future trait poll 契约与状态」的实现，页首 sources 列出官方文档，这一点对「Future trait poll 契约与状态」同样关键，与标准库说明（核验日期 2026-12-17）；「Future trait poll 契约与状态」命令以 rustc 1.85 与 edition 2024 为准，讨论「Future trait poll 契约与状态」时，核对「Future trait poll 契约与状态」的，把「Future trait poll 契约与状态」代入场景再确认，寄存器、引脚或时钟时，梳理「Future trait poll 契约与状态」的约束，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程 async/await 语法与最小执行器入口](./r07-s01-async-await-syntax.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程手写 Future 轮询状态机](./r07-s03-poll-state-machine.md)

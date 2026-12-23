@@ -1,18 +1,16 @@
 ---
-title: "nRF52 工具链命令速查表：OpenOCD/GDB 脚本（nRF52840 Dongle · R02-002）"
-description: "nRF52 工具链命令速查表：OpenOCD/GDB 脚本；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：OpenOCD/GDB 脚本（nRF52840 Dongle）"
+description: "nRF52 工具链命令速查表：OpenOCD/GDB 脚本；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf52"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：OpenOCD/GDB 脚本（nRF52840 Dongle · R02-002）
+# nRF52 工具链命令速查表：OpenOCD/GDB 脚本（nRF52840 Dongle）
 
-> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：nrfjprog --ids；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 nrfutil device list 的校验/回读选项；NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） 高发于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：低频时钟可切 LFXO/LFRC 或合成时钟；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 nrfjprog --ids 或外接电流表测试各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（OpenOCD/GDB 脚本） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | R02-002 焦点: west --version；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-002 焦点: west --version；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | R02-002 焦点: west --version；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-002 焦点: west --version；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-002 焦点: west --version；接线按板级原理图 |
+| 版本/环境排查（OpenOCD/GDB 脚本） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 焦点: west --version；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west --version；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | 焦点: west --version；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west --version；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west --version；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# nRF52 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# nRF52 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: nRF52840 Dongle | SDK: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 核验: 2026-12-16
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'R02-002 | OpenOCD/GDB 脚本 | west --version'
+echo ' | OpenOCD/GDB 脚本 | west --version'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF52840 Dongle 的「OpenOCD/GDB 脚本」比对清单排查 west --version 与 west flash --runner nrfjprog，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF52840 Dongle 的「OpenOCD/GDB 脚本」比对清单排查 west --version 与 west flash --runner nrfjprog，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-002 | OpenOCD/GDB 脚本 | west --version'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（nRF52840 Dongle）：围绕「OpenOCD/GDB 脚本」在 west --version 上搭建最小复验，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并复核 `GPIO_DETECT` 的读回值。
-- 任务 B：以 west flash --runner nrfjprog 作交叉排查，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 west flash --runner nrfjprog 作交叉排查，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN）」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | nRF52 | nRF52840 Dongle
+#  复核命令单 | nRF52 | nRF52840 Dongle
 # 主题: OpenOCD/GDB 脚本 | 焦点: west --version
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -t menuconfig
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-nrf52-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-toolchain-003.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：CMake/Kconfig 配置（nRF52840-DK · R0](./r02-nrf52-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：USB/串口设备权限排查（nRF52832-DK](./r02-nrf52-toolchain-003.md)

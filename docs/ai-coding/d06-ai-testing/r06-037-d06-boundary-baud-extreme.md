@@ -1,9 +1,8 @@
 ---
-title: "边界值与等价类测试：极限波特率 的闭区间端点、字节宽度与资源上限"
-description: "边界值与等价类测试：极限波特率：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "boundary", "baud"]
+title: "边界值与等价类测试：极限波特率的闭区间端点、字节宽度与资源上限"
+description: "边界值与等价类测试：极限波特率：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "baud"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 边界值与等价类测试：极限波特率 的闭区间端点、字节宽度与资源上限
+# 边界值与等价类测试：极限波特率的闭区间端点、字节宽度与资源上限
 
-口径 wwvt02：功率 156 mW；总线 UART；接口 PWM；电流 245 mA。 基线 wwvt02：功率 754 mW；总线 ADC；步长 32 KB；时钟 119 MHz；温度 91 °C；主题 边界值与等价类测试：极限波特率。 验收 wwvt02：电压 2.3 V，重试 6 次，样本 17 条，超时 106 ms，接口 UART，功率 884 mW。
+口径 wwvt02：功率 156 mW；总线 UART；接口 PWM；电流 245 mA。基线 wwvt02：功率 754 mW；总线 ADC；步长 32 KB；时钟 119 MHz；温度 91 °C；主题边界值与等价类测试：极限波特率。验收 wwvt02：电压 2.3 V，重试 6 次，样本 17 条，超时 106 ms，接口 UART，功率 884 mW。
 
 ## 适用范围与核验口径（ssxxzu）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 wwvt02：功率 114 mW；时钟 85 MHz；超时 258 ms；电压 3.3 V；掩码 0x5BAD；总线 I2C。 核对 wwvt02：电流 349 mA，偏移 0xA7EA，样本 87 条，接口 SPI。 跟踪 wwvt02：时钟 96 MHz；功率 507 mW；校验 0x2AD3；重试 3 轮；电流 792 mA。
+复核 wwvt02：功率 114 mW；时钟 85 MHz；超时 258 ms；电压 3.3 V；掩码 0x5BAD；总线 I2C。核对 wwvt02：电流 349 mA，偏移 0xA7EA，样本 87 条，接口 SPI。跟踪 wwvt02：时钟 96 MHz；功率 507 mW；校验 0x2AD3；重试 3 轮；电流 792 mA。
 
 ## 核心要点（8 条）（ssxxzu）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k baud_extreme` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-037） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-037） |
 
-基线 wwvt02：电压 3.2 V、功率 313 mW、步长 14 KB、掩码 0x7BF0、电流 699 mA、重试 1 轮。 核对 wwvt02：接口 PWM，时钟 197 MHz，功率 402 mW，偏移 0x0511。 复核 wwvt02：阈值 85 %；总线 PWM；时钟 75 MHz；重试 8 次。
+基线 wwvt02：电压 3.2 V、功率 313 mW、步长 14 KB、掩码 0x7BF0、电流 699 mA、重试 1 轮。核对 wwvt02：接口 PWM，时钟 197 MHz，功率 402 mW，偏移 0x0511。复核 wwvt02：阈值 85 %；总线 PWM；时钟 75 MHz；重试 8 次。
 
 ```python
 # 极限波特率 边界值参数化（D06-new-037）
@@ -90,7 +89,7 @@ pytest -q -k baud_extreme -o junit_family=xunit2 --junitxml=reports/boundary-bau
 
 ## 可核验事实清单（10 条）（ssxxzu）
 
-- **事实 1：** 记录 D06-new-037：极限波特率 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest --collect-only -q -k boundary`（0x018B / 83 ms / 2.7 V / I2C / E0163 / 核验日期：2026-12-17）（D06-new-037）
+- **事实 1：** 记录 D06-new-037：极限波特率使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest --collect-only -q -k boundary`（0x018B / 83 ms / 2.7 V / I2C / E0163 / 核验日期：2026-12-17）（D06-new-037）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「极限波特率」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0088 / 96 ms / 2.8 V / CAN / E0166 / 核验日期：2026-12-17）（D06-new-037）
 - **事实 3：** 失败模式：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x06C6 / 109 ms / 2.9 V / CAN / E0169 / 核验日期：2026-12-17）（D06-new-037）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0CE0 / 122 ms / 3.0 V / SPI / E0172 / 核验日期：2026-12-17）（D06-new-037）
@@ -138,31 +137,35 @@ pytest -q -k baud_extreme -o junit_family=xunit2 --junitxml=reports/boundary-bau
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0AA / 104 MHz / 180 ms / 3.4 V / 72% / 234 KB / R06-D06 / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0AA / 104 MHz / 180 ms / 3.4 V / 72% / 234 KB / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ssxxzu）
 
-口径 wwvt02：偏移 0xC5A0，功率 338 mW，电压 2.0 V，电流 227 mA，时钟 19 MHz，阈值 74 %。 记录 wwvt02：接口 I2C；掩码 0x7287；偏移 0x411E；校验 0x907F；总线 ADC；样本 41 份。 口径 wwvt02：频率 275 kHz，功率 85 mW，时钟 91 MHz，重试 1 次；命令 pytest --collect-only -q -k boundary。
+口径 wwvt02：偏移 0xC5A0，功率 338 mW，电压 2.0 V，电流 227 mA，时钟 19 MHz，阈值 74 %。记录 wwvt02：接口 I2C；掩码 0x7287；偏移 0x411E；校验 0x907F；总线 ADC；样本 41 份。口径 wwvt02：频率 275 kHz，功率 85 mW，时钟 91 MHz，重试 1 次；命令 pytest --collect-only -q -k boundary。
 
-基线 wwvt02：阈值 70 %；总线 ADC；超时 420 ms；电压 2.4 V。 核对 wwvt02：阈值 94 %；总线 SPI；接口 DMA；时钟 83 MHz。 记录 wwvt02：超时 220 ms，温度 67 °C，阈值 65 %，频率 503 kHz。
+基线 wwvt02：阈值 70 %；总线 ADC；超时 420 ms；电压 2.4 V。核对 wwvt02：阈值 94 %；总线 SPI；接口 DMA；时钟 83 MHz。记录 wwvt02：超时 220 ms，温度 67 °C，阈值 65 %，频率 503 kHz。
 
-归档 wwvt02：超时 53 ms；时钟 56 MHz；样本 44 份；温度 91 °C。 复核 wwvt02：校验 0x76B9、偏移 0xA7EA、总线 UART、频率 408 kHz。 配置 wwvt02：频率 75 kHz，校验 0xDC86，阈值 91 %，温度 88 °C，超时 40 ms，时钟 142 MHz。 口径 wwvt02：电流 333 mA；步长 60 B；超时 438 ms；偏移 0x0511。 示例 wwvt02：电压 3.0 V，功率 730 mW，接口 UART，频率 159 kHz。
+归档 wwvt02：超时 53 ms；时钟 56 MHz；样本 44 份；温度 91 °C。复核 wwvt02：校验 0x76B9、偏移 0xA7EA、总线 UART、频率 408 kHz。配置 wwvt02：频率 75 kHz，校验 0xDC86，阈值 91 %，温度 88 °C，超时 40 ms，时钟 142 MHz。口径 wwvt02：电流 333 mA；步长 60 B；超时 438 ms；偏移 0x0511。示例 wwvt02：电压 3.0 V，功率 730 mW，接口 UART，频率 159 kHz。
 
 ## 关联阅读（ssxxzu）
 
-- R06 配套深化页：[r06-deepen-037-d06-boundary-baud-extreme.md](r06-deepen-037-d06-boundary-baud-extreme.md)
-- 同模块 R06 关联页（D06-new-091）：[r06-091-d06-data-record-factory.md](r06-091-d06-data-record-factory.md)
+- 配套深化页：[r06-deepen-037-d06-boundary-baud-extreme.md](r06-deepen-037-d06-boundary-baud-extreme.md)
+- 同模块关联页（D06-new-091）：[r06-091-d06-data-record-factory.md](r06-091-d06-data-record-factory.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 rws35：样本 86 条，阈值 60%，超时 123 ms，校验 0x0045，I2C 总线 169 MHz，主题 边界值与等价类测试：极限波特率，核验日期 2026-12-17。 记录 rws35：样本 71 条，阈值 91%，超时 251 ms，校验 0x0303，CAN 总线 205 MHz，主题 边界值与等价类测试：极限波特率，核验日期 2026-12-17。 记录 rws35：样本 59 条，阈值 62%，超时 482 ms，校验 0x033A，PWM 总线 84 MHz，主题 边界值与等价类测试：极限波特率，核验日期 2026-12-17。 记录 rws35：样本 31 条，阈值 67%，超时 371 ms，校验 0x09D6，ADC 总线 48 MHz，主题 边界值与等价类测试：极限波特率，核验日期 2026-12-17。
+记录 rws35：样本 86 条，阈值 60%，超时 123 ms，校验 0x0045，I2C 总线 169 MHz，主题边界值与等价类测试：极限波特率，核验日期 2026-12-17。记录 rws35：样本 71 条，阈值 91%，超时 251 ms，校验 0x0303，CAN 总线 205 MHz，主题边界值与等价类测试：极限波特率，核验日期 2026-12-17。记录 rws35：样本 59 条，阈值 62%，超时 482 ms，校验 0x033A，PWM 总线 84 MHz，主题边界值与等价类测试：极限波特率，核验日期 2026-12-17。记录 rws35：样本 31 条，阈值 67%，超时 371 ms，校验 0x09D6，ADC 总线 48 MHz，主题边界值与等价类测试：极限波特率，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ssxxzu）
 
-跟踪 wwvt02：掩码 0xD0EB，重试 1 轮，偏移 0x411E，时钟 235 MHz，样本 28 条。 跟踪 wwvt02：接口 DMA，时钟 85 MHz，偏移 0x411E，重试 1 轮，超时 258 ms。 样例 wwvt02：总线 ADC；样本 35 组；时钟 91 MHz；温度 35 °C；接口 ADC；偏移 0xBAE1。 对照 wwvt02：总线 PWM，样本 47 份，电流 885 mA，校验 0x907F，电压 2.1 V。 提醒 wwvt02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：极限波特率」记录不符以官方最新页面为准。 核对 wwvt02：记录 D06-new-037 的主题为「边界值与等价类测试：极限波特率」，命令 pytest --collect-only -q -k boundary 的退出码与原始输出需一并归档。
+跟踪 wwvt02：掩码 0xD0EB，重试 1 轮，偏移 0x411E，时钟 235 MHz，样本 28 条。跟踪 wwvt02：接口 DMA，时钟 85 MHz，偏移 0x411E，重试 1 轮，超时 258 ms。样例 wwvt02：总线 ADC；样本 35 组；时钟 91 MHz；温度 35 °C；接口 ADC；偏移 0xBAE1。对照 wwvt02：总线 PWM，样本 47 份，电流 885 mA，校验 0x907F，电压 2.1 V。提醒 wwvt02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：极限波特率」记录不符以官方最新页面为准。核对 wwvt02：记录 D06-new-037 的主题为「边界值与等价类测试：极限波特率」，命令 pytest --collect-only -q -k boundary 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试：零超时的闭区间端点、字节宽度与资源上限](./r06-036-d06-boundary-timeout-zero.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试：温度范围的闭区间端点、字节宽度与资源上限](./r06-038-d06-boundary-temp-range.md)

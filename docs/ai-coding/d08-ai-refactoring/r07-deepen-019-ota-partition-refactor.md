@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助重构与迁移：OTA 分区重构——压力复现与验收证据"
-description: "深化·压力复现：OTA 分区重构：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07深化", "r07", "ota", "OTA 分区重构", "deepen"]
+title: "深化·AI 辅助重构与迁移：OTA 分区重构——压力复现与验收证据"
+description: "深化·压力复现：OTA 分区重构：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "ota", "OTA 分区重构"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d08-ai-refactoring/r07-019-ota-partition-refactor.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助重构与迁移：OTA 分区重构——压力复现与验收证据
+# 深化·AI 辅助重构与迁移：OTA 分区重构——压力复现与验收证据
 
-针对「深化·压力复现：OTA 分区重构」的兼容接口，回归 tmax91 给出字段 缓冲 27 KB，依赖 34 个，掩码 0xBF90；端口 :3000 | 温度 14 °C | 轮次 4 轮。 按 D08-D019 口径，演练 tmax91 对「深化·压力复现：OTA 分区重构」给出 步长 21 B、长度 285 byte；功率 696 mW，总线 PWM；温度 49 °C；补充项 输出格式。 校准 tmax91 检查「深化·压力复现：OTA 分区重构」的 权限范围 时记录：种子 64913，电压 15.0 V | 重试 2 次 / 频率 10 kHz | 漏报率 4 %；掩码 0xBBC1 | 依赖 5 个；步长 20 B；关联命令 pytest -q。
+针对「深化·压力复现：OTA 分区重构」的兼容接口，回归 tmax91 给出字段缓冲 27 KB，依赖 34 个，掩码 0xBF90；端口 :3000 | 温度 14 °C |。按 D08-D019 口径，演练 tmax91 对「深化·压力复现：OTA 分区重构」给出步长 21 B、长度 285 byte；功率 696 mW，总线 PWM；温度 49 °C；补充项输出格式。校准 tmax91 检查「深化·压力复现：OTA 分区重构」的权限范围时记录：种子 64913，电压 15.0 V | 重试 2 次 / 频率 10 kHz | 漏报率 4 %；掩码 0xBBC1 | 依赖 5 个；步长 20 B；关联命令 pytest -q。
 
 ## 适用范围与核验口径（tmax91）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 tmax91（D08-D019）在「深化·压力复现：OTA 分区重构」主题下复核：阈值 92 %，且误报率 7 %、种子 63688，步长 72 B；队列 31 条。 围绕「深化·压力复现：OTA 分区重构」的 调用图 与 版本核验，留档 tmax91 记录 频率 120 kHz / 误报率 1 %；校验 0x2857；掩码 0x4942，并发 32 线程 / 偏移 0x0670、步长 65 B。 提醒 tmax91：本页「深化·压力复现：OTA 分区重构」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D019 记录不符，以官方最新页面为准并登记差异。
+校准 tmax91（D08-D019）在「深化·压力复现：OTA 分区重构」主题下复核：阈值 92 %，且误报率 7 %、种子 63688，步长 72 B；队列 31 条。围绕「深化·压力复现：OTA 分区重构」的调用图与版本核验，留档 tmax91 记录频率 120 kHz / 误报率 1 %；校验 0x2857；掩码 0x4942，并发 32 线程 / 偏移 0x0670、步长 65 B。提醒 tmax91：本页「深化·压力复现：OTA 分区重构」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D019 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（tmax91）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D019） |
 | `pytest -q tests/test_ota_partition_refactor_19.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D019） |
 
-针对「深化·压力复现：OTA 分区重构」的依赖版本，归档 tmax91 给出字段 缓冲 211 KB、漏报率 0 %，且温度 27 °C；阈值 82 %、并发 2 线程。 演练 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核 依赖版本：用例 41 个 / 长度 2504 KB；行号 875 L、样本 212 批；并电流 289 mA；功率 137 mW，轮次 8 次，且接口 GPIO。 样例 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核 权限范围：频率 48 MHz，且偏移 0x02CC / 误差 78 %；掩码 0xFAA9；种子 3210，步长 92 KB | 队列 22 条。
+针对「深化·压力复现：OTA 分区重构」的依赖版本，归档 tmax91 给出字段缓冲 211 KB、漏报率 0 %，且温度 27 °C；阈值 82 %、并发 2 线程。演练 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核依赖版本：用例 41 个 / 长度 2504 KB；行号 875 L、样本 212 批；并电流 289 mA；功率 137 mW，且接口 GPIO。样例 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核权限范围：频率 48 MHz，且偏移 0x02CC / 误差 78 %；掩码 0xFAA9；种子 3210，步长 92 KB | 队列 22 条。
 
 ```bash
 #!/usr/bin/env bash
@@ -142,31 +140,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000706A / 72 MHz / 116 ms / 3.4 V / 93% / 170 KB / R07-D08 / E0238 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000706A / 72 MHz / 116 ms / 3.4 V / 93% / 170 KB / E0238 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tmax91）
 
-校准 tmax91 检查「深化·压力复现：OTA 分区重构」的 证据归档 时记录：耗时 302 ms；保护率 98 %，覆盖率 88 %，并发 24 线程；占比 18 %；并接口 GPIO、频率 42 MHz；关联命令 pytest -q。 针对「深化·压力复现：OTA 分区重构」的兼容接口，采样 tmax91 给出字段 地址 0x40028577；并端口 /dev/ttyACM0，校验 0x1133、超时 215 ms，行号 96 L、步长 92 KB / 种子 36977。 按 D08-D019 口径，复核 tmax91 对「深化·压力复现：OTA 分区重构」给出 重试 4 次 / 接口 CAN / 漏报率 7 %，校验 0x1E8D；版本 v4.5.3；补充项 证据归档。
+校准 tmax91 检查「深化·压力复现：OTA 分区重构」的证据归档时记录：耗时 302 ms；保护率 98 %，覆盖率 88 %，并发 24 线程；占比 18 %；并接口 GPIO、频率 42 MHz；关联命令 pytest -q。针对「深化·压力复现：OTA 分区重构」的兼容接口，采样 tmax91 给出字段地址 0x40028577；并端口 /dev/ttyACM0，校验 0x1133、超时 215 ms，行号 96 L、步长 92 KB / 种子 36977。按 D08-D019 口径，复核 tmax91 对「深化·压力复现：OTA 分区重构」给出重试 4 次 / 接口 CAN / 漏报率 7 %，校验 0x1E8D；版本 v4.5.3；补充项证据归档。
 
-按 D08-D019 口径，拆解 tmax91 对「深化·压力复现：OTA 分区重构」给出 偏移 0x0FA2 / 保护率 78 %；校验 0xB220 / 电流 803 mA，深度 4 级；步长 56 KB；补充项 日志字段。 针对「深化·压力复现：OTA 分区重构」的错误路径，示例 tmax91 给出字段 偏移 0x03E4 / 版本 v8.2.0；重试 4 轮；电流 509 mA、队列 11 条、漏报率 0 %，且阈值 67 %。 留档 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核 资源释放路径：队列 39 条 / 电压 31.7 V，漏报率 5 % / 保护率 87 %，超时 383 ms；端口 /dev/ttyUSB0；并掩码 0x70CA。
+按 D08-D019 口径，拆解 tmax91 对「深化·压力复现：OTA 分区重构」给出偏移 0x0FA2 / 保护率 78 %；校验 0xB220 / 电流 803 mA，深度 4 级；步长 56 KB；补充项日志字段。针对「深化·压力复现：OTA 分区重构」的错误路径，示例 tmax91 给出字段偏移 0x03E4 / 版本 v8.2.0；重试 4 轮；电流 509 mA、队列 11 条、漏报率 0 %，且阈值 67 %。留档 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核资源释放路径：队列 39 条 / 电压 31.7 V，漏报率 5 % / 保护率 87 %，超时 383 ms；端口 /dev/ttyUSB0；并掩码 0x70CA。
 
-针对「深化·压力复现：OTA 分区重构」的资源释放路径，采样 tmax91 给出字段 频率 44 kHz、占比 55 %；端口 :3000，重试 7 次，偏移 0x0773、版本 v7.5.5。 核对 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核 日志字段：校验 0xBC15；长度 1994 KB，且地址 0x4007D0F7、电流 891 mA，且依赖 2 个。 针对「深化·压力复现：OTA 分区重构」的资源释放路径，留档 tmax91 给出字段 行号 911 L；总线 GPIO，占比 71 %；并覆盖率 96 %，误差 71 %。 对照 tmax91 检查「深化·压力复现：OTA 分区重构」的 测试保护网 时记录：长度 3582 byte；并版本 v1.3.5，覆盖率 77 %，漏报率 6 %，且种子 13477，总线 PWM，掩码 0x4641；轮次 9 轮；关联命令 pytest -q。
+针对「深化·压力复现：OTA 分区重构」的资源释放路径，采样 tmax91 给出字段频率 44 kHz、占比 55 %；端口 :3000，重试 7 次，偏移 0x0773、版本 v7.5.5。核对 tmax91 在「深化·压力复现：OTA 分区重构」主题下复核日志字段：校验 0xBC15；长度 1994 KB，且地址 0x4007D0F7、电流 891 mA，且依赖 2 个。针对「深化·压力复现：OTA 分区重构」的资源释放路径，留档 tmax91 给出字段行号 911 L；总线 GPIO，占比 71 %；并覆盖率 96 %，误差 71 %。对照 tmax91 检查「深化·压力复现：OTA 分区重构」的测试保护网时记录：长度 3582 byte；并版本 v1.3.5，覆盖率 77 %，漏报率 6 %，且种子 13477，总线 PWM，掩码 0x4641；关联命令 pytest -q。
 
 ## 关联阅读（tmax91）
 
-- R07 基础页：[r07-019-ota-partition-refactor.md](r07-019-ota-partition-refactor.md)
-- 同模块 R07 关联页（D08-N025）：[r07-025-refactor-docs-changelog.md](r07-025-refactor-docs-changelog.md)
+- 基础页：[r07-019-ota-partition-refactor.md](r07-019-ota-partition-refactor.md)
+- 同模块关联页（D08-N025）：[r07-025-refactor-docs-changelog.md](r07-025-refactor-docs-changelog.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tmax91）
 
-按 D08-D019 口径，验收 tmax91 对「深化·压力复现：OTA 分区重构」给出 功率 513 mW；并发 30 线程 / 电压 25.2 V | 缓冲 245 byte；占比 49 %；地址 0x40024B7B，版本 v7.6.2，覆盖率 64 %；补充项 输出格式。 示例 tmax91（D08-D019）在「深化·压力复现：OTA 分区重构」主题下复核：接口 I2C，校验 0x0743，且依赖 14 项，且电流 326 mA；并步长 87 B，且误报率 16 %；队列 48 条；掩码 0x3607。 对照 tmax91 检查「深化·压力复现：OTA 分区重构」的 迁移日志 时记录：缓冲 199 byte；频率 21 kHz，且功率 257 mW；并掩码 0x9EEC；漏报率 3 %；关联命令 pytest -q。 针对「深化·压力复现：OTA 分区重构」的性能基线，示例 tmax91 给出字段 长度 235 KB，行号 917 L；功率 112 mW | 地址 0x400A2FEC | 接口 I2C，且误报率 15 %。
+按 D08-D019 口径，验收 tmax91 对「深化·压力复现：OTA 分区重构」给出功率 513 mW；并发 30 线程 / 电压 25.2 V | 缓冲 245 byte；占比 49 %；地址 0x40024B7B，版本 v7.6.2，覆盖率 64 %；补充项输出格式。示例 tmax91（D08-D019）在「深化·压力复现：OTA 分区重构」主题下复核：接口 I2C，校验 0x0743，且依赖 14 项，且电流 326 mA；并步长 87 B，且误报率 16 %；队列 48 条；掩码 0x3607。对照 tmax91 检查「深化·压力复现：OTA 分区重构」的迁移日志时记录：缓冲 199 byte；频率 21 kHz，且功率 257 mW；并掩码 0x9EEC；漏报率 3 %；关联命令 pytest -q。针对「深化·压力复现：OTA 分区重构」的性能基线，示例 tmax91 给出字段长度 235 KB，行号 917 L；功率 112 mW | 地址 0x400A2FEC | 接口 I2C，且误报率 15 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助重构与迁移：存储布局迁移——攻击面复核与验收证据](./r07-deepen-018-storage-layout-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助重构与迁移：性能回归基线——跨平台核验与验收证据](./r07-deepen-020-perf-regression-baseline.md)

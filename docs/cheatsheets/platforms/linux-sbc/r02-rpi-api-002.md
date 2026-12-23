@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero API 对照速查表：看门狗 API（Raspberry Pi 4B · R02-002）"
-description: "树莓派 3/4/5/Zero API 对照速查表：看门狗 API；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero API 对照速查表：看门狗 API（Raspberry Pi 4B）"
+description: "树莓派 3/4/5/Zero API 对照速查表：看门狗 API；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/API 对照"
   - "series/rpi"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "API 对照"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero API 对照速查表：看门狗 API（Raspberry Pi 4B · R02-002）
+# 树莓派 3/4/5/Zero API 对照速查表：看门狗 API（Raspberry Pi 4B）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,32 +37,32 @@ sources:
 ## 12 个核心要点
 
 1. **API 体系与版本 · 看门狗 API**：树莓派 3/4/5/Zero（Raspberry Pi 4B）运用 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；本篇版本手册。本表聚焦「看门狗 API」，对比初始化、中断、定时器/PWM、低功耗与错误处理 API；不同 SDK 版本函数名/参数可能变化。
-2. **GPIO 设定与读写 API（看门狗 API）**：libgpiod v1: gpiod_line_request_input()、libgpiod v1: gpiod_line_request_output()、libgpiod v1: gpiod_line_event_wait()；配合 PWM 寄存器（PWM0/PWM1） 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
-3. **看门狗 API｜中断注册与回调 API**：libgpiod v2: gpiod_chip_open()、libgpiod v2: gpiod_line_settings_new()；Linux GPIO 中断经 pinctrl-bcm2835/RP1 控制器汇聚到 GIC；中断回调运行在 ISR 上下文，防止阻塞/打印/动态分配，清除标志并使用队列/原子标志通知任务。
-4. **看门狗 API / 定时器与 PWM API**：libgpiod v2: gpiod_line_request()、Python gpiod / gpiozero（lgpio backend）；Linux 内核时钟：ARM 架构 timer / arch_timer、bcm2835 系统定时器、RP1 定时器；硬件 PWM：旧 Pi（3/4/Zero）2 通道 PWM0/PWM1，可映射到 GPIO12/13（默认）或 GPIO18/19（ALT5）；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
+2. **GPIO 设定与读写 API（看门狗 API）**：libgpiod v1: gpiod_line_request_input、libgpiod v1: gpiod_line_request_output、libgpiod v1: gpiod_line_event_wait；配合 PWM 寄存器（PWM0/PWM1） 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
+3. **看门狗 API｜中断注册与回调 API**：libgpiod v2: gpiod_chip_open、libgpiod v2: gpiod_line_settings_new；Linux GPIO 中断经 pinctrl-bcm2835/RP1 控制器汇聚到 GIC；中断回调运行在 ISR 上下文，防止阻塞/打印/动态分配，清除标志并使用队列/原子标志通知任务。
+4. **看门狗 API / 定时器与 PWM API**：libgpiod v2: gpiod_line_request、Python gpiod / gpiozero（lgpio backend）；Linux 内核时钟：ARM 架构 timer / arch_timer、bcm2835 系统定时器、RP1 定时器；硬件 PWM：旧 Pi（3/4/Zero）2 通道 PWM0/PWM1，可映射到 GPIO12/13（默认）或 GPIO18/19（ALT5）；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
 5. **低功耗与唤醒 API · 看门狗 API**：RPi.GPIO（Pi 5 支持有限，宜 lgpio/gpiod）、pinctrl（命令行复用管理）；Pi 5 支持 `poweroff` 与 RTC 唤醒（按固件）；进入前设定唤醒源并保存状态，唤醒后恢复时钟/外设，RTOS 下注意 tick 丢失与任务调度恢复。
 6. **初始化顺序与依赖（看门狗 API）**：先初始化时钟/电源与引脚复用，再初始化外设和中断，最后使能输出/启动定时器；外设依赖的引脚、DMA 通道、中断优先级在初始化前规划，失败时按返回码回滚。
 7. **看门狗 API｜返回值与错误处理**：gpiomon: error: ... Device or resource busy（引脚被其他驱动/overlay 占用）；查验每个 API 返回值/错误码，切勿把失败当成功继续设定；日志中记录模块名、引脚/通道、参数值与 SDK 版本，便于复现。
 8. **看门狗 API / ISR、RTOS 与并发模型**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
-9. **不同层/框架 API 对照 · 看门狗 API**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 树莓派 3/4/5/Zero 相应 SDK 名称，跨平台对照表单独成表以免混用。
+9. **不同层/框架 API 对照 · 看门狗 API**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注树莓派 3/4/5/Zero 相应 SDK 名称，跨平台对照表单独成表以免混用。
 10. **调试与复验 API 用法（看门狗 API）**：gpioget -c gpiochip0 17；结合 gpioset -c gpiochip0 17=1 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **看门狗 API｜迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
+11. **看门狗 API｜迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
 12. **看门狗 API / 来源与核验**：核验日期 2026-12-16；基于 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt） 与 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
 | 功能 | API A | API B/LL 对照 | 注意 |
 | --- | --- | --- | --- |
-| 看门狗 API 功能 1 | `libgpiod v1: gpiod_line_request_input()` | `libgpiod v1: gpiod_line_request_output()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output()；注意初始化顺序与返回码 |
-| 看门狗 API 功能 2 | `libgpiod v1: gpiod_line_request_output()` | `libgpiod v1: gpiod_line_event_wait()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output()；注意初始化顺序与返回码 |
-| 看门狗 API 功能 3 | `libgpiod v1: gpiod_line_event_wait()` | `libgpiod v2: gpiod_chip_open()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output()；注意初始化顺序与返回码 |
-| 看门狗 API 功能 4 | `libgpiod v2: gpiod_chip_open()` | `libgpiod v2: gpiod_line_settings_new()` | 本篇 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output()；注意初始化顺序与返回码 |
-| 看门狗 API 功能 5 | `libgpiod v2: gpiod_line_settings_new()` | `libgpiod v2: gpiod_line_request()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output()；注意初始化顺序与返回码 |
+| 看门狗 API 功能 1 | `libgpiod v1: gpiod_line_request_input()` | `libgpiod v1: gpiod_line_request_output()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output；注意初始化顺序与返回码 |
+| 看门狗 API 功能 2 | `libgpiod v1: gpiod_line_request_output()` | `libgpiod v1: gpiod_line_event_wait()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output；注意初始化顺序与返回码 |
+| 看门狗 API 功能 3 | `libgpiod v1: gpiod_line_event_wait()` | `libgpiod v2: gpiod_chip_open()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output；注意初始化顺序与返回码 |
+| 看门狗 API 功能 4 | `libgpiod v2: gpiod_chip_open()` | `libgpiod v2: gpiod_line_settings_new()` | 本篇 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output；注意初始化顺序与返回码 |
+| 看门狗 API 功能 5 | `libgpiod v2: gpiod_line_settings_new()` | `libgpiod v2: gpiod_line_request()` | 本表 SDK：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；焦点 libgpiod v1: gpiod_line_request_output；注意初始化顺序与返回码 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · Raspberry Pi 4B · R02-002 | 主题: 看门狗 API
+# 树莓派 3/4/5/Zero · Raspberry Pi 4B ·  | 主题: 看门狗 API
 # 焦点: libgpiod v1: gpiod_line_request_output() | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
@@ -74,35 +72,35 @@ cat /sys/kernel/debug/gpio
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Raspberry Pi 4B 的「看门狗 API」比对清单查验 libgpiod v1: gpiod_line_request_output() 与 libgpiod v2: gpiod_chip_open()，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Raspberry Pi 4B 的「看门狗 API」比对清单查验 libgpiod v1: gpiod_line_request_output 与 libgpiod v2: gpiod_chip_open，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - gpiomon: error: ... Device or resource busy（引脚被其他驱动/overlay 占用）。
 - gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect）。
 - pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级）。
-- 设置边界：libgpiod v1: gpiod_line_request_output() 与 libgpiod v2: gpiod_chip_open() 不可直接照搬其他型号的复用/时钟/中断设置，需按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 对照复位值与保留位。
+- 设置边界：libgpiod v1: gpiod_line_request_output 与 libgpiod v2: gpiod_chip_open 不可直接照搬其他型号的复用/时钟/中断设置，需按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 对照复位值与保留位。
 - 版本边界：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「看门狗 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
-- 任务 A（Raspberry Pi 4B）：围绕「看门狗 API」在 libgpiod v1: gpiod_line_request_output() 上搭建最小复验，记录 `dtoverlay -l` 的输出，并查验 `sysfs /sys/class/gpio（已弃用）` 的读回值。
-- 任务 B：以 libgpiod v2: gpiod_chip_open() 作交叉排查，对照 `/sys/class/pwm/pwmchip0/（export/pwm0/period/duty_cycle/enable）` 与 `timerfd/posix timer（用户态定时）` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 A（Raspberry Pi 4B）：围绕「看门狗 API」在 libgpiod v1: gpiod_line_request_output 上搭建最小复验，记录 `dtoverlay -l` 的输出，并查验 `sysfs /sys/class/gpio（已弃用）` 的读回值。
+- 任务 B：以 libgpiod v2: gpiod_chip_open 作交叉排查，对照 `/sys/class/pwm/pwmchip0/（export/pwm0/period/duty_cycle/enable）` 与 `timerfd/posix timer（用户态定时）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIO 接 5V 信号导致 SoC 损坏/引脚钳位（3.3V 不耐压）」边界场景，按本页定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
 # 主题: 看门狗 API | 焦点: libgpiod v1: gpiod_line_request_output()
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -112,7 +110,7 @@ echo 'verify R02-002 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明：核验口径：树莓派 3/4/5/Zero 的 libgpiod v1: gpiod_line_request_output() 与 libgpiod v2: gpiod_chip_open() 相关数据来自 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+- 口径说明：核验口径：树莓派 3/4/5/Zero 的 libgpiod v1: gpiod_line_request_output 与 libgpiod v2: gpiod_chip_open 相关数据来自 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
 
 ## 相关速查表与入口
 
@@ -121,4 +119,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-rpi-api-003.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-api-003.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero API 对照速查表：低功耗进入与唤醒 API（Raspberry](./r02-rpi-api-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero API 对照速查表：RTC/低功耗定时 API（Raspberry](./r02-rpi-api-003.md)

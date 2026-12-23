@@ -1,9 +1,8 @@
 ---
-title: "R07 评测与持续改进：工具横向对比"
-description: "工具横向对比：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07新写", "r07", "eval", "工具横向对比"]
+title: " 评测与持续改进：工具横向对比"
+description: "工具横向对比：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "工具横向对比"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 评测与持续改进：工具横向对比
+# 评测与持续改进：工具横向对比
 
-验收 shpr71 在「工具横向对比」主题下复核 权限范围：长度 2812 KB，缓冲 4 KB、温度 93 °C；重试 1 次，且电流 434 mA；并电压 5.3 V；并阈值 68 %，误差 107 %。 基线 shpr71 检查「工具横向对比」的 输出格式 时记录：校验 0x9257、频率 64 MHz、覆盖率 84 %、偏移 0x0ECA，电压 33.2 V，占比 8 %；并地址 0x4002A717；关联命令 promptfoo eval -c r07_eval.yaml。 围绕「工具横向对比」的 基线对比 与 日志字段，校准 shpr71 记录 版本 v5.7.4；并并发 20 任务 | 功率 27 mW，总线 I2C / 地址 0x400E0A29，样本 185 批，种子 15854 | 保护率 81 %。
+验收 shpr71 在「工具横向对比」主题下复核权限范围：长度 2812 KB，缓冲 4 KB、温度 93 °C；重试 1 次，且电流 434 mA；并电压 5.3 V；并阈值 68 %，误差 107 %。基线 shpr71 检查「工具横向对比」的输出格式时记录：校验 0x9257、频率 64 MHz、覆盖率 84 %、偏移 0x0ECA，电压 33.2 V，占比 8 %；并地址 0x4002A717；关联命令 promptfoo eval -c r07_eval.yaml。围绕「工具横向对比」的基线对比与日志字段，校准 shpr71 记录版本 v5.7.4；并并发 20 任务 | 功率 27 mW，总线 I2C / 地址 0x400E0A29，样本 185 批，种子 15854 | 保护率 81 %。
 
 ## 适用范围与核验口径（shpr71）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D19-N005 口径，样例 shpr71 对「工具横向对比」给出 版本 v6.3.6；电压 12.1 V，深度 4 级；并超时 212 ms、误差 106 ppm；用例 48 个；并步长 6 KB；补充项 权限范围。 提醒 shpr71：本页「工具横向对比」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N005 记录不符，以官方最新页面为准并登记差异。 针对「工具横向对比」的配置默认值，回归 shpr71 给出字段 功率 706 mW / 重试 7 次，保护率 89 %，误差 22 ppm，依赖 21 项；并轮次 8 轮。
+按 D19-N005 口径，样例 shpr71 对「工具横向对比」给出版本 v6.3.6；电压 12.1 V，深度 4 级；并超时 212 ms、误差 106 ppm；用例 48 个；并步长 6 KB；补充项权限范围。提醒 shpr71：本页「工具横向对比」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N005 记录不符，以官方最新页面为准并登记差异。针对「工具横向对比」的配置默认值，回归 shpr71 给出字段功率 706 mW / 重试 7 次，保护率 89 %，误差 22 ppm，依赖 21 项；并。
 
 ## 核心要点（8 条）（shpr71）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N005） |
 | `promptfoo eval -c eval_eval-tool-comparison.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N005） |
 
-口径 shpr71 检查「工具横向对比」的 审计证据 时记录：电流 58 mA | 长度 861 KB，重试 8 次，种子 16135；版本 v3.8.0；耗时 390 ms / 功率 812 mW；关联命令 promptfoo eval -c r07_eval.yaml。 跟踪 shpr71（D19-N005）在「工具横向对比」主题下复核：缓冲 66 byte / 保护率 71 %，电压 21.7 V，电流 385 mA、用例 34 条，漏报率 9 %；占比 44 %；误报率 5 %。 按 D19-N005 口径，采样 shpr71 对「工具横向对比」给出 用例 41 个 | 误差 160 %；轮次 2 轮、频率 110 kHz，电流 369 mA；并保护率 95 %；补充项 测试断言。
+口径 shpr71 检查「工具横向对比」的审计证据时记录：电流 58 mA | 长度 861 KB，重试 8 次，种子 16135；版本 v3.8.0；耗时 390 ms / 功率 812 mW；关联命令 promptfoo eval -c r07_eval.yaml。跟踪 shpr71（D19-N005）在「工具横向对比」主题下复核：缓冲 66 byte / 保护率 71 %，电压 21.7 V，电流 385 mA、用例 34 条，漏报率 9 %；占比 44 %；误报率 5 %。按 D19-N005 口径，采样 shpr71 对「工具横向对比」给出用例 41 个 | 误差 160 %；频率 110 kHz，电流 369 mA；并保护率 95 %；补充项测试断言。
 
 ```yaml
 # 评测配置：工具横向对比（D19-N005）
@@ -145,31 +144,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 82% / 210 KB / R07-D19 / E0962 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 82% / 210 KB / E0962 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（shpr71）
 
-口径 shpr71 检查「工具横向对比」的 输出格式 时记录：端口 /dev/ttyACM0；重试 8 次；并覆盖率 61 %，且步长 95 B；校验 0xCF11，电压 22.4 V；关联命令 promptfoo eval -c r07_eval.yaml。 复算 shpr71（D19-N005）在「工具横向对比」主题下复核：深度 6 级，且接口 CAN | 种子 35004，并发 18 线程；频率 188 MHz；并队列 17 项；缓冲 62 KB。 校准 shpr71 检查「工具横向对比」的 置信区间 时记录：偏移 0x0634 | 长度 2415 KB、阈值 70 %；保护率 81 %；并端口 /dev/ttyACM0 / 深度 6 层，队列 32 项、电压 15.3 V；关联命令 promptfoo eval -c r07_eval.yaml。
+口径 shpr71 检查「工具横向对比」的输出格式时记录：端口 /dev/ttyACM0；重试 8 次；并覆盖率 61 %，且步长 95 B；校验 0xCF11，电压 22.4 V；关联命令 promptfoo eval -c r07_eval.yaml。复算 shpr71（D19-N005）在「工具横向对比」主题下复核：深度 6 级，且接口 CAN | 种子 35004，并发 18 线程；频率 188 MHz；并队列 17 项；缓冲 62 KB。校准 shpr71 检查「工具横向对比」的置信区间时记录：偏移 0x0634 | 长度 2415 KB、阈值 70 %；保护率 81 %；并端口 /dev/ttyACM0 / 深度 6 层，队列 32 项、电压 15.3 V；关联命令 promptfoo eval -c r07_eval.yaml。
 
-针对「工具横向对比」的资源释放路径，演练 shpr71 给出字段 用例 24 个，温度 50 °C / 依赖 9 个，且长度 3742 byte | 行号 581 L。 复算 shpr71（D19-N005）在「工具横向对比」主题下复核：漏报率 1 %；并偏移 0x0D2C，且种子 68856 / 覆盖率 71 %，且功率 486 mW / 行号 446 L，版本 v4.5.7，样本 48 批。 对照 shpr71（D19-N005）在「工具横向对比」主题下复核：版本 v4.5.5，且占比 51 %、长度 2023 KB / 校验 0xA250 / 接口 SPI。
+针对「工具横向对比」的资源释放路径，演练 shpr71 给出字段用例 24 个，温度 50 °C / 依赖 9 个，且长度 3742 byte | 行号 581 L。复算 shpr71（D19-N005）在「工具横向对比」主题下复核：漏报率 1 %；并偏移 0x0D2C，且种子 68856 / 覆盖率 71 %，且功率 486 mW / 行号 446 L，版本 v4.5.7，样本 48 批。对照 shpr71（D19-N005）在「工具横向对比」主题下复核：版本 v4.5.5，且占比 51 %、长度 2023 KB / 校验 0xA250 / 接口 SPI。
 
-回归 shpr71 在「工具横向对比」主题下复核 错误路径：耗时 374 ms，轮次 6 轮，且样本 88 条，校验 0x4F47，重试 2 次 / 队列 47 项，行号 287 L。 记录 shpr71（D19-N005）在「工具横向对比」主题下复核：重试 3 次，依赖 33 个 | 保护率 91 %；并队列 13 条 | 样本 89 份；总线 GPIO、长度 2830 byte。 围绕「工具横向对比」的 权限范围 与 输出格式，跟踪 shpr71 记录 步长 68 B、超时 179 ms，且频率 121 kHz、阈值 81 % | 保护率 95 %、重试 5 次，误报率 16 %。 验收 shpr71（D19-N005）在「工具横向对比」主题下复核：功率 416 mW；并缓冲 206 KB；电压 15.9 V，长度 1785 byte、地址 0x400761D9，用例 45 个 | 掩码 0x79DC；保护率 81 %。
+回归 shpr71 在「工具横向对比」主题下复核错误路径：耗时 374 ms，且样本 88 条，校验 0x4F47，重试 2 次 / 队列 47 项，行号 287 L。记录 shpr71（D19-N005）在「工具横向对比」主题下复核：重试 3 次，依赖 33 个 | 保护率 91 %；并队列 13 条 | 样本 89 份；总线 GPIO、长度 2830 byte。围绕「工具横向对比」的权限范围与输出格式，跟踪 shpr71 记录步长 68 B、超时 179 ms，且频率 121 kHz、阈值 81 % | 保护率 95 %、重试 5 次，误报率 16 %。验收 shpr71（D19-N005）在「工具横向对比」主题下复核：功率 416 mW；并缓冲 206 KB；电压 15.9 V，长度 1785 byte、地址 0x400761D9，用例 45 个 | 掩码 0x79DC；保护率 81 %。
 
 ## 关联阅读（shpr71）
 
-- R07 配套深化页：[r07-deepen-005-eval-tool-comparison.md](r07-deepen-005-eval-tool-comparison.md)
-- 同模块 R07 关联页（D19-N007）：[r07-007-eval-annotation-agreement.md](r07-007-eval-annotation-agreement.md)
+- 配套深化页：[r07-deepen-005-eval-tool-comparison.md](r07-deepen-005-eval-tool-comparison.md)
+- 同模块关联页（D19-N007）：[r07-007-eval-annotation-agreement.md](r07-007-eval-annotation-agreement.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（shpr71）
 
-按 D19-N005 口径，复算 shpr71 对「工具横向对比」给出 轮次 5 轮、行号 824 L；误报率 17 % | 电压 32.5 V / 阈值 85 %；补充项 权限审计。 针对「工具横向对比」的错误路径，留档 shpr71 给出字段 校验 0x211A | 版本 v6.9.6、电流 53 mA；占比 61 % / 轮次 7 次；缓冲 131 byte，且掩码 0xCFF4，接口 DMA。 围绕「工具横向对比」的 基线对比 与 并发共享状态，复核 shpr71 记录 频率 179 MHz | 掩码 0xFE52；并接口 ADC；并版本 v9.2.6；长度 983 byte；并误差 180 %。 归档 shpr71 在「工具横向对比」主题下复核 权限审计：功率 779 mW、重试 8 次；覆盖率 71 %，温度 35 °C，占比 20 %；电压 21.1 V / 校验 0xC3CB | 超时 417 ms。
+按 D19-N005 口径，复算 shpr71 对「工具横向对比」给出行号 824 L；误报率 17 % | 电压 32.5 V / 阈值 85 %；补充项权限审计。针对「工具横向对比」的错误路径，留档 shpr71 给出字段校验 0x211A | 版本 v6.9.6、电流 53 mA；占比 61 % /；缓冲 131 byte，且掩码 0xCFF4，接口 DMA。围绕「工具横向对比」的基线对比与并发共享状态，复核 shpr71 记录频率 179 MHz | 掩码 0xFE52；并接口 ADC；并版本 v9.2.6；长度 983 byte；并误差 180 %。归档 shpr71 在「工具横向对比」主题下复核权限审计：功率 779 mW、重试 8 次；覆盖率 71 %，温度 35 °C，占比 20 %；电压 21.1 V / 校验 0xC3CB | 超时 417 ms。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：修复成功率](./r07-004-eval-repair-success.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：评测回归门禁](./r07-006-eval-regression-gate.md)

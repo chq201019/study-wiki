@@ -1,0 +1,70 @@
+---
+title: "跨型号 GPIO / 中断 / 定时器 API 与移植指南"
+description: "跨型号 GPIO / 中断 / 定时器 API 与移植指南：共 56 篇文档"
+sidebar_label: "目录"
+---
+
+# 跨型号 GPIO / 中断 / 定时器 API 与移植指南
+
+> 本目录共 **56 篇**。
+
+[← 上一目录：按键 / 编码器 / 传感器 / 电机模块接线与消抖](../r06-rf03-probe-instrument-wiring/index.md) ｜ [↑ 上级目录](../index.mdx) ｜ [下一目录：速查表入口与 GPIO/中断/定时器主题导航 →](../r06-rf-01-deepen/index.md)
+
+## 目录
+
+1. [RISC-V 与 A 核 RTOS 移植检查：低功耗模式对照表（负载）](./001-scheduling-04-10-lowpower-mode-table.md)
+2. [CMSIS-RTOS2/RT-Thread/Embassy 对照：低功耗模式对照表（排错）](./002-concurrency-02-10-lowpower-mode-table.md)
+3. [Cortex-M RTOS 移植检查表：故障排查树（压测）](./003-isr-priority-03-15-rtos-fault-tree.md)
+4. [RISC-V 与 A 核 RTOS 移植检查：寄存器与位域总表（多任务）](./004-scheduling-04-04-reg-bitfield-table.md)
+5. [中断/时钟/看门狗移植对照：跨型号兼容矩阵（多任务）](./005-rtos-05-14-compat-matrix-rtos.md)
+6. [FreeRTOS 与 Zephyr API 对照：中断延迟/抖动数据表（对照）](./006-rtos-kernel-01-12-latency-jitter-table.md)
+7. [Cortex-M RTOS 移植检查表：故障排查树（对照）](./007-isr-priority-03-15-rtos-fault-tree.md)
+8. [中断/时钟/看门狗移植对照：命令与跟踪记录（压测）](./008-rtos-05-19-command-trace-verify.md)
+9. [RISC-V 与 A 核 RTOS 移植检查：故障排查树（Tickless）](./009-scheduling-04-15-rtos-fault-tree.md)
+10. [中断/时钟/看门狗移植对照：RTOS API 对照表（跟踪）](./010-rtos-05-05-rtos-api-table.md)
+11. [RISC-V 与 A 核 RTOS 移植检查：RTOS 配置项速查（优先级）](./011-scheduling-04-13-rtos-config-table.md)
+12. [CMSIS-RTOS2/RT-Thread/Embassy 对照：寄存器与位域总表（对照）](./012-concurrency-02-04-reg-bitfield-table.md)
+13. [RISC-V 与 A 核 RTOS 移植检查：资料版本与勘误（缓存）](./013-scheduling-04-16-version-errata-rtos.md)
+14. [Cortex-M RTOS 移植检查表：RTOS API 对照表（跟踪）](./014-isr-priority-03-05-rtos-api-table.md)
+15. [Cortex-M RTOS 移植检查表：RTOS 配置项速查（排错）](./015-isr-priority-03-13-rtos-config-table.md)
+16. [中断/时钟/看门狗移植对照：命令与跟踪记录（缓存）](./016-rtos-05-19-command-trace-verify.md)
+17. [中断/时钟/看门狗移植对照：RTOS API 对照表（栈分析）](./017-rtos-05-05-rtos-api-table.md)
+18. [Cortex-M RTOS 移植检查表：资料版本与勘误（看门狗）](./018-isr-priority-03-16-version-errata-rtos.md)
+19. [CMSIS-RTOS2/RT-Thread/Embassy 对照：中断延迟/抖动数据表（压测）](./019-concurrency-02-12-latency-jitter-table.md)
+20. [Cortex-M RTOS 移植检查表：命令与跟踪记录（排错）](./020-isr-priority-03-19-command-trace-verify.md)
+21. [中断/时钟/看门狗移植对照：低功耗模式对照表（量产）](./021-rtos-05-10-lowpower-mode-table.md)
+22. [中断/时钟/看门狗移植对照：跨型号兼容矩阵（负载）](./022-rtos-05-14-compat-matrix-rtos.md)
+23. [RISC-V 与 A 核 RTOS 移植检查：RTOS API 对照表（双核）](./023-scheduling-04-05-rtos-api-table.md)
+24. [Cortex-M RTOS 移植检查表：索引入口与导航结构（Tickless）](./024-isr-priority-03-01-rtos-index-nav.md)
+25. [CMSIS-RTOS2/RT-Thread/Embassy 对照：看门狗参数与复位源表（量产）](./025-concurrency-02-11-watchdog-reset-table.md)
+26. [FreeRTOS 与 Zephyr API 对照：故障排查树（栈分析）](./026-rtos-kernel-01-15-rtos-fault-tree.md)
+27. [中断/时钟/看门狗移植对照：跨型号兼容矩阵（清单）](./027-rtos-05-14-compat-matrix-rtos.md)
+28. [FreeRTOS 与 Zephyr API 对照：选型与资源预算（缓存）](./028-rtos-kernel-01-17-selection-resource.md)
+29. [中断/时钟/看门狗移植对照：选型与资源预算（对照）](./029-rtos-05-17-selection-resource.md)
+30. [CMSIS-RTOS2/RT-Thread/Embassy 对照：RTOS 配置项速查（清单）](./030-concurrency-02-13-rtos-config-table.md)
+31. [Cortex-M RTOS 移植检查表：测试点与验收清单（看门狗）](./031-isr-priority-03-18-testpoint-acceptance.md)
+32. [FreeRTOS 与 Zephyr API 对照：内存/栈/堆配置表（双核）](./032-rtos-kernel-01-08-memory-stack-table.md)
+33. [CMSIS-RTOS2/RT-Thread/Embassy 对照：命令与跟踪记录](./033-concurrency-02-19-command-trace-verify.md)
+34. [中断/时钟/看门狗移植对照：测试点与验收清单（栈分析）](./034-rtos-05-18-testpoint-acceptance.md)
+35. [CMSIS-RTOS2/RT-Thread/Embassy 对照：中断向量与优先级表（跟踪）](./035-concurrency-02-02-vector-priority-table.md)
+36. [中断/时钟/看门狗移植对照：跨型号兼容矩阵（Tickless）](./036-rtos-05-14-compat-matrix-rtos.md)
+37. [FreeRTOS 与 Zephyr API 对照：RTOS 配置项速查（量产）](./037-rtos-kernel-01-13-rtos-config-table.md)
+38. [Cortex-M RTOS 移植检查表：错误码与故障索引（栈分析）](./038-isr-priority-03-06-rtos-error-index.md)
+39. [Cortex-M RTOS 移植检查表：中断延迟/抖动数据表（跟踪）](./039-isr-priority-03-12-latency-jitter-table.md)
+40. [中断/时钟/看门狗移植对照：看门狗参数与复位源表（跟踪）](./040-rtos-05-11-watchdog-reset-table.md)
+41. [Cortex-M RTOS 移植检查表：寄存器与位域总表（嵌套中断）](./041-isr-priority-03-04-reg-bitfield-table.md)
+42. [CMSIS-RTOS2/RT-Thread/Embassy 对照：命令与跟踪记录（对照）](./042-concurrency-02-19-command-trace-verify.md)
+43. [RISC-V 与 A 核 RTOS 移植检查：RTOS API 对照表（多任务）](./043-scheduling-04-05-rtos-api-table.md)
+44. [中断/时钟/看门狗移植对照：索引入口与导航结构（Tickless）](./044-rtos-05-01-rtos-index-nav.md)
+45. [FreeRTOS 与 Zephyr API 对照：中断延迟/抖动数据表（看门狗）](./045-rtos-kernel-01-12-latency-jitter-table.md)
+46. [RISC-V 与 A 核 RTOS 移植检查：迁移检查与回归（缓存）](./046-scheduling-04-20-migration-regression.md)
+47. [CMSIS-RTOS2/RT-Thread/Embassy 对照：内存/栈/堆配置表（缓存）](./047-concurrency-02-08-memory-stack-table.md)
+48. [Cortex-M RTOS 移植检查表：看门狗参数与复位源表（低功耗）](./048-isr-priority-03-11-watchdog-reset-table.md)
+49. [FreeRTOS 与 Zephyr API 对照：寄存器与位域总表（量产）](./049-rtos-kernel-01-04-reg-bitfield-table.md)
+50. [RISC-V 与 A 核 RTOS 移植检查：命令与跟踪记录（跟踪）](./050-scheduling-04-19-command-trace-verify.md)
+51. [RISC-V 与 A 核 RTOS 移植检查：中断向量与优先级表（嵌套中断）](./051-scheduling-04-02-vector-priority-table.md)
+52. [CMSIS-RTOS2/RT-Thread/Embassy 对照：索引入口与导航结构（双核）](./052-concurrency-02-01-rtos-index-nav.md)
+53. [Cortex-M RTOS 移植检查表：RTOS 配置项速查（栈分析）](./053-isr-priority-03-13-rtos-config-table.md)
+54. [CMSIS-RTOS2/RT-Thread/Embassy 对照：调试探针与仪器接线（Tickless）](./054-concurrency-02-07-probe-instrument-wiring.md)
+55. [FreeRTOS 与 Zephyr API 对照：跨型号兼容矩阵（跟踪）](./055-rtos-kernel-01-14-compat-matrix-rtos.md)
+56. [中断/时钟/看门狗移植对照：时钟树与 tick 参数表（跟踪）](./056-rtos-05-09-clock-tick-table.md)

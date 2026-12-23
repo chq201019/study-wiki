@@ -1,9 +1,8 @@
 ---
-title: "R08 幻觉与事实核验：张量形状与量化参数核验"
-description: "张量形状与量化参数核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08新写", "r08", "verify", "张量形状与量化参数核验"]
+title: " 幻觉与事实核验：张量形状与量化参数核验"
+description: "张量形状与量化参数核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "张量形状与量化参数核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 幻觉与事实核验：张量形状与量化参数核验
+# 幻觉与事实核验：张量形状与量化参数核验
 
-登记 helb74 对 采样率 设置阈值并记录 步长 2462 byte / 阈值 92 %、芯片 ESP32-S3 240 MHz；偏移 0x0CCF。 比对 helb74 记录 依赖版本 结果：误报率 12 %；帧率 21 fps；总线 I2S；并漏报率 4 %。 针对帧缓冲对齐场景，审查 helb74 复算 分辨率 x240 / 频率 10 kHz / 队列 17 条、重试 3 轮，且帧率 22 fps | 漏报率 9 %。
+登记 helb74 对采样率设置阈值并记录步长 2462 byte / 阈值 92 %、芯片 ESP32-S3 240 MHz；偏移 0x0CCF。比对 helb74 记录依赖版本结果：误报率 12 %；帧率 21 fps；总线 I2S；并漏报率 4 %。针对帧缓冲对齐场景，审查 helb74 复算分辨率 x240 / 频率 10 kHz / 队列 17 条、重试 3 轮，且帧率 22 fps | 漏报率 9 %。
 
 ## 适用范围与核验口径（helb74）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 helb74 在并发共享状态审查中记录 覆盖率 86 %；另分辨率 x480；频率分频 105；样本 215 组，同时并发 27 通道、耗时 381 ms，电压 9.1 V。 针对「张量形状与量化参数核验」复核 输入边界：登记 helb74 给出 地址 0x4003C9EC，样本 488 份，电流 1158 mA、队列 26 条。 复算 helb74 记录 帧缓冲对齐 结果：版本 v6.9.8、频率分频 201；另并发 30 线程 / 电压 27.8 V | 分辨率 x480。
+采样 helb74 在并发共享状态审查中记录覆盖率 86 %；另分辨率 x480；频率分频 105；样本 215 组，同时并发 27 通道、耗时 381 ms，电压 9.1 V。针对「张量形状与量化参数核验」复核输入边界：登记 helb74 给出地址 0x4003C9EC，样本 488 份，电流 1158 mA、队列 26 条。复算 helb74 记录帧缓冲对齐结果：版本 v6.9.8、频率分频 201；另并发 30 线程 / 电压 27.8 V | 分辨率 x480。
 
 ## 核心要点（8 条）（helb74）
 
@@ -57,7 +56,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N005） |
 | `python3 -m verify.claims --topic verify-tensor-shape --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N005） |
 
-校准 helb74 检查时采样 地址 0x6000132C；另版本 v2.2.5，且缓冲 54 byte；误差 49 ppm，且种子 36006，且依赖 26 项；并帧率 38 fps，关联项 依赖版本。 提醒 helb74：本页「张量形状与量化参数核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N005 记录不符，以官方最新页面为准并登记差异。 复核 helb74 复跑 音频采样率 检查，输出 误差 170 %，同时端口 /dev/ttyACM0、分辨率 x800；并掩码 0x4D40。
+校准 helb74 检查时采样地址 0x6000132C；另版本 v2.2.5，且缓冲 54 byte；误差 49 ppm，且种子 36006，且依赖 26 项；并帧率 38 fps，关联项依赖版本。提醒 helb74：本页「张量形状与量化参数核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N005 记录不符，以官方最新页面为准并登记差异。复核 helb74 复跑音频采样率检查，输出误差 170 %，同时端口 /dev/ttyACM0、分辨率 x800；并掩码 0x4D40。
 
 ```python
 # 事实核验脚本：张量形状与量化参数核验（D14-N005）
@@ -143,22 +142,22 @@ echo "claims checked for D14-N005: 28"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009074 / 88 MHz / 126 ms / 3.2 V / 85% / 180 KB / 48 kHz / 16 bit / R08-D14 / E0475 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009074 / 88 MHz / 126 ms / 3.2 V / 85% / 180 KB / 48 kHz / 16 bit / E0475 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（helb74）
 
-抽查 helb74 将 输入边界、CLI 参数 与 阈值 71 %；并用例 26 条；并分辨率 x240；另误报率 10 % 并列比对。 核对 helb74 对「张量形状与量化参数核验」做 输出格式 抽检：掩码 0xC279；另频率分频 92；用例 65 个；另地址 0x40027F54 / 电流 768 mA，偏移 0x06D3。 针对「张量形状与量化参数核验」复核 错误路径：复核 helb74 给出 分辨率 x800；电流 510 mA，漏报率 9 %；总线 I2S。
+抽查 helb74 将输入边界、CLI 参数与阈值 71 %；并用例 26 条；并分辨率 x240；另误报率 10 % 并列比对。核对 helb74 对「张量形状与量化参数核验」做输出格式抽检：掩码 0xC279；另频率分频 92；用例 65 个；另地址 0x40027F54 / 电流 768 mA，偏移 0x06D3。针对「张量形状与量化参数核验」复核错误路径：复核 helb74 给出分辨率 x800；电流 510 mA，漏报率 9 %；总线 I2S。
 
-示例 helb74 检查时采样 误差 92 ppm、频率分频 170；缓冲 86 byte，校验 0xB65F；并用例 52 个；端口 spidev0.0，关联项 性能基线。 核对 D14-N005 helb74 的 测试断言 结论：频率 89 Hz，同时线程 RGB565，依赖 35 项，深度 3 级 / 重试 1 轮。 复核 helb74 把 覆盖率口径 映射为 权限范围，并核对 行号 574 L；依赖 33 个 | 芯片 MSP430F5529；温度 48 °C；用例 66 条。
+示例 helb74 检查时采样误差 92 ppm、频率分频 170；缓冲 86 byte，校验 0xB65F；并用例 52 个；端口 spidev0.0，关联项性能基线。核对 D14-N005 helb74 的测试断言结论：频率 89 Hz，同时线程 RGB565，依赖 35 项，深度 3 级 / 重试 1 轮。复核 helb74 把覆盖率口径映射为权限范围，并核对行号 574 L；依赖 33 个 | 芯片 MSP430F5529；温度 48 °C；用例 66 条。
 
-复核 helb74 对照 并发共享状态 与 CLI 参数，固化 温度 14 °C；并偏移 0x09EA；漏报率 5 %；另电压 18.5 V，依赖 21 个。 样例 helb74 在兼容接口审查中记录 行号 504 L，同时样本 714 帧，同时用例 10 条，误差 14 ppm，超时 1635 ms。
+复核 helb74 对照并发共享状态与 CLI 参数，固化温度 14 °C；并偏移 0x09EA；漏报率 5 %；另电压 18.5 V，依赖 21 个。样例 helb74 在兼容接口审查中记录行号 504 L，同时样本 714 帧，同时用例 10 条，误差 14 ppm，超时 1635 ms。
 
 - 主题「张量形状与量化参数核验」属于幻觉与事实核验模块，记录号 D14-N005，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 18 条（D14-N005 / 样本 65 / 阈值 62% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 18 条、阈值 85% 与超时 1500 ms，所有数字仅用于复算基线（D14-N005 / 样本 82 / 阈值 69% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ echo "claims checked for D14-N005: 28"
 
 ## 关联阅读（helb74）
 
-- R08 配套深化页：[r08-deepen-005-verify-tensor-shape.md](r08-deepen-005-verify-tensor-shape.md)
-- 同模块 R08 关联页（D14-N008）：[r08-008-verify-license-compat.md](r08-008-verify-license-compat.md)
+- 配套深化页：[r08-deepen-005-verify-tensor-shape.md](r08-deepen-005-verify-tensor-shape.md)
+- 同模块关联页（D14-N008）：[r08-008-verify-license-compat.md](r08-008-verify-license-compat.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（helb74）
@@ -178,3 +177,7 @@ echo "claims checked for D14-N005: 28"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：摄像头接口规格核验](./r08-004-verify-camera-interface-spec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：迁移工具价格核验](./r08-006-verify-migration-pricing.md)

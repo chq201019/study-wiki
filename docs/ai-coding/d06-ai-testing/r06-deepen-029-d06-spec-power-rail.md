@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·电源轨约束 的 AI 生成测试审查与失败修复——回滚未测"
-description: "规格驱动测试设计·电源轨约束 的测试审查与失败修复（回滚未测）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·电源轨约束的 AI 生成测试审查与失败修复——回滚未测"
+description: "规格驱动测试设计·电源轨约束的测试审查与失败修复（回滚未测）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-029-d06-spec-power-rail.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest -q -k acceptance"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·电源轨约束 的 AI 生成测试审查与失败修复——回滚未测
+# 规格驱动测试设计·电源轨约束的 AI 生成测试审查与失败修复——回滚未测
 
-基线 tmxp88：频率 738 kHz；功率 873 mW；电流 29 mA；接口 DMA；电压 2.0 V。 样例 tmxp88：电压 2.2 V、偏移 0x9E71、步长 18 KB、温度 40 °C、频率 586 kHz、掩码 0x59D4；主题 规格驱动测试设计·电源轨约束 的测试审查与失败修复回滚未测。 示例 tmxp88：总线 GPIO、频率 351 kHz、校验 0x0561、阈值 70 %、电流 786 mA。
+基线 tmxp88：频率 738 kHz；功率 873 mW；电流 29 mA；接口 DMA；电压 2.0 V。样例 tmxp88：电压 2.2 V、偏移 0x9E71、步长 18 KB、温度 40 °C、频率 586 kHz、掩码 0x59D4；主题规格驱动测试设计·电源轨约束的测试审查与失败修复回滚未测。示例 tmxp88：总线 GPIO、频率 351 kHz、校验 0x0561、阈值 70 %、电流 786 mA。
 
 ## 适用范围与核验口径（kselpd）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 tmxp88：电流 452 mA，总线 DMA，重试 7 次，功率 590 mW，时钟 165 MHz，阈值 63 %。 归档 tmxp88：校验 0x8236；步长 7 KB；掩码 0x158B；超时 475 ms。 口径 tmxp88：阈值 63 %；样本 83 条；电流 536 mA；校验 0x04C8。
+配置 tmxp88：电流 452 mA，总线 DMA，重试 7 次，功率 590 mW，时钟 165 MHz，阈值 63 %。归档 tmxp88：校验 0x8236；步长 7 KB；掩码 0x158B；超时 475 ms。口径 tmxp88：阈值 63 %；样本 83 条；电流 536 mA；校验 0x04C8。
 
 ## 核心要点（8 条）（kselpd）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-029） |
 | `pytest -q -k power_rail --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-029） |
 
-记录 tmxp88：电流 635 mA，总线 UART，超时 226 ms，电压 2.3 V。 复核 tmxp88：校验 0x8236，超时 436 ms，重试 3 轮，样本 75 条。 归档 tmxp88：功率 51 mW；接口 PWM；掩码 0x158B；校验 0x04C8。
+记录 tmxp88：电流 635 mA，总线 UART，超时 226 ms，电压 2.3 V。复核 tmxp88：校验 0x8236，超时 436 ms，重试 3 轮，样本 75 条。归档 tmxp88：功率 51 mW；接口 PWM；掩码 0x158B；校验 0x04C8。
 
 ```python
 # AI 生成测试审查与修复（电源轨约束，问题：回滚未测）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-029"
 
 ## 可核验事实清单（10 条）（kselpd）
 
-- **事实 1：** 记录 D06-deepen-029：电源轨约束 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x035C / 235 ms / 3.2 V / SPI / E0168 / 核验日期：2026-12-17）（D06-deepen-029）
+- **事实 1：** 记录 D06-deepen-029：电源轨约束使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x035C / 235 ms / 3.2 V / SPI / E0168 / 核验日期：2026-12-17）（D06-deepen-029）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「电源轨约束」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x081C / 8 ms / 3.3 V / ADC / E0171 / 核验日期：2026-12-17）（D06-deepen-029）
 - **事实 3：** 失败模式：AI 生成测试出现「回滚未测」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0161 / 21 ms / 3.4 V / GPIO / E0174 / 核验日期：2026-12-17）（D06-deepen-029）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x07C2 / 34 ms / 3.5 V / SPI / E0177 / 核验日期：2026-12-17）（D06-deepen-029）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-029"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004047 / 48 MHz / 81 ms / 3.1 V / 92% / 135 KB / R06-D06 / E0972 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004047 / 48 MHz / 81 ms / 3.1 V / 92% / 135 KB / E0972 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kselpd）
 
-样例 tmxp88：校验 0x8236，时钟 82 MHz，温度 17 °C，阈值 76 %，样本 94 条，掩码 0x59D4。 归档 tmxp88：阈值 58 %，校验 0x76B5，掩码 0x158B，总线 DMA。 口径 tmxp88：重试 3 次、样本 114 条、功率 464 mW、时钟 230 MHz；命令 pytest -q -k acceptance。
+样例 tmxp88：校验 0x8236，时钟 82 MHz，温度 17 °C，阈值 76 %，样本 94 条，掩码 0x59D4。归档 tmxp88：阈值 58 %，校验 0x76B5，掩码 0x158B，总线 DMA。口径 tmxp88：重试 3 次、样本 114 条、功率 464 mW、时钟 230 MHz；命令 pytest -q -k acceptance。
 
-口径 tmxp88：接口 CAN，频率 775 kHz，步长 18 B，电压 3.2 V，时钟 196 MHz，重试 2 轮。 记录 tmxp88：偏移 0xB11C，重试 7 次，电流 371 mA，频率 718 kHz。 跟踪 tmxp88：总线 DMA，电压 2.9 V，温度 27 °C，掩码 0x3DAB。
+口径 tmxp88：接口 CAN，频率 775 kHz，步长 18 B，电压 3.2 V，时钟 196 MHz，重试 2 轮。记录 tmxp88：偏移 0xB11C，重试 7 次，电流 371 mA，频率 718 kHz。跟踪 tmxp88：总线 DMA，电压 2.9 V，温度 27 °C，掩码 0x3DAB。
 
-对照 tmxp88：掩码 0x5983，样本 19 条，偏移 0x0935，超时 269 ms，总线 PWM，时钟 65 MHz。 核对 tmxp88：阈值 78 %；样本 45 组；时钟 60 MHz；功率 161 mW。 配置 tmxp88：重试 3 次、温度 74 °C、总线 CAN、频率 101 kHz、步长 23 KB、接口 SPI。 对照 tmxp88：步长 17 KB，接口 SPI，时钟 169 MHz，校验 0x04C8，超时 308 ms。 记录 tmxp88：重试 2 次、超时 578 ms、功率 248 mW、时钟 124 MHz、偏移 0x142B、总线 UART。
+对照 tmxp88：掩码 0x5983，样本 19 条，偏移 0x0935，超时 269 ms，总线 PWM，时钟 65 MHz。核对 tmxp88：阈值 78 %；样本 45 组；时钟 60 MHz；功率 161 mW。配置 tmxp88：重试 3 次、温度 74 °C、总线 CAN、频率 101 kHz、步长 23 KB、接口 SPI。对照 tmxp88：步长 17 KB，接口 SPI，时钟 169 MHz，校验 0x04C8，超时 308 ms。记录 tmxp88：重试 2 次、超时 578 ms、功率 248 mW、时钟 124 MHz、偏移 0x142B、总线 UART。
 
 ## 关联阅读（kselpd）
 
-- R06 基础页：[r06-029-d06-spec-power-rail.md](r06-029-d06-spec-power-rail.md)
-- 同模块 R06 关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
+- 基础页：[r06-029-d06-spec-power-rail.md](r06-029-d06-spec-power-rail.md)
+- 同模块关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kselpd）
 
-归档 tmxp88：步长 53 B，样本 115 份，超时 387 ms，时钟 34 MHz，掩码 0x6CBF，频率 601 kHz。 跟踪 tmxp88：温度 76 °C，偏移 0x9E71，掩码 0x158B，频率 788 kHz，超时 520 ms，接口 PWM。 口径 tmxp88：步长 7 KB；掩码 0xF3DD；重试 7 次；功率 646 mW；温度 59 °C；电流 128 mA。 口径 tmxp88：接口 SPI，时钟 90 MHz，重试 8 轮，阈值 64 %，偏移 0x142B，样本 48 组。 提醒 tmxp88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·电源轨约束 的测试审查与失败修复回滚未测」记录不符以官方最新页面为准。 核对 tmxp88：记录 D06-deepen-029 的主题为「规格驱动测试设计·电源轨约束 的测试审查与失败修复回滚未测」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
+归档 tmxp88：步长 53 B，样本 115 份，超时 387 ms，时钟 34 MHz，掩码 0x6CBF，频率 601 kHz。跟踪 tmxp88：温度 76 °C，偏移 0x9E71，掩码 0x158B，频率 788 kHz，超时 520 ms，接口 PWM。口径 tmxp88：步长 7 KB；掩码 0xF3DD；重试 7 次；功率 646 mW；温度 59 °C；电流 128 mA。口径 tmxp88：接口 SPI，时钟 90 MHz，重试 8 轮，阈值 64 %，偏移 0x142B，样本 48 组。提醒 tmxp88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·电源轨约束的测试审查与失败修复回滚未测」记录不符以官方最新页面为准。核对 tmxp88：记录 D06-deepen-029 的主题为「规格驱动测试设计·电源轨约束的测试审查与失败修复回滚未测」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·时序预算的 AI 生成测试审查与失败修复——非功能缺测](./r06-deepen-028-d06-spec-timing-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·OTA 回滚条件的 AI 生成测试审查与失败修复——规格与实现不同步](./r06-deepen-030-d06-spec-ota-rollback.md)

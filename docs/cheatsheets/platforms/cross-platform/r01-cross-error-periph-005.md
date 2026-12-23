@@ -1,15 +1,13 @@
 ---
-title: "跨平台错误码对照 外设/寄存器速查表：硬件加密 / 随机数（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-005）"
-description: "跨平台错误码对照 外设/寄存器速查表：硬件加密 / 随机数；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与 各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台错误码对照外设/寄存器速查表：硬件加密 / 随机数（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）"
+description: "跨平台错误码对照外设/寄存器速查表：硬件加密 / 随机数；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台错误码对照 / ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC / 各平台官方工具链与 SDK 文档 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台错误码对照 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台错误码对照 外设/寄存器速查表：硬件加密 / 随机数（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-005）
+# 跨平台错误码对照外设/寄存器速查表：硬件加密 / 随机数（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）
 
-> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **比较器 / 运放 / 模拟前端**：关键寄存器/接口 ESP32 无独立运放/比较器（部分型号）；STM32 COMP/OPAMP/PGA（部分）；RP2040 无（ADC 外部）；nRF COMP/LPCOMP；AVR ACSR；8051 部分 STC 比较器；MSP430 COMP_E/OA；Linux 外置模拟前端；配置与用法：用于阈值检测/过零检测/传感器放大/低功耗唤醒；易错/边界：输入共模范围/滞回/失调；电源噪声；低功耗比较器唤醒；配置寄存器按手册。
 8. **音频 / I2S / PDM** 寄存器组：ESP32 I2S/PDM（按型号）；STM32 I2S/SAI（部分）；RP2040 PIO I2S/PDM；nRF I2S/PDM（按型号）；AVR/8051 无（PWM/外部 DAC）；MSP430 无（PWM/定时）；Linux ALSA/I2S；使用要点：音频需要稳定时钟（MCLK/BCLK/LRCLK）与缓冲/DMA；限制条件：I2S 时钟/格式（Philips/左对齐）、主从配置；功放电源/爆音；PDM 需抽取滤波；初始化前先确认外设时钟/引脚复用与复位值。
 9. **跨平台 Timer/中断** — 配置入口 ESP32 esp_timer/gptimer + GPIO ISR；STM32 TIM + NVIC；RP2040 add_repeating_timer + NVIC；nRF TIMER/RTC + PPI；AVR Timer + ISR；8051 Timer + interrupt；MSP430 Timer_A + LPM 唤醒；Linux timerfd/IRQ；统一考虑优先级、标志清除、共享资源与中断延迟；边界条件：中断中不做阻塞操作；8051 中断号与向量；RTOS 中 ISR 用 FromISR API；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-10. **引脚电气 / 上下拉 / 开漏**：关键寄存器/接口 各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；配置与用法：建立引脚电气表：电平、方向、上下拉、最大电流、耐压；易错/边界：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器。
+10. **引脚电气 / 上下拉 / 开漏**：关键寄存器/接口各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；配置与用法：建立引脚电气表：电平、方向、上下拉、最大电流、耐压；易错/边界：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器。
 11. **跨平台调试/烧录** 寄存器组：ESP32 USB-UART/JTAG/OpenOCD；STM32 ST-LINK/SWD；RP2040 SWD+UF2；nRF J-Link/nrfjprog；AVR ISP；8051 UART ISP；MSP430 SBW；Linux SSH/串口；使用要点：调试接口/工具链不同；保留恢复/擦除手段（Maskrom/BOOT/BOOT0/BSL）；限制条件：驱动/权限/线序/目标供电；APPROTECT/RDP/熔丝锁死风险；调试器与逻辑分析仪共地；初始化前先确认外设时钟/引脚复用与复位值。
 12. **调试 / Trace 接口** — 配置入口 ESP32 JTAG/USB-JTAG/OpenOCD；STM32 SWD/JTAG + SWO/ETM（部分）；RP2040 SWD + 2 针调试排针；nRF SWD + RTT/ETM；AVR ISP/JTAG/debugWIRE；8051 无硬件调试/Keil 模拟；MSP430 SBW/JTAG；Linux gdbserver/ftrace/perf；预留调试接口/测试点；量产可关闭/锁定调试口；边界条件：SWD 接线/电平/复位；APPROTECT/RDP/熔丝会锁调试；RTT 需 J-Link；Linux 调试需符号/内核配置；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台错误码对照（R01）
+# 跨平台检查片段：跨平台错误码对照
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：硬件加密 / 随机数
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -76,7 +74,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 - 易错点：不要自创加密算法；密钥不能硬编码明文；TRNG 需健康测试/熵源；安全启动会改变烧录/调试流程。
 - 边界条件：写 Flash 时阻塞/掉电丢数据；FRAM/EEPROM 寿命；双分区/日志式存储。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台错误码对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台错误码对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-error-periph-001](./r01-cross-error-periph-001.md)
+
+---
+
+**上一篇**：[跨平台错误码对照外设/寄存器速查表：跨平台工具链命令（ESP32 / STM32 / RP20](./r01-cross-error-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照外设/寄存器速查表：电源域 / 上电时序（ESP32 / STM32 / RP](./r01-cross-error-periph-006.md)

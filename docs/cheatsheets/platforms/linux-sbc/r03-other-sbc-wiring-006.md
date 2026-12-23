@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速查表：UART 多机通信与地址接线（BeagleBone Black（AM335x） · R03-006）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速查表：UART 多机通信与地址接线；适用 BeagleBone Black（AM335x） 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速查表：UART 多机通信与地址接线（BeagleBone Black（AM335x））"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速查表：UART 多机通信与地址接线；适用 BeagleBone Black（AM335x） 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/other-sbc"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "other-sbc"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / BeagleBone Black（AM335x） / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速查表：UART 多机通信与地址接线（BeagleBone Black（AM335x） · R03-006）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速查表：UART 多机通信与地址接线（BeagleBone Black（AM335x））
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：BeagleBone Black（AM335x））｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：BeagleBone Black（AM335x））｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 7. **UART 多机通信与地址接线｜典型模块接线示例**：旋转编码器 EC11（两路 GPIO 回调/中断）、PWM 调光 LED（板级 PWM 通道）、舵机 SG90（50 Hz PWM，外接 5V 共地）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
 8. **UART 多机通信与地址接线｜驱动设置与软件配合**：stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb 与 tty/serial 配合设置引脚方向/开漏/上下拉/波特率/模式；串口乱码（波特率/时钟或 TX/RX 接反/未共地） 出现时先断线量电平，再查寄存器与日志。
 9. **UART 多机通信与地址接线｜时钟/终端/走线约束**：TX/RX 交叉共地；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **UART 多机通信与地址接线｜多模块冲突规划**：并且运用 无源蜂鸣器（PWM/GPIO 方波） 与 继电器模块（GPIO + 三极管/光耦） 时列出各自占用引脚/地址/片选/总线实例；查验 termios 冲突并分配独立 CS/中断/电源使能。
+10. **UART 多机通信与地址接线｜多模块冲突规划**：并且运用无源蜂鸣器（PWM/GPIO 方波） 与继电器模块（GPIO + 三极管/光耦） 时列出各自占用引脚/地址/片选/总线实例；查验 termios 冲突并分配独立 CS/中断/电源使能。
 11. **UART 多机通信与地址接线｜测量、抓包与复用查验**：用 gpioinfo 核实设置，用示波器/逻辑分析仪看 Jetson 调试串口与 40-pin UART（按 JetPack pinmux） 波形；迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **UART 多机通信与地址接线｜来源与核验边界**：核验日期 2026-12-16；根据 NVIDIA Jetson Orin Nano/Nano Developer Guide（40-pin GPIO、jetson-io、Jetson.GPIO） 与 Orange Pi / NanoPi / Lichee RV 官方板级文档与 Device Tree；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · UART · BeagleBone Black（AM335x）
+#  · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · UART · BeagleBone Black（AM335x）
 # 主题: UART 多机通信与地址接线
 stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb
 minicom -D /dev/ttyS0 -b 115200
@@ -74,12 +72,12 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-006'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（BeagleBone Black（AM335x））的「UART 多机通信与地址接线」时，把 Jetson 调试串口与 40-pin UART（按 JetPack pinmux） 作为入口、Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（BeagleBone Black（AM335x））的「UART 多机通信与地址接线」时，把 Jetson 调试串口与 40-pin UART（按 JetPack pinmux） 作为入口、Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ echo 'verify R03-006'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「UART 多机通信与地址接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（BeagleBone Black（AM335x））：围绕「UART 多机通信与地址接线」在 Jetson 调试串口与 40-pin UART（按 JetPack pinmux） 上搭建最小测试，记录 `gpioget -c gpiochip0 17` 的输出，并查验 `DT aliases/serial` 的读回值。
-- 任务 B：以 Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 作交叉排查，对照 `RS485 属性` 与 `Jetson 调试串口与 40-pin UART（按 JetPack pinmux）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 作交叉排查，对照 `RS485 属性` 与 `Jetson 调试串口与 40-pin UART（按 JetPack pinmux）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「Permission denied（tty/dialout 组权限）」边界场景，按本篇定位步骤排查并用 `gpiomon -c gpiochip0 17` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 BeagleBone Black（AM335x）｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 BeagleBone Black（AM335x）｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | BeagleBone Black（AM335x）
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | BeagleBone Black（AM335x）
 # 主题: UART 多机通信与地址接线 | 总线: UART | 焦点: Jetson 调试串口与 40-pin UART（按 JetPack pinmux）
 config-pin P9.12 gpio（BeagleBone）
 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
 gpiodetect
 gpioinfo
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） | Jetson 调试串口与 40-pin UART（按 JetPack pinmux） / Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 复用与电平核对 | R03-006-P598 |
-| 寄存器与标志 | termios / RS485 属性 | 示例地址 0x1F；按 BeagleBone Black SRM 读回 | R03-006-R054 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T464 |
-| 错误注入与恢复 | console 占用导致登录/业务冲突 | 轮询超时 11 ms；清标志后重试并记录波形 | R03-006-E390 |
-| 复核命令与证据 | `gpiomon -c gpiochip0 17` | BeagleBone Black（AM335x）；保留日志/抓包/寄存器读回 | R03-006-C697 |
+| 本页引脚组合 | Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） | Jetson 调试串口与 40-pin UART（按 JetPack pinmux） / Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） 复用与电平核对 | |
+| 寄存器与标志 | termios / RS485 属性 | 示例地址 0x1F；按 BeagleBone Black SRM 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | console 占用导致登录/业务冲突 | 轮询超时 11 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpiomon -c gpiochip0 17` | BeagleBone Black（AM335x）；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） → termios → console 占用导致登录/业务冲突 → `gpiomon -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-other-sbc-uart-9989；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xAD 0x89 0x04 0x97 41` | UART 回显/帧解析比对 | R03-006-V317 |
-| V2 | `3F 0D 0A 0x3C 0x69 0xFE 0x6B 41` | UART 回显/帧解析比对 | R03-006-V955 |
-| V3 | `3F 0D 0A 0xB4 0xA4 0xB3 0x20 41` | UART 回显/帧解析比对 | R03-006-V669 |
-| V4 | `3F 0D 0A 0x0D 0xA7 0x9A 0x21 41` | UART 回显/帧解析比对 | R03-006-V332 |
-| V5 | `3F 0D 0A 0x15 0x2F 0x9C 0x3B 41` | UART 回显/帧解析比对 | R03-006-V498 |
-| V6 | `3F 0D 0A 0xBF 0x8A 0xB1 0x8C 41` | UART 回显/帧解析比对 | R03-006-V986 |
-| V7 | `3F 0D 0A 0x18 0xDC 0xE5 0x8E 41` | UART 回显/帧解析比对 | R03-006-V617 |
-| V8 | `3F 0D 0A 0x44 0xC5 0xF9 0x19 41` | UART 回显/帧解析比对 | R03-006-V346 |
+| V1 | `3F 0D 0A 0xAD 0x89 0x04 0x97 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x3C 0x69 0xFE 0x6B 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xB4 0xA4 0xB3 0x20 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x0D 0xA7 0x9A 0x21 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x15 0x2F 0x9C 0x3B 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xBF 0x8A 0xB1 0x8C 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x18 0xDC 0xE5 0x8E 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x44 0xC5 0xF9 0x19 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1F; SPEED=300000; BITRATE=250k; SAMPLE=80; TIMEOUT_MS=11
-echo 'R03-006 uart other-sbc 900959'
+echo ' uart other-sbc 900959'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-006 uart other-sbc 900959'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-other-sbc-wiring-007.md)
-- [上一轮同类速查表 R02](./r02-other-sbc-wiring-006.md)
+- [相关速查表：（同系列同表型）](./r03-other-sbc-wiring-007.md)
+- [上一轮同类速查表](./r02-other-sbc-wiring-006.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速](./r03-other-sbc-wiring-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 模块接线速](./r03-other-sbc-wiring-007.md)

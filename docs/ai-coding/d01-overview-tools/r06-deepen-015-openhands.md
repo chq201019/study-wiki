@@ -1,12 +1,10 @@
 ---
 title: "深化：OpenHands 的测试门禁、失败回退与许可核验"
-description: "OpenHands 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "openhands", "deepen"]
+description: "OpenHands 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "openhands"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-015-openhands.md"
 fact_card: true
 official_page: "https://docs.all-hands.dev/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：OpenHands 的测试门禁、失败回退与许可核验
+# OpenHands 的测试门禁、失败回退与许可核验
 
-对照 nkau57：总线 GPIO，偏移 0x1C99，校验 0x11A2，时钟 57 MHz。 跟踪 nkau57：样本 65 条；总线 DMA；温度 78 °C；掩码 0xB13C；阈值 77 %；主题 OpenHands 的测试门禁、失败回退与许可核验。 核对 nkau57：超时 566 ms，样本 72 份，功率 376 mW，阈值 61 %，步长 31 B，掩码 0x3DF4。
+对照 nkau57：总线 GPIO，偏移 0x1C99，校验 0x11A2，时钟 57 MHz。跟踪 nkau57：样本 65 条；总线 DMA；温度 78 °C；掩码 0xB13C；阈值 77 %；主题 OpenHands 的测试门禁、失败回退与许可核验。核对 nkau57：超时 566 ms，样本 72 份，功率 376 mW，阈值 61 %，步长 31 B，掩码 0x3DF4。
 
 ## 适用范围与核验口径（lzlesn）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 nkau57：时钟 46 MHz；温度 25 °C；功率 380 mW；接口 UART。 跟踪 nkau57：偏移 0x5A68，样本 71 组，重试 3 轮，校验 0xC713，阈值 75 %。 核对 nkau57：样本 26 条；频率 491 kHz；掩码 0xD375；总线 DMA；接口 PWM。
+复核 nkau57：时钟 46 MHz；温度 25 °C；功率 380 mW；接口 UART。跟踪 nkau57：偏移 0x5A68，样本 71 组，重试 3 轮，校验 0xC713，阈值 75 %。核对 nkau57：样本 26 条；频率 491 kHz；掩码 0xD375；总线 DMA；接口 PWM。
 
 ## 核心要点（8 条）（lzlesn）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（GPIO / 49 ms / 核验日期：2026-12-17）（D01-deepen-015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（GPIO / 49 ms / 核验日期：2026-12-17）（D01-deepen-015）
 2. 非交互调用可用于 CI 与批量修复：`openhands run --non-interactive --timeout 138`，需设置最大轮数与超时避免失控（DMA / 56 ms / 核验日期：2026-12-17）（D01-deepen-015）
 3. 配置文件位置为 config.toml，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 63 ms / 核验日期：2026-12-17）（D01-deepen-015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 70 ms / 核验日期：2026-12-17）（D01-deepen-015）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-015） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-015） |
 
-基线 nkau57：校验 0x27D9；功率 776 mW；重试 5 次；时钟 71 MHz。 核对 nkau57：超时 138 ms；校验 0xB30E；时钟 46 MHz；电流 584 mA。 配置 nkau57：电流 420 mA；频率 86 kHz；超时 579 ms；总线 CAN；电压 2.1 V。
+基线 nkau57：校验 0x27D9；功率 776 mW；重试 5 次；时钟 71 MHz。核对 nkau57：超时 138 ms；校验 0xB30E；时钟 46 MHz；电流 584 mA。配置 nkau57：电流 420 mA；频率 86 kHz；超时 579 ms；总线 CAN；电压 2.1 V。
 
 ```toml
 model = "provider/model-id"
@@ -150,31 +148,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000704F / 72 MHz / 89 ms / 3.4 V / 71% / 143 KB / R06-D01 / E0601 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000704F / 72 MHz / 89 ms / 3.4 V / 71% / 143 KB / E0601 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lzlesn）
 
-归档 nkau57：偏移 0x5A68，掩码 0x815C，电流 416 mA，接口 CAN，时钟 116 MHz。 复核 nkau57：超时 217 ms、总线 CAN、阈值 71 %、掩码 0xB13C、偏移 0xA8B0、接口 PWM。 归档 nkau57：重试 5 轮，步长 34 KB，校验 0x11A2，总线 UART，样本 39 份；命令 openhands --version。
+归档 nkau57：偏移 0x5A68，掩码 0x815C，电流 416 mA，接口 CAN，时钟 116 MHz。复核 nkau57：超时 217 ms、总线 CAN、阈值 71 %、掩码 0xB13C、偏移 0xA8B0、接口 PWM。归档 nkau57：重试 5 轮，步长 34 KB，校验 0x11A2，总线 UART，样本 39 份；命令 openhands --version。
 
-示例 nkau57：超时 417 ms；时钟 207 MHz；校验 0x11A2；温度 39 °C；总线 GPIO。 跟踪 nkau57：样本 102 份；超时 200 ms；总线 DMA；功率 566 mW；电压 2.5 V。 配置 nkau57：校验 0x27D9，频率 267 kHz，电流 758 mA，重试 2 次，偏移 0xA8B0，总线 PWM。
+示例 nkau57：超时 417 ms；时钟 207 MHz；校验 0x11A2；温度 39 °C；总线 GPIO。跟踪 nkau57：样本 102 份；超时 200 ms；总线 DMA；功率 566 mW；电压 2.5 V。配置 nkau57：校验 0x27D9，频率 267 kHz，电流 758 mA，重试 2 次，偏移 0xA8B0，总线 PWM。
 
-记录 nkau57：掩码 0x948F，功率 624 mW，温度 91 °C，频率 173 kHz，步长 55 B。 基线 nkau57：偏移 0x5A68、步长 62 KB、时钟 219 MHz、超时 45 ms。 示例 nkau57：时钟 40 MHz，步长 39 B，重试 5 轮，阈值 56 %。 复核 nkau57：阈值 56 %、电流 692 mA、样本 28 条、偏移 0x7F74、电压 3.5 V。 归档 nkau57：功率 754 mW，接口 DMA，超时 167 ms，掩码 0xB13C，阈值 66 %，总线 UART。
+记录 nkau57：掩码 0x948F，功率 624 mW，温度 91 °C，频率 173 kHz，步长 55 B。基线 nkau57：偏移 0x5A68、步长 62 KB、时钟 219 MHz、超时 45 ms。示例 nkau57：时钟 40 MHz，步长 39 B，重试 5 轮，阈值 56 %。复核 nkau57：阈值 56 %、电流 692 mA、样本 28 条、偏移 0x7F74、电压 3.5 V。归档 nkau57：功率 754 mW，接口 DMA，超时 167 ms，掩码 0xB13C，阈值 66 %，总线 UART。
 
 ## 关联阅读（lzlesn）
 
-- R06 基础页：[r06-015-openhands.md](r06-015-openhands.md)
-- 同模块 R06 关联页（D01-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
+- 基础页：[r06-015-openhands.md](r06-015-openhands.md)
+- 同模块关联页（D01-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xkp53：样本 52 条，阈值 73%，超时 232 ms，校验 0x0609，ADC 总线 109 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 xkp53：样本 15 条，阈值 88%，超时 73 ms，校验 0x0CC2，CAN 总线 119 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 xkp53：样本 45 条，阈值 95%，超时 453 ms，校验 0x0F25，CAN 总线 74 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 xkp53：样本 51 条，阈值 64%，超时 245 ms，校验 0x02E5，GPIO 总线 174 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 xkp53：样本 93 条，阈值 72%，超时 309 ms，校验 0x0C22，ADC 总线 100 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 xkp53：样本 52 条，阈值 73%，超时 232 ms，校验 0x0609，ADC 总线 109 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 xkp53：样本 15 条，阈值 88%，超时 73 ms，校验 0x0CC2，CAN 总线 119 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 xkp53：样本 45 条，阈值 95%，超时 453 ms，校验 0x0F25，CAN 总线 74 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 xkp53：样本 51 条，阈值 64%，超时 245 ms，校验 0x02E5，GPIO 总线 174 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 xkp53：样本 93 条，阈值 72%，超时 309 ms，校验 0x0C22，ADC 总线 100 MHz，主题 OpenHands 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（lzlesn）
 
-配置 nkau57：偏移 0x5A68、电流 635 mA、掩码 0xD375、阈值 95 %、重试 2 轮。 复核 nkau57：温度 92 °C、阈值 67 %、重试 3 轮、掩码 0xB13C、超时 186 ms、电流 688 mA。 跟踪 nkau57：时钟 169 MHz，超时 104 ms，功率 870 mW，掩码 0xB13C，频率 128 kHz，电流 165 mA。 记录 nkau57：步长 28 B；超时 170 ms；频率 32 kHz；电压 2.0 V；样本 13 份。 提醒 nkau57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 nkau57：记录 D01-deepen-015 的主题为「OpenHands 的测试门禁、失败回退与许可核验」，命令 openhands --version 的退出码与原始输出需一并归档。
+配置 nkau57：偏移 0x5A68、电流 635 mA、掩码 0xD375、阈值 95 %、重试 2 轮。复核 nkau57：温度 92 °C、阈值 67 %、重试 3 轮、掩码 0xB13C、超时 186 ms、电流 688 mA。跟踪 nkau57：时钟 169 MHz，超时 104 ms，功率 870 mW，掩码 0xB13C，频率 128 kHz，电流 165 mA。记录 nkau57：步长 28 B；超时 170 ms；频率 32 kHz；电压 2.0 V；样本 13 份。提醒 nkau57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 nkau57：记录 D01-deepen-015 的主题为「OpenHands 的测试门禁、失败回退与许可核验」，命令 openhands --version 的退出码与原始输出需一并归档。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - All-Hands-AI/OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Goose 的测试门禁、失败回退与许可核验](./r06-deepen-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[JetBrains AI Assistant 的测试门禁、失败回退与许可核验](./r06-deepen-016-jetbrains-ai.md)

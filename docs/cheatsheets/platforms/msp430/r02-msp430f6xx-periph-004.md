@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 外设/寄存器速查表：WDTCTL 看门狗寄存器（MSP430F6779 · R02-004）"
-description: "MSP430F6xx 外设/寄存器速查表：WDTCTL 看门狗寄存器；适用 MSP430F6779 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 外设/寄存器速查表：WDTCTL 看门狗寄存器（MSP430F6779）"
+description: "MSP430F6xx 外设/寄存器速查表：WDTCTL 看门狗寄存器；适用 MSP430F6779 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430f6xx"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6779 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 外设/寄存器速查表：WDTCTL 看门狗寄存器（MSP430F6779 · R02-004）
+# MSP430F6xx 外设/寄存器速查表：WDTCTL 看门狗寄存器（MSP430F6779）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6779）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6779）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（WDTCTL 看门狗寄存器）**：TIMER0_A0/A1_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **WDTCTL 看门狗寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 MSP430F6xx；LPM3 下 LCD/RTC 停止（ACLK/LFXT1 晶振未起振） 是「WDTCTL 看门狗寄存器」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **WDTCTL 看门狗寄存器 / 调试观测与读回**：使用 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）、msp430-objdump -d firmware.elf | grep -A12 SD24 或调试器读回 UCSCTL0–12 与外设状态寄存器；结合 P10.0–P10.5（GPIO/LCD 复用，按封装） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性查验 · WDTCTL 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） 等目标寄存器逐项测试。
+11. **迁移与兼容性查验 · WDTCTL 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx） 等目标寄存器逐项测试。
 12. **来源与边界说明（WDTCTL 看门狗寄存器）**：核验日期 2026-12-16；基于 TI MSP430F673x/F672x Datasheet SLAS731（Ports/Timer_A/B/SD24_B/LCD/ADC12） 与 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · MSP430F6779 · R02-004
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · MSP430F6779 · 
  * 主题: WDTCTL 看门狗寄存器 | 焦点: UCSCTL0–12 */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -79,7 +77,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 MSP430F6xx（MSP430F6779）的「WDTCTL 看门狗寄存器」场景，先锁定焦点资源 UCSCTL0–12 与 P1DIR/P1OUT/P1IN/P1REN/P1SEL，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 MSP430F6xx（MSP430F6779）的「WDTCTL 看门狗寄存器」场景，先锁定焦点资源 UCSCTL0–12 与 P1DIR/P1OUT/P1IN/P1REN/P1SEL，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「WDTCTL 看门狗寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（MSP430F6779）：围绕「WDTCTL 看门狗寄存器」在 UCSCTL0–12 上搭建最小复验，记录 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 的输出，并复核 `LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx）` 的读回值。
-- 任务 B：以 P1DIR/P1OUT/P1IN/P1REN/P1SEL 作交叉查验，对照 `TA2CTL/TA2CCTL0–2/TA2CCR0–2` 与 `SD24B_VECTOR` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 P1DIR/P1OUT/P1IN/P1REN/P1SEL 作交叉查验，对照 `TA2CTL/TA2CCTL0–2/TA2CCR0–2` 与 `SD24B_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「P1/P2 中断反复进入（P1IFG 未清）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6779｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 MSP430F6779｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | MSP430F6xx | MSP430F6779
+#  复核命令单 | MSP430F6xx | MSP430F6779
 # 主题: WDTCTL 看门狗寄存器 | 焦点: UCSCTL0–12
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-msp430f6xx-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-periph-005.md)
+
+---
+
+**上一篇**：[MSP430F6xx 外设/寄存器速查表：低功耗模式与唤醒寄存器（MSP430F67641](./r02-msp430f6xx-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 外设/寄存器速查表：外设时钟使能与复位（MSP430F6xx 评估板](./r02-msp430f6xx-periph-005.md)

@@ -1,6 +1,6 @@
 ---
-title: "RP2040 移植/验证速查表：从 ESP32-S3 迁到 RP2040——MOSFET 栅极驱动与续流（迁移与回归）（ESP32-S3 → RP2040 · R04-012）"
-description: "RP2040 移植/验证速查表：MOSFET 栅极驱动与续流（迁移与回归）；适用 ESP32-S3 → RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "RP2040 移植/验证速查表：从 ESP32-S3 迁到 RP2040——MOSFET 栅极驱动与续流（迁移与回归）（ESP32-S3 → RP2040）"
+description: "RP2040 移植/验证速查表：MOSFET 栅极驱动与续流（迁移与回归）；适用 ESP32-S3 → RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
@@ -8,12 +8,10 @@ tags:
   - "series/rp2040"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "移植/验证"
 series: "rp2040"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / ESP32-S3 → RP2040 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -24,9 +22,9 @@ sources:
   - "Raspberry Pi RP2040 Errata（2026-12 核验）"
 ---
 
-# RP2040 移植/验证速查表：从 ESP32-S3 迁到 RP2040——MOSFET 栅极驱动与续流（迁移与回归）（ESP32-S3 → RP2040 · R04-012）
+# RP2040 移植/验证速查表：从 ESP32-S3 迁到 RP2040——MOSFET 栅极驱动与续流（迁移与回归）（ESP32-S3 → RP2040）
 
-> **适用型号/版本**：RP2040（代表：ESP32-S3 → RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-012 ｜ **本页**：R04-012-rp2040-porting-motor
+> **适用型号/版本**：RP2040（代表：ESP32-S3 → RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,18 +32,18 @@ sources:
 - 芯片/内核：双核 Cortex-M0+ 133 MHz（无 FPU）
 - 存储与 SDK：264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash；pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x
 - 文档版本：RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电机/执行器：PWM0–PWM7 或 PIO（精确脉冲/编码器）+ 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电机/执行器：PWM0–PWM7 或 PIO（精确脉冲/编码器）+ 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器
 - 表型/平台组：移植/测试（rp2040-rp2350 / rp2040）
 - 核验日期：2026-12-16
-- 本篇编号：R04-012-rp2040-porting-motor
+- 本篇
 
 ## 12 个核心要点
 
 1. **从 ESP32-S3 平台迁到 RP2040 平台｜迁移范围与版本基线**：目标为 RP2040（ESP32-S3 → RP2040），目标 SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；源平台 ESP32-S3，源 SDK ESP-IDF v5.5.x。本表围绕「MOSFET 栅极驱动与续流（迁移与回归）」给出 ADC/PWM/电源/电机/电池差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **从 ESP32-S3 平台迁到 RP2040 平台｜核心差异总览**：源 电机/执行器 控制器：MCPWM0/MCPWM1（互补、死区、刹车、捕获）或 LEDC + 外置 H 桥/步进驱动器（DRV8825/TMC2209）；目标：PWM0–PWM7 或 PIO（精确脉冲/编码器）+ 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
+2. **从 ESP32-S3 平台迁到 RP2040 平台｜核心差异总览**：源电机/执行器控制器：MCPWM0/MCPWM1（互补、死区、刹车、捕获）或 LEDC + 外置 H 桥/步进驱动器（DRV8825/TMC2209）；目标：PWM0–PWM7 或 PIO（精确脉冲/编码器）+ 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
 3. **从 ESP32-S3 平台迁到 RP2040 平台｜引脚/电平/量程/去耦查验**：源侧 GPIO15/GPIO16/GPIO17（舵机/步进脉冲）（3.3 V；GPIO 非 5 V 耐压）；目标侧 GPIO2/GPIO3（H 桥使能/方向或第二路 PWM）（3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V））。建立引脚对照表，查验启动/调试/复用/驱动能力与量程/上拉/续流/电平转换需求。
 4. **从 ESP32-S3 平台迁到 RP2040 平台｜控制器实例与寄存器改写**：源侧 MCPWM0_GENERATOR0_CFG0_REG；目标侧 PWM_CH0_TOP；电机 VM 与 Pico 3V3 务必分开供电并共地，VM 加 100–470uF 电解 + 100nF，感性负载加续流。初始化顺序按目标手册重排，时钟/复位/引脚复用/模拟模式先于外设设定。
-5. **从 ESP32-S3 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 mcpwm_dead_time_config()；目标侧 gpio_put()；编码器可用 PIO 或 GPIO 中断。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 ESP32-S3 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 mcpwm_dead_time_config；目标侧 gpio_put；编码器可用 PIO 或 GPIO 中断。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 ESP32-S3 平台迁到 RP2040 平台｜时钟/分频/采样时间/死区**：源侧 MCPWM0_DEAD_TIME_CFG0_REG 的参数按源时钟计算；目标侧按 PWM_EN 与目标时钟重算预分频、PWM 周期/占空比、ADC 采样时间或比较器阈值，并实测误差。
 7. **从 ESP32-S3 平台迁到 RP2040 平台｜中断/DMA/触发与错误处理**：源侧错误语义 H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱）；目标侧 H 桥发烫（无死区/续流或电机电流超限）；把中断向量/优先级、DMA 通道、FIFO/触发与错误恢复逻辑按目标 SDK 重写。
 8. **从 ESP32-S3 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 openocd -f board/esp32s3-builtin.cfg；目标侧 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -58,16 +56,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/量程/去耦 | ESP32-S3：GPIO15/GPIO16/GPIO17（舵机/步进脉冲） | RP2040：GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；R04-012 |
-| 控制器实例/寄存器配置 | ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG | RP2040：PWM_CH0_TOP | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；R04-012 |
-| API/驱动调用 | ESP32-S3：mcpwm_dead_time_config() | RP2040：gpio_put() | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；R04-012 |
-| 中断/DMA/错误处理 | ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱） | RP2040：H 桥发烫（无死区/续流或电机电流超限） | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；R04-012 |
-| 工具链/测试/验证 | ESP32-S3：openocd -f board/esp32s3-builtin.cfg | RP2040：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；R04-012 |
+| 引脚/电平/量程/去耦 | ESP32-S3：GPIO15/GPIO16/GPIO17（舵机/步进脉冲） | RP2040：GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；|
+| 控制器实例/寄存器配置 | ESP32-S3：MCPWM0_GENERATOR0_CFG0_REG | RP2040：PWM_CH0_TOP | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；|
+| API/驱动调用 | ESP32-S3：mcpwm_dead_time_config | RP2040：gpio_put | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；|
+| 中断/DMA/错误处理 | ESP32-S3：H 桥/MOSFET 发热（死区未设、续流不足或栅极驱动弱） | RP2040：H 桥发烫（无死区/续流或电机电流超限） | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；|
+| 工具链/测试/验证 | ESP32-S3：openocd -f board/esp32s3-builtin.cfg | RP2040：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg | 按「MOSFET 栅极驱动与续流（迁移与回归）」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R04-012
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: MOSFET 栅极驱动与续流（迁移与回归） | 适用: ESP32-S3 → RP2040 | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
@@ -84,84 +82,84 @@ void r04_motor_drive(uint16_t level) {
 
 ## 使用与核验建议
 
-处理 RP2040（ESP32-S3 → RP2040）的「MOSFET 栅极驱动与续流（迁移与回归）」时，把 ADC_RESULT 作为入口、GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 作为交叉排查项，按对照表与代码片段做最小测试。 宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-012-rp2040-porting-motor）。
+处理 RP2040（ESP32-S3 → RP2040）的「MOSFET 栅极驱动与续流（迁移与回归）」时，把 ADC_RESULT 作为入口、GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 作为交叉排查项，按对照表与代码片段做最小测试。宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- H 桥发烫（无死区/续流或电机电流超限）（本篇 R04-012-rp2040-porting-motor 观察项）。
-- Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落）（本篇 R04-012-rp2040-porting-motor 观察项）。
-- 编码器丢步（无上拉/抖动/PIO 状态机设置错）（本篇 R04-012-rp2040-porting-motor 观察项）。
-- 电气边界：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V），焦点 ADC_RESULT 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。（本篇 R04-012-rp2040-porting-motor）
-- 版本边界：R04-012-rp2040-porting-motor 以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- H 桥发烫（无死区/续流或电机电流超限）（本篇观察项）。
+- Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落）（本篇观察项）。
+- 编码器丢步（无上拉/抖动/PIO 状态机设置错）（本篇观察项）。
+- 电气边界：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V），焦点 ADC_RESULT 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。（本篇）
+- 版本边界：以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 ESP32-S3 平台迁到 RP2040 平台（5 步）
 
-- 步骤 1（引脚与电气）：复核 ESP32-S3 与 RP2040 的 电机/执行器 引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 ADC_RESULT 的目标引脚（R04-012-rp2040-porting-motor）。
-- 步骤 2（控制器与寄存器）：把源侧 MCPWM0_GENERATOR0_CFG0_REG 改写为目标侧 PWM_CH0_TOP，重排时钟/复位/引脚复用/模拟模式初始化并回读查明（R04-012-rp2040-porting-motor）。
-- 步骤 3（API/中断/DMA/错误）：把源侧 mcpwm_dead_time_config() 改写为目标侧 gpio_put()，按目标平台重写中断/DMA/触发与 H 桥发烫（无死区/续流或电机电流超限） 的错误恢复（R04-012-rp2040-porting-motor）。
-- 步骤 4（工具链与实测）：按 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载复验波形、电压与保护阈值（R04-012-rp2040-porting-motor）。
-- 步骤 5（回归验收）：依次复验电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测数据与遗留差异（R04-012-rp2040-porting-motor）。
+- 步骤 1（引脚与电气）：复核 ESP32-S3 与 RP2040 的电机/执行器引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 ADC_RESULT 的目标引脚。
+- 步骤 2（控制器与寄存器）：把源侧 MCPWM0_GENERATOR0_CFG0_REG 改写为目标侧 PWM_CH0_TOP，重排时钟/复位/引脚复用/模拟模式初始化并回读查明。
+- 步骤 3（API/中断/DMA/错误）：把源侧 mcpwm_dead_time_config 改写为目标侧 gpio_put，按目标平台重写中断/DMA/触发与 H 桥发烫（无死区/续流或电机电流超限） 的错误恢复。
+- 步骤 4（工具链与实测）：按 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载复验波形、电压与保护阈值。
+- 步骤 5（回归验收）：依次复验电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测数据与遗留差异。
 
-## R04 模拟/功率实作任务单（R04-012）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32-S3 → RP2040）：围绕「MOSFET 栅极驱动与续流（迁移与回归）」在 ADC_RESULT 上搭建最小测试，记录 `picotool reboot -u` 的输出，并复核 `PWM_CH0_TOP` 的读回值。
-- 任务 B：以 GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 作交叉查验，对照 `PWM_EN` 与 `GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2）` 查验波形、电平与状态标志，记录 R04-012 实测数据。
+- 任务 B：以 GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 作交叉查验，对照 `PWM_EN` 与 `GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「H 桥发烫（无死区/续流或电机电流超限）」边界场景，按本页定位步骤排查并用 `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32-S3 → RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-012｜本页 R04-012-rp2040-porting-motor｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 → RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-012 复核命令单 | RP2040 | ESP32-S3 → RP2040
+#  复核命令单 | RP2040 | ESP32-S3 → RP2040
 # 主题: MOSFET 栅极驱动与续流（迁移与回归） | 域: 电机/执行器 | 焦点: ADC_RESULT
 cmake -B build -DPICO_BOARD=pico
 picotool info -a build/firmware.uf2
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
-echo 'verify R04-012 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2）；GPIO6/GPIO7（步进脉冲/方向或舵机） | ADC_RESULT / GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 复用与电平/量程核对 | R04-012-P907 |
-| 寄存器与标志 | PWM_CH0_TOP / PIO0_CTRL | 示例配置值 0x50；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R04-012-R078 |
-| 时序/功率参数（示例） | PWM 示例 100 Hz；占空比 53%；采样周期 30 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-012-T053 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3000 mV；Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 断电检查接线与极性后重试并记录波形 | R04-012-E005 |
-| 复核命令与证据 | `picotool info -a build/blink.uf2` | ESP32-S3 → RP2040；保留日志/波形/寄存器读回 | R04-012-C972 |
+| 本页引脚组合 | GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2）；GPIO6/GPIO7（步进脉冲/方向或舵机） | ADC_RESULT / GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 复用与电平/量程核对 | |
+| 寄存器与标志 | PWM_CH0_TOP / PIO0_CTRL | 示例配置值 0x50；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 100 Hz；占空比 53%；采样周期 30 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3000 mV；Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `picotool info -a build/blink.uf2` | ESP32-S3 → RP2040；保留日志/波形/寄存器读回 | |
 
 - 本篇比对顺序：GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） → PWM_CH0_TOP → Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） → `picotool info -a build/blink.uf2`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-012-rp2040-motor-5585；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-012-rp2040-porting-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 ADC_RESULT。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 ADC_RESULT。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | GPIO6/GPIO7（步进脉冲/方向或舵机） | PWM_CH0_CSR | pwm_set_wrap() | Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | R04-012-rp2040-porting-motor-S1-7311 |
-| 快照 2（电机/执行器） | GPIO14/GPIO15（编码器 A/B 或限位输入） | PWM_CH0_CC | pwm_set_chan_level() | 编码器丢步（无上拉/抖动/PIO 状态机配置错） | R04-012-rp2040-porting-motor-S2-9383 |
-| 快照 3（电机/执行器） | GPIO26/GPIO27（ADC0/ADC1 电流采样） | PWM_CH0_TOP | pwm_set_enabled() | PWM slice A/B 共享频率导致双路频率不能独立设置 | R04-012-rp2040-porting-motor-S3-3439 |
-| 快照 4（电机/执行器） | GPIO16–GPIO21（PIO/普通 GPIO 控制） | PWM_EN | gpio_init() | GPIO 与默认 I2C/UART/SPI 引脚冲突 | R04-012-rp2040-porting-motor-S4-0172 |
-| 快照 5（电机/执行器） | GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） | PIO0_CTRL | gpio_set_dir() | 电机不转（H 桥使能/方向脚错或占空比为 0） | R04-012-rp2040-porting-motor-S5-1858 |
-| 快照 6（电机/执行器） | GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） | PIO0_SM0_INSTR | gpio_put() | H 桥发烫（无死区/续流或电机电流超限） | R04-012-rp2040-porting-motor-S6-1785 |
-| 快照 7（电机/执行器） | GPIO6/GPIO7（步进脉冲/方向或舵机） | ADC_RESULT | pio_sm_put_blocking() | Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | R04-012-rp2040-porting-motor-S7-2293 |
-| 快照 8（电机/执行器） | GPIO14/GPIO15（编码器 A/B 或限位输入） | PWM_CH0_CSR | adc_read() | 编码器丢步（无上拉/抖动/PIO 状态机配置错） | R04-012-rp2040-porting-motor-S8-5183 |
-| 快照 9（电机/执行器） | GPIO26/GPIO27（ADC0/ADC1 电流采样） | PWM_CH0_CC | pwm_set_wrap() | PWM slice A/B 共享频率导致双路频率不能独立设置 | R04-012-rp2040-porting-motor-S9-7707 |
-| 快照 10（电机/执行器） | GPIO16–GPIO21（PIO/普通 GPIO 控制） | PWM_CH0_TOP | pwm_set_chan_level() | GPIO 与默认 I2C/UART/SPI 引脚冲突 | R04-012-rp2040-porting-motor-S10-6584 |
+| 快照 1（电机/执行器） | GPIO6/GPIO7（步进脉冲/方向或舵机） | PWM_CH0_CSR | pwm_set_wrap | Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | |
+| 快照 2（电机/执行器） | GPIO14/GPIO15（编码器 A/B 或限位输入） | PWM_CH0_CC | pwm_set_chan_level | 编码器丢步（无上拉/抖动/PIO 状态机配置错） | |
+| 快照 3（电机/执行器） | GPIO26/GPIO27（ADC0/ADC1 电流采样） | PWM_CH0_TOP | pwm_set_enabled | PWM slice A/B 共享频率导致双路频率不能独立设置 | |
+| 快照 4（电机/执行器） | GPIO16–GPIO21（PIO/普通 GPIO 控制） | PWM_EN | gpio_init | GPIO 与默认 I2C/UART/SPI 引脚冲突 | |
+| 快照 5（电机/执行器） | GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） | PIO0_CTRL | gpio_set_dir | 电机不转（H 桥使能/方向脚错或占空比为 0） | |
+| 快照 6（电机/执行器） | GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） | PIO0_SM0_INSTR | gpio_put | H 桥发烫（无死区/续流或电机电流超限） | |
+| 快照 7（电机/执行器） | GPIO6/GPIO7（步进脉冲/方向或舵机） | ADC_RESULT | pio_sm_put_blocking | Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | |
+| 快照 8（电机/执行器） | GPIO14/GPIO15（编码器 A/B 或限位输入） | PWM_CH0_CSR | adc_read | 编码器丢步（无上拉/抖动/PIO 状态机配置错） | |
+| 快照 9（电机/执行器） | GPIO26/GPIO27（ADC0/ADC1 电流采样） | PWM_CH0_CC | pwm_set_wrap | PWM slice A/B 共享频率导致双路频率不能独立设置 | |
+| 快照 10（电机/执行器） | GPIO16–GPIO21（PIO/普通 GPIO 控制） | PWM_CH0_TOP | pwm_set_chan_level | GPIO 与默认 I2C/UART/SPI 引脚冲突 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 6735Hz DUTY 72% I 2779mA 0x7F` | 电机 PWM/占空比/电流记录模板 | R04-012-V886 |
-| V2 | `PWM 2817Hz DUTY 54% I 2246mA 0x05` | 电机 PWM/占空比/电流记录模板 | R04-012-V638 |
-| V3 | `PWM 11379Hz DUTY 11% I 764mA 0xB7` | 电机 PWM/占空比/电流记录模板 | R04-012-V027 |
-| V4 | `PWM 6146Hz DUTY 29% I 2954mA 0x12` | 电机 PWM/占空比/电流记录模板 | R04-012-V031 |
-| V5 | `PWM 19364Hz DUTY 69% I 323mA 0x0C` | 电机 PWM/占空比/电流记录模板 | R04-012-V029 |
-| V6 | `PWM 6354Hz DUTY 8% I 2045mA 0x7A` | 电机 PWM/占空比/电流记录模板 | R04-012-V955 |
-| V7 | `PWM 12323Hz DUTY 40% I 474mA 0x4B` | 电机 PWM/占空比/电流记录模板 | R04-012-V645 |
-| V8 | `PWM 12745Hz DUTY 69% I 1676mA 0x02` | 电机 PWM/占空比/电流记录模板 | R04-012-V664 |
-| V9 | `PWM 1374Hz DUTY 91% I 1725mA 0xC3` | 电机 PWM/占空比/电流记录模板 | R04-012-V379 |
-| V10 | `PWM 10876Hz DUTY 90% I 1117mA 0x00` | 电机 PWM/占空比/电流记录模板 | R04-012-V137 |
+| V1 | `PWM 6735Hz DUTY 72% I 2779mA 0x7F` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 2817Hz DUTY 54% I 2246mA 0x05` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 11379Hz DUTY 11% I 764mA 0xB7` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 6146Hz DUTY 29% I 2954mA 0x12` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 19364Hz DUTY 69% I 323mA 0x0C` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 6354Hz DUTY 8% I 2045mA 0x7A` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 12323Hz DUTY 40% I 474mA 0x4B` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 12745Hz DUTY 69% I 1676mA 0x02` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 1374Hz DUTY 91% I 1725mA 0xC3` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 10876Hz DUTY 90% I 1117mA 0x00` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -170,7 +168,7 @@ echo 'verify R04-012 done'
 - pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）
 - Raspberry Pi RP2040 Errata（2026-12 核验）
 
-- 口径说明（R04-012-rp2040-porting-motor）：适用 ESP32-S3 → RP2040，主题「MOSFET 栅极驱动与续流（迁移与回归）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S3 → RP2040，主题「MOSFET 栅极驱动与续流（迁移与回归）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -179,5 +177,9 @@ echo 'verify R04-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-001（同系列同表型）](./r04-rp2040-porting-001.md)
-- [上一轮同类速查表 R03](./r03-rp2040-porting-012.md)
+- [相关速查表：（同系列同表型）](./r04-rp2040-porting-001.md)
+- [上一轮同类速查表](./r03-rp2040-porting-012.md)
+
+---
+
+**上一篇**：[RP2040 移植/验证速查表：从 STM32F4 迁到 RP2040——舵机供电与 PWM（迁](./r04-rp2040-porting-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 API 对照速查表：模拟电源](./r04-rp2040-rp2350-cross-api-001.md)

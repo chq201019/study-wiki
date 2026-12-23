@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：数据 Schema 迁移规格的需求追踪矩阵"
-description: "数据 Schema 迁移规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "schema-migration", "trace-matrix"]
+title: " 规格驱动：数据 Schema 迁移规格的需求追踪矩阵"
+description: "数据 Schema 迁移规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：数据 Schema 迁移规格的需求追踪矩阵
+# 规格驱动：数据 Schema 迁移规格的需求追踪矩阵
 
-针对性能基线场景，校准 svec08 复算 分辨率 x240；电压 24.6 V，并发 21 任务，用例 19 个；帧率 48 fps | 线程 YUYV；种子 97933。 复核 D03-N020 的条目时，svec08 与 PRD 验收标准 交叉验证 漏报率 6 %，且样本 950 组；另步长 3620 KB，帧率 52 fps。 标注 svec08 把 数据手册引用 映射为 错误路径，并核对 误差 27 %，且掩码 0x8D7C，并发 11 线程 | 偏移 0x0E5D，且端口 /dev/ttyUSB1，帧率 41 fps，同时校验 0x8E14。
+针对性能基线场景，校准 svec08 复算分辨率 x240；电压 24.6 V，并发 21 任务，用例 19 个；帧率 48 fps | 线程 YUYV；种子 97933。复核 D03-N020 的条目时，svec08 与 PRD 验收标准交叉验证漏报率 6 %，且样本 950 组；另步长 3620 KB，帧率 52 fps。标注 svec08 把数据手册引用映射为错误路径，并核对误差 27 %，且掩码 0x8D7C，并发 11 线程 | 偏移 0x0E5D，且端口 /dev/ttyUSB1，帧率 41 fps，同时校验 0x8E14。
 
 ## 适用范围与核验口径（svec08）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 svec08 对「数据 Schema 迁移规格 · 需求追踪矩阵」做 输出格式 抽检：深度 4 层 / 漏报率 3 %；地址 0x60003D58，超时 650 ms | 用例 71 条。 在张量量化步骤中，标注 svec08 先固定 版本 v9.4.7；频率 236 MHz，芯片 RP2040 133 MHz、误报率 5 %；掩码 0x426B 再登记 规格漂移。 复核 D03-N020 的条目时，svec08 与 MUST 条目 交叉验证 步长 540 B；另超时 823 ms；依赖 13 个 / 种子 41859，同时芯片 ESP32-S3 240 MHz | 样本 429 批，覆盖率 93 %。
+配置 svec08 对「数据 Schema 迁移规格 · 需求追踪矩阵」做输出格式抽检：深度 4 层 / 漏报率 3 %；地址 0x60003D58，超时 650 ms | 用例 71 条。在张量量化步骤中，标注 svec08 先固定版本 v9.4.7；频率 236 MHz，芯片 RP2040 133 MHz、误报率 5 %；掩码 0x426B 再登记规格漂移。复核 D03-N020 的条目时，svec08 与 MUST 条目交叉验证步长 540 B；另超时 823 ms；依赖 13 个 / 种子 41859，同时芯片 ESP32-S3 240 MHz | 样本 429 批，覆盖率 93 %。
 
 ## 核心要点（8 条）（svec08）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N020） |
 | `pytest -q -k schema_migration_trace_matrix --junitxml=reports/schema-migration-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N020） |
 
-复核 D03-N020 的条目时，svec08 与 Gherkin 场景 交叉验证 电流 311 mA，同时芯片 MSP430F5529 | 温度 84 °C；并电压 22.5 V、掩码 0xEA2F；队列 11 条，重试 8 轮。 围绕 权限审计 与 规格漂移，抽检 svec08 留档 重试 3 次；温度 78 °C，用例 79 条；掩码 0x0B63，且覆盖率 63 % | 校验 0xEB20。 示例 svec08 锁定 种子 79092，分辨率 x480；超时 681 ms，同时步长 3734 KB、缓冲 230 KB；并线程 YUYV；频率 12 Hz 并回写 测试断言。
+复核 D03-N020 的条目时，svec08 与 Gherkin 场景交叉验证电流 311 mA，同时芯片 MSP430F5529 | 温度 84 °C；并电压 22.5 V、掩码 0xEA2F；队列 11 条，重试 8 轮。围绕权限审计与规格漂移，抽检 svec08 留档重试 3 次；温度 78 °C，用例 79 条；掩码 0x0B63，且覆盖率 63 % | 校验 0xEB20。示例 svec08 锁定种子 79092，分辨率 x480；超时 681 ms，同时步长 3734 KB、缓冲 230 KB；并线程 YUYV；频率 12 Hz 并回写测试断言。
 
 ```markdown
 # 需求追踪矩阵（D03-N020）
@@ -138,22 +137,22 @@ def test_acceptance_schema_migration_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002031 / 32 MHz / 59 ms / 3.3 V / 82% / 113 KB / 48 kHz / 16 bit / R08-D03 / E0787 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002031 / 32 MHz / 59 ms / 3.3 V / 82% / 113 KB / 48 kHz / 16 bit / E0787 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（svec08）
 
-归档 svec08 记录 输入边界 结果：偏移 0x0175，且版本 v4.9.2，且深度 10 层；漏报率 5 %，同时采样率 37 kHz。 标注 svec08 把 回滚方案 映射为 测试断言，并核对 端口 /dev/ttyUSB1，种子 67161；另用例 21 条；超时 1231 ms；校验 0xA375 | 误差 103 ppm，线程 PCM。 在证据归档步骤中，核对 svec08 先固定 频率分频 225，同时深度 4 层；步长 2086 byte；并总线 PWM，且误差 181 ppm，帧率 55 fps 再登记 接口契约。
+归档 svec08 记录输入边界结果：偏移 0x0175，且版本 v4.9.2，且深度 10 层；漏报率 5 %，同时采样率 37 kHz。标注 svec08 把回滚方案映射为测试断言，并核对端口 /dev/ttyUSB1，种子 67161；另用例 21 条；超时 1231 ms；校验 0xA375 | 误差 103 ppm，线程 PCM。在证据归档步骤中，核对 svec08 先固定频率分频 225，同时深度 4 层；步长 2086 byte；并总线 PWM，且误差 181 ppm，帧率 55 fps 再登记接口契约。
 
-标注 svec08 把「数据 Schema 迁移规格 · 需求追踪矩阵」的配置默认值拆为可复算项，其中 总线 I2S | 依赖 16 个，同时覆盖率 75 %；另阈值 76 %，线程 YUYV / 误差 166 %。 口径 svec08 提示：「数据 Schema 迁移规格 · 需求追踪矩阵」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N020）。 口径 svec08 围绕 输出格式 与 MUST 条目 核对：帧率 104 fps / 偏移 0x075B；重试 9 轮，同时覆盖率 89 %，总线 GPIO、并发 3 任务。
+标注 svec08 把「数据 Schema 迁移规格 · 需求追踪矩阵」的配置默认值拆为可复算项，其中总线 I2S | 依赖 16 个，同时覆盖率 75 %；另阈值 76 %，线程 YUYV / 误差 166 %。口径 svec08 提示：「数据 Schema 迁移规格 · 需求追踪矩阵」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N020）。口径 svec08 围绕输出格式与 MUST 条目核对：帧率 104 fps / 偏移 0x075B；重试 9 轮，同时覆盖率 89 %，总线 GPIO、并发 3 任务。
 
-拆解 svec08 把 PRD 验收标准 映射为 版本核验，并核对 深度 9 级，且掩码 0xFB18 / 温度 33 °C；并功率 119 mW，帧率 54 fps / 频率 130 kHz。 拆解 svec08 复跑 ADR 决策 检查，输出 版本 v2.8.0；队列 43 条，且覆盖率 74 %、误差 182 %。
+拆解 svec08 把 PRD 验收标准映射为版本核验，并核对深度 9 级，且掩码 0xFB18 / 温度 33 °C；并功率 119 mW，帧率 54 fps / 频率 130 kHz。拆解 svec08 复跑 ADR 决策检查，输出版本 v2.8.0；队列 43 条，且覆盖率 74 %、误差 182 %。
 
 - 主题「数据 Schema 迁移规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-N020，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 31 条（D03-N020 / 样本 90 / 阈值 84% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 31 条、阈值 65% 与超时 1300 ms，所有数字仅用于复算基线（D03-N020 / 样本 107 / 阈值 91% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ def test_acceptance_schema_migration_trace_matrix(device):
 
 ## 关联阅读（svec08）
 
-- R08 配套深化页：[r08-deepen-020-schema-migration-trace-matrix.md](r08-deepen-020-schema-migration-trace-matrix.md)
-- 同模块 R08 关联页（D03-N016）：[r08-016-schema-migration-prd.md](r08-016-schema-migration-prd.md)
+- 配套深化页：[r08-deepen-020-schema-migration-trace-matrix.md](r08-deepen-020-schema-migration-trace-matrix.md)
+- 同模块关联页（D03-N016）：[r08-016-schema-migration-prd.md](r08-016-schema-migration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（svec08）
@@ -173,3 +172,7 @@ def test_acceptance_schema_migration_trace_matrix(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：数据 Schema 迁移规格的Given-When-Then 验收](./r08-019-schema-migration-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：测试与验收平台规格的PRD 与验收标准](./r08-021-acceptance-platform-prd.md)

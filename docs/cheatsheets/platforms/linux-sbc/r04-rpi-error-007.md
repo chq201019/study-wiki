@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）（Raspberry Pi 4B · R04-007）"
-description: "树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）（Raspberry Pi 4B）"
+description: "树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "rpi"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）（Raspberry Pi 4B · R04-007）
+# 树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）（Raspberry Pi 4B）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-007 ｜ **本页**：R04-007-rpi-error-adc
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,22 +35,22 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 ADC/模拟采样：树莓派 40-pin 排针无原生 ADC 引脚（除板载电源监测/SoC 内部温度）；需外接 MCP3008/ADS1115 等 ADC 模块（SPI/I2C）
 - 表型/平台组：错误码（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本表编号：R04-007-rpi-error-adc
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 4B）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本篇聚焦「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」（ADC/模拟采样）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-007-rpi-error-adc。
+1. **主题定位与适用范围｜外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 4B）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本篇聚焦「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」（ADC/模拟采样）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜错误域与排查总览**：树莓派 3/4/5/Zero（Raspberry Pi 4B）在 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 下排查「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」时，先区分硬件接线/电平、设置寄存器、时钟/分频、中断/DMA 与软件算法五类；树莓派 40-pin 排针无原生 ADC 引脚（除板载电源监测/SoC 内部温度）；入口错误：3V3 排针带载过大导致欠压告警。
 3. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜典型错误与触发条件**：3V3 排针带载过大导致欠压告警；板载温度高导致降频影响采样定时。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
-4. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜状态与寄存器定位**：记录与复现时保留 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与 板载温度高导致降频影响采样定时 的状态/错误标志；/boot/firmware/config.txt、PGA/采样率设定（ADS1115 设定寄存器，用户态库） 需回读；i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址）。
+4. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜状态与寄存器定位**：记录与复现时保留输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与板载温度高导致降频影响采样定时的状态/错误标志；/boot/firmware/config.txt、PGA/采样率设定（ADS1115 设定寄存器，用户态库） 需回读；i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址）。
 5. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜电气与接线排查**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；低采样率用用户态库即可，高速采样注意 Linux 调度抖动。先断电查短路/断路/上拉/续流/共地，再上电量测 ADC 输入、PWM 输出、电源轨与电机端波形。
-6. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜时钟/分频/采样时间比对**：/sys/bus/iio/devices/iio:deviceN/in_voltageN_raw 与 获取 IIO：cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw 相应的时钟源/分频/量程按数据手册重算；i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） 常由时钟误差、预分频或晶振负载电容引起。
+6. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜时钟/分频/采样时间比对**：/sys/bus/iio/devices/iio:deviceN/in_voltageN_raw 与获取 IIO：cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw 相应的时钟源/分频/量程按数据手册重算；i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） 常由时钟误差、预分频或晶振负载电容引起。
 7. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜中断/DMA/标志清除边界**：SPI 无响应（SPI 未启用/CE 片选/时钟或模式错）；比对中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 PWM/定时输出：PCA9685 无输出（I2C 地址/供电/使能位/频率设定错）；电源/低功耗：PMIC/regulator 设定冲突（设备树节点错误）；电机/执行器：电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）；电池/充电管理：充电模块发热/不充电（适配器功率不足/电池过放/保护板触发）；勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜定位命令与日志**：gpioinfo；gpioget -c gpiochip0 17；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜修复步骤（按顺序）**：先校验供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 3V3 排针带载过大导致欠压告警 是否仍存在、gpiomon -c gpiochip0 17 参数是否变化，并对比修改前后寄存器/波形。
-12. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；根据 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档 与 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 3V3 排针带载过大导致欠压告警是否仍存在、gpiomon -c gpiochip0 17 参数是否变化，并对比修改前后寄存器/波形。
+12. **外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；根据 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档与 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
@@ -61,13 +59,13 @@ sources:
 | 3V3 排针带载过大导致欠压告警 | 通道/参考配置不匹配（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查 /boot/firmware/config.txt 与日志；gpioinfo | 先查接线与电平；GND（Pin6/9/14/20/25/30/34/39，与外部模拟电路共地） |
 | 板载温度高导致降频影响采样定时 | 供电/去耦/地回流问题（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查 PGA/采样率配置（ADS1115 配置寄存器，用户态库） 与日志；gpioget -c gpiochip0 17 | 回读状态寄存器；板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） |
 | i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） | 时钟/预分频/采样时间误差（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查 /sys/bus/iio/devices/iio:deviceN/in_voltageN_raw 与日志；gpioset -c gpiochip0 17=1 | 重算时钟/分频；40-pin 排针：GPIO/SPI/I2C（3.3V 逻辑，无 ADC 功能） |
-| SPI 无响应（SPI 未启用/CE 片选/时钟或模式错） | 标志未清/FIFO 溢出（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查 外接 MCP3008：spidev / SPI0 通道 与日志；gpiomon -c gpiochip0 17 | 清标志后重测；外接 MCP3008（SPI0：SCLK/MOSI/MISO/CE0/CE1，3.3V 供电） |
-| ADC 读数偏差（参考电压/分压电阻/ADS1115 PGA 量程错） | 引脚复用/驱动配置错（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查 外接 ADS1115：I2C1 地址 0x48–0x4B 与日志；gpionotify -c gpiochip0 17 | 对照勘误与手册；外接 ADS1115（I2C1：GPIO2 SDA/GPIO3 SCL，3.3V 供电） |
+| SPI 无响应（SPI 未启用/CE 片选/时钟或模式错） | 标志未清/FIFO 溢出（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查外接 MCP3008：spidev / SPI0 通道与日志；gpiomon -c gpiochip0 17 | 清标志后重测；外接 MCP3008（SPI0：SCLK/MOSI/MISO/CE0/CE1，3.3V 供电） |
+| ADC 读数偏差（参考电压/分压电阻/ADS1115 PGA 量程错） | 引脚复用/驱动配置错（外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）） | 查外接 ADS1115：I2C1 地址 0x48–0x4B 与日志；gpionotify -c gpiochip0 17 | 对照勘误与手册；外接 ADS1115（I2C1：GPIO2 SDA/GPIO3 SCL，3.3V 供电） |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-007 · 树莓派 3/4/5/Zero · ADC/IIO | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · ADC/IIO | 核验日期 2026-12-16
 # 主题: 外部 ADC 扩展：采样时间与输入阻抗（定位与恢复） | 适用: Raspberry Pi 4B
 ls /sys/bus/iio/devices/
 cat /sys/bus/iio/devices/iio:device0/name
@@ -81,80 +79,80 @@ dmesg | grep -i -E 'iio|adc|saradc|gpadc' | tail -5
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Raspberry Pi 4B 的「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」复核清单复核 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与 板载温度高导致降频影响采样定时，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-007-rpi-error-adc）。
+阅读本篇后可直接按 Raspberry Pi 4B 的「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」复核清单复核输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与板载温度高导致降频影响采样定时，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 3V3 排针带载过大导致欠压告警（本页 R04-007-rpi-error-adc 观察项）。
-- 板载温度高导致降频影响采样定时（本篇 R04-007-rpi-error-adc 观察项）。
-- i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址）（本篇 R04-007-rpi-error-adc 观察项）。
-- 设定边界：输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与 板载温度高导致降频影响采样定时 不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 对照复位值与保留位。（本篇 R04-007-rpi-error-adc）
-- 版本边界：R04-007-rpi-error-adc 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 3V3 排针带载过大导致欠压告警（本页观察项）。
+- 板载温度高导致降频影响采样定时（本篇观察项）。
+- i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址）（本篇观察项）。
+- 设定边界：输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与板载温度高导致降频影响采样定时不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 对照复位值与保留位。（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-007-rpi-error-adc 迁移前先复核「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与 板载温度高导致降频影响采样定时），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先复核「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 与板载温度高导致降频影响采样定时），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-007）
+## 模拟/功率实作任务单
 
-- 任务 A（Raspberry Pi 4B）：围绕「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」在 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 上搭建最小复验，记录 `gpiodetect` 的输出，并查验 `PGA/采样率设定（ADS1115 设定寄存器，用户态库）` 的读回值。
-- 任务 B：以 板载温度高导致降频影响采样定时 作交叉查验，对照 `/sys/bus/iio/devices/iio:deviceN/in_voltageN_raw` 与 `3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流）` 查验波形、电平与状态标志，记录 R04-007 实测数据。
+- 任务 A（Raspberry Pi 4B）：围绕「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」在输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） 上搭建最小复验，记录 `gpiodetect` 的输出，并查验 `PGA/采样率设定（ADS1115 设定寄存器，用户态库）` 的读回值。
+- 任务 B：以板载温度高导致降频影响采样定时作交叉查验，对照 `/sys/bus/iio/devices/iio:deviceN/in_voltageN_raw` 与 `3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「3V3 排针带载过大导致欠压告警」边界场景，按本页定位步骤排查并用 `gpioget -c gpiochip0 17` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-007｜本篇 R04-007-rpi-error-adc｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-007 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
 # 主题: 外部 ADC 扩展：采样时间与输入阻抗（定位与恢复） | 域: ADC/模拟采样 | 焦点: 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入）
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
 raspi-gpio get 18（旧 Pi）
-echo 'verify R04-007 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流）；板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） | 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） / 板载温度高导致降频影响采样定时 复用与电平/量程核对 | R04-007-P813 |
-| 寄存器与标志 | 外接 MCP3008：spidev / SPI0 通道 / 设备树 overlay（dtoverlay=spi0-1cs / i2c_arm） | 示例配置值 0x5B；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R04-007-R921 |
-| 时序/功率参数（示例） | PWM 示例 1000 Hz；占空比 69%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-007-T023 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2551 mV；板载温度高导致降频影响采样定时 | 断电检查接线与极性后重试并记录波形 | R04-007-E139 |
-| 复核命令与证据 | `dtc -I fs -O dts /proc/device-tree > board.dts` | Raspberry Pi 4B；保留日志/波形/寄存器读回 | R04-007-C081 |
+| 本页引脚组合 | 3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流）；板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） | 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） / 板载温度高导致降频影响采样定时复用与电平/量程核对 | |
+| 寄存器与标志 | 外接 MCP3008：spidev / SPI0 通道 / 设备树 overlay（dtoverlay=spi0-1cs / i2c_arm） | 示例配置值 0x5B；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1000 Hz；占空比 69%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2551 mV；板载温度高导致降频影响采样定时 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `dtc -I fs -O dts /proc/device-tree > board.dts` | Raspberry Pi 4B；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流） → 外接 MCP3008：spidev / SPI0 通道 → 板载温度高导致降频影响采样定时 → `dtc -I fs -O dts /proc/device-tree > board.dts`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-007-rpi-adc-7715；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-007-rpi-error-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入）。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | 板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） | 外接 MCP3008：spidev / SPI0 通道 | spidev_test/loopback 或 Python spidev 读 MCP3008 | 板载温度高导致降频影响采样定时 | R04-007-rpi-error-adc-S1-8378 |
-| 快照 2（ADC/模拟采样） | 40-pin 排针：GPIO/SPI/I2C（3.3V 逻辑，无 ADC 功能） | 外接 ADS1115：I2C1 地址 0x48–0x4B | 读取 IIO：cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw | i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） | R04-007-rpi-error-adc-S2-3633 |
-| 快照 3（ADC/模拟采样） | 外接 MCP3008（SPI0：SCLK/MOSI/MISO/CE0/CE1，3.3V 供电） | 设备树 overlay（dtoverlay=spi0-1cs / i2c_arm） | 校准：用万用表对比采样值与参考电压/分压比 | SPI 无响应（SPI 未启用/CE 片选/时钟或模式错） | R04-007-rpi-error-adc-S3-0174 |
-| 快照 4（ADC/模拟采样） | 外接 ADS1115（I2C1：GPIO2 SDA/GPIO3 SCL，3.3V 供电） | /boot/firmware/config.txt | 启用 I2C/SPI：raspi-config 或 config.txt dtparam=i2c_arm=on/spi=on | ADC 读数偏差（参考电压/分压电阻/ADS1115 PGA 量程错） | R04-007-rpi-error-adc-S4-8936 |
-| 快照 5（ADC/模拟采样） | 3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流） | PGA/采样率配置（ADS1115 配置寄存器，用户态库） | i2cdetect -y 1 查找 ADS1115 地址 | 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） | R04-007-rpi-error-adc-S5-1177 |
-| 快照 6（ADC/模拟采样） | GND（Pin6/9/14/20/25/30/34/39，与外部模拟电路共地） | /sys/bus/iio/devices/iio:deviceN/in_voltageN_raw | i2cget/i2cset 读写或 Python adafruit_ads1x15 库 | 3V3 排针带载过大导致欠压告警 | R04-007-rpi-error-adc-S6-3900 |
-| 快照 7（ADC/模拟采样） | 板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） | 外接 MCP3008：spidev / SPI0 通道 | spidev_test/loopback 或 Python spidev 读 MCP3008 | 板载温度高导致降频影响采样定时 | R04-007-rpi-error-adc-S7-0928 |
-| 快照 8（ADC/模拟采样） | 40-pin 排针：GPIO/SPI/I2C（3.3V 逻辑，无 ADC 功能） | 外接 ADS1115：I2C1 地址 0x48–0x4B | 读取 IIO：cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw | i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） | R04-007-rpi-error-adc-S8-6085 |
-| 快照 9（ADC/模拟采样） | 外接 MCP3008（SPI0：SCLK/MOSI/MISO/CE0/CE1，3.3V 供电） | 设备树 overlay（dtoverlay=spi0-1cs / i2c_arm） | 校准：用万用表对比采样值与参考电压/分压比 | SPI 无响应（SPI 未启用/CE 片选/时钟或模式错） | R04-007-rpi-error-adc-S9-1297 |
-| 快照 10（ADC/模拟采样） | 外接 ADS1115（I2C1：GPIO2 SDA/GPIO3 SCL，3.3V 供电） | /boot/firmware/config.txt | 启用 I2C/SPI：raspi-config 或 config.txt dtparam=i2c_arm=on/spi=on | ADC 读数偏差（参考电压/分压电阻/ADS1115 PGA 量程错） | R04-007-rpi-error-adc-S10-5065 |
+| 快照 1（ADC/模拟采样） | 板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） | 外接 MCP3008：spidev / SPI0 通道 | spidev_test/loopback 或 Python spidev 读 MCP3008 | 板载温度高导致降频影响采样定时 | |
+| 快照 2（ADC/模拟采样） | 40-pin 排针：GPIO/SPI/I2C（3.3V 逻辑，无 ADC 功能） | 外接 ADS1115：I2C1 地址 0x48–0x4B | 读取 IIO：cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw | i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） | |
+| 快照 3（ADC/模拟采样） | 外接 MCP3008（SPI0：SCLK/MOSI/MISO/CE0/CE1，3.3V 供电） | 设备树 overlay（dtoverlay=spi0-1cs / i2c_arm） | 校准：用万用表对比采样值与参考电压/分压比 | SPI 无响应（SPI 未启用/CE 片选/时钟或模式错） | |
+| 快照 4（ADC/模拟采样） | 外接 ADS1115（I2C1：GPIO2 SDA/GPIO3 SCL，3.3V 供电） | /boot/firmware/config.txt | 启用 I2C/SPI：raspi-config 或 config.txt dtparam=i2c_arm=on/spi=on | ADC 读数偏差（参考电压/分压电阻/ADS1115 PGA 量程错） | |
+| 快照 5（ADC/模拟采样） | 3V3（Pin1/Pin17，外接 ADC 模块供电，注意电流） | PGA/采样率配置（ADS1115 配置寄存器，用户态库） | i2cdetect -y 1 查找 ADS1115 地址 | 输入超过 3.3V 损坏树莓派 GPIO（无 5V 耐压/无模拟输入） | |
+| 快照 6（ADC/模拟采样） | GND（Pin6/9/14/20/25/30/34/39，与外部模拟电路共地） | /sys/bus/iio/devices/iio:deviceN/in_voltageN_raw | i2cget/i2cset 读写或 Python adafruit_ads1x15 库 | 3V3 排针带载过大导致欠压告警 | |
+| 快照 7（ADC/模拟采样） | 板载 SoC 温度（/sys/class/thermal/thermal_zone0/temp，非外部 ADC） | 外接 MCP3008：spidev / SPI0 通道 | spidev_test/loopback 或 Python spidev 读 MCP3008 | 板载温度高导致降频影响采样定时 | |
+| 快照 8（ADC/模拟采样） | 40-pin 排针：GPIO/SPI/I2C（3.3V 逻辑，无 ADC 功能） | 外接 ADS1115：I2C1 地址 0x48–0x4B | 读取 IIO：cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw | i2cdetect 找不到 ADS1115（I2C 未启用/接线/供电/地址） | |
+| 快照 9（ADC/模拟采样） | 外接 MCP3008（SPI0：SCLK/MOSI/MISO/CE0/CE1，3.3V 供电） | 设备树 overlay（dtoverlay=spi0-1cs / i2c_arm） | 校准：用万用表对比采样值与参考电压/分压比 | SPI 无响应（SPI 未启用/CE 片选/时钟或模式错） | |
+| 快照 10（ADC/模拟采样） | 外接 ADS1115（I2C1：GPIO2 SDA/GPIO3 SCL，3.3V 供电） | /boot/firmware/config.txt | 启用 I2C/SPI：raspi-config 或 config.txt dtparam=i2c_arm=on/spi=on | ADC 读数偏差（参考电压/分压电阻/ADS1115 PGA 量程错） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH4 0x63 0x07 957mV 3.26x` | ADC 通道/原始值/换算模板 | R04-007-V068 |
-| V2 | `CH6 0x5E 0x53 1496mV 2.43x` | ADC 通道/原始值/换算模板 | R04-007-V857 |
-| V3 | `CH1 0xE6 0xC4 2207mV 1.3x` | ADC 通道/原始值/换算模板 | R04-007-V978 |
-| V4 | `CH8 0x21 0x17 2404mV 3.26x` | ADC 通道/原始值/换算模板 | R04-007-V151 |
-| V5 | `CH5 0x0E 0x04 964mV 3.36x` | ADC 通道/原始值/换算模板 | R04-007-V046 |
-| V6 | `CH5 0x12 0x6D 1916mV 1.84x` | ADC 通道/原始值/换算模板 | R04-007-V481 |
-| V7 | `CH5 0x2B 0x53 1172mV 1.46x` | ADC 通道/原始值/换算模板 | R04-007-V511 |
-| V8 | `CH5 0x17 0x51 772mV 2.34x` | ADC 通道/原始值/换算模板 | R04-007-V413 |
-| V9 | `CH5 0x69 0xE2 988mV 3.33x` | ADC 通道/原始值/换算模板 | R04-007-V505 |
-| V10 | `CH5 0x91 0x69 1041mV 3.27x` | ADC 通道/原始值/换算模板 | R04-007-V104 |
+| V1 | `CH4 0x63 0x07 957mV 3.26x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH6 0x5E 0x53 1496mV 2.43x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH1 0xE6 0xC4 2207mV 1.3x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH8 0x21 0x17 2404mV 3.26x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH5 0x0E 0x04 964mV 3.36x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH5 0x12 0x6D 1916mV 1.84x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH5 0x2B 0x53 1172mV 1.46x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH5 0x17 0x51 772mV 2.34x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH5 0x69 0xE2 988mV 3.33x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH5 0x91 0x69 1041mV 3.27x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-007 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R04-007-rpi-error-adc）：适用 Raspberry Pi 4B，主题「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 4B，主题「外部 ADC 扩展：采样时间与输入阻抗（定位与恢复）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-008（同系列同表型）](./r04-rpi-error-008.md)
-- [上一轮同类速查表 R03](./r03-rpi-error-007.md)
+- [相关速查表：（同系列同表型）](./r04-rpi-error-008.md)
+- [上一轮同类速查表](./r03-rpi-error-007.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：参考电压与去耦（定位与恢复）（R](./r04-rpi-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 错误码速查表：外部 ADC 扩展：分压采样与量程换算（定位与恢复）](./r04-rpi-error-008.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：丢帧重试分支覆盖——团队流程与验收证据"
-description: "深化·团队流程：丢帧重试分支覆盖 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "coverage-flaky", "frame-drop-retry", "deepen"]
+title: "深化·AI 辅助测试：丢帧重试分支覆盖——团队流程与验收证据"
+description: "深化·团队流程：丢帧重试分支覆盖的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "frame-drop-retry"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-026-coverage-flaky-frame-drop-retry.md"
 test_framework: "coverage.py / gcov / pytest-repeat"
 test_command: "pytest --collect-only -q -k frame_drop_retry"
@@ -19,9 +17,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：丢帧重试分支覆盖——团队流程与验收证据
+# 深化·AI 辅助测试：丢帧重试分支覆盖——团队流程与验收证据
 
-核对 axan48 把「深化·团队流程：丢帧重试分支覆盖 的测试审查与失」的输入边界拆为可复算项，其中 超时 1380 ms、种子 46960；误报率 7 % / 电流 796 mA；另用例 54 个，同时温度 34 °C；另漏报率 8 %。 留档 axan48 围绕 输出格式 与 夹具清理 核对：总线 CSI / 超时 1661 ms、版本 v8.6.7，且温度 89 °C；样本 429 条、分辨率 x800。 审查 axan48 围绕 性能基线 与 flaky 隔离 核对：端口 /dev/ttyUSB0，重试 3 次，误差 190 % / 地址 0x4002AE50，且采样率 122 Hz，同时阈值 49 %；并误报率 15 %。
+核对 axan48 把「深化·团队流程：丢帧重试分支覆盖的测试审查与失」的输入边界拆为可复算项，其中超时 1380 ms、种子 46960；误报率 7 % / 电流 796 mA；另用例 54 个，同时温度 34 °C；另漏报率 8 %。留档 axan48 围绕输出格式与夹具清理核对：总线 CSI / 超时 1661 ms、版本 v8.6.7，且温度 89 °C；样本 429 条、分辨率 x800。审查 axan48 围绕性能基线与 flaky 隔离核对：端口 /dev/ttyUSB0，重试 3 次，误差 190 % / 地址 0x4002AE50，且采样率 122 Hz，同时阈值 49 %；并误报率 15 %。
 
 ## 适用范围与核验口径（axan48）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D06-D026 axan48 的 测试断言 结论：依赖 6 个；并阈值 90 %；并频率 19 kHz，且功率 1109 mW，且版本 v8.4.6 / 种子 39078、覆盖率 72 %。 演练 axan48 复跑 flaky 隔离 检查，输出 版本 v2.0.5，重试 4 次，漏报率 0 %；另温度 54 °C；并帧率 83 fps / 电压 9.3 V。 抽查 axan48 锁定 电压 18.0 V；掩码 0x4A66；队列 13 条、耗时 557 ms；版本 v4.2.0 并回写 回滚步骤。
+核对 D06-D026 axan48 的测试断言结论：依赖 6 个；并阈值 90 %；并频率 19 kHz，且功率 1109 mW，且版本 v8.4.6 / 种子 39078、覆盖率 72 %。演练 axan48 复跑 flaky 隔离检查，输出版本 v2.0.5，重试 4 次，漏报率 0 %；另温度 54 °C；并帧率 83 fps / 电压 9.3 V。抽查 axan48 锁定电压 18.0 V；掩码 0x4A66；队列 13 条、耗时 557 ms；版本 v4.2.0 并回写回滚步骤。
 
 ## 核心要点（8 条）（axan48）
 
 1. 【丢帧重试分支覆盖】框架与命令：coverage.py / gcov / pytest-repeat；主验证命令 `pytest --collect-only -q -k frame_drop_retry`，核验日期 2026-12-17（I2C / 57 ms / 0x0C65 / E0147 / 核验日期：2026-12-17）（D06-D026）
 2. 测试目标：丢帧重试分支覆盖；断言口径为「coverage-flaky；针对「丢帧重试分支覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（DMA / 64 ms / 0x0F98 / E0152 / 核验日期：2026-12-17）（D06-D026）
-3. 失败案例：团队流程：丢帧重试分支覆盖 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 71 ms / 0x0928 / E0157 / 核验日期：2026-12-17）（D06-D026）
+3. 失败案例：团队流程：丢帧重试分支覆盖审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 71 ms / 0x0928 / E0157 / 核验日期：2026-12-17）（D06-D026）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 8 个用例（SDIO / 78 ms / 0x0860 / E0162 / 核验日期：2026-12-17）（D06-D026）
 5. 确定性：固定随机种子 1042、清理临时目录、禁用外网，重复运行 20 次结果一致（PWM / 85 ms / 0x0A86 / E0167 / 核验日期：2026-12-17）（D06-D026）
 6. 覆盖率与有效性：变更行覆盖率不低于 80%，变异杀死率不低于 66%（PWM / 92 ms / 0x094F / E0172 / 核验日期：2026-12-17）（D06-D026）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D026） |
 | `pytest -q -k frame_drop_retry --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D026） |
 
-复核 D06-D026 的条目时，axan48 与 flaky 隔离 交叉验证 样本 431 组 / 依赖 26 项；另覆盖率 72 % / 缓冲 205 KB。 针对「深化·团队流程：丢帧重试分支覆盖 的测试审查与失败修」复核 错误路径：回归 axan48 给出 超时 375 ms / 偏移 0x096C，且电流 670 mA、种子 14210，温度 93 °C，覆盖率 65 %；另队列 55 项。 示例 axan48 复跑 断言强度 检查，输出 分辨率 x640 / 阈值 82 %、功率 116 mW | 电压 18.9 V，且地址 0x50033744，频率分频 223。
+复核 D06-D026 的条目时，axan48 与 flaky 隔离交叉验证样本 431 组 / 依赖 26 项；另覆盖率 72 % / 缓冲 205 KB。针对「深化·团队流程：丢帧重试分支覆盖的测试审查与失败修」复核错误路径：回归 axan48 给出超时 375 ms / 偏移 0x096C，且电流 670 mA、种子 14210，温度 93 °C，覆盖率 65 %；另队列 55 项。示例 axan48 复跑断言强度检查，输出分辨率 x640 / 阈值 82 %、功率 116 mW | 电压 18.9 V，且地址 0x50033744，频率分频 223。
 
 ```python
 # 丢帧重试分支覆盖 覆盖率与稳定性（D06-D026）
@@ -78,7 +76,7 @@ def test_frame_drop_retry_42_seeded(tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 覆盖率与重复运行门禁（D06-D026）
+#  覆盖率与重复运行门禁（D06-D026）
 set -euo pipefail
 coverage run -m pytest -q -k frame_drop_retry
 coverage report -m --fail-under=80
@@ -100,9 +98,9 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 
 ## 可核验事实清单（10 条）（axan48）
 
-- **事实 1：** 记录 D06-D026：丢帧重试分支覆盖 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest --collect-only -q -k frame_drop_retry`（0x0B38 / 0x40038ABC / 123 ms / 2.9 V / ADC / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 51 KB / 126 MHz / 57 mA / 138 mW / 52 ppm / 33 °C / 20 bit / 126 byte / 161 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
+- **事实 1：** 记录 D06-D026：丢帧重试分支覆盖使用 coverage.py / gcov / pytest-repeat，主命令 `pytest --collect-only -q -k frame_drop_retry`（0x0B38 / 0x40038ABC / 123 ms / 2.9 V / ADC / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 51 KB / 126 MHz / 57 mA / 138 mW / 52 ppm / 33 °C / 20 bit / 126 byte / 161 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
 - **事实 2：** 测试断言：coverage-flaky；针对「丢帧重试分支覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0442 / 0x4001A668 / 136 ms / 3.0 V / UART / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 127 MHz / 60 mA / 145 mW / 53 ppm / 38 °C / 21 bit / 127 byte / 162 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
-- **事实 3：** 失败模式：团队流程：丢帧重试分支覆盖 审查发现断言过弱、边界遗漏或夹具残留（0x0B26 / 0x400316C4 / 149 ms / 3.1 V / DSI / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 128 MHz / 63 mA / 152 mW / 54 ppm / 43 °C / 22 bit / 128 byte / 163 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
+- **事实 3：** 失败模式：团队流程：丢帧重试分支覆盖审查发现断言过弱、边界遗漏或夹具残留（0x0B26 / 0x400316C4 / 149 ms / 3.1 V / DSI / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 128 MHz / 63 mA / 152 mW / 54 ppm / 43 °C / 22 bit / 128 byte / 163 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0736 / 0x400316DC / 162 ms / 3.2 V / SPI / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 54 KB / 129 MHz / 66 mA / 159 mW / 55 ppm / 48 °C / 23 bit / 129 byte / 164 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
 - **事实 5：** 随机种子固定为 1042，重复运行 20 次目标 0 次抖动（0x0A2E / 0x40039F18 / 175 ms / 3.3 V / SPI / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 130 MHz / 69 mA / 166 mW / 56 ppm / 53 °C / 24 bit / 130 byte / 165 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
 - **事实 6：** 变更行覆盖率目标 0.80，变异杀死率目标 0.66（0x001E / 0x40022404 / 188 ms / 3.4 V / ADC / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 131 MHz / 72 mA / 173 mW / 57 ppm / 58 °C / 25 bit / 131 byte / 166 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D026）
@@ -148,32 +146,32 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070F0 / 72 MHz / 250 ms / 3.4 V / 87% / 304 KB / 48 kHz / 16 bit / R08-D06 / E0617 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070F0 / 72 MHz / 250 ms / 3.4 V / 87% / 304 KB / 48 kHz / 16 bit / E0617 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（axan48）
 
-证据 axan48 说明：涉及「深化·团队流程：丢帧重试分支覆盖 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D026）。 抽检 axan48 在帧缓冲对齐审查中记录 地址 0x5000E898、线程 YUYV，芯片 ESP32-S3 240 MHz，同时阈值 86 %，超时 1757 ms，且温度 78 °C；频率 106 Hz。 记录 axan48 把「深化·团队流程：丢帧重试分支覆盖 的测试审查与失」的性能基线拆为可复算项，其中 端口 :8080 | 频率分频 70 | 步长 4005 byte；并版本 v7.6.9，深度 2 层、行号 480 L，同时误差 24 ppm。
+证据 axan48 说明：涉及「深化·团队流程：丢帧重试分支覆盖的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D026）。抽检 axan48 在帧缓冲对齐审查中记录地址 0x5000E898、线程 YUYV，芯片 ESP32-S3 240 MHz，同时阈值 86 %，超时 1757 ms，且温度 78 °C；频率 106 Hz。记录 axan48 把「深化·团队流程：丢帧重试分支覆盖的测试审查与失」的性能基线拆为可复算项，其中端口 :8080 | 频率分频 70 | 步长 4005 byte；并版本 v7.6.9，深度 2 层、行号 480 L，同时误差 24 ppm。
 
-针对「深化·团队流程：丢帧重试分支覆盖 的测试审查与失败修」复核 证据归档：审查 axan48 给出 版本 v8.1.3；阈值 49 %，且帧率 103 fps，同时采样率 130 Hz | 偏移 0x04A1。 按 D06-D026 axan48 口径，媒体夹具 给出 功率 1067 mW；另电流 1570 mA；另步长 3532 byte，同时偏移 0x038A；并误差 117 ppm；并掩码 0x7C10。 针对「深化·团队流程：丢帧重试分支覆盖 的测试审查与失败修」复核 并发共享状态：校准 axan48 给出 频率 66 kHz / 种子 88191，且并发 12 任务，芯片 nRF52840 64 MHz；并版本 v3.8.1；另功率 264 mW，且电压 12.1 V。
+针对「深化·团队流程：丢帧重试分支覆盖的测试审查与失败修」复核证据归档：审查 axan48 给出版本 v8.1.3；阈值 49 %，且帧率 103 fps，同时采样率 130 Hz | 偏移 0x04A1。按 D06-D026 axan48 口径，媒体夹具给出功率 1067 mW；另电流 1570 mA；另步长 3532 byte，同时偏移 0x038A；并误差 117 ppm；并掩码 0x7C10。针对「深化·团队流程：丢帧重试分支覆盖的测试审查与失败修」复核并发共享状态：校准 axan48 给出频率 66 kHz / 种子 88191，且并发 12 任务，芯片 nRF52840 64 MHz；并版本 v3.8.1；另功率 264 mW，且电压 12.1 V。
 
-归档 axan48 记录 资源释放路径 结果：温度 93 °C，缓冲 284 byte；种子 89198、地址 0x4005F75C；另版本 v9.2.1，误差 5 %；另频率分频 238。 在帧缓冲对齐步骤中，审查 axan48 先固定 电压 4.3 V；缓冲 363 KB，且阈值 77 %、队列 49 项；行号 71 L | 种子 5572；掩码 0x41D9 再登记 失败复现。
+归档 axan48 记录资源释放路径结果：温度 93 °C，缓冲 284 byte；种子 89198、地址 0x4005F75C；另版本 v9.2.1，误差 5 %；另频率分频 238。在帧缓冲对齐步骤中，审查 axan48 先固定电压 4.3 V；缓冲 363 KB，且阈值 77 %、队列 49 项；行号 71 L | 种子 5572；掩码 0x41D9 再登记失败复现。
 
 - 本页属于 D06 AI 辅助测试的覆盖率与 Flaky 治理，测试对象为「丢帧重试分支覆盖」，主框架 coverage.py / gcov / pytest-repeat，命令 `pytest --collect-only -q -k frame_drop_retry`，样本 42 条（D06-D026 / 样本 67 / 阈值 85% / 核验日期：2026-12-17）。
-- 失败案例为「团队流程：丢帧重试分支覆盖 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-frame-drop-retry-team.xml` 重跑并检查 JUnit 报告（D06-D026 / 样本 84 / 阈值 92% / 核验日期：2026-12-17）。
+- 失败案例为「团队流程：丢帧重试分支覆盖审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-frame-drop-retry-team.xml` 重跑并检查 JUnit 报告（D06-D026 / 样本 84 / 阈值 92% / 核验日期：2026-12-17）。
 - 关键阈值：样本 42 条、变更行覆盖 0.80、变异杀死 0.66、种子 1042（D06-D026 / 样本 101 / 阈值 55% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D026 / 样本 118 / 阈值 62% / 核验日期：2026-12-17）。
 
 ## 关联阅读（axan48）
 
-- R08 基础页：[r08-026-coverage-flaky-frame-drop-retry.md](r08-026-coverage-flaky-frame-drop-retry.md)
-- 同模块 R08 关联页（D06-N012）：[r08-012-spec-migration-compat-spec.md](r08-012-spec-migration-compat-spec.md)
+- 基础页：[r08-026-coverage-flaky-frame-drop-retry.md](r08-026-coverage-flaky-frame-drop-retry.md)
+- 同模块关联页（D06-N012）：[r08-012-spec-migration-compat-spec.md](r08-012-spec-migration-compat-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（axan48）
@@ -183,3 +181,7 @@ pytest -q -k frame_drop_retry --junitxml=reports/coverage-flaky-frame-drop-retry
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：校验函数变异——数据一致性与验收证据](./r08-deepen-025-property-mutation-checksum-mutation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：时钟漂移稳定性——升级复查与验收证据](./r08-deepen-027-coverage-flaky-clock-drift-test.md)

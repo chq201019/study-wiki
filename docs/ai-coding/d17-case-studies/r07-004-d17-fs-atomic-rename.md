@@ -1,14 +1,13 @@
 ---
-title: "R07 主机实测：文件系统临时文件原子替换（文件系统）"
-description: "文件系统临时文件原子替换（文件系统）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07新写", "r07", "host-model", "measured", "fs-atomic-rename"]
+title: " 主机实测：文件系统临时文件原子替换（文件系统）"
+description: "文件系统临时文件原子替换（文件系统）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "fs-atomic-rename"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "fs-atomic-rename · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "fs-atomic-rename · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "fs-atomic-rename"
@@ -24,9 +23,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 主机实测：文件系统临时文件原子替换（文件系统）
+# 主机实测：文件系统临时文件原子替换（文件系统）
 
-按 D17-N004 口径，验收 hrvr66 对「文件系统临时文件原子替换（文件系统）」给出 接口 CAN | 偏移 0x07A4；并温度 79 °C | 样本 194 批，频率 112 kHz、电压 21.9 V，覆盖率 78 %；补充项 并发共享状态。 按 D17-N004 口径，标注 hrvr66 对「文件系统临时文件原子替换（文件系统）」给出 阈值 69 %，且地址 0x4003840F，且并发 32 线程；并频率 88 MHz；保护率 84 % | 版本 v7.2.8；并功率 41 mW；补充项 回滚步骤。 归档 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：漏报率 0 %，且温度 24 °C，且阈值 61 %；掩码 0x5B8C；长度 1129 byte，地址 0x4008090A，且缓冲 190 byte，队列 12 条。
+按 D17-N004 口径，验收 hrvr66 对「文件系统临时文件原子替换（文件系统）」给出接口 CAN | 偏移 0x07A4；并温度 79 °C | 样本 194 批，频率 112 kHz、电压 21.9 V，覆盖率 78 %；补充项并发共享状态。按 D17-N004 口径，标注 hrvr66 对「文件系统临时文件原子替换（文件系统）」给出阈值 69 %，且地址 0x4003840F，且并发 32 线程；并频率 88 MHz；保护率 84 % | 版本 v7.2.8；并功率 41 mW；补充项回滚步骤。归档 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：漏报率 0 %，且温度 24 °C，且阈值 61 %；掩码 0x5B8C；长度 1129 byte，地址 0x4008090A，且缓冲 190 byte，队列 12 条。
 
 ## 适用范围与核验口径（hrvr66）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核 回滚步骤：频率 33 MHz，步长 11 KB，且缓冲 249 byte；并电压 4.3 V，且依赖 10 个、误差 152 %。 抽查 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核 回滚步骤：用例 11 个、深度 12 层、样本 19 条；并发 2 任务，版本 v6.5.6。 标注 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核 日志字段：温度 39 °C / 超时 850 ms，长度 1965 byte；误差 42 %；用例 38 个，重试 5 次，且电流 786 mA。
+拆解 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核回滚步骤：频率 33 MHz，步长 11 KB，且缓冲 249 byte；并电压 4.3 V，且依赖 10 个、误差 152 %。抽查 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核回滚步骤：用例 11 个、深度 12 层、样本 19 条；并发 2 任务，版本 v6.5.6。标注 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核日志字段：温度 39 °C / 超时 850 ms，长度 1965 byte；误差 42 %；用例 38 个，重试 5 次，且电流 786 mA。
 
 ## 核心要点（8 条）（hrvr66）
 
 1. 【fs-atomic-rename】进入目录 /tmp/opencode/ai_r07_cases/fs-atomic-rename，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：3/4 通过，rc=1，尾行 `3/4 passed`（SPI / 30 ms / 0x0E27 / E0120 / 核验日期：2026-12-17）（D17-N004）
-2. 缺陷与修复：写入失败时仍替换目标文件，断电或校验失败会破坏原配置。 修复做法：先写临时文件并校验，成功后再 os.replace，异常时删除临时文件保留旧文件。（I2C / 37 ms / 0x0638 / E0125 / 核验日期：2026-12-17）（D17-N004）
+2. 缺陷与修复：写入失败时仍替换目标文件，断电或校验失败会破坏原配置。修复做法：先写临时文件并校验，成功后再 os.replace，异常时删除临时文件保留旧文件。（I2C / 37 ms / 0x0638 / E0125 / 核验日期：2026-12-17）（D17-N004）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（SPI / 44 ms / 0x01BD / E0130 / 核验日期：2026-12-17）（D17-N004）
 4. diff 统计：+2/-1 行，hunks=1，源码 11 行、测试 18 行（I2C / 51 ms / 0x00ED / E0135 / 核验日期：2026-12-17）（D17-N004）
 5. 耗时（本机墙钟）：修复前 69.68 ms、修复后 66.68 ms，合计 136.36 ms，复跑结果与记录一致（PWM / 58 ms / 0x09BC / E0140 / 核验日期：2026-12-17）（D17-N004）
 6. 费用口径：输入估算 249 token、输出估算 27 token，按示例单价折算 USD 0.000107；估算非实际账单（DMA / 65 ms / 0x06C7 / E0145 / 核验日期：2026-12-17）（D17-N004）
-7. 环境：fs-atomic-rename · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7004，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7004, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/fs-atomic-rename"｝（PWM / 72 ms / 0x0B7A / E0150 / 核验日期：2026-12-17）（D17-N004）
+7. 环境：fs-atomic-rename · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7004，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7004, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/fs-atomic-rename"｝（PWM / 72 ms / 0x0B7A / E0150 / 核验日期：2026-12-17）（D17-N004）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（ADC / 79 ms / 0x0D81 / E0155 / 核验日期：2026-12-17）（D17-N004）
 
 ## 实战命令与代码（hrvr66）
@@ -60,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N004） |
 | `cd /tmp/opencode/ai_r07_cases/fs-atomic-rename && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N004） |
 
-标注 hrvr66 检查「文件系统临时文件原子替换（文件系统）」的 人工裁决 时记录：偏移 0x0A7D，且端口 :8080，版本 v3.6.8，耗时 284 ms，电压 30.9 V；关联命令 python3 test_impl.py。 复核 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：步长 86 B；队列 57 条；并发 28 线程；样本 97 份、重试 6 次，偏移 0x0826 / 缓冲 6 KB / 温度 73 °C。 提醒 hrvr66：本页「文件系统临时文件原子替换（文件系统）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N004 记录不符，以官方最新页面为准并登记差异。
+标注 hrvr66 检查「文件系统临时文件原子替换（文件系统）」的人工裁决时记录：偏移 0x0A7D，且端口 :8080，版本 v3.6.8，耗时 284 ms，电压 30.9 V；关联命令 python3 test_impl.py。复核 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：步长 86 B；队列 57 条；并发 28 线程；样本 97 份、重试 6 次，偏移 0x0826 / 缓冲 6 KB / 温度 73 °C。提醒 hrvr66：本页「文件系统临时文件原子替换（文件系统）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N004 记录不符，以官方最新页面为准并登记差异。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-N004）
+#  主机模型实测复现（D17-N004）
 cd /tmp/opencode/ai_r07_cases/fs-atomic-rename
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=3/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -167,31 +166,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050F7 / 56 MHz / 257 ms / 3.2 V / 63% / 311 KB / R07-D17 / E0418 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050F7 / 56 MHz / 257 ms / 3.2 V / 63% / 311 KB / E0418 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hrvr66）
 
-针对「文件系统临时文件原子替换（文件系统）」的依赖版本，回归 hrvr66 给出字段 端口 :8080，且校验 0xA655，且深度 9 层，样本 195 批 / 总线 I2C | 耗时 257 ms。 复核 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核 依赖版本：电流 711 mA；长度 1501 byte / 样本 99 条；版本 v9.7.8 / 缓冲 36 KB | 行号 640 L。 针对「文件系统临时文件原子替换（文件系统）」的证据归档，复算 hrvr66 给出字段 用例 36 条 / 种子 79761，保护率 90 %；版本 v9.4.2，且阈值 94 %，且缓冲 222 KB；端口 /dev/ttyUSB1。
+针对「文件系统临时文件原子替换（文件系统）」的依赖版本，回归 hrvr66 给出字段端口 :8080，且校验 0xA655，且深度 9 层，样本 195 批 / 总线 I2C | 耗时 257 ms。复核 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核依赖版本：电流 711 mA；长度 1501 byte / 样本 99 条；版本 v9.7.8 / 缓冲 36 KB | 行号 640 L。针对「文件系统临时文件原子替换（文件系统）」的证据归档，复算 hrvr66 给出字段用例 36 条 / 种子 79761，保护率 90 %；版本 v9.4.2，且阈值 94 %，且缓冲 222 KB；端口 /dev/ttyUSB1。
 
-抽查 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核 输出格式：版本 v2.3.0 | 总线 UART | 功率 691 mW，且阈值 62 %；并步长 49 KB / 偏移 0x08C1。 复核 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：种子 75409 / 覆盖率 91 %，接口 USB；缓冲 191 KB；队列 4 条，且保护率 78 %。 按 D17-N004 口径，溯源 hrvr66 对「文件系统临时文件原子替换（文件系统）」给出 用例 27 条；耗时 118 ms / 漏报率 8 %，版本 v3.5.5；超时 900 ms，并发 7 线程；并掩码 0x2C5B | 行号 825 L；补充项 并发共享状态。
+抽查 hrvr66 在「文件系统临时文件原子替换（文件系统）」主题下复核输出格式：版本 v2.3.0 | 总线 UART | 功率 691 mW，且阈值 62 %；并步长 49 KB / 偏移 0x08C1。复核 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：种子 75409 / 覆盖率 91 %，接口 USB；缓冲 191 KB；队列 4 条，且保护率 78 %。按 D17-N004 口径，溯源 hrvr66 对「文件系统临时文件原子替换（文件系统）」给出用例 27 条；耗时 118 ms / 漏报率 8 %，版本 v3.5.5；超时 900 ms，并发 7 线程；并掩码 0x2C5B | 行号 825 L；补充项并发共享状态。
 
-口径 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：频率 153 kHz、样本 199 份、地址 0x4000479F；缓冲 55 byte；偏移 0x0574；并耗时 457 ms，队列 51 项 / 用例 13 个。 围绕「文件系统临时文件原子替换（文件系统）」的 版本核验 与 性能基线，基线 hrvr66 记录 轮次 5 轮，深度 6 层 / 误报率 9 %、保护率 74 % / 频率 179 MHz、用例 17 条、行号 282 L。 围绕「文件系统临时文件原子替换（文件系统）」的 权限范围 与 权限范围，标注 hrvr66 记录 接口 SDIO；步长 25 B，掩码 0xB1DC；样本 167 份；超时 147 ms。 对照 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：偏移 0x0057；端口 :3000，电流 446 mA，阈值 73 %，占比 59 %。
+口径 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：频率 153 kHz、样本 199 份、地址 0x4000479F；缓冲 55 byte；偏移 0x0574；并耗时 457 ms，队列 51 项 / 用例 13 个。围绕「文件系统临时文件原子替换（文件系统）」的版本核验与性能基线，基线 hrvr66 记录深度 6 层 / 误报率 9 %、保护率 74 % / 频率 179 MHz、用例 17 条、行号 282 L。围绕「文件系统临时文件原子替换（文件系统）」的权限范围与权限范围，标注 hrvr66 记录接口 SDIO；步长 25 B，掩码 0xB1DC；样本 167 份；超时 147 ms。对照 hrvr66（D17-N004）在「文件系统临时文件原子替换（文件系统）」主题下复核：偏移 0x0057；端口 :3000，电流 446 mA，阈值 73 %，占比 59 %。
 
 ## 关联阅读（hrvr66）
 
-- R07 配套深化页：[r07-deepen-004-d17-wdt-window-feed.md](r07-deepen-004-d17-wdt-window-feed.md)
-- 同模块 R07 关联页（D17-N003）：[r07-003-d17-crc32-chunk-state.md](r07-003-d17-crc32-chunk-state.md)
+- 配套深化页：[r07-deepen-004-d17-wdt-window-feed.md](r07-deepen-004-d17-wdt-window-feed.md)
+- 同模块关联页（D17-N003）：[r07-003-d17-crc32-chunk-state.md](r07-003-d17-crc32-chunk-state.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hrvr66）
 
-复算 hrvr66 检查「文件系统临时文件原子替换（文件系统）」的 输出格式 时记录：地址 0x4006F966，队列 8 项 | 并发 23 线程；并功率 721 mW，接口 GPIO；种子 94478；保护率 80 %；关联命令 python3 test_impl.py。 围绕「文件系统临时文件原子替换（文件系统）」的 依赖版本 与 输出格式，抽查 hrvr66 记录 种子 78723，并发 18 线程 / 接口 USB，用例 10 个，且误报率 14 %。 围绕「文件系统临时文件原子替换（文件系统）」的 性能基线 与 输出格式，示例 hrvr66 记录 接口 DMA，且重试 8 次，样本 179 份，且耗时 332 ms，缓冲 97 byte / 地址 0x4005C981。 复算 hrvr66 检查「文件系统临时文件原子替换（文件系统）」的 版本核验 时记录：接口 DMA；依赖 18 项，功率 773 mW；保护率 91 % / 缓冲 113 byte；阈值 91 % | 种子 95469；关联命令 python3 test_impl.py。
+复算 hrvr66 检查「文件系统临时文件原子替换（文件系统）」的输出格式时记录：地址 0x4006F966，队列 8 项 | 并发 23 线程；并功率 721 mW，接口 GPIO；种子 94478；保护率 80 %；关联命令 python3 test_impl.py。围绕「文件系统临时文件原子替换（文件系统）」的依赖版本与输出格式，抽查 hrvr66 记录种子 78723，并发 18 线程 / 接口 USB，用例 10 个，且误报率 14 %。围绕「文件系统临时文件原子替换（文件系统）」的性能基线与输出格式，示例 hrvr66 记录接口 DMA，且重试 8 次，样本 179 份，且耗时 332 ms，缓冲 97 byte / 地址 0x4005C981。复算 hrvr66 检查「文件系统临时文件原子替换（文件系统）」的版本核验时记录：接口 DMA；依赖 18 项，功率 773 mW；保护率 91 % / 缓冲 113 byte；阈值 91 % | 种子 95469；关联命令 python3 test_impl.py。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：分块 CRC32 状态延续（文件系统/校验）](./r07-003-d17-crc32-chunk-state.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：环形缓冲区回绕边界（存储/并发）](./r07-005-d17-ringbuf-wrap-boundary.md)

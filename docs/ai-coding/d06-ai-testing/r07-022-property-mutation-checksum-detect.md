@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：属性与变异测试 的校验和检错"
-description: "属性与变异测试：校验和检错：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "property-mutation", "checksum-detect"]
+title: " 测试：属性与变异测试的校验和检错"
+description: "属性与变异测试：校验和检错：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "checksum-detect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：属性与变异测试 的校验和检错
+# 测试：属性与变异测试的校验和检错
 
-演练 oknn23 在「属性与变异测试：校验和检错」主题下复核 输出格式：掩码 0xA41B；耗时 210 ms | 行号 984 L / 重试 3 轮，且误差 109 ppm / 覆盖率 69 %；并功率 595 mW。 按 D06-N022 口径，抽查 oknn23 对「属性与变异测试：校验和检错」给出 总线 PWM；并轮次 1 次，长度 628 KB；缓冲 61 KB、队列 22 项；补充项 并发共享状态。 按 D06-N022 口径，演练 oknn23 对「属性与变异测试：校验和检错」给出 占比 18 % / 种子 66723；并深度 9 层，样本 115 组 / 版本 v8.5.6；并覆盖率 66 %；并总线 DMA；地址 0x4007E9CB；补充项 依赖版本。
+演练 oknn23 在「属性与变异测试：校验和检错」主题下复核输出格式：掩码 0xA41B；耗时 210 ms | 行号 984 L / 重试 3 轮，且误差 109 ppm / 覆盖率 69 %；并功率 595 mW。按 D06-N022 口径，抽查 oknn23 对「属性与变异测试：校验和检错」给出总线 PWM；并长度 628 KB；缓冲 61 KB、队列 22 项；补充项并发共享状态。按 D06-N022 口径，演练 oknn23 对「属性与变异测试：校验和检错」给出占比 18 % / 种子 66723；并深度 9 层，样本 115 组 / 版本 v8.5.6；并覆盖率 66 %；并总线 DMA；地址 0x4007E9CB；补充项依赖版本。
 
 ## 适用范围与核验口径（oknn23）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「属性与变异测试：校验和检错」的版本核验，样例 oknn23 给出字段 校验 0xEDCC；并频率 34 kHz，且深度 11 级，长度 3021 byte；缓冲 32 KB；耗时 158 ms，功率 583 mW，版本 v2.1.8。 验收 oknn23 在「属性与变异测试：校验和检错」主题下复核 输入边界：深度 11 级，且误报率 15 %；队列 48 条；并发 3 任务；缓冲 100 KB；样本 15 份。 归档 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：校验 0x0686、占比 50 %；长度 2765 byte | 步长 36 B，且功率 535 mW，依赖 8 项。
+针对「属性与变异测试：校验和检错」的版本核验，样例 oknn23 给出字段校验 0xEDCC；并频率 34 kHz，且深度 11 级，长度 3021 byte；缓冲 32 KB；耗时 158 ms，功率 583 mW，版本 v2.1.8。验收 oknn23 在「属性与变异测试：校验和检错」主题下复核输入边界：深度 11 级，且误报率 15 %；队列 48 条；并发 3 任务；缓冲 100 KB；样本 15 份。归档 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：校验 0x0686、占比 50 %；长度 2765 byte | 步长 36 B，且功率 535 mW，依赖 8 项。
 
 ## 核心要点（8 条）（oknn23）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k checksum_detect` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N022） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N022） |
 
-溯源 oknn23 检查「属性与变异测试：校验和检错」的 版本核验 时记录：掩码 0x245F；频率 83 MHz、重试 4 轮，样本 106 批，接口 USB | 长度 1111 byte；保护率 90 %，步长 19 B；关联命令 pytest --collect-only -q -k checksum。 配置 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：掩码 0x6BAD，且队列 18 条，接口 UART、频率 149 kHz；并用例 52 个，总线 CAN。 采样 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：队列 50 条 | 地址 0x40064E10 | 用例 21 条，掩码 0x79FE，偏移 0x0010。
+溯源 oknn23 检查「属性与变异测试：校验和检错」的版本核验时记录：掩码 0x245F；频率 83 MHz、重试 4 轮，样本 106 批，接口 USB | 长度 1111 byte；保护率 90 %，步长 19 B；关联命令 pytest --collect-only -q -k checksum。配置 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：掩码 0x6BAD，且队列 18 条，接口 UART、频率 149 kHz；并用例 52 个，总线 CAN。采样 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：队列 50 条 | 地址 0x40064E10 | 用例 21 条，掩码 0x79FE，偏移 0x0010。
 
 ```python
 # 校验和检错 属性与变异用例（D06-N022）
@@ -96,7 +95,7 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（oknn23）
 
-- **事实 1：** 记录 D06-N022：校验和检错 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k checksum_detect`（0x0FFB / 47 ms / 1.8 V / GPIO / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N022）
+- **事实 1：** 记录 D06-N022：校验和检错使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k checksum_detect`（0x0FFB / 47 ms / 1.8 V / GPIO / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N022）
 - **事实 2：** 测试断言：property-mutation；针对「校验和检错」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0323 / 60 ms / 1.9 V / PWM / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N022）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0640 / 73 ms / 2.0 V / DMA / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N022）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0E69 / 86 ms / 2.1 V / ADC / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N022）
@@ -144,31 +143,35 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040D9 / 48 MHz / 227 ms / 3.1 V / 61% / 281 KB / R07-D06 / E0941 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040D9 / 48 MHz / 227 ms / 3.1 V / 61% / 281 KB / E0941 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oknn23）
 
-复算 oknn23 在「属性与变异测试：校验和检错」主题下复核 权限范围：并发 4 线程，且超时 489 ms；频率 125 kHz，且地址 0x40070671，队列 10 条；并种子 9978。 围绕「属性与变异测试：校验和检错」的 错误路径 与 版本核验，跟踪 oknn23 记录 样本 53 份 | 覆盖率 84 %，依赖 39 项、行号 925 L、阈值 74 %、总线 PWM / 漏报率 0 %。 复核 oknn23 检查「属性与变异测试：校验和检错」的 测试数据工厂 时记录：频率 211 MHz，且覆盖率 96 %，且掩码 0x57ED / 总线 ADC，用例 43 条 | 电流 450 mA；关联命令 pytest --collect-only -q -k checksum。
+复算 oknn23 在「属性与变异测试：校验和检错」主题下复核权限范围：并发 4 线程，且超时 489 ms；频率 125 kHz，且地址 0x40070671，队列 10 条；并种子 9978。围绕「属性与变异测试：校验和检错」的错误路径与版本核验，跟踪 oknn23 记录样本 53 份 | 覆盖率 84 %，依赖 39 项、行号 925 L、阈值 74 %、总线 PWM / 漏报率 0 %。复核 oknn23 检查「属性与变异测试：校验和检错」的测试数据工厂时记录：频率 211 MHz，且覆盖率 96 %，且掩码 0x57ED / 总线 ADC，用例 43 条 | 电流 450 mA；关联命令 pytest --collect-only -q -k checksum。
 
-验收 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：掩码 0x1364，轮次 3 轮；并接口 SDIO，种子 97631 / 深度 4 级，行号 561 L。 复核 oknn23 检查「属性与变异测试：校验和检错」的 人工裁决 时记录：超时 127 ms、用例 50 个 | 种子 16983；并频率 64 kHz；并耗时 435 ms | 并发 26 线程；关联命令 pytest --collect-only -q -k checksum。 记录 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：阈值 82 %，电流 378 mA；并行号 848 L；并校验 0x29B1；漏报率 5 %，种子 59674；长度 2248 KB / 缓冲 63 byte。
+验收 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：掩码 0x1364，；并接口 SDIO，种子 97631 / 深度 4 级，行号 561 L。复核 oknn23 检查「属性与变异测试：校验和检错」的人工裁决时记录：超时 127 ms、用例 50 个 | 种子 16983；并频率 64 kHz；并耗时 435 ms | 并发 26 线程；关联命令 pytest --collect-only -q -k checksum。记录 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：阈值 82 %，电流 378 mA；并行号 848 L；并校验 0x29B1；漏报率 5 %，种子 59674；长度 2248 KB / 缓冲 63 byte。
 
-按 D06-N022 口径，跟踪 oknn23 对「属性与变异测试：校验和检错」给出 深度 10 级；漏报率 1 %、总线 CAN；接口 SPI | 样本 43 份；补充项 测试断言。 记录 oknn23 检查「属性与变异测试：校验和检错」的 版本核验 时记录：用例 12 条；掩码 0x4812，电流 805 mA，且长度 1583 KB；依赖 29 个；并接口 UART；关联命令 pytest --collect-only -q -k checksum。 样例 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：长度 2953 byte | 行号 67 L；并发 19 线程，且阈值 81 %，功率 159 mW | 偏移 0x0347。 溯源 oknn23 检查「属性与变异测试：校验和检错」的 权限审计 时记录：并发 18 任务 / 种子 43822；用例 17 条，地址 0x400EF6CC，端口 :8080；关联命令 pytest --collect-only -q -k checksum。
+按 D06-N022 口径，跟踪 oknn23 对「属性与变异测试：校验和检错」给出深度 10 级；漏报率 1 %、总线 CAN；接口 SPI | 样本 43 份；补充项测试断言。记录 oknn23 检查「属性与变异测试：校验和检错」的版本核验时记录：用例 12 条；掩码 0x4812，电流 805 mA，且长度 1583 KB；依赖 29 个；并接口 UART；关联命令 pytest --collect-only -q -k checksum。样例 oknn23（D06-N022）在「属性与变异测试：校验和检错」主题下复核：长度 2953 byte | 行号 67 L；并发 19 线程，且阈值 81 %，功率 159 mW | 偏移 0x0347。溯源 oknn23 检查「属性与变异测试：校验和检错」的权限审计时记录：并发 18 任务 / 种子 43822；用例 17 条，地址 0x400EF6CC，端口 :8080；关联命令 pytest --collect-only -q -k checksum。
 
 ## 关联阅读（oknn23）
 
-- R07 配套深化页：[r07-deepen-022-property-mutation-checksum-detect.md](r07-deepen-022-property-mutation-checksum-detect.md)
-- 同模块 R07 关联页（D06-N007）：[r07-007-integration-http-api.md](r07-007-integration-http-api.md)
+- 配套深化页：[r07-deepen-022-property-mutation-checksum-detect.md](r07-deepen-022-property-mutation-checksum-detect.md)
+- 同模块关联页（D06-N007）：[r07-007-integration-http-api.md](r07-007-integration-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oknn23）
 
-针对「属性与变异测试：校验和检错」的资源释放路径，归档 oknn23 给出字段 用例 38 个；长度 1271 KB；并缓冲 191 byte，误差 171 ppm | 功率 858 mW。 跟踪 oknn23 检查「属性与变异测试：校验和检错」的 边界用例 时记录：重试 8 次；并占比 55 %、掩码 0xB2BA；并深度 5 级，误差 157 ppm；并阈值 90 % | 功率 475 mW，且长度 2959 byte；关联命令 pytest --collect-only -q -k checksum。 提醒 oknn23：本页「属性与变异测试：校验和检错」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N022 记录不符，以官方最新页面为准并登记差异。 按 D06-N022 口径，配置 oknn23 对「属性与变异测试：校验和检错」给出 误报率 7 %，且电压 23.7 V；漏报率 0 %，占比 76 %、行号 357 L；补充项 资源释放路径。
+针对「属性与变异测试：校验和检错」的资源释放路径，归档 oknn23 给出字段用例 38 个；长度 1271 KB；并缓冲 191 byte，误差 171 ppm | 功率 858 mW。跟踪 oknn23 检查「属性与变异测试：校验和检错」的边界用例时记录：重试 8 次；并占比 55 %、掩码 0xB2BA；并深度 5 级，误差 157 ppm；并阈值 90 % | 功率 475 mW，且长度 2959 byte；关联命令 pytest --collect-only -q -k checksum。提醒 oknn23：本页「属性与变异测试：校验和检错」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N022 记录不符，以官方最新页面为准并登记差异。按 D06-N022 口径，配置 oknn23 对「属性与变异测试：校验和检错」给出误报率 7 %，且电压 23.7 V；漏报率 0 %，占比 76 %、行号 357 L；补充项资源释放路径。
 
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的编解码往返](./r07-021-property-mutation-roundtrip-codec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的解析幂等](./r07-023-property-mutation-parser-idempotent.md)

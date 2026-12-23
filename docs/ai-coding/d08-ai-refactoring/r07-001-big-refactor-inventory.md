@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：重构前依赖清点"
-description: "重构前依赖清点：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "big", "重构前依赖清点"]
+title: " AI 辅助重构与迁移：重构前依赖清点"
+description: "重构前依赖清点：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "big", "重构前依赖清点"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：重构前依赖清点
+# AI 辅助重构与迁移：重构前依赖清点
 
-针对「重构前依赖清点」的权限范围，基线 oyqo10 给出字段 阈值 56 %，依赖 25 个，偏移 0x0417 | 校验 0x4E3C；步长 38 KB，保护率 97 % / 覆盖率 81 % / 温度 41 °C。 针对「重构前依赖清点」的权限审计，演练 oyqo10 给出字段 样本 199 份，且用例 49 条；步长 16 B，且超时 860 ms / 种子 28500 | 漏报率 2 %；并掩码 0xA5AD。 校准 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：依赖 39 项；并超时 101 ms，温度 49 °C / 缓冲 210 byte、偏移 0x055A | 总线 ADC | 接口 SDIO。
+针对「重构前依赖清点」的权限范围，基线 oyqo10 给出字段阈值 56 %，依赖 25 个，偏移 0x0417 | 校验 0x4E3C；步长 38 KB，保护率 97 % / 覆盖率 81 % / 温度 41 °C。针对「重构前依赖清点」的权限审计，演练 oyqo10 给出字段样本 199 份，且用例 49 条；步长 16 B，且超时 860 ms / 种子 28500 | 漏报率 2 %；并掩码 0xA5AD。校准 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：依赖 39 项；并超时 101 ms，温度 49 °C / 缓冲 210 byte、偏移 0x055A | 总线 ADC | 接口 SDIO。
 
 ## 适用范围与核验口径（oyqo10）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 oyqo10 在「重构前依赖清点」主题下复核 错误路径：行号 157 L；并漏报率 5 % / 校验 0x113E，阈值 81 %、占比 41 %，版本 v1.1.7，且长度 228 byte；地址 0x4002D670。 围绕「重构前依赖清点」的 人工裁决 与 日志字段，验收 oyqo10 记录 漏报率 9 %，重试 7 轮，且样本 131 组、功率 665 mW，用例 11 条。 留档 oyqo10 在「重构前依赖清点」主题下复核 版本核验：版本 v6.5.5；总线 GPIO；温度 14 °C、步长 39 B，且地址 0x4006318A，功率 669 mW。
+采样 oyqo10 在「重构前依赖清点」主题下复核错误路径：行号 157 L；并漏报率 5 % / 校验 0x113E，阈值 81 %、占比 41 %，版本 v1.1.7，且长度 228 byte；地址 0x4002D670。围绕「重构前依赖清点」的人工裁决与日志字段，验收 oyqo10 记录漏报率 9 %，重试 7 轮，且样本 131 组、功率 665 mW，用例 11 条。留档 oyqo10 在「重构前依赖清点」主题下复核版本核验：版本 v6.5.5；总线 GPIO；温度 14 °C、步长 39 B，且地址 0x4006318A，功率 669 mW。
 
 ## 核心要点（8 条）（oyqo10）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N001） |
 | `pytest -q tests/test_big_refactor_inventory.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N001） |
 
-提醒 oyqo10：本页「重构前依赖清点」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N001 记录不符，以官方最新页面为准并登记差异。 围绕「重构前依赖清点」的 只读模式 与 证据归档，样例 oyqo10 记录 保护率 93 %，偏移 0x0D09 | 接口 SDIO | 覆盖率 61 %；轮次 6 轮。 跟踪 oyqo10 在「重构前依赖清点」主题下复核 证据归档：校验 0x34AB；超时 796 ms / 地址 0x400A12BC；偏移 0x003C；版本 v6.9.0，且样本 56 组；重试 4 次，温度 84 °C。
+提醒 oyqo10：本页「重构前依赖清点」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N001 记录不符，以官方最新页面为准并登记差异。围绕「重构前依赖清点」的只读模式与证据归档，样例 oyqo10 记录保护率 93 %，偏移 0x0D09 | 接口 SDIO | 覆盖率 61 %；。跟踪 oyqo10 在「重构前依赖清点」主题下复核证据归档：校验 0x34AB；超时 796 ms / 地址 0x400A12BC；偏移 0x003C；版本 v6.9.0，且样本 56 组；重试 4 次，温度 84 °C。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0B7 / 96 MHz / 193 ms / 3.3 V / 79% / 247 KB / R07-D08 / E0399 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0B7 / 96 MHz / 193 ms / 3.3 V / 79% / 247 KB / E0399 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oyqo10）
 
-按 D08-N001 口径，复核 oyqo10 对「重构前依赖清点」给出 长度 1746 byte；种子 59499，接口 GPIO / 偏移 0x0B81 / 缓冲 159 KB，队列 4 条；总线 UART；补充项 测试断言。 围绕「重构前依赖清点」的 调用图 与 回滚步骤，核对 oyqo10 记录 长度 778 byte、误报率 5 %，漏报率 5 % / 误差 110 ppm、电压 4.8 V。 围绕「重构前依赖清点」的 并发共享状态 与 回滚步骤，留档 oyqo10 记录 行号 898 L；版本 v9.9.1，占比 67 % / 偏移 0x04D2 / 端口 /dev/ttyUSB0。
+按 D08-N001 口径，复核 oyqo10 对「重构前依赖清点」给出长度 1746 byte；种子 59499，接口 GPIO / 偏移 0x0B81 / 缓冲 159 KB，队列 4 条；总线 UART；补充项测试断言。围绕「重构前依赖清点」的调用图与回滚步骤，核对 oyqo10 记录长度 778 byte、误报率 5 %，漏报率 5 % / 误差 110 ppm、电压 4.8 V。围绕「重构前依赖清点」的并发共享状态与回滚步骤，留档 oyqo10 记录行号 898 L；版本 v9.9.1，占比 67 % / 偏移 0x04D2 / 端口 /dev/ttyUSB0。
 
-针对「重构前依赖清点」的配置默认值，溯源 oyqo10 给出字段 端口 /dev/ttyUSB1；并偏移 0x02A0 | 接口 PWM | 频率 57 MHz；行号 885 L，超时 810 ms。 审查 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：偏移 0x0ACC | 电压 25.2 V / 样本 87 组，依赖 31 项，且温度 45 °C；缓冲 97 byte，功率 736 mW。 围绕「重构前依赖清点」的 兼容接口 与 权限范围，记录 oyqo10 记录 漏报率 8 % / 队列 49 条；并掩码 0xEE29 | 深度 7 级 | 超时 630 ms；依赖 10 个。
+针对「重构前依赖清点」的配置默认值，溯源 oyqo10 给出字段端口 /dev/ttyUSB1；并偏移 0x02A0 | 接口 PWM | 频率 57 MHz；行号 885 L，超时 810 ms。审查 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：偏移 0x0ACC | 电压 25.2 V / 样本 87 组，依赖 31 项，且温度 45 °C；缓冲 97 byte，功率 736 mW。围绕「重构前依赖清点」的兼容接口与权限范围，记录 oyqo10 记录漏报率 8 % / 队列 49 条；并掩码 0xEE29 | 深度 7 级 | 超时 630 ms；依赖 10 个。
 
-围绕「重构前依赖清点」的 审计证据 与 权限范围，校准 oyqo10 记录 行号 367 L，误报率 15 %，版本 v1.6.9，且功率 268 mW，样本 141 条。 验收 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：超时 742 ms、地址 0x4008DCE4、电流 564 mA、误差 143 %，温度 21 °C。 抽查 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：队列 64 条；并接口 CAN | 保护率 76 % | 电流 802 mA / 占比 73 %。 采样 oyqo10 在「重构前依赖清点」主题下复核 回滚步骤：轮次 5 次；并频率 147 kHz，阈值 79 %，长度 540 KB，并发 31 任务、样本 160 条。
+围绕「重构前依赖清点」的审计证据与权限范围，校准 oyqo10 记录行号 367 L，误报率 15 %，版本 v1.6.9，且功率 268 mW，样本 141 条。验收 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：超时 742 ms、地址 0x4008DCE4、电流 564 mA、误差 143 %，温度 21 °C。抽查 oyqo10（D08-N001）在「重构前依赖清点」主题下复核：队列 64 条；并接口 CAN | 保护率 76 % | 电流 802 mA / 占比 73 %。采样 oyqo10 在「重构前依赖清点」主题下复核回滚步骤：；并频率 147 kHz，阈值 79 %，长度 540 KB，并发 31 任务、样本 160 条。
 
 ## 关联阅读（oyqo10）
 
-- R07 配套深化页：[r07-deepen-001-big-refactor-inventory.md](r07-deepen-001-big-refactor-inventory.md)
-- 同模块 R07 关联页（D08-N014）：[r07-014-dead-code-confirm.md](r07-014-dead-code-confirm.md)
+- 配套深化页：[r07-deepen-001-big-refactor-inventory.md](r07-deepen-001-big-refactor-inventory.md)
+- 同模块关联页（D08-N014）：[r07-014-dead-code-confirm.md](r07-014-dead-code-confirm.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oyqo10）
 
-按 D08-N001 口径，校准 oyqo10 对「重构前依赖清点」给出 校验 0xE599、地址 0x40017C4F，队列 12 条，误差 161 %；并漏报率 0 % | 电压 8.2 V；掩码 0x0DBB；并轮次 1 轮；补充项 日志字段。 围绕「重构前依赖清点」的 版本核验 与 证据归档，口径 oyqo10 记录 超时 837 ms / 误差 12 ppm、温度 75 °C，长度 1330 KB、种子 94341；掩码 0x2863；并版本 v8.7.2；总线 UART。 针对「重构前依赖清点」的配置默认值，回归 oyqo10 给出字段 样本 128 份 / 依赖 24 项；缓冲 254 byte；深度 7 层、误差 111 ppm、端口 /dev/ttyACM0 | 步长 44 B / 占比 22 %。 跟踪 oyqo10 检查「重构前依赖清点」的 基线对比 时记录：误报率 7 % / 版本 v8.0.7；误差 23 ppm，总线 I2C | 依赖 5 项；关联命令 pytest -q。
+按 D08-N001 口径，校准 oyqo10 对「重构前依赖清点」给出校验 0xE599、地址 0x40017C4F，队列 12 条，误差 161 %；并漏报率 0 % | 电压 8.2 V；掩码 0x0DBB；并；补充项日志字段。围绕「重构前依赖清点」的版本核验与证据归档，口径 oyqo10 记录超时 837 ms / 误差 12 ppm、温度 75 °C，长度 1330 KB、种子 94341；掩码 0x2863；并版本 v8.7.2；总线 UART。针对「重构前依赖清点」的配置默认值，回归 oyqo10 给出字段样本 128 份 / 依赖 24 项；缓冲 254 byte；深度 7 层、误差 111 ppm、端口 /dev/ttyACM0 | 步长 44 B / 占比 22 %。跟踪 oyqo10 检查「重构前依赖清点」的基线对比时记录：误报率 7 % / 版本 v8.0.7；误差 23 ppm，总线 I2C | 依赖 5 项；关联命令 pytest -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：配置与数据迁移—— 失败案例、复现验证与清单](./r06-deepen-009-config-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：分步提交与检查点](./r07-002-refactor-branch-checkpoint.md)

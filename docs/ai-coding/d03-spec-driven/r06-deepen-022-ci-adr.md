@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：CI 回归门禁 的ADR 决策记录——R06 失败案例、复现验证与清单"
-description: "CI 回归门禁 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "ci", "adr", "deepen"]
+title: "深化：规格驱动：CI 回归门禁的ADR 决策记录—— 失败案例、复现验证与清单"
+description: "CI 回归门禁 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-022-ci-adr.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：CI 回归门禁 的ADR 决策记录——R06 失败案例、复现验证与清单
+# 规格驱动：CI 回归门禁的ADR 决策记录—— 失败案例、复现验证与清单
 
-核对 nqtx53：频率 558 kHz；阈值 74 %；温度 39 °C；时钟 110 MHz。 样例 nqtx53：电流 340 mA、接口 SPI、重试 5 轮、时钟 205 MHz；主题 CI 回归门禁 · ADR 决策记录。 示例 nqtx53：功率 771 mW、电流 29 mA、步长 27 KB、样本 32 组、阈值 68 %。
+核对 nqtx53：频率 558 kHz；阈值 74 %；温度 39 °C；时钟 110 MHz。样例 nqtx53：电流 340 mA、接口 SPI、重试 5 轮、时钟 205 MHz；主题 CI 回归门禁 · ADR 决策记录。示例 nqtx53：功率 771 mW、电流 29 mA、步长 27 KB、样本 32 组、阈值 68 %。
 
 ## 适用范围与核验口径（glgdld）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 nqtx53：电压 3.4 V；掩码 0xA6D6；样本 29 组；偏移 0xAF82。 核对 nqtx53：步长 35 KB、偏移 0x26AD、频率 137 kHz、接口 SPI、电流 393 mA、样本 28 条。 跟踪 nqtx53：校验 0x53E1，样本 33 条，频率 114 kHz，偏移 0xAF82，重试 6 轮，温度 78 °C。
+配置 nqtx53：电压 3.4 V；掩码 0xA6D6；样本 29 组；偏移 0xAF82。核对 nqtx53：步长 35 KB、偏移 0x26AD、频率 137 kHz、接口 SPI、电流 393 mA、样本 28 条。跟踪 nqtx53：校验 0x53E1，样本 33 条，频率 114 kHz，偏移 0xAF82，重试 6 轮，温度 78 °C。
 
 ## 核心要点（8 条）（glgdld）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-022） |
 | `pytest -q -k ci_adr --junitxml=reports/ci-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-022） |
 
-示例 nqtx53：时钟 150 MHz；电压 2.6 V；重试 5 轮；电流 32 mA；阈值 81 %；超时 251 ms。 基线 nqtx53：接口 CAN、掩码 0xA6D6、电流 754 mA、频率 472 kHz、校验 0x5BB2。 跟踪 nqtx53：校验 0x53E1；偏移 0x26AD；接口 PWM；掩码 0x9748。
+示例 nqtx53：时钟 150 MHz；电压 2.6 V；重试 5 轮；电流 32 mA；阈值 81 %；超时 251 ms。基线 nqtx53：接口 CAN、掩码 0xA6D6、电流 754 mA、频率 472 kHz、校验 0x5BB2。跟踪 nqtx53：校验 0x53E1；偏移 0x26AD；接口 PWM；掩码 0x9748。
 
 ```markdown
 # ADR-029：CI 回归门禁 · ADR 决策记录 的决策记录
@@ -140,27 +138,31 @@ def test_acceptance_ci_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0B8 / 104 MHz / 194 ms / 3.4 V / 60% / 248 KB / R06-D03 / E0310 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0B8 / 104 MHz / 194 ms / 3.4 V / 60% / 248 KB / E0310 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（glgdld）
 
-核对 nqtx53：总线 DMA，电压 2.2 V，样本 31 份，偏移 0xAF82，时钟 125 MHz。 验收 nqtx53：频率 762 kHz、时钟 54 MHz、步长 61 B、样本 54 组、电压 2.8 V。 示例 nqtx53：电流 629 mA；接口 UART；频率 261 kHz；偏移 0xAF82；超时 510 ms；命令 pytest --collect-only -q。
+核对 nqtx53：总线 DMA，电压 2.2 V，样本 31 份，偏移 0xAF82，时钟 125 MHz。验收 nqtx53：频率 762 kHz、时钟 54 MHz、步长 61 B、样本 54 组、电压 2.8 V。示例 nqtx53：电流 629 mA；接口 UART；频率 261 kHz；偏移 0xAF82；超时 510 ms；命令 pytest --collect-only -q。
 
-复核 nqtx53：电压 2.8 V；步长 56 KB；阈值 69 %；样本 100 份。 示例 nqtx53：接口 UART；样本 34 条；电压 2.1 V；电流 464 mA。 基线 nqtx53：校验 0x53E1；样本 19 组；重试 5 次；步长 18 B；电流 767 mA。
+复核 nqtx53：电压 2.8 V；步长 56 KB；阈值 69 %；样本 100 份。示例 nqtx53：接口 UART；样本 34 条；电压 2.1 V；电流 464 mA。基线 nqtx53：校验 0x53E1；样本 19 组；重试 5 次；步长 18 B；电流 767 mA。
 
-示例 nqtx53：总线 UART；掩码 0xA6D6；温度 74 °C；超时 531 ms；校验 0x5BB2。 记录 nqtx53：超时 247 ms，功率 239 mW，频率 30 kHz，步长 31 KB，总线 ADC，阈值 57 %。 复核 nqtx53：总线 DMA，阈值 85 %，接口 ADC，步长 6 KB，温度 19 °C，偏移 0x6307。 样例 nqtx53：校验 0x53E1，步长 23 B，重试 3 次，接口 ADC。 跟踪 nqtx53：频率 444 kHz；温度 20 °C；电流 597 mA；总线 CAN。
+示例 nqtx53：总线 UART；掩码 0xA6D6；温度 74 °C；超时 531 ms；校验 0x5BB2。记录 nqtx53：超时 247 ms，功率 239 mW，频率 30 kHz，步长 31 KB，总线 ADC，阈值 57 %。复核 nqtx53：总线 DMA，阈值 85 %，接口 ADC，步长 6 KB，温度 19 °C，偏移 0x6307。样例 nqtx53：校验 0x53E1，步长 23 B，重试 3 次，接口 ADC。跟踪 nqtx53：频率 444 kHz；温度 20 °C；电流 597 mA；总线 CAN。
 
 ## 关联阅读（glgdld）
 
-- R06 基础页：[r06-022-ci-adr.md](r06-022-ci-adr.md)
-- 同模块 R06 关联页（D03-new-018）：[r06-018-hil-contract.md](r06-018-hil-contract.md)
+- 基础页：[r06-022-ci-adr.md](r06-022-ci-adr.md)
+- 同模块关联页（D03-new-018）：[r06-018-hil-contract.md](r06-018-hil-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（glgdld）
 
-口径 nqtx53：电流 239 mA、偏移 0x26AD、步长 54 B、电压 1.9 V、温度 79 °C、功率 258 mW。 记录 nqtx53：电压 2.4 V；频率 510 kHz；电流 733 mA；温度 27 °C；接口 GPIO。 核对 nqtx53：电压 3.0 V，偏移 0x26AD，阈值 78 %，总线 CAN，接口 GPIO。 验收 nqtx53：频率 497 kHz、电流 434 mA、校验 0x43D1、超时 598 ms。 提醒 nqtx53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · ADR 决策记录」记录不符以官方最新页面为准。 核对 nqtx53：记录 D03-deepen-022 的主题为「CI 回归门禁 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+口径 nqtx53：电流 239 mA、偏移 0x26AD、步长 54 B、电压 1.9 V、温度 79 °C、功率 258 mW。记录 nqtx53：电压 2.4 V；频率 510 kHz；电流 733 mA；温度 27 °C；接口 GPIO。核对 nqtx53：电压 3.0 V，偏移 0x26AD，阈值 78 %，总线 CAN，接口 GPIO。验收 nqtx53：频率 497 kHz、电流 434 mA、校验 0x43D1、超时 598 ms。提醒 nqtx53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · ADR 决策记录」记录不符以官方最新页面为准。核对 nqtx53：记录 D03-deepen-022 的主题为「CI 回归门禁 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CI 回归门禁的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-021-ci-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：代码审查流程的PRD 与验收标准](./r07-001-review-workflow-prd.md)

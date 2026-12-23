@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：OpenHands 的代码审查、审计与核验边界"
-description: "OpenHands 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "openhands"]
+title: " 工具事实卡：OpenHands 的代码审查、审计与核验边界"
+description: "OpenHands 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "openhands"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：OpenHands 的代码审查、审计与核验边界
+# 工具事实卡：OpenHands 的代码审查、审计与核验边界
 
-按 D01-N015 口径，配置 evci53 对「OpenHands 的审查、审计与核验事实卡」给出 阈值 76 %、掩码 0x2E55；版本 v6.5.1 | 缓冲 252 byte / 步长 2 B，并发 25 任务；依赖 21 项，种子 13643；补充项 测试断言。 围绕「OpenHands 的审查、审计与核验事实卡」的 错误路径 与 版本核验，抽查 evci53 记录 掩码 0x3CC4 / 电压 19.2 V | 电流 625 mA，队列 26 项 / 重试 8 次；并阈值 55 %。 验收 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核 性能基线：频率 44 kHz，掩码 0x7B5A | 接口 SPI / 漏报率 3 % / 缓冲 23 KB，覆盖率 78 % | 版本 v5.4.6。
+按 D01-N015 口径，配置 evci53 对「OpenHands 的审查、审计与核验事实卡」给出阈值 76 %、掩码 0x2E55；版本 v6.5.1 | 缓冲 252 byte / 步长 2 B，并发 25 任务；依赖 21 项，种子 13643；补充项测试断言。围绕「OpenHands 的审查、审计与核验事实卡」的错误路径与版本核验，抽查 evci53 记录掩码 0x3CC4 / 电压 19.2 V | 电流 625 mA，队列 26 项 / 重试 8 次；并阈值 55 %。验收 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核性能基线：频率 44 kHz，掩码 0x7B5A | 接口 SPI / 漏报率 3 % / 缓冲 23 KB，覆盖率 78 % | 版本 v5.4.6。
 
 ## 适用范围与核验口径（evci53）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核 版本核验：重试 1 轮、温度 92 °C；并误报率 14 %，占比 37 %，偏移 0x0A43 | 电流 885 mA，总线 DMA。 记录 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 许可条款 时记录：端口 /dev/ttyACM0 | 深度 7 层，校验 0xF98B / 电压 3.8 V / 保护率 76 %；并种子 84126；关联命令 openhands --version。 围绕「OpenHands 的审查、审计与核验事实卡」的 兼容接口 与 测试断言，演练 evci53 记录 电流 771 mA，电压 22.7 V；并覆盖率 96 %；并发 25 线程 / 误报率 18 %。
+记录 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核版本核验：重试 1 轮、温度 92 °C；并误报率 14 %，占比 37 %，偏移 0x0A43 | 电流 885 mA，总线 DMA。记录 evci53 检查「OpenHands 的审查、审计与核验事实卡」的许可条款时记录：端口 /dev/ttyACM0 | 深度 7 层，校验 0xF98B / 电压 3.8 V / 保护率 76 %；并种子 84126；关联命令 openhands --version。围绕「OpenHands 的审查、审计与核验事实卡」的兼容接口与测试断言，演练 evci53 记录电流 771 mA，电压 22.7 V；并覆盖率 96 %；并发 25 线程 / 误报率 18 %。
 
 ## 核心要点（8 条）（evci53）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（SPI / 72 ms / 0x002B / E0162 / 核验日期：2026-12-17）（D01-N015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（SPI / 72 ms / 0x002B / E0162 / 核验日期：2026-12-17）（D01-N015）
 2. 非交互审查需限制轮数与超时：`openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 84`，输出只写入 reports/ 目录（UART / 79 ms / 0x0925 / E0167 / 核验日期：2026-12-17）（D01-N015）
 3. 配置文件位置为 config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 86 ms / 0x08AD / E0172 / 核验日期：2026-12-17）（D01-N015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置设置为只读并限制参数范围（ADC / 93 ms / 0x0622 / E0177 / 核验日期：2026-12-17）（D01-N015）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/openhands.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N015） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N015） |
 
-拆解 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 资源释放路径 时记录：样本 237 条，且队列 35 条；掩码 0x7134；并总线 ADC，误差 64 ppm | 漏报率 0 %，电压 12.9 V；步长 6 KB；关联命令 openhands --version。 提醒 evci53：本页「OpenHands 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N015 记录不符，以官方最新页面为准并登记差异。 核对 evci53（D01-N015）在「OpenHands 的审查、审计与核验事实卡」主题下复核：轮次 9 次，步长 85 KB；并缓冲 244 byte，温度 95 °C，用例 10 个。
+拆解 evci53 检查「OpenHands 的审查、审计与核验事实卡」的资源释放路径时记录：样本 237 条，且队列 35 条；掩码 0x7134；并总线 ADC，误差 64 ppm | 漏报率 0 %，电压 12.9 V；步长 6 KB；关联命令 openhands --version。提醒 evci53：本页「OpenHands 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N015 记录不符，以官方最新页面为准并登记差异。核对 evci53（D01-N015）在「OpenHands 的审查、审计与核验事实卡」主题下复核：步长 85 KB；并缓冲 244 byte，温度 95 °C，用例 10 个。
 
 ```toml
 model = "provider/model-id"
@@ -105,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（evci53）
 
 - **事实 1：** 工具名称：OpenHands；形态：云端/容器代理；CLI 入口：openhands；核验日期 2026-12-17（0x01D8 / 179 ms / 2.6 V / ADC / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N015）
-- **事实 2：** 非交互命令示例：openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 84，超时口径 84 秒，最大轮数 7（0x052B / 192 ms / 2.7 V / CAN / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N015）
+- **事实 2：** 非交互命令示例：openhands --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 84，超时口径 84 秒，最大轮数 7（0x052B / 192 ms / 2.7 V / CAN / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N015）
 - **事实 3：** 配置文件：config.toml；权限拒绝项包含 .env、rm 与 curl（0x09BB / 205 ms / 2.8 V / PWM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N015）
 - **事实 4：** MCP/扩展接入：MCP 工具接入；只读模式优先，输入参数由 JSON Schema 校验（0x0718 / 218 ms / 2.9 V / I2C / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N015）
 - **事实 5：** 审查门禁：Docker 沙箱；JUnit 报告写入 reports/openhands.xml（0x035C / 231 ms / 3.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N015）
@@ -152,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0C3 / 112 MHz / 205 ms / 3.1 V / 77% / 259 KB / R07-D01 / E0432 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0C3 / 112 MHz / 205 ms / 3.1 V / 77% / 259 KB / E0432 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（evci53）
 
-核对 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 成本口径 时记录：行号 474 L | 重试 4 次、电压 13.9 V；步长 12 KB，总线 I2C；并深度 5 级；偏移 0x00B1；关联命令 openhands --version。 审查 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核 输出格式：重试 4 次 | 电流 606 mA；并超时 71 ms；依赖 13 个；误报率 7 %；端口 /dev/ttyACM0 / 样本 143 份。 按 D01-N015 口径，示例 evci53 对「OpenHands 的审查、审计与核验事实卡」给出 误差 154 ppm，且缓冲 169 byte，样本 71 组 | 端口 /dev/ttyUSB0，重试 7 轮；补充项 性能基线。
+核对 evci53 检查「OpenHands 的审查、审计与核验事实卡」的成本口径时记录：行号 474 L | 重试 4 次、电压 13.9 V；步长 12 KB，总线 I2C；并深度 5 级；偏移 0x00B1；关联命令 openhands --version。审查 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核输出格式：重试 4 次 | 电流 606 mA；并超时 71 ms；依赖 13 个；误报率 7 %；端口 /dev/ttyACM0 / 样本 143 份。按 D01-N015 口径，示例 evci53 对「OpenHands 的审查、审计与核验事实卡」给出误差 154 ppm，且缓冲 169 byte，样本 71 组 | 端口 /dev/ttyUSB0，重试 7 轮；补充项性能基线。
 
-配置 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 证据归档 时记录：用例 20 条 | 耗时 26 ms / 行号 245 L，漏报率 8 %、功率 367 mW、频率 127 kHz；关联命令 openhands --version。 按 D01-N015 口径，留档 evci53 对「OpenHands 的审查、审计与核验事实卡」给出 频率 80 kHz，误差 11 %，掩码 0x5343、功率 526 mW | 深度 8 层；补充项 版本核验。 跟踪 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 只读模式 时记录：占比 76 % / 行号 16 L / 接口 ADC，且轮次 3 次 / 漏报率 1 %、版本 v3.3.7；关联命令 openhands --version。
+配置 evci53 检查「OpenHands 的审查、审计与核验事实卡」的证据归档时记录：用例 20 条 | 耗时 26 ms / 行号 245 L，漏报率 8 %、功率 367 mW、频率 127 kHz；关联命令 openhands --version。按 D01-N015 口径，留档 evci53 对「OpenHands 的审查、审计与核验事实卡」给出频率 80 kHz，误差 11 %，掩码 0x5343、功率 526 mW | 深度 8 层；补充项版本核验。跟踪 evci53 检查「OpenHands 的审查、审计与核验事实卡」的只读模式时记录：占比 76 % / 行号 16 L / 接口 ADC，且漏报率 1 %、版本 v3.3.7；关联命令 openhands --version。
 
-抽查 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核 版本核验：漏报率 3 %；误报率 14 %，超时 126 ms；并耗时 347 ms，轮次 6 次 / 缓冲 137 KB；掩码 0x3D2D。 复算 evci53（D01-N015）在「OpenHands 的审查、审计与核验事实卡」主题下复核：耗时 105 ms，电流 816 mA，频率 190 kHz | 电压 6.7 V、依赖 6 项。 演练 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 审计证据 时记录：功率 733 mW；并用例 32 条；掩码 0x2C4D / 依赖 19 项；超时 70 ms；并温度 70 °C、长度 1130 byte、缓冲 188 KB；关联命令 openhands --version。 归档 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核 版本核验：版本 v8.9.5 / 掩码 0xCD58，步长 71 B，轮次 8 次；误报率 11 % | 接口 CAN，且用例 32 个。
+抽查 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核版本核验：漏报率 3 %；误报率 14 %，超时 126 ms；并耗时 347 ms，缓冲 137 KB；掩码 0x3D2D。复算 evci53（D01-N015）在「OpenHands 的审查、审计与核验事实卡」主题下复核：耗时 105 ms，电流 816 mA，频率 190 kHz | 电压 6.7 V、依赖 6 项。演练 evci53 检查「OpenHands 的审查、审计与核验事实卡」的审计证据时记录：功率 733 mW；并用例 32 条；掩码 0x2C4D / 依赖 19 项；超时 70 ms；并温度 70 °C、长度 1130 byte、缓冲 188 KB；关联命令 openhands --version。归档 evci53 在「OpenHands 的审查、审计与核验事实卡」主题下复核版本核验：版本 v8.9.5 / 掩码 0xCD58，步长 71 B，；误报率 11 % | 接口 CAN，且用例 32 个。
 
 ## 关联阅读（evci53）
 
-- R07 配套深化页：[r07-deepen-015-openhands.md](r07-deepen-015-openhands.md)
-- 同模块 R07 关联页（D01-N013）：[r07-013-qwen-code.md](r07-013-qwen-code.md)
+- 配套深化页：[r07-deepen-015-openhands.md](r07-deepen-015-openhands.md)
+- 同模块关联页（D01-N013）：[r07-013-qwen-code.md](r07-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（evci53）
 
-口径 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 配置差异 时记录：版本 v9.8.0，校验 0x6415；阈值 66 % / 覆盖率 61 %；保护率 98 % / 误报率 4 %；关联命令 openhands --version。 围绕「OpenHands 的审查、审计与核验事实卡」的 人工裁决 与 依赖版本，样例 evci53 记录 总线 ADC，缓冲 128 byte；电压 28.2 V，电流 739 mA，并发 24 任务、误差 29 ppm，且轮次 5 轮，校验 0x88EA。 核对 evci53 检查「OpenHands 的审查、审计与核验事实卡」的 权限白名单 时记录：耗时 188 ms；保护率 72 %，队列 24 条、长度 2692 byte，且缓冲 60 KB / 深度 5 级、偏移 0x0828；并超时 363 ms；关联命令 openhands --version。 针对「OpenHands 的审查、审计与核验事实卡」的证据归档，复算 evci53 给出字段 保护率 85 %、行号 540 L；深度 4 层；误报率 3 %；功率 166 mW。
+口径 evci53 检查「OpenHands 的审查、审计与核验事实卡」的配置差异时记录：版本 v9.8.0，校验 0x6415；阈值 66 % / 覆盖率 61 %；保护率 98 % / 误报率 4 %；关联命令 openhands --version。围绕「OpenHands 的审查、审计与核验事实卡」的人工裁决与依赖版本，样例 evci53 记录总线 ADC，缓冲 128 byte；电压 28.2 V，电流 739 mA，并发 24 任务、误差 29 ppm，且校验 0x88EA。核对 evci53 检查「OpenHands 的审查、审计与核验事实卡」的权限白名单时记录：耗时 188 ms；保护率 72 %，队列 24 条、长度 2692 byte，且缓冲 60 KB / 深度 5 级、偏移 0x0828；并超时 363 ms；关联命令 openhands --version。针对「OpenHands 的审查、审计与核验事实卡」的证据归档，复算 evci53 给出字段保护率 85 %、行号 540 L；深度 4 层；误报率 3 %；功率 166 mW。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - All-Hands-AI/OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Goose 的代码审查、审计与核验边界](./r07-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：JetBrains AI Assistant 的代码审查、审计与核验边界](./r07-016-jetbrains-ai.md)

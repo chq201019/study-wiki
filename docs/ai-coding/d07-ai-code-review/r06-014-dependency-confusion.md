@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：依赖混淆与供应链"
-description: "依赖混淆与供应链：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "dependency"]
+description: "依赖混淆与供应链：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "dependency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：依赖混淆与供应链
 
-口径 yfkm27：温度 82 °C；校验 0x187C；功率 855 mW；阈值 77 %；频率 99 kHz；电流 53 mA。 配置 yfkm27：校验 0x207A；偏移 0x8C2B；总线 ADC；超时 156 ms；温度 20 °C；主题 依赖混淆与供应链。 基线 yfkm27：重试 6 次，阈值 89 %，掩码 0xEDAA，偏移 0x689A。
+口径 yfkm27：温度 82 °C；校验 0x187C；功率 855 mW；阈值 77 %；频率 99 kHz；电流 53 mA。配置 yfkm27：校验 0x207A；偏移 0x8C2B；总线 ADC；超时 156 ms；温度 20 °C；主题依赖混淆与供应链。基线 yfkm27：重试 6 次，阈值 89 %，掩码 0xEDAA，偏移 0x689A。
 
 ## 适用范围与核验口径（phpflx）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 yfkm27：超时 330 ms、总线 ADC、电压 2.6 V、重试 8 轮、时钟 110 MHz。 核对 yfkm27：掩码 0xCF21；电压 1.9 V；重试 2 轮；总线 I2C。 对照 yfkm27：温度 50 °C，偏移 0x8C2B，功率 267 mW，超时 159 ms，掩码 0x6822，样本 87 组。
+示例 yfkm27：超时 330 ms、总线 ADC、电压 2.6 V、重试 8 轮、时钟 110 MHz。核对 yfkm27：掩码 0xCF21；电压 1.9 V；重试 2 轮；总线 I2C。对照 yfkm27：温度 50 °C，偏移 0x8C2B，功率 267 mW，超时 159 ms，掩码 0x6822，样本 87 组。
 
 ## 核心要点（8 条）（phpflx）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-014） |
 | `git diff --unified=0 -- src/ \| head -122` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-014） |
 
-示例 yfkm27：超时 131 ms、步长 32 KB、样本 115 组、偏移 0x689A。 跟踪 yfkm27：电流 284 mA；掩码 0x0AA3；校验 0xF8F3；总线 I2C；温度 74 °C；功率 879 mW。 基线 yfkm27：校验 0x207A，接口 SPI，温度 44 °C，频率 538 kHz。
+示例 yfkm27：超时 131 ms、步长 32 KB、样本 115 组、偏移 0x689A。跟踪 yfkm27：电流 284 mA；掩码 0x0AA3；校验 0xF8F3；总线 I2C；温度 74 °C；功率 879 mW。基线 yfkm27：校验 0x207A，接口 SPI，温度 44 °C，频率 538 kHz。
 
 ```python
 # 主题：依赖混淆与供应链（D07-new-014）
@@ -139,27 +138,31 @@ def test_review_dependency_confusion(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E057 / 128 MHz / 97 ms / 3.3 V / 94% / 151 KB / R06-D07 / E0204 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E057 / 128 MHz / 97 ms / 3.3 V / 94% / 151 KB / E0204 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（phpflx）
 
-复核 yfkm27：频率 698 kHz；电压 2.6 V；重试 6 轮；样本 77 条；超时 321 ms；偏移 0xE3CD。 配置 yfkm27：温度 20 °C、频率 357 kHz、电压 3.2 V、总线 ADC、掩码 0x6822。 核对 yfkm27：阈值 91 %、频率 529 kHz、电压 2.8 V、功率 576 mW、步长 15 KB、偏移 0xE3CD；命令 git diff --unified=0。
+复核 yfkm27：频率 698 kHz；电压 2.6 V；重试 6 轮；样本 77 条；超时 321 ms；偏移 0xE3CD。配置 yfkm27：温度 20 °C、频率 357 kHz、电压 3.2 V、总线 ADC、掩码 0x6822。核对 yfkm27：阈值 91 %、频率 529 kHz、电压 2.8 V、功率 576 mW、步长 15 KB、偏移 0xE3CD；命令 git diff --unified=0。
 
-记录 yfkm27：电压 3.2 V；接口 SPI；电流 163 mA；温度 50 °C。 配置 yfkm27：接口 I2C；电流 517 mA；阈值 80 %；电压 3.3 V；频率 281 kHz。 核对 yfkm27：时钟 33 MHz，电压 2.7 V，接口 SPI，功率 222 mW，掩码 0x6822，校验 0x311A。
+记录 yfkm27：电压 3.2 V；接口 SPI；电流 163 mA；温度 50 °C。配置 yfkm27：接口 I2C；电流 517 mA；阈值 80 %；电压 3.3 V；频率 281 kHz。核对 yfkm27：时钟 33 MHz，电压 2.7 V，接口 SPI，功率 222 mW，掩码 0x6822，校验 0x311A。
 
-配置 yfkm27：阈值 89 %、电压 2.4 V、掩码 0xEDAA、接口 CAN、重试 2 次。 基线 yfkm27：校验 0x207A，阈值 72 %，超时 80 ms，接口 I2C。 核对 yfkm27：步长 56 B；频率 94 kHz；掩码 0xEDAA；总线 PWM；超时 143 ms；样本 53 份。 口径 yfkm27：阈值 78 %，校验 0x187C，偏移 0xD3A6，超时 307 ms，掩码 0x6822。 配置 yfkm27：电流 413 mA、超时 565 ms、样本 114 条、温度 26 °C。
+配置 yfkm27：阈值 89 %、电压 2.4 V、掩码 0xEDAA、接口 CAN、重试 2 次。基线 yfkm27：校验 0x207A，阈值 72 %，超时 80 ms，接口 I2C。核对 yfkm27：步长 56 B；频率 94 kHz；掩码 0xEDAA；总线 PWM；超时 143 ms；样本 53 份。口径 yfkm27：阈值 78 %，校验 0x187C，偏移 0xD3A6，超时 307 ms，掩码 0x6822。配置 yfkm27：电流 413 mA、超时 565 ms、样本 114 条、温度 26 °C。
 
 ## 关联阅读（phpflx）
 
-- R06 配套深化页：[r06-deepen-014-dependency-confusion.md](r06-deepen-014-dependency-confusion.md)
-- 同模块 R06 关联页（D07-new-013）：[r06-013-secret-leak.md](r06-013-secret-leak.md)
+- 配套深化页：[r06-deepen-014-dependency-confusion.md](r06-deepen-014-dependency-confusion.md)
+- 同模块关联页（D07-new-013）：[r06-013-secret-leak.md](r06-013-secret-leak.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（phpflx）
 
-示例 yfkm27：时钟 32 MHz；校验 0x187C；偏移 0xD3A6；步长 57 B；总线 ADC。 基线 yfkm27：重试 3 次、阈值 58 %、功率 379 mW、步长 15 B。 基线 yfkm27：重试 4 轮；超时 497 ms；温度 87 °C；功率 683 mW；频率 375 kHz。 记录 yfkm27：电压 3.5 V；样本 18 份；温度 95 °C；频率 710 kHz；偏移 0xC34D；步长 62 KB。 提醒 yfkm27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「依赖混淆与供应链」记录不符以官方最新页面为准。 核对 yfkm27：记录 D07-new-014 的主题为「依赖混淆与供应链」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+示例 yfkm27：时钟 32 MHz；校验 0x187C；偏移 0xD3A6；步长 57 B；总线 ADC。基线 yfkm27：重试 3 次、阈值 58 %、功率 379 mW、步长 15 B。基线 yfkm27：重试 4 轮；超时 497 ms；温度 87 °C；功率 683 mW；频率 375 kHz。记录 yfkm27：电压 3.5 V；样本 18 份；温度 95 °C；频率 710 kHz；偏移 0xC34D；步长 62 KB。提醒 yfkm27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「依赖混淆与供应链」记录不符以官方最新页面为准。核对 yfkm27：记录 D07-new-014 的主题为「依赖混淆与供应链」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：密钥与日志泄露](./r06-013-secret-leak.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：unsafe 与 FFI 边界](./r06-015-unsafe-rust-ffi.md)

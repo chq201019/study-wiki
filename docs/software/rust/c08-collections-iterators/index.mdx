@@ -1,52 +1,95 @@
 ---
 title: "C08 集合与迭代器 · 章节索引"
-description: "C08 集合与迭代器 章节索引：掌握 Vec、String、HashMap、BTreeMap 与迭代器适配器、闭包捕获，完成词频统计等典型数据处理任务"
-tags:
-  - "round/r01"
-  - "branch/b"
-  - "rust"
-  - "rust-tutorial"
-  - "c08-collections-iterators"
-category: "Rust 教程"
-round: "R01"
-updated: "2026-12-16"
-edition: "2024"
-toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+description: "C08 集合与迭代器章节索引：掌握 Vec、String、HashMap、BTreeMap 与迭代器适配器、闭包捕获，完成词频统计等典型数据处理任务"
+sidebar_label: "章节索引"
+sidebar_position: 1
 ---
 
 # C08 集合与迭代器
 
-> 本章共 **25 节**。掌握 Vec、String、HashMap、BTreeMap 与迭代器适配器、闭包捕获，完成词频统计等典型数据处理任务。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
 
-返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
 
-## 本章节目
+## 主线正文（40 节）
 
-1. [C08 集合与迭代器 实验 01：Vec 增删改查](./r01-lab-01.md) — `r01-lab-01`
-2. [C08 集合与迭代器 实验 02：Vec 容量与扩容](./r01-lab-02.md) — `r01-lab-02`
-3. [C08 集合与迭代器 实验 03：String 拼接实验](./r01-lab-03.md) — `r01-lab-03`
-4. [C08 集合与迭代器 实验 04：HashMap 插入查询](./r01-lab-04.md) — `r01-lab-04`
-5. [C08 集合与迭代器 实验 05：HashMap entry API](./r01-lab-05.md) — `r01-lab-05`
-6. [C08 集合与迭代器 实验 06：BTreeMap 有序遍历](./r01-lab-06.md) — `r01-lab-06`
-7. [C08 集合与迭代器 实验 07：HashSet 去重](./r01-lab-07.md) — `r01-lab-07`
-8. [C08 集合与迭代器 实验 08：VecDeque 队列](./r01-lab-08.md) — `r01-lab-08`
-9. [C08 集合与迭代器 实验 09：迭代器 map 与 filter](./r01-lab-09.md) — `r01-lab-09`
-10. [C08 集合与迭代器 实验 10：collect 类型推断](./r01-lab-10.md) — `r01-lab-10`
-11. [C08 集合与迭代器 实验 11：闭包捕获与 move](./r01-lab-11.md) — `r01-lab-11`
-12. [C08 集合与迭代器 实验 12：词频统计实验](./r01-lab-12.md) — `r01-lab-12`
-13. [C08 集合与迭代器 错误案例 01：E0382 迭代器所有权转移](./r01-err-01.md) — `r01-err-01`
-14. [C08 集合与迭代器 错误案例 02：E0502 遍历时修改集合](./r01-err-02.md) — `r01-err-02`
-15. [C08 集合与迭代器 错误案例 03：E0282 collect 类型无法推断](./r01-err-03.md) — `r01-err-03`
-16. [C08 集合与迭代器 错误案例 04：E0277 键未实现 Hash/Eq](./r01-err-04.md) — `r01-err-04`
-17. [C08 集合与迭代器 错误案例 05：E0308 迭代器项类型不匹配](./r01-err-05.md) — `r01-err-05`
-18. [C08 集合与迭代器 错误案例 06：E0499 闭包可变借用冲突](./r01-err-06.md) — `r01-err-06`
-19. [C08 集合与迭代器 API 与工具链 01：Vec::retain/sort/dedup](./r01-api-01.md) — `r01-api-01`
-20. [C08 集合与迭代器 API 与工具链 02：HashMap::entry 与 or_insert](./r01-api-02.md) — `r01-api-02`
-21. [C08 集合与迭代器 API 与工具链 03：Iterator::fold/scan/flat_map](./r01-api-03.md) — `r01-api-03`
-22. [C08 集合与迭代器 API 与工具链 04：std::collections 选择矩阵](./r01-api-04.md) — `r01-api-04`
-23. [C08 集合与迭代器 习题讲解 01：概念：迭代器惰性求值](./r01-ex-01.md) — `r01-ex-01`
-24. [C08 集合与迭代器 习题讲解 02：找错：边遍历边 push](./r01-ex-02.md) — `r01-ex-02`
-25. [C08 集合与迭代器 习题讲解 03：编程题：词频统计 Top N](./r01-ex-03.md) — `r01-ex-03`
+1. [s01 · C08 集合与迭代器 Vec 容量、扩容策略与 with_capacity](./r04-s01-vec-capacity-growth.md)
+2. [s02 · C08 集合与迭代器切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md)
+3. [s03 · C08 集合与迭代器 Vec retain 与 drain 批量清理](./r04-s03-vec-retain-drain.md)
+4. [s04 · C08 集合与迭代器 String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md)
+5. [s05 · C08 集合与迭代器 String 拼接、format 与 parse 转换](./r04-s05-string-push-format-parse.md)
+6. [s06 · C08 集合与迭代器 HashMap entry API 一次查找更新](./r04-s06-hashmap-entry-api.md)
+7. [s07 · C08 集合与迭代器 BTreeMap 有序遍历与范围查询](./r04-s07-btreemap-ordered-iteration.md)
+8. [s08 · C08 集合与迭代器 HashSet 与 BTreeSet 去重与集合运算](./r04-s08-hashset-btreeset-ops.md)
+9. [s09 · C08 集合与迭代器 VecDeque 环形缓冲与 rotate 操作](./r04-s09-vecdeque-ring-buffer.md)
+10. [s10 · C08 集合与迭代器哈希随机种子与稳定输出排序策略](./r04-s10-collection-hash-order.md)
+11. [s11 · C08 集合与迭代器 Iterator 与 IntoIterator 的 for 循环脱糖](./r04-s11-iterator-intoiterator.md)
+12. [s12 · C08 集合与迭代器 map 与 filter 惰性适配器组合](./r04-s12-adapter-map-filter.md)
+13. [s13 · C08 集合与迭代器 flat_map 与 chain 展开合并序列](./r04-s13-adapter-flat-map-chain.md)
+14. [s14 · C08 集合与迭代器 zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md)
+15. [s15 · C08 集合与迭代器 collect 目标类型推断与 Turbofish](./r04-s15-consumer-collect.md)
+16. [s16 · C08 集合与迭代器 fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md)
+17. [s17 · C08 集合与迭代器迭代器惰性求值与副作用时机](./r04-s17-iterator-lazy-eval.md)
+18. [s18 · C08 集合与迭代器 DoubleEndedIterator 与 rev 双向消费](./r04-s18-double-ended-iterator.md)
+19. [s19 · C08 集合与迭代器闭包不可变借用捕获与环境观察](./r04-s19-closure-capture-borrow.md)
+20. [s20 · C08 集合与迭代器闭包可变借用捕获与调用约束](./r04-s20-closure-capture-mut.md)
+21. [s21 · C08 集合与迭代器 move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md)
+22. [s22 · C08 集合与迭代器 Fn、FnMut、FnOnce 三阶闭包 trait](./r04-s22-fn-fnmut-fnonce-traits.md)
+23. [s23 · C08 集合与迭代器闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md)
+24. [s24 · C08 集合与迭代器 Cow 借用或拥有数据切换与 to_mut](./r04-s24-cow-borrow-or-owned.md)
+25. [s25 · C08 集合与迭代器集合预分配、引用复用与分配计数](./r04-s25-collection-perf-allocation.md)
+26. [s26 · E0507 借用元素移出](./r04-s26-error-e0507-borrowed-move.md)
+27. [s27 · E0382 into_iter 消费后复用集合](./r04-s27-error-e0382-intoiter-reuse.md)
+28. [s28 · E0502 闭包捕获与集合借用冲突](./r04-s28-error-e0502-closure-capture.md)
+29. [s29 · C08 集合与迭代器迭代器改写循环 20 题精讲（上）](./r04-s29-iterator-rewrite-20q-a.md)
+30. [s30 · C08 集合与迭代器迭代器改写循环 20 题精讲（下）](./r04-s30-iterator-rewrite-20q-b.md)
+31. [s31 · 日志聚合器设计与 E0502 借用冲突](./r04-s31-debug-log-aggregator-e0502.md)
+32. [s32 · 集合选型与文本规范化](./r04-s32-wordfreq-cli-prep.md)
+33. [s33 · 词频统计 collect 类型推断 E0282](./r04-s33-debug-wordfreq-collect-e0282.md)
+34. [s34 · 日志聚合借用链 E0505](./r04-s34-debug-log-borrow-chain-e0505.md)
+35. [s35 · C08 集合与迭代器章末项目「日志聚合器 / 词频统计 CLI」需求与解析](./r04-s35-project-log-spec-parsing.md)
+36. [s36 · C08 集合与迭代器章末项目「日志聚合器 / 词频统计 CLI」集合建模](./r04-s36-project-log-collections.md)
+37. [s37 · C08 集合与迭代器章末项目「日志聚合器 / 词频统计 CLI」迭代器管线](./r04-s37-project-log-iterators.md)
+38. [s38 · C08 集合与迭代器章末项目「日志聚合器 / 词频统计 CLI」错误处理与输出](./r04-s38-project-log-errors-output.md)
+39. [s39 · C08 集合与迭代器章末项目「日志聚合器 / 词频统计 CLI」测试与性能复盘](./r04-s39-project-log-tests-perf.md)
+40. [s40 · C08 集合与迭代器章末项目「日志聚合器 / 词频统计 CLI」验收与交付清单](./r04-s40-project-log-acceptance.md)
+
+## 实验（12 节）
+
+1. [实验 01 · C08 集合与迭代器迭代器借用生命周期与集合不可变](./r03-lab-01.md)
+2. [实验 02 · C08 集合与迭代器闭包 move 捕获与迭代器所有权](./r03-lab-02.md)
+3. [实验 03 · C08 集合与迭代器总线日志按设备聚合的词频统计](./r03-lab-03.md)
+4. [实验 04 · C08 集合与迭代器 VecDeque 环形接收缓冲实践](./r03-lab-04.md)
+5. [实验 05 · C08 集合与迭代器 HashMap entry 统计 I2C 错误码](./r03-lab-05.md)
+6. [实验 06 · C08 集合与迭代器 BTreeMap 稳定输出总线时序记录](./r03-lab-06.md)
+7. [实验 07 · C08 集合与迭代器 filter map fold 链路省分配技巧](./r03-lab-07.md)
+8. [实验 08 · C08 集合与迭代器 iter_mut 原地更新采集样本](./r03-lab-08.md)
+9. [实验 09 · C08 集合与迭代器 split_at_mut 双缓冲并行处理](./r03-lab-09.md)
+10. [实验 10 · C08 集合与迭代器迭代器 zip 对齐时间戳与样本](./r03-lab-10.md)
+11. [实验 11 · C08 集合与迭代器 collect 到 Result 的错误短路](./r03-lab-11.md)
+12. [实验 12 · C08 集合与迭代器 drain 批量发送队列清理](./r03-lab-12.md)
+
+## 错误案例（6 节）
+
+1. [错误案例 01 · C08 集合与迭代器 E0502 迭代时修改日志向量](./r03-err-01.md)
+2. [错误案例 02 · C08 集合与迭代器 E0382 into_iter 消费后复用集合](./r03-err-02.md)
+3. [错误案例 03 · C08 集合与迭代器 E0507 借用元素尝试移出非 Copy 值](./r03-err-03.md)
+4. [错误案例 04 · C08 集合与迭代器 E0599 迭代器适配器方法未导入](./r03-err-04.md)
+5. [错误案例 05 · C08 集合与迭代器 E0282 collect 目标类型无法推断](./r03-err-05.md)
+6. [错误案例 06 · C08 集合与迭代器 E0277 排序或比较缺少 Ord 约束](./r03-err-06.md)
+
+## API 与工具链（4 节）
+
+1. [API 与工具链 01 · C08 集合与迭代器 Iterator 适配器生命周期借用速查](./r03-api-01.md)
+2. [API 与工具链 02 · C08 集合与迭代器 VecDeque 环形 API 与容量管理](./r03-api-02.md)
+3. [API 与工具链 03 · C08 集合与迭代器 HashMap Entry API 聚合模式](./r03-api-03.md)
+4. [API 与工具链 04 · C08 集合与迭代器迭代器 size_hint 与精确长度](./r03-api-04.md)
+
+## 习题讲解（3 节）
+
+1. [习题讲解 01 · iter 与 into_iter 选择](./r03-ex-01.md)
+2. [习题讲解 02 · 闭包捕获可变集合冲突](./r03-ex-02.md)
+3. [习题讲解 03 · CAN 帧日志统计聚合器](./r03-ex-03.md)
 
 ## 本章要点
 
@@ -66,227 +109,6 @@ toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
 - 把未实现 Hash 与 Eq 的自定义类型作为 HashMap 键，或实现 Eq 却违反与 Hash 的一致性约定。
 - 错误理解 sort_by 比较器方向导致排序结果相反，比较器必须返回 Ordering 并保持全序关系。
 
-[//]: # (R02_CHAPTER_START)
-## R02 新增节目（第 2 层 R02）
+---
 
-> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
-
-### R02 新增列表（25 节）
-
-1. [C08 集合与迭代器 r02-lab-01：Vec 扩容与元素移动观察](./r02-lab-01.md) — `r02-lab-01`
-2. [C08 集合与迭代器 r02-lab-02：VecDeque 环形缓冲实现](./r02-lab-02.md) — `r02-lab-02`
-3. [C08 集合与迭代器 r02-lab-03：HashMap 事件计数与 BTreeMap 稳定输出](./r02-lab-03.md) — `r02-lab-03`
-4. [C08 集合与迭代器 r02-lab-04：迭代器惰性求值验证](./r02-lab-04.md) — `r02-lab-04`
-5. [C08 集合与迭代器 r02-lab-05：filter map fold 流水线统计](./r02-lab-05.md) — `r02-lab-05`
-6. [C08 集合与迭代器 r02-lab-06：iter 与 iter_mut 与 into_iter 对比](./r02-lab-06.md) — `r02-lab-06`
-7. [C08 集合与迭代器 r02-lab-07：闭包 move 捕获与线程传值](./r02-lab-07.md) — `r02-lab-07`
-8. [C08 集合与迭代器 r02-lab-08：字符串 chars 与 lines 解析](./r02-lab-08.md) — `r02-lab-08`
-9. [C08 集合与迭代器 r02-lab-09：entry API 聚合日志级别](./r02-lab-09.md) — `r02-lab-09`
-10. [C08 集合与迭代器 r02-lab-10：collect 到 Result 的错误短路](./r02-lab-10.md) — `r02-lab-10`
-11. [C08 集合与迭代器 r02-lab-11：切片排序与去重边界](./r02-lab-11.md) — `r02-lab-11`
-12. [C08 集合与迭代器 r02-lab-12：迭代器 zip 与 enumerate 对齐时间序列](./r02-lab-12.md) — `r02-lab-12`
-13. [C08 集合与迭代器 r02-err-01：E0502 遍历时修改集合借用冲突](./r02-err-01.md) — `r02-err-01`
-14. [C08 集合与迭代器 r02-err-02：E0382 在 into_iter 后使用原集合](./r02-err-02.md) — `r02-err-02`
-15. [C08 集合与迭代器 r02-err-03：E0599 迭代器缺少所需方法导入](./r02-err-03.md) — `r02-err-03`
-16. [C08 集合与迭代器 r02-err-04：E0277 collect 目标类型推断失败](./r02-err-04.md) — `r02-err-04`
-17. [C08 集合与迭代器 r02-err-05：E0507 从借用内容中移出元素](./r02-err-05.md) — `r02-err-05`
-18. [C08 集合与迭代器 r02-err-06：E0432 未导入 VecDeque 所在模块](./r02-err-06.md) — `r02-err-06`
-19. [C08 集合与迭代器 r02-api-01：std::collections::VecDeque 环形队列](./r02-api-01.md) — `r02-api-01`
-20. [C08 集合与迭代器 r02-api-02：HashMap entry 与 or_insert](./r02-api-02.md) — `r02-api-02`
-21. [C08 集合与迭代器 r02-api-03：Iterator::scan 与 fold 状态携带](./r02-api-03.md) — `r02-api-03`
-22. [C08 集合与迭代器 r02-api-04：std::iter::once 与 chain 组合](./r02-api-04.md) — `r02-api-04`
-23. [C08 集合与迭代器 r02-ex-01：概念题：三种迭代方式的借用差异](./r02-ex-01.md) — `r02-ex-01`
-24. [C08 集合与迭代器 r02-ex-02：找错题：map 闭包意外移动](./r02-ex-02.md) — `r02-ex-02`
-25. [C08 集合与迭代器 r02-ex-03：编程题：日志级别词频统计器](./r02-ex-03.md) — `r02-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 本轮新建 `r02-*` 页面 |
-| 合计 | 50 | 不含本索引页与目录页 |
-
-[//]: # (R02_CHAPTER_END)
-
-[//]: # (R03_CHAPTER_START)
-## R03 新增节目（第 2 层 R03）
-
-> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
-
-### R03 新增列表（25 节）
-
-1. [C08 集合与迭代器 r03-lab-01：迭代器借用生命周期与集合不可变](./r03-lab-01.md) — `r03-lab-01`
-2. [C08 集合与迭代器 r03-lab-02：闭包 move 捕获与迭代器所有权](./r03-lab-02.md) — `r03-lab-02`
-3. [C08 集合与迭代器 r03-lab-03：总线日志按设备聚合的词频统计](./r03-lab-03.md) — `r03-lab-03`
-4. [C08 集合与迭代器 r03-lab-04：VecDeque 环形接收缓冲实践](./r03-lab-04.md) — `r03-lab-04`
-5. [C08 集合与迭代器 r03-lab-05：HashMap entry 统计 I2C 错误码](./r03-lab-05.md) — `r03-lab-05`
-6. [C08 集合与迭代器 r03-lab-06：BTreeMap 稳定输出总线时序记录](./r03-lab-06.md) — `r03-lab-06`
-7. [C08 集合与迭代器 r03-lab-07：filter map fold 链路省分配技巧](./r03-lab-07.md) — `r03-lab-07`
-8. [C08 集合与迭代器 r03-lab-08：iter_mut 原地更新采集样本](./r03-lab-08.md) — `r03-lab-08`
-9. [C08 集合与迭代器 r03-lab-09：split_at_mut 双缓冲并行处理](./r03-lab-09.md) — `r03-lab-09`
-10. [C08 集合与迭代器 r03-lab-10：迭代器 zip 对齐时间戳与样本](./r03-lab-10.md) — `r03-lab-10`
-11. [C08 集合与迭代器 r03-lab-11：collect 到 Result 的错误短路](./r03-lab-11.md) — `r03-lab-11`
-12. [C08 集合与迭代器 r03-lab-12：drain 批量发送队列清理](./r03-lab-12.md) — `r03-lab-12`
-13. [C08 集合与迭代器 r03-err-01：E0502 迭代时修改日志向量](./r03-err-01.md) — `r03-err-01`
-14. [C08 集合与迭代器 r03-err-02：E0382 into_iter 消费后复用集合](./r03-err-02.md) — `r03-err-02`
-15. [C08 集合与迭代器 r03-err-03：E0507 借用元素尝试移出非 Copy 值](./r03-err-03.md) — `r03-err-03`
-16. [C08 集合与迭代器 r03-err-04：E0599 迭代器适配器方法未导入](./r03-err-04.md) — `r03-err-04`
-17. [C08 集合与迭代器 r03-err-05：E0282 collect 目标类型无法推断](./r03-err-05.md) — `r03-err-05`
-18. [C08 集合与迭代器 r03-err-06：E0277 排序或比较缺少 Ord 约束](./r03-err-06.md) — `r03-err-06`
-19. [C08 集合与迭代器 r03-api-01：Iterator 适配器生命周期借用速查](./r03-api-01.md) — `r03-api-01`
-20. [C08 集合与迭代器 r03-api-02：VecDeque 环形 API 与容量管理](./r03-api-02.md) — `r03-api-02`
-21. [C08 集合与迭代器 r03-api-03：HashMap Entry API 聚合模式](./r03-api-03.md) — `r03-api-03`
-22. [C08 集合与迭代器 r03-api-04：迭代器 size_hint 与精确长度](./r03-api-04.md) — `r03-api-04`
-23. [C08 集合与迭代器 r03-ex-01：概念题：iter 与 into_iter 选择](./r03-ex-01.md) — `r03-ex-01`
-24. [C08 集合与迭代器 r03-ex-02：找错题：闭包捕获可变集合冲突](./r03-ex-02.md) — `r03-ex-02`
-25. [C08 集合与迭代器 r03-ex-03：编程题：CAN 帧日志统计聚合器](./r03-ex-03.md) — `r03-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 本轮新建 `r03-*` 页面 |
-| 合计 | 75 | 不含本索引页与目录页 |
-
-[//]: # (R03_CHAPTER_END)
-
-[//]: # (R04_CHAPTER_START)
-## R04 新增节目（第 2 层 R04）
-
-> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **40** 节（集合与迭代器整章 40 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 40 节 = 累计 **115** 节正文（本索引页不计入）。
-
-### R04 新增列表（40 节）
-
-1. [C08 集合与迭代器 r04-s01：Vec 容量、扩容策略与 with_capacity](./r04-s01-vec-capacity-growth.md) — `r04-s01`
-2. [C08 集合与迭代器 r04-s02：切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md) — `r04-s02`
-3. [C08 集合与迭代器 r04-s03：Vec retain 与 drain 批量清理](./r04-s03-vec-retain-drain.md) — `r04-s03`
-4. [C08 集合与迭代器 r04-s04：String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md) — `r04-s04`
-5. [C08 集合与迭代器 r04-s05：String 拼接、format 与 parse 转换](./r04-s05-string-push-format-parse.md) — `r04-s05`
-6. [C08 集合与迭代器 r04-s06：HashMap entry API 一次查找更新](./r04-s06-hashmap-entry-api.md) — `r04-s06`
-7. [C08 集合与迭代器 r04-s07：BTreeMap 有序遍历与范围查询](./r04-s07-btreemap-ordered-iteration.md) — `r04-s07`
-8. [C08 集合与迭代器 r04-s08：HashSet 与 BTreeSet 去重与集合运算](./r04-s08-hashset-btreeset-ops.md) — `r04-s08`
-9. [C08 集合与迭代器 r04-s09：VecDeque 环形缓冲与 rotate 操作](./r04-s09-vecdeque-ring-buffer.md) — `r04-s09`
-10. [C08 集合与迭代器 r04-s10：哈希随机种子与稳定输出排序策略](./r04-s10-collection-hash-order.md) — `r04-s10`
-11. [C08 集合与迭代器 r04-s11：Iterator 与 IntoIterator 的 for 循环脱糖](./r04-s11-iterator-intoiterator.md) — `r04-s11`
-12. [C08 集合与迭代器 r04-s12：map 与 filter 惰性适配器组合](./r04-s12-adapter-map-filter.md) — `r04-s12`
-13. [C08 集合与迭代器 r04-s13：flat_map 与 chain 展开合并序列](./r04-s13-adapter-flat-map-chain.md) — `r04-s13`
-14. [C08 集合与迭代器 r04-s14：zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md) — `r04-s14`
-15. [C08 集合与迭代器 r04-s15：collect 目标类型推断与 Turbofish](./r04-s15-consumer-collect.md) — `r04-s15`
-16. [C08 集合与迭代器 r04-s16：fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md) — `r04-s16`
-17. [C08 集合与迭代器 r04-s17：迭代器惰性求值与副作用时机](./r04-s17-iterator-lazy-eval.md) — `r04-s17`
-18. [C08 集合与迭代器 r04-s18：DoubleEndedIterator 与 rev 双向消费](./r04-s18-double-ended-iterator.md) — `r04-s18`
-19. [C08 集合与迭代器 r04-s19：闭包不可变借用捕获与环境观察](./r04-s19-closure-capture-borrow.md) — `r04-s19`
-20. [C08 集合与迭代器 r04-s20：闭包可变借用捕获与调用约束](./r04-s20-closure-capture-mut.md) — `r04-s20`
-21. [C08 集合与迭代器 r04-s21：move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md) — `r04-s21`
-22. [C08 集合与迭代器 r04-s22：Fn、FnMut、FnOnce 三阶闭包 trait](./r04-s22-fn-fnmut-fnonce-traits.md) — `r04-s22`
-23. [C08 集合与迭代器 r04-s23：闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md) — `r04-s23`
-24. [C08 集合与迭代器 r04-s24：Cow 借用或拥有数据切换与 to_mut](./r04-s24-cow-borrow-or-owned.md) — `r04-s24`
-25. [C08 集合与迭代器 r04-s25：集合预分配、引用复用与分配计数](./r04-s25-collection-perf-allocation.md) — `r04-s25`
-26. [C08 集合与迭代器 r04-s26：错误案例：E0507 借用元素移出](./r04-s26-error-e0507-borrowed-move.md) — `r04-s26`
-27. [C08 集合与迭代器 r04-s27：错误案例：E0382 into_iter 消费后复用集合](./r04-s27-error-e0382-intoiter-reuse.md) — `r04-s27`
-28. [C08 集合与迭代器 r04-s28：错误案例：E0502 闭包捕获与集合借用冲突](./r04-s28-error-e0502-closure-capture.md) — `r04-s28`
-29. [C08 集合与迭代器 r04-s29：迭代器改写循环 20 题精讲（上）](./r04-s29-iterator-rewrite-20q-a.md) — `r04-s29`
-30. [C08 集合与迭代器 r04-s30：迭代器改写循环 20 题精讲（下）](./r04-s30-iterator-rewrite-20q-b.md) — `r04-s30`
-31. [C08 集合与迭代器 r04-s31：调试案例：日志聚合器设计与 E0502 借用冲突](./r04-s31-debug-log-aggregator-e0502.md) — `r04-s31`
-32. [C08 集合与迭代器 r04-s32：词频统计 CLI 预备：集合选型与文本规范化](./r04-s32-wordfreq-cli-prep.md) — `r04-s32`
-33. [C08 集合与迭代器 r04-s33：调试案例：词频统计 collect 类型推断 E0282](./r04-s33-debug-wordfreq-collect-e0282.md) — `r04-s33`
-34. [C08 集合与迭代器 r04-s34：调试案例：日志聚合借用链 E0505](./r04-s34-debug-log-borrow-chain-e0505.md) — `r04-s34`
-35. [C08 集合与迭代器 r04-s35：章末项目「日志聚合器 / 词频统计 CLI」需求与解析](./r04-s35-project-log-spec-parsing.md) — `r04-s35`
-36. [C08 集合与迭代器 r04-s36：章末项目「日志聚合器 / 词频统计 CLI」集合建模](./r04-s36-project-log-collections.md) — `r04-s36`
-37. [C08 集合与迭代器 r04-s37：章末项目「日志聚合器 / 词频统计 CLI」迭代器管线](./r04-s37-project-log-iterators.md) — `r04-s37`
-38. [C08 集合与迭代器 r04-s38：章末项目「日志聚合器 / 词频统计 CLI」错误处理与输出](./r04-s38-project-log-errors-output.md) — `r04-s38`
-39. [C08 集合与迭代器 r04-s39：章末项目「日志聚合器 / 词频统计 CLI」测试与性能复盘](./r04-s39-project-log-tests-perf.md) — `r04-s39`
-40. [C08 集合与迭代器 r04-s40：章末项目「日志聚合器 / 词频统计 CLI」验收与交付清单](./r04-s40-project-log-acceptance.md) — `r04-s40`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 本轮新建 `r04-*` 页面 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R04_CHAPTER_END)
-
-[//]: # (R05_CHAPTER_START)
-## R05 章节入口（第 2 层 R05）
-
-> 本章「C08 集合与迭代器」在 R05 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节与 R04 的 40 节，累计 **115** 节正文（本索引页不计入）。R05 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C09 智能指针](../c09-smart-pointers/index.mdx) 与 [C10 错误处理](../c10-error-handling/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 本轮未在 C08 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R05_CHAPTER_END)
-
-[//]: # (R06_CHAPTER_START)
-## R06 章节入口（第 2 层 R06）
-
-> 本章「C08 集合与迭代器」在 R06 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节、R04 的 40 节与 R05 的 0 节，累计 **115** 节正文（本索引页不计入）。R06 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C11 模块与 Crate](../c11-modules-crates/index.mdx) 与 [C12 测试与质量](../c12-testing-quality/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 本轮未在 C08 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R06_CHAPTER_END)
-
-[//]: # (R07_CHAPTER_START)
-## R07 章节入口（第 2 层 R07）
-
-> 本章「C08 集合与迭代器」在 R07 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节、R04 的 40 节、R05 的 0 节与 R06 的 0 节，累计 **115** 节正文（本索引页不计入）。R07 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C13 并发编程](../c13-concurrency/index.mdx) 与 [C14 异步编程](../c14-async/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 保留 `r06-*` 页面与计数 |
-| R07 | 0 | 本轮未在 C08 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R07_CHAPTER_END)
-
-[//]: # (R08_CHAPTER_START)
-## R08 章节入口（第 2 层 R08）
-
-> 本章「C08 集合与迭代器」在 R08 没有新增正文节；保留 R01–R07 的 115 节正文，累计 **115** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 保留 `r06-*` 页面与计数 |
-| R07 | 0 | 保留 `r07-*` 页面与计数 |
-| R08 | 0 | 本轮未在 C08 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R08_CHAPTER_END)
+**上一章**：[C07 Trait 与泛型 · 章节索引](../c07-traits-generics/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C09 智能指针 · 章节索引](../c09-smart-pointers/index.mdx)

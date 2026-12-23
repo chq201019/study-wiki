@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：模型分级路由"
-description: "模型分级路由：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "model"]
+description: "模型分级路由：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "model"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：模型分级路由
 
-口径 fhjm04：时钟 114 MHz；频率 12 kHz；功率 200 mW；步长 52 B；阈值 64 %。 验收 fhjm04：步长 18 B，频率 374 kHz，校验 0x34F9，电流 767 mA，时钟 177 MHz，总线 I2C；主题 模型分级路由。 对照 fhjm04：电压 2.3 V，超时 372 ms，重试 6 轮，总线 GPIO，功率 481 mW。
+口径 fhjm04：时钟 114 MHz；频率 12 kHz；功率 200 mW；步长 52 B；阈值 64 %。验收 fhjm04：步长 18 B，频率 374 kHz，校验 0x34F9，电流 767 mA，时钟 177 MHz，总线 I2C；主题模型分级路由。对照 fhjm04：电压 2.3 V，超时 372 ms，重试 6 轮，总线 GPIO，功率 481 mW。
 
 ## 适用范围与核验口径（houypz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 fhjm04：重试 3 轮；阈值 67 %；超时 210 ms；温度 88 °C；接口 ADC。 记录 fhjm04：校验 0x48B2，偏移 0x0765，掩码 0x33F9，总线 UART，阈值 95 %，电压 2.6 V。 口径 fhjm04：时钟 86 MHz，接口 SPI，步长 26 B，电压 2.5 V，功率 487 mW。
+核对 fhjm04：重试 3 轮；阈值 67 %；超时 210 ms；温度 88 °C；接口 ADC。记录 fhjm04：校验 0x48B2，偏移 0x0765，掩码 0x33F9，总线 UART，阈值 95 %，电压 2.6 V。口径 fhjm04：时钟 86 MHz，接口 SPI，步长 26 B，电压 2.5 V，功率 487 mW。
 
 ## 核心要点（8 条）（houypz）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-008） |
 | `python3 -m cost.budget --project model-tier-routing --limit 21` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-008） |
 
-对照 fhjm04：阈值 93 %；功率 126 mW；偏移 0x5727；电流 214 mA；校验 0x1B72；掩码 0x37EA。 验收 fhjm04：电压 2.9 V，掩码 0xDF99，超时 371 ms，偏移 0xB2FB，频率 400 kHz，电流 139 mA。 配置 fhjm04：频率 328 kHz，温度 27 °C，偏移 0x5727，电流 83 mA。
+对照 fhjm04：阈值 93 %；功率 126 mW；偏移 0x5727；电流 214 mA；校验 0x1B72；掩码 0x37EA。验收 fhjm04：电压 2.9 V，掩码 0xDF99，超时 371 ms，偏移 0xB2FB，频率 400 kHz，电流 139 mA。配置 fhjm04：频率 328 kHz，温度 27 °C，偏移 0x5727，电流 83 mA。
 
 ```python
 # 主题：模型分级路由（D12-new-008）
@@ -141,27 +140,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000205B / 32 MHz / 101 ms / 3.3 V / 86% / 155 KB / R06-D12 / E0441 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000205B / 32 MHz / 101 ms / 3.3 V / 86% / 155 KB / E0441 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（houypz）
 
-跟踪 fhjm04：步长 61 KB；时钟 95 MHz；掩码 0x33F9；总线 GPIO；接口 GPIO；电压 2.1 V。 跟踪 fhjm04：掩码 0xCC4C、温度 90 °C、总线 I2C、频率 111 kHz、接口 I2C、阈值 55 %。 示例 fhjm04：步长 39 KB，时钟 86 MHz，电压 1.9 V，频率 58 kHz；命令 python3 -m token.budget --input 12000 --output 150。
+跟踪 fhjm04：步长 61 KB；时钟 95 MHz；掩码 0x33F9；总线 GPIO；接口 GPIO；电压 2.1 V。跟踪 fhjm04：掩码 0xCC4C、温度 90 °C、总线 I2C、频率 111 kHz、接口 I2C、阈值 55 %。示例 fhjm04：步长 39 KB，时钟 86 MHz，电压 1.9 V，频率 58 kHz；命令 python3 -m token.budget --input 12000 --output 150。
 
-对照 fhjm04：步长 20 KB；电压 2.5 V；掩码 0x33F9；样本 62 组。 基线 fhjm04：步长 30 B；阈值 85 %；总线 I2C；样本 102 份；电流 406 mA；接口 PWM。 记录 fhjm04：功率 385 mW，样本 110 条，接口 ADC，温度 80 °C。
+对照 fhjm04：步长 20 KB；电压 2.5 V；掩码 0x33F9；样本 62 组。基线 fhjm04：步长 30 B；阈值 85 %；总线 I2C；样本 102 份；电流 406 mA；接口 PWM。记录 fhjm04：功率 385 mW，样本 110 条，接口 ADC，温度 80 °C。
 
-验收 fhjm04：掩码 0xCC4C，步长 42 KB，校验 0x34F9，超时 597 ms。 记录 fhjm04：样本 87 组；接口 GPIO；总线 GPIO；频率 182 kHz。 记录 fhjm04：接口 PWM；重试 7 轮；温度 83 °C；超时 486 ms；校验 0x1B72。 基线 fhjm04：校验 0x48B2；偏移 0x0765；样本 31 组；总线 PWM；电流 390 mA。 验收 fhjm04：总线 DMA，步长 55 B，偏移 0x5727，频率 792 kHz，阈值 80 %，超时 269 ms。
+验收 fhjm04：掩码 0xCC4C，步长 42 KB，校验 0x34F9，超时 597 ms。记录 fhjm04：样本 87 组；接口 GPIO；总线 GPIO；频率 182 kHz。记录 fhjm04：接口 PWM；重试 7 轮；温度 83 °C；超时 486 ms；校验 0x1B72。基线 fhjm04：校验 0x48B2；偏移 0x0765；样本 31 组；总线 PWM；电流 390 mA。验收 fhjm04：总线 DMA，步长 55 B，偏移 0x5727，频率 792 kHz，阈值 80 %，超时 269 ms。
 
 ## 关联阅读（houypz）
 
-- R06 配套深化页：[r06-deepen-008-model-tier-routing.md](r06-deepen-008-model-tier-routing.md)
-- 同模块 R06 关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
+- 配套深化页：[r06-deepen-008-model-tier-routing.md](r06-deepen-008-model-tier-routing.md)
+- 同模块关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（houypz）
 
-验收 fhjm04：时钟 139 MHz，总线 ADC，偏移 0x5727，频率 492 kHz。 跟踪 fhjm04：超时 559 ms、校验 0x9C9C、频率 622 kHz、功率 447 mW、温度 49 °C、总线 DMA。 基线 fhjm04：重试 4 次；步长 49 B；频率 119 kHz；超时 121 ms；样本 76 条。 样例 fhjm04：接口 ADC，总线 SPI，样本 19 条，电流 322 mA。 提醒 fhjm04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型分级路由」记录不符以官方最新页面为准。 核对 fhjm04：记录 D12-new-008 的主题为「模型分级路由」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+验收 fhjm04：时钟 139 MHz，总线 ADC，偏移 0x5727，频率 492 kHz。跟踪 fhjm04：超时 559 ms、校验 0x9C9C、频率 622 kHz、功率 447 mW、温度 49 °C、总线 DMA。基线 fhjm04：重试 4 次；步长 49 B；频率 119 kHz；超时 121 ms；样本 76 条。样例 fhjm04：接口 ADC，总线 SPI，样本 19 条，电流 322 mA。提醒 fhjm04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型分级路由」记录不符以官方最新页面为准。核对 fhjm04：记录 D12-new-008 的主题为「模型分级路由」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：重试与失败预算](./r06-007-retry-cost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：成本归因核算](./r06-009-cost-attribution.md)

@@ -1,6 +1,6 @@
 ---
-title: "ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：ADC 分压采样与量程换算（寄存器与配置）（ESP32 classic ↔ ESP32-C6 · R04-002）"
-description: "ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：ADC 分压采样与量程换算（寄存器与配置）；适用 ESP32 classic ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：ADC 分压采样与量程换算（寄存器与配置）（ESP32 classic ↔ ESP32-C6）"
+description: "ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：ADC 分压采样与量程换算（寄存器与配置）；适用 ESP32 classic ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
@@ -8,12 +8,10 @@ tags:
   - "series/esp32-cross"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-cross"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-C6 / ESP32 classic ↔ ESP32-C6 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x"
@@ -24,9 +22,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes"
 ---
 
-# ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：ADC 分压采样与量程换算（寄存器与配置）（ESP32 classic ↔ ESP32-C6 · R04-002）
+# ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：ADC 分压采样与量程换算（寄存器与配置）（ESP32 classic ↔ ESP32-C6）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-C6（代表：ESP32 classic ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-002 ｜ **本页**：R04-002-esp32-cross-peripheral-adc
+> **适用型号/版本**：ESP32 classic ↔ ESP32-C6（代表：ESP32 classic ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 ADC/模拟采样：ESP32 classic ↔ ESP32-C6：ADC1（8 通道）＋ADC2（10 通道），12 位 SAR；Wi-Fi 开启时 ADC2 受限；ESP32-C6：ADC1（7 通道，GPIO0–GPIO6，按 DS 表），12 位 SAR；无内置 DAC
 - 表型/平台组：外设/寄存器（esp32 / esp32-cross）
 - 核验日期：2026-12-16
-- 本篇编号：R04-002-esp32-cross-peripheral-adc
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜ADC 分压采样与量程换算（寄存器与设置）**：ESP32 classic ↔ ESP32-C6（适用 ESP32 classic ↔ ESP32-C6）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「ADC 分压采样与量程换算（寄存器与设置）」（ADC/模拟采样）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-002-esp32-cross-peripheral-adc。
-2. **ADC/模拟采样 控制器与寄存器总览**：无内置 DAC；本篇聚焦「ADC 分压采样与量程换算（寄存器与设定）」，寄存器/位域名称以 ESP32 Technical Reference Manual v5.3 与 SDK 头文件为准，重点查验复位值、访问宽度与保留位。
+1. **主题定位与适用范围｜ADC 分压采样与量程换算（寄存器与设置）**：ESP32 classic ↔ ESP32-C6（适用 ESP32 classic ↔ ESP32-C6）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「ADC 分压采样与量程换算（寄存器与设置）」（ADC/模拟采样）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
+2. **ADC/模拟采样控制器与寄存器总览**：无内置 DAC；本篇聚焦「ADC 分压采样与量程换算（寄存器与设定）」，寄存器/位域名称以 ESP32 Technical Reference Manual v5.3 与 SDK 头文件为准，重点查验复位值、访问宽度与保留位。
 3. **ADC 分压采样与量程换算（寄存器与设置）｜控制与命令寄存器**：ESP32 classic：SENS_SAR_ATTEN2_REG、ESP32-C6：SENS_SAR_READ_CTRL_REG1；实板测试重点 ESP32-C6：SENS_SAR_READ_CTRL_REG2 的启停位、模式位与时钟使能；GPIO12–17 为 SPI Flash，GPIO23/24 为 USB Serial/JTAG，GPIO8/9/15 为 strapping。
 4. **ADC 分压采样与量程换算（寄存器与设定）｜状态与错误标志**：ESP32-C6：SENS_SAR_READ_CTRL_REG2、ESP32-C6：SENS_SAR_ATTEN1_REG；ESP32 classic：ESP_ERR_TIMEOUT（adc_oneshot_read 超时或 Wi-Fi 占用 ADC2）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，以免中断风暴或丢事件。
 5. **ADC 分压采样与量程换算（寄存器与设定）｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气/模拟模式；LP GPIO 可用于低功耗唤醒与低功耗域采样控制；ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） 与 ESP32 classic：GPIO16/17（UART2，可作普通 IO） 的复用编号要在初始化前锁定。
-6. **ADC 分压采样与量程换算（寄存器与设定）｜中断/DMA/触发器设定**：ESP32-C6：SENS_SAR_ATTEN2_REG、ESP32 classic：SENS_SAR_READ_CTRL_REG1 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ESP32 classic：adc_cali_create_scheme() 与 ESP32-C6：adc_oneshot_new_unit() 配合使用时注意缓冲生命周期与错误回调。
+6. **ADC 分压采样与量程换算（寄存器与设定）｜中断/DMA/触发器设定**：ESP32-C6：SENS_SAR_ATTEN2_REG、ESP32 classic：SENS_SAR_READ_CTRL_REG1 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ESP32 classic：adc_cali_create_scheme 与 ESP32-C6：adc_oneshot_new_unit 配合使用时注意缓冲生命周期与错误回调。
 7. **ADC 分压采样与量程换算（寄存器与设置）｜五类主题寄存器交叉查验**：同页还需查验 PWM/定时输出：ESP32 classic：LEDC_LSTIMER0_CONF_REG；电源/低功耗：ESP32-C6：RTC_CNTL_POWER_CNTL_REG；电机/执行器：ESP32-C6：LEDC_LSCH0_CONF0_REG；电池/充电管理：ESP32-C6：RTC_CNTL_ADC_CTRL_REG；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **ADC 分压采样与量程换算（寄存器与设定）｜推荐设定顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 ESP32-C6：SENS_SAR_READ_CTRL_REG2 与 ESP32-C6：SENS_SAR_ATTEN2_REG 核实写入生效。
 9. **ADC 分压采样与量程换算（寄存器与设定）｜寄存器读回与排错**：用调试器或 idf.py -p /dev/ttyUSB0 flash monitor 读回关键寄存器；ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） 是「ADC 分压采样与量程换算（寄存器与设定）」高发异常；对照 ESP32 Technical Reference Manual v5.3 的复位值与勘误表排查。
@@ -69,7 +67,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R04-002
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: ADC 分压采样与量程换算（寄存器与配置） | 适用: ESP32 classic ↔ ESP32-C6
 #include "esp_adc/adc_oneshot.h"
 #include "esp_adc/adc_cali.h"
@@ -89,7 +87,7 @@ void r04_adc_read(void) {
 ### ESP32-C6 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C6 · R04-002
+// ESP-IDF v5.5.x · ESP32-C6 · 
 // 主题: ADC 分压采样与量程换算（寄存器与配置） | 适用: ESP32 classic ↔ ESP32-C6
 #include "esp_adc/adc_oneshot.h"
 #include "esp_adc/adc_cali.h"
@@ -108,80 +106,80 @@ void r04_adc_read(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ ESP32-C6 的「ADC 分压采样与量程换算（寄存器与设置）」，先在实板或仿真中测试 ESP32-C6：SENS_SAR_READ_CTRL_REG2，再对照 ESP32-C6：SENS_SAR_ATTEN2_REG 与下方表格完成设置复核。 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-002-esp32-cross-peripheral-adc）。
+围绕 ESP32 classic ↔ ESP32-C6 的「ADC 分压采样与量程换算（寄存器与设置）」，先在实板或仿真中测试 ESP32-C6：SENS_SAR_READ_CTRL_REG2，再对照 ESP32-C6：SENS_SAR_ATTEN2_REG 与下方表格完成设置复核。本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- ESP32 classic：ESP_ERR_TIMEOUT（adc_oneshot_read 超时或 Wi-Fi 占用 ADC2）（本篇 R04-002-esp32-cross-peripheral-adc 观察项）。
-- ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁）（本篇 R04-002-esp32-cross-peripheral-adc 观察项）。
-- ESP32-C6：ESP_ERR_INVALID_ARG（ADC 通道号超出 C6 通道表）（本页 R04-002-esp32-cross-peripheral-adc 观察项）。
-- 复现边界：R04-002 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇 R04-002-esp32-cross-peripheral-adc）
-- 版本边界：R04-002-esp32-cross-peripheral-adc 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- ESP32 classic：ESP_ERR_TIMEOUT（adc_oneshot_read 超时或 Wi-Fi 占用 ADC2）（本篇观察项）。
+- ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁）（本篇观察项）。
+- ESP32-C6：ESP_ERR_INVALID_ARG（ADC 通道号超出 C6 通道表）（本页观察项）。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK、换封装或改电源后需重测并记录差异。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；本表 R04-002-esp32-cross-peripheral-adc 迁移前先比对「ADC 分压采样与量程换算（寄存器与设定）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32-C6：SENS_SAR_READ_CTRL_REG2 与 ESP32-C6：SENS_SAR_ATTEN2_REG），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；本表迁移前先比对「ADC 分压采样与量程换算（寄存器与设定）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32-C6：SENS_SAR_READ_CTRL_REG2 与 ESP32-C6：SENS_SAR_ATTEN2_REG），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-002）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-C6）：围绕「ADC 分压采样与量程换算（寄存器与设定）」在 ESP32-C6：SENS_SAR_READ_CTRL_REG2 上搭建最小测试，记录 `idf.py -p /dev/ttyACM0 flash monitor` 的输出，并查验 `ESP32 classic：SENS_SAR_ATTEN1_REG` 的读回值。
-- 任务 B：以 ESP32-C6：SENS_SAR_ATTEN2_REG 作交叉排查，对照 `ESP32 classic：SENS_SAR_ATTEN2_REG` 与 `ESP32 classic：GPIO32–GPIO39（ADC1_CH0–CH7，GPIO34–39 仅输入）` 排查波形、电平与状态标志，记录 R04-002 实测数据。
+- 任务 B：以 ESP32-C6：SENS_SAR_ATTEN2_REG 作交叉排查，对照 `ESP32 classic：SENS_SAR_ATTEN2_REG` 与 `ESP32 classic：GPIO32–GPIO39（ADC1_CH0–CH7，GPIO34–39 仅输入）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32 classic：ESP_ERR_TIMEOUT（adc_oneshot_read 超时或 Wi-Fi 占用 ADC2）」边界场景，按本篇定位步骤排查并用 `idf.py menuconfig  # Component config -> ADC` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-002｜本篇 R04-002-esp32-cross-peripheral-adc｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-002 复核命令单 | ESP32 classic ↔ ESP32-C6 | ESP32 classic ↔ ESP32-C6
+#  复核命令单 | ESP32 classic ↔ ESP32-C6 | ESP32 classic ↔ ESP32-C6
 # 主题: ADC 分压采样与量程换算（寄存器与配置） | 域: ADC/模拟采样 | 焦点: ESP32-C6：SENS_SAR_READ_CTRL_REG2
 idf.py --version
 idf.py menuconfig  # Component config -> ADC
 idf.py -p /dev/ttyACM0 flash monitor
 idf.py --version
-echo 'verify R04-002 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C6：GPIO0（ADC1_CH0）；ESP32-C6：GPIO2（ADC1_CH2） | ESP32-C6：SENS_SAR_READ_CTRL_REG2 / ESP32-C6：SENS_SAR_ATTEN2_REG 复用与电平/量程核对 | R04-002-P218 |
-| 寄存器与标志 | ESP32 classic：SENS_SAR_READ_CTRL_REG1 / ESP32 classic：SENS_SAR_ATTEN1_REG | 示例配置值 0x52；按 ESP32 Technical Reference Manual v5.3 读回 | R04-002-R863 |
-| 时序/功率参数（示例） | PWM 示例 500 Hz；占空比 17%；采样周期 29 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-002-T872 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3313 mV；ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） | 断电检查接线与极性后重试并记录波形 | R04-002-E482 |
-| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32 classic ↔ ESP32-C6；保留日志/波形/寄存器读回 | R04-002-C153 |
+| 本页引脚组合 | ESP32-C6：GPIO0（ADC1_CH0）；ESP32-C6：GPIO2（ADC1_CH2） | ESP32-C6：SENS_SAR_READ_CTRL_REG2 / ESP32-C6：SENS_SAR_ATTEN2_REG 复用与电平/量程核对 | |
+| 寄存器与标志 | ESP32 classic：SENS_SAR_READ_CTRL_REG1 / ESP32 classic：SENS_SAR_ATTEN1_REG | 示例配置值 0x52；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序/功率参数（示例） | PWM 示例 500 Hz；占空比 17%；采样周期 29 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3313 mV；ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32 classic ↔ ESP32-C6；保留日志/波形/寄存器读回 | |
 
 - 本篇复核顺序：ESP32-C6：GPIO0（ADC1_CH0） → ESP32 classic：SENS_SAR_READ_CTRL_REG1 → ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） → `idf.py -p /dev/ttyACM0 flash monitor`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-002-esp32-cross-adc-3506；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-002-esp32-cross-peripheral-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 ESP32-C6：SENS_SAR_READ_CTRL_REG2。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 ESP32-C6：SENS_SAR_READ_CTRL_REG2。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | ESP32 classic：GPIO25/GPIO26（ADC2 兼 DAC1/DAC2） | ESP32-C6：SENS_SAR_READ_CTRL_REG1 | ESP32-C6：adc_oneshot_read() | ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） | R04-002-esp32-cross-peripheral-adc-S1-9232 |
-| 快照 2（ADC/模拟采样） | ESP32 classic：GPIO36–GPIO39（SENSOR_VP/VN 等模拟输入） | ESP32-C6：SENS_SAR_READ_CTRL_REG2 | ESP32-C6：adc_cali_create_scheme() | ESP32-C6：ESP_ERR_INVALID_ARG（ADC 通道号超出 C6 通道表） | R04-002-esp32-cross-peripheral-adc-S2-8888 |
-| 快照 3（ADC/模拟采样） | ESP32-C6：GPIO0（ADC1_CH0） | ESP32-C6：SENS_SAR_ATTEN1_REG | ESP32 classic：adc_oneshot_new_unit() | ESP32-C6：ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | R04-002-esp32-cross-peripheral-adc-S3-1599 |
-| 快照 4（ADC/模拟采样） | ESP32-C6：GPIO1（ADC1_CH1） | ESP32-C6：SENS_SAR_ATTEN2_REG | ESP32 classic：adc_oneshot_config_channel() | ESP32-C6：ADC 读数跳动（VDDA 去耦不足/输入阻抗高） | R04-002-esp32-cross-peripheral-adc-S4-2079 |
-| 快照 5（ADC/模拟采样） | ESP32-C6：GPIO2（ADC1_CH2） | ESP32 classic：SENS_SAR_READ_CTRL_REG1 | ESP32 classic：adc_oneshot_read() | ESP32 classic：ESP_ERR_INVALID_ARG（ADC 通道号超出 ADC1/ADC2 通道表） | R04-002-esp32-cross-peripheral-adc-S5-7205 |
-| 快照 6（ADC/模拟采样） | ESP32-C6：GPIO3（ADC1_CH3） | ESP32 classic：SENS_SAR_READ_CTRL_REG2 | ESP32 classic：adc_cali_create_scheme() | ESP32 classic：ESP_ERR_TIMEOUT（adc_oneshot_read 超时或 Wi-Fi 占用 ADC2） | R04-002-esp32-cross-peripheral-adc-S6-0027 |
-| 快照 7（ADC/模拟采样） | ESP32 classic：GPIO32–GPIO39（ADC1_CH0–CH7，GPIO34–39 仅输入） | ESP32 classic：SENS_SAR_ATTEN1_REG | ESP32-C6：adc_oneshot_new_unit() | ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） | R04-002-esp32-cross-peripheral-adc-S7-9678 |
-| 快照 8（ADC/模拟采样） | ESP32 classic：GPIO0/GPIO2/GPIO4/GPIO12–15（ADC2 部分通道） | ESP32 classic：SENS_SAR_ATTEN2_REG | ESP32-C6：adc_oneshot_config_channel() | ESP32-C6：ESP_ERR_INVALID_ARG（ADC 通道号超出 C6 通道表） | R04-002-esp32-cross-peripheral-adc-S8-4504 |
-| 快照 9（ADC/模拟采样） | ESP32 classic：GPIO25/GPIO26（ADC2 兼 DAC1/DAC2） | ESP32-C6：SENS_SAR_READ_CTRL_REG1 | ESP32-C6：adc_oneshot_read() | ESP32-C6：ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | R04-002-esp32-cross-peripheral-adc-S9-8168 |
-| 快照 10（ADC/模拟采样） | ESP32 classic：GPIO36–GPIO39（SENSOR_VP/VN 等模拟输入） | ESP32-C6：SENS_SAR_READ_CTRL_REG2 | ESP32-C6：adc_cali_create_scheme() | ESP32-C6：ADC 读数跳动（VDDA 去耦不足/输入阻抗高） | R04-002-esp32-cross-peripheral-adc-S10-3609 |
+| 快照 1（ADC/模拟采样） | ESP32 classic：GPIO25/GPIO26（ADC2 兼 DAC1/DAC2） | ESP32-C6：SENS_SAR_READ_CTRL_REG1 | ESP32-C6：adc_oneshot_read | ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） | |
+| 快照 2（ADC/模拟采样） | ESP32 classic：GPIO36–GPIO39（SENSOR_VP/VN 等模拟输入） | ESP32-C6：SENS_SAR_READ_CTRL_REG2 | ESP32-C6：adc_cali_create_scheme | ESP32-C6：ESP_ERR_INVALID_ARG（ADC 通道号超出 C6 通道表） | |
+| 快照 3（ADC/模拟采样） | ESP32-C6：GPIO0（ADC1_CH0） | ESP32-C6：SENS_SAR_ATTEN1_REG | ESP32 classic：adc_oneshot_new_unit | ESP32-C6：ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | |
+| 快照 4（ADC/模拟采样） | ESP32-C6：GPIO1（ADC1_CH1） | ESP32-C6：SENS_SAR_ATTEN2_REG | ESP32 classic：adc_oneshot_config_channel | ESP32-C6：ADC 读数跳动（VDDA 去耦不足/输入阻抗高） | |
+| 快照 5（ADC/模拟采样） | ESP32-C6：GPIO2（ADC1_CH2） | ESP32 classic：SENS_SAR_READ_CTRL_REG1 | ESP32 classic：adc_oneshot_read | ESP32 classic：ESP_ERR_INVALID_ARG（ADC 通道号超出 ADC1/ADC2 通道表） | |
+| 快照 6（ADC/模拟采样） | ESP32-C6：GPIO3（ADC1_CH3） | ESP32 classic：SENS_SAR_READ_CTRL_REG2 | ESP32 classic：adc_cali_create_scheme | ESP32 classic：ESP_ERR_TIMEOUT（adc_oneshot_read 超时或 Wi-Fi 占用 ADC2） | |
+| 快照 7（ADC/模拟采样） | ESP32 classic：GPIO32–GPIO39（ADC1_CH0–CH7，GPIO34–39 仅输入） | ESP32 classic：SENS_SAR_ATTEN1_REG | ESP32-C6：adc_oneshot_new_unit | ESP32 classic：ADC 读数随 Wi-Fi 发射跳变（ADC2 与射频共用仲裁） | |
+| 快照 8（ADC/模拟采样） | ESP32 classic：GPIO0/GPIO2/GPIO4/GPIO12–15（ADC2 部分通道） | ESP32 classic：SENS_SAR_ATTEN2_REG | ESP32-C6：adc_oneshot_config_channel | ESP32-C6：ESP_ERR_INVALID_ARG（ADC 通道号超出 C6 通道表） | |
+| 快照 9（ADC/模拟采样） | ESP32 classic：GPIO25/GPIO26（ADC2 兼 DAC1/DAC2） | ESP32-C6：SENS_SAR_READ_CTRL_REG1 | ESP32-C6：adc_oneshot_read | ESP32-C6：ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | |
+| 快照 10（ADC/模拟采样） | ESP32 classic：GPIO36–GPIO39（SENSOR_VP/VN 等模拟输入） | ESP32-C6：SENS_SAR_READ_CTRL_REG2 | ESP32-C6：adc_cali_create_scheme | ESP32-C6：ADC 读数跳动（VDDA 去耦不足/输入阻抗高） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH4 0xB5 0x55 826mV 2.14x` | ADC 通道/原始值/换算模板 | R04-002-V596 |
-| V2 | `CH3 0x9E 0x75 1168mV 1.81x` | ADC 通道/原始值/换算模板 | R04-002-V576 |
-| V3 | `CH1 0x47 0x8F 1555mV 1.03x` | ADC 通道/原始值/换算模板 | R04-002-V447 |
-| V4 | `CH4 0x51 0xDC 883mV 1.09x` | ADC 通道/原始值/换算模板 | R04-002-V628 |
-| V5 | `CH4 0x88 0x78 1793mV 2.44x` | ADC 通道/原始值/换算模板 | R04-002-V882 |
-| V6 | `CH2 0x32 0x39 2258mV 1.58x` | ADC 通道/原始值/换算模板 | R04-002-V705 |
-| V7 | `CH3 0x85 0x34 842mV 1.36x` | ADC 通道/原始值/换算模板 | R04-002-V505 |
-| V8 | `CH3 0x64 0xD2 2178mV 1.69x` | ADC 通道/原始值/换算模板 | R04-002-V946 |
-| V9 | `CH3 0x96 0x2D 1583mV 3.49x` | ADC 通道/原始值/换算模板 | R04-002-V081 |
-| V10 | `CH8 0x31 0x91 1037mV 2.72x` | ADC 通道/原始值/换算模板 | R04-002-V179 |
+| V1 | `CH4 0xB5 0x55 826mV 2.14x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH3 0x9E 0x75 1168mV 1.81x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH1 0x47 0x8F 1555mV 1.03x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH4 0x51 0xDC 883mV 1.09x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH4 0x88 0x78 1793mV 2.44x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH2 0x32 0x39 2258mV 1.58x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH3 0x85 0x34 842mV 1.36x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH3 0x64 0xD2 2178mV 1.69x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH3 0x96 0x2D 1583mV 3.49x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH8 0x31 0x91 1037mV 2.72x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -190,7 +188,7 @@ echo 'verify R04-002 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
 - ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes
 
-- 口径说明（R04-002-esp32-cross-peripheral-adc）：适用 ESP32 classic ↔ ESP32-C6，主题「ADC 分压采样与量程换算（寄存器与设置）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32 classic ↔ ESP32-C6，主题「ADC 分压采样与量程换算（寄存器与设置）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -199,5 +197,9 @@ echo 'verify R04-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-003（同系列同表型）](./r04-esp32-cross-periph-003.md)
-- [上一轮同类速查表 R03](./r03-esp32-cross-periph-002.md)
+- [相关速查表：（同系列同表型）](./r04-esp32-cross-periph-003.md)
+- [上一轮同类速查表](./r03-esp32-cross-periph-002.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：A](./r04-esp32-cross-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C2/C5/C61/H2/P](./r04-esp32-cross-periph-003.md)

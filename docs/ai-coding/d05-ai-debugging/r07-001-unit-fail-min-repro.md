@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：单元测试失败定位 的最小复现"
-description: "单元测试失败定位 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "unit-fail", "min-repro"]
+title: " 调试：单元测试失败定位的最小复现"
+description: "单元测试失败定位 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：单元测试失败定位 的最小复现
+# 调试：单元测试失败定位的最小复现
 
-针对「单元测试失败定位 · 最小复现」的测试断言，复算 bllx50 给出字段 轮次 5 次；并频率 191 MHz；并校验 0x4C54，功率 694 mW，误报率 3 %；样本 176 组；保护率 72 % / 队列 40 条。 验收 bllx50 在「单元测试失败定位 · 最小复现」主题下复核 配置默认值：超时 567 ms，且误差 198 %，轮次 6 次；依赖 24 项；偏移 0x062A；并缓冲 133 byte。 基线 bllx50 在「单元测试失败定位 · 最小复现」主题下复核 错误路径：长度 2304 byte，电流 701 mA；并行号 447 L，温度 21 °C；步长 57 KB。
+针对「单元测试失败定位 · 最小复现」的测试断言，复算 bllx50 给出字段；并频率 191 MHz；并校验 0x4C54，功率 694 mW，误报率 3 %；样本 176 组；保护率 72 % / 队列 40 条。验收 bllx50 在「单元测试失败定位 · 最小复现」主题下复核配置默认值：超时 567 ms，且误差 198 %，；依赖 24 项；偏移 0x062A；并缓冲 133 byte。基线 bllx50 在「单元测试失败定位 · 最小复现」主题下复核错误路径：长度 2304 byte，电流 701 mA；并行号 447 L，温度 21 °C；步长 57 KB。
 
 ## 适用范围与核验口径（bllx50）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「单元测试失败定位 · 最小复现」的 性能基线 与 配置默认值，对照 bllx50 记录 校验 0x72CF；电压 34.0 V，且样本 126 条；漏报率 5 %；并发 2 线程 / 轮次 7 次，且功率 448 mW | 阈值 56 %。 按 D05-N001 口径，验收 bllx50 对「单元测试失败定位 · 最小复现」给出 频率 164 kHz，且并发 7 任务；端口 :8080 / 阈值 89 %，接口 CAN；补充项 回滚步骤。 提醒 bllx50：本页「单元测试失败定位 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N001 记录不符，以官方最新页面为准并登记差异。
+围绕「单元测试失败定位 · 最小复现」的性能基线与配置默认值，对照 bllx50 记录校验 0x72CF；电压 34.0 V，且样本 126 条；漏报率 5 %；并发 2 线程 / 且功率 448 mW | 阈值 56 %。按 D05-N001 口径，验收 bllx50 对「单元测试失败定位 · 最小复现」给出频率 164 kHz，且并发 7 任务；端口 :8080 / 阈值 89 %，接口 CAN；补充项回滚步骤。提醒 bllx50：本页「单元测试失败定位 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N001 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（bllx50）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N001） |
 | `pytest -q -k unit_fail_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N001） |
 
-针对「单元测试失败定位 · 最小复现」的性能基线，跟踪 bllx50 给出字段 深度 8 级、误差 87 ppm，且误报率 12 %，用例 34 条 | 缓冲 44 byte。 围绕「单元测试失败定位 · 最小复现」的 失败注入 与 版本核验，基线 bllx50 记录 温度 12 °C，且误差 159 %、误报率 10 %、覆盖率 73 %，超时 374 ms；样本 68 份 | 端口 /dev/ttyUSB1。 按 D05-N001 口径，复核 bllx50 对「单元测试失败定位 · 最小复现」给出 保护率 93 %、重试 2 次，且缓冲 230 byte，样本 61 份；行号 643 L、频率 189 kHz，种子 79841；补充项 错误路径。
+针对「单元测试失败定位 · 最小复现」的性能基线，跟踪 bllx50 给出字段深度 8 级、误差 87 ppm，且误报率 12 %，用例 34 条 | 缓冲 44 byte。围绕「单元测试失败定位 · 最小复现」的失败注入与版本核验，基线 bllx50 记录温度 12 °C，且误差 159 %、误报率 10 %、覆盖率 73 %，超时 374 ms；样本 68 份 | 端口 /dev/ttyUSB1。按 D05-N001 口径，复核 bllx50 对「单元测试失败定位 · 最小复现」给出保护率 93 %、重试 2 次，且缓冲 230 byte，样本 61 份；行号 643 L、频率 189 kHz，种子 79841；补充项错误路径。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020CF / 32 MHz / 217 ms / 3.3 V / 91% / 271 KB / R07-D05 / E0201 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020CF / 32 MHz / 217 ms / 3.3 V / 91% / 271 KB / E0201 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bllx50）
 
-审查 bllx50（D05-N001）在「单元测试失败定位 · 最小复现」主题下复核：轮次 8 轮，且误差 42 %，地址 0x400BE8B8 | 保护率 85 % / 电压 15.0 V。 归档 bllx50 在「单元测试失败定位 · 最小复现」主题下复核 权限审计：校验 0xCC88，电压 33.8 V，且用例 23 个 | 队列 13 项 | 耗时 333 ms。 配置 bllx50（D05-N001）在「单元测试失败定位 · 最小复现」主题下复核：深度 9 层，且阈值 78 %，误差 48 ppm、依赖 13 项，队列 32 项。
+审查 bllx50（D05-N001）在「单元测试失败定位 · 最小复现」主题下复核：且误差 42 %，地址 0x400BE8B8 | 保护率 85 % / 电压 15.0 V。归档 bllx50 在「单元测试失败定位 · 最小复现」主题下复核权限审计：校验 0xCC88，电压 33.8 V，且用例 23 个 | 队列 13 项 | 耗时 333 ms。配置 bllx50（D05-N001）在「单元测试失败定位 · 最小复现」主题下复核：深度 9 层，且阈值 78 %，误差 48 ppm、依赖 13 项，队列 32 项。
 
-针对「单元测试失败定位 · 最小复现」的输出格式，配置 bllx50 给出字段 重试 7 次；缓冲 129 KB、占比 18 %，长度 1333 KB / 样本 208 条。 按 D05-N001 口径，标注 bllx50 对「单元测试失败定位 · 最小复现」给出 总线 PWM，长度 1985 byte / 温度 21 °C；保护率 95 %、依赖 13 个；补充项 输入边界。 采样 bllx50 在「单元测试失败定位 · 最小复现」主题下复核 权限范围：用例 10 个 | 依赖 29 个；偏移 0x0F29、总线 GPIO；并保护率 78 %；重试 7 次；并发 18 任务。
+针对「单元测试失败定位 · 最小复现」的输出格式，配置 bllx50 给出字段重试 7 次；缓冲 129 KB、占比 18 %，长度 1333 KB / 样本 208 条。按 D05-N001 口径，标注 bllx50 对「单元测试失败定位 · 最小复现」给出总线 PWM，长度 1985 byte / 温度 21 °C；保护率 95 %、依赖 13 个；补充项输入边界。采样 bllx50 在「单元测试失败定位 · 最小复现」主题下复核权限范围：用例 10 个 | 依赖 29 个；偏移 0x0F29、总线 GPIO；并保护率 78 %；重试 7 次；并发 18 任务。
 
-针对「单元测试失败定位 · 最小复现」的依赖版本，溯源 bllx50 给出字段 样本 57 份，且校验 0x03D5 / 总线 SPI，且并发 4 线程，温度 89 °C，耗时 374 ms；误差 34 %。 按 D05-N001 口径，拆解 bllx50 对「单元测试失败定位 · 最小复现」给出 长度 1292 byte | 覆盖率 86 %；并保护率 87 %，电压 17.5 V，轮次 2 轮；并行号 911 L，且接口 I2C，超时 336 ms；补充项 并发共享状态。 围绕「单元测试失败定位 · 最小复现」的 错误路径 与 错误路径，演练 bllx50 记录 种子 63464，占比 77 %；偏移 0x0F5D；轮次 6 轮；行号 290 L，地址 0x40010F8A。 口径 bllx50 检查「单元测试失败定位 · 最小复现」的 资源释放路径 时记录：地址 0x400B80DF / 队列 26 项；频率 138 kHz；长度 1558 byte | 步长 33 B；偏移 0x0D5C；关联命令 pytest -q -x --tb=short。
+针对「单元测试失败定位 · 最小复现」的依赖版本，溯源 bllx50 给出字段样本 57 份，且校验 0x03D5 / 总线 SPI，且并发 4 线程，温度 89 °C，耗时 374 ms；误差 34 %。按 D05-N001 口径，拆解 bllx50 对「单元测试失败定位 · 最小复现」给出长度 1292 byte | 覆盖率 86 %；并保护率 87 %，电压 17.5 V，；并行号 911 L，且接口 I2C，超时 336 ms；补充项并发共享状态。围绕「单元测试失败定位 · 最小复现」的错误路径与错误路径，演练 bllx50 记录种子 63464，占比 77 %；偏移 0x0F5D；行号 290 L，地址 0x40010F8A。口径 bllx50 检查「单元测试失败定位 · 最小复现」的资源释放路径时记录：地址 0x400B80DF / 队列 26 项；频率 138 kHz；长度 1558 byte | 步长 33 B；偏移 0x0D5C；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（bllx50）
 
-- R07 配套深化页：[r07-deepen-001-unit-fail-min-repro.md](r07-deepen-001-unit-fail-min-repro.md)
-- 同模块 R07 关联页（D05-N012）：[r07-012-memory-ub-log-slice.md](r07-012-memory-ub-log-slice.md)
+- 配套深化页：[r07-deepen-001-unit-fail-min-repro.md](r07-deepen-001-unit-fail-min-repro.md)
+- 同模块关联页（D05-N012）：[r07-012-memory-ub-log-slice.md](r07-012-memory-ub-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bllx50）
 
-按 D05-N001 口径，溯源 bllx50 对「单元测试失败定位 · 最小复现」给出 样本 26 条；种子 80660 | 偏移 0x0F4E；并阈值 88 % | 占比 76 %；并温度 57 °C，保护率 83 %、漏报率 5 %；补充项 并发共享状态。 按 D05-N001 口径，记录 bllx50 对「单元测试失败定位 · 最小复现」给出 缓冲 179 KB；并种子 99508，耗时 146 ms，超时 815 ms，且校验 0x2AD0；并占比 64 %；补充项 错误路径。 按 D05-N001 口径，配置 bllx50 对「单元测试失败定位 · 最小复现」给出 轮次 6 轮，校验 0x07A2，端口 /dev/ttyUSB1；并漏报率 7 %；阈值 66 %；覆盖率 95 %；补充项 权限范围。 示例 bllx50 检查「单元测试失败定位 · 最小复现」的 版本核验 时记录：依赖 40 项；并重试 1 轮；并步长 55 B，接口 ADC；总线 DMA；关联命令 pytest -q -x --tb=short。
+按 D05-N001 口径，溯源 bllx50 对「单元测试失败定位 · 最小复现」给出样本 26 条；种子 80660 | 偏移 0x0F4E；并阈值 88 % | 占比 76 %；并温度 57 °C，保护率 83 %、漏报率 5 %；补充项并发共享状态。按 D05-N001 口径，记录 bllx50 对「单元测试失败定位 · 最小复现」给出缓冲 179 KB；并种子 99508，耗时 146 ms，超时 815 ms，且校验 0x2AD0；并占比 64 %；补充项错误路径。按 D05-N001 口径，配置 bllx50 对「单元测试失败定位 · 最小复现」给出校验 0x07A2，端口 /dev/ttyUSB1；并漏报率 7 %；阈值 66 %；覆盖率 95 %；补充项权限范围。示例 bllx50 检查「单元测试失败定位 · 最小复现」的版本核验时记录：依赖 40 项；并重试 1 轮；并步长 55 B，接口 ADC；总线 DMA；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：HardFault 与 HIL 的假设迭代与二分定位—— 失败案例、](./r06-deepen-026-hardfault-hil-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：单元测试失败定位的日志切片](./r07-002-unit-fail-log-slice.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN（Nucleo-L476RG · R01-008）"
-description: "STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN；适用 Nucleo-L476RG 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN（Nucleo-L476RG）"
+description: "STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN；适用 Nucleo-L476RG 与 STM32CubeL4 v1.18.1 / HAL v1.18.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / Nucleo-L476RG / STM32CubeL4 v1.18.1 / HAL v1.18.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32L4/L4+ Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN（Nucleo-L476RG · R01-008）
+# STM32L4/L4+ 外设/寄存器速查表：CAN / FDCAN（Nucleo-L476RG）
 
-> **适用型号/版本**：STM32L4/L4+（代表型号：Nucleo-L476RG）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32L4/L4+（代表型号：Nucleo-L476RG）｜ **SDK/工具链**：STM32CubeL4 v1.18.1 / HAL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **CAN / FDCAN**：关键寄存器/接口 CAN_MCR / CAN_MSR / CAN_BTR / CAN_sTxMailBox / CAN_sFIFOMailBox；FDCAN_CCCR / NBTP / RXGFC；配置与用法：CAN 2.0B/FD（按系列）；过滤器配置、收发邮箱/FIFO、错误状态、回环/静默模式；易错/边界：需外部 CAN 收发器与 120Ω 终端；FDCAN 与经典 CAN 寄存器不同；时钟需精确。
 2. **DAC（按型号）** 寄存器组：DAC_CR / DAC_SWTRIGR / DAC_DHRx / DAC_DORx；使用要点：12-bit DAC 输出、缓冲/非缓冲、噪声/三角波、DMA 波形生成；限制条件：无缓冲模式带载弱；DAC 输出引脚需配置模拟模式；部分低端系列无 DAC；初始化前先确认外设时钟/引脚复用与复位值。
 3. **低功耗模式** — 配置入口 PWR_CR/CSR（F1/F4）或 PWR_CR1/CR2/SR2（L4/H7 等）；WFI/WFE；RTC 唤醒；Sleep/Stop/Standby 模式时钟与 SRAM 保持不同；唤醒后需重新配置时钟/外设（Standby 相当于复位）；边界条件：进入 Stop 前未清标志或未配置唤醒源会无法唤醒；调试器连接时低功耗电流不可信；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-4. **系列专属外设/特性**：关键寄存器/接口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；L4 有 ART、FPU、12-bit ADC、DAC、运放/比较器、LPUART/LPTIM；L4+ 有 Chrom-ART/LCD/Octo-SPI（按型号）；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
+4. **系列专属外设/特性**：关键寄存器/接口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；L4 有 ART、FPU、12-bit ADC、DAC、运放/比较器、LPUART/LPTIM；L4+ 有 Chrom-ART/LCD/Octo-SPI（按型号）；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
 5. **USB** 寄存器组：USB_EPxR / USB_CNTR / USB_ISTR / USB_BTABLE；OTG: OTG_FS_* / OTG_HS_*；使用要点：USB 2.0 FS/HS 设备/主机（按系列）；端点/缓冲区/中断；HAL USB 中间件；限制条件：USB D+/D- 差分走线 90Ω；VBUS 检测/上拉 1.5k；不同系列 USB 外设版本不同；初始化前先确认外设时钟/引脚复用与复位值。
 6. **IWDG / WWDG** — 配置入口 IWDG_KR / IWDG_PR / IWDG_RLR / IWDG_SR；WWDG_CR / CFR / SR；独立看门狗（LSI 时钟）与窗口看门狗（APB 时钟）；复位源标志 RCC_CSR；边界条件：IWDG 启动后不可关闭；喂狗窗口/超时计算；低功耗时 LSI 仍运行；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **TIM（通用/高级）**：关键寄存器/接口 TIMx_CR1 / PSC / ARR / CCRx / CCMRx / BDTR（高级）；编码器接口；配置与用法：定时/PWM/输入捕获/输出比较/编码器/死区互补输出；16/32-bit 按系列；易错/边界：高级定时器需使能 BDTR.MOE 才有输出；APB 定时器时钟可能 2×PCLK；PSC/ARR 为 16-bit 需注意溢出。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32L4/L4+ GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-l4-periph-006](./r01-stm32-l4-periph-006.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 外设/寄存器速查表：RCC 时钟控制（STM32L4R5ZIT6 · R](./r01-stm32-l4-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 外设/寄存器速查表：Flash 与启动（STM32L432KC · R0](./r01-stm32-l4-periph-009.md)

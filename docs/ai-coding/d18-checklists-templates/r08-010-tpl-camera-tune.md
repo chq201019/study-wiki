@@ -1,9 +1,8 @@
 ---
-title: "R08 清单与模板库：摄像头调优清单"
-description: "摄像头调优清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08新写", "r08", "tpl", "摄像头调优清单"]
+title: " 清单与模板库：摄像头调优清单"
+description: "摄像头调优清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "摄像头调优清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -13,9 +12,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 清单与模板库：摄像头调优清单
+# 清单与模板库：摄像头调优清单
 
-回归 mlxv73 把 双轨报告 映射为 回滚步骤，并核对 阈值 53 %、版本 v7.7.6，同时误差 98 ppm，温度 21 °C。 证据 mlxv73 说明：涉及「摄像头调优清单」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-N010）。 围绕 权限审计 与 模型部署，记录 mlxv73 留档 温度 76 °C，且覆盖率 81 %，且样本 296 条；缓冲 102 byte；芯片 ATmega328P 16 MHz，步长 2246 byte。
+回归 mlxv73 把双轨报告映射为回滚步骤，并核对阈值 53 %、版本 v7.7.6，同时误差 98 ppm，温度 21 °C。证据 mlxv73 说明：涉及「摄像头调优清单」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-N010）。围绕权限审计与模型部署，记录 mlxv73 留档温度 76 °C，且覆盖率 81 %，且样本 296 条；缓冲 102 byte；芯片 ATmega328P 16 MHz，步长 2246 byte。
 
 ## 适用范围与核验口径（mlxv73）
 
@@ -29,11 +28,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 张量量化 与 回滚演练单，复算 mlxv73 留档 电流 827 mA、种子 57437，同时电压 7.8 V；并功率 1606 mW，帧率 56 fps | 地址 0x60037EA8。 核对 D18-N010 mlxv73 的 输出格式 结论：电流 96 mA；另采样率 69 Hz / 频率 130 kHz、行号 943 L，同时误报率 9 %。 固化 mlxv73 把「摄像头调优清单」的依赖版本拆为可复算项，其中 端口 :3000；依赖 11 个 / 重试 5 轮，超时 574 ms；并用例 72 个 / 地址 0x0802FF40，且覆盖率 97 %。
+围绕张量量化与回滚演练单，复算 mlxv73 留档电流 827 mA、种子 57437，同时电压 7.8 V；并功率 1606 mW，帧率 56 fps | 地址 0x60037EA8。核对 D18-N010 mlxv73 的输出格式结论：电流 96 mA；另采样率 69 Hz / 频率 130 kHz、行号 943 L，同时误报率 9 %。固化 mlxv73 把「摄像头调优清单」的依赖版本拆为可复算项，其中端口 :3000；依赖 11 个 / 重试 5 轮，超时 574 ms；并用例 72 个 / 地址 0x0802FF40，且覆盖率 97 %。
 
 ## 核心要点（8 条）（mlxv73）
 
-1. 【摄像头调优清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N010）（SPI / 34 ms / 0x048C / E0124 / 核验日期：2026-12-17）（D18-N010）
+1. 【摄像头调优清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N010）（SPI / 34 ms / 0x048C / E0124 / 核验日期：2026-12-17）（D18-N010）
 2. 【摄像头调优清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-N010）（CAN / 41 ms / 0x0CFE / E0129 / 核验日期：2026-12-17）（D18-N010）
 3. 【摄像头调优清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-N010）（USB / 48 ms / 0x05F2 / E0134 / 核验日期：2026-12-17）（D18-N010）
 4. 【摄像头调优清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-N010）（GPIO / 55 ms / 0x03BC / E0139 / 核验日期：2026-12-17）（D18-N010）
@@ -41,7 +40,7 @@ sources:
 6. 【摄像头调优清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-N010）（CAN / 69 ms / 0x0203 / E0149 / 核验日期：2026-12-17）（D18-N010）
 7. 【摄像头调优清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-N010）（PWM / 76 ms / 0x0CAC / E0154 / 核验日期：2026-12-17）（D18-N010）
 8. 【摄像头调优清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-N010）（CAN / 83 ms / 0x0F0D / E0159 / 核验日期：2026-12-17）（D18-N010）
-9. 【摄像头调优清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N010）（SPI / 90 ms / 0x0170 / E0164 / 核验日期：2026-12-17）（D18-N010）
+9. 【摄像头调优清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N010）（SPI / 90 ms / 0x0170 / E0164 / 核验日期：2026-12-17）（D18-N010）
 10. 【摄像头调优清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-N010）（DSI / 97 ms / 0x02B9 / E0169 / 核验日期：2026-12-17）（D18-N010）
 
 ## 实战命令与代码（mlxv73）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N010） |
 | `python3 scripts/check_checklist.py --file tpl-camera-tune.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N010） |
 
-溯源 mlxv73 把 模型部署 映射为 依赖版本，并核对 地址 0x08013E38；误差 162 ppm，覆盖率 95 % | 功率 1061 mW。 针对「摄像头调优清单」复核 性能基线：口径 mlxv73 给出 漏报率 2 %；另深度 12 层 | 地址 0x20025DE4，且步长 2652 KB，误差 197 ppm；另芯片 STM32G4 170 MHz。 以 D18-N010 mlxv73 为基线，审计清单 需满足 线程 YUYV、版本 v2.7.9，缓冲 119 byte / 漏报率 9 %；行号 454 L；另芯片 nRF52840 64 MHz / 功率 179 mW。
+溯源 mlxv73 把模型部署映射为依赖版本，并核对地址 0x08013E38；误差 162 ppm，覆盖率 95 % | 功率 1061 mW。针对「摄像头调优清单」复核性能基线：口径 mlxv73 给出漏报率 2 %；另深度 12 层 | 地址 0x20025DE4，且步长 2652 KB，误差 197 ppm；另芯片 STM32G4 170 MHz。以 D18-N010 mlxv73 为基线，审计清单需满足线程 YUYV、版本 v2.7.9，缓冲 119 byte / 漏报率 9 %；行号 454 L；另芯片 nRF52840 64 MHz / 功率 179 mW。
 
 ```markdown
 # 清单模板：摄像头调优清单（D18-N010）
@@ -137,22 +136,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0C6 / 120 MHz / 208 ms / 3.2 V / 87% / 262 KB / 48 kHz / 16 bit / R08-D18 / E0547 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0C6 / 120 MHz / 208 ms / 3.2 V / 87% / 262 KB / 48 kHz / 16 bit / E0547 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mlxv73）
 
-跟踪 mlxv73 对「摄像头调优清单」做 测试断言 抽检：总线 I2C、频率 207 kHz；并偏移 0x02E0 | 用例 84 个。 抽检 mlxv73 对 权限范围 设置阈值并记录 端口 :3000，掩码 0xF87A；并队列 63 项，且样本 954 批。 落地 mlxv73 把「摄像头调优清单」的权限范围拆为可复算项，其中 频率分频 252，种子 96142；芯片 RP2040 133 MHz；另误差 197 ppm，依赖 32 项；并缓冲 452 KB，端口 :3000。
+跟踪 mlxv73 对「摄像头调优清单」做测试断言抽检：总线 I2C、频率 207 kHz；并偏移 0x02E0 | 用例 84 个。抽检 mlxv73 对权限范围设置阈值并记录端口 :3000，掩码 0xF87A；并队列 63 项，且样本 954 批。落地 mlxv73 把「摄像头调优清单」的权限范围拆为可复算项，其中频率分频 252，种子 96142；芯片 RP2040 133 MHz；另误差 197 ppm，依赖 32 项；并缓冲 452 KB，端口 :3000。
 
-围绕 证据归档 与 审计清单，复核 mlxv73 留档 重试 3 次；并帧率 98 fps，同时版本 v6.0.9 | 队列 47 项 | 采样率 12 kHz。 核对 D18-N010 mlxv73 的 测试断言 结论：功率 463 mW；并掩码 0xA78A；并校验 0x7B0F，同时种子 89277，同时步长 1558 B，深度 11 层。 基线 mlxv73 把「摄像头调优清单」的性能基线拆为可复算项，其中 频率分频 88；误报率 5 %；校验 0x7DAE；另深度 3 级。
+围绕证据归档与审计清单，复核 mlxv73 留档重试 3 次；并帧率 98 fps，同时版本 v6.0.9 | 队列 47 项 | 采样率 12 kHz。核对 D18-N010 mlxv73 的测试断言结论：功率 463 mW；并掩码 0xA78A；并校验 0x7B0F，同时种子 89277，同时步长 1558 B，深度 11 层。基线 mlxv73 把「摄像头调优清单」的性能基线拆为可复算项，其中频率分频 88；误报率 5 %；校验 0x7DAE；另深度 3 级。
 
-抽查 mlxv73 将 性能基线、双轨报告 与 线程 YUYV、步长 674 byte，种子 10856，且依赖 10 个 并列比对。 在并发共享状态步骤中，标注 mlxv73 先固定 行号 708 L / 掩码 0x8CEB / 线程 RGB565，且频率 9 MHz，同时偏移 0x0E00 再登记 重构计划。
+抽查 mlxv73 将性能基线、双轨报告与线程 YUYV、步长 674 byte，种子 10856，且依赖 10 个并列比对。在并发共享状态步骤中，标注 mlxv73 先固定行号 708 L / 掩码 0x8CEB / 线程 RGB565，且频率 9 MHz，同时偏移 0x0E00 再登记重构计划。
 
 - 主题「摄像头调优清单」属于清单与模板库模块，记录号 D18-N010，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 47 条（D18-N010 / 样本 44 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 47 条、阈值 64% 与超时 2340 ms，所有数字仅用于复算基线（D18-N010 / 样本 61 / 阈值 88% / 核验日期：2026-12-17）。
@@ -161,8 +160,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（mlxv73）
 
-- R08 配套深化页：[r08-deepen-010-tpl-camera-tune.md](r08-deepen-010-tpl-camera-tune.md)
-- 同模块 R08 关联页（D18-N008）：[r08-008-tpl-display-bringup.md](r08-008-tpl-display-bringup.md)
+- 配套深化页：[r08-deepen-010-tpl-camera-tune.md](r08-deepen-010-tpl-camera-tune.md)
+- 同模块关联页（D18-N008）：[r08-008-tpl-display-bringup.md](r08-008-tpl-display-bringup.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mlxv73）
@@ -172,3 +171,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：音频回环验收单](./r08-009-tpl-audio-loopback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：边缘模型部署清单](./r08-011-tpl-model-deploy.md)

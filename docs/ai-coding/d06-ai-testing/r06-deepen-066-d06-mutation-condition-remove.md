@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·条件分支删除 的 AI 生成测试审查与失败修复——测试代码计入"
-description: "覆盖率与盲区治理·条件分支删除 的测试审查与失败修复（测试代码计入）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·条件分支删除的 AI 生成测试审查与失败修复——测试代码计入"
+description: "覆盖率与盲区治理·条件分支删除的测试审查与失败修复（测试代码计入）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-066-d06-mutation-condition-remove.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "llvm-cov export -summary-only build/coverage.json"
@@ -20,9 +18,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·条件分支删除 的 AI 生成测试审查与失败修复——测试代码计入
+# 覆盖率与盲区治理·条件分支删除的 AI 生成测试审查与失败修复——测试代码计入
 
-复核 axqe42：超时 183 ms；偏移 0xD8DC；温度 67 °C；总线 ADC。 验收 axqe42：温度 82 °C；样本 80 组；阈值 58 %；重试 7 次；电流 858 mA；主题 覆盖率与盲区治理·条件分支删除 的测试审查与失败修复测试代码计入。 核对 axqe42：偏移 0xBFD3，温度 92 °C，时钟 57 MHz，步长 16 B。
+复核 axqe42：超时 183 ms；偏移 0xD8DC；温度 67 °C；总线 ADC。验收 axqe42：温度 82 °C；样本 80 组；阈值 58 %；重试 7 次；电流 858 mA；主题覆盖率与盲区治理·条件分支删除的测试审查与失败修复测试代码计入。核对 axqe42：偏移 0xBFD3，温度 92 °C，时钟 57 MHz，步长 16 B。
 
 ## 适用范围与核验口径（runlbs）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 axqe42：掩码 0x90EF；时钟 43 MHz；超时 542 ms；总线 CAN。 归档 axqe42：样本 47 组，校验 0x6269，频率 416 kHz，步长 25 KB。 跟踪 axqe42：阈值 66 %，时钟 229 MHz，电压 2.7 V，接口 ADC，超时 141 ms，总线 DMA。
+复核 axqe42：掩码 0x90EF；时钟 43 MHz；超时 542 ms；总线 CAN。归档 axqe42：样本 47 组，校验 0x6269，频率 416 kHz，步长 25 KB。跟踪 axqe42：阈值 66 %，时钟 229 MHz，电压 2.7 V，接口 ADC，超时 141 ms，总线 DMA。
 
 ## 核心要点（8 条）（runlbs）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-066） |
 | `pytest -q -k condition_remove --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-066） |
 
-样例 axqe42：接口 PWM，超时 393 ms，电流 401 mA，温度 79 °C。 归档 axqe42：频率 26 kHz，超时 374 ms，接口 I2C，偏移 0x18F9，重试 5 次，时钟 165 MHz。 归档 axqe42：超时 57 ms，偏移 0xD8DC，掩码 0x7A33，电压 2.0 V，样本 54 条，步长 7 KB。
+样例 axqe42：接口 PWM，超时 393 ms，电流 401 mA，温度 79 °C。归档 axqe42：频率 26 kHz，超时 374 ms，接口 I2C，偏移 0x18F9，重试 5 次，时钟 165 MHz。归档 axqe42：超时 57 ms，偏移 0xD8DC，掩码 0x7A33，电压 2.0 V，样本 54 条，步长 7 KB。
 
 ```python
 # AI 生成测试审查与修复（条件分支删除，问题：测试代码计入）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-066"
 
 ## 可核验事实清单（10 条）（runlbs）
 
-- **事实 1：** 记录 D06-deepen-066：条件分支删除 使用 coverage.py / gcov / llvm-cov，主命令 `llvm-cov export -summary-only build/coverage.json`（0x049C / 195 ms / 3.2 V / CAN / E0168 / 核验日期：2026-12-17）（D06-deepen-066）
+- **事实 1：** 记录 D06-deepen-066：条件分支删除使用 coverage.py / gcov / llvm-cov，主命令 `llvm-cov export -summary-only build/coverage.json`（0x049C / 195 ms / 3.2 V / CAN / E0168 / 核验日期：2026-12-17）（D06-deepen-066）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「条件分支删除」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0680 / 208 ms / 3.3 V / PWM / E0171 / 核验日期：2026-12-17）（D06-deepen-066）
 - **事实 3：** 失败模式：AI 生成测试出现「测试代码计入」：总覆盖率 82% 但本次新增分支一行未测（0x05B0 / 221 ms / 3.4 V / DMA / E0174 / 核验日期：2026-12-17）（D06-deepen-066）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0197 / 234 ms / 3.5 V / SPI / E0177 / 核验日期：2026-12-17）（D06-deepen-066）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-066"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010DE / 24 MHz / 232 ms / 3.2 V / 81% / 286 KB / R06-D06 / E0401 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010DE / 24 MHz / 232 ms / 3.2 V / 81% / 286 KB / E0401 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（runlbs）
 
-核对 axqe42：总线 ADC；频率 172 kHz；步长 61 KB；校验 0x2DB5；电压 3.1 V。 跟踪 axqe42：步长 59 B；频率 149 kHz；时钟 138 MHz；掩码 0x54CC。 核对 axqe42：步长 48 B、温度 89 °C、超时 475 ms、阈值 60 %；命令 llvm-cov export -summary-only build/coverage.json。
+核对 axqe42：总线 ADC；频率 172 kHz；步长 61 KB；校验 0x2DB5；电压 3.1 V。跟踪 axqe42：步长 59 B；频率 149 kHz；时钟 138 MHz；掩码 0x54CC。核对 axqe42：步长 48 B、温度 89 °C、超时 475 ms、阈值 60 %；命令 llvm-cov export -summary-only build/coverage.json。
 
-复核 axqe42：超时 324 ms；偏移 0xD8DC；校验 0x6462；掩码 0x54CC；接口 PWM。 基线 axqe42：校验 0xF9CA；功率 894 mW；时钟 224 MHz；偏移 0x18F9。 跟踪 axqe42：校验 0xF9CA；总线 ADC；电压 3.5 V；重试 8 次；步长 40 B。
+复核 axqe42：超时 324 ms；偏移 0xD8DC；校验 0x6462；掩码 0x54CC；接口 PWM。基线 axqe42：校验 0xF9CA；功率 894 mW；时钟 224 MHz；偏移 0x18F9。跟踪 axqe42：校验 0xF9CA；总线 ADC；电压 3.5 V；重试 8 次；步长 40 B。
 
-基线 axqe42：校验 0xF9CA；电流 867 mA；超时 246 ms；电压 3.1 V；频率 407 kHz。 配置 axqe42：重试 7 轮；偏移 0xD8DC；电压 2.0 V；时钟 130 MHz；接口 CAN。 记录 axqe42：阈值 90 %、电压 2.9 V、频率 521 kHz、时钟 224 MHz、接口 GPIO、样本 33 条。 样例 axqe42：超时 357 ms、偏移 0xD8DC、功率 717 mW、接口 SPI、总线 ADC。 示例 axqe42：样本 55 条；电流 641 mA；时钟 232 MHz；超时 285 ms；偏移 0x1967。
+基线 axqe42：校验 0xF9CA；电流 867 mA；超时 246 ms；电压 3.1 V；频率 407 kHz。配置 axqe42：重试 7 轮；偏移 0xD8DC；电压 2.0 V；时钟 130 MHz；接口 CAN。记录 axqe42：阈值 90 %、电压 2.9 V、频率 521 kHz、时钟 224 MHz、接口 GPIO、样本 33 条。样例 axqe42：超时 357 ms、偏移 0xD8DC、功率 717 mW、接口 SPI、总线 ADC。示例 axqe42：样本 55 条；电流 641 mA；时钟 232 MHz；超时 285 ms；偏移 0x1967。
 
 ## 关联阅读（runlbs）
 
-- R06 基础页：[r06-066-d06-mutation-condition-remove.md](r06-066-d06-mutation-condition-remove.md)
-- 同模块 R06 关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
+- 基础页：[r06-066-d06-mutation-condition-remove.md](r06-066-d06-mutation-condition-remove.md)
+- 同模块关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（runlbs）
 
-记录 axqe42：超时 460 ms、时钟 112 MHz、总线 UART、掩码 0x54CC。 归档 axqe42：掩码 0x90EF，超时 47 ms，温度 48 °C，偏移 0x18F9，时钟 91 MHz，样本 73 条。 核对 axqe42：超时 266 ms，时钟 85 MHz，温度 88 °C，掩码 0x54CC。 跟踪 axqe42：步长 42 B；校验 0x6269；接口 DMA；时钟 160 MHz。 提醒 axqe42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·条件分支删除 的测试审查与失败修复测试代码计入」记录不符以官方最新页面为准。 核对 axqe42：记录 D06-deepen-066 的主题为「覆盖率与盲区治理·条件分支删除 的测试审查与失败修复测试代码计入」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
+记录 axqe42：超时 460 ms、时钟 112 MHz、总线 UART、掩码 0x54CC。归档 axqe42：掩码 0x90EF，超时 47 ms，温度 48 °C，偏移 0x18F9，时钟 91 MHz，样本 73 条。核对 axqe42：超时 266 ms，时钟 85 MHz，温度 88 °C，掩码 0x54CC。跟踪 axqe42：步长 42 B；校验 0x6269；接口 DMA；时钟 160 MHz。提醒 axqe42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·条件分支删除的测试审查与失败修复测试代码计入」记录不符以官方最新页面为准。核对 axqe42：记录 D06-deepen-066 的主题为「覆盖率与盲区治理·条件分支删除的测试审查与失败修复测试代码计入」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·常量置零的 AI 生成测试审查与失败修复——忽略变更行](./r06-deepen-065-d06-mutation-constant-zero.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·关键调用删除的 AI 生成测试审查与失败修复——死代码掩盖](./r06-deepen-067-d06-mutation-call-delete.md)

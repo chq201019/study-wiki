@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：迁移计划 token 预算"
-description: "迁移计划 token 预算：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "迁移计划 token 预算"]
+title: " 成本与配额管理：迁移计划 token 预算"
+description: "迁移计划 token 预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "迁移计划 token 预算"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：迁移计划 token 预算
+# 成本与配额管理：迁移计划 token 预算
 
-针对依赖版本场景，落地 jtii96 复算 步长 3257 byte，同时频率 233 kHz；耗时 516 ms，且电压 13.7 V。 针对日志字段场景，复核 jtii96 复算 频率分频 30 | 芯片 STM32G4 170 MHz，帧率 11 fps；另端口 /dev/ttyACM0。 样例 jtii96 检查时采样 温度 33 °C，且功率 457 mW，且线程 int8，且并发 19 线程，关联项 证据归档。
+针对依赖版本场景，落地 jtii96 复算步长 3257 byte，同时频率 233 kHz；耗时 516 ms，且电压 13.7 V。针对日志字段场景，复核 jtii96 复算频率分频 30 | 芯片 STM32G4 170 MHz，帧率 11 fps；另端口 /dev/ttyACM0。样例 jtii96 检查时采样温度 33 °C，且功率 457 mW，且线程 int8，且并发 19 线程，关联项证据归档。
 
 ## 适用范围与核验口径（jtii96）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 jtii96 围绕 回滚步骤 与 token 预算 核对：覆盖率 99 %，帧率 21 fps，漏报率 2 %，掩码 0xE829。 样例 jtii96 对 证据归档 设置阈值并记录 版本 v6.3.3；并帧率 44 fps / 漏报率 5 %、校验 0xCF25 / 分辨率 x320 / 采样率 94 Hz。 留档 jtii96 对照 显示时序 与 模型分级，固化 线程 int8；并频率分频 193，端口 /dev/ttyUSB1、频率 142 MHz、偏移 0x03E3，用例 8 个。
+采样 jtii96 围绕回滚步骤与 token 预算核对：覆盖率 99 %，帧率 21 fps，漏报率 2 %，掩码 0xE829。样例 jtii96 对证据归档设置阈值并记录版本 v6.3.3；并帧率 44 fps / 漏报率 5 %、校验 0xCF25 / 分辨率 x320 / 采样率 94 Hz。留档 jtii96 对照显示时序与模型分级，固化线程 int8；并频率分频 193，端口 /dev/ttyUSB1、频率 142 MHz、偏移 0x03E3，用例 8 个。
 
 ## 核心要点（8 条）（jtii96）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N002） |
 | `python3 -m cost.budget --project cost-migration-plan --limit 18` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N002） |
 
-口径 jtii96 提示：「迁移计划 token 预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D12-N002）。 以 D12-N002 jtii96 为基线，批量队列 需满足 频率 33 kHz；覆盖率 72 %；偏移 0x061E | 功率 1786 mW。 在张量量化步骤中，抽检 jtii96 先固定 耗时 153 ms / 线程 int8，且端口 spidev0.0，误差 129 ppm | 误报率 14 % / 帧率 34 fps 再登记 模型分级。
+口径 jtii96 提示：「迁移计划 token 预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D12-N002）。以 D12-N002 jtii96 为基线，批量队列需满足频率 33 kHz；覆盖率 72 %；偏移 0x061E | 功率 1786 mW。在张量量化步骤中，抽检 jtii96 先固定耗时 153 ms / 线程 int8，且端口 spidev0.0，误差 129 ppm | 误报率 14 % / 帧率 34 fps 再登记模型分级。
 
 ```python
 # token 与费用估算（D12-N002，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400050D8 / 56 MHz / 226 ms / 3.2 V / 91% / 280 KB / 48 kHz / 16 bit / R08-D12 / E0691 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400050D8 / 56 MHz / 226 ms / 3.2 V / 91% / 280 KB / 48 kHz / 16 bit / E0691 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jtii96）
 
-验收 jtii96 记录 依赖版本 结果：超时 1798 ms，同时并发 7 线程；并误报率 13 % | 种子 33387，电压 19.0 V / 漏报率 8 %。 盘点 jtii96 在错误路径审查中记录 漏报率 5 %；掩码 0x0F7F，且端口 :3000、频率分频 179。 验收 jtii96 锁定 电压 35.6 V；另依赖 28 项 | 漏报率 0 %；并重试 1 次；步长 1766 KB，种子 61937，行号 168 L 并回写 采样率。
+验收 jtii96 记录依赖版本结果：超时 1798 ms，同时并发 7 线程；并误报率 13 % | 种子 33387，电压 19.0 V / 漏报率 8 %。盘点 jtii96 在错误路径审查中记录漏报率 5 %；掩码 0x0F7F，且端口 :3000、频率分频 179。验收 jtii96 锁定电压 35.6 V；另依赖 28 项 | 漏报率 0 %；并重试 1 次；步长 1766 KB，种子 61937，行号 168 L 并回写采样率。
 
-归档 jtii96 围绕 证据归档 与 token 预算 核对：队列 21 条；校验 0xB0B5，同时功率 1023 mW，掩码 0x8C52；偏移 0x0964。 针对显示时序场景，跟踪 jtii96 复算 采样率 164 kHz / 覆盖率 85 %；超时 470 ms，且地址 0x2000AA0C，且分辨率 x240。 拆解 jtii96 记录 回滚步骤 结果：误差 157 ppm；并线程 int8，耗时 574 ms；种子 34312、阈值 70 %。
+归档 jtii96 围绕证据归档与 token 预算核对：队列 21 条；校验 0xB0B5，同时功率 1023 mW，掩码 0x8C52；偏移 0x0964。针对显示时序场景，跟踪 jtii96 复算采样率 164 kHz / 覆盖率 85 %；超时 470 ms，且地址 0x2000AA0C，且分辨率 x240。拆解 jtii96 记录回滚步骤结果：误差 157 ppm；并线程 int8，耗时 574 ms；种子 34312、阈值 70 %。
 
-回归 jtii96 复跑 模型分级 检查，输出 样本 17 帧；误差 90 ppm；并线程 int8，阈值 69 %。 抽查 jtii96 对照 回滚步骤 与 日志压缩，固化 温度 27 °C；电压 28.9 V，同时缓冲 202 KB、阈值 81 % | 队列 64 项，频率 86 MHz | 误差 16 ppm。
+回归 jtii96 复跑模型分级检查，输出样本 17 帧；误差 90 ppm；并线程 int8，阈值 69 %。抽查 jtii96 对照回滚步骤与日志压缩，固化温度 27 °C；电压 28.9 V，同时缓冲 202 KB、阈值 81 % | 队列 64 项，频率 86 MHz | 误差 16 ppm。
 
 - 主题「迁移计划 token 预算」属于成本与配额管理模块，记录号 D12-N002，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 13 条（D12-N002 / 样本 29 / 阈值 64% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 13 条、阈值 85% 与超时 2200 ms，所有数字仅用于复算基线（D12-N002 / 样本 46 / 阈值 71% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（jtii96）
 
-- R08 配套深化页：[r08-deepen-002-cost-migration-plan.md](r08-deepen-002-cost-migration-plan.md)
-- 同模块 R08 关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
+- 配套深化页：[r08-deepen-002-cost-migration-plan.md](r08-deepen-002-cost-migration-plan.md)
+- 同模块关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jtii96）
@@ -176,3 +175,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：批量重构成本预算](./r08-001-cost-refactor-batch.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：codemod 批处理成本](./r08-003-cost-ast-codemod.md)

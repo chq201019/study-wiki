@@ -1,18 +1,16 @@
 ---
-title: "MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx——RTOS/SDK 适配迁移（MSP430F5529 → MSP430FR59xx · R02-002）"
-description: "MSP430FR59xx 移植/验证速查表：RTOS/SDK 适配迁移；适用 MSP430F5529 → MSP430FR59xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx——RTOS/SDK 适配迁移（MSP430F5529 → MSP430FR59xx）"
+description: "MSP430FR59xx 移植/验证速查表：RTOS/SDK 适配迁移；适用 MSP430F5529 → MSP430FR59xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
   - "series/msp430fr59"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
 series: "msp430fr59"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430F5529 → MSP430FR59xx / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx——RTOS/SDK 适配迁移（MSP430F5529 → MSP430FR59xx · R02-002）
+# MSP430FR59xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430FR59xx——RTOS/SDK 适配迁移（MSP430F5529 → MSP430FR59xx）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430F5529 → MSP430FR59xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430F5529 → MSP430FR59xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -49,22 +47,22 @@ sources:
 9. **5 步迁移法（要点版） · 从 MSP430F5529 平台迁到 MSP430FR59xx 平台**：① 引脚/电源/电平复核；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归测试与记录；相应下方 5 步清单逐项打勾。
 10. **复验用例与回归（从 MSP430F5529 平台迁到 MSP430FR59xx 平台）**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项复验；对比迁移前后频率、占空比、响应延迟与电流；保留 mspdebug rf2500 'prog firmware.elf' 的构建与烧录记录。
 11. **从 MSP430F5529 平台迁到 MSP430FR59xx 平台｜易错边界与回滚**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
-12. **从 MSP430F5529 平台迁到 MSP430FR59xx 平台 / 来源与核验**：核验日期 2026-12-16；源平台依据 TI MSP430F5529 Datasheet SLAS590（Ports/Timer_A/B/UCS/PMM/USB/ADC12）；目标平台依据 TI MSP430FR59xx FRAM Controller（FRCTL）与低功耗应用报告 与 MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）；迁移结果须在目标实板复测，未核验参数不得签核。
+12. **从 MSP430F5529 平台迁到 MSP430FR59xx 平台 / 来源与核验**：核验日期 2026-12-16；源平台依据 TI MSP430F5529 Datasheet SLAS590（Ports/Timer_A/B/UCS/PMM/USB/ADC12）；目标平台依据 TI MSP430FR59xx FRAM Controller（FRCTL）与低功耗应用报告与 MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）；迁移结果须在目标实板复测，未核验参数不得签核。
 
 ## 对照表
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | P4MAP0–P4MAP7（P4 端口映射） | P2DIR...P4DIR/P4OUT/P4IN/P4REN/P4SEL | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430FR59xx |
-| 中断与回调 | TIMER2_A0/A1_VECTOR | TIMER2_A0/A1_VECTOR | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430FR59xx |
-| 定时器/PWM | TB0CTL/TB0CCTL0–6/TB0CCR0–6/TB0EX0 | TB0CTL/TB0CCTL0–6/TB0CCR0–6 | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430FR59xx |
-| 低功耗/唤醒 | RTCCTL01 | RTCCTL0/RTCCTL1 | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430FR59xx |
-| 工具链/烧录 | msp430-objdump -d firmware.elf / grep -A12 PORT1 | msp430-objdump -d firmware.elf / grep -A12 PORT1 | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 MSP430FR59xx |
+| GPIO 引脚/复用 | P4MAP0–P4MAP7（P4 端口映射） | P2DIR...P4DIR/P4OUT/P4IN/P4REN/P4SEL | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430FR59xx |
+| 中断与回调 | TIMER2_A0/A1_VECTOR | TIMER2_A0/A1_VECTOR | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430FR59xx |
+| 定时器/PWM | TB0CTL/TB0CCTL0–6/TB0CCR0–6/TB0EX0 | TB0CTL/TB0CCTL0–6/TB0CCR0–6 | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430FR59xx |
+| 低功耗/唤醒 | RTCCTL01 | RTCCTL0/RTCCTL1 | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430FR59xx |
+| 工具链/烧录 | msp430-objdump -d firmware.elf / grep -A12 PORT1 | msp430-objdump -d firmware.elf / grep -A12 PORT1 | 按 RTOS/SDK 适配迁移改写并回归复验；目标 MSP430FR59xx |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430FR59xx · MSP430F5529 → MSP430FR59xx · R02-002
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430FR59xx · MSP430F5529 → MSP430FR59xx · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: FRAM 版本标识/LaunchPad 排针映射（查用户指南） */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -81,7 +79,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430F5529 → MSP430FR59xx 的「RTOS/SDK 适配迁移」比对清单查验 FRAM 版本标识/LaunchPad 排针映射（查用户指南） 与 P2.0–P2.7（PORT2 中断/GPIO/外设），防止把其他系列或旧版本的设定套用到本篇对象。 推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430F5529 → MSP430FR59xx 的「RTOS/SDK 适配迁移」比对清单查验 FRAM 版本标识/LaunchPad 排针映射（查用户指南） 与 P2.0–P2.7（PORT2 中断/GPIO/外设），防止把其他系列或旧版本的设定套用到本篇对象。推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -99,21 +97,21 @@ void r02_exti_init(void) {
 - 步骤 4（低功耗与工具链）：按目标 RTCCTL0/RTCCTL1 设定低功耗与唤醒，按 msp430-objdump -d firmware.elf | grep -A12 PORT1 构建/烧录/调试，查验看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 MSP430FR5969 Datasheet SLAS704 / MSP430FR58xx/FR59xx Family User's Guide SLAU367 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（MSP430F5529 → MSP430FR59xx）：围绕「RTOS/SDK 适配迁移」在 FRAM 版本标识/LaunchPad 排针映射（查用户指南） 上搭建最小测试，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并复核 `PMMCTL0/PMMCTL1` 的读回值。
-- 任务 B：以 P2.0–P2.7（PORT2 中断/GPIO/外设） 作交叉排查，对照 `RTCCTL0/RTCCTL1/RTCCNT` 与 `WDT_VECTOR` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 P2.0–P2.7（PORT2 中断/GPIO/外设） 作交叉排查，对照 `RTCCTL0/RTCCTL1/RTCCNT` 与 `WDT_VECTOR` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LPM3.5/LPM4.5 唤醒后程序不运行（向量/复位行为与外设寄存器恢复未处理）」边界场景，按本篇定位步骤排查并用 `msp430-objcopy -O ihex firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F5529 → MSP430FR59xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 MSP430F5529 → MSP430FR59xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | MSP430FR59xx | MSP430F5529 → MSP430FR59xx
+#  复核命令单 | MSP430FR59xx | MSP430F5529 → MSP430FR59xx
 # 主题: RTOS/SDK 适配迁移 | 焦点: FRAM 版本标识/LaunchPad 排针映射（查用户指南）
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -132,4 +130,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-msp430fr59-porting-003.md)
+- [相关速查表：（同系列同表型）](./r02-msp430fr59-porting-003.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 移植/验证速查表：从 MSP430F5525 迁到 MSP430FR5](./r02-msp430fr59-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MS](./r02-msp430fr59-porting-003.md)

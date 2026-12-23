@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：任务拆分与交接——R06 失败案例、复现验证与清单"
-description: "任务拆分与交接：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "task", "deepen"]
+title: "深化：团队流程与治理：任务拆分与交接—— 失败案例、复现验证与清单"
+description: "任务拆分与交接：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "task"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-002-task-decomposition.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：任务拆分与交接——R06 失败案例、复现验证与清单
+# 团队流程与治理：任务拆分与交接—— 失败案例、复现验证与清单
 
-对照 utez42：频率 374 kHz，功率 139 mW，偏移 0x2CED，温度 83 °C。 跟踪 utez42：样本 67 条、接口 GPIO、偏移 0x2CED、温度 48 °C、总线 DMA；主题 任务拆分与交接。 跟踪 utez42：掩码 0x9B41；接口 I2C；总线 CAN；功率 671 mW。
+对照 utez42：频率 374 kHz，功率 139 mW，偏移 0x2CED，温度 83 °C。跟踪 utez42：样本 67 条、接口 GPIO、偏移 0x2CED、温度 48 °C、总线 DMA；主题任务拆分与交接。跟踪 utez42：掩码 0x9B41；接口 I2C；总线 CAN；功率 671 mW。
 
 ## 适用范围与核验口径（xhlhfj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 utez42：阈值 76 %；电压 2.6 V；总线 CAN；步长 60 KB；超时 93 ms。 记录 utez42：温度 77 °C；掩码 0x600E；电压 2.9 V；频率 413 kHz；超时 92 ms；时钟 55 MHz。 口径 utez42：样本 54 条，电压 2.4 V，超时 510 ms，总线 PWM。
+基线 utez42：阈值 76 %；电压 2.6 V；总线 CAN；步长 60 KB；超时 93 ms。记录 utez42：温度 77 °C；掩码 0x600E；电压 2.9 V；频率 413 kHz；超时 92 ms；时钟 55 MHz。口径 utez42：样本 54 条，电压 2.4 V，超时 510 ms，总线 PWM。
 
 ## 核心要点（8 条）（xhlhfj）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-002） |
 | `python3 scripts/check_governance.py --module task-decomposition` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-002） |
 
-验收 utez42：时钟 203 MHz，电压 2.0 V，阈值 88 %，接口 I2C，电流 451 mA。 样例 utez42：总线 GPIO，频率 299 kHz，接口 I2C，校验 0x1444。 配置 utez42：频率 485 kHz，电压 2.7 V，校验 0xBB54，功率 647 mW，温度 42 °C，阈值 92 %。
+验收 utez42：时钟 203 MHz，电压 2.0 V，阈值 88 %，接口 I2C，电流 451 mA。样例 utez42：总线 GPIO，频率 299 kHz，接口 I2C，校验 0x1444。配置 utez42：频率 485 kHz，电压 2.7 V，校验 0xBB54，功率 647 mW，温度 42 °C，阈值 92 %。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090AC / 88 MHz / 182 ms / 3.2 V / 85% / 236 KB / R06-D16 / E0405 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090AC / 88 MHz / 182 ms / 3.2 V / 85% / 236 KB / E0405 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xhlhfj）
 
-归档 utez42：超时 439 ms，温度 69 °C，阈值 60 %，功率 574 mW，总线 GPIO。 验收 utez42：偏移 0x768E，温度 15 °C，校验 0xBB54，时钟 64 MHz，电压 2.3 V，掩码 0x0DA5。 配置 utez42：功率 885 mW；电流 155 mA；偏移 0x2CED；重试 5 轮；频率 420 kHz；命令 pytest -q。
+归档 utez42：超时 439 ms，温度 69 °C，阈值 60 %，功率 574 mW，总线 GPIO。验收 utez42：偏移 0x768E，温度 15 °C，校验 0xBB54，时钟 64 MHz，电压 2.3 V，掩码 0x0DA5。配置 utez42：功率 885 mW；电流 155 mA；偏移 0x2CED；重试 5 轮；频率 420 kHz；命令 pytest -q。
 
-归档 utez42：校验 0x130C，步长 22 KB，偏移 0x2CED，阈值 72 %。 配置 utez42：时钟 113 MHz；样本 111 份；功率 547 mW；总线 ADC；重试 6 次。 记录 utez42：校验 0x130C、阈值 93 %、电流 548 mA、功率 215 mW。
+归档 utez42：校验 0x130C，步长 22 KB，偏移 0x2CED，阈值 72 %。配置 utez42：时钟 113 MHz；样本 111 份；功率 547 mW；总线 ADC；重试 6 次。记录 utez42：校验 0x130C、阈值 93 %、电流 548 mA、功率 215 mW。
 
-对照 utez42：总线 GPIO，步长 51 B，接口 I2C，样本 60 条，重试 3 轮，温度 51 °C。 配置 utez42：时钟 237 MHz，掩码 0x600E，接口 GPIO，总线 UART。 口径 utez42：温度 84 °C，偏移 0x0260，阈值 68 %，掩码 0x26A7，电流 78 mA。 复核 utez42：偏移 0x768E，电压 2.3 V，频率 494 kHz，步长 23 KB，超时 404 ms。 样例 utez42：超时 398 ms，温度 46 °C，功率 532 mW，步长 37 B，总线 DMA，接口 CAN。
+对照 utez42：总线 GPIO，步长 51 B，接口 I2C，样本 60 条，重试 3 轮，温度 51 °C。配置 utez42：时钟 237 MHz，掩码 0x600E，接口 GPIO，总线 UART。口径 utez42：温度 84 °C，偏移 0x0260，阈值 68 %，掩码 0x26A7，电流 78 mA。复核 utez42：偏移 0x768E，电压 2.3 V，频率 494 kHz，步长 23 KB，超时 404 ms。样例 utez42：超时 398 ms，温度 46 °C，功率 532 mW，步长 37 B，总线 DMA，接口 CAN。
 
 ## 关联阅读（xhlhfj）
 
-- R06 基础页：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
-- 同模块 R06 关联页（D16-new-001）：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
+- 基础页：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
+- 同模块关联页（D16-new-001）：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xhlhfj）
 
-归档 utez42：步长 48 KB，温度 56 °C，偏移 0x2CED，电流 728 mA。 归档 utez42：频率 343 kHz，总线 PWM，重试 8 次，超时 144 ms，掩码 0x1DD0。 对照 utez42：掩码 0x9B41，电流 584 mA，阈值 71 %，重试 6 次，样本 18 份。 记录 utez42：阈值 77 %、总线 UART、功率 202 mW、重试 6 次。 提醒 utez42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「任务拆分与交接」记录不符以官方最新页面为准。 核对 utez42：记录 D16-deepen-002 的主题为「任务拆分与交接」，命令 pytest -q 的退出码与原始输出需一并归档。
+归档 utez42：步长 48 KB，温度 56 °C，偏移 0x2CED，电流 728 mA。归档 utez42：频率 343 kHz，总线 PWM，重试 8 次，超时 144 ms，掩码 0x1DD0。对照 utez42：掩码 0x9B41，电流 584 mA，阈值 71 %，重试 6 次，样本 18 份。记录 utez42：阈值 77 %、总线 UART、功率 202 mW、重试 6 次。提醒 utez42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「任务拆分与交接」记录不符以官方最新页面为准。核对 utez42：记录 D16-deepen-002 的主题为「任务拆分与交接」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：AGENTS.md 与规则规范—— 失败案例、复现验证与清单](./r06-deepen-001-agents-md-spec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：CI 门禁与自动化检查—— 失败案例、复现验证与清单](./r06-deepen-003-ci-gates.md)

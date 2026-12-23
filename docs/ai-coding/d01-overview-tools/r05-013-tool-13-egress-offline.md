@@ -1,9 +1,8 @@
 ---
 title: "Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制"
-description: "核验 Continue 在网络出口、代理与离线回退上的事实与边界，并映射到 Wi-Fi STA/AP 配网与断连 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "新写", "工具事实卡", "wifi-provision", "topic/wifi"]
+description: "核验 Continue 在网络出口、代理与离线回退上的事实与边界，并映射到 Wi-Fi STA/AP 配网与断连调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制
 
-「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」不假设读者已记住手册细节，因此把对象「Continue（Wi-Fi STA/AP 配网与断连 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-013）。 本页按 网络出口、代理与离线回退 组织：验收命令为 `侧栏打开 Continue`，通过标准为「核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。
+「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」不假设读者已记住手册细节，因此把对象「Continue（Wi-Fi STA/AP 配网与断连场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-013）。本页按网络出口、代理与离线回退组织：验收命令为 `侧栏打开 Continue`，通过标准为「核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。
 
 ## 事实与参数锚点：Continue 事实卡：网络出口…（D01-new-013）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Continue（Wi-Fi STA/AP 配网与断连 场景） · 记录 D01-new-013 |
-| 主题焦点 | 核验 Continue 在网络出口、代理与离线回退上的事实与边界，并映射到 Wi-Fi STA/AP 配网与断连 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16） · 记录 D01-new-013 |
+| 页面对象 | Continue（Wi-Fi STA/AP 配网与断连场景） · 记录 D01-new-013 |
+| 主题焦点 | 核验 Continue 在网络出口、代理与离线回退上的事实与边界，并映射到 Wi-Fi STA/AP 配网与断连调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16） · 记录 D01-new-013 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D01-new-013 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D01-new-013 |
 | 主验证命令 | `侧栏打开 Continue` · 记录 D01-new-013 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：VS Code、JetBrains；支持任意模型 provider（OpenAI/Anthropic/Gemini/Ollama/Bedrock/自定义 OpenAI 兼容端点）。（D01-new-013）
 - **事实 7：** 命令示例：`侧栏打开 Continue；Ctrl+L 加入选中代码到上下文；Ctrl+I 内联编辑；配置位于 ~/.continue/config.yaml 或项目 .continue/。`（D01-new-013）
 - **事实 8：** 权限与沙箱：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的 diff。（D01-new-013）
-- **事实 9：** 补充能力与网络调试映射：支持 Rules、Prompts、@docs 索引、MCP 与 CLIs（cn）；config.yaml 用 YAML 分模型角色（chat/edit/apply/embed）。；本页角度 网络出口、代理与离线回退，场景 Wi-Fi STA/AP 配网与断连（D01-new-013）
+- **事实 9：** 补充能力与网络调试映射：支持 Rules、Prompts、@docs 索引、MCP 与 CLIs（cn）；config.yaml 用 YAML 分模型角色（chat/edit/apply/embed）。；本页角度网络出口、代理与离线回退，场景 Wi-Fi STA/AP 配网与断连（D01-new-013）
 - **事实 10：** 官方来源：Continue 文档 https://docs.continue.dev/；核验日期 2026-12-16（D01-new-013）
 
 ## 场景说明与限制条件：Continue 事实卡：网络出口…（D01-new-013）
 
-页面 D01-new-013 以 Continue（Wi-Fi STA/AP 配网与断连 场景） 为中心，不做范围外改动；主线 网络出口、代理与离线回退，种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。（记录 S2270-1707/1） 团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S2270-1707/2）
+页面 D01-new-013 以 Continue（Wi-Fi STA/AP 配网与断连场景） 为中心，不做范围外改动；主线网络出口、代理与离线回退，种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。（记录 S2270-1707/1） 团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S2270-1707/2）
 
-复核 D01-new-013 时逐字确认：权限与沙箱：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的 diff。（D01-new-013）（S2270-1707）。 本页证据要求写明：官方来源：Continue 文档 https://docs.continue.dev/；核验日期 2026-12-16（D01-new-013），并据此记录 S2270-1707。 在 D01-new-013 的核查（编号 S2270-1707）中，ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()。
+复核 D01-new-013 时逐字确认：权限与沙箱：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的 diff。（D01-new-013）（S2270-1707）。本页证据要求写明：官方来源：Continue 文档 https://docs.continue.dev/；核验日期 2026-12-16（D01-new-013），并据此记录 S2270-1707。在 D01-new-013 的核查（编号 S2270-1707）中，ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage。
 
-针对 网络出口、代理与离线回退 的落地：认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认）；把 D01-new-013 的判定结果写入 S2270-1707。 从风险控制角度，典型故障现象：sta 反复 disconnect reason=201/202；在 D01-new-013 中把它写成失败注入或回归用例（S2270-1707）。 本页 S2270-1707 复算样例：0x0F7E（CRC16）、118 B 载荷、-55 dBm、1 s、1190/470 token、USD 0.000921，记录于 D01-new-013。
+针对网络出口、代理与离线回退的落地：认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认）；把 D01-new-013 的判定结果写入 S2270-1707。从风险控制角度，典型故障现象：sta 反复 disconnect reason=201/202；在 D01-new-013 中把它写成失败注入或回归用例（S2270-1707）。本页 S2270-1707 复算样例：0x0F7E（CRC16）、118 B 载荷、-55 dBm、1 s、1190/470 token、USD 0.000921，记录于 D01-new-013。
 
-每条结论都对应 Continue 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D01-new-013）（补充：见「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」）。（记录 S2270-1707/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wi-Fi STA/AP 配网与断连 故障先读本页清单避免重复踩坑。（记录 S2270-1707/4）
+每条结论都对应 Continue 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D01-new-013）（补充：见「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」）。（记录 S2270-1707/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wi-Fi STA/AP 配网与断连故障先读本页清单避免重复踩坑。（记录 S2270-1707/4）
 
-现场记录要点：典型故障现象：隐藏 SSID/中文 SSID 配网失败；填写时附上 D01-new-013 与编号 S2270-1707。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，日志样例：I (1567) wifi:state: assoc -> run (0x0)；D01-new-013 的复跑结果记入 S2270-1707。 在 D01-new-013 的核查（编号 S2270-1707）中，Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…。 对 D01-new-013 的预算口径（S2270-1707）：输入 1190 token、输出 470 token、折算 USD 0.000921；伴随 0x0F7E/118 B/-55 dBm/1 s 的复算参数。
+现场记录要点：典型故障现象：隐藏 SSID/中文 SSID 配网失败；填写时附上 D01-new-013 与编号 S2270-1707。从 Wi-Fi STA/AP 配网与断连的观测点出发，日志样例：I (1567) wifi:state: assoc -> run (0x0)；D01-new-013 的复跑结果记入 S2270-1707。在 D01-new-013 的核查（编号 S2270-1707）中，Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…。对 D01-new-013 的预算口径（S2270-1707）：输入 1190 token、输出 470 token、折算 USD 0.000921；伴随 0x0F7E/118 B/-55 dBm/1 s 的复算参数。
 
-本页 D01-new-013 处理「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」，对象锁定为 Continue（Wi-Fi STA/AP 配网与断连 场景），方法以 网络出口、代理与离线回退 为主线，先固定 种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。（记录 S2270-1707/5） 本页 S2270-1707 复算样例：0x0F7E（CRC16）、118 B 载荷、-55 dBm、1 s、1190/470 token、USD 0.000921，记录于 D01-new-013。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」）。（记录 S2270-1707/6）
+本页 D01-new-013 处理「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」，对象锁定为 Continue（Wi-Fi STA/AP 配网与断连场景），方法以网络出口、代理与离线回退为主线，先固定种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。（记录 S2270-1707/5） 本页 S2270-1707 复算样例：0x0F7E（CRC16）、118 B 载荷、-55 dBm、1 s、1190/470 token、USD 0.000921，记录于 D01-new-013。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」）。（记录 S2270-1707/6）
 
-对 D01-new-013 而言，目标 AP 仅 5 GHz 或信道不在 1–13 范围，这是后续判定与回归的依据（S2270-1707）。 从风险控制角度，核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）；在 D01-new-013 中把它写成失败注入或回归用例（S2270-1707）。 对 D01-new-013 而言，只读/写操作权限分级并测试拒绝越界，这是后续判定与回归的依据（S2270-1707）。
+对 D01-new-013 而言，目标 AP 仅 5 GHz 或信道不在 1–13 范围，这是后续判定与回归的依据（S2270-1707）。从风险控制角度，核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）；在 D01-new-013 中把它写成失败注入或回归用例（S2270-1707）。对 D01-new-013 而言，只读/写操作权限分级并测试拒绝越界，这是后续判定与回归的依据（S2270-1707）。
 
 ## 交付要点（8 条）（D01-new-013）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `侧栏打开 Continue` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-new-013：对象 Continue（Wi-Fi STA/AP 配网与断连 场景），方法 网络出口、代理与离线回退，验收命令 `侧栏打开 Continue`。
-2. **输入证据与上下文。** 把 Continue 文档 的适用版本、章节与本地 `侧栏打开 Continue` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-13-egress-offline，来源锚点 Continue 文档，算例/预算 种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。
-3. **事实参数与口径。** 引用官方来源 Continue 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D01-new-013：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `侧栏打开 Continue` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D01-new-013：先执行 `侧栏打开 Continue` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-new-013）：核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D01-new-013）：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…；次级风险 配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D01-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-new-013）：下次重跑 `侧栏打开 Continue`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `侧栏打开 Continue` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-new-013：对象 Continue（Wi-Fi STA/AP 配网与断连场景），方法网络出口、代理与离线回退，验收命令 `侧栏打开 Continue`。
+2. **输入证据与上下文。** 把 Continue 文档的适用版本、章节与本地 `侧栏打开 Continue` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-13-egress-offline，来源锚点 Continue 文档，算例/预算种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921）。
+3. **事实参数与口径。** 引用官方来源 Continue 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D01-new-013：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `侧栏打开 Continue` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D01-new-013：先执行 `侧栏打开 Continue` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-new-013）：核验 Continue 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D01-new-013）：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…；次级风险配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D01-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D01-new-013）：下次重跑 `侧栏打开 Continue`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D01-new-013）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 网络出口、代理与离线回退 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-013）（补充：见「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与网络出口、代理与离线回退的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-013）（补充：见「Continue 事实卡：网络出口、代理与离线回退的价格、许可、权限与限制」）。
 
 ```bash
 侧栏打开 Continue
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D01-new-013）
 
-- **误区 1：** 把「Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-013）。 纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D01-new-013）。
-- **误区 2：** 未核对版本与来源就引用参数：Continue 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D01-new-013）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D01-new-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点…，必须保留失败输出与 diff（D01-new-013）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921） 仅作口径说明，上板需仪器与环境记录（D01-new-013）。 纠正：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…（记录 D01-new-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-013）。 纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D01-new-013）。
+- **误区 1：** 把「Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-013）。纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D01-new-013）。
+- **误区 2：** 未核对版本与来源就引用参数：Continue 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D01-new-013）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D01-new-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点…，必须保留失败输出与 diff（D01-new-013）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2270 示例：帧长 118 B、CRC16=0x0F7E、RSSI -55 dBm、退避 1 s、输入约 1190 token/输出约 470 token（示例单价折算 USD 0.000921） 仅作口径说明，上板需仪器与环境记录（D01-new-013）。纠正：Agent 模式对工具调用请求确认；可限制允许的写入与命令、配置 MCP 服务器策略；Edit 模式只应用提议的…（记录 D01-new-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-013）。纠正：配置为本地 config.yaml，请求发往用户选择的模型与 MCP 端点；Continue Hub…（记录 D01-new-013）。
 
 ## 验收核对表（D01-new-013）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-new-013）
 - [ ] 团队席位/预算/退出迁移有记录（D01-new-013）
 - [ ] 已保存 `侧栏打开 Continue` 的原始输出、退出码与版本/日期（2026-12-16）（D01-new-013）
-- [ ] 已核对 Continue 文档 的适用版本/章节并标注来源（D01-new-013）
+- [ ] 已核对 Continue 文档的适用版本/章节并标注来源（D01-new-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-new-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-new-013）
 
 ## 关联阅读（D01-new-013）
 
-- R05 配套深化页：[r05-deepen-013-tool-13-egress-offline-routing-context.md](r05-deepen-013-tool-13-egress-offline-routing-context.md)
+- 配套深化页：[r05-deepen-013-tool-13-egress-offline-routing-context.md](r05-deepen-013-tool-13-egress-offline-routing-context.md)
 - 同模块关联：[r05-009-tool-09-failure-postmortem.md](r05-009-tool-09-failure-postmortem.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D01-new-013）
 
-以下来源用于「Continue 事实卡：网络出口、代理与离线回退的价格、许可…」R05 口径核对（记录 D01-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Continue 事实卡：网络出口、代理与离线回退的价格、许可…」 口径核对（记录 D01-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-013）
 - Continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-013）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-013）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-013）
+
+---
+
+**上一篇**：[Aider 在 Wi-Fi/BLE/MQTT 项目中的团队交接与知识沉淀要点](./r05-012-tool-12-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[opencode 抓包/串口命令审批与沙箱核对表：版本、命令与数据边界](./r05-014-tool-14-capture-perm.md)

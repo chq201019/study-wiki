@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 工具链命令速查表：esptool 读 MAC（ESP32-S3-Zero · R01-008）"
-description: "ESP32-S3 工具链命令速查表：esptool 读 MAC；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 工具链命令速查表：esptool 读 MAC（ESP32-S3-Zero）"
+description: "ESP32-S3 工具链命令速查表：esptool 读 MAC；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-Zero / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ESP32-S3 工具链命令速查表：esptool 读 MAC（ESP32-S3-Zero · R01-008）
+# ESP32-S3 工具链命令速查表：esptool 读 MAC（ESP32-S3-Zero）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ esptool.py --chip auto -p /dev/ttyUSB0 erase_flash
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-esp32-s3-toolchain-011](./r01-esp32-s3-toolchain-011.md)
+
+---
+
+**上一篇**：[ESP32-S3 工具链命令速查表：esptool 读 MAC（ESP32-S3-DevKitM](./r01-esp32-s3-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 工具链命令速查表：OpenOCD JTAG 调试（ESP32-S3-WROOM](./r01-esp32-s3-toolchain-009.md)

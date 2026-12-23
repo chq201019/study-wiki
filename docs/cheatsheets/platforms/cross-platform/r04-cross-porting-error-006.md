@@ -1,6 +1,6 @@
 ---
-title: "跨平台移植指南+验证清单｜STM32F4 ↔ RP2040 错误码速查表：ADC 校准与线性化（定位与恢复）（STM32F4 ↔ RP2040 · R04-006）"
-description: "STM32F4 ↔ RP2040 错误码速查表：ADC 校准与线性化（定位与恢复）；适用 STM32F4 ↔ RP2040 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜STM32F4 ↔ RP2040 错误码速查表：ADC 校准与线性化（定位与恢复）（STM32F4 ↔ RP2040）"
+description: "STM32F4 ↔ RP2040 错误码速查表：ADC 校准与线性化（定位与恢复）；适用 STM32F4 ↔ RP2040 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,12 +8,10 @@ tags:
   - "series/cross-porting"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-porting"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ RP2040 / STM32F4 ↔ RP2040 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -24,9 +22,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台移植指南+验证清单｜STM32F4 ↔ RP2040 错误码速查表：ADC 校准与线性化（定位与恢复）（STM32F4 ↔ RP2040 · R04-006）
+# 跨平台移植指南+验证清单｜STM32F4 ↔ RP2040 错误码速查表：ADC 校准与线性化（定位与恢复）（STM32F4 ↔ RP2040）
 
-> **适用型号/版本**：STM32F4 ↔ RP2040（代表：STM32F4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-006 ｜ **本页**：R04-006-cross-porting-error-adc
+> **适用型号/版本**：STM32F4 ↔ RP2040（代表：STM32F4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,19 +35,19 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 ADC/模拟采样：STM32F4 ↔ RP2040：ADC1–ADC3（12 位 SAR，多通道，支持多重同步/DMA；2 路 DAC）；RP2040：ADC0–ADC3（GPIO26–GPIO29，12 位 SAR，含片内温度传感器通道 4）；输入范围 0–3.3V（ADC_AVDD）
 - 表型/平台组：错误码（cross-platform / cross-porting）
 - 核验日期：2026-12-16
-- 本表编号：R04-006-cross-porting-error-adc
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜ADC 校准与线性化（定位与恢复）**：STM32F4 ↔ RP2040（适用 STM32F4 ↔ RP2040）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「ADC 校准与线性化（定位与恢复）」（ADC/模拟采样）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-006-cross-porting-error-adc。
+1. **主题定位与适用范围｜ADC 校准与线性化（定位与恢复）**：STM32F4 ↔ RP2040（适用 STM32F4 ↔ RP2040）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「ADC 校准与线性化（定位与恢复）」（ADC/模拟采样）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **ADC 校准与线性化（定位与恢复）｜错误域与排查总览**：STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）在 STM32CubeF4 v1.28.x 下排查「ADC 校准与线性化（定位与恢复）」时，先区分硬件接线/电平、设定寄存器、时钟/分频、中断/DMA 与软件算法五类；RP2040：ADC0–ADC3（GPIO26–GPIO29，12 位 SAR，含片内温度传感器通道 4）；入口错误：STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）。
 3. **ADC 校准与线性化（定位与恢复）｜典型错误与触发条件**：STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）；STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
 4. **ADC 校准与线性化（定位与恢复）｜状态与寄存器定位**：调试时优先查明 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接） 的状态/错误标志；STM32F4：ADC_SMPR1、STM32F4：ADC_SMPR2 需回读；STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）。
 5. **ADC 校准与线性化（定位与恢复）｜电气与接线排查**：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；运用 DMA 时注意 D-Cache 若型号带 Cache（F4 一般无，F7/H7 有）需维护一致性。先断电查短路/断路/上拉/续流/共地，再上电量测 ADC 输入、PWM 输出、电源轨与电机端波形。
-6. **ADC 校准与线性化（定位与恢复）｜时钟/分频/采样时间查验**：RP2040：ADC_CS 与 STM32F4：HAL_ADC_GetValue() 相应的时钟源/分频/量程按数据手册重算；STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 常由时钟误差、预分频或晶振负载电容引起。
+6. **ADC 校准与线性化（定位与恢复）｜时钟/分频/采样时间查验**：RP2040：ADC_CS 与 STM32F4：HAL_ADC_GetValue 相应的时钟源/分频/量程按数据手册重算；STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 常由时钟误差、预分频或晶振负载电容引起。
 7. **ADC 校准与线性化（定位与恢复）｜中断/DMA/标志清除边界**：RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长）；比对中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **ADC 校准与线性化（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 PWM/定时输出：STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）；电源/低功耗：STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）；电机/执行器：STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）；电池/充电管理：RP2040：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗）；勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
-9. **ADC 校准与线性化（定位与恢复）｜定位命令与日志**：STM32CubeMX -q project.ioc  # ADC 通道与采样时间；arm-none-eabi-gcc --version；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **ADC 校准与线性化（定位与恢复）｜定位命令与日志**：STM32CubeMX -q project.ioc # ADC 通道与采样时间；arm-none-eabi-gcc --version；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **ADC 校准与线性化（定位与恢复）｜修复步骤（按顺序）**：先核实供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **ADC 校准与线性化（定位与恢复）｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2040；SDK/芯片升级后重新测试 STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） 是否仍存在、cmake -B build -DPICO_BOARD=pico 参数是否变化，并对比修改前后寄存器/波形。
 12. **ADC 校准与线性化（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -58,7 +56,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | 通道/参考配置不匹配（ADC 校准与线性化（定位与恢复）） | 查 STM32F4：ADC_SMPR1 与日志；STM32CubeMX -q project.ioc  # ADC 通道与采样时间 | 先查接线与电平；STM32F4：PC0–PC5（ADC123_IN10–IN15） |
+| STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | 通道/参考配置不匹配（ADC 校准与线性化（定位与恢复）） | 查 STM32F4：ADC_SMPR1 与日志；STM32CubeMX -q project.ioc # ADC 通道与采样时间 | 先查接线与电平；STM32F4：PC0–PC5（ADC123_IN10–IN15） |
 | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | 供电/去耦/地回流问题（ADC 校准与线性化（定位与恢复）） | 查 STM32F4：ADC_SMPR2 与日志；arm-none-eabi-gcc --version | 回读状态寄存器；STM32F4：VREF+/VDDA（参考与模拟电源） |
 | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | 时钟/预分频/采样时间误差（ADC 校准与线性化（定位与恢复）） | 查 RP2040：ADC_CS 与日志；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | 重算时钟/分频；RP2040：GPIO26/ADC0（A0） |
 | RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长） | 标志未清/FIFO 溢出（ADC 校准与线性化（定位与恢复）） | 查 RP2040：ADC_RESULT 与日志；cmake -B build -DPICO_BOARD=pico | 清标志后重测；RP2040：GPIO27/ADC1（A1） |
@@ -69,7 +67,7 @@ sources:
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R04-006
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: ADC 校准与线性化（定位与恢复） | 适用: STM32F4 ↔ RP2040 | 按 DS/RM 配置模拟引脚与采样时间 */
 #include "stm32f4xx_hal.h"
 ADC_HandleTypeDef hadc1;
@@ -90,7 +88,7 @@ void r04_adc_read(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R04-006
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: ADC 校准与线性化（定位与恢复） | 适用: STM32F4 ↔ RP2040 | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/adc.h"
@@ -105,80 +103,80 @@ void r04_adc_read(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32F4 ↔ RP2040 的「ADC 校准与线性化（定位与恢复）」排查清单比对 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接），以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 STM32F4 与 RP2040；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-006-cross-porting-error-adc）。
+阅读本篇后可直接按 STM32F4 ↔ RP2040 的「ADC 校准与线性化（定位与恢复）」排查清单比对 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接），以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 STM32F4 与 RP2040；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）（本篇 R04-006-cross-porting-error-adc 观察项）。
-- STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）（本页 R04-006-cross-porting-error-adc 观察项）。
-- STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）（本页 R04-006-cross-porting-error-adc 观察项）。
-- 设置边界：RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接） 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 对照复位值与保留位。（本篇 R04-006-cross-porting-error-adc）
-- 版本边界：R04-006-cross-porting-error-adc 以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）（本篇观察项）。
+- STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）（本页观察项）。
+- STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）（本页观察项）。
+- 设置边界：RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接） 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 对照复位值与保留位。（本篇）
+- 版本边界：以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 STM32F4 与 RP2040；本表 R04-006-cross-porting-error-adc 迁移前先查验「ADC 校准与线性化（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 STM32F4 与 RP2040；本表迁移前先查验「ADC 校准与线性化（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 与 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-006）
+## 模拟/功率实作任务单
 
 - 任务 A（STM32F4 ↔ RP2040）：围绕「ADC 校准与线性化（定位与恢复）」在 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） 上搭建最小测试，记录 `cmake -B build -DPICO_BOARD=pico` 的输出，并比对 `STM32F4：ADC_CR2` 的读回值。
-- 任务 B：以 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接） 作交叉查验，对照 `STM32F4：ADC_SMPR1` 与 `RP2040：GPIO29/ADC3（A3）` 查验波形、电平与状态标志，记录 R04-006 实测数据。
+- 任务 B：以 STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接） 作交叉查验，对照 `STM32F4：ADC_SMPR1` 与 `RP2040：GPIO29/ADC3（A3）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）」边界场景，按本页定位步骤排查并用 `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 STM32F4 ↔ RP2040｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-006｜本篇 R04-006-cross-porting-error-adc｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ RP2040｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-006 复核命令单 | STM32F4 ↔ RP2040 | STM32F4 ↔ RP2040
+#  复核命令单 | STM32F4 ↔ RP2040 | STM32F4 ↔ RP2040
 # 主题: ADC 校准与线性化（定位与恢复） | 域: ADC/模拟采样 | 焦点: RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake -B build -DPICO_BOARD=pico
 picotool info -a build/firmware.uf2
-echo 'verify R04-006 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F4：VREF+/VDDA（参考与模拟电源）；RP2040：GPIO27/ADC1（A1） | RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） / STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） 复用与电平/量程核对 | R04-006-P501 |
-| 寄存器与标志 | RP2040：ADC_FIFO / STM32F4：ADC_CR2 | 示例配置值 0x6B；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R04-006-R826 |
-| 时序/功率参数（示例） | PWM 示例 1200 Hz；占空比 83%；采样周期 18 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-006-T441 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3068 mV；STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | 断电检查接线与极性后重试并记录波形 | R04-006-E602 |
-| 复核命令与证据 | `cmake -B build -DPICO_BOARD=pico` | STM32F4 ↔ RP2040；保留日志/波形/寄存器读回 | R04-006-C736 |
+| 本页引脚组合 | STM32F4：VREF+/VDDA（参考与模拟电源）；RP2040：GPIO27/ADC1（A1） | RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） / STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） 复用与电平/量程核对 | |
+| 寄存器与标志 | RP2040：ADC_FIFO / STM32F4：ADC_CR2 | 示例配置值 0x6B；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1200 Hz；占空比 83%；采样周期 18 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3068 mV；STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `cmake -B build -DPICO_BOARD=pico` | STM32F4 ↔ RP2040；保留日志/波形/寄存器读回 | |
 
 - 本表复核顺序：STM32F4：VREF+/VDDA（参考与模拟电源） → RP2040：ADC_FIFO → STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接） → `cmake -B build -DPICO_BOARD=pico`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-006-cross-porting-adc-1018；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-006-cross-porting-error-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错）。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | STM32F4：PB0/PB1（ADC12_IN8/IN9） | STM32F4：ADC_SMPR2 | RP2040：adc_gpio_init() | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-006-cross-porting-error-adc-S1-6267 |
-| 快照 2（ADC/模拟采样） | STM32F4：PC0–PC5（ADC123_IN10–IN15） | RP2040：ADC_CS | RP2040：adc_select_input() | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-006-cross-porting-error-adc-S2-1538 |
-| 快照 3（ADC/模拟采样） | STM32F4：VREF+/VDDA（参考与模拟电源） | RP2040：ADC_RESULT | RP2040：adc_read() | RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长） | R04-006-cross-porting-error-adc-S3-6175 |
-| 快照 4（ADC/模拟采样） | RP2040：GPIO26/ADC0（A0） | RP2040：ADC_FCS | STM32F4：HAL_ADC_Start() | RP2040：ADC 输入超过 3.3V 损坏（无 5V 耐压） | R04-006-cross-porting-error-adc-S4-9817 |
-| 快照 5（ADC/模拟采样） | RP2040：GPIO27/ADC1（A1） | RP2040：ADC_FIFO | STM32F4：HAL_ADC_PollForConversion() | RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） | R04-006-cross-porting-error-adc-S5-7736 |
-| 快照 6（ADC/模拟采样） | RP2040：GPIO28/ADC2（A2） | STM32F4：ADC_CR1 | STM32F4：HAL_ADC_GetValue() | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | R04-006-cross-porting-error-adc-S6-0321 |
-| 快照 7（ADC/模拟采样） | RP2040：GPIO29/ADC3（A3） | STM32F4：ADC_CR2 | STM32F4：HAL_ADC_ConfigChannel() | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-006-cross-porting-error-adc-S7-8111 |
-| 快照 8（ADC/模拟采样） | STM32F4：PA0–PA7（ADC123_IN0–IN7） | STM32F4：ADC_SMPR1 | RP2040：adc_init() | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-006-cross-porting-error-adc-S8-1533 |
-| 快照 9（ADC/模拟采样） | STM32F4：PB0/PB1（ADC12_IN8/IN9） | STM32F4：ADC_SMPR2 | RP2040：adc_gpio_init() | RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长） | R04-006-cross-porting-error-adc-S9-9033 |
-| 快照 10（ADC/模拟采样） | STM32F4：PC0–PC5（ADC123_IN10–IN15） | RP2040：ADC_CS | RP2040：adc_select_input() | RP2040：ADC 输入超过 3.3V 损坏（无 5V 耐压） | R04-006-cross-porting-error-adc-S10-8712 |
+| 快照 1（ADC/模拟采样） | STM32F4：PB0/PB1（ADC12_IN8/IN9） | STM32F4：ADC_SMPR2 | RP2040：adc_gpio_init | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 2（ADC/模拟采样） | STM32F4：PC0–PC5（ADC123_IN10–IN15） | RP2040：ADC_CS | RP2040：adc_select_input | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 3（ADC/模拟采样） | STM32F4：VREF+/VDDA（参考与模拟电源） | RP2040：ADC_RESULT | RP2040：adc_read | RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长） | |
+| 快照 4（ADC/模拟采样） | RP2040：GPIO26/ADC0（A0） | RP2040：ADC_FCS | STM32F4：HAL_ADC_Start | RP2040：ADC 输入超过 3.3V 损坏（无 5V 耐压） | |
+| 快照 5（ADC/模拟采样） | RP2040：GPIO27/ADC1（A1） | RP2040：ADC_FIFO | STM32F4：HAL_ADC_PollForConversion | RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） | |
+| 快照 6（ADC/模拟采样） | RP2040：GPIO28/ADC2（A2） | STM32F4：ADC_CR1 | STM32F4：HAL_ADC_GetValue | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | |
+| 快照 7（ADC/模拟采样） | RP2040：GPIO29/ADC3（A3） | STM32F4：ADC_CR2 | STM32F4：HAL_ADC_ConfigChannel | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 8（ADC/模拟采样） | STM32F4：PA0–PA7（ADC123_IN0–IN7） | STM32F4：ADC_SMPR1 | RP2040：adc_init | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 9（ADC/模拟采样） | STM32F4：PB0/PB1（ADC12_IN8/IN9） | STM32F4：ADC_SMPR2 | RP2040：adc_gpio_init | RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长） | |
+| 快照 10（ADC/模拟采样） | STM32F4：PC0–PC5（ADC123_IN10–IN15） | RP2040：ADC_CS | RP2040：adc_select_input | RP2040：ADC 输入超过 3.3V 损坏（无 5V 耐压） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH4 0x40 0x3C 848mV 1.81x` | ADC 通道/原始值/换算模板 | R04-006-V962 |
-| V2 | `CH1 0x25 0x37 1045mV 1.25x` | ADC 通道/原始值/换算模板 | R04-006-V632 |
-| V3 | `CH6 0x32 0xAC 1041mV 1.17x` | ADC 通道/原始值/换算模板 | R04-006-V213 |
-| V4 | `CH2 0x20 0x34 2293mV 3.07x` | ADC 通道/原始值/换算模板 | R04-006-V988 |
-| V5 | `CH6 0xA1 0x24 1055mV 1.83x` | ADC 通道/原始值/换算模板 | R04-006-V958 |
-| V6 | `CH8 0xD3 0x08 2311mV 2.18x` | ADC 通道/原始值/换算模板 | R04-006-V235 |
-| V7 | `CH8 0x93 0x98 2422mV 3.12x` | ADC 通道/原始值/换算模板 | R04-006-V423 |
-| V8 | `CH7 0x61 0xD9 1614mV 1.66x` | ADC 通道/原始值/换算模板 | R04-006-V574 |
-| V9 | `CH7 0xED 0x35 2462mV 2.4x` | ADC 通道/原始值/换算模板 | R04-006-V668 |
-| V10 | `CH7 0xDB 0xDF 1086mV 1.25x` | ADC 通道/原始值/换算模板 | R04-006-V431 |
+| V1 | `CH4 0x40 0x3C 848mV 1.81x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH1 0x25 0x37 1045mV 1.25x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH6 0x32 0xAC 1041mV 1.17x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH2 0x20 0x34 2293mV 3.07x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH6 0xA1 0x24 1055mV 1.83x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH8 0xD3 0x08 2311mV 2.18x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH8 0x93 0x98 2422mV 3.12x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH7 0x61 0xD9 1614mV 1.66x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH7 0xED 0x35 2462mV 2.4x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH7 0xDB 0xDF 1086mV 1.25x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -187,7 +185,7 @@ echo 'verify R04-006 done'
 - ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation
 - pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）
 
-- 口径说明（R04-006-cross-porting-error-adc）：适用 STM32F4 ↔ RP2040，主题「ADC 校准与线性化（定位与恢复）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32F4 ↔ RP2040，主题「ADC 校准与线性化（定位与恢复）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -196,5 +194,9 @@ echo 'verify R04-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-007（同系列同表型）](./r04-cross-porting-error-007.md)
-- [上一轮同类速查表 R03](./r03-cross-porting-error-006.md)
+- [相关速查表：（同系列同表型）](./r04-cross-porting-error-007.md)
+- [上一轮同类速查表](./r03-cross-porting-error-006.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：ADC 多通](./r04-cross-porting-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ RP2350 错误码速查表：ADC 噪声滤波与平均](./r04-cross-porting-error-007.md)

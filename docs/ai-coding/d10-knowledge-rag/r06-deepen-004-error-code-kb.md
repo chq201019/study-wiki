@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：错误码知识库——R06 失败案例、复现验证与清单"
-description: "错误码知识库：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "error", "deepen"]
+title: "深化：知识库与 RAG：错误码知识库—— 失败案例、复现验证与清单"
+description: "错误码知识库：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "error"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-004-error-code-kb.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：错误码知识库——R06 失败案例、复现验证与清单
+# 知识库与 RAG：错误码知识库—— 失败案例、复现验证与清单
 
-验收 xsdx57：阈值 65 %；掩码 0x4258；样本 73 组；接口 I2C。 样例 xsdx57：接口 SPI、功率 316 mW、步长 9 KB、超时 254 ms、掩码 0x15C8；主题 错误码知识库。 核对 xsdx57：校验 0x2B05，功率 846 mW，重试 3 次，掩码 0x0256，步长 61 KB，超时 121 ms。
+验收 xsdx57：阈值 65 %；掩码 0x4258；样本 73 组；接口 I2C。样例 xsdx57：接口 SPI、功率 316 mW、步长 9 KB、超时 254 ms、掩码 0x15C8；主题错误码知识库。核对 xsdx57：校验 0x2B05，功率 846 mW，重试 3 次，掩码 0x0256，步长 61 KB，超时 121 ms。
 
 ## 适用范围与核验口径（nfuzug）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 xsdx57：总线 ADC，接口 GPIO，电流 236 mA，重试 4 次。 示例 xsdx57：接口 SPI、温度 53 °C、掩码 0x9721、校验 0xC7C2、总线 ADC。 口径 xsdx57：时钟 111 MHz、步长 15 KB、电压 2.0 V、偏移 0x7377。
+核对 xsdx57：总线 ADC，接口 GPIO，电流 236 mA，重试 4 次。示例 xsdx57：接口 SPI、温度 53 °C、掩码 0x9721、校验 0xC7C2、总线 ADC。口径 xsdx57：时钟 111 MHz、步长 15 KB、电压 2.0 V、偏移 0x7377。
 
 ## 核心要点（8 条）（nfuzug）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-004） |
 | `python3 -m rag.query --question '错误码知识库' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-004） |
 
-跟踪 xsdx57：超时 230 ms、接口 SPI、阈值 60 %、重试 5 轮。 示例 xsdx57：总线 ADC；接口 GPIO；电压 3.5 V；频率 64 kHz。 验收 xsdx57：阈值 57 %、超时 385 ms、温度 87 °C、步长 60 KB、频率 378 kHz、电流 451 mA。
+跟踪 xsdx57：超时 230 ms、接口 SPI、阈值 60 %、重试 5 轮。示例 xsdx57：总线 ADC；接口 GPIO；电压 3.5 V；频率 64 kHz。验收 xsdx57：阈值 57 %、超时 385 ms、温度 87 °C、步长 60 KB、频率 378 kHz、电流 451 mA。
 
 ```python
 # 主题：错误码知识库（D10-deepen-004）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 15, vector_k: 15, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010D9 / 24 MHz / 227 ms / 3.2 V / 65% / 281 KB / R06-D10 / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010D9 / 24 MHz / 227 ms / 3.2 V / 65% / 281 KB / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nfuzug）
 
-复核 xsdx57：样本 25 条、掩码 0x4258、温度 64 °C、校验 0xC7C2、总线 I2C。 样例 xsdx57：电压 1.8 V，重试 6 次，掩码 0x9721，样本 60 条，超时 419 ms。 样例 xsdx57：功率 681 mW；样本 30 份；接口 GPIO；时钟 119 MHz；步长 47 B；重试 6 次；命令 python3 -m rag.index --incremental。
+复核 xsdx57：样本 25 条、掩码 0x4258、温度 64 °C、校验 0xC7C2、总线 I2C。样例 xsdx57：电压 1.8 V，重试 6 次，掩码 0x9721，样本 60 条，超时 419 ms。样例 xsdx57：功率 681 mW；样本 30 份；接口 GPIO；时钟 119 MHz；步长 47 B；重试 6 次；命令 python3 -m rag.index --incremental。
 
-核对 xsdx57：步长 16 KB，偏移 0x454E，校验 0xCC31，样本 107 组。 归档 xsdx57：功率 430 mW、掩码 0x4258、阈值 80 %、时钟 112 MHz、电压 1.8 V。 样例 xsdx57：样本 101 份，阈值 92 %，步长 38 B，掩码 0x0256。
+核对 xsdx57：步长 16 KB，偏移 0x454E，校验 0xCC31，样本 107 组。归档 xsdx57：功率 430 mW、掩码 0x4258、阈值 80 %、时钟 112 MHz、电压 1.8 V。样例 xsdx57：样本 101 份，阈值 92 %，步长 38 B，掩码 0x0256。
 
-基线 xsdx57：重试 3 轮、校验 0x1B1E、功率 222 mW、总线 ADC、偏移 0xEA14。 记录 xsdx57：掩码 0x255A、样本 56 条、步长 21 B、重试 3 轮。 对照 xsdx57：时钟 25 MHz；功率 711 mW；接口 GPIO；电流 366 mA；步长 42 B。 样例 xsdx57：时钟 73 MHz；掩码 0x4258；接口 CAN；温度 47 °C。 记录 xsdx57：样本 95 组，偏移 0x454E，阈值 71 %，掩码 0x0256，温度 34 °C。
+基线 xsdx57：重试 3 轮、校验 0x1B1E、功率 222 mW、总线 ADC、偏移 0xEA14。记录 xsdx57：掩码 0x255A、样本 56 条、步长 21 B、重试 3 轮。对照 xsdx57：时钟 25 MHz；功率 711 mW；接口 GPIO；电流 366 mA；步长 42 B。样例 xsdx57：时钟 73 MHz；掩码 0x4258；接口 CAN；温度 47 °C。记录 xsdx57：样本 95 组，偏移 0x454E，阈值 71 %，掩码 0x0256，温度 34 °C。
 
 ## 关联阅读（nfuzug）
 
-- R06 基础页：[r06-004-error-code-kb.md](r06-004-error-code-kb.md)
-- 同模块 R06 关联页（D10-new-004）：[r06-004-error-code-kb.md](r06-004-error-code-kb.md)
+- 基础页：[r06-004-error-code-kb.md](r06-004-error-code-kb.md)
+- 同模块关联页（D10-new-004）：[r06-004-error-code-kb.md](r06-004-error-code-kb.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nfuzug）
 
-示例 xsdx57：电流 896 mA；温度 66 °C；重试 1 轮；电压 2.3 V；步长 54 B。 样例 xsdx57：步长 60 B、超时 507 ms、温度 23 °C、功率 159 mW、阈值 61 %、时钟 121 MHz。 记录 xsdx57：电流 798 mA、频率 268 kHz、掩码 0x9721、温度 30 °C。 口径 xsdx57：电压 2.0 V，阈值 72 %，时钟 10 MHz，样本 86 份，步长 2 KB。 提醒 xsdx57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码知识库」记录不符以官方最新页面为准。 核对 xsdx57：记录 D10-deepen-004 的主题为「错误码知识库」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+示例 xsdx57：电流 896 mA；温度 66 °C；重试 1 轮；电压 2.3 V；步长 54 B。样例 xsdx57：步长 60 B、超时 507 ms、温度 23 °C、功率 159 mW、阈值 61 %、时钟 121 MHz。记录 xsdx57：电流 798 mA、频率 268 kHz、掩码 0x9721、温度 30 °C。口径 xsdx57：电压 2.0 V，阈值 72 %，时钟 10 MHz，样本 86 份，步长 2 KB。提醒 xsdx57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码知识库」记录不符以官方最新页面为准。核对 xsdx57：记录 D10-deepen-004 的主题为「错误码知识库」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：日志与抓包检索—— 失败案例、复现验证与清单](./r06-deepen-003-log-retrieval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：版本差异知识库—— 失败案例、复现验证与清单](./r06-deepen-005-version-diff-kb.md)

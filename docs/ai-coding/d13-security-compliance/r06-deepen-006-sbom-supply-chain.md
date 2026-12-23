@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：SBOM 与供应链——R06 失败案例、复现验证与清单"
-description: "SBOM 与供应链：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "sbom", "deepen"]
+title: "深化：安全与合规：SBOM 与供应链—— 失败案例、复现验证与清单"
+description: "SBOM 与供应链：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sbom"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-006-sbom-supply-chain.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Sigstore 文档 · https://www.sigstore.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：SBOM 与供应链——R06 失败案例、复现验证与清单
+# 安全与合规：SBOM 与供应链—— 失败案例、复现验证与清单
 
-示例 rqsq75：重试 2 轮、电压 2.7 V、超时 86 ms、掩码 0x266E。 验收 rqsq75：样本 101 组、频率 84 kHz、接口 GPIO、重试 2 轮、步长 23 B；主题 SBOM 与供应链。 口径 rqsq75：频率 506 kHz，样本 116 条，偏移 0xB5E0，温度 40 °C，掩码 0x6F17。
+示例 rqsq75：重试 2 轮、电压 2.7 V、超时 86 ms、掩码 0x266E。验收 rqsq75：样本 101 组、频率 84 kHz、接口 GPIO、重试 2 轮、步长 23 B；主题 SBOM 与供应链。口径 rqsq75：频率 506 kHz，样本 116 条，偏移 0xB5E0，温度 40 °C，掩码 0x6F17。
 
 ## 适用范围与核验口径（xcqdqx）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 rqsq75：超时 423 ms；阈值 89 %；接口 GPIO；功率 549 mW。 归档 rqsq75：时钟 145 MHz；总线 DMA；超时 468 ms；电流 160 mA；电压 3.4 V。 复核 rqsq75：频率 467 kHz；温度 69 °C；超时 578 ms；功率 217 mW；电流 260 mA。
+归档 rqsq75：超时 423 ms；阈值 89 %；接口 GPIO；功率 549 mW。归档 rqsq75：时钟 145 MHz；总线 DMA；超时 468 ms；电流 160 mA；电压 3.4 V。复核 rqsq75：频率 467 kHz；温度 69 °C；超时 578 ms；功率 217 mW；电流 260 mA。
 
 ## 核心要点（8 条）（xcqdqx）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-006） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-006） |
 
-对照 rqsq75：步长 47 B、样本 17 条、校验 0x95E8、温度 44 °C、掩码 0x6F17。 跟踪 rqsq75：电压 2.6 V、重试 6 次、频率 72 kHz、总线 UART、接口 I2C、样本 96 组。 跟踪 rqsq75：频率 601 kHz；偏移 0x67A4；功率 592 mW；掩码 0x266E；电流 744 mA。
+对照 rqsq75：步长 47 B、样本 17 条、校验 0x95E8、温度 44 °C、掩码 0x6F17。跟踪 rqsq75：电压 2.6 V、重试 6 次、频率 72 kHz、总线 UART、接口 I2C、样本 96 组。跟踪 rqsq75：频率 601 kHz；偏移 0x67A4；功率 592 mW；掩码 0x266E；电流 744 mA。
 
 ```bash
 # 主题：SBOM 与供应链（D13-deepen-006）
@@ -144,27 +142,31 @@ assert redact("password=secret7") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B092 / 104 MHz / 156 ms / 3.4 V / 75% / 210 KB / R06-D13 / E0955 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B092 / 104 MHz / 156 ms / 3.4 V / 75% / 210 KB / E0955 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xcqdqx）
 
-配置 rqsq75：掩码 0xBC3F，功率 212 mW，总线 GPIO，校验 0x4470，样本 78 条。 口径 rqsq75：步长 30 B；重试 7 轮；时钟 214 MHz；接口 I2C；偏移 0x83BB；电压 2.8 V。 记录 rqsq75：重试 2 次；温度 18 °C；掩码 0x835A；时钟 199 MHz；命令 gitleaks detect --source .。
+配置 rqsq75：掩码 0xBC3F，功率 212 mW，总线 GPIO，校验 0x4470，样本 78 条。口径 rqsq75：步长 30 B；重试 7 轮；时钟 214 MHz；接口 I2C；偏移 0x83BB；电压 2.8 V。记录 rqsq75：重试 2 次；温度 18 °C；掩码 0x835A；时钟 199 MHz；命令 gitleaks detect --source .。
 
-跟踪 rqsq75：掩码 0xBC3F，电压 2.8 V，样本 112 条，功率 541 mW。 验收 rqsq75：功率 664 mW；接口 PWM；超时 441 ms；时钟 217 MHz；重试 4 次。 验收 rqsq75：超时 582 ms、阈值 62 %、功率 706 mW、总线 CAN、电压 3.2 V、样本 107 份。
+跟踪 rqsq75：掩码 0xBC3F，电压 2.8 V，样本 112 条，功率 541 mW。验收 rqsq75：功率 664 mW；接口 PWM；超时 441 ms；时钟 217 MHz；重试 4 次。验收 rqsq75：超时 582 ms、阈值 62 %、功率 706 mW、总线 CAN、电压 3.2 V、样本 107 份。
 
-复核 rqsq75：超时 435 ms；掩码 0x9DD4；功率 513 mW；温度 26 °C。 示例 rqsq75：接口 DMA，偏移 0x67A4，步长 49 B，电流 86 mA，校验 0x0050，总线 PWM。 示例 rqsq75：温度 60 °C，总线 CAN，偏移 0xB5E0，接口 I2C，步长 36 KB。 记录 rqsq75：时钟 226 MHz；样本 77 份；频率 159 kHz；掩码 0x266E。 复核 rqsq75：功率 272 mW、时钟 44 MHz、校验 0x95E8、频率 476 kHz。
+复核 rqsq75：超时 435 ms；掩码 0x9DD4；功率 513 mW；温度 26 °C。示例 rqsq75：接口 DMA，偏移 0x67A4，步长 49 B，电流 86 mA，校验 0x0050，总线 PWM。示例 rqsq75：温度 60 °C，总线 CAN，偏移 0xB5E0，接口 I2C，步长 36 KB。记录 rqsq75：时钟 226 MHz；样本 77 份；频率 159 kHz；掩码 0x266E。复核 rqsq75：功率 272 mW、时钟 44 MHz、校验 0x95E8、频率 476 kHz。
 
 ## 关联阅读（xcqdqx）
 
-- R06 基础页：[r06-006-sbom-supply-chain.md](r06-006-sbom-supply-chain.md)
-- 同模块 R06 关联页（D13-new-009）：[r06-009-cloud-dpa.md](r06-009-cloud-dpa.md)
+- 基础页：[r06-006-sbom-supply-chain.md](r06-006-sbom-supply-chain.md)
+- 同模块关联页（D13-new-009）：[r06-009-cloud-dpa.md](r06-009-cloud-dpa.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xcqdqx）
 
-核对 rqsq75：校验 0xE4E7、功率 191 mW、超时 174 ms、电压 3.3 V、偏移 0x83BB。 口径 rqsq75：掩码 0xBC3F，电流 839 mA，温度 54 °C，样本 76 组，重试 6 轮，总线 SPI。 复核 rqsq75：电流 468 mA，校验 0x1D58，功率 823 mW，超时 326 ms，电压 2.4 V，温度 59 °C。 归档 rqsq75：超时 56 ms，功率 396 mW，阈值 67 %，电流 573 mA，温度 74 °C，接口 ADC。 提醒 rqsq75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「SBOM 与供应链」记录不符以官方最新页面为准。 核对 rqsq75：记录 D13-deepen-006 的主题为「SBOM 与供应链」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+核对 rqsq75：校验 0xE4E7、功率 191 mW、超时 174 ms、电压 3.3 V、偏移 0x83BB。口径 rqsq75：掩码 0xBC3F，电流 839 mA，温度 54 °C，样本 76 组，重试 6 轮，总线 SPI。复核 rqsq75：电流 468 mA，校验 0x1D58，功率 823 mW，超时 326 ms，电压 2.4 V，温度 59 °C。归档 rqsq75：超时 56 ms，功率 396 mW，阈值 67 %，电流 573 mA，温度 74 °C，接口 ADC。提醒 rqsq75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「SBOM 与供应链」记录不符以官方最新页面为准。核对 rqsq75：记录 D13-deepen-006 的主题为「SBOM 与供应链」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Sigstore 文档：[https://www.sigstore.dev/](https://www.sigstore.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：MCP 最小权限—— 失败案例、复现验证与清单](./r06-deepen-005-mcp-min-permission.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：审计日志留存—— 失败案例、复现验证与清单](./r06-deepen-007-audit-log-retention.md)

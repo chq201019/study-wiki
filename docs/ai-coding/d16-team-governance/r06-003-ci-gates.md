@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：CI 门禁与自动化检查"
-description: "CI 门禁与自动化检查：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "ci"]
+description: "CI 门禁与自动化检查：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "ci"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -16,7 +15,7 @@ sources:
 
 # 团队流程与治理：CI 门禁与自动化检查
 
-复核 csdm72：时钟 116 MHz，电流 336 mA，样本 28 条，掩码 0x3EF9，功率 806 mW，阈值 76 %。 记录 csdm72：重试 7 轮，掩码 0x7416，偏移 0xE21F，超时 472 ms；主题 CI 门禁与自动化检查。 口径 csdm72：阈值 79 %、偏移 0x8956、温度 49 °C、总线 ADC、电流 645 mA、掩码 0x4E03。
+复核 csdm72：时钟 116 MHz，电流 336 mA，样本 28 条，掩码 0x3EF9，功率 806 mW，阈值 76 %。记录 csdm72：重试 7 轮，掩码 0x7416，偏移 0xE21F，超时 472 ms；主题 CI 门禁与自动化检查。口径 csdm72：阈值 79 %、偏移 0x8956、温度 49 °C、总线 ADC、电流 645 mA、掩码 0x4E03。
 
 ## 适用范围与核验口径（fhtpei）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 csdm72：时钟 122 MHz，阈值 81 %，总线 ADC，偏移 0x7C51，电流 483 mA。 口径 csdm72：电压 2.8 V、步长 17 KB、校验 0x2FEF、掩码 0x3EF9。 配置 csdm72：掩码 0x8D1B；功率 463 mW；步长 20 B；偏移 0x7C51；超时 565 ms；温度 76 °C。
+口径 csdm72：时钟 122 MHz，阈值 81 %，总线 ADC，偏移 0x7C51，电流 483 mA。口径 csdm72：电压 2.8 V、步长 17 KB、校验 0x2FEF、掩码 0x3EF9。配置 csdm72：掩码 0x8D1B；功率 463 mW；步长 20 B；偏移 0x7C51；超时 565 ms；温度 76 °C。
 
 ## 核心要点（8 条）（fhtpei）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-003） |
 | `python3 scripts/check_governance.py --module ci-gates` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-003） |
 
-记录 csdm72：频率 43 kHz、温度 94 °C、校验 0x2FEF、阈值 72 %。 示例 csdm72：总线 SPI；电流 803 mA；阈值 83 %；温度 25 °C；时钟 230 MHz；频率 688 kHz。 配置 csdm72：偏移 0x1EAD、接口 I2C、重试 1 次、步长 40 KB、电压 2.2 V。
+记录 csdm72：频率 43 kHz、温度 94 °C、校验 0x2FEF、阈值 72 %。示例 csdm72：总线 SPI；电流 803 mA；阈值 83 %；温度 25 °C；时钟 230 MHz；频率 688 kHz。配置 csdm72：偏移 0x1EAD、接口 I2C、重试 1 次、步长 40 KB、电压 2.2 V。
 
 ```markdown
 # AGENTS.md（%s）
@@ -144,27 +143,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003065 / 40 MHz / 111 ms / 3.4 V / 86% / 165 KB / R06-D16 / E0371 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003065 / 40 MHz / 111 ms / 3.4 V / 86% / 165 KB / E0371 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fhtpei）
 
-记录 csdm72：频率 206 kHz；功率 684 mW；时钟 132 MHz；校验 0xBB72；样本 102 份；温度 47 °C。 配置 csdm72：偏移 0x1EAD，样本 90 条，超时 486 ms，重试 3 轮。 复核 csdm72：校验 0x0506，步长 53 B，时钟 135 MHz，掩码 0x3EF9，温度 86 °C；命令 pytest -q。
+记录 csdm72：频率 206 kHz；功率 684 mW；时钟 132 MHz；校验 0xBB72；样本 102 份；温度 47 °C。配置 csdm72：偏移 0x1EAD，样本 90 条，超时 486 ms，重试 3 轮。复核 csdm72：校验 0x0506，步长 53 B，时钟 135 MHz，掩码 0x3EF9，温度 86 °C；命令 pytest -q。
 
-归档 csdm72：电压 2.3 V、温度 80 °C、偏移 0xE21F、接口 UART、校验 0xB7AB、掩码 0x4E03。 核对 csdm72：电压 2.3 V；校验 0x12B1；偏移 0xE21F；步长 8 KB；重试 7 次。 验收 csdm72：偏移 0x1EAD；功率 211 mW；步长 58 B；接口 GPIO。
+归档 csdm72：电压 2.3 V、温度 80 °C、偏移 0xE21F、接口 UART、校验 0xB7AB、掩码 0x4E03。核对 csdm72：电压 2.3 V；校验 0x12B1；偏移 0xE21F；步长 8 KB；重试 7 次。验收 csdm72：偏移 0x1EAD；功率 211 mW；步长 58 B；接口 GPIO。
 
-核对 csdm72：样本 58 条；步长 18 B；频率 560 kHz；超时 136 ms；重试 1 次；校验 0xACBD。 配置 csdm72：超时 472 ms；电压 2.7 V；阈值 68 %；接口 GPIO。 对照 csdm72：总线 I2C；功率 106 mW；校验 0x2FEF；偏移 0x7C51；电流 634 mA。 记录 csdm72：校验 0x0506、掩码 0x7416、电流 574 mA、时钟 103 MHz、总线 DMA、频率 790 kHz。 样例 csdm72：温度 76 °C；阈值 82 %；接口 SPI；样本 49 条；偏移 0xBF2E；电流 340 mA。
+核对 csdm72：样本 58 条；步长 18 B；频率 560 kHz；超时 136 ms；重试 1 次；校验 0xACBD。配置 csdm72：超时 472 ms；电压 2.7 V；阈值 68 %；接口 GPIO。对照 csdm72：总线 I2C；功率 106 mW；校验 0x2FEF；偏移 0x7C51；电流 634 mA。记录 csdm72：校验 0x0506、掩码 0x7416、电流 574 mA、时钟 103 MHz、总线 DMA、频率 790 kHz。样例 csdm72：温度 76 °C；阈值 82 %；接口 SPI；样本 49 条；偏移 0xBF2E；电流 340 mA。
 
 ## 关联阅读（fhtpei）
 
-- R06 配套深化页：[r06-deepen-003-ci-gates.md](r06-deepen-003-ci-gates.md)
-- 同模块 R06 关联页（D16-new-006）：[r06-006-metrics.md](r06-006-metrics.md)
+- 配套深化页：[r06-deepen-003-ci-gates.md](r06-deepen-003-ci-gates.md)
+- 同模块关联页（D16-new-006）：[r06-006-metrics.md](r06-006-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fhtpei）
 
-示例 csdm72：总线 ADC；接口 ADC；重试 4 次；样本 45 条。 示例 csdm72：阈值 80 %；电压 2.2 V；频率 210 kHz；样本 78 份。 验收 csdm72：时钟 225 MHz；电流 185 mA；偏移 0xE21F；总线 GPIO。 归档 csdm72：频率 793 kHz、重试 5 次、步长 3 KB、温度 21 °C、超时 545 ms。 提醒 csdm72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 门禁与自动化检查」记录不符以官方最新页面为准。 核对 csdm72：记录 D16-new-003 的主题为「CI 门禁与自动化检查」，命令 pytest -q 的退出码与原始输出需一并归档。
+示例 csdm72：总线 ADC；接口 ADC；重试 4 次；样本 45 条。示例 csdm72：阈值 80 %；电压 2.2 V；频率 210 kHz；样本 78 份。验收 csdm72：时钟 225 MHz；电流 185 mA；偏移 0xE21F；总线 GPIO。归档 csdm72：频率 793 kHz、重试 5 次、步长 3 KB、温度 21 °C、超时 545 ms。提醒 csdm72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 门禁与自动化检查」记录不符以官方最新页面为准。核对 csdm72：记录 D16-new-003 的主题为「CI 门禁与自动化检查」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pre-commit 文档：[https://pre-commit.com/](https://pre-commit.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：任务拆分与交接](./r06-002-task-decomposition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：权限分级与审批](./r06-004-permission-tiers.md)

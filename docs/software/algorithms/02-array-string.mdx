@@ -1,13 +1,7 @@
 ---
 category: software
-deepened_batch: SW-01
-deepened_from: software/algorithms/02-array-string.mdx
-deepened_in: 第2层R06
 description: 二维数组为什么换一种遍历顺序就慢一个数量级、越界为什么调试时看不出来、C 字符串与 Python str 的长度语义差在哪，以及嵌入式里用定长缓冲替代 strlen 的写法。
 id: 02-array-string
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sidebar_position: 2
 sources:
 - ISO/IEC 9899 C Standard and GCC Manual
@@ -24,12 +18,9 @@ sources:
 - Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
 - ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - software
 - sw-01
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/motor
 - motor
@@ -37,8 +28,6 @@ tags:
 - adc
 - platform/python
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -48,11 +37,8 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「WCET 与抖动预算」对《数组与字符串：连续内存的代价与红利》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-01-275）。
 
-> **第 2 层 R04 深化说明**：围绕「编码器测速与位置解算」对《数组与字符串：连续内存的代价与红利》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-01-275）。
 
-> **第 2 层 R01 深化说明**：围绕「编译构建与链接」对《数组与字符串：连续内存的代价与红利》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 数组与字符串：连续内存的代价与红利
 
@@ -406,16 +392,15 @@ gcc -std=c11 -O2 -fstack-protector-strong arrstr.c -o arrstr_sp
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《数组与字符串：连续内存的代价与红利》** 的 **编译构建与链接**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「C/C++/Python 基础与工具链入门」（SW-01，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「C/C++/Python 基础与工具链入门」（SW-01，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：编译构建与链接的结论与适用边界
 
-构建问题先看编译器第一处错误和链接器未定义符号，核对头文件路径、库顺序、目标架构与 C 标准版本；构建脚本要可重复且不依赖手工修改生成文件。 在「《数组与字符串：连续内存的代价与红利》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+构建问题先看编译器第一处错误和链接器未定义符号，核对头文件路径、库顺序、目标架构与 C 标准版本；构建脚本要可重复且不依赖手工修改生成文件。在「《数组与字符串：连续内存的代价与红利》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理《数组与字符串：连续内存的代价与红利》的编译构建与链接问题，最忌讳的是只背结论不看适用条件。 本文以「编译构建与链接」为主线，结合 SW-01 的主题「C/C++/Python 基础与工具链入门」给出可复现步骤、参数对照表和常见误区。
+工程上处理《数组与字符串：连续内存的代价与红利》的编译构建与链接问题，最忌讳的是只背结论不看适用条件。本文以「编译构建与链接」为主线，结合 SW-01 的主题「C/C++/Python 基础与工具链入门」给出可复现步骤、参数对照表和常见误区。
 
 编写与《数组与字符串：连续内存的代价与红利》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
 
@@ -423,7 +408,7 @@ gcc -std=c11 -O2 -fstack-protector-strong arrstr.c -o arrstr_sp
 
 构建问题先看编译器第一处错误和链接器未定义符号，核对头文件路径、库顺序、目标架构与 C 标准版本；构建脚本要可重复且不依赖手工修改生成文件。
 
-从《数组与字符串：连续内存的代价与红利》的规格来看，关键事实包括：这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0; i ＜ strlen buf ; i++ ，帧长 200 字节时看不出问题，帧长 2KB 时 CPU 占用突然上去了；或者你写 a n = x 越界了一个元素，程序没有立刻崩，而是另一个变量莫名其妙变了；数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；这页和 字。这些参数在「编译构建与链接」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《数组与字符串：连续内存的代价与红利》的规格来看，关键事实包括：这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0; i ＜ strlen buf ; i++，帧长 200 字节时看不出问题，帧长 2KB 时 CPU 占用突然上去了；或者你写 a n = x 越界了一个元素，程序没有立刻崩，而是另一个变量莫名其妙变了；数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；这页和字。这些参数在「编译构建与链接」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 依赖和工具链版本写入文档并锁定，使用版本控制保存可运行基线，关键命令脚本化，避免环境差异造成无法复现的问题。
 
@@ -431,7 +416,7 @@ gcc -std=c11 -O2 -fstack-protector-strong arrstr.c -o arrstr_sp
 
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
-| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0 | 查手册并记录版本与页码 |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0 | 查手册并记录版本与页码 |
 | 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | i ＜ strlen buf | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 编译构建与链接相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | SW-01 主题：基座与快速上手 | 对照清单复核与归档 |
@@ -441,7 +426,7 @@ gcc -std=c11 -O2 -fstack-protector-strong arrstr.c -o arrstr_sp
 以下步骤适用于《数组与字符串：连续内存的代价与红利》的编译构建与链接落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
 
 1. 明确边界：围绕《数组与字符串：连续内存的代价与红利》列出本次编译构建与链接的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
-2. 核对资料：对照官方手册确认「这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+2. 核对资料：对照官方手册确认「这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
 3. 搭建最小基线：仅保留《数组与字符串：连续内存的代价与红利》完成编译构建与链接所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
 4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
 5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
@@ -460,7 +445,7 @@ int main(void) {
 }
 ```
 
-遇到不一致时不要急于更换器件，先核对这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0是否与当前板卡版本和软件配置匹配。 特别要确认 `这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0是否与当前板卡版本和软件配置匹配。特别要确认 `这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
 
@@ -487,12 +472,12 @@ int main(void) {
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《数组与字符串：连续内存的代价与红利》 参数 | 这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 编译构建与链接 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《数组与字符串：连续内存的代价与红利》 参数 | 这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 编译构建与链接实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
-如果条件允许，用两台仪器或两种方法交叉验证这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0，避免单一测量工具带来误判。
+如果条件允许，用两台仪器或两种方法交叉验证这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0，避免单一测量工具带来误判。
 
 涉及编译构建与链接时，把平台相关代码隔离到薄适配层，业务层只依赖稳定接口；跨平台差异通过条件编译或配置表管理，避免散落各处的魔数。
 
@@ -522,7 +507,7 @@ int main(void) {
 
 - [ ] 已确认《数组与字符串：连续内存的代价与红利》的适用型号、修订版、供电与电平条件，并记录资料来源。
 - [ ] 已完成编译构建与链接所需的最小系统/最小工程验证，基础日志或波形正常。
-- [ ] 已核对「这页解决什么问题 ：你在 MCU 上解析一帧串口数据，循环里写 for i = 0」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已核对「这页解决什么问题：你在 MCU 上解析一帧串口数据，循环里写 for i = 0」与当前硬件/软件配置一致，无引脚复用或资源冲突。
 - [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
 - [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
 - [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
@@ -537,84 +522,83 @@ int main(void) {
 
 - [QFN 焊接与检查：故障复盘与维护（验收）](/docs/hardware/r01-hw09-pcb-dfm-emc/010-obj08-asp30)（硬件开发·HW-09）
 - [ESP32-P4：GPIO与引脚复用（清单）](/docs/chips/r01-ch02-esp-family/006-obj10-asp06)（芯片专栏·CH-02）
-- [深化：JTAG 调试：性能初测与资源观察（验收）](/docs/quickstart/qs-01-deepen/002-shenhua-obj17-asp21)（快速上手·QS-01）
+- [JTAG 调试：性能初测与资源观察（验收）](/docs/quickstart/qs-01-deepen/002-shenhua-obj17-asp21)（快速上手·QS-01）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：C++ 智能指针：选型定位与适用场景（复盘）](/docs/software/sw-01-deepen/002-shenhua-obj12-asp01)
-
----
-
-### R02 独立深化页互链
-
-- [深化：RTIC 中断任务：tickless与软件定时器（量产）](/docs/software/r02-sw-02-deepen/r02-deepen-sw-02-039)
+- [C++ 智能指针：选型定位与适用场景（复盘）](/docs/software/sw-01-deepen/002-shenhua-obj12-asp01)
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP-IDF i2c_master 新驱动：流控与时钟拉伸处理（排错）](/docs/software/r03-sw-01-deepen/r03-deepen-sw-01-007)
+- [RTIC 中断任务：tickless与软件定时器（量产）](/docs/software/r02-sw-02-deepen/r02-deepen-sw-02-039)
+
+---
+
+### 延伸阅读
+
+- [ESP-IDF i2c_master 新驱动：流控与时钟拉伸处理（排错）](/docs/software/r03-sw-01-deepen/r03-deepen-sw-01-007)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 核心结论：《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 必须同时核对 /dev/spidev0.0 波形、串口字段 struct format 状态与 numpy.mean 返回值，R04-SW-01-275 给出完整证据链。
+> 核心结论：《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算必须同时核对 /dev/spidev0.0 波形、串口字段 struct format 状态与 numpy.mean 返回值，给出完整证据链。
 
 ## 知识点 1：《数组与字符串：连续内存的代价与红利》：边界与异常场景下的编码器测速与位置解算结论
 
-开始 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 之前，R04-SW-01-275 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。如果只保留一条关于 《数组与字符串：连续内存的代价与红利》 的结论，R04-SW-01-275 认为是先把 /dev/spidev0.0 的物理条件量清楚，再读回 串口字段 struct format，不要直接在软件里反复改参数。
+开始 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。如果只保留一条关于 《数组与字符串：连续内存的代价与红利》 的结论，认为是先把 /dev/spidev0.0 的物理条件量清楚，再读回串口字段 struct format，不要直接在软件里反复改参数。
 
-记录号 R04-SW-01-275 中，本页对象「《数组与字符串：连续内存的代价与红利》」在 SW-01 的关键约束为：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-01-275 将主题 电机与执行器 与 边界与异常 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《数组与字符串：连续内存的代价与红利》」在 SW-01 的关键约束为：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电机与执行器与边界与异常模式绑定，所有结论都带适用条件。
 
 - 适用对象：《数组与字符串：连续内存的代价与红利》（SW-01 / 电机与执行器）。
 - 目标模式：边界与异常；主参考：Python 3.11 主机采集/标定/数据管道。
-- 核心判据：/dev/spidev0.0 波形、串口字段 struct format 读回与 88.9% 效率/误差目标同时成立（R04-SW-01-275）。
+- 核心判据：/dev/spidev0.0 波形、串口字段 struct format 读回与 88.9% 效率/误差目标同时成立。
 
-下表把 R04-SW-01-275 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《数组与字符串：连续内存的代价与红利》（SW-01）：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《数组与字符串：连续内存的代价与红利》（SW-01）：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 母线 12 V、1000 rpm、电流 10 A、编码器 100 CPR、PWM 5 kHz、死区 800 ns |
-| F3 寄存器/配置 | 串口字段 struct format 与 编码器计数帧；接口调用 numpy.mean / time.monotonic_ns |
+| F3 寄存器/配置 | 串口字段 struct format 与编码器计数帧；接口调用 numpy.mean / time.monotonic_ns |
 | F4 引脚/通道 | /dev/spidev0.0；中断/事件 queue.Queue |
 | F5 异常与边界 | FloatingPointError；PermissionError |
 | F6 公式/判据 | 四倍频计数/圈=400；1 ms 采到 N 脉冲时 rpm=N×60/(400×0.001)；死区 800 ns 对应周期占比 0.4% |
-| F7 工具链/平台 | Python 3.11 主机采集/标定/数据管道；Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest；记录号 R04-SW-01-275 |
+| F7 工具链/平台 | Python 3.11 主机采集/标定/数据管道；Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest；记录号 |
 | F8 资料与版本 | Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：《数组与字符串：连续内存的代价与红利》常见失败模式与PermissionError
 
-如果 《数组与字符串：连续内存的代价与红利》 在低功耗唤醒后失效，R04-SW-01-275 检查 串口字段 struct format 是否掉电复位、时钟是否稳定以及 /dev/spidev0.0 是否保持模拟高阻。处理 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 故障时，R04-SW-01-275 要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。
+如果 《数组与字符串：连续内存的代价与红利》 在低功耗唤醒后失效，检查串口字段 struct format 是否掉电复位、时钟是否稳定以及 /dev/spidev0.0 是否保持模拟高阻。处理 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算故障时，要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。
 
-R04-SW-01-275 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-SW-01-275） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
-| 无输出/读数为 0 | /dev/spidev0.0 复用、时钟门控、串口字段 struct format 未使能 | 读回 串口字段 struct format 与 编码器计数帧，量供电 12 V | 按初始化顺序修复并回归 |
+| 无输出/读数为 0 | /dev/spidev0.0 复用、时钟门控、串口字段 struct format 未使能 | 读回串口字段 struct format 与编码器计数帧，量供电 12 V | 按初始化顺序修复并回归 |
 | FloatingPointError | 标志未清/模式不匹配/外围过载 | 查 queue.Queue 计数与 /dev/spidev0.0 波形 | 清标志、降额或重配 |
 | PermissionError | 参考/共地/采样时序偏差 | 测 VREF、地与 10.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 50°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-SW-01-275）：至少覆盖 12 V ±10%、1.8 V 负载 5 A、环境 25°C 至 105°C、FloatingPointError 与 PermissionError 两类异常；每次只改一个变量，并把修复前后 /dev/spidev0.0 波形与 串口字段 struct format 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、1.8 V 负载 5 A、环境 25°C 至 105°C、FloatingPointError 与 PermissionError 两类异常；每次只改一个变量，并把修复前后 /dev/spidev0.0 波形与串口字段 struct format 读回写入复盘表。
 
 ## 知识点 3：从串口字段 struct format看《数组与字符串：连续内存的代价与红利》的编码器测速与位置解算
 
-从误差预算看，R04-SW-01-275 将 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。R04-SW-01-275 给出的 《数组与字符串：连续内存的代价与红利》 关键参数是：3.3 V 参考、12 位分辨率、LSB 约 0.806 mV，采样/控制节奏按 100 kSPS 与 5 kHz 核算。
+从误差预算看，将 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。给出的 《数组与字符串：连续内存的代价与红利》 关键参数是：3.3 V 参考、12 位分辨率、LSB 约 0.806 mV，采样/控制节奏按 100 kSPS 与 5 kHz 核算。
 
-平台事实（R04-SW-01-275）：pytest 参数化测试可覆盖电压/电流/温度边界，使用 pytest.approx 做容差断言，失败时保存原始 CSV 与截图。本页对象 《数组与字符串：连续内存的代价与红利》（R04-SW-01-275）的 编码器测速与位置解算 因此必须同时核对 /dev/spidev0.0、串口字段 struct format 与 编码器计数帧 的实测/读回条件。
+平台事实：pytest 参数化测试可覆盖电压/电流/温度边界，使用 pytest.approx 做容差断言，失败时保存原始 CSV 与截图。本页对象 《数组与字符串：连续内存的代价与红利》的编码器测速与位置解算因此必须同时核对 /dev/spidev0.0、串口字段 struct format 与编码器计数帧的实测/读回条件。
 
-公式与口径（R04-SW-01-275）：电机与执行器 的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电机与执行器的关键关系写成可计算形式，并与 calculated 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 4：《数组与字符串：连续内存的代价与红利》的编码器测速与位置解算数据表与误差
 
-在 R04-SW-01-275 的台架记录中，《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。R04-SW-01-275 的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。
+在的台架记录中，《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。
 
-R04-SW-01-275 的测量/复核表（电机与执行器，环境 25±2°C）：
+ 的测量/复核表（电机与执行器，环境 25±2°C）：
 
-| 测量项（R04-SW-01-275） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 转速/编码器 | 1000 rpm / 100 CPR | 四倍频 400 计数/圈 | 稳态误差 ＜2% | 1 ms 测速并与转速计比对 |
 | PWM/死区 | 5 kHz / 800 ns | T=200.0 µs | 上下桥无直通 | 双通道栅极波形 |
@@ -622,53 +606,53 @@ R04-SW-01-275 的测量/复核表（电机与执行器，环境 25±2°C）：
 | 启动/负载 | 母线 12 V | 限流斜坡 ≤1000 rpm | 无失步/堵转 | 突加负载观察恢复 |
 | 温升/保护 | 目标 50°C 温升 | 堵转 ＜2 s 动作 | 保护后需人工复位 | 堵转试验与热成像 |
 
-数值口径说明（R04-SW-01-275）：calculated。本页表格中的期望值按 SW-01 对象说明与公式计算，在 R04-SW-01-275 中实际测试需在 12 V 输入、5 A 负载、25±2°C 环境下用 Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest 复核；若 R04-SW-01-275 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：calculated。本页表格中的期望值按 SW-01 对象说明与公式计算，在中实际测试需在 12 V 输入、5 A 负载、25±2°C 环境下用 Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest 复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 5：移植视角：编码器测速与位置解算的另一种实现
 
-把 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 与其他方案对照时，R04-SW-01-275 比较 串口字段 struct format、numpy.mean、精度、功耗与物料成本，而不是只比较引脚数量。在 Python 3.11 主机采集/标定/数据管道 与相邻平台之间移植 《数组与字符串：连续内存的代价与红利》 时，R04-SW-01-275 先对齐参考电压、分辨率与采样时序，再迁移 numpy.mean 调用。
+把 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算与其他方案对照时，比较串口字段 struct format、numpy.mean、精度、功耗与物料成本，而不是只比较引脚数量。在 Python 3.11 主机采集/标定/数据管道与相邻平台之间移植 《数组与字符串：连续内存的代价与红利》 时，先对齐参考电压、分辨率与采样时序，再迁移 numpy.mean 调用。
 
-R04-SW-01-275 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-SW-01-275） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Python 3.11 主机采集/标定/数据管道 + numpy.mean + /dev/spidev0.0 | Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest 验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | 串口字段 struct format、queue.Queue 与 time.monotonic_ns 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-SW-01-275）：本页所引 Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 /dev/spidev0.0 后，R04-SW-01-275 要求用同一组 3.3 V / 5 kHz / 100 kSPS 用例重跑，确认 numpy.mean 行为与 FloatingPointError 处理不变。
+版本与兼容提醒：本页所引 Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 /dev/spidev0.0 后，要求用同一组 3.3 V / 5 kHz / 100 kSPS 用例重跑，确认 numpy.mean 行为与 FloatingPointError 处理不变。
 
 ## 知识点 6：交付前检查：《数组与字符串：连续内存的代价与红利》的编码器测速与位置解算
 
-完成 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 后，R04-SW-01-275 复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。归档 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算 时，R04-SW-01-275 把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。
+完成 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算后，复核所有数值口径：data sheet 典型值、公式计算值与台架复核基线分别标注。归档 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算时，把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。
 
-R04-SW-01-275 交付前逐项勾选：
-- [ ] 确认 《数组与字符串：连续内存的代价与红利》 型号/修订版、Python 3.11 主机采集/标定/数据管道 工具链版本（Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest）与记录号 R04-SW-01-275 已归档。
-- [ ] 核对 R04-SW-01-275 的 /dev/spidev0.0 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
-- [ ] 读回 串口字段 struct format 与 编码器计数帧，确认 numpy.mean 调用成功且无 FloatingPointError。
-- [ ] 用示波器/万用表实测 R04-SW-01-275 的 5 kHz、80%、800 ns 死区与 10 mVpp 纹波条件。
-- [ ] 完成 边界与异常 边界测试：12 V 拉偏、5 A 负载、105°C 过温与 PermissionError 注入。
-- [ ] 保存 R04-SW-01-275 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+ 交付前逐项勾选：
+- [ ] 确认 《数组与字符串：连续内存的代价与红利》 型号/修订版、Python 3.11 主机采集/标定/数据管道工具链版本（Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest）与记录号已归档。
+- [ ] 核对的 /dev/spidev0.0 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+- [ ] 读回串口字段 struct format 与编码器计数帧，确认 numpy.mean 调用成功且无 FloatingPointError。
+- [ ] 用示波器/万用表实测的 5 kHz、80%、800 ns 死区与 10 mVpp 纹波条件。
+- [ ] 完成边界与异常边界测试：12 V 拉偏、5 A 负载、105°C 过温与 PermissionError 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-SW-01-275）：Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 《数组与字符串：连续内存的代价与红利》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
+资料与版本口径：Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 《数组与字符串：连续内存的代价与红利》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 calculated。
 
 ## 知识点 7：可复现步骤：《数组与字符串：连续内存的代价与红利》的编码器测速与位置解算
 
-接线前在 R04-SW-01-275 中用万用表确认 12 V 电源极性、共地与 /dev/spidev0.0 无短路，再上电执行 numpy.mean 初始化。为了复现 《数组与字符串：连续内存的代价与红利》 的 编码器测速与位置解算，R04-SW-01-275 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 编码器计数帧 状态变化。
+接线前在中用万用表确认 12 V 电源极性、共地与 /dev/spidev0.0 无短路，再上电执行 numpy.mean 初始化。为了复现 《数组与字符串：连续内存的代价与红利》 的编码器测速与位置解算，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与编码器计数帧状态变化。
 
-可复现步骤（R04-SW-01-275）：
-1. 确认 Python 3.11 主机采集/标定/数据管道 工具链（Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest）版本与目标型号，记录 R04-SW-01-275 的 SW-01 基线。
+可复现步骤：
+1. 确认 Python 3.11 主机采集/标定/数据管道工具链（Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest）版本与目标型号，记录的 SW-01 基线。
 2. 核对 /dev/spidev0.0 的复用、外围分压/上拉与共地，先测 12 V 输入与 3.3 V 参考是否在容差内。
-3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 串口字段 struct format、编码器计数帧，调用 numpy.mean 并立即读回。
-4. 以 5 kHz / 100 kSPS 条件触发测试，保存 /dev/spidev0.0 波形与 time.monotonic_ns 输出，按 R04-SW-01-275 记录偏差。
-5. 注入 FloatingPointError 对应异常，确认 queue.Queue 计数、保护动作与恢复时间符合本页故障树（R04-SW-01-275）。
+3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入串口字段 struct format、编码器计数帧，调用 numpy.mean 并立即读回。
+4. 以 5 kHz / 100 kSPS 条件触发测试，保存 /dev/spidev0.0 波形与 time.monotonic_ns 输出，按记录偏差。
+5. 注入 FloatingPointError 对应异常，确认 queue.Queue 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-SW-01-275，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R04-SW-01-275 | 《数组与字符串：连续内存的代价与红利》 | 1000 rpm | 100 CPR
+#  | 《数组与字符串：连续内存的代价与红利》 | 1000 rpm | 100 CPR
 import serial, time
 ser = serial.Serial('/dev/ttyUSB0', 115200, timeout=0.2)
 counts_per_rev = 100 * 4
@@ -676,98 +660,97 @@ for _ in range(5):
     line = ser.readline().strip() or b'0'
     dcount = int(line)
     rpm = dcount * 60 / counts_per_rev / 0.001
-    print("R04-SW-01-275", "rpm", round(rpm, 2), "counts_per_rev", counts_per_rev)
+    print("", "rpm", round(rpm, 2), "counts_per_rev", counts_per_rev)
     time.sleep(0.001)
 # FloatingPointError 时检查编码器相序与串口超时
 ```
 
-配套台架检查命令（R04-SW-01-275，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-SW-01-275 台架检查：《数组与字符串：连续内存的代价与红利》 / 编码器测速与位置解算
+#  台架检查：《数组与字符串：连续内存的代价与红利》 / 编码器测速与位置解算
 # 期望：/dev/spidev0.0 满足 3.3 V 参考、5 kHz / 100 kSPS 条件，串口字段 struct format 读回与写入一致
 # 若失败：先查 编码器计数帧 状态位、FloatingPointError 与 PermissionError，再记录输入 12 V / 负载 5 A
-echo "case=R04-SW-01-275 batch=SW-01 topic=motor pin=/dev/spidev0.0 tool=Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest"
+echo "case= batch=SW-01 topic=motor pin=/dev/spidev0.0 tool=Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest"
 ```
 
 
-案例记录 R04-SW-01-275：在某次 边界与异常 验证中，《数组与字符串：连续内存的代价与红利》 出现“FloatingPointError”。在 R04-SW-01-275 现场，工程师先测量 12 V 供电与 /dev/spidev0.0 对地阻抗，再用 Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest 观察 queue.Queue 是否有边沿/错误帧，随后读回 串口字段 struct format 发现目标位未按预期生效。该 R04-SW-01-275 案例的根因是初始化顺序与 numpy.mean 的调用时机冲突；修正后恢复到 5 kHz/80% 设定，误差降至容差内，温升 50°C。
+案例记录：在某次边界与异常验证中，《数组与字符串：连续内存的代价与红利》 出现“FloatingPointError”。在现场，工程师先测量 12 V 供电与 /dev/spidev0.0 对地阻抗，再用 Python 3.11 + pyserial/smbus2/numpy/scipy/matplotlib/pytest 观察 queue.Queue 是否有边沿/错误帧，随后读回串口字段 struct format 发现目标位未按预期生效。该案例的根因是初始化顺序与 numpy.mean 的调用时机冲突；修正后恢复到 5 kHz/80% 设定，误差降至容差内，温升 50°C。
 
-## 交叉链接（R04-SW-01-275）
+## 交叉链接
 
-以下链接用于把 R04-SW-01-275 中的 《数组与字符串：连续内存的代价与红利》 与 编码器测速与位置解算 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《数组与字符串：连续内存的代价与红利》 与编码器测速与位置解算放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
-- [深化：Buck 输出纹波与电容核算：RC/磁珠/滤波与去耦（成本）](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-022)（硬件开发 · HW-02）
-- [深化：L6 RTOS 与 PID 控制：常见卡点与突破（热设计）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-163)（课程路线 · CR-01）
+- [Buck 输出纹波与电容核算：RC/磁珠/滤波与去耦（成本）](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-022)（硬件开发 · HW-02）
+- [L6 RTOS 与 PID 控制：常见卡点与突破（热设计）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-163)（课程路线 · CR-01）
 - [ATmega328P ADC 与 PWM：电池/温度监测（热设计）](/docs/chips/r04-ch05-avr-8051-msp-analog/002-battery-01-14-battery-temp-monitor)（芯片专栏 · CH-05）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：C++ Asio 异步 TCP 客户端：并发任务与事件循环（抓包）](/docs/software/r05-sw-01-deepen/r05-deepen-sw-01-016)
+- [C++ Asio 异步 TCP 客户端：并发任务与事件循环（抓包）](/docs/software/r05-sw-01-deepen/r05-deepen-sw-01-016)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 一句话结论：固定 《数组与字符串：连续内存的代价与红利》 的时钟与优先级，再谈 WCET 与抖动预算；R06-SW-01-275 给出配置、测量与回归步骤。
+> 一句话结论：固定 《数组与字符串：连续内存的代价与红利》 的时钟与优先级，再谈 WCET 与抖动预算；给出配置、测量与回归步骤。
 
-## 知识点 1：边界先行：《数组与字符串：连续内存的代价与红利》的WCET 与抖动预算（R06-SW-01-275）
+## 知识点 1：边界先行：《数组与字符串：连续内存的代价与红利》的WCET 与抖动预算
 
-R06-SW-01-275 对 《数组与字符串：连续内存的代价与红利》 的验收条件固定为 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B，并绑定 Python 3.11 主机 RTOS 仿真/采集/自动化 与 2026-12-17 资料版本。R06-SW-01-275 把 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 拆成时钟、/dev/ttyUSB0 电平、sys.setswitchinterval 状态与 pthread cond wait 计数四层，任一层不吻合即判失败。
+ 对 《数组与字符串：连续内存的代价与红利》 的验收条件固定为 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B，并绑定 Python 3.11 主机 RTOS 仿真/采集/自动化与 2026-12-17 资料版本。把 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算拆成时钟、/dev/ttyUSB0 电平、sys.setswitchinterval 状态与 pthread cond wait 计数四层，任一层不吻合即判失败。
 
-- 记录号：R06-SW-01-275；对象：《数组与字符串：连续内存的代价与红利》（SW-01 / RTOS 内核与任务）。
-- 关键约束：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《数组与字符串：连续内存的代价与红利》（SW-01 / RTOS 内核与任务）。
+- 关键约束：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：双核；主参考：Python 3.11 主机 RTOS 仿真/采集/自动化。
-- 核心判据：/dev/ttyUSB0 波形、sys.setswitchinterval 读回与 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 同时成立（R06-SW-01-275）。
+- 核心判据：/dev/ttyUSB0 波形、sys.setswitchinterval 读回与 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 同时成立。
 
-- R06-SW-01-275 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《数组与字符串：连续内存的代价与红利》（SW-01）：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《数组与字符串：连续内存的代价与红利》（SW-01）：数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容；Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 Python 数据类型 ../python/datatypes 01；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 Python 3.11 主机 RTOS 仿真/采集/自动化，tick 250 Hz（4 ms）、最大优先级 32、当前任务优先级 29、栈 192 words（768 B）、堆余 12 KB |
 | F3 寄存器/配置 | sys.setswitchinterval 与 os.sched_param；接口调用 threading.Thread.start / concurrent.futures.ThreadPoolExecutor.submit |
 | F4 引脚/通道 | /dev/ttyUSB0；中断/事件 pthread cond wait |
 | F5 异常与边界 | subprocess.TimeoutExpired；RuntimeError: cannot start new thread |
 | F6 公式/判据 | tick 周期=1/250 s=4000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB |
-| F7 工具链/平台 | Python 3.11 主机 RTOS 仿真/采集/自动化；Python 3.11 + threading/asyncio + pytest + pyserial；记录号 R06-SW-01-275 |
+| F7 工具链/平台 | Python 3.11 主机 RTOS 仿真/采集/自动化；Python 3.11 + threading/asyncio + pytest + pyserial；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：《数组与字符串：连续内存的代价与红利》验收清单与归档
 
-维护建议（R06-SW-01-275）：为 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 建立月度回归，覆盖 subprocess.TimeoutExpired、RuntimeError: cannot start new thread 与 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 三类回归项。放行前（R06-SW-01-275）确认 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 在冷启动 100 次中无失败，且看门狗与栈水位记录完整。
+维护建议：为 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算建立月度回归，覆盖 subprocess.TimeoutExpired、RuntimeError: cannot start new thread 与 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 三类回归项。放行前确认 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算在冷启动 100 次中无失败，且看门狗与栈水位记录完整。
 
-- R06-SW-01-275 交付前逐项勾选：
-- [ ] 确认 《数组与字符串：连续内存的代价与红利》 型号/修订版、Python 3.11 主机 RTOS 仿真/采集/自动化 工具链版本（Python 3.11 + threading/asyncio + pytest + pyserial）与记录号 R06-SW-01-275 已归档。
-- [ ] 核对 R06-SW-01-275 的 /dev/ttyUSB0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《数组与字符串：连续内存的代价与红利》 型号/修订版、Python 3.11 主机 RTOS 仿真/采集/自动化工具链版本（Python 3.11 + threading/asyncio + pytest + pyserial）与记录号已归档。
+- [ ] 核对的 /dev/ttyUSB0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 sys.setswitchinterval 与 os.sched_param，确认 threading.Thread.start 调用成功且无 subprocess.TimeoutExpired。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-01-275 的 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 与 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB。
-- [ ] 完成 双核 边界测试：5.0 V 拉偏、负载 36% 与异常注入、RuntimeError: cannot start new thread 注入。
-- [ ] 保存 R06-SW-01-275 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 与 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB。
+- [ ] 完成双核边界测试：5.0 V 拉偏、负载 36% 与异常注入、RuntimeError: cannot start new thread 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-01-275 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-01-275）：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《数组与字符串：连续内存的代价与红利》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《数组与字符串：连续内存的代价与红利》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：一步一验：《数组与字符串：连续内存的代价与红利》的WCET 与抖动预算
 
-在 R06-SW-01-275 的复现实验中，先断开负载只留 /dev/ttyUSB0 与参考地，确认 sys.setswitchinterval 复位值后再接入外设或任务负载。若 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 涉及临界区，R06-SW-01-275 在代码中标出关中断区间并测量其持续时间，不得超过 8.0 µs。
+在的复现实验中，先断开负载只留 /dev/ttyUSB0 与参考地，确认 sys.setswitchinterval 复位值后再接入外设或任务负载。若 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算涉及临界区，在代码中标出关中断区间并测量其持续时间，不得超过 8.0 µs。
 
-- 可复现步骤（R06-SW-01-275）：
-1. 确认 Python 3.11 主机 RTOS 仿真/采集/自动化 工具链（Python 3.11 + threading/asyncio + pytest + pyserial）版本与目标型号，记录 R06-SW-01-275 的 SW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Python 3.11 主机 RTOS 仿真/采集/自动化工具链（Python 3.11 + threading/asyncio + pytest + pyserial）版本与目标型号，记录的 SW-01 基线与 2026-12-17 资料版本。
 2. 核对 /dev/ttyUSB0 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 sys.setswitchinterval、os.sched_param，调用 threading.Thread.start 并立即读回。
-4. 以 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 条件触发测试，保存 /dev/ttyUSB0 波形或日志与 concurrent.futures.ThreadPoolExecutor.submit 输出，按 R06-SW-01-275 记录 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB。
-5. 注入 subprocess.TimeoutExpired 对应异常，确认 pthread cond wait 计数、恢复动作与恢复时间符合本页故障树（R06-SW-01-275）。
+4. 以 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 条件触发测试，保存 /dev/ttyUSB0 波形或日志与 concurrent.futures.ThreadPoolExecutor.submit 输出，按记录 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB。
+5. 注入 subprocess.TimeoutExpired 对应异常，确认 pthread cond wait 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-01-275，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R06-SW-01-275 | 《数组与字符串：连续内存的代价与红利》 | WCET 与抖动预算 | tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B（Python 3.11）
+#  | 《数组与字符串：连续内存的代价与红利》 | WCET 与抖动预算 | tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B（Python 3.11）
 # 平台：Python 3.11 主机 RTOS 仿真/采集/自动化；工具链：Python 3.11 + threading/asyncio + pytest + pyserial
 import threading
 import time
@@ -789,51 +772,51 @@ def main():
     t = threading.Thread(target=lambda: (time.sleep(tick_ms / 1000.0), ev.set()), daemon=True)
     t.start()
     ev.wait(timeout=100 / 1000.0)
-    print("R06-SW-01-275", "pin", "/dev/ttyUSB0", "prio", prio, "q_bytes", q_bytes, "irq", "pthread cond wait")
+    print("", "pin", "/dev/ttyUSB0", "prio", prio, "q_bytes", q_bytes, "irq", "pthread cond wait")
 
 if __name__ == "__main__":
     main()
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-01-275，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-01-275 台架/跟踪检查：《数组与字符串：连续内存的代价与红利》 / WCET 与抖动预算
+#  台架/跟踪检查：《数组与字符串：连续内存的代价与红利》 / WCET 与抖动预算
 # 期望：tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B；sys.setswitchinterval 读回与写入一致，/dev/ttyUSB0 波形/电平正常
 # 若失败：先查 os.sched_param 状态位、subprocess.TimeoutExpired 与 RuntimeError: cannot start new thread，再记录 RTOS 内核 Python 3.11 主机 RTOS 仿真/采集/自动化，tick 250 Hz（4 ms）、最大优先级 32、当前任务优先级 29、栈 192 words（768 B）、堆余 12 KB
-echo "case=R06-SW-01-275 batch=SW-01 topic=rtos-kernel pin=/dev/ttyUSB0 irq=pthread cond wait tool=Python 3.11 + threading/asyncio + pytest + pyserial"
+echo "case= batch=SW-01 topic=rtos-kernel pin=/dev/ttyUSB0 irq=pthread cond wait tool=Python 3.11 + threading/asyncio + pytest + pyserial"
 ```
 
 
-> 复盘 R06-SW-01-275：《数组与字符串：连续内存的代价与红利》 在 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 下偶发失败，错误 subprocess.TimeoutExpired；日志对齐定位到 os.sched_param 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《数组与字符串：连续内存的代价与红利》 在 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 下偶发失败，错误 subprocess.TimeoutExpired；日志对齐定位到 os.sched_param 状态位未清，清理后重试 1 s 恢复。
 
 ## 知识点 4：《数组与字符串：连续内存的代价与红利》原理与WCET 与抖动预算机制
 
-理解 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 可先画时序（R06-SW-01-275）：threading.Thread.start 触发→/dev/ttyUSB0 变化→pthread cond wait 置位→concurrent.futures.ThreadPoolExecutor.submit 处理并回读 sys.setswitchinterval。threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程；因此在 R06-SW-01-275 中检查 《数组与字符串：连续内存的代价与红利》 时，/dev/ttyUSB0 的外部条件与 sys.setswitchinterval 状态必须一起核对。
+理解 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算可先画时序：threading.Thread.start 触发→/dev/ttyUSB0 变化→pthread cond wait 置位→concurrent.futures.ThreadPoolExecutor.submit 处理并回读 sys.setswitchinterval。threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程；因此在中检查 《数组与字符串：连续内存的代价与红利》 时，/dev/ttyUSB0 的外部条件与 sys.setswitchinterval 状态必须一起核对。
 
-- 平台事实（R06-SW-01-275）：threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。
-- 对象与接口（R06-SW-01-275）：《数组与字符串：连续内存的代价与红利》 须同时核对 /dev/ttyUSB0、sys.setswitchinterval 与 os.sched_param 的读回条件。
-- 公式展开（R06-SW-01-275）：tick 周期=1/250 s=4000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB。
+- 平台事实：threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。
+- 对象与接口：《数组与字符串：连续内存的代价与红利》 须同时核对 /dev/ttyUSB0、sys.setswitchinterval 与 os.sched_param 的读回条件。
+- 公式展开：tick 周期=1/250 s=4000 µs；栈余=192−96=96 words（384 B，50.0%）；堆余 12 KB。
 
-- R06-SW-01-275 的公式口径按 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-01-275 的平台参数速查（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
+- 的平台参数速查（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-01-275） | Python 3.11 主机 RTOS 仿真/采集/自动化 · RTOS 内核与任务 |
+| 平台参数速查 | Python 3.11 主机 RTOS 仿真/采集/自动化 · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | threading.Thread、concurrent.futures.ThreadPoolExecutor、os.sched_param、sys.setswitchinterval |
 | 接口调用 | threading.Thread.start、concurrent.futures.ThreadPoolExecutor.submit、threading.Thread.join、os.sched_setscheduler |
 | 引脚/通道 | /dev/ttyUSB0、CPU3、GPIO17/TASK_TP |
 | 中断/事件 | GIL switch、pthread cond wait、select |
 | 错误/边界 | RuntimeError: cannot start new thread、threading.BrokenBarrierError、subprocess.TimeoutExpired |
-| 平台事实 | Python 3.11 GIL 默认切换间隔 sys.getswitchinterval()=0.005 s，CPU 密集并发需 multiprocessing 或 asyncio 子进程。；threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。 |
+| 平台事实 | Python 3.11 GIL 默认切换间隔 sys.getswitchinterval=0.005 s，CPU 密集并发需 multiprocessing 或 asyncio 子进程。；threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。|
 | 关键数值 | 5.0 V、150 MHz、tick 250 Hz（4000 µs）、优先级 29/32、栈 192 words（768 B）、堆 12 KB、tick 周期 4 ms、周期 20 ms、WCET 420 µs、抖动 3.5 µs、ISR 1.2 µs、切换 8.4 µs、互斥 10.0 ms、临界区 8.0 µs、队列 8×8 B、负载 36 %、看门狗 100 ms、休眠 5.0 µA、唤醒 12 µs、续航天数 1833 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 32 KB、主频 150 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±10 ppm、容差 ±1% |
 
-- R06-SW-01-275 的核对基线（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
+- 的核对基线（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-01-275） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 150 MHz 主频，tick 250 Hz（4000 µs），晶振 ±10 ppm |
 | 任务与优先级 | 3 任务，优先级 29/32，栈 192 words，水位 96 words |
@@ -844,28 +827,28 @@ echo "case=R06-SW-01-275 batch=SW-01 topic=rtos-kernel pin=/dev/ttyUSB0 irq=pthr
 
 ## 知识点 5：WCET 与抖动预算选型：《数组与字符串：连续内存的代价与红利》的替代与边界
 
-从 双核 角度看，R06-SW-01-275 认为 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 应保留裸机回退路径，便于定位 RTOS 配置问题。跨平台移植检查（R06-SW-01-275）：确认两端 SysTick/RTC 时基、看门狗类型与低功耗唤醒源一致后再切换业务。
+从双核角度看，认为 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算应保留裸机回退路径，便于定位 RTOS 配置问题。跨平台移植检查：确认两端 SysTick/RTC 时基、看门狗类型与低功耗唤醒源一致后再切换业务。
 
-- R06-SW-01-275 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-01-275） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Python 3.11 主机 RTOS 仿真/采集/自动化 + threading.Thread.start + /dev/ttyUSB0 | Python 3.11 + threading/asyncio + pytest + pyserial 验证 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | sys.setswitchinterval、pthread cond wait 与 concurrent.futures.ThreadPoolExecutor.submit 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-01-275 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 回归 threading.Thread.start 与 subprocess.TimeoutExpired。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 回归 threading.Thread.start 与 subprocess.TimeoutExpired。
 
-- 兼容提醒（R06-SW-01-275）：核对 /dev/ttyUSB0 复用、sys.setswitchinterval/os.sched_param 位域与 pthread cond wait 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/ttyUSB0 复用、sys.setswitchinterval/os.sched_param 位域与 pthread cond wait 语义，升级后按同一组用例重跑。
 
 ## 知识点 6：《数组与字符串：连续内存的代价与红利》的双核台架与判据
 
-在 R06-SW-01-275 的 双核 实测卡里，《数组与字符串：连续内存的代价与红利》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。测量 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 前，R06-SW-01-275 先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。
+在的双核实测卡里，《数组与字符串：连续内存的代价与红利》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。测量 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算前，先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。
 
-- R06-SW-01-275 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-SW-01-275） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 250 Hz / 4000 µs | tick 4 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 96 words，余量 384 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -873,41 +856,45 @@ echo "case=R06-SW-01-275 batch=SW-01 topic=rtos-kernel pin=/dev/ttyUSB0 irq=pthr
 | 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | subprocess.TimeoutExpired | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-SW-01-275 的数值口径为 calculated，在 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 条件下用 Python 3.11 + threading/asyncio + pytest + pyserial 复核；超差时按故障树核对 /dev/ttyUSB0 与 os.sched_param。
+- 的数值口径为 calculated，在 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 条件下用 Python 3.11 + threading/asyncio + pytest + pyserial 复核；超差时按故障树核对 /dev/ttyUSB0 与 os.sched_param。
 
 ## 知识点 7：《数组与字符串：连续内存的代价与红利》：故障定位与保护动作
 
-对 《数组与字符串：连续内存的代价与红利》 做边界注入，R06-SW-01-275 覆盖断线、满载、错配置、过温与 pthread cond wait 抢占，记录检测时间与恢复动作。若 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算 只在高负载失败，R06-SW-01-275 对比空载与满载下的 sys.setswitchinterval 读回、tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 与日志差异。
+对 《数组与字符串：连续内存的代价与红利》 做边界注入，覆盖断线、满载、错配置、过温与 pthread cond wait 抢占，记录检测时间与恢复动作。若 《数组与字符串：连续内存的代价与红利》 的 WCET 与抖动预算只在高负载失败，对比空载与满载下的 sys.setswitchinterval 读回、tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 与日志差异。
 
-- R06-SW-01-275 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-01-275） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | /dev/ttyUSB0 复用、时钟未起、sys.setswitchinterval 未使能 | 读回 sys.setswitchinterval 与 os.sched_param，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | subprocess.TimeoutExpired | 优先级/栈/超时配置或远端错误 | 查 pthread cond wait 计数、/dev/ttyUSB0 波形与 threading.Thread.start 返回值 | 修正配置、栈大小或超时 |
 | RuntimeError: cannot start new thread | 负载过高/互斥竞争/时序抖动 | 记录 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 250 Hz、优先级 29/32、栈水位 96 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-01-275 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 与 subprocess.TimeoutExpired / RuntimeError: cannot start new thread，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 29/32、栈 192×4 B 与 subprocess.TimeoutExpired / RuntimeError: cannot start new thread，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-01-275）：5.0 V ±10%、25°C 至高温、负载 36% 与脉冲过载、异常 subprocess.TimeoutExpired 与 RuntimeError: cannot start new thread；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、负载 36% 与脉冲过载、异常 subprocess.TimeoutExpired 与 RuntimeError: cannot start new thread；修复前后写回复盘表。
 
-## 交叉链接（R06-SW-01-275）
+## 交叉链接
 
-> 以下链接把 R06-SW-01-275 中的 《数组与字符串：连续内存的代价与红利》 与 WCET 与抖动预算 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《数组与字符串：连续内存的代价与红利》 与 WCET 与抖动预算放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：RP2040 硬件 TIMER 与 ALARM：内核供电域与实时响应（多任务）](/docs/hardware/r06-hw-02-deepen/r06-deepen-hw-02-022)（硬件开发 · HW-02）
-- [深化：l0 起步级 RTOS 并发专题：同步通信实验（双核）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-163)（课程路线 · CR-01）
+- [RP2040 硬件 TIMER 与 ALARM：内核供电域与实时响应（多任务）](/docs/hardware/r06-hw-02-deepen/r06-deepen-hw-02-022)（硬件开发 · HW-02）
+- [l0 起步级 RTOS 并发专题：同步通信实验（双核）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-163)（课程路线 · CR-01）
 - [MSP430 TI-RTOS 与 LPM：RTOS 支持与移植路径（负载）](/docs/chips/r06-ch05-avr-51-msp-rtos/002-rtos-04-02-rtos-port-support)（芯片专栏 · CH-05）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：C++ std::filesystem 原子替换：写入放大与空间回收/GC（坏块）](/docs/software/r07-sw-01-deepen/r07-deepen-sw-01-037)
+- [C++ std::filesystem 原子替换：写入放大与空间回收/GC（坏块）](/docs/software/r07-sw-01-deepen/r07-deepen-sw-01-037)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：数组与字符串：连续内存的代价与红利：低功耗采集与唤醒策略（压测）](/docs/software/r08-sw-01-deepen/r08-deepen-sw-01-059)
+- [数组与字符串：连续内存的代价与红利：低功耗采集与唤醒策略（压测）](/docs/software/r08-sw-01-deepen/r08-deepen-sw-01-059)
+
+---
+
+**上一篇**：[01-complexity](./01-complexity.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[03-linked-list](./03-linked-list.mdx)

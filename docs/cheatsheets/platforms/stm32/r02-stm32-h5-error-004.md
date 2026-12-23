@@ -1,18 +1,16 @@
 ---
-title: "STM32H5 错误码速查表：定时器/PWM 无输出（Nucleo-H563ZI · R02-004）"
-description: "STM32H5 错误码速查表：定时器/PWM 无输出；适用 Nucleo-H563ZI 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32H5 错误码速查表：定时器/PWM 无输出（Nucleo-H563ZI）"
+description: "STM32H5 错误码速查表：定时器/PWM 无输出；适用 Nucleo-H563ZI 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-h5"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-h5"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / Nucleo-H563ZI / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 错误码速查表：定时器/PWM 无输出（Nucleo-H563ZI · R02-004）
+# STM32H5 错误码速查表：定时器/PWM 无输出（Nucleo-H563ZI）
 
-> **适用型号/版本**：STM32H5（代表：Nucleo-H563ZI）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32H5（代表：Nucleo-H563ZI）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **定时器/PWM 无输出｜错误域与排查总览**：STM32H5（Nucleo-H563ZI）在 STM32CubeH5 v1.4.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本表以 Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错 与 HardFault_Handler/SecureFault（TrustZone 安全违规） 为入口，结合本页版本手册定位。
+1. **定时器/PWM 无输出｜错误域与排查总览**：STM32H5（Nucleo-H563ZI）在 STM32CubeH5 v1.4.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本表以 Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错与 HardFault_Handler/SecureFault（TrustZone 安全违规） 为入口，结合本页版本手册定位。
 2. **定时器/PWM 无输出 / 典型错误与触发条件**：Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错；IWDG 复位（喂狗超时）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
 3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 HardFault_Handler/SecureFault（TrustZone 安全违规） 与 TIM1 PWM 无输出（BDTR.MOE=0） 的设置是否与目标系列匹配；GPIOA_BSRR、TIM3_CCMR1 与 TIMx_UP 标志位需回读；比对外设时钟/复位、引脚复用与启动设置。
 4. **定位命令与日志（定时器/PWM 无输出）**：arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler；arm-none-eabi-size build/firmware.elf；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：Stop 模式支持多种低功耗调压与 SRAM 保持，EXTI/RTC/LPTIM 唤醒；唤醒失败复核唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 STM32CubeMX -q project.ioc 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：切勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新复验 IWDG 复位（喂狗超时） 是否仍存在、arm-none-eabi-gcc --version 工具参数是否变化，并对比修改前后寄存器读值。
-12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 ST STM32H5 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeH5 v1.4.x HAL/LL Drivers Documentation；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新复验 IWDG 复位（喂狗超时） 是否仍存在、arm-none-eabi-gcc --version 工具参数是否变化，并对比修改前后寄存器读值。
+12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 ST STM32H5 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeH5 v1.4.x HAL/LL Drivers Documentation；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错 | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_BSRR 与日志；TIMx_UP | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_IRQHandler |
-| IWDG 复位（喂狗超时） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
-| HAL_GPIO_Init 参数/安全属性错误返回 HAL_ERROR | 定时器/PWM 无输出 相关现象/触发条件 | 查 EXTI 端口选择寄存器（RM0481 EXTI 章节） 与日志；EXTI0 | 比对引脚复用；参考 STM32CubeMX -q project.ioc |
-| HardFault_Handler/SecureFault（TrustZone 安全违规） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_MODER 与日志；EXTI1 | 清标志后重测；参考 arm-none-eabi-gcc --version |
-| EXTI 中断不进（端口选择未配或未开 NVIC） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_OTYPER 与日志；EXTI2 | 对照勘误表；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
+| Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错 | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_BSRR 与日志；TIMx_UP | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_IRQHandler |
+| IWDG 复位（喂狗超时） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
+| HAL_GPIO_Init 参数/安全属性错误返回 HAL_ERROR | 定时器/PWM 无输出相关现象/触发条件 | 查 EXTI 端口选择寄存器（RM0481 EXTI 章节） 与日志；EXTI0 | 比对引脚复用；参考 STM32CubeMX -q project.ioc |
+| HardFault_Handler/SecureFault（TrustZone 安全违规） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_MODER 与日志；EXTI1 | 清标志后重测；参考 arm-none-eabi-gcc --version |
+| EXTI 中断不进（端口选择未配或未开 NVIC） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_OTYPER 与日志；EXTI2 | 对照勘误表；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32H5 HAL · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · Nucleo-H563ZI · R02-004
+/* STM32Cube STM32H5 HAL · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · Nucleo-H563ZI · 
  * 主题: 定时器/PWM 无输出 | 焦点: HardFault_Handler/SecureFault（TrustZone 安全违规） */
 #include "stm32h5xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32H5（Nucleo-H563ZI）的「定时器/PWM 无输出」场景，先锁定焦点资源 HardFault_Handler/SecureFault（TrustZone 安全违规） 与 TIM1 PWM 无输出（BDTR.MOE=0），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32H5（Nucleo-H563ZI）的「定时器/PWM 无输出」场景，先锁定焦点资源 HardFault_Handler/SecureFault（TrustZone 安全违规） 与 TIM1 PWM 无输出（BDTR.MOE=0），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（Nucleo-H563ZI）：围绕「定时器/PWM 无输出」在 HardFault_Handler/SecureFault（TrustZone 安全违规） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并复核 `GPIOA_IDR/ODR` 的读回值。
-- 任务 B：以 TIM1 PWM 无输出（BDTR.MOE=0） 作交叉排查，对照 `TIM2_PSC` 与 `EXTI3` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 TIM1 PWM 无输出（BDTR.MOE=0） 作交叉排查，对照 `TIM2_PSC` 与 `EXTI3` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「RCC 外设时钟未使能，寄存器写入无效」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-H563ZI｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-H563ZI｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32H5 | Nucleo-H563ZI
+#  复核命令单 | STM32H5 | Nucleo-H563ZI
 # 主题: 定时器/PWM 无输出 | 焦点: HardFault_Handler/SecureFault（TrustZone 安全违规）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-h5-error-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-h5-error-001.md)
+
+---
+
+**上一篇**：[STM32H5 错误码速查表：中断不进与中断风暴（STM32H562RGT6](./r02-stm32-h5-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM3](./r02-stm32-h5-periph-001.md)

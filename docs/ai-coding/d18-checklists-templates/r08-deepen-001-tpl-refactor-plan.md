@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·清单与模板库：重构计划模板——失败复盘与验收证据"
-description: "深化·失败复盘：重构计划模板：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08深化", "r08", "tpl", "重构计划模板", "deepen"]
+title: "深化·清单与模板库：重构计划模板——失败复盘与验收证据"
+description: "深化·失败复盘：重构计划模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "重构计划模板"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d18-checklists-templates/r08-001-tpl-refactor-plan.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·清单与模板库：重构计划模板——失败复盘与验收证据
+# 深化·清单与模板库：重构计划模板——失败复盘与验收证据
 
-基线 qvgq26 记录 权限审计 结果：掩码 0x0E90；采样率 100 Hz / 阈值 45 %；队列 36 项。 跟踪 qvgq26 对 输入边界 设置阈值并记录 频率分频 165；漏报率 9 %、分辨率 x800；另电流 1672 mA，且频率 199 kHz | 行号 935 L；种子 91646。 比对 qvgq26 把 BSP 移植清单 映射为 输出格式，并核对 覆盖率 69 %；并地址 0x40035F80，偏移 0x00D2，漏报率 3 %；缓冲 73 byte / 电压 31.6 V；电流 817 mA。
+基线 qvgq26 记录权限审计结果：掩码 0x0E90；采样率 100 Hz / 阈值 45 %；队列 36 项。跟踪 qvgq26 对输入边界设置阈值并记录频率分频 165；漏报率 9 %、分辨率 x800；另电流 1672 mA，且频率 199 kHz | 行号 935 L；种子 91646。比对 qvgq26 把 BSP 移植清单映射为输出格式，并核对覆盖率 69 %；并地址 0x40035F80，偏移 0x00D2，漏报率 3 %；缓冲 73 byte / 电压 31.6 V；电流 817 mA。
 
 ## 适用范围与核验口径（qvgq26）
 
@@ -31,11 +29,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 qvgq26 对 资源释放路径 设置阈值并记录 温度 18 °C；另深度 12 级，同时分辨率 x640 / 线程 RGB565、端口 /dev/ttyACM0，同时校验 0xBB32，步长 964 byte。 固化 qvgq26 在证据归档审查中记录 频率分频 183；覆盖率 77 %，帧率 52 fps，掩码 0xE123 | 耗时 350 ms。 示例 qvgq26 对 配置默认值 设置阈值并记录 覆盖率 84 % / 误报率 15 %；并样本 821 份，掩码 0x7D92 / 深度 12 级 | 地址 0x200236C0。
+标注 qvgq26 对资源释放路径设置阈值并记录温度 18 °C；另深度 12 级，同时分辨率 x640 / 线程 RGB565、端口 /dev/ttyACM0，同时校验 0xBB32，步长 964 byte。固化 qvgq26 在证据归档审查中记录频率分频 183；覆盖率 77 %，帧率 52 fps，掩码 0xE123 | 耗时 350 ms。示例 qvgq26 对配置默认值设置阈值并记录覆盖率 84 % / 误报率 15 %；并样本 821 份，掩码 0x7D92 / 深度 12 级 | 地址 0x200236C0。
 
 ## 核心要点（8 条）（qvgq26）
 
-1. 【深化·失败复盘：重构计划模板】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D001）（PWM / 97 ms / 0x0A38 / E0187 / 核验日期：2026-12-17）（D18-D001）
+1. 【深化·失败复盘：重构计划模板】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D001）（PWM / 97 ms / 0x0A38 / E0187 / 核验日期：2026-12-17）（D18-D001）
 2. 【深化·失败复盘：重构计划模板】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-D001）（PWM / 104 ms / 0x00B3 / E0192 / 核验日期：2026-12-17）（D18-D001）
 3. 【深化·失败复盘：重构计划模板】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-D001）（USB / 111 ms / 0x0C7A / E0197 / 核验日期：2026-12-17）（D18-D001）
 4. 【深化·失败复盘：重构计划模板】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-D001）（SDIO / 118 ms / 0x0790 / E0202 / 核验日期：2026-12-17）（D18-D001）
@@ -43,7 +41,7 @@ sources:
 6. 【深化·失败复盘：重构计划模板】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-D001）（DMA / 132 ms / 0x0FDB / E0212 / 核验日期：2026-12-17）（D18-D001）
 7. 【深化·失败复盘：重构计划模板】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-D001）（CSI / 139 ms / 0x0E1D / E0217 / 核验日期：2026-12-17）（D18-D001）
 8. 【深化·失败复盘：重构计划模板】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-D001）（CAN / 146 ms / 0x0A4D / E0222 / 核验日期：2026-12-17）（D18-D001）
-9. 【深化·失败复盘：重构计划模板】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D001）（SPI / 153 ms / 0x0F53 / E0227 / 核验日期：2026-12-17）（D18-D001）
+9. 【深化·失败复盘：重构计划模板】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D001）（SPI / 153 ms / 0x0F53 / E0227 / 核验日期：2026-12-17）（D18-D001）
 10. 【深化·失败复盘：重构计划模板】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-D001）（CSI / 160 ms / 0x0C92 / E0232 / 核验日期：2026-12-17）（D18-D001）
 
 ## 实战命令与代码（qvgq26）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D001） |
 | `python3 scripts/check_checklist.py --file tpl-refactor-plan-failure.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D001） |
 
-按 D18-D001 qvgq26 口径，迁移手册 给出 样本 296 组，同时阈值 82 %；深度 10 级、用例 85 条；地址 0x6001204C，同时校验 0x7345。 复算 qvgq26 把「深化·失败复盘：重构计划模板」的张量量化拆为可复算项，其中 电压 1.9 V；另覆盖率 93 %、超时 1392 ms，队列 53 项 | 掩码 0x624A。 复核 D18-D001 的条目时，qvgq26 与 重构计划 交叉验证 重试 5 次，地址 0x40012954，同时帧率 10 fps，误差 18 ppm。
+按 D18-D001 qvgq26 口径，迁移手册给出样本 296 组，同时阈值 82 %；深度 10 级、用例 85 条；地址 0x6001204C，同时校验 0x7345。复算 qvgq26 把「深化·失败复盘：重构计划模板」的张量量化拆为可复算项，其中电压 1.9 V；另覆盖率 93 %、超时 1392 ms，队列 53 项 | 掩码 0x624A。复核 D18-D001 的条目时，qvgq26 与重构计划交叉验证重试 5 次，地址 0x40012954，同时帧率 10 fps，误差 18 ppm。
 
 ```markdown
 # 清单模板：深化·失败复盘：重构计划模板（D18-D001）
@@ -139,22 +137,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 71% / 298 KB / 48 kHz / 16 bit / R08-D18 / E01056 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 71% / 298 KB / 48 kHz / 16 bit / E01056 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qvgq26）
 
-记录 qvgq26 检查时采样 功率 861 mW、偏移 0x0D08，且依赖 30 个，误报率 13 %；端口 /dev/ttyUSB0；另芯片 RP2040 133 MHz，关联项 采样率。 围绕 证据归档 与 审计清单，跟踪 qvgq26 留档 电压 11.7 V、样本 273 份，深度 8 层；另偏移 0x05B7，校验 0x668B，电流 1172 mA。 按 D18-D001 qvgq26 口径，双轨报告 给出 电流 177 mA；另分辨率 x240；采样率 174 Hz / 功率 831 mW、深度 11 层、重试 2 轮 | 阈值 81 %。
+记录 qvgq26 检查时采样功率 861 mW、偏移 0x0D08，且依赖 30 个，误报率 13 %；端口 /dev/ttyUSB0；另芯片 RP2040 133 MHz，关联项采样率。围绕证据归档与审计清单，跟踪 qvgq26 留档电压 11.7 V、样本 273 份，深度 8 层；另偏移 0x05B7，校验 0x668B，电流 1172 mA。按 D18-D001 qvgq26 口径，双轨报告给出电流 177 mA；另分辨率 x240；采样率 174 Hz / 功率 831 mW、深度 11 层、重试 2 轮 | 阈值 81 %。
 
-基线 qvgq26 锁定 超时 944 ms，且误报率 10 %；总线 I2S；另电压 8.1 V、频率 180 Hz 并回写 回滚步骤。 证据 qvgq26 说明：涉及「深化·失败复盘：重构计划模板」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-D001）。 核对 D18-D001 qvgq26 的 输出格式 结论：芯片 ESP32-S3 240 MHz | 总线 SPI，且线程 YUYV | 队列 53 条 / 并发 2 任务 | 帧率 6 fps。
+基线 qvgq26 锁定超时 944 ms，且误报率 10 %；总线 I2S；另电压 8.1 V、频率 180 Hz 并回写回滚步骤。证据 qvgq26 说明：涉及「深化·失败复盘：重构计划模板」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-D001）。核对 D18-D001 qvgq26 的输出格式结论：芯片 ESP32-S3 240 MHz | 总线 SPI，且线程 YUYV | 队列 53 条 / 并发 2 任务 | 帧率 6 fps。
 
-溯源 qvgq26 把「深化·失败复盘：重构计划模板」的性能基线拆为可复算项，其中 样本 317 组，端口 spidev0.0，同时频率 221 kHz；地址 0x50025A08，且超时 249 ms；并耗时 494 ms；另误报率 3 %。 留档 qvgq26 把 迁移手册 映射为 显示时序，并核对 漏报率 7 %；另频率分频 23；种子 19058、线程 MJPEG，帧率 117 fps；另电流 2320 mA。
+溯源 qvgq26 把「深化·失败复盘：重构计划模板」的性能基线拆为可复算项，其中样本 317 组，端口 spidev0.0，同时频率 221 kHz；地址 0x50025A08，且超时 249 ms；并耗时 494 ms；另误报率 3 %。留档 qvgq26 把迁移手册映射为显示时序，并核对漏报率 7 %；另频率分频 23；种子 19058、线程 MJPEG，帧率 117 fps；另电流 2320 mA。
 
 - 主题「深化·失败复盘：重构计划模板」属于清单与模板库模块，记录号 D18-D001，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 45 条（D18-D001 / 样本 107 / 阈值 94% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「失败复盘」角度复查基础主题「重构计划模板」与证据链，样本 136 条（D18-D001 / 样本 124 / 阈值 57% / 核验日期：2026-12-17）。
@@ -164,8 +162,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（qvgq26）
 
-- R08 基础页：[r08-001-tpl-refactor-plan.md](r08-001-tpl-refactor-plan.md)
-- 同模块 R08 关联页（D18-N001）：[r08-001-tpl-refactor-plan.md](r08-001-tpl-refactor-plan.md)
+- 基础页：[r08-001-tpl-refactor-plan.md](r08-001-tpl-refactor-plan.md)
+- 同模块关联页（D18-N001）：[r08-001-tpl-refactor-plan.md](r08-001-tpl-refactor-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qvgq26）
@@ -175,3 +173,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：AI 迁移审计清单](./r08-012-tpl-ai-migration-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：重构 PR 描述模板——版本差异与验收证据](./r08-deepen-002-tpl-refactor-pr.md)

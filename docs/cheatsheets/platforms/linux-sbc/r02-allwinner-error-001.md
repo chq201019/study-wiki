@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 错误码速查表：段错误/崩溃与栈溢出（Allwinner H3（Orange Pi PC/Zero） · R02-001）"
-description: "全志 H3/H6/A64/D1 错误码速查表：段错误/崩溃与栈溢出；适用 Allwinner H3（Orange Pi PC/Zero） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 错误码速查表：段错误/崩溃与栈溢出（Allwinner H3（Orange Pi PC/Zero））"
+description: "全志 H3/H6/A64/D1 错误码速查表：段错误/崩溃与栈溢出；适用 Allwinner H3（Orange Pi PC/Zero） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/allwinner"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner H3（Orange Pi PC/Zero） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 错误码速查表：段错误/崩溃与栈溢出（Allwinner H3（Orange Pi PC/Zero） · R02-001）
+# 全志 H3/H6/A64/D1 错误码速查表：段错误/崩溃与栈溢出（Allwinner H3（Orange Pi PC/Zero））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H3（Orange Pi PC/Zero））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H3（Orange Pi PC/Zero））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 段错误/崩溃与栈溢出**：注意 SD/eMMC 落盘；唤醒失败复核唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单（段错误/崩溃与栈溢出）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 gpioinfo 的构建产物与日志用于比对。
 10. **段错误/崩溃与栈溢出｜与其他错误区分**：切勿把「段错误/崩溃与栈溢出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **段错误/崩溃与栈溢出 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； SDK/芯片升级后重新测试 PWM 无输出（DT pwm 节点未启用或 pinmux 未设 pwmX） 是否仍存在、gpioget -c gpiochip0 6 工具参数是否变化，并对比修改前后寄存器读值。
-12. **来源与核验边界 · 段错误/崩溃与栈溢出**：核验日期 2026-12-16；依据 xfel / sunxi-fel 工具与 Linux 6.6 文档 与 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **段错误/崩溃与栈溢出 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；SDK/芯片升级后重新测试 PWM 无输出（DT pwm 节点未启用或 pinmux 未设 pwmX） 是否仍存在、gpioget -c gpiochip0 6 工具参数是否变化，并对比修改前后寄存器读值。
+12. **来源与核验边界 · 段错误/崩溃与栈溢出**：核验日期 2026-12-16；依据 xfel / sunxi-fel 工具与 Linux 6.6 文档与 Allwinner H3/H6/A64/D1 Datasheet（GPIO/PWM/CCU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| pinctrl 设定冲突导致引脚无输出（DT 中同一引脚功能重复） | 段错误/崩溃与栈溢出 相关现象/触发条件 | 查 pinctrl-sunxi 设备树（allwinner,pins / function / bias） 与日志；AXP PMIC 中断（H3/H6/A64 板） | 先复核时钟/复位；参考 xfel version（D1 HID/FEL 工具） |
-| PWM 无输出（DT pwm 节点未启用或 pinmux 未设 pwmX） | 段错误/崩溃与栈溢出 相关现象/触发条件 | 查 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与日志；gpio-keys 中断（DT） | 回读状态寄存器；参考 gpiodetect |
-| D1 采用 H3/H6 的设备树/引脚功能错误（SoC 差异） | 段错误/崩溃与栈溢出 相关现象/触发条件 | 查 PIO 寄存器：Pn_CFG0–3（pinmux，4 bit/引脚） 与日志；libgpiod gpiomon 边沿事件 | 查验引脚复用；参考 gpioinfo |
-| pwmchip export EINVAL（通道未在 DT 定义或 period/duty 顺序错） | 段错误/崩溃与栈溢出 相关现象/触发条件 | 查 Pn_DAT（数据） 与日志；PIO 端口中断（PA/PC/PD/PE/PF/PG/PL） | 清标志后重测；参考 gpioget -c gpiochip0 6 |
-| dtc 编译 overlays 报错（phandle/属性名错误） | 段错误/崩溃与栈溢出 相关现象/触发条件 | 查 Pn_DRV0–1（驱动强度） 与日志；pwm-sunxi 中断 | 对照勘误表；参考 gpioset -c gpiochip0 6=1 |
+| pinctrl 设定冲突导致引脚无输出（DT 中同一引脚功能重复） | 段错误/崩溃与栈溢出相关现象/触发条件 | 查 pinctrl-sunxi 设备树（allwinner,pins / function / bias） 与日志；AXP PMIC 中断（H3/H6/A64 板） | 先复核时钟/复位；参考 xfel version（D1 HID/FEL 工具） |
+| PWM 无输出（DT pwm 节点未启用或 pinmux 未设 pwmX） | 段错误/崩溃与栈溢出相关现象/触发条件 | 查 PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC） 与日志；gpio-keys 中断（DT） | 回读状态寄存器；参考 gpiodetect |
+| D1 采用 H3/H6 的设备树/引脚功能错误（SoC 差异） | 段错误/崩溃与栈溢出相关现象/触发条件 | 查 PIO 寄存器：Pn_CFG0–3（pinmux，4 bit/引脚） 与日志；libgpiod gpiomon 边沿事件 | 查验引脚复用；参考 gpioinfo |
+| pwmchip export EINVAL（通道未在 DT 定义或 period/duty 顺序错） | 段错误/崩溃与栈溢出相关现象/触发条件 | 查 Pn_DAT（数据） 与日志；PIO 端口中断（PA/PC/PD/PE/PF/PG/PL） | 清标志后重测；参考 gpioget -c gpiochip0 6 |
+| dtc 编译 overlays 报错（phandle/属性名错误） | 段错误/崩溃与栈溢出相关现象/触发条件 | 查 Pn_DRV0–1（驱动强度） 与日志；pwm-sunxi 中断 | 对照勘误表；参考 gpioset -c gpiochip0 6=1 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · Allwinner H3（Orange Pi PC/Zero） · R02-001 | 主题: 段错误/崩溃与栈溢出
+# 全志 H3/H6/A64/D1 · Allwinner H3（Orange Pi PC/Zero） ·  | 主题: 段错误/崩溃与栈溢出
 # 焦点: D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异） | 工具版本: libgpiod 2.x / Linux 6.6+
 xfel version（D1 HID/FEL 工具）
 gpiodetect
@@ -74,7 +72,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-处理 全志 H3/H6/A64/D1（Allwinner H3（Orange Pi PC/Zero））的「段错误/崩溃与栈溢出」时，把 D1 运用 H3/H6 的设备树/引脚功能错误（SoC 差异） 作为入口、dtc 编译 overlays 报错（phandle/属性名错误） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理全志 H3/H6/A64/D1（Allwinner H3（Orange Pi PC/Zero））的「段错误/崩溃与栈溢出」时，把 D1 运用 H3/H6 的设备树/引脚功能错误（SoC 差异） 作为入口、dtc 编译 overlays 报错（phandle/属性名错误） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「段错误/崩溃与栈溢出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（Allwinner H3（Orange Pi PC/Zero））：围绕「段错误/崩溃与栈溢出」在 D1 运用 H3/H6 的设备树/引脚功能错误（SoC 差异） 上搭建最小测试，记录 `echo 0 > /sys/class/pwm/pwmchip0/export` 的输出，并查验 `pinctrl-sunxi 设备树（allwinner,pins / function / bias）` 的读回值。
-- 任务 B：以 dtc 编译 overlays 报错（phandle/属性名错误） 作交叉查验，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `TWI/SPI/UART 中断` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 dtc 编译 overlays 报错（phandle/属性名错误） 作交叉查验，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `TWI/SPI/UART 中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「watchdog 重启（未喂狗或默认启用）」边界场景，按本篇定位步骤排查并用 `dmesg / grep -i sunxi` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner H3（Orange Pi PC/Zero）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 Allwinner H3（Orange Pi PC/Zero）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H3（Orange Pi PC/Zero）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H3（Orange Pi PC/Zero）
 # 主题: 段错误/崩溃与栈溢出 | 焦点: D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异）
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
 gpioset -c gpiochip0 6=1
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-allwinner-error-002.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-error-002.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 API 对照速查表：轮询 vs 中断 vs DMA 选择（All](./r02-allwinner-api-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用（Allwinner](./r02-allwinner-error-002.md)

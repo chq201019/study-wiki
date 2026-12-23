@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：diff 阅读顺序与审查清单——R06 失败案例、复现验证与清单"
-description: "diff 阅读顺序与审查清单：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "diff", "deepen"]
+title: "深化：AI 辅助代码审查：diff 阅读顺序与审查清单—— 失败案例、复现验证与清单"
+description: "diff 阅读顺序与审查清单：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "diff"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-001-diff-checklist.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：diff 阅读顺序与审查清单——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：diff 阅读顺序与审查清单—— 失败案例、复现验证与清单
 
-样例 anij16：掩码 0x8551；功率 612 mW；电压 3.2 V；阈值 85 %。 样例 anij16：电流 731 mA；偏移 0xAE8C；样本 62 组；阈值 55 %；接口 ADC；主题 diff 阅读顺序与审查清单。 核对 anij16：温度 15 °C，接口 GPIO，样本 112 组，电压 2.5 V，功率 868 mW。
+样例 anij16：掩码 0x8551；功率 612 mW；电压 3.2 V；阈值 85 %。样例 anij16：电流 731 mA；偏移 0xAE8C；样本 62 组；阈值 55 %；接口 ADC；主题 diff 阅读顺序与审查清单。核对 anij16：温度 15 °C，接口 GPIO，样本 112 组，电压 2.5 V，功率 868 mW。
 
 ## 适用范围与核验口径（udixie）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 anij16：接口 ADC，功率 157 mW，电压 1.8 V，掩码 0xEBE0，校验 0x8E71。 归档 anij16：功率 225 mW，偏移 0xAE8C，阈值 89 %，频率 548 kHz。 复核 anij16：步长 57 KB；偏移 0xAE8C；超时 322 ms；阈值 77 %；接口 PWM。
+对照 anij16：接口 ADC，功率 157 mW，电压 1.8 V，掩码 0xEBE0，校验 0x8E71。归档 anij16：功率 225 mW，偏移 0xAE8C，阈值 89 %，频率 548 kHz。复核 anij16：步长 57 KB；偏移 0xAE8C；超时 322 ms；阈值 77 %；接口 PWM。
 
 ## 核心要点（8 条）（udixie）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-001） |
 | `git diff --unified=0 -- src/ \| head -109` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-001） |
 
-记录 anij16：偏移 0xE15A；接口 I2C；步长 13 KB；阈值 64 %；频率 536 kHz。 验收 anij16：电流 364 mA；频率 443 kHz；步长 18 KB；功率 524 mW；总线 SPI；时钟 34 MHz。 对照 anij16：温度 54 °C、功率 64 mW、总线 GPIO、偏移 0x167C。
+记录 anij16：偏移 0xE15A；接口 I2C；步长 13 KB；阈值 64 %；频率 536 kHz。验收 anij16：电流 364 mA；频率 443 kHz；步长 18 KB；功率 524 mW；总线 SPI；时钟 34 MHz。对照 anij16：温度 54 °C、功率 64 mW、总线 GPIO、偏移 0x167C。
 
 ```python
 # 主题：diff 阅读顺序与审查清单（D07-deepen-001）
@@ -141,27 +139,31 @@ def test_review_diff_checklist(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050BF / 56 MHz / 201 ms / 3.2 V / 79% / 255 KB / R06-D07 / E0679 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050BF / 56 MHz / 201 ms / 3.2 V / 79% / 255 KB / E0679 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（udixie）
 
-记录 anij16：校验 0xC379，重试 8 轮，超时 305 ms，温度 38 °C，掩码 0x38FE，步长 61 B。 样例 anij16：接口 UART；温度 90 °C；阈值 56 %；校验 0x11E8；功率 396 mW。 配置 anij16：校验 0xC379，电压 1.9 V，接口 PWM，温度 20 °C，步长 40 KB，偏移 0xA84C；命令 git diff --unified=0。
+记录 anij16：校验 0xC379，重试 8 轮，超时 305 ms，温度 38 °C，掩码 0x38FE，步长 61 B。样例 anij16：接口 UART；温度 90 °C；阈值 56 %；校验 0x11E8；功率 396 mW。配置 anij16：校验 0xC379，电压 1.9 V，接口 PWM，温度 20 °C，步长 40 KB，偏移 0xA84C；命令 git diff --unified=0。
 
-基线 anij16：功率 772 mW、总线 ADC、重试 7 轮、电流 821 mA、频率 233 kHz、时钟 111 MHz。 复核 anij16：样本 120 份，时钟 26 MHz，电压 2.7 V，功率 870 mW。 对照 anij16：接口 GPIO、阈值 66 %、功率 789 mW、重试 6 轮、时钟 116 MHz、掩码 0x8601。
+基线 anij16：功率 772 mW、总线 ADC、重试 7 轮、电流 821 mA、频率 233 kHz、时钟 111 MHz。复核 anij16：样本 120 份，时钟 26 MHz，电压 2.7 V，功率 870 mW。对照 anij16：接口 GPIO、阈值 66 %、功率 789 mW、重试 6 轮、时钟 116 MHz、掩码 0x8601。
 
-复核 anij16：重试 2 次；偏移 0xAE8C；校验 0x49F5；超时 225 ms；功率 658 mW。 复核 anij16：校验 0xC379，样本 82 条，掩码 0x4EEC，功率 69 mW，频率 479 kHz。 口径 anij16：时钟 234 MHz，重试 3 次，掩码 0x4EEC，阈值 77 %，电流 738 mA。 核对 anij16：电压 3.5 V；样本 92 份；总线 I2C；频率 284 kHz；校验 0x8E71。 配置 anij16：超时 222 ms，接口 UART，重试 6 次，频率 610 kHz。
+复核 anij16：重试 2 次；偏移 0xAE8C；校验 0x49F5；超时 225 ms；功率 658 mW。复核 anij16：校验 0xC379，样本 82 条，掩码 0x4EEC，功率 69 mW，频率 479 kHz。口径 anij16：时钟 234 MHz，重试 3 次，掩码 0x4EEC，阈值 77 %，电流 738 mA。核对 anij16：电压 3.5 V；样本 92 份；总线 I2C；频率 284 kHz；校验 0x8E71。配置 anij16：超时 222 ms，接口 UART，重试 6 次，频率 610 kHz。
 
 ## 关联阅读（udixie）
 
-- R06 基础页：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
-- 同模块 R06 关联页（D07-new-024）：[r06-024-off-by-one.md](r06-024-off-by-one.md)
+- 基础页：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
+- 同模块关联页（D07-new-024）：[r06-024-off-by-one.md](r06-024-off-by-one.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（udixie）
 
-样例 anij16：偏移 0xE15A，总线 DMA，校验 0x49F5，温度 77 °C，频率 40 kHz。 记录 anij16：步长 4 KB，偏移 0xAE8C，阈值 86 %，电流 346 mA。 口径 anij16：总线 ADC，电流 58 mA，电压 3.2 V，校验 0x11E8。 示例 anij16：掩码 0x8551；偏移 0xAE8C；样本 20 条；超时 89 ms；电压 2.2 V；阈值 93 %。 提醒 anij16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「diff 阅读顺序与审查清单」记录不符以官方最新页面为准。 核对 anij16：记录 D07-deepen-001 的主题为「diff 阅读顺序与审查清单」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 anij16：偏移 0xE15A，总线 DMA，校验 0x49F5，温度 77 °C，频率 40 kHz。记录 anij16：步长 4 KB，偏移 0xAE8C，阈值 86 %，电流 346 mA。口径 anij16：总线 ADC，电流 58 mA，电压 3.2 V，校验 0x11E8。示例 anij16：掩码 0x8551；偏移 0xAE8C；样本 20 条；超时 89 ms；电压 2.2 V；阈值 93 %。提醒 anij16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「diff 阅读顺序与审查清单」记录不符以官方最新页面为准。核对 anij16：记录 D07-deepen-001 的主题为「diff 阅读顺序与审查清单」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：AI 初审与人类裁决](./r06-025-review-human-arbitration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：语义错误—— 失败案例、复现验证与清单](./r06-deepen-002-semantic-error.md)

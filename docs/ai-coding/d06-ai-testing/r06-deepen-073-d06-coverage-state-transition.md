@@ -1,12 +1,10 @@
 ---
-title: "深化：Flaky 测试治理·状态迁移 的 AI 生成测试审查与失败修复——端口写死"
-description: "Flaky 测试治理·状态迁移 的测试审查与失败修复（端口写死）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+title: "深化：Flaky 测试治理·状态迁移的 AI 生成测试审查与失败修复——端口写死"
+description: "Flaky 测试治理·状态迁移的测试审查与失败修复（端口写死）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-073-d06-coverage-state-transition.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest -q -p randomly --randomly-seed=1234"
@@ -20,9 +18,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·状态迁移 的 AI 生成测试审查与失败修复——端口写死
+# Flaky 测试治理·状态迁移的 AI 生成测试审查与失败修复——端口写死
 
-配置 dpez96：总线 PWM；掩码 0x68B3；偏移 0x0564；电压 3.6 V；温度 68 °C。 对照 dpez96：频率 528 kHz、偏移 0x6C4B、校验 0x559C、掩码 0xB8F0、温度 56 °C、超时 398 ms；主题 Flaky 测试治理·状态迁移 的测试审查与失败修复端口写死。 归档 dpez96：超时 275 ms；电流 343 mA；阈值 57 %；时钟 91 MHz；温度 65 °C。
+配置 dpez96：总线 PWM；掩码 0x68B3；偏移 0x0564；电压 3.6 V；温度 68 °C。对照 dpez96：频率 528 kHz、偏移 0x6C4B、校验 0x559C、掩码 0xB8F0、温度 56 °C、超时 398 ms；主题 Flaky 测试治理·状态迁移的测试审查与失败修复端口写死。归档 dpez96：超时 275 ms；电流 343 mA；阈值 57 %；时钟 91 MHz；温度 65 °C。
 
 ## 适用范围与核验口径（vmfgut）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 dpez96：步长 42 B；温度 91 °C；重试 7 轮；总线 ADC；偏移 0x184A；电流 397 mA。 配置 dpez96：样本 54 份、步长 52 B、总线 ADC、温度 59 °C、重试 4 轮、阈值 87 %。 核对 dpez96：总线 I2C；接口 PWM；样本 25 条；功率 889 mW；阈值 64 %；电压 2.1 V。
+样例 dpez96：步长 42 B；温度 91 °C；重试 7 轮；总线 ADC；偏移 0x184A；电流 397 mA。配置 dpez96：样本 54 份、步长 52 B、总线 ADC、温度 59 °C、重试 4 轮、阈值 87 %。核对 dpez96：总线 I2C；接口 PWM；样本 25 条；功率 889 mW；阈值 64 %；电压 2.1 V。
 
 ## 核心要点（8 条）（vmfgut）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-073） |
 | `pytest -q -k state_transition --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-073） |
 
-样例 dpez96：功率 522 mW；重试 3 轮；时钟 105 MHz；样本 94 条；电流 824 mA；频率 337 kHz。 样例 dpez96：偏移 0x1FA9，掩码 0x68B3，功率 602 mW，时钟 35 MHz。 验收 dpez96：电流 324 mA，偏移 0x6C4B，重试 8 轮，电压 1.9 V，频率 41 kHz，时钟 102 MHz。
+样例 dpez96：功率 522 mW；重试 3 轮；时钟 105 MHz；样本 94 条；电流 824 mA；频率 337 kHz。样例 dpez96：偏移 0x1FA9，掩码 0x68B3，功率 602 mW，时钟 35 MHz。验收 dpez96：电流 324 mA，偏移 0x6C4B，重试 8 轮，电压 1.9 V，频率 41 kHz，时钟 102 MHz。
 
 ```python
 # AI 生成测试审查与修复（状态迁移，问题：端口写死）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-073"
 
 ## 可核验事实清单（10 条）（vmfgut）
 
-- **事实 1：** 记录 D06-deepen-073：状态迁移 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q -p randomly --randomly-seed=1234`（0x0A33 / 191 ms / 2.7 V / PWM / E0109 / 核验日期：2026-12-17）（D06-deepen-073）
+- **事实 1：** 记录 D06-deepen-073：状态迁移使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q -p randomly --randomly-seed=1234`（0x0A33 / 191 ms / 2.7 V / PWM / E0109 / 核验日期：2026-12-17）（D06-deepen-073）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「状态迁移」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0359 / 204 ms / 2.8 V / I2C / E0112 / 核验日期：2026-12-17）（D06-deepen-073）
 - **事实 3：** 失败模式：AI 生成测试出现「端口写死」：重试后偶尔通过就算修复，没有定位根因（0x0D8D / 217 ms / 2.9 V / UART / E0115 / 核验日期：2026-12-17）（D06-deepen-073）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0C05 / 230 ms / 3.0 V / ADC / E0118 / 核验日期：2026-12-17）（D06-deepen-073）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-073"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0BD / 120 MHz / 199 ms / 3.2 V / 93% / 253 KB / R06-D06 / E0308 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0BD / 120 MHz / 199 ms / 3.2 V / 93% / 253 KB / E0308 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vmfgut）
 
-验收 dpez96：总线 I2C，掩码 0x68B3，接口 PWM，频率 370 kHz，阈值 93 %。 跟踪 dpez96：电压 3.5 V；总线 DMA；时钟 13 MHz；校验 0xC558；超时 169 ms；温度 63 °C。 验收 dpez96：重试 6 轮、样本 57 条、电流 715 mA、时钟 188 MHz、校验 0xE3EE、偏移 0x543A；命令 pytest -q -p randomly --randomly-seed=1234。
+验收 dpez96：总线 I2C，掩码 0x68B3，接口 PWM，频率 370 kHz，阈值 93 %。跟踪 dpez96：电压 3.5 V；总线 DMA；时钟 13 MHz；校验 0xC558；超时 169 ms；温度 63 °C。验收 dpez96：重试 6 轮、样本 57 条、电流 715 mA、时钟 188 MHz、校验 0xE3EE、偏移 0x543A；命令 pytest -q -p randomly --randomly-seed=1234。
 
-归档 dpez96：总线 I2C，接口 I2C，阈值 83 %，电流 889 mA，时钟 132 MHz，样本 57 条。 口径 dpez96：时钟 110 MHz，超时 599 ms，温度 16 °C，电压 2.8 V，总线 PWM，接口 I2C。 验收 dpez96：温度 64 °C、接口 PWM、校验 0x559C、偏移 0x58D9。
+归档 dpez96：总线 I2C，接口 I2C，阈值 83 %，电流 889 mA，时钟 132 MHz，样本 57 条。口径 dpez96：时钟 110 MHz，超时 599 ms，温度 16 °C，电压 2.8 V，总线 PWM，接口 I2C。验收 dpez96：温度 64 °C、接口 PWM、校验 0x559C、偏移 0x58D9。
 
-记录 dpez96：重试 8 轮，偏移 0x6C4B，电流 126 mA，电压 3.0 V。 示例 dpez96：总线 SPI；电流 644 mA；超时 209 ms；阈值 92 %；电压 2.9 V；步长 21 B。 复核 dpez96：电压 3.2 V，偏移 0x6C4B，步长 32 B，总线 GPIO。 跟踪 dpez96：校验 0x2CE3，电压 2.7 V，步长 41 B，温度 74 °C。 验收 dpez96：步长 5 B，总线 ADC，掩码 0x6020，电流 396 mA，样本 110 份，阈值 71 %。
+记录 dpez96：重试 8 轮，偏移 0x6C4B，电流 126 mA，电压 3.0 V。示例 dpez96：总线 SPI；电流 644 mA；超时 209 ms；阈值 92 %；电压 2.9 V；步长 21 B。复核 dpez96：电压 3.2 V，偏移 0x6C4B，步长 32 B，总线 GPIO。跟踪 dpez96：校验 0x2CE3，电压 2.7 V，步长 41 B，温度 74 °C。验收 dpez96：步长 5 B，总线 ADC，掩码 0x6020，电流 396 mA，样本 110 份，阈值 71 %。
 
 ## 关联阅读（vmfgut）
 
-- R06 基础页：[r06-073-d06-coverage-state-transition.md](r06-073-d06-coverage-state-transition.md)
-- 同模块 R06 关联页（D06-new-020）：[r06-020-d06-integration-e2e-watchdog-reset.md](r06-020-d06-integration-e2e-watchdog-reset.md)
+- 基础页：[r06-073-d06-coverage-state-transition.md](r06-073-d06-coverage-state-transition.md)
+- 同模块关联页（D06-new-020）：[r06-020-d06-integration-e2e-watchdog-reset.md](r06-020-d06-integration-e2e-watchdog-reset.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vmfgut）
 
-跟踪 dpez96：频率 299 kHz、接口 ADC、步长 28 KB、功率 253 mW。 基线 dpez96：总线 CAN；时钟 122 MHz；校验 0x559C；电流 431 mA；超时 266 ms；样本 52 份。 基线 dpez96：掩码 0xEC7D，时钟 237 MHz，功率 862 mW，重试 2 次，偏移 0x184A，总线 UART。 验收 dpez96：校验 0x2CE3；电压 3.4 V；超时 321 ms；接口 DMA。 提醒 dpez96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·状态迁移 的测试审查与失败修复端口写死」记录不符以官方最新页面为准。 核对 dpez96：记录 D06-deepen-073 的主题为「Flaky 测试治理·状态迁移 的测试审查与失败修复端口写死」，命令 pytest -q -p randomly --randomly-seed=1234 的退出码与原始输出需一并归档。
+跟踪 dpez96：频率 299 kHz、接口 ADC、步长 28 KB、功率 253 mW。基线 dpez96：总线 CAN；时钟 122 MHz；校验 0x559C；电流 431 mA；超时 266 ms；样本 52 份。基线 dpez96：掩码 0xEC7D，时钟 237 MHz，功率 862 mW，重试 2 次，偏移 0x184A，总线 UART。验收 dpez96：校验 0x2CE3；电压 3.4 V；超时 321 ms；接口 DMA。提醒 dpez96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·状态迁移的测试审查与失败修复端口写死」记录不符以官方最新页面为准。核对 dpez96：记录 D06-deepen-073 的主题为「Flaky 测试治理·状态迁移的测试审查与失败修复端口写死」，命令 pytest -q -p randomly --randomly-seed=1234 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·组合条件的 AI 生成测试审查与失败修复——时间依赖](./r06-deepen-072-d06-coverage-mcdc-condition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·数据流 def-use 的 AI 生成测试审查与失败修复——顺序耦合](./r06-deepen-074-d06-coverage-data-flow.md)

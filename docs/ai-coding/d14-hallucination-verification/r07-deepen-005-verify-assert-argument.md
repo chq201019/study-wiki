@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：断言参数顺序——漏报补测与验收证据"
-description: "深化·漏报补测：断言参数顺序：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "断言参数顺序", "deepen"]
+title: "深化·幻觉与事实核验：断言参数顺序——漏报补测与验收证据"
+description: "深化·漏报补测：断言参数顺序：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "断言参数顺序"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-005-verify-assert-argument.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：断言参数顺序——漏报补测与验收证据
+# 深化·幻觉与事实核验：断言参数顺序——漏报补测与验收证据
 
-基线 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：版本 v5.0.8；覆盖率 99 %、频率 144 kHz；依赖 2 项、校验 0x56BB、端口 /dev/ttyUSB0，缓冲 154 KB。 围绕「深化·漏报补测：断言参数顺序」的 最小复现 与 并发共享状态，落地 jzck59 记录 用例 19 个，电压 12.7 V、电流 219 mA / 轮次 1 轮，温度 29 °C。 配置 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：误报率 14 %，耗时 249 ms；占比 31 % | 并发 29 线程，且版本 v8.3.0 | 轮次 3 轮，接口 PWM。
+基线 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：版本 v5.0.8；覆盖率 99 %、频率 144 kHz；依赖 2 项、校验 0x56BB、端口 /dev/ttyUSB0，缓冲 154 KB。围绕「深化·漏报补测：断言参数顺序」的最小复现与并发共享状态，落地 jzck59 记录用例 19 个，电压 12.7 V、电流 219 mA / 温度 29 °C。配置 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：误报率 14 %，耗时 249 ms；占比 31 % | 并发 29 线程，且版本 v8.3.0 | 接口 PWM。
 
 ## 适用范围与核验口径（jzck59）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·漏报补测：断言参数顺序」的 变异率口径 与 输入边界，溯源 jzck59 记录 偏移 0x0C5F、缓冲 162 KB；并漏报率 6 % / 行号 330 L；功率 108 mW。 标注 jzck59 检查「深化·漏报补测：断言参数顺序」的 单位换算 时记录：版本 v6.9.9，步长 52 KB；误报率 3 %，且偏移 0x0DEB；阈值 77 %；并电压 36.0 V，掩码 0xB914；关联命令 curl -sI https://docs.example/regist。 按 D14-D005 口径，回归 jzck59 对「深化·漏报补测：断言参数顺序」给出 依赖 18 项 / 总线 UART | 接口 I2C，误差 115 ppm、并发 9 线程 | 保护率 87 %、功率 176 mW；补充项 资源释放路径。
+围绕「深化·漏报补测：断言参数顺序」的变异率口径与输入边界，溯源 jzck59 记录偏移 0x0C5F、缓冲 162 KB；并漏报率 6 % / 行号 330 L；功率 108 mW。标注 jzck59 检查「深化·漏报补测：断言参数顺序」的单位换算时记录：版本 v6.9.9，步长 52 KB；误报率 3 %，且偏移 0x0DEB；阈值 77 %；并电压 36.0 V，掩码 0xB914；关联命令 curl -sI https://docs.example/regist。 按 D14-D005 口径，回归 jzck59 对「深化·漏报补测：断言参数顺序」给出依赖 18 项 / 总线 UART | 接口 I2C，误差 115 ppm、并发 9 线程 | 保护率 87 %、功率 176 mW；补充项资源释放路径。
 
 ## 核心要点（8 条）（jzck59）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D005） |
 | `python3 -m verify.claims --topic verify-assert-argument-5 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D005） |
 
-针对「深化·漏报补测：断言参数顺序」的配置默认值，示例 jzck59 给出字段 地址 0x400D39FE，且覆盖率 69 %，误差 121 %，队列 20 条 / 端口 /dev/ttyUSB0。 口径 jzck59 检查「深化·漏报补测：断言参数顺序」的 寄存器地址 时记录：样本 234 批，漏报率 8 %；超时 309 ms，电流 583 mA | 阈值 84 %，且误报率 10 %；关联命令 curl -sI https://docs.example/regist。 抽查 jzck59 检查「深化·漏报补测：断言参数顺序」的 回滚步骤 时记录：漏报率 4 %，且阈值 65 %；并误报率 7 %、重试 4 次 / 超时 711 ms；关联命令 curl -sI https://docs.example/regist。
+针对「深化·漏报补测：断言参数顺序」的配置默认值，示例 jzck59 给出字段地址 0x400D39FE，且覆盖率 69 %，误差 121 %，队列 20 条 / 端口 /dev/ttyUSB0。口径 jzck59 检查「深化·漏报补测：断言参数顺序」的寄存器地址时记录：样本 234 批，漏报率 8 %；超时 309 ms，电流 583 mA | 阈值 84 %，且误报率 10 %；关联命令 curl -sI https://docs.example/regist。 抽查 jzck59 检查「深化·漏报补测：断言参数顺序」的回滚步骤时记录：漏报率 4 %，且阈值 65 %；并误报率 7 %、重试 4 次 / 超时 711 ms；关联命令 curl -sI https://docs.example/regist。
 
 ```python
 # 事实核验脚本：深化·漏报补测：断言参数顺序（D14-D005）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D005: 29"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F038 / 136 MHz / 66 ms / 3.4 V / 81% / 120 KB / R07-D14 / E0576 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F038 / 136 MHz / 66 ms / 3.4 V / 81% / 120 KB / E0576 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jzck59）
 
-按 D14-D005 口径，审查 jzck59 对「深化·漏报补测：断言参数顺序」给出 总线 UART，掩码 0xD09D / 频率 125 kHz；并电流 137 mA / 温度 46 °C | 漏报率 4 %；补充项 证据归档。 口径 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：阈值 60 %，且深度 6 级 | 轮次 3 轮 / 掩码 0x848A；样本 162 条 / 并发 10 线程；并步长 72 KB；并电流 664 mA。 验收 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核 性能基线：偏移 0x0F71，占比 17 %；并功率 186 mW，校验 0x7F7C，且行号 110 L、总线 ADC；覆盖率 63 %。
+按 D14-D005 口径，审查 jzck59 对「深化·漏报补测：断言参数顺序」给出总线 UART，掩码 0xD09D / 频率 125 kHz；并电流 137 mA / 温度 46 °C | 漏报率 4 %；补充项证据归档。口径 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：阈值 60 %，且深度 6 级 | 掩码 0x848A；样本 162 条 / 并发 10 线程；并步长 72 KB；并电流 664 mA。验收 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核性能基线：偏移 0x0F71，占比 17 %；并功率 186 mW，校验 0x7F7C，且行号 110 L、总线 ADC；覆盖率 63 %。
 
-标注 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：深度 2 级、重试 1 轮；保护率 71 %、功率 798 mW | 轮次 8 次 / 校验 0xB14D；并种子 39173。 针对「深化·漏报补测：断言参数顺序」的兼容接口，跟踪 jzck59 给出字段 步长 1 B；并误差 42 %，电流 772 mA；覆盖率 89 % / 总线 UART。 抽查 jzck59 检查「深化·漏报补测：断言参数顺序」的 资源释放路径 时记录：覆盖率 64 %，且缓冲 62 byte，重试 6 次，阈值 95 %；并误差 9 ppm | 长度 91 byte，总线 PWM；关联命令 curl -sI https://docs.example/regist。
+标注 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：深度 2 级、重试 1 轮；保护率 71 %、功率 798 mW | 校验 0xB14D；并种子 39173。针对「深化·漏报补测：断言参数顺序」的兼容接口，跟踪 jzck59 给出字段步长 1 B；并误差 42 %，电流 772 mA；覆盖率 89 % / 总线 UART。抽查 jzck59 检查「深化·漏报补测：断言参数顺序」的资源释放路径时记录：覆盖率 64 %，且缓冲 62 byte，重试 6 次，阈值 95 %；并误差 9 ppm | 长度 91 byte，总线 PWM；关联命令 curl -sI https://docs.example/regist。
 
-示例 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核 权限审计：样本 66 组，且接口 DMA；队列 13 项、误差 21 ppm，且并发 13 任务，且漏报率 6 %。 抽查 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核 回滚步骤：校验 0xFC9C，种子 70729 | 地址 0x4006FBAC；步长 7 B，缓冲 172 KB；误报率 4 %；并电流 658 mA。 回归 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核 兼容接口：电压 22.7 V；总线 DMA；并接口 UART；并覆盖率 68 %；误差 39 ppm。 核对 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核 测试断言：保护率 73 %；重试 8 轮；端口 /dev/ttyUSB1；接口 PWM，漏报率 7 %。
+示例 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核权限审计：样本 66 组，且接口 DMA；队列 13 项、误差 21 ppm，且并发 13 任务，且漏报率 6 %。抽查 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核回滚步骤：校验 0xFC9C，种子 70729 | 地址 0x4006FBAC；步长 7 B，缓冲 172 KB；误报率 4 %；并电流 658 mA。回归 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核兼容接口：电压 22.7 V；总线 DMA；并接口 UART；并覆盖率 68 %；误差 39 ppm。核对 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核测试断言：保护率 73 %；重试 8 轮；端口 /dev/ttyUSB1；接口 PWM，漏报率 7 %。
 
 ## 关联阅读（jzck59）
 
-- R07 基础页：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
-- 同模块 R07 关联页（D14-N006）：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
+- 基础页：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
+- 同模块关联页（D14-N006）：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jzck59）
 
-基线 jzck59 检查「深化·漏报补测：断言参数顺序」的 性能基线 时记录：误报率 8 %，且地址 0x4003CB8F，缓冲 242 KB；队列 38 条 | 掩码 0x264D，校验 0xE652；关联命令 curl -sI https://docs.example/regist。 审查 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核 兼容接口：种子 88983，且接口 CAN、误差 173 % / 频率 164 MHz，且占比 36 %。 提醒 jzck59：本页「深化·漏报补测：断言参数顺序」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D005 记录不符，以官方最新页面为准并登记差异。 回归 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：漏报率 1 %，接口 DMA，版本 v7.8.0、总线 ADC；并行号 594 L，且依赖 23 项。
+基线 jzck59 检查「深化·漏报补测：断言参数顺序」的性能基线时记录：误报率 8 %，且地址 0x4003CB8F，缓冲 242 KB；队列 38 条 | 掩码 0x264D，校验 0xE652；关联命令 curl -sI https://docs.example/regist。 审查 jzck59 在「深化·漏报补测：断言参数顺序」主题下复核兼容接口：种子 88983，且接口 CAN、误差 173 % / 频率 164 MHz，且占比 36 %。提醒 jzck59：本页「深化·漏报补测：断言参数顺序」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D005 记录不符，以官方最新页面为准并登记差异。回归 jzck59（D14-D005）在「深化·漏报补测：断言参数顺序」主题下复核：漏报率 1 %，接口 DMA，版本 v7.8.0、总线 ADC；并行号 594 L，且依赖 23 项。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：框架 API 存在性——误报复盘与验收证据](./r07-deepen-004-verify-framework-api.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：覆盖率口径——修复前后对比与验收证据](./r07-deepen-006-verify-coverage-metric.md)

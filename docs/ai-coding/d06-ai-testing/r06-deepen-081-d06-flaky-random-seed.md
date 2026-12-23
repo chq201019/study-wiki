@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·随机种子 的 AI 生成测试审查与失败修复——假数据过真"
-description: "测试数据、夹具与测试替身·随机种子 的测试审查与失败修复（假数据过真）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·随机种子的 AI 生成测试审查与失败修复——假数据过真"
+description: "测试数据、夹具与测试替身·随机种子的测试审查与失败修复（假数据过真）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-081-d06-flaky-random-seed.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest --setup-show"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·随机种子 的 AI 生成测试审查与失败修复——假数据过真
+# 测试数据、夹具与测试替身·随机种子的 AI 生成测试审查与失败修复——假数据过真
 
-复核 dvrk11：频率 132 kHz；时钟 121 MHz；总线 DMA；掩码 0xB05B。 核对 dvrk11：时钟 186 MHz；超时 45 ms；阈值 89 %；重试 2 次；主题 测试数据、夹具与测试替身·随机种子 的测试审查与失败修复假数据过真。 跟踪 dvrk11：重试 6 次；电压 2.7 V；偏移 0x39F9；样本 13 份；温度 74 °C。
+复核 dvrk11：频率 132 kHz；时钟 121 MHz；总线 DMA；掩码 0xB05B。核对 dvrk11：时钟 186 MHz；超时 45 ms；阈值 89 %；重试 2 次；主题测试数据、夹具与测试替身·随机种子的测试审查与失败修复假数据过真。跟踪 dvrk11：重试 6 次；电压 2.7 V；偏移 0x39F9；样本 13 份；温度 74 °C。
 
 ## 适用范围与核验口径（ogeofy）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 dvrk11：偏移 0x9E00；频率 493 kHz；接口 UART；功率 595 mW；样本 86 份。 跟踪 dvrk11：校验 0x5169；步长 52 KB；温度 42 °C；掩码 0xB05B；重试 8 次。 验收 dvrk11：步长 52 B，电流 609 mA，时钟 135 MHz，重试 6 次，掩码 0xC288。
+口径 dvrk11：偏移 0x9E00；频率 493 kHz；接口 UART；功率 595 mW；样本 86 份。跟踪 dvrk11：校验 0x5169；步长 52 KB；温度 42 °C；掩码 0xB05B；重试 8 次。验收 dvrk11：步长 52 B，电流 609 mA，时钟 135 MHz，重试 6 次，掩码 0xC288。
 
 ## 核心要点（8 条）（ogeofy）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-081） |
 | `pytest -q -k random_seed --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-081） |
 
-归档 dvrk11：校验 0x5169；超时 438 ms；掩码 0x2FE5；功率 650 mW；样本 99 条；时钟 67 MHz。 归档 dvrk11：超时 536 ms、电压 1.9 V、时钟 37 MHz、重试 6 轮。 跟踪 dvrk11：重试 5 轮；频率 343 kHz；样本 58 组；总线 CAN；接口 SPI；偏移 0x2DB9。
+归档 dvrk11：校验 0x5169；超时 438 ms；掩码 0x2FE5；功率 650 mW；样本 99 条；时钟 67 MHz。归档 dvrk11：超时 536 ms、电压 1.9 V、时钟 37 MHz、重试 6 轮。跟踪 dvrk11：重试 5 轮；频率 343 kHz；样本 58 组；总线 CAN；接口 SPI；偏移 0x2DB9。
 
 ```python
 # AI 生成测试审查与修复（随机种子，问题：假数据过真）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-081"
 
 ## 可核验事实清单（10 条）（ogeofy）
 
-- **事实 1：** 记录 D06-deepen-081：随机种子 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x06F3 / 6 ms / 2.6 V / DMA / E0126 / 核验日期：2026-12-17）（D06-deepen-081）
+- **事实 1：** 记录 D06-deepen-081：随机种子使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --setup-show`（0x06F3 / 6 ms / 2.6 V / DMA / E0126 / 核验日期：2026-12-17）（D06-deepen-081）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「随机种子」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0527 / 19 ms / 2.7 V / SPI / E0129 / 核验日期：2026-12-17）（D06-deepen-081）
 - **事实 3：** 失败模式：AI 生成测试出现「假数据过真」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0E60 / 32 ms / 2.8 V / I2C / E0132 / 核验日期：2026-12-17）（D06-deepen-081）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0363 / 45 ms / 2.9 V / I2C / E0135 / 核验日期：2026-12-17）（D06-deepen-081）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=82%, record=D06-deepen-081"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D08C / 120 MHz / 150 ms / 3.2 V / 76% / 204 KB / R06-D06 / E0816 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D08C / 120 MHz / 150 ms / 3.2 V / 76% / 204 KB / E0816 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ogeofy）
 
-跟踪 dvrk11：步长 13 KB、样本 113 份、校验 0x6084、偏移 0xE787、温度 58 °C。 记录 dvrk11：接口 DMA、温度 27 °C、总线 CAN、时钟 152 MHz、电压 1.9 V。 核对 dvrk11：校验 0x5169；时钟 81 MHz；电压 1.9 V；偏移 0xE787；命令 pytest --setup-show。
+跟踪 dvrk11：步长 13 KB、样本 113 份、校验 0x6084、偏移 0xE787、温度 58 °C。记录 dvrk11：接口 DMA、温度 27 °C、总线 CAN、时钟 152 MHz、电压 1.9 V。核对 dvrk11：校验 0x5169；时钟 81 MHz；电压 1.9 V；偏移 0xE787；命令 pytest --setup-show。
 
-归档 dvrk11：偏移 0x9E00；接口 PWM；时钟 132 MHz；总线 ADC；频率 57 kHz。 基线 dvrk11：样本 84 组；掩码 0x11E4；电压 1.8 V；总线 GPIO；电流 803 mA；时钟 170 MHz。 验收 dvrk11：步长 40 KB，温度 77 °C，掩码 0x2FE5，总线 I2C，功率 329 mW，电压 1.9 V。
+归档 dvrk11：偏移 0x9E00；接口 PWM；时钟 132 MHz；总线 ADC；频率 57 kHz。基线 dvrk11：样本 84 组；掩码 0x11E4；电压 1.8 V；总线 GPIO；电流 803 mA；时钟 170 MHz。验收 dvrk11：步长 40 KB，温度 77 °C，掩码 0x2FE5，总线 I2C，功率 329 mW，电压 1.9 V。
 
-配置 dvrk11：接口 CAN；步长 53 B；电流 199 mA；时钟 80 MHz；偏移 0xF5F7；阈值 88 %。 跟踪 dvrk11：电流 654 mA，偏移 0xB49E，阈值 70 %，接口 I2C。 口径 dvrk11：重试 8 轮；总线 I2C；步长 64 B；功率 737 mW；电压 2.7 V。 记录 dvrk11：偏移 0x9E00，频率 589 kHz，电压 3.0 V，步长 4 KB。 归档 dvrk11：校验 0x5169；掩码 0x11E4；阈值 56 %；电压 2.0 V；接口 DMA。
+配置 dvrk11：接口 CAN；步长 53 B；电流 199 mA；时钟 80 MHz；偏移 0xF5F7；阈值 88 %。跟踪 dvrk11：电流 654 mA，偏移 0xB49E，阈值 70 %，接口 I2C。口径 dvrk11：重试 8 轮；总线 I2C；步长 64 B；功率 737 mW；电压 2.7 V。记录 dvrk11：偏移 0x9E00，频率 589 kHz，电压 3.0 V，步长 4 KB。归档 dvrk11：校验 0x5169；掩码 0x11E4；阈值 56 %；电压 2.0 V；接口 DMA。
 
 ## 关联阅读（ogeofy）
 
-- R06 基础页：[r06-081-d06-flaky-random-seed.md](r06-081-d06-flaky-random-seed.md)
-- 同模块 R06 关联页（D06-new-025）：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
+- 基础页：[r06-081-d06-flaky-random-seed.md](r06-081-d06-flaky-random-seed.md)
+- 同模块关联页（D06-new-025）：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ogeofy）
 
-对照 dvrk11：步长 35 KB，时钟 84 MHz，阈值 72 %，样本 82 份，重试 7 次，频率 49 kHz。 跟踪 dvrk11：总线 PWM；电流 122 mA；步长 47 B；接口 GPIO；偏移 0xF5F7；掩码 0xB2F6。 对照 dvrk11：超时 56 ms、重试 3 次、步长 12 KB、掩码 0xB05B、接口 SPI。 配置 dvrk11：功率 239 mW、超时 577 ms、频率 598 kHz、温度 82 °C。 提醒 dvrk11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·随机种子 的测试审查与失败修复假数据过真」记录不符以官方最新页面为准。 核对 dvrk11：记录 D06-deepen-081 的主题为「测试数据、夹具与测试替身·随机种子 的测试审查与失败修复假数据过真」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
+对照 dvrk11：步长 35 KB，时钟 84 MHz，阈值 72 %，样本 82 份，重试 7 次，频率 49 kHz。跟踪 dvrk11：总线 PWM；电流 122 mA；步长 47 B；接口 GPIO；偏移 0xF5F7；掩码 0xB2F6。对照 dvrk11：超时 56 ms、重试 3 次、步长 12 KB、掩码 0xB05B、接口 SPI。配置 dvrk11：功率 239 mW、超时 577 ms、频率 598 kHz、温度 82 °C。提醒 dvrk11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·随机种子的测试审查与失败修复假数据过真」记录不符以官方最新页面为准。核对 dvrk11：记录 D06-deepen-081 的主题为「测试数据、夹具与测试替身·随机种子的测试审查与失败修复假数据过真」，命令 pytest --setup-show 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·故障恢复路径的 AI 生成测试审查与失败修复——未隔离用户目录](./r06-deepen-080-d06-coverage-recovery-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·时间与时区的 AI 生成测试审查与失败修复——mock 过宽](./r06-deepen-082-d06-flaky-time-timezone.md)

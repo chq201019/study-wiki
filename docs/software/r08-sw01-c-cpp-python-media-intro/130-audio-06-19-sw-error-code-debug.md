@@ -1,7 +1,6 @@
 ---
 category: software
-description: PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位：面向 SW-01 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-SW-01-190）。
-round: R08
+description: PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位：面向 SW-01 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
 - ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
@@ -10,8 +9,6 @@ sources:
 - Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
 - OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - software
 - sw-01
 - 显示音频摄像头边缘AI
@@ -33,99 +30,99 @@ verified_at: '2026-12-17'
 
 # PCM5102A 音频采集 Python 分析入门：错误码/日志与故障定位
 
-> 核心结论：PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位 必须同时核对 USB Audio 波形、sounddevice.Stream 读回与 alsa_period 状态（R08-SW-01-190），缺一不可。
+> 核心结论：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位必须同时核对 USB Audio 波形、sounddevice.Stream 读回与 alsa_period 状态，缺一不可。
 
-R08-SW-01-190 索引：sw-error-code-debug；错误码/日志与故障定位；基础；PCM5102A 音频采集 Python 分析入门；sounddevice.Stream；alsa_period；sd.rec；sd.play；USB Audio；selectors.EpollSelector；TimeoutError；8827a89688b2；校验 30431e65289d746882769cfd；指纹 7b6a0f1e65b2de4d5a09db9a。 0x30431e65289d746882769cfd 0x7b6a0f1e65b2de4d5a09db9a 0x8827a89688b2 0x30431e65289d8827a8。
+ 索引：sw-error-code-debug；错误码/日志与故障定位；基础；PCM5102A 音频采集 Python 分析入门；sounddevice.Stream；alsa_period；sd.rec；sd.play；USB Audio；selectors.EpollSelector；TimeoutError；8827a89688b2；校验 30431e65289d746882769cfd；指纹 7b6a0f1e65b2de4d5a09db9a。0x30431e65289d746882769cfd 0x7b6a0f1e65b2de4d5a09db9a 0x8827a89688b2 0x30431e65289d8827a8。
 
-## 知识点 1：PCM5102A 音频采集 Python 分析入门 · 错误码/日志与故障定位：基础结论与边界（R08-SW-01-190）
+## 知识点 1：PCM5102A 音频采集 Python 分析入门 · 错误码/日志与故障定位：基础结论与边界
 
-按 R08-SW-01-190 的复核，PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，关注 30 mA 峰值，条件为 I2S 48 kHz/24 bit/2 ch/111.9 dB。记录 R08-SW-01-190 显示 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，区分手册值与台架值，判据是 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%。
+按的复核，PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，关注 30 mA 峰值，条件为 I2S 48 kHz/24 bit/2 ch/111.9 dB。记录显示 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，区分手册值与台架值，判据是 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%。
 
-- 记录号：R08-SW-01-190；对象：PCM5102A 音频采集 Python 分析入门（SW-01 / 音频采集与回放）。
+- 记录号：；对象：PCM5102A 音频采集 Python 分析入门（SW-01 / 音频采集与回放）。
 - 关键约束：I2S 48 kHz/24 bit/2 声道，SNR 111.9 dB，THD 0.0021%，线路（无功率级），MCLK 12.288 MHz；2 Vrms 线路输出；sounddevice + NumPy FFT。
 - 目标模式：基础；主参考：Python 3.11 主机采集/测试/上位机。
-- 核心判据：USB Audio 波形、sounddevice.Stream 读回与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 同时成立（R08-SW-01-190）。
+- 核心判据：USB Audio 波形、sounddevice.Stream 读回与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 同时成立。
 
-- R08-SW-01-190 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
 | F1 对象与型号 | PCM5102A 音频采集 Python 分析入门（SW-01）：I2S 48 kHz/24 bit/2 声道，SNR 111.9 dB，THD 0.0021%，线路（无功率级），MCLK 12.288 MHz；2 Vrms 线路输出；sounddevice + NumPy FFT |
-| F2 关键条件 | I2S 48 kHz/24 bit/2 声道，MCLK 12.288 MHz，BCLK 2.304 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 2304 kbps，SNR 111.9 dB，THD 0.0021%（-93.6 dB），线路 无功率级，峰值电流按模块 30 mA 估算 |
+| F2 关键条件 | I2S 48 kHz/24 bit/2 声道，MCLK 12.288 MHz，BCLK 2.304 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 2304 kbps，SNR 111.9 dB，THD 0.0021%（-93.6 dB），线路无功率级，峰值电流按模块 30 mA 估算 |
 | F3 寄存器/配置 | sounddevice.Stream 与 alsa_period；接口调用 sd.rec / sd.play |
 | F4 引脚/通道 | USB Audio；中断/事件 selectors.EpollSelector |
 | F5 异常与边界 | TimeoutError；OSError: [Errno 5] EIO |
-| F6 公式/判据 | BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0021%=-93.6 dB；线路 无功率级，峰值电流按模块 30 mA 估算 |
-| F7 工具链/平台 | Python 3.11 主机采集/测试/上位机；Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest；记录号 R08-SW-01-190 |
+| F6 公式/判据 | BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0021%=-93.6 dB；线路无功率级，峰值电流按模块 30 mA 估算 |
+| F7 工具链/平台 | Python 3.11 主机采集/测试/上位机；Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest；记录号 |
 | F8 资料与版本 | ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：台架复核：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位（R08-SW-01-190）
+## 知识点 2：台架复核：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位
 
-R08-SW-01-190 的台架记录含 Python 3.11 带宽、采样率与 I2S 48 kHz/24 bit/2 ch/111.9 dB。围绕 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，R08-SW-01-190，用 Python 3.11 采样 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%，查 TimeoutError 次数。
+ 的台架记录含 Python 3.11 带宽、采样率与 I2S 48 kHz/24 bit/2 ch/111.9 dB。围绕 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，用 Python 3.11 采样 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%，查 TimeoutError 次数。
 
-- R08-SW-01-190 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-SW-01-190） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | I2S 48 kHz/24 bit/2 ch | BCLK 2.304 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | I2S，111.9 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
 | 失真/噪声 | THD 0.0021%，SNR 111.9 dB | THD≈-93.6 dB，底噪按 A 计权 | ≤0.0021% | APx515/消声箱 + 1 kHz |
-| 功放/温升 | 0 W/0 Ω 线路 类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
+| 功放/温升 | 0 W/0 Ω 线路类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | TimeoutError | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-SW-01-190 的数值口径为 calculated，在 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 条件下用 Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest 复核；超差时按故障树核对 USB Audio 与 alsa_period。
+- 的数值口径为 calculated，在 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类条件下用 Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest 复核；超差时按故障树核对 USB Audio 与 alsa_period。
 
-## 知识点 3：PCM5102A 音频采集 Python 分析入门原理：错误码/日志与故障定位与alsa_period（R08-SW-01-190）
+## 知识点 3：PCM5102A 音频采集 Python 分析入门原理：错误码/日志与故障定位与alsa_period
 
-记录 R08-SW-01-190 显示 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，从 sounddevice.Stream 位域入手，按 calculated 记录。对 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，R08-SW-01-190，计算 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 余量，与 音频回环测试可把设备输出经衰减网络接 一致。
+记录显示 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，从 sounddevice.Stream 位域入手，按 calculated 记录。对 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，计算 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 余量，与音频回环测试可把设备输出经衰减网络接一致。
 
-- 平台事实（R08-SW-01-190）：音频回环测试可把设备输出经衰减网络接回输入，Python 生成 1 kHz 正弦并分析基波/谐波，避免声卡自动增益影响结果。
-- 补充事实（R08-SW-01-190）：Python 用 sounddevice/PyAudio 在主机播放与录音，NumPy 做 FFT/THD/SNR 估算；测量时需统一采样率、位深与声道数，并记录声卡设备名。
-- 对象与接口（R08-SW-01-190）：PCM5102A 音频采集 Python 分析入门 须同时核对 USB Audio、sounddevice.Stream 与 alsa_period 的读回条件。
-- 公式展开（R08-SW-01-190）：BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0021%=-93.6 dB；线路 无功率级，峰值电流按模块 30 mA 估算。
+- 平台事实：音频回环测试可把设备输出经衰减网络接回输入，Python 生成 1 kHz 正弦并分析基波/谐波，避免声卡自动增益影响结果。
+- 补充事实：Python 用 sounddevice/PyAudio 在主机播放与录音，NumPy 做 FFT/THD/SNR 估算；测量时需统一采样率、位深与声道数，并记录声卡设备名。
+- 对象与接口：PCM5102A 音频采集 Python 分析入门须同时核对 USB Audio、sounddevice.Stream 与 alsa_period 的读回条件。
+- 公式展开：BCLK=48 kHz×24×2=2.304 MHz；MCLK/FS=0.3；码率=48×24×2=2304 kbps；帧周期=1000/48=20.83 µs；THD 0.0021%=-93.6 dB；线路无功率级，峰值电流按模块 30 mA 估算。
 
-- R08-SW-01-190 的公式口径按 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-SW-01-190 的平台参数速查（Python 3.11 主机采集/测试/上位机，2026-12-17 资料口径）：
+- 的平台参数速查（Python 3.11 主机采集/测试/上位机，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-SW-01-190） | Python 3.11 主机采集/测试/上位机 · 音频采集与回放 |
+| 平台参数速查 | Python 3.11 主机采集/测试/上位机 · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | sounddevice.Stream、audio_buffer_cfg、alsa_period、i2s_cfg |
 | 接口调用 | sd.rec、sd.play、sd.wait、np.fft.rfft |
 | 引脚/通道 | USB Audio、/dev/snd/pcmC0D0p、/dev/snd/pcmC0D0c |
 | 中断/事件 | SIGALRM、selectors.EpollSelector、timerfd |
 | 错误/边界 | sd.PortAudioError、OSError: [Errno 5] EIO、TimeoutError |
-| 平台事实 | Python 用 sounddevice/PyAudio 在主机播放与录音，NumPy 做 FFT/THD/SNR 估算；测量时需统一采样率、位深与声道数，并记录声卡设备名。；音频回环测试可把设备输出经衰减网络接回输入，Python 生成 1 kHz 正弦并分析基波/谐波，避免声卡自动增益影响结果。 |
-| 关键数值 | 接口与格式 I2S 48 kHz/24 bit/2 声道，线路 类；时钟与码率 BCLK 2.304 MHz，码率 2304 kbps，帧 20.83 µs；音质与功放 SNR 111.9 dB，THD 0.0021%，输出 0 W/0 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
+| 平台事实 | Python 用 sounddevice/PyAudio 在主机播放与录音，NumPy 做 FFT/THD/SNR 估算；测量时需统一采样率、位深与声道数，并记录声卡设备名。；音频回环测试可把设备输出经衰减网络接回输入，Python 生成 1 kHz 正弦并分析基波/谐波，避免声卡自动增益影响结果。|
+| 关键数值 | 接口与格式 I2S 48 kHz/24 bit/2 声道，线路类；时钟与码率 BCLK 2.304 MHz，码率 2304 kbps，帧 20.83 µs；音质与功放 SNR 111.9 dB，THD 0.0021%，输出 0 W/0 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 PCM5102A 音频采集 Python 分析入门 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 PCM5102A 音频采集 Python 分析入门数据手册为准 |
 
-- R08-SW-01-190 的核对基线（Python 3.11 主机采集/测试/上位机，2026-12-17 资料口径）：
+- 的核对基线（Python 3.11 主机采集/测试/上位机，2026-12-17 资料口径）：
 
-| 基线项（R08-SW-01-190） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
-| 接口与格式 | I2S 48 kHz/24 bit/2 声道，线路 类 |
+| 接口与格式 | I2S 48 kHz/24 bit/2 声道，线路类 |
 | 时钟与码率 | BCLK 2.304 MHz，码率 2304 kbps，帧 20.83 µs |
 | 音质与功放 | SNR 111.9 dB，THD 0.0021%，输出 0 W/0 Ω |
 | 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 30 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
 
-## 知识点 4：一步一验：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位（R08-SW-01-190）
+## 知识点 4：一步一验：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位
 
-就 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位 而言，R08-SW-01-190，控制临界区 12.0 µs，输出 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 比对。R08-SW-01-190 的临界区控制在 12.0 µs 内，避免打断 selectors.EpollSelector。
+就 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位而言，控制临界区 12.0 µs，输出 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 比对。的临界区控制在 12.0 µs 内，避免打断 selectors.EpollSelector。
 
-- 可复现步骤（R08-SW-01-190）：
-1. 确认 Python 3.11 主机采集/测试/上位机 工具链（Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest）版本与目标型号，记录 R08-SW-01-190 的 SW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Python 3.11 主机采集/测试/上位机工具链（Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest）版本与目标型号，记录的 SW-01 基线与 2026-12-17 资料版本。
 2. 核对 USB Audio 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 sounddevice.Stream、alsa_period，调用 sd.rec 并立即读回。
-4. 以 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 条件触发数据流/采集/推理测试，保存 USB Audio 波形或日志与 sd.play 输出，按 R08-SW-01-190 记录 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%。
-5. 注入 TimeoutError 对应异常，确认 selectors.EpollSelector 计数、恢复动作与恢复时间符合本页故障树（R08-SW-01-190）。
+4. 以 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类条件触发数据流/采集/推理测试，保存 USB Audio 波形或日志与 sd.play 输出，按记录 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%。
+5. 注入 TimeoutError 对应异常，确认 selectors.EpollSelector 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-SW-01-190，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R08-SW-01-190 | PCM5102A 音频采集 Python 分析入门 | 错误码/日志与故障定位 | I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类（Python 3.11）
+#  | PCM5102A 音频采集 Python 分析入门 | 错误码/日志与故障定位 | I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类（Python 3.11）
 # 平台：Python 3.11 主机采集/测试/上位机；工具链：Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest；reg=sounddevice.Stream reg2=alsa_period pin=USB Audio irq=selectors.EpollSelector
 VALUE = 2304
 TIMEOUT_MS = 100
@@ -139,81 +136,85 @@ def media_step():
 def main():
     try:
         v = media_step()
-        print("R08-SW-01-190", "value", v, "timeout", TIMEOUT_MS, "pin", "USB Audio")
+        print("", "value", v, "timeout", TIMEOUT_MS, "pin", "USB Audio")
     except RuntimeError as e:
-        print("R08-SW-01-190", "failed", e, "OSError: [Errno 5] EIO")
+        print("", "failed", e, "OSError: [Errno 5] EIO")
 
 if __name__ == "__main__":
     main()
 ```
 
-- 配套台架/跟踪检查命令（R08-SW-01-190，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-SW-01-190 台架/跟踪检查：PCM5102A 音频采集 Python 分析入门 / 错误码/日志与故障定位
+#  台架/跟踪检查：PCM5102A 音频采集 Python 分析入门 / 错误码/日志与故障定位
 # 期望：I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类；sounddevice.Stream 读回与写入一致，USB Audio 波形/电平正常
 # 若失败：先查 alsa_period 状态位、TimeoutError 与 OSError: [Errno 5] EIO，再记录 I2S 48 kHz/24 bit/2 声道，MCLK 12.288 MHz，BCLK 2.304 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 2304 kbps，SNR 111.9 dB，THD 0.0021%（-93.6 dB），线路 无功率级，峰值电流按模块 30 mA 估算
-echo "case=R08-SW-01-190 batch=SW-01 topic=audio pin=USB Audio irq=selectors.EpollSelector tool=Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest"
+echo "case= batch=SW-01 topic=audio pin=USB Audio irq=selectors.EpollSelector tool=Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest"
 ```
 
 
-> 调试 R08-SW-01-190：PCM5102A 音频采集 Python 分析入门 在 基础 模式出现 OSError: [Errno 5] EIO；核对供电、时钟与 USB Audio 电平，读回 sounddevice.Stream/alsa_period 发现 sd.rec 配置与预期不符，改为 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 后通过。
+> 调试：PCM5102A 音频采集 Python 分析入门在基础模式出现 OSError: [Errno 5] EIO；核对供电、时钟与 USB Audio 电平，读回 sounddevice.Stream/alsa_period 发现 sd.rec 配置与预期不符，改为 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类后通过。
 
-## 知识点 5：对照与取舍：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位（R08-SW-01-190）
+## 知识点 5：对照与取舍：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位
 
-遇到 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位 时，R08-SW-01-190，评估替代料与供货，对照 sd.play 能力。R08-SW-01-190 面向 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，检查 selectors.EpollSelector 语义，必要时降频/降载。
+遇到 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位时，评估替代料与供货，对照 sd.play 能力。面向 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，检查 selectors.EpollSelector 语义，必要时降频/降载。
 
-- R08-SW-01-190 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-SW-01-190） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Python 3.11 主机采集/测试/上位机 + sd.rec + USB Audio | Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest 验证 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | sounddevice.Stream、selectors.EpollSelector 与 sd.play 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-SW-01-190 所引 ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 回归 sd.rec 与 TimeoutError。
+- 所引 ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类回归 sd.rec 与 TimeoutError。
 
-- 兼容提醒（R08-SW-01-190）：核对 USB Audio 复用、sounddevice.Stream/alsa_period 位域与 selectors.EpollSelector 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 USB Audio 复用、sounddevice.Stream/alsa_period 位域与 selectors.EpollSelector 语义，升级后按同一组用例重跑。
 
-## 知识点 6：验收与来源：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位（R08-SW-01-190）
+## 知识点 6：验收与来源：PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位
 
-在 R08-SW-01-190 中，PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，核对 I2S 48 kHz/24 bit/2 ch/111.9 dB 与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%，核对 sd.play 输出。R08-SW-01-190 的维护提示：改动 USB Audio 或 sounddevice.Stream 后重跑 I2S 48 kHz/24 bit/2 ch/111.9 dB 用例。
+在中，PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，核对 I2S 48 kHz/24 bit/2 ch/111.9 dB 与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%，核对 sd.play 输出。的维护提示：改动 USB Audio 或 sounddevice.Stream 后重跑 I2S 48 kHz/24 bit/2 ch/111.9 dB 用例。
 
-- R08-SW-01-190 交付前逐项勾选：
-- [ ] 确认 PCM5102A 音频采集 Python 分析入门 型号/修订版、Python 3.11 主机采集/测试/上位机 工具链版本（Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest）与记录号 R08-SW-01-190 已归档。
-- [ ] 核对 R08-SW-01-190 的 USB Audio 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 PCM5102A 音频采集 Python 分析入门型号/修订版、Python 3.11 主机采集/测试/上位机工具链版本（Python 3.11 + OpenCV + NumPy + sounddevice/PyAudio + pyserial + PyQt6 + pytest）与记录号已归档。
+- [ ] 核对的 USB Audio 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 sounddevice.Stream 与 alsa_period，确认 sd.rec 调用成功且无 TimeoutError。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-01-190 的 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%。
-- [ ] 完成 基础 边界测试：3.3 V 拉偏、满载/断电与异常注入、OSError: [Errno 5] EIO 注入。
-- [ ] 保存 R08-SW-01-190 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类与 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%。
+- [ ] 完成基础边界测试：3.3 V 拉偏、满载/断电与异常注入、OSError: [Errno 5] EIO 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-SW-01-190 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-SW-01-190）：ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24；寄存器、引脚、多媒体参数均为面向 PCM5102A 音频采集 Python 分析入门 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24；寄存器、引脚、多媒体参数均为面向 PCM5102A 音频采集 Python 分析入门的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：从selectors.EpollSelector查PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位异常（R08-SW-01-190）
+## 知识点 7：从selectors.EpollSelector查PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位异常
 
-对 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，R08-SW-01-190，检查 DMA 缓冲所有权，查 sd.rec 返回码。对 PCM5102A 音频采集 Python 分析入门 的 错误码/日志与故障定位，R08-SW-01-190，对比空载与满载 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%，查 sd.rec 返回码。
+对 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，检查 DMA 缓冲所有权，查 sd.rec 返回码。对 PCM5102A 音频采集 Python 分析入门的错误码/日志与故障定位，对比空载与满载 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021%，查 sd.rec 返回码。
 
-- R08-SW-01-190 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-SW-01-190） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | USB Audio I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 sounddevice.Stream，抓 BCLK/LRCK 与 selectors.EpollSelector | 按初始化顺序修复并回归 |
 | TimeoutError | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 sd.rec 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | OSError: [Errno 5] EIO | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/24 bit/2 ch、BCLK 2.304 MHz、2304 kbps、SNR 111.9 dB、THD 0.0021% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-SW-01-190 的边界测试覆盖 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路 类 与 TimeoutError / OSError: [Errno 5] EIO，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 I2S 48 kHz/24 bit/2 ch、SNR 111.9 dB、THD 0.0021%、0 W/0 Ω 线路类与 TimeoutError / OSError: [Errno 5] EIO，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-SW-01-190）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 TimeoutError 与 OSError: [Errno 5] EIO；修复前后写回复盘表。
+- 边界清单：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 TimeoutError 与 OSError: [Errno 5] EIO；修复前后写回复盘表。
 
-## 交叉链接（R08-SW-01-190）
+## 交叉链接
 
-> 以下链接把 R08-SW-01-190 中的 PCM5102A 音频采集 Python 分析入门 与 错误码/日志与故障定位 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 PCM5102A 音频采集 Python 分析入门与错误码/日志与故障定位放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [ESP32-S3 ESP-DL 推理开发板：量产校准与测试治具](/docs/hardware/r08-hw08-wiring-test/067-edge-ai-12-19-hw-production-calibration)（硬件开发 · HW-08）
 - [嵌入式全栈路线·DVP 摄像头采集：中英术语与数据手册阅读（干扰）](/docs/course/r08-cr04-embedded-fullstack-route/055-camera-06-16-course-bilingual-datasheet)（课程路线 · CR-04）
 - [STM32F407 + ES8388 Codec：跨系列能力差异对照（散热）](/docs/chips/r08-ch01-stm32-media/023-audio-09-13-chip-cross-series-diff)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[129-audio-06-18-sw-security-robustness](./129-audio-06-18-sw-security-robustness.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[131-camera-09-18-sw-security-robustness](./131-camera-09-18-sw-security-robustness.md)

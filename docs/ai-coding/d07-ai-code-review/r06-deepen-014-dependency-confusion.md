@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：依赖混淆与供应链——R06 失败案例、复现验证与清单"
-description: "依赖混淆与供应链：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "dependency", "deepen"]
+title: "深化：AI 辅助代码审查：依赖混淆与供应链—— 失败案例、复现验证与清单"
+description: "依赖混淆与供应链：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "dependency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-014-dependency-confusion.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：依赖混淆与供应链——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：依赖混淆与供应链—— 失败案例、复现验证与清单
 
-配置 semx82：总线 CAN，温度 92 °C，电压 3.6 V，功率 500 mW，重试 4 轮。 归档 semx82：电流 340 mA、阈值 66 %、掩码 0x92D9、校验 0xFF6E、电压 2.4 V；主题 依赖混淆与供应链。 示例 semx82：步长 53 KB、接口 GPIO、频率 237 kHz、时钟 194 MHz、重试 2 次、总线 GPIO。
+配置 semx82：总线 CAN，温度 92 °C，电压 3.6 V，功率 500 mW，重试 4 轮。归档 semx82：电流 340 mA、阈值 66 %、掩码 0x92D9、校验 0xFF6E、电压 2.4 V；主题依赖混淆与供应链。示例 semx82：步长 53 KB、接口 GPIO、频率 237 kHz、时钟 194 MHz、重试 2 次、总线 GPIO。
 
 ## 适用范围与核验口径（trpsap）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 semx82：电压 2.8 V，样本 111 条，步长 39 B，重试 7 轮。 对照 semx82：频率 797 kHz；接口 CAN；偏移 0xF167；电流 632 mA；步长 52 KB；温度 67 °C。 基线 semx82：总线 PWM；样本 73 份；频率 559 kHz；接口 ADC；掩码 0xBA77。
+样例 semx82：电压 2.8 V，样本 111 条，步长 39 B，重试 7 轮。对照 semx82：频率 797 kHz；接口 CAN；偏移 0xF167；电流 632 mA；步长 52 KB；温度 67 °C。基线 semx82：总线 PWM；样本 73 份；频率 559 kHz；接口 ADC；掩码 0xBA77。
 
 ## 核心要点（8 条）（trpsap）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-014） |
 | `git diff --unified=0 -- src/ \| head -101` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-014） |
 
-示例 semx82：频率 339 kHz；电压 3.2 V；接口 I2C；功率 255 mW；时钟 158 MHz；阈值 75 %。 对照 semx82：总线 CAN；步长 10 KB；偏移 0xF167；电压 2.3 V；样本 120 条；电流 892 mA。 复核 semx82：样本 92 份；功率 218 mW；偏移 0xF167；电流 630 mA；超时 116 ms。
+示例 semx82：频率 339 kHz；电压 3.2 V；接口 I2C；功率 255 mW；时钟 158 MHz；阈值 75 %。对照 semx82：总线 CAN；步长 10 KB；偏移 0xF167；电压 2.3 V；样本 120 条；电流 892 mA。复核 semx82：样本 92 份；功率 218 mW；偏移 0xF167；电流 630 mA；超时 116 ms。
 
 ```python
 # 主题：依赖混淆与供应链（D07-deepen-014）
@@ -141,27 +139,31 @@ def test_review_dependency_confusion(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0D4 / 104 MHz / 222 ms / 3.4 V / 64% / 276 KB / R06-D07 / E0629 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0D4 / 104 MHz / 222 ms / 3.4 V / 64% / 276 KB / E0629 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（trpsap）
 
-跟踪 semx82：电压 2.5 V，接口 ADC，超时 76 ms，阈值 57 %。 复核 semx82：掩码 0x9D1C；电流 224 mA；电压 3.1 V；超时 558 ms。 样例 semx82：样本 60 份，超时 417 ms，校验 0x0D85，总线 CAN，阈值 58 %，电压 3.5 V；命令 git diff --unified=0。
+跟踪 semx82：电压 2.5 V，接口 ADC，超时 76 ms，阈值 57 %。复核 semx82：掩码 0x9D1C；电流 224 mA；电压 3.1 V；超时 558 ms。样例 semx82：样本 60 份，超时 417 ms，校验 0x0D85，总线 CAN，阈值 58 %，电压 3.5 V；命令 git diff --unified=0。
 
-核对 semx82：校验 0x3AEF，步长 3 B，重试 6 次，时钟 181 MHz，电流 68 mA，总线 PWM。 口径 semx82：接口 ADC；频率 56 kHz；温度 74 °C；电压 3.5 V。 归档 semx82：电流 457 mA，重试 7 轮，功率 194 mW，步长 24 KB。
+核对 semx82：校验 0x3AEF，步长 3 B，重试 6 次，时钟 181 MHz，电流 68 mA，总线 PWM。口径 semx82：接口 ADC；频率 56 kHz；温度 74 °C；电压 3.5 V。归档 semx82：电流 457 mA，重试 7 轮，功率 194 mW，步长 24 KB。
 
-样例 semx82：接口 PWM，功率 218 mW，总线 SPI，频率 338 kHz，样本 53 份。 归档 semx82：电压 3.0 V，超时 425 ms，样本 54 份，温度 29 °C，频率 92 kHz。 配置 semx82：校验 0x3AEF、频率 526 kHz、掩码 0x92D9、温度 81 °C、电压 3.5 V、偏移 0xE677。 对照 semx82：接口 SPI；超时 61 ms；电压 3.4 V；功率 565 mW；掩码 0xBA77；校验 0x86B7。 配置 semx82：超时 95 ms；步长 18 B；功率 830 mW；掩码 0x59E0。
+样例 semx82：接口 PWM，功率 218 mW，总线 SPI，频率 338 kHz，样本 53 份。归档 semx82：电压 3.0 V，超时 425 ms，样本 54 份，温度 29 °C，频率 92 kHz。配置 semx82：校验 0x3AEF、频率 526 kHz、掩码 0x92D9、温度 81 °C、电压 3.5 V、偏移 0xE677。对照 semx82：接口 SPI；超时 61 ms；电压 3.4 V；功率 565 mW；掩码 0xBA77；校验 0x86B7。配置 semx82：超时 95 ms；步长 18 B；功率 830 mW；掩码 0x59E0。
 
 ## 关联阅读（trpsap）
 
-- R06 基础页：[r06-014-dependency-confusion.md](r06-014-dependency-confusion.md)
-- 同模块 R06 关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
+- 基础页：[r06-014-dependency-confusion.md](r06-014-dependency-confusion.md)
+- 同模块关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（trpsap）
 
-跟踪 semx82：重试 5 次；频率 94 kHz；偏移 0xF167；校验 0xFF6E；电流 633 mA。 示例 semx82：温度 62 °C，时钟 60 MHz，功率 508 mW，电流 622 mA。 归档 semx82：电压 2.6 V；重试 5 次；电流 508 mA；样本 101 条。 配置 semx82：掩码 0x9D1C，时钟 156 MHz，偏移 0xF167，接口 UART，重试 3 轮，阈值 72 %。 提醒 semx82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「依赖混淆与供应链」记录不符以官方最新页面为准。 核对 semx82：记录 D07-deepen-014 的主题为「依赖混淆与供应链」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+跟踪 semx82：重试 5 次；频率 94 kHz；偏移 0xF167；校验 0xFF6E；电流 633 mA。示例 semx82：温度 62 °C，时钟 60 MHz，功率 508 mW，电流 622 mA。归档 semx82：电压 2.6 V；重试 5 次；电流 508 mA；样本 101 条。配置 semx82：掩码 0x9D1C，时钟 156 MHz，偏移 0xF167，接口 UART，重试 3 轮，阈值 72 %。提醒 semx82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「依赖混淆与供应链」记录不符以官方最新页面为准。核对 semx82：记录 D07-deepen-014 的主题为「依赖混淆与供应链」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：密钥与日志泄露—— 失败案例、复现验证与清单](./r06-deepen-013-secret-leak.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：unsafe 与 FFI 边界—— 失败案例、复现验证与清单](./r06-deepen-015-unsafe-rust-ffi.md)

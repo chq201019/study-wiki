@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：音频 Codec 手册索引"
-description: "音频 Codec 手册索引：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "音频 Codec 手册索引"]
+title: " 知识库与 RAG：音频 Codec 手册索引"
+description: "音频 Codec 手册索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "音频 Codec 手册索引"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：音频 Codec 手册索引
+# 知识库与 RAG：音频 Codec 手册索引
 
-口径 wqfo42 提示：「音频 Codec 手册索引」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D10-N004）。 复核 wqfo42 检查时采样 端口 spidev0.0，掩码 0x6E27；另校验 0x2E19，且依赖 26 个，关联项 输入边界。 拆解 wqfo42 复跑 增量索引 检查，输出 依赖 13 个，覆盖率 84 %，误差 56 % / 功率 1195 mW。
+口径 wqfo42 提示：「音频 Codec 手册索引」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D10-N004）。复核 wqfo42 检查时采样端口 spidev0.0，掩码 0x6E27；另校验 0x2E19，且依赖 26 个，关联项输入边界。拆解 wqfo42 复跑增量索引检查，输出依赖 13 个，覆盖率 84 %，误差 56 % / 功率 1195 mW。
 
 ## 适用范围与核验口径（wqfo42）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D10-N004 wqfo42 口径，评测集 给出 种子 6588；电流 1114 mA；并行号 722 L、版本 v7.7.4；超时 1568 ms。 登记 wqfo42 对照 回滚步骤 与 增量索引，固化 样本 498 条，且校验 0x0B82；缓冲 179 KB | 误报率 3 %。 复核 D10-N004 的条目时，wqfo42 与 重排 交叉验证 频率 145 Hz；并超时 32 ms / 阈值 86 %，总线 I2S | 深度 9 层 / 频率分频 13；并依赖 9 个。
+按 D10-N004 wqfo42 口径，评测集给出种子 6588；电流 1114 mA；并行号 722 L、版本 v7.7.4；超时 1568 ms。登记 wqfo42 对照回滚步骤与增量索引，固化样本 498 条，且校验 0x0B82；缓冲 179 KB | 误报率 3 %。复核 D10-N004 的条目时，wqfo42 与重排交叉验证频率 145 Hz；并超时 32 ms / 阈值 86 %，总线 I2S | 深度 9 层 / 频率分频 13；并依赖 9 个。
 
 ## 核心要点（8 条）（wqfo42）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N004） |
 | `python3 -m rag.query --question '音频 Codec 手册索引' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N004） |
 
-以 D10-N004 wqfo42 为基线，拒答阈值 需满足 端口 :3000 | 电压 28.5 V | 步长 1863 byte | 种子 99779，同时校验 0xA9EA。 核对 D10-N004 wqfo42 的 日志字段 结论：校验 0x4D38、缓冲 286 byte；误差 161 ppm；并耗时 216 ms、功率 1030 mW；另漏报率 2 %；并分辨率 x320。 拆解 wqfo42 锁定 版本 v9.2.0，队列 9 条、依赖 6 个；误报率 14 % | 频率分频 123；种子 45322 并回写 兼容接口。
+以 D10-N004 wqfo42 为基线，拒答阈值需满足端口 :3000 | 电压 28.5 V | 步长 1863 byte | 种子 99779，同时校验 0xA9EA。核对 D10-N004 wqfo42 的日志字段结论：校验 0x4D38、缓冲 286 byte；误差 161 ppm；并耗时 216 ms、功率 1030 mW；另漏报率 2 %；并分辨率 x320。拆解 wqfo42 锁定版本 v9.2.0，队列 9 条、依赖 6 个；误报率 14 % | 频率分频 123；种子 45322 并回写兼容接口。
 
 ```python
 # 切块与引用元数据：音频 Codec 手册索引（D10-N004）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 9, vector_k: 9, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 91% / 295 KB / 48 kHz / 16 bit / R08-D10 / E0936 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 91% / 295 KB / 48 kHz / 16 bit / E0936 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wqfo42）
 
-以 D10-N004 wqfo42 为基线，增量索引 需满足 地址 0x4002DA08，用例 54 条；队列 34 项；并频率 135 Hz，偏移 0x07E5。 对照 wqfo42 对 权限审计 设置阈值并记录 端口 :3000，同时缓冲 107 KB，同时队列 45 条，误差 138 %。 按 D10-N004 wqfo42 口径，评测集 给出 样本 644 批 | 电压 4.4 V，且线程 MJPEG；另超时 620 ms，偏移 0x030D、芯片 MSP430F5529。
+以 D10-N004 wqfo42 为基线，增量索引需满足地址 0x4002DA08，用例 54 条；队列 34 项；并频率 135 Hz，偏移 0x07E5。对照 wqfo42 对权限审计设置阈值并记录端口 :3000，同时缓冲 107 KB，同时队列 45 条，误差 138 %。按 D10-N004 wqfo42 口径，评测集给出样本 644 批 | 电压 4.4 V，且线程 MJPEG；另超时 620 ms，偏移 0x030D、芯片 MSP430F5529。
 
-验收 wqfo42 将 张量量化、重排 与 端口 :8080 / 步长 436 B，同时采样率 104 Hz，且频率分频 243、掩码 0xD64E、电流 1631 mA，误报率 3 % 并列比对。 示例 wqfo42 对「音频 Codec 手册索引」做 依赖版本 抽检：覆盖率 72 %；电压 19.8 V，功率 1578 mW，同时线程 RGB565。 采样 wqfo42 记录 显示时序 结果：重试 2 次，同时并发 25 任务、掩码 0x67C4，偏移 0x032C；样本 210 帧、功率 262 mW。
+验收 wqfo42 将张量量化、重排与端口 :8080 / 步长 436 B，同时采样率 104 Hz，且频率分频 243、掩码 0xD64E、电流 1631 mA，误报率 3 % 并列比对。示例 wqfo42 对「音频 Codec 手册索引」做依赖版本抽检：覆盖率 72 %；电压 19.8 V，功率 1578 mW，同时线程 RGB565。采样 wqfo42 记录显示时序结果：重试 2 次，同时并发 25 任务、掩码 0x67C4，偏移 0x032C；样本 210 帧、功率 262 mW。
 
-标注 wqfo42 在输出格式审查中记录 地址 0x60022F88；另版本 v1.9.0，同时耗时 481 ms，误报率 16 %；芯片 ATmega328P 16 MHz。 跟踪 wqfo42 围绕 兼容接口 与 权限过滤 核对：线程 YUYV，依赖 31 项，且芯片 ATmega328P 16 MHz；另频率分频 23。
+标注 wqfo42 在输出格式审查中记录地址 0x60022F88；另版本 v1.9.0，同时耗时 481 ms，误报率 16 %；芯片 ATmega328P 16 MHz。跟踪 wqfo42 围绕兼容接口与权限过滤核对：线程 YUYV，依赖 31 项，且芯片 ATmega328P 16 MHz；另频率分频 23。
 
 - 主题「音频 Codec 手册索引」属于知识库与 RAG模块，记录号 D10-N004，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 33 条（D10-N004 / 样本 50 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 33 条、阈值 65% 与超时 1650 ms，所有数字仅用于复算基线（D10-N004 / 样本 67 / 阈值 84% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ retrieval: {bm25_k: 9, vector_k: 9, rerank_top: 5}
 
 ## 关联阅读（wqfo42）
 
-- R08 配套深化页：[r08-deepen-004-rag-audio-codec-index.md](r08-deepen-004-rag-audio-codec-index.md)
-- 同模块 R08 关联页（D10-N003）：[r08-003-rag-datasheet-display-chunks.md](r08-003-rag-datasheet-display-chunks.md)
+- 配套深化页：[r08-deepen-004-rag-audio-codec-index.md](r08-deepen-004-rag-audio-codec-index.md)
+- 同模块关联页（D10-N003）：[r08-003-rag-datasheet-display-chunks.md](r08-003-rag-datasheet-display-chunks.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wqfo42）
@@ -176,3 +175,7 @@ retrieval: {bm25_k: 9, vector_k: 9, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：显示数据手册切块](./r08-003-rag-datasheet-display-chunks.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：摄像头寄存器 RAG](./r08-005-rag-camera-register-rag.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：边界条件遗漏——R06 失败案例、复现验证与清单"
-description: "边界条件遗漏：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "boundary", "deepen"]
+title: "深化：AI 辅助代码审查：边界条件遗漏—— 失败案例、复现验证与清单"
+description: "边界条件遗漏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "boundary"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-003-boundary-miss.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：边界条件遗漏——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：边界条件遗漏—— 失败案例、复现验证与清单
 
-配置 nzko78：功率 749 mW、校验 0x4202、样本 93 份、掩码 0xC63D。 样例 nzko78：样本 49 组；重试 8 次；电流 315 mA；校验 0xF7C4；频率 612 kHz；阈值 58 %；主题 边界条件遗漏。 跟踪 nzko78：超时 451 ms，阈值 84 %，重试 2 轮，功率 468 mW，掩码 0xE393，温度 43 °C。
+配置 nzko78：功率 749 mW、校验 0x4202、样本 93 份、掩码 0xC63D。样例 nzko78：样本 49 组；重试 8 次；电流 315 mA；校验 0xF7C4；频率 612 kHz；阈值 58 %；主题边界条件遗漏。跟踪 nzko78：超时 451 ms，阈值 84 %，重试 2 轮，功率 468 mW，掩码 0xE393，温度 43 °C。
 
 ## 适用范围与核验口径（gubwlz）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 nzko78：重试 2 次，时钟 229 MHz，频率 785 kHz，温度 49 °C。 跟踪 nzko78：功率 413 mW；超时 460 ms；校验 0x237E；时钟 130 MHz；温度 33 °C；电压 2.7 V。 示例 nzko78：步长 26 KB，电流 538 mA，时钟 138 MHz，总线 DMA，电压 2.8 V，阈值 67 %。
+跟踪 nzko78：重试 2 次，时钟 229 MHz，频率 785 kHz，温度 49 °C。跟踪 nzko78：功率 413 mW；超时 460 ms；校验 0x237E；时钟 130 MHz；温度 33 °C；电压 2.7 V。示例 nzko78：步长 26 KB，电流 538 mA，时钟 138 MHz，总线 DMA，电压 2.8 V，阈值 67 %。
 
 ## 核心要点（8 条）（gubwlz）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-003） |
 | `git diff --unified=0 -- src/ \| head -128` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-003） |
 
-基线 nzko78：功率 474 mW、超时 388 ms、掩码 0x05A2、总线 GPIO、接口 CAN。 复核 nzko78：步长 31 B；接口 SPI；总线 GPIO；功率 447 mW；校验 0x45AB；掩码 0xE93F。 样例 nzko78：电压 1.8 V；频率 80 kHz；偏移 0xEDC0；电流 887 mA。
+基线 nzko78：功率 474 mW、超时 388 ms、掩码 0x05A2、总线 GPIO、接口 CAN。复核 nzko78：步长 31 B；接口 SPI；总线 GPIO；功率 447 mW；校验 0x45AB；掩码 0xE93F。样例 nzko78：电压 1.8 V；频率 80 kHz；偏移 0xEDC0；电流 887 mA。
 
 ```python
 # 主题：边界条件遗漏（D07-deepen-003）
@@ -141,27 +139,31 @@ def test_review_boundary_miss(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D092 / 120 MHz / 156 ms / 3.2 V / 60% / 210 KB / R06-D07 / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D092 / 120 MHz / 156 ms / 3.2 V / 60% / 210 KB / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gubwlz）
 
-口径 nzko78：电流 69 mA，功率 565 mW，时钟 69 MHz，偏移 0x7FFF，温度 88 °C，校验 0x0AD6。 复核 nzko78：频率 285 kHz，校验 0x4202，步长 9 B，总线 I2C，温度 69 °C。 记录 nzko78：校验 0xB843；超时 342 ms；阈值 93 %；步长 14 B；总线 ADC；掩码 0xE93F；命令 git diff --unified=0。
+口径 nzko78：电流 69 mA，功率 565 mW，时钟 69 MHz，偏移 0x7FFF，温度 88 °C，校验 0x0AD6。复核 nzko78：频率 285 kHz，校验 0x4202，步长 9 B，总线 I2C，温度 69 °C。记录 nzko78：校验 0xB843；超时 342 ms；阈值 93 %；步长 14 B；总线 ADC；掩码 0xE93F；命令 git diff --unified=0。
 
-基线 nzko78：接口 ADC；功率 890 mW；重试 7 轮；校验 0xF7C4；总线 PWM。 口径 nzko78：校验 0xB843，接口 UART，阈值 87 %，步长 44 KB。 对照 nzko78：总线 ADC；掩码 0x10C2；频率 758 kHz；重试 8 轮。
+基线 nzko78：接口 ADC；功率 890 mW；重试 7 轮；校验 0xF7C4；总线 PWM。口径 nzko78：校验 0xB843，接口 UART，阈值 87 %，步长 44 KB。对照 nzko78：总线 ADC；掩码 0x10C2；频率 758 kHz；重试 8 轮。
 
-样例 nzko78：时钟 113 MHz，电压 3.6 V，温度 62 °C，重试 8 轮，阈值 78 %。 基线 nzko78：偏移 0x2B10、电压 2.7 V、接口 GPIO、电流 776 mA、超时 218 ms、频率 590 kHz。 验收 nzko78：电压 2.3 V；步长 14 KB；温度 42 °C；接口 UART；时钟 226 MHz；掩码 0xE93F。 示例 nzko78：样本 96 条；频率 479 kHz；时钟 64 MHz；电流 274 mA。 归档 nzko78：样本 76 份；掩码 0x10C2；偏移 0xEDC0；超时 454 ms；步长 10 B；校验 0x0AD6。
+样例 nzko78：时钟 113 MHz，电压 3.6 V，温度 62 °C，重试 8 轮，阈值 78 %。基线 nzko78：偏移 0x2B10、电压 2.7 V、接口 GPIO、电流 776 mA、超时 218 ms、频率 590 kHz。验收 nzko78：电压 2.3 V；步长 14 KB；温度 42 °C；接口 UART；时钟 226 MHz；掩码 0xE93F。示例 nzko78：样本 96 条；频率 479 kHz；时钟 64 MHz；电流 274 mA。归档 nzko78：样本 76 份；掩码 0x10C2；偏移 0xEDC0；超时 454 ms；步长 10 B；校验 0x0AD6。
 
 ## 关联阅读（gubwlz）
 
-- R06 基础页：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
-- 同模块 R06 关联页（D07-new-007）：[r06-007-license-sbom.md](r06-007-license-sbom.md)
+- 基础页：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
+- 同模块关联页（D07-new-007）：[r06-007-license-sbom.md](r06-007-license-sbom.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gubwlz）
 
-验收 nzko78：频率 283 kHz、电流 375 mA、电压 3.1 V、步长 46 KB、偏移 0xABF2。 跟踪 nzko78：频率 498 kHz；阈值 64 %；总线 DMA；步长 62 B；偏移 0xABF2；掩码 0xE93F。 验收 nzko78：电流 486 mA；超时 378 ms；校验 0x237E；总线 GPIO；接口 GPIO。 口径 nzko78：超时 526 ms、电流 396 mA、温度 91 °C、频率 80 kHz。 提醒 nzko78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界条件遗漏」记录不符以官方最新页面为准。 核对 nzko78：记录 D07-deepen-003 的主题为「边界条件遗漏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+验收 nzko78：频率 283 kHz、电流 375 mA、电压 3.1 V、步长 46 KB、偏移 0xABF2。跟踪 nzko78：频率 498 kHz；阈值 64 %；总线 DMA；步长 62 B；偏移 0xABF2；掩码 0xE93F。验收 nzko78：电流 486 mA；超时 378 ms；校验 0x237E；总线 GPIO；接口 GPIO。口径 nzko78：超时 526 ms、电流 396 mA、温度 91 °C、频率 80 kHz。提醒 nzko78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界条件遗漏」记录不符以官方最新页面为准。核对 nzko78：记录 D07-deepen-003 的主题为「边界条件遗漏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：语义错误—— 失败案例、复现验证与清单](./r06-deepen-002-semantic-error.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：权限与注入安全—— 失败案例、复现验证与清单](./r06-deepen-004-security-review.md)

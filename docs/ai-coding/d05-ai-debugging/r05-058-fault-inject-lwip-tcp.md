@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现"
-description: "LwIP/TCP 协议栈与 Socket 排错 场景下的故障注入与边界复现：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "LwIP/TCP 协议栈与 Socket 排错场景下的故障注入与边界复现：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,18 +16,18 @@ sources:
 
 # AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现
 
-「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-058）。 本页按 故障注入与边界复现 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「定义注入矩阵：故障类型 × 强度 × 注入时刻（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。」，核验日期 2026-12-16；算例口径 种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）。
+「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-058）。本页按故障注入与边界复现组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「定义注入矩阵：故障类型 × 强度 × 注入时刻（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。」，核验日期 2026-12-16；算例口径种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）。
 
 ## 事实与参数锚点：AI 辅助调试——LwIP/TCP…（D05-new-058）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LwIP/TCP 协议栈与 Socket 排错 · 记录 D05-new-058 |
-| 主题焦点 | LwIP/TCP 协议栈与 Socket 排错 场景下的故障注入与边界复现：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-058 |
+| 主题焦点 | LwIP/TCP 协议栈与 Socket 排错场景下的故障注入与边界复现：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-058 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D05-new-058 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D05-new-058 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D05-new-058 |
-| 验收指标 | 定义注入矩阵：故障类型 × 强度 × 注入时刻。 · 记录 D05-new-058 |
+| 验收指标 | 定义注入矩阵：故障类型 × 强度 × 注入时刻。· 记录 D05-new-058 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D05-new-058 |
 
 ## 协议字段与现象速查：AI 辅助调试——LwIP/TCP 协议栈与…（D05-new-058）
@@ -50,7 +49,7 @@ sources:
 
 - **事实 1：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D05-new-058）
 - **事实 2：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D05-new-058）
-- **事实 3：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-058）
+- **事实 3：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-058）
 - **事实 4：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D05-new-058）
 - **事实 5：** TCP_NODELAY 禁用 Nagle 算法可降低小包延迟；SO_RCVTIMEO 使用 struct timeval 设置接收超时。（D05-new-058）
 - **事实 6：** 故障注入清单涵盖断网、丢包、延迟、抖动、重复、乱序、断电、弱信号、错误凭据与服务器 5xx。（D05-new-058）
@@ -61,34 +60,34 @@ sources:
 
 ## 工程边界与上下文：AI 辅助调试——LwIP/TCP…（D05-new-058）
 
-本页 D05-new-058 处理「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」，对象锁定为 LwIP/TCP 协议栈与 Socket 排错，方法以 故障注入与边界复现 为主线，先固定 种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）。（记录 S0698-0278/1） 执行顺序采用单变量：先记录基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S0698-0278/2）
+本页 D05-new-058 处理「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」，对象锁定为 LwIP/TCP 协议栈与 Socket 排错，方法以故障注入与边界复现为主线，先固定种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）。（记录 S0698-0278/1） 执行顺序采用单变量：先记录基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S0698-0278/2）
 
-复核 D05-new-058 时逐字确认：定位失效阈值与错误处理路径，验证超时/重试/回滚（S0698-0278）。 围绕 D05-new-058，IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D05-new-058）；该条对应记录编号 S0698-0278。 具体到 D05-new-058：recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-058）。
+复核 D05-new-058 时逐字确认：定位失效阈值与错误处理路径，验证超时/重试/回滚（S0698-0278）。围绕 D05-new-058，IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D05-new-058）；该条对应记录编号 S0698-0278。具体到 D05-new-058：recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-058）。
 
-另一条可核验信息：LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D05-new-058）；它决定 LwIP/TCP 协议栈与 Socket 排错 的排错顺序与回退点（D05-new-058 / S0698-0278）（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。 结合 故障注入与边界复现，故障注入清单涵盖断网、丢包、延迟、抖动、重复、乱序、断电、弱信号、错误凭据与服务器 5xx。（D05-new-058）；若与预期不符，按 S0698-0278 回到原始证据定位（D05-new-058）。 本页 S0698-0278 复算样例：0xCC9A（CRC16）、106 B 载荷、-78 dBm、8 s、1018/338 token、USD 0.000711，记录于 D05-new-058。
+另一条可核验信息：LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D05-new-058）；它决定 LwIP/TCP 协议栈与 Socket 排错的排错顺序与回退点（D05-new-058 / S0698-0278）（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。结合故障注入与边界复现，故障注入清单涵盖断网、丢包、延迟、抖动、重复、乱序、断电、弱信号、错误凭据与服务器 5xx。（D05-new-058）；若与预期不符，按 S0698-0278 回到原始证据定位（D05-new-058）。本页 S0698-0278 复算样例：0xCC9A（CRC16）、106 B 载荷、-78 dBm、8 s、1018/338 token、USD 0.000711，记录于 D05-new-058。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。（记录 S0698-0278/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D05-new-058 记录不得只留结论。（记录 S0698-0278/4）
 
-现场记录要点：注入强度按阶梯递增（丢包 1%→5%→10%），记录首次失效阈值而非只测极限。（D05-new-058）；填写时附上 D05-new-058 与编号 S0698-0278。 在执行记录中补充：种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）（D05-new-058），并由 D05-new-058 的验收清单核对（S0698-0278）。 记录 D05-new-058 的关键前提：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK；对应 S0698-0278 的证据文件。 本页 D05-new-058 的种子算例（S0698-0278）：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（USD 0.000711）。
+现场记录要点：注入强度按阶梯递增（丢包 1%→5%→10%），记录首次失效阈值而非只测极限。（D05-new-058）；填写时附上 D05-new-058 与编号 S0698-0278。在执行记录中补充：种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）（D05-new-058），并由 D05-new-058 的验收清单核对（S0698-0278）。记录 D05-new-058 的关键前提：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK；对应 S0698-0278 的证据文件。本页 D05-new-058 的种子算例（S0698-0278）：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（USD 0.000711）。
 
-把「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」当作一次可复跑的小工程（D05-new-058）：对象 LwIP/TCP 协议栈与 Socket 排错，关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用 故障注入与边界复现 固定变量。（记录 S0698-0278/5） 编号 S0698-0278（D05-new-058）的算例条件：CRC16=0xCC9A，帧长 106 B，信号 -78 dBm，重试退避 8 s，预算 1018+338 token（USD 0.000711）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。（记录 S0698-0278/6）
+把「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」当作一次可复跑的小工程（D05-new-058）：对象 LwIP/TCP 协议栈与 Socket 排错，关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用故障注入与边界复现固定变量。（记录 S0698-0278/5） 编号 S0698-0278（D05-new-058）的算例条件：CRC16=0xCC9A，帧长 106 B，信号 -78 dBm，重试退避 8 s，预算 1018+338 token（USD 0.000711）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。（记录 S0698-0278/6）
 
-检查 D05-new-058 时不要漏掉：串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入；把它对应到编号 S0698-0278 的命令输出。 从 LwIP/TCP 协议栈与 Socket 排错 的观测点出发，典型故障现象：recv 长期返回 0 或 EAGAIN；D05-new-058 的复跑结果记入 S0698-0278。 围绕 D05-new-058，日志样例：E (14200) tcp: esp_transport_read: sock=54 select timeout=1000；该条对应记录编号 S0698-0278。
+检查 D05-new-058 时不要漏掉：串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入；把它对应到编号 S0698-0278 的命令输出。从 LwIP/TCP 协议栈与 Socket 排错的观测点出发，典型故障现象：recv 长期返回 0 或 EAGAIN；D05-new-058 的复跑结果记入 S0698-0278。围绕 D05-new-058，日志样例：E (14200) tcp: esp_transport_read: sock=54 select timeout=1000；该条对应记录编号 S0698-0278。
 
 ## 操作要点（8 条）（D05-new-058）
 
-1. **范围与完成定义。** 处理「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」时先固定完成定义：以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并满足「定义注入矩阵：故障类型 × 强度 × 注入时刻。」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。 记录 D05-new-058：对象 LwIP/TCP 协议栈与 Socket 排错，方法 故障注入与边界复现，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。 本页输入标识 fault-inject-lwip-tcp，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711） 仅用于说明计算口径。 核验口径 D05-new-058：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-new-058：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 定义注入矩阵：故障类型 × 强度 × 注入时刻。 与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-new-058）：定义注入矩阵：故障类型 × 强度 × 注入时刻。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D05-new-058）：未设置 recv/send 超时导致任务永久阻塞；次级风险 LwIP pbuf/socket 池配置过小或泄漏。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D05-new-058）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D05-new-058）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」时先固定完成定义：以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并满足「定义注入矩阵：故障类型 × 强度 × 注入时刻。」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。记录 D05-new-058：对象 LwIP/TCP 协议栈与 Socket 排错，方法故障注入与边界复现，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。本页输入标识 fault-inject-lwip-tcp，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711） 仅用于说明计算口径。核验口径 D05-new-058：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-new-058：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖定义注入矩阵：故障类型 × 强度 × 注入时刻。与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-new-058）：定义注入矩阵：故障类型 × 强度 × 注入时刻。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D05-new-058）：未设置 recv/send 超时导致任务永久阻塞；次级风险 LwIP pbuf/socket 池配置过小或泄漏。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D05-new-058）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D05-new-058）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D05-new-058）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 故障注入与边界复现 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-058）（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与故障注入与边界复现的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-058）（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -122,8 +121,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
 | 检查维度 2 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
 | 检查维度 3 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
-| 检查维度 4 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：定义注入矩阵：故障类型 × 强度 × 注入时刻。 | 是否满足「定义注入矩阵：故障类型 × 强度 × 注入时刻。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-058） |
-| 检查维度 5 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：记录基线指标后逐项注入并保存日志/抓包。 | 是否满足「记录基线指标后逐项注入并保存日志/抓包。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-058） |
+| 检查维度 4 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：定义注入矩阵：故障类型 × 强度 × 注入时刻。| 是否满足「定义注入矩阵：故障类型 × 强度 × 注入时刻。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-058） |
+| 检查维度 5 | 「AI 辅助调试——LwIP/TCP 协议栈与…」核对：记录基线指标后逐项注入并保存日志/抓包。| 是否满足「记录基线指标后逐项注入并保存日志/抓包。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-058） |
 
 ## 资源与成本口径（D05-new-058）
 
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D05-new-058）
 
-- **误区 1：** 把「未设置 recv/send 超时导致任务永久阻塞」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-058）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-058）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D05-new-058）。 纠正：TCP 未处理部分读/写与 EAGAIN（记录 D05-new-058）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 LwIP pbuf/socket 池配置过小或泄漏，必须保留失败输出与 diff（D05-new-058）。 纠正：注入后未清理 qdisc/路由导致后续结果全部污染；只测单一故障不测叠加（记录 D05-new-058）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711） 仅作口径说明，上板需仪器与环境记录（D05-new-058）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D05-new-058）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-058）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-058）。
+- **误区 1：** 把「未设置 recv/send 超时导致任务永久阻塞」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-058）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-058）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D05-new-058）。纠正：TCP 未处理部分读/写与 EAGAIN（记录 D05-new-058）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 LwIP pbuf/socket 池配置过小或泄漏，必须保留失败输出与 diff（D05-new-058）。纠正：注入后未清理 qdisc/路由导致后续结果全部污染；只测单一故障不测叠加（记录 D05-new-058）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 698 示例：帧长 106 B、CRC16=0xCC9A、RSSI -78 dBm、退避 8 s、输入约 1018 token/输出约 338 token（示例单价折算 USD 0.000711） 仅作口径说明，上板需仪器与环境记录（D05-new-058）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D05-new-058）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-058）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-058）。
 
 ## 验收核对表（D05-new-058）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 10% 丢包下重连/重试成功（D05-new-058）
 - [ ] 任意分片下协议解析 100% 通过（D05-new-058）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D05-new-058）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D05-new-058）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D05-new-058）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-058）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-058）
 
 ## 关联阅读（D05-new-058）
 
-- R05 配套深化页：[r05-deepen-058-fault-inject-lwip-tcp-handoff.md](r05-deepen-058-fault-inject-lwip-tcp-handoff.md)
+- 配套深化页：[r05-deepen-058-fault-inject-lwip-tcp-handoff.md](r05-deepen-058-fault-inject-lwip-tcp-handoff.md)
 - 同模块关联：[r05-025-hypothesis-loop-mqtt-tls.md](r05-025-hypothesis-loop-mqtt-tls.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,7 +166,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D05-new-058）
 
-以下来源用于「AI 辅助调试——LwIP/TCP 协议栈与 Socket…」R05 口径核对（记录 D05-new-058），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。
+以下来源用于「AI 辅助调试——LwIP/TCP 协议栈与 Socket…」 口径核对（记录 D05-new-058），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×故障注入与边界复现」）。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-058）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-058）
@@ -175,3 +174,7 @@ git diff --stat && git diff --check
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-058）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-058）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-058）
+
+---
+
+**上一篇**：[抓包与仪器协作取证：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收](./r05-057-instrument-capture-lwip-tcp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[LwIP/TCP 协议栈与 Socket 排错寄存器/配置差异对比：证据、命令与回归](./r05-059-register-diff-lwip-tcp.md)

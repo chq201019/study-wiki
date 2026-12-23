@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：框架/SDK 迁移——R06 失败案例、复现验证与清单"
-description: "框架/SDK 迁移：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "framework", "deepen"]
+title: "深化：AI 辅助重构与迁移：框架/SDK 迁移—— 失败案例、复现验证与清单"
+description: "框架/SDK 迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "framework"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-003-framework-migration.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：框架/SDK 迁移——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：框架/SDK 迁移—— 失败案例、复现验证与清单
 
-跟踪 hvbg69：超时 215 ms，样本 79 条，偏移 0xED58，电流 848 mA，电压 1.8 V，接口 DMA。 复核 hvbg69：接口 ADC，温度 88 °C，校验 0x8B3C，电压 3.2 V；主题 框架/SDK 迁移。 核对 hvbg69：步长 39 KB，电流 664 mA，超时 193 ms，样本 21 份，电压 2.6 V。
+跟踪 hvbg69：超时 215 ms，样本 79 条，偏移 0xED58，电流 848 mA，电压 1.8 V，接口 DMA。复核 hvbg69：接口 ADC，温度 88 °C，校验 0x8B3C，电压 3.2 V；主题框架/SDK 迁移。核对 hvbg69：步长 39 KB，电流 664 mA，超时 193 ms，样本 21 份，电压 2.6 V。
 
 ## 适用范围与核验口径（nzrauv）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 hvbg69：校验 0x25AC；重试 5 次；阈值 95 %；偏移 0xC5AF。 验收 hvbg69：总线 SPI；掩码 0xBA3D；功率 301 mW；校验 0x96F0；样本 76 条。 复核 hvbg69：电流 296 mA、功率 606 mW、校验 0x8B3C、时钟 9 MHz、阈值 55 %、偏移 0x3957。
+验收 hvbg69：校验 0x25AC；重试 5 次；阈值 95 %；偏移 0xC5AF。验收 hvbg69：总线 SPI；掩码 0xBA3D；功率 301 mW；校验 0x96F0；样本 76 条。复核 hvbg69：电流 296 mA、功率 606 mW、校验 0x8B3C、时钟 9 MHz、阈值 55 %、偏移 0x3957。
 
 ## 核心要点（8 条）（nzrauv）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-003） |
 | `pytest -q tests/test_framework_migration.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-003） |
 
-记录 hvbg69：温度 18 °C，样本 105 条，超时 311 ms，电压 3.5 V，偏移 0x47C2。 配置 hvbg69：温度 56 °C、偏移 0xEE77、步长 24 B、频率 373 kHz、超时 380 ms。 复核 hvbg69：功率 828 mW，时钟 73 MHz，掩码 0x8BAE，样本 52 条，校验 0x6EAA，温度 37 °C。
+记录 hvbg69：温度 18 °C，样本 105 条，超时 311 ms，电压 3.5 V，偏移 0x47C2。配置 hvbg69：温度 56 °C、偏移 0xEE77、步长 24 B、频率 373 kHz、超时 380 ms。复核 hvbg69：功率 828 mW，时钟 73 MHz，掩码 0x8BAE，样本 52 条，校验 0x6EAA，温度 37 °C。
 
 ```bash
 # 主题：框架/SDK 迁移（D08-deepen-003）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000702A / 72 MHz / 52 ms / 3.4 V / 72% / 106 KB / R06-D08 / E0987 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000702A / 72 MHz / 52 ms / 3.4 V / 72% / 106 KB / E0987 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nzrauv）
 
-记录 hvbg69：阈值 55 %，功率 477 mW，频率 721 kHz，样本 87 组，重试 1 轮。 示例 hvbg69：超时 300 ms，电流 478 mA，电压 2.3 V，校验 0x96F0，接口 SPI。 基线 hvbg69：温度 64 °C、掩码 0xBA3D、接口 GPIO、重试 6 轮；命令 pytest -q。
+记录 hvbg69：阈值 55 %，功率 477 mW，频率 721 kHz，样本 87 组，重试 1 轮。示例 hvbg69：超时 300 ms，电流 478 mA，电压 2.3 V，校验 0x96F0，接口 SPI。基线 hvbg69：温度 64 °C、掩码 0xBA3D、接口 GPIO、重试 6 轮；命令 pytest -q。
 
-基线 hvbg69：温度 91 °C，超时 457 ms，步长 63 B，功率 120 mW。 配置 hvbg69：功率 723 mW，样本 75 份，偏移 0xED58，电流 675 mA。 跟踪 hvbg69：步长 26 B、掩码 0xBA3D、电压 2.8 V、超时 251 ms。
+基线 hvbg69：温度 91 °C，超时 457 ms，步长 63 B，功率 120 mW。配置 hvbg69：功率 723 mW，样本 75 份，偏移 0xED58，电流 675 mA。跟踪 hvbg69：步长 26 B、掩码 0xBA3D、电压 2.8 V、超时 251 ms。
 
-跟踪 hvbg69：样本 77 组；总线 I2C；掩码 0x8BAE；超时 384 ms；校验 0x6EAA；电流 847 mA。 复核 hvbg69：频率 232 kHz，步长 24 KB，偏移 0xED58，电压 2.5 V，超时 546 ms，总线 GPIO。 示例 hvbg69：电流 562 mA，时钟 35 MHz，超时 183 ms，阈值 87 %，接口 I2C，掩码 0x1739。 跟踪 hvbg69：功率 97 mW，电流 207 mA，样本 22 条，步长 15 KB。 示例 hvbg69：样本 85 组；超时 385 ms；掩码 0x8BAE；总线 GPIO；电流 123 mA。
+跟踪 hvbg69：样本 77 组；总线 I2C；掩码 0x8BAE；超时 384 ms；校验 0x6EAA；电流 847 mA。复核 hvbg69：频率 232 kHz，步长 24 KB，偏移 0xED58，电压 2.5 V，超时 546 ms，总线 GPIO。示例 hvbg69：电流 562 mA，时钟 35 MHz，超时 183 ms，阈值 87 %，接口 I2C，掩码 0x1739。跟踪 hvbg69：功率 97 mW，电流 207 mA，样本 22 条，步长 15 KB。示例 hvbg69：样本 85 组；超时 385 ms；掩码 0x8BAE；总线 GPIO；电流 123 mA。
 
 ## 关联阅读（nzrauv）
 
-- R06 基础页：[r06-003-framework-migration.md](r06-003-framework-migration.md)
-- 同模块 R06 关联页（D08-new-006）：[r06-006-test-protection-net.md](r06-006-test-protection-net.md)
+- 基础页：[r06-003-framework-migration.md](r06-003-framework-migration.md)
+- 同模块关联页（D08-new-006）：[r06-006-test-protection-net.md](r06-006-test-protection-net.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nzrauv）
 
-基线 hvbg69：温度 77 °C；校验 0x2D28；接口 PWM；样本 45 份；掩码 0x8F16。 示例 hvbg69：接口 GPIO；步长 23 KB；电压 2.6 V；样本 96 条。 配置 hvbg69：步长 19 B、频率 31 kHz、接口 SPI、电流 895 mA、阈值 82 %、功率 358 mW。 示例 hvbg69：频率 651 kHz，阈值 79 %，温度 30 °C，重试 7 次，超时 444 ms，步长 54 KB。 提醒 hvbg69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「框架/SDK 迁移」记录不符以官方最新页面为准。 核对 hvbg69：记录 D08-deepen-003 的主题为「框架/SDK 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
+基线 hvbg69：温度 77 °C；校验 0x2D28；接口 PWM；样本 45 份；掩码 0x8F16。示例 hvbg69：接口 GPIO；步长 23 KB；电压 2.6 V；样本 96 条。配置 hvbg69：步长 19 B、频率 31 kHz、接口 SPI、电流 895 mA、阈值 82 %、功率 358 mW。示例 hvbg69：频率 651 kHz，阈值 79 %，温度 30 °C，重试 7 次，超时 444 ms，步长 54 KB。提醒 hvbg69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「框架/SDK 迁移」记录不符以官方最新页面为准。核对 hvbg69：记录 D08-deepen-003 的主题为「框架/SDK 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：API 迁移与兼容层—— 失败案例、复现验证与清单](./r06-deepen-002-api-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：遗留代码依赖地图—— 失败案例、复现验证与清单](./r06-deepen-004-legacy-understanding.md)

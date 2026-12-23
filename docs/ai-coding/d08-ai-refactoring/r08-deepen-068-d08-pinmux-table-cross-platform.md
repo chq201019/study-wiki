@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：引脚复用表迁移与冲突检查——跨平台核验与证据复核"
-description: "深化重构·跨平台核验：引脚复用表迁移与冲突检查（嵌入式 HAL/BSP/SDK 迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "embedded-bsp", "pinmux-table", "deepen"]
+title: "深化重构：引脚复用表迁移与冲突检查——跨平台核验与证据复核"
+description: "深化重构·跨平台核验：引脚复用表迁移与冲突检查（嵌入式 HAL/BSP/SDK 迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "embedded-bsp", "pinmux-table"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-068-embedded-bsp-pinmux-table.md"
 refactor_group: "嵌入式 HAL/BSP/SDK 迁移"
 refactor_kind: "嵌入式 HAL/BSP/SDK 迁移"
@@ -22,9 +20,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：引脚复用表迁移与冲突检查——跨平台核验与证据复核
+# 深化重构：引脚复用表迁移与冲突检查——跨平台核验与证据复核
 
-口径 dwbm55 锁定 总线 CAN；版本 v3.9.3，且帧率 107 fps | 电流 1409 mA 并回写 输出格式。 口径 dwbm55 提示：「深化重构·跨平台核验：引脚复用表迁移与冲突检查（嵌入式 HAL/BSP/」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D068）。 抽检 dwbm55 把「深化重构·跨平台核验：引脚复用表迁移与冲突检查（」的依赖版本拆为可复算项，其中 阈值 88 %，样本 449 份 | 耗时 605 ms；另总线 I2C，同时依赖 21 项，且误差 103 ppm；误报率 20 %。
+口径 dwbm55 锁定总线 CAN；版本 v3.9.3，且帧率 107 fps | 电流 1409 mA 并回写输出格式。口径 dwbm55 提示：「深化重构·跨平台核验：引脚复用表迁移与冲突检查（嵌入式 HAL/BSP/」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D068）。抽检 dwbm55 把「深化重构·跨平台核验：引脚复用表迁移与冲突检查（」的依赖版本拆为可复算项，其中阈值 88 %，样本 449 份 | 耗时 605 ms；另总线 I2C，同时依赖 21 项，且误差 103 ppm；误报率 20 %。
 
 ## 适用范围与核验口径（dwbm55）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 dwbm55 锁定 并发 30 通道，误报率 14 %；另步长 2219 byte | 依赖 20 个 / 超时 1104 ms；另掩码 0x7E53；并误差 36 % 并回写 并发共享状态。 在帧缓冲对齐步骤中，抽查 dwbm55 先固定 漏报率 5 %；帧率 49 fps，温度 87 °C；用例 83 个 再登记 特性开关。 比对 dwbm55 对 并发共享状态 设置阈值并记录 重试 3 轮；分辨率 x480，端口 :3000；并校验 0xD720，且总线 CAN，同时阈值 64 %；地址 0x200078A8。
+回归 dwbm55 锁定并发 30 通道，误报率 14 %；另步长 2219 byte | 依赖 20 个 / 超时 1104 ms；另掩码 0x7E53；并误差 36 % 并回写并发共享状态。在帧缓冲对齐步骤中，抽查 dwbm55 先固定漏报率 5 %；帧率 49 fps，温度 87 °C；用例 83 个再登记特性开关。比对 dwbm55 对并发共享状态设置阈值并记录重试 3 轮；分辨率 x480，端口 :3000；并校验 0xD720，且总线 CAN，同时阈值 64 %；地址 0x200078A8。
 
 ## 核心要点（8 条）（dwbm55）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D068） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D068） |
 
-复算 dwbm55 把 调用图 映射为 配置默认值，并核对 重试 6 次，且阈值 57 % / 采样率 74 kHz；另漏报率 6 %；并深度 7 级 / 版本 v5.9.0；并帧率 80 fps。 跟踪 dwbm55 在张量量化审查中记录 行号 146 L，且电压 4.4 V，步长 268 KB，电流 560 mA / 覆盖率 60 %；芯片 STM32G4 170 MHz；阈值 87 %。 记录 dwbm55 锁定 分辨率 x240，功率 564 mW / 校验 0xF9AA，同时阈值 45 %；超时 835 ms，并发 3 任务 | 地址 0x2003CCD8 并回写 输入边界。
+复算 dwbm55 把调用图映射为配置默认值，并核对重试 6 次，且阈值 57 % / 采样率 74 kHz；另漏报率 6 %；并深度 7 级 / 版本 v5.9.0；并帧率 80 fps。跟踪 dwbm55 在张量量化审查中记录行号 146 L，且电压 4.4 V，步长 268 KB，电流 560 mA / 覆盖率 60 %；芯片 STM32G4 170 MHz；阈值 87 %。记录 dwbm55 锁定分辨率 x240，功率 564 mW / 校验 0xF9AA，同时阈值 45 %；超时 835 ms，并发 3 任务 | 地址 0x2003CCD8 并回写输入边界。
 
 ```diff
 @@ bsp/board_v2.c @@
@@ -75,12 +73,12 @@ sources:
 +   {LCD_DC_PIN, PINMUX_GPIO}, {I2S_BCLK_PIN, PINMUX_I2S0},
   };
 + /* 时钟树复核：PLL 160 MHz -> I2S 48 kHz 分频 = 24 */
-# R08 重构迁移：D08-D068 | 主题 引脚复用表迁移与冲突检查 | 批次 嵌入式 HAL/BSP/SDK 迁移 | 样本 40 | 阈值 77% | 复核角度：跨平台核验
+#  重构迁移：D08-D068 | 主题 引脚复用表迁移与冲突检查 | 批次 嵌入式 HAL/BSP/SDK 迁移 | 样本 40 | 阈值 77% | 复核角度：跨平台核验
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：引脚复用表迁移与冲突检查（D08-D068）
+#  测试保护网与双轨验证：引脚复用表迁移与冲突检查（D08-D068）
 set -euo pipefail
 git rev-parse HEAD > reports/embedded-bsp-pinmux-table-cross-platform_baseline.txt
 pytest -q -k pinmux_table_40 --junitxml=reports/embedded-bsp-pinmux-table-cross-platform_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D068"
 ```
 
 ```yaml
-# R08 回滚方案：引脚复用表迁移与冲突检查（D08-D068）
+#  回滚方案：引脚复用表迁移与冲突检查（D08-D068）
 rollback:
   flag: "feature_flag_pinmux_table"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（dwbm55）
 
-- **事实 1：** 重构迁移主题：嵌入式 HAL/BSP/SDK 迁移 / 引脚复用表迁移与冲突检查；页面类型 独立深化；核验日期 2026-12-17（0x0D73 / 0x4002E270 / 77 ms / 2.0 V / PWM / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 80 MHz / 102 mA / 92 mW / 97 ppm / 82 °C / 5 bit / 80 byte / 296 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D068）
+- **事实 1：** 重构迁移主题：嵌入式 HAL/BSP/SDK 迁移 / 引脚复用表迁移与冲突检查；页面类型独立深化；核验日期 2026-12-17（0x0D73 / 0x4002E270 / 77 ms / 2.0 V / PWM / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 80 MHz / 102 mA / 92 mW / 97 ppm / 82 °C / 5 bit / 80 byte / 296 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D068）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 40 条，记录 reports/embedded-bsp-pinmux-table-cross-platform_before.xml（0x0385 / 0x40003950 / 90 ms / 2.1 V / DMA / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 81 MHz / 105 mA / 99 mW / 98 ppm / 87 °C / 6 bit / 81 byte / 297 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D068）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x054A / 0x40015438 / 103 ms / 2.2 V / DSI / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 82 MHz / 108 mA / 106 mW / 99 ppm / 92 °C / 7 bit / 82 byte / 298 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D068）
 - **事实 4：** 双轨验证：比对 64 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0271 / 0x4000BBEC / 116 ms / 2.3 V / SDIO / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 83 MHz / 111 mA / 113 mW / 100 ppm / 97 °C / 8 bit / 83 byte / 299 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D068）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000408E / 48 MHz / 152 ms / 3.1 V / 78% / 206 KB / 48 kHz / 16 bit / R08-D08 / E0503 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000408E / 48 MHz / 152 ms / 3.1 V / 78% / 206 KB / 48 kHz / 16 bit / E0503 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dwbm55）
 
-针对证据归档场景，标注 dwbm55 复算 温度 70 °C；阈值 85 % / 芯片 RP2040 133 MHz、电压 24.8 V。 基线 dwbm55 围绕 日志字段 与 回滚演练 核对：超时 935 ms；采样率 165 kHz；频率分频 196，同时校验 0x7228 / 电压 15.4 V、偏移 0x052C；另功率 250 mW。 按 D08-D068 dwbm55 口径，依赖地图 给出 覆盖率 99 %，同时掩码 0xEC6B、阈值 98 %，芯片 ATmega328P 16 MHz | 队列 14 项。
+针对证据归档场景，标注 dwbm55 复算温度 70 °C；阈值 85 % / 芯片 RP2040 133 MHz、电压 24.8 V。基线 dwbm55 围绕日志字段与回滚演练核对：超时 935 ms；采样率 165 kHz；频率分频 196，同时校验 0x7228 / 电压 15.4 V、偏移 0x052C；另功率 250 mW。按 D08-D068 dwbm55 口径，依赖地图给出覆盖率 99 %，同时掩码 0xEC6B、阈值 98 %，芯片 ATmega328P 16 MHz | 队列 14 项。
 
-采样 dwbm55 锁定 行号 172 L | 端口 spidev0.0 / 超时 523 ms；电压 2.1 V；另频率分频 121、覆盖率 71 % 并回写 输入边界。 针对显示时序场景，示例 dwbm55 复算 耗时 573 ms；分辨率 x480、端口 :8080；漏报率 3 %。 核对 D08-D068 dwbm55 的 显示时序 结论：温度 64 °C / 掩码 0x2058，校验 0xDFB6；帧率 112 fps | 采样率 185 kHz；并总线 I2S、端口 :3000。
+采样 dwbm55 锁定行号 172 L | 端口 spidev0.0 / 超时 523 ms；电压 2.1 V；另频率分频 121、覆盖率 71 % 并回写输入边界。针对显示时序场景，示例 dwbm55 复算耗时 573 ms；分辨率 x480、端口 :8080；漏报率 3 %。核对 D08-D068 dwbm55 的显示时序结论：温度 64 °C / 掩码 0x2058，校验 0xDFB6；帧率 112 fps | 采样率 185 kHz；并总线 I2S、端口 :3000。
 
-围绕 显示时序 与 迁移批次，配置 dwbm55 留档 版本 v1.8.3，同时队列 26 条；并地址 0x60010620 / 耗时 63 ms；并总线 UART。 针对显示时序场景，拆解 dwbm55 复算 版本 v1.3.3；误差 11 %；并掩码 0xDBAA；另误报率 10 %；另阈值 55 %；队列 41 条、线程 RGB565。
+围绕显示时序与迁移批次，配置 dwbm55 留档版本 v1.8.3，同时队列 26 条；并地址 0x60010620 / 耗时 63 ms；并总线 UART。针对显示时序场景，拆解 dwbm55 复算版本 v1.3.3；误差 11 %；并掩码 0xDBAA；另误报率 10 %；另阈值 55 %；队列 41 条、线程 RGB565。
 
 - 本页属于 D08 AI 辅助重构与迁移的嵌入式 HAL/BSP/SDK 迁移，主题「引脚复用表迁移与冲突检查 / 嵌入式 HAL/BSP/SDK 迁移」，记录号 D08-D068，样本 40 条（D08-D068 / 样本 112 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「跨平台核验」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-068-embedded-bsp-pinmux-table.md（D08-D068 / 样本 129 / 阈值 90% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（dwbm55）
 
-- R08 基础页：[r08-068-embedded-bsp-pinmux-table.md](r08-068-embedded-bsp-pinmux-table.md)
-- 同模块 R08 关联页（D08-N020）：[r08-020-test-net-contract-snapshot.md](r08-020-test-net-contract-snapshot.md)
+- 基础页：[r08-068-embedded-bsp-pinmux-table.md](r08-068-embedded-bsp-pinmux-table.md)
+- 同模块关联页（D08-N020）：[r08-020-test-net-contract-snapshot.md](r08-020-test-net-contract-snapshot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dwbm55）
@@ -219,3 +217,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：BSP 板级初始化移植——失败回退记录与证据复核](./r08-deepen-067-d08-bsp-board-port-failure-record.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：时钟树配置迁移与复算——数据一致性与证据复核](./r08-deepen-069-d08-clock-tree-data-consistency.md)

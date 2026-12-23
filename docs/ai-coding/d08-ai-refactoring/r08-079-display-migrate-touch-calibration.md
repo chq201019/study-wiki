@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：显示驱动与图形栈迁移·触摸校准与坐标映射迁移"
-description: "显示驱动与图形栈迁移：触摸校准与坐标映射迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "display-migrate", "touch-calibration"]
+title: " 重构迁移：显示驱动与图形栈迁移·触摸校准与坐标映射迁移"
+description: "显示驱动与图形栈迁移：触摸校准与坐标映射迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "display-migrate", "touch-calibration"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "显示驱动与图形栈迁移"
@@ -20,9 +19,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：显示驱动与图形栈迁移·触摸校准与坐标映射迁移
+# 重构迁移：显示驱动与图形栈迁移·触摸校准与坐标映射迁移
 
-盘点 lwhh98 记录 依赖版本 结果：深度 7 级；分辨率 x240；校验 0x74DC / 芯片 RP2040 133 MHz。 核对 lwhh98 检查时采样 缓冲 63 byte，队列 58 项；误差 91 %、用例 80 条；样本 535 帧，关联项 依赖版本。 回归 lwhh98 围绕 依赖版本 与 迁移批次 核对：缓冲 474 byte；电压 8.3 V；并行号 628 L；深度 10 级，版本 v6.8.8，温度 74 °C，且误报率 13 %。
+盘点 lwhh98 记录依赖版本结果：深度 7 级；分辨率 x240；校验 0x74DC / 芯片 RP2040 133 MHz。核对 lwhh98 检查时采样缓冲 63 byte，队列 58 项；误差 91 %、用例 80 条；样本 535 帧，关联项依赖版本。回归 lwhh98 围绕依赖版本与迁移批次核对：缓冲 474 byte；电压 8.3 V；并行号 628 L；深度 10 级，版本 v6.8.8，温度 74 °C，且误报率 13 %。
 
 ## 适用范围与核验口径（lwhh98）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 lwhh98 把 迁移批次 映射为 错误路径，并核对 地址 0x5003BD00，且误报率 18 %，且超时 132 ms；另依赖 37 项。 样例 lwhh98 检查时采样 重试 3 轮；并偏移 0x0B0A；电压 15.2 V，同时功率 1377 mW，关联项 显示时序。 针对「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」复核 兼容接口：演练 lwhh98 给出 功率 68 mW、端口 /dev/ttyUSB1 / 并发 28 通道 / 误差 169 %；并线程 MJPEG / 耗时 308 ms。
+跟踪 lwhh98 把迁移批次映射为错误路径，并核对地址 0x5003BD00，且误报率 18 %，且超时 132 ms；另依赖 37 项。样例 lwhh98 检查时采样重试 3 轮；并偏移 0x0B0A；电压 15.2 V，同时功率 1377 mW，关联项显示时序。针对「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」复核兼容接口：演练 lwhh98 给出功率 68 mW、端口 /dev/ttyUSB1 / 并发 28 通道 / 误差 169 %；并线程 MJPEG / 耗时 308 ms。
 
 ## 核心要点（8 条）（lwhh98）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N079） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N079） |
 
-回归 lwhh98 把「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」的测试断言拆为可复算项，其中 步长 505 KB / 芯片 STM32G4 170 MHz；偏移 0x069B；频率分频 174，且线程 YUYV；帧率 105 fps。 采样 lwhh98 锁定 校验 0xD0CA，温度 27 °C | 缓冲 92 byte；种子 77167 并回写 并发共享状态。 审查 lwhh98 对 兼容接口 设置阈值并记录 行号 218 L，且误报率 3 %，且电压 3.0 V，且掩码 0x936F。
+回归 lwhh98 把「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」的测试断言拆为可复算项，其中步长 505 KB / 芯片 STM32G4 170 MHz；偏移 0x069B；频率分频 174，且线程 YUYV；帧率 105 fps。采样 lwhh98 锁定校验 0xD0CA，温度 27 °C | 缓冲 92 byte；种子 77167 并回写并发共享状态。审查 lwhh98 对兼容接口设置阈值并记录行号 218 L，且误报率 3 %，且电压 3.0 V，且掩码 0x936F。
 
 ```diff
 @@ lcd_driver.c @@
@@ -74,12 +73,12 @@ sources:
 +     dma_write(fb + off, w * h * 2);
 +     return 0;
 + }
-# R08 重构迁移：D08-N079 | 主题 触摸校准与坐标映射迁移 | 批次 显示驱动与图形栈迁移 | 样本 12 | 阈值 87%
+#  重构迁移：D08-N079 | 主题 触摸校准与坐标映射迁移 | 批次 显示驱动与图形栈迁移 | 样本 12 | 阈值 87%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：触摸校准与坐标映射迁移（D08-N079）
+#  测试保护网与双轨验证：触摸校准与坐标映射迁移（D08-N079）
 set -euo pipefail
 git rev-parse HEAD > reports/display-migrate-touch-calibration_baseline.txt
 pytest -q -k touch_calibration_12 --junitxml=reports/display-migrate-touch-calibration_before.xml
@@ -90,7 +89,7 @@ echo "test net PASS D08-N079"
 ```
 
 ```yaml
-# R08 回滚方案：触摸校准与坐标映射迁移（D08-N079）
+#  回滚方案：触摸校准与坐标映射迁移（D08-N079）
 rollback:
   flag: "feature_flag_touch_calibration"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -134,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（lwhh98）
 
-- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / 触摸校准与坐标映射迁移；页面类型 新写；核验日期 2026-12-17（0x060B / 0x40000694 / 121 ms / 3.4 V / I2S / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 124 MHz / 62 mA / 136 mW / 57 ppm / 31 °C / 25 bit / 124 byte / 176 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N079）
+- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / 触摸校准与坐标映射迁移；页面类型新写；核验日期 2026-12-17（0x060B / 0x40000694 / 121 ms / 3.4 V / I2S / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 124 MHz / 62 mA / 136 mW / 57 ppm / 31 °C / 25 bit / 124 byte / 176 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N079）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 12 条，记录 reports/display-migrate-touch-calibration_before.xml（0x013E / 0x4003FC0C / 134 ms / 3.5 V / ADC / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 125 MHz / 65 mA / 143 mW / 58 ppm / 36 °C / 26 bit / 125 byte / 177 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N079）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0535 / 0x40019548 / 147 ms / 1.8 V / SDIO / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 126 MHz / 68 mA / 150 mW / 59 ppm / 41 °C / 27 bit / 126 byte / 178 Hz / 12 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N079）
 - **事实 4：** 双轨验证：比对 36 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A11 / 0x40006090 / 160 ms / 1.9 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 127 MHz / 71 mA / 157 mW / 60 ppm / 46 °C / 28 bit / 127 byte / 179 Hz / 15 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N079）
@@ -182,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000205A / 32 MHz / 100 ms / 3.3 V / 60% / 154 KB / 48 kHz / 16 bit / R08-D08 / E01080 / 15 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000205A / 32 MHz / 100 ms / 3.3 V / 60% / 154 KB / 48 kHz / 16 bit / E01080 / 15 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lwhh98）
 
-证据 lwhh98 说明：涉及「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N079）。 归档 lwhh98 将 资源释放路径、特性开关 与 用例 78 个，步长 776 byte；超时 1038 ms；另误差 99 ppm | 频率 239 Hz，功率 1685 mW；并依赖 21 个 并列比对。 围绕 并发共享状态 与 调用图，配置 lwhh98 留档 误差 165 %；频率 190 Hz，且深度 2 层 | 队列 4 项；温度 15 °C。
+证据 lwhh98 说明：涉及「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N079）。归档 lwhh98 将资源释放路径、特性开关与用例 78 个，步长 776 byte；超时 1038 ms；另误差 99 ppm | 频率 239 Hz，功率 1685 mW；并依赖 21 个并列比对。围绕并发共享状态与调用图，配置 lwhh98 留档误差 165 %；频率 190 Hz，且深度 2 层 | 队列 4 项；温度 15 °C。
 
-示例 lwhh98 把「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」的权限审计拆为可复算项，其中 耗时 620 ms；样本 381 帧，功率 582 mW；重试 4 轮，且种子 45076；并校验 0xED34，且深度 12 层。 按 D08-N079 lwhh98 口径，性能基线 给出 覆盖率 93 %，并发 24 任务、误报率 17 % / 功率 921 mW，耗时 138 ms | 超时 622 ms，且总线 DMA。 按 D08-N079 lwhh98 口径，迁移批次 给出 帧率 94 fps；误差 76 %，同时用例 14 个；依赖 20 个，重试 3 次；步长 1875 KB。
+示例 lwhh98 把「显示驱动与图形栈迁移：触摸校准与坐标映射迁移」的权限审计拆为可复算项，其中耗时 620 ms；样本 381 帧，功率 582 mW；重试 4 轮，且种子 45076；并校验 0xED34，且深度 12 层。按 D08-N079 lwhh98 口径，性能基线给出覆盖率 93 %，并发 24 任务、误报率 17 % / 功率 921 mW，耗时 138 ms | 超时 622 ms，且总线 DMA。按 D08-N079 lwhh98 口径，迁移批次给出帧率 94 fps；误差 76 %，同时用例 14 个；依赖 20 个，重试 3 次；步长 1875 KB。
 
-复核 D08-N079 的条目时，lwhh98 与 迁移批次 交叉验证 样本 610 帧，且线程 PCM；频率 9 MHz，耗时 146 ms；并重试 2 次；总线 CAN，采样率 68 Hz。 口径 lwhh98 复跑 测试保护网 检查，输出 总线 UART，耗时 80 ms / 并发 8 线程 | 用例 20 条。
+复核 D08-N079 的条目时，lwhh98 与迁移批次交叉验证样本 610 帧，且线程 PCM；频率 9 MHz，耗时 146 ms；并重试 2 次；总线 CAN，采样率 68 Hz。口径 lwhh98 复跑测试保护网检查，输出总线 UART，耗时 80 ms / 并发 8 线程 | 用例 20 条。
 
 - 本页属于 D08 AI 辅助重构与迁移的显示驱动与图形栈迁移，主题「触摸校准与坐标映射迁移 / 显示驱动与图形栈迁移」，记录号 D08-N079，样本 12 条（D08-N079 / 样本 72 / 阈值 83% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k touch_calibration_12 --junitxml=reports/display-migrate-touch-calibration.xml`（D08-N079 / 样本 89 / 阈值 90% / 核验日期：2026-12-17）。
@@ -206,8 +205,8 @@ rollback:
 
 ## 关联阅读（lwhh98）
 
-- R08 配套深化页：[r08-deepen-079-d08-touch-calibration-failure-record.md](r08-deepen-079-d08-touch-calibration-failure-record.md)
-- 同模块 R08 关联页（D08-N012）：[r08-012-legacy-map-dead-code-confirm.md](r08-012-legacy-map-dead-code-confirm.md)
+- 配套深化页：[r08-deepen-079-d08-touch-calibration-failure-record.md](r08-deepen-079-d08-touch-calibration-failure-record.md)
+- 同模块关联页（D08-N012）：[r08-012-legacy-map-dead-code-confirm.md](r08-012-legacy-map-dead-code-confirm.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lwhh98）
@@ -217,3 +216,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：显示驱动与图形栈迁移·LVGL 移植与双缓冲迁移](./r08-078-display-migrate-lvgl-port.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：显示驱动与图形栈迁移·背光 PWM 调光与极性迁移](./r08-080-display-migrate-backlight-pwm.md)

@@ -1,15 +1,13 @@
 ---
-title: "ESP32 家族跨型号 外设/寄存器速查表：ESP-IDF 目标配置（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-004）"
-description: "ESP32 家族跨型号 外设/寄存器速查表：ESP-IDF 目标配置；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 家族跨型号外设/寄存器速查表：ESP-IDF 目标配置（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）"
+description: "ESP32 家族跨型号外设/寄存器速查表：ESP-IDF 目标配置；适用 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 与 ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 家族跨型号 / ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 / ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 家族跨型号 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32 家族跨型号 外设/寄存器速查表：ESP-IDF 目标配置（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 · R01-004）
+# ESP32 家族跨型号外设/寄存器速查表：ESP-IDF 目标配置（ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）
 
-> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 家族跨型号（代表型号：ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4）｜ **SDK/工具链**：ESP-IDF v5.5.x 多目标构建 / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **ESP-IDF 目标配置**：关键寄存器/接口 idf.py set-target esp32s3 / esp32c3 / esp32c6 / esp32s2 / esp32；配置与用法：不同 target 生成不同 sdkconfig 与分区/链接脚本；切换 target 后需 fullclean/reconfigure；易错/边界：同一工程切 target 时旧 build 缓存会报错；使用独立 build 目录。
 2. **RNG / 模拟比较器 / 温度** 寄存器组：RNG_* / APB_SARADC / 内部温度传感器；使用要点：真随机数/内部温度（需校准，精度有限）/低功耗比较器（按型号）；限制条件：内部温度不适合作为精密测温；量产需外置温度传感器校准；初始化前先确认外设时钟/引脚复用与复位值。
 3. **SPI (FSPI/HSPI/VSPI)** — 配置入口 SPI_CMD_REG / SPI_CTRL_REG / SPI_CLK_DIV_REG / SPI_DMA_CONF_REG / SPI_W0_REG；支持 Flash QSPI/Octal、DMA 传输、多从机（每从机独立配置）；SPI2_HOST 通用；边界条件：ESP32 classic 有 HSPI/VSPI；S3/C3/C6 以 GPSPI2 为主；Flash 占用 SPI0/1 引脚；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-4. **跨型号外设矩阵**：关键寄存器/接口 按型号：ADC/DAC/LEDC/RMT/I2S/TWAI/USB/Touch/802.15.4；配置与用法：选型用官方产品对比表 + ESP-IDF Supported Targets；不要假设外设全都有；易错/边界：ESP32 classic 的 DAC/Touch/ADC2 在 S3/C3/C6 上不全部存在；迁移前列差异表。
+4. **跨型号外设矩阵**：关键寄存器/接口按型号：ADC/DAC/LEDC/RMT/I2S/TWAI/USB/Touch/802.15.4；配置与用法：选型用官方产品对比表 + ESP-IDF Supported Targets；不要假设外设全都有；易错/边界：ESP32 classic 的 DAC/Touch/ADC2 在 S3/C3/C6 上不全部存在；迁移前列差异表。
 5. **TWAI (CAN 2.0)** 寄存器组：TWAI_MODE_REG / TWAI_BUS_TIMING_0_REG / TWAI_BUS_TIMING_1_REG / TWAI_CMD_REG / TWAI_STATUS_REG；使用要点：经典 CAN 2.0B（非 CAN-FD）；需外部 3.3V CAN 收发器与 120Ω 终端；支持监听/自检模式；限制条件：总线错误计数/bus-off 恢复；不是所有型号都有 TWAI（C2 等精简型号无）；初始化前先确认外设时钟/引脚复用与复位值。
 6. **LEDC (PWM)** — 配置入口 LEDC_CHn_CONF0_REG / LEDC_CHn_HPOINT_REG / LEDC_TIMERn_CONF_REG / LEDC_DUTY_REG；高速/低速通道，支持渐变、占空比分辨率最高 20-bit（按型号），可映射到任意 GPIO；边界条件：通道数按型号（classic 16 / S3 8 / C3 6 / C6 6）；LEDC 输出频率与分辨率互相制约；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **RTC_GPIO**：关键寄存器/接口 RTC_GPIO_OUT_REG / RTC_GPIO_ENABLE_REG / RTC_GPIO_PAD_REG；配置与用法：RTC 域 GPIO 可在深睡保持与作为唤醒源；支持 RTC 中断/ULP 访问；易错/边界：数量有限（classic/S2/S3 约 GPIO0–21 中部分；C3/C6 仅 LP GPIO0–5/0–7）。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 家族跨型号 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 家族跨型号 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -81,13 +79,13 @@ void board_pin_init(void) {
 
 ## 使用与核验建议
 
-用于 ESP32 家族跨型号 项目评审时，可按「ESP-IDF 目标配置」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 ESP32 家族跨型号项目评审时，可按「ESP-IDF 目标配置」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ESP32 classic / S2 / S3 / C3 / C6 / C2 / C5 / C61 / H2 / P4 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：同一工程切 target 时旧 build 缓存会报错；使用独立 build 目录。
 - 边界条件：内部温度不适合作为精密测温；量产需外置温度传感器校准。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 ESP32 家族跨型号对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-cross-periph-001](./r01-esp32-cross-periph-001.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号外设/寄存器速查表：TWAI (CAN 2.0)（ESP32 class](./r01-esp32-cross-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号外设/寄存器速查表：模组/封装差异（ESP32 classic / S2](./r01-esp32-cross-periph-005.md)

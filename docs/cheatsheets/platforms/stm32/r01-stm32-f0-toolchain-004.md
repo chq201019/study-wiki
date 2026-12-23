@@ -1,15 +1,13 @@
 ---
-title: "STM32F0 工具链命令速查表：CMake 配置构建（Nucleo-F072RB · R01-004）"
-description: "STM32F0 工具链命令速查表：CMake 配置构建；适用 Nucleo-F072RB 与 STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F0 工具链命令速查表：CMake 配置构建（Nucleo-F072RB）"
+description: "STM32F0 工具链命令速查表：CMake 配置构建；适用 Nucleo-F072RB 与 STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F0 / Nucleo-F072RB / STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F0 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32F0 工具链命令速查表：CMake 配置构建（Nucleo-F072RB · R01-004）
+# STM32F0 工具链命令速查表：CMake 配置构建（Nucleo-F072RB）
 
-> **适用型号/版本**：STM32F0（代表型号：Nucleo-F072RB）｜ **SDK/工具链**：STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F0（代表型号：Nucleo-F072RB）｜ **SDK/工具链**：STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ bear -- make -j && clangd --check=build/compile_commands.json
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-f0-toolchain-005](./r01-stm32-f0-toolchain-005.md)
+
+---
+
+**上一篇**：[STM32F0 工具链命令速查表：pyocd 烧录（STM32F030R8T6](./r01-stm32-f0-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F0 工具链命令速查表：工具链版本（STM32F030F4P6）](./r01-stm32-f0-toolchain-005.md)

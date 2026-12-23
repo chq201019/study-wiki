@@ -1,18 +1,16 @@
 ---
-title: "STM32WB/WL 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（STM32WL55JCI7 · R03-005）"
-description: "STM32WB/WL 引脚映射速查表：I2C 主机/从机引脚角色与地址脚；适用 STM32WL55JCI7 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32WB/WL 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（STM32WL55JCI7）"
+description: "STM32WB/WL 引脚映射速查表：I2C 主机/从机引脚角色与地址脚；适用 STM32WL55JCI7 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-wb-wl"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-wb-wl"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32WB/WL / STM32WL55JCI7 / STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32WB/WL 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验）"
 ---
 
-# STM32WB/WL 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（STM32WL55JCI7 · R03-005）
+# STM32WB/WL 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（STM32WL55JCI7）
 
-> **适用型号/版本**：STM32WB/WL（代表：STM32WL55JCI7）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32WB/WL（代表：STM32WL55JCI7）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 主机/从机引脚角色与地址脚｜启动、调试与下载避让**：PA0（WKUP/EXTI0/TIM2_CH1/ADC）、PA1/PA2/PA3（TIM2_CH2/3/4/USART2） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000。
 7. **I2C 主机/从机引脚角色与地址脚｜四类总线交叉比对**：同页还需比对 SPI：SPI1/SPI2；UART：USART1/USART2/LPUART1（按型号）；CAN：无内置 CAN 控制器（SPI 外接 MCP2515 + CAN 收发器）；以免同一引脚被多总线/多外设占用。
 8. **I2C 主机/从机引脚角色与地址脚｜典型模块引脚选择**：ADC 光敏（PA1 ADC）、按键（PA0 上拉 + EXTI0） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 主机/从机引脚角色与地址脚｜中断/DMA 引脚限制**：LL_I2C_TransmitData8() 与 I2C_CR2 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 主机/从机引脚角色与地址脚｜中断/DMA 引脚限制**：LL_I2C_TransmitData8 与 I2C_CR2 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 主机/从机引脚角色与地址脚｜封装/板卡差异**：同系列不同封装或板卡（STM32WL55JCI6 等）排针引出不同；以板级原理图和 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **I2C 主机/从机引脚角色与地址脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 主机/从机引脚角色与地址脚｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32WB/WL 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验） 与 ST STM32WB55xx Reference Manual（GPIO/EXTI/NVIC/TIM/LPTIM/RCC/PWR/IPCC）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32WB/WL HAL · STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） · R03-005
+/* STM32Cube STM32WB/WL HAL · STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） · 
  * 主题: I2C 主机/从机引脚角色与地址脚 | 适用: STM32WL55JCI7 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32wbxx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,68 +79,68 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-围绕 STM32WB/WL 的「I2C 主机/从机引脚角色与地址脚」，先在实板或仿真中复验 PB6/PB7（I2C1 SCL/SDA），再对照 PB6 SCL / PB7 SDA（I2C1） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32WB/WL 的「I2C 主机/从机引脚角色与地址脚」，先在实板或仿真中复验 PB6/PB7（I2C1 SCL/SDA），再对照 PB6 SCL / PB7 SDA（I2C1） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_I2C_ERROR_ARLO（多主仲裁丢失）。
 - HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）。
 - HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）。
-- 复现边界：R03-005 的结论以 STM32CubeWB v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeWB v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeWB v1.17.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C 主机/从机引脚角色与地址脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（STM32WL55JCI7）：围绕「I2C 主机/从机引脚角色与地址脚」在 PB6/PB7（I2C1 SCL/SDA） 上搭建最小复验，记录 `arm-none-eabi-gcc --version` 的输出，并查验 `I2C_TXDR` 的读回值。
-- 任务 B：以 PB6 SCL / PB7 SDA（I2C1） 作交叉排查，对照 `I2C_CR1` 与 `PB6 SCL / PB7 SDA（I2C1）` 排查波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 PB6 SCL / PB7 SDA（I2C1） 作交叉排查，对照 `I2C_CR1` 与 `PB6 SCL / PB7 SDA（I2C1）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32WL55JCI7｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 STM32WL55JCI7｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32WB/WL | STM32WL55JCI7
+#  复核命令单 | STM32WB/WL | STM32WL55JCI7
 # 主题: I2C 主机/从机引脚角色与地址脚 | 总线: I2C | 焦点: PB6/PB7（I2C1 SCL/SDA）
 openocd -f interface/stlink.cfg -f target/stm32wbx.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 STM32CubeMX -q project.ioc
 STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB6 SCL / PB7 SDA（I2C1）；PB6/PB7（I2C1 SCL/SDA） | PB6/PB7（I2C1 SCL/SDA） / PB6 SCL / PB7 SDA（I2C1） 复用与电平核对 | R03-005-P649 |
-| 寄存器与标志 | I2C_TXDR / I2C_CR2 | 示例地址 0x58；按 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 读回 | R03-005-R774 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T563 |
-| 错误注入与恢复 | HAL_I2C_ERROR_ARLO（多主仲裁丢失） | 轮询超时 26 ms；清标志后重试并记录波形 | R03-005-E059 |
-| 复核命令与证据 | `cmake --build build --target firmware` | STM32WL55JCI7；保留日志/抓包/寄存器读回 | R03-005-C964 |
+| 本页引脚组合 | PB6 SCL / PB7 SDA（I2C1）；PB6/PB7（I2C1 SCL/SDA） | PB6/PB7（I2C1 SCL/SDA） / PB6 SCL / PB7 SDA（I2C1） 复用与电平核对 | |
+| 寄存器与标志 | I2C_TXDR / I2C_CR2 | 示例地址 0x58；按 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_ARLO（多主仲裁丢失） | 轮询超时 26 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake --build build --target firmware` | STM32WL55JCI7；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：PB6 SCL / PB7 SDA（I2C1） → I2C_TXDR → HAL_I2C_ERROR_ARLO（多主仲裁丢失） → `cmake --build build --target firmware`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-005-stm32-wb-wl-i2c-7570；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x3E 0x54 0xD8 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V500 |
-| V2 | `[S] 0x4E 0xD5 0x4C 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V486 |
-| V3 | `[S] 0x3E 0x08 0x62 0xE4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V817 |
-| V4 | `[S] 0x3E 0xCA 0x25 0x03 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V529 |
-| V5 | `[S] 0x58 0xC6 0xDE 0x43 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V214 |
-| V6 | `[S] 0x52 0x73 0x17 0x32 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V194 |
-| V7 | `[S] 0x61 0x14 0xCC 0x33 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V814 |
-| V8 | `[S] 0x2F 0x64 0x89 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V386 |
+| V1 | `[S] 0x3E 0x54 0xD8 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x4E 0xD5 0x4C 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x3E 0x08 0x62 0xE4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x3E 0xCA 0x25 0x03 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x58 0xC6 0xDE 0x43 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x52 0x73 0x17 0x32 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x61 0x14 0xCC 0x33 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x2F 0x64 0x89 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x58; SPEED=100000; BITRATE=250k; SAMPLE=77; TIMEOUT_MS=26
-echo 'R03-005 i2c stm32-wb-wl 959071'
+echo ' i2c stm32-wb-wl 959071'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-005 i2c stm32-wb-wl 959071'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-stm32-wb-wl-pinout-006.md)
-- [上一轮同类速查表 R02](./r02-stm32-wb-wl-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-wb-wl-pinout-006.md)
+- [上一轮同类速查表](./r02-stm32-wb-wl-pinout-005.md)
+
+---
+
+**上一篇**：[STM32WB/WL 引脚映射速查表：I2C 地址扫描与冲突排查引脚（STM32WL55JCI6](./r03-stm32-wb-wl-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB/WL 引脚映射速查表：I2C 总线电容与上拉电阻核算（STM32WB55RGV6](./r03-stm32-wb-wl-pinout-006.md)

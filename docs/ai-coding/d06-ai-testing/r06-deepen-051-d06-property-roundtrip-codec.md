@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·编解码往返 的 AI 生成测试审查与失败修复——种子丢失"
-description: "属性测试与不变量·编解码往返 的测试审查与失败修复（种子丢失）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·编解码往返的 AI 生成测试审查与失败修复——种子丢失"
+description: "属性测试与不变量·编解码往返的测试审查与失败修复（种子丢失）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-051-d06-property-roundtrip-codec.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "cargo test property_"
@@ -20,9 +18,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·编解码往返 的 AI 生成测试审查与失败修复——种子丢失
+# 属性测试与不变量·编解码往返的 AI 生成测试审查与失败修复——种子丢失
 
-口径 ysdr08：重试 5 次；接口 PWM；功率 713 mW；电流 371 mA；阈值 66 %；频率 155 kHz。 示例 ysdr08：电压 3.4 V；功率 207 mW；时钟 42 MHz；电流 220 mA；主题 属性测试与不变量·编解码往返 的测试审查与失败修复种子丢失。 复核 ysdr08：重试 2 次，样本 108 组，总线 DMA，掩码 0x566A，阈值 67 %。
+口径 ysdr08：重试 5 次；接口 PWM；功率 713 mW；电流 371 mA；阈值 66 %；频率 155 kHz。示例 ysdr08：电压 3.4 V；功率 207 mW；时钟 42 MHz；电流 220 mA；主题属性测试与不变量·编解码往返的测试审查与失败修复种子丢失。复核 ysdr08：重试 2 次，样本 108 组，总线 DMA，掩码 0x566A，阈值 67 %。
 
 ## 适用范围与核验口径（eykncl）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ysdr08：步长 20 B、电压 3.6 V、校验 0x48E8、超时 202 ms、温度 32 °C。 验收 ysdr08：接口 ADC；频率 789 kHz；步长 3 KB；偏移 0x0C54；功率 113 mW；样本 106 组。 核对 ysdr08：校验 0x3D2C，温度 75 °C，功率 171 mW，阈值 94 %，总线 SPI。
+复核 ysdr08：步长 20 B、电压 3.6 V、校验 0x48E8、超时 202 ms、温度 32 °C。验收 ysdr08：接口 ADC；频率 789 kHz；步长 3 KB；偏移 0x0C54；功率 113 mW；样本 106 组。核对 ysdr08：校验 0x3D2C，温度 75 °C，功率 171 mW，阈值 94 %，总线 SPI。
 
 ## 核心要点（8 条）（eykncl）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-051） |
 | `pytest -q -k roundtrip_codec --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-051） |
 
-示例 ysdr08：频率 549 kHz；功率 88 mW；电流 202 mA；重试 1 轮；温度 36 °C。 口径 ysdr08：接口 GPIO；功率 276 mW；阈值 84 %；时钟 196 MHz；温度 55 °C；频率 115 kHz。 跟踪 ysdr08：偏移 0x6067；重试 1 次；超时 469 ms；电压 2.1 V；步长 62 KB。
+示例 ysdr08：频率 549 kHz；功率 88 mW；电流 202 mA；重试 1 轮；温度 36 °C。口径 ysdr08：接口 GPIO；功率 276 mW；阈值 84 %；时钟 196 MHz；温度 55 °C；频率 115 kHz。跟踪 ysdr08：偏移 0x6067；重试 1 次；超时 469 ms；电压 2.1 V；步长 62 KB。
 
 ```python
 # AI 生成测试审查与修复（编解码往返，问题：种子丢失）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=74%, record=D06-deepen-051"
 
 ## 可核验事实清单（10 条）（eykncl）
 
-- **事实 1：** 记录 D06-deepen-051：编解码往返 使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x0759 / 40 ms / 2.4 V / CAN / E0160 / 核验日期：2026-12-17）（D06-deepen-051）
+- **事实 1：** 记录 D06-deepen-051：编解码往返使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x0759 / 40 ms / 2.4 V / CAN / E0160 / 核验日期：2026-12-17）（D06-deepen-051）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「编解码往返」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BDA / 53 ms / 2.5 V / PWM / E0163 / 核验日期：2026-12-17）（D06-deepen-051）
 - **事实 3：** 失败模式：AI 生成测试出现「种子丢失」：随机种子未固定且失败用例不可复现（0x0EE4 / 66 ms / 2.6 V / GPIO / E0166 / 核验日期：2026-12-17）（D06-deepen-051）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0BDA / 79 ms / 2.7 V / UART / E0169 / 核验日期：2026-12-17）（D06-deepen-051）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=74%, record=D06-deepen-051"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000503F / 56 MHz / 73 ms / 3.2 V / 81% / 127 KB / R06-D06 / E0681 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000503F / 56 MHz / 73 ms / 3.2 V / 81% / 127 KB / E0681 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eykncl）
 
-归档 ysdr08：接口 UART、电压 2.5 V、总线 GPIO、时钟 103 MHz、温度 21 °C。 样例 ysdr08：校验 0x3D2C，掩码 0x5977，样本 42 份，超时 377 ms，步长 6 KB，频率 748 kHz。 复核 ysdr08：重试 4 次；掩码 0x5977；校验 0x48E8；总线 I2C；样本 71 条；命令 cargo test property_。
+归档 ysdr08：接口 UART、电压 2.5 V、总线 GPIO、时钟 103 MHz、温度 21 °C。样例 ysdr08：校验 0x3D2C，掩码 0x5977，样本 42 份，超时 377 ms，步长 6 KB，频率 748 kHz。复核 ysdr08：重试 4 次；掩码 0x5977；校验 0x48E8；总线 I2C；样本 71 条；命令 cargo test property_。
 
-样例 ysdr08：样本 35 组；校验 0xFE58；电流 172 mA；步长 33 KB；温度 30 °C；总线 UART。 配置 ysdr08：超时 258 ms；步长 15 KB；偏移 0x8A7E；电流 692 mA；温度 57 °C。 示例 ysdr08：掩码 0x439A；重试 7 次；频率 271 kHz；功率 897 mW；样本 67 份。
+样例 ysdr08：样本 35 组；校验 0xFE58；电流 172 mA；步长 33 KB；温度 30 °C；总线 UART。配置 ysdr08：超时 258 ms；步长 15 KB；偏移 0x8A7E；电流 692 mA；温度 57 °C。示例 ysdr08：掩码 0x439A；重试 7 次；频率 271 kHz；功率 897 mW；样本 67 份。
 
-口径 ysdr08：偏移 0x6067；功率 837 mW；阈值 86 %；超时 395 ms；总线 PWM；掩码 0xAA7B。 验收 ysdr08：掩码 0x439A；接口 SPI；温度 70 °C；阈值 65 %；步长 60 B；电压 2.1 V。 口径 ysdr08：温度 88 °C；频率 765 kHz；重试 4 轮；偏移 0x0C54；超时 262 ms；步长 13 KB。 对照 ysdr08：阈值 84 %；接口 UART；重试 3 次；功率 839 mW；校验 0xFC13。 配置 ysdr08：重试 8 次、样本 76 组、校验 0x48E8、功率 319 mW。
+口径 ysdr08：偏移 0x6067；功率 837 mW；阈值 86 %；超时 395 ms；总线 PWM；掩码 0xAA7B。验收 ysdr08：掩码 0x439A；接口 SPI；温度 70 °C；阈值 65 %；步长 60 B；电压 2.1 V。口径 ysdr08：温度 88 °C；频率 765 kHz；重试 4 轮；偏移 0x0C54；超时 262 ms；步长 13 KB。对照 ysdr08：阈值 84 %；接口 UART；重试 3 次；功率 839 mW；校验 0xFC13。配置 ysdr08：重试 8 次、样本 76 组、校验 0x48E8、功率 319 mW。
 
 ## 关联阅读（eykncl）
 
-- R06 基础页：[r06-051-d06-property-roundtrip-codec.md](r06-051-d06-property-roundtrip-codec.md)
-- 同模块 R06 关联页（D06-new-109）：[r06-109-d06-embedded-priority-ceiling.md](r06-109-d06-embedded-priority-ceiling.md)
+- 基础页：[r06-051-d06-property-roundtrip-codec.md](r06-051-d06-property-roundtrip-codec.md)
+- 同模块关联页（D06-new-109）：[r06-109-d06-embedded-priority-ceiling.md](r06-109-d06-embedded-priority-ceiling.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eykncl）
 
-示例 ysdr08：电压 3.2 V，总线 CAN，接口 UART，时钟 96 MHz，步长 51 KB，掩码 0xAA7B。 记录 ysdr08：校验 0x3D2C，时钟 61 MHz，掩码 0xB308，重试 5 次，温度 53 °C。 示例 ysdr08：偏移 0x6067，功率 680 mW，阈值 78 %，电流 897 mA，温度 46 °C，校验 0x7B95。 配置 ysdr08：阈值 81 %、步长 32 KB、接口 GPIO、功率 684 mW。 提醒 ysdr08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·编解码往返 的测试审查与失败修复种子丢失」记录不符以官方最新页面为准。 核对 ysdr08：记录 D06-deepen-051 的主题为「属性测试与不变量·编解码往返 的测试审查与失败修复种子丢失」，命令 cargo test property_ 的退出码与原始输出需一并归档。
+示例 ysdr08：电压 3.2 V，总线 CAN，接口 UART，时钟 96 MHz，步长 51 KB，掩码 0xAA7B。记录 ysdr08：校验 0x3D2C，时钟 61 MHz，掩码 0xB308，重试 5 次，温度 53 °C。示例 ysdr08：偏移 0x6067，功率 680 mW，阈值 78 %，电流 897 mA，温度 46 °C，校验 0x7B95。配置 ysdr08：阈值 81 %、步长 32 KB、接口 GPIO、功率 684 mW。提醒 ysdr08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·编解码往返的测试审查与失败修复种子丢失」记录不符以官方最新页面为准。核对 ysdr08：记录 D06-deepen-051 的主题为「属性测试与不变量·编解码往返的测试审查与失败修复种子丢失」，命令 cargo test property_ 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·GPIO 驱动的 AI 生成测试审查与失败修复——回滚未验证](./r06-deepen-050-d06-tdd-gpio-driver.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·校验和检错的 AI 生成测试审查与失败修复——生成器过窄](./r06-deepen-052-d06-property-checksum-detect.md)

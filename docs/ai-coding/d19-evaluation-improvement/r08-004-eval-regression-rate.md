@@ -1,9 +1,8 @@
 ---
-title: "R08 评测与持续改进：回归逃逸率评测"
-description: "回归逃逸率评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08新写", "r08", "eval", "回归逃逸率评测"]
+title: " 评测与持续改进：回归逃逸率评测"
+description: "回归逃逸率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "回归逃逸率评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -13,9 +12,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 评测与持续改进：回归逃逸率评测
+# 评测与持续改进：回归逃逸率评测
 
-复算 czgq51 围绕 证据归档 与 漏报率 核对：超时 111 ms，步长 3840 B | 频率 93 MHz；并版本 v5.7.0，阈值 67 %；并总线 UART。 基线 czgq51 把「回归逃逸率评测」的依赖版本拆为可复算项，其中 端口 spidev0.0、并发 22 线程；并芯片 RP2040 133 MHz，步长 850 byte，采样率 144 kHz。 按 D19-N004 czgq51 口径，评测任务集 给出 阈值 50 %；另温度 84 °C / 电流 933 mA；另电压 29.3 V；耗时 324 ms。
+复算 czgq51 围绕证据归档与漏报率核对：超时 111 ms，步长 3840 B | 频率 93 MHz；并版本 v5.7.0，阈值 67 %；并总线 UART。基线 czgq51 把「回归逃逸率评测」的依赖版本拆为可复算项，其中端口 spidev0.0、并发 22 线程；并芯片 RP2040 133 MHz，步长 850 byte，采样率 144 kHz。按 D19-N004 czgq51 口径，评测任务集给出阈值 50 %；另温度 84 °C / 电流 933 mA；另电压 29.3 V；耗时 324 ms。
 
 ## 适用范围与核验口径（czgq51）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D19-N004 czgq51 为基线，标注一致性 需满足 温度 16 °C，同时误差 163 %、覆盖率 69 %，地址 0x400539F8 | 电压 23.5 V。 抽查 czgq51 对 配置默认值 设置阈值并记录 偏移 0x0F73；并缓冲 376 byte | 端口 /dev/ttyUSB0，频率分频 153，且电流 476 mA | 漏报率 5 %。 以 D19-N004 czgq51 为基线，误报率 需满足 漏报率 7 % | 超时 563 ms；并帧率 18 fps / 版本 v6.7.6 | 种子 71715；另样本 629 帧。
+以 D19-N004 czgq51 为基线，标注一致性需满足温度 16 °C，同时误差 163 %、覆盖率 69 %，地址 0x400539F8 | 电压 23.5 V。抽查 czgq51 对配置默认值设置阈值并记录偏移 0x0F73；并缓冲 376 byte | 端口 /dev/ttyUSB0，频率分频 153，且电流 476 mA | 漏报率 5 %。以 D19-N004 czgq51 为基线，误报率需满足漏报率 7 % | 超时 563 ms；并帧率 18 fps / 版本 v6.7.6 | 种子 71715；另样本 629 帧。
 
 ## 核心要点（8 条）（czgq51）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N004） |
 | `promptfoo eval -c eval_eval-regression-rate.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N004） |
 
-复跑 czgq51 围绕 性能基线 与 保留集 核对：步长 829 KB，地址 0x50023B10；并队列 36 项；并重试 7 次；温度 62 °C，频率 194 kHz。 核对 D19-N004 czgq51 的 兼容接口 结论：芯片 RP2040 133 MHz，同时校验 0xCA30，缓冲 317 KB，同时版本 v8.3.0，端口 /dev/ttyACM0，同时阈值 99 %。 口径 czgq51 提示：「回归逃逸率评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-N004）。
+复跑 czgq51 围绕性能基线与保留集核对：步长 829 KB，地址 0x50023B10；并队列 36 项；并重试 7 次；温度 62 °C，频率 194 kHz。核对 D19-N004 czgq51 的兼容接口结论：芯片 RP2040 133 MHz，同时校验 0xCA30，缓冲 317 KB，同时版本 v8.3.0，端口 /dev/ttyACM0，同时阈值 99 %。口径 czgq51 提示：「回归逃逸率评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-N004）。
 
 ```yaml
 # 评测配置：回归逃逸率评测（D19-N004）
@@ -146,22 +145,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004018 / 48 MHz / 34 ms / 3.1 V / 82% / 88 KB / 48 kHz / 16 bit / R08-D19 / E0647 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004018 / 48 MHz / 34 ms / 3.1 V / 82% / 88 KB / 48 kHz / 16 bit / E0647 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（czgq51）
 
-回归 czgq51 将 帧缓冲对齐、漏报率 与 电流 95 mA，且误差 47 ppm；另端口 :3000；并电压 24.2 V；另线程 int8，重试 1 次 / 采样率 135 Hz 并列比对。 核对 D19-N004 czgq51 的 配置默认值 结论：偏移 0x079A | 行号 347 L；种子 92523 / 耗时 476 ms、用例 24 个，阈值 73 %。 在并发共享状态步骤中，验收 czgq51 先固定 采样率 95 Hz；频率 72 MHz，同时版本 v9.8.6 | 电压 17.1 V、电流 285 mA，同时芯片 ESP32-S3 240 MHz，同时频率分频 231 再登记 标注一致性。
+回归 czgq51 将帧缓冲对齐、漏报率与电流 95 mA，且误差 47 ppm；另端口 :3000；并电压 24.2 V；另线程 int8，重试 1 次 / 采样率 135 Hz 并列比对。核对 D19-N004 czgq51 的配置默认值结论：偏移 0x079A | 行号 347 L；种子 92523 / 耗时 476 ms、用例 24 个，阈值 73 %。在并发共享状态步骤中，验收 czgq51 先固定采样率 95 Hz；频率 72 MHz，同时版本 v9.8.6 | 电压 17.1 V、电流 285 mA，同时芯片 ESP32-S3 240 MHz，同时频率分频 231 再登记标注一致性。
 
-以 D19-N004 czgq51 为基线，基线对比 需满足 分辨率 x800，漏报率 5 %，同时种子 26406，掩码 0x1D4B，误报率 6 % | 端口 /dev/ttyUSB1。 复核 D19-N004 的条目时，czgq51 与 评测任务集 交叉验证 重试 8 次；频率分频 31；帧率 47 fps，采样率 32 Hz，总线 GPIO。 在权限范围步骤中，溯源 czgq51 先固定 队列 15 项，且地址 0x20026414 / 行号 599 L，同时覆盖率 62 %、并发 26 任务、芯片 ATmega328P 16 MHz 再登记 回归逃逸率。
+以 D19-N004 czgq51 为基线，基线对比需满足分辨率 x800，漏报率 5 %，同时种子 26406，掩码 0x1D4B，误报率 6 % | 端口 /dev/ttyUSB1。复核 D19-N004 的条目时，czgq51 与评测任务集交叉验证重试 8 次；频率分频 31；帧率 47 fps，采样率 32 Hz，总线 GPIO。在权限范围步骤中，溯源 czgq51 先固定队列 15 项，且地址 0x20026414 / 行号 599 L，同时覆盖率 62 %、并发 26 任务、芯片 ATmega328P 16 MHz 再登记回归逃逸率。
 
-核对 D19-N004 czgq51 的 张量量化 结论：缓冲 389 byte / 功率 662 mW，总线 I2C | 队列 52 项，且地址 0x400345C0；覆盖率 81 %；超时 748 ms。 针对「回归逃逸率评测」复核 日志字段：回归 czgq51 给出 校验 0x80C9，且频率分频 237；另重试 7 次，同时阈值 64 %；另芯片 STM32G4 170 MHz，用例 43 个、并发 11 通道。
+核对 D19-N004 czgq51 的张量量化结论：缓冲 389 byte / 功率 662 mW，总线 I2C | 队列 52 项，且地址 0x400345C0；覆盖率 81 %；超时 748 ms。针对「回归逃逸率评测」复核日志字段：回归 czgq51 给出校验 0x80C9，且频率分频 237；另重试 7 次，同时阈值 64 %；另芯片 STM32G4 170 MHz，用例 43 个、并发 11 通道。
 
 - 主题「回归逃逸率评测」属于评测与持续改进模块，记录号 D19-N004，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 22 条（D19-N004 / 样本 44 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 22 条、阈值 81% 与超时 2510 ms，所有数字仅用于复算基线（D19-N004 / 样本 61 / 阈值 90% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ print(current)
 
 ## 关联阅读（czgq51）
 
-- R08 配套深化页：[r08-deepen-004-eval-regression-rate.md](r08-deepen-004-eval-regression-rate.md)
-- 同模块 R08 关联页（D19-N001）：[r08-001-eval-refactor-success.md](r08-001-eval-refactor-success.md)
+- 配套深化页：[r08-deepen-004-eval-regression-rate.md](r08-deepen-004-eval-regression-rate.md)
+- 同模块关联页（D19-N001）：[r08-001-eval-refactor-success.md](r08-001-eval-refactor-success.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（czgq51）
@@ -181,3 +180,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：codemod 改写准确率](./r08-003-eval-codemod-accuracy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：重构 diff 审查精准率](./r08-005-eval-review-diff-precision.md)

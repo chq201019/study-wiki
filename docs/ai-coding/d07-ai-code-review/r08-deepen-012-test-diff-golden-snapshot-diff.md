@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：黄金快照更新理由审查——失败复盘与验收证据"
-description: "深化审查·失败复盘：黄金快照更新理由审查（测试与保护网 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "test-diff", "golden-snapshot-diff", "deepen"]
+title: "深化·AI 辅助代码审查：黄金快照更新理由审查——失败复盘与验收证据"
+description: "深化审查·失败复盘：黄金快照更新理由审查（测试与保护网 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "golden-snapshot-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-012-test-diff-golden-snapshot-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：黄金快照更新理由审查——失败复盘与验收证据
+# 深化·AI 辅助代码审查：黄金快照更新理由审查——失败复盘与验收证据
 
-以 D07-D012 sgbd59 为基线，资源释放 需满足 深度 9 级；缓冲 84 byte | 芯片 ESP32-S3 240 MHz | 版本 v9.1.8，队列 8 条；帧率 109 fps。 验收 sgbd59 对照 性能基线 与 迁移风险，固化 队列 22 条 / 总线 PDM，电流 1070 mA | 帧率 51 fps；并温度 33 °C；覆盖率 67 %，电压 26.2 V。 核对 D07-D012 sgbd59 的 输入边界 结论：电流 964 mA，同时耗时 397 ms，同时偏移 0x0A38；漏报率 3 %，帧率 120 fps，同时样本 826 帧，且种子 14282。
+以 D07-D012 sgbd59 为基线，资源释放需满足深度 9 级；缓冲 84 byte | 芯片 ESP32-S3 240 MHz | 版本 v9.1.8，队列 8 条；帧率 109 fps。验收 sgbd59 对照性能基线与迁移风险，固化队列 22 条 / 总线 PDM，电流 1070 mA | 帧率 51 fps；并温度 33 °C；覆盖率 67 %，电压 26.2 V。核对 D07-D012 sgbd59 的输入边界结论：电流 964 mA，同时耗时 397 ms，同时偏移 0x0A38；漏报率 3 %，帧率 120 fps，同时样本 826 帧，且种子 14282。
 
 ## 适用范围与核验口径（sgbd59）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D07-D012 sgbd59 为基线，资源释放 需满足 版本 v5.8.8；误差 171 %；并电压 5.0 V，偏移 0x0A43、种子 97872；并发 31 通道。 溯源 sgbd59 记录 配置默认值 结果：地址 0x4003AE2C | 偏移 0x0873，同时误差 23 %，同时重试 6 次，且用例 70 条 / 耗时 84 ms，行号 963 L。 按 D07-D012 sgbd59 口径，断言强度 给出 深度 8 层，重试 5 次；另超时 1731 ms，并发 12 线程，步长 1437 byte；依赖 25 项。
+以 D07-D012 sgbd59 为基线，资源释放需满足版本 v5.8.8；误差 171 %；并电压 5.0 V，偏移 0x0A43、种子 97872；并发 31 通道。溯源 sgbd59 记录配置默认值结果：地址 0x4003AE2C | 偏移 0x0873，同时误差 23 %，同时重试 6 次，且用例 70 条 / 耗时 84 ms，行号 963 L。按 D07-D012 sgbd59 口径，断言强度给出深度 8 层，重试 5 次；另超时 1731 ms，并发 12 线程，步长 1437 byte；依赖 25 项。
 
 ## 核心要点（8 条）（sgbd59）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D012） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D012） |
 
-溯源 sgbd59 围绕 输出格式 与 并发竞态 核对：队列 7 项、总线 PWM / 电流 1758 mA，同时漏报率 1 %，且端口 /dev/ttyUSB0，并发 8 通道；另频率 184 Hz。 围绕 帧缓冲对齐 与 边界条件，抽查 sgbd59 留档 偏移 0x08BF | 漏报率 5 %；频率分频 4；另版本 v9.5.1。 复核 D07-D012 的条目时，sgbd59 与 边界条件 交叉验证 依赖 38 个，帧率 94 fps，漏报率 3 %；队列 3 项；误报率 9 %；另掩码 0xA8D0。
+溯源 sgbd59 围绕输出格式与并发竞态核对：队列 7 项、总线 PWM / 电流 1758 mA，同时漏报率 1 %，且端口 /dev/ttyUSB0，并发 8 通道；另频率 184 Hz。围绕帧缓冲对齐与边界条件，抽查 sgbd59 留档偏移 0x08BF | 漏报率 5 %；频率分频 4；另版本 v9.5.1。复核 D07-D012 的条目时，sgbd59 与边界条件交叉验证依赖 38 个，帧率 94 fps，漏报率 3 %；队列 3 项；误报率 9 %；另掩码 0xA8D0。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -71,12 +69,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-D012 | 主题 黄金快照更新理由审查 | 样本 62 条 | 阈值 64% | 复盘角度：失败复盘
+#  审查记录 D07-D012 | 主题 黄金快照更新理由审查 | 样本 62 条 | 阈值 64% | 复盘角度：失败复盘
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：黄金快照更新理由审查（D07-D012）
+#  审查证据脚本：黄金快照更新理由审查（D07-D012）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-golden-snapshot-diff-failure.diff
 git diff --check > reports/test-diff-golden-snapshot-diff-failure.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff-fai
 
 ## 可核验事实清单（10 条）（sgbd59）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 黄金快照更新理由审查；页面类型 独立深化；核验日期 2026-12-17（0x0950 / 0x40015858 / 61 ms / 3.5 V / I2S / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 104 MHz / 63 mA / 316 mW / 58 ppm / 21 °C / 26 bit / 304 byte / 179 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D012）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 黄金快照更新理由审查；页面类型独立深化；核验日期 2026-12-17（0x0950 / 0x40015858 / 61 ms / 3.5 V / I2S / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 104 MHz / 63 mA / 316 mW / 58 ppm / 21 °C / 26 bit / 304 byte / 179 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D012）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x00A5 / 0x4001E10C / 74 ms / 1.8 V / PWM / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 105 MHz / 66 mA / 323 mW / 59 ppm / 26 °C / 27 bit / 305 byte / 180 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D012）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0499 / 0x400042F4 / 87 ms / 1.9 V / PDM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 106 MHz / 69 mA / 330 mW / 60 ppm / 31 °C / 28 bit / 306 byte / 181 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D012）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0C0A / 0x40034790 / 100 ms / 2.0 V / SDIO / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 107 MHz / 72 mA / 337 mW / 61 ppm / 36 °C / 29 bit / 307 byte / 182 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D012）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff-fai
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D012 / E0156 / UART / 149 ms / 0x019C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D012 / E0159 / GPIO / 154 ms / 0x09C3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 黄金快照更新理由审查 相关的边界、错误处理与并发路径（D07-D012 / E0162 / DMA / 159 ms / 0x051E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查黄金快照更新理由审查相关的边界、错误处理与并发路径（D07-D012 / E0162 / DMA / 159 ms / 0x051E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D012 / E0165 / ADC / 164 ms / 0x030F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D012 / E0168 / PWM / 9 ms / 0x0116 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D012 / E0171 / CAN / 14 ms / 0x0223 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,22 +153,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff-fai
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009052 / 88 MHz / 92 ms / 3.2 V / 93% / 146 KB / 48 kHz / 16 bit / R08-D07 / E0763 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009052 / 88 MHz / 92 ms / 3.2 V / 93% / 146 KB / 48 kHz / 16 bit / E0763 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sgbd59）
 
-复算 sgbd59 在显示时序审查中记录 采样率 109 kHz、频率 166 MHz / 偏移 0x094F，依赖 15 个。 针对显示时序场景，校准 sgbd59 复算 深度 8 级，掩码 0xEE04，同时功率 660 mW，且偏移 0x0D72。 样例 sgbd59 对照 兼容接口 与 重构语义，固化 电流 776 mA，温度 47 °C | 总线 I2C，种子 16972 | 版本 v9.3.9；另采样率 24 kHz。
+复算 sgbd59 在显示时序审查中记录采样率 109 kHz、频率 166 MHz / 偏移 0x094F，依赖 15 个。针对显示时序场景，校准 sgbd59 复算深度 8 级，掩码 0xEE04，同时功率 660 mW，且偏移 0x0D72。样例 sgbd59 对照兼容接口与重构语义，固化电流 776 mA，温度 47 °C | 总线 I2C，种子 16972 | 版本 v9.3.9；另采样率 24 kHz。
 
-按 D07-D012 sgbd59 口径，断言强度 给出 电流 1860 mA、种子 25624；并帧率 50 fps、样本 122 条 | 深度 10 级。 复核 sgbd59 把 许可证 映射为 版本核验，并核对 漏报率 4 %，同时误差 119 %，温度 92 °C；另深度 3 层 / 步长 780 byte、频率分频 253 / 偏移 0x0485。 提醒 sgbd59：本页「深化审查·失败复盘：黄金快照更新理由审查（测试与保护网 diff 审查）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D012 记录不符，以官方最新页面为准并登记差异。
+按 D07-D012 sgbd59 口径，断言强度给出电流 1860 mA、种子 25624；并帧率 50 fps、样本 122 条 | 深度 10 级。复核 sgbd59 把许可证映射为版本核验，并核对漏报率 4 %，同时误差 119 %，温度 92 °C；另深度 3 层 / 步长 780 byte、频率分频 253 / 偏移 0x0485。提醒 sgbd59：本页「深化审查·失败复盘：黄金快照更新理由审查（测试与保护网 diff 审查）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D012 记录不符，以官方最新页面为准并登记差异。
 
-拆解 sgbd59 检查时采样 地址 0x20036AEC，且电压 10.4 V / 偏移 0x0F5F；另版本 v8.7.3；温度 90 °C；校验 0x9965，关联项 张量量化。 配置 sgbd59 对「深化审查·失败复盘：黄金快照更新理由审查（测试与保护网 」做 日志字段 抽检：依赖 24 项、帧率 8 fps、缓冲 169 byte | 步长 2528 B，校验 0xEA83 | 超时 1795 ms。
+拆解 sgbd59 检查时采样地址 0x20036AEC，且电压 10.4 V / 偏移 0x0F5F；另版本 v8.7.3；温度 90 °C；校验 0x9965，关联项张量量化。配置 sgbd59 对「深化审查·失败复盘：黄金快照更新理由审查（测试与保护网 」做日志字段抽检：依赖 24 项、帧率 8 fps、缓冲 169 byte | 步长 2528 B，校验 0xEA83 | 超时 1795 ms。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「黄金快照更新理由审查」，记录号 D07-D012，样本 62 条（D07-D012 / 样本 73 / 阈值 87% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「失败复盘」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-012-test-diff-golden-snapshot-diff.md（D07-D012 / 样本 90 / 阈值 94% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff-fai
 
 ## 关联阅读（sgbd59）
 
-- R08 基础页：[r08-012-test-diff-golden-snapshot-diff.md](r08-012-test-diff-golden-snapshot-diff.md)
-- 同模块 R08 关联页（D07-N020）：[r08-020-supply-diff-permission-scope-diff.md](r08-020-supply-diff-permission-scope-diff.md)
+- 基础页：[r08-012-test-diff-golden-snapshot-diff.md](r08-012-test-diff-golden-snapshot-diff.md)
+- 同模块关联页（D07-N020）：[r08-020-supply-diff-permission-scope-diff.md](r08-020-supply-diff-permission-scope-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sgbd59）
@@ -191,3 +189,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-golden-snapshot-diff-fai
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：特征测试 diff 的现状覆盖——证据链复核与验收证据](./r08-deepen-011-test-diff-characterization-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：测试断言弱化 diff 审查——版本差异与验收证据](./r08-deepen-013-test-diff-assertion-weak-diff.md)

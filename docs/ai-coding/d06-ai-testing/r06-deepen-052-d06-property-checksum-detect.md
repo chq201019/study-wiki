@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·校验和检错 的 AI 生成测试审查与失败修复——生成器过窄"
-description: "属性测试与不变量·校验和检错 的测试审查与失败修复（生成器过窄）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·校验和检错的 AI 生成测试审查与失败修复——生成器过窄"
+description: "属性测试与不变量·校验和检错的测试审查与失败修复（生成器过窄）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-052-d06-property-checksum-detect.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "pytest -q -k property"
@@ -20,9 +18,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·校验和检错 的 AI 生成测试审查与失败修复——生成器过窄
+# 属性测试与不变量·校验和检错的 AI 生成测试审查与失败修复——生成器过窄
 
-样例 mzvd56：重试 7 次；步长 60 KB；时钟 36 MHz；电压 2.9 V。 复核 mzvd56：频率 666 kHz、总线 SPI、时钟 169 MHz、电压 2.2 V、重试 8 次、掩码 0x13CB；主题 属性测试与不变量·校验和检错 的测试审查与失败修复生成器过窄。 对照 mzvd56：时钟 104 MHz，重试 7 轮，总线 I2C，样本 120 组，功率 67 mW。
+样例 mzvd56：重试 7 次；步长 60 KB；时钟 36 MHz；电压 2.9 V。复核 mzvd56：频率 666 kHz、总线 SPI、时钟 169 MHz、电压 2.2 V、重试 8 次、掩码 0x13CB；主题属性测试与不变量·校验和检错的测试审查与失败修复生成器过窄。对照 mzvd56：时钟 104 MHz，重试 7 轮，总线 I2C，样本 120 组，功率 67 mW。
 
 ## 适用范围与核验口径（flnprb）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 mzvd56：功率 225 mW；时钟 240 MHz；步长 16 KB；电压 2.1 V。 口径 mzvd56：步长 23 KB、电流 817 mA、样本 25 组、校验 0xFC50。 样例 mzvd56：步长 47 KB；样本 73 组；电流 72 mA；校验 0xFC50。
+口径 mzvd56：功率 225 mW；时钟 240 MHz；步长 16 KB；电压 2.1 V。口径 mzvd56：步长 23 KB、电流 817 mA、样本 25 组、校验 0xFC50。样例 mzvd56：步长 47 KB；样本 73 组；电流 72 mA；校验 0xFC50。
 
 ## 核心要点（8 条）（flnprb）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-052） |
 | `pytest -q -k checksum_detect --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-052） |
 
-核对 mzvd56：接口 I2C，偏移 0xC289，电流 685 mA，频率 556 kHz。 核对 mzvd56：频率 451 kHz，电流 315 mA，样本 90 份，掩码 0xDDE5。 复核 mzvd56：掩码 0x7417；超时 273 ms；温度 44 °C；样本 75 条；电流 74 mA。
+核对 mzvd56：接口 I2C，偏移 0xC289，电流 685 mA，频率 556 kHz。核对 mzvd56：频率 451 kHz，电流 315 mA，样本 90 份，掩码 0xDDE5。复核 mzvd56：掩码 0x7417；超时 273 ms；温度 44 °C；样本 75 条；电流 74 mA。
 
 ```python
 # AI 生成测试审查与修复（校验和检错，问题：生成器过窄）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=69%, record=D06-deepen-052"
 
 ## 可核验事实清单（10 条）（flnprb）
 
-- **事实 1：** 记录 D06-deepen-052：校验和检错 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0616 / 41 ms / 2.5 V / GPIO / E0179 / 核验日期：2026-12-17）（D06-deepen-052）
+- **事实 1：** 记录 D06-deepen-052：校验和检错使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0616 / 41 ms / 2.5 V / GPIO / E0179 / 核验日期：2026-12-17）（D06-deepen-052）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「校验和检错」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0246 / 54 ms / 2.6 V / ADC / E0182 / 核验日期：2026-12-17）（D06-deepen-052）
 - **事实 3：** 失败模式：AI 生成测试出现「生成器过窄」：随机种子未固定且失败用例不可复现（0x00D0 / 67 ms / 2.7 V / SPI / E0185 / 核验日期：2026-12-17）（D06-deepen-052）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0E72 / 80 ms / 2.8 V / I2C / E0188 / 核验日期：2026-12-17）（D06-deepen-052）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=69%, record=D06-deepen-052"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000305A / 40 MHz / 100 ms / 3.4 V / 86% / 154 KB / R06-D06 / E0966 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000305A / 40 MHz / 100 ms / 3.4 V / 86% / 154 KB / E0966 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（flnprb）
 
-基线 mzvd56：阈值 82 %、重试 4 次、接口 PWM、步长 16 KB。 样例 mzvd56：功率 705 mW；重试 7 次；时钟 68 MHz；超时 404 ms；样本 101 份。 口径 mzvd56：掩码 0x7417；电压 2.9 V；重试 3 次；时钟 111 MHz；电流 582 mA；阈值 66 %；命令 pytest -q -k property。
+基线 mzvd56：阈值 82 %、重试 4 次、接口 PWM、步长 16 KB。样例 mzvd56：功率 705 mW；重试 7 次；时钟 68 MHz；超时 404 ms；样本 101 份。口径 mzvd56：掩码 0x7417；电压 2.9 V；重试 3 次；时钟 111 MHz；电流 582 mA；阈值 66 %；命令 pytest -q -k property。
 
-记录 mzvd56：步长 26 B，样本 42 份，校验 0x0F78，超时 550 ms。 对照 mzvd56：时钟 175 MHz、超时 379 ms、温度 84 °C、阈值 59 %、电压 2.8 V、样本 93 份。 记录 mzvd56：电流 821 mA，接口 CAN，电压 1.8 V，超时 593 ms，温度 56 °C。
+记录 mzvd56：步长 26 B，样本 42 份，校验 0x0F78，超时 550 ms。对照 mzvd56：时钟 175 MHz、超时 379 ms、温度 84 °C、阈值 59 %、电压 2.8 V、样本 93 份。记录 mzvd56：电流 821 mA，接口 CAN，电压 1.8 V，超时 593 ms，温度 56 °C。
 
-对照 mzvd56：偏移 0x7578，超时 66 ms，阈值 86 %，温度 40 °C，电流 592 mA。 复核 mzvd56：步长 47 B，掩码 0xD416，样本 111 份，温度 23 °C。 记录 mzvd56：电压 2.2 V；电流 881 mA；时钟 129 MHz；总线 CAN；温度 19 °C；步长 63 KB。 复核 mzvd56：超时 540 ms，样本 103 组，阈值 76 %，功率 123 mW。 配置 mzvd56：电压 3.0 V；步长 56 B；频率 118 kHz；电流 74 mA；重试 1 轮；偏移 0x48E2。
+对照 mzvd56：偏移 0x7578，超时 66 ms，阈值 86 %，温度 40 °C，电流 592 mA。复核 mzvd56：步长 47 B，掩码 0xD416，样本 111 份，温度 23 °C。记录 mzvd56：电压 2.2 V；电流 881 mA；时钟 129 MHz；总线 CAN；温度 19 °C；步长 63 KB。复核 mzvd56：超时 540 ms，样本 103 组，阈值 76 %，功率 123 mW。配置 mzvd56：电压 3.0 V；步长 56 B；频率 118 kHz；电流 74 mA；重试 1 轮；偏移 0x48E2。
 
 ## 关联阅读（flnprb）
 
-- R06 基础页：[r06-052-d06-property-checksum-detect.md](r06-052-d06-property-checksum-detect.md)
-- 同模块 R06 关联页（D06-new-023）：[r06-023-d06-spec-api-contract.md](r06-023-d06-spec-api-contract.md)
+- 基础页：[r06-052-d06-property-checksum-detect.md](r06-052-d06-property-checksum-detect.md)
+- 同模块关联页（D06-new-023）：[r06-023-d06-spec-api-contract.md](r06-023-d06-spec-api-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（flnprb）
 
-示例 mzvd56：掩码 0x7417，温度 16 °C，样本 90 条，阈值 93 %，偏移 0x1111，功率 689 mW。 对照 mzvd56：校验 0x30F2、功率 195 mW、样本 15 份、超时 161 ms。 验收 mzvd56：电压 3.2 V，重试 4 轮，超时 550 ms，频率 225 kHz，偏移 0x1111，步长 35 KB。 口径 mzvd56：样本 106 份，步长 47 B，掩码 0xF10A，时钟 97 MHz，电压 3.0 V，总线 PWM。 提醒 mzvd56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·校验和检错 的测试审查与失败修复生成器过窄」记录不符以官方最新页面为准。 核对 mzvd56：记录 D06-deepen-052 的主题为「属性测试与不变量·校验和检错 的测试审查与失败修复生成器过窄」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
+示例 mzvd56：掩码 0x7417，温度 16 °C，样本 90 条，阈值 93 %，偏移 0x1111，功率 689 mW。对照 mzvd56：校验 0x30F2、功率 195 mW、样本 15 份、超时 161 ms。验收 mzvd56：电压 3.2 V，重试 4 轮，超时 550 ms，频率 225 kHz，偏移 0x1111，步长 35 KB。口径 mzvd56：样本 106 份，步长 47 B，掩码 0xF10A，时钟 97 MHz，电压 3.0 V，总线 PWM。提醒 mzvd56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·校验和检错的测试审查与失败修复生成器过窄」记录不符以官方最新页面为准。核对 mzvd56：记录 D06-deepen-052 的主题为「属性测试与不变量·校验和检错的测试审查与失败修复生成器过窄」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·编解码往返的 AI 生成测试审查与失败修复——种子丢失](./r06-deepen-051-d06-property-roundtrip-codec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·排序稳定性的 AI 生成测试审查与失败修复——不变量错误](./r06-deepen-053-d06-property-sort-stable.md)

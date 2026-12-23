@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-02
-deepened_from: hardware/boards/mcu/rp2040.mdx
-deepened_in: 第2层R08
 description: 双核 Cortex-M0+ 最高 133MHz、264KB SRAM 分 6 个 bank、片上无 Flash，靠外挂 QSPI 执行，30 个 GPIO 加 8 个 PIO 状态机；进 UF2 要按住 BOOTSEL 上电，GPIO 全是 3.3V 不能直连 5V，Pico W 无线必须先初始化 CYW43439
-previous_deepened_in: 第2层R03
-previous_round: R03
-round: R08
 sidebar_position: 3
 sources:
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -25,12 +19,9 @@ tags:
 - hardware
 - hw-02
 - 基座与快速上手
-- r03
 - 通信总线
 - bus
 - i2c
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/display
 - display
@@ -52,11 +43,8 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「图像/音频/帧率/延迟质量测量」对《RP2040（Raspberry Pi Pico）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-HW-02-257）。
 
-> **第 2 层 R03 深化说明**：围绕「总线拓扑与分支长度」对《RP2040（Raspberry Pi Pico）》进行原位深化，补充 7 个通信总线（I2C/SPI/UART/CAN）知识点、实测卡、排错表与验收清单，R01/R02 深化块与原正文全部保留。
 
-> **第 2 层 R01 深化说明**：围绕「测量与验证方法」对《RP2040（Raspberry Pi Pico）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # RP2040（Raspberry Pi Pico）
 
@@ -246,7 +234,7 @@ Pico 2 用的是 **RP2350**：双核 Cortex-M33 **或** 双核 Hazard3 RISC-V，
 
 | 板卡 | 特点 | 适合谁 | 注意 |
 | --- | --- | --- | --- |
-| **Raspberry Pi Pico** | RP2040 + 2 MB Flash，40 针 21 × 51 mm DIP 外形， castellated 半孔可贴板；排针不焊 | 官方正品，入门首选 | 板上只引出 26 个 GPIO，见第五节 |
+| **Raspberry Pi Pico** | RP2040 + 2 MB Flash，40 针 21 × 51 mm DIP 外形，castellated 半孔可贴板；排针不焊 | 官方正品，入门首选 | 板上只引出 26 个 GPIO，见第五节 |
 | **Pico H** | 即 Pico，**出厂预装 0.1 英寸排针** | 不想自己焊 40 个脚 | 价格略高于裸板 Pico |
 | **Pico W / Pico WH** | RP2040 + CYW43439 无线芯片，SPI 接到 RP2040；WH 预装排针 | 要 WiFi / 蓝牙 | 板载 LED 挂在无线芯片上；无线必须先初始化 |
 | **Pico 2** | RP2350，4 MB Flash，外形兼容 Pico 1 | 升级选型 | 芯片不是 RP2040，外设数量略有差异 |
@@ -915,16 +903,15 @@ RP2040 没有 FPU。ROM 里的快速浮点库只是把软件例程优化过，�
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《RP2040（Raspberry Pi Pico）》** 的 **测量与验证方法**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：测量与验证方法的结论与适用边界
 
-测量前先确认探头衰减比、带宽、接地位置和量程，记录测试条件与原始数据；对电源纹波、复位脉宽、总线上升沿等关键指标要给出判定阈值而非只看波形形状。 在「《RP2040（Raspberry Pi Pico）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+测量前先确认探头衰减比、带宽、接地位置和量程，记录测试条件与原始数据；对电源纹波、复位脉宽、总线上升沿等关键指标要给出判定阈值而非只看波形形状。在「《RP2040（Raspberry Pi Pico）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-把《RP2040（Raspberry Pi Pico）》的测量与验证方法落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。 本文以「测量与验证方法」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
+把《RP2040（Raspberry Pi Pico）》的测量与验证方法落到可交付成果上，需要同时具备原理理解、实测数据和检查清单。本文以「测量与验证方法」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
 
 处理《RP2040（Raspberry Pi Pico）》相关问题时，建立可重复的最小测试台：固定供电、固定接线、固定固件版本，每次只改动一个变量，避免同时更换多个条件导致无法归因。
 
@@ -968,7 +955,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-把如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
 
@@ -995,8 +982,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《RP2040（Raspberry Pi Pico）》 参数 | 如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 测量与验证方法 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《RP2040（Raspberry Pi Pico）》 参数 | 如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 测量与验证方法实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -1043,107 +1030,106 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 ## 交叉链接
 
-- [深化：上传失败排错：多平台对照与迁移（进阶）](/docs/quickstart/qs-02-deepen/001-shenhua-obj14-asp19)（快速上手·QS-02）
-- [深化：l5 无线阶段：复习方法与记忆巩固（进阶）](/docs/course/cr-01-deepen/146-shenhua-obj06-asp20)（课程路线·CR-01）
+- [上传失败排错：多平台对照与迁移（进阶）](/docs/quickstart/qs-02-deepen/001-shenhua-obj14-asp19)（快速上手·QS-02）
+- [l5 无线阶段：复习方法与记忆巩固（进阶）](/docs/course/cr-01-deepen/146-shenhua-obj06-asp20)（课程路线·CR-01）
 - [MSP430G2553 引脚：验收标准与发布门禁（清单）](/docs/reference/r01-rf02-pinout-mapping/047-obj11-asp30)（参考速查·RF-02）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：外部晶振电路：接线方法与引脚分配（排错）](/docs/hardware/hw-02-deepen/009-shenhua-obj02-asp05)
-- [深化：UART0 下载与调试口：EMC与防护设计（复盘）](/docs/hardware/hw-02-deepen/043-shenhua-obj08-asp16)
-
----
-
-### R02 独立深化页互链
-
-- [深化：PTP 时间戳中断：安全保护与失效安全（面试）](/docs/hardware/r02-hw-07-deepen/r02-deepen-hw-07-002)
-
+- [外部晶振电路：接线方法与引脚分配（排错）](/docs/hardware/hw-02-deepen/009-shenhua-obj02-asp05)
+- [UART0 下载与调试口：EMC与防护设计（复盘）](/docs/hardware/hw-02-deepen/043-shenhua-obj08-asp16)
 
 ---
 
-## 第 2 层 R03 深化说明
+### 延伸阅读
 
-> 结论先行：本文面向 **《RP2040（Raspberry Pi Pico）》** 的 **总线拓扑与分支长度**，以 R03-HW-02-254 为可复现案例，给出 RP2040/RP2350 Pico SDK 环境 下 I2C 总线原理、接线/配置、实测卡、错误码与验收清单。
-> 主题归属：硬件开发 · HW-02「I2C 硬件基础：开漏、上拉、模式与多主仲裁」，专题 通信总线I2C/SPI/UART/CAN，模式：面试，编号 R03-HW-02-254。
+- [PTP 时间戳中断：安全保护与失效安全（面试）](/docs/hardware/r02-hw-07-deepen/r02-deepen-hw-07-002)
+
+
+---
+
+
+> 结论先行：本文面向 **《RP2040（Raspberry Pi Pico）》** 的 **总线拓扑与分支长度**，给出 RP2040/RP2350 Pico SDK 环境下 I2C 总线原理、接线/配置、实测卡、错误码与验收清单。
+> 主题归属：硬件开发 · HW-02「I2C 硬件基础：开漏、上拉、模式与多主仲裁」，专题通信总线I2C/SPI/UART/CAN，模式：面试，编号。
 
 ## 知识点 1：先定边界：《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度
 
-把《RP2040（Raspberry Pi Pico）》用于面试场景的总线拓扑与分支长度之前，先明确哪些引脚可复用为 I2C、哪些被调试口或启动配置占用，R03-HW-02-254 已把它们列入核对表。R03-HW-02-254 关注的不是孤立现象，而是 《RP2040（Raspberry Pi Pico）》 在总线拓扑与分支长度上从寻址、传输到错误恢复的闭环，尤其记录插拔、断线与从机忙时的表现。面向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度，这篇面试记录把平台前提固定为 RP2040/RP2350 Pico SDK 环境，并把最容易被忽略的 I2C TX 中止 作为必测异常。
+把《RP2040（Raspberry Pi Pico）》用于面试场景的总线拓扑与分支长度之前，先明确哪些引脚可复用为 I2C、哪些被调试口或启动配置占用，已把它们列入核对表。关注的不是孤立现象，而是 《RP2040（Raspberry Pi Pico）》 在总线拓扑与分支长度上从寻址、传输到错误恢复的闭环，尤其记录插拔、断线与从机忙时的表现。面向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度，这篇面试记录把平台前提固定为 RP2040/RP2350 Pico SDK 环境，并把最容易被忽略的 I2C TX 中止作为必测异常。
 
-对象「《RP2040（Raspberry Pi Pico）》」在 R03-HW-02-254 中的关键约束为：如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买，RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico。围绕总线拓扑与分支长度的面试记录统一使用编号 R03-HW-02-254，便于与 HW-02 同批次页面交叉核对。
+对象「《RP2040（Raspberry Pi Pico）》」在中的关键约束为：如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买，RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico。围绕总线拓扑与分支长度的面试记录统一使用编号，便于与 HW-02 同批次页面交叉核对。
 
-- 适用对象：《RP2040（Raspberry Pi Pico）》（HW-02，通信总线I2C/SPI/UART/CAN，记录 R03-HW-02-254）。
-- 目标主题：总线拓扑与分支长度，模式：面试，总线侧重：I2C，记录 R03-HW-02-254。
-- 验收判据：GP16/GP17 波形与协议帧正确、I2C0_IRQ 计数可复现、速率 100 kHz 下抖动不超过 125 ns（R03-HW-02-254）。
+- 适用对象：《RP2040（Raspberry Pi Pico）》（HW-02，通信总线I2C/SPI/UART/CAN，记录）。
+- 目标主题：总线拓扑与分支长度，模式：面试，总线侧重：I2C，记录。
+- 验收判据：GP16/GP17 波形与协议帧正确、I2C0_IRQ 计数可复现、速率 100 kHz 下抖动不超过 125 ns。
 
 ## 知识点 2：《RP2040（Raspberry Pi Pico）》在速率、功耗与版本间的权衡
 
-从量产角度，《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度的 I2C TX 中止 与 I2C TX 中止 应纳入产测脚本，配合 GP16/GP17 回环与 I2C0_IRQ 计数判定，避免不良品流入下一工位。对《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度做兼容设计时，用薄抽象层封装 i2c_read_blocking 与 I2C0_IC_STATUS，应用层只依赖接口，换芯片时替换实现并复用同一套测试向量。
+从量产角度，《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度的 I2C TX 中止与 I2C TX 中止应纳入产测脚本，配合 GP16/GP17 回环与 I2C0_IRQ 计数判定，避免不良品流入下一工位。对《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度做兼容设计时，用薄抽象层封装 i2c_read_blocking 与 I2C0_IC_STATUS，应用层只依赖接口，换芯片时替换实现并复用同一套测试向量。
 
-跨平台与版本对照（以 R03-HW-02-254 为准）：
+跨平台与版本对照（以为准）：
 
 | 对照维度 | 本页方案 | 备选/相邻平台做法 | 取舍结论 |
 | --- | --- | --- | --- |
 | 触发与收发 | I2C0_IC_STATUS + I2C0_IRQ | 软件轮询或另一平台 i2c_read_blocking | 实时性优先硬件外设 |
 | 速率与精度 | 目标 100 kHz / 19200 bit/s，抖动 125 ns | 软件模拟或低速兼容档 | 抖动敏感时改用硬件外设 |
 | 功耗 | 休眠 62 µA，唤醒 63 µs | 常开时钟或高频轮询 | 按占空比核算平均电流 |
-| 移植成本 | RP2040/RP2350 Pico SDK 环境 的 i2c_read_blocking | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
+| 移植成本 | RP2040/RP2350 Pico SDK 环境的 i2c_read_blocking | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
 
-升级 SDK、切换芯片修订版或更换 GP16/GP17 后，重新执行 R03-HW-02-254 的同一组 100 kHz/19200 用例，若 《RP2040（Raspberry Pi Pico）》 的 总线拓扑与分支长度 涉及低功耗唤醒，还需复测 63 µs 唤醒延迟与静态电流。
+升级 SDK、切换芯片修订版或更换 GP16/GP17 后，重新执行的同一组 100 kHz/19200 用例，若 《RP2040（Raspberry Pi Pico）》 的总线拓扑与分支长度涉及低功耗唤醒，还需复测 63 µs 唤醒延迟与静态电流。
 
 ## 知识点 3：《RP2040（Raspberry Pi Pico）》的归档、来源与下一步
 
-最后复核《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度的跨栏目链接与资料来源，确认 HW-02 主题下的寄存器名称、速率和版本说明没有过期。本次《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度的交付物包括配置说明、实测表与排错记录，后续若更换 GP16/GP17 或时钟源应重新执行 R03-HW-02-254 基线。
+最后复核《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度的跨栏目链接与资料来源，确认 HW-02 主题下的寄存器名称、速率和版本说明没有过期。本次《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度的交付物包括配置说明、实测表与排错记录，后续若更换 GP16/GP17 或时钟源应重新执行基线。
 
-R03-HW-02-254 交付前逐项勾选：
-- [ ] 确认 《RP2040（Raspberry Pi Pico）》 的型号/修订版、RP2040/RP2350 Pico SDK 环境 版本与 R03-HW-02-254 基线已记录。
-- [ ] 核对 R03-HW-02-254 的 GP16/GP17 复用、上下拉/终端、电平与 3.3 V 供电，未用引脚处理完毕。
-- [ ] 读回 I2C0_IC_STATUS 与 I2C0_IC_DATA_CMD，确认 R03-HW-02-254 的 i2c_read_blocking 调用成功且无 I2C TX 中止。
-- [ ] 示波器/逻辑分析仪实测 R03-HW-02-254 的 100 kHz/19200 时序与 2200 Ω 上拉或 60 Ω 终端，保存《RP2040（Raspberry Pi Pico）》的原始截图。
-- [ ] 验证《RP2040（Raspberry Pi Pico）》的 I2C0_IRQ 触发次数、边界输入与 I2C TX 中止 恢复路径（R03-HW-02-254）。
-- [ ] 记录 R03-HW-02-254 的休眠电流 62 µA、唤醒延迟 63 µs 与《RP2040（Raspberry Pi Pico）》的看门狗复位行为。
-- [ ] 完成《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度回归与跨平台对照，归档 R03-HW-02-254 的代码、日志、资料版本与回滚方案。
+ 交付前逐项勾选：
+- [ ] 确认 《RP2040（Raspberry Pi Pico）》 的型号/修订版、RP2040/RP2350 Pico SDK 环境版本与基线已记录。
+- [ ] 核对的 GP16/GP17 复用、上下拉/终端、电平与 3.3 V 供电，未用引脚处理完毕。
+- [ ] 读回 I2C0_IC_STATUS 与 I2C0_IC_DATA_CMD，确认的 i2c_read_blocking 调用成功且无 I2C TX 中止。
+- [ ] 示波器/逻辑分析仪实测的 100 kHz/19200 时序与 2200 Ω 上拉或 60 Ω 终端，保存《RP2040（Raspberry Pi Pico）》的原始截图。
+- [ ] 验证《RP2040（Raspberry Pi Pico）》的 I2C0_IRQ 触发次数、边界输入与 I2C TX 中止恢复路径。
+- [ ] 记录的休眠电流 62 µA、唤醒延迟 63 µs 与《RP2040（Raspberry Pi Pico）》的看门狗复位行为。
+- [ ] 完成《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度回归与跨平台对照，归档的代码、日志、资料版本与回滚方案。
 
-资料与版本口径（R03-HW-02-254，《RP2040（Raspberry Pi Pico）》）：HW-02 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 RP2040/RP2350 Pico SDK 环境 的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
+资料与版本口径（《RP2040（Raspberry Pi Pico）》）：HW-02 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 RP2040/RP2350 Pico SDK 环境的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
 
-案例记录 R03-HW-02-254：在某次面试验证中，《RP2040（Raspberry Pi Pico）》出现“I2C TX 中止”。现场先测量 3.3 V 供电与 GP16/GP17 对地阻抗，按 R03-HW-02-254 流程再用逻辑分析仪确认《RP2040（Raspberry Pi Pico）》的 I2C0_IRQ 是否有边沿或错误帧，随后读回 I2C0_IC_STATUS 发现目标位未生效，原因是初始化顺序与 i2c_read_blocking 的调用时机冲突。修正 R03-HW-02-254 后速率恢复到 100 kHz、波特率 19200 bit/s，抖动降至 125 ns，休眠电流回到 62 µA。
+案例记录：在某次面试验证中，《RP2040（Raspberry Pi Pico）》出现“I2C TX 中止”。现场先测量 3.3 V 供电与 GP16/GP17 对地阻抗，按流程再用逻辑分析仪确认《RP2040（Raspberry Pi Pico）》的 I2C0_IRQ 是否有边沿或错误帧，随后读回 I2C0_IC_STATUS 发现目标位未生效，原因是初始化顺序与 i2c_read_blocking 的调用时机冲突。修正后速率恢复到 100 kHz、波特率 19200 bit/s，抖动降至 125 ns，休眠电流回到 62 µA。
 
-## 知识点 4：机制拆解：总线拓扑与分支长度 如何作用于 《RP2040（Raspberry Pi Pico）》
+## 知识点 4：机制拆解：总线拓扑与分支长度如何作用于 《RP2040（Raspberry Pi Pico）》
 
-面向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度，本文用 R03-HW-02-254 的示例值说明：标称 100 kHz 与实测位宽之间还可能存在 63 µs 的软件延迟与 125 ns 抖动。Pico SDK 的 I2C 阻塞函数返回实际字节数，遇到从机无应答会返回 PICO_ERROR_GENERIC，调用方必须检查返回值而不是只看缓冲区 因而在调试《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度时，I2C0_IRQ 的标志清除顺序与临界区长度比单次读写结果更值得记录。结合平台资料与 R03-HW-02-254 的检查项，Pico SDK 的 I2C 阻塞函数返回实际字节数，遇到从机无应答会返回 PICO_ERROR_GENERIC，调用方必须检查返回值而不是只看缓冲区，因此检查《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度时必须把 I2C0_IC_STATUS 读回值与外部 GP16/GP17 波形放在同一时间轴核对。
+面向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度，本文用的示例值说明：标称 100 kHz 与实测位宽之间还可能存在 63 µs 的软件延迟与 125 ns 抖动。Pico SDK 的 I2C 阻塞函数返回实际字节数，遇到从机无应答会返回 PICO_ERROR_GENERIC，调用方必须检查返回值而不是只看缓冲区因而在调试《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度时，I2C0_IRQ 的标志清除顺序与临界区长度比单次读写结果更值得记录。结合平台资料与的检查项，Pico SDK 的 I2C 阻塞函数返回实际字节数，遇到从机无应答会返回 PICO_ERROR_GENERIC，调用方必须检查返回值而不是只看缓冲区，因此检查《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度时必须把 I2C0_IC_STATUS 读回值与外部 GP16/GP17 波形放在同一时间轴核对。
 
-寄存器与接口速查（R03-HW-02-254）：I2C0_IC_STATUS、I2C0_IC_DATA_CMD 负责配置与状态，i2c_read_blocking 与 i2c_init 用于初始化或收发刷新。本页 R03-HW-02-254 针对《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度示例速率 100 kHz、波特率 19200 bit/s、上拉 2200 Ω 与终端 60 Ω，理论值与实测值需分别记录。
+寄存器与接口速查：I2C0_IC_STATUS、I2C0_IC_DATA_CMD 负责配置与状态，i2c_read_blocking 与 i2c_init 用于初始化或收发刷新。本页针对《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度示例速率 100 kHz、波特率 19200 bit/s、上拉 2200 Ω 与终端 60 Ω，理论值与实测值需分别记录。
 
-在信号链路上，R03-HW-02-254 所示《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度先由 GP16/GP17 完成电平转换或复用选择，再由 I2C0_IC_STATUS 采样或移位，最终触发 I2C0_IRQ 或置状态标志。若《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度在面试场景遇到长线或高阻节点，应在 GP16/GP17 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
+在信号链路上，所示《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度先由 GP16/GP17 完成电平转换或复用选择，再由 I2C0_IC_STATUS 采样或移位，最终触发 I2C0_IRQ 或置状态标志。若《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度在面试场景遇到长线或高阻节点，应在 GP16/GP17 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
 
 ## 知识点 5：示波器与逻辑分析仪下的 《RP2040（Raspberry Pi Pico）》
 
-测量《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度之前先校准示波器探头并检查接地弹簧，R03-HW-02-254 要求保存通道衰减比、时基与触发电平，保证他人可复现。本条 R03-HW-02-254 的面试测量顺序是：先空载测 GP16/GP17 电平，再带载测 3.3 V 跌落与 2200 Ω 上拉压降，最后确认 i2c_read_blocking 实际返回码。
+测量《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度之前先校准示波器探头并检查接地弹簧，要求保存通道衰减比、时基与触发电平，保证他人可复现。本条的面试测量顺序是：先空载测 GP16/GP17 电平，再带载测 3.3 V 跌落与 2200 Ω 上拉压降，最后确认 i2c_read_blocking 实际返回码。
 
-下表为 R03-HW-02-254 的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
+下表为的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
 
 | 记录项 | 设定/期望 | 实测/读回示例 | 判定 |
 | --- | --- | --- | --- |
-| 速率/位宽 R03-HW-02-254 | 100 kHz / 19200 bit/s（位宽约 52083 ns） | 偏差 5% 以内 | 同时看采样点与逻辑分析仪阈值 |
+| 速率/位宽 | 100 kHz / 19200 bit/s（位宽约 52083 ns） | 偏差 5% 以内 | 同时看采样点与逻辑分析仪阈值 |
 | 上拉/终端 | 2200 Ω 上拉 / 60 Ω 终端 | 断电实测接近标称值 | 核对总线电容 300 pF |
 | 响应/抖动 | ≤ 125 ns（示例上限） | 125 ns（I2C0_IRQ 标记） | 连续 100 帧统计 |
-| 帧错误/NACK 率 | 0 次（示例目标） | 0 次/1000 帧 | 核对 I2C TX 中止 日志 |
+| 帧错误/NACK 率 | 0 次（示例目标） | 0 次/1000 帧 | 核对 I2C TX 中止日志 |
 | 休眠/静态电流 | 预算 62 µA | 66 µA | 核对收发器与上拉漏电 |
 
-判定 R03-HW-02-254 时把《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 GP16/GP17 波形正常但 I2C0_IRQ 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 I2C0_IC_DATA_CMD。
+判定时把《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 GP16/GP17 波形正常但 I2C0_IRQ 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 I2C0_IC_DATA_CMD。
 
 ## 知识点 6：《RP2040（Raspberry Pi Pico）》的接线、配置与代码
 
-面向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度，按以下 面试 步骤执行（编号 R03-HW-02-254，顺序可按板卡调整，但不得跳过读回与波形验证）：
-1. 保存 R03-HW-02-254 的接线图、寄存器转储、原始波形与协议帧日志，按验收清单复核并更新《RP2040（Raspberry Pi Pico）》的跨栏目链接。
-2. 向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度注入 I2C TX 中止 对应异常（断线、地址错误、从机忙或标志未清），确认 R03-HW-02-254 的错误码与恢复路径符合预期。
-3. 核对 R03-HW-02-254 对应 I2C0_IC_STATUS 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
-4. 确认 RP2040/RP2350 Pico SDK 环境 工具链版本与目标芯片型号，记录 R03-HW-02-254 的 HW-02 基线，先做 GP16/GP17 最小扫描或回环验证。
+面向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度，按以下面试步骤执行（编号，顺序可按板卡调整，但不得跳过读回与波形验证）：
+1. 保存的接线图、寄存器转储、原始波形与协议帧日志，按验收清单复核并更新《RP2040（Raspberry Pi Pico）》的跨栏目链接。
+2. 向《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度注入 I2C TX 中止对应异常（断线、地址错误、从机忙或标志未清），确认的错误码与恢复路径符合预期。
+3. 核对对应 I2C0_IC_STATUS 的复位值与时钟门控，按“时钟→引脚复用→电平/上下拉→速率/地址→使能”的顺序写入配置。
+4. 确认 RP2040/RP2350 Pico SDK 环境工具链版本与目标芯片型号，记录的 HW-02 基线，先做 GP16/GP17 最小扫描或回环验证。
 
-代码示例（编号 R03-HW-02-254，平台 RP2040/RP2350 Pico SDK 环境，对象 《RP2040（Raspberry Pi Pico）》）：
+代码示例（编号，平台 RP2040/RP2350 Pico SDK 环境，对象 《RP2040（Raspberry Pi Pico）》）：
 
 ```c
-// R03-HW-02-254 | 《RP2040（Raspberry Pi Pico）》 | 总线拓扑与分支长度 | GP16/GP17
+//  | 《RP2040（Raspberry Pi Pico）》 | 总线拓扑与分支长度 | GP16/GP17
 i2c_init(i2c0, 100000);
 gpio_set_function(0, GPIO_FUNC_I2C); gpio_set_function(1, GPIO_FUNC_I2C);
 gpio_pull_up(0); gpio_pull_up(1);
@@ -1153,173 +1139,172 @@ int rd = i2c_read_blocking(i2c0, 0x5C, buf, 2, false);
 // 返回 PICO_ERROR_GENERIC 表示无应答；外加上拉 2200 ohm，负载 300 pF
 ```
 
-配套检查命令（编号 R03-HW-02-254，对象 《RP2040（Raspberry Pi Pico）》，输出仅作教学示例，需按实物复核）：
+配套检查命令（编号，对象 《RP2040（Raspberry Pi Pico）》，输出仅作教学示例，需按实物复核）：
 
 ```bash
-# R03-HW-02-254 对照检查：《RP2040（Raspberry Pi Pico）》 / 总线拓扑与分支长度
+#  对照检查：《RP2040（Raspberry Pi Pico）》 / 总线拓扑与分支长度
 # 期望：GP16/GP17 以 100 kHz 或 19200 bit/s 通信，I2C0_IRQ 正常触发，I2C0_IC_STATUS 读回与写入一致
 # 若失败：先查 I2C0_IC_DATA_CMD 状态位、上拉 2200 ohm/终端 60 ohm、共地与 I2C TX 中止
-echo "case=R03-HW-02-254 bus=i2c vdd=3.3V load=300pF addr=0x5C"
+echo "case= bus=i2c vdd=3.3V load=300pF addr=0x5C"
 ```
 
 ## 知识点 7：《RP2040（Raspberry Pi Pico）》的故障树与错误码
 
-为《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度建立故障树时，把 I2C TX 中止、I2C TX 中止 与 I2C0_IRQ 计数并列观察，能快速区分硬件无信号与软件未清除标志。在 R03-HW-02-254 的排错记录中，《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度最终定位到 GP16/GP17 复用与 i2c_read_blocking 调用顺序冲突，修复后需回归全部速率与错误处理用例。
+为《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度建立故障树时，把 I2C TX 中止、I2C TX 中止与 I2C0_IRQ 计数并列观察，能快速区分硬件无信号与软件未清除标志。在的排错记录中，《RP2040（Raspberry Pi Pico）》的总线拓扑与分支长度最终定位到 GP16/GP17 复用与 i2c_read_blocking 调用顺序冲突，修复后需回归全部速率与错误处理用例。
 
-下面给出《RP2040（Raspberry Pi Pico）》在总线拓扑与分支长度上的高频故障对照表，表中数值与编号 R03-HW-02-254 绑定，便于在日志中检索：
+下面给出《RP2040（Raspberry Pi Pico）》在总线拓扑与分支长度上的高频故障对照表，表中数值与编号绑定，便于在日志中检索：
 
 | 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
-| I2C TX 中止 | 时钟门控、GP16/GP17 复用或 I2C0_IC_STATUS 配置 | 读回 I2C0_IC_STATUS，量 3.3 V 与共地 | 修正初始化顺序并回归 R03-HW-02-254 |
+| I2C TX 中止 | 时钟门控、GP16/GP17 复用或 I2C0_IC_STATUS 配置 | 读回 I2C0_IC_STATUS，量 3.3 V 与共地 | 修正初始化顺序并回归 |
 | I2C TX 中止 | 标志未清、I2C0_IRQ 屏蔽或地址/模式错 | 逻辑分析仪抓帧并计中断次数 | 缩短 ISR、按序清挂起位 |
 | 位宽漂移或偶发错帧 | 时钟源、波特率分频或高优先级抢占 | 对照 100 kHz / 19200 理论值 | 固定时钟源、测最大抖动 |
 | 功耗高于 62 µA | 未用引脚悬空、上拉或收发器漏电 | 逐脚断开并设模拟输入测电流 | 关闭无用外设与上拉，复测唤醒 |
 
-边界条件方面，R03-HW-02-254 至少覆盖 3.3 V 的 ±10%、总线电容 300 pF、连续错误帧与重复上电，每次只改变一个变量，并把 I2C TX 中止 的处理结果写回 HW-02 复盘记录。
+边界条件方面，至少覆盖 3.3 V 的 ±10%、总线电容 300 pF、连续错误帧与重复上电，每次只改变一个变量，并把 I2C TX 中止的处理结果写回 HW-02 复盘记录。
 
 ## 交叉链接
 
-以下链接用于把 R03-HW-02-254 中的《RP2040（Raspberry Pi Pico）》与总线拓扑与分支长度放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
+以下链接用于把中的《RP2040（Raspberry Pi Pico）》与总线拓扑与分支长度放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
 
-- [深化：FreeRTOS 互斥量总线锁：时序模拟与位定时计算（面试）](/docs/software/r03-sw-08-deepen/r03-deepen-sw-08-020)（软件编程 · SW-08）
+- [FreeRTOS 互斥量总线锁：时序模拟与位定时计算（面试）](/docs/software/r03-sw-08-deepen/r03-deepen-sw-08-020)（软件编程 · SW-08）
 - [I2C 上拉与总线电容设计：面试题与工程问答](/docs/course/r03-cr05-hardware-bus-route/089-cr-05-02-20)（课程路线 · CR-05）
-- [深化：SPI 外扩 CAN 控制器：中断向量与错误中断（进阶）](/docs/chips/r03-ch-03-deepen/r03-deepen-ch-03-010)（芯片专栏 · CH-03）
+- [SPI 外扩 CAN 控制器：中断向量与错误中断（进阶）](/docs/chips/r03-ch-03-deepen/r03-deepen-ch-03-010)（芯片专栏 · CH-03）
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：MT3608 Boost 升压：分辨率、LSB 与量化噪声](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-035)
-
----
-
-### R05 独立深化页互链
-
-- [深化：Sub-GHz 433/470/868/915 MHz 天线：模组选型与替代对照（进阶）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-017)
+- [MT3608 Boost 升压：分辨率、LSB 与量化噪声](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-035)
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：nRF52840 RTC 与 TIMER：中断控制器与优先级分组（Tickless）](/docs/hardware/r06-hw-02-deepen/r06-deepen-hw-02-025)
-
----
-
-### R07 独立深化页互链
-
-- [深化：W25N01GV SPI NAND 接线：擦除块/页大小与地址映射（压测）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-038)
-
+- [Sub-GHz 433/470/868/915 MHz 天线：模组选型与替代对照（进阶）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-017)
 
 ---
 
-## 第 2 层 R08 深化说明
+### 延伸阅读
 
-> 核心结论：RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量 必须同时核对 GP16/SPI0_MISO 波形、SIO_GPIO_OUT 读回与 DMA_CH0_READ_ADDR 状态（R08-HW-02-257），缺一不可。
+- [nRF52840 RTC 与 TIMER：中断控制器与优先级分组（Tickless）](/docs/hardware/r06-hw-02-deepen/r06-deepen-hw-02-025)
 
-R08-HW-02-257 索引：hw-quality-measurement；图像/音频/帧率/延迟质量测量；标定；RP2040（Raspberry Pi Pico）；SIO_GPIO_OUT；DMA_CH0_READ_ADDR；pwm_set_gpio_level；dma_channel_configure；GP16/SPI0_MISO；TIMER_IRQ_0；PICO_ERROR_TIMEOUT；9a132e5967fd；校验 bd0e3ba33b883bd5d737f78e；指纹 a35f19e209f20ffa7cdbe0b5。 0xbd0e3ba33b883bd5d737f78e 0xa35f19e209f20ffa7cdbe0b5 0x9a132e5967fd 0xbd0e3ba33b889a132e。
+---
 
-## 知识点 1：RP2040（Raspberry Pi Pico）：标定场景下的图像/音频/帧率/延迟质量测量结论（R08-HW-02-257）
+### 延伸阅读
 
-R08-HW-02-257 针对 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，检查 PICO_ERROR_TIMEOUT 边界，记录 DMA_CH0_READ_ADDR 状态。R08-HW-02-257 面向 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，读回 DMA_CH0_READ_ADDR 状态，按 calculated 留痕。
+- [W25N01GV SPI NAND 接线：擦除块/页大小与地址映射（压测）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-038)
 
-- 记录号：R08-HW-02-257；对象：RP2040（Raspberry Pi Pico）（HW-02 / 显示与图形接口）。
-- 关键约束：如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买；RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico；R08 参照模块：320×480（4 英寸），SPI 时钟 83.6 MHz，刷新 29.9 Hz，16 bpp，背光 3.3 V/101 mA，亮度 333 nit，触摸 FT6236；ST7796S。
+
+---
+
+
+> 核心结论：RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量必须同时核对 GP16/SPI0_MISO 波形、SIO_GPIO_OUT 读回与 DMA_CH0_READ_ADDR 状态，缺一不可。
+
+ 索引：hw-quality-measurement；图像/音频/帧率/延迟质量测量；标定；RP2040（Raspberry Pi Pico）；SIO_GPIO_OUT；DMA_CH0_READ_ADDR；pwm_set_gpio_level；dma_channel_configure；GP16/SPI0_MISO；TIMER_IRQ_0；PICO_ERROR_TIMEOUT；9a132e5967fd；校验 bd0e3ba33b883bd5d737f78e；指纹 a35f19e209f20ffa7cdbe0b5。0xbd0e3ba33b883bd5d737f78e 0xa35f19e209f20ffa7cdbe0b5 0x9a132e5967fd 0xbd0e3ba33b889a132e。
+
+## 知识点 1：RP2040（Raspberry Pi Pico）：标定场景下的图像/音频/帧率/延迟质量测量结论
+
+ 针对 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，检查 PICO_ERROR_TIMEOUT 边界，记录 DMA_CH0_READ_ADDR 状态。面向 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，读回 DMA_CH0_READ_ADDR 状态，按 calculated 留痕。
+
+- 记录号：；对象：RP2040（Raspberry Pi Pico）（HW-02 / 显示与图形接口）。
+- 关键约束：如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买；RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico；参照模块：320×480（4 英寸），SPI 时钟 83.6 MHz，刷新 29.9 Hz，16 bpp，背光 3.3 V/101 mA，亮度 333 nit，触摸 FT6236；ST7796S。
 - 目标模式：标定；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP16/SPI0_MISO 波形、SIO_GPIO_OUT 读回与 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 同时成立（R08-HW-02-257）。
+- 核心判据：GP16/SPI0_MISO 波形、SIO_GPIO_OUT 读回与帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 同时成立。
 
-- R08-HW-02-257 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | RP2040（Raspberry Pi Pico）（HW-02）：如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买；RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico；R08 参照模块：320×480（4 英寸），SPI 时钟 83.6 MHz，刷新 29.9 Hz，16 bpp，背光 3.3 V/101 mA，亮度 333 nit，触摸 FT6236；ST7796S |
+| F1 对象与型号 | RP2040（Raspberry Pi Pico）（HW-02）：如果你现在只想知道该不该买：入门玩 MicroPython、想玩双核和可编程 IO（PIO）、预算紧，买；RP2040 是树莓派基金会自己设计的第一颗单片机，官方开发板叫 Raspberry Pi Pico；参照模块：320×480（4 英寸），SPI 时钟 83.6 MHz，刷新 29.9 Hz，16 bpp，背光 3.3 V/101 mA，亮度 333 nit，触摸 FT6236；ST7796S |
 | F2 关键条件 | 320×480（4 英寸）SPI，时钟 83.6 MHz，刷新 29.9 Hz，16 bpp，帧 307200 B（300.0 KB），帧周期 33.44 ms，原始像素率 9.19 MB/s，链路 SPI 83.6 MHz 上限 10.450 MB/s，整帧上限 34.0 fps，亮度 333 nit，背光 333 mW |
 | F3 寄存器/配置 | SIO_GPIO_OUT 与 DMA_CH0_READ_ADDR；接口调用 pwm_set_gpio_level / dma_channel_configure |
 | F4 引脚/通道 | GP16/SPI0_MISO；中断/事件 TIMER_IRQ_0 |
 | F5 异常与边界 | PICO_ERROR_TIMEOUT；PICO_ERROR_IO |
 | F6 公式/判据 | 像素=320×480=153600；帧大小=153600×16/8=307200 B；帧周期=1000/29.9=33.44 ms；原始像素率=9.19 MB/s；链路 SPI 83.6 MHz 上限 10.450 MB/s，整帧上限 34.0 fps；背光功率=3.3 V×101 mA=333 mW |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R08-HW-02-257 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；TI TPS6116；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：RP2040（Raspberry Pi Pico）常见失败模式与PICO_ERROR_IO（R08-HW-02-257）
+## 知识点 2：RP2040（Raspberry Pi Pico）常见失败模式与PICO_ERROR_IO
 
-记录 R08-HW-02-257 显示 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，查 DMA_CH0_READ_ADDR 状态位，核对 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 偏差。R08-HW-02-257 处理 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量 时，保存 DMA_CH0_READ_ADDR 再隔离外围，排除 PICO_ERROR_IO 干扰。
+记录显示 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，查 DMA_CH0_READ_ADDR 状态位，核对帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 偏差。处理 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量时，保存 DMA_CH0_READ_ADDR 再隔离外围，排除 PICO_ERROR_IO 干扰。
 
-- R08-HW-02-257 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-02-257） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | GP16/SPI0_MISO 复用、背光使能/升压未起、复位时序错 | 读回 SIO_GPIO_OUT，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
 | PICO_ERROR_TIMEOUT | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 TIMER_IRQ_0 与 pwm_set_gpio_level 返回值、抓 GP16/SPI0_MISO 波形 | 修正模式/时钟或降频 |
 | PICO_ERROR_IO | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-HW-02-257 的边界测试覆盖 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 与 PICO_ERROR_TIMEOUT / PICO_ERROR_IO，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 与 PICO_ERROR_TIMEOUT / PICO_ERROR_IO，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-02-257）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_TIMEOUT 与 PICO_ERROR_IO；修复前后写回复盘表。
+- 边界清单：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_TIMEOUT 与 PICO_ERROR_IO；修复前后写回复盘表。
 
-## 知识点 3：验收与来源：RP2040（Raspberry Pi Pico）的图像/音频/帧率/延迟质量测量（R08-HW-02-257）
+## 知识点 3：验收与来源：RP2040（Raspberry Pi Pico）的图像/音频/帧率/延迟质量测量
 
-围绕 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，R08-HW-02-257，核对 GP16/SPI0_MISO 复用冲突，让结果可复现。在 R08-HW-02-257 中，RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，写明 SIO_GPIO_OUT 敏感位，核对 2026-12-17 来源。
+围绕 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，核对 GP16/SPI0_MISO 复用冲突，让结果可复现。在中，RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，写明 SIO_GPIO_OUT 敏感位，核对 2026-12-17 来源。
 
-- R08-HW-02-257 交付前逐项勾选：
-- [ ] 确认 RP2040（Raspberry Pi Pico） 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R08-HW-02-257 已归档。
-- [ ] 核对 R08-HW-02-257 的 GP16/SPI0_MISO 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 RP2040（Raspberry Pi Pico） 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP16/SPI0_MISO 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SIO_GPIO_OUT 与 DMA_CH0_READ_ADDR，确认 pwm_set_gpio_level 调用成功且无 PICO_ERROR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-02-257 的 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 与 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit。
-- [ ] 完成 标定 边界测试：3.3 V 拉偏、满载/断电与异常注入、PICO_ERROR_IO 注入。
-- [ ] 保存 R08-HW-02-257 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 与帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit。
+- [ ] 完成标定边界测试：3.3 V 拉偏、满载/断电与异常注入、PICO_ERROR_IO 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-02-257 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-02-257）：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范；寄存器、引脚、多媒体参数均为面向 RP2040（Raspberry Pi Pico） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范；寄存器、引脚、多媒体参数均为面向 RP2040（Raspberry Pi Pico） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 4：RP2040（Raspberry Pi Pico）跨平台对照与选型（R08-HW-02-257）
+## 知识点 4：RP2040（Raspberry Pi Pico）跨平台对照与选型
 
-遇到 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量 时，R08-HW-02-257，用 320×480/SPI 83.6 MHz/29.9 Hz/16 bit 用例回归，评估 1% 余量。对 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，R08-HW-02-257，记录 帧 307200 B、33.44 ms/帧、9.19 MB/s、背光 333 mW 对照，复测 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit。
+遇到 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量时，用 320×480/SPI 83.6 MHz/29.9 Hz/16 bit 用例回归，评估 1% 余量。对 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，记录帧 307200 B、33.44 ms/帧、9.19 MB/s、背光 333 mW 对照，复测帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit。
 
-- R08-HW-02-257 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-02-257） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pwm_set_gpio_level + GP16/SPI0_MISO | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pwm_set_gpio_level + GP16/SPI0_MISO | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | SIO_GPIO_OUT、TIMER_IRQ_0 与 dma_channel_configure 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-02-257 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 回归 pwm_set_gpio_level 与 PICO_ERROR_TIMEOUT。
+- 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 回归 pwm_set_gpio_level 与 PICO_ERROR_TIMEOUT。
 
-- 兼容提醒（R08-HW-02-257）：核对 GP16/SPI0_MISO 复用、SIO_GPIO_OUT/DMA_CH0_READ_ADDR 位域与 TIMER_IRQ_0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP16/SPI0_MISO 复用、SIO_GPIO_OUT/DMA_CH0_READ_ADDR 位域与 TIMER_IRQ_0 语义，升级后按同一组用例重跑。
 
-## 知识点 5：图像/音频/帧率/延迟质量测量背后的SIO_GPIO_OUT与320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236（R08-HW-02-257）
+## 知识点 5：图像/音频/帧率/延迟质量测量背后的SIO_GPIO_OUT与320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236
 
-R08-HW-02-257 处理 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量 时，画 pwm_set_gpio_level→dma_channel_configure 时序，对照 RP2040/RP2350 Pico 手册。从 SIO_GPIO_OUT 位域看，R08-HW-02-257 把 图像/音频/帧率/延迟质量测量 归因于时钟、模式与 DMA_CH0_READ_ADDR 使能。
+ 处理 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量时，画 pwm_set_gpio_level→dma_channel_configure 时序，对照 RP2040/RP2350 Pico 手册。从 SIO_GPIO_OUT 位域看，把图像/音频/帧率/延迟质量测量归因于时钟、模式与 DMA_CH0_READ_ADDR 使能。
 
-- 平台事实（R08-HW-02-257）：RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。
-- 补充事实（R08-HW-02-257）：RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。
-- 对象与接口（R08-HW-02-257）：RP2040（Raspberry Pi Pico） 须同时核对 GP16/SPI0_MISO、SIO_GPIO_OUT 与 DMA_CH0_READ_ADDR 的读回条件。
-- 公式展开（R08-HW-02-257）：像素=320×480=153600；帧大小=153600×16/8=307200 B；帧周期=1000/29.9=33.44 ms；原始像素率=9.19 MB/s；链路 SPI 83.6 MHz 上限 10.450 MB/s，整帧上限 34.0 fps；背光功率=3.3 V×101 mA=333 mW。
+- 平台事实：RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。
+- 补充事实：RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。
+- 对象与接口：RP2040（Raspberry Pi Pico） 须同时核对 GP16/SPI0_MISO、SIO_GPIO_OUT 与 DMA_CH0_READ_ADDR 的读回条件。
+- 公式展开：像素=320×480=153600；帧大小=153600×16/8=307200 B；帧周期=1000/29.9=33.44 ms；原始像素率=9.19 MB/s；链路 SPI 83.6 MHz 上限 10.450 MB/s，整帧上限 34.0 fps；背光功率=3.3 V×101 mA=333 mW。
 
-- R08-HW-02-257 的公式口径按 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-HW-02-257 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-02-257） | RP2040/RP2350 Pico SDK 2.1.x · 显示与图形接口 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | PIO0_CTRL、DMA_CH0_READ_ADDR、PWM_CC、SIO_GPIO_OUT |
 | 接口调用 | pio_sm_config、pio_add_program、dma_channel_configure、pwm_set_gpio_level |
 | 引脚/通道 | GP16/SPI0_MISO、GP18/SPI0_SCK、GP19/SPI0_MOSI、GP17/SPI0_CS |
 | 中断/事件 | PIO0_IRQ_0、DMA_IRQ_0、TIMER_IRQ_0 |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。；RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。 |
-| 关键数值 | 分辨率与面板 320×480，4 英寸，SPI，16 bpp，触摸 FT6236；时钟与带宽 SPI 83.6 MHz，刷新 29.9 Hz，原始 9.19 MB/s，帧 307200 B；背光与亮度 3.3 V/101 mA（333 mW），亮度 333 nit；时序与判定 帧周期 33.44 ms，单帧上限由 SPI 83.6 MHz 约束 |
+| 平台事实 | RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。；RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。|
+| 关键数值 | 分辨率与面板 320×480，4 英寸，SPI，16 bpp，触摸 FT6236；时钟与带宽 SPI 83.6 MHz，刷新 29.9 Hz，原始 9.19 MB/s，帧 307200 B；背光与亮度 3.3 V/101 mA（333 mW），亮度 333 nit；时序与判定帧周期 33.44 ms，单帧上限由 SPI 83.6 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 161 mA；具体资源以 RP2040（Raspberry Pi Pico） 数据手册为准 |
 
-- R08-HW-02-257 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-02-257） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 320×480，4 英寸，SPI，16 bpp，触摸 FT6236 |
 | 时钟与带宽 | SPI 83.6 MHz，刷新 29.9 Hz，原始 9.19 MB/s，帧 307200 B |
@@ -1327,80 +1312,84 @@ R08-HW-02-257 处理 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延�
 | 时序与判定 | 帧周期 33.44 ms，单帧上限由 SPI 83.6 MHz 约束 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 161 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±1% |
 
-## 知识点 6：RP2040（Raspberry Pi Pico）的图像/音频/帧率/延迟质量测量数据表与误差（R08-HW-02-257）
+## 知识点 6：RP2040（Raspberry Pi Pico）的图像/音频/帧率/延迟质量测量数据表与误差
 
-检查 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量：R08-HW-02-257，记录 25±2°C 环境，记录 Pico SDK 设置。RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量 在 R08-HW-02-257 里，复核 161 mA 峰值，对比 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 前后。
+检查 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量：，记录 25±2°C 环境，记录 Pico SDK 设置。RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量在里，复核 161 mA 峰值，对比帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit 前后。
 
-- R08-HW-02-257 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-HW-02-257） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 320×480，SPI 83.6 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 抓 GP16/SPI0_MISO 与 TIMER_IRQ_0 |
+| 上电/面板 ID | 320×480，SPI 83.6 MHz | 读 ID 与 FT6236 触摸返回正常 | ID/坐标与手册一致 | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪抓 GP16/SPI0_MISO 与 TIMER_IRQ_0 |
 | 刷新/帧时间 | 29.9 Hz，16 bpp | 帧 307200 B，帧周期 33.44 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | SPI 83.6 MHz | 9.19 MB/s（帧 307200 B、33.44 ms/帧、9.19 MB/s、背光 333 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 3.3 V/101 mA | 333 mW，333 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | PICO_ERROR_TIMEOUT | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-HW-02-257 的数值口径为 calculated，在 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP16/SPI0_MISO 与 DMA_CH0_READ_ADDR。
+- 的数值口径为 calculated，在 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP16/SPI0_MISO 与 DMA_CH0_READ_ADDR。
 
-## 知识点 7：图像/音频/帧率/延迟质量测量实操：RP2040（Raspberry Pi Pico）接线与初始化（R08-HW-02-257）
+## 知识点 7：图像/音频/帧率/延迟质量测量实操：RP2040（Raspberry Pi Pico）接线与初始化
 
-R08-HW-02-257 针对 RP2040（Raspberry Pi Pico） 的 图像/音频/帧率/延迟质量测量，写 DMA_CH0_READ_ADDR 后立即校验，条件固定 320×480/SPI 83.6 MHz/29.9 Hz/16 bit。R08-HW-02-257 每次只改一个变量，复现条件固定为 320×480/SPI 83.6 MHz/29.9 Hz/16 bit。
+ 针对 RP2040（Raspberry Pi Pico） 的图像/音频/帧率/延迟质量测量，写 DMA_CH0_READ_ADDR 后立即校验，条件固定 320×480/SPI 83.6 MHz/29.9 Hz/16 bit。每次只改一个变量，复现条件固定为 320×480/SPI 83.6 MHz/29.9 Hz/16 bit。
 
-- 可复现步骤（R08-HW-02-257）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R08-HW-02-257 的 HW-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 HW-02 基线与 2026-12-17 资料版本。
 2. 核对 GP16/SPI0_MISO 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 SIO_GPIO_OUT、DMA_CH0_READ_ADDR，调用 pwm_set_gpio_level 并立即读回。
-4. 以 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 GP16/SPI0_MISO 波形或日志与 dma_channel_configure 输出，按 R08-HW-02-257 记录 帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit。
-5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 TIMER_IRQ_0 计数、恢复动作与恢复时间符合本页故障树（R08-HW-02-257）。
+4. 以 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 条件触发数据流/采集/推理测试，保存 GP16/SPI0_MISO 波形或日志与 dma_channel_configure 输出，按记录帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit。
+5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 TIMER_IRQ_0 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-02-257，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-HW-02-257 | RP2040（Raspberry Pi Pico） | 图像/音频/帧率/延迟质量测量 | 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 */
+/*  | RP2040（Raspberry Pi Pico） | 图像/音频/帧率/延迟质量测量 | 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；reg=SIO_GPIO_OUT reg2=DMA_CH0_READ_ADDR pin=GP16/SPI0_MISO irq=TIMER_IRQ_0 */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 307200
-#define R08_TIMEOUT_MS 100
+#define VALUE 307200
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：pwm_set_gpio_level -> dma_channel_configure；错误：PICO_ERROR_TIMEOUT / PICO_ERROR_IO */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* PICO_ERROR_TIMEOUT */
     }
-    printf("R08-HW-02-257 value=%u timeout=%u pin=GP16/SPI0_MISO\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=GP16/SPI0_MISO\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 307200 B、33.44 ms、9.19 MB/s、背光 333 mW、亮度 333 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-02-257 failed: PICO_ERROR_TIMEOUT / PICO_ERROR_IO\n");
+        fprintf(stderr, " failed: PICO_ERROR_TIMEOUT / PICO_ERROR_IO\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-02-257，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-02-257 台架/跟踪检查：RP2040（Raspberry Pi Pico） / 图像/音频/帧率/延迟质量测量
+#  台架/跟踪检查：RP2040（Raspberry Pi Pico） / 图像/音频/帧率/延迟质量测量
 # 期望：320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236；SIO_GPIO_OUT 读回与写入一致，GP16/SPI0_MISO 波形/电平正常
 # 若失败：先查 DMA_CH0_READ_ADDR 状态位、PICO_ERROR_TIMEOUT 与 PICO_ERROR_IO，再记录 320×480（4 英寸）SPI，时钟 83.6 MHz，刷新 29.9 Hz，16 bpp，帧 307200 B（300.0 KB），帧周期 33.44 ms，原始像素率 9.19 MB/s，链路 SPI 83.6 MHz 上限 10.450 MB/s，整帧上限 34.0 fps，亮度 333 nit，背光 333 mW
-echo "case=R08-HW-02-257 batch=HW-02 topic=display pin=GP16/SPI0_MISO irq=TIMER_IRQ_0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=HW-02 topic=display pin=GP16/SPI0_MISO irq=TIMER_IRQ_0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 复盘 R08-HW-02-257：RP2040（Raspberry Pi Pico） 在 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 下偶发失败，错误 PICO_ERROR_TIMEOUT；日志对齐定位到 DMA_CH0_READ_ADDR 状态位未清，清理后重试 1 s 恢复。
+> 复盘：RP2040（Raspberry Pi Pico） 在 320×480 像素、SPI 83.6 MHz、29.9 Hz、16 bit、背光 3.3 V/101 mA、333 nit、触摸 FT6236 下偶发失败，错误 PICO_ERROR_TIMEOUT；日志对齐定位到 DMA_CH0_READ_ADDR 状态位未清，清理后重试 1 s 恢复。
 
-## 交叉链接（R08-HW-02-257）
+## 交叉链接
 
-> 以下链接把 R08-HW-02-257 中的 RP2040（Raspberry Pi Pico） 与 图像/音频/帧率/延迟质量测量 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 RP2040（Raspberry Pi Pico） 与图像/音频/帧率/延迟质量测量放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Coral Edge TPU MobileNetV2 量化部署：自动化测试/仿真与 CI（驱动）](/docs/software/r08-sw06-edge-ai-inference/123-edge-ai-07-15-sw-test-sim-ci)（软件编程 · SW-06）
 - [Rust 路线·RGB 屏 UI 与异步刷新：验收标准与自测清单（压测）](/docs/course/r08-cr06-rust-media-route/002-display-09-13-course-acceptance-check)（课程路线 · CR-06）
-- [深化：BootROM 与启动链：复位源与启动模式（清单）](/docs/chips/ch-07-deepen/005-shenhua-obj09-asp05)（芯片专栏 · CH-07）
+- [BootROM 与启动链：复位源与启动模式（清单）](/docs/chips/ch-07-deepen/005-shenhua-obj09-asp05)（芯片专栏 · CH-07）
+
+---
+
+**上一篇**：[pico](./pico.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[stc8051](./stc8051.mdx)

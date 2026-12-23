@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 引脚映射速查表：D16 (PB2)（Arduino Micro · R01-006）"
-description: "ATmega32U4 引脚映射速查表：D16 (PB2)；适用 Arduino Micro 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：D16 (PB2)（Arduino Micro）"
+description: "ATmega32U4 引脚映射速查表：D16 (PB2)；适用 Arduino Micro 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：D16 (PB2)（Arduino Micro · R01-006）
+# ATmega32U4 引脚映射速查表：D16 (PB2)（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表型号：Arduino Micro）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：Arduino Micro）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **Flash/PSRAM/存储占用（ATmega32U4）**：复用/功能为 32 KB Flash，2.5 KB SRAM，1 KB EEPROM；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **D10 (PB6)**（PWM (OC1B) / GPIO）：Timer1 PWM B；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **串口/总线默认引脚（ATmega32U4）** 支持 UART TX=D1 (PD3/TXD1)、RX=D0 (PD2/RXD1)；I2C SDA=D2 (PD1/SDA)、SCL=D3 (PD0/SCL)；SPI MOSI=D16 (PB2/MOSI)、SCK=D15 (PB1/SCK)；边界条件：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-10. **引脚分配与 strapping 检查（ATmega32U4）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+10. **引脚分配与 strapping 检查（ATmega32U4）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **D14 (PB3)**（MISO / GPIO）：ICSP 与 SPI MISO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **D0 (PD2)** 支持 UART1 RXD / INT2 / GPIO；边界条件：5V 逻辑；Leonardo 硬件串口与 USB CDC 独立；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega32u4-pinout-008](./r01-atmega32u4-pinout-008.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：D12 (PD6)（ATmega32U4 (Arduino](./r01-atmega32u4-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Pro Micro](./r01-atmega32u4-pinout-007.md)

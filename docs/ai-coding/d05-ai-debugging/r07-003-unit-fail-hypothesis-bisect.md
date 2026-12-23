@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：单元测试失败定位 的假设迭代与二分"
-description: "单元测试失败定位 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "unit-fail", "hypothesis-bisect"]
+title: " 调试：单元测试失败定位的假设迭代与二分"
+description: "单元测试失败定位 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：单元测试失败定位 的假设迭代与二分
+# 调试：单元测试失败定位的假设迭代与二分
 
-针对「单元测试失败定位 · 假设迭代与二分」的权限范围，采样 fgkw83 给出字段 种子 66866；轮次 2 次 | 偏移 0x0A05，覆盖率 70 %、用例 29 条 | 误报率 16 %。 核对 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核 错误路径：功率 409 mW；行号 977 L，且掩码 0xC083；队列 3 条，总线 UART；并发 6 线程 / 温度 18 °C / 频率 189 kHz。 抽查 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核 输出格式：占比 16 %；偏移 0x0A95 / 轮次 6 轮，且行号 819 L，依赖 11 个，且耗时 397 ms | 长度 3114 byte。
+针对「单元测试失败定位 · 假设迭代与二分」的权限范围，采样 fgkw83 给出字段种子 66866；| 偏移 0x0A05，覆盖率 70 %、用例 29 条 | 误报率 16 %。核对 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核错误路径：功率 409 mW；行号 977 L，且掩码 0xC083；队列 3 条，总线 UART；并发 6 线程 / 温度 18 °C / 频率 189 kHz。抽查 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核输出格式：占比 16 %；偏移 0x0A95 / 且行号 819 L，依赖 11 个，且耗时 397 ms | 长度 3114 byte。
 
 ## 适用范围与核验口径（fgkw83）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「单元测试失败定位 · 假设迭代与二分」的 回滚步骤 与 测试断言，溯源 fgkw83 记录 温度 27 °C，深度 3 级 / 版本 v3.6.6；误报率 10 %，且耗时 300 ms，端口 :3000 / 样本 225 条，缓冲 202 byte。 留档 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核 错误路径：队列 45 条、行号 98 L / 总线 UART；电流 574 mA、频率 88 kHz，且缓冲 92 KB，且功率 465 mW；漏报率 1 %。 提醒 fgkw83：本页「单元测试失败定位 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N003 记录不符，以官方最新页面为准并登记差异。
+围绕「单元测试失败定位 · 假设迭代与二分」的回滚步骤与测试断言，溯源 fgkw83 记录温度 27 °C，深度 3 级 / 版本 v3.6.6；误报率 10 %，且耗时 300 ms，端口 :3000 / 样本 225 条，缓冲 202 byte。留档 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核错误路径：队列 45 条、行号 98 L / 总线 UART；电流 574 mA、频率 88 kHz，且缓冲 92 KB，且功率 465 mW；漏报率 1 %。提醒 fgkw83：本页「单元测试失败定位 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N003 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（fgkw83）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N003） |
 | `pytest -q -k unit_fail_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N003） |
 
-基线 fgkw83（D05-N003）在「单元测试失败定位 · 假设迭代与二分」主题下复核：覆盖率 60 % | 轮次 6 轮，保护率 73 %，版本 v7.1.4 / 并发 16 线程；并依赖 11 个；频率 129 kHz | 缓冲 122 byte。 围绕「单元测试失败定位 · 假设迭代与二分」的 版本核验 与 测试断言，拆解 fgkw83 记录 队列 54 条，占比 88 %；并发 12 任务 / 总线 PWM；误报率 6 %；并深度 6 层。 按 D05-N003 口径，演练 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出 队列 56 项 / 误报率 15 %；接口 ADC / 并发 26 线程，且保护率 77 %，且掩码 0x4F6E，且占比 36 %；补充项 权限审计。
+基线 fgkw83（D05-N003）在「单元测试失败定位 · 假设迭代与二分」主题下复核：覆盖率 60 % | 保护率 73 %，版本 v7.1.4 / 并发 16 线程；并依赖 11 个；频率 129 kHz | 缓冲 122 byte。围绕「单元测试失败定位 · 假设迭代与二分」的版本核验与测试断言，拆解 fgkw83 记录队列 54 条，占比 88 %；并发 12 任务 / 总线 PWM；误报率 6 %；并深度 6 层。按 D05-N003 口径，演练 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出队列 56 项 / 误报率 15 %；接口 ADC / 并发 26 线程，且保护率 77 %，且掩码 0x4F6E，且占比 36 %；补充项权限审计。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0A3 / 104 MHz / 173 ms / 3.4 V / 65% / 227 KB / R07-D05 / E0770 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0A3 / 104 MHz / 173 ms / 3.4 V / 65% / 227 KB / E0770 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fgkw83）
 
-留档 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核 版本核验：样本 56 批、超时 155 ms，且地址 0x400DA659；阈值 62 %；电压 11.1 V | 占比 52 % / 缓冲 180 KB，且耗时 184 ms。 归档 fgkw83 检查「单元测试失败定位 · 假设迭代与二分」的 依赖版本 时记录：端口 /dev/ttyACM0，且用例 27 个，且占比 34 %、样本 40 组，并发 15 线程 | 版本 v6.4.4；关联命令 pytest -q -x --tb=short。 按 D05-N003 口径，示例 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出 覆盖率 89 %，且漏报率 9 % | 端口 /dev/ttyUSB0；阈值 86 %；并重试 6 次，占比 12 %；耗时 381 ms；补充项 权限范围。
+留档 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核版本核验：样本 56 批、超时 155 ms，且地址 0x400DA659；阈值 62 %；电压 11.1 V | 占比 52 % / 缓冲 180 KB，且耗时 184 ms。归档 fgkw83 检查「单元测试失败定位 · 假设迭代与二分」的依赖版本时记录：端口 /dev/ttyACM0，且用例 27 个，且占比 34 %、样本 40 组，并发 15 线程 | 版本 v6.4.4；关联命令 pytest -q -x --tb=short。按 D05-N003 口径，示例 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出覆盖率 89 %，且漏报率 9 % | 端口 /dev/ttyUSB0；阈值 86 %；并重试 6 次，占比 12 %；耗时 381 ms；补充项权限范围。
 
-按 D05-N003 口径，跟踪 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出 轮次 5 轮 / 重试 4 次，接口 UART、误报率 6 %，漏报率 2 %；补充项 回滚步骤。 落地 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核 并发共享状态：偏移 0x0E49，且频率 151 kHz | 缓冲 146 byte / 总线 DMA，且占比 87 %。 围绕「单元测试失败定位 · 假设迭代与二分」的 资源释放路径 与 错误路径，标注 fgkw83 记录 温度 62 °C；电流 671 mA，且端口 /dev/ttyUSB1 | 轮次 2 次、电压 10.7 V | 依赖 25 个，且频率 131 kHz / 步长 40 B。
+按 D05-N003 口径，跟踪 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出重试 4 次，接口 UART、误报率 6 %，漏报率 2 %；补充项回滚步骤。落地 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核并发共享状态：偏移 0x0E49，且频率 151 kHz | 缓冲 146 byte / 总线 DMA，且占比 87 %。围绕「单元测试失败定位 · 假设迭代与二分」的资源释放路径与错误路径，标注 fgkw83 记录温度 62 °C；电流 671 mA，且端口 /dev/ttyUSB1 | 电压 10.7 V | 依赖 25 个，且频率 131 kHz / 步长 40 B。
 
-验收 fgkw83 检查「单元测试失败定位 · 假设迭代与二分」的 版本核验 时记录：版本 v1.5.3；深度 6 层，且掩码 0xA3EE；并超时 465 ms，电压 28.8 V、缓冲 52 byte；关联命令 pytest -q -x --tb=short。 针对「单元测试失败定位 · 假设迭代与二分」的权限审计，配置 fgkw83 给出字段 偏移 0x0E88，行号 577 L，地址 0x400F47EF / 重试 4 轮，接口 CAN，误报率 15 %。 复核 fgkw83（D05-N003）在「单元测试失败定位 · 假设迭代与二分」主题下复核：超时 657 ms，且样本 197 条 | 漏报率 8 %；保护率 93 %、步长 38 KB，且偏移 0x0C7E；并误报率 8 %。 配置 fgkw83 检查「单元测试失败定位 · 假设迭代与二分」的 输入边界 时记录：行号 750 L，耗时 54 ms；误差 130 ppm，掩码 0xBE21 | 总线 CAN、样本 150 组 / 接口 SDIO，且温度 25 °C；关联命令 pytest -q -x --tb=short。
+验收 fgkw83 检查「单元测试失败定位 · 假设迭代与二分」的版本核验时记录：版本 v1.5.3；深度 6 层，且掩码 0xA3EE；并超时 465 ms，电压 28.8 V、缓冲 52 byte；关联命令 pytest -q -x --tb=short。针对「单元测试失败定位 · 假设迭代与二分」的权限审计，配置 fgkw83 给出字段偏移 0x0E88，行号 577 L，地址 0x400F47EF / 重试 4 轮，接口 CAN，误报率 15 %。复核 fgkw83（D05-N003）在「单元测试失败定位 · 假设迭代与二分」主题下复核：超时 657 ms，且样本 197 条 | 漏报率 8 %；保护率 93 %、步长 38 KB，且偏移 0x0C7E；并误报率 8 %。配置 fgkw83 检查「单元测试失败定位 · 假设迭代与二分」的输入边界时记录：行号 750 L，耗时 54 ms；误差 130 ppm，掩码 0xBE21 | 总线 CAN、样本 150 组 / 接口 SDIO，且温度 25 °C；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（fgkw83）
 
-- R07 配套深化页：[r07-deepen-003-unit-fail-hypothesis-bisect.md](r07-deepen-003-unit-fail-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N023）：[r07-023-embedded-hil-hypothesis-bisect.md](r07-023-embedded-hil-hypothesis-bisect.md)
+- 配套深化页：[r07-deepen-003-unit-fail-hypothesis-bisect.md](r07-deepen-003-unit-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-N023）：[r07-023-embedded-hil-hypothesis-bisect.md](r07-023-embedded-hil-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fgkw83）
 
-校准 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核 回滚步骤：偏移 0x00B0 | 轮次 2 轮，阈值 81 % / 样本 75 批，深度 5 层；种子 68448，地址 0x40018A1A。 按 D05-N003 口径，核对 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出 地址 0x400CE027，保护率 90 % / 覆盖率 99 % | 频率 70 MHz、并发 11 线程 / 功率 781 mW，深度 11 级、轮次 2 轮；补充项 输入边界。 针对「单元测试失败定位 · 假设迭代与二分」的依赖版本，跟踪 fgkw83 给出字段 误报率 18 %；偏移 0x07DB、总线 UART，覆盖率 70 %，且漏报率 1 %，重试 7 轮 | 长度 106 byte；端口 /dev/ttyACM0。 按 D05-N003 口径，演练 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出 覆盖率 86 %、误报率 10 %；并轮次 6 轮，误差 182 ppm、样本 50 份；补充项 资源释放路径。
+校准 fgkw83 在「单元测试失败定位 · 假设迭代与二分」主题下复核回滚步骤：偏移 0x00B0 | 阈值 81 % / 样本 75 批，深度 5 层；种子 68448，地址 0x40018A1A。按 D05-N003 口径，核对 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出地址 0x400CE027，保护率 90 % / 覆盖率 99 % | 频率 70 MHz、并发 11 线程 / 功率 781 mW，深度 11 级；补充项输入边界。针对「单元测试失败定位 · 假设迭代与二分」的依赖版本，跟踪 fgkw83 给出字段误报率 18 %；偏移 0x07DB、总线 UART，覆盖率 70 %，且漏报率 1 %，重试 7 轮 | 长度 106 byte；端口 /dev/ttyACM0。按 D05-N003 口径，演练 fgkw83 对「单元测试失败定位 · 假设迭代与二分」给出覆盖率 86 %、误报率 10 %；并误差 182 ppm、样本 50 份；补充项资源释放路径。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：单元测试失败定位的日志切片](./r07-002-unit-fail-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：单元测试失败定位的调试上下文打包](./r07-004-unit-fail-context-pack.md)

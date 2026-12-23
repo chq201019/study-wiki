@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 错误码速查表：USB Serial/JTAG 端口不出现/无法下载（ESP32-S3-DevKitC-1 · R01-010）"
-description: "ESP32-S3 错误码速查表：USB Serial/JTAG 端口不出现/无法下载；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 错误码速查表：USB Serial/JTAG 端口不出现/无法下载（ESP32-S3-DevKitC-1）"
+description: "ESP32-S3 错误码速查表：USB Serial/JTAG 端口不出现/无法下载；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitC-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）"
 ---
 
-# ESP32-S3 错误码速查表：USB Serial/JTAG 端口不出现/无法下载（ESP32-S3-DevKitC-1 · R01-010）
+# ESP32-S3 错误码速查表：USB Serial/JTAG 端口不出现/无法下载（ESP32-S3-DevKitC-1）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 
 1. **USB Serial/JTAG 端口不出现/无法下载**：可能原因：USB 线仅充电/D+/D- 接反/驱动/端口模式/供电；排查与修复：换数据线；确认 GPIO19/20 或板载 USB 口；检查 /dev/ttyACM*；安装/配置 udev；按住 BOOT 复位；检查 3.3V/EN；边界/易误判：S3 的 USB Serial/JTAG 与 UART0 是两个口；不同开发板 USB 转串口芯片/接线不同。
 2. **A fatal error occurred: MD5 of file does not match data in flash!** — 触发条件：Flash 写入后校验失败：Flash 质量/频率模式不匹配/供电不稳/写保护；处理步骤：检查 Flash 模式 qio/dio、频率 80/40MHz 与模组匹配；降低写入波特率；换电源线/供电；必要时 erase_flash 重烧；注意：不同模组 Flash 厂商/容量不同，不要照抄其他模组的 flash_mode/flash_size；先保留原始日志/错误码再修改。
-3. **E (xxx) i2c: / i2c.master: I2C transaction timeout / NACK**：原因 I2C 从机无应答：地址错/接线/上拉缺失/供电/总线挂死/线太长；修复 扫描地址（0x3C 等）；确认 4.7kΩ 上拉到 3.3V；缩短线；降低速率到 100kHz；用逻辑分析仪看波形；总线挂死发 9 时钟恢复；边界条件/易错：ESP32 的 ADC2/strapping 引脚误用也会导致外设无输出，先核对引脚；若修复无效，回到供电、时钟、共地与接线四项复测。
+3. **E (xxx) i2c: / i2c.master: I2C transaction timeout / NACK**：原因 I2C 从机无应答：地址错/接线/上拉缺失/供电/总线挂死/线太长；修复扫描地址（0x3C 等）；确认 4.7kΩ 上拉到 3.3V；缩短线；降低速率到 100kHz；用逻辑分析仪看波形；总线挂死发 9 时钟恢复；边界条件/易错：ESP32 的 ADC2/strapping 引脚误用也会导致外设无输出，先核对引脚；若修复无效，回到供电、时钟、共地与接线四项复测。
 4. **E (xxx) twai: bus-off / CAN 无数据**：可能原因：CAN 总线无终端/收发器接线/共地/波特率不匹配/收发器 5V vs 3.3V；排查与修复：两端 120Ω 终端；CANH/CANL 双绞线；共地；检查 SN65HVD230 3.3V 供电与 TX/RX 引脚；确认波特率一致；错误计数与恢复；边界/易误判：ESP32 TWAI 不能做 CAN-FD；与 5V CAN 收发器连接需确认逻辑电平。
 5. **E (xxx) gpio: GPIO can only be used as input mode / GPIO 34-39 input only** — 触发条件：把仅输入引脚（classic ESP32 GPIO34–39）配置为输出；或引脚被 Flash/PSRAM 占用；处理步骤：改用可输出 GPIO；核对模组数据手册占用引脚（classic 6–11，S3 26–37 等）；使用 `esp-idf` GPIO 检查；注意：不同 ESP32 型号仅输入/占用引脚集合不同，移植时逐脚核对；先保留原始日志/错误码再修改。
-6. **E (xxx) wifi: esp_wifi_connect failed / reason code ...**：原因 Wi-Fi 连接失败：SSID/密码/信道/AP 模式/天线/供电/共存配置；修复 查看 disconnect reason（201/202/203/15 等）；确认 2.4GHz 与 AP 兼容；检查天线与供电；AP/STA 模式与信道配置；边界条件/易错：C6 Wi-Fi 6 与旧 AP/配置兼容性、BLE/Wi-Fi 共存需实测；若修复无效，回到供电、时钟、共地与接线四项复测。
+6. **E (xxx) wifi: esp_wifi_connect failed / reason code ...**：原因 Wi-Fi 连接失败：SSID/密码/信道/AP 模式/天线/供电/共存配置；修复查看 disconnect reason（201/202/203/15 等）；确认 2.4GHz 与 AP 兼容；检查天线与供电；AP/STA 模式与信道配置；边界条件/易错：C6 Wi-Fi 6 与旧 AP/配置兼容性、BLE/Wi-Fi 共存需实测；若修复无效，回到供电、时钟、共地与接线四项复测。
 7. **E (xxx) ledc: ... / PWM 无输出或频率不对**：可能原因：通道/定时器资源不足/GPIO 复用未配置/频率与分辨率冲突/输出极性；排查与修复：检查 LEDC 通道数（按型号）与 timer 分配；计算 freq/resolution 约束；确认 GPIO 未被其他外设占用；逻辑分析仪测波形；边界/易误判：LEDC 高分辨率下频率降低；舵机 50Hz 需足够低分辨率或不同方案。
 8. **A fatal error occurred: Failed to connect to ESP32: No serial data received** — 触发条件：串口未进入下载模式/端口错误/驱动/权限/波特率/BOOT 引脚电路；处理步骤：确认端口（USB 转串口 vs USB Serial/JTAG）；按住 BOOT 再复位；检查 TX/RX 交叉、GND、驱动与 dialout 权限；降低波特率 `-b 115200`；注意：ESP32-S3 支持 USB Serial/JTAG 与 UART0 两种下载口，/dev/ttyACM0 与 /dev/ttyUSB0 不可混淆；先保留原始日志/错误码再修改。
-9. **Stack smashing protect failure!**：原因 栈溢出：局部大数组/深递归/任务栈过小/中断栈；修复 增大任务栈 `xTaskCreate(..., stack_size, ...)`；大缓冲用 static/堆或 PSRAM；避免中断中深调用；启用 stack canary 定位；边界条件/易错：默认任务栈在 IDF 与 Arduino 封装下不同，不能照搬；若修复无效，回到供电、时钟、共地与接线四项复测。
+9. **Stack smashing protect failure!**：原因栈溢出：局部大数组/深递归/任务栈过小/中断栈；修复增大任务栈 `xTaskCreate(..., stack_size, ...)`；大缓冲用 static/堆或 PSRAM；避免中断中深调用；启用 stack canary 定位；边界条件/易错：默认任务栈在 IDF 与 Arduino 封装下不同，不能照搬；若修复无效，回到供电、时钟、共地与接线四项复测。
 10. **E (xxx) adc: ADC2 ... Wi-Fi conflict / ADC reading unstable**：可能原因：classic ESP32 ADC2 与 Wi-Fi 共用；未校准/衰减配置错/输入阻抗高/电源噪声；排查与修复：Wi-Fi 工作时用 ADC1；按量程设置 attenuation；读取 eFuse 校准值/`adc_cali`；输入加 RC 滤波与缓冲；避免超 VDD33；边界/易误判：C3/C6 只有 ADC1；S3 ADC2 与 Wi-Fi 共存约束查 TRM/IDF 文档。
 11. **rst:0x1 (POWERON_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT) 反复重启** — 触发条件：启动模式/Flash 读取失败/看门狗/电源跌落/崩溃重启；处理步骤：看完整启动日志与 reset reason；检查 strapping/BOOT 电平、Flash 引脚与模式、供电、WDT 喂狗、panic backtrace；注意：上电瞬间外设把 strapping 脚拉错会进入错误启动模式；先保留原始日志/错误码再修改。
-12. **E (xxx) esp_ota_ops: OTA image validation failed / invalid app state**：原因 OTA 镜像不完整/签名校验失败/分区大小不足/版本回滚；修复 检查 OTA 分区大小、镜像完整性、签名与版本号；HTTP 下载校验 Content-Length/SHA；保留可回滚的 factory/ota 分区；边界条件/易错：断电/升级中断可能停留在待验证状态，需回滚机制；若修复无效，回到供电、时钟、共地与接线四项复测。
+12. **E (xxx) esp_ota_ops: OTA image validation failed / invalid app state**：原因 OTA 镜像不完整/签名校验失败/分区大小不足/版本回滚；修复检查 OTA 分区大小、镜像完整性、签名与版本号；HTTP 下载校验 Content-Length/SHA；保留可回滚的 factory/ota 分区；边界条件/易错：断电/升级中断可能停留在待验证状态，需回滚机制；若修复无效，回到供电、时钟、共地与接线四项复测。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-S3 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：错误码 / r01-esp32-s3-error-001](./r01-esp32-s3-error-001.md)
+
+---
+
+**上一篇**：[ESP32-S3 错误码速查表：rst:0x1 (POWERON_RESET),boot:0x8](./r01-esp32-s3-error-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 错误码速查表：E (xxx) ledc: ... / PWM 无输出或频率不对](./r01-esp32-s3-error-011.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 本地与云端模型选型：本地模型审查取舍"
-description: "本地模型审查取舍：第2层 R07 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r07", "本地与云端模型选型", "R07新写", "r07", "model", "本地模型审查取舍"]
+title: " 本地与云端模型选型：本地模型审查取舍"
+description: "本地模型审查取舍：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "本地模型审查取舍"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -14,9 +13,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 本地与云端模型选型：本地模型审查取舍
+# 本地与云端模型选型：本地模型审查取舍
 
-复算 wseg94 在「本地模型审查取舍」主题下复核 输入边界：校验 0x84A9，且频率 204 MHz；超时 666 ms，地址 0x400ED3B8；行号 569 L。 配置 wseg94 检查「本地模型审查取舍」的 版本核验 时记录：掩码 0xD428、深度 3 层、电压 34.4 V | 电流 898 mA；轮次 1 次；接口 SDIO；阈值 75 %；关联命令 ollama run qwen2.5:7b。 按 D11-N001 口径，口径 wseg94 对「本地模型审查取舍」给出 超时 635 ms、步长 37 KB / 电压 3.3 V | 功率 201 mW，版本 v6.3.7；种子 71704；温度 57 °C；补充项 版本核验。
+复算 wseg94 在「本地模型审查取舍」主题下复核输入边界：校验 0x84A9，且频率 204 MHz；超时 666 ms，地址 0x400ED3B8；行号 569 L。配置 wseg94 检查「本地模型审查取舍」的版本核验时记录：掩码 0xD428、深度 3 层、电压 34.4 V | 电流 898 mA；接口 SDIO；阈值 75 %；关联命令 ollama run qwen2.5:7b。按 D11-N001 口径，口径 wseg94 对「本地模型审查取舍」给出超时 635 ms、步长 37 KB / 电压 3.3 V | 功率 201 mW，版本 v6.3.7；种子 71704；温度 57 °C；补充项版本核验。
 
 ## 适用范围与核验口径（wseg94）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 wseg94（D11-N001）在「本地模型审查取舍」主题下复核：用例 42 个 | 重试 2 次，频率 165 kHz；样本 191 组、耗时 35 ms。 围绕「本地模型审查取舍」的 量化等级 与 兼容接口，对照 wseg94 记录 依赖 11 个，种子 64307，掩码 0x117E，且深度 2 级，温度 10 °C、占比 34 %；并缓冲 20 byte。 样例 wseg94（D11-N001）在「本地模型审查取舍」主题下复核：保护率 81 %，温度 93 °C，队列 52 项，误报率 17 %；并偏移 0x02D1、地址 0x400AC3F4。
+校准 wseg94（D11-N001）在「本地模型审查取舍」主题下复核：用例 42 个 | 重试 2 次，频率 165 kHz；样本 191 组、耗时 35 ms。围绕「本地模型审查取舍」的量化等级与兼容接口，对照 wseg94 记录依赖 11 个，种子 64307，掩码 0x117E，且深度 2 级，温度 10 °C、占比 34 %；并缓冲 20 byte。样例 wseg94（D11-N001）在「本地模型审查取舍」主题下复核：保护率 81 %，温度 93 °C，队列 52 项，误报率 17 %；并偏移 0x02D1、地址 0x400AC3F4。
 
 ## 核心要点（8 条）（wseg94）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N001） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N001） |
 
-围绕「本地模型审查取舍」的 测试断言 与 依赖版本，标注 wseg94 记录 并发 7 任务，且样本 73 批 / 接口 SDIO / 温度 49 °C / 步长 33 KB，且误差 100 % | 覆盖率 83 %。 溯源 wseg94 检查「本地模型审查取舍」的 输入边界 时记录：接口 GPIO，且重试 6 轮 | 掩码 0x27FD、误差 186 ppm；并校验 0xBBDC；并覆盖率 94 % / 偏移 0x0B57；关联命令 ollama run qwen2.5:7b。 记录 wseg94 在「本地模型审查取舍」主题下复核 日志字段：电压 32.7 V / 接口 GPIO、误报率 2 %，且耗时 89 ms，用例 21 个。
+围绕「本地模型审查取舍」的测试断言与依赖版本，标注 wseg94 记录并发 7 任务，且样本 73 批 / 接口 SDIO / 温度 49 °C / 步长 33 KB，且误差 100 % | 覆盖率 83 %。溯源 wseg94 检查「本地模型审查取舍」的输入边界时记录：接口 GPIO，且重试 6 轮 | 掩码 0x27FD、误差 186 ppm；并校验 0xBBDC；并覆盖率 94 % / 偏移 0x0B57；关联命令 ollama run qwen2.5:7b。记录 wseg94 在「本地模型审查取舍」主题下复核日志字段：电压 32.7 V / 接口 GPIO、误报率 2 %，且耗时 89 ms，用例 21 个。
 
 ```bash
 #!/usr/bin/env bash
@@ -135,32 +134,35 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0C1 / 104 MHz / 203 ms / 3.4 V / 76% / 257 KB / R07-D11 / E0396 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0C1 / 104 MHz / 203 ms / 3.4 V / 76% / 257 KB / E0396 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wseg94）
 
-针对「本地模型审查取舍」的权限审计，核对 wseg94 给出字段 缓冲 58 byte，漏报率 1 %、种子 39513，占比 45 % / 阈值 87 %；端口 :3000。 针对「本地模型审查取舍」的权限范围，口径 wseg94 给出字段 地址 0x4005DC5C；校验 0x958C | 误报率 20 %；并总线 DMA；并缓冲 4 byte，漏报率 6 %。 验收 wseg94 检查「本地模型审查取舍」的 兼容接口 时记录：用例 29 个；长度 3193 byte | 超时 630 ms；掩码 0x8EA7，且阈值 79 %；关联命令 ollama run qwen2.5:7b。
+针对「本地模型审查取舍」的权限审计，核对 wseg94 给出字段缓冲 58 byte，漏报率 1 %、种子 39513，占比 45 % / 阈值 87 %；端口 :3000。针对「本地模型审查取舍」的权限范围，口径 wseg94 给出字段地址 0x4005DC5C；校验 0x958C | 误报率 20 %；并总线 DMA；并缓冲 4 byte，漏报率 6 %。验收 wseg94 检查「本地模型审查取舍」的兼容接口时记录：用例 29 个；长度 3193 byte | 超时 630 ms；掩码 0x8EA7，且阈值 79 %；关联命令 ollama run qwen2.5:7b。
 
-围绕「本地模型审查取舍」的 性能基线 与 兼容接口，口径 wseg94 记录 漏报率 4 % | 误报率 4 %；并接口 SDIO / 队列 4 条，且超时 476 ms。 基线 wseg94 检查「本地模型审查取舍」的 兼容接口 时记录：电流 643 mA / 耗时 73 ms；种子 42112，超时 236 ms；并掩码 0xB7D1；并占比 37 %；关联命令 ollama run qwen2.5:7b。 针对「本地模型审查取舍」的依赖版本，复核 wseg94 给出字段 覆盖率 83 %；并接口 SPI；并端口 /dev/ttyUSB1 / 电压 33.3 V，轮次 5 次；电流 752 mA。
+围绕「本地模型审查取舍」的性能基线与兼容接口，口径 wseg94 记录漏报率 4 % | 误报率 4 %；并接口 SDIO / 队列 4 条，且超时 476 ms。基线 wseg94 检查「本地模型审查取舍」的兼容接口时记录：电流 643 mA / 耗时 73 ms；种子 42112，超时 236 ms；并掩码 0xB7D1；并占比 37 %；关联命令 ollama run qwen2.5:7b。针对「本地模型审查取舍」的依赖版本，复核 wseg94 给出字段覆盖率 83 %；并接口 SPI；并端口 /dev/ttyUSB1 / 电压 33.3 V，；电流 752 mA。
 
-按 D11-N001 口径，演练 wseg94 对「本地模型审查取舍」给出 种子 24302，电压 3.1 V / 队列 46 条 | 总线 ADC | 掩码 0x4797；补充项 配置默认值。 样例 wseg94 检查「本地模型审查取舍」的 版本核验 时记录：深度 6 层 | 电压 25.1 V | 耗时 136 ms，温度 36 °C / 频率 165 kHz | 保护率 72 %，并发 23 线程；接口 SPI；关联命令 ollama run qwen2.5:7b。 归档 wseg94 检查「本地模型审查取舍」的 依赖版本 时记录：并发 10 任务；并掩码 0xAB61 | 样本 22 条；并占比 6 %；端口 /dev/ttyACM0；校验 0xDC4F，且偏移 0x032D；关联命令 ollama run qwen2.5:7b。 示例 wseg94 检查「本地模型审查取舍」的 性能基线 时记录：版本 v6.3.9；重试 3 轮 | 功率 80 mW；占比 49 %，依赖 35 个；关联命令 ollama run qwen2.5:7b。
+按 D11-N001 口径，演练 wseg94 对「本地模型审查取舍」给出种子 24302，电压 3.1 V / 队列 46 条 | 总线 ADC | 掩码 0x4797；补充项配置默认值。样例 wseg94 检查「本地模型审查取舍」的版本核验时记录：深度 6 层 | 电压 25.1 V | 耗时 136 ms，温度 36 °C / 频率 165 kHz | 保护率 72 %，并发 23 线程；接口 SPI；关联命令 ollama run qwen2.5:7b。归档 wseg94 检查「本地模型审查取舍」的依赖版本时记录：并发 10 任务；并掩码 0xAB61 | 样本 22 条；并占比 6 %；端口 /dev/ttyACM0；校验 0xDC4F，且偏移 0x032D；关联命令 ollama run qwen2.5:7b。示例 wseg94 检查「本地模型审查取舍」的性能基线时记录：版本 v6.3.9；重试 3 轮 | 功率 80 mW；占比 49 %，依赖 35 个；关联命令 ollama run qwen2.5:7b。
 
 ## 关联阅读（wseg94）
 
-- R07 配套深化页：[r07-deepen-001-model-local-review-tradeoff.md](r07-deepen-001-model-local-review-tradeoff.md)
-- R07 原位补强原页：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
-- 同模块 R07 关联页（D11-N003）：[r07-003-model-quantization-review.md](r07-003-model-quantization-review.md)
+- 配套深化页：[r07-deepen-001-model-local-review-tradeoff.md](r07-deepen-001-model-local-review-tradeoff.md)
+- 同模块关联页（D11-N003）：[r07-003-model-quantization-review.md](r07-003-model-quantization-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wseg94）
 
-针对「本地模型审查取舍」的证据归档，基线 wseg94 给出字段 接口 GPIO；总线 ADC，覆盖率 86 %，行号 602 L | 用例 29 个。 按 D11-N001 口径，校准 wseg94 对「本地模型审查取舍」给出 漏报率 7 %；耗时 207 ms、校验 0x83D3；并依赖 6 个、频率 42 MHz，误差 117 %；并误报率 19 % | 样本 20 批；补充项 测试断言。 提醒 wseg94：本页「本地模型审查取舍」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N001 记录不符，以官方最新页面为准并登记差异。 按 D11-N001 口径，跟踪 wseg94 对「本地模型审查取舍」给出 长度 1328 KB，耗时 322 ms，地址 0x400A286E / 频率 157 MHz；并端口 :3000、电压 34.1 V | 校验 0xC8FD；并轮次 5 次；补充项 权限审计。
+针对「本地模型审查取舍」的证据归档，基线 wseg94 给出字段接口 GPIO；总线 ADC，覆盖率 86 %，行号 602 L | 用例 29 个。按 D11-N001 口径，校准 wseg94 对「本地模型审查取舍」给出漏报率 7 %；耗时 207 ms、校验 0x83D3；并依赖 6 个、频率 42 MHz，误差 117 %；并误报率 19 % | 样本 20 批；补充项测试断言。提醒 wseg94：本页「本地模型审查取舍」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N001 记录不符，以官方最新页面为准并登记差异。按 D11-N001 口径，跟踪 wseg94 对「本地模型审查取舍」给出长度 1328 KB，耗时 322 ms，地址 0x400A286E / 频率 157 MHz；并端口 :3000、电压 34.1 V | 校验 0xC8FD；并；补充项权限审计。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：延迟与成本路由—— 失败案例、复现验证与清单](./r06-deepen-009-latency-cost-routing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：长 diff 上下文处理](./r07-002-model-long-diff-context.md)

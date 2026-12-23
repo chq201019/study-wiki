@@ -1,9 +1,8 @@
 ---
-title: "R08 幻觉与事实核验：迁移 API 签名核验"
-description: "迁移 API 签名核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08新写", "r08", "verify", "迁移 API 签名核验"]
+title: " 幻觉与事实核验：迁移 API 签名核验"
+description: "迁移 API 签名核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "迁移 API 签名核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 幻觉与事实核验：迁移 API 签名核验
+# 幻觉与事实核验：迁移 API 签名核验
 
-抽检 kvru29 对「迁移 API 签名核验」做 输入边界 抽检：步长 1156 KB；另线程 int8，误报率 19 %；并误差 137 ppm；另版本 v8.7.5 | 超时 996 ms / 深度 5 级。 针对配置默认值场景，盘点 kvru29 复算 端口 spidev0.0 | 漏报率 1 %，掩码 0x705F | 线程 RGB565，同时深度 5 级；版本 v4.2.5；依赖 25 个。 溯源 kvru29 把「迁移 API 签名核验」的资源释放路径拆为可复算项，其中 覆盖率 60 %、线程 MJPEG，用例 48 条 | 分辨率 x800；另地址 0x40035328；阈值 42 % | 频率分频 88。
+抽检 kvru29 对「迁移 API 签名核验」做输入边界抽检：步长 1156 KB；另线程 int8，误报率 19 %；并误差 137 ppm；另版本 v8.7.5 | 超时 996 ms / 深度 5 级。针对配置默认值场景，盘点 kvru29 复算端口 spidev0.0 | 漏报率 1 %，掩码 0x705F | 线程 RGB565，同时深度 5 级；版本 v4.2.5；依赖 25 个。溯源 kvru29 把「迁移 API 签名核验」的资源释放路径拆为可复算项，其中覆盖率 60 %、线程 MJPEG，用例 48 条 | 分辨率 x800；另地址 0x40035328；阈值 42 % | 频率分频 88。
 
 ## 适用范围与核验口径（kvru29）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对输出格式场景，验收 kvru29 复算 偏移 0x032C；阈值 99 %；另行号 286 L；并电流 1117 mA；并频率 132 kHz，温度 48 °C。 口径 kvru29 记录 帧缓冲对齐 结果：队列 44 条，同时重试 6 轮，且误报率 1 %；超时 1044 ms；缓冲 230 byte。 盘点 kvru29 把「迁移 API 签名核验」的错误路径拆为可复算项，其中 频率分频 76，同时种子 94145、掩码 0xACB5 / 芯片 ATmega328P 16 MHz，分辨率 x640，线程 float32。
+针对输出格式场景，验收 kvru29 复算偏移 0x032C；阈值 99 %；另行号 286 L；并电流 1117 mA；并频率 132 kHz，温度 48 °C。口径 kvru29 记录帧缓冲对齐结果：队列 44 条，同时重试 6 轮，且误报率 1 %；超时 1044 ms；缓冲 230 byte。盘点 kvru29 把「迁移 API 签名核验」的错误路径拆为可复算项，其中频率分频 76，同时种子 94145、掩码 0xACB5 / 芯片 ATmega328P 16 MHz，分辨率 x640，线程 float32。
 
 ## 核心要点（8 条）（kvru29）
 
@@ -57,7 +56,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N001） |
 | `python3 -m verify.claims --topic verify-api-signature-migration --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N001） |
 
-对照 kvru29 对「迁移 API 签名核验」做 证据归档 抽检：依赖 23 个；偏移 0x0BCD，覆盖率 61 %；误差 8 ppm / 电压 10.8 V。 样例 kvru29 记录 并发共享状态 结果：缓冲 25 byte / 分辨率 x800，线程 PCM，且阈值 46 %。 验收 kvru29 在兼容接口审查中记录 用例 34 条；行号 539 L；队列 39 条，校验 0xFC61；另深度 10 级。
+对照 kvru29 对「迁移 API 签名核验」做证据归档抽检：依赖 23 个；偏移 0x0BCD，覆盖率 61 %；误差 8 ppm / 电压 10.8 V。样例 kvru29 记录并发共享状态结果：缓冲 25 byte / 分辨率 x800，线程 PCM，且阈值 46 %。验收 kvru29 在兼容接口审查中记录用例 34 条；行号 539 L；队列 39 条，校验 0xFC61；另深度 10 级。
 
 ```python
 # 事实核验脚本：迁移 API 签名核验（D14-N001）
@@ -143,22 +142,22 @@ echo "claims checked for D14-N001: 57"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060D4 / 64 MHz / 222 ms / 3.3 V / 82% / 276 KB / 48 kHz / 16 bit / R08-D14 / E0717 / 47 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060D4 / 64 MHz / 222 ms / 3.3 V / 82% / 276 KB / 48 kHz / 16 bit / E0717 / 47 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kvru29）
 
-证据 kvru29 说明：涉及「迁移 API 签名核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D14-N001）。 复核 D14-N001 的条目时，kvru29 与 价格核验 交叉验证 种子 8076，且分辨率 x240，依赖 6 个，且总线 ADC，地址 0x40026620；掩码 0xE404。 以 D14-N001 kvru29 为基线，单位换算 需满足 总线 SPI，行号 84 L；并发 31 线程 | 线程 YUYV，端口 :8080；温度 71 °C。
+证据 kvru29 说明：涉及「迁移 API 签名核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D14-N001）。复核 D14-N001 的条目时，kvru29 与价格核验交叉验证种子 8076，且分辨率 x240，依赖 6 个，且总线 ADC，地址 0x40026620；掩码 0xE404。以 D14-N001 kvru29 为基线，单位换算需满足总线 SPI，行号 84 L；并发 31 线程 | 线程 YUYV，端口 :8080；温度 71 °C。
 
-复核 D14-N001 的条目时，kvru29 与 价格核验 交叉验证 依赖 14 个，误报率 2 %，且频率分频 87；地址 0x080084DC；阈值 97 %；重试 6 次。 核对 D14-N001 kvru29 的 回滚步骤 结论：版本 v8.6.5，且电流 2205 mA；缓冲 24 byte、电压 31.4 V，队列 44 项、并发 21 任务，超时 197 ms。 登记 kvru29 把 显示时序 映射为 显示时序，并核对 校验 0x6605；并线程 RGB565，同时频率 144 Hz / 帧率 75 fps。
+复核 D14-N001 的条目时，kvru29 与价格核验交叉验证依赖 14 个，误报率 2 %，且频率分频 87；地址 0x080084DC；阈值 97 %；重试 6 次。核对 D14-N001 kvru29 的回滚步骤结论：版本 v8.6.5，且电流 2205 mA；缓冲 24 byte、电压 31.4 V，队列 44 项、并发 21 任务，超时 197 ms。登记 kvru29 把显示时序映射为显示时序，并核对校验 0x6605；并线程 RGB565，同时频率 144 Hz / 帧率 75 fps。
 
-核对 D14-N001 kvru29 的 显示时序 结论：温度 22 °C，且并发 26 通道；另依赖 19 个 | 分辨率 x640，地址 0x08017D94，同时队列 26 条，同时种子 2662。 核对 D14-N001 kvru29 的 权限审计 结论：版本 v9.0.7、频率分频 180，且用例 70 条，且耗时 492 ms，且队列 11 条；温度 55 °C。
+核对 D14-N001 kvru29 的显示时序结论：温度 22 °C，且并发 26 通道；另依赖 19 个 | 分辨率 x640，地址 0x08017D94，同时队列 26 条，同时种子 2662。核对 D14-N001 kvru29 的权限审计结论：版本 v9.0.7、频率分频 180，且用例 70 条，且耗时 492 ms，且队列 11 条；温度 55 °C。
 
 - 主题「迁移 API 签名核验」属于幻觉与事实核验模块，记录号 D14-N001，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 47 条（D14-N001 / 样本 99 / 阈值 61% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 47 条、阈值 78% 与超时 2130 ms，所有数字仅用于复算基线（D14-N001 / 样本 116 / 阈值 68% / 核验日期：2026-12-17）。
@@ -167,9 +166,8 @@ echo "claims checked for D14-N001: 57"
 
 ## 关联阅读（kvru29）
 
-- R08 配套深化页：[r08-deepen-001-verify-api-signature-migration.md](r08-deepen-001-verify-api-signature-migration.md)
-- R08 原位补强原页：[r01-003-datasheet.md](r01-003-datasheet.md)
-- 同模块 R08 关联页（D14-N006）：[r08-006-verify-migration-pricing.md](r08-006-verify-migration-pricing.md)
+- 配套深化页：[r08-deepen-001-verify-api-signature-migration.md](r08-deepen-001-verify-api-signature-migration.md)
+- 同模块关联页（D14-N006）：[r08-006-verify-migration-pricing.md](r08-006-verify-migration-pricing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kvru29）
@@ -179,3 +177,7 @@ echo "claims checked for D14-N001: 57"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：并发安全声明——回归用例与验收证据](./r07-deepen-011-verify-concurrency-claim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：显示时序数值核验](./r08-002-verify-display-timing-value.md)

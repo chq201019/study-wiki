@@ -1,6 +1,6 @@
 ---
-title: "ATmega2560 外设/寄存器速查表：推理时延测量（ATmega2560-16CU · R08-003）"
-description: "ATmega2560 外设/寄存器速查表：推理时延测量；适用 ATmega2560-16CU 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "ATmega2560 外设/寄存器速查表：推理时延测量（ATmega2560-16CU）"
+description: "ATmega2560 外设/寄存器速查表：推理时延测量；适用 ATmega2560-16CU 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
@@ -8,7 +8,6 @@ tags:
   - "series/atmega2560"
   - "edge-ai"
   - "topic/edge-ai"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -18,7 +17,6 @@ category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega2560"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "ATmega2560 / ATmega2560-16CU / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -29,52 +27,52 @@ sources:
   - "ATmega2560 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
 ---
 
-# ATmega2560 外设/寄存器速查表：推理时延测量（ATmega2560-16CU · R08-003）
+# ATmega2560 外设/寄存器速查表：推理时延测量（ATmega2560-16CU）
 
-> **适用型号/版本**：ATmega2560（代表：ATmega2560-16CU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-003 ｜ **本页**：R08-003-atmega2560-peripheral-edge-ai
+> **适用型号/版本**：ATmega2560（代表：ATmega2560-16CU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ATmega2560-16CU（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 芯片/内核：8-bit AVR（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 内存与 SDK：256 KB Flash（Bootloader 占 8 KB）、8 KB SRAM、4 KB EEPROM；avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 文档版本：Microchip ATmega2560 Datasheet DS40002200 / Arduino Mega 2560 Rev3 原理图（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 边缘 AI 推理与加速：推理时延测量（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 能力口径：ATmega2560 边缘 AI 采用极轻量 TinyML（int8 小模型/特征分类）或经 UART 外接推理模块（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 表型/平台组：外设/寄存器（avr / atmega2560）（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 核验日期：2026-12-17（本页 R08-003-atmega2560-peripheral-edge-ai）
-- 本页编号：R08-003-atmega2560-peripheral-edge-ai
+- 适用型号：ATmega2560-16CU（本页）
+- 芯片/内核：8-bit AVR（本页）
+- 内存与 SDK：256 KB Flash（Bootloader 占 8 KB）、8 KB SRAM、4 KB EEPROM；avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x（本页）
+- 文档版本：Microchip ATmega2560 Datasheet DS40002200 / Arduino Mega 2560 Rev3 原理图（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦边缘 AI 推理与加速：推理时延测量（本页）
+- 能力口径：ATmega2560 边缘 AI 采用极轻量 TinyML（int8 小模型/特征分类）或经 UART 外接推理模块（本页）
+- 表型/平台组：外设/寄存器（avr / atmega2560）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「推理时延测量」，本篇聚焦 ATmega2560 的 边缘 AI 推理与加速：ATmega2560 边缘 AI 运用极轻量 TinyML（int8 小模型/特征分类）或经 UART 外接推理模块；相应项/相应项 的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型；适用 ATmega2560-16CU 与 avr-gcc 14.2 + avr-libc 2.2.0（本篇 R08-003-atmega2560-peripheral-edge-ai）。
-2. SPI 屏/触摸要点：背光可用定时器 PWM 或三极管开关；查验 PORTB 与 TWI 软件时序 start/stop，首先查 RAM 溢出导致显示错乱（帧缓冲过大）（本篇 R08-003-atmega2560-peripheral-edge-ai）。
-3. 音频要点：ATmega2560 无 PWM/ADC 音频 外设，音频方案使用定时器 PWM 方波 + RC 低通滤波驱动蜂鸣器/小扬声器，录音用 ADC 采样驻极体麦克风，采样率与定时器预分频/OCR 值按 16 MHz 时钟计算，PWM 载波需高于音频带宽并滤波；设置 ICR1 与 ADCSRA /= (1&lt;&lt;ADSC)，排除 ADC 读数跳动（未加去耦/平均滤波）（本表 R08-003-atmega2560-peripheral-edge-ai）。
-4. 摄像头要点：ATmega2560 无并行摄像头接口，视觉方案采用 SPI/UART 图像模块（JPEG FIFO 或串口图传）获取小尺寸帧，受 SRAM 限制只适合低分辨率灰度/JPEG 流式处理，模块供电与电平（5V/3.3V）需转换；查验 UCSR0B 与 帧头同步状态机，警惕 图像花屏（SPI 时钟或时钟线过长）（本表 R08-003-atmega2560-peripheral-edge-ai） 复现向量：SPI 时钟 11216 kHz，I2C 地址 0x38。（本页 R08-003-atmega2560-peripheral-edge-ai）。
-5. 显示要点：背光用定时器 PWM 调光；重点 TCCR0A 与 PROGMEM 字模读出，排查 字模错位（PROGMEM 读出或页地址）（本表 R08-003-atmega2560-peripheral-edge-ai）。
-6. 边缘 AI 要点：相应项/相应项 的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型；校验 ADMUX 与 串口发送推理结果，关注 采样噪声导致误判（本篇 R08-003-atmega2560-peripheral-edge-ai）。
-7. 寄存器/控制器焦点：ADMUX 与 ADCSRA；配合 串口发送推理结果 完成初始化与读回校验（本表 R08-003-atmega2560-peripheral-edge-ai） 复现向量：分辨率 256×256，帧率目标 8 fps。（本页 R08-003-atmega2560-peripheral-edge-ai）。
-8. 命令/API 入口：`millis() 计时` 配合 `avr-gcc --version`；记下 SDK 版本、参数与返回状态，便于复现「推理时延测量」（本表 R08-003-atmega2560-peripheral-edge-ai） 复现向量：音频采样 22050 Hz，重试 5 次。（本页 R08-003-atmega2560-peripheral-edge-ai）。
-9. 错误码与边界：采样噪声导致误判、串口推理模块无响应（波特率/供电）；优先比对 ADCH/ADCL 与供电/接线，再按日志定位（本表 R08-003-atmega2560-peripheral-edge-ai）。
-10. 接线/引脚约束：A0–A7（PF0–PF7/ADC0–ADC7）；模块示例 PWM 调光 LED（D9/PB5 或 D44/PL5）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表 R08-003-atmega2560-peripheral-edge-ai） 复现向量：张量池 128 KB，超时 1461 ms，标签 F0F845。（本页 R08-003-atmega2560-peripheral-edge-ai）。
-11. 迁移提示：ATmega2560 换型号/平台前首先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本篇 R08-003-atmega2560-peripheral-edge-ai）。
-12. 验收：在 ATmega2560-16CU 上完成 边缘 AI 推理与加速 相应的「推理时延测量」最小用例，留存 Microchip ATmega2560 Datasheet DS40002200 版本、命令输出与波形/图像/音频证据（本篇 R08-003-atmega2560-peripheral-edge-ai）。
+1. 围绕「推理时延测量」，本篇聚焦 ATmega2560 的边缘 AI 推理与加速：ATmega2560 边缘 AI 运用极轻量 TinyML（int8 小模型/特征分类）或经 UART 外接推理模块；相应项/相应项的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型；适用 ATmega2560-16CU 与 avr-gcc 14.2 + avr-libc 2.2.0（本篇）。
+2. SPI 屏/触摸要点：背光可用定时器 PWM 或三极管开关；查验 PORTB 与 TWI 软件时序 start/stop，首先查 RAM 溢出导致显示错乱（帧缓冲过大）（本篇）。
+3. 音频要点：ATmega2560 无 PWM/ADC 音频外设，音频方案使用定时器 PWM 方波 + RC 低通滤波驱动蜂鸣器/小扬声器，录音用 ADC 采样驻极体麦克风，采样率与定时器预分频/OCR 值按 16 MHz 时钟计算，PWM 载波需高于音频带宽并滤波；设置 ICR1 与 ADCSRA /= (1&lt;&lt;ADSC)，排除 ADC 读数跳动（未加去耦/平均滤波）（本表）。
+4. 摄像头要点：ATmega2560 无并行摄像头接口，视觉方案采用 SPI/UART 图像模块（JPEG FIFO 或串口图传）获取小尺寸帧，受 SRAM 限制只适合低分辨率灰度/JPEG 流式处理，模块供电与电平（5V/3.3V）需转换；查验 UCSR0B 与帧头同步状态机，警惕图像花屏（SPI 时钟或时钟线过长）（本表） 复现向量：SPI 时钟 11216 kHz，I2C 地址 0x38。（本页）。
+5. 显示要点：背光用定时器 PWM 调光；重点 TCCR0A 与 PROGMEM 字模读出，排查字模错位（PROGMEM 读出或页地址）（本表）。
+6. 边缘 AI 要点：相应项/相应项的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型；校验 ADMUX 与串口发送推理结果，关注采样噪声导致误判（本篇）。
+7. 寄存器/控制器焦点：ADMUX 与 ADCSRA；配合串口发送推理结果完成初始化与读回校验（本表） 复现向量：分辨率 256×256，帧率目标 8 fps。（本页）。
+8. 命令/API 入口：`millis() 计时` 配合 `avr-gcc --version`；记下 SDK 版本、参数与返回状态，便于复现「推理时延测量」（本表） 复现向量：音频采样 22050 Hz，重试 5 次。（本页）。
+9. 错误码与边界：采样噪声导致误判、串口推理模块无响应（波特率/供电）；优先比对 ADCH/ADCL 与供电/接线，再按日志定位（本表）。
+10. 接线/引脚约束：A0–A7（PF0–PF7/ADC0–ADC7）；模块示例 PWM 调光 LED（D9/PB5 或 D44/PL5）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表） 复现向量：张量池 128 KB，超时 1461 ms，标签 F0F845。（本页）。
+11. 迁移提示：ATmega2560 换型号/平台前首先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本篇）。
+12. 验收：在 ATmega2560-16CU 上完成边缘 AI 推理与加速相应的「推理时延测量」最小用例，留存 Microchip ATmega2560 Datasheet DS40002200 版本、命令输出与波形/图像/音频证据（本篇）。
 
 ## 对照表
 
 | 控制器/寄存器/位域 | 用途与关键字段 | 本页焦点（边缘 AI/音频/摄像头/显示/边缘 AI） | 配置顺序与边界 |
 | --- | --- | --- | --- |
-| ADMUX | 边缘 AI 推理与加速（推理时延测量） | 对应项/对应项 的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型 | 先解锁/使能再写；查 ADCSRA |
+| ADMUX | 边缘 AI 推理与加速（推理时延测量） | 对应项/对应项的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型 | 先解锁/使能再写；查 ADCSRA |
 | DDRB | SPI 屏/触摸控制器 | 背光可用定时器 PWM 或三极管开关 | 错误 RAM 溢出导致显示错乱（帧缓冲过大）；先确认 CS/DC 与时钟 |
-| ADMUX | 音频控制器/时钟/缓冲 | ATmega2560 无 PWM/ADC 音频 外设，音频方案采用定时器 PWM 方波 + RC 低通滤波驱动蜂鸣器/小扬声器，录音用 ADC 采样驻极体麦克风，采样率与定时器预分频/OCR 值按 16 MHz 时钟计算，PWM 载波需高于音频带宽并滤波 | 错误 ADC 读数跳动（未加去耦/平均滤波）；先确认采样率与位深 |
-| UDR0 | 摄像头接口/时钟/缓冲 | ATmega2560 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块（JPEG FIFO 或串口图传）读取小尺寸帧，受 SRAM 限制只适合低分辨率灰度/JPEG 流式处理，模块供电与电平（5V/3.3V）需转换 | 错误 图像花屏（SPI 时钟或时钟线过长）；先确认时钟与电源 |
-| TCCR0B | 显示控制器/背光/帧缓冲 | 背光用定时器 PWM 调光 | 错误 字模错位（PROGMEM 读取或页地址）；先确认时序与分辨率 |
-| ADCSRA | 边缘 AI 张量内存/加速器配置 | 对应项/对应项 的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型 | 错误 采样噪声导致误判；先确认模型输入与算子 |
+| ADMUX | 音频控制器/时钟/缓冲 | ATmega2560 无 PWM/ADC 音频外设，音频方案采用定时器 PWM 方波 + RC 低通滤波驱动蜂鸣器/小扬声器，录音用 ADC 采样驻极体麦克风，采样率与定时器预分频/OCR 值按 16 MHz 时钟计算，PWM 载波需高于音频带宽并滤波 | 错误 ADC 读数跳动（未加去耦/平均滤波）；先确认采样率与位深 |
+| UDR0 | 摄像头接口/时钟/缓冲 | ATmega2560 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块（JPEG FIFO 或串口图传）读取小尺寸帧，受 SRAM 限制只适合低分辨率灰度/JPEG 流式处理，模块供电与电平（5V/3.3V）需转换 | 错误图像花屏（SPI 时钟或时钟线过长）；先确认时钟与电源 |
+| TCCR0B | 显示控制器/背光/帧缓冲 | 背光用定时器 PWM 调光 | 错误字模错位（PROGMEM 读取或页地址）；先确认时序与分辨率 |
+| ADCSRA | 边缘 AI 张量内存/加速器配置 | 对应项/对应项的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型 | 错误采样噪声导致误判；先确认模型输入与算子 |
 
 ## 命令 / 代码片段
 
 ```c
-/* R08-003-atmega2560-peripheral-edge-ai | 推理时延测量 */
+/*  | 推理时延测量 */
 #include <avr/io.h>
 #include <stdint.h>
 void r08_infer_step(void) {
@@ -86,45 +84,45 @@ void r08_infer_step(void) {
 ```
 
 ```bash
-# R08-003 | ATmega2560 | edge-ai | 推理时延测量
+#  | ATmega2560 | edge-ai | 推理时延测量
 avr-gcc --version
 avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
-echo "R08-003 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-围绕 ATmega2560 的「推理时延测量」，首先在实板或仿真中测试 TCCR2A，再对照 串口推理模块无响应（波特率/供电） 与下方表格完成 SPI 屏、音频、摄像头、显示与边缘 AI 复核（本表 R08-003-atmega2560-peripheral-edge-ai）。 迁移到同系列相邻型号或其他平台前，首先查验 ATmega2560 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R08-003 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号 R08-003-atmega2560-peripheral-edge-ai）。
+围绕 ATmega2560 的「推理时延测量」，首先在实板或仿真中测试 TCCR2A，再对照串口推理模块无响应（波特率/供电） 与下方表格完成 SPI 屏、音频、摄像头、显示与边缘 AI 复核（本表）。迁移到同系列相邻型号或其他平台前，首先查验 ATmega2560 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；推荐首先按适用范围与版本查验数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 采样噪声导致误判（本篇 R08-003-atmega2560-peripheral-edge-ai 观察项）
-- 串口推理模块无响应（波特率/供电）（本表 R08-003-atmega2560-peripheral-edge-ai 观察项）
-- 模型过大（Flash/RAM 超限）（本篇 R08-003-atmega2560-peripheral-edge-ai 观察项）
-- 设置边界：TCCR2A 与 串口推理模块无响应（波特率/供电） 不可直接照搬其他型号/版本的 SPI 时钟、采样率、摄像头时钟、分辨率或模型输入尺寸，需按 Microchip ATmega2560 Datasheet DS40002200 对照复位值与保留位（本表 R08-003-atmega2560-peripheral-edge-ai）
-- 版本边界：R08-003-atmega2560-peripheral-edge-ai 以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇 R08-003-atmega2560-peripheral-edge-ai）
+- 采样噪声导致误判（本篇观察项）
+- 串口推理模块无响应（波特率/供电）（本表观察项）
+- 模型过大（Flash/RAM 超限）（本篇观察项）
+- 设置边界：TCCR2A 与串口推理模块无响应（波特率/供电） 不可直接照搬其他型号/版本的 SPI 时钟、采样率、摄像头时钟、分辨率或模型输入尺寸，需按 Microchip ATmega2560 Datasheet DS40002200 对照复位值与保留位（本表）
+- 版本边界：以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 ATmega2560 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-003-atmega2560-peripheral-edge-ai 迁移前先核对「推理时延测量」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 TCCR2A 与 串口推理模块无响应（波特率/供电）），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 ATmega2560 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「推理时延测量」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 TCCR2A 与串口推理模块无响应（波特率/供电）），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
 
-## R08 媒体实作任务单（R08-003）
+## 媒体实作任务单
 
-- 任务 A（ATmega2560-16CU）：围绕「推理时延测量」在 TCCR2A 上搭建最小复验，记下 `avr-size --format=avr --mcu=atmega2560 firmware.elf` 的输出，并回读 `ADCSRA`（R08-003-atmega2560-peripheral-edge-ai）。
-- 任务 B：以 串口推理模块无响应（波特率/供电） 作交叉排查，对照 `ADCH/ADCL` 与 `D2/D3（PE4/PE5，INT0/INT1）` 排查电平/上拉/时钟/分辨率/采样率，留存 R08-003 实测数据与日志（R08-003-atmega2560-peripheral-edge-ai）。
-- 任务 C：构造「串口推理模块无响应（波特率/供电）」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-003-atmega2560-peripheral-edge-ai）。
-- 验收留存：型号 ATmega2560-16CU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜主题：边缘 AI 推理与加速（交叉五类媒体主题）｜R08-003｜本篇 R08-003-atmega2560-peripheral-edge-ai｜核验人/日期：______。
+- 任务 A（ATmega2560-16CU）：围绕「推理时延测量」在 TCCR2A 上搭建最小复验，记下 `avr-size --format=avr --mcu=atmega2560 firmware.elf` 的输出，并回读 `ADCSRA`。
+- 任务 B：以串口推理模块无响应（波特率/供电） 作交叉排查，对照 `ADCH/ADCL` 与 `D2/D3（PE4/PE5，INT0/INT1）` 排查电平/上拉/时钟/分辨率/采样率，留存实测数据与日志。
+- 任务 C：构造「串口推理模块无响应（波特率/供电）」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收留存：型号 ATmega2560-16CU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜主题：边缘 AI 推理与加速（交叉五类媒体主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R08-003 复核命令单 | ATmega2560 | ATmega2560-16CU
+#  复核命令单 | ATmega2560 | ATmega2560-16CU
 # 主题: 推理时延测量 | 域: 边缘 AI 推理与加速 | 焦点: TCCR2A
 # 复现向量: sclk=11216kHz addr=0x38 256x256 fps=8 rate=22050Hz arena=128KB tag=F0F845
 avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega2560 firmware.elf
 avrdude -c arduino -p m2560 -P /dev/ttyUSB0 -b 115200 -U flash:w:firmware.hex:i
-echo 'verify R08-003 F0F845 done'
+echo 'verify  F0F845 done'
 ```
 
 ## 媒体核对卡与快照
@@ -132,19 +130,19 @@ echo 'verify R08-003 F0F845 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | ATmega2560-16CU | 按 Microchip ATmega2560 Datasheet DS40002200 核对 |
-| 主题焦点 | 边缘 AI 推理与加速：推理时延测量 | 页编号 R08-003-atmega2560-peripheral-edge-ai |
+| 主题焦点 | 边缘 AI 推理与加速：推理时延测量 | 页编号 |
 | 关键寄存器/接口 | ADMUX | 读回 ADCSRA |
 | 关键 API/命令 | 串口发送推理结果 | 对应命令 avr-gcc --version |
-| 错误码/边界 | 采样噪声导致误判 | 复核 串口推理模块无响应（波特率/供电） |
-| 来源版本 | avr-gcc 14.2 + avr-libc 2.2.0 | 核验日期 2026-12-17（R08-003-atmega2560-peripheral-edge-ai） |
+| 错误码/边界 | 采样噪声导致误判 | 复核串口推理模块无响应（波特率/供电） |
+| 来源版本 | avr-gcc 14.2 + avr-libc 2.2.0 | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | 背光可用定时器 PWM 或三极管开关 | R08-003 快照 1｜R08-003-atmega2560-peripheral-edge-ai |
-| 音频接口与采集 | ATmega2560 无 PWM/ADC 音频 外设，音频方案采用定时器 PWM 方波 + RC 低通滤波驱动蜂鸣器/小扬声器，录音用 ADC 采样驻极体麦克风，采样率与定时器预分频/OCR 值按 16 MHz 时钟计算，PWM 载波需高于音频带宽并滤波 | R08-003 快照 2｜R08-003-atmega2560-peripheral-edge-ai |
-| 摄像头采集与接口 | ATmega2560 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块（JPEG FIFO 或串口图传）读取小尺寸帧，受 SRAM 限制只适合低分辨率灰度/JPEG 流式处理，模块供电与电平（5V/3.3V）需转换 | R08-003 快照 3｜R08-003-atmega2560-peripheral-edge-ai |
-| 显示接口与图形 | ATmega2560 显示以 SPI/I2C 小屏、1602 字符屏或段码 LCD 为主，帧缓冲不能整屏驻留 SRAM，图形库采用分块/页刷新 | R08-003 快照 4｜R08-003-atmega2560-peripheral-edge-ai |
-| 边缘 AI 推理与加速 | 对应项/对应项 的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型 | R08-003 快照 5｜R08-003-atmega2560-peripheral-edge-ai |
+| SPI/I2C 屏与触摸 | 背光可用定时器 PWM 或三极管开关 | 快照 1｜ |
+| 音频接口与采集 | ATmega2560 无 PWM/ADC 音频外设，音频方案采用定时器 PWM 方波 + RC 低通滤波驱动蜂鸣器/小扬声器，录音用 ADC 采样驻极体麦克风，采样率与定时器预分频/OCR 值按 16 MHz 时钟计算，PWM 载波需高于音频带宽并滤波 | 快照 2｜ |
+| 摄像头采集与接口 | ATmega2560 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块（JPEG FIFO 或串口图传）读取小尺寸帧，受 SRAM 限制只适合低分辨率灰度/JPEG 流式处理，模块供电与电平（5V/3.3V）需转换 | 快照 3｜ |
+| 显示接口与图形 | ATmega2560 显示以 SPI/I2C 小屏、1602 字符屏或段码 LCD 为主，帧缓冲不能整屏驻留 SRAM，图形库采用分块/页刷新 | 快照 4｜ |
+| 边缘 AI 推理与加速 | 对应项/对应项的 RAM/Flash 极小，只适合关键词/手势/振动等低维特征，ATmega2560/其他 AVR 可承载稍大模型 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -156,11 +154,11 @@ echo 'verify R08-003 F0F845 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 14427753637674b5fce67f1312c9b03381d038aac0f6cdd6e0a58d9ef2882752 | 校验 R08-003-atmega2560-peripheral-edge-ai 的页面指纹与 R08-003 记录 |
-| 向量指纹 | 61adfadf923f50025af8e9c05192c3975bb027843afc11816cc291c27897418a | 校验 R08-003-atmega2560-peripheral-edge-ai 的向量指纹与 R08-003 记录 |
-| 参数指纹 | 178716ff62756640e37477a704772be6ce02af38a8c71f0f3a91774870a7f13a | 校验 R08-003-atmega2560-peripheral-edge-ai 的参数指纹与 R08-003 记录 |
-| 命令指纹 | 932836f4f0540f84adc7ba7d1e824f4773fd5ae934b29417c4c3570930afab7a | 校验 R08-003-atmega2560-peripheral-edge-ai 的命令指纹与 R08-003 记录 |
-| 来源指纹 | b07d6f49dc0a14ccab281ee34f0c3a7acc85b808c8f0acd4b3a334a9cd66a831 | 校验 R08-003-atmega2560-peripheral-edge-ai 的来源指纹与 R08-003 记录 |
+| 页面指纹 | 14427753637674b5fce67f1312c9b03381d038aac0f6cdd6e0a58d9ef2882752 | 校验的页面指纹与记录 |
+| 向量指纹 | 61adfadf923f50025af8e9c05192c3975bb027843afc11816cc291c27897418a | 校验的向量指纹与记录 |
+| 参数指纹 | 178716ff62756640e37477a704772be6ce02af38a8c71f0f3a91774870a7f13a | 校验的参数指纹与记录 |
+| 命令指纹 | 932836f4f0540f84adc7ba7d1e824f4773fd5ae934b29417c4c3570930afab7a | 校验的命令指纹与记录 |
+| 来源指纹 | b07d6f49dc0a14ccab281ee34f0c3a7acc85b808c8f0acd4b3a334a9cd66a831 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -169,7 +167,7 @@ echo 'verify R08-003 F0F845 done'
 - ATmega2560 板级原理图、引脚图与勘误表（ATmega2560-16CU，2026-12-17 核验）
 - ATmega2560 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
 
-- 口径说明（R08-003-atmega2560-peripheral-edge-ai）：适用 ATmega2560-16CU，主题「推理时延测量」，域 边缘 AI 推理与加速 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ATmega2560-16CU，主题「推理时延测量」，域边缘 AI 推理与加速与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -178,5 +176,9 @@ echo 'verify R08-003 F0F845 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-004（同系列同表型）](./r08-atmega2560-periph-004.md)
-- [上一轮同类速查表 R07](./r07-atmega2560-periph-003.md)
+- [相关速查表：（同系列同表型）](./r08-atmega2560-periph-004.md)
+- [上一轮同类速查表](./r07-atmega2560-periph-003.md)
+
+---
+
+**上一篇**：[ATmega2560 外设/寄存器速查表：小屏显示输出配置（ATmega2560-16AU（TQ](./r08-atmega2560-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 外设/寄存器速查表：字库与位图存储布局（RAMPS 1.4 控制板 · R](./r08-atmega2560-periph-004.md)

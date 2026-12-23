@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：MQTT 主题设计与 QoS 选择（Raspberry Pi 5 (8GB) · R05-018）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：MQTT 主题设计与 QoS 选择；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 Wi-Fi/BLE/以太网/Thread/LoRaWAN/MQTT/TLS/TCP-UDP 八类主题，含 12 个编号要点、引脚/接口/错误/API 对照表、可复制代码或命令、易错边界、来源与 R04/R05 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：MQTT 主题设计与 QoS 选择（Raspberry Pi 5 (8GB)）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：MQTT 主题设计与 QoS 选择；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 Wi-Fi/BLE/以太网/Thread/LoRaWAN/MQTT/TLS/TCP-UDP 八类主题，含 12 个编号要点、引脚/接口/错误/API 对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/mqtt"
   - "mqtt"
-  - "round/r05"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rpi"
-round: "R05"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 5 (8GB) / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：MQTT 主题设计与 QoS 选择（Raspberry Pi 5 (8GB) · R05-018）
+# 树莓派 3/4/5/Zero 工具链命令速查表：MQTT 主题设计与 QoS 选择（Raspberry Pi 5 (8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R05-018 ｜ **本页**：R05-018-rpi-toolchain-mqtt
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,40 +33,40 @@ sources:
 - 存储与 SDK：Pi 5 4/8/16 GB LPDDR4X；Pi 4 2/4/8 GB；Pi 3 1 GB；Zero 2 W 512 MB；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 - 文档版本：Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）
 - 主题范围：Wi-Fi / BLE / 以太网 / Thread / LoRaWAN / MQTT / TLS / TCP-UDP；本表聚焦 MQTT/HTTP/应用协议：MQTT 主题设计与 QoS 选择
-- 能力口径：树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议 采用 Linux 用户态工具/库与内核网络栈、系统证书库（按发行版、驱动与协议库版本核对）。
+- 能力口径：树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议采用 Linux 用户态工具/库与内核网络栈、系统证书库（按发行版、驱动与协议库版本核对）。
 - 表型/平台组：工具链命令（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本页编号：R05-018-rpi-toolchain-mqtt
+- 本页
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜MQTT 主题设计与 QoS 选择**：树莓派 3/4/5/Zero（适用 Raspberry Pi 5 (8GB)）采用 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04，本篇聚焦「MQTT 主题设计与 QoS 选择」（MQTT/HTTP/应用协议），核验日期 2026-12-16，本表编号 R05-018-rpi-toolchain-mqtt。同页交叉比对 Wi-Fi、BLE、以太网、Thread、LoRaWAN、MQTT、TLS 与 TCP/UDP 八类主题的引脚、控制器/寄存器、协议栈设置、命令与错误边界；硬件与固件版本以 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 与页首 SDK 为准，涉及外接模组的主题按 UART/SPI/SDIO 与 AT/驱动状态机描述。
-2. **MQTT/HTTP/应用协议 实例与能力口径**：在 Linux 用户态采用 mosquitto_pub/mosquitto_sub、paho-mqtt 或 libmosquitto 连接 MQTT broker（1883/8883），可配合 systemd/timer 定时发布、订阅主题并处理 QoS/遗嘱/Retain；MQTT over TLS 用 CA 证书校验与 8883。 本表焦点资源 USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配） 与 防火墙 nftables 规则 用于「MQTT 主题设计与 QoS 选择」的最小测试；树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议 运用 Linux 用户态工具/库与内核网络栈、系统证书库（按发行版、驱动与协议库版本比对）。 同系列或相邻型号的射频/协议栈能力可能不同，禁止只凭引脚兼容就套用初始化代码；联调前复核 tcpdump 抓包端口 1883/8883 与 mosquitto_new() 的电源域、时钟源和总线占用。
+1. **主题定位与适用范围｜MQTT 主题设计与 QoS 选择**：树莓派 3/4/5/Zero（适用 Raspberry Pi 5 (8GB)）采用 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04，本篇聚焦「MQTT 主题设计与 QoS 选择」（MQTT/HTTP/应用协议），核验日期 2026-12-16，本表编号。同页交叉比对 Wi-Fi、BLE、以太网、Thread、LoRaWAN、MQTT、TLS 与 TCP/UDP 八类主题的引脚、控制器/寄存器、协议栈设置、命令与错误边界；硬件与固件版本以 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 与页首 SDK 为准，涉及外接模组的主题按 UART/SPI/SDIO 与 AT/驱动状态机描述。
+2. **MQTT/HTTP/应用协议实例与能力口径**：在 Linux 用户态采用 mosquitto_pub/mosquitto_sub、paho-mqtt 或 libmosquitto 连接 MQTT broker（1883/8883），可配合 systemd/timer 定时发布、订阅主题并处理 QoS/遗嘱/Retain；MQTT over TLS 用 CA 证书校验与 8883。本表焦点资源 USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配） 与防火墙 nftables 规则用于「MQTT 主题设计与 QoS 选择」的最小测试；树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议运用 Linux 用户态工具/库与内核网络栈、系统证书库（按发行版、驱动与协议库版本比对）。同系列或相邻型号的射频/协议栈能力可能不同，禁止只凭引脚兼容就套用初始化代码；联调前复核 tcpdump 抓包端口 1883/8883 与 mosquitto_new 的电源域、时钟源和总线占用。
 3. **引脚、电平与射频/总线约束｜MQTT 主题设计与 QoS 选择**：USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配）；物理 1/17：3.3V。3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；5V 与 3.3V 器件互连务必电平转换/分压并共地，I2C 开漏需 4.7k 左右上拉、UART TX/RX 交叉、SPI 片选独立；板载天线与模组天线需 50 Ω 匹配、净空远离金属与电池，射频模组供电按峰值电流加 100nF+10uF 去耦。
 4. **控制器/寄存器/接口设置顺序｜MQTT 主题设计与 QoS 选择**：tcpdump 抓包端口 1883/8883；防火墙 nftables 规则；/etc/mosquitto/mosquitto.conf（broker 或客户端设置，按角色）。按「时钟/复位 → 引脚复用与电平 → 控制器模式/波特率/地址/缓冲 → 中断/DMA/状态标志 → 使能协议栈」顺序初始化，逐项回读寄存器或接口状态；位域、复位值和保留位以 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 与相应 SDK 头文件为准，勿照搬其他系列或旧版示例。
-5. **API/命令与协议栈调用｜MQTT 主题设计与 QoS 选择**：paho.mqtt.client.Client()；Client.connect()；代表性命令 `journalctl -u mosquitto -n 50 --no-pager`。以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 的返回值/错误码与 AT 的 OK/ERROR 行判定每一步，阻塞调用设置超时、异步回调不在 ISR 中做解析或重试；命令选项、AT 固件命令集与库函数签名随版本变化，执行前查验 `--help` 或相应版本文档。
-6. **对照表、比对卡与示例向量运用方法**：主对照表给出 5 个场景行，比对卡记录 tcpdump 抓包端口 1883/8883、mosquitto_new() 与定位码，快照表列出 10 组引脚/接口/API/错误组合，示例向量表给出 10 组页面哈希生成的参数模板（非芯片默认值）。按 R05-018-rpi-toolchain-mqtt 的顺序先比对适用型号/版本，再选一行做最小复现，最后把实测电流、RSSI/吞吐/连接时延、误码/重试、日志时间戳回填到比对卡。
-7. **八类主题交叉比对**：除本域 MQTT/HTTP/应用协议 外，同页还需比对 Wi-Fi/802.11（Wi-Fi）：通过 Linux 无线子系统（cfg80211/nl80211 与板载/USB 驱动）管理 Wi-Fi 接口 wlan0，用户态用 wpa_supplicant（或 NetworkManager）完成扫描、WPA2/WPA3 关联、DHCP 与法规域设置；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 负责驱动/固件按板型匹配；BLE/蓝牙低功耗（BLE）：通过 Linux BlueZ 协议栈管理 BLE 适配器 hci0，用户态用 bluetoothctl/btmgmt 或 D-Bus API 完成扫描、配对、GATT 读写与广播；内核蓝牙驱动（HCI/USB/UART）与固件按板型加载，BlueZ 版本决定可用命令与特性；以太网/LwIP（以太网）：通过 Linux 以太网驱动与 systemd-networkd/NetworkManager 管理 eth0/RJ45 链路，采用 ip/ethtool 查验 Link、速率、双工与统计，通过 DHCP 或静态地址接入网络；板载 PHY、变压器与网线质量决定链路稳定性；Thread/Zigbee/802.15.4（Thread）：若作为 Thread 边界路由器，采用 USB 802.15.4 协调器（wpan0）+ otbr-agent/ot-ctl，并以 Wi-Fi/以太网回程接入 IPv6 网络；Thread 节点可为外部模组或板载 802.15.4（按硬件），用户态用 ot-ctl 查看状态/网络数据与路由，Matter 设备通过 mDNS/Thread 配网；LoRaWAN/Sub-GHz（LoRaWAN）：作为 LoRaWAN 网关主机或网络服务器时，通过 USB/串口 LoRa 集中器或网关模组（如 /dev/ttyUSB0、spidev）运行 ChirpStack Gateway Bridge/网络服务器，或外接 AT 模组做节点；主机侧用 systemd 服务、journals、MQTT 与 UDP 1700 观察上下行；TLS/DTLS/安全连接（TLS）：采用 OpenSSL 用户态库/命令行与系统 CA 信任库校测试书，curl/openssl s_client 测试 HTTPS/MQTT over TLS；服务端可设置 Let's Encrypt/内部 CA、mTLS 与 SNI，客户端库（OpenSSL/GnuTLS/mbedTLS）按应用选型，时间同步影响证书有效期校验；TCP/UDP/IP/网络调试（TCP/UDP）：采用 Linux 网络栈与 ip/ss/tcpdump/nft/iperf3/tc/systemd-networkd 管理接口、路由、socket、防火墙与性能；应用通过 BSD socket/OpenSSL 等系统调用访问网络，调试时结合命名空间/抓包/弱网模拟定位故障。这些主题共享供电、天线净空、时钟、DMA/缓冲、代码存储/PSRAM 与协议栈内存，改一个接口或协议设置时要回归其余七类主题并记录版本差异。
+5. **API/命令与协议栈调用｜MQTT 主题设计与 QoS 选择**：paho.mqtt.client.Client；Client.connect；代表性命令 `journalctl -u mosquitto -n 50 --no-pager`。以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 的返回值/错误码与 AT 的 OK/ERROR 行判定每一步，阻塞调用设置超时、异步回调不在 ISR 中做解析或重试；命令选项、AT 固件命令集与库函数签名随版本变化，执行前查验 `--help` 或相应版本文档。
+6. **对照表、比对卡与示例向量运用方法**：主对照表给出 5 个场景行，比对卡记录 tcpdump 抓包端口 1883/8883、mosquitto_new 与定位码，快照表列出 10 组引脚/接口/API/错误组合，示例向量表给出 10 组页面哈希生成的参数模板（非芯片默认值）。按的顺序先比对适用型号/版本，再选一行做最小复现，最后把实测电流、RSSI/吞吐/连接时延、误码/重试、日志时间戳回填到比对卡。
+7. **八类主题交叉比对**：除本域 MQTT/HTTP/应用协议外，同页还需比对 Wi-Fi/802.11（Wi-Fi）：通过 Linux 无线子系统（cfg80211/nl80211 与板载/USB 驱动）管理 Wi-Fi 接口 wlan0，用户态用 wpa_supplicant（或 NetworkManager）完成扫描、WPA2/WPA3 关联、DHCP 与法规域设置；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 负责驱动/固件按板型匹配；BLE/蓝牙低功耗（BLE）：通过 Linux BlueZ 协议栈管理 BLE 适配器 hci0，用户态用 bluetoothctl/btmgmt 或 D-Bus API 完成扫描、配对、GATT 读写与广播；内核蓝牙驱动（HCI/USB/UART）与固件按板型加载，BlueZ 版本决定可用命令与特性；以太网/LwIP（以太网）：通过 Linux 以太网驱动与 systemd-networkd/NetworkManager 管理 eth0/RJ45 链路，采用 ip/ethtool 查验 Link、速率、双工与统计，通过 DHCP 或静态地址接入网络；板载 PHY、变压器与网线质量决定链路稳定性；Thread/Zigbee/802.15.4（Thread）：若作为 Thread 边界路由器，采用 USB 802.15.4 协调器（wpan0）+ otbr-agent/ot-ctl，并以 Wi-Fi/以太网回程接入 IPv6 网络；Thread 节点可为外部模组或板载 802.15.4（按硬件），用户态用 ot-ctl 查看状态/网络数据与路由，Matter 设备通过 mDNS/Thread 配网；LoRaWAN/Sub-GHz（LoRaWAN）：作为 LoRaWAN 网关主机或网络服务器时，通过 USB/串口 LoRa 集中器或网关模组（如 /dev/ttyUSB0、spidev）运行 ChirpStack Gateway Bridge/网络服务器，或外接 AT 模组做节点；主机侧用 systemd 服务、journals、MQTT 与 UDP 1700 观察上下行；TLS/DTLS/安全连接（TLS）：采用 OpenSSL 用户态库/命令行与系统 CA 信任库校测试书，curl/openssl s_client 测试 HTTPS/MQTT over TLS；服务端可设置 Let's Encrypt/内部 CA、mTLS 与 SNI，客户端库（OpenSSL/GnuTLS/mbedTLS）按应用选型，时间同步影响证书有效期校验；TCP/UDP/IP/网络调试（TCP/UDP）：采用 Linux 网络栈与 ip/ss/tcpdump/nft/iperf3/tc/systemd-networkd 管理接口、路由、socket、防火墙与性能；应用通过 BSD socket/OpenSSL 等系统调用访问网络，调试时结合命名空间/抓包/弱网模拟定位故障。这些主题共享供电、天线净空、时钟、DMA/缓冲、代码存储/PSRAM 与协议栈内存，改一个接口或协议设置时要回归其余七类主题并记录版本差异。
 8. **模块接线与供电/保护**：USB 802.15.4 协调器或 LoRa 网关（按需）；板载 2.4/5 GHz Wi-Fi 天线与金属屏蔽罩（按板型）；RJ45 千兆以太网口（Pi 3B+/4B/5 按板型）。接线前复核模块电平（5V 模组接 3.3V 主控务必分压/电平转换）、TX/RX 交叉、CS/INT/RST 独立 GPIO、共地与去耦；射频模组独立 3.3V 供电并留 500 mA 级峰值余量，长线加 ESD/串阻，模块天线与板载天线保持净空，防止金属屏蔽与电池遮挡。
 9. **错误码与现场定位｜MQTT 主题设计与 QoS 选择**：mTLS 客户端证书未设置或私钥权限错误；mosquitto_pub: Connection refused（broker 未启动/端口/防火墙）；MQTT CONNACK 0x05（用户名密码/ACL 拒绝）。先保留完整日志/错误码/退出码与时间戳，再对照 /etc/mosquitto/mosquitto.conf（broker 或客户端设置，按角色） 的回读值和 `ip route` 的输出，区分供电/电平/天线、引脚复用/时钟、协议栈缓冲/证书、对端/路由/防火墙四类原因；修复后用同一最小用例回归并记录前后差异。
-10. **边界条件、版本与低功耗/安全约束**：MQTT over TLS 用 8883 与 CA 校验，Client ID 不能重复，遗嘱/Retain 用于离线状态与最后值；systemd 管理服务并轮转日志，防火墙只放行必要端口，生产禁用匿名访问。低功耗场景需查验睡眠模式、唤醒源、射频/协议栈是否允许睡眠和调试器/未用外设漏电；安全场景启用证书校验/配对绑定/安全启动，量产前禁用调试透传与默认口令；SDK 或手册版本升级后重新复验 tcpdump 抓包端口 1883/8883 与 mosquitto_new()。
-11. **迁移、换型与跨平台对照**：迁移到同系列相邻型号或其他平台前，先复核 树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议 引脚/对外接口、协议栈能力口径与 SDK 版本差异，外接模组方案不得写成片内能力；迁移前按「引脚/天线/电平 → 控制器/寄存器/接口 → API/命令/协议栈 → 错误码/重试 → 工具链与回归」建立对照表，比对 树莓派 3/4/5/Zero 与目标平台的 MQTT/HTTP/应用协议 能力口径（片内原生或外接模组/网关），先在目标板跑通最小 AT/连接/收发，再逐项测试供电、吞吐、断线重连与 TLS/安全；差异与测试清单见跨平台速查表入口。
-12. **来源、核验日期与口径边界**：核验日期 2026-12-16，本表编号 R05-018-rpi-toolchain-mqtt；依据 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验） 与 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt），并对照 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 相应版本文档。未在官方手册/勘误/协议规范核到的引脚、射频参数、时序、吞吐、证书或兼容性结论不得直接用于量产签核；实板测量须记录板卡版本、天线/线缆、供电、环境、固件版本与仪器条件，区分示例值、手册典型值与实测值。
+10. **边界条件、版本与低功耗/安全约束**：MQTT over TLS 用 8883 与 CA 校验，Client ID 不能重复，遗嘱/Retain 用于离线状态与最后值；systemd 管理服务并轮转日志，防火墙只放行必要端口，生产禁用匿名访问。低功耗场景需查验睡眠模式、唤醒源、射频/协议栈是否允许睡眠和调试器/未用外设漏电；安全场景启用证书校验/配对绑定/安全启动，量产前禁用调试透传与默认口令；SDK 或手册版本升级后重新复验 tcpdump 抓包端口 1883/8883 与 mosquitto_new。
+11. **迁移、换型与跨平台对照**：迁移到同系列相邻型号或其他平台前，先复核树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议引脚/对外接口、协议栈能力口径与 SDK 版本差异，外接模组方案不得写成片内能力；迁移前按「引脚/天线/电平 → 控制器/寄存器/接口 → API/命令/协议栈 → 错误码/重试 → 工具链与回归」建立对照表，比对树莓派 3/4/5/Zero 与目标平台的 MQTT/HTTP/应用协议能力口径（片内原生或外接模组/网关），先在目标板跑通最小 AT/连接/收发，再逐项测试供电、吞吐、断线重连与 TLS/安全；差异与测试清单见跨平台速查表入口。
+12. **来源、核验日期与口径边界**：核验日期 2026-12-16，本表编号；依据 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验） 与 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt），并对照 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 相应版本文档。未在官方手册/勘误/协议规范核到的引脚、射频参数、时序、吞吐、证书或兼容性结论不得直接用于量产签核；实板测量须记录板卡版本、天线/线缆、供电、环境、固件版本与仪器条件，区分示例值、手册典型值与实测值。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（MQTT 主题设计与 QoS 选择） | `journalctl -u mosquitto -n 50 --no-pager` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R05-018 焦点: USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配）；版本 2026-12-16 核验；先读 help/manual |
-| 目标配置/编译（MQTT 主题设计与 QoS 选择） | `ip route` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R05-018 焦点: 物理 1/17：3.3V；版本 2026-12-16 核验；先读 help/manual |
-| 烧录/下载（MQTT 主题设计与 QoS 选择） | `ping -c 3 broker.local` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R05-018 焦点: 物理 2/4：5V；版本 2026-12-16 核验；先读 help/manual |
-| 调试/寄存器或日志查看（MQTT 主题设计与 QoS 选择） | `raspi-config nonint get_wifi_country` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R05-018 焦点: 物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉）；版本 2026-12-16 核验；先读 help/manual |
-| 网络/空口/波形验证（MQTT 主题设计与 QoS 选择） | `vcgencmd get_throttled` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R05-018 焦点: 物理 7：GPIO4（1-Wire/普通 IO）；版本 2026-12-16 核验；先读 help/manual |
+| 版本/环境检查（MQTT 主题设计与 QoS 选择） | `journalctl -u mosquitto -n 50 --no-pager` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配）；版本 2026-12-16 核验；先读 help/manual |
+| 目标配置/编译（MQTT 主题设计与 QoS 选择） | `ip route` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 1/17：3.3V；版本 2026-12-16 核验；先读 help/manual |
+| 烧录/下载（MQTT 主题设计与 QoS 选择） | `ping -c 3 broker.local` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 2/4：5V；版本 2026-12-16 核验；先读 help/manual |
+| 调试/寄存器或日志查看（MQTT 主题设计与 QoS 选择） | `raspi-config nonint get_wifi_country` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉）；版本 2026-12-16 核验；先读 help/manual |
+| 网络/空口/波形验证（MQTT 主题设计与 QoS 选择） | `vcgencmd get_throttled` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 7：GPIO4（1-Wire/普通 IO）；版本 2026-12-16 核验；先读 help/manual |
 
 ## 命令 / 代码片段
 
 ```bash
-# R05-018 · 树莓派 3/4/5/Zero · MQTT/HTTP/应用协议 工具链 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · MQTT/HTTP/应用协议 工具链 | 核验日期 2026-12-16
 # SDK/工具: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 # 主题: MQTT 主题设计与 QoS 选择 | 适用: Raspberry Pi 5 (8GB)
 # 端口/设备名/目标地址按实机替换；命令选项以对应版本 --help 与官方文档为准
@@ -78,85 +76,85 @@ ping -c 3 broker.local
 raspi-config nonint get_wifi_country
 vcgencmd get_throttled
 dmesg | grep -i brcmfmac | tail -5
-echo 'verify R05-018 mqtt rpi done'
+echo 'verify  mqtt rpi done'
 ```
 
 ## 使用与核验建议
 
-联调 树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）的「MQTT 主题设计与 QoS 选择」前，先读清 tcpdump 抓包端口 1883/8883 与 mosquitto_new() 的复用/时钟/供电约束，再执行代码片段与复验清单。 迁移到同系列相邻型号或其他平台前，先复核 树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议 引脚/对外接口、协议栈能力口径与 SDK 版本差异，外接模组方案不得写成片内能力；推荐先按适用范围与版本复核数据手册/参考手册/协议规范，随后运行命令/代码片段做最小复验；R05-018 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本表编号 R05-018-rpi-toolchain-mqtt）。
+联调树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）的「MQTT 主题设计与 QoS 选择」前，先读清 tcpdump 抓包端口 1883/8883 与 mosquitto_new 的复用/时钟/供电约束，再执行代码片段与复验清单。迁移到同系列相邻型号或其他平台前，先复核树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议引脚/对外接口、协议栈能力口径与 SDK 版本差异，外接模组方案不得写成片内能力；推荐先按适用范围与版本复核数据手册/参考手册/协议规范，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- mTLS 客户端证书未设定或私钥权限错误（本表 R05-018-rpi-toolchain-mqtt 观察项）。
-- mosquitto_pub: Connection refused（broker 未启动/端口/防火墙）（本表 R05-018-rpi-toolchain-mqtt 观察项）。
-- MQTT CONNACK 0x05（用户名密码/ACL 拒绝）（本表 R05-018-rpi-toolchain-mqtt 观察项）。
-- 复现边界：R05-018 的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK、换封装/板卡或改天线/供电后需重测并记录差异。（本表 R05-018-rpi-toolchain-mqtt）
-- 版本边界：R05-018-rpi-toolchain-mqtt 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- mTLS 客户端证书未设定或私钥权限错误（本表观察项）。
+- mosquitto_pub: Connection refused（broker 未启动/端口/防火墙）（本表观察项）。
+- MQTT CONNACK 0x05（用户名密码/ACL 拒绝）（本表观察项）。
+- 复现边界：的结论以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 与相应版本手册为基线，升级 SDK、换封装/板卡或改天线/供电后需重测并记录差异。（本表）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议 引脚/对外接口、协议栈能力口径与 SDK 版本差异，外接模组方案不得写成片内能力；本页 R05-018-rpi-toolchain-mqtt 迁移前先核对「MQTT 主题设计与 QoS 选择」涉及的 MQTT/HTTP/应用协议 引脚/对外接口、控制器/寄存器/接口、API/命令、协议栈能力口径与错误码差异（焦点 tcpdump 抓包端口 1883/8883 与 mosquitto_new()），先跑最小关联/收发与日志验证，再逐项验证吞吐、断线重连、TLS/安全与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对树莓派 3/4/5/Zero 的 MQTT/HTTP/应用协议引脚/对外接口、协议栈能力口径与 SDK 版本差异，外接模组方案不得写成片内能力；本页迁移前先核对「MQTT 主题设计与 QoS 选择」涉及的 MQTT/HTTP/应用协议引脚/对外接口、控制器/寄存器/接口、API/命令、协议栈能力口径与错误码差异（焦点 tcpdump 抓包端口 1883/8883 与 mosquitto_new），先跑最小关联/收发与日志验证，再逐项验证吞吐、断线重连、TLS/安全与低功耗；差异对照见相关跨平台速查表。
 
-## R05 无线/网络实作任务单（R05-018）
+## 无线/网络实作任务单
 
 - 任务 A（Raspberry Pi 5 (8GB)）：围绕「MQTT 主题设计与 QoS 选择」在 tcpdump 抓包端口 1883/8883 上搭建最小复验，记录 `mosquitto_sub -h broker.local -p 1883 -t 'dev/#' -v -C 1` 的输出，并比对 `MQTT 主题层级 dev/#、gateway/# 等` 的读回值。
-- 任务 B：以 mosquitto_new() 作交叉核对，对照 `paho-mqtt 客户端连接设定` 与 `物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）` 核对电平、天线/射频与协议状态标志，记录 R05-018 实测数据与日志。
+- 任务 B：以 mosquitto_new 作交叉核对，对照 `paho-mqtt 客户端连接设定` 与 `物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD）` 核对电平、天线/射频与协议状态标志，记录实测数据与日志。
 - 任务 C：构造「Keep Alive 超时断线（网络/NAT/客户端阻塞）」边界场景，按本表定位步骤排查并用 `mosquitto_sub -h broker.local -p 8883 --cafile /etc/ssl/certs/ca-certificates.crt -t 'dev/#' -C 1` 复验，保留修改前后寄存器/日志/抓包/波形截图。
-- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：MQTT/HTTP/应用协议（交叉八类）｜R05-018｜本篇 R05-018-rpi-toolchain-mqtt｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：MQTT/HTTP/应用协议（交叉八类）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R05-018 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
 # 主题: MQTT 主题设计与 QoS 选择 | 域: MQTT/HTTP/应用协议 | 焦点: tcpdump 抓包端口 1883/8883
 ss -tnp | grep 1883
 python3 -c "import paho.mqtt.client as mqtt; print(mqtt.__version__)"
 curl -sS -o /dev/null -w '%{http_code}\n' https://broker.local/
 journalctl -u mosquitto -n 50 --no-pager
-echo 'verify R05-018 done'
+echo 'verify  done'
 ```
 
-## R05 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚/接口组合 | 物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉）；物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） | tcpdump 抓包端口 1883/8883 / USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配） 的复用、电平与天线净空核对 | R05-018-P207 |
-| 寄存器/接口与配置值（示例） | /etc/ssl/certs/ca-certificates.crt（CA 信任库） / MQTT 端口 1883/8883 与 TLS 证书/私钥路径 | 示例位域/配置值 0x66；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R05-018-R461 |
-| 时序/参数示例（非默认值） | 广播/轮询间隔示例 96 ms；超时示例 817 ms；速率档位示例 200 | 示例值仅用于记录模板，实板按目标时钟/协议栈重算 | R05-018-T368 |
-| 保护/恢复与错误项 | 错误示例：订阅收不到消息（主题通配符/ACL/QoS/Retain 配置）；超时重连/重试上限示例 3 次 | 先断电量电平/天线，再回读接口与日志后重试 | R05-018-E262 |
-| 复核命令与证据 | `mosquitto_sub -h broker.local -p 8883 --cafile /etc/ssl/certs/ca-certificates.crt -t 'dev/#' -C 1` | Raspberry Pi 5 (8GB)；保留日志/抓包/波形/寄存器读回与版本 | R05-018-C277 |
+| 本页引脚/接口组合 | 物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉）；物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） | tcpdump 抓包端口 1883/8883 / USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配） 的复用、电平与天线净空核对 | |
+| 寄存器/接口与配置值（示例） | /etc/ssl/certs/ca-certificates.crt（CA 信任库） / MQTT 端口 1883/8883 与 TLS 证书/私钥路径 | 示例位域/配置值 0x66；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/参数示例（非默认值） | 广播/轮询间隔示例 96 ms；超时示例 817 ms；速率档位示例 200 | 示例值仅用于记录模板，实板按目标时钟/协议栈重算 | |
+| 保护/恢复与错误项 | 错误示例：订阅收不到消息（主题通配符/ACL/QoS/Retain 配置）；超时重连/重试上限示例 3 次 | 先断电量电平/天线，再回读接口与日志后重试 | |
+| 复核命令与证据 | `mosquitto_sub -h broker.local -p 8883 --cafile /etc/ssl/certs/ca-certificates.crt -t 'dev/#' -C 1` | Raspberry Pi 5 (8GB)；保留日志/抓包/波形/寄存器读回与版本 | |
 
 - 本页核对顺序：物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉） → /etc/ssl/certs/ca-certificates.crt（CA 信任库） → 订阅收不到消息（主题通配符/ACL/QoS/Retain 配置） → `mosquitto_sub -h broker.local -p 8883 --cafile /etc/ssl/certs/ca-certificates.crt -t 'dev/#' -C 1`；每步记录 2026-12-16 版本号、板卡/天线/供电与实测条件。
-- 本页唯一编号：R05-018-rpi-toolchain-mqtt-0305；与同细分同表型其他页的核对卡参数不同，便于抽检定位。
+- 本页唯一与同细分同表型其他页的核对卡参数不同，便于抽检定位。
 - 参数说明：表中的间隔/超时/速率/地址/端口等为记录模板示例，不是芯片或协议默认值；实际值须按官方手册、协议规范与实板测量回填，本页焦点 USB 802.15.4/LoRa 网关接口（/dev/ttyUSB0 或 USB 网卡，按设备与驱动分配）。
 
 ### 本页引脚/接口/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 复核命令 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 快照 1（MQTT/HTTP/应用协议） | 物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉） | systemd-tmpfiles/持久化会话（按 broker 配置） | mosquitto_loop_forever() | QoS1 消息重复（PUBACK 丢失/客户端重发） | `sudo systemctl restart bluetooth` | R05-018-rpi-toolchain-mqtt-S1-4091 |
-| 快照 2（MQTT/HTTP/应用协议） | 物理 7：GPIO4（1-Wire/普通 IO） | MQTT 主题层级 dev/#、gateway/# 等 | paho.mqtt.client.Client() | mosquitto 服务启动失败（配置文件语法/权限/端口占用） | `gpiodetect` | R05-018-rpi-toolchain-mqtt-S2-9145 |
-| 快照 3（MQTT/HTTP/应用协议） | 物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） | paho-mqtt 客户端连接配置 | Client.connect() | 大 payload 被 broker 限制（message_size_limit/内存） | `mosquitto_sub -h broker.local -p 1883 -t 'dev/#' -v -C 1` | R05-018-rpi-toolchain-mqtt-S3-5725 |
-| 快照 4（MQTT/HTTP/应用协议） | 物理 11/13：GPIO17/GPIO27 | tcpdump 抓包端口 1883/8883 | Client.publish() | mTLS 客户端证书未配置或私钥权限错误 | `mosquitto_pub -h broker.local -p 1883 -t dev/test -m hello -q 1` | R05-018-rpi-toolchain-mqtt-S4-0043 |
-| 快照 5（MQTT/HTTP/应用协议） | 板载 Wi-Fi/BT 天线或 IPEX/U.FL 座（2.4/5 GHz 按板型，金属屏蔽罩周围净空按板级说明） | 防火墙 nftables 规则 | Client.subscribe() | mosquitto_pub: Connection refused（broker 未启动/端口/防火墙） | `mosquitto_sub -h broker.local -p 8883 --cafile /etc/ssl/certs/ca-certificates.crt -t 'dev/#' -C 1` | R05-018-rpi-toolchain-mqtt-S5-4101 |
-| 快照 6（MQTT/HTTP/应用协议） | RJ45 以太网口与网络变压器（按板型；千兆需 Cat5e+ 网线，差分对按参考设计） | /etc/mosquitto/mosquitto.conf（broker 或客户端配置，按角色） | Client.loop_forever() | MQTT CONNACK 0x05（用户名密码/ACL 拒绝） | `sudo tcpdump -i eth0 -nn port 1883 -c 20` | R05-018-rpi-toolchain-mqtt-S6-9894 |
-| 快照 7（MQTT/HTTP/应用协议） | USB-A/USB-C 口（外接 Wi-Fi/BLE/4G 网卡或 USB-802.15.4 协调器，供电按 USB 规格） | /etc/ssl/certs/ca-certificates.crt（CA 信任库） | mosquitto_pub | MQTT CONNACK 0x02（Client ID 被拒绝） | `ss -tnp / grep 1883` | R05-018-rpi-toolchain-mqtt-S7-2117 |
-| 快照 8（MQTT/HTTP/应用协议） | 40-pin 排针 UART TX/RX/GND（3.3V TTL，接外部 AT 模组，按板级 pinout 与引脚复用） | systemd 服务 mosquitto 与 journald 日志 | mosquitto_sub | TLS 证书校验失败（CA/时间/主机名/SNI） | `python3 -c "import paho.mqtt.client as mqtt; print(mqtt.__version__)"` | R05-018-rpi-toolchain-mqtt-S8-6092 |
-| 快照 9（MQTT/HTTP/应用协议） | 40-pin 排针 SPI/I2C GPIO（3.3V 逻辑，接 W5500/传感器；5V 仅供电，禁止接 GPIO） | MQTT 端口 1883/8883 与 TLS 证书/私钥路径 | mosquitto_new() | 订阅收不到消息（主题通配符/ACL/QoS/Retain 配置） | `curl -sS -o /dev/null -w '%{http_code}\n' https://broker.local/` | R05-018-rpi-toolchain-mqtt-S9-8823 |
-| 快照 10（MQTT/HTTP/应用协议） | 3.3V/5V/GND 电源引脚与去耦（板卡电源余量按峰值电流评估，外接模组独立供电共地） | systemd-tmpfiles/持久化会话（按 broker 配置） | mosquitto_connect() | Keep Alive 超时断线（网络/NAT/客户端阻塞） | `journalctl -u mosquitto -n 50 --no-pager` | R05-018-rpi-toolchain-mqtt-S10-4978 |
+| 快照 1（MQTT/HTTP/应用协议） | 物理 3/5：GPIO2/GPIO3（I2C1 SDA/SCL，1.8k 上拉） | systemd-tmpfiles/持久化会话（按 broker 配置） | mosquitto_loop_forever | QoS1 消息重复（PUBACK 丢失/客户端重发） | `sudo systemctl restart bluetooth` | |
+| 快照 2（MQTT/HTTP/应用协议） | 物理 7：GPIO4（1-Wire/普通 IO） | MQTT 主题层级 dev/#、gateway/# 等 | paho.mqtt.client.Client | mosquitto 服务启动失败（配置文件语法/权限/端口占用） | `gpiodetect` | |
+| 快照 3（MQTT/HTTP/应用协议） | 物理 8/10：GPIO14/GPIO15（UART0 TXD/RXD） | paho-mqtt 客户端连接配置 | Client.connect | 大 payload 被 broker 限制（message_size_limit/内存） | `mosquitto_sub -h broker.local -p 1883 -t 'dev/#' -v -C 1` | |
+| 快照 4（MQTT/HTTP/应用协议） | 物理 11/13：GPIO17/GPIO27 | tcpdump 抓包端口 1883/8883 | Client.publish | mTLS 客户端证书未配置或私钥权限错误 | `mosquitto_pub -h broker.local -p 1883 -t dev/test -m hello -q 1` | |
+| 快照 5（MQTT/HTTP/应用协议） | 板载 Wi-Fi/BT 天线或 IPEX/U.FL 座（2.4/5 GHz 按板型，金属屏蔽罩周围净空按板级说明） | 防火墙 nftables 规则 | Client.subscribe | mosquitto_pub: Connection refused（broker 未启动/端口/防火墙） | `mosquitto_sub -h broker.local -p 8883 --cafile /etc/ssl/certs/ca-certificates.crt -t 'dev/#' -C 1` | |
+| 快照 6（MQTT/HTTP/应用协议） | RJ45 以太网口与网络变压器（按板型；千兆需 Cat5e+ 网线，差分对按参考设计） | /etc/mosquitto/mosquitto.conf（broker 或客户端配置，按角色） | Client.loop_forever | MQTT CONNACK 0x05（用户名密码/ACL 拒绝） | `sudo tcpdump -i eth0 -nn port 1883 -c 20` | |
+| 快照 7（MQTT/HTTP/应用协议） | USB-A/USB-C 口（外接 Wi-Fi/BLE/4G 网卡或 USB-802.15.4 协调器，供电按 USB 规格） | /etc/ssl/certs/ca-certificates.crt（CA 信任库） | mosquitto_pub | MQTT CONNACK 0x02（Client ID 被拒绝） | `ss -tnp / grep 1883` | |
+| 快照 8（MQTT/HTTP/应用协议） | 40-pin 排针 UART TX/RX/GND（3.3V TTL，接外部 AT 模组，按板级 pinout 与引脚复用） | systemd 服务 mosquitto 与 journald 日志 | mosquitto_sub | TLS 证书校验失败（CA/时间/主机名/SNI） | `python3 -c "import paho.mqtt.client as mqtt; print(mqtt.__version__)"` | |
+| 快照 9（MQTT/HTTP/应用协议） | 40-pin 排针 SPI/I2C GPIO（3.3V 逻辑，接 W5500/传感器；5V 仅供电，禁止接 GPIO） | MQTT 端口 1883/8883 与 TLS 证书/私钥路径 | mosquitto_new | 订阅收不到消息（主题通配符/ACL/QoS/Retain 配置） | `curl -sS -o /dev/null -w '%{http_code}\n' https://broker.local/` | |
+| 快照 10（MQTT/HTTP/应用协议） | 3.3V/5V/GND 电源引脚与去耦（板卡电源余量按峰值电流评估，外接模组独立供电共地） | systemd-tmpfiles/持久化会话（按 broker 配置） | mosquitto_connect | Keep Alive 超时断线（网络/NAT/客户端阻塞） | `journalctl -u mosquitto -n 50 --no-pager` | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CLIENT_ID=r05-902 TOPIC=dev/F1/telemetry QOS=1 KEEPALIVE=94s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V519 |
-| V2 | `CLIENT_ID=r05-499 TOPIC=dev/46/telemetry QOS=2 KEEPALIVE=48s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V144 |
-| V3 | `CLIENT_ID=r05-524 TOPIC=dev/04/telemetry QOS=1 KEEPALIVE=65s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V073 |
-| V4 | `CLIENT_ID=r05-568 TOPIC=dev/F5/telemetry QOS=2 KEEPALIVE=103s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V013 |
-| V5 | `CLIENT_ID=r05-855 TOPIC=dev/32/telemetry QOS=1 KEEPALIVE=50s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V843 |
-| V6 | `CLIENT_ID=r05-263 TOPIC=dev/07/telemetry QOS=2 KEEPALIVE=113s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V047 |
-| V7 | `CLIENT_ID=r05-300 TOPIC=dev/54/telemetry QOS=1 KEEPALIVE=91s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V091 |
-| V8 | `CLIENT_ID=r05-453 TOPIC=dev/FC/telemetry QOS=2 KEEPALIVE=96s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V816 |
-| V9 | `CLIENT_ID=r05-791 TOPIC=dev/C6/telemetry QOS=1 KEEPALIVE=45s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V284 |
-| V10 | `CLIENT_ID=r05-886 TOPIC=dev/FB/telemetry QOS=2 KEEPALIVE=102s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | R05-018-V000 |
+| V1 | `CLIENT_ID=r05-902 TOPIC=dev/F1/telemetry QOS=1 KEEPALIVE=94s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V2 | `CLIENT_ID=r05-499 TOPIC=dev/46/telemetry QOS=2 KEEPALIVE=48s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V3 | `CLIENT_ID=r05-524 TOPIC=dev/04/telemetry QOS=1 KEEPALIVE=65s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V4 | `CLIENT_ID=r05-568 TOPIC=dev/F5/telemetry QOS=2 KEEPALIVE=103s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V5 | `CLIENT_ID=r05-855 TOPIC=dev/32/telemetry QOS=1 KEEPALIVE=50s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V6 | `CLIENT_ID=r05-263 TOPIC=dev/07/telemetry QOS=2 KEEPALIVE=113s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V7 | `CLIENT_ID=r05-300 TOPIC=dev/54/telemetry QOS=1 KEEPALIVE=91s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V8 | `CLIENT_ID=r05-453 TOPIC=dev/FC/telemetry QOS=2 KEEPALIVE=96s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V9 | `CLIENT_ID=r05-791 TOPIC=dev/C6/telemetry QOS=1 KEEPALIVE=45s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
+| V10 | `CLIENT_ID=r05-886 TOPIC=dev/FB/telemetry QOS=2 KEEPALIVE=102s` | MQTT 客户端/主题/QoS/KeepAlive 记录模板 | |
 
 ## 来源与口径
 
@@ -165,7 +163,7 @@ echo 'verify R05-018 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R05-018-rpi-toolchain-mqtt）：适用 Raspberry Pi 5 (8GB)，主题「MQTT 主题设计与 QoS 选择」，域 MQTT/HTTP/应用协议 与交叉八类主题；所有寄存器/引脚/命令/API/协议参数须按 2026-12-16 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 5 (8GB)，主题「MQTT 主题设计与 QoS 选择」，域 MQTT/HTTP/应用协议与交叉八类主题；所有寄存器/引脚/命令/API/协议参数须按 2026-12-16 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -174,5 +172,9 @@ echo 'verify R05-018 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R05-019（同系列同表型）](./r05-rpi-toolchain-019.md)
-- [上一轮同类速查表 R04](./r04-rpi-toolchain-018.md)
+- [相关速查表：（同系列同表型）](./r05-rpi-toolchain-019.md)
+- [上一轮同类速查表](./r04-rpi-toolchain-018.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：LoRaWAN 网关/ChirpStack 联调](./r05-rpi-toolchain-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：随机数熵源与 RNG（Raspberry Pi](./r05-rpi-toolchain-019.md)

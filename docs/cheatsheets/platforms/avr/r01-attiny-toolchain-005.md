@@ -1,15 +1,13 @@
 ---
-title: "ATtiny 工具链命令速查表：串口/ISP 权限（ATtiny13A · R01-005）"
-description: "ATtiny 工具链命令速查表：串口/ISP 权限；适用 ATtiny13A 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATtiny 工具链命令速查表：串口/ISP 权限（ATtiny13A）"
+description: "ATtiny 工具链命令速查表：串口/ISP 权限；适用 ATtiny13A 与 Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny13A / Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x"
@@ -20,9 +18,9 @@ sources:
   - "ATtiny 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ATtiny 工具链命令速查表：串口/ISP 权限（ATtiny13A · R01-005）
+# ATtiny 工具链命令速查表：串口/ISP 权限（ATtiny13A）
 
-> **适用型号/版本**：ATtiny（代表型号：ATtiny13A）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATtiny（代表型号：ATtiny13A）｜ **SDK/工具链**：Microchip ATtiny Device Pack / avr-gcc 7.3.0 / Arduino tiny core (ATTinyCore) 1.5.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ avrdude -c usbasp -p m328p -U lfuse:r:-:h
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-attiny-toolchain-007](./r01-attiny-toolchain-007.md)
+
+---
+
+**上一篇**：[ATtiny 工具链命令速查表：ESP/无线模块调试（ATtiny1614 (tinyAVR 1](./r01-attiny-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 工具链命令速查表：AVR 熔丝恢复（ATtiny85）](./r01-attiny-toolchain-006.md)

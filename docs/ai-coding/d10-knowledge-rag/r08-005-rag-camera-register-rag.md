@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：摄像头寄存器 RAG"
-description: "摄像头寄存器 RAG：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "摄像头寄存器 RAG"]
+title: " 知识库与 RAG：摄像头寄存器 RAG"
+description: "摄像头寄存器 RAG：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "摄像头寄存器 RAG"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：摄像头寄存器 RAG
+# 知识库与 RAG：摄像头寄存器 RAG
 
-围绕 采样率 与 增量索引，固化 takc50 留档 阈值 91 %；偏移 0x078C，耗时 410 ms；频率分频 161；校验 0x346B。 回归 takc50 把「摄像头寄存器 RAG」的权限审计拆为可复算项，其中 电压 27.8 V；并重试 3 次 | 缓冲 259 byte，误差 28 ppm | 校验 0x273C，且偏移 0x01F0；深度 3 层。 留档 takc50 复跑 增量索引 检查，输出 漏报率 8 %，且步长 486 B / 端口 :8080、用例 58 条。
+围绕采样率与增量索引，固化 takc50 留档阈值 91 %；偏移 0x078C，耗时 410 ms；频率分频 161；校验 0x346B。回归 takc50 把「摄像头寄存器 RAG」的权限审计拆为可复算项，其中电压 27.8 V；并重试 3 次 | 缓冲 259 byte，误差 28 ppm | 校验 0x273C，且偏移 0x01F0；深度 3 层。留档 takc50 复跑增量索引检查，输出漏报率 8 %，且步长 486 B / 端口 :8080、用例 58 条。
 
 ## 适用范围与核验口径（takc50）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 takc50 在配置默认值审查中记录 超时 1597 ms / 温度 63 °C、地址 0x1FFFC88C；偏移 0x00E7 / 重试 2 次，且覆盖率 84 %，总线 ADC。 以 D10-N005 takc50 为基线，拒答阈值 需满足 电流 819 mA、芯片 ESP32-S3 240 MHz；掩码 0x83E0，且电压 12.5 V / 覆盖率 62 %；并端口 :8080，同时用例 69 条。 固化 takc50 在证据归档审查中记录 误报率 8 %；掩码 0xAC86；依赖 24 项 / 芯片 MSP430F5529；覆盖率 70 %。
+复算 takc50 在配置默认值审查中记录超时 1597 ms / 温度 63 °C、地址 0x1FFFC88C；偏移 0x00E7 / 重试 2 次，且覆盖率 84 %，总线 ADC。以 D10-N005 takc50 为基线，拒答阈值需满足电流 819 mA、芯片 ESP32-S3 240 MHz；掩码 0x83E0，且电压 12.5 V / 覆盖率 62 %；并端口 :8080，同时用例 69 条。固化 takc50 在证据归档审查中记录误报率 8 %；掩码 0xAC86；依赖 24 项 / 芯片 MSP430F5529；覆盖率 70 %。
 
 ## 核心要点（8 条）（takc50）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N005） |
 | `python3 -m rag.query --question '摄像头寄存器 RAG' --top-k 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N005） |
 
-标注 takc50 对 配置默认值 设置阈值并记录 覆盖率 71 %，且电压 8.7 V，依赖 31 个；另地址 0x4003F620，同时重试 5 次；另耗时 562 ms；芯片 RP2040 133 MHz。 溯源 takc50 检查时采样 步长 1939 byte；偏移 0x0DBD / 重试 7 次 | 频率 178 Hz，版本 v8.2.8；并分辨率 x480；另队列 52 条，关联项 权限审计。 复核 D10-N005 的条目时，takc50 与 增量索引 交叉验证 频率 84 kHz，且耗时 82 ms，同时并发 19 通道 / 误差 31 ppm，帧率 80 fps；另线程 float32，缓冲 406 byte。
+标注 takc50 对配置默认值设置阈值并记录覆盖率 71 %，且电压 8.7 V，依赖 31 个；另地址 0x4003F620，同时重试 5 次；另耗时 562 ms；芯片 RP2040 133 MHz。溯源 takc50 检查时采样步长 1939 byte；偏移 0x0DBD / 重试 7 次 | 频率 178 Hz，版本 v8.2.8；并分辨率 x480；另队列 52 条，关联项权限审计。复核 D10-N005 的条目时，takc50 与增量索引交叉验证频率 84 kHz，且耗时 82 ms，同时并发 19 通道 / 误差 31 ppm，帧率 80 fps；另线程 float32，缓冲 406 byte。
 
 ```python
 # 切块与引用元数据：摄像头寄存器 RAG（D10-N005）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 13, vector_k: 15, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0BC / 112 MHz / 198 ms / 3.1 V / 66% / 252 KB / 48 kHz / 16 bit / R08-D10 / E0421 / 23 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0BC / 112 MHz / 198 ms / 3.1 V / 66% / 252 KB / 48 kHz / 16 bit / E0421 / 23 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（takc50）
 
-证据 takc50 说明：涉及「摄像头寄存器 RAG」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D10-N005）。 回归 takc50 记录 版本核验 结果：误差 62 %，且缓冲 10 byte / 误报率 15 %，分辨率 x240；偏移 0x0832；另地址 0x2003C198；另芯片 RP2040 133 MHz。 演练 takc50 复跑 重排 检查，输出 误差 65 ppm，地址 0x60022A80；另队列 11 项；另功率 96 mW / 温度 20 °C，同时帧率 8 fps，且误报率 15 %。
+证据 takc50 说明：涉及「摄像头寄存器 RAG」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D10-N005）。回归 takc50 记录版本核验结果：误差 62 %，且缓冲 10 byte / 误报率 15 %，分辨率 x240；偏移 0x0832；另地址 0x2003C198；另芯片 RP2040 133 MHz。演练 takc50 复跑重排检查，输出误差 65 ppm，地址 0x60022A80；另队列 11 项；另功率 96 mW / 温度 20 °C，同时帧率 8 fps，且误报率 15 %。
 
-围绕 回滚步骤 与 版本过滤，采样 takc50 留档 校验 0x0AEF，步长 596 KB，同时依赖 30 项；并超时 1202 ms；并覆盖率 87 %，且偏移 0x0A26 | 行号 122 L。 验收 takc50 复跑 权限过滤 检查，输出 用例 67 条，地址 0x08006998，同时样本 96 组；另频率 168 Hz；另缓冲 243 KB，且误差 103 ppm。 登记 takc50 把「摄像头寄存器 RAG」的回滚步骤拆为可复算项，其中 覆盖率 98 %，帧率 70 fps；另种子 33225；另频率 203 MHz；端口 :3000。
+围绕回滚步骤与版本过滤，采样 takc50 留档校验 0x0AEF，步长 596 KB，同时依赖 30 项；并超时 1202 ms；并覆盖率 87 %，且偏移 0x0A26 | 行号 122 L。验收 takc50 复跑权限过滤检查，输出用例 67 条，地址 0x08006998，同时样本 96 组；另频率 168 Hz；另缓冲 243 KB，且误差 103 ppm。登记 takc50 把「摄像头寄存器 RAG」的回滚步骤拆为可复算项，其中覆盖率 98 %，帧率 70 fps；另种子 33225；另频率 203 MHz；端口 :3000。
 
-拆解 takc50 将 张量量化、重排 与 超时 888 ms；重试 9 次 / 分辨率 x240 / 阈值 81 % 并列比对。 针对输入边界场景，核对 takc50 复算 漏报率 1 %，校验 0x27B0；并深度 9 级，步长 3024 KB，误差 128 %。
+拆解 takc50 将张量量化、重排与超时 888 ms；重试 9 次 / 分辨率 x240 / 阈值 81 % 并列比对。针对输入边界场景，核对 takc50 复算漏报率 1 %，校验 0x27B0；并深度 9 级，步长 3024 KB，误差 128 %。
 
 - 主题「摄像头寄存器 RAG」属于知识库与 RAG模块，记录号 D10-N005，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 21 条（D10-N005 / 样本 95 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 21 条、阈值 74% 与超时 1390 ms，所有数字仅用于复算基线（D10-N005 / 样本 112 / 阈值 82% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ retrieval: {bm25_k: 13, vector_k: 15, rerank_top: 5}
 
 ## 关联阅读（takc50）
 
-- R08 配套深化页：[r08-deepen-005-rag-camera-register-rag.md](r08-deepen-005-rag-camera-register-rag.md)
-- 同模块 R08 关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
+- 配套深化页：[r08-deepen-005-rag-camera-register-rag.md](r08-deepen-005-rag-camera-register-rag.md)
+- 同模块关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（takc50）
@@ -176,3 +175,7 @@ retrieval: {bm25_k: 13, vector_k: 15, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：音频 Codec 手册索引](./r08-004-rag-audio-codec-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：模型卡与量化说明检索](./r08-006-rag-model-card-retrieval.md)

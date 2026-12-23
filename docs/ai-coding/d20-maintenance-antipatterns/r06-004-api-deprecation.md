@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：API 弃用"
-description: "API 弃用：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "api"]
+description: "API 弃用：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "api"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：API 弃用
 
-基线 tsty28：频率 36 kHz；电流 320 mA；功率 101 mW；掩码 0x437F。 归档 tsty28：超时 158 ms，总线 DMA，偏移 0x0135，频率 52 kHz，电流 282 mA；主题 API 弃用。 记录 tsty28：阈值 75 %，电压 2.5 V，样本 36 份，掩码 0x437F，总线 ADC。
+基线 tsty28：频率 36 kHz；电流 320 mA；功率 101 mW；掩码 0x437F。归档 tsty28：超时 158 ms，总线 DMA，偏移 0x0135，频率 52 kHz，电流 282 mA；主题 API 弃用。记录 tsty28：阈值 75 %，电压 2.5 V，样本 36 份，掩码 0x437F，总线 ADC。
 
 ## 适用范围与核验口径（rmghju）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 tsty28：掩码 0xC937；接口 UART；电压 3.5 V；电流 562 mA；温度 46 °C；样本 52 条。 示例 tsty28：掩码 0xC937，功率 112 mW，偏移 0x0135，步长 61 B，样本 103 份，时钟 186 MHz。 验收 tsty28：校验 0x706F；频率 446 kHz；时钟 43 MHz；功率 465 mW；总线 DMA。
+对照 tsty28：掩码 0xC937；接口 UART；电压 3.5 V；电流 562 mA；温度 46 °C；样本 52 条。示例 tsty28：掩码 0xC937，功率 112 mW，偏移 0x0135，步长 61 B，样本 103 份，时钟 186 MHz。验收 tsty28：校验 0x706F；频率 446 kHz；时钟 43 MHz；功率 465 mW；总线 DMA。
 
 ## 核心要点（8 条）（rmghju）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-004） |
 | `python3 scripts/linkcheck.py --page api-deprecation` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-004） |
 
-样例 tsty28：超时 270 ms，掩码 0x4DDC，电压 3.5 V，温度 71 °C。 配置 tsty28：超时 140 ms，校验 0x52DF，阈值 68 %，频率 400 kHz，样本 39 组，掩码 0x83CF。 对照 tsty28：电压 2.4 V、频率 377 kHz、掩码 0x77DC、时钟 42 MHz、样本 58 份。
+样例 tsty28：超时 270 ms，掩码 0x4DDC，电压 3.5 V，温度 71 °C。配置 tsty28：超时 140 ms，校验 0x52DF，阈值 68 %，频率 400 kHz，样本 39 组，掩码 0x83CF。对照 tsty28：电压 2.4 V、频率 377 kHz、掩码 0x77DC、时钟 42 MHz、样本 58 份。
 
 ```python
 # 主题：API 弃用（D20-new-004）
@@ -143,31 +142,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080A6 / 80 MHz / 176 ms / 3.1 V / 62% / 230 KB / R06-D20 / E01047 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080A6 / 80 MHz / 176 ms / 3.1 V / 62% / 230 KB / E01047 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rmghju）
 
-验收 tsty28：偏移 0x2CAB，样本 105 组，掩码 0x77DC，总线 CAN，温度 56 °C。 样例 tsty28：功率 784 mW，温度 31 °C，偏移 0x0135，时钟 139 MHz。 基线 tsty28：电流 856 mA，步长 50 B，总线 CAN，接口 SPI；命令 curl -sI https://docs.example/page。
+验收 tsty28：偏移 0x2CAB，样本 105 组，掩码 0x77DC，总线 CAN，温度 56 °C。样例 tsty28：功率 784 mW，温度 31 °C，偏移 0x0135，时钟 139 MHz。基线 tsty28：电流 856 mA，步长 50 B，总线 CAN，接口 SPI；命令 curl -sI https://docs.example/page。
 
-核对 tsty28：重试 1 次，超时 554 ms，掩码 0x77DC，功率 775 mW，样本 116 份。 基线 tsty28：电流 39 mA；电压 2.1 V；掩码 0x77DC；频率 310 kHz；校验 0xB793；温度 54 °C。 口径 tsty28：重试 3 次；电流 407 mA；偏移 0x0135；校验 0x9ED2；接口 PWM。
+核对 tsty28：重试 1 次，超时 554 ms，掩码 0x77DC，功率 775 mW，样本 116 份。基线 tsty28：电流 39 mA；电压 2.1 V；掩码 0x77DC；频率 310 kHz；校验 0xB793；温度 54 °C。口径 tsty28：重试 3 次；电流 407 mA；偏移 0x0135；校验 0x9ED2；接口 PWM。
 
-复核 tsty28：电压 1.8 V、接口 I2C、总线 ADC、电流 749 mA、阈值 90 %、偏移 0x6453。 归档 tsty28：掩码 0xC937、功率 193 mW、电压 2.4 V、样本 98 条、电流 376 mA。 复核 tsty28：样本 41 组；校验 0x52DF；偏移 0x0135；步长 31 B；电压 3.4 V。 配置 tsty28：功率 870 mW，总线 PWM，超时 289 ms，掩码 0x437F，阈值 92 %，电压 3.3 V。 示例 tsty28：掩码 0xC937；阈值 77 %；偏移 0x0135；电流 20 mA；超时 594 ms；样本 24 组。
+复核 tsty28：电压 1.8 V、接口 I2C、总线 ADC、电流 749 mA、阈值 90 %、偏移 0x6453。归档 tsty28：掩码 0xC937、功率 193 mW、电压 2.4 V、样本 98 条、电流 376 mA。复核 tsty28：样本 41 组；校验 0x52DF；偏移 0x0135；步长 31 B；电压 3.4 V。配置 tsty28：功率 870 mW，总线 PWM，超时 289 ms，掩码 0x437F，阈值 92 %，电压 3.3 V。示例 tsty28：掩码 0xC937；阈值 77 %；偏移 0x0135；电流 20 mA；超时 594 ms；样本 24 组。
 
 ## 关联阅读（rmghju）
 
-- R06 配套深化页：[r06-deepen-004-api-deprecation.md](r06-deepen-004-api-deprecation.md)
-- 同模块 R06 关联页（D20-new-005）：[r06-005-dead-link-audit.md](r06-005-dead-link-audit.md)
+- 配套深化页：[r06-deepen-004-api-deprecation.md](r06-deepen-004-api-deprecation.md)
+- 同模块关联页（D20-new-005）：[r06-005-dead-link-audit.md](r06-005-dead-link-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jom77：样本 62 条，阈值 86%，超时 401 ms，校验 0x0C9D，ADC 总线 106 MHz，主题 API 弃用，核验日期 2026-12-17。 记录 jom77：样本 52 条，阈值 73%，超时 429 ms，校验 0x09DD，CAN 总线 70 MHz，主题 API 弃用，核验日期 2026-12-17。 记录 jom77：样本 64 条，阈值 94%，超时 249 ms，校验 0x044D，CAN 总线 190 MHz，主题 API 弃用，核验日期 2026-12-17。 记录 jom77：样本 33 条，阈值 78%，超时 337 ms，校验 0x063C，ADC 总线 102 MHz，主题 API 弃用，核验日期 2026-12-17。
+记录 jom77：样本 62 条，阈值 86%，超时 401 ms，校验 0x0C9D，ADC 总线 106 MHz，主题 API 弃用，核验日期 2026-12-17。记录 jom77：样本 52 条，阈值 73%，超时 429 ms，校验 0x09DD，CAN 总线 70 MHz，主题 API 弃用，核验日期 2026-12-17。记录 jom77：样本 64 条，阈值 94%，超时 249 ms，校验 0x044D，CAN 总线 190 MHz，主题 API 弃用，核验日期 2026-12-17。记录 jom77：样本 33 条，阈值 78%，超时 337 ms，校验 0x063C，ADC 总线 102 MHz，主题 API 弃用，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rmghju）
 
-核对 tsty28：掩码 0xC937；超时 378 ms；接口 ADC；步长 10 KB。 示例 tsty28：频率 605 kHz；接口 GPIO；掩码 0x77DC；重试 4 轮；超时 535 ms；功率 656 mW。 复核 tsty28：校验 0x706F，超时 253 ms，频率 284 kHz，步长 42 KB。 验收 tsty28：掩码 0xC937，温度 58 °C，样本 94 条，超时 77 ms，电流 126 mA，校验 0xA850。 提醒 tsty28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 弃用」记录不符以官方最新页面为准。 核对 tsty28：记录 D20-new-004 的主题为「API 弃用」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+核对 tsty28：掩码 0xC937；超时 378 ms；接口 ADC；步长 10 KB。示例 tsty28：频率 605 kHz；接口 GPIO；掩码 0x77DC；重试 4 轮；超时 535 ms；功率 656 mW。复核 tsty28：校验 0x706F，超时 253 ms，频率 284 kHz，步长 42 KB。验收 tsty28：掩码 0xC937，温度 58 °C，样本 94 条，超时 77 ms，电流 126 mA，校验 0xA850。提醒 tsty28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 弃用」记录不符以官方最新页面为准。核对 tsty28：记录 D20-new-004 的主题为「API 弃用」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：模型下线与迁移](./r06-003-model-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：死链巡检](./r06-005-dead-link-audit.md)

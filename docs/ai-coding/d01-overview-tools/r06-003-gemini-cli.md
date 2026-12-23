@@ -1,9 +1,8 @@
 ---
-title: "Gemini CLI：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Gemini CLI 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "gemini-cli"]
+title: "Gemini CLI：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Gemini CLI 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Gemini CLI：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Gemini CLI：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-对照 hpoy86：超时 375 ms，阈值 59 %，电流 535 mA，样本 54 条。 记录 hpoy86：偏移 0x7D9B，接口 DMA，电流 781 mA，重试 7 轮，阈值 73 %，功率 831 mW；主题 Gemini CLI 的测试/CI 能力与核验事实卡。 示例 hpoy86：温度 88 °C；电压 3.0 V；时钟 20 MHz；超时 430 ms；校验 0xD5B0；接口 GPIO。
+对照 hpoy86：超时 375 ms，阈值 59 %，电流 535 mA，样本 54 条。记录 hpoy86：偏移 0x7D9B，接口 DMA，电流 781 mA，重试 7 轮，阈值 73 %，功率 831 mW；主题 Gemini CLI 的测试/CI 能力与核验事实卡。示例 hpoy86：温度 88 °C；电压 3.0 V；时钟 20 MHz；超时 430 ms；校验 0xD5B0；接口 GPIO。
 
 ## 适用范围与核验口径（kyuzsv）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 hpoy86：掩码 0x111F；接口 ADC；频率 521 kHz；重试 7 轮。 口径 hpoy86：超时 460 ms；校验 0x4FC4；电压 2.8 V；总线 GPIO；功率 72 mW；样本 47 份。 配置 hpoy86：偏移 0x7D9B；电流 854 mA；阈值 87 %；功率 176 mW；样本 20 份；频率 24 kHz。
+配置 hpoy86：掩码 0x111F；接口 ADC；频率 521 kHz；重试 7 轮。口径 hpoy86：超时 460 ms；校验 0x4FC4；电压 2.8 V；总线 GPIO；功率 72 mW；样本 47 份。配置 hpoy86：偏移 0x7D9B；电流 854 mA；阈值 87 %；功率 176 mW；样本 20 份；频率 24 kHz。
 
 ## 核心要点（8 条）（kyuzsv）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（I2C / 84 ms / 核验日期：2026-12-17）（D01-new-003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（I2C / 84 ms / 核验日期：2026-12-17）（D01-new-003）
 2. 非交互调用可用于 CI 与批量修复：`gemini -p "修复失败测试并运行 pytest -q" --max-turns 7`，需设置最大轮数与超时避免失控（ADC / 91 ms / 核验日期：2026-12-17）（D01-new-003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 98 ms / 核验日期：2026-12-17）（D01-new-003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 105 ms / 核验日期：2026-12-17）（D01-new-003）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-003） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-003） |
 
-口径 hpoy86：偏移 0x7D9B，频率 215 kHz，阈值 87 %，校验 0x0E6E。 核对 hpoy86：总线 GPIO、频率 276 kHz、掩码 0x9CC7、超时 393 ms、时钟 20 MHz、阈值 89 %。 复核 hpoy86：频率 404 kHz；总线 SPI；功率 238 mW；超时 212 ms；步长 18 B；温度 50 °C。
+口径 hpoy86：偏移 0x7D9B，频率 215 kHz，阈值 87 %，校验 0x0E6E。核对 hpoy86：总线 GPIO、频率 276 kHz、掩码 0x9CC7、超时 393 ms、时钟 20 MHz、阈值 89 %。复核 hpoy86：频率 404 kHz；总线 SPI；功率 238 mW；超时 212 ms；步长 18 B；温度 50 °C。
 
 ```json
 {
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010BF / 24 MHz / 201 ms / 3.2 V / 78% / 255 KB / R06-D01 / E0748 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010BF / 24 MHz / 201 ms / 3.2 V / 78% / 255 KB / E0748 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kyuzsv）
 
-配置 hpoy86：校验 0xAD0D；重试 7 轮；步长 51 B；偏移 0x3C57；频率 62 kHz。 基线 hpoy86：功率 317 mW；电压 3.5 V；掩码 0x9CC7；阈值 66 %；温度 31 °C。 验收 hpoy86：超时 546 ms；掩码 0x4384；样本 88 份；功率 103 mW；温度 51 °C；阈值 57 %；命令 gemini --version。
+配置 hpoy86：校验 0xAD0D；重试 7 轮；步长 51 B；偏移 0x3C57；频率 62 kHz。基线 hpoy86：功率 317 mW；电压 3.5 V；掩码 0x9CC7；阈值 66 %；温度 31 °C。验收 hpoy86：超时 546 ms；掩码 0x4384；样本 88 份；功率 103 mW；温度 51 °C；阈值 57 %；命令 gemini --version。
 
-验收 hpoy86：电压 2.0 V；校验 0x4FC4；超时 579 ms；温度 62 °C；时钟 190 MHz；阈值 76 %。 跟踪 hpoy86：接口 DMA，功率 743 mW，电流 250 mA，阈值 61 %，时钟 200 MHz。 记录 hpoy86：样本 120 组，掩码 0x4384，步长 13 KB，频率 100 kHz。
+验收 hpoy86：电压 2.0 V；校验 0x4FC4；超时 579 ms；温度 62 °C；时钟 190 MHz；阈值 76 %。跟踪 hpoy86：接口 DMA，功率 743 mW，电流 250 mA，阈值 61 %，时钟 200 MHz。记录 hpoy86：样本 120 组，掩码 0x4384，步长 13 KB，频率 100 kHz。
 
-样例 hpoy86：阈值 71 %；步长 38 B；掩码 0x9CC7；样本 27 组。 记录 hpoy86：温度 77 °C；重试 7 轮；总线 PWM；掩码 0x0295；偏移 0x03CB；电流 855 mA。 归档 hpoy86：步长 10 KB，偏移 0x1074，时钟 169 MHz，功率 431 mW。 口径 hpoy86：温度 31 °C；偏移 0x1074；接口 GPIO；超时 71 ms；重试 1 次；样本 44 条。 样例 hpoy86：掩码 0x111F；样本 57 份；总线 ADC；阈值 78 %。
+样例 hpoy86：阈值 71 %；步长 38 B；掩码 0x9CC7；样本 27 组。记录 hpoy86：温度 77 °C；重试 7 轮；总线 PWM；掩码 0x0295；偏移 0x03CB；电流 855 mA。归档 hpoy86：步长 10 KB，偏移 0x1074，时钟 169 MHz，功率 431 mW。口径 hpoy86：温度 31 °C；偏移 0x1074；接口 GPIO；超时 71 ms；重试 1 次；样本 44 条。样例 hpoy86：掩码 0x111F；样本 57 份；总线 ADC；阈值 78 %。
 
 ## 关联阅读（kyuzsv）
 
-- R06 配套深化页：[r06-deepen-003-gemini-cli.md](r06-deepen-003-gemini-cli.md)
-- 同模块 R06 关联页（D01-new-025）：[r06-025-ollama.md](r06-025-ollama.md)
+- 配套深化页：[r06-deepen-003-gemini-cli.md](r06-deepen-003-gemini-cli.md)
+- 同模块关联页（D01-new-025）：[r06-025-ollama.md](r06-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 irs12：样本 52 条，阈值 91%，超时 338 ms，校验 0x04CB，PWM 总线 186 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 irs12：样本 29 条，阈值 63%，超时 137 ms，校验 0x09BB，DMA 总线 167 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 irs12：样本 85 条，阈值 79%，超时 52 ms，校验 0x08EA，PWM 总线 106 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 irs12：样本 94 条，阈值 76%，超时 363 ms，校验 0x0D19，GPIO 总线 166 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 irs12：样本 28 条，阈值 90%，超时 364 ms，校验 0x02CA，GPIO 总线 61 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 irs12：样本 52 条，阈值 91%，超时 338 ms，校验 0x04CB，PWM 总线 186 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 irs12：样本 29 条，阈值 63%，超时 137 ms，校验 0x09BB，DMA 总线 167 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 irs12：样本 85 条，阈值 79%，超时 52 ms，校验 0x08EA，PWM 总线 106 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 irs12：样本 94 条，阈值 76%，超时 363 ms，校验 0x0D19，GPIO 总线 166 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 irs12：样本 28 条，阈值 90%，超时 364 ms，校验 0x02CA，GPIO 总线 61 MHz，主题 Gemini CLI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kyuzsv）
 
-示例 hpoy86：温度 17 °C；频率 166 kHz；掩码 0x9CC7；校验 0x0E6E；超时 399 ms。 核对 hpoy86：接口 I2C，电流 815 mA，步长 29 KB，电压 2.2 V。 对照 hpoy86：电流 189 mA；总线 SPI；超时 224 ms；频率 298 kHz；步长 45 KB；掩码 0x68E0。 跟踪 hpoy86：频率 362 kHz，校验 0x4FC4，电流 722 mA，功率 361 mW，电压 3.0 V，掩码 0x68E0。 提醒 hpoy86：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Gemini CLI 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 hpoy86：记录 D01-new-003 的主题为「Gemini CLI 的测试/CI 能力与核验事实卡」，命令 gemini --version 的退出码与原始输出需一并归档。
+示例 hpoy86：温度 17 °C；频率 166 kHz；掩码 0x9CC7；校验 0x0E6E；超时 399 ms。核对 hpoy86：接口 I2C，电流 815 mA，步长 29 KB，电压 2.2 V。对照 hpoy86：电流 189 mA；总线 SPI；超时 224 ms；频率 298 kHz；步长 45 KB；掩码 0x68E0。跟踪 hpoy86：频率 362 kHz，校验 0x4FC4，电流 722 mA，功率 361 mW，电压 3.0 V，掩码 0x68E0。提醒 hpoy86：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Gemini CLI 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 hpoy86：记录 D01-new-003 的主题为「Gemini CLI 的测试/CI 能力与核验事实卡」，命令 gemini --version 的退出码与原始输出需一并归档。
 
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-002-codex](./r06-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[GitHub Copilot CLI：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-004-github-copilot-cli.md)

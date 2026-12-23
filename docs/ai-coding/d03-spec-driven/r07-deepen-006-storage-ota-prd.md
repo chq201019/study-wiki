@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：storage-ota-prd——回归用例与验收证据"
-description: "深化·回归用例：存储与 OTA · PRD 与验收标准：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "storage-ota", "prd", "deepen"]
+title: "深化·规格驱动开发：storage-ota-prd——回归用例与验收证据"
+description: "深化·回归用例：存储与 OTA · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "prd"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-006-storage-ota-prd.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：storage-ota-prd——回归用例与验收证据
+# 深化·规格驱动开发：storage-ota-prd——回归用例与验收证据
 
-回归 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：队列 4 条，且端口 /dev/ttyUSB0；缓冲 237 byte，步长 26 B；地址 0x40071130，耗时 240 ms | 依赖 9 项。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的兼容接口，溯源 nimo10 给出字段 偏移 0x014D，耗时 202 ms，深度 5 层，占比 55 %、样本 35 组；长度 316 byte，频率 143 kHz，且超时 311 ms。 样例 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的 配置默认值 时记录：功率 225 mW / 误差 37 %；总线 CAN，轮次 8 次、保护率 87 % / 队列 59 项 | 样本 77 条，深度 11 级；关联命令 pytest --collect-only -q。
+回归 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：队列 4 条，且端口 /dev/ttyUSB0；缓冲 237 byte，步长 26 B；地址 0x40071130，耗时 240 ms | 依赖 9 项。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的兼容接口，溯源 nimo10 给出字段偏移 0x014D，耗时 202 ms，深度 5 层，占比 55 %、样本 35 组；长度 316 byte，频率 143 kHz，且超时 311 ms。样例 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的配置默认值时记录：功率 225 mW / 误差 37 %；总线 CAN，保护率 87 % / 队列 59 项 | 样本 77 条，深度 11 级；关联命令 pytest --collect-only -q。
 
 ## 适用范围与核验口径（nimo10）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·回归用例：存储与 OTA · PRD 与验收标准」的 兼容接口 与 兼容接口，样例 nimo10 记录 功率 755 mW | 误差 115 ppm；温度 34 °C；并并发 31 线程 | 用例 8 个。 按 D03-D006 口径，复算 nimo10 对「深化·回归用例：存储与 OTA · PRD 与验收标准」给出 频率 188 kHz | 耗时 47 ms；电压 15.3 V；并掩码 0x17A2，且用例 4 个 | 电流 386 mA | 深度 9 层；校验 0xCD3A；补充项 兼容接口。 提醒 nimo10：本页「深化·回归用例：存储与 OTA · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D006 记录不符，以官方最新页面为准并登记差异。
+围绕「深化·回归用例：存储与 OTA · PRD 与验收标准」的兼容接口与兼容接口，样例 nimo10 记录功率 755 mW | 误差 115 ppm；温度 34 °C；并并发 31 线程 | 用例 8 个。按 D03-D006 口径，复算 nimo10 对「深化·回归用例：存储与 OTA · PRD 与验收标准」给出频率 188 kHz | 耗时 47 ms；电压 15.3 V；并掩码 0x17A2，且用例 4 个 | 电流 386 mA | 深度 9 层；校验 0xCD3A；补充项兼容接口。提醒 nimo10：本页「深化·回归用例：存储与 OTA · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D006 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（nimo10）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D006） |
 | `pytest -q -k storage_ota_prd_6 --junitxml=reports/storage-ota-prd-6.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D006） |
 
-回归 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的 错误路径 时记录：依赖 34 项，校验 0x51F2 | 电压 18.3 V，地址 0x400D285D，频率 105 kHz，步长 66 B；关联命令 pytest --collect-only -q。 校准 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：种子 36199 / 误报率 4 %；并保护率 80 %，且轮次 5 次；耗时 260 ms；长度 1590 KB / 偏移 0x00B0。 拆解 nimo10 在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核 配置默认值：误差 30 ppm，且电压 11.6 V，并发 26 线程，且行号 36 L | 保护率 73 %；依赖 34 个；阈值 63 %。
+回归 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的错误路径时记录：依赖 34 项，校验 0x51F2 | 电压 18.3 V，地址 0x400D285D，频率 105 kHz，步长 66 B；关联命令 pytest --collect-only -q。校准 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：种子 36199 / 误报率 4 %；并保护率 80 %，且；耗时 260 ms；长度 1590 KB / 偏移 0x00B0。拆解 nimo10 在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核配置默认值：误差 30 ppm，且电压 11.6 V，并发 26 线程，且行号 36 L | 保护率 73 %；依赖 34 个；阈值 63 %。
 
 ```markdown
 # 测试计划：深化·回归用例：存储与 OTA · PRD 与验收标准（D03-D006）
@@ -140,31 +138,35 @@ def test_acceptance_storage_ota_prd_6(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A063 / 96 MHz / 109 ms / 3.3 V / 64% / 163 KB / R07-D03 / E0454 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A063 / 96 MHz / 109 ms / 3.3 V / 64% / 163 KB / E0454 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nimo10）
 
-演练 nimo10 在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核 权限审计：地址 0x40082E88，掩码 0x7E20；接口 SPI；电压 24.8 V；阈值 69 %。 回归 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的 审计证据 时记录：重试 6 轮；覆盖率 74 %；长度 356 byte，行号 543 L，队列 54 条，且误报率 4 %；关联命令 pytest --collect-only -q。 记录 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：队列 13 项；掩码 0x1EC6、占比 46 %；温度 41 °C，功率 729 mW，且校验 0x2C4C。
+演练 nimo10 在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核权限审计：地址 0x40082E88，掩码 0x7E20；接口 SPI；电压 24.8 V；阈值 69 %。回归 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的审计证据时记录：重试 6 轮；覆盖率 74 %；长度 356 byte，行号 543 L，队列 54 条，且误报率 4 %；关联命令 pytest --collect-only -q。记录 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：队列 13 项；掩码 0x1EC6、占比 46 %；温度 41 °C，功率 729 mW，且校验 0x2C4C。
 
-针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的回滚步骤，演练 nimo10 给出字段 温度 84 °C | 重试 1 轮，轮次 7 次 / 漏报率 5 % | 阈值 57 %。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的版本核验，留档 nimo10 给出字段 步长 92 B；偏移 0x0C6C，且超时 432 ms，且掩码 0x94B5，且阈值 98 % | 长度 685 KB、温度 87 °C。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的输入边界，回归 nimo10 给出字段 用例 27 个；温度 49 °C，且总线 I2C，且种子 89448；轮次 8 轮；并功率 503 mW，且重试 5 次。
+针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的回滚步骤，演练 nimo10 给出字段温度 84 °C | 重试 1 轮，漏报率 5 % | 阈值 57 %。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的版本核验，留档 nimo10 给出字段步长 92 B；偏移 0x0C6C，且超时 432 ms，且掩码 0x94B5，且阈值 98 % | 长度 685 KB、温度 87 °C。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的输入边界，回归 nimo10 给出字段用例 27 个；温度 49 °C，且总线 I2C，且种子 89448；并功率 503 mW，且重试 5 次。
 
-拆解 nimo10 在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核 兼容接口：电压 14.9 V | 种子 22445；队列 52 项 / 漏报率 7 %，端口 /dev/ttyUSB1；误差 150 ppm，且校验 0x780D，地址 0x400C287C。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的输出格式，溯源 nimo10 给出字段 版本 v8.5.3，且接口 DMA；保护率 97 % | 温度 82 °C；缓冲 110 KB；并校验 0xC882 / 覆盖率 68 %、掩码 0xE733。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的依赖版本，跟踪 nimo10 给出字段 误差 166 %，校验 0x32D7；电压 6.1 V；依赖 27 个 / 深度 7 层，偏移 0x0704，且并发 25 任务。 留档 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的 回滚方案 时记录：依赖 33 个；并种子 77917；掩码 0x8C5E，误差 47 ppm / 电流 780 mA，保护率 97 %；重试 3 次；关联命令 pytest --collect-only -q。
+拆解 nimo10 在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核兼容接口：电压 14.9 V | 种子 22445；队列 52 项 / 漏报率 7 %，端口 /dev/ttyUSB1；误差 150 ppm，且校验 0x780D，地址 0x400C287C。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的输出格式，溯源 nimo10 给出字段版本 v8.5.3，且接口 DMA；保护率 97 % | 温度 82 °C；缓冲 110 KB；并校验 0xC882 / 覆盖率 68 %、掩码 0xE733。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的依赖版本，跟踪 nimo10 给出字段误差 166 %，校验 0x32D7；电压 6.1 V；依赖 27 个 / 深度 7 层，偏移 0x0704，且并发 25 任务。留档 nimo10 检查「深化·回归用例：存储与 OTA · PRD 与验收标准」的回滚方案时记录：依赖 33 个；并种子 77917；掩码 0x8C5E，误差 47 ppm / 电流 780 mA，保护率 97 %；重试 3 次；关联命令 pytest --collect-only -q。
 
 ## 关联阅读（nimo10）
 
-- R07 基础页：[r07-006-storage-ota-prd.md](r07-006-storage-ota-prd.md)
-- 同模块 R07 关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
+- 基础页：[r07-006-storage-ota-prd.md](r07-006-storage-ota-prd.md)
+- 同模块关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nimo10）
 
-演练 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：长度 3493 byte；并偏移 0x096D；重试 1 次；轮次 3 次，队列 50 条；频率 30 kHz。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的版本核验，口径 nimo10 给出字段 步长 35 KB，且电流 61 mA，且种子 45801；占比 42 % | 超时 60 ms。 围绕「深化·回归用例：存储与 OTA · PRD 与验收标准」的 资源释放路径 与 证据归档，校准 nimo10 记录 掩码 0x65D0；误差 81 %，阈值 87 % | 接口 UART；轮次 7 次；并覆盖率 85 %。 针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的版本核验，落地 nimo10 给出字段 阈值 72 %；并种子 22895，覆盖率 74 % / 耗时 256 ms，电流 716 mA。
+演练 nimo10（D03-D006）在「深化·回归用例：存储与 OTA · PRD 与验收标准」主题下复核：长度 3493 byte；并偏移 0x096D；重试 1 次；队列 50 条；频率 30 kHz。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的版本核验，口径 nimo10 给出字段步长 35 KB，且电流 61 mA，且种子 45801；占比 42 % | 超时 60 ms。围绕「深化·回归用例：存储与 OTA · PRD 与验收标准」的资源释放路径与证据归档，校准 nimo10 记录掩码 0x65D0；误差 81 %，阈值 87 % | 接口 UART；并覆盖率 85 %。针对「深化·回归用例：存储与 OTA · PRD 与验收标准」的版本核验，落地 nimo10 给出字段阈值 72 %；并种子 22895，覆盖率 74 % / 耗时 256 ms，电流 716 mA。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：review-workflow-trace-matrix——指标对比](./r07-deepen-005-review-workflow-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：storage-ota-adr——攻击面复核与验收证据](./r07-deepen-007-storage-ota-adr.md)

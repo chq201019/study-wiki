@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：嵌入式 HIL 的接口契约——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "hil", "contract", "deepen"]
+title: "深化：规格驱动：嵌入式 HIL 的接口契约—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-018-hil-contract.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：嵌入式 HIL 的接口契约——R06 失败案例、复现验证与清单
+# 规格驱动：嵌入式 HIL 的接口契约—— 失败案例、复现验证与清单
 
-归档 smpv87：温度 34 °C；掩码 0x66BD；总线 CAN；接口 DMA；样本 49 组；频率 263 kHz。 验收 smpv87：接口 CAN、超时 270 ms、功率 266 mW、阈值 57 %；主题 嵌入式 HIL · 接口契约。 验收 smpv87：电压 2.1 V，校验 0xDA3A，功率 267 mW，时钟 227 MHz，掩码 0x9932，步长 52 B。
+归档 smpv87：温度 34 °C；掩码 0x66BD；总线 CAN；接口 DMA；样本 49 组；频率 263 kHz。验收 smpv87：接口 CAN、超时 270 ms、功率 266 mW、阈值 57 %；主题嵌入式 HIL · 接口契约。验收 smpv87：电压 2.1 V，校验 0xDA3A，功率 267 mW，时钟 227 MHz，掩码 0x9932，步长 52 B。
 
 ## 适用范围与核验口径（hhdpvu）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 smpv87：阈值 79 %；校验 0xDA3A；接口 GPIO；掩码 0xEB2B。 跟踪 smpv87：电流 382 mA，样本 69 份，阈值 89 %，电压 2.6 V，功率 605 mW。 样例 smpv87：电压 3.3 V；阈值 82 %；超时 100 ms；时钟 188 MHz。
+基线 smpv87：阈值 79 %；校验 0xDA3A；接口 GPIO；掩码 0xEB2B。跟踪 smpv87：电流 382 mA，样本 69 份，阈值 89 %，电压 2.6 V，功率 605 mW。样例 smpv87：电压 3.3 V；阈值 82 %；超时 100 ms；时钟 188 MHz。
 
 ## 核心要点（8 条）（hhdpvu）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-018） |
 | `pytest -q -k hil_contract --junitxml=reports/hil-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-018） |
 
-核对 smpv87：样本 99 条；超时 561 ms；步长 4 B；功率 498 mW；电流 222 mA。 对照 smpv87：步长 64 KB，总线 GPIO，样本 23 条，重试 8 轮，偏移 0x5C84，电压 2.0 V。 跟踪 smpv87：重试 6 次；温度 47 °C；总线 GPIO；接口 ADC。
+核对 smpv87：样本 99 条；超时 561 ms；步长 4 B；功率 498 mW；电流 222 mA。对照 smpv87：步长 64 KB，总线 GPIO，样本 23 条，重试 8 轮，偏移 0x5C84，电压 2.0 V。跟踪 smpv87：重试 6 次；温度 47 °C；总线 GPIO；接口 ADC。
 
 ```yaml
 # openapi.yaml（D03-deepen-018）
@@ -144,27 +142,31 @@ def test_acceptance_hil_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000403B / 48 MHz / 69 ms / 3.1 V / 64% / 123 KB / R06-D03 / E0524 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000403B / 48 MHz / 69 ms / 3.1 V / 64% / 123 KB / E0524 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hhdpvu）
 
-示例 smpv87：电压 2.1 V，阈值 58 %，样本 12 组，校验 0x3722，偏移 0x5C84，频率 333 kHz。 配置 smpv87：电压 3.2 V；超时 578 ms；掩码 0xF1A5；接口 CAN。 核对 smpv87：样本 88 份、掩码 0x66BD、超时 355 ms、时钟 235 MHz；命令 pytest --collect-only -q。
+示例 smpv87：电压 2.1 V，阈值 58 %，样本 12 组，校验 0x3722，偏移 0x5C84，频率 333 kHz。配置 smpv87：电压 3.2 V；超时 578 ms；掩码 0xF1A5；接口 CAN。核对 smpv87：样本 88 份、掩码 0x66BD、超时 355 ms、时钟 235 MHz；命令 pytest --collect-only -q。
 
-口径 smpv87：功率 140 mW，步长 56 B，温度 22 °C，总线 ADC，偏移 0x5C84。 验收 smpv87：接口 I2C，频率 482 kHz，电流 68 mA，校验 0x3722。 示例 smpv87：时钟 140 MHz；温度 45 °C；步长 25 B；频率 503 kHz。
+口径 smpv87：功率 140 mW，步长 56 B，温度 22 °C，总线 ADC，偏移 0x5C84。验收 smpv87：接口 I2C，频率 482 kHz，电流 68 mA，校验 0x3722。示例 smpv87：时钟 140 MHz；温度 45 °C；步长 25 B；频率 503 kHz。
 
-样例 smpv87：掩码 0x744C、校验 0xDA3A、总线 GPIO、步长 13 KB、温度 48 °C。 样例 smpv87：接口 SPI，阈值 71 %，总线 DMA，功率 881 mW。 核对 smpv87：功率 507 mW；重试 5 次；温度 18 °C；频率 569 kHz；校验 0xA356。 验收 smpv87：样本 41 条、电压 2.9 V、温度 28 °C、频率 627 kHz、重试 8 次、偏移 0x612D。 配置 smpv87：接口 UART，样本 60 条，电流 443 mA，阈值 82 %，超时 246 ms，校验 0x55EC。
+样例 smpv87：掩码 0x744C、校验 0xDA3A、总线 GPIO、步长 13 KB、温度 48 °C。样例 smpv87：接口 SPI，阈值 71 %，总线 DMA，功率 881 mW。核对 smpv87：功率 507 mW；重试 5 次；温度 18 °C；频率 569 kHz；校验 0xA356。验收 smpv87：样本 41 条、电压 2.9 V、温度 28 °C、频率 627 kHz、重试 8 次、偏移 0x612D。配置 smpv87：接口 UART，样本 60 条，电流 443 mA，阈值 82 %，超时 246 ms，校验 0x55EC。
 
 ## 关联阅读（hhdpvu）
 
-- R06 基础页：[r06-018-hil-contract.md](r06-018-hil-contract.md)
-- 同模块 R06 关联页（D03-new-008）：[r06-008-integration-contract.md](r06-008-integration-contract.md)
+- 基础页：[r06-018-hil-contract.md](r06-018-hil-contract.md)
+- 同模块关联页（D03-new-008）：[r06-008-integration-contract.md](r06-008-integration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hhdpvu）
 
-跟踪 smpv87：校验 0x428A，阈值 62 %，掩码 0xF1A5，电流 311 mA，温度 21 °C，偏移 0x612D。 口径 smpv87：温度 66 °C，接口 ADC，偏移 0x6960，功率 360 mW。 示例 smpv87：接口 DMA，偏移 0x89C3，超时 453 ms，样本 33 条。 记录 smpv87：电流 333 mA，校验 0xDA3A，频率 377 kHz，超时 301 ms，温度 21 °C，功率 51 mW。 提醒 smpv87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 接口契约」记录不符以官方最新页面为准。 核对 smpv87：记录 D03-deepen-018 的主题为「嵌入式 HIL · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+跟踪 smpv87：校验 0x428A，阈值 62 %，掩码 0xF1A5，电流 311 mA，温度 21 °C，偏移 0x612D。口径 smpv87：温度 66 °C，接口 ADC，偏移 0x6960，功率 360 mW。示例 smpv87：接口 DMA，偏移 0x89C3，超时 453 ms，样本 33 条。记录 smpv87：电流 333 mA，校验 0xDA3A，频率 377 kHz，超时 301 ms，温度 21 °C，功率 51 mW。提醒 smpv87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 接口契约」记录不符以官方最新页面为准。核对 smpv87：记录 D03-deepen-018 的主题为「嵌入式 HIL · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-017-hil-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的Given-When-Then 验收—— 失败案例、复现](./r06-deepen-019-hil-gherkin.md)

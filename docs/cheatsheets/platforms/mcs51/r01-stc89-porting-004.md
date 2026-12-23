@@ -1,15 +1,13 @@
 ---
-title: "STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC89LE52RC (3.3V) · R01-004）"
-description: "STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器；适用 STC89LE52RC (3.3V) 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC89LE52RC (3.3V)）"
+description: "STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器；适用 STC89LE52RC (3.3V) 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89LE52RC (3.3V) / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC89LE52RC (3.3V) · R01-004）
+# STC89 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC89LE52RC (3.3V)）
 
-> **适用型号/版本**：STC89（代表型号：STC89LE52RC (3.3V)）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89LE52RC (3.3V)）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **低功耗与唤醒**：源（STC89）STC89：5V（LE 后缀 3.3V）；P0 开漏需外接上拉，按 SDK 低功耗模式配置；目标（STC15）STC15：2.5–5.5V（按型号）；多数 5V 逻辑，P0 可配置推挽/开漏，按 SDK 低功耗模式配置；迁移动作/验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
 10. **电气与逻辑电平** — STC89 侧：STC89：5V（LE 后缀 3.3V）；P0 开漏需外接上拉；STC15 侧：STC15：2.5–5.5V（按型号）；多数 5V 逻辑，P0 可配置推挽/开漏；从 STC89 迁到 STC15 时执行并验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
 11. **时钟与主频**：源（STC89）STC89：8051 8-bit，12T/6T 双模式，最高 40 MHz（STC89 系列）；目标（STC15）STC15：8051 1T 架构，最高 35 MHz（内部 IRC，可省晶振）；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
-12. **引脚/排针映射** — STC89 侧：源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；STC15 侧：目标 STC15 代表引脚：P1.0–P1.7、P3.0 / P3.1、P3.2 / P3.3；从 STC89 迁到 STC15 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC15 Series Datasheet（STC 官方）, 时钟 / I/O 模式 / 定时器 / ADC / PCA / 串口 复核。
+12. **引脚/排针映射** — STC89 侧：源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；STC15 侧：目标 STC15 代表引脚：P1.0–P1.7、P3.0 / P3.1、P3.2 / P3.3；从 STC89 迁到 STC15 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC15 Series Datasheet（STC 官方）, 时钟 / I/O 模式 / 定时器 / ADC / PCA / 串口复核。
 
 ## 对照表
 
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc89-porting-003](./r01-stc89-porting-003.md)
+
+---
+
+**上一篇**：[STC89 移植/验证速查表：从经典 8051 迁到 STC89：UART/I2C/SPI 外](./r01-stc89-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 工具链命令速查表：查看代码/RAM 使用（STC89C52RC）](./r01-stc89-toolchain-001.md)

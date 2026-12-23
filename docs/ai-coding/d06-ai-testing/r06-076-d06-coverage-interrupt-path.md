@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：中断路径 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：中断路径：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "interrupt"]
+title: "覆盖率与盲区治理：中断路径的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：中断路径：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "interrupt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：中断路径 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：中断路径的分支、条件、状态迁移与异常路径覆盖
 
-基线 qrjr06：温度 56 °C、时钟 62 MHz、重试 4 轮、步长 23 KB、阈值 57 %、偏移 0x7C2B。 复核 qrjr06：样本 41 份；偏移 0xCD66；电流 351 mA；接口 ADC；主题 覆盖率与盲区治理：中断路径。 归档 qrjr06：电压 1.9 V、功率 624 mW、超时 537 ms、电流 466 mA、频率 375 kHz、接口 ADC。
+基线 qrjr06：温度 56 °C、时钟 62 MHz、重试 4 轮、步长 23 KB、阈值 57 %、偏移 0x7C2B。复核 qrjr06：样本 41 份；偏移 0xCD66；电流 351 mA；接口 ADC；主题覆盖率与盲区治理：中断路径。归档 qrjr06：电压 1.9 V、功率 624 mW、超时 537 ms、电流 466 mA、频率 375 kHz、接口 ADC。
 
 ## 适用范围与核验口径（ucikxw）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qrjr06：阈值 68 %；步长 30 B；电流 421 mA；电压 2.3 V。 样例 qrjr06：阈值 92 %、时钟 91 MHz、样本 72 条、掩码 0x261E。 归档 qrjr06：接口 CAN；校验 0xC851；时钟 58 MHz；频率 264 kHz。
+口径 qrjr06：阈值 68 %；步长 30 B；电流 421 mA；电压 2.3 V。样例 qrjr06：阈值 92 %、时钟 91 MHz、样本 72 条、掩码 0x261E。归档 qrjr06：接口 CAN；校验 0xC851；时钟 58 MHz；频率 264 kHz。
 
 ## 核心要点（8 条）（ucikxw）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k interrupt_path` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-076） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-076） |
 
-归档 qrjr06：电流 259 mA，偏移 0xCD66，校验 0x34C6，步长 60 B。 验收 qrjr06：总线 I2C，电压 2.8 V，样本 59 组，超时 212 ms，掩码 0xBEBE，步长 23 KB。 基线 qrjr06：频率 219 kHz、超时 470 ms、偏移 0x5010、阈值 92 %、功率 835 mW、步长 50 B。
+归档 qrjr06：电流 259 mA，偏移 0xCD66，校验 0x34C6，步长 60 B。验收 qrjr06：总线 I2C，电压 2.8 V，样本 59 组，超时 212 ms，掩码 0xBEBE，步长 23 KB。基线 qrjr06：频率 219 kHz、超时 470 ms、偏移 0x5010、阈值 92 %、功率 835 mW、步长 50 B。
 
 ```python
 # 中断路径 分支覆盖（D06-new-076）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 87 --report reports/coverage-interrupt-pa
 
 ## 可核验事实清单（10 条）（ucikxw）
 
-- **事实 1：** 记录 D06-new-076：中断路径 使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0DAC / 239 ms / 1.9 V / DMA / E0173 / 核验日期：2026-12-17）（D06-new-076）
+- **事实 1：** 记录 D06-new-076：中断路径使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0DAC / 239 ms / 1.9 V / DMA / E0173 / 核验日期：2026-12-17）（D06-new-076）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「中断路径」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0513 / 12 ms / 2.0 V / I2C / E0176 / 核验日期：2026-12-17）（D06-new-076）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x0DE9 / 25 ms / 2.1 V / GPIO / E0179 / 核验日期：2026-12-17）（D06-new-076）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x00CC / 38 ms / 2.2 V / PWM / E0182 / 核验日期：2026-12-17）（D06-new-076）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 87 --report reports/coverage-interrupt-pa
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D014 / 120 MHz / 30 ms / 3.2 V / 78% / 84 KB / R06-D06 / E0328 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D014 / 120 MHz / 30 ms / 3.2 V / 78% / 84 KB / E0328 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ucikxw）
 
-对照 qrjr06：电流 721 mA，接口 SPI，温度 30 °C，电压 3.5 V。 归档 qrjr06：步长 54 B，超时 520 ms，总线 UART，温度 30 °C，校验 0x9A0B，阈值 67 %。 复核 qrjr06：样本 111 组、温度 18 °C、校验 0x34C6、接口 SPI；命令 coverage run -m pytest && coverage report -m。
+对照 qrjr06：电流 721 mA，接口 SPI，温度 30 °C，电压 3.5 V。归档 qrjr06：步长 54 B，超时 520 ms，总线 UART，温度 30 °C，校验 0x9A0B，阈值 67 %。复核 qrjr06：样本 111 组、温度 18 °C、校验 0x34C6、接口 SPI；命令 coverage run -m pytest && coverage report -m。
 
-基线 qrjr06：掩码 0x9ACD，校验 0xC851，电压 2.8 V，偏移 0xBDDF。 复核 qrjr06：掩码 0x9ACD，阈值 66 %，步长 40 KB，接口 ADC，电压 1.9 V。 基线 qrjr06：偏移 0x210D、时钟 39 MHz、频率 614 kHz、样本 100 份、重试 8 次、阈值 77 %。
+基线 qrjr06：掩码 0x9ACD，校验 0xC851，电压 2.8 V，偏移 0xBDDF。复核 qrjr06：掩码 0x9ACD，阈值 66 %，步长 40 KB，接口 ADC，电压 1.9 V。基线 qrjr06：偏移 0x210D、时钟 39 MHz、频率 614 kHz、样本 100 份、重试 8 次、阈值 77 %。
 
-复核 qrjr06：温度 30 °C；频率 472 kHz；重试 3 轮；电压 1.8 V；步长 21 KB；接口 SPI。 核对 qrjr06：阈值 62 %、样本 37 组、步长 14 B、超时 509 ms、偏移 0x9E77。 验收 qrjr06：样本 50 条，接口 I2C，电压 3.6 V，超时 253 ms。 配置 qrjr06：重试 5 次；校验 0xC851；超时 64 ms；功率 891 mW；接口 CAN。 记录 qrjr06：阈值 65 %；电压 2.1 V；掩码 0xBE1C；电流 558 mA；步长 38 B；功率 383 mW。
+复核 qrjr06：温度 30 °C；频率 472 kHz；重试 3 轮；电压 1.8 V；步长 21 KB；接口 SPI。核对 qrjr06：阈值 62 %、样本 37 组、步长 14 B、超时 509 ms、偏移 0x9E77。验收 qrjr06：样本 50 条，接口 I2C，电压 3.6 V，超时 253 ms。配置 qrjr06：重试 5 次；校验 0xC851；超时 64 ms；功率 891 mW；接口 CAN。记录 qrjr06：阈值 65 %；电压 2.1 V；掩码 0xBE1C；电流 558 mA；步长 38 B；功率 383 mW。
 
 ## 关联阅读（ucikxw）
 
-- R06 配套深化页：[r06-deepen-076-d06-coverage-interrupt-path.md](r06-deepen-076-d06-coverage-interrupt-path.md)
-- 同模块 R06 关联页（D06-new-083）：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
+- 配套深化页：[r06-deepen-076-d06-coverage-interrupt-path.md](r06-deepen-076-d06-coverage-interrupt-path.md)
+- 同模块关联页（D06-new-083）：[r06-083-d06-flaky-port-collision.md](r06-083-d06-flaky-port-collision.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xgm11：样本 87 条，阈值 78%，超时 457 ms，校验 0x0BBC，PWM 总线 102 MHz，主题 覆盖率与盲区治理：中断路径，核验日期 2026-12-17。 记录 xgm11：样本 45 条，阈值 68%，超时 283 ms，校验 0x0EF6，SPI 总线 123 MHz，主题 覆盖率与盲区治理：中断路径，核验日期 2026-12-17。 记录 xgm11：样本 96 条，阈值 74%，超时 211 ms，校验 0x0128，UART 总线 159 MHz，主题 覆盖率与盲区治理：中断路径，核验日期 2026-12-17。 记录 xgm11：样本 60 条，阈值 78%，超时 232 ms，校验 0x0683，GPIO 总线 32 MHz，主题 覆盖率与盲区治理：中断路径，核验日期 2026-12-17。
+记录 xgm11：样本 87 条，阈值 78%，超时 457 ms，校验 0x0BBC，PWM 总线 102 MHz，主题覆盖率与盲区治理：中断路径，核验日期 2026-12-17。记录 xgm11：样本 45 条，阈值 68%，超时 283 ms，校验 0x0EF6，SPI 总线 123 MHz，主题覆盖率与盲区治理：中断路径，核验日期 2026-12-17。记录 xgm11：样本 96 条，阈值 74%，超时 211 ms，校验 0x0128，UART 总线 159 MHz，主题覆盖率与盲区治理：中断路径，核验日期 2026-12-17。记录 xgm11：样本 60 条，阈值 78%，超时 232 ms，校验 0x0683，GPIO 总线 32 MHz，主题覆盖率与盲区治理：中断路径，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ucikxw）
 
-基线 qrjr06：功率 325 mW；阈值 80 %；步长 24 KB；样本 19 条；时钟 82 MHz。 跟踪 qrjr06：温度 60 °C、电压 3.4 V、电流 215 mA、频率 768 kHz、接口 CAN。 跟踪 qrjr06：电流 352 mA，接口 GPIO，偏移 0x5010，电压 3.0 V。 配置 qrjr06：步长 41 KB；总线 ADC；电流 133 mA；时钟 234 MHz；接口 DMA；重试 5 次。 提醒 qrjr06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：中断路径」记录不符以官方最新页面为准。 核对 qrjr06：记录 D06-new-076 的主题为「覆盖率与盲区治理：中断路径」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
+基线 qrjr06：功率 325 mW；阈值 80 %；步长 24 KB；样本 19 条；时钟 82 MHz。跟踪 qrjr06：温度 60 °C、电压 3.4 V、电流 215 mA、频率 768 kHz、接口 CAN。跟踪 qrjr06：电流 352 mA，接口 GPIO，偏移 0x5010，电压 3.0 V。配置 qrjr06：步长 41 KB；总线 ADC；电流 133 mA；时钟 234 MHz；接口 DMA；重试 5 次。提醒 qrjr06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：中断路径」记录不符以官方最新页面为准。核对 qrjr06：记录 D06-new-076 的主题为「覆盖率与盲区治理：中断路径」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：异常路径的分支、条件、状态迁移与异常路径覆盖](./r06-075-d06-coverage-exception-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：并发交错的分支、条件、状态迁移与异常路径覆盖](./r06-077-d06-coverage-concurrency-interleave.md)

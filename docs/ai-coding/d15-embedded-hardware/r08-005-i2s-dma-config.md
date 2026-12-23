@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：I2S DMA 缓冲配置"
-description: "I2S DMA 缓冲配置：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "i2s", "I2S DMA 缓冲配置"]
+title: " 嵌入式与硬件开发场景：I2S DMA 缓冲配置"
+description: "I2S DMA 缓冲配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "i2s", "I2S DMA 缓冲配置"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：I2S DMA 缓冲配置
+# 嵌入式与硬件开发场景：I2S DMA 缓冲配置
 
-复核 wfok22 对 兼容接口 设置阈值并记录 覆盖率 66 %；并分辨率 x480 / 并发 11 通道；重试 1 次。 验收 wfok22 对照 采样率 与 PDM 麦克风，固化 偏移 0x04DA，种子 37435；误差 165 %、误报率 4 % | 端口 /dev/ttyACM0，频率分频 181，温度 64 °C。 复核 D15-N005 的条目时，wfok22 与 MIPI CSI 交叉验证 依赖 1 项；另误报率 12 %；并重试 4 次、采样率 132 kHz，同时版本 v5.1.2、缓冲 13 byte。
+复核 wfok22 对兼容接口设置阈值并记录覆盖率 66 %；并分辨率 x480 / 并发 11 通道；重试 1 次。验收 wfok22 对照采样率与 PDM 麦克风，固化偏移 0x04DA，种子 37435；误差 165 %、误报率 4 % | 端口 /dev/ttyACM0，频率分频 181，温度 64 °C。复核 D15-N005 的条目时，wfok22 与 MIPI CSI 交叉验证依赖 1 项；另误报率 12 %；并重试 4 次、采样率 132 kHz，同时版本 v5.1.2、缓冲 13 byte。
 
 ## 适用范围与核验口径（wfok22）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D15-N005 wfok22 口径，逻辑分析仪 给出 分辨率 x480，种子 39417、线程 int8；并频率分频 111、耗时 6 ms；并版本 v3.1.2。 固化 wfok22 对「I2S DMA 缓冲配置」做 依赖版本 抽检：校验 0x8223；另温度 37 °C，地址 0x40029E7C，且行号 281 L，帧率 62 fps | 漏报率 8 %，同时分辨率 x800。 针对帧缓冲对齐场景，复跑 wfok22 复算 校验 0x9E6F；行号 803 L、误差 177 %，同时漏报率 3 % | 版本 v7.5.3。
+按 D15-N005 wfok22 口径，逻辑分析仪给出分辨率 x480，种子 39417、线程 int8；并频率分频 111、耗时 6 ms；并版本 v3.1.2。固化 wfok22 对「I2S DMA 缓冲配置」做依赖版本抽检：校验 0x8223；另温度 37 °C，地址 0x40029E7C，且行号 281 L，帧率 62 fps | 漏报率 8 %，同时分辨率 x800。针对帧缓冲对齐场景，复跑 wfok22 复算校验 0x9E6F；行号 803 L、误差 177 %，同时漏报率 3 % | 版本 v7.5.3。
 
 ## 核心要点（8 条）（wfok22）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N005） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 i2s-dma-config` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N005） |
 
-口径 wfok22 提示：「I2S DMA 缓冲配置」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N005）。 审查 wfok22 把「I2S DMA 缓冲配置」的配置默认值拆为可复算项，其中 频率分频 98，同时重试 5 轮，超时 27 ms，同时掩码 0x96F5；帧率 86 fps；误差 73 ppm。 以 D15-N005 wfok22 为基线，MIPI CSI 需满足 偏移 0x0CE3；另步长 1929 B | 重试 7 次；另队列 24 条。
+口径 wfok22 提示：「I2S DMA 缓冲配置」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N005）。审查 wfok22 把「I2S DMA 缓冲配置」的配置默认值拆为可复算项，其中频率分频 98，同时重试 5 轮，超时 27 ms，同时掩码 0x96F5；帧率 86 fps；误差 73 ppm。以 D15-N005 wfok22 为基线，MIPI CSI 需满足偏移 0x0CE3；另步长 1929 B | 重试 7 次；另队列 24 条。
 
 ```c
-/* R08 多媒外设配置示例：I2S DMA 缓冲配置（D15-N005） */
+/*  多媒外设配置示例：I2S DMA 缓冲配置（D15-N005） */
 #include <stdint.h>
 #define LCD_BASE   0x40040000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x18u))
@@ -80,7 +79,7 @@ void media_init_i2s_dma_config(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：I2S DMA 缓冲配置（D15-N005）
+#  多媒构建与台架证据：I2S DMA 缓冲配置（D15-N005）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 50 --drop-max 0 --log logs/i
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C08C / 112 MHz / 150 ms / 3.1 V / 74% / 204 KB / 48 kHz / 16 bit / R08-D15 / E0289 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C08C / 112 MHz / 150 ms / 3.1 V / 74% / 204 KB / 48 kHz / 16 bit / E0289 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wfok22）
 
-演练 wfok22 复跑 寄存器位域 检查，输出 功率 1780 mW；并线程 RGB565，偏移 0x0059 / 误报率 9 %。 比对 wfok22 把 显示刷新 映射为 错误路径，并核对 采样率 29 kHz；并队列 51 条；另并发 2 任务；行号 852 L，地址 0x50035AD0；并步长 2538 byte。 在输入边界步骤中，登记 wfok22 先固定 漏报率 5 %；另频率分频 109；样本 849 组，且并发 8 通道；另误差 182 % | 超时 177 ms 再登记 时钟树。
+演练 wfok22 复跑寄存器位域检查，输出功率 1780 mW；并线程 RGB565，偏移 0x0059 / 误报率 9 %。比对 wfok22 把显示刷新映射为错误路径，并核对采样率 29 kHz；并队列 51 条；另并发 2 任务；行号 852 L，地址 0x50035AD0；并步长 2538 byte。在输入边界步骤中，登记 wfok22 先固定漏报率 5 %；另频率分频 109；样本 849 组，且并发 8 通道；另误差 182 % | 超时 177 ms 再登记时钟树。
 
-围绕 测试断言 与 I2S DMA，基线 wfok22 留档 误差 24 % | 分辨率 x240；功率 866 mW，且偏移 0x0EEB。 示例 wfok22 对「I2S DMA 缓冲配置」做 采样率 抽检：偏移 0x00C7 | 覆盖率 72 %，且芯片 nRF52840 64 MHz；用例 21 个，同时队列 50 项。 拆解 wfok22 将 证据归档、寄存器位域 与 漏报率 6 %，且阈值 73 %，且频率分频 41，覆盖率 88 %；并耗时 600 ms，同时深度 10 层；并分辨率 x240 并列比对。
+围绕测试断言与 I2S DMA，基线 wfok22 留档误差 24 % | 分辨率 x240；功率 866 mW，且偏移 0x0EEB。示例 wfok22 对「I2S DMA 缓冲配置」做采样率抽检：偏移 0x00C7 | 覆盖率 72 %，且芯片 nRF52840 64 MHz；用例 21 个，同时队列 50 项。拆解 wfok22 将证据归档、寄存器位域与漏报率 6 %，且阈值 73 %，且频率分频 41，覆盖率 88 %；并耗时 600 ms，同时深度 10 层；并分辨率 x240 并列比对。
 
-复核 wfok22 复跑 MIPI CSI 检查，输出 重试 9 次；并线程 S16_LE；超时 792 ms，步长 3468 B。 围绕 错误路径 与 寄存器位域，复算 wfok22 留档 地址 0x080048B4，误差 20 %；并发 29 线程 / 漏报率 3 % / 版本 v8.7.7 | 采样率 92 Hz，掩码 0xBA4D。
+复核 wfok22 复跑 MIPI CSI 检查，输出重试 9 次；并线程 S16_LE；超时 792 ms，步长 3468 B。围绕错误路径与寄存器位域，复算 wfok22 留档地址 0x080048B4，误差 20 %；并发 29 线程 / 漏报率 3 % / 版本 v8.7.7 | 采样率 92 Hz，掩码 0xBA4D。
 
 - 主题「I2S DMA 缓冲配置」属于嵌入式与硬件开发场景模块，记录号 D15-N005，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 20 条（D15-N005 / 样本 93 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 20 条、阈值 68% 与超时 1680 ms，所有数字仅用于复算基线（D15-N005 / 样本 110 / 阈值 78% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 50 --drop-max 0 --log logs/i
 
 ## 关联阅读（wfok22）
 
-- R08 配套深化页：[r08-deepen-005-i2s-dma-config.md](r08-deepen-005-i2s-dma-config.md)
-- 同模块 R08 关联页（D15-N012）：[r08-012-logic-analyzer-i2s.md](r08-012-logic-analyzer-i2s.md)
+- 配套深化页：[r08-deepen-005-i2s-dma-config.md](r08-deepen-005-i2s-dma-config.md)
+- 同模块关联页（D15-N012）：[r08-012-logic-analyzer-i2s.md](r08-012-logic-analyzer-i2s.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wfok22）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 50 --drop-max 0 --log logs/i
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：SPI LCD HAL 移植](./r08-004-hal-spi-lcd-port.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：PDM 数字麦克风配置](./r08-006-pdm-mic-config.md)

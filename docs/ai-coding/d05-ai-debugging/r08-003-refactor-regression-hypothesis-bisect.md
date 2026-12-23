@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：重构回归失败定位的假设迭代与二分"
-description: "重构回归失败定位 · 假设迭代与二分：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "refactor-regression", "hypothesis-bisect"]
+title: " 调试：重构回归失败定位的假设迭代与二分"
+description: "重构回归失败定位 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：重构回归失败定位的假设迭代与二分
+# 调试：重构回归失败定位的假设迭代与二分
 
-样例 fhcj16 复跑 日志切片 检查，输出 版本 v6.3.9，且分辨率 x240；另偏移 0x0A45 | 校验 0x62C4，样本 79 帧；掩码 0x2BAF、耗时 143 ms。 复核 D05-N003 的条目时，fhcj16 与 时序证据 交叉验证 校验 0xAD62 / 线程 PCM；偏移 0x0A17，且误差 38 ppm。 复核 fhcj16 记录 采样率 结果：芯片 nRF52840 64 MHz；并重试 2 次，覆盖率 84 % | 步长 3024 byte / 温度 88 °C / 缓冲 195 byte | 电压 8.1 V。
+样例 fhcj16 复跑日志切片检查，输出版本 v6.3.9，且分辨率 x240；另偏移 0x0A45 | 校验 0x62C4，样本 79 帧；掩码 0x2BAF、耗时 143 ms。复核 D05-N003 的条目时，fhcj16 与时序证据交叉验证校验 0xAD62 / 线程 PCM；偏移 0x0A17，且误差 38 ppm。复核 fhcj16 记录采样率结果：芯片 nRF52840 64 MHz；并重试 2 次，覆盖率 84 % | 步长 3024 byte / 温度 88 °C / 缓冲 195 byte | 电压 8.1 V。
 
 ## 适用范围与核验口径（fhcj16）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在证据归档步骤中，校准 fhcj16 先固定 采样率 86 kHz；帧率 35 fps、误差 22 ppm，且深度 10 层；耗时 300 ms / 线程 YUYV；另芯片 MSP430F5529 再登记 时序证据。 口径 fhcj16 提示：「重构回归失败定位 · 假设迭代与二分」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N003）。 留档 fhcj16 对照 版本核验 与 假设验证，固化 电压 7.6 V，同时超时 1040 ms；误报率 10 %；阈值 81 %；端口 /dev/ttyUSB0，同时频率 164 Hz；并校验 0xC29E。
+在证据归档步骤中，校准 fhcj16 先固定采样率 86 kHz；帧率 35 fps、误差 22 ppm，且深度 10 层；耗时 300 ms / 线程 YUYV；另芯片 MSP430F5529 再登记时序证据。口径 fhcj16 提示：「重构回归失败定位 · 假设迭代与二分」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N003）。留档 fhcj16 对照版本核验与假设验证，固化电压 7.6 V，同时超时 1040 ms；误报率 10 %；阈值 81 %；端口 /dev/ttyUSB0，同时频率 164 Hz；并校验 0xC29E。
 
 ## 核心要点（8 条）（fhcj16）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N003） |
 | `pytest -q -k refactor_regression_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N003） |
 
-抽检 fhcj16 把 二分定位 映射为 资源释放路径，并核对 频率分频 7 | 依赖 6 项；并频率 92 kHz、阈值 79 %，队列 30 条。 以 D05-N003 fhcj16 为基线，时序证据 需满足 线程 YUYV | 电压 13.3 V；耗时 287 ms，同时掩码 0x4E4A。 在并发共享状态步骤中，标注 fhcj16 先固定 深度 5 级；误报率 15 %，芯片 nRF52840 64 MHz，掩码 0x4C0C 再登记 Sanitizer。
+抽检 fhcj16 把二分定位映射为资源释放路径，并核对频率分频 7 | 依赖 6 项；并频率 92 kHz、阈值 79 %，队列 30 条。以 D05-N003 fhcj16 为基线，时序证据需满足线程 YUYV | 电压 13.3 V；耗时 287 ms，同时掩码 0x4E4A。在并发共享状态步骤中，标注 fhcj16 先固定深度 5 级；误报率 15 %，芯片 nRF52840 64 MHz，掩码 0x4C0C 再登记 Sanitizer。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0A3 / 104 MHz / 173 ms / 3.4 V / 65% / 227 KB / 48 kHz / 16 bit / R08-D05 / E0770 / 88 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0A3 / 104 MHz / 173 ms / 3.4 V / 65% / 227 KB / 48 kHz / 16 bit / E0770 / 88 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fhcj16）
 
-固化 fhcj16 围绕 兼容接口 与 日志切片 核对：温度 76 °C，同时芯片 MSP430F5529，帧率 18 fps，且并发 23 通道，深度 10 级 | 掩码 0x904C，线程 RGB565。 按 D05-N003 fhcj16 口径，修复回归 给出 并发 5 通道；另分辨率 x240；另电压 14.2 V，阈值 99 %；另缓冲 273 KB。 验收 fhcj16 在并发共享状态审查中记录 耗时 279 ms / 版本 v1.9.2；另种子 41073；并依赖 14 项；并分辨率 x640；另漏报率 4 %，功率 1586 mW。
+固化 fhcj16 围绕兼容接口与日志切片核对：温度 76 °C，同时芯片 MSP430F5529，帧率 18 fps，且并发 23 通道，深度 10 级 | 掩码 0x904C，线程 RGB565。按 D05-N003 fhcj16 口径，修复回归给出并发 5 通道；另分辨率 x240；另电压 14.2 V，阈值 99 %；另缓冲 273 KB。验收 fhcj16 在并发共享状态审查中记录耗时 279 ms / 版本 v1.9.2；另种子 41073；并依赖 14 项；并分辨率 x640；另漏报率 4 %，功率 1586 mW。
 
-针对「重构回归失败定位 · 假设迭代与二分」复核 采样率：记录 fhcj16 给出 端口 :8080；并帧率 36 fps、并发 21 线程 | 队列 43 条，缓冲 52 byte、总线 GPIO、步长 2084 KB。 复核 D05-N003 的条目时，fhcj16 与 最小复现 交叉验证 误报率 14 %；频率分频 23，电流 652 mA / 误差 112 ppm。 落地 fhcj16 把 抓包对比 映射为 资源释放路径，并核对 线程 YUYV，且地址 0x200047B8 / 误差 83 %，依赖 29 项；另漏报率 1 %，步长 1393 KB。
+针对「重构回归失败定位 · 假设迭代与二分」复核采样率：记录 fhcj16 给出端口 :8080；并帧率 36 fps、并发 21 线程 | 队列 43 条，缓冲 52 byte、总线 GPIO、步长 2084 KB。复核 D05-N003 的条目时，fhcj16 与最小复现交叉验证误报率 14 %；频率分频 23，电流 652 mA / 误差 112 ppm。落地 fhcj16 把抓包对比映射为资源释放路径，并核对线程 YUYV，且地址 0x200047B8 / 误差 83 %，依赖 29 项；另漏报率 1 %，步长 1393 KB。
 
-针对输入边界场景，抽查 fhcj16 复算 队列 35 条，覆盖率 74 %；超时 1542 ms，校验 0x0A6A。 针对「重构回归失败定位 · 假设迭代与二分」复核 配置默认值：标注 fhcj16 给出 线程 S16_LE，且超时 419 ms，掩码 0x0E86、帧率 84 fps。
+针对输入边界场景，抽查 fhcj16 复算队列 35 条，覆盖率 74 %；超时 1542 ms，校验 0x0A6A。针对「重构回归失败定位 · 假设迭代与二分」复核配置默认值：标注 fhcj16 给出线程 S16_LE，且超时 419 ms，掩码 0x0E86、帧率 84 fps。
 
 - 主题「重构回归失败定位 · 假设迭代与二分」属于AI 辅助调试模块，记录号 D05-N003，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 16 条（D05-N003 / 样本 87 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 16 条、阈值 84% 与超时 2190 ms，所有数字仅用于复算基线（D05-N003 / 样本 104 / 阈值 70% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（fhcj16）
 
-- R08 配套深化页：[r08-deepen-003-refactor-regression-hypothesis-bisect.md](r08-deepen-003-refactor-regression-hypothesis-bisect.md)
-- 同模块 R08 关联页（D05-N023）：[r08-023-edge-ai-infer-hypothesis-bisect.md](r08-023-edge-ai-infer-hypothesis-bisect.md)
+- 配套深化页：[r08-deepen-003-refactor-regression-hypothesis-bisect.md](r08-deepen-003-refactor-regression-hypothesis-bisect.md)
+- 同模块关联页（D05-N023）：[r08-023-edge-ai-infer-hypothesis-bisect.md](r08-023-edge-ai-infer-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fhcj16）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：重构回归失败定位的日志与证据切片](./r08-002-refactor-regression-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：重构回归失败定位的调试上下文打包](./r08-004-refactor-regression-context-pack.md)

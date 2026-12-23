@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：属性与变异测试 的Given-When-Then 验收"
-description: "属性与变异测试 · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "property", "gherkin"]
+title: "规格驱动：属性与变异测试的Given-When-Then 验收"
+description: "属性与变异测试 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：属性与变异测试 的Given-When-Then 验收
+# 规格驱动：属性与变异测试的Given-When-Then 验收
 
-对照 vmwy20：超时 546 ms；掩码 0xBCD6；功率 400 mW；校验 0x6918；接口 DMA。 复核 vmwy20：偏移 0x0390，频率 292 kHz，电压 2.4 V，重试 1 次，步长 16 B，接口 CAN；主题 属性与变异测试 · Given-When-Then 验收。 归档 vmwy20：阈值 66 %，样本 17 份，温度 87 °C，偏移 0xEDE1。
+对照 vmwy20：超时 546 ms；掩码 0xBCD6；功率 400 mW；校验 0x6918；接口 DMA。复核 vmwy20：偏移 0x0390，频率 292 kHz，电压 2.4 V，重试 1 次，步长 16 B，接口 CAN；主题属性与变异测试 · Given-When-Then 验收。归档 vmwy20：阈值 66 %，样本 17 份，温度 87 °C，偏移 0xEDE1。
 
 ## 适用范围与核验口径（qgnhfl）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 vmwy20：电流 629 mA、偏移 0xC32A、样本 116 组、超时 100 ms、频率 389 kHz、时钟 97 MHz。 复核 vmwy20：偏移 0x0390，时钟 226 MHz，超时 133 ms，功率 585 mW，步长 56 B，阈值 62 %。 口径 vmwy20：重试 2 轮；电流 899 mA；功率 148 mW；电压 1.9 V。
+口径 vmwy20：电流 629 mA、偏移 0xC32A、样本 116 组、超时 100 ms、频率 389 kHz、时钟 97 MHz。复核 vmwy20：偏移 0x0390，时钟 226 MHz，超时 133 ms，功率 585 mW，步长 56 B，阈值 62 %。口径 vmwy20：重试 2 轮；电流 899 mA；功率 148 mW；电压 1.9 V。
 
 ## 核心要点（8 条）（qgnhfl）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-014） |
 | `pytest -q -k property_gherkin --junitxml=reports/property-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-014） |
 
-复核 vmwy20：掩码 0x82F1；频率 35 kHz；功率 419 mW；总线 ADC；接口 GPIO。 跟踪 vmwy20：电压 3.2 V，总线 PWM，阈值 56 %，接口 SPI，电流 752 mA，超时 421 ms。 记录 vmwy20：频率 501 kHz；总线 DMA；电流 90 mA；超时 586 ms；样本 26 条；电压 3.4 V。
+复核 vmwy20：掩码 0x82F1；频率 35 kHz；功率 419 mW；总线 ADC；接口 GPIO。跟踪 vmwy20：电压 3.2 V，总线 PWM，阈值 56 %，接口 SPI，电流 752 mA，超时 421 ms。记录 vmwy20：频率 501 kHz；总线 DMA；电流 90 mA；超时 586 ms；样本 26 条；电压 3.4 V。
 
 ```markdown
 # features/property-gherkin.feature
@@ -140,27 +139,31 @@ def test_acceptance_property_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D026 / 120 MHz / 48 ms / 3.2 V / 79% / 102 KB / R06-D03 / E0399 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D026 / 120 MHz / 48 ms / 3.2 V / 79% / 102 KB / E0399 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qgnhfl）
 
-配置 vmwy20：重试 6 次；接口 DMA；阈值 75 %；样本 65 条；时钟 148 MHz。 基线 vmwy20：样本 35 条；频率 761 kHz；偏移 0x775F；时钟 50 MHz。 验收 vmwy20：重试 8 轮、步长 44 KB、偏移 0x775F、总线 SPI、频率 290 kHz；命令 pytest --collect-only -q。
+配置 vmwy20：重试 6 次；接口 DMA；阈值 75 %；样本 65 条；时钟 148 MHz。基线 vmwy20：样本 35 条；频率 761 kHz；偏移 0x775F；时钟 50 MHz。验收 vmwy20：重试 8 轮、步长 44 KB、偏移 0x775F、总线 SPI、频率 290 kHz；命令 pytest --collect-only -q。
 
-示例 vmwy20：时钟 188 MHz；接口 DMA；阈值 90 %；校验 0x6918；电流 327 mA。 样例 vmwy20：时钟 136 MHz；电压 2.9 V；总线 I2C；样本 19 条。 验收 vmwy20：电流 854 mA；步长 36 KB；频率 214 kHz；掩码 0xF296。
+示例 vmwy20：时钟 188 MHz；接口 DMA；阈值 90 %；校验 0x6918；电流 327 mA。样例 vmwy20：时钟 136 MHz；电压 2.9 V；总线 I2C；样本 19 条。验收 vmwy20：电流 854 mA；步长 36 KB；频率 214 kHz；掩码 0xF296。
 
-口径 vmwy20：频率 55 kHz，总线 CAN，电流 107 mA，超时 62 ms。 示例 vmwy20：时钟 218 MHz，样本 19 条，电流 85 mA，重试 2 次。 对照 vmwy20：偏移 0x0390；温度 60 °C；总线 CAN；功率 51 mW；样本 97 份；超时 486 ms。 样例 vmwy20：接口 ADC；频率 639 kHz；总线 SPI；重试 3 轮；温度 53 °C。 对照 vmwy20：掩码 0x82F1，电压 2.3 V，电流 476 mA，温度 44 °C。
+口径 vmwy20：频率 55 kHz，总线 CAN，电流 107 mA，超时 62 ms。示例 vmwy20：时钟 218 MHz，样本 19 条，电流 85 mA，重试 2 次。对照 vmwy20：偏移 0x0390；温度 60 °C；总线 CAN；功率 51 mW；样本 97 份；超时 486 ms。样例 vmwy20：接口 ADC；频率 639 kHz；总线 SPI；重试 3 轮；温度 53 °C。对照 vmwy20：掩码 0x82F1，电压 2.3 V，电流 476 mA，温度 44 °C。
 
 ## 关联阅读（qgnhfl）
 
-- R06 配套深化页：[r06-deepen-014-property-gherkin.md](r06-deepen-014-property-gherkin.md)
-- 同模块 R06 关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
+- 配套深化页：[r06-deepen-014-property-gherkin.md](r06-deepen-014-property-gherkin.md)
+- 同模块关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qgnhfl）
 
-复核 vmwy20：重试 6 轮、超时 235 ms、校验 0x7A3A、总线 DMA、温度 18 °C。 基线 vmwy20：功率 388 mW、校验 0x5D19、样本 93 组、温度 30 °C。 配置 vmwy20：掩码 0x82F1；电压 3.3 V；样本 85 份；总线 CAN；接口 CAN；温度 70 °C。 复核 vmwy20：掩码 0x82F1；时钟 82 MHz；频率 76 kHz；校验 0x6918；功率 396 mW；温度 77 °C。 提醒 vmwy20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 vmwy20：记录 D03-new-014 的主题为「属性与变异测试 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+复核 vmwy20：重试 6 轮、超时 235 ms、校验 0x7A3A、总线 DMA、温度 18 °C。基线 vmwy20：功率 388 mW、校验 0x5D19、样本 93 组、温度 30 °C。配置 vmwy20：掩码 0x82F1；电压 3.3 V；样本 85 份；总线 CAN；接口 CAN；温度 70 °C。复核 vmwy20：掩码 0x82F1；时钟 82 MHz；频率 76 kHz；校验 0x6918；功率 396 mW；温度 77 °C。提醒 vmwy20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · Given-When-Then 验收」记录不符以官方最新页面为准。核对 vmwy20：记录 D03-new-014 的主题为「属性与变异测试 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的接口契约](./r06-013-property-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的测试计划与追踪](./r06-015-property-test-plan.md)

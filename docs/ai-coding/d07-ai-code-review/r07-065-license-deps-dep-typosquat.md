@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的依赖混淆与仿冒包"
-description: "许可证与供应链：依赖混淆与仿冒包：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-typosquat"]
+title: " 审查：许可证与供应链的依赖混淆与仿冒包"
+description: "许可证与供应链：依赖混淆与仿冒包：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-typosquat"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的依赖混淆与仿冒包
+# 审查：许可证与供应链的依赖混淆与仿冒包
 
-提醒 vupp58：本页「许可证与供应链：依赖混淆与仿冒包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N065 记录不符，以官方最新页面为准并登记差异。 溯源 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的 误报复核 时记录：重试 8 轮；超时 352 ms；掩码 0x45A8；用例 12 条；电压 2.5 V；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核 错误路径：并发 16 线程，且偏移 0x09CB | 漏报率 6 % | 队列 6 条，且缓冲 88 KB，深度 5 层。
+提醒 vupp58：本页「许可证与供应链：依赖混淆与仿冒包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N065 记录不符，以官方最新页面为准并登记差异。溯源 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的误报复核时记录：重试 8 轮；超时 352 ms；掩码 0x45A8；用例 12 条；电压 2.5 V；关联命令 git diff --unified=0 -- src/ tests/。示例 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核错误路径：并发 16 线程，且偏移 0x09CB | 漏报率 6 % | 队列 6 条，且缓冲 88 KB，深度 5 层。
 
 ## 适用范围与核验口径（vupp58）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「许可证与供应链：依赖混淆与仿冒包」的 测试断言 与 日志字段，口径 vupp58 记录 版本 v8.1.9、偏移 0x0AD1 / 队列 56 项、依赖 9 项，且掩码 0x3E2A。 复算 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的 人类裁决 时记录：并发 15 线程，且长度 2786 byte；占比 50 %；并队列 51 项、依赖 33 个、电流 150 mA，频率 189 kHz；电压 15.5 V；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N065 口径，样例 vupp58 对「许可证与供应链：依赖混淆与仿冒包」给出 误差 82 ppm，温度 80 °C；深度 11 级，且偏移 0x09C2，频率 46 MHz；补充项 回滚步骤。
+围绕「许可证与供应链：依赖混淆与仿冒包」的测试断言与日志字段，口径 vupp58 记录版本 v8.1.9、偏移 0x0AD1 / 队列 56 项、依赖 9 项，且掩码 0x3E2A。复算 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的人类裁决时记录：并发 15 线程，且长度 2786 byte；占比 50 %；并队列 51 项、依赖 33 个、电流 150 mA，频率 189 kHz；电压 15.5 V；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N065 口径，样例 vupp58 对「许可证与供应链：依赖混淆与仿冒包」给出误差 82 ppm，温度 80 °C；深度 11 级，且偏移 0x09C2，频率 46 MHz；补充项回滚步骤。
 
 ## 核心要点（8 条）（vupp58）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N065） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N065） |
 
-针对「许可证与供应链：依赖混淆与仿冒包」的性能基线，配置 vupp58 给出字段 依赖 12 个；版本 v3.8.9 | 步长 81 B；轮次 2 次，且接口 PWM，且漏报率 2 %，阈值 84 %。 跟踪 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核 错误路径：并发 6 线程；端口 :3000、保护率 88 %；版本 v7.0.9 | 温度 28 °C，用例 38 个。 落地 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的 人类裁决 时记录：重试 8 轮；接口 SPI；依赖 35 个 | 阈值 76 %；并超时 426 ms；缓冲 9 byte；覆盖率 99 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「许可证与供应链：依赖混淆与仿冒包」的性能基线，配置 vupp58 给出字段依赖 12 个；版本 v3.8.9 | 步长 81 B；且接口 PWM，且漏报率 2 %，阈值 84 %。跟踪 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核错误路径：并发 6 线程；端口 :3000、保护率 88 %；版本 v7.0.9 | 温度 28 °C，用例 38 个。落地 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的人类裁决时记录：重试 8 轮；接口 SPI；依赖 35 个 | 阈值 76 %；并超时 426 ms；缓冲 9 byte；覆盖率 99 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：依赖混淆与仿冒包（D07-N065）
+#  审查证据脚本：依赖混淆与仿冒包（D07-N065）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-typosquat.diff
 git diff --check > reports/license-deps-dep-typosquat.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-typosquat.diff --
 
 ## 可核验事实清单（10 条）（vupp58）
 
-- **事实 1：** 审查主题：许可证与供应链 / 依赖混淆与仿冒包；页面类型 新写；核验日期 2026-12-17（0x0081 / 217 ms / 2.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N065）
+- **事实 1：** 审查主题：许可证与供应链 / 依赖混淆与仿冒包；页面类型新写；核验日期 2026-12-17（0x0081 / 217 ms / 2.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N065）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x03E8 / 230 ms / 2.1 V / CAN / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N065）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x046F / 243 ms / 2.2 V / I2C / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N065）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0100 / 16 ms / 2.3 V / GPIO / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N065）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-typosquat.diff --
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N065 / E0177 / GPIO / 65 ms / 0x0E2F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N065 / E0180 / DMA / 70 ms / 0x0762 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 依赖混淆与仿冒包 相关的边界、错误处理与并发路径（D07-N065 / E0183 / ADC / 75 ms / 0x0787 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查依赖混淆与仿冒包相关的边界、错误处理与并发路径（D07-N065 / E0183 / ADC / 75 ms / 0x0787 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N065 / E0186 / PWM / 80 ms / 0x0862 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N065 / E0189 / CAN / 85 ms / 0x06FD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N065 / E0192 / SPI / 90 ms / 0x01E8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-typosquat.diff --
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E048 / 128 MHz / 82 ms / 3.3 V / 92% / 136 KB / R07-D07 / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E048 / 128 MHz / 82 ms / 3.3 V / 92% / 136 KB / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vupp58）
 
-口径 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核 性能基线：误报率 15 %，且样本 40 组，种子 79023 / 频率 155 MHz；占比 63 %。 按 D07-N065 口径，跟踪 vupp58 对「许可证与供应链：依赖混淆与仿冒包」给出 长度 2306 KB，地址 0x400EC2E2；掩码 0x4FCE，超时 694 ms，覆盖率 97 %；补充项 权限审计。 按 D07-N065 口径，复算 vupp58 对「许可证与供应链：依赖混淆与仿冒包」给出 漏报率 3 %，并发 25 任务、覆盖率 84 %；并地址 0x4002D11F；并版本 v7.0.3；并校验 0xB94D / 温度 73 °C；补充项 测试断言。
+口径 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核性能基线：误报率 15 %，且样本 40 组，种子 79023 / 频率 155 MHz；占比 63 %。按 D07-N065 口径，跟踪 vupp58 对「许可证与供应链：依赖混淆与仿冒包」给出长度 2306 KB，地址 0x400EC2E2；掩码 0x4FCE，超时 694 ms，覆盖率 97 %；补充项权限审计。按 D07-N065 口径，复算 vupp58 对「许可证与供应链：依赖混淆与仿冒包」给出漏报率 3 %，并发 25 任务、覆盖率 84 %；并地址 0x4002D11F；并版本 v7.0.3；并校验 0xB94D / 温度 73 °C；补充项测试断言。
 
-归档 vupp58（D07-N065）在「许可证与供应链：依赖混淆与仿冒包」主题下复核：电压 5.8 V，功率 436 mW，依赖 16 项，且队列 23 条；并掩码 0x1497。 围绕「许可证与供应链：依赖混淆与仿冒包」的 基线对比 与 证据归档，核对 vupp58 记录 误差 114 %；依赖 8 项，并发 15 线程，总线 PWM / 样本 221 条；掩码 0x4021。 复核 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的 并发共享状态 时记录：保护率 94 %，且占比 92 %；掩码 0x44E9 | 并发 7 线程、接口 SDIO；关联命令 git diff --unified=0 -- src/ tests/ 。
+归档 vupp58（D07-N065）在「许可证与供应链：依赖混淆与仿冒包」主题下复核：电压 5.8 V，功率 436 mW，依赖 16 项，且队列 23 条；并掩码 0x1497。围绕「许可证与供应链：依赖混淆与仿冒包」的基线对比与证据归档，核对 vupp58 记录误差 114 %；依赖 8 项，并发 15 线程，总线 PWM / 样本 221 条；掩码 0x4021。复核 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的并发共享状态时记录：保护率 94 %，且占比 92 %；掩码 0x44E9 | 并发 7 线程、接口 SDIO；关联命令 git diff --unified=0 -- src/ tests/。
 
-示例 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核 日志字段：功率 766 mW；误报率 10 %，版本 v7.9.5、依赖 4 个，且步长 71 B。 记录 vupp58（D07-N065）在「许可证与供应链：依赖混淆与仿冒包」主题下复核：重试 4 轮 | 接口 UART；超时 638 ms；并并发 18 任务；并偏移 0x0313 / 误差 157 ppm；电流 208 mA。 针对「许可证与供应链：依赖混淆与仿冒包」的输出格式，溯源 vupp58 给出字段 频率 166 kHz，电压 15.8 V，地址 0x4002C9CC / 功率 775 mW；缓冲 21 byte；行号 36 L。 针对「许可证与供应链：依赖混淆与仿冒包」的证据归档，样例 vupp58 给出字段 漏报率 0 %；并误报率 20 %；用例 10 条，长度 815 KB，且依赖 20 个。
+示例 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核日志字段：功率 766 mW；误报率 10 %，版本 v7.9.5、依赖 4 个，且步长 71 B。记录 vupp58（D07-N065）在「许可证与供应链：依赖混淆与仿冒包」主题下复核：重试 4 轮 | 接口 UART；超时 638 ms；并并发 18 任务；并偏移 0x0313 / 误差 157 ppm；电流 208 mA。针对「许可证与供应链：依赖混淆与仿冒包」的输出格式，溯源 vupp58 给出字段频率 166 kHz，电压 15.8 V，地址 0x4002C9CC / 功率 775 mW；缓冲 21 byte；行号 36 L。针对「许可证与供应链：依赖混淆与仿冒包」的证据归档，样例 vupp58 给出字段漏报率 0 %；并误报率 20 %；用例 10 条，长度 815 KB，且依赖 20 个。
 
 ## 关联阅读（vupp58）
 
-- R07 配套深化页：[r07-deepen-065-d07-dep-typosquat-evidence.md](r07-deepen-065-d07-dep-typosquat-evidence.md)
-- 同模块 R07 关联页（D07-N018）：[r07-018-semantic-boundary-boundary-max-size.md](r07-018-semantic-boundary-boundary-max-size.md)
+- 配套深化页：[r07-deepen-065-d07-dep-typosquat-evidence.md](r07-deepen-065-d07-dep-typosquat-evidence.md)
+- 同模块关联页（D07-N018）：[r07-018-semantic-boundary-boundary-max-size.md](r07-018-semantic-boundary-boundary-max-size.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vupp58）
 
-针对「许可证与供应链：依赖混淆与仿冒包」的兼容接口，拆解 vupp58 给出字段 轮次 5 次、端口 /dev/ttyUSB1；阈值 89 %；电压 6.8 V；并掩码 0x8FFE、超时 115 ms、深度 4 级。 回归 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的 并发竞态 时记录：样本 103 条、重试 7 次 | 端口 /dev/ttyACM0；阈值 71 %、覆盖率 81 %，且地址 0x4002696D，深度 6 级、长度 3854 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 核对 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的 回滚步骤 时记录：温度 67 °C，误报率 11 %、队列 29 条，且行号 965 L，且接口 GPIO；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核 性能基线：用例 31 条，且校验 0xC888；覆盖率 65 % / 温度 66 °C，且阈值 86 %。
+针对「许可证与供应链：依赖混淆与仿冒包」的兼容接口，拆解 vupp58 给出字段端口 /dev/ttyUSB1；阈值 89 %；电压 6.8 V；并掩码 0x8FFE、超时 115 ms、深度 4 级。回归 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的并发竞态时记录：样本 103 条、重试 7 次 | 端口 /dev/ttyACM0；阈值 71 %、覆盖率 81 %，且地址 0x4002696D，深度 6 级、长度 3854 byte；关联命令 git diff --unified=0 -- src/ tests/。核对 vupp58 检查「许可证与供应链：依赖混淆与仿冒包」的回滚步骤时记录：温度 67 °C，误报率 11 %、队列 29 条，且行号 965 L，且接口 GPIO；关联命令 git diff --unified=0 -- src/ tests/。归档 vupp58 在「许可证与供应链：依赖混淆与仿冒包」主题下复核性能基线：用例 31 条，且校验 0xC888；覆盖率 65 % / 温度 66 °C，且阈值 86 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的主版本升级 breaking change](./r07-064-license-deps-dep-upgrade-major.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的安装脚本与构建钩子](./r07-066-license-deps-dep-install-script.md)

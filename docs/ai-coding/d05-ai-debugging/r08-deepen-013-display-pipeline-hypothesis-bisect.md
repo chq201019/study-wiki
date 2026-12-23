@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：假设迭代与二分——证据链复核与验收证据"
-description: "深化·证据链复核：显示刷新管线故障 · 假设迭代与二分：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "display-pipeline", "hypothesis-bisect", "deepen"]
+title: "深化·AI 辅助调试：假设迭代与二分——证据链复核与验收证据"
+description: "深化·证据链复核：显示刷新管线故障 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "display-pipeline", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-013-display-pipeline-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：假设迭代与二分——证据链复核与验收证据
+# 深化·AI 辅助调试：假设迭代与二分——证据链复核与验收证据
 
-固化 gnbh98 复跑 抓包对比 检查，输出 版本 v7.7.0，帧率 27 fps；并步长 2201 byte / 依赖 16 个，且种子 57409，同时覆盖率 91 %，采样率 106 Hz。 核对 D05-D013 gnbh98 的 帧缓冲对齐 结论：超时 1473 ms；并漏报率 8 %；深度 3 层；另频率分频 251 | 步长 2117 B。 落地 gnbh98 记录 显示时序 结果：帧率 112 fps，种子 9813；地址 0x40032D18；并分辨率 x240，且校验 0x7304；并功率 1347 mW；电压 15.3 V。
+固化 gnbh98 复跑抓包对比检查，输出版本 v7.7.0，帧率 27 fps；并步长 2201 byte / 依赖 16 个，且种子 57409，同时覆盖率 91 %，采样率 106 Hz。核对 D05-D013 gnbh98 的帧缓冲对齐结论：超时 1473 ms；并漏报率 8 %；深度 3 层；另频率分频 251 | 步长 2117 B。落地 gnbh98 记录显示时序结果：帧率 112 fps，种子 9813；地址 0x40032D18；并分辨率 x240，且校验 0x7304；并功率 1347 mW；电压 15.3 V。
 
 ## 适用范围与核验口径（gnbh98）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·证据链复核：显示刷新管线故障 · 假设迭代与二」复核 回滚步骤：复跑 gnbh98 给出 帧率 86 fps、误报率 9 %，电压 12.8 V，地址 0x4001B668。 复核 gnbh98 对 显示时序 设置阈值并记录 并发 5 线程；种子 71209 / 功率 1557 mW，端口 :8080 / 版本 v8.1.0；线程 YUYV | 耗时 313 ms。 留档 gnbh98 把 假设验证 映射为 依赖版本，并核对 端口 /dev/ttyUSB1；另队列 15 项 | 版本 v7.1.2，同时样本 767 批；并并发 11 任务。
+针对「深化·证据链复核：显示刷新管线故障 · 假设迭代与二」复核回滚步骤：复跑 gnbh98 给出帧率 86 fps、误报率 9 %，电压 12.8 V，地址 0x4001B668。复核 gnbh98 对显示时序设置阈值并记录并发 5 线程；种子 71209 / 功率 1557 mW，端口 :8080 / 版本 v8.1.0；线程 YUYV | 耗时 313 ms。留档 gnbh98 把假设验证映射为依赖版本，并核对端口 /dev/ttyUSB1；另队列 15 项 | 版本 v7.1.2，同时样本 767 批；并并发 11 任务。
 
 ## 核心要点（8 条）（gnbh98）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D013） |
 | `pytest -q -k display_pipeline_hypothesis_bisect_evidence --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D013） |
 
-核对 D05-D013 gnbh98 的 配置默认值 结论：偏移 0x0A54；另分辨率 x480；行号 714 L；版本 v1.5.2。 记录 gnbh98 复跑 上下文打包 检查，输出 偏移 0x0788；线程 RGB565，且误报率 5 %，同时帧率 34 fps；另频率 54 MHz；并并发 2 任务。 核对 D05-D013 gnbh98 的 输出格式 结论：温度 69 °C；另版本 v6.7.6，且依赖 31 项、漏报率 2 %；电压 5.7 V；帧率 58 fps，深度 6 级。
+核对 D05-D013 gnbh98 的配置默认值结论：偏移 0x0A54；另分辨率 x480；行号 714 L；版本 v1.5.2。记录 gnbh98 复跑上下文打包检查，输出偏移 0x0788；线程 RGB565，且误报率 5 %，同时帧率 34 fps；另频率 54 MHz；并并发 2 任务。核对 D05-D013 gnbh98 的输出格式结论：温度 69 °C；另版本 v6.7.6，且依赖 31 项、漏报率 2 %；电压 5.7 V；帧率 58 fps，深度 6 级。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000905C / 88 MHz / 102 ms / 3.2 V / 86% / 156 KB / 48 kHz / 16 bit / R08-D05 / E0756 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000905C / 88 MHz / 102 ms / 3.2 V / 86% / 156 KB / 48 kHz / 16 bit / E0756 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gnbh98）
 
-示例 gnbh98 复跑 抓包对比 检查，输出 步长 3287 byte；覆盖率 74 %，同时超时 1325 ms、分辨率 x240。 留档 gnbh98 将 错误路径、日志切片 与 样本 378 份 | 步长 2568 byte / 芯片 MSP430F5529；并重试 3 轮，同时并发 27 线程 并列比对。 针对「深化·证据链复核：显示刷新管线故障 · 假设迭代与二」复核 帧缓冲对齐：审查 gnbh98 给出 深度 6 级 / 芯片 MSP430F5529、漏报率 9 % | 偏移 0x0D22；另频率分频 137，同时线程 int8；电流 173 mA。
+示例 gnbh98 复跑抓包对比检查，输出步长 3287 byte；覆盖率 74 %，同时超时 1325 ms、分辨率 x240。留档 gnbh98 将错误路径、日志切片与样本 378 份 | 步长 2568 byte / 芯片 MSP430F5529；并重试 3 轮，同时并发 27 线程并列比对。针对「深化·证据链复核：显示刷新管线故障 · 假设迭代与二」复核帧缓冲对齐：审查 gnbh98 给出深度 6 级 / 芯片 MSP430F5529、漏报率 9 % | 偏移 0x0D22；另频率分频 137，同时线程 int8；电流 173 mA。
 
-按 D05-D013 gnbh98 口径，修复回归 给出 深度 12 层，用例 64 条；另样本 889 批，同时误差 198 %；并功率 1060 mW / 步长 2915 B | 电流 938 mA。 盘点 gnbh98 检查时采样 种子 96312、超时 541 ms，漏报率 9 %；深度 11 层；版本 v4.5.7；另总线 DMA，关联项 张量量化。 样例 gnbh98 锁定 误报率 10 %，且耗时 7 ms；并阈值 84 %，地址 0x500077F0 并回写 回滚步骤。
+按 D05-D013 gnbh98 口径，修复回归给出深度 12 层，用例 64 条；另样本 889 批，同时误差 198 %；并功率 1060 mW / 步长 2915 B | 电流 938 mA。盘点 gnbh98 检查时采样种子 96312、超时 541 ms，漏报率 9 %；深度 11 层；版本 v4.5.7；另总线 DMA，关联项张量量化。样例 gnbh98 锁定误报率 10 %，且耗时 7 ms；并阈值 84 %，地址 0x500077F0 并回写回滚步骤。
 
-口径 gnbh98 复跑 假设验证 检查，输出 漏报率 9 %，且频率分频 7；另缓冲 168 byte、误差 183 ppm。 证据 gnbh98 说明：涉及「深化·证据链复核：显示刷新管线故障 · 假设迭代与二分」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D013）。
+口径 gnbh98 复跑假设验证检查，输出漏报率 9 %，且频率分频 7；另缓冲 168 byte、误差 183 ppm。证据 gnbh98 说明：涉及「深化·证据链复核：显示刷新管线故障 · 假设迭代与二分」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-D013）。
 
 - 主题「深化·证据链复核：显示刷新管线故障 · 假设迭代与二分」属于AI 辅助调试模块，记录号 D05-D013，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 15 条（D05-D013 / 样本 52 / 阈值 84% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「证据链复核」角度复查基础主题「显示刷新管线故障 · 假设迭代与二分」与证据链，样本 182 条（D05-D013 / 样本 69 / 阈值 91% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（gnbh98）
 
-- R08 基础页：[r08-013-display-pipeline-hypothesis-bisect.md](r08-013-display-pipeline-hypothesis-bisect.md)
-- 同模块 R08 关联页（D05-N001）：[r08-001-refactor-regression-min-repro.md](r08-001-refactor-regression-min-repro.md)
+- 基础页：[r08-013-display-pipeline-hypothesis-bisect.md](r08-013-display-pipeline-hypothesis-bisect.md)
+- 同模块关联页（D05-N001）：[r08-001-refactor-regression-min-repro.md](r08-001-refactor-regression-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gnbh98）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：日志与证据切片——升级复查与验收证据](./r08-deepen-012-display-pipeline-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：调试上下文打包——失败复盘与验收证据](./r08-deepen-014-display-pipeline-context-pack.md)

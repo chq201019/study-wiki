@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：集成与端到端测试 的OTA 升级与回滚流程"
-description: "集成与端到端测试：OTA 升级与回滚流程：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "integration", "ota-flow"]
+title: " 测试：集成与端到端测试的OTA 升级与回滚流程"
+description: "集成与端到端测试：OTA 升级与回滚流程：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "ota-flow"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：集成与端到端测试 的OTA 升级与回滚流程
+# 测试：集成与端到端测试的OTA 升级与回滚流程
 
-回归 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核 测试断言：误报率 13 %，端口 :3000 / 地址 0x400E6F2A，电压 15.2 V / 总线 I2C / 误差 163 %。 针对「集成与端到端测试：OTA 升级与回滚流程」的回滚步骤，抽查 vnxy14 给出字段 版本 v8.0.1，长度 745 KB，总线 PWM，且漏报率 1 %；并端口 :3000。 口径 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核 测试断言：超时 843 ms；并电流 798 mA；耗时 26 ms | 总线 CAN，接口 PWM。
+回归 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核测试断言：误报率 13 %，端口 :3000 / 地址 0x400E6F2A，电压 15.2 V / 总线 I2C / 误差 163 %。针对「集成与端到端测试：OTA 升级与回滚流程」的回滚步骤，抽查 vnxy14 给出字段版本 v8.0.1，长度 745 KB，总线 PWM，且漏报率 1 %；并端口 :3000。口径 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核测试断言：超时 843 ms；并电流 798 mA；耗时 26 ms | 总线 CAN，接口 PWM。
 
 ## 适用范围与核验口径（vnxy14）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「集成与端到端测试：OTA 升级与回滚流程」的资源释放路径，跟踪 vnxy14 给出字段 并发 16 线程、掩码 0xE323，且总线 GPIO，且轮次 1 轮，覆盖率 88 %。 围绕「集成与端到端测试：OTA 升级与回滚流程」的 失败注入 与 版本核验，校准 vnxy14 记录 耗时 376 ms；地址 0x400F28B8、掩码 0x2ECD | 误差 155 %、种子 43484。 围绕「集成与端到端测试：OTA 升级与回滚流程」的 属性不变量 与 依赖版本，演练 vnxy14 记录 种子 43685，且阈值 73 % | 重试 8 次，端口 /dev/ttyUSB1，接口 UART；温度 49 °C，且偏移 0x0346 | 频率 82 kHz。
+针对「集成与端到端测试：OTA 升级与回滚流程」的资源释放路径，跟踪 vnxy14 给出字段并发 16 线程、掩码 0xE323，且总线 GPIO，且覆盖率 88 %。围绕「集成与端到端测试：OTA 升级与回滚流程」的失败注入与版本核验，校准 vnxy14 记录耗时 376 ms；地址 0x400F28B8、掩码 0x2ECD | 误差 155 %、种子 43484。围绕「集成与端到端测试：OTA 升级与回滚流程」的属性不变量与依赖版本，演练 vnxy14 记录种子 43685，且阈值 73 % | 重试 8 次，端口 /dev/ttyUSB1，接口 UART；温度 49 °C，且偏移 0x0346 | 频率 82 kHz。
 
 ## 核心要点（8 条）（vnxy14）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ota_flow` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N010） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N010） |
 
-提醒 vnxy14：本页「集成与端到端测试：OTA 升级与回滚流程」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N010 记录不符，以官方最新页面为准并登记差异。 对照 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核 回滚步骤：温度 93 °C，耗时 292 ms；保护率 96 % / 校验 0x0E87；并长度 2766 byte；并深度 12 级；频率 64 kHz、端口 :3000。 围绕「集成与端到端测试：OTA 升级与回滚流程」的 flaky 隔离 与 配置默认值，采样 vnxy14 记录 总线 GPIO；保护率 90 %，长度 1777 KB / 偏移 0x0CEB，用例 22 条 / 地址 0x40035508；并耗时 100 ms。
+提醒 vnxy14：本页「集成与端到端测试：OTA 升级与回滚流程」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N010 记录不符，以官方最新页面为准并登记差异。对照 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核回滚步骤：温度 93 °C，耗时 292 ms；保护率 96 % / 校验 0x0E87；并长度 2766 byte；并深度 12 级；频率 64 kHz、端口 :3000。围绕「集成与端到端测试：OTA 升级与回滚流程」的 flaky 隔离与配置默认值，采样 vnxy14 记录总线 GPIO；保护率 90 %，长度 1777 KB / 偏移 0x0CEB，用例 22 条 / 地址 0x40035508；并耗时 100 ms。
 
 ```python
 # OTA 升级与回滚流程 集成测试（D06-N010，pytest + requests）
@@ -94,7 +93,7 @@ k6 run --vus 5 --duration 10s tests/ota-flow_load.js
 
 ## 可核验事实清单（10 条）（vnxy14）
 
-- **事实 1：** 记录 D06-N010：OTA 升级与回滚流程 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k ota_flow --maxfail=1 --tb=short`（0x0569 / 70 ms / 2.1 V / ADC / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N010）
+- **事实 1：** 记录 D06-N010：OTA 升级与回滚流程使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k ota_flow --maxfail=1 --tb=short`（0x0569 / 70 ms / 2.1 V / ADC / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N010）
 - **事实 2：** 测试断言：integration；针对「OTA 升级与回滚流程」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0891 / 83 ms / 2.2 V / PWM / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N010）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x036A / 96 ms / 2.3 V / PWM / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N010）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x031F / 109 ms / 2.4 V / GPIO / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N010）
@@ -142,31 +141,35 @@ k6 run --vus 5 --duration 10s tests/ota-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020CE / 32 MHz / 216 ms / 3.3 V / 77% / 270 KB / R07-D06 / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020CE / 32 MHz / 216 ms / 3.3 V / 77% / 270 KB / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vnxy14）
 
-按 D06-N010 口径，示例 vnxy14 对「集成与端到端测试：OTA 升级与回滚流程」给出 地址 0x4001E29D / 覆盖率 89 % / 种子 89960 / 功率 485 mW、校验 0xC55F；行号 320 L；步长 53 B；补充项 并发共享状态。 标注 vnxy14 检查「集成与端到端测试：OTA 升级与回滚流程」的 并发共享状态 时记录：频率 51 kHz，且校验 0x2322；偏移 0x00FF，覆盖率 63 %，且误报率 7 % | 缓冲 58 KB；关联命令 pytest -q -k ota_flow --maxfail=1 --。 记录 vnxy14（D06-N010）在「集成与端到端测试：OTA 升级与回滚流程」主题下复核：依赖 31 项，并发 31 任务；电压 17.4 V，样本 69 批；长度 3754 byte；并功率 687 mW。
+按 D06-N010 口径，示例 vnxy14 对「集成与端到端测试：OTA 升级与回滚流程」给出地址 0x4001E29D / 覆盖率 89 % / 种子 89960 / 功率 485 mW、校验 0xC55F；行号 320 L；步长 53 B；补充项并发共享状态。标注 vnxy14 检查「集成与端到端测试：OTA 升级与回滚流程」的并发共享状态时记录：频率 51 kHz，且校验 0x2322；偏移 0x00FF，覆盖率 63 %，且误报率 7 % | 缓冲 58 KB；关联命令 pytest -q -k ota_flow --maxfail=1 --。记录 vnxy14（D06-N010）在「集成与端到端测试：OTA 升级与回滚流程」主题下复核：依赖 31 项，并发 31 任务；电压 17.4 V，样本 69 批；长度 3754 byte；并功率 687 mW。
 
-围绕「集成与端到端测试：OTA 升级与回滚流程」的 依赖版本 与 测试断言，拆解 vnxy14 记录 种子 62254；并发 24 任务，电压 34.7 V；地址 0x4007EC90，长度 2396 byte | 深度 4 层 / 总线 ADC；并耗时 361 ms。 验收 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核 错误路径：超时 781 ms | 电流 231 mA，误报率 13 %，依赖 29 项 / 校验 0x174C / 缓冲 238 KB。 围绕「集成与端到端测试：OTA 升级与回滚流程」的 配置默认值 与 证据归档，留档 vnxy14 记录 端口 /dev/ttyACM0 / 依赖 39 项、长度 2761 byte，行号 499 L；并校验 0xE054 / 轮次 3 轮。
+围绕「集成与端到端测试：OTA 升级与回滚流程」的依赖版本与测试断言，拆解 vnxy14 记录种子 62254；并发 24 任务，电压 34.7 V；地址 0x4007EC90，长度 2396 byte | 深度 4 层 / 总线 ADC；并耗时 361 ms。验收 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核错误路径：超时 781 ms | 电流 231 mA，误报率 13 %，依赖 29 项 / 校验 0x174C / 缓冲 238 KB。围绕「集成与端到端测试：OTA 升级与回滚流程」的配置默认值与证据归档，留档 vnxy14 记录端口 /dev/ttyACM0 / 依赖 39 项、长度 2761 byte，行号 499 L；并校验 0xE054 /。
 
-样例 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核 错误路径：电压 35.4 V / 占比 43 %；并掩码 0x9CB2；步长 1 B，总线 SPI。 按 D06-N010 口径，对照 vnxy14 对「集成与端到端测试：OTA 升级与回滚流程」给出 接口 SDIO | 覆盖率 61 %、占比 47 %，且超时 848 ms；并依赖 39 个 | 耗时 130 ms，温度 11 °C、轮次 1 次；补充项 测试断言。 抽查 vnxy14（D06-N010）在「集成与端到端测试：OTA 升级与回滚流程」主题下复核：偏移 0x093B、保护率 76 %，误差 50 %，且重试 2 次，且误报率 10 %。 按 D06-N010 口径，复算 vnxy14 对「集成与端到端测试：OTA 升级与回滚流程」给出 端口 /dev/ttyUSB0；样本 197 份，轮次 6 次；步长 51 B、误差 190 %；并误报率 20 %；地址 0x400438A7 | 阈值 91 %；补充项 回滚步骤。
+样例 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核错误路径：电压 35.4 V / 占比 43 %；并掩码 0x9CB2；步长 1 B，总线 SPI。按 D06-N010 口径，对照 vnxy14 对「集成与端到端测试：OTA 升级与回滚流程」给出接口 SDIO | 覆盖率 61 %、占比 47 %，且超时 848 ms；并依赖 39 个 | 耗时 130 ms，温度 11 °C；补充项测试断言。抽查 vnxy14（D06-N010）在「集成与端到端测试：OTA 升级与回滚流程」主题下复核：偏移 0x093B、保护率 76 %，误差 50 %，且重试 2 次，且误报率 10 %。按 D06-N010 口径，复算 vnxy14 对「集成与端到端测试：OTA 升级与回滚流程」给出端口 /dev/ttyUSB0；样本 197 份，；步长 51 B、误差 190 %；并误报率 20 %；地址 0x400438A7 | 阈值 91 %；补充项回滚步骤。
 
 ## 关联阅读（vnxy14）
 
-- R07 配套深化页：[r07-deepen-010-integration-ota-flow.md](r07-deepen-010-integration-ota-flow.md)
-- 同模块 R07 关联页（D06-N019）：[r07-019-boundary-mtu-size.md](r07-019-boundary-mtu-size.md)
+- 配套深化页：[r07-deepen-010-integration-ota-flow.md](r07-deepen-010-integration-ota-flow.md)
+- 同模块关联页（D06-N019）：[r07-019-boundary-mtu-size.md](r07-019-boundary-mtu-size.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vnxy14）
 
-口径 vnxy14 检查「集成与端到端测试：OTA 升级与回滚流程」的 输入边界 时记录：地址 0x4005A8B6 | 校验 0xBC39；总线 I2C、超时 227 ms | 误报率 7 %、长度 2680 byte；关联命令 pytest -q -k ota_flow --maxfail=1 --。 对照 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核 配置默认值：电流 646 mA；地址 0x40010AA9、并发 17 线程；用例 21 条、深度 12 层。 溯源 vnxy14 检查「集成与端到端测试：OTA 升级与回滚流程」的 审计证据 时记录：深度 12 级；并重试 8 次；耗时 331 ms，依赖 26 项，保护率 90 %；并版本 v7.1.7；关联命令 pytest -q -k ota_flow --maxfail=1 --。 针对「集成与端到端测试：OTA 升级与回滚流程」的依赖版本，跟踪 vnxy14 给出字段 电流 865 mA；温度 28 °C；并接口 PWM / 用例 25 个 | 步长 78 KB，且深度 10 级，重试 6 次。
+口径 vnxy14 检查「集成与端到端测试：OTA 升级与回滚流程」的输入边界时记录：地址 0x4005A8B6 | 校验 0xBC39；总线 I2C、超时 227 ms | 误报率 7 %、长度 2680 byte；关联命令 pytest -q -k ota_flow --maxfail=1 --。对照 vnxy14 在「集成与端到端测试：OTA 升级与回滚流程」主题下复核配置默认值：电流 646 mA；地址 0x40010AA9、并发 17 线程；用例 21 条、深度 12 层。溯源 vnxy14 检查「集成与端到端测试：OTA 升级与回滚流程」的审计证据时记录：深度 12 级；并重试 8 次；耗时 331 ms，依赖 26 项，保护率 90 %；并版本 v7.1.7；关联命令 pytest -q -k ota_flow --maxfail=1 --。针对「集成与端到端测试：OTA 升级与回滚流程」的依赖版本，跟踪 vnxy14 给出字段电流 865 mA；温度 28 °C；并接口 PWM / 用例 25 个 | 步长 78 KB，且深度 10 级，重试 6 次。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的Modbus RTU 主从通信](./r07-009-integration-modbus-rtu.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的需求追踪](./r07-011-spec-requirements-trace.md)

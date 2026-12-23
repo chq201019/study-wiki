@@ -1,12 +1,10 @@
 ---
 title: "深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测"
-description: "弱网与并发压测：围绕「串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步」补充 串口 AT 模组与 UART 日志排错 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r05", "嵌入式与硬件开发场景", "深化", "r05-独立深化", "at-uart", "topic/uart"]
+description: "弱网与并发压测：围绕「串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步」补充串口 AT 模组与 UART 日志排错场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d15-embedded-hardware/r05-007-fw-tls-cert.md"
 manual_ref: "AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP=\"ssid\",\"pwd\"；AT+CIFSR 查 IP；AT+CIPSTART=\"TCP\",\"host\",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,\"cid\",\"user\",\"pass\",0,0,\"\"；AT+MQTTCONN=0,\"broker\",1883,0；AT+MQTTPUB=0,\"topic\",\"data\",1,0；AT+GMR 版本；AT+RST/AT+RESTORE"
 sources:
@@ -17,16 +15,16 @@ sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测
+# 串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测
 
-「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-deepen-007）。 本页按 弱网与并发压测 组织：验收命令为 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…`，通过标准为「生产校验证书与主机名」，核验日期 2026-12-16；算例口径 种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）。
+「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-deepen-007）。本页按弱网与并发压测组织：验收命令为 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…`，通过标准为「生产校验证书与主机名」，核验日期 2026-12-16；算例口径种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）。
 
 ## 事实与参数锚点：深化：串口 AT 模组与 UART…（D15-deepen-007）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 串口 AT 模组与 UART 日志排错 · 记录 D15-deepen-007 |
-| 主题焦点 | 弱网与并发压测：围绕「串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步」补充 串口 AT 模组与 UART 日志排错 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D15-deepen-007 |
+| 主题焦点 | 弱网与并发压测：围绕「串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步」补充串口 AT 模组与 UART 日志排错场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D15-deepen-007 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D15-deepen-007 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D15-deepen-007 |
 | 主验证命令 | `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` · 记录 D15-deepen-007 |
@@ -58,39 +56,39 @@ sources:
 - **事实 6：** ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D15-deepen-007）
 - **事实 7：** AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D15-deepen-007）
 - **事实 8：** TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D15-deepen-007）
-- **事实 9：** 为固件配置 CA 证书/SNI/时间同步，处理证书过期与内存占用：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D15-deepen-007）
+- **事实 9：** 为固件配置 CA 证书/SNI/时间同步，处理证书过期与内存占用：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D15-deepen-007）
 - **事实 10：** 种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）（D15-deepen-007）
 
 ## 工程场景与边界条件：深化：串口 AT 模组与 UART…（D15-deepen-007）
 
-把「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」当作一次可复跑的小工程（D15-deepen-007）：对象 串口 AT 模组与 UART 日志排错，关键约束 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，并用 弱网与并发压测 固定变量。（记录 S5854-7768/1） 把正常与异常现象都转为可判定条目，并保存到 串口 AT 模组与 UART 日志排错 的证据目录；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S5854-7768/2）
+把「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」当作一次可复跑的小工程（D15-deepen-007）：对象串口 AT 模组与 UART 日志排错，关键约束 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，并用弱网与并发压测固定变量。（记录 S5854-7768/1） 把正常与异常现象都转为可判定条目，并保存到串口 AT 模组与 UART 日志排错的证据目录；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S5854-7768/2）
 
-工作底稿里应保留这一条：SNTP 成功后再 HTTPS（D15-deepen-007 / S5854-7768）。 现场核对项（D15-deepen-007）：读取证书有效期与 SAN，烧录 CA，同时保留 S5854-7768 的原始输出。 现场核对项（D15-deepen-007）：TLS 握手测试并记录内存水位，同时保留 S5854-7768 的原始输出。
+工作底稿里应保留这一条：SNTP 成功后再 HTTPS（D15-deepen-007 / S5854-7768）。现场核对项（D15-deepen-007）：读取证书有效期与 SAN，烧录 CA，同时保留 S5854-7768 的原始输出。现场核对项（D15-deepen-007）：TLS 握手测试并记录内存水位，同时保留 S5854-7768 的原始输出。
 
-另一条可核验信息：确定验证模式（服务器证书校验必需）、CA 来源（cert bundle/内嵌 PEM）与 SNI。（D15-deepen-007）；它决定 串口 AT 模组与 UART 日志排错 的排错顺序与回退点（D15-deepen-007 / S5854-7768）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」）。 从风险控制角度，核对 mbedTLS 配置（MBEDTLS_SSL_IN_CONTENT_LEN 等）对内部 RAM 的占用。（D15-deepen-007）；在 D15-deepen-007 中把它写成失败注入或回归用例（S5854-7768）。 本页 D15-deepen-007 的种子算例（S5854-7768）：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（USD 0.000429）。
+另一条可核验信息：确定验证模式（服务器证书校验必需）、CA 来源（cert bundle/内嵌 PEM）与 SNI。（D15-deepen-007）；它决定串口 AT 模组与 UART 日志排错的排错顺序与回退点（D15-deepen-007 / S5854-7768）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」）。从风险控制角度，核对 mbedTLS 配置（MBEDTLS_SSL_IN_CONTENT_LEN 等）对内部 RAM 的占用。（D15-deepen-007）；在 D15-deepen-007 中把它写成失败注入或回归用例（S5854-7768）。本页 D15-deepen-007 的种子算例（S5854-7768）：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（USD 0.000429）。
 
-每条结论都对应 ESP-AT 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-deepen-007）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」）。（记录 S5854-7768/3） 本页算例/预算口径：种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S5854-7768/4）
+每条结论都对应 ESP-AT 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-deepen-007）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」）。（记录 S5854-7768/3） 本页算例/预算口径：种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S5854-7768/4）
 
-对 D15-deepen-007 而言，ESP-AT 默认 UART0 端口速率为 115200 8N1；AT 命令以 \r\n 结束，成功返回 OK，失败返回 ERROR。（D15-deepen-007），这是后续判定与回归的依据（S5854-7768）。 在执行记录中补充：AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D15-deepen-007），并由 D15-deepen-007 的验收清单核对（S5854-7768）。 把以下内容写入 D15-deepen-007 的复现记录：为固件配置 CA 证书/SNI/时间同步，处理证书过期与内存占用：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D15-deepen-007）（S5854-7768）。 编号 S5854-7768（D15-deepen-007）的算例条件：CRC16=0xBD7E，帧长 102 B，信号 -64 dBm，重试退避 16 s，预算 574+214 token（USD 0.000429）。
+对 D15-deepen-007 而言，ESP-AT 默认 UART0 端口速率为 115200 8N1；AT 命令以 \r\n 结束，成功返回 OK，失败返回 ERROR。（D15-deepen-007），这是后续判定与回归的依据（S5854-7768）。在执行记录中补充：AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D15-deepen-007），并由 D15-deepen-007 的验收清单核对（S5854-7768）。把以下内容写入 D15-deepen-007 的复现记录：为固件配置 CA 证书/SNI/时间同步，处理证书过期与内存占用：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D15-deepen-007）（S5854-7768）。编号 S5854-7768（D15-deepen-007）的算例条件：CRC16=0xBD7E，帧长 102 B，信号 -64 dBm，重试退避 16 s，预算 574+214 token（USD 0.000429）。
 
-页面 D15-deepen-007 面向需要交付结果的读者：核心是 串口 AT 模组与 UART 日志排错 的 弱网与并发压测，参数按 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 核对，种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）。（记录 S5854-7768/5） 示例值核对行（D15-deepen-007 / S5854-7768）：102 B、CRC16=0xBD7E、-64 dBm、退避 16 s、token 574/214、费用 USD 0.000429。 本页 D15-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5854-7768/6）
+页面 D15-deepen-007 面向需要交付结果的读者：核心是串口 AT 模组与 UART 日志排错的弱网与并发压测，参数按 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 核对，种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）。（记录 S5854-7768/5） 示例值核对行（D15-deepen-007 / S5854-7768）：102 B、CRC16=0xBD7E、-64 dBm、退避 16 s、token 574/214、费用 USD 0.000429。本页 D15-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5854-7768/6）
 
-复核 D15-deepen-007 时逐字确认：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节（S5854-7768）。 从 串口 AT 模组与 UART 日志排错 的观测点出发，UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；D15-deepen-007 的复跑结果记入 S5854-7768。 复核清单第 D15-deepen-007 项：典型故障现象：AT 无响应/乱码（编号 S5854-7768）。
+复核 D15-deepen-007 时逐字确认：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节（S5854-7768）。从串口 AT 模组与 UART 日志排错的观测点出发，UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；D15-deepen-007 的复跑结果记入 S5854-7768。复核清单第 D15-deepen-007 项：典型故障现象：AT 无响应/乱码（编号 S5854-7768）。
 
 ## 关键结论与口径（8 条）（D15-deepen-007）
 
-1. **范围与完成定义。** 「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」的第一约束是边界：对象 串口 AT 模组与 UART 日志排错，方法 弱网与并发压测，禁止把示例值当实测，任何范围外优化另立任务。 记录 D15-deepen-007：对象 串口 AT 模组与 UART 日志排错，方法 弱网与并发压测，验收命令 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…`。
-2. **输入证据与上下文。** 把 ESP-AT 文档 的适用版本、章节与本地 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 fw-tls-cert-weaknet-stress，来源锚点 ESP-AT 文档，算例/预算 种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429） 仅用于说明计算口径。 核验口径 D15-deepen-007：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D15-deepen-007：先执行 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 生产校验证书与主机名 与异常路径；保留 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D15-deepen-007）：生产校验证书与主机名；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：关闭校验绕过证书错误；次级风险：设备时间 1970 导致 NotBefore 失败。两者都应写成反例/失败注入并加入回归集。 反例记录（D15-deepen-007）：关闭校验绕过证书错误；次级风险 设备时间 1970 导致 NotBefore 失败。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429） 记录。 边界记录（D15-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D15-deepen-007）：下次重跑 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」的第一约束是边界：对象串口 AT 模组与 UART 日志排错，方法弱网与并发压测，禁止把示例值当实测，任何范围外优化另立任务。记录 D15-deepen-007：对象串口 AT 模组与 UART 日志排错，方法弱网与并发压测，验收命令 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…`。
+2. **输入证据与上下文。** 把 ESP-AT 文档的适用版本、章节与本地 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 fw-tls-cert-weaknet-stress，来源锚点 ESP-AT 文档，算例/预算种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429） 仅用于说明计算口径。核验口径 D15-deepen-007：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D15-deepen-007：先执行 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖生产校验证书与主机名与异常路径；保留 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D15-deepen-007）：生产校验证书与主机名；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：关闭校验绕过证书错误；次级风险：设备时间 1970 导致 NotBefore 失败。两者都应写成反例/失败注入并加入回归集。反例记录（D15-deepen-007）：关闭校验绕过证书错误；次级风险设备时间 1970 导致 NotBefore 失败。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429） 记录。边界记录（D15-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D15-deepen-007）：下次重跑 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D15-deepen-007）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 弱网与并发压测 的路径改写后执行，输出与版本需保存到证据目录（记录 D15-deepen-007）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」）。
+以下命令按串口 AT 模组与 UART 日志排错与弱网与并发压测的路径改写后执行，输出与版本需保存到证据目录（记录 D15-deepen-007）（补充：见「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式 TLS 证书与时间同步——弱网与并发压测」）。
 
 ```bash
 openssl x509 -in ca.pem -noout -dates -subject -ext subjectAltName
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D15-deepen-007）
 
-- **误区 1：** 把「关闭校验绕过证书错误」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-007）。 纠正：设备时间 1970 导致 NotBefore 失败（记录 D15-deepen-007）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D15-deepen-007）。 纠正：证书过大挤爆 flash/RAM（记录 D15-deepen-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 设备时间 1970 导致 NotBefore 失败，必须保留失败输出与 diff（D15-deepen-007）。 纠正：把私钥烧录到设备明文区（记录 D15-deepen-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429） 仅作口径说明，上板需仪器与环境记录（D15-deepen-007）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D15-deepen-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-deepen-007）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D15-deepen-007）。
+- **误区 1：** 把「关闭校验绕过证书错误」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-007）。纠正：设备时间 1970 导致 NotBefore 失败（记录 D15-deepen-007）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D15-deepen-007）。纠正：证书过大挤爆 flash/RAM（记录 D15-deepen-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖设备时间 1970 导致 NotBefore 失败，必须保留失败输出与 diff（D15-deepen-007）。纠正：把私钥烧录到设备明文区（记录 D15-deepen-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5854 示例：帧长 102 B、CRC16=0xBD7E、RSSI -64 dBm、退避 16 s、输入约 574 token/输出约 214 token（示例单价折算 USD 0.000429） 仅作口径说明，上板需仪器与环境记录（D15-deepen-007）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D15-deepen-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-deepen-007）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D15-deepen-007）。
 
 ## 签字前检查（D15-deepen-007）
 
@@ -160,13 +158,13 @@ git diff --stat && git diff --check
 - [ ] 上电 2 s 内 AT 返回 OK（D15-deepen-007）
 - [ ] AT+GMR 返回版本信息（D15-deepen-007）
 - [ ] 已保存 `openssl x509 -in ca.pem -noout -dates -subject -ext subjectAlt…` 的原始输出、退出码与版本/日期（2026-12-16…（D15-deepen-007）
-- [ ] 已核对 ESP-AT 文档 的适用版本/章节并标注来源（D15-deepen-007）
+- [ ] 已核对 ESP-AT 文档的适用版本/章节并标注来源（D15-deepen-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D15-deepen-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D15-deepen-007）
 
 ## 参考与互链（D15-deepen-007）
 
-- R05 基础页：[r05-007-fw-tls-cert.md](r05-007-fw-tls-cert.md)
+- 基础页：[r05-007-fw-tls-cert.md](r05-007-fw-tls-cert.md)
 - 同模块关联：[r05-deepen-005-fw-http-client-cross-tool.md](r05-deepen-005-fw-http-client-cross-tool.md)
 - 跨模块阅读 D18：[r05-001-checklist-wifi-provision.md](../d18-checklists-templates/r05-001-checklist-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,10 +173,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D15-deepen-007）
 
-以下来源用于「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式…」R05 口径核对（记录 D15-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：串口 AT 模组与 UART 日志排错场景下的嵌入式…」 口径核对（记录 D15-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-007）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-007）
 - ESP-IDF GPIO 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-007）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-007）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-deepen-007）
+
+---
+
+**上一篇**：[固件 OTA 升级实现：抓包分析实战——失败案例复盘](./r05-deepen-006-fw-ota-update-failure-postmortem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式以太网 PHY 驱动与链路——面向Wi-Fi 配网的操作与验收——自动化脚本与批处理](./r05-deepen-008-fw-eth-link-automation.md)

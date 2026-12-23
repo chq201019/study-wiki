@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：摄像头 ROI 裁剪——评审关口与验收证据"
-description: "深化·评审关口：摄像头 ROI 裁剪 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "unit", "camera-roi-clamp", "deepen"]
+title: "深化·AI 辅助测试：摄像头 ROI 裁剪——评审关口与验收证据"
+description: "深化·评审关口：摄像头 ROI 裁剪的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "camera-roi-clamp"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-003-unit-camera-roi-clamp.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest --collect-only -q -k camera_roi_clamp"
@@ -19,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：摄像头 ROI 裁剪——评审关口与验收证据
+# 深化·AI 辅助测试：摄像头 ROI 裁剪——评审关口与验收证据
 
-针对回滚步骤场景，复算 atve83 复算 频率 145 kHz、依赖 31 个；频率分频 28；另耗时 392 ms。 复算 atve83 对 张量量化 设置阈值并记录 误差 55 %，且超时 1412 ms，误报率 14 %；并电压 30.6 V，且频率 149 kHz；并漏报率 6 %、偏移 0x0B38。 复跑 atve83 围绕 错误路径 与 失败复现 核对：队列 15 条，同时帧率 87 fps；偏移 0x0AE7，同时缓冲 214 byte | 误差 150 %。
+针对回滚步骤场景，复算 atve83 复算频率 145 kHz、依赖 31 个；频率分频 28；另耗时 392 ms。复算 atve83 对张量量化设置阈值并记录误差 55 %，且超时 1412 ms，误报率 14 %；并电压 30.6 V，且频率 149 kHz；并漏报率 6 %、偏移 0x0B38。复跑 atve83 围绕错误路径与失败复现核对：队列 15 条，同时帧率 87 fps；偏移 0x0AE7，同时缓冲 214 byte | 误差 150 %。
 
 ## 适用范围与核验口径（atve83）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 atve83 围绕 采样率 与 属性不变量 核对：耗时 249 ms；采样率 32 Hz，总线 I2C，端口 /dev/ttyUSB1，同时队列 42 项。 演练 atve83 对「深化·评审关口：摄像头 ROI 裁剪 的测试审查与失败修」做 版本核验 抽检：地址 0x4003C970；缓冲 464 KB、掩码 0x4A7B；偏移 0x083C，同时电压 22.0 V。 校准 atve83 围绕 输入边界 与 夹具清理 核对：深度 2 层，同时依赖 26 个；阈值 53 %，同时误报率 20 % / 掩码 0xD8DD。
+对照 atve83 围绕采样率与属性不变量核对：耗时 249 ms；采样率 32 Hz，总线 I2C，端口 /dev/ttyUSB1，同时队列 42 项。演练 atve83 对「深化·评审关口：摄像头 ROI 裁剪的测试审查与失败修」做版本核验抽检：地址 0x4003C970；缓冲 464 KB、掩码 0x4A7B；偏移 0x083C，同时电压 22.0 V。校准 atve83 围绕输入边界与夹具清理核对：深度 2 层，同时依赖 26 个；阈值 53 %，同时误报率 20 % / 掩码 0xD8DD。
 
 ## 核心要点（8 条）（atve83）
 
 1. 【摄像头 ROI 裁剪】框架与命令：pytest 8.x / GoogleTest 1.14 / Unity；主验证命令 `pytest --collect-only -q -k camera_roi_clamp`，核验日期 2026-12-17（DMA / 48 ms / 0x01BA / E0138 / 核验日期：2026-12-17）（D06-D003）
 2. 测试目标：摄像头 ROI 裁剪；断言口径为「unit；针对「摄像头 ROI 裁剪」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2C / 55 ms / 0x0751 / E0143 / 核验日期：2026-12-17）（D06-D003）
-3. 失败案例：评审关口：摄像头 ROI 裁剪 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 62 ms / 0x0E75 / E0148 / 核验日期：2026-12-17）（D06-D003）
+3. 失败案例：评审关口：摄像头 ROI 裁剪审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 62 ms / 0x0E75 / E0148 / 核验日期：2026-12-17）（D06-D003）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 10 个用例（GPIO / 69 ms / 0x0B3B / E0153 / 核验日期：2026-12-17）（D06-D003）
 5. 确定性：固定随机种子 1034、清理临时目录、禁用外网，重复运行 20 次结果一致（SDIO / 76 ms / 0x0ECF / E0158 / 核验日期：2026-12-17）（D06-D003）
 6. 覆盖率与有效性：变更行覆盖率不低于 73%，变异杀死率不低于 69%（USB / 83 ms / 0x03C3 / E0163 / 核验日期：2026-12-17）（D06-D003）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D003） |
 | `pytest -q -k camera_roi_clamp --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D003） |
 
-复跑 atve83 记录 回滚步骤 结果：误差 152 % | 深度 8 级，帧率 19 fps，重试 2 次、校验 0x1C2D / 频率分频 203；耗时 5 ms。 留档 atve83 对 日志字段 设置阈值并记录 掩码 0x6E87；频率分频 204，电流 231 mA，覆盖率 95 %；帧率 65 fps；误差 7 ppm，电压 26.1 V。 围绕 权限范围 与 flaky 隔离，比对 atve83 留档 偏移 0x0B9F，且耗时 66 ms，并发 2 通道；另线程 MJPEG。
+复跑 atve83 记录回滚步骤结果：误差 152 % | 深度 8 级，帧率 19 fps，重试 2 次、校验 0x1C2D / 频率分频 203；耗时 5 ms。留档 atve83 对日志字段设置阈值并记录掩码 0x6E87；频率分频 204，电流 231 mA，覆盖率 95 %；帧率 65 fps；误差 7 ppm，电压 26.1 V。围绕权限范围与 flaky 隔离，比对 atve83 留档偏移 0x0B9F，且耗时 66 ms，并发 2 通道；另线程 MJPEG。
 
 ```python
 # 摄像头 ROI 裁剪 单元测试（D06-D003）
@@ -77,7 +75,7 @@ def test_camera_roi_clamp_34_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-D003）
+#  单元测试命令与报告（D06-D003）
 set -euo pipefail
 pytest -q -k camera_roi_clamp --maxfail=1 --junitxml=reports/unit-camera-roi-clamp-review.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -98,9 +96,9 @@ test -f reports/unit-camera-roi-clamp-review.xml && echo "PASS D06-D003"
 
 ## 可核验事实清单（10 条）（atve83）
 
-- **事实 1：** 记录 D06-D003：摄像头 ROI 裁剪 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --collect-only -q -k camera_roi_clamp`（0x0537 / 0x400309E4 / 200 ms / 2.0 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 203 MHz / 48 mA / 215 mW / 43 ppm / 15 °C / 11 bit / 203 byte / 134 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
+- **事实 1：** 记录 D06-D003：摄像头 ROI 裁剪使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --collect-only -q -k camera_roi_clamp`（0x0537 / 0x400309E4 / 200 ms / 2.0 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 203 MHz / 48 mA / 215 mW / 43 ppm / 15 °C / 11 bit / 203 byte / 134 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
 - **事实 2：** 测试断言：unit；针对「摄像头 ROI 裁剪」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0462 / 0x4000DD88 / 213 ms / 2.1 V / UART / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 204 MHz / 51 mA / 222 mW / 44 ppm / 20 °C / 12 bit / 204 byte / 135 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
-- **事实 3：** 失败模式：评审关口：摄像头 ROI 裁剪 审查发现断言过弱、边界遗漏或夹具残留（0x043C / 0x40002E48 / 226 ms / 2.2 V / ADC / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 205 MHz / 54 mA / 229 mW / 45 ppm / 25 °C / 13 bit / 205 byte / 136 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
+- **事实 3：** 失败模式：评审关口：摄像头 ROI 裁剪审查发现断言过弱、边界遗漏或夹具残留（0x043C / 0x40002E48 / 226 ms / 2.2 V / ADC / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 205 MHz / 54 mA / 229 mW / 45 ppm / 25 °C / 13 bit / 205 byte / 136 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0386 / 0x4003EAE0 / 239 ms / 2.3 V / I2S / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 206 MHz / 57 mA / 236 mW / 46 ppm / 30 °C / 14 bit / 206 byte / 137 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
 - **事实 5：** 随机种子固定为 1034，重复运行 20 次目标 0 次抖动（0x0A16 / 0x40038440 / 12 ms / 2.4 V / GPIO / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 207 MHz / 60 mA / 243 mW / 47 ppm / 35 °C / 15 bit / 207 byte / 138 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
 - **事实 6：** 变更行覆盖率目标 0.73，变异杀死率目标 0.69（0x07B1 / 0x4002D0B4 / 25 ms / 2.5 V / UART / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 8 MHz / 63 mA / 250 mW / 48 ppm / 40 °C / 16 bit / 208 byte / 139 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D003）
@@ -146,32 +144,32 @@ test -f reports/unit-camera-roi-clamp-review.xml && echo "PASS D06-D003"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020AA / 32 MHz / 180 ms / 3.3 V / 89% / 234 KB / 48 kHz / 16 bit / R08-D06 / E0584 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020AA / 32 MHz / 180 ms / 3.3 V / 89% / 234 KB / 48 kHz / 16 bit / E0584 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（atve83）
 
-复算 atve83 把 夹具清理 映射为 证据归档，并核对 种子 1907；另依赖 16 个；另重试 7 次；另并发 6 任务 / 版本 v7.2.5。 比对 atve83 把「深化·评审关口：摄像头 ROI 裁剪 的测试审查」的输入边界拆为可复算项，其中 样本 438 组，同时深度 9 层 / 总线 GPIO；功率 436 mW；种子 23778，覆盖率 65 %。 演练 atve83 复跑 夹具清理 检查，输出 芯片 ATmega328P 16 MHz，且误差 114 ppm；并发 29 通道，且行号 259 L。
+复算 atve83 把夹具清理映射为证据归档，并核对种子 1907；另依赖 16 个；另重试 7 次；另并发 6 任务 / 版本 v7.2.5。比对 atve83 把「深化·评审关口：摄像头 ROI 裁剪的测试审查」的输入边界拆为可复算项，其中样本 438 组，同时深度 9 层 / 总线 GPIO；功率 436 mW；种子 23778，覆盖率 65 %。演练 atve83 复跑夹具清理检查，输出芯片 ATmega328P 16 MHz，且误差 114 ppm；并发 29 通道，且行号 259 L。
 
-提醒 atve83：本页「深化·评审关口：摄像头 ROI 裁剪 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D003 记录不符，以官方最新页面为准并登记差异。 复核 D06-D003 的条目时，atve83 与 变更行覆盖率 交叉验证 种子 52575，且帧率 108 fps，同时端口 :8080 | 版本 v4.0.6 / 步长 3837 byte | 用例 42 条。 留档 atve83 把「深化·评审关口：摄像头 ROI 裁剪 的测试审查」的依赖版本拆为可复算项，其中 覆盖率 78 %；并版本 v1.8.0；误差 181 %，阈值 57 %。
+提醒 atve83：本页「深化·评审关口：摄像头 ROI 裁剪的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D003 记录不符，以官方最新页面为准并登记差异。复核 D06-D003 的条目时，atve83 与变更行覆盖率交叉验证种子 52575，且帧率 108 fps，同时端口 :8080 | 版本 v4.0.6 / 步长 3837 byte | 用例 42 条。留档 atve83 把「深化·评审关口：摄像头 ROI 裁剪的测试审查」的依赖版本拆为可复算项，其中覆盖率 78 %；并版本 v1.8.0；误差 181 %，阈值 57 %。
 
-口径 atve83 在输出格式审查中记录 地址 0x4002A2A4；线程 int8，缓冲 495 byte，功率 1506 mW，芯片 STM32G4 170 MHz，且队列 29 项；并重试 4 次。 针对错误路径场景，拆解 atve83 复算 帧率 92 fps；误差 178 ppm；电压 24.6 V，且版本 v1.9.5。
+口径 atve83 在输出格式审查中记录地址 0x4002A2A4；线程 int8，缓冲 495 byte，功率 1506 mW，芯片 STM32G4 170 MHz，且队列 29 项；并重试 4 次。针对错误路径场景，拆解 atve83 复算帧率 92 fps；误差 178 ppm；电压 24.6 V，且版本 v1.9.5。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「摄像头 ROI 裁剪」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest --collect-only -q -k camera_roi_clamp`，样本 34 条（D06-D003 / 样本 58 / 阈值 74% / 核验日期：2026-12-17）。
-- 失败案例为「评审关口：摄像头 ROI 裁剪 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/unit-camera-roi-clamp-review.xml` 重跑并检查 JUnit 报告（D06-D003 / 样本 75 / 阈值 81% / 核验日期：2026-12-17）。
+- 失败案例为「评审关口：摄像头 ROI 裁剪审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/unit-camera-roi-clamp-review.xml` 重跑并检查 JUnit 报告（D06-D003 / 样本 75 / 阈值 81% / 核验日期：2026-12-17）。
 - 关键阈值：样本 34 条、变更行覆盖 0.73、变异杀死 0.69、种子 1034（D06-D003 / 样本 92 / 阈值 88% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D003 / 样本 109 / 阈值 95% / 核验日期：2026-12-17）。
 
 ## 关联阅读（atve83）
 
-- R08 基础页：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
-- 同模块 R08 关联页（D06-N019）：[r08-019-boundary-batch-size-limit.md](r08-019-boundary-batch-size-limit.md)
+- 基础页：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
+- 同模块关联页（D06-N019）：[r08-019-boundary-batch-size-limit.md](r08-019-boundary-batch-size-limit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（atve83）
@@ -181,3 +179,7 @@ test -f reports/unit-camera-roi-clamp-review.xml && echo "PASS D06-D003"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：I2S 音量 Q15 换算——跨平台核验与验收证据](./r08-deepen-002-unit-i2s-volume-q15.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：张量 int8 量化——回滚演练与验收证据](./r08-deepen-004-unit-tensor-quantize.md)

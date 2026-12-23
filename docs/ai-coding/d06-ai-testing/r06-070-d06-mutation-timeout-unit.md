@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：超时单位变异 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：超时单位变异：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "timeout"]
+title: "变异测试与测试有效性：超时单位变异的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：超时单位变异：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "timeout"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：超时单位变异 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：超时单位变异的运算符/边界/返回值变异体与杀死率
 
-基线 fpkw91：时钟 153 MHz；步长 60 B；接口 I2C；校验 0x78F3；超时 247 ms。 基线 fpkw91：温度 81 °C；总线 I2C；超时 569 ms；电压 3.5 V；步长 17 KB；主题 变异测试与测试有效性：超时单位变异。 归档 fpkw91：功率 734 mW；时钟 210 MHz；步长 25 KB；样本 95 条；接口 PWM。
+基线 fpkw91：时钟 153 MHz；步长 60 B；接口 I2C；校验 0x78F3；超时 247 ms。基线 fpkw91：温度 81 °C；总线 I2C；超时 569 ms；电压 3.5 V；步长 17 KB；主题变异测试与测试有效性：超时单位变异。归档 fpkw91：功率 734 mW；时钟 210 MHz；步长 25 KB；样本 95 条；接口 PWM。
 
 ## 适用范围与核验口径（cqlztu）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 fpkw91：校验 0x9F24；步长 16 B；样本 108 组；温度 61 °C。 归档 fpkw91：掩码 0x6202；超时 105 ms；温度 63 °C；功率 584 mW；阈值 71 %。 记录 fpkw91：步长 3 KB，偏移 0xD635，电流 335 mA，总线 SPI，功率 117 mW。
+示例 fpkw91：校验 0x9F24；步长 16 B；样本 108 组；温度 61 °C。归档 fpkw91：掩码 0x6202；超时 105 ms；温度 63 °C；功率 584 mW；阈值 71 %。记录 fpkw91：步长 3 KB，偏移 0xD635，电流 335 mA，总线 SPI，功率 117 mW。
 
 ## 核心要点（8 条）（cqlztu）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k timeout_unit` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-070） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-070） |
 
-配置 fpkw91：温度 36 °C，超时 449 ms，时钟 125 MHz，样本 80 组，功率 752 mW。 跟踪 fpkw91：样本 41 组、温度 38 °C、频率 493 kHz、步长 38 B。 基线 fpkw91：掩码 0x6202，校验 0xCCDF，重试 5 次，时钟 86 MHz，偏移 0xFA4C。
+配置 fpkw91：温度 36 °C，超时 449 ms，时钟 125 MHz，样本 80 组，功率 752 mW。跟踪 fpkw91：样本 41 组、温度 38 °C、频率 493 kHz、步长 38 B。基线 fpkw91：掩码 0x6202，校验 0xCCDF，重试 5 次，时钟 86 MHz，偏移 0xFA4C。
 
 ```python
 # 超时单位变异 变异测试用例（D06-new-070）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=72% record=D06-new-070"
 
 ## 可核验事实清单（10 条）（cqlztu）
 
-- **事实 1：** 记录 D06-new-070：超时单位变异 使用 mutmut / Stryker / cargo-mutants，主命令 `npx stryker run`（0x0283 / 28 ms / 1.9 V / DMA / E0191 / 核验日期：2026-12-17）（D06-new-070）
+- **事实 1：** 记录 D06-new-070：超时单位变异使用 mutmut / Stryker / cargo-mutants，主命令 `npx stryker run`（0x0283 / 28 ms / 1.9 V / DMA / E0191 / 核验日期：2026-12-17）（D06-new-070）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「超时单位变异」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0DB0 / 41 ms / 2.0 V / SPI / E0194 / 核验日期：2026-12-17）（D06-new-070）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x0CC6 / 54 ms / 2.1 V / I2C / E0197 / 核验日期：2026-12-17）（D06-new-070）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0929 / 67 ms / 2.2 V / GPIO / E0200 / 核验日期：2026-12-17）（D06-new-070）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=72% record=D06-new-070"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008094 / 80 MHz / 158 ms / 3.1 V / 61% / 212 KB / R06-D06 / E0696 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008094 / 80 MHz / 158 ms / 3.1 V / 61% / 212 KB / E0696 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cqlztu）
 
-跟踪 fpkw91：重试 7 轮；偏移 0xD635；步长 52 KB；电流 525 mA；电压 2.7 V。 样例 fpkw91：掩码 0x6202，超时 589 ms，校验 0x6EEF，电压 3.0 V，阈值 69 %。 对照 fpkw91：偏移 0xCDAA、功率 415 mW、阈值 93 %、步长 15 B、接口 UART；命令 npx stryker run。
+跟踪 fpkw91：重试 7 轮；偏移 0xD635；步长 52 KB；电流 525 mA；电压 2.7 V。样例 fpkw91：掩码 0x6202，超时 589 ms，校验 0x6EEF，电压 3.0 V，阈值 69 %。对照 fpkw91：偏移 0xCDAA、功率 415 mW、阈值 93 %、步长 15 B、接口 UART；命令 npx stryker run。
 
-验收 fpkw91：步长 37 KB，校验 0xCCDF，超时 248 ms，时钟 124 MHz。 基线 fpkw91：超时 451 ms，时钟 129 MHz，电压 2.2 V，掩码 0x0AD1，校验 0x684E。 配置 fpkw91：样本 58 组；超时 380 ms；总线 GPIO；温度 66 °C；校验 0x684E；偏移 0x118C。
+验收 fpkw91：步长 37 KB，校验 0xCCDF，超时 248 ms，时钟 124 MHz。基线 fpkw91：超时 451 ms，时钟 129 MHz，电压 2.2 V，掩码 0x0AD1，校验 0x684E。配置 fpkw91：样本 58 组；超时 380 ms；总线 GPIO；温度 66 °C；校验 0x684E；偏移 0x118C。
 
-基线 fpkw91：时钟 14 MHz，超时 592 ms，总线 CAN，样本 71 组，掩码 0x4B1D。 示例 fpkw91：重试 7 轮，掩码 0x0D2C，样本 94 组，时钟 221 MHz，温度 29 °C，偏移 0x118C。 对照 fpkw91：总线 I2C，校验 0xCCDF，样本 114 组，温度 65 °C。 口径 fpkw91：频率 586 kHz，功率 196 mW，重试 3 次，校验 0x78F3，阈值 66 %，电流 592 mA。 跟踪 fpkw91：校验 0x9F24、时钟 96 MHz、温度 79 °C、频率 564 kHz、步长 22 KB。
+基线 fpkw91：时钟 14 MHz，超时 592 ms，总线 CAN，样本 71 组，掩码 0x4B1D。示例 fpkw91：重试 7 轮，掩码 0x0D2C，样本 94 组，时钟 221 MHz，温度 29 °C，偏移 0x118C。对照 fpkw91：总线 I2C，校验 0xCCDF，样本 114 组，温度 65 °C。口径 fpkw91：频率 586 kHz，功率 196 mW，重试 3 次，校验 0x78F3，阈值 66 %，电流 592 mA。跟踪 fpkw91：校验 0x9F24、时钟 96 MHz、温度 79 °C、频率 564 kHz、步长 22 KB。
 
 ## 关联阅读（cqlztu）
 
-- R06 配套深化页：[r06-deepen-070-d06-mutation-timeout-unit.md](r06-deepen-070-d06-mutation-timeout-unit.md)
-- 同模块 R06 关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
+- 配套深化页：[r06-deepen-070-d06-mutation-timeout-unit.md](r06-deepen-070-d06-mutation-timeout-unit.md)
+- 同模块关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 zxl47：样本 36 条，阈值 89%，超时 80 ms，校验 0x0819，CAN 总线 111 MHz，主题 变异测试与测试有效性：超时单位变异，核验日期 2026-12-17。 记录 zxl47：样本 81 条，阈值 77%，超时 369 ms，校验 0x0397，CAN 总线 83 MHz，主题 变异测试与测试有效性：超时单位变异，核验日期 2026-12-17。
+记录 zxl47：样本 36 条，阈值 89%，超时 80 ms，校验 0x0819，CAN 总线 111 MHz，主题变异测试与测试有效性：超时单位变异，核验日期 2026-12-17。记录 zxl47：样本 81 条，阈值 77%，超时 369 ms，校验 0x0397，CAN 总线 83 MHz，主题变异测试与测试有效性：超时单位变异，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（cqlztu）
 
-口径 fpkw91：电压 2.5 V；温度 43 °C；阈值 71 %；重试 3 轮；电流 689 mA；总线 GPIO。 样例 fpkw91：功率 798 mW；电压 2.6 V；阈值 71 %；重试 7 次。 样例 fpkw91：时钟 205 MHz，掩码 0x0D2C，校验 0x6EEF，步长 60 KB，总线 GPIO，样本 108 份。 基线 fpkw91：时钟 49 MHz，总线 UART，超时 198 ms，重试 3 轮。 提醒 fpkw91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：超时单位变异」记录不符以官方最新页面为准。 核对 fpkw91：记录 D06-new-070 的主题为「变异测试与测试有效性：超时单位变异」，命令 npx stryker run 的退出码与原始输出需一并归档。
+口径 fpkw91：电压 2.5 V；温度 43 °C；阈值 71 %；重试 3 轮；电流 689 mA；总线 GPIO。样例 fpkw91：功率 798 mW；电压 2.6 V；阈值 71 %；重试 7 次。样例 fpkw91：时钟 205 MHz，掩码 0x0D2C，校验 0x6EEF，步长 60 KB，总线 GPIO，样本 108 份。基线 fpkw91：时钟 49 MHz，总线 UART，超时 198 ms，重试 3 轮。提醒 fpkw91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：超时单位变异」记录不符以官方最新页面为准。核对 fpkw91：记录 D06-new-070 的主题为「变异测试与测试有效性：超时单位变异」，命令 npx stryker run 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：赋值目标互换的运算符/边界/返回值变异体与杀死率](./r06-069-d06-mutation-assignment-swap.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：else 分支的分支、条件、状态迁移与异常路径覆盖](./r06-071-d06-coverage-branch-else.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（ESP32-C3 ↔ RP2350 · R03-003）"
-description: "ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志与寄存器 dump 命令；适用 ESP32-C3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（ESP32-C3 ↔ RP2350）"
+description: "ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志与寄存器 dump 命令；适用 ESP32-C3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-porting"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ RP2350 / ESP32-C3 ↔ RP2350 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（ESP32-C3 ↔ RP2350 · R03-003）
+# 跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2350 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（ESP32-C3 ↔ RP2350）
 
-> **适用型号/版本**：ESP32-C3 ↔ RP2350（代表：ESP32-C3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32-C3 ↔ RP2350（代表：ESP32-C3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,18 +54,18 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 错误日志与寄存器 dump 命令） | `ninja -C build` | ESP-IDF v5.5.x | R03-003 焦点: ESP32-C3：GPIO11–GPIO17（SPI Flash 占用）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 错误日志与寄存器 dump 命令） | `picotool info -a build/blink.uf2` | ESP-IDF v5.5.x | R03-003 焦点: RP2350：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 错误日志与寄存器 dump 命令） | `picotool load -x build/blink.uf2` | ESP-IDF v5.5.x | R03-003 焦点: RP2350：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 错误日志与寄存器 dump 命令） | `picotool reboot -u` | ESP-IDF v5.5.x | R03-003 焦点: RP2350：GPIO6–GPIO9（SPI0）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 错误日志与寄存器 dump 命令） | `openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg` | ESP-IDF v5.5.x | R03-003 焦点: RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 错误日志与寄存器 dump 命令） | `ninja -C build` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO11–GPIO17（SPI Flash 占用）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 错误日志与寄存器 dump 命令） | `picotool info -a build/blink.uf2` | ESP-IDF v5.5.x | 焦点: RP2350：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 错误日志与寄存器 dump 命令） | `picotool load -x build/blink.uf2` | ESP-IDF v5.5.x | 焦点: RP2350：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 错误日志与寄存器 dump 命令） | `picotool reboot -u` | ESP-IDF v5.5.x | 焦点: RP2350：GPIO6–GPIO9（SPI0）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 错误日志与寄存器 dump 命令） | `openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg` | ESP-IDF v5.5.x | 焦点: RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# R03-003 · ESP32-C3 · SPI 工具链 | 核验日期 2026-12-16
+#  · ESP32-C3 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 idf.py --version
 idf.py set-target esp32c3
@@ -75,13 +73,13 @@ idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
 esptool.py --chip esp32c3 read_mac
-echo 'verify R03-003 SPI done'
+echo 'verify  SPI done'
 ```
 
 ### RP2350 侧片段
 
 ```bash
-# R03-003 · RP2350 · SPI 工具链 | 核验日期 2026-12-16
+#  · RP2350 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
@@ -89,12 +87,12 @@ picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
-echo 'verify R03-003 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ RP2350（ESP32-C3 ↔ RP2350）的「SPI 错误日志与寄存器 dump 命令」时，把 idf.py set-target esp32c3 作为入口、idf.py -p /dev/ttyACM0 flash monitor 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C3 ↔ RP2350（ESP32-C3 ↔ RP2350）的「SPI 错误日志与寄存器 dump 命令」时，把 idf.py set-target esp32c3 作为入口、idf.py -p /dev/ttyACM0 flash monitor 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -108,54 +106,54 @@ echo 'verify R03-003 SPI done'
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；迁移前先查验本表「SPI 错误日志与寄存器 dump 命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ RP2350）：围绕「SPI 错误日志与寄存器 dump 命令」在 idf.py set-target esp32c3 上搭建最小复验，记录 `idf.py build` 的输出，并查验 `RP2350：SPI_SSPCPSR` 的读回值。
-- 任务 B：以 idf.py -p /dev/ttyACM0 flash monitor 作交叉比对，对照 `ESP32-C3：SPI_CMD_REG` 与 `RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用）` 比对波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 idf.py -p /dev/ttyACM0 flash monitor 作交叉比对，对照 `ESP32-C3：SPI_CMD_REG` 与 `RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2350：SPI 发送前未拉低 CS（需 GPIO 手动管理）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c3 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32-C3 ↔ RP2350 | ESP32-C3 ↔ RP2350
+#  复核命令单 | ESP32-C3 ↔ RP2350 | ESP32-C3 ↔ RP2350
 # 主题: SPI 错误日志与寄存器 dump 命令 | 总线: SPI | 焦点: idf.py set-target esp32c3
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2350：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）；RP2350：GPIO6–GPIO9（SPI0） | idf.py set-target esp32c3 / idf.py -p /dev/ttyACM0 flash monitor 复用与电平核对 | R03-003-P667 |
-| 寄存器与标志 | ESP32-C3：SPI_USER_REG / ESP32-C3：SPI_MOSI_DLEN_REG | 示例地址 0x21；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-003-R866 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T715 |
-| 错误注入与恢复 | ESP32-C3：SPI_TRANS_FAIL_NO_START（总线未正确初始化） | 轮询超时 30 ms；清标志后重试并记录波形 | R03-003-E803 |
-| 复核命令与证据 | `esptool.py --chip esp32c3 chip_id` | ESP32-C3 ↔ RP2350；保留日志/抓包/寄存器读回 | R03-003-C597 |
+| 本页引脚组合 | RP2350：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）；RP2350：GPIO6–GPIO9（SPI0） | idf.py set-target esp32c3 / idf.py -p /dev/ttyACM0 flash monitor 复用与电平核对 | |
+| 寄存器与标志 | ESP32-C3：SPI_USER_REG / ESP32-C3：SPI_MOSI_DLEN_REG | 示例地址 0x21；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C3：SPI_TRANS_FAIL_NO_START（总线未正确初始化） | 轮询超时 30 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32c3 chip_id` | ESP32-C3 ↔ RP2350；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：RP2350：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例） → ESP32-C3：SPI_USER_REG → ESP32-C3：SPI_TRANS_FAIL_NO_START（总线未正确初始化） → `esptool.py --chip esp32c3 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-cross-porting-spi-0401；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x1B 0xEF 0x2D 0x1C` | SPI 命令/回读字节比对 | R03-003-V974 |
-| V2 | `0x9F 0x93 0x84 0x03 0x9E` | SPI 命令/回读字节比对 | R03-003-V082 |
-| V3 | `0x9F 0x97 0xF3 0x83 0x73` | SPI 命令/回读字节比对 | R03-003-V007 |
-| V4 | `0x9F 0xC5 0x7A 0x8C 0xB4` | SPI 命令/回读字节比对 | R03-003-V148 |
-| V5 | `0x9F 0x6B 0x83 0x56 0xE9` | SPI 命令/回读字节比对 | R03-003-V048 |
-| V6 | `0x9F 0xDE 0x12 0xA0 0x91` | SPI 命令/回读字节比对 | R03-003-V434 |
-| V7 | `0x9F 0xBF 0x8D 0x8A 0x7B` | SPI 命令/回读字节比对 | R03-003-V068 |
-| V8 | `0x9F 0x8C 0xE1 0xEC 0xE9` | SPI 命令/回读字节比对 | R03-003-V401 |
+| V1 | `0x9F 0x1B 0xEF 0x2D 0x1C` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x93 0x84 0x03 0x9E` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x97 0xF3 0x83 0x73` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xC5 0x7A 0x8C 0xB4` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x6B 0x83 0x56 0xE9` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xDE 0x12 0xA0 0x91` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xBF 0x8D 0x8A 0x7B` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x8C 0xE1 0xEC 0xE9` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x21; SPEED=100000; BITRATE=500k; SAMPLE=82; TIMEOUT_MS=30
-echo 'R03-003 spi cross-porting 392103'
+echo ' spi cross-porting 392103'
 ```
 
 ## 来源与口径
@@ -174,5 +172,9 @@ echo 'R03-003 spi cross-porting 392103'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-cross-porting-toolchain-004.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-toolchain-004.md)
+- [上一轮同类速查表](./r02-cross-porting-toolchain-003.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32-C3 ↔ RP2040 工具链命令速查表：SPI 设备树/](./r03-cross-porting-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-C3 ↔ nRF52 工具链命令速查表：UART 串口工具](./r03-cross-porting-toolchain-004.md)

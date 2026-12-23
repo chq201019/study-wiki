@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：GPIO 驱动 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：GPIO 驱动：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "gpio"]
+title: "TDD 红绿重构工作流：GPIO 驱动的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：GPIO 驱动：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "gpio"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：GPIO 驱动 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：GPIO 驱动的先写失败测试、最小实现与重构防回归
 
-核对 svur86：时钟 160 MHz；重试 1 轮；电压 2.1 V；掩码 0x295F。 对照 svur86：总线 UART、时钟 50 MHz、温度 84 °C、阈值 76 %；主题 TDD 红绿重构工作流：GPIO 驱动。 基线 svur86：重试 6 轮，步长 22 KB，偏移 0xE8F0，电压 3.4 V，校验 0x91DF。
+核对 svur86：时钟 160 MHz；重试 1 轮；电压 2.1 V；掩码 0x295F。对照 svur86：总线 UART、时钟 50 MHz、温度 84 °C、阈值 76 %；主题 TDD 红绿重构工作流：GPIO 驱动。基线 svur86：重试 6 轮，步长 22 KB，偏移 0xE8F0，电压 3.4 V，校验 0x91DF。
 
 ## 适用范围与核验口径（ltghbk）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 svur86：频率 614 kHz；温度 72 °C；偏移 0xE8F0；时钟 111 MHz。 基线 svur86：总线 GPIO；接口 I2C；功率 505 mW；阈值 68 %；超时 53 ms；重试 6 轮。 核对 svur86：超时 131 ms、时钟 143 MHz、样本 45 份、接口 UART、功率 60 mW。
+核对 svur86：频率 614 kHz；温度 72 °C；偏移 0xE8F0；时钟 111 MHz。基线 svur86：总线 GPIO；接口 I2C；功率 505 mW；阈值 68 %；超时 53 ms；重试 6 轮。核对 svur86：超时 131 ms、时钟 143 MHz、样本 45 份、接口 UART、功率 60 mW。
 
 ## 核心要点（8 条）（ltghbk）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k gpio_driver` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-050） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-050） |
 
-记录 svur86：掩码 0xC0A9；校验 0x07AD；电流 527 mA；超时 316 ms；偏移 0x51AB。 配置 svur86：掩码 0xC0A9，电压 2.3 V，时钟 117 MHz，频率 493 kHz，功率 704 mW，接口 I2C。 核对 svur86：频率 391 kHz，接口 DMA，时钟 95 MHz，总线 UART，校验 0x91DF。
+记录 svur86：掩码 0xC0A9；校验 0x07AD；电流 527 mA；超时 316 ms；偏移 0x51AB。配置 svur86：掩码 0xC0A9，电压 2.3 V，时钟 117 MHz，频率 493 kHz，功率 704 mW，接口 I2C。核对 svur86：频率 391 kHz，接口 DMA，时钟 95 MHz，总线 UART，校验 0x91DF。
 
 ```python
 # Red 阶段：GPIO 驱动（D06-new-050）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k gpio_driver && git diff --stat
 
 ## 可核验事实清单（10 条）（ltghbk）
 
-- **事实 1：** 记录 D06-new-050：GPIO 驱动 使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0A02 / 62 ms / 3.3 V / UART / E0115 / 核验日期：2026-12-17）（D06-new-050）
+- **事实 1：** 记录 D06-new-050：GPIO 驱动使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0A02 / 62 ms / 3.3 V / UART / E0115 / 核验日期：2026-12-17）（D06-new-050）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「GPIO 驱动」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x07E7 / 75 ms / 3.4 V / UART / E0118 / 核验日期：2026-12-17）（D06-new-050）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x0DBE / 88 ms / 3.5 V / PWM / E0121 / 核验日期：2026-12-17）（D06-new-050）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x07A8 / 101 ms / 1.8 V / I2C / E0124 / 核验日期：2026-12-17）（D06-new-050）
@@ -141,31 +140,35 @@ pytest -q -k gpio_driver && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004029 / 48 MHz / 51 ms / 3.1 V / 85% / 105 KB / R06-D06 / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004029 / 48 MHz / 51 ms / 3.1 V / 85% / 105 KB / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ltghbk）
 
-记录 svur86：频率 146 kHz、阈值 60 %、校验 0x6B08、样本 109 份。 配置 svur86：电流 732 mA；温度 67 °C；功率 272 mW；掩码 0x295F；时钟 237 MHz。 归档 svur86：功率 755 mW、温度 24 °C、样本 76 份、阈值 67 %、偏移 0x51AB；命令 mvn -q -Dtest=DeviceTest test。
+记录 svur86：频率 146 kHz、阈值 60 %、校验 0x6B08、样本 109 份。配置 svur86：电流 732 mA；温度 67 °C；功率 272 mW；掩码 0x295F；时钟 237 MHz。归档 svur86：功率 755 mW、温度 24 °C、样本 76 份、阈值 67 %、偏移 0x51AB；命令 mvn -q -Dtest=DeviceTest test。
 
-验收 svur86：校验 0x586E；偏移 0x0737；掩码 0x7C5F；阈值 90 %。 跟踪 svur86：温度 52 °C；偏移 0x0737；时钟 169 MHz；总线 GPIO；功率 628 mW。 归档 svur86：偏移 0x83D0；电流 542 mA；步长 47 B；温度 85 °C。
+验收 svur86：校验 0x586E；偏移 0x0737；掩码 0x7C5F；阈值 90 %。跟踪 svur86：温度 52 °C；偏移 0x0737；时钟 169 MHz；总线 GPIO；功率 628 mW。归档 svur86：偏移 0x83D0；电流 542 mA；步长 47 B；温度 85 °C。
 
-验收 svur86：频率 658 kHz、重试 6 轮、总线 UART、样本 20 条、电流 397 mA。 对照 svur86：频率 24 kHz，总线 PWM，样本 14 份，电压 2.8 V，阈值 93 %，掩码 0x61AF。 跟踪 svur86：阈值 84 %，掩码 0x0B8B，电压 2.8 V，校验 0x7438。 配置 svur86：时钟 100 MHz，电流 46 mA，电压 3.6 V，频率 559 kHz，偏移 0x51AB。 基线 svur86：重试 6 次，偏移 0x0737，校验 0x6B08，总线 UART，频率 60 kHz。
+验收 svur86：频率 658 kHz、重试 6 轮、总线 UART、样本 20 条、电流 397 mA。对照 svur86：频率 24 kHz，总线 PWM，样本 14 份，电压 2.8 V，阈值 93 %，掩码 0x61AF。跟踪 svur86：阈值 84 %，掩码 0x0B8B，电压 2.8 V，校验 0x7438。配置 svur86：时钟 100 MHz，电流 46 mA，电压 3.6 V，频率 559 kHz，偏移 0x51AB。基线 svur86：重试 6 次，偏移 0x0737，校验 0x6B08，总线 UART，频率 60 kHz。
 
 ## 关联阅读（ltghbk）
 
-- R06 配套深化页：[r06-deepen-050-d06-tdd-gpio-driver.md](r06-deepen-050-d06-tdd-gpio-driver.md)
-- 同模块 R06 关联页（D06-new-070）：[r06-070-d06-mutation-timeout-unit.md](r06-070-d06-mutation-timeout-unit.md)
+- 配套深化页：[r06-deepen-050-d06-tdd-gpio-driver.md](r06-deepen-050-d06-tdd-gpio-driver.md)
+- 同模块关联页（D06-new-070）：[r06-070-d06-mutation-timeout-unit.md](r06-070-d06-mutation-timeout-unit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 bbp47：样本 51 条，阈值 63%，超时 437 ms，校验 0x0EAE，UART 总线 143 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。 记录 bbp47：样本 18 条，阈值 71%，超时 238 ms，校验 0x0AEC，DMA 总线 119 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。 记录 bbp47：样本 92 条，阈值 60%，超时 314 ms，校验 0x0A31，PWM 总线 215 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。 记录 bbp47：样本 24 条，阈值 77%，超时 281 ms，校验 0x0140，I2C 总线 106 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。 记录 bbp47：样本 29 条，阈值 71%，超时 189 ms，校验 0x0164，GPIO 总线 229 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。
+记录 bbp47：样本 51 条，阈值 63%，超时 437 ms，校验 0x0EAE，UART 总线 143 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。记录 bbp47：样本 18 条，阈值 71%，超时 238 ms，校验 0x0AEC，DMA 总线 119 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。记录 bbp47：样本 92 条，阈值 60%，超时 314 ms，校验 0x0A31，PWM 总线 215 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。记录 bbp47：样本 24 条，阈值 77%，超时 281 ms，校验 0x0140，I2C 总线 106 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。记录 bbp47：样本 29 条，阈值 71%，超时 189 ms，校验 0x0164，GPIO 总线 229 MHz，主题 TDD 红绿重构工作流：GPIO 驱动，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ltghbk）
 
-核对 svur86：温度 69 °C，掩码 0x0B8B，时钟 233 MHz，校验 0x7438，步长 22 KB，功率 311 mW。 样例 svur86：电压 2.4 V；时钟 83 MHz；重试 2 次；接口 PWM；校验 0x91DF；功率 530 mW。 归档 svur86：温度 21 °C，重试 4 轮，偏移 0xE8F0，功率 656 mW，样本 62 组，时钟 195 MHz。 跟踪 svur86：阈值 94 %、电压 1.9 V、接口 DMA、频率 634 kHz。 提醒 svur86：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：GPIO 驱动」记录不符以官方最新页面为准。 核对 svur86：记录 D06-new-050 的主题为「TDD 红绿重构工作流：GPIO 驱动」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
+核对 svur86：温度 69 °C，掩码 0x0B8B，时钟 233 MHz，校验 0x7438，步长 22 KB，功率 311 mW。样例 svur86：电压 2.4 V；时钟 83 MHz；重试 2 次；接口 PWM；校验 0x91DF；功率 530 mW。归档 svur86：温度 21 °C，重试 4 轮，偏移 0xE8F0，功率 656 mW，样本 62 组，时钟 195 MHz。跟踪 svur86：阈值 94 %、电压 1.9 V、接口 DMA、频率 634 kHz。提醒 svur86：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：GPIO 驱动」记录不符以官方最新页面为准。核对 svur86：记录 D06-new-050 的主题为「TDD 红绿重构工作流：GPIO 驱动」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：日志格式化的先写失败测试、最小实现与重构防回归](./r06-049-d06-tdd-log-formatter.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：编解码往返的随机生成、收缩反例与固定种子复现](./r06-051-d06-property-roundtrip-codec.md)

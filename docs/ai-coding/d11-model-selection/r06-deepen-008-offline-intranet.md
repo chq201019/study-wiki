@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：离线内网部署——R06 失败案例、复现验证与清单"
-description: "离线内网部署：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "offline", "deepen"]
+title: "深化：模型选型：离线内网部署—— 失败案例、复现验证与清单"
+description: "离线内网部署：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "offline"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-008-offline-intranet.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：离线内网部署——R06 失败案例、复现验证与清单
+# 模型选型：离线内网部署—— 失败案例、复现验证与清单
 
-验收 ugud83：偏移 0x0A19，超时 489 ms，功率 601 mW，步长 57 B。 跟踪 ugud83：阈值 82 %，样本 39 份，校验 0x57F8，超时 83 ms，掩码 0x8931，电压 1.8 V；主题 离线内网部署。 验收 ugud83：电流 628 mA、阈值 77 %、功率 279 mW、总线 UART、时钟 50 MHz、偏移 0x0FE6。
+验收 ugud83：偏移 0x0A19，超时 489 ms，功率 601 mW，步长 57 B。跟踪 ugud83：阈值 82 %，样本 39 份，校验 0x57F8，超时 83 ms，掩码 0x8931，电压 1.8 V；主题离线内网部署。验收 ugud83：电流 628 mA、阈值 77 %、功率 279 mW、总线 UART、时钟 50 MHz、偏移 0x0FE6。
 
 ## 适用范围与核验口径（xuoqmt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ugud83：总线 PWM，温度 60 °C，校验 0x57F8，时钟 224 MHz。 对照 ugud83：偏移 0x0A19，温度 85 °C，电压 2.9 V，总线 CAN，阈值 64 %。 记录 ugud83：频率 427 kHz；电流 176 mA；功率 700 mW；步长 44 KB。
+复核 ugud83：总线 PWM，温度 60 °C，校验 0x57F8，时钟 224 MHz。对照 ugud83：偏移 0x0A19，温度 85 °C，电压 2.9 V，总线 CAN，阈值 64 %。记录 ugud83：频率 427 kHz；电流 176 mA；功率 700 mW；步长 44 KB。
 
 ## 核心要点（8 条）（xuoqmt）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-008） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-008） |
 
-记录 ugud83：步长 44 B，重试 6 轮，接口 DMA，电压 2.8 V。 示例 ugud83：时钟 201 MHz，阈值 65 %，校验 0x57F8，掩码 0x1454，电压 2.0 V。 验收 ugud83：步长 32 KB，掩码 0xB613，样本 49 份，时钟 221 MHz，接口 SPI，电流 809 mA。
+记录 ugud83：步长 44 B，重试 6 轮，接口 DMA，电压 2.8 V。示例 ugud83：时钟 201 MHz，阈值 65 %，校验 0x57F8，掩码 0x1454，电压 2.0 V。验收 ugud83：步长 32 KB，掩码 0xB613，样本 49 份，时钟 221 MHz，接口 SPI，电流 809 mA。
 
 ```bash
 # 主题：离线内网部署（D11-deepen-008）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0CE / 120 MHz / 216 ms / 3.2 V / 88% / 270 KB / R06-D11 / E0898 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0CE / 120 MHz / 216 ms / 3.2 V / 88% / 270 KB / E0898 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xuoqmt）
 
-归档 ugud83：频率 639 kHz；校验 0x2C05；功率 846 mW；电压 2.1 V。 跟踪 ugud83：接口 DMA，频率 152 kHz，时钟 98 MHz，电压 2.0 V。 核对 ugud83：功率 439 mW，阈值 66 %，超时 442 ms，频率 435 kHz，温度 91 °C，样本 25 条；命令 ollama run qwen2.5:7b。
+归档 ugud83：频率 639 kHz；校验 0x2C05；功率 846 mW；电压 2.1 V。跟踪 ugud83：接口 DMA，频率 152 kHz，时钟 98 MHz，电压 2.0 V。核对 ugud83：功率 439 mW，阈值 66 %，超时 442 ms，频率 435 kHz，温度 91 °C，样本 25 条；命令 ollama run qwen2.5:7b。
 
-示例 ugud83：电压 2.9 V；电流 810 mA；总线 ADC；接口 I2C；功率 506 mW；样本 32 组。 对照 ugud83：接口 ADC，步长 14 KB，样本 87 组，超时 234 ms，温度 83 °C。 样例 ugud83：掩码 0xA7EE；校验 0x2C05；时钟 189 MHz；阈值 59 %；偏移 0x1494。
+示例 ugud83：电压 2.9 V；电流 810 mA；总线 ADC；接口 I2C；功率 506 mW；样本 32 组。对照 ugud83：接口 ADC，步长 14 KB，样本 87 组，超时 234 ms，温度 83 °C。样例 ugud83：掩码 0xA7EE；校验 0x2C05；时钟 189 MHz；阈值 59 %；偏移 0x1494。
 
-示例 ugud83：电压 2.2 V，掩码 0xB613，频率 518 kHz，阈值 55 %，功率 136 mW。 基线 ugud83：步长 8 KB、重试 8 次、电压 3.1 V、温度 69 °C。 复核 ugud83：时钟 136 MHz；偏移 0xC931；样本 67 条；温度 25 °C；功率 131 mW。 记录 ugud83：阈值 88 %，重试 3 轮，样本 112 组，温度 48 °C。 基线 ugud83：超时 573 ms；样本 41 组；电压 2.9 V；校验 0xE86C；阈值 74 %。
+示例 ugud83：电压 2.2 V，掩码 0xB613，频率 518 kHz，阈值 55 %，功率 136 mW。基线 ugud83：步长 8 KB、重试 8 次、电压 3.1 V、温度 69 °C。复核 ugud83：时钟 136 MHz；偏移 0xC931；样本 67 条；温度 25 °C；功率 131 mW。记录 ugud83：阈值 88 %，重试 3 轮，样本 112 组，温度 48 °C。基线 ugud83：超时 573 ms；样本 41 组；电压 2.9 V；校验 0xE86C；阈值 74 %。
 
 ## 关联阅读（xuoqmt）
 
-- R06 基础页：[r06-008-offline-intranet.md](r06-008-offline-intranet.md)
-- 同模块 R06 关联页（D11-new-007）：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
+- 基础页：[r06-008-offline-intranet.md](r06-008-offline-intranet.md)
+- 同模块关联页（D11-new-007）：[r06-007-private-data-boundary.md](r06-007-private-data-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xuoqmt）
 
-对照 ugud83：阈值 71 %；功率 252 mW；样本 18 组；接口 GPIO。 基线 ugud83：偏移 0x0A19；接口 GPIO；总线 CAN；重试 2 轮；时钟 24 MHz；超时 372 ms。 基线 ugud83：功率 625 mW、重试 6 轮、电压 2.9 V、阈值 76 %。 配置 ugud83：步长 48 KB、超时 543 ms、电压 2.1 V、电流 467 mA。 提醒 ugud83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「离线内网部署」记录不符以官方最新页面为准。 核对 ugud83：记录 D11-deepen-008 的主题为「离线内网部署」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+对照 ugud83：阈值 71 %；功率 252 mW；样本 18 组；接口 GPIO。基线 ugud83：偏移 0x0A19；接口 GPIO；总线 CAN；重试 2 轮；时钟 24 MHz；超时 372 ms。基线 ugud83：功率 625 mW、重试 6 轮、电压 2.9 V、阈值 76 %。配置 ugud83：步长 48 KB、超时 543 ms、电压 2.1 V、电流 467 mA。提醒 ugud83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「离线内网部署」记录不符以官方最新页面为准。核对 ugud83：记录 D11-deepen-008 的主题为「离线内网部署」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：私有数据边界—— 失败案例、复现验证与清单](./r06-deepen-007-private-data-boundary.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：延迟与成本路由—— 失败案例、复现验证与清单](./r06-deepen-009-latency-cost-routing.md)

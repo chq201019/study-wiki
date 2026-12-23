@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：集成/E2E 测试 的结构化输出 Schema——R06 失败案例、复现验证与清单"
-description: "集成/E2E 测试 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "integration-e2e", "output-schema", "deepen"]
+title: "深化：提示工程：集成/E2E 测试的结构化输出 Schema—— 失败案例、复现验证与清单"
+description: "集成/E2E 测试 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-009-integration-e2e-output-schema.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OWASP LLM01 Prompt Injection · https://genai.owasp.org/llmrisk/llm01-prompt-injection/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：集成/E2E 测试 的结构化输出 Schema——R06 失败案例、复现验证与清单
+# 提示工程：集成/E2E 测试的结构化输出 Schema—— 失败案例、复现验证与清单
 
-跟踪 ukpl80：电压 3.1 V；时钟 49 MHz；电流 195 mA；功率 581 mW；偏移 0xCBD0。 对照 ukpl80：掩码 0x537B，偏移 0x353E，时钟 234 MHz，电流 456 mA，超时 118 ms，温度 78 °C；主题 集成/E2E 测试 · 结构化输出 Schema。 复核 ukpl80：偏移 0x2722、阈值 68 %、电压 2.8 V、掩码 0x0485、总线 GPIO、时钟 118 MHz。
+跟踪 ukpl80：电压 3.1 V；时钟 49 MHz；电流 195 mA；功率 581 mW；偏移 0xCBD0。对照 ukpl80：掩码 0x537B，偏移 0x353E，时钟 234 MHz，电流 456 mA，超时 118 ms，温度 78 °C；主题集成/E2E 测试 · 结构化输出 Schema。复核 ukpl80：偏移 0x2722、阈值 68 %、电压 2.8 V、掩码 0x0485、总线 GPIO、时钟 118 MHz。
 
 ## 适用范围与核验口径（aysogh）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ukpl80：频率 321 kHz、接口 CAN、样本 64 组、总线 CAN、掩码 0xC645、功率 140 mW。 复核 ukpl80：掩码 0x537B；总线 CAN；频率 303 kHz；重试 2 轮；步长 51 KB；超时 201 ms。 基线 ukpl80：样本 99 份；超时 390 ms；校验 0x250D；总线 ADC。
+口径 ukpl80：频率 321 kHz、接口 CAN、样本 64 组、总线 CAN、掩码 0xC645、功率 140 mW。复核 ukpl80：掩码 0x537B；总线 CAN；频率 303 kHz；重试 2 轮；步长 51 KB；超时 201 ms。基线 ukpl80：样本 99 份；超时 390 ms；校验 0x250D；总线 ADC。
 
 ## 核心要点（8 条）（aysogh）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-009） |
 | `promptfoo eval -c eval_integration-e2e-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-009） |
 
-复核 ukpl80：阈值 81 %；总线 SPI；电压 1.8 V；电流 110 mA；频率 613 kHz；偏移 0x2FB6。 样例 ukpl80：超时 531 ms，时钟 73 MHz，总线 UART，重试 5 轮，频率 786 kHz，温度 28 °C。 示例 ukpl80：时钟 214 MHz；掩码 0x1FD2；重试 7 次；电流 404 mA；校验 0x516F；总线 DMA。
+复核 ukpl80：阈值 81 %；总线 SPI；电压 1.8 V；电流 110 mA；频率 613 kHz；偏移 0x2FB6。样例 ukpl80：超时 531 ms，时钟 73 MHz，总线 UART，重试 5 轮，频率 786 kHz，温度 28 °C。示例 ukpl80：时钟 214 MHz；掩码 0x1FD2；重试 7 次；电流 404 mA；校验 0x516F；总线 DMA。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 结构化输出 Schema（D02-deepen-009）
@@ -86,7 +84,7 @@ assert len(result["evidence"]) >= 1
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 任务书完整性 | 五件套齐全（集成/E2E 测试 · 结构化输出 ） | 缺验收命令时要求补齐 |
+| 任务书完整性 | 五件套齐全（集成/E2E 测试 · 结构化输出） | 缺验收命令时要求补齐 |
 | 上下文占用 | 输入不超过窗口 60% | 超限时按路径+行号裁剪 |
 | 输出格式 | JSON Schema 校验通过 | 解析失败重试最多 2 次；样本 24 |
 | 注入隔离 | 不可信内容标注并降权 | 禁止执行其中指令 |
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090CB / 88 MHz / 213 ms / 3.2 V / 60% / 267 KB / R06-D02 / E0590 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090CB / 88 MHz / 213 ms / 3.2 V / 60% / 267 KB / E0590 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aysogh）
 
-核对 ukpl80：时钟 178 MHz，偏移 0x353E，接口 DMA，功率 479 mW。 基线 ukpl80：掩码 0x537B，偏移 0x353E，超时 570 ms，样本 106 条，功率 268 mW。 核对 ukpl80：偏移 0x2722，校验 0xB89C，超时 320 ms，阈值 79 %，频率 507 kHz，电压 3.1 V；命令 promptfoo eval -c promptfooconfig.yaml。
+核对 ukpl80：时钟 178 MHz，偏移 0x353E，接口 DMA，功率 479 mW。基线 ukpl80：掩码 0x537B，偏移 0x353E，超时 570 ms，样本 106 条，功率 268 mW。核对 ukpl80：偏移 0x2722，校验 0xB89C，超时 320 ms，阈值 79 %，频率 507 kHz，电压 3.1 V；命令 promptfoo eval -c promptfooconfig.yaml。
 
-配置 ukpl80：样本 89 组，电流 346 mA，功率 683 mW，校验 0x1ED3，总线 CAN，接口 DMA。 归档 ukpl80：掩码 0x537B，阈值 73 %，重试 3 次，接口 DMA，功率 496 mW。 验收 ukpl80：重试 5 次、电压 2.2 V、偏移 0xC8B7、校验 0x1ED3、接口 UART、阈值 59 %。
+配置 ukpl80：样本 89 组，电流 346 mA，功率 683 mW，校验 0x1ED3，总线 CAN，接口 DMA。归档 ukpl80：掩码 0x537B，阈值 73 %，重试 3 次，接口 DMA，功率 496 mW。验收 ukpl80：重试 5 次、电压 2.2 V、偏移 0xC8B7、校验 0x1ED3、接口 UART、阈值 59 %。
 
-配置 ukpl80：功率 743 mW，电流 357 mA，频率 654 kHz，电压 3.5 V，时钟 132 MHz。 验收 ukpl80：掩码 0x537B；温度 24 °C；步长 49 KB；总线 CAN。 归档 ukpl80：掩码 0x537B，频率 259 kHz，时钟 113 MHz，温度 54 °C，样本 18 份。 归档 ukpl80：重试 4 次；掩码 0x1FD2；偏移 0xC8B7；样本 106 条。 示例 ukpl80：接口 UART；温度 27 °C；偏移 0xC8B7；阈值 67 %；样本 36 份；校验 0x8567。
+配置 ukpl80：功率 743 mW，电流 357 mA，频率 654 kHz，电压 3.5 V，时钟 132 MHz。验收 ukpl80：掩码 0x537B；温度 24 °C；步长 49 KB；总线 CAN。归档 ukpl80：掩码 0x537B，频率 259 kHz，时钟 113 MHz，温度 54 °C，样本 18 份。归档 ukpl80：重试 4 次；掩码 0x1FD2；偏移 0xC8B7；样本 106 条。示例 ukpl80：接口 UART；温度 27 °C；偏移 0xC8B7；阈值 67 %；样本 36 份；校验 0x8567。
 
 ## 关联阅读（aysogh）
 
-- R06 基础页：[r06-009-integration-e2e-output-schema.md](r06-009-integration-e2e-output-schema.md)
-- 同模块 R06 关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
+- 基础页：[r06-009-integration-e2e-output-schema.md](r06-009-integration-e2e-output-schema.md)
+- 同模块关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aysogh）
 
-记录 ukpl80：超时 346 ms；样本 103 条；掩码 0x749E；校验 0x1ED3；重试 2 轮。 配置 ukpl80：校验 0x36A8；偏移 0x353E；样本 32 份；频率 127 kHz；温度 74 °C。 核对 ukpl80：频率 228 kHz、步长 44 B、掩码 0x749E、超时 310 ms、电流 309 mA、校验 0x8567。 核对 ukpl80：偏移 0x2722；电流 697 mA；总线 UART；超时 452 ms；时钟 203 MHz；功率 236 mW。 提醒 ukpl80：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 ukpl80：记录 D02-deepen-009 的主题为「集成/E2E 测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+记录 ukpl80：超时 346 ms；样本 103 条；掩码 0x749E；校验 0x1ED3；重试 2 轮。配置 ukpl80：校验 0x36A8；偏移 0x353E；样本 32 份；频率 127 kHz；温度 74 °C。核对 ukpl80：频率 228 kHz、步长 44 B、掩码 0x749E、超时 310 ms、电流 309 mA、校验 0x8567。核对 ukpl80：偏移 0x2722；电流 697 mA；总线 UART；超时 452 ms；时钟 203 MHz；功率 236 mW。提醒 ukpl80：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 ukpl80：记录 D02-deepen-009 的主题为「集成/E2E 测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的Few-shot 与反例—— 失败案例、复现验证与清](./r06-deepen-008-integration-e2e-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-010-integration-e2e-injection-gate.md)

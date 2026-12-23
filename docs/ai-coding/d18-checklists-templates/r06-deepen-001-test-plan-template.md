@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：测试计划模板——R06 失败案例、复现验证与清单"
-description: "测试计划模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "test", "deepen"]
+title: "深化：清单与模板库：测试计划模板—— 失败案例、复现验证与清单"
+description: "测试计划模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-001-test-plan-template.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：测试计划模板——R06 失败案例、复现验证与清单
+# 清单与模板库：测试计划模板—— 失败案例、复现验证与清单
 
-跟踪 xpwg32：时钟 148 MHz，校验 0x6460，频率 428 kHz，电压 2.9 V。 归档 xpwg32：掩码 0xC0B8，频率 466 kHz，阈值 59 %，总线 SPI，校验 0x3CC5；主题 测试计划模板。 口径 xpwg32：偏移 0xFA85；电压 3.1 V；步长 48 B；电流 265 mA；重试 1 轮。
+跟踪 xpwg32：时钟 148 MHz，校验 0x6460，频率 428 kHz，电压 2.9 V。归档 xpwg32：掩码 0xC0B8，频率 466 kHz，阈值 59 %，总线 SPI，校验 0x3CC5；主题测试计划模板。口径 xpwg32：偏移 0xFA85；电压 3.1 V；步长 48 B；电流 265 mA；重试 1 轮。
 
 ## 适用范围与核验口径（vqcebt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 xpwg32：电流 87 mA、校验 0x6460、掩码 0xE87A、超时 198 ms、接口 ADC、偏移 0x5504。 基线 xpwg32：校验 0xBEDC；功率 466 mW；时钟 99 MHz；接口 GPIO；样本 46 份；电流 816 mA。 样例 xpwg32：电压 2.0 V，接口 DMA，时钟 127 MHz，掩码 0x3088。
+示例 xpwg32：电流 87 mA、校验 0x6460、掩码 0xE87A、超时 198 ms、接口 ADC、偏移 0x5504。基线 xpwg32：校验 0xBEDC；功率 466 mW；时钟 99 MHz；接口 GPIO；样本 46 份；电流 816 mA。样例 xpwg32：电压 2.0 V，接口 DMA，时钟 127 MHz，掩码 0x3088。
 
 ## 核心要点（8 条）（vqcebt）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-001） |
 | `python3 scripts/check_checklist.py --file test-plan-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-001） |
 
-归档 xpwg32：总线 DMA；超时 447 ms；功率 673 mW；阈值 82 %；样本 35 份；频率 688 kHz。 示例 xpwg32：电流 597 mA，重试 7 次，总线 DMA，时钟 200 MHz。 验收 xpwg32：阈值 64 %、电压 3.5 V、时钟 68 MHz、重试 1 次、样本 26 组、超时 416 ms。
+归档 xpwg32：总线 DMA；超时 447 ms；功率 673 mW；阈值 82 %；样本 35 份；频率 688 kHz。示例 xpwg32：电流 597 mA，重试 7 次，总线 DMA，时钟 200 MHz。验收 xpwg32：阈值 64 %、电压 3.5 V、时钟 68 MHz、重试 1 次、样本 26 组、超时 416 ms。
 
 ```markdown
 # 清单模板：测试计划模板（D18-deepen-001）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060B0 / 64 MHz / 186 ms / 3.3 V / 76% / 240 KB / R06-D18 / E0536 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060B0 / 64 MHz / 186 ms / 3.3 V / 76% / 240 KB / E0536 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vqcebt）
 
-对照 xpwg32：样本 36 组；偏移 0x9343；功率 785 mW；电压 2.6 V。 口径 xpwg32：电压 3.2 V，阈值 78 %，超时 220 ms，步长 10 KB，样本 98 份，电流 163 mA。 口径 xpwg32：时钟 68 MHz，掩码 0xB9A9，样本 110 份，总线 DMA；命令 cp templates/test-plan.md docs/test-plan.md。
+对照 xpwg32：样本 36 组；偏移 0x9343；功率 785 mW；电压 2.6 V。口径 xpwg32：电压 3.2 V，阈值 78 %，超时 220 ms，步长 10 KB，样本 98 份，电流 163 mA。口径 xpwg32：时钟 68 MHz，掩码 0xB9A9，样本 110 份，总线 DMA；命令 cp templates/test-plan.md docs/test-plan.md。
 
-跟踪 xpwg32：接口 CAN，样本 15 份，偏移 0xF299，频率 316 kHz，时钟 163 MHz。 核对 xpwg32：电流 894 mA，接口 SPI，总线 UART，校验 0x086F。 配置 xpwg32：温度 74 °C，功率 598 mW，电流 495 mA，偏移 0x818B。
+跟踪 xpwg32：接口 CAN，样本 15 份，偏移 0xF299，频率 316 kHz，时钟 163 MHz。核对 xpwg32：电流 894 mA，接口 SPI，总线 UART，校验 0x086F。配置 xpwg32：温度 74 °C，功率 598 mW，电流 495 mA，偏移 0x818B。
 
-复核 xpwg32：步长 23 B；重试 2 轮；超时 389 ms；阈值 58 %；时钟 209 MHz；校验 0x80AB。 配置 xpwg32：校验 0xBEDC、电压 2.2 V、功率 596 mW、阈值 94 %、样本 59 份、时钟 74 MHz。 配置 xpwg32：总线 UART、温度 49 °C、偏移 0xF299、功率 518 mW、电流 343 mA。 口径 xpwg32：重试 6 次；功率 687 mW；频率 10 kHz；样本 22 份。 复核 xpwg32：校验 0xBEDC，接口 DMA，电压 3.4 V，总线 SPI，频率 350 kHz，功率 747 mW。
+复核 xpwg32：步长 23 B；重试 2 轮；超时 389 ms；阈值 58 %；时钟 209 MHz；校验 0x80AB。配置 xpwg32：校验 0xBEDC、电压 2.2 V、功率 596 mW、阈值 94 %、样本 59 份、时钟 74 MHz。配置 xpwg32：总线 UART、温度 49 °C、偏移 0xF299、功率 518 mW、电流 343 mA。口径 xpwg32：重试 6 次；功率 687 mW；频率 10 kHz；样本 22 份。复核 xpwg32：校验 0xBEDC，接口 DMA，电压 3.4 V，总线 SPI，频率 350 kHz，功率 747 mW。
 
 ## 关联阅读（vqcebt）
 
-- R06 基础页：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
-- 同模块 R06 关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 基础页：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 同模块关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vqcebt）
 
-归档 xpwg32：超时 352 ms，重试 4 次，电压 2.2 V，步长 48 KB。 记录 xpwg32：样本 46 条、电流 326 mA、电压 2.6 V、总线 SPI、超时 559 ms。 基线 xpwg32：温度 88 °C；功率 506 mW；电流 156 mA；频率 387 kHz；校验 0x3CC5；重试 8 次。 基线 xpwg32：样本 65 份；步长 44 B；偏移 0xF299；功率 404 mW；校验 0x3CC5。 提醒 xpwg32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试计划模板」记录不符以官方最新页面为准。 核对 xpwg32：记录 D18-deepen-001 的主题为「测试计划模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+归档 xpwg32：超时 352 ms，重试 4 次，电压 2.2 V，步长 48 KB。记录 xpwg32：样本 46 条、电流 326 mA、电压 2.6 V、总线 SPI、超时 559 ms。基线 xpwg32：温度 88 °C；功率 506 mW；电流 156 mA；频率 387 kHz；校验 0x3CC5；重试 8 次。基线 xpwg32：样本 65 份；步长 44 B；偏移 0xF299；功率 404 mW；校验 0x3CC5。提醒 xpwg32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试计划模板」记录不符以官方最新页面为准。核对 xpwg32：记录 D18-deepen-001 的主题为「测试计划模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：测试任务书模板](./r06-012-task-brief-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：回归套件清单—— 失败案例、复现验证与清单](./r06-deepen-002-regression-suite-checklist.md)

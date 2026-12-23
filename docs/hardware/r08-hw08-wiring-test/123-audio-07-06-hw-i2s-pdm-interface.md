@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口：面向 HW-08 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-08-160）。
-round: R08
+description: MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口：面向 HW-08 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范（MIPI DSI/CSI-2、I2S/TDM、V4L2、ALSA、LVGL、TFLite Micro、ONNX Runtime，核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-08
 - 显示音频摄像头边缘AI
@@ -38,20 +35,20 @@ verified_at: '2026-12-17'
 
 # MP34DT05 PDM 数字麦克风：I2S/TDM 与 PDM 麦克风接口（双缓冲）
 
-> 适用边界：R08-HW-08-160 讨论 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，PDM 16 kHz/16 bit/1 声道，PDM 时钟 1.024 MHz，OSR 64，抽取采样率 16.0 kHz，帧周期 62.50 µs，码率 256 kbps，SNR 65.2 dB，THD 1.0538%（-39.5 dB），PDM 无功率级，峰值电流按模块 30 mA 估算，超出边界须按新条件重算。
+> 适用边界：讨论 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，PDM 16 kHz/16 bit/1 声道，PDM 时钟 1.024 MHz，OSR 64，抽取采样率 16.0 kHz，帧周期 62.50 µs，码率 256 kbps，SNR 65.2 dB，THD 1.0538%（-39.5 dB），PDM 无功率级，峰值电流按模块 30 mA 估算，超出边界须按新条件重算。
 
-R08-HW-08-160 索引：hw-i2s-pdm-interface；I2S/TDM 与 PDM 麦克风接口；双缓冲；MP34DT05 PDM 数字麦克风；I2S_CTRL_REG；CODEC_CFG_REG；pdm_start；audio_board_init；PA_EN；PA_FAULT_IRQ；PA_FAULT；53db3e1e446c；校验 9607f0adb858fe4a30a18b73；指纹 31f1c7a373c85c3311e85377。 0x9607f0adb858fe4a30a18b73 0x31f1c7a373c85c3311e85377 0x53db3e1e446c 0x9607f0adb85853db3e。
+ 索引：hw-i2s-pdm-interface；I2S/TDM 与 PDM 麦克风接口；双缓冲；MP34DT05 PDM 数字麦克风；I2S_CTRL_REG；CODEC_CFG_REG；pdm_start；audio_board_init；PA_EN；PA_FAULT_IRQ；PA_FAULT；53db3e1e446c；校验 9607f0adb858fe4a30a18b73；指纹 31f1c7a373c85c3311e85377。0x9607f0adb858fe4a30a18b73 0x31f1c7a373c85c3311e85377 0x53db3e1e446c 0x9607f0adb85853db3e。
 
-## 知识点 1：MP34DT05 PDM 数字麦克风：双缓冲场景下的I2S/TDM 与 PDM 麦克风接口结论（R08-HW-08-160）
+## 知识点 1：MP34DT05 PDM 数字麦克风：双缓冲场景下的I2S/TDM 与 PDM 麦克风接口结论
 
-R08-HW-08-160 处理 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口 时，核对 pdm_start 返回，关注 30 mA。R08-HW-08-160：MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口 先看 PDM 16 kHz/16 bit/1 ch/65.2 dB，判据为 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。
+ 处理 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口时，核对 pdm_start 返回，关注 30 mA。：MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口先看 PDM 16 kHz/16 bit/1 ch/65.2 dB，判据为 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。
 
-- 记录号：R08-HW-08-160；对象：MP34DT05 PDM 数字麦克风（HW-08 / 音频采集与回放）。
+- 记录号：；对象：MP34DT05 PDM 数字麦克风（HW-08 / 音频采集与回放）。
 - 关键约束：PDM 16 kHz/16 bit/1 声道，SNR 65.2 dB，THD 1.0538%，PDM（无功率级），PDM 时钟 1.024 MHz，OSR 64；PDM 接口，左右声道可选；PDM CLK/DIN 与屏蔽。
 - 目标模式：双缓冲；主参考：音频功放/Codec/MEMS 麦克风硬件设计。
-- 核心判据：PA_EN 波形、I2S_CTRL_REG 读回与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538% 同时成立（R08-HW-08-160）。
+- 核心判据：PA_EN 波形、I2S_CTRL_REG 读回与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538% 同时成立。
 
-- R08-HW-08-160 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -61,109 +58,109 @@ R08-HW-08-160 处理 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风�
 | F4 引脚/通道 | PA_EN；中断/事件 PA_FAULT_IRQ |
 | F5 异常与边界 | PA_FAULT；AUDIO_INIT_ERR |
 | F6 公式/判据 | PDM 采样率=1.024 MHz×1000/64=16.0 kHz；码率=16×16×1=256 kbps；帧周期=1000/16=62.50 µs；THD 1.0538%=-39.5 dB；PDM 无功率级，峰值电流按模块 30 mA 估算 |
-| F7 工具链/平台 | 音频功放/Codec/MEMS 麦克风硬件设计；音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核；记录号 R08-HW-08-160 |
+| F7 工具链/平台 | 音频功放/Codec/MEMS 麦克风硬件设计；音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：MP34DT05 PDM 数字麦克风在带宽、功耗与成本间的权衡（R08-HW-08-160）
+## 知识点 2：MP34DT05 PDM 数字麦克风在带宽、功耗与成本间的权衡
 
-R08-HW-08-160 在带宽、功耗与成本间取舍，基准是 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。检查 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口：R08-HW-08-160，检查 PA_FAULT_IRQ 语义，检查 CODEC_CFG_REG 位域。
+ 在带宽、功耗与成本间取舍，基准是 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。检查 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口：，检查 PA_FAULT_IRQ 语义，检查 CODEC_CFG_REG 位域。
 
-- R08-HW-08-160 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-08-160） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 音频功放/Codec/MEMS 麦克风硬件设计 + pdm_start + PA_EN | 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核 验证 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538% |
+| 本页方案 | 音频功放/Codec/MEMS 麦克风硬件设计 + pdm_start + PA_EN | 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核验证 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | I2S_CTRL_REG、PA_FAULT_IRQ 与 audio_board_init 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-08-160 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 回归 pdm_start 与 PA_FAULT。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类回归 pdm_start 与 PA_FAULT。
 
-- 兼容提醒（R08-HW-08-160）：核对 PA_EN 复用、I2S_CTRL_REG/CODEC_CFG_REG 位域与 PA_FAULT_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA_EN 复用、I2S_CTRL_REG/CODEC_CFG_REG 位域与 PA_FAULT_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 3：I2S/TDM 与 PDM 麦克风接口实操：MP34DT05 PDM 数字麦克风接线与初始化（R08-HW-08-160）
+## 知识点 3：I2S/TDM 与 PDM 麦克风接口实操：MP34DT05 PDM 数字麦克风接线与初始化
 
-R08-HW-08-160 以 音频功放/Codec/MEMS 麦克 的 audio_board_init 收尾，并保存 PDM 16 kHz/16 bit/1 声道，SNR 65.2 dB，THD 1.0538%，PDM（无功率级），PDM 时钟 1.024 MHz，OSR 64 配置。按 R08-HW-08-160 的复核，MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，把超时设为 100 ms，保存 音频分析仪 输出。
+ 以音频功放/Codec/MEMS 麦克的 audio_board_init 收尾，并保存 PDM 16 kHz/16 bit/1 声道，SNR 65.2 dB，THD 1.0538%，PDM（无功率级），PDM 时钟 1.024 MHz，OSR 64 配置。按的复核，MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，把超时设为 100 ms，保存音频分析仪输出。
 
-- 可复现步骤（R08-HW-08-160）：
-1. 确认 音频功放/Codec/MEMS 麦克风硬件设计 工具链（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）版本与目标型号，记录 R08-HW-08-160 的 HW-08 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认音频功放/Codec/MEMS 麦克风硬件设计工具链（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）版本与目标型号，记录的 HW-08 基线与 2026-12-17 资料版本。
 2. 核对 PA_EN 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 I2S_CTRL_REG、CODEC_CFG_REG，调用 pdm_start 并立即读回。
-4. 以 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 条件触发数据流/采集/推理测试，保存 PA_EN 波形或日志与 audio_board_init 输出，按 R08-HW-08-160 记录 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。
-5. 注入 PA_FAULT 对应异常，确认 PA_FAULT_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-08-160）。
+4. 以 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类条件触发数据流/采集/推理测试，保存 PA_EN 波形或日志与 audio_board_init 输出，按记录 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。
+5. 注入 PA_FAULT 对应异常，确认 PA_FAULT_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-08-160，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-HW-08-160 | MP34DT05 PDM 数字麦克风 | I2S/TDM 与 PDM 麦克风接口 | PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 */
+/*  | MP34DT05 PDM 数字麦克风 | I2S/TDM 与 PDM 麦克风接口 | PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 */
 /* 平台：音频功放/Codec/MEMS 麦克风硬件设计；工具链：音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核；reg=I2S_CTRL_REG reg2=CODEC_CFG_REG pin=PA_EN irq=PA_FAULT_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 256
-#define R08_TIMEOUT_MS 100
+#define VALUE 256
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：pdm_start -> audio_board_init；错误：PA_FAULT / AUDIO_INIT_ERR */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* PA_FAULT */
     }
-    printf("R08-HW-08-160 value=%u timeout=%u pin=PA_EN\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=PA_EN\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538% */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-08-160 failed: PA_FAULT / AUDIO_INIT_ERR\n");
+        fprintf(stderr, " failed: PA_FAULT / AUDIO_INIT_ERR\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-08-160，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-08-160 台架/跟踪检查：MP34DT05 PDM 数字麦克风 / I2S/TDM 与 PDM 麦克风接口
+#  台架/跟踪检查：MP34DT05 PDM 数字麦克风 / I2S/TDM 与 PDM 麦克风接口
 # 期望：PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类；I2S_CTRL_REG 读回与写入一致，PA_EN 波形/电平正常
 # 若失败：先查 CODEC_CFG_REG 状态位、PA_FAULT 与 AUDIO_INIT_ERR，再记录 PDM 16 kHz/16 bit/1 声道，PDM 时钟 1.024 MHz，OSR 64，抽取采样率 16.0 kHz，帧周期 62.50 µs，码率 256 kbps，SNR 65.2 dB，THD 1.0538%（-39.5 dB），PDM 无功率级，峰值电流按模块 30 mA 估算
-echo "case=R08-HW-08-160 batch=HW-08 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool=音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核"
+echo "case= batch=HW-08 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool=音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核"
 ```
 
 
-> 现场 R08-HW-08-160：MP34DT05 PDM 数字麦克风 的 双缓冲 版本首次运行报 PA_FAULT；检查发现 PA_EN 复用与默认配置冲突、I2S_CTRL_REG 写入顺序错误，按 audio_board_init→pdm_start 修正并复测。
+> 现场：MP34DT05 PDM 数字麦克风的双缓冲版本首次运行报 PA_FAULT；检查发现 PA_EN 复用与默认配置冲突、I2S_CTRL_REG 写入顺序错误，按 audio_board_init→pdm_start 修正并复测。
 
-## 知识点 4：公式与事实：MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口（R08-HW-08-160）
+## 知识点 4：公式与事实：MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口
 
-就 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口 而言，R08-HW-08-160，画 pdm_start→audio_board_init 时序，由 BCLK 0.256 MHz、码率 256 kbps、THD 1.0538%、0 W 约束。记录 R08-HW-08-160 显示 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，从 I2S_CTRL_REG 位域入手，对照 音频功放/Codec/MEMS 麦克 手册。
+就 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口而言，画 pdm_start→audio_board_init 时序，由 BCLK 0.256 MHz、码率 256 kbps、THD 1.0538%、0 W 约束。记录显示 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，从 I2S_CTRL_REG 位域入手，对照音频功放/Codec/MEMS 麦克手册。
 
-- 平台事实（R08-HW-08-160）：模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。
-- 补充事实（R08-HW-08-160）：模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。
-- 对象与接口（R08-HW-08-160）：MP34DT05 PDM 数字麦克风 须同时核对 PA_EN、I2S_CTRL_REG 与 CODEC_CFG_REG 的读回条件。
-- 公式展开（R08-HW-08-160）：PDM 采样率=1.024 MHz×1000/64=16.0 kHz；码率=16×16×1=256 kbps；帧周期=1000/16=62.50 µs；THD 1.0538%=-39.5 dB；PDM 无功率级，峰值电流按模块 30 mA 估算。
+- 平台事实：模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。
+- 补充事实：模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。
+- 对象与接口：MP34DT05 PDM 数字麦克风须同时核对 PA_EN、I2S_CTRL_REG 与 CODEC_CFG_REG 的读回条件。
+- 公式展开：PDM 采样率=1.024 MHz×1000/64=16.0 kHz；码率=16×16×1=256 kbps；帧周期=1000/16=62.50 µs；THD 1.0538%=-39.5 dB；PDM 无功率级，峰值电流按模块 30 mA 估算。
 
-- R08-HW-08-160 的公式口径按 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-08-160 的平台参数速查（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
+- 的平台参数速查（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-08-160） | 音频功放/Codec/MEMS 麦克风硬件设计 · 音频采集与回放 |
+| 平台参数速查 | 音频功放/Codec/MEMS 麦克风硬件设计 · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | I2S_CTRL_REG、CODEC_CFG_REG、PA_EN_REG、PDM_CTRL_REG |
 | 接口调用 | audio_board_init、i2s_config、pa_enable、pdm_start |
 | 引脚/通道 | I2S_BCLK、I2S_LRCK、I2S_DOUT、PA_EN |
 | 中断/事件 | I2S_IRQ、PDM_IRQ、PA_FAULT_IRQ |
 | 错误/边界 | AUDIO_INIT_ERR、CODEC_NO_ACK、PA_FAULT |
-| 平台事实 | 音频硬件需统一 MCLK/BCLK/LRCK 时钟域，Codec 与主控共地并分区铺地；D 类功放输出加磁珠/LC 滤波与 Zobel 网络可降低辐射与高频振铃。；模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。 |
+| 平台事实 | 音频硬件需统一 MCLK/BCLK/LRCK 时钟域，Codec 与主控共地并分区铺地；D 类功放输出加磁珠/LC 滤波与 Zobel 网络可降低辐射与高频振铃。；模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。|
 | 关键数值 | 接口与格式 PDM 16 kHz/16 bit/1 声道，PDM 类；时钟与码率 BCLK 0.256 MHz，码率 256 kbps，帧 62.50 µs；音质与功放 SNR 65.2 dB，THD 1.0538%，输出 0 W/0 Ω；时钟域 MCLK 0 MHz，PDM 1.024 MHz/OSR 64 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 MP34DT05 PDM 数字麦克风 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 30 mA；具体资源以 MP34DT05 PDM 数字麦克风数据手册为准 |
 
-- R08-HW-08-160 的核对基线（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
+- 的核对基线（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-08-160） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 接口与格式 | PDM 16 kHz/16 bit/1 声道，PDM 类 |
 | 时钟与码率 | BCLK 0.256 MHz，码率 256 kbps，帧 62.50 µs |
@@ -171,30 +168,30 @@ echo "case=R08-HW-08-160 batch=HW-08 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool
 | 时钟域 | MCLK 0 MHz，PDM 1.024 MHz/OSR 64 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 30 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±2% |
 
-## 知识点 5：交付前检查：MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口（R08-HW-08-160）
+## 知识点 5：交付前检查：MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口
 
-在 R08-HW-08-160 中，MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，核对 PDM 16 kHz/16 bit/1 ch/65.2 dB 与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%，清零 AUDIO_INIT_ERR 日志。对 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，R08-HW-08-160，附 audio_board_init 测试脚本，更新回归脚本。
+在中，MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，核对 PDM 16 kHz/16 bit/1 ch/65.2 dB 与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%，清零 AUDIO_INIT_ERR 日志。对 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，附 audio_board_init 测试脚本，更新回归脚本。
 
-- R08-HW-08-160 交付前逐项勾选：
-- [ ] 确认 MP34DT05 PDM 数字麦克风 型号/修订版、音频功放/Codec/MEMS 麦克风硬件设计 工具链版本（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）与记录号 R08-HW-08-160 已归档。
-- [ ] 核对 R08-HW-08-160 的 PA_EN 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 MP34DT05 PDM 数字麦克风型号/修订版、音频功放/Codec/MEMS 麦克风硬件设计工具链版本（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）与记录号已归档。
+- [ ] 核对的 PA_EN 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 I2S_CTRL_REG 与 CODEC_CFG_REG，确认 pdm_start 调用成功且无 PA_FAULT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-08-160 的 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。
-- [ ] 完成 双缓冲 边界测试：3.3 V 拉偏、满载/断电与异常注入、AUDIO_INIT_ERR 注入。
-- [ ] 保存 R08-HW-08-160 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类与 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538%。
+- [ ] 完成双缓冲边界测试：3.3 V 拉偏、满载/断电与异常注入、AUDIO_INIT_ERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-08-160 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-08-160）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 MP34DT05 PDM 数字麦克风 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 MP34DT05 PDM 数字麦克风的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口数据表与误差（R08-HW-08-160）
+## 知识点 6：MP34DT05 PDM 数字麦克风的I2S/TDM 与 PDM 麦克风接口数据表与误差
 
-在 R08-HW-08-160 中，MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，对比前后 I2S_CTRL_REG 读回，绑定 audio_board_init 输出。MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口 在 R08-HW-08-160 里，连续记录 100 次，绑定 audio_board_init 输出。
+在中，MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，对比前后 I2S_CTRL_REG 读回，绑定 audio_board_init 输出。MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口在里，连续记录 100 次，绑定 audio_board_init 输出。
 
-- R08-HW-08-160 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-HW-08-160） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | PDM 16 kHz/16 bit/1 ch | BCLK 0.256 MHz，帧 62.50 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | PDM，65.2 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
@@ -202,29 +199,33 @@ echo "case=R08-HW-08-160 batch=HW-08 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool
 | 功放/温升 | 0 W/0 Ω PDM 类 | 峰值电流 30 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | PA_FAULT | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-HW-08-160 的数值口径为 datasheet，在 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 条件下用 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核 复核；超差时按故障树核对 PA_EN 与 CODEC_CFG_REG。
+- 的数值口径为 datasheet，在 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类条件下用音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核复核；超差时按故障树核对 PA_EN 与 CODEC_CFG_REG。
 
-## 知识点 7：MP34DT05 PDM 数字麦克风常见失败模式与AUDIO_INIT_ERR（R08-HW-08-160）
+## 知识点 7：MP34DT05 PDM 数字麦克风常见失败模式与AUDIO_INIT_ERR
 
-对 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口，R08-HW-08-160，记录恢复时间，避免盲换模块。就 MP34DT05 PDM 数字麦克风 的 I2S/TDM 与 PDM 麦克风接口 而言，R08-HW-08-160，检查 DMA 缓冲所有权，恢复约 1 s。
+对 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口，记录恢复时间，避免盲换模块。就 MP34DT05 PDM 数字麦克风的 I2S/TDM 与 PDM 麦克风接口而言，检查 DMA 缓冲所有权，恢复约 1 s。
 
-- R08-HW-08-160 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-08-160） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | PA_EN I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 I2S_CTRL_REG，抓 BCLK/LRCK 与 PA_FAULT_IRQ | 按初始化顺序修复并回归 |
 | PA_FAULT | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 pdm_start 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | AUDIO_INIT_ERR | 采样率不匹配、缓冲欠载、增益削波 | 记录 16 kHz/16 bit/1 ch、BCLK 0.256 MHz、256 kbps、SNR 65.2 dB、THD 1.0538% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-HW-08-160 的边界测试覆盖 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类 与 PA_FAULT / AUDIO_INIT_ERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 PDM 16 kHz/16 bit/1 ch、SNR 65.2 dB、THD 1.0538%、0 W/0 Ω PDM 类与 PA_FAULT / AUDIO_INIT_ERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-08-160）：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 PA_FAULT 与 AUDIO_INIT_ERR；修复前后写回复盘表。
+- 边界清单：3.3 V ±2%、25°C 至高温、满载/满缓冲与断电注入、异常 PA_FAULT 与 AUDIO_INIT_ERR；修复前后写回复盘表。
 
-## 交叉链接（R08-HW-08-160）
+## 交叉链接
 
-> 以下链接把 R08-HW-08-160 中的 MP34DT05 PDM 数字麦克风 与 I2S/TDM 与 PDM 麦克风接口 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 MP34DT05 PDM 数字麦克风与 I2S/TDM 与 PDM 麦克风接口放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [C++ UVC 多摄像头同步与低延迟预览：跨平台 API 对照与移植（驱动）](/docs/software/r08-sw05-camera-isp-pipeline/128-camera-14-20-sw-cross-api-porting)（软件编程 · SW-05）
 - [实战路线·CSI 丢帧与帧率低：边缘 AI 首例与量化实验（验收）](/docs/course/r08-cr09-project-fault-route/057-camera-08-10-course-edge-ai-lab)（课程路线 · CR-09）
 - [ESP32-S3 + MAX98357A I2S 功放：跨系列能力差异对照（故障）](/docs/chips/r08-ch02-esp-media/011-audio-06-13-chip-cross-series-diff)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[122-audio-06-06-hw-i2s-pdm-interface](./122-audio-06-06-hw-i2s-pdm-interface.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[1080p30 USB UVC 摄像头：测试点与仪器探头接法（故障）](./124-camera-11-15-hw-testpoint-instrument.md)

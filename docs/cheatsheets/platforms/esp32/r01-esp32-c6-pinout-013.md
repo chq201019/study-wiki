@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C6 引脚映射速查表：GPIO22 / GPIO23（ESP32-C6-WROOM-1 · R01-013）"
-description: "ESP32-C6 引脚映射速查表：GPIO22 / GPIO23；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C6 引脚映射速查表：GPIO22 / GPIO23（ESP32-C6-WROOM-1）"
+description: "ESP32-C6 引脚映射速查表：GPIO22 / GPIO23；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-WROOM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C6 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C6 引脚映射速查表：GPIO22 / GPIO23（ESP32-C6-WROOM-1 · R01-013）
+# ESP32-C6 引脚映射速查表：GPIO22 / GPIO23（ESP32-C6-WROOM-1）
 
-> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **GPIO22 / GPIO23**：复用/功能为 通用 GPIO / 外设复用（按型号模组）；电气与使用约束：部分模组未引出，PCB 设计前核对模组 pin definitions。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **GPIO22 / GPIO23**：复用/功能为通用 GPIO / 外设复用（按型号模组）；电气与使用约束：部分模组未引出，PCB 设计前核对模组 pin definitions。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **GPIO6**（ADC1_CH6 / LP_GPIO / I2C SDA 常用）：I2C 常用 SDA；4.7kΩ 上拉到 3.3V；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **GPIO16** 支持 U0TXD；边界条件：UART0 默认 TX；日志/烧录串口；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PWM/定时器资源（ESP32-C6）**：复用/功能为 RISC-V 高性能核 160 MHz + 低功耗核 20 MHz 的定时器/PWM 通道；电气与使用约束：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C6 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C6 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-c6-pinout-005](./r01-esp32-c6-pinout-005.md)
+
+---
+
+**上一篇**：[ESP32-C6 引脚映射速查表：GPIO3（ESP32-C6-MINI-1](./r01-esp32-c6-pinout-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 引脚映射速查表：Flash/PSRAM/存储占用（ESP32-C6）（ESP3](./r01-esp32-c6-pinout-014.md)

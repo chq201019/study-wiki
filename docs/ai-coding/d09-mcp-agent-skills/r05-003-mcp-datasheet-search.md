@@ -1,9 +1,8 @@
 ---
 title: "MCP 数据手册检索工具——面向CoAP/Thread的操作与验收"
-description: "把数据手册/参考手册索引做成 MCP：按型号/章节返回原文片段与出处；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r05", "MCP/工具调用/Agent/Skills", "新写", "coap-thread", "topic/coap", "topic/thread"]
+description: "把数据手册/参考手册索引做成 MCP：按型号/章节返回原文片段与出处；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # MCP 数据手册检索工具——面向CoAP/Thread的操作与验收
 
-「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-003）。 本页按 MCP 数据手册检索工具 组织：验收命令为 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，通过标准为「检索结果含型号/版本/章节」，核验日期 2026-12-16；算例口径 种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。
+「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-003）。本页按 MCP 数据手册检索工具组织：验收命令为 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，通过标准为「检索结果含型号/版本/章节」，核验日期 2026-12-16；算例口径种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。
 
 ## 对象、参数与验收锚点：MCP 数据手册检索工具——面向CoAP…（D09-new-003）
 
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D09-new-003）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D09-new-003）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-new-003）
-- **事实 9：** 把数据手册/参考手册索引做成 MCP：按型号/章节返回原文片段与出处：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D09-new-003）
+- **事实 9：** 把数据手册/参考手册索引做成 MCP：按型号/章节返回原文片段与出处：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D09-new-003）
 - **事实 10：** 种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）（D09-new-003）
 
 ## 适用场景与风险边界：MCP 数据手册检索工具——面向CoAP…（D09-new-003）
 
-围绕「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」（记录 D09-new-003），工程对象是 CoAP 与 Thread/Matter 入网，本轮用 MCP 数据手册检索工具 把现象、证据与验收拆成可复跑步骤，种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。（记录 S9372-3669/1） 每条结论都对应 RFC 7252 CoAP 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D09-new-003）。（记录 S9372-3669/2）
+围绕「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」（记录 D09-new-003），工程对象是 CoAP 与 Thread/Matter 入网，本轮用 MCP 数据手册检索工具把现象、证据与验收拆成可复跑步骤，种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。（记录 S9372-3669/1） 每条结论都对应 RFC 7252 CoAP 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D09-new-003）。（记录 S9372-3669/2）
 
-复核清单第 D09-new-003 项：索引混入其他型号/旧版本文档（编号 S9372-3669）。 工作底稿里应保留这一条：检索结果含型号/版本/章节（D09-new-003 / S9372-3669）。 复核 D09-new-003 时逐字确认：无结果明确返回 NOT_FOUND（S9372-3669）。
+复核清单第 D09-new-003 项：索引混入其他型号/旧版本文档（编号 S9372-3669）。工作底稿里应保留这一条：检索结果含型号/版本/章节（D09-new-003 / S9372-3669）。复核 D09-new-003 时逐字确认：无结果明确返回 NOT_FOUND（S9372-3669）。
 
-结合 MCP 数据手册检索工具，导入手册并建向量/关键词索引，记录版本文档哈希；若与预期不符，按 S9372-3669 回到原始证据定位（D09-new-003）。 结合 MCP 数据手册检索工具，验证检索结果与原文逐字一致并含出处；若与预期不符，按 S9372-3669 回到原始证据定位（D09-new-003）。 本页 S9372-3669 复算样例：0x0BDC（CRC16）、20 B 载荷、-62 dBm、4 s、1292/372 token、USD 0.000834，记录于 D09-new-003。
+结合 MCP 数据手册检索工具，导入手册并建向量/关键词索引，记录版本文档哈希；若与预期不符，按 S9372-3669 回到原始证据定位（D09-new-003）。结合 MCP 数据手册检索工具，验证检索结果与原文逐字一致并含出处；若与预期不符，按 S9372-3669 回到原始证据定位（D09-new-003）。本页 S9372-3669 复算样例：0x0BDC（CRC16）、20 B 载荷、-62 dBm、4 s、1292/372 token、USD 0.000834，记录于 D09-new-003。
 
-如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」）。（记录 S9372-3669/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网 故障先读本页清单避免重复踩坑。（记录 S9372-3669/4）
+如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」）。（记录 S9372-3669/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网故障先读本页清单避免重复踩坑。（记录 S9372-3669/4）
 
-在 D09-new-003 的证据表中补一行：返回片段附 URL/文件与章节，无法检索时明确说没有，不编造寄存器。（D09-new-003）（编号 S9372-3669）。 针对 MCP 数据手册检索工具 的落地：手册 PDF 解析保留表格/寄存器位域结构，失败页标记为图片需人工查看。（D09-new-003）；把 D09-new-003 的判定结果写入 S9372-3669。 围绕 D09-new-003，CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D09-new-003）；该条对应记录编号 S9372-3669。 本页 D09-new-003 的种子算例（S9372-3669）：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（USD 0.000834）。
+在 D09-new-003 的证据表中补一行：返回片段附 URL/文件与章节，无法检索时明确说没有，不编造寄存器。（D09-new-003）（编号 S9372-3669）。针对 MCP 数据手册检索工具的落地：手册 PDF 解析保留表格/寄存器位域结构，失败页标记为图片需人工查看。（D09-new-003）；把 D09-new-003 的判定结果写入 S9372-3669。围绕 D09-new-003，CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D09-new-003）；该条对应记录编号 S9372-3669。本页 D09-new-003 的种子算例（S9372-3669）：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（USD 0.000834）。
 
-本页 D09-new-003 处理「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以 MCP 数据手册检索工具 为主线，先固定 种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。（记录 S9372-3669/5） 示例值核对行（D09-new-003 / S9372-3669）：20 B、CRC16=0x0BDC、-62 dBm、退避 4 s、token 1292/372、费用 USD 0.000834。 本页 D09-new-003 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S9372-3669/6）
+本页 D09-new-003 处理「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以 MCP 数据手册检索工具为主线，先固定种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。（记录 S9372-3669/5） 示例值核对行（D09-new-003 / S9372-3669）：20 B、CRC16=0x0BDC、-62 dBm、退避 4 s、token 1292/372、费用 USD 0.000834。本页 D09-new-003 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S9372-3669/6）
 
-检查 D09-new-003 时不要漏掉：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-new-003）；把它对应到编号 S9372-3669 的命令输出。 在 CoAP 与 Thread/Matter 入网 任务里，种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）（D09-new-003），随后用 D09-new-003/S9372-3669 的记录对照预期。 记录 D09-new-003 的关键前提：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；对应 S9372-3669 的证据文件。
+检查 D09-new-003 时不要漏掉：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-new-003）；把它对应到编号 S9372-3669 的命令输出。在 CoAP 与 Thread/Matter 入网任务里，种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）（D09-new-003），随后用 D09-new-003/S9372-3669 的记录对照预期。记录 D09-new-003 的关键前提：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；对应 S9372-3669 的证据文件。
 
 ## 实践要点速览（8 条）（D09-new-003）
 
-1. **范围与完成定义。** 处理「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」时先固定完成定义：以 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 复跑并满足「检索结果含型号/版本/章节」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D09-new-003：对象 CoAP 与 Thread/Matter 入网，方法 MCP 数据手册检索工具，验收命令 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。 本页输入标识 mcp-datasheet-search，来源锚点 RFC 7252 CoAP，算例/预算 种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834） 仅用于说明计算口径。 核验口径 D09-new-003：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D09-new-003：先执行 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 检索结果含型号/版本/章节 与异常路径；保留 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D09-new-003）：检索结果含型号/版本/章节；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：索引混入其他型号/旧版本文档；次级风险：返回改写内容而非原文。两者都应写成反例/失败注入并加入回归集。 反例记录（D09-new-003）：索引混入其他型号/旧版本文档；次级风险 返回改写内容而非原文。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834） 记录。 边界记录（D09-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D09-new-003）：下次重跑 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「MCP 数据手册检索工具——面向CoAP/Thread的操作与验收」时先固定完成定义：以 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 复跑并满足「检索结果含型号/版本/章节」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D09-new-003：对象 CoAP 与 Thread/Matter 入网，方法 MCP 数据手册检索工具，验收命令 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。本页输入标识 mcp-datasheet-search，来源锚点 RFC 7252 CoAP，算例/预算种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834） 仅用于说明计算口径。核验口径 D09-new-003：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D09-new-003：先执行 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖检索结果含型号/版本/章节与异常路径；保留 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D09-new-003）：检索结果含型号/版本/章节；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：索引混入其他型号/旧版本文档；次级风险：返回改写内容而非原文。两者都应写成反例/失败注入并加入回归集。反例记录（D09-new-003）：索引混入其他型号/旧版本文档；次级风险返回改写内容而非原文。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834） 记录。边界记录（D09-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D09-new-003）：下次重跑 `pdftotext -layout esp32-s3_technical_reference_manual_en.pdf -…`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D09-new-003）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 MCP 数据手册检索工具 的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-003）。
+以下命令按 CoAP 与 Thread/Matter 入网与 MCP 数据手册检索工具的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-003）。
 
 ```bash
 pdftotext -layout esp32-s3_technical_reference_manual_en.pdf - | head -80
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D09-new-003）
 
-- **误区 1：** 把「索引混入其他型号/旧版本文档」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-003）。 纠正：返回改写内容而非原文（记录 D09-new-003）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D09-new-003）。 纠正：表格解析错位导致位域错误（记录 D09-new-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 返回改写内容而非原文，必须保留失败输出与 diff（D09-new-003）。 纠正：无法找到时编造答案（记录 D09-new-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834） 仅作口径说明，上板需仪器与环境记录（D09-new-003）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D09-new-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-003）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D09-new-003）。
+- **误区 1：** 把「索引混入其他型号/旧版本文档」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-003）。纠正：返回改写内容而非原文（记录 D09-new-003）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D09-new-003）。纠正：表格解析错位导致位域错误（记录 D09-new-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖返回改写内容而非原文，必须保留失败输出与 diff（D09-new-003）。纠正：无法找到时编造答案（记录 D09-new-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9372 示例：帧长 20 B、CRC16=0x0BDC、RSSI -62 dBm、退避 4 s、输入约 1292 token/输出约 372 token（示例单价折算 USD 0.000834） 仅作口径说明，上板需仪器与环境记录（D09-new-003）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D09-new-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-003）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D09-new-003）。
 
 ## 交付前自查（D09-new-003）
 
@@ -164,7 +163,7 @@ git diff --stat && git diff --check
 
 ## 关联页面（D09-new-003）
 
-- R05 配套深化页：[r05-deepen-003-mcp-datasheet-search-handoff.md](r05-deepen-003-mcp-datasheet-search-handoff.md)
+- 配套深化页：[r05-deepen-003-mcp-datasheet-search-handoff.md](r05-deepen-003-mcp-datasheet-search-handoff.md)
 - 同模块关联：[r05-012-agent-handoff-protocol.md](r05-012-agent-handoff-protocol.md)
 - 跨模块阅读 D12：[r05-001-token-metering-mqtt.md](../d12-cost-quota/r05-001-token-metering-mqtt.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D09-new-003）
 
-以下来源用于「MCP 数据手册检索工具——面向CoAP…」R05 口径核对（记录 D09-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「MCP 数据手册检索工具——面向CoAP…」 口径核对（记录 D09-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-003）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-003）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-003）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-003）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-003）
+
+---
+
+**上一篇**：[Wi-Fi STA/AP 配网与断连场景下的MCP 串口日志工具](./r05-002-mcp-serial-monitor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：MCP 寄存器映射查询工具（抓包分析）](./r05-004-mcp-register-map.md)

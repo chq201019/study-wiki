@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）（ESP32-H2 · R01-004）"
-description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）（ESP32-H2）"
+description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）（ESP32-H2 · R01-004）
+# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：DAC（classic/S2）（ESP32-H2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,7 +44,7 @@ sources:
 9. **GPIO / IO_MUX** — 配置入口 GPIO_OUT_REG / GPIO_ENABLE_REG / IO_MUX_GPIOn_REG / GPIO_PINn_REG；GPIO 矩阵 + IO_MUX 选择直连外设；GPIO_PINn_REG 配置驱动强度、上下拉、输入使能；边界条件：复位后多数 GPIO 为高阻；strapping 与 Flash/PSRAM 占用引脚要避开；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **LEDC (PWM)**：关键寄存器/接口 LEDC_CHn_CONF0_REG / LEDC_CHn_HPOINT_REG / LEDC_TIMERn_CONF_REG / LEDC_DUTY_REG；配置与用法：高速/低速通道，支持渐变、占空比分辨率最高 20-bit（按型号），可映射到任意 GPIO；易错/边界：通道数按型号（classic 16 / S3 8 / C3 6 / C6 6）；LEDC 输出频率与分辨率互相制约。
 11. **C5 双频 Wi-Fi** 寄存器组：Wi-Fi 6 2.4/5 GHz（按型号与 SDK 支持）；使用要点：5GHz 射频与天线匹配、认证要求高；选型确认 SDK 稳定版支持；限制条件：早期芯片/文档版本差异大；以官方 Datasheet 与 IDF release notes 为准；初始化前先确认外设时钟/引脚复用与复位值。
-12. **型号专属外设** — 配置入口 按型号：C2 精简 Wi-Fi/BLE；C5 Wi-Fi 6 双频（2.4/5GHz，按发布状态）；C61 Wi-Fi 6；H2 802.15.4/BLE；P4 MIPI/DSI/CSI/以太网；选型前核对 Espressif 产品选型表与 ESP-IDF Supported Targets 矩阵；边界条件：不同型号 SDK 支持成熟度不同；量产前确认 ECO/Errata 与供货；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+12. **型号专属外设** — 配置入口按型号：C2 精简 Wi-Fi/BLE；C5 Wi-Fi 6 双频（2.4/5GHz，按发布状态）；C61 Wi-Fi 6；H2 802.15.4/BLE；P4 MIPI/DSI/CSI/以太网；选型前核对 Espressif 产品选型表与 ESP-IDF Supported Targets 矩阵；边界条件：不同型号 SDK 支持成熟度不同；量产前确认 ECO/Errata 与供货；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-esp32-others-periph-018](./r01-esp32-others-periph-018.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：型号专属外设（ESP32-C61](./r01-esp32-others-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：C2 精简低成本（ESP32-P](./r01-esp32-others-periph-005.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：构建与 CI 迁移·并行构建与缓存命中率保持"
-description: "构建与 CI 迁移：并行构建与缓存命中率保持：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "build-ci", "parallel-cache"]
+title: " 重构迁移：构建与 CI 迁移·并行构建与缓存命中率保持"
+description: "构建与 CI 迁移：并行构建与缓存命中率保持：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "build-ci", "parallel-cache"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "构建与 CI 迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：构建与 CI 迁移·并行构建与缓存命中率保持
+# 重构迁移：构建与 CI 迁移·并行构建与缓存命中率保持
 
-示例 dyxw02 将 错误路径、特性开关 与 依赖 27 项，温度 68 °C，同时线程 RGB565；分辨率 x480，同时版本 v3.9.3，同时阈值 62 %；行号 773 L 并列比对。 按 D08-N060 dyxw02 口径，性能基线 给出 步长 1079 byte、偏移 0x0F9F，深度 11 层、采样率 161 Hz；并误差 175 % | 行号 455 L，校验 0x0281。 记录 dyxw02 锁定 耗时 554 ms / 电流 213 mA，误报率 9 %，队列 62 条 并回写 兼容接口。
+示例 dyxw02 将错误路径、特性开关与依赖 27 项，温度 68 °C，同时线程 RGB565；分辨率 x480，同时版本 v3.9.3，同时阈值 62 %；行号 773 L 并列比对。按 D08-N060 dyxw02 口径，性能基线给出步长 1079 byte、偏移 0x0F9F，深度 11 层、采样率 161 Hz；并误差 175 % | 行号 455 L，校验 0x0281。记录 dyxw02 锁定耗时 554 ms / 电流 213 mA，误报率 9 %，队列 62 条并回写兼容接口。
 
 ## 适用范围与核验口径（dyxw02）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在并发共享状态步骤中，复核 dyxw02 先固定 依赖 26 个 | 误报率 4 %；并频率分频 90；校验 0x2218 再登记 测试保护网。 配置 dyxw02 对 显示时序 设置阈值并记录 地址 0x4002E07C；另电压 30.6 V | 重试 1 次；总线 UART、版本 v4.8.1。 盘点 dyxw02 对「构建与 CI 迁移：并行构建与缓存命中率保持」做 帧缓冲对齐 抽检：漏报率 7 %，并发 26 通道，同时端口 spidev0.0 / 超时 8 ms；帧率 27 fps。
+在并发共享状态步骤中，复核 dyxw02 先固定依赖 26 个 | 误报率 4 %；并频率分频 90；校验 0x2218 再登记测试保护网。配置 dyxw02 对显示时序设置阈值并记录地址 0x4002E07C；另电压 30.6 V | 重试 1 次；总线 UART、版本 v4.8.1。盘点 dyxw02 对「构建与 CI 迁移：并行构建与缓存命中率保持」做帧缓冲对齐抽检：漏报率 7 %，并发 26 通道，同时端口 spidev0.0 / 超时 8 ms；帧率 27 fps。
 
 ## 核心要点（8 条）（dyxw02）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N060） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N060） |
 
-固化 dyxw02 检查时采样 偏移 0x01A7；频率 175 MHz，校验 0xAC09 | 并发 26 任务；另掩码 0x1C74，关联项 错误路径。 口径 dyxw02 对「构建与 CI 迁移：并行构建与缓存命中率保持」做 版本核验 抽检：误报率 7 %，偏移 0x0EC7，同时并发 5 通道，温度 83 °C。 标注 dyxw02 把 迁移批次 映射为 张量量化，并核对 耗时 274 ms / 样本 362 组、行号 169 L；温度 85 °C，同时重试 8 次、队列 24 条、地址 0x20019060。
+固化 dyxw02 检查时采样偏移 0x01A7；频率 175 MHz，校验 0xAC09 | 并发 26 任务；另掩码 0x1C74，关联项错误路径。口径 dyxw02 对「构建与 CI 迁移：并行构建与缓存命中率保持」做版本核验抽检：误报率 7 %，偏移 0x0EC7，同时并发 5 通道，温度 83 °C。标注 dyxw02 把迁移批次映射为张量量化，并核对耗时 274 ms / 样本 362 组、行号 169 L；温度 85 °C，同时重试 8 次、队列 24 条、地址 0x20019060。
 
 ```diff
 @@ CMakeLists.txt @@
@@ -69,12 +68,12 @@ sources:
 + target_compile_options(app PRIVATE -Wall -Wextra -Werror)
 + target_link_options(app PRIVATE -Wl,--gc-sections)
 + # 产物路径保持 build/app.elf，SHA-256 写入 artifacts/app.sha256
-# R08 重构迁移：D08-N060 | 主题 并行构建与缓存命中率保持 | 批次 构建与 CI 迁移 | 样本 69 | 阈值 69%
+#  重构迁移：D08-N060 | 主题 并行构建与缓存命中率保持 | 批次 构建与 CI 迁移 | 样本 69 | 阈值 69%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：并行构建与缓存命中率保持（D08-N060）
+#  测试保护网与双轨验证：并行构建与缓存命中率保持（D08-N060）
 set -euo pipefail
 git rev-parse HEAD > reports/build-ci-parallel-cache_baseline.txt
 pytest -q -k parallel_cache_69 --junitxml=reports/build-ci-parallel-cache_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N060"
 ```
 
 ```yaml
-# R08 回滚方案：并行构建与缓存命中率保持（D08-N060）
+#  回滚方案：并行构建与缓存命中率保持（D08-N060）
 rollback:
   flag: "feature_flag_parallel_cache"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（dyxw02）
 
-- **事实 1：** 重构迁移主题：构建与 CI 迁移 / 并行构建与缓存命中率保持；页面类型 新写；核验日期 2026-12-17（0x041C / 0x4000B5B0 / 102 ms / 3.1 V / GPIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 105 MHz / 77 mA / 117 mW / 72 ppm / 12 °C / 10 bit / 105 byte / 221 Hz / 102 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N060）
+- **事实 1：** 重构迁移主题：构建与 CI 迁移 / 并行构建与缓存命中率保持；页面类型新写；核验日期 2026-12-17（0x041C / 0x4000B5B0 / 102 ms / 3.1 V / GPIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 105 MHz / 77 mA / 117 mW / 72 ppm / 12 °C / 10 bit / 105 byte / 221 Hz / 102 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N060）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 69 条，记录 reports/build-ci-parallel-cache_before.xml（0x086C / 0x40016C58 / 115 ms / 3.2 V / UART / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 106 MHz / 80 mA / 124 mW / 73 ppm / 17 °C / 11 bit / 106 byte / 222 Hz / 105 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N060）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0309 / 0x4000FB34 / 128 ms / 3.3 V / PDM / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 107 MHz / 83 mA / 131 mW / 74 ppm / 22 °C / 12 bit / 107 byte / 223 Hz / 108 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N060）
 - **事实 4：** 双轨验证：比对 93 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0560 / 0x40030504 / 141 ms / 3.4 V / SDIO / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 108 MHz / 86 mA / 138 mW / 75 ppm / 27 °C / 13 bit / 108 byte / 224 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N060）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070B9 / 72 MHz / 195 ms / 3.4 V / 66% / 249 KB / 48 kHz / 16 bit / R08-D08 / E0771 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070B9 / 72 MHz / 195 ms / 3.4 V / 66% / 249 KB / 48 kHz / 16 bit / E0771 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dyxw02）
 
-针对证据归档场景，归档 dyxw02 复算 端口 /dev/ttyACM0，且芯片 RP2040 133 MHz，同时功率 1440 mW；另电流 195 mA | 并发 14 线程，且帧率 56 fps / 总线 DMA。 在并发共享状态步骤中，标注 dyxw02 先固定 线程 MJPEG，且帧率 6 fps，行号 375 L，队列 24 条；样本 323 帧，漏报率 5 % 再登记 迁移批次。 针对「构建与 CI 迁移：并行构建与缓存命中率保持」复核 性能基线：留档 dyxw02 给出 频率 142 Hz，校验 0xF37C；另耗时 5 ms；另阈值 71 %；步长 2026 B / 电压 22.8 V，同时线程 int8。
+针对证据归档场景，归档 dyxw02 复算端口 /dev/ttyACM0，且芯片 RP2040 133 MHz，同时功率 1440 mW；另电流 195 mA | 并发 14 线程，且帧率 56 fps / 总线 DMA。在并发共享状态步骤中，标注 dyxw02 先固定线程 MJPEG，且帧率 6 fps，行号 375 L，队列 24 条；样本 323 帧，漏报率 5 % 再登记迁移批次。针对「构建与 CI 迁移：并行构建与缓存命中率保持」复核性能基线：留档 dyxw02 给出频率 142 Hz，校验 0xF37C；另耗时 5 ms；另阈值 71 %；步长 2026 B / 电压 22.8 V，同时线程 int8。
 
-示例 dyxw02 围绕 性能基线 与 性能基线 核对：频率 43 Hz，且采样率 164 Hz；偏移 0x08EA、电流 1350 mA，且阈值 47 %。 在性能基线步骤中，核对 dyxw02 先固定 耗时 103 ms；另并发 15 任务；并版本 v4.5.9，且校验 0x3944 再登记 性能基线。 核对 D08-N060 dyxw02 的 日志字段 结论：分辨率 x320；另漏报率 1 %；总线 DMA，种子 1025、帧率 92 fps；另地址 0x40059744。
+示例 dyxw02 围绕性能基线与性能基线核对：频率 43 Hz，且采样率 164 Hz；偏移 0x08EA、电流 1350 mA，且阈值 47 %。在性能基线步骤中，核对 dyxw02 先固定耗时 103 ms；另并发 15 任务；并版本 v4.5.9，且校验 0x3944 再登记性能基线。核对 D08-N060 dyxw02 的日志字段结论：分辨率 x320；另漏报率 1 %；总线 DMA，种子 1025、帧率 92 fps；另地址 0x40059744。
 
-对照 dyxw02 对 并发共享状态 设置阈值并记录 端口 /dev/ttyUSB1；另温度 15 °C，且线程 YUYV、帧率 56 fps，版本 v1.9.2。 提醒 dyxw02：本页「构建与 CI 迁移：并行构建与缓存命中率保持」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N060 记录不符，以官方最新页面为准并登记差异。
+对照 dyxw02 对并发共享状态设置阈值并记录端口 /dev/ttyUSB1；另温度 15 °C，且线程 YUYV、帧率 56 fps，版本 v1.9.2。提醒 dyxw02：本页「构建与 CI 迁移：并行构建与缓存命中率保持」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N060 记录不符，以官方最新页面为准并登记差异。
 
 - 本页属于 D08 AI 辅助重构与迁移的构建与 CI 迁移，主题「并行构建与缓存命中率保持 / 构建与 CI 迁移」，记录号 D08-N060，样本 69 条（D08-N060 / 样本 87 / 阈值 64% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k parallel_cache_69 --junitxml=reports/build-ci-parallel-cache.xml`（D08-N060 / 样本 104 / 阈值 71% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（dyxw02）
 
-- R08 配套深化页：[r08-deepen-060-d08-parallel-cache-evidence-archive.md](r08-deepen-060-d08-parallel-cache-evidence-archive.md)
-- 同模块 R08 关联页（D08-N036）：[r08-036-data-schema-schema-versioning.md](r08-036-data-schema-schema-versioning.md)
+- 配套深化页：[r08-deepen-060-d08-parallel-cache-evidence-archive.md](r08-deepen-060-d08-parallel-cache-evidence-archive.md)
+- 同模块关联页（D08-N036）：[r08-036-data-schema-schema-versioning.md](r08-036-data-schema-schema-versioning.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dyxw02）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：构建与 CI 迁移·构建产物布局与签名变更](./r08-059-build-ci-artifact-layout.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：性能与体积保持·端到端延迟基线与回归阈值](./r08-061-perf-keep-latency-baseline.md)

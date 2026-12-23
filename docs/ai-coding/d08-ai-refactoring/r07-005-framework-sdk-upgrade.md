@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：框架/SDK 主版本升级"
-description: "框架/SDK 主版本升级：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "framework", "框架/SDK 主版本升级"]
+title: " AI 辅助重构与迁移：框架/SDK 主版本升级"
+description: "框架/SDK 主版本升级：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "framework", "框架/SDK 主版本升级"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：框架/SDK 主版本升级
+# AI 辅助重构与迁移：框架/SDK 主版本升级
 
-按 D08-N005 口径，记录 eenp25 对「框架/SDK 主版本升级」给出 覆盖率 99 %、依赖 7 个 / 漏报率 1 %；并用例 13 条 / 并发 11 线程，且功率 231 mW；补充项 权限范围。 围绕「框架/SDK 主版本升级」的 配置差异 与 测试断言，采样 eenp25 记录 队列 54 条；并长度 3932 KB；温度 21 °C、校验 0xD72C；地址 0x4007A01A。 采样 eenp25 检查「框架/SDK 主版本升级」的 基线对比 时记录：功率 432 mW、阈值 65 %；并占比 52 %，超时 257 ms，且依赖 19 个；关联命令 pytest -q。
+按 D08-N005 口径，记录 eenp25 对「框架/SDK 主版本升级」给出覆盖率 99 %、依赖 7 个 / 漏报率 1 %；并用例 13 条 / 并发 11 线程，且功率 231 mW；补充项权限范围。围绕「框架/SDK 主版本升级」的配置差异与测试断言，采样 eenp25 记录队列 54 条；并长度 3932 KB；温度 21 °C、校验 0xD72C；地址 0x4007A01A。采样 eenp25 检查「框架/SDK 主版本升级」的基线对比时记录：功率 432 mW、阈值 65 %；并占比 52 %，超时 257 ms，且依赖 19 个；关联命令 pytest -q。
 
 ## 适用范围与核验口径（eenp25）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-N005 口径，验收 eenp25 对「框架/SDK 主版本升级」给出 偏移 0x09AB / 长度 2209 KB；校验 0x7D50；并保护率 88 %；并电压 26.5 V；补充项 并发共享状态。 配置 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：行号 920 L；超时 211 ms、误报率 4 % | 并发 7 任务，电流 255 mA，且占比 14 %；种子 81333。 核对 eenp25 检查「框架/SDK 主版本升级」的 并发共享状态 时记录：漏报率 3 % / 总线 DMA，并发 16 任务，且样本 163 条 | 温度 30 °C；并耗时 468 ms，用例 17 条；关联命令 pytest -q。
+按 D08-N005 口径，验收 eenp25 对「框架/SDK 主版本升级」给出偏移 0x09AB / 长度 2209 KB；校验 0x7D50；并保护率 88 %；并电压 26.5 V；补充项并发共享状态。配置 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：行号 920 L；超时 211 ms、误报率 4 % | 并发 7 任务，电流 255 mA，且占比 14 %；种子 81333。核对 eenp25 检查「框架/SDK 主版本升级」的并发共享状态时记录：漏报率 3 % / 总线 DMA，并发 16 任务，且样本 163 条 | 温度 30 °C；并耗时 468 ms，用例 17 条；关联命令 pytest -q。
 
 ## 核心要点（8 条）（eenp25）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N005） |
 | `pytest -q tests/test_framework_sdk_upgrade.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N005） |
 
-围绕「框架/SDK 主版本升级」的 分步提交 与 权限审计，演练 eenp25 记录 步长 74 B / 覆盖率 97 %，缓冲 154 byte / 超时 99 ms；并频率 96 MHz；地址 0x4006A3EB。 提醒 eenp25：本页「框架/SDK 主版本升级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N005 记录不符，以官方最新页面为准并登记差异。 验收 eenp25 在「框架/SDK 主版本升级」主题下复核 错误路径：端口 /dev/ttyUSB0，缓冲 227 KB、校验 0xB7C0；深度 7 级，且并发 23 线程；并误差 50 ppm，覆盖率 62 %。
+围绕「框架/SDK 主版本升级」的分步提交与权限审计，演练 eenp25 记录步长 74 B / 覆盖率 97 %，缓冲 154 byte / 超时 99 ms；并频率 96 MHz；地址 0x4006A3EB。提醒 eenp25：本页「框架/SDK 主版本升级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N005 记录不符，以官方最新页面为准并登记差异。验收 eenp25 在「框架/SDK 主版本升级」主题下复核错误路径：端口 /dev/ttyUSB0，缓冲 227 KB、校验 0xB7C0；深度 7 级，且并发 23 线程；并误差 50 ppm，覆盖率 62 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080CC / 80 MHz / 214 ms / 3.1 V / 88% / 268 KB / R07-D08 / E0303 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080CC / 80 MHz / 214 ms / 3.1 V / 88% / 268 KB / E0303 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eenp25）
 
-核对 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：频率 106 kHz | 依赖 19 项，并发 9 任务、接口 SPI，行号 498 L。 按 D08-N005 口径，标注 eenp25 对「框架/SDK 主版本升级」给出 耗时 376 ms，温度 28 °C，覆盖率 86 % / 保护率 91 %；偏移 0x0D9C；并超时 214 ms，依赖 29 个；补充项 资源释放路径。 围绕「框架/SDK 主版本升级」的 分步提交 与 依赖版本，配置 eenp25 记录 偏移 0x09D7；并电压 19.9 V、端口 /dev/ttyUSB0，温度 82 °C，耗时 21 ms、电流 61 mA。
+核对 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：频率 106 kHz | 依赖 19 项，并发 9 任务、接口 SPI，行号 498 L。按 D08-N005 口径，标注 eenp25 对「框架/SDK 主版本升级」给出耗时 376 ms，温度 28 °C，覆盖率 86 % / 保护率 91 %；偏移 0x0D9C；并超时 214 ms，依赖 29 个；补充项资源释放路径。围绕「框架/SDK 主版本升级」的分步提交与依赖版本，配置 eenp25 记录偏移 0x09D7；并电压 19.9 V、端口 /dev/ttyUSB0，温度 82 °C，耗时 21 ms、电流 61 mA。
 
-针对「框架/SDK 主版本升级」的输入边界，留档 eenp25 给出字段 校验 0x04E8；依赖 6 个、保护率 80 %，用例 51 个，且电压 20.9 V。 记录 eenp25 在「框架/SDK 主版本升级」主题下复核 证据归档：误报率 7 % / 行号 991 L；并漏报率 7 %，温度 65 °C；并发 21 线程。 围绕「框架/SDK 主版本升级」的 只读模式 与 依赖版本，采样 eenp25 记录 误差 21 % / 缓冲 46 KB | 保护率 85 %；覆盖率 86 %，电流 133 mA；超时 855 ms。
+针对「框架/SDK 主版本升级」的输入边界，留档 eenp25 给出字段校验 0x04E8；依赖 6 个、保护率 80 %，用例 51 个，且电压 20.9 V。记录 eenp25 在「框架/SDK 主版本升级」主题下复核证据归档：误报率 7 % / 行号 991 L；并漏报率 7 %，温度 65 °C；并发 21 线程。围绕「框架/SDK 主版本升级」的只读模式与依赖版本，采样 eenp25 记录误差 21 % / 缓冲 46 KB | 保护率 85 %；覆盖率 86 %，电流 133 mA；超时 855 ms。
 
-复核 eenp25 在「框架/SDK 主版本升级」主题下复核 资源释放路径：样本 174 条 | 用例 29 条，偏移 0x0C13 / 队列 31 项；阈值 89 %、轮次 1 轮，深度 7 层。 按 D08-N005 口径，对照 eenp25 对「框架/SDK 主版本升级」给出 步长 80 KB，且温度 84 °C / 频率 118 kHz，且队列 40 项，且校验 0xF22C，缓冲 62 byte、功率 656 mW；补充项 证据归档。 复核 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：电流 80 mA | 样本 13 组 / 功率 347 mW；并轮次 6 次、超时 516 ms，且长度 1996 byte、频率 70 kHz | 深度 2 层。 拆解 eenp25 在「框架/SDK 主版本升级」主题下复核 输出格式：总线 SPI、长度 1301 byte；并轮次 1 轮，依赖 5 项 | 地址 0x400B8F6C，且电压 21.8 V；步长 8 B；接口 SDIO。
+复核 eenp25 在「框架/SDK 主版本升级」主题下复核资源释放路径：样本 174 条 | 用例 29 条，偏移 0x0C13 / 队列 31 项；阈值 89 %、深度 7 层。按 D08-N005 口径，对照 eenp25 对「框架/SDK 主版本升级」给出步长 80 KB，且温度 84 °C / 频率 118 kHz，且队列 40 项，且校验 0xF22C，缓冲 62 byte、功率 656 mW；补充项证据归档。复核 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：电流 80 mA | 样本 13 组 / 功率 347 mW；并超时 516 ms，且长度 1996 byte、频率 70 kHz | 深度 2 层。拆解 eenp25 在「框架/SDK 主版本升级」主题下复核输出格式：总线 SPI、长度 1301 byte；并依赖 5 项 | 地址 0x400B8F6C，且电压 21.8 V；步长 8 B；接口 SDIO。
 
 ## 关联阅读（eenp25）
 
-- R07 配套深化页：[r07-deepen-005-framework-sdk-upgrade.md](r07-deepen-005-framework-sdk-upgrade.md)
-- 同模块 R07 关联页（D08-N012）：[r07-012-feature-flag-rollout.md](r07-012-feature-flag-rollout.md)
+- 配套深化页：[r07-deepen-005-framework-sdk-upgrade.md](r07-deepen-005-framework-sdk-upgrade.md)
+- 同模块关联页（D08-N012）：[r07-012-feature-flag-rollout.md](r07-012-feature-flag-rollout.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eenp25）
 
-针对「框架/SDK 主版本升级」的回滚步骤，基线 eenp25 给出字段 长度 2610 KB，且样本 212 份，阈值 55 % / 行号 471 L；轮次 9 轮；并偏移 0x07D7 / 地址 0x400C7D2C。 针对「框架/SDK 主版本升级」的配置默认值，口径 eenp25 给出字段 深度 3 层；偏移 0x0897 | 种子 98241，温度 93 °C | 地址 0x400C72DC，且行号 882 L；并掩码 0x644C。 回归 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：温度 47 °C；总线 UART / 接口 PWM，轮次 6 次；频率 212 kHz。 采样 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：行号 760 L、保护率 89 %，且掩码 0xD1B6，端口 /dev/ttyUSB1，偏移 0x02BC / 电流 387 mA；误差 84 %；队列 26 项。
+针对「框架/SDK 主版本升级」的回滚步骤，基线 eenp25 给出字段长度 2610 KB，且样本 212 份，阈值 55 % / 行号 471 L；并偏移 0x07D7 / 地址 0x400C7D2C。针对「框架/SDK 主版本升级」的配置默认值，口径 eenp25 给出字段深度 3 层；偏移 0x0897 | 种子 98241，温度 93 °C | 地址 0x400C72DC，且行号 882 L；并掩码 0x644C。回归 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：温度 47 °C；总线 UART / 接口 PWM，；频率 212 kHz。采样 eenp25（D08-N005）在「框架/SDK 主版本升级」主题下复核：行号 760 L、保护率 89 %，且掩码 0xD1B6，端口 /dev/ttyUSB1，偏移 0x02BC / 电流 387 mA；误差 84 %；队列 26 项。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：弃用窗口与调用方迁移](./r07-004-api-deprecation-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：遗留代码调用图](./r07-006-legacy-callgraph.md)

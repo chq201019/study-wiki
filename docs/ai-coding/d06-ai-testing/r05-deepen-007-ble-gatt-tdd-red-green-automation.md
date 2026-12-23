@@ -1,12 +1,10 @@
 ---
 title: "深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理"
-description: "自动化脚本与批处理：围绕「TDD 红绿重构循环模板：BLE GATT验证矩阵」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "ble-gatt", "topic/ble"]
+description: "自动化脚本与批处理：围绕「TDD 红绿重构循环模板：BLE GATT验证矩阵」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-007-ble-gatt-tdd-red-green.md"
 sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF ESP32-C6 蓝牙文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理
+# TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理
 
-「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-007）。 本页按 TDD 红绿重构循环 组织：验收命令为 `bluetoothctl`，通过标准为「TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）（补充：见「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」）。」，核验日期 2026-12-16；算例口径 种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）。
+「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-007）。本页按 TDD 红绿重构循环组织：验收命令为 `bluetoothctl`，通过标准为「TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）（补充：见「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」）。」，核验日期 2026-12-16；算例口径种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）。
 
 ## 工程锚点表：深化：TDD 红绿重构循环模板：BLE…（D06-deepen-007）
 
@@ -29,7 +27,7 @@ sources:
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D06-deepen-007 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D06-deepen-007 |
 | 主验证命令 | `bluetoothctl` · 记录 D06-deepen-007 |
-| 验收指标 | TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。 · 记录 D06-deepen-007 |
+| 验收指标 | TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。· 记录 D06-deepen-007 |
 | 适用版本/核验日期 | nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4；核验日期：2026-12-16 · 记录 D06-deepen-007 |
 
 ## 关键字段与命令速查表：深化：TDD 红绿重构循环模板：BLE…（D06-deepen-007）
@@ -62,34 +60,34 @@ sources:
 
 ## 场景说明与限制条件：深化：TDD 红绿重构循环模板：BLE…（D06-deepen-007）
 
-「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」（D06-deepen-007）不假设读者记住手册细节，先把 BLE GATT/GAP 连接与通知 的寄存器/协议字段与 TDD 红绿重构循环 的观测点放到同一证据目录。（记录 S6746-2542/1） 把正常与异常现象都转为可判定条目，并保存到 BLE GATT/GAP 连接与通知 的证据目录；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节。（记录 S6746-2542/2）
+「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」（D06-deepen-007）不假设读者记住手册细节，先把 BLE GATT/GAP 连接与通知的寄存器/协议字段与 TDD 红绿重构循环的观测点放到同一证据目录。（记录 S6746-2542/1） 把正常与异常现象都转为可判定条目，并保存到 BLE GATT/GAP 连接与通知的证据目录；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节。（记录 S6746-2542/2）
 
-围绕 D06-deepen-007，连接保持 10 min 无断开；该条对应记录编号 S6746-2542。 将 为待修缺陷写最小失败测试并确认失败原因正确 列为 D06-deepen-007 的必填证据（编号 S6746-2542）。 复核 D06-deepen-007 时逐字确认：TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。（D06-deepen-007）（S6746-2542）。
+围绕 D06-deepen-007，连接保持 10 min 无断开；该条对应记录编号 S6746-2542。将为待修缺陷写最小失败测试并确认失败原因正确列为 D06-deepen-007 的必填证据（编号 S6746-2542）。复核 D06-deepen-007 时逐字确认：TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。（D06-deepen-007）（S6746-2542）。
 
-针对 TDD 红绿重构循环 的落地：网络协议模块可纯函数化（构帧/解帧/校验和/状态机转移）在主机上测，再用少量硬件在环测集成。（D06-deepen-007）；把 D06-deepen-007 的判定结果写入 S6746-2542。 结合 TDD 红绿重构循环，测试断言具体错误类型/错误码，而非仅断言抛异常，防止错误路径被吞。（D06-deepen-007）；若与预期不符，按 S6746-2542 回到原始证据定位（D06-deepen-007）。 对 D06-deepen-007 的预算口径（S6746-2542）：输入 1466 token、输出 146 token、折算 USD 0.000615；伴随 0xC23A/34 B/-76 dBm/2 s 的复算参数。
+针对 TDD 红绿重构循环的落地：网络协议模块可纯函数化（构帧/解帧/校验和/状态机转移）在主机上测，再用少量硬件在环测集成。（D06-deepen-007）；把 D06-deepen-007 的判定结果写入 S6746-2542。结合 TDD 红绿重构循环，测试断言具体错误类型/错误码，而非仅断言抛异常，防止错误路径被吞。（D06-deepen-007）；若与预期不符，按 S6746-2542 回到原始证据定位（D06-deepen-007）。对 D06-deepen-007 的预算口径（S6746-2542）：输入 1466 token、输出 146 token、折算 USD 0.000615；伴随 0xC23A/34 B/-76 dBm/2 s 的复算参数。
 
-事实依据来自 Bluetooth SIG 规范页 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（补充：见「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」）。（记录 S6746-2542/3） 记录 D06-deepen-007 的下一步：按 `bluetoothctl` 复跑并保存输出；若仍失败，把 先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿 写成最小反例。（记录 S6746-2542/4）
+事实依据来自 Bluetooth SIG 规范页与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（补充：见「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」）。（记录 S6746-2542/3） 记录 D06-deepen-007 的下一步：按 `bluetoothctl` 复跑并保存输出；若仍失败，把先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿写成最小反例。（记录 S6746-2542/4）
 
-具体到 D06-deepen-007：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D06-deepen-007）。 从 BLE GATT/GAP 连接与通知 的观测点出发，CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D06-deepen-007）；D06-deepen-007 的复跑结果记入 S6746-2542。 工作底稿里应保留这一条：种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）（D06-deepen-007）（D06-deepen-007 / S6746-2542）。 示例值核对行（D06-deepen-007 / S6746-2542）：34 B、CRC16=0xC23A、-76 dBm、退避 2 s、token 1466/146、费用 USD 0.000615。
+具体到 D06-deepen-007：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D06-deepen-007）。从 BLE GATT/GAP 连接与通知的观测点出发，CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D06-deepen-007）；D06-deepen-007 的复跑结果记入 S6746-2542。工作底稿里应保留这一条：种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）（D06-deepen-007）（D06-deepen-007 / S6746-2542）。示例值核对行（D06-deepen-007 / S6746-2542）：34 B、CRC16=0xC23A、-76 dBm、退避 2 s、token 1466/146、费用 USD 0.000615。
 
-页面 D06-deepen-007 面向需要交付结果的读者：核心是 BLE GATT/GAP 连接与通知 的 TDD 红绿重构循环，参数按 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节 核对，种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）。（记录 S6746-2542/5） 编号 S6746-2542（D06-deepen-007）的算例条件：CRC16=0xC23A，帧长 34 B，信号 -76 dBm，重试退避 2 s，预算 1466+146 token（USD 0.000615）。 本页 D06-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S6746-2542/6）
+页面 D06-deepen-007 面向需要交付结果的读者：核心是 BLE GATT/GAP 连接与通知的 TDD 红绿重构循环，参数按 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节核对，种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）。（记录 S6746-2542/5） 编号 S6746-2542（D06-deepen-007）的算例条件：CRC16=0xC23A，帧长 34 B，信号 -76 dBm，重试退避 2 s，预算 1466+146 token（USD 0.000615）。本页 D06-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S6746-2542/6）
 
-对 D06-deepen-007 的验收而言，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；核对通过后登记 S6746-2542。 面向 BLE GATT/GAP 连接与通知，nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流；若偏差超阈值，按 D06-deepen-007 的步骤回退（S6746-2542）。 记录 D06-deepen-007 的关键前提：典型故障现象：写特征返回 ATT 0x0D；对应 S6746-2542 的证据文件。
+对 D06-deepen-007 的验收而言，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；核对通过后登记 S6746-2542。面向 BLE GATT/GAP 连接与通知，nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流；若偏差超阈值，按 D06-deepen-007 的步骤回退（S6746-2542）。记录 D06-deepen-007 的关键前提：典型故障现象：写特征返回 ATT 0x0D；对应 S6746-2542 的证据文件。
 
 ## 交付要点（8 条）（D06-deepen-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `bluetoothctl` 的退出码/摘要，再决定是否修改配置或代码。 记录 D06-deepen-007：对象 BLE GATT/GAP 连接与通知，方法 TDD 红绿重构循环，验收命令 `bluetoothctl`。
-2. **输入证据与上下文。** 把 Bluetooth SIG 规范页 的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 ble-gatt-tdd-red-green-automation，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615） 仅用于说明计算口径。 核验口径 D06-deepen-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `bluetoothctl` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D06-deepen-007：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。 与异常路径；保留 `bluetoothctl` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D06-deepen-007）：TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D06-deepen-007）：先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿；次级风险 连接参数与手机策略不兼容导致监督超时。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D06-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `bluetoothctl` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D06-deepen-007）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `bluetoothctl` 的退出码/摘要，再决定是否修改配置或代码。记录 D06-deepen-007：对象 BLE GATT/GAP 连接与通知，方法 TDD 红绿重构循环，验收命令 `bluetoothctl`。
+2. **输入证据与上下文。** 把 Bluetooth SIG 规范页的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 ble-gatt-tdd-red-green-automation，来源锚点 Bluetooth SIG 规范页，算例/预算种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615） 仅用于说明计算口径。核验口径 D06-deepen-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `bluetoothctl` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D06-deepen-007：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖 TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。与异常路径；保留 `bluetoothctl` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D06-deepen-007）：TDD 顺序：先写失败测试（Red）→ 最小实现通过（Green）→ 在测试保护下重构（Refactor）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D06-deepen-007）：先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿；次级风险连接参数与手机策略不兼容导致监督超时。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D06-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `bluetoothctl` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D06-deepen-007）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D06-deepen-007）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 TDD 红绿重构循环 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-007）（补充：见「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」）。
+以下命令按 BLE GATT/GAP 连接与通知与 TDD 红绿重构循环的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-007）（补充：见「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动化脚本与批处理」）。
 
 ```bash
 bluetoothctl
@@ -140,11 +138,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 反模式提醒（D06-deepen-007）
 
-- **误区 1：** 把「先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-007）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-007）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D06-deepen-007）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D06-deepen-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 连接参数与手机策略不兼容导致监督超时，必须保留失败输出与 diff（D06-deepen-007）。 纠正：特征长度/偏移校验缺失返回 0x0D（记录 D06-deepen-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615） 仅作口径说明，上板需仪器与环境记录（D06-deepen-007）。 纠正：先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿（记录 D06-deepen-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-007）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-007）。
+- **误区 1：** 把「先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-007）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-007）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D06-deepen-007）。纠正：CCCD 没有写入或写入了错误句柄（记录 D06-deepen-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖连接参数与手机策略不兼容导致监督超时，必须保留失败输出与 diff（D06-deepen-007）。纠正：特征长度/偏移校验缺失返回 0x0D（记录 D06-deepen-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6746 示例：帧长 34 B、CRC16=0xC23A、RSSI -76 dBm、退避 2 s、输入约 1466 token/输出约 146 token（示例单价折算 USD 0.000615） 仅作口径说明，上板需仪器与环境记录（D06-deepen-007）。纠正：先写实现后补测试导致测试只验证现状；红测试失败原因不对仍强行改绿（记录 D06-deepen-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-007）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D06-deepen-007）。
 
 ## 验收检查清单（D06-deepen-007）
 
@@ -155,13 +153,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] CCCD 使能后 100 次 notify 收到 ≥99 次（D06-deepen-007）
 - [ ] 广播在 5 m 内 3 s 可发现（D06-deepen-007）
 - [ ] 已保存 `bluetoothctl` 的原始输出、退出码与版本/日期（2026-12-16）（D06-deepen-007）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D06-deepen-007）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D06-deepen-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-007）
 
 ## 相关页面（D06-deepen-007）
 
-- R05 基础页：[r05-007-ble-gatt-tdd-red-green.md](r05-007-ble-gatt-tdd-red-green.md)
+- 基础页：[r05-007-ble-gatt-tdd-red-green.md](r05-007-ble-gatt-tdd-red-green.md)
 - 同模块关联：[r05-deepen-021-ota-update-boundary-equivalence-egress-offline.md](r05-deepen-021-ota-update-boundary-equivalence-egress-offline.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -170,10 +168,14 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与口径核对（D06-deepen-007）
 
-以下来源用于「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动…」R05 口径核对（记录 D06-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：TDD 红绿重构循环模板：BLE GATT验证矩阵——自动…」 口径核对（记录 D06-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-007）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-007）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-007）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-007）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-007）
+
+---
+
+**上一篇**：[BLE GATT/GAP 连接与通知边界值与等价类测试：测试设计——弱网与并发压](./r05-deepen-006-ble-gatt-boundary-equivalence-weaknet-stress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BLE GATT/GAP 连接与通知的属性测试与变异测试实战——团队交接与知识沉淀](./r05-deepen-008-ble-gatt-property-mutation-handoff.md)

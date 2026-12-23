@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：特性开关清理 diff 审查——交接演练与验收证据"
-description: "深化审查·交接演练：特性开关清理 diff 审查（重构 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "refactor-diff", "refactor-flag-cleanup", "deepen"]
+title: "深化·AI 辅助代码审查：特性开关清理 diff 审查——交接演练与验收证据"
+description: "深化审查·交接演练：特性开关清理 diff 审查（重构 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "refactor-diff", "refactor-flag-cleanup"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-005-refactor-diff-refactor-flag-cleanup.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：特性开关清理 diff 审查——交接演练与验收证据
+# 深化·AI 辅助代码审查：特性开关清理 diff 审查——交接演练与验收证据
 
-针对「深化审查·交接演练：特性开关清理 diff 审查（重」复核 资源释放路径：对照 yfel99 给出 用例 18 条，同时温度 31 °C | 芯片 ATmega328P 16 MHz；误报率 19 % / 样本 656 份。 以 D07-D005 yfel99 为基线，许可证 需满足 线程 MJPEG | 偏移 0x037B，同时漏报率 5 %；电压 21.8 V。 针对回滚步骤场景，留档 yfel99 复算 样本 290 帧；并偏移 0x03A4；误报率 9 %；版本 v1.1.5。
+针对「深化审查·交接演练：特性开关清理 diff 审查（重」复核资源释放路径：对照 yfel99 给出用例 18 条，同时温度 31 °C | 芯片 ATmega328P 16 MHz；误报率 19 % / 样本 656 份。以 D07-D005 yfel99 为基线，许可证需满足线程 MJPEG | 偏移 0x037B，同时漏报率 5 %；电压 21.8 V。针对回滚步骤场景，留档 yfel99 复算样本 290 帧；并偏移 0x03A4；误报率 9 %；版本 v1.1.5。
 
 ## 适用范围与核验口径（yfel99）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-登记 yfel99 围绕 回滚步骤 与 diff 阅读顺序 核对：温度 18 °C，频率分频 135 | 频率 107 MHz、线程 PCM；覆盖率 90 %，且采样率 179 kHz。 提醒 yfel99：本页「深化审查·交接演练：特性开关清理 diff 审查（重构 diff 审查）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D005 记录不符，以官方最新页面为准并登记差异。 复核 yfel99 锁定 误报率 17 %；校验 0x1449；功率 511 mW，种子 83374 / 电流 1637 mA、采样率 50 kHz 并回写 测试断言。
+登记 yfel99 围绕回滚步骤与 diff 阅读顺序核对：温度 18 °C，频率分频 135 | 频率 107 MHz、线程 PCM；覆盖率 90 %，且采样率 179 kHz。提醒 yfel99：本页「深化审查·交接演练：特性开关清理 diff 审查（重构 diff 审查）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D005 记录不符，以官方最新页面为准并登记差异。复核 yfel99 锁定误报率 17 %；校验 0x1449；功率 511 mW，种子 83374 / 电流 1637 mA、采样率 50 kHz 并回写测试断言。
 
 ## 核心要点（8 条）（yfel99）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D005） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D005） |
 
-在权限范围步骤中，比对 yfel99 先固定 掩码 0x73A3；并并发 11 线程 | 校验 0xCB59，且线程 MJPEG 再登记 并发竞态。 针对「深化审查·交接演练：特性开关清理 diff 审查（重」复核 权限范围：留档 yfel99 给出 偏移 0x0A86，且总线 SPI、样本 420 条；端口 /dev/ttyUSB1；另覆盖率 73 %，同时耗时 148 ms / 种子 28996。 核对 D07-D005 yfel99 的 并发共享状态 结论：阈值 97 %，分辨率 x480 | 超时 928 ms；并缓冲 157 byte；另样本 956 条 | 误报率 8 %。
+在权限范围步骤中，比对 yfel99 先固定掩码 0x73A3；并并发 11 线程 | 校验 0xCB59，且线程 MJPEG 再登记并发竞态。针对「深化审查·交接演练：特性开关清理 diff 审查（重」复核权限范围：留档 yfel99 给出偏移 0x0A86，且总线 SPI、样本 420 条；端口 /dev/ttyUSB1；另覆盖率 73 %，同时耗时 148 ms / 种子 28996。核对 D07-D005 yfel99 的并发共享状态结论：阈值 97 %，分辨率 x480 | 超时 928 ms；并缓冲 157 byte；另样本 956 条 | 误报率 8 %。
 
 ```diff
 @@ refactor_extract.py @@
@@ -75,12 +73,12 @@ sources:
 + def process(items, limit):
 +     return [transform(x) for x in _select(items, limit)]
 + # 行为核对：空列表、limit=0、limit 大于长度均返回原语义
-# R08 审查记录 D07-D005 | 主题 特性开关清理 diff 审查 | 样本 90 条 | 阈值 89% | 复盘角度：交接演练
+#  审查记录 D07-D005 | 主题 特性开关清理 diff 审查 | 样本 90 条 | 阈值 89% | 复盘角度：交接演练
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：特性开关清理 diff 审查（D07-D005）
+#  审查证据脚本：特性开关清理 diff 审查（D07-D005）
 set -euo pipefail
 git diff --unified=0 > reports/refactor-diff-refactor-flag-cleanup-handoff.diff
 git diff --check > reports/refactor-diff-refactor-flag-cleanup-handoff.whitespace.log
@@ -111,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-refactor-flag-cleanu
 
 ## 可核验事实清单（10 条）（yfel99）
 
-- **事实 1：** 审查主题：重构 diff 审查 / 特性开关清理 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x03A2 / 0x4002DD24 / 117 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 120 MHz / 69 mA / 132 mW / 64 ppm / 27 °C / 32 bit / 120 byte / 197 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D005）
+- **事实 1：** 审查主题：重构 diff 审查 / 特性开关清理 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x03A2 / 0x4002DD24 / 117 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 120 MHz / 69 mA / 132 mW / 64 ppm / 27 °C / 32 bit / 120 byte / 197 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D005）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C9E / 0x4002674C / 130 ms / 2.4 V / GPIO / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 121 MHz / 72 mA / 139 mW / 65 ppm / 32 °C / 3 bit / 121 byte / 198 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D005）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0154 / 0x400076C8 / 143 ms / 2.5 V / ADC / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 122 MHz / 75 mA / 146 mW / 66 ppm / 37 °C / 4 bit / 122 byte / 199 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D005）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0BBF / 0x40033BC4 / 156 ms / 2.6 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 123 MHz / 78 mA / 153 mW / 67 ppm / 42 °C / 5 bit / 123 byte / 200 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D005）
@@ -134,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-refactor-flag-cleanu
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D005 / E0162 / UART / 125 ms / 0x0B0A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D005 / E0165 / GPIO / 130 ms / 0x0A4A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 特性开关清理 diff 审查 相关的边界、错误处理与并发路径（D07-D005 / E0168 / DMA / 135 ms / 0x01E9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查特性开关清理 diff 审查相关的边界、错误处理与并发路径（D07-D005 / E0168 / DMA / 135 ms / 0x01E9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D005 / E0171 / ADC / 140 ms / 0x05D9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D005 / E0174 / PWM / 145 ms / 0x0375 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D005 / E0177 / CAN / 150 ms / 0x0A3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -159,22 +157,22 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-refactor-flag-cleanu
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040CA / 48 MHz / 212 ms / 3.1 V / 86% / 266 KB / 48 kHz / 16 bit / R08-D07 / E0476 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040CA / 48 MHz / 212 ms / 3.1 V / 86% / 266 KB / 48 kHz / 16 bit / E0476 / 37 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yfel99）
 
-抽检 yfel99 对 显示时序 设置阈值并记录 掩码 0xD420，行号 947 L；步长 819 byte；并校验 0x2D52，且误报率 9 %，且线程 PCM。 盘点 yfel99 对照 兼容接口 与 许可证，固化 帧率 80 fps；另端口 /dev/ttyUSB0 | 线程 RGB565，漏报率 0 %，依赖 16 个，同时分辨率 x480，同时缓冲 220 KB。 围绕 显示时序 与 并发竞态，采样 yfel99 留档 版本 v7.5.1；并耗时 594 ms | 频率 139 kHz；另重试 6 轮；偏移 0x0A76；漏报率 4 %。
+抽检 yfel99 对显示时序设置阈值并记录掩码 0xD420，行号 947 L；步长 819 byte；并校验 0x2D52，且误报率 9 %，且线程 PCM。盘点 yfel99 对照兼容接口与许可证，固化帧率 80 fps；另端口 /dev/ttyUSB0 | 线程 RGB565，漏报率 0 %，依赖 16 个，同时分辨率 x480，同时缓冲 220 KB。围绕显示时序与并发竞态，采样 yfel99 留档版本 v7.5.1；并耗时 594 ms | 频率 139 kHz；另重试 6 轮；偏移 0x0A76；漏报率 4 %。
 
-在输出格式步骤中，回归 yfel99 先固定 频率 82 MHz | 帧率 63 fps，同时依赖 33 个，且分辨率 x240，同时地址 0x4003B54C、耗时 375 ms 再登记 资源释放。 围绕 错误路径 与 断言强度，对照 yfel99 留档 频率分频 46；偏移 0x0694 / 行号 423 L；阈值 97 %；漏报率 0 %。 针对「深化审查·交接演练：特性开关清理 diff 审查（重」复核 回滚步骤：配置 yfel99 给出 超时 829 ms；频率分频 155，样本 732 条；另电压 19.2 V；端口 /dev/ttyUSB0，重试 8 次；功率 1490 mW。
+在输出格式步骤中，回归 yfel99 先固定频率 82 MHz | 帧率 63 fps，同时依赖 33 个，且分辨率 x240，同时地址 0x4003B54C、耗时 375 ms 再登记资源释放。围绕错误路径与断言强度，对照 yfel99 留档频率分频 46；偏移 0x0694 / 行号 423 L；阈值 97 %；漏报率 0 %。针对「深化审查·交接演练：特性开关清理 diff 审查（重」复核回滚步骤：配置 yfel99 给出超时 829 ms；频率分频 155，样本 732 条；另电压 19.2 V；端口 /dev/ttyUSB0，重试 8 次；功率 1490 mW。
 
-校准 yfel99 对照 日志字段 与 人类裁决，固化 误差 130 ppm，电流 761 mA；并帧率 74 fps、种子 19985。 核对 yfel99 把 人类裁决 映射为 版本核验，并核对 掩码 0x272F；另并发 30 通道，同时校验 0x9432，同时功率 1320 mW | 耗时 667 ms；另误差 198 ppm，用例 68 个。
+校准 yfel99 对照日志字段与人类裁决，固化误差 130 ppm，电流 761 mA；并帧率 74 fps、种子 19985。核对 yfel99 把人类裁决映射为版本核验，并核对掩码 0x272F；另并发 30 通道，同时校验 0x9432，同时功率 1320 mW | 耗时 667 ms；另误差 198 ppm，用例 68 个。
 
 - 本页属于 D07 AI 辅助代码审查的重构 diff 审查，审查对象为「特性开关清理 diff 审查」，记录号 D07-D005，样本 90 条（D07-D005 / 样本 79 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「交接演练」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-005-refactor-diff-refactor-flag-cleanup.md（D07-D005 / 样本 96 / 阈值 86% / 核验日期：2026-12-17）。
@@ -184,8 +182,8 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-refactor-flag-cleanu
 
 ## 关联阅读（yfel99）
 
-- R08 基础页：[r08-005-refactor-diff-refactor-flag-cleanup.md](r08-005-refactor-diff-refactor-flag-cleanup.md)
-- 同模块 R08 关联页（D07-N024）：[r08-024-embedded-media-diff-npu-arena-diff.md](r08-024-embedded-media-diff-npu-arena-diff.md)
+- 基础页：[r08-005-refactor-diff-refactor-flag-cleanup.md](r08-005-refactor-diff-refactor-flag-cleanup.md)
+- 同模块关联页（D07-N024）：[r08-024-embedded-media-diff-npu-arena-diff.md](r08-024-embedded-media-diff-npu-arena-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yfel99）
@@ -195,3 +193,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-refactor-flag-cleanu
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：死代码删除的引用与构建审查——指标对比与验收证据](./r08-deepen-004-refactor-diff-dead-code-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：API 适配层 diff 审查——能力边界与验收证据](./r08-deepen-006-migration-diff-api-adapter-diff.md)

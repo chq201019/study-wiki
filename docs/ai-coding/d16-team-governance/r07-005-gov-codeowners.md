@@ -1,9 +1,8 @@
 ---
-title: "R07 团队流程与治理：模块责任人与 CODEOWNERS"
-description: "模块责任人与 CODEOWNERS：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07新写", "r07", "gov", "模块责任人与 CODEOWNERS"]
+title: " 团队流程与治理：模块责任人与 CODEOWNERS"
+description: "模块责任人与 CODEOWNERS：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "模块责任人与 CODEOWNERS"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -14,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 团队流程与治理：模块责任人与 CODEOWNERS
+# 团队流程与治理：模块责任人与 CODEOWNERS
 
-落地 nhur40 在「模块责任人与 CODEOWNERS」主题下复核 测试断言：总线 ADC，且功率 287 mW / 并发 25 任务；并队列 29 项；长度 3826 KB、偏移 0x06FC、版本 v9.7.6。 围绕「模块责任人与 CODEOWNERS」的 缺陷逃逸率 与 日志字段，审查 nhur40 记录 步长 8 B，且掩码 0x713A；并漏报率 6 %，接口 UART，占比 57 %，且频率 120 kHz。 按 D16-N005 口径，归档 nhur40 对「模块责任人与 CODEOWNERS」给出 种子 86544，长度 2336 byte；并端口 /dev/ttyACM0，版本 v8.6.4；步长 83 KB；补充项 输出格式。
+落地 nhur40 在「模块责任人与 CODEOWNERS」主题下复核测试断言：总线 ADC，且功率 287 mW / 并发 25 任务；并队列 29 项；长度 3826 KB、偏移 0x06FC、版本 v9.7.6。围绕「模块责任人与 CODEOWNERS」的缺陷逃逸率与日志字段，审查 nhur40 记录步长 8 B，且掩码 0x713A；并漏报率 6 %，接口 UART，占比 57 %，且频率 120 kHz。按 D16-N005 口径，归档 nhur40 对「模块责任人与 CODEOWNERS」给出种子 86544，长度 2336 byte；并端口 /dev/ttyACM0，版本 v8.6.4；步长 83 KB；补充项输出格式。
 
 ## 适用范围与核验口径（nhur40）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 nhur40 检查「模块责任人与 CODEOWNERS」的 回滚步骤 时记录：深度 10 级，校验 0x78A9，且电流 102 mA；接口 PWM；超时 476 ms，并发 2 任务、行号 417 L；关联命令 pytest -q。 围绕「模块责任人与 CODEOWNERS」的 输入边界 与 性能基线，复核 nhur40 记录 保护率 78 %，覆盖率 92 % / 漏报率 1 % | 步长 93 KB；并样本 35 批 | 电压 33.3 V，且总线 DMA。 验收 nhur40 检查「模块责任人与 CODEOWNERS」的 配置默认值 时记录：端口 :3000，且用例 14 个，偏移 0x00C9，占比 69 % | 电流 119 mA；关联命令 pytest -q。
+标注 nhur40 检查「模块责任人与 CODEOWNERS」的回滚步骤时记录：深度 10 级，校验 0x78A9，且电流 102 mA；接口 PWM；超时 476 ms，并发 2 任务、行号 417 L；关联命令 pytest -q。围绕「模块责任人与 CODEOWNERS」的输入边界与性能基线，复核 nhur40 记录保护率 78 %，覆盖率 92 % / 漏报率 1 % | 步长 93 KB；并样本 35 批 | 电压 33.3 V，且总线 DMA。验收 nhur40 检查「模块责任人与 CODEOWNERS」的配置默认值时记录：端口 :3000，且用例 14 个，偏移 0x00C9，占比 69 % | 电流 119 mA；关联命令 pytest -q。
 
 ## 核心要点（8 条）（nhur40）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N005） |
 | `python3 scripts/check_governance.py --module gov-codeowners` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N005） |
 
-围绕「模块责任人与 CODEOWNERS」的 版本核验 与 版本核验，溯源 nhur40 记录 重试 4 轮；并步长 50 B / 版本 v4.1.9 / 覆盖率 98 %，队列 48 条，缓冲 6 byte，样本 54 批、行号 818 L。 对照 nhur40 在「模块责任人与 CODEOWNERS」主题下复核 依赖版本：依赖 30 个，且功率 195 mW；阈值 55 % | 漏报率 7 %，步长 38 B，长度 1366 KB、电压 22.5 V。 围绕「模块责任人与 CODEOWNERS」的 事故复盘 与 并发共享状态，基线 nhur40 记录 漏报率 1 %；并行号 689 L；缓冲 131 KB；样本 151 份 / 校验 0x556A。
+围绕「模块责任人与 CODEOWNERS」的版本核验与版本核验，溯源 nhur40 记录重试 4 轮；并步长 50 B / 版本 v4.1.9 / 覆盖率 98 %，队列 48 条，缓冲 6 byte，样本 54 批、行号 818 L。对照 nhur40 在「模块责任人与 CODEOWNERS」主题下复核依赖版本：依赖 30 个，且功率 195 mW；阈值 55 % | 漏报率 7 %，步长 38 B，长度 1366 KB、电压 22.5 V。围绕「模块责任人与 CODEOWNERS」的事故复盘与并发共享状态，基线 nhur40 记录漏报率 1 %；并行号 689 L；缓冲 131 KB；样本 151 份 / 校验 0x556A。
 
 ```markdown
 # AGENTS.md（D16-N005）
@@ -144,31 +143,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030C9 / 40 MHz / 211 ms / 3.4 V / 78% / 265 KB / R07-D16 / E0503 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030C9 / 40 MHz / 211 ms / 3.4 V / 78% / 265 KB / E0503 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nhur40）
 
-按 D16-N005 口径，归档 nhur40 对「模块责任人与 CODEOWNERS」给出 队列 58 项，超时 813 ms；并行号 268 L，且端口 :3000、缓冲 154 byte；漏报率 2 %，且误差 73 ppm；补充项 权限审计。 按 D16-N005 口径，基线 nhur40 对「模块责任人与 CODEOWNERS」给出 步长 80 KB，且深度 3 层、电压 7.4 V，误差 86 ppm / 重试 4 次；补充项 权限范围。 审查 nhur40（D16-N005）在「模块责任人与 CODEOWNERS」主题下复核：步长 4 B、并发 10 线程；覆盖率 61 %；并轮次 7 轮，偏移 0x04F2；阈值 58 %；长度 2860 byte。
+按 D16-N005 口径，归档 nhur40 对「模块责任人与 CODEOWNERS」给出队列 58 项，超时 813 ms；并行号 268 L，且端口 :3000、缓冲 154 byte；漏报率 2 %，且误差 73 ppm；补充项权限审计。按 D16-N005 口径，基线 nhur40 对「模块责任人与 CODEOWNERS」给出步长 80 KB，且深度 3 层、电压 7.4 V，误差 86 ppm / 重试 4 次；补充项权限范围。审查 nhur40（D16-N005）在「模块责任人与 CODEOWNERS」主题下复核：步长 4 B、并发 10 线程；覆盖率 61 %；并偏移 0x04F2；阈值 58 %；长度 2860 byte。
 
-针对「模块责任人与 CODEOWNERS」的依赖版本，样例 nhur40 给出字段 频率 132 kHz、电流 115 mA；轮次 7 次，且误差 143 ppm，且重试 8 次。 口径 nhur40（D16-N005）在「模块责任人与 CODEOWNERS」主题下复核：长度 2156 byte；步长 44 B | 队列 64 条；深度 11 级，占比 50 %、行号 624 L；用例 50 个。 落地 nhur40（D16-N005）在「模块责任人与 CODEOWNERS」主题下复核：电流 746 mA、重试 4 轮、接口 SPI；耗时 16 ms、保护率 78 %；电压 6.6 V。
+针对「模块责任人与 CODEOWNERS」的依赖版本，样例 nhur40 给出字段频率 132 kHz、电流 115 mA；且误差 143 ppm，且重试 8 次。口径 nhur40（D16-N005）在「模块责任人与 CODEOWNERS」主题下复核：长度 2156 byte；步长 44 B | 队列 64 条；深度 11 级，占比 50 %、行号 624 L；用例 50 个。落地 nhur40（D16-N005）在「模块责任人与 CODEOWNERS」主题下复核：电流 746 mA、重试 4 轮、接口 SPI；耗时 16 ms、保护率 78 %；电压 6.6 V。
 
-针对「模块责任人与 CODEOWNERS」的输出格式，审查 nhur40 给出字段 长度 2239 byte；行号 96 L、总线 PWM；并电流 258 mA；校验 0x08EA，且用例 34 个，覆盖率 66 %。 口径 nhur40 在「模块责任人与 CODEOWNERS」主题下复核 日志字段：行号 100 L，且依赖 11 项、步长 41 KB；接口 PWM，总线 PWM，缓冲 92 KB / 队列 25 条 / 占比 10 %。 按 D16-N005 口径，归档 nhur40 对「模块责任人与 CODEOWNERS」给出 耗时 293 ms，且偏移 0x023E；深度 9 层；误差 161 %；版本 v4.2.4；补充项 性能基线。 跟踪 nhur40 检查「模块责任人与 CODEOWNERS」的 资源释放路径 时记录：长度 1716 byte，温度 49 °C，校验 0x6F10、偏移 0x082D，深度 12 层；关联命令 pytest -q。
+针对「模块责任人与 CODEOWNERS」的输出格式，审查 nhur40 给出字段长度 2239 byte；行号 96 L、总线 PWM；并电流 258 mA；校验 0x08EA，且用例 34 个，覆盖率 66 %。口径 nhur40 在「模块责任人与 CODEOWNERS」主题下复核日志字段：行号 100 L，且依赖 11 项、步长 41 KB；接口 PWM，总线 PWM，缓冲 92 KB / 队列 25 条 / 占比 10 %。按 D16-N005 口径，归档 nhur40 对「模块责任人与 CODEOWNERS」给出耗时 293 ms，且偏移 0x023E；深度 9 层；误差 161 %；版本 v4.2.4；补充项性能基线。跟踪 nhur40 检查「模块责任人与 CODEOWNERS」的资源释放路径时记录：长度 1716 byte，温度 49 °C，校验 0x6F10、偏移 0x082D，深度 12 层；关联命令 pytest -q。
 
 ## 关联阅读（nhur40）
 
-- R07 配套深化页：[r07-deepen-005-gov-codeowners.md](r07-deepen-005-gov-codeowners.md)
-- 同模块 R07 关联页（D16-N003）：[r07-003-gov-ci-gates.md](r07-003-gov-ci-gates.md)
+- 配套深化页：[r07-deepen-005-gov-codeowners.md](r07-deepen-005-gov-codeowners.md)
+- 同模块关联页（D16-N003）：[r07-003-gov-ci-gates.md](r07-003-gov-ci-gates.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nhur40）
 
-跟踪 nhur40 在「模块责任人与 CODEOWNERS」主题下复核 回滚步骤：电压 29.6 V；偏移 0x07AA；电流 830 mA / 总线 CAN，占比 89 % | 功率 309 mW | 频率 170 MHz；端口 :3000。 提醒 nhur40：本页「模块责任人与 CODEOWNERS」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N005 记录不符，以官方最新页面为准并登记差异。 抽查 nhur40 在「模块责任人与 CODEOWNERS」主题下复核 并发共享状态：总线 SPI | 轮次 4 轮；误报率 2 %，行号 421 L，漏报率 3 %、阈值 79 %。 针对「模块责任人与 CODEOWNERS」的兼容接口，口径 nhur40 给出字段 温度 16 °C / 阈值 87 % | 频率 48 kHz、超时 284 ms，且深度 3 级，且电压 12.7 V；偏移 0x013D。
+跟踪 nhur40 在「模块责任人与 CODEOWNERS」主题下复核回滚步骤：电压 29.6 V；偏移 0x07AA；电流 830 mA / 总线 CAN，占比 89 % | 功率 309 mW | 频率 170 MHz；端口 :3000。提醒 nhur40：本页「模块责任人与 CODEOWNERS」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N005 记录不符，以官方最新页面为准并登记差异。抽查 nhur40 在「模块责任人与 CODEOWNERS」主题下复核并发共享状态：总线 SPI |；误报率 2 %，行号 421 L，漏报率 3 %、阈值 79 %。针对「模块责任人与 CODEOWNERS」的兼容接口，口径 nhur40 给出字段温度 16 °C / 阈值 87 % | 频率 48 kHz、超时 284 ms，且深度 3 级，且电压 12.7 V；偏移 0x013D。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：权限分级审批](./r07-004-gov-permission-tiers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：审查与交付度量](./r07-006-gov-metrics-dashboard.md)

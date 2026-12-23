@@ -1,18 +1,16 @@
 ---
-title: "STM32L1 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L151C8T6 · R02-006）"
-description: "STM32L1 外设/寄存器速查表：引脚复用 AFR 寄存器；适用 STM32L151C8T6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L1 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L151C8T6）"
+description: "STM32L1 外设/寄存器速查表：引脚复用 AFR 寄存器；适用 STM32L151C8T6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-l1"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / STM32L151C8T6 / STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L1 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L1 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L151C8T6 · R02-006）
+# STM32L1 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L151C8T6）
 
-> **适用型号/版本**：STM32L1（代表：STM32L151C8T6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STM32L1（代表：STM32L151C8T6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **引脚复用 AFR 寄存器 / 中断优先级与并发**：EXTI1 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 引脚复用 AFR 寄存器**：禁止把其他系列寄存器/位域套用到 STM32L1；EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口写错） 是「引脚复用 AFR 寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（引脚复用 AFR 寄存器）**：运用 cmake --build build --target firmware、STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 或调试器读回 GPIOA_PUPDR 与外设状态寄存器；结合 PB12–PB15（SPI2 与普通 IO，按 AF 表） 的实测波形/电平判断是设置异常还是电气异常。
-11. **引脚复用 AFR 寄存器｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_OTYPER 等目标寄存器逐项复验。
-12. **引脚复用 AFR 寄存器 / 来源与边界说明**：核验日期 2026-12-16；基于 ST STM32L1 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeL1 v1.10.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **引脚复用 AFR 寄存器｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_OTYPER 等目标寄存器逐项复验。
+12. **引脚复用 AFR 寄存器 / 来源与边界说明**：核验日期 2026-12-16；基于 ST STM32L1 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeL1 v1.10.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L1 EXTI · STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x · STM32L151C8T6 · R02-006
+/* STM32Cube STM32L1 EXTI · STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x · STM32L151C8T6 · 
  * 主题: 引脚复用 AFR 寄存器 | 焦点: GPIOA_PUPDR */
 #include "stm32l1xx_hal.h"
 void r02_exti_init(void) {
@@ -81,7 +79,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32L151C8T6 的「引脚复用 AFR 寄存器」查验清单查验 GPIOA_PUPDR 与 GPIOA_BSRR，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32L151C8T6 的「引脚复用 AFR 寄存器」查验清单查验 GPIOA_PUPDR 与 GPIOA_BSRR，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「引脚复用 AFR 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STM32L151C8T6）：围绕「引脚复用 AFR 寄存器」在 GPIOA_PUPDR 上搭建最小复验，记录 `cmake --build build --target firmware` 的输出，并查验 `GPIOA_MODER` 的读回值。
-- 任务 B：以 GPIOA_BSRR 作交叉比对，对照 `TIM2_PSC` 与 `EXTI4` 比对周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIOA_BSRR 作交叉比对，对照 `TIM2_PSC` 与 `EXTI4` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LCD 引脚复用冲突导致段码显示异常」边界场景，按本页定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32l1.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32L151C8T6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STM32L151C8T6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STM32L1 | STM32L151C8T6
+#  复核命令单 | STM32L1 | STM32L151C8T6
 # 主题: 引脚复用 AFR 寄存器 | 焦点: GPIOA_PUPDR
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-stm32-l1-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l1-periph-007.md)
+
+---
+
+**上一篇**：[STM32L1 外设/寄存器速查表：外设时钟使能与复位（STM32L151RCT6 ·](./r02-stm32-l1-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 外设/寄存器速查表：TIMx 输入捕获/编码器模式（STM32L152RBT6](./r02-stm32-l1-periph-007.md)

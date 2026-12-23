@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：嵌入式 HIL 的ADR 决策记录——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "hil", "adr", "deepen"]
+title: "深化：规格驱动：嵌入式 HIL 的ADR 决策记录—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-017-hil-adr.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：嵌入式 HIL 的ADR 决策记录——R06 失败案例、复现验证与清单
+# 规格驱动：嵌入式 HIL 的ADR 决策记录—— 失败案例、复现验证与清单
 
-归档 jslr35：频率 349 kHz，样本 19 份，掩码 0x5B8B，超时 579 ms，校验 0x5137。 核对 jslr35：总线 DMA，阈值 75 %，样本 68 份，接口 SPI，掩码 0x2DEC；主题 嵌入式 HIL · ADR 决策记录。 口径 jslr35：电压 2.6 V，校验 0xC288，掩码 0x5B8B，超时 507 ms。
+归档 jslr35：频率 349 kHz，样本 19 份，掩码 0x5B8B，超时 579 ms，校验 0x5137。核对 jslr35：总线 DMA，阈值 75 %，样本 68 份，接口 SPI，掩码 0x2DEC；主题嵌入式 HIL · ADR 决策记录。口径 jslr35：电压 2.6 V，校验 0xC288，掩码 0x5B8B，超时 507 ms。
 
 ## 适用范围与核验口径（etetyd）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 jslr35：功率 519 mW；超时 171 ms；偏移 0xF03C；频率 34 kHz。 复核 jslr35：频率 267 kHz；电压 2.3 V；重试 4 次；步长 4 KB；偏移 0x90DA；温度 30 °C。 基线 jslr35：电压 2.8 V；阈值 80 %；超时 195 ms；总线 GPIO；接口 CAN；校验 0xEF69。
+复核 jslr35：功率 519 mW；超时 171 ms；偏移 0xF03C；频率 34 kHz。复核 jslr35：频率 267 kHz；电压 2.3 V；重试 4 次；步长 4 KB；偏移 0x90DA；温度 30 °C。基线 jslr35：电压 2.8 V；阈值 80 %；超时 195 ms；总线 GPIO；接口 CAN；校验 0xEF69。
 
 ## 核心要点（8 条）（etetyd）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-017） |
 | `pytest -q -k hil_adr --junitxml=reports/hil-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-017） |
 
-基线 jslr35：步长 57 B，重试 2 轮，功率 762 mW，偏移 0x401C，电压 2.7 V。 归档 jslr35：温度 88 °C，样本 101 份，超时 130 ms，功率 104 mW，总线 GPIO。 复核 jslr35：总线 SPI、温度 29 °C、步长 45 B、超时 336 ms、电压 2.0 V。
+基线 jslr35：步长 57 B，重试 2 轮，功率 762 mW，偏移 0x401C，电压 2.7 V。归档 jslr35：温度 88 °C，样本 101 份，超时 130 ms，功率 104 mW，总线 GPIO。复核 jslr35：总线 SPI、温度 29 °C、步长 45 B、超时 336 ms、电压 2.0 V。
 
 ```markdown
 # ADR-037：嵌入式 HIL · ADR 决策记录 的决策记录
@@ -140,27 +138,31 @@ def test_acceptance_hil_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000608C / 64 MHz / 150 ms / 3.3 V / 93% / 204 KB / R06-D03 / E0518 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000608C / 64 MHz / 150 ms / 3.3 V / 93% / 204 KB / E0518 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（etetyd）
 
-口径 jslr35：总线 UART；电流 731 mA；校验 0x236C；步长 56 B；掩码 0x2DEC；偏移 0x33D8。 样例 jslr35：温度 37 °C；重试 5 轮；阈值 60 %；偏移 0x401C；时钟 115 MHz；总线 ADC。 记录 jslr35：接口 GPIO；校验 0xC288；掩码 0x5B8B；样本 55 份；重试 7 轮；时钟 40 MHz；命令 pytest --collect-only -q。
+口径 jslr35：总线 UART；电流 731 mA；校验 0x236C；步长 56 B；掩码 0x2DEC；偏移 0x33D8。样例 jslr35：温度 37 °C；重试 5 轮；阈值 60 %；偏移 0x401C；时钟 115 MHz；总线 ADC。记录 jslr35：接口 GPIO；校验 0xC288；掩码 0x5B8B；样本 55 份；重试 7 轮；时钟 40 MHz；命令 pytest --collect-only -q。
 
-核对 jslr35：超时 71 ms、掩码 0x4BDE、样本 38 条、总线 UART、接口 PWM、时钟 97 MHz。 示例 jslr35：阈值 57 %；步长 17 B；偏移 0xF03C；温度 22 °C。 跟踪 jslr35：总线 GPIO，样本 27 组，接口 GPIO，频率 660 kHz，重试 2 次，温度 83 °C。
+核对 jslr35：超时 71 ms、掩码 0x4BDE、样本 38 条、总线 UART、接口 PWM、时钟 97 MHz。示例 jslr35：阈值 57 %；步长 17 B；偏移 0xF03C；温度 22 °C。跟踪 jslr35：总线 GPIO，样本 27 组，接口 GPIO，频率 660 kHz，重试 2 次，温度 83 °C。
 
-记录 jslr35：温度 28 °C；阈值 60 %；掩码 0x5B8B；时钟 179 MHz。 样例 jslr35：重试 8 轮；电压 2.7 V；偏移 0xF03C；时钟 83 MHz；温度 85 °C。 跟踪 jslr35：时钟 151 MHz；样本 108 组；偏移 0xF03C；接口 I2C；频率 636 kHz；超时 440 ms。 核对 jslr35：电流 443 mA；温度 48 °C；时钟 197 MHz；校验 0x5860。 验收 jslr35：阈值 69 %，超时 201 ms，电压 2.8 V，偏移 0x401C，频率 369 kHz，重试 5 次。
+记录 jslr35：温度 28 °C；阈值 60 %；掩码 0x5B8B；时钟 179 MHz。样例 jslr35：重试 8 轮；电压 2.7 V；偏移 0xF03C；时钟 83 MHz；温度 85 °C。跟踪 jslr35：时钟 151 MHz；样本 108 组；偏移 0xF03C；接口 I2C；频率 636 kHz；超时 440 ms。核对 jslr35：电流 443 mA；温度 48 °C；时钟 197 MHz；校验 0x5860。验收 jslr35：阈值 69 %，超时 201 ms，电压 2.8 V，偏移 0x401C，频率 369 kHz，重试 5 次。
 
 ## 关联阅读（etetyd）
 
-- R06 基础页：[r06-017-hil-adr.md](r06-017-hil-adr.md)
-- 同模块 R06 关联页（D03-new-006）：[r06-006-integration-prd.md](r06-006-integration-prd.md)
+- 基础页：[r06-017-hil-adr.md](r06-017-hil-adr.md)
+- 同模块关联页（D03-new-006）：[r06-006-integration-prd.md](r06-006-integration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（etetyd）
 
-复核 jslr35：阈值 64 %、超时 57 ms、时钟 75 MHz、功率 186 mW。 复核 jslr35：温度 93 °C、总线 ADC、掩码 0x5B8B、电压 2.5 V、校验 0x5137。 样例 jslr35：掩码 0x8DF5；阈值 76 %；总线 DMA；样本 40 组。 核对 jslr35：功率 844 mW，样本 47 条，掩码 0x5B8B，步长 59 B。 提醒 jslr35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · ADR 决策记录」记录不符以官方最新页面为准。 核对 jslr35：记录 D03-deepen-017 的主题为「嵌入式 HIL · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+复核 jslr35：阈值 64 %、超时 57 ms、时钟 75 MHz、功率 186 mW。复核 jslr35：温度 93 °C、总线 ADC、掩码 0x5B8B、电压 2.5 V、校验 0x5137。样例 jslr35：掩码 0x8DF5；阈值 76 %；总线 DMA；样本 40 组。核对 jslr35：功率 844 mW，样本 47 条，掩码 0x5B8B，步长 59 B。提醒 jslr35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · ADR 决策记录」记录不符以官方最新页面为准。核对 jslr35：记录 D03-deepen-017 的主题为「嵌入式 HIL · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-016-hil-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的接口契约—— 失败案例、复现验证与清单](./r06-deepen-018-hil-contract.md)

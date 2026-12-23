@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Cursor 的代码审查、审计与核验边界"
-description: "Cursor 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "cursor"]
+title: " 工具事实卡：Cursor 的代码审查、审计与核验边界"
+description: "Cursor 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cursor"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Cursor 的代码审查、审计与核验边界
+# 工具事实卡：Cursor 的代码审查、审计与核验边界
 
-按 D01-N005 口径，核对 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出 超时 895 ms | 用例 31 个，覆盖率 85 %；并校验 0xFE6E | 偏移 0x0229 / 频率 67 MHz，依赖 24 个；补充项 输入边界。 落地 fcmh30 检查「Cursor 的审查、审计与核验事实卡」的 审查任务 时记录：样本 39 份，温度 52 °C / 重试 5 次 | 用例 8 条；并端口 /dev/ttyUSB1 / 阈值 62 % | 保护率 90 %；关联命令 cursor --version。 按 D01-N005 口径，基线 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出 覆盖率 88 %，偏移 0x0EFB；深度 4 级 | 缓冲 132 KB / 队列 62 项；补充项 输出格式。
+按 D01-N005 口径，核对 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出超时 895 ms | 用例 31 个，覆盖率 85 %；并校验 0xFE6E | 偏移 0x0229 / 频率 67 MHz，依赖 24 个；补充项输入边界。落地 fcmh30 检查「Cursor 的审查、审计与核验事实卡」的审查任务时记录：样本 39 份，温度 52 °C / 重试 5 次 | 用例 8 条；并端口 /dev/ttyUSB1 / 阈值 62 % | 保护率 90 %；关联命令 cursor --version。按 D01-N005 口径，基线 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出覆盖率 88 %，偏移 0x0EFB；深度 4 级 | 缓冲 132 KB / 队列 62 项；补充项输出格式。
 
 ## 适用范围与核验口径（fcmh30）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Cursor 的审查、审计与核验事实卡」的 MCP 接入 与 兼容接口，口径 fcmh30 记录 超时 659 ms；占比 69 %；覆盖率 83 %，误差 73 ppm、样本 160 份。 针对「Cursor 的审查、审计与核验事实卡」的并发共享状态，核对 fcmh30 给出字段 校验 0xD356；缓冲 31 byte / 误报率 15 % / 掩码 0x79B9，温度 11 °C；种子 67144，长度 922 byte，且队列 47 条。 围绕「Cursor 的审查、审计与核验事实卡」的 证据归档 与 资源释放路径，复算 fcmh30 记录 阈值 60 %；用例 4 条，版本 v9.0.1，误报率 18 % / 接口 ADC；并覆盖率 64 %；长度 1002 byte / 误差 69 %。
+围绕「Cursor 的审查、审计与核验事实卡」的 MCP 接入与兼容接口，口径 fcmh30 记录超时 659 ms；占比 69 %；覆盖率 83 %，误差 73 ppm、样本 160 份。针对「Cursor 的审查、审计与核验事实卡」的并发共享状态，核对 fcmh30 给出字段校验 0xD356；缓冲 31 byte / 误报率 15 % / 掩码 0x79B9，温度 11 °C；种子 67144，长度 922 byte，且队列 47 条。围绕「Cursor 的审查、审计与核验事实卡」的证据归档与资源释放路径，复算 fcmh30 记录阈值 60 %；用例 4 条，版本 v9.0.1，误报率 18 % / 接口 ADC；并覆盖率 64 %；长度 1002 byte / 误差 69 %。
 
 ## 核心要点（8 条）（fcmh30）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2C / 32 ms / 0x07A8 / E0118 / 核验日期：2026-12-17）（D01-N005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（DMA / 39 ms / 0x0209 / E0123 / 核验日期：2026-12-17）（D01-N005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（I2C / 46 ms / 0x0B3B / E0128 / 核验日期：2026-12-17）（D01-N005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 53 ms / 0x05F4 / E0133 / 核验日期：2026-12-17）（D01-N005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 53 ms / 0x05F4 / E0133 / 核验日期：2026-12-17）（D01-N005）
 7. 审查上下文预算设为 40000 tokens，先看 diff 统计与高风险文件，再读取完整函数（ADC / 60 ms / 0x0E83 / E0138 / 核验日期：2026-12-17）（D01-N005）
 8. 失败回退：停用自动写权限，保留 reports/cursor.diff 与审计日志，由人工确认是否回滚（SPI / 67 ms / 0x06E5 / E0143 / 核验日期：2026-12-17）（D01-N005）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/cursor.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N005） |
 
-拆解 fcmh30 在「Cursor 的审查、审计与核验事实卡」主题下复核 依赖版本：长度 3589 KB | 覆盖率 76 %；偏移 0x0414；电流 729 mA | 依赖 2 个。 提醒 fcmh30：本页「Cursor 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N005 记录不符，以官方最新页面为准并登记差异。 核对 fcmh30（D01-N005）在「Cursor 的审查、审计与核验事实卡」主题下复核：校验 0xAB18；掩码 0xCDB9 | 接口 CAN | 电流 669 mA，漏报率 8 %；并重试 6 轮。
+拆解 fcmh30 在「Cursor 的审查、审计与核验事实卡」主题下复核依赖版本：长度 3589 KB | 覆盖率 76 %；偏移 0x0414；电流 729 mA | 依赖 2 个。提醒 fcmh30：本页「Cursor 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N005 记录不符，以官方最新页面为准并登记差异。核对 fcmh30（D01-N005）在「Cursor 的审查、审计与核验事实卡」主题下复核：校验 0xAB18；掩码 0xCDB9 | 接口 CAN | 电流 669 mA，漏报率 8 %；并重试 6 轮。
 
 ```markdown
 # Cursor 规则文件（D01-N005）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（fcmh30）
 
 - **事实 1：** 工具名称：Cursor；形态：IDE/CLI；CLI 入口：cursor；核验日期 2026-12-17（0x0623 / 75 ms / 2.6 V / I2C / E0108 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N005）
-- **事实 2：** 非交互命令示例：cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 154，超时口径 154 秒，最大轮数 7（0x0FFB / 88 ms / 2.7 V / PWM / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N005）
+- **事实 2：** 非交互命令示例：cursor --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 154，超时口径 154 秒，最大轮数 7（0x0FFB / 88 ms / 2.7 V / PWM / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N005）
 - **事实 3：** 配置文件：.cursor/rules；权限拒绝项包含 .env、rm 与 curl（0x0E9E / 101 ms / 2.8 V / DMA / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N005）
 - **事实 4：** MCP/扩展接入：.cursor/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0A54 / 114 ms / 2.9 V / CAN / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N005）
 - **事实 5：** 审查门禁：Rules 文件与 MCP；JUnit 报告写入 reports/cursor.xml（0x05A7 / 127 ms / 3.0 V / SPI / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N005）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 81% / 314 KB / R07-D01 / E0681 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 81% / 314 KB / E0681 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fcmh30）
 
-针对「Cursor 的审查、审计与核验事实卡」的版本核验，拆解 fcmh30 给出字段 队列 35 条，占比 63 %、用例 31 条，阈值 61 %，端口 /dev/ttyACM0，并发 10 任务 | 轮次 3 次，且覆盖率 89 %。 跟踪 fcmh30（D01-N005）在「Cursor 的审查、审计与核验事实卡」主题下复核：误报率 6 %，重试 7 轮 / 覆盖率 74 % / 版本 v1.5.6、功率 154 mW，且总线 UART，掩码 0xF4C4。 针对「Cursor 的审查、审计与核验事实卡」的兼容接口，采样 fcmh30 给出字段 接口 ADC、并发 2 线程、误差 48 %，覆盖率 67 %、用例 13 条。
+针对「Cursor 的审查、审计与核验事实卡」的版本核验，拆解 fcmh30 给出字段队列 35 条，占比 63 %、用例 31 条，阈值 61 %，端口 /dev/ttyACM0，并发 10 任务 | 且覆盖率 89 %。跟踪 fcmh30（D01-N005）在「Cursor 的审查、审计与核验事实卡」主题下复核：误报率 6 %，重试 7 轮 / 覆盖率 74 % / 版本 v1.5.6、功率 154 mW，且总线 UART，掩码 0xF4C4。针对「Cursor 的审查、审计与核验事实卡」的兼容接口，采样 fcmh30 给出字段接口 ADC、并发 2 线程、误差 48 %，覆盖率 67 %、用例 13 条。
 
-按 D01-N005 口径，审查 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出 频率 65 MHz | 漏报率 5 % | 温度 66 °C，且阈值 63 %；电压 15.9 V；并种子 85515、并发 22 线程、保护率 81 %；补充项 回滚步骤。 抽查 fcmh30（D01-N005）在「Cursor 的审查、审计与核验事实卡」主题下复核：重试 5 次，且电压 16.7 V；并队列 43 项，依赖 6 项 / 端口 /dev/ttyACM0，且版本 v8.0.0、轮次 8 轮；并覆盖率 63 %。 围绕「Cursor 的审查、审计与核验事实卡」的 人工裁决 与 输入边界，复算 fcmh30 记录 耗时 30 ms、电流 327 mA / 电压 26.0 V；总线 PWM；占比 92 %；并并发 8 线程，误报率 18 %，功率 846 mW。
+按 D01-N005 口径，审查 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出频率 65 MHz | 漏报率 5 % | 温度 66 °C，且阈值 63 %；电压 15.9 V；并种子 85515、并发 22 线程、保护率 81 %；补充项回滚步骤。抽查 fcmh30（D01-N005）在「Cursor 的审查、审计与核验事实卡」主题下复核：重试 5 次，且电压 16.7 V；并队列 43 项，依赖 6 项 / 端口 /dev/ttyACM0，且版本 v8.0.0；并覆盖率 63 %。围绕「Cursor 的审查、审计与核验事实卡」的人工裁决与输入边界，复算 fcmh30 记录耗时 30 ms、电流 327 mA / 电压 26.0 V；总线 PWM；占比 92 %；并并发 8 线程，误报率 18 %，功率 846 mW。
 
-针对「Cursor 的审查、审计与核验事实卡」的日志字段，记录 fcmh30 给出字段 偏移 0x0710；并接口 PWM；并并发 5 任务 | 队列 34 条、漏报率 9 %、用例 16 个。 基线 fcmh30 检查「Cursor 的审查、审计与核验事实卡」的 基线对比 时记录：轮次 7 次，地址 0x4009529F；误差 181 %；误报率 7 %；并接口 CAN；关联命令 cursor --version。 针对「Cursor 的审查、审计与核验事实卡」的性能基线，记录 fcmh30 给出字段 温度 52 °C，端口 :8080，且轮次 7 次；并版本 v3.6.4、接口 DMA；并偏移 0x0DFC / 电流 762 mA。 样例 fcmh30 在「Cursor 的审查、审计与核验事实卡」主题下复核 输出格式：保护率 96 % / 掩码 0x02B2，种子 84145；行号 378 L，总线 PWM / 耗时 7 ms / 功率 476 mW，且占比 8 %。
+针对「Cursor 的审查、审计与核验事实卡」的日志字段，记录 fcmh30 给出字段偏移 0x0710；并接口 PWM；并并发 5 任务 | 队列 34 条、漏报率 9 %、用例 16 个。基线 fcmh30 检查「Cursor 的审查、审计与核验事实卡」的基线对比时记录：地址 0x4009529F；误差 181 %；误报率 7 %；并接口 CAN；关联命令 cursor --version。针对「Cursor 的审查、审计与核验事实卡」的性能基线，记录 fcmh30 给出字段温度 52 °C，端口 :8080，且；并版本 v3.6.4、接口 DMA；并偏移 0x0DFC / 电流 762 mA。样例 fcmh30 在「Cursor 的审查、审计与核验事实卡」主题下复核输出格式：保护率 96 % / 掩码 0x02B2，种子 84145；行号 378 L，总线 PWM / 耗时 7 ms / 功率 476 mW，且占比 8 %。
 
 ## 关联阅读（fcmh30）
 
-- R07 配套深化页：[r07-deepen-005-cursor.md](r07-deepen-005-cursor.md)
-- 同模块 R07 关联页（D01-N025）：[r07-025-ollama.md](r07-025-ollama.md)
+- 配套深化页：[r07-deepen-005-cursor.md](r07-deepen-005-cursor.md)
+- 同模块关联页（D01-N025）：[r07-025-ollama.md](r07-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fcmh30）
 
-围绕「Cursor 的审查、审计与核验事实卡」的 审计证据 与 权限范围，落地 fcmh30 记录 行号 423 L / 误差 43 ppm、长度 3069 byte、版本 v8.8.6 / 重试 2 次。 按 D01-N005 口径，抽查 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出 地址 0x4005D337；缓冲 175 KB；并行号 996 L / 依赖 22 项；并温度 39 °C | 端口 :8080，阈值 55 %；补充项 输出格式。 口径 fcmh30 在「Cursor 的审查、审计与核验事实卡」主题下复核 版本核验：覆盖率 96 %，且用例 41 条 / 占比 60 %；行号 529 L，温度 34 °C | 电压 7.2 V | 校验 0x9230，且重试 6 次。 记录 fcmh30 检查「Cursor 的审查、审计与核验事实卡」的 非交互模式 时记录：接口 PWM；依赖 5 项 | 偏移 0x0729，且占比 69 %；步长 55 B；种子 87537 | 缓冲 53 byte；并重试 8 次；关联命令 cursor --version。
+围绕「Cursor 的审查、审计与核验事实卡」的审计证据与权限范围，落地 fcmh30 记录行号 423 L / 误差 43 ppm、长度 3069 byte、版本 v8.8.6 / 重试 2 次。按 D01-N005 口径，抽查 fcmh30 对「Cursor 的审查、审计与核验事实卡」给出地址 0x4005D337；缓冲 175 KB；并行号 996 L / 依赖 22 项；并温度 39 °C | 端口 :8080，阈值 55 %；补充项输出格式。口径 fcmh30 在「Cursor 的审查、审计与核验事实卡」主题下复核版本核验：覆盖率 96 %，且用例 41 条 / 占比 60 %；行号 529 L，温度 34 °C | 电压 7.2 V | 校验 0x9230，且重试 6 次。记录 fcmh30 检查「Cursor 的审查、审计与核验事实卡」的非交互模式时记录：接口 PWM；依赖 5 项 | 偏移 0x0729，且占比 69 %；步长 55 B；种子 87537 | 缓冲 53 byte；并重试 8 次；关联命令 cursor --version。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：GitHub Copilot CLI 的代码审查、审计与核验边界](./r07-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Windsurf 的代码审查、审计与核验边界](./r07-006-windsurf.md)

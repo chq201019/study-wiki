@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 引脚映射速查表：CAN 错误帧与总线故障引脚排查（ATtiny85-20PU · R03-006）"
-description: "ATtiny 引脚映射速查表：CAN 错误帧与总线故障引脚排查；适用 ATtiny85-20PU 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATtiny 引脚映射速查表：CAN 错误帧与总线故障引脚排查（ATtiny85-20PU）"
+description: "ATtiny 引脚映射速查表：CAN 错误帧与总线故障引脚排查；适用 ATtiny85-20PU 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/attiny"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "attiny"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny85-20PU / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 引脚映射速查表：CAN 错误帧与总线故障引脚排查（ATtiny85-20PU · R03-006）
+# ATtiny 引脚映射速查表：CAN 错误帧与总线故障引脚排查（ATtiny85-20PU）
 
-> **适用型号/版本**：ATtiny（代表：ATtiny85-20PU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ATtiny（代表：ATtiny85-20PU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 错误帧与总线故障引脚排查｜启动、调试与下载避让**：RESET/UPDI 复用（按型号）、ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 avr-size --format=avr --mcu=attiny85 firmware.elf。
 7. **CAN 错误帧与总线故障引脚排查｜四类总线交叉查验**：同页还需查验 I2C：USI（ATtiny85，软件/USI 实现 I2C）或 TWI0（ATtiny1616/3216）；SPI：USI SPI（ATtiny85）或 SPI0（ATtiny1616/3216）；UART：ATtiny85 无硬件 UART（软件串口）；防止同一引脚被多总线/多外设占用。
 8. **CAN 错误帧与总线故障引脚排查｜典型模块引脚选择**：PWM 调光 LED（PB0/OC0A）、舵机 SG90（Timer1 50 Hz，PB1） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 错误帧与总线故障引脚排查｜中断/DMA 引脚限制**：mcp2515_reset()（外置驱动） 与 CANCTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 错误帧与总线故障引脚排查｜中断/DMA 引脚限制**：mcp2515_reset（外置驱动） 与 CANCTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 错误帧与总线故障引脚排查｜封装/板卡差异**：同系列不同封装或板卡（ATtiny3216 / ATtiny412（tinyAVR 2-series） 等）排针引出不同；以板级原理图和 Microchip ATtiny25/45/85 Datasheet DS40001770 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **CAN 错误帧与总线故障引脚排查｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 错误帧与总线故障引脚排查｜来源与核验边界**：核验日期 2026-12-16；依据 megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列） 与 Microchip ATtiny Silicon Errata（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · 
  * 主题: CAN 错误帧与总线故障引脚排查 | 适用: ATtiny85-20PU | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ATtiny85-20PU 的「CAN 错误帧与总线故障引脚排查」查验清单比对 ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） 与 SPI 移位寄存器（USI：PB0/PB1/PB2），防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ATtiny85-20PU 的「CAN 错误帧与总线故障引脚排查」查验清单比对 ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） 与 SPI 移位寄存器（USI：PB0/PB1/PB2），防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「CAN 错误帧与总线故障引脚排查」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ATtiny85-20PU）：围绕「CAN 错误帧与总线故障引脚排查」在 ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） 上搭建最小测试，记录 `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` 的输出，并比对 `RXB0CTRL` 的读回值。
-- 任务 B：以 SPI 移位寄存器（USI：PB0/PB1/PB2） 作交叉比对，对照 `CANINTF` 与 `ATtiny85 PB2（SCK/SCL/INT0）` 比对波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 SPI 移位寄存器（USI：PB0/PB1/PB2） 作交叉比对，对照 `CANINTF` 与 `ATtiny85 PB2（SCK/SCL/INT0）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「INT 引脚未接或未开外部中断导致丢帧」边界场景，按本篇定位步骤排查并用 `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATtiny85-20PU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ATtiny85-20PU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ATtiny | ATtiny85-20PU
+#  复核命令单 | ATtiny | ATtiny85-20PU
 # 主题: CAN 错误帧与总线故障引脚排查 | 总线: CAN | 焦点: ATtiny85 PB1（MISO/OC0B/OC1A/ADC1）
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=attiny85 firmware.elf
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | USI SPI 或软件 SPI + 任意 GPIO 外接 MCP2515（资源紧张，注意 SRAM）；ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） | ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） / SPI 移位寄存器（USI：PB0/PB1/PB2） 复用与电平核对 | R03-006-P224 |
-| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x47；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | R03-006-R649 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T797 |
-| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 15 ms；清标志后重试并记录波形 | R03-006-E572 |
-| 复核命令与证据 | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | ATtiny85-20PU；保留日志/抓包/寄存器读回 | R03-006-C489 |
+| 本页引脚组合 | USI SPI 或软件 SPI + 任意 GPIO 外接 MCP2515（资源紧张，注意 SRAM）；ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） | ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） / SPI 移位寄存器（USI：PB0/PB1/PB2） 复用与电平核对 | |
+| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x47；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 15 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | ATtiny85-20PU；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：USI SPI 或软件 SPI + 任意 GPIO 外接 MCP2515（资源紧张，注意 SRAM） → RXB0CTRL → SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 → `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-attiny-can-0855；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x309 DLC=4 CD 0A 09 8E 15` | CAN 2.0B 收发抓包比对 | R03-006-V393 |
-| V2 | `ID 0x658 DLC=1 9B BA BF B1 57` | CAN 2.0B 收发抓包比对 | R03-006-V427 |
-| V3 | `ID 0x7AB DLC=5 89 0A F0 28 D9` | CAN 2.0B 收发抓包比对 | R03-006-V876 |
-| V4 | `ID 0x2DF DLC=1 85 FE DF 30 80` | CAN 2.0B 收发抓包比对 | R03-006-V328 |
-| V5 | `ID 0x795 DLC=1 39 CF 47 4C 58` | CAN 2.0B 收发抓包比对 | R03-006-V596 |
-| V6 | `ID 0x464 DLC=3 37 91 A3 98 52` | CAN 2.0B 收发抓包比对 | R03-006-V691 |
-| V7 | `ID 0x649 DLC=8 F6 CA 50 84 DA` | CAN 2.0B 收发抓包比对 | R03-006-V281 |
-| V8 | `ID 0x73C DLC=1 E4 A9 A7 87 46` | CAN 2.0B 收发抓包比对 | R03-006-V296 |
+| V1 | `ID 0x309 DLC=4 CD 0A 09 8E 15` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x658 DLC=1 9B BA BF B1 57` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x7AB DLC=5 89 0A F0 28 D9` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x2DF DLC=1 85 FE DF 30 80` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x795 DLC=1 39 CF 47 4C 58` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x464 DLC=3 37 91 A3 98 52` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x649 DLC=8 F6 CA 50 84 DA` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x73C DLC=1 E4 A9 A7 87 46` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x47; SPEED=200000; BITRATE=125k; SAMPLE=76; TIMEOUT_MS=15
-echo 'R03-006 can attiny 119674'
+echo ' can attiny 119674'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-006 can attiny 119674'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-attiny-pinout-007.md)
-- [上一轮同类速查表 R02](./r02-attiny-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-attiny-pinout-007.md)
+- [上一轮同类速查表](./r02-attiny-pinout-006.md)
+
+---
+
+**上一篇**：[ATtiny 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ATtiny3216 / A](./r03-attiny-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置（ATtiny84A](./r03-attiny-pinout-007.md)

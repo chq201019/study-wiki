@@ -1,15 +1,13 @@
 ---
-title: "STC89 模块接线速查表：L298N/TB6612 电机驱动（STC89C52RC · R01-001）"
-description: "STC89 模块接线速查表：L298N/TB6612 电机驱动；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 模块接线速查表：L298N/TB6612 电机驱动（STC89C52RC）"
+description: "STC89 模块接线速查表：L298N/TB6612 电机驱动；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C52RC / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STC89 模块接线速查表：L298N/TB6612 电机驱动（STC89C52RC · R01-001）
+# STC89 模块接线速查表：L298N/TB6612 电机驱动（STC89C52RC）
 
-> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；8051 5V GPIO 兼容 L298N；TB6612 逻辑 3.3V/5V 按型号；施工提示：8051 无硬件 PWM 时用软件 PWM/定时器；电机噪声与电源去耦。
+1. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；8051 5V GPIO 兼容 L298N；TB6612 逻辑 3.3V/5V 按型号；施工提示：8051 无硬件 PWM 时用软件 PWM/定时器；电机噪声与电源去耦。
 2. **继电器模块** 接线：VCC→5V，GND→GND，IN→GPIO（触发极性确认）；电平/上拉/供电约束：继电器线圈由模块三极管/光耦驱动；8051 5V IO 兼容；注意：强电隔离；感性负载吸收；上电默认电平防止误吸合；上电前用万用表核对 VCC-GND 不短路。
 3. **红外接收头** — VCC→5V，GND→GND，OUT→GPIO（带 10k 上拉）；边界条件：5V 逻辑兼容 8051；OUT 低有效脉冲；易错点：定时器测量脉宽解码 NEC；环境光/电源干扰；长线屏蔽；首次接线先只接电源与地，确认无发热再接入信号线。
 4. **DS1302 RTC**：推荐接线 VCC→3.3/5V，GND→GND，RST/SCLK/IO→GPIO；备用电池→VBAT；电气要求：3.3V/5V 按模块；三线接口；主电源断电由纽扣电池维持；施工提示：晶振 32.768kHz；读写时序/寄存器 BCD 转换；掉电时间保持。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stc89-wiring-004](./r01-stc89-wiring-004.md)
+
+---
+
+**上一篇**：[STC89 工具链命令速查表：反汇编/列表（STC89C52RC）](./r01-stc89-toolchain-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 模块接线速查表：ESP8266 ESP-01（AT）（STC89C58RD+ · R](./r01-stc89-wiring-002.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：固件与原理图外发控制——R06 失败案例、复现验证与清单"
-description: "固件与原理图外发控制：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "firmware", "deepen"]
+title: "深化：安全与合规：固件与原理图外发控制—— 失败案例、复现验证与清单"
+description: "固件与原理图外发控制：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "firmware"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-003-firmware-external-control.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：固件与原理图外发控制——R06 失败案例、复现验证与清单
+# 安全与合规：固件与原理图外发控制—— 失败案例、复现验证与清单
 
-核对 azla83：校验 0xCEA9，电压 2.4 V，接口 PWM，重试 4 轮，掩码 0x1562。 样例 azla83：总线 ADC；接口 PWM；阈值 70 %；校验 0x4ADA；偏移 0x9967；主题 固件与原理图外发控制。 基线 azla83：超时 522 ms、样本 54 条、阈值 93 %、温度 52 °C。
+核对 azla83：校验 0xCEA9，电压 2.4 V，接口 PWM，重试 4 轮，掩码 0x1562。样例 azla83：总线 ADC；接口 PWM；阈值 70 %；校验 0x4ADA；偏移 0x9967；主题固件与原理图外发控制。基线 azla83：超时 522 ms、样本 54 条、阈值 93 %、温度 52 °C。
 
 ## 适用范围与核验口径（eygipf）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 azla83：掩码 0x5754，电流 379 mA，校验 0x2F78，偏移 0xE686。 配置 azla83：掩码 0x5754；频率 426 kHz；偏移 0x0203；重试 3 次。 复核 azla83：时钟 138 MHz，频率 738 kHz，校验 0x2F78，阈值 90 %，接口 ADC，电流 458 mA。
+跟踪 azla83：掩码 0x5754，电流 379 mA，校验 0x2F78，偏移 0xE686。配置 azla83：掩码 0x5754；频率 426 kHz；偏移 0x0203；重试 3 次。复核 azla83：时钟 138 MHz，频率 738 kHz，校验 0x2F78，阈值 90 %，接口 ADC，电流 458 mA。
 
 ## 核心要点（8 条）（eygipf）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-003） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-003） |
 
-对照 azla83：电流 838 mA、电压 3.0 V、步长 15 B、频率 17 kHz、偏移 0x9967、接口 ADC。 基线 azla83：总线 I2C，重试 5 轮，步长 27 KB，温度 58 °C，阈值 62 %。 示例 azla83：电压 2.3 V，校验 0x7E41，电流 36 mA，接口 UART。
+对照 azla83：电流 838 mA、电压 3.0 V、步长 15 B、频率 17 kHz、偏移 0x9967、接口 ADC。基线 azla83：总线 I2C，重试 5 轮，步长 27 KB，温度 58 °C，阈值 62 %。示例 azla83：电压 2.3 V，校验 0x7E41，电流 36 mA，接口 UART。
 
 ```bash
 # 主题：固件与原理图外发控制（D13-deepen-003）
@@ -144,27 +142,31 @@ assert redact("password=secret7") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002082 / 32 MHz / 140 ms / 3.3 V / 87% / 194 KB / R06-D13 / E0687 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002082 / 32 MHz / 140 ms / 3.3 V / 87% / 194 KB / E0687 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eygipf）
 
-配置 azla83：样本 101 组，电压 3.0 V，频率 284 kHz，总线 SPI，掩码 0x1562。 口径 azla83：总线 CAN，接口 GPIO，时钟 39 MHz，步长 40 B，超时 348 ms，重试 7 次。 记录 azla83：步长 21 KB；时钟 44 MHz；电流 447 mA；掩码 0x8573；功率 524 mW；重试 5 次；命令 gitleaks detect --source .。
+配置 azla83：样本 101 组，电压 3.0 V，频率 284 kHz，总线 SPI，掩码 0x1562。口径 azla83：总线 CAN，接口 GPIO，时钟 39 MHz，步长 40 B，超时 348 ms，重试 7 次。记录 azla83：步长 21 KB；时钟 44 MHz；电流 447 mA；掩码 0x8573；功率 524 mW；重试 5 次；命令 gitleaks detect --source .。
 
-示例 azla83：偏移 0x0B7E、时钟 9 MHz、样本 92 份、电压 2.6 V、频率 775 kHz、掩码 0xF0D4。 配置 azla83：校验 0xCEA9；掩码 0x4DF8；频率 281 kHz；样本 94 份。 核对 azla83：超时 573 ms；步长 38 B；电流 471 mA；掩码 0x8573。
+示例 azla83：偏移 0x0B7E、时钟 9 MHz、样本 92 份、电压 2.6 V、频率 775 kHz、掩码 0xF0D4。配置 azla83：校验 0xCEA9；掩码 0x4DF8；频率 281 kHz；样本 94 份。核对 azla83：超时 573 ms；步长 38 B；电流 471 mA；掩码 0x8573。
 
-配置 azla83：超时 116 ms、总线 I2C、校验 0x2F78、偏移 0xE686。 复核 azla83：时钟 42 MHz；接口 UART；超时 599 ms；校验 0x4ADA；偏移 0x9967。 记录 azla83：校验 0xCEA9，重试 6 次，时钟 89 MHz，接口 DMA。 配置 azla83：步长 47 B，接口 CAN，超时 79 ms，校验 0x4ADA。 验收 azla83：掩码 0x5754，超时 378 ms，重试 8 次，功率 696 mW，温度 42 °C，时钟 168 MHz。
+配置 azla83：超时 116 ms、总线 I2C、校验 0x2F78、偏移 0xE686。复核 azla83：时钟 42 MHz；接口 UART；超时 599 ms；校验 0x4ADA；偏移 0x9967。记录 azla83：校验 0xCEA9，重试 6 次，时钟 89 MHz，接口 DMA。配置 azla83：步长 47 B，接口 CAN，超时 79 ms，校验 0x4ADA。验收 azla83：掩码 0x5754，超时 378 ms，重试 8 次，功率 696 mW，温度 42 °C，时钟 168 MHz。
 
 ## 关联阅读（eygipf）
 
-- R06 基础页：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
-- 同模块 R06 关联页（D13-new-001）：[r06-001-secret-leak-triage.md](r06-001-secret-leak-triage.md)
+- 基础页：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
+- 同模块关联页（D13-new-001）：[r06-001-secret-leak-triage.md](r06-001-secret-leak-triage.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eygipf）
 
-口径 azla83：阈值 81 %，步长 19 B，功率 581 mW，电流 572 mA，校验 0x37F1，掩码 0xF0D4。 复核 azla83：时钟 44 MHz，超时 595 ms，接口 GPIO，频率 460 kHz，样本 17 条，电压 3.1 V。 记录 azla83：接口 ADC，阈值 91 %，掩码 0x471F，重试 3 次，步长 53 KB，样本 88 份。 示例 azla83：功率 726 mW、超时 135 ms、样本 19 条、校验 0x4ADA、掩码 0x1562。 提醒 azla83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「固件与原理图外发控制」记录不符以官方最新页面为准。 核对 azla83：记录 D13-deepen-003 的主题为「固件与原理图外发控制」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+口径 azla83：阈值 81 %，步长 19 B，功率 581 mW，电流 572 mA，校验 0x37F1，掩码 0xF0D4。复核 azla83：时钟 44 MHz，超时 595 ms，接口 GPIO，频率 460 kHz，样本 17 条，电压 3.1 V。记录 azla83：接口 ADC，阈值 91 %，掩码 0x471F，重试 3 次，步长 53 KB，样本 88 份。示例 azla83：功率 726 mW、超时 135 ms、样本 19 条、校验 0x4ADA、掩码 0x1562。提醒 azla83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「固件与原理图外发控制」记录不符以官方最新页面为准。核对 azla83：记录 D13-deepen-003 的主题为「固件与原理图外发控制」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：测试数据隐私—— 失败案例、复现验证与清单](./r06-deepen-002-test-data-privacy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：开源许可审计—— 失败案例、复现验证与清单](./r06-deepen-004-license-audit.md)

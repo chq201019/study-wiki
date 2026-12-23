@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·异步定时器 的 AI 生成测试审查与失败修复——假时钟未恢复"
-description: "测试数据、夹具与测试替身·异步定时器 的测试审查与失败修复（假时钟未恢复）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·异步定时器的 AI 生成测试审查与失败修复——假时钟未恢复"
+description: "测试数据、夹具与测试替身·异步定时器的测试审查与失败修复（假时钟未恢复）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-087-d06-flaky-async-timer.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q --snapshot-update"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·异步定时器 的 AI 生成测试审查与失败修复——假时钟未恢复
+# 测试数据、夹具与测试替身·异步定时器的 AI 生成测试审查与失败修复——假时钟未恢复
 
-基线 zhtl67：电流 101 mA；步长 61 KB；频率 12 kHz；时钟 161 MHz；样本 40 条；温度 34 °C。 配置 zhtl67：电压 2.9 V；频率 530 kHz；掩码 0x8C4B；阈值 60 %；主题 测试数据、夹具与测试替身·异步定时器 的测试审查与失败修复假时钟未恢复。 跟踪 zhtl67：接口 UART，电流 63 mA，电压 2.8 V，超时 184 ms，偏移 0xB2D6，时钟 77 MHz。
+基线 zhtl67：电流 101 mA；步长 61 KB；频率 12 kHz；时钟 161 MHz；样本 40 条；温度 34 °C。配置 zhtl67：电压 2.9 V；频率 530 kHz；掩码 0x8C4B；阈值 60 %；主题测试数据、夹具与测试替身·异步定时器的测试审查与失败修复假时钟未恢复。跟踪 zhtl67：接口 UART，电流 63 mA，电压 2.8 V，超时 184 ms，偏移 0xB2D6，时钟 77 MHz。
 
 ## 适用范围与核验口径（txoumc）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 zhtl67：温度 60 °C，样本 39 份，步长 20 B，重试 4 轮，偏移 0xB2D6，阈值 94 %。 归档 zhtl67：步长 45 B，频率 152 kHz，总线 DMA，电流 679 mA，接口 GPIO。 核对 zhtl67：温度 49 °C；总线 SPI；偏移 0xE3C3；步长 56 B；样本 22 组。
+对照 zhtl67：温度 60 °C，样本 39 份，步长 20 B，重试 4 轮，偏移 0xB2D6，阈值 94 %。归档 zhtl67：步长 45 B，频率 152 kHz，总线 DMA，电流 679 mA，接口 GPIO。核对 zhtl67：温度 49 °C；总线 SPI；偏移 0xE3C3；步长 56 B；样本 22 组。
 
 ## 核心要点（8 条）（txoumc）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-087） |
 | `pytest -q -k async_timer --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-087） |
 
-配置 zhtl67：校验 0x7269，超时 286 ms，总线 ADC，阈值 72 %。 配置 zhtl67：阈值 62 %，步长 14 B，校验 0x8CBC，时钟 228 MHz，频率 328 kHz。 跟踪 zhtl67：时钟 203 MHz，电压 3.0 V，温度 67 °C，校验 0xE366，频率 765 kHz，功率 647 mW。
+配置 zhtl67：校验 0x7269，超时 286 ms，总线 ADC，阈值 72 %。配置 zhtl67：阈值 62 %，步长 14 B，校验 0x8CBC，时钟 228 MHz，频率 328 kHz。跟踪 zhtl67：时钟 203 MHz，电压 3.0 V，温度 67 °C，校验 0xE366，频率 765 kHz，功率 647 mW。
 
 ```python
 # AI 生成测试审查与修复（异步定时器，问题：假时钟未恢复）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=77%, record=D06-deepen-087"
 
 ## 可核验事实清单（10 条）（txoumc）
 
-- **事实 1：** 记录 D06-deepen-087：异步定时器 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q --snapshot-update`（0x005F / 37 ms / 2.5 V / UART / E0125 / 核验日期：2026-12-17）（D06-deepen-087）
+- **事实 1：** 记录 D06-deepen-087：异步定时器使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q --snapshot-update`（0x005F / 37 ms / 2.5 V / UART / E0125 / 核验日期：2026-12-17）（D06-deepen-087）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「异步定时器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E6E / 50 ms / 2.6 V / CAN / E0128 / 核验日期：2026-12-17）（D06-deepen-087）
 - **事实 3：** 失败模式：AI 生成测试出现「假时钟未恢复」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0F0F / 63 ms / 2.7 V / UART / E0131 / 核验日期：2026-12-17）（D06-deepen-087）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0854 / 76 ms / 2.8 V / UART / E0134 / 核验日期：2026-12-17）（D06-deepen-087）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=77%, record=D06-deepen-087"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009065 / 88 MHz / 111 ms / 3.2 V / 86% / 165 KB / R06-D06 / E01036 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009065 / 88 MHz / 111 ms / 3.2 V / 86% / 165 KB / E01036 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（txoumc）
 
-口径 zhtl67：偏移 0x2AF7，步长 54 B，频率 105 kHz，掩码 0xAD9C，样本 28 组，时钟 151 MHz。 对照 zhtl67：电流 635 mA；掩码 0x154C；步长 4 KB；频率 238 kHz；电压 1.9 V；超时 182 ms。 基线 zhtl67：电流 295 mA，偏移 0x1E20，掩码 0x8C4B，温度 49 °C；命令 pytest -q --snapshot-update。
+口径 zhtl67：偏移 0x2AF7，步长 54 B，频率 105 kHz，掩码 0xAD9C，样本 28 组，时钟 151 MHz。对照 zhtl67：电流 635 mA；掩码 0x154C；步长 4 KB；频率 238 kHz；电压 1.9 V；超时 182 ms。基线 zhtl67：电流 295 mA，偏移 0x1E20，掩码 0x8C4B，温度 49 °C；命令 pytest -q --snapshot-update。
 
-口径 zhtl67：阈值 84 %、频率 608 kHz、偏移 0xE3C3、温度 41 °C、掩码 0x5D4A、电压 3.5 V。 核对 zhtl67：电压 3.3 V；超时 351 ms；重试 8 次；阈值 91 %；偏移 0xB2D6；校验 0xEF37。 核对 zhtl67：接口 UART、校验 0x111C、时钟 206 MHz、超时 262 ms。
+口径 zhtl67：阈值 84 %、频率 608 kHz、偏移 0xE3C3、温度 41 °C、掩码 0x5D4A、电压 3.5 V。核对 zhtl67：电压 3.3 V；超时 351 ms；重试 8 次；阈值 91 %；偏移 0xB2D6；校验 0xEF37。核对 zhtl67：接口 UART、校验 0x111C、时钟 206 MHz、超时 262 ms。
 
-配置 zhtl67：频率 156 kHz，超时 341 ms，重试 8 次，电流 504 mA。 记录 zhtl67：电压 2.7 V；温度 31 °C；电流 616 mA；掩码 0xAD9C；重试 1 轮；步长 17 KB。 跟踪 zhtl67：总线 I2C，电流 846 mA，频率 187 kHz，重试 8 次。 对照 zhtl67：电压 2.8 V，偏移 0x1E20，总线 UART，功率 201 mW，重试 1 轮，样本 91 组。 样例 zhtl67：功率 896 mW，偏移 0x1E20，接口 SPI，掩码 0xAD9C。
+配置 zhtl67：频率 156 kHz，超时 341 ms，重试 8 次，电流 504 mA。记录 zhtl67：电压 2.7 V；温度 31 °C；电流 616 mA；掩码 0xAD9C；重试 1 轮；步长 17 KB。跟踪 zhtl67：总线 I2C，电流 846 mA，频率 187 kHz，重试 8 次。对照 zhtl67：电压 2.8 V，偏移 0x1E20，总线 UART，功率 201 mW，重试 1 轮，样本 91 组。样例 zhtl67：功率 896 mW，偏移 0x1E20，接口 SPI，掩码 0xAD9C。
 
 ## 关联阅读（txoumc）
 
-- R06 基础页：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
-- 同模块 R06 关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
+- 基础页：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
+- 同模块关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（txoumc）
 
-基线 zhtl67：重试 5 次、接口 PWM、时钟 11 MHz、步长 49 B。 核对 zhtl67：温度 93 °C；阈值 72 %；重试 4 次；超时 543 ms；校验 0xF334。 跟踪 zhtl67：重试 5 次，温度 26 °C，超时 72 ms，总线 I2C。 验收 zhtl67：时钟 224 MHz，频率 187 kHz，样本 93 条，功率 199 mW，超时 581 ms，温度 30 °C。 提醒 zhtl67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·异步定时器 的测试审查与失败修复假时钟未恢复」记录不符以官方最新页面为准。 核对 zhtl67：记录 D06-deepen-087 的主题为「测试数据、夹具与测试替身·异步定时器 的测试审查与失败修复假时钟未恢复」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
+基线 zhtl67：重试 5 次、接口 PWM、时钟 11 MHz、步长 49 B。核对 zhtl67：温度 93 °C；阈值 72 %；重试 4 次；超时 543 ms；校验 0xF334。跟踪 zhtl67：重试 5 次，温度 26 °C，超时 72 ms，总线 I2C。验收 zhtl67：时钟 224 MHz，频率 187 kHz，样本 93 条，功率 199 mW，超时 581 ms，温度 30 °C。提醒 zhtl67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·异步定时器的测试审查与失败修复假时钟未恢复」记录不符以官方最新页面为准。核对 zhtl67：记录 D06-deepen-087 的主题为「测试数据、夹具与测试替身·异步定时器的测试审查与失败修复假时钟未恢复」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·执行顺序依赖的 AI 生成测试审查与失败修复——全局单例残留](./r06-deepen-086-d06-flaky-order-dependency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·资源泄漏的 AI 生成测试审查与失败修复——stub 未校验调](./r06-deepen-088-d06-flaky-resource-leak.md)

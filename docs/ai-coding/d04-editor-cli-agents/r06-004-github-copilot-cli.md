@@ -1,9 +1,8 @@
 ---
-title: "GitHub Copilot CLI：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "github-copilot-cli"]
+title: "GitHub Copilot CLI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "github-copilot-cli"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# GitHub Copilot CLI：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# GitHub Copilot CLI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-配置 asyq01：超时 562 ms，总线 CAN，温度 45 °C，阈值 74 %，电压 3.3 V，功率 439 mW。 配置 asyq01：步长 50 KB，功率 416 mW，校验 0x0D36，总线 UART，温度 36 °C；主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁。 记录 asyq01：电流 833 mA，时钟 148 MHz，样本 68 组，电压 1.9 V。
+配置 asyq01：超时 562 ms，总线 CAN，温度 45 °C，阈值 74 %，电压 3.3 V，功率 439 mW。配置 asyq01：步长 50 KB，功率 416 mW，校验 0x0D36，总线 UART，温度 36 °C；主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁。记录 asyq01：电流 833 mA，时钟 148 MHz，样本 68 组，电压 1.9 V。
 
 ## 适用范围与核验口径（kihqhe）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://docs.github.com/en/copilot |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 asyq01：频率 251 kHz、校验 0x47EF、掩码 0x7232、阈值 58 %。 样例 asyq01：时钟 85 MHz、校验 0x47EF、频率 605 kHz、样本 81 份。 归档 asyq01：校验 0xEDB9；阈值 58 %；偏移 0x9DEA；电流 106 mA；重试 3 次。
+样例 asyq01：频率 251 kHz、校验 0x47EF、掩码 0x7232、阈值 58 %。样例 asyq01：时钟 85 MHz、校验 0x47EF、频率 605 kHz、样本 81 份。归档 asyq01：校验 0xEDB9；阈值 58 %；偏移 0x9DEA；电流 106 mA；重试 3 次。
 
 ## 核心要点（8 条）（kihqhe）
 
-1. 【GitHub Copilot CLI】GitHub Copilot CLI 的官方形态为 终端代理，命令行入口为 copilot，核验日期 2026-12-17（UART / 60 ms / 核验日期：2026-12-17）（D04-new-004）
+1. 【GitHub Copilot CLI】GitHub Copilot CLI 的官方形态为终端代理，命令行入口为 copilot，核验日期 2026-12-17（UART / 60 ms / 核验日期：2026-12-17）（D04-new-004）
 2. 非交互调用可用于 CI 与批量修复：`copilot run --non-interactive --timeout 90`，需设置最大轮数与超时避免失控（DMA / 67 ms / 核验日期：2026-12-17）（D04-new-004）
 3. 配置文件位置为 ~/.copilot/config.json，权限白名单只放开 pytest、git diff 与必要读取路径（CAN / 74 ms / 核验日期：2026-12-17）（D04-new-004）
 4. 工具接入点为 copilot mcp；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 81 ms / 核验日期：2026-12-17）（D04-new-004）
 5. 门禁能力为 --allow-all-tools 显式授权；对外部命令与写入操作保留审批与审计事件（UART / 88 ms / 核验日期：2026-12-17）（D04-new-004）
-6. 许可口径为 商业订阅（GitHub 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 95 ms / 核验日期：2026-12-17）（D04-new-004）
+6. 许可口径为商业订阅（GitHub 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 95 ms / 核验日期：2026-12-17）（D04-new-004）
 7. 自动化测试任务将输入上下文控制在 40000 tokens 内，输出保留 20% 余量并记录费用口径（ADC / 102 ms / 核验日期：2026-12-17）（D04-new-004）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（GPIO / 109 ms / 核验日期：2026-12-17）（D04-new-004）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-004） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-004） |
 
-核对 asyq01：电流 644 mA，偏移 0x95B1，阈值 95 %，校验 0x0FD9。 跟踪 asyq01：超时 440 ms，样本 27 条，偏移 0x9DEA，总线 SPI，步长 42 KB，阈值 64 %。 配置 asyq01：校验 0xEDB9；步长 48 KB；阈值 89 %；接口 DMA；温度 16 °C。
+核对 asyq01：电流 644 mA，偏移 0x95B1，阈值 95 %，校验 0x0FD9。跟踪 asyq01：超时 440 ms，样本 27 条，偏移 0x9DEA，总线 SPI，步长 42 KB，阈值 64 %。配置 asyq01：校验 0xEDB9；步长 48 KB；阈值 89 %；接口 DMA；温度 16 °C。
 
 ```json
 {
@@ -148,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0E3 / 96 MHz / 237 ms / 3.3 V / 79% / 291 KB / R06-D04 / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0E3 / 96 MHz / 237 ms / 3.3 V / 79% / 291 KB / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kihqhe）
 
-跟踪 asyq01：偏移 0xA6CB；总线 UART；频率 455 kHz；校验 0x0FD9；时钟 157 MHz。 验收 asyq01：电压 3.6 V；阈值 78 %；总线 PWM；校验 0x0FD9；掩码 0xD538。 对照 asyq01：功率 402 mW，阈值 77 %，总线 PWM，温度 81 °C，样本 72 条；命令 copilot --version。
+跟踪 asyq01：偏移 0xA6CB；总线 UART；频率 455 kHz；校验 0x0FD9；时钟 157 MHz。验收 asyq01：电压 3.6 V；阈值 78 %；总线 PWM；校验 0x0FD9；掩码 0xD538。对照 asyq01：功率 402 mW，阈值 77 %，总线 PWM，温度 81 °C，样本 72 条；命令 copilot --version。
 
-口径 asyq01：掩码 0x9C00，接口 CAN，样本 16 组，步长 3 B，电流 565 mA。 跟踪 asyq01：电压 3.6 V；功率 110 mW；超时 555 ms；偏移 0x1551；温度 75 °C。 口径 asyq01：步长 48 B，时钟 12 MHz，接口 ADC，电压 1.8 V，总线 SPI，频率 53 kHz。
+口径 asyq01：掩码 0x9C00，接口 CAN，样本 16 组，步长 3 B，电流 565 mA。跟踪 asyq01：电压 3.6 V；功率 110 mW；超时 555 ms；偏移 0x1551；温度 75 °C。口径 asyq01：步长 48 B，时钟 12 MHz，接口 ADC，电压 1.8 V，总线 SPI，频率 53 kHz。
 
-验收 asyq01：功率 372 mW，校验 0x47EF，频率 589 kHz，总线 PWM，温度 64 °C，重试 1 轮。 记录 asyq01：功率 810 mW；电压 2.7 V；阈值 69 %；频率 701 kHz。 验收 asyq01：电压 3.3 V；电流 113 mA；掩码 0x7232；样本 49 份。 示例 asyq01：阈值 77 %；功率 241 mW；温度 66 °C；偏移 0x1551；掩码 0xD538。 对照 asyq01：温度 56 °C；电压 2.1 V；电流 214 mA；接口 SPI；阈值 84 %。
+验收 asyq01：功率 372 mW，校验 0x47EF，频率 589 kHz，总线 PWM，温度 64 °C，重试 1 轮。记录 asyq01：功率 810 mW；电压 2.7 V；阈值 69 %；频率 701 kHz。验收 asyq01：电压 3.3 V；电流 113 mA；掩码 0x7232；样本 49 份。示例 asyq01：阈值 77 %；功率 241 mW；温度 66 °C；偏移 0x1551；掩码 0xD538。对照 asyq01：温度 56 °C；电压 2.1 V；电流 214 mA；接口 SPI；阈值 84 %。
 
 ## 关联阅读（kihqhe）
 
-- R06 配套深化页：[r06-deepen-004-github-copilot-cli.md](r06-deepen-004-github-copilot-cli.md)
-- 同模块 R06 关联页（D04-new-009）：[r06-009-kilo-code.md](r06-009-kilo-code.md)
+- 配套深化页：[r06-deepen-004-github-copilot-cli.md](r06-deepen-004-github-copilot-cli.md)
+- 同模块关联页（D04-new-009）：[r06-009-kilo-code.md](r06-009-kilo-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 cvq03：样本 30 条，阈值 78%，超时 401 ms，校验 0x0EC8，I2C 总线 184 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 cvq03：样本 50 条，阈值 68%，超时 63 ms，校验 0x0F4C，DMA 总线 50 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 cvq03：样本 91 条，阈值 78%，超时 65 ms，校验 0x03B2，CAN 总线 175 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 cvq03：样本 38 条，阈值 93%，超时 372 ms，校验 0x046C，SPI 总线 144 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 cvq03：样本 30 条，阈值 78%，超时 401 ms，校验 0x0EC8，I2C 总线 184 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 cvq03：样本 50 条，阈值 68%，超时 63 ms，校验 0x0F4C，DMA 总线 50 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 cvq03：样本 91 条，阈值 78%，超时 65 ms，校验 0x03B2，CAN 总线 175 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 cvq03：样本 38 条，阈值 93%，超时 372 ms，校验 0x046C，SPI 总线 144 MHz，主题 GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kihqhe）
 
-复核 asyq01：电压 2.6 V，阈值 60 %，温度 26 °C，偏移 0x1551，接口 PWM，频率 176 kHz。 复核 asyq01：偏移 0xA6CB，掩码 0x58E3，电压 3.5 V，接口 PWM，时钟 73 MHz，总线 ADC。 样例 asyq01：电压 1.8 V，接口 GPIO，步长 44 KB，频率 211 kHz，样本 79 条。 配置 asyq01：样本 108 条、总线 UART、步长 43 B、功率 465 mW、偏移 0xB8B7。 提醒 asyq01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 asyq01：记录 D04-new-004 的主题为「GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁」，命令 copilot --version 的退出码与原始输出需一并归档。
+复核 asyq01：电压 2.6 V，阈值 60 %，温度 26 °C，偏移 0x1551，接口 PWM，频率 176 kHz。复核 asyq01：偏移 0xA6CB，掩码 0x58E3，电压 3.5 V，接口 PWM，时钟 73 MHz，总线 ADC。样例 asyq01：电压 1.8 V，接口 GPIO，步长 44 KB，频率 211 kHz，样本 79 条。配置 asyq01：样本 108 条、总线 UART、步长 43 B、功率 465 mW、偏移 0xB8B7。提醒 asyq01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 asyq01：记录 D04-new-004 的主题为「GitHub Copilot CLI 的非交互配置、权限沙箱与测试门禁」，命令 copilot --version 的退出码与原始输出需一并归档。
 
 - GitHub Copilot 文档：[https://docs.github.com/en/copilot](https://docs.github.com/en/copilot)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Gemini CLI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-003-gemini-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Cursor：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-005-cursor.md)

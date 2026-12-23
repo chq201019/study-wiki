@@ -1,12 +1,10 @@
 ---
 title: "深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志"
-description: "模型路由、上下文窗口与长日志：围绕「表驱动状态机重构——面向LwIP/TCP的操作与验收」补充 LwIP/TCP 协议栈与 Socket 排错 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r05", "AI 辅助重构与迁移", "深化", "r05-独立深化", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "模型路由、上下文窗口与长日志：围绕「表驱动状态机重构——面向LwIP/TCP的操作与验收」补充 LwIP/TCP 协议栈与 Socket 排错场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d08-ai-refactoring/r05-008-table-driven-statemachine.md"
 sources:
   - "lwIP 2.1.x 官方文档 · https://www.nongnu.org/lwip/2_1_x/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,16 +15,16 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志
+# 表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志
 
-「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-deepen-008）。 本页按 模型路由、上下文窗口与长日志 组织：验收命令为 `grep -n 'case .*STATE' src/ -r`，通过标准为「转移表 100% 覆盖测试」，核验日期 2026-12-16；算例口径 种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。
+「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-deepen-008）。本页按模型路由、上下文窗口与长日志组织：验收命令为 `grep -n 'case .*STATE' src/ -r`，通过标准为「转移表 100% 覆盖测试」，核验日期 2026-12-16；算例口径种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。
 
 ## 场景事实卡：深化：表驱动状态机重构——面向LwIP…（D08-deepen-008）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LwIP/TCP 协议栈与 Socket 排错 · 记录 D08-deepen-008 |
-| 主题焦点 | 模型路由、上下文窗口与长日志：围绕「表驱动状态机重构——面向LwIP/TCP的操作与验收」补充 LwIP/TCP 协议栈与 Socket 排错 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D08-deepen-008 |
+| 主题焦点 | 模型路由、上下文窗口与长日志：围绕「表驱动状态机重构——面向LwIP/TCP的操作与验收」补充 LwIP/TCP 协议栈与 Socket 排错场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D08-deepen-008 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D08-deepen-008 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D08-deepen-008 |
 | 主验证命令 | `grep -n 'case .*STATE' src/ -r` · 记录 D08-deepen-008 |
@@ -56,41 +54,41 @@ sources:
 - **事实 4：** 状态机与业务解耦，可在主机跑模型测试覆盖全部转移。（D08-deepen-008）
 - **事实 5：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D08-deepen-008）
 - **事实 6：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D08-deepen-008）
-- **事实 7：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D08-deepen-008）
+- **事实 7：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D08-deepen-008）
 - **事实 8：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D08-deepen-008）
-- **事实 9：** 把嵌套 switch/if 状态机改为表驱动，增加可测性与非法转移保护：本页采用 LwIP/TCP 协议栈与 Socket 排错 作为落地对象，示例值均标注条件（D08-deepen-008）
+- **事实 9：** 把嵌套 switch/if 状态机改为表驱动，增加可测性与非法转移保护：本页采用 LwIP/TCP 协议栈与 Socket 排错作为落地对象，示例值均标注条件（D08-deepen-008）
 - **事实 10：** 种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）（D08-deepen-008）
 
 ## 对象拆解与边界：深化：表驱动状态机重构——面向LwIP…（D08-deepen-008）
 
-页面 D08-deepen-008 面向需要交付结果的读者：核心是 LwIP/TCP 协议栈与 Socket 排错 的 模型路由、上下文窗口与长日志，参数按 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 核对，种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。（记录 S8861-6089/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S8861-6089/2）
+页面 D08-deepen-008 面向需要交付结果的读者：核心是 LwIP/TCP 协议栈与 Socket 排错的模型路由、上下文窗口与长日志，参数按 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 核对，种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。（记录 S8861-6089/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S8861-6089/2）
 
-具体到 D08-deepen-008：TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D08-deepen-008）。 本页证据要求写明：LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15（补充：见「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」）。（D08-deepen-008），并据此记录 S8861-6089。 检查 D08-deepen-008 时不要漏掉：种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）（D08-deepen-008）；把它对应到编号 S8861-6089 的命令输出。
+具体到 D08-deepen-008：TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D08-deepen-008）。本页证据要求写明：LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15（补充：见「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」）。（D08-deepen-008），并据此记录 S8861-6089。检查 D08-deepen-008 时不要漏掉：种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）（D08-deepen-008）；把它对应到编号 S8861-6089 的命令输出。
 
-在 LwIP/TCP 协议栈与 Socket 排错 任务里，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B，随后用 D08-deepen-008/S8861-6089 的记录对照预期。 在 LwIP/TCP 协议栈与 Socket 排错 任务里，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms，随后用 D08-deepen-008/S8861-6089 的记录对照预期。 本页 S8861-6089 复算样例：0x238D（CRC16）、109 B 载荷、-46 dBm、2 s、781/341 token、USD 0.000643，记录于 D08-deepen-008。
+在 LwIP/TCP 协议栈与 Socket 排错任务里，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B，随后用 D08-deepen-008/S8861-6089 的记录对照预期。在 LwIP/TCP 协议栈与 Socket 排错任务里，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms，随后用 D08-deepen-008/S8861-6089 的记录对照预期。本页 S8861-6089 复算样例：0x238D（CRC16）、109 B 载荷、-46 dBm、2 s、781/341 token、USD 0.000643，记录于 D08-deepen-008。
 
-团队复用时把本页的检查清单和模板放入 LwIP/TCP 协议栈与 Socket 排错 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」）。（记录 S8861-6089/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LwIP/TCP 协议栈与 Socket 排错 故障先读本页清单避免重复踩坑。（记录 S8861-6089/4）
+团队复用时把本页的检查清单和模板放入 LwIP/TCP 协议栈与 Socket 排错的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」）。（记录 S8861-6089/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LwIP/TCP 协议栈与 Socket 排错故障先读本页清单避免重复踩坑。（记录 S8861-6089/4）
 
-现场核对项（D08-deepen-008）：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED，同时保留 S8861-6089 的原始输出。 把上述事实落到 LwIP/TCP 协议栈与 Socket 排错 场景：典型故障现象：大包发送卡住/半包解析错，最终以 `grep -n 'case .*STATE' src/ -r` 输出复核（D08-deepen-008 / S8861-6089）。 本页证据要求写明：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3，并据此记录 S8861-6089。 编号 S8861-6089（D08-deepen-008）的算例条件：CRC16=0x238D，帧长 109 B，信号 -46 dBm，重试退避 2 s，预算 781+341 token（USD 0.000643）。
+现场核对项（D08-deepen-008）：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED，同时保留 S8861-6089 的原始输出。把上述事实落到 LwIP/TCP 协议栈与 Socket 排错场景：典型故障现象：大包发送卡住/半包解析错，最终以 `grep -n 'case .*STATE' src/ -r` 输出复核（D08-deepen-008 / S8861-6089）。本页证据要求写明：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3，并据此记录 S8861-6089。编号 S8861-6089（D08-deepen-008）的算例条件：CRC16=0x238D，帧长 109 B，信号 -46 dBm，重试退避 2 s，预算 781+341 token（USD 0.000643）。
 
-本页 D08-deepen-008 处理「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」，对象锁定为 LwIP/TCP 协议栈与 Socket 排错，方法以 模型路由、上下文窗口与长日志 为主线，先固定 种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。（记录 S8861-6089/5） 本页 S8861-6089 复算样例：0x238D（CRC16）、109 B 载荷、-46 dBm、2 s、781/341 token、USD 0.000643，记录于 D08-deepen-008。 本页 D08-deepen-008 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8861-6089/6）
+本页 D08-deepen-008 处理「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」，对象锁定为 LwIP/TCP 协议栈与 Socket 排错，方法以模型路由、上下文窗口与长日志为主线，先固定种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。（记录 S8861-6089/5） 本页 S8861-6089 复算样例：0x238D（CRC16）、109 B 载荷、-46 dBm、2 s、781/341 token、USD 0.000643，记录于 D08-deepen-008。本页 D08-deepen-008 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8861-6089/6）
 
-具体到 D08-deepen-008：动作函数有副作用不可重入。 在执行记录中补充：导出当前状态/事件清单与迁移，并由 D08-deepen-008 的验收清单核对（S8861-6089）。 现场核对项（D08-deepen-008）：状态转移表列为 (当前状态, 事件, 条件, 下一状态, 动作)，集中可读。（D08-deepen-008），同时保留 S8861-6089 的原始输出。
+具体到 D08-deepen-008：动作函数有副作用不可重入。在执行记录中补充：导出当前状态/事件清单与迁移，并由 D08-deepen-008 的验收清单核对（S8861-6089）。现场核对项（D08-deepen-008）：状态转移表列为 (当前状态, 事件, 条件, 下一状态, 动作)，集中可读。（D08-deepen-008），同时保留 S8861-6089 的原始输出。
 
 ## 方法要点（8 条）（D08-deepen-008）
 
-1. **范围与完成定义。** 处理「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」时先固定完成定义：以 `grep -n 'case .*STATE' src/ -r` 复跑并满足「转移表 100% 覆盖测试」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。 记录 D08-deepen-008：对象 LwIP/TCP 协议栈与 Socket 排错，方法 模型路由、上下文窗口与长日志，验收命令 `grep -n 'case .*STATE' src/ -r`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。 本页输入标识 table-driven-statemachine-routing-context，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643） 仅用于说明计算口径。 核验口径 D08-deepen-008：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D08-deepen-008：先执行 `grep -n 'case .*STATE' src/ -r` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 转移表 100% 覆盖测试 与异常路径；保留 `grep -n 'case .*STATE' src/ -r` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D08-deepen-008）：转移表 100% 覆盖测试；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D08-deepen-008）：表遗漏转移导致卡死；次级风险 动作函数有副作用不可重入。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643） 记录。 边界记录（D08-deepen-008）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -n 'case .*STATE' src/ -r` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D08-deepen-008）：下次重跑 `grep -n 'case .*STATE' src/ -r`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」时先固定完成定义：以 `grep -n 'case .*STATE' src/ -r` 复跑并满足「转移表 100% 覆盖测试」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。记录 D08-deepen-008：对象 LwIP/TCP 协议栈与 Socket 排错，方法模型路由、上下文窗口与长日志，验收命令 `grep -n 'case .*STATE' src/ -r`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。本页输入标识 table-driven-statemachine-routing-context，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643） 仅用于说明计算口径。核验口径 D08-deepen-008：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D08-deepen-008：先执行 `grep -n 'case .*STATE' src/ -r` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖转移表 100% 覆盖测试与异常路径；保留 `grep -n 'case .*STATE' src/ -r` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D08-deepen-008）：转移表 100% 覆盖测试；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D08-deepen-008）：表遗漏转移导致卡死；次级风险动作函数有副作用不可重入。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643） 记录。边界记录（D08-deepen-008）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -n 'case .*STATE' src/ -r` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D08-deepen-008）：下次重跑 `grep -n 'case .*STATE' src/ -r`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D08-deepen-008）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 模型路由、上下文窗口与长日志 的路径改写后执行，输出与版本需保存到证据目录（记录 D08-deepen-008）（补充：见「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与模型路由、上下文窗口与长日志的路径改写后执行，输出与版本需保存到证据目录（记录 D08-deepen-008）（补充：见「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模型路由、上下文窗口与长日志」）。
 
 ```bash
 grep -n 'case .*STATE' src/ -r
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D08-deepen-008）
 
-- **误区 1：** 把「表遗漏转移导致卡死」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-deepen-008）。 纠正：动作函数有副作用不可重入（记录 D08-deepen-008）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D08-deepen-008）。 纠正：进入/退出未成对（记录 D08-deepen-008）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 动作函数有副作用不可重入，必须保留失败输出与 diff（D08-deepen-008）。 纠正：非法事件未记录（记录 D08-deepen-008）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643） 仅作口径说明，上板需仪器与环境记录（D08-deepen-008）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D08-deepen-008）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-deepen-008）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D08-deepen-008）。
+- **误区 1：** 把「表遗漏转移导致卡死」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-deepen-008）。纠正：动作函数有副作用不可重入（记录 D08-deepen-008）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D08-deepen-008）。纠正：进入/退出未成对（记录 D08-deepen-008）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖动作函数有副作用不可重入，必须保留失败输出与 diff（D08-deepen-008）。纠正：非法事件未记录（记录 D08-deepen-008）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8861 示例：帧长 109 B、CRC16=0x238D、RSSI -46 dBm、退避 2 s、输入约 781 token/输出约 341 token（示例单价折算 USD 0.000643） 仅作口径说明，上板需仪器与环境记录（D08-deepen-008）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D08-deepen-008）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-deepen-008）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D08-deepen-008）。
 
 ## 验收检查清单（D08-deepen-008）
 
@@ -160,13 +158,13 @@ git diff --stat && git diff --check
 - [ ] 10% 丢包下重连/重试成功（D08-deepen-008）
 - [ ] 任意分片下协议解析 100% 通过（D08-deepen-008）
 - [ ] 已保存 `grep -n 'case .*STATE' src/ -r` 的原始输出、退出码与版本/日期（2026-12-16）（D08-deepen-008）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D08-deepen-008）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D08-deepen-008）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D08-deepen-008）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D08-deepen-008）
 
 ## 相关条目（D08-deepen-008）
 
-- R05 基础页：[r05-008-table-driven-statemachine.md](r05-008-table-driven-statemachine.md)
+- 基础页：[r05-008-table-driven-statemachine.md](r05-008-table-driven-statemachine.md)
 - 同模块关联：[r05-deepen-007-hal-abstraction-mcp-perm.md](r05-deepen-007-hal-abstraction-mcp-perm.md)
 - 跨模块阅读 D11：[r05-001-local-vs-cloud-protocol.md](../d11-model-selection/r05-001-local-vs-cloud-protocol.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,7 +173,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D08-deepen-008）
 
-以下来源用于「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模…」R05 口径核对（记录 D08-deepen-008），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：表驱动状态机重构——面向LwIP/TCP的操作与验收——模…」 口径核对（记录 D08-deepen-008），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-deepen-008）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-deepen-008）
@@ -183,3 +181,7 @@ git diff --stat && git diff --check
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-deepen-008）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-deepen-008）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-deepen-008）
+
+---
+
+**上一篇**：[MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦——MC](./r05-deepen-007-hal-abstraction-mcp-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：网络配置外置与校验（OTA 升级）——团队席位、成本与退出迁移](./r05-deepen-009-config-externalize-team-seat.md)

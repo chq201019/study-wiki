@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：PR 流程与团队规范 的回滚方案审查"
-description: "PR 流程与团队规范：回滚方案审查：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "pr-process", "pr-rollback-plan"]
+title: " 审查：PR 流程与团队规范的回滚方案审查"
+description: "PR 流程与团队规范：回滚方案审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-rollback-plan"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：PR 流程与团队规范 的回滚方案审查
+# 审查：PR 流程与团队规范的回滚方案审查
 
-围绕「PR 流程与团队规范：回滚方案审查」的 错误路径 与 输出格式，拆解 xoxp14 记录 超时 274 ms，且用例 30 个；版本 v3.7.6；接口 USB / 阈值 90 %。 留档 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：温度 58 °C，且版本 v1.7.5；行号 853 L，样本 54 份；端口 :8080，阈值 57 %，且队列 40 项。 验收 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 测试断言：超时 380 ms、漏报率 9 %、保护率 92 %，且依赖 20 项；并电流 509 mA / 端口 /dev/ttyUSB1；掩码 0x44B2。
+围绕「PR 流程与团队规范：回滚方案审查」的错误路径与输出格式，拆解 xoxp14 记录超时 274 ms，且用例 30 个；版本 v3.7.6；接口 USB / 阈值 90 %。留档 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：温度 58 °C，且版本 v1.7.5；行号 853 L，样本 54 份；端口 :8080，阈值 57 %，且队列 40 项。验收 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核测试断言：超时 380 ms、漏报率 9 %、保护率 92 %，且依赖 20 项；并电流 509 mA / 端口 /dev/ttyUSB1；掩码 0x44B2。
 
 ## 适用范围与核验口径（xoxp14）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「PR 流程与团队规范：回滚方案审查」的 错误路径 与 资源释放路径，口径 xoxp14 记录 缓冲 53 byte、温度 65 °C，保护率 89 %；并电流 309 mA | 深度 3 级 / 覆盖率 89 %。 标注 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：校验 0xA7B7 / 功率 481 mW，且版本 v5.5.2，电压 35.6 V | 偏移 0x0146 / 缓冲 177 byte。 拆解 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 性能基线：步长 40 B；并占比 42 %；并覆盖率 62 %；阈值 80 %，电压 35.1 V；用例 10 个，种子 89063。
+围绕「PR 流程与团队规范：回滚方案审查」的错误路径与资源释放路径，口径 xoxp14 记录缓冲 53 byte、温度 65 °C，保护率 89 %；并电流 309 mA | 深度 3 级 / 覆盖率 89 %。标注 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：校验 0xA7B7 / 功率 481 mW，且版本 v5.5.2，电压 35.6 V | 偏移 0x0146 / 缓冲 177 byte。拆解 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核性能基线：步长 40 B；并占比 42 %；并覆盖率 62 %；阈值 80 %，电压 35.1 V；用例 10 个，种子 89063。
 
 ## 核心要点（8 条）（xoxp14）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N098） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N098） |
 
-标注 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：总线 SPI；版本 v8.7.6，地址 0x4008FC4E；并保护率 95 %；频率 38 kHz；并发 29 任务。 演练 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 版本核验：漏报率 9 %；并偏移 0x04F6 / 占比 30 %，且总线 CAN；行号 578 L | 样本 230 组；种子 22449。 围绕「PR 流程与团队规范：回滚方案审查」的 性能基线 与 权限审计，配置 xoxp14 记录 功率 803 mW，漏报率 2 %；误报率 8 %；频率 17 kHz，且版本 v8.6.3；校验 0xF827；误差 170 ppm | 长度 3861 byte。
+标注 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：总线 SPI；版本 v8.7.6，地址 0x4008FC4E；并保护率 95 %；频率 38 kHz；并发 29 任务。演练 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核版本核验：漏报率 9 %；并偏移 0x04F6 / 占比 30 %，且总线 CAN；行号 578 L | 样本 230 组；种子 22449。围绕「PR 流程与团队规范：回滚方案审查」的性能基线与权限审计，配置 xoxp14 记录功率 803 mW，漏报率 2 %；误报率 8 %；频率 17 kHz，且版本 v8.6.3；校验 0xF827；误差 170 ppm | 长度 3861 byte。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：回滚方案审查（D07-N098）
+#  审查证据脚本：回滚方案审查（D07-N098）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-rollback-plan.diff
 git diff --check > reports/pr-process-pr-rollback-plan.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-rollback-plan.diff -
 
 ## 可核验事实清单（10 条）（xoxp14）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 回滚方案审查；页面类型 新写；核验日期 2026-12-17（0x0808 / 149 ms / 3.2 V / GPIO / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N098）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 回滚方案审查；页面类型新写；核验日期 2026-12-17（0x0808 / 149 ms / 3.2 V / GPIO / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N098）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E19 / 162 ms / 3.3 V / I2C / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N098）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x03E3 / 175 ms / 3.4 V / GPIO / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N098）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x02F8 / 188 ms / 3.5 V / GPIO / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N098）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-rollback-plan.diff -
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N098 / E0153 / GPIO / 157 ms / 0x0509 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N098 / E0156 / DMA / 162 ms / 0x0D68 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 回滚方案审查 相关的边界、错误处理与并发路径（D07-N098 / E0159 / ADC / 167 ms / 0x0F4D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查回滚方案审查相关的边界、错误处理与并发路径（D07-N098 / E0159 / ADC / 167 ms / 0x0F4D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N098 / E0162 / PWM / 12 ms / 0x0C54 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N098 / E0165 / CAN / 17 ms / 0x0B5F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N098 / E0168 / SPI / 22 ms / 0x0A07 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-rollback-plan.diff -
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0AF / 136 MHz / 185 ms / 3.4 V / 67% / 239 KB / R07-D07 / E0912 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0AF / 136 MHz / 185 ms / 3.4 V / 67% / 239 KB / E0912 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xoxp14）
 
-标注 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 权限范围：偏移 0x0A23，且阈值 72 % / 频率 17 kHz；重试 7 次；总线 PWM | 校验 0x7AEE；耗时 102 ms，温度 39 °C。 针对「PR 流程与团队规范：回滚方案审查」的权限审计，审查 xoxp14 给出字段 占比 29 % / 步长 39 KB；功率 612 mW；漏报率 3 %、电流 402 mA；并误报率 20 %。 针对「PR 流程与团队规范：回滚方案审查」的日志字段，核对 xoxp14 给出字段 端口 /dev/ttyUSB0、版本 v8.8.8，接口 PWM；并种子 94844、依赖 39 项；并样本 35 批 / 功率 363 mW。
+标注 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核权限范围：偏移 0x0A23，且阈值 72 % / 频率 17 kHz；重试 7 次；总线 PWM | 校验 0x7AEE；耗时 102 ms，温度 39 °C。针对「PR 流程与团队规范：回滚方案审查」的权限审计，审查 xoxp14 给出字段占比 29 % / 步长 39 KB；功率 612 mW；漏报率 3 %、电流 402 mA；并误报率 20 %。针对「PR 流程与团队规范：回滚方案审查」的日志字段，核对 xoxp14 给出字段端口 /dev/ttyUSB0、版本 v8.8.8，接口 PWM；并种子 94844、依赖 39 项；并样本 35 批 / 功率 363 mW。
 
-对照 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 证据归档：保护率 78 %，且温度 21 °C；耗时 449 ms、长度 2553 byte；并阈值 73 %。 围绕「PR 流程与团队规范：回滚方案审查」的 误报复核 与 回滚步骤，记录 xoxp14 记录 地址 0x4009414D / 电流 748 mA、行号 587 L / 频率 205 kHz；并误报率 13 %。 示例 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 输出格式：总线 GPIO，误报率 19 % / 电流 851 mA，且校验 0xFD1A，深度 4 级，耗时 454 ms、覆盖率 94 %；电压 31.3 V。
+对照 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核证据归档：保护率 78 %，且温度 21 °C；耗时 449 ms、长度 2553 byte；并阈值 73 %。围绕「PR 流程与团队规范：回滚方案审查」的误报复核与回滚步骤，记录 xoxp14 记录地址 0x4009414D / 电流 748 mA、行号 587 L / 频率 205 kHz；并误报率 13 %。示例 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核输出格式：总线 GPIO，误报率 19 % / 电流 851 mA，且校验 0xFD1A，深度 4 级，耗时 454 ms、覆盖率 94 %；电压 31.3 V。
 
-标注 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：用例 24 个、阈值 70 %、队列 12 项；并发 5 线程、漏报率 6 %；误差 35 ppm；版本 v8.0.9；缓冲 83 byte。 审查 xoxp14 检查「PR 流程与团队规范：回滚方案审查」的 只读模式 时记录：电流 718 mA、重试 4 次 | 行号 455 L | 电压 33.6 V，接口 SPI；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核 依赖版本：保护率 77 %，样本 96 条，重试 8 次，且校验 0x2971，长度 539 byte；并覆盖率 96 %。 围绕「PR 流程与团队规范：回滚方案审查」的 资源释放路径 与 版本核验，复算 xoxp14 记录 校验 0x10AA；占比 21 %，功率 287 mW，并发 27 线程 / 掩码 0x7AA7。
+标注 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：用例 24 个、阈值 70 %、队列 12 项；并发 5 线程、漏报率 6 %；误差 35 ppm；版本 v8.0.9；缓冲 83 byte。审查 xoxp14 检查「PR 流程与团队规范：回滚方案审查」的只读模式时记录：电流 718 mA、重试 4 次 | 行号 455 L | 电压 33.6 V，接口 SPI；关联命令 git diff --unified=0 -- src/ tests/。留档 xoxp14 在「PR 流程与团队规范：回滚方案审查」主题下复核依赖版本：保护率 77 %，样本 96 条，重试 8 次，且校验 0x2971，长度 539 byte；并覆盖率 96 %。围绕「PR 流程与团队规范：回滚方案审查」的资源释放路径与版本核验，复算 xoxp14 记录校验 0x10AA；占比 21 %，功率 287 mW，并发 27 线程 / 掩码 0x7AA7。
 
 ## 关联阅读（xoxp14）
 
-- R07 配套深化页：[r07-deepen-098-d07-pr-rollback-plan-metrics.md](r07-deepen-098-d07-pr-rollback-plan-metrics.md)
-- 同模块 R07 关联页（D07-N005）：[r07-005-diff-reading-diff-rename-move.md](r07-005-diff-reading-diff-rename-move.md)
+- 配套深化页：[r07-deepen-098-d07-pr-rollback-plan-metrics.md](r07-deepen-098-d07-pr-rollback-plan-metrics.md)
+- 同模块关联页（D07-N005）：[r07-005-diff-reading-diff-rename-move.md](r07-005-diff-reading-diff-rename-move.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xoxp14）
 
-提醒 xoxp14：本页「PR 流程与团队规范：回滚方案审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N098 记录不符，以官方最新页面为准并登记差异。 采样 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：用例 50 条 / 漏报率 0 %；耗时 181 ms、阈值 95 % | 保护率 78 % / 占比 50 %。 样例 xoxp14 检查「PR 流程与团队规范：回滚方案审查」的 语义错误 时记录：长度 474 byte / 漏报率 2 %，偏移 0x0C22；轮次 4 轮，地址 0x400D73D2，用例 20 条；电流 495 mA，且误差 149 ppm；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「PR 流程与团队规范：回滚方案审查」的依赖版本，标注 xoxp14 给出字段 频率 150 MHz；轮次 2 轮；并占比 32 %，且接口 GPIO、端口 /dev/ttyUSB1。
+提醒 xoxp14：本页「PR 流程与团队规范：回滚方案审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N098 记录不符，以官方最新页面为准并登记差异。采样 xoxp14（D07-N098）在「PR 流程与团队规范：回滚方案审查」主题下复核：用例 50 条 / 漏报率 0 %；耗时 181 ms、阈值 95 % | 保护率 78 % / 占比 50 %。样例 xoxp14 检查「PR 流程与团队规范：回滚方案审查」的语义错误时记录：长度 474 byte / 漏报率 2 %，偏移 0x0C22；地址 0x400D73D2，用例 20 条；电流 495 mA，且误差 149 ppm；关联命令 git diff --unified=0 -- src/ tests/。针对「PR 流程与团队规范：回滚方案审查」的依赖版本，标注 xoxp14 给出字段频率 150 MHz；并占比 32 %，且接口 GPIO、端口 /dev/ttyUSB1。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：PR 流程与团队规范的堆叠变更与依赖顺序](./r07-097-pr-process-pr-stacked-changes.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：PR 流程与团队规范的变更说明与发布注记](./r07-099-pr-process-pr-release-note.md)

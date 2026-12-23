@@ -1,9 +1,8 @@
 ---
-title: "提示工程：CI 回归门禁 的Few-shot 与反例"
-description: "CI 回归门禁 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "ci-regression", "few-shot"]
+title: "提示工程：CI 回归门禁的Few-shot 与反例"
+description: "CI 回归门禁 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "ci-regression", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：CI 回归门禁 的Few-shot 与反例
+# 提示工程：CI 回归门禁的Few-shot 与反例
 
-复核 ddec12：频率 781 kHz，温度 41 °C，接口 PWM，时钟 92 MHz，步长 9 KB，电压 3.4 V。 跟踪 ddec12：掩码 0xC766、样本 85 条、电流 688 mA、功率 471 mW；主题 CI 回归门禁 · Few-shot 与反例。 口径 ddec12：步长 52 B，时钟 46 MHz，电流 559 mA，温度 30 °C，总线 ADC。
+复核 ddec12：频率 781 kHz，温度 41 °C，接口 PWM，时钟 92 MHz，步长 9 KB，电压 3.4 V。跟踪 ddec12：掩码 0xC766、样本 85 条、电流 688 mA、功率 471 mW；主题 CI 回归门禁 · Few-shot 与反例。口径 ddec12：步长 52 B，时钟 46 MHz，电流 559 mA，温度 30 °C，总线 ADC。
 
 ## 适用范围与核验口径（vdaemq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 ddec12：接口 UART、时钟 93 MHz、功率 414 mW、电流 207 mA、频率 266 kHz。 对照 ddec12：偏移 0xEFD0、步长 60 KB、样本 15 条、阈值 65 %、功率 799 mW。 复核 ddec12：功率 160 mW，样本 101 份，校验 0xC298，温度 47 °C。
+配置 ddec12：接口 UART、时钟 93 MHz、功率 414 mW、电流 207 mA、频率 266 kHz。对照 ddec12：偏移 0xEFD0、步长 60 KB、样本 15 条、阈值 65 %、功率 799 mW。复核 ddec12：功率 160 mW，样本 101 份，校验 0xC298，温度 47 °C。
 
 ## 核心要点（8 条）（vdaemq）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-023） |
 | `promptfoo eval -c eval_ci-regression-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-023） |
 
-跟踪 ddec12：电流 107 mA，时钟 111 MHz，频率 334 kHz，温度 94 °C。 基线 ddec12：样本 63 组，温度 64 °C，电压 3.4 V，掩码 0xA06A，频率 55 kHz，功率 888 mW。 验收 ddec12：电压 2.5 V，样本 92 条，偏移 0x6AC2，频率 86 kHz，时钟 70 MHz。
+跟踪 ddec12：电流 107 mA，时钟 111 MHz，频率 334 kHz，温度 94 °C。基线 ddec12：样本 63 组，温度 64 °C，电压 3.4 V，掩码 0xA06A，频率 55 kHz，功率 888 mW。验收 ddec12：电压 2.5 V，样本 92 条，偏移 0x6AC2，频率 86 kHz，时钟 70 MHz。
 
 ```markdown
 # 任务书模板：CI 回归门禁 · Few-shot 与反例（D02-new-023）
@@ -141,27 +140,30 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C031 / 112 MHz / 59 ms / 3.1 V / 67% / 113 KB / R06-D02 / E0772 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C031 / 112 MHz / 59 ms / 3.1 V / 67% / 113 KB / E0772 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vdaemq）
 
-口径 ddec12：偏移 0xEFD0，电流 147 mA，时钟 228 MHz，阈值 59 %。 核对 ddec12：温度 52 °C；校验 0x4780；阈值 71 %；步长 10 B；掩码 0x36F9。 口径 ddec12：功率 810 mW；阈值 89 %；温度 63 °C；步长 56 B；接口 CAN；命令 promptfoo eval -c promptfooconfig.yaml。
+口径 ddec12：偏移 0xEFD0，电流 147 mA，时钟 228 MHz，阈值 59 %。核对 ddec12：温度 52 °C；校验 0x4780；阈值 71 %；步长 10 B；掩码 0x36F9。口径 ddec12：功率 810 mW；阈值 89 %；温度 63 °C；步长 56 B；接口 CAN；命令 promptfoo eval -c promptfooconfig.yaml。
 
-核对 ddec12：掩码 0xC766、超时 572 ms、重试 4 轮、校验 0xDB1B、电流 162 mA、温度 56 °C。 对照 ddec12：电流 701 mA，温度 77 °C，频率 407 kHz，电压 2.6 V，重试 3 次。 记录 ddec12：功率 477 mW，偏移 0x7EB0，温度 53 °C，超时 440 ms。
+核对 ddec12：掩码 0xC766、超时 572 ms、重试 4 轮、校验 0xDB1B、电流 162 mA、温度 56 °C。对照 ddec12：电流 701 mA，温度 77 °C，频率 407 kHz，电压 2.6 V，重试 3 次。记录 ddec12：功率 477 mW，偏移 0x7EB0，温度 53 °C，超时 440 ms。
 
-跟踪 ddec12：接口 PWM，电压 2.4 V，电流 429 mA，步长 49 B，总线 CAN，校验 0xC7DF。 记录 ddec12：温度 63 °C，电流 799 mA，超时 95 ms，总线 GPIO。 对照 ddec12：总线 SPI，校验 0x4780，超时 269 ms，功率 485 mW，时钟 159 MHz。 记录 ddec12：时钟 62 MHz，功率 394 mW，样本 104 条，偏移 0x60EE，超时 302 ms。 样例 ddec12：步长 20 B，阈值 95 %，时钟 83 MHz，样本 62 条。
+跟踪 ddec12：接口 PWM，电压 2.4 V，电流 429 mA，步长 49 B，总线 CAN，校验 0xC7DF。记录 ddec12：温度 63 °C，电流 799 mA，超时 95 ms，总线 GPIO。对照 ddec12：总线 SPI，校验 0x4780，超时 269 ms，功率 485 mW，时钟 159 MHz。记录 ddec12：时钟 62 MHz，功率 394 mW，样本 104 条，偏移 0x60EE，超时 302 ms。样例 ddec12：步长 20 B，阈值 95 %，时钟 83 MHz，样本 62 条。
 
 ## 关联阅读（vdaemq）
 
-- R06 原位补强原页：[r01-011-task-brief-testing-template.md](r01-011-task-brief-testing-template.md)
-- 同模块 R06 关联页（D02-new-008）：[r06-008-integration-e2e-few-shot.md](r06-008-integration-e2e-few-shot.md)
+- 同模块关联页（D02-new-008）：[r06-008-integration-e2e-few-shot.md](r06-008-integration-e2e-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vdaemq）
 
-示例 ddec12：超时 107 ms、总线 SPI、温度 65 °C、步长 58 KB。 验收 ddec12：掩码 0xC766；超时 296 ms；电压 2.1 V；偏移 0x60EE；总线 UART。 复核 ddec12：阈值 72 %；电流 98 mA；重试 2 轮；步长 39 KB；接口 CAN。 基线 ddec12：步长 11 B；总线 PWM；超时 387 ms；校验 0xDB1B；电压 2.1 V。 提醒 ddec12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 ddec12：记录 D02-new-023 的主题为「CI 回归门禁 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+示例 ddec12：超时 107 ms、总线 SPI、温度 65 °C、步长 58 KB。验收 ddec12：掩码 0xC766；超时 296 ms；电压 2.1 V；偏移 0x60EE；总线 UART。复核 ddec12：阈值 72 %；电流 98 mA；重试 2 轮；步长 39 KB；接口 CAN。基线 ddec12：步长 11 B；总线 PWM；超时 387 ms；校验 0xDB1B；电压 2.1 V。提醒 ddec12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · Few-shot 与反例」记录不符以官方最新页面为准。核对 ddec12：记录 D02-new-023 的主题为「CI 回归门禁 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：CI 回归门禁的上下文预算与分层](./r06-022-ci-regression-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：CI 回归门禁的结构化输出 Schema](./r06-024-ci-regression-output-schema.md)

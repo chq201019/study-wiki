@@ -1,15 +1,13 @@
 ---
-title: "跨平台错误码对照 外设/寄存器速查表：跨平台工具链命令（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-004）"
-description: "跨平台错误码对照 外设/寄存器速查表：跨平台工具链命令；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与 各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台错误码对照外设/寄存器速查表：跨平台工具链命令（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）"
+description: "跨平台错误码对照外设/寄存器速查表：跨平台工具链命令；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台错误码对照 / ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC / 各平台官方工具链与 SDK 文档 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台错误码对照 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台错误码对照 外设/寄存器速查表：跨平台工具链命令（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-004）
+# 跨平台错误码对照外设/寄存器速查表：跨平台工具链命令（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）
 
-> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **跨平台工具链命令**：关键寄存器/接口 见各分支工具链命令表：idf.py / STM32CubeIDE / cmake+picotool / west / avrdude / Keil C51 / CCS / Linux shell；配置与用法：构建产物（.bin/.hex/.elf/.uf2）与烧录地址/工具匹配；易错/边界：地址错/工具选错/权限不足；统一 CI 脚本与版本记录。
+1. **跨平台工具链命令**：关键寄存器/接口见各分支工具链命令表：idf.py / STM32CubeIDE / cmake+picotool / west / avrdude / Keil C51 / CCS / Linux shell；配置与用法：构建产物（.bin/.hex/.elf/.uf2）与烧录地址/工具匹配；易错/边界：地址错/工具选错/权限不足；统一 CI 脚本与版本记录。
 2. **内存架构 / DMA 可达性** 寄存器组：ESP32 SRAM/PSRAM（DMA 能力受限）；STM32 SRAM/CCM/TCM（DMA 可达性不同）；RP2040 SRAM（统一）；nRF RAM（EasyDMA 区域）；AVR SRAM 小；8051 DATA/XDATA/CODE 分离；MSP430 RAM 小；Linux 系统内存/CMA；使用要点：明确 DMA 可访问的内存区域、对齐、缓存一致性与生命周期；限制条件：把 PSRAM/CCM 缓冲交给 DMA 会失败或变慢；Cache 一致性需 clean/invalidate；栈/堆大小与溢出；初始化前先确认外设时钟/引脚复用与复位值。
 3. **音频 / I2S / PDM** — 配置入口 ESP32 I2S/PDM（按型号）；STM32 I2S/SAI（部分）；RP2040 PIO I2S/PDM；nRF I2S/PDM（按型号）；AVR/8051 无（PWM/外部 DAC）；MSP430 无（PWM/定时）；Linux ALSA/I2S；音频需要稳定时钟（MCLK/BCLK/LRCLK）与缓冲/DMA；边界条件：I2S 时钟/格式（Philips/左对齐）、主从配置；功放电源/爆音；PDM 需抽取滤波；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **DAC / 模拟输出**：关键寄存器/接口 ESP32 classic/S2 DAC 8-bit；STM32 DAC 12-bit（部分）；RP2040 无 DAC（PWM+RC/PIO）；nRF 无 DAC；AVR 无 DAC；8051 外接 DAC；MSP430 无 DAC（PWM/比较器）；Linux 外接 I2C/SPI DAC 或 PWM；配置与用法：无 DAC 平台用 PWM+RC/I2S/I2C DAC 替代；注意分辨率/带宽/带载；易错/边界：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台错误码对照（R01）
+# 跨平台检查片段：跨平台错误码对照
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：跨平台工具链命令
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-把本表当作 跨平台错误码对照 的「跨平台工具链命令」检查单：硬件上先查 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作跨平台错误码对照的「跨平台工具链命令」检查单：硬件上先查 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：地址错/工具选错/权限不足；统一 CI 脚本与版本记录。
 - 边界条件：把 PSRAM/CCM 缓冲交给 DMA 会失败或变慢；Cache 一致性需 clean/invalidate；栈/堆大小与溢出。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台错误码对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台错误码对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-error-periph-007](./r01-cross-error-periph-007.md)
+
+---
+
+**上一篇**：[跨平台错误码对照外设/寄存器速查表：Boot 配置 / Strapping 引脚（ESP32](./r01-cross-error-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照外设/寄存器速查表：硬件加密 / 随机数（ESP32 / STM32 / RP](./r01-cross-error-periph-005.md)

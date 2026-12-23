@@ -1,6 +1,6 @@
 ---
-title: "MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430F6xx——电源去耦与地回流（迁移与回归）（MSP430F5529 → MSP430F6xx · R04-003）"
-description: "MSP430F6xx 移植/验证速查表：电源去耦与地回流（迁移与回归）；适用 MSP430F5529 → MSP430F6xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430F6xx——电源去耦与地回流（迁移与回归）（MSP430F5529 → MSP430F6xx）"
+description: "MSP430F6xx 移植/验证速查表：电源去耦与地回流（迁移与回归）；适用 MSP430F5529 → MSP430F6xx 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
@@ -8,12 +8,10 @@ tags:
   - "series/msp430f6xx"
   - "topic/power"
   - "power"
-  - "round/r04"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
 series: "msp430f6xx"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F5529 → MSP430F6xx / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -24,9 +22,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430F6xx——电源去耦与地回流（迁移与回归）（MSP430F5529 → MSP430F6xx · R04-003）
+# MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430F6xx——电源去耦与地回流（迁移与回归）（MSP430F5529 → MSP430F6xx）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F5529 → MSP430F6xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-003 ｜ **本页**：R04-003-msp430f6xx-porting-power
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F5529 → MSP430F6xx）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,15 +32,15 @@ sources:
 - 芯片/内核：16-bit RISC MSP430（5xx/6xx 系列，含 24-bit ΣΔ ADC 与 LCD 控制器）
 - 存储与 SDK：F6736：128 KB Flash/8 KB RAM；F6779：512 KB Flash/32 KB RAM；F6xx 带 LCD 控制器与 SD24_B ADC；TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x
 - 文档版本：MSP430F673x/F672x Datasheet SLAS731 / MSP430x5xx/6xx Family User's Guide SLAU208
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电源/低功耗：MSP430F6xx 电源与低功耗：1.8–3.6V 供电、LPM0–LPM5 低功耗模式、PMM 与唤醒
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电源/低功耗：MSP430F6xx 电源与低功耗：1.8–3.6V 供电、LPM0–LPM5 低功耗模式、PMM 与唤醒
 - 表型/平台组：移植/测试（msp430 / msp430f6xx）
 - 核验日期：2026-12-16
-- 本篇编号：R04-003-msp430f6xx-porting-power
+- 本篇
 
 ## 12 个核心要点
 
 1. **从 MSP430F5529 平台迁到 MSP430F6xx 平台｜迁移范围与版本基线**：目标为 MSP430F6xx（MSP430F5529 → MSP430F6xx），目标 SDK TI MSP430 GCC 14.2；源平台 MSP430F5529，源 SDK TI MSP430 GCC 14.2。本篇围绕「电源去耦与地回流（迁移与回归）」给出 ADC/PWM/电源/电机/电池差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
-2. **从 MSP430F5529 平台迁到 MSP430F6xx 平台｜核心差异总览**：源 电源/低功耗 控制器：MSP430F5529 电源与低功耗：1.8–3.6V 供电、LPM0–LPM5 低功耗模式、PMM 与唤醒；目标：MSP430F6xx 电源与低功耗：1.8–3.6V 供电、LPM0–LPM5 低功耗模式、PMM 与唤醒。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
+2. **从 MSP430F5529 平台迁到 MSP430F6xx 平台｜核心差异总览**：源电源/低功耗控制器：MSP430F5529 电源与低功耗：1.8–3.6V 供电、LPM0–LPM5 低功耗模式、PMM 与唤醒；目标：MSP430F6xx 电源与低功耗：1.8–3.6V 供电、LPM0–LPM5 低功耗模式、PMM 与唤醒。先标记不能直接映射的引脚、寄存器、API 与中断/DMA/电源资源。
 3. **从 MSP430F5529 平台迁到 MSP430F6xx 平台｜引脚/电平/量程/去耦比对**：源侧 AVCC（模拟电源，去耦 100nF+10uF）（1.8–3.6 V（LaunchPad 3.3 V））；目标侧 AVCC（模拟电源，去耦 100nF+10uF）（1.8–3.6 V）。建立引脚对照表，比对启动/调试/复用/驱动能力与量程/上拉/续流/电平转换需求。
 4. **从 MSP430F5529 平台迁到 MSP430F6xx 平台｜控制器实例与寄存器改写**：源侧 PMMCTL0/PMMCTL1；目标侧 PMMCTL0/PMMCTL1；USB/调试器供电与电池切换防倒灌。初始化顺序按目标手册重排，时钟/复位/引脚复用/模拟模式先于外设设定。
 5. **从 MSP430F5529 平台迁到 MSP430F6xx 平台｜API/驱动调用对照**：源侧 WDTCTL = WDTPW | WDTHOLD；目标侧 WDTCTL = WDTPW | WDTHOLD；混合信号布局模拟/数字地单点汇接，晶振/LCD 走线远离高频噪声。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
@@ -58,16 +56,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/量程/去耦 | MSP430F5529：AVCC（模拟电源，去耦 100nF+10uF） | MSP430F6xx：AVCC（模拟电源，去耦 100nF+10uF） | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；R04-003 |
-| 控制器实例/寄存器配置 | MSP430F5529：PMMCTL0/PMMCTL1 | MSP430F6xx：PMMCTL0/PMMCTL1 | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；R04-003 |
-| API/驱动调用 | MSP430F5529：WDTCTL = WDTPW / WDTHOLD | MSP430F6xx：WDTCTL = WDTPW / WDTHOLD | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；R04-003 |
-| 中断/DMA/错误处理 | MSP430F5529：VCORE 电容缺失/错误导致不稳定 | MSP430F6xx：VCORE 电容缺失/错误导致不稳定 | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；R04-003 |
-| 工具链/测试/验证 | MSP430F5529：mspdebug tilib 'erase' | MSP430F6xx：mspdebug tilib 'erase' | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；R04-003 |
+| 引脚/电平/量程/去耦 | MSP430F5529：AVCC（模拟电源，去耦 100nF+10uF） | MSP430F6xx：AVCC（模拟电源，去耦 100nF+10uF） | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；|
+| 控制器实例/寄存器配置 | MSP430F5529：PMMCTL0/PMMCTL1 | MSP430F6xx：PMMCTL0/PMMCTL1 | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；|
+| API/驱动调用 | MSP430F5529：WDTCTL = WDTPW / WDTHOLD | MSP430F6xx：WDTCTL = WDTPW / WDTHOLD | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；|
+| 中断/DMA/错误处理 | MSP430F5529：VCORE 电容缺失/错误导致不稳定 | MSP430F6xx：VCORE 电容缺失/错误导致不稳定 | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；|
+| 工具链/测试/验证 | MSP430F5529：mspdebug tilib 'erase' | MSP430F6xx：mspdebug tilib 'erase' | 按「电源去耦与地回流（迁移与回归）」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · R04-003
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · 
  * 主题: 电源去耦与地回流（迁移与回归） | 适用: MSP430F5529 → MSP430F6xx | LPM3 低功耗 */
 #include <msp430.h>
 void r04_enter_lpm3(void) {
@@ -78,84 +76,84 @@ void r04_enter_lpm3(void) {
 
 ## 使用与核验建议
 
-本页面向 MSP430F6xx（MSP430F5529 → MSP430F6xx）的「电源去耦与地回流（迁移与回归）」场景，先锁定焦点资源 UCSCTL0–UCSCTL12（按型号） 与 WDTCTL，再用对照表规划引脚、电平、寄存器与命令。 推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-003-msp430f6xx-porting-power）。
+本页面向 MSP430F6xx（MSP430F5529 → MSP430F6xx）的「电源去耦与地回流（迁移与回归）」场景，先锁定焦点资源 UCSCTL0–UCSCTL12（按型号） 与 WDTCTL，再用对照表规划引脚、电平、寄存器与命令。推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- VCORE 电容缺失/错误导致不稳定（本页 R04-003-msp430f6xx-porting-power 观察项）。
-- 低功耗唤醒失败（中断未使能或 LPM 位设置错）（本篇 R04-003-msp430f6xx-porting-power 观察项）。
-- AVCC/REF 去耦不足导致 ADC 误差（本篇 R04-003-msp430f6xx-porting-power 观察项）。
-- 电气边界：1.8–3.6 V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「电源去耦与地回流（迁移与回归）」结果，超出本篇手册范围的操作不得作为量产根据。（本篇 R04-003-msp430f6xx-porting-power）
-- 版本边界：R04-003-msp430f6xx-porting-power 以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- VCORE 电容缺失/错误导致不稳定（本页观察项）。
+- 低功耗唤醒失败（中断未使能或 LPM 位设置错）（本篇观察项）。
+- AVCC/REF 去耦不足导致 ADC 误差（本篇观察项）。
+- 电气边界：1.8–3.6 V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「电源去耦与地回流（迁移与回归）」结果，超出本篇手册范围的操作不得作为量产根据。（本篇）
+- 版本边界：以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 MSP430F5529 平台迁到 MSP430F6xx 平台（5 步）
 
-- 步骤 1（引脚与电气）：复核 MSP430F5529 与 MSP430F6xx 的 电源/低功耗 引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 UCSCTL0–UCSCTL12（按型号） 的目标引脚（R04-003-msp430f6xx-porting-power）。
-- 步骤 2（控制器与寄存器）：把源侧 PMMCTL0/PMMCTL1 改写为目标侧 PMMCTL0/PMMCTL1，重排时钟/复位/引脚复用/模拟模式初始化并回读核实（R04-003-msp430f6xx-porting-power）。
-- 步骤 3（API/中断/DMA/错误）：把源侧 WDTCTL = WDTPW | WDTHOLD 改写为目标侧 WDTCTL = WDTPW | WDTHOLD，按目标平台重写中断/DMA/触发与 VCORE 电容缺失/错误导致不稳定 的错误恢复（R04-003-msp430f6xx-porting-power）。
-- 步骤 4（工具链与实测）：按 mspdebug tilib 'erase' 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载测试波形、电压与保护阈值（R04-003-msp430f6xx-porting-power）。
-- 步骤 5（回归验收）：依次复验电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 MSP430F673x/F672x Datasheet SLAS731 / MSP430x5xx/6xx Family User's Guide SLAU208 版本、实测数据与遗留差异（R04-003-msp430f6xx-porting-power）。
+- 步骤 1（引脚与电气）：复核 MSP430F5529 与 MSP430F6xx 的电源/低功耗引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 UCSCTL0–UCSCTL12（按型号） 的目标引脚。
+- 步骤 2（控制器与寄存器）：把源侧 PMMCTL0/PMMCTL1 改写为目标侧 PMMCTL0/PMMCTL1，重排时钟/复位/引脚复用/模拟模式初始化并回读核实。
+- 步骤 3（API/中断/DMA/错误）：把源侧 WDTCTL = WDTPW | WDTHOLD 改写为目标侧 WDTCTL = WDTPW | WDTHOLD，按目标平台重写中断/DMA/触发与 VCORE 电容缺失/错误导致不稳定的错误恢复。
+- 步骤 4（工具链与实测）：按 mspdebug tilib 'erase' 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载测试波形、电压与保护阈值。
+- 步骤 5（回归验收）：依次复验电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 MSP430F673x/F672x Datasheet SLAS731 / MSP430x5xx/6xx Family User's Guide SLAU208 版本、实测数据与遗留差异。
 
-## R04 模拟/功率实作任务单（R04-003）
+## 模拟/功率实作任务单
 
 - 任务 A（MSP430F5529 → MSP430F6xx）：围绕「电源去耦与地回流（迁移与回归）」在 UCSCTL0–UCSCTL12（按型号） 上搭建最小测试，记录 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 的输出，并比对 `WDTCTL` 的读回值。
-- 任务 B：以 WDTCTL 作交叉查验，对照 `P1IE/P1IES/P1IFG` 与 `GND/DVSS（数字地/模拟地单点汇接）` 查验波形、电平与状态标志，记录 R04-003 实测数据。
+- 任务 B：以 WDTCTL 作交叉查验，对照 `P1IE/P1IES/P1IFG` 与 `GND/DVSS（数字地/模拟地单点汇接）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「VCORE 电容缺失/错误导致不稳定」边界场景，按本页定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 MSP430F5529 → MSP430F6xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜R04-003｜本篇 R04-003-msp430f6xx-porting-power｜核验人/日期：______。
+- 验收记录：型号 MSP430F5529 → MSP430F6xx｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-003 复核命令单 | MSP430F6xx | MSP430F5529 → MSP430F6xx
+#  复核命令单 | MSP430F6xx | MSP430F5529 → MSP430F6xx
 # 主题: 电源去耦与地回流（迁移与回归） | 域: 电源/低功耗 | 焦点: UCSCTL0–UCSCTL12（按型号）
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo 'verify R04-003 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GND/DVSS（数字地/模拟地单点汇接）；VCORE（内核电压，需按 DS 接电容，不可外接负载） | UCSCTL0–UCSCTL12（按型号） / WDTCTL 复用与电平/量程核对 | R04-003-P244 |
-| 寄存器与标志 | PxSEL0/PxSEL1 / UCSCTL0–UCSCTL12（按型号） | 示例配置值 0x3D；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R04-003-R918 |
-| 时序/功率参数（示例） | PWM 示例 1600 Hz；占空比 21%；采样周期 25 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-003-T499 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2989 mV；低功耗唤醒失败（中断未使能或 LPM 位配置错） | 断电检查接线与极性后重试并记录波形 | R04-003-E155 |
-| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP430F5529 → MSP430F6xx；保留日志/波形/寄存器读回 | R04-003-C597 |
+| 本页引脚组合 | GND/DVSS（数字地/模拟地单点汇接）；VCORE（内核电压，需按 DS 接电容，不可外接负载） | UCSCTL0–UCSCTL12（按型号） / WDTCTL 复用与电平/量程核对 | |
+| 寄存器与标志 | PxSEL0/PxSEL1 / UCSCTL0–UCSCTL12（按型号） | 示例配置值 0x3D；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1600 Hz；占空比 21%；采样周期 25 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2989 mV；低功耗唤醒失败（中断未使能或 LPM 位配置错） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP430F5529 → MSP430F6xx；保留日志/波形/寄存器读回 | |
 
 - 本表复核顺序：GND/DVSS（数字地/模拟地单点汇接） → PxSEL0/PxSEL1 → 低功耗唤醒失败（中断未使能或 LPM 位设定错） → `mspdebug rf2500 'prog firmware.elf'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-003-msp430f6xx-power-7023；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-003-msp430f6xx-porting-power）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 UCSCTL0–UCSCTL12（按型号）。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 UCSCTL0–UCSCTL12（按型号）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电源/低功耗） | VCORE（内核电压，需按 DS 接电容，不可外接负载） | PxSEL0/PxSEL1 | WDTCTL = WDTPW / WDTHOLD | 低功耗唤醒失败（中断未使能或 LPM 位配置错） | R04-003-msp430f6xx-porting-power-S1-6932 |
-| 快照 2（电源/低功耗） | RST/NMI（复位，47k 上拉 + 1nF 对地典型） | SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） | PMMCTL0 = PMMPW（解锁） | AVCC/REF 去耦不足导致 ADC 误差 | R04-003-msp430f6xx-porting-power-S2-7482 |
-| 快照 3（电源/低功耗） | TEST/SBWTCK 与 SBWTDIO（两线 SBW 调试/烧录） | UCSCTL0–UCSCTL12（按型号） | UCSCTL 配置 | 3.3V 与 5V 模块电平不匹配 | R04-003-msp430f6xx-porting-power-S3-7912 |
-| 快照 4（电源/低功耗） | VCC/DVCC（1.8–3.6V，按型号） | PMMCTL0/PMMCTL1 | GPIO 中断唤醒配置 | LPM 模式电流偏高（GPIO 浮空/未关外设/调试器连接） | R04-003-msp430f6xx-porting-power-S4-4859 |
-| 快照 5（电源/低功耗） | GND/DVSS（数字地/模拟地单点汇接） | WDTCTL | __bis_SR_register(LPM3_bits / GIE) | MCU 复位循环（VCC 跌落/看门狗/复位引脚干扰） | R04-003-msp430f6xx-porting-power-S5-8347 |
-| 快照 6（电源/低功耗） | AVCC（模拟电源，去耦 100nF+10uF） | P1IE/P1IES/P1IFG | __low_power_mode_off_on_exit() | VCORE 电容缺失/错误导致不稳定 | R04-003-msp430f6xx-porting-power-S6-4805 |
-| 快照 7（电源/低功耗） | VCORE（内核电压，需按 DS 接电容，不可外接负载） | PxSEL0/PxSEL1 | __delay_cycles() | 低功耗唤醒失败（中断未使能或 LPM 位配置错） | R04-003-msp430f6xx-porting-power-S7-0088 |
-| 快照 8（电源/低功耗） | RST/NMI（复位，47k 上拉 + 1nF 对地典型） | SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） | WDTCTL = WDTPW / WDTHOLD | AVCC/REF 去耦不足导致 ADC 误差 | R04-003-msp430f6xx-porting-power-S8-7589 |
-| 快照 9（电源/低功耗） | TEST/SBWTCK 与 SBWTDIO（两线 SBW 调试/烧录） | UCSCTL0–UCSCTL12（按型号） | PMMCTL0 = PMMPW（解锁） | 3.3V 与 5V 模块电平不匹配 | R04-003-msp430f6xx-porting-power-S9-7905 |
-| 快照 10（电源/低功耗） | VCC/DVCC（1.8–3.6V，按型号） | PMMCTL0/PMMCTL1 | UCSCTL 配置 | LPM 模式电流偏高（GPIO 浮空/未关外设/调试器连接） | R04-003-msp430f6xx-porting-power-S10-0061 |
+| 快照 1（电源/低功耗） | VCORE（内核电压，需按 DS 接电容，不可外接负载） | PxSEL0/PxSEL1 | WDTCTL = WDTPW / WDTHOLD | 低功耗唤醒失败（中断未使能或 LPM 位配置错） | |
+| 快照 2（电源/低功耗） | RST/NMI（复位，47k 上拉 + 1nF 对地典型） | SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） | PMMCTL0 = PMMPW（解锁） | AVCC/REF 去耦不足导致 ADC 误差 | |
+| 快照 3（电源/低功耗） | TEST/SBWTCK 与 SBWTDIO（两线 SBW 调试/烧录） | UCSCTL0–UCSCTL12（按型号） | UCSCTL 配置 | 3.3V 与 5V 模块电平不匹配 | |
+| 快照 4（电源/低功耗） | VCC/DVCC（1.8–3.6V，按型号） | PMMCTL0/PMMCTL1 | GPIO 中断唤醒配置 | LPM 模式电流偏高（GPIO 浮空/未关外设/调试器连接） | |
+| 快照 5（电源/低功耗） | GND/DVSS（数字地/模拟地单点汇接） | WDTCTL | __bis_SR_register(LPM3_bits / GIE) | MCU 复位循环（VCC 跌落/看门狗/复位引脚干扰） | |
+| 快照 6（电源/低功耗） | AVCC（模拟电源，去耦 100nF+10uF） | P1IE/P1IES/P1IFG | __low_power_mode_off_on_exit | VCORE 电容缺失/错误导致不稳定 | |
+| 快照 7（电源/低功耗） | VCORE（内核电压，需按 DS 接电容，不可外接负载） | PxSEL0/PxSEL1 | __delay_cycles | 低功耗唤醒失败（中断未使能或 LPM 位配置错） | |
+| 快照 8（电源/低功耗） | RST/NMI（复位，47k 上拉 + 1nF 对地典型） | SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） | WDTCTL = WDTPW / WDTHOLD | AVCC/REF 去耦不足导致 ADC 误差 | |
+| 快照 9（电源/低功耗） | TEST/SBWTCK 与 SBWTDIO（两线 SBW 调试/烧录） | UCSCTL0–UCSCTL12（按型号） | PMMCTL0 = PMMPW（解锁） | 3.3V 与 5V 模块电平不匹配 | |
+| 快照 10（电源/低功耗） | VCC/DVCC（1.8–3.6V，按型号） | PMMCTL0/PMMCTL1 | UCSCTL 配置 | LPM 模式电流偏高（GPIO 浮空/未关外设/调试器连接） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `RAIL 80 2604mV 438mA 0x7C 0x64` | 电源轨/电流/低功耗记录模板 | R04-003-V704 |
-| V2 | `RAIL 51 2698mV 315mA 0x87 0x76` | 电源轨/电流/低功耗记录模板 | R04-003-V220 |
-| V3 | `RAIL 80 2635mV 412mA 0xFE 0x6F` | 电源轨/电流/低功耗记录模板 | R04-003-V600 |
-| V4 | `RAIL 51 2912mV 484mA 0xEB 0x60` | 电源轨/电流/低功耗记录模板 | R04-003-V159 |
-| V5 | `RAIL 80 2804mV 475mA 0x75 0xE1` | 电源轨/电流/低功耗记录模板 | R04-003-V301 |
-| V6 | `RAIL 51 2255mV 25mA 0x20 0xBB` | 电源轨/电流/低功耗记录模板 | R04-003-V136 |
-| V7 | `RAIL 80 1985mV 327mA 0xFA 0x56` | 电源轨/电流/低功耗记录模板 | R04-003-V602 |
-| V8 | `RAIL 51 2167mV 433mA 0x01 0x7C` | 电源轨/电流/低功耗记录模板 | R04-003-V555 |
-| V9 | `RAIL 80 2933mV 460mA 0x03 0xDE` | 电源轨/电流/低功耗记录模板 | R04-003-V383 |
-| V10 | `RAIL 51 2420mV 304mA 0xFB 0xD5` | 电源轨/电流/低功耗记录模板 | R04-003-V838 |
+| V1 | `RAIL 80 2604mV 438mA 0x7C 0x64` | 电源轨/电流/低功耗记录模板 | |
+| V2 | `RAIL 51 2698mV 315mA 0x87 0x76` | 电源轨/电流/低功耗记录模板 | |
+| V3 | `RAIL 80 2635mV 412mA 0xFE 0x6F` | 电源轨/电流/低功耗记录模板 | |
+| V4 | `RAIL 51 2912mV 484mA 0xEB 0x60` | 电源轨/电流/低功耗记录模板 | |
+| V5 | `RAIL 80 2804mV 475mA 0x75 0xE1` | 电源轨/电流/低功耗记录模板 | |
+| V6 | `RAIL 51 2255mV 25mA 0x20 0xBB` | 电源轨/电流/低功耗记录模板 | |
+| V7 | `RAIL 80 1985mV 327mA 0xFA 0x56` | 电源轨/电流/低功耗记录模板 | |
+| V8 | `RAIL 51 2167mV 433mA 0x01 0x7C` | 电源轨/电流/低功耗记录模板 | |
+| V9 | `RAIL 80 2933mV 460mA 0x03 0xDE` | 电源轨/电流/低功耗记录模板 | |
+| V10 | `RAIL 51 2420mV 304mA 0xFB 0xD5` | 电源轨/电流/低功耗记录模板 | |
 
 ## 来源与口径
 
@@ -164,7 +162,7 @@ echo 'verify R04-003 done'
 - TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib
 - MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）
 
-- 口径说明（R04-003-msp430f6xx-porting-power）：适用 MSP430F5529 → MSP430F6xx，主题「电源去耦与地回流（迁移与回归）」，域 电源/低功耗 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 MSP430F5529 → MSP430F6xx，主题「电源去耦与地回流（迁移与回归）」，域电源/低功耗与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -173,5 +171,9 @@ echo 'verify R04-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-004（同系列同表型）](./r04-msp430f6xx-porting-004.md)
-- [上一轮同类速查表 R03](./r03-msp430f6xx-porting-003.md)
+- [相关速查表：（同系列同表型）](./r04-msp430f6xx-porting-004.md)
+- [上一轮同类速查表](./r03-msp430f6xx-porting-003.md)
+
+---
+
+**上一篇**：[MSP430F6xx 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP4](./r04-msp430f6xx-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 移植/验证速查表：从 MSP430F5529 迁到 MSP430F6xx](./r04-msp430f6xx-porting-004.md)

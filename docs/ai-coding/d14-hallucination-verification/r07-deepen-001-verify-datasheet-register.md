@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：寄存器地址核验——失败案例拆解与验收证据"
-description: "深化·失败案例拆解：寄存器地址核验：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "寄存器地址核验", "deepen"]
+title: "深化·幻觉与事实核验：寄存器地址核验——失败案例拆解与验收证据"
+description: "深化·失败案例拆解：寄存器地址核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "寄存器地址核验"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-001-verify-datasheet-register.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：寄存器地址核验——失败案例拆解与验收证据
+# 深化·幻觉与事实核验：寄存器地址核验——失败案例拆解与验收证据
 
-按 D14-D001 口径，校准 cgax07 对「深化·失败案例拆解：寄存器地址核验」给出 深度 11 级；并超时 401 ms，电流 292 mA；总线 GPIO，且长度 925 byte；并端口 :8080；补充项 输入边界。 复核 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：重试 6 次，且漏报率 5 %；总线 UART，地址 0x400F4385；电压 21.5 V。 提醒 cgax07：本页「深化·失败案例拆解：寄存器地址核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D001 记录不符，以官方最新页面为准并登记差异。
+按 D14-D001 口径，校准 cgax07 对「深化·失败案例拆解：寄存器地址核验」给出深度 11 级；并超时 401 ms，电流 292 mA；总线 GPIO，且长度 925 byte；并端口 :8080；补充项输入边界。复核 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：重试 6 次，且漏报率 5 %；总线 UART，地址 0x400F4385；电压 21.5 V。提醒 cgax07：本页「深化·失败案例拆解：寄存器地址核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D001 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（cgax07）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D14-D001 口径，记录 cgax07 对「深化·失败案例拆解：寄存器地址核验」给出 版本 v2.2.8、长度 1042 byte、队列 5 项；并缓冲 228 KB；频率 90 MHz；轮次 6 轮；补充项 依赖版本。 回归 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：偏移 0x0982 / 用例 41 条；并地址 0x400D20B4；缓冲 42 byte，总线 PWM。 复核 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：偏移 0x0DD8；并版本 v2.7.4，总线 SPI / 缓冲 34 byte / 超时 807 ms；占比 84 %，校验 0x2FE0 / 队列 63 项。
+按 D14-D001 口径，记录 cgax07 对「深化·失败案例拆解：寄存器地址核验」给出版本 v2.2.8、长度 1042 byte、队列 5 项；并缓冲 228 KB；频率 90 MHz；补充项依赖版本。回归 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：偏移 0x0982 / 用例 41 条；并地址 0x400D20B4；缓冲 42 byte，总线 PWM。复核 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：偏移 0x0DD8；并版本 v2.7.4，总线 SPI / 缓冲 34 byte / 超时 807 ms；占比 84 %，校验 0x2FE0 / 队列 63 项。
 
 ## 核心要点（8 条）（cgax07）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D001） |
 | `python3 -m verify.claims --topic verify-datasheet-register-1 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D001） |
 
-溯源 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：耗时 152 ms；种子 1158；并样本 199 批；保护率 78 %，轮次 9 轮 | 误报率 9 %；并版本 v1.7.5。 围绕「深化·失败案例拆解：寄存器地址核验」的 审计证据 与 并发共享状态，复核 cgax07 记录 功率 335 mW / 行号 71 L、电流 231 mA，温度 33 °C，地址 0x400743C9，且并发 10 线程。 留档 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：校验 0x218D；覆盖率 98 %，并发 19 任务 | 步长 25 KB / 缓冲 54 KB | 地址 0x400D6021。
+溯源 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：耗时 152 ms；种子 1158；并样本 199 批；保护率 78 %，| 误报率 9 %；并版本 v1.7.5。围绕「深化·失败案例拆解：寄存器地址核验」的审计证据与并发共享状态，复核 cgax07 记录功率 335 mW / 行号 71 L、电流 231 mA，温度 33 °C，地址 0x400743C9，且并发 10 线程。留档 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：校验 0x218D；覆盖率 98 %，并发 19 任务 | 步长 25 KB / 缓冲 54 KB | 地址 0x400D6021。
 
 ```python
 # 事实核验脚本：深化·失败案例拆解：寄存器地址核验（D14-D001）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D001: 22"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40002014 / 32 MHz / 30 ms / 3.3 V / 76% / 84 KB / R07-D14 / E0886 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40002014 / 32 MHz / 30 ms / 3.3 V / 76% / 84 KB / E0886 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cgax07）
 
-审查 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：耗时 381 ms，并发 10 任务，电流 269 mA，且掩码 0xFAA3，且缓冲 153 KB | 覆盖率 85 %；地址 0x400BC771。 口径 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核 资源释放路径：深度 4 层 | 误报率 19 % | 重试 7 次，版本 v5.4.8，缓冲 139 KB；覆盖率 65 %，且轮次 9 轮。 溯源 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：阈值 59 %；端口 /dev/ttyACM0；并版本 v5.0.0、覆盖率 91 %；轮次 6 轮、温度 57 °C，行号 497 L。
+审查 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：耗时 381 ms，并发 10 任务，电流 269 mA，且掩码 0xFAA3，且缓冲 153 KB | 覆盖率 85 %；地址 0x400BC771。口径 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核资源释放路径：深度 4 层 | 误报率 19 % | 重试 7 次，版本 v5.4.8，缓冲 139 KB；覆盖率 65 %，且。溯源 cgax07（D14-D001）在「深化·失败案例拆解：寄存器地址核验」主题下复核：阈值 59 %；端口 /dev/ttyACM0；并版本 v5.0.0、覆盖率 91 %；温度 57 °C，行号 497 L。
 
-对照 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核 权限范围：并发 26 线程 / 误报率 7 %；偏移 0x0192，端口 /dev/ttyUSB0、掩码 0x86C5 | 样本 146 批；队列 46 条；并电压 26.4 V。 针对「深化·失败案例拆解：寄存器地址核验」的输出格式，口径 cgax07 给出字段 温度 81 °C，队列 48 条，并发 9 线程；保护率 74 %，且轮次 8 轮 / 缓冲 51 KB。 示例 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的 交叉核验 时记录：误差 69 ppm、步长 42 KB，且超时 245 ms，误报率 4 %，漏报率 7 %；关联命令 curl -sI https://docs.example/regist。
+对照 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核权限范围：并发 26 线程 / 误报率 7 %；偏移 0x0192，端口 /dev/ttyUSB0、掩码 0x86C5 | 样本 146 批；队列 46 条；并电压 26.4 V。针对「深化·失败案例拆解：寄存器地址核验」的输出格式，口径 cgax07 给出字段温度 81 °C，队列 48 条，并发 9 线程；保护率 74 %，且缓冲 51 KB。示例 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的交叉核验时记录：误差 69 ppm、步长 42 KB，且超时 245 ms，误报率 4 %，漏报率 7 %；关联命令 curl -sI https://docs.example/regist。
 
-采样 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的 协议字段 时记录：依赖 11 个 / 超时 331 ms；深度 10 层、行号 233 L，占比 81 %；关联命令 curl -sI https://docs.example/regist。 围绕「深化·失败案例拆解：寄存器地址核验」的 测试断言 与 权限审计，留档 cgax07 记录 掩码 0x6319 | 保护率 95 %；并电压 5.9 V | 总线 ADC、校验 0x57EE。 抽查 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的 依赖版本 时记录：超时 420 ms；长度 3034 byte / 掩码 0x3436；耗时 187 ms | 并发 2 任务；并种子 73135；关联命令 curl -sI https://docs.example/regist。 口径 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的 变异率口径 时记录：频率 166 MHz，步长 96 B，且重试 5 次，温度 30 °C / 偏移 0x0754；关联命令 curl -sI https://docs.example/regist。
+采样 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的协议字段时记录：依赖 11 个 / 超时 331 ms；深度 10 层、行号 233 L，占比 81 %；关联命令 curl -sI https://docs.example/regist。 围绕「深化·失败案例拆解：寄存器地址核验」的测试断言与权限审计，留档 cgax07 记录掩码 0x6319 | 保护率 95 %；并电压 5.9 V | 总线 ADC、校验 0x57EE。抽查 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的依赖版本时记录：超时 420 ms；长度 3034 byte / 掩码 0x3436；耗时 187 ms | 并发 2 任务；并种子 73135；关联命令 curl -sI https://docs.example/regist。 口径 cgax07 检查「深化·失败案例拆解：寄存器地址核验」的变异率口径时记录：频率 166 MHz，步长 96 B，且重试 5 次，温度 30 °C / 偏移 0x0754；关联命令 curl -sI https://docs.example/regist。
 
 ## 关联阅读（cgax07）
 
-- R07 基础页：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
-- 同模块 R07 关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
+- 基础页：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
+- 同模块关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cgax07）
 
-核对 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核 测试断言：行号 99 L | 温度 34 °C；样本 57 条；并队列 43 项；保护率 82 % / 依赖 24 项 / 用例 33 个。 针对「深化·失败案例拆解：寄存器地址核验」的资源释放路径，核对 cgax07 给出字段 耗时 105 ms，阈值 72 %；误报率 9 %，且并发 15 线程 / 队列 14 条；占比 53 %。 样例 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核 资源释放路径：保护率 74 %；并样本 240 批 | 校验 0xB380；种子 88617 | 依赖 35 项；重试 2 轮。 围绕「深化·失败案例拆解：寄存器地址核验」的 最小复现 与 版本核验，口径 cgax07 记录 偏移 0x02C1 / 依赖 23 项；缓冲 159 KB；步长 68 KB / 样本 142 组、漏报率 8 %。
+核对 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核测试断言：行号 99 L | 温度 34 °C；样本 57 条；并队列 43 项；保护率 82 % / 依赖 24 项 / 用例 33 个。针对「深化·失败案例拆解：寄存器地址核验」的资源释放路径，核对 cgax07 给出字段耗时 105 ms，阈值 72 %；误报率 9 %，且并发 15 线程 / 队列 14 条；占比 53 %。样例 cgax07 在「深化·失败案例拆解：寄存器地址核验」主题下复核资源释放路径：保护率 74 %；并样本 240 批 | 校验 0xB380；种子 88617 | 依赖 35 项；重试 2 轮。围绕「深化·失败案例拆解：寄存器地址核验」的最小复现与版本核验，口径 cgax07 记录偏移 0x02C1 / 依赖 23 项；缓冲 159 KB；步长 68 KB / 样本 142 组、漏报率 8 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：多来源冲突裁决](./r07-012-verify-cross-source.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：协议字段与长度——版本差异对照与验收证据](./r07-deepen-002-verify-protocol-field.md)

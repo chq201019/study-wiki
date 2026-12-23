@@ -1,16 +1,12 @@
 ---
-title: "C03 所有权与移动 r02-s09：变量遮蔽 shadowing 与所有权状态"
-description: "C03 所有权与移动 r02-s09：变量遮蔽 shadowing 与所有权状态：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C03 所有权与移动变量遮蔽 shadowing 与所有权状态"
+description: "C03 所有权与移动 r02-s09：变量遮蔽 shadowing 与所有权状态：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c03"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C03 所有权与移动 r02-s09：变量遮蔽 shadowing 与所有权状态
+# C03 所有权与移动变量遮蔽 shadowing 与所有权状态
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C03 所有权与移动｜类型：主章节｜节号：r02-s09
 
@@ -92,7 +88,7 @@ fn main() {
 }
 ```
 
-这段关于「变量遮蔽 shadowing 与所有权状态」的代码刻意避免外部依赖，方便在任意安装 1.85 工具链的机器上复现。 「变量遮蔽 shadowing 与所有权状态」预期输出：`tag=r02-009 state=Active(14) | tag=r02-009 state=Done | tag=r02-009 state=Done`。 把这段代码迁移到自己的工程时，请为「变量遮蔽 shadowing 与所有权状态」补一条断言或单元测试固定当前行为。
+这段关于「变量遮蔽 shadowing 与所有权状态」的代码刻意避免外部依赖，方便在任意安装 1.85 工具链的机器上复现。「变量遮蔽 shadowing 与所有权状态」预期输出：`tag=r02-009 state=Active(14) | tag=r02-009 state=Done | tag=r02-009 state=Done`。把这段代码迁移到自己的工程时，请为「变量遮蔽 shadowing 与所有权状态」补一条断言或单元测试固定当前行为。
 
 ### 示例 2：对比示例：验证「变量遮蔽 shadowing 与所有权状态」的边界与输出
 
@@ -110,7 +106,7 @@ fn main() {
 }
 ```
 
-示例 2 围绕「变量遮蔽 shadowing 与所有权状态」给出可复现实验，建议先只看代码与注释，预测输出后再运行。 「变量遮蔽 shadowing 与所有权状态」预期输出：`tag=r02-009 bytes=4 sum=0xC5 valid=true`。 你可以尝试改动「变量遮蔽 shadowing 与所有权状态」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
+示例 2 围绕「变量遮蔽 shadowing 与所有权状态」给出可复现实验，建议先只看代码与注释，预测输出后再运行。「变量遮蔽 shadowing 与所有权状态」预期输出：`tag=r02-009 bytes=4 sum=0xC5 valid=true`。你可以尝试改动「变量遮蔽 shadowing 与所有权状态」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
 
 ### 示例 3：命令行核验与复现：变量遮蔽 shadowing 与所有权状态
 
@@ -120,7 +116,7 @@ rustc --edition 2024 --crate-name check_r02_009 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-为验证「变量遮蔽 shadowing 与所有权状态」，示例 3 保留了完整入口与输出语句，可直接保存到临时工程编译。 「变量遮蔽 shadowing 与所有权状态」执行提示：`「变量遮蔽 shadowing 与所有权状态」的 cargo check 退出码 0，edition 2024 下无错误`。 若「变量遮蔽 shadowing 与所有权状态」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
+为验证「变量遮蔽 shadowing 与所有权状态」，示例 3 保留了完整入口与输出语句，可直接保存到临时工程编译。「变量遮蔽 shadowing 与所有权状态」执行提示：`「变量遮蔽 shadowing 与所有权状态」的 cargo check 退出码 0，edition 2024 下无错误`。若「变量遮蔽 shadowing 与所有权状态」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
 
 ## 三、常见坑与编译错误
 
@@ -156,7 +152,7 @@ rustc --edition 2024 --crate-name check_r02_009 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-调试任务：先复现一个与「变量遮蔽 shadowing 与所有权状态」相关的失败示例并记录完整错误信息与触发行号，再逐步修改代码使其通过检查，同时解释每一步修改对应的规则依据。 参考答案与验收标准：从「变量遮蔽 shadowing 与所有权状态」的正常路径开始实现，每完成一个分支就补一条测试，验收时要求检查命令无错误、测试全部通过，且能口头解释关键所有权或借用关系。 可参考「变量遮蔽 shadowing 与所有权状态」的事实：绑定被 move 后原变量处于未初始化状态，编译器用 E0382 阻止读取，但在重新赋值后该绑定可以恢复使用。
+调试任务：先复现一个与「变量遮蔽 shadowing 与所有权状态」相关的失败示例并记录完整错误信息与触发行号，再逐步修改代码使其通过检查，同时解释每一步修改对应的规则依据。参考答案与验收标准：从「变量遮蔽 shadowing 与所有权状态」的正常路径开始实现，每完成一个分支就补一条测试，验收时要求检查命令无错误、测试全部通过，且能口头解释关键所有权或借用关系。可参考「变量遮蔽 shadowing 与所有权状态」的事实：绑定被 move 后原变量处于未初始化状态，编译器用 E0382 阻止读取，但在重新赋值后该绑定可以恢复使用。
 
 **自检清单**：(1) 写清「变量遮蔽 shadowing 与所有权状态」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「变量遮蔽 shadowing 与所有权状态」示例对照预期输出并记录工具链版本与命令；(3) 检查「变量遮蔽 shadowing 与所有权状态」是否触发常见编译错误或运行时边界并补测试；(4) 确认「变量遮蔽 shadowing 与所有权状态」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「变量遮蔽 shadowing 与所有权状态」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -175,3 +171,7 @@ rustc --edition 2024 --crate-name check_r02_009 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「变量遮蔽 shadowing 与所有权状态」参考 The Rust Programming Language: What Is Ownership（doc.rust-lang.org/book/ch04-01-what-is-ownership.html，核验日期 2026-12-16）、Rust Reference: Destructors（doc.rust-lang.org/reference/destructors.html，核验日期 2026-12-16）、std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）。「变量遮蔽 shadowing 与所有权状态」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C03 所有权与移动所有权与引用：第一层分工](./r02-s08-ownership-vs-reference.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C03 所有权与移动块表达式与临时值的所有权归属](./r02-s10-block-temporary-owner.md)

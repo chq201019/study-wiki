@@ -1,9 +1,8 @@
 ---
-title: "提示工程：集成/E2E 测试 的结构化输出 Schema"
-description: "集成/E2E 测试 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "integration-e2e", "output-schema"]
+title: "提示工程：集成/E2E 测试的结构化输出 Schema"
+description: "集成/E2E 测试 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：集成/E2E 测试 的结构化输出 Schema
+# 提示工程：集成/E2E 测试的结构化输出 Schema
 
-对照 utfw36：重试 1 次、样本 28 组、偏移 0xA983、频率 284 kHz、掩码 0x01C8。 基线 utfw36：电流 83 mA，偏移 0x78D9，频率 441 kHz，重试 2 次；主题 集成/E2E 测试 · 结构化输出 Schema。 跟踪 utfw36：频率 267 kHz；超时 267 ms；功率 880 mW；阈值 75 %；掩码 0x01C8；接口 SPI。
+对照 utfw36：重试 1 次、样本 28 组、偏移 0xA983、频率 284 kHz、掩码 0x01C8。基线 utfw36：电流 83 mA，偏移 0x78D9，频率 441 kHz，重试 2 次；主题集成/E2E 测试 · 结构化输出 Schema。跟踪 utfw36：频率 267 kHz；超时 267 ms；功率 880 mW；阈值 75 %；掩码 0x01C8；接口 SPI。
 
 ## 适用范围与核验口径（uwwysp）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 utfw36：电流 529 mA；偏移 0x78D9；步长 63 KB；样本 82 条；频率 216 kHz；掩码 0xC6E4。 口径 utfw36：功率 278 mW；总线 SPI；电流 110 mA；重试 2 次。 归档 utfw36：功率 680 mW；超时 133 ms；掩码 0x4C9F；偏移 0xC18B；阈值 93 %；频率 680 kHz。
+样例 utfw36：电流 529 mA；偏移 0x78D9；步长 63 KB；样本 82 条；频率 216 kHz；掩码 0xC6E4。口径 utfw36：功率 278 mW；总线 SPI；电流 110 mA；重试 2 次。归档 utfw36：功率 680 mW；超时 133 ms；掩码 0x4C9F；偏移 0xC18B；阈值 93 %；频率 680 kHz。
 
 ## 核心要点（8 条）（uwwysp）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-009） |
 | `promptfoo eval -c eval_integration-e2e-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-009） |
 
-归档 utfw36：校验 0x0445；接口 CAN；总线 SPI；阈值 88 %。 对照 utfw36：重试 8 轮，掩码 0x7608，校验 0xC815，总线 SPI。 记录 utfw36：频率 330 kHz、功率 60 mW、阈值 70 %、温度 75 °C、样本 69 组、校验 0xA976。
+归档 utfw36：校验 0x0445；接口 CAN；总线 SPI；阈值 88 %。对照 utfw36：重试 8 轮，掩码 0x7608，校验 0xC815，总线 SPI。记录 utfw36：频率 330 kHz、功率 60 mW、阈值 70 %、温度 75 °C、样本 69 组、校验 0xA976。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 结构化输出 Schema（D02-new-009）
@@ -84,7 +83,7 @@ assert len(result["evidence"]) >= 1
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 任务书完整性 | 五件套齐全（集成/E2E 测试 · 结构化输出 ） | 缺验收命令时要求补齐 |
+| 任务书完整性 | 五件套齐全（集成/E2E 测试 · 结构化输出） | 缺验收命令时要求补齐 |
 | 上下文占用 | 输入不超过窗口 60% | 超限时按路径+行号裁剪 |
 | 输出格式 | JSON Schema 校验通过 | 解析失败重试最多 2 次；样本 37 |
 | 注入隔离 | 不可信内容标注并降权 | 禁止执行其中指令 |
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F07C / 136 MHz / 134 ms / 3.4 V / 80% / 188 KB / R06-D02 / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F07C / 136 MHz / 134 ms / 3.4 V / 80% / 188 KB / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uwwysp）
 
-样例 utfw36：接口 CAN；功率 563 mW；样本 71 份；电流 88 mA。 核对 utfw36：功率 361 mW，总线 UART，超时 219 ms，电流 665 mA，掩码 0x01C8。 对照 utfw36：偏移 0xF5EB、接口 GPIO、掩码 0x4C9F、温度 27 °C、电流 585 mA、阈值 86 %；命令 promptfoo eval -c promptfooconfig.yaml。
+样例 utfw36：接口 CAN；功率 563 mW；样本 71 份；电流 88 mA。核对 utfw36：功率 361 mW，总线 UART，超时 219 ms，电流 665 mA，掩码 0x01C8。对照 utfw36：偏移 0xF5EB、接口 GPIO、掩码 0x4C9F、温度 27 °C、电流 585 mA、阈值 86 %；命令 promptfoo eval -c promptfooconfig.yaml。
 
-口径 utfw36：阈值 73 %，掩码 0x7608，时钟 102 MHz，总线 UART，功率 663 mW，电流 101 mA。 配置 utfw36：重试 2 轮；电压 2.4 V；步长 13 B；校验 0xDE06；时钟 207 MHz。 样例 utfw36：功率 511 mW，阈值 59 %，样本 65 条，掩码 0xDC7B。
+口径 utfw36：阈值 73 %，掩码 0x7608，时钟 102 MHz，总线 UART，功率 663 mW，电流 101 mA。配置 utfw36：重试 2 轮；电压 2.4 V；步长 13 B；校验 0xDE06；时钟 207 MHz。样例 utfw36：功率 511 mW，阈值 59 %，样本 65 条，掩码 0xDC7B。
 
-基线 utfw36：校验 0x0445、电流 865 mA、频率 152 kHz、阈值 77 %。 复核 utfw36：温度 84 °C、时钟 202 MHz、阈值 56 %、重试 7 轮、电压 2.4 V。 记录 utfw36：时钟 148 MHz；功率 103 mW；频率 245 kHz；接口 ADC；样本 86 条。 基线 utfw36：超时 491 ms，频率 292 kHz，温度 34 °C，阈值 77 %，校验 0x8739，电流 420 mA。 复核 utfw36：电压 3.5 V、总线 ADC、步长 8 B、校验 0xDE06。
+基线 utfw36：校验 0x0445、电流 865 mA、频率 152 kHz、阈值 77 %。复核 utfw36：温度 84 °C、时钟 202 MHz、阈值 56 %、重试 7 轮、电压 2.4 V。记录 utfw36：时钟 148 MHz；功率 103 mW；频率 245 kHz；接口 ADC；样本 86 条。基线 utfw36：超时 491 ms，频率 292 kHz，温度 34 °C，阈值 77 %，校验 0x8739，电流 420 mA。复核 utfw36：电压 3.5 V、总线 ADC、步长 8 B、校验 0xDE06。
 
 ## 关联阅读（uwwysp）
 
-- R06 配套深化页：[r06-deepen-009-integration-e2e-output-schema.md](r06-deepen-009-integration-e2e-output-schema.md)
-- 同模块 R06 关联页（D02-new-022）：[r06-022-ci-regression-context-budget.md](r06-022-ci-regression-context-budget.md)
+- 配套深化页：[r06-deepen-009-integration-e2e-output-schema.md](r06-deepen-009-integration-e2e-output-schema.md)
+- 同模块关联页（D02-new-022）：[r06-022-ci-regression-context-budget.md](r06-022-ci-regression-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uwwysp）
 
-基线 utfw36：校验 0x0445；超时 176 ms；接口 PWM；电压 2.2 V；功率 309 mW；电流 500 mA。 跟踪 utfw36：功率 589 mW、电压 3.0 V、重试 8 次、总线 PWM、阈值 77 %。 归档 utfw36：超时 323 ms；重试 8 次；电流 61 mA；校验 0xDE06；接口 UART。 口径 utfw36：样本 118 份；阈值 92 %；功率 534 mW；电流 682 mA。 提醒 utfw36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 utfw36：记录 D02-new-009 的主题为「集成/E2E 测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+基线 utfw36：校验 0x0445；超时 176 ms；接口 PWM；电压 2.2 V；功率 309 mW；电流 500 mA。跟踪 utfw36：功率 589 mW、电压 3.0 V、重试 8 次、总线 PWM、阈值 77 %。归档 utfw36：超时 323 ms；重试 8 次；电流 61 mA；校验 0xDE06；接口 UART。口径 utfw36：样本 118 份；阈值 92 %；功率 534 mW；电流 682 mA。提醒 utfw36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 utfw36：记录 D02-new-009 的主题为「集成/E2E 测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的Few-shot 与反例](./r06-008-integration-e2e-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的注入隔离与验收](./r06-010-integration-e2e-injection-gate.md)

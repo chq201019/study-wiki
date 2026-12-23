@@ -1,9 +1,8 @@
 ---
-title: "「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡"
-description: "围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源，给出 R03 选型与验收清单（第2层 R03，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r03", "总览与工具选型", "新写", "工具事实卡"]
+title: "「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡"
+description: "围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源，给出选型与验收清单（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡"]
 category: AI 辅助开发
-round: R03
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -14,44 +13,44 @@ sources:
   - "Anthropic 上下文工程 · https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡
+# 「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡
 
-本页从工程落地角度处理「「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡」，重点是把「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款…」变成可验证的动作、参数与证据，覆盖 JetBrains AI Assistant（IDE 内置 AI 助手 ·…。 本页锚点：价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制…；验收以 `Alt+Enter 触发 AI Actions` 与「JetBrains AI Assistant 的价格档位/计费单位、许可、数据条款、上下文限制、平台模型…」为准（核验日期 2026-12-16，记录 D01-new-021）。
+本页从工程落地角度处理「「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡」，重点是把「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款…」变成可验证的动作、参数与证据，覆盖 JetBrains AI Assistant（IDE 内置 AI 助手 ·…。本页锚点：价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制…；验收以 `Alt+Enter 触发 AI Actions` 与「JetBrains AI Assistant 的价格档位/计费单位、许可、数据条款、上下文限制、平台模型…」为准（核验日期 2026-12-16，记录 D01-new-021）。
 
 ## 本页锚点与事实参数（D01-new-021）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | JetBrains AI Assistant（IDE 内置 AI 助手 · JetBrains） · 记录 D01-new-021 |
-| 主题焦点 | 围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源，给出 R03 选型与验收清单 · 记录 D01-new-021 |
+| 主题焦点 | 围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源，给出选型与验收清单 · 记录 D01-new-021 |
 | 关键参数/锚点 | 价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制：上下文含项目索引、打开文件、IDE 诊断与版本控制；Chat 支持 @file 引用…；记录… · 记录 D01-new-021 |
 | 寄存器/事实/环境 | 命令：Alt+Enter 触发 AI Actions；AI Assistant 工具窗快捷键 Alt+0；右键 Code With AI…；权限：本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能…；视角：供应链与依赖审计 · 记录 D01-new-021 |
 | 主验证命令 | `Alt+Enter 触发 AI Actions` · 记录 D01-new-021 |
 | 验收指标 | JetBrains AI Assistant 的价格档位/计费单位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、来源与日期全部落表并可复核（D01-new-021） · 记录 D01-new-021 |
-| 适用版本/核验日期 | 2026-12 当前版本；视角 供应链与依赖审计；核验日期：2026-12-16 · 记录 D01-new-021 |
+| 适用版本/核验日期 | 2026-12 当前版本；视角供应链与依赖审计；核验日期：2026-12-16 · 记录 D01-new-021 |
 
 ## 场景拆解与适用边界（D01-new-021）
 
-页面 tool-21-sbom（D01-new-021）讨论的主题是「「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡」。实际落地时，把 围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款… 写成任务卡与检查项，并让所有结论都能回到 JetBrains AI 文档 的当前版本与日期。
+页面 tool-21-sbom（D01-new-021）讨论的主题是「「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡」。实际落地时，把围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款… 写成任务卡与检查项，并让所有结论都能回到 JetBrains AI 文档的当前版本与日期。
 
-若要把本页 tool-21-sbom 迁移到新芯片、新 SDK 或新工具版本，先重跑 Alt+Enter 触发 AI Actions 与关键边界样例，确认 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户… 与 默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与…… 的检查仍然有效，再更新来源日期与适用版本（记录 D01-new-021）。
+若要把本页 tool-21-sbom 迁移到新芯片、新 SDK 或新工具版本，先重跑 Alt+Enter 触发 AI Actions 与关键边界样例，确认本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户… 与默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与…… 的检查仍然有效，再更新来源日期与适用版本（记录 D01-new-021）。
 
-记录 D01-new-021 的复核提示：把 JetBrains AI 文档 的章节号、本地命令输出与失败样本放在同一证据目录；涉及 围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款… 的判断要写清输入、预期、实测和差异，便于另一位工程师在干净环境复现 tool-21-sbom。
+记录 D01-new-021 的复核提示：把 JetBrains AI 文档的章节号、本地命令输出与失败样本放在同一证据目录；涉及围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可、数据条款… 的判断要写清输入、预期、实测和差异，便于另一位工程师在干净环境复现 tool-21-sbom。
 
 ## 核心要点（D01-new-021）
 
-1. **目标与边界。** 「「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡」的目标不是堆叠术语，而是把「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」变成可复跑的动作、参数与证据，默认只改允许目录。 在 JetBrains AI Assistant（IDE 内置 AI 助手 · JetBrains） 上执行前先固定版本与基线：价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制：上下文含项目索引、打开文件…，并在任务卡写明退出条件、责任人、证据位置与回滚方式。 对于 D01-new-021，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-new-021）。
-2. **输入与上下文。** 上下文从 JetBrains AI 文档 与本地仓库/日志窗口构建，先给出事实索引、文件路径与版本号，避免把整份手册或整段会话倾倒进去（记录 D01-new-021）。 与本页无关的内容如 旧博客价格、未标版本截图、未核实的二手评价与过期条款（D01-new-021） 应裁剪或摘要成带路径的索引；长材料只保留与「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」直接相关的片段。 对于 D01-new-021，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-new-021）。
-3. **事实与参数。** 参数侧先记录 价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制：上下文含项目索引、打开文件…；涉及寄存器或配置字段时按 命令：Alt+Enter 触发 AI Actions；AI Assistant 工具窗快捷键 Alt+0；右键 Code With AI…；权限：本地补全与重构在 IDE 内进行；云端 Chat… 逐项核对复位值、写值、只读/写 1 清除属性与副作用（记录 D01-new-021）。 所有易变事实（价格、许可、模型、寄存器地址、工具行为）都要标注适用版本与复查日期，不把某一时点信息当永久结论；本页记录 D01-new-021。 在 D01-new-021 的评审中，先看证据是否来自当前版本与当前硬件，再看措辞是否准确，避免把推测写成既成事实（记录 D01-new-021）。
-4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」→ 运行 `Alt+Enter 触发 AI Actions` → 归档证据；`Alt+Enter 触发 AI Actions` 用于确认工作区与基线状态。 每个小步只改一个变量，提交信息写清目的、范围与验证命令；若连续多轮未收敛，停止叠加补丁，回到最小复现与「JetBrains AI Assistant 的IDE 内置 AI 助手选型、配置、权限与验收·供应链与依赖审计」的原始目标重新拆分。 在 D01-new-021 的评审中，先看证据是否来自当前版本与当前硬件，再看措辞是否准确，避免把推测写成既成事实（记录 D01-new-021）。
-5. **验证与证据。** 验证侧以 `Alt+Enter 触发 AI Actions` 为主命令，记录 JetBrains AI Assistant 事实卡九项字段齐全、来源可访问、核验日期 2026-12-16 与适用版本已记录（D01-new-021），并注明未覆盖边界与需人工复核项；失败时保留原始失败日志与现场。 验证结论按“通过/需复核/驳回”三态记录，附原始命令与日期；任何一步失败都不得用删除测试或关闭警告的方式变绿（记录 D01-new-021）。 对于 D01-new-021，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-new-021）。
-6. **风险与反例。** 在「「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡」中最容易踩的坑是 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能……；把它写成页内反例与检查项，比事后追加口头提醒更有效。 反例：把 默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与…（数据留存… 留到交付后再说；纠正方式是在任务卡与检查清单中前置该项，并指定证据位置与负责人（记录 D01-new-021）。 围绕 D01-new-021 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-new-021）。
-7. **权限、合规与成本。** 安全边界要先于效率设置：本页任务只允许访问完成「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」所需的文件与端点，其他网络与外发默认拒绝，并留下审批记录。 把权限、脱敏与预算检查写入任务书和 hooks 门禁，任何一项未记录时不得进入自动执行阶段（记录 D01-new-021）。 围绕 D01-new-021 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-new-021）。
-8. **复盘与迁移。** 交付后在记录中写清「「JetBrains AI Assistant」供应链与依赖审计核验：R03 工具事实卡」的适用边界、围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可… 的遗留项与下次复查日期，并把有效做法回写到团队模板与检查清单。 本页结论只适用于已核验的 2026-12 当前版本；视角 供应链与依赖审计；升级后先做小样本回归，再更新页面中的事实、来源与适用版本（记录 D01-new-021）。 围绕 D01-new-021 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-new-021）。
+1. **目标与边界。** 「「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡」的目标不是堆叠术语，而是把「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」变成可复跑的动作、参数与证据，默认只改允许目录。在 JetBrains AI Assistant（IDE 内置 AI 助手 · JetBrains） 上执行前先固定版本与基线：价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制：上下文含项目索引、打开文件…，并在任务卡写明退出条件、责任人、证据位置与回滚方式。对于 D01-new-021，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-new-021）。
+2. **输入与上下文。** 上下文从 JetBrains AI 文档与本地仓库/日志窗口构建，先给出事实索引、文件路径与版本号，避免把整份手册或整段会话倾倒进去（记录 D01-new-021）。与本页无关的内容如旧博客价格、未标版本截图、未核实的二手评价与过期条款（D01-new-021） 应裁剪或摘要成带路径的索引；长材料只保留与「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」直接相关的片段。对于 D01-new-021，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-new-021）。
+3. **事实与参数。** 参数侧先记录价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）…；限制：上下文含项目索引、打开文件…；涉及寄存器或配置字段时按命令：Alt+Enter 触发 AI Actions；AI Assistant 工具窗快捷键 Alt+0；右键 Code With AI…；权限：本地补全与重构在 IDE 内进行；云端 Chat… 逐项核对复位值、写值、只读/写 1 清除属性与副作用（记录 D01-new-021）。所有易变事实（价格、许可、模型、寄存器地址、工具行为）都要标注适用版本与复查日期，不把某一时点信息当永久结论；本页记录 D01-new-021。在 D01-new-021 的评审中，先看证据是否来自当前版本与当前硬件，再看措辞是否准确，避免把推测写成既成事实（记录 D01-new-021）。
+4. **执行与步骤。** 把操作拆成可独立验证的步骤：预检 → 执行「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」→ 运行 `Alt+Enter 触发 AI Actions` → 归档证据；`Alt+Enter 触发 AI Actions` 用于确认工作区与基线状态。每个小步只改一个变量，提交信息写清目的、范围与验证命令；若连续多轮未收敛，停止叠加补丁，回到最小复现与「JetBrains AI Assistant 的IDE 内置 AI 助手选型、配置、权限与验收·供应链与依赖审计」的原始目标重新拆分。在 D01-new-021 的评审中，先看证据是否来自当前版本与当前硬件，再看措辞是否准确，避免把推测写成既成事实（记录 D01-new-021）。
+5. **验证与证据。** 验证侧以 `Alt+Enter 触发 AI Actions` 为主命令，记录 JetBrains AI Assistant 事实卡九项字段齐全、来源可访问、核验日期 2026-12-16 与适用版本已记录（D01-new-021），并注明未覆盖边界与需人工复核项；失败时保留原始失败日志与现场。验证结论按“通过/需复核/驳回”三态记录，附原始命令与日期；任何一步失败都不得用删除测试或关闭警告的方式变绿（记录 D01-new-021）。对于 D01-new-021，请把对象、参数、证据与遗留项写在同一张记录表里，并在交付前由未参与实现的人对照清单复核（记录 D01-new-021）。
+6. **风险与反例。** 在「「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡」中最容易踩的坑是本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能……；把它写成页内反例与检查项，比事后追加口头提醒更有效。反例：把默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与…（数据留存… 留到交付后再说；纠正方式是在任务卡与检查清单中前置该项，并指定证据位置与负责人（记录 D01-new-021）。围绕 D01-new-021 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-new-021）。
+7. **权限、合规与成本。** 安全边界要先于效率设置：本页任务只允许访问完成「围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可…」所需的文件与端点，其他网络与外发默认拒绝，并留下审批记录。把权限、脱敏与预算检查写入任务书和 hooks 门禁，任何一项未记录时不得进入自动执行阶段（记录 D01-new-021）。围绕 D01-new-021 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-new-021）。
+8. **复盘与迁移。** 交付后在记录中写清「「JetBrains AI Assistant」供应链与依赖审计核验：工具事实卡」的适用边界、围绕 JetBrains AI Assistant 核验供应链与依赖审计：定价档位、许可… 的遗留项与下次复查日期，并把有效做法回写到团队模板与检查清单。本页结论只适用于已核验的 2026-12 当前版本；视角供应链与依赖审计；升级后先做小样本回归，再更新页面中的事实、来源与适用版本（记录 D01-new-021）。围绕 D01-new-021 的交付物需同时包含范围、命令、输出、风险与回滚五类字段，便于后续跨页复用与迁移（记录 D01-new-021）。
 
 ## 工具事实核验表（D01-new-021）
 
-| 核验字段 | R03 核验事实（2026-12-16） |
+| 核验字段 | 核验事实（2026-12-16） |
 | --- | --- |
 | 核验对象与类别 | JetBrains AI Assistant · IDE 内置 AI 助手 · JetBrains · 记录 D01-new-021 |
 | 定价档位与计费单位 | 随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）；用量以配额/credits 计，超出按官网说明。（记录 D01-new-021） |
@@ -61,13 +60,13 @@ sources:
 | 可用平台与模型 | IntelliJ IDEA、PyCharm、CLion、GoLand、WebStorm、Rider 等全系 IDE；支持本地模型与 OpenAI 兼容端点。（记录 D01-new-021） |
 | CLI/配置命令实例 | `Alt+Enter 触发 AI Actions；AI Assistant 工具窗快捷键 Alt+0；右键 Code With AI；设置中配置 Providers & Models。`（记录 D01-new-021） |
 | 权限/沙箱能力 | 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能、限制第三方模型与代理设置。（记录 D01-new-021） |
-| 补充事实与适用版本 | 支持 AI Chat、Code Completion、Explain/Refactor、Commit message 生成与 Junie 代理；可挂接 MCP 服务器。 适用版本：2026-12 当前版本（记录 D01-new-021） |
+| 补充事实与适用版本 | 支持 AI Chat、Code Completion、Explain/Refactor、Commit message 生成与 Junie 代理；可挂接 MCP 服务器。适用版本：2026-12 当前版本（记录 D01-new-021） |
 | 官方来源与核验日期 | [JetBrains AI 文档](https://www.jetbrains.com/help/ai-assistant/)；[JetBrains AI 定价](https://www.jetbrains.com/ai-ides/buy/)；核验日期：2026-12-16（记录 D01-new-021） |
 
 ## 实战示例与命令（D01-new-021）
 
 ```bash
-# R03 D01 事实核验与门禁示例（记录 D01-new-021）
+#  D01 事实核验与门禁示例（记录 D01-new-021）
 # 工具：JetBrains AI Assistant（IDE 内置 AI 助手 / JetBrains）
 # 适用版本：2026-12 当前版本；核验日期：2026-12-16
 # 1) 先只读确认版本与配置生效层级
@@ -80,17 +79,17 @@ Alt+Enter 触发 AI Actions | tee /tmp/r03_D01-new-021.log
 # 官方来源：https://www.jetbrains.com/help/ai-assistant/
 ```
 
-- 针对「「JetBrains AI Assistant」供应链与依赖审计核验…」的落地顺序：先核对 JetBrains AI 文档 当前页面，再运行上面的只读命令并保存输出版本，最后比较预算与权限边界（记录 D01-new-021）。
+- 针对「「JetBrains AI Assistant」供应链与依赖审计核验…」的落地顺序：先核对 JetBrains AI 文档当前页面，再运行上面的只读命令并保存输出版本，最后比较预算与权限边界（记录 D01-new-021）。
 - 若工具行为、价格、许可或模型列表与事实表不一致，以官网 2026-12-16 之后的最新页面为准，并在本页记录差异与复查日期（记录 D01-new-021）。
 
 ## 核验维度与判定表（D01-new-021）
 
 | 维度 | 「「JetBrains AI Assistant」供应…」核对内容 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
-| 任务适配 | 用 JetBrains AI Assistant 处理 JetBrains AI Assistant（IDE 内置 AI 助手 · JetBrains） 的 供应链与依赖审计 | 官方文档：JetBrains AI 文档 | 适用版本 2026-12 当前版本 |
-| 权限与沙箱 | 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能、限制第三方模型与代理设置。 | settings/规则文件/审批记录 | 记录 D01-new-021 |
+| 任务适配 | 用 JetBrains AI Assistant 处理 JetBrains AI Assistant（IDE 内置 AI 助手 · JetBrains） 的供应链与依赖审计 | 官方文档：JetBrains AI 文档 | 适用版本 2026-12 当前版本 |
+| 权限与沙箱 | 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录 JetBrains 账户；可禁用特定功能、限制第三方模型与代理设置。| settings/规则文件/审批记录 | 记录 D01-new-021 |
 | 成本与配额 | 随 IDE 订阅提供 AI Free 档与 AI Pro/AI Ultimate 付费档（个人/组织按月或年）；用量以配额/credits 计… | 账单/配额面板/人工工时 | 核验日期 2026-12-16 |
-| 数据与合规 | 默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI 条款，企业可禁用云端功能。 | 隐私条款/DPA/脱敏清单 | 记录 D01-new-021 |
+| 数据与合规 | 默认使用 JetBrains AI 服务或可配置本地/第三方模型；是否用于训练依账户设置与 JetBrains AI 条款，企业可禁用云端功能。| 隐私条款/DPA/脱敏清单 | 记录 D01-new-021 |
 | 退出与迁移 | 把规则、命令与验收映射到替代工具并保留回滚（对象 「JetBrains AI Assistant」供应…） | 迁移清单与回滚提交 | 通过 / 需复核 |
 
 ## 对照表与判定矩阵（D01-new-021）
@@ -98,33 +97,33 @@ Alt+Enter 触发 AI Actions | tee /tmp/r03_D01-new-021.log
 | 检查维度 | 「「JetBrains AI Assistant」供应链与依赖…」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D01-new-021） |
-| 事实来源 | 是否标注 JetBrains AI 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-new-021） |
+| 事实来源 | 是否标注 JetBrains AI 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-new-021） |
 | 执行复现 | `Alt+Enter 触发 AI Actions` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D01-new-021） |
-| 风险样例 | 是否覆盖 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录… | 反例、日志或测试用例 | 记录 D01-new-021 |
+| 风险样例 | 是否覆盖本地补全与重构在 IDE 内进行；云端 Chat 请求需登录… | 反例、日志或测试用例 | 记录 D01-new-021 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D01-new-021 |
 
 ## 常见误区与纠正（D01-new-021）
 
 1. **误区（D01-new-021）：** 在「「JetBrains AI Assistant」供应链与依赖审计核验…」中把「围绕 JetBrains AI Assistant 核验供应链与依赖审计…」当成口号，没有写成可执行验收标准（D01-new-021）；**纠正：** 改写为运行 `Alt+Enter 触发 AI Actions` 并通过 JetBrains AI Assistant 的价格档位/计费单位、许可、数据条款…，留档输出与未覆盖边界。
-2. **误区（D01-new-021）：** 处理「「JetBrains AI Assistant」供应链与依赖审计核验…」时忽略 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录… 的触发条件，只按顺利路径测试（D01-new-021）；**纠正：** 为 D01-new-021 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
+2. **误区（D01-new-021）：** 处理「「JetBrains AI Assistant」供应链与依赖审计核验…」时忽略本地补全与重构在 IDE 内进行；云端 Chat 请求需登录… 的触发条件，只按顺利路径测试（D01-new-021）；**纠正：** 为 D01-new-021 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区（D01-new-021）：** 撰写「「JetBrains AI Assistant」供应链与依赖审计核验…」时引用未标版本的二手资料或模型自造参数，替代 JetBrains AI 文档（D01-new-021）；**纠正：** 回到 D01-new-021 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对，不写成既成事实。
 4. **误区（D01-new-021）：** 推进「「JetBrains AI Assistant」供应链与依赖审计核验…」时放任范围扩张、密钥进入上下文或无关文件被改写（D01-new-021）；**纠正：** 对 D01-new-021 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
 5. **误区（D01-new-021）：** 交付「「JetBrains AI Assistant」供应链与依赖审计核验…」时只记录成功结果，不保存失败尝试、耗时与成本口径（D01-new-021）；**纠正：** 为 D01-new-021 用固定记录表登记失败、修复、人工耗时或 token 估算口径，便于复盘与迁移。
 
 ## 检查清单（D01-new-021）
 
-- [ ] 已写明「「JetBrains AI Assistant」供应链与依赖审计核验：R03…」的范围、禁止项与完成定义（D01-new-021）
-- [ ] 已核对 JetBrains AI 文档 的版本/章节并记录核验日期 2026-12-16（D01-new-021）
-- [ ] 已确认关键参数 价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI… 与 JetBrains AI Assistant（IDE 内置 AI… 实际版本一致（D01-new-021）
+- [ ] 已写明「「JetBrains AI Assistant」供应链与依赖审计核验：…」的范围、禁止项与完成定义（D01-new-021）
+- [ ] 已核对 JetBrains AI 文档的版本/章节并记录核验日期 2026-12-16（D01-new-021）
+- [ ] 已确认关键参数价格口径：随 IDE 订阅提供 AI Free 档与 AI Pro/AI… 与 JetBrains AI Assistant（IDE 内置 AI… 实际版本一致（D01-new-021）
 - [ ] 已运行 `Alt+Enter 触发 AI Actions` 并保存输出、退出码或波形/日志证据（D01-new-021）
-- [ ] 已为 本地补全与重构在 IDE 内进行；云端 Chat 请求需登录… 准备失败注入或反例检查（D01-new-021）
+- [ ] 已为本地补全与重构在 IDE 内进行；云端 Chat 请求需登录… 准备失败注入或反例检查（D01-new-021）
 - [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D01-new-021）
 - [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D01-new-021）
-- [ ] 已将本页与相关 R03 页面互链并在团队模板/记录中归档（D01-new-021）
+- [ ] 已将本页与相关页面互链并在团队模板/记录中归档（D01-new-021）
 
 ## 延伸阅读（D01-new-021）
 
-- R03 配套深化页：[r03-deepen-021-tool-21-permission.md](r03-deepen-021-tool-21-permission.md)
+- 配套深化页：[r03-deepen-021-tool-21-permission.md](r03-deepen-021-tool-21-permission.md)
 - 同模块关联：[r03-029-tool-29-support.md](r03-029-tool-29-support.md)
 - 跨模块阅读 D04：[r03-001-tool-01-config.md](../d04-editor-cli-agents/r03-001-tool-01-config.md)（记录 D01-new-021）
 - 专栏入口：[index.mdx](../index.mdx)（记录 D01-new-021）
@@ -137,3 +136,7 @@ Alt+Enter 触发 AI Actions | tee /tmp/r03_D01-new-021.log
 - JetBrains AI 定价：[https://www.jetbrains.com/ai-ides/buy/](https://www.jetbrains.com/ai-ides/buy/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-021）
 - OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-021）
 - Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-021）
+
+---
+
+**上一篇**：[「Replit Agent」许可证兼容与再分发核验：工具事实卡](./r03-020-tool-20-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[「JetBrains Junie」密钥管理与敏感代码隔离核验：工具事实卡](./r03-022-tool-22-secret.md)

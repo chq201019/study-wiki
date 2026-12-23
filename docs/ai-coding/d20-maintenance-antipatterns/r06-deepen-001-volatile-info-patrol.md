@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：易变信息巡查——R06 失败案例、复现验证与清单"
-description: "易变信息巡查：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "volatile", "deepen"]
+title: "深化：维护与误区：易变信息巡查—— 失败案例、复现验证与清单"
+description: "易变信息巡查：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "volatile"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-001-volatile-info-patrol.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：易变信息巡查——R06 失败案例、复现验证与清单
+# 维护与误区：易变信息巡查—— 失败案例、复现验证与清单
 
-验收 tyuy28：接口 DMA；温度 56 °C；偏移 0x3D36；重试 7 轮。 归档 tyuy28：超时 339 ms，步长 43 KB，总线 I2C，校验 0x484F；主题 易变信息巡查。 复核 tyuy28：掩码 0x4418；校验 0x7E53；超时 405 ms；电流 248 mA。
+验收 tyuy28：接口 DMA；温度 56 °C；偏移 0x3D36；重试 7 轮。归档 tyuy28：超时 339 ms，步长 43 KB，总线 I2C，校验 0x484F；主题易变信息巡查。复核 tyuy28：掩码 0x4418；校验 0x7E53；超时 405 ms；电流 248 mA。
 
 ## 适用范围与核验口径（zfkwrc）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 tyuy28：步长 52 KB，总线 PWM，重试 7 次，电压 2.3 V，掩码 0x8776。 基线 tyuy28：时钟 187 MHz，步长 27 KB，总线 SPI，电流 900 mA，掩码 0x8776。 验收 tyuy28：步长 9 B，功率 267 mW，频率 665 kHz，温度 82 °C。
+口径 tyuy28：步长 52 KB，总线 PWM，重试 7 次，电压 2.3 V，掩码 0x8776。基线 tyuy28：时钟 187 MHz，步长 27 KB，总线 SPI，电流 900 mA，掩码 0x8776。验收 tyuy28：步长 9 B，功率 267 mW，频率 665 kHz，温度 82 °C。
 
 ## 核心要点（8 条）（zfkwrc）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-001） |
 | `python3 scripts/linkcheck.py --page volatile-info-patrol` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-001） |
 
-配置 tyuy28：重试 4 次；步长 63 B；电压 3.6 V；电流 237 mA；校验 0x61F3；时钟 237 MHz。 基线 tyuy28：温度 91 °C、电流 287 mA、频率 110 kHz、电压 3.4 V、时钟 221 MHz。 样例 tyuy28：校验 0x76B2；温度 51 °C；总线 I2C；阈值 86 %；接口 UART；频率 267 kHz。
+配置 tyuy28：重试 4 次；步长 63 B；电压 3.6 V；电流 237 mA；校验 0x61F3；时钟 237 MHz。基线 tyuy28：温度 91 °C、电流 287 mA、频率 110 kHz、电压 3.4 V、时钟 221 MHz。样例 tyuy28：校验 0x76B2；温度 51 °C；总线 I2C；阈值 86 %；接口 UART；频率 267 kHz。
 
 ```python
 # 主题：易变信息巡查（D20-deepen-001）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030F9 / 40 MHz / 259 ms / 3.4 V / 76% / 313 KB / R06-D20 / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030F9 / 40 MHz / 259 ms / 3.4 V / 76% / 313 KB / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zfkwrc）
 
-样例 tyuy28：电压 3.6 V，样本 19 组，阈值 59 %，偏移 0xB25B，超时 62 ms。 口径 tyuy28：接口 PWM、掩码 0x579E、电流 159 mA、频率 555 kHz、时钟 85 MHz、功率 480 mW。 归档 tyuy28：样本 109 组；掩码 0x579E；功率 166 mW；阈值 90 %；校验 0x61F3；命令 curl -sI https://docs.example/page。
+样例 tyuy28：电压 3.6 V，样本 19 组，阈值 59 %，偏移 0xB25B，超时 62 ms。口径 tyuy28：接口 PWM、掩码 0x579E、电流 159 mA、频率 555 kHz、时钟 85 MHz、功率 480 mW。归档 tyuy28：样本 109 组；掩码 0x579E；功率 166 mW；阈值 90 %；校验 0x61F3；命令 curl -sI https://docs.example/page。
 
-验收 tyuy28：步长 43 B，时钟 210 MHz，总线 CAN，接口 SPI，重试 8 轮，频率 343 kHz。 跟踪 tyuy28：样本 18 条、掩码 0x579E、阈值 84 %、校验 0x484F、电流 496 mA、电压 1.9 V。 跟踪 tyuy28：阈值 62 %；重试 1 轮；偏移 0x3D36；样本 41 份；校验 0x61F3；频率 18 kHz。
+验收 tyuy28：步长 43 B，时钟 210 MHz，总线 CAN，接口 SPI，重试 8 轮，频率 343 kHz。跟踪 tyuy28：样本 18 条、掩码 0x579E、阈值 84 %、校验 0x484F、电流 496 mA、电压 1.9 V。跟踪 tyuy28：阈值 62 %；重试 1 轮；偏移 0x3D36；样本 41 份；校验 0x61F3；频率 18 kHz。
 
-复核 tyuy28：超时 492 ms；样本 113 份；阈值 93 %；电压 2.7 V。 跟踪 tyuy28：总线 UART；温度 82 °C；重试 1 次；步长 60 KB；超时 100 ms；阈值 95 %。 口径 tyuy28：偏移 0x6062，电压 2.2 V，频率 15 kHz，校验 0x484F。 配置 tyuy28：样本 72 组、校验 0x7E53、接口 GPIO、时钟 78 MHz。 核对 tyuy28：阈值 62 %，电压 3.3 V，重试 7 次，步长 56 B，校验 0x61F3。
+复核 tyuy28：超时 492 ms；样本 113 份；阈值 93 %；电压 2.7 V。跟踪 tyuy28：总线 UART；温度 82 °C；重试 1 次；步长 60 KB；超时 100 ms；阈值 95 %。口径 tyuy28：偏移 0x6062，电压 2.2 V，频率 15 kHz，校验 0x484F。配置 tyuy28：样本 72 组、校验 0x7E53、接口 GPIO、时钟 78 MHz。核对 tyuy28：阈值 62 %，电压 3.3 V，重试 7 次，步长 56 B，校验 0x61F3。
 
 ## 关联阅读（zfkwrc）
 
-- R06 基础页：[r06-001-volatile-info-patrol.md](r06-001-volatile-info-patrol.md)
-- 同模块 R06 关联页（D20-new-006）：[r06-006-stale-price-license.md](r06-006-stale-price-license.md)
+- 基础页：[r06-001-volatile-info-patrol.md](r06-001-volatile-info-patrol.md)
+- 同模块关联页（D20-new-006）：[r06-006-stale-price-license.md](r06-006-stale-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zfkwrc）
 
-验收 tyuy28：总线 GPIO；电流 310 mA；阈值 58 %；步长 39 KB；温度 43 °C；功率 344 mW。 归档 tyuy28：电压 3.5 V；电流 231 mA；功率 777 mW；超时 475 ms；阈值 79 %。 验收 tyuy28：校验 0x76B2；步长 52 KB；样本 70 组；温度 42 °C。 基线 tyuy28：温度 53 °C；阈值 86 %；校验 0x1CED；电流 297 mA；频率 556 kHz；掩码 0x95C2。 提醒 tyuy28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「易变信息巡查」记录不符以官方最新页面为准。 核对 tyuy28：记录 D20-deepen-001 的主题为「易变信息巡查」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+验收 tyuy28：总线 GPIO；电流 310 mA；阈值 58 %；步长 39 KB；温度 43 °C；功率 344 mW。归档 tyuy28：电压 3.5 V；电流 231 mA；功率 777 mW；超时 475 ms；阈值 79 %。验收 tyuy28：校验 0x76B2；步长 52 KB；样本 70 组；温度 42 °C。基线 tyuy28：温度 53 °C；阈值 86 %；校验 0x1CED；电流 297 mA；频率 556 kHz；掩码 0x95C2。提醒 tyuy28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「易变信息巡查」记录不符以官方最新页面为准。核对 tyuy28：记录 D20-deepen-001 的主题为「易变信息巡查」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：版本日志与读者反馈](./r06-010-changelog-feedback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：工具版本变更—— 失败案例、复现验证与清单](./r06-deepen-002-tool-version-change.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：集成测试 的接口契约——R06 失败案例、复现验证与清单"
-description: "集成测试 · 接口契约：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "integration", "contract", "deepen"]
+title: "深化：规格驱动：集成测试的接口契约—— 失败案例、复现验证与清单"
+description: "集成测试 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "contract"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-008-integration-contract.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：集成测试 的接口契约——R06 失败案例、复现验证与清单
+# 规格驱动：集成测试的接口契约—— 失败案例、复现验证与清单
 
-示例 lcsx83：电流 325 mA、偏移 0x60EC、频率 558 kHz、功率 245 mW。 口径 lcsx83：接口 PWM，掩码 0x2931，时钟 15 MHz，步长 31 B；主题 集成测试 · 接口契约。 示例 lcsx83：阈值 82 %；温度 73 °C；频率 303 kHz；接口 GPIO；电压 2.1 V；步长 15 B。
+示例 lcsx83：电流 325 mA、偏移 0x60EC、频率 558 kHz、功率 245 mW。口径 lcsx83：接口 PWM，掩码 0x2931，时钟 15 MHz，步长 31 B；主题集成测试 · 接口契约。示例 lcsx83：阈值 82 %；温度 73 °C；频率 303 kHz；接口 GPIO；电压 2.1 V；步长 15 B。
 
 ## 适用范围与核验口径（fapcck）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 lcsx83：超时 298 ms；温度 89 °C；接口 SPI；偏移 0x299C；时钟 164 MHz。 配置 lcsx83：电压 2.2 V、步长 20 B、重试 5 次、温度 40 °C、偏移 0x7DC8。 示例 lcsx83：频率 754 kHz，时钟 134 MHz，校验 0x4CA1，电压 2.5 V。
+基线 lcsx83：超时 298 ms；温度 89 °C；接口 SPI；偏移 0x299C；时钟 164 MHz。配置 lcsx83：电压 2.2 V、步长 20 B、重试 5 次、温度 40 °C、偏移 0x7DC8。示例 lcsx83：频率 754 kHz，时钟 134 MHz，校验 0x4CA1，电压 2.5 V。
 
 ## 核心要点（8 条）（fapcck）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-008） |
 | `pytest -q -k integration_contract --junitxml=reports/integration-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-008） |
 
-复核 lcsx83：重试 7 次，样本 59 份，总线 ADC，频率 111 kHz，功率 694 mW。 核对 lcsx83：总线 DMA；超时 377 ms；偏移 0x09B2；样本 50 组。 样例 lcsx83：电流 349 mA，功率 500 mW，频率 125 kHz，重试 7 次。
+复核 lcsx83：重试 7 次，样本 59 份，总线 ADC，频率 111 kHz，功率 694 mW。核对 lcsx83：总线 DMA；超时 377 ms；偏移 0x09B2；样本 50 组。样例 lcsx83：电流 349 mA，功率 500 mW，频率 125 kHz，重试 7 次。
 
 ```yaml
 # openapi.yaml（D03-deepen-008）
@@ -144,27 +142,31 @@ def test_acceptance_integration_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040C5 / 48 MHz / 207 ms / 3.1 V / 78% / 261 KB / R06-D03 / E0748 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040C5 / 48 MHz / 207 ms / 3.1 V / 78% / 261 KB / E0748 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fapcck）
 
-基线 lcsx83：掩码 0x2DDF；校验 0x6375；超时 316 ms；温度 81 °C。 记录 lcsx83：样本 103 份；偏移 0x60EC；电压 3.6 V；频率 364 kHz；阈值 57 %。 基线 lcsx83：校验 0xBED3，重试 6 次，温度 83 °C，样本 30 条，功率 650 mW，总线 UART；命令 pytest --collect-only -q。
+基线 lcsx83：掩码 0x2DDF；校验 0x6375；超时 316 ms；温度 81 °C。记录 lcsx83：样本 103 份；偏移 0x60EC；电压 3.6 V；频率 364 kHz；阈值 57 %。基线 lcsx83：校验 0xBED3，重试 6 次，温度 83 °C，样本 30 条，功率 650 mW，总线 UART；命令 pytest --collect-only -q。
 
-归档 lcsx83：温度 19 °C，步长 39 KB，接口 CAN，校验 0xDF0B。 复核 lcsx83：温度 61 °C；重试 4 轮；样本 59 组；电压 2.0 V；偏移 0x7DC8；阈值 91 %。 复核 lcsx83：偏移 0xE76E；时钟 215 MHz；电流 105 mA；校验 0xDF0B。
+归档 lcsx83：温度 19 °C，步长 39 KB，接口 CAN，校验 0xDF0B。复核 lcsx83：温度 61 °C；重试 4 轮；样本 59 组；电压 2.0 V；偏移 0x7DC8；阈值 91 %。复核 lcsx83：偏移 0xE76E；时钟 215 MHz；电流 105 mA；校验 0xDF0B。
 
-样例 lcsx83：电流 493 mA，时钟 58 MHz，总线 ADC，掩码 0xC03D，温度 40 °C。 样例 lcsx83：电压 3.0 V、功率 873 mW、接口 PWM、电流 150 mA。 跟踪 lcsx83：温度 92 °C，电压 3.3 V，偏移 0x09B2，掩码 0xC03D，重试 1 次，步长 2 B。 样例 lcsx83：接口 CAN，电压 3.0 V，总线 ADC，功率 846 mW，重试 1 次，超时 328 ms。 跟踪 lcsx83：电压 2.8 V、超时 512 ms、功率 766 mW、阈值 70 %、掩码 0x25D9、频率 101 kHz。
+样例 lcsx83：电流 493 mA，时钟 58 MHz，总线 ADC，掩码 0xC03D，温度 40 °C。样例 lcsx83：电压 3.0 V、功率 873 mW、接口 PWM、电流 150 mA。跟踪 lcsx83：温度 92 °C，电压 3.3 V，偏移 0x09B2，掩码 0xC03D，重试 1 次，步长 2 B。样例 lcsx83：接口 CAN，电压 3.0 V，总线 ADC，功率 846 mW，重试 1 次，超时 328 ms。跟踪 lcsx83：电压 2.8 V、超时 512 ms、功率 766 mW、阈值 70 %、掩码 0x25D9、频率 101 kHz。
 
 ## 关联阅读（fapcck）
 
-- R06 基础页：[r06-008-integration-contract.md](r06-008-integration-contract.md)
-- 同模块 R06 关联页（D03-new-003）：[r06-003-unit-contract.md](r06-003-unit-contract.md)
+- 基础页：[r06-008-integration-contract.md](r06-008-integration-contract.md)
+- 同模块关联页（D03-new-003）：[r06-003-unit-contract.md](r06-003-unit-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fapcck）
 
-归档 lcsx83：偏移 0xE76E，样本 12 份，温度 46 °C，接口 SPI，功率 773 mW。 基线 lcsx83：电流 581 mA；电压 2.4 V；接口 GPIO；温度 66 °C。 归档 lcsx83：总线 ADC，超时 315 ms，重试 2 轮，频率 478 kHz。 归档 lcsx83：超时 167 ms、电流 318 mA、接口 SPI、功率 284 mW。 提醒 lcsx83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 接口契约」记录不符以官方最新页面为准。 核对 lcsx83：记录 D03-deepen-008 的主题为「集成测试 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+归档 lcsx83：偏移 0xE76E，样本 12 份，温度 46 °C，接口 SPI，功率 773 mW。基线 lcsx83：电流 581 mA；电压 2.4 V；接口 GPIO；温度 66 °C。归档 lcsx83：总线 ADC，超时 315 ms，重试 2 轮，频率 478 kHz。归档 lcsx83：超时 167 ms、电流 318 mA、接口 SPI、功率 284 mW。提醒 lcsx83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 接口契约」记录不符以官方最新页面为准。核对 lcsx83：记录 D03-deepen-008 的主题为「集成测试 · 接口契约」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-007-integration-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的Given-When-Then 验收—— 失败案例、复现验证与](./r06-deepen-009-integration-gherkin.md)

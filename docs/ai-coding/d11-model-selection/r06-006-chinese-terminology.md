@@ -1,9 +1,8 @@
 ---
 title: "模型选型：中文术语一致性"
-description: "中文术语一致性：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "chinese"]
+description: "中文术语一致性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "chinese"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：中文术语一致性
 
-验收 rvhn56：偏移 0xEE7B，样本 35 份，掩码 0x6FEA，超时 214 ms。 基线 rvhn56：超时 99 ms，频率 436 kHz，重试 2 次，样本 78 份；主题 中文术语一致性。 跟踪 rvhn56：频率 402 kHz，步长 64 B，校验 0xC5AA，偏移 0x98C3，掩码 0xB9B1，样本 52 组。
+验收 rvhn56：偏移 0xEE7B，样本 35 份，掩码 0x6FEA，超时 214 ms。基线 rvhn56：超时 99 ms，频率 436 kHz，重试 2 次，样本 78 份；主题中文术语一致性。跟踪 rvhn56：频率 402 kHz，步长 64 B，校验 0xC5AA，偏移 0x98C3，掩码 0xB9B1，样本 52 组。
 
 ## 适用范围与核验口径（qyfglw）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 rvhn56：校验 0x44FD；功率 375 mW；总线 CAN；步长 7 KB。 核对 rvhn56：功率 82 mW；电流 62 mA；总线 CAN；阈值 67 %。 验收 rvhn56：总线 ADC；偏移 0x4424；时钟 99 MHz；频率 307 kHz；功率 142 mW。
+跟踪 rvhn56：校验 0x44FD；功率 375 mW；总线 CAN；步长 7 KB。核对 rvhn56：功率 82 mW；电流 62 mA；总线 CAN；阈值 67 %。验收 rvhn56：总线 ADC；偏移 0x4424；时钟 99 MHz；频率 307 kHz；功率 142 mW。
 
 ## 核心要点（8 条）（qyfglw）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-006） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-006） |
 
-验收 rvhn56：电流 669 mA；接口 GPIO；总线 I2C；样本 30 组；掩码 0xB9B1；温度 46 °C。 口径 rvhn56：偏移 0xEE7B，重试 5 轮，电压 2.3 V，接口 SPI，样本 107 份。 归档 rvhn56：偏移 0xEE7B，步长 21 B，功率 119 mW，电压 2.4 V。
+验收 rvhn56：电流 669 mA；接口 GPIO；总线 I2C；样本 30 组；掩码 0xB9B1；温度 46 °C。口径 rvhn56：偏移 0xEE7B，重试 5 轮，电压 2.3 V，接口 SPI，样本 107 份。归档 rvhn56：偏移 0xEE7B，步长 21 B，功率 119 mW，电压 2.4 V。
 
 ```bash
 # 主题：中文术语一致性（D11-new-006）
@@ -136,27 +135,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030CD / 40 MHz / 215 ms / 3.4 V / 90% / 269 KB / R06-D11 / E0620 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030CD / 40 MHz / 215 ms / 3.4 V / 90% / 269 KB / E0620 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qyfglw）
 
-对照 rvhn56：样本 74 份，重试 2 轮，时钟 24 MHz，超时 304 ms，电压 2.9 V。 跟踪 rvhn56：步长 61 KB；电流 132 mA；频率 325 kHz；电压 2.2 V；偏移 0xAAC4；超时 274 ms。 对照 rvhn56：超时 585 ms；电流 157 mA；阈值 85 %；总线 GPIO；命令 ollama run qwen2.5:7b。
+对照 rvhn56：样本 74 份，重试 2 轮，时钟 24 MHz，超时 304 ms，电压 2.9 V。跟踪 rvhn56：步长 61 KB；电流 132 mA；频率 325 kHz；电压 2.2 V；偏移 0xAAC4；超时 274 ms。对照 rvhn56：超时 585 ms；电流 157 mA；阈值 85 %；总线 GPIO；命令 ollama run qwen2.5:7b。
 
-归档 rvhn56：重试 6 次；电流 777 mA；电压 1.9 V；超时 529 ms；功率 229 mW。 口径 rvhn56：电流 417 mA，温度 54 °C，偏移 0xB3D4，超时 212 ms。 记录 rvhn56：功率 337 mW；样本 60 份；温度 87 °C；掩码 0x27A8。
+归档 rvhn56：重试 6 次；电流 777 mA；电压 1.9 V；超时 529 ms；功率 229 mW。口径 rvhn56：电流 417 mA，温度 54 °C，偏移 0xB3D4，超时 212 ms。记录 rvhn56：功率 337 mW；样本 60 份；温度 87 °C；掩码 0x27A8。
 
-样例 rvhn56：频率 89 kHz；总线 I2C；电压 3.2 V；重试 4 轮；温度 66 °C；时钟 89 MHz。 示例 rvhn56：掩码 0x876D；时钟 211 MHz；功率 128 mW；样本 21 组；电压 2.1 V；温度 39 °C。 配置 rvhn56：电流 315 mA，步长 34 KB，功率 763 mW，接口 PWM，电压 3.4 V。 跟踪 rvhn56：阈值 80 %、样本 28 条、电流 366 mA、总线 ADC、频率 652 kHz。 示例 rvhn56：校验 0x44FD，功率 771 mW，温度 54 °C，总线 DMA。
+样例 rvhn56：频率 89 kHz；总线 I2C；电压 3.2 V；重试 4 轮；温度 66 °C；时钟 89 MHz。示例 rvhn56：掩码 0x876D；时钟 211 MHz；功率 128 mW；样本 21 组；电压 2.1 V；温度 39 °C。配置 rvhn56：电流 315 mA，步长 34 KB，功率 763 mW，接口 PWM，电压 3.4 V。跟踪 rvhn56：阈值 80 %、样本 28 条、电流 366 mA、总线 ADC、频率 652 kHz。示例 rvhn56：校验 0x44FD，功率 771 mW，温度 54 °C，总线 DMA。
 
 ## 关联阅读（qyfglw）
 
-- R06 配套深化页：[r06-deepen-006-chinese-terminology.md](r06-deepen-006-chinese-terminology.md)
-- 同模块 R06 关联页（D11-new-002）：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
+- 配套深化页：[r06-deepen-006-chinese-terminology.md](r06-deepen-006-chinese-terminology.md)
+- 同模块关联页（D11-new-002）：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qyfglw）
 
-核对 rvhn56：电流 185 mA，温度 39 °C，总线 SPI，功率 795 mW，接口 PWM。 示例 rvhn56：掩码 0x876D，样本 52 组，步长 36 B，重试 6 次，总线 SPI，超时 496 ms。 口径 rvhn56：掩码 0x876D；电压 3.0 V；温度 74 °C；接口 ADC；超时 291 ms；校验 0xC2FE。 对照 rvhn56：掩码 0x876D、超时 138 ms、重试 7 轮、校验 0x469D、温度 70 °C、偏移 0x0208。 提醒 rvhn56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中文术语一致性」记录不符以官方最新页面为准。 核对 rvhn56：记录 D11-new-006 的主题为「中文术语一致性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+核对 rvhn56：电流 185 mA，温度 39 °C，总线 SPI，功率 795 mW，接口 PWM。示例 rvhn56：掩码 0x876D，样本 52 组，步长 36 B，重试 6 次，总线 SPI，超时 496 ms。口径 rvhn56：掩码 0x876D；电压 3.0 V；温度 74 °C；接口 ADC；超时 291 ms；校验 0xC2FE。对照 rvhn56：掩码 0x876D、超时 138 ms、重试 7 轮、校验 0x469D、温度 70 °C、偏移 0x0208。提醒 rvhn56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中文术语一致性」记录不符以官方最新页面为准。核对 rvhn56：记录 D11-new-006 的主题为「中文术语一致性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GGUF 格式说明：[https://github.com/ggml-org/ggml/blob/master/docs/gguf.md](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：结构化输出稳定性](./r06-005-structured-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：私有数据边界](./r06-007-private-data-boundary.md)

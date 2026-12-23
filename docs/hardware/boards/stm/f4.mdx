@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-02
-deepened_from: hardware/boards/stm/f4.mdx
-deepened_in: 第2层R06
 description: 168 MHz Cortex-M4F 带硬件浮点与 DSP；192 KB SRAM 中 64 KB CCM 不能被 DMA 访问；VCAP1/VCAP2 各需一颗 2.2 µF 电容；3 个 12 位 ADC、2 路 DAC、有以太网与 FSMC，但无 LTDC 也不能接 SDRAM
-previous_deepened_in: 第2层R03
-previous_round: R03
-round: R06
 sidebar_position: 2
 sources:
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -24,18 +18,13 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 - Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-02
 - 基座与快速上手
-- round/r03
-- r03
 - 通信总线
 - bus
 - platform/stm
 - spi
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -46,11 +35,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「DMA 与总线仲裁并发」对《STM32F4（探索者 STM32F407ZGT6）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-02-250）。
 
-> **第 2 层 R03 深化说明**：围绕「隔离与共地处理」对《STM32F4（探索者 STM32F407ZGT6）》进行原位深化，补充 7 个通信总线（I2C/SPI/UART/CAN）知识点、实测卡、排错表与验收清单，R01/R02 深化块与原正文全部保留。
 
-> **第 2 层 R01 深化说明**：围绕「性能评估与优化」对《STM32F4（探索者 STM32F407ZGT6）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # STM32F4（探索者 STM32F407ZGT6）
 
@@ -1189,32 +1175,31 @@ F4 内部稳压器靠 VCAP 上的电容稳定环路。电容缺失或容量偏�
 
 原文链接（2026 年 12 月逐一打开确认可访问）：
 
-1. STMicroelectronics，*STM32F405xx STM32F407xx Datasheet*（DS8626 Rev 12，2026-03）——
+1. STMicroelectronics，*STM32F405xx STM32F407xx Datasheet*（DS8626 Rev 12，2026-03）—
    [stm32f407zg.pdf](https://www.st.com/resource/en/datasheet/stm32f407zg.pdf)
-2. STMicroelectronics，*RM0090 Reference manual*（STM32F405/415、F407/417、F427/437、F429/439）——
+2. STMicroelectronics，*RM0090 Reference manual*（STM32F405/415、F407/417、F427/437、F429/439）—
    [rm0090](https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
-3. STMicroelectronics，*AN4488 — Getting started with STM32F4xxxx MCU hardware development*（电源方案与最小系统口径）——
+3. STMicroelectronics，*AN4488 — Getting started with STM32F4xxxx MCU hardware development*（电源方案与最小系统口径）—
    [an4488](https://www.st.com/resource/en/application_note/an4488-getting-started-with-stm32f4xxxx-mcu-hardware-development-stmicroelectronics.pdf)
-4. STMicroelectronics，*STM32F401xD/xE Datasheet*（DS10086 Rev 5）——
+4. STMicroelectronics，*STM32F401xD/xE Datasheet*（DS10086 Rev 5）—
    [stm32f401re.pdf](https://www.st.com/resource/en/datasheet/stm32f401re.pdf)
-5. STMicroelectronics，*STM32F411xC/xE Datasheet*（DS10314）——
+5. STMicroelectronics，*STM32F411xC/xE Datasheet*（DS10314）—
    [stm32f411re.pdf](https://www.st.com/resource/en/datasheet/stm32f411re.pdf)
-6. STMicroelectronics，*STM32F446xC/E Datasheet*（DS10693）——
+6. STMicroelectronics，*STM32F446xC/E Datasheet*（DS10693）—
    [stm32f446ze.pdf](https://www.st.com/resource/en/datasheet/stm32f446ze.pdf)
 
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《STM32F4（探索者 STM32F407ZGT6）》** 的 **性能评估与优化**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：性能评估与优化的结论与适用边界
 
-性能评估先建立可重复的基线测试，记录吞吐、延迟、CPU 占用、内存峰值与功耗，再按瓶颈定位优化；每次优化后复测并保存数据，避免凭感觉改动。 在「《STM32F4（探索者 STM32F407ZGT6）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+性能评估先建立可重复的基线测试，记录吞吐、延迟、CPU 占用、内存峰值与功耗，再按瓶颈定位优化；每次优化后复测并保存数据，避免凭感觉改动。在「《STM32F4（探索者 STM32F407ZGT6）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理《STM32F4（探索者 STM32F407ZGT6）》的性能评估与优化问题，最忌讳的是只背结论不看适用条件。 本文以「性能评估与优化」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
+工程上处理《STM32F4（探索者 STM32F407ZGT6）》的性能评估与优化问题，最忌讳的是只背结论不看适用条件。本文以「性能评估与优化」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
 
 上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
 
@@ -1222,7 +1207,7 @@ F4 内部稳压器靠 VCAP 上的电容稳定环路。电容缺失或容量偏�
 
 性能评估先建立可重复的基线测试，记录吞吐、延迟、CPU 占用、内存峰值与功耗，再按瓶颈定位优化；每次优化后复测并保存数据，避免凭感觉改动。
 
-从《STM32F4（探索者 STM32F407ZGT6）》的规格来看，关键事实包括：如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错；如果只是学 GPIO、串口、定时器这些基础概念，F103 更便宜、资料更多，见 F103 专页 ./f103；STM32F4 是意法半导体（ST）在 2011 年前后推出的 32 位通用单片机 ，主线是 Cortex M4F 内核 + 168 MHz 主频 + ART 加速器。这些参数在「性能评估与优化」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《STM32F4（探索者 STM32F407ZGT6）》的规格来看，关键事实包括：如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错；如果只是学 GPIO、串口、定时器这些基础概念，F103 更便宜、资料更多，见 F103 专页 ./f103；STM32F4 是意法半导体（ST）在 2011 年前后推出的 32 位通用单片机，主线是 Cortex M4F 内核 + 168 MHz 主频 + ART 加速器。这些参数在「性能评估与优化」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 处理《STM32F4（探索者 STM32F407ZGT6）》相关问题时，建立可重复的最小测试台：固定供电、固定接线、固定固件版本，每次只改动一个变量，避免同时更换多个条件导致无法归因。
 
@@ -1258,7 +1243,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-把如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 涉及 3.3V 与 5V 混合系统时，逐脚核对器件是否 5V 容忍，开漏输出需要上拉到目标电压域，电平转换芯片要确认方向、速率与上电高阻状态。
 
@@ -1285,8 +1270,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《STM32F4（探索者 STM32F407ZGT6）》 参数 | 如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 性能评估与优化 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《STM32F4（探索者 STM32F407ZGT6）》 参数 | 如果你现在只想知道该不该买：做电机、做信号采集、做带协议栈的项目，选 F4 不会错在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 性能评估与优化实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -1334,116 +1319,115 @@ PY
 ## 交叉链接
 
 - [常见编译错误：库管理与依赖安装（验收）](/docs/quickstart/r01-qs02-arduino-platformio-mixly/012-obj13-asp15)（快速上手·QS-02）
-- [深化：l7 工程阶段：工具清单与环境准备（排错）](/docs/course/cr-01-deepen/186-shenhua-obj08-asp16)（课程路线·CR-01）
+- [l7 工程阶段：工具清单与环境准备（排错）](/docs/course/cr-01-deepen/186-shenhua-obj08-asp16)（课程路线·CR-01）
 - [电平转换模块接线：设计复核与评审要点（对照）](/docs/reference/r01-rf03-module-wiring/001-obj18-asp28)（参考速查·RF-03）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：看门狗定时器：工具链与自动化（实战）](/docs/hardware/hw-02-deepen/014-shenhua-obj16-asp27)
-- [深化：3.3V 与 5V 电平匹配：电气特性与安全边界（验收）](/docs/hardware/hw-02-deepen/048-shenhua-obj12-asp04)
+- [看门狗定时器：工具链与自动化（实战）](/docs/hardware/hw-02-deepen/014-shenhua-obj16-asp27)
+- [3.3V 与 5V 电平匹配：电气特性与安全边界（验收）](/docs/hardware/hw-02-deepen/048-shenhua-obj12-asp04)
 
 
 
 ---
 
-## 第 2 层 R03 深化说明
 
-> 结论先行：本文面向 **《STM32F4（探索者 STM32F407ZGT6）》** 的 **隔离与共地处理**，以 R03-HW-02-243 为可复现案例，给出 STM32Cube/HAL 与 STM32 系列 下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
-> 主题归属：硬件开发 · HW-02「I2C 硬件基础：开漏、上拉、模式与多主仲裁」，专题 通信总线I2C/SPI/UART/CAN，模式：基础，编号 R03-HW-02-243。
+> 结论先行：本文面向 **《STM32F4（探索者 STM32F407ZGT6）》** 的 **隔离与共地处理**，给出 STM32Cube/HAL 与 STM32 系列下 SPI 总线原理、接线/配置、实测卡、错误码与验收清单。
+> 主题归属：硬件开发 · HW-02「I2C 硬件基础：开漏、上拉、模式与多主仲裁」，专题通信总线I2C/SPI/UART/CAN，模式：基础，编号。
 
 ## 知识点 1：先定边界：《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理
 
-《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理常被误认为单纯软件问题，R03-HW-02-243 却要求同步检查 PB12/PB13/PB14 电平、SPI1_SR 状态位与 HAL_SPI_TransmitReceive 返回码三类证据。R03-HW-02-243 关注的不是孤立现象，而是 《STM32F4（探索者 STM32F407ZGT6）》 在隔离与共地处理上从寻址、传输到错误恢复的闭环，尤其记录插拔、断线与从机忙时的表现。在 R03-HW-02-243 的台架记录里，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理被拆成物理层接线、控制器配置与协议响应三段，基础阶段先确认 SPI 边界再谈优化。
+《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理常被误认为单纯软件问题，却要求同步检查 PB12/PB13/PB14 电平、SPI1_SR 状态位与 HAL_SPI_TransmitReceive 返回码三类证据。关注的不是孤立现象，而是 《STM32F4（探索者 STM32F407ZGT6）》 在隔离与共地处理上从寻址、传输到错误恢复的闭环，尤其记录插拔、断线与从机忙时的表现。在的台架记录里，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理被拆成物理层接线、控制器配置与协议响应三段，基础阶段先确认 SPI 边界再谈优化。
 
-对象「《STM32F4（探索者 STM32F407ZGT6）》」在 R03-HW-02-243 中的关键约束为：它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶，如果你已经在用：这一页要帮你省掉三天。围绕隔离与共地处理的基础记录统一使用编号 R03-HW-02-243，便于与 HW-02 同批次页面交叉核对。
+对象「《STM32F4（探索者 STM32F407ZGT6）》」在中的关键约束为：它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶，如果你已经在用：这一页要帮你省掉三天。围绕隔离与共地处理的基础记录统一使用编号，便于与 HW-02 同批次页面交叉核对。
 
-- 适用对象：《STM32F4（探索者 STM32F407ZGT6）》（HW-02，通信总线I2C/SPI/UART/CAN，记录 R03-HW-02-243）。
-- 目标主题：隔离与共地处理，模式：基础，总线侧重：SPI，记录 R03-HW-02-243。
-- 验收判据：PB12/PB13/PB14 波形与协议帧正确、SPI1_IRQn 计数可复现、速率 10000 kHz 下抖动不超过 28 ns（R03-HW-02-243）。
+- 适用对象：《STM32F4（探索者 STM32F407ZGT6）》（HW-02，通信总线I2C/SPI/UART/CAN，记录）。
+- 目标主题：隔离与共地处理，模式：基础，总线侧重：SPI，记录。
+- 验收判据：PB12/PB13/PB14 波形与协议帧正确、SPI1_IRQn 计数可复现、速率 10000 kHz 下抖动不超过 28 ns。
 
 ## 知识点 2：《STM32F4（探索者 STM32F407ZGT6）》的故障树与错误码
 
-在 R03-HW-02-243 的故障复现中，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理由 SPI MODF 模式错误 暴露：先保存现场寄存器与波形，再用最小配置逐项恢复以锁定根因。如果《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理出现无应答或错误帧，重点检查 SPI1_CR1 的标志清除顺序以及 HAL_SPI_TransmitReceive 返回值是否被忽略。
+在的故障复现中，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理由 SPI MODF 模式错误暴露：先保存现场寄存器与波形，再用最小配置逐项恢复以锁定根因。如果《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理出现无应答或错误帧，重点检查 SPI1_CR1 的标志清除顺序以及 HAL_SPI_TransmitReceive 返回值是否被忽略。
 
-下面给出《STM32F4（探索者 STM32F407ZGT6）》在隔离与共地处理上的高频故障对照表，表中数值与编号 R03-HW-02-243 绑定，便于在日志中检索：
+下面给出《STM32F4（探索者 STM32F407ZGT6）》在隔离与共地处理上的高频故障对照表，表中数值与编号绑定，便于在日志中检索：
 
 | 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
-| SPI MODF 模式错误 | 时钟门控、PB12/PB13/PB14 复用或 SPI1_SR 配置 | 读回 SPI1_SR，量 1.8 V 与共地 | 修正初始化顺序并回归 R03-HW-02-243 |
+| SPI MODF 模式错误 | 时钟门控、PB12/PB13/PB14 复用或 SPI1_SR 配置 | 读回 SPI1_SR，量 1.8 V 与共地 | 修正初始化顺序并回归 |
 | SPI MODF 模式错误 | 标志未清、SPI1_IRQn 屏蔽或地址/模式错 | 逻辑分析仪抓帧并计中断次数 | 缩短 ISR、按序清挂起位 |
 | 位宽漂移或偶发错帧 | 时钟源、波特率分频或高优先级抢占 | 对照 10000 kHz / 921600 理论值 | 固定时钟源、测最大抖动 |
 | 功耗高于 755 µA | 未用引脚悬空、上拉或收发器漏电 | 逐脚断开并设模拟输入测电流 | 关闭无用外设与上拉，复测唤醒 |
 
-边界条件方面，R03-HW-02-243 至少覆盖 1.8 V 的 ±10%、总线电容 80 pF、连续错误帧与重复上电，每次只改变一个变量，并把 SPI MODF 模式错误 的处理结果写回 HW-02 复盘记录。
+边界条件方面，至少覆盖 1.8 V 的 ±10%、总线电容 80 pF、连续错误帧与重复上电，每次只改变一个变量，并把 SPI MODF 模式错误的处理结果写回 HW-02 复盘记录。
 
-## 知识点 3：测量记录：隔离与共地处理 在 《STM32F4（探索者 STM32F407ZGT6）》 上的表现
+## 知识点 3：测量记录：隔离与共地处理在 《STM32F4（探索者 STM32F407ZGT6）》 上的表现
 
-验证《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理不能只看一次成功波形，R03-HW-02-243 采用常温、低压与满载三点测试，并把 755 µA 休眠电流一并记入表格。本条 R03-HW-02-243 的基础测量顺序是：先空载测 PB12/PB13/PB14 电平，再带载测 1.8 V 跌落与 1200 Ω 上拉压降，最后确认 HAL_SPI_TransmitReceive 实际返回码。
+验证《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理不能只看一次成功波形，采用常温、低压与满载三点测试，并把 755 µA 休眠电流一并记入表格。本条的基础测量顺序是：先空载测 PB12/PB13/PB14 电平，再带载测 1.8 V 跌落与 1200 Ω 上拉压降，最后确认 HAL_SPI_TransmitReceive 实际返回码。
 
-下表为 R03-HW-02-243 的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
+下表为的示例实测卡（教学基线，非厂商保证值，必须用你的板卡、探头与固件版本复测）：
 
 | 记录项 | 设定/期望 | 实测/读回示例 | 判定 |
 | --- | --- | --- | --- |
-| 速率/位宽 R03-HW-02-243 | 10000 kHz / 921600 bit/s（位宽约 1085 ns） | 偏差 1% 以内 | 同时看采样点与逻辑分析仪阈值 |
+| 速率/位宽 | 10000 kHz / 921600 bit/s（位宽约 1085 ns） | 偏差 1% 以内 | 同时看采样点与逻辑分析仪阈值 |
 | 上拉/终端 | 1200 Ω 上拉 / 120 Ω 终端 | 断电实测接近标称值 | 核对总线电容 80 pF |
 | 响应/抖动 | ≤ 28 ns（示例上限） | 28 ns（SPI1_IRQn 标记） | 连续 100 帧统计 |
-| 帧错误/NACK 率 | 0 次（示例目标） | 2 次/1000 帧 | 核对 SPI MODF 模式错误 日志 |
+| 帧错误/NACK 率 | 0 次（示例目标） | 2 次/1000 帧 | 核对 SPI MODF 模式错误日志 |
 | 休眠/静态电流 | 预算 755 µA | 755 µA | 核对收发器与上拉漏电 |
 
-判定 R03-HW-02-243 时把《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 PB12/PB13/PB14 波形正常但 SPI1_IRQn 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 SPI1_CR1。
+判定时把《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理拆成“物理层波形正确、控制器状态正确、协议帧语义正确”三项，若 PB12/PB13/PB14 波形正常但 SPI1_IRQn 计数不增，优先检查中断屏蔽与标志清除，而不是重复改 SPI1_CR1。
 
-案例记录 R03-HW-02-243：在某次基础验证中，《STM32F4（探索者 STM32F407ZGT6）》出现“SPI MODF 模式错误”。现场先测量 1.8 V 供电与 PB12/PB13/PB14 对地阻抗，按 R03-HW-02-243 流程再用逻辑分析仪确认《STM32F4（探索者 STM32F407ZGT6）》的 SPI1_IRQn 是否有边沿或错误帧，随后读回 SPI1_SR 发现目标位未生效，原因是初始化顺序与 HAL_SPI_TransmitReceive 的调用时机冲突。修正 R03-HW-02-243 后速率恢复到 10000 kHz、波特率 921600 bit/s，抖动降至 28 ns，休眠电流回到 755 µA。
+案例记录：在某次基础验证中，《STM32F4（探索者 STM32F407ZGT6）》出现“SPI MODF 模式错误”。现场先测量 1.8 V 供电与 PB12/PB13/PB14 对地阻抗，按流程再用逻辑分析仪确认《STM32F4（探索者 STM32F407ZGT6）》的 SPI1_IRQn 是否有边沿或错误帧，随后读回 SPI1_SR 发现目标位未生效，原因是初始化顺序与 HAL_SPI_TransmitReceive 的调用时机冲突。修正后速率恢复到 10000 kHz、波特率 921600 bit/s，抖动降至 28 ns，休眠电流回到 755 µA。
 
 ## 知识点 4：《STM32F4（探索者 STM32F407ZGT6）》在速率、功耗与版本间的权衡
 
-版本对比显示，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理在不同 SDK 或芯片修订版下可能改变默认时钟、API 名称或勘误规避方式，升级前需重跑 R03-HW-02-243 基线。在 STM32Cube/HAL 与 STM32 系列 中，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理的典型取舍是：硬件外设速率高且抖动小但实例有限，软件模拟或轮询灵活却受任务调度与 28 ns 抖动影响。
+版本对比显示，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理在不同 SDK 或芯片修订版下可能改变默认时钟、API 名称或勘误规避方式，升级前需重跑基线。在 STM32Cube/HAL 与 STM32 系列中，《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理的典型取舍是：硬件外设速率高且抖动小但实例有限，软件模拟或轮询灵活却受任务调度与 28 ns 抖动影响。
 
-跨平台与版本对照（以 R03-HW-02-243 为准）：
+跨平台与版本对照（以为准）：
 
 | 对照维度 | 本页方案 | 备选/相邻平台做法 | 取舍结论 |
 | --- | --- | --- | --- |
 | 触发与收发 | SPI1_SR + SPI1_IRQn | 软件轮询或另一平台 HAL_SPI_TransmitReceive | 实时性优先硬件外设 |
 | 速率与精度 | 目标 10000 kHz / 921600 bit/s，抖动 28 ns | 软件模拟或低速兼容档 | 抖动敏感时改用硬件外设 |
 | 功耗 | 休眠 755 µA，唤醒 36 µs | 常开时钟或高频轮询 | 按占空比核算平均电流 |
-| 移植成本 | STM32Cube/HAL 与 STM32 系列 的 HAL_SPI_TransmitReceive | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
+| 移植成本 | STM32Cube/HAL 与 STM32 系列的 HAL_SPI_TransmitReceive | 寄存器直写或其他 HAL | 用薄抽象层隔离差异 |
 
-升级 SDK、切换芯片修订版或更换 PB12/PB13/PB14 后，重新执行 R03-HW-02-243 的同一组 10000 kHz/921600 用例，若 《STM32F4（探索者 STM32F407ZGT6）》 的 隔离与共地处理 涉及低功耗唤醒，还需复测 36 µs 唤醒延迟与静态电流。
+升级 SDK、切换芯片修订版或更换 PB12/PB13/PB14 后，重新执行的同一组 10000 kHz/921600 用例，若 《STM32F4（探索者 STM32F407ZGT6）》 的隔离与共地处理涉及低功耗唤醒，还需复测 36 µs 唤醒延迟与静态电流。
 
-## 知识点 5：机制拆解：隔离与共地处理 如何作用于 《STM32F4（探索者 STM32F407ZGT6）》
+## 知识点 5：机制拆解：隔离与共地处理如何作用于 《STM32F4（探索者 STM32F407ZGT6）》
 
-STM32 SPI 的 NSS 引脚若使用硬件管理容易出现 MODF 模式错误，多从机场景通常改用软件 GPIO 片选并在 TC 置位后再拉高 因而在调试《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理时，SPI1_IRQn 的标志清除顺序与临界区长度比单次读写结果更值得记录。面向《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理，本文用 R03-HW-02-243 的示例值说明：标称 10000 kHz 与实测位宽之间还可能存在 36 µs 的软件延迟与 28 ns 抖动。结合平台资料与 R03-HW-02-243 的检查项，STM32 SPI 的 NSS 引脚若使用硬件管理容易出现 MODF 模式错误，多从机场景通常改用软件 GPIO 片选并在 TC 置位后再拉高，因此检查《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理时必须把 SPI1_SR 读回值与外部 PB12/PB13/PB14 波形放在同一时间轴核对。
+STM32 SPI 的 NSS 引脚若使用硬件管理容易出现 MODF 模式错误，多从机场景通常改用软件 GPIO 片选并在 TC 置位后再拉高因而在调试《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理时，SPI1_IRQn 的标志清除顺序与临界区长度比单次读写结果更值得记录。面向《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理，本文用的示例值说明：标称 10000 kHz 与实测位宽之间还可能存在 36 µs 的软件延迟与 28 ns 抖动。结合平台资料与的检查项，STM32 SPI 的 NSS 引脚若使用硬件管理容易出现 MODF 模式错误，多从机场景通常改用软件 GPIO 片选并在 TC 置位后再拉高，因此检查《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理时必须把 SPI1_SR 读回值与外部 PB12/PB13/PB14 波形放在同一时间轴核对。
 
-寄存器与接口速查（R03-HW-02-243）：SPI1_SR、SPI1_CR1 负责配置与状态，HAL_SPI_TransmitReceive 与 HAL_SPI_TransmitReceive 用于初始化或收发刷新。本页 R03-HW-02-243 针对《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理示例速率 10000 kHz、波特率 921600 bit/s、上拉 1200 Ω 与终端 120 Ω，理论值与实测值需分别记录。
+寄存器与接口速查：SPI1_SR、SPI1_CR1 负责配置与状态，HAL_SPI_TransmitReceive 与 HAL_SPI_TransmitReceive 用于初始化或收发刷新。本页针对《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理示例速率 10000 kHz、波特率 921600 bit/s、上拉 1200 Ω 与终端 120 Ω，理论值与实测值需分别记录。
 
-在信号链路上，R03-HW-02-243 所示《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理先由 PB12/PB13/PB14 完成电平转换或复用选择，再由 SPI1_SR 采样或移位，最终触发 SPI1_IRQn 或置状态标志。若《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理在基础场景遇到长线或高阻节点，应在 PB12/PB13/PB14 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
+在信号链路上，所示《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理先由 PB12/PB13/PB14 完成电平转换或复用选择，再由 SPI1_SR 采样或移位，最终触发 SPI1_IRQn 或置状态标志。若《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理在基础场景遇到长线或高阻节点，应在 PB12/PB13/PB14 附近增加合适的上拉、终端、串阻或施密特整形，并预留测试点。
 
 ## 知识点 6：《STM32F4（探索者 STM32F407ZGT6）》的归档、来源与下一步
 
-把《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理交接给团队时，附上接线图、10000 kHz 速率设定、28 ns 抖动上限与 SPI MODF 模式错误 的处理流程。交付《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理之前，逐项确认 R03-HW-02-243 的引脚、时钟、寄存器、错误码与测量记录均可由第二人复现。
+把《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理交接给团队时，附上接线图、10000 kHz 速率设定、28 ns 抖动上限与 SPI MODF 模式错误的处理流程。交付《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理之前，逐项确认的引脚、时钟、寄存器、错误码与测量记录均可由第二人复现。
 
-R03-HW-02-243 交付前逐项勾选：
-- [ ] 确认 《STM32F4（探索者 STM32F407ZGT6）》 的型号/修订版、STM32Cube/HAL 与 STM32 系列 版本与 R03-HW-02-243 基线已记录。
-- [ ] 核对 R03-HW-02-243 的 PB12/PB13/PB14 复用、上下拉/终端、电平与 1.8 V 供电，未用引脚处理完毕。
-- [ ] 读回 SPI1_SR 与 SPI1_CR1，确认 R03-HW-02-243 的 HAL_SPI_TransmitReceive 调用成功且无 SPI MODF 模式错误。
-- [ ] 示波器/逻辑分析仪实测 R03-HW-02-243 的 10000 kHz/921600 时序与 1200 Ω 上拉或 120 Ω 终端，保存《STM32F4（探索者 STM32F407ZGT6）》的原始截图。
-- [ ] 验证《STM32F4（探索者 STM32F407ZGT6）》的 SPI1_IRQn 触发次数、边界输入与 SPI MODF 模式错误 恢复路径（R03-HW-02-243）。
-- [ ] 记录 R03-HW-02-243 的休眠电流 755 µA、唤醒延迟 36 µs 与《STM32F4（探索者 STM32F407ZGT6）》的看门狗复位行为。
-- [ ] 完成《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理回归与跨平台对照，归档 R03-HW-02-243 的代码、日志、资料版本与回滚方案。
+ 交付前逐项勾选：
+- [ ] 确认 《STM32F4（探索者 STM32F407ZGT6）》 的型号/修订版、STM32Cube/HAL 与 STM32 系列版本与基线已记录。
+- [ ] 核对的 PB12/PB13/PB14 复用、上下拉/终端、电平与 1.8 V 供电，未用引脚处理完毕。
+- [ ] 读回 SPI1_SR 与 SPI1_CR1，确认的 HAL_SPI_TransmitReceive 调用成功且无 SPI MODF 模式错误。
+- [ ] 示波器/逻辑分析仪实测的 10000 kHz/921600 时序与 1200 Ω 上拉或 120 Ω 终端，保存《STM32F4（探索者 STM32F407ZGT6）》的原始截图。
+- [ ] 验证《STM32F4（探索者 STM32F407ZGT6）》的 SPI1_IRQn 触发次数、边界输入与 SPI MODF 模式错误恢复路径。
+- [ ] 记录的休眠电流 755 µA、唤醒延迟 36 µs 与《STM32F4（探索者 STM32F407ZGT6）》的看门狗复位行为。
+- [ ] 完成《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理回归与跨平台对照，归档的代码、日志、资料版本与回滚方案。
 
-资料与版本口径（R03-HW-02-243，《STM32F4（探索者 STM32F407ZGT6）》）：HW-02 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 STM32Cube/HAL 与 STM32 系列 的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
+资料与版本口径（《STM32F4（探索者 STM32F407ZGT6）》）：HW-02 的结论按 frontmatter sources 所列平台官方手册、参考手册与协议规范执行，本页寄存器、引脚与数值均为面向 STM32Cube/HAL 与 STM32 系列的工程示例，实物使用前按具体型号复核并更新核验日期 2026-12-16。
 
 ## 知识点 7：从寄存器到帧：《STM32F4（探索者 STM32F407ZGT6）》
 
-面向《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理，按以下 基础 步骤执行（编号 R03-HW-02-243，顺序可按板卡调整，但不得跳过读回与波形验证）：
+面向《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理，按以下基础步骤执行（编号，顺序可按板卡调整，但不得跳过读回与波形验证）：
 1. 为《STM32F4（探索者 STM32F407ZGT6）》配置 10000 kHz 或 921600 bit/s 与地址 0x27，调用 HAL_SPI_TransmitReceive 启动收发并立即读回 SPI1_CR1 确认生效。
-2. 保存 R03-HW-02-243 的接线图、寄存器转储、原始波形与协议帧日志，按验收清单复核并更新《STM32F4（探索者 STM32F407ZGT6）》的跨栏目链接。
-3. 确认 STM32Cube/HAL 与 STM32 系列 工具链版本与目标芯片型号，记录 R03-HW-02-243 的 HW-02 基线，先做 PB12/PB13/PB14 最小扫描或回环验证。
-4. 向《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理注入 SPI MODF 模式错误 对应异常（断线、地址错误、从机忙或标志未清），确认 R03-HW-02-243 的错误码与恢复路径符合预期。
+2. 保存的接线图、寄存器转储、原始波形与协议帧日志，按验收清单复核并更新《STM32F4（探索者 STM32F407ZGT6）》的跨栏目链接。
+3. 确认 STM32Cube/HAL 与 STM32 系列工具链版本与目标芯片型号，记录的 HW-02 基线，先做 PB12/PB13/PB14 最小扫描或回环验证。
+4. 向《STM32F4（探索者 STM32F407ZGT6）》的隔离与共地处理注入 SPI MODF 模式错误对应异常（断线、地址错误、从机忙或标志未清），确认的错误码与恢复路径符合预期。
 
-代码示例（编号 R03-HW-02-243，平台 STM32Cube/HAL 与 STM32 系列，对象 《STM32F4（探索者 STM32F407ZGT6）》）：
+代码示例（编号，平台 STM32Cube/HAL 与 STM32 系列，对象 《STM32F4（探索者 STM32F407ZGT6）》）：
 
 ```c
-/* R03-HW-02-243 | 《STM32F4（探索者 STM32F407ZGT6）》 | 隔离与共地处理 | PB12/PB13/PB14 */
+/*  | 《STM32F4（探索者 STM32F407ZGT6）》 | 隔离与共地处理 | PB12/PB13/PB14 */
 uint8_t tx[3] = {0x9F, 0x00, 0x00}, rx[3] = {0};
 HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
 HAL_StatusTypeDef st = HAL_SPI_TransmitReceive(&hspi1, tx, rx, 3, 50);
@@ -1451,88 +1435,87 @@ HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
 /* 目标 10000 kHz，模式 0，CS 建立时间与 SPI MODF 模式错误 需逐项核对 */
 ```
 
-配套检查命令（编号 R03-HW-02-243，对象 《STM32F4（探索者 STM32F407ZGT6）》，输出仅作教学示例，需按实物复核）：
+配套检查命令（编号，对象 《STM32F4（探索者 STM32F407ZGT6）》，输出仅作教学示例，需按实物复核）：
 
 ```bash
-# R03-HW-02-243 对照检查：《STM32F4（探索者 STM32F407ZGT6）》 / 隔离与共地处理
+#  对照检查：《STM32F4（探索者 STM32F407ZGT6）》 / 隔离与共地处理
 # 期望：PB12/PB13/PB14 以 10000 kHz 或 921600 bit/s 通信，SPI1_IRQn 正常触发，SPI1_SR 读回与写入一致
 # 若失败：先查 SPI1_CR1 状态位、上拉 1200 ohm/终端 120 ohm、共地与 SPI MODF 模式错误
-echo "case=R03-HW-02-243 bus=spi vdd=1.8V load=80pF addr=0x27"
+echo "case= bus=spi vdd=1.8V load=80pF addr=0x27"
 ```
 
 ## 交叉链接
 
-以下链接用于把 R03-HW-02-243 中的《STM32F4（探索者 STM32F407ZGT6）》与隔离与共地处理放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
+以下链接用于把中的《STM32F4（探索者 STM32F407ZGT6）》与隔离与共地处理放回通信总线I2C/SPI/UART/CAN知识网络，建议按“硬件→芯片→速查→上手→软件”的顺序延伸阅读：
 
 - [STM32 SPI 寄存器配置：吞吐与延迟性能分析（对照）](/docs/software/r03-sw04-spi-driver/124-sw-04-09-16)（软件编程 · SW-04）
 - [UART 激光雷达与测距：工具清单与环境准备（低功耗）](/docs/course/r03-cr08-edge-ai-bus-route/014-cr-08-06-16)（课程路线 · CR-08）
-- [深化：烧录算法与下载：低功耗模式与唤醒（进阶）](/docs/chips/ch-06-deepen/002-shenhua-obj14-asp10)（芯片专栏 · CH-06）
+- [烧录算法与下载：低功耗模式与唤醒（进阶）](/docs/chips/ch-06-deepen/002-shenhua-obj14-asp10)（芯片专栏 · CH-06）
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：AMS1117-3.3 LDO 稳压：输入阻抗与采样保持核算（面试）](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-005)
-
----
-
-### R05 独立深化页互链
-
-- [深化：天线罩与外壳影响：模组选型与替代对照（低功耗）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-003)
-
+- [AMS1117-3.3 LDO 稳压：输入阻抗与采样保持核算（面试）](/docs/hardware/r04-hw-02-deepen/r04-deepen-hw-02-005)
 
 ---
 
-## 第 2 层 R06 深化说明
+### 延伸阅读
 
-> 核心结论：《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发 需同时核对 PA0/TASK_TP 波形、SysTick_LOAD 读回与 SysTick_IRQn 计数（R06-HW-02-250），缺一不可。
+- [天线罩与外壳影响：模组选型与替代对照（低功耗）](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-003)
 
-## 知识点 1：R06-HW-02-250：《STM32F4（探索者 STM32F407ZGT6）》与DMA 与总线仲裁并发的边界
 
-从工程判定看，《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发 在 R06-HW-02-250 中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。记录号 R06-HW-02-250 把 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发 与 HW-02 绑定，要求每个结论可追溯到型号、固件版本与 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B。
+---
 
-- 记录号：R06-HW-02-250；对象：《STM32F4（探索者 STM32F407ZGT6）》（HW-02 / RTOS 内核与任务）。
-- 关键约束：它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶；如果你已经在用：这一页要帮你省掉三天；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+
+> 核心结论：《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发需同时核对 PA0/TASK_TP 波形、SysTick_LOAD 读回与 SysTick_IRQn 计数，缺一不可。
+
+## 知识点 1：《STM32F4（探索者 STM32F407ZGT6）》与DMA 与总线仲裁并发的边界
+
+从工程判定看，《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发在中须同时满足功能、时序与恢复三条线：能跑、能稳、能定位。记录号把 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发与 HW-02 绑定，要求每个结论可追溯到型号、固件版本与 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B。
+
+- 记录号：；对象：《STM32F4（探索者 STM32F407ZGT6）》（HW-02 / RTOS 内核与任务）。
+- 关键约束：它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶；如果你已经在用：这一页要帮你省掉三天；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：基础；主参考：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS。
-- 核心判据：PA0/TASK_TP 波形、SysTick_LOAD 读回与 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB 同时成立（R06-HW-02-250）。
+- 核心判据：PA0/TASK_TP 波形、SysTick_LOAD 读回与 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB 同时成立。
 
-- R06-HW-02-250 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《STM32F4（探索者 STM32F407ZGT6）》（HW-02）：它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶；如果你已经在用：这一页要帮你省掉三天；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《STM32F4（探索者 STM32F407ZGT6）》（HW-02）：它是很多人从"点灯入门"走向"做一个完整产品"时跨的第一级台阶；如果你已经在用：这一页要帮你省掉三天；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 250 Hz（4 ms）、最大优先级 5、当前任务优先级 3、栈 192 words（768 B）、堆余 16 KB |
 | F3 寄存器/配置 | SysTick_LOAD 与 SysTick_CTRL；接口调用 vTaskStartScheduler / HAL_InitTick |
 | F4 引脚/通道 | PA0/TASK_TP；中断/事件 SysTick_IRQn |
 | F5 异常与边界 | HAL_BUSY；HAL_ERROR |
 | F6 公式/判据 | tick 周期=1/250 s=4000 µs；栈余=192−32=160 words（640 B，83.3%）；堆余 16 KB |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 R06-HW-02-250 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：验收与来源：《STM32F4（探索者 STM32F407ZGT6）》的DMA 与总线仲裁并发
 
-归档 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发 时，R06-HW-02-250 把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。最后检查 《STM32F4（探索者 STM32F407ZGT6）》 的跨栏目链接与资料来源，R06-HW-02-250 确认寄存器名、引脚号与版本说明与当前页面一致。
+归档 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发时，把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。最后检查 《STM32F4（探索者 STM32F407ZGT6）》 的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明与当前页面一致。
 
-- R06-HW-02-250 交付前逐项勾选：
-- [ ] 确认 《STM32F4（探索者 STM32F407ZGT6）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号 R06-HW-02-250 已归档。
-- [ ] 核对 R06-HW-02-250 的 PA0/TASK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《STM32F4（探索者 STM32F407ZGT6）》 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链版本（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA0/TASK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 SysTick_LOAD 与 SysTick_CTRL，确认 vTaskStartScheduler 调用成功且无 HAL_BUSY。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-02-250 的 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB。
-- [ ] 完成 基础 边界测试：1.8 V 拉偏、负载 63% 与异常注入、HAL_ERROR 注入。
-- [ ] 保存 R06-HW-02-250 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB。
+- [ ] 完成基础边界测试：1.8 V 拉偏、负载 63% 与异常注入、HAL_ERROR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-02-250 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-02-250）：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《STM32F4（探索者 STM32F407ZGT6）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《STM32F4（探索者 STM32F407ZGT6）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：示波器/逻辑分析仪下的《STM32F4（探索者 STM32F407ZGT6）》
 
-针对 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发，R06-HW-02-250 建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。对 《STM32F4（探索者 STM32F407ZGT6）》 的延迟测试，R06-HW-02-250 以 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。
+针对 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发，建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。对 《STM32F4（探索者 STM32F407ZGT6）》 的延迟测试，以 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。
 
-- R06-HW-02-250 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-02-250） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 250 Hz / 4000 µs | tick 4 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 32 words，余量 640 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -1540,30 +1523,30 @@ echo "case=R03-HW-02-243 bus=spi vdd=1.8V load=80pF addr=0x27"
 | 堆与分配 | 16 KB | 最低水位 ≥4 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | HAL_BUSY | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-02-250 的数值口径为 datasheet，在 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 复核；超差时按故障树核对 PA0/TASK_TP 与 SysTick_CTRL。
+- 的数值口径为 datasheet，在 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件下用 STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪复核；超差时按故障树核对 PA0/TASK_TP 与 SysTick_CTRL。
 
 ## 知识点 4：《STM32F4（探索者 STM32F407ZGT6）》接线、配置与代码
 
-下方主代码给出 《STM32F4（探索者 STM32F407ZGT6）》 在 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 上的最小实现骨架，R06-HW-02-250 的寄存器与 API 均按该平台命名。面向 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发，R06-HW-02-250 按下面 基础 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
+下方主代码给出 《STM32F4（探索者 STM32F407ZGT6）》 在 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 上的最小实现骨架，的寄存器与 API 均按该平台命名。面向 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发，按下面基础步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
 
-- 可复现步骤（R06-HW-02-250）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录 R06-HW-02-250 的 HW-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS 工具链（STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪）版本与目标型号，记录的 HW-02 基线与 2026-12-17 资料版本。
 2. 核对 PA0/TASK_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SysTick_LOAD、SysTick_CTRL，调用 vTaskStartScheduler 并立即读回。
-4. 以 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件触发测试，保存 PA0/TASK_TP 波形或日志与 HAL_InitTick 输出，按 R06-HW-02-250 记录 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB。
-5. 注入 HAL_BUSY 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-02-250）。
+4. 以 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 条件触发测试，保存 PA0/TASK_TP 波形或日志与 HAL_InitTick 输出，按记录 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB。
+5. 注入 HAL_BUSY 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-02-250，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-02-250 | 《STM32F4（探索者 STM32F407ZGT6）》 | DMA 与总线仲裁并发 | tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B */
+/*  | 《STM32F4（探索者 STM32F407ZGT6）》 | DMA 与总线仲裁并发 | tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列 FreeRTOS；工具链：STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      250
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    3
-#define R06_PERIOD_MS    50
-#define R06_WDT_MS       100
+#define TICK_HZ      250
+#define STACK_WORDS  192
+#define PRIO_USER    3
+#define PERIOD_MS    50
+#define WDT_MS       100
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -1581,8 +1564,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=250 Hz (4000 us), prio=3/5, stack=192 words (768 B) */
     /* 条件：tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B；队列 32 x 4 B，临界区 2.0 us */
@@ -1591,48 +1574,48 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=stm cid=R06-HW-02-250 reg=SysTick_LOAD pin=PA0/TASK_TP irq=SysTick_IRQn */
+/* platform=stm cid= reg=SysTick_LOAD pin=PA0/TASK_TP irq=SysTick_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-02-250，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-02-250 台架/跟踪检查：《STM32F4（探索者 STM32F407ZGT6）》 / DMA 与总线仲裁并发
+#  台架/跟踪检查：《STM32F4（探索者 STM32F407ZGT6）》 / DMA 与总线仲裁并发
 # 期望：tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B；SysTick_LOAD 读回与写入一致，PA0/TASK_TP 波形/电平正常
 # 若失败：先查 SysTick_CTRL 状态位、HAL_BUSY 与 HAL_ERROR，再记录 RTOS 内核 STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，tick 250 Hz（4 ms）、最大优先级 5、当前任务优先级 3、栈 192 words（768 B）、堆余 16 KB
-echo "case=R06-HW-02-250 batch=HW-02 topic=rtos-kernel pin=PA0/TASK_TP irq=SysTick_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
+echo "case= batch=HW-02 topic=rtos-kernel pin=PA0/TASK_TP irq=SysTick_IRQn tool=STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪"
 ```
 
 
-> 现场 R06-HW-02-250：《STM32F4（探索者 STM32F407ZGT6）》 的 基础 版本首次运行报 HAL_BUSY；检查发现 PA0/TASK_TP 复用与默认配置冲突、SysTick_LOAD 写入顺序错误，按 HAL_InitTick→vTaskStartScheduler 修正并复测。
+> 现场：《STM32F4（探索者 STM32F407ZGT6）》 的基础版本首次运行报 HAL_BUSY；检查发现 PA0/TASK_TP 复用与默认配置冲突、SysTick_LOAD 写入顺序错误，按 HAL_InitTick→vTaskStartScheduler 修正并复测。
 
 ## 知识点 5：机制拆解：DMA 与总线仲裁并发如何作用于《STM32F4（探索者 STM32F407ZGT6）》
 
-对 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发，R06-HW-02-250 把执行链拆成时钟、SysTick_LOAD 配置、HAL_InitTick 任务逻辑与 SysTick_IRQn 通知四段。在 基础 场景，R06-HW-02-250 把 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发 与温度、供电波动联系起来，预留 20% 以上时序余量。
+对 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发，把执行链拆成时钟、SysTick_LOAD 配置、HAL_InitTick 任务逻辑与 SysTick_IRQn 通知四段。在基础场景，把 《STM32F4（探索者 STM32F407ZGT6）》 的 DMA 与总线仲裁并发与温度、供电波动联系起来，预留 20% 以上时序余量。
 
-- 平台事实（R06-HW-02-250）：STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。
-- 对象与接口（R06-HW-02-250）：《STM32F4（探索者 STM32F407ZGT6）》 须同时核对 PA0/TASK_TP、SysTick_LOAD 与 SysTick_CTRL 的读回条件。
-- 公式展开（R06-HW-02-250）：tick 周期=1/250 s=4000 µs；栈余=192−32=160 words（640 B，83.3%）；堆余 16 KB。
+- 平台事实：STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。
+- 对象与接口：《STM32F4（探索者 STM32F407ZGT6）》 须同时核对 PA0/TASK_TP、SysTick_LOAD 与 SysTick_CTRL 的读回条件。
+- 公式展开：tick 周期=1/250 s=4000 µs；栈余=192−32=160 words（640 B，83.3%）；堆余 16 KB。
 
-- R06-HW-02-250 的公式口径按 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-02-250 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-02-250） | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | SysTick_CTRL、SysTick_LOAD、NVIC_IPR、SCB_VTOR |
 | 接口调用 | HAL_InitTick、HAL_SuspendTick、HAL_ResumeTick、vTaskStartScheduler |
 | 引脚/通道 | PA0/TASK_TP、PA1/STACK_TP、PA2/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | HAL_ERROR、HAL_TIMEOUT、HAL_BUSY |
-| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。 |
+| 平台事实 | STM32F407 SysTick 24 位递减计数，168 MHz 下重载 167999 生成 1 ms tick，HAL 时基默认 1 ms。；STM32CubeMX 可为 FreeRTOS 选择 CMSIS_V1/V2，默认 configTICK_RATE_HZ=1000、最大优先级 7。|
 | 关键数值 | 1.8 V、24 MHz、tick 250 Hz（4000 µs）、优先级 3/5、栈 192 words（768 B）、堆 16 KB、tick 周期 4 ms、周期 50 ms、WCET 320 µs、抖动 1.2 µs、ISR 1.8 µs、切换 8.4 µs、互斥 2.5 ms、临界区 2.0 µs、队列 32×4 B、负载 63 %、看门狗 100 ms、休眠 2.5 µA、唤醒 65 µs、续航天数 3667 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 512 KB、RAM 8 KB、主频 24 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 168 h、晶振 ±30 ppm、容差 ±2% |
 
-- R06-HW-02-250 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列 FreeRTOS，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-02-250） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 24 MHz 主频，tick 250 Hz（4000 µs），晶振 ±30 ppm |
 | 任务与优先级 | 6 任务，优先级 3/5，栈 192 words，水位 32 words |
@@ -1643,54 +1626,58 @@ echo "case=R06-HW-02-250 batch=HW-02 topic=rtos-kernel pin=PA0/TASK_TP irq=SysTi
 
 ## 知识点 6：从SysTick_IRQn查《STM32F4（探索者 STM32F407ZGT6）》的DMA 与总线仲裁并发异常
 
-在 R06-HW-02-250 中，《STM32F4（探索者 STM32F407ZGT6）》 的 HAL_BUSY 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。若 《STM32F4（探索者 STM32F407ZGT6）》 出现 HAL_BUSY，R06-HW-02-250 先保存 SysTick_CTRL 状态与 PA0/TASK_TP 波形或日志，再用最小配置隔离外围。
+在中，《STM32F4（探索者 STM32F407ZGT6）》 的 HAL_BUSY 往往不是根因，需回溯时钟门控、复位原因、固件配置与外围连接。若 《STM32F4（探索者 STM32F407ZGT6）》 出现 HAL_BUSY，先保存 SysTick_CTRL 状态与 PA0/TASK_TP 波形或日志，再用最小配置隔离外围。
 
-- R06-HW-02-250 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-02-250） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA0/TASK_TP 复用、时钟未起、SysTick_LOAD 未使能 | 读回 SysTick_LOAD 与 SysTick_CTRL，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | HAL_BUSY | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、PA0/TASK_TP 波形与 vTaskStartScheduler 返回值 | 修正配置、栈大小或超时 |
 | HAL_ERROR | 负载过高/互斥竞争/时序抖动 | 记录 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-02-250 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 HAL_BUSY / HAL_ERROR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 与 HAL_BUSY / HAL_ERROR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-02-250）：1.8 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 HAL_BUSY 与 HAL_ERROR；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 HAL_BUSY 与 HAL_ERROR；修复前后写回复盘表。
 
 ## 知识点 7：DMA 与总线仲裁并发选型：《STM32F4（探索者 STM32F407ZGT6）》的替代与边界
 
-在 R06-HW-02-250 的对照表中，《STM32F4（探索者 STM32F407ZGT6）》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。在 R06-HW-02-250 中比较 《STM32F4（探索者 STM32F407ZGT6）》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
+在的对照表中，《STM32F4（探索者 STM32F407ZGT6）》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。在中比较 《STM32F4（探索者 STM32F407ZGT6）》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。
 
-- R06-HW-02-250 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-02-250） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + vTaskStartScheduler + PA0/TASK_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪 验证 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 FreeRTOS + vTaskStartScheduler + PA0/TASK_TP | STM32CubeIDE + ST-LINK + 示波器/逻辑分析仪验证 tick 250 Hz、优先级 3/5、栈水位 32 words、堆余 16 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SysTick_LOAD、SysTick_IRQn 与 HAL_InitTick 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-02-250 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 回归 vTaskStartScheduler 与 HAL_BUSY。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 250 Hz（4 ms）、优先级 3/5、栈 192×4 B 回归 vTaskStartScheduler 与 HAL_BUSY。
 
-- 兼容提醒（R06-HW-02-250）：核对 PA0/TASK_TP 复用、SysTick_LOAD/SysTick_CTRL 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA0/TASK_TP 复用、SysTick_LOAD/SysTick_CTRL 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R06-HW-02-250）
+## 交叉链接
 
-> 以下链接把 R06-HW-02-250 中的 《STM32F4（探索者 STM32F407ZGT6）》 与 DMA 与总线仲裁并发 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《STM32F4（探索者 STM32F407ZGT6）》 与 DMA 与总线仲裁并发放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [自动化测试上位机：时间片与同优先级轮转（缓存）](/docs/software/r06-sw09-host-gui-sim/020-rtos-08-03-timeslice-roundrobin)（软件编程 · SW-09）
-- [深化：l3 Arduino 级 RTOS 任务专题：多核/双核实验（看门狗）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-102)（课程路线 · CR-01）
+- [l3 Arduino 级 RTOS 任务专题：多核/双核实验（看门狗）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-102)（课程路线 · CR-01）
 - [ESP32-C3 单核 RISC-V FreeRTOS：定时器/PWM 触发同步（双核）](/docs/chips/r06-ch02-esp-freertos/031-rtos-kernel-03-14-timer-pwm-trigger)（芯片专栏 · CH-02）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：nRF52840 QSPI 外部 Flash：存储接口引脚与供电（验收）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-049)
+- [nRF52840 QSPI 外部 Flash：存储接口引脚与供电（验收）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-049)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32F4（探索者 STM32F407ZGT6）：RGB 并口与 MIPI DSI/LVDS/eDP（故障）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-010)
+- [STM32F4（探索者 STM32F407ZGT6）：RGB 并口与 MIPI DSI/LVDS/eDP（故障）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-010)
+
+---
+
+**上一篇**：[blue-pill](./blue-pill.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[f103](./f103.mdx)

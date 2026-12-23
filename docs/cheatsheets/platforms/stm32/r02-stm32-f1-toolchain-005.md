@@ -1,18 +1,16 @@
 ---
-title: "STM32F1 工具链命令速查表：迁移后的工具链切换（Nucleo-F103RB · R02-005）"
-description: "STM32F1 工具链命令速查表：迁移后的工具链切换；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F1 工具链命令速查表：迁移后的工具链切换（Nucleo-F103RB）"
+description: "STM32F1 工具链命令速查表：迁移后的工具链切换；适用 Nucleo-F103RB 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-f1"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-f1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 / Nucleo-F103RB / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F103 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F1 工具链命令速查表：迁移后的工具链切换（Nucleo-F103RB · R02-005）
+# STM32F1 工具链命令速查表：迁移后的工具链切换（Nucleo-F103RB）
 
-> **适用型号/版本**：STM32F1（代表：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32F1（代表：Nucleo-F103RB）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：cmake --build build --target firmware；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler 的校验/回读选项；HardFault_Handler（未对齐访问/非法内存访问/栈溢出） 典型于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：Standby 最低功耗，退出复位；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 cmake --build build --target firmware 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；基于 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F103 系列 Datasheet Pin Definitions 与 Alternate function 表；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（迁移后的工具链切换） | `arm-none-eabi-gcc --version` | STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） | R02-005 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeF1 v1.8.x（按本篇版本） | R02-005 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `cmake --build build --target firmware` | STM32CubeF1 v1.8.x（按本篇版本） | R02-005 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF1 v1.8.x（按本篇版本） | R02-005 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `openocd -f interface/stlink.cfg -f target/stm32f1x.cfg` | STM32CubeF1 v1.8.x（按本表版本） | R02-005 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 版本/环境核对（迁移后的工具链切换） | `arm-none-eabi-gcc --version` | STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeF1 v1.8.x（按本篇版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `cmake --build build --target firmware` | STM32CubeF1 v1.8.x（按本篇版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF1 v1.8.x（按本篇版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `openocd -f interface/stlink.cfg -f target/stm32f1x.cfg` | STM32CubeF1 v1.8.x（按本表版本） | 焦点: arm-none-eabi-gcc --version；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32F1 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# STM32F1 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: Nucleo-F103RB | SDK: STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） | 核验: 2026-12-16
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'R02-005 | 迁移后的工具链切换 | arm-none-eabi-gcc --version'
+echo ' | 迁移后的工具链切换 | arm-none-eabi-gcc --version'
 ```
 
 ## 使用与核验建议
 
-处理 STM32F1（Nucleo-F103RB）的「迁移后的工具链切换」时，把 arm-none-eabi-gcc --version 作为入口、cmake --build build --target firmware 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F1（Nucleo-F103RB）的「迁移后的工具链切换」时，把 arm-none-eabi-gcc --version 作为入口、cmake --build build --target firmware 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-005 | 迁移后的工具链切换 | arm-none-eabi-gcc --version'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Nucleo-F103RB）：围绕「迁移后的工具链切换」在 arm-none-eabi-gcc --version 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `AFIO_EXTICR1–4` 的读回值。
-- 任务 B：以 cmake --build build --target firmware 作交叉排查，对照 `TIM1_CCMR1` 与 `EXTI4` 排查周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 cmake --build build --target firmware 作交叉排查，对照 `TIM1_CCMR1` 与 `EXTI4` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 偏差）」边界场景，按本页定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-F103RB｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Nucleo-F103RB｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32F1 | Nucleo-F103RB
+#  复核命令单 | STM32F1 | Nucleo-F103RB
 # 主题: 迁移后的工具链切换 | 焦点: arm-none-eabi-gcc --version
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-stm32-f1-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f1-toolchain-006.md)
+
+---
+
+**上一篇**：[STM32F1 工具链命令速查表：批量编译与复现构建（Blue Pill F103C8T6](./r02-stm32-f1-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F1 工具链命令速查表：SDK 安装与版本检查（STM32F103C8T6](./r02-stm32-f1-toolchain-006.md)

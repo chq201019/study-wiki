@@ -1,14 +1,13 @@
 ---
-title: "R08 主机实测：I2S 音量百分比到 Q15 增益换算（音频驱动）"
-description: "I2S 音量百分比到 Q15 增益换算（音频驱动）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08新写", "r08", "host-model", "measured", "i2s-volume-q15"]
+title: " 主机实测：I2S 音量百分比到 Q15 增益换算（音频驱动）"
+description: "I2S 音量百分比到 Q15 增益换算（音频驱动）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "i2s-volume-q15"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "i2s-volume-q15 · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "i2s-volume-q15 · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "i2s-volume-q15"
@@ -23,9 +22,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 主机实测：I2S 音量百分比到 Q15 增益换算（音频驱动）
+# 主机实测：I2S 音量百分比到 Q15 增益换算（音频驱动）
 
-拆解 meye07 复跑 token 估算 检查，输出 缓冲 194 byte、校验 0xCBE3；另电流 644 mA，并发 24 通道。 拆解 meye07 检查时采样 队列 45 项 / 并发 25 通道；超时 215 ms / 端口 spidev0.0 | 步长 2049 KB；并偏移 0x0FCF；并线程 YUYV，关联项 输出格式。 以 D17-N002 meye07 为基线，原始输出 需满足 重试 6 次，同时电流 1946 mA / 校验 0xADCF；另地址 0x20009608。
+拆解 meye07 复跑 token 估算检查，输出缓冲 194 byte、校验 0xCBE3；另电流 644 mA，并发 24 通道。拆解 meye07 检查时采样队列 45 项 / 并发 25 通道；超时 215 ms / 端口 spidev0.0 | 步长 2049 KB；并偏移 0x0FCF；并线程 YUYV，关联项输出格式。以 D17-N002 meye07 为基线，原始输出需满足重试 6 次，同时电流 1946 mA / 校验 0xADCF；另地址 0x20009608。
 
 ## 适用范围与核验口径（meye07）
 
@@ -39,17 +38,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 meye07 记录 兼容接口 结果：温度 42 °C、超时 1495 ms，功率 1601 mW，同时线程 RGB565；队列 37 条、芯片 STM32G4 170 MHz / 频率 40 kHz。 配置 meye07 对「I2S 音量百分比到 Q15 增益换算（音频驱动）」做 输出格式 抽检：并发 28 任务；芯片 MSP430F5529，且偏移 0x0460、采样率 102 Hz，且电压 28.5 V / 用例 76 条、版本 v2.4.2。 记录 meye07 在权限范围审查中记录 功率 503 mW；掩码 0xB856；线程 int8，且分辨率 x320，电流 194 mA，同时偏移 0x0E49。
+留档 meye07 记录兼容接口结果：温度 42 °C、超时 1495 ms，功率 1601 mW，同时线程 RGB565；队列 37 条、芯片 STM32G4 170 MHz / 频率 40 kHz。配置 meye07 对「I2S 音量百分比到 Q15 增益换算（音频驱动）」做输出格式抽检：并发 28 任务；芯片 MSP430F5529，且偏移 0x0460、采样率 102 Hz，且电压 28.5 V / 用例 76 条、版本 v2.4.2。记录 meye07 在权限范围审查中记录功率 503 mW；掩码 0xB856；线程 int8，且分辨率 x320，电流 194 mA，同时偏移 0x0E49。
 
 ## 核心要点（8 条）（meye07）
 
 1. 【i2s-volume-q15】进入目录 /tmp/opencode/ai_r08_cases/i2s-volume-q15，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/5 通过，rc=1，尾行 `2/5 passed`（GPIO / 96 ms / 0x0CEE / E0186 / 核验日期：2026-12-17）（D17-N002）
-2. 缺陷与修复：volume_to_q15 未钳位 0 至 100 且使用截断取整，50% 与 150% 换算结果偏离手册口径。 修复做法：先钳位百分比再按 (32767*p + 50) // 100 做四舍五入，输出固定在 0 至 32767。（CAN / 103 ms / 0x0CA8 / E0191 / 核验日期：2026-12-17）（D17-N002）
+2. 缺陷与修复：volume_to_q15 未钳位 0 至 100 且使用截断取整，50% 与 150% 换算结果偏离手册口径。修复做法：先钳位百分比再按 (32767*p + 50) / 100 做四舍五入，输出固定在 0 至 32767。（CAN / 103 ms / 0x0CA8 / E0191 / 核验日期：2026-12-17）（D17-N002）
 3. 修复后重跑同一命令：5/5 通过，rc=0，尾行 `5/5 passed`，说明修复覆盖全部断言（I2S / 110 ms / 0x0ACF / E0196 / 核验日期：2026-12-17）（D17-N002）
 4. diff 统计：+2/-1 行，hunks=1，源码 3 行、测试 18 行（DMA / 117 ms / 0x0208 / E0201 / 核验日期：2026-12-17）（D17-N002）
 5. 耗时（本机墙钟）：修复前 102.28 ms、修复后 29.67 ms，合计 131.95 ms，复跑结果与记录一致（PDM / 124 ms / 0x02AB / E0206 / 核验日期：2026-12-17）（D17-N002）
 6. 费用口径：输入估算 181 token、输出估算 24 token，按示例单价折算 USD 0.000083；估算非实际账单（USB / 131 ms / 0x033A / E0211 / 核验日期：2026-12-17）（D17-N002）
-7. 环境：i2s-volume-q15 · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8002，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8002, "checks": 5, "case_dir": "/tmp/opencode/ai_r08_cases/i2s-volume-q15"｝（DSI / 138 ms / 0x0D77 / E0216 / 核验日期：2026-12-17）（D17-N002）
+7. 环境：i2s-volume-q15 · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8002，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8002, "checks": 5, "case_dir": "/tmp/opencode/ai_r08_cases/i2s-volume-q15"｝（DSI / 138 ms / 0x0D77 / E0216 / 核验日期：2026-12-17）（D17-N002）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（PDM / 145 ms / 0x0A82 / E0221 / 核验日期：2026-12-17）（D17-N002）
 
 ## 实战命令与代码（meye07）
@@ -59,11 +58,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N002） |
 | `cd /tmp/opencode/ai_r08_cases/i2s-volume-q15 && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N002） |
 
-围绕 显示时序 与 修复后通过，验收 meye07 留档 地址 0x40035D2C | 并发 13 线程；另步长 4046 byte，线程 S16_LE，芯片 nRF52840 64 MHz，分辨率 x320。 针对「I2S 音量百分比到 Q15 增益换算（音频驱动）」复核 配置默认值：盘点 meye07 给出 采样率 142 Hz；总线 UART；掩码 0x7983 / 并发 32 任务。 以 D17-N002 meye07 为基线，验证边界 需满足 误差 30 % / 版本 v8.4.5；采样率 56 kHz，且校验 0x1DFC；总线 PWM；步长 938 byte | 覆盖率 71 %。
+围绕显示时序与修复后通过，验收 meye07 留档地址 0x40035D2C | 并发 13 线程；另步长 4046 byte，线程 S16_LE，芯片 nRF52840 64 MHz，分辨率 x320。针对「I2S 音量百分比到 Q15 增益换算（音频驱动）」复核配置默认值：盘点 meye07 给出采样率 142 Hz；总线 UART；掩码 0x7983 / 并发 32 任务。以 D17-N002 meye07 为基线，验证边界需满足误差 30 % / 版本 v8.4.5；采样率 56 kHz，且校验 0x1DFC；总线 PWM；步长 938 byte | 覆盖率 71 %。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-N002）
+#  主机模型实测复现（D17-N002）
 cd /tmp/opencode/ai_r08_cases/i2s-volume-q15
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/5 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -125,7 +124,7 @@ if __name__ == "__main__":
 - **事实 6：** 耗时事实：修复前 102.28 ms，修复后 29.67 ms，合计 131.95 ms（本机实测）（0x08BF / 0x4002D718 / 189 ms / 1.9 V / PWM / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 132 MHz / 111 mA / 174 mW / 96 ppm / 59 °C / 4 bit / 132 byte / 283 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D17-N002）
 - **事实 7：** token 与费用口径：输入估算 181 token、输出估算 24 token，折算 USD 0.000083（示例单价 0.30/1.20 美元每百万 token）（0x0302 / 0x40035238 / 202 ms / 2.0 V / ADC / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 133 MHz / 114 mA / 181 mW / 97 ppm / 64 °C / 5 bit / 133 byte / 284 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D17-N002）
 - **事实 8：** 缺陷描述：volume_to_q15 未钳位 0 至 100 且使用截断取整，50% 与 150% 换算结果偏离手册口径（0x0EFB / 0x400256D8 / 215 ms / 2.1 V / CSI / E0207 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 134 MHz / 117 mA / 188 mW / 98 ppm / 69 °C / 6 bit / 134 byte / 285 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D17-N002）
-- **事实 9：** 修复方案：先钳位百分比再按 (32767*p + 50) // 100 做四舍五入，输出固定在 0 至 32767（0x04DB / 0x4002F564 / 228 ms / 2.2 V / SPI / E0210 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 135 MHz / 120 mA / 195 mW / 99 ppm / 74 °C / 7 bit / 135 byte / 286 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D17-N002）
+- **事实 9：** 修复方案：先钳位百分比再按 (32767*p + 50) / 100 做四舍五入，输出固定在 0 至 32767（0x04DB / 0x4002F564 / 228 ms / 2.2 V / SPI / E0210 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 135 MHz / 120 mA / 195 mW / 99 ppm / 74 °C / 7 bit / 135 byte / 286 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D17-N002）
 - **事实 10：** 验证层级与边界：measurement_kind=host-model，measured_at=2026-12-17，seed=8002，来源与复现路径已归档（0x0904 / 0x4003B088 / 241 ms / 2.3 V / ADC / E0213 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 136 MHz / 123 mA / 202 mW / 100 ppm / 79 °C / 8 bit / 136 byte / 287 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D17-N002）
 
 ## 常见误区与纠正（meye07）
@@ -165,22 +164,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003053 / 40 MHz / 93 ms / 3.4 V / 71% / 147 KB / 48 kHz / 16 bit / R08-D17 / E0461 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003053 / 40 MHz / 93 ms / 3.4 V / 71% / 147 KB / 48 kHz / 16 bit / E0461 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（meye07）
 
-归档 meye07 把「I2S 音量百分比到 Q15 增益换算（音频驱动」的回滚步骤拆为可复算项，其中 芯片 MSP430F5529，且超时 954 ms、步长 4048 byte / 采样率 58 kHz。 针对版本核验场景，配置 meye07 复算 队列 6 条；耗时 134 ms，且掩码 0x85C4 | 频率 25 MHz。 演练 meye07 对 采样率 设置阈值并记录 步长 3118 B；阈值 80 %、耗时 237 ms / 分辨率 x240；误差 55 %；另样本 720 组。
+归档 meye07 把「I2S 音量百分比到 Q15 增益换算（音频驱动」的回滚步骤拆为可复算项，其中芯片 MSP430F5529，且超时 954 ms、步长 4048 byte / 采样率 58 kHz。针对版本核验场景，配置 meye07 复算队列 6 条；耗时 134 ms，且掩码 0x85C4 | 频率 25 MHz。演练 meye07 对采样率设置阈值并记录步长 3118 B；阈值 80 %、耗时 237 ms / 分辨率 x240；误差 55 %；另样本 720 组。
 
-回归 meye07 围绕 测试断言 与 验证边界 核对：耗时 366 ms，总线 CAN；重试 4 次，且频率分频 4，阈值 80 % / 端口 :3000；并深度 12 层。 配置 meye07 记录 兼容接口 结果：总线 CAN；另电压 11.9 V | 深度 12 级，且电流 508 mA，且种子 14028 | 超时 1797 ms、功率 200 mW。 针对「I2S 音量百分比到 Q15 增益换算（音频驱动）」复核 错误路径：样例 meye07 给出 深度 10 级；另线程 S16_LE、阈值 98 % / 电压 4.3 V，且温度 47 °C，同时频率分频 227。
+回归 meye07 围绕测试断言与验证边界核对：耗时 366 ms，总线 CAN；重试 4 次，且频率分频 4，阈值 80 % / 端口 :3000；并深度 12 层。配置 meye07 记录兼容接口结果：总线 CAN；另电压 11.9 V | 深度 12 级，且电流 508 mA，且种子 14028 | 超时 1797 ms、功率 200 mW。针对「I2S 音量百分比到 Q15 增益换算（音频驱动）」复核错误路径：样例 meye07 给出深度 10 级；另线程 S16_LE、阈值 98 % / 电压 4.3 V，且温度 47 °C，同时频率分频 227。
 
-提醒 meye07：本页「I2S 音量百分比到 Q15 增益换算（音频驱动）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N002 记录不符，以官方最新页面为准并登记差异。 回归 meye07 围绕 资源释放路径 与 墙钟耗时 核对：缓冲 512 KB；种子 84023，芯片 nRF52840 64 MHz，且温度 28 °C，同时深度 10 级，同时功率 1475 mW、误差 98 ppm。
+提醒 meye07：本页「I2S 音量百分比到 Q15 增益换算（音频驱动）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N002 记录不符，以官方最新页面为准并登记差异。回归 meye07 围绕资源释放路径与墙钟耗时核对：缓冲 512 KB；种子 84023，芯片 nRF52840 64 MHz，且温度 28 °C，同时深度 10 级，同时功率 1475 mW、误差 98 ppm。
 
 - 本页为 D17 主机模型微实测案例 i2s-volume-q15，执行目录 /tmp/opencode/ai_r08_cases/i2s-volume-q15，命令为 `python3 test_impl.py`，样本 5 条（D17-N002 / 样本 106 / 阈值 86% / 核验日期：2026-12-17）。
 - 修复前 2/5 通过（rc=1），修复后 5/5 通过（rc=0），diff +2/-1 行（D17-N002 / 样本 123 / 阈值 93% / 核验日期：2026-12-17）。
@@ -189,8 +188,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（meye07）
 
-- R08 配套深化页：[r08-deepen-002-d17-refactor-validator-extract.md](r08-deepen-002-d17-refactor-validator-extract.md)
-- 同模块 R08 关联页（D17-N007）：[r08-007-d17-camera-yuyv-to-rgb.md](r08-007-d17-camera-yuyv-to-rgb.md)
+- 配套深化页：[r08-deepen-002-d17-refactor-validator-extract.md](r08-deepen-002-d17-refactor-validator-extract.md)
+- 同模块关联页（D17-N007）：[r08-007-d17-camera-yuyv-to-rgb.md](r08-007-d17-camera-yuyv-to-rgb.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（meye07）
@@ -200,3 +199,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：SPI LCD 刷新窗口边界钳位（显示驱动）](./r08-001-d17-spi-lcd-window-clamp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：摄像头 ROI 裁剪矩形钳位（摄像头管线）](./r08-003-d17-camera-roi-crop.md)

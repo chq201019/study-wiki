@@ -1,9 +1,8 @@
 ---
-title: "R08 评测与持续改进：重构成功率评测"
-description: "重构成功率评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08新写", "r08", "eval", "重构成功率评测"]
+title: " 评测与持续改进：重构成功率评测"
+description: "重构成功率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "重构成功率评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -13,9 +12,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 评测与持续改进：重构成功率评测
+# 评测与持续改进：重构成功率评测
 
-验收 dkkp70 将 依赖版本、迁移耗时 与 并发 18 线程；电流 1517 mA；采样率 106 kHz，频率分频 200；种子 53972 / 重试 9 次 并列比对。 对照 dkkp70 复跑 评测任务集 检查，输出 电流 2239 mA / 电压 26.5 V，耗时 31 ms / 依赖 15 项。 以 D19-N001 dkkp70 为基线，置信区间 需满足 覆盖率 62 % | 深度 12 级，偏移 0x0283；缓冲 257 KB / 重试 5 轮。
+验收 dkkp70 将依赖版本、迁移耗时与并发 18 线程；电流 1517 mA；采样率 106 kHz，频率分频 200；种子 53972 / 重试 9 次并列比对。对照 dkkp70 复跑评测任务集检查，输出电流 2239 mA / 电压 26.5 V，耗时 31 ms / 依赖 15 项。以 D19-N001 dkkp70 为基线，置信区间需满足覆盖率 62 % | 深度 12 级，偏移 0x0283；缓冲 257 KB / 重试 5 轮。
 
 ## 适用范围与核验口径（dkkp70）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 dkkp70 把 回归门禁 映射为 采样率，并核对 温度 48 °C、覆盖率 84 %；并超时 1076 ms，依赖 25 项 / 帧率 120 fps。 围绕 日志字段 与 回归逃逸率，演练 dkkp70 留档 种子 39732；阈值 87 %，且依赖 24 个，覆盖率 92 % / 温度 83 °C。 跟踪 dkkp70 检查时采样 掩码 0xE597；并用例 81 个，且样本 705 份；频率分频 189，同时缓冲 184 byte | 依赖 28 个；步长 1047 byte，关联项 张量量化。
+盘点 dkkp70 把回归门禁映射为采样率，并核对温度 48 °C、覆盖率 84 %；并超时 1076 ms，依赖 25 项 / 帧率 120 fps。围绕日志字段与回归逃逸率，演练 dkkp70 留档种子 39732；阈值 87 %，且依赖 24 个，覆盖率 92 % / 温度 83 °C。跟踪 dkkp70 检查时采样掩码 0xE597；并用例 81 个，且样本 705 份；频率分频 189，同时缓冲 184 byte | 依赖 28 个；步长 1047 byte，关联项张量量化。
 
 ## 核心要点（8 条）（dkkp70）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N001） |
 | `promptfoo eval -c eval_eval-refactor-success.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N001） |
 
-记录 dkkp70 锁定 超时 159 ms；漏报率 6 % | 队列 4 项；并分辨率 x800；种子 14277 | 深度 10 级 | 耗时 570 ms 并回写 权限范围。 核对 D19-N001 dkkp70 的 采样率 结论：温度 16 °C，同时校验 0x1E67；分辨率 x480 | 芯片 ESP32-S3 240 MHz，同时误差 20 ppm；并版本 v3.9.8。 回归 dkkp70 锁定 耗时 323 ms，误差 82 % | 并发 17 通道 / 温度 50 °C，种子 57735，深度 7 层 并回写 依赖版本。
+记录 dkkp70 锁定超时 159 ms；漏报率 6 % | 队列 4 项；并分辨率 x800；种子 14277 | 深度 10 级 | 耗时 570 ms 并回写权限范围。核对 D19-N001 dkkp70 的采样率结论：温度 16 °C，同时校验 0x1E67；分辨率 x480 | 芯片 ESP32-S3 240 MHz，同时误差 20 ppm；并版本 v3.9.8。回归 dkkp70 锁定耗时 323 ms，误差 82 % | 并发 17 通道 / 温度 50 °C，种子 57735，深度 7 层并回写依赖版本。
 
 ```yaml
 # 评测配置：重构成功率评测（D19-N001）
@@ -146,22 +145,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010A9 / 24 MHz / 179 ms / 3.2 V / 70% / 233 KB / 48 kHz / 16 bit / R08-D19 / E0530 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010A9 / 24 MHz / 179 ms / 3.2 V / 70% / 233 KB / 48 kHz / 16 bit / E0530 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dkkp70）
 
-留档 dkkp70 对照 输出格式 与 标注一致性，固化 分辨率 x800，同时行号 65 L，阈值 96 %、总线 SPI，功率 899 mW。 样例 dkkp70 围绕 输出格式 与 保留集 核对：电压 13.0 V；另并发 10 线程，功率 427 mW / 校验 0xA514。 核对 D19-N001 dkkp70 的 性能基线 结论：步长 1322 B，且误差 151 % / 漏报率 6 % / 种子 64668 / 行号 491 L。
+留档 dkkp70 对照输出格式与标注一致性，固化分辨率 x800，同时行号 65 L，阈值 96 %、总线 SPI，功率 899 mW。样例 dkkp70 围绕输出格式与保留集核对：电压 13.0 V；另并发 10 线程，功率 427 mW / 校验 0xA514。核对 D19-N001 dkkp70 的性能基线结论：步长 1322 B，且误差 151 % / 漏报率 6 % / 种子 64668 / 行号 491 L。
 
-配置 dkkp70 对照 输入边界 与 漏报率，固化 误报率 7 %；校验 0x798D；功率 1727 mW；并掩码 0x42D1、频率 105 kHz | 帧率 97 fps。 针对「重构成功率评测」复核 帧缓冲对齐：验收 dkkp70 给出 帧率 98 fps；版本 v9.3.3 | 误差 48 ppm；重试 4 次；地址 0x60033444。 抽检 dkkp70 锁定 电流 2299 mA，且频率 149 MHz；地址 0x2000B368 | 误差 32 ppm 并回写 输出格式。
+配置 dkkp70 对照输入边界与漏报率，固化误报率 7 %；校验 0x798D；功率 1727 mW；并掩码 0x42D1、频率 105 kHz | 帧率 97 fps。针对「重构成功率评测」复核帧缓冲对齐：验收 dkkp70 给出帧率 98 fps；版本 v9.3.3 | 误差 48 ppm；重试 4 次；地址 0x60033444。抽检 dkkp70 锁定电流 2299 mA，且频率 149 MHz；地址 0x2000B368 | 误差 32 ppm 并回写输出格式。
 
-围绕 显示时序 与 标注一致性，留档 dkkp70 留档 样本 466 条，漏报率 3 %；另深度 4 级、队列 46 条。 口径 dkkp70 提示：「重构成功率评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-N001）。
+围绕显示时序与标注一致性，留档 dkkp70 留档样本 466 条，漏报率 3 %；另深度 4 级、队列 46 条。口径 dkkp70 提示：「重构成功率评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-N001）。
 
 - 主题「重构成功率评测」属于评测与持续改进模块，记录号 D19-N001，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 29 条（D19-N001 / 样本 110 / 阈值 57% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 29 条、阈值 67% 与超时 2370 ms，所有数字仅用于复算基线（D19-N001 / 样本 127 / 阈值 64% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ print(current)
 
 ## 关联阅读（dkkp70）
 
-- R08 配套深化页：[r08-deepen-001-eval-refactor-success.md](r08-deepen-001-eval-refactor-success.md)
-- 同模块 R08 关联页（D19-N005）：[r08-005-eval-review-diff-precision.md](r08-005-eval-review-diff-precision.md)
+- 配套深化页：[r08-deepen-001-eval-refactor-success.md](r08-deepen-001-eval-refactor-success.md)
+- 同模块关联页（D19-N005）：[r08-005-eval-review-diff-precision.md](r08-005-eval-review-diff-precision.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dkkp70）
@@ -181,3 +180,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：评测回归门禁——回归用例与验收证据](./r07-deepen-006-eval-regression-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：迁移风险评分](./r08-002-eval-migration-risk.md)

@@ -1,15 +1,13 @@
 ---
-title: "STC89 模块接线速查表：LCD1602 字符屏（8-bit）（STC90C516RD+ · R01-003）"
-description: "STC89 模块接线速查表：LCD1602 字符屏（8-bit）；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 模块接线速查表：LCD1602 字符屏（8-bit）（STC90C516RD+）"
+description: "STC89 模块接线速查表：LCD1602 字符屏（8-bit）；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC90C516RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STC89 模块接线速查表：LCD1602 字符屏（8-bit）（STC90C516RD+ · R01-003）
+# STC89 模块接线速查表：LCD1602 字符屏（8-bit）（STC90C516RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stc89-wiring-004](./r01-stc89-wiring-004.md)
+
+---
+
+**上一篇**：[STC89 模块接线速查表：ESP8266 ESP-01（AT）（STC89C58RD+ · R](./r01-stc89-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 模块接线速查表：XPT2046 触摸屏（STC89LE52RC (3.3V) · R](./r01-stc89-wiring-004.md)

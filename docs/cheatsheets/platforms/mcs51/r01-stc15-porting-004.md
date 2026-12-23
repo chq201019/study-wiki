@@ -1,15 +1,13 @@
 ---
-title: "STC15 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC15W204S · R01-004）"
-description: "STC15 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器；适用 STC15W204S 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC15W204S）"
+description: "STC15 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器；适用 STC15W204S 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W204S / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC15 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC15W204S · R01-004）
+# STC15 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC15W204S）
 
-> **适用型号/版本**：STC15（代表型号：STC15W204S）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15W204S）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 
 ## 易错点与边界条件
 
-- 易错点：**UART/I2C/SPI 外设参数**：源（STC89）STC89 外设示例：GPIO 端口 P0–P3（P0/P1/P2/P3 锁存器（SFR 0x80/0x90/0xA0/0xB0）；PnM0/PnM1（STC15/8 模式寄存器））；定时器 0/1（TMOD / TCON / TH0 / TL0 / TH1 。
+- 易错点：**UART/I2C/SPI 外设参数**：源（STC89）STC89 外设示例：GPIO 端口 P0–P3（P0/P1/P2/P3 锁存器（SFR 0x80/0x90/0xA0/0xB0）；PnM0/PnM1（STC15/8 模式寄存器））；定时器 0/1（TMOD / TCON / TH0 / TL0 / TH1。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STC15 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc15-porting-002](./r01-stc15-porting-002.md)
+
+---
+
+**上一篇**：[STC15 移植/验证速查表：从 STC89 迁到 STC15：UART/I2C/SPI 外设（](./r01-stc15-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 工具链命令速查表：查看代码/RAM 使用（STC15W408AS](./r01-stc15-toolchain-001.md)

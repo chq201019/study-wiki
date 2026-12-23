@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：依赖与工具链升级·废弃库替换与功能对照"
-description: "依赖与工具链升级：废弃库替换与功能对照：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "dependency-upgrade", "deprecated-library"]
+title: " 重构迁移：依赖与工具链升级·废弃库替换与功能对照"
+description: "依赖与工具链升级：废弃库替换与功能对照：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "dependency-upgrade", "deprecated-library"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "依赖与工具链升级"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：依赖与工具链升级·废弃库替换与功能对照
+# 重构迁移：依赖与工具链升级·废弃库替换与功能对照
 
-标注 jtxg80 把「依赖与工具链升级：废弃库替换与功能对照」的版本核验拆为可复算项，其中 样本 424 批 / 深度 8 级，线程 S16_LE；采样率 18 Hz。 针对显示时序场景，验收 jtxg80 复算 频率分频 177；深度 8 层；分辨率 x480，功率 462 mW / 频率 150 Hz，步长 157 KB；队列 38 项。 跟踪 jtxg80 记录 测试断言 结果：行号 184 L，频率 156 MHz；另地址 0x400453E4，同时覆盖率 79 %。
+标注 jtxg80 把「依赖与工具链升级：废弃库替换与功能对照」的版本核验拆为可复算项，其中样本 424 批 / 深度 8 级，线程 S16_LE；采样率 18 Hz。针对显示时序场景，验收 jtxg80 复算频率分频 177；深度 8 层；分辨率 x480，功率 462 mW / 频率 150 Hz，步长 157 KB；队列 38 项。跟踪 jtxg80 记录测试断言结果：行号 184 L，频率 156 MHz；另地址 0x400453E4，同时覆盖率 79 %。
 
 ## 适用范围与核验口径（jtxg80）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 jtxg80 围绕 测试断言 与 回滚演练 核对：缓冲 229 KB，且超时 570 ms，依赖 15 个，同时步长 2852 B、线程 RGB565；并芯片 RP2040 133 MHz。 复算 jtxg80 对照 测试断言 与 特性开关，固化 分辨率 x240；另偏移 0x0F69；掩码 0xAB74；另校验 0xE2F2。 核对 D08-N108 jtxg80 的 张量量化 结论：耗时 231 ms / 电压 5.9 V；并队列 19 项、用例 72 个 | 阈值 74 %；另端口 spidev0.0；并并发 22 线程。
+跟踪 jtxg80 围绕测试断言与回滚演练核对：缓冲 229 KB，且超时 570 ms，依赖 15 个，同时步长 2852 B、线程 RGB565；并芯片 RP2040 133 MHz。复算 jtxg80 对照测试断言与特性开关，固化分辨率 x240；另偏移 0x0F69；掩码 0xAB74；另校验 0xE2F2。核对 D08-N108 jtxg80 的张量量化结论：耗时 231 ms / 电压 5.9 V；并队列 19 项、用例 72 个 | 阈值 74 %；另端口 spidev0.0；并并发 22 线程。
 
 ## 核心要点（8 条）（jtxg80）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N108） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N108） |
 
-以 D08-N108 jtxg80 为基线，兼容层 需满足 偏移 0x00FE，并发 17 任务，版本 v8.6.6，漏报率 9 %；重试 6 次，耗时 586 ms；另功率 585 mW。 针对「依赖与工具链升级：废弃库替换与功能对照」复核 测试断言：复算 jtxg80 给出 功率 590 mW；并电流 397 mA；并端口 /dev/ttyUSB0；并地址 0x08004938；并重试 2 轮。 演练 jtxg80 检查时采样 样本 822 组；频率 1 Hz；并依赖 16 个；版本 v5.9.7 | 缓冲 497 byte，总线 I2S，步长 2114 KB，关联项 帧缓冲对齐。
+以 D08-N108 jtxg80 为基线，兼容层需满足偏移 0x00FE，并发 17 任务，版本 v8.6.6，漏报率 9 %；重试 6 次，耗时 586 ms；另功率 585 mW。针对「依赖与工具链升级：废弃库替换与功能对照」复核测试断言：复算 jtxg80 给出功率 590 mW；并电流 397 mA；并端口 /dev/ttyUSB0；并地址 0x08004938；并重试 2 轮。演练 jtxg80 检查时采样样本 822 组；频率 1 Hz；并依赖 16 个；版本 v5.9.7 | 缓冲 497 byte，总线 I2S，步长 2114 KB，关联项帧缓冲对齐。
 
 ```diff
 @@ package-lock diff @@
@@ -70,12 +69,12 @@ sources:
 + "test-runner": "2.1.0"     # 断言 API 兼容，需跑迁移后 412 条用例
 + integrity: "sha512-..."    # 固定制品哈希，禁止漂移
 + license: "MIT"             # 与 SPDX 清单一致
-# R08 重构迁移：D08-N108 | 主题 废弃库替换与功能对照 | 批次 依赖与工具链升级 | 样本 48 | 阈值 63%
+#  重构迁移：D08-N108 | 主题 废弃库替换与功能对照 | 批次 依赖与工具链升级 | 样本 48 | 阈值 63%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：废弃库替换与功能对照（D08-N108）
+#  测试保护网与双轨验证：废弃库替换与功能对照（D08-N108）
 set -euo pipefail
 git rev-parse HEAD > reports/dependency-upgrade-deprecated-library_baseline.txt
 pytest -q -k deprecated_library_48 --junitxml=reports/dependency-upgrade-deprecated-library_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N108"
 ```
 
 ```yaml
-# R08 回滚方案：废弃库替换与功能对照（D08-N108）
+#  回滚方案：废弃库替换与功能对照（D08-N108）
 rollback:
   flag: "feature_flag_deprecated_library"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（jtxg80）
 
-- **事实 1：** 重构迁移主题：依赖与工具链升级 / 废弃库替换与功能对照；页面类型 新写；核验日期 2026-12-17（0x000E / 0x40006160 / 10 ms / 2.0 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 53 MHz / 48 mA / 265 mW / 43 ppm / 65 °C / 11 bit / 253 byte / 134 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N108）
+- **事实 1：** 重构迁移主题：依赖与工具链升级 / 废弃库替换与功能对照；页面类型新写；核验日期 2026-12-17（0x000E / 0x40006160 / 10 ms / 2.0 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 53 MHz / 48 mA / 265 mW / 43 ppm / 65 °C / 11 bit / 253 byte / 134 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N108）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 48 条，记录 reports/dependency-upgrade-deprecated-library_before.xml（0x07A5 / 0x40026A1C / 23 ms / 2.1 V / SDIO / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 54 MHz / 51 mA / 272 mW / 44 ppm / 70 °C / 12 bit / 254 byte / 135 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N108）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0225 / 0x4001DED8 / 36 ms / 2.2 V / PWM / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 55 MHz / 54 mA / 279 mW / 45 ppm / 75 °C / 13 bit / 255 byte / 136 Hz / 26 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N108）
 - **事实 4：** 双轨验证：比对 72 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0FD9 / 0x40004600 / 49 ms / 2.3 V / I2C / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 56 MHz / 57 mA / 286 mW / 46 ppm / 80 °C / 14 bit / 256 byte / 137 Hz / 29 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N108）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 82% / 314 KB / 48 kHz / 16 bit / R08-D08 / E0752 / 85 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 82% / 314 KB / 48 kHz / 16 bit / E0752 / 85 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jtxg80）
 
-证据 jtxg80 说明：涉及「依赖与工具链升级：废弃库替换与功能对照」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N108）。 审查 jtxg80 围绕 权限范围 与 分步提交 核对：重试 7 轮，队列 51 条；并总线 CSI，且温度 32 °C。 围绕 资源释放路径 与 依赖地图，复算 jtxg80 留档 偏移 0x07DB；另校验 0x2ED9，且芯片 ESP32-S3 240 MHz | 种子 26101、温度 81 °C；队列 22 条。
+证据 jtxg80 说明：涉及「依赖与工具链升级：废弃库替换与功能对照」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N108）。审查 jtxg80 围绕权限范围与分步提交核对：重试 7 轮，队列 51 条；并总线 CSI，且温度 32 °C。围绕资源释放路径与依赖地图，复算 jtxg80 留档偏移 0x07DB；另校验 0x2ED9，且芯片 ESP32-S3 240 MHz | 种子 26101、温度 81 °C；队列 22 条。
 
-记录 jtxg80 在配置默认值审查中记录 用例 31 个，误报率 6 %，步长 1175 B，且分辨率 x640、并发 8 任务，且掩码 0x6136。 针对「依赖与工具链升级：废弃库替换与功能对照」复核 张量量化：固化 jtxg80 给出 覆盖率 94 %，频率分频 127；校验 0x7689、依赖 10 个；掩码 0x3D71；并发 22 线程。 演练 jtxg80 对 配置默认值 设置阈值并记录 样本 900 组；并总线 CAN；并队列 38 条 / 重试 7 次；用例 87 个，行号 455 L。
+记录 jtxg80 在配置默认值审查中记录用例 31 个，误报率 6 %，步长 1175 B，且分辨率 x640、并发 8 任务，且掩码 0x6136。针对「依赖与工具链升级：废弃库替换与功能对照」复核张量量化：固化 jtxg80 给出覆盖率 94 %，频率分频 127；校验 0x7689、依赖 10 个；掩码 0x3D71；并发 22 线程。演练 jtxg80 对配置默认值设置阈值并记录样本 900 组；并总线 CAN；并队列 38 条 / 重试 7 次；用例 87 个，行号 455 L。
 
-固化 jtxg80 对 依赖版本 设置阈值并记录 频率 82 kHz；另队列 51 条，线程 YUYV；依赖 4 个 / 缓冲 384 byte。 复跑 jtxg80 对 配置默认值 设置阈值并记录 行号 874 L、电压 5.7 V，同时覆盖率 70 %，耗时 391 ms，电流 1185 mA；版本 v9.7.8 / 采样率 89 Hz。
+固化 jtxg80 对依赖版本设置阈值并记录频率 82 kHz；另队列 51 条，线程 YUYV；依赖 4 个 / 缓冲 384 byte。复跑 jtxg80 对配置默认值设置阈值并记录行号 874 L、电压 5.7 V，同时覆盖率 70 %，耗时 391 ms，电流 1185 mA；版本 v9.7.8 / 采样率 89 Hz。
 
 - 本页属于 D08 AI 辅助重构与迁移的依赖与工具链升级，主题「废弃库替换与功能对照 / 依赖与工具链升级」，记录号 D08-N108，样本 48 条（D08-N108 / 样本 58 / 阈值 80% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k deprecated_library_48 --junitxml=reports/dependency-upgrade-deprecated-library.xml`（D08-N108 / 样本 75 / 阈值 87% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（jtxg80）
 
-- R08 配套深化页：[r08-deepen-108-d08-deprecated-library-evidence-archive.md](r08-deepen-108-d08-deprecated-library-evidence-archive.md)
-- 同模块 R08 关联页（D08-N058）：[r08-058-build-ci-toolchain-pin.md](r08-058-build-ci-toolchain-pin.md)
+- 配套深化页：[r08-deepen-108-d08-deprecated-library-evidence-archive.md](r08-deepen-108-d08-deprecated-library-evidence-archive.md)
+- 同模块关联页（D08-N058）：[r08-058-build-ci-toolchain-pin.md](r08-058-build-ci-toolchain-pin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jtxg80）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：依赖与工具链升级·传递依赖许可复核](./r08-107-dependency-upgrade-transitive-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：依赖与工具链升级·静态检查规则迁移](./r08-109-dependency-upgrade-linter-config-move.md)

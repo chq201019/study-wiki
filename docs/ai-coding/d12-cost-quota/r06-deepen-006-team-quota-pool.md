@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：团队配额池——R06 失败案例、复现验证与清单"
-description: "团队配额池：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "team", "deepen"]
+title: "深化：成本与配额：团队配额池—— 失败案例、复现验证与清单"
+description: "团队配额池：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "team"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-006-team-quota-pool.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：团队配额池——R06 失败案例、复现验证与清单
+# 成本与配额：团队配额池—— 失败案例、复现验证与清单
 
-口径 goct63：电流 407 mA；偏移 0x94CE；步长 64 B；接口 SPI；功率 454 mW；时钟 174 MHz。 归档 goct63：超时 305 ms；步长 2 B；频率 88 kHz；掩码 0x4FE4；温度 37 °C；主题 团队配额池。 归档 goct63：总线 SPI；温度 77 °C；重试 7 轮；频率 278 kHz；时钟 41 MHz。
+口径 goct63：电流 407 mA；偏移 0x94CE；步长 64 B；接口 SPI；功率 454 mW；时钟 174 MHz。归档 goct63：超时 305 ms；步长 2 B；频率 88 kHz；掩码 0x4FE4；温度 37 °C；主题团队配额池。归档 goct63：总线 SPI；温度 77 °C；重试 7 轮；频率 278 kHz；时钟 41 MHz。
 
 ## 适用范围与核验口径（cfbnkn）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 goct63：总线 I2C；频率 226 kHz；重试 8 轮；电压 2.9 V；温度 85 °C；步长 57 B。 跟踪 goct63：超时 229 ms；电压 1.9 V；电流 744 mA；总线 SPI；样本 101 条；频率 491 kHz。 对照 goct63：时钟 216 MHz；温度 54 °C；样本 115 条；接口 DMA；偏移 0x794A；重试 3 轮。
+示例 goct63：总线 I2C；频率 226 kHz；重试 8 轮；电压 2.9 V；温度 85 °C；步长 57 B。跟踪 goct63：超时 229 ms；电压 1.9 V；电流 744 mA；总线 SPI；样本 101 条；频率 491 kHz。对照 goct63：时钟 216 MHz；温度 54 °C；样本 115 条；接口 DMA；偏移 0x794A；重试 3 轮。
 
 ## 核心要点（8 条）（cfbnkn）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-006） |
 | `python3 -m cost.budget --project team-quota-pool --limit 11` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-006） |
 
-示例 goct63：超时 44 ms；重试 5 轮；步长 4 KB；样本 79 组；接口 CAN。 口径 goct63：频率 744 kHz；电压 3.1 V；步长 40 KB；时钟 90 MHz。 口径 goct63：电流 382 mA；样本 80 条；温度 35 °C；步长 22 KB；超时 544 ms。
+示例 goct63：超时 44 ms；重试 5 轮；步长 4 KB；样本 79 组；接口 CAN。口径 goct63：频率 744 kHz；电压 3.1 V；步长 40 KB；时钟 90 MHz。口径 goct63：电流 382 mA；样本 80 条；温度 35 °C；步长 22 KB；超时 544 ms。
 
 ```python
 # 主题：团队配额池（D12-deepen-006）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040D5 / 48 MHz / 223 ms / 3.1 V / 63% / 277 KB / R06-D12 / E01048 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040D5 / 48 MHz / 223 ms / 3.1 V / 63% / 277 KB / E01048 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cfbnkn）
 
-归档 goct63：接口 CAN，重试 6 轮，频率 239 kHz，电流 20 mA，偏移 0x794A，电压 2.8 V。 配置 goct63：偏移 0xC44F；接口 DMA；掩码 0xA8E0；步长 24 KB。 对照 goct63：校验 0xBF36，电压 3.0 V，接口 DMA，样本 120 份；命令 python3 -m token.budget --input 12000 --output 150。
+归档 goct63：接口 CAN，重试 6 轮，频率 239 kHz，电流 20 mA，偏移 0x794A，电压 2.8 V。配置 goct63：偏移 0xC44F；接口 DMA；掩码 0xA8E0；步长 24 KB。对照 goct63：校验 0xBF36，电压 3.0 V，接口 DMA，样本 120 份；命令 python3 -m token.budget --input 12000 --output 150。
 
-基线 goct63：功率 270 mW、样本 37 份、超时 412 ms、电流 704 mA。 口径 goct63：功率 712 mW；电流 660 mA；接口 I2C；阈值 82 %；掩码 0x3BD5。 跟踪 goct63：偏移 0xC44F、阈值 61 %、掩码 0xA8E0、电流 525 mA、功率 411 mW、总线 UART。
+基线 goct63：功率 270 mW、样本 37 份、超时 412 ms、电流 704 mA。口径 goct63：功率 712 mW；电流 660 mA；接口 I2C；阈值 82 %；掩码 0x3BD5。跟踪 goct63：偏移 0xC44F、阈值 61 %、掩码 0xA8E0、电流 525 mA、功率 411 mW、总线 UART。
 
-配置 goct63：重试 1 轮；偏移 0x94CE；步长 21 B；总线 GPIO。 核对 goct63：偏移 0xC44F，电流 474 mA，总线 SPI，电压 2.9 V，功率 249 mW。 对照 goct63：样本 71 组、校验 0x1732、频率 12 kHz、接口 CAN、超时 337 ms、时钟 188 MHz。 核对 goct63：重试 7 次，超时 212 ms，温度 70 °C，偏移 0x9A62，时钟 44 MHz。 样例 goct63：接口 GPIO，偏移 0x94CE，频率 269 kHz，电压 2.7 V，阈值 65 %。
+配置 goct63：重试 1 轮；偏移 0x94CE；步长 21 B；总线 GPIO。核对 goct63：偏移 0xC44F，电流 474 mA，总线 SPI，电压 2.9 V，功率 249 mW。对照 goct63：样本 71 组、校验 0x1732、频率 12 kHz、接口 CAN、超时 337 ms、时钟 188 MHz。核对 goct63：重试 7 次，超时 212 ms，温度 70 °C，偏移 0x9A62，时钟 44 MHz。样例 goct63：接口 GPIO，偏移 0x94CE，频率 269 kHz，电压 2.7 V，阈值 65 %。
 
 ## 关联阅读（cfbnkn）
 
-- R06 基础页：[r06-006-team-quota-pool.md](r06-006-team-quota-pool.md)
-- 同模块 R06 关联页（D12-new-010）：[r06-010-subscription-vs-api.md](r06-010-subscription-vs-api.md)
+- 基础页：[r06-006-team-quota-pool.md](r06-006-team-quota-pool.md)
+- 同模块关联页（D12-new-010）：[r06-010-subscription-vs-api.md](r06-010-subscription-vs-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cfbnkn）
 
-配置 goct63：超时 312 ms，频率 187 kHz，偏移 0x8EED，总线 DMA，步长 6 B，电压 2.7 V。 归档 goct63：步长 58 KB，样本 33 条，超时 246 ms，温度 50 °C。 复核 goct63：偏移 0xC44F；步长 25 B；超时 497 ms；总线 UART。 复核 goct63：接口 CAN；校验 0x1732；偏移 0x8EED；样本 69 条。 提醒 goct63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「团队配额池」记录不符以官方最新页面为准。 核对 goct63：记录 D12-deepen-006 的主题为「团队配额池」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+配置 goct63：超时 312 ms，频率 187 kHz，偏移 0x8EED，总线 DMA，步长 6 B，电压 2.7 V。归档 goct63：步长 58 KB，样本 33 条，超时 246 ms，温度 50 °C。复核 goct63：偏移 0xC44F；步长 25 B；超时 497 ms；总线 UART。复核 goct63：接口 CAN；校验 0x1732；偏移 0x8EED；样本 69 条。提醒 goct63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「团队配额池」记录不符以官方最新页面为准。核对 goct63：记录 D12-deepen-006 的主题为「团队配额池」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：预算告警与熔断—— 失败案例、复现验证与清单](./r06-deepen-005-budget-alarm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：重试与失败预算—— 失败案例、复现验证与清单](./r06-deepen-007-retry-cost.md)

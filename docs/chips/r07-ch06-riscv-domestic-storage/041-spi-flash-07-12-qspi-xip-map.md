@@ -1,14 +1,11 @@
 ---
 category: chips
-description: HC32F460 内部 Flash 与 QSPI的QSPI 内存映射与 XIP：面向 CH-06 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-CH-06-044）。
-round: R07
+description: HC32F460 内部 Flash 与 QSPI的QSPI 内存映射与 XIP：面向 CH-06 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册（FMC/QSPI/SDIO/EFLASH，核验日期 2026-12-17）
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - chips
 - ch-06
 - 存储文件系统OTA
@@ -28,20 +25,20 @@ verified_at: '2026-12-17'
 
 # HC32F460 内部 Flash 与 QSPI：QSPI 内存映射与 XIP（满盘）
 
-> 先看结论：HC32F460 内部 Flash 与 QSPI 做 QSPI 内存映射与 XIP 时，先量 PA4/SPI0_NSS 与 512 KB、页 512 B、擦 600 ms、1000000 次，再读 SDIO_PWRCTL/FMC_KEY 确认配置已生效（R07-CH-06-044）。
+> 先看结论：HC32F460 内部 Flash 与 QSPI 做 QSPI 内存映射与 XIP 时，先量 PA4/SPI0_NSS 与 512 KB、页 512 B、擦 600 ms、1000000 次，再读 SDIO_PWRCTL/FMC_KEY 确认配置已生效。
 
-R07-CH-06-044 索引：qspi-xip-map；QSPI 内存映射与 XIP；满盘；HC32F460 内部 Flash 与 QSPI；SDIO_PWRCTL；FMC_KEY；fmc_sector_erase；qspi_read；PA4/SPI0_NSS；FMC_IRQn；FMC_WPERR；7d4ef3acf0a1；校验 198b651ebdb41d8bc72faae9；指纹 b4c92192799d37c51e62da37。 0x198b651ebdb41d8bc72faae9 0xb4c92192799d37c51e62da37 0x7d4ef3acf0a1 0x198b651ebdb47d4ef3。
+ 索引：qspi-xip-map；QSPI 内存映射与 XIP；满盘；HC32F460 内部 Flash 与 QSPI；SDIO_PWRCTL；FMC_KEY；fmc_sector_erase；qspi_read；PA4/SPI0_NSS；FMC_IRQn；FMC_WPERR；7d4ef3acf0a1；校验 198b651ebdb41d8bc72faae9；指纹 b4c92192799d37c51e62da37。0x198b651ebdb41d8bc72faae9 0xb4c92192799d37c51e62da37 0x7d4ef3acf0a1 0x198b651ebdb47d4ef3。
 
-## 知识点 1：QSPI 内存映射与 XIP落点：HC32F460 内部 Flash 与 QSPI判定口径（R07-CH-06-044）
+## 知识点 1：QSPI 内存映射与 XIP落点：HC32F460 内部 Flash 与 QSPI判定口径
 
-HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在 R07-CH-06-044 里，把 datasheet 口径与 2026-12-17 版本一起记录，每个结论都要能追溯到手册或读数。在 R07-CH-06-044 中，HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，把 QSPI 内存映射与 XIP 拆为供电、波形、寄存器与日志四层，每个结论都要能追溯到手册或读数。
+HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在里，把 datasheet 口径与 2026-12-17 版本一起记录，每个结论都要能追溯到手册或读数。在中，HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，把 QSPI 内存映射与 XIP 拆为供电、波形、寄存器与日志四层，每个结论都要能追溯到手册或读数。
 
-- 记录号：R07-CH-06-044；对象：HC32F460 内部 Flash 与 QSPI（CH-06 / SPI/QSPI Flash 存储）。
+- 记录号：；对象：HC32F460 内部 Flash 与 QSPI（CH-06 / SPI/QSPI Flash 存储）。
 - 关键约束：Cortex-M4 200 MHz，512 KB Flash 8 KB 扇区，QSPI 接 8 MB NOR，SDIO，EFM 寄存器，驱动适配 8 项。
 - 目标模式：满盘；主参考：国产 ARM Cortex-M（GD32/HC32）。
-- 核心判据：PA4/SPI0_NSS 波形、SDIO_PWRCTL 读回与 页 512 B、擦 600 ms、耐久 1000000 次 同时成立（R07-CH-06-044）。
+- 核心判据：PA4/SPI0_NSS 波形、SDIO_PWRCTL 读回与页 512 B、擦 600 ms、耐久 1000000 次同时成立。
 
-- R07-CH-06-044 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -51,54 +48,54 @@ HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在 R07-CH-06-044 �
 | F4 引脚/通道 | PA4/SPI0_NSS；中断/事件 FMC_IRQn |
 | F5 异常与边界 | FMC_WPERR；FMC_PGERR |
 | F6 公式/判据 | 页写 512 B/1.2 ms；扇区 8 KB 擦除 600 ms；寿命 1000000 次@每天 10 次≈274.0 年；保留 15 年 |
-| F7 工具链/平台 | 国产 ARM Cortex-M（GD32/HC32）；GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD；记录号 R07-CH-06-044 |
+| F7 工具链/平台 | 国产 ARM Cortex-M（GD32/HC32）；GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD；记录号 |
 | F8 资料与版本 | GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP12；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：交付前检查：HC32F460 内部 Flash 与 QSPI的QSPI 内存映射与 XIP（R07-CH-06-044）
+## 知识点 2：交付前检查：HC32F460 内部 Flash 与 QSPI的QSPI 内存映射与 XIP
 
-R07-CH-06-044 针对 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，检查测试温度、供电电压与老化时长，让换人操作也能得到相同结果。验收 HC32F460 内部 Flash 与 QSPI 时，R07-CH-06-044 至少检查 PA4/SPI0_NSS 波形、SDIO_PWRCTL 读回、FMC_IRQn 计数、文件系统状态与日志五类证据。
+ 针对 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，检查测试温度、供电电压与老化时长，让换人操作也能得到相同结果。验收 HC32F460 内部 Flash 与 QSPI 时，至少检查 PA4/SPI0_NSS 波形、SDIO_PWRCTL 读回、FMC_IRQn 计数、文件系统状态与日志五类证据。
 
-- R07-CH-06-044 交付前逐项勾选：
-- [ ] 确认 HC32F460 内部 Flash 与 QSPI 型号/修订版、国产 ARM Cortex-M（GD32/HC32） 工具链版本（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）与记录号 R07-CH-06-044 已归档。
-- [ ] 核对 R07-CH-06-044 的 PA4/SPI0_NSS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 HC32F460 内部 Flash 与 QSPI 型号/修订版、国产 ARM Cortex-M（GD32/HC32） 工具链版本（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）与记录号已归档。
+- [ ] 核对的 PA4/SPI0_NSS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SDIO_PWRCTL 与 FMC_KEY，确认 fmc_sector_erase 调用成功且无 FMC_WPERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-CH-06-044 的 512 KB、页 512 B、擦 600 ms、1000000 次 与 页 512 B、擦 600 ms、耐久 1000000 次。
-- [ ] 完成 满盘 边界测试：3.3 V 拉偏、满盘/断电与异常注入、FMC_PGERR 注入。
-- [ ] 保存 R07-CH-06-044 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 512 KB、页 512 B、擦 600 ms、1000000 次与页 512 B、擦 600 ms、耐久 1000000 次。
+- [ ] 完成满盘边界测试：3.3 V 拉偏、满盘/断电与异常注入、FMC_PGERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-CH-06-044 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-CH-06-044）：GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 HC32F460 内部 Flash 与 QSPI 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 HC32F460 内部 Flash 与 QSPI 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：HC32F460 内部 Flash 与 QSPI原理与QSPI 内存映射与 XIP机制（R07-CH-06-044）
+## 知识点 3：HC32F460 内部 Flash 与 QSPI原理与QSPI 内存映射与 XIP机制
 
-R07-CH-06-044 给出的 HC32F460 内部 Flash 与 QSPI 关键条件是 512 KB、页 512 B、擦 600 ms、1000000 次，公式口径见本页 F6 行与下方基线表。在 国产 ARM Cortex-M（GD32/HC32） 上配置 HC32F460 内部 Flash 与 QSPI，R07-CH-06-044 先经 fmc_sector_erase 初始化，再读回 SDIO_PWRCTL 确认供电、时钟与接口模式已生效。
+ 给出的 HC32F460 内部 Flash 与 QSPI 关键条件是 512 KB、页 512 B、擦 600 ms、1000000 次，公式口径见本页 F6 行与下方基线表。在国产 ARM Cortex-M（GD32/HC32） 上配置 HC32F460 内部 Flash 与 QSPI，先经 fmc_sector_erase 初始化，再读回 SDIO_PWRCTL 确认供电、时钟与接口模式已生效。
 
-- 平台事实（R07-CH-06-044）：HC32F460 512 KB Flash 扇区 8 KB，EFM 寄存器擦写，QSPI 接 8 MB NOR，SDIO 4-bit。
-- 对象与接口（R07-CH-06-044）：HC32F460 内部 Flash 与 QSPI 须同时核对 PA4/SPI0_NSS、SDIO_PWRCTL 与 FMC_KEY 的读回条件。
-- 公式展开（R07-CH-06-044）：页写 512 B/1.2 ms；扇区 8 KB 擦除 600 ms；寿命 1000000 次@每天 10 次≈274.0 年；保留 15 年。
+- 平台事实：HC32F460 512 KB Flash 扇区 8 KB，EFM 寄存器擦写，QSPI 接 8 MB NOR，SDIO 4-bit。
+- 对象与接口：HC32F460 内部 Flash 与 QSPI 须同时核对 PA4/SPI0_NSS、SDIO_PWRCTL 与 FMC_KEY 的读回条件。
+- 公式展开：页写 512 B/1.2 ms；扇区 8 KB 擦除 600 ms；寿命 1000000 次@每天 10 次≈274.0 年；保留 15 年。
 
-- R07-CH-06-044 的公式口径按 512 KB、页 512 B、擦 600 ms、1000000 次 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 512 KB、页 512 B、擦 600 ms、1000000 次记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-CH-06-044 的平台参数速查（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
+- 的平台参数速查（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
 
-| 平台参数速查（R07-CH-06-044） | 国产 ARM Cortex-M（GD32/HC32） · SPI/QSPI Flash 存储 |
+| 平台参数速查 | 国产 ARM Cortex-M（GD32/HC32） · SPI/QSPI Flash 存储 |
 | --- | --- |
 | 寄存器/配置 | FMC_WS、FMC_KEY、QSPI_CTL、SDIO_PWRCTL |
 | 接口调用 | fmc_word_program、fmc_sector_erase、qspi_read、sdio_read |
 | 引脚/通道 | PA4/SPI0_NSS、PC12/SDIO_CLK、PB0/QSPI_CS |
 | 中断/事件 | FMC_IRQn、SDIO_IRQn、QSPI_IRQn |
 | 错误/边界 | FMC_WPERR、FMC_PGERR、SD_ERROR |
-| 平台事实 | GD32F303 256 KB Flash 页 2 KB，FMC_WS 等待周期 2；GD32F407 3 MB Flash，QSPI 接 16 MB NOR，SDIO 48 MHz。；HC32F460 512 KB Flash 扇区 8 KB，EFM 寄存器擦写，QSPI 接 8 MB NOR，SDIO 4-bit。 |
-| 关键数值 | 介质与容量 0.5 MB SPI NOR/NAND，页 512 B，扇区 8 KB；时钟与带宽 SCK 200 MHz，SPI 读 25.0 MB/s，QSPI 100 MB/s；擦写时序 页写 1.2 ms，扇区擦除 600 ms；耐久与保留 擦写 1000000 次，数据保留 15 年 |
+| 平台事实 | GD32F303 256 KB Flash 页 2 KB，FMC_WS 等待周期 2；GD32F407 3 MB Flash，QSPI 接 16 MB NOR，SDIO 48 MHz。；HC32F460 512 KB Flash 扇区 8 KB，EFM 寄存器擦写，QSPI 接 8 MB NOR，SDIO 4-bit。|
+| 关键数值 | 介质与容量 0.5 MB SPI NOR/NAND，页 512 B，扇区 8 KB；时钟与带宽 SCK 200 MHz，SPI 读 25.0 MB/s，QSPI 100 MB/s；擦写时序页写 1.2 ms，扇区擦除 600 ms；耐久与保留擦写 1000000 次，数据保留 15 年 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以 HC32F460 内部 Flash 与 QSPI 数据手册为准 |
 
-- R07-CH-06-044 的核对基线（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
+- 的核对基线（国产 ARM Cortex-M（GD32/HC32），2026-12-17 资料口径）：
 
-| 基线项（R07-CH-06-044） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 介质与容量 | 0.5 MB SPI NOR/NAND，页 512 B，扇区 8 KB |
 | 时钟与带宽 | SCK 200 MHz，SPI 读 25.0 MB/s，QSPI 100 MB/s |
@@ -106,13 +103,13 @@ R07-CH-06-044 给出的 HC32F460 内部 Flash 与 QSPI 关键条件是 512 KB、
 | 耐久与保留 | 擦写 1000000 次，数据保留 15 年 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 50 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±0.5% |
 
-## 知识点 4：逻辑分析仪/示波器下的HC32F460 内部 Flash 与 QSPI（R07-CH-06-044）
+## 知识点 4：逻辑分析仪/示波器下的HC32F460 内部 Flash 与 QSPI
 
-HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在 R07-CH-06-044 里，在 3.3 V 与 25±2°C 条件下测 512 KB、页 512 B、擦 600 ms、1000000 次，结果对着 FMC_KEY 与 FMC_IRQn 计数解释。在 R07-CH-06-044 中，HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，对 HC32F460 内部 Flash 与 QSPI 做空载与带载 A/B 对照，确保第二个人能按记录复现。
+HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在里，在 3.3 V 与 25±2°C 条件下测 512 KB、页 512 B、擦 600 ms、1000000 次，结果对着 FMC_KEY 与 FMC_IRQn 计数解释。在中，HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，对 HC32F460 内部 Flash 与 QSPI 做空载与带载 A/B 对照，确保第二个人能按记录复现。
 
-- R07-CH-06-044 的测量/复核表（SPI/QSPI Flash 存储，环境 25±2°C）：
+- 的测量/复核表（SPI/QSPI Flash 存储，环境 25±2°C）：
 
-| 测量项（R07-CH-06-044） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | JEDEC ID 与状态 | 0.5 MB，200 MHz | 读 0x9F 返回 3 字节 ID，SR1 BUSY 清零 | ID 与手册一致 | 逻辑分析仪解码 0x9F/0x05 |
 | 页写/擦除时间 | 页 512 B / 擦 8 KB | 页写 1.2 ms，擦除 600 ms | ±20% 手册典型值 | GPIO 翻转 + 示波器 |
@@ -120,31 +117,31 @@ HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在 R07-CH-06-044 �
 | 耐久与保留 | 1000000 次，15 年 | 10k 次抽样擦写误码 0 | 坏块 ＜1% | 循环擦写 + 85°C 加速 |
 | 边界/异常 | FMC_WPERR | 写保护/跨页/超时可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R07-CH-06-044 的数值口径为 datasheet，在 512 KB、页 512 B、擦 600 ms、1000000 次 条件下用 GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 复核；超差时按故障树核对 PA4/SPI0_NSS 与 FMC_KEY。
+- 的数值口径为 datasheet，在 512 KB、页 512 B、擦 600 ms、1000000 次条件下用 GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 复核；超差时按故障树核对 PA4/SPI0_NSS 与 FMC_KEY。
 
-## 知识点 5：可复现步骤：HC32F460 内部 Flash 与 QSPI的QSPI 内存映射与 XIP（R07-CH-06-044）
+## 知识点 5：可复现步骤：HC32F460 内部 Flash 与 QSPI的QSPI 内存映射与 XIP
 
-就 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 而言，R07-CH-06-044，检查 PA4/SPI0_NSS 复用与 3.3 V 供电后接入介质，确保重试与回退逻辑可复现。HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在 R07-CH-06-044 里，调用 qspi_read 并立即读回状态，将结果写入验收记录与归档。
+就 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 而言，检查 PA4/SPI0_NSS 复用与 3.3 V 供电后接入介质，确保重试与回退逻辑可复现。HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在里，调用 qspi_read 并立即读回状态，将结果写入验收记录与归档。
 
-- 可复现步骤（R07-CH-06-044）：
-1. 确认 国产 ARM Cortex-M（GD32/HC32） 工具链（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）版本与目标型号，记录 R07-CH-06-044 的 CH-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认国产 ARM Cortex-M（GD32/HC32） 工具链（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD）版本与目标型号，记录的 CH-06 基线与 2026-12-17 资料版本。
 2. 核对 PA4/SPI0_NSS 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 SDIO_PWRCTL、FMC_KEY，调用 fmc_sector_erase 并立即读回。
-4. 以 512 KB、页 512 B、擦 600 ms、1000000 次 条件触发读写/挂载/升级测试，保存 PA4/SPI0_NSS 波形或日志与 qspi_read 输出，按 R07-CH-06-044 记录 页 512 B、擦 600 ms、耐久 1000000 次。
-5. 注入 FMC_WPERR 对应异常，确认 FMC_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-CH-06-044）。
+4. 以 512 KB、页 512 B、擦 600 ms、1000000 次条件触发读写/挂载/升级测试，保存 PA4/SPI0_NSS 波形或日志与 qspi_read 输出，按记录页 512 B、擦 600 ms、耐久 1000000 次。
+5. 注入 FMC_WPERR 对应异常，确认 FMC_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-CH-06-044，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-CH-06-044 | HC32F460 内部 Flash 与 QSPI | QSPI 内存映射与 XIP | 512 KB、页 512 B、擦 600 ms、1000000 次 */
+/*  | HC32F460 内部 Flash 与 QSPI | QSPI 内存映射与 XIP | 512 KB、页 512 B、擦 600 ms、1000000 次 */
 /* 平台：国产 ARM Cortex-M（GD32/HC32）；工具链：GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     512
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    8192
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     512
+#define PAGE_B     512
+#define BLOCK_B    8192
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -164,8 +161,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* FMC_WPERR / FMC_PGERR */
     }
@@ -173,66 +170,70 @@ int r07_storage_selftest(void) {
     /* 条件：512 KB、页 512 B、擦 600 ms、1000000 次；页 512 B、块 8192 B、容量 512 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=arm_cn topic=spi-flash cid=R07-CH-06-044 pin=PA4/SPI0_NSS reg=SDIO_PWRCTL irq=FMC_IRQn */
+/* platform=arm_cn topic=spi-flash cid= pin=PA4/SPI0_NSS reg=SDIO_PWRCTL irq=FMC_IRQn */
 /* Flash：0.5 MB、页 512 B、扇区 8 KB、耐久 1000000 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-CH-06-044，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-CH-06-044 台架/跟踪检查：HC32F460 内部 Flash 与 QSPI / QSPI 内存映射与 XIP
+#  台架/跟踪检查：HC32F460 内部 Flash 与 QSPI / QSPI 内存映射与 XIP
 # 期望：512 KB、页 512 B、擦 600 ms、1000000 次；SDIO_PWRCTL 读回与写入一致，PA4/SPI0_NSS 波形/电平正常
 # 若失败：先查 FMC_KEY 状态位、FMC_WPERR 与 FMC_PGERR，再记录 512 KB 内部 Flash，页 512 B、扇区 8 KB，编程 1.2 ms，擦除 600 ms，耐久 1000000 次，保留 15 年
-echo "case=R07-CH-06-044 batch=CH-06 topic=spi-flash pin=PA4/SPI0_NSS irq=FMC_IRQn tool=GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD"
+echo "case= batch=CH-06 topic=spi-flash pin=PA4/SPI0_NSS irq=FMC_IRQn tool=GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD"
 ```
 
 
-> 排障 R07-CH-06-044：HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 出现 FMC_WPERR，复现条件 512 KB、页 512 B、擦 600 ms、1000000 次；保存 FMC_KEY 状态与 PA4/SPI0_NSS 波形后排除外围，确认 fmc_sector_erase 返回值被忽略，补错误检查后通过。
+> 排障：HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 出现 FMC_WPERR，复现条件 512 KB、页 512 B、擦 600 ms、1000000 次；保存 FMC_KEY 状态与 PA4/SPI0_NSS 波形后排除外围，确认 fmc_sector_erase 返回值被忽略，补错误检查后通过。
 
-## 知识点 6：HC32F460 内部 Flash 与 QSPI：故障定位与保护动作（R07-CH-06-044）
+## 知识点 6：HC32F460 内部 Flash 与 QSPI：故障定位与保护动作
 
-HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在 R07-CH-06-044 里，注入 FMC_PGERR 检查保护与恢复动作，恢复后按同一组用例回归。按 R07-CH-06-044 的记录，HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，确认时钟、写保护与空间余量，确认 FMC_IRQn 计数与事件数一致。
+HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 在里，注入 FMC_PGERR 检查保护与恢复动作，恢复后按同一组用例回归。按的记录，HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP，确认时钟、写保护与空间余量，确认 FMC_IRQn 计数与事件数一致。
 
-- R07-CH-06-044 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-CH-06-044） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | PA4/SPI0_NSS 复用、供电未起、SDIO_PWRCTL 未使能 | 读回 SDIO_PWRCTL 与 FMC_KEY，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | FMC_WPERR | 页边界/写保护/超时配置或介质错误 | 查 FMC_IRQn 事件计数、PA4/SPI0_NSS 波形与 fmc_sector_erase 返回值 | 修正配置、擦除对齐或超时 |
-| FMC_PGERR | 空间不足/校验失败/负载过高 | 记录 512 KB、页 512 B、擦 600 ms、1000000 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 页 512 B、擦 600 ms、耐久 1000000 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| FMC_PGERR | 空间不足/校验失败/负载过高 | 记录 512 KB、页 512 B、擦 600 ms、1000000 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录页 512 B、擦 600 ms、耐久 1000000 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-CH-06-044 的边界测试覆盖 512 KB、页 512 B、擦 600 ms、1000000 次 与 FMC_WPERR / FMC_PGERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 512 KB、页 512 B、擦 600 ms、1000000 次与 FMC_WPERR / FMC_PGERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-CH-06-044）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FMC_WPERR 与 FMC_PGERR；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FMC_WPERR 与 FMC_PGERR；修复前后写回复盘表。
 
-## 知识点 7：HC32F460 内部 Flash 与 QSPI跨平台对照与选型（R07-CH-06-044）
+## 知识点 7：HC32F460 内部 Flash 与 QSPI跨平台对照与选型
 
-就 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 而言，R07-CH-06-044，评估 满盘 场景下的供电与掉电裕量，避免只凭典型值做选型结论。版本对照提醒（R07-CH-06-044）：HC32F460 内部 Flash 与 QSPI 涉及的 SDK/文件系统/协议文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。
+就 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 而言，评估满盘场景下的供电与掉电裕量，避免只凭典型值做选型结论。版本对照提醒：HC32F460 内部 Flash 与 QSPI 涉及的 SDK/文件系统/协议文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。
 
-- R07-CH-06-044 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-CH-06-044） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 国产 ARM Cortex-M（GD32/HC32） + fmc_sector_erase + PA4/SPI0_NSS | GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 验证 页 512 B、擦 600 ms、耐久 1000000 次 |
+| 本页方案 | 国产 ARM Cortex-M（GD32/HC32） + fmc_sector_erase + PA4/SPI0_NSS | GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD 验证页 512 B、擦 600 ms、耐久 1000000 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | SDIO_PWRCTL、FMC_IRQn 与 qspi_read 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-CH-06-044 所引 GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 512 KB、页 512 B、擦 600 ms、1000000 次 回归 fmc_sector_erase 与 FMC_WPERR。
+- 所引 GigaDevice GD32F303/F407/H759 用户手册与固件库、HDSC HC32F460 用户手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用 512 KB、页 512 B、擦 600 ms、1000000 次回归 fmc_sector_erase 与 FMC_WPERR。
 
-- 兼容提醒（R07-CH-06-044）：核对 PA4/SPI0_NSS 复用、SDIO_PWRCTL/FMC_KEY 位域与 FMC_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA4/SPI0_NSS 复用、SDIO_PWRCTL/FMC_KEY 位域与 FMC_IRQn 语义，升级后按同一组用例重跑。
 
-- 复核补充 1（R07-CH-06-044）：对 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 再做一次交叉验证，同时记录 PA4/SPI0_NSS 波形、SDIO_PWRCTL 读回与 FMC_IRQn 计数。
+- 复核补充 1：对 HC32F460 内部 Flash 与 QSPI 的 QSPI 内存映射与 XIP 再做一次交叉验证，同时记录 PA4/SPI0_NSS 波形、SDIO_PWRCTL 读回与 FMC_IRQn 计数。
 
-- 复核补充 2（R07-CH-06-044）：把 HC32F460 内部 Flash 与 QSPI 放到 满盘 场景按 512 KB、页 512 B、擦 600 ms、1000000 次 拉偏，观察 FMC_WPERR 是否出现并记录恢复时间。
+- 复核补充 2：把 HC32F460 内部 Flash 与 QSPI 放到满盘场景按 512 KB、页 512 B、擦 600 ms、1000000 次拉偏，观察 FMC_WPERR 是否出现并记录恢复时间。
 
-- 复核补充 3（R07-CH-06-044）：核对 HC32F460 内部 Flash 与 QSPI 涉及的芯片与文件系统/协议手册版本及勘误，确认 SDIO_PWRCTL 位域在手中修订版一致。
+- 复核补充 3：核对 HC32F460 内部 Flash 与 QSPI 涉及的芯片与文件系统/协议手册版本及勘误，确认 SDIO_PWRCTL 位域在手中修订版一致。
 
-## 交叉链接（R07-CH-06-044）
+## 交叉链接
 
-> 以下链接把 R07-CH-06-044 中的 HC32F460 内部 Flash 与 QSPI 与 QSPI 内存映射与 XIP 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 HC32F460 内部 Flash 与 QSPI 与 QSPI 内存映射与 XIP 放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：nRF52840 外部 QSPI 读写首例：坏块与 ECC 首例（量产）](/docs/quickstart/r07-qs-05-deepen/r07-deepen-qs-05-001)（快速上手 · QS-05）
+- [nRF52840 外部 QSPI 读写首例：坏块与 ECC 首例（量产）](/docs/quickstart/r07-qs-05-deepen/r07-deepen-qs-05-001)（快速上手 · QS-05）
 - [RP2350 USB Boot 与 A/B 分区：擦除块/页大小与地址映射（低功耗）](/docs/hardware/r07-hw06-ota-boot-hardware/069-ota-06-04-erase-page-map)（硬件开发 · HW-06）
 - [断电一致性测试矩阵：磨损均衡与坏块管理（回滚）](/docs/software/r07-sw06-storage-reliability/002-filesystem-09-11-wear-level-badblock)（软件编程 · SW-06）
+
+---
+
+**上一篇**：[GD32H759 OSPI 与双 Bank：分区表与双 Bank 启动（满盘）](./040-spi-flash-06-06-partition-dualbank-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[国产 MCU 与 STM32/ESP 替代对照：时钟/供电与 Flash 写功耗（冷启动）](./042-spi-flash-10-17-clock-power-flash-write.md)

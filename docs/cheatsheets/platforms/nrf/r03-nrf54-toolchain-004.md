@@ -1,18 +1,16 @@
 ---
-title: "nRF54 工具链命令速查表：UART 线序/电平测量命令（nRF54L10 · R03-004）"
-description: "nRF54 工具链命令速查表：UART 线序/电平测量命令；适用 nRF54L10 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF54 工具链命令速查表：UART 线序/电平测量命令（nRF54L10）"
+description: "nRF54 工具链命令速查表：UART 线序/电平测量命令；适用 nRF54L10 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf54"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf54"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L10 / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 工具链命令速查表：UART 线序/电平测量命令（nRF54L10 · R03-004）
+# nRF54 工具链命令速查表：UART 线序/电平测量命令（nRF54L10）
 
-> **适用型号/版本**：nRF54（代表：nRF54L10）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：nRF54（代表：nRF54L10）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 4. **UART 线序/电平测量命令｜目标/总线设置**：设置前比对 west build -b nrf54l15dk/nrf54l15/cpuapp -p 相应的 UART 外设启用、引脚与时钟设置；UARTE_RXD.PTR、UARTE_ERRORSRC 在菜单/设备树/初始化代码中校验。
 5. **UART 线序/电平测量命令｜构建与烧录命令**：nrfutil device list；nrfjprog --ids。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **UART 线序/电平测量命令｜调试与寄存器查看**：west build -t menuconfig；用调试器 halt 后读 UARTE_RXD.PTR 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **UART 线序/电平测量命令｜抓包与波形复验**：EasyDMA 缓冲需按 PS 对齐，I2C 外部 4.7k 上拉，低功耗前关闭外设时钟；用示波器/逻辑分析仪/SDK 监视器比对 UARTE TX/RX（按 DK） 与 UARTE TX/RX 按 nrf54l15dk 原理图 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **UART 线序/电平测量命令｜抓包与波形复验**：EasyDMA 缓冲需按 PS 对齐，I2C 外部 4.7k 上拉，低功耗前关闭外设时钟；用示波器/逻辑分析仪/SDK 监视器比对 UARTE TX/RX（按 DK） 与 UARTE TX/RX 按 nrf54l15dk 原理图的波形、ACK/NACK、CS 与波特率/位定时。
 8. **UART 线序/电平测量命令｜日志与错误定位**：NRF_ERROR_TIMEOUT（硬件流控 CTS 未就绪）；NRF_ERROR_INVALID_PARAM（TX/RX 引脚或波特率非法）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **UART 线序/电平测量命令｜四类总线命令交叉排查**：同页还需复核 I2C：west build -b nrf54l15dk/nrf54l15/cpuapp -p；SPI：west flash --runner nrfjprog；CAN：nrfutil device list；切换总线时查明引脚复用、时钟与电源域无冲突。
 10. **UART 线序/电平测量命令｜批量复现与回归**：把 nrfutil device list 与设定版本写入脚本/CI，保存 west build -b nrf54l15dk/nrf54l15/cpuapp -p 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 线序/电平测量命令） | `west build -b nrf54l15dk/nrf54l15/cpuapp -p` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R03-004 焦点: UARTE TX/RX（按 DK）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 线序/电平测量命令） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R03-004 焦点: UARTE TX/RX 按 nrf54l15dk 原理图；版本 2026-12-16 核验 |
-| 烧录/下载（UART 线序/电平测量命令） | `nrfutil device list` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R03-004 焦点: UARTE TX/RX（按 DK）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 线序/电平测量命令） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R03-004 焦点: UARTE TX/RX 按 nrf54l15dk 原理图；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 线序/电平测量命令） | `west build -t menuconfig` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R03-004 焦点: UARTE TX/RX（按 DK）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 线序/电平测量命令） | `west build -b nrf54l15dk/nrf54l15/cpuapp -p` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: UARTE TX/RX（按 DK）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 线序/电平测量命令） | `west flash --runner nrfjprog` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: UARTE TX/RX 按 nrf54l15dk 原理图；版本 2026-12-16 核验 |
+| 烧录/下载（UART 线序/电平测量命令） | `nrfutil device list` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: UARTE TX/RX（按 DK）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 线序/电平测量命令） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: UARTE TX/RX 按 nrf54l15dk 原理图；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 线序/电平测量命令） | `west build -t menuconfig` | nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: UARTE TX/RX（按 DK）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · nRF54 · UART 工具链 | 核验日期 2026-12-16
+#  · nRF54 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
@@ -73,12 +71,12 @@ nrfutil device list
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R03-004 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-处理 nRF54（nRF54L10）的「UART 线序/电平测量命令」时，把 west build -b nrf54l15dk/nrf54l15/cpuapp -p 作为入口、nrfutil device list 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF54（nRF54L10）的「UART 线序/电平测量命令」时，把 west build -b nrf54l15dk/nrf54l15/cpuapp -p 作为入口、nrfutil device list 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-004 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「UART 线序/电平测量命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（nRF54L10）：围绕「UART 线序/电平测量命令」在 west build -b nrf54l15dk/nrf54l15/cpuapp -p 上搭建最小测试，记录 `west flash --runner nrfjprog` 的输出，并比对 `UARTE_BAUDRATE` 的读回值。
-- 任务 B：以 nrfutil device list 作交叉查验，对照 `UARTE_TXD.PTR` 与 `UARTE TX/RX 按 nrf54l15dk 原理图` 查验波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 nrfutil device list 作交叉查验，对照 `UARTE_TXD.PTR` 与 `UARTE TX/RX 按 nrf54l15dk 原理图` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_INVALID_PARAM（TX/RX 引脚或波特率非法）」边界场景，按本页定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF54L10｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 nRF54L10｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | nRF54 | nRF54L10
+#  复核命令单 | nRF54 | nRF54L10
 # 主题: UART 线序/电平测量命令 | 总线: UART | 焦点: west build -b nrf54l15dk/nrf54l15/cpuapp -p
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
 west --version
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | UARTE TX/RX 按 nrf54l15dk 原理图；UARTE TX/RX 按 nrf54l15dk 原理图 | west build -b nrf54l15dk/nrf54l15/cpuapp -p / nrfutil device list 复用与电平核对 | R03-004-P922 |
-| 寄存器与标志 | UARTE_PSEL.TXD / UARTE_PSEL.CTS | 示例地址 0x64；按 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 读回 | R03-004-R913 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T532 |
-| 错误注入与恢复 | NRF_ERROR_TIMEOUT（硬件流控 CTS 未就绪） | 轮询超时 35 ms；清标志后重试并记录波形 | R03-004-E628 |
-| 复核命令与证据 | `nrfjprog --ids` | nRF54L10；保留日志/抓包/寄存器读回 | R03-004-C137 |
+| 本页引脚组合 | UARTE TX/RX 按 nrf54l15dk 原理图；UARTE TX/RX 按 nrf54l15dk 原理图 | west build -b nrf54l15dk/nrf54l15/cpuapp -p / nrfutil device list 复用与电平核对 | |
+| 寄存器与标志 | UARTE_PSEL.TXD / UARTE_PSEL.CTS | 示例地址 0x64；按 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_TIMEOUT（硬件流控 CTS 未就绪） | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | nRF54L10；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：UARTE TX/RX 按 nrf54l15dk 原理图 → UARTE_PSEL.TXD → NRF_ERROR_TIMEOUT（硬件流控 CTS 未就绪） → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-nrf54-uart-6032；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x18 0x9B 0x5E 0x1B 41` | UART 回显/帧解析比对 | R03-004-V302 |
-| V2 | `3F 0D 0A 0x3D 0x44 0xF2 0xAF 41` | UART 回显/帧解析比对 | R03-004-V462 |
-| V3 | `3F 0D 0A 0x97 0x0E 0xD3 0x84 41` | UART 回显/帧解析比对 | R03-004-V500 |
-| V4 | `3F 0D 0A 0x64 0x36 0x53 0xC8 41` | UART 回显/帧解析比对 | R03-004-V236 |
-| V5 | `3F 0D 0A 0xFE 0x0B 0xDF 0x51 41` | UART 回显/帧解析比对 | R03-004-V049 |
-| V6 | `3F 0D 0A 0xC0 0x01 0x46 0xD3 41` | UART 回显/帧解析比对 | R03-004-V979 |
-| V7 | `3F 0D 0A 0xE0 0xE4 0x6E 0xE1 41` | UART 回显/帧解析比对 | R03-004-V887 |
-| V8 | `3F 0D 0A 0x7B 0xE7 0x82 0x54 41` | UART 回显/帧解析比对 | R03-004-V757 |
+| V1 | `3F 0D 0A 0x18 0x9B 0x5E 0x1B 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x3D 0x44 0xF2 0xAF 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x97 0x0E 0xD3 0x84 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x64 0x36 0x53 0xC8 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xFE 0x0B 0xDF 0x51 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xC0 0x01 0x46 0xD3 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xE0 0xE4 0x6E 0xE1 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x7B 0xE7 0x82 0x54 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x64; SPEED=300000; BITRATE=125k; SAMPLE=79; TIMEOUT_MS=35
-echo 'R03-004 uart nrf54 416666'
+echo ' uart nrf54 416666'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-004 uart nrf54 416666'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-nrf54-toolchain-005.md)
-- [上一轮同类速查表 R02](./r02-nrf54-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r03-nrf54-toolchain-005.md)
+- [上一轮同类速查表](./r02-nrf54-toolchain-004.md)
+
+---
+
+**上一篇**：[nRF54 工具链命令速查表：UART 固件烧录与自动下载命令（nRF54H20 DK · R0](./r03-nrf54-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 工具链命令速查表：UART 协议解析与校验脚本命令（Seeed XIAO nRF54](./r03-nrf54-toolchain-005.md)

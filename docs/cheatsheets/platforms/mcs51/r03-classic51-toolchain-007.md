@@ -1,18 +1,16 @@
 ---
-title: "经典 8051 工具链命令速查表：UART 串口工具与波特率测试命令（AT89C51 · R03-007）"
-description: "经典 8051 工具链命令速查表：UART 串口工具与波特率测试命令；适用 AT89C51 与 SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "经典 8051 工具链命令速查表：UART 串口工具与波特率测试命令（AT89C51）"
+description: "经典 8051 工具链命令速查表：UART 串口工具与波特率测试命令；适用 AT89C51 与 SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
   - "series/classic51"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
 series: "classic51"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "经典 8051 / AT89C51 / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -23,9 +21,9 @@ sources:
   - "Keil C51 User's Guide（寄存器/中断/存储器模型）"
 ---
 
-# 经典 8051 工具链命令速查表：UART 串口工具与波特率测试命令（AT89C51 · R03-007）
+# 经典 8051 工具链命令速查表：UART 串口工具与波特率测试命令（AT89C51）
 
-> **适用型号/版本**：经典 8051（代表：AT89C51）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：经典 8051（代表：AT89C51）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 串口工具与波特率测试命令） | `sdcc --version` | SDCC 4.4.0 | R03-007 焦点: P3.0/RXD（串口接收/下载）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 串口工具与波特率测试命令） | `sdobjcopy -O ihex firmware.ihx` | SDCC 4.4.0 | R03-007 焦点: P3.1/TXD（串口发送/下载）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 串口工具与波特率测试命令） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | SDCC 4.4.0 | R03-007 焦点: P3.0/RXD（串口接收/下载）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 串口工具与波特率测试命令） | `packihx firmware.ihx > firmware.hex` | SDCC 4.4.0 | R03-007 焦点: P3.1/TXD（串口发送/下载）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 串口工具与波特率测试命令） | `makebin -p firmware.ihx firmware.bin` | SDCC 4.4.0 | R03-007 焦点: P3.0/RXD（串口接收/下载）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 串口工具与波特率测试命令） | `sdcc --version` | SDCC 4.4.0 | 焦点: P3.0/RXD（串口接收/下载）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 串口工具与波特率测试命令） | `sdobjcopy -O ihex firmware.ihx` | SDCC 4.4.0 | 焦点: P3.1/TXD（串口发送/下载）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 串口工具与波特率测试命令） | `sdcc -mmcs51 --model-large -o firmware.ihx main.c` | SDCC 4.4.0 | 焦点: P3.0/RXD（串口接收/下载）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 串口工具与波特率测试命令） | `packihx firmware.ihx > firmware.hex` | SDCC 4.4.0 | 焦点: P3.1/TXD（串口发送/下载）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 串口工具与波特率测试命令） | `makebin -p firmware.ihx firmware.bin` | SDCC 4.4.0 | 焦点: P3.0/RXD（串口接收/下载）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-007 · 经典 8051 · UART 工具链 | 核验日期 2026-12-16
+#  · 经典 8051 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）
 sdcc --version
 sdobjcopy -O ihex firmware.ihx
@@ -73,12 +71,12 @@ sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
 uv4 -b project.uvproj -o build.log（Keil C51）
-echo 'verify R03-007 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 AT89C51 的「UART 串口工具与波特率测试命令」排查清单查验 sdcc --version 与 sdcc -mmcs51 --model-large -o firmware.ihx main.c，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 AT89C51 的「UART 串口工具与波特率测试命令」排查清单查验 sdcc --version 与 sdcc -mmcs51 --model-large -o firmware.ihx main.c，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-007 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「UART 串口工具与波特率测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（AT89C51）：围绕「UART 串口工具与波特率测试命令」在 sdcc --version 上搭建最小复验，记录 `sdobjcopy -O ihex firmware.ihx` 的输出，并查验 `TI` 的读回值。
-- 任务 B：以 sdcc -mmcs51 --model-large -o firmware.ihx main.c 作交叉排查，对照 `RI` 与 `P3.1/TXD（串口发送/下载）` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 sdcc -mmcs51 --model-large -o firmware.ihx main.c 作交叉排查，对照 `RI` 与 `P3.1/TXD（串口发送/下载）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TI/RI 未清零导致串口中断重复进入或发送卡死」边界场景，按本篇定位步骤排查并用 `packihx firmware.ihx > firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 AT89C51｜SDK SDCC 4.4.0｜文档 Atmel/Microchip AT89S51/AT89C51 Datasheet｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 AT89C51｜SDK SDCC 4.4.0｜文档 Atmel/Microchip AT89S51/AT89C51 Datasheet｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | 经典 8051 | AT89C51
+#  复核命令单 | 经典 8051 | AT89C51
 # 主题: UART 串口工具与波特率测试命令 | 总线: UART | 焦点: sdcc --version
 uv4 -b project.uvproj -o build.log（Keil C51）
 AT89S51 ISP 下载器（SPI）或通用编程器烧录
 s51 -t 8051 firmware.ihx（uCsim 仿真）
 sdcc --version
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P3.1/TXD（串口发送/下载）；P3.1/TXD（串口发送/下载） | sdcc --version / sdcc -mmcs51 --model-large -o firmware.ihx main.c 复用与电平核对 | R03-007-P396 |
-| 寄存器与标志 | TMOD / TL1 | 示例地址 0x18；按 Atmel/Microchip AT89S51/AT89C51 Datasheet 读回 | R03-007-R476 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T837 |
-| 错误注入与恢复 | SM2 多机通信位误置导致从机不响应 | 轮询超时 31 ms；清标志后重试并记录波形 | R03-007-E773 |
-| 复核命令与证据 | `packihx firmware.ihx > firmware.hex` | AT89C51；保留日志/抓包/寄存器读回 | R03-007-C337 |
+| 本页引脚组合 | P3.1/TXD（串口发送/下载）；P3.1/TXD（串口发送/下载） | sdcc --version / sdcc -mmcs51 --model-large -o firmware.ihx main.c 复用与电平核对 | |
+| 寄存器与标志 | TMOD / TL1 | 示例地址 0x18；按 Atmel/Microchip AT89S51/AT89C51 Datasheet 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SM2 多机通信位误置导致从机不响应 | 轮询超时 31 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `packihx firmware.ihx > firmware.hex` | AT89C51；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：P3.1/TXD（串口发送/下载） → TMOD → SM2 多机通信位误置导致从机不响应 → `packihx firmware.ihx > firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-classic51-uart-9149；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x44 0x04 0x68 0x9E 41` | UART 回显/帧解析比对 | R03-007-V371 |
-| V2 | `3F 0D 0A 0x6B 0xD7 0x31 0x8B 41` | UART 回显/帧解析比对 | R03-007-V244 |
-| V3 | `3F 0D 0A 0xA7 0xE4 0x9F 0x1A 41` | UART 回显/帧解析比对 | R03-007-V626 |
-| V4 | `3F 0D 0A 0x1D 0x27 0xD2 0xA2 41` | UART 回显/帧解析比对 | R03-007-V054 |
-| V5 | `3F 0D 0A 0x14 0x3B 0xC5 0x5A 41` | UART 回显/帧解析比对 | R03-007-V764 |
-| V6 | `3F 0D 0A 0xA9 0xB8 0x18 0x9D 41` | UART 回显/帧解析比对 | R03-007-V506 |
-| V7 | `3F 0D 0A 0xDC 0x60 0xB8 0x70 41` | UART 回显/帧解析比对 | R03-007-V473 |
-| V8 | `3F 0D 0A 0x18 0x7E 0x45 0xA3 41` | UART 回显/帧解析比对 | R03-007-V291 |
+| V1 | `3F 0D 0A 0x44 0x04 0x68 0x9E 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x6B 0xD7 0x31 0x8B 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xA7 0xE4 0x9F 0x1A 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x1D 0x27 0xD2 0xA2 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x14 0x3B 0xC5 0x5A 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xA9 0xB8 0x18 0x9D 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xDC 0x60 0xB8 0x70 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x18 0x7E 0x45 0xA3 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x18; SPEED=100000; BITRATE=250k; SAMPLE=85; TIMEOUT_MS=31
-echo 'R03-007 uart classic51 129001'
+echo ' uart classic51 129001'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-007 uart classic51 129001'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-classic51-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-classic51-toolchain-007.md)
+- [相关速查表：（同系列同表型）](./r03-classic51-toolchain-001.md)
+- [上一轮同类速查表](./r02-classic51-toolchain-007.md)
+
+---
+
+**上一篇**：[经典 8051 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（AT89S51](./r03-classic51-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[经典 8051 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（AT89S51](./r03-classic51-wiring-001.md)

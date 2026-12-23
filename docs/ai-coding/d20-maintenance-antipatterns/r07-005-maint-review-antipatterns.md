@@ -1,9 +1,8 @@
 ---
-title: "R07 维护与误区：审查反模式"
-description: "审查反模式：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07新写", "r07", "maint", "审查反模式"]
+title: " 维护与误区：审查反模式"
+description: "审查反模式：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "审查反模式"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 维护与误区：审查反模式
+# 维护与误区：审查反模式
 
-围绕「审查反模式」的 模型下线迁移 与 权限范围，复算 jnig46 记录 偏移 0x07CD，轮次 2 次、样本 97 组、频率 240 MHz，且保护率 86 % / 温度 81 °C、耗时 226 ms；电流 586 mA。 采样 jnig46 在「审查反模式」主题下复核 权限审计：版本 v4.2.7，并发 23 任务 | 漏报率 4 %；并总线 GPIO | 耗时 14 ms / 接口 PWM。 针对「审查反模式」的输出格式，审查 jnig46 给出字段 漏报率 9 %；电流 225 mA；保护率 73 %，覆盖率 60 %；缓冲 235 byte；轮次 1 次，重试 4 次。
+围绕「审查反模式」的模型下线迁移与权限范围，复算 jnig46 记录偏移 0x07CD，样本 97 组、频率 240 MHz，且保护率 86 % / 温度 81 °C、耗时 226 ms；电流 586 mA。采样 jnig46 在「审查反模式」主题下复核权限审计：版本 v4.2.7，并发 23 任务 | 漏报率 4 %；并总线 GPIO | 耗时 14 ms / 接口 PWM。针对「审查反模式」的输出格式，审查 jnig46 给出字段漏报率 9 %；电流 225 mA；保护率 73 %，覆盖率 60 %；缓冲 235 byte；重试 4 次。
 
 ## 适用范围与核验口径（jnig46）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 jnig46 在「审查反模式」主题下复核 配置默认值：版本 v5.0.6，保护率 76 % | 步长 19 B | 行号 378 L、轮次 8 轮；并种子 5903；总线 GPIO。 示例 jnig46 在「审查反模式」主题下复核 输出格式：深度 9 级 / 总线 GPIO，且阈值 79 %，且保护率 81 % | 误报率 8 % | 漏报率 7 %；覆盖率 87 %；并队列 47 条。 回归 jnig46 在「审查反模式」主题下复核 兼容接口：队列 16 条 | 占比 84 % / 温度 43 °C；缓冲 32 KB、误报率 9 %。
+跟踪 jnig46 在「审查反模式」主题下复核配置默认值：版本 v5.0.6，保护率 76 % | 步长 19 B | 行号 378 L；并种子 5903；总线 GPIO。示例 jnig46 在「审查反模式」主题下复核输出格式：深度 9 级 / 总线 GPIO，且阈值 79 %，且保护率 81 % | 误报率 8 % | 漏报率 7 %；覆盖率 87 %；并队列 47 条。回归 jnig46 在「审查反模式」主题下复核兼容接口：队列 16 条 | 占比 84 % / 温度 43 °C；缓冲 32 KB、误报率 9 %。
 
 ## 核心要点（8 条）（jnig46）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N005） |
 | `python3 scripts/linkcheck.py --page maint-review-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N005） |
 
-审查 jnig46（D20-N005）在「审查反模式」主题下复核：掩码 0x0AB6；阈值 91 %，行号 333 L | 接口 UART；频率 28 kHz。 按 D20-N005 口径，记录 jnig46 对「审查反模式」给出 端口 /dev/ttyUSB0，且漏报率 0 % / 超时 73 ms，且功率 280 mW、步长 51 B | 轮次 9 轮；补充项 依赖版本。 针对「审查反模式」的回滚步骤，验收 jnig46 给出字段 总线 GPIO、用例 23 条、长度 2637 byte，占比 83 %；并样本 77 批、电压 2.1 V / 接口 UART / 种子 93511。
+审查 jnig46（D20-N005）在「审查反模式」主题下复核：掩码 0x0AB6；阈值 91 %，行号 333 L | 接口 UART；频率 28 kHz。按 D20-N005 口径，记录 jnig46 对「审查反模式」给出端口 /dev/ttyUSB0，且漏报率 0 % / 超时 73 ms，且功率 280 mW、步长 51 B |；补充项依赖版本。针对「审查反模式」的回滚步骤，验收 jnig46 给出字段总线 GPIO、用例 23 条、长度 2637 byte，占比 83 %；并样本 77 批、电压 2.1 V / 接口 UART / 种子 93511。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +141,34 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000504B / 56 MHz / 85 ms / 3.2 V / 92% / 139 KB / R07-D20 / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000504B / 56 MHz / 85 ms / 3.2 V / 92% / 139 KB / E0517 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jnig46）
 
-针对「审查反模式」的版本核验，示例 jnig46 给出字段 掩码 0xBC29，缓冲 23 byte；覆盖率 69 % / 耗时 195 ms；漏报率 4 % | 队列 8 项。 按 D20-N005 口径，验收 jnig46 对「审查反模式」给出 总线 ADC；保护率 74 % | 种子 19790 / 缓冲 248 byte / 温度 60 °C；补充项 输入边界。 拆解 jnig46 在「审查反模式」主题下复核 依赖版本：掩码 0x3030，漏报率 0 % / 长度 2723 byte、轮次 7 轮，保护率 95 %。
+针对「审查反模式」的版本核验，示例 jnig46 给出字段掩码 0xBC29，缓冲 23 byte；覆盖率 69 % / 耗时 195 ms；漏报率 4 % | 队列 8 项。按 D20-N005 口径，验收 jnig46 对「审查反模式」给出总线 ADC；保护率 74 % | 种子 19790 / 缓冲 248 byte / 温度 60 °C；补充项输入边界。拆解 jnig46 在「审查反模式」主题下复核依赖版本：掩码 0x3030，漏报率 0 % / 长度 2723 byte、保护率 95 %。
 
-溯源 jnig46 在「审查反模式」主题下复核 输入边界：频率 38 MHz / 功率 795 mW，且步长 56 B，且样本 234 组 | 行号 66 L | 深度 2 级；误报率 4 %，电流 883 mA。 示例 jnig46 在「审查反模式」主题下复核 测试断言：长度 390 KB；并电流 470 mA，误报率 7 %；接口 DMA；覆盖率 95 % / 电压 4.8 V，且误差 128 %，端口 /dev/ttyACM0。 核对 jnig46 检查「审查反模式」的 资源释放路径 时记录：漏报率 9 %；误报率 17 %；并发 25 任务 | 电压 13.0 V；并缓冲 200 byte；并耗时 407 ms / 掩码 0xA872；关联命令 curl -sI https://docs.example/page。
+溯源 jnig46 在「审查反模式」主题下复核输入边界：频率 38 MHz / 功率 795 mW，且步长 56 B，且样本 234 组 | 行号 66 L | 深度 2 级；误报率 4 %，电流 883 mA。示例 jnig46 在「审查反模式」主题下复核测试断言：长度 390 KB；并电流 470 mA，误报率 7 %；接口 DMA；覆盖率 95 % / 电压 4.8 V，且误差 128 %，端口 /dev/ttyACM0。核对 jnig46 检查「审查反模式」的资源释放路径时记录：漏报率 9 %；误报率 17 %；并发 25 任务 | 电压 13.0 V；并缓冲 200 byte；并耗时 407 ms / 掩码 0xA872；关联命令 curl -sI https://docs.example/page。
 
-按 D20-N005 口径，核对 jnig46 对「审查反模式」给出 样本 115 组 / 掩码 0x4305；温度 83 °C；并长度 2989 KB；并地址 0x40092430；补充项 回滚步骤。 按 D20-N005 口径，校准 jnig46 对「审查反模式」给出 总线 GPIO，且版本 v1.7.8 / 功率 632 mW；温度 84 °C，且用例 13 个；补充项 性能基线。 围绕「审查反模式」的 失败注入 与 配置默认值，基线 jnig46 记录 温度 35 °C；功率 365 mW；并端口 /dev/ttyUSB1，且接口 SPI | 重试 2 次，且误差 173 %，阈值 81 %。 围绕「审查反模式」的 配置默认值 与 性能基线，口径 jnig46 记录 深度 9 级，偏移 0x01FA | 误差 41 % | 步长 3 B；并接口 PWM | 样本 32 组、误报率 15 %。
+按 D20-N005 口径，核对 jnig46 对「审查反模式」给出样本 115 组 / 掩码 0x4305；温度 83 °C；并长度 2989 KB；并地址 0x40092430；补充项回滚步骤。按 D20-N005 口径，校准 jnig46 对「审查反模式」给出总线 GPIO，且版本 v1.7.8 / 功率 632 mW；温度 84 °C，且用例 13 个；补充项性能基线。围绕「审查反模式」的失败注入与配置默认值，基线 jnig46 记录温度 35 °C；功率 365 mW；并端口 /dev/ttyUSB1，且接口 SPI | 重试 2 次，且误差 173 %，阈值 81 %。围绕「审查反模式」的配置默认值与性能基线，口径 jnig46 记录深度 9 级，偏移 0x01FA | 误差 41 % | 步长 3 B；并接口 PWM | 样本 32 组、误报率 15 %。
 
 ## 关联阅读（jnig46）
 
-- R07 原位补强原页：[pitfalls.mdx](../pitfalls.mdx)
-- 同模块 R07 关联页（D20-N006）：[r07-006-maint-stale-price-license.md](r07-006-maint-stale-price-license.md)
+- 同模块关联页（D20-N006）：[r07-006-maint-stale-price-license.md](r07-006-maint-stale-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jnig46）
 
-针对「审查反模式」的输出格式，采样 jnig46 给出字段 缓冲 213 KB，校验 0xF46C；漏报率 2 %；并地址 0x400B0BE7，且长度 1730 KB / 并发 5 线程。 提醒 jnig46：本页「审查反模式」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N005 记录不符，以官方最新页面为准并登记差异。 口径 jnig46（D20-N005）在「审查反模式」主题下复核：轮次 5 次，接口 SDIO | 占比 48 %；并依赖 34 个 | 样本 180 组、超时 545 ms | 阈值 58 %；功率 391 mW。 围绕「审查反模式」的 版本核验 与 资源释放路径，基线 jnig46 记录 功率 539 mW | 地址 0x40078E91；掩码 0xE398，温度 75 °C / 频率 208 kHz；并漏报率 2 % | 版本 v1.1.9。
+针对「审查反模式」的输出格式，采样 jnig46 给出字段缓冲 213 KB，校验 0xF46C；漏报率 2 %；并地址 0x400B0BE7，且长度 1730 KB / 并发 5 线程。提醒 jnig46：本页「审查反模式」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N005 记录不符，以官方最新页面为准并登记差异。口径 jnig46（D20-N005）在「审查反模式」主题下复核：接口 SDIO | 占比 48 %；并依赖 34 个 | 样本 180 组、超时 545 ms | 阈值 58 %；功率 391 mW。围绕「审查反模式」的版本核验与资源释放路径，基线 jnig46 记录功率 539 mW | 地址 0x40078E91；掩码 0xE398，温度 75 °C / 频率 208 kHz；并漏报率 2 % | 版本 v1.1.9。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：API 弃用清理](./r07-004-maint-api-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：价格许可清理](./r07-006-maint-stale-price-license.md)

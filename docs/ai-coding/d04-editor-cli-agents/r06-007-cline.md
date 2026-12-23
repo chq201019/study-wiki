@@ -1,9 +1,8 @@
 ---
-title: "Cline：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Cline 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "cline"]
+title: "Cline：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Cline 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cline"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Cline：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Cline：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-核对 gvje38：掩码 0xE9AA，功率 823 mW，总线 PWM，时钟 56 MHz，样本 102 条。 复核 gvje38：步长 53 B；样本 28 条；阈值 83 %；掩码 0x968B；重试 2 轮；主题 Cline 的非交互配置、权限沙箱与测试门禁。 归档 gvje38：偏移 0xAC4D，时钟 19 MHz，掩码 0x3A75，温度 66 °C，总线 GPIO，功率 756 mW。
+核对 gvje38：掩码 0xE9AA，功率 823 mW，总线 PWM，时钟 56 MHz，样本 102 条。复核 gvje38：步长 53 B；样本 28 条；阈值 83 %；掩码 0x968B；重试 2 轮；主题 Cline 的非交互配置、权限沙箱与测试门禁。归档 gvje38：偏移 0xAC4D，时钟 19 MHz，掩码 0x3A75，温度 66 °C，总线 GPIO，功率 756 mW。
 
 ## 适用范围与核验口径（xzmcrb）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cline.bot/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 gvje38：接口 DMA，时钟 114 MHz，样本 61 份，电流 199 mA。 跟踪 gvje38：步长 17 B；校验 0x1D88；电压 2.6 V；偏移 0xEA2D；超时 89 ms；重试 3 次。 基线 gvje38：接口 ADC、频率 41 kHz、温度 43 °C、掩码 0x968B。
+归档 gvje38：接口 DMA，时钟 114 MHz，样本 61 份，电流 199 mA。跟踪 gvje38：步长 17 B；校验 0x1D88；电压 2.6 V；偏移 0xEA2D；超时 89 ms；重试 3 次。基线 gvje38：接口 ADC、频率 41 kHz、温度 43 °C、掩码 0x968B。
 
 ## 核心要点（8 条）（xzmcrb）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-007） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-007） |
 
-核对 gvje38：阈值 77 %、偏移 0x2DD6、校验 0x3B24、温度 94 °C。 样例 gvje38：掩码 0xE9AA，超时 133 ms，总线 ADC，频率 780 kHz，样本 38 份。 归档 gvje38：校验 0x40F4、电压 3.2 V、阈值 58 %、偏移 0xEA2D、温度 19 °C、时钟 195 MHz。
+核对 gvje38：阈值 77 %、偏移 0x2DD6、校验 0x3B24、温度 94 °C。样例 gvje38：掩码 0xE9AA，超时 133 ms，总线 ADC，频率 780 kHz，样本 38 份。归档 gvje38：校验 0x40F4、电压 3.2 V、阈值 58 %、偏移 0xEA2D、温度 19 °C、时钟 195 MHz。
 
 ```markdown
 # Cline 规则文件（D04-new-007）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001024 / 24 MHz / 46 ms / 3.2 V / 64% / 100 KB / R06-D04 / E01014 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001024 / 24 MHz / 46 ms / 3.2 V / 64% / 100 KB / E01014 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xzmcrb）
 
-复核 gvje38：接口 UART，校验 0x1D88，重试 3 轮，功率 111 mW。 记录 gvje38：总线 GPIO，步长 24 KB，超时 94 ms，时钟 142 MHz，样本 91 组，阈值 87 %。 示例 gvje38：阈值 92 %；电流 342 mA；掩码 0x3A75；校验 0xC57E；时钟 200 MHz；命令 cline --version。
+复核 gvje38：接口 UART，校验 0x1D88，重试 3 轮，功率 111 mW。记录 gvje38：总线 GPIO，步长 24 KB，超时 94 ms，时钟 142 MHz，样本 91 组，阈值 87 %。示例 gvje38：阈值 92 %；电流 342 mA；掩码 0x3A75；校验 0xC57E；时钟 200 MHz；命令 cline --version。
 
-归档 gvje38：电流 450 mA；时钟 30 MHz；步长 22 B；超时 408 ms；功率 776 mW；接口 ADC。 核对 gvje38：校验 0x40F4；温度 70 °C；偏移 0x0503；掩码 0x968B。 归档 gvje38：样本 97 条，步长 35 B，阈值 94 %，时钟 100 MHz，温度 64 °C，频率 485 kHz。
+归档 gvje38：电流 450 mA；时钟 30 MHz；步长 22 B；超时 408 ms；功率 776 mW；接口 ADC。核对 gvje38：校验 0x40F4；温度 70 °C；偏移 0x0503；掩码 0x968B。归档 gvje38：样本 97 条，步长 35 B，阈值 94 %，时钟 100 MHz，温度 64 °C，频率 485 kHz。
 
-跟踪 gvje38：步长 37 KB；电流 862 mA；频率 669 kHz；重试 5 次。 复核 gvje38：频率 144 kHz；掩码 0xDB80；阈值 63 %；电流 349 mA。 样例 gvje38：时钟 235 MHz，接口 PWM，步长 43 B，功率 61 mW，校验 0xB9C6，总线 ADC。 基线 gvje38：时钟 231 MHz，总线 UART，接口 CAN，温度 72 °C，阈值 66 %。 示例 gvje38：阈值 62 %，校验 0x1D88，样本 49 组，接口 SPI，电流 713 mA。
+跟踪 gvje38：步长 37 KB；电流 862 mA；频率 669 kHz；重试 5 次。复核 gvje38：频率 144 kHz；掩码 0xDB80；阈值 63 %；电流 349 mA。样例 gvje38：时钟 235 MHz，接口 PWM，步长 43 B，功率 61 mW，校验 0xB9C6，总线 ADC。基线 gvje38：时钟 231 MHz，总线 UART，接口 CAN，温度 72 °C，阈值 66 %。示例 gvje38：阈值 62 %，校验 0x1D88，样本 49 组，接口 SPI，电流 713 mA。
 
 ## 关联阅读（xzmcrb）
 
-- R06 配套深化页：[r06-deepen-007-cline.md](r06-deepen-007-cline.md)
-- 同模块 R06 关联页（D04-new-019）：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
+- 配套深化页：[r06-deepen-007-cline.md](r06-deepen-007-cline.md)
+- 同模块关联页（D04-new-019）：[r06-019-emacs-ai.md](r06-019-emacs-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ahh91：样本 93 条，阈值 67%，超时 371 ms，校验 0x0A74，GPIO 总线 221 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahh91：样本 19 条，阈值 73%，超时 58 ms，校验 0x0C58，SPI 总线 79 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahh91：样本 15 条，阈值 92%，超时 229 ms，校验 0x0F8F，ADC 总线 12 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ahh91：样本 53 条，阈值 63%，超时 455 ms，校验 0x0CC5，PWM 总线 12 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 ahh91：样本 93 条，阈值 67%，超时 371 ms，校验 0x0A74，GPIO 总线 221 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahh91：样本 19 条，阈值 73%，超时 58 ms，校验 0x0C58，SPI 总线 79 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahh91：样本 15 条，阈值 92%，超时 229 ms，校验 0x0F8F，ADC 总线 12 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ahh91：样本 53 条，阈值 63%，超时 455 ms，校验 0x0CC5，PWM 总线 12 MHz，主题 Cline 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（xzmcrb）
 
-复核 gvje38：重试 8 次；超时 87 ms；校验 0x3B24；电流 192 mA；阈值 80 %；步长 6 KB。 记录 gvje38：时钟 134 MHz，重试 3 轮，样本 111 份，电压 3.3 V，总线 I2C，接口 GPIO。 归档 gvje38：重试 1 次；步长 9 KB；功率 823 mW；时钟 36 MHz。 对照 gvje38：阈值 63 %，重试 5 轮，时钟 145 MHz，总线 GPIO，频率 360 kHz，掩码 0x8DE1。 提醒 gvje38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cline 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 gvje38：记录 D04-new-007 的主题为「Cline 的非交互配置、权限沙箱与测试门禁」，命令 cline --version 的退出码与原始输出需一并归档。
+复核 gvje38：重试 8 次；超时 87 ms；校验 0x3B24；电流 192 mA；阈值 80 %；步长 6 KB。记录 gvje38：时钟 134 MHz，重试 3 轮，样本 111 份，电压 3.3 V，总线 I2C，接口 GPIO。归档 gvje38：重试 1 次；步长 9 KB；功率 823 mW；时钟 36 MHz。对照 gvje38：阈值 63 %，重试 5 轮，时钟 145 MHz，总线 GPIO，频率 360 kHz，掩码 0x8DE1。提醒 gvje38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cline 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 gvje38：记录 D04-new-007 的主题为「Cline 的非交互配置、权限沙箱与测试门禁」，命令 cline --version 的退出码与原始输出需一并归档。
 
 - Cline 文档：[https://docs.cline.bot/](https://docs.cline.bot/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - cline/cline 仓库：[https://github.com/cline/cline](https://github.com/cline/cline)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Windsurf：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-006-windsurf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Roo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-008-roo-code.md)

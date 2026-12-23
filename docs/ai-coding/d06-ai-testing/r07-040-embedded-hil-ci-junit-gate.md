@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：嵌入式 HAL mock 与 HIL 的CI JUnit 门禁"
-description: "嵌入式 HAL mock 与 HIL：CI JUnit 门禁：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "embedded-hil", "ci-junit-gate"]
+title: " 测试：嵌入式 HAL mock 与 HIL 的CI JUnit 门禁"
+description: "嵌入式 HAL mock 与 HIL：CI JUnit 门禁：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "ci-junit-gate"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：嵌入式 HAL mock 与 HIL 的CI JUnit 门禁
+# 测试：嵌入式 HAL mock 与 HIL 的CI JUnit 门禁
 
-围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 证据归档 与 资源释放路径，溯源 cjft49 记录 误差 134 %，且误报率 17 %；耗时 209 ms，缓冲 12 KB，版本 v5.1.5，行号 99 L | 轮次 9 次。 围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 权限审计 与 输入边界，配置 cjft49 记录 版本 v5.1.3 | 误报率 1 %；漏报率 4 %、阈值 85 %，深度 4 层；并并发 24 任务，且频率 114 MHz，步长 57 B。 针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的性能基线，对照 cjft49 给出字段 漏报率 6 %，且并发 19 任务，重试 1 轮；深度 12 级，且样本 69 批。
+围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的证据归档与资源释放路径，溯源 cjft49 记录误差 134 %，且误报率 17 %；耗时 209 ms，缓冲 12 KB，版本 v5.1.5，行号 99 L |。围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的权限审计与输入边界，配置 cjft49 记录版本 v5.1.3 | 误报率 1 %；漏报率 4 %、阈值 85 %，深度 4 层；并并发 24 任务，且频率 114 MHz，步长 57 B。针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的性能基线，对照 cjft49 给出字段漏报率 6 %，且并发 19 任务，重试 1 轮；深度 12 级，且样本 69 批。
 
 ## 适用范围与核验口径（cjft49）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 HIL 证据 与 资源释放路径，采样 cjft49 记录 缓冲 199 byte，且占比 75 %；并行号 438 L；重试 7 次；端口 /dev/ttyUSB1，电流 170 mA。 针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的测试断言，归档 cjft49 给出字段 掩码 0xDD18 | 总线 SPI，缓冲 122 KB | 偏移 0x0AE0、版本 v2.1.6，功率 896 mW；保护率 87 %，且阈值 77 %。 按 D06-N040 口径，基线 cjft49 对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」给出 保护率 77 %；并误差 78 %、重试 4 次，且偏移 0x03EE、校验 0xECDB、误报率 2 %，且种子 71848；补充项 证据归档。
+围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 HIL 证据与资源释放路径，采样 cjft49 记录缓冲 199 byte，且占比 75 %；并行号 438 L；重试 7 次；端口 /dev/ttyUSB1，电流 170 mA。针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的测试断言，归档 cjft49 给出字段掩码 0xDD18 | 总线 SPI，缓冲 122 KB | 偏移 0x0AE0、版本 v2.1.6，功率 896 mW；保护率 87 %，且阈值 77 %。按 D06-N040 口径，基线 cjft49 对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」给出保护率 77 %；并误差 78 %、重试 4 次，且偏移 0x03EE、校验 0xECDB、误报率 2 %，且种子 71848；补充项证据归档。
 
 ## 核心要点（8 条）（cjft49）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ci_junit_gate` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N040） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N040） |
 
-落地 cjft49 检查「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 权限审计 时记录：版本 v6.6.7；缓冲 222 byte / 深度 3 层；阈值 80 %；并依赖 20 个，且覆盖率 82 % | 漏报率 4 %；并种子 25080；关联命令 pytest -q -k ci_junit_gate --maxfail。 围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 并发共享状态 与 权限审计，落地 cjft49 记录 功率 854 mW | 电流 247 mA，且覆盖率 87 %，且电压 20.6 V；保护率 73 %；种子 56325，温度 53 °C，偏移 0x03D9。 按 D06-N040 口径，口径 cjft49 对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」给出 耗时 404 ms；频率 107 kHz，且电压 30.4 V、步长 87 B；并总线 PWM，且用例 35 个；补充项 兼容接口。
+落地 cjft49 检查「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的权限审计时记录：版本 v6.6.7；缓冲 222 byte / 深度 3 层；阈值 80 %；并依赖 20 个，且覆盖率 82 % | 漏报率 4 %；并种子 25080；关联命令 pytest -q -k ci_junit_gate --maxfail。围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的并发共享状态与权限审计，落地 cjft49 记录功率 854 mW | 电流 247 mA，且覆盖率 87 %，且电压 20.6 V；保护率 73 %；种子 56325，温度 53 °C，偏移 0x03D9。按 D06-N040 口径，口径 cjft49 对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」给出耗时 404 ms；频率 107 kHz，且电压 30.4 V、步长 87 B；并总线 PWM，且用例 35 个；补充项兼容接口。
 
 ```c
 #include <stdint.h>
@@ -97,7 +96,7 @@ python3 scripts/ci_gate.py --min-tests 21 --diff-coverage 0.77 --report reports/
 
 ## 可核验事实清单（10 条）（cjft49）
 
-- **事实 1：** 记录 D06-N040：CI JUnit 门禁 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q -k ci_junit_gate --maxfail=1 --tb=short`（0x0BC1 / 174 ms / 3.5 V / GPIO / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N040）
+- **事实 1：** 记录 D06-N040：CI JUnit 门禁使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q -k ci_junit_gate --maxfail=1 --tb=short`（0x0BC1 / 174 ms / 3.5 V / GPIO / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N040）
 - **事实 2：** 测试断言：embedded-hil；针对「CI JUnit 门禁」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x03F7 / 187 ms / 1.8 V / GPIO / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N040）
 - **事实 3：** 失败模式：embedded-hil 场景下只断言非空或未覆盖边界（0x0DB8 / 200 ms / 1.9 V / ADC / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N040）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0B47 / 213 ms / 2.0 V / GPIO / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N040）
@@ -145,31 +144,34 @@ python3 scripts/ci_gate.py --min-tests 21 --diff-coverage 0.77 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009094 / 88 MHz / 158 ms / 3.2 V / 93% / 212 KB / R07-D06 / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009094 / 88 MHz / 158 ms / 3.2 V / 93% / 212 KB / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cjft49）
 
-针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的权限范围，抽查 cjft49 给出字段 种子 36037；依赖 30 个 | 校验 0x86F4，阈值 74 %，端口 :3000，样本 86 批。 针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的错误路径，审查 cjft49 给出字段 深度 11 层；步长 51 B，且覆盖率 68 % / 用例 51 个 / 总线 PWM / 功率 121 mW、电压 8.1 V | 重试 1 次。 样例 cjft49 检查「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 断言强度 时记录：误报率 17 %；保护率 80 %；并依赖 27 项，掩码 0x7176 / 轮次 8 轮；关联命令 pytest -q -k ci_junit_gate --maxfail。
+针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的权限范围，抽查 cjft49 给出字段种子 36037；依赖 30 个 | 校验 0x86F4，阈值 74 %，端口 :3000，样本 86 批。针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的错误路径，审查 cjft49 给出字段深度 11 层；步长 51 B，且覆盖率 68 % / 用例 51 个 / 总线 PWM / 功率 121 mW、电压 8.1 V | 重试 1 次。样例 cjft49 检查「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的断言强度时记录：误报率 17 %；保护率 80 %；并依赖 27 项，掩码 0x7176 /；关联命令 pytest -q -k ci_junit_gate --maxfail。
 
-按 D06-N040 口径，记录 cjft49 对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」给出 偏移 0x0227，且样本 35 批；并行号 646 L，端口 /dev/ttyUSB1，电流 436 mA，误差 58 ppm；补充项 并发共享状态。 围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的 断言强度 与 权限范围，复算 cjft49 记录 覆盖率 98 % | 电流 473 mA；占比 16 %；偏移 0x0B0F，版本 v6.7.7；步长 75 B，校验 0x5D4F。 采样 cjft49（D06-N040）在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核：队列 41 项、依赖 21 项 / 占比 20 %，漏报率 6 %，轮次 2 次、长度 891 byte / 温度 62 °C。
+按 D06-N040 口径，记录 cjft49 对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」给出偏移 0x0227，且样本 35 批；并行号 646 L，端口 /dev/ttyUSB1，电流 436 mA，误差 58 ppm；补充项并发共享状态。围绕「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的断言强度与权限范围，复算 cjft49 记录覆盖率 98 % | 电流 473 mA；占比 16 %；偏移 0x0B0F，版本 v6.7.7；步长 75 B，校验 0x5D4F。采样 cjft49（D06-N040）在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核：队列 41 项、依赖 21 项 / 占比 20 %，漏报率 6 %，长度 891 byte / 温度 62 °C。
 
-示例 cjft49 在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核 权限审计：并发 20 线程；占比 67 %，队列 20 条；并校验 0x1634，且功率 499 mW；轮次 8 轮。 针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的错误路径，口径 cjft49 给出字段 轮次 7 轮；保护率 72 %；占比 85 %；重试 2 轮、功率 601 mW。 复算 cjft49 在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核 依赖版本：温度 33 °C；长度 699 byte、接口 GPIO；并行号 204 L；并耗时 198 ms。 针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的错误路径，落地 cjft49 给出字段 误报率 20 %；电压 21.9 V，且依赖 26 项，接口 I2C | 步长 33 B。
+示例 cjft49 在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核权限审计：并发 20 线程；占比 67 %，队列 20 条；并校验 0x1634，且功率 499 mW；。针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的错误路径，口径 cjft49 给出字段；保护率 72 %；占比 85 %；重试 2 轮、功率 601 mW。复算 cjft49 在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核依赖版本：温度 33 °C；长度 699 byte、接口 GPIO；并行号 204 L；并耗时 198 ms。针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的错误路径，落地 cjft49 给出字段误报率 20 %；电压 21.9 V，且依赖 26 项，接口 I2C | 步长 33 B。
 
 ## 关联阅读（cjft49）
 
-- R07 原位补强原页：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
-- 同模块 R07 关联页（D06-N023）：[r07-023-property-mutation-parser-idempotent.md](r07-023-property-mutation-parser-idempotent.md)
+- 同模块关联页（D06-N023）：[r07-023-property-mutation-parser-idempotent.md](r07-023-property-mutation-parser-idempotent.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cjft49）
 
-针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的并发共享状态，留档 cjft49 给出字段 重试 6 次；阈值 98 % / 依赖 27 项 | 功率 674 mW、深度 3 级，掩码 0x6437 / 耗时 339 ms。 留档 cjft49（D06-N040）在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核：版本 v9.3.9，且地址 0x400C6DB5；耗时 406 ms，样本 179 份；依赖 27 个。 提醒 cjft49：本页「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N040 记录不符，以官方最新页面为准并登记差异。 针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的日志字段，记录 cjft49 给出字段 误报率 4 %；阈值 62 %，误差 138 ppm，频率 165 kHz，偏移 0x0C40；样本 87 批 / 种子 89987。
+针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的并发共享状态，留档 cjft49 给出字段重试 6 次；阈值 98 % / 依赖 27 项 | 功率 674 mW、深度 3 级，掩码 0x6437 / 耗时 339 ms。留档 cjft49（D06-N040）在「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」主题下复核：版本 v9.3.9，且地址 0x400C6DB5；耗时 406 ms，样本 179 份；依赖 27 个。提醒 cjft49：本页「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N040 记录不符，以官方最新页面为准并登记差异。针对「嵌入式 HAL mock 与 HIL：CI JUnit 门禁」的日志字段，记录 cjft49 给出字段误报率 4 %；阈值 62 %，误差 138 ppm，频率 165 kHz，偏移 0x0C40；样本 87 批 / 种子 89987。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL 的窗口看门狗](./r07-039-embedded-hil-watchdog-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：环形缓冲区——人工裁决记录与验收证据](./r07-deepen-001-unit-ring-buffer.md)

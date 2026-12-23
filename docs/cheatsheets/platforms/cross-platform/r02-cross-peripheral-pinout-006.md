@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ RP2350 · R02-006）"
-description: "ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-S3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ RP2350）"
+description: "ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-S3 ↔ RP2350 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-peripheral"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2350 / ESP32-S3 ↔ RP2350 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ RP2350 · R02-006）
+# 跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ RP2350）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2350（代表：ESP32-S3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-S3 ↔ RP2350（代表：ESP32-S3 ↔ RP2350）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **GPIO 电气与驱动能力 · 启动/Strapping 与复位引脚**：记录与复现时保留 GPIO10–GPIO13（SPI1/HSTX 复用） 的输入阈值/输出电流/上下拉设置；ESP32-S3：S3 支持数字 GPIO 0–48 与 RTC GPIO 0–21；Octal PSRAM 模组占用 GPIO33–37；strapping 引脚 GPIO0/3/45/46；GPIO19/20 可作 USB 或普通 IO，需与 USB-OTG 设置一致；RP2350：RP2350 GPIO 运用 IO_BANK0/PADS_BANK0/SIO 结构，FUNCSEL 增加 HSTX、CORESIGHT 等；RP2350-E9 勘误影响输入引脚在中间电平时漏电/读值，需启用内部上拉/下拉或外部确定电平并升级芯片步进/按勘误规避；GPIO 0–47 在 RP2350B 上可用；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
 6. **调试、烧录与启动复用（启动/Strapping 与复位引脚）**：调试/烧录接口条件见 idf.py -p /dev/ttyACM0 flash monitor；GPIO26–GPIO29（ADC0–ADC3，含 E9 勘误注意） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前校验 ESP-IDF v5.5.x 的目标设置。
 7. **启动/Strapping 与复位引脚｜焦点引脚/资源细查**：GPIO10–GPIO13（SPI1/HSTX 复用） —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO16–GPIO21（PWM/I2C/SPI 常用） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：舵机 SG90（GPIO16，50 Hz PWM）、无源蜂鸣器（GPIO17，PWM）、WS2812 灯带（GPIO22，PIO0 程序） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误 设计电平与限流。
+8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：舵机 SG90（GPIO16，50 Hz PWM）、无源蜂鸣器（GPIO17，PWM）、WS2812 灯带（GPIO22，PIO0 程序） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误设计电平与限流。
 9. **低功耗与定时引脚约束 · 启动/Strapping 与复位引脚**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；低功耗唤醒引脚需来自 LP_AON 相关寄存器（按 TRM） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（启动/Strapping 与复位引脚）**：同系列不同封装或板卡（MSP430 Timer_A ↔ AVR Timer1、Linux pinctrl/pwm ↔ MCU 寄存器）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **启动/Strapping 与复位引脚｜迁移与原理图复用查验**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **启动/Strapping 与复位引脚｜迁移与原理图复用查验**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **启动/Strapping 与复位引脚 / 核验与来源**：核验日期 2026-12-16；依据 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验依据。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ RP2350 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ RP2350 · 
 // 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO10–GPIO13（SPI1/HSTX 复用）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -86,7 +84,7 @@ void r02_timer_init(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x TIMER · RP2350 · ESP32-S3 ↔ RP2350 · R02-006
+// pico-sdk 2.1.x TIMER · RP2350 · ESP32-S3 ↔ RP2350 · 
 // 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO10–GPIO13（SPI1/HSTX 复用）
 #include "pico/stdlib.h"
 #include "hardware/timer.h"
@@ -103,7 +101,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ RP2350 的「启动/Strapping 与复位引脚」复核清单排查 GPIO10–GPIO13（SPI1/HSTX 复用） 与 GPIO16–GPIO21（PWM/I2C/SPI 常用），防止把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ RP2350 的「启动/Strapping 与复位引脚」复核清单排查 GPIO10–GPIO13（SPI1/HSTX 复用） 与 GPIO16–GPIO21（PWM/I2C/SPI 常用），防止把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ int main(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 RP2350 两侧；迁移前先复核本表「启动/Strapping 与复位引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2350）：围绕「启动/Strapping 与复位引脚」在 GPIO10–GPIO13（SPI1/HSTX 复用） 上搭建最小测试，记录 `picotool load -x build/blink.uf2` 的输出，并比对 `MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL` 的读回值。
-- 任务 B：以 GPIO16–GPIO21（PWM/I2C/SPI 常用） 作交叉查验，对照 `POWMAN_AON_TIMER 相关寄存器（按 TRM）` 与 `IO_IRQ_BANK0_NS` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIO16–GPIO21（PWM/I2C/SPI 常用） 作交叉查验，对照 `POWMAN_AON_TIMER 相关寄存器（按 TRM）` 与 `IO_IRQ_BANK0_NS` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIO 中断不触发（INTR 未清或 PROC INTE 未使能）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-S3 ↔ RP2350 | ESP32-S3 ↔ RP2350
+#  复核命令单 | ESP32-S3 ↔ RP2350 | ESP32-S3 ↔ RP2350
 # 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO10–GPIO13（SPI1/HSTX 复用）
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
 minicom -D /dev/ttyACM0 -b 115200
 idf.py --version
 idf.py set-target esp32s3
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-cross-peripheral-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-pinout-007.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：低功耗唤醒引脚（ES](./r02-cross-peripheral-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜ESP32-S3 ↔ nRF52 引脚映射速查表：ADC/模拟输入与参考](./r02-cross-peripheral-pinout-007.md)

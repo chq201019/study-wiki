@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令（ESP32-C3 ↔ MSP430G2 LaunchPad · R03-008）"
-description: "ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令；适用 ESP32-C3 ↔ MSP430G2 LaunchPad 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令（ESP32-C3 ↔ MSP430G2 LaunchPad）"
+description: "ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令；适用 ESP32-C3 ↔ MSP430G2 LaunchPad 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-api"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ MSP430G2 LaunchPad / ESP32-C3 ↔ MSP430G2 LaunchPad / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x2xx Family User's Guide SLAU144"
 ---
 
-# 跨平台 API 对照｜ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令（ESP32-C3 ↔ MSP430G2 LaunchPad · R03-008）
+# 跨平台 API 对照｜ESP32-C3 ↔ MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令（ESP32-C3 ↔ MSP430G2 LaunchPad）
 
-> **适用型号/版本**：ESP32-C3 ↔ MSP430G2 LaunchPad（代表：ESP32-C3 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ESP32-C3 ↔ MSP430G2 LaunchPad（代表：ESP32-C3 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,18 +54,18 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 日志捕获与时间戳命令） | `mspdebug rf2500 'prog firmware.elf'` | ESP-IDF v5.5.x | R03-008 焦点: ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 日志捕获与时间戳命令） | `mspdebug rf2500 'erase'` | ESP-IDF v5.5.x | R03-008 焦点: ESP32-C3：WS2812 灯带（GPIO8，RMT TX）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 日志捕获与时间戳命令） | `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` | ESP-IDF v5.5.x | R03-008 焦点: ESP32-C3：红外接收头（GPIO3，RMT RX）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 日志捕获与时间戳命令） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | ESP-IDF v5.5.x | R03-008 焦点: ESP32-C3：USB CDC 串口（GPIO18/19）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 日志捕获与时间戳命令） | `mspdebug tilib 'prog firmware.elf'（MSP-FET）` | ESP-IDF v5.5.x | R03-008 焦点: MSP430G2 LaunchPad：P1.1 RXD / P1.2 TXD（UCA0 UART 模式）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 日志捕获与时间戳命令） | `mspdebug rf2500 'prog firmware.elf'` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO20/GPIO21（UART0 RX/TX）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 日志捕获与时间戳命令） | `mspdebug rf2500 'erase'` | ESP-IDF v5.5.x | 焦点: ESP32-C3：WS2812 灯带（GPIO8，RMT TX）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 日志捕获与时间戳命令） | `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` | ESP-IDF v5.5.x | 焦点: ESP32-C3：红外接收头（GPIO3，RMT RX）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 日志捕获与时间戳命令） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | ESP-IDF v5.5.x | 焦点: ESP32-C3：USB CDC 串口（GPIO18/19）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 日志捕获与时间戳命令） | `mspdebug tilib 'prog firmware.elf'（MSP-FET）` | ESP-IDF v5.5.x | 焦点: MSP430G2 LaunchPad：P1.1 RXD / P1.2 TXD（UCA0 UART 模式）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# R03-008 · ESP32-C3 · UART 工具链 | 核验日期 2026-12-16
+#  · ESP32-C3 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
@@ -75,13 +73,13 @@ esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
-echo 'verify R03-008 UART done'
+echo 'verify  UART done'
 ```
 
 ### MSP430G2 LaunchPad 侧片段
 
 ```bash
-# R03-008 · MSP430G2 LaunchPad · UART 工具链 | 核验日期 2026-12-16
+#  · MSP430G2 LaunchPad · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x
 mspdebug rf2500 'prog firmware.elf'
 mspdebug rf2500 'erase'
@@ -89,73 +87,73 @@ mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
-echo 'verify R03-008 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-围绕 ESP32-C3 ↔ MSP430G2 LaunchPad 的「UART 日志捕获与时间戳命令」，先在实板或仿真中复验 idf.py -p /dev/ttyACM0 flash monitor，再对照 esptool.py --chip esp32c3 read_mac 与下方表格完成设置复核。 本篇为跨平台对照，涉及 ESP32-C3 与 MSP430G2 LaunchPad；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-C3 ↔ MSP430G2 LaunchPad 的「UART 日志捕获与时间戳命令」，先在实板或仿真中复验 idf.py -p /dev/ttyACM0 flash monitor，再对照 esptool.py --chip esp32c3 read_mac 与下方表格完成设置复核。本篇为跨平台对照，涉及 ESP32-C3 与 MSP430G2 LaunchPad；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）。
 - ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed。
 - MSP430G2 LaunchPad：UCA0 UART 波特率不准（SMCLK/ACLK 时钟源与 BR0/BR1/MCTL 设定错）。
-- 复现边界：R03-008 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32-C3 与 MSP430G2 LaunchPad；迁移前先查验本表「UART 日志捕获与时间戳命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ MSP430G2 LaunchPad）：围绕「UART 日志捕获与时间戳命令」在 idf.py -p /dev/ttyACM0 flash monitor 上搭建最小测试，记录 `esptool.py --chip esp32c3 chip_id` 的输出，并比对 `MSP430G2 LaunchPad：UCA0BR1` 的读回值。
-- 任务 B：以 esptool.py --chip esp32c3 read_mac 作交叉比对，对照 `MSP430G2 LaunchPad：UCA0MCTL` 与 `MSP430G2 LaunchPad：P1.4/P1.5 复用 UCA0 RXD/TXD（按 UCA0CTL1/UCA0CTL0）` 比对波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 esptool.py --chip esp32c3 read_mac 作交叉比对，对照 `MSP430G2 LaunchPad：UCA0MCTL` 与 `MSP430G2 LaunchPad：P1.4/P1.5 复用 UCA0 RXD/TXD（按 UCA0CTL1/UCA0CTL0）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）」边界场景，按本篇定位步骤排查并用 `openocd -f board/esp32c3-builtin.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ MSP430G2 LaunchPad｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ MSP430G2 LaunchPad｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ESP32-C3 ↔ MSP430G2 LaunchPad | ESP32-C3 ↔ MSP430G2 LaunchPad
+#  复核命令单 | ESP32-C3 ↔ MSP430G2 LaunchPad | ESP32-C3 ↔ MSP430G2 LaunchPad
 # 主题: UART 日志捕获与时间戳命令 | 总线: UART | 焦点: idf.py -p /dev/ttyACM0 flash monitor
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | MSP430G2 LaunchPad：P1.1 RXD / P1.2 TXD（UCA0 UART 模式）；MSP430G2 LaunchPad：P1.1（TA0.1/UCA0RXD/A1） | idf.py -p /dev/ttyACM0 flash monitor / esptool.py --chip esp32c3 read_mac 复用与电平核对 | R03-008-P032 |
-| 寄存器与标志 | MSP430G2 LaunchPad：UCA0MCTL / MSP430G2 LaunchPad：UCA0RXBUF | 示例地址 0x28；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-008-R888 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T774 |
-| 错误注入与恢复 | ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 7 ms；清标志后重试并记录波形 | R03-008-E755 |
-| 复核命令与证据 | `openocd -f board/esp32c3-builtin.cfg` | ESP32-C3 ↔ MSP430G2 LaunchPad；保留日志/抓包/寄存器读回 | R03-008-C583 |
+| 本页引脚组合 | MSP430G2 LaunchPad：P1.1 RXD / P1.2 TXD（UCA0 UART 模式）；MSP430G2 LaunchPad：P1.1（TA0.1/UCA0RXD/A1） | idf.py -p /dev/ttyACM0 flash monitor / esptool.py --chip esp32c3 read_mac 复用与电平核对 | |
+| 寄存器与标志 | MSP430G2 LaunchPad：UCA0MCTL / MSP430G2 LaunchPad：UCA0RXBUF | 示例地址 0x28；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 7 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f board/esp32c3-builtin.cfg` | ESP32-C3 ↔ MSP430G2 LaunchPad；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：MSP430G2 LaunchPad：P1.1 RXD / P1.2 TXD（UCA0 UART 模式） → MSP430G2 LaunchPad：UCA0MCTL → ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） → `openocd -f board/esp32c3-builtin.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-008-cross-api-uart-3697；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xC4 0xA3 0x7F 0xEF 41` | UART 回显/帧解析比对 | R03-008-V135 |
-| V2 | `3F 0D 0A 0x9A 0x4E 0x37 0x80 41` | UART 回显/帧解析比对 | R03-008-V476 |
-| V3 | `3F 0D 0A 0x10 0xB7 0xDC 0xAF 41` | UART 回显/帧解析比对 | R03-008-V071 |
-| V4 | `3F 0D 0A 0x6F 0xAB 0x61 0x77 41` | UART 回显/帧解析比对 | R03-008-V417 |
-| V5 | `3F 0D 0A 0x2E 0x85 0x4F 0x85 41` | UART 回显/帧解析比对 | R03-008-V881 |
-| V6 | `3F 0D 0A 0xDC 0xFD 0xBA 0xF7 41` | UART 回显/帧解析比对 | R03-008-V402 |
-| V7 | `3F 0D 0A 0x22 0x15 0x5E 0xF3 41` | UART 回显/帧解析比对 | R03-008-V037 |
-| V8 | `3F 0D 0A 0x48 0xC6 0x10 0xA3 41` | UART 回显/帧解析比对 | R03-008-V876 |
+| V1 | `3F 0D 0A 0xC4 0xA3 0x7F 0xEF 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x9A 0x4E 0x37 0x80 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x10 0xB7 0xDC 0xAF 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x6F 0xAB 0x61 0x77 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x2E 0x85 0x4F 0x85 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xDC 0xFD 0xBA 0xF7 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x22 0x15 0x5E 0xF3 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x48 0xC6 0x10 0xA3 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x28; SPEED=100000; BITRATE=125k; SAMPLE=78; TIMEOUT_MS=7
-echo 'R03-008 uart cross-api 603379'
+echo ' uart cross-api 603379'
 ```
 
 ## 来源与口径
@@ -174,5 +172,9 @@ echo 'R03-008 uart cross-api 603379'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-cross-api-toolchain-009.md)
-- [上一轮同类速查表 R02](./r02-cross-api-toolchain-008.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-toolchain-009.md)
+- [上一轮同类速查表](./r02-cross-api-toolchain-008.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32-C3 ↔ STC8 工具链命令速查表：UART 串口工具与波特](./r03-cross-api-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32-C3 ↔ MSP430F5529 工具链命令速查表：UART](./r03-cross-api-toolchain-009.md)

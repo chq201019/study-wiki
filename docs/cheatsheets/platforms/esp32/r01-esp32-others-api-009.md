@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：efuse/芯片信息（ESP32-H2 · R01-009）"
-description: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：efuse/芯片信息；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：efuse/芯片信息（ESP32-H2）"
+description: "ESP32-C2/C5/C61/H2/P4 API 对照速查表：efuse/芯片信息；适用 ESP32-H2 与 ESP-IDF v5.5.x（按型号支持矩阵）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2 / ESP-IDF v5.5.x（按型号支持矩阵）"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C2/C5/C61/H2/P4 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 API 对照速查表：efuse/芯片信息（ESP32-H2 · R01-009）
+# ESP32-C2/C5/C61/H2/P4 API 对照速查表：efuse/芯片信息（ESP32-H2）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表型号：ESP32-H2）｜ **SDK/工具链**：ESP-IDF v5.5.x（按型号支持矩阵） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,14 +34,14 @@ sources:
 ## 12 个核心要点
 
 1. **efuse/芯片信息**：Arduino-ESP32：`Arduino: ESP.getEfuseMac(); ESP.getFlashChipSize(); ESP.getChipModel()`；ESP-IDF：`ESP-IDF: esp_efuse_mac_get_default(); esp_flash_get_size(); esp_chip_info()`；差异/注意：MAC/Flash 容量/芯片 revision 来源不同；安全 eFuse 需谨慎写入。
-2. **PWM (LEDC)** — Arduino-ESP32 写法：Arduino: ledcSetup(channel, freq, resolution); ledcAttachPin(pin, channel); ledcWrite(channel, duty)；ESP-IDF 写法：ESP-IDF: ledc_timer_config(); ledc_channel_config(); ledc_set_duty()+ledc_update_duty()；迁移边界：通道数按型号；Arduino 3.x API 可能变为 ledcAttach(pin, freq, res)；频率/分辨率互相制约；注意初始化顺序/时钟与错误返回。
-3. **SPI 初始化/收发**：Arduino-ESP32 → Arduino: SPI.begin(sck, miso, mosi, ss); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data)；ESP-IDF → ESP-IDF: spi_bus_initialize(); spi_bus_add_device(); spi_device_transmit()/spi_device_polling_transmit()；关键差异：IDF 需配置 DMA/队列/片选；Arduino 封装引脚/模式；SPI Flash 占用引脚不可用；封装时保留统一错误码与超时。
+2. **PWM (LEDC)** — Arduino-ESP32 写法：Arduino: ledcSetup(channel, freq, resolution); ledcAttachPin(pin, channel); ledcWrite(channel, duty)；ESP-IDF 写法：ESP-IDF: ledc_timer_config; ledc_channel_config; ledc_set_duty+ledc_update_duty；迁移边界：通道数按型号；Arduino 3.x API 可能变为 ledcAttach(pin, freq, res)；频率/分辨率互相制约；注意初始化顺序/时钟与错误返回。
+3. **SPI 初始化/收发**：Arduino-ESP32 → Arduino: SPI.begin(sck, miso, mosi, ss); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data)；ESP-IDF → ESP-IDF: spi_bus_initialize; spi_bus_add_device; spi_device_transmit/spi_device_polling_transmit；关键差异：IDF 需配置 DMA/队列/片选；Arduino 封装引脚/模式；SPI Flash 占用引脚不可用；封装时保留统一错误码与超时。
 4. **GPIO 输入/上下拉**：Arduino-ESP32：`Arduino: pinMode(pin, INPUT_PULLUP); digitalRead(pin)`；ESP-IDF：`ESP-IDF: gpio_config({mode=GPIO_MODE_INPUT, pull_up_en=1, pull_down_en=0}); gpio_get_level(pin)`；差异/注意：仅输入引脚无内部上下拉（classic 34–39）；不同型号 RTC/上下拉能力不同。
-5. **看门狗** — Arduino-ESP32 写法：Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset()；ESP-IDF 写法：ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置；迁移边界：IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位；注意初始化顺序/时钟与错误返回。
-6. **OTA 固件升级**：Arduino-ESP32 → Arduino: ArduinoOTA / Update.begin(size); Update.write(); Update.end()；ESP-IDF → ESP-IDF: esp_ota_begin(); esp_ota_write(); esp_ota_end(); esp_ota_set_boot_partition()；关键差异：需要 OTA 分区表与回滚机制；镜像校验/签名；HTTP 下载完整性；断电风险；封装时保留统一错误码与超时。
+5. **看门狗** — Arduino-ESP32 写法：Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset；ESP-IDF 写法：ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置；迁移边界：IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位；注意初始化顺序/时钟与错误返回。
+6. **OTA 固件升级**：Arduino-ESP32 → Arduino: ArduinoOTA / Update.begin(size); Update.write; Update.end；ESP-IDF → ESP-IDF: esp_ota_begin; esp_ota_write; esp_ota_end; esp_ota_set_boot_partition；关键差异：需要 OTA 分区表与回滚机制；镜像校验/签名；HTTP 下载完整性；断电风险；封装时保留统一错误码与超时。
 7. **Bluetooth LE / 蓝牙**：Arduino-ESP32：`Arduino: BLEDevice/BLEServer 或 BluetoothSerial（classic）`；ESP-IDF：`ESP-IDF: NimBLE/Bluedroid GATT API（esp_bt_controller_init/bluedroid 或 nimble_port_init）`；差异/注意：classic 才有 BT Classic；S2 无蓝牙；S3/C3/C6 仅 BLE；协议栈内存/Flash 占用大。
-8. **TWAI/CAN** — Arduino-ESP32 写法：Arduino: 第三方 TWAI 库（ESP32 有内置 TWAI 驱动封装）；ESP-IDF 写法：ESP-IDF: twai_driver_install(); twai_start(); twai_transmit(); twai_receive()；迁移边界：需外部 CAN 收发器与 120Ω 终端；经典 CAN 2.0 非 FD；总线错误/bus-off 恢复；注意初始化顺序/时钟与错误返回。
-9. **Wi-Fi STA 连接**：Arduino-ESP32 → Arduino: WiFi.mode(WIFI_STA); WiFi.begin(ssid, pass); while(WiFi.status()!=WL_CONNECTED) delay(); WiFi.localIP()；ESP-IDF → ESP-IDF: esp_netif_init(); esp_event_loop_create_default(); esp_wifi_init(); esp_wifi_set_mode(STA); esp_wifi_set_config(); esp_wifi_start(); 事件回调等 IP；关键差异：IDF 事件驱动；Wi-Fi/BLE 内存占用与共存配置；C6 支持 Wi-Fi 6；S2 无蓝牙；封装时保留统一错误码与超时。
+8. **TWAI/CAN** — Arduino-ESP32 写法：Arduino: 第三方 TWAI 库（ESP32 有内置 TWAI 驱动封装）；ESP-IDF 写法：ESP-IDF: twai_driver_install; twai_start; twai_transmit; twai_receive；迁移边界：需外部 CAN 收发器与 120Ω 终端；经典 CAN 2.0 非 FD；总线错误/bus-off 恢复；注意初始化顺序/时钟与错误返回。
+9. **Wi-Fi STA 连接**：Arduino-ESP32 → Arduino: WiFi.mode(WIFI_STA); WiFi.begin(ssid, pass); while(WiFi.status!=WL_CONNECTED) delay; WiFi.localIP；ESP-IDF → ESP-IDF: esp_netif_init; esp_event_loop_create_default; esp_wifi_init; esp_wifi_set_mode(STA); esp_wifi_set_config; esp_wifi_start; 事件回调等 IP；关键差异：IDF 事件驱动；Wi-Fi/BLE 内存占用与共存配置；C6 支持 Wi-Fi 6；S2 无蓝牙；封装时保留统一错误码与超时。
 10. **RMT/WS2812**：Arduino-ESP32：`Arduino: Adafruit_NeoPixel / FastLED（可能用 RMT 或 bit-bang）`；ESP-IDF：`ESP-IDF: rmt_tx 新 API（rmt_new_tx_channel/rmt_transmit）或 SPI 驱动`；差异/注意：RMT 通道资源有限；旧 rmt_write_items 已弃用；3.3V 驱动 5V 灯带电平/电源问题。
 11. **GPIO 初始化/输出** — Arduino-ESP32 写法：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；ESP-IDF 写法：ESP-IDF: gpio_config(&cfg); gpio_set_level(pin, 1)；迁移边界：IDF 复位后默认输入/高阻；Arduino 封装自动配置；IDF 可直接用 gpio_set_level 前需使能输出；注意初始化顺序/时钟与错误返回。
 12. **ADC 单次读取**：Arduino-ESP32 → Arduino: analogRead(pin); analogReadMilliVolts(pin)；ESP-IDF → ESP-IDF: adc_oneshot_new_unit/adc_oneshot_config_channel/adc_oneshot_read + adc_cali；关键差异：IDF 需配置衰减与校准；Arduino 封装内部校准；ADC2 与 Wi-Fi 冲突（classic）；C3/C6 仅 ADC1；封装时保留统一错误码与超时。
@@ -52,17 +50,17 @@ sources:
 
 | 功能 | API A（Arduino-ESP32） | API B（ESP-IDF） | 差异/注意 |
 | --- | --- | --- | --- |
-| efuse/芯片信息 | Arduino: ESP.getEfuseMac(); ESP.getFlashChipSize(); ESP.getChipModel() | ESP-IDF: esp_efuse_mac_get_default(); esp_flash_get_size(); esp_chip_info() | MAC/Flash 容量/芯片 revision 来源不同；安全 eFuse 需谨慎写入 |
-| PWM (LEDC) | Arduino: ledcSetup(channel, freq, resolution); ledcAttachPin(pin, channel); ledcWrite(channel, duty) | ESP-IDF: ledc_timer_config(); ledc_channel_config(); ledc_set_duty()+ledc_update_duty() | 通道数按型号；Arduino 3.x API 可能变为 ledcAttach(pin, freq, res)；频率/分辨率互相制约 |
-| SPI 初始化/收发 | Arduino: SPI.begin(sck, miso, mosi, ss); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data) | ESP-IDF: spi_bus_initialize(); spi_bus_add_device(); spi_device_transmit()/spi_device_polling_transmit() | IDF 需配置 DMA/队列/片选；Arduino 封装引脚/模式；SPI Flash 占用引脚不可用 |
+| efuse/芯片信息 | Arduino: ESP.getEfuseMac; ESP.getFlashChipSize; ESP.getChipModel | ESP-IDF: esp_efuse_mac_get_default; esp_flash_get_size; esp_chip_info | MAC/Flash 容量/芯片 revision 来源不同；安全 eFuse 需谨慎写入 |
+| PWM (LEDC) | Arduino: ledcSetup(channel, freq, resolution); ledcAttachPin(pin, channel); ledcWrite(channel, duty) | ESP-IDF: ledc_timer_config; ledc_channel_config; ledc_set_duty+ledc_update_duty | 通道数按型号；Arduino 3.x API 可能变为 ledcAttach(pin, freq, res)；频率/分辨率互相制约 |
+| SPI 初始化/收发 | Arduino: SPI.begin(sck, miso, mosi, ss); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data) | ESP-IDF: spi_bus_initialize; spi_bus_add_device; spi_device_transmit/spi_device_polling_transmit | IDF 需配置 DMA/队列/片选；Arduino 封装引脚/模式；SPI Flash 占用引脚不可用 |
 | GPIO 输入/上下拉 | Arduino: pinMode(pin, INPUT_PULLUP); digitalRead(pin) | ESP-IDF: gpio_config({mode=GPIO_MODE_INPUT, pull_up_en=1, pull_down_en=0}); gpio_get_level(pin) | 仅输入引脚无内部上下拉（classic 34–39）；不同型号 RTC/上下拉能力不同 |
-| 看门狗 | Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset() | ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置 | IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位 |
-| OTA 固件升级 | Arduino: ArduinoOTA / Update.begin(size); Update.write(); Update.end() | ESP-IDF: esp_ota_begin(); esp_ota_write(); esp_ota_end(); esp_ota_set_boot_partition() | 需要 OTA 分区表与回滚机制；镜像校验/签名；HTTP 下载完整性；断电风险 |
+| 看门狗 | Arduino: esp_task_wdt_init(timeout, panic); esp_task_wdt_add(NULL); esp_task_wdt_reset | ESP-IDF: esp_task_wdt_init/add/reset；或 TWDT 配置 | IDF v5 默认初始化可能自动启用；长任务需喂狗或按任务注册；panic 日志定位 |
+| OTA 固件升级 | Arduino: ArduinoOTA / Update.begin(size); Update.write; Update.end | ESP-IDF: esp_ota_begin; esp_ota_write; esp_ota_end; esp_ota_set_boot_partition | 需要 OTA 分区表与回滚机制；镜像校验/签名；HTTP 下载完整性；断电风险 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C2/C5/C61/H2/P4 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-esp32-others-api-003](./r01-esp32-others-api-003.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 API 对照速查表：ADC 单次读取（ESP32-C](./r01-esp32-others-api-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 API 对照速查表：UART 初始化/收发（ESP3](./r01-esp32-others-api-010.md)

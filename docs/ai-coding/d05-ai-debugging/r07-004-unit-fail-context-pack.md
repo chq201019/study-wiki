@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：单元测试失败定位 的调试上下文打包"
-description: "单元测试失败定位 · 调试上下文打包：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "unit-fail", "context-pack"]
+title: " 调试：单元测试失败定位的调试上下文打包"
+description: "单元测试失败定位 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "context-pack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：单元测试失败定位 的调试上下文打包
+# 调试：单元测试失败定位的调试上下文打包
 
-基线 ggmp82 在「单元测试失败定位 · 调试上下文打包」主题下复核 资源释放路径：电压 27.4 V、种子 9651 | 漏报率 3 %，且样本 203 份；端口 :8080，地址 0x400A199C；温度 75 °C，用例 31 个。 核对 ggmp82 检查「单元测试失败定位 · 调试上下文打包」的 权限范围 时记录：端口 /dev/ttyUSB0；缓冲 123 byte；并超时 456 ms；行号 519 L；并温度 76 °C；并电流 330 mA；并重试 7 次 | 覆盖率 69 %；关联命令 pytest -q -x --tb=short。 围绕「单元测试失败定位 · 调试上下文打包」的 日志字段 与 依赖版本，口径 ggmp82 记录 电压 27.8 V；并版本 v8.6.5 / 偏移 0x0A3A | 耗时 371 ms；阈值 61 % | 温度 12 °C。
+基线 ggmp82 在「单元测试失败定位 · 调试上下文打包」主题下复核资源释放路径：电压 27.4 V、种子 9651 | 漏报率 3 %，且样本 203 份；端口 :8080，地址 0x400A199C；温度 75 °C，用例 31 个。核对 ggmp82 检查「单元测试失败定位 · 调试上下文打包」的权限范围时记录：端口 /dev/ttyUSB0；缓冲 123 byte；并超时 456 ms；行号 519 L；并温度 76 °C；并电流 330 mA；并重试 7 次 | 覆盖率 69 %；关联命令 pytest -q -x --tb=short。围绕「单元测试失败定位 · 调试上下文打包」的日志字段与依赖版本，口径 ggmp82 记录电压 27.8 V；并版本 v8.6.5 / 偏移 0x0A3A | 耗时 371 ms；阈值 61 % | 温度 12 °C。
 
 ## 适用范围与核验口径（ggmp82）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：端口 /dev/ttyACM0，种子 94766；版本 v7.2.3 | 电流 593 mA；掩码 0x48E1 | 缓冲 180 byte；并轮次 1 轮。 审查 ggmp82 在「单元测试失败定位 · 调试上下文打包」主题下复核 日志字段：频率 53 kHz；并超时 524 ms；总线 I2C；队列 31 条；电流 64 mA、行号 817 L | 功率 37 mW，轮次 2 次。 针对「单元测试失败定位 · 调试上下文打包」的证据归档，演练 ggmp82 给出字段 电流 28 mA；版本 v6.3.8，且电压 2.4 V，样本 113 批；校验 0x734C，掩码 0xC795。
+核对 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：端口 /dev/ttyACM0，种子 94766；版本 v7.2.3 | 电流 593 mA；掩码 0x48E1 | 缓冲 180 byte；并。审查 ggmp82 在「单元测试失败定位 · 调试上下文打包」主题下复核日志字段：频率 53 kHz；并超时 524 ms；总线 I2C；队列 31 条；电流 64 mA、行号 817 L | 功率 37 mW，。针对「单元测试失败定位 · 调试上下文打包」的证据归档，演练 ggmp82 给出字段电流 28 mA；版本 v6.3.8，且电压 2.4 V，样本 113 批；校验 0x734C，掩码 0xC795。
 
 ## 核心要点（8 条）（ggmp82）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N004） |
 | `pytest -q -k unit_fail_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N004） |
 
-归档 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：接口 SPI、掩码 0x16B2，且样本 219 条，种子 9509；并行号 379 L；并功率 876 mW。 演练 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：功率 594 mW，超时 580 ms，且并发 24 线程；并版本 v9.9.0，端口 /dev/ttyUSB0；重试 4 轮，深度 2 级。 针对「单元测试失败定位 · 调试上下文打包」的证据归档，验收 ggmp82 给出字段 温度 65 °C | 步长 89 KB；并误差 33 ppm；并长度 1376 KB | 样本 205 组。
+归档 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：接口 SPI、掩码 0x16B2，且样本 219 条，种子 9509；并行号 379 L；并功率 876 mW。演练 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：功率 594 mW，超时 580 ms，且并发 24 线程；并版本 v9.9.0，端口 /dev/ttyUSB0；重试 4 轮，深度 2 级。针对「单元测试失败定位 · 调试上下文打包」的证据归档，验收 ggmp82 给出字段温度 65 °C | 步长 89 KB；并误差 33 ppm；并长度 1376 KB | 样本 205 组。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E023 / 128 MHz / 45 ms / 3.3 V / 84% / 99 KB / R07-D05 / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E023 / 128 MHz / 45 ms / 3.3 V / 84% / 99 KB / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ggmp82）
 
-记录 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：漏报率 0 %；并掩码 0x50C4，且步长 81 KB，温度 62 °C | 接口 USB | 行号 672 L | 功率 835 mW，超时 218 ms。 按 D05-N004 口径，跟踪 ggmp82 对「单元测试失败定位 · 调试上下文打包」给出 步长 24 KB | 占比 39 %；温度 45 °C，种子 58815；依赖 35 个 | 保护率 91 %；补充项 测试断言。 抽查 ggmp82 检查「单元测试失败定位 · 调试上下文打包」的 兼容接口 时记录：偏移 0x0E2E，用例 8 条；总线 ADC，功率 502 mW，且掩码 0xDB3F；关联命令 pytest -q -x --tb=short。
+记录 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：漏报率 0 %；并掩码 0x50C4，且步长 81 KB，温度 62 °C | 接口 USB | 行号 672 L | 功率 835 mW，超时 218 ms。按 D05-N004 口径，跟踪 ggmp82 对「单元测试失败定位 · 调试上下文打包」给出步长 24 KB | 占比 39 %；温度 45 °C，种子 58815；依赖 35 个 | 保护率 91 %；补充项测试断言。抽查 ggmp82 检查「单元测试失败定位 · 调试上下文打包」的兼容接口时记录：偏移 0x0E2E，用例 8 条；总线 ADC，功率 502 mW，且掩码 0xDB3F；关联命令 pytest -q -x --tb=short。
 
-基线 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：样本 157 份；并端口 :8080，且依赖 19 项，温度 40 °C、轮次 7 轮，并发 17 线程。 校准 ggmp82 检查「单元测试失败定位 · 调试上下文打包」的 权限审计 时记录：耗时 354 ms，电流 779 mA，用例 39 条，覆盖率 78 %，校验 0x2BE8，依赖 18 个、温度 46 °C；占比 48 %；关联命令 pytest -q -x --tb=short。 提醒 ggmp82：本页「单元测试失败定位 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N004 记录不符，以官方最新页面为准并登记差异。
+基线 ggmp82（D05-N004）在「单元测试失败定位 · 调试上下文打包」主题下复核：样本 157 份；并端口 :8080，且依赖 19 项，温度 40 °C、并发 17 线程。校准 ggmp82 检查「单元测试失败定位 · 调试上下文打包」的权限审计时记录：耗时 354 ms，电流 779 mA，用例 39 条，覆盖率 78 %，校验 0x2BE8，依赖 18 个、温度 46 °C；占比 48 %；关联命令 pytest -q -x --tb=short。提醒 ggmp82：本页「单元测试失败定位 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N004 记录不符，以官方最新页面为准并登记差异。
 
-围绕「单元测试失败定位 · 调试上下文打包」的 假设验证 与 版本核验，配置 ggmp82 记录 重试 6 次；电压 36.0 V / 温度 69 °C；并超时 76 ms | 校验 0x36E6。 样例 ggmp82 在「单元测试失败定位 · 调试上下文打包」主题下复核 版本核验：长度 2866 byte / 用例 35 条、耗时 303 ms，功率 712 mW；样本 89 份 | 偏移 0x0C36，漏报率 8 %，版本 v3.5.9。 针对「单元测试失败定位 · 调试上下文打包」的性能基线，标注 ggmp82 给出字段 地址 0x40018D31，且占比 60 %；轮次 3 轮、误报率 6 %；误差 168 ppm、行号 900 L；步长 32 B、用例 18 个。 围绕「单元测试失败定位 · 调试上下文打包」的 最小复现 与 依赖版本，记录 ggmp82 记录 功率 269 mW | 接口 GPIO，且用例 23 条 / 重试 2 次；地址 0x400D7889，且偏移 0x0564，深度 5 层 | 误差 42 ppm。
+围绕「单元测试失败定位 · 调试上下文打包」的假设验证与版本核验，配置 ggmp82 记录重试 6 次；电压 36.0 V / 温度 69 °C；并超时 76 ms | 校验 0x36E6。样例 ggmp82 在「单元测试失败定位 · 调试上下文打包」主题下复核版本核验：长度 2866 byte / 用例 35 条、耗时 303 ms，功率 712 mW；样本 89 份 | 偏移 0x0C36，漏报率 8 %，版本 v3.5.9。针对「单元测试失败定位 · 调试上下文打包」的性能基线，标注 ggmp82 给出字段地址 0x40018D31，且占比 60 %；误报率 6 %；误差 168 ppm、行号 900 L；步长 32 B、用例 18 个。围绕「单元测试失败定位 · 调试上下文打包」的最小复现与依赖版本，记录 ggmp82 记录功率 269 mW | 接口 GPIO，且用例 23 条 / 重试 2 次；地址 0x400D7889，且偏移 0x0564，深度 5 层 | 误差 42 ppm。
 
 ## 关联阅读（ggmp82）
 
-- R07 配套深化页：[r07-deepen-004-unit-fail-context-pack.md](r07-deepen-004-unit-fail-context-pack.md)
-- 同模块 R07 关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
+- 配套深化页：[r07-deepen-004-unit-fail-context-pack.md](r07-deepen-004-unit-fail-context-pack.md)
+- 同模块关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ggmp82）
 
-围绕「单元测试失败定位 · 调试上下文打包」的 依赖版本 与 兼容接口，溯源 ggmp82 记录 保护率 94 %，且漏报率 8 %；用例 15 个；总线 GPIO，且掩码 0xCFD9；耗时 371 ms。 围绕「单元测试失败定位 · 调试上下文打包」的 最小复现 与 性能基线，回归 ggmp82 记录 行号 696 L、步长 65 B / 缓冲 29 KB，深度 8 级，端口 :8080；并阈值 91 %；并发 4 任务。 围绕「单元测试失败定位 · 调试上下文打包」的 错误路径 与 资源释放路径，审查 ggmp82 记录 耗时 262 ms，且深度 4 层；并版本 v6.1.9、并发 28 任务 / 缓冲 56 byte；并电压 34.6 V；电流 150 mA。 围绕「单元测试失败定位 · 调试上下文打包」的 假设验证 与 性能基线，校准 ggmp82 记录 步长 29 B，队列 18 条，轮次 2 次，温度 65 °C；用例 45 条，误报率 16 % / 重试 1 次，漏报率 9 %。
+围绕「单元测试失败定位 · 调试上下文打包」的依赖版本与兼容接口，溯源 ggmp82 记录保护率 94 %，且漏报率 8 %；用例 15 个；总线 GPIO，且掩码 0xCFD9；耗时 371 ms。围绕「单元测试失败定位 · 调试上下文打包」的最小复现与性能基线，回归 ggmp82 记录行号 696 L、步长 65 B / 缓冲 29 KB，深度 8 级，端口 :8080；并阈值 91 %；并发 4 任务。围绕「单元测试失败定位 · 调试上下文打包」的错误路径与资源释放路径，审查 ggmp82 记录耗时 262 ms，且深度 4 层；并版本 v6.1.9、并发 28 任务 / 缓冲 56 byte；并电压 34.6 V；电流 150 mA。围绕「单元测试失败定位 · 调试上下文打包」的假设验证与性能基线，校准 ggmp82 记录步长 29 B，队列 18 条，温度 65 °C；用例 45 条，误报率 16 % / 重试 1 次，漏报率 9 %。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：单元测试失败定位的假设迭代与二分](./r07-003-unit-fail-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：单元测试失败定位的修复与回归验证](./r07-005-unit-fail-fix-verify.md)

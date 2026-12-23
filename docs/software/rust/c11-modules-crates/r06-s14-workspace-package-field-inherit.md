@@ -1,17 +1,13 @@
 ---
-title: "C11 模块与 Crate r06-s14：workspace.package 字段继承与版本对齐"
-description: "C11 模块与 Crate r06-s14：workspace.package 字段继承与版本对齐：workspace.package 字段继承与版本对齐（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate workspace.package 字段继承与版本对齐"
+description: "C11 模块与 Crate r06-s14：workspace.package 字段继承与版本对齐：workspace.package 字段继承与版本对齐（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s14：workspace.package 字段继承与版本对齐
+# C11 模块与 Crate workspace.package 字段继承与版本对齐
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s14｜主题：workspace.package 字段继承与版本对齐
 
@@ -46,31 +42,31 @@ verified_at: "2026-12-17"
 
 「workspace.package 字段继承与版本对齐」是C11 模块与 Crate中承上启下的一节，回到「workspace.package 字段继承与版本对齐」，既复用前置知识，运行「workspace.package 字段继承与版本对齐」示例时，也服务后续工程化内容。想把模块与 Crate 的「workspace.package 字段继承与版本对齐」相关规则学扎实，讲清「workspace.package 字段继承与版本对齐」时，绕不开「workspace.package 字段继承与版本对齐」这类具体问题，测试「workspace.package 字段继承与版本对齐」边界时，它会把模糊理解暴露在编译输出里。讨论「workspace.package 字段继承与版本对齐」的性能时先固定输入规模与构建配置，运行「workspace.package 字段继承与版本对齐」示例时，再用测量数据支持结论。针对「workspace.package 字段继承与版本对齐」的每一条要点都配一个可观察输出或诊断信号，理解「workspace.package 字段继承与版本对齐」后，避免只记抽象口号。若「workspace.package 字段继承与版本对齐」涉及外部设备或网络，就「workspace.package 字段继承与版本对齐」而言，请附上输入数据、超时设置与环境说明再给出结论。
 
-#### 边界说明：workspace.package 字段继承与版本对齐 与相邻知识点的关系
+#### 边界说明：workspace.package 字段继承与版本对齐与相邻知识点的关系
 
-### 要点 1：workspace.package 字段继承与版本对齐 的回归策略
+### 要点 1：workspace.package 字段继承与版本对齐的回归策略
 
-从「workspace.package 字段继承与版本对齐 的回归策略」切入「workspace.package 字段继承与版本对齐」，结合「workspace.package 字段继承与版本对齐」，可把语言规则、编译器反馈与工程实践串成推理链。关于「workspace.package 字段继承与版本对齐」的实现细节，迁移「workspace.package 字段继承与版本对齐」到项目时，一条重要事实是，针对「workspace.package 字段继承与版本对齐」，feature 用来在编译期裁剪驱动与协议实现，这也是「workspace.package 字段继承与版本对齐」要守住的边界，例如把 I2C、SPI、异步总线拆成独立特性。完成「workspace.package 字段继承与版本对齐」的示例后，围绕「workspace.package 字段继承与版本对齐」，尝试删掉一处关键语句再编译，提示「workspace.package 字段继承与版本对齐」的实现，观察诊断如何变化。把「workspace.package 字段继承与版本对齐」的边界用例写成表格，讲清「workspace.package 字段继承与版本对齐」时，输入、期望输出与错误分支会一目了然。
+从「workspace.package 字段继承与版本对齐的回归策略」切入「workspace.package 字段继承与版本对齐」，结合「workspace.package 字段继承与版本对齐」，可把语言规则、编译器反馈与工程实践串成推理链。关于「workspace.package 字段继承与版本对齐」的实现细节，迁移「workspace.package 字段继承与版本对齐」到项目时，一条重要事实是，针对「workspace.package 字段继承与版本对齐」，feature 用来在编译期裁剪驱动与协议实现，这也是「workspace.package 字段继承与版本对齐」要守住的边界，例如把 I2C、SPI、异步总线拆成独立特性。完成「workspace.package 字段继承与版本对齐」的示例后，围绕「workspace.package 字段继承与版本对齐」，尝试删掉一处关键语句再编译，提示「workspace.package 字段继承与版本对齐」的实现，观察诊断如何变化。把「workspace.package 字段继承与版本对齐」的边界用例写成表格，讲清「workspace.package 字段继承与版本对齐」时，输入、期望输出与错误分支会一目了然。
 
-### 要点 2：workspace.package 字段继承与版本对齐 的失败路径
+### 要点 2：workspace.package 字段继承与版本对齐的失败路径
 
-「workspace.package 字段继承与版本对齐 的失败路径」决定「workspace.package 字段继承与版本对齐」能否安全复用，对照「workspace.package 字段继承与版本对齐」要点时，也决定测试需要覆盖哪些路径。「workspace.package 字段继承与版本对齐」的边界测试应围绕这条事实设计，结合「workspace.package 字段继承与版本对齐」，Cargo.lock 对可执行产物与固件应提交到版本库，讨论「workspace.package 字段继承与版本对齐」时，这也是「workspace.package 字段继承与版本对齐」要守住的边界，确保 CI 与本地解析到完全相同的依赖版本。在「workspace.package 字段继承与版本对齐」的文档里说明限制条件，分析「workspace.package 字段继承与版本对齐」数据流时，比只展示成功路径更有维护价值。完成「workspace.package 字段继承与版本对齐」后把仍不确定的假设列成清单，迁移「workspace.package 字段继承与版本对齐」到项目时，下一节或目标板实验中逐项验证。
+「workspace.package 字段继承与版本对齐的失败路径」决定「workspace.package 字段继承与版本对齐」能否安全复用，对照「workspace.package 字段继承与版本对齐」要点时，也决定测试需要覆盖哪些路径。「workspace.package 字段继承与版本对齐」的边界测试应围绕这条事实设计，结合「workspace.package 字段继承与版本对齐」，Cargo.lock 对可执行产物与固件应提交到版本库，讨论「workspace.package 字段继承与版本对齐」时，这也是「workspace.package 字段继承与版本对齐」要守住的边界，确保 CI 与本地解析到完全相同的依赖版本。在「workspace.package 字段继承与版本对齐」的文档里说明限制条件，分析「workspace.package 字段继承与版本对齐」数据流时，比只展示成功路径更有维护价值。完成「workspace.package 字段继承与版本对齐」后把仍不确定的假设列成清单，迁移「workspace.package 字段继承与版本对齐」到项目时，下一节或目标板实验中逐项验证。
 
-### 要点 3：workspace.package 字段继承与版本对齐 的诊断线索
+### 要点 3：workspace.package 字段继承与版本对齐的诊断线索
 
-研究「workspace.package 字段继承与版本对齐 的诊断线索」时，评估「workspace.package 字段继承与版本对齐」边界时，可把「workspace.package 字段继承与版本对齐」示例故意改错一处，运行「workspace.package 字段继承与版本对齐」示例时，观察第一条编译诊断。在实际编码「workspace.package 字段继承与版本对齐」时，回到「workspace.package 字段继承与版本对齐」，务必核对，评估「workspace.package 字段继承与版本对齐」边界时，workspace.dependencies 可统一依赖版本，在「workspace.package 字段继承与版本对齐」中也要按此检查，成员用 dep.workspace = true 继承，回到「workspace.package 字段继承与版本对齐」的验收清单，避免版本漂移。对「workspace.package 字段继承与版本对齐」做评审时，观察「workspace.package 字段继承与版本对齐」的行为，优先确认错误分支是否显式返回可识别信息。在「workspace.package 字段继承与版本对齐」的验收步骤中保留一条失败用例，梳理「workspace.package 字段继承与版本对齐」的约束，能证明校验逻辑确实在起作用。
+研究「workspace.package 字段继承与版本对齐的诊断线索」时，评估「workspace.package 字段继承与版本对齐」边界时，可把「workspace.package 字段继承与版本对齐」示例故意改错一处，运行「workspace.package 字段继承与版本对齐」示例时，观察第一条编译诊断。在实际编码「workspace.package 字段继承与版本对齐」时，回到「workspace.package 字段继承与版本对齐」，务必核对，评估「workspace.package 字段继承与版本对齐」边界时，workspace.dependencies 可统一依赖版本，在「workspace.package 字段继承与版本对齐」中也要按此检查，成员用 dep.workspace = true 继承，回到「workspace.package 字段继承与版本对齐」的验收清单，避免版本漂移。对「workspace.package 字段继承与版本对齐」做评审时，观察「workspace.package 字段继承与版本对齐」的行为，优先确认错误分支是否显式返回可识别信息。在「workspace.package 字段继承与版本对齐」的验收步骤中保留一条失败用例，梳理「workspace.package 字段继承与版本对齐」的约束，能证明校验逻辑确实在起作用。
 
-### 要点 4：workspace.package 字段继承与版本对齐 的接口契约
+### 要点 4：workspace.package 字段继承与版本对齐的接口契约
 
-理解「workspace.package 字段继承与版本对齐」的「workspace.package 字段继承与版本对齐 的接口契约」需要同时看类型签名与数据流，针对「workspace.package 字段继承与版本对齐」，而不是只记结论。「workspace.package 字段继承与版本对齐」的很多坑都可回溯到这条规则，结合「workspace.package 字段继承与版本对齐」，文档测试默认编译运行 lib 文档中带 rust 标记的代码块，对照「workspace.package 字段继承与版本对齐」要点时，回到「workspace.package 字段继承与版本对齐」的验收清单，cargo test --doc 可单独运行。针对「workspace.package 字段继承与版本对齐」设计回归用例时，检查「workspace.package 字段继承与版本对齐」前，至少覆盖空输入、边界值与错误路径。「workspace.package 字段继承与版本对齐」的示例输出可作为回归基线，就「workspace.package 字段继承与版本对齐」而言，任何改动后先跑同一命令再比较差异。
+理解「workspace.package 字段继承与版本对齐」的「workspace.package 字段继承与版本对齐的接口契约」需要同时看类型签名与数据流，针对「workspace.package 字段继承与版本对齐」，而不是只记结论。「workspace.package 字段继承与版本对齐」的很多坑都可回溯到这条规则，结合「workspace.package 字段继承与版本对齐」，文档测试默认编译运行 lib 文档中带 rust 标记的代码块，对照「workspace.package 字段继承与版本对齐」要点时，回到「workspace.package 字段继承与版本对齐」的验收清单，cargo test --doc 可单独运行。针对「workspace.package 字段继承与版本对齐」设计回归用例时，检查「workspace.package 字段继承与版本对齐」前，至少覆盖空输入、边界值与错误路径。「workspace.package 字段继承与版本对齐」的示例输出可作为回归基线，就「workspace.package 字段继承与版本对齐」而言，任何改动后先跑同一命令再比较差异。
 
-### 要点 5：workspace.package 字段继承与版本对齐 与类型系统
+### 要点 5：workspace.package 字段继承与版本对齐与类型系统
 
-在「workspace.package 字段继承与版本对齐」的「workspace.package 字段继承与版本对齐 与类型系统」中寻找一个最小反例，定位「workspace.package 字段继承与版本对齐」诊断时，往往比阅读整章文档更快建立直觉。对「workspace.package 字段继承与版本对齐」的边界测试，从「workspace.package 字段继承与版本对齐」出发，应以这条事实为基准，梳理「workspace.package 字段继承与版本对齐」的约束，cargo publish --dry-run 会打包并校验 Cargo.toml 元数据，与「workspace.package 字段继承与版本对齐」的规则对照，但不实际上传到 crates.io。在「workspace.package 字段继承与版本对齐」的代码评审里，分析「workspace.package 字段继承与版本对齐」数据流时，可要求作者说明当前设计如何满足这条约束。围绕「workspace.package 字段继承与版本对齐」做对比实验时只改一个变量，回到「workspace.package 字段继承与版本对齐」，结论才容易归因到具体设计选择。
+在「workspace.package 字段继承与版本对齐」的「workspace.package 字段继承与版本对齐与类型系统」中寻找一个最小反例，定位「workspace.package 字段继承与版本对齐」诊断时，往往比阅读整章文档更快建立直觉。对「workspace.package 字段继承与版本对齐」的边界测试，从「workspace.package 字段继承与版本对齐」出发，应以这条事实为基准，梳理「workspace.package 字段继承与版本对齐」的约束，cargo publish --dry-run 会打包并校验 Cargo.toml 元数据，与「workspace.package 字段继承与版本对齐」的规则对照，但不实际上传到 crates.io。在「workspace.package 字段继承与版本对齐」的代码评审里，分析「workspace.package 字段继承与版本对齐」数据流时，可要求作者说明当前设计如何满足这条约束。围绕「workspace.package 字段继承与版本对齐」做对比实验时只改一个变量，回到「workspace.package 字段继承与版本对齐」，结论才容易归因到具体设计选择。
 
-### 要点 6：workspace.package 字段继承与版本对齐 的抽象层次
+### 要点 6：workspace.package 字段继承与版本对齐的抽象层次
 
-「workspace.package 字段继承与版本对齐 的抽象层次」是掌握「workspace.package 字段继承与版本对齐」的入口，在「workspace.package 字段继承与版本对齐」场景里，先确认输入合法，复盘「workspace.package 字段继承与版本对齐」时，再观察输出类型与值。「workspace.package 字段继承与版本对齐」示例之所以这样写，围绕「workspace.package 字段继承与版本对齐」，是因为，测试「workspace.package 字段继承与版本对齐」边界时，cargo package --list 列出将被打包的每个文件，这一点对「workspace.package 字段继承与版本对齐」同样关键，include 与 exclude 可精确控制交付内容，这一点对「workspace.package 字段继承与版本对齐」同样关键，避免把测试数据或私钥带入包中。在「workspace.package 字段继承与版本对齐」的验收里，评审「workspace.package 字段继承与版本对齐」改动时，除了看输出值，迁移「workspace.package 字段继承与版本对齐」到项目时，还要检查错误分支是否返回可识别信息。把「workspace.package 字段继承与版本对齐」与站内速查表或嵌入式专栏互链起来，讨论「workspace.package 字段继承与版本对齐」时，遇到实操问题时能快速跳转。
+「workspace.package 字段继承与版本对齐的抽象层次」是掌握「workspace.package 字段继承与版本对齐」的入口，在「workspace.package 字段继承与版本对齐」场景里，先确认输入合法，复盘「workspace.package 字段继承与版本对齐」时，再观察输出类型与值。「workspace.package 字段继承与版本对齐」示例之所以这样写，围绕「workspace.package 字段继承与版本对齐」，是因为，测试「workspace.package 字段继承与版本对齐」边界时，cargo package --list 列出将被打包的每个文件，这一点对「workspace.package 字段继承与版本对齐」同样关键，include 与 exclude 可精确控制交付内容，这一点对「workspace.package 字段继承与版本对齐」同样关键，避免把测试数据或私钥带入包中。在「workspace.package 字段继承与版本对齐」的验收里，评审「workspace.package 字段继承与版本对齐」改动时，除了看输出值，迁移「workspace.package 字段继承与版本对齐」到项目时，还要检查错误分支是否返回可识别信息。把「workspace.package 字段继承与版本对齐」与站内速查表或嵌入式专栏互链起来，讨论「workspace.package 字段继承与版本对齐」时，遇到实操问题时能快速跳转。
 
 ### 本节关键事实核对（workspace.package 字段继承与版本对齐）
 
@@ -81,7 +77,7 @@ verified_at: "2026-12-17"
 
 ## 验证示例
 
-#### 示例 1：workspace.package 字段继承与版本对齐 的主机程序
+#### 示例 1：workspace.package 字段继承与版本对齐的主机程序
 
 ```rust
 // 主题：workspace.package 字段继承与版本对齐（r06-014 示例 · edition 2024 · rustc 1.85）
@@ -103,7 +99,7 @@ fn main() {
 
 示例 1 把「workspace.package 字段继承与版本对齐」的关键步骤压缩到几十行，便于把注意力放在规则与输出变化上。用「workspace.package 字段继承与版本对齐」示例自检时，输出需等于：`tag=r06-014 i2c=3 spi=1 uart=1 bonus=15`。
 
-#### 示例 2：workspace.package 字段继承与版本对齐 的主机程序
+#### 示例 2：workspace.package 字段继承与版本对齐的主机程序
 
 ```rust
 // 主题：workspace.package 字段继承与版本对齐（r06-014 示例 · edition 2024 · rustc 1.85）
@@ -124,7 +120,7 @@ fn main() {
 
 下面这段「workspace.package 字段继承与版本对齐」示例避免外部 crate，确保在任意 rustc 1.85 环境都能复现。「workspace.package 字段继承与版本对齐」预期输出：`tag=r06-014 frame=r06-014:15 version=r06-014-v1`。
 
-#### 实作 3：workspace.package 字段继承与版本对齐 的命令核验记录
+#### 实作 3：workspace.package 字段继承与版本对齐的命令核验记录
 
 ```bash
 # 核验命令（r06-014 · workspace.package 字段继承与版本对齐 · edition 2024 / rustc 1.85）
@@ -138,13 +134,13 @@ cargo test --all-targets
 
 ## 错误与边界
 
-1. 练习「workspace.package 字段继承与版本对齐」时如果遇到：模块重构时直接移动 pub 项而不用 pub use 保留门面路径，下游代码出现 E0432 与路径破坏 建议对照官方文档逐项核对签名与约束。
+1. 练习「workspace.package 字段继承与版本对齐」时如果遇到：模块重构时直接移动 pub 项而不用 pub use 保留门面路径，下游代码出现 E0432 与路径破坏建议对照官方文档逐项核对签名与约束。
 
-2. 「workspace.package 字段继承与版本对齐」上手阶段容易踩到：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面 把失败样例与修复差异一起记入笔记更有效。
+2. 「workspace.package 字段继承与版本对齐」上手阶段容易踩到：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面把失败样例与修复差异一起记入笔记更有效。
 
-3. 从「workspace.package 字段继承与版本对齐」的经验看，以下问题最容易被忽略：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层 修复后记得补上自检步骤。
+3. 从「workspace.package 字段继承与版本对齐」的经验看，以下问题最容易被忽略：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层修复后记得补上自检步骤。
 
-4. 把「workspace.package 字段继承与版本对齐」用到项目里之前，确认没有忽略：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库 这类问题常在输入变化后暴露。
+4. 把「workspace.package 字段继承与版本对齐」用到项目里之前，确认没有忽略：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库这类问题常在输入变化后暴露。
 
 围绕「workspace.package 字段继承与版本对齐」的常见坑与编译错误，记录「workspace.package 字段继承与版本对齐」结论时，先核对「workspace.package 字段继承与版本对齐」的诊断线索，测试「workspace.package 字段继承与版本对齐」边界时，再回到「workspace.package 字段继承与版本对齐」的构建与运行结果逐项排查。
 
@@ -170,13 +166,13 @@ cargo test --all-targets
 
 参考答案，验证「workspace.package 字段继承与版本对齐」输出时，围绕「workspace.package 字段继承与版本对齐」，从「workspace.package 字段继承与版本对齐」出发，先说明规则约束的对象与触发条件，从「workspace.package 字段继承与版本对齐」出发，再给出适用场景与反例，最后落到可验证命令或测试。记录「workspace.package 字段继承与版本对齐」结论时注明「workspace.package 字段继承与版本对齐」所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：workspace.package 字段继承与版本对齐 的代码审查
+### 练习 4（代码阅读与找错）：workspace.package 字段继承与版本对齐的代码审查
 
 代码阅读题，观察「workspace.package 字段继承与版本对齐」的行为，在「workspace.package 字段继承与版本对齐」示例中找出一个隐式类型转换或推断位置，定位「workspace.package 字段继承与版本对齐」诊断时，并写出显式标注验证输出不变。
 
 参考答案，复现「workspace.package 字段继承与版本对齐」失败时，「workspace.package 字段继承与版本对齐」在 release 或交叉目标下可能改变优化、溢出与平台行为，讨论「workspace.package 字段继承与版本对齐」时，应固定 profile 与目标三元组重新验证断言。
 
-### 练习 5（编程与调试）：workspace.package 字段继承与版本对齐 的落地任务
+### 练习 5（编程与调试）：workspace.package 字段继承与版本对齐的落地任务
 
 文档任务，核对「workspace.package 字段继承与版本对齐」时，为「workspace.package 字段继承与版本对齐」写一段库级文档示例并配置文档测试，从「workspace.package 字段继承与版本对齐」出发，确保示例可编译运行且输出与说明一致。
 
@@ -197,7 +193,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 下一步：workspace.package 字段继承与版本对齐 与相邻主题
+#### 下一步：workspace.package 字段继承与版本对齐与相邻主题
 
 想更扎实掌握「workspace.package 字段继承与版本对齐」，按「workspace.package 字段继承与版本对齐」的规则，可继续追问「workspace.package 字段继承与版本对齐」在更大项目中的边界、性能与错误处理，复现「workspace.package 字段继承与版本对齐」失败时，再把「workspace.package 字段继承与版本对齐」与下一节主题连接成知识网络。
 
@@ -208,3 +204,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，验证「workspace.package 字段继承与版本对齐」输出时，关于「workspace.package 字段继承与版本对齐」，测试「workspace.package 字段继承与版本对齐」边界时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「workspace.package 字段继承与版本对齐」命令以 rustc 1.85 与 edition 2024 为准，整理「workspace.package 字段继承与版本对齐」笔记时，核对「workspace.package 字段继承与版本对齐」的寄存器、引脚或时钟时，讨论「workspace.package 字段继承与版本对齐」时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s13-workspace-default-members-build](./r06-s13-workspace-default-members-build.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s15-workspace-dep-feature-propagation](./r06-s15-workspace-dep-feature-propagation.md)

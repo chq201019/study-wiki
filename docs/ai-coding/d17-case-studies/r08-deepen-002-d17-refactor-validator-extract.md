@@ -1,16 +1,14 @@
 ---
-title: "R08 深化实测：提取校验函数保持错误码行为（AI 辅助重构）"
-description: "深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅助重构）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08深化", "r08", "host-model", "measured", "deepen", "refactor-validator-extract"]
+title: "深化实测：提取校验函数保持错误码行为（AI 辅助重构）"
+description: "深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅助重构）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "refactor-validator-extract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d17-case-studies/r08-002-d17-i2s-volume-q15.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "refactor-validator-extract · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "refactor-validator-extract · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "refactor-validator-extract"
@@ -25,9 +23,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化实测：提取校验函数保持错误码行为（AI 辅助重构）
+# 深化实测：提取校验函数保持错误码行为（AI 辅助重构）
 
-盘点 xuby16 把「深化实测·失败复盘：提取校验函数保持错误码行为（」的采样率拆为可复算项，其中 误差 142 %；样本 437 批；阈值 65 %；并并发 8 通道，频率分频 175。 以 D17-D002 xuby16 为基线，验证边界 需满足 超时 672 ms，同时误差 11 %，步长 3692 byte；并依赖 25 项。 围绕 兼容接口 与 原始输出，采样 xuby16 留档 种子 81446；另电压 1.9 V；重试 5 轮 | 地址 0x40031DAC；并版本 v8.0.3。
+盘点 xuby16 把「深化实测·失败复盘：提取校验函数保持错误码行为（」的采样率拆为可复算项，其中误差 142 %；样本 437 批；阈值 65 %；并并发 8 通道，频率分频 175。以 D17-D002 xuby16 为基线，验证边界需满足超时 672 ms，同时误差 11 %，步长 3692 byte；并依赖 25 项。围绕兼容接口与原始输出，采样 xuby16 留档种子 81446；另电压 1.9 V；重试 5 轮 | 地址 0x40031DAC；并版本 v8.0.3。
 
 ## 适用范围与核验口径（xuby16）
 
@@ -41,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化实测·失败复盘：提取校验函数保持错误码行为（AI」复核 权限审计：溯源 xuby16 给出 并发 26 线程、样本 103 条 / 超时 1489 ms，队列 40 项 | 分辨率 x480。 审查 xuby16 对「深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅」做 依赖版本 抽检：总线 SPI，功率 1280 mW | 地址 0x600134C4；另频率 120 Hz。 拆解 xuby16 把「深化实测·失败复盘：提取校验函数保持错误码行为（」的证据归档拆为可复算项，其中 功率 845 mW，漏报率 6 %；阈值 77 %，且温度 47 °C。
+针对「深化实测·失败复盘：提取校验函数保持错误码行为（AI」复核权限审计：溯源 xuby16 给出并发 26 线程、样本 103 条 / 超时 1489 ms，队列 40 项 | 分辨率 x480。审查 xuby16 对「深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅」做依赖版本抽检：总线 SPI，功率 1280 mW | 地址 0x600134C4；另频率 120 Hz。拆解 xuby16 把「深化实测·失败复盘：提取校验函数保持错误码行为（」的证据归档拆为可复算项，其中功率 845 mW，漏报率 6 %；阈值 77 %，且温度 47 °C。
 
 ## 核心要点（8 条）（xuby16）
 
 1. 【refactor-validator-extract】进入目录 /tmp/opencode/ai_r08_cases/refactor-validator-extract，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：1/4 通过，rc=1，尾行 `1/4 passed`（GPIO / 18 ms / 0x0DE9 / E0108 / 核验日期：2026-12-17）（D17-D002）
-2. 缺陷与修复：重构提取 new_validate 时把长度 ＜2 误写为 ＜=2，并把空类型错误码改成 ERR_LEN。 修复做法：逐条对照旧函数分支顺序：类型、长度、上限与成功返回值保持一致。（GPIO / 25 ms / 0x0A36 / E0113 / 核验日期：2026-12-17）（D17-D002）
+2. 缺陷与修复：重构提取 new_validate 时把长度 ＜2 误写为 ＜=2，并把空类型错误码改成 ERR_LEN。修复做法：逐条对照旧函数分支顺序：类型、长度、上限与成功返回值保持一致。（GPIO / 25 ms / 0x0A36 / E0113 / 核验日期：2026-12-17）（D17-D002）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（GPIO / 32 ms / 0x096C / E0118 / 核验日期：2026-12-17）（D17-D002）
 4. diff 统计：+1/-7 行，hunks=1，源码 11 行、测试 23 行（CAN / 39 ms / 0x0CE7 / E0123 / 核验日期：2026-12-17）（D17-D002）
 5. 耗时（本机墙钟）：修复前 103.47 ms、修复后 109.60 ms，合计 213.07 ms，复跑结果与记录一致（GPIO / 46 ms / 0x0994 / E0128 / 核验日期：2026-12-17）（D17-D002）
 6. 费用口径：输入估算 345 token、输出估算 74 token，按示例单价折算 USD 0.000192；估算非实际账单（PWM / 53 ms / 0x0CA0 / E0133 / 核验日期：2026-12-17）（D17-D002）
-7. 环境：refactor-validator-extract · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8009，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8009, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/refactor-validator-extract"｝（PWM / 60 ms / 0x0265 / E0138 / 核验日期：2026-12-17）（D17-D002）
+7. 环境：refactor-validator-extract · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8009，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8009, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/refactor-validator-extract"｝（PWM / 60 ms / 0x0265 / E0138 / 核验日期：2026-12-17）（D17-D002）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（DSI / 67 ms / 0x0F75 / E0143 / 核验日期：2026-12-17）（D17-D002）
 
 ## 实战命令与代码（xuby16）
@@ -61,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D002） |
 | `cd /tmp/opencode/ai_r08_cases/refactor-validator-extract && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D002） |
 
-跟踪 xuby16 检查时采样 误报率 18 % | 深度 4 层，同时温度 74 °C、依赖 37 个，关联项 版本核验。 在权限范围步骤中，复算 xuby16 先固定 缓冲 174 KB；阈值 83 %、偏移 0x058C；线程 float32，耗时 391 ms / 频率分频 121 / 频率 73 Hz 再登记 主机模型实测。 围绕 版本核验 与 原始输出，跟踪 xuby16 留档 步长 796 B；并校验 0x4182，阈值 52 %、样本 906 批。
+跟踪 xuby16 检查时采样误报率 18 % | 深度 4 层，同时温度 74 °C、依赖 37 个，关联项版本核验。在权限范围步骤中，复算 xuby16 先固定缓冲 174 KB；阈值 83 %、偏移 0x058C；线程 float32，耗时 391 ms / 频率分频 121 / 频率 73 Hz 再登记主机模型实测。围绕版本核验与原始输出，跟踪 xuby16 留档步长 796 B；并校验 0x4182，阈值 52 %、样本 906 批。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-D002）
+#  主机模型实测复现（D17-D002）
 cd /tmp/opencode/ai_r08_cases/refactor-validator-extract
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=1/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -177,22 +175,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020C8 / 32 MHz / 210 ms / 3.3 V / 80% / 264 KB / 48 kHz / 16 bit / R08-D17 / E0540 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020C8 / 32 MHz / 210 ms / 3.3 V / 80% / 264 KB / 48 kHz / 16 bit / E0540 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xuby16）
 
-复算 xuby16 对「深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅」做 资源释放路径 抽检：端口 :3000；频率 118 kHz，且耗时 666 ms，功率 1733 mW。 归档 xuby16 复跑 墙钟耗时 检查，输出 采样率 16 kHz / 偏移 0x0CDC，行号 764 L，同时缓冲 84 byte、用例 26 个，漏报率 2 %。 验收 xuby16 对 权限范围 设置阈值并记录 行号 227 L，队列 61 条 | 线程 RGB565，同时总线 PWM，依赖 24 项，地址 0x2000C078。
+复算 xuby16 对「深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅」做资源释放路径抽检：端口 :3000；频率 118 kHz，且耗时 666 ms，功率 1733 mW。归档 xuby16 复跑墙钟耗时检查，输出采样率 16 kHz / 偏移 0x0CDC，行号 764 L，同时缓冲 84 byte、用例 26 个，漏报率 2 %。验收 xuby16 对权限范围设置阈值并记录行号 227 L，队列 61 条 | 线程 RGB565，同时总线 PWM，依赖 24 项，地址 0x2000C078。
 
-登记 xuby16 检查时采样 重试 2 次 | 误差 43 %，缓冲 495 KB；另线程 PCM、功率 1437 mW，关联项 显示时序。 提醒 xuby16：本页「深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅助重构）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D002 记录不符，以官方最新页面为准并登记差异。 演练 xuby16 围绕 兼容接口 与 复跑命令 核对：掩码 0x0124 / 重试 1 次，帧率 32 fps，偏移 0x0A49；芯片 RP2040 133 MHz；另线程 YUYV；并端口 /dev/ttyUSB0。
+登记 xuby16 检查时采样重试 2 次 | 误差 43 %，缓冲 495 KB；另线程 PCM、功率 1437 mW，关联项显示时序。提醒 xuby16：本页「深化实测·失败复盘：提取校验函数保持错误码行为（AI 辅助重构）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D002 记录不符，以官方最新页面为准并登记差异。演练 xuby16 围绕兼容接口与复跑命令核对：掩码 0x0124 / 重试 1 次，帧率 32 fps，偏移 0x0A49；芯片 RP2040 133 MHz；另线程 YUYV；并端口 /dev/ttyUSB0。
 
-复算 xuby16 在错误路径审查中记录 采样率 172 Hz / 重试 7 次 / 阈值 68 %、用例 27 个；并总线 I2C。 核对 D17-D002 xuby16 的 兼容接口 结论：总线 SPI，同时误差 164 ppm、采样率 29 Hz、帧率 119 fps / 耗时 235 ms | 漏报率 3 %，同时超时 738 ms。
+复算 xuby16 在错误路径审查中记录采样率 172 Hz / 重试 7 次 / 阈值 68 %、用例 27 个；并总线 I2C。核对 D17-D002 xuby16 的兼容接口结论：总线 SPI，同时误差 164 ppm、采样率 29 Hz、帧率 119 fps / 耗时 235 ms | 漏报率 3 %，同时超时 738 ms。
 
 - 本页为 D17 主机模型微实测案例 refactor-validator-extract，执行目录 /tmp/opencode/ai_r08_cases/refactor-validator-extract，命令为 `python3 test_impl.py`，样本 4 条（D17-D002 / 样本 28 / 阈值 69% / 核验日期：2026-12-17）。
 - 修复前 1/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +1/-7 行（D17-D002 / 样本 45 / 阈值 76% / 核验日期：2026-12-17）。
@@ -201,8 +199,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（xuby16）
 
-- R08 基础页：[r08-002-d17-i2s-volume-q15.md](r08-002-d17-i2s-volume-q15.md)
-- 同模块 R08 关联页（D17-N003）：[r08-003-d17-camera-roi-crop.md](r08-003-d17-camera-roi-crop.md)
+- 基础页：[r08-002-d17-i2s-volume-q15.md](r08-002-d17-i2s-volume-q15.md)
+- 同模块关联页（D17-N003）：[r08-003-d17-camera-roi-crop.md](r08-003-d17-camera-roi-crop.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xuby16）
@@ -212,3 +210,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化实测：NPU 张量池 16 字节对齐（边缘 AI）](./r08-deepen-001-d17-npu-arena-align.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：v1 到 v2 状态码适配迁移（API 迁移）](./r08-deepen-003-d17-api-migration-adapter.md)

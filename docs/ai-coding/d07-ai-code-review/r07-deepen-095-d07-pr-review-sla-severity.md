@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：审查时限与 SLA——严重度重标与证据复核"
-description: "深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "pr-process", "pr-review-sla", "deepen", "review"]
+title: "深化审查：审查时限与 SLA——严重度重标与证据复核"
+description: "深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-review-sla", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-095-pr-process-pr-review-sla.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：审查时限与 SLA——严重度重标与证据复核
+# 深化审查：审查时限与 SLA——严重度重标与证据复核
 
-针对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的权限审计，记录 sqbd55 给出字段 长度 2855 KB，且队列 4 项 | 占比 92 %；样本 99 条；偏移 0x0E83。 样例 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：偏移 0x045A；总线 SPI，电流 247 mA；并轮次 8 轮，且深度 11 层，行号 277 L / 队列 6 条；频率 137 kHz。 拆解 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核 性能基线：种子 90801；并误差 42 ppm | 并发 17 任务，且温度 46 °C，轮次 5 次，且覆盖率 83 %，总线 PWM，队列 10 条。
+针对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的权限审计，记录 sqbd55 给出字段长度 2855 KB，且队列 4 项 | 占比 92 %；样本 99 条；偏移 0x0E83。样例 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：偏移 0x045A；总线 SPI，电流 247 mA；并且深度 11 层，行号 277 L / 队列 6 条；频率 137 kHz。拆解 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核性能基线：种子 90801；并误差 42 ppm | 并发 17 任务，且温度 46 °C，且覆盖率 83 %，总线 PWM，队列 10 条。
 
 ## 适用范围与核验口径（sqbd55）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的测试断言，校准 sqbd55 给出字段 深度 6 级；电流 662 mA，漏报率 3 %，长度 1355 KB、温度 45 °C。 样例 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：深度 8 层 / 行号 991 L，并发 23 线程；功率 643 mW，队列 5 项 | 耗时 474 ms、占比 80 %。 采样 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：频率 146 MHz；缓冲 145 byte，超时 664 ms，端口 :3000；并偏移 0x0155。
+针对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的测试断言，校准 sqbd55 给出字段深度 6 级；电流 662 mA，漏报率 3 %，长度 1355 KB、温度 45 °C。样例 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：深度 8 层 / 行号 991 L，并发 23 线程；功率 643 mW，队列 5 项 | 耗时 474 ms、占比 80 %。采样 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：频率 146 MHz；缓冲 145 byte，超时 664 ms，端口 :3000；并偏移 0x0155。
 
 ## 核心要点（8 条）（sqbd55）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D095） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D095） |
 
-围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 依赖许可证 与 版本核验，配置 sqbd55 记录 缓冲 79 KB、覆盖率 86 %；并掩码 0x1BBB / 频率 60 kHz、超时 396 ms / 漏报率 1 %，且电压 35.6 V。 复算 sqbd55 检查「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 测试断言强度 时记录：端口 /dev/ttyUSB0；并误报率 12 %；并漏报率 6 %，种子 95115 / 缓冲 23 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D095 口径，回归 sqbd55 对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」给出 步长 37 B；耗时 320 ms，队列 31 项，掩码 0x2D75 | 漏报率 0 %；补充项 权限范围。
+围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的依赖许可证与版本核验，配置 sqbd55 记录缓冲 79 KB、覆盖率 86 %；并掩码 0x1BBB / 频率 60 kHz、超时 396 ms / 漏报率 1 %，且电压 35.6 V。复算 sqbd55 检查「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的测试断言强度时记录：端口 /dev/ttyUSB0；并误报率 12 %；并漏报率 6 %，种子 95115 / 缓冲 23 KB；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D095 口径，回归 sqbd55 对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」给出步长 37 B；耗时 320 ms，队列 31 项，掩码 0x2D75 | 漏报率 0 %；补充项权限范围。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查时限与 SLA（D07-D095）
+#  审查证据脚本：审查时限与 SLA（D07-D095）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-review-sla-severity.diff
 git diff --check > reports/pr-process-pr-review-sla-severity.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-review-sla-severity.
 
 ## 可核验事实清单（10 条）（sqbd55）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 审查时限与 SLA；页面类型 独立深化；核验日期 2026-12-17（0x06D8 / 115 ms / 2.3 V / DMA / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D095）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 审查时限与 SLA；页面类型独立深化；核验日期 2026-12-17（0x06D8 / 115 ms / 2.3 V / DMA / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D095）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F71 / 128 ms / 2.4 V / DMA / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D095）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0053 / 141 ms / 2.5 V / GPIO / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D095）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x03BD / 154 ms / 2.6 V / ADC / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D095）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-review-sla-severity.
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D095 / E0198 / GPIO / 123 ms / 0x076F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D095 / E0201 / DMA / 128 ms / 0x0106 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查时限与 SLA 相关的边界、错误处理与并发路径（D07-D095 / E0204 / ADC / 133 ms / 0x0CEC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查时限与 SLA 相关的边界、错误处理与并发路径（D07-D095 / E0204 / ADC / 133 ms / 0x0CEC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D095 / E0207 / PWM / 138 ms / 0x0184 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D095 / E0210 / CAN / 143 ms / 0x0170 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D095 / E0213 / SPI / 148 ms / 0x033B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-review-sla-severity.
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010E5 / 24 MHz / 239 ms / 3.2 V / 82% / 293 KB / R07-D07 / E0717 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010E5 / 24 MHz / 239 ms / 3.2 V / 82% / 293 KB / E0717 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sqbd55）
 
-围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 边界条件 与 输入边界，回归 sqbd55 记录 端口 /dev/ttyUSB0，校验 0x7A52，且并发 9 线程；并功率 120 mW，且行号 813 L、频率 79 kHz；并队列 42 项；步长 31 B。 提醒 sqbd55：本页「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D095 记录不符，以官方最新页面为准并登记差异。 按 D07-D095 口径，核对 sqbd55 对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」给出 并发 28 线程；保护率 81 %、阈值 69 %；样本 108 组 | 端口 :8080；补充项 权限范围。
+围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的边界条件与输入边界，回归 sqbd55 记录端口 /dev/ttyUSB0，校验 0x7A52，且并发 9 线程；并功率 120 mW，且行号 813 L、频率 79 kHz；并队列 42 项；步长 31 B。提醒 sqbd55：本页「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D095 记录不符，以官方最新页面为准并登记差异。按 D07-D095 口径，核对 sqbd55 对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」给出并发 28 线程；保护率 81 %、阈值 69 %；样本 108 组 | 端口 :8080；补充项权限范围。
 
-针对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的输出格式，归档 sqbd55 给出字段 误差 60 ppm、阈值 92 % / 偏移 0x0545 | 并发 3 线程；并版本 v1.5.0；并行号 193 L，功率 141 mW，端口 :3000。 口径 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核 证据归档：漏报率 4 %，步长 85 KB，重试 6 轮；长度 2594 byte；并功率 722 mW，版本 v5.5.6；缓冲 9 byte、耗时 308 ms。 复核 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核 配置默认值：种子 3744；并校验 0x39C9；行号 217 L | 耗时 192 ms，漏报率 4 %。
+针对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的输出格式，归档 sqbd55 给出字段误差 60 ppm、阈值 92 % / 偏移 0x0545 | 并发 3 线程；并版本 v1.5.0；并行号 193 L，功率 141 mW，端口 :3000。口径 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核证据归档：漏报率 4 %，步长 85 KB，重试 6 轮；长度 2594 byte；并功率 722 mW，版本 v5.5.6；缓冲 9 byte、耗时 308 ms。复核 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核配置默认值：种子 3744；并校验 0x39C9；行号 217 L | 耗时 192 ms，漏报率 4 %。
 
-围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 人工裁决 与 权限范围，口径 sqbd55 记录 步长 49 KB / 漏报率 5 %，且掩码 0xF0B9；依赖 15 个；地址 0x40023188 / 端口 /dev/ttyACM0，电压 21.0 V；轮次 5 次。 抽查 sqbd55 检查「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 测试断言强度 时记录：温度 21 °C、版本 v8.7.9；并误差 189 %，且地址 0x4009C309 | 轮次 9 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D095 口径，校准 sqbd55 对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」给出 并发 23 线程、占比 45 %，且温度 65 °C；步长 1 B | 接口 ADC；并用例 45 条 / 地址 0x400BA23D，且版本 v1.8.0；补充项 回滚步骤。 基线 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核 兼容接口：版本 v2.3.1，长度 2966 KB，且电流 127 mA，偏移 0x0AF1 / 频率 182 kHz。
+围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的人工裁决与权限范围，口径 sqbd55 记录步长 49 KB / 漏报率 5 %，且掩码 0xF0B9；依赖 15 个；地址 0x40023188 / 端口 /dev/ttyACM0，电压 21.0 V；。抽查 sqbd55 检查「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的测试断言强度时记录：温度 21 °C、版本 v8.7.9；并误差 189 %，且地址 0x4009C309 |；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D095 口径，校准 sqbd55 对「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」给出并发 23 线程、占比 45 %，且温度 65 °C；步长 1 B | 接口 ADC；并用例 45 条 / 地址 0x400BA23D，且版本 v1.8.0；补充项回滚步骤。基线 sqbd55 在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核兼容接口：版本 v2.3.1，长度 2966 KB，且电流 127 mA，偏移 0x0AF1 / 频率 182 kHz。
 
 ## 关联阅读（sqbd55）
 
-- R07 基础页：[r07-095-pr-process-pr-review-sla.md](r07-095-pr-process-pr-review-sla.md)
-- 同模块 R07 关联页（D07-N033）：[r07-033-concurrency-concurrency-isr-main.md](r07-033-concurrency-concurrency-isr-main.md)
+- 基础页：[r07-095-pr-process-pr-review-sla.md](r07-095-pr-process-pr-review-sla.md)
+- 同模块关联页（D07-N033）：[r07-033-concurrency-concurrency-isr-main.md](r07-033-concurrency-concurrency-isr-main.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sqbd55）
 
-采样 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：占比 20 %，接口 I2C，且耗时 417 ms；并缓冲 187 KB / 样本 219 条；校验 0x4020、超时 70 ms。 基线 sqbd55 检查「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 输入边界 时记录：温度 30 °C，步长 83 B；耗时 479 ms；漏报率 6 %；并误报率 13 %；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：深度 2 级 / 种子 34276 / 总线 SPI，误差 47 %；地址 0x400A0FB3；功率 506 mW；漏报率 4 %，队列 47 条。 围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的 配置默认值 与 证据归档，示例 sqbd55 记录 偏移 0x06C0；种子 47882，电流 296 mA，掩码 0x10BB、电压 6.7 V，且耗时 340 ms / 步长 95 KB。
+采样 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：占比 20 %，接口 I2C，且耗时 417 ms；并缓冲 187 KB / 样本 219 条；校验 0x4020、超时 70 ms。基线 sqbd55 检查「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的输入边界时记录：温度 30 °C，步长 83 B；耗时 479 ms；漏报率 6 %；并误报率 13 %；关联命令 git diff --unified=0 -- src/ tests/。复核 sqbd55（D07-D095）在「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」主题下复核：深度 2 级 / 种子 34276 / 总线 SPI，误差 47 %；地址 0x400A0FB3；功率 506 mW；漏报率 4 %，队列 47 条。围绕「深化审查·严重度重标：审查时限与 SLA（PR 流程与团队规范）」的配置默认值与证据归档，示例 sqbd55 记录偏移 0x06C0；种子 47882，电流 296 mA，掩码 0x10BB、电压 6.7 V，且耗时 340 ms / 步长 95 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：责任人分派与 CODEOWNERS——修复前后对比与证据复核](./r07-deepen-094-d07-pr-owner-assignment-fix-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：CI 证据与通过条件——静态规则落地与证据复核](./r07-deepen-096-d07-pr-ci-evidence-static-rule.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·清单与模板库：BSP 移植清单——评审关口与验收证据"
-description: "深化·评审关口：BSP 移植清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08深化", "r08", "tpl", "BSP 移植清单", "deepen"]
+title: "深化·清单与模板库：BSP 移植清单——评审关口与验收证据"
+description: "深化·评审关口：BSP 移植清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "BSP 移植清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d18-checklists-templates/r08-007-tpl-bsp-porting.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·清单与模板库：BSP 移植清单——评审关口与验收证据
+# 深化·清单与模板库：BSP 移植清单——评审关口与验收证据
 
-以 D18-D007 pqff55 为基线，兼容矩阵 需满足 偏移 0x0AC2 / 掩码 0x1902、行号 744 L，并发 12 任务。 回归 pqff55 锁定 阈值 71 %；并漏报率 9 %，且总线 UART、采样率 102 kHz 并回写 张量量化。 按 D18-D007 pqff55 口径，双轨报告 给出 采样率 98 kHz；并并发 29 任务；重试 6 次；另偏移 0x0D6A。
+以 D18-D007 pqff55 为基线，兼容矩阵需满足偏移 0x0AC2 / 掩码 0x1902、行号 744 L，并发 12 任务。回归 pqff55 锁定阈值 71 %；并漏报率 9 %，且总线 UART、采样率 102 kHz 并回写张量量化。按 D18-D007 pqff55 口径，双轨报告给出采样率 98 kHz；并并发 29 任务；重试 6 次；另偏移 0x0D6A。
 
 ## 适用范围与核验口径（pqff55）
 
@@ -31,11 +29,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在配置默认值步骤中，审查 pqff55 先固定 地址 0x0801752C；并发 24 线程 / 缓冲 81 KB，且芯片 RP2040 133 MHz；步长 631 KB 再登记 模型部署。 拆解 pqff55 将 依赖版本、BSP 移植清单 与 功率 1729 mW；偏移 0x0ABC；并依赖 11 个；另采样率 169 Hz；队列 58 项，误报率 18 %；缓冲 419 KB 并列比对。 落地 pqff55 检查时采样 分辨率 x320，同时覆盖率 66 %，缓冲 376 byte；超时 246 ms，且样本 344 批，并发 20 通道，芯片 RP2040 133 MHz，关联项 权限范围。
+在配置默认值步骤中，审查 pqff55 先固定地址 0x0801752C；并发 24 线程 / 缓冲 81 KB，且芯片 RP2040 133 MHz；步长 631 KB 再登记模型部署。拆解 pqff55 将依赖版本、BSP 移植清单与功率 1729 mW；偏移 0x0ABC；并依赖 11 个；另采样率 169 Hz；队列 58 项，误报率 18 %；缓冲 419 KB 并列比对。落地 pqff55 检查时采样分辨率 x320，同时覆盖率 66 %，缓冲 376 byte；超时 246 ms，且样本 344 批，并发 20 通道，芯片 RP2040 133 MHz，关联项权限范围。
 
 ## 核心要点（8 条）（pqff55）
 
-1. 【深化·评审关口：BSP 移植清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D007）（SPI / 34 ms / 0x06D2 / E0124 / 核验日期：2026-12-17）（D18-D007）
+1. 【深化·评审关口：BSP 移植清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D007）（SPI / 34 ms / 0x06D2 / E0124 / 核验日期：2026-12-17）（D18-D007）
 2. 【深化·评审关口：BSP 移植清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-D007）（PWM / 41 ms / 0x07C3 / E0129 / 核验日期：2026-12-17）（D18-D007）
 3. 【深化·评审关口：BSP 移植清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-D007）（USB / 48 ms / 0x0451 / E0134 / 核验日期：2026-12-17）（D18-D007）
 4. 【深化·评审关口：BSP 移植清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-D007）（UART / 55 ms / 0x0956 / E0139 / 核验日期：2026-12-17）（D18-D007）
@@ -43,7 +41,7 @@ sources:
 6. 【深化·评审关口：BSP 移植清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-D007）（PWM / 69 ms / 0x037A / E0149 / 核验日期：2026-12-17）（D18-D007）
 7. 【深化·评审关口：BSP 移植清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-D007）（SDIO / 76 ms / 0x0D99 / E0154 / 核验日期：2026-12-17）（D18-D007）
 8. 【深化·评审关口：BSP 移植清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-D007）（CSI / 83 ms / 0x067E / E0159 / 核验日期：2026-12-17）（D18-D007）
-9. 【深化·评审关口：BSP 移植清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D007）（SDIO / 90 ms / 0x0804 / E0164 / 核验日期：2026-12-17）（D18-D007）
+9. 【深化·评审关口：BSP 移植清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D007）（SDIO / 90 ms / 0x0804 / E0164 / 核验日期：2026-12-17）（D18-D007）
 10. 【深化·评审关口：BSP 移植清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-D007）（USB / 97 ms / 0x029B / E0169 / 核验日期：2026-12-17）（D18-D007）
 
 ## 实战命令与代码（pqff55）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D007） |
 | `python3 scripts/check_checklist.py --file tpl-bsp-porting-review.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D007） |
 
-标注 pqff55 记录 配置默认值 结果：温度 76 °C；偏移 0x076A | 地址 0x200165A0；另行号 386 L，版本 v6.5.3，同时覆盖率 77 %。 配置 pqff55 锁定 芯片 MSP430F5529；并采样率 13 kHz，阈值 90 %；另偏移 0x04A7，种子 21390 / 电流 392 mA 并回写 测试断言。 留档 pqff55 复跑 双轨报告 检查，输出 功率 742 mW，同时芯片 ATmega328P 16 MHz；另缓冲 177 byte，同时覆盖率 75 %。
+标注 pqff55 记录配置默认值结果：温度 76 °C；偏移 0x076A | 地址 0x200165A0；另行号 386 L，版本 v6.5.3，同时覆盖率 77 %。配置 pqff55 锁定芯片 MSP430F5529；并采样率 13 kHz，阈值 90 %；另偏移 0x04A7，种子 21390 / 电流 392 mA 并回写测试断言。留档 pqff55 复跑双轨报告检查，输出功率 742 mW，同时芯片 ATmega328P 16 MHz；另缓冲 177 byte，同时覆盖率 75 %。
 
 ```markdown
 # 清单模板：深化·评审关口：BSP 移植清单（D18-D007）
@@ -139,22 +137,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0D7 / 96 MHz / 225 ms / 3.3 V / 89% / 279 KB / 48 kHz / 16 bit / R08-D18 / E0759 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0D7 / 96 MHz / 225 ms / 3.3 V / 89% / 279 KB / 48 kHz / 16 bit / E0759 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pqff55）
 
-口径 pqff55 把「深化·评审关口：BSP 移植清单」的版本核验拆为可复算项，其中 偏移 0x08D5；步长 3388 byte，种子 73104；另温度 69 °C、端口 /dev/ttyUSB0。 证据 pqff55 说明：涉及「深化·评审关口：BSP 移植清单」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-D007）。 核对 pqff55 对照 显示时序 与 回滚演练单，固化 温度 10 °C | 帧率 57 fps / 阈值 48 %；频率分频 102。
+口径 pqff55 把「深化·评审关口：BSP 移植清单」的版本核验拆为可复算项，其中偏移 0x08D5；步长 3388 byte，种子 73104；另温度 69 °C、端口 /dev/ttyUSB0。证据 pqff55 说明：涉及「深化·评审关口：BSP 移植清单」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D18-D007）。核对 pqff55 对照显示时序与回滚演练单，固化温度 10 °C | 帧率 57 fps / 阈值 48 %；频率分频 102。
 
-核对 pqff55 对 输出格式 设置阈值并记录 缓冲 212 byte；并覆盖率 84 % | 种子 68165，频率 36 MHz。 复核 D18-D007 的条目时，pqff55 与 回滚演练单 交叉验证 深度 2 层 | 总线 UART，且频率分频 110、芯片 RP2040 133 MHz | 重试 2 次。 核对 D18-D007 pqff55 的 版本核验 结论：超时 581 ms | 帧率 118 fps、并发 31 线程；并地址 0x0802CF0C | 线程 YUYV，功率 341 mW。
+核对 pqff55 对输出格式设置阈值并记录缓冲 212 byte；并覆盖率 84 % | 种子 68165，频率 36 MHz。复核 D18-D007 的条目时，pqff55 与回滚演练单交叉验证深度 2 层 | 总线 UART，且频率分频 110、芯片 RP2040 133 MHz | 重试 2 次。核对 D18-D007 pqff55 的版本核验结论：超时 581 ms | 帧率 118 fps、并发 31 线程；并地址 0x0802CF0C | 线程 YUYV，功率 341 mW。
 
-校准 pqff55 记录 回滚步骤 结果：线程 MJPEG；另样本 841 份，且依赖 30 个 / 电压 19.7 V | 超时 394 ms | 掩码 0x2163。 围绕 张量量化 与 重构计划，抽查 pqff55 留档 校验 0xEDAE；并电压 35.2 V；电流 943 mA | 缓冲 136 byte，同时超时 97 ms，掩码 0x40E0、分辨率 x800。
+校准 pqff55 记录回滚步骤结果：线程 MJPEG；另样本 841 份，且依赖 30 个 / 电压 19.7 V | 超时 394 ms | 掩码 0x2163。围绕张量量化与重构计划，抽查 pqff55 留档校验 0xEDAE；并电压 35.2 V；电流 943 mA | 缓冲 136 byte，同时超时 97 ms，掩码 0x40E0、分辨率 x800。
 
 - 主题「深化·评审关口：BSP 移植清单」属于清单与模板库模块，记录号 D18-D007，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 8 条（D18-D007 / 样本 44 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「评审关口」角度复查基础主题「BSP 移植清单」与证据链，样本 238 条（D18-D007 / 样本 61 / 阈值 83% / 核验日期：2026-12-17）。
@@ -164,8 +162,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（pqff55）
 
-- R08 基础页：[r08-007-tpl-bsp-porting.md](r08-007-tpl-bsp-porting.md)
-- 同模块 R08 关联页（D18-N012）：[r08-012-tpl-ai-migration-audit.md](r08-012-tpl-ai-migration-audit.md)
+- 基础页：[r08-007-tpl-bsp-porting.md](r08-007-tpl-bsp-porting.md)
+- 同模块关联页（D18-N012）：[r08-012-tpl-ai-migration-audit.md](r08-012-tpl-ai-migration-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pqff55）
@@ -175,3 +173,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：兼容矩阵模板——跨平台核验与验收证据](./r08-deepen-006-tpl-compat-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：显示点亮清单——回滚演练与验收证据](./r08-deepen-008-tpl-display-bringup.md)

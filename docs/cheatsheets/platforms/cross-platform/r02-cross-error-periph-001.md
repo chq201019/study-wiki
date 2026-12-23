@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ MSP430G2 LaunchPad · R02-001）"
-description: "ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表：跨平台 PWM 通道配置对照；适用 ESP32-S3 ↔ MSP430G2 LaunchPad 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ MSP430G2 LaunchPad）"
+description: "ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表：跨平台 PWM 通道配置对照；适用 ESP32-S3 ↔ MSP430G2 LaunchPad 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-error"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ MSP430G2 LaunchPad / ESP32-S3 ↔ MSP430G2 LaunchPad / ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x2xx Family User's Guide SLAU144"
 ---
 
-# 跨平台错误码对照｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ MSP430G2 LaunchPad · R02-001）
+# 跨平台错误码对照｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ MSP430G2 LaunchPad）
 
-> **适用型号/版本**：ESP32-S3 ↔ MSP430G2 LaunchPad（代表：ESP32-S3 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-S3 ↔ MSP430G2 LaunchPad（代表：ESP32-S3 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · 跨平台 PWM 通道设定对照**：TIMER1_A0_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（跨平台 PWM 通道设定对照）**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ MSP430G2 LaunchPad；Timer_A 无输出（OUTMOD/CCR0 设定或 PxSEL 未设） 是「跨平台 PWM 通道设定对照」高发异常；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **跨平台 PWM 通道设置对照｜调试观测与读回**：运用 msp430-objdump -d firmware.elf | grep -A12 PORT1、mspdebug tilib 'prog firmware.elf'（MSP-FET） 或调试器读回 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与外设状态寄存器；结合 GPIO3（strapping，JTAG 选择） 的实测波形/电平判断是设置故障还是电气故障。
-11. **跨平台 PWM 通道设定对照 / 迁移与兼容性复核**：本篇为跨平台对照，涉及 ESP32-S3 与 MSP430G2 LaunchPad 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 MSP430G2 LaunchPad：P2DIR/P2OUT/P2IN/P2REN/P2SEL/P2SEL2 等目标寄存器逐项测试。
+11. **跨平台 PWM 通道设定对照 / 迁移与兼容性复核**：本篇为跨平台对照，涉及 ESP32-S3 与 MSP430G2 LaunchPad 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 MSP430G2 LaunchPad：P2DIR/P2OUT/P2IN/P2REN/P2SEL/P2SEL2 等目标寄存器逐项测试。
 12. **来源与边界说明 · 跨平台 PWM 通道设定对照**：核验日期 2026-12-16；参照 Texas Instruments MSP430G2553 Datasheet SLAS735（Ports/Timer_A/WDT/Clock/ADC） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ MSP430G2 LaunchPad · R02-001
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ MSP430G2 LaunchPad · 
 // 主题: 跨平台 PWM 通道配置对照 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 参考: GPIO3（strapping，JTAG 选择）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### MSP430G2 LaunchPad 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · ESP32-S3 ↔ MSP430G2 LaunchPad · R02-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · ESP32-S3 ↔ MSP430G2 LaunchPad · 
  * 主题: 跨平台 PWM 通道配置对照 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -102,7 +100,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ MSP430G2 LaunchPad（ESP32-S3 ↔ MSP430G2 LaunchPad）的「跨平台 PWM 通道设置对照」时，把 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 作为入口、nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作为交叉复核项，按对照表与代码片段做最小复验。 本表为跨平台对照，涉及 ESP32-S3 与 MSP430G2 LaunchPad 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ MSP430G2 LaunchPad（ESP32-S3 ↔ MSP430G2 LaunchPad）的「跨平台 PWM 通道设置对照」时，把 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 作为入口、nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作为交叉复核项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 ESP32-S3 与 MSP430G2 LaunchPad 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,21 +114,21 @@ void r02_pwm_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 MSP430G2 LaunchPad 两侧；迁移前先查验本表「跨平台 PWM 通道设定对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ MSP430G2 LaunchPad）：围绕「跨平台 PWM 通道设定对照」在 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 上搭建最小复验，记录 `openocd -f board/esp32s3-builtin.cfg` 的输出，并复核 `MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL` 的读回值。
-- 任务 B：以 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作交叉查验，对照 `TIMG_T0ALARMHI_REG` 与 `ADC10_VECTOR` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作交叉查验，对照 `TIMG_T0ALARMHI_REG` 与 `ADC10_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: rmt_new_tx_channel: no free channels」边界场景，按本篇定位步骤排查并用 `idf.py flash` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ MSP430G2 LaunchPad｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ MSP430G2 LaunchPad｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-S3 ↔ MSP430G2 LaunchPad | ESP32-S3 ↔ MSP430G2 LaunchPad
+#  复核命令单 | ESP32-S3 ↔ MSP430G2 LaunchPad | ESP32-S3 ↔ MSP430G2 LaunchPad
 # 主题: 跨平台 PWM 通道配置对照 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
 mspdebug rf2500 'erase'
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -149,4 +147,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-error-periph-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-periph-002.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜STM32F4 ↔ nRF52 错误码速查表：Flash/FRAM/EEPRO](./r02-cross-error-error-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-S3 ↔ MSP430F5529 外设/寄存器速查表：跨平台死区/](./r02-cross-error-periph-002.md)

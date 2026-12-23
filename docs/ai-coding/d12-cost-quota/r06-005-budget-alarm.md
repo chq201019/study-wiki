@@ -1,9 +1,8 @@
 ---
 title: "成本与配额：预算告警与熔断"
-description: "预算告警与熔断：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "新写", "r06", "budget"]
+description: "预算告警与熔断：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -16,7 +15,7 @@ sources:
 
 # 成本与配额：预算告警与熔断
 
-样例 nexh25：温度 79 °C，时钟 204 MHz，偏移 0xF802，重试 4 次，样本 27 份。 示例 nexh25：步长 63 B，接口 SPI，电流 266 mA，重试 2 轮，总线 SPI；主题 预算告警与熔断。 核对 nexh25：功率 81 mW、偏移 0x0C32、接口 DMA、样本 72 组。
+样例 nexh25：温度 79 °C，时钟 204 MHz，偏移 0xF802，重试 4 次，样本 27 份。示例 nexh25：步长 63 B，接口 SPI，电流 266 mA，重试 2 轮，总线 SPI；主题预算告警与熔断。核对 nexh25：功率 81 mW、偏移 0x0C32、接口 DMA、样本 72 组。
 
 ## 适用范围与核验口径（psdeho）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nexh25：电流 105 mA，接口 CAN，重试 3 轮，超时 226 ms。 口径 nexh25：偏移 0xD8DF；时钟 128 MHz；频率 223 kHz；校验 0x7C67。 基线 nexh25：接口 CAN；掩码 0x7716；偏移 0xF802；总线 I2C；阈值 83 %；功率 528 mW。
+记录 nexh25：电流 105 mA，接口 CAN，重试 3 轮，超时 226 ms。口径 nexh25：偏移 0xD8DF；时钟 128 MHz；频率 223 kHz；校验 0x7C67。基线 nexh25：接口 CAN；掩码 0x7716；偏移 0xF802；总线 I2C；阈值 83 %；功率 528 mW。
 
 ## 核心要点（8 条）（psdeho）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-new-005） |
 | `python3 -m cost.budget --project budget-alarm --limit 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-new-005） |
 
-复核 nexh25：重试 2 轮，阈值 78 %，超时 313 ms，功率 649 mW。 对照 nexh25：总线 DMA、样本 97 份、超时 224 ms、步长 55 KB、阈值 62 %。 复核 nexh25：重试 5 轮，时钟 178 MHz，超时 135 ms，功率 413 mW，步长 41 KB，样本 80 份。
+复核 nexh25：重试 2 轮，阈值 78 %，超时 313 ms，功率 649 mW。对照 nexh25：总线 DMA、样本 97 份、超时 224 ms、步长 55 KB、阈值 62 %。复核 nexh25：重试 5 轮，时钟 178 MHz，超时 135 ms，功率 413 mW，步长 41 KB，样本 80 份。
 
 ```python
 # 主题：预算告警与熔断（D12-new-005）
@@ -141,27 +140,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070B6 / 72 MHz / 192 ms / 3.4 V / 80% / 246 KB / R06-D12 / E0890 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070B6 / 72 MHz / 192 ms / 3.4 V / 80% / 246 KB / E0890 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（psdeho）
 
-对照 nexh25：样本 86 条；时钟 224 MHz；总线 UART；偏移 0x6BDB；重试 7 次。 记录 nexh25：步长 3 KB；时钟 186 MHz；电流 209 mA；样本 78 份；总线 SPI；超时 262 ms。 对照 nexh25：样本 81 组，超时 132 ms，温度 86 °C，校验 0x7C67，总线 PWM，功率 343 mW；命令 python3 -m token.budget --input 12000 --output 150。
+对照 nexh25：样本 86 条；时钟 224 MHz；总线 UART；偏移 0x6BDB；重试 7 次。记录 nexh25：步长 3 KB；时钟 186 MHz；电流 209 mA；样本 78 份；总线 SPI；超时 262 ms。对照 nexh25：样本 81 组，超时 132 ms，温度 86 °C，校验 0x7C67，总线 PWM，功率 343 mW；命令 python3 -m token.budget --input 12000 --output 150。
 
-基线 nexh25：步长 12 B；温度 84 °C；重试 3 次；校验 0x7C67。 配置 nexh25：校验 0x6144；阈值 75 %；总线 DMA；掩码 0x44F5。 基线 nexh25：偏移 0xD8DF、电压 2.9 V、频率 239 kHz、掩码 0x44F5、校验 0x7EAF。
+基线 nexh25：步长 12 B；温度 84 °C；重试 3 次；校验 0x7C67。配置 nexh25：校验 0x6144；阈值 75 %；总线 DMA；掩码 0x44F5。基线 nexh25：偏移 0xD8DF、电压 2.9 V、频率 239 kHz、掩码 0x44F5、校验 0x7EAF。
 
-核对 nexh25：总线 DMA、步长 36 KB、功率 556 mW、时钟 174 MHz。 基线 nexh25：超时 549 ms、掩码 0x7716、样本 116 组、步长 12 KB、时钟 47 MHz。 示例 nexh25：频率 548 kHz，时钟 154 MHz，超时 570 ms，接口 UART，偏移 0x353D，掩码 0xD3F5。 核对 nexh25：电流 876 mA，样本 14 组，步长 20 KB，频率 565 kHz。 核对 nexh25：重试 6 次、步长 59 KB、样本 78 组、频率 343 kHz。
+核对 nexh25：总线 DMA、步长 36 KB、功率 556 mW、时钟 174 MHz。基线 nexh25：超时 549 ms、掩码 0x7716、样本 116 组、步长 12 KB、时钟 47 MHz。示例 nexh25：频率 548 kHz，时钟 154 MHz，超时 570 ms，接口 UART，偏移 0x353D，掩码 0xD3F5。核对 nexh25：电流 876 mA，样本 14 组，步长 20 KB，频率 565 kHz。核对 nexh25：重试 6 次、步长 59 KB、样本 78 组、频率 343 kHz。
 
 ## 关联阅读（psdeho）
 
-- R06 配套深化页：[r06-deepen-005-budget-alarm.md](r06-deepen-005-budget-alarm.md)
-- 同模块 R06 关联页（D12-new-002）：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
+- 配套深化页：[r06-deepen-005-budget-alarm.md](r06-deepen-005-budget-alarm.md)
+- 同模块关联页（D12-new-002）：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（psdeho）
 
-验收 nexh25：校验 0x6144、偏移 0x0C32、温度 23 °C、时钟 221 MHz。 复核 nexh25：掩码 0x406F、样本 52 份、电流 498 mA、重试 6 次、时钟 233 MHz。 复核 nexh25：电压 2.5 V；重试 8 次；阈值 69 %；总线 I2C；掩码 0xC656；偏移 0x6E9E。 基线 nexh25：温度 60 °C；偏移 0x0C32；电流 65 mA；重试 6 轮。 提醒 nexh25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「预算告警与熔断」记录不符以官方最新页面为准。 核对 nexh25：记录 D12-new-005 的主题为「预算告警与熔断」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+验收 nexh25：校验 0x6144、偏移 0x0C32、温度 23 °C、时钟 221 MHz。复核 nexh25：掩码 0x406F、样本 52 份、电流 498 mA、重试 6 次、时钟 233 MHz。复核 nexh25：电压 2.5 V；重试 8 次；阈值 69 %；总线 I2C；掩码 0xC656；偏移 0x6E9E。基线 nexh25：温度 60 °C；偏移 0x0C32；电流 65 mA；重试 6 轮。提醒 nexh25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「预算告警与熔断」记录不符以官方最新页面为准。核对 nexh25：记录 D12-new-005 的主题为「预算告警与熔断」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter Pricing：[https://openrouter.ai/pricing](https://openrouter.ai/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：批量测试生成编排](./r06-004-batch-test-gen.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：团队配额池](./r06-006-team-quota-pool.md)

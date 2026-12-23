@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：SPI DMA 吞吐测试与性能命令（Allwinner A64（Pine64/Orange Pi Win） · R03-008）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：SPI DMA 吞吐测试与性能命令；适用 Allwinner A64（Pine64/Orange Pi Win） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：SPI DMA 吞吐测试与性能命令（Allwinner A64（Pine64/Orange Pi Win））"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：SPI DMA 吞吐测试与性能命令；适用 Allwinner A64（Pine64/Orange Pi Win） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/allwinner"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "allwinner"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner A64（Pine64/Orange Pi Win） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：SPI DMA 吞吐测试与性能命令（Allwinner A64（Pine64/Orange Pi Win） · R03-008）
+# 全志 H3/H6/A64/D1 工具链命令速查表：SPI DMA 吞吐测试与性能命令（Allwinner A64（Pine64/Orange Pi Win））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner A64（Pine64/Orange Pi Win））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner A64（Pine64/Orange Pi Win））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI DMA 吞吐测试与性能命令） | `gpioget -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi | R03-008 焦点: SPI TFT（spidev + GPIO 控制）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI DMA 吞吐测试与性能命令） | `gpioset -c gpiochip0 6=1` | Linux 6.1/6.6 mainline（pinctrl-sunxi | R03-008 焦点: SPI0/SPI1 CLK/MOSI/MISO/CS 按 pinctrl-sunxi 与板级 DT；版本 2026-12-16 核验 |
-| 烧录/下载（SPI DMA 吞吐测试与性能命令） | `gpiomon -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi | R03-008 焦点: SPI NOR 启动占用引脚不得外接；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI DMA 吞吐测试与性能命令） | `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` | Linux 6.1/6.6 mainline（pinctrl-sunxi | R03-008 焦点: PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI DMA 吞吐测试与性能命令） | `cat /sys/kernel/debug/pinctrl/*/pinmux-pins` | Linux 6.1/6.6 mainline（pinctrl-sunxi | R03-008 焦点: I2C/SPI/UART/TWI 复用引脚；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI DMA 吞吐测试与性能命令） | `gpioget -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi | 焦点: SPI TFT（spidev + GPIO 控制）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI DMA 吞吐测试与性能命令） | `gpioset -c gpiochip0 6=1` | Linux 6.1/6.6 mainline（pinctrl-sunxi | 焦点: SPI0/SPI1 CLK/MOSI/MISO/CS 按 pinctrl-sunxi 与板级 DT；版本 2026-12-16 核验 |
+| 烧录/下载（SPI DMA 吞吐测试与性能命令） | `gpiomon -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi | 焦点: SPI NOR 启动占用引脚不得外接；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI DMA 吞吐测试与性能命令） | `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` | Linux 6.1/6.6 mainline（pinctrl-sunxi | 焦点: PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI DMA 吞吐测试与性能命令） | `cat /sys/kernel/debug/pinctrl/*/pinmux-pins` | Linux 6.1/6.6 mainline（pinctrl-sunxi | 焦点: I2C/SPI/UART/TWI 复用引脚；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-008 · 全志 H3/H6/A64/D1 · SPI 工具链 | 核验日期 2026-12-16
+#  · 全志 H3/H6/A64/D1 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x
 dmesg | grep -i sunxi
 xfel version（D1 HID/FEL 工具）
@@ -73,12 +71,12 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
 gpioset -c gpiochip0 6=1
-echo 'verify R03-008 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Allwinner A64（Pine64/Orange Pi Win） 的「SPI DMA 吞吐测试与性能命令」查验清单查验 gpioget -c gpiochip0 6 与 gpiomon -c gpiochip0 6，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Allwinner A64（Pine64/Orange Pi Win） 的「SPI DMA 吞吐测试与性能命令」查验清单查验 gpioget -c gpiochip0 6 与 gpiomon -c gpiochip0 6，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-008 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI DMA 吞吐测试与性能命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（Allwinner A64（Pine64/Orange Pi Win））：围绕「SPI DMA 吞吐测试与性能命令」在 gpioget -c gpiochip0 6 上搭建最小复验，记录 `gpioset -c gpiochip0 6=1` 的输出，并查验 `spi-core` 的读回值。
-- 任务 B：以 gpiomon -c gpiochip0 6 作交叉排查，对照 `DT spi 节点` 与 `SPI TFT（spidev + GPIO 控制）` 排查波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 gpiomon -c gpiochip0 6 作交叉排查，对照 `DT spi 节点` 与 `SPI TFT（spidev + GPIO 控制）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「/dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用）」边界场景，按本页定位步骤排查并用 `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Allwinner A64（Pine64/Orange Pi Win）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 Allwinner A64（Pine64/Orange Pi Win）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner A64（Pine64/Orange Pi Win）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner A64（Pine64/Orange Pi Win）
 # 主题: SPI DMA 吞吐测试与性能命令 | 总线: SPI | 焦点: gpioget -c gpiochip0 6
 ls /sys/class/pwm/
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI NOR 启动占用引脚不得外接；I2C/SPI/UART/TWI 复用引脚 | gpioget -c gpiochip0 6 / gpiomon -c gpiochip0 6 复用与电平核对 | R03-008-P476 |
-| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x45；按 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree 读回 | R03-008-R970 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T002 |
-| 错误注入与恢复 | 主线与 BSP 设备树引脚/节点不一致 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-008-E410 |
-| 复核命令与证据 | `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` | Allwinner A64（Pine64/Orange Pi Win）；保留日志/抓包/寄存器读回 | R03-008-C653 |
+| 本页引脚组合 | SPI NOR 启动占用引脚不得外接；I2C/SPI/UART/TWI 复用引脚 | gpioget -c gpiochip0 6 / gpiomon -c gpiochip0 6 复用与电平核对 | |
+| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x45；按 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | 主线与 BSP 设备树引脚/节点不一致 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` | Allwinner A64（Pine64/Orange Pi Win）；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：SPI NOR 启动占用引脚不得外接 → spidev → 主线与 BSP 设备树引脚/节点不一致 → `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-allwinner-spi-1001；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xF7 0x3C 0xC8 0xD5` | SPI 命令/回读字节比对 | R03-008-V903 |
-| V2 | `0x9F 0x45 0x3B 0xD8 0xA5` | SPI 命令/回读字节比对 | R03-008-V690 |
-| V3 | `0x9F 0x8C 0x40 0x0F 0xBE` | SPI 命令/回读字节比对 | R03-008-V641 |
-| V4 | `0x9F 0x13 0xA0 0x91 0x20` | SPI 命令/回读字节比对 | R03-008-V882 |
-| V5 | `0x9F 0xC2 0xD2 0xAE 0xA2` | SPI 命令/回读字节比对 | R03-008-V384 |
-| V6 | `0x9F 0x4C 0xF9 0xBB 0x67` | SPI 命令/回读字节比对 | R03-008-V610 |
-| V7 | `0x9F 0x1D 0xB3 0xF6 0x6D` | SPI 命令/回读字节比对 | R03-008-V345 |
-| V8 | `0x9F 0xD9 0x6C 0xD1 0x31` | SPI 命令/回读字节比对 | R03-008-V052 |
+| V1 | `0x9F 0xF7 0x3C 0xC8 0xD5` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x45 0x3B 0xD8 0xA5` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x8C 0x40 0x0F 0xBE` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x13 0xA0 0x91 0x20` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xC2 0xD2 0xAE 0xA2` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x4C 0xF9 0xBB 0x67` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x1D 0xB3 0xF6 0x6D` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xD9 0x6C 0xD1 0x31` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x45; SPEED=200000; BITRATE=125k; SAMPLE=81; TIMEOUT_MS=35
-echo 'R03-008 spi allwinner 751933'
+echo ' spi allwinner 751933'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-008 spi allwinner 751933'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-allwinner-toolchain-009.md)
-- [上一轮同类速查表 R02](./r02-allwinner-toolchain-008.md)
+- [相关速查表：（同系列同表型）](./r03-allwinner-toolchain-009.md)
+- [上一轮同类速查表](./r02-allwinner-toolchain-008.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（Allw](./r03-allwinner-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：SPI 设备树/spidev 测试命令（All](./r03-allwinner-toolchain-009.md)

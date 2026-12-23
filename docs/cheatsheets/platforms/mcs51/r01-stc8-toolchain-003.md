@@ -1,15 +1,13 @@
 ---
-title: "STC8 工具链命令速查表：stcgal STC8 选项/波特率（STC8A8K64S4A12 · R01-003）"
-description: "STC8 工具链命令速查表：stcgal STC8 选项/波特率；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 工具链命令速查表：stcgal STC8 选项/波特率（STC8A8K64S4A12）"
+description: "STC8 工具链命令速查表：stcgal STC8 选项/波特率；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64S4A12 / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC8 工具链命令速查表：stcgal STC8 选项/波特率（STC8A8K64S4A12 · R01-003）
+# STC8 工具链命令速查表：stcgal STC8 选项/波特率（STC8A8K64S4A12）
 
-> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -53,7 +51,7 @@ sources:
 | 任务 | 命令 | 适用版本 | 备注/边界 |
 | --- | --- | --- | --- |
 | stcgal STC8 选项/波特率 | stcgal -P stc8 -b 115200 -p /dev/ttyUSB0 -a main.hex | stcgal 1.6 | STC8H/8G/8A 协议支持确认；失败降波特率；冷启动上电时序 |
-| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
+| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
 | SDCC 编译 | sdcc -mmcs51 --model-large main.c | SDCC 4.4.0 | 开源跨平台；语法与 Keil 不同；--model-large 使用 XDATA |
 | stcgal 波特率/选项 | stcgal -P stc8 -b 115200 -p /dev/ttyUSB0 main.hex | stcgal 1.6 | 下载失败降波特率；选项字节（IRC/复位脚/WDT）谨慎；保留 ISP 脚 |
 | 串口监控 | minicom -D /dev/ttyUSB0 -b 9600 | minicom 2.9 | 5V TTL；确认单片机发送格式与波特率；退出 Ctrl+A Ctrl+Q |
@@ -107,3 +105,7 @@ minicom -D /dev/ttyUSB0 -b 9600
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc8-toolchain-006](./r01-stc8-toolchain-006.md)
+
+---
+
+**上一篇**：[STC8 工具链命令速查表：Keil 头文件配置（STC8G1K08A）](./r01-stc8-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 工具链命令速查表：STC8 USB 下载检查（STC8H4K64TL](./r01-stc8-toolchain-004.md)

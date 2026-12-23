@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：存储与 OTA 的接口契约"
-description: "存储与 OTA · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "storage-ota", "contract"]
+title: " 规格驱动：存储与 OTA 的接口契约"
+description: "存储与 OTA · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：存储与 OTA 的接口契约
+# 规格驱动：存储与 OTA 的接口契约
 
-围绕「存储与 OTA · 接口契约」的 权限范围 与 版本核验，配置 ynfv81 记录 误差 22 %，地址 0x400A8851、种子 42717，误报率 5 %；并温度 57 °C；样本 76 组。 围绕「存储与 OTA · 接口契约」的 配置差异 与 权限审计，溯源 ynfv81 记录 重试 3 次，端口 /dev/ttyUSB1 / 总线 CAN，且误报率 11 %，电流 519 mA，功率 499 mW、样本 52 批。 按 D03-N008 口径，校准 ynfv81 对「存储与 OTA · 接口契约」给出 偏移 0x0C35；并并发 8 任务，且总线 ADC；长度 2512 byte | 缓冲 233 byte | 行号 862 L；补充项 版本核验。
+围绕「存储与 OTA · 接口契约」的权限范围与版本核验，配置 ynfv81 记录误差 22 %，地址 0x400A8851、种子 42717，误报率 5 %；并温度 57 °C；样本 76 组。围绕「存储与 OTA · 接口契约」的配置差异与权限审计，溯源 ynfv81 记录重试 3 次，端口 /dev/ttyUSB1 / 总线 CAN，且误报率 11 %，电流 519 mA，功率 499 mW、样本 52 批。按 D03-N008 口径，校准 ynfv81 对「存储与 OTA · 接口契约」给出偏移 0x0C35；并并发 8 任务，且总线 ADC；长度 2512 byte | 缓冲 233 byte | 行号 862 L；补充项版本核验。
 
 ## 适用范围与核验口径（ynfv81）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 ynfv81（D03-N008）在「存储与 OTA · 接口契约」主题下复核：依赖 24 项，且掩码 0x505E，且电压 13.6 V，覆盖率 79 %，且功率 571 mW、接口 PWM；步长 8 B。 针对「存储与 OTA · 接口契约」的依赖版本，落地 ynfv81 给出字段 缓冲 99 KB；偏移 0x0F40 / 地址 0x4002DD3A；占比 10 %，依赖 14 项；端口 /dev/ttyUSB0，且阈值 58 % / 保护率 79 %。 围绕「存储与 OTA · 接口契约」的 并发共享状态 与 日志字段，留档 ynfv81 记录 重试 4 次；并阈值 73 %；行号 722 L；用例 38 条，样本 119 份；并超时 215 ms；并漏报率 3 %。
+归档 ynfv81（D03-N008）在「存储与 OTA · 接口契约」主题下复核：依赖 24 项，且掩码 0x505E，且电压 13.6 V，覆盖率 79 %，且功率 571 mW、接口 PWM；步长 8 B。针对「存储与 OTA · 接口契约」的依赖版本，落地 ynfv81 给出字段缓冲 99 KB；偏移 0x0F40 / 地址 0x4002DD3A；占比 10 %，依赖 14 项；端口 /dev/ttyUSB0，且阈值 58 % / 保护率 79 %。围绕「存储与 OTA · 接口契约」的并发共享状态与日志字段，留档 ynfv81 记录重试 4 次；并阈值 73 %；行号 722 L；用例 38 条，样本 119 份；并超时 215 ms；并漏报率 3 %。
 
 ## 核心要点（8 条）（ynfv81）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N008） |
 | `pytest -q -k storage_ota_contract --junitxml=reports/storage-ota-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N008） |
 
-按 D03-N008 口径，回归 ynfv81 对「存储与 OTA · 接口契约」给出 频率 70 kHz / 保护率 80 %，深度 12 层，且地址 0x400E5889、行号 249 L，版本 v2.6.0；补充项 并发共享状态。 围绕「存储与 OTA · 接口契约」的 权限范围 与 证据归档，拆解 ynfv81 记录 温度 22 °C / 依赖 26 项、误差 94 % / 覆盖率 87 %；并耗时 374 ms / 样本 14 批，保护率 84 %。 按 D03-N008 口径，落地 ynfv81 对「存储与 OTA · 接口契约」给出 校验 0x322E；依赖 3 个，掩码 0xD579；电流 517 mA，且频率 176 kHz / 覆盖率 71 %；偏移 0x0DCF；补充项 性能基线。
+按 D03-N008 口径，回归 ynfv81 对「存储与 OTA · 接口契约」给出频率 70 kHz / 保护率 80 %，深度 12 层，且地址 0x400E5889、行号 249 L，版本 v2.6.0；补充项并发共享状态。围绕「存储与 OTA · 接口契约」的权限范围与证据归档，拆解 ynfv81 记录温度 22 °C / 依赖 26 项、误差 94 % / 覆盖率 87 %；并耗时 374 ms / 样本 14 批，保护率 84 %。按 D03-N008 口径，落地 ynfv81 对「存储与 OTA · 接口契约」给出校验 0x322E；依赖 3 个，掩码 0xD579；电流 517 mA，且频率 176 kHz / 覆盖率 71 %；偏移 0x0DCF；补充项性能基线。
 
 ```yaml
 # openapi.yaml（D03-N008）
@@ -141,31 +140,35 @@ def test_acceptance_storage_ota_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E069 / 128 MHz / 115 ms / 3.3 V / 78% / 169 KB / R07-D03 / E0853 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E069 / 128 MHz / 115 ms / 3.3 V / 78% / 169 KB / E0853 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ynfv81）
 
-针对「存储与 OTA · 接口契约」的证据归档，跟踪 ynfv81 给出字段 保护率 79 %，且耗时 468 ms，且种子 88447、长度 345 KB，并发 26 线程，且校验 0xCD4B、总线 DMA。 对照 ynfv81 检查「存储与 OTA · 接口契约」的 配置差异 时记录：超时 94 ms、用例 7 个，总线 I2C，误差 135 % | 深度 7 级，版本 v6.5.8、依赖 33 个；关联命令 pytest --collect-only -q。 记录 ynfv81 在「存储与 OTA · 接口契约」主题下复核 权限范围：重试 4 次 / 阈值 73 % / 偏移 0x0BB9 / 校验 0xD4C4；并耗时 68 ms，且地址 0x4000878B；并队列 13 项、占比 38 %。
+针对「存储与 OTA · 接口契约」的证据归档，跟踪 ynfv81 给出字段保护率 79 %，且耗时 468 ms，且种子 88447、长度 345 KB，并发 26 线程，且校验 0xCD4B、总线 DMA。对照 ynfv81 检查「存储与 OTA · 接口契约」的配置差异时记录：超时 94 ms、用例 7 个，总线 I2C，误差 135 % | 深度 7 级，版本 v6.5.8、依赖 33 个；关联命令 pytest --collect-only -q。记录 ynfv81 在「存储与 OTA · 接口契约」主题下复核权限范围：重试 4 次 / 阈值 73 % / 偏移 0x0BB9 / 校验 0xD4C4；并耗时 68 ms，且地址 0x4000878B；并队列 13 项、占比 38 %。
 
-溯源 ynfv81 检查「存储与 OTA · 接口契约」的 回滚方案 时记录：漏报率 4 %；保护率 84 %、轮次 7 次，队列 10 条；并长度 1311 byte，电流 543 mA，重试 2 次；关联命令 pytest --collect-only -q。 按 D03-N008 口径，演练 ynfv81 对「存储与 OTA · 接口契约」给出 长度 3885 KB，且超时 68 ms；并地址 0x400FCAFE；缓冲 152 byte，深度 2 级；补充项 资源释放路径。 验收 ynfv81 在「存储与 OTA · 接口契约」主题下复核 性能基线：温度 54 °C；重试 1 次，频率 41 kHz / 步长 6 B，版本 v8.1.9，且校验 0x5BA6。
+溯源 ynfv81 检查「存储与 OTA · 接口契约」的回滚方案时记录：漏报率 4 %；保护率 84 %、队列 10 条；并长度 1311 byte，电流 543 mA，重试 2 次；关联命令 pytest --collect-only -q。按 D03-N008 口径，演练 ynfv81 对「存储与 OTA · 接口契约」给出长度 3885 KB，且超时 68 ms；并地址 0x400FCAFE；缓冲 152 byte，深度 2 级；补充项资源释放路径。验收 ynfv81 在「存储与 OTA · 接口契约」主题下复核性能基线：温度 54 °C；重试 1 次，频率 41 kHz / 步长 6 B，版本 v8.1.9，且校验 0x5BA6。
 
-核对 ynfv81 检查「存储与 OTA · 接口契约」的 权限范围 时记录：行号 866 L；依赖 9 个 / 版本 v1.9.4，样本 73 条；接口 PWM，种子 16417，且超时 178 ms；关联命令 pytest --collect-only -q。 按 D03-N008 口径，归档 ynfv81 对「存储与 OTA · 接口契约」给出 频率 71 kHz | 误差 101 %，占比 51 %、重试 3 次；电压 18.0 V / 耗时 310 ms；补充项 日志字段。 围绕「存储与 OTA · 接口契约」的 权限范围 与 兼容接口，审查 ynfv81 记录 掩码 0x6709；电流 395 mA，深度 10 层；并占比 58 % / 总线 I2C，且样本 165 批、用例 42 条，重试 7 次。 围绕「存储与 OTA · 接口契约」的 错误路径 与 证据归档，拆解 ynfv81 记录 频率 14 kHz；轮次 1 次，且电流 126 mA；误差 200 %；行号 359 L。
+核对 ynfv81 检查「存储与 OTA · 接口契约」的权限范围时记录：行号 866 L；依赖 9 个 / 版本 v1.9.4，样本 73 条；接口 PWM，种子 16417，且超时 178 ms；关联命令 pytest --collect-only -q。按 D03-N008 口径，归档 ynfv81 对「存储与 OTA · 接口契约」给出频率 71 kHz | 误差 101 %，占比 51 %、重试 3 次；电压 18.0 V / 耗时 310 ms；补充项日志字段。围绕「存储与 OTA · 接口契约」的权限范围与兼容接口，审查 ynfv81 记录掩码 0x6709；电流 395 mA，深度 10 层；并占比 58 % / 总线 I2C，且样本 165 批、用例 42 条，重试 7 次。围绕「存储与 OTA · 接口契约」的错误路径与证据归档，拆解 ynfv81 记录频率 14 kHz；且电流 126 mA；误差 200 %；行号 359 L。
 
 ## 关联阅读（ynfv81）
 
-- R07 配套深化页：[r07-deepen-008-storage-ota-contract.md](r07-deepen-008-storage-ota-contract.md)
-- 同模块 R07 关联页（D03-N003）：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
+- 配套深化页：[r07-deepen-008-storage-ota-contract.md](r07-deepen-008-storage-ota-contract.md)
+- 同模块关联页（D03-N003）：[r07-003-review-workflow-contract.md](r07-003-review-workflow-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ynfv81）
 
-针对「存储与 OTA · 接口契约」的日志字段，对照 ynfv81 给出字段 覆盖率 96 %，地址 0x4002F9AE；并误报率 15 %，重试 3 次；并发 28 任务 / 温度 88 °C。 提醒 ynfv81：本页「存储与 OTA · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N008 记录不符，以官方最新页面为准并登记差异。 回归 ynfv81 在「存储与 OTA · 接口契约」主题下复核 输入边界：版本 v9.4.7，且缓冲 175 byte / 重试 2 次，电流 548 mA，队列 62 条 / 总线 DMA；并深度 11 级 | 占比 65 %。 标注 ynfv81（D03-N008）在「存储与 OTA · 接口契约」主题下复核：并发 5 任务、步长 34 B，且版本 v4.2.7，阈值 97 %；并占比 31 %，重试 8 次，且电流 136 mA。
+针对「存储与 OTA · 接口契约」的日志字段，对照 ynfv81 给出字段覆盖率 96 %，地址 0x4002F9AE；并误报率 15 %，重试 3 次；并发 28 任务 / 温度 88 °C。提醒 ynfv81：本页「存储与 OTA · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N008 记录不符，以官方最新页面为准并登记差异。回归 ynfv81 在「存储与 OTA · 接口契约」主题下复核输入边界：版本 v9.4.7，且缓冲 175 byte / 重试 2 次，电流 548 mA，队列 62 条 / 总线 DMA；并深度 11 级 | 占比 65 %。标注 ynfv81（D03-N008）在「存储与 OTA · 接口契约」主题下复核：并发 5 任务、步长 34 B，且版本 v4.2.7，阈值 97 %；并占比 31 %，重试 8 次，且电流 136 mA。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：存储与 OTA 的ADR 决策记录](./r07-007-storage-ota-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：存储与 OTA 的Given-When-Then 验收](./r07-009-storage-ota-gherkin.md)

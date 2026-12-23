@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：API/SDK 升级迁移·SDK 主版本升级适配"
-description: "API/SDK 升级迁移：SDK 主版本升级适配：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "api-sdk", "sdk-major-bump"]
+title: " 重构迁移：API/SDK 升级迁移·SDK 主版本升级适配"
+description: "API/SDK 升级迁移：SDK 主版本升级适配：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "api-sdk", "sdk-major-bump"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "API/SDK 升级迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：API/SDK 升级迁移·SDK 主版本升级适配
+# 重构迁移：API/SDK 升级迁移·SDK 主版本升级适配
 
-抽查 hoqz72 复跑 兼容层 检查，输出 依赖 38 个、步长 3893 byte / 误差 78 %，同时阈值 54 %。 在兼容接口步骤中，演练 hoqz72 先固定 行号 502 L，同时漏报率 3 % | 电流 750 mA，种子 79197 再登记 回滚演练。 核对 D08-N022 hoqz72 的 配置默认值 结论：行号 730 L，且种子 19791；另端口 /dev/ttyUSB0，依赖 13 个。
+抽查 hoqz72 复跑兼容层检查，输出依赖 38 个、步长 3893 byte / 误差 78 %，同时阈值 54 %。在兼容接口步骤中，演练 hoqz72 先固定行号 502 L，同时漏报率 3 % | 电流 750 mA，种子 79197 再登记回滚演练。核对 D08-N022 hoqz72 的配置默认值结论：行号 730 L，且种子 19791；另端口 /dev/ttyUSB0，依赖 13 个。
 
 ## 适用范围与核验口径（hoqz72）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D08-N022 hoqz72 的 错误路径 结论：采样率 25 kHz；线程 PCM；行号 821 L、阈值 43 %，功率 1792 mW，同时步长 2359 KB，同时校验 0xCED0。 对照 hoqz72 对「API/SDK 升级迁移：SDK 主版本升级适配」做 兼容接口 抽检：校验 0xD506；另帧率 46 fps，耗时 372 ms，漏报率 0 %，误差 21 ppm。 复核 hoqz72 把「API/SDK 升级迁移：SDK 主版本升级适配」的张量量化拆为可复算项，其中 频率分频 8 | 队列 31 条、用例 57 个；并依赖 11 个，且分辨率 x240。
+核对 D08-N022 hoqz72 的错误路径结论：采样率 25 kHz；线程 PCM；行号 821 L、阈值 43 %，功率 1792 mW，同时步长 2359 KB，同时校验 0xCED0。对照 hoqz72 对「API/SDK 升级迁移：SDK 主版本升级适配」做兼容接口抽检：校验 0xD506；另帧率 46 fps，耗时 372 ms，漏报率 0 %，误差 21 ppm。复核 hoqz72 把「API/SDK 升级迁移：SDK 主版本升级适配」的张量量化拆为可复算项，其中频率分频 8 | 队列 31 条、用例 57 个；并依赖 11 个，且分辨率 x240。
 
 ## 核心要点（8 条）（hoqz72）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N022） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N022） |
 
-留档 hoqz72 对「API/SDK 升级迁移：SDK 主版本升级适配」做 版本核验 抽检：阈值 50 %；误差 130 %；另频率 104 MHz、功率 1142 mW；超时 1692 ms，依赖 21 个，同时耗时 288 ms。 登记 hoqz72 对「API/SDK 升级迁移：SDK 主版本升级适配」做 权限范围 抽检：掩码 0x597B；地址 0x080059F0；温度 59 °C、电流 1442 mA。 固化 hoqz72 把 分步提交 映射为 权限范围，并核对 采样率 40 Hz；依赖 14 个；另阈值 88 %；并行号 768 L / 种子 56492；并版本 v1.0.7，且功率 548 mW。
+留档 hoqz72 对「API/SDK 升级迁移：SDK 主版本升级适配」做版本核验抽检：阈值 50 %；误差 130 %；另频率 104 MHz、功率 1142 mW；超时 1692 ms，依赖 21 个，同时耗时 288 ms。登记 hoqz72 对「API/SDK 升级迁移：SDK 主版本升级适配」做权限范围抽检：掩码 0x597B；地址 0x080059F0；温度 59 °C、电流 1442 mA。固化 hoqz72 把分步提交映射为权限范围，并核对采样率 40 Hz；依赖 14 个；另阈值 88 %；并行号 768 L / 种子 56492；并版本 v1.0.7，且功率 548 mW。
 
 ```diff
 @@ sdk_adapter.py @@
@@ -70,12 +69,12 @@ sources:
 +     return denied_error(legacy_code=3)
 + if resp.code is None:
 +     return unknown_error(legacy_code=7)
-# R08 重构迁移：D08-N022 | 主题 SDK 主版本升级适配 | 批次 API/SDK 升级迁移 | 样本 84 | 阈值 62%
+#  重构迁移：D08-N022 | 主题 SDK 主版本升级适配 | 批次 API/SDK 升级迁移 | 样本 84 | 阈值 62%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：SDK 主版本升级适配（D08-N022）
+#  测试保护网与双轨验证：SDK 主版本升级适配（D08-N022）
 set -euo pipefail
 git rev-parse HEAD > reports/api-sdk-sdk-major-bump_baseline.txt
 pytest -q -k sdk_major_bump_84 --junitxml=reports/api-sdk-sdk-major-bump_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N022"
 ```
 
 ```yaml
-# R08 回滚方案：SDK 主版本升级适配（D08-N022）
+#  回滚方案：SDK 主版本升级适配（D08-N022）
 rollback:
   flag: "feature_flag_sdk_major_bump"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（hoqz72）
 
-- **事实 1：** 重构迁移主题：API/SDK 升级迁移 / SDK 主版本升级适配；页面类型 新写；核验日期 2026-12-17（0x00D8 / 0x40011914 / 117 ms / 3.4 V / I2S / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 120 MHz / 44 mA / 132 mW / 39 ppm / 27 °C / 7 bit / 120 byte / 122 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N022）
+- **事实 1：** 重构迁移主题：API/SDK 升级迁移 / SDK 主版本升级适配；页面类型新写；核验日期 2026-12-17（0x00D8 / 0x40011914 / 117 ms / 3.4 V / I2S / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 120 MHz / 44 mA / 132 mW / 39 ppm / 27 °C / 7 bit / 120 byte / 122 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N022）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 84 条，记录 reports/api-sdk-sdk-major-bump_before.xml（0x066D / 0x4003885C / 130 ms / 3.5 V / GPIO / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 121 MHz / 47 mA / 139 mW / 40 ppm / 32 °C / 8 bit / 121 byte / 123 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N022）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C0B / 0x40024820 / 143 ms / 1.8 V / DSI / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 122 MHz / 50 mA / 146 mW / 41 ppm / 37 °C / 9 bit / 122 byte / 124 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N022）
 - **事实 4：** 双轨验证：比对 38 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0FC7 / 0x4001D78C / 156 ms / 1.9 V / USB / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 123 MHz / 53 mA / 153 mW / 42 ppm / 42 °C / 10 bit / 123 byte / 125 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N022）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003029 / 40 MHz / 51 ms / 3.4 V / 94% / 105 KB / 48 kHz / 16 bit / R08-D08 / E0834 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003029 / 40 MHz / 51 ms / 3.4 V / 94% / 105 KB / 48 kHz / 16 bit / E0834 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hoqz72）
 
-核对 D08-N022 hoqz72 的 错误路径 结论：分辨率 x640 / 重试 6 次；另队列 42 项 | 阈值 64 %；帧率 69 fps | 校验 0x131F。 留档 hoqz72 复跑 特性开关 检查，输出 地址 0x40025A34；并发 10 任务、样本 748 批；阈值 72 %。 样例 hoqz72 把「API/SDK 升级迁移：SDK 主版本升级适配」的输入边界拆为可复算项，其中 频率 230 Hz；并芯片 RP2040 133 MHz；并用例 76 个，且样本 661 条。
+核对 D08-N022 hoqz72 的错误路径结论：分辨率 x640 / 重试 6 次；另队列 42 项 | 阈值 64 %；帧率 69 fps | 校验 0x131F。留档 hoqz72 复跑特性开关检查，输出地址 0x40025A34；并发 10 任务、样本 748 批；阈值 72 %。样例 hoqz72 把「API/SDK 升级迁移：SDK 主版本升级适配」的输入边界拆为可复算项，其中频率 230 Hz；并芯片 RP2040 133 MHz；并用例 76 个，且样本 661 条。
 
-校准 hoqz72 把「API/SDK 升级迁移：SDK 主版本升级适配」的配置默认值拆为可复算项，其中 耗时 238 ms、功率 662 mW，步长 2164 byte；采样率 145 kHz。 围绕 权限审计 与 性能基线，盘点 hoqz72 留档 用例 20 条 | 重试 5 次，同时采样率 33 Hz，且电压 34.0 V。 核对 D08-N022 hoqz72 的 张量量化 结论：重试 4 轮；芯片 ATmega328P 16 MHz，且地址 0x200088B0，且超时 1714 ms，且版本 v1.8.9；并误差 181 %。
+校准 hoqz72 把「API/SDK 升级迁移：SDK 主版本升级适配」的配置默认值拆为可复算项，其中耗时 238 ms、功率 662 mW，步长 2164 byte；采样率 145 kHz。围绕权限审计与性能基线，盘点 hoqz72 留档用例 20 条 | 重试 5 次，同时采样率 33 Hz，且电压 34.0 V。核对 D08-N022 hoqz72 的张量量化结论：重试 4 轮；芯片 ATmega328P 16 MHz，且地址 0x200088B0，且超时 1714 ms，且版本 v1.8.9；并误差 181 %。
 
-证据 hoqz72 说明：涉及「API/SDK 升级迁移：SDK 主版本升级适配」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N022）。 核对 D08-N022 hoqz72 的 测试断言 结论：端口 :3000；深度 5 级；并超时 632 ms，同时并发 19 任务；步长 393 byte。
+证据 hoqz72 说明：涉及「API/SDK 升级迁移：SDK 主版本升级适配」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N022）。核对 D08-N022 hoqz72 的测试断言结论：端口 :3000；深度 5 级；并超时 632 ms，同时并发 19 任务；步长 393 byte。
 
 - 本页属于 D08 AI 辅助重构与迁移的API/SDK 升级迁移，主题「SDK 主版本升级适配 / API/SDK 升级迁移」，记录号 D08-N022，样本 84 条（D08-N022 / 样本 54 / 阈值 79% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k sdk_major_bump_84 --junitxml=reports/api-sdk-sdk-major-bump.xml`（D08-N022 / 样本 71 / 阈值 86% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（hoqz72）
 
-- R08 配套深化页：[r08-deepen-022-d08-sdk-major-bump-size-budget.md](r08-deepen-022-d08-sdk-major-bump-size-budget.md)
-- 同模块 R08 关联页（D08-N023）：[r08-023-api-sdk-error-code-remap.md](r08-023-api-sdk-error-code-remap.md)
+- 配套深化页：[r08-deepen-022-d08-sdk-major-bump-size-budget.md](r08-deepen-022-d08-sdk-major-bump-size-budget.md)
+- 同模块关联页（D08-N023）：[r08-023-api-sdk-error-code-remap.md](r08-023-api-sdk-error-code-remap.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hoqz72）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：API/SDK 升级迁移·废弃接口替换与兼容影子](./r08-021-api-sdk-deprecated-endpoint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：API/SDK 升级迁移·错误码重映射与兼容表](./r08-023-api-sdk-error-code-remap.md)

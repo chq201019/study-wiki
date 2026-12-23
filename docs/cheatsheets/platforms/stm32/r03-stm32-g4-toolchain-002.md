@@ -1,18 +1,16 @@
 ---
-title: "STM32G4 工具链命令速查表：CAN 位定时/采样点计算命令（STM32G474RET6 · R03-002）"
-description: "STM32G4 工具链命令速查表：CAN 位定时/采样点计算命令；适用 STM32G474RET6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32G4 工具链命令速查表：CAN 位定时/采样点计算命令（STM32G474RET6）"
+description: "STM32G4 工具链命令速查表：CAN 位定时/采样点计算命令；适用 STM32G474RET6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-g4"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-g4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / STM32G474RET6 / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32G4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32G4 工具链命令速查表：CAN 位定时/采样点计算命令（STM32G474RET6 · R03-002）
+# STM32G4 工具链命令速查表：CAN 位定时/采样点计算命令（STM32G474RET6）
 
-> **适用型号/版本**：STM32G4（代表：STM32G474RET6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：STM32G4（代表：STM32G474RET6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 位定时/采样点计算命令） | `arm-none-eabi-gcc --version` | STM32CubeG4 v1.6.x | R03-002 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 位定时/采样点计算命令） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeG4 v1.6.x | R03-002 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 位定时/采样点计算命令） | `cmake --build build --target firmware` | STM32CubeG4 v1.6.x | R03-002 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 位定时/采样点计算命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeG4 v1.6.x | R03-002 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 位定时/采样点计算命令） | `openocd -f interface/stlink.cfg -f target/stm32g4x.cfg` | STM32CubeG4 v1.6.x | R03-002 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 位定时/采样点计算命令） | `arm-none-eabi-gcc --version` | STM32CubeG4 v1.6.x | 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 位定时/采样点计算命令） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeG4 v1.6.x | 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 位定时/采样点计算命令） | `cmake --build build --target firmware` | STM32CubeG4 v1.6.x | 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 位定时/采样点计算命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeG4 v1.6.x | 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 位定时/采样点计算命令） | `openocd -f interface/stlink.cfg -f target/stm32g4x.cfg` | STM32CubeG4 v1.6.x | 焦点: PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · STM32G4 · CAN 工具链 | 核验日期 2026-12-16
+#  · STM32G4 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
@@ -73,12 +71,12 @@ cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
-echo 'verify R03-002 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 STM32G4（STM32G474RET6）的「CAN 位定时/采样点计算命令」场景，先锁定焦点资源 arm-none-eabi-gcc --version 与 cmake --build build --target firmware，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32G4（STM32G474RET6）的「CAN 位定时/采样点计算命令」场景，先锁定焦点资源 arm-none-eabi-gcc --version 与 cmake --build build --target firmware，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「CAN 位定时/采样点计算命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（STM32G474RET6）：围绕「CAN 位定时/采样点计算命令」在 arm-none-eabi-gcc --version 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并比对 `FDCAN_DBTP` 的读回值。
-- 任务 B：以 cmake --build build --target firmware 作交叉排查，对照 `FDCAN_RXF0S` 与 `PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 cmake --build build --target firmware 作交叉排查，对照 `FDCAN_RXF0S` 与 `PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「FDCAN_IR 的 RF0N/RF0F/TEF/BU 标志需按手册清除」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32G474RET6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 STM32G474RET6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | STM32G4 | STM32G474RET6
+#  复核命令单 | STM32G4 | STM32G474RET6
 # 主题: CAN 位定时/采样点计算命令 | 总线: CAN | 焦点: arm-none-eabi-gcc --version
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9） | arm-none-eabi-gcc --version / cmake --build build --target firmware 复用与电平核对 | R03-002-P769 |
-| 寄存器与标志 | FDCAN_DBTP / FDCAN_TXFQS | 示例地址 0x37；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | R03-002-R297 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T840 |
-| 错误注入与恢复 | HAL_FDCAN_ERROR_FIFO0/1 未清导致中断重复 | 轮询超时 47 ms；清标志后重试并记录波形 | R03-002-E933 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32G474RET6；保留日志/抓包/寄存器读回 | R03-002-C871 |
+| 本页引脚组合 | PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9）；PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9） | arm-none-eabi-gcc --version / cmake --build build --target firmware 复用与电平核对 | |
+| 寄存器与标志 | FDCAN_DBTP / FDCAN_TXFQS | 示例地址 0x37；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_FDCAN_ERROR_FIFO0/1 未清导致中断重复 | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32G474RET6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PA11 FDCAN1_RX / PA12 FDCAN1_TX（AF9） → FDCAN_DBTP → HAL_FDCAN_ERROR_FIFO0/1 未清导致中断重复 → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-stm32-g4-can-9411；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x620 DLC=6 3E 68 D8 41 B8` | CAN FD 收发抓包比对 | R03-002-V986 |
-| V2 | `ID 0x535 DLC=5 5A 19 92 61 F6` | CAN FD 收发抓包比对 | R03-002-V190 |
-| V3 | `ID 0x142 DLC=7 13 B4 FE F4 7A` | CAN FD 收发抓包比对 | R03-002-V052 |
-| V4 | `ID 0x1F1 DLC=7 73 47 90 21 E0` | CAN FD 收发抓包比对 | R03-002-V919 |
-| V5 | `ID 0x788 DLC=8 B2 3C 79 80 B3` | CAN FD 收发抓包比对 | R03-002-V076 |
-| V6 | `ID 0x3AB DLC=4 E6 A2 1B A4 89` | CAN FD 收发抓包比对 | R03-002-V181 |
-| V7 | `ID 0x50D DLC=3 C0 C6 DC 35 F7` | CAN FD 收发抓包比对 | R03-002-V382 |
-| V8 | `ID 0x6D1 DLC=8 92 9F 99 4C B8` | CAN FD 收发抓包比对 | R03-002-V100 |
+| V1 | `ID 0x620 DLC=6 3E 68 D8 41 B8` | CAN FD 收发抓包比对 | |
+| V2 | `ID 0x535 DLC=5 5A 19 92 61 F6` | CAN FD 收发抓包比对 | |
+| V3 | `ID 0x142 DLC=7 13 B4 FE F4 7A` | CAN FD 收发抓包比对 | |
+| V4 | `ID 0x1F1 DLC=7 73 47 90 21 E0` | CAN FD 收发抓包比对 | |
+| V5 | `ID 0x788 DLC=8 B2 3C 79 80 B3` | CAN FD 收发抓包比对 | |
+| V6 | `ID 0x3AB DLC=4 E6 A2 1B A4 89` | CAN FD 收发抓包比对 | |
+| V7 | `ID 0x50D DLC=3 C0 C6 DC 35 F7` | CAN FD 收发抓包比对 | |
+| V8 | `ID 0x6D1 DLC=8 92 9F 99 4C B8` | CAN FD 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x37; SPEED=100000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=47
-echo 'R03-002 can stm32-g4 414526'
+echo ' can stm32-g4 414526'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 can stm32-g4 414526'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-stm32-g4-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-stm32-g4-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-g4-toolchain-003.md)
+- [上一轮同类速查表](./r02-stm32-g4-toolchain-002.md)
+
+---
+
+**上一篇**：[STM32G4 工具链命令速查表：CAN FD 配置与 mtu 设置命令（STM32G431CB](./r03-stm32-g4-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 工具链命令速查表：CAN 终端电阻测量与拓扑检查（STM32G474QET6](./r03-stm32-g4-toolchain-003.md)

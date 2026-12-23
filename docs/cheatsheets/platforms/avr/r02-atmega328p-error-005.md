@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 错误码速查表：时钟/波特率偏差（Pro Mini 3.3V/5V · R02-005）"
-description: "ATmega328P 错误码速查表：时钟/波特率偏差；适用 Pro Mini 3.3V/5V 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 错误码速查表：时钟/波特率偏差（Pro Mini 3.3V/5V）"
+description: "ATmega328P 错误码速查表：时钟/波特率偏差；适用 Pro Mini 3.3V/5V 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/错误码"
   - "series/atmega328p"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "错误码"
 series: "atmega328p"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Pro Mini 3.3V/5V / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 错误码速查表：时钟/波特率偏差（Pro Mini 3.3V/5V · R02-005）
+# ATmega328P 错误码速查表：时钟/波特率偏差（Pro Mini 3.3V/5V）
 
-> **适用型号/版本**：ATmega328P（代表：Pro Mini 3.3V/5V）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：ATmega328P（代表：Pro Mini 3.3V/5V）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 时钟/波特率偏差**：Power-down 下 Timer2 可异步保持，WDT/INT0/INT1/PCINT/TWI 可唤醒；唤醒失败复核唤醒源设定与标志清除，电流偏高复核未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单（时钟/波特率偏差）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c 的构建产物与日志用于比对。
 10. **时钟/波特率偏差｜与其他错误区分**：切勿把「时钟/波特率偏差」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **时钟/波特率偏差 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新复验 INT0/INT1 不触发（EICRA 或 EIMSK/sei 遗漏） 是否仍存在、avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 工具参数是否变化，并对比修改前后寄存器读值。
+11. **时钟/波特率偏差 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新复验 INT0/INT1 不触发（EICRA 或 EIMSK/sei 遗漏） 是否仍存在、avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · 时钟/波特率偏差**：核验日期 2026-12-16；参照 avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h） 与 Microchip ATmega328P Silicon Errata DS80000835；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| WDT 复位循环（WDT 未关或喂狗超时） | 时钟/波特率偏差 相关现象/触发条件 | 查 EIMSK 与日志；TIMER0_OVF_vect | 先复核时钟/复位；参考 arduino-cli compile --fqbn arduino:avr:uno |
-| INT0/INT1 不触发（EICRA 或 EIMSK/sei 遗漏） | 时钟/波特率偏差 相关现象/触发条件 | 查 EIFR 与日志；TIMER0_COMPA_vect | 回读状态寄存器；参考 avr-objdump -d firmware.elf / grep -A15 __vector_1 |
-| PCINT 不触发（PCICR/PCMSKx 未设定） | 时钟/波特率偏差 相关现象/触发条件 | 查 DDRB/DDRC/DDRD（方向） 与日志；TIMER1_OVF_vect | 复核引脚复用；参考 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c |
-| analogWrite 无输出（OCR/TCCR COM 位或 DDR 未配） | 时钟/波特率偏差 相关现象/触发条件 | 查 PORTB/PORTC/PORTD（输出/上拉） 与日志；TIMER1_COMPA_vect | 清标志后重测；参考 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex |
-| SRAM 不足/栈溢出（String 动态分配） | 时钟/波特率偏差 相关现象/触发条件 | 查 PINB/PINC/PIND（输入/翻转） 与日志；TIMER2_OVF_vect | 对照勘误表；参考 avr-size --format=avr --mcu=atmega328p firmware.elf |
+| WDT 复位循环（WDT 未关或喂狗超时） | 时钟/波特率偏差相关现象/触发条件 | 查 EIMSK 与日志；TIMER0_OVF_vect | 先复核时钟/复位；参考 arduino-cli compile --fqbn arduino:avr:uno |
+| INT0/INT1 不触发（EICRA 或 EIMSK/sei 遗漏） | 时钟/波特率偏差相关现象/触发条件 | 查 EIFR 与日志；TIMER0_COMPA_vect | 回读状态寄存器；参考 avr-objdump -d firmware.elf / grep -A15 __vector_1 |
+| PCINT 不触发（PCICR/PCMSKx 未设定） | 时钟/波特率偏差相关现象/触发条件 | 查 DDRB/DDRC/DDRD（方向） 与日志；TIMER1_OVF_vect | 复核引脚复用；参考 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c |
+| analogWrite 无输出（OCR/TCCR COM 位或 DDR 未配） | 时钟/波特率偏差相关现象/触发条件 | 查 PORTB/PORTC/PORTD（输出/上拉） 与日志；TIMER1_COMPA_vect | 清标志后重测；参考 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex |
+| SRAM 不足/栈溢出（String 动态分配） | 时钟/波特率偏差相关现象/触发条件 | 查 PINB/PINC/PIND（输入/翻转） 与日志；TIMER2_OVF_vect | 对照勘误表；参考 avr-size --format=avr --mcu=atmega328p firmware.elf |
 
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega328P · Pro Mini 3.3V/5V · R02-005
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega328P · Pro Mini 3.3V/5V · 
  * 主题: 时钟/波特率偏差 | 焦点: PCINT 不触发（PCICR/PCMSKx 未配置） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,7 +77,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（Pro Mini 3.3V/5V）的「时钟/波特率偏差」时，把 PCINT 不触发（PCICR/PCMSKx 未设定） 作为入口、SRAM 不足/栈溢出（String 动态分配） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（Pro Mini 3.3V/5V）的「时钟/波特率偏差」时，把 PCINT 不触发（PCICR/PCMSKx 未设定） 作为入口、SRAM 不足/栈溢出（String 动态分配） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「时钟/波特率偏差」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Pro Mini 3.3V/5V）：围绕「时钟/波特率偏差」在 PCINT 不触发（PCICR/PCMSKx 未设置） 上搭建最小测试，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并比对 `EICRA` 的读回值。
-- 任务 B：以 SRAM 不足/栈溢出（String 动态分配） 作交叉查验，对照 `OCR0A/OCR0B` 与 `WDT_vect` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 SRAM 不足/栈溢出（String 动态分配） 作交叉查验，对照 `OCR0A/OCR0B` 与 `WDT_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「avrdude: Device signature = 0x000000（ISP 接线或芯片未供电）」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Pro Mini 3.3V/5V｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Pro Mini 3.3V/5V｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | ATmega328P | Pro Mini 3.3V/5V
+#  复核命令单 | ATmega328P | Pro Mini 3.3V/5V
 # 主题: 时钟/波特率偏差 | 焦点: PCINT 不触发（PCICR/PCMSKx 未配置）
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-atmega328p-error-006.md)
+- [相关速查表：（同系列同表型）](./r02-atmega328p-error-006.md)
+
+---
+
+**上一篇**：[ATmega328P 错误码速查表：定时器/PWM 无输出（ATmega328P-AU（TQFP](./r02-atmega328p-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 错误码速查表：低功耗无法唤醒/电流偏高（Arduino Uno R3](./r02-atmega328p-error-006.md)

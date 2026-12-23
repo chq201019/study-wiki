@@ -1,7 +1,6 @@
 ---
 category: software
-description: 网络故障注入与恢复验证的数据模型与序列化：面向 SW-07 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-SW-07-103）。
-round: R05
+description: 网络故障注入与恢复验证的数据模型与序列化：面向 SW-07 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记（核验日期 2026-12-16）
 - Python 3.11 官方文档（socket/ssl/asyncio）、paho-mqtt 2.1、pyserial 3.5、scapy 2.5、cryptography 43 与 pytest 官方文档（核验日期 2026-12-16）
@@ -9,8 +8,6 @@ sources:
 - OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - software
 - sw-07
 - 无线网络协议
@@ -28,20 +25,20 @@ verified_at: '2026-12-16'
 
 # 网络故障注入与恢复验证：数据模型与序列化（安全）
 
-> 适用边界：R05-SW-07-103 讨论 网络故障注入与恢复验证 的 数据模型与序列化，信道/带宽/负载/温度等条件随页给出，量产前须按具体型号数据手册与协议规范复核。
+> 适用边界：讨论网络故障注入与恢复验证的数据模型与序列化，信道/带宽/负载/温度等条件随页给出，量产前须按具体型号数据手册与协议规范复核。
 
 ## 知识点 1：网络故障注入与恢复验证 · 数据模型与序列化：安全结论与边界
 
-R05-SW-07-103 的经验是：网络故障注入与恢复验证 的 数据模型与序列化 在 安全 模式最容易被忽略的是 tcpdump 状态位与 2026-12-16 资料版本的默认值差异。围绕 网络故障注入与恢复验证 的 数据模型与序列化，R05-SW-07-103 把验收条件固定为：iptables -j DROP 模拟黑名单，tc 模拟断网，拔网线/关 AP，观察重连时间、退避间隔与数据补传（离线队列）；所有数值都绑定 Python 3.11 主机采集/抓包/自动化 与 2026-12-16 资料版本。
+ 的经验是：网络故障注入与恢复验证的数据模型与序列化在安全模式最容易被忽略的是 tcpdump 状态位与 2026-12-16 资料版本的默认值差异。围绕网络故障注入与恢复验证的数据模型与序列化，把验收条件固定为：iptables -j DROP 模拟黑名单，tc 模拟断网，拔网线/关 AP，观察重连时间、退避间隔与数据补传（离线队列）；所有数值都绑定 Python 3.11 主机采集/抓包/自动化与 2026-12-16 资料版本。
 
-R05-SW-07-103 将主题 以太网 与 安全 模式绑定，所有结论都带 2500 Mbps 全双工、PHY@1、线缆 10 m 的适用条件。
+ 将主题以太网与安全模式绑定，所有结论都带 2500 Mbps 全双工、PHY@1、线缆 10 m 的适用条件。
 
-- 记录号：R05-SW-07-103；对象：网络故障注入与恢复验证（SW-07 / 以太网）。
+- 记录号：；对象：网络故障注入与恢复验证（SW-07 / 以太网）。
 - 关键约束：iptables -j DROP 模拟黑名单，tc 模拟断网，拔网线/关 AP，观察重连时间、退避间隔与数据补传（离线队列）。
 - 目标模式：安全；主参考：Python 3.11 主机采集/抓包/自动化。
-- 核心判据：eth0 电平/波形、scapy.Ether 读回与 2500 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 同时成立（R05-SW-07-103）。
+- 核心判据：eth0 电平/波形、scapy.Ether 读回与 2500 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 同时成立。
 
-下表把 R05-SW-07-103 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -51,56 +48,56 @@ R05-SW-07-103 将主题 以太网 与 安全 模式绑定，所有结论都带 2
 | F4 引脚/通道 | eth0；中断/事件 select/poll fd |
 | F5 异常与边界 | OSError: [Errno 19] No such device；iperf3: error - unable to connect |
 | F6 公式/判据 | 线速帧率≈2500M/[(1518+20)×8]≈203186 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W |
-| F7 工具链/平台 | Python 3.11 主机采集/抓包/自动化；Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest；记录号 R05-SW-07-103 |
+| F7 工具链/平台 | Python 3.11 主机采集/抓包/自动化；Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest；记录号 |
 | F8 资料与版本 | Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记；Python 3.11 官方文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：网络故障注入与恢复验证跨平台对照与选型
 
-与纯软件方案相比，R05-SW-07-103 指出 网络故障注入与恢复验证 的硬件卸载/专用模组能降低 CPU 与内存占用，但需要匹配协议版本与认证要求。R05-SW-07-103 的兼容矩阵把 网络故障注入与恢复验证 与相邻方案的差异归到三类：寄存器/API 命名、协议默认参数与射频/电气边界。
+与纯软件方案相比，指出网络故障注入与恢复验证的硬件卸载/专用模组能降低 CPU 与内存占用，但需要匹配协议版本与认证要求。的兼容矩阵把网络故障注入与恢复验证与相邻方案的差异归到三类：寄存器/API 命名、协议默认参数与射频/电气边界。
 
-R05-SW-07-103 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-SW-07-103） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Python 3.11 主机采集/抓包/自动化 + scapy.sniff(iface='eth0', count=100) + eth0 | Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | scapy.Ether、select/poll fd 与 socket.socket(AF_PACKET, SOCK_RAW, ntohs(0x0003)) 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-SW-07-103 所引 Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记；Python 3.11 官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 2500 Mbps 全双工、PHY@1、线缆 10 m 回归 scapy.sniff(iface='eth0', count=100) 与 OSError: [Errno 19] No such device。
+ 所引 Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记；Python 3.11 官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 2500 Mbps 全双工、PHY@1、线缆 10 m 回归 scapy.sniff(iface='eth0', count=100) 与 OSError: [Errno 19] No such device。
 
-- 兼容提醒（R05-SW-07-103）：核对 eth0 复用、scapy.Ether/tcpdump 位域与 select/poll fd 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 eth0 复用、scapy.Ether/tcpdump 位域与 select/poll fd 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：网络故障注入与恢复验证：故障定位与保护动作
 
-在 R05-SW-07-103 的故障树中，网络故障注入与恢复验证 的 数据模型与序列化 失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。对 网络故障注入与恢复验证 的偶发断连，R05-SW-07-103 建议抓取 AP/网关、设备串口与 MQTT broker 三端日志并做 NTP 时间对齐，再比对断连时刻。
+在的故障树中，网络故障注入与恢复验证的数据模型与序列化失败分为无响应、鉴权/握手失败、吞吐低/丢包、超时重连与保护误触发五类。对网络故障注入与恢复验证的偶发断连，建议抓取 AP/网关、设备串口与 MQTT broker 三端日志并做 NTP 时间对齐，再比对断连时刻。
 
-R05-SW-07-103 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-SW-07-103） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | eth0 复用、时钟/供电、scapy.Ether 未使能 | 读回 scapy.Ether 与 tcpdump，量供电 3.3 V | 按初始化顺序修复并回归 |
 | OSError: [Errno 19] No such device | 配置错误/天线匹配/远端不可达/证书问题 | 查 select/poll fd 计数、eth0 波形与抓包 | 修正配置、匹配或证书后重试 |
 | iperf3: error - unable to connect | 信号弱/信道干扰/时序或超时不匹配 | 记录 2500 Mbps 全双工、PHY@1、线缆 10 m 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 2500 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-SW-07-103 的边界测试覆盖 2500 Mbps 全双工、PHY@1、线缆 10 m 与 OSError: [Errno 19] No such device / iperf3: error - unable to connect，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 2500 Mbps 全双工、PHY@1、线缆 10 m 与 OSError: [Errno 19] No such device / iperf3: error - unable to connect，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-SW-07-103）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 OSError: [Errno 19] No such device 与 iperf3: error - unable to connect；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 OSError: [Errno 19] No such device 与 iperf3: error - unable to connect；修复前后写回复盘表。
 
 ## 知识点 4：网络故障注入与恢复验证的数据模型与序列化：数据手册与协议规范口径
 
-在 Python 3.11 主机采集/抓包/自动化 上，网络故障注入与恢复验证 的 数据模型与序列化 涉及 2500 Mbps 全双工、PHY@1、线缆 10 m；R05-SW-07-103 用公式把参数换算成可测量，避免只凭经验值。协议状态机视角（R05-SW-07-103）：网络故障注入与恢复验证 的 数据模型与序列化 必须处理连接、认证、数据传输与断开四类事件，OSError: [Errno 19] No such device 只是其中一种可观测表象。
+在 Python 3.11 主机采集/抓包/自动化上，网络故障注入与恢复验证的数据模型与序列化涉及 2500 Mbps 全双工、PHY@1、线缆 10 m；用公式把参数换算成可测量，避免只凭经验值。协议状态机视角：网络故障注入与恢复验证的数据模型与序列化必须处理连接、认证、数据传输与断开四类事件，OSError: [Errno 19] No such device 只是其中一种可观测表象。
 
-- 平台事实（R05-SW-07-103）：iperf3 3.16 默认 TCP 端口 5201，-t 10 表示 10 秒测试，-b 限制带宽，-P 并发流数，-R 反向测试。
-- 对象与接口（R05-SW-07-103）：网络故障注入与恢复验证 必须同时核对 eth0、scapy.Ether 与 tcpdump 的实测/读回条件。
-- 公式展开（R05-SW-07-103）：线速帧率≈2500M/[(1518+20)×8]≈203186 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W。
+- 平台事实：iperf3 3.16 默认 TCP 端口 5201，-t 10 表示 10 秒测试，-b 限制带宽，-P 并发流数，-R 反向测试。
+- 对象与接口：网络故障注入与恢复验证必须同时核对 eth0、scapy.Ether 与 tcpdump 的实测/读回条件。
+- 公式展开：线速帧率≈2500M/[(1518+20)×8]≈203186 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W。
 
-R05-SW-07-103 的公式口径按 2500 Mbps 全双工、PHY@1、线缆 10 m 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 2500 Mbps 全双工、PHY@1、线缆 10 m 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-SW-07-103 的核对基线（Python 3.11 主机采集/抓包/自动化，2026-12-16 资料口径）：
+ 的核对基线（Python 3.11 主机采集/抓包/自动化，2026-12-16 资料口径）：
 
-| 基线项（R05-SW-07-103） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 80 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -111,11 +108,11 @@ R05-SW-07-103 的核对基线（Python 3.11 主机采集/抓包/自动化，2026
 
 ## 知识点 5：网络故障注入与恢复验证的数据模型与序列化实测与复核
 
-验收 网络故障注入与恢复验证 的 数据模型与序列化 时，R05-SW-07-103 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。R05-SW-07-103 的台架记录把仪器读数与协议抓包对齐到同一时间基准，网络故障注入与恢复验证 的期望值来自 F6 公式而非经验估计。
+验收网络故障注入与恢复验证的数据模型与序列化时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。的台架记录把仪器读数与协议抓包对齐到同一时间基准，网络故障注入与恢复验证的期望值来自 F6 公式而非经验估计。
 
-R05-SW-07-103 的测量/复核表（以太网，环境 25±2°C）：
+ 的测量/复核表（以太网，环境 25±2°C）：
 
-| 测量项（R05-SW-07-103） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 链路/协商 | 2500 Mbps | PHY@1 全双工 | 自协商 1–2 s 内 | ethtool / MDIO 读 BMSR |
 | 帧率/吞吐 | MTU 1500 | ≈203186 fps | iperf 1 Mbps 无错 | iperf3 -P 4 + ethtool -S |
@@ -123,64 +120,68 @@ R05-SW-07-103 的测量/复核表（以太网，环境 25±2°C）：
 | PoE/供电 | 802.3af | 预算 15.4 W | PD 分级正确 | 电子负载 + 协议分析仪 |
 | 线缆/EMC | 线缆 10 m | RJ45 屏蔽与 ESD | 浪涌/ESD 后自恢复 | 线缆测试仪 + ESD 枪 |
 
-R05-SW-07-103 的数值口径为 calculated，在 2500 Mbps 全双工、PHY@1、线缆 10 m 条件下用 Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest 复核；超差时按故障树核对 eth0 与 tcpdump。
+ 的数值口径为 calculated，在 2500 Mbps 全双工、PHY@1、线缆 10 m 条件下用 Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest 复核；超差时按故障树核对 eth0 与 tcpdump。
 
 ## 知识点 6：交付前检查：网络故障注入与恢复验证的数据模型与序列化
 
-最后检查 网络故障注入与恢复验证 的跨栏目链接与资料来源，R05-SW-07-103 确认寄存器名、引脚号与版本说明均与当前页面一致。在 R05-SW-07-103 的 sign-off 清单里，任何未解释的 iperf3: error - unable to connect 日志、未关闭的警告或临时跳线都不得进入下一阶段。
+最后检查网络故障注入与恢复验证的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明均与当前页面一致。在的 sign-off 清单里，任何未解释的 iperf3: error - unable to connect 日志、未关闭的警告或临时跳线都不得进入下一阶段。
 
-R05-SW-07-103 交付前逐项勾选：
-- [ ] 确认 网络故障注入与恢复验证 型号/修订版、Python 3.11 主机采集/抓包/自动化 工具链版本（Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest）与记录号 R05-SW-07-103 已归档。
-- [ ] 核对 R05-SW-07-103 的 eth0 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认网络故障注入与恢复验证型号/修订版、Python 3.11 主机采集/抓包/自动化工具链版本（Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest）与记录号已归档。
+- [ ] 核对的 eth0 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 scapy.Ether 与 tcpdump，确认 scapy.sniff(iface='eth0', count=100) 调用成功且无 OSError: [Errno 19] No such device。
-- [ ] 用频谱仪/示波器/抓包实测 R05-SW-07-103 的 2500 Mbps 全双工、PHY@1、线缆 10 m 与 2500 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W。
-- [ ] 完成 安全 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 iperf3: error - unable to connect 注入。
-- [ ] 保存 R05-SW-07-103 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 2500 Mbps 全双工、PHY@1、线缆 10 m 与 2500 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W。
+- [ ] 完成安全边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 iperf3: error - unable to connect 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-SW-07-103 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-SW-07-103）：Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记；Python 3.11 官方文档；寄存器、引脚、射频/协议参数均为面向 网络故障注入与恢复验证 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记；Python 3.11 官方文档；寄存器、引脚、射频/协议参数均为面向网络故障注入与恢复验证的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 7：网络故障注入与恢复验证接线、配置与代码
 
-下面代码块给出 网络故障注入与恢复验证 在 Python 3.11 主机采集/抓包/自动化 上的最小实现骨架，R05-SW-07-103 中所有寄存器名与 API 均按该平台命名，不混用其他芯片。为避免把配置错误误判为硬件故障，R05-SW-07-103 先用 Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest 检查时钟、复位与引脚复用，再观察 eth0 的电平/波形。
+下面代码块给出网络故障注入与恢复验证在 Python 3.11 主机采集/抓包/自动化上的最小实现骨架，中所有寄存器名与 API 均按该平台命名，不混用其他芯片。为避免把配置错误误判为硬件故障，先用 Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest 检查时钟、复位与引脚复用，再观察 eth0 的电平/波形。
 
-可复现步骤（R05-SW-07-103）：
-1. 确认 Python 3.11 主机采集/抓包/自动化 工具链（Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest）版本与目标型号，记录 R05-SW-07-103 的 SW-07 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 Python 3.11 主机采集/抓包/自动化工具链（Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest）版本与目标型号，记录的 SW-07 基线与 2026-12-16 资料版本。
 2. 核对 eth0 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 scapy.Ether、tcpdump，调用 scapy.sniff(iface='eth0', count=100) 并立即读回。
-4. 以 2500 Mbps 全双工、PHY@1、线缆 10 m 条件触发测试，保存 eth0 波形或抓包与 socket.socket(AF_PACKET, SOCK_RAW, ntohs(0x0003)) 输出，按 R05-SW-07-103 记录延迟/吞吐/误差。
-5. 注入 OSError: [Errno 19] No such device 对应异常，确认 select/poll fd 计数、重连/保护动作与恢复时间符合本页故障树（R05-SW-07-103）。
+4. 以 2500 Mbps 全双工、PHY@1、线缆 10 m 条件触发测试，保存 eth0 波形或抓包与 socket.socket(AF_PACKET, SOCK_RAW, ntohs(0x0003)) 输出，按记录延迟/吞吐/误差。
+5. 注入 OSError: [Errno 19] No such device 对应异常，确认 select/poll fd 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-SW-07-103，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R05-SW-07-103 | 网络故障注入与恢复验证 | 2500 Mbps | PHY@1
+#  | 网络故障注入与恢复验证 | 2500 Mbps | PHY@1
 # scapy.sniff(iface='eth0', count=100) / socket.socket(AF_PACKET, SOCK_RAW, ntohs(0x0003))：读取 eth0 状态，目标丢包 <0.1%、RTT 5 ms
 import socket
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 s.settimeout(1000/1000)
-print("R05-SW-07-103", "target", "192.168.179.155", "fps", 203186.0, "bdp_bytes", 625.0)
+print("", "target", "192.168.179.155", "fps", 203186.0, "bdp_bytes", 625.0)
 # 连接失败捕获 OSError: [Errno 19] No such device 并检查 tcpdump
 ```
 
-配套台架/网络检查命令（R05-SW-07-103，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-SW-07-103 台架/网络检查：网络故障注入与恢复验证 / 数据模型与序列化
+#  台架/网络检查：网络故障注入与恢复验证 / 数据模型与序列化
 # 期望：2500 Mbps 全双工、PHY@1、线缆 10 m；scapy.Ether 读回与写入一致，eth0 电平/波形正常
 # 若失败：先查 tcpdump 状态位、OSError: [Errno 19] No such device 与 iperf3: error - unable to connect，再记录 2500 Mbps 全双工、PHY 地址 1、RMII 50 MHz、MTU 1500、线缆 10 m、PoE 802.3af/15.4 W
-echo "case=R05-SW-07-103 batch=SW-07 topic=ethernet pin=eth0 tool=Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest"
+echo "case= batch=SW-07 topic=ethernet pin=eth0 tool=Python 3.11 + socket/asyncio/paho-mqtt/scapy/pyserial/pytest"
 ```
 
 
-调试记录 R05-SW-07-103：网络故障注入与恢复验证 连接 broker2.example.net 时出现 iperf3: error - unable to connect；先核对系统时间、证书链与 eth0 电平，再读回 scapy.Ether/tcpdump，发现 scapy.sniff(iface='eth0', count=100) 配置与对端不匹配；修改后复测通过并留下抓包证据。
+调试记录：网络故障注入与恢复验证连接 broker2.example.net 时出现 iperf3: error - unable to connect；先核对系统时间、证书链与 eth0 电平，再读回 scapy.Ether/tcpdump，发现 scapy.sniff(iface='eth0', count=100) 配置与对端不匹配；修改后复测通过并留下抓包证据。
 
-## 交叉链接（R05-SW-07-103）
+## 交叉链接
 
-以下链接用于把 R05-SW-07-103 中的 网络故障注入与恢复验证 与 数据模型与序列化 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的网络故障注入与恢复验证与数据模型与序列化放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [ESP32-C6-WROOM-1 Wi-Fi 6 模组：供电去耦与峰值电流](/docs/hardware/r05-hw03-wifi-hardware/159-wifi-02-04-power-decoupling)（硬件开发 · HW-03）
-- [深化：l1 硬件阶段：术语表与中英对照（复盘）](/docs/course/cr-01-deepen/208-shenhua-obj02-asp12)（课程路线 · CR-01）
-- [深化：STM32G0/G4 + SPI Wi-Fi 模组：实测基线与验收（认证）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-006)（芯片专栏 · CH-01）
+- [l1 硬件阶段：术语表与中英对照（复盘）](/docs/course/cr-01-deepen/208-shenhua-obj02-asp12)（课程路线 · CR-01）
+- [STM32G0/G4 + SPI Wi-Fi 模组：实测基线与验收（认证）](/docs/chips/r05-ch-01-deepen/r05-deepen-ch-01-006)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[抓包文件分析与自动化：并发任务与事件循环（弱网）](./063-mqtt-13-09-event-loop-concurrency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[DNS/路由/连通性排错链路：队列/缓冲与背压（排错）](./065-mqtt-06-08-queue-backpressure.md)

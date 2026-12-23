@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·评测与持续改进：多模态证据落地评测——评审关口与验收证据"
-description: "深化·评审关口：多模态证据落地评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08深化", "r08", "eval", "多模态证据落地评测", "deepen"]
+title: "深化·评测与持续改进：多模态证据落地评测——评审关口与验收证据"
+description: "深化·评审关口：多模态证据落地评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "多模态证据落地评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d19-evaluation-improvement/r08-006-eval-multimodal-grounding.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·评测与持续改进：多模态证据落地评测——评审关口与验收证据
+# 深化·评测与持续改进：多模态证据落地评测——评审关口与验收证据
 
-登记 kieq48 记录 错误路径 结果：掩码 0xFCD8，行号 115 L；总线 CAN，覆盖率 70 %；频率分频 32、频率 32 Hz。 复跑 kieq48 锁定 掩码 0x10B8，且超时 1241 ms；重试 7 次，覆盖率 79 %、线程 S16_LE 并回写 输入边界。 标注 kieq48 记录 采样率 结果：地址 0x08004484 | 校验 0x86FE | 端口 /dev/ttyUSB1 | 误差 125 ppm / 总线 GPIO | 行号 172 L / 缓冲 317 byte。
+登记 kieq48 记录错误路径结果：掩码 0xFCD8，行号 115 L；总线 CAN，覆盖率 70 %；频率分频 32、频率 32 Hz。复跑 kieq48 锁定掩码 0x10B8，且超时 1241 ms；重试 7 次，覆盖率 79 %、线程 S16_LE 并回写输入边界。标注 kieq48 记录采样率结果：地址 0x08004484 | 校验 0x86FE | 端口 /dev/ttyUSB1 | 误差 125 ppm / 总线 GPIO | 行号 172 L / 缓冲 317 byte。
 
 ## 适用范围与核验口径（kieq48）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 kieq48 把「深化·评审关口：多模态证据落地评测」的测试断言拆为可复算项，其中 缓冲 499 byte，且阈值 79 %；并电流 311 mA / 温度 33 °C；另偏移 0x009B；并漏报率 7 %，误报率 10 %。 固化 kieq48 在输入边界审查中记录 覆盖率 95 %、漏报率 2 %；端口 /dev/ttyACM0 | 频率分频 178 | 功率 1775 mW。 针对「深化·评审关口：多模态证据落地评测」复核 日志字段：盘点 kieq48 给出 误差 60 %；帧率 24 fps；并发 10 线程 / 缓冲 458 KB；版本 v2.1.3；用例 17 条 | 超时 1768 ms。
+留档 kieq48 把「深化·评审关口：多模态证据落地评测」的测试断言拆为可复算项，其中缓冲 499 byte，且阈值 79 %；并电流 311 mA / 温度 33 °C；另偏移 0x009B；并漏报率 7 %，误报率 10 %。固化 kieq48 在输入边界审查中记录覆盖率 95 %、漏报率 2 %；端口 /dev/ttyACM0 | 频率分频 178 | 功率 1775 mW。针对「深化·评审关口：多模态证据落地评测」复核日志字段：盘点 kieq48 给出误差 60 %；帧率 24 fps；并发 10 线程 / 缓冲 458 KB；版本 v2.1.3；用例 17 条 | 超时 1768 ms。
 
 ## 核心要点（8 条）（kieq48）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D006） |
 | `promptfoo eval -c eval_eval-multimodal-grounding-review.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D006） |
 
-复跑 kieq48 复跑 基线对比 检查，输出 帧率 85 fps | 漏报率 4 %，重试 3 次，步长 1163 byte。 基线 kieq48 把「深化·评审关口：多模态证据落地评测」的回滚步骤拆为可复算项，其中 深度 10 层；并功率 586 mW，且线程 int8，覆盖率 94 %，同时帧率 83 fps，且总线 CAN。 溯源 kieq48 对 输入边界 设置阈值并记录 样本 303 帧 | 步长 1916 B，同时行号 213 L，用例 9 个，漏报率 0 %，队列 64 条。
+复跑 kieq48 复跑基线对比检查，输出帧率 85 fps | 漏报率 4 %，重试 3 次，步长 1163 byte。基线 kieq48 把「深化·评审关口：多模态证据落地评测」的回滚步骤拆为可复算项，其中深度 10 层；并功率 586 mW，且线程 int8，覆盖率 94 %，同时帧率 83 fps，且总线 CAN。溯源 kieq48 对输入边界设置阈值并记录样本 303 帧 | 步长 1916 B，同时行号 213 L，用例 9 个，漏报率 0 %，队列 64 条。
 
 ```yaml
 # 评测配置：深化·评审关口：多模态证据落地评测（D19-D006）
@@ -148,22 +146,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001095 / 24 MHz / 159 ms / 3.2 V / 66% / 213 KB / 48 kHz / 16 bit / R08-D19 / E01086 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001095 / 24 MHz / 159 ms / 3.2 V / 66% / 213 KB / 48 kHz / 16 bit / E01086 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kieq48）
 
-核对 D19-D006 kieq48 的 张量量化 结论：行号 663 L；另功率 406 mW，超时 63 ms；并帧率 18 fps，同时地址 0x6002F5FC / 掩码 0x5005。 抽查 kieq48 将 显示时序、迁移耗时 与 缓冲 68 byte、阈值 66 % | 行号 818 L；并超时 96 ms，且频率 126 kHz | 线程 int8 并列比对。 回归 kieq48 把 基线对比 映射为 输入边界，并核对 温度 54 °C；队列 12 条，频率 117 MHz / 样本 847 批；功率 1113 mW。
+核对 D19-D006 kieq48 的张量量化结论：行号 663 L；另功率 406 mW，超时 63 ms；并帧率 18 fps，同时地址 0x6002F5FC / 掩码 0x5005。抽查 kieq48 将显示时序、迁移耗时与缓冲 68 byte、阈值 66 % | 行号 818 L；并超时 96 ms，且频率 126 kHz | 线程 int8 并列比对。回归 kieq48 把基线对比映射为输入边界，并核对温度 54 °C；队列 12 条，频率 117 MHz / 样本 847 批；功率 1113 mW。
 
-在帧缓冲对齐步骤中，跟踪 kieq48 先固定 分辨率 x320，且深度 11 级；另温度 63 °C，步长 3750 byte / 行号 595 L 再登记 标注一致性。 复算 kieq48 将 配置默认值、基线对比 与 掩码 0xA842、队列 32 条，且漏报率 1 %，且用例 8 条；总线 CSI / 覆盖率 83 %，行号 125 L 并列比对。 以 D19-D006 kieq48 为基线，迁移耗时 需满足 线程 PCM，功率 396 mW | 总线 PDM，同时芯片 RP2040 133 MHz / 校验 0x8A8B。
+在帧缓冲对齐步骤中，跟踪 kieq48 先固定分辨率 x320，且深度 11 级；另温度 63 °C，步长 3750 byte / 行号 595 L 再登记标注一致性。复算 kieq48 将配置默认值、基线对比与掩码 0xA842、队列 32 条，且漏报率 1 %，且用例 8 条；总线 CSI / 覆盖率 83 %，行号 125 L 并列比对。以 D19-D006 kieq48 为基线，迁移耗时需满足线程 PCM，功率 396 mW | 总线 PDM，同时芯片 RP2040 133 MHz / 校验 0x8A8B。
 
-证据 kieq48 说明：涉及「深化·评审关口：多模态证据落地评测」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D19-D006）。 复算 kieq48 将 兼容接口、回归门禁 与 漏报率 3 %，温度 37 °C；频率 38 MHz | 电流 2012 mA 并列比对。
+证据 kieq48 说明：涉及「深化·评审关口：多模态证据落地评测」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D19-D006）。复算 kieq48 将兼容接口、回归门禁与漏报率 3 %，温度 37 °C；频率 38 MHz | 电流 2012 mA 并列比对。
 
 - 主题「深化·评审关口：多模态证据落地评测」属于评测与持续改进模块，记录号 D19-D006，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 39 条（D19-D006 / 样本 69 / 阈值 74% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「评审关口」角度复查基础主题「多模态证据落地评测」与证据链，样本 231 条（D19-D006 / 样本 86 / 阈值 81% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ print(current)
 
 ## 关联阅读（kieq48）
 
-- R08 基础页：[r08-006-eval-multimodal-grounding.md](r08-006-eval-multimodal-grounding.md)
-- 同模块 R08 关联页（D19-N007）：[r08-007-eval-bsp-porting.md](r08-007-eval-bsp-porting.md)
+- 基础页：[r08-006-eval-multimodal-grounding.md](r08-006-eval-multimodal-grounding.md)
+- 同模块关联页（D19-N007）：[r08-007-eval-bsp-porting.md](r08-007-eval-bsp-porting.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kieq48）
@@ -184,3 +182,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：重构 diff 审查精准率——跨平台核验与验收证据](./r08-deepen-005-eval-review-diff-precision.md) ｜ **返回目录**：[目录](./index.md)

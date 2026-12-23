@@ -1,18 +1,16 @@
 ---
-title: "STC8 引脚映射速查表：I2C/SPI/UART 复用引脚（STC8G1K08A · R02-008）"
-description: "STC8 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 STC8G1K08A 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC8 引脚映射速查表：I2C/SPI/UART 复用引脚（STC8G1K08A）"
+description: "STC8 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 STC8G1K08A 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
   - "series/stc8"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
 series: "stc8"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8G1K08A / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 引脚映射速查表：I2C/SPI/UART 复用引脚（STC8G1K08A · R02-008）
+# STC8 引脚映射速查表：I2C/SPI/UART 复用引脚（STC8G1K08A）
 
-> **适用型号/版本**：STC8（代表：STC8G1K08A）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：STC8（代表：STC8G1K08A）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择（I2C/SPI/UART 复用引脚）**：SPI 屏/Flash（硬件 SPI）、USB HID/CDC（STC8H8K64U 内置 USB）、超声波 HC-SR04（GPIO + 分压） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.9–5.5 V（按 STC8 子型号；典型 3.3/5 V） 设计电平与限流。
 9. **I2C/SPI/UART 复用引脚｜低功耗与定时引脚约束**：可关闭未用外设时钟降低功耗；低功耗唤醒引脚需来自 AUXR/AUXR2（外设时钟分频/门控） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **I2C/SPI/UART 复用引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（STC8G1K08A、STC8H4K64TL）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用查验 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；参照 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件 与 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
+11. **迁移与原理图复用查验 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；参照 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件与 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) INT · STC8 · STC8G1K08A · R02-008
+/* SDCC 4.4.0 (mcs51) INT · STC8 · STC8G1K08A · 
  * 主题: I2C/SPI/UART 复用引脚 | 焦点: P3.2/INT0 */
 #include <8051.h>
 void int0_isr(void) __interrupt(0) { P1 ^= 0x01; }
@@ -75,7 +73,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STC8（STC8G1K08A）的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 P3.2/INT0 与 P3.4/T0，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STC8（STC8G1K08A）的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 P3.2/INT0 与 P3.4/T0，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「I2C/SPI/UART 复用引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（STC8G1K08A）：围绕「I2C/SPI/UART 复用引脚」在 P3.2/INT0 上搭建最小复验，记录 `sdcc -mmcs51 --model-large -o firmware.ihx main.c` 的输出，并复核 `P_SW1/P_SW2/P_SW3（外设引脚切换）` 的读回值。
-- 任务 B：以 P3.4/T0 作交叉复核，对照 `T3H/T3L、T4H/T4L（按型号）` 与 `Timer1（001BH）` 复核周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 P3.4/T0 作交叉复核，对照 `T3H/T3L、T4H/T4L（按型号）` 与 `Timer1（001BH）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「串口乱码（时钟频率/定时器重装/P_SW 引脚切换错）」边界场景，按本篇定位步骤排查并用 `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC8G1K08A｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 STC8G1K08A｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | STC8 | STC8G1K08A
+#  复核命令单 | STC8 | STC8G1K08A
 # 主题: I2C/SPI/UART 复用引脚 | 焦点: P3.2/INT0
 STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-stc8-pinout-009.md)
+- [相关速查表：（同系列同表型）](./r02-stc8-pinout-009.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：ADC/模拟输入与参考电压（STC8A8K64D4](./r02-stc8-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 引脚映射速查表：板载 LED 与按键引脚（STC8H4K64TL）](./r02-stc8-pinout-009.md)

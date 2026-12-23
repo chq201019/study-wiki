@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误（ESP32-S3-Zero · R03-009）"
-description: "ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误（ESP32-S3-Zero）"
+description: "ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-s3"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-s3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-Zero / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误（ESP32-S3-Zero · R03-009）
+# ESP32-S3 错误码速查表：I2C 电平/ESD 导致的随机错误（ESP32-S3-Zero）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-009
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,23 +38,23 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜I2C 电平/ESD 导致的随机错误**：ESP32-S3（适用 ESP32-S3-Zero）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「I2C 电平/ESD 导致的随机错误」（I2C）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **I2C 电平/ESD 导致的随机错误｜错误域与排查总览**：ESP32-S3（ESP32-S3-Zero）在 ESP-IDF v5.5.x 下排查「I2C 电平/ESD 导致的随机错误」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；入口错误：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低。
-3. **I2C 电平/ESD 导致的随机错误｜典型错误与触发条件**：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低；ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
+2. **I2C 电平/ESD 导致的随机错误｜错误域与排查总览**：ESP32-S3（ESP32-S3-Zero）在 ESP-IDF v5.5.x 下排查「I2C 电平/ESD 导致的随机错误」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；入口错误：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低。
+3. **I2C 电平/ESD 导致的随机错误｜典型错误与触发条件**：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低；ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **I2C 电平/ESD 导致的随机错误｜状态与寄存器定位**：量产签核前复核 ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） 与 ESP_FAIL（从机 NACK 设备地址或寄存器） 的状态/错误标志；I2C_FIFO_CONF_REG、I2C_SCL_LOW_PERIOD_REG 需回读；ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）。
 5. **I2C 电平/ESD 导致的随机错误｜电气与接线排查**：3.3 V；GPIO 非 5 V 耐压；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小）。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C 电平/ESD 导致的随机错误｜时钟/波特率/位定时复核**：I2C_SDA_HIGH_PERIOD_REG 与 i2c_master_bus_reset() 相应的时钟源/分频/采样点按数据手册重算；ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 常由时钟误差、预分频或晶振负载电容引起。
+6. **I2C 电平/ESD 导致的随机错误｜时钟/波特率/位定时复核**：I2C_SDA_HIGH_PERIOD_REG 与 i2c_master_bus_reset 相应的时钟源/分频/采样点按数据手册重算；ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C 电平/ESD 导致的随机错误｜中断/DMA/标志清除边界**：ESP_FAIL（从机 NACK 设备地址或寄存器）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C 电平/ESD 导致的随机错误｜四类总线错误交叉区分**：同页还需区分 SPI：SPI_TRANS_FAIL_NO_START（总线未正确初始化）；UART：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）；CAN：ESP_ERR_INVALID_STATE（TWAI 未 install/start）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 电平/ESD 导致的随机错误｜定位命令与日志**：xtensa-esp32s3-elf-gdb build/app.elf；idf.py --version；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **I2C 电平/ESD 导致的随机错误｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **I2C 电平/ESD 导致的随机错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 是否仍存在、idf.py build 参数是否变化，并对比修改前后寄存器/波形。
+11. **I2C 电平/ESD 导致的随机错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低是否仍存在、idf.py build 参数是否变化，并对比修改前后寄存器/波形。
 12. **I2C 电平/ESD 导致的随机错误｜来源与核验边界**：核验日期 2026-12-16；根据 Espressif ESP32-S3 Errata List（2026-12 核验） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 | 地址/模式不匹配（I2C 电平/ESD 导致的随机错误） | 查 I2C_FIFO_CONF_REG 与日志；xtensa-esp32s3-elf-gdb build/app.elf | 先硬件接线/电平；I2C OLED（GPIO8 SDA / GPIO9 SCL） |
+| E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 | 地址/模式不匹配（I2C 电平/ESD 导致的随机错误） | 查 I2C_FIFO_CONF_REG 与日志；xtensa-esp32s3-elf-gdb build/app.elf | 先硬件接线/电平；I2C OLED（GPIO8 SDA / GPIO9 SCL） |
 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 电气/终端/上拉问题（I2C 电平/ESD 导致的随机错误） | 查 I2C_SCL_LOW_PERIOD_REG 与日志；idf.py --version | 回读状态寄存器；GPIO8 SDA / GPIO9 SCL（I2C 常用） |
 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 时钟/波特率/位定时误差（I2C 电平/ESD 导致的随机错误） | 查 I2C_SDA_HIGH_PERIOD_REG 与日志；idf.py set-target esp32s3 | 重算时钟/位定时；GPIO4/GPIO5 可作备用 I2C |
 | ESP_FAIL（从机 NACK 设备地址或寄存器） | 标志未清/FIFO 溢出（I2C 电平/ESD 导致的随机错误） | 查 I2C_CTR_REG 与日志；idf.py build | 清标志后重测；GPIO8/GPIO9（I2C 常用 SDA/SCL） |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-009
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: I2C 电平/ESD 导致的随机错误 | 适用: ESP32-S3-Zero | SDA=GPIO8 SCL=GPIO9
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,68 +94,68 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-S3 的「I2C 电平/ESD 导致的随机错误」，先在实板或仿真中测试 ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时），再对照 ESP_FAIL（从机 NACK 设备地址或寄存器） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S3 的「I2C 电平/ESD 导致的随机错误」，先在实板或仿真中测试 ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时），再对照 ESP_FAIL（从机 NACK 设备地址或寄存器） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
-- E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低。
+- E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低。
 - ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）。
 - ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）。
-- 复现边界：R03-009 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C 电平/ESD 导致的随机错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-009）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3-Zero）：围绕「I2C 电平/ESD 导致的随机错误」在 ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） 上搭建最小复验，记录 `idf.py --version` 的输出，并复核 `I2C_SCL_LOW_PERIOD_REG` 的读回值。
-- 任务 B：以 ESP_FAIL（从机 NACK 设备地址或寄存器） 作交叉排查，对照 `I2C_SDA_HIGH_PERIOD_REG` 与 `GPIO8 SDA / GPIO9 SCL（I2C 常用）` 排查波形、电平与状态标志，记录 R03-009 实测数据。
+- 任务 B：以 ESP_FAIL（从机 NACK 设备地址或寄存器） 作交叉排查，对照 `I2C_SDA_HIGH_PERIOD_REG` 与 `GPIO8 SDA / GPIO9 SCL（I2C 常用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）」边界场景，按本页定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3-Zero｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-Zero｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-009 复核命令单 | ESP32-S3 | ESP32-S3-Zero
+#  复核命令单 | ESP32-S3 | ESP32-S3-Zero
 # 主题: I2C 电平/ESD 导致的随机错误 | 总线: I2C | 焦点: ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
 xtensa-esp32s3-elf-gdb build/app.elf
-echo 'verify R03-009 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO8 SDA / GPIO9 SCL（I2C 常用）；GPIO8/GPIO9（I2C 常用 SDA/SCL） | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） / ESP_FAIL（从机 NACK 设备地址或寄存器） 复用与电平核对 | R03-009-P606 |
-| 寄存器与标志 | I2C_CTR_REG / I2C_CMD0_REG | 示例地址 0x14；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-009-R395 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-009-T061 |
-| 错误注入与恢复 | E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 | 轮询超时 12 ms；清标志后重试并记录波形 | R03-009-E173 |
-| 复核命令与证据 | `idf.py build` | ESP32-S3-Zero；保留日志/抓包/寄存器读回 | R03-009-C627 |
+| 本页引脚组合 | GPIO8 SDA / GPIO9 SCL（I2C 常用）；GPIO8/GPIO9（I2C 常用 SDA/SCL） | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） / ESP_FAIL（从机 NACK 设备地址或寄存器） 复用与电平核对 | |
+| 寄存器与标志 | I2C_CTR_REG / I2C_CMD0_REG | 示例地址 0x14；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32-S3-Zero；保留日志/抓包/寄存器读回 | |
 
-- 本表复核顺序：GPIO8 SDA / GPIO9 SCL（I2C 常用） → I2C_CTR_REG → E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-009-esp32-s3-i2c-1327；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表复核顺序：GPIO8 SDA / GPIO9 SCL（I2C 常用） → I2C_CTR_REG → E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x4E 0x5A 0x32 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V086 |
-| V2 | `[S] 0x14 0x8B 0x6F 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V559 |
-| V3 | `[S] 0x67 0x8D 0x82 0x40 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V959 |
-| V4 | `[S] 0x13 0xDD 0x3E 0x6F [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V237 |
-| V5 | `[S] 0x2B 0x41 0x52 0xED [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V771 |
-| V6 | `[S] 0x5A 0xB3 0x82 0xC7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V216 |
-| V7 | `[S] 0x3B 0x7C 0x52 0xDE [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V569 |
-| V8 | `[S] 0x2B 0x70 0x3B 0x4F [P]` | I2C 地址/寄存器读写抓包比对 | R03-009-V722 |
+| V1 | `[S] 0x4E 0x5A 0x32 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x14 0x8B 0x6F 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x67 0x8D 0x82 0x40 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x13 0xDD 0x3E 0x6F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x2B 0x41 0x52 0xED [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x5A 0xB3 0x82 0xC7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x3B 0x7C 0x52 0xDE [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x2B 0x70 0x3B 0x4F [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-009 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x14; SPEED=200000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=12
-echo 'R03-009 i2c esp32-s3 465963'
+echo ' i2c esp32-s3 465963'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-009 i2c esp32-s3 465963'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-010（同系列同表型）](./r03-esp32-s3-error-010.md)
-- [上一轮同类速查表 R02](./r02-esp32-s3-error-009.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s3-error-010.md)
+- [上一轮同类速查表](./r02-esp32-s3-error-009.md)
+
+---
+
+**上一篇**：[ESP32-S3 错误码速查表：I2C DMA/中断标志未清错误（ESP32-S3-DevKit](./r03-esp32-s3-error-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 错误码速查表：SPI 模式/CPOL/CPHA 不匹配错误（ESP32-S3](./r03-esp32-s3-error-010.md)

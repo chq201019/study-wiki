@@ -1,9 +1,8 @@
 ---
-title: "单元测试生成：电压钳位函数 的隔离依赖、单输入单断言与失败定位"
-description: "单元测试生成：电压钳位函数：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "unit", "voltage"]
+title: "单元测试生成：电压钳位函数的隔离依赖、单输入单断言与失败定位"
+description: "单元测试生成：电压钳位函数：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "voltage"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 单元测试生成：电压钳位函数 的隔离依赖、单输入单断言与失败定位
+# 单元测试生成：电压钳位函数的隔离依赖、单输入单断言与失败定位
 
-核对 sgkj84：电压 2.0 V、步长 60 B、温度 75 °C、样本 95 份。 示例 sgkj84：功率 98 mW；总线 GPIO；偏移 0xFACA；时钟 61 MHz；接口 CAN；主题 单元测试生成：电压钳位函数。 样例 sgkj84：总线 ADC；阈值 80 %；电压 1.9 V；校验 0x67DE；偏移 0x0B7A。
+核对 sgkj84：电压 2.0 V、步长 60 B、温度 75 °C、样本 95 份。示例 sgkj84：功率 98 mW；总线 GPIO；偏移 0xFACA；时钟 61 MHz；接口 CAN；主题单元测试生成：电压钳位函数。样例 sgkj84：总线 ADC；阈值 80 %；电压 1.9 V；校验 0x67DE；偏移 0x0B7A。
 
 ## 适用范围与核验口径（wpsupu）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 sgkj84：样本 55 份，时钟 209 MHz，掩码 0xBD2E，步长 35 B。 样例 sgkj84：时钟 24 MHz；超时 128 ms；频率 732 kHz；校验 0x67DE；接口 PWM；样本 106 条。 示例 sgkj84：掩码 0xDC77，接口 CAN，步长 26 KB，样本 29 份，重试 6 次。
+口径 sgkj84：样本 55 份，时钟 209 MHz，掩码 0xBD2E，步长 35 B。样例 sgkj84：时钟 24 MHz；超时 128 ms；频率 732 kHz；校验 0x67DE；接口 PWM；样本 106 条。示例 sgkj84：掩码 0xDC77，接口 CAN，步长 26 KB，样本 29 份，重试 6 次。
 
 ## 核心要点（8 条）（wpsupu）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k voltage_clamp` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-005） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-005） |
 
-跟踪 sgkj84：总线 SPI，接口 CAN，时钟 165 MHz，校验 0x67DE，电流 124 mA。 配置 sgkj84：超时 488 ms、样本 94 组、掩码 0xBD2E、电压 2.2 V。 验收 sgkj84：步长 31 B；重试 3 次；功率 884 mW；时钟 128 MHz；接口 I2C；阈值 63 %。
+跟踪 sgkj84：总线 SPI，接口 CAN，时钟 165 MHz，校验 0x67DE，电流 124 mA。配置 sgkj84：超时 488 ms、样本 94 组、掩码 0xBD2E、电压 2.2 V。验收 sgkj84：步长 31 B；重试 3 次；功率 884 mW；时钟 128 MHz；接口 I2C；阈值 63 %。
 
 ```python
 # 电压钳位函数（pytest 8.x 参数化单元测试）
@@ -94,7 +93,7 @@ test -f reports/unit-voltage-clamp.xml && echo "PASS D06-new-005"
 
 ## 可核验事实清单（10 条）（wpsupu）
 
-- **事实 1：** 记录 D06-new-005：电压钳位函数 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x0330 / 240 ms / 2.5 V / PWM / E0161 / 核验日期：2026-12-17）（D06-new-005）
+- **事实 1：** 记录 D06-new-005：电压钳位函数使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x0330 / 240 ms / 2.5 V / PWM / E0161 / 核验日期：2026-12-17）（D06-new-005）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「电压钳位函数」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06BA / 13 ms / 2.6 V / CAN / E0164 / 核验日期：2026-12-17）（D06-new-005）
 - **事实 3：** 失败模式：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0B77 / 26 ms / 2.7 V / UART / E0167 / 核验日期：2026-12-17）（D06-new-005）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0B78 / 39 ms / 2.8 V / DMA / E0170 / 核验日期：2026-12-17）（D06-new-005）
@@ -142,31 +141,35 @@ test -f reports/unit-voltage-clamp.xml && echo "PASS D06-new-005"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009080 / 88 MHz / 138 ms / 3.2 V / 85% / 192 KB / R06-D06 / E0825 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009080 / 88 MHz / 138 ms / 3.2 V / 85% / 192 KB / E0825 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wpsupu）
 
-示例 sgkj84：偏移 0xBBCE、总线 CAN、接口 UART、阈值 76 %、时钟 118 MHz、温度 82 °C。 核对 sgkj84：时钟 180 MHz，温度 68 °C，样本 71 份，频率 577 kHz，步长 6 KB。 示例 sgkj84：超时 146 ms，掩码 0x49A5，步长 9 KB，重试 3 轮，样本 102 份；命令 pytest --cov=src --cov-report=term-missing。
+示例 sgkj84：偏移 0xBBCE、总线 CAN、接口 UART、阈值 76 %、时钟 118 MHz、温度 82 °C。核对 sgkj84：时钟 180 MHz，温度 68 °C，样本 71 份，频率 577 kHz，步长 6 KB。示例 sgkj84：超时 146 ms，掩码 0x49A5，步长 9 KB，重试 3 轮，样本 102 份；命令 pytest --cov=src --cov-report=term-missing。
 
-示例 sgkj84：样本 57 条、掩码 0x49A5、频率 442 kHz、接口 CAN、阈值 68 %、超时 513 ms。 记录 sgkj84：步长 42 KB，阈值 95 %，功率 318 mW，电压 2.3 V，样本 116 份。 复核 sgkj84：校验 0x8FC9，重试 4 次，温度 39 °C，步长 19 KB，电流 411 mA。
+示例 sgkj84：样本 57 条、掩码 0x49A5、频率 442 kHz、接口 CAN、阈值 68 %、超时 513 ms。记录 sgkj84：步长 42 KB，阈值 95 %，功率 318 mW，电压 2.3 V，样本 116 份。复核 sgkj84：校验 0x8FC9，重试 4 次，温度 39 °C，步长 19 KB，电流 411 mA。
 
-归档 sgkj84：频率 577 kHz；样本 106 组；掩码 0xBD2E；重试 3 轮。 对照 sgkj84：掩码 0xDC77，功率 248 mW，电压 1.9 V，总线 I2C，时钟 21 MHz。 基线 sgkj84：校验 0x8FC9；温度 46 °C；样本 53 份；超时 445 ms；电流 64 mA。 归档 sgkj84：样本 46 条，温度 90 °C，步长 20 KB，超时 578 ms，接口 ADC，时钟 135 MHz。 跟踪 sgkj84：电压 2.1 V；超时 391 ms；时钟 69 MHz；阈值 80 %；频率 478 kHz。
+归档 sgkj84：频率 577 kHz；样本 106 组；掩码 0xBD2E；重试 3 轮。对照 sgkj84：掩码 0xDC77，功率 248 mW，电压 1.9 V，总线 I2C，时钟 21 MHz。基线 sgkj84：校验 0x8FC9；温度 46 °C；样本 53 份；超时 445 ms；电流 64 mA。归档 sgkj84：样本 46 条，温度 90 °C，步长 20 KB，超时 578 ms，接口 ADC，时钟 135 MHz。跟踪 sgkj84：电压 2.1 V；超时 391 ms；时钟 69 MHz；阈值 80 %；频率 478 kHz。
 
 ## 关联阅读（wpsupu）
 
-- R06 配套深化页：[r06-deepen-005-d06-unit-voltage-clamp.md](r06-deepen-005-d06-unit-voltage-clamp.md)
-- 同模块 R06 关联页（D06-new-038）：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
+- 配套深化页：[r06-deepen-005-d06-unit-voltage-clamp.md](r06-deepen-005-d06-unit-voltage-clamp.md)
+- 同模块关联页（D06-new-038）：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 hqp82：样本 14 条，阈值 90%，超时 423 ms，校验 0x0D1C，ADC 总线 72 MHz，主题 单元测试生成：电压钳位函数，核验日期 2026-12-17。 记录 hqp82：样本 84 条，阈值 95%，超时 309 ms，校验 0x0444，GPIO 总线 26 MHz，主题 单元测试生成：电压钳位函数，核验日期 2026-12-17。
+记录 hqp82：样本 14 条，阈值 90%，超时 423 ms，校验 0x0D1C，ADC 总线 72 MHz，主题单元测试生成：电压钳位函数，核验日期 2026-12-17。记录 hqp82：样本 84 条，阈值 95%，超时 309 ms，校验 0x0444，GPIO 总线 26 MHz，主题单元测试生成：电压钳位函数，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wpsupu）
 
-记录 sgkj84：时钟 116 MHz，电流 553 mA，超时 307 ms，频率 238 kHz，功率 356 mW，总线 PWM。 对照 sgkj84：超时 360 ms，校验 0x7276，掩码 0xBD2E，步长 38 B，重试 2 轮。 配置 sgkj84：电流 561 mA，频率 586 kHz，步长 61 B，阈值 78 %，掩码 0x720D，时钟 62 MHz。 口径 sgkj84：接口 I2C；重试 8 次；电压 2.6 V；阈值 68 %；掩码 0x720D。 提醒 sgkj84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：电压钳位函数」记录不符以官方最新页面为准。 核对 sgkj84：记录 D06-new-005 的主题为「单元测试生成：电压钳位函数」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
+记录 sgkj84：时钟 116 MHz，电流 553 mA，超时 307 ms，频率 238 kHz，功率 356 mW，总线 PWM。对照 sgkj84：超时 360 ms，校验 0x7276，掩码 0xBD2E，步长 38 B，重试 2 轮。配置 sgkj84：电流 561 mA，频率 586 kHz，步长 61 B，阈值 78 %，掩码 0x720D，时钟 62 MHz。口径 sgkj84：接口 I2C；重试 8 次；电压 2.6 V；阈值 68 %；掩码 0x720D。提醒 sgkj84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：电压钳位函数」记录不符以官方最新页面为准。核对 sgkj84：记录 D06-new-005 的主题为「单元测试生成：电压钳位函数」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-004-d06-unit-baud-divisor](./r06-004-d06-unit-baud-divisor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成：设备上报校验器的隔离依赖、单输入单断言与失败定位](./r06-006-d06-unit-json-validator.md)

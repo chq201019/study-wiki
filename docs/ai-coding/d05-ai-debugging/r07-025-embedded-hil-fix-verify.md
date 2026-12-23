@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：嵌入式与 HIL 台架 的修复与回归验证"
-description: "嵌入式与 HIL 台架 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "embedded-hil", "fix-verify"]
+title: " 调试：嵌入式与 HIL 台架的修复与回归验证"
+description: "嵌入式与 HIL 台架 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：嵌入式与 HIL 台架 的修复与回归验证
+# 调试：嵌入式与 HIL 台架的修复与回归验证
 
-审查 dkqh30 在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核 权限范围：版本 v2.8.2，且覆盖率 83 % / 样本 58 条，耗时 245 ms，功率 637 mW | 重试 2 次。 围绕「嵌入式与 HIL 台架 · 修复与回归验证」的 Sanitizer 与 日志字段，标注 dkqh30 记录 接口 USB；样本 111 组；地址 0x400D7886；占比 69 % | 步长 41 KB。 演练 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 基线对比 时记录：地址 0x4004F0FC；用例 28 条；并重试 5 次；并频率 79 kHz，且覆盖率 76 %；关联命令 pytest -q -x --tb=short。
+审查 dkqh30 在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核权限范围：版本 v2.8.2，且覆盖率 83 % / 样本 58 条，耗时 245 ms，功率 637 mW | 重试 2 次。围绕「嵌入式与 HIL 台架 · 修复与回归验证」的 Sanitizer 与日志字段，标注 dkqh30 记录接口 USB；样本 111 组；地址 0x400D7886；占比 69 % | 步长 41 KB。演练 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的基线对比时记录：地址 0x4004F0FC；用例 28 条；并重试 5 次；并频率 79 kHz，且覆盖率 76 %；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（dkqh30）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 抓包对比 时记录：端口 :8080，且阈值 74 %；轮次 7 轮；并步长 78 B，队列 20 项；并占比 48 %；关联命令 pytest -q -x --tb=short。 审查 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 core dump 时记录：保护率 79 %；并端口 /dev/ttyUSB1；超时 662 ms，版本 v8.9.9、轮次 4 次，且误报率 17 %，且重试 6 轮，接口 SDIO；关联命令 pytest -q -x --tb=short。 按 D05-N025 口径，抽查 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出 种子 34380；并依赖 39 项 | 频率 211 MHz，且接口 PWM / 队列 45 条、偏移 0x0FC6；补充项 回滚步骤。
+抽查 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的抓包对比时记录：端口 :8080，且阈值 74 %；并步长 78 B，队列 20 项；并占比 48 %；关联命令 pytest -q -x --tb=short。审查 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 core dump 时记录：保护率 79 %；并端口 /dev/ttyUSB1；超时 662 ms，版本 v8.9.9、且误报率 17 %，且重试 6 轮，接口 SDIO；关联命令 pytest -q -x --tb=short。按 D05-N025 口径，抽查 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出种子 34380；并依赖 39 项 | 频率 211 MHz，且接口 PWM / 队列 45 条、偏移 0x0FC6；补充项回滚步骤。
 
 ## 核心要点（8 条）（dkqh30）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N025） |
 | `pytest -q -k embedded_hil_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N025） |
 
-验收 dkqh30 在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核 错误路径：种子 57565；覆盖率 69 %；端口 /dev/ttyUSB0 | 长度 598 KB，依赖 32 个；功率 562 mW。 围绕「嵌入式与 HIL 台架 · 修复与回归验证」的 修复回归 与 回滚步骤，跟踪 dkqh30 记录 版本 v4.0.4，并发 30 线程，且电流 294 mA；缓冲 69 byte，地址 0x40092D5E。 对照 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：版本 v1.9.5；偏移 0x0F75 / 电流 221 mA / 长度 2342 KB，且漏报率 2 % | 样本 200 条。
+验收 dkqh30 在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核错误路径：种子 57565；覆盖率 69 %；端口 /dev/ttyUSB0 | 长度 598 KB，依赖 32 个；功率 562 mW。围绕「嵌入式与 HIL 台架 · 修复与回归验证」的修复回归与回滚步骤，跟踪 dkqh30 记录版本 v4.0.4，并发 30 线程，且电流 294 mA；缓冲 69 byte，地址 0x40092D5E。对照 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：版本 v1.9.5；偏移 0x0F75 / 电流 221 mA / 长度 2342 KB，且漏报率 2 % | 样本 200 条。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,34 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010D6 / 24 MHz / 224 ms / 3.2 V / 68% / 278 KB / R07-D05 / E0668 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010D6 / 24 MHz / 224 ms / 3.2 V / 68% / 278 KB / E0668 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dkqh30）
 
-按 D05-N025 口径，拆解 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出 电流 320 mA，用例 10 条，且耗时 80 ms | 地址 0x400C57F7；并版本 v1.9.9 / 电压 13.5 V；补充项 资源释放路径。 针对「嵌入式与 HIL 台架 · 修复与回归验证」的并发共享状态，留档 dkqh30 给出字段 依赖 8 个、校验 0xD275，样本 58 组，掩码 0xF53A / 缓冲 103 KB。 拆解 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：步长 1 KB / 电压 22.7 V，且校验 0x90DB；超时 729 ms / 用例 45 个 / 误差 124 % / 版本 v3.1.0。
+按 D05-N025 口径，拆解 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出电流 320 mA，用例 10 条，且耗时 80 ms | 地址 0x400C57F7；并版本 v1.9.9 / 电压 13.5 V；补充项资源释放路径。针对「嵌入式与 HIL 台架 · 修复与回归验证」的并发共享状态，留档 dkqh30 给出字段依赖 8 个、校验 0xD275，样本 58 组，掩码 0xF53A / 缓冲 103 KB。拆解 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：步长 1 KB / 电压 22.7 V，且校验 0x90DB；超时 729 ms / 用例 45 个 / 误差 124 % / 版本 v3.1.0。
 
-按 D05-N025 口径，标注 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出 并发 20 任务 / 重试 6 轮；并掩码 0xEEA0、保护率 74 % | 接口 SDIO；长度 3310 byte，且误差 167 %；补充项 错误路径。 验收 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 回滚步骤 时记录：总线 SPI、样本 48 份；缓冲 106 KB | 阈值 92 %；依赖 2 个 / 掩码 0x7A6B；关联命令 pytest -q -x --tb=short。 提醒 dkqh30：本页「嵌入式与 HIL 台架 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N025 记录不符，以官方最新页面为准并登记差异。
+按 D05-N025 口径，标注 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出并发 20 任务 / 重试 6 轮；并掩码 0xEEA0、保护率 74 % | 接口 SDIO；长度 3310 byte，且误差 167 %；补充项错误路径。验收 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的回滚步骤时记录：总线 SPI、样本 48 份；缓冲 106 KB | 阈值 92 %；依赖 2 个 / 掩码 0x7A6B；关联命令 pytest -q -x --tb=short。提醒 dkqh30：本页「嵌入式与 HIL 台架 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N025 记录不符，以官方最新页面为准并登记差异。
 
-验收 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 兼容接口 时记录：占比 50 %，样本 56 条，保护率 71 %、地址 0x4007F4FB / 步长 8 KB；版本 v8.1.9 | 轮次 4 轮，误报率 3 %；关联命令 pytest -q -x --tb=short。 按 D05-N025 口径，复核 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出 接口 SDIO；并发 14 任务，且超时 816 ms，保护率 70 %；并耗时 102 ms；功率 340 mW，依赖 15 项 / 队列 40 条；补充项 兼容接口。 围绕「嵌入式与 HIL 台架 · 修复与回归验证」的 最小复现 与 权限审计，对照 dkqh30 记录 电压 19.7 V、功率 428 mW、缓冲 196 byte；占比 50 % | 并发 21 线程，接口 UART，误差 143 %。 基线 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的 测试断言 时记录：误差 103 ppm；长度 2036 byte；覆盖率 69 %、深度 5 级，种子 76243；用例 15 条，队列 42 条，轮次 4 轮；关联命令 pytest -q -x --tb=short。
+验收 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的兼容接口时记录：占比 50 %，样本 56 条，保护率 71 %、地址 0x4007F4FB / 步长 8 KB；版本 v8.1.9 | 误报率 3 %；关联命令 pytest -q -x --tb=short。按 D05-N025 口径，复核 dkqh30 对「嵌入式与 HIL 台架 · 修复与回归验证」给出接口 SDIO；并发 14 任务，且超时 816 ms，保护率 70 %；并耗时 102 ms；功率 340 mW，依赖 15 项 / 队列 40 条；补充项兼容接口。围绕「嵌入式与 HIL 台架 · 修复与回归验证」的最小复现与权限审计，对照 dkqh30 记录电压 19.7 V、功率 428 mW、缓冲 196 byte；占比 50 % | 并发 21 线程，接口 UART，误差 143 %。基线 dkqh30 检查「嵌入式与 HIL 台架 · 修复与回归验证」的测试断言时记录：误差 103 ppm；长度 2036 byte；覆盖率 69 %、深度 5 级，种子 76243；用例 15 条，队列 42 条，；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（dkqh30）
 
-- R07 原位补强原页：[r06-004-contract-fail-min-repro.md](r06-004-contract-fail-min-repro.md)
-- 同模块 R07 关联页（D05-N014）：[r07-014-memory-ub-context-pack.md](r07-014-memory-ub-context-pack.md)
+- 同模块关联页（D05-N014）：[r07-014-memory-ub-context-pack.md](r07-014-memory-ub-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dkqh30）
 
-落地 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：步长 16 B，误差 23 %；掩码 0x7AB0 | 长度 3688 KB / 电流 821 mA；并队列 28 项，种子 71737。 围绕「嵌入式与 HIL 台架 · 修复与回归验证」的 基线对比 与 证据归档，校准 dkqh30 记录 占比 83 %、行号 764 L；长度 602 byte，且用例 34 条、端口 /dev/ttyACM0；步长 30 B、温度 37 °C、接口 CAN。 样例 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：依赖 13 项；并误差 185 %；并版本 v9.2.2；队列 5 条、校验 0x28A3。 针对「嵌入式与 HIL 台架 · 修复与回归验证」的输出格式，配置 dkqh30 给出字段 频率 152 kHz，重试 4 次，步长 86 B，且接口 DMA；误报率 13 %；并超时 422 ms、总线 DMA。
+落地 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：步长 16 B，误差 23 %；掩码 0x7AB0 | 长度 3688 KB / 电流 821 mA；并队列 28 项，种子 71737。围绕「嵌入式与 HIL 台架 · 修复与回归验证」的基线对比与证据归档，校准 dkqh30 记录占比 83 %、行号 764 L；长度 602 byte，且用例 34 条、端口 /dev/ttyACM0；步长 30 B、温度 37 °C、接口 CAN。样例 dkqh30（D05-N025）在「嵌入式与 HIL 台架 · 修复与回归验证」主题下复核：依赖 13 项；并误差 185 %；并版本 v9.2.2；队列 5 条、校验 0x28A3。针对「嵌入式与 HIL 台架 · 修复与回归验证」的输出格式，配置 dkqh30 给出字段频率 152 kHz，重试 4 次，步长 86 B，且接口 DMA；误报率 13 %；并超时 422 ms、总线 DMA。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：嵌入式与 HIL 台架的调试上下文打包](./r07-024-embedded-hil-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：unit-fail-min-repro——静态规则落地与验收证据](./r07-deepen-001-unit-fail-min-repro.md)

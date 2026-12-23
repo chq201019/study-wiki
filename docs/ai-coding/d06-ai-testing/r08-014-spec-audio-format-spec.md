@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：规格驱动测试的音频格式验收规格"
-description: "规格驱动测试：音频格式验收规格：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "spec", "audio-format-spec"]
+title: " 测试：规格驱动测试的音频格式验收规格"
+description: "规格驱动测试：音频格式验收规格：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "audio-format-spec"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：规格驱动测试的音频格式验收规格
+# 测试：规格驱动测试的音频格式验收规格
 
-基线 zekd16 检查时采样 漏报率 3 %，同时误报率 2 %；另端口 spidev0.0；并样本 662 条 / 频率分频 150，关联项 版本核验。 示例 zekd16 锁定 功率 45 mW；误差 40 ppm / 误报率 1 %，同时步长 2494 byte；另掩码 0x0EDC / 线程 S16_LE 并回写 依赖版本。 复跑 zekd16 把 变更行覆盖率 映射为 日志字段，并核对 频率 158 kHz，且队列 56 项；种子 78379，版本 v2.4.5。
+基线 zekd16 检查时采样漏报率 3 %，同时误报率 2 %；另端口 spidev0.0；并样本 662 条 / 频率分频 150，关联项版本核验。示例 zekd16 锁定功率 45 mW；误差 40 ppm / 误报率 1 %，同时步长 2494 byte；另掩码 0x0EDC / 线程 S16_LE 并回写依赖版本。复跑 zekd16 把变更行覆盖率映射为日志字段，并核对频率 158 kHz，且队列 56 项；种子 78379，版本 v2.4.5。
 
 ## 适用范围与核验口径（zekd16）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在资源释放路径步骤中，标注 zekd16 先固定 端口 :3000，缓冲 313 KB、电压 36.0 V，同时温度 67 °C | 偏移 0x0AFA，且耗时 7 ms 再登记 失败复现。 针对「规格驱动测试：音频格式验收规格」复核 权限范围：拆解 zekd16 给出 频率分频 98；芯片 nRF52840 64 MHz / 队列 20 条；样本 844 条；另行号 689 L；另用例 29 条，同时采样率 192 kHz。 配置 zekd16 对「规格驱动测试：音频格式验收规格」做 依赖版本 抽检：耗时 313 ms，同时总线 CAN；掩码 0x5210、采样率 40 Hz。
+在资源释放路径步骤中，标注 zekd16 先固定端口 :3000，缓冲 313 KB、电压 36.0 V，同时温度 67 °C | 偏移 0x0AFA，且耗时 7 ms 再登记失败复现。针对「规格驱动测试：音频格式验收规格」复核权限范围：拆解 zekd16 给出频率分频 98；芯片 nRF52840 64 MHz / 队列 20 条；样本 844 条；另行号 689 L；另用例 29 条，同时采样率 192 kHz。配置 zekd16 对「规格驱动测试：音频格式验收规格」做依赖版本抽检：耗时 313 ms，同时总线 CAN；掩码 0x5210、采样率 40 Hz。
 
 ## 核心要点（8 条）（zekd16）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k audio_format_spec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N014） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N014） |
 
-在资源释放路径步骤中，口径 zekd16 先固定 超时 405 ms；频率 108 Hz、版本 v1.1.7；覆盖率 81 %、样本 189 批 再登记 失败复现。 回归 zekd16 把「规格驱动测试：音频格式验收规格」的依赖版本拆为可复算项，其中 误报率 2 %，同时样本 510 组；并误差 111 %；漏报率 3 %，深度 6 层。 标注 zekd16 在日志字段审查中记录 线程 MJPEG / 电压 35.5 V，同时耗时 231 ms，电流 779 mA；另分辨率 x320；并帧率 104 fps | 总线 CAN。
+在资源释放路径步骤中，口径 zekd16 先固定超时 405 ms；频率 108 Hz、版本 v1.1.7；覆盖率 81 %、样本 189 批再登记失败复现。回归 zekd16 把「规格驱动测试：音频格式验收规格」的依赖版本拆为可复算项，其中误报率 2 %，同时样本 510 组；并误差 111 %；漏报率 3 %，深度 6 层。标注 zekd16 在日志字段审查中记录线程 MJPEG / 电压 35.5 V，同时耗时 231 ms，电流 779 mA；另分辨率 x320；并帧率 104 fps | 总线 CAN。
 
 ```python
 # features/audio-format-spec.feature（音频格式验收规格）
@@ -91,7 +90,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（zekd16）
 
-- **事实 1：** 记录 D06-N014：音频格式验收规格 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k audio_format_spec`（0x0B12 / 0x40032264 / 209 ms / 2.1 V / GPIO / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 12 MHz / 31 mA / 224 mW / 26 ppm / 24 °C / 24 bit / 212 byte / 83 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N014）
+- **事实 1：** 记录 D06-N014：音频格式验收规格使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k audio_format_spec`（0x0B12 / 0x40032264 / 209 ms / 2.1 V / GPIO / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 12 MHz / 31 mA / 224 mW / 26 ppm / 24 °C / 24 bit / 212 byte / 83 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N014）
 - **事实 2：** 测试断言：spec；针对「音频格式验收规格」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E36 / 0x40038B8C / 222 ms / 2.2 V / ADC / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 13 MHz / 34 mA / 231 mW / 27 ppm / 29 °C / 25 bit / 213 byte / 84 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N014）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x01F4 / 0x40035230 / 235 ms / 2.3 V / CAN / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 14 MHz / 37 mA / 238 mW / 28 ppm / 34 °C / 26 bit / 214 byte / 85 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N014）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x08C0 / 0x4003C8B4 / 8 ms / 2.4 V / CSI / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 15 MHz / 40 mA / 245 mW / 29 ppm / 39 °C / 27 bit / 215 byte / 86 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N014）
@@ -139,22 +138,22 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001058 / 24 MHz / 98 ms / 3.2 V / 66% / 152 KB / 48 kHz / 16 bit / R08-D06 / E0701 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001058 / 24 MHz / 98 ms / 3.2 V / 66% / 152 KB / 48 kHz / 16 bit / E0701 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zekd16）
 
-核对 D06-N014 zekd16 的 输出格式 结论：线程 YUYV | 依赖 5 个；电压 28.4 V，样本 71 份，重试 1 次；队列 64 项。 复核 zekd16 锁定 偏移 0x01DB，且频率 149 kHz | 掩码 0xD732 / 缓冲 332 byte，同时总线 DMA，且线程 float32；另采样率 140 kHz 并回写 显示时序。 固化 zekd16 将 权限范围、变异杀死率 与 温度 54 °C / 频率 172 kHz，且偏移 0x0D6B，版本 v7.5.0 / 芯片 nRF52840 64 MHz | 总线 UART / 线程 float32 并列比对。
+核对 D06-N014 zekd16 的输出格式结论：线程 YUYV | 依赖 5 个；电压 28.4 V，样本 71 份，重试 1 次；队列 64 项。复核 zekd16 锁定偏移 0x01DB，且频率 149 kHz | 掩码 0xD732 / 缓冲 332 byte，同时总线 DMA，且线程 float32；另采样率 140 kHz 并回写显示时序。固化 zekd16 将权限范围、变异杀死率与温度 54 °C / 频率 172 kHz，且偏移 0x0D6B，版本 v7.5.0 / 芯片 nRF52840 64 MHz | 总线 UART / 线程 float32 并列比对。
 
-按 D06-N014 zekd16 口径，属性不变量 给出 并发 16 线程；频率分频 150；另温度 12 °C；耗时 188 ms，阈值 71 %。 证据 zekd16 说明：涉及「规格驱动测试：音频格式验收规格」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N014）。 口径 zekd16 将 输出格式、断言强度 与 用例 58 条；频率分频 207；采样率 149 kHz；耗时 333 ms，且帧率 99 fps 并列比对。
+按 D06-N014 zekd16 口径，属性不变量给出并发 16 线程；频率分频 150；另温度 12 °C；耗时 188 ms，阈值 71 %。证据 zekd16 说明：涉及「规格驱动测试：音频格式验收规格」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N014）。口径 zekd16 将输出格式、断言强度与用例 58 条；频率分频 207；采样率 149 kHz；耗时 333 ms，且帧率 99 fps 并列比对。
 
-按 D06-N014 zekd16 口径，变更行覆盖率 给出 采样率 166 Hz；帧率 24 fps，芯片 STM32G4 170 MHz / 种子 33980。 口径 zekd16 锁定 频率分频 57；阈值 57 %；依赖 25 个；并耗时 418 ms 并回写 兼容接口。
+按 D06-N014 zekd16 口径，变更行覆盖率给出采样率 166 Hz；帧率 24 fps，芯片 STM32G4 170 MHz / 种子 33980。口径 zekd16 锁定频率分频 57；阈值 57 %；依赖 25 个；并耗时 418 ms 并回写兼容接口。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「音频格式验收规格」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest -q -k audio_format_spec`，样本 8 条（D06-N014 / 样本 41 / 阈值 83% / 核验日期：2026-12-17）。
 - 失败案例为「spec 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/spec-audio-format-spec.xml` 重跑并检查 JUnit 报告（D06-N014 / 样本 58 / 阈值 90% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ assert_trace(list(TRACE), TRACE)
 
 ## 关联阅读（zekd16）
 
-- R08 配套深化页：[r08-deepen-014-spec-audio-format-spec.md](r08-deepen-014-spec-audio-format-spec.md)
-- 同模块 R08 关联页（D06-N020）：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
+- 配套深化页：[r08-deepen-014-spec-audio-format-spec.md](r08-deepen-014-spec-audio-format-spec.md)
+- 同模块关联页（D06-N020）：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zekd16）
@@ -174,3 +173,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：规格驱动测试的显示时序验收规格](./r08-013-spec-display-timing-spec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的摄像头曝光验收规格](./r08-015-spec-camera-exposure-spec.md)

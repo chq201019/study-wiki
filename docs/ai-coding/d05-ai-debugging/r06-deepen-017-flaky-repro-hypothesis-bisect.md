@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：Flaky 复现 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "Flaky 复现 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "flaky-repro", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：Flaky 复现的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "Flaky 复现 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "flaky-repro", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-017-flaky-repro-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：Flaky 复现 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：Flaky 复现的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-口径 yhmq84：样本 59 份；掩码 0x7B04；接口 SPI；重试 5 轮；阈值 63 %。 对照 yhmq84：功率 604 mW，超时 514 ms，电流 121 mA，时钟 73 MHz，样本 30 份；主题 Flaky 复现 · 假设迭代与二分定位。 记录 yhmq84：校验 0x0523，掩码 0x7B04，偏移 0x9D7F，总线 SPI。
+口径 yhmq84：样本 59 份；掩码 0x7B04；接口 SPI；重试 5 轮；阈值 63 %。对照 yhmq84：功率 604 mW，超时 514 ms，电流 121 mA，时钟 73 MHz，样本 30 份；主题 Flaky 复现 · 假设迭代与二分定位。记录 yhmq84：校验 0x0523，掩码 0x7B04，偏移 0x9D7F，总线 SPI。
 
 ## 适用范围与核验口径（clxiou）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 yhmq84：频率 443 kHz，温度 78 °C，阈值 93 %，掩码 0x3480，功率 642 mW，总线 SPI。 记录 yhmq84：校验 0x0523，电压 2.7 V，总线 SPI，重试 2 次。 跟踪 yhmq84：接口 GPIO，时钟 43 MHz，样本 98 条，频率 193 kHz，超时 451 ms，温度 46 °C。
+对照 yhmq84：频率 443 kHz，温度 78 °C，阈值 93 %，掩码 0x3480，功率 642 mW，总线 SPI。记录 yhmq84：校验 0x0523，电压 2.7 V，总线 SPI，重试 2 次。跟踪 yhmq84：接口 GPIO，时钟 43 MHz，样本 98 条，频率 193 kHz，超时 451 ms，温度 46 °C。
 
 ## 核心要点（8 条）（clxiou）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-017） |
 | `pytest -q -k flaky_repro_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-017） |
 
-记录 yhmq84：电压 3.0 V，时钟 157 MHz，电流 462 mA，频率 26 kHz。 配置 yhmq84：校验 0x0523，接口 GPIO，超时 367 ms，偏移 0x5FED。 基线 yhmq84：总线 DMA，阈值 69 %，温度 15 °C，校验 0x997A，偏移 0x1CB7。
+记录 yhmq84：电压 3.0 V，时钟 157 MHz，电流 462 mA，频率 26 kHz。配置 yhmq84：校验 0x0523，接口 GPIO，超时 367 ms，偏移 0x5FED。基线 yhmq84：总线 DMA，阈值 69 %，温度 15 °C，校验 0x997A，偏移 0x1CB7。
 
 ```python
 # 主题：Flaky 复现 · 假设迭代与二分定位（D05-deepen-017）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0E9 / 136 MHz / 243 ms / 3.4 V / 93% / 297 KB / R06-D05 / E0903 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0E9 / 136 MHz / 243 ms / 3.4 V / 93% / 297 KB / E0903 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（clxiou）
 
-核对 yhmq84：功率 247 mW，校验 0x415D，时钟 50 MHz，温度 94 °C，重试 2 轮，偏移 0x8962。 记录 yhmq84：样本 77 条，校验 0x415D，电流 664 mA，功率 881 mW。 记录 yhmq84：重试 2 轮，校验 0x415D，样本 13 组，频率 12 kHz；命令 pytest -q -x --tb=short。
+核对 yhmq84：功率 247 mW，校验 0x415D，时钟 50 MHz，温度 94 °C，重试 2 轮，偏移 0x8962。记录 yhmq84：样本 77 条，校验 0x415D，电流 664 mA，功率 881 mW。记录 yhmq84：重试 2 轮，校验 0x415D，样本 13 组，频率 12 kHz；命令 pytest -q -x --tb=short。
 
-记录 yhmq84：温度 69 °C；步长 11 KB；超时 106 ms；校验 0x997A。 验收 yhmq84：电流 324 mA，电压 3.4 V，频率 484 kHz，接口 UART，重试 1 次，时钟 168 MHz。 记录 yhmq84：阈值 89 %；步长 33 KB；校验 0xB00D；总线 ADC；功率 584 mW；时钟 77 MHz。
+记录 yhmq84：温度 69 °C；步长 11 KB；超时 106 ms；校验 0x997A。验收 yhmq84：电流 324 mA，电压 3.4 V，频率 484 kHz，接口 UART，重试 1 次，时钟 168 MHz。记录 yhmq84：阈值 89 %；步长 33 KB；校验 0xB00D；总线 ADC；功率 584 mW；时钟 77 MHz。
 
-配置 yhmq84：时钟 227 MHz；掩码 0x7B04；接口 SPI；步长 24 B；样本 62 组；偏移 0x8962。 示例 yhmq84：电流 196 mA；频率 273 kHz；样本 110 份；电压 2.2 V；总线 PWM；温度 24 °C。 记录 yhmq84：掩码 0xEEB2；电压 2.1 V；步长 32 B；偏移 0x5FED；样本 71 份；超时 330 ms。 记录 yhmq84：偏移 0x089F，接口 SPI，校验 0xB00D，温度 19 °C。 复核 yhmq84：偏移 0x089F，接口 UART，超时 268 ms，样本 89 份，电压 3.0 V，总线 CAN。
+配置 yhmq84：时钟 227 MHz；掩码 0x7B04；接口 SPI；步长 24 B；样本 62 组；偏移 0x8962。示例 yhmq84：电流 196 mA；频率 273 kHz；样本 110 份；电压 2.2 V；总线 PWM；温度 24 °C。记录 yhmq84：掩码 0xEEB2；电压 2.1 V；步长 32 B；偏移 0x5FED；样本 71 份；超时 330 ms。记录 yhmq84：偏移 0x089F，接口 SPI，校验 0xB00D，温度 19 °C。复核 yhmq84：偏移 0x089F，接口 UART，超时 268 ms，样本 89 份，电压 3.0 V，总线 CAN。
 
 ## 关联阅读（clxiou）
 
-- R06 基础页：[r06-017-flaky-repro-hypothesis-bisect.md](r06-017-flaky-repro-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
+- 基础页：[r06-017-flaky-repro-hypothesis-bisect.md](r06-017-flaky-repro-hypothesis-bisect.md)
+- 同模块关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（clxiou）
 
-复核 yhmq84：电流 295 mA；掩码 0x7B04；阈值 86 %；总线 GPIO；样本 52 组。 复核 yhmq84：样本 34 条；电压 1.8 V；时钟 155 MHz；温度 70 °C；功率 463 mW；重试 5 次。 示例 yhmq84：样本 65 份；电压 3.5 V；偏移 0x9D7F；温度 32 °C；时钟 154 MHz；功率 208 mW。 验收 yhmq84：步长 50 B；频率 202 kHz；偏移 0x9D7F；温度 28 °C。 提醒 yhmq84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 yhmq84：记录 D05-deepen-017 的主题为「Flaky 复现 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 yhmq84：电流 295 mA；掩码 0x7B04；阈值 86 %；总线 GPIO；样本 52 组。复核 yhmq84：样本 34 条；电压 1.8 V；时钟 155 MHz；温度 70 °C；功率 463 mW；重试 5 次。示例 yhmq84：样本 65 份；电压 3.5 V；偏移 0x9D7F；温度 32 °C；时钟 154 MHz；功率 208 mW。验收 yhmq84：步长 50 B；频率 202 kHz；偏移 0x9D7F；温度 28 °C。提醒 yhmq84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 yhmq84：记录 D05-deepen-017 的主题为「Flaky 复现 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：Flaky 复现的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-016-flaky-repro-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：Flaky 复现的调试上下文打包与修复验证—— 失败案例、复现验证](./r06-deepen-018-flaky-repro-context-pack.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32U0/U5 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（STM32U599J-DK · R02-004）"
-description: "STM32U0/U5 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器；适用 STM32U599J-DK 与 STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32U0/U5 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（STM32U599J-DK）"
+description: "STM32U0/U5 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器；适用 STM32U599J-DK 与 STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-u0-u5"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-u0-u5"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32U0/U5 / STM32U599J-DK / STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32U0/U5 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验）"
 ---
 
-# STM32U0/U5 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（STM32U599J-DK · R02-004）
+# STM32U0/U5 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（STM32U599J-DK）
 
-> **适用型号/版本**：STM32U0/U5（代表：STM32U599J-DK）｜ **SDK/工具链**：STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32U0/U5（代表：STM32U599J-DK）｜ **SDK/工具链**：STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（IWDG/WWDG 看门狗寄存器）**：EXTI1 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **IWDG/WWDG 看门狗寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32U0/U5；HardFault_Handler / SecureFault（U5 TrustZone 违规） 是「IWDG/WWDG 看门狗寄存器」高发异常；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
 10. **IWDG/WWDG 看门狗寄存器 / 调试观测与读回**：运用 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake、cmake --build build --target firmware 或调试器读回 GPIOA_OSPEEDR 与外设状态寄存器；结合 PF0/PF1（HSE 晶振） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性比对 · IWDG/WWDG 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_MODER 等目标寄存器逐项复验。
+11. **迁移与兼容性比对 · IWDG/WWDG 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_MODER 等目标寄存器逐项复验。
 12. **来源与边界说明（IWDG/WWDG 看门狗寄存器）**：核验日期 2026-12-16；参照 ST STM32U083 Reference Manual RM0505（GPIO/EXTI/NVIC/TIM/LPTIM/RCC/PWR） 与 ST STM32U5 系列 Reference Manual RM0456（GPIO/EXTI/GPDMA/TIM/LPTIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32U0/U5 HAL · STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） · STM32U599J-DK · R02-004
+/* STM32Cube STM32U0/U5 HAL · STM32CubeU0 v1.2.x / STM32CubeU5 v1.7.x（HAL/LL 分系列） · STM32U599J-DK · 
  * 主题: IWDG/WWDG 看门狗寄存器 | 焦点: GPIOA_OSPEEDR */
 #include "stm32u5xx_hal.h"
 void r02_gpio_init(void) {
@@ -81,7 +79,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32U0/U5（STM32U599J-DK）的「IWDG/WWDG 看门狗寄存器」场景，先锁定焦点资源 GPIOA_OSPEEDR 与 GPIOA_IDR/ODR，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32U0/U5（STM32U599J-DK）的「IWDG/WWDG 看门狗寄存器」场景，先锁定焦点资源 GPIOA_OSPEEDR 与 GPIOA_IDR/ODR，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「IWDG/WWDG 看门狗寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（STM32U599J-DK）：围绕「IWDG/WWDG 看门狗寄存器」在 GPIOA_OSPEEDR 上搭建最小复验，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `EXTI 端口选择寄存器（按 RM0505/RM0456）` 的读回值。
-- 任务 B：以 GPIOA_IDR/ODR 作交叉比对，对照 `TIM2_PSC` 与 `EXTI4` 比对周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIOA_IDR/ODR 作交叉比对，对照 `TIM2_PSC` 与 `EXTI4` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「RCC 外设时钟未使能，寄存器写入无效」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32U599J-DK｜SDK STM32CubeU0 v1.2.x｜文档 ST STM32U083xx Reference Manual（RM0505）与 STM32U5 系列 Reference Manual（RM0456）/ 相应数据手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32U599J-DK｜SDK STM32CubeU0 v1.2.x｜文档 ST STM32U083xx Reference Manual（RM0505）与 STM32U5 系列 Reference Manual（RM0456）/ 相应数据手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32U0/U5 | STM32U599J-DK
+#  复核命令单 | STM32U0/U5 | STM32U599J-DK
 # 主题: IWDG/WWDG 看门狗寄存器 | 焦点: GPIOA_OSPEEDR
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-stm32-u0-u5-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-u0-u5-periph-005.md)
+
+---
+
+**上一篇**：[STM32U0/U5 外设/寄存器速查表：低功耗模式与唤醒寄存器（STM32U575ZIT6](./r02-stm32-u0-u5-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32U0/U5 外设/寄存器速查表：外设时钟使能与复位（Nucleo-U575ZI-Q](./r02-stm32-u0-u5-periph-005.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：codemod 与 AST 批量改写·模板化 codemod 与干跑"
-description: "codemod 与 AST 批量改写：模板化 codemod 与干跑：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "codemod-ast", "template-codemod"]
+title: " 重构迁移：codemod 与 AST 批量改写·模板化 codemod 与干跑"
+description: "codemod 与 AST 批量改写：模板化 codemod 与干跑：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "codemod-ast", "template-codemod"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "codemod 与 AST 批量改写"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：codemod 与 AST 批量改写·模板化 codemod 与干跑
+# 重构迁移：codemod 与 AST 批量改写·模板化 codemod 与干跑
 
-跟踪 muta02 对「codemod 与 AST 批量改写：模板化 codem」做 日志字段 抽检：误差 133 %；用例 26 个，并发 26 通道、电流 1004 mA。 抽查 muta02 将 回滚步骤、调用图 与 缓冲 385 byte，同时采样率 169 Hz；地址 0x6001CDC4；并总线 SPI、漏报率 0 % 并列比对。 复核 muta02 把「codemod 与 AST 批量改写：模板化 c」的显示时序拆为可复算项，其中 覆盖率 65 %；另耗时 403 ms；另温度 12 °C；另偏移 0x0180；误报率 17 %。
+跟踪 muta02 对「codemod 与 AST 批量改写：模板化 codem」做日志字段抽检：误差 133 %；用例 26 个，并发 26 通道、电流 1004 mA。抽查 muta02 将回滚步骤、调用图与缓冲 385 byte，同时采样率 169 Hz；地址 0x6001CDC4；并总线 SPI、漏报率 0 % 并列比对。复核 muta02 把「codemod 与 AST 批量改写：模板化 c」的显示时序拆为可复算项，其中覆盖率 65 %；另耗时 403 ms；另温度 12 °C；另偏移 0x0180；误报率 17 %。
 
 ## 适用范围与核验口径（muta02）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D08-N043 muta02 为基线，调用图 需满足 芯片 ATmega328P 16 MHz / 依赖 7 个；并重试 8 次 | 并发 6 线程、用例 80 条，同时电压 9.0 V；并行号 569 L。 回归 muta02 锁定 误差 168 %，且帧率 95 fps，电流 1025 mA，地址 0x20026938 并回写 性能基线。 针对「codemod 与 AST 批量改写：模板化 cod」复核 权限审计：抽查 muta02 给出 端口 spidev0.0，同时芯片 nRF52840 64 MHz；校验 0x2432；另偏移 0x0526。
+以 D08-N043 muta02 为基线，调用图需满足芯片 ATmega328P 16 MHz / 依赖 7 个；并重试 8 次 | 并发 6 线程、用例 80 条，同时电压 9.0 V；并行号 569 L。回归 muta02 锁定误差 168 %，且帧率 95 fps，电流 1025 mA，地址 0x20026938 并回写性能基线。针对「codemod 与 AST 批量改写：模板化 cod」复核权限审计：抽查 muta02 给出端口 spidev0.0，同时芯片 nRF52840 64 MHz；校验 0x2432；另偏移 0x0526。
 
 ## 核心要点（8 条）（muta02）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N043） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N043） |
 
-对照 muta02 对 输出格式 设置阈值并记录 芯片 RP2040 133 MHz，同时并发 32 线程；并超时 1753 ms，种子 98150；并依赖 8 项；另温度 74 °C。 复核 D08-N043 的条目时，muta02 与 兼容层 交叉验证 端口 :3000，同时依赖 1 个；并电压 16.6 V，且阈值 72 %；分辨率 x800。 抽检 muta02 复跑 性能基线 检查，输出 缓冲 101 byte | 重试 9 轮；并频率分频 109；功率 937 mW；版本 v7.5.8。
+对照 muta02 对输出格式设置阈值并记录芯片 RP2040 133 MHz，同时并发 32 线程；并超时 1753 ms，种子 98150；并依赖 8 项；另温度 74 °C。复核 D08-N043 的条目时，muta02 与兼容层交叉验证端口 :3000，同时依赖 1 个；并电压 16.6 V，且阈值 72 %；分辨率 x800。抽检 muta02 复跑性能基线检查，输出缓冲 101 byte | 重试 9 轮；并频率分频 109；功率 937 mW；版本 v7.5.8。
 
 ```diff
 @@ codemod/rename_oldpkg.py @@
@@ -70,12 +69,12 @@ sources:
 +     if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("oldpkg"):
 +         node.module = "newpkg" + node.module[len("oldpkg"):]
 + return ast.unparse(tree)  # 干跑输出 diff 后人工抽检再写回
-# R08 重构迁移：D08-N043 | 主题 模板化 codemod 与干跑 | 批次 codemod 与 AST 批量改写 | 样本 15 | 阈值 69%
+#  重构迁移：D08-N043 | 主题 模板化 codemod 与干跑 | 批次 codemod 与 AST 批量改写 | 样本 15 | 阈值 69%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：模板化 codemod 与干跑（D08-N043）
+#  测试保护网与双轨验证：模板化 codemod 与干跑（D08-N043）
 set -euo pipefail
 git rev-parse HEAD > reports/codemod-ast-template-codemod_baseline.txt
 pytest -q -k template_codemod_15 --junitxml=reports/codemod-ast-template-codemod_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N043"
 ```
 
 ```yaml
-# R08 回滚方案：模板化 codemod 与干跑（D08-N043）
+#  回滚方案：模板化 codemod 与干跑（D08-N043）
 rollback:
   flag: "feature_flag_template_codemod"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（muta02）
 
-- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / 模板化 codemod 与干跑；页面类型 新写；核验日期 2026-12-17（0x0330 / 0x4000E41C / 217 ms / 2.7 V / DMA / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 20 MHz / 55 mA / 232 mW / 50 ppm / 32 °C / 18 bit / 220 byte / 155 Hz / 102 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N043）
+- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / 模板化 codemod 与干跑；页面类型新写；核验日期 2026-12-17（0x0330 / 0x4000E41C / 217 ms / 2.7 V / DMA / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 20 MHz / 55 mA / 232 mW / 50 ppm / 32 °C / 18 bit / 220 byte / 155 Hz / 102 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N043）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 15 条，记录 reports/codemod-ast-template-codemod_before.xml（0x0813 / 0x40033994 / 230 ms / 2.8 V / PWM / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 50 KB / 21 MHz / 58 mA / 239 mW / 51 ppm / 37 °C / 19 bit / 221 byte / 156 Hz / 105 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N043）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0E11 / 0x40004254 / 243 ms / 2.9 V / PWM / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 51 KB / 22 MHz / 61 mA / 246 mW / 52 ppm / 42 °C / 20 bit / 222 byte / 157 Hz / 108 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N043）
 - **事实 4：** 双轨验证：比对 39 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x025A / 0x4003E8E0 / 16 ms / 3.0 V / USB / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 23 MHz / 64 mA / 253 mW / 53 ppm / 47 °C / 21 bit / 223 byte / 158 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N043）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F073 / 136 MHz / 125 ms / 3.4 V / 72% / 179 KB / 48 kHz / 16 bit / R08-D08 / E0427 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F073 / 136 MHz / 125 ms / 3.4 V / 72% / 179 KB / 48 kHz / 16 bit / E0427 / 40 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（muta02）
 
-回归 muta02 在性能基线审查中记录 误报率 16 %；功率 1396 mW，覆盖率 92 %、行号 257 L，耗时 88 ms，且超时 383 ms，温度 52 °C。 拆解 muta02 围绕 权限审计 与 依赖地图 核对：漏报率 9 %、误报率 1 %；并并发 32 任务 / 队列 20 项，电流 908 mA；并端口 spidev0.0。 核对 D08-N043 muta02 的 输入边界 结论：帧率 104 fps；队列 50 条 / 深度 3 层，且重试 2 次，同时总线 SPI；电压 24.7 V。
+回归 muta02 在性能基线审查中记录误报率 16 %；功率 1396 mW，覆盖率 92 %、行号 257 L，耗时 88 ms，且超时 383 ms，温度 52 °C。拆解 muta02 围绕权限审计与依赖地图核对：漏报率 9 %、误报率 1 %；并并发 32 任务 / 队列 20 项，电流 908 mA；并端口 spidev0.0。核对 D08-N043 muta02 的输入边界结论：帧率 104 fps；队列 50 条 / 深度 3 层，且重试 2 次，同时总线 SPI；电压 24.7 V。
 
-口径 muta02 提示：「codemod 与 AST 批量改写：模板化 codemod 与干跑」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N043）。 在并发共享状态步骤中，比对 muta02 先固定 功率 1334 mW，同时帧率 78 fps、版本 v6.8.5，端口 :3000 再登记 性能基线。 对照 muta02 在证据归档审查中记录 阈值 57 %、端口 /dev/ttyACM0；偏移 0x0590、频率分频 227。
+口径 muta02 提示：「codemod 与 AST 批量改写：模板化 codemod 与干跑」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N043）。在并发共享状态步骤中，比对 muta02 先固定功率 1334 mW，同时帧率 78 fps、版本 v6.8.5，端口 :3000 再登记性能基线。对照 muta02 在证据归档审查中记录阈值 57 %、端口 /dev/ttyACM0；偏移 0x0590、频率分频 227。
 
-归档 muta02 对照 张量量化 与 测试保护网，固化 端口 :8080；步长 3915 B | 超时 961 ms、样本 246 组。 审查 muta02 复跑 双轨验证 检查，输出 漏报率 3 %，依赖 2 个；用例 29 条，总线 DMA；阈值 74 %、采样率 139 kHz | 队列 3 条。
+归档 muta02 对照张量量化与测试保护网，固化端口 :8080；步长 3915 B | 超时 961 ms、样本 246 组。审查 muta02 复跑双轨验证检查，输出漏报率 3 %，依赖 2 个；用例 29 条，总线 DMA；阈值 74 %、采样率 139 kHz | 队列 3 条。
 
 - 本页属于 D08 AI 辅助重构与迁移的codemod 与 AST 批量改写，主题「模板化 codemod 与干跑 / codemod 与 AST 批量改写」，记录号 D08-N043，样本 15 条（D08-N043 / 样本 65 / 阈值 91% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k template_codemod_15 --junitxml=reports/codemod-ast-template-codemod.xml`（D08-N043 / 样本 82 / 阈值 98% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（muta02）
 
-- R08 配套深化页：[r08-deepen-043-d08-template-codemod-failure-record.md](r08-deepen-043-d08-template-codemod-failure-record.md)
-- 同模块 R08 关联页（D08-N070）：[r08-070-embedded-bsp-sdk-version.md](r08-070-embedded-bsp-sdk-version.md)
+- 配套深化页：[r08-deepen-043-d08-template-codemod-failure-record.md](r08-deepen-043-d08-template-codemod-failure-record.md)
+- 同模块关联页（D08-N070）：[r08-070-embedded-bsp-sdk-version.md](r08-070-embedded-bsp-sdk-version.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（muta02）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：codemod 与 AST 批量改写·类型感知批量重命名](./r08-042-codemod-ast-type-aware-rename.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：codemod 与 AST 批量改写·导入路径与命名空间改写](./r08-044-codemod-ast-import-rewrite.md)

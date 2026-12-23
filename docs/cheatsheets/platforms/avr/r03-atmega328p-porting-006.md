@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 移植/验证速查表：从 STM32F1 迁到 ATmega328P——CAN 2.0B 升级迁移（STM32F1 → ATmega328P · R03-006）"
-description: "ATmega328P 移植/验证速查表：CAN 2.0B 升级迁移；适用 STM32F1 → ATmega328P 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 移植/验证速查表：从 STM32F1 迁到 ATmega328P——CAN 2.0B 升级迁移（STM32F1 → ATmega328P）"
+description: "ATmega328P 移植/验证速查表：CAN 2.0B 升级迁移；适用 STM32F1 → ATmega328P 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
   - "series/atmega328p"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / STM32F1 → ATmega328P / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 移植/验证速查表：从 STM32F1 迁到 ATmega328P——CAN 2.0B 升级迁移（STM32F1 → ATmega328P · R03-006）
+# ATmega328P 移植/验证速查表：从 STM32F1 迁到 ATmega328P——CAN 2.0B 升级迁移（STM32F1 → ATmega328P）
 
-> **适用型号/版本**：ATmega328P（代表：STM32F1 → ATmega328P）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ATmega328P（代表：STM32F1 → ATmega328P）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 STM32F1 平台迁到 ATmega328P 平台｜核心差异总览**：源 CAN 控制器：bxCAN（CAN1，F103 等型号）；目标：无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 STM32F1 平台迁到 ATmega328P 平台｜引脚/电平/终端查验**：源侧 PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器（5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换）。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 STM32F1 平台迁到 ATmega328P 平台｜控制器实例与寄存器改写**：源侧 CAN_BTR；目标侧 CANINTF；AVR 无内置 CAN 控制器：通过 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接外部中断。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 STM32F1 平台迁到 ATmega328P 平台｜API/驱动调用对照**：源侧 LL_CAN_Transmit()；目标侧 mcp2515_readMessage()（外置驱动）；CAN 总线两端各 120Ω 终端，共地。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32F1 平台迁到 ATmega328P 平台｜API/驱动调用对照**：源侧 LL_CAN_Transmit；目标侧 mcp2515_readMessage（外置驱动）；CAN 总线两端各 120Ω 终端，共地。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F1 平台迁到 ATmega328P 平台｜时钟/波特率/位定时与采样点**：源侧 CAN_MCR 的参数按源时钟计算；目标侧按 CANCTRL 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32F1 平台迁到 ATmega328P 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_CAN_ERROR_BOF（Bus-Off）；目标侧 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32F1 平台迁到 ATmega328P 平台｜工具链/构建/烧录迁移**：源侧 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；目标侧 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32F1：PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） | ATmega328P：SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 | 按「CAN 2.0B 升级迁移」逐项改写并回归；R03-006 |
-| 控制器实例/寄存器 | STM32F1：CAN_BTR | ATmega328P：CANINTF | 按「CAN 2.0B 升级迁移」逐项改写并回归；R03-006 |
-| API/驱动调用 | STM32F1：LL_CAN_Transmit() | ATmega328P：mcp2515_readMessage()（外置驱动） | 按「CAN 2.0B 升级迁移」逐项改写并回归；R03-006 |
-| 中断/DMA/错误处理 | STM32F1：HAL_CAN_ERROR_BOF（Bus-Off） | ATmega328P：MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） | 按「CAN 2.0B 升级迁移」逐项改写并回归；R03-006 |
-| 工具链/测试/验证 | STM32F1：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | ATmega328P：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex | 按「CAN 2.0B 升级迁移」逐项改写并回归；R03-006 |
+| 引脚/电平/上拉终端 | STM32F1：PA11 CAN_RX / PA12 CAN_TX（CAN1，按 AF 重映射表） | ATmega328P：SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 | 按「CAN 2.0B 升级迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32F1：CAN_BTR | ATmega328P：CANINTF | 按「CAN 2.0B 升级迁移」逐项改写并回归；|
+| API/驱动调用 | STM32F1：LL_CAN_Transmit | ATmega328P：mcp2515_readMessage（外置驱动） | 按「CAN 2.0B 升级迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32F1：HAL_CAN_ERROR_BOF（Bus-Off） | ATmega328P：MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） | 按「CAN 2.0B 升级迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F1：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | ATmega328P：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex | 按「CAN 2.0B 升级迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: CAN 2.0B 升级迁移 | 适用: STM32F1 → ATmega328P | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（STM32F1 → ATmega328P）的「CAN 2.0B 升级迁移」时，把 D13（PB5/SCK/板载 LED） 作为入口、CANCTRL 作为交叉复核项，按对照表与代码片段做最小测试。 宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（STM32F1 → ATmega328P）的「CAN 2.0B 升级迁移」时，把 D13（PB5/SCK/板载 LED） 作为入口、CANCTRL 作为交叉复核项，按对照表与代码片段做最小测试。宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,58 +91,58 @@ void r03_mcp2515_spi(void) {
 
 - 步骤 1（引脚与电气）：比对 STM32F1 与 ATmega328P 的 CAN 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 D13（PB5/SCK/板载 LED） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 CAN_BTR 改写为目标侧 CANINTF，重排时钟/复位与引脚复用初始化并回读校验。
-- 步骤 3（API/中断/DMA/错误）：把源侧 LL_CAN_Transmit() 改写为目标侧 mcp2515_readMessage()（外置驱动），按目标平台重写中断/DMA/过滤器与 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 LL_CAN_Transmit 改写为目标侧 mcp2515_readMessage（外置驱动），按目标平台重写中断/DMA/过滤器与 MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 的错误恢复。
 - 步骤 4（工具链与实测）：按 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
-- 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 Microchip ATmega328P Datasheet DS40002061 / Arduino Uno Rev3 原理图 版本、实测数据与遗留差异。
+- 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 Microchip ATmega328P Datasheet DS40002061 / Arduino Uno Rev3 原理图版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（STM32F1 → ATmega328P）：围绕「CAN 2.0B 升级迁移」在 D13（PB5/SCK/板载 LED） 上搭建最小复验，记录 `avr-size --format=avr --mcu=atmega328p firmware.elf` 的输出，并复核 `CANINTF` 的读回值。
-- 任务 B：以 CANCTRL 作交叉查验，对照 `CANCTRL` 与 `SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 CANCTRL 作交叉查验，对照 `CANCTRL` 与 `SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CANINTF.TX0IF/RX0IF 未清导致重复中断」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F1 → ATmega328P｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 STM32F1 → ATmega328P｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ATmega328P | STM32F1 → ATmega328P
+#  复核命令单 | ATmega328P | STM32F1 → ATmega328P
 # 主题: CAN 2.0B 升级迁移 | 总线: CAN | 焦点: D13（PB5/SCK/板载 LED）
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D12（PB4/MISO）；SPI 移位寄存器 74HC595（D13/D11/D12） | D13（PB5/SCK/板载 LED） / CANCTRL 复用与电平核对 | R03-006-P438 |
-| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x32；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-006-R140 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T212 |
-| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） | 轮询超时 14 ms；清标志后重试并记录波形 | R03-006-E497 |
-| 复核命令与证据 | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | STM32F1 → ATmega328P；保留日志/抓包/寄存器读回 | R03-006-C808 |
+| 本页引脚组合 | D12（PB4/MISO）；SPI 移位寄存器 74HC595（D13/D11/D12） | D13（PB5/SCK/板载 LED） / CANCTRL 复用与电平核对 | |
+| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x32；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） | 轮询超时 14 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | STM32F1 → ATmega328P；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：D12（PB4/MISO） → CANINTF → MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） → `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-atmega328p-can-1068；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x395 DLC=7 22 F4 F6 35 BF` | CAN 2.0B 收发抓包比对 | R03-006-V067 |
-| V2 | `ID 0x7C9 DLC=1 B0 25 F0 9E BC` | CAN 2.0B 收发抓包比对 | R03-006-V187 |
-| V3 | `ID 0x240 DLC=4 FF A4 D4 F2 9F` | CAN 2.0B 收发抓包比对 | R03-006-V955 |
-| V4 | `ID 0x3CB DLC=2 D6 08 F7 14 2D` | CAN 2.0B 收发抓包比对 | R03-006-V334 |
-| V5 | `ID 0x647 DLC=5 2C A4 33 39 52` | CAN 2.0B 收发抓包比对 | R03-006-V911 |
-| V6 | `ID 0x453 DLC=4 54 C9 F4 54 CF` | CAN 2.0B 收发抓包比对 | R03-006-V467 |
-| V7 | `ID 0x76C DLC=6 52 91 39 7C 81` | CAN 2.0B 收发抓包比对 | R03-006-V060 |
-| V8 | `ID 0x733 DLC=6 0C 2B 42 41 BD` | CAN 2.0B 收发抓包比对 | R03-006-V915 |
+| V1 | `ID 0x395 DLC=7 22 F4 F6 35 BF` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x7C9 DLC=1 B0 25 F0 9E BC` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x240 DLC=4 FF A4 D4 F2 9F` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x3CB DLC=2 D6 08 F7 14 2D` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x647 DLC=5 2C A4 33 39 52` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x453 DLC=4 54 C9 F4 54 CF` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x76C DLC=6 52 91 39 7C 81` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x733 DLC=6 0C 2B 42 41 BD` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x32; SPEED=200000; BITRATE=125k; SAMPLE=81; TIMEOUT_MS=14
-echo 'R03-006 can atmega328p 322192'
+echo ' can atmega328p 322192'
 ```
 
 ## 来源与口径
@@ -163,5 +161,9 @@ echo 'R03-006 can atmega328p 322192'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-atmega328p-porting-007.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-porting-006.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-porting-007.md)
+- [上一轮同类速查表](./r02-atmega328p-porting-006.md)
+
+---
+
+**上一篇**：[ATmega328P 移植/验证速查表：从 ATmega2560 迁到 ATmega328P—](./r03-atmega328p-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 移植/验证速查表：从 ESP32-S3 迁到 ATmega328P——CA](./r03-atmega328p-porting-007.md)

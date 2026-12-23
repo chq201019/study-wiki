@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Emacs AI——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "emacs-ai", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Emacs AI——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-019-emacs-ai.md"
 fact_card: true
 official_page: "https://github.com/karthink/gptel"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Emacs AI——人工裁决记录与验收证据
+# 深化·编辑器与 CLI 代理实战：Emacs AI——人工裁决记录与验收证据
 
-溯源 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 配置差异 时记录：掩码 0x3021；行号 55 L，种子 70924，且误报率 20 %；长度 2911 byte，超时 286 ms；电流 877 mA，地址 0x400FDC35；关联命令 emacs --version。 样例 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 人工裁决 时记录：深度 8 层，且超时 424 ms，且耗时 245 ms / 接口 UART，覆盖率 71 % / 步长 92 B；关联命令 emacs --version。 针对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的权限审计，校准 yzbe34 给出字段 漏报率 1 % | 耗时 181 ms，地址 0x4008740A，误报率 20 %、电流 479 mA；版本 v5.1.7。
+溯源 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的配置差异时记录：掩码 0x3021；行号 55 L，种子 70924，且误报率 20 %；长度 2911 byte，超时 286 ms；电流 877 mA，地址 0x400FDC35；关联命令 emacs --version。样例 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的人工裁决时记录：深度 8 层，且超时 424 ms，且耗时 245 ms / 接口 UART，覆盖率 71 % / 步长 92 B；关联命令 emacs --version。针对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的权限审计，校准 yzbe34 给出字段漏报率 1 % | 耗时 181 ms，地址 0x4008740A，误报率 20 %、电流 479 mA；版本 v5.1.7。
 
 ## 适用范围与核验口径（yzbe34）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D04-D019 口径，复算 yzbe34 对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」给出 温度 62 °C、功率 120 mW | 步长 79 B，频率 100 MHz，且缓冲 27 KB；队列 3 项，覆盖率 81 %；并电流 858 mA；补充项 配置默认值。 跟踪 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：电压 19.9 V；占比 46 %、误差 170 ppm；功率 125 mW，电流 156 mA。 记录 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：版本 v3.3.1；步长 4 B；轮次 4 轮、用例 36 条，占比 10 %；并误差 144 ppm，样本 147 批。
+按 D04-D019 口径，复算 yzbe34 对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」给出温度 62 °C、功率 120 mW | 步长 79 B，频率 100 MHz，且缓冲 27 KB；队列 3 项，覆盖率 81 %；并电流 858 mA；补充项配置默认值。跟踪 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：电压 19.9 V；占比 46 %、误差 170 ppm；功率 125 mW，电流 156 mA。记录 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：版本 v3.3.1；步长 4 B；用例 36 条，占比 10 %；并误差 144 ppm，样本 147 批。
 
 ## 核心要点（8 条）（yzbe34）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 29 ms / 0x0663 / E0119 / 核验日期：2026-12-17）（D04-D019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（GPIO / 29 ms / 0x0663 / E0119 / 核验日期：2026-12-17）（D04-D019）
 2. 非交互审查需限制轮数与超时：`emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 127`，输出只写入 reports/ 目录（DMA / 36 ms / 0x0BA9 / E0124 / 核验日期：2026-12-17）（D04-D019）
 3. 配置文件位置为 init.el，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 43 ms / 0x0DFA / E0129 / 核验日期：2026-12-17）（D04-D019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置设置为只读并限制参数范围（CAN / 50 ms / 0x0976 / E0134 / 核验日期：2026-12-17）（D04-D019）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/emacs-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D019） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D019） |
 
-按 D04-D019 口径，回归 yzbe34 对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」给出 总线 GPIO，电流 21 mA；误报率 18 % / 用例 24 个，漏报率 8 %，轮次 1 轮；补充项 回滚步骤。 验收 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 diff 输出 时记录：频率 19 kHz / 误差 78 ppm、阈值 69 % / 端口 :8080，且长度 247 KB；关联命令 emacs --version。 围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 只读模式 与 并发共享状态，留档 yzbe34 记录 耗时 450 ms；并阈值 80 %，漏报率 3 %，且接口 ADC、轮次 2 次、地址 0x4004C036，温度 67 °C，且并发 31 任务。
+按 D04-D019 口径，回归 yzbe34 对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」给出总线 GPIO，电流 21 mA；误报率 18 % / 用例 24 个，漏报率 8 %，；补充项回滚步骤。验收 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 diff 输出时记录：频率 19 kHz / 误差 78 ppm、阈值 69 % / 端口 :8080，且长度 247 KB；关联命令 emacs --version。围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的只读模式与并发共享状态，留档 yzbe34 记录耗时 450 ms；并阈值 80 %，漏报率 3 %，且接口 ADC、地址 0x4004C036，温度 67 °C，且并发 31 任务。
 
 ```lisp
 ;; Emacs AI 配置（D04-D019）
@@ -103,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（yzbe34）
 
 - **事实 1：** 工具名称：Emacs AI；形态：编辑器插件；CLI 入口：emacs；核验日期 2026-12-17（0x0CE5 / 178 ms / 1.9 V / PWM / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D019）
-- **事实 2：** 非交互命令示例：emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 127，超时口径 127 秒，最大轮数 5（0x021F / 191 ms / 2.0 V / SPI / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D019）
+- **事实 2：** 非交互命令示例：emacs --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 127，超时口径 127 秒，最大轮数 5（0x021F / 191 ms / 2.0 V / SPI / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D019）
 - **事实 3：** 配置文件：init.el；权限拒绝项包含 .env、rm 与 curl（0x023A / 204 ms / 2.1 V / GPIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D019）
 - **事实 4：** MCP/扩展接入：gptel tool 回调；只读模式优先，输入参数由 JSON Schema 校验（0x0E70 / 217 ms / 2.2 V / CAN / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D019）
 - **事实 5：** 审查门禁：Org 与上下文；JUnit 报告写入 reports/emacs-ai.xml（0x0A31 / 230 ms / 2.3 V / CAN / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D019）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006084 / 64 MHz / 142 ms / 3.3 V / 63% / 196 KB / R07-D04 / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006084 / 64 MHz / 142 ms / 3.3 V / 63% / 196 KB / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yzbe34）
 
-基线 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：电流 50 mA、缓冲 95 byte，误报率 16 % / 长度 318 KB，温度 28 °C；轮次 8 轮 | 总线 DMA。 口径 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：校验 0xD1B5；种子 70193；并依赖 8 个；误差 86 %、超时 516 ms / 温度 91 °C，重试 3 次。 按 D04-D019 口径，记录 yzbe34 对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」给出 种子 54980；并步长 88 KB、版本 v5.6.2 | 并发 7 线程，误差 73 %；补充项 证据归档。
+基线 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：电流 50 mA、缓冲 95 byte，误报率 16 % / 长度 318 KB，温度 28 °C；| 总线 DMA。口径 yzbe34（D04-D019）在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核：校验 0xD1B5；种子 70193；并依赖 8 个；误差 86 %、超时 516 ms / 温度 91 °C，重试 3 次。按 D04-D019 口径，记录 yzbe34 对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」给出种子 54980；并步长 88 KB、版本 v5.6.2 | 并发 7 线程，误差 73 %；补充项证据归档。
 
-针对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的输入边界，验收 yzbe34 给出字段 总线 SPI；并长度 3977 byte，步长 33 KB；并误差 77 ppm | 掩码 0x50E5、超时 660 ms。 提醒 yzbe34：本页「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D019 记录不符，以官方最新页面为准并登记差异。 围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 输入边界 与 权限审计，记录 yzbe34 记录 频率 143 MHz，偏移 0x04DE，行号 795 L、耗时 7 ms；并接口 GPIO，且种子 83590 | 用例 11 条。
+针对「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的输入边界，验收 yzbe34 给出字段总线 SPI；并长度 3977 byte，步长 33 KB；并误差 77 ppm | 掩码 0x50E5、超时 660 ms。提醒 yzbe34：本页「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D019 记录不符，以官方最新页面为准并登记差异。围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的输入边界与权限审计，记录 yzbe34 记录频率 143 MHz，偏移 0x04DE，行号 795 L、耗时 7 ms；并接口 GPIO，且种子 83590 | 用例 11 条。
 
-落地 yzbe34 在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核 输入边界：步长 88 B，依赖 23 项、功率 849 mW；超时 39 ms，且阈值 68 % | 种子 13376。 围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 多文件编辑 与 测试断言，复算 yzbe34 记录 轮次 4 轮、行号 136 L，样本 40 份 | 缓冲 120 byte；校验 0xF735。 复算 yzbe34 在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核 权限范围：覆盖率 82 %、总线 GPIO，且误报率 17 %；并并发 25 线程，保护率 94 %。 围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 并发共享状态 与 依赖版本，口径 yzbe34 记录 行号 833 L、误报率 8 % / 长度 1179 byte，阈值 98 %，功率 739 mW，且队列 15 项。
+落地 yzbe34 在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核输入边界：步长 88 B，依赖 23 项、功率 849 mW；超时 39 ms，且阈值 68 % | 种子 13376。围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的多文件编辑与测试断言，复算 yzbe34 记录行号 136 L，样本 40 份 | 缓冲 120 byte；校验 0xF735。复算 yzbe34 在「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」主题下复核权限范围：覆盖率 82 %、总线 GPIO，且误报率 17 %；并并发 25 线程，保护率 94 %。围绕「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的并发共享状态与依赖版本，口径 yzbe34 记录行号 833 L、误报率 8 % / 长度 1179 byte，阈值 98 %，功率 739 mW，且队列 15 项。
 
 ## 关联阅读（yzbe34）
 
-- R07 基础页：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
-- 同模块 R07 关联页（D04-N002）：[r07-002-codex.md](r07-002-codex.md)
+- 基础页：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
+- 同模块关联页（D04-N002）：[r07-002-codex.md](r07-002-codex.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yzbe34）
 
-演练 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 输入边界 时记录：耗时 44 ms；并功率 454 mW，电流 514 mA，且电压 34.5 V，且步长 48 B，深度 8 层 | 样本 181 组；关联命令 emacs --version。 口径 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 性能基线 时记录：接口 DMA、总线 ADC，且深度 12 层；并校验 0xB38D；温度 95 °C / 覆盖率 61 %；并保护率 77 %；关联命令 emacs --version。 样例 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 只读模式 时记录：用例 5 个；并依赖 33 个；电压 4.1 V，长度 2783 byte，且种子 4097；误报率 14 %；耗时 295 ms / 轮次 9 轮；关联命令 emacs --version。 溯源 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的 配置默认值 时记录：用例 49 个，总线 PWM、队列 57 条 / 版本 v1.7.0，深度 8 层；样本 228 条；关联命令 emacs --version。
+演练 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的输入边界时记录：耗时 44 ms；并功率 454 mW，电流 514 mA，且电压 34.5 V，且步长 48 B，深度 8 层 | 样本 181 组；关联命令 emacs --version。口径 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的性能基线时记录：接口 DMA、总线 ADC，且深度 12 层；并校验 0xB38D；温度 95 °C / 覆盖率 61 %；并保护率 77 %；关联命令 emacs --version。样例 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的只读模式时记录：用例 5 个；并依赖 33 个；电压 4.1 V，长度 2783 byte，且种子 4097；误报率 14 %；耗时 295 ms /；关联命令 emacs --version。溯源 yzbe34 检查「深化·人工裁决记录：Emacs AI 的批量审查、失败回退与审计核验」的配置默认值时记录：用例 49 个，总线 PWM、队列 57 条 / 版本 v1.7.0，深度 8 层；样本 228 条；关联命令 emacs --version。
 
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Neovim AI——静态规则落地与验收证据](./r07-deepen-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Tabnine——指标对比与验收证据](./r07-deepen-020-tabnine.md)

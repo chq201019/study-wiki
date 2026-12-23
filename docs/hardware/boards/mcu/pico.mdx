@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-02
-deepened_from: hardware/boards/mcu/pico.mdx
-deepened_in: 第2层R06
 description: 手上这块 Pico 的实操说明：Pico / Pico W / Pico 2 三个版本怎么一眼认出来、为什么必须按住 BOOTSEL 再上电才出现 RPI-RP2 盘、Pico W 的板载 LED 根本不在 GP25、40 针排针是空焊盘要自己焊、3V3(OUT) 只够 300 mA 量级、MicroPython 和 C SDK 两条路怎么起步
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sidebar_position: 1
 sources:
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -23,19 +17,14 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 - Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-02
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
 - platform/rp
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -45,11 +34,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「多核间通信硬件与共享内存」对《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-02-242）。
 
-> **第 2 层 R04 深化说明**：围绕「LDO 压差与热耗散」对《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-02-256）。
 
-> **第 2 层 R01 深化说明**：围绕「调试方法与排错」对《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # Raspberry Pi Pico / Pico W / Pico 2
 
@@ -121,7 +107,7 @@ Pico 2 的芯片是 **RP2350**，不属于 RP2040 家族：默认主频、SRAM �
 | 你要确认的 | 最快的办法 | 更稳的办法 |
 | --- | --- | --- |
 | **有没有无线** | 找金属屏蔽罩和 PCB 天线 | 进 BOOTSEL 模式后读 U 盘里的 INFO_UF2.TXT，模型名会写明 |
-| **是 RP2040 还是 RP2350** | 看主控丝印：RP2040 / RP2350（字很小，用手机微距拍） | 跑一行 MicroPython：import os; print(os.uname())，machine 字段会写出板卡名 |
+| **是 RP2040 还是 RP2350** | 看主控丝印：RP2040 / RP2350（字很小，用手机微距拍） | 跑一行 MicroPython：import os; print(os.uname)，machine 字段会写出板卡名 |
 | **是 Pico 1 还是 Pico 2** | 看 Flash 容量（2 MB / 4 MB），更省事的是看 U 盘名 | 见第六节的 UF2 盘名对照 |
 | **排针焊没焊** | 直接看 | 带 H 后缀的型号出厂已焊 + 带调试座 |
 | **是不是官方板** | 板边丝印有没有 Raspberry Pi Pico 与认证标 | 看背面丝印版本号与元件布局是否和官方照片一致 |
@@ -438,7 +424,7 @@ W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 l
 
 ### 配件清单
 
-| 配件 | 必买？ | 说明 | 价格量级 |
+| 配件 | 必买？| 说明 | 价格量级 |
 | --- | --- | --- | --- |
 | **Micro-USB 数据线** | **必买** | 新手第一大坑：充电线插上去灯亮、却永远不出盘 | 5～15 元 |
 | **2.54 mm 排针（2 × 20）** | **必买（除非买 H 版）** | 官方板出厂不焊；买"单排 40 针"掰成两段也行 | 1～3 元 |
@@ -465,7 +451,7 @@ W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 l
 | --- | --- | --- |
 | **插上 USB 等半天没有 U 盘** | 没按 BOOTSEL 就上电，跑的是用户程序 | 拔线 → **按住 BOOTSEL** → 插线 → 松开 |
 | **跑着的时候按 BOOTSEL 完全没反应** | 它只在上电/复位瞬间被采样 | 用"按住 BOOTSEL + 短接 RUN 到 GND"的热复位时序 |
-| **Pico W 上写 Pin(25) 点不亮灯** | **Pico W 的板载 LED 不在 GP25**，挂在无线芯片的 WL_GPIO0 上 | MicroPython 用 Pin("LED")；C SDK 先 cyw43_arch_init() 再用 CYW43_WL_GPIO_LED_PIN |
+| **Pico W 上写 Pin(25) 点不亮灯** | **Pico W 的板载 LED 不在 GP25**，挂在无线芯片的 WL_GPIO0 上 | MicroPython 用 Pin("LED")；C SDK 先 cyw43_arch_init 再用 CYW43_WL_GPIO_LED_PIN |
 | **Pico W 上 WiFi 初始化就崩 / 连不上** | 无线芯片没初始化，或刷的是非 W 版固件 | 刷 -pico-w 固件；C SDK 里 PICO_BOARD=pico_w 且链接 cyw43 组件 |
 | **想在程序里读 BOOTSEL 按键，怎么都读不到** | BOOTSEL 接在 QSPI Flash 的片选上，**不是 GPIO** | 放弃；要用户按键就在排针上外接一个 |
 | **想按"复位键"复位，却发现板上只有一个键** | 官方板**没有复位按键**，只有 RUN 脚 | 把 RUN（第 30 针）对 GND 短接一下；或拔插 USB |
@@ -475,7 +461,7 @@ W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 l
 | **舵机一动板子就重启 / 电脑掉盘** | 从 3V3(OUT) 或 VBUS 抽了大电流，电源塌了 | 舵机改独立电源，只与板子共地 |
 | **接 5 V 传感器后那个脚再也不响应** | RP2040 的 IO **不是 5 V 容忍**，3.3 V 是上限 | 换脚 + 加分压或电平转换；这颗脚的输入保护可能已损坏 |
 | **换一块板刷同一个固件，灯不闪了** | Pico / Pico W / Pico 2 的固件与板型不通用 | 按板型重刷；C SDK 里改 PICO_BOARD |
-| **拖进去的固件"成功"了，但串口没有任何输出** | 程序里没初始化 USB 串口（C SDK 忘记 stdio_init_all()），或代码在别处卡死 | 补 stdio_init_all()；先用 MicroPython 验证硬件是好的 |
+| **拖进去的固件"成功"了，但串口没有任何输出** | 程序里没初始化 USB 串口（C SDK 忘记 stdio_init_all），或代码在别处卡死 | 补 stdio_init_all；先用 MicroPython 验证硬件是好的 |
 
 ## 九、下一步
 
@@ -520,7 +506,7 @@ W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 l
 | Pico W 的 CYW43439（WiFi 4 / 蓝牙 5.2）、WL_GPIO0 接 LED、WL_GPIO1 接电源省电、WL_GPIO2 接 VBUS 检测、无线 SPI 与 VSYS 监控复用 | 《Pico W Datasheet》板级设计一章的无线接口小节（小节号以该版目录为准） |
 | Pico 2 / Pico 2 W：RP2350（双核 Cortex-M33 或双核 RISC-V Hazard3，150 MHz）、520 KB SRAM、4 MB Flash、3 块 PIO 共 12 个状态机、软硬件兼容 Pico 1 | 《Pico 2 Datasheet》About 一节；RP2350 产品简介 |
 | PICO_BOARD 板型名（pico / pico_w / pico2 / pico2_w）、pico_sdk_import.cmake、cyw43 组件链接方式、picotool reboot -f | Pico SDK 官方文档与 pico-examples 的 blink 工程（Pico SDK 2.x） |
-| Pin("LED") 板级别名、os.uname() 字段、machine.freq() 默认主频、REPL 走 USB CDC | MicroPython 官方文档（rp2 端口 Quick reference 与 machine 模块）；固件版本以 micropython.org 下载页为准 |
+| Pin("LED") 板级别名、os.uname 字段、machine.freq 默认主频、REPL 走 USB CDC | MicroPython 官方文档（rp2 端口 Quick reference 与 machine 模块）；固件版本以 micropython.org 下载页为准 |
 | 3V3(OUT) 输出能力量级、ADC_VREF 用法、RUN 内部上拉 | 《Pico Datasheet》电源与引脚章节；具体数值以官方数据手册为准 |
 | 舵机 / 电机不能从开发板取电 | 站内 [舵机控制](../../servo)、[电源与电池](../../power-battery) |
 | 价格量级 | 站内口径，非官方报价，仅作量级参考 |
@@ -528,16 +514,15 @@ W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 l
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》** 的 **调试方法与排错**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「芯片与最小系统认知」（HW-02，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：调试方法与排错的结论与适用边界
 
-排错遵循先供电后信号、先静态后动态、先单点后系统的顺序：用万用表确认电压和短路，用示波器看边沿与纹波，用逻辑分析仪看协议时序，每步只改一个变量。 在「《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+排错遵循先供电后信号、先静态后动态、先单点后系统的顺序：用万用表确认电压和短路，用示波器看边沿与纹波，用逻辑分析仪看协议时序，每步只改一个变量。在「《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-学习与实施《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的调试方法与排错时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「调试方法与排错」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
+学习与实施《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的调试方法与排错时，先建立最小可复现基线，再逐步扩展到真实场景。本文以「调试方法与排错」为主线，结合 HW-02 的主题「芯片与最小系统认知」给出可复现步骤、参数对照表和常见误区。
 
 在《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》上处理调试方法与排错时，先把电源、地、信号和机械固定四条路径画清楚，任何悬空引脚、反接风险或未共地模块都要在接线图上显式标注。
 
@@ -545,7 +530,7 @@ W 版分支还需要在 CMakeLists.txt 里链接 pico_cyw43_arch_none（或带 l
 
 排错遵循先供电后信号、先静态后动态、先单点后系统的顺序：用万用表确认电压和短路，用示波器看边沿与纹波，用逻辑分析仪看协议时序，每步只改一个变量。
 
-从《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的规格来看，关键事实包括：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；如果你在纠结买哪一版： 三块板长得几乎一样，区别只有三条—— 有没有无线（W 后缀）、芯片是 RP2040 还是 RP2350（Pico 2）、排针有没有焊好（H 后缀）。这些参数在「调试方法与排错」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的规格来看，关键事实包括：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；如果你在纠结买哪一版：三块板长得几乎一样，区别只有三条—— 有没有无线（W 后缀）、芯片是 RP2040 还是 RP2350（Pico 2）、排针有没有焊好（H 后缀）。这些参数在「调试方法与排错」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 涉及 3.3V 与 5V 混合系统时，逐脚核对器件是否 5V 容忍，开漏输出需要上拉到目标电压域，电平转换芯片要确认方向、速率与上电高阻状态。
 
@@ -581,7 +566,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-把如果你现在只想知道手上这块板怎么用：从第五节开始写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `如果你现在只想知道手上这块板怎么用：从第五节开始` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把如果你现在只想知道手上这块板怎么用：从第五节开始写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `如果你现在只想知道手上这块板怎么用：从第五节开始` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且回路面积最小，晶振、射频和复位等敏感信号远离电机、继电器和开关电源节点。
 
@@ -608,8 +593,8 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 参数 | 如果你现在只想知道手上这块板怎么用：从第五节开始 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 调试方法与排错 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 参数 | 如果你现在只想知道手上这块板怎么用：从第五节开始在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 调试方法与排错实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -660,134 +645,133 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 - [InfluxDB 时序库：可观测性与诊断（对照）](/docs/software/r01-sw09-gui-iot-data/044-obj08-asp23)（软件编程·SW-09）
 - [16 FreeRTOS 同步机制](/docs/chips/stm32/freertos-sync)（芯片专栏·CH-02）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：上电复位电路：中断与实时响应（清单）](/docs/hardware/hw-02-deepen/008-shenhua-obj01-asp12)
-- [深化：3.3V 与 5V 电平匹配：选型定位与适用场景（排错）](/docs/hardware/hw-02-deepen/042-shenhua-obj12-asp01)
-
----
-
-### R02 独立深化页互链
-
-- [深化：PWM 调光与人眼频闪：接线、测试点与共地（面试）](/docs/hardware/r02-hw-03-deepen/r02-deepen-hw-03-028)
+- [上电复位电路：中断与实时响应（清单）](/docs/hardware/hw-02-deepen/008-shenhua-obj01-asp12)
+- [3.3V 与 5V 电平匹配：选型定位与适用场景（排错）](/docs/hardware/hw-02-deepen/042-shenhua-obj12-asp01)
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：I2C 多主仲裁机制：多主仲裁与冲突处理（实战）](/docs/hardware/r03-hw-02-deepen/r03-deepen-hw-02-011)
+- [PWM 调光与人眼频闪：接线、测试点与共地（面试）](/docs/hardware/r02-hw-03-deepen/r02-deepen-hw-03-028)
+
+---
+
+### 延伸阅读
+
+- [I2C 多主仲裁机制：多主仲裁与冲突处理（实战）](/docs/hardware/r03-hw-02-deepen/r03-deepen-hw-02-011)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 核心结论：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 必须同时核对 GP29/ADC3 波形、CLOCKS_CLK_ADC_CTRL 状态与 adc_set_clkdiv 返回值，R04-HW-02-256 给出完整证据链。
+> 核心结论：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散必须同时核对 GP29/ADC3 波形、CLOCKS_CLK_ADC_CTRL 状态与 adc_set_clkdiv 返回值，给出完整证据链。
 
 ## 知识点 1：边界先行：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》与LDO 压差与热耗散
 
-在 R04-HW-02-256 的 基础 记录里，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 先被拆成供电与参考、引脚/通道、控制与保护三层，任一层不满足就判失败。开始 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 之前，R04-HW-02-256 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。
+在的基础记录里，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散先被拆成供电与参考、引脚/通道、控制与保护三层，任一层不满足就判失败。开始 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。
 
-记录号 R04-HW-02-256 中，本页对象「《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》」在 HW-02 的关键约束为：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-02-256 将主题 电源与保护 与 基础 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》」在 HW-02 的关键约束为：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与基础模式绑定，所有结论都带适用条件。
 
 - 适用对象：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02 / 电源与保护）。
 - 目标模式：基础；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP29/ADC3 波形、CLOCKS_CLK_ADC_CTRL 读回与 82.7% 效率/误差目标同时成立（R04-HW-02-256）。
+- 核心判据：GP29/ADC3 波形、CLOCKS_CLK_ADC_CTRL 读回与 82.7% 效率/误差目标同时成立。
 
-下表把 R04-HW-02-256 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02）：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02）：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 12 V 输入转 3.3 V/0.5 A，开关 500 kHz，纹波 80 mVpp，目标效率 82.7% |
 | F3 寄存器/配置 | CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET；接口调用 adc_set_clkdiv / pwm_set_clkdiv |
 | F4 引脚/通道 | GP29/ADC3；中断/事件 PWM_IRQ_WRAP |
 | F5 异常与边界 | PICO_ERROR_INVALID_ARG；PICO_ERROR_GENERIC |
 | F6 公式/判据 | η=Pout/Pin，输出 1.6 W；若效率 82.7%，输入约 2.0 W，损耗 0.3 W |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + 示波器；记录号 R04-HW-02-256 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + 示波器；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet；TI/ADI/MPS 电源器件官方数据手册；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》原理与LDO 压差与热耗散机制
 
-R04-HW-02-256 给出的 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 关键参数是：2.5 V 参考、12 位分辨率、LSB 约 0.611 mV，采样/控制节奏按 2 kSPS 与 25 kHz 核算。从原理看，Pico SDK 的 adc_read() 返回 0–4095，满量程对应 3.3 V，LSB 约 0.806 mV；adc_set_clkdiv() 控制采样时钟与转换速率；这解释了 R04-HW-02-256 中 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 为什么必须同时核对 CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET。
+ 给出的 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 关键参数是：2.5 V 参考、12 位分辨率、LSB 约 0.611 mV，采样/控制节奏按 2 kSPS 与 25 kHz 核算。从原理看，Pico SDK 的 adc_read 返回 0–4095，满量程对应 3.3 V，LSB 约 0.806 mV；adc_set_clkdiv 控制采样时钟与转换速率；这解释了中 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散为什么必须同时核对 CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET。
 
-平台事实（R04-HW-02-256）：Pico SDK 的 adc_read() 返回 0–4095，满量程对应 3.3 V，LSB 约 0.806 mV；adc_set_clkdiv() 控制采样时钟与转换速率。本页对象 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（R04-HW-02-256）的 LDO 压差与热耗散 因此必须同时核对 GP29/ADC3、CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET 的实测/读回条件。
+平台事实：Pico SDK 的 adc_read 返回 0–4095，满量程对应 3.3 V，LSB 约 0.806 mV；adc_set_clkdiv 控制采样时钟与转换速率。本页对象 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的 LDO 压差与热耗散因此必须同时核对 GP29/ADC3、CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET 的实测/读回条件。
 
-公式与口径（R04-HW-02-256）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 3：异常定位：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的PICO_ERROR_INVALID_ARG
 
-在 R04-HW-02-256 的排错记录里，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。排查 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 时，R04-HW-02-256 首先核对 PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 的出现条件，而不是直接更换芯片或模块。
+在的排错记录里，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。排查 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散时，首先核对 PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 的出现条件，而不是直接更换芯片或模块。
 
-R04-HW-02-256 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-02-256） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GP29/ADC3 复用、时钟门控、CLOCKS_CLK_ADC_CTRL 未使能 | 读回 CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET，量供电 12 V | 按初始化顺序修复并回归 |
 | PICO_ERROR_INVALID_ARG | 标志未清/模式不匹配/外围过载 | 查 PWM_IRQ_WRAP 计数与 GP29/ADC3 波形 | 清标志、降额或重配 |
 | PICO_ERROR_GENERIC | 参考/共地/采样时序偏差 | 测 VREF、地与 500.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 19°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-02-256）：至少覆盖 12 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 125°C、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 两类异常；每次只改一个变量，并把修复前后 GP29/ADC3 波形与 CLOCKS_CLK_ADC_CTRL 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 125°C、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC 两类异常；每次只改一个变量，并把修复前后 GP29/ADC3 波形与 CLOCKS_CLK_ADC_CTRL 读回写入复盘表。
 
 ## 知识点 4：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的基础证据链与复盘
 
-量产前复核 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》，R04-HW-02-256 建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 做复盘，R04-HW-02-256 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
+量产前复核 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》，建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
 
-R04-HW-02-256 交付前逐项勾选：
-- [ ] 确认 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + 示波器）与记录号 R04-HW-02-256 已归档。
-- [ ] 核对 R04-HW-02-256 的 GP29/ADC3 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + 示波器）与记录号已归档。
+- [ ] 核对的 GP29/ADC3 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
 - [ ] 读回 CLOCKS_CLK_ADC_CTRL 与 VREG_AND_CHIP_RESET，确认 adc_set_clkdiv 调用成功且无 PICO_ERROR_INVALID_ARG。
-- [ ] 用示波器/万用表实测 R04-HW-02-256 的 25 kHz、20%、200 ns 死区与 80 mVpp 纹波条件。
-- [ ] 完成 基础 边界测试：12 V 拉偏、0.5 A 负载、125°C 过温与 PICO_ERROR_GENERIC 注入。
-- [ ] 保存 R04-HW-02-256 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 25 kHz、20%、200 ns 死区与 80 mVpp 纹波条件。
+- [ ] 完成基础边界测试：12 V 拉偏、0.5 A 负载、125°C 过温与 PICO_ERROR_GENERIC 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-02-256）：Raspberry Pi RP2040 Datasheet；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Raspberry Pi RP2040 Datasheet；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 5：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》接线、配置与代码
 
-代码层面按 RP2040/RP2350 Pico SDK 2.1.x 的 adc_set_clkdiv 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑（R04-HW-02-256）。接线前在 R04-HW-02-256 中用万用表确认 12 V 电源极性、共地与 GP29/ADC3 无短路，再上电执行 adc_set_clkdiv 初始化。
+代码层面按 RP2040/RP2350 Pico SDK 2.1.x 的 adc_set_clkdiv 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑。接线前在中用万用表确认 12 V 电源极性、共地与 GP29/ADC3 无短路，再上电执行 adc_set_clkdiv 初始化。
 
-可复现步骤（R04-HW-02-256）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + 示波器）版本与目标型号，记录 R04-HW-02-256 的 HW-02 基线。
+可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + 示波器）版本与目标型号，记录的 HW-02 基线。
 2. 核对 GP29/ADC3 的复用、外围分压/上拉与共地，先测 12 V 输入与 2.5 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 CLOCKS_CLK_ADC_CTRL、VREG_AND_CHIP_RESET，调用 adc_set_clkdiv 并立即读回。
-4. 以 25 kHz / 2 kSPS 条件触发测试，保存 GP29/ADC3 波形与 pwm_set_clkdiv 输出，按 R04-HW-02-256 记录偏差。
-5. 注入 PICO_ERROR_INVALID_ARG 对应异常，确认 PWM_IRQ_WRAP 计数、保护动作与恢复时间符合本页故障树（R04-HW-02-256）。
+4. 以 25 kHz / 2 kSPS 条件触发测试，保存 GP29/ADC3 波形与 pwm_set_clkdiv 输出，按记录偏差。
+5. 注入 PICO_ERROR_INVALID_ARG 对应异常，确认 PWM_IRQ_WRAP 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-02-256，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
-# R04-HW-02-256 | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 | 12V->3.3V/0.5A | 500 kHz
+#  | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 | 12V->3.3V/0.5A | 500 kHz
 python3 -c "
 vin, vout, iout, eff = 12, 3.3, 0.5, 82.7
 pin = vout * iout / (eff / 100.0)
-print('R04-HW-02-256', 'pout_W', round(vout*iout, 2), 'pin_W', round(pin, 2), 'loss_W', round(pin-vout*iout, 2))
+print('', 'pout_W', round(vout*iout, 2), 'pin_W', round(pin, 2), 'loss_W', round(pin-vout*iout, 2))
 print('check CLOCKS_CLK_ADC_CTRL / VREG_AND_CHIP_RESET; ripple target < 80 mVpp')
 "
 # PICO_ERROR_INVALID_ARG: 检查 GP29/ADC3 分压与 3.3 V 供电
 ```
 
-配套台架检查命令（R04-HW-02-256，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-02-256 台架检查：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 / LDO 压差与热耗散
+#  台架检查：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 / LDO 压差与热耗散
 # 期望：GP29/ADC3 满足 2.5 V 参考、25 kHz / 2 kSPS 条件，CLOCKS_CLK_ADC_CTRL 读回与写入一致
 # 若失败：先查 VREG_AND_CHIP_RESET 状态位、PICO_ERROR_INVALID_ARG 与 PICO_ERROR_GENERIC，再记录输入 12 V / 负载 0.5 A
-echo "case=R04-HW-02-256 batch=HW-02 topic=power pin=GP29/ADC3 tool=Pico SDK + CMake/Ninja + picotool + 示波器"
+echo "case= batch=HW-02 topic=power pin=GP29/ADC3 tool=Pico SDK + CMake/Ninja + picotool + 示波器"
 ```
 
 
-案例记录 R04-HW-02-256：在某次 基础 验证中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 出现“PICO_ERROR_INVALID_ARG”。在 R04-HW-02-256 现场，工程师先测量 12 V 供电与 GP29/ADC3 对地阻抗，再用 Pico SDK + CMake/Ninja + picotool + 示波器 观察 PWM_IRQ_WRAP 是否有边沿/错误帧，随后读回 CLOCKS_CLK_ADC_CTRL 发现目标位未按预期生效。该 R04-HW-02-256 案例的根因是初始化顺序与 adc_set_clkdiv 的调用时机冲突；修正后恢复到 25 kHz/20% 设定，误差降至容差内，温升 19°C。
+案例记录：在某次基础验证中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 出现“PICO_ERROR_INVALID_ARG”。在现场，工程师先测量 12 V 供电与 GP29/ADC3 对地阻抗，再用 Pico SDK + CMake/Ninja + picotool + 示波器观察 PWM_IRQ_WRAP 是否有边沿/错误帧，随后读回 CLOCKS_CLK_ADC_CTRL 发现目标位未按预期生效。该案例的根因是初始化顺序与 adc_set_clkdiv 的调用时机冲突；修正后恢复到 25 kHz/20% 设定，误差降至容差内，温升 19°C。
 
 ## 知识点 6：测量记录：LDO 压差与热耗散在《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》上的表现
 
-在 R04-HW-02-256 的台架记录中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。检查 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 时，R04-HW-02-256 用电流探头测 1 A 级电流、用分流 20 mΩ 交叉核对，偏差超过 2% 要查探头零点。
+在的台架记录中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。检查 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散时，用电流探头测 1 A 级电流、用分流 20 mΩ 交叉核对，偏差超过 2% 要查探头零点。
 
-R04-HW-02-256 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-HW-02-256） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 12 V → 3.3 V/0.5 A | Pout=1.6 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 82.7% | Pin≈2.0 W，损耗≈0.3 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -795,122 +779,121 @@ R04-HW-02-256 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤19°C | 过温 125°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-HW-02-256）：datasheet。本页表格中的期望值按 HW-02 对象说明与公式计算，在 R04-HW-02-256 中实际测试需在 12 V 输入、0.5 A 负载、25±2°C 环境下用 Pico SDK + CMake/Ninja + picotool + 示波器 复核；若 R04-HW-02-256 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-02 对象说明与公式计算，在中实际测试需在 12 V 输入、0.5 A 负载、25±2°C 环境下用 Pico SDK + CMake/Ninja + picotool + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：LDO 压差与热耗散选型：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的替代与边界
 
-与纯软件滤波相比，R04-HW-02-256 指出 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 500.0 µs 采样窗口与 DMA 带宽。把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散 与其他方案对照时，R04-HW-02-256 比较 CLOCKS_CLK_ADC_CTRL、adc_set_clkdiv、精度、功耗与物料成本，而不是只比较引脚数量。
+与纯软件滤波相比，指出 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 500.0 µs 采样窗口与 DMA 带宽。把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 LDO 压差与热耗散与其他方案对照时，比较 CLOCKS_CLK_ADC_CTRL、adc_set_clkdiv、精度、功耗与物料成本，而不是只比较引脚数量。
 
-R04-HW-02-256 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-02-256） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + adc_set_clkdiv + GP29/ADC3 | Pico SDK + CMake/Ninja + picotool + 示波器 验证 |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + adc_set_clkdiv + GP29/ADC3 | Pico SDK + CMake/Ninja + picotool + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | CLOCKS_CLK_ADC_CTRL、PWM_IRQ_WRAP 与 pwm_set_clkdiv 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-02-256）：本页所引 Raspberry Pi RP2040 Datasheet；TI/ADI/MPS 电源器件官方数据手册 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GP29/ADC3 后，R04-HW-02-256 要求用同一组 2.5 V / 25 kHz / 2 kSPS 用例重跑，确认 adc_set_clkdiv 行为与 PICO_ERROR_INVALID_ARG 处理不变。
+版本与兼容提醒：本页所引 Raspberry Pi RP2040 Datasheet；TI/ADI/MPS 电源器件官方数据手册以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GP29/ADC3 后，要求用同一组 2.5 V / 25 kHz / 2 kSPS 用例重跑，确认 adc_set_clkdiv 行为与 PICO_ERROR_INVALID_ARG 处理不变。
 
-## 交叉链接（R04-HW-02-256）
+## 交叉链接
 
-以下链接用于把 R04-HW-02-256 中的 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 与 LDO 压差与热耗散 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 与 LDO 压差与热耗散放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [软启动与限流：寄存器与 HAL 双实现（对照）](/docs/software/r04-sw05-pmic-battery-algo/082-power-08-01-reg-hal)（软件编程 · SW-05）
 - [纹波与 ADC 噪声排查：核心概念与术语（对照）](/docs/course/r04-cr09-project-troubleshoot-route/056-power-04-02-concepts-terms)（课程路线 · CR-09）
-- [深化：Pico 2 W 无线电源差异：模拟前端与阈值监测（验收）](/docs/chips/r04-ch-03-deepen/r04-deepen-ch-03-014)（芯片专栏 · CH-03）
+- [Pico 2 W 无线电源差异：模拟前端与阈值监测（验收）](/docs/chips/r04-ch-03-deepen/r04-deepen-ch-03-014)（芯片专栏 · CH-03）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：陶瓷贴片天线 2450 MHz：台架测量与验收判据](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-001)
+- [陶瓷贴片天线 2450 MHz：台架测量与验收判据](/docs/hardware/r05-hw-02-deepen/r05-deepen-hw-02-001)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 结论（R06-HW-02-242）：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 先把 SIO_FIFO_WR 复位值与 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 对齐，若不一致先修硬件/配置再调任务。
+> 结论：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存先把 SIO_FIFO_WR 复位值与 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 对齐，若不一致先修硬件/配置再调任务。
 
 ## 知识点 1：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》：优先级场景下的多核间通信硬件与共享内存结论
 
-R06-HW-02-242 把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 拆成时钟、GP2/STACK_TP 电平、SIO_FIFO_WR 状态与 SysTick_IRQn 计数四层，任一层不吻合即判失败。记录号 R06-HW-02-242 把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 与 HW-02 绑定，要求每个结论可追溯到型号、固件版本与 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B。
+ 把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存拆成时钟、GP2/STACK_TP 电平、SIO_FIFO_WR 状态与 SysTick_IRQn 计数四层，任一层不吻合即判失败。记录号把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存与 HW-02 绑定，要求每个结论可追溯到型号、固件版本与 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B。
 
-- 记录号：R06-HW-02-242；对象：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02 / RTOS 内核与任务）。
-- 关键约束：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02 / RTOS 内核与任务）。
+- 关键约束：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：优先级；主参考：RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP。
-- 核心判据：GP2/STACK_TP 波形、SIO_FIFO_WR 读回与 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB 同时成立（R06-HW-02-242）。
+- 核心判据：GP2/STACK_TP 波形、SIO_FIFO_WR 读回与 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB 同时成立。
 
-- R06-HW-02-242 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02）：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》（HW-02）：如果你现在只想知道手上这块板怎么用：从第五节开始；这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 6、栈 128 words（512 B）、堆余 32 KB |
 | F3 寄存器/配置 | SIO_FIFO_WR 与 SPINLOCK0；接口调用 multicore_fifo_push_blocking / multicore_fifo_pop_blocking |
 | F4 引脚/通道 | GP2/STACK_TP；中断/事件 SysTick_IRQn |
 | F5 异常与边界 | PICO_ERROR_TIMEOUT；PICO_ERROR_NO_DATA |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 32 KB |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP；Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪；记录号 R06-HW-02-242 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP；Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的多核间通信硬件与共享内存边界与恢复
 
-若 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 触发 HardFault，R06-HW-02-242 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。若 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 出现 PICO_ERROR_TIMEOUT，R06-HW-02-242 先保存 SPINLOCK0 状态与 GP2/STACK_TP 波形或日志，再用最小配置隔离外围。
+若 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存触发 HardFault，读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。若 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 出现 PICO_ERROR_TIMEOUT，先保存 SPINLOCK0 状态与 GP2/STACK_TP 波形或日志，再用最小配置隔离外围。
 
-- R06-HW-02-242 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-02-242） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GP2/STACK_TP 复用、时钟未起、SIO_FIFO_WR 未使能 | 读回 SIO_FIFO_WR 与 SPINLOCK0，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | PICO_ERROR_TIMEOUT | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、GP2/STACK_TP 波形与 multicore_fifo_push_blocking 返回值 | 修正配置、栈大小或超时 |
 | PICO_ERROR_NO_DATA | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-02-242 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 与 PICO_ERROR_TIMEOUT / PICO_ERROR_NO_DATA，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 与 PICO_ERROR_TIMEOUT / PICO_ERROR_NO_DATA，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-02-242）：1.8 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 PICO_ERROR_TIMEOUT 与 PICO_ERROR_NO_DATA；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 PICO_ERROR_TIMEOUT 与 PICO_ERROR_NO_DATA；修复前后写回复盘表。
 
 ## 知识点 3：验收与来源：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的多核间通信硬件与共享内存
 
-如果 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 涉及低功耗或故障安全，R06-HW-02-242 放行前额外确认唤醒源、看门狗超时与调试口锁定。对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 签署验收时，R06-HW-02-242 要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。
+如果 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 涉及低功耗或故障安全，放行前额外确认唤醒源、看门狗超时与调试口锁定。对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存签署验收时，要求附上逻辑分析仪/示波器截图与对应的测试脚本版本。
 
-- R06-HW-02-242 交付前逐项勾选：
-- [ ] 确认 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪）与记录号 R06-HW-02-242 已归档。
-- [ ] 核对 R06-HW-02-242 的 GP2/STACK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP2/STACK_TP 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 SIO_FIFO_WR 与 SPINLOCK0，确认 multicore_fifo_push_blocking 调用成功且无 PICO_ERROR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-02-242 的 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 与 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB。
-- [ ] 完成 优先级 边界测试：1.8 V 拉偏、负载 48% 与异常注入、PICO_ERROR_NO_DATA 注入。
-- [ ] 保存 R06-HW-02-242 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 与 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB。
+- [ ] 完成优先级边界测试：1.8 V 拉偏、负载 48% 与异常注入、PICO_ERROR_NO_DATA 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-02-242 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-02-242）：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 4：多核间通信硬件与共享内存实操：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》接线与初始化
 
-对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存，R06-HW-02-242 建议先单步运行到 multicore_fifo_pop_blocking 前后，确认 SysTick_IRQn 计数与 SIO_FIFO_WR 读回一致。代码按 RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP 的 multicore_fifo_push_blocking 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑（R06-HW-02-242）。
+对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存，建议先单步运行到 multicore_fifo_pop_blocking 前后，确认 SysTick_IRQn 计数与 SIO_FIFO_WR 读回一致。代码按 RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP 的 multicore_fifo_push_blocking 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑。
 
-- 可复现步骤（R06-HW-02-242）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP 工具链（Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪）版本与目标型号，记录 R06-HW-02-242 的 HW-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP 工具链（Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪）版本与目标型号，记录的 HW-02 基线与 2026-12-17 资料版本。
 2. 核对 GP2/STACK_TP 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SIO_FIFO_WR、SPINLOCK0，调用 multicore_fifo_push_blocking 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 条件触发测试，保存 GP2/STACK_TP 波形或日志与 multicore_fifo_pop_blocking 输出，按 R06-HW-02-242 记录 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB。
-5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-02-242）。
+4. 以 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 条件触发测试，保存 GP2/STACK_TP 波形或日志与 multicore_fifo_pop_blocking 输出，按记录 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB。
+5. 注入 PICO_ERROR_TIMEOUT 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-02-242，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-02-242 | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 | 多核间通信硬件与共享内存 | tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B */
+/*  | 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 | 多核间通信硬件与共享内存 | tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP；工具链：Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    6
-#define R06_PERIOD_MS    1
-#define R06_WDT_MS       2000
+#define TICK_HZ      100
+#define STACK_WORDS  128
+#define PRIO_USER    6
+#define PERIOD_MS    1
+#define WDT_MS       2000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -928,8 +911,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=6/15, stack=128 words (512 B) */
     /* 条件：tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B；队列 8 x 8 B，临界区 3.5 us */
@@ -938,48 +921,48 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rp cid=R06-HW-02-242 reg=SIO_FIFO_WR pin=GP2/STACK_TP irq=SysTick_IRQn */
+/* platform=rp cid= reg=SIO_FIFO_WR pin=GP2/STACK_TP irq=SysTick_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-02-242，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-02-242 台架/跟踪检查：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 / 多核间通信硬件与共享内存
+#  台架/跟踪检查：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 / 多核间通信硬件与共享内存
 # 期望：tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B；SIO_FIFO_WR 读回与写入一致，GP2/STACK_TP 波形/电平正常
 # 若失败：先查 SPINLOCK0 状态位、PICO_ERROR_TIMEOUT 与 PICO_ERROR_NO_DATA，再记录 RTOS 内核 RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 6、栈 128 words（512 B）、堆余 32 KB
-echo "case=R06-HW-02-242 batch=HW-02 topic=rtos-kernel pin=GP2/STACK_TP irq=SysTick_IRQn tool=Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪"
+echo "case= batch=HW-02 topic=rtos-kernel pin=GP2/STACK_TP irq=SysTick_IRQn tool=Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪"
 ```
 
 
-> 案例 R06-HW-02-242：优先级 验证中 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 触发“PICO_ERROR_TIMEOUT”；现场先量 1.8 V 与 GP2/STACK_TP，再用 Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪 观察 SysTick_IRQn 与日志，读回 SIO_FIFO_WR 发现配置位未生效，修正后恢复 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B。
+> 案例：优先级验证中 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 触发“PICO_ERROR_TIMEOUT”；现场先量 1.8 V 与 GP2/STACK_TP，再用 Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪观察 SysTick_IRQn 与日志，读回 SIO_FIFO_WR 发现配置位未生效，修正后恢复 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B。
 
 ## 知识点 5：从SIO_FIFO_WR看《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的多核间通信硬件与共享内存
 
-FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现跨核临界区；因此在 R06-HW-02-242 中检查 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 时，GP2/STACK_TP 的外部条件与 SIO_FIFO_WR 状态必须一起核对。状态机视角（R06-HW-02-242）：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 要覆盖创建、就绪、阻塞、恢复四类事件，PICO_ERROR_TIMEOUT 只是可观测表象之一。
+FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现跨核临界区；因此在中检查 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 时，GP2/STACK_TP 的外部条件与 SIO_FIFO_WR 状态必须一起核对。状态机视角：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存要覆盖创建、就绪、阻塞、恢复四类事件，PICO_ERROR_TIMEOUT 只是可观测表象之一。
 
-- 平台事实（R06-HW-02-242）：FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现跨核临界区。
-- 对象与接口（R06-HW-02-242）：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 须同时核对 GP2/STACK_TP、SIO_FIFO_WR 与 SPINLOCK0 的读回条件。
-- 公式展开（R06-HW-02-242）：tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 32 KB。
+- 平台事实：FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现跨核临界区。
+- 对象与接口：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 须同时核对 GP2/STACK_TP、SIO_FIFO_WR 与 SPINLOCK0 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 32 KB。
 
-- R06-HW-02-242 的公式口径按 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-02-242 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-02-242） | RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP · RTOS 内核与任务 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | SIO_FIFO_ST、SIO_FIFO_WR、M0PLUS_SYST_CSR、SPINLOCK0 |
 | 接口调用 | multicore_launch_core1、multicore_fifo_push_blocking、multicore_fifo_pop_blocking、vTaskStartScheduler |
 | 引脚/通道 | GP0/UART0_TX、GP1/UART0_RX、GP2/STACK_TP |
 | 中断/事件 | SIO_IRQ_PROC0、SIO_IRQ_PROC1、SysTick_IRQn |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_NO_DATA、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 双 Cortex-M0+ 133 MHz 各有独立 NVIC 与 SysTick，SIO FIFO 仅 8 字深。；FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现跨核临界区。 |
+| 平台事实 | RP2040 双 Cortex-M0+ 133 MHz 各有独立 NVIC 与 SysTick，SIO FIFO 仅 8 字深。；FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现跨核临界区。|
 | 关键数值 | 1.8 V、64 MHz、tick 100 Hz（10000 µs）、优先级 6/15、栈 128 words（512 B）、堆 32 KB、tick 周期 10 ms、周期 1 ms、WCET 120 µs、抖动 12.5 µs、ISR 4.6 µs、切换 5.6 µs、互斥 1.2 ms、临界区 3.5 µs、队列 8×8 B、负载 48 %、看门狗 2000 ms、休眠 25.0 µA、唤醒 5 µs、续航天数 367 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 256 KB、主频 64 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±50 ppm、容差 ±1% |
 
-- R06-HW-02-242 的核对基线（RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-02-242） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 64 MHz 主频，tick 100 Hz（10000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 5 任务，优先级 6/15，栈 128 words，水位 64 words |
@@ -990,28 +973,28 @@ FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现�
 
 ## 知识点 6：多核间通信硬件与共享内存选型：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的替代与边界
 
-把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 与其他方案对照时，R06-HW-02-242 比较 SIO_FIFO_WR、multicore_fifo_push_blocking、延迟、功耗与物料成本，而非只看引脚数。在 R06-HW-02-242 的资源预算中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。
+把 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存与其他方案对照时，比较 SIO_FIFO_WR、multicore_fifo_push_blocking、延迟、功耗与物料成本，而非只看引脚数。在的资源预算中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。
 
-- R06-HW-02-242 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-02-242） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP + multicore_fifo_push_blocking + GP2/STACK_TP | Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪 验证 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x 与 FreeRTOS SMP + multicore_fifo_push_blocking + GP2/STACK_TP | Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪验证 tick 100 Hz、优先级 6/15、栈水位 64 words、堆余 32 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SIO_FIFO_WR、SysTick_IRQn 与 multicore_fifo_pop_blocking 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-02-242 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 回归 multicore_fifo_push_blocking 与 PICO_ERROR_TIMEOUT。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 回归 multicore_fifo_push_blocking 与 PICO_ERROR_TIMEOUT。
 
-- 兼容提醒（R06-HW-02-242）：核对 GP2/STACK_TP 复用、SIO_FIFO_WR/SPINLOCK0 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP2/STACK_TP 复用、SIO_FIFO_WR/SPINLOCK0 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 7：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的多核间通信硬件与共享内存实测与复核（R06-HW-02-242）
+## 知识点 7：《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》的多核间通信硬件与共享内存实测与复核
 
-在 R06-HW-02-242 中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 读数同时导出 CSV 与截图，文件名包含记录号、日期与 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B。对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的 多核间通信硬件与共享内存 做稳定性测试，R06-HW-02-242 连续运行 ≥30 min 记录断连/复位次数、堆水位与抖动。
+在中，《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存读数同时导出 CSV 与截图，文件名包含记录号、日期与 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B。对 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 的多核间通信硬件与共享内存做稳定性测试，连续运行 ≥30 min 记录断连/复位次数、堆水位与抖动。
 
-- R06-HW-02-242 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-02-242） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 128 words（512 B） | 水位 64 words，余量 256 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -1019,24 +1002,28 @@ FreeRTOS SMP 端口用 configNUMBER_OF_CORES=2 与 32 个硬件 spinlock 实现�
 | 堆与分配 | 32 KB | 最低水位 ≥8 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | PICO_ERROR_TIMEOUT | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-02-242 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 条件下用 Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪 复核；超差时按故障树核对 GP2/STACK_TP 与 SPINLOCK0。
+- 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 6/15、栈 128×4 B 条件下用 Pico SDK + CMake/Ninja + OpenOCD + 逻辑分析仪复核；超差时按故障树核对 GP2/STACK_TP 与 SPINLOCK0。
 
-## 交叉链接（R06-HW-02-242）
+## 交叉链接
 
-> 以下链接把 R06-HW-02-242 中的 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 与 多核间通信硬件与共享内存 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）》 与多核间通信硬件与共享内存放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [链接脚本与内存布局：信号量与互斥量（多任务）](/docs/software/r06-sw05-memory-stack/082-rtos-kernel-12-06-semaphore-mutex)（软件编程 · SW-05）
 - [死锁与信号量泄漏排障路线：优先级数值与公式（跟踪）](/docs/course/r06-cr09-rtos-troubleshoot-route/056-concurrency-04-05-priority-formula)（课程路线 · CR-09）
-- [深化：RP2040 FreeRTOS SMP 移植：多核/协核与 IPC（验收）](/docs/chips/r06-ch-03-deepen/r06-deepen-ch-03-014)（芯片专栏 · CH-03）
+- [RP2040 FreeRTOS SMP 移植：多核/协核与 IPC（验收）](/docs/chips/r06-ch-03-deepen/r06-deepen-ch-03-014)（芯片专栏 · CH-03）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：IS25LP128 低功耗 SPI NOR：存储故障根因与复位恢复（验收）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-019)
+- [IS25LP128 低功耗 SPI NOR：存储故障根因与复位恢复（验收）](/docs/hardware/r07-hw-02-deepen/r07-deepen-hw-02-019)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）：跨平台接口选型与替代（对照）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-003)
+- [Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）：跨平台接口选型与替代（对照）](/docs/hardware/r08-hw-02-deepen/r08-deepen-hw-02-003)
+
+---
+
+**上一篇**：[nrf52](./nrf52.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[rp2040](./rp2040.mdx)

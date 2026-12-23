@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：DMA 与 Cache 一致性——R06 失败案例、复现验证与清单"
-description: "DMA 与 Cache 一致性：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "dma", "deepen"]
+title: "深化：AI 辅助代码审查：DMA 与 Cache 一致性—— 失败案例、复现验证与清单"
+description: "DMA 与 Cache 一致性：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "dma"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-019-dma-cache.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SPDX License List · https://spdx.org/licenses/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：DMA 与 Cache 一致性——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：DMA 与 Cache 一致性—— 失败案例、复现验证与清单
 
-归档 stxb34：时钟 168 MHz，接口 PWM，温度 70 °C，总线 SPI。 跟踪 stxb34：接口 PWM；超时 500 ms；重试 7 次；频率 200 kHz；时钟 31 MHz；掩码 0x4657；主题 DMA 与 Cache 一致性。 对照 stxb34：校验 0x2CF0、温度 77 °C、重试 5 次、频率 607 kHz、超时 376 ms、步长 41 KB。
+归档 stxb34：时钟 168 MHz，接口 PWM，温度 70 °C，总线 SPI。跟踪 stxb34：接口 PWM；超时 500 ms；重试 7 次；频率 200 kHz；时钟 31 MHz；掩码 0x4657；主题 DMA 与 Cache 一致性。对照 stxb34：校验 0x2CF0、温度 77 °C、重试 5 次、频率 607 kHz、超时 376 ms、步长 41 KB。
 
 ## 适用范围与核验口径（ozkxqe）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 stxb34：总线 UART，校验 0xE1C1，功率 707 mW，电压 3.0 V。 核对 stxb34：时钟 20 MHz；电流 468 mA；偏移 0x5EBB；校验 0x37CD。 归档 stxb34：步长 20 B，超时 136 ms，校验 0xFCB3，电压 3.1 V，功率 788 mW。
+配置 stxb34：总线 UART，校验 0xE1C1，功率 707 mW，电压 3.0 V。核对 stxb34：时钟 20 MHz；电流 468 mA；偏移 0x5EBB；校验 0x37CD。归档 stxb34：步长 20 B，超时 136 ms，校验 0xFCB3，电压 3.1 V，功率 788 mW。
 
 ## 核心要点（8 条）（ozkxqe）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-019） |
 | `git diff --unified=0 -- src/ \| head -118` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-019） |
 
-记录 stxb34：样本 85 组、频率 753 kHz、总线 DMA、电流 107 mA、阈值 91 %。 复核 stxb34：重试 8 轮；样本 113 组；校验 0xFCB3；时钟 204 MHz。 基线 stxb34：校验 0x2CF0，接口 UART，样本 80 条，步长 17 KB，总线 CAN。
+记录 stxb34：样本 85 组、频率 753 kHz、总线 DMA、电流 107 mA、阈值 91 %。复核 stxb34：重试 8 轮；样本 113 组；校验 0xFCB3；时钟 204 MHz。基线 stxb34：校验 0x2CF0，接口 UART，样本 80 条，步长 17 KB，总线 CAN。
 
 ```python
 # 主题：DMA 与 Cache 一致性（D07-deepen-019）
@@ -141,27 +139,31 @@ def test_review_dma_cache(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005081 / 56 MHz / 139 ms / 3.2 V / 82% / 193 KB / R06-D07 / E0227 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005081 / 56 MHz / 139 ms / 3.2 V / 82% / 193 KB / E0227 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ozkxqe）
 
-对照 stxb34：校验 0x2CF0；功率 360 mW；电流 896 mA；样本 110 份；时钟 216 MHz。 示例 stxb34：样本 50 组；接口 ADC；超时 573 ms；时钟 164 MHz。 验收 stxb34：电流 644 mA、阈值 85 %、校验 0xFCB3、掩码 0xDED1、步长 49 KB、超时 515 ms；命令 git diff --unified=0。
+对照 stxb34：校验 0x2CF0；功率 360 mW；电流 896 mA；样本 110 份；时钟 216 MHz。示例 stxb34：样本 50 组；接口 ADC；超时 573 ms；时钟 164 MHz。验收 stxb34：电流 644 mA、阈值 85 %、校验 0xFCB3、掩码 0xDED1、步长 49 KB、超时 515 ms；命令 git diff --unified=0。
 
-验收 stxb34：偏移 0x3D35、步长 22 B、时钟 9 MHz、校验 0x37CD、接口 GPIO、重试 1 轮。 基线 stxb34：温度 21 °C，功率 731 mW，时钟 107 MHz，重试 5 轮。 对照 stxb34：功率 715 mW、校验 0xE1C1、重试 4 轮、时钟 133 MHz、接口 ADC、电压 2.2 V。
+验收 stxb34：偏移 0x3D35、步长 22 B、时钟 9 MHz、校验 0x37CD、接口 GPIO、重试 1 轮。基线 stxb34：温度 21 °C，功率 731 mW，时钟 107 MHz，重试 5 轮。对照 stxb34：功率 715 mW、校验 0xE1C1、重试 4 轮、时钟 133 MHz、接口 ADC、电压 2.2 V。
 
-归档 stxb34：重试 7 次；时钟 177 MHz；超时 435 ms；接口 CAN；温度 70 °C；频率 646 kHz。 口径 stxb34：接口 GPIO、时钟 118 MHz、总线 PWM、电压 3.3 V、超时 167 ms。 口径 stxb34：功率 266 mW；超时 82 ms；样本 25 条；重试 8 次；频率 313 kHz；接口 CAN。 对照 stxb34：功率 886 mW，电压 1.9 V，电流 159 mA，步长 22 B。 跟踪 stxb34：校验 0x2CF0，温度 62 °C，时钟 180 MHz，阈值 64 %。
+归档 stxb34：重试 7 次；时钟 177 MHz；超时 435 ms；接口 CAN；温度 70 °C；频率 646 kHz。口径 stxb34：接口 GPIO、时钟 118 MHz、总线 PWM、电压 3.3 V、超时 167 ms。口径 stxb34：功率 266 mW；超时 82 ms；样本 25 条；重试 8 次；频率 313 kHz；接口 CAN。对照 stxb34：功率 886 mW，电压 1.9 V，电流 159 mA，步长 22 B。跟踪 stxb34：校验 0x2CF0，温度 62 °C，时钟 180 MHz，阈值 64 %。
 
 ## 关联阅读（ozkxqe）
 
-- R06 基础页：[r06-019-dma-cache.md](r06-019-dma-cache.md)
-- 同模块 R06 关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
+- 基础页：[r06-019-dma-cache.md](r06-019-dma-cache.md)
+- 同模块关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ozkxqe）
 
-样例 stxb34：超时 587 ms；重试 3 次；功率 835 mW；接口 I2C。 记录 stxb34：掩码 0x4CBE、校验 0xE1C1、样本 88 组、接口 DMA、阈值 55 %。 示例 stxb34：电压 2.8 V、掩码 0x50DE、接口 DMA、重试 3 次、频率 658 kHz、样本 69 组。 记录 stxb34：接口 GPIO，掩码 0x50DE，阈值 55 %，温度 89 °C，重试 7 次，偏移 0x7C16。 提醒 stxb34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「DMA 与 Cache 一致性」记录不符以官方最新页面为准。 核对 stxb34：记录 D07-deepen-019 的主题为「DMA 与 Cache 一致性」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 stxb34：超时 587 ms；重试 3 次；功率 835 mW；接口 I2C。记录 stxb34：掩码 0x4CBE、校验 0xE1C1、样本 88 组、接口 DMA、阈值 55 %。示例 stxb34：电压 2.8 V、掩码 0x50DE、接口 DMA、重试 3 次、频率 658 kHz、样本 69 组。记录 stxb34：接口 GPIO，掩码 0x50DE，阈值 55 %，温度 89 °C，重试 7 次，偏移 0x7C16。提醒 stxb34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「DMA 与 Cache 一致性」记录不符以官方最新页面为准。核对 stxb34：记录 D07-deepen-019 的主题为「DMA 与 Cache 一致性」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：中断上下文安全—— 失败案例、复现验证与清单](./r06-deepen-018-interrupt-safety.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：RTOS 优先级与栈—— 失败案例、复现验证与清单](./r06-deepen-020-rtos-priority.md)

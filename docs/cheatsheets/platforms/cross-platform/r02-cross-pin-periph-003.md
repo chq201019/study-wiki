@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-S3 ↔ RK3568/RK3566/RK3588 · R02-003）"
-description: "ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32-S3 ↔ RK3568/RK3566/RK3588 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-S3 ↔ RK3568/RK3566/RK3588）"
+description: "ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32-S3 ↔ RK3568/RK3566/RK3588 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-pin"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-pin"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RK3568/RK3566/RK3588 / ESP32-S3 ↔ RK3568/RK3566/RK3588 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-S3 ↔ RK3568/RK3566/RK3588 · R02-003）
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ RK3568/RK3566/RK3588 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-S3 ↔ RK3568/RK3566/RK3588）
 
-> **适用型号/版本**：ESP32-S3 ↔ RK3568/RK3566/RK3588（代表：ESP32-S3 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：ESP32-S3 ↔ RK3568/RK3566/RK3588（代表：ESP32-S3 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **低功耗模式与唤醒寄存器｜中断优先级与并发**：GPIO_INTR_LOW_LEVEL 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **低功耗模式与唤醒寄存器 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ RK3568/RK3566/RK3588；gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） 是「低功耗模式与唤醒寄存器」高发故障；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：运用 gpioget -c gpiochip0 42、gpioset -c gpiochip0 42=1 或调试器读回 RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与外设状态寄存器；结合 GPIO3_A0–GPIO3_D7（bank3） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性比对（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 ESP32-S3 与 RK3568/RK3566/RK3588 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 等目标寄存器逐项复验。
+11. **迁移与兼容性比对（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 ESP32-S3 与 RK3568/RK3566/RK3588 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 等目标寄存器逐项复验。
 12. **低功耗模式与唤醒寄存器｜来源与边界说明**：核验日期 2026-12-16；参照 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -59,7 +57,7 @@ sources:
 | ESP32-S3：IO_MUX_GPIOx_REG | 中断/复用设定（低功耗模式与唤醒寄存器） | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 定时器/PWM（低功耗模式与唤醒寄存器） | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 低功耗/唤醒（低功耗模式与唤醒寄存器） | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 写前核实时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| TIMG_T0ALARMHI_REG | 外设时钟/状态（低功耗模式与唤醒寄存器） | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| TIMG_T0ALARMHI_REG | 外设时钟/状态（低功耗模式与唤醒寄存器） | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | U-Boot 环境变量（按板级） | 看门狗/复位（低功耗模式与唤醒寄存器） | RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 写前校验时钟已使能；RTC WDT 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ RK3568/RK3566/RK3588 · R02-003
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ RK3568/RK3566/RK3588 · 
 // 主题: 低功耗模式与唤醒寄存器 | 焦点: RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### RK3568/RK3566/RK3588 侧片段
 
 ```bash
-# RK3568/RK3566/RK3588 · ESP32-S3 ↔ RK3568/RK3566/RK3588 · R02-003 | 主题: 低功耗模式与唤醒寄存器
+# RK3568/RK3566/RK3588 · ESP32-S3 ↔ RK3568/RK3566/RK3588 ·  | 主题: 低功耗模式与唤醒寄存器
 # 焦点: RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioinfo
 gpioget -c gpiochip0 42
@@ -97,35 +95,35 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-围绕 ESP32-S3 ↔ RK3568/RK3566/RK3588 的「低功耗模式与唤醒寄存器」，先在实板或仿真中测试 RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断），再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32-S3 与 RK3568/RK3566/RK3588 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S3 ↔ RK3568/RK3566/RK3588 的「低功耗模式与唤醒寄存器」，先在实板或仿真中测试 RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断），再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32-S3 与 RK3568/RK3566/RK3588 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED）。
 - pinctrl 设定冲突导致外设不工作（同一引脚被多节点复用）。
 - sysfs gpio 编号换算错误（未按 bank×32+port×8+pin）。
-- 复现边界：R02-003 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 RK3568/RK3566/RK3588 两侧；迁移前先复核本表「低功耗模式与唤醒寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ RK3568/RK3566/RK3588）：围绕「低功耗模式与唤醒寄存器」在 RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 上搭建最小测试，记录 `wdctl / systemctl status watchdog（查看看门狗状态）` 的输出，并查验 `AVR DDRx/PORTx/PINx` 的读回值。
-- 任务 B：以 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 作交叉排查，对照 `/dev/watchdog（dw_wdt）` 与 `RTC WDT` 排查周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 作交叉排查，对照 `/dev/watchdog（dw_wdt）` 与 `RTC WDT` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「overlay 不生效（内核版本/DT 路径不对或 U-Boot 未加载）」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ RK3568/RK3566/RK3588｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RK3568/RK3566/RK3588｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | ESP32-S3 ↔ RK3568/RK3566/RK3588 | ESP32-S3 ↔ RK3568/RK3566/RK3588
+#  复核命令单 | ESP32-S3 ↔ RK3568/RK3566/RK3588 | ESP32-S3 ↔ RK3568/RK3566/RK3588
 # 主题: 低功耗模式与唤醒寄存器 | 焦点: RK3568/RK3566/RK3588：GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断）
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-cross-pin-periph-004.md)
+- [相关速查表：（同系列同表型）](./r02-cross-pin-periph-004.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ 树莓派 3/4/5/Zero 外设/寄存器速查表：跨](./r02-cross-pin-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表](./r02-cross-pin-periph-004.md)

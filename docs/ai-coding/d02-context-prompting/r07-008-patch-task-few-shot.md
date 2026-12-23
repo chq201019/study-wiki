@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：补丁生成任务书 的Few-shot 与反例"
-description: "补丁生成任务书 · Few-shot 与反例：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "patch-task", "few-shot"]
+title: " 提示工程：补丁生成任务书的Few-shot 与反例"
+description: "补丁生成任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "patch-task", "few-shot"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：补丁生成任务书 的Few-shot 与反例
+# 提示工程：补丁生成任务书的Few-shot 与反例
 
-按 D02-N008 口径，留档 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出 样本 92 组；校验 0xC517 / 深度 10 级、依赖 8 个，温度 64 °C；补充项 依赖版本。 针对「补丁生成任务书 · Few-shot 与反例」的错误路径，落地 lyxj68 给出字段 端口 :8080，偏移 0x05EE；频率 174 MHz；温度 80 °C；长度 3512 byte，电压 27.6 V。 基线 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核 兼容接口：缓冲 184 byte；耗时 26 ms，且种子 18259，依赖 26 项 | 长度 1818 byte | 掩码 0x7E93。
+按 D02-N008 口径，留档 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出样本 92 组；校验 0xC517 / 深度 10 级、依赖 8 个，温度 64 °C；补充项依赖版本。针对「补丁生成任务书 · Few-shot 与反例」的错误路径，落地 lyxj68 给出字段端口 :8080，偏移 0x05EE；频率 174 MHz；温度 80 °C；长度 3512 byte，电压 27.6 V。基线 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核兼容接口：缓冲 184 byte；耗时 26 ms，且种子 18259，依赖 26 项 | 长度 1818 byte | 掩码 0x7E93。
 
 ## 适用范围与核验口径（lyxj68）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「补丁生成任务书 · Few-shot 与反例」的资源释放路径，拆解 lyxj68 给出字段 温度 28 °C，误报率 14 %，且覆盖率 71 %；并漏报率 2 %；缓冲 3 byte、阈值 85 %；并占比 26 %。 按 D02-N008 口径，配置 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出 深度 8 层，校验 0x3F2B | 样本 37 份 / 重试 1 次，且端口 /dev/ttyUSB1，且步长 93 KB，且依赖 31 个，且电压 22.3 V；补充项 配置默认值。 按 D02-N008 口径，演练 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出 样本 228 组；并电流 766 mA，温度 21 °C，长度 2709 byte | 版本 v7.2.6 | 依赖 31 个，且用例 21 个；补充项 日志字段。
+针对「补丁生成任务书 · Few-shot 与反例」的资源释放路径，拆解 lyxj68 给出字段温度 28 °C，误报率 14 %，且覆盖率 71 %；并漏报率 2 %；缓冲 3 byte、阈值 85 %；并占比 26 %。按 D02-N008 口径，配置 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出深度 8 层，校验 0x3F2B | 样本 37 份 / 重试 1 次，且端口 /dev/ttyUSB1，且步长 93 KB，且依赖 31 个，且电压 22.3 V；补充项配置默认值。按 D02-N008 口径，演练 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出样本 228 组；并电流 766 mA，温度 21 °C，长度 2709 byte | 版本 v7.2.6 | 依赖 31 个，且用例 21 个；补充项日志字段。
 
 ## 核心要点（8 条）（lyxj68）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N008） |
 | `promptfoo eval -c eval_patch-task-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N008） |
 
-围绕「补丁生成任务书 · Few-shot 与反例」的 证据路径 与 性能基线，校准 lyxj68 记录 样本 151 批，且端口 /dev/ttyACM0；并发 29 任务；并重试 2 次；阈值 73 %、深度 7 层 / 覆盖率 79 %。 针对「补丁生成任务书 · Few-shot 与反例」的日志字段，采样 lyxj68 给出字段 总线 GPIO；功率 669 mW；并用例 46 条；并校验 0xAFDA，耗时 46 ms；行号 866 L，漏报率 2 %。 提醒 lyxj68：本页「补丁生成任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N008 记录不符，以官方最新页面为准并登记差异。
+围绕「补丁生成任务书 · Few-shot 与反例」的证据路径与性能基线，校准 lyxj68 记录样本 151 批，且端口 /dev/ttyACM0；并发 29 任务；并重试 2 次；阈值 73 %、深度 7 层 / 覆盖率 79 %。针对「补丁生成任务书 · Few-shot 与反例」的日志字段，采样 lyxj68 给出字段总线 GPIO；功率 669 mW；并用例 46 条；并校验 0xAFDA，耗时 46 ms；行号 866 L，漏报率 2 %。提醒 lyxj68：本页「补丁生成任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N008 记录不符，以官方最新页面为准并登记差异。
 
 ```markdown
-# R07 任务书：补丁生成任务书 · Few-shot 与反例（D02-N008）
+#  任务书：补丁生成任务书 · Few-shot 与反例（D02-N008）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 补丁生成任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/patch_task_few_shot.py 与 tests/test_patch_task_few_shot.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001065 / 24 MHz / 111 ms / 3.2 V / 92% / 165 KB / R07-D02 / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001065 / 24 MHz / 111 ms / 3.2 V / 92% / 165 KB / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lyxj68）
 
-回归 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核 资源释放路径：总线 GPIO / 温度 85 °C；并电压 6.1 V / 功率 843 mW；并误差 168 %；保护率 77 % / 长度 261 byte。 针对「补丁生成任务书 · Few-shot 与反例」的测试断言，落地 lyxj68 给出字段 长度 1813 byte | 依赖 38 个 | 误差 81 ppm；轮次 9 次，且深度 9 层 / 重试 1 轮。 针对「补丁生成任务书 · Few-shot 与反例」的配置默认值，校准 lyxj68 给出字段 端口 :8080、行号 532 L，且步长 81 KB / 版本 v7.5.5，且功率 217 mW，校验 0x68D6；并误报率 15 %，且漏报率 6 %。
+回归 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核资源释放路径：总线 GPIO / 温度 85 °C；并电压 6.1 V / 功率 843 mW；并误差 168 %；保护率 77 % / 长度 261 byte。针对「补丁生成任务书 · Few-shot 与反例」的测试断言，落地 lyxj68 给出字段长度 1813 byte | 依赖 38 个 | 误差 81 ppm；且深度 9 层 / 重试 1 轮。针对「补丁生成任务书 · Few-shot 与反例」的配置默认值，校准 lyxj68 给出字段端口 :8080、行号 532 L，且步长 81 KB / 版本 v7.5.5，且功率 217 mW，校验 0x68D6；并误报率 15 %，且漏报率 6 %。
 
-围绕「补丁生成任务书 · Few-shot 与反例」的 任务书五件套 与 输入边界，标注 lyxj68 记录 用例 48 个、掩码 0x3919，覆盖率 73 %，占比 46 %；并重试 4 次。 跟踪 lyxj68 检查「补丁生成任务书 · Few-shot 与反例」的 注入隔离 时记录：缓冲 122 KB；阈值 71 % | 覆盖率 90 % | 版本 v3.3.8，电流 40 mA | 样本 189 组 | 误差 89 %；漏报率 9 %；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-N008 口径，标注 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出 重试 7 次；地址 0x4009A3BB，误差 142 %；深度 9 层；保护率 93 %；补充项 权限审计。
+围绕「补丁生成任务书 · Few-shot 与反例」的任务书五件套与输入边界，标注 lyxj68 记录用例 48 个、掩码 0x3919，覆盖率 73 %，占比 46 %；并重试 4 次。跟踪 lyxj68 检查「补丁生成任务书 · Few-shot 与反例」的注入隔离时记录：缓冲 122 KB；阈值 71 % | 覆盖率 90 % | 版本 v3.3.8，电流 40 mA | 样本 189 组 | 误差 89 %；漏报率 9 %；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-N008 口径，标注 lyxj68 对「补丁生成任务书 · Few-shot 与反例」给出重试 7 次；地址 0x4009A3BB，误差 142 %；深度 9 层；保护率 93 %；补充项权限审计。
 
-围绕「补丁生成任务书 · Few-shot 与反例」的 并发共享状态 与 测试断言，溯源 lyxj68 记录 轮次 2 轮；并频率 32 kHz，且地址 0x400A9CD0 / 耗时 205 ms；长度 2882 byte；端口 /dev/ttyACM0。 围绕「补丁生成任务书 · Few-shot 与反例」的 配置默认值 与 资源释放路径，复核 lyxj68 记录 步长 17 B；误报率 20 %，且用例 43 个、端口 :8080，行号 755 L。 记录 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核 错误路径：超时 283 ms；依赖 25 个；并阈值 63 %；温度 92 °C；用例 6 个；并误差 136 ppm，且缓冲 248 KB，保护率 91 %。 配置 lyxj68（D02-N008）在「补丁生成任务书 · Few-shot 与反例」主题下复核：步长 41 B，地址 0x40000500，温度 78 °C，轮次 8 轮 / 误报率 19 %；功率 803 mW。
+围绕「补丁生成任务书 · Few-shot 与反例」的并发共享状态与测试断言，溯源 lyxj68 记录；并频率 32 kHz，且地址 0x400A9CD0 / 耗时 205 ms；长度 2882 byte；端口 /dev/ttyACM0。围绕「补丁生成任务书 · Few-shot 与反例」的配置默认值与资源释放路径，复核 lyxj68 记录步长 17 B；误报率 20 %，且用例 43 个、端口 :8080，行号 755 L。记录 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核错误路径：超时 283 ms；依赖 25 个；并阈值 63 %；温度 92 °C；用例 6 个；并误差 136 ppm，且缓冲 248 KB，保护率 91 %。配置 lyxj68（D02-N008）在「补丁生成任务书 · Few-shot 与反例」主题下复核：步长 41 B，地址 0x40000500，温度 78 °C，误报率 19 %；功率 803 mW。
 
 ## 关联阅读（lyxj68）
 
-- R07 配套深化页：[r07-deepen-008-patch-task-few-shot.md](r07-deepen-008-patch-task-few-shot.md)
-- 同模块 R07 关联页（D02-N023）：[r07-023-embedded-task-few-shot.md](r07-023-embedded-task-few-shot.md)
+- 配套深化页：[r07-deepen-008-patch-task-few-shot.md](r07-deepen-008-patch-task-few-shot.md)
+- 同模块关联页（D02-N023）：[r07-023-embedded-task-few-shot.md](r07-023-embedded-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lyxj68）
 
-示例 lyxj68 检查「补丁生成任务书 · Few-shot 与反例」的 few-shot 反例 时记录：覆盖率 72 %、电流 331 mA，且深度 3 层，校验 0xC773，总线 DMA | 接口 DMA，误差 97 %；关联命令 promptfoo eval -c r07_prompt.yaml。 示例 lyxj68（D02-N008）在「补丁生成任务书 · Few-shot 与反例」主题下复核：电流 638 mA / 误差 43 %，且长度 954 byte、阈值 69 %；用例 13 个；保护率 80 %，温度 35 °C，且接口 USB。 针对「补丁生成任务书 · Few-shot 与反例」的权限范围，核对 lyxj68 给出字段 校验 0x1372 / 阈值 78 %、超时 770 ms / 样本 20 份，掩码 0xB880、偏移 0x05C6 | 端口 /dev/ttyACM0；误差 145 ppm。 配置 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核 证据归档：电流 303 mA、步长 38 B | 版本 v7.0.1；保护率 75 %，且超时 821 ms，且耗时 343 ms。
+示例 lyxj68 检查「补丁生成任务书 · Few-shot 与反例」的 few-shot 反例时记录：覆盖率 72 %、电流 331 mA，且深度 3 层，校验 0xC773，总线 DMA | 接口 DMA，误差 97 %；关联命令 promptfoo eval -c r07_prompt.yaml。示例 lyxj68（D02-N008）在「补丁生成任务书 · Few-shot 与反例」主题下复核：电流 638 mA / 误差 43 %，且长度 954 byte、阈值 69 %；用例 13 个；保护率 80 %，温度 35 °C，且接口 USB。针对「补丁生成任务书 · Few-shot 与反例」的权限范围，核对 lyxj68 给出字段校验 0x1372 / 阈值 78 %、超时 770 ms / 样本 20 份，掩码 0xB880、偏移 0x05C6 | 端口 /dev/ttyACM0；误差 145 ppm。配置 lyxj68 在「补丁生成任务书 · Few-shot 与反例」主题下复核证据归档：电流 303 mA、步长 38 B | 版本 v7.0.1；保护率 75 %，且超时 821 ms，且耗时 343 ms。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：补丁生成任务书的上下文分层](./r07-007-patch-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：补丁生成任务书的结构化输出约束](./r07-009-patch-task-schema-output.md)

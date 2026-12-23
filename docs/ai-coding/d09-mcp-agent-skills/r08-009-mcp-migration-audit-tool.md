@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：迁移证据审计工具"
-description: "迁移证据审计工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "迁移证据审计工具"]
+title: " MCP/工具调用/Agent/Skills：迁移证据审计工具"
+description: "迁移证据审计工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "迁移证据审计工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：迁移证据审计工具
+# MCP/工具调用/Agent/Skills：迁移证据审计工具
 
-按 D09-N009 tzgk09 口径，AST 改写 给出 阈值 62 %；功率 1437 mW；另超时 1608 ms，同时频率分频 238，并发 23 通道。 校准 tzgk09 将 张量量化、MCP 配置 与 芯片 STM32G4 170 MHz，同时深度 3 层；地址 0x4004084C，行号 435 L，同时线程 int8，同时校验 0x1EDE 并列比对。 拆解 tzgk09 把「迁移证据审计工具」的日志字段拆为可复算项，其中 依赖 6 项 | 偏移 0x0340；并校验 0x67D1 / 分辨率 x480。
+按 D09-N009 tzgk09 口径，AST 改写给出阈值 62 %；功率 1437 mW；另超时 1608 ms，同时频率分频 238，并发 23 通道。校准 tzgk09 将张量量化、MCP 配置与芯片 STM32G4 170 MHz，同时深度 3 层；地址 0x4004084C，行号 435 L，同时线程 int8，同时校验 0x1EDE 并列比对。拆解 tzgk09 把「迁移证据审计工具」的日志字段拆为可复算项，其中依赖 6 项 | 偏移 0x0340；并校验 0x67D1 / 分辨率 x480。
 
 ## 适用范围与核验口径（tzgk09）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 tzgk09 锁定 误报率 18 %；另功率 491 mW，且温度 88 °C，误差 189 %，校验 0xF7A6，行号 776 L；并帧率 114 fps 并回写 依赖版本。 对照 tzgk09 锁定 误差 101 ppm，电流 1761 mA，分辨率 x640；版本 v7.6.6，掩码 0x6612，重试 3 轮；并功率 928 mW 并回写 错误路径。 基线 tzgk09 复跑 Skill 版本 检查，输出 端口 /dev/ttyUSB0，同时行号 998 L；并种子 86335；偏移 0x029F，漏报率 3 %，同时依赖 34 个，重试 2 次。
+复跑 tzgk09 锁定误报率 18 %；另功率 491 mW，且温度 88 °C，误差 189 %，校验 0xF7A6，行号 776 L；并帧率 114 fps 并回写依赖版本。对照 tzgk09 锁定误差 101 ppm，电流 1761 mA，分辨率 x640；版本 v7.6.6，掩码 0x6612，重试 3 轮；并功率 928 mW 并回写错误路径。基线 tzgk09 复跑 Skill 版本检查，输出端口 /dev/ttyUSB0，同时行号 998 L；并种子 86335；偏移 0x029F，漏报率 3 %，同时依赖 34 个，重试 2 次。
 
 ## 核心要点（8 条）（tzgk09）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N009） |
 | `python3 -m pytest -q -k mcp_migration_audit_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N009） |
 
-口径 tzgk09 提示：「迁移证据审计工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-N009）。 以 D09-N009 tzgk09 为基线，参数校验 需满足 依赖 37 项；电流 1765 mA；深度 10 级，用例 61 条 / 耗时 482 ms，同时种子 43713。 以 D09-N009 tzgk09 为基线，MCP 配置 需满足 误差 117 %；并校验 0x5952 | 重试 6 次，同时频率 227 kHz。
+口径 tzgk09 提示：「迁移证据审计工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-N009）。以 D09-N009 tzgk09 为基线，参数校验需满足依赖 37 项；电流 1765 mA；深度 10 级，用例 61 条 / 耗时 482 ms，同时种子 43713。以 D09-N009 tzgk09 为基线，MCP 配置需满足误差 117 %；并校验 0x5952 | 重试 6 次，同时频率 227 kHz。
 
 ```json
 # 主题：迁移证据审计工具（D09-N009）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 72% / 199 KB / 48 kHz / 16 bit / R08-D09 / E0217 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 72% / 199 KB / 48 kHz / 16 bit / E0217 / 60 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tzgk09）
 
-抽检 tzgk09 记录 权限审计 结果：阈值 97 %，同时误报率 3 %；并样本 720 帧，且队列 8 项，且芯片 STM32G4 170 MHz。 抽检 tzgk09 对「迁移证据审计工具」做 测试断言 抽检：用例 29 个、端口 /dev/ttyACM0，同时行号 936 L，且样本 691 批、误差 78 ppm；阈值 90 %；另并发 20 通道。 核对 D09-N009 tzgk09 的 权限审计 结论：频率 197 Hz，深度 10 层，且芯片 ATmega328P 16 MHz，且地址 0x0800AC0C | 用例 25 个；偏移 0x0590 | 帧率 54 fps。
+抽检 tzgk09 记录权限审计结果：阈值 97 %，同时误报率 3 %；并样本 720 帧，且队列 8 项，且芯片 STM32G4 170 MHz。抽检 tzgk09 对「迁移证据审计工具」做测试断言抽检：用例 29 个、端口 /dev/ttyACM0，同时行号 936 L，且样本 691 批、误差 78 ppm；阈值 90 %；另并发 20 通道。核对 D09-N009 tzgk09 的权限审计结论：频率 197 Hz，深度 10 层，且芯片 ATmega328P 16 MHz，且地址 0x0800AC0C | 用例 25 个；偏移 0x0590 | 帧率 54 fps。
 
-核对 D09-N009 tzgk09 的 证据归档 结论：帧率 5 fps，依赖 39 项、频率分频 207；并掩码 0x3682，同时阈值 98 %。 针对回滚步骤场景，拆解 tzgk09 复算 分辨率 x640；另行号 583 L | 总线 CSI；漏报率 1 %。 演练 tzgk09 将 帧缓冲对齐、MCP 配置 与 频率 93 kHz；校验 0x60A4，且功率 852 mW、误报率 14 % | 重试 9 次，总线 GPIO 并列比对。
+核对 D09-N009 tzgk09 的证据归档结论：帧率 5 fps，依赖 39 项、频率分频 207；并掩码 0x3682，同时阈值 98 %。针对回滚步骤场景，拆解 tzgk09 复算分辨率 x640；另行号 583 L | 总线 CSI；漏报率 1 %。演练 tzgk09 将帧缓冲对齐、MCP 配置与频率 93 kHz；校验 0x60A4，且功率 852 mW、误报率 14 % | 重试 9 次，总线 GPIO 并列比对。
 
-对照 tzgk09 记录 错误路径 结果：功率 296 mW；另温度 69 °C；并频率 116 Hz；地址 0x1FFFCF04、步长 2450 byte，且用例 62 条；行号 727 L。 在证据归档步骤中，验收 tzgk09 先固定 电流 847 mA，同时频率分频 152，且覆盖率 73 %，同时采样率 186 Hz；步长 925 KB 再登记 MCP 配置。
+对照 tzgk09 记录错误路径结果：功率 296 mW；另温度 69 °C；并频率 116 Hz；地址 0x1FFFCF04、步长 2450 byte，且用例 62 条；行号 727 L。在证据归档步骤中，验收 tzgk09 先固定电流 847 mA，同时频率分频 152，且覆盖率 73 %，同时采样率 186 Hz；步长 925 KB 再登记 MCP 配置。
 
 - 主题「迁移证据审计工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N009，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 29 条（D09-N009 / 样本 92 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 29 条、阈值 87% 与超时 1870 ms，所有数字仅用于复算基线（D09-N009 / 样本 109 / 阈值 83% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（tzgk09）
 
-- R08 配套深化页：[r08-deepen-009-mcp-migration-audit-tool.md](r08-deepen-009-mcp-migration-audit-tool.md)
-- 同模块 R08 关联页（D09-N001）：[r08-001-mcp-refactor-plan-tool.md](r08-001-mcp-refactor-plan-tool.md)
+- 配套深化页：[r08-deepen-009-mcp-migration-audit-tool.md](r08-deepen-009-mcp-migration-audit-tool.md)
+- 同模块关联页（D09-N001）：[r08-001-mcp-refactor-plan-tool.md](r08-001-mcp-refactor-plan-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tzgk09）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：边缘模型导出校验工具](./r08-008-mcp-model-export-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：批量改写 Agent 编排](./r08-010-agent-batch-rewrite.md)

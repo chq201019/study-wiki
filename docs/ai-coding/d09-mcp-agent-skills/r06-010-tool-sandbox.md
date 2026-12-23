@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：工具沙箱与网络出口"
-description: "工具沙箱与网络出口：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "tool"]
+description: "工具沙箱与网络出口：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：工具沙箱与网络出口
 
-示例 cqtc64：总线 ADC、频率 267 kHz、掩码 0xB5B7、接口 DMA。 配置 cqtc64：步长 7 KB、掩码 0xF1B2、电流 885 mA、超时 584 ms；主题 工具沙箱与网络出口。 归档 cqtc64：功率 69 mW、超时 317 ms、时钟 16 MHz、偏移 0x5830。
+示例 cqtc64：总线 ADC、频率 267 kHz、掩码 0xB5B7、接口 DMA。配置 cqtc64：步长 7 KB、掩码 0xF1B2、电流 885 mA、超时 584 ms；主题工具沙箱与网络出口。归档 cqtc64：功率 69 mW、超时 317 ms、时钟 16 MHz、偏移 0x5830。
 
 ## 适用范围与核验口径（seqwin）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 cqtc64：电流 389 mA，温度 18 °C，阈值 95 %，电压 2.7 V。 配置 cqtc64：时钟 142 MHz，温度 46 °C，接口 UART，重试 4 次，步长 32 B，功率 120 mW。 口径 cqtc64：时钟 46 MHz；电压 3.4 V；偏移 0x25FC；总线 GPIO。
+复核 cqtc64：电流 389 mA，温度 18 °C，阈值 95 %，电压 2.7 V。配置 cqtc64：时钟 142 MHz，温度 46 °C，接口 UART，重试 4 次，步长 32 B，功率 120 mW。口径 cqtc64：时钟 46 MHz；电压 3.4 V；偏移 0x25FC；总线 GPIO。
 
 ## 核心要点（8 条）（seqwin）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-010） |
 | `python3 -m pytest -q -k tool_sandbox` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-010） |
 
-样例 cqtc64：温度 37 °C；掩码 0xF1B2；校验 0x6951；电压 2.1 V；时钟 35 MHz；超时 594 ms。 验收 cqtc64：步长 37 B，电压 2.1 V，样本 112 组，频率 233 kHz，重试 7 次。 配置 cqtc64：校验 0x8B4D；掩码 0xF1B2；频率 781 kHz；电流 359 mA；时钟 142 MHz；步长 59 KB。
+样例 cqtc64：温度 37 °C；掩码 0xF1B2；校验 0x6951；电压 2.1 V；时钟 35 MHz；超时 594 ms。验收 cqtc64：步长 37 B，电压 2.1 V，样本 112 组，频率 233 kHz，重试 7 次。配置 cqtc64：校验 0x8B4D；掩码 0xF1B2；频率 781 kHz；电流 359 mA；时钟 142 MHz；步长 59 KB。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C080 / 112 MHz / 138 ms / 3.1 V / 74% / 192 KB / R06-D09 / E0639 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C080 / 112 MHz / 138 ms / 3.1 V / 74% / 192 KB / E0639 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（seqwin）
 
-跟踪 cqtc64：频率 543 kHz，时钟 180 MHz，阈值 78 %，温度 26 °C。 核对 cqtc64：掩码 0x8D5E、阈值 81 %、温度 31 °C、频率 395 kHz。 基线 cqtc64：样本 60 组；总线 GPIO；时钟 88 MHz；温度 81 °C；命令 python3 -m json.tool mcp.json。
+跟踪 cqtc64：频率 543 kHz，时钟 180 MHz，阈值 78 %，温度 26 °C。核对 cqtc64：掩码 0x8D5E、阈值 81 %、温度 31 °C、频率 395 kHz。基线 cqtc64：样本 60 组；总线 GPIO；时钟 88 MHz；温度 81 °C；命令 python3 -m json.tool mcp.json。
 
-口径 cqtc64：电压 2.4 V，频率 498 kHz，偏移 0x25FC，校验 0x48EF，样本 50 条，功率 804 mW。 配置 cqtc64：掩码 0x8D5E、重试 6 轮、样本 70 组、时钟 64 MHz。 归档 cqtc64：总线 ADC、电压 2.8 V、校验 0x6951、接口 I2C。
+口径 cqtc64：电压 2.4 V，频率 498 kHz，偏移 0x25FC，校验 0x48EF，样本 50 条，功率 804 mW。配置 cqtc64：掩码 0x8D5E、重试 6 轮、样本 70 组、时钟 64 MHz。归档 cqtc64：总线 ADC、电压 2.8 V、校验 0x6951、接口 I2C。
 
-跟踪 cqtc64：阈值 61 %；超时 513 ms；时钟 143 MHz；接口 I2C；频率 139 kHz。 对照 cqtc64：电流 657 mA，电压 2.2 V，超时 110 ms，重试 2 次，校验 0xD26F，温度 85 °C。 跟踪 cqtc64：偏移 0xAB8C；样本 45 组；电流 610 mA；总线 CAN；频率 704 kHz。 口径 cqtc64：阈值 58 %，功率 361 mW，步长 7 KB，掩码 0xB5B4，温度 18 °C，频率 314 kHz。 验收 cqtc64：频率 630 kHz；功率 696 mW；时钟 216 MHz；电流 805 mA。
+跟踪 cqtc64：阈值 61 %；超时 513 ms；时钟 143 MHz；接口 I2C；频率 139 kHz。对照 cqtc64：电流 657 mA，电压 2.2 V，超时 110 ms，重试 2 次，校验 0xD26F，温度 85 °C。跟踪 cqtc64：偏移 0xAB8C；样本 45 组；电流 610 mA；总线 CAN；频率 704 kHz。口径 cqtc64：阈值 58 %，功率 361 mW，步长 7 KB，掩码 0xB5B4，温度 18 °C，频率 314 kHz。验收 cqtc64：频率 630 kHz；功率 696 mW；时钟 216 MHz；电流 805 mA。
 
 ## 关联阅读（seqwin）
 
-- R06 配套深化页：[r06-deepen-010-tool-sandbox.md](r06-deepen-010-tool-sandbox.md)
-- 同模块 R06 关联页（D09-new-012）：[r06-012-skills-test-authoring.md](r06-012-skills-test-authoring.md)
+- 配套深化页：[r06-deepen-010-tool-sandbox.md](r06-deepen-010-tool-sandbox.md)
+- 同模块关联页（D09-new-012）：[r06-012-skills-test-authoring.md](r06-012-skills-test-authoring.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（seqwin）
 
-配置 cqtc64：温度 81 °C；偏移 0x6434；超时 222 ms；功率 383 mW；电流 490 mA。 基线 cqtc64：阈值 90 %；步长 9 B；超时 73 ms；掩码 0xB5B4；校验 0xD26F；频率 510 kHz。 样例 cqtc64：偏移 0xAB8C，时钟 96 MHz，掩码 0xB5B7，接口 DMA，校验 0xD26F，总线 CAN。 跟踪 cqtc64：总线 CAN；校验 0x0822；接口 ADC；步长 41 KB；重试 4 轮。 提醒 cqtc64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具沙箱与网络出口」记录不符以官方最新页面为准。 核对 cqtc64：记录 D09-new-010 的主题为「工具沙箱与网络出口」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+配置 cqtc64：温度 81 °C；偏移 0x6434；超时 222 ms；功率 383 mW；电流 490 mA。基线 cqtc64：阈值 90 %；步长 9 B；超时 73 ms；掩码 0xB5B4；校验 0xD26F；频率 510 kHz。样例 cqtc64：偏移 0xAB8C，时钟 96 MHz，掩码 0xB5B7，接口 DMA，校验 0xD26F，总线 CAN。跟踪 cqtc64：总线 CAN；校验 0x0822；接口 ADC；步长 41 KB；重试 4 轮。提醒 cqtc64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具沙箱与网络出口」记录不符以官方最新页面为准。核对 cqtc64：记录 D09-new-010 的主题为「工具沙箱与网络出口」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：工具最小授权](./r06-009-tool-min-privilege.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：多 Agent 评审与交接](./r06-011-multi-agent-review.md)

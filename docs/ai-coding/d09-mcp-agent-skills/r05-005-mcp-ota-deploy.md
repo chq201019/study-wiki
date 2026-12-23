@@ -1,9 +1,8 @@
 ---
 title: "AT/UART项目MCP OTA 发布工具指南"
-description: "把 OTA 镜像上传/发布封装成受控工具：版本校验、签名校验、灰度与回滚；结合 串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r05", "MCP/工具调用/Agent/Skills", "新写", "at-uart", "topic/uart"]
+description: "把 OTA 镜像上传/发布封装成受控工具：版本校验、签名校验、灰度与回滚；结合串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,14 +15,14 @@ sources:
 
 # AT/UART项目MCP OTA 发布工具指南
 
-「AT/UART项目MCP OTA 发布工具指南」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-005）。 本页按 MCP OTA 发布工具 组织：验收命令为 `openssl dgst -sha256 build/app.bin`，通过标准为「缺字段/坏签名被拒绝」，核验日期 2026-12-16；算例口径 种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。
+「AT/UART项目MCP OTA 发布工具指南」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-005）。本页按 MCP OTA 发布工具组织：验收命令为 `openssl dgst -sha256 build/app.bin`，通过标准为「缺字段/坏签名被拒绝」，核验日期 2026-12-16；算例口径种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。
 
 ## 输入与约束锚点：AT/UART项目MCP OTA…（D09-new-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 串口 AT 模组与 UART 日志排错 · 记录 D09-new-005 |
-| 主题焦点 | 把 OTA 镜像上传/发布封装成受控工具：版本校验、签名校验、灰度与回滚；结合 串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 +… · 记录 D09-new-005 |
+| 主题焦点 | 把 OTA 镜像上传/发布封装成受控工具：版本校验、签名校验、灰度与回滚；结合串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 +… · 记录 D09-new-005 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D09-new-005 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D09-new-005 |
 | 主验证命令 | `openssl dgst -sha256 build/app.bin` · 记录 D09-new-005 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D09-new-005）
 - **事实 7：** AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D09-new-005）
 - **事实 8：** TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D09-new-005）
-- **事实 9：** 把 OTA 镜像上传/发布封装成受控工具：版本校验、签名校验、灰度与回滚：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D09-new-005）
+- **事实 9：** 把 OTA 镜像上传/发布封装成受控工具：版本校验、签名校验、灰度与回滚：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D09-new-005）
 - **事实 10：** 种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）（D09-new-005）
 
 ## 场景拆解与工程边界：AT/UART项目MCP OTA…（D09-new-005）
 
-「AT/UART项目MCP OTA 发布工具指南」是 D09-new-005 的核心记录：对象 串口 AT 模组与 UART 日志排错，方法 MCP OTA 发布工具，所有数值均标注来源/测试条件，种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。（记录 S9566-4247/1） 事实依据来自 ESP-AT 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S9566-4247/2）
+「AT/UART项目MCP OTA 发布工具指南」是 D09-new-005 的核心记录：对象串口 AT 模组与 UART 日志排错，方法 MCP OTA 发布工具，所有数值均标注来源/测试条件，种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。（记录 S9566-4247/1） 事实依据来自 ESP-AT 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S9566-4247/2）
 
-工作底稿里应保留这一条：典型故障现象：AT 无响应/乱码（D09-new-005 / S9566-4247）（补充：见「AT/UART项目MCP OTA 发布工具指南」）。 围绕 D09-new-005，典型故障现象：AT+CIPSEND 后无 SEND OK；该条对应记录编号 S9566-4247。 本页证据要求写明：日志样例：AT+CWJAP="lab-ap","pass1234" WIFI CONNECTED WIFI GOT IP OK，并据此记录 S9566-4247。
+工作底稿里应保留这一条：典型故障现象：AT 无响应/乱码（D09-new-005 / S9566-4247）（补充：见「AT/UART项目MCP OTA 发布工具指南」）。围绕 D09-new-005，典型故障现象：AT+CIPSEND 后无 SEND OK；该条对应记录编号 S9566-4247。本页证据要求写明：日志样例：AT+CWJAP="lab-ap","pass1234" WIFI CONNECTED WIFI GOT IP OK，并据此记录 S9566-4247。
 
-在 串口 AT 模组与 UART 日志排错 任务里，日志样例：AT+CIPSEND=5 OK > hello SEND OK，随后用 D09-new-005/S9566-4247 的记录对照预期。 面向 串口 AT 模组与 UART 日志排错 的交叉验证：定义 prepare/publish/rollback 三个受控工具，与 S9566-4247 对应的日志/抓包时间窗一并归档（D09-new-005）。 对 D09-new-005 的预算口径（S9566-4247）：输入 1486 token、输出 566 token、折算 USD 0.001125；伴随 0x43FE/94 B/-91 dBm/2 s 的复算参数。
+在串口 AT 模组与 UART 日志排错任务里，日志样例：AT+CIPSEND=5 OK > hello SEND OK，随后用 D09-new-005/S9566-4247 的记录对照预期。面向串口 AT 模组与 UART 日志排错的交叉验证：定义 prepare/publish/rollback 三个受控工具，与 S9566-4247 对应的日志/抓包时间窗一并归档（D09-new-005）。对 D09-new-005 的预算口径（S9566-4247）：输入 1486 token、输出 566 token、折算 USD 0.001125；伴随 0x43FE/94 B/-91 dBm/2 s 的复算参数。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「AT/UART项目MCP OTA 发布工具指南」）。（记录 S9566-4247/3） 验收以「缺字段/坏签名被拒绝」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S9566-4247/4）
 
-围绕 D09-new-005，在测试设备组灰度发布并验证回滚；该条对应记录编号 S9566-4247。 面向 串口 AT 模组与 UART 日志排错 的交叉验证：发布前强制校验签名/哈希与分区大小，禁止跳过 TLS 校验或直接把 DEV 镜像推全量。（D09-new-005），与 S9566-4247 对应的日志/抓包时间窗一并归档（D09-new-005）。 对 D09-new-005 而言，工具不得返回签名私钥或完整设备列表敏感字段。（D09-new-005），这是后续判定与回归的依据（S9566-4247）。 编号 S9566-4247（D09-new-005）的算例条件：CRC16=0x43FE，帧长 94 B，信号 -91 dBm，重试退避 2 s，预算 1486+566 token（USD 0.001125）。
+围绕 D09-new-005，在测试设备组灰度发布并验证回滚；该条对应记录编号 S9566-4247。面向串口 AT 模组与 UART 日志排错的交叉验证：发布前强制校验签名/哈希与分区大小，禁止跳过 TLS 校验或直接把 DEV 镜像推全量。（D09-new-005），与 S9566-4247 对应的日志/抓包时间窗一并归档（D09-new-005）。对 D09-new-005 而言，工具不得返回签名私钥或完整设备列表敏感字段。（D09-new-005），这是后续判定与回归的依据（S9566-4247）。编号 S9566-4247（D09-new-005）的算例条件：CRC16=0x43FE，帧长 94 B，信号 -91 dBm，重试退避 2 s，预算 1486+566 token（USD 0.001125）。
 
-本页 D09-new-005 的讨论边界限定在 串口 AT 模组与 UART 日志排错：不做无关 refactor，只围绕 MCP OTA 发布工具 收集可验证证据，种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。（记录 S9566-4247/5） 对 D09-new-005 的预算口径（S9566-4247）：输入 1486 token、输出 566 token、折算 USD 0.001125；伴随 0x43FE/94 B/-91 dBm/2 s 的复算参数。 最终交付包含：证据包、命令记录、种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125） 的预算说明、风险清单与验收签字。（记录 S9566-4247/6）
+本页 D09-new-005 的讨论边界限定在串口 AT 模组与 UART 日志排错：不做无关 refactor，只围绕 MCP OTA 发布工具收集可验证证据，种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。（记录 S9566-4247/5） 对 D09-new-005 的预算口径（S9566-4247）：输入 1486 token、输出 566 token、折算 USD 0.001125；伴随 0x43FE/94 B/-91 dBm/2 s 的复算参数。最终交付包含：证据包、命令记录、种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125） 的预算说明、风险清单与验收签字。（记录 S9566-4247/6）
 
-在 D09-new-005 的核查（编号 S9566-4247）中，ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D09-new-005）。 在 串口 AT 模组与 UART 日志排错 任务里，TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK（补充：见「AT/UART项目MCP OTA 发布工具指南」）。（D09-new-005），随后用 D09-new-005/S9566-4247 的记录对照预期。 在 D09-new-005 的核查（编号 S9566-4247）中，种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）（D09-new-005）。
+在 D09-new-005 的核查（编号 S9566-4247）中，ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D09-new-005）。在串口 AT 模组与 UART 日志排错任务里，TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK（补充：见「AT/UART项目MCP OTA 发布工具指南」）。（D09-new-005），随后用 D09-new-005/S9566-4247 的记录对照预期。在 D09-new-005 的核查（编号 S9566-4247）中，种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）（D09-new-005）。
 
 ## 落地步骤要点（8 条）（D09-new-005）
 
-1. **范围与完成定义。** 「AT/UART项目MCP OTA 发布工具指南」的第一约束是边界：对象 串口 AT 模组与 UART 日志排错，方法 MCP OTA 发布工具，禁止把示例值当实测，任何范围外优化另立任务。 记录 D09-new-005：对象 串口 AT 模组与 UART 日志排错，方法 MCP OTA 发布工具，验收命令 `openssl dgst -sha256 build/app.bin`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-AT 文档，噪声日志先裁剪并保留行号。 本页输入标识 mcp-ota-deploy，来源锚点 ESP-AT 文档，算例/预算 种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。
-3. **事实参数与口径。** 引用官方来源 ESP-AT 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D09-new-005：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D09-new-005：先执行 `openssl dgst -sha256 build/app.bin` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D09-new-005）：缺字段/坏签名被拒绝；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D09-new-005）：未签名镜像发布；次级风险 灰度参数失效全量推送。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D09-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D09-new-005）：下次重跑 `openssl dgst -sha256 build/app.bin`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「AT/UART项目MCP OTA 发布工具指南」的第一约束是边界：对象串口 AT 模组与 UART 日志排错，方法 MCP OTA 发布工具，禁止把示例值当实测，任何范围外优化另立任务。记录 D09-new-005：对象串口 AT 模组与 UART 日志排错，方法 MCP OTA 发布工具，验收命令 `openssl dgst -sha256 build/app.bin`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-AT 文档，噪声日志先裁剪并保留行号。本页输入标识 mcp-ota-deploy，来源锚点 ESP-AT 文档，算例/预算种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125）。
+3. **事实参数与口径。** 引用官方来源 ESP-AT 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D09-new-005：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D09-new-005：先执行 `openssl dgst -sha256 build/app.bin` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D09-new-005）：缺字段/坏签名被拒绝；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D09-new-005）：未签名镜像发布；次级风险灰度参数失效全量推送。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D09-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D09-new-005）：下次重跑 `openssl dgst -sha256 build/app.bin`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D09-new-005）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 MCP OTA 发布工具 的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-005）。
+以下命令按串口 AT 模组与 UART 日志排错与 MCP OTA 发布工具的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-005）。
 
 ```bash
 openssl dgst -sha256 build/app.bin
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D09-new-005）
 
-- **误区 1：** 把「未签名镜像发布」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-005）。 纠正：灰度参数失效全量推送（记录 D09-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D09-new-005）。 纠正：无法回滚到已知好版本（记录 D09-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 灰度参数失效全量推送，必须保留失败输出与 diff（D09-new-005）。 纠正：工具泄露签名密钥/设备清单（记录 D09-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125） 仅作口径说明，上板需仪器与环境记录（D09-new-005）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D09-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-005）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D09-new-005）。
+- **误区 1：** 把「未签名镜像发布」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-005）。纠正：灰度参数失效全量推送（记录 D09-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D09-new-005）。纠正：无法回滚到已知好版本（记录 D09-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖灰度参数失效全量推送，必须保留失败输出与 diff（D09-new-005）。纠正：工具泄露签名密钥/设备清单（记录 D09-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9566 示例：帧长 94 B、CRC16=0x43FE、RSSI -91 dBm、退避 2 s、输入约 1486 token/输出约 566 token（示例单价折算 USD 0.001125） 仅作口径说明，上板需仪器与环境记录（D09-new-005）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D09-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-005）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D09-new-005）。
 
 ## 核对清单（D09-new-005）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 上电 2 s 内 AT 返回 OK（D09-new-005）
 - [ ] AT+GMR 返回版本信息（D09-new-005）
 - [ ] 已保存 `openssl dgst -sha256 build/app.bin` 的原始输出、退出码与版本/日期（2026-12-16）（D09-new-005）
-- [ ] 已核对 ESP-AT 文档 的适用版本/章节并标注来源（D09-new-005）
+- [ ] 已核对 ESP-AT 文档的适用版本/章节并标注来源（D09-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D09-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D09-new-005）
 
 ## 关联页面（D09-new-005）
 
-- R05 配套深化页：[r05-deepen-005-mcp-ota-deploy-capture-perm.md](r05-deepen-005-mcp-ota-deploy-capture-perm.md)
+- 配套深化页：[r05-deepen-005-mcp-ota-deploy-capture-perm.md](r05-deepen-005-mcp-ota-deploy-capture-perm.md)
 - 同模块关联：[r05-006-mcp-log-analyzer.md](r05-006-mcp-log-analyzer.md)
 - 跨模块阅读 D12：[r05-001-token-metering-mqtt.md](../d12-cost-quota/r05-001-token-metering-mqtt.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D09-new-005）
 
-以下来源用于「AT/UART项目MCP OTA 发布工具指南」R05 口径核对（记录 D09-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「AT/UART项目MCP OTA 发布工具指南」 口径核对（记录 D09-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-005）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-005）
 - ESP-IDF GPIO 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-005）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-005）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-005）
+
+---
+
+**上一篇**：[专题：MCP 寄存器映射查询工具（抓包分析）](./r05-004-mcp-register-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP 日志分析工具：Wi-Fi 配网实战](./r05-006-mcp-log-analyzer.md)

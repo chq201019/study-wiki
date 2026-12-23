@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射（ESP32-S3 ↔ STM32F1 · R02-002）"
-description: "ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射；适用 ESP32-S3 ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射（ESP32-S3 ↔ STM32F1）"
+description: "ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射；适用 ESP32-S3 ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-error"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ STM32F1 / ESP32-S3 ↔ STM32F1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台错误码对照｜ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射（ESP32-S3 ↔ STM32F1 · R02-002）
+# 跨平台错误码对照｜ESP32-S3 ↔ STM32F1 引脚映射速查表：中断引脚与边沿触发映射（ESP32-S3 ↔ STM32F1）
 
-> **适用型号/版本**：ESP32-S3 ↔ STM32F1（代表：ESP32-S3 ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32-S3 ↔ STM32F1（代表：ESP32-S3 ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断引脚与边沿触发映射 / 典型模块引脚选择**：超声波 HC-SR04（PB0 TRIG / PB1 ECHO 分压）、WS2812（TIM3 + DMA 或 SPI）、低功耗唤醒按键（EXTI + Stop） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；STM32F1：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束 · 中断引脚与边沿触发映射**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；STM32F1：Sleep / Stop / Standby；Stop 模式主时钟停、1.8 V 域保持，EXTI 唤醒；Standby 最低功耗，退出复位；PWR_CR 的 PDDS/LPDS 控制进入方式，需清 PWR_CSR 标志；低功耗唤醒引脚需来自 PWR_CSR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（中断引脚与边沿触发映射）**：同系列不同封装或板卡（MSP430 mspdebug 错误 ↔ Linux gpiod errno、STM32 HardFault CFSR ↔ ARM Cortex-M 通用故障寄存器）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **中断引脚与边沿触发映射｜迁移与原理图复用查验**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **中断引脚与边沿触发映射｜迁移与原理图复用查验**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **中断引脚与边沿触发映射 / 核验与来源**：核验日期 2026-12-16；基于 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ STM32F1 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ STM32F1 · 
 // 主题: 中断引脚与边沿触发映射 | 焦点: PA13/PA14（SWDIO/SWCLK 调试，默认复用）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -90,7 +88,7 @@ void r02_pwm_init(void) {
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32-S3 ↔ STM32F1 · R02-002
+/* STM32Cube STM32F1 TIM · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32-S3 ↔ STM32F1 · 
  * 主题: 中断引脚与边沿触发映射 | 焦点: PA13/PA14（SWDIO/SWCLK 调试，默认复用） */
 #include "stm32f1xx_hal.h"
 void r02_pwm_init(void) {
@@ -107,7 +105,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ STM32F1 的「中断引脚与边沿触发映射」复核清单排查 PA13/PA14（SWDIO/SWCLK 调试，默认复用） 与 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2），防止把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ STM32F1 的「中断引脚与边沿触发映射」复核清单排查 PA13/PA14（SWDIO/SWCLK 调试，默认复用） 与 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2），防止把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -121,21 +119,21 @@ void r02_pwm_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 STM32F1 两侧；迁移前先查验本篇「中断引脚与边沿触发映射」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ STM32F1）：围绕「中断引脚与边沿触发映射」在 PA13/PA14（SWDIO/SWCLK 调试，默认复用） 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32f1x.cfg` 的输出，并查验 `nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC` 的读回值。
-- 任务 B：以 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `EXTI1` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 PB6/PB7（I2C1 SCL/SDA，TIM4_CH1/CH2） 作交叉查验，对照 `TIMG_RTCCALICFG_REG` 与 `EXTI1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) ledc: ledc_set_duty: channel not configured」边界场景，按本页定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32-S3 ↔ STM32F1 | ESP32-S3 ↔ STM32F1
+#  复核命令单 | ESP32-S3 ↔ STM32F1 | ESP32-S3 ↔ STM32F1
 # 主题: 中断引脚与边沿触发映射 | 焦点: PA13/PA14（SWDIO/SWCLK 调试，默认复用）
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -154,4 +152,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-error-pinout-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-pinout-003.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32-S3 ↔ STM32F4 引脚映射速查表：GPIO 输入输出与上下](./r02-cross-error-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-S3 ↔ STM32G4 引脚映射速查表：定时器通道与 PWM 输](./r02-cross-error-pinout-003.md)

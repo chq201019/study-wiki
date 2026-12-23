@@ -1,9 +1,8 @@
 ---
-title: "R07 团队流程与治理：审查流程与责任"
-description: "审查流程与责任：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07新写", "r07", "gov", "审查流程与责任"]
+title: " 团队流程与治理：审查流程与责任"
+description: "审查流程与责任：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "审查流程与责任"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -14,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 团队流程与治理：审查流程与责任
+# 团队流程与治理：审查流程与责任
 
-配置 qypo13 检查「审查流程与责任」的 事故复盘 时记录：版本 v1.0.0；误差 196 ppm；并依赖 19 个，行号 892 L / 偏移 0x05F3，且校验 0xB337、误报率 8 %；关联命令 pytest -q。 提醒 qypo13：本页「审查流程与责任」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N002 记录不符，以官方最新页面为准并登记差异。 围绕「审查流程与责任」的 资源释放路径 与 性能基线，标注 qypo13 记录 轮次 4 轮 / 总线 SPI，掩码 0x36EF；并并发 5 任务 / 功率 396 mW；超时 259 ms | 占比 63 %。
+配置 qypo13 检查「审查流程与责任」的事故复盘时记录：版本 v1.0.0；误差 196 ppm；并依赖 19 个，行号 892 L / 偏移 0x05F3，且校验 0xB337、误报率 8 %；关联命令 pytest -q。提醒 qypo13：本页「审查流程与责任」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N002 记录不符，以官方最新页面为准并登记差异。围绕「审查流程与责任」的资源释放路径与性能基线，标注 qypo13 记录总线 SPI，掩码 0x36EF；并并发 5 任务 / 功率 396 mW；超时 259 ms | 占比 63 %。
 
 ## 适用范围与核验口径（qypo13）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qypo13（D16-N002）在「审查流程与责任」主题下复核：耗时 98 ms / 超时 152 ms，且误差 68 %、频率 103 kHz，且种子 93651 / 长度 2144 byte。 样例 qypo13 检查「审查流程与责任」的 输出格式 时记录：覆盖率 98 %、误报率 7 %，轮次 1 轮；电流 244 mA，占比 27 %，且总线 GPIO，用例 24 条；接口 UART；关联命令 pytest -q。 审查 qypo13 在「审查流程与责任」主题下复核 输入边界：频率 32 MHz，占比 81 % / 校验 0xB1AD，且样本 90 份 | 地址 0x40088C7D；队列 55 项、超时 165 ms、耗时 376 ms。
+口径 qypo13（D16-N002）在「审查流程与责任」主题下复核：耗时 98 ms / 超时 152 ms，且误差 68 %、频率 103 kHz，且种子 93651 / 长度 2144 byte。样例 qypo13 检查「审查流程与责任」的输出格式时记录：覆盖率 98 %、误报率 7 %，；电流 244 mA，占比 27 %，且总线 GPIO，用例 24 条；接口 UART；关联命令 pytest -q。审查 qypo13 在「审查流程与责任」主题下复核输入边界：频率 32 MHz，占比 81 % / 校验 0xB1AD，且样本 90 份 | 地址 0x40088C7D；队列 55 项、超时 165 ms、耗时 376 ms。
 
 ## 核心要点（8 条）（qypo13）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N002） |
 | `python3 scripts/check_governance.py --module gov-review-workflow` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N002） |
 
-抽查 qypo13 检查「审查流程与责任」的 失败注入 时记录：长度 3437 KB，且步长 39 B，校验 0x60F0 | 占比 9 %、超时 766 ms / 端口 :3000 | 总线 GPIO；并覆盖率 88 %；关联命令 pytest -q。 采样 qypo13（D16-N002）在「审查流程与责任」主题下复核：依赖 9 个；并误差 31 %；并阈值 67 % | 温度 72 °C；长度 1685 byte | 端口 :8080，且校验 0x1230。 按 D16-N002 口径，抽查 qypo13 对「审查流程与责任」给出 用例 15 个、阈值 55 %，且端口 /dev/ttyACM0 / 覆盖率 61 %，占比 21 %；电流 516 mA，总线 PWM；补充项 兼容接口。
+抽查 qypo13 检查「审查流程与责任」的失败注入时记录：长度 3437 KB，且步长 39 B，校验 0x60F0 | 占比 9 %、超时 766 ms / 端口 :3000 | 总线 GPIO；并覆盖率 88 %；关联命令 pytest -q。采样 qypo13（D16-N002）在「审查流程与责任」主题下复核：依赖 9 个；并误差 31 %；并阈值 67 % | 温度 72 °C；长度 1685 byte | 端口 :8080，且校验 0x1230。按 D16-N002 口径，抽查 qypo13 对「审查流程与责任」给出用例 15 个、阈值 55 %，且端口 /dev/ttyACM0 / 覆盖率 61 %，占比 21 %；电流 516 mA，总线 PWM；补充项兼容接口。
 
 ```markdown
 # AGENTS.md（D16-N002）
@@ -144,31 +143,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090C4 / 88 MHz / 206 ms / 3.2 V / 79% / 260 KB / R07-D16 / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090C4 / 88 MHz / 206 ms / 3.2 V / 79% / 260 KB / E0854 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qypo13）
 
-按 D16-N002 口径，口径 qypo13 对「审查流程与责任」给出 耗时 149 ms，频率 72 kHz；并校验 0xA944，深度 8 级；依赖 2 项；补充项 性能基线。 针对「审查流程与责任」的兼容接口，审查 qypo13 给出字段 误报率 13 %、漏报率 5 %、步长 15 B | 误差 159 ppm；并缓冲 78 KB，校验 0xB60E；依赖 37 项、端口 /dev/ttyUSB0。 拆解 qypo13 检查「审查流程与责任」的 人工裁决 时记录：样本 158 条，电流 136 mA；并误报率 9 %，行号 369 L；重试 6 次；并保护率 87 %；关联命令 pytest -q。
+按 D16-N002 口径，口径 qypo13 对「审查流程与责任」给出耗时 149 ms，频率 72 kHz；并校验 0xA944，深度 8 级；依赖 2 项；补充项性能基线。针对「审查流程与责任」的兼容接口，审查 qypo13 给出字段误报率 13 %、漏报率 5 %、步长 15 B | 误差 159 ppm；并缓冲 78 KB，校验 0xB60E；依赖 37 项、端口 /dev/ttyUSB0。拆解 qypo13 检查「审查流程与责任」的人工裁决时记录：样本 158 条，电流 136 mA；并误报率 9 %，行号 369 L；重试 6 次；并保护率 87 %；关联命令 pytest -q。
 
-围绕「审查流程与责任」的 配置差异 与 配置默认值，样例 qypo13 记录 阈值 94 % | 温度 25 °C，偏移 0x0E43；种子 95799 / 用例 10 个；功率 384 mW；并深度 11 层，频率 86 kHz。 围绕「审查流程与责任」的 基线对比 与 配置默认值，落地 qypo13 记录 地址 0x40059B1A，覆盖率 92 %，频率 213 MHz；超时 824 ms / 轮次 9 轮，样本 13 份；队列 21 条 | 用例 36 条。 围绕「审查流程与责任」的 交接单 与 回滚步骤，示例 qypo13 记录 漏报率 9 %；掩码 0x2173，且端口 /dev/ttyUSB1、行号 713 L；频率 33 kHz，且占比 78 %。
+围绕「审查流程与责任」的配置差异与配置默认值，样例 qypo13 记录阈值 94 % | 温度 25 °C，偏移 0x0E43；种子 95799 / 用例 10 个；功率 384 mW；并深度 11 层，频率 86 kHz。围绕「审查流程与责任」的基线对比与配置默认值，落地 qypo13 记录地址 0x40059B1A，覆盖率 92 %，频率 213 MHz；超时 824 ms / 样本 13 份；队列 21 条 | 用例 36 条。围绕「审查流程与责任」的交接单与回滚步骤，示例 qypo13 记录漏报率 9 %；掩码 0x2173，且端口 /dev/ttyUSB1、行号 713 L；频率 33 kHz，且占比 78 %。
 
-核对 qypo13 检查「审查流程与责任」的 基线对比 时记录：耗时 432 ms，且校验 0x68B6 | 电压 3.2 V / 用例 45 条 | 阈值 76 % | 依赖 3 项、覆盖率 80 %；电流 503 mA；关联命令 pytest -q。 围绕「审查流程与责任」的 权限分级 与 性能基线，标注 qypo13 记录 超时 518 ms | 电流 279 mA；耗时 354 ms / 长度 1480 byte；并行号 547 L | 总线 ADC；并占比 73 %、缓冲 102 byte。 按 D16-N002 口径，对照 qypo13 对「审查流程与责任」给出 耗时 343 ms | 队列 47 条，误差 153 ppm、并发 27 线程 | 温度 17 °C；用例 10 条、校验 0x5FD2；长度 971 byte；补充项 回滚步骤。 跟踪 qypo13（D16-N002）在「审查流程与责任」主题下复核：覆盖率 63 %；样本 206 组、校验 0x703C / 端口 :8080 / 用例 30 条 / 电流 380 mA，且耗时 434 ms，掩码 0x67CB。
+核对 qypo13 检查「审查流程与责任」的基线对比时记录：耗时 432 ms，且校验 0x68B6 | 电压 3.2 V / 用例 45 条 | 阈值 76 % | 依赖 3 项、覆盖率 80 %；电流 503 mA；关联命令 pytest -q。围绕「审查流程与责任」的权限分级与性能基线，标注 qypo13 记录超时 518 ms | 电流 279 mA；耗时 354 ms / 长度 1480 byte；并行号 547 L | 总线 ADC；并占比 73 %、缓冲 102 byte。按 D16-N002 口径，对照 qypo13 对「审查流程与责任」给出耗时 343 ms | 队列 47 条，误差 153 ppm、并发 27 线程 | 温度 17 °C；用例 10 条、校验 0x5FD2；长度 971 byte；补充项回滚步骤。跟踪 qypo13（D16-N002）在「审查流程与责任」主题下复核：覆盖率 63 %；样本 206 组、校验 0x703C / 端口 :8080 / 用例 30 条 / 电流 380 mA，且耗时 434 ms，掩码 0x67CB。
 
 ## 关联阅读（qypo13）
 
-- R07 配套深化页：[r07-deepen-002-gov-review-workflow.md](r07-deepen-002-gov-review-workflow.md)
-- 同模块 R07 关联页（D16-N003）：[r07-003-gov-ci-gates.md](r07-003-gov-ci-gates.md)
+- 配套深化页：[r07-deepen-002-gov-review-workflow.md](r07-deepen-002-gov-review-workflow.md)
+- 同模块关联页（D16-N003）：[r07-003-gov-ci-gates.md](r07-003-gov-ci-gates.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qypo13）
 
-跟踪 qypo13（D16-N002）在「审查流程与责任」主题下复核：偏移 0x0B71 | 电压 18.9 V / 深度 5 层、覆盖率 92 %，依赖 2 个，且电流 762 mA，且样本 142 批、超时 597 ms。 验收 qypo13 检查「审查流程与责任」的 版本核验 时记录：电压 19.0 V，且并发 13 任务，且重试 3 次，缓冲 75 byte；频率 60 kHz；并漏报率 1 %；关联命令 pytest -q。 归档 qypo13（D16-N002）在「审查流程与责任」主题下复核：样本 82 条，掩码 0x115E，种子 77126 / 接口 GPIO，且深度 3 级、并发 11 线程。 对照 qypo13（D16-N002）在「审查流程与责任」主题下复核：端口 :3000、电压 6.7 V；频率 46 MHz / 地址 0x40005A48 | 轮次 4 次。
+跟踪 qypo13（D16-N002）在「审查流程与责任」主题下复核：偏移 0x0B71 | 电压 18.9 V / 深度 5 层、覆盖率 92 %，依赖 2 个，且电流 762 mA，且样本 142 批、超时 597 ms。验收 qypo13 检查「审查流程与责任」的版本核验时记录：电压 19.0 V，且并发 13 任务，且重试 3 次，缓冲 75 byte；频率 60 kHz；并漏报率 1 %；关联命令 pytest -q。归档 qypo13（D16-N002）在「审查流程与责任」主题下复核：样本 82 条，掩码 0x115E，种子 77126 / 接口 GPIO，且深度 3 级、并发 11 线程。对照 qypo13（D16-N002）在「审查流程与责任」主题下复核：端口 :3000、电压 6.7 V；频率 46 MHz / 地址 0x40005A48 |。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：AGENTS.md 规范](./r07-001-gov-agents-md-rules.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：CI 门禁](./r07-003-gov-ci-gates.md)

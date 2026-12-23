@@ -1,12 +1,10 @@
 ---
-title: "深化：Flaky 测试治理·else 分支 的 AI 生成测试审查与失败修复——重试掩盖"
-description: "Flaky 测试治理·else 分支 的测试审查与失败修复（重试掩盖）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+title: "深化：Flaky 测试治理·else 分支的 AI 生成测试审查与失败修复——重试掩盖"
+description: "Flaky 测试治理·else 分支的测试审查与失败修复（重试掩盖）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-071-d06-coverage-branch-else.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest -q --lf"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·else 分支 的 AI 生成测试审查与失败修复——重试掩盖
+# Flaky 测试治理·else 分支的 AI 生成测试审查与失败修复——重试掩盖
 
-示例 nsqo54：偏移 0xAD9A、总线 CAN、温度 95 °C、阈值 81 %、步长 51 KB。 样例 nsqo54：偏移 0xAD9A、掩码 0x7D4A、总线 ADC、步长 39 B、接口 GPIO；主题 Flaky 测试治理·else 分支 的测试审查与失败修复重试掩盖。 跟踪 nsqo54：校验 0xF1B9、超时 497 ms、功率 738 mW、阈值 58 %。
+示例 nsqo54：偏移 0xAD9A、总线 CAN、温度 95 °C、阈值 81 %、步长 51 KB。样例 nsqo54：偏移 0xAD9A、掩码 0x7D4A、总线 ADC、步长 39 B、接口 GPIO；主题 Flaky 测试治理·else 分支的测试审查与失败修复重试掩盖。跟踪 nsqo54：校验 0xF1B9、超时 497 ms、功率 738 mW、阈值 58 %。
 
 ## 适用范围与核验口径（qyrcrk）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 nsqo54：步长 21 KB，频率 700 kHz，阈值 79 %，功率 544 mW，总线 PWM，掩码 0x234A。 跟踪 nsqo54：时钟 92 MHz；重试 7 轮；接口 GPIO；校验 0x6346。 跟踪 nsqo54：频率 698 kHz、阈值 76 %、偏移 0x15A0、电压 3.0 V。
+核对 nsqo54：步长 21 KB，频率 700 kHz，阈值 79 %，功率 544 mW，总线 PWM，掩码 0x234A。跟踪 nsqo54：时钟 92 MHz；重试 7 轮；接口 GPIO；校验 0x6346。跟踪 nsqo54：频率 698 kHz、阈值 76 %、偏移 0x15A0、电压 3.0 V。
 
 ## 核心要点（8 条）（qyrcrk）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-071） |
 | `pytest -q -k branch_else --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-071） |
 
-归档 nsqo54：功率 787 mW；校验 0x6347；接口 DMA；步长 44 KB；电压 3.2 V。 样例 nsqo54：重试 5 轮，时钟 16 MHz，偏移 0x15A0，功率 103 mW，总线 DMA，校验 0x91DA。 配置 nsqo54：时钟 8 MHz；电压 2.5 V；温度 69 °C；步长 37 B；频率 478 kHz；接口 UART。
+归档 nsqo54：功率 787 mW；校验 0x6347；接口 DMA；步长 44 KB；电压 3.2 V。样例 nsqo54：重试 5 轮，时钟 16 MHz，偏移 0x15A0，功率 103 mW，总线 DMA，校验 0x91DA。配置 nsqo54：时钟 8 MHz；电压 2.5 V；温度 69 °C；步长 37 B；频率 478 kHz；接口 UART。
 
 ```python
 # AI 生成测试审查与修复（else 分支，问题：重试掩盖）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-071"
 
 ## 可核验事实清单（10 条）（qyrcrk）
 
-- **事实 1：** 记录 D06-deepen-071：else 分支 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --lf`（0x07F6 / 121 ms / 3.3 V / ADC / E0169 / 核验日期：2026-12-17）（D06-deepen-071）
+- **事实 1：** 记录 D06-deepen-071：else 分支使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --lf`（0x07F6 / 121 ms / 3.3 V / ADC / E0169 / 核验日期：2026-12-17）（D06-deepen-071）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「else 分支」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0CBB / 134 ms / 3.4 V / GPIO / E0172 / 核验日期：2026-12-17）（D06-deepen-071）
 - **事实 3：** 失败模式：AI 生成测试出现「重试掩盖」：重试后偶尔通过就算修复，没有定位根因（0x05C2 / 147 ms / 3.5 V / UART / E0175 / 核验日期：2026-12-17）（D06-deepen-071）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x00CC / 160 ms / 1.8 V / DMA / E0178 / 核验日期：2026-12-17）（D06-deepen-071）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-071"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007067 / 72 MHz / 113 ms / 3.4 V / 91% / 167 KB / R06-D06 / E0411 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007067 / 72 MHz / 113 ms / 3.4 V / 91% / 167 KB / E0411 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qyrcrk）
 
-归档 nsqo54：时钟 102 MHz，电流 351 mA，温度 36 °C，重试 6 轮，频率 321 kHz，步长 46 KB。 归档 nsqo54：掩码 0x92C3；频率 425 kHz；功率 120 mW；重试 4 次；样本 98 条；步长 60 B。 核对 nsqo54：频率 667 kHz、阈值 90 %、样本 101 份、重试 2 次、总线 ADC、温度 47 °C；命令 pytest -q --lf。
+归档 nsqo54：时钟 102 MHz，电流 351 mA，温度 36 °C，重试 6 轮，频率 321 kHz，步长 46 KB。归档 nsqo54：掩码 0x92C3；频率 425 kHz；功率 120 mW；重试 4 次；样本 98 条；步长 60 B。核对 nsqo54：频率 667 kHz、阈值 90 %、样本 101 份、重试 2 次、总线 ADC、温度 47 °C；命令 pytest -q --lf。
 
-口径 nsqo54：阈值 72 %；偏移 0x7672；掩码 0x3BED；温度 60 °C；重试 1 轮。 示例 nsqo54：温度 92 °C；超时 86 ms；校验 0x8DAA；步长 49 KB。 核对 nsqo54：校验 0xF1B9，重试 5 次，样本 60 份，步长 57 B。
+口径 nsqo54：阈值 72 %；偏移 0x7672；掩码 0x3BED；温度 60 °C；重试 1 轮。示例 nsqo54：温度 92 °C；超时 86 ms；校验 0x8DAA；步长 49 KB。核对 nsqo54：校验 0xF1B9，重试 5 次，样本 60 份，步长 57 B。
 
-基线 nsqo54：掩码 0x92C3，功率 741 mW，步长 15 B，重试 4 次。 口径 nsqo54：掩码 0x92C3；样本 78 份；电压 2.7 V；温度 84 °C。 示例 nsqo54：时钟 110 MHz；电流 894 mA；样本 68 组；总线 CAN。 跟踪 nsqo54：总线 CAN，超时 579 ms，功率 148 mW，接口 I2C。 示例 nsqo54：频率 295 kHz；温度 36 °C；掩码 0x3BED；偏移 0x904F；功率 166 mW；总线 CAN。
+基线 nsqo54：掩码 0x92C3，功率 741 mW，步长 15 B，重试 4 次。口径 nsqo54：掩码 0x92C3；样本 78 份；电压 2.7 V；温度 84 °C。示例 nsqo54：时钟 110 MHz；电流 894 mA；样本 68 组；总线 CAN。跟踪 nsqo54：总线 CAN，超时 579 ms，功率 148 mW，接口 I2C。示例 nsqo54：频率 295 kHz；温度 36 °C；掩码 0x3BED；偏移 0x904F；功率 166 mW；总线 CAN。
 
 ## 关联阅读（qyrcrk）
 
-- R06 基础页：[r06-071-d06-coverage-branch-else.md](r06-071-d06-coverage-branch-else.md)
-- 同模块 R06 关联页（D06-new-053）：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
+- 基础页：[r06-071-d06-coverage-branch-else.md](r06-071-d06-coverage-branch-else.md)
+- 同模块关联页（D06-new-053）：[r06-053-d06-property-sort-stable.md](r06-053-d06-property-sort-stable.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qyrcrk）
 
-口径 nsqo54：重试 7 轮，功率 553 mW，校验 0x8DAA，时钟 91 MHz，阈值 74 %。 归档 nsqo54：校验 0xF1B9；偏移 0x7672；总线 DMA；电压 2.3 V；时钟 174 MHz；阈值 62 %。 跟踪 nsqo54：总线 GPIO、重试 6 次、偏移 0x15A0、样本 109 组、功率 890 mW。 核对 nsqo54：阈值 71 %；接口 PWM；温度 95 °C；电压 1.8 V；频率 44 kHz。 提醒 nsqo54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·else 分支 的测试审查与失败修复重试掩盖」记录不符以官方最新页面为准。 核对 nsqo54：记录 D06-deepen-071 的主题为「Flaky 测试治理·else 分支 的测试审查与失败修复重试掩盖」，命令 pytest -q --lf 的退出码与原始输出需一并归档。
+口径 nsqo54：重试 7 轮，功率 553 mW，校验 0x8DAA，时钟 91 MHz，阈值 74 %。归档 nsqo54：校验 0xF1B9；偏移 0x7672；总线 DMA；电压 2.3 V；时钟 174 MHz；阈值 62 %。跟踪 nsqo54：总线 GPIO、重试 6 次、偏移 0x15A0、样本 109 组、功率 890 mW。核对 nsqo54：阈值 71 %；接口 PWM；温度 95 °C；电压 1.8 V；频率 44 kHz。提醒 nsqo54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·else 分支的测试审查与失败修复重试掩盖」记录不符以官方最新页面为准。核对 nsqo54：记录 D06-deepen-071 的主题为「Flaky 测试治理·else 分支的测试审查与失败修复重试掩盖」，命令 pytest -q --lf 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·超时单位变异的 AI 生成测试审查与失败修复——盲区无清单](./r06-deepen-070-d06-mutation-timeout-unit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·组合条件的 AI 生成测试审查与失败修复——时间依赖](./r06-deepen-072-d06-coverage-mcdc-condition.md)

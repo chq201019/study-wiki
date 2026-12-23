@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：内存与未定义行为 的最小复现"
-description: "内存与未定义行为 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "memory-ub", "min-repro"]
+title: " 调试：内存与未定义行为的最小复现"
+description: "内存与未定义行为 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "memory-ub", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：内存与未定义行为 的最小复现
+# 调试：内存与未定义行为的最小复现
 
-围绕「内存与未定义行为 · 最小复现」的 证据归档 与 输出格式，抽查 ajdm70 记录 步长 49 B，保护率 94 %，且重试 1 次；用例 8 个 / 缓冲 193 KB；并误报率 13 %。 口径 ajdm70（D05-N011）在「内存与未定义行为 · 最小复现」主题下复核：接口 CAN / 轮次 5 轮，依赖 23 个；队列 12 项，且覆盖率 91 % / 种子 36044，阈值 72 %，校验 0xA44B。 围绕「内存与未定义行为 · 最小复现」的 只读模式 与 日志字段，拆解 ajdm70 记录 校验 0x34DD，超时 869 ms / 深度 12 级；耗时 475 ms，且样本 120 批、并发 2 任务，温度 42 °C；缓冲 96 KB。
+围绕「内存与未定义行为 · 最小复现」的证据归档与输出格式，抽查 ajdm70 记录步长 49 B，保护率 94 %，且重试 1 次；用例 8 个 / 缓冲 193 KB；并误报率 13 %。口径 ajdm70（D05-N011）在「内存与未定义行为 · 最小复现」主题下复核：接口 CAN / 依赖 23 个；队列 12 项，且覆盖率 91 % / 种子 36044，阈值 72 %，校验 0xA44B。围绕「内存与未定义行为 · 最小复现」的只读模式与日志字段，拆解 ajdm70 记录校验 0x34DD，超时 869 ms / 深度 12 级；耗时 475 ms，且样本 120 批、并发 2 任务，温度 42 °C；缓冲 96 KB。
 
 ## 适用范围与核验口径（ajdm70）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「内存与未定义行为 · 最小复现」的依赖版本，记录 ajdm70 给出字段 端口 :3000；深度 6 层；地址 0x400CE0CB / 校验 0xAFE2；功率 484 mW；并漏报率 2 % | 占比 65 % | 总线 CAN。 提醒 ajdm70：本页「内存与未定义行为 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N011 记录不符，以官方最新页面为准并登记差异。 配置 ajdm70 检查「内存与未定义行为 · 最小复现」的 权限审计 时记录：漏报率 4 %，端口 /dev/ttyUSB0，并发 6 任务，误报率 3 %；电流 848 mA、深度 11 级，种子 54592；关联命令 pytest -q -x --tb=short。
+针对「内存与未定义行为 · 最小复现」的依赖版本，记录 ajdm70 给出字段端口 :3000；深度 6 层；地址 0x400CE0CB / 校验 0xAFE2；功率 484 mW；并漏报率 2 % | 占比 65 % | 总线 CAN。提醒 ajdm70：本页「内存与未定义行为 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N011 记录不符，以官方最新页面为准并登记差异。配置 ajdm70 检查「内存与未定义行为 · 最小复现」的权限审计时记录：漏报率 4 %，端口 /dev/ttyUSB0，并发 6 任务，误报率 3 %；电流 848 mA、深度 11 级，种子 54592；关联命令 pytest -q -x --tb=short。
 
 ## 核心要点（8 条）（ajdm70）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N011） |
 | `pytest -q -k memory_ub_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N011） |
 
-样例 ajdm70 检查「内存与未定义行为 · 最小复现」的 依赖版本 时记录：功率 282 mW，且漏报率 9 %；并用例 49 条；并耗时 216 ms、深度 8 级；关联命令 pytest -q -x --tb=short。 按 D05-N011 口径，落地 ajdm70 对「内存与未定义行为 · 最小复现」给出 误差 19 ppm；误报率 6 % | 队列 41 项；接口 PWM | 缓冲 133 byte，校验 0x59E0，且长度 501 byte；补充项 输入边界。 按 D05-N011 口径，配置 ajdm70 对「内存与未定义行为 · 最小复现」给出 超时 667 ms | 版本 v2.1.9；总线 I2C；行号 348 L；依赖 5 项；误差 89 ppm；补充项 版本核验。
+样例 ajdm70 检查「内存与未定义行为 · 最小复现」的依赖版本时记录：功率 282 mW，且漏报率 9 %；并用例 49 条；并耗时 216 ms、深度 8 级；关联命令 pytest -q -x --tb=short。按 D05-N011 口径，落地 ajdm70 对「内存与未定义行为 · 最小复现」给出误差 19 ppm；误报率 6 % | 队列 41 项；接口 PWM | 缓冲 133 byte，校验 0x59E0，且长度 501 byte；补充项输入边界。按 D05-N011 口径，配置 ajdm70 对「内存与未定义行为 · 最小复现」给出超时 667 ms | 版本 v2.1.9；总线 I2C；行号 348 L；依赖 5 项；误差 89 ppm；补充项版本核验。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E04C / 128 MHz / 86 ms / 3.3 V / 72% / 140 KB / R07-D05 / E0567 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E04C / 128 MHz / 86 ms / 3.3 V / 72% / 140 KB / E0567 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ajdm70）
 
-口径 ajdm70 检查「内存与未定义行为 · 最小复现」的 性能基线 时记录：校验 0xFB0E；并发 27 线程，占比 37 %，样本 211 条 | 深度 2 级；并温度 36 °C；关联命令 pytest -q -x --tb=short。 按 D05-N011 口径，样例 ajdm70 对「内存与未定义行为 · 最小复现」给出 功率 688 mW，且耗时 78 ms | 重试 5 次，误差 76 ppm / 用例 20 个，接口 SPI；并发 30 线程；补充项 权限范围。 配置 ajdm70（D05-N011）在「内存与未定义行为 · 最小复现」主题下复核：漏报率 1 %；并长度 815 byte；温度 90 °C | 总线 SPI / 轮次 6 次。
+口径 ajdm70 检查「内存与未定义行为 · 最小复现」的性能基线时记录：校验 0xFB0E；并发 27 线程，占比 37 %，样本 211 条 | 深度 2 级；并温度 36 °C；关联命令 pytest -q -x --tb=short。按 D05-N011 口径，样例 ajdm70 对「内存与未定义行为 · 最小复现」给出功率 688 mW，且耗时 78 ms | 重试 5 次，误差 76 ppm / 用例 20 个，接口 SPI；并发 30 线程；补充项权限范围。配置 ajdm70（D05-N011）在「内存与未定义行为 · 最小复现」主题下复核：漏报率 1 %；并长度 815 byte；温度 90 °C | 总线 SPI /。
 
-按 D05-N011 口径，复算 ajdm70 对「内存与未定义行为 · 最小复现」给出 长度 1935 byte；端口 /dev/ttyUSB1 / 深度 6 级、电流 485 mA；电压 11.5 V；补充项 权限审计。 抽查 ajdm70 在「内存与未定义行为 · 最小复现」主题下复核 证据归档：端口 /dev/ttyUSB0；缓冲 9 byte，轮次 2 轮，且队列 16 项、超时 657 ms。 围绕「内存与未定义行为 · 最小复现」的 依赖版本 与 证据归档，复算 ajdm70 记录 样本 152 份；地址 0x400A0D1D、轮次 1 次，耗时 28 ms，温度 94 °C；深度 8 层，电压 10.7 V。
+按 D05-N011 口径，复算 ajdm70 对「内存与未定义行为 · 最小复现」给出长度 1935 byte；端口 /dev/ttyUSB1 / 深度 6 级、电流 485 mA；电压 11.5 V；补充项权限审计。抽查 ajdm70 在「内存与未定义行为 · 最小复现」主题下复核证据归档：端口 /dev/ttyUSB0；缓冲 9 byte，且队列 16 项、超时 657 ms。围绕「内存与未定义行为 · 最小复现」的依赖版本与证据归档，复算 ajdm70 记录样本 152 份；地址 0x400A0D1D、耗时 28 ms，温度 94 °C；深度 8 层，电压 10.7 V。
 
-抽查 ajdm70 检查「内存与未定义行为 · 最小复现」的 配置差异 时记录：长度 3127 KB，超时 571 ms、轮次 2 次；总线 GPIO；耗时 90 ms；关联命令 pytest -q -x --tb=short。 口径 ajdm70 检查「内存与未定义行为 · 最小复现」的 输入边界 时记录：行号 64 L / 轮次 1 次，误差 192 %、电压 17.9 V、漏报率 6 %；频率 233 kHz、队列 60 项；关联命令 pytest -q -x --tb=short。 采样 ajdm70 检查「内存与未定义行为 · 最小复现」的 配置默认值 时记录：阈值 66 %；并校验 0x0C0D，误报率 14 %；并版本 v5.8.3、队列 33 条；关联命令 pytest -q -x --tb=short。 针对「内存与未定义行为 · 最小复现」的回滚步骤，示例 ajdm70 给出字段 并发 26 任务；端口 /dev/ttyACM0；并版本 v5.9.1 | 阈值 58 %；并温度 60 °C、轮次 4 次，样本 103 组、依赖 1 项。
+抽查 ajdm70 检查「内存与未定义行为 · 最小复现」的配置差异时记录：长度 3127 KB，超时 571 ms；总线 GPIO；耗时 90 ms；关联命令 pytest -q -x --tb=short。口径 ajdm70 检查「内存与未定义行为 · 最小复现」的输入边界时记录：行号 64 L / 误差 192 %、电压 17.9 V、漏报率 6 %；频率 233 kHz、队列 60 项；关联命令 pytest -q -x --tb=short。采样 ajdm70 检查「内存与未定义行为 · 最小复现」的配置默认值时记录：阈值 66 %；并校验 0x0C0D，误报率 14 %；并版本 v5.8.3、队列 33 条；关联命令 pytest -q -x --tb=short。针对「内存与未定义行为 · 最小复现」的回滚步骤，示例 ajdm70 给出字段并发 26 任务；端口 /dev/ttyACM0；并版本 v5.9.1 | 阈值 58 %；并温度 60 °C、样本 103 组、依赖 1 项。
 
 ## 关联阅读（ajdm70）
 
-- R07 配套深化页：[r07-deepen-011-memory-ub-min-repro.md](r07-deepen-011-memory-ub-min-repro.md)
-- 同模块 R07 关联页（D05-N013）：[r07-013-memory-ub-hypothesis-bisect.md](r07-013-memory-ub-hypothesis-bisect.md)
+- 配套深化页：[r07-deepen-011-memory-ub-min-repro.md](r07-deepen-011-memory-ub-min-repro.md)
+- 同模块关联页（D05-N013）：[r07-013-memory-ub-hypothesis-bisect.md](r07-013-memory-ub-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ajdm70）
 
-落地 ajdm70 检查「内存与未定义行为 · 最小复现」的 回归基线 时记录：占比 31 %，且保护率 93 %，且依赖 6 项、偏移 0x0688，误报率 16 %；缓冲 219 KB；深度 10 级，且样本 69 条；关联命令 pytest -q -x --tb=short。 针对「内存与未定义行为 · 最小复现」的并发共享状态，拆解 ajdm70 给出字段 阈值 63 % / 电压 20.3 V，温度 78 °C；并误差 70 % | 掩码 0x37EB，依赖 30 个。 复算 ajdm70（D05-N011）在「内存与未定义行为 · 最小复现」主题下复核：队列 13 条；行号 502 L、耗时 88 ms，轮次 7 轮；超时 81 ms。 拆解 ajdm70 检查「内存与未定义行为 · 最小复现」的 回归基线 时记录：偏移 0x06C8；样本 200 组 | 占比 54 %；端口 /dev/ttyACM0，且依赖 36 项；行号 380 L，电压 26.9 V；关联命令 pytest -q -x --tb=short。
+落地 ajdm70 检查「内存与未定义行为 · 最小复现」的回归基线时记录：占比 31 %，且保护率 93 %，且依赖 6 项、偏移 0x0688，误报率 16 %；缓冲 219 KB；深度 10 级，且样本 69 条；关联命令 pytest -q -x --tb=short。针对「内存与未定义行为 · 最小复现」的并发共享状态，拆解 ajdm70 给出字段阈值 63 % / 电压 20.3 V，温度 78 °C；并误差 70 % | 掩码 0x37EB，依赖 30 个。复算 ajdm70（D05-N011）在「内存与未定义行为 · 最小复现」主题下复核：队列 13 条；行号 502 L、耗时 88 ms，；超时 81 ms。拆解 ajdm70 检查「内存与未定义行为 · 最小复现」的回归基线时记录：偏移 0x06C8；样本 200 组 | 占比 54 %；端口 /dev/ttyACM0，且依赖 36 项；行号 380 L，电压 26.9 V；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：契约与集成失败的修复与回归验证](./r07-010-contract-fail-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：内存与未定义行为的日志切片](./r07-012-memory-ub-log-slice.md)

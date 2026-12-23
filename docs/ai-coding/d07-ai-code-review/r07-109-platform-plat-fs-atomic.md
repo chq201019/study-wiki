@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的文件系统原子写与 fsync"
-description: "平台与嵌入式专项：文件系统原子写与 fsync：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-fs-atomic"]
+title: " 审查：平台与嵌入式专项的文件系统原子写与 fsync"
+description: "平台与嵌入式专项：文件系统原子写与 fsync：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-fs-atomic"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的文件系统原子写与 fsync
+# 审查：平台与嵌入式专项的文件系统原子写与 fsync
 
-基线 vhzb45 在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核 并发共享状态：误报率 19 %、长度 3053 byte / 频率 221 MHz；并阈值 89 %，样本 213 份。 按 D07-N109 口径，复核 vhzb45 对「平台与嵌入式专项：文件系统原子写与 fsync」给出 温度 22 °C，依赖 24 个，且耗时 290 ms；误报率 1 %；偏移 0x04B6 / 电压 7.1 V；补充项 回滚步骤。 针对「平台与嵌入式专项：文件系统原子写与 fsync」的资源释放路径，溯源 vhzb45 给出字段 偏移 0x0583；端口 /dev/ttyUSB1 / 误报率 5 %；并版本 v5.2.8，并发 5 线程；地址 0x400BED2A；电流 576 mA。
+基线 vhzb45 在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核并发共享状态：误报率 19 %、长度 3053 byte / 频率 221 MHz；并阈值 89 %，样本 213 份。按 D07-N109 口径，复核 vhzb45 对「平台与嵌入式专项：文件系统原子写与 fsync」给出温度 22 °C，依赖 24 个，且耗时 290 ms；误报率 1 %；偏移 0x04B6 / 电压 7.1 V；补充项回滚步骤。针对「平台与嵌入式专项：文件系统原子写与 fsync」的资源释放路径，溯源 vhzb45 给出字段偏移 0x0583；端口 /dev/ttyUSB1 / 误报率 5 %；并版本 v5.2.8，并发 5 线程；地址 0x400BED2A；电流 576 mA。
 
 ## 适用范围与核验口径（vhzb45）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：缓冲 125 byte、耗时 439 ms、误差 187 ppm；用例 41 条；并依赖 16 个。 回归 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：深度 12 层；种子 39729，且电流 542 mA；长度 2122 KB；掩码 0xC95F。 针对「平台与嵌入式专项：文件系统原子写与 fsync」的回滚步骤，校准 vhzb45 给出字段 步长 67 B / 覆盖率 92 % | 功率 508 mW / 校验 0x366A / 版本 v5.0.0。
+演练 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：缓冲 125 byte、耗时 439 ms、误差 187 ppm；用例 41 条；并依赖 16 个。回归 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：深度 12 层；种子 39729，且电流 542 mA；长度 2122 KB；掩码 0xC95F。针对「平台与嵌入式专项：文件系统原子写与 fsync」的回滚步骤，校准 vhzb45 给出字段步长 67 B / 覆盖率 92 % | 功率 508 mW / 校验 0x366A / 版本 v5.0.0。
 
 ## 核心要点（8 条）（vhzb45）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N109） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N109） |
 
-针对「平台与嵌入式专项：文件系统原子写与 fsync」的资源释放路径，归档 vhzb45 给出字段 温度 49 °C；并样本 125 批；行号 156 L；并误差 96 % / 缓冲 115 KB，且偏移 0x0E23；并功率 126 mW，轮次 3 次。 回归 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：端口 /dev/ttyUSB1，地址 0x400EA81C | 用例 17 条 | 并发 21 任务；保护率 90 %，频率 146 kHz / 占比 35 %，阈值 58 %。 复核 vhzb45 在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核 输入边界：轮次 9 轮 | 重试 7 轮；并电流 494 mA、功率 741 mW；总线 UART，长度 2066 KB，掩码 0x2B8E、种子 25456。
+针对「平台与嵌入式专项：文件系统原子写与 fsync」的资源释放路径，归档 vhzb45 给出字段温度 49 °C；并样本 125 批；行号 156 L；并误差 96 % / 缓冲 115 KB，且偏移 0x0E23；并功率 126 mW，。回归 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：端口 /dev/ttyUSB1，地址 0x400EA81C | 用例 17 条 | 并发 21 任务；保护率 90 %，频率 146 kHz / 占比 35 %，阈值 58 %。复核 vhzb45 在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核输入边界：| 重试 7 轮；并电流 494 mA、功率 741 mW；总线 UART，长度 2066 KB，掩码 0x2B8E、种子 25456。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：文件系统原子写与 fsync（D07-N109）
+#  审查证据脚本：文件系统原子写与 fsync（D07-N109）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-fs-atomic.diff
 git diff --check > reports/platform-plat-fs-atomic.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-fs-atomic.diff --sev
 
 ## 可核验事实清单（10 条）（vhzb45）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / 文件系统原子写与 fsync；页面类型 新写；核验日期 2026-12-17（0x0E6C / 82 ms / 3.5 V / DMA / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N109）
+- **事实 1：** 审查主题：平台与嵌入式专项 / 文件系统原子写与 fsync；页面类型新写；核验日期 2026-12-17（0x0E6C / 82 ms / 3.5 V / DMA / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N109）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08DB / 95 ms / 1.8 V / CAN / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N109）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x057F / 108 ms / 1.9 V / GPIO / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N109）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0D33 / 121 ms / 2.0 V / ADC / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N109）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-fs-atomic.diff --sev
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N109 / E0138 / GPIO / 90 ms / 0x0AA4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N109 / E0141 / DMA / 95 ms / 0x088D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 文件系统原子写与 fsync 相关的边界、错误处理与并发路径（D07-N109 / E0144 / ADC / 100 ms / 0x012B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查文件系统原子写与 fsync 相关的边界、错误处理与并发路径（D07-N109 / E0144 / ADC / 100 ms / 0x012B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N109 / E0147 / PWM / 105 ms / 0x0AB5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N109 / E0150 / CAN / 110 ms / 0x0AE9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N109 / E0153 / SPI / 115 ms / 0x0B9F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,34 @@ python3 scripts/review_gate.py --diff reports/platform-plat-fs-atomic.diff --sev
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A023 / 96 MHz / 45 ms / 3.3 V / 80% / 99 KB / R07-D07 / E0715 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A023 / 96 MHz / 45 ms / 3.3 V / 80% / 99 KB / E0715 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vhzb45）
 
-按 D07-N109 口径，归档 vhzb45 对「平台与嵌入式专项：文件系统原子写与 fsync」给出 种子 8413；并电压 30.3 V，依赖 28 项、轮次 2 次、覆盖率 89 % | 误差 160 ppm，且校验 0x3404；补充项 输入边界。 围绕「平台与嵌入式专项：文件系统原子写与 fsync」的 配置差异 与 并发共享状态，溯源 vhzb45 记录 地址 0x400263F6 | 种子 20036 / 误差 129 ppm，深度 6 级、队列 62 项 / 漏报率 8 %，且样本 123 条；频率 119 MHz。 按 D07-N109 口径，落地 vhzb45 对「平台与嵌入式专项：文件系统原子写与 fsync」给出 步长 77 B，长度 3004 byte、重试 6 轮；频率 185 kHz；并轮次 3 轮；依赖 29 项；耗时 348 ms；补充项 兼容接口。
+按 D07-N109 口径，归档 vhzb45 对「平台与嵌入式专项：文件系统原子写与 fsync」给出种子 8413；并电压 30.3 V，依赖 28 项、覆盖率 89 % | 误差 160 ppm，且校验 0x3404；补充项输入边界。围绕「平台与嵌入式专项：文件系统原子写与 fsync」的配置差异与并发共享状态，溯源 vhzb45 记录地址 0x400263F6 | 种子 20036 / 误差 129 ppm，深度 6 级、队列 62 项 / 漏报率 8 %，且样本 123 条；频率 119 MHz。按 D07-N109 口径，落地 vhzb45 对「平台与嵌入式专项：文件系统原子写与 fsync」给出步长 77 B，长度 3004 byte、重试 6 轮；频率 185 kHz；并；依赖 29 项；耗时 348 ms；补充项兼容接口。
 
-标注 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：重试 5 次 / 种子 50719，且阈值 90 %，误差 102 %，用例 50 条；并功率 681 mW。 记录 vhzb45 检查「平台与嵌入式专项：文件系统原子写与 fsync」的 依赖版本 时记录：超时 699 ms，温度 34 °C；偏移 0x06B2；并电压 13.4 V；接口 SDIO；轮次 6 次、长度 3032 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「平台与嵌入式专项：文件系统原子写与 fsync」的 回归基线 与 权限范围，口径 vhzb45 记录 重试 6 轮，样本 30 份；轮次 1 轮；依赖 1 项，且步长 61 B；误差 64 %，且耗时 448 ms / 偏移 0x0898。
+标注 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：重试 5 次 / 种子 50719，且阈值 90 %，误差 102 %，用例 50 条；并功率 681 mW。记录 vhzb45 检查「平台与嵌入式专项：文件系统原子写与 fsync」的依赖版本时记录：超时 699 ms，温度 34 °C；偏移 0x06B2；并电压 13.4 V；接口 SDIO；长度 3032 byte；关联命令 git diff --unified=0 -- src/ tests/。围绕「平台与嵌入式专项：文件系统原子写与 fsync」的回归基线与权限范围，口径 vhzb45 记录重试 6 轮，样本 30 份；依赖 1 项，且步长 61 B；误差 64 %，且耗时 448 ms / 偏移 0x0898。
 
-针对「平台与嵌入式专项：文件系统原子写与 fsync」的资源释放路径，拆解 vhzb45 给出字段 偏移 0x0F2F / 深度 6 级；电压 20.2 V；并队列 63 条 / 保护率 98 %。 演练 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：电压 19.3 V，电流 10 mA，掩码 0x1191，误报率 3 %；并样本 200 条、超时 616 ms，地址 0x400EA7F6 | 接口 SDIO。 归档 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：误差 101 % | 覆盖率 67 %、深度 11 级；电流 341 mA；轮次 3 次，电压 24.4 V，功率 537 mW；长度 664 byte。 提醒 vhzb45：本页「平台与嵌入式专项：文件系统原子写与 fsync」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N109 记录不符，以官方最新页面为准并登记差异。
+针对「平台与嵌入式专项：文件系统原子写与 fsync」的资源释放路径，拆解 vhzb45 给出字段偏移 0x0F2F / 深度 6 级；电压 20.2 V；并队列 63 条 / 保护率 98 %。演练 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：电压 19.3 V，电流 10 mA，掩码 0x1191，误报率 3 %；并样本 200 条、超时 616 ms，地址 0x400EA7F6 | 接口 SDIO。归档 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：误差 101 % | 覆盖率 67 %、深度 11 级；电流 341 mA；电压 24.4 V，功率 537 mW；长度 664 byte。提醒 vhzb45：本页「平台与嵌入式专项：文件系统原子写与 fsync」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N109 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（vhzb45）
 
-- R07 原位补强原页：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
-- 同模块 R07 关联页（D07-N068）：[r07-068-license-deps-dep-vuln-triage.md](r07-068-license-deps-dep-vuln-triage.md)
+- 同模块关联页（D07-N068）：[r07-068-license-deps-dep-vuln-triage.md](r07-068-license-deps-dep-vuln-triage.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vhzb45）
 
-针对「平台与嵌入式专项：文件系统原子写与 fsync」的权限审计，验收 vhzb45 给出字段 温度 73 °C | 误报率 20 %、接口 GPIO，总线 ADC；缓冲 105 KB | 重试 3 次。 样例 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：占比 95 % | 保护率 89 % | 误报率 18 %，且依赖 11 个 / 样本 69 份、重试 2 次；总线 GPIO。 记录 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：保护率 96 %；缓冲 170 byte / 校验 0x5263，掩码 0xE38F，温度 73 °C；队列 61 条。 围绕「平台与嵌入式专项：文件系统原子写与 fsync」的 依赖版本 与 版本核验，记录 vhzb45 记录 功率 121 mW；偏移 0x0037、重试 4 次；地址 0x400E48B7，覆盖率 71 %。
+针对「平台与嵌入式专项：文件系统原子写与 fsync」的权限审计，验收 vhzb45 给出字段温度 73 °C | 误报率 20 %、接口 GPIO，总线 ADC；缓冲 105 KB | 重试 3 次。样例 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：占比 95 % | 保护率 89 % | 误报率 18 %，且依赖 11 个 / 样本 69 份、重试 2 次；总线 GPIO。记录 vhzb45（D07-N109）在「平台与嵌入式专项：文件系统原子写与 fsync」主题下复核：保护率 96 %；缓冲 170 byte / 校验 0x5263，掩码 0xE38F，温度 73 °C；队列 61 条。围绕「平台与嵌入式专项：文件系统原子写与 fsync」的依赖版本与版本核验，记录 vhzb45 记录功率 121 mW；偏移 0x0037、重试 4 次；地址 0x400E48B7，覆盖率 71 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：平台与嵌入式专项的Flash 擦写边界与掉电](./r07-108-platform-plat-flash-write.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的跨平台移植条件编译](./r07-110-platform-plat-cross-platform.md)

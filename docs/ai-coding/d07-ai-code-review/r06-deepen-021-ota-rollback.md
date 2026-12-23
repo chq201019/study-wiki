@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：OTA 签名与回滚——R06 失败案例、复现验证与清单"
-description: "OTA 签名与回滚：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "ota", "deepen"]
+title: "深化：AI 辅助代码审查：OTA 签名与回滚—— 失败案例、复现验证与清单"
+description: "OTA 签名与回滚：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "ota"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-021-ota-rollback.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：OTA 签名与回滚——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：OTA 签名与回滚—— 失败案例、复现验证与清单
 
-核对 wwcr29：电流 125 mA；总线 CAN；样本 115 份；校验 0x76C4；阈值 75 %。 归档 wwcr29：总线 DMA；电流 619 mA；样本 22 组；接口 PWM；阈值 86 %；温度 44 °C；主题 OTA 签名与回滚。 口径 wwcr29：频率 760 kHz；步长 31 KB；电压 2.5 V；接口 UART；阈值 62 %；超时 548 ms。
+核对 wwcr29：电流 125 mA；总线 CAN；样本 115 份；校验 0x76C4；阈值 75 %。归档 wwcr29：总线 DMA；电流 619 mA；样本 22 组；接口 PWM；阈值 86 %；温度 44 °C；主题 OTA 签名与回滚。口径 wwcr29：频率 760 kHz；步长 31 KB；电压 2.5 V；接口 UART；阈值 62 %；超时 548 ms。
 
 ## 适用范围与核验口径（pclvee）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 wwcr29：温度 42 °C；功率 408 mW；偏移 0x49BC；超时 517 ms；电流 543 mA；接口 GPIO。 示例 wwcr29：阈值 68 %；掩码 0xEF8E；电压 3.4 V；校验 0x76C4；超时 76 ms；接口 ADC。 验收 wwcr29：超时 81 ms，掩码 0xEF8E，偏移 0x49BC，接口 I2C，频率 68 kHz。
+复核 wwcr29：温度 42 °C；功率 408 mW；偏移 0x49BC；超时 517 ms；电流 543 mA；接口 GPIO。示例 wwcr29：阈值 68 %；掩码 0xEF8E；电压 3.4 V；校验 0x76C4；超时 76 ms；接口 ADC。验收 wwcr29：超时 81 ms，掩码 0xEF8E，偏移 0x49BC，接口 I2C，频率 68 kHz。
 
 ## 核心要点（8 条）（pclvee）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-021） |
 | `git diff --unified=0 -- src/ \| head -107` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-021） |
 
-记录 wwcr29：重试 8 轮，超时 446 ms，电流 647 mA，样本 108 份。 基线 wwcr29：步长 20 KB；总线 UART；电压 3.6 V；偏移 0x0F53；阈值 94 %。 口径 wwcr29：电流 271 mA、阈值 82 %、校验 0x8EEA、接口 GPIO、电压 2.9 V、重试 6 轮。
+记录 wwcr29：重试 8 轮，超时 446 ms，电流 647 mA，样本 108 份。基线 wwcr29：步长 20 KB；总线 UART；电压 3.6 V；偏移 0x0F53；阈值 94 %。口径 wwcr29：电流 271 mA、阈值 82 %、校验 0x8EEA、接口 GPIO、电压 2.9 V、重试 6 轮。
 
 ```python
 # 主题：OTA 签名与回滚（D07-deepen-021）
@@ -141,27 +139,31 @@ def test_review_ota_rollback(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0B3 / 112 MHz / 189 ms / 3.1 V / 70% / 243 KB / R06-D07 / E0740 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0B3 / 112 MHz / 189 ms / 3.1 V / 70% / 243 KB / E0740 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pclvee）
 
-跟踪 wwcr29：频率 419 kHz、偏移 0x7903、接口 I2C、超时 370 ms、样本 64 组、重试 7 次。 跟踪 wwcr29：校验 0x54E9；步长 58 KB；偏移 0x49BC；超时 294 ms。 口径 wwcr29：功率 294 mW、温度 79 °C、掩码 0x889F、重试 3 次、样本 15 条；命令 git diff --unified=0。
+跟踪 wwcr29：频率 419 kHz、偏移 0x7903、接口 I2C、超时 370 ms、样本 64 组、重试 7 次。跟踪 wwcr29：校验 0x54E9；步长 58 KB；偏移 0x49BC；超时 294 ms。口径 wwcr29：功率 294 mW、温度 79 °C、掩码 0x889F、重试 3 次、样本 15 条；命令 git diff --unified=0。
 
-核对 wwcr29：超时 184 ms，偏移 0x7903，时钟 133 MHz，阈值 83 %。 样例 wwcr29：阈值 55 %、频率 256 kHz、接口 DMA、超时 305 ms。 验收 wwcr29：电压 2.6 V，阈值 77 %，温度 60 °C，超时 341 ms，偏移 0xCFE6。
+核对 wwcr29：超时 184 ms，偏移 0x7903，时钟 133 MHz，阈值 83 %。样例 wwcr29：阈值 55 %、频率 256 kHz、接口 DMA、超时 305 ms。验收 wwcr29：电压 2.6 V，阈值 77 %，温度 60 °C，超时 341 ms，偏移 0xCFE6。
 
-验收 wwcr29：超时 560 ms、校验 0xF774、重试 3 轮、频率 237 kHz、步长 13 KB、接口 CAN。 跟踪 wwcr29：频率 504 kHz，步长 21 KB，功率 169 mW，接口 I2C。 记录 wwcr29：重试 8 次；掩码 0xEF8E；电压 2.6 V；接口 PWM。 记录 wwcr29：步长 12 KB、重试 8 次、温度 34 °C、接口 DMA。 样例 wwcr29：功率 868 mW；重试 1 次；电压 3.0 V；步长 11 KB；阈值 89 %。
+验收 wwcr29：超时 560 ms、校验 0xF774、重试 3 轮、频率 237 kHz、步长 13 KB、接口 CAN。跟踪 wwcr29：频率 504 kHz，步长 21 KB，功率 169 mW，接口 I2C。记录 wwcr29：重试 8 次；掩码 0xEF8E；电压 2.6 V；接口 PWM。记录 wwcr29：步长 12 KB、重试 8 次、温度 34 °C、接口 DMA。样例 wwcr29：功率 868 mW；重试 1 次；电压 3.0 V；步长 11 KB；阈值 89 %。
 
 ## 关联阅读（pclvee）
 
-- R06 基础页：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
-- 同模块 R06 关联页（D07-new-006）：[r06-006-leak-handle.md](r06-006-leak-handle.md)
+- 基础页：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
+- 同模块关联页（D07-new-006）：[r06-006-leak-handle.md](r06-006-leak-handle.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pclvee）
 
-样例 wwcr29：步长 17 KB；接口 DMA；校验 0x8EEA；总线 CAN；重试 7 轮；样本 60 条。 记录 wwcr29：样本 30 条，频率 161 kHz，偏移 0x49BC，步长 11 KB。 跟踪 wwcr29：接口 DMA，样本 75 组，功率 650 mW，电流 136 mA，总线 I2C，温度 36 °C。 归档 wwcr29：总线 I2C；频率 609 kHz；阈值 59 %；时钟 173 MHz。 提醒 wwcr29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OTA 签名与回滚」记录不符以官方最新页面为准。 核对 wwcr29：记录 D07-deepen-021 的主题为「OTA 签名与回滚」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 wwcr29：步长 17 KB；接口 DMA；校验 0x8EEA；总线 CAN；重试 7 轮；样本 60 条。记录 wwcr29：样本 30 条，频率 161 kHz，偏移 0x49BC，步长 11 KB。跟踪 wwcr29：接口 DMA，样本 75 组，功率 650 mW，电流 136 mA，总线 I2C，温度 36 °C。归档 wwcr29：总线 I2C；频率 609 kHz；阈值 59 %；时钟 173 MHz。提醒 wwcr29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OTA 签名与回滚」记录不符以官方最新页面为准。核对 wwcr29：记录 D07-deepen-021 的主题为「OTA 签名与回滚」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：RTOS 优先级与栈—— 失败案例、复现验证与清单](./r06-deepen-020-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：日志脱敏—— 失败案例、复现验证与清单](./r06-deepen-022-log-redaction.md)

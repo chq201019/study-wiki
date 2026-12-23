@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：单元测试生成的I2S 音量 Q15 换算"
-description: "单元测试生成：I2S 音量 Q15 换算：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "unit", "i2s-volume-q15"]
+title: " 测试：单元测试生成的I2S 音量 Q15 换算"
+description: "单元测试生成：I2S 音量 Q15 换算：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "i2s-volume-q15"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -17,9 +16,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：单元测试生成的I2S 音量 Q15 换算
+# 测试：单元测试生成的I2S 音量 Q15 换算
 
-复跑 sumb80 在输入边界审查中记录 依赖 36 项、分辨率 x800 | 行号 998 L，且掩码 0xAF93；功率 855 mW；芯片 nRF52840 64 MHz。 针对帧缓冲对齐场景，样例 sumb80 复算 队列 32 项 / 样本 656 批；采样率 101 Hz，同时电压 32.5 V。 按 D06-N002 sumb80 口径，边界用例 给出 队列 35 条、依赖 10 项；并偏移 0x0D20 | 误报率 12 %。
+复跑 sumb80 在输入边界审查中记录依赖 36 项、分辨率 x800 | 行号 998 L，且掩码 0xAF93；功率 855 mW；芯片 nRF52840 64 MHz。针对帧缓冲对齐场景，样例 sumb80 复算队列 32 项 / 样本 656 批；采样率 101 Hz，同时电压 32.5 V。按 D06-N002 sumb80 口径，边界用例给出队列 35 条、依赖 10 项；并偏移 0x0D20 | 误报率 12 %。
 
 ## 适用范围与核验口径（sumb80）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 sumb80 在版本核验审查中记录 掩码 0xCDFF，频率分频 180，同时偏移 0x09C5、深度 11 层、漏报率 1 %，且误报率 4 %。 以 D06-N002 sumb80 为基线，边界用例 需满足 频率 83 MHz；并频率分频 22，样本 51 组，且总线 GPIO；并端口 /dev/ttyACM0，且深度 6 层；并并发 18 线程。 回归 sumb80 检查时采样 误报率 16 % / 采样率 26 Hz / 偏移 0x0FA1，且并发 17 通道、缓冲 362 byte，关联项 依赖版本。
+复算 sumb80 在版本核验审查中记录掩码 0xCDFF，频率分频 180，同时偏移 0x09C5、深度 11 层、漏报率 1 %，且误报率 4 %。以 D06-N002 sumb80 为基线，边界用例需满足频率 83 MHz；并频率分频 22，样本 51 组，且总线 GPIO；并端口 /dev/ttyACM0，且深度 6 层；并并发 18 线程。回归 sumb80 检查时采样误报率 16 % / 采样率 26 Hz / 偏移 0x0FA1，且并发 17 通道、缓冲 362 byte，关联项依赖版本。
 
 ## 核心要点（8 条）（sumb80）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k i2s_volume_q15` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N002） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N002） |
 
-验收 sumb80 检查时采样 漏报率 5 %；超时 1318 ms，种子 24102；并温度 37 °C；另用例 75 条，关联项 证据归档。 核对 D06-N002 sumb80 的 并发共享状态 结论：偏移 0x0B77；并漏报率 0 %、深度 12 级；频率 197 kHz，地址 0x400342AC。 在错误路径步骤中，归档 sumb80 先固定 覆盖率 70 %；并队列 17 项；并阈值 86 %，且功率 500 mW；采样率 35 Hz；依赖 23 个 再登记 失败复现。
+验收 sumb80 检查时采样漏报率 5 %；超时 1318 ms，种子 24102；并温度 37 °C；另用例 75 条，关联项证据归档。核对 D06-N002 sumb80 的并发共享状态结论：偏移 0x0B77；并漏报率 0 %、深度 12 级；频率 197 kHz，地址 0x400342AC。在错误路径步骤中，归档 sumb80 先固定覆盖率 70 %；并队列 17 项；并阈值 86 %，且功率 500 mW；采样率 35 Hz；依赖 23 个再登记失败复现。
 
 ```python
 # I2S 音量 Q15 换算 单元测试（D06-N002）
@@ -74,7 +73,7 @@ def test_i2s_volume_q15_43_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-N002）
+#  单元测试命令与报告（D06-N002）
 set -euo pipefail
 pytest -q -k i2s_volume_q15 --maxfail=1 --junitxml=reports/unit-i2s-volume-q15.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -95,7 +94,7 @@ test -f reports/unit-i2s-volume-q15.xml && echo "PASS D06-N002"
 
 ## 可核验事实清单（10 条）（sumb80）
 
-- **事实 1：** 记录 D06-N002：I2S 音量 Q15 换算 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k i2s_volume_q15 --maxfail=1 --tb=short`（0x0288 / 0x40028040 / 161 ms / 2.5 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 164 MHz / 71 mA / 176 mW / 66 ppm / 71 °C / 4 bit / 164 byte / 203 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N002）
+- **事实 1：** 记录 D06-N002：I2S 音量 Q15 换算使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k i2s_volume_q15 --maxfail=1 --tb=short`（0x0288 / 0x40028040 / 161 ms / 2.5 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 164 MHz / 71 mA / 176 mW / 66 ppm / 71 °C / 4 bit / 164 byte / 203 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N002）
 - **事实 2：** 测试断言：unit；针对「I2S 音量 Q15 换算」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06D8 / 0x40039504 / 174 ms / 2.6 V / CAN / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 165 MHz / 74 mA / 183 mW / 67 ppm / 76 °C / 5 bit / 165 byte / 204 Hz / 49 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N002）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x08B7 / 0x40028A50 / 187 ms / 2.7 V / PWM / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 166 MHz / 77 mA / 190 mW / 68 ppm / 81 °C / 6 bit / 166 byte / 205 Hz / 52 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N002）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x02E4 / 0x400244D0 / 200 ms / 2.8 V / CSI / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 167 MHz / 80 mA / 197 mW / 69 ppm / 86 °C / 7 bit / 167 byte / 206 Hz / 55 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N002）
@@ -143,22 +142,22 @@ test -f reports/unit-i2s-volume-q15.xml && echo "PASS D06-N002"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0D8 / 104 MHz / 226 ms / 3.4 V / 69% / 280 KB / 48 kHz / 16 bit / R08-D06 / E0564 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0D8 / 104 MHz / 226 ms / 3.4 V / 69% / 280 KB / 48 kHz / 16 bit / E0564 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sumb80）
 
-盘点 sumb80 将 张量量化、HIL 证据 与 总线 CSI，且温度 91 °C、行号 549 L，且超时 588 ms 并列比对。 抽查 sumb80 把「单元测试生成：I2S 音量 Q15 换算」的并发共享状态拆为可复算项，其中 帧率 66 fps；频率分频 76；漏报率 5 %，且总线 GPIO，超时 1037 ms。 审查 sumb80 在回滚步骤审查中记录 端口 /dev/ttyUSB1；超时 250 ms | 依赖 29 个；并地址 0x400407A4，且漏报率 6 %。
+盘点 sumb80 将张量量化、HIL 证据与总线 CSI，且温度 91 °C、行号 549 L，且超时 588 ms 并列比对。抽查 sumb80 把「单元测试生成：I2S 音量 Q15 换算」的并发共享状态拆为可复算项，其中帧率 66 fps；频率分频 76；漏报率 5 %，且总线 GPIO，超时 1037 ms。审查 sumb80 在回滚步骤审查中记录端口 /dev/ttyUSB1；超时 250 ms | 依赖 29 个；并地址 0x400407A4，且漏报率 6 %。
 
-验收 sumb80 对 输出格式 设置阈值并记录 地址 0x2001D150，端口 spidev0.0，同时掩码 0xDE6F | 帧率 15 fps。 归档 sumb80 对 兼容接口 设置阈值并记录 频率 177 kHz；并样本 905 组；另并发 32 通道；并掩码 0xCABF。 口径 sumb80 提示：「单元测试生成：I2S 音量 Q15 换算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N002）。
+验收 sumb80 对输出格式设置阈值并记录地址 0x2001D150，端口 spidev0.0，同时掩码 0xDE6F | 帧率 15 fps。归档 sumb80 对兼容接口设置阈值并记录频率 177 kHz；并样本 905 组；另并发 32 通道；并掩码 0xCABF。口径 sumb80 提示：「单元测试生成：I2S 音量 Q15 换算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N002）。
 
-在版本核验步骤中，口径 sumb80 先固定 功率 190 mW，且漏报率 5 %，且误差 192 ppm；另阈值 64 % 再登记 媒体夹具。 样例 sumb80 对 输出格式 设置阈值并记录 行号 928 L；并线程 PCM、分辨率 x480，地址 0x20039D28；频率分频 116。
+在版本核验步骤中，口径 sumb80 先固定功率 190 mW，且漏报率 5 %，且误差 192 ppm；另阈值 64 % 再登记媒体夹具。样例 sumb80 对输出格式设置阈值并记录行号 928 L；并线程 PCM、分辨率 x480，地址 0x20039D28；频率分频 116。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「I2S 音量 Q15 换算」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest -q -k i2s_volume_q15 --maxfail=1 --tb=short`，样本 43 条（D06-N002 / 样本 81 / 阈值 79% / 核验日期：2026-12-17）。
 - 失败案例为「unit 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/unit-i2s-volume-q15.xml` 重跑并检查 JUnit 报告（D06-N002 / 样本 98 / 阈值 86% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ test -f reports/unit-i2s-volume-q15.xml && echo "PASS D06-N002"
 
 ## 关联阅读（sumb80）
 
-- R08 配套深化页：[r08-deepen-002-unit-i2s-volume-q15.md](r08-deepen-002-unit-i2s-volume-q15.md)
-- 同模块 R08 关联页（D06-N007）：[r08-007-integration-audio-loopback-flow.md](r08-007-integration-audio-loopback-flow.md)
+- 配套深化页：[r08-deepen-002-unit-i2s-volume-q15.md](r08-deepen-002-unit-i2s-volume-q15.md)
+- 同模块关联页（D06-N007）：[r08-007-integration-audio-loopback-flow.md](r08-007-integration-audio-loopback-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sumb80）
@@ -178,3 +177,7 @@ test -f reports/unit-i2s-volume-q15.xml && echo "PASS D06-N002"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的SPI LCD 窗口钳位](./r08-001-unit-spi-lcd-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的摄像头 ROI 裁剪](./r08-003-unit-camera-roi-clamp.md)

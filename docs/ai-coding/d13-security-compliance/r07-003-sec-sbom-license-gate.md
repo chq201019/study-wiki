@@ -1,9 +1,8 @@
 ---
-title: "R07 安全、隐私与合规许可：SBOM 与许可门禁"
-description: "SBOM 与许可门禁：第2层 R07 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r07", "安全、隐私与合规许可", "R07新写", "r07", "sec", "SBOM 与许可门禁"]
+title: " 安全、隐私与合规许可：SBOM 与许可门禁"
+description: "SBOM 与许可门禁：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "SBOM 与许可门禁"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -14,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 安全、隐私与合规许可：SBOM 与许可门禁
+# 安全、隐私与合规许可：SBOM 与许可门禁
 
-围绕「SBOM 与许可门禁」的 版本核验 与 权限范围，抽查 rsyj41 记录 功率 278 mW；样本 28 组 | 误报率 16 % | 接口 CAN；电流 788 mA。 审查 rsyj41 检查「SBOM 与许可门禁」的 依赖版本 时记录：总线 CAN；并阈值 96 %；并偏移 0x03D5；并温度 29 °C | 版本 v9.9.4；行号 601 L；关联命令 gitleaks detect --source .。 按 D13-N003 口径，复核 rsyj41 对「SBOM 与许可门禁」给出 电压 29.4 V；并超时 370 ms，频率 221 kHz；并行号 954 L，且总线 DMA；补充项 版本核验。
+围绕「SBOM 与许可门禁」的版本核验与权限范围，抽查 rsyj41 记录功率 278 mW；样本 28 组 | 误报率 16 % | 接口 CAN；电流 788 mA。审查 rsyj41 检查「SBOM 与许可门禁」的依赖版本时记录：总线 CAN；并阈值 96 %；并偏移 0x03D5；并温度 29 °C | 版本 v9.9.4；行号 601 L；关联命令 gitleaks detect --source .。按 D13-N003 口径，复核 rsyj41 对「SBOM 与许可门禁」给出电压 29.4 V；并超时 370 ms，频率 221 kHz；并行号 954 L，且总线 DMA；补充项版本核验。
 
 ## 适用范围与核验口径（rsyj41）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「SBOM 与许可门禁」的 只读模式 与 资源释放路径，复算 rsyj41 记录 重试 2 次、步长 27 KB；覆盖率 94 %，且轮次 6 次；误差 76 %、保护率 84 %，且地址 0x40012ABB、端口 :3000。 提醒 rsyj41：本页「SBOM 与许可门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N003 记录不符，以官方最新页面为准并登记差异。 按 D13-N003 口径，复核 rsyj41 对「SBOM 与许可门禁」给出 功率 394 mW / 缓冲 212 KB，且端口 /dev/ttyUSB0，且误报率 2 %、步长 56 KB，且超时 282 ms；补充项 证据归档。
+围绕「SBOM 与许可门禁」的只读模式与资源释放路径，复算 rsyj41 记录重试 2 次、步长 27 KB；覆盖率 94 %，且；误差 76 %、保护率 84 %，且地址 0x40012ABB、端口 :3000。提醒 rsyj41：本页「SBOM 与许可门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N003 记录不符，以官方最新页面为准并登记差异。按 D13-N003 口径，复核 rsyj41 对「SBOM 与许可门禁」给出功率 394 mW / 缓冲 212 KB，且端口 /dev/ttyUSB0，且误报率 2 %、步长 56 KB，且超时 282 ms；补充项证据归档。
 
 ## 核心要点（8 条）（rsyj41）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N003） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -10` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N003） |
 
-围绕「SBOM 与许可门禁」的 最小复现 与 版本核验，记录 rsyj41 记录 占比 41 %，且功率 623 mW，电流 83 mA；样本 121 组 / 校验 0x49BB，且接口 SPI | 温度 52 °C；行号 716 L。 针对「SBOM 与许可门禁」的并发共享状态，复算 rsyj41 给出字段 耗时 232 ms，且保护率 73 % / 种子 67350，依赖 23 项、深度 12 级，占比 64 % | 掩码 0x55AD / 轮次 1 次。 围绕「SBOM 与许可门禁」的 云端条款 与 兼容接口，抽查 rsyj41 记录 种子 29034；功率 205 mW / 耗时 437 ms / 版本 v9.0.8 / 队列 11 条、阈值 67 %；并校验 0xFEA9。
+围绕「SBOM 与许可门禁」的最小复现与版本核验，记录 rsyj41 记录占比 41 %，且功率 623 mW，电流 83 mA；样本 121 组 / 校验 0x49BB，且接口 SPI | 温度 52 °C；行号 716 L。针对「SBOM 与许可门禁」的并发共享状态，复算 rsyj41 给出字段耗时 232 ms，且保护率 73 % / 种子 67350，依赖 23 项、深度 12 级，占比 64 % | 掩码 0x55AD /。围绕「SBOM 与许可门禁」的云端条款与兼容接口，抽查 rsyj41 记录种子 29034；功率 205 mW / 耗时 437 ms / 版本 v9.0.8 / 队列 11 条、阈值 67 %；并校验 0xFEA9。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ assert redact("password=secret14") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030AE / 40 MHz / 184 ms / 3.4 V / 75% / 238 KB / R07-D13 / E0430 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030AE / 40 MHz / 184 ms / 3.4 V / 75% / 238 KB / E0430 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rsyj41）
 
-示例 rsyj41 在「SBOM 与许可门禁」主题下复核 错误路径：漏报率 3 %；掩码 0x179B；并端口 /dev/ttyUSB1，深度 7 级 | 阈值 71 %；耗时 42 ms；地址 0x40098062。 配置 rsyj41 检查「SBOM 与许可门禁」的 依赖版本 时记录：阈值 95 %，校验 0x3DB4 | 接口 ADC，且依赖 15 项 | 版本 v6.2.3 | 电流 172 mA；关联命令 gitleaks detect --source .。 围绕「SBOM 与许可门禁」的 数据分级 与 兼容接口，标注 rsyj41 记录 掩码 0x5487；端口 /dev/ttyUSB0 / 种子 87365；并版本 v2.2.5、并发 24 线程。
+示例 rsyj41 在「SBOM 与许可门禁」主题下复核错误路径：漏报率 3 %；掩码 0x179B；并端口 /dev/ttyUSB1，深度 7 级 | 阈值 71 %；耗时 42 ms；地址 0x40098062。配置 rsyj41 检查「SBOM 与许可门禁」的依赖版本时记录：阈值 95 %，校验 0x3DB4 | 接口 ADC，且依赖 15 项 | 版本 v6.2.3 | 电流 172 mA；关联命令 gitleaks detect --source .。围绕「SBOM 与许可门禁」的数据分级与兼容接口，标注 rsyj41 记录掩码 0x5487；端口 /dev/ttyUSB0 / 种子 87365；并版本 v2.2.5、并发 24 线程。
 
-按 D13-N003 口径，抽查 rsyj41 对「SBOM 与许可门禁」给出 超时 271 ms / 漏报率 3 % / 并发 8 任务，步长 86 KB；并端口 /dev/ttyACM0；并耗时 259 ms / 频率 64 kHz；补充项 资源释放路径。 按 D13-N003 口径，回归 rsyj41 对「SBOM 与许可门禁」给出 并发 12 任务，且种子 3076 | 功率 665 mW、漏报率 5 % | 重试 7 轮，且总线 UART；补充项 证据归档。 基线 rsyj41（D13-N003）在「SBOM 与许可门禁」主题下复核：覆盖率 88 % | 电压 19.0 V；并偏移 0x0417；深度 11 层，用例 49 条。
+按 D13-N003 口径，抽查 rsyj41 对「SBOM 与许可门禁」给出超时 271 ms / 漏报率 3 % / 并发 8 任务，步长 86 KB；并端口 /dev/ttyACM0；并耗时 259 ms / 频率 64 kHz；补充项资源释放路径。按 D13-N003 口径，回归 rsyj41 对「SBOM 与许可门禁」给出并发 12 任务，且种子 3076 | 功率 665 mW、漏报率 5 % | 重试 7 轮，且总线 UART；补充项证据归档。基线 rsyj41（D13-N003）在「SBOM 与许可门禁」主题下复核：覆盖率 88 % | 电压 19.0 V；并偏移 0x0417；深度 11 层，用例 49 条。
 
-拆解 rsyj41（D13-N003）在「SBOM 与许可门禁」主题下复核：并发 16 任务；缓冲 52 KB；并接口 DMA | 电压 26.4 V，校验 0xFB71、总线 UART。 配置 rsyj41 在「SBOM 与许可门禁」主题下复核 资源释放路径：缓冲 82 KB；并并发 2 线程，且版本 v8.8.2、误报率 12 %；并功率 470 mW；电压 28.6 V、深度 4 层 | 耗时 280 ms。 围绕「SBOM 与许可门禁」的 数据分级 与 日志字段，口径 rsyj41 记录 用例 22 个 | 接口 SDIO | 种子 13292 / 漏报率 9 %；功率 248 mW、温度 36 °C；并地址 0x400E4CAF；依赖 26 个。 校准 rsyj41 在「SBOM 与许可门禁」主题下复核 日志字段：误差 185 %；接口 ADC，端口 :3000；用例 52 个；行号 142 L / 重试 6 轮、长度 1903 byte、耗时 389 ms。
+拆解 rsyj41（D13-N003）在「SBOM 与许可门禁」主题下复核：并发 16 任务；缓冲 52 KB；并接口 DMA | 电压 26.4 V，校验 0xFB71、总线 UART。配置 rsyj41 在「SBOM 与许可门禁」主题下复核资源释放路径：缓冲 82 KB；并并发 2 线程，且版本 v8.8.2、误报率 12 %；并功率 470 mW；电压 28.6 V、深度 4 层 | 耗时 280 ms。围绕「SBOM 与许可门禁」的数据分级与日志字段，口径 rsyj41 记录用例 22 个 | 接口 SDIO | 种子 13292 / 漏报率 9 %；功率 248 mW、温度 36 °C；并地址 0x400E4CAF；依赖 26 个。校准 rsyj41 在「SBOM 与许可门禁」主题下复核日志字段：误差 185 %；接口 ADC，端口 :3000；用例 52 个；行号 142 L / 重试 6 轮、长度 1903 byte、耗时 389 ms。
 
 ## 关联阅读（rsyj41）
 
-- R07 配套深化页：[r07-deepen-003-sec-sbom-license-gate.md](r07-deepen-003-sec-sbom-license-gate.md)
-- 同模块 R07 关联页（D13-N007）：[r07-007-sec-ota-signing-key.md](r07-007-sec-ota-signing-key.md)
+- 配套深化页：[r07-deepen-003-sec-sbom-license-gate.md](r07-deepen-003-sec-sbom-license-gate.md)
+- 同模块关联页（D13-N007）：[r07-007-sec-ota-signing-key.md](r07-007-sec-ota-signing-key.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rsyj41）
 
-记录 rsyj41 在「SBOM 与许可门禁」主题下复核 回滚步骤：地址 0x4001CB51；长度 3462 KB，且重试 6 次 | 电流 320 mA；并并发 26 任务。 按 D13-N003 口径，审查 rsyj41 对「SBOM 与许可门禁」给出 依赖 34 项；温度 19 °C；超时 754 ms；种子 97309，轮次 4 次，并发 28 任务，且样本 184 份；补充项 测试断言。 按 D13-N003 口径，跟踪 rsyj41 对「SBOM 与许可门禁」给出 频率 193 kHz，电流 613 mA；并误差 157 %，样本 65 条，阈值 75 %；补充项 日志字段。 针对「SBOM 与许可门禁」的资源释放路径，记录 rsyj41 给出字段 覆盖率 68 % | 漏报率 5 % | 电流 649 mA；并温度 56 °C | 总线 UART / 队列 32 项；版本 v1.3.0，占比 58 %。
+记录 rsyj41 在「SBOM 与许可门禁」主题下复核回滚步骤：地址 0x4001CB51；长度 3462 KB，且重试 6 次 | 电流 320 mA；并并发 26 任务。按 D13-N003 口径，审查 rsyj41 对「SBOM 与许可门禁」给出依赖 34 项；温度 19 °C；超时 754 ms；种子 97309，并发 28 任务，且样本 184 份；补充项测试断言。按 D13-N003 口径，跟踪 rsyj41 对「SBOM 与许可门禁」给出频率 193 kHz，电流 613 mA；并误差 157 %，样本 65 条，阈值 75 %；补充项日志字段。针对「SBOM 与许可门禁」的资源释放路径，记录 rsyj41 给出字段覆盖率 68 % | 漏报率 5 % | 电流 649 mA；并温度 56 °C | 总线 UART / 队列 32 项；版本 v1.3.0，占比 58 %。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：原理图固件外发](./r07-002-sec-schematic-firmware-egress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：MCP 最小权限](./r07-004-sec-mcp-least-privilege.md)

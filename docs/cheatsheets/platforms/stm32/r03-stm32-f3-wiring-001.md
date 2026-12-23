@@ -1,18 +1,16 @@
 ---
-title: "STM32F3 模块接线速查表：I2C 多从机并联与地址冲突（STM32F303RCT6 · R03-001）"
-description: "STM32F3 模块接线速查表：I2C 多从机并联与地址冲突；适用 STM32F303RCT6 与 STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F3 模块接线速查表：I2C 多从机并联与地址冲突（STM32F303RCT6）"
+description: "STM32F3 模块接线速查表：I2C 多从机并联与地址冲突；适用 STM32F303RCT6 与 STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
   - "series/stm32-f3"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
 series: "stm32-f3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F3 / STM32F303RCT6 / STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F3 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F3 模块接线速查表：I2C 多从机并联与地址冲突（STM32F303RCT6 · R03-001）
+# STM32F3 模块接线速查表：I2C 多从机并联与地址冲突（STM32F303RCT6）
 
-> **适用型号/版本**：STM32F3（代表：STM32F303RCT6）｜ **SDK/工具链**：STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32F3（代表：STM32F303RCT6）｜ **SDK/工具链**：STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,11 +44,11 @@ sources:
 5. **I2C 多从机并联与地址冲突｜电平转换与保护**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 多从机并联与地址冲突｜四类总线接线交叉比对**：同页还需比对 SPI：PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/ADC）；UART：PA1/PA2/PA3（TIM2_CH2/3/4，USART2）；CAN：PA11 CAN_RX / PA12 CAN_TX（按 AF 表）；防止同一排针/跳帽并占用或电平冲突。
 7. **I2C 多从机并联与地址冲突｜典型模块接线示例**：旋转编码器 EC11（TIM2 编码器模式 PA0/PA1）、PWM 调光 LED（TIM1_CH1 PA8）、舵机 SG90（TIM1_CH2 PA9 50 Hz）；按模块数据手册复核引脚顺序与电平，先空载量电压再插模块。
-8. **I2C 多从机并联与地址冲突｜驱动设置与软件配合**：HAL_I2C_Master_Receive() 与 I2C_ICR 配合设置引脚方向/开漏/上下拉/波特率/模式；HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 出现时先断线量电平，再查寄存器与日志。
+8. **I2C 多从机并联与地址冲突｜驱动设置与软件配合**：HAL_I2C_Master_Receive 与 I2C_ICR 配合设置引脚方向/开漏/上下拉/波特率/模式；HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） 出现时先断线量电平，再查寄存器与日志。
 9. **I2C 多从机并联与地址冲突｜时钟/终端/走线约束**：发送地址左移 1 位（7-bit）；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **I2C 多从机并联与地址冲突｜多模块冲突规划**：并使用 无源蜂鸣器（TIM3_CH1 PA6） 与 继电器模块（PB1 推挽 + 三极管） 时列出各自占用引脚/地址/片选/总线实例；复核 I2C_RXDR 冲突并分配独立 CS/中断/电源使能。
+10. **I2C 多从机并联与地址冲突｜多模块冲突规划**：并使用无源蜂鸣器（TIM3_CH1 PA6） 与继电器模块（PB1 推挽 + 三极管） 时列出各自占用引脚/地址/片选/总线实例；复核 I2C_RXDR 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 多从机并联与地址冲突｜测量、抓包与复用复核**：用 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler 核实设置，用示波器/逻辑分析仪看 PA9 SCL / PA10 SDA（I2C2 按 AF 表） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
-12. **I2C 多从机并联与地址冲突｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32F3 系列 Datasheet Pin Definitions 与 OPAMP/COMP 模拟引脚表 与 ST STM32CubeF3 v1.11.x HAL/LL Drivers Documentation；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
+12. **I2C 多从机并联与地址冲突｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32F3 系列 Datasheet Pin Definitions 与 OPAMP/COMP 模拟引脚表与 ST STM32CubeF3 v1.11.x HAL/LL Drivers Documentation；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F3 HAL · STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x · R03-001
+/* STM32Cube STM32F3 HAL · STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x · 
  * 主题: I2C 多从机并联与地址冲突 | 适用: STM32F303RCT6 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f3xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-处理 STM32F3（STM32F303RCT6）的「I2C 多从机并联与地址冲突」时，把 PB6/PB7（I2C1/TIM4） 作为入口、PB6 SCL / PB7 SDA（I2C1） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F3（STM32F303RCT6）的「I2C 多从机并联与地址冲突」时，把 PB6/PB7（I2C1/TIM4） 作为入口、PB6 SCL / PB7 SDA（I2C1） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_i2c_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 多从机并联与地址冲突」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32F303RCT6）：围绕「I2C 多从机并联与地址冲突」在 PB6/PB7（I2C1/TIM4） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并比对 `I2C_ICR` 的读回值。
-- 任务 B：以 PB6 SCL / PB7 SDA（I2C1） 作交叉查验，对照 `I2C_RXDR` 与 `PB6/PB7（I2C1/TIM4）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 PB6 SCL / PB7 SDA（I2C1） 作交叉查验，对照 `I2C_RXDR` 与 `PB6/PB7（I2C1/TIM4）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_ARLO（多主仲裁丢失）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F303RCT6｜SDK STM32CubeF3 v1.11.x｜文档 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32F303RCT6｜SDK STM32CubeF3 v1.11.x｜文档 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32F3 | STM32F303RCT6
+#  复核命令单 | STM32F3 | STM32F303RCT6
 # 主题: I2C 多从机并联与地址冲突 | 总线: I2C | 焦点: PB6/PB7（I2C1/TIM4）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f3x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB6/PB7（I2C1/TIM4）；PB6 SCL / PB7 SDA（I2C1） | PB6/PB7（I2C1/TIM4） / PB6 SCL / PB7 SDA（I2C1） 复用与电平核对 | R03-001-P450 |
-| 寄存器与标志 | I2C_ICR / I2C_TXDR | 示例地址 0x26；按 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册 读回 | R03-001-R914 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T835 |
-| 错误注入与恢复 | HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） | 轮询超时 39 ms；清标志后重试并记录波形 | R03-001-E443 |
-| 复核命令与证据 | `arm-none-eabi-gcc --version` | STM32F303RCT6；保留日志/抓包/寄存器读回 | R03-001-C927 |
+| 本页引脚组合 | PB6/PB7（I2C1/TIM4）；PB6 SCL / PB7 SDA（I2C1） | PB6/PB7（I2C1/TIM4） / PB6 SCL / PB7 SDA（I2C1） 复用与电平核对 | |
+| 寄存器与标志 | I2C_ICR / I2C_TXDR | 示例地址 0x26；按 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） | 轮询超时 39 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-gcc --version` | STM32F303RCT6；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：PB6/PB7（I2C1/TIM4） → I2C_ICR → HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常） → `arm-none-eabi-gcc --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-stm32-f3-i2c-6716；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x2A 0xAC 0xE5 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V523 |
-| V2 | `[S] 0x55 0x8C 0xF2 0xF7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V277 |
-| V3 | `[S] 0x52 0x80 0x98 0xAC [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V163 |
-| V4 | `[S] 0x45 0xE2 0x47 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V886 |
-| V5 | `[S] 0x68 0x68 0xE3 0xD4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V100 |
-| V6 | `[S] 0x3D 0x6D 0x7F 0x12 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V074 |
-| V7 | `[S] 0x5B 0x95 0x36 0xF9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V322 |
-| V8 | `[S] 0x54 0x71 0x84 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V688 |
+| V1 | `[S] 0x2A 0xAC 0xE5 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x55 0x8C 0xF2 0xF7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x52 0x80 0x98 0xAC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x45 0xE2 0x47 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x68 0x68 0xE3 0xD4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3D 0x6D 0x7F 0x12 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x5B 0x95 0x36 0xF9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x54 0x71 0x84 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x26; SPEED=400000; BITRATE=375k; SAMPLE=84; TIMEOUT_MS=39
-echo 'R03-001 i2c stm32-f3 445010'
+echo ' i2c stm32-f3 445010'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-001 i2c stm32-f3 445010'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-f3-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-f3-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f3-wiring-002.md)
+- [上一轮同类速查表](./r02-stm32-f3-wiring-001.md)
+
+---
+
+**上一篇**：[STM32F3 工具链命令速查表：SPI DMA 吞吐测试与性能命令（STM32F302R8T6](./r03-stm32-f3-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F3 模块接线速查表：I2C 电平转换模块 3.3V/5V 接线（STM32F303V](./r03-stm32-f3-wiring-002.md)

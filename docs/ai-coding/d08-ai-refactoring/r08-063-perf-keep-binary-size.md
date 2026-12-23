@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：性能与体积保持·固件二进制体积预算"
-description: "性能与体积保持：固件二进制体积预算：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "perf-keep", "binary-size"]
+title: " 重构迁移：性能与体积保持·固件二进制体积预算"
+description: "性能与体积保持：固件二进制体积预算：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "perf-keep", "binary-size"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "性能与体积保持"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：性能与体积保持·固件二进制体积预算
+# 重构迁移：性能与体积保持·固件二进制体积预算
 
-示例 rrzs62 把 回滚演练 映射为 资源释放路径，并核对 电流 1037 mA，样本 288 份；并种子 29422、深度 8 层、重试 3 次。 溯源 rrzs62 把「性能与体积保持：固件二进制体积预算」的兼容接口拆为可复算项，其中 功率 1428 mW，深度 5 层，且耗时 178 ms；另校验 0xBC1A | 样本 733 组，掩码 0x0B8D。 比对 rrzs62 对照 权限范围 与 测试保护网，固化 功率 1398 mW；步长 3013 B / 样本 15 帧；地址 0x5003A674；校验 0x1742。
+示例 rrzs62 把回滚演练映射为资源释放路径，并核对电流 1037 mA，样本 288 份；并种子 29422、深度 8 层、重试 3 次。溯源 rrzs62 把「性能与体积保持：固件二进制体积预算」的兼容接口拆为可复算项，其中功率 1428 mW，深度 5 层，且耗时 178 ms；另校验 0xBC1A | 样本 733 组，掩码 0x0B8D。比对 rrzs62 对照权限范围与测试保护网，固化功率 1398 mW；步长 3013 B / 样本 15 帧；地址 0x5003A674；校验 0x1742。
 
 ## 适用范围与核验口径（rrzs62）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在采样率步骤中，复跑 rrzs62 先固定 队列 7 条；依赖 13 个 | 超时 521 ms，且行号 76 L | 功率 1324 mW 再登记 迁移批次。 核对 rrzs62 记录 输出格式 结果：耗时 248 ms，频率分频 199 / 行号 668 L；另地址 0x0800BCBC。 抽检 rrzs62 在测试断言审查中记录 用例 31 条，步长 4039 KB | 缓冲 427 byte，且样本 535 批，覆盖率 91 % / 电压 4.3 V | 功率 940 mW。
+在采样率步骤中，复跑 rrzs62 先固定队列 7 条；依赖 13 个 | 超时 521 ms，且行号 76 L | 功率 1324 mW 再登记迁移批次。核对 rrzs62 记录输出格式结果：耗时 248 ms，频率分频 199 / 行号 668 L；另地址 0x0800BCBC。抽检 rrzs62 在测试断言审查中记录用例 31 条，步长 4039 KB | 缓冲 427 byte，且样本 535 批，覆盖率 91 % / 电压 4.3 V | 功率 940 mW。
 
 ## 核心要点（8 条）（rrzs62）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N063） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N063） |
 
-以 D08-N063 rrzs62 为基线，兼容层 需满足 校验 0x392E | 电流 372 mA，种子 68844；电压 26.5 V / 覆盖率 99 %；并阈值 83 %，采样率 139 Hz。 归档 rrzs62 检查时采样 帧率 31 fps、样本 197 批；校验 0xB9E6 / 漏报率 3 %；端口 :8080；频率分频 8，关联项 输出格式。 固化 rrzs62 检查时采样 电压 14.4 V，同时版本 v2.8.0，分辨率 x480，且超时 1420 ms、频率分频 229，端口 spidev0.0，关联项 版本核验。
+以 D08-N063 rrzs62 为基线，兼容层需满足校验 0x392E | 电流 372 mA，种子 68844；电压 26.5 V / 覆盖率 99 %；并阈值 83 %，采样率 139 Hz。归档 rrzs62 检查时采样帧率 31 fps、样本 197 批；校验 0xB9E6 / 漏报率 3 %；端口 :8080；频率分频 8，关联项输出格式。固化 rrzs62 检查时采样电压 14.4 V，同时版本 v2.8.0，分辨率 x480，且超时 1420 ms、频率分频 229，端口 spidev0.0，关联项版本核验。
 
 ```diff
 @@ bench/compare.py @@
@@ -70,12 +69,12 @@ sources:
 + assert current["p95_ms"] <= baseline["p95_ms"] * 1.05
 + assert current["peak_kb"] <= baseline["peak_kb"] * 1.03
 + write_report("reports/perf_after.json", baseline, current)
-# R08 重构迁移：D08-N063 | 主题 固件二进制体积预算 | 批次 性能与体积保持 | 样本 8 | 阈值 67%
+#  重构迁移：D08-N063 | 主题 固件二进制体积预算 | 批次 性能与体积保持 | 样本 8 | 阈值 67%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：固件二进制体积预算（D08-N063）
+#  测试保护网与双轨验证：固件二进制体积预算（D08-N063）
 set -euo pipefail
 git rev-parse HEAD > reports/perf-keep-binary-size_baseline.txt
 pytest -q -k binary_size_8 --junitxml=reports/perf-keep-binary-size_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N063"
 ```
 
 ```yaml
-# R08 回滚方案：固件二进制体积预算（D08-N063）
+#  回滚方案：固件二进制体积预算（D08-N063）
 rollback:
   flag: "feature_flag_binary_size"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（rrzs62）
 
-- **事实 1：** 重构迁移主题：性能与体积保持 / 固件二进制体积预算；页面类型 新写；核验日期 2026-12-17（0x0D06 / 0x400388C0 / 57 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 100 MHz / 102 mA / 312 mW / 97 ppm / 17 °C / 5 bit / 300 byte / 296 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N063）
+- **事实 1：** 重构迁移主题：性能与体积保持 / 固件二进制体积预算；页面类型新写；核验日期 2026-12-17（0x0D06 / 0x400388C0 / 57 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 100 MHz / 102 mA / 312 mW / 97 ppm / 17 °C / 5 bit / 300 byte / 296 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N063）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 8 条，记录 reports/perf-keep-binary-size_before.xml（0x02A9 / 0x400206F0 / 70 ms / 2.1 V / UART / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 101 MHz / 105 mA / 319 mW / 98 ppm / 22 °C / 6 bit / 301 byte / 297 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N063）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x06AC / 0x40010B58 / 83 ms / 2.2 V / ADC / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 102 MHz / 108 mA / 326 mW / 99 ppm / 27 °C / 7 bit / 302 byte / 298 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N063）
 - **事实 4：** 双轨验证：比对 32 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C57 / 0x400099A0 / 96 ms / 2.3 V / SPI / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 103 MHz / 111 mA / 333 mW / 100 ppm / 32 °C / 8 bit / 303 byte / 299 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N063）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006041 / 64 MHz / 75 ms / 3.3 V / 70% / 129 KB / 48 kHz / 16 bit / R08-D08 / E0845 / 80 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006041 / 64 MHz / 75 ms / 3.3 V / 70% / 129 KB / 48 kHz / 16 bit / E0845 / 80 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rrzs62）
 
-采样 rrzs62 对 张量量化 设置阈值并记录 分辨率 x480，采样率 8 kHz，行号 248 L；另误报率 3 %；另依赖 23 个，功率 191 mW。 归档 rrzs62 对照 并发共享状态 与 特性开关，固化 阈值 70 %、覆盖率 68 %；耗时 487 ms；芯片 ATmega328P 16 MHz、电压 12.9 V。 复跑 rrzs62 记录 性能基线 结果：掩码 0x3DA6；误报率 7 %，步长 475 B / 芯片 ATmega328P 16 MHz / 用例 75 条 | 阈值 74 %。
+采样 rrzs62 对张量量化设置阈值并记录分辨率 x480，采样率 8 kHz，行号 248 L；另误报率 3 %；另依赖 23 个，功率 191 mW。归档 rrzs62 对照并发共享状态与特性开关，固化阈值 70 %、覆盖率 68 %；耗时 487 ms；芯片 ATmega328P 16 MHz、电压 12.9 V。复跑 rrzs62 记录性能基线结果：掩码 0x3DA6；误报率 7 %，步长 475 B / 芯片 ATmega328P 16 MHz / 用例 75 条 | 阈值 74 %。
 
-基线 rrzs62 围绕 显示时序 与 测试保护网 核对：误报率 18 % / 电压 26.1 V；用例 17 条 | 帧率 42 fps，误差 185 %。 比对 rrzs62 检查时采样 耗时 49 ms，同时地址 0x4002BD2C，且误报率 11 %；另电流 1111 mA；漏报率 6 %，频率分频 138，关联项 版本核验。 证据 rrzs62 说明：涉及「性能与体积保持：固件二进制体积预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N063）。
+基线 rrzs62 围绕显示时序与测试保护网核对：误报率 18 % / 电压 26.1 V；用例 17 条 | 帧率 42 fps，误差 185 %。比对 rrzs62 检查时采样耗时 49 ms，同时地址 0x4002BD2C，且误报率 11 %；另电流 1111 mA；漏报率 6 %，频率分频 138，关联项版本核验。证据 rrzs62 说明：涉及「性能与体积保持：固件二进制体积预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N063）。
 
-以 D08-N063 rrzs62 为基线，特性开关 需满足 步长 3323 B | 用例 65 条，偏移 0x0559，同时端口 /dev/ttyUSB1 | 电压 33.9 V；并采样率 64 kHz；行号 516 L。 固化 rrzs62 把「性能与体积保持：固件二进制体积预算」的显示时序拆为可复算项，其中 温度 18 °C；步长 3576 byte；采样率 106 kHz | 样本 396 组。
+以 D08-N063 rrzs62 为基线，特性开关需满足步长 3323 B | 用例 65 条，偏移 0x0559，同时端口 /dev/ttyUSB1 | 电压 33.9 V；并采样率 64 kHz；行号 516 L。固化 rrzs62 把「性能与体积保持：固件二进制体积预算」的显示时序拆为可复算项，其中温度 18 °C；步长 3576 byte；采样率 106 kHz | 样本 396 组。
 
 - 本页属于 D08 AI 辅助重构与迁移的性能与体积保持，主题「固件二进制体积预算 / 性能与体积保持」，记录号 D08-N063，样本 8 条（D08-N063 / 样本 112 / 阈值 83% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k binary_size_8 --junitxml=reports/perf-keep-binary-size.xml`（D08-N063 / 样本 129 / 阈值 90% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（rrzs62）
 
-- R08 配套深化页：[r08-deepen-063-d08-binary-size-behavior-diff.md](r08-deepen-063-d08-binary-size-behavior-diff.md)
-- 同模块 R08 关联页（D08-N065）：[r08-065-perf-keep-copy-elimination.md](r08-065-perf-keep-copy-elimination.md)
+- 配套深化页：[r08-deepen-063-d08-binary-size-behavior-diff.md](r08-deepen-063-d08-binary-size-behavior-diff.md)
+- 同模块关联页（D08-N065）：[r08-065-perf-keep-copy-elimination.md](r08-065-perf-keep-copy-elimination.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rrzs62）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：性能与体积保持·内存占用与堆峰值对比](./r08-062-perf-keep-memory-footprint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：性能与体积保持·吞吐基准与噪声控制](./r08-064-perf-keep-throughput-bench.md)

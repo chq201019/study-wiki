@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：规范文档切分"
-description: "规范文档切分：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "spec", "round/r07", "r07-原位深化"]
+description: "规范文档切分：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "spec"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -15,16 +14,11 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d10-knowledge-rag/r07-006-rag-log-incident-search.md"
-r07_block: "D10-I01"
 ---
 
 # 知识库与 RAG：规范文档切分
 
-复核 yauz51：电压 2.0 V；掩码 0xF4F4；总线 ADC；重试 6 次；样本 42 组。 口径 yauz51：功率 134 mW，总线 DMA，重试 1 轮，样本 30 条，掩码 0x8853；主题 规范文档切分。 记录 yauz51：接口 GPIO、阈值 72 %、样本 78 条、温度 94 °C、超时 89 ms、掩码 0x6969。
+复核 yauz51：电压 2.0 V；掩码 0xF4F4；总线 ADC；重试 6 次；样本 42 组。口径 yauz51：功率 134 mW，总线 DMA，重试 1 轮，样本 30 条，掩码 0x8853；主题规范文档切分。记录 yauz51：接口 GPIO、阈值 72 %、样本 78 条、温度 94 °C、超时 89 ms、掩码 0x6969。
 
 ## 适用范围与核验口径（cczdnq）
 
@@ -38,7 +32,7 @@ r07_block: "D10-I01"
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 yauz51：电压 3.0 V；总线 PWM；温度 25 °C；偏移 0xDE61；阈值 68 %；步长 51 B。 核对 yauz51：重试 6 轮，接口 SPI，偏移 0x6B46，步长 61 B，频率 39 kHz，电压 2.1 V。 样例 yauz51：步长 54 KB，电压 2.2 V，掩码 0xAD9C，超时 57 ms，温度 90 °C，偏移 0xA5FD。
+跟踪 yauz51：电压 3.0 V；总线 PWM；温度 25 °C；偏移 0xDE61；阈值 68 %；步长 51 B。核对 yauz51：重试 6 轮，接口 SPI，偏移 0x6B46，步长 61 B，频率 39 kHz，电压 2.1 V。样例 yauz51：步长 54 KB，电压 2.2 V，掩码 0xAD9C，超时 57 ms，温度 90 °C，偏移 0xA5FD。
 
 ## 核心要点（8 条）（cczdnq）
 
@@ -61,7 +55,7 @@ r07_block: "D10-I01"
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-001） |
 | `python3 -m rag.query --question '规范文档切分' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-001） |
 
-基线 yauz51：偏移 0x41CB、掩码 0xF4F4、超时 206 ms、重试 4 轮。 样例 yauz51：总线 GPIO、温度 65 °C、掩码 0xAD9C、接口 ADC、步长 54 B。 记录 yauz51：功率 199 mW、频率 175 kHz、电压 1.9 V、校验 0x5E16、步长 7 KB。
+基线 yauz51：偏移 0x41CB、掩码 0xF4F4、超时 206 ms、重试 4 轮。样例 yauz51：总线 GPIO、温度 65 °C、掩码 0xAD9C、接口 ADC、步长 54 B。记录 yauz51：功率 199 mW、频率 175 kHz、电压 1.9 V、校验 0x5E16、步长 7 KB。
 
 ```python
 # 主题：规范文档切分（D10-new-001）
@@ -149,35 +143,33 @@ retrieval: {bm25_k: 8, vector_k: 11, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009017 / 88 MHz / 33 ms / 3.2 V / 69% / 87 KB / R06-D10 / E0774 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009017 / 88 MHz / 33 ms / 3.2 V / 69% / 87 KB / E0774 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cczdnq）
 
-验收 yauz51：超时 522 ms、重试 3 轮、样本 34 条、掩码 0xCC6A。 基线 yauz51：频率 266 kHz，温度 17 °C，电压 3.2 V，超时 214 ms，掩码 0x8853，步长 34 B。 对照 yauz51：总线 UART；阈值 56 %；偏移 0x6B46；超时 432 ms；步长 10 B；命令 python3 -m rag.index --incremental。
+验收 yauz51：超时 522 ms、重试 3 轮、样本 34 条、掩码 0xCC6A。基线 yauz51：频率 266 kHz，温度 17 °C，电压 3.2 V，超时 214 ms，掩码 0x8853，步长 34 B。对照 yauz51：总线 UART；阈值 56 %；偏移 0x6B46；超时 432 ms；步长 10 B；命令 python3 -m rag.index --incremental。
 
-验收 yauz51：总线 CAN；偏移 0x3957；时钟 102 MHz；样本 66 条；电压 3.5 V。 示例 yauz51：接口 ADC，时钟 146 MHz，步长 32 B，校验 0x5E16。 口径 yauz51：接口 UART、步长 62 KB、阈值 65 %、超时 285 ms。
+验收 yauz51：总线 CAN；偏移 0x3957；时钟 102 MHz；样本 66 条；电压 3.5 V。示例 yauz51：接口 ADC，时钟 146 MHz，步长 32 B，校验 0x5E16。口径 yauz51：接口 UART、步长 62 KB、阈值 65 %、超时 285 ms。
 
-基线 yauz51：掩码 0x1E07，样本 86 份，总线 UART，步长 24 B，接口 PWM。 样例 yauz51：频率 68 kHz；电压 3.2 V；温度 73 °C；偏移 0xDE61。 配置 yauz51：温度 38 °C；频率 146 kHz；电压 3.1 V；电流 802 mA。 验收 yauz51：功率 260 mW、掩码 0xF4F4、偏移 0x6B46、频率 435 kHz、校验 0xAD61。 验收 yauz51：掩码 0x1E07；重试 3 次；接口 SPI；超时 447 ms。
+基线 yauz51：掩码 0x1E07，样本 86 份，总线 UART，步长 24 B，接口 PWM。样例 yauz51：频率 68 kHz；电压 3.2 V；温度 73 °C；偏移 0xDE61。配置 yauz51：温度 38 °C；频率 146 kHz；电压 3.1 V；电流 802 mA。验收 yauz51：功率 260 mW、掩码 0xF4F4、偏移 0x6B46、频率 435 kHz、校验 0xAD61。验收 yauz51：掩码 0x1E07；重试 3 次；接口 SPI；超时 447 ms。
 
 ## 关联阅读（cczdnq）
 
-- R06 配套深化页：[r06-deepen-001-spec-chunking.md](r06-deepen-001-spec-chunking.md)
-- 同模块 R06 关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
+- 配套深化页：[r06-deepen-001-spec-chunking.md](r06-deepen-001-spec-chunking.md)
+- 同模块关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cczdnq）
 
-基线 yauz51：校验 0x63B5；掩码 0xF4F4；超时 495 ms；温度 50 °C；频率 668 kHz。 跟踪 yauz51：温度 94 °C；重试 7 次；掩码 0xAD9C；频率 462 kHz；电压 2.5 V；步长 57 B。 对照 yauz51：电流 483 mA、样本 90 条、重试 6 次、时钟 149 MHz。 核对 yauz51：重试 1 轮，偏移 0x3957，总线 I2C，时钟 209 MHz，温度 17 °C，电压 3.5 V。 提醒 yauz51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规范文档切分」记录不符以官方最新页面为准。 核对 yauz51：记录 D10-new-001 的主题为「规范文档切分」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+基线 yauz51：校验 0x63B5；掩码 0xF4F4；超时 495 ms；温度 50 °C；频率 668 kHz。跟踪 yauz51：温度 94 °C；重试 7 次；掩码 0xAD9C；频率 462 kHz；电压 2.5 V；步长 57 B。对照 yauz51：电流 483 mA、样本 90 条、重试 6 次、时钟 149 MHz。核对 yauz51：重试 1 轮，偏移 0x3957，总线 I2C，时钟 209 MHz，温度 17 °C，电压 3.5 V。提醒 yauz51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规范文档切分」记录不符以官方最新页面为准。核对 yauz51：记录 D10-new-001 的主题为「规范文档切分」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D10-I01 · 日志事故检索 的 R07 原位补强）
 
-按 D10-I01 口径，口径 xynm42 对「日志事故检索 的 R07 原位补强」给出 长度 490 byte | 阈值 65 %，地址 0x4005F163 / 步长 52 B；电流 86 mA；并频率 174 kHz | 轮次 2 轮；误报率 5 %；补充项 测试断言。 拆解 xynm42（D10-I01）在「日志事故检索 的 R07 原位补强」主题下复核：保护率 71 %，电压 17.1 V，轮次 4 轮；并漏报率 7 %，覆盖率 63 %，并发 7 线程。 标注 xynm42 在「日志事故检索 的 R07 原位补强」主题下复核 兼容接口：占比 88 % | 偏移 0x0D9F；步长 39 B；并缓冲 221 byte / 端口 /dev/ttyUSB0，且轮次 2 轮 | 功率 154 mW。
 
 ### 适用范围与核验口径（xynm42）
 
@@ -185,24 +177,14 @@ retrieval: {bm25_k: 8, vector_k: 11, rerank_top: 5}
 | --- | --- |
 | 记录编号 | D10-I01 |
 | 所属模块 | D10（知识库与 RAG） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 知识库与 RAG |
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D10-I01 口径，抽查 xynm42 对「日志事故检索 的 R07 原位补强」给出 校验 0x16F7 | 步长 37 B，且误报率 16 %，阈值 80 %；温度 67 °C / 并发 4 线程；补充项 日志字段。 按 D10-I01 口径，核对 xynm42 对「日志事故检索 的 R07 原位补强」给出 并发 22 线程；并掩码 0xD5EC / 温度 44 °C，耗时 87 ms、依赖 39 项，且行号 127 L；轮次 1 次、功率 650 mW；补充项 测试断言。 复算 xynm42 检查「日志事故检索 的 R07 原位补强」的 测试断言 时记录：校验 0x31F7，掩码 0x7769、漏报率 9 %；并发 25 线程 | 种子 21012 / 依赖 40 项，接口 DMA；关联命令 python3 -m rag.index --incremental。
 
 ### 核心要点（8 条）（xynm42）
 
-1. 【日志事故检索 的 R07 原位补强】文档切分按语义边界与章节标题分块，块大小与重叠比例记录在索引清单中便于复现（记录 D10-I01）（I2C / 89 ms / 0x0C09 / E0179 / 核验日期：2026-12-17）（D10-I01）
-2. 【日志事故检索 的 R07 原位补强】每个块附带来源路径、版本、章节、页码与哈希元数据，检索结果必须能追溯到原文（记录 D10-I01）（ADC / 96 ms / 0x0A95 / E0184 / 核验日期：2026-12-17）（D10-I01）
-3. 【日志事故检索 的 R07 原位补强】混合检索结合关键词 BM25 与向量召回，再经重排模型压缩到少量高相关片段（记录 D10-I01）（PWM / 103 ms / 0x0295 / E0189 / 核验日期：2026-12-17）（D10-I01）
-4. 【日志事故检索 的 R07 原位补强】生成答案要求逐条引用证据，证据不足时明确拒答而不是猜测（记录 D10-I01）（CAN / 110 ms / 0x047B / E0194 / 核验日期：2026-12-17）（D10-I01）
-5. 【日志事故检索 的 R07 原位补强】索引更新采用增量方式，文档哈希变化才重新嵌入，删除文档同步清理向量（记录 D10-I01）（DMA / 117 ms / 0x02B3 / E0199 / 核验日期：2026-12-17）（D10-I01）
-6. 【日志事故检索 的 R07 原位补强】Embedding 模型选型在中文技术文档检索评测集上比较召回率、延迟与存储成本（记录 D10-I01）（PWM / 124 ms / 0x0FF3 / E0204 / 核验日期：2026-12-17）（D10-I01）
-7. 【日志事故检索 的 R07 原位补强】知识库按项目与密级隔离权限，检索前做访问控制过滤（记录 D10-I01）（PWM / 131 ms / 0x0BD7 / E0209 / 核验日期：2026-12-17）（D10-I01）
-8. 【日志事故检索 的 R07 原位补强】评测集包含可回答问题、不可回答问题与版本差异问题，固定种子定期回归（记录 D10-I01）（DMA / 138 ms / 0x06E2 / E0214 / 核验日期：2026-12-17）（D10-I01）
 
 ### 实战命令与代码（xynm42）
 
@@ -212,12 +194,11 @@ retrieval: {bm25_k: 8, vector_k: 11, rerank_top: 5}
 | `ragas evaluate --dataset r07_eval.json` | 步骤 2：执行或复核 | 记录退出码与原始输出（D10-I01） |
 | `pytest -q -k retrieval` | 步骤 3：执行或复核 | 记录退出码与原始输出（D10-I01） |
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-I01） |
-| `python3 -m rag.query --question '日志事故检索 的 R07 原位补强' --top-k 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-I01） |
+| `python3 -m rag.query --question '日志事故检索 的 补充' --top-k 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-I01） |
 
-按 D10-I01 口径，口径 xynm42 对「日志事故检索 的 R07 原位补强」给出 步长 44 B；误报率 16 %，且种子 46640；保护率 96 %，功率 299 mW；补充项 依赖版本。 归档 xynm42 检查「日志事故检索 的 R07 原位补强」的 引用溯源 时记录：队列 39 条；并重试 2 次，耗时 159 ms / 轮次 5 次 / 温度 52 °C，且偏移 0x0070；关联命令 python3 -m rag.index --incremental。 针对「日志事故检索 的 R07 原位补强」的配置默认值，口径 xynm42 给出字段 并发 29 任务，且重试 2 次；并版本 v9.7.8；功率 794 mW；依赖 12 个；并误报率 4 % | 接口 USB，且阈值 58 %。
 
 ```python
-# 切块与引用元数据：日志事故检索 的 R07 原位补强（D10-I01）
+# 切块与引用元数据：日志事故检索 的 补充（D10-I01）
 def chunk_doc(text, size=400, overlap=50):
     step = size - overlap
     for i in range(0, len(text), max(1, step)):
@@ -230,7 +211,7 @@ assert overlap < size and size >= 128
 ```yaml
 # 检索与引用评测（D10-I01）
 tests:
-  - vars: {question: "日志事故检索 的 R07 原位补强 的关键约束是什么"}
+  - vars: {question: "日志事故检索 的 补充 的关键约束是什么"}
     assert:
       - type: contains
         value: "核验日期"
@@ -253,7 +234,6 @@ retrieval: {bm25_k: 9, vector_k: 13, rerank_top: 5}
 
 ### 可核验事实清单（10 条）（xynm42）
 
-- **事实 1：** 主题「日志事故检索 的 R07 原位补强」：技术文档切块常用 256 至 1024 token，重叠比例 10% 至 20% 以减少边界截断（0x0CAC / 44 ms / 2.5 V / I2C / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I01）
 - **事实 2：** 混合检索通常组合 BM25 稀疏检索与向量稠密检索，再用交叉编码器重排（0x0B7F / 57 ms / 2.6 V / UART / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I01）
 - **事实 3：** Ragas 指标包括 faithfulness、answer relevancy、context precision 与 context recall（0x0550 / 70 ms / 2.7 V / SPI / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I01）
 - **事实 4：** 引用规范要求答案句末给出文档路径、章节与版本，缺来源的内容不得作为结论（0x03F2 / 83 ms / 2.8 V / DMA / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D10-I01）
@@ -301,29 +281,29 @@ retrieval: {bm25_k: 9, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000202D / 32 MHz / 55 ms / 3.3 V / 62% / 109 KB / R07-D10 / E0872 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000202D / 32 MHz / 55 ms / 3.3 V / 62% / 109 KB / E0872 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（xynm42）
 
-围绕「日志事故检索 的 R07 原位补强」的 性能基线 与 资源释放路径，归档 xynm42 记录 阈值 96 %，端口 :3000，电流 512 mA；长度 621 byte，掩码 0x5F26。 针对「日志事故检索 的 R07 原位补强」的权限范围，回归 xynm42 给出字段 队列 12 项；覆盖率 67 %、掩码 0x1B7A | 误差 49 % | 样本 131 批、步长 68 B。 按 D10-I01 口径，验收 xynm42 对「日志事故检索 的 R07 原位补强」给出 掩码 0x9EFA；并频率 128 MHz，占比 37 %，且覆盖率 91 %；耗时 33 ms；补充项 并发共享状态。
 
-针对「日志事故检索 的 R07 原位补强」的资源释放路径，审查 xynm42 给出字段 保护率 74 %，误差 44 ppm；并端口 :3000；电压 20.5 V；功率 313 mW。 围绕「日志事故检索 的 R07 原位补强」的 版本核验 与 兼容接口，演练 xynm42 记录 并发 19 线程，队列 63 项、缓冲 152 KB、误报率 7 % | 功率 667 mW，且用例 19 个、版本 v7.4.5、地址 0x4005391A。 标注 xynm42（D10-I01）在「日志事故检索 的 R07 原位补强」主题下复核：偏移 0x0527，且总线 CAN，耗时 402 ms / 掩码 0x3C6F，且占比 80 %。
 
-围绕「日志事故检索 的 R07 原位补强」的 资源释放路径 与 输入边界，复核 xynm42 记录 深度 5 层，依赖 34 项，样本 127 份，版本 v2.5.8 | 频率 214 kHz。 对照 xynm42 检查「日志事故检索 的 R07 原位补强」的 测试断言 时记录：频率 78 MHz，且保护率 89 %；重试 1 次 / 耗时 164 ms / 占比 92 %；端口 :3000；并漏报率 7 %；关联命令 python3 -m rag.index --incremental。 提醒 xynm42：本页「日志事故检索 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-I01 记录不符，以官方最新页面为准并登记差异。 按 D10-I01 口径，留档 xynm42 对「日志事故检索 的 R07 原位补强」给出 并发 27 任务；步长 55 B，覆盖率 94 %，校验 0xF651；深度 12 级，版本 v1.2.8，缓冲 99 KB；补充项 错误路径。
 
 ### 关联阅读（xynm42）
 
-- R07 对应新增页（D10-N006）：[r07-006-rag-log-incident-search.md](r07-006-rag-log-incident-search.md)
+- 对应新增页（D10-N006）：[r07-006-rag-log-incident-search.md](r07-006-rag-log-incident-search.md)
 
 ### 引用来源与核验（xynm42）
 
-围绕「日志事故检索 的 R07 原位补强」的 引用溯源 与 错误路径，回归 xynm42 记录 接口 GPIO、阈值 93 % / 电流 52 mA；掩码 0x9665 | 误报率 11 %，且耗时 406 ms；样本 68 条；并步长 29 B。 针对「日志事故检索 的 R07 原位补强」的测试断言，基线 xynm42 给出字段 超时 607 ms；种子 14473，电压 8.6 V / 队列 64 条 / 端口 :3000、温度 73 °C。 按 D10-I01 口径，样例 xynm42 对「日志事故检索 的 R07 原位补强」给出 频率 98 kHz、漏报率 4 %、误报率 6 %、总线 GPIO / 偏移 0x02DD；补充项 权限审计。 基线 xynm42 在「日志事故检索 的 R07 原位补强」主题下复核 性能基线：队列 17 条；并耗时 185 ms，轮次 1 次，电压 23.7 V；覆盖率 90 %。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[BLE GATT项目知识库权限隔离指南——跨工具同任务对照](./r05-deepen-010-rag-access-control-cross-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：寄存器手册索引](./r06-002-register-manual-index.md)

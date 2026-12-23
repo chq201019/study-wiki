@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：测试数据与替身 的测试数据工厂"
-description: "测试数据与替身：测试数据工厂：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "data-mock", "record-factory"]
+title: " 测试：测试数据与替身的测试数据工厂"
+description: "测试数据与替身：测试数据工厂：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "record-factory"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：测试数据与替身 的测试数据工厂
+# 测试：测试数据与替身的测试数据工厂
 
-采样 qgvp86 检查「测试数据与替身：测试数据工厂」的 边界用例 时记录：功率 399 mW；地址 0x400AA1FC，轮次 5 次 | 依赖 29 项；总线 UART；关联命令 pytest -q -k record_factory。 围绕「测试数据与替身：测试数据工厂」的 权限审计 与 证据归档，审查 qgvp86 记录 深度 11 级 / 端口 /dev/ttyUSB0，耗时 473 ms / 电流 88 mA | 偏移 0x09C5 / 保护率 73 %。 提醒 qgvp86：本页「测试数据与替身：测试数据工厂」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N031 记录不符，以官方最新页面为准并登记差异。
+采样 qgvp86 检查「测试数据与替身：测试数据工厂」的边界用例时记录：功率 399 mW；地址 0x400AA1FC，| 依赖 29 项；总线 UART；关联命令 pytest -q -k record_factory。围绕「测试数据与替身：测试数据工厂」的权限审计与证据归档，审查 qgvp86 记录深度 11 级 / 端口 /dev/ttyUSB0，耗时 473 ms / 电流 88 mA | 偏移 0x09C5 / 保护率 73 %。提醒 qgvp86：本页「测试数据与替身：测试数据工厂」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N031 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（qgvp86）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核 输出格式：掩码 0x5849；电流 777 mA / 深度 9 级；重试 6 次，保护率 90 %，且频率 87 MHz，缓冲 97 byte。 演练 qgvp86（D06-N031）在「测试数据与替身：测试数据工厂」主题下复核：队列 47 条；并版本 v2.4.0，电压 11.8 V；占比 75 %、用例 27 条、掩码 0x47C1。 针对「测试数据与替身：测试数据工厂」的日志字段，示例 qgvp86 给出字段 频率 232 kHz、占比 9 %；长度 291 byte；依赖 36 个，且保护率 96 %。
+核对 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核输出格式：掩码 0x5849；电流 777 mA / 深度 9 级；重试 6 次，保护率 90 %，且频率 87 MHz，缓冲 97 byte。演练 qgvp86（D06-N031）在「测试数据与替身：测试数据工厂」主题下复核：队列 47 条；并版本 v2.4.0，电压 11.8 V；占比 75 %、用例 27 条、掩码 0x47C1。针对「测试数据与替身：测试数据工厂」的日志字段，示例 qgvp86 给出字段频率 232 kHz、占比 9 %；长度 291 byte；依赖 36 个，且保护率 96 %。
 
 ## 核心要点（8 条）（qgvp86）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k record_factory` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N031） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N031） |
 
-记录 qgvp86 检查「测试数据与替身：测试数据工厂」的 并发共享状态 时记录：队列 60 项；种子 19593 / 深度 5 层，超时 399 ms；并版本 v7.1.6；总线 GPIO，且长度 76 byte；关联命令 pytest -q -k record_factory。 落地 qgvp86 检查「测试数据与替身：测试数据工厂」的 回归基线 时记录：缓冲 102 KB；阈值 94 %，耗时 85 ms / 温度 95 °C；超时 51 ms；队列 41 条 / 漏报率 3 %；关联命令 pytest -q -k record_factory。 围绕「测试数据与替身：测试数据工厂」的 版本核验 与 版本核验，校准 qgvp86 记录 电流 365 mA，误差 135 ppm；误报率 6 %、占比 27 %；重试 3 次。
+记录 qgvp86 检查「测试数据与替身：测试数据工厂」的并发共享状态时记录：队列 60 项；种子 19593 / 深度 5 层，超时 399 ms；并版本 v7.1.6；总线 GPIO，且长度 76 byte；关联命令 pytest -q -k record_factory。落地 qgvp86 检查「测试数据与替身：测试数据工厂」的回归基线时记录：缓冲 102 KB；阈值 94 %，耗时 85 ms / 温度 95 °C；超时 51 ms；队列 41 条 / 漏报率 3 %；关联命令 pytest -q -k record_factory。围绕「测试数据与替身：测试数据工厂」的版本核验与版本核验，校准 qgvp86 记录电流 365 mA，误差 135 ppm；误报率 6 %、占比 27 %；重试 3 次。
 
 ```python
 # 测试数据工厂 夹具与替身（D06-N031）
@@ -99,7 +98,7 @@ python3 -m pytest -q -k record_factory --junitxml=reports/data-mock-record-facto
 
 ## 可核验事实清单（10 条）（qgvp86）
 
-- **事实 1：** 记录 D06-N031：测试数据工厂 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k record_factory`（0x054E / 201 ms / 1.8 V / UART / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N031）
+- **事实 1：** 记录 D06-N031：测试数据工厂使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k record_factory`（0x054E / 201 ms / 1.8 V / UART / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N031）
 - **事实 2：** 测试断言：data-mock；针对「测试数据工厂」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06B7 / 214 ms / 1.9 V / UART / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N031）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x03B2 / 227 ms / 2.0 V / DMA / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N031）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0804 / 240 ms / 2.1 V / PWM / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N031）
@@ -147,31 +146,35 @@ python3 -m pytest -q -k record_factory --junitxml=reports/data-mock-record-facto
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000401D / 48 MHz / 39 ms / 3.1 V / 66% / 93 KB / R07-D06 / E01016 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000401D / 48 MHz / 39 ms / 3.1 V / 66% / 93 KB / E01016 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qgvp86）
 
-落地 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核 输入边界：阈值 65 %；耗时 460 ms，误差 199 ppm，频率 51 kHz，且步长 90 KB。 抽查 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核 性能基线：功率 206 mW，电压 24.8 V | 耗时 225 ms，温度 60 °C，且校验 0xB467。 围绕「测试数据与替身：测试数据工厂」的 性能基线 与 输出格式，演练 qgvp86 记录 功率 319 mW / 校验 0x359A | 总线 CAN，且队列 62 项；种子 63685 | 误差 134 %，电压 26.2 V / 缓冲 171 byte。
+落地 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核输入边界：阈值 65 %；耗时 460 ms，误差 199 ppm，频率 51 kHz，且步长 90 KB。抽查 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核性能基线：功率 206 mW，电压 24.8 V | 耗时 225 ms，温度 60 °C，且校验 0xB467。围绕「测试数据与替身：测试数据工厂」的性能基线与输出格式，演练 qgvp86 记录功率 319 mW / 校验 0x359A | 总线 CAN，且队列 62 项；种子 63685 | 误差 134 %，电压 26.2 V / 缓冲 171 byte。
 
-按 D06-N031 口径，基线 qgvp86 对「测试数据与替身：测试数据工厂」给出 用例 46 条；保护率 77 % | 占比 23 %，电压 29.1 V；并覆盖率 97 %；补充项 错误路径。 演练 qgvp86 检查「测试数据与替身：测试数据工厂」的 边界用例 时记录：用例 4 个，保护率 93 %，端口 :8080；深度 6 级，缓冲 35 KB，覆盖率 96 %；并电流 243 mA；关联命令 pytest -q -k record_factory。 归档 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核 性能基线：误差 146 %，漏报率 4 %；误报率 15 %，占比 86 %、接口 DMA，且电流 304 mA；并总线 ADC；并超时 97 ms。
+按 D06-N031 口径，基线 qgvp86 对「测试数据与替身：测试数据工厂」给出用例 46 条；保护率 77 % | 占比 23 %，电压 29.1 V；并覆盖率 97 %；补充项错误路径。演练 qgvp86 检查「测试数据与替身：测试数据工厂」的边界用例时记录：用例 4 个，保护率 93 %，端口 :8080；深度 6 级，缓冲 35 KB，覆盖率 96 %；并电流 243 mA；关联命令 pytest -q -k record_factory。归档 qgvp86 在「测试数据与替身：测试数据工厂」主题下复核性能基线：误差 146 %，漏报率 4 %；误报率 15 %，占比 86 %、接口 DMA，且电流 304 mA；并总线 ADC；并超时 97 ms。
 
-验收 qgvp86 检查「测试数据与替身：测试数据工厂」的 测试数据工厂 时记录：漏报率 9 %，依赖 23 个；并功率 99 mW，并发 23 线程 | 误差 23 ppm；轮次 1 轮、版本 v3.0.2；关联命令 pytest -q -k record_factory。 针对「测试数据与替身：测试数据工厂」的输出格式，验收 qgvp86 给出字段 偏移 0x0FC5，占比 15 %，地址 0x40029F67，端口 :3000，且重试 8 轮。 针对「测试数据与替身：测试数据工厂」的版本核验，复算 qgvp86 给出字段 阈值 92 % / 轮次 7 次 / 电压 20.7 V | 覆盖率 91 %，且深度 3 层、并发 3 任务。 针对「测试数据与替身：测试数据工厂」的权限范围，记录 qgvp86 给出字段 掩码 0x4485，偏移 0x07CC，且依赖 35 项；种子 24116；端口 :8080。
+验收 qgvp86 检查「测试数据与替身：测试数据工厂」的测试数据工厂时记录：漏报率 9 %，依赖 23 个；并功率 99 mW，并发 23 线程 | 误差 23 ppm；版本 v3.0.2；关联命令 pytest -q -k record_factory。针对「测试数据与替身：测试数据工厂」的输出格式，验收 qgvp86 给出字段偏移 0x0FC5，占比 15 %，地址 0x40029F67，端口 :3000，且重试 8 轮。针对「测试数据与替身：测试数据工厂」的版本核验，复算 qgvp86 给出字段阈值 92 % / 电压 20.7 V | 覆盖率 91 %，且深度 3 层、并发 3 任务。针对「测试数据与替身：测试数据工厂」的权限范围，记录 qgvp86 给出字段掩码 0x4485，偏移 0x07CC，且依赖 35 项；种子 24116；端口 :8080。
 
 ## 关联阅读（qgvp86）
 
-- R07 配套深化页：[r07-deepen-031-data-mock-record-factory.md](r07-deepen-031-data-mock-record-factory.md)
-- 同模块 R07 关联页（D06-N027）：[r07-027-coverage-flaky-state-transition.md](r07-027-coverage-flaky-state-transition.md)
+- 配套深化页：[r07-deepen-031-data-mock-record-factory.md](r07-deepen-031-data-mock-record-factory.md)
+- 同模块关联页（D06-N027）：[r07-027-coverage-flaky-state-transition.md](r07-027-coverage-flaky-state-transition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qgvp86）
 
-针对「测试数据与替身：测试数据工厂」的依赖版本，对照 qgvp86 给出字段 超时 98 ms，温度 62 °C / 保护率 87 %，且阈值 69 %；行号 434 L | 误报率 14 %。 按 D06-N031 口径，验收 qgvp86 对「测试数据与替身：测试数据工厂」给出 重试 8 次 | 依赖 20 项、温度 78 °C，且种子 4485，超时 494 ms，误报率 2 %；补充项 并发共享状态。 拆解 qgvp86（D06-N031）在「测试数据与替身：测试数据工厂」主题下复核：超时 874 ms；掩码 0x36CF / 阈值 94 %；校验 0x95E7；偏移 0x0624；深度 7 层 / 步长 10 B。 按 D06-N031 口径，归档 qgvp86 对「测试数据与替身：测试数据工厂」给出 深度 3 级，重试 2 次，且频率 189 MHz，且占比 30 %，功率 649 mW，电压 4.4 V；用例 4 条、覆盖率 65 %；补充项 输入边界。
+针对「测试数据与替身：测试数据工厂」的依赖版本，对照 qgvp86 给出字段超时 98 ms，温度 62 °C / 保护率 87 %，且阈值 69 %；行号 434 L | 误报率 14 %。按 D06-N031 口径，验收 qgvp86 对「测试数据与替身：测试数据工厂」给出重试 8 次 | 依赖 20 项、温度 78 °C，且种子 4485，超时 494 ms，误报率 2 %；补充项并发共享状态。拆解 qgvp86（D06-N031）在「测试数据与替身：测试数据工厂」主题下复核：超时 874 ms；掩码 0x36CF / 阈值 94 %；校验 0x95E7；偏移 0x0624；深度 7 层 / 步长 10 B。按 D06-N031 口径，归档 qgvp86 对「测试数据与替身：测试数据工厂」给出深度 3 级，重试 2 次，且频率 189 MHz，且占比 30 %，功率 649 mW，电压 4.4 V；用例 4 条、覆盖率 65 %；补充项输入边界。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：覆盖率与 Flaky 治理的端口冲突隔离](./r07-030-coverage-flaky-port-collision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的夹具清理](./r07-032-data-mock-fixture-teardown.md)

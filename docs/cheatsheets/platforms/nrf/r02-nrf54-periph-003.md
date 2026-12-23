@@ -1,18 +1,16 @@
 ---
-title: "nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF54H20 DK · R02-003）"
-description: "nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 nRF54H20 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF54H20 DK）"
+description: "nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 nRF54H20 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf54"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf54"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54H20 DK / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF54H20 DK · R02-003）
+# nRF54 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF54H20 DK）
 
-> **适用型号/版本**：nRF54（代表：nRF54H20 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：nRF54（代表：nRF54H20 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,8 +45,8 @@ sources:
 7. **寄存器设定顺序（焦点 GPIO_OUT/OUTSET/OUTCLR/IN）（低功耗模式与唤醒寄存器）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_OUT/OUTSET/OUTCLR/IN 与 GPIOTE_CONFIG[n]（nRF54 系列新实例） 校验写入生效。
 8. **低功耗模式与唤醒寄存器｜中断优先级与并发**：CLOCK_IRQn 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **低功耗模式与唤醒寄存器 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF54；GPIOTE/GRTC 中断不触发（Devicetree 中断未设置） 是「低功耗模式与唤醒寄存器」高发故障；对照本页手册与勘误表比对寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：运用 nrfjprog --ids、west build -t menuconfig 或调试器读回 GPIO_OUT/OUTSET/OUTCLR/IN 与外设状态寄存器；结合 VDD/VDDH 电源与 DEC 去耦 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性复核（低功耗模式与唤醒寄存器）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOTE_CONFIG[n]（nRF54 系列新实例） 等目标寄存器逐项测试。
+10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：运用 nrfjprog --ids、west build -t menuconfig 或调试器读回 GPIO_OUT/OUTSET/OUTCLR/IN 与外设状态寄存器；结合 VDD/VDDH 电源与 DEC 去耦的实测波形/电平判断是设定故障还是电气故障。
+11. **迁移与兼容性复核（低功耗模式与唤醒寄存器）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOTE_CONFIG[n]（nRF54 系列新实例） 等目标寄存器逐项测试。
 12. **低功耗模式与唤醒寄存器｜来源与边界说明**：核验日期 2026-12-16；基于 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验） 与 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · nRF54H20 DK · R02-003
+/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · nRF54H20 DK · 
  * 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_OUT/OUTSET/OUTCLR/IN */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -77,35 +75,35 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-围绕 nRF54 的「低功耗模式与唤醒寄存器」，先在实板或仿真中测试 GPIO_OUT/OUTSET/OUTCLR/IN，再对照 GPIOTE_CONFIG[n]（nRF54 系列新实例） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF54 的「低功耗模式与唤醒寄存器」，先在实板或仿真中测试 GPIO_OUT/OUTSET/OUTCLR/IN，再对照 GPIOTE_CONFIG[n]（nRF54 系列新实例） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - GPIOTE/GRTC 中断不触发（Devicetree 中断未设定）。
 - west build: board target 错误（nrf54l15dk/nrf54l15/cpuapp）。
 - DPPIC 通道冲突导致事件丢失。
-- 复现边界：R02-003 的结论以 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「低功耗模式与唤醒寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（nRF54H20 DK）：围绕「低功耗模式与唤醒寄存器」在 GPIO_OUT/OUTSET/OUTCLR/IN 上搭建最小复验，记录 `nrfjprog --ids` 的输出，并比对 `GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR` 的读回值。
-- 任务 B：以 GPIOTE_CONFIG[n]（nRF54 系列新实例） 作交叉复核，对照 `TIMER_CC[n]` 与 `SPIM00_IRQn` 复核周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 GPIOTE_CONFIG[n]（nRF54 系列新实例） 作交叉复核，对照 `TIMER_CC[n]` 与 `SPIM00_IRQn` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF54H20 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 nRF54H20 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | nRF54 | nRF54H20 DK
+#  复核命令单 | nRF54 | nRF54H20 DK
 # 主题: 低功耗模式与唤醒寄存器 | 焦点: GPIO_OUT/OUTSET/OUTCLR/IN
 west --version
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
 nrfutil device list
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -124,4 +122,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-nrf54-periph-004.md)
+- [相关速查表：（同系列同表型）](./r02-nrf54-periph-004.md)
+
+---
+
+**上一篇**：[nRF54 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界（nRF54L15（QF](./r02-nrf54-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF54L10](./r02-nrf54-periph-004.md)

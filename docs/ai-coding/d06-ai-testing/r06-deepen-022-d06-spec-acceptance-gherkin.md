@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·验收场景 的 AI 生成测试审查与失败修复——验收模糊"
-description: "规格驱动测试设计·验收场景 的测试审查与失败修复（验收模糊）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·验收场景的 AI 生成测试审查与失败修复——验收模糊"
+description: "规格驱动测试设计·验收场景的测试审查与失败修复（验收模糊）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-022-d06-spec-acceptance-gherkin.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "npx @cucumber/cucumber --dry-run"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·验收场景 的 AI 生成测试审查与失败修复——验收模糊
+# 规格驱动测试设计·验收场景的 AI 生成测试审查与失败修复——验收模糊
 
-示例 iqpd22：样本 33 份；步长 15 B；重试 7 轮；校验 0x2114；掩码 0x0D8E。 对照 iqpd22：时钟 33 MHz，校验 0xB754，接口 CAN，总线 I2C，偏移 0xF23A；主题 规格驱动测试设计·验收场景 的测试审查与失败修复验收模糊。 对照 iqpd22：功率 659 mW；样本 13 条；偏移 0x90CE；总线 PWM；时钟 239 MHz。
+示例 iqpd22：样本 33 份；步长 15 B；重试 7 轮；校验 0x2114；掩码 0x0D8E。对照 iqpd22：时钟 33 MHz，校验 0xB754，接口 CAN，总线 I2C，偏移 0xF23A；主题规格驱动测试设计·验收场景的测试审查与失败修复验收模糊。对照 iqpd22：功率 659 mW；样本 13 条；偏移 0x90CE；总线 PWM；时钟 239 MHz。
 
 ## 适用范围与核验口径（lkkpom）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 iqpd22：样本 97 份，重试 1 次，时钟 228 MHz，功率 151 mW，掩码 0x0D8E，温度 17 °C。 示例 iqpd22：电流 287 mA、超时 279 ms、总线 ADC、阈值 59 %、频率 612 kHz。 验收 iqpd22：阈值 92 %，偏移 0x8865，接口 SPI，掩码 0x8D8C，总线 PWM。
+核对 iqpd22：样本 97 份，重试 1 次，时钟 228 MHz，功率 151 mW，掩码 0x0D8E，温度 17 °C。示例 iqpd22：电流 287 mA、超时 279 ms、总线 ADC、阈值 59 %、频率 612 kHz。验收 iqpd22：阈值 92 %，偏移 0x8865，接口 SPI，掩码 0x8D8C，总线 PWM。
 
 ## 核心要点（8 条）（lkkpom）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-022） |
 | `pytest -q -k acceptance_gherkin --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-022） |
 
-配置 iqpd22：校验 0x8660、时钟 107 MHz、偏移 0x90CE、掩码 0x8D8C、总线 ADC。 基线 iqpd22：总线 UART，电流 392 mA，时钟 44 MHz，掩码 0x8D8C，步长 2 KB。 核对 iqpd22：频率 704 kHz；偏移 0x8865；阈值 87 %；超时 385 ms；时钟 111 MHz。
+配置 iqpd22：校验 0x8660、时钟 107 MHz、偏移 0x90CE、掩码 0x8D8C、总线 ADC。基线 iqpd22：总线 UART，电流 392 mA，时钟 44 MHz，掩码 0x8D8C，步长 2 KB。核对 iqpd22：频率 704 kHz；偏移 0x8865；阈值 87 %；超时 385 ms；时钟 111 MHz。
 
 ```python
 # AI 生成测试审查与修复（验收场景，问题：验收模糊）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-022"
 
 ## 可核验事实清单（10 条）（lkkpom）
 
-- **事实 1：** 记录 D06-deepen-022：验收场景 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0509 / 95 ms / 3.3 V / DMA / E0151 / 核验日期：2026-12-17）（D06-deepen-022）
+- **事实 1：** 记录 D06-deepen-022：验收场景使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0509 / 95 ms / 3.3 V / DMA / E0151 / 核验日期：2026-12-17）（D06-deepen-022）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「验收场景」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D5C / 108 ms / 3.4 V / PWM / E0154 / 核验日期：2026-12-17）（D06-deepen-022）
 - **事实 3：** 失败模式：AI 生成测试出现「验收模糊」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0C26 / 121 ms / 3.5 V / GPIO / E0157 / 核验日期：2026-12-17）（D06-deepen-022）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0275 / 134 ms / 1.8 V / GPIO / E0160 / 核验日期：2026-12-17）（D06-deepen-022）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-022"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0E3 / 120 MHz / 237 ms / 3.2 V / 90% / 291 KB / R06-D06 / E0655 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0E3 / 120 MHz / 237 ms / 3.2 V / 90% / 291 KB / E0655 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lkkpom）
 
-样例 iqpd22：接口 I2C、阈值 89 %、功率 109 mW、样本 113 份。 记录 iqpd22：总线 ADC；步长 63 B；超时 241 ms；接口 GPIO；功率 234 mW；掩码 0x480D。 样例 iqpd22：步长 32 KB；样本 100 组；电压 2.4 V；偏移 0x2113；命令 npx @cucumber/cucumber --dry-run。
+样例 iqpd22：接口 I2C、阈值 89 %、功率 109 mW、样本 113 份。记录 iqpd22：总线 ADC；步长 63 B；超时 241 ms；接口 GPIO；功率 234 mW；掩码 0x480D。样例 iqpd22：步长 32 KB；样本 100 组；电压 2.4 V；偏移 0x2113；命令 npx @cucumber/cucumber --dry-run。
 
-口径 iqpd22：偏移 0x15EA，接口 GPIO，掩码 0xEDA7，步长 33 B，样本 57 组，超时 409 ms。 示例 iqpd22：总线 UART，电流 741 mA，时钟 70 MHz，步长 31 B，样本 109 条，校验 0x3C35。 跟踪 iqpd22：频率 738 kHz；时钟 213 MHz；样本 47 条；偏移 0x2113；功率 832 mW。
+口径 iqpd22：偏移 0x15EA，接口 GPIO，掩码 0xEDA7，步长 33 B，样本 57 组，超时 409 ms。示例 iqpd22：总线 UART，电流 741 mA，时钟 70 MHz，步长 31 B，样本 109 条，校验 0x3C35。跟踪 iqpd22：频率 738 kHz；时钟 213 MHz；样本 47 条；偏移 0x2113；功率 832 mW。
 
-样例 iqpd22：掩码 0x9DCB；总线 CAN；时钟 13 MHz；样本 21 组。 归档 iqpd22：掩码 0x9DCB、样本 27 份、接口 PWM、偏移 0x2113、温度 46 °C。 基线 iqpd22：超时 338 ms；偏移 0x8865；掩码 0xEDA7；温度 23 °C；接口 GPIO；时钟 8 MHz。 跟踪 iqpd22：重试 7 次；超时 528 ms；电流 591 mA；电压 2.1 V。 记录 iqpd22：样本 49 条；温度 75 °C；电流 502 mA；阈值 70 %；总线 UART；偏移 0x3B1E。
+样例 iqpd22：掩码 0x9DCB；总线 CAN；时钟 13 MHz；样本 21 组。归档 iqpd22：掩码 0x9DCB、样本 27 份、接口 PWM、偏移 0x2113、温度 46 °C。基线 iqpd22：超时 338 ms；偏移 0x8865；掩码 0xEDA7；温度 23 °C；接口 GPIO；时钟 8 MHz。跟踪 iqpd22：重试 7 次；超时 528 ms；电流 591 mA；电压 2.1 V。记录 iqpd22：样本 49 条；温度 75 °C；电流 502 mA；阈值 70 %；总线 UART；偏移 0x3B1E。
 
 ## 关联阅读（lkkpom）
 
-- R06 基础页：[r06-022-d06-spec-acceptance-gherkin.md](r06-022-d06-spec-acceptance-gherkin.md)
-- 同模块 R06 关联页（D06-new-006）：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
+- 基础页：[r06-022-d06-spec-acceptance-gherkin.md](r06-022-d06-spec-acceptance-gherkin.md)
+- 同模块关联页（D06-new-006）：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lkkpom）
 
-记录 iqpd22：样本 37 组，接口 CAN，超时 248 ms，掩码 0x8D8C，电压 3.2 V，总线 GPIO。 配置 iqpd22：总线 GPIO、偏移 0x8865、功率 581 mW、重试 6 次、阈值 74 %、接口 DMA。 样例 iqpd22：电压 2.6 V，掩码 0xAF56，时钟 49 MHz，超时 140 ms。 归档 iqpd22：时钟 142 MHz；步长 41 KB；掩码 0xEDA7；电压 3.1 V；电流 448 mA；样本 91 条。 提醒 iqpd22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·验收场景 的测试审查与失败修复验收模糊」记录不符以官方最新页面为准。 核对 iqpd22：记录 D06-deepen-022 的主题为「规格驱动测试设计·验收场景 的测试审查与失败修复验收模糊」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
+记录 iqpd22：样本 37 组，接口 CAN，超时 248 ms，掩码 0x8D8C，电压 3.2 V，总线 GPIO。配置 iqpd22：总线 GPIO、偏移 0x8865、功率 581 mW、重试 6 次、阈值 74 %、接口 DMA。样例 iqpd22：电压 2.6 V，掩码 0xAF56，时钟 49 MHz，超时 140 ms。归档 iqpd22：时钟 142 MHz；步长 41 KB；掩码 0xEDA7；电压 3.1 V；电流 448 mA；样本 91 条。提醒 iqpd22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·验收场景的测试审查与失败修复验收模糊」记录不符以官方最新页面为准。核对 iqpd22：记录 D06-deepen-022 的主题为「规格驱动测试设计·验收场景的测试审查与失败修复验收模糊」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·需求追踪的 AI 生成测试审查与失败修复——追踪断裂](./r06-deepen-021-d06-spec-requirements-trace.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·接口契约的 AI 生成测试审查与失败修复——重复用例](./r06-deepen-023-d06-spec-api-contract.md)

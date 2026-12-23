@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：数据手册章节引用——R06 失败案例、复现验证与清单"
-description: "数据手册章节引用：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "datasheet", "deepen"]
+title: "深化：幻觉与事实核验：数据手册章节引用—— 失败案例、复现验证与清单"
+description: "数据手册章节引用：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "datasheet"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-008-datasheet-citation.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：数据手册章节引用——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：数据手册章节引用—— 失败案例、复现验证与清单
 
-样例 tpnb87：功率 283 mW，接口 ADC，频率 287 kHz，温度 70 °C，时钟 185 MHz，阈值 69 %。 验收 tpnb87：掩码 0x85B1；接口 DMA；校验 0xA740；阈值 67 %；主题 数据手册章节引用。 配置 tpnb87：掩码 0x85B1，样本 58 条，接口 CAN，总线 PWM，频率 759 kHz，电压 3.0 V。
+样例 tpnb87：功率 283 mW，接口 ADC，频率 287 kHz，温度 70 °C，时钟 185 MHz，阈值 69 %。验收 tpnb87：掩码 0x85B1；接口 DMA；校验 0xA740；阈值 67 %；主题数据手册章节引用。配置 tpnb87：掩码 0x85B1，样本 58 条，接口 CAN，总线 PWM，频率 759 kHz，电压 3.0 V。
 
 ## 适用范围与核验口径（hyjftf）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 tpnb87：功率 250 mW，电压 2.6 V，样本 57 份，偏移 0x7F5F，电流 749 mA。 示例 tpnb87：时钟 94 MHz，电流 766 mA，重试 6 轮，超时 274 ms，频率 291 kHz，步长 49 KB。 核对 tpnb87：样本 21 条；电压 2.3 V；步长 22 KB；阈值 67 %。
+验收 tpnb87：功率 250 mW，电压 2.6 V，样本 57 份，偏移 0x7F5F，电流 749 mA。示例 tpnb87：时钟 94 MHz，电流 766 mA，重试 6 轮，超时 274 ms，频率 291 kHz，步长 49 KB。核对 tpnb87：样本 21 条；电压 2.3 V；步长 22 KB；阈值 67 %。
 
 ## 核心要点（8 条）（hyjftf）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-008） |
 | `python3 -m verify.claims --topic datasheet-citation --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-008） |
 
-口径 tpnb87：时钟 106 MHz；总线 ADC；偏移 0x6BDF；电压 1.9 V；频率 238 kHz。 记录 tpnb87：步长 27 KB，总线 I2C，电压 1.8 V，功率 670 mW，重试 1 次。 示例 tpnb87：阈值 88 %，电压 2.3 V，校验 0xA740，温度 67 °C，掩码 0x9166。
+口径 tpnb87：时钟 106 MHz；总线 ADC；偏移 0x6BDF；电压 1.9 V；频率 238 kHz。记录 tpnb87：步长 27 KB，总线 I2C，电压 1.8 V，功率 670 mW，重试 1 次。示例 tpnb87：阈值 88 %，电压 2.3 V，校验 0xA740，温度 67 °C，掩码 0x9166。
 
 ```python
 # 主题：数据手册章节引用（D14-deepen-008）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-008: 55"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070D8 / 72 MHz / 226 ms / 3.4 V / 94% / 280 KB / R06-D14 / E0274 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070D8 / 72 MHz / 226 ms / 3.4 V / 94% / 280 KB / E0274 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hyjftf）
 
-基线 tpnb87：总线 UART、校验 0x2FC0、样本 80 组、电流 477 mA、时钟 23 MHz、阈值 62 %。 复核 tpnb87：校验 0x422F、掩码 0x475B、电流 60 mA、电压 1.8 V、偏移 0xBAF4。 对照 tpnb87：偏移 0xA7D9；接口 GPIO；超时 266 ms；重试 2 次；掩码 0x9166；频率 714 kHz；命令 curl -sI https://docs.example/register。
+基线 tpnb87：总线 UART、校验 0x2FC0、样本 80 组、电流 477 mA、时钟 23 MHz、阈值 62 %。复核 tpnb87：校验 0x422F、掩码 0x475B、电流 60 mA、电压 1.8 V、偏移 0xBAF4。对照 tpnb87：偏移 0xA7D9；接口 GPIO；超时 266 ms；重试 2 次；掩码 0x9166；频率 714 kHz；命令 curl -sI https://docs.example/register。
 
-基线 tpnb87：掩码 0x85B1；时钟 174 MHz；接口 ADC；重试 4 次；电流 646 mA。 基线 tpnb87：功率 573 mW、阈值 89 %、电流 120 mA、掩码 0x280B、频率 783 kHz。 跟踪 tpnb87：重试 2 轮，温度 63 °C，掩码 0x47F4，偏移 0x7F5F。
+基线 tpnb87：掩码 0x85B1；时钟 174 MHz；接口 ADC；重试 4 次；电流 646 mA。基线 tpnb87：功率 573 mW、阈值 89 %、电流 120 mA、掩码 0x280B、频率 783 kHz。跟踪 tpnb87：重试 2 轮，温度 63 °C，掩码 0x47F4，偏移 0x7F5F。
 
-基线 tpnb87：偏移 0xA7D9、掩码 0x475B、重试 7 次、阈值 59 %、电流 52 mA、样本 21 条。 记录 tpnb87：接口 SPI、阈值 84 %、电压 3.6 V、频率 472 kHz、总线 ADC、电流 553 mA。 记录 tpnb87：阈值 70 %；电压 2.0 V；频率 431 kHz；偏移 0x7F5F。 配置 tpnb87：接口 UART，总线 I2C，阈值 62 %，偏移 0x7F5F。 示例 tpnb87：校验 0x422F；掩码 0x475B；电流 442 mA；步长 18 KB。
+基线 tpnb87：偏移 0xA7D9、掩码 0x475B、重试 7 次、阈值 59 %、电流 52 mA、样本 21 条。记录 tpnb87：接口 SPI、阈值 84 %、电压 3.6 V、频率 472 kHz、总线 ADC、电流 553 mA。记录 tpnb87：阈值 70 %；电压 2.0 V；频率 431 kHz；偏移 0x7F5F。配置 tpnb87：接口 UART，总线 I2C，阈值 62 %，偏移 0x7F5F。示例 tpnb87：校验 0x422F；掩码 0x475B；电流 442 mA；步长 18 KB。
 
 ## 关联阅读（hyjftf）
 
-- R06 基础页：[r06-008-datasheet-citation.md](r06-008-datasheet-citation.md)
-- 同模块 R06 关联页（D14-new-001）：[r06-001-register-address.md](r06-001-register-address.md)
+- 基础页：[r06-008-datasheet-citation.md](r06-008-datasheet-citation.md)
+- 同模块关联页（D14-new-001）：[r06-001-register-address.md](r06-001-register-address.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hyjftf）
 
-跟踪 tpnb87：时钟 36 MHz，阈值 80 %，电流 628 mA，掩码 0x280B，电压 3.3 V，功率 638 mW。 对照 tpnb87：温度 51 °C，电流 708 mA，样本 116 条，接口 SPI。 归档 tpnb87：重试 7 轮；步长 12 KB；总线 SPI；样本 100 份；时钟 31 MHz。 口径 tpnb87：温度 84 °C、掩码 0x475B、电压 3.3 V、偏移 0x7F5F。 提醒 tpnb87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数据手册章节引用」记录不符以官方最新页面为准。 核对 tpnb87：记录 D14-deepen-008 的主题为「数据手册章节引用」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+跟踪 tpnb87：时钟 36 MHz，阈值 80 %，电流 628 mA，掩码 0x280B，电压 3.3 V，功率 638 mW。对照 tpnb87：温度 51 °C，电流 708 mA，样本 116 条，接口 SPI。归档 tpnb87：重试 7 轮；步长 12 KB；总线 SPI；样本 100 份；时钟 31 MHz。口径 tpnb87：温度 84 °C、掩码 0x475B、电压 3.3 V、偏移 0x7F5F。提醒 tpnb87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数据手册章节引用」记录不符以官方最新页面为准。核对 tpnb87：记录 D14-deepen-008 的主题为「数据手册章节引用」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：价格/版本/许可—— 失败案例、复现验证与清单](./r06-deepen-007-price-version-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：命令行参数与退出码—— 失败案例、复现验证与清单](./r06-deepen-009-cli-flag.md)

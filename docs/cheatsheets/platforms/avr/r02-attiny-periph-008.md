@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATtiny25/45/85 · R02-008）"
-description: "ATtiny 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ATtiny25/45/85 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATtiny 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATtiny25/45/85）"
+description: "ATtiny 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ATtiny25/45/85 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/attiny"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "attiny"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny25/45/85 / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATtiny25/45/85 · R02-008）
+# ATtiny 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATtiny25/45/85）
 
-> **适用型号/版本**：ATtiny（代表：ATtiny25/45/85）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ATtiny（代表：ATtiny25/45/85）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 
 1. **ADC/比较器触发与采样寄存器｜外设与寄存器总览**：ATtiny（ATtiny25/45/85）运用 avr-gcc 14.2 + avr-libc 2.2.0；核心外设涵盖 GPIO、中断/定时器、PWM 与低功耗控制。本表聚焦「ADC/比较器触发与采样寄存器」，寄存器名与位域以本篇参考手册为准。
 2. **ADC/比较器触发与采样寄存器 / GPIO/引脚控制寄存器**：DDRB/PORTB/PINB（经典 tiny）、PORTA/B/C_DIR/OUT/IN（tinyAVR 0/1/2）、PCICR/PCMSK0（经典） 覆盖方向/复用/上下拉/数据；ATtiny85 无硬件 UART（可用 USI 或软件串口），引脚复用极紧凑：PB0=MOSI/DI/SDA，PB1=MISO/DO，PB2=SCK/SCL，PB3=XTAL1，PB4=XTAL2，PB5=RESET；tinyAVR 0/1/2 系列运用 UPDI（单线）编程与 PORTA/B/C 的 DIR/OUT/IN 寄存器，事件系统/可设定自定义逻辑（CCL）需查相应 DS。重点排查 PCICR/PCMSK0（经典） 的复位值与访问宽度。
-3. **中断控制器与标志清除 · ADC/比较器触发与采样寄存器**：全局 sei()；高发向量/中断源 TIMER1_COMPA_vect、WDT_vect；中断标志通常写 1 清或在 ISR 读状态清零，未清标志会造成重复进入或丢失边沿。
+3. **中断控制器与标志清除 · ADC/比较器触发与采样寄存器**：全局 sei；高发向量/中断源 TIMER1_COMPA_vect、WDT_vect；中断标志通常写 1 清或在 ISR 读状态清零，未清标志会造成重复进入或丢失边沿。
 4. **定时器/PWM 寄存器（ADC/比较器触发与采样寄存器）**：WDT；PWM 资源：通道数按型号封装裁剪；关键寄存器 OCR1A/OCR1B、TCA0_CTRLA/CTRLB/PER/CCMPn（tinyAVR）；ATtiny85 Timer0 与 Timer1 时钟源/预分频选择有限，PWM 频率由 TCCR 设定决定；Timer1 的 PWM 引脚与晶振/复位复用需查 DS
 5. **ADC/比较器触发与采样寄存器｜低功耗控制寄存器**：低电压 BOD 设定与内部 RC 时钟精度需按 DS；相关寄存器 SMCR（SE/SM2:0）、MCUCR（BODS/BODSE）；进入前后按顺序设定唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
 6. **ADC/比较器触发与采样寄存器 / 时钟使能、复位与访问前提**：先比对 PCICR/PCMSK0（经典） 的外设时钟/复位是否已使能；avr-objdump -d firmware.elf | grep -A12 __vector_1 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：ADC_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **ADC/比较器触发与采样寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ATtiny；SRAM 极小导致栈溢出（ATtiny85 仅 512 B） 是「ADC/比较器触发与采样寄存器」高发异常；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：运用 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c、avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 或调试器读回 PCICR/PCMSK0（经典） 与外设状态寄存器；结合 ATtiny85 PB5（RESET/普通 IO，fuse 可改） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 DDRB/PORTB/PINB（经典 tiny） 等目标寄存器逐项复验。
+11. **迁移与兼容性查验 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 DDRB/PORTB/PINB（经典 tiny） 等目标寄存器逐项复验。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；依据 Microchip ATtiny Silicon Errata（2026-12 核验） 与 Microchip ATtiny25/45/85 Datasheet DS40001770（Ports/Interrupts/Timer0,1/WDT/Sleep）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATtiny · ATtiny25/45/85 · R02-008
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATtiny · ATtiny25/45/85 · 
  * 主题: ADC/比较器触发与采样寄存器 | 焦点: PCICR/PCMSK0（经典） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,7 +78,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-本页面向 ATtiny（ATtiny25/45/85）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 PCICR/PCMSK0（经典） 与 GPR/GPIOR 中断标志与控制（tinyAVR），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ATtiny（ATtiny25/45/85）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 PCICR/PCMSK0（经典） 与 GPR/GPIOR 中断标志与控制（tinyAVR），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「ADC/比较器触发与采样寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ATtiny25/45/85）：围绕「ADC/比较器触发与采样寄存器」在 PCICR/PCMSK0（经典） 上搭建最小测试，记录 `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` 的输出，并复核 `PCICR/PCMSK0（经典）` 的读回值。
-- 任务 B：以 GPR/GPIOR 中断标志与控制（tinyAVR） 作交叉复核，对照 `TIMSK0` 与 `INT0_vect` 复核周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 GPR/GPIOR 中断标志与控制（tinyAVR） 作交叉复核，对照 `TIMSK0` 与 `INT0_vect` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「WDT 复位循环（未喂狗）」边界场景，按本页定位步骤排查并用 `avr-size --format=avr --mcu=attiny85 firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATtiny25/45/85｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ATtiny25/45/85｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ATtiny | ATtiny25/45/85
+#  复核命令单 | ATtiny | ATtiny25/45/85
 # 主题: ADC/比较器触发与采样寄存器 | 焦点: PCICR/PCMSK0（经典）
 avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
 avr-objdump -d firmware.elf | grep -A12 __vector_1
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-attiny-periph-009.md)
+- [相关速查表：（同系列同表型）](./r02-attiny-periph-009.md)
+
+---
+
+**上一篇**：[ATtiny 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（ATtiny84A](./r02-attiny-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 外设/寄存器速查表：Timer2 异步与睡眠定时（ATtiny1616（tinyA](./r02-attiny-periph-009.md)

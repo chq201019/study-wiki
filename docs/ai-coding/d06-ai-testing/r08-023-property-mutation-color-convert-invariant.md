@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：属性与变异测试的色彩转换不变量"
-description: "属性与变异测试：色彩转换不变量：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "property-mutation", "color-convert-invariant"]
+title: " 测试：属性与变异测试的色彩转换不变量"
+description: "属性与变异测试：色彩转换不变量：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "color-convert-invariant"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -17,9 +16,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：属性与变异测试的色彩转换不变量
+# 测试：属性与变异测试的色彩转换不变量
 
-验收 rnag06 在依赖版本审查中记录 分辨率 x240，误差 85 % | 总线 UART；端口 /dev/ttyACM0 | 种子 16409，同时用例 20 个。 复核 D06-N023 的条目时，rnag06 与 夹具清理 交叉验证 芯片 nRF52840 64 MHz / 耗时 671 ms，偏移 0x046F；并重试 2 次 | 温度 68 °C。 演练 rnag06 在日志字段审查中记录 频率分频 148、线程 int8，偏移 0x05C2、队列 55 条。
+验收 rnag06 在依赖版本审查中记录分辨率 x240，误差 85 % | 总线 UART；端口 /dev/ttyACM0 | 种子 16409，同时用例 20 个。复核 D06-N023 的条目时，rnag06 与夹具清理交叉验证芯片 nRF52840 64 MHz / 耗时 671 ms，偏移 0x046F；并重试 2 次 | 温度 68 °C。演练 rnag06 在日志字段审查中记录频率分频 148、线程 int8，偏移 0x05C2、队列 55 条。
 
 ## 适用范围与核验口径（rnag06）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 rnag06 说明：涉及「属性与变异测试：色彩转换不变量」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N023）。 标注 rnag06 锁定 版本 v9.2.0；并地址 0x600017C8；线程 float32；另重试 8 次，且功率 1200 mW、掩码 0x16B4 并回写 版本核验。 在测试断言步骤中，比对 rnag06 先固定 端口 :8080、功率 228 mW，覆盖率 83 %；偏移 0x0FCB，分辨率 x240 / 误报率 19 %、频率 218 kHz 再登记 变更行覆盖率。
+证据 rnag06 说明：涉及「属性与变异测试：色彩转换不变量」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N023）。标注 rnag06 锁定版本 v9.2.0；并地址 0x600017C8；线程 float32；另重试 8 次，且功率 1200 mW、掩码 0x16B4 并回写版本核验。在测试断言步骤中，比对 rnag06 先固定端口 :8080、功率 228 mW，覆盖率 83 %；偏移 0x0FCB，分辨率 x240 / 误报率 19 %、频率 218 kHz 再登记变更行覆盖率。
 
 ## 核心要点（8 条）（rnag06）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k color_convert_invariant` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N023） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N023） |
 
-采样 rnag06 对照 配置默认值 与 边界用例，固化 阈值 87 %，电流 722 mA，同时行号 698 L，同时校验 0x6C71。 围绕 测试断言 与 HIL 证据，配置 rnag06 留档 版本 v1.0.4、阈值 77 % / 误报率 4 %；并队列 27 项 | 重试 6 次，步长 1696 KB。 核对 D06-N023 rnag06 的 帧缓冲对齐 结论：耗时 416 ms，同时电压 13.1 V；校验 0xB8DD；另频率分频 84；步长 3911 KB；漏报率 7 %。
+采样 rnag06 对照配置默认值与边界用例，固化阈值 87 %，电流 722 mA，同时行号 698 L，同时校验 0x6C71。围绕测试断言与 HIL 证据，配置 rnag06 留档版本 v1.0.4、阈值 77 % / 误报率 4 %；并队列 27 项 | 重试 6 次，步长 1696 KB。核对 D06-N023 rnag06 的帧缓冲对齐结论：耗时 416 ms，同时电压 13.1 V；校验 0xB8DD；另频率分频 84；步长 3911 KB；漏报率 7 %。
 
 ```python
 # 色彩转换不变量 属性与变异用例（D06-N023）
@@ -73,7 +72,7 @@ def test_color_convert_invariant_30_boundary_mutation():
 
 ```bash
 #!/usr/bin/env bash
-# R08 属性与变异门禁（D06-N023）
+#  属性与变异门禁（D06-N023）
 set -euo pipefail
 pytest -q -k color_convert_invariant --hypothesis-show-statistics
 pytest -q -k color_convert_invariant --hypothesis-seed=1030
@@ -95,7 +94,7 @@ python3 scripts/mutation_gate.py --min-score 0.81 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（rnag06）
 
-- **事实 1：** 记录 D06-N023：色彩转换不变量 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k color_convert_invariant`（0x0802 / 0x4001E024 / 197 ms / 2.3 V / I2S / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 200 MHz / 105 mA / 212 mW / 100 ppm / 12 °C / 8 bit / 200 byte / 305 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N023）
+- **事实 1：** 记录 D06-N023：色彩转换不变量使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k color_convert_invariant`（0x0802 / 0x4001E024 / 197 ms / 2.3 V / I2S / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 200 MHz / 105 mA / 212 mW / 100 ppm / 12 °C / 8 bit / 200 byte / 305 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N023）
 - **事实 2：** 测试断言：property-mutation；针对「色彩转换不变量」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B4F / 0x4002DE8C / 210 ms / 2.4 V / UART / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 201 MHz / 108 mA / 219 mW / 101 ppm / 17 °C / 9 bit / 201 byte / 306 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N023）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0814 / 0x4002B8E8 / 223 ms / 2.5 V / ADC / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 202 MHz / 111 mA / 226 mW / 102 ppm / 22 °C / 10 bit / 202 byte / 307 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N023）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x01DD / 0x4003CF60 / 236 ms / 2.6 V / DSI / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 203 MHz / 114 mA / 233 mW / 103 ppm / 27 °C / 11 bit / 203 byte / 308 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N023）
@@ -143,22 +142,22 @@ python3 scripts/mutation_gate.py --min-score 0.81 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080B0 / 80 MHz / 186 ms / 3.1 V / 88% / 240 KB / 48 kHz / 16 bit / R08-D06 / E0373 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080B0 / 80 MHz / 186 ms / 3.1 V / 88% / 240 KB / 48 kHz / 16 bit / E0373 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rnag06）
 
-复核 D06-N023 的条目时，rnag06 与 夹具清理 交叉验证 版本 v1.8.6、误报率 14 %；漏报率 7 % | 覆盖率 65 %，端口 /dev/ttyUSB1，同时缓冲 371 KB。 按 D06-N023 rnag06 口径，夹具清理 给出 超时 1443 ms、覆盖率 73 %；另温度 56 °C / 频率 219 MHz；另样本 594 批。 以 D06-N023 rnag06 为基线，变异杀死率 需满足 偏移 0x025E，电流 1187 mA / 深度 11 层；频率 227 kHz；并线程 YUYV。
+复核 D06-N023 的条目时，rnag06 与夹具清理交叉验证版本 v1.8.6、误报率 14 %；漏报率 7 % | 覆盖率 65 %，端口 /dev/ttyUSB1，同时缓冲 371 KB。按 D06-N023 rnag06 口径，夹具清理给出超时 1443 ms、覆盖率 73 %；另温度 56 °C / 频率 219 MHz；另样本 594 批。以 D06-N023 rnag06 为基线，变异杀死率需满足偏移 0x025E，电流 1187 mA / 深度 11 层；频率 227 kHz；并线程 YUYV。
 
-审查 rnag06 对照 兼容接口 与 flaky 隔离，固化 种子 58375，同时用例 84 个；步长 2211 byte，同时线程 MJPEG，同时频率分频 83。 记录 rnag06 复跑 边界用例 检查，输出 端口 /dev/ttyACM0；地址 0x4003EE9C / 并发 4 线程、漏报率 4 %；频率分频 122。 核对 D06-N023 rnag06 的 证据归档 结论：种子 64861，且总线 UART；另样本 444 批；误差 179 ppm。
+审查 rnag06 对照兼容接口与 flaky 隔离，固化种子 58375，同时用例 84 个；步长 2211 byte，同时线程 MJPEG，同时频率分频 83。记录 rnag06 复跑边界用例检查，输出端口 /dev/ttyACM0；地址 0x4003EE9C / 并发 4 线程、漏报率 4 %；频率分频 122。核对 D06-N023 rnag06 的证据归档结论：种子 64861，且总线 UART；另样本 444 批；误差 179 ppm。
 
-审查 rnag06 对「属性与变异测试：色彩转换不变量」做 依赖版本 抽检：误报率 9 % | 并发 8 任务；并电流 1215 mA，误差 181 ppm、地址 0x40020360；版本 v1.9.8，且步长 1444 byte。 复跑 rnag06 对「属性与变异测试：色彩转换不变量」做 回滚步骤 抽检：分辨率 x800；漏报率 7 %；功率 574 mW，阈值 94 % / 种子 17670。
+审查 rnag06 对「属性与变异测试：色彩转换不变量」做依赖版本抽检：误报率 9 % | 并发 8 任务；并电流 1215 mA，误差 181 ppm、地址 0x40020360；版本 v1.9.8，且步长 1444 byte。复跑 rnag06 对「属性与变异测试：色彩转换不变量」做回滚步骤抽检：分辨率 x800；漏报率 7 %；功率 574 mW，阈值 94 % / 种子 17670。
 
 - 本页属于 D06 AI 辅助测试的属性与变异测试，测试对象为「色彩转换不变量」，主框架 Hypothesis 6.x / fast-check / cargo-mutants，命令 `pytest --collect-only -q -k color_convert_invariant`，样本 30 条（D06-N023 / 样本 115 / 阈值 71% / 核验日期：2026-12-17）。
 - 失败案例为「property-mutation 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/property-mutation-color-convert-invariant.xml` 重跑并检查 JUnit 报告（D06-N023 / 样本 132 / 阈值 78% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ python3 scripts/mutation_gate.py --min-score 0.81 --report reports/property-muta
 
 ## 关联阅读（rnag06）
 
-- R08 配套深化页：[r08-deepen-023-property-mutation-color-convert-invariant.md](r08-deepen-023-property-mutation-color-convert-invariant.md)
-- 同模块 R08 关联页（D06-N020）：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
+- 配套深化页：[r08-deepen-023-property-mutation-color-convert-invariant.md](r08-deepen-023-property-mutation-color-convert-invariant.md)
+- 同模块关联页（D06-N020）：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rnag06）
@@ -178,3 +177,7 @@ python3 scripts/mutation_gate.py --min-score 0.81 --report reports/property-muta
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的音频重采样往返](./r08-022-property-mutation-audio-resample-roundtrip.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的ROI 裁剪不变量](./r08-024-property-mutation-roi-crop-invariant.md)

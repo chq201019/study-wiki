@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令（MSP430G2553（DIP-20） · R03-002）"
-description: "MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令（MSP430G2553（DIP-20））"
+description: "MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430g2"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430g2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2553（DIP-20） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令（MSP430G2553（DIP-20） · R03-002）
+# MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令（MSP430G2553（DIP-20））
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 串口工具与波特率测试命令） | `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` | TI MSP430 GCC 14.2 | R03-002 焦点: P1.2（TA0.1/UCA0TXD/A2）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 串口工具与波特率测试命令） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | TI MSP430 GCC 14.2 | R03-002 焦点: P1.4（按键 S1/UCA0RXD/UCA0SOMI/A4）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 串口工具与波特率测试命令） | `mspdebug tilib 'prog firmware.elf'（MSP-FET）` | TI MSP430 GCC 14.2 | R03-002 焦点: P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 串口工具与波特率测试命令） | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 | R03-002 焦点: I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 串口工具与波特率测试命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2 | R03-002 焦点: P1.1 RXD / P1.2 TXD（UCA0 UART 模式）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 串口工具与波特率测试命令） | `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` | TI MSP430 GCC 14.2 | 焦点: P1.2（TA0.1/UCA0TXD/A2）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 串口工具与波特率测试命令） | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | TI MSP430 GCC 14.2 | 焦点: P1.4（按键 S1/UCA0RXD/UCA0SOMI/A4）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 串口工具与波特率测试命令） | `mspdebug tilib 'prog firmware.elf'（MSP-FET）` | TI MSP430 GCC 14.2 | 焦点: P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 串口工具与波特率测试命令） | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 | 焦点: I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 串口工具与波特率测试命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2 | 焦点: P1.1 RXD / P1.2 TXD（UCA0 UART 模式）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · MSP430G2 LaunchPad · UART 工具链 | 核验日期 2026-12-16
+#  · MSP430G2 LaunchPad · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
@@ -73,12 +71,12 @@ mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R03-002 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-处理 MSP430G2 LaunchPad（MSP430G2553（DIP-20））的「UART 串口工具与波特率测试命令」时，把 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf） 作为入口、mspdebug tilib 'prog firmware.elf'（MSP-FET） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430G2 LaunchPad（MSP430G2553（DIP-20））的「UART 串口工具与波特率测试命令」时，把 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf） 作为入口、mspdebug tilib 'prog firmware.elf'（MSP-FET） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「UART 串口工具与波特率测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（MSP430G2553（DIP-20））：围绕「UART 串口工具与波特率测试命令」在 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf） 上搭建最小测试，记录 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 的输出，并复核 `UCA0BR1` 的读回值。
-- 任务 B：以 mspdebug tilib 'prog firmware.elf'（MSP-FET） 作交叉查验，对照 `UCA0MCTL` 与 `P1.4/P1.5 复用 UCA0 RXD/TXD（按 UCA0CTL1/UCA0CTL0）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 mspdebug tilib 'prog firmware.elf'（MSP-FET） 作交叉查验，对照 `UCA0MCTL` 与 `P1.4/P1.5 复用 UCA0 RXD/TXD（按 UCA0CTL1/UCA0CTL0）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「LPM 唤醒后时钟未恢复导致波特率异常」边界场景，按本页定位步骤排查并用 `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
 # 主题: UART 串口工具与波特率测试命令 | 总线: UART | 焦点: mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
 mspdebug rf2500 'erase'
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；P1.4/P1.5 复用 UCA0 RXD/TXD（按 UCA0CTL1/UCA0CTL0） | mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf） / mspdebug tilib 'prog firmware.elf'（MSP-FET） 复用与电平核对 | R03-002-P398 |
-| 寄存器与标志 | UCA0BR1 / UCA0TXBUF | 示例地址 0x29；按 MSP430G2553 Datasheet SLAS735 读回 | R03-002-R920 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T868 |
-| 错误注入与恢复 | UCA0RXIFG/UCTXIFG 未清导致中断异常 | 轮询超时 34 ms；清标志后重试并记录波形 | R03-002-E022 |
-| 复核命令与证据 | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | MSP430G2553（DIP-20）；保留日志/抓包/寄存器读回 | R03-002-C890 |
+| 本页引脚组合 | I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C）；P1.4/P1.5 复用 UCA0 RXD/TXD（按 UCA0CTL1/UCA0CTL0） | mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf） / mspdebug tilib 'prog firmware.elf'（MSP-FET） 复用与电平核对 | |
+| 寄存器与标志 | UCA0BR1 / UCA0TXBUF | 示例地址 0x29；按 MSP430G2553 Datasheet SLAS735 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | UCA0RXIFG/UCTXIFG 未清导致中断异常 | 轮询超时 34 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | MSP430G2553（DIP-20）；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：I2C OLED（USCI_B0：P1.6 SCL/P1.7 SDA，或软件 I2C） → UCA0BR1 → UCA0RXIFG/UCTXIFG 未清导致中断异常 → `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-msp430g2-uart-4023；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xDA 0x59 0xA5 0x6E 41` | UART 回显/帧解析比对 | R03-002-V298 |
-| V2 | `3F 0D 0A 0x04 0x8F 0x47 0x73 41` | UART 回显/帧解析比对 | R03-002-V795 |
-| V3 | `3F 0D 0A 0x6F 0xF1 0xA4 0xE3 41` | UART 回显/帧解析比对 | R03-002-V399 |
-| V4 | `3F 0D 0A 0x4B 0x21 0x79 0x25 41` | UART 回显/帧解析比对 | R03-002-V454 |
-| V5 | `3F 0D 0A 0x95 0xE9 0x6D 0x65 41` | UART 回显/帧解析比对 | R03-002-V431 |
-| V6 | `3F 0D 0A 0x09 0x7E 0xB3 0x25 41` | UART 回显/帧解析比对 | R03-002-V555 |
-| V7 | `3F 0D 0A 0x93 0xCE 0xED 0x45 41` | UART 回显/帧解析比对 | R03-002-V808 |
-| V8 | `3F 0D 0A 0x9B 0x2F 0xD9 0x3C 41` | UART 回显/帧解析比对 | R03-002-V730 |
+| V1 | `3F 0D 0A 0xDA 0x59 0xA5 0x6E 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x04 0x8F 0x47 0x73 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x6F 0xF1 0xA4 0xE3 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x4B 0x21 0x79 0x25 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x95 0xE9 0x6D 0x65 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x09 0x7E 0xB3 0x25 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x93 0xCE 0xED 0x45 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x9B 0x2F 0xD9 0x3C 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x29; SPEED=400000; BITRATE=250k; SAMPLE=79; TIMEOUT_MS=34
-echo 'R03-002 uart msp430g2 490960'
+echo ' uart msp430g2 490960'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 uart msp430g2 490960'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-msp430g2-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-msp430g2-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-msp430g2-toolchain-003.md)
+- [上一轮同类速查表](./r02-msp430g2-toolchain-002.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令](./r03-msp430g2-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 工具链命令速查表：UART 日志捕获与时间戳命令（MSP4](./r03-msp430g2-toolchain-003.md)

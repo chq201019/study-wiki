@@ -1,15 +1,13 @@
 ---
-title: "nRF52 引脚映射速查表：P0.20（nRF52840 Dongle (PCA10059) · R01-002）"
-description: "nRF52 引脚映射速查表：P0.20；适用 nRF52840 Dongle (PCA10059) 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52 引脚映射速查表：P0.20（nRF52840 Dongle (PCA10059)）"
+description: "nRF52 引脚映射速查表：P0.20；适用 nRF52840 Dongle (PCA10059) 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle (PCA10059) / nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF52 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# nRF52 引脚映射速查表：P0.20（nRF52840 Dongle (PCA10059) · R01-002）
+# nRF52 引脚映射速查表：P0.20（nRF52840 Dongle (PCA10059)）
 
-> **适用型号/版本**：nRF52（代表型号：nRF52840 Dongle (PCA10059)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52（代表型号：nRF52840 Dongle (PCA10059)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,13 +36,13 @@ sources:
 1. **P0.20**：复用/功能为 GPIO / SPI 按 DK 引脚表；电气与使用约束：具体功能以 nRF52840-DK Hardware Guide 为准。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **P0.08**（GPIO / UART RXD（DK 虚拟串口））：与 P0.06 成对；接外部 USB-TTL 时交叉 TX/RX；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **串口/总线默认引脚（nRF52）** 支持 UART TX=P0.06、RX=P0.08；I2C SDA=P0.26、SCL=P0.27；SPI MOSI=P0.23、SCK=P0.19；边界条件：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **SWDIO / SWCLK / RESET**：复用/功能为 调试与复位；电气与使用约束：SWD 四线 VCC/GND/SWDIO/SWCLK；nRF5340/54 调试与复位按 DK 标注。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **SWDIO / SWCLK / RESET**：复用/功能为调试与复位；电气与使用约束：SWD 四线 VCC/GND/SWDIO/SWCLK；nRF5340/54 调试与复位按 DK 标注。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **P0.00**（GPIO / AIN0（模拟输入）/ 32.768kHz 晶振 XL1（按配置））：3.3V 逻辑非 5V 容忍；模拟输入 0–VDD；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **P0.07** 支持 GPIO / CTS / 通用；边界条件：UART 流控可选；普通 GPIO 默认高阻；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **P0.12**：复用/功能为 GPIO / Button2（DK）；电气与使用约束：DK 按键；外部中断配置 SENSE 边沿。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **P0.19**（GPIO / SPI SCK（DK 默认））：SPIM 时钟；高速 SPI 缩短走线；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **P0.05** 支持 GPIO / AIN3/AIN5 / 通用；边界条件：注意板载 LED/按键按 DK 原理图占用；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-10. **引脚分配与 strapping 检查（nRF52）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 nRF52840-DK (PCA10056)；1.7–5.5V 供电（USB 5V 经稳压）；GPIO 3.3V 逻辑非 5V 容忍；按 Nordic nRF52840 Product Specification v1.11, GPIO / UARTE / SPIM / TWIM / SAADC / RADIO 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+10. **引脚分配与 strapping 检查（nRF52）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 nRF52840-DK (PCA10056)；1.7–5.5V 供电（USB 5V 经稳压）；GPIO 3.3V 逻辑非 5V 容忍；按 Nordic nRF52840 Product Specification v1.11, GPIO / UARTE / SPIM / TWIM / SAADC / RADIO 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **P0.27**（GPIO / TWI SCL（DK 默认））：TWIM SCL；与 P0.26 配套上拉；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **Flash/PSRAM/存储占用（nRF52）** 支持 nRF52840：1 MB Flash / 256 KB RAM；nRF52832：512 KB / 64 KB；边界条件：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF52 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-nrf52-pinout-013](./r01-nrf52-pinout-013.md)
+
+---
+
+**上一篇**：[nRF52 引脚映射速查表：P0.19（nRF52840-DK (PCA10056)](./r01-nrf52-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 引脚映射速查表：P0.10（nRF52-DK (PCA10040)](./r01-nrf52-pinout-003.md)

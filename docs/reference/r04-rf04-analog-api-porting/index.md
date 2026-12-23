@@ -1,0 +1,70 @@
+---
+title: "跨型号 GPIO / 中断 / 定时器 API 与移植指南"
+description: "跨型号 GPIO / 中断 / 定时器 API 与移植指南：共 56 篇文档"
+sidebar_label: "目录"
+---
+
+# 跨型号 GPIO / 中断 / 定时器 API 与移植指南
+
+> 本目录共 **56 篇**。
+
+[← 上一目录：按键 / 编码器 / 传感器 / 电机模块接线与消抖](../r04-rf03-analog-wiring/index.md) ｜ [↑ 上级目录](../index.mdx) ｜ [下一目录：速查表入口与 GPIO/中断/定时器主题导航 →](../r04-rf-01-deepen/index.md)
+
+## 目录
+
+1. [STM32/ESP/RP/nRF PWM API 对照：命令与工具参数（成本）](./001-pwm-02-19-command-tools.md)
+2. [STM32/ESP/RP/nRF ADC API 对照：寄存器与位域总表（排错）](./002-adc-01-03-reg-bitfield.md)
+3. [STM32/ESP/RP/nRF ADC API 对照：参考电压与增益换算（面试）](./003-adc-01-05-vref-gain-calc.md)
+4. [电机控制 API 移植：引脚与模拟通道映射（热设计）](./004-motor-04-02-pin-map.md)
+5. [STM32/ESP/RP/nRF PWM API 对照：API 语义与移植对照（实战）](./005-pwm-02-11-api-porting-table.md)
+6. [STM32/ESP/RP/nRF PWM API 对照：寄存器与位域总表（复盘）](./006-pwm-02-03-reg-bitfield.md)
+7. [电机控制 API 移植：组合检索与案例复盘（标定）](./007-motor-04-20-search-case-review.md)
+8. [电机控制 API 移植：资料版本与勘误（进阶）](./008-motor-04-15-version-errata.md)
+9. [电机控制 API 移植：API 语义与移植对照（对照）](./009-motor-04-11-api-porting-table.md)
+10. [STM32/ESP/RP/nRF ADC API 对照：PWM 频率/死区换算（边界与异常）](./010-pwm-01-07-pwm-deadtime-calc.md)
+11. [STM32/ESP/RP/nRF PWM API 对照：资料版本与勘误](./011-pwm-02-15-version-errata.md)
+12. [STM32/ESP/RP/nRF ADC API 对照：API 语义与移植对照（清单）](./012-adc-01-11-api-porting-table.md)
+13. [STM32/ESP/RP/nRF PWM API 对照：安全与保护边界（低功耗）](./013-pwm-02-17-safety-boundary.md)
+14. [电机控制 API 移植：PWM 频率/死区换算（安全）](./014-motor-04-07-pwm-deadtime-calc.md)
+15. [STM32/ESP/RP/nRF PWM API 对照：电池充电/保护阈值表（验收）](./015-battery-02-09-battery-threshold-table.md)
+16. [STM32/ESP/RP/nRF ADC API 对照：索引入口与导航结构（低功耗）](./016-adc-01-01-index-nav.md)
+17. [充电/电池管理 API 对照：PWM 频率/死区换算（安全）](./017-battery-03-07-pwm-deadtime-calc.md)
+18. [STM32/ESP/RP/nRF PWM API 对照：故障排查树（验收）](./018-pwm-02-14-fault-tree.md)
+19. [STM32/ESP/RP/nRF ADC API 对照：标定与验收判据（量产）](./019-adc-01-18-cal-acceptance.md)
+20. [电机控制 API 移植：寄存器与位域总表（成本）](./020-motor-04-03-reg-bitfield.md)
+21. [电机控制 API 移植：跨型号兼容矩阵（排错）](./021-motor-04-12-compat-matrix.md)
+22. [STM32/ESP/RP/nRF PWM API 对照：电源树与功耗预算（面试）](./022-power-02-08-power-tree-budget.md)
+23. [STM32/ESP/RP/nRF ADC API 对照：电源树与功耗预算（热设计）](./023-power-01-08-power-tree-budget.md)
+24. [STM32/ESP/RP/nRF PWM API 对照：PWM 频率/死区换算（实战）](./024-pwm-02-07-pwm-deadtime-calc.md)
+25. [充电/电池管理 API 对照：资料版本与勘误（复盘）](./025-battery-03-15-version-errata.md)
+26. [STM32/ESP/RP/nRF ADC API 对照：电机驱动接线对照（标定）](./026-motor-01-10-motor-wiring-table.md)
+27. [充电/电池管理 API 对照：标定与验收判据（进阶）](./027-battery-03-18-cal-acceptance.md)
+28. [STM32/ESP/RP/nRF PWM API 对照：电机驱动接线对照（对照）](./028-motor-02-10-motor-wiring-table.md)
+29. [充电/电池管理 API 对照：API 语义与移植对照（边界与异常）](./029-battery-03-11-api-porting-table.md)
+30. [STM32/ESP/RP/nRF PWM API 对照：组合检索与案例复盘](./030-pwm-02-20-search-case-review.md)
+31. [STM32/ESP/RP/nRF ADC API 对照：仪器与测试点清单（清单）](./031-adc-01-13-instrument-testpoints.md)
+32. [STM32/ESP/RP/nRF ADC API 对照：安全与保护边界（边界与异常）](./032-adc-01-17-safety-boundary.md)
+33. [电机控制 API 移植：仪器与测试点清单](./033-motor-04-13-instrument-testpoints.md)
+34. [STM32/ESP/RP/nRF PWM API 对照：跨型号兼容矩阵（清单）](./034-pwm-02-12-compat-matrix.md)
+35. [STM32/ESP/RP/nRF PWM API 对照：选型与替代对照（低功耗）](./035-pwm-02-16-selection-alternate.md)
+36. [充电/电池管理 API 对照：采样/转换时序（安全）](./036-battery-03-06-sample-timing.md)
+37. [STM32/ESP/RP/nRF PWM API 对照：标定与验收判据（验收）](./037-pwm-02-18-cal-acceptance.md)
+38. [充电/电池管理 API 对照：电池充电/保护阈值表（量产）](./038-battery-03-09-battery-threshold-table.md)
+39. [充电/电池管理 API 对照：引脚与模拟通道映射（成本）](./039-battery-03-02-pin-map.md)
+40. [充电/电池管理 API 对照：错误码与状态索引（排错）](./040-battery-03-04-error-status-index.md)
+41. [充电/电池管理 API 对照：组合检索与案例复盘（面试）](./041-battery-03-20-search-case-review.md)
+42. [STM32/ESP/RP/nRF ADC API 对照：故障排查树（热设计）](./042-power-01-14-fault-tree.md)
+43. [充电/电池管理 API 对照：安全与保护边界（实战）](./043-battery-03-17-safety-boundary.md)
+44. [充电/电池管理 API 对照：故障排查树（复盘）](./044-battery-03-14-fault-tree.md)
+45. [充电/电池管理 API 对照：寄存器与位域总表（标定）](./045-battery-03-03-reg-bitfield.md)
+46. [电机控制 API 移植：参考电压与增益换算（进阶）](./046-motor-04-05-vref-gain-calc.md)
+47. [STM32/ESP/RP/nRF ADC API 对照：组合检索与案例复盘（对照）](./047-adc-01-20-search-case-review.md)
+48. [STM32/ESP/RP/nRF ADC API 对照：错误码与状态索引（标定）](./048-adc-01-04-error-status-index.md)
+49. [电机控制 API 移植：电池充电/保护阈值表（进阶）](./049-battery-04-09-battery-threshold-table.md)
+50. [充电/电池管理 API 对照：跨型号兼容矩阵（对照）](./050-battery-03-12-compat-matrix.md)
+51. [STM32/ESP/RP/nRF ADC API 对照：选型与替代对照（边界与异常）](./051-adc-01-16-selection-alternate.md)
+52. [STM32/ESP/RP/nRF ADC API 对照：电池充电/保护阈值表](./052-battery-01-09-battery-threshold-table.md)
+53. [充电/电池管理 API 对照：命令与工具参数（清单）](./053-battery-03-19-command-tools.md)
+54. [STM32/ESP/RP/nRF PWM API 对照：仪器与测试点清单（低功耗）](./054-pwm-02-13-instrument-testpoints.md)
+55. [STM32/ESP/RP/nRF ADC API 对照：跨型号兼容矩阵（安全）](./055-adc-01-12-compat-matrix.md)
+56. [充电/电池管理 API 对照：选型与替代对照（验收）](./056-battery-03-16-selection-alternate.md)

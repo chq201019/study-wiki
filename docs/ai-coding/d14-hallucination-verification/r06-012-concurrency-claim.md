@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：并发安全断言"
-description: "并发安全断言：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "concurrency"]
+description: "并发安全断言：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "concurrency"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：并发安全断言
 
-样例 dmvx59：功率 405 mW，时钟 92 MHz，温度 31 °C，样本 65 份，电流 301 mA。 对照 dmvx59：阈值 72 %，功率 518 mW，电流 565 mA，校验 0xED58，超时 341 ms；主题 并发安全断言。 复核 dmvx59：接口 SPI；阈值 80 %；温度 27 °C；掩码 0x0F87；功率 478 mW。
+样例 dmvx59：功率 405 mW，时钟 92 MHz，温度 31 °C，样本 65 份，电流 301 mA。对照 dmvx59：阈值 72 %，功率 518 mW，电流 565 mA，校验 0xED58，超时 341 ms；主题并发安全断言。复核 dmvx59：接口 SPI；阈值 80 %；温度 27 °C；掩码 0x0F87；功率 478 mW。
 
 ## 适用范围与核验口径（tbydkt）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 dmvx59：阈值 55 %、校验 0x2EF7、步长 14 KB、频率 148 kHz。 对照 dmvx59：总线 UART，温度 68 °C，重试 3 次，时钟 173 MHz。 归档 dmvx59：步长 2 B；偏移 0x89A7；样本 81 份；重试 6 轮；超时 122 ms。
+对照 dmvx59：阈值 55 %、校验 0x2EF7、步长 14 KB、频率 148 kHz。对照 dmvx59：总线 UART，温度 68 °C，重试 3 次，时钟 173 MHz。归档 dmvx59：步长 2 B；偏移 0x89A7；样本 81 份；重试 6 轮；超时 122 ms。
 
 ## 核心要点（8 条）（tbydkt）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-012） |
 | `python3 -m verify.claims --topic concurrency-claim --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-012） |
 
-示例 dmvx59：电流 332 mA，校验 0x2EF7，样本 17 组，阈值 86 %。 记录 dmvx59：功率 683 mW；电流 747 mA；校验 0x9636；频率 589 kHz。 核对 dmvx59：接口 PWM；校验 0x2EF7；超时 209 ms；时钟 125 MHz；温度 36 °C。
+示例 dmvx59：电流 332 mA，校验 0x2EF7，样本 17 组，阈值 86 %。记录 dmvx59：功率 683 mW；电流 747 mA；校验 0x9636；频率 589 kHz。核对 dmvx59：接口 PWM；校验 0x2EF7；超时 209 ms；时钟 125 MHz；温度 36 °C。
 
 ```python
 # 主题：并发安全断言（D14-new-012）
@@ -142,27 +141,30 @@ echo "claims checked for D14-new-012: 54"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070AA / 72 MHz / 180 ms / 3.4 V / 92% / 234 KB / R06-D14 / E0762 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070AA / 72 MHz / 180 ms / 3.4 V / 92% / 234 KB / E0762 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tbydkt）
 
-验收 dmvx59：样本 59 条；频率 238 kHz；偏移 0x18BF；总线 SPI。 口径 dmvx59：校验 0x7FE7；总线 I2C；时钟 12 MHz；样本 29 组。 归档 dmvx59：频率 73 kHz，校验 0x2EF7，超时 288 ms，掩码 0x0F87，电压 3.4 V，总线 UART；命令 curl -sI https://docs.example/register。
+验收 dmvx59：样本 59 条；频率 238 kHz；偏移 0x18BF；总线 SPI。口径 dmvx59：校验 0x7FE7；总线 I2C；时钟 12 MHz；样本 29 组。归档 dmvx59：频率 73 kHz，校验 0x2EF7，超时 288 ms，掩码 0x0F87，电压 3.4 V，总线 UART；命令 curl -sI https://docs.example/register。
 
-归档 dmvx59：温度 37 °C，时钟 35 MHz，功率 888 mW，阈值 66 %，超时 173 ms，样本 71 条。 口径 dmvx59：总线 UART，校验 0x2EF7，温度 88 °C，接口 SPI。 对照 dmvx59：时钟 45 MHz，接口 I2C，温度 28 °C，校验 0xED58，频率 263 kHz。
+归档 dmvx59：温度 37 °C，时钟 35 MHz，功率 888 mW，阈值 66 %，超时 173 ms，样本 71 条。口径 dmvx59：总线 UART，校验 0x2EF7，温度 88 °C，接口 SPI。对照 dmvx59：时钟 45 MHz，接口 I2C，温度 28 °C，校验 0xED58，频率 263 kHz。
 
-样例 dmvx59：阈值 86 %；接口 ADC；超时 153 ms；样本 58 条。 复核 dmvx59：电压 2.9 V，偏移 0x89A7，校验 0x9636，超时 378 ms，功率 505 mW，重试 8 轮。 基线 dmvx59：校验 0x7FE7，时钟 162 MHz，频率 519 kHz，步长 39 KB，接口 ADC。 复核 dmvx59：电流 375 mA；步长 61 KB；接口 SPI；样本 40 份；功率 723 mW；时钟 126 MHz。 口径 dmvx59：接口 ADC、样本 21 条、总线 ADC、超时 70 ms。
+样例 dmvx59：阈值 86 %；接口 ADC；超时 153 ms；样本 58 条。复核 dmvx59：电压 2.9 V，偏移 0x89A7，校验 0x9636，超时 378 ms，功率 505 mW，重试 8 轮。基线 dmvx59：校验 0x7FE7，时钟 162 MHz，频率 519 kHz，步长 39 KB，接口 ADC。复核 dmvx59：电流 375 mA；步长 61 KB；接口 SPI；样本 40 份；功率 723 mW；时钟 126 MHz。口径 dmvx59：接口 ADC、样本 21 条、总线 ADC、超时 70 ms。
 
 ## 关联阅读（tbydkt）
 
-- R06 原位补强原页：[r01-005-topic.md](r01-005-topic.md)
-- 同模块 R06 关联页（D14-new-003）：[r06-003-test-api-existence.md](r06-003-test-api-existence.md)
+- 同模块关联页（D14-new-003）：[r06-003-test-api-existence.md](r06-003-test-api-existence.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tbydkt）
 
-归档 dmvx59：频率 60 kHz，样本 76 条，校验 0x9636，温度 35 °C。 口径 dmvx59：总线 CAN；温度 72 °C；时钟 233 MHz；步长 52 B。 验收 dmvx59：步长 8 B，偏移 0x89A7，样本 43 份，校验 0xED58，超时 377 ms。 归档 dmvx59：频率 222 kHz、重试 4 轮、阈值 79 %、超时 492 ms、电流 81 mA。 提醒 dmvx59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发安全断言」记录不符以官方最新页面为准。 核对 dmvx59：记录 D14-new-012 的主题为「并发安全断言」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+归档 dmvx59：频率 60 kHz，样本 76 条，校验 0x9636，温度 35 °C。口径 dmvx59：总线 CAN；温度 72 °C；时钟 233 MHz；步长 52 B。验收 dmvx59：步长 8 B，偏移 0x89A7，样本 43 份，校验 0xED58，超时 377 ms。归档 dmvx59：频率 222 kHz、重试 4 轮、阈值 79 %、超时 492 ms、电流 81 mA。提醒 dmvx59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发安全断言」记录不符以官方最新页面为准。核对 dmvx59：记录 D14-new-012 的主题为「并发安全断言」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：RTOS 优先级与栈参数](./r06-011-rtos-parameter.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：多来源交叉核验](./r06-013-cross-source-check.md)

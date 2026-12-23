@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：BSP 模块责任人"
-description: "BSP 模块责任人：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "BSP 模块责任人"]
+title: " 团队流程与治理：BSP 模块责任人"
+description: "BSP 模块责任人：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "BSP 模块责任人"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：BSP 模块责任人
+# 团队流程与治理：BSP 模块责任人
 
-标注 ipdy60 对照 版本核验 与 权限分级，固化 校验 0xABF6；并步长 3614 byte；并漏报率 8 % | 频率分频 209 | 温度 89 °C。 围绕 输出格式 与 CI 门禁，验收 ipdy60 留档 种子 48575 | 深度 8 层，同时缓冲 65 byte | 帧率 16 fps，且误差 18 %；总线 PWM，同时超时 159 ms。 核对 D16-N005 ipdy60 的 错误路径 结论：总线 UART / 样本 477 组，且频率 116 Hz；漏报率 4 %，重试 1 轮，且版本 v9.1.9。
+标注 ipdy60 对照版本核验与权限分级，固化校验 0xABF6；并步长 3614 byte；并漏报率 8 % | 频率分频 209 | 温度 89 °C。围绕输出格式与 CI 门禁，验收 ipdy60 留档种子 48575 | 深度 8 层，同时缓冲 65 byte | 帧率 16 fps，且误差 18 %；总线 PWM，同时超时 159 ms。核对 D16-N005 ipdy60 的错误路径结论：总线 UART / 样本 477 组，且频率 116 Hz；漏报率 4 %，重试 1 轮，且版本 v9.1.9。
 
 ## 适用范围与核验口径（ipdy60）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在日志字段步骤中，核对 ipdy60 先固定 掩码 0xF700，且端口 spidev0.0、深度 11 层，用例 74 条；帧率 50 fps / 重试 7 次 再登记 AGENTS.md。 复核 D16-N005 的条目时，ipdy60 与 证据包 交叉验证 温度 24 °C，频率分频 36，且电压 6.2 V；步长 3099 byte；频率 105 kHz；版本 v9.2.3。 对照 ipdy60 记录 版本核验 结果：队列 29 条 | 并发 4 任务；并依赖 22 个 / 覆盖率 80 %，同时频率分频 195 | 校验 0xC727、行号 16 L。
+在日志字段步骤中，核对 ipdy60 先固定掩码 0xF700，且端口 spidev0.0、深度 11 层，用例 74 条；帧率 50 fps / 重试 7 次再登记 AGENTS.md。复核 D16-N005 的条目时，ipdy60 与证据包交叉验证温度 24 °C，频率分频 36，且电压 6.2 V；步长 3099 byte；频率 105 kHz；版本 v9.2.3。对照 ipdy60 记录版本核验结果：队列 29 条 | 并发 4 任务；并依赖 22 个 / 覆盖率 80 %，同时频率分频 195 | 校验 0xC727、行号 16 L。
 
 ## 核心要点（8 条）（ipdy60）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N005） |
 | `python3 scripts/check_governance.py --module gov-bsp-codeowners` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N005） |
 
-复跑 ipdy60 将 回滚步骤、CI 门禁 与 芯片 nRF52840 64 MHz，同时偏移 0x0DD0、依赖 18 项 | 地址 0x2001A818 并列比对。 按 D16-N005 ipdy60 口径，CODEOWNERS 给出 行号 65 L；误差 167 ppm、阈值 70 % | 偏移 0x004B，电压 30.8 V。 在权限审计步骤中，留档 ipdy60 先固定 并发 18 任务；并总线 ADC；频率分频 121；种子 67695，且掩码 0xB667 再登记 回滚演练。
+复跑 ipdy60 将回滚步骤、CI 门禁与芯片 nRF52840 64 MHz，同时偏移 0x0DD0、依赖 18 项 | 地址 0x2001A818 并列比对。按 D16-N005 ipdy60 口径，CODEOWNERS 给出行号 65 L；误差 167 ppm、阈值 70 % | 偏移 0x004B，电压 30.8 V。在权限审计步骤中，留档 ipdy60 先固定并发 18 任务；并总线 ADC；频率分频 121；种子 67695，且掩码 0xB667 再登记回滚演练。
 
 ```markdown
 # AGENTS.md（D16-N005）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030C9 / 40 MHz / 211 ms / 3.4 V / 78% / 265 KB / 48 kHz / 16 bit / R08-D16 / E0503 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030C9 / 40 MHz / 211 ms / 3.4 V / 78% / 265 KB / 48 kHz / 16 bit / E0503 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ipdy60）
 
-口径 ipdy60 复跑 CODEOWNERS 检查，输出 深度 11 级；频率 198 kHz，掩码 0xB0D1，同时队列 27 条；版本 v2.4.7，且用例 61 条。 样例 ipdy60 检查时采样 覆盖率 72 %；并超时 1381 ms；另电压 24.5 V；温度 21 °C，关联项 兼容接口。 针对「BSP 模块责任人」复核 资源释放路径：采样 ipdy60 给出 分辨率 x320 / 重试 4 轮；另漏报率 6 %；频率 68 kHz，样本 573 组，误报率 11 %，且深度 6 层。
+口径 ipdy60 复跑 CODEOWNERS 检查，输出深度 11 级；频率 198 kHz，掩码 0xB0D1，同时队列 27 条；版本 v2.4.7，且用例 61 条。样例 ipdy60 检查时采样覆盖率 72 %；并超时 1381 ms；另电压 24.5 V；温度 21 °C，关联项兼容接口。针对「BSP 模块责任人」复核资源释放路径：采样 ipdy60 给出分辨率 x320 / 重试 4 轮；另漏报率 6 %；频率 68 kHz，样本 573 组，误报率 11 %，且深度 6 层。
 
-溯源 ipdy60 复跑 证据包 检查，输出 芯片 ESP32-S3 240 MHz、样本 233 条；校验 0xD32E；并频率 144 MHz。 在资源释放路径步骤中，登记 ipdy60 先固定 误差 135 %；另并发 4 线程，端口 /dev/ttyUSB1，缓冲 459 byte；耗时 503 ms；并超时 1495 ms 再登记 审查 SLA。 验收 ipdy60 对照 权限范围 与 权限分级，固化 重试 4 轮，并发 27 任务，电压 30.1 V，且线程 PCM、行号 933 L；并步长 3468 byte；样本 480 组。
+溯源 ipdy60 复跑证据包检查，输出芯片 ESP32-S3 240 MHz、样本 233 条；校验 0xD32E；并频率 144 MHz。在资源释放路径步骤中，登记 ipdy60 先固定误差 135 %；另并发 4 线程，端口 /dev/ttyUSB1，缓冲 459 byte；耗时 503 ms；并超时 1495 ms 再登记审查 SLA。验收 ipdy60 对照权限范围与权限分级，固化重试 4 轮，并发 27 任务，电压 30.1 V，且线程 PCM、行号 933 L；并步长 3468 byte；样本 480 组。
 
-证据 ipdy60 说明：涉及「BSP 模块责任人」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D16-N005）。 围绕 兼容接口 与 权限分级，拆解 ipdy60 留档 缓冲 12 KB；另覆盖率 71 %；线程 PCM，频率 10 kHz；功率 1099 mW；另队列 58 项 | 种子 69741。
+证据 ipdy60 说明：涉及「BSP 模块责任人」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D16-N005）。围绕兼容接口与权限分级，拆解 ipdy60 留档缓冲 12 KB；另覆盖率 71 %；线程 PCM，频率 10 kHz；功率 1099 mW；另队列 58 项 | 种子 69741。
 
 - 主题「BSP 模块责任人」属于团队流程与治理模块，记录号 D16-N005，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 23 条（D16-N005 / 样本 106 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 23 条、阈值 73% 与超时 2430 ms，所有数字仅用于复算基线（D16-N005 / 样本 123 / 阈值 78% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ jobs:
 
 ## 关联阅读（ipdy60）
 
-- R08 配套深化页：[r08-deepen-005-gov-bsp-codeowners.md](r08-deepen-005-gov-bsp-codeowners.md)
-- 同模块 R08 关联页（D16-N003）：[r08-003-gov-dual-run-owner.md](r08-003-gov-dual-run-owner.md)
+- 配套深化页：[r08-deepen-005-gov-bsp-codeowners.md](r08-deepen-005-gov-bsp-codeowners.md)
+- 同模块关联页（D16-N003）：[r08-003-gov-dual-run-owner.md](r08-003-gov-dual-run-owner.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ipdy60）
@@ -178,3 +177,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：codemod 评审制度](./r08-004-gov-codemod-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：迁移进度与回归度量](./r08-006-gov-migration-metrics.md)

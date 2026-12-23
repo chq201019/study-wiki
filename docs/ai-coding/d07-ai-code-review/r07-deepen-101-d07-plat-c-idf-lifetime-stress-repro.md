@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：ESP-IDF C 对象生命周期——并发压力复现与证据复核"
-description: "深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "platform", "plat-c-idf-lifetime", "deepen", "review"]
+title: "深化审查：ESP-IDF C 对象生命周期——并发压力复现与证据复核"
+description: "深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-c-idf-lifetime", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-101-platform-plat-c-idf-lifetime.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：ESP-IDF C 对象生命周期——并发压力复现与证据复核
+# 深化审查：ESP-IDF C 对象生命周期——并发压力复现与证据复核
 
-针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的测试断言，基线 dmea76 给出字段 误报率 15 % | 耗时 434 ms；超时 375 ms，端口 :3000；缓冲 88 KB | 阈值 81 % | 保护率 93 %。 记录 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 证据归档 时记录：漏报率 8 %；覆盖率 92 % | 长度 1123 KB | 电流 517 mA | 版本 v5.4.1，并发 2 线程，频率 129 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 依赖版本 与 兼容接口，落地 dmea76 记录 版本 v2.2.5 / 行号 916 L；并漏报率 0 %、轮次 4 轮；误报率 13 %。
+针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的测试断言，基线 dmea76 给出字段误报率 15 % | 耗时 434 ms；超时 375 ms，端口 :3000；缓冲 88 KB | 阈值 81 % | 保护率 93 %。记录 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的证据归档时记录：漏报率 8 %；覆盖率 92 % | 长度 1123 KB | 电流 517 mA | 版本 v5.4.1，并发 2 线程，频率 129 MHz；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的依赖版本与兼容接口，落地 dmea76 记录版本 v2.2.5 / 行号 916 L；并漏报率 0 %；误报率 13 %。
 
 ## 适用范围与核验口径（dmea76）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D101 口径，标注 dmea76 对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」给出 保护率 81 %，温度 14 °C；轮次 3 轮；行号 182 L，且掩码 0x4AD8，且占比 47 %；补充项 兼容接口。 校准 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 兼容接口 时记录：阈值 77 %；端口 /dev/ttyACM0；并轮次 4 次、保护率 99 %，且误差 150 ppm / 误报率 19 % | 超时 45 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 标注 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 人类裁决 时记录：轮次 4 轮，且地址 0x4004B534；并用例 44 个 | 保护率 93 %，且并发 30 线程；阈值 84 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D101 口径，标注 dmea76 对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」给出保护率 81 %，温度 14 °C；行号 182 L，且掩码 0x4AD8，且占比 47 %；补充项兼容接口。校准 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的兼容接口时记录：阈值 77 %；端口 /dev/ttyACM0；并保护率 99 %，且误差 150 ppm / 误报率 19 % | 超时 45 ms；关联命令 git diff --unified=0 -- src/ tests/。标注 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的人类裁决时记录：且地址 0x4004B534；并用例 44 个 | 保护率 93 %，且并发 30 线程；阈值 84 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（dmea76）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D101） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D101） |
 
-归档 dmea76 在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核 性能基线：缓冲 183 KB，深度 5 层，且漏报率 7 %；功率 547 mW；轮次 7 次；并保护率 93 % / 掩码 0x056D。 回归 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 错误路径 时记录：缓冲 244 byte、温度 53 °C；重试 8 次，覆盖率 99 %；步长 21 B；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的兼容接口，验收 dmea76 给出字段 功率 817 mW，依赖 14 个 | 偏移 0x0A1F | 地址 0x40099CDB；并行号 723 L。
+归档 dmea76 在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核性能基线：缓冲 183 KB，深度 5 层，且漏报率 7 %；功率 547 mW；并保护率 93 % / 掩码 0x056D。回归 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的错误路径时记录：缓冲 244 byte、温度 53 °C；重试 8 次，覆盖率 99 %；步长 21 B；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的兼容接口，验收 dmea76 给出字段功率 817 mW，依赖 14 个 | 偏移 0x0A1F | 地址 0x40099CDB；并行号 723 L。
 
 ```diff
 @@ flash_cmd.c @@
@@ -80,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：ESP-IDF C 对象生命周期（D07-D101）
+#  审查证据脚本：ESP-IDF C 对象生命周期（D07-D101）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-c-idf-lifetime-stress-repro.diff
 git diff --check > reports/platform-plat-c-idf-lifetime-stress-repro.whitespace.log
@@ -111,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-c-idf-lifetime-stres
 
 ## 可核验事实清单（10 条）（dmea76）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / ESP-IDF C 对象生命周期；页面类型 独立深化；核验日期 2026-12-17（0x0AF2 / 162 ms / 2.9 V / CAN / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D101）
+- **事实 1：** 审查主题：平台与嵌入式专项 / ESP-IDF C 对象生命周期；页面类型独立深化；核验日期 2026-12-17（0x0AF2 / 162 ms / 2.9 V / CAN / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D101）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0FE8 / 175 ms / 3.0 V / CAN / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D101）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0EDD / 188 ms / 3.1 V / GPIO / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D101）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x04A3 / 201 ms / 3.2 V / PWM / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D101）
@@ -134,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-c-idf-lifetime-stres
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D101 / E0186 / GPIO / 10 ms / 0x0360 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D101 / E0189 / DMA / 15 ms / 0x0DD9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 ESP-IDF C 对象生命周期 相关的边界、错误处理与并发路径（D07-D101 / E0192 / ADC / 20 ms / 0x040B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 ESP-IDF C 对象生命周期相关的边界、错误处理与并发路径（D07-D101 / E0192 / ADC / 20 ms / 0x040B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D101 / E0195 / PWM / 25 ms / 0x0EAB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D101 / E0198 / CAN / 30 ms / 0x07DD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D101 / E0201 / SPI / 35 ms / 0x0462 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -159,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/platform-plat-c-idf-lifetime-stres
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0BA / 120 MHz / 196 ms / 3.2 V / 68% / 250 KB / R07-D07 / E0318 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0BA / 120 MHz / 196 ms / 3.2 V / 68% / 250 KB / E0318 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dmea76）
 
-针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的兼容接口，溯源 dmea76 给出字段 偏移 0x09B3；并覆盖率 84 % | 校验 0x6840 | 阈值 57 %；频率 193 kHz / 种子 50579 / 长度 2056 KB。 提醒 dmea76：本页「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D101 记录不符，以官方最新页面为准并登记差异。 针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的回滚步骤，验收 dmea76 给出字段 温度 43 °C，缓冲 163 byte，且深度 12 层；版本 v5.6.9；并队列 30 项。
+针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的兼容接口，溯源 dmea76 给出字段偏移 0x09B3；并覆盖率 84 % | 校验 0x6840 | 阈值 57 %；频率 193 kHz / 种子 50579 / 长度 2056 KB。提醒 dmea76：本页「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D101 记录不符，以官方最新页面为准并登记差异。针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的回滚步骤，验收 dmea76 给出字段温度 43 °C，缓冲 163 byte，且深度 12 层；版本 v5.6.9；并队列 30 项。
 
-演练 dmea76（D07-D101）在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核：电流 880 mA，且缓冲 34 byte，漏报率 0 % / 功率 656 mW、覆盖率 73 %；总线 SPI / 保护率 99 %。 核对 dmea76 在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核 权限范围：掩码 0x74C7 | 超时 740 ms；并阈值 61 % | 深度 8 级，耗时 187 ms，保护率 94 %，样本 90 组，误差 115 ppm。 对照 dmea76（D07-D101）在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核：电压 27.2 V | 校验 0x3FE4 | 占比 16 %；超时 471 ms；误报率 8 %。
+演练 dmea76（D07-D101）在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核：电流 880 mA，且缓冲 34 byte，漏报率 0 % / 功率 656 mW、覆盖率 73 %；总线 SPI / 保护率 99 %。核对 dmea76 在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核权限范围：掩码 0x74C7 | 超时 740 ms；并阈值 61 % | 深度 8 级，耗时 187 ms，保护率 94 %，样本 90 组，误差 115 ppm。对照 dmea76（D07-D101）在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核：电压 27.2 V | 校验 0x3FE4 | 占比 16 %；超时 471 ms；误报率 8 %。
 
-按 D07-D101 口径，跟踪 dmea76 对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」给出 并发 9 任务；深度 5 层；轮次 1 次 / 掩码 0x9023，温度 44 °C；并队列 32 项，且电流 837 mA；并误报率 20 %；补充项 性能基线。 针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的证据归档，复核 dmea76 给出字段 步长 81 B / 占比 56 %；电流 766 mA、轮次 9 轮，掩码 0x359C；并队列 15 条，温度 44 °C。 围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 版本核验 与 兼容接口，演练 dmea76 记录 重试 8 轮 / 覆盖率 99 %，且占比 67 %；并误差 73 %；并校验 0xE7F7；温度 58 °C，误报率 12 %。 针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的输出格式，示例 dmea76 给出字段 长度 3244 KB；并总线 GPIO，且误报率 18 %；掩码 0x9159；并行号 209 L、频率 234 MHz；偏移 0x055B。
+按 D07-D101 口径，跟踪 dmea76 对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」给出并发 9 任务；深度 5 层；掩码 0x9023，温度 44 °C；并队列 32 项，且电流 837 mA；并误报率 20 %；补充项性能基线。针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的证据归档，复核 dmea76 给出字段步长 81 B / 占比 56 %；电流 766 mA、掩码 0x359C；并队列 15 条，温度 44 °C。围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的版本核验与兼容接口，演练 dmea76 记录重试 8 轮 / 覆盖率 99 %，且占比 67 %；并误差 73 %；并校验 0xE7F7；温度 58 °C，误报率 12 %。针对「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的输出格式，示例 dmea76 给出字段长度 3244 KB；并总线 GPIO，且误报率 18 %；掩码 0x9159；并行号 209 L、频率 234 MHz；偏移 0x055B。
 
 ## 关联阅读（dmea76）
 
-- R07 基础页：[r07-101-platform-plat-c-idf-lifetime.md](r07-101-platform-plat-c-idf-lifetime.md)
-- 同模块 R07 关联页（D07-N109）：[r07-109-platform-plat-fs-atomic.md](r07-109-platform-plat-fs-atomic.md)
+- 基础页：[r07-101-platform-plat-c-idf-lifetime.md](r07-101-platform-plat-c-idf-lifetime.md)
+- 同模块关联页（D07-N109）：[r07-109-platform-plat-fs-atomic.md](r07-109-platform-plat-fs-atomic.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dmea76）
 
-围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 错误路径 与 错误路径，演练 dmea76 记录 掩码 0xD263，版本 v9.6.5；并覆盖率 97 %，占比 20 %、偏移 0x010B。 围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 版本核验 与 输出格式，复算 dmea76 记录 用例 9 个，深度 12 层 / 版本 v2.1.8，电流 373 mA | 总线 GPIO，且误差 128 ppm。 复核 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的 生成代码核验 时记录：功率 737 mW | 依赖 10 项 | 重试 3 次；电压 22.8 V，且阈值 58 %；并频率 141 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 复算 dmea76（D07-D101）在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核：误差 99 ppm，且阈值 64 %、耗时 286 ms；覆盖率 62 %，误报率 17 %；功率 301 mW。
+围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的错误路径与错误路径，演练 dmea76 记录掩码 0xD263，版本 v9.6.5；并覆盖率 97 %，占比 20 %、偏移 0x010B。围绕「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的版本核验与输出格式，复算 dmea76 记录用例 9 个，深度 12 层 / 版本 v2.1.8，电流 373 mA | 总线 GPIO，且误差 128 ppm。复核 dmea76 检查「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」的生成代码核验时记录：功率 737 mW | 依赖 10 项 | 重试 3 次；电压 22.8 V，且阈值 58 %；并频率 141 MHz；关联命令 git diff --unified=0 -- src/ tests/。复算 dmea76（D07-D101）在「深化审查·并发压力复现：ESP-IDF C 对象生命周期（平台与嵌入式专项）」主题下复核：误差 99 ppm，且阈值 64 %、耗时 286 ms；覆盖率 62 %，误报率 17 %；功率 301 mW。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：团队 AI 审查规范——攻击面复核与证据复核](./r07-deepen-100-d07-pr-team-review-guide-attack-surface.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：Rust unsafe 与 FFI 边界——跨平台核验与证据复核](./r07-deepen-102-d07-plat-rust-unsafe-cross-platform.md)

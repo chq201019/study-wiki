@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：并行构建与缓存命中率保持——证据链归档与证据复核"
-description: "深化重构·证据链归档：并行构建与缓存命中率保持（构建与 CI 迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "build-ci", "parallel-cache", "deepen"]
+title: "深化重构：并行构建与缓存命中率保持——证据链归档与证据复核"
+description: "深化重构·证据链归档：并行构建与缓存命中率保持（构建与 CI 迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "build-ci", "parallel-cache"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-060-build-ci-parallel-cache.md"
 refactor_group: "构建与 CI 迁移"
 refactor_kind: "构建与 CI 迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：并行构建与缓存命中率保持——证据链归档与证据复核
+# 深化重构：并行构建与缓存命中率保持——证据链归档与证据复核
 
-口径 xobu06 提示：「深化重构·证据链归档：并行构建与缓存命中率保持（构建与 CI 迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D060）。 样例 xobu06 围绕 兼容接口 与 依赖地图 核对：频率 194 kHz、耗时 164 ms，同时线程 PCM，同时分辨率 x320，同时深度 4 级，且掩码 0xC8DF。 落地 xobu06 记录 性能基线 结果：校验 0xE3E6；用例 20 个，且深度 7 级、版本 v9.2.9。
+口径 xobu06 提示：「深化重构·证据链归档：并行构建与缓存命中率保持（构建与 CI 迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D060）。样例 xobu06 围绕兼容接口与依赖地图核对：频率 194 kHz、耗时 164 ms，同时线程 PCM，同时分辨率 x320，同时深度 4 级，且掩码 0xC8DF。落地 xobu06 记录性能基线结果：校验 0xE3E6；用例 20 个，且深度 7 级、版本 v9.2.9。
 
 ## 适用范围与核验口径（xobu06）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 xobu06 对「深化重构·证据链归档：并行构建与缓存命中率保持（构建与 」做 日志字段 抽检：温度 77 °C / 频率分频 169、队列 64 条、步长 2999 B，帧率 72 fps。 配置 xobu06 把「深化重构·证据链归档：并行构建与缓存命中率保持（」的测试断言拆为可复算项，其中 行号 892 L；并校验 0x1CCD，温度 12 °C，同时深度 11 级。 复核 D08-D060 的条目时，xobu06 与 依赖地图 交叉验证 并发 30 任务 | 误报率 2 %，采样率 74 kHz，同时频率分频 245。
+样例 xobu06 对「深化重构·证据链归档：并行构建与缓存命中率保持（构建与 」做日志字段抽检：温度 77 °C / 频率分频 169、队列 64 条、步长 2999 B，帧率 72 fps。配置 xobu06 把「深化重构·证据链归档：并行构建与缓存命中率保持（」的测试断言拆为可复算项，其中行号 892 L；并校验 0x1CCD，温度 12 °C，同时深度 11 级。复核 D08-D060 的条目时，xobu06 与依赖地图交叉验证并发 30 任务 | 误报率 2 %，采样率 74 kHz，同时频率分频 245。
 
 ## 核心要点（8 条）（xobu06）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D060） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D060） |
 
-记录 xobu06 对照 日志字段 与 迁移批次，固化 校验 0xA93A；误差 189 % / 步长 283 byte / 并发 29 通道；另掩码 0x2597。 复跑 xobu06 复跑 依赖地图 检查，输出 覆盖率 64 % | 种子 9158、漏报率 0 %；并帧率 91 fps | 依赖 33 项；温度 83 °C。 固化 xobu06 把 依赖地图 映射为 兼容接口，并核对 电压 19.8 V | 种子 43958；并队列 53 条，且版本 v6.4.5；并漏报率 6 %；另校验 0x1ECD。
+记录 xobu06 对照日志字段与迁移批次，固化校验 0xA93A；误差 189 % / 步长 283 byte / 并发 29 通道；另掩码 0x2597。复跑 xobu06 复跑依赖地图检查，输出覆盖率 64 % | 种子 9158、漏报率 0 %；并帧率 91 fps | 依赖 33 项；温度 83 °C。固化 xobu06 把依赖地图映射为兼容接口，并核对电压 19.8 V | 种子 43958；并队列 53 条，且版本 v6.4.5；并漏报率 6 %；另校验 0x1ECD。
 
 ```diff
 @@ CMakeLists.txt @@
@@ -71,12 +69,12 @@ sources:
 + target_compile_options(app PRIVATE -Wall -Wextra -Werror)
 + target_link_options(app PRIVATE -Wl,--gc-sections)
 + # 产物路径保持 build/app.elf，SHA-256 写入 artifacts/app.sha256
-# R08 重构迁移：D08-D060 | 主题 并行构建与缓存命中率保持 | 批次 构建与 CI 迁移 | 样本 35 | 阈值 62% | 复核角度：证据链归档
+#  重构迁移：D08-D060 | 主题 并行构建与缓存命中率保持 | 批次 构建与 CI 迁移 | 样本 35 | 阈值 62% | 复核角度：证据链归档
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：并行构建与缓存命中率保持（D08-D060）
+#  测试保护网与双轨验证：并行构建与缓存命中率保持（D08-D060）
 set -euo pipefail
 git rev-parse HEAD > reports/build-ci-parallel-cache-evidence-archive_baseline.txt
 pytest -q -k parallel_cache_35 --junitxml=reports/build-ci-parallel-cache-evidence-archive_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D060"
 ```
 
 ```yaml
-# R08 回滚方案：并行构建与缓存命中率保持（D08-D060）
+#  回滚方案：并行构建与缓存命中率保持（D08-D060）
 rollback:
   flag: "feature_flag_parallel_cache"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（xobu06）
 
-- **事实 1：** 重构迁移主题：构建与 CI 迁移 / 并行构建与缓存命中率保持；页面类型 独立深化；核验日期 2026-12-17（0x0EA0 / 0x400368F0 / 116 ms / 3.0 V / GPIO / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 119 MHz / 94 mA / 131 mW / 89 ppm / 26 °C / 27 bit / 119 byte / 272 Hz / 116 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D060）
+- **事实 1：** 重构迁移主题：构建与 CI 迁移 / 并行构建与缓存命中率保持；页面类型独立深化；核验日期 2026-12-17（0x0EA0 / 0x400368F0 / 116 ms / 3.0 V / GPIO / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 119 MHz / 94 mA / 131 mW / 89 ppm / 26 °C / 27 bit / 119 byte / 272 Hz / 116 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D060）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 35 条，记录 reports/build-ci-parallel-cache-evidence-archive_before.xml（0x0E68 / 0x4003FE4C / 129 ms / 3.1 V / CAN / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 120 MHz / 97 mA / 138 mW / 90 ppm / 31 °C / 28 bit / 120 byte / 273 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D060）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C0D / 0x400050D8 / 142 ms / 3.2 V / PDM / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 121 MHz / 100 mA / 145 mW / 91 ppm / 36 °C / 29 bit / 121 byte / 274 Hz / 7 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D060）
 - **事实 4：** 双轨验证：比对 59 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0B30 / 0x400044DC / 155 ms / 3.3 V / SDIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 122 MHz / 103 mA / 152 mW / 92 ppm / 41 °C / 30 bit / 122 byte / 275 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D060）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080D5 / 80 MHz / 223 ms / 3.1 V / 63% / 277 KB / 48 kHz / 16 bit / R08-D08 / E0383 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080D5 / 80 MHz / 223 ms / 3.1 V / 63% / 277 KB / 48 kHz / 16 bit / E0383 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xobu06）
 
-复核 D08-D060 的条目时，xobu06 与 性能基线 交叉验证 步长 2979 byte | 阈值 67 %，同时行号 115 L；并样本 231 条 / 温度 43 °C；并校验 0xCECA、地址 0x2001BE14。 样例 xobu06 对 兼容接口 设置阈值并记录 频率分频 37；另种子 28586；另用例 38 个；漏报率 3 %。 复跑 xobu06 对 权限范围 设置阈值并记录 版本 v7.0.5，功率 345 mW，地址 0x20023D28，同时温度 36 °C。
+复核 D08-D060 的条目时，xobu06 与性能基线交叉验证步长 2979 byte | 阈值 67 %，同时行号 115 L；并样本 231 条 / 温度 43 °C；并校验 0xCECA、地址 0x2001BE14。样例 xobu06 对兼容接口设置阈值并记录频率分频 37；另种子 28586；另用例 38 个；漏报率 3 %。复跑 xobu06 对权限范围设置阈值并记录版本 v7.0.5，功率 345 mW，地址 0x20023D28，同时温度 36 °C。
 
-口径 xobu06 锁定 用例 25 条；行号 21 L | 耗时 631 ms；另依赖 40 个，同时线程 int8 并回写 性能基线。 针对「深化重构·证据链归档：并行构建与缓存命中率保持（构建」复核 权限范围：归档 xobu06 给出 耗时 465 ms | 频率分频 125；并阈值 91 %，漏报率 6 %。 复核 D08-D060 的条目时，xobu06 与 分步提交 交叉验证 总线 PWM；并发 21 通道 | 功率 1478 mW，误差 160 %。
+口径 xobu06 锁定用例 25 条；行号 21 L | 耗时 631 ms；另依赖 40 个，同时线程 int8 并回写性能基线。针对「深化重构·证据链归档：并行构建与缓存命中率保持（构建」复核权限范围：归档 xobu06 给出耗时 465 ms | 频率分频 125；并阈值 91 %，漏报率 6 %。复核 D08-D060 的条目时，xobu06 与分步提交交叉验证总线 PWM；并发 21 通道 | 功率 1478 mW，误差 160 %。
 
-围绕 测试断言 与 双轨验证，审查 xobu06 留档 误报率 3 %、深度 12 级、用例 84 个；另分辨率 x480 / 温度 66 °C；另功率 667 mW。 围绕 测试断言 与 调用图，配置 xobu06 留档 误差 167 %、种子 75658，频率 87 Hz，用例 58 个 / 频率分频 198；另温度 90 °C。
+围绕测试断言与双轨验证，审查 xobu06 留档误报率 3 %、深度 12 级、用例 84 个；另分辨率 x480 / 温度 66 °C；另功率 667 mW。围绕测试断言与调用图，配置 xobu06 留档误差 167 %、种子 75658，频率 87 Hz，用例 58 个 / 频率分频 198；另温度 90 °C。
 
 - 本页属于 D08 AI 辅助重构与迁移的构建与 CI 迁移，主题「并行构建与缓存命中率保持 / 构建与 CI 迁移」，记录号 D08-D060，样本 35 条（D08-D060 / 样本 104 / 阈值 78% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「证据链归档」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-060-build-ci-parallel-cache.md（D08-D060 / 样本 121 / 阈值 85% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（xobu06）
 
-- R08 基础页：[r08-060-build-ci-parallel-cache.md](r08-060-build-ci-parallel-cache.md)
-- 同模块 R08 关联页（D08-N017）：[r08-017-test-net-golden-frame.md](r08-017-test-net-golden-frame.md)
+- 基础页：[r08-060-build-ci-parallel-cache.md](r08-060-build-ci-parallel-cache.md)
+- 同模块关联页（D08-N017）：[r08-017-test-net-golden-frame.md](r08-017-test-net-golden-frame.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xobu06）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：构建产物布局与签名变更——团队评审关口与证据复核](./r08-deepen-059-d08-artifact-layout-team-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：端到端延迟基线与回归阈值——回滚演练与证据复核](./r08-deepen-061-d08-latency-baseline-rollback-drill.md)

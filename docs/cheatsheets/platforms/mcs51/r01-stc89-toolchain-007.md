@@ -1,15 +1,13 @@
 ---
-title: "STC89 工具链命令速查表：读取设备/串口（STC90C516RD+ · R01-007）"
-description: "STC89 工具链命令速查表：读取设备/串口；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 工具链命令速查表：读取设备/串口（STC90C516RD+）"
+description: "STC89 工具链命令速查表：读取设备/串口；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC90C516RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC89 工具链命令速查表：读取设备/串口（STC90C516RD+ · R01-007）
+# STC89 工具链命令速查表：读取设备/串口（STC90C516RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -87,7 +85,7 @@ Keil: 重定向 putchar 到 SBUF；SDCC: 实现 putchar 或自行发送
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「读取设备/串口」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「读取设备/串口」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「读取设备/串口」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ Keil: 重定向 putchar 到 SBUF；SDCC: 实现 putchar 或自行发送
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc89-toolchain-002](./r01-stc89-toolchain-002.md)
+
+---
+
+**上一篇**：[STC89 工具链命令速查表：硬件复位/下载电路（STC89C58RD+）](./r01-stc89-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 工具链命令速查表：串口监控（STC89LE52RC (3.3V)](./r01-stc89-toolchain-008.md)

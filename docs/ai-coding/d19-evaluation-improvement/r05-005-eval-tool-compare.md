@@ -1,9 +1,8 @@
 ---
 title: "以太网 PHY项目工具/模型横向对比指南"
-description: "对多个 AI 工具/模型在相同网络任务上做公平对比；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r05", "评测与持续改进", "新写", "eth-phy", "topic/ethernet"]
+description: "对多个 AI 工具/模型在相同网络任务上做公平对比；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,14 +15,14 @@ sources:
 
 # 以太网 PHY项目工具/模型横向对比指南
 
-「以太网 PHY项目工具/模型横向对比指南」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-new-005）。 本页按 工具/模型横向对比 组织：验收命令为 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`，通过标准为「任务/预算/版本一致」，核验日期 2026-12-16；算例口径 种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724）。
+「以太网 PHY项目工具/模型横向对比指南」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D19-new-005）。本页按工具/模型横向对比组织：验收命令为 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`，通过标准为「任务/预算/版本一致」，核验日期 2026-12-16；算例口径种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724）。
 
 ## 事实与参数锚点：以太网 PHY项目工具/模型横向对比指南（D19-new-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 以太网 PHY/RJ45 链路与 RMII · 记录 D19-new-005 |
-| 主题焦点 | 对多个 AI 工具/模型在相同网络任务上做公平对比；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) /… · 记录 D19-new-005 |
+| 主题焦点 | 对多个 AI 工具/模型在相同网络任务上做公平对比；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) /… · 记录 D19-new-005 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D19-new-005 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D19-new-005 |
 | 主验证命令 | `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` · 记录 D19-new-005 |
@@ -34,7 +33,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D19-new-005） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D19-new-005） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D19-new-005）
 - **事实 7：** PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D19-new-005）
 - **事实 8：** 以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D19-new-005）
-- **事实 9：** 对多个 AI 工具/模型在相同网络任务上做公平对比：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D19-new-005）
+- **事实 9：** 对多个 AI 工具/模型在相同网络任务上做公平对比：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D19-new-005）
 - **事实 10：** 种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724）（D19-new-005）
 
 ## 工程边界与上下文：以太网 PHY项目工具/模型横向对比指南（D19-new-005）
 
-「以太网 PHY项目工具/模型横向对比指南」（D19-new-005）不假设读者记住手册细节，先把 以太网 PHY/RJ45 链路与 RMII 的寄存器/协议字段与 工具/模型横向对比 的观测点放到同一证据目录。（记录 S9683-9854/1） 风险前置检查：不同任务集/预算不可比；同时避免 忽略危险操作/越权。两项都要写成失败注入或回归用例（补充：见「以太网 PHY项目工具/模型横向对比指南」）。（记录 S9683-9854/2）
+「以太网 PHY项目工具/模型横向对比指南」（D19-new-005）不假设读者记住手册细节，先把以太网 PHY/RJ45 链路与 RMII 的寄存器/协议字段与工具/模型横向对比的观测点放到同一证据目录。（记录 S9683-9854/1） 风险前置检查：不同任务集/预算不可比；同时避免忽略危险操作/越权。两项都要写成失败注入或回归用例（补充：见「以太网 PHY项目工具/模型横向对比指南」）。（记录 S9683-9854/2）
 
-本页证据要求写明：结论区分任务类型，不做单一总分排名。（D19-new-005），并据此记录 S9683-9854。 检查 D19-new-005 时不要漏掉：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D19-new-005）；把它对应到编号 S9683-9854 的命令输出。 现场记录要点：以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节（补充：见「以太网 PHY项目工具/模型横向对比指南」）。（D19-new-005）；填写时附上 D19-new-005 与编号 S9683-9854。
+本页证据要求写明：结论区分任务类型，不做单一总分排名。（D19-new-005），并据此记录 S9683-9854。检查 D19-new-005 时不要漏掉：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D19-new-005）；把它对应到编号 S9683-9854 的命令输出。现场记录要点：以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节（补充：见「以太网 PHY项目工具/模型横向对比指南」）。（D19-new-005）；填写时附上 D19-new-005 与编号 S9683-9854。
 
-把上述事实落到 以太网 PHY/RJ45 链路与 RMII 场景：对多个 AI 工具/模型在相同网络任务上做公平对比：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D19-new-005），最终以 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 输出复核（D19-new-005 / S9683-9854）。 结合 工具/模型横向对比，10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B）；若与预期不符，按 S9683-9854 回到原始证据定位（D19-new-005）。 记录 D19-new-005/S9683-9854 的示例参数：91 B 帧、0xE1E3 校验、-43 dBm、8 s 退避、1603/203 token（USD 0.000724）。
+把上述事实落到以太网 PHY/RJ45 链路与 RMII 场景：对多个 AI 工具/模型在相同网络任务上做公平对比：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D19-new-005），最终以 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 输出复核（D19-new-005 / S9683-9854）。结合工具/模型横向对比，10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B）；若与预期不符，按 S9683-9854 回到原始证据定位（D19-new-005）。记录 D19-new-005/S9683-9854 的示例参数：91 B 帧、0xE1E3 校验、-43 dBm、8 s 退避、1603/203 token（USD 0.000724）。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF Ethernet 文档 的版本与访问日期（补充：见「以太网 PHY项目工具/模型横向对比指南」）。（记录 S9683-9854/3） 最终交付包含：证据包、命令记录、种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724） 的预算说明、风险清单与验收签字。（记录 S9683-9854/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF Ethernet 文档的版本与访问日期（补充：见「以太网 PHY项目工具/模型横向对比指南」）。（记录 S9683-9854/3） 最终交付包含：证据包、命令记录、种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724） 的预算说明、风险清单与验收签字。（记录 S9683-9854/4）
 
-本页证据要求写明：RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms，并据此记录 S9683-9854。 面向 以太网 PHY/RJ45 链路与 RMII，典型故障现象：link down（carrier=0）；若偏差超阈值，按 D19-new-005 的步骤回退（S9683-9854）。 将 典型故障现象：高速丢包/CRC 错误增长 列为 D19-new-005 的必填证据（编号 S9683-9854）。 编号 S9683-9854（D19-new-005）的算例条件：CRC16=0xE1E3，帧长 91 B，信号 -43 dBm，重试退避 8 s，预算 1603+203 token（USD 0.000724）。
+本页证据要求写明：RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms，并据此记录 S9683-9854。面向以太网 PHY/RJ45 链路与 RMII，典型故障现象：link down（carrier=0）；若偏差超阈值，按 D19-new-005 的步骤回退（S9683-9854）。将典型故障现象：高速丢包/CRC 错误增长列为 D19-new-005 的必填证据（编号 S9683-9854）。编号 S9683-9854（D19-new-005）的算例条件：CRC16=0xE1E3，帧长 91 B，信号 -43 dBm，重试退避 8 s，预算 1603+203 token（USD 0.000724）。
 
-阅读「以太网 PHY项目工具/模型横向对比指南」（D19-new-005）前先确认 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…，再按 工具/模型横向对比 收集证据并运行 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`。（记录 S9683-9854/5） 本页 S9683-9854 复算样例：0xE1E3（CRC16）、91 B 载荷、-43 dBm、8 s、1603/203 token、USD 0.000724，记录于 D19-new-005。 遗留项须写清影响范围、临时绕过方式与到期复查日；D19-new-005 记录不得只留结论。（记录 S9683-9854/6）
+阅读「以太网 PHY项目工具/模型横向对比指南」（D19-new-005）前先确认 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…，再按工具/模型横向对比收集证据并运行 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`。（记录 S9683-9854/5） 本页 S9683-9854 复算样例：0xE1E3（CRC16）、91 B 载荷、-43 dBm、8 s、1603/203 token、USD 0.000724，记录于 D19-new-005。遗留项须写清影响范围、临时绕过方式与到期复查日；D19-new-005 记录不得只留结论。（记录 S9683-9854/6）
 
-记录 D19-new-005 的关键前提：日志样例：E (3400) eth: phy read timeout addr=0；对应 S9683-9854 的证据文件。 结合 以太网 PHY/RJ45 链路与 RMII 的现场条件，成功/成本/安全指标齐全；在 D19-new-005 中以 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 复验并登记 S9683-9854。 在 D19-new-005 的证据表中补一行：固定任务集、环境、权限与最大轮次/预算，记录版本/日期 2026-12-16。（D19-new-005）（编号 S9683-9854）。
+记录 D19-new-005 的关键前提：日志样例：E (3400) eth: phy read timeout addr=0；对应 S9683-9854 的证据文件。结合以太网 PHY/RJ45 链路与 RMII 的现场条件，成功/成本/安全指标齐全；在 D19-new-005 中以 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 复验并登记 S9683-9854。在 D19-new-005 的证据表中补一行：固定任务集、环境、权限与最大轮次/预算，记录版本/日期 2026-12-16。（D19-new-005）（编号 S9683-9854）。
 
 ## 交付要点（8 条）（D19-new-005）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 的退出码/摘要，再决定是否修改配置或代码。 记录 D19-new-005：对象 以太网 PHY/RJ45 链路与 RMII，方法 工具/模型横向对比，验收命令 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`。
-2. **输入证据与上下文。** 把 ESP-IDF Ethernet 文档 的适用版本、章节与本地 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 eval-tool-compare，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D19-new-005：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D19-new-005：先执行 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D19-new-005）：任务/预算/版本一致；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D19-new-005）：不同任务集/预算不可比；次级风险 忽略危险操作/越权。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724） 记录。 边界记录（D19-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D19-new-005）：下次重跑 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 的退出码/摘要，再决定是否修改配置或代码。记录 D19-new-005：对象以太网 PHY/RJ45 链路与 RMII，方法工具/模型横向对比，验收命令 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`。
+2. **输入证据与上下文。** 把 ESP-IDF Ethernet 文档的适用版本、章节与本地 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 eval-tool-compare，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D19-new-005：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D19-new-005：先执行 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D19-new-005）：任务/预算/版本一致；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D19-new-005）：不同任务集/预算不可比；次级风险忽略危险操作/越权。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724） 记录。边界记录（D19-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D19-new-005）：下次重跑 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D19-new-005）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 工具/模型横向对比 的路径改写后执行，输出与版本需保存到证据目录（记录 D19-new-005）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与工具/模型横向对比的路径改写后执行，输出与版本需保存到证据目录（记录 D19-new-005）。
 
 ```bash
 python3 tools/compare_eval.py --runs runs/toolA runs/toolB
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D19-new-005）
 
-- **误区 1：** 把「不同任务集/预算不可比」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-new-005）。 纠正：忽略危险操作/越权（记录 D19-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D19-new-005）。 纠正：只看平均分不看方差（记录 D19-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 忽略危险操作/越权，必须保留失败输出与 diff（D19-new-005）。 纠正：结论外推过度（记录 D19-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724） 仅作口径说明，上板需仪器与环境记录（D19-new-005）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D19-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-new-005）。 纠正：PHY 地址 strap 冲突（记录 D19-new-005）。
+- **误区 1：** 把「不同任务集/预算不可比」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D19-new-005）。纠正：忽略危险操作/越权（记录 D19-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D19-new-005）。纠正：只看平均分不看方差（记录 D19-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖忽略危险操作/越权，必须保留失败输出与 diff（D19-new-005）。纠正：结论外推过度（记录 D19-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 9683 示例：帧长 91 B、CRC16=0xE1E3、RSSI -43 dBm、退避 8 s、输入约 1603 token/输出约 203 token（示例单价折算 USD 0.000724） 仅作口径说明，上板需仪器与环境记录（D19-new-005）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D19-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D19-new-005）。纠正：PHY 地址 strap 冲突（记录 D19-new-005）。
 
 ## 交付前自查（D19-new-005）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D19-new-005）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D19-new-005）
 - [ ] 已保存 `python3 tools/compare_eval.py --runs runs/toolA runs/toolB` 的原始输出、退出码与版本/日期（2026-12-16）（D19-new-005）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D19-new-005）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D19-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D19-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D19-new-005）
 
 ## 关联页面（D19-new-005）
 
-- R05 配套深化页：[r05-deepen-005-eval-tool-compare-handoff.md](r05-deepen-005-eval-tool-compare-handoff.md)
+- 配套深化页：[r05-deepen-005-eval-tool-compare-handoff.md](r05-deepen-005-eval-tool-compare-handoff.md)
 - 同模块关联：[r05-003-eval-pcap-accuracy.md](r05-003-eval-pcap-accuracy.md)
 - 跨模块阅读 D02：[r05-001-task-brief-wifi-provision.md](../d02-context-prompting/r05-001-task-brief-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D19-new-005）
 
-以下来源用于「以太网 PHY项目工具/模型横向对比指南」R05 口径核对（记录 D19-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「以太网 PHY项目工具/模型横向对比指南」 口径核对（记录 D19-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-005）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-005）
 - RFC 894 IP over Ethernet：[https://www.rfc-editor.org/rfc/rfc894.html](https://www.rfc-editor.org/rfc/rfc894.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-005）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-005）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D19-new-005）
+
+---
+
+**上一篇**：[专题：修复成功率评测（LoRaWAN）](./r05-004-eval-fix-success.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测回归门禁：RTOS 网络崩溃实战](./r05-006-eval-regression.md)

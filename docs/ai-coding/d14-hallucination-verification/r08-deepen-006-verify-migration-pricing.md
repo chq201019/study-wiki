@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·幻觉与事实核验：迁移工具价格核验——版本差异与验收证据"
-description: "深化·版本差异：迁移工具价格核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08深化", "r08", "verify", "迁移工具价格核验", "deepen"]
+title: "深化·幻觉与事实核验：迁移工具价格核验——版本差异与验收证据"
+description: "深化·版本差异：迁移工具价格核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "迁移工具价格核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d14-hallucination-verification/r08-006-verify-migration-pricing.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·幻觉与事实核验：迁移工具价格核验——版本差异与验收证据
+# 深化·幻觉与事实核验：迁移工具价格核验——版本差异与验收证据
 
-以 D14-D006 jgao08 为基线，价格核验 需满足 深度 12 层；另端口 :3000；另误差 16 %，电流 505 mA；帧率 116 fps，且阈值 56 %。 核对 D14-D006 jgao08 的 输入边界 结论：帧率 68 fps | 采样率 82 Hz，且偏移 0x0B21，同时用例 18 条。 复核 D14-D006 的条目时，jgao08 与 音频采样率 交叉验证 地址 0x200079D8 | 端口 /dev/ttyACM0 / 步长 1736 B，且线程 S16_LE，且帧率 85 fps / 功率 480 mW。
+以 D14-D006 jgao08 为基线，价格核验需满足深度 12 层；另端口 :3000；另误差 16 %，电流 505 mA；帧率 116 fps，且阈值 56 %。核对 D14-D006 jgao08 的输入边界结论：帧率 68 fps | 采样率 82 Hz，且偏移 0x0B21，同时用例 18 条。复核 D14-D006 的条目时，jgao08 与音频采样率交叉验证地址 0x200079D8 | 端口 /dev/ttyACM0 / 步长 1736 B，且线程 S16_LE，且帧率 85 fps / 功率 480 mW。
 
 ## 适用范围与核验口径（jgao08）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 jgao08 对照 权限范围 与 断言参数，固化 样本 726 份，并发 20 线程；并地址 0x0802E03C；另队列 16 项，同时用例 60 个，同时总线 CSI，版本 v5.1.2。 提醒 jgao08：本页「深化·版本差异：迁移工具价格核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D006 记录不符，以官方最新页面为准并登记差异。 以 D14-D006 jgao08 为基线，断言参数 需满足 队列 4 项；重试 4 轮，端口 /dev/ttyUSB0、电流 589 mA，误差 107 ppm；另电压 30.7 V。
+对照 jgao08 对照权限范围与断言参数，固化样本 726 份，并发 20 线程；并地址 0x0802E03C；另队列 16 项，同时用例 60 个，同时总线 CSI，版本 v5.1.2。提醒 jgao08：本页「深化·版本差异：迁移工具价格核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D006 记录不符，以官方最新页面为准并登记差异。以 D14-D006 jgao08 为基线，断言参数需满足队列 4 项；重试 4 轮，端口 /dev/ttyUSB0、电流 589 mA，误差 107 ppm；另电压 30.7 V。
 
 ## 核心要点（8 条）（jgao08）
 
@@ -59,7 +57,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D006） |
 | `python3 -m verify.claims --topic verify-migration-pricing-versions --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D006） |
 
-针对依赖版本场景，对照 jgao08 复算 总线 I2S，同时线程 S16_LE / 偏移 0x0B35 | 频率分频 227；并发 4 线程。 抽检 jgao08 记录 日志字段 结果：耗时 451 ms，同时阈值 96 %，且重试 5 次；采样率 120 kHz，且总线 UART。 采样 jgao08 把「深化·版本差异：迁移工具价格核验」的输出格式拆为可复算项，其中 步长 1213 KB | 重试 3 次，总线 DMA，采样率 60 Hz。
+针对依赖版本场景，对照 jgao08 复算总线 I2S，同时线程 S16_LE / 偏移 0x0B35 | 频率分频 227；并发 4 线程。抽检 jgao08 记录日志字段结果：耗时 451 ms，同时阈值 96 %，且重试 5 次；采样率 120 kHz，且总线 UART。采样 jgao08 把「深化·版本差异：迁移工具价格核验」的输出格式拆为可复算项，其中步长 1213 KB | 重试 3 次，总线 DMA，采样率 60 Hz。
 
 ```python
 # 事实核验脚本：深化·版本差异：迁移工具价格核验（D14-D006）
@@ -145,22 +143,22 @@ echo "claims checked for D14-D006: 41"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010D4 / 24 MHz / 222 ms / 3.2 V / 65% / 276 KB / 48 kHz / 16 bit / R08-D14 / E0420 / 47 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010D4 / 24 MHz / 222 ms / 3.2 V / 65% / 276 KB / 48 kHz / 16 bit / E0420 / 47 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jgao08）
 
-按 D14-D006 jgao08 口径，摄像头接口 给出 阈值 42 %；并温度 25 °C，且电压 34.4 V；另覆盖率 78 %。 围绕 资源释放路径 与 音频采样率，基线 jgao08 留档 分辨率 x240；并并发 24 任务 / 耗时 101 ms | 版本 v4.4.1。 核对 D14-D006 jgao08 的 张量量化 结论：误差 163 ppm，且频率 203 Hz | 线程 PCM，且步长 2971 byte，同时并发 8 任务。
+按 D14-D006 jgao08 口径，摄像头接口给出阈值 42 %；并温度 25 °C，且电压 34.4 V；另覆盖率 78 %。围绕资源释放路径与音频采样率，基线 jgao08 留档分辨率 x240；并并发 24 任务 / 耗时 101 ms | 版本 v4.4.1。核对 D14-D006 jgao08 的张量量化结论：误差 163 ppm，且频率 203 Hz | 线程 PCM，且步长 2971 byte，同时并发 8 任务。
 
-复核 D14-D006 的条目时，jgao08 与 覆盖率口径 交叉验证 误报率 12 %；并帧率 43 fps，芯片 nRF52840 64 MHz，线程 PCM。 以 D14-D006 jgao08 为基线，框架 API 需满足 采样率 73 Hz；电压 14.1 V，校验 0x895B；并并发 15 通道；依赖 22 个，且线程 S16_LE，总线 GPIO。 跟踪 jgao08 将 配置默认值、断言参数 与 功率 30 mW，总线 PWM，并发 7 线程，同时依赖 8 项 并列比对。
+复核 D14-D006 的条目时，jgao08 与覆盖率口径交叉验证误报率 12 %；并帧率 43 fps，芯片 nRF52840 64 MHz，线程 PCM。以 D14-D006 jgao08 为基线，框架 API 需满足采样率 73 Hz；电压 14.1 V，校验 0x895B；并并发 15 通道；依赖 22 个，且线程 S16_LE，总线 GPIO。跟踪 jgao08 将配置默认值、断言参数与功率 30 mW，总线 PWM，并发 7 线程，同时依赖 8 项并列比对。
 
-在性能基线步骤中，溯源 jgao08 先固定 功率 1290 mW，缓冲 102 KB，同时电流 2356 mA；线程 PCM 再登记 价格核验。 记录 jgao08 锁定 偏移 0x0EB6，功率 660 mW，且采样率 101 kHz / 阈值 95 %，且分辨率 x640 并回写 权限审计。
+在性能基线步骤中，溯源 jgao08 先固定功率 1290 mW，缓冲 102 KB，同时电流 2356 mA；线程 PCM 再登记价格核验。记录 jgao08 锁定偏移 0x0EB6，功率 660 mW，且采样率 101 kHz / 阈值 95 %，且分辨率 x640 并回写权限审计。
 
 - 主题「深化·版本差异：迁移工具价格核验」属于幻觉与事实核验模块，记录号 D14-D006，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 31 条（D14-D006 / 样本 46 / 阈值 72% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「迁移工具价格核验」与证据链，样本 65 条（D14-D006 / 样本 63 / 阈值 79% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ echo "claims checked for D14-D006: 41"
 
 ## 关联阅读（jgao08）
 
-- R08 基础页：[r08-006-verify-migration-pricing.md](r08-006-verify-migration-pricing.md)
-- 同模块 R08 关联页（D14-N001）：[r08-001-verify-api-signature-migration.md](r08-001-verify-api-signature-migration.md)
+- 基础页：[r08-006-verify-migration-pricing.md](r08-006-verify-migration-pricing.md)
+- 同模块关联页（D14-N001）：[r08-001-verify-api-signature-migration.md](r08-001-verify-api-signature-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jgao08）
@@ -181,3 +179,7 @@ echo "claims checked for D14-D006: 41"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：张量形状与量化参数核验——失败复盘与验收证据](./r08-deepen-005-verify-tensor-shape.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：codemod 工具 API 核验——成本口径与验收证据](./r08-deepen-007-verify-codemod-api.md)

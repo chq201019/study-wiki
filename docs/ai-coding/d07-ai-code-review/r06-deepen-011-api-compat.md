@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：API 兼容性——R06 失败案例、复现验证与清单"
-description: "API 兼容性：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "api", "deepen"]
+title: "深化：AI 辅助代码审查：API 兼容性—— 失败案例、复现验证与清单"
+description: "API 兼容性：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "api"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-011-api-compat.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SPDX License List · https://spdx.org/licenses/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：API 兼容性——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：API 兼容性—— 失败案例、复现验证与清单
 
-示例 dfvd05：偏移 0xFB2C、阈值 89 %、样本 49 组、校验 0x7145。 归档 dfvd05：接口 GPIO；重试 8 轮；步长 51 B；电流 562 mA；时钟 174 MHz；主题 API 兼容性。 验收 dfvd05：样本 93 条，总线 DMA，电流 847 mA，重试 8 轮，温度 28 °C。
+示例 dfvd05：偏移 0xFB2C、阈值 89 %、样本 49 组、校验 0x7145。归档 dfvd05：接口 GPIO；重试 8 轮；步长 51 B；电流 562 mA；时钟 174 MHz；主题 API 兼容性。验收 dfvd05：样本 93 条，总线 DMA，电流 847 mA，重试 8 轮，温度 28 °C。
 
 ## 适用范围与核验口径（ytfsqj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 dfvd05：步长 5 KB；掩码 0x6516；总线 PWM；电流 154 mA；阈值 68 %；功率 255 mW。 样例 dfvd05：重试 4 次，温度 58 °C，掩码 0x14DD，校验 0x7145，时钟 129 MHz。 记录 dfvd05：接口 ADC，超时 95 ms，温度 57 °C，阈值 70 %，功率 675 mW。
+验收 dfvd05：步长 5 KB；掩码 0x6516；总线 PWM；电流 154 mA；阈值 68 %；功率 255 mW。样例 dfvd05：重试 4 次，温度 58 °C，掩码 0x14DD，校验 0x7145，时钟 129 MHz。记录 dfvd05：接口 ADC，超时 95 ms，温度 57 °C，阈值 70 %，功率 675 mW。
 
 ## 核心要点（8 条）（ytfsqj）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-011） |
 | `git diff --unified=0 -- src/ \| head -104` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-011） |
 
-口径 dfvd05：接口 GPIO、电压 3.0 V、样本 64 条、总线 SPI、偏移 0x5C76、阈值 82 %。 口径 dfvd05：时钟 132 MHz，偏移 0xBD91，温度 88 °C，总线 ADC，电压 3.4 V，步长 25 B。 示例 dfvd05：偏移 0xFB2C，功率 444 mW，重试 5 轮，时钟 122 MHz。
+口径 dfvd05：接口 GPIO、电压 3.0 V、样本 64 条、总线 SPI、偏移 0x5C76、阈值 82 %。口径 dfvd05：时钟 132 MHz，偏移 0xBD91，温度 88 °C，总线 ADC，电压 3.4 V，步长 25 B。示例 dfvd05：偏移 0xFB2C，功率 444 mW，重试 5 轮，时钟 122 MHz。
 
 ```python
 # 主题：API 兼容性（D07-deepen-011）
@@ -141,27 +139,31 @@ def test_review_api_compat(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006091 / 64 MHz / 155 ms / 3.3 V / 75% / 209 KB / R06-D07 / E0255 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006091 / 64 MHz / 155 ms / 3.3 V / 75% / 209 KB / E0255 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ytfsqj）
 
-基线 dfvd05：总线 GPIO；样本 34 份；偏移 0x15FC；温度 71 °C；电流 430 mA；阈值 94 %。 核对 dfvd05：超时 209 ms，阈值 93 %，偏移 0x15FC，总线 SPI，电压 2.5 V，校验 0x084A。 复核 dfvd05：接口 PWM；掩码 0x6516；校验 0x562B；电流 336 mA；频率 243 kHz；命令 git diff --unified=0。
+基线 dfvd05：总线 GPIO；样本 34 份；偏移 0x15FC；温度 71 °C；电流 430 mA；阈值 94 %。核对 dfvd05：超时 209 ms，阈值 93 %，偏移 0x15FC，总线 SPI，电压 2.5 V，校验 0x084A。复核 dfvd05：接口 PWM；掩码 0x6516；校验 0x562B；电流 336 mA；频率 243 kHz；命令 git diff --unified=0。
 
-记录 dfvd05：偏移 0xFB2C，掩码 0x6516，校验 0x562B，总线 SPI。 归档 dfvd05：功率 697 mW；总线 DMA；时钟 213 MHz；阈值 87 %。 示例 dfvd05：重试 5 次、偏移 0xBD91、校验 0x562B、接口 CAN、总线 PWM。
+记录 dfvd05：偏移 0xFB2C，掩码 0x6516，校验 0x562B，总线 SPI。归档 dfvd05：功率 697 mW；总线 DMA；时钟 213 MHz；阈值 87 %。示例 dfvd05：重试 5 次、偏移 0xBD91、校验 0x562B、接口 CAN、总线 PWM。
 
-验收 dfvd05：功率 445 mW，阈值 69 %，电压 1.8 V，样本 29 条。 核对 dfvd05：接口 CAN，阈值 63 %，电流 63 mA，时钟 33 MHz，掩码 0x74B0，超时 464 ms。 验收 dfvd05：总线 ADC，阈值 88 %，校验 0x562B，步长 7 KB，电压 2.5 V，超时 459 ms。 对照 dfvd05：总线 I2C，电压 2.4 V，阈值 69 %，时钟 188 MHz。 对照 dfvd05：校验 0xF0D5，偏移 0xBD91，电压 3.3 V，超时 454 ms。
+验收 dfvd05：功率 445 mW，阈值 69 %，电压 1.8 V，样本 29 条。核对 dfvd05：接口 CAN，阈值 63 %，电流 63 mA，时钟 33 MHz，掩码 0x74B0，超时 464 ms。验收 dfvd05：总线 ADC，阈值 88 %，校验 0x562B，步长 7 KB，电压 2.5 V，超时 459 ms。对照 dfvd05：总线 I2C，电压 2.4 V，阈值 69 %，时钟 188 MHz。对照 dfvd05：校验 0xF0D5，偏移 0xBD91，电压 3.3 V，超时 454 ms。
 
 ## 关联阅读（ytfsqj）
 
-- R06 基础页：[r06-011-api-compat.md](r06-011-api-compat.md)
-- 同模块 R06 关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
+- 基础页：[r06-011-api-compat.md](r06-011-api-compat.md)
+- 同模块关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ytfsqj）
 
-复核 dfvd05：阈值 79 %，超时 493 ms，温度 61 °C，样本 93 组。 口径 dfvd05：超时 177 ms；频率 667 kHz；样本 97 条；掩码 0x2F6D；电流 620 mA；步长 31 KB。 基线 dfvd05：重试 7 轮、样本 12 份、时钟 60 MHz、校验 0x7145、阈值 57 %。 口径 dfvd05：电压 2.9 V、时钟 152 MHz、阈值 79 %、温度 77 °C、步长 24 B、电流 661 mA。 提醒 dfvd05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 兼容性」记录不符以官方最新页面为准。 核对 dfvd05：记录 D07-deepen-011 的主题为「API 兼容性」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+复核 dfvd05：阈值 79 %，超时 493 ms，温度 61 °C，样本 93 组。口径 dfvd05：超时 177 ms；频率 667 kHz；样本 97 条；掩码 0x2F6D；电流 620 mA；步长 31 KB。基线 dfvd05：重试 7 轮、样本 12 份、时钟 60 MHz、校验 0x7145、阈值 57 %。口径 dfvd05：电压 2.9 V、时钟 152 MHz、阈值 79 %、温度 77 °C、步长 24 B、电流 661 mA。提醒 dfvd05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「API 兼容性」记录不符以官方最新页面为准。核对 dfvd05：记录 D07-deepen-011 的主题为「API 兼容性」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：错误码与降级—— 失败案例、复现验证与清单](./r06-deepen-010-error-handling.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：仓库提示注入—— 失败案例、复现验证与清单](./r06-deepen-012-prompt-injection-code.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ ESP32-C3 · R02-003）"
-description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ ESP32-C3）"
+description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-wiring"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-C3 / ESP32 classic ↔ ESP32-C3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
 ---
 
-# 跨平台模块接线｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ ESP32-C3 · R02-003）
+# 跨平台模块接线｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ ESP32-C3）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,14 +46,14 @@ sources:
 8. **低功耗模式与唤醒寄存器｜中断优先级与并发**：GPIO_INTR_POSEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **低功耗模式与唤醒寄存器 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ ESP32-C3；ESP_ERR_TIMEOUT（RTC 唤醒源未使能） 是「低功耗模式与唤醒寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：使用 idf.py build、idf.py -p /dev/ttyUSB0 flash monitor 或调试器读回 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与外设状态寄存器；结合 GPIO9（BOOT/strapping，I2C SCL 常用） 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性查验（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32-C3：GPIO_PINn_REG（INT_ENA/WAKEUP） 等目标寄存器逐项测试。
+11. **迁移与兼容性查验（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32-C3：GPIO_PINn_REG（INT_ENA/WAKEUP） 等目标寄存器逐项测试。
 12. **低功耗模式与唤醒寄存器｜来源与边界说明**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| ESP32-C3：GPIO_PINn_REG（INT_ENA/WAKEUP） | GPIO 模式/数据（低功耗模式与唤醒寄存器） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| ESP32-C3：GPIO_PINn_REG（INT_ENA/WAKEUP） | GPIO 模式/数据（低功耗模式与唤醒寄存器） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 中断/复用设置（低功耗模式与唤醒寄存器） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前查明时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 定时器/PWM（低功耗模式与唤醒寄存器） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前校验时钟已使能；GPIO_INTR_POSEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 低功耗/唤醒（低功耗模式与唤醒寄存器） | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 写前核实时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ ESP32-C3 · R02-003
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ ESP32-C3 · 
 // 主题: 低功耗模式与唤醒寄存器 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C3 · ESP32 classic ↔ ESP32-C3 · R02-003
+// ESP-IDF v5.5.x GPTimer · ESP32-C3 · ESP32 classic ↔ ESP32-C3 · 
 // 主题: 低功耗模式与唤醒寄存器 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -106,35 +104,35 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ ESP32-C3 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO），再对照 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic ↔ ESP32-C3 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO），再对照 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP_ERR_TIMEOUT（RTC 唤醒源未使能）。
 - ESP_ERR_INVALID_ARG（gpio_config 参数越界）。
 - E (xxx) gpio: GPIO 34-39 无输出能力。
-- 复现边界：R02-003 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；迁移前先比对本表「低功耗模式与唤醒寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-C3）：围绕「低功耗模式与唤醒寄存器」在 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 上搭建最小复验，记录 `idf.py set-target esp32c3` 的输出，并比对 `MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL` 的读回值。
-- 任务 B：以 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_HIGH_LEVEL` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_HIGH_LEVEL` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（供电跌落）」边界场景，按本篇定位步骤排查并用 `idf.py -p /dev/ttyACM0 flash monitor` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
+#  复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
 # 主题: 低功耗模式与唤醒寄存器 | 焦点: STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）
 esptool.py --chip esp32c3 read_mac
 openocd -f board/esp32c3-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -153,4 +151,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-cross-wiring-periph-004.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-periph-004.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台](./r02-cross-wiring-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗](./r02-cross-wiring-periph-004.md)

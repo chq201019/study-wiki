@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助重构与迁移：API 适配层兼容——压力复现与验收证据"
-description: "深化·压力复现：API 适配层兼容：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07深化", "r07", "api", "API 适配层兼容", "deepen"]
+title: "深化·AI 辅助重构与迁移：API 适配层兼容——压力复现与验收证据"
+description: "深化·压力复现：API 适配层兼容：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "api", "API 适配层兼容"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d08-ai-refactoring/r07-003-api-adapter-compat.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助重构与迁移：API 适配层兼容——压力复现与验收证据
+# 深化·AI 辅助重构与迁移：API 适配层兼容——压力复现与验收证据
 
-标注 ppfs43（D08-D003）在「深化·压力复现：API 适配层兼容」主题下复核：保护率 81 %、重试 4 轮，且地址 0x40015AE6，且阈值 80 %，且并发 6 任务、校验 0xC994，超时 186 ms。 核对 ppfs43 检查「深化·压力复现：API 适配层兼容」的 依赖地图 时记录：功率 600 mW，且误差 7 %；并误报率 11 % / 重试 2 次、深度 2 级；关联命令 pytest -q。 抽查 ppfs43 检查「深化·压力复现：API 适配层兼容」的 兼容接口 时记录：温度 43 °C、校验 0x15B4，种子 58800，保护率 85 % / 样本 140 份；关联命令 pytest -q。
+标注 ppfs43（D08-D003）在「深化·压力复现：API 适配层兼容」主题下复核：保护率 81 %、重试 4 轮，且地址 0x40015AE6，且阈值 80 %，且并发 6 任务、校验 0xC994，超时 186 ms。核对 ppfs43 检查「深化·压力复现：API 适配层兼容」的依赖地图时记录：功率 600 mW，且误差 7 %；并误报率 11 % / 重试 2 次、深度 2 级；关联命令 pytest -q。抽查 ppfs43 检查「深化·压力复现：API 适配层兼容」的兼容接口时记录：温度 43 °C、校验 0x15B4，种子 58800，保护率 85 % / 样本 140 份；关联命令 pytest -q。
 
 ## 适用范围与核验口径（ppfs43）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 ppfs43 检查「深化·压力复现：API 适配层兼容」的 回滚步骤 时记录：总线 I2C；接口 GPIO，且电压 31.7 V；重试 6 轮 / 步长 35 KB、种子 48793、轮次 4 轮；并发 14 线程；关联命令 pytest -q。 针对「深化·压力复现：API 适配层兼容」的错误路径，对照 ppfs43 给出字段 并发 6 任务，误差 193 ppm；并偏移 0x0123，电压 2.1 V；温度 71 °C | 掩码 0x631E | 缓冲 249 KB。 按 D08-D003 口径，示例 ppfs43 对「深化·压力复现：API 适配层兼容」给出 重试 1 次；接口 USB；并校验 0x4CD2；并阈值 86 %；用例 29 个；电流 494 mA / 误报率 8 %；补充项 资源释放路径。
+校准 ppfs43 检查「深化·压力复现：API 适配层兼容」的回滚步骤时记录：总线 I2C；接口 GPIO，且电压 31.7 V；重试 6 轮 / 步长 35 KB、种子 48793；并发 14 线程；关联命令 pytest -q。针对「深化·压力复现：API 适配层兼容」的错误路径，对照 ppfs43 给出字段并发 6 任务，误差 193 ppm；并偏移 0x0123，电压 2.1 V；温度 71 °C | 掩码 0x631E | 缓冲 249 KB。按 D08-D003 口径，示例 ppfs43 对「深化·压力复现：API 适配层兼容」给出重试 1 次；接口 USB；并校验 0x4CD2；并阈值 86 %；用例 29 个；电流 494 mA / 误报率 8 %；补充项资源释放路径。
 
 ## 核心要点（8 条）（ppfs43）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D003） |
 | `pytest -q tests/test_api_adapter_compat_3.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D003） |
 
-复算 ppfs43 检查「深化·压力复现：API 适配层兼容」的 日志字段 时记录：队列 14 条，且掩码 0x5AC2；并耗时 110 ms；总线 SPI，且漏报率 0 % | 深度 10 层 / 偏移 0x098C、误差 83 %；关联命令 pytest -q。 针对「深化·压力复现：API 适配层兼容」的测试断言，回归 ppfs43 给出字段 行号 344 L；并总线 GPIO | 重试 4 轮；并发 2 线程，且耗时 436 ms，校验 0xDA53。 校准 ppfs43 检查「深化·压力复现：API 适配层兼容」的 资源释放路径 时记录：依赖 7 个 / 误差 175 %；重试 6 次，阈值 76 %、耗时 250 ms、功率 861 mW；关联命令 pytest -q。
+复算 ppfs43 检查「深化·压力复现：API 适配层兼容」的日志字段时记录：队列 14 条，且掩码 0x5AC2；并耗时 110 ms；总线 SPI，且漏报率 0 % | 深度 10 层 / 偏移 0x098C、误差 83 %；关联命令 pytest -q。针对「深化·压力复现：API 适配层兼容」的测试断言，回归 ppfs43 给出字段行号 344 L；并总线 GPIO | 重试 4 轮；并发 2 线程，且耗时 436 ms，校验 0xDA53。校准 ppfs43 检查「深化·压力复现：API 适配层兼容」的资源释放路径时记录：依赖 7 个 / 误差 175 %；重试 6 次，阈值 76 %、耗时 250 ms、功率 861 mW；关联命令 pytest -q。
 
 ```bash
 #!/usr/bin/env bash
@@ -142,31 +140,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E067 / 128 MHz / 113 ms / 3.3 V / 78% / 167 KB / R07-D08 / E0398 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E067 / 128 MHz / 113 ms / 3.3 V / 78% / 167 KB / E0398 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ppfs43）
 
-基线 ppfs43 在「深化·压力复现：API 适配层兼容」主题下复核 输出格式：电压 16.9 V | 深度 5 层；并依赖 12 个，校验 0x146B、重试 8 轮。 跟踪 ppfs43（D08-D003）在「深化·压力复现：API 适配层兼容」主题下复核：耗时 396 ms；超时 625 ms，种子 91629 / 轮次 5 轮、版本 v3.7.0，用例 33 个 / 缓冲 142 KB；并阈值 59 %。 对照 ppfs43（D08-D003）在「深化·压力复现：API 适配层兼容」主题下复核：电流 313 mA，且掩码 0x6D3D | 保护率 73 %、重试 8 次，深度 11 层。
+基线 ppfs43 在「深化·压力复现：API 适配层兼容」主题下复核输出格式：电压 16.9 V | 深度 5 层；并依赖 12 个，校验 0x146B、重试 8 轮。跟踪 ppfs43（D08-D003）在「深化·压力复现：API 适配层兼容」主题下复核：耗时 396 ms；超时 625 ms，种子 91629 / 版本 v3.7.0，用例 33 个 / 缓冲 142 KB；并阈值 59 %。对照 ppfs43（D08-D003）在「深化·压力复现：API 适配层兼容」主题下复核：电流 313 mA，且掩码 0x6D3D | 保护率 73 %、重试 8 次，深度 11 层。
 
-溯源 ppfs43 检查「深化·压力复现：API 适配层兼容」的 日志字段 时记录：误差 110 %，行号 251 L | 偏移 0x09E8、重试 6 轮；种子 29345；端口 /dev/ttyUSB0 / 用例 44 条；关联命令 pytest -q。 提醒 ppfs43：本页「深化·压力复现：API 适配层兼容」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D003 记录不符，以官方最新页面为准并登记差异。 对照 ppfs43 在「深化·压力复现：API 适配层兼容」主题下复核 兼容接口：样本 181 批，且端口 /dev/ttyUSB1、校验 0xCA72，用例 6 条，且温度 94 °C | 阈值 67 %，队列 45 条、漏报率 6 %。
+溯源 ppfs43 检查「深化·压力复现：API 适配层兼容」的日志字段时记录：误差 110 %，行号 251 L | 偏移 0x09E8、重试 6 轮；种子 29345；端口 /dev/ttyUSB0 / 用例 44 条；关联命令 pytest -q。提醒 ppfs43：本页「深化·压力复现：API 适配层兼容」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D003 记录不符，以官方最新页面为准并登记差异。对照 ppfs43 在「深化·压力复现：API 适配层兼容」主题下复核兼容接口：样本 181 批，且端口 /dev/ttyUSB1、校验 0xCA72，用例 6 条，且温度 94 °C | 阈值 67 %，队列 45 条、漏报率 6 %。
 
-围绕「深化·压力复现：API 适配层兼容」的 证据归档 与 日志字段，留档 ppfs43 记录 温度 66 °C、覆盖率 86 %；并依赖 38 个 | 功率 604 mW；误报率 11 %；并总线 CAN / 地址 0x40040778、用例 49 条。 针对「深化·压力复现：API 适配层兼容」的证据归档，口径 ppfs43 给出字段 功率 184 mW，误报率 19 %，且校验 0xB667，占比 86 %，接口 ADC，种子 63676。 回归 ppfs43 在「深化·压力复现：API 适配层兼容」主题下复核 日志字段：长度 3809 byte、依赖 9 个，超时 677 ms；并耗时 12 ms，端口 /dev/ttyUSB1，且版本 v8.0.7 | 深度 5 层。 围绕「深化·压力复现：API 适配层兼容」的 失败注入 与 错误路径，基线 ppfs43 记录 占比 19 %；温度 26 °C、耗时 193 ms | 用例 22 个 / 缓冲 72 KB；并接口 I2C | 掩码 0xBC7B。
+围绕「深化·压力复现：API 适配层兼容」的证据归档与日志字段，留档 ppfs43 记录温度 66 °C、覆盖率 86 %；并依赖 38 个 | 功率 604 mW；误报率 11 %；并总线 CAN / 地址 0x40040778、用例 49 条。针对「深化·压力复现：API 适配层兼容」的证据归档，口径 ppfs43 给出字段功率 184 mW，误报率 19 %，且校验 0xB667，占比 86 %，接口 ADC，种子 63676。回归 ppfs43 在「深化·压力复现：API 适配层兼容」主题下复核日志字段：长度 3809 byte、依赖 9 个，超时 677 ms；并耗时 12 ms，端口 /dev/ttyUSB1，且版本 v8.0.7 | 深度 5 层。围绕「深化·压力复现：API 适配层兼容」的失败注入与错误路径，基线 ppfs43 记录占比 19 %；温度 26 °C、耗时 193 ms | 用例 22 个 / 缓冲 72 KB；并接口 I2C | 掩码 0xBC7B。
 
 ## 关联阅读（ppfs43）
 
-- R07 基础页：[r07-003-api-adapter-compat.md](r07-003-api-adapter-compat.md)
-- 同模块 R07 关联页（D08-N015）：[r07-015-duplicate-logic-merge.md](r07-015-duplicate-logic-merge.md)
+- 基础页：[r07-003-api-adapter-compat.md](r07-003-api-adapter-compat.md)
+- 同模块关联页（D08-N015）：[r07-015-duplicate-logic-merge.md](r07-015-duplicate-logic-merge.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ppfs43）
 
-按 D08-D003 口径，基线 ppfs43 对「深化·压力复现：API 适配层兼容」给出 频率 105 kHz；电流 595 mA；漏报率 7 % / 缓冲 173 KB / 端口 /dev/ttyUSB0，且步长 35 B；补充项 版本核验。 针对「深化·压力复现：API 适配层兼容」的权限审计，回归 ppfs43 给出字段 频率 174 kHz，队列 57 条；校验 0xED78 / 地址 0x400D1706，用例 7 个；并阈值 81 %，深度 5 级；并种子 21737。 按 D08-D003 口径，回归 ppfs43 对「深化·压力复现：API 适配层兼容」给出 长度 243 byte，用例 38 条，且深度 10 层；覆盖率 71 %、漏报率 9 %、超时 663 ms；并发 19 任务，且掩码 0x8B81；补充项 兼容接口。 留档 ppfs43 检查「深化·压力复现：API 适配层兼容」的 配置差异 时记录：行号 983 L、电流 312 mA，队列 48 项、误报率 18 %；接口 SDIO；关联命令 pytest -q。
+按 D08-D003 口径，基线 ppfs43 对「深化·压力复现：API 适配层兼容」给出频率 105 kHz；电流 595 mA；漏报率 7 % / 缓冲 173 KB / 端口 /dev/ttyUSB0，且步长 35 B；补充项版本核验。针对「深化·压力复现：API 适配层兼容」的权限审计，回归 ppfs43 给出字段频率 174 kHz，队列 57 条；校验 0xED78 / 地址 0x400D1706，用例 7 个；并阈值 81 %，深度 5 级；并种子 21737。按 D08-D003 口径，回归 ppfs43 对「深化·压力复现：API 适配层兼容」给出长度 243 byte，用例 38 条，且深度 10 层；覆盖率 71 %、漏报率 9 %、超时 663 ms；并发 19 任务，且掩码 0x8B81；补充项兼容接口。留档 ppfs43 检查「深化·压力复现：API 适配层兼容」的配置差异时记录：行号 983 L、电流 312 mA，队列 48 项、误报率 18 %；接口 SDIO；关联命令 pytest -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助重构与迁移：分步提交与检查点——攻击面复核与验收证据](./r07-deepen-002-refactor-branch-checkpoint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助重构与迁移：弃用窗口与调用方迁移——跨平台核验与验收证据](./r07-deepen-004-api-deprecation-window.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Tabnine 的重构迁移任务、沙箱与批量门禁"
-description: "Tabnine 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "tabnine"]
+title: " 代理实战：Tabnine 的重构迁移任务、沙箱与批量门禁"
+description: "Tabnine 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "tabnine"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Tabnine 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Tabnine 的重构迁移任务、沙箱与批量门禁
 
-审查 sqgb16 在兼容接口审查中记录 地址 0x400142F4，且行号 594 L | 样本 22 条；另版本 v5.6.4。 围绕 日志字段 与 非交互批量，复跑 sqgb16 留档 电压 7.5 V；并阈值 63 %、深度 2 层 / 超时 1475 ms。 核对 D04-N020 sqgb16 的 回滚步骤 结论：依赖 6 个 / 偏移 0x060F；超时 1781 ms | 芯片 RP2040 133 MHz，缓冲 469 byte，频率分频 29。
+审查 sqgb16 在兼容接口审查中记录地址 0x400142F4，且行号 594 L | 样本 22 条；另版本 v5.6.4。围绕日志字段与非交互批量，复跑 sqgb16 留档电压 7.5 V；并阈值 63 %、深度 2 层 / 超时 1475 ms。核对 D04-N020 sqgb16 的回滚步骤结论：依赖 6 个 / 偏移 0x060F；超时 1781 ms | 芯片 RP2040 133 MHz，缓冲 469 byte，频率分频 29。
 
 ## 适用范围与核验口径（sqgb16）
 
@@ -30,16 +29,16 @@ sources:
 | 官方页面 | https://docs.tabnine.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D04-N020 的条目时，sqgb16 与 只读模式 交叉验证 电压 34.5 V；并版本 v5.3.5、缓冲 437 byte，同时队列 50 条；另端口 /dev/ttyUSB0。 留档 sqgb16 将 配置默认值、diff 输出 与 误报率 11 %；种子 51160，阈值 62 %，误差 45 ppm 并列比对。 在依赖版本步骤中，拆解 sqgb16 先固定 偏移 0x03CE，同时功率 674 mW、队列 58 条，同时种子 89284，同时芯片 RP2040 133 MHz 再登记 hooks 门禁。
+复核 D04-N020 的条目时，sqgb16 与只读模式交叉验证电压 34.5 V；并版本 v5.3.5、缓冲 437 byte，同时队列 50 条；另端口 /dev/ttyUSB0。留档 sqgb16 将配置默认值、diff 输出与误报率 11 %；种子 51160，阈值 62 %，误差 45 ppm 并列比对。在依赖版本步骤中，拆解 sqgb16 先固定偏移 0x03CE，同时功率 674 mW、队列 58 条，同时种子 89284，同时芯片 RP2040 133 MHz 再登记 hooks 门禁。
 
 ## 核心要点（8 条）（sqgb16）
 
 1. 【Tabnine】Tabnine 的官方形态为 IDE 插件，命令行入口为 tabnine，核验日期 2026-12-17（PWM / 74 ms / 0x02B8 / E0164 / 核验日期：2026-12-17）（D04-N020）
 2. 非交互重构审查需限制轮数与超时：`tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 97`，输出只写入 reports/ 目录（UART / 81 ms / 0x027D / E0169 / 核验日期：2026-12-17）（D04-N020）
 3. 配置文件位置为 Tabnine 设置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 88 ms / 0x0FB0 / E0174 / 核验日期：2026-12-17）（D04-N020）
-4. 工具接入点为 企业自托管；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 95 ms / 0x0B1B / E0179 / 核验日期：2026-12-17）（D04-N020）
-5. 门禁能力为 补全与聊天；对外部命令与写入操作保留审批与审计事件（SDIO / 102 ms / 0x0E6C / E0184 / 核验日期：2026-12-17）（D04-N020）
-6. 许可口径为 闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PDM / 109 ms / 0x0FBC / E0189 / 核验日期：2026-12-17）（D04-N020）
+4. 工具接入点为企业自托管；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 95 ms / 0x0B1B / E0179 / 核验日期：2026-12-17）（D04-N020）
+5. 门禁能力为补全与聊天；对外部命令与写入操作保留审批与审计事件（SDIO / 102 ms / 0x0E6C / E0184 / 核验日期：2026-12-17）（D04-N020）
+6. 许可口径为闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PDM / 109 ms / 0x0FBC / E0189 / 核验日期：2026-12-17）（D04-N020）
 7. 重构任务上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CAN / 116 ms / 0x03DC / E0194 / 核验日期：2026-12-17）（D04-N020）
 8. 失败回退：停用自动写权限，保留 reports/tabnine.diff 与审计日志，由人工确认是否回滚（PWM / 123 ms / 0x0B5E / E0199 / 核验日期：2026-12-17）（D04-N020）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/tabnine.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N020） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N020） |
 
-记录 sqgb16 记录 版本核验 结果：阈值 80 % | 温度 82 °C，同时线程 MJPEG，且端口 :3000。 针对「Tabnine 的重构迁移任务、权限沙箱与批量门禁」复核 权限范围：验收 sqgb16 给出 误报率 8 %；种子 1479 | 版本 v7.3.9；另端口 :3000，样本 680 组，掩码 0xF689。 按 D04-N020 sqgb16 口径，profile 配置 给出 种子 98557，深度 8 层、覆盖率 73 %，同时频率分频 80，线程 S16_LE | 依赖 11 项。
+记录 sqgb16 记录版本核验结果：阈值 80 % | 温度 82 °C，同时线程 MJPEG，且端口 :3000。针对「Tabnine 的重构迁移任务、权限沙箱与批量门禁」复核权限范围：验收 sqgb16 给出误报率 8 %；种子 1479 | 版本 v7.3.9；另端口 :3000，样本 680 组，掩码 0xF689。按 D04-N020 sqgb16 口径，profile 配置给出种子 98557，深度 8 层、覆盖率 73 %，同时频率分频 80，线程 S16_LE | 依赖 11 项。
 
 ```markdown
 # Tabnine 规则文件（D04-N020）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（sqgb16）
 
 - **事实 1：** 工具名称：Tabnine；形态：IDE 插件；CLI 入口：tabnine；核验日期 2026-12-17（0x01EC / 0x40017A14 / 207 ms / 2.8 V / I2C / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 10 MHz / 74 mA / 222 mW / 69 ppm / 22 °C / 7 bit / 210 byte / 212 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N020）
-- **事实 2：** 非交互命令示例：tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 97，超时口径 97 秒，最大轮数 5（0x0C22 / 0x4002AAA0 / 220 ms / 2.9 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 11 MHz / 77 mA / 229 mW / 70 ppm / 27 °C / 8 bit / 211 byte / 213 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N020）
+- **事实 2：** 非交互命令示例：tabnine --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 97，超时口径 97 秒，最大轮数 5（0x0C22 / 0x4002AAA0 / 220 ms / 2.9 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 11 MHz / 77 mA / 229 mW / 70 ppm / 27 °C / 8 bit / 211 byte / 213 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N020）
 - **事实 3：** 配置文件：Tabnine 设置；权限拒绝项包含 .env、rm 与 curl（0x0FB9 / 0x40037E48 / 233 ms / 3.0 V / DSI / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 6 KB / 12 MHz / 80 mA / 236 mW / 71 ppm / 32 °C / 9 bit / 212 byte / 214 Hz / 98 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N020）
 - **事实 4：** MCP/扩展接入：企业自托管；只读模式优先，输入参数由 JSON Schema 校验（0x0A0E / 0x4003795C / 6 ms / 3.1 V / SPI / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 13 MHz / 83 mA / 243 mW / 72 ppm / 37 °C / 10 bit / 213 byte / 215 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N020）
 - **事实 5：** 审查门禁：补全与聊天；JUnit 报告写入 reports/tabnine.xml（0x02D7 / 0x4003DC68 / 19 ms / 3.2 V / CSI / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 14 MHz / 86 mA / 250 mW / 73 ppm / 42 °C / 11 bit / 214 byte / 216 Hz / 104 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N020）
@@ -121,7 +120,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（sqgb16）
 
 - [ ] 已打开 Tabnine 官方页面并确认当前版本与 tabnine 入口一致（D04-N020 / E0167 / UART / 55 ms / 0x017A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 Tabnine 设置 的权限白名单与拒绝项（D04-N020 / E0170 / GPIO / 60 ms / 0x0DE6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 Tabnine 设置的权限白名单与拒绝项（D04-N020 / E0170 / GPIO / 60 ms / 0x0DE6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 97` 的最大轮数与超时设置（D04-N020 / E0173 / DMA / 65 ms / 0x0817 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `tabnine` 并保存退出码（D04-N020 / E0176 / ADC / 70 ms / 0x0353 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（企业自托管）为只读且参数受 Schema 约束（D04-N020 / E0179 / PWM / 75 ms / 0x0387 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -147,32 +146,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005097 / 56 MHz / 161 ms / 3.2 V / 90% / 215 KB / 48 kHz / 16 bit / R08-D04 / E0340 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005097 / 56 MHz / 161 ms / 3.2 V / 90% / 215 KB / 48 kHz / 16 bit / E0340 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sqgb16）
 
-以 D04-N020 sqgb16 为基线，非交互批量 需满足 端口 /dev/ttyUSB0，步长 3279 KB，且总线 CAN；并频率分频 117；种子 93078，且行号 412 L / 误报率 13 %。 口径 sqgb16 提示：「Tabnine 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N020）。 复核 D04-N020 的条目时，sqgb16 与 多文件编辑 交叉验证 偏移 0x0361，超时 167 ms；缓冲 438 byte；并耗时 607 ms。
+以 D04-N020 sqgb16 为基线，非交互批量需满足端口 /dev/ttyUSB0，步长 3279 KB，且总线 CAN；并频率分频 117；种子 93078，且行号 412 L / 误报率 13 %。口径 sqgb16 提示：「Tabnine 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N020）。复核 D04-N020 的条目时，sqgb16 与多文件编辑交叉验证偏移 0x0361，超时 167 ms；缓冲 438 byte；并耗时 607 ms。
 
-针对「Tabnine 的重构迁移任务、权限沙箱与批量门禁」复核 兼容接口：验收 sqgb16 给出 电流 444 mA，同时并发 22 线程，超时 904 ms，且频率 178 Hz。 基线 sqgb16 对 兼容接口 设置阈值并记录 误报率 20 % / 总线 CAN；深度 5 级；另缓冲 463 byte / 样本 841 份，且行号 711 L | 超时 1202 ms。 针对「Tabnine 的重构迁移任务、权限沙箱与批量门禁」复核 回滚步骤：回归 sqgb16 给出 队列 22 条，总线 GPIO；另耗时 522 ms | 步长 193 byte，并发 30 线程，且误报率 9 %，且版本 v4.7.4。
+针对「Tabnine 的重构迁移任务、权限沙箱与批量门禁」复核兼容接口：验收 sqgb16 给出电流 444 mA，同时并发 22 线程，超时 904 ms，且频率 178 Hz。基线 sqgb16 对兼容接口设置阈值并记录误报率 20 % / 总线 CAN；深度 5 级；另缓冲 463 byte / 样本 841 份，且行号 711 L | 超时 1202 ms。针对「Tabnine 的重构迁移任务、权限沙箱与批量门禁」复核回滚步骤：回归 sqgb16 给出队列 22 条，总线 GPIO；另耗时 522 ms | 步长 193 byte，并发 30 线程，且误报率 9 %，且版本 v4.7.4。
 
-复算 sqgb16 复跑 审计事件 检查，输出 端口 :3000，且误报率 13 %，总线 I2C | 线程 float32，频率分频 243；并覆盖率 85 % / 深度 10 级。 按 D04-N020 sqgb16 口径，非交互批量 给出 掩码 0x1142，同时电流 1355 mA，且电压 10.4 V、功率 1667 mW。
+复算 sqgb16 复跑审计事件检查，输出端口 :3000，且误报率 13 %，总线 I2C | 线程 float32，频率分频 243；并覆盖率 85 % / 深度 10 级。按 D04-N020 sqgb16 口径，非交互批量给出掩码 0x1142，同时电流 1355 mA，且电压 10.4 V、功率 1667 mW。
 
-- 本页记录 D04-N020 的 编辑器与 CLI 代理实战 工具事实卡，工具 Tabnine 属于 IDE 插件 形态，CLI 入口为 tabnine，样本 37 条（D04-N020 / 样本 84 / 阈值 81% / 核验日期：2026-12-17）。
-- 执行时使用 `tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 97` 做只读重构审查，并在配置 Tabnine 设置 中限制读写与网络权限（D04-N020 / 样本 101 / 阈值 88% / 核验日期：2026-12-17）。
+- 本页记录 D04-N020 的编辑器与 CLI 代理实战工具事实卡，工具 Tabnine 属于 IDE 插件形态，CLI 入口为 tabnine，样本 37 条（D04-N020 / 样本 84 / 阈值 81% / 核验日期：2026-12-17）。
+- 执行时使用 `tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 97` 做只读重构审查，并在配置 Tabnine 设置中限制读写与网络权限（D04-N020 / 样本 101 / 阈值 88% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 37 条、阈值 79%（D04-N020 / 样本 118 / 阈值 95% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N020 / 样本 135 / 阈值 58% / 核验日期：2026-12-17）。
 
 ## 关联阅读（sqgb16）
 
-- R08 配套深化页：[r08-deepen-020-tabnine.md](r08-deepen-020-tabnine.md)
-- 同模块 R08 关联页（D04-N010）：[r08-010-aider.md](r08-010-aider.md)
+- 配套深化页：[r08-deepen-020-tabnine.md](r08-deepen-020-tabnine.md)
+- 同模块关联页（D04-N010）：[r08-010-aider.md](r08-010-aider.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sqgb16）
@@ -182,3 +181,7 @@ assert event["network"] is False and event["read_only"] is True
 - Tabnine 文档：[https://docs.tabnine.com/](https://docs.tabnine.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Emacs AI 的重构迁移任务、沙箱与批量门禁](./r08-019-emacs-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Sourcegraph Amp 的重构迁移任务、沙箱与批量门禁](./r08-021-sourcegraph-amp.md)

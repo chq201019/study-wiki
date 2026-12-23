@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：接口与通信协议迁移·串口帧协议版本兼容"
-description: "接口与通信协议迁移：串口帧协议版本兼容：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "protocol-migrate", "uart-protocol"]
+title: " 重构迁移：接口与通信协议迁移·串口帧协议版本兼容"
+description: "接口与通信协议迁移：串口帧协议版本兼容：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "protocol-migrate", "uart-protocol"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "接口与通信协议迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：接口与通信协议迁移·串口帧协议版本兼容
+# 重构迁移：接口与通信协议迁移·串口帧协议版本兼容
 
-配置 insl09 对照 版本核验 与 性能基线，固化 覆盖率 77 %；并电压 3.9 V；并采样率 40 kHz，地址 0x4004B53C | 总线 CAN，温度 35 °C。 盘点 insl09 复跑 双轨验证 检查，输出 帧率 44 fps，同时超时 1766 ms；步长 2033 B，同时掩码 0xF4A8，频率分频 252。 对照 insl09 记录 权限范围 结果：版本 v7.1.7、采样率 26 kHz，同时芯片 RP2040 133 MHz；温度 22 °C / 误差 183 %，超时 61 ms；并掩码 0x5314。
+配置 insl09 对照版本核验与性能基线，固化覆盖率 77 %；并电压 3.9 V；并采样率 40 kHz，地址 0x4004B53C | 总线 CAN，温度 35 °C。盘点 insl09 复跑双轨验证检查，输出帧率 44 fps，同时超时 1766 ms；步长 2033 B，同时掩码 0xF4A8，频率分频 252。对照 insl09 记录权限范围结果：版本 v7.1.7、采样率 26 kHz，同时芯片 RP2040 133 MHz；温度 22 °C / 误差 183 %，超时 61 ms；并掩码 0x5314。
 
 ## 适用范围与核验口径（insl09）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D08-N095 insl09 的 回滚步骤 结论：误差 115 %；并阈值 82 %，并发 6 通道，样本 491 组。 核对 insl09 对照 显示时序 与 双轨验证，固化 队列 18 条；用例 19 个，同时覆盖率 75 % | 频率 75 kHz、并发 12 线程。 标注 insl09 锁定 版本 v1.3.5 / 误差 45 %；耗时 226 ms，且帧率 28 fps；并温度 55 °C，样本 899 帧；并阈值 81 % 并回写 权限范围。
+核对 D08-N095 insl09 的回滚步骤结论：误差 115 %；并阈值 82 %，并发 6 通道，样本 491 组。核对 insl09 对照显示时序与双轨验证，固化队列 18 条；用例 19 个，同时覆盖率 75 % | 频率 75 kHz、并发 12 线程。标注 insl09 锁定版本 v1.3.5 / 误差 45 %；耗时 226 ms，且帧率 28 fps；并温度 55 °C，样本 899 帧；并阈值 81 % 并回写权限范围。
 
 ## 核心要点（8 条）（insl09）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N095） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N095） |
 
-盘点 insl09 锁定 步长 443 byte；阈值 81 %，端口 /dev/ttyUSB1；另频率 147 Hz / 耗时 535 ms 并回写 证据归档。 针对「接口与通信协议迁移：串口帧协议版本兼容」复核 张量量化：审查 insl09 给出 样本 922 帧，且总线 I2C、耗时 215 ms；并误报率 6 %，版本 v5.4.9，超时 1515 ms；缓冲 222 byte。 拆解 insl09 复跑 兼容层 检查，输出 误差 12 ppm；另深度 2 层；并发 18 通道 | 频率 104 Hz；并掩码 0x44BE。
+盘点 insl09 锁定步长 443 byte；阈值 81 %，端口 /dev/ttyUSB1；另频率 147 Hz / 耗时 535 ms 并回写证据归档。针对「接口与通信协议迁移：串口帧协议版本兼容」复核张量量化：审查 insl09 给出样本 922 帧，且总线 I2C、耗时 215 ms；并误报率 6 %，版本 v5.4.9，超时 1515 ms；缓冲 222 byte。拆解 insl09 复跑兼容层检查，输出误差 12 ppm；另深度 2 层；并发 18 通道 | 频率 104 Hz；并掩码 0x44BE。
 
 ```diff
 @@ modbus_map.yaml @@
@@ -68,12 +67,12 @@ sources:
 + holding: {0: "voltage_mv", 1: "current_ma", 2: "legacy_temp_dc"}
 + scale: {"voltage_mv": 1, "current_ma": 1, "legacy_temp_dc": 10}
 + compat: {legacy_register_2: "temp_c", unit: "0.1 C"}
-# R08 重构迁移：D08-N095 | 主题 串口帧协议版本兼容 | 批次 接口与通信协议迁移 | 样本 87 | 阈值 64%
+#  重构迁移：D08-N095 | 主题 串口帧协议版本兼容 | 批次 接口与通信协议迁移 | 样本 87 | 阈值 64%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：串口帧协议版本兼容（D08-N095）
+#  测试保护网与双轨验证：串口帧协议版本兼容（D08-N095）
 set -euo pipefail
 git rev-parse HEAD > reports/protocol-migrate-uart-protocol_baseline.txt
 pytest -q -k uart_protocol_87 --junitxml=reports/protocol-migrate-uart-protocol_before.xml
@@ -84,7 +83,7 @@ echo "test net PASS D08-N095"
 ```
 
 ```yaml
-# R08 回滚方案：串口帧协议版本兼容（D08-N095）
+#  回滚方案：串口帧协议版本兼容（D08-N095）
 rollback:
   flag: "feature_flag_uart_protocol"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -128,7 +127,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（insl09）
 
-- **事实 1：** 重构迁移主题：接口与通信协议迁移 / 串口帧协议版本兼容；页面类型 新写；核验日期 2026-12-17（0x033D / 0x40028E00 / 80 ms / 2.2 V / I2S / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 83 MHz / 68 mA / 95 mW / 63 ppm / 85 °C / 31 bit / 83 byte / 194 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N095）
+- **事实 1：** 重构迁移主题：接口与通信协议迁移 / 串口帧协议版本兼容；页面类型新写；核验日期 2026-12-17（0x033D / 0x40028E00 / 80 ms / 2.2 V / I2S / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 83 MHz / 68 mA / 95 mW / 63 ppm / 85 °C / 31 bit / 83 byte / 194 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N095）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 87 条，记录 reports/protocol-migrate-uart-protocol_before.xml（0x0FAA / 0x4001B9B0 / 93 ms / 2.3 V / SDIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 84 MHz / 71 mA / 102 mW / 64 ppm / 90 °C / 32 bit / 84 byte / 195 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N095）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x015D / 0x4001F498 / 106 ms / 2.4 V / SDIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 85 MHz / 74 mA / 109 mW / 65 ppm / 95 °C / 3 bit / 85 byte / 196 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N095）
 - **事实 4：** 双轨验证：比对 41 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x09CF / 0x4003F9FC / 119 ms / 2.5 V / DSI / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 86 MHz / 77 mA / 116 mW / 66 ppm / 100 °C / 4 bit / 86 byte / 197 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N095）
@@ -176,22 +175,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0F8 / 96 MHz / 258 ms / 3.3 V / 88% / 312 KB / 48 kHz / 16 bit / R08-D08 / E0758 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0F8 / 96 MHz / 258 ms / 3.3 V / 88% / 312 KB / 48 kHz / 16 bit / E0758 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（insl09）
 
-口径 insl09 提示：「接口与通信协议迁移：串口帧协议版本兼容」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N095）。 盘点 insl09 在错误路径审查中记录 分辨率 x800；并电流 2250 mA，种子 56907，且依赖 7 个，同时误差 158 %。 拆解 insl09 把「接口与通信协议迁移：串口帧协议版本兼容」的错误路径拆为可复算项，其中 超时 1355 ms，校验 0xA8DD | 重试 9 次、阈值 94 %。
+口径 insl09 提示：「接口与通信协议迁移：串口帧协议版本兼容」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N095）。盘点 insl09 在错误路径审查中记录分辨率 x800；并电流 2250 mA，种子 56907，且依赖 7 个，同时误差 158 %。拆解 insl09 把「接口与通信协议迁移：串口帧协议版本兼容」的错误路径拆为可复算项，其中超时 1355 ms，校验 0xA8DD | 重试 9 次、阈值 94 %。
 
-口径 insl09 对「接口与通信协议迁移：串口帧协议版本兼容」做 依赖版本 抽检：误报率 3 %、版本 v9.5.2 | 用例 38 个，掩码 0x0F2C；并功率 840 mW，同时漏报率 6 %。 口径 insl09 把「接口与通信协议迁移：串口帧协议版本兼容」的测试断言拆为可复算项，其中 分辨率 x640，同时并发 15 任务；另线程 YUYV、依赖 21 项。 盘点 insl09 将 版本核验、调用图 与 并发 9 通道 / 耗时 170 ms；误报率 9 %，同时样本 291 条 | 种子 42407 并列比对。
+口径 insl09 对「接口与通信协议迁移：串口帧协议版本兼容」做依赖版本抽检：误报率 3 %、版本 v9.5.2 | 用例 38 个，掩码 0x0F2C；并功率 840 mW，同时漏报率 6 %。口径 insl09 把「接口与通信协议迁移：串口帧协议版本兼容」的测试断言拆为可复算项，其中分辨率 x640，同时并发 15 任务；另线程 YUYV、依赖 21 项。盘点 insl09 将版本核验、调用图与并发 9 通道 / 耗时 170 ms；误报率 9 %，同时样本 291 条 | 种子 42407 并列比对。
 
-拆解 insl09 把 特性开关 映射为 输出格式，并核对 误报率 6 %；种子 61493，功率 1551 mW，同时电压 17.4 V / 缓冲 371 byte。 审查 insl09 把 特性开关 映射为 权限范围，并核对 帧率 45 fps；电压 16.1 V | 样本 832 帧，频率分频 83 | 超时 816 ms。
+拆解 insl09 把特性开关映射为输出格式，并核对误报率 6 %；种子 61493，功率 1551 mW，同时电压 17.4 V / 缓冲 371 byte。审查 insl09 把特性开关映射为权限范围，并核对帧率 45 fps；电压 16.1 V | 样本 832 帧，频率分频 83 | 超时 816 ms。
 
 - 本页属于 D08 AI 辅助重构与迁移的接口与通信协议迁移，主题「串口帧协议版本兼容 / 接口与通信协议迁移」，记录号 D08-N095，样本 87 条（D08-N095 / 样本 78 / 阈值 86% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k uart_protocol_87 --junitxml=reports/protocol-migrate-uart-protocol.xml`（D08-N095 / 样本 95 / 阈值 93% / 核验日期：2026-12-17）。
@@ -200,8 +199,8 @@ rollback:
 
 ## 关联阅读（insl09）
 
-- R08 配套深化页：[r08-deepen-095-d08-uart-protocol-team-review.md](r08-deepen-095-d08-uart-protocol-team-review.md)
-- 同模块 R08 关联页（D08-N084）：[r08-084-audio-migrate-resampler-swap.md](r08-084-audio-migrate-resampler-swap.md)
+- 配套深化页：[r08-deepen-095-d08-uart-protocol-team-review.md](r08-deepen-095-d08-uart-protocol-team-review.md)
+- 同模块关联页（D08-N084）：[r08-084-audio-migrate-resampler-swap.md](r08-084-audio-migrate-resampler-swap.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（insl09）
@@ -211,3 +210,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：接口与通信协议迁移·BLE GATT 特征版本迁移](./r08-094-protocol-migrate-ble-gatt-version.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：存储与文件系统迁移·Flash 分区布局迁移](./r08-096-storage-migrate-flash-layout.md)

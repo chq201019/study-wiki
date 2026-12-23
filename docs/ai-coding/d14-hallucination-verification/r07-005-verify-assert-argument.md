@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：断言参数顺序"
-description: "断言参数顺序：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "断言参数顺序"]
+title: " 幻觉与事实核验：断言参数顺序"
+description: "断言参数顺序：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "断言参数顺序"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：断言参数顺序
+# 幻觉与事实核验：断言参数顺序
 
-围绕「断言参数顺序」的 覆盖率口径 与 日志字段，校准 znra44 记录 用例 24 个 | 超时 732 ms；缓冲 125 byte；版本 v1.8.7，地址 0x40084B38。 围绕「断言参数顺序」的 变异率口径 与 错误路径，抽查 znra44 记录 耗时 404 ms / 版本 v7.7.0；并掩码 0x19E5；电压 26.7 V，功率 523 mW，温度 28 °C。 演练 znra44 检查「断言参数顺序」的 性能基线 时记录：队列 48 条，频率 171 MHz，轮次 6 次、依赖 28 个；电流 852 mA，行号 384 L；关联命令 curl -sI https://docs.example/regist。
+围绕「断言参数顺序」的覆盖率口径与日志字段，校准 znra44 记录用例 24 个 | 超时 732 ms；缓冲 125 byte；版本 v1.8.7，地址 0x40084B38。围绕「断言参数顺序」的变异率口径与错误路径，抽查 znra44 记录耗时 404 ms / 版本 v7.7.0；并掩码 0x19E5；电压 26.7 V，功率 523 mW，温度 28 °C。演练 znra44 检查「断言参数顺序」的性能基线时记录：队列 48 条，频率 171 MHz，依赖 28 个；电流 852 mA，行号 384 L；关联命令 curl -sI https://docs.example/regist。
 
 ## 适用范围与核验口径（znra44）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「断言参数顺序」的错误路径，落地 znra44 给出字段 超时 67 ms / 总线 GPIO，且端口 :3000，漏报率 4 %；并耗时 469 ms，且覆盖率 62 %；并用例 34 条；并阈值 96 %。 示例 znra44 在「断言参数顺序」主题下复核 性能基线：偏移 0x0ED5，轮次 3 轮；并地址 0x4003EC5D | 用例 32 条；并长度 276 byte、校验 0x318A；行号 398 L。 围绕「断言参数顺序」的 价格核验 与 输入边界，核对 znra44 记录 电压 32.7 V；并接口 GPIO，依赖 22 个、阈值 70 %，缓冲 33 KB。
+针对「断言参数顺序」的错误路径，落地 znra44 给出字段超时 67 ms / 总线 GPIO，且端口 :3000，漏报率 4 %；并耗时 469 ms，且覆盖率 62 %；并用例 34 条；并阈值 96 %。示例 znra44 在「断言参数顺序」主题下复核性能基线：偏移 0x0ED5，；并地址 0x4003EC5D | 用例 32 条；并长度 276 byte、校验 0x318A；行号 398 L。围绕「断言参数顺序」的价格核验与输入边界，核对 znra44 记录电压 32.7 V；并接口 GPIO，依赖 22 个、阈值 70 %，缓冲 33 KB。
 
 ## 核心要点（8 条）（znra44）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N005） |
 | `python3 -m verify.claims --topic verify-assert-argument --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N005） |
 
-核对 znra44 在「断言参数顺序」主题下复核 版本核验：用例 36 个，缓冲 50 KB；功率 645 mW；并漏报率 2 %、深度 8 级，误差 103 % / 并发 28 线程 | 频率 140 kHz。 复算 znra44（D14-N005）在「断言参数顺序」主题下复核：总线 DMA；队列 29 项，误差 44 %，误报率 12 %；端口 :8080。 回归 znra44 在「断言参数顺序」主题下复核 资源释放路径：长度 1741 byte，且轮次 3 次，超时 127 ms，阈值 93 %、频率 180 kHz、种子 36071、接口 SDIO。
+核对 znra44 在「断言参数顺序」主题下复核版本核验：用例 36 个，缓冲 50 KB；功率 645 mW；并漏报率 2 %、深度 8 级，误差 103 % / 并发 28 线程 | 频率 140 kHz。复算 znra44（D14-N005）在「断言参数顺序」主题下复核：总线 DMA；队列 29 项，误差 44 %，误报率 12 %；端口 :8080。回归 znra44 在「断言参数顺序」主题下复核资源释放路径：长度 1741 byte，且超时 127 ms，阈值 93 %、频率 180 kHz、种子 36071、接口 SDIO。
 
 ```python
 # 事实核验脚本：断言参数顺序（D14-N005）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N005: 28"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009074 / 88 MHz / 126 ms / 3.2 V / 85% / 180 KB / R07-D14 / E0475 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009074 / 88 MHz / 126 ms / 3.2 V / 85% / 180 KB / E0475 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（znra44）
 
-留档 znra44 检查「断言参数顺序」的 价格核验 时记录：电压 19.4 V；漏报率 0 %；并总线 GPIO，轮次 5 次，且误差 166 %、版本 v8.6.6；关联命令 curl -sI https://docs.example/regist。 针对「断言参数顺序」的依赖版本，回归 znra44 给出字段 接口 SDIO，耗时 396 ms；并发 6 任务；并误报率 4 %、保护率 87 %，步长 4 B，覆盖率 85 %，深度 3 层。 按 D14-N005 口径，留档 znra44 对「断言参数顺序」给出 误差 73 ppm，长度 36 byte；偏移 0x024B，且种子 96874 / 轮次 9 次；补充项 性能基线。
+留档 znra44 检查「断言参数顺序」的价格核验时记录：电压 19.4 V；漏报率 0 %；并总线 GPIO，且误差 166 %、版本 v8.6.6；关联命令 curl -sI https://docs.example/regist。 针对「断言参数顺序」的依赖版本，回归 znra44 给出字段接口 SDIO，耗时 396 ms；并发 6 任务；并误报率 4 %、保护率 87 %，步长 4 B，覆盖率 85 %，深度 3 层。按 D14-N005 口径，留档 znra44 对「断言参数顺序」给出误差 73 ppm，长度 36 byte；偏移 0x024B，且种子 96874 /；补充项性能基线。
 
-复核 znra44 在「断言参数顺序」主题下复核 性能基线：偏移 0x0D3B；并深度 8 层 / 总线 UART、接口 PWM、步长 63 KB。 针对「断言参数顺序」的证据归档，演练 znra44 给出字段 误差 35 %；深度 12 级 | 长度 3566 byte；并电流 276 mA，且地址 0x4000CFEE。 提醒 znra44：本页「断言参数顺序」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N005 记录不符，以官方最新页面为准并登记差异。
+复核 znra44 在「断言参数顺序」主题下复核性能基线：偏移 0x0D3B；并深度 8 层 / 总线 UART、接口 PWM、步长 63 KB。针对「断言参数顺序」的证据归档，演练 znra44 给出字段误差 35 %；深度 12 级 | 长度 3566 byte；并电流 276 mA，且地址 0x4000CFEE。提醒 znra44：本页「断言参数顺序」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N005 记录不符，以官方最新页面为准并登记差异。
 
-按 D14-N005 口径，演练 znra44 对「断言参数顺序」给出 缓冲 64 KB；并总线 UART | 用例 5 条；并端口 /dev/ttyUSB0、超时 127 ms；耗时 374 ms，地址 0x4002C720；补充项 兼容接口。 示例 znra44 检查「断言参数顺序」的 权限审计 时记录：版本 v8.9.8；并依赖 5 项；行号 342 L、步长 77 KB；频率 202 MHz；漏报率 0 %，温度 17 °C；关联命令 curl -sI https://docs.example/regist。 演练 znra44（D14-N005）在「断言参数顺序」主题下复核：误差 80 ppm，超时 467 ms，且总线 SPI，频率 16 MHz | 偏移 0x0631；长度 3600 byte，功率 484 mW。 验收 znra44 检查「断言参数顺序」的 依赖版本 时记录：轮次 3 轮，且占比 35 %、样本 78 组；并依赖 26 项，且用例 35 个；频率 152 MHz，深度 5 层；版本 v2.1.1；关联命令 curl -sI https://docs.example/regist。
+按 D14-N005 口径，演练 znra44 对「断言参数顺序」给出缓冲 64 KB；并总线 UART | 用例 5 条；并端口 /dev/ttyUSB0、超时 127 ms；耗时 374 ms，地址 0x4002C720；补充项兼容接口。示例 znra44 检查「断言参数顺序」的权限审计时记录：版本 v8.9.8；并依赖 5 项；行号 342 L、步长 77 KB；频率 202 MHz；漏报率 0 %，温度 17 °C；关联命令 curl -sI https://docs.example/regist。 演练 znra44（D14-N005）在「断言参数顺序」主题下复核：误差 80 ppm，超时 467 ms，且总线 SPI，频率 16 MHz | 偏移 0x0631；长度 3600 byte，功率 484 mW。验收 znra44 检查「断言参数顺序」的依赖版本时记录：且占比 35 %、样本 78 组；并依赖 26 项，且用例 35 个；频率 152 MHz，深度 5 层；版本 v2.1.1；关联命令 curl -sI https://docs.example/regist。
 
 ## 关联阅读（znra44）
 
-- R07 配套深化页：[r07-deepen-005-verify-assert-argument.md](r07-deepen-005-verify-assert-argument.md)
-- 同模块 R07 关联页（D14-N008）：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
+- 配套深化页：[r07-deepen-005-verify-assert-argument.md](r07-deepen-005-verify-assert-argument.md)
+- 同模块关联页（D14-N008）：[r07-008-verify-price-license.md](r07-008-verify-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（znra44）
 
-围绕「断言参数顺序」的 配置差异 与 资源释放路径，记录 znra44 记录 覆盖率 91 %；并样本 127 组，温度 89 °C、误报率 2 %；并阈值 93 %。 围绕「断言参数顺序」的 审计证据 与 日志字段，回归 znra44 记录 覆盖率 87 %，种子 70445；并缓冲 236 KB、温度 82 °C，校验 0x6717 | 电流 465 mA；并阈值 76 %。 围绕「断言参数顺序」的 价格核验 与 输入边界，对照 znra44 记录 功率 790 mW，保护率 85 %；误报率 8 %、覆盖率 79 %，掩码 0xF69D，频率 81 MHz，样本 47 条。 按 D14-N005 口径，审查 znra44 对「断言参数顺序」给出 保护率 85 %；并缓冲 233 KB；依赖 32 个；并温度 29 °C，且轮次 6 次；补充项 并发共享状态。
+围绕「断言参数顺序」的配置差异与资源释放路径，记录 znra44 记录覆盖率 91 %；并样本 127 组，温度 89 °C、误报率 2 %；并阈值 93 %。围绕「断言参数顺序」的审计证据与日志字段，回归 znra44 记录覆盖率 87 %，种子 70445；并缓冲 236 KB、温度 82 °C，校验 0x6717 | 电流 465 mA；并阈值 76 %。围绕「断言参数顺序」的价格核验与输入边界，对照 znra44 记录功率 790 mW，保护率 85 %；误报率 8 %、覆盖率 79 %，掩码 0xF69D，频率 81 MHz，样本 47 条。按 D14-N005 口径，审查 znra44 对「断言参数顺序」给出保护率 85 %；并缓冲 233 KB；依赖 32 个；并温度 29 °C，且；补充项并发共享状态。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：框架 API 存在性](./r07-004-verify-framework-api.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：覆盖率口径](./r07-006-verify-coverage-metric.md)

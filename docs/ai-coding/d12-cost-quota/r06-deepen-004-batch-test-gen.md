@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：批量测试生成编排——R06 失败案例、复现验证与清单"
-description: "批量测试生成编排：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "batch", "deepen"]
+title: "深化：成本与配额：批量测试生成编排—— 失败案例、复现验证与清单"
+description: "批量测试生成编排：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "batch"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-004-batch-test-gen.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：批量测试生成编排——R06 失败案例、复现验证与清单
+# 成本与配额：批量测试生成编排—— 失败案例、复现验证与清单
 
-样例 ifya22：接口 ADC、温度 89 °C、总线 DMA、重试 7 轮、超时 479 ms、步长 4 KB。 示例 ifya22：温度 43 °C；电压 2.1 V；时钟 67 MHz；功率 200 mW；频率 712 kHz；总线 PWM；主题 批量测试生成编排。 对照 ifya22：功率 339 mW，电压 2.5 V，超时 242 ms，重试 2 次，偏移 0xD0E1，总线 SPI。
+样例 ifya22：接口 ADC、温度 89 °C、总线 DMA、重试 7 轮、超时 479 ms、步长 4 KB。示例 ifya22：温度 43 °C；电压 2.1 V；时钟 67 MHz；功率 200 mW；频率 712 kHz；总线 PWM；主题批量测试生成编排。对照 ifya22：功率 339 mW，电压 2.5 V，超时 242 ms，重试 2 次，偏移 0xD0E1，总线 SPI。
 
 ## 适用范围与核验口径（sklcow）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ifya22：样本 76 条，掩码 0x03D5，电流 772 mA，步长 20 B，接口 GPIO，偏移 0x406F。 对照 ifya22：步长 39 KB，温度 83 °C，电压 1.9 V，时钟 222 MHz。 示例 ifya22：电压 2.8 V；接口 ADC；功率 357 mW；超时 542 ms；校验 0x2A3A；步长 51 B。
+示例 ifya22：样本 76 条，掩码 0x03D5，电流 772 mA，步长 20 B，接口 GPIO，偏移 0x406F。对照 ifya22：步长 39 KB，温度 83 °C，电压 1.9 V，时钟 222 MHz。示例 ifya22：电压 2.8 V；接口 ADC；功率 357 mW；超时 542 ms；校验 0x2A3A；步长 51 B。
 
 ## 核心要点（8 条）（sklcow）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-004） |
 | `python3 -m cost.budget --project batch-test-gen --limit 22` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-004） |
 
-跟踪 ifya22：样本 34 份；步长 55 B；校验 0x5C2B；温度 25 °C；阈值 73 %；时钟 113 MHz。 对照 ifya22：重试 6 轮；功率 839 mW；偏移 0xD3AD；接口 SPI；阈值 87 %。 核对 ifya22：阈值 67 %，步长 53 B，接口 DMA，电流 314 mA，总线 GPIO，校验 0x4FC7。
+跟踪 ifya22：样本 34 份；步长 55 B；校验 0x5C2B；温度 25 °C；阈值 73 %；时钟 113 MHz。对照 ifya22：重试 6 轮；功率 839 mW；偏移 0xD3AD；接口 SPI；阈值 87 %。核对 ifya22：阈值 67 %，步长 53 B，接口 DMA，电流 314 mA，总线 GPIO，校验 0x4FC7。
 
 ```python
 # 主题：批量测试生成编排（D12-deepen-004）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000902B / 88 MHz / 53 ms / 3.2 V / 63% / 107 KB / R06-D12 / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000902B / 88 MHz / 53 ms / 3.2 V / 63% / 107 KB / E0733 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sklcow）
 
-对照 ifya22：步长 7 B、偏移 0x85E7、接口 SPI、校验 0x6A1D。 复核 ifya22：重试 4 次，电流 548 mA，掩码 0x5579，阈值 79 %。 基线 ifya22：阈值 68 %；功率 828 mW；总线 SPI；重试 8 轮；时钟 61 MHz；命令 python3 -m token.budget --input 12000 --output 150。
+对照 ifya22：步长 7 B、偏移 0x85E7、接口 SPI、校验 0x6A1D。复核 ifya22：重试 4 次，电流 548 mA，掩码 0x5579，阈值 79 %。基线 ifya22：阈值 68 %；功率 828 mW；总线 SPI；重试 8 轮；时钟 61 MHz；命令 python3 -m token.budget --input 12000 --output 150。
 
-跟踪 ifya22：时钟 128 MHz，掩码 0x03D5，电流 368 mA，电压 3.5 V，功率 194 mW。 对照 ifya22：超时 312 ms，电压 1.9 V，重试 8 次，功率 802 mW，接口 UART，偏移 0x406F。 配置 ifya22：重试 3 轮，掩码 0x03D5，接口 CAN，校验 0x6A1D。
+跟踪 ifya22：时钟 128 MHz，掩码 0x03D5，电流 368 mA，电压 3.5 V，功率 194 mW。对照 ifya22：超时 312 ms，电压 1.9 V，重试 8 次，功率 802 mW，接口 UART，偏移 0x406F。配置 ifya22：重试 3 轮，掩码 0x03D5，接口 CAN，校验 0x6A1D。
 
-样例 ifya22：功率 561 mW；重试 8 轮；阈值 76 %；温度 35 °C；校验 0x2A3A。 跟踪 ifya22：步长 11 KB，掩码 0x03D5，超时 533 ms，接口 I2C，时钟 61 MHz，功率 798 mW。 归档 ifya22：频率 555 kHz，超时 158 ms，电压 2.0 V，校验 0x6A1D。 验收 ifya22：偏移 0x0EE7、电流 200 mA、电压 2.3 V、样本 23 条、接口 DMA、时钟 110 MHz。 跟踪 ifya22：掩码 0x1332、步长 43 B、电压 2.0 V、样本 20 份、电流 862 mA、接口 ADC。
+样例 ifya22：功率 561 mW；重试 8 轮；阈值 76 %；温度 35 °C；校验 0x2A3A。跟踪 ifya22：步长 11 KB，掩码 0x03D5，超时 533 ms，接口 I2C，时钟 61 MHz，功率 798 mW。归档 ifya22：频率 555 kHz，超时 158 ms，电压 2.0 V，校验 0x6A1D。验收 ifya22：偏移 0x0EE7、电流 200 mA、电压 2.3 V、样本 23 条、接口 DMA、时钟 110 MHz。跟踪 ifya22：掩码 0x1332、步长 43 B、电压 2.0 V、样本 20 份、电流 862 mA、接口 ADC。
 
 ## 关联阅读（sklcow）
 
-- R06 基础页：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
-- 同模块 R06 关联页（D12-new-004）：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
+- 基础页：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
+- 同模块关联页（D12-new-004）：[r06-004-batch-test-gen.md](r06-004-batch-test-gen.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sklcow）
 
-跟踪 ifya22：电压 3.1 V；样本 15 份；掩码 0x5579；频率 387 kHz；超时 289 ms；校验 0x4FC7。 记录 ifya22：阈值 90 %，掩码 0x03D5，样本 115 组，重试 4 轮，偏移 0xD0E1。 验收 ifya22：校验 0x3756；电压 2.3 V；温度 77 °C；步长 2 KB；重试 5 次。 样例 ifya22：重试 5 轮，偏移 0x85E7，校验 0x5C2B，掩码 0xF4F9。 提醒 ifya22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「批量测试生成编排」记录不符以官方最新页面为准。 核对 ifya22：记录 D12-deepen-004 的主题为「批量测试生成编排」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+跟踪 ifya22：电压 3.1 V；样本 15 份；掩码 0x5579；频率 387 kHz；超时 289 ms；校验 0x4FC7。记录 ifya22：阈值 90 %，掩码 0x03D5，样本 115 组，重试 4 轮，偏移 0xD0E1。验收 ifya22：校验 0x3756；电压 2.3 V；温度 77 °C；步长 2 KB；重试 5 次。样例 ifya22：重试 5 轮，偏移 0x85E7，校验 0x5C2B，掩码 0xF4F9。提醒 ifya22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「批量测试生成编排」记录不符以官方最新页面为准。核对 ifya22：记录 D12-deepen-004 的主题为「批量测试生成编排」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：提示缓存复用—— 失败案例、复现验证与清单](./r06-deepen-003-prompt-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：预算告警与熔断—— 失败案例、复现验证与清单](./r06-deepen-005-budget-alarm.md)

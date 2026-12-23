@@ -1,12 +1,10 @@
 ---
-title: "深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络/协议调试边界）——审计证据、合规与许可"
-description: "审计证据、合规与许可：围绕 dsh (DeepSeek Harness) 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 MQTT 3.1.1/5 over TLS 联网与重连 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "mqtt-tls", "topic/mqtt", "topic/tls"]
+title: "深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络/协议调试边界）——审计证据、合规与许可"
+description: "审计证据、合规与许可：围绕 dsh (DeepSeek Harness) 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 MQTT 3.1.1/5 over TLS 联网与重连调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-015-tool-15-mcp-perm.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "OASIS MQTT 5.0 规范 · https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络/协议调试边界）——审计证据、合规与许可
+# dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络/协议调试边界）——审计证据、合规与许可
 
-「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络/协议调试边界）——审计证据、合规与许可」不假设读者已记住手册细节，因此把对象「dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-015）。 本页按 审计证据、合规与许可 组织：验收命令为 `npm i -g @deepseek-ai/dsh（包名以官方为准）`，通过标准为「核验 dsh (DeepSeek Harness) 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655）。
+「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络/协议调试边界）——审计证据、合规与许可」不假设读者已记住手册细节，因此把对象「dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-015）。本页按审计证据、合规与许可组织：验收命令为 `npm i -g @deepseek-ai/dsh（包名以官方为准）`，通过标准为「核验 dsh (DeepSeek Harness) 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655）。
 
 ## 本页信息卡：深化：dsh (DeepSeek…（D01-deepen-015）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连 场景） · 记录 D01-deepen-015 |
-| 主题焦点 | 审计证据、合规与许可：围绕 dsh (DeepSeek Harness) 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 MQTT 3.1.1/5 over TLS 联网与重连 调试 · 记录 D01-deepen-015 |
+| 页面对象 | dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连场景） · 记录 D01-deepen-015 |
+| 主题焦点 | 审计证据、合规与许可：围绕 dsh (DeepSeek Harness) 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 MQTT 3.1.1/5 over TLS 联网与重连调试 · 记录 D01-deepen-015 |
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D01-deepen-015 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D01-deepen-015 |
 | 主验证命令 | `npm i -g @deepseek-ai/dsh（包名以官方为准）` · 记录 D01-deepen-015 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、Web 与 headless 三种 profile；围绕 DeepSeek 模型生态，可扩展插件与工具。（D01-deepen-015）
 - **事实 7：** 命令示例：`npm i -g @deepseek-ai/dsh（包名以官方为准）；dsh tui；dsh web；dsh headless "跑测试并修复失败"；dsh --version。`（D01-deepen-015）
 - **事实 8：** 权限与沙箱：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器/临时目录运行并限制网络与凭据挂载。（D01-deepen-015）
-- **事实 9：** 补充能力与网络调试映射：profile 分层将基础插件、团队工具与个人偏好叠加；headless 单任务适合接入脚本与 CI，输出可作为验收证据。；本页角度 审计证据、合规与许可，场景 MQTT 3.1.1/5 over TLS 联网与重连（D01-deepen-015）
+- **事实 9：** 补充能力与网络调试映射：profile 分层将基础插件、团队工具与个人偏好叠加；headless 单任务适合接入脚本与 CI，输出可作为验收证据。；本页角度审计证据、合规与许可，场景 MQTT 3.1.1/5 over TLS 联网与重连（D01-deepen-015）
 - **事实 10：** 官方来源：DeepSeek 开放平台文档 https://api-docs.deepseek.com/；核验日期 2026-12-16（D01-deepen-015）
 
 ## 场景说明与限制条件：深化：dsh (DeepSeek…（D01-deepen-015）
 
-把「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络…」当作一次可复跑的小工程（D01-deepen-015）：对象 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连 场景），关键约束 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，并用 审计证据、合规与许可 固定变量。（记录 S2477-8925/1） 执行顺序采用单变量：先记录基线 `npm i -g @deepseek-ai/dsh（包名以官方为准）`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S2477-8925/2）
+把「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络…」当作一次可复跑的小工程（D01-deepen-015）：对象 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连场景），关键约束明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，并用审计证据、合规与许可固定变量。（记录 S2477-8925/1） 执行顺序采用单变量：先记录基线 `npm i -g @deepseek-ai/dsh（包名以官方为准）`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录。（记录 S2477-8925/2）
 
-检查 D01-deepen-015 时不要漏掉：核对官方文档、版本与价格/许可字段；把它对应到编号 S2477-8925 的命令输出。 记录 D01-deepen-015 的关键前提：用网络调试任务验证命令与输出；对应 S2477-8925 的证据文件。 把以下内容写入 D01-deepen-015 的复现记录：计费事实：Harness 本体开源免费（以官方仓库 LICENSE 为准）；模型走 DeepSeek API 按每百万输入/输出 token 计费，缓存命中价更低；套餐与折扣以官网为准。（D01-deepen-015）（S2477-8925）。
+检查 D01-deepen-015 时不要漏掉：核对官方文档、版本与价格/许可字段；把它对应到编号 S2477-8925 的命令输出。记录 D01-deepen-015 的关键前提：用网络调试任务验证命令与输出；对应 S2477-8925 的证据文件。把以下内容写入 D01-deepen-015 的复现记录：计费事实：Harness 本体开源免费（以官方仓库 LICENSE 为准）；模型走 DeepSeek API 按每百万输入/输出 token 计费，缓存命中价更低；套餐与折扣以官网为准。（D01-deepen-015）（S2477-8925）。
 
-针对 审计证据、合规与许可 的落地：许可事实：客户端开源或社区分发（许可证以官方仓库为准）；DeepSeek 模型为专有服务。（D01-deepen-015）；把 D01-deepen-015 的判定结果写入 S2477-8925。 另一条可核验信息：上下文限制：上下文上限取决于所选 DeepSeek 模型；会话支持长任务与压缩，headless 单任务模式适合 CI 与脚本化闭环。（D01-deepen-015）；它决定 MQTT 3.1.1/5 over TLS 联网与重连 的排错顺序与回退点（D01-deepen-015 / S2477-8925）（补充：见「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络/协议调试边界）——审计证据、合规与许可」）。 示例值核对行（D01-deepen-015 / S2477-8925）：85 B、CRC16=0x759D、-42 dBm、退避 4 s、token 1397/197、费用 USD 0.000655。
+针对审计证据、合规与许可的落地：许可事实：客户端开源或社区分发（许可证以官方仓库为准）；DeepSeek 模型为专有服务。（D01-deepen-015）；把 D01-deepen-015 的判定结果写入 S2477-8925。另一条可核验信息：上下文限制：上下文上限取决于所选 DeepSeek 模型；会话支持长任务与压缩，headless 单任务模式适合 CI 与脚本化闭环。（D01-deepen-015）；它决定 MQTT 3.1.1/5 over TLS 联网与重连的排错顺序与回退点（D01-deepen-015 / S2477-8925）（补充：见「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络/协议调试边界）——审计证据、合规与许可」）。示例值核对行（D01-deepen-015 / S2477-8925）：85 B、CRC16=0x759D、-42 dBm、退避 4 s、token 1397/197、费用 USD 0.000655。
 
-验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络/协议调试边界）——审计证据、合规与许可」）。（记录 S2477-8925/3） 验收以「核验 dsh (DeepSeek Harness) 官方价格/版本/许可/数据条款（2026-12-16）」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S2477-8925/4）
+验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络/协议调试边界）——审计证据、合规与许可」）。（记录 S2477-8925/3） 验收以「核验 dsh (DeepSeek Harness) 官方价格/版本/许可/数据条款（2026-12-16）」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径。（记录 S2477-8925/4）
 
-围绕 D01-deepen-015，命令示例：`npm i -g @deepseek-ai/dsh（包名以官方为准）；dsh tui；dsh web；dsh headless "跑测试并修复失败"；dsh --version。`（D01-deepen-015）；该条对应记录编号 S2477-8925。 结合 MQTT 3.1.1/5 over TLS 联网与重连 的现场条件，补充能力与网络调试映射：profile 分层将基础插件、团队工具与个人偏好叠加；headless 单任务适合接入脚本与 CI，输出可作为验收证据。；本页角度 审计证据、合规与许可，场景 MQTT 3.1.1/5 over TLS 联网与重连（D01-deepen-015）；在 D01-deepen-015 中以 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 复验并登记 S2477-8925。 围绕 D01-deepen-015，明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填；该条对应记录编号 S2477-8925。 记录 D01-deepen-015/S2477-8925 的示例参数：85 B 帧、0x759D 校验、-42 dBm、4 s 退避、1397/197 token（USD 0.000655）。
+围绕 D01-deepen-015，命令示例：`npm i -g @deepseek-ai/dsh（包名以官方为准）；dsh tui；dsh web；dsh headless "跑测试并修复失败"；dsh --version。`（D01-deepen-015）；该条对应记录编号 S2477-8925。结合 MQTT 3.1.1/5 over TLS 联网与重连的现场条件，补充能力与网络调试映射：profile 分层将基础插件、团队工具与个人偏好叠加；headless 单任务适合接入脚本与 CI，输出可作为验收证据。；本页角度审计证据、合规与许可，场景 MQTT 3.1.1/5 over TLS 联网与重连（D01-deepen-015）；在 D01-deepen-015 中以 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 复验并登记 S2477-8925。围绕 D01-deepen-015，明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加 Reason Code/Properties；TLS 1.2/1.3、SNI 必填；该条对应记录编号 S2477-8925。记录 D01-deepen-015/S2477-8925 的示例参数：85 B 帧、0x759D 校验、-42 dBm、4 s 退避、1397/197 token（USD 0.000655）。
 
-本页 D01-deepen-015 的讨论边界限定在 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连 场景）：不做无关 refactor，只围绕 审计证据、合规与许可 收集可验证证据，种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655）。（记录 S2477-8925/5） 示例值核对行（D01-deepen-015 / S2477-8925）：85 B、CRC16=0x759D、-42 dBm、退避 4 s、token 1397/197、费用 USD 0.000655。 记录 D01-deepen-015 的下一步：按 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 复跑并保存输出；若仍失败，把 按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器… 写成最小反例。（记录 S2477-8925/6）
+本页 D01-deepen-015 的讨论边界限定在 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连场景）：不做无关 refactor，只围绕审计证据、合规与许可收集可验证证据，种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655）。（记录 S2477-8925/5） 示例值核对行（D01-deepen-015 / S2477-8925）：85 B、CRC16=0x759D、-42 dBm、退避 4 s、token 1397/197、费用 USD 0.000655。记录 D01-deepen-015 的下一步：按 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 复跑并保存输出；若仍失败，把按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器… 写成最小反例。（记录 S2477-8925/6）
 
-现场核对项（D01-deepen-015）：keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1，同时保留 S2477-8925 的原始输出。 在执行记录中补充：典型故障现象：CONNACK 0x05 not authorized，并由 D01-deepen-015 的验收清单核对（S2477-8925）。 检查 D01-deepen-015 时不要漏掉：典型故障现象：每 90 s 断线重连；把它对应到编号 S2477-8925 的命令输出。
+现场核对项（D01-deepen-015）：keepalive 60 s → 客户端至少每 30–60 s 发 PINGREQ；重连退避 1/2/4/8/16/30 s+抖动；TLS 握手 0.3–2 s；QoS1 重传需 DUP=1，同时保留 S2477-8925 的原始输出。在执行记录中补充：典型故障现象：CONNACK 0x05 not authorized，并由 D01-deepen-015 的验收清单核对（S2477-8925）。检查 D01-deepen-015 时不要漏掉：典型故障现象：每 90 s 断线重连；把它对应到编号 S2477-8925 的命令输出。
 
 ## 关键结论与口径（8 条）（D01-deepen-015）
 
-1. **范围与完成定义。** 「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络…」的第一约束是边界：对象 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连 场景），方法 审计证据、合规与许可，禁止把示例值当实测，任何范围外优化另立任务。 记录 D01-deepen-015：对象 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连 场景），方法 审计证据、合规与许可，验收命令 `npm i -g @deepseek-ai/dsh（包名以官方为准）`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-15-mcp-perm-audit-license，来源锚点 DeepSeek 开放平台文档，算例/预算 种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655）。
-3. **事实参数与口径。** 参数与寄存器以 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 为准，写清单位、位宽与条件（如 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…）；涉及写 1 清除/只读位需回读确认。 核验口径 D01-deepen-015：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D01-deepen-015：先执行 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-deepen-015）：核验 dsh (DeepSeek Harness) 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…；次级风险：DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…。两者都应写成反例/失败注入并加入回归集。 反例记录（D01-deepen-015）：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…；次级风险 DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D01-deepen-015）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D01-deepen-015）：下次重跑 `npm i -g @deepseek-ai/dsh（包名以官方为准）`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络…」的第一约束是边界：对象 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连场景），方法审计证据、合规与许可，禁止把示例值当实测，任何范围外优化另立任务。记录 D01-deepen-015：对象 dsh (DeepSeek Harness)（MQTT 3.1.1/5 over TLS 联网与重连场景），方法审计证据、合规与许可，验收命令 `npm i -g @deepseek-ai/dsh（包名以官方为准）`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-15-mcp-perm-audit-license，来源锚点 DeepSeek 开放平台文档，算例/预算种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655）。
+3. **事实参数与口径。** 参数与寄存器以固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 为准，写清单位、位宽与条件（如明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…）；涉及写 1 清除/只读位需回读确认。核验口径 D01-deepen-015：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D01-deepen-015：先执行 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-deepen-015）：核验 dsh (DeepSeek Harness) 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…；次级风险：DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…。两者都应写成反例/失败注入并加入回归集。反例记录（D01-deepen-015）：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…；次级风险 DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D01-deepen-015）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D01-deepen-015）：下次重跑 `npm i -g @deepseek-ai/dsh（包名以官方为准）`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D01-deepen-015）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 审计证据、合规与许可 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-015）（补充：见「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（R05 网络/协议调试边界）——审计证据、合规与许可」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与审计证据、合规与许可的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-015）（补充：见「深化：dsh (DeepSeek Harness) 事实卡：MCP 工具权限与数据外发（网络/协议调试边界）——审计证据、合规与许可」）。
 
 ```bash
 npm i -g @deepseek-ai/dsh（包名以官方为准）
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D01-deepen-015）
 
-- **误区 1：** 把「按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-015）。 纠正：DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…（记录 D01-deepen-015）。
-- **误区 2：** 未核对版本与来源就引用参数：DeepSeek 开放平台文档 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D01-deepen-015）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D01-deepen-015）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 DeepSeek API 的数据处理按 DeepSeek…，必须保留失败输出与 diff（D01-deepen-015）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-015）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655） 仅作口径说明，上板需仪器与环境记录（D01-deepen-015）。 纠正：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…（记录 D01-deepen-015）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-015）。 纠正：DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…（记录 D01-deepen-015）。
+- **误区 1：** 把「按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-015）。纠正：DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…（记录 D01-deepen-015）。
+- **误区 2：** 未核对版本与来源就引用参数：DeepSeek 开放平台文档的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D01-deepen-015）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D01-deepen-015）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 DeepSeek API 的数据处理按 DeepSeek…，必须保留失败输出与 diff（D01-deepen-015）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-015）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2477 示例：帧长 85 B、CRC16=0x759D、RSSI -42 dBm、退避 4 s、输入约 1397 token/输出约 197 token（示例单价折算 USD 0.000655） 仅作口径说明，上板需仪器与环境记录（D01-deepen-015）。纠正：按 profile 叠加插件包能力；支持工作目录约束与命令审批；headless 模式应在容器…（记录 D01-deepen-015）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-015）。纠正：DeepSeek API 的数据处理按 DeepSeek 开放平台隐私政策与用户协议；企业应核对是否用于训练…（记录 D01-deepen-015）。
 
 ## 交付前自查（D01-deepen-015）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-deepen-015）
 - [ ] 团队席位/预算/退出迁移有记录（D01-deepen-015）
 - [ ] 已保存 `npm i -g @deepseek-ai/dsh（包名以官方为准）` 的原始输出、退出码与版本/日期（2026-12-16）（D01-deepen-015）
-- [ ] 已核对 DeepSeek 开放平台文档 的适用版本/章节并标注来源（D01-deepen-015）
+- [ ] 已核对 DeepSeek 开放平台文档的适用版本/章节并标注来源（D01-deepen-015）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-deepen-015）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-deepen-015）
 
 ## 相关页面（D01-deepen-015）
 
-- R05 基础页：[r05-015-tool-15-mcp-perm.md](r05-015-tool-15-mcp-perm.md)
+- 基础页：[r05-015-tool-15-mcp-perm.md](r05-015-tool-15-mcp-perm.md)
 - 同模块关联：[r05-deepen-009-tool-09-failure-postmortem-handoff.md](r05-deepen-009-tool-09-failure-postmortem-handoff.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D01-deepen-015）
 
-以下来源用于「深化：dsh (DeepSeek Harness) 事实卡…」R05 口径核对（记录 D01-deepen-015），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：dsh (DeepSeek Harness) 事实卡…」 口径核对（记录 D01-deepen-015），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - DeepSeek 开放平台文档：[https://api-docs.deepseek.com/](https://api-docs.deepseek.com/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-015）
 - DeepSeek 定价：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-015）
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-015）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-015）
+
+---
+
+**上一篇**：[opencode 抓包/串口命令审批与沙箱核对表：版本、命令与数据边界——团队席位、成本与](./r05-deepen-014-tool-14-capture-perm-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Qwen Code 模型路由、上下文窗口与长日志评估：从官方来源到无线项目验收——版本升级](./r05-deepen-016-tool-16-routing-context-upgrade-regression.md)

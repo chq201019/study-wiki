@@ -1,9 +1,8 @@
 ---
-title: "MCP 工具网络出口沙箱：CoAP/Thread R05 实战"
-description: "限制 MCP 工具可访问的域名/端口/设备，防止数据外发与横向移动；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r05", "MCP/工具调用/Agent/Skills", "新写", "coap-thread", "topic/coap", "topic/thread"]
+title: "MCP 工具网络出口沙箱：CoAP/Thread 实战"
+description: "限制 MCP 工具可访问的域名/端口/设备，防止数据外发与横向移动；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -15,9 +14,9 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# MCP 工具网络出口沙箱：CoAP/Thread R05 实战
+# MCP 工具网络出口沙箱：CoAP/Thread 实战
 
-「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-011）。 本页按 MCP 工具网络出口沙箱 组织：验收命令为 `iptables -L -n -v`，通过标准为「默认拒绝外网」，核验日期 2026-12-16；算例口径 种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）。
+「MCP 工具网络出口沙箱：CoAP/Thread 实战」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D09-new-011）。本页按 MCP 工具网络出口沙箱组织：验收命令为 `iptables -L -n -v`，通过标准为「默认拒绝外网」，核验日期 2026-12-16；算例口径种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）。
 
 ## 事实速查与参数表：MCP 工具网络出口沙箱：CoAP…（D09-new-011）
 
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D09-new-011）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D09-new-011）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D09-new-011）
-- **事实 9：** 限制 MCP 工具可访问的域名/端口/设备，防止数据外发与横向移动：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D09-new-011）
+- **事实 9：** 限制 MCP 工具可访问的域名/端口/设备，防止数据外发与横向移动：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D09-new-011）
 - **事实 10：** 种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）（D09-new-011）
 
 ## 对象拆解与边界：MCP 工具网络出口沙箱：CoAP…（D09-new-011）
 
-本页 D09-new-011 处理「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以 MCP 工具网络出口沙箱 为主线，先固定 种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）。（记录 S0175-9958/1） 风险前置检查：默认放行全网；同时避免 工具可读签名私钥。两项都要写成失败注入或回归用例（补充：见「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」）。（记录 S0175-9958/2）
+本页 D09-new-011 处理「MCP 工具网络出口沙箱：CoAP/Thread 实战」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以 MCP 工具网络出口沙箱为主线，先固定种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）。（记录 S0175-9958/1） 风险前置检查：默认放行全网；同时避免工具可读签名私钥。两项都要写成失败注入或回归用例（补充：见「MCP 工具网络出口沙箱：CoAP/Thread 实战」）。（记录 S0175-9958/2）
 
-本页证据要求写明：典型故障现象：ot-ctl state 一直是 detached，并据此记录 S0175-9958。 在 D09-new-011 的核查（编号 S0175-9958）中，典型故障现象：节点加入后 1 min 内掉线。 将 日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b 列为 D09-new-011 的必填证据（编号 S0175-9958）。
+本页证据要求写明：典型故障现象：ot-ctl state 一直是 detached，并据此记录 S0175-9958。在 D09-new-011 的核查（编号 S0175-9958）中，典型故障现象：节点加入后 1 min 内掉线。将日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b 列为 D09-new-011 的必填证据（编号 S0175-9958）。
 
-结合 CoAP 与 Thread/Matter 入网 的现场条件，日志样例：W (8000) coap: retransmission #4 timeout；在 D09-new-011 中以 `iptables -L -n -v` 复验并登记 S0175-9958。 结合 CoAP 与 Thread/Matter 入网 的现场条件，配置容器网络策略与只读挂载；在 D09-new-011 中以 `iptables -L -n -v` 复验并登记 S0175-9958。 示例值核对行（D09-new-011 / S0175-9958）：63 B、CRC16=0x2FFF、-50 dBm、退避 1 s、token 495/295、费用 USD 0.000503。
+结合 CoAP 与 Thread/Matter 入网的现场条件，日志样例：W (8000) coap: retransmission #4 timeout；在 D09-new-011 中以 `iptables -L -n -v` 复验并登记 S0175-9958。结合 CoAP 与 Thread/Matter 入网的现场条件，配置容器网络策略与只读挂载；在 D09-new-011 中以 `iptables -L -n -v` 复验并登记 S0175-9958。示例值核对行（D09-new-011 / S0175-9958）：63 B、CRC16=0x2FFF、-50 dBm、退避 1 s、token 495/295、费用 USD 0.000503。
 
-事实依据来自 RFC 7252 CoAP 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…（补充：见「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」）。（记录 S0175-9958/3） 记录 D09-new-011 的下一步：按 `iptables -L -n -v` 复跑并保存输出；若仍失败，把 默认放行全网 写成最小反例。（记录 S0175-9958/4）
+事实依据来自 RFC 7252 CoAP 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…（补充：见「MCP 工具网络出口沙箱：CoAP/Thread 实战」）。（记录 S0175-9958/3） 记录 D09-new-011 的下一步：按 `iptables -L -n -v` 复跑并保存输出；若仍失败，把默认放行全网写成最小反例。（记录 S0175-9958/4）
 
-将 工具运行在独立沙箱/容器，默认无外网，仅白名单 broker:8883、ota 域:443 等。（D09-new-011） 列为 D09-new-011 的必填证据（编号 S0175-9958）。 在 CoAP 与 Thread/Matter 入网 任务里，所有网络调用记录目标、字节数、状态码；异常外发阻断并告警。（D09-new-011），随后用 D09-new-011/S0175-9958 的记录对照预期。 对 D09-new-011 而言，CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D09-new-011），这是后续判定与回归的依据（S0175-9958）（补充：见「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」）。 本页 S0175-9958 复算样例：0x2FFF（CRC16）、63 B 载荷、-50 dBm、1 s、495/295 token、USD 0.000503，记录于 D09-new-011。
+将工具运行在独立沙箱/容器，默认无外网，仅白名单 broker:8883、ota 域:443 等。（D09-new-011） 列为 D09-new-011 的必填证据（编号 S0175-9958）。在 CoAP 与 Thread/Matter 入网任务里，所有网络调用记录目标、字节数、状态码；异常外发阻断并告警。（D09-new-011），随后用 D09-new-011/S0175-9958 的记录对照预期。对 D09-new-011 而言，CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D09-new-011），这是后续判定与回归的依据（S0175-9958）（补充：见「MCP 工具网络出口沙箱：CoAP/Thread 实战」）。本页 S0175-9958 复算样例：0x2FFF（CRC16）、63 B 载荷、-50 dBm、1 s、495/295 token、USD 0.000503，记录于 D09-new-011。
 
-阅读「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」（D09-new-011）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按 MCP 工具网络出口沙箱 收集证据并运行 `iptables -L -n -v`。（记录 S0175-9958/5） 记录 D09-new-011/S0175-9958 的示例参数：63 B 帧、0x2FFF 校验、-50 dBm、1 s 退避、495/295 token（USD 0.000503）。 完成后把本页 D09-new-011 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S0175-9958/6）
+阅读「MCP 工具网络出口沙箱：CoAP/Thread 实战」（D09-new-011）前先确认 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，再按 MCP 工具网络出口沙箱收集证据并运行 `iptables -L -n -v`。（记录 S0175-9958/5） 记录 D09-new-011/S0175-9958 的示例参数：63 B 帧、0x2FFF 校验、-50 dBm、1 s 退避、495/295 token（USD 0.000503）。完成后把本页 D09-new-011 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S0175-9958/6）
 
-对 D09-new-011 而言，CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D09-new-011），这是后续判定与回归的依据（S0175-9958）（补充：见「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」）。 把上述事实落到 CoAP 与 Thread/Matter 入网 场景：限制 MCP 工具可访问的域名/端口/设备，防止数据外发与横向移动：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D09-new-011），最终以 `iptables -L -n -v` 输出复核（D09-new-011 / S0175-9958）。 现场记录要点：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；填写时附上 D09-new-011 与编号 S0175-9958。
+对 D09-new-011 而言，CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D09-new-011），这是后续判定与回归的依据（S0175-9958）（补充：见「MCP 工具网络出口沙箱：CoAP/Thread 实战」）。把上述事实落到 CoAP 与 Thread/Matter 入网场景：限制 MCP 工具可访问的域名/端口/设备，防止数据外发与横向移动：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D09-new-011），最终以 `iptables -L -n -v` 输出复核（D09-new-011 / S0175-9958）。现场记录要点：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留；填写时附上 D09-new-011 与编号 S0175-9958。
 
 ## 方法要点（8 条）（D09-new-011）
 
-1. **范围与完成定义。** 「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法 MCP 工具网络出口沙箱，禁止把示例值当实测，任何范围外优化另立任务。 记录 D09-new-011：对象 CoAP 与 Thread/Matter 入网，方法 MCP 工具网络出口沙箱，验收命令 `iptables -L -n -v`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。 本页输入标识 mcp-egress-sandbox，来源锚点 RFC 7252 CoAP，算例/预算 种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）。
-3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D09-new-011：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `iptables -L -n -v` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D09-new-011：先执行 `iptables -L -n -v` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 默认拒绝外网 与异常路径；保留 `iptables -L -n -v` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D09-new-011）：默认拒绝外网；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D09-new-011）：默认放行全网；次级风险 工具可读签名私钥。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D09-new-011）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `iptables -L -n -v` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D09-new-011）：下次重跑 `iptables -L -n -v`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「MCP 工具网络出口沙箱：CoAP/Thread 实战」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法 MCP 工具网络出口沙箱，禁止把示例值当实测，任何范围外优化另立任务。记录 D09-new-011：对象 CoAP 与 Thread/Matter 入网，方法 MCP 工具网络出口沙箱，验收命令 `iptables -L -n -v`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。本页输入标识 mcp-egress-sandbox，来源锚点 RFC 7252 CoAP，算例/预算种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503）。
+3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D09-new-011：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `iptables -L -n -v` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D09-new-011：先执行 `iptables -L -n -v` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖默认拒绝外网与异常路径；保留 `iptables -L -n -v` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D09-new-011）：默认拒绝外网；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D09-new-011）：默认放行全网；次级风险工具可读签名私钥。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D09-new-011）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `iptables -L -n -v` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D09-new-011）：下次重跑 `iptables -L -n -v`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D09-new-011）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 MCP 工具网络出口沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-011）。
+以下命令按 CoAP 与 Thread/Matter 入网与 MCP 工具网络出口沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D09-new-011）。
 
 ```bash
 iptables -L -n -v
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D09-new-011）
 
-- **误区 1：** 把「默认放行全网」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-011）。 纠正：工具可读签名私钥（记录 D09-new-011）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D09-new-011）。 纠正：DNS 隧道外发未拦截（记录 D09-new-011）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 工具可读签名私钥，必须保留失败输出与 diff（D09-new-011）。 纠正：审计日志缺失（记录 D09-new-011）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503） 仅作口径说明，上板需仪器与环境记录（D09-new-011）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D09-new-011）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-011）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D09-new-011）。
+- **误区 1：** 把「默认放行全网」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D09-new-011）。纠正：工具可读签名私钥（记录 D09-new-011）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D09-new-011）。纠正：DNS 隧道外发未拦截（记录 D09-new-011）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖工具可读签名私钥，必须保留失败输出与 diff（D09-new-011）。纠正：审计日志缺失（记录 D09-new-011）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 175 示例：帧长 63 B、CRC16=0x2FFF、RSSI -50 dBm、退避 1 s、输入约 495 token/输出约 295 token（示例单价折算 USD 0.000503） 仅作口径说明，上板需仪器与环境记录（D09-new-011）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D09-new-011）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D09-new-011）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D09-new-011）。
 
 ## 验收核对表（D09-new-011）
 
@@ -172,7 +171,7 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D09-new-011）
 
-以下来源用于「MCP 工具网络出口沙箱：CoAP/Thread R05 实战」R05 口径核对（记录 D09-new-011），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「MCP 工具网络出口沙箱：CoAP/Thread 实战」 口径核对（记录 D09-new-011），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-011）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-011）
@@ -180,3 +179,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-011）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-011）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D09-new-011）
+
+---
+
+**上一篇**：[Wi-Fi 配网项目Skill：协议错误码查询与解释指南](./r05-010-skill-error-lookup.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wireshark/tcpdump 抓包与空口分析场景下的Agent 会话交接协议](./r05-012-agent-handoff-protocol.md)

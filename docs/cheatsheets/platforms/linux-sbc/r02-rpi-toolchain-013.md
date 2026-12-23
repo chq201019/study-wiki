@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关（Raspberry Pi 3B+ · R02-013）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/rpi"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关（Raspberry Pi 3B+ · R02-013）
+# 树莓派 3/4/5/Zero 工具链命令速查表：配置菜单与宏开关（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-013
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · 设定菜单与宏开关**：vcgencmd measure_temp；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（设置菜单与宏开关）**：评审与测试时重点看 gpioget -c gpiochip0 17 的校验/回读选项；gpiomon: error: ... Device or resource busy（引脚被其他驱动/overlay 占用） 典型于烧录链路或目标设置异常；须改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **设置菜单与宏开关｜低功耗与功耗测量命令**：树莓派无深度睡眠（Linux SBC 常开）；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 vcgencmd measure_temp 或外接电流表复验各模式电流与唤醒周期。
-11. **设置菜单与宏开关 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **设置菜单与宏开关 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 设定菜单与宏开关**：核验日期 2026-12-16；基于 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt） 与 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（设置菜单与宏开关） | `ls /sys/class/pwm/pwmchip0/` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils | R02-013 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
-| 构建/编译（设定菜单与宏开关） | `dtoverlay -l` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本篇版本） | R02-013 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
-| 烧录/下载（设置菜单与宏开关） | `vcgencmd measure_temp` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本篇版本） | R02-013 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
-| 调试/寄存器查看（设定菜单与宏开关） | `gpiodetect` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | R02-013 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
-| 日志/产物核验（设定菜单与宏开关） | `gpioinfo` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | R02-013 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
+| 版本/环境排查（设置菜单与宏开关） | `ls /sys/class/pwm/pwmchip0/` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils | 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
+| 构建/编译（设定菜单与宏开关） | `dtoverlay -l` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本篇版本） | 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
+| 烧录/下载（设置菜单与宏开关） | `vcgencmd measure_temp` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本篇版本） | 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
+| 调试/寄存器查看（设定菜单与宏开关） | `gpiodetect` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
+| 日志/产物核验（设定菜单与宏开关） | `gpioinfo` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（按本表版本） | 焦点: gpionotify -c gpiochip0 17；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · 工具链命令 · 配置菜单与宏开关（R02-013）
+# 树莓派 3/4/5/Zero · 工具链命令 · 配置菜单与宏开关（）
 # 适用: Raspberry Pi 3B+ | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils | 核验: 2026-12-16
 ls /sys/class/pwm/pwmchip0/
 dtoverlay -l
 vcgencmd measure_temp
 gpiodetect
-echo 'R02-013 | 配置菜单与宏开关 | gpionotify -c gpiochip0 17'
+echo ' | 配置菜单与宏开关 | gpionotify -c gpiochip0 17'
 ```
 
 ## 使用与核验建议
 
-处理 树莓派 3/4/5/Zero（Raspberry Pi 3B+）的「设定菜单与宏开关」时，把 gpionotify -c gpiochip0 17 作为入口、raspi-gpio get 18（旧 Pi） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理树莓派 3/4/5/Zero（Raspberry Pi 3B+）的「设定菜单与宏开关」时，把 gpionotify -c gpiochip0 17 作为入口、raspi-gpio get 18（旧 Pi） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-013 | 配置菜单与宏开关 | gpionotify -c gpiochip0 17'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「设定菜单与宏开关」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-013）
+## 实作任务单
 
 - 任务 A（Raspberry Pi 3B+）：围绕「设定菜单与宏开关」在 gpionotify -c gpiochip0 17 上搭建最小测试，记录 `pinctrl get 12（Pi 5/Bookworm raspi-utils）` 的输出，并复核 `sysfs /sys/class/gpio（已弃用）` 的读回值。
-- 任务 B：以 raspi-gpio get 18（旧 Pi） 作交叉查验，对照 `/sys/class/pwm/pwmchip0/（export/pwm0/period/duty_cycle/enable）` 与 `timerfd/posix timer（用户态定时）` 查验周期、触发沿与标志清除，记录 R02-013 实测波形。
+- 任务 B：以 raspi-gpio get 18（旧 Pi） 作交叉查验，对照 `/sys/class/pwm/pwmchip0/（export/pwm0/period/duty_cycle/enable）` 与 `timerfd/posix timer（用户态定时）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIO 接 5V 信号导致 SoC 损坏/引脚钳位（3.3V 不耐压）」边界场景，按本篇定位步骤排查并用 `dtc -I fs -O dts /proc/device-tree > board.dts` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-013｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-013 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
 # 主题: 配置菜单与宏开关 | 焦点: gpionotify -c gpiochip0 17
 ls /sys/class/pwm/pwmchip0/
 dtoverlay -l
 vcgencmd measure_temp
 gpiodetect
-echo 'verify R02-013 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-013 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-014（同系列同表型）](./r02-rpi-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-toolchain-014.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：构建产物大小分析（Raspberry Pi 4B](./r02-rpi-toolchain-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：串口监视与日志过滤（Raspberry Pi Z](./r02-rpi-toolchain-014.md)

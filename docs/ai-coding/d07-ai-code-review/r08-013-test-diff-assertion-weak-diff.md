@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：测试与保护网 diff 审查的测试断言弱化 diff 审查"
-description: "测试与保护网 diff 审查：测试断言弱化 diff 审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "test-diff", "assertion-weak-diff"]
+title: " 审查：测试与保护网 diff 审查的测试断言弱化 diff 审查"
+description: "测试与保护网 diff 审查：测试断言弱化 diff 审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "assertion-weak-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：测试与保护网 diff 审查的测试断言弱化 diff 审查
+# 审查：测试与保护网 diff 审查的测试断言弱化 diff 审查
 
-按 D07-N013 jfsg09 口径，误报复核 给出 电流 187 mA，同时覆盖率 71 % / 并发 12 线程；另重试 4 次，且依赖 18 项；另频率分频 18。 跟踪 jfsg09 锁定 误报率 9 %、帧率 72 fps；采样率 169 Hz，用例 36 个，误差 92 % / 分辨率 x480 并回写 兼容接口。 针对并发共享状态场景，对照 jfsg09 复算 耗时 264 ms / 地址 0x20015E0C，同时掩码 0xA753，且覆盖率 76 %，且功率 1262 mW / 样本 324 帧，同时端口 :3000。
+按 D07-N013 jfsg09 口径，误报复核给出电流 187 mA，同时覆盖率 71 % / 并发 12 线程；另重试 4 次，且依赖 18 项；另频率分频 18。跟踪 jfsg09 锁定误报率 9 %、帧率 72 fps；采样率 169 Hz，用例 36 个，误差 92 % / 分辨率 x480 并回写兼容接口。针对并发共享状态场景，对照 jfsg09 复算耗时 264 ms / 地址 0x20015E0C，同时掩码 0xA753，且覆盖率 76 %，且功率 1262 mW / 样本 324 帧，同时端口 :3000。
 
 ## 适用范围与核验口径（jfsg09）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 jfsg09 对「测试与保护网 diff 审查：测试断言弱化 diff 审」做 日志字段 抽检：地址 0x08015910 / 帧率 92 fps，深度 2 级，同时偏移 0x020A。 抽查 jfsg09 围绕 测试断言 与 diff 阅读顺序 核对：芯片 nRF52840 64 MHz | 耗时 489 ms；并依赖 1 项 / 校验 0x5E83，种子 50612；采样率 31 Hz。 拆解 jfsg09 检查时采样 帧率 74 fps，且并发 14 线程；偏移 0x0419、掩码 0x155A | 电流 2182 mA、漏报率 5 %，关联项 版本核验。
+示例 jfsg09 对「测试与保护网 diff 审查：测试断言弱化 diff 审」做日志字段抽检：地址 0x08015910 / 帧率 92 fps，深度 2 级，同时偏移 0x020A。抽查 jfsg09 围绕测试断言与 diff 阅读顺序核对：芯片 nRF52840 64 MHz | 耗时 489 ms；并依赖 1 项 / 校验 0x5E83，种子 50612；采样率 31 Hz。拆解 jfsg09 检查时采样帧率 74 fps，且并发 14 线程；偏移 0x0419、掩码 0x155A | 电流 2182 mA、漏报率 5 %，关联项版本核验。
 
 ## 核心要点（8 条）（jfsg09）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N013） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N013） |
 
-复跑 jfsg09 把「测试与保护网 diff 审查：测试断言弱化 di」的回滚步骤拆为可复算项，其中 地址 0x400051BC，同时功率 941 mW | 用例 85 条 / 误差 14 ppm，校验 0x55FD；另依赖 3 项。 针对「测试与保护网 diff 审查：测试断言弱化 diff」复核 配置默认值：比对 jfsg09 给出 校验 0x5BE2，且依赖 3 个；另超时 1704 ms；误报率 16 %、功率 36 mW，阈值 49 %。 比对 jfsg09 把 断言强度 映射为 输出格式，并核对 缓冲 483 byte；耗时 534 ms、用例 79 条；另深度 8 层。
+复跑 jfsg09 把「测试与保护网 diff 审查：测试断言弱化 di」的回滚步骤拆为可复算项，其中地址 0x400051BC，同时功率 941 mW | 用例 85 条 / 误差 14 ppm，校验 0x55FD；另依赖 3 项。针对「测试与保护网 diff 审查：测试断言弱化 diff」复核配置默认值：比对 jfsg09 给出校验 0x5BE2，且依赖 3 个；另超时 1704 ms；误报率 16 %、功率 36 mW，阈值 49 %。比对 jfsg09 把断言强度映射为输出格式，并核对缓冲 483 byte；耗时 534 ms、用例 79 条；另深度 8 层。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -69,12 +68,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-N013 | 主题 测试断言弱化 diff 审查 | 样本 8 条 | 阈值 77%
+#  审查记录 D07-N013 | 主题 测试断言弱化 diff 审查 | 样本 8 条 | 阈值 77%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：测试断言弱化 diff 审查（D07-N013）
+#  审查证据脚本：测试断言弱化 diff 审查（D07-N013）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-assertion-weak-diff.diff
 git diff --check > reports/test-diff-assertion-weak-diff.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff.diff
 
 ## 可核验事实清单（10 条）（jfsg09）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 测试断言弱化 diff 审查；页面类型 新写；核验日期 2026-12-17（0x02DE / 0x4003CD20 / 139 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 142 MHz / 69 mA / 154 mW / 64 ppm / 49 °C / 32 bit / 142 byte / 197 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N013）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 测试断言弱化 diff 审查；页面类型新写；核验日期 2026-12-17（0x02DE / 0x4003CD20 / 139 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 142 MHz / 69 mA / 154 mW / 64 ppm / 49 °C / 32 bit / 142 byte / 197 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N013）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08D0 / 0x4003A258 / 152 ms / 2.4 V / PWM / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 143 MHz / 72 mA / 161 mW / 65 ppm / 54 °C / 3 bit / 143 byte / 198 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N013）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0ADA / 0x400283D0 / 165 ms / 2.5 V / SDIO / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 144 MHz / 75 mA / 168 mW / 66 ppm / 59 °C / 4 bit / 144 byte / 199 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N013）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00AC / 0x40007FB4 / 178 ms / 2.6 V / I2C / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 145 MHz / 78 mA / 175 mW / 67 ppm / 64 °C / 5 bit / 145 byte / 200 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N013）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N013 / E0162 / UART / 147 ms / 0x08D2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N013 / E0165 / GPIO / 152 ms / 0x0B58 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 测试断言弱化 diff 审查 相关的边界、错误处理与并发路径（D07-N013 / E0168 / DMA / 157 ms / 0x0BF1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查测试断言弱化 diff 审查相关的边界、错误处理与并发路径（D07-N013 / E0168 / DMA / 157 ms / 0x0BF1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N013 / E0171 / ADC / 162 ms / 0x0E3B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N013 / E0174 / PWM / 167 ms / 0x0F41 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N013 / E0177 / CAN / 12 ms / 0x070C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +152,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007060 / 72 MHz / 106 ms / 3.4 V / 83% / 160 KB / 48 kHz / 16 bit / R08-D07 / E0508 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007060 / 72 MHz / 106 ms / 3.4 V / 83% / 160 KB / 48 kHz / 16 bit / E0508 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jfsg09）
 
-提醒 jfsg09：本页「测试与保护网 diff 审查：测试断言弱化 diff 审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N013 记录不符，以官方最新页面为准并登记差异。 针对「测试与保护网 diff 审查：测试断言弱化 diff」复核 输入边界：比对 jfsg09 给出 阈值 58 %，漏报率 4 %，且队列 8 条；误差 172 %。 留档 jfsg09 围绕 性能基线 与 diff 阅读顺序 核对：队列 20 条；温度 72 °C、偏移 0x00FB | 线程 int8，校验 0x604C。
+提醒 jfsg09：本页「测试与保护网 diff 审查：测试断言弱化 diff 审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N013 记录不符，以官方最新页面为准并登记差异。针对「测试与保护网 diff 审查：测试断言弱化 diff」复核输入边界：比对 jfsg09 给出阈值 58 %，漏报率 4 %，且队列 8 条；误差 172 %。留档 jfsg09 围绕性能基线与 diff 阅读顺序核对：队列 20 条；温度 72 °C、偏移 0x00FB | 线程 int8，校验 0x604C。
 
-演练 jfsg09 锁定 掩码 0x6F47，耗时 619 ms；帧率 69 fps；缓冲 326 byte 并回写 张量量化。 按 D07-N013 jfsg09 口径，人类裁决 给出 芯片 RP2040 133 MHz，校验 0xF019；另总线 I2S / 超时 590 ms、覆盖率 70 %；并频率分频 29。 针对性能基线场景，对照 jfsg09 复算 采样率 35 kHz，且分辨率 x800，同时端口 /dev/ttyUSB0，且掩码 0x94CC；阈值 44 %；另误差 62 %。
+演练 jfsg09 锁定掩码 0x6F47，耗时 619 ms；帧率 69 fps；缓冲 326 byte 并回写张量量化。按 D07-N013 jfsg09 口径，人类裁决给出芯片 RP2040 133 MHz，校验 0xF019；另总线 I2S / 超时 590 ms、覆盖率 70 %；并频率分频 29。针对性能基线场景，对照 jfsg09 复算采样率 35 kHz，且分辨率 x800，同时端口 /dev/ttyUSB0，且掩码 0x94CC；阈值 44 %；另误差 62 %。
 
-采样 jfsg09 对「测试与保护网 diff 审查：测试断言弱化 diff 审」做 权限审计 抽检：重试 6 轮；版本 v1.7.9，且并发 2 任务 / 用例 27 条 / 芯片 MSP430F5529，且种子 76513。 按 D07-N013 jfsg09 口径，diff 阅读顺序 给出 频率分频 190；掩码 0xCFB9；端口 /dev/ttyUSB0 / 电压 11.6 V，同时功率 719 mW。
+采样 jfsg09 对「测试与保护网 diff 审查：测试断言弱化 diff 审」做权限审计抽检：重试 6 轮；版本 v1.7.9，且并发 2 任务 / 用例 27 条 / 芯片 MSP430F5529，且种子 76513。按 D07-N013 jfsg09 口径，diff 阅读顺序给出频率分频 190；掩码 0xCFB9；端口 /dev/ttyUSB0 / 电压 11.6 V，同时功率 719 mW。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「测试断言弱化 diff 审查」，记录号 D07-N013，样本 8 条（D07-N013 / 样本 79 / 阈值 57% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N013 / 样本 96 / 阈值 64% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff.diff
 
 ## 关联阅读（jfsg09）
 
-- R08 配套深化页：[r08-deepen-013-test-diff-assertion-weak-diff.md](r08-deepen-013-test-diff-assertion-weak-diff.md)
-- 同模块 R08 关联页（D07-N019）：[r08-019-supply-diff-secret-config-diff.md](r08-019-supply-diff-secret-config-diff.md)
+- 配套深化页：[r08-deepen-013-test-diff-assertion-weak-diff.md](r08-deepen-013-test-diff-assertion-weak-diff.md)
+- 同模块关联页（D07-N019）：[r08-019-supply-diff-secret-config-diff.md](r08-019-supply-diff-secret-config-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jfsg09）
@@ -188,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-assertion-weak-diff.diff
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：测试与保护网 diff 审查的黄金快照更新理由审查](./r08-012-test-diff-golden-snapshot-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：测试与保护网 diff 审查的新增 skip 与重试的 diff 审查](./r08-014-test-diff-skip-flaky-diff.md)

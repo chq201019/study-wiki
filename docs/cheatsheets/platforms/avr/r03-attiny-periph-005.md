@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ATtiny3216 / ATtiny412（tinyAVR 2-series） · R03-005）"
-description: "ATtiny 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器；适用 ATtiny3216 / ATtiny412（tinyAVR 2-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATtiny 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ATtiny3216 / ATtiny412（tinyAVR 2-series））"
+description: "ATtiny 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器；适用 ATtiny3216 / ATtiny412（tinyAVR 2-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/attiny"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "attiny"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny3216 / ATtiny412（tinyAVR 2-series） / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ATtiny3216 / ATtiny412（tinyAVR 2-series） · R03-005）
+# ATtiny 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ATtiny3216 / ATtiny412（tinyAVR 2-series））
 
-> **适用型号/版本**：ATtiny（代表：ATtiny3216 / ATtiny412（tinyAVR 2-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：ATtiny（代表：ATtiny3216 / ATtiny412（tinyAVR 2-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 时钟拉伸与超时恢复寄存器｜控制与命令寄存器**：USIDR、USIBR；先查验 DDRB 的启停位、模式位与时钟使能；每次操作后查 TWSR 状态码而不是只轮询 TWINT。
 4. **I2C 时钟拉伸与超时恢复寄存器｜状态与错误标志**：DDRB、PORTB；TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **I2C 时钟拉伸与超时恢复寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；TWI 为开漏总线，SDA/SCL 需 4.7k 上拉（长线/多从机按电容计算）；ATtiny1616 PC0–PC3（I2C/普通 IO） 与 tinyAVR UPDI 引脚（单线编程） 的复用编号要在初始化前锁定。
-6. **I2C 时钟拉伸与超时恢复寄存器｜中断/DMA/过滤器设置**：USICR、USISR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；Wire.endTransmission() 与 Wire.requestFrom() 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C 时钟拉伸与超时恢复寄存器｜中断/DMA/过滤器设置**：USICR、USISR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；Wire.endTransmission 与 Wire.requestFrom 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 时钟拉伸与超时恢复寄存器｜四类总线寄存器交叉查验**：同页还需查验 SPI：USICR；UART：USART0_TXDATAL；CAN：RXB0CTRL；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 时钟拉伸与超时恢复寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 DDRB 与 USICR 查明写入生效。
 9. **I2C 时钟拉伸与超时恢复寄存器｜寄存器读回与排错**：用调试器或 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c 读回关键寄存器；TWSR 状态 0x48：SLA+R 收到 NACK 是「I2C 时钟拉伸与超时恢复寄存器」高发故障；对照 Microchip ATtiny25/45/85 Datasheet DS40001770 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · R03-005
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · 
  * 主题: I2C 时钟拉伸与超时恢复寄存器 | 适用: ATtiny3216 / ATtiny412（tinyAVR 2-series） | USI/TWI 按具体型号 */
 #include <avr/io.h>
 void r03_i2c_start(void) {
@@ -79,7 +77,7 @@ void r03_i2c_start(void) {
 
 ## 使用与核验建议
 
-本页面向 ATtiny（ATtiny3216 / ATtiny412（tinyAVR 2-series））的「I2C 时钟拉伸与超时恢复寄存器」场景，先锁定焦点资源 DDRB 与 USICR，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ATtiny（ATtiny3216 / ATtiny412（tinyAVR 2-series））的「I2C 时钟拉伸与超时恢复寄存器」场景，先锁定焦点资源 DDRB 与 USICR，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_i2c_start(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 时钟拉伸与超时恢复寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（ATtiny3216 / ATtiny412（tinyAVR 2-series））：围绕「I2C 时钟拉伸与超时恢复寄存器」在 DDRB 上搭建最小测试，记录 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 的输出，并比对 `USIBR` 的读回值。
-- 任务 B：以 USICR 作交叉查验，对照 `DDRB` 与 `ATtiny1616：PC2 SDA / PC3 SCL（TWI0，按 DS）` 查验波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 USICR 作交叉查验，对照 `DDRB` 与 `ATtiny1616：PC2 SDA / PC3 SCL（TWI0，按 DS）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWSR 状态 0x48：SLA+R 收到 NACK」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATtiny3216 / ATtiny412（tinyAVR 2-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 ATtiny3216 / ATtiny412（tinyAVR 2-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | ATtiny | ATtiny3216 / ATtiny412（tinyAVR 2-series）
+#  复核命令单 | ATtiny | ATtiny3216 / ATtiny412（tinyAVR 2-series）
 # 主题: I2C 时钟拉伸与超时恢复寄存器 | 总线: I2C | 焦点: DDRB
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI 移位寄存器（USI：PB0/PB1/PB2）；ATtiny1616：PC2 SDA / PC3 SCL（TWI0，按 DS） | DDRB / USICR 复用与电平核对 | R03-005-P541 |
-| 寄存器与标志 | PORTB / USISR | 示例地址 0x3C；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | R03-005-R292 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T865 |
-| 错误注入与恢复 | TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） | 轮询超时 43 ms；清标志后重试并记录波形 | R03-005-E019 |
-| 复核命令与证据 | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | ATtiny3216 / ATtiny412（tinyAVR 2-series）；保留日志/抓包/寄存器读回 | R03-005-C904 |
+| 本页引脚组合 | SPI 移位寄存器（USI：PB0/PB1/PB2）；ATtiny1616：PC2 SDA / PC3 SCL（TWI0，按 DS） | DDRB / USICR 复用与电平核对 | |
+| 寄存器与标志 | PORTB / USISR | 示例地址 0x3C；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） | 轮询超时 43 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | ATtiny3216 / ATtiny412（tinyAVR 2-series）；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：SPI 移位寄存器（USI：PB0/PB1/PB2） → PORTB → TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） → `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-005-attiny-i2c-8787；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x6F 0x17 0xA4 0x24 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V683 |
-| V2 | `[S] 0x15 0x52 0x02 0x1F [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V357 |
-| V3 | `[S] 0x6E 0x8C 0x64 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V310 |
-| V4 | `[S] 0x43 0xD9 0x3D 0xA4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V873 |
-| V5 | `[S] 0x47 0x79 0x27 0x83 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V597 |
-| V6 | `[S] 0x3E 0x17 0xA0 0xB2 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V393 |
-| V7 | `[S] 0x48 0xDA 0x7D 0x1E [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V665 |
-| V8 | `[S] 0x4E 0x74 0x4D 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V882 |
+| V1 | `[S] 0x6F 0x17 0xA4 0x24 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x15 0x52 0x02 0x1F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x6E 0x8C 0x64 0xAE [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x43 0xD9 0x3D 0xA4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x47 0x79 0x27 0x83 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3E 0x17 0xA0 0xB2 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x48 0xDA 0x7D 0x1E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x4E 0x74 0x4D 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3C; SPEED=400000; BITRATE=125k; SAMPLE=83; TIMEOUT_MS=43
-echo 'R03-005 i2c attiny 068263'
+echo ' i2c attiny 068263'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-005 i2c attiny 068263'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-attiny-periph-006.md)
-- [上一轮同类速查表 R02](./r02-attiny-periph-005.md)
+- [相关速查表：（同系列同表型）](./r03-attiny-periph-006.md)
+- [上一轮同类速查表](./r02-attiny-periph-005.md)
+
+---
+
+**上一篇**：[ATtiny 外设/寄存器速查表：I2C DMA 请求与 FIFO 阈值寄存器（ATtiny16](./r03-attiny-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ATtiny85-20PU](./r03-attiny-periph-006.md)

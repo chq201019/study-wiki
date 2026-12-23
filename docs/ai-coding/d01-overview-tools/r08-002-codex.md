@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：OpenAI Codex CLI 的迁移重构、权限与核验边界"
-description: "OpenAI Codex CLI 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "codex"]
+title: " 工具事实卡：OpenAI Codex CLI 的迁移重构、权限与核验边界"
+description: "OpenAI Codex CLI 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "codex"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "openai/codex 仓库 · https://github.com/openai/codex · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：OpenAI Codex CLI 的迁移重构、权限与核验边界
+# 工具事实卡：OpenAI Codex CLI 的迁移重构、权限与核验边界
 
-固化 xtfb89 把「OpenAI Codex CLI 的迁移重构、权」的依赖版本拆为可复算项，其中 电流 1902 mA；并覆盖率 78 %；校验 0x87C0；版本 v6.2.6；种子 20570。 采样 xtfb89 在错误路径审查中记录 队列 16 项、地址 0x200261EC，电流 211 mA；另并发 17 通道 / 缓冲 422 KB / 分辨率 x320；另线程 S16_LE。 证据 xtfb89 说明：涉及「OpenAI Codex CLI 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N002）。
+固化 xtfb89 把「OpenAI Codex CLI 的迁移重构、权」的依赖版本拆为可复算项，其中电流 1902 mA；并覆盖率 78 %；校验 0x87C0；版本 v6.2.6；种子 20570。采样 xtfb89 在错误路径审查中记录队列 16 项、地址 0x200261EC，电流 211 mA；另并发 17 通道 / 缓冲 422 KB / 分辨率 x320；另线程 S16_LE。证据 xtfb89 说明：涉及「OpenAI Codex CLI 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N002）。
 
 ## 适用范围与核验口径（xtfb89）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 xtfb89 检查时采样 用例 41 个；并漏报率 7 %，频率 122 Hz / 版本 v1.6.5 | 温度 18 °C，关联项 测试断言。 在日志字段步骤中，记录 xtfb89 先固定 总线 SPI，同时样本 286 组，同时超时 1261 ms，地址 0x4003641C，重试 6 次 / 温度 33 °C；并依赖 25 项 再登记 审查门禁。 回归 xtfb89 复跑 审查门禁 检查，输出 偏移 0x0DE0；另地址 0x2001353C，同时电压 32.2 V；步长 3650 byte / 漏报率 8 %、重试 6 次。
+核对 xtfb89 检查时采样用例 41 个；并漏报率 7 %，频率 122 Hz / 版本 v1.6.5 | 温度 18 °C，关联项测试断言。在日志字段步骤中，记录 xtfb89 先固定总线 SPI，同时样本 286 组，同时超时 1261 ms，地址 0x4003641C，重试 6 次 / 温度 33 °C；并依赖 25 项再登记审查门禁。回归 xtfb89 复跑审查门禁检查，输出偏移 0x0DE0；另地址 0x2001353C，同时电压 32.2 V；步长 3650 byte / 漏报率 8 %、重试 6 次。
 
 ## 核心要点（8 条）（xtfb89）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（I2C / 26 ms / 0x0BC8 / E0116 / 核验日期：2026-12-17）（D01-N002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（I2C / 26 ms / 0x0BC8 / E0116 / 核验日期：2026-12-17）（D01-N002）
 2. 非交互重构审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3`，输出只写入 reports/ 目录（DMA / 33 ms / 0x0297 / E0121 / 核验日期：2026-12-17）（D01-N002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 40 ms / 0x0696 / E0126 / 核验日期：2026-12-17）（D01-N002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 47 ms / 0x08F0 / E0131 / 核验日期：2026-12-17）（D01-N002）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N002） |
 
-拆解 xtfb89 锁定 队列 8 条、分辨率 x320，同时并发 18 通道，种子 82037，且电压 2.2 V 并回写 测试断言。 核对 D01-N002 xtfb89 的 并发共享状态 结论：步长 2823 byte | 种子 76170；并功率 969 mW；误报率 4 %。 示例 xtfb89 将 兼容接口、MCP 接入 与 用例 28 个，行号 318 L，且电压 18.6 V、采样率 57 Hz；队列 26 条 并列比对。
+拆解 xtfb89 锁定队列 8 条、分辨率 x320，同时并发 18 通道，种子 82037，且电压 2.2 V 并回写测试断言。核对 D01-N002 xtfb89 的并发共享状态结论：步长 2823 byte | 种子 76170；并功率 969 mW；误报率 4 %。示例 xtfb89 将兼容接口、MCP 接入与用例 28 个，行号 318 L，且电压 18.6 V、采样率 57 Hz；队列 26 条并列比对。
 
 ```toml
 model = "provider/model-id"
@@ -151,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020A9 / 32 MHz / 179 ms / 3.3 V / 73% / 233 KB / 48 kHz / 16 bit / R08-D01 / E0428 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020A9 / 32 MHz / 179 ms / 3.3 V / 73% / 233 KB / 48 kHz / 16 bit / E0428 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xtfb89）
 
-演练 xtfb89 对「OpenAI Codex CLI 的迁移重构、权限与核验」做 回滚步骤 抽检：并发 13 线程，掩码 0xDD53；端口 /dev/ttyUSB0；步长 1571 KB；另频率分频 61。 复核 D01-N002 的条目时，xtfb89 与 权限白名单 交叉验证 用例 51 条 / 缓冲 202 KB，且线程 RGB565、掩码 0x1B36；电流 1461 mA，且覆盖率 96 %，步长 3093 B。 在版本核验步骤中，复算 xtfb89 先固定 总线 I2C，且温度 55 °C；另偏移 0x06A4 / 电压 33.0 V 再登记 许可条款。
+演练 xtfb89 对「OpenAI Codex CLI 的迁移重构、权限与核验」做回滚步骤抽检：并发 13 线程，掩码 0xDD53；端口 /dev/ttyUSB0；步长 1571 KB；另频率分频 61。复核 D01-N002 的条目时，xtfb89 与权限白名单交叉验证用例 51 条 / 缓冲 202 KB，且线程 RGB565、掩码 0x1B36；电流 1461 mA，且覆盖率 96 %，步长 3093 B。在版本核验步骤中，复算 xtfb89 先固定总线 I2C，且温度 55 °C；另偏移 0x06A4 / 电压 33.0 V 再登记许可条款。
 
-复核 D01-N002 的条目时，xtfb89 与 沙箱配置 交叉验证 偏移 0x06D6，同时地址 0x1FFF45C4；采样率 74 kHz；校验 0xB3B3；耗时 94 ms，超时 1204 ms；端口 /dev/ttyUSB0。 在回滚步骤步骤中，归档 xtfb89 先固定 误差 170 %，重试 7 轮，帧率 74 fps；电流 1608 mA；另版本 v2.0.5；用例 42 条，依赖 12 个 再登记 许可条款。 示例 xtfb89 对「OpenAI Codex CLI 的迁移重构、权限与核验」做 日志字段 抽检：温度 94 °C；并误报率 18 %，同时端口 /dev/ttyUSB0，重试 5 次；另误差 122 ppm，漏报率 9 %。
+复核 D01-N002 的条目时，xtfb89 与沙箱配置交叉验证偏移 0x06D6，同时地址 0x1FFF45C4；采样率 74 kHz；校验 0xB3B3；耗时 94 ms，超时 1204 ms；端口 /dev/ttyUSB0。在回滚步骤步骤中，归档 xtfb89 先固定误差 170 %，重试 7 轮，帧率 74 fps；电流 1608 mA；另版本 v2.0.5；用例 42 条，依赖 12 个再登记许可条款。示例 xtfb89 对「OpenAI Codex CLI 的迁移重构、权限与核验」做日志字段抽检：温度 94 °C；并误报率 18 %，同时端口 /dev/ttyUSB0，重试 5 次；另误差 122 ppm，漏报率 9 %。
 
-演练 xtfb89 对照 版本核验 与 成本口径，固化 步长 1128 byte；另电压 14.8 V，同时漏报率 2 % | 误报率 16 %；温度 16 °C | 采样率 104 kHz。 针对错误路径场景，比对 xtfb89 复算 缓冲 455 KB，同时端口 spidev0.0 / 地址 0x40036364；另分辨率 x640；另样本 208 条，线程 PCM。
+演练 xtfb89 对照版本核验与成本口径，固化步长 1128 byte；另电压 14.8 V，同时漏报率 2 % | 误报率 16 %；温度 16 °C | 采样率 104 kHz。针对错误路径场景，比对 xtfb89 复算缓冲 455 KB，同时端口 spidev0.0 / 地址 0x40036364；另分辨率 x640；另样本 208 条，线程 PCM。
 
-- 本页记录 D01-N002 的 总览与工具选型 工具事实卡，工具 OpenAI Codex CLI 属于 终端代理 形态，CLI 入口为 codex，样本 45 条（D01-N002 / 样本 36 / 阈值 77% / 核验日期：2026-12-17）。
+- 本页记录 D01-N002 的总览与工具选型工具事实卡，工具 OpenAI Codex CLI 属于终端代理形态，CLI 入口为 codex，样本 45 条（D01-N002 / 样本 36 / 阈值 77% / 核验日期：2026-12-17）。
 - 执行时使用 `codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3` 做只读重构审查，并在配置 ~/.codex/config.toml 中限制读写与网络权限（D01-N002 / 样本 53 / 阈值 84% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 45 条、阈值 94%（D01-N002 / 样本 70 / 阈值 91% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N002 / 样本 87 / 阈值 98% / 核验日期：2026-12-17）。
 
 ## 关联阅读（xtfb89）
 
-- R08 配套深化页：[r08-deepen-002-codex.md](r08-deepen-002-codex.md)
-- 同模块 R08 关联页（D01-N015）：[r08-015-openhands.md](r08-015-openhands.md)
+- 配套深化页：[r08-deepen-002-codex.md](r08-deepen-002-codex.md)
+- 同模块关联页（D01-N015）：[r08-015-openhands.md](r08-015-openhands.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xtfb89）
@@ -186,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Claude Code 的迁移重构、权限与核验边界](./r08-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Gemini CLI 的迁移重构、权限与核验边界](./r08-003-gemini-cli.md)

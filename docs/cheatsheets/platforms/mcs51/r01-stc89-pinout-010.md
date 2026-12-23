@@ -1,15 +1,13 @@
 ---
-title: "STC89 引脚映射速查表：ADC/PWM（型号差异）（STC89C58RD+ · R01-010）"
-description: "STC89 引脚映射速查表：ADC/PWM（型号差异）；适用 STC89C58RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 引脚映射速查表：ADC/PWM（型号差异）（STC89C58RD+）"
+description: "STC89 引脚映射速查表：ADC/PWM（型号差异）；适用 STC89C58RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C58RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC89 引脚映射速查表：ADC/PWM（型号差异）（STC89C58RD+ · R01-010）
+# STC89 引脚映射速查表：ADC/PWM（型号差异）（STC89C58RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC89C58RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C58RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC89 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -94,7 +92,7 @@ void timer0_isr(void) interrupt 1 {
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「ADC/PWM（型号差异）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「ADC/PWM（型号差异）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「ADC/PWM（型号差异）」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc89-pinout-009](./r01-stc89-pinout-009.md)
+
+---
+
+**上一篇**：[STC89 引脚映射速查表：电源与去耦（STC89）（STC89C52RC）](./r01-stc89-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 引脚映射速查表：EA / VPP（STC90C516RD+）](./r01-stc89-pinout-011.md)

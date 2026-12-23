@@ -1,12 +1,10 @@
 ---
 title: "深化：Neovim AI 的非交互批量、权限回退与审计核验"
-description: "Neovim AI 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "neovim-ai", "deepen"]
+description: "Neovim AI 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-018-neovim-ai.md"
 fact_card: true
 official_page: "https://github.com/yetone/avante.nvim"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Neovim AI 的非交互批量、权限回退与审计核验
+# Neovim AI 的非交互批量、权限回退与审计核验
 
-基线 otke63：阈值 59 %，时钟 50 MHz，总线 CAN，功率 388 mW，电压 3.5 V。 跟踪 otke63：功率 355 mW，偏移 0xB2A4，电流 150 mA，温度 89 °C，时钟 74 MHz，校验 0x98F2；主题 Neovim AI 的非交互批量、权限回退与审计核验。 归档 otke63：时钟 74 MHz，掩码 0x0593，总线 PWM，电流 772 mA，样本 97 条，校验 0x98F2。
+基线 otke63：阈值 59 %，时钟 50 MHz，总线 CAN，功率 388 mW，电压 3.5 V。跟踪 otke63：功率 355 mW，偏移 0xB2A4，电流 150 mA，温度 89 °C，时钟 74 MHz，校验 0x98F2；主题 Neovim AI 的非交互批量、权限回退与审计核验。归档 otke63：时钟 74 MHz，掩码 0x0593，总线 PWM，电流 772 mA，样本 97 条，校验 0x98F2。
 
 ## 适用范围与核验口径（rwckur）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 otke63：校验 0xB8E8，总线 DMA，步长 50 KB，电压 2.9 V，掩码 0xEE5D，频率 380 kHz。 复核 otke63：频率 675 kHz，重试 4 轮，总线 I2C，样本 20 份。 配置 otke63：重试 1 轮，电压 2.4 V，阈值 68 %，时钟 177 MHz，超时 176 ms。
+跟踪 otke63：校验 0xB8E8，总线 DMA，步长 50 KB，电压 2.9 V，掩码 0xEE5D，频率 380 kHz。复核 otke63：频率 675 kHz，重试 4 轮，总线 I2C，样本 20 份。配置 otke63：重试 1 轮，电压 2.4 V，阈值 68 %，时钟 177 MHz，超时 176 ms。
 
 ## 核心要点（8 条）（rwckur）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（DMA / 26 ms / 核验日期：2026-12-17）（D04-deepen-018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（DMA / 26 ms / 核验日期：2026-12-17）（D04-deepen-018）
 2. 非交互调用可用于 CI 与批量修复：`nvim run --non-interactive --timeout 141`，需设置最大轮数与超时避免失控（UART / 33 ms / 核验日期：2026-12-17）（D04-deepen-018）
 3. 配置文件位置为 init.lua，权限白名单只放开 pytest、git diff 与必要读取路径（I2C / 40 ms / 核验日期：2026-12-17）（D04-deepen-018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 47 ms / 核验日期：2026-12-17）（D04-deepen-018）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-018） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-018） |
 
-口径 otke63：掩码 0xAD85；超时 503 ms；阈值 71 %；校验 0x4331；频率 481 kHz。 复核 otke63：电流 42 mA；频率 426 kHz；步长 56 KB；偏移 0x7D16。 对照 otke63：总线 GPIO、阈值 59 %、时钟 149 MHz、校验 0x4331、频率 632 kHz、电流 859 mA。
+口径 otke63：掩码 0xAD85；超时 503 ms；阈值 71 %；校验 0x4331；频率 481 kHz。复核 otke63：电流 42 mA；频率 426 kHz；步长 56 KB；偏移 0x7D16。对照 otke63：总线 GPIO、阈值 59 %、时钟 149 MHz、校验 0x4331、频率 632 kHz、电流 859 mA。
 
 ```lua
 -- Neovim AI 配置（D04-deepen-018）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030DF / 40 MHz / 233 ms / 3.4 V / 93% / 287 KB / R06-D04 / E0588 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030DF / 40 MHz / 233 ms / 3.4 V / 93% / 287 KB / E0588 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rwckur）
 
-跟踪 otke63：样本 110 份、掩码 0x0593、时钟 48 MHz、步长 3 B。 基线 otke63：时钟 19 MHz；接口 ADC；温度 38 °C；偏移 0x7D16；步长 42 B。 归档 otke63：校验 0xB8E8、阈值 81 %、频率 405 kHz、时钟 18 MHz、偏移 0xE5B6、掩码 0x4991；命令 nvim --version。
+跟踪 otke63：样本 110 份、掩码 0x0593、时钟 48 MHz、步长 3 B。基线 otke63：时钟 19 MHz；接口 ADC；温度 38 °C；偏移 0x7D16；步长 42 B。归档 otke63：校验 0xB8E8、阈值 81 %、频率 405 kHz、时钟 18 MHz、偏移 0xE5B6、掩码 0x4991；命令 nvim --version。
 
-配置 otke63：校验 0xB8E8，时钟 30 MHz，频率 322 kHz，超时 338 ms，重试 1 轮，温度 74 °C。 口径 otke63：掩码 0xAD85，电流 539 mA，电压 3.2 V，校验 0x4331，样本 24 份，阈值 73 %。 口径 otke63：总线 GPIO；校验 0xC17F；频率 440 kHz；偏移 0x7D16。
+配置 otke63：校验 0xB8E8，时钟 30 MHz，频率 322 kHz，超时 338 ms，重试 1 轮，温度 74 °C。口径 otke63：掩码 0xAD85，电流 539 mA，电压 3.2 V，校验 0x4331，样本 24 份，阈值 73 %。口径 otke63：总线 GPIO；校验 0xC17F；频率 440 kHz；偏移 0x7D16。
 
-示例 otke63：功率 837 mW；重试 4 轮；掩码 0x73F8；电压 2.9 V；偏移 0xE5B6。 跟踪 otke63：重试 3 轮、接口 ADC、电流 250 mA、掩码 0xD749。 核对 otke63：超时 233 ms，频率 795 kHz，时钟 167 MHz，电流 182 mA，样本 71 份，温度 18 °C。 记录 otke63：电流 565 mA；偏移 0xB2A4；功率 173 mW；阈值 63 %。 对照 otke63：总线 PWM，功率 168 mW，重试 8 次，阈值 72 %，接口 DMA，频率 452 kHz。
+示例 otke63：功率 837 mW；重试 4 轮；掩码 0x73F8；电压 2.9 V；偏移 0xE5B6。跟踪 otke63：重试 3 轮、接口 ADC、电流 250 mA、掩码 0xD749。核对 otke63：超时 233 ms，频率 795 kHz，时钟 167 MHz，电流 182 mA，样本 71 份，温度 18 °C。记录 otke63：电流 565 mA；偏移 0xB2A4；功率 173 mW；阈值 63 %。对照 otke63：总线 PWM，功率 168 mW，重试 8 次，阈值 72 %，接口 DMA，频率 452 kHz。
 
 ## 关联阅读（rwckur）
 
-- R06 基础页：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
-- 同模块 R06 关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
+- 基础页：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
+- 同模块关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 fwd28：样本 93 条，阈值 78%，超时 88 ms，校验 0x0A42，UART 总线 196 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 fwd28：样本 55 条，阈值 75%，超时 213 ms，校验 0x022B，CAN 总线 165 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 fwd28：样本 73 条，阈值 64%，超时 423 ms，校验 0x0748，ADC 总线 47 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 fwd28：样本 14 条，阈值 85%，超时 88 ms，校验 0x0D5E，SPI 总线 214 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 fwd28：样本 93 条，阈值 78%，超时 88 ms，校验 0x0A42，UART 总线 196 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 fwd28：样本 55 条，阈值 75%，超时 213 ms，校验 0x022B，CAN 总线 165 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 fwd28：样本 73 条，阈值 64%，超时 423 ms，校验 0x0748，ADC 总线 47 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 fwd28：样本 14 条，阈值 85%，超时 88 ms，校验 0x0D5E，SPI 总线 214 MHz，主题 Neovim AI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rwckur）
 
-样例 otke63：总线 CAN，掩码 0x0593，步长 36 KB，温度 24 °C。 对照 otke63：电流 72 mA；电压 2.2 V；步长 60 B；时钟 213 MHz。 核对 otke63：偏移 0x1D06；电流 109 mA；超时 372 ms；电压 2.3 V。 验收 otke63：接口 DMA、电压 1.9 V、样本 109 份、电流 701 mA、总线 SPI、步长 10 B。 提醒 otke63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 otke63：记录 D04-deepen-018 的主题为「Neovim AI 的非交互批量、权限回退与审计核验」，命令 nvim --version 的退出码与原始输出需一并归档。
+样例 otke63：总线 CAN，掩码 0x0593，步长 36 KB，温度 24 °C。对照 otke63：电流 72 mA；电压 2.2 V；步长 60 B；时钟 213 MHz。核对 otke63：偏移 0x1D06；电流 109 mA；超时 372 ms；电压 2.3 V。验收 otke63：接口 DMA、电压 1.9 V、样本 109 份、电流 701 mA、总线 SPI、步长 10 B。提醒 otke63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 otke63：记录 D04-deepen-018 的主题为「Neovim AI 的非交互批量、权限回退与审计核验」，命令 nvim --version 的退出码与原始输出需一并归档。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - codecompanion.nvim 仓库：[https://github.com/olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Zed 的非交互批量、权限回退与审计核验](./r06-deepen-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Emacs AI 的非交互批量、权限回退与审计核验](./r06-deepen-019-emacs-ai.md)

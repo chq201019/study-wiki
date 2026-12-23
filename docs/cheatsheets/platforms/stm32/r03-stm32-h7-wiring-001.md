@@ -1,18 +1,16 @@
 ---
-title: "STM32H7 模块接线速查表：UART RS485 半双工接线与终端（STM32H743ZIT6 · R03-001）"
-description: "STM32H7 模块接线速查表：UART RS485 半双工接线与终端；适用 STM32H743ZIT6 与 STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32H7 模块接线速查表：UART RS485 半双工接线与终端（STM32H743ZIT6）"
+description: "STM32H7 模块接线速查表：UART RS485 半双工接线与终端；适用 STM32H743ZIT6 与 STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
   - "series/stm32-h7"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
 series: "stm32-h7"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 / STM32H743ZIT6 / STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32H743/H750 Errata（2026-12 核验）"
 ---
 
-# STM32H7 模块接线速查表：UART RS485 半双工接线与终端（STM32H743ZIT6 · R03-001）
+# STM32H7 模块接线速查表：UART RS485 半双工接线与终端（STM32H743ZIT6）
 
-> **适用型号/版本**：STM32H7（代表：STM32H743ZIT6）｜ **SDK/工具链**：STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32H7（代表：STM32H743ZIT6）｜ **SDK/工具链**：STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **UART RS485 半双工接线与终端｜电平转换与保护**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **UART RS485 半双工接线与终端｜四类总线接线交叉查验**：同页还需查验 I2C：PB10 SCL / PB11 SDA（I2C2）；SPI：PB12–PB15（SPI2/TIM1_BKIN）；CAN：PD0 FDCAN1_RX / PD1 FDCAN1_TX（按 AF 表）；防止同一排针/跳帽并且占用或电平冲突。
 7. **UART RS485 半双工接线与终端｜典型模块接线示例**：以太网 RMII（PA1/PA2/PA7 等）、WS2812（TIM2_CH3 + DMA，注意 Cache）、ADC 光敏（PA1 ADC12_INP）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **UART RS485 半双工接线与终端｜驱动设置与软件配合**：HAL_UART_ErrorCallback() 与 USART_TDR 配合设置引脚方向/开漏/上下拉/波特率/模式；HAL_UART_ERROR_NE（噪声错误） 出现时先断线量电平，再查寄存器与日志。
+8. **UART RS485 半双工接线与终端｜驱动设置与软件配合**：HAL_UART_ErrorCallback 与 USART_TDR 配合设置引脚方向/开漏/上下拉/波特率/模式；HAL_UART_ERROR_NE（噪声错误） 出现时先断线量电平，再查寄存器与日志。
 9. **UART RS485 半双工接线与终端｜时钟/终端/走线约束**：RS485 需外接收发器与 DE/RE 方向控制引脚；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **UART RS485 半双工接线与终端｜多模块冲突规划**：并使用 按键（PA0 上拉 + EXTI0） 与 旋转编码器 EC11（TIM3 编码器模式 PA6/PA7） 时列出各自占用引脚/地址/片选/总线实例；复核 USART_CR1 冲突并分配独立 CS/中断/电源使能。
+10. **UART RS485 半双工接线与终端｜多模块冲突规划**：并使用按键（PA0 上拉 + EXTI0） 与旋转编码器 EC11（TIM3 编码器模式 PA6/PA7） 时列出各自占用引脚/地址/片选/总线实例；复核 USART_CR1 冲突并分配独立 CS/中断/电源使能。
 11. **UART RS485 半双工接线与终端｜测量、抓包与复用复核**：用 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler 核实设定，用示波器/逻辑分析仪看 PA9 TX / PA10 RX（USART1） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **UART RS485 半双工接线与终端｜来源与核验边界**：核验日期 2026-12-16；根据 ST RM0399 STM32H745/747 双核 Reference Manual（HSEM/IPC/GPIO 分配） 与 ST STM32H7 系列 Datasheet Pin Definitions 与 Alternate function 表；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32H7 HAL · STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x · R03-001
+/* STM32Cube STM32H7 HAL · STM32CubeH7 v1.11.x / HAL v1.11.x / LL v1.11.x · 
  * 主题: UART RS485 半双工接线与终端 | 适用: STM32H743ZIT6 | TX/RX 交叉共地 */
 #include "stm32h7xx_hal.h"
 UART_HandleTypeDef huart1;
@@ -86,7 +84,7 @@ void r03_uart_tx(void) {
 
 ## 使用与核验建议
 
-处理 STM32H7（STM32H743ZIT6）的「UART RS485 半双工接线与终端」时，把 PA1/PA2/PA3（TIM2/TIM5/USART2） 作为入口、PA2 TX / PA3 RX（USART2） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32H7（STM32H743ZIT6）的「UART RS485 半双工接线与终端」时，把 PA1/PA2/PA3（TIM2/TIM5/USART2） 作为入口、PA2 TX / PA3 RX（USART2） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -100,54 +98,54 @@ void r03_uart_tx(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「UART RS485 半双工接线与终端」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32H743ZIT6）：围绕「UART RS485 半双工接线与终端」在 PA1/PA2/PA3（TIM2/TIM5/USART2） 上搭建最小复验，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并查验 `USART_TDR` 的读回值。
-- 任务 B：以 PA2 TX / PA3 RX（USART2） 作交叉比对，对照 `USART_CR1` 与 `PA1/PA2/PA3（TIM2/TIM5/USART2）` 比对波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 PA2 TX / PA3 RX（USART2） 作交叉比对，对照 `USART_CR1` 与 `PA1/PA2/PA3（TIM2/TIM5/USART2）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_UART_ERROR_PE（校验错误）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32H743ZIT6｜SDK STM32CubeH7 v1.11.x｜文档 ST RM0433 STM32H742/743/750 Reference Manual；RM0399 STM32H745/747/755/757 Reference Manual｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32H743ZIT6｜SDK STM32CubeH7 v1.11.x｜文档 ST RM0433 STM32H742/743/750 Reference Manual；RM0399 STM32H745/747/755/757 Reference Manual｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32H7 | STM32H743ZIT6
+#  复核命令单 | STM32H7 | STM32H743ZIT6
 # 主题: UART RS485 半双工接线与终端 | 总线: UART | 焦点: PA1/PA2/PA3（TIM2/TIM5/USART2）
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32h7x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA1/PA2/PA3（TIM2/TIM5/USART2）；PA2 TX / PA3 RX（USART2） | PA1/PA2/PA3（TIM2/TIM5/USART2） / PA2 TX / PA3 RX（USART2） 复用与电平核对 | R03-001-P356 |
-| 寄存器与标志 | USART_TDR / USART_CR2 | 示例地址 0x5D；按 ST RM0433 STM32H742/743/750 Reference Manual；RM0399 STM32H745/747/755/757 Reference Manual 读回 | R03-001-R326 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T835 |
-| 错误注入与恢复 | HAL_UART_ERROR_NE（噪声错误） | 轮询超时 18 ms；清标志后重试并记录波形 | R03-001-E183 |
-| 复核命令与证据 | `arm-none-eabi-gcc --version` | STM32H743ZIT6；保留日志/抓包/寄存器读回 | R03-001-C683 |
+| 本页引脚组合 | PA1/PA2/PA3（TIM2/TIM5/USART2）；PA2 TX / PA3 RX（USART2） | PA1/PA2/PA3（TIM2/TIM5/USART2） / PA2 TX / PA3 RX（USART2） 复用与电平核对 | |
+| 寄存器与标志 | USART_TDR / USART_CR2 | 示例地址 0x5D；按 ST RM0433 STM32H742/743/750 Reference Manual；RM0399 STM32H745/747/755/757 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_UART_ERROR_NE（噪声错误） | 轮询超时 18 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-gcc --version` | STM32H743ZIT6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PA1/PA2/PA3（TIM2/TIM5/USART2） → USART_TDR → HAL_UART_ERROR_NE（噪声错误） → `arm-none-eabi-gcc --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-stm32-h7-uart-5588；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xC8 0x6B 0x24 0xF1 41` | UART 回显/帧解析比对 | R03-001-V139 |
-| V2 | `3F 0D 0A 0xE0 0xD6 0x4B 0x8E 41` | UART 回显/帧解析比对 | R03-001-V395 |
-| V3 | `3F 0D 0A 0x8A 0x3E 0x13 0xC6 41` | UART 回显/帧解析比对 | R03-001-V494 |
-| V4 | `3F 0D 0A 0x69 0x3F 0x35 0x12 41` | UART 回显/帧解析比对 | R03-001-V517 |
-| V5 | `3F 0D 0A 0xF9 0x43 0x4E 0xBE 41` | UART 回显/帧解析比对 | R03-001-V564 |
-| V6 | `3F 0D 0A 0xE3 0x46 0xE7 0xEB 41` | UART 回显/帧解析比对 | R03-001-V794 |
-| V7 | `3F 0D 0A 0x61 0x8E 0xE8 0xAC 41` | UART 回显/帧解析比对 | R03-001-V849 |
-| V8 | `3F 0D 0A 0x13 0x81 0x3D 0x75 41` | UART 回显/帧解析比对 | R03-001-V094 |
+| V1 | `3F 0D 0A 0xC8 0x6B 0x24 0xF1 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xE0 0xD6 0x4B 0x8E 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x8A 0x3E 0x13 0xC6 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x69 0x3F 0x35 0x12 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xF9 0x43 0x4E 0xBE 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xE3 0x46 0xE7 0xEB 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x61 0x8E 0xE8 0xAC 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x13 0x81 0x3D 0x75 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5D; SPEED=300000; BITRATE=125k; SAMPLE=76; TIMEOUT_MS=18
-echo 'R03-001 uart stm32-h7 660187'
+echo ' uart stm32-h7 660187'
 ```
 
 ## 来源与口径
@@ -166,5 +164,9 @@ echo 'R03-001 uart stm32-h7 660187'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-h7-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-h7-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-h7-wiring-002.md)
+- [上一轮同类速查表](./r02-stm32-h7-wiring-001.md)
+
+---
+
+**上一篇**：[STM32H7 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（STM32H723ZGT6](./r03-stm32-h7-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H7 模块接线速查表：UART 自动下载/一键烧录接线（STM32H750VBT6](./r03-stm32-h7-wiring-002.md)

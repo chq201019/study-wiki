@@ -1,9 +1,8 @@
 ---
 title: "抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收"
-description: "MQTT 3.1.1/5 over TLS 联网与重连 场景下的抓包与仪器协作取证：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "MQTT 3.1.1/5 over TLS 联网与重连场景下的抓包与仪器协作取证：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,18 +16,18 @@ sources:
 
 # 抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收
 
-「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-027）。 本页按 抓包与仪器协作取证 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「确定观测点与触发条件，固定信道/波特率/采样率（补充：见「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」）。」，核验日期 2026-12-16；算例口径 种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）。
+「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-027）。本页按抓包与仪器协作取证组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「确定观测点与触发条件，固定信道/波特率/采样率（补充：见「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」）。」，核验日期 2026-12-16；算例口径种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）。
 
 ## 场景事实卡：抓包与仪器协作取证：MQTT 3.1.1…（D05-new-027）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | MQTT 3.1.1/5 over TLS 联网与重连 · 记录 D05-new-027 |
-| 主题焦点 | MQTT 3.1.1/5 over TLS 联网与重连 场景下的抓包与仪器协作取证：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-027 |
+| 主题焦点 | MQTT 3.1.1/5 over TLS 联网与重连场景下的抓包与仪器协作取证：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-027 |
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D05-new-027 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D05-new-027 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D05-new-027 |
-| 验收指标 | 确定观测点与触发条件，固定信道/波特率/采样率。 · 记录 D05-new-027 |
+| 验收指标 | 确定观测点与触发条件，固定信道/波特率/采样率。· 记录 D05-new-027 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D05-new-027 |
 
 ## 关键字段与命令速查表：抓包与仪器协作取证：MQTT 3.1.1/5…（D05-new-027）
@@ -61,34 +60,34 @@ sources:
 
 ## 场景拆解与适用边界：抓包与仪器协作取证：MQTT 3.1.1…（D05-new-027）
 
-「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」（D05-new-027）不假设读者记住手册细节，先把 MQTT 3.1.1/5 over TLS 联网与重连 的寄存器/协议字段与 抓包与仪器协作取证 的观测点放到同一证据目录。（记录 S7664-2887/1） 若日志或抓包与预期不符，先复核 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 与版本信息，再调整假设（D05-new-027）。（记录 S7664-2887/2）
+「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」（D05-new-027）不假设读者记住手册细节，先把 MQTT 3.1.1/5 over TLS 联网与重连的寄存器/协议字段与抓包与仪器协作取证的观测点放到同一证据目录。（记录 S7664-2887/1） 若日志或抓包与预期不符，先复核固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 与版本信息，再调整假设（D05-new-027）。（记录 S7664-2887/2）
 
-记录 D05-new-027 的关键前提：未做 SNTP 时间同步导致证书有效期检查失败；对应 S7664-2887 的证据文件。 本页证据要求写明：keepalive 过短且 PINGREQ 被阻塞，并据此记录 S7664-2887。 具体到 D05-new-027：确定观测点与触发条件，固定信道/波特率/采样率。
+记录 D05-new-027 的关键前提：未做 SNTP 时间同步导致证书有效期检查失败；对应 S7664-2887 的证据文件。本页证据要求写明：keepalive 过短且 PINGREQ 被阻塞，并据此记录 S7664-2887。具体到 D05-new-027：确定观测点与触发条件，固定信道/波特率/采样率。
 
-结合 抓包与仪器协作取证，先验证抓包可见性，再执行故障激励并保存原始文件；若与预期不符，按 S7664-2887 回到原始证据定位（D05-new-027）。 结合 抓包与仪器协作取证，证据与日志对齐，标注时间偏差与丢包/截断情况；若与预期不符，按 S7664-2887 回到原始证据定位（D05-new-027）。 记录 D05-new-027/S7664-2887 的示例参数：112 B 帧、0x22F0 校验、-59 dBm、16 s 退避、984/584 token（USD 0.000996）。
+结合抓包与仪器协作取证，先验证抓包可见性，再执行故障激励并保存原始文件；若与预期不符，按 S7664-2887 回到原始证据定位（D05-new-027）。结合抓包与仪器协作取证，证据与日志对齐，标注时间偏差与丢包/截断情况；若与预期不符，按 S7664-2887 回到原始证据定位（D05-new-027）。记录 D05-new-027/S7664-2887 的示例参数：112 B 帧、0x22F0 校验、-59 dBm、16 s 退避、984/584 token（USD 0.000996）。
 
 风险前置检查：未做 SNTP 时间同步导致证书有效期检查失败；同时避免 CA 证书未烧录或用错 SNI/域名（补充：见「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」）。两项都要写成失败注入或回归用例（补充：见「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」）。（记录 S7664-2887/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S7664-2887/4）
 
-检查 D05-new-027 时不要漏掉：Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D05-new-027）；把它对应到编号 S7664-2887 的命令输出。 从风险控制角度，MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D05-new-027）；在 D05-new-027 中把它写成失败注入或回归用例（S7664-2887）。 现场核对项（D05-new-027）：抓包点覆盖空口、以太网/回环与串口三处，时间基准统一到同一主机或 NTP。（D05-new-027），同时保留 S7664-2887 的原始输出。 编号 S7664-2887（D05-new-027）的算例条件：CRC16=0x22F0，帧长 112 B，信号 -59 dBm，重试退避 16 s，预算 984+584 token（USD 0.000996）。
+检查 D05-new-027 时不要漏掉：Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D05-new-027）；把它对应到编号 S7664-2887 的命令输出。从风险控制角度，MQTT 5.0 Reason Code 包括 0x00 Success、0x10 No matching subscribers、0x87 Not authorized、0x8E Session taken over、0x97 Quota exceeded。（D05-new-027）；在 D05-new-027 中把它写成失败注入或回归用例（S7664-2887）。现场核对项（D05-new-027）：抓包点覆盖空口、以太网/回环与串口三处，时间基准统一到同一主机或 NTP。（D05-new-027），同时保留 S7664-2887 的原始输出。编号 S7664-2887（D05-new-027）的算例条件：CRC16=0x22F0，帧长 112 B，信号 -59 dBm，重试退避 16 s，预算 984+584 token（USD 0.000996）。
 
-本页 D05-new-027 的讨论边界限定在 MQTT 3.1.1/5 over TLS 联网与重连：不做无关 refactor，只围绕 抓包与仪器协作取证 收集可验证证据，种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）。（记录 S7664-2887/5） 对 D05-new-027 的预算口径（S7664-2887）：输入 984 token、输出 584 token、折算 USD 0.000996；伴随 0x22F0/112 B/-59 dBm/16 s 的复算参数。 完成后把本页 D05-new-027 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7664-2887/6）
+本页 D05-new-027 的讨论边界限定在 MQTT 3.1.1/5 over TLS 联网与重连：不做无关 refactor，只围绕抓包与仪器协作取证收集可验证证据，种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）。（记录 S7664-2887/5） 对 D05-new-027 的预算口径（S7664-2887）：输入 984 token、输出 584 token、折算 USD 0.000996；伴随 0x22F0/112 B/-59 dBm/16 s 的复算参数。完成后把本页 D05-new-027 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S7664-2887/6）
 
-复核清单第 D05-new-027 项：逻辑分析仪用于 SPI/UART/I2C 时序与片选帧边界，示波器用于电源纹波与射频使能时序。（D05-new-027）（编号 S7664-2887）。 结合 抓包与仪器协作取证，种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）（D05-new-027）；若与预期不符，按 S7664-2887 回到原始证据定位（D05-new-027）。 具体到 D05-new-027：固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16。
+复核清单第 D05-new-027 项：逻辑分析仪用于 SPI/UART/I2C 时序与片选帧边界，示波器用于电源纹波与射频使能时序。（D05-new-027）（编号 S7664-2887）。结合抓包与仪器协作取证，种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）（D05-new-027）；若与预期不符，按 S7664-2887 回到原始证据定位（D05-new-027）。具体到 D05-new-027：固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16。
 
 ## 交付要点（8 条）（D05-new-027）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `openssl s_client -connect broker.example:8883 -servername brok…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D05-new-027：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 抓包与仪器协作取证，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 instrument-capture-mqtt-tls，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）。
-3. **事实参数与口径。** 参数与寄存器以 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 为准，写清单位、位宽与条件（如 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-new-027：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-new-027：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 确定观测点与触发条件，固定信道/波特率/采样率。 与异常路径；保留 `openssl s_client -connect broker.example:8883 -servername brok…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-new-027）：确定观测点与触发条件，固定信道/波特率/采样率。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：未做 SNTP 时间同步导致证书有效期检查失败；次级风险：CA 证书未烧录或用错 SNI/域名。两者都应写成反例/失败注入并加入回归集。 反例记录（D05-new-027）：未做 SNTP 时间同步导致证书有效期检查失败；次级风险 CA 证书未烧录或用错 SNI/域名。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D05-new-027）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D05-new-027）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `openssl s_client -connect broker.example:8883 -servername brok…` 的退出码/摘要，再决定是否修改配置或代码。记录 D05-new-027：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法抓包与仪器协作取证，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 instrument-capture-mqtt-tls，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996）。
+3. **事实参数与口径。** 参数与寄存器以固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 为准，写清单位、位宽与条件（如明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…）；涉及写 1 清除/只读位需回读确认。核验口径 D05-new-027：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-new-027：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖确定观测点与触发条件，固定信道/波特率/采样率。与异常路径；保留 `openssl s_client -connect broker.example:8883 -servername brok…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-new-027）：确定观测点与触发条件，固定信道/波特率/采样率。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：未做 SNTP 时间同步导致证书有效期检查失败；次级风险：CA 证书未烧录或用错 SNI/域名。两者都应写成反例/失败注入并加入回归集。反例记录（D05-new-027）：未做 SNTP 时间同步导致证书有效期检查失败；次级风险 CA 证书未烧录或用错 SNI/域名。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D05-new-027）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D05-new-027）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D05-new-027）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 抓包与仪器协作取证 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-027）（补充：见「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与抓包与仪器协作取证的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-027）（补充：见「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS 联网与重连场景的操作与验收」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -122,8 +121,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
 | 检查维度 2 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
 | 检查维度 3 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
-| 检查维度 4 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：确定观测点与触发条件，固定信道/波特率/采样率。 | 是否满足「确定观测点与触发条件，固定信道/波特率/采样率。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-027） |
-| 检查维度 5 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：先验证抓包可见性，再执行故障激励并保存原始文件。 | 是否满足「先验证抓包可见性，再执行故障激励并保存原始文件。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-027） |
+| 检查维度 4 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：确定观测点与触发条件，固定信道/波特率/采样率。| 是否满足「确定观测点与触发条件，固定信道/波特率/采样率。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-027） |
+| 检查维度 5 | 「抓包与仪器协作取证：MQTT 3.1.1/5…」核对：先验证抓包可见性，再执行故障激励并保存原始文件。| 是否满足「先验证抓包可见性，再执行故障激励并保存原始文件。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D05-new-027） |
 
 ## token/重试预算表（D05-new-027）
 
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D05-new-027）
 
-- **误区 1：** 把「未做 SNTP 时间同步导致证书有效期检查失败」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-027）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-027）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D05-new-027）。 纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D05-new-027）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CA 证书未烧录或用错 SNI/域名，必须保留失败输出与 diff（D05-new-027）。 纠正：抓包未开 monitor/选错接口；示波器地线过长引入噪声；大文件未裁剪导致无法复查（记录 D05-new-027）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996） 仅作口径说明，上板需仪器与环境记录（D05-new-027）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D05-new-027）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-027）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-027）。
+- **误区 1：** 把「未做 SNTP 时间同步导致证书有效期检查失败」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-027）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-027）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D05-new-027）。纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D05-new-027）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CA 证书未烧录或用错 SNI/域名，必须保留失败输出与 diff（D05-new-027）。纠正：抓包未开 monitor/选错接口；示波器地线过长引入噪声；大文件未裁剪导致无法复查（记录 D05-new-027）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7664 示例：帧长 112 B、CRC16=0x22F0、RSSI -59 dBm、退避 16 s、输入约 984 token/输出约 584 token（示例单价折算 USD 0.000996） 仅作口径说明，上板需仪器与环境记录（D05-new-027）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D05-new-027）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-027）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D05-new-027）。
 
 ## 核对清单（D05-new-027）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 连续在线 24 h 无异常重连（D05-new-027）
 - [ ] 断网恢复后 30 s 内自动重连并收到离线消息（D05-new-027）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D05-new-027）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D05-new-027）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D05-new-027）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-027）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-027）
 
 ## 相关页面（D05-new-027）
 
-- R05 配套深化页：[r05-deepen-027-instrument-capture-mqtt-tls-team-seat.md](r05-deepen-027-instrument-capture-mqtt-tls-team-seat.md)
+- 配套深化页：[r05-deepen-027-instrument-capture-mqtt-tls-team-seat.md](r05-deepen-027-instrument-capture-mqtt-tls-team-seat.md)
 - 同模块关联：[r05-042-logs-breakpoints-lorawan.md](r05-042-logs-breakpoints-lorawan.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,7 +166,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D05-new-027）
 
-以下来源用于「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS…」R05 口径核对（记录 D05-new-027），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「抓包与仪器协作取证：MQTT 3.1.1/5 over TLS…」 口径核对（记录 D05-new-027），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-027）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-027）
@@ -175,3 +174,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-027）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-027）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-027）
+
+---
+
+**上一篇**：[MQTT 3.1.1/5 over TLS 联网与重连：调试上下文打包与脱敏排错手册](./r05-026-context-pack-mqtt-tls.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试——MQTT 3.1.1/5 over TLS 联网与重连×故障注入与边界复现](./r05-028-fault-inject-mqtt-tls.md)

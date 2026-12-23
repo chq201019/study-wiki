@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-S3 ↔ STM32F4 · R03-002）"
-description: "ESP32-S3 ↔ STM32F4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量；适用 ESP32-S3 ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-S3 ↔ STM32F4）"
+description: "ESP32-S3 ↔ STM32F4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量；适用 ESP32-S3 ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-pin"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-pin"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ STM32F4 / ESP32-S3 ↔ STM32F4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-S3 ↔ STM32F4 · R03-002）
+# 跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-S3 ↔ STM32F4）
 
-> **适用型号/版本**：ESP32-S3 ↔ STM32F4（代表：ESP32-S3 ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-S3 ↔ STM32F4（代表：ESP32-S3 ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,8 +45,8 @@ sources:
 6. **CAN 总线拓扑、分支长度与终端测量｜启动、调试与下载避让**：ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（通用 GPIO，避让 strapping）、ESP32-S3：GPIO8/GPIO9（I2C 常用 SDA/SCL） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 arm-none-eabi-size build/firmware.elf。
 7. **CAN 总线拓扑、分支长度与终端测量｜四类总线交叉复核**：同页还需复核 I2C：ESP32-S3：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：QSPI 按型号）；UART：STM32F4：USART1/USART2/USART3/USART6/UART4/5（按型号）；以免同一引脚被多总线/多外设占用。
 8. **CAN 总线拓扑、分支长度与终端测量｜典型模块引脚选择**：ESP32-S3：红外接收头（GPIO38，RMT RX）、ESP32-S3：继电器模块（GPIO7，经光耦） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 总线拓扑、分支长度与终端测量｜中断/DMA 引脚限制**：ESP32-S3：twai_start() 与 ESP32-S3：TWAI_STATUS_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
-10. **CAN 总线拓扑、分支长度与终端测量｜封装/板卡差异**：同系列不同封装或板卡（STM32 ↔ RP2040 引脚复用 等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
+9. **CAN 总线拓扑、分支长度与终端测量｜中断/DMA 引脚限制**：ESP32-S3：twai_start 与 ESP32-S3：TWAI_STATUS_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+10. **CAN 总线拓扑、分支长度与终端测量｜封装/板卡差异**：同系列不同封装或板卡（STM32 ↔ RP2040 引脚复用等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **CAN 总线拓扑、分支长度与终端测量｜迁移与原理图复核**：本表为跨平台对照，涉及 ESP32-S3 与 STM32F4；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 总线拓扑、分支长度与终端测量｜来源与核验边界**：核验日期 2026-12-16；根据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
 
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-S3 · R03-002
+// ESP-IDF v5.5.x TWAI · ESP32-S3 · 
 // 主题: CAN 总线拓扑、分支长度与终端测量 | 适用: ESP32-S3 ↔ STM32F4 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -84,7 +82,7 @@ void r03_twai_init(void) {
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-002
+/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: CAN 总线拓扑、分支长度与终端测量 | 适用: ESP32-S3 ↔ STM32F4 | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f4xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -107,7 +105,7 @@ void r03_can_tx(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ STM32F4 的「CAN 总线拓扑、分支长度与终端测量」查验清单比对 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 与 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表），以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ STM32F4 的「CAN 总线拓扑、分支长度与终端测量」查验清单比对 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 与 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表），以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -121,54 +119,54 @@ void r03_can_tx(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 STM32F4；迁移前先复核本篇「CAN 总线拓扑、分支长度与终端测量」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ STM32F4）：围绕「CAN 总线拓扑、分支长度与终端测量」在 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 上搭建最小测试，记录 `xtensa-esp32s3-elf-gdb build/app.elf` 的输出，并查验 `STM32F4：CAN_TSR` 的读回值。
-- 任务 B：以 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 作交叉比对，对照 `STM32F4：CAN_RF0R` 与 `STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）` 比对波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 作交叉比对，对照 `STM32F4：CAN_RF0R` 与 `STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-S3：TWAI_ALERT_TX_FAILED（发送失败无节点 ACK）」边界场景，按本篇定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-S3 ↔ STM32F4 | ESP32-S3 ↔ STM32F4
+#  复核命令单 | ESP32-S3 ↔ STM32F4 | ESP32-S3 ↔ STM32F4
 # 主题: CAN 总线拓扑、分支长度与终端测量 | 总线: CAN | 焦点: STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） / STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 复用与电平核对 | R03-002-P841 |
-| 寄存器与标志 | STM32F4：CAN_RF0R / STM32F4：CAN_IER | 示例地址 0x16；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-002-R538 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T527 |
-| 错误注入与恢复 | ESP32-S3：TWAI_ALERT_ARB_LOST / TWAI_ALERT_ERR_PASSIVE（仲裁丢失/错误被动） | 轮询超时 27 ms；清标志后重试并记录波形 | R03-002-E631 |
-| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | ESP32-S3 ↔ STM32F4；保留日志/抓包/寄存器读回 | R03-002-C838 |
+| 本页引脚组合 | STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） / STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） 复用与电平核对 | |
+| 寄存器与标志 | STM32F4：CAN_RF0R / STM32F4：CAN_IER | 示例地址 0x16；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：TWAI_ALERT_ARB_LOST / TWAI_ALERT_ERR_PASSIVE（仲裁丢失/错误被动） | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | ESP32-S3 ↔ STM32F4；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） → STM32F4：CAN_RF0R → ESP32-S3：TWAI_ALERT_ARB_LOST / TWAI_ALERT_ERR_PASSIVE（仲裁丢失/错误被动） → `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-cross-pin-can-0168；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x428 DLC=6 E0 9C D4 D6 0C` | CAN 2.0B 收发抓包比对 | R03-002-V460 |
-| V2 | `ID 0x747 DLC=1 2F F7 B2 97 7A` | CAN 2.0B 收发抓包比对 | R03-002-V992 |
-| V3 | `ID 0x120 DLC=6 12 A7 B6 CA 33` | CAN 2.0B 收发抓包比对 | R03-002-V765 |
-| V4 | `ID 0x44C DLC=6 BB F9 74 13 9B` | CAN 2.0B 收发抓包比对 | R03-002-V620 |
-| V5 | `ID 0x6C1 DLC=4 C0 E9 3E E4 03` | CAN 2.0B 收发抓包比对 | R03-002-V557 |
-| V6 | `ID 0x608 DLC=6 A2 8B 45 6C AE` | CAN 2.0B 收发抓包比对 | R03-002-V663 |
-| V7 | `ID 0x556 DLC=8 68 92 0B 67 3C` | CAN 2.0B 收发抓包比对 | R03-002-V242 |
-| V8 | `ID 0x600 DLC=1 A3 13 53 12 69` | CAN 2.0B 收发抓包比对 | R03-002-V911 |
+| V1 | `ID 0x428 DLC=6 E0 9C D4 D6 0C` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x747 DLC=1 2F F7 B2 97 7A` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x120 DLC=6 12 A7 B6 CA 33` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x44C DLC=6 BB F9 74 13 9B` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x6C1 DLC=4 C0 E9 3E E4 03` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x608 DLC=6 A2 8B 45 6C AE` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x556 DLC=8 68 92 0B 67 3C` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x600 DLC=1 A3 13 53 12 69` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x16; SPEED=400000; BITRATE=375k; SAMPLE=78; TIMEOUT_MS=27
-echo 'R03-002 can cross-pin 232057'
+echo ' can cross-pin 232057'
 ```
 
 ## 来源与口径
@@ -187,5 +185,9 @@ echo 'R03-002 can cross-pin 232057'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-cross-pin-pinout-003.md)
-- [上一轮同类速查表 R02](./r02-cross-pin-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r03-cross-pin-pinout-003.md)
+- [上一轮同类速查表](./r02-cross-pin-pinout-002.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ ESP32-C3 引脚映射速查表：CAN 低功耗唤醒](./r03-cross-pin-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-S3 ↔ STM32F1 引脚映射速查表：CAN 错误帧与总线](./r03-cross-pin-pinout-003.md)

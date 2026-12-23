@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 工具链命令速查表：UART 日志捕获与时间戳命令（Pro Micro 5V/16MHz · R03-003）"
-description: "ATmega32U4 工具链命令速查表：UART 日志捕获与时间戳命令；适用 Pro Micro 5V/16MHz 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 工具链命令速查表：UART 日志捕获与时间戳命令（Pro Micro 5V/16MHz）"
+description: "ATmega32U4 工具链命令速查表：UART 日志捕获与时间戳命令；适用 Pro Micro 5V/16MHz 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega32u4"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega32u4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Pro Micro 5V/16MHz / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 工具链命令速查表：UART 日志捕获与时间戳命令（Pro Micro 5V/16MHz · R03-003）
+# ATmega32U4 工具链命令速查表：UART 日志捕获与时间戳命令（Pro Micro 5V/16MHz）
 
-> **适用型号/版本**：ATmega32U4（代表：Pro Micro 5V/16MHz）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ATmega32U4（代表：Pro Micro 5V/16MHz）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 日志捕获与时间戳命令） | `avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-003 焦点: D1/TX（PD3，USB 复用）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 日志捕获与时间戳命令） | `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-003 焦点: D3/TXD1(PD3) / D2/RXD1(PD2)（USART1；D0/D1 为 USB D-/D+ 不可作 USART1）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 日志捕获与时间戳命令） | `arduino-cli compile --fqbn arduino:avr:leonardo` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-003 焦点: D0/RX（PD2，USB 复用，勿作普通 IO）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 日志捕获与时间戳命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-003 焦点: D1/TX（PD3，USB 复用）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 日志捕获与时间戳命令） | `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-003 焦点: D3/TXD1(PD3) / D2/RXD1(PD2)（USART1；D0/D1 为 USB D-/D+ 不可作 USART1）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 日志捕获与时间戳命令） | `avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D1/TX（PD3，USB 复用）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 日志捕获与时间戳命令） | `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D3/TXD1(PD3) / D2/RXD1(PD2)（USART1；D0/D1 为 USB D-/D+ 不可作 USART1）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 日志捕获与时间戳命令） | `arduino-cli compile --fqbn arduino:avr:leonardo` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D0/RX（PD2，USB 复用，勿作普通 IO）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 日志捕获与时间戳命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D1/TX（PD3，USB 复用）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 日志捕获与时间戳命令） | `avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: D3/TXD1(PD3) / D2/RXD1(PD2)（USART1；D0/D1 为 USB D-/D+ 不可作 USART1）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-003 · ATmega32U4 · UART 工具链 | 核验日期 2026-12-16
+#  · ATmega32U4 · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
@@ -73,12 +71,12 @@ arduino-cli compile --fqbn arduino:avr:leonardo
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R03-003 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-本页面向 ATmega32U4（Pro Micro 5V/16MHz）的「UART 日志捕获与时间戳命令」场景，先锁定焦点资源 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:leonardo，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ATmega32U4（Pro Micro 5V/16MHz）的「UART 日志捕获与时间戳命令」场景，先锁定焦点资源 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:leonardo，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-003 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「UART 日志捕获与时间戳命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（Pro Micro 5V/16MHz）：围绕「UART 日志捕获与时间戳命令」在 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i 上搭建最小复验，记录 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 的输出，并查验 `UBRR1L` 的读回值。
-- 任务 B：以 arduino-cli compile --fqbn arduino:avr:leonardo 作交叉查验，对照 `UBRR1H` 与 `D0/RX（PD2，USB 复用，勿作普通 IO）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 arduino-cli compile --fqbn arduino:avr:leonardo 作交叉查验，对照 `UBRR1H` 与 `D0/RX（PD2，USB 复用，勿作普通 IO）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UDR 写入前未查 UDRE/未清 TXC 导致丢字节/中断重复」边界场景，按本页定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Pro Micro 5V/16MHz｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 Pro Micro 5V/16MHz｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ATmega32U4 | Pro Micro 5V/16MHz
+#  复核命令单 | ATmega32U4 | Pro Micro 5V/16MHz
 # 主题: UART 日志捕获与时间戳命令 | 总线: UART | 焦点: avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D0/RX（PD2，USB 复用，勿作普通 IO）；D3/TXD1(PD3) / D2/RXD1(PD2)（USART1；D0/D1 为 USB D-/D+ 不可作 USART1） | avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i / arduino-cli compile --fqbn arduino:avr:leonardo 复用与电平核对 | R03-003-P519 |
-| 寄存器与标志 | UDR1 / UCSR1B | 示例地址 0x3E；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R03-003-R672 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T107 |
-| 错误注入与恢复 | USART 多机模式（MPCM）地址位配置错导致从机不应答 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-003-E233 |
-| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Pro Micro 5V/16MHz；保留日志/抓包/寄存器读回 | R03-003-C278 |
+| 本页引脚组合 | D0/RX（PD2，USB 复用，勿作普通 IO）；D3/TXD1(PD3) / D2/RXD1(PD2)（USART1；D0/D1 为 USB D-/D+ 不可作 USART1） | avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i / arduino-cli compile --fqbn arduino:avr:leonardo 复用与电平核对 | |
+| 寄存器与标志 | UDR1 / UCSR1B | 示例地址 0x3E；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | USART 多机模式（MPCM）地址位配置错导致从机不应答 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Pro Micro 5V/16MHz；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：D0/RX（PD2，USB 复用，勿作普通 IO） → UDR1 → USART 多机模式（MPCM）地址位设定错导致从机不应答 → `avr-objdump -d firmware.elf / grep -A15 __vector_1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-atmega32u4-uart-8855；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xF4 0x80 0x2D 0x84 41` | UART 回显/帧解析比对 | R03-003-V380 |
-| V2 | `3F 0D 0A 0xEF 0xDB 0xA7 0x76 41` | UART 回显/帧解析比对 | R03-003-V907 |
-| V3 | `3F 0D 0A 0x9E 0x8A 0xAA 0x1F 41` | UART 回显/帧解析比对 | R03-003-V364 |
-| V4 | `3F 0D 0A 0x87 0x77 0x33 0x02 41` | UART 回显/帧解析比对 | R03-003-V204 |
-| V5 | `3F 0D 0A 0x8F 0x7B 0x8C 0xB5 41` | UART 回显/帧解析比对 | R03-003-V177 |
-| V6 | `3F 0D 0A 0x5B 0x46 0x9D 0x34 41` | UART 回显/帧解析比对 | R03-003-V700 |
-| V7 | `3F 0D 0A 0xD0 0x65 0x13 0x45 41` | UART 回显/帧解析比对 | R03-003-V047 |
-| V8 | `3F 0D 0A 0x48 0x74 0x34 0x9B 41` | UART 回显/帧解析比对 | R03-003-V951 |
+| V1 | `3F 0D 0A 0xF4 0x80 0x2D 0x84 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xEF 0xDB 0xA7 0x76 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x9E 0x8A 0xAA 0x1F 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x87 0x77 0x33 0x02 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x8F 0x7B 0x8C 0xB5 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x5B 0x46 0x9D 0x34 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xD0 0x65 0x13 0x45 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x48 0x74 0x34 0x9B 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3E; SPEED=400000; BITRATE=375k; SAMPLE=77; TIMEOUT_MS=35
-echo 'R03-003 uart atmega32u4 343240'
+echo ' uart atmega32u4 343240'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-003 uart atmega32u4 343240'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-atmega32u4-toolchain-004.md)
-- [上一轮同类速查表 R02](./r02-atmega32u4-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r03-atmega32u4-toolchain-004.md)
+- [上一轮同类速查表](./r02-atmega32u4-toolchain-003.md)
+
+---
+
+**上一篇**：[ATmega32U4 工具链命令速查表：UART 串口工具与波特率测试命令（Arduino Mi](./r03-atmega32u4-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 工具链命令速查表：UART 回环/收发压力测试命令（ATmega32U4](./r03-atmega32u4-toolchain-004.md)

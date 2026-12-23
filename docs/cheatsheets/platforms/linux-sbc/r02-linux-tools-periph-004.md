@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 外设/寄存器速查表：/dev/watchdog 与系统守护（Device Tree Compiler（dtc 1.7.x） · R02-004）"
-description: "Linux pinmux/设备树/工具 外设/寄存器速查表：/dev/watchdog 与系统守护；适用 Device Tree Compiler（dtc 1.7.x） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具外设/寄存器速查表：/dev/watchdog 与系统守护（Device Tree Compiler（dtc 1.7.x））"
+description: "Linux pinmux/设备树/工具外设/寄存器速查表：/dev/watchdog 与系统守护；适用 Device Tree Compiler（dtc 1.7.x） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/linux-tools"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "linux-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Device Tree Compiler（dtc 1.7.x） / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 外设/寄存器速查表：/dev/watchdog 与系统守护（Device Tree Compiler（dtc 1.7.x） · R02-004）
+# Linux pinmux/设备树/工具外设/寄存器速查表：/dev/watchdog 与系统守护（Device Tree Compiler（dtc 1.7.x））
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Device Tree Compiler（dtc 1.7.x））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Device Tree Compiler（dtc 1.7.x））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,11 +43,11 @@ sources:
 5. **/dev/watchdog 与系统守护｜低功耗控制寄存器**：嵌入式 Linux 可借助 systemd 服务裁剪、关闭 HDMI/USB、降频降功耗；相关寄存器 rtcwake -m mem -s 60、/sys/devices/system/cpu/cpu*/cpufreq/；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并查明唤醒后的时钟恢复。
 6. **/dev/watchdog 与系统守护 / 时钟使能、复位与访问前提**：写代码前先锁定 pinctrl（Raspberry Pi 5/raspi-utils） 的外设时钟/复位是否已使能；gpiomon -c gpiochip0 17 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设定顺序（焦点 pinctrl（Raspberry Pi 5/raspi-utils）） · /dev/watchdog 与系统守护**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 pinctrl（Raspberry Pi 5/raspi-utils） 与 /dev/gpiochipN（字符设备） 查明写入生效。
-8. **中断优先级与并发（/dev/watchdog 与系统守护）**：libgpiod gpiomon/gpionotify 边沿事件 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **中断优先级与并发（/dev/watchdog 与系统守护）**：libgpiod gpiomon/gpionotify 边沿事件等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **/dev/watchdog 与系统守护｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 Linux pinmux/设备树/工具；watchdog 默认开启导致系统重启（需喂狗或禁用） 是「/dev/watchdog 与系统守护」高发故障；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
 10. **/dev/watchdog 与系统守护 / 调试观测与读回**：使用 gpionotify -c gpiochip0 17、ls /dev/gpiochip* 或调试器读回 pinctrl（Raspberry Pi 5/raspi-utils） 与外设状态寄存器；结合 /dev/watchdog 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性复核 · /dev/watchdog 与系统守护**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 gpiomon 边沿事件（rising/falling/both） 等目标寄存器逐项复验。
-12. **来源与边界说明（/dev/watchdog 与系统守护）**：核验日期 2026-12-16；基于 Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南 与 Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **迁移与兼容性复核 · /dev/watchdog 与系统守护**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 gpiomon 边沿事件（rising/falling/both） 等目标寄存器逐项复验。
+12. **来源与边界说明（/dev/watchdog 与系统守护）**：核验日期 2026-12-16；基于 Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南与 Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -57,7 +55,7 @@ sources:
 | --- | --- | --- | --- |
 | gpiomon 边沿事件（rising/falling/both） | GPIO 模式/数据（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前校验时钟已使能；timerfd（用户态定时） 标志需按手册清除 |
 | DT：gpio-line-names / gpio-keys / gpio-leds | 中断/复用设定（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前校验时钟已使能；pinctrl 中断调试（/proc/interrupts） 标志需按手册清除 |
-| pinctrl（Raspberry Pi 5/raspi-utils） | 定时器/PWM（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前校验时钟已使能；libgpiod gpiomon/gpionotify 边沿事件 标志需按手册清除 |
+| pinctrl（Raspberry Pi 5/raspi-utils） | 定时器/PWM（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前校验时钟已使能；libgpiod gpiomon/gpionotify 边沿事件标志需按手册清除 |
 | DT：pwm 节点/pwms 属性 | 低功耗/唤醒（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前查明时钟已使能；DT gpio-keys 中断（IRQ_TYPE_EDGE_FALLING/RISING/BOTH） 标志需按手册清除 |
 | /proc/interrupts | 外设时钟/状态（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前查明时钟已使能；epoll_wait 监听 GPIO fd 标志需按手册清除 |
 | rtcwake -m mem -s 60 | 看门狗/复位（/dev/watchdog 与系统守护） | pinctrl（Raspberry Pi 5/raspi-utils） | 写前校验时钟已使能；PWM/定时器中断（驱动） 标志需按手册清除 |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 · Device Tree Compiler（dtc 1.7.x） · R02-004 | 主题: /dev/watchdog 与系统守护
+# Linux pinmux/设备树/工具 · Device Tree Compiler（dtc 1.7.x） ·  | 主题: /dev/watchdog 与系统守护
 # 焦点: pinctrl（Raspberry Pi 5/raspi-utils） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
@@ -75,7 +73,7 @@ uname -r
 
 ## 使用与核验建议
 
-本篇面向 Linux pinmux/设备树/工具（Device Tree Compiler（dtc 1.7.x））的「/dev/watchdog 与系统守护」场景，先锁定焦点资源 pinctrl（Raspberry Pi 5/raspi-utils） 与 /dev/gpiochipN（字符设备），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 Linux pinmux/设备树/工具（Device Tree Compiler（dtc 1.7.x））的「/dev/watchdog 与系统守护」场景，先锁定焦点资源 pinctrl（Raspberry Pi 5/raspi-utils） 与 /dev/gpiochipN（字符设备），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ uname -r
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「/dev/watchdog 与系统守护」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（Device Tree Compiler（dtc 1.7.x））：围绕「/dev/watchdog 与系统守护」在 pinctrl（Raspberry Pi 5/raspi-utils） 上搭建最小复验，记录 `dmesg / grep -i gpio` 的输出，并查验 `gpiomon 边沿事件（rising/falling/both）` 的读回值。
-- 任务 B：以 /dev/gpiochipN（字符设备） 作交叉复核，对照 `DT：pwm 节点/pwms 属性` 与 `PWM/定时器中断（驱动）` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 /dev/gpiochipN（字符设备） 作交叉复核，对照 `DT：pwm 节点/pwms 属性` 与 `PWM/定时器中断（驱动）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用）」边界场景，按本篇定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Device Tree Compiler（dtc 1.7.x）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Device Tree Compiler（dtc 1.7.x）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | Linux pinmux/设备树/工具 | Device Tree Compiler（dtc 1.7.x）
+#  复核命令单 | Linux pinmux/设备树/工具 | Device Tree Compiler（dtc 1.7.x）
 # 主题: /dev/watchdog 与系统守护 | 焦点: pinctrl（Raspberry Pi 5/raspi-utils）
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpioset --mode=wait -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-linux-tools-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-linux-tools-periph-005.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：低功耗模式与唤醒寄存器（Raspbe](./r02-linux-tools-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：外设时钟使能与复位（Linux pw](./r02-linux-tools-periph-005.md)

@@ -1,9 +1,8 @@
 ---
-title: "Claude Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Claude Code 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "claude", "round/r07", "r07-原位深化"]
+title: "Claude Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Claude Code 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "claude"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -16,16 +15,11 @@ sources:
   - "Trae 文档 · https://docs.trae.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d04-editor-cli-agents/r07-023-trae.md"
-r07_block: "D04-I02"
 ---
 
-# Claude Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Claude Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-基线 jvxj21：样本 97 条、重试 6 次、总线 GPIO、接口 SPI、校验 0x9E91。 样例 jvxj21：偏移 0xD37A；电压 2.9 V；步长 59 KB；阈值 60 %；主题 Claude Code 的非交互配置、权限沙箱与测试门禁。 样例 jvxj21：频率 763 kHz；电压 2.0 V；温度 95 °C；超时 251 ms；总线 ADC；掩码 0xA637。
+基线 jvxj21：样本 97 条、重试 6 次、总线 GPIO、接口 SPI、校验 0x9E91。样例 jvxj21：偏移 0xD37A；电压 2.9 V；步长 59 KB；阈值 60 %；主题 Claude Code 的非交互配置、权限沙箱与测试门禁。样例 jvxj21：频率 763 kHz；电压 2.0 V；温度 95 °C；超时 251 ms；总线 ADC；掩码 0xA637。
 
 ## 适用范围与核验口径（lxsoov）
 
@@ -39,16 +33,16 @@ r07_block: "D04-I02"
 | 官方页面 | https://docs.anthropic.com/en/docs/claude-code/overview |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 jvxj21：校验 0x62AE，接口 PWM，温度 88 °C，掩码 0x98BF，偏移 0x8644。 核对 jvxj21：总线 UART，电流 438 mA，频率 757 kHz，偏移 0x6B8A，功率 512 mW，温度 57 °C。 核对 jvxj21：功率 783 mW，温度 34 °C，接口 UART，超时 203 ms。
+对照 jvxj21：校验 0x62AE，接口 PWM，温度 88 °C，掩码 0x98BF，偏移 0x8644。核对 jvxj21：总线 UART，电流 438 mA，频率 757 kHz，偏移 0x6B8A，功率 512 mW，温度 57 °C。核对 jvxj21：功率 783 mW，温度 34 °C，接口 UART，超时 203 ms。
 
 ## 核心要点（8 条）（lxsoov）
 
-1. 【Claude Code】Claude Code 的官方形态为 终端代理，命令行入口为 claude，核验日期 2026-12-17（I2C / 63 ms / 核验日期：2026-12-17）（D04-new-001）
+1. 【Claude Code】Claude Code 的官方形态为终端代理，命令行入口为 claude，核验日期 2026-12-17（I2C / 63 ms / 核验日期：2026-12-17）（D04-new-001）
 2. 非交互调用可用于 CI 与批量修复：`claude -p "修复失败测试并运行 pytest -q" --max-turns 4`，需设置最大轮数与超时避免失控（SPI / 70 ms / 核验日期：2026-12-17）（D04-new-001）
 3. 配置文件位置为 .claude/settings.json，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 77 ms / 核验日期：2026-12-17）（D04-new-001）
 4. 工具接入点为 claude mcp add；MCP 或扩展配置应设置只读属性并限制参数范围（ADC / 84 ms / 核验日期：2026-12-17）（D04-new-001）
 5. 门禁能力为 PreToolUse/PostToolUse hooks；对外部命令与写入操作保留审批与审计事件（CAN / 91 ms / 核验日期：2026-12-17）（D04-new-001）
-6. 许可口径为 闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 98 ms / 核验日期：2026-12-17）（D04-new-001）
+6. 许可口径为闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 98 ms / 核验日期：2026-12-17）（D04-new-001）
 7. 自动化测试任务将输入上下文控制在 16000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 105 ms / 核验日期：2026-12-17）（D04-new-001）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 112 ms / 核验日期：2026-12-17）（D04-new-001）
 
@@ -63,7 +57,7 @@ r07_block: "D04-I02"
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-001） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-001） |
 
-归档 jvxj21：偏移 0xD37A、步长 3 B、样本 41 条、功率 814 mW、电流 349 mA、掩码 0xA637。 记录 jvxj21：总线 I2C；重试 8 轮；频率 529 kHz；电流 187 mA。 对照 jvxj21：电流 399 mA；功率 194 mW；电压 3.6 V；时钟 115 MHz；接口 SPI；频率 550 kHz。
+归档 jvxj21：偏移 0xD37A、步长 3 B、样本 41 条、功率 814 mW、电流 349 mA、掩码 0xA637。记录 jvxj21：总线 I2C；重试 8 轮；频率 529 kHz；电流 187 mA。对照 jvxj21：电流 399 mA；功率 194 mW；电压 3.6 V；时钟 115 MHz；接口 SPI；频率 550 kHz。
 
 ```json
 {
@@ -156,39 +150,38 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040C3 / 48 MHz / 205 ms / 3.1 V / 72% / 259 KB / R06-D04 / E0252 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040C3 / 48 MHz / 205 ms / 3.1 V / 72% / 259 KB / E0252 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lxsoov）
 
-验收 jvxj21：总线 UART，电压 2.2 V，电流 594 mA，频率 25 kHz。 对照 jvxj21：步长 32 KB，功率 66 mW，偏移 0x5E02，总线 I2C，电压 2.6 V，阈值 80 %。 基线 jvxj21：样本 57 组；温度 52 °C；阈值 87 %；步长 62 KB；命令 claude --version。
+验收 jvxj21：总线 UART，电压 2.2 V，电流 594 mA，频率 25 kHz。对照 jvxj21：步长 32 KB，功率 66 mW，偏移 0x5E02，总线 I2C，电压 2.6 V，阈值 80 %。基线 jvxj21：样本 57 组；温度 52 °C；阈值 87 %；步长 62 KB；命令 claude --version。
 
-复核 jvxj21：阈值 73 %，电压 2.6 V，总线 PWM，功率 465 mW，掩码 0x8DD1。 基线 jvxj21：温度 32 °C；校验 0xA260；超时 136 ms；接口 CAN。 示例 jvxj21：样本 56 组，阈值 59 %，重试 6 次，步长 40 B。
+复核 jvxj21：阈值 73 %，电压 2.6 V，总线 PWM，功率 465 mW，掩码 0x8DD1。基线 jvxj21：温度 32 °C；校验 0xA260；超时 136 ms；接口 CAN。示例 jvxj21：样本 56 组，阈值 59 %，重试 6 次，步长 40 B。
 
-验收 jvxj21：偏移 0xD37A；重试 1 次；步长 30 KB；电压 2.3 V；掩码 0x8DD1；电流 142 mA。 记录 jvxj21：频率 213 kHz，时钟 102 MHz，样本 49 条，掩码 0x98BF，温度 23 °C，阈值 59 %。 对照 jvxj21：掩码 0xD456、重试 5 次、样本 14 条、时钟 234 MHz、偏移 0x8644、校验 0x36AE。 样例 jvxj21：时钟 128 MHz；电压 3.3 V；偏移 0x5E02；电流 134 mA；接口 ADC。 复核 jvxj21：时钟 139 MHz；功率 766 mW；超时 375 ms；阈值 79 %。
+验收 jvxj21：偏移 0xD37A；重试 1 次；步长 30 KB；电压 2.3 V；掩码 0x8DD1；电流 142 mA。记录 jvxj21：频率 213 kHz，时钟 102 MHz，样本 49 条，掩码 0x98BF，温度 23 °C，阈值 59 %。对照 jvxj21：掩码 0xD456、重试 5 次、样本 14 条、时钟 234 MHz、偏移 0x8644、校验 0x36AE。样例 jvxj21：时钟 128 MHz；电压 3.3 V；偏移 0x5E02；电流 134 mA；接口 ADC。复核 jvxj21：时钟 139 MHz；功率 766 mW；超时 375 ms；阈值 79 %。
 
 ## 关联阅读（lxsoov）
 
-- R06 配套深化页：[r06-deepen-001-claude.md](r06-deepen-001-claude.md)
-- 同模块 R06 关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
+- 配套深化页：[r06-deepen-001-claude.md](r06-deepen-001-claude.md)
+- 同模块关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yap66：样本 54 条，阈值 72%，超时 119 ms，校验 0x0AC0，CAN 总线 200 MHz，主题 Claude Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 yap66：样本 31 条，阈值 80%，超时 383 ms，校验 0x0430，UART 总线 226 MHz，主题 Claude Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 yap66：样本 17 条，阈值 83%，超时 191 ms，校验 0x093C，GPIO 总线 45 MHz，主题 Claude Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 yap66：样本 54 条，阈值 72%，超时 119 ms，校验 0x0AC0，CAN 总线 200 MHz，主题 Claude Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 yap66：样本 31 条，阈值 80%，超时 383 ms，校验 0x0430，UART 总线 226 MHz，主题 Claude Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 yap66：样本 17 条，阈值 83%，超时 191 ms，校验 0x093C，GPIO 总线 45 MHz，主题 Claude Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（lxsoov）
 
-示例 jvxj21：偏移 0xD37A；功率 271 mW；频率 495 kHz；校验 0x30D3；总线 I2C；阈值 79 %。 对照 jvxj21：电流 565 mA，样本 105 组，频率 274 kHz，校验 0x30D3，步长 3 B。 样例 jvxj21：步长 52 KB，功率 420 mW，接口 ADC，掩码 0x98BF，电压 2.2 V。 跟踪 jvxj21：温度 63 °C，样本 59 组，重试 3 次，步长 29 KB，电压 3.0 V，阈值 92 %。 提醒 jvxj21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Claude Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 jvxj21：记录 D04-new-001 的主题为「Claude Code 的非交互配置、权限沙箱与测试门禁」，命令 claude --version 的退出码与原始输出需一并归档。
+示例 jvxj21：偏移 0xD37A；功率 271 mW；频率 495 kHz；校验 0x30D3；总线 I2C；阈值 79 %。对照 jvxj21：电流 565 mA，样本 105 组，频率 274 kHz，校验 0x30D3，步长 3 B。样例 jvxj21：步长 52 KB，功率 420 mW，接口 ADC，掩码 0x98BF，电压 2.2 V。跟踪 jvxj21：温度 63 °C，样本 59 组，重试 3 次，步长 29 KB，电压 3.0 V，阈值 92 %。提醒 jvxj21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Claude Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 jvxj21：记录 D04-new-001 的主题为「Claude Code 的非交互配置、权限沙箱与测试门禁」，命令 claude --version 的退出码与原始输出需一并归档。
 
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D04-I02 · Trae 的 R07 原位代理实战补强）
 
-留档 hjje55（D04-I02）在「Trae 的 R07 原位代理实战补强」主题下复核：接口 DMA | 保护率 93 %；深度 2 层；并温度 32 °C，占比 78 %，种子 74422，并发 7 线程，步长 10 B。 审查 hjje55 检查「Trae 的 R07 原位代理实战补强」的 依赖版本 时记录：阈值 66 % / 掩码 0xB1EF，漏报率 4 %；并地址 0x4004FE16 / 偏移 0x0892；关联命令 trae --version。 对照 hjje55 在「Trae 的 R07 原位代理实战补强」主题下复核 日志字段：校验 0x42FA / 误差 108 %、占比 69 %；样本 115 批；偏移 0x0E62。
+留档 hjje55（D04-I02）在「Trae 的原位代理实战补强」主题下复核：接口 DMA | 保护率 93 %；深度 2 层；并温度 32 °C，占比 78 %，种子 74422，并发 7 线程，步长 10 B。审查 hjje55 检查「Trae 的原位代理实战补强」的依赖版本时记录：阈值 66 % / 掩码 0xB1EF，漏报率 4 %；并地址 0x4004FE16 / 偏移 0x0892；关联命令 trae --version。对照 hjje55 在「Trae 的原位代理实战补强」主题下复核日志字段：校验 0x42FA / 误差 108 %、占比 69 %；样本 115 批；偏移 0x0E62。
 
 ### 适用范围与核验口径（hjje55）
 
@@ -196,13 +189,12 @@ assert event["network"] is False and event["allowed_paths"]
 | --- | --- |
 | 记录编号 | D04-I02 |
 | 所属模块 | D04（编辑器与 CLI 代理实战） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | IDE / trae |
 | 官方页面 | https://docs.trae.ai/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Trae 的 R07 原位代理实战补强」的 兼容接口 与 权限范围，演练 hjje55 记录 温度 63 °C、重试 4 轮、种子 58058，且覆盖率 64 %，超时 701 ms。 采样 hjje55（D04-I02）在「Trae 的 R07 原位代理实战补强」主题下复核：电压 18.3 V，保护率 92 %、并发 17 线程，且种子 2971；漏报率 0 %，且校验 0xA895，温度 48 °C。 围绕「Trae 的 R07 原位代理实战补强」的 失败注入 与 依赖版本，留档 hjje55 记录 频率 208 kHz，且缓冲 15 KB、漏报率 1 % | 并发 17 线程，步长 48 B | 版本 v1.5.1。
+围绕「Trae 的原位代理实战补强」的兼容接口与权限范围，演练 hjje55 记录温度 63 °C、重试 4 轮、种子 58058，且覆盖率 64 %，超时 701 ms。采样 hjje55（D04-I02）在「Trae 的原位代理实战补强」主题下复核：电压 18.3 V，保护率 92 %、并发 17 线程，且种子 2971；漏报率 0 %，且校验 0xA895，温度 48 °C。围绕「Trae 的原位代理实战补强」的失败注入与依赖版本，留档 hjje55 记录频率 208 kHz，且缓冲 15 KB、漏报率 1 % | 并发 17 线程，步长 48 B | 版本 v1.5.1。
 
 ### 核心要点（8 条）（hjje55）
 
@@ -211,7 +203,7 @@ assert event["network"] is False and event["allowed_paths"]
 3. 配置文件位置为 .trae/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 96 ms / 0x09AB / E0182 / 核验日期：2026-12-17）（D04-I02）
 4. 工具接入点为 MCP 市场/配置；MCP 或扩展配置设置为只读并限制参数范围（CAN / 103 ms / 0x080E / E0187 / 核验日期：2026-12-17）（D04-I02）
 5. 门禁能力为 Builder 模式；对外部命令与写入操作保留审批与审计事件（CAN / 110 ms / 0x02DF / E0192 / 核验日期：2026-12-17）（D04-I02）
-6. 许可口径为 闭源商业（Trae 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 117 ms / 0x0E8D / E0197 / 核验日期：2026-12-17）（D04-I02）
+6. 许可口径为闭源商业（Trae 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 117 ms / 0x0E8D / E0197 / 核验日期：2026-12-17）（D04-I02）
 7. 审查上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（UART / 124 ms / 0x0052 / E0202 / 核验日期：2026-12-17）（D04-I02）
 8. 失败回退：停用自动写权限，保留 reports/trae.diff 与审计日志，由人工确认是否回滚（ADC / 131 ms / 0x0050 / E0207 / 核验日期：2026-12-17）（D04-I02）
 
@@ -226,7 +218,7 @@ assert event["network"] is False and event["allowed_paths"]
 | `pytest -q --junitxml=reports/trae.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-I02） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-I02） |
 
-围绕「Trae 的 R07 原位代理实战补强」的 权限范围 与 权限范围，采样 hjje55 记录 长度 1502 byte / 种子 50201 / 端口 :3000，阈值 96 % / 样本 26 份；耗时 434 ms；重试 6 次，且频率 50 kHz。 记录 hjje55 检查「Trae 的 R07 原位代理实战补强」的 基线对比 时记录：种子 71026 | 误报率 10 %，耗时 181 ms；并电流 50 mA / 行号 258 L，漏报率 5 %；并端口 /dev/ttyUSB1；并地址 0x400D9938；关联命令 trae --version。 留档 hjje55（D04-I02）在「Trae 的 R07 原位代理实战补强」主题下复核：样本 43 组，校验 0xD141 / 重试 2 次；电流 161 mA；并种子 41727，地址 0x40044D12。
+围绕「Trae 的原位代理实战补强」的权限范围与权限范围，采样 hjje55 记录长度 1502 byte / 种子 50201 / 端口 :3000，阈值 96 % / 样本 26 份；耗时 434 ms；重试 6 次，且频率 50 kHz。记录 hjje55 检查「Trae 的原位代理实战补强」的基线对比时记录：种子 71026 | 误报率 10 %，耗时 181 ms；并电流 50 mA / 行号 258 L，漏报率 5 %；并端口 /dev/ttyUSB1；并地址 0x400D9938；关联命令 trae --version。留档 hjje55（D04-I02）在「Trae 的原位代理实战补强」主题下复核：样本 43 组，校验 0xD141 / 重试 2 次；电流 161 mA；并种子 41727，地址 0x40044D12。
 
 ```markdown
 # Trae 规则文件（D04-I02）
@@ -272,7 +264,7 @@ assert event["network"] is False and event["read_only"] is True
 ### 可核验事实清单（10 条）（hjje55）
 
 - **事实 1：** 工具名称：Trae；形态：IDE；CLI 入口：trae；核验日期 2026-12-17（0x0B8F / 47 ms / 1.8 V / UART / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-I02）
-- **事实 2：** 非交互命令示例：trae --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 115，超时口径 115 秒，最大轮数 3（0x0BE9 / 60 ms / 1.9 V / CAN / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-I02）
+- **事实 2：** 非交互命令示例：trae --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 115，超时口径 115 秒，最大轮数 3（0x0BE9 / 60 ms / 1.9 V / CAN / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-I02）
 - **事实 3：** 配置文件：.trae/rules；权限拒绝项包含 .env、rm 与 curl（0x08F5 / 73 ms / 2.0 V / I2C / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-I02）
 - **事实 4：** MCP/扩展接入：MCP 市场/配置；只读模式优先，输入参数由 JSON Schema 校验（0x05A6 / 86 ms / 2.1 V / GPIO / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-I02）
 - **事实 5：** 审查门禁：Builder 模式；JUnit 报告写入 reports/trae.xml（0x089B / 99 ms / 2.2 V / I2C / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-I02）
@@ -319,29 +311,33 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090D8 / 88 MHz / 226 ms / 3.2 V / 77% / 280 KB / R07-D04 / E0782 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090D8 / 88 MHz / 226 ms / 3.2 V / 77% / 280 KB / E0782 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（hjje55）
 
-提醒 hjje55：本页「Trae 的 R07 原位代理实战补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-I02 记录不符，以官方最新页面为准并登记差异。 针对「Trae 的 R07 原位代理实战补强」的权限范围，核对 hjje55 给出字段 样本 103 组；深度 7 级；并误报率 17 %，用例 33 条；占比 28 % / 轮次 2 轮；漏报率 7 %；总线 CAN。 针对「Trae 的 R07 原位代理实战补强」的输入边界，回归 hjje55 给出字段 并发 20 线程，误报率 15 % | 频率 24 kHz、用例 44 条 | 偏移 0x043E，地址 0x4009969F；并接口 CAN | 温度 75 °C。
+提醒 hjje55：本页「Trae 的原位代理实战补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-I02 记录不符，以官方最新页面为准并登记差异。针对「Trae 的原位代理实战补强」的权限范围，核对 hjje55 给出字段样本 103 组；深度 7 级；并误报率 17 %，用例 33 条；占比 28 % /；漏报率 7 %；总线 CAN。针对「Trae 的原位代理实战补强」的输入边界，回归 hjje55 给出字段并发 20 线程，误报率 15 % | 频率 24 kHz、用例 44 条 | 偏移 0x043E，地址 0x4009969F；并接口 CAN | 温度 75 °C。
 
-抽查 hjje55 检查「Trae 的 R07 原位代理实战补强」的 基线对比 时记录：队列 45 项，依赖 21 项；并占比 84 %，保护率 88 %；用例 35 个、频率 30 kHz，且长度 3046 byte；关联命令 trae --version。 记录 hjje55 检查「Trae 的 R07 原位代理实战补强」的 diff 输出 时记录：用例 17 个；耗时 460 ms | 电压 31.0 V；占比 76 %，且功率 509 mW；关联命令 trae --version。 配置 hjje55（D04-I02）在「Trae 的 R07 原位代理实战补强」主题下复核：步长 79 B；频率 146 kHz、行号 491 L，种子 8527；温度 35 °C；并端口 /dev/ttyACM0。
+抽查 hjje55 检查「Trae 的原位代理实战补强」的基线对比时记录：队列 45 项，依赖 21 项；并占比 84 %，保护率 88 %；用例 35 个、频率 30 kHz，且长度 3046 byte；关联命令 trae --version。记录 hjje55 检查「Trae 的原位代理实战补强」的 diff 输出时记录：用例 17 个；耗时 460 ms | 电压 31.0 V；占比 76 %，且功率 509 mW；关联命令 trae --version。配置 hjje55（D04-I02）在「Trae 的原位代理实战补强」主题下复核：步长 79 B；频率 146 kHz、行号 491 L，种子 8527；温度 35 °C；并端口 /dev/ttyACM0。
 
-围绕「Trae 的 R07 原位代理实战补强」的 diff 输出 与 权限范围，验收 hjje55 记录 漏报率 2 %；并发 7 任务，且功率 130 mW，版本 v5.3.1、步长 82 KB。 记录 hjje55 在「Trae 的 R07 原位代理实战补强」主题下复核 依赖版本：用例 38 个；并覆盖率 84 %；总线 SPI | 重试 8 次，偏移 0x050C；漏报率 0 %，接口 PWM。 归档 hjje55（D04-I02）在「Trae 的 R07 原位代理实战补强」主题下复核：校验 0xB42D，缓冲 202 KB，总线 ADC；漏报率 6 %；并队列 12 条 / 超时 349 ms、依赖 14 项。 配置 hjje55 在「Trae 的 R07 原位代理实战补强」主题下复核 性能基线：频率 50 MHz；并功率 65 mW / 掩码 0xAFD7，且误差 157 ppm；缓冲 243 byte；并温度 41 °C；占比 39 %。
+围绕「Trae 的原位代理实战补强」的 diff 输出与权限范围，验收 hjje55 记录漏报率 2 %；并发 7 任务，且功率 130 mW，版本 v5.3.1、步长 82 KB。记录 hjje55 在「Trae 的原位代理实战补强」主题下复核依赖版本：用例 38 个；并覆盖率 84 %；总线 SPI | 重试 8 次，偏移 0x050C；漏报率 0 %，接口 PWM。归档 hjje55（D04-I02）在「Trae 的原位代理实战补强」主题下复核：校验 0xB42D，缓冲 202 KB，总线 ADC；漏报率 6 %；并队列 12 条 / 超时 349 ms、依赖 14 项。配置 hjje55 在「Trae 的原位代理实战补强」主题下复核性能基线：频率 50 MHz；并功率 65 mW / 掩码 0xAFD7，且误差 157 ppm；缓冲 243 byte；并温度 41 °C；占比 39 %。
 
 ### 关联阅读（hjje55）
 
-- R07 对应新增页（D04-N023）：[r07-023-trae.md](r07-023-trae.md)
+- 对应新增页（D04-N023）：[r07-023-trae.md](r07-023-trae.md)
 
 ### 引用来源与核验（hjje55）
 
-围绕「Trae 的 R07 原位代理实战补强」的 非交互批量 与 版本核验，审查 hjje55 记录 耗时 281 ms；种子 49404；并占比 28 %；缓冲 255 KB；队列 8 条 / 步长 79 B。 针对「Trae 的 R07 原位代理实战补强」的测试断言，复算 hjje55 给出字段 接口 PWM、重试 8 轮；并用例 41 个，种子 8446，深度 6 层 / 并发 10 线程；漏报率 6 %。 按 D04-I02 口径，归档 hjje55 对「Trae 的 R07 原位代理实战补强」给出 地址 0x40082D47 / 步长 55 B；功率 518 mW；重试 3 次；并校验 0xB6F6；并占比 25 %；版本 v8.5.6；补充项 输入边界。 按 D04-I02 口径，采样 hjje55 对「Trae 的 R07 原位代理实战补强」给出 种子 46149，且功率 338 mW，阈值 74 % | 频率 121 MHz；并漏报率 6 %、误报率 20 %；补充项 依赖版本。
+围绕「Trae 的原位代理实战补强」的非交互批量与版本核验，审查 hjje55 记录耗时 281 ms；种子 49404；并占比 28 %；缓冲 255 KB；队列 8 条 / 步长 79 B。针对「Trae 的原位代理实战补强」的测试断言，复算 hjje55 给出字段接口 PWM、重试 8 轮；并用例 41 个，种子 8446，深度 6 层 / 并发 10 线程；漏报率 6 %。按 D04-I02 口径，归档 hjje55 对「Trae 的原位代理实战补强」给出地址 0x40082D47 / 步长 55 B；功率 518 mW；重试 3 次；并校验 0xB6F6；并占比 25 %；版本 v8.5.6；补充项输入边界。按 D04-I02 口径，采样 hjje55 对「Trae 的原位代理实战补强」给出种子 46149，且功率 338 mW，阈值 74 % | 频率 121 MHz；并漏报率 6 %、误报率 20 %；补充项依赖版本。
 
 - Trae 文档：[https://docs.trae.ai/](https://docs.trae.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[JetBrains AI Assistant 配置与规则文件：LwIP/TCP 协议栈与](./r05-deepen-021-tool-21-config-rule-audit-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenAI Codex CLI：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-002-codex.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32L1 工具链命令速查表：批量编译与复现构建（Nucleo-L152RE · R02-004）"
-description: "STM32L1 工具链命令速查表：批量编译与复现构建；适用 Nucleo-L152RE 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L1 工具链命令速查表：批量编译与复现构建（Nucleo-L152RE）"
+description: "STM32L1 工具链命令速查表：批量编译与复现构建；适用 Nucleo-L152RE 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-l1"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-l1"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / Nucleo-L152RE / STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L1 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L1 工具链命令速查表：批量编译与复现构建（Nucleo-L152RE · R02-004）
+# STM32L1 工具链命令速查表：批量编译与复现构建（Nucleo-L152RE）
 
-> **适用型号/版本**：STM32L1（代表：Nucleo-L152RE）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32L1（代表：Nucleo-L152RE）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位（批量编译与复现构建）**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **批量编译与复现构建｜固件校验、熔丝/选项与回读**：写代码前先锁定 arm-none-eabi-size build/firmware.elf 的校验/回读选项；EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口写错） 典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **批量编译与复现构建 / 低功耗与功耗测量命令**：Stop 模式保持 SRAM 与 LCD 显示（部分型号），EXTI/RTC/LPTIM 唤醒；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移与复现构建 · 批量编译与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **来源与核验（批量编译与复现构建）**：核验日期 2026-12-16；参照 ST STM32L1 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeL1 v1.10.x HAL/LL Drivers Documentation；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **迁移与复现构建 · 批量编译与复现构建**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **来源与核验（批量编译与复现构建）**：核验日期 2026-12-16；参照 ST STM32L1 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeL1 v1.10.x HAL/LL Drivers Documentation；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（批量编译与复现构建） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x | R02-004 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 构建/编译（批量编译与复现构建） | `cmake --build build --target firmware` | STM32CubeL1 v1.10.x（按本表版本） | R02-004 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 烧录/下载（批量编译与复现构建） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeL1 v1.10.x（按本表版本） | R02-004 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 调试/寄存器查看（批量编译与复现构建） | `openocd -f interface/stlink.cfg -f target/stm32l1.cfg` | STM32CubeL1 v1.10.x（按本表版本） | R02-004 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
-| 日志/产物核验（批量编译与复现构建） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeL1 v1.10.x（按本篇版本） | R02-004 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 版本/环境查验（批量编译与复现构建） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 构建/编译（批量编译与复现构建） | `cmake --build build --target firmware` | STM32CubeL1 v1.10.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 烧录/下载（批量编译与复现构建） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeL1 v1.10.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 调试/寄存器查看（批量编译与复现构建） | `openocd -f interface/stlink.cfg -f target/stm32l1.cfg` | STM32CubeL1 v1.10.x（按本表版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
+| 日志/产物核验（批量编译与复现构建） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeL1 v1.10.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32L1 · 工具链命令 · 批量编译与复现构建（R02-004）
+# STM32L1 · 工具链命令 · 批量编译与复现构建（）
 # 适用: Nucleo-L152RE | SDK: STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x | 核验: 2026-12-16
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
@@ -74,7 +72,7 @@ openocd -f interface/stlink.cfg -f target/stm32l1.cfg
 
 ## 使用与核验建议
 
-本篇面向 STM32L1（Nucleo-L152RE）的「批量编译与复现构建」场景，先锁定焦点资源 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 与 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32L1（Nucleo-L152RE）的「批量编译与复现构建」场景，先锁定焦点资源 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 与 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ openocd -f interface/stlink.cfg -f target/stm32l1.cfg
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「批量编译与复现构建」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（Nucleo-L152RE）：围绕「批量编译与复现构建」在 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 上搭建最小复验，记录 `cmake --build build --target firmware` 的输出，并比对 `GPIOA_MODER` 的读回值。
-- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉复核，对照 `TIM2_PSC` 与 `EXTI15_10` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉复核，对照 `TIM2_PSC` 与 `EXTI15_10` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LCD 引脚复用冲突导致段码显示异常」边界场景，按本篇定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32l1.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-L152RE｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-L152RE｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32L1 | Nucleo-L152RE
+#  复核命令单 | STM32L1 | Nucleo-L152RE
 # 主题: 批量编译与复现构建 | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-stm32-l1-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l1-toolchain-005.md)
+
+---
+
+**上一篇**：[STM32L1 工具链命令速查表：USB/串口设备权限排查（STM32L152RET6 · R0](./r02-stm32-l1-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 工具链命令速查表：迁移后的工具链切换（STM32L151RCT6](./r02-stm32-l1-toolchain-005.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：C 与 ESP-IDF 内存生命周期——R06 失败案例、复现验证与清单"
-description: "C 与 ESP-IDF 内存生命周期：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "c", "deepen"]
+title: "深化：AI 辅助代码审查：C 与 ESP-IDF 内存生命周期—— 失败案例、复现验证与清单"
+description: "C 与 ESP-IDF 内存生命周期：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "c"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-016-c-idf.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：C 与 ESP-IDF 内存生命周期——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：C 与 ESP-IDF 内存生命周期—— 失败案例、复现验证与清单
 
-样例 hfak42：样本 103 组；偏移 0xBE9E；电流 665 mA；接口 DMA。 示例 hfak42：功率 210 mW、超时 488 ms、接口 ADC、样本 63 条、时钟 36 MHz、掩码 0x205D；主题 C 与 ESP-IDF 内存生命周期。 基线 hfak42：超时 571 ms；偏移 0xBE9E；接口 UART；重试 1 轮；校验 0x205B；时钟 75 MHz。
+样例 hfak42：样本 103 组；偏移 0xBE9E；电流 665 mA；接口 DMA。示例 hfak42：功率 210 mW、超时 488 ms、接口 ADC、样本 63 条、时钟 36 MHz、掩码 0x205D；主题 C 与 ESP-IDF 内存生命周期。基线 hfak42：超时 571 ms；偏移 0xBE9E；接口 UART；重试 1 轮；校验 0x205B；时钟 75 MHz。
 
 ## 适用范围与核验口径（bjjbsg）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 hfak42：时钟 70 MHz、总线 SPI、电流 503 mA、样本 61 条、超时 435 ms。 示例 hfak42：重试 7 次，温度 45 °C，步长 43 B，偏移 0x9DB5。 基线 hfak42：偏移 0xCCEE，步长 10 B，电压 3.4 V，校验 0x3EDA。
+复核 hfak42：时钟 70 MHz、总线 SPI、电流 503 mA、样本 61 条、超时 435 ms。示例 hfak42：重试 7 次，温度 45 °C，步长 43 B，偏移 0x9DB5。基线 hfak42：偏移 0xCCEE，步长 10 B，电压 3.4 V，校验 0x3EDA。
 
 ## 核心要点（8 条）（bjjbsg）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-016） |
 | `git diff --unified=0 -- src/ \| head -99` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-016） |
 
-核对 hfak42：掩码 0x244A；样本 35 条；功率 166 mW；校验 0x3EDA；超时 252 ms。 跟踪 hfak42：重试 1 次，步长 49 B，电流 182 mA，超时 173 ms。 核对 hfak42：接口 GPIO，电流 658 mA，步长 53 B，功率 900 mW。
+核对 hfak42：掩码 0x244A；样本 35 条；功率 166 mW；校验 0x3EDA；超时 252 ms。跟踪 hfak42：重试 1 次，步长 49 B，电流 182 mA，超时 173 ms。核对 hfak42：接口 GPIO，电流 658 mA，步长 53 B，功率 900 mW。
 
 ```python
 # 主题：C 与 ESP-IDF 内存生命周期（D07-deepen-016）
@@ -141,27 +139,31 @@ def test_review_c_idf(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003097 / 40 MHz / 161 ms / 3.4 V / 91% / 215 KB / R06-D07 / E0586 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003097 / 40 MHz / 161 ms / 3.4 V / 91% / 215 KB / E0586 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bjjbsg）
 
-跟踪 hfak42：总线 DMA，掩码 0x0E1A，时钟 70 MHz，阈值 59 %，频率 740 kHz。 归档 hfak42：重试 4 次，时钟 137 MHz，功率 300 mW，频率 153 kHz。 记录 hfak42：时钟 17 MHz、校验 0x1390、掩码 0x89F1、样本 99 份、温度 35 °C；命令 git diff --unified=0。
+跟踪 hfak42：总线 DMA，掩码 0x0E1A，时钟 70 MHz，阈值 59 %，频率 740 kHz。归档 hfak42：重试 4 次，时钟 137 MHz，功率 300 mW，频率 153 kHz。记录 hfak42：时钟 17 MHz、校验 0x1390、掩码 0x89F1、样本 99 份、温度 35 °C；命令 git diff --unified=0。
 
-基线 hfak42：步长 13 KB、超时 536 ms、温度 16 °C、电流 332 mA。 归档 hfak42：偏移 0xCCEE；校验 0x1390；接口 I2C；电压 2.9 V。 基线 hfak42：电压 2.9 V，功率 415 mW，重试 3 轮，超时 487 ms，校验 0x205B。
+基线 hfak42：步长 13 KB、超时 536 ms、温度 16 °C、电流 332 mA。归档 hfak42：偏移 0xCCEE；校验 0x1390；接口 I2C；电压 2.9 V。基线 hfak42：电压 2.9 V，功率 415 mW，重试 3 轮，超时 487 ms，校验 0x205B。
 
-跟踪 hfak42：超时 341 ms；重试 8 次；电压 1.8 V；阈值 56 %；步长 42 KB。 复核 hfak42：时钟 181 MHz，电流 581 mA，掩码 0x89F1，超时 451 ms，总线 ADC。 复核 hfak42：电流 435 mA；功率 339 mW；步长 47 B；校验 0x3EDA；超时 383 ms；接口 DMA。 口径 hfak42：步长 61 KB；样本 120 条；电压 3.4 V；阈值 95 %；掩码 0xB225；总线 PWM。 核对 hfak42：总线 CAN，接口 GPIO，样本 86 组，掩码 0x7EA4。
+跟踪 hfak42：超时 341 ms；重试 8 次；电压 1.8 V；阈值 56 %；步长 42 KB。复核 hfak42：时钟 181 MHz，电流 581 mA，掩码 0x89F1，超时 451 ms，总线 ADC。复核 hfak42：电流 435 mA；功率 339 mW；步长 47 B；校验 0x3EDA；超时 383 ms；接口 DMA。口径 hfak42：步长 61 KB；样本 120 条；电压 3.4 V；阈值 95 %；掩码 0xB225；总线 PWM。核对 hfak42：总线 CAN，接口 GPIO，样本 86 组，掩码 0x7EA4。
 
 ## 关联阅读（bjjbsg）
 
-- R06 基础页：[r06-016-c-idf.md](r06-016-c-idf.md)
-- 同模块 R06 关联页（D07-new-002）：[r06-002-semantic-error.md](r06-002-semantic-error.md)
+- 基础页：[r06-016-c-idf.md](r06-016-c-idf.md)
+- 同模块关联页（D07-new-002）：[r06-002-semantic-error.md](r06-002-semantic-error.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bjjbsg）
 
-口径 hfak42：功率 166 mW；总线 UART；电压 2.8 V；超时 267 ms；校验 0x205B；重试 2 次。 跟踪 hfak42：校验 0xE1B7；时钟 212 MHz；频率 519 kHz；样本 50 份；接口 SPI。 核对 hfak42：超时 87 ms、总线 SPI、频率 447 kHz、阈值 93 %、校验 0x205B。 核对 hfak42：超时 449 ms；温度 56 °C；功率 835 mW；步长 3 B。 提醒 hfak42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「C 与 ESP-IDF 内存生命周期」记录不符以官方最新页面为准。 核对 hfak42：记录 D07-deepen-016 的主题为「C 与 ESP-IDF 内存生命周期」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 hfak42：功率 166 mW；总线 UART；电压 2.8 V；超时 267 ms；校验 0x205B；重试 2 次。跟踪 hfak42：校验 0xE1B7；时钟 212 MHz；频率 519 kHz；样本 50 份；接口 SPI。核对 hfak42：超时 87 ms、总线 SPI、频率 447 kHz、阈值 93 %、校验 0x205B。核对 hfak42：超时 449 ms；温度 56 °C；功率 835 mW；步长 3 B。提醒 hfak42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「C 与 ESP-IDF 内存生命周期」记录不符以官方最新页面为准。核对 hfak42：记录 D07-deepen-016 的主题为「C 与 ESP-IDF 内存生命周期」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：unsafe 与 FFI 边界—— 失败案例、复现验证与清单](./r06-deepen-015-unsafe-rust-ffi.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：寄存器访问与 volatile—— 失败案例、复现验证与清单](./r06-deepen-017-register-access.md)

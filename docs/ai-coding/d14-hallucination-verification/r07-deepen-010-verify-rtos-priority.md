@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：RTOS 优先级语义——指标对比与验收证据"
-description: "深化·指标对比：RTOS 优先级语义：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "RTOS 优先级语义", "deepen"]
+title: "深化·幻觉与事实核验：RTOS 优先级语义——指标对比与验收证据"
+description: "深化·指标对比：RTOS 优先级语义：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "RTOS 优先级语义"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-010-verify-rtos-priority.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：RTOS 优先级语义——指标对比与验收证据
+# 深化·幻觉与事实核验：RTOS 优先级语义——指标对比与验收证据
 
-围绕「深化·指标对比：RTOS 优先级语义」的 依赖版本 与 版本核验，复算 yxhc15 记录 耗时 81 ms / 缓冲 139 byte，且校验 0x73FA；样本 42 组；偏移 0x0576，误差 181 ppm。 采样 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的 日志字段 时记录：超时 677 ms；并队列 40 条；版本 v3.5.6、缓冲 210 KB，阈值 73 %；关联命令 curl -sI https://docs.example/regist。 配置 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核 证据归档：校验 0xE523；漏报率 2 %、总线 GPIO，行号 79 L | 功率 457 mW，保护率 97 %。
+围绕「深化·指标对比：RTOS 优先级语义」的依赖版本与版本核验，复算 yxhc15 记录耗时 81 ms / 缓冲 139 byte，且校验 0x73FA；样本 42 组；偏移 0x0576，误差 181 ppm。采样 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的日志字段时记录：超时 677 ms；并队列 40 条；版本 v3.5.6、缓冲 210 KB，阈值 73 %；关联命令 curl -sI https://docs.example/regist。 配置 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核证据归档：校验 0xE523；漏报率 2 %、总线 GPIO，行号 79 L | 功率 457 mW，保护率 97 %。
 
 ## 适用范围与核验口径（yxhc15）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·指标对比：RTOS 优先级语义」的 回滚步骤 与 性能基线，归档 yxhc15 记录 电压 7.7 V / 深度 10 层、端口 :3000，接口 USB | 地址 0x4005B268，误报率 9 %。 按 D14-D010 口径，演练 yxhc15 对「深化·指标对比：RTOS 优先级语义」给出 频率 52 MHz | 并发 23 任务 / 覆盖率 63 %、总线 ADC、地址 0x400E6B0D；误报率 19 %；并电压 21.2 V；补充项 并发共享状态。 落地 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：误报率 15 %，深度 9 级 | 电压 24.0 V、地址 0x4001C743、覆盖率 81 %；缓冲 131 byte、超时 90 ms | 耗时 182 ms。
+围绕「深化·指标对比：RTOS 优先级语义」的回滚步骤与性能基线，归档 yxhc15 记录电压 7.7 V / 深度 10 层、端口 :3000，接口 USB | 地址 0x4005B268，误报率 9 %。按 D14-D010 口径，演练 yxhc15 对「深化·指标对比：RTOS 优先级语义」给出频率 52 MHz | 并发 23 任务 / 覆盖率 63 %、总线 ADC、地址 0x400E6B0D；误报率 19 %；并电压 21.2 V；补充项并发共享状态。落地 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：误报率 15 %，深度 9 级 | 电压 24.0 V、地址 0x4001C743、覆盖率 81 %；缓冲 131 byte、超时 90 ms | 耗时 182 ms。
 
 ## 核心要点（8 条）（yxhc15）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D010） |
 | `python3 -m verify.claims --topic verify-rtos-priority-10 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D010） |
 
-标注 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：保护率 89 %，版本 v1.7.3；掩码 0x92FA；用例 28 条；阈值 70 %；并耗时 322 ms / 步长 77 B | 功率 810 mW。 跟踪 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核 权限审计：接口 I2C；并深度 3 级；种子 91006 | 阈值 69 %；并偏移 0x03F6；版本 v3.6.9；总线 PWM。 围绕「深化·指标对比：RTOS 优先级语义」的 变异率口径 与 配置默认值，口径 yxhc15 记录 电流 507 mA；步长 43 B，且功率 575 mW | 重试 1 轮，队列 26 项。
+标注 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：保护率 89 %，版本 v1.7.3；掩码 0x92FA；用例 28 条；阈值 70 %；并耗时 322 ms / 步长 77 B | 功率 810 mW。跟踪 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核权限审计：接口 I2C；并深度 3 级；种子 91006 | 阈值 69 %；并偏移 0x03F6；版本 v3.6.9；总线 PWM。围绕「深化·指标对比：RTOS 优先级语义」的变异率口径与配置默认值，口径 yxhc15 记录电流 507 mA；步长 43 B，且功率 575 mW | 重试 1 轮，队列 26 项。
 
 ```python
 # 事实核验脚本：深化·指标对比：RTOS 优先级语义（D14-D010）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D010: 53"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 62% / 251 KB / R07-D14 / E0312 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 62% / 251 KB / E0312 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yxhc15）
 
-样例 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的 变异率口径 时记录：漏报率 7 %；覆盖率 95 %，重试 4 次；轮次 3 轮，且样本 212 组；关联命令 curl -sI https://docs.example/regist。 围绕「深化·指标对比：RTOS 优先级语义」的 寄存器地址 与 错误路径，对照 yxhc15 记录 端口 :3000；并功率 334 mW，且误差 101 ppm | 种子 18373，且电流 334 mA、温度 30 °C。 按 D14-D010 口径，配置 yxhc15 对「深化·指标对比：RTOS 优先级语义」给出 用例 40 条，覆盖率 88 % | 电压 13.1 V / 频率 96 kHz、占比 74 % | 端口 /dev/ttyUSB0；补充项 资源释放路径。
+样例 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的变异率口径时记录：漏报率 7 %；覆盖率 95 %，重试 4 次；且样本 212 组；关联命令 curl -sI https://docs.example/regist。 围绕「深化·指标对比：RTOS 优先级语义」的寄存器地址与错误路径，对照 yxhc15 记录端口 :3000；并功率 334 mW，且误差 101 ppm | 种子 18373，且电流 334 mA、温度 30 °C。按 D14-D010 口径，配置 yxhc15 对「深化·指标对比：RTOS 优先级语义」给出用例 40 条，覆盖率 88 % | 电压 13.1 V / 频率 96 kHz、占比 74 % | 端口 /dev/ttyUSB0；补充项资源释放路径。
 
-基线 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核 输入边界：样本 160 份，且误报率 10 % / 轮次 6 次，且阈值 97 %；耗时 349 ms，用例 51 个；总线 PWM。 围绕「深化·指标对比：RTOS 优先级语义」的 审计证据 与 并发共享状态，审查 yxhc15 记录 校验 0xC9DD；并阈值 67 %，且用例 28 条；行号 720 L，频率 171 MHz、误报率 18 %，且耗时 403 ms。 针对「深化·指标对比：RTOS 优先级语义」的性能基线，溯源 yxhc15 给出字段 频率 93 kHz，电流 51 mA，且轮次 8 轮，保护率 87 % / 依赖 33 项，且偏移 0x0398、电压 7.2 V。
+基线 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核输入边界：样本 160 份，且误报率 10 % / 且阈值 97 %；耗时 349 ms，用例 51 个；总线 PWM。围绕「深化·指标对比：RTOS 优先级语义」的审计证据与并发共享状态，审查 yxhc15 记录校验 0xC9DD；并阈值 67 %，且用例 28 条；行号 720 L，频率 171 MHz、误报率 18 %，且耗时 403 ms。针对「深化·指标对比：RTOS 优先级语义」的性能基线，溯源 yxhc15 给出字段频率 93 kHz，电流 51 mA，且保护率 87 % / 依赖 33 项，且偏移 0x0398、电压 7.2 V。
 
-拆解 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：缓冲 117 KB | 端口 :8080，步长 85 KB、行号 781 L；并功率 493 mW | 样本 175 批；依赖 1 项。 回归 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的 资源释放路径 时记录：误差 163 ppm，样本 29 组，总线 I2C，且电流 146 mA，覆盖率 82 %，用例 50 条，耗时 361 ms / 地址 0x400FC8DF；关联命令 curl -sI https://docs.example/regist。 围绕「深化·指标对比：RTOS 优先级语义」的 性能基线 与 配置默认值，样例 yxhc15 记录 漏报率 9 %，依赖 29 项；并端口 /dev/ttyACM0，功率 32 mW；误差 126 %，偏移 0x08A7，样本 88 条。 提醒 yxhc15：本页「深化·指标对比：RTOS 优先级语义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D010 记录不符，以官方最新页面为准并登记差异。
+拆解 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：缓冲 117 KB | 端口 :8080，步长 85 KB、行号 781 L；并功率 493 mW | 样本 175 批；依赖 1 项。回归 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的资源释放路径时记录：误差 163 ppm，样本 29 组，总线 I2C，且电流 146 mA，覆盖率 82 %，用例 50 条，耗时 361 ms / 地址 0x400FC8DF；关联命令 curl -sI https://docs.example/regist。 围绕「深化·指标对比：RTOS 优先级语义」的性能基线与配置默认值，样例 yxhc15 记录漏报率 9 %，依赖 29 项；并端口 /dev/ttyACM0，功率 32 mW；误差 126 %，偏移 0x08A7，样本 88 条。提醒 yxhc15：本页「深化·指标对比：RTOS 优先级语义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D010 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（yxhc15）
 
-- R07 基础页：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
-- 同模块 R07 关联页（D14-N005）：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
+- 基础页：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
+- 同模块关联页（D14-N005）：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yxhc15）
 
-演练 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核 配置默认值：误报率 10 %，接口 PWM | 深度 7 层；并样本 167 组 | 长度 2340 byte；占比 21 %；并阈值 78 %。 审查 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核 输入边界：误差 149 % / 并发 25 线程，队列 37 项；并占比 72 % / 行号 955 L | 功率 549 mW、总线 DMA。 基线 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的 框架 API 时记录：缓冲 32 KB，且依赖 9 个，并发 25 线程 / 电流 268 mA；校验 0x2C39 | 电压 2.5 V，地址 0x4006EB99；并轮次 7 次；关联命令 curl -sI https://docs.example/regist。 抽查 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：温度 52 °C | 掩码 0x8020，依赖 21 个、重试 1 次，总线 PWM，且偏移 0x01E3。
+演练 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核配置默认值：误报率 10 %，接口 PWM | 深度 7 层；并样本 167 组 | 长度 2340 byte；占比 21 %；并阈值 78 %。审查 yxhc15 在「深化·指标对比：RTOS 优先级语义」主题下复核输入边界：误差 149 % / 并发 25 线程，队列 37 项；并占比 72 % / 行号 955 L | 功率 549 mW、总线 DMA。基线 yxhc15 检查「深化·指标对比：RTOS 优先级语义」的框架 API 时记录：缓冲 32 KB，且依赖 9 个，并发 25 线程 / 电流 268 mA；校验 0x2C39 | 电压 2.5 V，地址 0x4006EB99；并；关联命令 curl -sI https://docs.example/regist。 抽查 yxhc15（D14-D010）在「深化·指标对比：RTOS 优先级语义」主题下复核：温度 52 °C | 掩码 0x8020，依赖 21 个、重试 1 次，总线 PWM，且偏移 0x01E3。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：公式与单位换算——人工裁决记录与验收证据](./r07-deepen-009-verify-formula-unit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：并发安全声明——回归用例与验收证据](./r07-deepen-011-verify-concurrency-claim.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战——抓包/串口命令审批与沙箱"
-description: "抓包/串口命令审批与沙箱：围绕「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」补充 GNSS/NFC/ESP-NOW 外设联调 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r05", "维护与误区", "深化", "r05-独立深化", "gnss-nfc", "topic/gnss", "topic/nfc"]
+title: "深化：过期价格/许可清理：GNSS/NFC/ESP-NOW 实战——抓包/串口命令审批与沙箱"
+description: "抓包/串口命令审批与沙箱：围绕「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」补充 GNSS/NFC/ESP-NOW 外设联调场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d20-maintenance-antipatterns/r05-006-stale-price-license.md"
 sources:
   - "NMEA 0183 标准说明 · https://www.nmea.org/nmea-0183.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF SPI Master 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战——抓包/串口命令审批与沙箱
+# 过期价格/许可清理：GNSS/NFC/ESP-NOW 实战——抓包/串口命令审批与沙箱
 
-「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D20-deepen-006）。 本页按 抓包/串口命令审批与沙箱 组织：验收命令为 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，通过标准为「价格含来源/日期」，核验日期 2026-12-16；算例口径 种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。
+「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW 实战——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D20-deepen-006）。本页按抓包/串口命令审批与沙箱组织：验收命令为 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，通过标准为「价格含来源/日期」，核验日期 2026-12-16；算例口径种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。
 
 ## 场景事实卡：深化：过期价格/许可清理：GNSS…（D20-deepen-006）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | GNSS/NFC/ESP-NOW 外设联调 · 记录 D20-deepen-006 |
-| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战」补充 GNSS/NFC/ESP-NOW 外设联调 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D20-deepen-006 |
+| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「过期价格/许可清理：GNSS/NFC/ESP-NOW 实战」补充 GNSS/NFC/ESP-NOW 外设联调场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D20-deepen-006 |
 | 关键参数/锚点 | GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… · 记录 D20-deepen-006 |
 | 寄存器/环境/约束 | NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06… · 记录 D20-deepen-006 |
 | 主验证命令 | `grep -rnE 'MIT 许可\|75\+\|旧套餐名' docs/ai-coding/ \| head -20` · 记录 D20-deepen-006 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D20-deepen-006）
 - **事实 7：** NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D20-deepen-006）
 - **事实 8：** NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D20-deepen-006）
-- **事实 9：** 清理文档中过期的价格档位、许可描述与套餐名称：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D20-deepen-006）
+- **事实 9：** 清理文档中过期的价格档位、许可描述与套餐名称：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D20-deepen-006）
 - **事实 10：** 种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）（D20-deepen-006）
 
 ## 工程边界与上下文：深化：过期价格/许可清理：GNSS…（D20-deepen-006）
 
-「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战——抓包/串口命令审批与沙箱」是 D20-deepen-006 的核心记录：对象 GNSS/NFC/ESP-NOW 外设联调，方法 抓包/串口命令审批与沙箱，所有数值均标注来源/测试条件，种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。（记录 S0829-8282/1） 如果 NMEA 0183 标准说明 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S0829-8282/2）
+「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW 实战——抓包/串口命令审批与沙箱」是 D20-deepen-006 的核心记录：对象 GNSS/NFC/ESP-NOW 外设联调，方法抓包/串口命令审批与沙箱，所有数值均标注来源/测试条件，种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。（记录 S0829-8282/1） 如果 NMEA 0183 标准说明的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S0829-8282/2）
 
-记录 D20-deepen-006 的关键前提：典型故障现象：NMEA 校验和错误被丢弃；对应 S0829-8282 的证据文件。 记录 D20-deepen-006 的关键前提：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47；对应 S0829-8282 的证据文件。 把以下内容写入 D20-deepen-006 的复现记录：日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47（S0829-8282）。
+记录 D20-deepen-006 的关键前提：典型故障现象：NMEA 校验和错误被丢弃；对应 S0829-8282 的证据文件。记录 D20-deepen-006 的关键前提：日志样例：＄GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47；对应 S0829-8282 的证据文件。把以下内容写入 D20-deepen-006 的复现记录：日志样例：E (900) nmea: checksum mismatch got=0x2A expected=0x47（S0829-8282）。
 
-执行 抓包/串口命令审批与沙箱 时注意：生成价格/许可关键词命中清单；最终由 D20-deepen-006 的清单核验（S0829-8282）。 面向 GNSS/NFC/ESP-NOW 外设联调，按工具/模型整理官方当前价格/许可/套餐，标注访问日期。（D20-deepen-006）；若偏差超阈值，按 D20-deepen-006 的步骤回退（S0829-8282）。 编号 S0829-8282（D20-deepen-006）的算例条件：CRC16=0x122D，帧长 117 B，信号 -44 dBm，重试退避 16 s，预算 1149+469 token（USD 0.000908）。
+执行抓包/串口命令审批与沙箱时注意：生成价格/许可关键词命中清单；最终由 D20-deepen-006 的清单核验（S0829-8282）。面向 GNSS/NFC/ESP-NOW 外设联调，按工具/模型整理官方当前价格/许可/套餐，标注访问日期。（D20-deepen-006）；若偏差超阈值，按 D20-deepen-006 的步骤回退（S0829-8282）。编号 S0829-8282（D20-deepen-006）的算例条件：CRC16=0x122D，帧长 117 B，信号 -44 dBm，重试退避 16 s，预算 1149+469 token（USD 0.000908）。
 
-团队复用时把本页的检查清单和模板放入 GNSS/NFC/ESP-NOW 外设联调 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战——抓包/串口命令审批与沙箱」）。（记录 S0829-8282/3） 本页算例/预算口径：种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0829-8282/4）
+团队复用时把本页的检查清单和模板放入 GNSS/NFC/ESP-NOW 外设联调的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW 实战——抓包/串口命令审批与沙箱」）。（记录 S0829-8282/3） 本页算例/预算口径：种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0829-8282/4）
 
-在 D20-deepen-006 的核查（编号 S0829-8282）中，区分客户端开源许可与模型/服务商业条款（如 opencode 以官方仓库 LICENSE 为准）。（D20-deepen-006）。 在 GNSS/NFC/ESP-NOW 外设联调 任务里，NMEA 0183 语句以 ＄ 起始，* 后跟 2 位十六进制 XOR 校验（对 ＄ 与 * 之间的字符逐字节异或），以 CRLF 结束，句子通常 ≤82 字符。（D20-deepen-006），随后用 D20-deepen-006/S0829-8282 的记录对照预期。 具体到 D20-deepen-006：NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D20-deepen-006）。 记录 D20-deepen-006/S0829-8282 的示例参数：117 B 帧、0x122D 校验、-44 dBm、16 s 退避、1149/469 token（USD 0.000908）。
+在 D20-deepen-006 的核查（编号 S0829-8282）中，区分客户端开源许可与模型/服务商业条款（如 opencode 以官方仓库 LICENSE 为准）。（D20-deepen-006）。在 GNSS/NFC/ESP-NOW 外设联调任务里，NMEA 0183 语句以 ＄ 起始，* 后跟 2 位十六进制 XOR 校验（对 ＄ 与 * 之间的字符逐字节异或），以 CRLF 结束，句子通常 ≤82 字符。（D20-deepen-006），随后用 D20-deepen-006/S0829-8282 的记录对照预期。具体到 D20-deepen-006：NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D20-deepen-006）。记录 D20-deepen-006/S0829-8282 的示例参数：117 B 帧、0x122D 校验、-44 dBm、16 s 退避、1149/469 token（USD 0.000908）。
 
-页面 D20-deepen-006 以 GNSS/NFC/ESP-NOW 外设联调 为中心，不做范围外改动；主线 抓包/串口命令审批与沙箱，种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。（记录 S0829-8282/5） 本页 D20-deepen-006 的种子算例（S0829-8282）：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（USD 0.000908）。 遗留项须写清影响范围、临时绕过方式与到期复查日；D20-deepen-006 记录不得只留结论。（记录 S0829-8282/6）
+页面 D20-deepen-006 以 GNSS/NFC/ESP-NOW 外设联调为中心，不做范围外改动；主线抓包/串口命令审批与沙箱，种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。（记录 S0829-8282/5） 本页 D20-deepen-006 的种子算例（S0829-8282）：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（USD 0.000908）。遗留项须写清影响范围、临时绕过方式与到期复查日；D20-deepen-006 记录不得只留结论。（记录 S0829-8282/6）
 
-复核 D20-deepen-006 时逐字确认：清理文档中过期的价格档位、许可描述与套餐名称：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D20-deepen-006）（S0829-8282）。 针对 抓包/串口命令审批与沙箱 的落地：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV 0x03、短长度/0xFF 长长度；ESP-NOW 2.4 GHz 250 字节载荷、同信道；把 D20-deepen-006 的判定结果写入 S0829-8282。 具体到 D20-deepen-006：GNSS 冷启动 30–120 s、热启动 1–10 s、1 PPS；NFC 轮询 100–300 ms、读卡距离 <4 cm；ESP-NOW 发送回调 1–10 ms、无连接重试由应用实现。
+复核 D20-deepen-006 时逐字确认：清理文档中过期的价格档位、许可描述与套餐名称：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D20-deepen-006）（S0829-8282）。针对抓包/串口命令审批与沙箱的落地：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV 0x03、短长度/0xFF 长长度；ESP-NOW 2.4 GHz 250 字节载荷、同信道；把 D20-deepen-006 的判定结果写入 S0829-8282。具体到 D20-deepen-006：GNSS 冷启动 30–120 s、热启动 1–10 s、1 PPS；NFC 轮询 100–300 ms、读卡距离 <4 cm；ESP-NOW 发送回调 1–10 ms、无连接重试由应用实现。
 
 ## 实践要点速览（8 条）（D20-deepen-006）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 的退出码/摘要，再决定是否修改配置或代码。 记录 D20-deepen-006：对象 GNSS/NFC/ESP-NOW 外设联调，方法 抓包/串口命令审批与沙箱，验收命令 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 NMEA 0183 标准说明，噪声日志先裁剪并保留行号。 本页输入标识 stale-price-license-capture-perm，来源锚点 NMEA 0183 标准说明，算例/预算 种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。
-3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。 核验口径 D20-deepen-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D20-deepen-006：先执行 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D20-deepen-006）：价格含来源/日期；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D20-deepen-006）：复制旧文章价格；次级风险 开源许可与服务条款混淆。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D20-deepen-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D20-deepen-006）：下次重跑 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 的退出码/摘要，再决定是否修改配置或代码。记录 D20-deepen-006：对象 GNSS/NFC/ESP-NOW 外设联调，方法抓包/串口命令审批与沙箱，验收命令 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 NMEA 0183 标准说明，噪声日志先裁剪并保留行号。本页输入标识 stale-price-license-capture-perm，来源锚点 NMEA 0183 标准说明，算例/预算种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908）。
+3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。核验口径 D20-deepen-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D20-deepen-006：先执行 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D20-deepen-006）：价格含来源/日期；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D20-deepen-006）：复制旧文章价格；次级风险开源许可与服务条款混淆。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D20-deepen-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D20-deepen-006）：下次重跑 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D20-deepen-006）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 抓包/串口命令审批与沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D20-deepen-006）（补充：见「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW R05 实战——抓包/串口命令审批与沙箱」）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与抓包/串口命令审批与沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D20-deepen-006）（补充：见「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW 实战——抓包/串口命令审批与沙箱」）。
 
 ```bash
 grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D20-deepen-006）
 
-- **误区 1：** 把「复制旧文章价格」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D20-deepen-006）。 纠正：开源许可与服务条款混淆（记录 D20-deepen-006）。
-- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D20-deepen-006）。 纠正：只改新页不修旧页（记录 D20-deepen-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 开源许可与服务条款混淆，必须保留失败输出与 diff（D20-deepen-006）。 纠正：修订无日期/来源（记录 D20-deepen-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908） 仅作口径说明，上板需仪器与环境记录（D20-deepen-006）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D20-deepen-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D20-deepen-006）。 纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D20-deepen-006）。
+- **误区 1：** 把「复制旧文章价格」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D20-deepen-006）。纠正：开源许可与服务条款混淆（记录 D20-deepen-006）。
+- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D20-deepen-006）。纠正：只改新页不修旧页（记录 D20-deepen-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖开源许可与服务条款混淆，必须保留失败输出与 diff（D20-deepen-006）。纠正：修订无日期/来源（记录 D20-deepen-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 829 示例：帧长 117 B、CRC16=0x122D、RSSI -44 dBm、退避 16 s、输入约 1149 token/输出约 469 token（示例单价折算 USD 0.000908） 仅作口径说明，上板需仪器与环境记录（D20-deepen-006）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D20-deepen-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D20-deepen-006）。纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D20-deepen-006）。
 
 ## 放行检查（D20-deepen-006）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 室外 GNSS 1 Hz 稳定输出且校验误差 0（D20-deepen-006）
 - [ ] NMEA 解析纬度/经度误差 <1e-4°（D20-deepen-006）
 - [ ] 已保存 `grep -rnE 'MIT 许可|75\+|旧套餐名' docs/ai-coding/ | head -20` 的原始输出、退出码与版本/日期（2026-12-16）（D20-deepen-006）
-- [ ] 已核对 NMEA 0183 标准说明 的适用版本/章节并标注来源（D20-deepen-006）
+- [ ] 已核对 NMEA 0183 标准说明的适用版本/章节并标注来源（D20-deepen-006）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D20-deepen-006）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D20-deepen-006）
 
 ## 延伸阅读（D20-deepen-006）
 
-- R05 基础页：[r05-006-stale-price-license.md](r05-006-stale-price-license.md)
+- 基础页：[r05-006-stale-price-license.md](r05-006-stale-price-license.md)
 - 同模块关联：[r05-deepen-008-sdk-version-watch-routing-context.md](r05-deepen-008-sdk-version-watch-routing-context.md)
 - 跨模块阅读 D03：[r05-001-wifi-provision-prd.md](../d03-spec-driven/r05-001-wifi-provision-prd.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D20-deepen-006）
 
-以下来源用于「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW…」R05 口径核对（记录 D20-deepen-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：过期价格/许可清理：GNSS/NFC/ESP-NOW…」 口径核对（记录 D20-deepen-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-deepen-006）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-deepen-006）
 - ESP-IDF ESP-NOW 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-deepen-006）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-deepen-006）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D20-deepen-006）
+
+---
+
+**上一篇**：[OTA 升级项目文档死链与来源审计指南——网络出口、代理与离线回退](./r05-deepen-005-dead-link-audit-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT 3.1.1/5 over TLS 联网与重连场景下的抓包/调试工具升级——MCP](./r05-deepen-007-capture-tool-upgrade-mcp-perm.md)

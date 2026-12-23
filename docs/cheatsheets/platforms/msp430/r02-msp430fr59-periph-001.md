@@ -1,18 +1,16 @@
 ---
-title: "MSP430FR59xx 外设/寄存器速查表：Timer_A/B CCR 与 OUTMOD 配置（MSP430FR5969 · R02-001）"
-description: "MSP430FR59xx 外设/寄存器速查表：Timer_A/B CCR 与 OUTMOD 配置；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430FR59xx 外设/寄存器速查表：Timer_A/B CCR 与 OUTMOD 配置（MSP430FR5969）"
+description: "MSP430FR59xx 外设/寄存器速查表：Timer_A/B CCR 与 OUTMOD 配置；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430fr59"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430fr59"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5969 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 外设/寄存器速查表：Timer_A/B CCR 与 OUTMOD 配置（MSP430FR5969 · R02-001）
+# MSP430FR59xx 外设/寄存器速查表：Timer_A/B CCR 与 OUTMOD 配置（MSP430FR5969）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · Timer_A/B CCR 与 OUTMOD 设定**：WDT_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（Timer_A/B CCR 与 OUTMOD 设置）**：禁止把其他系列寄存器/位域套用到 MSP430FR59xx；LPM3.5/LPM4.5 唤醒后程序不运行（向量/复位行为与外设寄存器恢复未处理） 是「Timer_A/B CCR 与 OUTMOD 设置」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **Timer_A/B CCR 与 OUTMOD 设置｜调试观测与读回**：运用 msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c、msp430-objcopy -O ihex firmware.elf firmware.hex 或调试器读回 P1IES/P1IE/P1IFG 与外设状态寄存器；结合 ADC12 输入引脚（P1/P2/P3 模拟复用） 的实测波形/电平判断是设置异常还是电气异常。
-11. **Timer_A/B CCR 与 OUTMOD 设置 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 UCSCTL0–12（FR59xx 时钟系统） 等目标寄存器逐项测试。
+11. **Timer_A/B CCR 与 OUTMOD 设置 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 UCSCTL0–12（FR59xx 时钟系统） 等目标寄存器逐项测试。
 12. **来源与边界说明 · Timer_A/B CCR 与 OUTMOD 设定**：核验日期 2026-12-16；参照 MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验） 与 TI MSP430FR5969 Datasheet SLAS704（Ports/Timer_A/B/FRAM/WDT/LPM）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · MSP430FR5969 · R02-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · MSP430FR5969 · 
  * 主题: Timer_A/B CCR 与 OUTMOD 配置 | 焦点: P1IES/P1IE/P1IFG */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -79,7 +77,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 MSP430FR59xx（MSP430FR5969）的「Timer_A/B CCR 与 OUTMOD 设置」时，把 P1IES/P1IE/P1IFG 作为入口、PMMCTL0/PMMCTL1 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430FR59xx（MSP430FR5969）的「Timer_A/B CCR 与 OUTMOD 设置」时，把 P1IES/P1IE/P1IFG 作为入口、PMMCTL0/PMMCTL1 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「Timer_A/B CCR 与 OUTMOD 设置」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（MSP430FR5969）：围绕「Timer_A/B CCR 与 OUTMOD 设置」在 P1IES/P1IE/P1IFG 上搭建最小复验，记录 `msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c` 的输出，并比对 `P1DIR/P1OUT/P1IN/P1REN/P1SEL/P1SEL0/P1SEL1` 的读回值。
-- 任务 B：以 PMMCTL0/PMMCTL1 作交叉复核，对照 `FRCTL0` 与 `PORT2_VECTOR` 复核周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 PMMCTL0/PMMCTL1 作交叉复核，对照 `FRCTL0` 与 `PORT2_VECTOR` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「WDT 复位（未喂狗）」边界场景，按本篇定位步骤排查并用 `msp430-size firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | MSP430FR59xx | MSP430FR5969
+#  复核命令单 | MSP430FR59xx | MSP430FR5969
 # 主题: Timer_A/B CCR 与 OUTMOD 配置 | 焦点: P1IES/P1IE/P1IFG
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug rf2500 'prog firmware.elf'
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-msp430fr59-periph-002.md)
+- [相关速查表：（同系列同表型）](./r02-msp430fr59-periph-002.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 错误码速查表：中断不进与中断风暴（MSP-EXP430FR5969 L](./r02-msp430fr59-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 外设/寄存器速查表：Timer_B 影子寄存器与故障保护（MSP430](./r02-msp430fr59-periph-002.md)

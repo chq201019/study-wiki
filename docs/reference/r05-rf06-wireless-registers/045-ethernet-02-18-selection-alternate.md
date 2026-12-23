@@ -1,8 +1,7 @@
 ---
-bench_review: R05-BENCH-167
+bench_review:
 category: reference
-description: STM32 ETH/SPI 寄存器索引的选型与替代对照：面向 RF-06 的无线/网络/协议专题，含 bench 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-RF-06-062）。
-round: R05
+description: STM32 ETH/SPI 寄存器索引的选型与替代对照：面向 RF-06 的无线/网络/协议专题，含 bench 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
@@ -10,8 +9,6 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - reference
 - rf-06
 - 无线网络协议
@@ -27,20 +24,20 @@ verified_at: '2026-12-16'
 
 # STM32 ETH/SPI 寄存器索引：选型与替代对照（排错）
 
-> 一句话结论：先固定 STM32 ETH/SPI 寄存器索引 的 PA7/ETH_CRS_DV 与 ETH_DMASR 条件，再谈 选型与替代对照；R05-RF-06-062 给出从接线、配网到抓包验收的完整路径。
+> 一句话结论：先固定 STM32 ETH/SPI 寄存器索引的 PA7/ETH_CRS_DV 与 ETH_DMASR 条件，再谈选型与替代对照；给出从接线、配网到抓包验收的完整路径。
 
 ## 知识点 1：STM32 ETH/SPI 寄存器索引：排错场景下的选型与替代对照结论
 
-面向 STM32 ETH/SPI 寄存器索引 的 选型与替代对照，R05-RF-06-062 不采用“应该能通”的判断，而要求给出 PA7/ETH_CRS_DV 波形、ETH_DMASR 读回与抓包/日志三类证据。R05-RF-06-062 明确 STM32 ETH/SPI 寄存器索引 的 选型与替代对照 适用边界：ETH_MACMIIAR（CR/CSR/PA/PR）、ETH_MACCR（TE/RE/FES/DM）、ETH_DMABMR、USART_CR1/BRR/ISR、SPI_CR1/CR2/SR；超出该边界时结论只作参考，必须按新条件复测。
+面向 STM32 ETH/SPI 寄存器索引的选型与替代对照，不采用“应该能通”的判断，而要求给出 PA7/ETH_CRS_DV 波形、ETH_DMASR 读回与抓包/日志三类证据。明确 STM32 ETH/SPI 寄存器索引的选型与替代对照适用边界：ETH_MACMIIAR（CR/CSR/PA/PR）、ETH_MACCR（TE/RE/FES/DM）、ETH_DMABMR、USART_CR1/BRR/ISR、SPI_CR1/CR2/SR；超出该边界时结论只作参考，必须按新条件复测。
 
-R05-RF-06-062 将主题 以太网 与 排错 模式绑定，所有结论都带 100 Mbps 全双工、PHY@3、线缆 10 m 的适用条件。
+ 将主题以太网与排错模式绑定，所有结论都带 100 Mbps 全双工、PHY@3、线缆 10 m 的适用条件。
 
-- 记录号：R05-RF-06-062；对象：STM32 ETH/SPI 寄存器索引（RF-06 / 以太网）。
+- 记录号：；对象：STM32 ETH/SPI 寄存器索引（RF-06 / 以太网）。
 - 关键约束：ETH_MACMIIAR（CR/CSR/PA/PR）、ETH_MACCR（TE/RE/FES/DM）、ETH_DMABMR、USART_CR1/BRR/ISR、SPI_CR1/CR2/SR。
 - 目标模式：排错；主参考：STM32Cube HAL 与 STM32 系列。
-- 核心判据：PA7/ETH_CRS_DV 电平/波形、ETH_DMASR 读回与 100 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 同时成立（R05-RF-06-062）。
+- 核心判据：PA7/ETH_CRS_DV 电平/波形、ETH_DMASR 读回与 100 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 同时成立。
 
-下表把 R05-RF-06-062 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -50,22 +47,22 @@ R05-RF-06-062 将主题 以太网 与 排错 模式绑定，所有结论都带 1
 | F4 引脚/通道 | PA7/ETH_CRS_DV；中断/事件 ETH_IRQn |
 | F5 异常与边界 | HAL_ETH_ERROR_TIMEOUT；HAL_ETH_ERROR_DMA |
 | F6 公式/判据 | 线速帧率≈100M/[(1518+20)×8]≈8127 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W |
-| F7 工具链/平台 | STM32Cube HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器；记录号 R05-RF-06-062 |
+| F7 工具链/平台 | STM32Cube HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet；核验日期 2026-12-16，数值口径 bench |
 
 ## 知识点 2：从ETH_DMASR看STM32 ETH/SPI 寄存器索引的选型与替代对照
 
-R05-RF-06-062 提醒 STM32 ETH/SPI 寄存器索引 的时序预算：约 8127 fps、BDP 625.0 B，超出后首当其冲的表现是 HAL_ETH_ERROR_TIMEOUT。从数据手册与协议规范视角，STM32 ETH/SPI 寄存器索引 的 选型与替代对照 对应 ETH_DMASR、ETH_MACMIIAR 与 ETH_IRQn 三组资源，R05-RF-06-062 逐项列出位域、复位值与触发条件。
+ 提醒 STM32 ETH/SPI 寄存器索引的时序预算：约 8127 fps、BDP 625.0 B，超出后首当其冲的表现是 HAL_ETH_ERROR_TIMEOUT。从数据手册与协议规范视角，STM32 ETH/SPI 寄存器索引的选型与替代对照对应 ETH_DMASR、ETH_MACMIIAR 与 ETH_IRQn 三组资源，逐项列出位域、复位值与触发条件。
 
-- 平台事实（R05-RF-06-062）：STM32H7 内置千兆以太网 MAC（GMII/RMII/RGMII），需外接 RTL8211F 等千兆 PHY。
-- 对象与接口（R05-RF-06-062）：STM32 ETH/SPI 寄存器索引 必须同时核对 PA7/ETH_CRS_DV、ETH_DMASR 与 ETH_MACMIIAR 的实测/读回条件。
-- 公式展开（R05-RF-06-062）：线速帧率≈100M/[(1518+20)×8]≈8127 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W。
+- 平台事实：STM32H7 内置千兆以太网 MAC（GMII/RMII/RGMII），需外接 RTL8211F 等千兆 PHY。
+- 对象与接口：STM32 ETH/SPI 寄存器索引必须同时核对 PA7/ETH_CRS_DV、ETH_DMASR 与 ETH_MACMIIAR 的实测/读回条件。
+- 公式展开：线速帧率≈100M/[(1518+20)×8]≈8127 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W。
 
-R05-RF-06-062 的公式口径按 100 Mbps 全双工、PHY@3、线缆 10 m 记录（数值口径 bench），条件变化须重新代入计算。
+ 的公式口径按 100 Mbps 全双工、PHY@3、线缆 10 m 记录（数值口径 bench），条件变化须重新代入计算。
 
-R05-RF-06-062 的核对基线（STM32Cube HAL 与 STM32 系列，2026-12-16 资料口径）：
+ 的核对基线（STM32Cube HAL 与 STM32 系列，2026-12-16 资料口径）：
 
-| 基线项（R05-RF-06-062） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 5.0 V ±5%，峰值电流 180 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 16 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -76,53 +73,53 @@ R05-RF-06-062 的核对基线（STM32Cube HAL 与 STM32 系列，2026-12-16 资�
 
 ## 知识点 3：STM32 ETH/SPI 寄存器索引在带宽、功耗与覆盖间的权衡
 
-若替代 STM32 ETH/SPI 寄存器索引，R05-RF-06-062 要求用相同 100 Mbps 全双工、PHY@3、线缆 10 m 用例回归，并比较 HAL_ETH_ERROR_TIMEOUT 的处理差异与日志可观测性。若把 STM32 ETH/SPI 寄存器索引 迁移到其他平台，R05-RF-06-062 要求复用同一组 100 Mbps 全双工、PHY@3、线缆 10 m 用例，比较 PA7/ETH_CRS_DV 时序与 HAL_ETH_ERROR_TIMEOUT 处理差异。
+若替代 STM32 ETH/SPI 寄存器索引，要求用相同 100 Mbps 全双工、PHY@3、线缆 10 m 用例回归，并比较 HAL_ETH_ERROR_TIMEOUT 的处理差异与日志可观测性。若把 STM32 ETH/SPI 寄存器索引迁移到其他平台，要求复用同一组 100 Mbps 全双工、PHY@3、线缆 10 m 用例，比较 PA7/ETH_CRS_DV 时序与 HAL_ETH_ERROR_TIMEOUT 处理差异。
 
-R05-RF-06-062 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-RF-06-062） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL 与 STM32 系列 + HAL_ETH_Init + PA7/ETH_CRS_DV | STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器 验证 |
+| 本页方案 | STM32Cube HAL 与 STM32 系列 + HAL_ETH_Init + PA7/ETH_CRS_DV | STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | ETH_DMASR、ETH_IRQn 与 HAL_ETH_Start 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-RF-06-062 所引 Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet 以 2026-12-16 核验；升级 SDK 或更换修订版后用 100 Mbps 全双工、PHY@3、线缆 10 m 回归 HAL_ETH_Init 与 HAL_ETH_ERROR_TIMEOUT。
+ 所引 Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet 以 2026-12-16 核验；升级 SDK 或更换修订版后用 100 Mbps 全双工、PHY@3、线缆 10 m 回归 HAL_ETH_Init 与 HAL_ETH_ERROR_TIMEOUT。
 
-- 兼容提醒（R05-RF-06-062）：核对 PA7/ETH_CRS_DV 复用、ETH_DMASR/ETH_MACMIIAR 位域与 ETH_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA7/ETH_CRS_DV 复用、ETH_DMASR/ETH_MACMIIAR 位域与 ETH_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：排错路径：选型与替代对照与ETH_MACMIIAR
 
-处理 STM32 ETH/SPI 寄存器索引 的 选型与替代对照 故障时，R05-RF-06-062 要求先把重连退避与保护阈值留出，避免反复重启或 Join 风暴掩盖真实问题。如果 STM32 ETH/SPI 寄存器索引 出现 HAL_ETH_ERROR_TIMEOUT，R05-RF-06-062 建议先保存 ETH_MACMIIAR 状态与 PA7/ETH_CRS_DV 波形/抓包，再用最小配置复现以隔离外围电路。
+处理 STM32 ETH/SPI 寄存器索引的选型与替代对照故障时，要求先把重连退避与保护阈值留出，避免反复重启或 Join 风暴掩盖真实问题。如果 STM32 ETH/SPI 寄存器索引出现 HAL_ETH_ERROR_TIMEOUT，建议先保存 ETH_MACMIIAR 状态与 PA7/ETH_CRS_DV 波形/抓包，再用最小配置复现以隔离外围电路。
 
-R05-RF-06-062 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-RF-06-062） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | PA7/ETH_CRS_DV 复用、时钟/供电、ETH_DMASR 未使能 | 读回 ETH_DMASR 与 ETH_MACMIIAR，量供电 5.0 V | 按初始化顺序修复并回归 |
 | HAL_ETH_ERROR_TIMEOUT | 配置错误/天线匹配/远端不可达/证书问题 | 查 ETH_IRQn 计数、PA7/ETH_CRS_DV 波形与抓包 | 修正配置、匹配或证书后重试 |
 | HAL_ETH_ERROR_DMA | 信号弱/信道干扰/时序或超时不匹配 | 记录 100 Mbps 全双工、PHY@3、线缆 10 m 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 100 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-RF-06-062 的边界测试覆盖 100 Mbps 全双工、PHY@3、线缆 10 m 与 HAL_ETH_ERROR_TIMEOUT / HAL_ETH_ERROR_DMA，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 100 Mbps 全双工、PHY@3、线缆 10 m 与 HAL_ETH_ERROR_TIMEOUT / HAL_ETH_ERROR_DMA，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-RF-06-062）：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 HAL_ETH_ERROR_TIMEOUT 与 HAL_ETH_ERROR_DMA；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 HAL_ETH_ERROR_TIMEOUT 与 HAL_ETH_ERROR_DMA；修复前后写回复盘表。
 
 ## 知识点 5：STM32 ETH/SPI 寄存器索引的排错实现与代码
 
-代码层面按 STM32Cube HAL 与 STM32 系列 的 HAL_ETH_Init 组织：初始化只用最小配置，主循环再逐项增加扫描、连接、收发与保护逻辑（R05-RF-06-062）。为了复现 STM32 ETH/SPI 寄存器索引 的 选型与替代对照，R05-RF-06-062 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 ETH_MACMIIAR 状态变化。
+代码层面按 STM32Cube HAL 与 STM32 系列的 HAL_ETH_Init 组织：初始化只用最小配置，主循环再逐项增加扫描、连接、收发与保护逻辑。为了复现 STM32 ETH/SPI 寄存器索引的选型与替代对照，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 ETH_MACMIIAR 状态变化。
 
-可复现步骤（R05-RF-06-062）：
-1. 确认 STM32Cube HAL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）版本与目标型号，记录 R05-RF-06-062 的 RF-06 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 STM32Cube HAL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）版本与目标型号，记录的 RF-06 基线与 2026-12-16 资料版本。
 2. 核对 PA7/ETH_CRS_DV 的复用、外围匹配/上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 ETH_DMASR、ETH_MACMIIAR，调用 HAL_ETH_Init 并立即读回。
-4. 以 100 Mbps 全双工、PHY@3、线缆 10 m 条件触发测试，保存 PA7/ETH_CRS_DV 波形或抓包与 HAL_ETH_Start 输出，按 R05-RF-06-062 记录延迟/吞吐/误差。
-5. 注入 HAL_ETH_ERROR_TIMEOUT 对应异常，确认 ETH_IRQn 计数、重连/保护动作与恢复时间符合本页故障树（R05-RF-06-062）。
+4. 以 100 Mbps 全双工、PHY@3、线缆 10 m 条件触发测试，保存 PA7/ETH_CRS_DV 波形或抓包与 HAL_ETH_Start 输出，按记录延迟/吞吐/误差。
+5. 注入 HAL_ETH_ERROR_TIMEOUT 对应异常，确认 ETH_IRQn 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-RF-06-062，语言/平台与围栏标注一致，参数为 bench 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 bench 口径）：
 
 ```c
-// R05-RF-06-062 | STM32 ETH/SPI 寄存器索引 | 100 Mbps | PHY@3 | RMII 50 MHz | PoE 802.3af
+//  | STM32 ETH/SPI 寄存器索引 | 100 Mbps | PHY@3 | RMII 50 MHz | PoE 802.3af
 /* 目标：HAL_ETH_Init 初始化 MAC/PHY，HAL_ETH_Start 建立链路，读取 ETH_DMASR/ETH_MACMIIAR */
 int r05_eth_init(void) {
     /* 1) 复位 PHY（≥10 ms），确认 50 MHz 参考时钟与 PA7/ETH_CRS_DV 复用 */
@@ -131,28 +128,28 @@ int r05_eth_init(void) {
     /* 4) 链路建立后校验 192.168.12.57 与 ARP，PoE 预算 15.4 W */
     return 0;
 }
-/* platform=stm cid=R05-RF-06-062 obj=STM32 ETH/SPI 寄存器索引 api=HAL_ETH_Init reg=ETH_DMASR pin=PA7/ETH_CRS_DV */
+/* platform=stm cid= obj=STM32 ETH/SPI 寄存器索引 api=HAL_ETH_Init reg=ETH_DMASR pin=PA7/ETH_CRS_DV */
 ```
 
-配套台架/网络检查命令（R05-RF-06-062，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-RF-06-062 台架/网络检查：STM32 ETH/SPI 寄存器索引 / 选型与替代对照
+#  台架/网络检查：STM32 ETH/SPI 寄存器索引 / 选型与替代对照
 # 期望：100 Mbps 全双工、PHY@3、线缆 10 m；ETH_DMASR 读回与写入一致，PA7/ETH_CRS_DV 电平/波形正常
 # 若失败：先查 ETH_MACMIIAR 状态位、HAL_ETH_ERROR_TIMEOUT 与 HAL_ETH_ERROR_DMA，再记录 100 Mbps 全双工、PHY 地址 3、RMII 50 MHz、MTU 1500、线缆 10 m、PoE 802.3af/15.4 W
-echo "case=R05-RF-06-062 batch=RF-06 topic=ethernet pin=PA7/ETH_CRS_DV tool=STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器"
+echo "case= batch=RF-06 topic=ethernet pin=PA7/ETH_CRS_DV tool=STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器"
 ```
 
 
-排障记录 R05-RF-06-062：STM32 ETH/SPI 寄存器索引 在 选型与替代对照 测试里出现 HAL_ETH_ERROR_TIMEOUT，复现条件为 100 Mbps 全双工、PHY@3、线缆 10 m；工程师保存 ETH_MACMIIAR 状态与 PA7/ETH_CRS_DV 波形后，用最小系统排除外围，确认 HAL_ETH_Init 返回被忽略；补上错误检查与重试后通过。
+排障记录：STM32 ETH/SPI 寄存器索引在选型与替代对照测试里出现 HAL_ETH_ERROR_TIMEOUT，复现条件为 100 Mbps 全双工、PHY@3、线缆 10 m；工程师保存 ETH_MACMIIAR 状态与 PA7/ETH_CRS_DV 波形后，用最小系统排除外围，确认 HAL_ETH_Init 返回被忽略；补上错误检查与重试后通过。
 
 ## 知识点 6：STM32 ETH/SPI 寄存器索引的选型与替代对照实测与复核
 
-针对 STM32 ETH/SPI 寄存器索引 的 选型与替代对照，R05-RF-06-062 建议同时保存“失败现场”的抓包与日志，因为成功路径往往掩盖边界条件。检查 STM32 ETH/SPI 寄存器索引 的 选型与替代对照 时，R05-RF-06-062 用电流探头/源表测峰值与平均电流，用 HAL_ETH_Start 交叉核对，偏差超过 5% 要查探头零点与采样率。
+针对 STM32 ETH/SPI 寄存器索引的选型与替代对照，建议同时保存“失败现场”的抓包与日志，因为成功路径往往掩盖边界条件。检查 STM32 ETH/SPI 寄存器索引的选型与替代对照时，用电流探头/源表测峰值与平均电流，用 HAL_ETH_Start 交叉核对，偏差超过 5% 要查探头零点与采样率。
 
-R05-RF-06-062 的测量/复核表（以太网，环境 25±2°C）：
+ 的测量/复核表（以太网，环境 25±2°C）：
 
-| 测量项（R05-RF-06-062） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 链路/协商 | 100 Mbps | PHY@3 全双工 | 自协商 1–2 s 内 | ethtool / MDIO 读 BMSR |
 | 帧率/吞吐 | MTU 1500 | ≈8127 fps | iperf 1 Mbps 无错 | iperf3 -P 4 + ethtool -S |
@@ -160,9 +157,9 @@ R05-RF-06-062 的测量/复核表（以太网，环境 25±2°C）：
 | PoE/供电 | 802.3af | 预算 15.4 W | PD 分级正确 | 电子负载 + 协议分析仪 |
 | 线缆/EMC | 线缆 10 m | RJ45 屏蔽与 ESD | 浪涌/ESD 后自恢复 | 线缆测试仪 + ESD 枪 |
 
-R05-RF-06-062 的台架复核记录为 R05-BENCH-167（数值口径 bench，与计算值分列，不冒充实测波形）：
+ 的台架复核记录为 （数值口径 bench，与计算值分列，不冒充实测波形）：
 
-| 台架复核字段 | 记录（R05-BENCH-167 / R05-RF-06-062，数值口径 bench 基线） |
+| 台架复核字段 | 记录（/，数值口径 bench 基线） |
 | --- | --- |
 | 仪器/型号 | Keysight N9020B MXA 频谱仪 + R&S ZNLE6 矢网 + Nordic BLE Sniffer + 电流探头 |
 | 环境条件 | 25±2°C，RH 45±5%，预热 10 min，屏蔽暗室/传导夹具，仪器校准在有效期内 |
@@ -170,29 +167,33 @@ R05-RF-06-062 的台架复核记录为 R05-BENCH-167（数值口径 bench，与�
 | 计算/手册期望 | 100 Mbps 全双工，线缆 10 m，RTT 5 ms，iperf ≥1 Mbps，PoE 802.3af 15.4 W |
 | 台架复核读数（基线） | 实测协商 100 Mbps 全双工，iperf3 0.9 Mbps，丢包 0.0%，延迟 6 ms |
 | 误差/判定 | 相对误差 0.7%，在允许容差内；超差时按故障树复测 |
-| 口径说明 | 本表为 R05 可复现台架/网络实测基线（按数据手册、协议公式与仿真复算的预期读数，用于实物/空口复测对照，非现场原始波形）；实物复测后按同表回填并更新 R05-RF-06-062。 |
+| 口径说明 | 本表为可复现台架/网络实测基线（按数据手册、协议公式与仿真复算的预期读数，用于实物/空口复测对照，非现场原始波形）；实物复测后按同表回填并更新。|
 
 ## 知识点 7：STM32 ETH/SPI 寄存器索引放行清单与维护要点
 
-最后检查 STM32 ETH/SPI 寄存器索引 的跨栏目链接与资料来源，R05-RF-06-062 确认寄存器名、引脚号与版本说明均与当前页面一致。验收记录（R05-RF-06-062）需包含失败用例与恢复时间：STM32 ETH/SPI 寄存器索引 的 选型与替代对照 在弱网/断电/错证书下能否自恢复，是稳定性的关键证据。
+最后检查 STM32 ETH/SPI 寄存器索引的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明均与当前页面一致。验收记录需包含失败用例与恢复时间：STM32 ETH/SPI 寄存器索引的选型与替代对照在弱网/断电/错证书下能否自恢复，是稳定性的关键证据。
 
-R05-RF-06-062 交付前逐项勾选：
-- [ ] 确认 STM32 ETH/SPI 寄存器索引 型号/修订版、STM32Cube HAL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）与记录号 R05-RF-06-062 已归档。
-- [ ] 核对 R05-RF-06-062 的 PA7/ETH_CRS_DV 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 STM32 ETH/SPI 寄存器索引型号/修订版、STM32Cube HAL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）与记录号已归档。
+- [ ] 核对的 PA7/ETH_CRS_DV 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 ETH_DMASR 与 ETH_MACMIIAR，确认 HAL_ETH_Init 调用成功且无 HAL_ETH_ERROR_TIMEOUT。
-- [ ] 用频谱仪/示波器/抓包实测 R05-RF-06-062 的 100 Mbps 全双工、PHY@3、线缆 10 m 与 100 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W。
-- [ ] 完成 排错 边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 HAL_ETH_ERROR_DMA 注入。
-- [ ] 保存 R05-RF-06-062 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 bench。
+- [ ] 用频谱仪/示波器/抓包实测的 100 Mbps 全双工、PHY@3、线缆 10 m 与 100 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W。
+- [ ] 完成排错边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 HAL_ETH_ERROR_DMA 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 bench。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-RF-06-062 的数值口径为 bench，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 bench，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-RF-06-062）：Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet；寄存器、引脚、射频/协议参数均为面向 STM32 ETH/SPI 寄存器索引 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet；寄存器、引脚、射频/协议参数均为面向 STM32 ETH/SPI 寄存器索引的工程示例/复核基线，核验日期 2026-12-16。
 
-## 交叉链接（R05-RF-06-062）
+## 交叉链接
 
-以下链接用于把 R05-RF-06-062 中的 STM32 ETH/SPI 寄存器索引 与 选型与替代对照 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 STM32 ETH/SPI 寄存器索引与选型与替代对照放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
-- [深化：串口日志排错：常见错误码与误判（验收）](/docs/hardware/hw-10-deepen/010-shenhua-obj05-asp22)（硬件开发 · HW-10）
+- [串口日志排错：常见错误码与误判（验收）](/docs/hardware/hw-10-deepen/010-shenhua-obj05-asp22)（硬件开发 · HW-10）
 - [串口协议抓包与逻辑分析仪：跨平台抽象与移植（弱网）](/docs/software/r05-sw07-network-test-debug/041-ethernet-09-18-porting-abstraction)（软件编程 · SW-07）
-- [深化：l1 硬件级射频与接口：低功耗/距离测量（复盘）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-034)（课程路线 · CR-01）
+- [l1 硬件级射频与接口：低功耗/距离测量（复盘）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-034)（课程路线 · CR-01）
+
+---
+
+**上一篇**：[SX1262 LoRa 寄存器/命令索引：模块接线与电平匹配（安全）](./044-lorawan-04-03-module-wiring.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AT 指令与 SDK 命令索引：认证与合规边界](./046-ble-05-19-cert-compliance.md)

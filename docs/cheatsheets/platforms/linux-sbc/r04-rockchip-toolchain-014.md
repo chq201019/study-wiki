@@ -1,6 +1,6 @@
 ---
-title: "RK3568/RK3566/RK3588 工具链命令速查表：舵机供电与 PWM（命令与验证）（RK3588S（Orange Pi 5 / Radxa Rock 5A） · R04-014）"
-description: "RK3568/RK3566/RK3588 工具链命令速查表：舵机供电与 PWM（命令与验证）；适用 RK3588S（Orange Pi 5 / Radxa Rock 5A） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 工具链命令速查表：舵机供电与 PWM（命令与验证）（RK3588S（Orange Pi 5 / Radxa Rock 5A））"
+description: "RK3568/RK3566/RK3588 工具链命令速查表：舵机供电与 PWM（命令与验证）；适用 RK3588S（Orange Pi 5 / Radxa Rock 5A） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rockchip"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rockchip"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3588S（Orange Pi 5 / Radxa Rock 5A） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -24,9 +22,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 工具链命令速查表：舵机供电与 PWM（命令与验证）（RK3588S（Orange Pi 5 / Radxa Rock 5A） · R04-014）
+# RK3568/RK3566/RK3588 工具链命令速查表：舵机供电与 PWM（命令与验证）（RK3588S（Orange Pi 5 / Radxa Rock 5A））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588S（Orange Pi 5 / Radxa Rock 5A））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-014 ｜ **本页**：R04-014-rockchip-toolchain-motor
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588S（Orange Pi 5 / Radxa Rock 5A））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,40 +32,40 @@ sources:
 - 芯片/内核：ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm）
 - 存储与 SDK：RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5；Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x
 - 文档版本：Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电机/执行器：RK3568/RK3566/RK3588 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电机/执行器：RK3568/RK3566/RK3588 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
 - 表型/平台组：工具链命令（linux-sbc / rockchip）
 - 核验日期：2026-12-16
-- 本篇编号：R04-014-rockchip-toolchain-motor
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜舵机供电与 PWM（命令与测试）**：RK3568/RK3566/RK3588（适用 RK3588S（Orange Pi 5 / Radxa Rock 5A））以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「舵机供电与 PWM（命令与测试）」（电机/执行器）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-014-rockchip-toolchain-motor。
+1. **主题定位与适用范围｜舵机供电与 PWM（命令与测试）**：RK3568/RK3566/RK3588（适用 RK3588S（Orange Pi 5 / Radxa Rock 5A））以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「舵机供电与 PWM（命令与测试）」（电机/执行器）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **舵机供电与 PWM（命令与复验）｜工具链与版本基线**：RK3568/RK3566/RK3588 使用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **舵机供电与 PWM（命令与测试）｜安装与版本查验**：gpioinfo；gpioget -c gpiochip0 42。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **舵机供电与 PWM（命令与复验）｜目标/外设设置**：调试时优先校验 gpioinfo | head -30 相应的 电机/执行器 外设启用、引脚与时钟设置；设备树 pwm/gpio 节点、/sys/class/i2c-dev/ 在菜单/设备树/初始化代码中校验。
+4. **舵机供电与 PWM（命令与复验）｜目标/外设设置**：调试时优先校验 gpioinfo | head -30 相应的电机/执行器外设启用、引脚与时钟设置；设备树 pwm/gpio 节点、/sys/class/i2c-dev/ 在菜单/设备树/初始化代码中校验。
 5. **舵机供电与 PWM（命令与测试）｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
-6. **舵机供电与 PWM（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 设备树 pwm/gpio 节点 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **舵机供电与 PWM（命令与复验）｜波形与日志复验**：编码器/限位接 GPIO（3.3V 逻辑，5V 信号需电平转换）用 libgpiod 中断/线程获取；用示波器/万用表/逻辑分析仪查验 H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） 与 编码器/限位输入（GPIO + libgpiod 中断） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
+6. **舵机供电与 PWM（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读设备树 pwm/gpio 节点与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+7. **舵机供电与 PWM（命令与复验）｜波形与日志复验**：编码器/限位接 GPIO（3.3V 逻辑，5V 信号需电平转换）用 libgpiod 中断/线程获取；用示波器/万用表/逻辑分析仪查验 H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） 与编码器/限位输入（GPIO + libgpiod 中断） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **舵机供电与 PWM（命令与测试）｜日志与错误定位**：H 桥发烫（无死区/续流或电机超流）；GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **舵机供电与 PWM（命令与复验）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：gpioinfo；PWM/定时输出：gpioget -c gpiochip0 42；电源/低功耗：gpioset -c gpiochip0 42=1；电池/充电管理：gpiomon -c gpiochip0 42；切换外设时核实引脚复用、时钟与电源域无冲突。
 10. **舵机供电与 PWM（命令与测试）｜批量复现与回归**：把 gpioset -c gpiochip0 42=1 与设定版本写入脚本/CI，保存 gpioinfo 输出；每次升级 SDK/换板重跑并对比结果。
 11. **舵机供电与 PWM（命令与复验）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
-12. **舵机供电与 PWM（命令与测试）｜来源与核验**：核验日期 2026-12-16；根据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图 与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+12. **舵机供电与 PWM（命令与测试）｜来源与核验**：核验日期 2026-12-16；根据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（舵机供电与 PWM（命令与验证）） | `gpioinfo` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R04-014 焦点: H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电）；版本 2026-12-16 核验 |
-| 目标配置/编译（舵机供电与 PWM（命令与验证）） | `gpioget -c gpiochip0 42` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R04-014 焦点: 编码器/限位输入（GPIO + libgpiod 中断）；版本 2026-12-16 核验 |
-| 烧录/下载（舵机供电与 PWM（命令与验证）） | `gpioset -c gpiochip0 42=1` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R04-014 焦点: 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（舵机供电与 PWM（命令与验证）） | `gpiomon -c gpiochip0 42` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R04-014 焦点: 独立电机电源 5V/12V 与 GND（与板卡共地）；版本 2026-12-16 核验 |
-| 波形/日志验证（舵机供电与 PWM（命令与验证）） | `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | R04-014 焦点: 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout）；版本 2026-12-16 核验 |
+| 版本/环境检查（舵机供电与 PWM（命令与验证）） | `gpioinfo` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电）；版本 2026-12-16 核验 |
+| 目标配置/编译（舵机供电与 PWM（命令与验证）） | `gpioget -c gpiochip0 42` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: 编码器/限位输入（GPIO + libgpiod 中断）；版本 2026-12-16 核验 |
+| 烧录/下载（舵机供电与 PWM（命令与验证）） | `gpioset -c gpiochip0 42=1` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（舵机供电与 PWM（命令与验证）） | `gpiomon -c gpiochip0 42` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: 独立电机电源 5V/12V 与 GND（与板卡共地）；版本 2026-12-16 核验 |
+| 波形/日志验证（舵机供电与 PWM（命令与验证）） | `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian | 焦点: 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-014 · RK3568/RK3566/RK3588 · 电机/执行器 工具链 | 核验日期 2026-12-16
+#  · RK3568/RK3566/RK3588 · 电机/执行器 工具链 | 核验日期 2026-12-16
 # SDK/工具: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x
 # 主题: 舵机供电与 PWM（命令与验证） | 适用: RK3588S（Orange Pi 5 / Radxa Rock 5A）
 gpiodetect
@@ -76,85 +74,85 @@ gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
-echo 'verify R04-014 motor rockchip done'
+echo 'verify  motor rockchip done'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RK3588S（Orange Pi 5 / Radxa Rock 5A） 的「舵机供电与 PWM（命令与测试）」复核清单查验 gpioinfo / head -30 与 gpioinfo，防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-014-rockchip-toolchain-motor）。
+阅读本篇后可直接按 RK3588S（Orange Pi 5 / Radxa Rock 5A） 的「舵机供电与 PWM（命令与测试）」复核清单查验 gpioinfo / head -30 与 gpioinfo，防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- H 桥发烫（无死区/续流或电机超流）（本页 R04-014-rockchip-toolchain-motor 观察项）。
-- GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突（本篇 R04-014-rockchip-toolchain-motor 观察项）。
-- PWM 通道/引脚映射与板级引脚图不符（本篇 R04-014-rockchip-toolchain-motor 观察项）。
-- 设置边界：gpioinfo | head -30 与 gpioinfo 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 对照复位值与保留位。（本篇 R04-014-rockchip-toolchain-motor）
-- 版本边界：R04-014-rockchip-toolchain-motor 以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- H 桥发烫（无死区/续流或电机超流）（本页观察项）。
+- GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突（本篇观察项）。
+- PWM 通道/引脚映射与板级引脚图不符（本篇观察项）。
+- 设置边界：gpioinfo | head -30 与 gpioinfo 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 对照复位值与保留位。（本篇）
+- 版本边界：以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-014-rockchip-toolchain-motor 迁移前先查验「舵机供电与 PWM（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpioinfo | head -30 与 gpioinfo），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「舵机供电与 PWM（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpioinfo | head -30 与 gpioinfo），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-014）
+## 模拟/功率实作任务单
 
 - 任务 A（RK3588S（Orange Pi 5 / Radxa Rock 5A））：围绕「舵机供电与 PWM（命令与测试）」在 gpioinfo / head -30 上搭建最小测试，记录 `gpiodetect` 的输出，并查验 `/sys/class/i2c-dev/` 的读回值。
-- 任务 B：以 gpioinfo 作交叉查验，对照 `PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡）` 与 `PWM 通道输出（经 HAT/驱动板到 H 桥）` 查验波形、电平与状态标志，记录 R04-014 实测数据。
+- 任务 B：以 gpioinfo 作交叉查验，对照 `PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡）` 与 `PWM 通道输出（经 HAT/驱动板到 H 桥）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「H 桥发烫（无死区/续流或电机超流）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 42` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 RK3588S（Orange Pi 5 / Radxa Rock 5A）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-014｜本篇 R04-014-rockchip-toolchain-motor｜核验人/日期：______。
+- 验收记录：型号 RK3588S（Orange Pi 5 / Radxa Rock 5A）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-014 复核命令单 | RK3568/RK3566/RK3588 | RK3588S（Orange Pi 5 / Radxa Rock 5A）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3588S（Orange Pi 5 / Radxa Rock 5A）
 # 主题: 舵机供电与 PWM（命令与验证） | 域: 电机/执行器 | 焦点: gpioinfo / head -30
 gpiomon -c gpiochip0 42
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
-echo 'verify R04-014 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PWM 通道输出（经 HAT/驱动板到 H 桥）；编码器/限位输入（GPIO + libgpiod 中断） | gpioinfo / head -30 / gpioinfo 复用与电平/量程核对 | R04-014-P748 |
-| 寄存器与标志 | HAT 驱动/overlay 配置 / /dev/gpiochip0（libgpiod） | 示例配置值 0x2E；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R04-014-R924 |
-| 时序/功率参数（示例） | PWM 示例 1250 Hz；占空比 88%；采样周期 12 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-014-T261 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3009 mV；GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | 断电检查接线与极性后重试并记录波形 | R04-014-E366 |
-| 复核命令与证据 | `echo 0 > /sys/class/pwm/pwmchip0/export` | RK3588S（Orange Pi 5 / Radxa Rock 5A）；保留日志/波形/寄存器读回 | R04-014-C719 |
+| 本页引脚组合 | PWM 通道输出（经 HAT/驱动板到 H 桥）；编码器/限位输入（GPIO + libgpiod 中断） | gpioinfo / head -30 / gpioinfo 复用与电平/量程核对 | |
+| 寄存器与标志 | HAT 驱动/overlay 配置 / dev/gpiochip0（libgpiod） | 示例配置值 0x2E；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1250 Hz；占空比 88%；采样周期 12 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3009 mV；GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `echo 0 > /sys/class/pwm/pwmchip0/export` | RK3588S（Orange Pi 5 / Radxa Rock 5A）；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：PWM 通道输出（经 HAT/驱动板到 H 桥） → HAT 驱动/overlay 设置 → GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 → `echo 0 > /sys/class/pwm/pwmchip0/export`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-014-rockchip-motor-6958；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-014-rockchip-toolchain-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 gpioinfo / head -30。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 gpioinfo / head -30。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | R04-014-rockchip-toolchain-motor-S1-9021 |
-| 快照 2（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | R04-014-rockchip-toolchain-motor-S2-3288 |
-| 快照 3（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-014-rockchip-toolchain-motor-S3-0539 |
-| 快照 4（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-014-rockchip-toolchain-motor-S4-8872 |
-| 快照 5（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-014-rockchip-toolchain-motor-S5-3094 |
-| 快照 6（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-014-rockchip-toolchain-motor-S6-4123 |
-| 快照 7（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | R04-014-rockchip-toolchain-motor-S7-1739 |
-| 快照 8（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | R04-014-rockchip-toolchain-motor-S8-5628 |
-| 快照 9（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-014-rockchip-toolchain-motor-S9-5346 |
-| 快照 10（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-014-rockchip-toolchain-motor-S10-5057 |
+| 快照 1（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | |
+| 快照 2（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | |
+| 快照 3（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 4（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
+| 快照 5（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 6（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 7（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | |
+| 快照 8（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | |
+| 快照 9（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 10（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 9472Hz DUTY 49% I 2731mA 0xBD` | 电机 PWM/占空比/电流记录模板 | R04-014-V201 |
-| V2 | `PWM 14584Hz DUTY 6% I 1766mA 0x60` | 电机 PWM/占空比/电流记录模板 | R04-014-V382 |
-| V3 | `PWM 19731Hz DUTY 11% I 1418mA 0x0F` | 电机 PWM/占空比/电流记录模板 | R04-014-V230 |
-| V4 | `PWM 16466Hz DUTY 93% I 727mA 0x77` | 电机 PWM/占空比/电流记录模板 | R04-014-V026 |
-| V5 | `PWM 16218Hz DUTY 42% I 1328mA 0x41` | 电机 PWM/占空比/电流记录模板 | R04-014-V509 |
-| V6 | `PWM 12327Hz DUTY 93% I 1985mA 0xB7` | 电机 PWM/占空比/电流记录模板 | R04-014-V436 |
-| V7 | `PWM 12528Hz DUTY 60% I 438mA 0xDC` | 电机 PWM/占空比/电流记录模板 | R04-014-V983 |
-| V8 | `PWM 1485Hz DUTY 53% I 863mA 0x10` | 电机 PWM/占空比/电流记录模板 | R04-014-V818 |
-| V9 | `PWM 7538Hz DUTY 48% I 1715mA 0x51` | 电机 PWM/占空比/电流记录模板 | R04-014-V471 |
-| V10 | `PWM 9363Hz DUTY 80% I 2659mA 0x86` | 电机 PWM/占空比/电流记录模板 | R04-014-V246 |
+| V1 | `PWM 9472Hz DUTY 49% I 2731mA 0xBD` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 14584Hz DUTY 6% I 1766mA 0x60` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 19731Hz DUTY 11% I 1418mA 0x0F` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 16466Hz DUTY 93% I 727mA 0x77` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 16218Hz DUTY 42% I 1328mA 0x41` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 12327Hz DUTY 93% I 1985mA 0xB7` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 12528Hz DUTY 60% I 438mA 0xDC` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 1485Hz DUTY 53% I 863mA 0x10` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 7538Hz DUTY 48% I 1715mA 0x51` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 9363Hz DUTY 80% I 2659mA 0x86` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-014 done'
 - Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图
 - libgpiod 2.1.x / Linux gpio+pwm 子系统文档
 
-- 口径说明（R04-014-rockchip-toolchain-motor）：适用 RK3588S（Orange Pi 5 / Radxa Rock 5A），主题「舵机供电与 PWM（命令与复验）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 RK3588S（Orange Pi 5 / Radxa Rock 5A），主题「舵机供电与 PWM（命令与复验）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-014 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-015（同系列同表型）](./r04-rockchip-toolchain-015.md)
-- [上一轮同类速查表 R03](./r03-rockchip-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r04-rockchip-toolchain-015.md)
+- [上一轮同类速查表](./r03-rockchip-toolchain-014.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 工具链命令速查表：限位开关与急停输入（命令与验证）（R](./r04-rockchip-toolchain-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 工具链命令速查表：MOSFET 栅极驱动与续流（命令与](./r04-rockchip-toolchain-015.md)

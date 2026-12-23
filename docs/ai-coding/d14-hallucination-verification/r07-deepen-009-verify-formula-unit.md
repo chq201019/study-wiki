@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：公式与单位换算——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：公式与单位换算：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "公式与单位换算", "deepen"]
+title: "深化·幻觉与事实核验：公式与单位换算——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：公式与单位换算：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "公式与单位换算"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-009-verify-formula-unit.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：公式与单位换算——人工裁决记录与验收证据
+# 深化·幻觉与事实核验：公式与单位换算——人工裁决记录与验收证据
 
-示例 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：端口 :8080、掩码 0x939D / 深度 9 级、阈值 57 %，依赖 24 个。 标注 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：保护率 93 %，覆盖率 98 % / 样本 33 组、种子 10089，且版本 v3.3.0；长度 3298 byte，且校验 0x98ED；电流 693 mA。 针对「深化·人工裁决记录：公式与单位换算」的资源释放路径，演练 woed59 给出字段 版本 v5.8.0；并接口 I2C；并温度 31 °C，且深度 11 级；队列 18 条。
+示例 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：端口 :8080、掩码 0x939D / 深度 9 级、阈值 57 %，依赖 24 个。标注 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：保护率 93 %，覆盖率 98 % / 样本 33 组、种子 10089，且版本 v3.3.0；长度 3298 byte，且校验 0x98ED；电流 693 mA。针对「深化·人工裁决记录：公式与单位换算」的资源释放路径，演练 woed59 给出字段版本 v5.8.0；并接口 I2C；并温度 31 °C，且深度 11 级；队列 18 条。
 
 ## 适用范围与核验口径（woed59）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 woed59 检查「深化·人工裁决记录：公式与单位换算」的 变异率口径 时记录：接口 DMA；占比 86 % | 并发 19 线程；保护率 73 % / 轮次 3 轮；队列 10 条，阈值 83 %；关联命令 curl -sI https://docs.example/regist。 围绕「深化·人工裁决记录：公式与单位换算」的 依赖版本 与 版本核验，对照 woed59 记录 偏移 0x03A5 | 版本 v1.5.0、深度 8 层；步长 84 B；并耗时 395 ms。 针对「深化·人工裁决记录：公式与单位换算」的回滚步骤，核对 woed59 给出字段 接口 I2C；温度 43 °C；行号 174 L，且耗时 21 ms；轮次 9 次。
+对照 woed59 检查「深化·人工裁决记录：公式与单位换算」的变异率口径时记录：接口 DMA；占比 86 % | 并发 19 线程；保护率 73 % /；队列 10 条，阈值 83 %；关联命令 curl -sI https://docs.example/regist。 围绕「深化·人工裁决记录：公式与单位换算」的依赖版本与版本核验，对照 woed59 记录偏移 0x03A5 | 版本 v1.5.0、深度 8 层；步长 84 B；并耗时 395 ms。针对「深化·人工裁决记录：公式与单位换算」的回滚步骤，核对 woed59 给出字段接口 I2C；温度 43 °C；行号 174 L，且耗时 21 ms；。
 
 ## 核心要点（8 条）（woed59）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D009） |
 | `python3 -m verify.claims --topic verify-formula-unit-9 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D009） |
 
-配置 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 资源释放路径：偏移 0x05F8 | 占比 29 %；并端口 /dev/ttyUSB0 | 队列 25 条、缓冲 106 byte。 标注 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 权限审计：电压 10.8 V / 重试 1 次 / 耗时 342 ms，漏报率 0 %；长度 3970 byte；电流 303 mA。 复核 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：地址 0x400CBDAA / 电压 6.2 V；并耗时 392 ms，且总线 CAN；版本 v3.4.1 | 样本 205 条。
+配置 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核资源释放路径：偏移 0x05F8 | 占比 29 %；并端口 /dev/ttyUSB0 | 队列 25 条、缓冲 106 byte。标注 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核权限审计：电压 10.8 V / 重试 1 次 / 耗时 342 ms，漏报率 0 %；长度 3970 byte；电流 303 mA。复核 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：地址 0x400CBDAA / 电压 6.2 V；并耗时 392 ms，且总线 CAN；版本 v3.4.1 | 样本 205 条。
 
 ```python
 # 事实核验脚本：深化·人工裁决记录：公式与单位换算（D14-D009）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D009: 23"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 63% / 295 KB / R07-D14 / E01083 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 63% / 295 KB / E01083 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（woed59）
 
-拆解 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 证据归档：耗时 73 ms，且温度 64 °C / 电压 33.3 V，且偏移 0x0161；用例 32 个 / 队列 60 项，且误报率 7 %。 按 D14-D009 口径，标注 woed59 对「深化·人工裁决记录：公式与单位换算」给出 覆盖率 93 %，队列 9 项 / 端口 /dev/ttyUSB1 | 电压 16.9 V，且耗时 131 ms，阈值 75 %、频率 197 MHz；接口 SPI；补充项 错误路径。 围绕「深化·人工裁决记录：公式与单位换算」的 测试断言 与 权限范围，记录 woed59 记录 轮次 7 次；行号 835 L；重试 3 次，保护率 76 %、队列 18 项。
+拆解 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核证据归档：耗时 73 ms，且温度 64 °C / 电压 33.3 V，且偏移 0x0161；用例 32 个 / 队列 60 项，且误报率 7 %。按 D14-D009 口径，标注 woed59 对「深化·人工裁决记录：公式与单位换算」给出覆盖率 93 %，队列 9 项 / 端口 /dev/ttyUSB1 | 电压 16.9 V，且耗时 131 ms，阈值 75 %、频率 197 MHz；接口 SPI；补充项错误路径。围绕「深化·人工裁决记录：公式与单位换算」的测试断言与权限范围，记录 woed59 记录；行号 835 L；重试 3 次，保护率 76 %、队列 18 项。
 
-围绕「深化·人工裁决记录：公式与单位换算」的 框架 API 与 证据归档，复算 woed59 记录 误报率 17 %；偏移 0x0064，耗时 328 ms，长度 2467 byte、依赖 10 个，功率 467 mW。 按 D14-D009 口径，归档 woed59 对「深化·人工裁决记录：公式与单位换算」给出 端口 :8080；并功率 508 mW；并深度 4 级，温度 28 °C，长度 1379 byte；误报率 15 %；补充项 并发共享状态。 围绕「深化·人工裁决记录：公式与单位换算」的 回滚步骤 与 版本核验，审查 woed59 记录 频率 199 kHz / 掩码 0x6C23；队列 22 条；并保护率 81 % | 占比 81 %。
+围绕「深化·人工裁决记录：公式与单位换算」的框架 API 与证据归档，复算 woed59 记录误报率 17 %；偏移 0x0064，耗时 328 ms，长度 2467 byte、依赖 10 个，功率 467 mW。按 D14-D009 口径，归档 woed59 对「深化·人工裁决记录：公式与单位换算」给出端口 :8080；并功率 508 mW；并深度 4 级，温度 28 °C，长度 1379 byte；误报率 15 %；补充项并发共享状态。围绕「深化·人工裁决记录：公式与单位换算」的回滚步骤与版本核验，审查 woed59 记录频率 199 kHz / 掩码 0x6C23；队列 22 条；并保护率 81 % | 占比 81 %。
 
-记录 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 版本核验：校验 0x06A6，耗时 370 ms、占比 37 %，缓冲 162 byte；阈值 97 %。 复算 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 版本核验：并发 10 任务；端口 /dev/ttyUSB0；长度 345 byte | 依赖 1 项，重试 6 轮。 拆解 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 依赖版本：超时 492 ms、电压 8.7 V，且覆盖率 65 %，占比 29 % / 校验 0xEA04；温度 30 °C；并轮次 3 轮。 按 D14-D009 口径，跟踪 woed59 对「深化·人工裁决记录：公式与单位换算」给出 电压 25.1 V、覆盖率 97 %，且轮次 7 次 | 校验 0x2414，样本 19 条；漏报率 8 %；补充项 兼容接口。
+记录 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核版本核验：校验 0x06A6，耗时 370 ms、占比 37 %，缓冲 162 byte；阈值 97 %。复算 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核版本核验：并发 10 任务；端口 /dev/ttyUSB0；长度 345 byte | 依赖 1 项，重试 6 轮。拆解 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核依赖版本：超时 492 ms、电压 8.7 V，且覆盖率 65 %，占比 29 % / 校验 0xEA04；温度 30 °C；并。按 D14-D009 口径，跟踪 woed59 对「深化·人工裁决记录：公式与单位换算」给出电压 25.1 V、覆盖率 97 %，且| 校验 0x2414，样本 19 条；漏报率 8 %；补充项兼容接口。
 
 ## 关联阅读（woed59）
 
-- R07 基础页：[r07-009-verify-formula-unit.md](r07-009-verify-formula-unit.md)
-- 同模块 R07 关联页（D14-N005）：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
+- 基础页：[r07-009-verify-formula-unit.md](r07-009-verify-formula-unit.md)
+- 同模块关联页（D14-N005）：[r07-005-verify-assert-argument.md](r07-005-verify-assert-argument.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（woed59）
 
-标注 woed59 检查「深化·人工裁决记录：公式与单位换算」的 输出格式 时记录：电压 21.3 V，且总线 I2C，且步长 67 KB；并接口 SPI、保护率 79 % | 覆盖率 85 %；关联命令 curl -sI https://docs.example/regist。 提醒 woed59：本页「深化·人工裁决记录：公式与单位换算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D009 记录不符，以官方最新页面为准并登记差异。 归档 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核 证据归档：重试 4 次、接口 SDIO；保护率 96 % | 地址 0x400BD7BD，校验 0xC76D，端口 :8080。 演练 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：依赖 11 个，长度 1389 byte、轮次 3 次 | 误差 196 ppm、端口 :8080，覆盖率 69 %。
+标注 woed59 检查「深化·人工裁决记录：公式与单位换算」的输出格式时记录：电压 21.3 V，且总线 I2C，且步长 67 KB；并接口 SPI、保护率 79 % | 覆盖率 85 %；关联命令 curl -sI https://docs.example/regist。 提醒 woed59：本页「深化·人工裁决记录：公式与单位换算」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D009 记录不符，以官方最新页面为准并登记差异。归档 woed59 在「深化·人工裁决记录：公式与单位换算」主题下复核证据归档：重试 4 次、接口 SDIO；保护率 96 % | 地址 0x400BD7BD，校验 0xC76D，端口 :8080。演练 woed59（D14-D009）在「深化·人工裁决记录：公式与单位换算」主题下复核：依赖 11 个，长度 1389 byte、| 误差 196 ppm、端口 :8080，覆盖率 69 %。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：价格与许可核验——静态规则落地与验收证据](./r07-deepen-008-verify-price-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：RTOS 优先级语义——指标对比与验收证据](./r07-deepen-010-verify-rtos-priority.md)

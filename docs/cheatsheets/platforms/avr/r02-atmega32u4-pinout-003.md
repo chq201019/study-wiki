@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 引脚映射速查表：定时器通道与 PWM 输出引脚（Pro Micro 5V/16MHz · R02-003）"
-description: "ATmega32U4 引脚映射速查表：定时器通道与 PWM 输出引脚；适用 Pro Micro 5V/16MHz 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：定时器通道与 PWM 输出引脚（Pro Micro 5V/16MHz）"
+description: "ATmega32U4 引脚映射速查表：定时器通道与 PWM 输出引脚；适用 Pro Micro 5V/16MHz 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega32u4"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega32u4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Pro Micro 5V/16MHz / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：定时器通道与 PWM 输出引脚（Pro Micro 5V/16MHz · R02-003）
+# ATmega32U4 引脚映射速查表：定时器通道与 PWM 输出引脚（Pro Micro 5V/16MHz）
 
-> **适用型号/版本**：ATmega32U4（代表：Pro Micro 5V/16MHz）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：ATmega32U4（代表：Pro Micro 5V/16MHz）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **定时器通道与 PWM 输出引脚｜典型模块引脚选择**：超声波 HC-SR04（D9/D10）、WS2812 灯带（D6 或 D11）、光敏 ADC（A0/PF7） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V（Leonardo/Micro/Pro Micro 5V）；3.3V 版 Pro Micro 为 8 MHz/3.3 V 设计电平与限流。
 9. **定时器通道与 PWM 输出引脚 / 低功耗与定时引脚约束**：WDT、INTx、PCINT、TWI 可唤醒；低功耗唤醒引脚需来自 WDTCSR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异 · 定时器通道与 PWM 输出引脚**：同系列不同封装或板卡（Arduino Leonardo、Arduino Micro）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对（定时器通道与 PWM 输出引脚）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **迁移与原理图复用比对（定时器通道与 PWM 输出引脚）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **定时器通道与 PWM 输出引脚｜核验与来源**：核验日期 2026-12-16；参照 Arduino Leonardo / Micro Schematic 与 Pin Mapping（2026-12 核验） 与 avr-libc 2.2.0 User Manual 与 LUFA 文档；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 SLEEP · ATmega32U4 · Pro Micro 5V/16MHz · R02-003
+/* avr-gcc 14.2 / avr-libc 2.2.0 SLEEP · ATmega32U4 · Pro Micro 5V/16MHz · 
  * 主题: 定时器通道与 PWM 输出引脚 | 焦点: D2/SDA（PD1/INT1/PCINT） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,35 +78,35 @@ void r02_lowpower_init(void) {
 
 ## 使用与核验建议
 
-围绕 ATmega32U4 的「定时器通道与 PWM 输出引脚」，先在实板或仿真中复验 D2/SDA（PD1/INT1/PCINT），再对照 D4（PD4） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ATmega32U4 的「定时器通道与 PWM 输出引脚」，先在实板或仿真中复验 D2/SDA（PD1/INT1/PCINT），再对照 D4（PD4） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - avrdude: invalid device signature 0x1e9587（芯片型号选错或 fuse 错）。
 - USB 枚举失败/超时（16 MHz 晶振或 PLL 设定错）。
 - 烧录后串口不出现（Bootloader 被覆盖或 1200bps 复位未触发）。
-- 复现边界：R02-003 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「定时器通道与 PWM 输出引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（Pro Micro 5V/16MHz）：围绕「定时器通道与 PWM 输出引脚」在 D2/SDA（PD1/INT1/PCINT） 上搭建最小复验，记录 `avr-size --format=avr --mcu=atmega32u4 firmware.elf` 的输出，并比对 `DDRB/DDRC/DDRD/DDRE/DDRF` 的读回值。
-- 任务 B：以 D4（PD4） 作交叉查验，对照 `TCCR4A/TCCR4B/TCCR4C/TCCR4D/TCCR4E` 与 `INT2_vect` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 D4（PD4） 作交叉查验，对照 `TCCR4A/TCCR4B/TCCR4C/TCCR4D/TCCR4E` 与 `INT2_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「D0/D1 被 USB 占用导致 Serial1 异常」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Pro Micro 5V/16MHz｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 Pro Micro 5V/16MHz｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | ATmega32U4 | Pro Micro 5V/16MHz
+#  复核命令单 | ATmega32U4 | Pro Micro 5V/16MHz
 # 主题: 定时器通道与 PWM 输出引脚 | 焦点: D2/SDA（PD1/INT1/PCINT）
 arduino-cli compile --fqbn arduino:avr:leonardo
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-atmega32u4-pinout-004.md)
+- [相关速查表：（同系列同表型）](./r02-atmega32u4-pinout-004.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：中断引脚与边沿触发映射（Arduino Micro · R](./r02-atmega32u4-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：AVR 引脚复用与 ISP 调试引脚（ATmega32U4](./r02-atmega32u4-pinout-004.md)

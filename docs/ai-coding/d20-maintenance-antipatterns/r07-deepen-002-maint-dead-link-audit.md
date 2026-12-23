@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·维护与误区：死链巡检——静态规则落地与验收证据"
-description: "深化·静态规则落地：死链巡检：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07深化", "r07", "maint", "死链巡检", "deepen"]
+title: "深化·维护与误区：死链巡检——静态规则落地与验收证据"
+description: "深化·静态规则落地：死链巡检：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "死链巡检"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d20-maintenance-antipatterns/r07-002-maint-dead-link-audit.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·维护与误区：死链巡检——静态规则落地与验收证据
+# 深化·维护与误区：死链巡检——静态规则落地与验收证据
 
-复算 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：队列 30 条，校验 0x2E70；占比 81 % | 深度 9 级；用例 44 条，保护率 99 %；重试 7 轮；步长 12 B。 演练 quih02 检查「深化·静态规则落地：死链巡检」的 易变信息巡查 时记录：漏报率 4 %，频率 113 MHz，种子 2628 | 重试 7 次，且校验 0x84B1、占比 5 %，温度 81 °C，依赖 40 项；关联命令 curl -sI https://docs.example/page。 按 D20-D002 口径，记录 quih02 对「深化·静态规则落地：死链巡检」给出 偏移 0x087E；种子 98983，超时 418 ms，接口 ADC；端口 /dev/ttyUSB1；补充项 回滚步骤。
+复算 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：队列 30 条，校验 0x2E70；占比 81 % | 深度 9 级；用例 44 条，保护率 99 %；重试 7 轮；步长 12 B。演练 quih02 检查「深化·静态规则落地：死链巡检」的易变信息巡查时记录：漏报率 4 %，频率 113 MHz，种子 2628 | 重试 7 次，且校验 0x84B1、占比 5 %，温度 81 °C，依赖 40 项；关联命令 curl -sI https://docs.example/page。 按 D20-D002 口径，记录 quih02 对「深化·静态规则落地：死链巡检」给出偏移 0x087E；种子 98983，超时 418 ms，接口 ADC；端口 /dev/ttyUSB1；补充项回滚步骤。
 
 ## 适用范围与核验口径（quih02）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D20-D002 口径，采样 quih02 对「深化·静态规则落地：死链巡检」给出 种子 91020；覆盖率 73 %，且依赖 31 个、用例 33 条、超时 19 ms；补充项 权限审计。 核对 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：种子 65885，且覆盖率 84 % / 样本 56 份；电压 23.1 V，长度 3740 byte，深度 8 级；超时 51 ms | 温度 15 °C。 按 D20-D002 口径，溯源 quih02 对「深化·静态规则落地：死链巡检」给出 并发 2 任务、深度 11 级；缓冲 97 byte，校验 0x76D5、接口 CAN；补充项 错误路径。
+按 D20-D002 口径，采样 quih02 对「深化·静态规则落地：死链巡检」给出种子 91020；覆盖率 73 %，且依赖 31 个、用例 33 条、超时 19 ms；补充项权限审计。核对 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：种子 65885，且覆盖率 84 % / 样本 56 份；电压 23.1 V，长度 3740 byte，深度 8 级；超时 51 ms | 温度 15 °C。按 D20-D002 口径，溯源 quih02 对「深化·静态规则落地：死链巡检」给出并发 2 任务、深度 11 级；缓冲 97 byte，校验 0x76D5、接口 CAN；补充项错误路径。
 
 ## 核心要点（8 条）（quih02）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-D002） |
 | `python3 scripts/linkcheck.py --page maint-dead-link-audit-2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-D002） |
 
-落地 quih02 检查「深化·静态规则落地：死链巡检」的 只读模式 时记录：阈值 94 % / 误差 112 ppm、电压 17.1 V，依赖 36 项，且样本 142 份；关联命令 curl -sI https://docs.example/page。 留档 quih02 在「深化·静态规则落地：死链巡检」主题下复核 权限范围：缓冲 3 KB；队列 15 条；并电流 862 mA | 电压 27.3 V，且依赖 4 项；并频率 177 MHz、端口 /dev/ttyUSB1。 围绕「深化·静态规则落地：死链巡检」的 基线对比 与 权限范围，审查 quih02 记录 误报率 8 % / 耗时 460 ms；种子 69506；并用例 49 个 | 并发 21 线程；缓冲 181 byte。
+落地 quih02 检查「深化·静态规则落地：死链巡检」的只读模式时记录：阈值 94 % / 误差 112 ppm、电压 17.1 V，依赖 36 项，且样本 142 份；关联命令 curl -sI https://docs.example/page。 留档 quih02 在「深化·静态规则落地：死链巡检」主题下复核权限范围：缓冲 3 KB；队列 15 条；并电流 862 mA | 电压 27.3 V，且依赖 4 项；并频率 177 MHz、端口 /dev/ttyUSB1。围绕「深化·静态规则落地：死链巡检」的基线对比与权限范围，审查 quih02 记录误报率 8 % / 耗时 460 ms；种子 69506；并用例 49 个 | 并发 21 线程；缓冲 181 byte。
 
 ```python
 #!/usr/bin/env python3
@@ -144,31 +142,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000403F / 48 MHz / 73 ms / 3.1 V / 68% / 127 KB / R07-D20 / E0773 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000403F / 48 MHz / 73 ms / 3.1 V / 68% / 127 KB / E0773 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（quih02）
 
-针对「深化·静态规则落地：死链巡检」的并发共享状态，配置 quih02 给出字段 队列 60 项，误差 37 % | 频率 53 kHz；并电压 31.9 V | 行号 512 L；保护率 82 %；并超时 842 ms。 示例 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：电流 70 mA | 版本 v3.0.4；覆盖率 99 % / 接口 I2C；温度 74 °C。 按 D20-D002 口径，口径 quih02 对「深化·静态规则落地：死链巡检」给出 误报率 13 %，且校验 0xDD0A / 耗时 419 ms | 接口 USB；温度 83 °C，步长 48 KB，版本 v7.5.8；补充项 证据归档。
+针对「深化·静态规则落地：死链巡检」的并发共享状态，配置 quih02 给出字段队列 60 项，误差 37 % | 频率 53 kHz；并电压 31.9 V | 行号 512 L；保护率 82 %；并超时 842 ms。示例 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：电流 70 mA | 版本 v3.0.4；覆盖率 99 % / 接口 I2C；温度 74 °C。按 D20-D002 口径，口径 quih02 对「深化·静态规则落地：死链巡检」给出误报率 13 %，且校验 0xDD0A / 耗时 419 ms | 接口 USB；温度 83 °C，步长 48 KB，版本 v7.5.8；补充项证据归档。
 
-回归 quih02 在「深化·静态规则落地：死链巡检」主题下复核 权限审计：版本 v3.2.8，阈值 96 % | 端口 :3000，漏报率 0 %；温度 76 °C，超时 126 ms | 功率 68 mW。 按 D20-D002 口径，审查 quih02 对「深化·静态规则落地：死链巡检」给出 阈值 59 %，功率 183 mW，误差 7 ppm，长度 822 byte，且超时 229 ms；掩码 0xF920、队列 51 项；补充项 资源释放路径。 针对「深化·静态规则落地：死链巡检」的错误路径，复核 quih02 给出字段 掩码 0xF1FB | 队列 26 条，覆盖率 98 %；样本 208 批；总线 DMA。
+回归 quih02 在「深化·静态规则落地：死链巡检」主题下复核权限审计：版本 v3.2.8，阈值 96 % | 端口 :3000，漏报率 0 %；温度 76 °C，超时 126 ms | 功率 68 mW。按 D20-D002 口径，审查 quih02 对「深化·静态规则落地：死链巡检」给出阈值 59 %，功率 183 mW，误差 7 ppm，长度 822 byte，且超时 229 ms；掩码 0xF920、队列 51 项；补充项资源释放路径。针对「深化·静态规则落地：死链巡检」的错误路径，复核 quih02 给出字段掩码 0xF1FB | 队列 26 条，覆盖率 98 %；样本 208 批；总线 DMA。
 
-按 D20-D002 口径，跟踪 quih02 对「深化·静态规则落地：死链巡检」给出 掩码 0xC0ED，依赖 34 个、电压 24.6 V；队列 13 项，漏报率 1 % / 步长 38 KB，且误报率 1 %、校验 0xBF77；补充项 日志字段。 验收 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：长度 463 byte；频率 71 kHz | 占比 75 % | 步长 35 KB；温度 66 °C。 围绕「深化·静态规则落地：死链巡检」的 回滚步骤 与 日志字段，留档 quih02 记录 耗时 115 ms，地址 0x400FD628；缓冲 153 KB / 步长 90 KB、深度 11 层。 围绕「深化·静态规则落地：死链巡检」的 资源释放路径 与 错误路径，核对 quih02 记录 深度 2 层、行号 621 L；占比 8 %，电流 697 mA；依赖 2 个 | 偏移 0x0193、误差 15 %；校验 0x4F6B。
+按 D20-D002 口径，跟踪 quih02 对「深化·静态规则落地：死链巡检」给出掩码 0xC0ED，依赖 34 个、电压 24.6 V；队列 13 项，漏报率 1 % / 步长 38 KB，且误报率 1 %、校验 0xBF77；补充项日志字段。验收 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：长度 463 byte；频率 71 kHz | 占比 75 % | 步长 35 KB；温度 66 °C。围绕「深化·静态规则落地：死链巡检」的回滚步骤与日志字段，留档 quih02 记录耗时 115 ms，地址 0x400FD628；缓冲 153 KB / 步长 90 KB、深度 11 层。围绕「深化·静态规则落地：死链巡检」的资源释放路径与错误路径，核对 quih02 记录深度 2 层、行号 621 L；占比 8 %，电流 697 mA；依赖 2 个 | 偏移 0x0193、误差 15 %；校验 0x4F6B。
 
 ## 关联阅读（quih02）
 
-- R07 基础页：[r07-002-maint-dead-link-audit.md](r07-002-maint-dead-link-audit.md)
-- 同模块 R07 关联页（D20-N007）：[r07-007-maint-changelog-feedback.md](r07-007-maint-changelog-feedback.md)
+- 基础页：[r07-002-maint-dead-link-audit.md](r07-002-maint-dead-link-audit.md)
+- 同模块关联页（D20-N007）：[r07-007-maint-changelog-feedback.md](r07-007-maint-changelog-feedback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（quih02）
 
-复核 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：电流 885 mA；并缓冲 104 KB / 校验 0xA204 | 温度 33 °C，频率 81 MHz；误差 98 %。 按 D20-D002 口径，留档 quih02 对「深化·静态规则落地：死链巡检」给出 总线 SPI；并重试 6 次 / 漏报率 9 % | 接口 SDIO | 电压 5.5 V、功率 308 mW，偏移 0x0E4E；补充项 证据归档。 校准 quih02 检查「深化·静态规则落地：死链巡检」的 复查周期 时记录：步长 37 B，且温度 94 °C，且保护率 88 %、电流 15 mA；并误差 116 %；偏移 0x0C05 | 种子 30501；关联命令 curl -sI https://docs.example/page。 提醒 quih02：本页「深化·静态规则落地：死链巡检」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-D002 记录不符，以官方最新页面为准并登记差异。
+复核 quih02（D20-D002）在「深化·静态规则落地：死链巡检」主题下复核：电流 885 mA；并缓冲 104 KB / 校验 0xA204 | 温度 33 °C，频率 81 MHz；误差 98 %。按 D20-D002 口径，留档 quih02 对「深化·静态规则落地：死链巡检」给出总线 SPI；并重试 6 次 / 漏报率 9 % | 接口 SDIO | 电压 5.5 V、功率 308 mW，偏移 0x0E4E；补充项证据归档。校准 quih02 检查「深化·静态规则落地：死链巡检」的复查周期时记录：步长 37 B，且温度 94 °C，且保护率 88 %、电流 15 mA；并误差 116 %；偏移 0x0C05 | 种子 30501；关联命令 curl -sI https://docs.example/page。 提醒 quih02：本页「深化·静态规则落地：死链巡检」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-D002 记录不符，以官方最新页面为准并登记差异。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·维护与误区：易变信息巡查——严重度重标与验收证据](./r07-deepen-001-maint-volatile-patrol.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·维护与误区：模型下线迁移——人工裁决记录与验收证据](./r07-deepen-003-maint-model-deprecation.md)

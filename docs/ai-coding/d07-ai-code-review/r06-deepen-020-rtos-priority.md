@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：RTOS 优先级与栈——R06 失败案例、复现验证与清单"
-description: "RTOS 优先级与栈：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "rtos", "deepen"]
+title: "深化：AI 辅助代码审查：RTOS 优先级与栈—— 失败案例、复现验证与清单"
+description: "RTOS 优先级与栈：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "rtos"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-020-rtos-priority.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：RTOS 优先级与栈——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：RTOS 优先级与栈—— 失败案例、复现验证与清单
 
-配置 vbwl83：电压 1.8 V；步长 20 KB；功率 816 mW；校验 0x22C3；总线 PWM。 基线 vbwl83：样本 53 条；阈值 62 %；功率 72 mW；电压 2.4 V；掩码 0xF127；电流 240 mA；主题 RTOS 优先级与栈。 基线 vbwl83：校验 0x8B2C；超时 521 ms；样本 89 条；重试 7 次；电流 595 mA；总线 I2C。
+配置 vbwl83：电压 1.8 V；步长 20 KB；功率 816 mW；校验 0x22C3；总线 PWM。基线 vbwl83：样本 53 条；阈值 62 %；功率 72 mW；电压 2.4 V；掩码 0xF127；电流 240 mA；主题 RTOS 优先级与栈。基线 vbwl83：校验 0x8B2C；超时 521 ms；样本 89 条；重试 7 次；电流 595 mA；总线 I2C。
 
 ## 适用范围与核验口径（ardqxi）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 vbwl83：时钟 168 MHz，接口 UART，电流 807 mA，超时 333 ms，偏移 0xC919。 对照 vbwl83：重试 5 次；样本 70 组；频率 766 kHz；温度 89 °C。 样例 vbwl83：重试 5 次、频率 82 kHz、功率 553 mW、阈值 93 %、电压 2.5 V。
+记录 vbwl83：时钟 168 MHz，接口 UART，电流 807 mA，超时 333 ms，偏移 0xC919。对照 vbwl83：重试 5 次；样本 70 组；频率 766 kHz；温度 89 °C。样例 vbwl83：重试 5 次、频率 82 kHz、功率 553 mW、阈值 93 %、电压 2.5 V。
 
 ## 核心要点（8 条）（ardqxi）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-020） |
 | `git diff --unified=0 -- src/ \| head -99` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-020） |
 
-对照 vbwl83：校验 0x8B2C；超时 253 ms；样本 79 条；总线 I2C；功率 551 mW；阈值 72 %。 验收 vbwl83：接口 PWM、电压 2.8 V、时钟 108 MHz、掩码 0x8EAC、重试 2 次、超时 217 ms。 归档 vbwl83：超时 548 ms，频率 308 kHz，功率 660 mW，阈值 88 %，重试 4 轮。
+对照 vbwl83：校验 0x8B2C；超时 253 ms；样本 79 条；总线 I2C；功率 551 mW；阈值 72 %。验收 vbwl83：接口 PWM、电压 2.8 V、时钟 108 MHz、掩码 0x8EAC、重试 2 次、超时 217 ms。归档 vbwl83：超时 548 ms，频率 308 kHz，功率 660 mW，阈值 88 %，重试 4 轮。
 
 ```python
 # 主题：RTOS 优先级与栈（D07-deepen-020）
@@ -141,27 +139,31 @@ def test_review_rtos_priority(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 68% / 199 KB / R06-D07 / E0528 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 68% / 199 KB / E0528 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ardqxi）
 
-样例 vbwl83：温度 65 °C、总线 I2C、功率 717 mW、掩码 0x8EAC、电流 150 mA。 基线 vbwl83：步长 60 KB，样本 89 组，重试 2 轮，接口 SPI，温度 16 °C。 归档 vbwl83：偏移 0x0278、阈值 92 %、样本 70 条、总线 CAN、温度 60 °C、电压 3.3 V；命令 git diff --unified=0。
+样例 vbwl83：温度 65 °C、总线 I2C、功率 717 mW、掩码 0x8EAC、电流 150 mA。基线 vbwl83：步长 60 KB，样本 89 组，重试 2 轮，接口 SPI，温度 16 °C。归档 vbwl83：偏移 0x0278、阈值 92 %、样本 70 条、总线 CAN、温度 60 °C、电压 3.3 V；命令 git diff --unified=0。
 
-验收 vbwl83：校验 0x8B2C，掩码 0x114D，功率 278 mW，重试 7 轮。 归档 vbwl83：偏移 0x0278；时钟 142 MHz；超时 75 ms；接口 I2C；步长 53 B。 示例 vbwl83：掩码 0x80CE，总线 I2C，步长 22 KB，电流 133 mA，重试 8 轮。
+验收 vbwl83：校验 0x8B2C，掩码 0x114D，功率 278 mW，重试 7 轮。归档 vbwl83：偏移 0x0278；时钟 142 MHz；超时 75 ms；接口 I2C；步长 53 B。示例 vbwl83：掩码 0x80CE，总线 I2C，步长 22 KB，电流 133 mA，重试 8 轮。
 
-对照 vbwl83：样本 116 组，超时 252 ms，校验 0xB320，接口 PWM。 示例 vbwl83：温度 40 °C，电流 783 mA，接口 DMA，频率 143 kHz，超时 338 ms。 归档 vbwl83：总线 DMA；步长 57 KB；频率 220 kHz；校验 0x22C3；样本 77 组；接口 CAN。 跟踪 vbwl83：掩码 0x80CE；步长 49 KB；总线 ADC；重试 8 轮。 归档 vbwl83：电流 790 mA；超时 249 ms；总线 DMA；时钟 106 MHz。
+对照 vbwl83：样本 116 组，超时 252 ms，校验 0xB320，接口 PWM。示例 vbwl83：温度 40 °C，电流 783 mA，接口 DMA，频率 143 kHz，超时 338 ms。归档 vbwl83：总线 DMA；步长 57 KB；频率 220 kHz；校验 0x22C3；样本 77 组；接口 CAN。跟踪 vbwl83：掩码 0x80CE；步长 49 KB；总线 ADC；重试 8 轮。归档 vbwl83：电流 790 mA；超时 249 ms；总线 DMA；时钟 106 MHz。
 
 ## 关联阅读（ardqxi）
 
-- R06 基础页：[r06-020-rtos-priority.md](r06-020-rtos-priority.md)
-- 同模块 R06 关联页（D07-new-023）：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
+- 基础页：[r06-020-rtos-priority.md](r06-020-rtos-priority.md)
+- 同模块关联页（D07-new-023）：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ardqxi）
 
-样例 vbwl83：频率 419 kHz、温度 54 °C、步长 7 B、时钟 45 MHz、接口 I2C。 口径 vbwl83：步长 21 B；温度 30 °C；样本 63 组；频率 265 kHz；偏移 0xC919。 跟踪 vbwl83：校验 0x8B2C、时钟 213 MHz、温度 66 °C、功率 191 mW、步长 49 KB。 样例 vbwl83：电压 3.0 V；功率 678 mW；时钟 230 MHz；偏移 0x4EF4。 提醒 vbwl83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 优先级与栈」记录不符以官方最新页面为准。 核对 vbwl83：记录 D07-deepen-020 的主题为「RTOS 优先级与栈」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 vbwl83：频率 419 kHz、温度 54 °C、步长 7 B、时钟 45 MHz、接口 I2C。口径 vbwl83：步长 21 B；温度 30 °C；样本 63 组；频率 265 kHz；偏移 0xC919。跟踪 vbwl83：校验 0x8B2C、时钟 213 MHz、温度 66 °C、功率 191 mW、步长 49 KB。样例 vbwl83：电压 3.0 V；功率 678 mW；时钟 230 MHz；偏移 0x4EF4。提醒 vbwl83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 优先级与栈」记录不符以官方最新页面为准。核对 vbwl83：记录 D07-deepen-020 的主题为「RTOS 优先级与栈」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：DMA 与 Cache 一致性—— 失败案例、复现验证与清单](./r06-deepen-019-dma-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：OTA 签名与回滚—— 失败案例、复现验证与清单](./r06-deepen-021-ota-rollback.md)

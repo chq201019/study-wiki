@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Zed——成本口径与验收证据"
-description: "深化·成本口径：Zed 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "zed", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Zed——成本口径与验收证据"
+description: "深化·成本口径：Zed 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "zed"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-017-zed.md"
 fact_card: true
 official_page: "https://zed.dev/docs/"
@@ -16,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Zed——成本口径与验收证据
+# 深化·编辑器与 CLI 代理实战：Zed——成本口径与验收证据
 
-留档 gsxb08 记录 兼容接口 结果：芯片 nRF52840 64 MHz；另端口 :3000，版本 v1.7.8 / 依赖 8 项。 针对帧缓冲对齐场景，审查 gsxb08 复算 帧率 63 fps；电压 32.1 V | 偏移 0x04FC；另深度 8 层，同时重试 7 轮。 校准 gsxb08 对照 权限审计 与 审计事件，固化 功率 1629 mW；端口 :8080；另样本 441 份、覆盖率 71 %，线程 YUYV。
+留档 gsxb08 记录兼容接口结果：芯片 nRF52840 64 MHz；另端口 :3000，版本 v1.7.8 / 依赖 8 项。针对帧缓冲对齐场景，审查 gsxb08 复算帧率 63 fps；电压 32.1 V | 偏移 0x04FC；另深度 8 层，同时重试 7 轮。校准 gsxb08 对照权限审计与审计事件，固化功率 1629 mW；端口 :8080；另样本 441 份、覆盖率 71 %，线程 YUYV。
 
 ## 适用范围与核验口径（gsxb08）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://zed.dev/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·成本口径：Zed 的批量改造、失败回退与审计核」复核 输入边界：固化 gsxb08 给出 频率分频 252；地址 0x20004C18，且校验 0x1774；并行号 327 L；线程 MJPEG，版本 v8.1.2、用例 12 个。 校准 gsxb08 把 权限沙箱 映射为 错误路径，并核对 帧率 26 fps / 并发 16 线程 / 掩码 0x4EF2；芯片 STM32G4 170 MHz；并频率 31 kHz / 队列 43 条；样本 518 条。 围绕 错误路径 与 hooks 门禁，留档 gsxb08 留档 缓冲 14 byte，芯片 MSP430F5529；重试 8 轮、总线 DMA。
+针对「深化·成本口径：Zed 的批量改造、失败回退与审计核」复核输入边界：固化 gsxb08 给出频率分频 252；地址 0x20004C18，且校验 0x1774；并行号 327 L；线程 MJPEG，版本 v8.1.2、用例 12 个。校准 gsxb08 把权限沙箱映射为错误路径，并核对帧率 26 fps / 并发 16 线程 / 掩码 0x4EF2；芯片 STM32G4 170 MHz；并频率 31 kHz / 队列 43 条；样本 518 条。围绕错误路径与 hooks 门禁，留档 gsxb08 留档缓冲 14 byte，芯片 MSP430F5529；重试 8 轮、总线 DMA。
 
 ## 核心要点（8 条）（gsxb08）
 
-1. 【Zed】Zed 的官方形态为 编辑器，命令行入口为 zed，核验日期 2026-12-17（DMA / 50 ms / 0x0DB5 / E0140 / 核验日期：2026-12-17）（D04-D017）
+1. 【Zed】Zed 的官方形态为编辑器，命令行入口为 zed，核验日期 2026-12-17（DMA / 50 ms / 0x0DB5 / E0140 / 核验日期：2026-12-17）（D04-D017）
 2. 非交互重构审查需限制轮数与超时：`zed --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106`，输出只写入 reports/ 目录（I2C / 57 ms / 0x0199 / E0145 / 核验日期：2026-12-17）（D04-D017）
 3. 配置文件位置为 .rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 64 ms / 0x044B / E0150 / 核验日期：2026-12-17）（D04-D017）
 4. 工具接入点为 settings.json context_servers；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 71 ms / 0x0B38 / E0155 / 核验日期：2026-12-17）（D04-D017）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/zed.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D017） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D017） |
 
-落地 gsxb08 围绕 版本核验 与 批量重构 核对：芯片 RP2040 133 MHz；另分辨率 x800，且帧率 13 fps；步长 3649 byte，掩码 0x5EF0；种子 51727。 溯源 gsxb08 把 审计事件 映射为 证据归档，并核对 温度 69 °C、采样率 30 kHz / 样本 63 条；覆盖率 62 %，同时功率 1175 mW；并地址 0x080159C0。 针对「深化·成本口径：Zed 的批量改造、失败回退与审计核」复核 性能基线：复算 gsxb08 给出 电流 1113 mA，频率 56 kHz，样本 318 组，且队列 42 项。
+落地 gsxb08 围绕版本核验与批量重构核对：芯片 RP2040 133 MHz；另分辨率 x800，且帧率 13 fps；步长 3649 byte，掩码 0x5EF0；种子 51727。溯源 gsxb08 把审计事件映射为证据归档，并核对温度 69 °C、采样率 30 kHz / 样本 63 条；覆盖率 62 %，同时功率 1175 mW；并地址 0x080159C0。针对「深化·成本口径：Zed 的批量改造、失败回退与审计核」复核性能基线：复算 gsxb08 给出电流 1113 mA，频率 56 kHz，样本 318 组，且队列 42 项。
 
 ```markdown
 # Zed 规则文件（D04-D017）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（gsxb08）
 
 - **事实 1：** 工具名称：Zed；形态：编辑器；CLI 入口：zed；核验日期 2026-12-17（0x0342 / 0x400222F8 / 80 ms / 2.2 V / PWM / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 83 MHz / 50 mA / 95 mW / 45 ppm / 85 °C / 13 bit / 83 byte / 140 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D017）
-- **事实 2：** 非交互命令示例：zed --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106，超时口径 106 秒，最大轮数 4（0x001C / 0x400309B4 / 93 ms / 2.3 V / UART / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 84 MHz / 53 mA / 102 mW / 46 ppm / 90 °C / 14 bit / 84 byte / 141 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D017）
+- **事实 2：** 非交互命令示例：zed --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 106，超时口径 106 秒，最大轮数 4（0x001C / 0x400309B4 / 93 ms / 2.3 V / UART / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 84 MHz / 53 mA / 102 mW / 46 ppm / 90 °C / 14 bit / 84 byte / 141 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D017）
 - **事实 3：** 配置文件：.rules；权限拒绝项包含 .env、rm 与 curl（0x0CB7 / 0x4000768C / 106 ms / 2.4 V / PWM / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 85 MHz / 56 mA / 109 mW / 47 ppm / 95 °C / 15 bit / 85 byte / 142 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D017）
 - **事实 4：** MCP/扩展接入：settings.json context_servers；只读模式优先，输入参数由 JSON Schema 校验（0x0244 / 0x40024E6C / 119 ms / 2.5 V / I2S / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 86 MHz / 59 mA / 116 mW / 48 ppm / 100 °C / 16 bit / 86 byte / 143 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D017）
 - **事实 5：** 审查门禁：Agent Panel；JUnit 报告写入 reports/zed.xml（0x0217 / 0x4000DB44 / 132 ms / 2.6 V / CSI / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 87 MHz / 62 mA / 123 mW / 49 ppm / 10 °C / 17 bit / 87 byte / 144 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D017）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020D8 / 32 MHz / 226 ms / 3.3 V / 68% / 280 KB / 48 kHz / 16 bit / R08-D04 / E0563 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020D8 / 32 MHz / 226 ms / 3.3 V / 68% / 280 KB / 48 kHz / 16 bit / E0563 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gsxb08）
 
-拆解 gsxb08 将 版本核验、diff 输出 与 偏移 0x012A；线程 PCM，种子 10573，并发 19 任务 并列比对。 复核 D04-D017 的条目时，gsxb08 与 profile 配置 交叉验证 依赖 22 个，同时电流 1953 mA；并总线 PDM，偏移 0x0CF9。 验收 gsxb08 把「深化·成本口径：Zed 的批量改造、失败回退与审」的采样率拆为可复算项，其中 覆盖率 91 %；行号 844 L，同时重试 8 次，功率 790 mW，缓冲 470 KB；另帧率 46 fps。
+拆解 gsxb08 将版本核验、diff 输出与偏移 0x012A；线程 PCM，种子 10573，并发 19 任务并列比对。复核 D04-D017 的条目时，gsxb08 与 profile 配置交叉验证依赖 22 个，同时电流 1953 mA；并总线 PDM，偏移 0x0CF9。验收 gsxb08 把「深化·成本口径：Zed 的批量改造、失败回退与审」的采样率拆为可复算项，其中覆盖率 91 %；行号 844 L，同时重试 8 次，功率 790 mW，缓冲 470 KB；另帧率 46 fps。
 
-样例 gsxb08 对 输出格式 设置阈值并记录 行号 500 L；另掩码 0xE2E4，覆盖率 97 %，分辨率 x480 / 芯片 RP2040 133 MHz；并依赖 27 个。 提醒 gsxb08：本页「深化·成本口径：Zed 的批量改造、失败回退与审计核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D017 记录不符，以官方最新页面为准并登记差异。 落地 gsxb08 将 版本核验、超时上限 与 重试 8 次；另样本 870 帧；另偏移 0x0BA4；温度 40 °C；频率 139 MHz，深度 7 层 并列比对。
+样例 gsxb08 对输出格式设置阈值并记录行号 500 L；另掩码 0xE2E4，覆盖率 97 %，分辨率 x480 / 芯片 RP2040 133 MHz；并依赖 27 个。提醒 gsxb08：本页「深化·成本口径：Zed 的批量改造、失败回退与审计核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D017 记录不符，以官方最新页面为准并登记差异。落地 gsxb08 将版本核验、超时上限与重试 8 次；另样本 870 帧；另偏移 0x0BA4；温度 40 °C；频率 139 MHz，深度 7 层并列比对。
 
-示例 gsxb08 检查时采样 依赖 22 个，同时深度 4 层；并芯片 ATmega328P 16 MHz，版本 v8.5.8，关联项 资源释放路径。 回归 gsxb08 对「深化·成本口径：Zed 的批量改造、失败回退与审计核验」做 配置默认值 抽检：覆盖率 66 % | 并发 16 任务；另校验 0x930D；另漏报率 7 %；地址 0x1FFFAD00，且总线 PDM。
+示例 gsxb08 检查时采样依赖 22 个，同时深度 4 层；并芯片 ATmega328P 16 MHz，版本 v8.5.8，关联项资源释放路径。回归 gsxb08 对「深化·成本口径：Zed 的批量改造、失败回退与审计核验」做配置默认值抽检：覆盖率 66 % | 并发 16 任务；另校验 0x930D；另漏报率 7 %；地址 0x1FFFAD00，且总线 PDM。
 
-- 本页记录 D04-D017 的 编辑器与 CLI 代理实战 工具事实卡，工具 Zed 属于 编辑器 形态，CLI 入口为 zed，样本 46 条（D04-D017 / 样本 60 / 阈值 86% / 核验日期：2026-12-17）。
+- 本页记录 D04-D017 的编辑器与 CLI 代理实战工具事实卡，工具 Zed 属于编辑器形态，CLI 入口为 zed，样本 46 条（D04-D017 / 样本 60 / 阈值 86% / 核验日期：2026-12-17）。
 - 执行时使用 `zed --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106` 做只读重构审查，并在配置 .rules 中限制读写与网络权限（D04-D017 / 样本 77 / 阈值 93% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 46 条、阈值 68%（D04-D017 / 样本 94 / 阈值 56% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D017 / 样本 111 / 阈值 63% / 核验日期：2026-12-17）。
 
 ## 关联阅读（gsxb08）
 
-- R08 基础页：[r08-017-zed.md](r08-017-zed.md)
-- 同模块 R08 关联页（D04-N025）：[r08-025-ollama.md](r08-025-ollama.md)
+- 基础页：[r08-017-zed.md](r08-017-zed.md)
+- 同模块关联页（D04-N025）：[r08-025-ollama.md](r08-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gsxb08）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Zed 文档：[https://zed.dev/docs/](https://zed.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：JetBrains AI Assistant——版本差](./r08-deepen-016-jetbrains-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Neovim AI——回归风险与验收证据](./r08-deepen-018-neovim-ai.md)

@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 引脚映射速查表：板载 LED 与按键引脚（ATmega32U4-AU（TQFP-44） · R02-009）"
-description: "ATmega32U4 引脚映射速查表：板载 LED 与按键引脚；适用 ATmega32U4-AU（TQFP-44） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：板载 LED 与按键引脚（ATmega32U4-AU（TQFP-44））"
+description: "ATmega32U4 引脚映射速查表：板载 LED 与按键引脚；适用 ATmega32U4-AU（TQFP-44） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega32u4"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega32u4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / ATmega32U4-AU（TQFP-44） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：板载 LED 与按键引脚（ATmega32U4-AU（TQFP-44） · R02-009）
+# ATmega32U4 引脚映射速查表：板载 LED 与按键引脚（ATmega32U4-AU（TQFP-44））
 
-> **适用型号/版本**：ATmega32U4（代表：ATmega32U4-AU（TQFP-44））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ATmega32U4（代表：ATmega32U4-AU（TQFP-44））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择 · 板载 LED 与按键引脚**：I2C OLED（D2 SDA / D3 SCL）、SPI 移位寄存器（D15/D16/D14）、USB HID 键盘/鼠标（直接 USB 接口） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V（Leonardo/Micro/Pro Micro 5V）；3.3V 版 Pro Micro 为 8 MHz/3.3 V 设计电平与限流。
 9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：Idle / ADC NR / Power-down / Power-save / Standby / Extended Standby；低功耗唤醒引脚需来自 SMCR（SE/SM2:0） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **板载 LED 与按键引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（Arduino Micro、Pro Micro 5V/16MHz）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **板载 LED 与按键引脚 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
-12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；基于 avr-libc 2.2.0 User Manual 与 LUFA 文档 与 Microchip ATmega32U4 Errata（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
+11. **板载 LED 与按键引脚 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；基于 avr-libc 2.2.0 User Manual 与 LUFA 文档与 Microchip ATmega32U4 Errata（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 SLEEP · ATmega32U4 · ATmega32U4-AU（TQFP-44） · R02-009
+/* avr-gcc 14.2 / avr-libc 2.2.0 SLEEP · ATmega32U4 · ATmega32U4-AU（TQFP-44） · 
  * 主题: 板载 LED 与按键引脚 | 焦点: D8（PB4/PCINT4） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,7 +78,7 @@ void r02_lowpower_init(void) {
 
 ## 使用与核验建议
 
-处理 ATmega32U4（ATmega32U4-AU（TQFP-44））的「板载 LED 与按键引脚」时，把 D8（PB4/PCINT4） 作为入口、D10（PB6/OC1B/PWM） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega32U4（ATmega32U4-AU（TQFP-44））的「板载 LED 与按键引脚」时，把 D8（PB4/PCINT4） 作为入口、D10（PB6/OC1B/PWM） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_lowpower_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「板载 LED 与按键引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ATmega32U4-AU（TQFP-44））：围绕「板载 LED 与按键引脚」在 D8（PB4/PCINT4） 上搭建最小复验，记录 `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` 的输出，并复核 `PORTB/PORTC/PORTD/PORTE/PORTF` 的读回值。
-- 任务 B：以 D10（PB6/OC1B/PWM） 作交叉查验，对照 `OCR4A/OCR4B/OCR4C/OCR4D` 与 `TIMER0_OVF_vect` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
-- 任务 C：构造「avrdude: butterfly_recv(): programmer is not responding（USB bootloader 未进入/1200bps touch 失败）」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega32U4-AU（TQFP-44）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 任务 B：以 D10（PB6/OC1B/PWM） 作交叉查验，对照 `OCR4A/OCR4B/OCR4C/OCR4D` 与 `TIMER0_OVF_vect` 查验周期、触发沿与标志清除，记录实测波形。
+- 任务 C：构造「avrdude: butterfly_recv: programmer is not responding（USB bootloader 未进入/1200bps touch 失败）」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 ATmega32U4-AU（TQFP-44）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ATmega32U4 | ATmega32U4-AU（TQFP-44）
+#  复核命令单 | ATmega32U4 | ATmega32U4-AU（TQFP-44）
 # 主题: 板载 LED 与按键引脚 | 焦点: D8（PB4/PCINT4）
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-atmega32u4-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-atmega32u4-pinout-001.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：I2C/SPI/UART 复用引脚（Pro Micro 5](./r02-atmega32u4-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 移植/验证速查表：从 STM32F1 迁到 ATmega32U4——引脚复](./r02-atmega32u4-porting-001.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：嵌入式 HIL 测试 的Few-shot 与反例——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL 测试 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "embedded-hil", "few-shot", "deepen"]
+title: "深化：提示工程：嵌入式 HIL 测试的Few-shot 与反例—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL 测试 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-018-embedded-hil-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：嵌入式 HIL 测试 的Few-shot 与反例——R06 失败案例、复现验证与清单
+# 提示工程：嵌入式 HIL 测试的Few-shot 与反例—— 失败案例、复现验证与清单
 
-样例 tyrg87：偏移 0x51D0，时钟 239 MHz，总线 UART，校验 0xFD81，阈值 87 %。 核对 tyrg87：温度 17 °C、重试 3 次、接口 SPI、步长 53 KB、校验 0xBE2B；主题 嵌入式 HIL 测试 · Few-shot 与反例。 样例 tyrg87：偏移 0x51D0；电压 2.4 V；步长 14 B；频率 295 kHz；超时 371 ms。
+样例 tyrg87：偏移 0x51D0，时钟 239 MHz，总线 UART，校验 0xFD81，阈值 87 %。核对 tyrg87：温度 17 °C、重试 3 次、接口 SPI、步长 53 KB、校验 0xBE2B；主题嵌入式 HIL 测试 · Few-shot 与反例。样例 tyrg87：偏移 0x51D0；电压 2.4 V；步长 14 B；频率 295 kHz；超时 371 ms。
 
 ## 适用范围与核验口径（gmfdjg）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 tyrg87：校验 0x7983；超时 277 ms；阈值 68 %；偏移 0x77AD。 基线 tyrg87：校验 0x7983，总线 UART，超时 445 ms，阈值 69 %。 配置 tyrg87：掩码 0xEDD3、电压 2.8 V、总线 PWM、功率 715 mW、偏移 0x203B。
+验收 tyrg87：校验 0x7983；超时 277 ms；阈值 68 %；偏移 0x77AD。基线 tyrg87：校验 0x7983，总线 UART，超时 445 ms，阈值 69 %。配置 tyrg87：掩码 0xEDD3、电压 2.8 V、总线 PWM、功率 715 mW、偏移 0x203B。
 
 ## 核心要点（8 条）（gmfdjg）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-018） |
 | `promptfoo eval -c eval_embedded-hil-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-018） |
 
-复核 tyrg87：偏移 0x51D0、电流 415 mA、样本 93 份、温度 48 °C、步长 8 B、接口 CAN。 示例 tyrg87：校验 0x7983；接口 I2C；电流 737 mA；偏移 0x77AD；时钟 121 MHz。 记录 tyrg87：功率 382 mW；频率 552 kHz；时钟 171 MHz；阈值 63 %；电压 1.9 V。
+复核 tyrg87：偏移 0x51D0、电流 415 mA、样本 93 份、温度 48 °C、步长 8 B、接口 CAN。示例 tyrg87：校验 0x7983；接口 I2C；电流 737 mA；偏移 0x77AD；时钟 121 MHz。记录 tyrg87：功率 382 mW；频率 552 kHz；时钟 171 MHz；阈值 63 %；电压 1.9 V。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · Few-shot 与反例（D02-deepen-018）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020DD / 32 MHz / 231 ms / 3.3 V / 63% / 285 KB / R06-D02 / E0873 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020DD / 32 MHz / 231 ms / 3.3 V / 63% / 285 KB / E0873 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gmfdjg）
 
-复核 tyrg87：电压 3.0 V，样本 94 份，校验 0x8FF3，偏移 0x77AD。 示例 tyrg87：阈值 56 %；超时 119 ms；总线 SPI；温度 17 °C；掩码 0xD2E2；频率 126 kHz。 核对 tyrg87：时钟 44 MHz；样本 69 份；频率 768 kHz；步长 37 KB；功率 723 mW；命令 promptfoo eval -c promptfooconfig.yaml。
+复核 tyrg87：电压 3.0 V，样本 94 份，校验 0x8FF3，偏移 0x77AD。示例 tyrg87：阈值 56 %；超时 119 ms；总线 SPI；温度 17 °C；掩码 0xD2E2；频率 126 kHz。核对 tyrg87：时钟 44 MHz；样本 69 份；频率 768 kHz；步长 37 KB；功率 723 mW；命令 promptfoo eval -c promptfooconfig.yaml。
 
-记录 tyrg87：时钟 188 MHz，接口 ADC，校验 0x8FF3，频率 307 kHz，样本 88 条。 样例 tyrg87：频率 43 kHz、超时 112 ms、偏移 0x0EF3、步长 20 B。 核对 tyrg87：时钟 76 MHz；步长 18 KB；电压 2.3 V；功率 235 mW；校验 0xBE2B。
+记录 tyrg87：时钟 188 MHz，接口 ADC，校验 0x8FF3，频率 307 kHz，样本 88 条。样例 tyrg87：频率 43 kHz、超时 112 ms、偏移 0x0EF3、步长 20 B。核对 tyrg87：时钟 76 MHz；步长 18 KB；电压 2.3 V；功率 235 mW；校验 0xBE2B。
 
-基线 tyrg87：电压 2.2 V；校验 0xD86A；温度 75 °C；偏移 0x77AD；频率 457 kHz。 归档 tyrg87：校验 0x7983，步长 23 B，时钟 226 MHz，偏移 0x77AD，样本 20 条，超时 166 ms。 示例 tyrg87：功率 131 mW、频率 448 kHz、掩码 0x383C、超时 75 ms、接口 I2C。 示例 tyrg87：重试 8 轮、温度 83 °C、阈值 68 %、接口 CAN、总线 ADC。 示例 tyrg87：重试 5 轮，超时 533 ms，阈值 77 %，步长 54 KB，校验 0xBE2B。
+基线 tyrg87：电压 2.2 V；校验 0xD86A；温度 75 °C；偏移 0x77AD；频率 457 kHz。归档 tyrg87：校验 0x7983，步长 23 B，时钟 226 MHz，偏移 0x77AD，样本 20 条，超时 166 ms。示例 tyrg87：功率 131 mW、频率 448 kHz、掩码 0x383C、超时 75 ms、接口 I2C。示例 tyrg87：重试 8 轮、温度 83 °C、阈值 68 %、接口 CAN、总线 ADC。示例 tyrg87：重试 5 轮，超时 533 ms，阈值 77 %，步长 54 KB，校验 0xBE2B。
 
 ## 关联阅读（gmfdjg）
 
-- R06 基础页：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
-- 同模块 R06 关联页（D02-new-011）：[r06-011-property-mutation-task-brief.md](r06-011-property-mutation-task-brief.md)
+- 基础页：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
+- 同模块关联页（D02-new-011）：[r06-011-property-mutation-task-brief.md](r06-011-property-mutation-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gmfdjg）
 
-对照 tyrg87：温度 43 °C；步长 4 B；时钟 73 MHz；样本 69 组；总线 I2C；功率 98 mW。 样例 tyrg87：阈值 90 %；总线 ADC；步长 53 KB；超时 259 ms。 配置 tyrg87：电压 2.5 V；偏移 0x538A；超时 451 ms；重试 1 轮；功率 73 mW。 口径 tyrg87：超时 517 ms、电流 49 mA、时钟 105 MHz、接口 DMA、功率 357 mW、校验 0x651B。 提醒 tyrg87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 tyrg87：记录 D02-deepen-018 的主题为「嵌入式 HIL 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+对照 tyrg87：温度 43 °C；步长 4 B；时钟 73 MHz；样本 69 组；总线 I2C；功率 98 mW。样例 tyrg87：阈值 90 %；总线 ADC；步长 53 KB；超时 259 ms。配置 tyrg87：电压 2.5 V；偏移 0x538A；超时 451 ms；重试 1 轮；功率 73 mW。口径 tyrg87：超时 517 ms、电流 49 mA、时钟 105 MHz、接口 DMA、功率 357 mW、校验 0x651B。提醒 tyrg87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · Few-shot 与反例」记录不符以官方最新页面为准。核对 tyrg87：记录 D02-deepen-018 的主题为「嵌入式 HIL 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-017-embedded-hil-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的结构化输出 Schema—— 失败案例、复现验证与](./r06-deepen-019-embedded-hil-output-schema.md)

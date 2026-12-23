@@ -1,7 +1,6 @@
 ---
 category: quickstart
-description: MQTT/网络抓包排错首例的多平台迁移对照：面向 QS-07 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-QS-07-102）。
-round: R05
+description: MQTT/网络抓包排错首例的多平台迁移对照：面向 QS-07 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 - IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
@@ -9,8 +8,6 @@ sources:
 - RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2（核验日期 2026-12-16）
 - Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - quickstart
 - qs-07
 - 无线网络协议
@@ -30,106 +27,106 @@ verified_at: '2026-12-16'
 
 # MQTT/网络抓包排错首例：多平台迁移对照（验收）
 
-> 先看结论：MQTT/网络抓包排错首例 在 验收 场景下做 多平台迁移对照，关键不是单次 ping 或读数，而是 TCPDUMP、TP1/ETH_TX 与 网络延迟监测 三者同时可复现（R05-QS-07-102）。
+> 先看结论：MQTT/网络抓包排错首例在验收场景下做多平台迁移对照，关键不是单次 ping 或读数，而是 TCPDUMP、TP1/ETH_TX 与网络延迟监测三者同时可复现。
 
-## 知识点 1：先定边界：MQTT/网络抓包排错首例的多平台迁移对照（R05-QS-07-102）
+## 知识点 1：先定边界：MQTT/网络抓包排错首例的多平台迁移对照
 
-R05-QS-07-102 的经验是：MQTT/网络抓包排错首例 的 多平台迁移对照 在 验收 模式最容易被忽略的是 BROKER_LOG 状态位与 2026-12-16 资料版本的默认值差异。面向 MQTT/网络抓包排错首例 的 多平台迁移对照，R05-QS-07-102 不采用“应该能通”的判断，而要求给出 TP1/ETH_TX 波形、TCPDUMP 读回与抓包/日志三类证据。
+ 的经验是：MQTT/网络抓包排错首例的多平台迁移对照在验收模式最容易被忽略的是 BROKER_LOG 状态位与 2026-12-16 资料版本的默认值差异。面向 MQTT/网络抓包排错首例的多平台迁移对照，不采用“应该能通”的判断，而要求给出 TP1/ETH_TX 波形、TCPDUMP 读回与抓包/日志三类证据。
 
-R05-QS-07-102 将主题 MQTT/TLS 与应用协议 与 验收 模式绑定，所有结论都带 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
+ 将主题 MQTT/TLS 与应用协议与验收模式绑定，所有结论都带 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
-- 记录号：R05-QS-07-102；对象：MQTT/网络抓包排错首例（QS-07 / MQTT/TLS 与应用协议）。
+- 记录号：；对象：MQTT/网络抓包排错首例（QS-07 / MQTT/TLS 与应用协议）。
 - 关键约束：tcpdump -i any port 1883/8883 同时抓，Wireshark 看 SYN/ACK、TLS Alert、CONNECT/CONNACK，对照串口日志时间戳。
 - 目标模式：验收；主参考：无线/网络测量台架。
-- 核心判据：TP1/ETH_TX 电平/波形、TCPDUMP 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立（R05-QS-07-102）。
+- 核心判据：TP1/ETH_TX 电平/波形、TCPDUMP 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
-下表把 R05-QS-07-102 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
 | F1 对象与型号 | MQTT/网络抓包排错首例（QS-07）：tcpdump -i any port 1883/8883 同时抓，Wireshark 看 SYN/ACK、TLS Alert、CONNECT/CONNACK，对照串口日志时间戳 |
 | F2 关键条件 | Broker broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0% |
 | F3 寄存器/配置 | TCPDUMP 与 BROKER_LOG；接口调用 wireshark -r mqtt.pcap -Y mqtt / openssl s_client -connect host:8883 -tls1_3 |
-| F4 引脚/通道 | TP1/ETH_TX；中断/事件 网络延迟监测 |
+| F4 引脚/通道 | TP1/ETH_TX；中断/事件网络延迟监测 |
 | F5 异常与边界 | CONNACK 返回 0x05 Not authorized；TLS 握手超时 |
 | F6 公式/判据 | BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s |
-| F7 工具链/平台 | 无线/网络测量台架；频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark；记录号 R05-QS-07-102 |
+| F7 工具链/平台 | 无线/网络测量台架；频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark；记录号 |
 | F8 资料与版本 | 器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：验收与来源：MQTT/网络抓包排错首例的多平台迁移对照
 
-归档 MQTT/网络抓包排错首例 的 多平台迁移对照 时，R05-QS-07-102 把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。对 MQTT/网络抓包排错首例 的 多平台迁移对照 做交付评审（R05-QS-07-102），需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
+归档 MQTT/网络抓包排错首例的多平台迁移对照时，把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。对 MQTT/网络抓包排错首例的多平台迁移对照做交付评审，需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。
 
-R05-QS-07-102 交付前逐项勾选：
-- [ ] 确认 MQTT/网络抓包排错首例 型号/修订版、无线/网络测量台架 工具链版本（频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark）与记录号 R05-QS-07-102 已归档。
-- [ ] 核对 R05-QS-07-102 的 TP1/ETH_TX 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 MQTT/网络抓包排错首例型号/修订版、无线/网络测量台架工具链版本（频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark）与记录号已归档。
+- [ ] 核对的 TP1/ETH_TX 复用、外围匹配/上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 TCPDUMP 与 BROKER_LOG，确认 wireshark -r mqtt.pcap -Y mqtt 调用成功且无 CONNACK 返回 0x05 Not authorized。
-- [ ] 用频谱仪/示波器/抓包实测 R05-QS-07-102 的 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
-- [ ] 完成 验收 边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 TLS 握手超时 注入。
-- [ ] 保存 R05-QS-07-102 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s。
+- [ ] 完成验收边界测试：5.0 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 TLS 握手超时注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-QS-07-102 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-QS-07-102）：器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 MQTT/网络抓包排错首例 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 MQTT/网络抓包排错首例的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 3：代码路径：MQTT/网络抓包排错首例的多平台迁移对照
 
-面向 MQTT/网络抓包排错首例 的 多平台迁移对照，R05-QS-07-102 按以下 验收 步骤执行；顺序可按板卡调整，但读回与接口验证不得跳过。对 MQTT/网络抓包排错首例 的 多平台迁移对照，R05-QS-07-102 把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。
+面向 MQTT/网络抓包排错首例的多平台迁移对照，按以下验收步骤执行；顺序可按板卡调整，但读回与接口验证不得跳过。对 MQTT/网络抓包排错首例的多平台迁移对照，把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。
 
-可复现步骤（R05-QS-07-102）：
-1. 确认 无线/网络测量台架 工具链（频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark）版本与目标型号，记录 R05-QS-07-102 的 QS-07 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认无线/网络测量台架工具链（频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark）版本与目标型号，记录的 QS-07 基线与 2026-12-16 资料版本。
 2. 核对 TP1/ETH_TX 的复用、外围匹配/上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 TCPDUMP、BROKER_LOG，调用 wireshark -r mqtt.pcap -Y mqtt 并立即读回。
-4. 以 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 TP1/ETH_TX 波形或抓包与 openssl s_client -connect host:8883 -tls1_3 输出，按 R05-QS-07-102 记录延迟/吞吐/误差。
-5. 注入 CONNACK 返回 0x05 Not authorized 对应异常，确认 网络延迟监测 计数、重连/保护动作与恢复时间符合本页故障树（R05-QS-07-102）。
+4. 以 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件触发测试，保存 TP1/ETH_TX 波形或抓包与 openssl s_client -connect host:8883 -tls1_3 输出，按记录延迟/吞吐/误差。
+5. 注入 CONNACK 返回 0x05 Not authorized 对应异常，确认网络延迟监测计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-QS-07-102，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```bash
-# R05-QS-07-102 | MQTT/网络抓包排错首例 | MQTT/TLS 抓包台架 | broker3.example.net:8883 | TLS 1.2
+#  | MQTT/网络抓包排错首例 | MQTT/TLS 抓包台架 | broker3.example.net:8883 | TLS 1.2
 # wireshark -r mqtt.pcap -Y mqtt / openssl s_client -connect host:8883 -tls1_3：QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%
-tcpdump -i any -nn -w R05-QS-07-102.pcap port 8883
+tcpdump -i any -nn -w .pcap port 8883
 openssl s_client -connect broker3.example.net:8883 -servername broker3.example.net
 # 期望见 CONNACK/加密握手，异常 CONNACK 返回 0x05 Not authorized 检查 CA/系统时间与 TCPDUMP/BROKER_LOG
 ```
 
-配套台架/网络检查命令（R05-QS-07-102，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-QS-07-102 台架/网络检查：MQTT/网络抓包排错首例 / 多平台迁移对照
+#  台架/网络检查：MQTT/网络抓包排错首例 / 多平台迁移对照
 # 期望：broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%；TCPDUMP 读回与写入一致，TP1/ETH_TX 电平/波形正常
 # 若失败：先查 BROKER_LOG 状态位、CONNACK 返回 0x05 Not authorized 与 TLS 握手超时，再记录 Broker broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0%
-echo "case=R05-QS-07-102 batch=QS-07 topic=mqtt pin=TP1/ETH_TX tool=频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark"
+echo "case= batch=QS-07 topic=mqtt pin=TP1/ETH_TX tool=频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark"
 ```
 
 
-案例记录 R05-QS-07-102：验收 验证中 MQTT/网络抓包排错首例 触发“CONNACK 返回 0x05 Not authorized”；现场先量 5.0 V 供电与 TP1/ETH_TX 阻抗，再用 频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark 观察 网络延迟监测 与抓包，读回 TCPDUMP 发现配置位未生效；根因是初始化顺序与 wireshark -r mqtt.pcap -Y mqtt 调用时机冲突，修正后恢复 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%，余量 49.8 dB。
+案例记录：验收验证中 MQTT/网络抓包排错首例触发“CONNACK 返回 0x05 Not authorized”；现场先量 5.0 V 供电与 TP1/ETH_TX 阻抗，再用频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark 观察网络延迟监测与抓包，读回 TCPDUMP 发现配置位未生效；根因是初始化顺序与 wireshark -r mqtt.pcap -Y mqtt 调用时机冲突，修正后恢复 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0%，余量 49.8 dB。
 
 ## 知识点 4：对照与取舍：MQTT/网络抓包排错首例的多平台迁移对照
 
-版本对照提醒（R05-QS-07-102）：MQTT/网络抓包排错首例 涉及的 SDK/协议规范在 2026-12-16 已核对，但勘误表与固件版本仍可能改变默认参数与时序。在 R05-QS-07-102 的 验收 取舍中，优先保证天线/供电与链路预算的物理裕量，再考虑用更高带宽/更高吞吐换取功耗与成本。
+版本对照提醒：MQTT/网络抓包排错首例涉及的 SDK/协议规范在 2026-12-16 已核对，但勘误表与固件版本仍可能改变默认参数与时序。在的验收取舍中，优先保证天线/供电与链路预算的物理裕量，再考虑用更高带宽/更高吞吐换取功耗与成本。
 
-R05-QS-07-102 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-QS-07-102） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | 无线/网络测量台架 + wireshark -r mqtt.pcap -Y mqtt + TP1/ETH_TX | 频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
-| 移植注意 | TCPDUMP、网络延迟监测 与 openssl s_client -connect host:8883 -tls1_3 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | TCPDUMP、网络延迟监测与 openssl s_client -connect host:8883 -tls1_3 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-QS-07-102 所引 器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 回归 wireshark -r mqtt.pcap -Y mqtt 与 CONNACK 返回 0x05 Not authorized。
+ 所引器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 回归 wireshark -r mqtt.pcap -Y mqtt 与 CONNACK 返回 0x05 Not authorized。
 
-- 兼容提醒（R05-QS-07-102）：核对 TP1/ETH_TX 复用、TCPDUMP/BROKER_LOG 位域与 网络延迟监测 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 TP1/ETH_TX 复用、TCPDUMP/BROKER_LOG 位域与网络延迟监测语义，升级后按同一组用例重跑。
 
 ## 知识点 5：MQTT/网络抓包排错首例的多平台迁移对照：期望值、容差与实测位
 
-复核 MQTT/网络抓包排错首例 的 多平台迁移对照 时，R05-QS-07-102 对照 器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 核对版本与测试条件，确认示例中的数值仍适用于 2026-12-16 资料口径。验收 MQTT/网络抓包排错首例 的 多平台迁移对照 时，R05-QS-07-102 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+复核 MQTT/网络抓包排错首例的多平台迁移对照时，对照器件官方数据手册、参考手册、协议规范与应用笔记；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档核对版本与测试条件，确认示例中的数值仍适用于 2026-12-16 资料口径。验收 MQTT/网络抓包排错首例的多平台迁移对照时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
 
-R05-QS-07-102 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
+ 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C）：
 
-| 测量项（R05-QS-07-102） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 连接/握手 | broker3.example.net:8883 | TLS 1.2 / 握手约 18 ms | CONNACK 0 | tcpdump + Wireshark |
 | QoS/keepalive | QoS 0 | keepalive 30 s | 无重复/丢失 | mosquitto_sub + broker 日志 |
@@ -137,38 +134,38 @@ R05-QS-07-102 的测量/复核表（MQTT/TLS 与应用协议，环境 25±2°C�
 | 断线/重连 | 退避 1 s | 4 次总退避 15 s | 恢复后补传不丢 | iptables DROP 模拟 |
 | 安全/边界 | CONNACK 返回 0x05 Not authorized | CA/SAN/时间校验 | 证书过期可检出 | 错证书 + 错误时间注入 |
 
-R05-QS-07-102 的数值口径为 calculated，在 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用 频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark 复核；超差时按故障树核对 TP1/ETH_TX 与 BROKER_LOG。
+ 的数值口径为 calculated，在 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 条件下用频谱仪 + 矢量网络分析仪 + 协议分析仪 + iperf3/Wireshark 复核；超差时按故障树核对 TP1/ETH_TX 与 BROKER_LOG。
 
 ## 知识点 6：排错路径：多平台迁移对照与BROKER_LOG
 
-遇到 MQTT/网络抓包排错首例 的 多平台迁移对照 异常（R05-QS-07-102），先确认失败发生在物理层、链路层还是会话层，再决定查天线、驱动还是证书。如果 MQTT/网络抓包排错首例 在低功耗唤醒后失效，R05-QS-07-102 检查 TCPDUMP 是否掉电复位、晶振是否稳定以及 TP1/ETH_TX 是否保持正确电平。
+遇到 MQTT/网络抓包排错首例的多平台迁移对照异常，先确认失败发生在物理层、链路层还是会话层，再决定查天线、驱动还是证书。如果 MQTT/网络抓包排错首例在低功耗唤醒后失效，检查 TCPDUMP 是否掉电复位、晶振是否稳定以及 TP1/ETH_TX 是否保持正确电平。
 
-R05-QS-07-102 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-QS-07-102） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | TP1/ETH_TX 复用、时钟/供电、TCPDUMP 未使能 | 读回 TCPDUMP 与 BROKER_LOG，量供电 5.0 V | 按初始化顺序修复并回归 |
-| CONNACK 返回 0x05 Not authorized | 配置错误/天线匹配/远端不可达/证书问题 | 查 网络延迟监测 计数、TP1/ETH_TX 波形与抓包 | 修正配置、匹配或证书后重试 |
+| CONNACK 返回 0x05 Not authorized | 配置错误/天线匹配/远端不可达/证书问题 | 查网络延迟监测计数、TP1/ETH_TX 波形与抓包 | 修正配置、匹配或证书后重试 |
 | TLS 握手超时 | 信号弱/信道干扰/时序或超时不匹配 | 记录 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-QS-07-102 的边界测试覆盖 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 CONNACK 返回 0x05 Not authorized / TLS 握手超时，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 与 CONNACK 返回 0x05 Not authorized / TLS 握手超时，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-QS-07-102）：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 CONNACK 返回 0x05 Not authorized 与 TLS 握手超时；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 CONNACK 返回 0x05 Not authorized 与 TLS 握手超时；修复前后写回复盘表。
 
 ## 知识点 7：从TCPDUMP看MQTT/网络抓包排错首例的多平台迁移对照
 
-从误差与余量预算看，R05-QS-07-102 将 MQTT/网络抓包排错首例 的 多平台迁移对照 分为固件/SDK 误差、射频/链路误差、协议重传与测量仪表误差，并分别给容差。从原理看，Wireshark 4.2 可解析 MQTT 3.1.1/5.0；抓 TLS 流量需导入服务器私钥或使用 SSLKEYLOGFILE 解密；这解释了 R05-QS-07-102 中 MQTT/网络抓包排错首例 的 多平台迁移对照 为什么必须同时核对 TCPDUMP 与 BROKER_LOG。
+从误差与余量预算看，将 MQTT/网络抓包排错首例的多平台迁移对照分为固件/SDK 误差、射频/链路误差、协议重传与测量仪表误差，并分别给容差。从原理看，Wireshark 4.2 可解析 MQTT 3.1.1/5.0；抓 TLS 流量需导入服务器私钥或使用 SSLKEYLOGFILE 解密；这解释了中 MQTT/网络抓包排错首例的多平台迁移对照为什么必须同时核对 TCPDUMP 与 BROKER_LOG。
 
-- 平台事实（R05-QS-07-102）：Wireshark 4.2 可解析 MQTT 3.1.1/5.0；抓 TLS 流量需导入服务器私钥或使用 SSLKEYLOGFILE 解密。
-- 对象与接口（R05-QS-07-102）：MQTT/网络抓包排错首例 必须同时核对 TP1/ETH_TX、TCPDUMP 与 BROKER_LOG 的实测/读回条件。
-- 公式展开（R05-QS-07-102）：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
+- 平台事实：Wireshark 4.2 可解析 MQTT 3.1.1/5.0；抓 TLS 流量需导入服务器私钥或使用 SSLKEYLOGFILE 解密。
+- 对象与接口：MQTT/网络抓包排错首例必须同时核对 TP1/ETH_TX、TCPDUMP 与 BROKER_LOG 的实测/读回条件。
+- 公式展开：BDP=1 Mbps×5 ms=625.0 B；TLS 握手约 18 ms，重连退避 1×(1+2+4+8)=15 s；keepalive=30 s。
 
-R05-QS-07-102 的公式口径按 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 broker3.example.net:8883（TLS 1.2）、QoS 0、keepalive 30 s、5 ms/0.0% 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-QS-07-102 的核对基线（无线/网络测量台架，2026-12-16 资料口径）：
+ 的核对基线（无线/网络测量台架，2026-12-16 资料口径）：
 
-| 基线项（R05-QS-07-102） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 5.0 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 24 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
@@ -177,10 +174,14 @@ R05-QS-07-102 的核对基线（无线/网络测量台架，2026-12-16 资料口
 | 存储/固件 | Flash 2048 KB，RAM 32 KB，CRC-16 与 SHA-256 校验 |
 | 测量/验收 | 连续采样 1000 次，误差 ≤0.5%，老化 168 h，VSWR 1.2 / S11 20.8 dB |
 
-## 交叉链接（R05-QS-07-102）
+## 交叉链接
 
-以下链接用于把 R05-QS-07-102 中的 MQTT/网络抓包排错首例 与 多平台迁移对照 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 MQTT/网络抓包排错首例与多平台迁移对照放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
-- [深化：ESP32-C2：量产烧录与产测（进阶）](/docs/chips/ch-02-deepen/024-shenhua-obj06-asp24)（芯片专栏 · CH-02）
+- [ESP32-C2：量产烧录与产测（进阶）](/docs/chips/ch-02-deepen/024-shenhua-obj06-asp24)（芯片专栏 · CH-02）
 - [NFC 读卡器 PN532/RC522 硬件：射频前端 PA/LNA 与共存（复盘）](/docs/hardware/r05-hw06-cellular-gnss-lora-nfc/157-lorawan-10-06-rf-frontend-coexist)（硬件开发 · HW-06）
 - [Rust async 取消与 drop 语义：并发任务与事件循环（认证）](/docs/software/r05-sw02-rust-network/130-mqtt-13-09-event-loop-concurrency)（软件编程 · SW-02）
+
+---
+
+**上一篇**：[TLS 证书失败排错首例：代码结构与模块拆分（多节点）](./086-mqtt-02-16-code-module-split.md) ｜ **返回目录**：[目录](./index.md)

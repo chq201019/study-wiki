@@ -1,18 +1,16 @@
 ---
-title: "STC8 移植/验证速查表：从 STC89 迁到 STC8——RTOS/SDK 适配迁移（STC89 → STC8 · R02-002）"
-description: "STC8 移植/验证速查表：RTOS/SDK 适配迁移；适用 STC89 → STC8 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC8 移植/验证速查表：从 STC89 迁到 STC8——RTOS/SDK 适配迁移（STC89 → STC8）"
+description: "STC8 移植/验证速查表：RTOS/SDK 适配迁移；适用 STC89 → STC8 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
   - "series/stc8"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
 series: "stc8"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC89 → STC8 / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 移植/验证速查表：从 STC89 迁到 STC8——RTOS/SDK 适配迁移（STC89 → STC8 · R02-002）
+# STC8 移植/验证速查表：从 STC89 迁到 STC8——RTOS/SDK 适配迁移（STC89 → STC8）
 
-> **适用型号/版本**：STC8（代表：STC89 → STC8）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STC8（代表：STC89 → STC8）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | P0（0x80） | P0–P5（数据寄存器） | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 STC8 |
-| 中断与回调 | INT0（0003H） | Timer1（001BH） | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STC8 |
-| 定时器/PWM | TMOD（0x89） | TH1/TL1 | 按 RTOS/SDK 适配迁移 改写并回归复验；R02-002 目标 STC8 |
-| 低功耗/唤醒 | PCON（0x87，IDL/PD/SMOD/GF0/GF1） | PCON（IDL/PD） | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STC8 |
-| 工具链/烧录 | sdcc -mmcs51 --model-large -o firmware.ihx main.c | sdcc -mmcs51 --model-large -o firmware.ihx main.c | 按 RTOS/SDK 适配迁移 改写并回归测试；R02-002 目标 STC8 |
+| GPIO 引脚/复用 | P0（0x80） | P0–P5（数据寄存器） | 按 RTOS/SDK 适配迁移改写并回归复验；目标 STC8 |
+| 中断与回调 | INT0（0003H） | Timer1（001BH） | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STC8 |
+| 定时器/PWM | TMOD（0x89） | TH1/TL1 | 按 RTOS/SDK 适配迁移改写并回归复验；目标 STC8 |
+| 低功耗/唤醒 | PCON（0x87，IDL/PD/SMOD/GF0/GF1） | PCON（IDL/PD） | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STC8 |
+| 工具链/烧录 | sdcc -mmcs51 --model-large -o firmware.ihx main.c | sdcc -mmcs51 --model-large -o firmware.ihx main.c | 按 RTOS/SDK 适配迁移改写并回归测试；目标 STC8 |
 
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) INT · STC8 · STC89 → STC8 · R02-002
+/* SDCC 4.4.0 (mcs51) INT · STC8 · STC89 → STC8 · 
  * 主题: RTOS/SDK 适配迁移 | 焦点: P3.3/INT1 */
 #include <8051.h>
 void int0_isr(void) __interrupt(0) { P1 ^= 0x01; }
@@ -75,7 +73,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STC89 → STC8 的「RTOS/SDK 适配迁移」复核清单查验 P3.3/INT1 与 P3.5/T1，防止把其他系列或旧版本的设置套用到本篇对象。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STC89 → STC8 的「RTOS/SDK 适配迁移」复核清单查验 P3.3/INT1 与 P3.5/T1，防止把其他系列或旧版本的设置套用到本篇对象。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_exti_init(void) {
 - 步骤 4（低功耗与工具链）：按目标 PCON（IDL/PD） 设定低功耗与唤醒，按 sdcc -mmcs51 --model-large -o firmware.ihx main.c 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STC89 → STC8）：围绕「RTOS/SDK 适配迁移」在 P3.3/INT1 上搭建最小复验，记录 `packihx firmware.ihx > firmware.hex` 的输出，并比对 `P0M0/P0M1…P5M0/P5M1（端口模式设定）` 的读回值。
-- 任务 B：以 P3.5/T1 作交叉复核，对照 `TH0/TL0` 与 `ADC/PWM/PCA/SPI/I2C/USB/LVD 中断` 复核周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 P3.5/T1 作交叉复核，对照 `TH0/TL0` 与 `ADC/PWM/PCA/SPI/I2C/USB/LVD 中断` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「STC-ISP 下载失败（冷启动时序/波特率过高/COM 口错；USB 下载需选 USB 模式）」边界场景，按本篇定位步骤排查并用 `stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC89 → STC8｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STC89 → STC8｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STC8 | STC89 → STC8
+#  复核命令单 | STC8 | STC89 → STC8
 # 主题: RTOS/SDK 适配迁移 | 焦点: P3.3/INT1
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stc8-porting-003.md)
+- [相关速查表：（同系列同表型）](./r02-stc8-porting-003.md)
+
+---
+
+**上一篇**：[STC8 移植/验证速查表：从 STM32F1 迁到 STC8——引脚复用与启动约束迁移（STM](./r02-stc8-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 移植/验证速查表：从 STC15 迁到 STC8——调试引脚与烧录接口迁移（STC15](./r02-stc8-porting-003.md)

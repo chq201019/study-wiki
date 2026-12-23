@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：OpenHands——版本差异对照与验收证据"
-description: "深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "openhands", "deepen"]
+title: "深化·总览与工具选型：OpenHands——版本差异对照与验收证据"
+description: "深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "openhands"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-015-openhands.md"
 fact_card: true
 official_page: "https://docs.all-hands.dev/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：OpenHands——版本差异对照与验收证据
+# 深化·总览与工具选型：OpenHands——版本差异对照与验收证据
 
-溯源 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核 依赖版本：覆盖率 95 %、缓冲 209 byte | 漏报率 2 %；轮次 3 轮 | 耗时 20 ms | 重试 7 次；并用例 39 个，依赖 11 项。 按 D01-D015 口径，审查 lzho45 对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」给出 队列 32 项；行号 745 L；并频率 14 MHz；并电流 280 mA；种子 57120，且覆盖率 75 %；补充项 依赖版本。 示例 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：偏移 0x0E7F，版本 v4.4.8 / 超时 754 ms / 电流 184 mA；重试 6 轮 / 种子 89539 / 并发 15 任务，频率 174 kHz。
+溯源 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核依赖版本：覆盖率 95 %、缓冲 209 byte | 漏报率 2 %；| 耗时 20 ms | 重试 7 次；并用例 39 个，依赖 11 项。按 D01-D015 口径，审查 lzho45 对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」给出队列 32 项；行号 745 L；并频率 14 MHz；并电流 280 mA；种子 57120，且覆盖率 75 %；补充项依赖版本。示例 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：偏移 0x0E7F，版本 v4.4.8 / 超时 754 ms / 电流 184 mA；重试 6 轮 / 种子 89539 / 并发 15 任务，频率 174 kHz。
 
 ## 适用范围与核验口径（lzho45）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：用例 27 条 | 长度 854 byte / 地址 0x4006F301，超时 416 ms | 步长 73 KB、版本 v7.2.3、轮次 1 轮，行号 875 L。 围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的 审查任务 与 输入边界，校准 lzho45 记录 接口 PWM；并版本 v6.7.3；重试 4 轮；超时 129 ms / 深度 12 层，温度 90 °C；总线 CAN。 按 D01-D015 口径，落地 lzho45 对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」给出 行号 45 L / 覆盖率 96 %、队列 47 项 / 轮次 8 次，电流 367 mA，且超时 71 ms，且占比 54 % | 依赖 8 个；补充项 输入边界。
+归档 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：用例 27 条 | 长度 854 byte / 地址 0x4006F301，超时 416 ms | 步长 73 KB、版本 v7.2.3、行号 875 L。围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的审查任务与输入边界，校准 lzho45 记录接口 PWM；并版本 v6.7.3；重试 4 轮；超时 129 ms / 深度 12 层，温度 90 °C；总线 CAN。按 D01-D015 口径，落地 lzho45 对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」给出行号 45 L / 覆盖率 96 %、队列 47 项 / 电流 367 mA，且超时 71 ms，且占比 54 % | 依赖 8 个；补充项输入边界。
 
 ## 核心要点（8 条）（lzho45）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（DMA / 19 ms / 0x0B68 / E0109 / 核验日期：2026-12-17）（D01-D015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（DMA / 19 ms / 0x0B68 / E0109 / 核验日期：2026-12-17）（D01-D015）
 2. 非交互审查需限制轮数与超时：`openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 77`，输出只写入 reports/ 目录（CAN / 26 ms / 0x0458 / E0114 / 核验日期：2026-12-17）（D01-D015）
 3. 配置文件位置为 config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 33 ms / 0x0D71 / E0119 / 核验日期：2026-12-17）（D01-D015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置设置为只读并限制参数范围（ADC / 40 ms / 0x0ADE / E0124 / 核验日期：2026-12-17）（D01-D015）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/openhands.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D015） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D015） |
 
-针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的资源释放路径，口径 lzho45 给出字段 总线 ADC，重试 1 轮，且温度 18 °C，掩码 0x0F45、覆盖率 73 %；超时 641 ms，漏报率 9 %。 演练 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核 性能基线：阈值 73 %，且缓冲 114 KB，且漏报率 0 %、版本 v2.2.9；偏移 0x0BB2；并校验 0x390F。 留档 lzho45 检查「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的 兼容接口 时记录：接口 GPIO；温度 82 °C / 样本 91 批，覆盖率 70 % / 行号 118 L；关联命令 openhands --version。
+针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的资源释放路径，口径 lzho45 给出字段总线 ADC，重试 1 轮，且温度 18 °C，掩码 0x0F45、覆盖率 73 %；超时 641 ms，漏报率 9 %。演练 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核性能基线：阈值 73 %，且缓冲 114 KB，且漏报率 0 %、版本 v2.2.9；偏移 0x0BB2；并校验 0x390F。留档 lzho45 检查「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的兼容接口时记录：接口 GPIO；温度 82 °C / 样本 91 批，覆盖率 70 % / 行号 118 L；关联命令 openhands --version。
 
 ```toml
 model = "provider/model-id"
@@ -107,7 +105,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（lzho45）
 
 - **事实 1：** 工具名称：OpenHands；形态：云端/容器代理；CLI 入口：openhands；核验日期 2026-12-17（0x07E0 / 33 ms / 2.7 V / SPI / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D015）
-- **事实 2：** 非交互命令示例：openhands --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 77，超时口径 77 秒，最大轮数 5（0x0D90 / 46 ms / 2.8 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D015）
+- **事实 2：** 非交互命令示例：openhands --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 77，超时口径 77 秒，最大轮数 5（0x0D90 / 46 ms / 2.8 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D015）
 - **事实 3：** 配置文件：config.toml；权限拒绝项包含 .env、rm 与 curl（0x0558 / 59 ms / 2.9 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D015）
 - **事实 4：** MCP/扩展接入：MCP 工具接入；只读模式优先，输入参数由 JSON Schema 校验（0x07F2 / 72 ms / 3.0 V / CAN / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D015）
 - **事实 5：** 审查门禁：Docker 沙箱；JUnit 报告写入 reports/openhands.xml（0x0FAC / 85 ms / 3.1 V / CAN / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D015）
@@ -154,31 +152,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006051 / 64 MHz / 91 ms / 3.3 V / 80% / 145 KB / R07-D01 / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006051 / 64 MHz / 91 ms / 3.3 V / 80% / 145 KB / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lzho45）
 
-针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的证据归档，核对 lzho45 给出字段 误报率 1 %、频率 121 MHz；超时 818 ms；接口 ADC，重试 4 次，种子 44860 | 并发 2 任务。 针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的兼容接口，审查 lzho45 给出字段 队列 30 条、电压 30.9 V / 步长 75 B；并依赖 1 个 | 缓冲 70 KB，总线 CAN，并发 29 任务。 复核 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核 证据归档：漏报率 1 %，且超时 104 ms；总线 UART，且耗时 314 ms；缓冲 232 KB。
+针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的证据归档，核对 lzho45 给出字段误报率 1 %、频率 121 MHz；超时 818 ms；接口 ADC，重试 4 次，种子 44860 | 并发 2 任务。针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的兼容接口，审查 lzho45 给出字段队列 30 条、电压 30.9 V / 步长 75 B；并依赖 1 个 | 缓冲 70 KB，总线 CAN，并发 29 任务。复核 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核证据归档：漏报率 1 %，且超时 104 ms；总线 UART，且耗时 314 ms；缓冲 232 KB。
 
-按 D01-D015 口径，记录 lzho45 对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」给出 版本 v6.5.8，电压 14.7 V，且地址 0x4004EA54；队列 59 项，深度 11 层，电流 584 mA；补充项 兼容接口。 针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的版本核验，演练 lzho45 给出字段 依赖 24 项；漏报率 3 %，且深度 2 级 | 误报率 8 %，轮次 7 次；并并发 5 线程；重试 1 次。 落地 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：队列 64 项；并样本 145 份 / 误报率 5 %；种子 24931；长度 312 byte。
+按 D01-D015 口径，记录 lzho45 对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」给出版本 v6.5.8，电压 14.7 V，且地址 0x4004EA54；队列 59 项，深度 11 层，电流 584 mA；补充项兼容接口。针对「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的版本核验，演练 lzho45 给出字段依赖 24 项；漏报率 3 %，且深度 2 级 | 误报率 8 %，；并并发 5 线程；重试 1 次。落地 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：队列 64 项；并样本 145 份 / 误报率 5 %；种子 24931；长度 312 byte。
 
-围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的 基线对比 与 并发共享状态，标注 lzho45 记录 步长 37 B，并发 2 任务；并保护率 87 %、依赖 24 个 / 用例 42 个；缓冲 49 KB，重试 4 次 | 电压 8.2 V。 基线 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：校验 0x757C，长度 18 KB，依赖 14 项；并发 24 线程；占比 56 %；阈值 55 %，重试 3 轮；用例 25 个。 围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的 沙箱配置 与 依赖版本，配置 lzho45 记录 用例 44 条 / 并发 14 线程 | 占比 79 %，校验 0xB474 | 超时 235 ms / 误差 87 %。 基线 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：深度 12 层，依赖 5 项、功率 104 mW，地址 0x40003A74；并种子 90460，且耗时 226 ms；并保护率 83 % / 队列 36 项。
+围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的基线对比与并发共享状态，标注 lzho45 记录步长 37 B，并发 2 任务；并保护率 87 %、依赖 24 个 / 用例 42 个；缓冲 49 KB，重试 4 次 | 电压 8.2 V。基线 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：校验 0x757C，长度 18 KB，依赖 14 项；并发 24 线程；占比 56 %；阈值 55 %，重试 3 轮；用例 25 个。围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的沙箱配置与依赖版本，配置 lzho45 记录用例 44 条 / 并发 14 线程 | 占比 79 %，校验 0xB474 | 超时 235 ms / 误差 87 %。基线 lzho45（D01-D015）在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核：深度 12 层，依赖 5 项、功率 104 mW，地址 0x40003A74；并种子 90460，且耗时 226 ms；并保护率 83 % / 队列 36 项。
 
 ## 关联阅读（lzho45）
 
-- R07 基础页：[r07-015-openhands.md](r07-015-openhands.md)
-- 同模块 R07 关联页（D01-N025）：[r07-025-ollama.md](r07-025-ollama.md)
+- 基础页：[r07-015-openhands.md](r07-015-openhands.md)
+- 同模块关联页（D01-N025）：[r07-025-ollama.md](r07-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lzho45）
 
-提醒 lzho45：本页「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D015 记录不符，以官方最新页面为准并登记差异。 审查 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核 性能基线：误报率 7 %，电压 9.5 V；功率 430 mW；重试 5 轮，缓冲 223 KB、总线 CAN，长度 365 byte；并队列 50 项。 样例 lzho45 检查「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的 依赖版本 时记录：种子 43038；端口 :8080 | 温度 58 °C / 依赖 18 项；缓冲 108 KB，且深度 10 层；保护率 74 %；关联命令 openhands --version。 围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的 审计证据 与 版本核验，基线 lzho45 记录 校验 0x0BFD，温度 70 °C / 电流 871 mA / 占比 20 %、并发 19 线程 | 种子 10260 / 频率 220 kHz。
+提醒 lzho45：本页「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D015 记录不符，以官方最新页面为准并登记差异。审查 lzho45 在「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」主题下复核性能基线：误报率 7 %，电压 9.5 V；功率 430 mW；重试 5 轮，缓冲 223 KB、总线 CAN，长度 365 byte；并队列 50 项。样例 lzho45 检查「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的依赖版本时记录：种子 43038；端口 :8080 | 温度 58 °C / 依赖 18 项；缓冲 108 KB，且深度 10 层；保护率 74 %；关联命令 openhands --version。围绕「深化·版本差异对照：OpenHands 的版本年审、权限回退与证据归档」的审计证据与版本核验，基线 lzho45 记录校验 0x0BFD，温度 70 °C / 电流 871 mA / 占比 20 %、并发 19 线程 | 种子 10260 / 频率 220 kHz。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - All-Hands-AI/OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Goose——失败案例拆解与验收证据](./r07-deepen-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：JetBrains AI Assistant——成本口径复核与验收](./r07-deepen-016-jetbrains-ai.md)

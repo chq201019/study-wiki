@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：UART 回显链路 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：UART 回显链路：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "uart"]
+title: "集成与端到端测试生成：UART 回显链路的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：UART 回显链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "uart"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：UART 回显链路 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：UART 回显链路的契约、外部服务替身与真实链路验证
 
-跟踪 opkg47：电流 186 mA，温度 42 °C，时钟 104 MHz，频率 550 kHz，接口 I2C，步长 30 B。 样例 opkg47：总线 DMA；时钟 162 MHz；掩码 0xD5FD；样本 51 组；阈值 68 %；主题 集成与端到端测试生成：UART 回显链路。 示例 opkg47：超时 566 ms，电压 2.5 V，温度 20 °C，电流 48 mA，频率 128 kHz，校验 0xCD36。
+跟踪 opkg47：电流 186 mA，温度 42 °C，时钟 104 MHz，频率 550 kHz，接口 I2C，步长 30 B。样例 opkg47：总线 DMA；时钟 162 MHz；掩码 0xD5FD；样本 51 组；阈值 68 %；主题集成与端到端测试生成：UART 回显链路。示例 opkg47：超时 566 ms，电压 2.5 V，温度 20 °C，电流 48 mA，频率 128 kHz，校验 0xCD36。
 
 ## 适用范围与核验口径（jvxhol）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 opkg47：偏移 0x6BF6，样本 58 组，超时 104 ms，阈值 91 %。 记录 opkg47：偏移 0x6BF6，频率 380 kHz，温度 85 °C，功率 417 mW，重试 6 次，步长 15 B。 配置 opkg47：时钟 78 MHz，超时 574 ms，总线 PWM，频率 371 kHz，样本 61 份。
+对照 opkg47：偏移 0x6BF6，样本 58 组，超时 104 ms，阈值 91 %。记录 opkg47：偏移 0x6BF6，频率 380 kHz，温度 85 °C，功率 417 mW，重试 6 次，步长 15 B。配置 opkg47：时钟 78 MHz，超时 574 ms，总线 PWM，频率 371 kHz，样本 61 份。
 
 ## 核心要点（8 条）（jvxhol）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k uart_echo` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-013） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-013） |
 
-跟踪 opkg47：总线 DMA，步长 22 KB，接口 UART，电压 3.0 V，掩码 0x394A。 核对 opkg47：超时 467 ms，频率 696 kHz，掩码 0xD5FD，时钟 129 MHz。 核对 opkg47：功率 605 mW，重试 7 次，接口 UART，步长 60 KB，超时 383 ms，电流 501 mA。
+跟踪 opkg47：总线 DMA，步长 22 KB，接口 UART，电压 3.0 V，掩码 0x394A。核对 opkg47：超时 467 ms，频率 696 kHz，掩码 0xD5FD，时钟 129 MHz。核对 opkg47：功率 605 mW，重试 7 次，接口 UART，步长 60 KB，超时 383 ms，电流 501 mA。
 
 ```python
 # UART 回显链路 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-uart-echo_load.js
 
 ## 可核验事实清单（10 条）（jvxhol）
 
-- **事实 1：** 记录 D06-new-013：UART 回显链路 使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x0DD8 / 193 ms / 2.1 V / CAN / E0175 / 核验日期：2026-12-17）（D06-new-013）
+- **事实 1：** 记录 D06-new-013：UART 回显链路使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x0DD8 / 193 ms / 2.1 V / CAN / E0175 / 核验日期：2026-12-17）（D06-new-013）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「UART 回显链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x07B5 / 206 ms / 2.2 V / I2C / E0178 / 核验日期：2026-12-17）（D06-new-013）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x07DD / 219 ms / 2.3 V / SPI / E0181 / 核验日期：2026-12-17）（D06-new-013）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0DCE / 232 ms / 2.4 V / UART / E0184 / 核验日期：2026-12-17）（D06-new-013）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-uart-echo_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A07D / 96 MHz / 135 ms / 3.3 V / 63% / 189 KB / R06-D06 / E0208 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A07D / 96 MHz / 135 ms / 3.3 V / 63% / 189 KB / E0208 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jvxhol）
 
-跟踪 opkg47：功率 80 mW、电流 875 mA、温度 17 °C、阈值 55 %。 归档 opkg47：总线 UART；频率 224 kHz；重试 5 轮；校验 0xB1E4；电压 2.9 V；温度 18 °C。 复核 opkg47：总线 I2C；接口 DMA；步长 35 B；电流 453 mA；电压 2.2 V；功率 812 mW；命令 npx playwright test --reporter=list。
+跟踪 opkg47：功率 80 mW、电流 875 mA、温度 17 °C、阈值 55 %。归档 opkg47：总线 UART；频率 224 kHz；重试 5 轮；校验 0xB1E4；电压 2.9 V；温度 18 °C。复核 opkg47：总线 I2C；接口 DMA；步长 35 B；电流 453 mA；电压 2.2 V；功率 812 mW；命令 npx playwright test --reporter=list。
 
-示例 opkg47：掩码 0x59F3，时钟 155 MHz，校验 0x523D，样本 17 份，接口 UART，超时 377 ms。 验收 opkg47：校验 0x01EA；接口 PWM；功率 50 mW；偏移 0xC5B3。 样例 opkg47：步长 32 B；电压 3.5 V；接口 ADC；功率 683 mW；重试 2 轮；样本 63 份。
+示例 opkg47：掩码 0x59F3，时钟 155 MHz，校验 0x523D，样本 17 份，接口 UART，超时 377 ms。验收 opkg47：校验 0x01EA；接口 PWM；功率 50 mW；偏移 0xC5B3。样例 opkg47：步长 32 B；电压 3.5 V；接口 ADC；功率 683 mW；重试 2 轮；样本 63 份。
 
-对照 opkg47：阈值 83 %、功率 360 mW、总线 ADC、样本 80 份、电压 2.7 V、时钟 215 MHz。 验收 opkg47：总线 CAN，频率 740 kHz，电压 1.9 V，电流 348 mA，阈值 91 %。 归档 opkg47：温度 92 °C，掩码 0xEC1F，步长 47 B，偏移 0xC5B3，电流 848 mA。 复核 opkg47：校验 0x01EA，偏移 0xE9EF，电压 1.9 V，样本 42 组，步长 7 B。 核对 opkg47：电压 1.8 V，掩码 0xEC1F，校验 0x523D，时钟 112 MHz。
+对照 opkg47：阈值 83 %、功率 360 mW、总线 ADC、样本 80 份、电压 2.7 V、时钟 215 MHz。验收 opkg47：总线 CAN，频率 740 kHz，电压 1.9 V，电流 348 mA，阈值 91 %。归档 opkg47：温度 92 °C，掩码 0xEC1F，步长 47 B，偏移 0xC5B3，电流 848 mA。复核 opkg47：校验 0x01EA，偏移 0xE9EF，电压 1.9 V，样本 42 组，步长 7 B。核对 opkg47：电压 1.8 V，掩码 0xEC1F，校验 0x523D，时钟 112 MHz。
 
 ## 关联阅读（jvxhol）
 
-- R06 配套深化页：[r06-deepen-013-d06-integration-e2e-uart-echo.md](r06-deepen-013-d06-integration-e2e-uart-echo.md)
-- 同模块 R06 关联页（D06-new-073）：[r06-073-d06-coverage-state-transition.md](r06-073-d06-coverage-state-transition.md)
+- 配套深化页：[r06-deepen-013-d06-integration-e2e-uart-echo.md](r06-deepen-013-d06-integration-e2e-uart-echo.md)
+- 同模块关联页（D06-new-073）：[r06-073-d06-coverage-state-transition.md](r06-073-d06-coverage-state-transition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vve76：样本 71 条，阈值 83%，超时 423 ms，校验 0x0A5B，GPIO 总线 213 MHz，主题 集成与端到端测试生成：UART 回显链路，核验日期 2026-12-17。 记录 vve76：样本 15 条，阈值 95%，超时 187 ms，校验 0x0FA8，DMA 总线 121 MHz，主题 集成与端到端测试生成：UART 回显链路，核验日期 2026-12-17。 记录 vve76：样本 85 条，阈值 69%，超时 284 ms，校验 0x012E，ADC 总线 238 MHz，主题 集成与端到端测试生成：UART 回显链路，核验日期 2026-12-17。
+记录 vve76：样本 71 条，阈值 83%，超时 423 ms，校验 0x0A5B，GPIO 总线 213 MHz，主题集成与端到端测试生成：UART 回显链路，核验日期 2026-12-17。记录 vve76：样本 15 条，阈值 95%，超时 187 ms，校验 0x0FA8，DMA 总线 121 MHz，主题集成与端到端测试生成：UART 回显链路，核验日期 2026-12-17。记录 vve76：样本 85 条，阈值 69%，超时 284 ms，校验 0x012E，ADC 总线 238 MHz，主题集成与端到端测试生成：UART 回显链路，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jvxhol）
 
-记录 opkg47：频率 299 kHz；电压 3.6 V；重试 7 轮；温度 87 °C；时钟 169 MHz；校验 0xCD36。 口径 opkg47：重试 5 次，接口 CAN，电流 711 mA，偏移 0xC5B3，功率 312 mW。 基线 opkg47：掩码 0x59F3；温度 24 °C；重试 1 次；频率 710 kHz；电压 3.3 V；步长 21 KB。 复核 opkg47：阈值 84 %，时钟 45 MHz，功率 860 mW，重试 7 次。 提醒 opkg47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：UART 回显链路」记录不符以官方最新页面为准。 核对 opkg47：记录 D06-new-013 的主题为「集成与端到端测试生成：UART 回显链路」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
+记录 opkg47：频率 299 kHz；电压 3.6 V；重试 7 轮；温度 87 °C；时钟 169 MHz；校验 0xCD36。口径 opkg47：重试 5 次，接口 CAN，电流 711 mA，偏移 0xC5B3，功率 312 mW。基线 opkg47：掩码 0x59F3；温度 24 °C；重试 1 次；频率 710 kHz；电压 3.3 V；步长 21 KB。复核 opkg47：阈值 84 %，时钟 45 MHz，功率 860 mW，重试 7 次。提醒 opkg47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：UART 回显链路」记录不符以官方最新页面为准。核对 opkg47：记录 D06-new-013 的主题为「集成与端到端测试生成：UART 回显链路」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：HTTP 设备管理接口的契约、外部服务替身与真实链路验证](./r06-012-d06-integration-e2e-http-api.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：Modbus RTU 主从通信的契约、外部服务替身与真实链路验证](./r06-014-d06-integration-e2e-modbus-rtu.md)

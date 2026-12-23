@@ -235,7 +235,7 @@ function buildR07ColumnSidebar(column) {
   return [
     {
       type: 'category',
-      label: `R07 新增与深化 · ${title}（${total} 篇，原位深化保留原 URL）`,
+      label: `${title}（${total} 篇，原位深化保留原 URL）`,
       collapsed: true,
       items: children,
     },
@@ -266,7 +266,7 @@ function buildR07RustTopicItems() {
   return [
     {
       type: 'category',
-      label: `专题 X-01–X-05 · R07 新增（${total} 节）`,
+      label: `专题 X-01–X-05（${total} 节）`,
       collapsed: true,
       items: children,
     },
@@ -321,7 +321,7 @@ function buildPlatformCheatsheetItemsR07() {
   if (!children.length && !indexId) return [];
   const top = {
     type: 'category',
-    label: `多平台硬件速查表（R01+R02+R03+R04+R05+R06+R07 · 共 ${totalSheets} 张，其中 R07 ${totalR07} 张）`,
+    label: `多平台硬件速查表（共 ${totalSheets} 张）`,
     collapsed: true,
     items: children,
   };
@@ -351,18 +351,18 @@ function buildR07ReferenceNav() {
     items.push({type: 'link', label: `${d.batch} ${d.label}`, href: route});
   }
   if (docExists('cheatsheets/platforms/index')) {
-    items.push({type: 'link', label: '多平台硬件速查表总索引（R01+R02+R03+R04+R05+R06+R07）', href: '/docs/cheatsheets/platforms/'});
+    items.push({type: 'link', label: '多平台硬件速查表总索引', href: '/docs/cheatsheets/platforms/'});
   }
   for (const [slug, label] of PLATFORMS) {
     if (docExists(`cheatsheets/platforms/${slug}/index`)) {
-      items.push({type: 'link', label: `R07 平台速查 · ${label}`, href: `/docs/cheatsheets/platforms/${slug}/`});
+      items.push({type: 'link', label: `平台速查 · ${label}`, href: `/docs/cheatsheets/platforms/${slug}/`});
     }
   }
   if (!items.length) return [];
   return [
     {
       type: 'category',
-      label: 'R07 存储/文件系统/OTA 主题入口',
+      label: '存储/文件系统/OTA 主题入口',
       collapsed: true,
       items,
     },
@@ -443,7 +443,7 @@ function buildAiSidebarR07() {
     const coreR07 = coreItems.filter((id) => isAiR07Doc(id)).length;
     result.push({
       type: 'category',
-      label: `既有核心篇（保留 URL${coreR07 ? ` · 含 R07 原位补强 ${coreR07} 页` : ''}）`,
+      label: `既有核心篇（保留原页）`,
       collapsed: false,
       items: coreItems,
     });

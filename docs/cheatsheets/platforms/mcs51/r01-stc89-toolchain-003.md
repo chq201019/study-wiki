@@ -1,15 +1,13 @@
 ---
-title: "STC89 工具链命令速查表：烧录失败排查（STC90C516RD+ · R01-003）"
-description: "STC89 工具链命令速查表：烧录失败排查；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 工具链命令速查表：烧录失败排查（STC90C516RD+）"
+description: "STC89 工具链命令速查表：烧录失败排查；适用 STC90C516RD+ 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC90C516RD+ / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC89 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC89 工具链命令速查表：烧录失败排查（STC90C516RD+ · R01-003）
+# STC89 工具链命令速查表：烧录失败排查（STC90C516RD+）
 
-> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC90C516RD+）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,7 +54,7 @@ sources:
 | 硬件复位/下载电路 | USB-TTL VCC/GND/TX/RX 接法；冷启动开关可串在 VCC | 硬件 | USB-TTL 5V 供电与目标板电压匹配；可加二极管防倒灌；串口交叉连接 |
 | 反汇编/列表 | sdcc --debug main.c && s51 -t 8052 main.ihx | SDCC 4.4.0 | 仿真单步看 SFR/内存；Keil 用 .lst/.map 查看 |
 | printf/串口调试 | Keil: 重定向 putchar 到 SBUF；SDCC: 实现 putchar 或自行发送 | Keil C51 / SDCC | 8051 栈小，printf 可能占大量 Flash/RAM；量产日志精简 |
-| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
+| C51/SDCC 关键字差异 | Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at/__sbit/__interrupt(4) | Keil C51 v9.61 / SDCC 4.4.0 | 移植时替换关键字；code/xdata/data 修饰；printf 重定向/putchar |
 | SDCC 编译选项 | sdcc -mmcs51 --model-small --opt-code-size main.c | SDCC 4.4.0 | --model-small 默认内部 RAM，变量多会溢出；--stack-auto 支持重入 |
 
 ## 命令 / 代码片段
@@ -107,3 +105,7 @@ Keil: sfr/sbit/interrupt 4；SDCC: __sfr __at()/__sbit/__interrupt(4)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc89-toolchain-002](./r01-stc89-toolchain-002.md)
+
+---
+
+**上一篇**：[STC89 工具链命令速查表：Keil C51 编译（STC89C58RD+](./r01-stc89-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 工具链命令速查表：固件校验/备份（STC89LE52RC (3.3V) ·](./r01-stc89-toolchain-004.md)

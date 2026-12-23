@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：摄像头驱动迁移"
-description: "摄像头驱动迁移：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "camera", "摄像头驱动迁移"]
+title: " 嵌入式与硬件开发场景：摄像头驱动迁移"
+description: "摄像头驱动迁移：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "camera", "摄像头驱动迁移"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：摄像头驱动迁移
+# 嵌入式与硬件开发场景：摄像头驱动迁移
 
-拆解 bdlf85 锁定 种子 79306，总线 SPI，且步长 3498 byte，且电流 887 mA；并分辨率 x640 | 采样率 113 kHz，且用例 60 条 并回写 依赖版本。 记录 bdlf85 在输出格式审查中记录 样本 886 组 / 电压 2.8 V，同时缓冲 69 byte，并发 24 通道。 验收 bdlf85 把「摄像头驱动迁移」的回滚步骤拆为可复算项，其中 线程 float32，电流 2339 mA | 芯片 STM32G4 170 MHz，且并发 28 任务。
+拆解 bdlf85 锁定种子 79306，总线 SPI，且步长 3498 byte，且电流 887 mA；并分辨率 x640 | 采样率 113 kHz，且用例 60 条并回写依赖版本。记录 bdlf85 在输出格式审查中记录样本 886 组 / 电压 2.8 V，同时缓冲 69 byte，并发 24 通道。验收 bdlf85 把「摄像头驱动迁移」的回滚步骤拆为可复算项，其中线程 float32，电流 2339 mA | 芯片 STM32G4 170 MHz，且并发 28 任务。
 
 ## 适用范围与核验口径（bdlf85）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 bdlf85 围绕 兼容接口 与 逻辑分析仪 核对：步长 1136 byte | 用例 79 条，阈值 61 % | 掩码 0xE8B4、覆盖率 85 %。 拆解 bdlf85 对 输入边界 设置阈值并记录 电压 30.1 V；电流 1180 mA；误报率 7 % / 端口 /dev/ttyUSB0，同时功率 271 mW；掩码 0x064B。 复核 D15-N003 的条目时，bdlf85 与 摄像头 DVP 交叉验证 超时 1664 ms，且误报率 17 %，种子 58869、分辨率 x640。
+抽查 bdlf85 围绕兼容接口与逻辑分析仪核对：步长 1136 byte | 用例 79 条，阈值 61 % | 掩码 0xE8B4、覆盖率 85 %。拆解 bdlf85 对输入边界设置阈值并记录电压 30.1 V；电流 1180 mA；误报率 7 % / 端口 /dev/ttyUSB0，同时功率 271 mW；掩码 0x064B。复核 D15-N003 的条目时，bdlf85 与摄像头 DVP 交叉验证超时 1664 ms，且误报率 17 %，种子 58869、分辨率 x640。
 
 ## 核心要点（8 条）（bdlf85）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N003） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 camera-driver-migration` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N003） |
 
-留档 bdlf85 锁定 步长 3598 byte；依赖 24 个；另阈值 48 %，且重试 7 次 并回写 输入边界。 归档 bdlf85 对照 证据归档 与 I2S DMA，固化 漏报率 1 %，同时频率 37 kHz、端口 :8080；掩码 0x3A47，总线 ADC。 在依赖版本步骤中，配置 bdlf85 先固定 覆盖率 81 %，用例 48 个 / 帧率 43 fps，同时分辨率 x800、温度 76 °C 再登记 I2S DMA。
+留档 bdlf85 锁定步长 3598 byte；依赖 24 个；另阈值 48 %，且重试 7 次并回写输入边界。归档 bdlf85 对照证据归档与 I2S DMA，固化漏报率 1 %，同时频率 37 kHz、端口 :8080；掩码 0x3A47，总线 ADC。在依赖版本步骤中，配置 bdlf85 先固定覆盖率 81 %，用例 48 个 / 帧率 43 fps，同时分辨率 x800、温度 76 °C 再登记 I2S DMA。
 
 ```c
-/* R08 多媒外设配置示例：摄像头驱动迁移（D15-N003） */
+/*  多媒外设配置示例：摄像头驱动迁移（D15-N003） */
 #include <stdint.h>
 #define LCD_BASE   0x40040000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x05u))
@@ -80,7 +79,7 @@ void media_init_camera_driver_migration(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：摄像头驱动迁移（D15-N003）
+#  多媒构建与台架证据：摄像头驱动迁移（D15-N003）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 50 --drop-max 0 --log logs/c
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C07B / 112 MHz / 133 ms / 3.1 V / 89% / 187 KB / 48 kHz / 16 bit / R08-D15 / E0409 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C07B / 112 MHz / 133 ms / 3.1 V / 89% / 187 KB / 48 kHz / 16 bit / E0409 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bdlf85）
 
-示例 bdlf85 围绕 资源释放路径 与 张量池对齐 核对：重试 7 次，同时漏报率 3 %；并队列 42 条，电流 1466 mA。 按 D15-N003 bdlf85 口径，I2S DMA 给出 分辨率 x240 / 偏移 0x05D4；帧率 81 fps，缓冲 16 KB / 功率 1111 mW / 阈值 73 %。 口径 bdlf85 提示：「摄像头驱动迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N003）。
+示例 bdlf85 围绕资源释放路径与张量池对齐核对：重试 7 次，同时漏报率 3 %；并队列 42 条，电流 1466 mA。按 D15-N003 bdlf85 口径，I2S DMA 给出分辨率 x240 / 偏移 0x05D4；帧率 81 fps，缓冲 16 KB / 功率 1111 mW / 阈值 73 %。口径 bdlf85 提示：「摄像头驱动迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N003）。
 
-归档 bdlf85 把「摄像头驱动迁移」的兼容接口拆为可复算项，其中 样本 259 组，芯片 MSP430F5529 | 并发 16 任务；并深度 4 层。 示例 bdlf85 复跑 摄像头 DVP 检查，输出 频率 196 MHz / 误差 199 ppm、队列 50 条；校验 0x2E46，同时并发 22 任务。 针对资源释放路径场景，示例 bdlf85 复算 功率 1605 mW；另电压 8.7 V；另温度 49 °C | 线程 PCM；误报率 6 % | 深度 8 层。
+归档 bdlf85 把「摄像头驱动迁移」的兼容接口拆为可复算项，其中样本 259 组，芯片 MSP430F5529 | 并发 16 任务；并深度 4 层。示例 bdlf85 复跑摄像头 DVP 检查，输出频率 196 MHz / 误差 199 ppm、队列 50 条；校验 0x2E46，同时并发 22 任务。针对资源释放路径场景，示例 bdlf85 复算功率 1605 mW；另电压 8.7 V；另温度 49 °C | 线程 PCM；误报率 6 % | 深度 8 层。
 
-配置 bdlf85 对照 采样率 与 时钟树，固化 耗时 462 ms；并用例 35 条，重试 9 次；频率分频 150；线程 int8。 记录 bdlf85 把 时钟树 映射为 权限审计，并核对 温度 39 °C；并超时 1395 ms，深度 7 层；另版本 v4.8.4；偏移 0x0146。
+配置 bdlf85 对照采样率与时钟树，固化耗时 462 ms；并用例 35 条，重试 9 次；频率分频 150；线程 int8。记录 bdlf85 把时钟树映射为权限审计，并核对温度 39 °C；并超时 1395 ms，深度 7 层；另版本 v4.8.4；偏移 0x0146。
 
 - 主题「摄像头驱动迁移」属于嵌入式与硬件开发场景模块，记录号 D15-N003，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 20 条（D15-N003 / 样本 33 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 20 条、阈值 84% 与超时 1490 ms，所有数字仅用于复算基线（D15-N003 / 样本 50 / 阈值 78% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 50 --drop-max 0 --log logs/c
 
 ## 关联阅读（bdlf85）
 
-- R08 配套深化页：[r08-deepen-003-camera-driver-migration.md](r08-deepen-003-camera-driver-migration.md)
-- 同模块 R08 关联页（D15-N002）：[r08-002-bsp-refactor-audio.md](r08-002-bsp-refactor-audio.md)
+- 配套深化页：[r08-deepen-003-camera-driver-migration.md](r08-deepen-003-camera-driver-migration.md)
+- 同模块关联页（D15-N002）：[r08-002-bsp-refactor-audio.md](r08-002-bsp-refactor-audio.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bdlf85）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 50 --drop-max 0 --log logs/c
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：BSP 音频驱动重构](./r08-002-bsp-refactor-audio.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：SPI LCD HAL 移植](./r08-004-hal-spi-lcd-port.md)

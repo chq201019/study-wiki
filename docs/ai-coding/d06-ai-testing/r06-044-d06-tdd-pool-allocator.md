@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：固定块分配器 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：固定块分配器：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "pool"]
+title: "TDD 红绿重构工作流：固定块分配器的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：固定块分配器：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "pool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：固定块分配器 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：固定块分配器的先写失败测试、最小实现与重构防回归
 
-核对 jxtp48：接口 UART；掩码 0xC492；功率 532 mW；电流 545 mA；偏移 0x80BA；超时 204 ms。 基线 jxtp48：频率 551 kHz，功率 522 mW，电压 3.3 V，超时 223 ms，掩码 0xC6D0，时钟 126 MHz；主题 TDD 红绿重构工作流：固定块分配器。 配置 jxtp48：校验 0xD3BA、偏移 0xC1CE、温度 53 °C、电压 2.4 V、电流 308 mA。
+核对 jxtp48：接口 UART；掩码 0xC492；功率 532 mW；电流 545 mA；偏移 0x80BA；超时 204 ms。基线 jxtp48：频率 551 kHz，功率 522 mW，电压 3.3 V，超时 223 ms，掩码 0xC6D0，时钟 126 MHz；主题 TDD 红绿重构工作流：固定块分配器。配置 jxtp48：校验 0xD3BA、偏移 0xC1CE、温度 53 °C、电压 2.4 V、电流 308 mA。
 
 ## 适用范围与核验口径（uoixaj）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 jxtp48：时钟 46 MHz、电压 3.2 V、重试 1 轮、样本 104 条、电流 502 mA、超时 405 ms。 配置 jxtp48：电流 841 mA，校验 0x8779，阈值 60 %，偏移 0x2008，超时 365 ms，时钟 131 MHz。 口径 jxtp48：功率 281 mW、接口 PWM、超时 578 ms、掩码 0xA25E。
+归档 jxtp48：时钟 46 MHz、电压 3.2 V、重试 1 轮、样本 104 条、电流 502 mA、超时 405 ms。配置 jxtp48：电流 841 mA，校验 0x8779，阈值 60 %，偏移 0x2008，超时 365 ms，时钟 131 MHz。口径 jxtp48：功率 281 mW、接口 PWM、超时 578 ms、掩码 0xA25E。
 
 ## 核心要点（8 条）（uoixaj）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k pool_allocator` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-044） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-044） |
 
-跟踪 jxtp48：步长 21 KB；频率 209 kHz；重试 3 轮；电压 1.8 V；掩码 0xC6D0。 对照 jxtp48：总线 ADC；阈值 80 %；重试 5 轮；电流 211 mA；电压 3.2 V。 基线 jxtp48：偏移 0xE133，阈值 65 %，掩码 0xB1B9，步长 14 B。
+跟踪 jxtp48：步长 21 KB；频率 209 kHz；重试 3 轮；电压 1.8 V；掩码 0xC6D0。对照 jxtp48：总线 ADC；阈值 80 %；重试 5 轮；电流 211 mA；电压 3.2 V。基线 jxtp48：偏移 0xE133，阈值 65 %，掩码 0xB1B9，步长 14 B。
 
 ```python
 # Red 阶段：固定块分配器（D06-new-044）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k pool_allocator && git diff --stat
 
 ## 可核验事实清单（10 条）（uoixaj）
 
-- **事实 1：** 记录 D06-new-044：固定块分配器 使用 pytest / cargo test / JUnit 5，主命令 `pytest -q`（0x027D / 219 ms / 3.0 V / DMA / E0166 / 核验日期：2026-12-17）（D06-new-044）
+- **事实 1：** 记录 D06-new-044：固定块分配器使用 pytest / cargo test / JUnit 5，主命令 `pytest -q`（0x027D / 219 ms / 3.0 V / DMA / E0166 / 核验日期：2026-12-17）（D06-new-044）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「固定块分配器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0966 / 232 ms / 3.1 V / SPI / E0169 / 核验日期：2026-12-17）（D06-new-044）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x00BD / 5 ms / 3.2 V / UART / E0172 / 核验日期：2026-12-17）（D06-new-044）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0844 / 18 ms / 3.3 V / SPI / E0175 / 核验日期：2026-12-17）（D06-new-044）
@@ -141,31 +140,35 @@ pytest -q -k pool_allocator && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0BE / 96 MHz / 200 ms / 3.3 V / 94% / 254 KB / R06-D06 / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0BE / 96 MHz / 200 ms / 3.3 V / 94% / 254 KB / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uoixaj）
 
-口径 jxtp48：阈值 88 %；温度 53 °C；时钟 63 MHz；重试 4 轮。 示例 jxtp48：样本 94 条，电流 279 mA，总线 GPIO，时钟 99 MHz，温度 40 °C。 样例 jxtp48：总线 GPIO，温度 83 °C，阈值 55 %，超时 107 ms，时钟 173 MHz；命令 pytest -q。
+口径 jxtp48：阈值 88 %；温度 53 °C；时钟 63 MHz；重试 4 轮。示例 jxtp48：样本 94 条，电流 279 mA，总线 GPIO，时钟 99 MHz，温度 40 °C。样例 jxtp48：总线 GPIO，温度 83 °C，阈值 55 %，超时 107 ms，时钟 173 MHz；命令 pytest -q。
 
-对照 jxtp48：偏移 0xE133；接口 CAN；步长 55 B；阈值 69 %；重试 7 轮。 示例 jxtp48：重试 6 次；校验 0x8779；功率 773 mW；温度 87 °C；接口 GPIO。 记录 jxtp48：电压 2.6 V，接口 ADC，超时 57 ms，总线 GPIO，偏移 0x80BA。
+对照 jxtp48：偏移 0xE133；接口 CAN；步长 55 B；阈值 69 %；重试 7 轮。示例 jxtp48：重试 6 次；校验 0x8779；功率 773 mW；温度 87 °C；接口 GPIO。记录 jxtp48：电压 2.6 V，接口 ADC，超时 57 ms，总线 GPIO，偏移 0x80BA。
 
-基线 jxtp48：频率 714 kHz；温度 38 °C；掩码 0xB1B9；接口 DMA。 核对 jxtp48：温度 47 °C，电流 623 mA，接口 GPIO，校验 0xE724，阈值 61 %。 示例 jxtp48：接口 UART；样本 103 条；温度 76 °C；功率 703 mW；总线 PWM。 核对 jxtp48：温度 34 °C，阈值 73 %，电压 3.2 V，总线 PWM，步长 61 B，掩码 0x41E6。 核对 jxtp48：时钟 187 MHz，超时 482 ms，偏移 0x8EC0，掩码 0xA25E，总线 SPI。
+基线 jxtp48：频率 714 kHz；温度 38 °C；掩码 0xB1B9；接口 DMA。核对 jxtp48：温度 47 °C，电流 623 mA，接口 GPIO，校验 0xE724，阈值 61 %。示例 jxtp48：接口 UART；样本 103 条；温度 76 °C；功率 703 mW；总线 PWM。核对 jxtp48：温度 34 °C，阈值 73 %，电压 3.2 V，总线 PWM，步长 61 B，掩码 0x41E6。核对 jxtp48：时钟 187 MHz，超时 482 ms，偏移 0x8EC0，掩码 0xA25E，总线 SPI。
 
 ## 关联阅读（uoixaj）
 
-- R06 配套深化页：[r06-deepen-044-d06-tdd-pool-allocator.md](r06-deepen-044-d06-tdd-pool-allocator.md)
-- 同模块 R06 关联页（D06-new-022）：[r06-022-d06-spec-acceptance-gherkin.md](r06-022-d06-spec-acceptance-gherkin.md)
+- 配套深化页：[r06-deepen-044-d06-tdd-pool-allocator.md](r06-deepen-044-d06-tdd-pool-allocator.md)
+- 同模块关联页（D06-new-022）：[r06-022-d06-spec-acceptance-gherkin.md](r06-022-d06-spec-acceptance-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vbb43：样本 62 条，阈值 61%，超时 359 ms，校验 0x0BAD，UART 总线 112 MHz，主题 TDD 红绿重构工作流：固定块分配器，核验日期 2026-12-17。 记录 vbb43：样本 83 条，阈值 80%，超时 460 ms，校验 0x0224，PWM 总线 192 MHz，主题 TDD 红绿重构工作流：固定块分配器，核验日期 2026-12-17。
+记录 vbb43：样本 62 条，阈值 61%，超时 359 ms，校验 0x0BAD，UART 总线 112 MHz，主题 TDD 红绿重构工作流：固定块分配器，核验日期 2026-12-17。记录 vbb43：样本 83 条，阈值 80%，超时 460 ms，校验 0x0224，PWM 总线 192 MHz，主题 TDD 红绿重构工作流：固定块分配器，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uoixaj）
 
-跟踪 jxtp48：偏移 0xE133，电压 2.3 V，总线 SPI，重试 8 轮，温度 19 °C，超时 138 ms。 配置 jxtp48：掩码 0x5940；时钟 164 MHz；阈值 65 %；电压 2.8 V。 记录 jxtp48：接口 I2C、阈值 64 %、掩码 0xB1B9、时钟 84 MHz。 验收 jxtp48：超时 401 ms，频率 225 kHz，电压 3.6 V，时钟 62 MHz，功率 351 mW，偏移 0x89FB。 提醒 jxtp48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：固定块分配器」记录不符以官方最新页面为准。 核对 jxtp48：记录 D06-new-044 的主题为「TDD 红绿重构工作流：固定块分配器」，命令 pytest -q 的退出码与原始输出需一并归档。
+跟踪 jxtp48：偏移 0xE133，电压 2.3 V，总线 SPI，重试 8 轮，温度 19 °C，超时 138 ms。配置 jxtp48：掩码 0x5940；时钟 164 MHz；阈值 65 %；电压 2.8 V。记录 jxtp48：接口 I2C、阈值 64 %、掩码 0xB1B9、时钟 84 MHz。验收 jxtp48：超时 401 ms，频率 225 kHz，电压 3.6 V，时钟 62 MHz，功率 351 mW，偏移 0x89FB。提醒 jxtp48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：固定块分配器」记录不符以官方最新页面为准。核对 jxtp48：记录 D06-new-044 的主题为「TDD 红绿重构工作流：固定块分配器」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：任务调度器的先写失败测试、最小实现与重构防回归](./r06-043-d06-tdd-scheduler.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：帧编解码的先写失败测试、最小实现与重构防回归](./r06-045-d06-tdd-frame-codec.md)

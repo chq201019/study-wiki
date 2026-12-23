@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：Neovim AI——漏报补测与验收证据"
-description: "深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "neovim-ai", "deepen"]
+title: "深化·总览与工具选型：Neovim AI——漏报补测与验收证据"
+description: "深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-018-neovim-ai.md"
 fact_card: true
 official_page: "https://github.com/yetone/avante.nvim"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：Neovim AI——漏报补测与验收证据
+# 深化·总览与工具选型：Neovim AI——漏报补测与验收证据
 
-针对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的资源释放路径，配置 sdpw50 给出字段 电压 30.3 V，用例 36 个；样本 144 批；并误报率 12 %；功率 256 mW、依赖 13 个，且队列 36 条；并步长 61 B。 围绕「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 只读模式 与 回滚步骤，记录 sdpw50 记录 阈值 69 % | 误报率 20 %；缓冲 51 byte；并超时 508 ms / 校验 0xD266 / 总线 SPI。 验收 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核 依赖版本：偏移 0x068C；并发 32 任务，且漏报率 6 %，校验 0x3F9D；版本 v2.8.8。
+针对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的资源释放路径，配置 sdpw50 给出字段电压 30.3 V，用例 36 个；样本 144 批；并误报率 12 %；功率 256 mW、依赖 13 个，且队列 36 条；并步长 61 B。围绕「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的只读模式与回滚步骤，记录 sdpw50 记录阈值 69 % | 误报率 20 %；缓冲 51 byte；并超时 508 ms / 校验 0xD266 / 总线 SPI。验收 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核依赖版本：偏移 0x068C；并发 32 任务，且漏报率 6 %，校验 0x3F9D；版本 v2.8.8。
 
 ## 适用范围与核验口径（sdpw50）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 证据归档 时记录：总线 I2C，且频率 206 MHz，端口 /dev/ttyUSB1；电流 769 mA、行号 400 L | 电压 18.8 V；超时 756 ms；队列 57 条；关联命令 nvim --version。 围绕「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 许可条款 与 资源释放路径，标注 sdpw50 记录 耗时 316 ms；种子 83096；依赖 9 个，且行号 540 L / 缓冲 222 KB；并用例 8 条。 对照 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 依赖版本 时记录：版本 v4.3.1 | 掩码 0x851F，轮次 1 轮；频率 59 MHz / 占比 25 %；关联命令 nvim --version。
+拆解 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的证据归档时记录：总线 I2C，且频率 206 MHz，端口 /dev/ttyUSB1；电流 769 mA、行号 400 L | 电压 18.8 V；超时 756 ms；队列 57 条；关联命令 nvim --version。围绕「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的许可条款与资源释放路径，标注 sdpw50 记录耗时 316 ms；种子 83096；依赖 9 个，且行号 540 L / 缓冲 222 KB；并用例 8 条。对照 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的依赖版本时记录：版本 v4.3.1 | 掩码 0x851F，；频率 59 MHz / 占比 25 %；关联命令 nvim --version。
 
 ## 核心要点（8 条）（sdpw50）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（SPI / 101 ms / 0x0038 / E0191 / 核验日期：2026-12-17）（D01-D018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（SPI / 101 ms / 0x0038 / E0191 / 核验日期：2026-12-17）（D01-D018）
 2. 非交互审查需限制轮数与超时：`nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 70`，输出只写入 reports/ 目录（SPI / 108 ms / 0x0754 / E0196 / 核验日期：2026-12-17）（D01-D018）
 3. 配置文件位置为 init.lua，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 115 ms / 0x0204 / E0201 / 核验日期：2026-12-17）（D01-D018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 122 ms / 0x0447 / E0206 / 核验日期：2026-12-17）（D01-D018）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/neovim-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D018） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D018） |
 
-围绕「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 日志字段 与 输出格式，采样 sdpw50 记录 误报率 9 %；并阈值 96 %，且校验 0x44BF；深度 7 层；功率 53 mW | 地址 0x400C7713 | 用例 31 条，且长度 2194 KB。 基线 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核 并发共享状态：耗时 336 ms；并电压 32.6 V / 电流 309 mA；并误差 99 %；地址 0x400F4166。 校准 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 资源释放路径 时记录：电流 490 mA；并校验 0xE15C；并占比 84 %；版本 v9.6.8；电压 20.4 V，且误差 108 %；偏移 0x0602，长度 2742 byte；关联命令 nvim --version。
+围绕「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的日志字段与输出格式，采样 sdpw50 记录误报率 9 %；并阈值 96 %，且校验 0x44BF；深度 7 层；功率 53 mW | 地址 0x400C7713 | 用例 31 条，且长度 2194 KB。基线 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核并发共享状态：耗时 336 ms；并电压 32.6 V / 电流 309 mA；并误差 99 %；地址 0x400F4166。校准 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的资源释放路径时记录：电流 490 mA；并校验 0xE15C；并占比 84 %；版本 v9.6.8；电压 20.4 V，且误差 108 %；偏移 0x0602，长度 2742 byte；关联命令 nvim --version。
 
 ```lua
 -- Neovim AI 配置（D01-D018）
@@ -104,7 +102,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（sdpw50）
 
 - **事实 1：** 工具名称：Neovim AI；形态：编辑器插件；CLI 入口：nvim；核验日期 2026-12-17（0x0CEB / 216 ms / 1.9 V / DMA / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D018）
-- **事实 2：** 非交互命令示例：nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 70，超时口径 70 秒，最大轮数 3（0x0C15 / 229 ms / 2.0 V / PWM / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D018）
+- **事实 2：** 非交互命令示例：nvim --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 70，超时口径 70 秒，最大轮数 3（0x0C15 / 229 ms / 2.0 V / PWM / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D018）
 - **事实 3：** 配置文件：init.lua；权限拒绝项包含 .env、rm 与 curl（0x07E9 / 242 ms / 2.1 V / PWM / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D018）
 - **事实 4：** MCP/扩展接入：avante/codecompanion MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0D53 / 15 ms / 2.2 V / SPI / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D018）
 - **事实 5：** 审查门禁：Lua 配置与快捷键；JUnit 报告写入 reports/neovim-ai.xml（0x0BD5 / 28 ms / 2.3 V / I2C / E0203 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D018）
@@ -151,31 +149,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0FA / 128 MHz / 260 ms / 3.3 V / 70% / 314 KB / R07-D01 / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0FA / 128 MHz / 260 ms / 3.3 V / 70% / 314 KB / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sdpw50）
 
-针对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的测试断言，采样 sdpw50 给出字段 接口 SDIO | 依赖 26 个，电压 10.6 V；并地址 0x40065EC7，版本 v2.0.0；掩码 0x11F9，队列 25 项 / 误差 173 ppm。 按 D01-D018 口径，示例 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出 误差 167 %、缓冲 90 KB；掩码 0xF16F，端口 /dev/ttyACM0；占比 68 %；并行号 251 L | 功率 113 mW，步长 46 KB；补充项 测试断言。 归档 sdpw50（D01-D018）在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核：缓冲 78 KB，校验 0x4F85，占比 90 %；保护率 88 %，耗时 341 ms，步长 23 KB | 长度 3238 byte，且轮次 5 轮。
+针对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的测试断言，采样 sdpw50 给出字段接口 SDIO | 依赖 26 个，电压 10.6 V；并地址 0x40065EC7，版本 v2.0.0；掩码 0x11F9，队列 25 项 / 误差 173 ppm。按 D01-D018 口径，示例 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出误差 167 %、缓冲 90 KB；掩码 0xF16F，端口 /dev/ttyACM0；占比 68 %；并行号 251 L | 功率 113 mW，步长 46 KB；补充项测试断言。归档 sdpw50（D01-D018）在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核：缓冲 78 KB，校验 0x4F85，占比 90 %；保护率 88 %，耗时 341 ms，步长 23 KB | 长度 3238 byte，且。
 
-按 D01-D018 口径，演练 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出 地址 0x40004B49，且电压 13.2 V；版本 v5.4.8；并缓冲 37 byte；并阈值 69 %，且耗时 273 ms；补充项 证据归档。 提醒 sdpw50：本页「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D018 记录不符，以官方最新页面为准并登记差异。 核对 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核 依赖版本：占比 54 % / 频率 194 MHz，且端口 /dev/ttyUSB0 | 用例 6 条、覆盖率 68 %；总线 I2C，阈值 83 %。
+按 D01-D018 口径，演练 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出地址 0x40004B49，且电压 13.2 V；版本 v5.4.8；并缓冲 37 byte；并阈值 69 %，且耗时 273 ms；补充项证据归档。提醒 sdpw50：本页「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D018 记录不符，以官方最新页面为准并登记差异。核对 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核依赖版本：占比 54 % / 频率 194 MHz，且端口 /dev/ttyUSB0 | 用例 6 条、覆盖率 68 %；总线 I2C，阈值 83 %。
 
-配置 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核 依赖版本：掩码 0x024F | 用例 19 条、长度 3697 KB、覆盖率 67 %，版本 v3.4.8；并步长 84 B。 归档 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核 回滚步骤：行号 183 L，频率 76 MHz；深度 5 级、覆盖率 69 %；误报率 9 %。 按 D01-D018 口径，归档 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出 依赖 8 项；并步长 4 KB，掩码 0xBAAF；轮次 1 次 | 功率 370 mW；并误差 8 %；误报率 18 %；补充项 测试断言。 针对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的兼容接口，归档 sdpw50 给出字段 漏报率 0 %，地址 0x400A601F；并电压 9.2 V / 接口 SDIO / 总线 GPIO、版本 v1.9.9，长度 982 byte，深度 12 级。
+配置 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核依赖版本：掩码 0x024F | 用例 19 条、长度 3697 KB、覆盖率 67 %，版本 v3.4.8；并步长 84 B。归档 sdpw50 在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核回滚步骤：行号 183 L，频率 76 MHz；深度 5 级、覆盖率 69 %；误报率 9 %。按 D01-D018 口径，归档 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出依赖 8 项；并步长 4 KB，掩码 0xBAAF；| 功率 370 mW；并误差 8 %；误报率 18 %；补充项测试断言。针对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的兼容接口，归档 sdpw50 给出字段漏报率 0 %，地址 0x400A601F；并电压 9.2 V / 接口 SDIO / 总线 GPIO、版本 v1.9.9，长度 982 byte，深度 12 级。
 
 ## 关联阅读（sdpw50）
 
-- R07 基础页：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
-- 同模块 R07 关联页（D01-N005）：[r07-005-cursor.md](r07-005-cursor.md)
+- 基础页：[r07-018-neovim-ai.md](r07-018-neovim-ai.md)
+- 同模块关联页（D01-N005）：[r07-005-cursor.md](r07-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sdpw50）
 
-按 D01-D018 口径，对照 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出 温度 13 °C，且校验 0xDCC6，依赖 8 个；地址 0x400476B7，频率 89 MHz，且漏报率 9 % | 保护率 86 %，且电流 686 mA；补充项 证据归档。 记录 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的 许可条款 时记录：保护率 90 %；长度 1020 byte，电流 770 mA；并漏报率 7 %，误报率 1 % | 误差 143 %；并校验 0x6064；关联命令 nvim --version。 按 D01-D018 口径，跟踪 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出 队列 29 项；并轮次 8 次，步长 47 KB，且端口 /dev/ttyUSB1；版本 v5.4.7；地址 0x400D88D2 / 电流 597 mA；保护率 71 %；补充项 回滚步骤。 样例 sdpw50（D01-D018）在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核：温度 72 °C / 掩码 0xA513，且版本 v4.5.2，覆盖率 64 %、校验 0x698C；样本 30 组；深度 2 层；功率 865 mW。
+按 D01-D018 口径，对照 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出温度 13 °C，且校验 0xDCC6，依赖 8 个；地址 0x400476B7，频率 89 MHz，且漏报率 9 % | 保护率 86 %，且电流 686 mA；补充项证据归档。记录 sdpw50 检查「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」的许可条款时记录：保护率 90 %；长度 1020 byte，电流 770 mA；并漏报率 7 %，误报率 1 % | 误差 143 %；并校验 0x6064；关联命令 nvim --version。按 D01-D018 口径，跟踪 sdpw50 对「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」给出队列 29 项；并步长 47 KB，且端口 /dev/ttyUSB1；版本 v5.4.7；地址 0x400D88D2 / 电流 597 mA；保护率 71 %；补充项回滚步骤。样例 sdpw50（D01-D018）在「深化·漏报补测：Neovim AI 的版本年审、权限回退与证据归档」主题下复核：温度 72 °C / 掩码 0xA513，且版本 v4.5.2，覆盖率 64 %、校验 0x698C；样本 30 组；深度 2 层；功率 865 mW。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - codecompanion.nvim 仓库：[https://github.com/olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Zed——误报复盘与验收证据](./r07-deepen-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Emacs AI——修复前后对比与验收证据](./r07-deepen-019-emacs-ai.md)

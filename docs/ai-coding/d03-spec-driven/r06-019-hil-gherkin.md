@@ -1,9 +1,8 @@
 ---
 title: "规格驱动：嵌入式 HIL 的Given-When-Then 验收"
-description: "嵌入式 HIL · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "hil", "gherkin"]
+description: "嵌入式 HIL · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 规格驱动：嵌入式 HIL 的Given-When-Then 验收
 
-归档 nsug44：掩码 0xF769、步长 4 B、温度 82 °C、频率 441 kHz、电流 657 mA。 复核 nsug44：温度 61 °C，样本 46 组，偏移 0x2C10，接口 CAN，电压 1.8 V，时钟 37 MHz；主题 嵌入式 HIL · Given-When-Then 验收。 示例 nsug44：校验 0xADE9、电流 79 mA、电压 3.5 V、温度 86 °C、重试 8 次。
+归档 nsug44：掩码 0xF769、步长 4 B、温度 82 °C、频率 441 kHz、电流 657 mA。复核 nsug44：温度 61 °C，样本 46 组，偏移 0x2C10，接口 CAN，电压 1.8 V，时钟 37 MHz；主题嵌入式 HIL · Given-When-Then 验收。示例 nsug44：校验 0xADE9、电流 79 mA、电压 3.5 V、温度 86 °C、重试 8 次。
 
 ## 适用范围与核验口径（nyikpj）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 nsug44：样本 76 组，偏移 0x6603，功率 199 mW，掩码 0x7A3F。 口径 nsug44：频率 488 kHz，样本 29 份，电流 498 mA，阈值 81 %，偏移 0x0C1A。 对照 nsug44：步长 47 KB；掩码 0x4CB3；样本 18 份；电流 116 mA；总线 UART。
+复核 nsug44：样本 76 组，偏移 0x6603，功率 199 mW，掩码 0x7A3F。口径 nsug44：频率 488 kHz，样本 29 份，电流 498 mA，阈值 81 %，偏移 0x0C1A。对照 nsug44：步长 47 KB；掩码 0x4CB3；样本 18 份；电流 116 mA；总线 UART。
 
 ## 核心要点（8 条）（nyikpj）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-019） |
 | `pytest -q -k hil_gherkin --junitxml=reports/hil-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-019） |
 
-口径 nsug44：总线 UART，校验 0x22B1，时钟 104 MHz，重试 4 次，电压 2.2 V。 配置 nsug44：阈值 77 %，重试 2 轮，总线 ADC，步长 26 KB，样本 38 条，超时 309 ms。 示例 nsug44：阈值 93 %；频率 193 kHz；校验 0x91E3；电流 467 mA；超时 555 ms；偏移 0x16E5。
+口径 nsug44：总线 UART，校验 0x22B1，时钟 104 MHz，重试 4 次，电压 2.2 V。配置 nsug44：阈值 77 %，重试 2 轮，总线 ADC，步长 26 KB，样本 38 条，超时 309 ms。示例 nsug44：阈值 93 %；频率 193 kHz；校验 0x91E3；电流 467 mA；超时 555 ms；偏移 0x16E5。
 
 ```markdown
 # features/hil-gherkin.feature
@@ -140,27 +139,31 @@ def test_acceptance_hil_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C09D / 112 MHz / 167 ms / 3.1 V / 70% / 221 KB / R06-D03 / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C09D / 112 MHz / 167 ms / 3.1 V / 70% / 221 KB / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nyikpj）
 
-记录 nsug44：温度 41 °C，功率 203 mW，频率 516 kHz，偏移 0x7790，阈值 58 %。 基线 nsug44：电流 395 mA，总线 I2C，步长 43 B，阈值 75 %。 核对 nsug44：时钟 102 MHz；频率 563 kHz；步长 28 B；偏移 0x7790；命令 pytest --collect-only -q。
+记录 nsug44：温度 41 °C，功率 203 mW，频率 516 kHz，偏移 0x7790，阈值 58 %。基线 nsug44：电流 395 mA，总线 I2C，步长 43 B，阈值 75 %。核对 nsug44：时钟 102 MHz；频率 563 kHz；步长 28 B；偏移 0x7790；命令 pytest --collect-only -q。
 
-跟踪 nsug44：步长 64 KB，频率 37 kHz，偏移 0x2C10，功率 804 mW，时钟 160 MHz，校验 0xCECE。 核对 nsug44：偏移 0xD8CB，超时 89 ms，时钟 54 MHz，温度 34 °C，阈值 56 %，频率 630 kHz。 示例 nsug44：样本 70 条；温度 29 °C；校验 0x91E3；电流 132 mA。
+跟踪 nsug44：步长 64 KB，频率 37 kHz，偏移 0x2C10，功率 804 mW，时钟 160 MHz，校验 0xCECE。核对 nsug44：偏移 0xD8CB，超时 89 ms，时钟 54 MHz，温度 34 °C，阈值 56 %，频率 630 kHz。示例 nsug44：样本 70 条；温度 29 °C；校验 0x91E3；电流 132 mA。
 
-配置 nsug44：频率 171 kHz，重试 7 轮，电流 369 mA，接口 UART，步长 52 B，超时 515 ms。 口径 nsug44：校验 0xADE9，重试 8 次，电压 2.1 V，样本 67 份，频率 112 kHz。 验收 nsug44：超时 49 ms、样本 90 份、掩码 0x6945、总线 PWM。 记录 nsug44：温度 84 °C；电流 425 mA；频率 376 kHz；超时 568 ms；接口 CAN。 记录 nsug44：功率 86 mW；电流 152 mA；温度 63 °C；总线 UART；重试 8 次；频率 178 kHz。
+配置 nsug44：频率 171 kHz，重试 7 轮，电流 369 mA，接口 UART，步长 52 B，超时 515 ms。口径 nsug44：校验 0xADE9，重试 8 次，电压 2.1 V，样本 67 份，频率 112 kHz。验收 nsug44：超时 49 ms、样本 90 份、掩码 0x6945、总线 PWM。记录 nsug44：温度 84 °C；电流 425 mA；频率 376 kHz；超时 568 ms；接口 CAN。记录 nsug44：功率 86 mW；电流 152 mA；温度 63 °C；总线 UART；重试 8 次；频率 178 kHz。
 
 ## 关联阅读（nyikpj）
 
-- R06 配套深化页：[r06-deepen-019-hil-gherkin.md](r06-deepen-019-hil-gherkin.md)
-- 同模块 R06 关联页（D03-new-012）：[r06-012-property-adr.md](r06-012-property-adr.md)
+- 配套深化页：[r06-deepen-019-hil-gherkin.md](r06-deepen-019-hil-gherkin.md)
+- 同模块关联页（D03-new-012）：[r06-012-property-adr.md](r06-012-property-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nyikpj）
 
-配置 nsug44：校验 0xADE9、温度 26 °C、频率 263 kHz、偏移 0x7790、掩码 0x1F10。 记录 nsug44：温度 73 °C，步长 2 KB，样本 14 组，电流 495 mA，偏移 0x0C1A，接口 SPI。 验收 nsug44：电流 757 mA，阈值 69 %，温度 39 °C，功率 464 mW，超时 167 ms。 记录 nsug44：阈值 66 %；接口 SPI；偏移 0x2C10；总线 I2C；电压 3.2 V；重试 6 轮。 提醒 nsug44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 nsug44：记录 D03-new-019 的主题为「嵌入式 HIL · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+配置 nsug44：校验 0xADE9、温度 26 °C、频率 263 kHz、偏移 0x7790、掩码 0x1F10。记录 nsug44：温度 73 °C，步长 2 KB，样本 14 组，电流 495 mA，偏移 0x0C1A，接口 SPI。验收 nsug44：电流 757 mA，阈值 69 %，温度 39 °C，功率 464 mW，超时 167 ms。记录 nsug44：阈值 66 %；接口 SPI；偏移 0x2C10；总线 I2C；电压 3.2 V；重试 6 轮。提醒 nsug44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · Given-When-Then 验收」记录不符以官方最新页面为准。核对 nsug44：记录 D03-new-019 的主题为「嵌入式 HIL · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的接口契约](./r06-018-hil-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的测试计划与追踪](./r06-020-hil-test-plan.md)

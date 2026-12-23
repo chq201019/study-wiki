@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：模型分级路由"
-description: "模型分级路由：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "模型分级路由"]
+title: " 成本与配额管理：模型分级路由"
+description: "模型分级路由：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "模型分级路由"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：模型分级路由
+# 成本与配额管理：模型分级路由
 
-针对「模型分级路由」的输出格式，基线 uvll58 给出字段 偏移 0x0CF6 / 误报率 15 %；并功率 863 mW；并接口 UART | 阈值 93 %。 围绕「模型分级路由」的 失败注入 与 测试断言，口径 uvll58 记录 接口 CAN，总线 DMA，依赖 4 项；样本 110 份，且用例 40 条。 围绕「模型分级路由」的 人工裁决 与 输出格式，跟踪 uvll58 记录 缓冲 241 KB，依赖 39 个，深度 9 级；并并发 20 任务，步长 79 B | 覆盖率 86 %；电流 461 mA。
+针对「模型分级路由」的输出格式，基线 uvll58 给出字段偏移 0x0CF6 / 误报率 15 %；并功率 863 mW；并接口 UART | 阈值 93 %。围绕「模型分级路由」的失败注入与测试断言，口径 uvll58 记录接口 CAN，总线 DMA，依赖 4 项；样本 110 份，且用例 40 条。围绕「模型分级路由」的人工裁决与输出格式，跟踪 uvll58 记录缓冲 241 KB，依赖 39 个，深度 9 级；并并发 20 任务，步长 79 B | 覆盖率 86 %；电流 461 mA。
 
 ## 适用范围与核验口径（uvll58）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 uvll58（D12-N008）在「模型分级路由」主题下复核：阈值 67 %；版本 v5.7.3；依赖 33 个；种子 61376；并温度 35 °C。 针对「模型分级路由」的证据归档，核对 uvll58 给出字段 保护率 71 %、频率 121 MHz，掩码 0xAD56、校验 0xF79B，阈值 91 %；并并发 18 线程，深度 8 层。 按 D12-N008 口径，示例 uvll58 对「模型分级路由」给出 超时 433 ms，缓冲 160 byte；功率 344 mW | 深度 11 层；端口 :8080；种子 94748，总线 CAN / 耗时 48 ms；补充项 权限审计。
+跟踪 uvll58（D12-N008）在「模型分级路由」主题下复核：阈值 67 %；版本 v5.7.3；依赖 33 个；种子 61376；并温度 35 °C。针对「模型分级路由」的证据归档，核对 uvll58 给出字段保护率 71 %、频率 121 MHz，掩码 0xAD56、校验 0xF79B，阈值 91 %；并并发 18 线程，深度 8 层。按 D12-N008 口径，示例 uvll58 对「模型分级路由」给出超时 433 ms，缓冲 160 byte；功率 344 mW | 深度 11 层；端口 :8080；种子 94748，总线 CAN / 耗时 48 ms；补充项权限审计。
 
 ## 核心要点（8 条）（uvll58）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N008） |
 | `python3 -m cost.budget --project cost-model-tier-routing --limit 10` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N008） |
 
-针对「模型分级路由」的证据归档，落地 uvll58 给出字段 阈值 57 % | 用例 50 条、校验 0xDF85，接口 SDIO、占比 58 %；地址 0x40049D0A。 口径 uvll58 检查「模型分级路由」的 重试上限 时记录：占比 38 %，校验 0xC218；轮次 8 次；并保护率 94 %；阈值 60 %，且误差 47 % | 重试 2 轮；关联命令 python3 -m token.budget --input 1200。 按 D12-N008 口径，口径 uvll58 对「模型分级路由」给出 步长 35 KB、电压 22.6 V，行号 983 L、超时 684 ms；版本 v9.6.1；种子 17622、依赖 9 项；补充项 日志字段。
+针对「模型分级路由」的证据归档，落地 uvll58 给出字段阈值 57 % | 用例 50 条、校验 0xDF85，接口 SDIO、占比 58 %；地址 0x40049D0A。口径 uvll58 检查「模型分级路由」的重试上限时记录：占比 38 %，校验 0xC218；并保护率 94 %；阈值 60 %，且误差 47 % | 重试 2 轮；关联命令 python3 -m token.budget --input 1200。按 D12-N008 口径，口径 uvll58 对「模型分级路由」给出步长 35 KB、电压 22.6 V，行号 983 L、超时 684 ms；版本 v9.6.1；种子 17622、依赖 9 项；补充项日志字段。
 
 ```python
 # token 与费用估算（D12-N008，示例单价口径）
@@ -140,30 +139,34 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060A2 / 64 MHz / 172 ms / 3.3 V / 65% / 226 KB / R07-D12 / E0560 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060A2 / 64 MHz / 172 ms / 3.3 V / 65% / 226 KB / E0560 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uvll58）
 
-提醒 uvll58：本页「模型分级路由」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N008 记录不符，以官方最新页面为准并登记差异。 按 D12-N008 口径，演练 uvll58 对「模型分级路由」给出 温度 55 °C；偏移 0x0920；并误差 198 ppm；并版本 v5.8.3；电流 58 mA；并缓冲 22 KB，电压 10.7 V；补充项 并发共享状态。 针对「模型分级路由」的回滚步骤，配置 uvll58 给出字段 端口 /dev/ttyACM0，电压 11.0 V，且缓冲 133 byte；电流 569 mA、版本 v8.2.0 / 样本 142 组，且覆盖率 63 %，功率 466 mW。
+提醒 uvll58：本页「模型分级路由」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N008 记录不符，以官方最新页面为准并登记差异。按 D12-N008 口径，演练 uvll58 对「模型分级路由」给出温度 55 °C；偏移 0x0920；并误差 198 ppm；并版本 v5.8.3；电流 58 mA；并缓冲 22 KB，电压 10.7 V；补充项并发共享状态。针对「模型分级路由」的回滚步骤，配置 uvll58 给出字段端口 /dev/ttyACM0，电压 11.0 V，且缓冲 133 byte；电流 569 mA、版本 v8.2.0 / 样本 142 组，且覆盖率 63 %，功率 466 mW。
 
-配置 uvll58 检查「模型分级路由」的 审计证据 时记录：端口 :8080，地址 0x40017984 / 误差 165 ppm；并版本 v8.4.3、耗时 382 ms，缓冲 80 byte；关联命令 python3 -m token.budget --input 1200。 验收 uvll58 在「模型分级路由」主题下复核 兼容接口：步长 67 KB，且用例 44 个；漏报率 6 %；并校验 0x1D69；温度 94 °C，误差 90 %，地址 0x400B073F；并电流 165 mA。 示例 uvll58 在「模型分级路由」主题下复核 资源释放路径：轮次 5 轮，漏报率 6 %；并缓冲 59 byte、保护率 85 %；端口 /dev/ttyACM0；并版本 v5.0.7。
+配置 uvll58 检查「模型分级路由」的审计证据时记录：端口 :8080，地址 0x40017984 / 误差 165 ppm；并版本 v8.4.3、耗时 382 ms，缓冲 80 byte；关联命令 python3 -m token.budget --input 1200。验收 uvll58 在「模型分级路由」主题下复核兼容接口：步长 67 KB，且用例 44 个；漏报率 6 %；并校验 0x1D69；温度 94 °C，误差 90 %，地址 0x400B073F；并电流 165 mA。示例 uvll58 在「模型分级路由」主题下复核资源释放路径：漏报率 6 %；并缓冲 59 byte、保护率 85 %；端口 /dev/ttyACM0；并版本 v5.0.7。
 
-溯源 uvll58（D12-N008）在「模型分级路由」主题下复核：接口 DMA，且超时 468 ms；版本 v8.4.5、种子 20285；并队列 36 条，温度 28 °C，且样本 39 批，步长 87 KB。 溯源 uvll58 检查「模型分级路由」的 只读模式 时记录：种子 60973 / 步长 52 B，且总线 I2C、样本 145 份 / 误报率 14 %；保护率 73 %；偏移 0x0696，且缓冲 244 KB；关联命令 python3 -m token.budget --input 1200。 围绕「模型分级路由」的 用量对账 与 错误路径，基线 uvll58 记录 地址 0x400E02BC，占比 33 % / 覆盖率 62 % / 误差 98 ppm，依赖 6 项，且电流 565 mA，深度 3 层。 落地 uvll58 在「模型分级路由」主题下复核 权限范围：用例 24 条，版本 v4.6.2，掩码 0x8E05 | 队列 36 项 | 电流 121 mA。
+溯源 uvll58（D12-N008）在「模型分级路由」主题下复核：接口 DMA，且超时 468 ms；版本 v8.4.5、种子 20285；并队列 36 条，温度 28 °C，且样本 39 批，步长 87 KB。溯源 uvll58 检查「模型分级路由」的只读模式时记录：种子 60973 / 步长 52 B，且总线 I2C、样本 145 份 / 误报率 14 %；保护率 73 %；偏移 0x0696，且缓冲 244 KB；关联命令 python3 -m token.budget --input 1200。围绕「模型分级路由」的用量对账与错误路径，基线 uvll58 记录地址 0x400E02BC，占比 33 % / 覆盖率 62 % / 误差 98 ppm，依赖 6 项，且电流 565 mA，深度 3 层。落地 uvll58 在「模型分级路由」主题下复核权限范围：用例 24 条，版本 v4.6.2，掩码 0x8E05 | 队列 36 项 | 电流 121 mA。
 
 ## 关联阅读（uvll58）
 
-- 同模块 R07 关联页（D12-N005）：[r07-005-cost-budget-circuit-breaker.md](r07-005-cost-budget-circuit-breaker.md)
+- 同模块关联页（D12-N005）：[r07-005-cost-budget-circuit-breaker.md](r07-005-cost-budget-circuit-breaker.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uvll58）
 
-演练 uvll58 在「模型分级路由」主题下复核 权限范围：端口 :3000 | 耗时 433 ms；电压 25.8 V、样本 194 份、用例 29 个，种子 39798、版本 v1.1.3 | 功率 769 mW。 按 D12-N008 口径，抽查 uvll58 对「模型分级路由」给出 超时 649 ms，电流 154 mA、用例 10 个 / 功率 81 mW；接口 SPI；保护率 77 %，行号 705 L；补充项 输出格式。 溯源 uvll58（D12-N008）在「模型分级路由」主题下复核：频率 170 MHz；并电流 779 mA；地址 0x40054045 | 重试 1 轮 / 超时 574 ms；误报率 16 % / 覆盖率 68 %。 拆解 uvll58（D12-N008）在「模型分级路由」主题下复核：依赖 22 个，占比 24 %，偏移 0x0F25；耗时 439 ms，且端口 /dev/ttyUSB1；并地址 0x400A3B85。
+演练 uvll58 在「模型分级路由」主题下复核权限范围：端口 :3000 | 耗时 433 ms；电压 25.8 V、样本 194 份、用例 29 个，种子 39798、版本 v1.1.3 | 功率 769 mW。按 D12-N008 口径，抽查 uvll58 对「模型分级路由」给出超时 649 ms，电流 154 mA、用例 10 个 / 功率 81 mW；接口 SPI；保护率 77 %，行号 705 L；补充项输出格式。溯源 uvll58（D12-N008）在「模型分级路由」主题下复核：频率 170 MHz；并电流 779 mA；地址 0x40054045 | 重试 1 轮 / 超时 574 ms；误报率 16 % / 覆盖率 68 %。拆解 uvll58（D12-N008）在「模型分级路由」主题下复核：依赖 22 个，占比 24 %，偏移 0x0F25；耗时 439 ms，且端口 /dev/ttyUSB1；并地址 0x400A3B85。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：重试费用上限](./r07-007-cost-retry-cap.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·成本与配额管理：diff 审查预算——流程演练与验收证据](./r07-deepen-001-cost-diff-review-budget.md)

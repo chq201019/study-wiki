@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：契约与集成失败 的修复与回归验证"
-description: "契约与集成失败 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "contract-fail", "fix-verify"]
+title: " 调试：契约与集成失败的修复与回归验证"
+description: "契约与集成失败 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：契约与集成失败 的修复与回归验证
+# 调试：契约与集成失败的修复与回归验证
 
-针对「契约与集成失败 · 修复与回归验证」的证据归档，示例 sdvn00 给出字段 轮次 6 轮、阈值 98 %、并发 20 任务；超时 885 ms；种子 47904，保护率 77 %；地址 0x40057C1C。 对照 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：电流 191 mA，且队列 4 项；误报率 18 %，缓冲 87 byte，温度 49 °C、行号 704 L。 针对「契约与集成失败 · 修复与回归验证」的证据归档，溯源 sdvn00 给出字段 行号 399 L；并超时 240 ms、步长 49 B；并种子 36282；并端口 /dev/ttyUSB1 | 用例 24 个，且误报率 9 %。
+针对「契约与集成失败 · 修复与回归验证」的证据归档，示例 sdvn00 给出字段阈值 98 %、并发 20 任务；超时 885 ms；种子 47904，保护率 77 %；地址 0x40057C1C。对照 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：电流 191 mA，且队列 4 项；误报率 18 %，缓冲 87 byte，温度 49 °C、行号 704 L。针对「契约与集成失败 · 修复与回归验证」的证据归档，溯源 sdvn00 给出字段行号 399 L；并超时 240 ms、步长 49 B；并种子 36282；并端口 /dev/ttyUSB1 | 用例 24 个，且误报率 9 %。
 
 ## 适用范围与核验口径（sdvn00）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：地址 0x400177FE，总线 ADC，依赖 32 个 / 电压 18.4 V，掩码 0x200D / 重试 7 轮。 验收 sdvn00 检查「契约与集成失败 · 修复与回归验证」的 回归基线 时记录：频率 90 kHz；并误报率 10 %、保护率 95 %，缓冲 92 KB | 掩码 0xC010，重试 5 次；总线 ADC；样本 28 份；关联命令 pytest -q -x --tb=short。 围绕「契约与集成失败 · 修复与回归验证」的 回归基线 与 测试断言，演练 sdvn00 记录 保护率 74 % | 接口 USB | 偏移 0x0F16，且校验 0xAC8E；总线 GPIO。
+演练 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：地址 0x400177FE，总线 ADC，依赖 32 个 / 电压 18.4 V，掩码 0x200D / 重试 7 轮。验收 sdvn00 检查「契约与集成失败 · 修复与回归验证」的回归基线时记录：频率 90 kHz；并误报率 10 %、保护率 95 %，缓冲 92 KB | 掩码 0xC010，重试 5 次；总线 ADC；样本 28 份；关联命令 pytest -q -x --tb=short。围绕「契约与集成失败 · 修复与回归验证」的回归基线与测试断言，演练 sdvn00 记录保护率 74 % | 接口 USB | 偏移 0x0F16，且校验 0xAC8E；总线 GPIO。
 
 ## 核心要点（8 条）（sdvn00）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N010） |
 | `pytest -q -k contract_fail_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N010） |
 
-按 D05-N010 口径，拆解 sdvn00 对「契约与集成失败 · 修复与回归验证」给出 依赖 23 个 | 步长 32 B，温度 31 °C，长度 2901 KB，掩码 0x5845；保护率 92 %；补充项 依赖版本。 验收 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核 证据归档：用例 31 条，覆盖率 80 %，依赖 17 项，且种子 38293；并接口 PWM、掩码 0xA8DE。 按 D05-N010 口径，配置 sdvn00 对「契约与集成失败 · 修复与回归验证」给出 总线 I2C；频率 30 MHz；样本 107 条；种子 76740 / 长度 275 byte / 端口 :8080，用例 24 个 / 温度 80 °C；补充项 兼容接口。
+按 D05-N010 口径，拆解 sdvn00 对「契约与集成失败 · 修复与回归验证」给出依赖 23 个 | 步长 32 B，温度 31 °C，长度 2901 KB，掩码 0x5845；保护率 92 %；补充项依赖版本。验收 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核证据归档：用例 31 条，覆盖率 80 %，依赖 17 项，且种子 38293；并接口 PWM、掩码 0xA8DE。按 D05-N010 口径，配置 sdvn00 对「契约与集成失败 · 修复与回归验证」给出总线 I2C；频率 30 MHz；样本 107 条；种子 76740 / 长度 275 byte / 端口 :8080，用例 24 个 / 温度 80 °C；补充项兼容接口。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B01C / 104 MHz / 38 ms / 3.4 V / 84% / 92 KB / R07-D05 / E0404 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B01C / 104 MHz / 38 ms / 3.4 V / 84% / 92 KB / E0404 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sdvn00）
 
-配置 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：电压 6.8 V，且长度 20 KB | 并发 32 线程 | 队列 3 条；轮次 3 轮。 回归 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核 回滚步骤：偏移 0x038D，且占比 24 %；并地址 0x40094680；耗时 389 ms，且并发 14 线程；电压 6.6 V / 用例 7 条；电流 760 mA。 围绕「契约与集成失败 · 修复与回归验证」的 串口证据 与 测试断言，回归 sdvn00 记录 用例 40 条、并发 13 任务，样本 196 份；队列 56 项 / 覆盖率 62 %；并轮次 5 次 / 耗时 85 ms。
+配置 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：电压 6.8 V，且长度 20 KB | 并发 32 线程 | 队列 3 条；。回归 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核回滚步骤：偏移 0x038D，且占比 24 %；并地址 0x40094680；耗时 389 ms，且并发 14 线程；电压 6.6 V / 用例 7 条；电流 760 mA。围绕「契约与集成失败 · 修复与回归验证」的串口证据与测试断言，回归 sdvn00 记录用例 40 条、并发 13 任务，样本 196 份；队列 56 项 / 覆盖率 62 %；并耗时 85 ms。
 
-记录 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核 配置默认值：队列 10 项；电流 586 mA，缓冲 190 byte、并发 6 线程；重试 5 次。 对照 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核 输出格式：接口 I2C；重试 2 轮 | 步长 23 B | 覆盖率 62 %；并样本 222 条、掩码 0x4736；地址 0x4000A77E，且误差 14 %。 提醒 sdvn00：本页「契约与集成失败 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N010 记录不符，以官方最新页面为准并登记差异。
+记录 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核配置默认值：队列 10 项；电流 586 mA，缓冲 190 byte、并发 6 线程；重试 5 次。对照 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核输出格式：接口 I2C；重试 2 轮 | 步长 23 B | 覆盖率 62 %；并样本 222 条、掩码 0x4736；地址 0x4000A77E，且误差 14 %。提醒 sdvn00：本页「契约与集成失败 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N010 记录不符，以官方最新页面为准并登记差异。
 
-针对「契约与集成失败 · 修复与回归验证」的并发共享状态，采样 sdvn00 给出字段 误报率 6 %，轮次 5 轮；步长 78 B，且电流 758 mA；并长度 3792 byte。 复核 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：深度 4 层，且队列 12 条；掩码 0xDB54；误报率 16 %，且依赖 1 个；并阈值 60 %。 针对「契约与集成失败 · 修复与回归验证」的测试断言，样例 sdvn00 给出字段 保护率 97 %；覆盖率 72 %，且轮次 8 轮，超时 899 ms，且总线 SPI、漏报率 9 %。 对照 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：端口 /dev/ttyACM0 / 覆盖率 86 %，缓冲 223 byte；并温度 38 °C；并重试 4 次，依赖 16 个；轮次 1 轮。
+针对「契约与集成失败 · 修复与回归验证」的并发共享状态，采样 sdvn00 给出字段误报率 6 %，；步长 78 B，且电流 758 mA；并长度 3792 byte。复核 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：深度 4 层，且队列 12 条；掩码 0xDB54；误报率 16 %，且依赖 1 个；并阈值 60 %。针对「契约与集成失败 · 修复与回归验证」的测试断言，样例 sdvn00 给出字段保护率 97 %；覆盖率 72 %，且超时 899 ms，且总线 SPI、漏报率 9 %。对照 sdvn00（D05-N010）在「契约与集成失败 · 修复与回归验证」主题下复核：端口 /dev/ttyACM0 / 覆盖率 86 %，缓冲 223 byte；并温度 38 °C；并重试 4 次，依赖 16 个；。
 
 ## 关联阅读（sdvn00）
 
-- R07 配套深化页：[r07-deepen-010-contract-fail-fix-verify.md](r07-deepen-010-contract-fail-fix-verify.md)
-- 同模块 R07 关联页（D05-N018）：[r07-018-concurrency-race-hypothesis-bisect.md](r07-018-concurrency-race-hypothesis-bisect.md)
+- 配套深化页：[r07-deepen-010-contract-fail-fix-verify.md](r07-deepen-010-contract-fail-fix-verify.md)
+- 同模块关联页（D05-N018）：[r07-018-concurrency-race-hypothesis-bisect.md](r07-018-concurrency-race-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sdvn00）
 
-复核 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核 测试断言：行号 265 L，用例 20 条；并阈值 69 %、覆盖率 74 % | 接口 SPI、电压 6.4 V。 围绕「契约与集成失败 · 修复与回归验证」的 回归基线 与 依赖版本，归档 sdvn00 记录 耗时 277 ms | 依赖 9 项；并重试 4 轮；覆盖率 86 %，用例 44 个，且阈值 72 % | 电流 250 mA；功率 554 mW。 落地 sdvn00 检查「契约与集成失败 · 修复与回归验证」的 修复回归 时记录：样本 176 批；并校验 0x09A5；接口 DMA，且种子 41681；误差 37 %，且功率 888 mW，重试 8 次；并电流 290 mA；关联命令 pytest -q -x --tb=short。 按 D05-N010 口径，采样 sdvn00 对「契约与集成失败 · 修复与回归验证」给出 并发 30 任务，依赖 7 项，覆盖率 75 %、种子 48812 / 占比 21 %、总线 SPI，温度 47 °C / 接口 DMA；补充项 配置默认值。
+复核 sdvn00 在「契约与集成失败 · 修复与回归验证」主题下复核测试断言：行号 265 L，用例 20 条；并阈值 69 %、覆盖率 74 % | 接口 SPI、电压 6.4 V。围绕「契约与集成失败 · 修复与回归验证」的回归基线与依赖版本，归档 sdvn00 记录耗时 277 ms | 依赖 9 项；并重试 4 轮；覆盖率 86 %，用例 44 个，且阈值 72 % | 电流 250 mA；功率 554 mW。落地 sdvn00 检查「契约与集成失败 · 修复与回归验证」的修复回归时记录：样本 176 批；并校验 0x09A5；接口 DMA，且种子 41681；误差 37 %，且功率 888 mW，重试 8 次；并电流 290 mA；关联命令 pytest -q -x --tb=short。按 D05-N010 口径，采样 sdvn00 对「契约与集成失败 · 修复与回归验证」给出并发 30 任务，依赖 7 项，覆盖率 75 %、种子 48812 / 占比 21 %、总线 SPI，温度 47 °C / 接口 DMA；补充项配置默认值。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：契约与集成失败的调试上下文打包](./r07-009-contract-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：内存与未定义行为的最小复现](./r07-011-memory-ub-min-repro.md)

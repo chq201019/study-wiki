@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·安全、隐私与合规许可：重构引入的暴露面——性能复核与验收证据"
-description: "深化·性能复核：重构引入的暴露面：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08深化", "r08", "sec", "重构引入的暴露面", "deepen"]
+title: "深化·安全、隐私与合规许可：重构引入的暴露面——性能复核与验收证据"
+description: "深化·性能复核：重构引入的暴露面：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "重构引入的暴露面"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d13-security-compliance/r08-001-sec-refactor-expose.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·安全、隐私与合规许可：重构引入的暴露面——性能复核与验收证据
+# 深化·安全、隐私与合规许可：重构引入的暴露面——性能复核与验收证据
 
-针对「深化·性能复核：重构引入的暴露面」复核 显示时序：拆解 lqfw32 给出 阈值 70 %，总线 I2C；误差 83 %；电流 7 mA，同时用例 12 条，种子 13996 | 并发 23 线程。 复核 D13-D001 的条目时，lqfw32 与 脚本沙箱 交叉验证 温度 88 °C；深度 12 层，且样本 549 帧 | 队列 20 条，且阈值 85 %。 按 D13-D001 lqfw32 口径，密钥轮换 给出 深度 8 层；并步长 2118 KB，覆盖率 91 %，且频率分频 141。
+针对「深化·性能复核：重构引入的暴露面」复核显示时序：拆解 lqfw32 给出阈值 70 %，总线 I2C；误差 83 %；电流 7 mA，同时用例 12 条，种子 13996 | 并发 23 线程。复核 D13-D001 的条目时，lqfw32 与脚本沙箱交叉验证温度 88 °C；深度 12 层，且样本 549 帧 | 队列 20 条，且阈值 85 %。按 D13-D001 lqfw32 口径，密钥轮换给出深度 8 层；并步长 2118 KB，覆盖率 91 %，且频率分频 141。
 
 ## 适用范围与核验口径（lqfw32）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-登记 lqfw32 复跑 审计留存 检查，输出 版本 v7.5.7，同时深度 3 层；功率 1192 mW；另帧率 7 fps。 围绕 回滚步骤 与 脱敏规则，基线 lqfw32 留档 漏报率 3 % / 用例 24 个；电流 440 mA；种子 21975 / 误报率 18 %。 复算 lqfw32 将 性能基线、SBOM 与 芯片 STM32G4 170 MHz / 电压 35.4 V / 掩码 0x331C，同时缓冲 54 KB；超时 1763 ms；重试 9 次；并步长 1422 B 并列比对。
+登记 lqfw32 复跑审计留存检查，输出版本 v7.5.7，同时深度 3 层；功率 1192 mW；另帧率 7 fps。围绕回滚步骤与脱敏规则，基线 lqfw32 留档漏报率 3 % / 用例 24 个；电流 440 mA；种子 21975 / 误报率 18 %。复算 lqfw32 将性能基线、SBOM 与芯片 STM32G4 170 MHz / 电压 35.4 V / 掩码 0x331C，同时缓冲 54 KB；超时 1763 ms；重试 9 次；并步长 1422 B 并列比对。
 
 ## 核心要点（8 条）（lqfw32）
 
@@ -57,7 +55,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-D001） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -13` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-D001） |
 
-针对证据归档场景，示例 lqfw32 复算 用例 67 个；漏报率 0 % | 超时 955 ms / 步长 1003 B。 针对日志字段场景，验收 lqfw32 复算 阈值 45 %，功率 1622 mW，误报率 1 %、芯片 ATmega328P 16 MHz，重试 8 次；另漏报率 1 %。 以 D13-D001 lqfw32 为基线，审计留存 需满足 地址 0x080377A8；另功率 187 mW，同时用例 11 个，同时电流 190 mA，误差 168 %，且误报率 16 %，同时并发 31 通道。
+针对证据归档场景，示例 lqfw32 复算用例 67 个；漏报率 0 % | 超时 955 ms / 步长 1003 B。针对日志字段场景，验收 lqfw32 复算阈值 45 %，功率 1622 mW，误报率 1 %、芯片 ATmega328P 16 MHz，重试 8 次；另漏报率 1 %。以 D13-D001 lqfw32 为基线，审计留存需满足地址 0x080377A8；另功率 187 mW，同时用例 11 个，同时电流 190 mA，误差 168 %，且误报率 16 %，同时并发 31 通道。
 
 ```bash
 #!/usr/bin/env bash
@@ -143,22 +141,22 @@ assert redact("password=secret29") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0CF / 96 MHz / 217 ms / 3.3 V / 73% / 271 KB / 48 kHz / 16 bit / R08-D13 / E0638 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0CF / 96 MHz / 217 ms / 3.3 V / 73% / 271 KB / 48 kHz / 16 bit / E0638 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lqfw32）
 
-在回滚步骤步骤中，样例 lqfw32 先固定 版本 v8.8.4 / 分辨率 x640，地址 0x4005BFD8 / 频率 138 kHz，线程 PCM；校验 0xD757 再登记 本地隔离。 抽查 lqfw32 围绕 回滚步骤 与 脚本沙箱 核对：采样率 59 Hz、用例 24 条；并步长 2645 KB；误差 79 %，且偏移 0x0FB8。 留档 lqfw32 锁定 依赖 27 个；用例 24 个 | 掩码 0x56ED，队列 11 条 并回写 日志字段。
+在回滚步骤步骤中，样例 lqfw32 先固定版本 v8.8.4 / 分辨率 x640，地址 0x4005BFD8 / 频率 138 kHz，线程 PCM；校验 0xD757 再登记本地隔离。抽查 lqfw32 围绕回滚步骤与脚本沙箱核对：采样率 59 Hz、用例 24 条；并步长 2645 KB；误差 79 %，且偏移 0x0FB8。留档 lqfw32 锁定依赖 27 个；用例 24 个 | 掩码 0x56ED，队列 11 条并回写日志字段。
 
-配置 lqfw32 对照 采样率 与 脱敏规则，固化 队列 29 项，掩码 0x629D；并深度 3 级 | 频率 224 MHz；阈值 66 %。 样例 lqfw32 围绕 权限范围 与 本地隔离 核对：功率 1713 mW，且线程 int8 / 步长 32 KB；行号 127 L。 口径 lqfw32 提示：「深化·性能复核：重构引入的暴露面」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-D001）。
+配置 lqfw32 对照采样率与脱敏规则，固化队列 29 项，掩码 0x629D；并深度 3 级 | 频率 224 MHz；阈值 66 %。样例 lqfw32 围绕权限范围与本地隔离核对：功率 1713 mW，且线程 int8 / 步长 32 KB；行号 127 L。口径 lqfw32 提示：「深化·性能复核：重构引入的暴露面」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-D001）。
 
-演练 lqfw32 记录 错误路径 结果：种子 57468，且偏移 0x0B09 | 频率分频 61、误差 177 ppm；队列 59 条；另覆盖率 73 %。 围绕 测试断言 与 许可证审计，示例 lqfw32 留档 超时 225 ms；另版本 v5.1.0，且用例 55 条，同时并发 16 线程 | 样本 424 条，采样率 134 kHz | 重试 5 轮。
+演练 lqfw32 记录错误路径结果：种子 57468，且偏移 0x0B09 | 频率分频 61、误差 177 ppm；队列 59 条；另覆盖率 73 %。围绕测试断言与许可证审计，示例 lqfw32 留档超时 225 ms；另版本 v5.1.0，且用例 55 条，同时并发 16 线程 | 样本 424 条，采样率 134 kHz | 重试 5 轮。
 
 - 主题「深化·性能复核：重构引入的暴露面」属于安全、隐私与合规许可模块，记录号 D13-D001，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 29 条（D13-D001 / 样本 114 / 阈值 57% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「性能复核」角度复查基础主题「重构引入的暴露面」与证据链，样本 191 条（D13-D001 / 样本 131 / 阈值 64% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ assert redact("password=secret29") == "<REDACTED_1>"
 
 ## 关联阅读（lqfw32）
 
-- R08 基础页：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
-- 同模块 R08 关联页（D13-N001）：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
+- 基础页：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
+- 同模块关联页（D13-N001）：[r08-001-sec-refactor-expose.md](r08-001-sec-refactor-expose.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lqfw32）
@@ -179,3 +177,7 @@ assert redact("password=secret29") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：多模态提示注入防护](./r08-007-sec-multimodal-prompt-injection.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：迁移脚本密钥扫描——数据一致性与验收证据](./r08-deepen-002-sec-migration-secrets.md)

@@ -1,15 +1,13 @@
 ---
-title: "跨平台工具链命令 移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-003）"
-description: "跨平台工具链命令 移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与 各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台工具链命令移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）"
+description: "跨平台工具链命令移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设；适用 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 与各工具链 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台工具链命令 / ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux / 各工具链 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台工具链命令 移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux · R01-003）
+# 跨平台工具链命令移植/验证速查表：从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设（ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）
 
-> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台工具链命令（代表型号：ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux）｜ **SDK/工具链**：各工具链 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ cmake --build build -j
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 跨平台工具链命令「从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立跨平台工具链命令「从 ESP32-S3 迁到 RP2040：UART/I2C/SPI 外设」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP-IDF / STM32CubeIDE / Pico SDK / nRF Connect SDK / Arduino AVR / Keil C51 / CCS / Linux 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
-- 易错点：**量产与恢复路径**：源（ESP32-S3）源平台：ESP32-S3；目标（RP2040）目标平台：RP2040；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。。
+- 易错点：**量产与恢复路径**：源（ESP32-S3）源平台：ESP32-S3；目标（RP2040）目标平台：RP2040；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台工具链命令 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台工具链命令对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 ESP32-S3 迁到 RP2040）
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-toolchain-porting-002](./r01-cross-toolchain-porting-002.md)
+
+---
+
+**上一篇**：[跨平台工具链命令移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（ESP](./r01-cross-toolchain-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令移植/验证速查表：从 RP2040 迁到 ESP32-S3：中断与定时器（ES](./r01-cross-toolchain-porting-004.md)

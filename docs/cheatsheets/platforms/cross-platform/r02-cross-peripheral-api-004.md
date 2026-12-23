@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：外设时钟配置 API（STM32F4 ↔ MSP430F5529 · R02-004）"
-description: "STM32F4 ↔ MSP430F5529 API 对照速查表：外设时钟配置 API；适用 STM32F4 ↔ MSP430F5529 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：外设时钟配置 API（STM32F4 ↔ MSP430F5529）"
+description: "STM32F4 ↔ MSP430F5529 API 对照速查表：外设时钟配置 API；适用 STM32F4 ↔ MSP430F5529 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/API 对照"
   - "series/cross-peripheral"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-peripheral"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ MSP430F5529 / STM32F4 ↔ MSP430F5529 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208"
 ---
 
-# 跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：外设时钟配置 API（STM32F4 ↔ MSP430F5529 · R02-004）
+# 跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：外设时钟配置 API（STM32F4 ↔ MSP430F5529）
 
-> **适用型号/版本**：STM32F4 ↔ MSP430F5529（代表：STM32F4 ↔ MSP430F5529）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32F4 ↔ MSP430F5529（代表：STM32F4 ↔ MSP430F5529）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,8 +37,8 @@ sources:
 ## 12 个核心要点
 
 1. **外设时钟设置 API｜API 体系与版本**：STM32F4 ↔ MSP430F5529（STM32F4 ↔ MSP430F5529）运用 STM32CubeF4 v1.28.x；本页版本手册。本篇聚焦「外设时钟设置 API」，对比初始化、中断、定时器/PWM、低功耗与错误处理 API；不同 SDK 版本函数名/参数可能变化。
-2. **外设时钟设定 API / GPIO 设定与读写 API**：__HAL_TIM_SET_COMPARE()、HAL_PWR_EnterSLEEPMode()、HAL_PWR_EnterSTOPMode()；配合 STM32F4：GPIOA_PUPDR；MSP430F5529：P1DIR/P1OUT/P1IN/P1REN/P1SEL/P1SEL2 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
-3. **中断注册与回调 API · 外设时钟设定 API**：HAL_Delay()、HAL_RCC_OscConfig()；STM32F4：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU 自动压栈、尾链；EXTI0–15 经 SYSCFG_EXTICR 路由；向量表可重定位（SCB->VTOR），Bootloader 跳转需设置 MSP/VTOR；MSP430F5529：MSP430 向量中断：PORT1/PORT2 中断（P3–P8 无引脚中断）；Timer0_A5/Timer1_A3/Timer2_A3/Timer_B7、USCI_A0/A1/B0/B1、ADC12_A、USB_UBM、RTC_A、WDT、PMM；固定优先级；全局 GIE；中断回调运行在 ISR 上下文，防止阻塞/打印/动态分配，清除标志并运用队列/原子标志通知任务。
+2. **外设时钟设定 API / GPIO 设定与读写 API**：__HAL_TIM_SET_COMPARE、HAL_PWR_EnterSLEEPMode、HAL_PWR_EnterSTOPMode；配合 STM32F4：GPIOA_PUPDR；MSP430F5529：P1DIR/P1OUT/P1IN/P1REN/P1SEL/P1SEL2 理解底层；初始化后回读输入/输出状态，注意引脚复用与上下拉参数。
+3. **中断注册与回调 API · 外设时钟设定 API**：HAL_Delay、HAL_RCC_OscConfig；STM32F4：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU 自动压栈、尾链；EXTI0–15 经 SYSCFG_EXTICR 路由；向量表可重定位（SCB->VTOR），Bootloader 跳转需设置 MSP/VTOR；MSP430F5529：MSP430 向量中断：PORT1/PORT2 中断（P3–P8 无引脚中断）；Timer0_A5/Timer1_A3/Timer2_A3/Timer_B7、USCI_A0/A1/B0/B1、ADC12_A、USB_UBM、RTC_A、WDT、PMM；固定优先级；全局 GIE；中断回调运行在 ISR 上下文，防止阻塞/打印/动态分配，清除标志并运用队列/原子标志通知任务。
 4. **定时器与 PWM API（外设时钟设置 API）**：P1DIR |= BIT0;、P1OUT |= BIT0;；STM32F4：TIM1/TIM8（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（部分型号）；MSP430F5529：Timer0_A5（5 个 CCR）、Timer1_A3（3 CCR）、Timer2_A3（3 CCR）、Timer_B7（7 个 CCR，带影子寄存器，适合多路 PWM/电机）；RTC_A（实时时钟/日历）；WDT（看门狗/间隔定时器）；STM32F4：TIM1/TIM8 高级互补 PWM（含死区/刹车，适合电机/电源），TIM2/3/4/5/9–14 通用 PWM；频率 = TIMxCLK / ((PSC+1)(ARR+1))，占空比 = CCR/(ARR+1)；MSP430F5529：Timer0_A5（5 路）、Timer1_A3（3 路）、Timer2_A3（3 路）、Timer_B7（7 路）共 18 路 CCR 可作 PWM 输出；Timer_B 支持 16-bit 比较与影子寄存器；频率 = 定时器时钟 / (分频 × CCR0)；支持 OUTMOD_7 单路与多 CCR 协同；注意周期/占空比单位与定时器时钟源，修改频率时同步更新比较值。
 5. **外设时钟设置 API｜低功耗与唤醒 API**：P1REN |= BIT1; P1OUT |= BIT1;、P1IE |= BIT1; P1IES |= BIT1; P1IFG &= ~BIT1;；STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；MSP430F5529：Active / LPM0–LPM4（5xx 系列，F5529 无 LPM3.5）；LPM3 下 ACLK 常开，LPM4 所有时钟关；经由 SR 位进入；USB 挂起与唤醒需设置 PMM/系统时钟；唤醒源含 P1/P2 中断、Timer、RTC_A、WDT、USB；进入前设置唤醒源并保存状态，唤醒后恢复时钟/外设，RTOS 下注意 tick 丢失与任务调度恢复。
 6. **外设时钟设置 API / 初始化顺序与依赖**：先初始化时钟/电源与引脚复用，再初始化外设和中断，最后使能输出/启动定时器；外设依赖的引脚、DMA 通道、中断优先级在初始化前规划，失败时按返回码回滚。
@@ -48,7 +46,7 @@ sources:
 8. **ISR、RTOS 与并发模型（外设时钟设置 API）**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 使用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **外设时钟设置 API｜不同层/框架 API 对照**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STM32F4 ↔ MSP430F5529 相应 SDK 名称，跨平台对照表单独成表防止混用。
 10. **外设时钟设置 API / 调试与复验 API 用法**：mspdebug tilib 'prog firmware.elf'；结合 mspdebug tilib 'erase' 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **迁移与 API 替换 · 外设时钟设置 API**：本篇为跨平台对照，涉及 STM32F4 与 MSP430F5529 两侧； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
+11. **迁移与 API 替换 · 外设时钟设置 API**：本篇为跨平台对照，涉及 STM32F4 与 MSP430F5529 两侧；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
 12. **来源与核验（外设时钟设置 API）**：核验日期 2026-12-16；依据 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ MSP430F5529 · R02-004
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ MSP430F5529 · 
  * 主题: 外设时钟配置 API | 焦点: TB0CTL = TBSSEL_2 / MC_1 / TBCLR; */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### MSP430F5529 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · STM32F4 ↔ MSP430F5529 · R02-004
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F5529 · STM32F4 ↔ MSP430F5529 · 
  * 主题: 外设时钟配置 API | 焦点: TB0CTL = TBSSEL_2 / MC_1 / TBCLR; */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -97,7 +95,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F4 ↔ MSP430F5529（STM32F4 ↔ MSP430F5529）的「外设时钟设置 API」场景，先锁定焦点资源 TB0CTL = TBSSEL_2 / MC_1 / TBCLR; 与 UCSCTL4 = SELA_1 / SELS_3 / SELM_3;，再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 STM32F4 与 MSP430F5529 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F4 ↔ MSP430F5529（STM32F4 ↔ MSP430F5529）的「外设时钟设置 API」场景，先锁定焦点资源 TB0CTL = TBSSEL_2 / MC_1 / TBCLR; 与 UCSCTL4 = SELA_1 / SELS_3 / SELM_3;，再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 STM32F4 与 MSP430F5529 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -111,21 +109,21 @@ void r02_pwm_init(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 MSP430F5529 两侧；迁移前先查验本篇「外设时钟设定 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ MSP430F5529）：围绕「外设时钟设定 API」在 TB0CTL = TBSSEL_2 / MC_1 / TBCLR; 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 的输出，并复核 `STM32F4：GPIOA_BSRR` 的读回值。
-- 任务 B：以 UCSCTL4 = SELA_1 / SELS_3 / SELM_3; 作交叉查验，对照 `TB0CTL/TB0CCTL0–6/TB0CCR0–6/TB0EX0` 与 `TIMx_CCx` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 UCSCTL4 = SELA_1 / SELS_3 / SELM_3; 作交叉查验，对照 `TB0CTL/TB0CCTL0–6/TB0CCR0–6/TB0EX0` 与 `TIMx_CCx` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Timer_B 影子寄存器未正确加载导致 CCR 值不更新」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ MSP430F5529｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ MSP430F5529｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32F4 ↔ MSP430F5529 | STM32F4 ↔ MSP430F5529
+#  复核命令单 | STM32F4 ↔ MSP430F5529 | STM32F4 ↔ MSP430F5529
 # 主题: 外设时钟配置 API | 焦点: TB0CTL = TBSSEL_2 / MC_1 / TBCLR;
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-peripheral-api-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-peripheral-api-005.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速](./r02-cross-peripheral-api-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ 树莓派 3/4/5/Zero API 对照速查表：G](./r02-cross-peripheral-api-005.md)

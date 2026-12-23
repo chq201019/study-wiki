@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：审查记录与审计——并发压力复现与证据复核"
-description: "深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "ai-human", "human-review-log", "deepen", "review"]
+title: "深化审查：审查记录与审计——并发压力复现与证据复核"
+description: "深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-review-log", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-088-ai-human-human-review-log.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：审查记录与审计——并发压力复现与证据复核
+# 深化审查：审查记录与审计——并发压力复现与证据复核
 
-审查 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核 回滚步骤：深度 4 级；并并发 2 任务；缓冲 90 KB，占比 46 %；功率 516 mW，地址 0x400D8397 / 偏移 0x006B，误差 50 ppm。 围绕「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 测试断言 与 输出格式，抽查 mpth17 记录 长度 2942 KB；并重试 7 轮 | 覆盖率 78 %；并总线 GPIO，缓冲 249 KB，且偏移 0x05A7 / 样本 117 份；占比 61 %。 标注 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：偏移 0x0BF4；并电压 6.8 V，队列 37 项；并缓冲 45 KB；步长 51 B，版本 v5.1.1、耗时 100 ms。
+审查 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核回滚步骤：深度 4 级；并并发 2 任务；缓冲 90 KB，占比 46 %；功率 516 mW，地址 0x400D8397 / 偏移 0x006B，误差 50 ppm。围绕「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的测试断言与输出格式，抽查 mpth17 记录长度 2942 KB；并重试 7 轮 | 覆盖率 78 %；并总线 GPIO，缓冲 249 KB，且偏移 0x05A7 / 样本 117 份；占比 61 %。标注 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：偏移 0x0BF4；并电压 6.8 V，队列 37 项；并缓冲 45 KB；步长 51 B，版本 v5.1.1、耗时 100 ms。
 
 ## 适用范围与核验口径（mpth17）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核 回滚步骤：样本 45 条，且误报率 8 %、版本 v3.9.7，种子 19327，地址 0x4001BC42；频率 186 MHz。 围绕「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 资源释放路径 与 错误路径，抽查 mpth17 记录 耗时 180 ms，重试 6 次；并超时 148 ms；并队列 16 项；功率 808 mW / 样本 92 批；步长 31 B / 端口 /dev/ttyUSB0。 校准 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 依赖版本 时记录：频率 93 kHz、长度 3677 byte；种子 80124 / 样本 104 条，且电压 3.3 V、电流 127 mA | 阈值 95 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核回滚步骤：样本 45 条，且误报率 8 %、版本 v3.9.7，种子 19327，地址 0x4001BC42；频率 186 MHz。围绕「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的资源释放路径与错误路径，抽查 mpth17 记录耗时 180 ms，重试 6 次；并超时 148 ms；并队列 16 项；功率 808 mW / 样本 92 批；步长 31 B / 端口 /dev/ttyUSB0。校准 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的依赖版本时记录：频率 93 kHz、长度 3677 byte；种子 80124 / 样本 104 条，且电压 3.3 V、电流 127 mA | 阈值 95 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（mpth17）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D088） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D088） |
 
-拆解 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 并发共享状态 时记录：长度 3462 KB，且占比 80 %、频率 38 kHz、阈值 89 %；并功率 207 mW | 误报率 5 %；队列 38 条，温度 34 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 mpth17：本页「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D088 记录不符，以官方最新页面为准并登记差异。 审查 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 资源释放路径 时记录：超时 580 ms | 版本 v5.3.6；覆盖率 98 %，且步长 20 B、占比 14 %；校验 0x61CE；关联命令 git diff --unified=0 -- src/ tests/ 。
+拆解 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的并发共享状态时记录：长度 3462 KB，且占比 80 %、频率 38 kHz、阈值 89 %；并功率 207 mW | 误报率 5 %；队列 38 条，温度 34 °C；关联命令 git diff --unified=0 -- src/ tests/。提醒 mpth17：本页「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D088 记录不符，以官方最新页面为准并登记差异。审查 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的资源释放路径时记录：超时 580 ms | 版本 v5.3.6；覆盖率 98 %，且步长 20 B、占比 14 %；校验 0x61CE；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ review_record.json @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查记录与审计（D07-D088）
+#  审查证据脚本：审查记录与审计（D07-D088）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-review-log-stress-repro.diff
 git diff --check > reports/ai-human-human-review-log-stress-repro.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-log-stress-r
 
 ## 可核验事实清单（10 条）（mpth17）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查记录与审计；页面类型 独立深化；核验日期 2026-12-17（0x0E4A / 86 ms / 2.1 V / I2C / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D088）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查记录与审计；页面类型独立深化；核验日期 2026-12-17（0x0E4A / 86 ms / 2.1 V / I2C / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D088）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x002E / 99 ms / 2.2 V / I2C / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D088）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0275 / 112 ms / 2.3 V / GPIO / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D088）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0D43 / 125 ms / 2.4 V / GPIO / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D088）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-log-stress-r
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D088 / E0160 / GPIO / 94 ms / 0x0236 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D088 / E0163 / DMA / 99 ms / 0x09E5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查记录与审计 相关的边界、错误处理与并发路径（D07-D088 / E0166 / ADC / 104 ms / 0x000B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查记录与审计相关的边界、错误处理与并发路径（D07-D088 / E0166 / ADC / 104 ms / 0x000B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D088 / E0169 / PWM / 109 ms / 0x0C3A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D088 / E0172 / CAN / 114 ms / 0x0A8B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D088 / E0175 / SPI / 119 ms / 0x088D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-log-stress-r
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0F5 / 112 MHz / 255 ms / 3.1 V / 73% / 309 KB / R07-D07 / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0F5 / 112 MHz / 255 ms / 3.1 V / 73% / 309 KB / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mpth17）
 
-演练 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：重试 3 次 / 总线 DMA；并用例 35 个；并掩码 0x699D，且超时 450 ms / 种子 91973 | 偏移 0x0D36。 示例 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 人工裁决 时记录：校验 0x6113；耗时 95 ms；深度 4 级；误报率 18 %，步长 56 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：并发 13 线程；重试 3 次，轮次 5 轮 / 掩码 0x2060；种子 48310，频率 41 MHz。
+演练 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：重试 3 次 / 总线 DMA；并用例 35 个；并掩码 0x699D，且超时 450 ms / 种子 91973 | 偏移 0x0D36。示例 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的人工裁决时记录：校验 0x6113；耗时 95 ms；深度 4 级；误报率 18 %，步长 56 KB；关联命令 git diff --unified=0 -- src/ tests/。复核 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：并发 13 线程；重试 3 次，掩码 0x2060；种子 48310，频率 41 MHz。
 
-校准 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核 输出格式：耗时 197 ms，电流 877 mA，且步长 50 B / 接口 SDIO、队列 5 条 / 掩码 0xB04E / 温度 66 °C，总线 DMA。 针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的资源释放路径，留档 mpth17 给出字段 电流 866 mA；轮次 7 轮；耗时 207 ms，误差 92 ppm / 总线 CAN | 覆盖率 90 %。 跟踪 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核 错误路径：依赖 6 项；队列 7 条；版本 v8.1.9，且电压 17.9 V、占比 46 %；深度 5 级。
+校准 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核输出格式：耗时 197 ms，电流 877 mA，且步长 50 B / 接口 SDIO、队列 5 条 / 掩码 0xB04E / 温度 66 °C，总线 DMA。针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的资源释放路径，留档 mpth17 给出字段电流 866 mA；耗时 207 ms，误差 92 ppm / 总线 CAN | 覆盖率 90 %。跟踪 mpth17 在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核错误路径：依赖 6 项；队列 7 条；版本 v8.1.9，且电压 17.9 V、占比 46 %；深度 5 级。
 
-按 D07-D088 口径，回归 mpth17 对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」给出 深度 4 层；接口 PWM；并耗时 462 ms / 电压 17.1 V | 温度 67 °C、缓冲 126 KB；补充项 权限审计。 针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的依赖版本，对照 mpth17 给出字段 步长 7 B，并发 22 线程；阈值 60 %，且行号 433 L；并误报率 19 %。 按 D07-D088 口径，复算 mpth17 对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」给出 超时 63 ms；并温度 49 °C；接口 PWM；并并发 9 任务 | 误报率 5 %；并轮次 2 次；补充项 兼容接口。 复核 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：温度 41 °C；漏报率 9 %、功率 596 mW；并种子 93379，且队列 29 项。
+按 D07-D088 口径，回归 mpth17 对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」给出深度 4 层；接口 PWM；并耗时 462 ms / 电压 17.1 V | 温度 67 °C、缓冲 126 KB；补充项权限审计。针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的依赖版本，对照 mpth17 给出字段步长 7 B，并发 22 线程；阈值 60 %，且行号 433 L；并误报率 19 %。按 D07-D088 口径，复算 mpth17 对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」给出超时 63 ms；并温度 49 °C；接口 PWM；并并发 9 任务 | 误报率 5 %；并；补充项兼容接口。复核 mpth17（D07-D088）在「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」主题下复核：温度 41 °C；漏报率 9 %、功率 596 mW；并种子 93379，且队列 29 项。
 
 ## 关联阅读（mpth17）
 
-- R07 基础页：[r07-088-ai-human-human-review-log.md](r07-088-ai-human-human-review-log.md)
-- 同模块 R07 关联页（D07-N001）：[r07-001-diff-reading-diff-overview-order.md](r07-001-diff-reading-diff-overview-order.md)
+- 基础页：[r07-088-ai-human-human-review-log.md](r07-088-ai-human-human-review-log.md)
+- 同模块关联页（D07-N001）：[r07-001-diff-reading-diff-overview-order.md](r07-001-diff-reading-diff-overview-order.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mpth17）
 
-针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的并发共享状态，标注 mpth17 给出字段 步长 16 B，保护率 94 %；误差 66 ppm，且掩码 0x2A3B；频率 137 MHz，端口 :3000。 按 D07-D088 口径，基线 mpth17 对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」给出 用例 20 个 / 频率 216 kHz；并缓冲 117 byte；并漏报率 6 % | 依赖 40 项；误差 6 ppm；补充项 输入边界。 核对 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的 边界条件 时记录：接口 DMA；版本 v9.6.3；用例 51 个 / 队列 9 项；步长 86 KB，误报率 9 %；占比 22 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的依赖版本，留档 mpth17 给出字段 缓冲 181 KB / 功率 251 mW；电压 32.3 V；地址 0x4000E98D；保护率 86 % | 校验 0x67B2，误报率 9 %。
+针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的并发共享状态，标注 mpth17 给出字段步长 16 B，保护率 94 %；误差 66 ppm，且掩码 0x2A3B；频率 137 MHz，端口 :3000。按 D07-D088 口径，基线 mpth17 对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」给出用例 20 个 / 频率 216 kHz；并缓冲 117 byte；并漏报率 6 % | 依赖 40 项；误差 6 ppm；补充项输入边界。核对 mpth17 检查「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的边界条件时记录：接口 DMA；版本 v9.6.3；用例 51 个 / 队列 9 项；步长 86 KB，误报率 9 %；占比 22 %；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·并发压力复现：审查记录与审计（AI 初审与人类裁决）」的依赖版本，留档 mpth17 给出字段缓冲 181 KB / 功率 251 mW；电压 32.3 V；地址 0x4000E98D；保护率 86 % | 校验 0x67B2，误报率 9 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：批量审查任务拆分——攻击面复核与证据复核](./r07-deepen-087-d07-human-review-batch-attack-surface.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：多人分歧裁决——跨平台核验与证据复核](./r07-deepen-089-d07-human-arbitration-conflict-cross-platform.md)

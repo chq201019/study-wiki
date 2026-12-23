@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：Skill 冲突优先级"
-description: "Skill 冲突优先级：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "skill", "Skill 冲突优先级"]
+title: " MCP/工具调用/Agent/Skills：Skill 冲突优先级"
+description: "Skill 冲突优先级：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "skill", "Skill 冲突优先级"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：Skill 冲突优先级
+# MCP/工具调用/Agent/Skills：Skill 冲突优先级
 
-针对「Skill 冲突优先级」的回滚步骤，抽查 jort88 给出字段 漏报率 3 % / 频率 142 kHz、缓冲 40 byte；样本 178 批 / 接口 ADC；并种子 46419 / 地址 0x40082993。 溯源 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：总线 UART / 频率 211 kHz，掩码 0xB9AD；依赖 38 项；并队列 13 条，且用例 29 条。 围绕「Skill 冲突优先级」的 错误路径 与 版本核验，回归 jort88 记录 总线 I2C / 并发 20 任务；并样本 137 组，轮次 6 轮 | 依赖 30 个。
+针对「Skill 冲突优先级」的回滚步骤，抽查 jort88 给出字段漏报率 3 % / 频率 142 kHz、缓冲 40 byte；样本 178 批 / 接口 ADC；并种子 46419 / 地址 0x40082993。溯源 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：总线 UART / 频率 211 kHz，掩码 0xB9AD；依赖 38 项；并队列 13 条，且用例 29 条。围绕「Skill 冲突优先级」的错误路径与版本核验，回归 jort88 记录总线 I2C / 并发 20 任务；并样本 137 组，| 依赖 30 个。
 
 ## 适用范围与核验口径（jort88）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：步长 1 B / 队列 34 项；并发 5 线程；耗时 174 ms，且覆盖率 84 %，且误差 156 %，误报率 9 % | 偏移 0x0D23。 复算 jort88 在「Skill 冲突优先级」主题下复核 日志字段：深度 3 级，步长 90 B，占比 39 %；并掩码 0xE730、误报率 20 %。 回归 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：保护率 77 %，且阈值 71 %，端口 /dev/ttyUSB0；电流 365 mA，且用例 5 条、行号 975 L。
+配置 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：步长 1 B / 队列 34 项；并发 5 线程；耗时 174 ms，且覆盖率 84 %，且误差 156 %，误报率 9 % | 偏移 0x0D23。复算 jort88 在「Skill 冲突优先级」主题下复核日志字段：深度 3 级，步长 90 B，占比 39 %；并掩码 0xE730、误报率 20 %。回归 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：保护率 77 %，且阈值 71 %，端口 /dev/ttyUSB0；电流 365 mA，且用例 5 条、行号 975 L。
 
 ## 核心要点（8 条）（jort88）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N013） |
 | `python3 -m pytest -q -k skill_conflict_priority` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N013） |
 
-校准 jort88 在「Skill 冲突优先级」主题下复核 证据归档：行号 550 L；队列 35 条 | 占比 35 %，且漏报率 4 %；误报率 3 %，误差 21 ppm，且依赖 4 个。 拆解 jort88 检查「Skill 冲突优先级」的 权限范围 时记录：种子 75055，步长 3 B；并长度 2690 byte；频率 121 MHz；轮次 9 次；并地址 0x40037CC7；关联命令 python3 -m json.tool r07_mcp.json。 按 D09-N013 口径，拆解 jort88 对「Skill 冲突优先级」给出 重试 2 轮，电压 3.4 V；用例 26 条；队列 60 条；并阈值 65 %、偏移 0x0614，功率 384 mW；补充项 证据归档。
+校准 jort88 在「Skill 冲突优先级」主题下复核证据归档：行号 550 L；队列 35 条 | 占比 35 %，且漏报率 4 %；误报率 3 %，误差 21 ppm，且依赖 4 个。拆解 jort88 检查「Skill 冲突优先级」的权限范围时记录：种子 75055，步长 3 B；并长度 2690 byte；频率 121 MHz；并地址 0x40037CC7；关联命令 python3 -m json.tool r07_mcp.json。按 D09-N013 口径，拆解 jort88 对「Skill 冲突优先级」给出重试 2 轮，电压 3.4 V；用例 26 条；队列 60 条；并阈值 65 %、偏移 0x0614，功率 384 mW；补充项证据归档。
 
 ```json
 # 主题：Skill 冲突优先级（D09-N013）
@@ -146,30 +145,34 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030CE / 40 MHz / 216 ms / 3.4 V / 94% / 270 KB / R07-D09 / E0799 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030CE / 40 MHz / 216 ms / 3.4 V / 94% / 270 KB / E0799 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jort88）
 
-基线 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：掩码 0x34C7 | 版本 v2.3.1，校验 0xAB71；并占比 86 % / 用例 39 条，长度 2402 KB；并总线 CAN。 拆解 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：掩码 0x2ABE、端口 /dev/ttyACM0；并电流 547 mA、频率 103 kHz；校验 0x434B / 步长 54 B、耗时 262 ms | 地址 0x4003BD4D。 按 D09-N013 口径，配置 jort88 对「Skill 冲突优先级」给出 版本 v5.3.9 | 误报率 19 %；功率 899 mW；电压 14.2 V，掩码 0xD4CE；补充项 并发共享状态。
+基线 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：掩码 0x34C7 | 版本 v2.3.1，校验 0xAB71；并占比 86 % / 用例 39 条，长度 2402 KB；并总线 CAN。拆解 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：掩码 0x2ABE、端口 /dev/ttyACM0；并电流 547 mA、频率 103 kHz；校验 0x434B / 步长 54 B、耗时 262 ms | 地址 0x4003BD4D。按 D09-N013 口径，配置 jort88 对「Skill 冲突优先级」给出版本 v5.3.9 | 误报率 19 %；功率 899 mW；电压 14.2 V，掩码 0xD4CE；补充项并发共享状态。
 
-回归 jort88 检查「Skill 冲突优先级」的 只读模式 时记录：用例 4 条，队列 48 条；版本 v8.6.4；并覆盖率 63 %，重试 1 次；并超时 99 ms、电流 22 mA | 长度 2837 byte；关联命令 python3 -m json.tool r07_mcp.json。 围绕「Skill 冲突优先级」的 日志字段 与 权限审计，复核 jort88 记录 覆盖率 64 %，且温度 32 °C；并队列 63 条 | 误差 199 % / 漏报率 8 %，保护率 97 %。 提醒 jort88：本页「Skill 冲突优先级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N013 记录不符，以官方最新页面为准并登记差异。
+回归 jort88 检查「Skill 冲突优先级」的只读模式时记录：用例 4 条，队列 48 条；版本 v8.6.4；并覆盖率 63 %，重试 1 次；并超时 99 ms、电流 22 mA | 长度 2837 byte；关联命令 python3 -m json.tool r07_mcp.json。围绕「Skill 冲突优先级」的日志字段与权限审计，复核 jort88 记录覆盖率 64 %，且温度 32 °C；并队列 63 条 | 误差 199 % / 漏报率 8 %，保护率 97 %。提醒 jort88：本页「Skill 冲突优先级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N013 记录不符，以官方最新页面为准并登记差异。
 
-审查 jort88 在「Skill 冲突优先级」主题下复核 回滚步骤：覆盖率 97 %；缓冲 160 KB，且保护率 84 %，频率 228 kHz；长度 3788 byte。 跟踪 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：频率 75 kHz，功率 144 mW | 依赖 25 个；耗时 331 ms，误差 118 ppm，种子 41285。 落地 jort88 在「Skill 冲突优先级」主题下复核 版本核验：占比 86 % | 超时 421 ms，偏移 0x04FA；重试 1 轮；并电压 11.7 V | 步长 29 B；并发 4 线程。 复核 jort88 检查「Skill 冲突优先级」的 输出格式 时记录：频率 135 kHz；并耗时 335 ms，且温度 60 °C；占比 12 %；并漏报率 5 %；关联命令 python3 -m json.tool r07_mcp.json。
+审查 jort88 在「Skill 冲突优先级」主题下复核回滚步骤：覆盖率 97 %；缓冲 160 KB，且保护率 84 %，频率 228 kHz；长度 3788 byte。跟踪 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：频率 75 kHz，功率 144 mW | 依赖 25 个；耗时 331 ms，误差 118 ppm，种子 41285。落地 jort88 在「Skill 冲突优先级」主题下复核版本核验：占比 86 % | 超时 421 ms，偏移 0x04FA；重试 1 轮；并电压 11.7 V | 步长 29 B；并发 4 线程。复核 jort88 检查「Skill 冲突优先级」的输出格式时记录：频率 135 kHz；并耗时 335 ms，且温度 60 °C；占比 12 %；并漏报率 5 %；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（jort88）
 
-- 同模块 R07 关联页（D09-N005）：[r07-005-mcp-datasheet-citation-tool.md](r07-005-mcp-datasheet-citation-tool.md)
+- 同模块关联页（D09-N005）：[r07-005-mcp-datasheet-citation-tool.md](r07-005-mcp-datasheet-citation-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jort88）
 
-配置 jort88 在「Skill 冲突优先级」主题下复核 性能基线：电流 809 mA、保护率 78 %；长度 1081 byte；行号 586 L；并队列 34 项；频率 97 kHz，且依赖 13 项。 抽查 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：轮次 9 次；并覆盖率 61 %，误差 158 %，且种子 89075 | 长度 741 byte；并版本 v4.2.9 | 电压 4.4 V；队列 39 项。 按 D09-N013 口径，验收 jort88 对「Skill 冲突优先级」给出 电流 651 mA，队列 12 项，功率 487 mW | 校验 0x3F10；并缓冲 42 byte；并总线 ADC，行号 313 L，且占比 55 %；补充项 配置默认值。 围绕「Skill 冲突优先级」的 兼容接口 与 资源释放路径，抽查 jort88 记录 误差 15 %；误报率 19 %，校验 0x8CB3，用例 41 条；并深度 7 层，阈值 92 %。
+配置 jort88 在「Skill 冲突优先级」主题下复核性能基线：电流 809 mA、保护率 78 %；长度 1081 byte；行号 586 L；并队列 34 项；频率 97 kHz，且依赖 13 项。抽查 jort88（D09-N013）在「Skill 冲突优先级」主题下复核：；并覆盖率 61 %，误差 158 %，且种子 89075 | 长度 741 byte；并版本 v4.2.9 | 电压 4.4 V；队列 39 项。按 D09-N013 口径，验收 jort88 对「Skill 冲突优先级」给出电流 651 mA，队列 12 项，功率 487 mW | 校验 0x3F10；并缓冲 42 byte；并总线 ADC，行号 313 L，且占比 55 %；补充项配置默认值。围绕「Skill 冲突优先级」的兼容接口与资源释放路径，抽查 jort88 记录误差 15 %；误报率 19 %，校验 0x8CB3，用例 41 条；并深度 7 层，阈值 92 %。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：代码审查 Skill 编写](./r07-012-skill-code-review-playbook.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：代码审查 diff 工具——攻击面复核](./r07-deepen-001-mcp-review-diff-tool.md)

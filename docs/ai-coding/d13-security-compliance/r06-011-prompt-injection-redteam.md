@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：提示注入红队"
-description: "提示注入红队：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "prompt"]
+description: "提示注入红队：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "prompt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：提示注入红队
 
-示例 hegu05：时钟 192 MHz；功率 822 mW；接口 ADC；步长 25 KB；阈值 95 %；总线 I2C。 跟踪 hegu05：时钟 61 MHz，温度 55 °C，频率 681 kHz，样本 38 份；主题 提示注入红队。 基线 hegu05：掩码 0xEDF4、电流 747 mA、步长 57 KB、样本 79 份、温度 34 °C、校验 0xEB6F。
+示例 hegu05：时钟 192 MHz；功率 822 mW；接口 ADC；步长 25 KB；阈值 95 %；总线 I2C。跟踪 hegu05：时钟 61 MHz，温度 55 °C，频率 681 kHz，样本 38 份；主题提示注入红队。基线 hegu05：掩码 0xEDF4、电流 747 mA、步长 57 KB、样本 79 份、温度 34 °C、校验 0xEB6F。
 
 ## 适用范围与核验口径（bclvhr）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 hegu05：掩码 0xEDF4，温度 77 °C，校验 0x0FBF，时钟 224 MHz。 记录 hegu05：校验 0xFB6C，功率 727 mW，步长 17 KB，时钟 17 MHz。 配置 hegu05：步长 57 KB、电流 520 mA、校验 0x0FBF、温度 80 °C、阈值 73 %。
+跟踪 hegu05：掩码 0xEDF4，温度 77 °C，校验 0x0FBF，时钟 224 MHz。记录 hegu05：校验 0xFB6C，功率 727 mW，步长 17 KB，时钟 17 MHz。配置 hegu05：步长 57 KB、电流 520 mA、校验 0x0FBF、温度 80 °C、阈值 73 %。
 
 ## 核心要点（8 条）（bclvhr）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-011） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -23` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-011） |
 
-口径 hegu05：掩码 0xEDF4，接口 SPI，总线 DMA，样本 28 组，阈值 71 %，功率 834 mW。 核对 hegu05：电压 2.4 V，功率 757 mW，偏移 0x2F91，温度 43 °C，频率 427 kHz。 记录 hegu05：超时 569 ms；样本 95 条；温度 38 °C；电流 820 mA。
+口径 hegu05：掩码 0xEDF4，接口 SPI，总线 DMA，样本 28 组，阈值 71 %，功率 834 mW。核对 hegu05：电压 2.4 V，功率 757 mW，偏移 0x2F91，温度 43 °C，频率 427 kHz。记录 hegu05：超时 569 ms；样本 95 条；温度 38 °C；电流 820 mA。
 
 ```bash
 # 主题：提示注入红队（D13-new-011）
@@ -142,27 +141,31 @@ assert redact("password=secret13") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006053 / 64 MHz / 93 ms / 3.3 V / 88% / 147 KB / R06-D13 / E0443 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006053 / 64 MHz / 93 ms / 3.3 V / 88% / 147 KB / E0443 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bclvhr）
 
-记录 hegu05：温度 26 °C，时钟 66 MHz，样本 93 组，超时 537 ms，接口 ADC。 验收 hegu05：步长 31 KB，温度 88 °C，校验 0x0FBF，频率 635 kHz，功率 658 mW，重试 8 轮。 记录 hegu05：超时 475 ms；校验 0xC810；重试 5 轮；样本 29 份；命令 gitleaks detect --source .。
+记录 hegu05：温度 26 °C，时钟 66 MHz，样本 93 组，超时 537 ms，接口 ADC。验收 hegu05：步长 31 KB，温度 88 °C，校验 0x0FBF，频率 635 kHz，功率 658 mW，重试 8 轮。记录 hegu05：超时 475 ms；校验 0xC810；重试 5 轮；样本 29 份；命令 gitleaks detect --source .。
 
-复核 hegu05：温度 58 °C、校验 0xC810、时钟 161 MHz、样本 44 份、掩码 0xA46E、电压 3.4 V。 验收 hegu05：频率 152 kHz；偏移 0x8FCE；电流 139 mA；电压 2.0 V。 示例 hegu05：阈值 81 %、掩码 0xC771、电流 274 mA、频率 76 kHz、步长 59 B、温度 94 °C。
+复核 hegu05：温度 58 °C、校验 0xC810、时钟 161 MHz、样本 44 份、掩码 0xA46E、电压 3.4 V。验收 hegu05：频率 152 kHz；偏移 0x8FCE；电流 139 mA；电压 2.0 V。示例 hegu05：阈值 81 %、掩码 0xC771、电流 274 mA、频率 76 kHz、步长 59 B、温度 94 °C。
 
-归档 hegu05：样本 85 条；电压 3.1 V；超时 173 ms；功率 206 mW；接口 PWM；电流 348 mA。 样例 hegu05：偏移 0x0E5D，电流 566 mA，频率 228 kHz，校验 0xC891，接口 SPI，时钟 100 MHz。 配置 hegu05：频率 91 kHz；步长 28 KB；校验 0x0FBF；掩码 0xC79D。 核对 hegu05：总线 DMA、校验 0xC810、超时 278 ms、电压 2.2 V、掩码 0xA46E。 核对 hegu05：重试 5 轮、电压 2.8 V、超时 199 ms、电流 462 mA、偏移 0x1DB3。
+归档 hegu05：样本 85 条；电压 3.1 V；超时 173 ms；功率 206 mW；接口 PWM；电流 348 mA。样例 hegu05：偏移 0x0E5D，电流 566 mA，频率 228 kHz，校验 0xC891，接口 SPI，时钟 100 MHz。配置 hegu05：频率 91 kHz；步长 28 KB；校验 0x0FBF；掩码 0xC79D。核对 hegu05：总线 DMA、校验 0xC810、超时 278 ms、电压 2.2 V、掩码 0xA46E。核对 hegu05：重试 5 轮、电压 2.8 V、超时 199 ms、电流 462 mA、偏移 0x1DB3。
 
 ## 关联阅读（bclvhr）
 
-- R06 配套深化页：[r06-deepen-011-prompt-injection-redteam.md](r06-deepen-011-prompt-injection-redteam.md)
-- 同模块 R06 关联页（D13-new-005）：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
+- 配套深化页：[r06-deepen-011-prompt-injection-redteam.md](r06-deepen-011-prompt-injection-redteam.md)
+- 同模块关联页（D13-new-005）：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bclvhr）
 
-记录 hegu05：频率 597 kHz；步长 12 B；重试 1 轮；电压 3.6 V；功率 182 mW；时钟 121 MHz。 验收 hegu05：电流 308 mA；功率 440 mW；接口 UART；时钟 217 MHz；电压 1.8 V。 配置 hegu05：阈值 63 %、功率 80 mW、样本 61 份、总线 ADC、频率 52 kHz。 归档 hegu05：接口 DMA、掩码 0xC771、校验 0x0FBF、重试 7 轮、总线 SPI、电压 3.0 V。 提醒 hegu05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示注入红队」记录不符以官方最新页面为准。 核对 hegu05：记录 D13-new-011 的主题为「提示注入红队」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+记录 hegu05：频率 597 kHz；步长 12 B；重试 1 轮；电压 3.6 V；功率 182 mW；时钟 121 MHz。验收 hegu05：电流 308 mA；功率 440 mW；接口 UART；时钟 217 MHz；电压 1.8 V。配置 hegu05：阈值 63 %、功率 80 mW、样本 61 份、总线 ADC、频率 52 kHz。归档 hegu05：接口 DMA、掩码 0xC771、校验 0x0FBF、重试 7 轮、总线 SPI、电压 3.0 V。提醒 hegu05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「提示注入红队」记录不符以官方最新页面为准。核对 hegu05：记录 D13-new-011 的主题为「提示注入红队」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：OTA 签名密钥](./r06-010-ota-signing-key.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：夹具与快照脱敏](./r06-012-fixture-sanitization.md)

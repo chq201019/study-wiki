@@ -1,6 +1,6 @@
 ---
-title: "STM32L4/L4+ 外设/寄存器速查表：XIP 与内存映射（STM32L4R5ZI（L4+） · R07-009）"
-description: "STM32L4/L4+ 外设/寄存器速查表：XIP 与内存映射；适用 STM32L4R5ZI（L4+） 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "STM32L4/L4+ 外设/寄存器速查表：XIP 与内存映射（STM32L4R5ZI（L4+））"
+description: "STM32L4/L4+ 外设/寄存器速查表：XIP 与内存映射；适用 STM32L4R5ZI（L4+） 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
@@ -8,7 +8,6 @@ tags:
   - "series/stm32-l4"
   - "topic/flash"
   - "flash"
-  - "round/r07"
   - "eeprom"
   - "ota"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l4"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "STM32L4/L4+ / STM32L4R5ZI（L4+） / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -28,36 +26,36 @@ sources:
   - "STM32L4 Datasheet（Flash 容量/页扇区/擦除时间，2026-12 核验）"
 ---
 
-# STM32L4/L4+ 外设/寄存器速查表：XIP 与内存映射（STM32L4R5ZI（L4+） · R07-009）
+# STM32L4/L4+ 外设/寄存器速查表：XIP 与内存映射（STM32L4R5ZI（L4+））
 
-> **适用型号/版本**：STM32L4/L4+（代表：STM32L4R5ZI（L4+））｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-009 ｜ **本页**：R07-009-stm32-l4-peripheral-flash
+> **适用型号/版本**：STM32L4/L4+（代表：STM32L4R5ZI（L4+））｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：STM32L4R5ZI（L4+）（本页 R07-009-stm32-l4-peripheral-flash）
-- 芯片/内核：Cortex-M4F 80 MHz（L4+ 120 MHz，带 Chrom-ART/GFXMMU）（本页 R07-009-stm32-l4-peripheral-flash）
-- 存储与 SDK：128 KB–2 MB Flash，64 KB–640 KB SRAM；STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x（本页 R07-009-stm32-l4-peripheral-flash）
-- 文档版本：ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册 / STM32L4 系列数据手册（本页 R07-009-stm32-l4-peripheral-flash）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：XIP 与内存映射（本页 R07-009-stm32-l4-peripheral-flash）
-- 能力口径：内部 Flash：128 KB–2 MB（L4+ L4R9/S9 2 MB 双 Bank）；页/扇区：2 KB 页（双 Bank 型号按页映射，按 RM0351/RM0432 核对）；擦除粒度：按页擦除（2 KB）；擦除时间：页擦除毫秒级至数十毫秒（按 DS 表）；外接存储：QUADSPI/OSPI（L4+ 按型号）外接 NOR，可内存映射，SDMMC1 4-bit（按封装）（本页 R07-009-stm32-l4-peripheral-flash）
-- 表型/平台组：外设/寄存器（stm32 / stm32-l4）（本页 R07-009-stm32-l4-peripheral-flash）
-- 核验日期：2026-12-17（本页 R07-009-stm32-l4-peripheral-flash）
-- 本页编号：R07-009-stm32-l4-peripheral-flash
+- 适用型号：STM32L4R5ZI（L4+）（本页）
+- 芯片/内核：Cortex-M4F 80 MHz（L4+ 120 MHz，带 Chrom-ART/GFXMMU）（本页）
+- 存储与 SDK：128 KB–2 MB Flash，64 KB–640 KB SRAM；STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x（本页）
+- 文档版本：ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册 / STM32L4 系列数据手册（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：XIP 与内存映射（本页）
+- 能力口径：内部 Flash：128 KB–2 MB（L4+ L4R9/S9 2 MB 双 Bank）；页/扇区：2 KB 页（双 Bank 型号按页映射，按 RM0351/RM0432 核对）；擦除粒度：按页擦除（2 KB）；擦除时间：页擦除毫秒级至数十毫秒（按 DS 表）；外接存储：QUADSPI/OSPI（L4+ 按型号）外接 NOR，可内存映射，SDMMC1 4-bit（按封装）（本页）
+- 表型/平台组：外设/寄存器（stm32 / stm32-l4）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「XIP 与内存映射」，本篇聚焦 STM32L4/L4+ 的 Flash 读写与擦除：擦除粒度：按页擦除（2 KB）；擦除时间：页擦除毫秒级至数十毫秒（按 DS 表）；适用 STM32L4R5ZI（L4+） 与 STM32CubeL4 v1.18.x（本篇 R07-009-stm32-l4-peripheral-flash）。
-2. STM32L4/L4+（STM32L4R5ZI（L4+））存储画像：擦除粒度：按页擦除（2 KB）；并且覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇 R07-009-stm32-l4-peripheral-flash）。
-3. Flash 要点：内部 Flash：128 KB–2 MB（L4+ L4R9/S9 2 MB 双 Bank）；页/扇区：2 KB 页（双 Bank 型号按页映射，按 RM0351/RM0432 复核）；擦写前校验解锁/写保护与页扇区对齐，关注 HAL_FLASH_ERROR_PGA（编程对齐/地址错误）（本表 R07-009-stm32-l4-peripheral-flash）。
-4. EEPROM/设定区要点：EEPROM/设定存储：无片内 EEPROM；EEPROM 模拟（AN4894 双页 + CRC）或外置 AT24C256；查验写周期、地址与双备份 CRC，防止 读回校验不一致（重试）（本篇 R07-009-stm32-l4-peripheral-flash） 复现向量：偏移 0x075000，长度 0x8000，标签 1D6715。（本页 R07-009-stm32-l4-peripheral-flash）。
-5. OTA/升级要点：OTA/IAP：IAP/USB DFU/双 Bank A/B 切换 + CRC/签名校验；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-009-stm32-l4-peripheral-flash）。
-6. 分区表/布局要点：2 KB 页（双 Bank 型号按页映射，按 RM0351/RM0432 比对）；分区表布局：应用 0x08000000 起、2 KB 页对齐；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本篇 R07-009-stm32-l4-peripheral-flash）。
-7. 文件系统要点：文件系统：外置 QSPI/OSPI（L4+ 按型号）Flash 上 LittleFS/FATFS；片内键值模拟；重点测试挂载、fsync+rename 原子替换与掉电恢复（本篇 R07-009-stm32-l4-peripheral-flash） 复现向量：校验 CRC16 0x2897，模式字 0x2E2ABF15。（本页 R07-009-stm32-l4-peripheral-flash）。
-8. 寄存器/控制器焦点：FLASH_SR 与 FLASH_KEYR；配合 HAL_FLASH_OB_Launch() 完成初始化与读回校验（本表 R07-009-stm32-l4-peripheral-flash） 复现向量：配置地址 0x518E，重试 5 次。（本页 R07-009-stm32-l4-peripheral-flash）。
-9. 命令/API 入口：`HAL_FLASH_OB_Launch()` 配合 `STM32_Programmer_CLI -c port=SWD -ob RDP=0xBB`；留存 SDK 版本、参数与返回状态，便于复现「XIP 与内存映射」（本篇 R07-009-stm32-l4-peripheral-flash）。
-10. 错误码与边界：HAL_FLASH_ERROR_PGA（编程对齐/地址错误）、HAL_FLASH_ERROR_EOP（编程结束标志）；首先查验 FLASH_OPTR 与供电/接线，再按日志定位（本篇 R07-009-stm32-l4-peripheral-flash） 复现向量：超时 563 ms，块大小 2048 B，标签 1D6715。（本页 R07-009-stm32-l4-peripheral-flash）。
-11. 接线/引脚约束：PA4–PA7（SPI1 NSS/SCK/MISO/MOSI，外接 SPI NOR 常用）；模块示例 ST-Link/V2 或 V3（SWD 烧录/调试，接 NRST 与共地）；注意 3.3V/5V 电平、上拉与共地（本篇 R07-009-stm32-l4-peripheral-flash）。
-12. 验收：在 STM32L4R5ZI（L4+） 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册 版本、校验和与串口/逻辑分析仪证据（本篇 R07-009-stm32-l4-peripheral-flash）。
+1. 围绕「XIP 与内存映射」，本篇聚焦 STM32L4/L4+ 的 Flash 读写与擦除：擦除粒度：按页擦除（2 KB）；擦除时间：页擦除毫秒级至数十毫秒（按 DS 表）；适用 STM32L4R5ZI（L4+） 与 STM32CubeL4 v1.18.x（本篇）。
+2. STM32L4/L4+（STM32L4R5ZI（L4+））存储画像：擦除粒度：按页擦除（2 KB）；并且覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本篇）。
+3. Flash 要点：内部 Flash：128 KB–2 MB（L4+ L4R9/S9 2 MB 双 Bank）；页/扇区：2 KB 页（双 Bank 型号按页映射，按 RM0351/RM0432 复核）；擦写前校验解锁/写保护与页扇区对齐，关注 HAL_FLASH_ERROR_PGA（编程对齐/地址错误）（本表）。
+4. EEPROM/设定区要点：EEPROM/设定存储：无片内 EEPROM；EEPROM 模拟（AN4894 双页 + CRC）或外置 AT24C256；查验写周期、地址与双备份 CRC，防止读回校验不一致（重试）（本篇） 复现向量：偏移 0x075000，长度 0x8000，标签 1D6715。（本页）。
+5. OTA/升级要点：OTA/IAP：IAP/USB DFU/双 Bank A/B 切换 + CRC/签名校验；升级前留存当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：2 KB 页（双 Bank 型号按页映射，按 RM0351/RM0432 比对）；分区表布局：应用 0x08000000 起、2 KB 页对齐；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本篇）。
+7. 文件系统要点：文件系统：外置 QSPI/OSPI（L4+ 按型号）Flash 上 LittleFS/FATFS；片内键值模拟；重点测试挂载、fsync+rename 原子替换与掉电恢复（本篇） 复现向量：校验 CRC16 0x2897，模式字 0x2E2ABF15。（本页）。
+8. 寄存器/控制器焦点：FLASH_SR 与 FLASH_KEYR；配合 HAL_FLASH_OB_Launch 完成初始化与读回校验（本表） 复现向量：配置地址 0x518E，重试 5 次。（本页）。
+9. 命令/API 入口：`HAL_FLASH_OB_Launch()` 配合 `STM32_Programmer_CLI -c port=SWD -ob RDP=0xBB`；留存 SDK 版本、参数与返回状态，便于复现「XIP 与内存映射」（本篇）。
+10. 错误码与边界：HAL_FLASH_ERROR_PGA（编程对齐/地址错误）、HAL_FLASH_ERROR_EOP（编程结束标志）；首先查验 FLASH_OPTR 与供电/接线，再按日志定位（本篇） 复现向量：超时 563 ms，块大小 2048 B，标签 1D6715。（本页）。
+11. 接线/引脚约束：PA4–PA7（SPI1 NSS/SCK/MISO/MOSI，外接 SPI NOR 常用）；模块示例 ST-Link/V2 或 V3（SWD 烧录/调试，接 NRST 与共地）；注意 3.3V/5V 电平、上拉与共地（本篇）。
+12. 验收：在 STM32L4R5ZI（L4+） 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册版本、校验和与串口/逻辑分析仪证据（本篇）。
 
 ## 对照表
 
@@ -72,7 +70,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* R07-009-stm32-l4-peripheral-flash | XIP 与内存映射 */
+/*  | XIP 与内存映射 */
 #include "stm32l4xx_hal.h"
 void r07_flash_step(void) {
   FLASH_EraseInitTypeDef erase = {0};
@@ -87,69 +85,69 @@ void r07_flash_step(void) {
 ```
 
 ```bash
-# R07-009 | STM32L4/L4+ | flash | XIP 与内存映射
+#  | STM32L4/L4+ | flash | XIP 与内存映射
 STM32_Programmer_CLI -c port=SWD -ob RDP=0xBB
 STM32_Programmer_CLI -c port=SWD -w build/app.bin 0x08000000 -v
-echo "R07-009 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可按 STM32L4R5ZI（L4+） 的「XIP 与内存映射」查验清单比对 FLASH_ACR（等待周期/预取/缓存） 与 HAL_FLASH_ERROR_OPERATION（时序/供电异常），以免把其他系列或旧版 SDK 的分区偏移、擦写粒度与升级流程套用到本篇对象（本篇 R07-009-stm32-l4-peripheral-flash）。 迁移到同系列相邻型号或其他平台前，优先比对 STM32L4/L4+ 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；宜优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R07-009 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R07-009-stm32-l4-peripheral-flash）。
+阅读本篇后可按 STM32L4R5ZI（L4+） 的「XIP 与内存映射」查验清单比对 FLASH_ACR（等待周期/预取/缓存） 与 HAL_FLASH_ERROR_OPERATION（时序/供电异常），以免把其他系列或旧版 SDK 的分区偏移、擦写粒度与升级流程套用到本篇对象（本篇）。迁移到同系列相邻型号或其他平台前，优先比对 STM32L4/L4+ 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例测试；宜优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- HAL_FLASH_ERROR_PGA（编程对齐/地址错误）（本篇 R07-009-stm32-l4-peripheral-flash 观察项）
-- HAL_FLASH_ERROR_EOP（编程结束标志）（本篇 R07-009-stm32-l4-peripheral-flash 观察项）
-- HAL_QSPI_ERROR_TIMEOUT（QSPI 命令超时）（本表 R07-009-stm32-l4-peripheral-flash 观察项）
-- 复现边界：R07-009 的结论以 STM32CubeL4 v1.18.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本篇 R07-009-stm32-l4-peripheral-flash）
-- 版本边界：R07-009-stm32-l4-peripheral-flash 以 STM32CubeL4 v1.18.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表 R07-009-stm32-l4-peripheral-flash）
+- HAL_FLASH_ERROR_PGA（编程对齐/地址错误）（本篇观察项）
+- HAL_FLASH_ERROR_EOP（编程结束标志）（本篇观察项）
+- HAL_QSPI_ERROR_TIMEOUT（QSPI 命令超时）（本表观察项）
+- 复现边界：的结论以 STM32CubeL4 v1.18.x 与相应版本手册为基线，升级 SDK、换封装/板卡或改 Flash/EEPROM 型号后需重测并记下差异（本篇）
+- 版本边界：以 STM32CubeL4 v1.18.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本表）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 STM32L4/L4+ 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-009-stm32-l4-peripheral-flash 迁移前先核对「XIP 与内存映射」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 FLASH_ACR（等待周期/预取/缓存） 与 HAL_FLASH_ERROR_OPERATION（时序/供电异常）），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 STM32L4/L4+ 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「XIP 与内存映射」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 FLASH_ACR（等待周期/预取/缓存） 与 HAL_FLASH_ERROR_OPERATION（时序/供电异常）），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-009）
+## 存储实作任务单
 
-- 任务 A（STM32L4R5ZI（L4+））：围绕「XIP 与内存映射」在 FLASH_ACR（等待周期/预取/缓存） 上搭建最小测试，留存 `STM32_Programmer_CLI -c port=SWD -w build/app.bin 0x08000000 -v` 的输出，并回读 `FLASH_SR（BSY/EOP/OPERR/WRPERR/PGSERR）`（R07-009-stm32-l4-peripheral-flash）。
-- 任务 B：以 HAL_FLASH_ERROR_OPERATION（时序/供电异常） 作交叉排查，对照 `FLASH_KEYR/OPTKEYR（解锁序列）` 与 `PA13/PA14（SWDIO/SWCLK 调试与烧录，勿作存储片选）` 排查电平/上拉/页扇区参数/写保护状态，记下 R07-009 实测数据与日志（R07-009-stm32-l4-peripheral-flash）。
-- 任务 C：构造「HAL_FLASH_ERROR_EOP（编程结束标志）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=USB1 -d build/app.dfu` 复验，保留修改前后寄存器/日志/波形截图（R07-009-stm32-l4-peripheral-flash）。
-- 验收记下：型号 STM32L4R5ZI（L4+）｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜主题：Flash 读写与擦除（交叉五类存储主题）｜R07-009｜本表 R07-009-stm32-l4-peripheral-flash｜核验人/日期：______。
+- 任务 A（STM32L4R5ZI（L4+））：围绕「XIP 与内存映射」在 FLASH_ACR（等待周期/预取/缓存） 上搭建最小测试，留存 `STM32_Programmer_CLI -c port=SWD -w build/app.bin 0x08000000 -v` 的输出，并回读 `FLASH_SR（BSY/EOP/OPERR/WRPERR/PGSERR）`。
+- 任务 B：以 HAL_FLASH_ERROR_OPERATION（时序/供电异常） 作交叉排查，对照 `FLASH_KEYR/OPTKEYR（解锁序列）` 与 `PA13/PA14（SWDIO/SWCLK 调试与烧录，勿作存储片选）` 排查电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「HAL_FLASH_ERROR_EOP（编程结束标志）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=USB1 -d build/app.dfu` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 STM32L4R5ZI（L4+）｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜主题：Flash 读写与擦除（交叉五类存储主题）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R07-009 复核命令单 | STM32L4/L4+ | STM32L4R5ZI（L4+）
+#  复核命令单 | STM32L4/L4+ | STM32L4R5ZI（L4+）
 # 主题: XIP 与内存映射 | 域: Flash 读写与擦除 | 焦点: FLASH_ACR（等待周期/预取/缓存）
 # 复现向量: off=0x075000 len=0x8000 crc=0x2897 tag=1D6715
 STM32_Programmer_CLI -c port=SWD -w build/app.bin 0x08000000 -v
 STM32_Programmer_CLI -c port=SWD -r32 0x08000000 0x100 dump.bin
 STM32_Programmer_CLI -c port=USB1 -d build/app.dfu
 STM32_Programmer_CLI -c port=SWD -ob RDP=0xBB
-echo 'verify R07-009 1D6715 done'
+echo 'verify  1D6715 done'
 ```
 
 ## 存储核对卡与快照
 
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
-| 适用型号 | STM32L4R5ZI（L4+） | 按 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册 核对 |
-| 主题焦点 | Flash 读写与擦除：XIP 与内存映射 | 页编号 R07-009-stm32-l4-peripheral-flash |
+| 适用型号 | STM32L4R5ZI（L4+） | 按 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册核对 |
+| 主题焦点 | Flash 读写与擦除：XIP 与内存映射 | 页编号 |
 | 关键寄存器/接口 | FLASH_SR | 读回 FLASH_KEYR |
-| 关键 API/命令 | HAL_FLASH_OB_Launch() | 对应命令 STM32_Programmer_CLI -c port=SWD -ob RDP=0xBB |
+| 关键 API/命令 | HAL_FLASH_OB_Launch | 对应命令 STM32_Programmer_CLI -c port=SWD -ob RDP=0xBB |
 | 错误码/边界 | HAL_FLASH_ERROR_PGA（编程对齐/地址错误） | 复核 HAL_FLASH_ERROR_EOP（编程结束标志） |
-| 来源版本 | STM32CubeL4 v1.18.x | 核验日期 2026-12-17（R07-009-stm32-l4-peripheral-flash） |
+| 来源版本 | STM32CubeL4 v1.18.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | 擦除粒度：按页擦除（2 KB） | R07-009 快照 1｜R07-009-stm32-l4-peripheral-flash |
-| EEPROM/NVS 配置存储 | EEPROM 模拟（AN4894 双页 + CRC）或外置 AT24C256 | R07-009 快照 2｜R07-009-stm32-l4-peripheral-flash |
-| OTA/DFU/IAP 固件升级 | OTA/IAP：IAP/USB DFU/双 Bank A/B 切换 + CRC/签名校验 | R07-009 快照 3｜R07-009-stm32-l4-peripheral-flash |
-| 分区表与启动布局 | 参数页双份 | R07-009 快照 4｜R07-009-stm32-l4-peripheral-flash |
-| 文件系统与掉电一致性 | 片内键值模拟 | R07-009 快照 5｜R07-009-stm32-l4-peripheral-flash |
+| Flash 读写与擦除 | 擦除粒度：按页擦除（2 KB） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | EEPROM 模拟（AN4894 双页 + CRC）或外置 AT24C256 | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | OTA/IAP：IAP/USB DFU/双 Bank A/B 切换 + CRC/签名校验 | 快照 3｜ |
+| 分区表与启动布局 | 参数页双份 | 快照 4｜ |
+| 文件系统与掉电一致性 | 片内键值模拟 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x075000 / 0x8000 | 扇区对齐 0x1000（R07-009-stm32-l4-peripheral-flash） | 复现标签 1D6715-A |
+| Flash 偏移/长度 | 0x075000 / 0x8000 | 扇区对齐 0x1000 | 复现标签 1D6715-A |
 | Flash 校验向量 | CRC16 0x2897 | 模式字 0x2E2ABF15 | 复现标签 1D6715-B |
 | EEPROM/配置地址 | 0x518E | 写周期/重试 25 ms | 复现标签 1D6715-C |
 | OTA/槽位参数 | 重试上限 5 次 | 超时 563 ms | 复现标签 1D6715-D |
@@ -157,11 +155,11 @@ echo 'verify R07-009 1D6715 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 8ad2c79918f62feb22f3640f4d1f2df7221d65455eca7eb3c37dc88d586688bf | 校验 R07-009-stm32-l4-peripheral-flash 的页面指纹与 R07-009 记录 |
-| 向量指纹 | 2fd0dbbad7ee5dda8b4d22d8a0bb5ea2331c8f25d5a54472e2b7cd934ff4852c | 校验 R07-009-stm32-l4-peripheral-flash 的向量指纹与 R07-009 记录 |
-| 参数指纹 | 7e8681323cd453531fbc2a359a2f19a019bec825fa432382ee24f6e903dc8d76 | 校验 R07-009-stm32-l4-peripheral-flash 的参数指纹与 R07-009 记录 |
-| 命令指纹 | afc307e82b9fa45450ce1380b46d852e1682ac7d6d0ba7b437f5cde41dbbdef8 | 校验 R07-009-stm32-l4-peripheral-flash 的命令指纹与 R07-009 记录 |
-| 来源指纹 | 4a84e2eba6f85eeccc3fef68d4c83dadc607831de2bb24e5eff1209ec1dbfc9b | 校验 R07-009-stm32-l4-peripheral-flash 的来源指纹与 R07-009 记录 |
+| 页面指纹 | 8ad2c79918f62feb22f3640f4d1f2df7221d65455eca7eb3c37dc88d586688bf | 校验的页面指纹与记录 |
+| 向量指纹 | 2fd0dbbad7ee5dda8b4d22d8a0bb5ea2331c8f25d5a54472e2b7cd934ff4852c | 校验的向量指纹与记录 |
+| 参数指纹 | 7e8681323cd453531fbc2a359a2f19a019bec825fa432382ee24f6e903dc8d76 | 校验的参数指纹与记录 |
+| 命令指纹 | afc307e82b9fa45450ce1380b46d852e1682ac7d6d0ba7b437f5cde41dbbdef8 | 校验的命令指纹与记录 |
+| 来源指纹 | 4a84e2eba6f85eeccc3fef68d4c83dadc607831de2bb24e5eff1209ec1dbfc9b | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -170,7 +168,7 @@ echo 'verify R07-009 1D6715 done'
 - AN4894 / AN3969 EEPROM emulation 与 AN2606 系统 Bootloader 应用笔记
 - STM32L4 Datasheet（Flash 容量/页扇区/擦除时间，2026-12 核验）
 
-- 口径说明（R07-009-stm32-l4-peripheral-flash）：适用 STM32L4R5ZI（L4+），主题「XIP 与内存映射」，域 Flash 读写与擦除 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32L4R5ZI（L4+），主题「XIP 与内存映射」，域 Flash 读写与擦除与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -179,5 +177,9 @@ echo 'verify R07-009 1D6715 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-001（同系列同表型）](./r07-stm32-l4-periph-001.md)
-- [上一轮同类速查表 R06](./r06-stm32-l4-periph-009.md)
+- [相关速查表：（同系列同表型）](./r07-stm32-l4-periph-001.md)
+- [上一轮同类速查表](./r06-stm32-l4-periph-009.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 外设/寄存器速查表：外置 Flash 坏块管理（Nucleo-L476R](./r07-stm32-l4-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 引脚映射速查表：SPI NOR 读 JEDEC ID（STM32L476](./r07-stm32-l4-pinout-001.md)

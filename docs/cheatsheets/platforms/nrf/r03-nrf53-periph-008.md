@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（nRF5340 Dongle · R03-008）"
-description: "nRF5340 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算；适用 nRF5340 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF5340 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（nRF5340 Dongle）"
+description: "nRF5340 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算；适用 nRF5340 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf53"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf53"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（nRF5340 Dongle · R03-008）
+# nRF5340 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（nRF5340 Dongle）
 
-> **适用型号/版本**：nRF5340（代表：nRF5340 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：nRF5340（代表：nRF5340 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 位定时 BTR/NBTP 寄存器计算｜控制与命令寄存器**：TXB0CTRL、RXB0CTRL；先查验 CANINTF 的启停位、模式位与时钟使能；外置 MCP2515 由应用核 SPIM 驱动（8 MHz 晶振，3.3V 供电），INT 接应用核 GPIOTE/DPPIC 事件。
 4. **CAN 位定时 BTR/NBTP 寄存器计算｜状态与错误标志**：CANINTF、CANCTRL；MCP2515 SPI 读回 0xFF（SPIM 时钟/CS/供电或晶振异常）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
 5. **CAN 位定时 BTR/NBTP 寄存器计算｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；经 3.3V CAN 收发器接入总线，两端 120Ω 终端；P0.18（RESET 复用） 与 P0.20–P0.23（DK 按键/LED，按板级） 的复用编号要在初始化前锁定。
-6. **CAN 位定时 BTR/NBTP 寄存器计算｜中断/DMA/过滤器设置**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；nrfx_spim_init() 与 nrfx_spim_xfer() 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 位定时 BTR/NBTP 寄存器计算｜中断/DMA/过滤器设置**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；nrfx_spim_init 与 nrfx_spim_xfer 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 位定时 BTR/NBTP 寄存器计算｜四类总线寄存器交叉比对**：同页还需比对 I2C：TWIM_TASKS_STARTRX；SPI：SPIM_PSEL.MOSI；UART：UARTE_PSEL.CTS；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 位定时 BTR/NBTP 寄存器计算｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CANINTF 与 CNF1 查明写入生效。
 9. **CAN 位定时 BTR/NBTP 寄存器计算｜寄存器读回与排错**：用调试器或 west --version 读回关键寄存器；NRF_ERROR_BUSY（SPIM 事务未结束就读结果） 是「CAN 位定时 BTR/NBTP 寄存器计算」高发故障；对照 nRF5340 Product Specification v1.8 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF5340 · R03-008
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF5340 · 
  * 主题: CAN 位定时 BTR/NBTP 寄存器计算 | 适用: nRF5340 Dongle | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -81,7 +79,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF5340（nRF5340 Dongle）的「CAN 位定时 BTR/NBTP 寄存器计算」场景，先锁定焦点资源 CANINTF 与 CNF1，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF5340（nRF5340 Dongle）的「CAN 位定时 BTR/NBTP 寄存器计算」场景，先锁定焦点资源 CANINTF 与 CNF1，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_mcp2515_cfg(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 位定时 BTR/NBTP 寄存器计算」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（nRF5340 Dongle）：围绕「CAN 位定时 BTR/NBTP 寄存器计算」在 CANINTF 上搭建最小测试，记录 `west build -b nrf5340dk/nrf5340/cpuapp -p` 的输出，并比对 `TXB0CTRL` 的读回值。
-- 任务 B：以 CNF1 作交叉查验，对照 `RXB0CTRL` 与 `P0.25–P0.29（TWIM/SPI/PWM 常用）` 查验波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 CNF1 作交叉查验，对照 `RXB0CTRL` 与 `P0.25–P0.29（TWIM/SPI/PWM 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_BUSY（SPIM 事务未结束就读结果）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF5340 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 nRF5340 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | nRF5340 | nRF5340 Dongle
+#  复核命令单 | nRF5340 | nRF5340 Dongle
 # 主题: CAN 位定时 BTR/NBTP 寄存器计算 | 总线: CAN | 焦点: CANINTF
 nrfjprog --recover --family NRF53
 nrfutil device list
 west build -t menuconfig
 west --version
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.25–P0.29（TWIM/SPI/PWM 常用）；SPI TFT（DK 扩展排针 SPI） | CANINTF / CNF1 复用与电平核对 | R03-008-P934 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x1E；按 nRF5340 Product Specification v1.8 读回 | R03-008-R168 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T300 |
-| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPIM 时钟/CS/供电或晶振异常） | 轮询超时 38 ms；清标志后重试并记录波形 | R03-008-E074 |
-| 复核命令与证据 | `west flash --runner nrfjprog` | nRF5340 Dongle；保留日志/抓包/寄存器读回 | R03-008-C037 |
+| 本页引脚组合 | P0.25–P0.29（TWIM/SPI/PWM 常用）；SPI TFT（DK 扩展排针 SPI） | CANINTF / CNF1 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x1E；按 nRF5340 Product Specification v1.8 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPIM 时钟/CS/供电或晶振异常） | 轮询超时 38 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west flash --runner nrfjprog` | nRF5340 Dongle；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P0.25–P0.29（TWIM/SPI/PWM 常用） → TXB0CTRL → MCP2515 SPI 读回 0xFF（SPIM 时钟/CS/供电或晶振异常） → `west flash --runner nrfjprog`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-nrf53-can-7151；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x497 DLC=5 37 CA FF 08 F0` | CAN 2.0B 收发抓包比对 | R03-008-V576 |
-| V2 | `ID 0x433 DLC=4 3D 94 2E 1D 97` | CAN 2.0B 收发抓包比对 | R03-008-V824 |
-| V3 | `ID 0x7EF DLC=6 DB 85 5F 4E 1B` | CAN 2.0B 收发抓包比对 | R03-008-V081 |
-| V4 | `ID 0x1F3 DLC=6 26 34 52 11 82` | CAN 2.0B 收发抓包比对 | R03-008-V628 |
-| V5 | `ID 0x32B DLC=4 09 70 B6 41 DC` | CAN 2.0B 收发抓包比对 | R03-008-V482 |
-| V6 | `ID 0x6DD DLC=4 69 0D 95 AA E0` | CAN 2.0B 收发抓包比对 | R03-008-V351 |
-| V7 | `ID 0x5F5 DLC=2 D8 A8 E9 58 23` | CAN 2.0B 收发抓包比对 | R03-008-V004 |
-| V8 | `ID 0x1D3 DLC=6 1A 74 8A AE 20` | CAN 2.0B 收发抓包比对 | R03-008-V214 |
+| V1 | `ID 0x497 DLC=5 37 CA FF 08 F0` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x433 DLC=4 3D 94 2E 1D 97` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x7EF DLC=6 DB 85 5F 4E 1B` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x1F3 DLC=6 26 34 52 11 82` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x32B DLC=4 09 70 B6 41 DC` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x6DD DLC=4 69 0D 95 AA E0` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x5F5 DLC=2 D8 A8 E9 58 23` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x1D3 DLC=6 1A 74 8A AE 20` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1E; SPEED=400000; BITRATE=250k; SAMPLE=85; TIMEOUT_MS=38
-echo 'R03-008 can nrf53 160944'
+echo ' can nrf53 160944'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-008 can nrf53 160944'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-nrf53-periph-009.md)
-- [上一轮同类速查表 R02](./r02-nrf53-periph-008.md)
+- [相关速查表：（同系列同表型）](./r03-nrf53-periph-009.md)
+- [上一轮同类速查表](./r02-nrf53-periph-008.md)
+
+---
+
+**上一篇**：[nRF5340 外设/寄存器速查表：CAN 模式寄存器与初始化/正常模式（nRF5340 Aud](./r03-nrf53-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（Nordic Th](./r03-nrf53-periph-009.md)

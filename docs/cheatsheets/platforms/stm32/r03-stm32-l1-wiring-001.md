@@ -1,18 +1,16 @@
 ---
-title: "STM32L1 模块接线速查表：SPI SD 卡模块接线与电平（STM32L151C8T6 · R03-001）"
-description: "STM32L1 模块接线速查表：SPI SD 卡模块接线与电平；适用 STM32L151C8T6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L1 模块接线速查表：SPI SD 卡模块接线与电平（STM32L151C8T6）"
+description: "STM32L1 模块接线速查表：SPI SD 卡模块接线与电平；适用 STM32L151C8T6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
   - "series/stm32-l1"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
 series: "stm32-l1"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / STM32L151C8T6 / STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L1 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L1 模块接线速查表：SPI SD 卡模块接线与电平（STM32L151C8T6 · R03-001）
+# STM32L1 模块接线速查表：SPI SD 卡模块接线与电平（STM32L151C8T6）
 
-> **适用型号/版本**：STM32L1（代表：STM32L151C8T6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32L1（代表：STM32L151C8T6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **SPI SD 卡模块接线与电平｜电平转换与保护**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI SD 卡模块接线与电平｜四类总线接线交叉查验**：同页还需查验 I2C：PB6/PB7（I2C1/TIM4_CH1/CH2）；UART：PA2 TX / PA3 RX（USART2）；CAN：无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；防止同一排针/跳帽并且占用或电平冲突。
 7. **SPI SD 卡模块接线与电平｜典型模块接线示例**：I2C OLED（PB6/PB7）、SPI TFT（PA5/PA6/PA7）、LCD 段码屏（LCD 引脚按封装）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
-8. **SPI SD 卡模块接线与电平｜驱动设定与软件配合**：HAL_SPI_Transmit() 与 SPI_SR 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_TIMEOUT（DMA/轮询超时） 出现时先断线量电平，再查寄存器与日志。
+8. **SPI SD 卡模块接线与电平｜驱动设定与软件配合**：HAL_SPI_Transmit 与 SPI_SR 配合设定引脚方向/开漏/上下拉/波特率/模式；HAL_TIMEOUT（DMA/轮询超时） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI SD 卡模块接线与电平｜时钟/终端/走线约束**：NSS 软件管理时从机 CS 由 GPIO 控制，以免 MODF；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI SD 卡模块接线与电平｜多模块冲突规划**：并运用 运放/比较器模拟前端（PA1/PA7 等） 与 低功耗唤醒按键（EXTI + Stop） 时列出各自占用引脚/地址/片选/总线实例；复核 SPI_DR 冲突并分配独立 CS/中断/电源使能。
+10. **SPI SD 卡模块接线与电平｜多模块冲突规划**：并运用运放/比较器模拟前端（PA1/PA7 等） 与低功耗唤醒按键（EXTI + Stop） 时列出各自占用引脚/地址/片选/总线实例；复核 SPI_DR 冲突并分配独立 CS/中断/电源使能。
 11. **SPI SD 卡模块接线与电平｜测量、抓包与复用查验**：用 arm-none-eabi-size build/firmware.elf 查明设定，用示波器/逻辑分析仪看 PB12–PB15（SPI2 与普通 IO，按 AF 表） 波形；迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI SD 卡模块接线与电平｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32CubeL1 v1.10.x HAL/LL Drivers Documentation 与 ST STM32L1 系列 Errata（2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L1 HAL · STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x · R03-001
+/* STM32Cube STM32L1 HAL · STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x · 
  * 主题: SPI SD 卡模块接线与电平 | 适用: STM32L151C8T6 | SPI 模式 2 */
 #include "stm32l1xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32L151C8T6 的「SPI SD 卡模块接线与电平」查验清单复核 SPI TFT（PA5/PA6/PA7） 与 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32L151C8T6 的「SPI SD 卡模块接线与电平」查验清单复核 SPI TFT（PA5/PA6/PA7） 与 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI SD 卡模块接线与电平」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32L151C8T6）：围绕「SPI SD 卡模块接线与电平」在 SPI TFT（PA5/PA6/PA7） 上搭建最小测试，记录 `STM32CubeMX -q project.ioc` 的输出，并比对 `SPI_CR2` 的读回值。
-- 任务 B：以 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 作交叉排查，对照 `SPI_SR` 与 `SPI TFT（PA5/PA6/PA7）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 作交叉排查，对照 `SPI_SR` 与 `SPI TFT（PA5/PA6/PA7）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_OVR（接收溢出未及时读）」边界场景，按本篇定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L151C8T6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32L151C8T6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32L1 | STM32L151C8T6
+#  复核命令单 | STM32L1 | STM32L151C8T6
 # 主题: SPI SD 卡模块接线与电平 | 总线: SPI | 焦点: SPI TFT（PA5/PA6/PA7）
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l1.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（PA5/PA6/PA7）；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） | SPI TFT（PA5/PA6/PA7） / PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 复用与电平核对 | R03-001-P259 |
-| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x57；按 ST RM0038 STM32L151xx/152xx Reference Manual 读回 | R03-001-R626 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T082 |
-| 错误注入与恢复 | HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 6 ms；清标志后重试并记录波形 | R03-001-E094 |
-| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32L151C8T6；保留日志/抓包/寄存器读回 | R03-001-C641 |
+| 本页引脚组合 | SPI TFT（PA5/PA6/PA7）；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） | SPI TFT（PA5/PA6/PA7） / PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 复用与电平核对 | |
+| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x57；按 ST RM0038 STM32L151xx/152xx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 6 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32L151C8T6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：SPI TFT（PA5/PA6/PA7） → SPI_DR → HAL_TIMEOUT（DMA/轮询超时） → `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-stm32-l1-spi-7083；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x6E 0xBF 0xE3 0x61` | SPI 命令/回读字节比对 | R03-001-V197 |
-| V2 | `0x9F 0x2A 0xDB 0x1F 0x9E` | SPI 命令/回读字节比对 | R03-001-V017 |
-| V3 | `0x9F 0x50 0x85 0xE6 0x2F` | SPI 命令/回读字节比对 | R03-001-V259 |
-| V4 | `0x9F 0x05 0x57 0x08 0xB0` | SPI 命令/回读字节比对 | R03-001-V768 |
-| V5 | `0x9F 0xE6 0x90 0x80 0x12` | SPI 命令/回读字节比对 | R03-001-V439 |
-| V6 | `0x9F 0x1C 0x1C 0xA2 0xAF` | SPI 命令/回读字节比对 | R03-001-V660 |
-| V7 | `0x9F 0x6D 0xF6 0x8C 0x88` | SPI 命令/回读字节比对 | R03-001-V327 |
-| V8 | `0x9F 0x42 0x88 0xC4 0x84` | SPI 命令/回读字节比对 | R03-001-V778 |
+| V1 | `0x9F 0x6E 0xBF 0xE3 0x61` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2A 0xDB 0x1F 0x9E` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x50 0x85 0xE6 0x2F` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x05 0x57 0x08 0xB0` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xE6 0x90 0x80 0x12` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x1C 0x1C 0xA2 0xAF` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x6D 0xF6 0x8C 0x88` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x42 0x88 0xC4 0x84` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x57; SPEED=200000; BITRATE=250k; SAMPLE=84; TIMEOUT_MS=6
-echo 'R03-001 spi stm32-l1 905289'
+echo ' spi stm32-l1 905289'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-001 spi stm32-l1 905289'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-l1-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-l1-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l1-wiring-002.md)
+- [上一轮同类速查表](./r02-stm32-l1-wiring-001.md)
+
+---
+
+**上一篇**：[STM32L1 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（STM32L151](./r03-stm32-l1-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 模块接线速查表：USB-TTL 串口模块接线与共地（STM32L152RBT6](./r03-stm32-l1-wiring-002.md)

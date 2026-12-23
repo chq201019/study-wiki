@@ -1,15 +1,13 @@
 ---
-title: "RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒（RP2040-Zero · R01-007）"
-description: "RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒；适用 RP2040-Zero 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒（RP2040-Zero）"
+description: "RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒；适用 RP2040-Zero 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / RP2040-Zero / pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒（RP2040-Zero · R01-007）
+# RP2040 移植/验证速查表：从 RP2040 迁到 RP2350：低功耗与唤醒（RP2040-Zero）
 
-> **适用型号/版本**：RP2040（代表型号：RP2040-Zero）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040（代表型号：RP2040-Zero）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-rp2040-porting-012](./r01-rp2040-porting-012.md)
+
+---
+
+**上一篇**：[RP2040 移植/验证速查表：从 RP2350 迁到 RP2040：DMA 与缓冲（Raspb](./r01-rp2040-porting-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护](./r01-rp2040-porting-008.md)

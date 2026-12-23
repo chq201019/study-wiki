@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：测试反模式修订"
-description: "测试反模式修订：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "test"]
+description: "测试反模式修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：测试反模式修订
 
-验收 zbui48：接口 UART；校验 0xE7C9；温度 85 °C；电流 195 mA。 核对 zbui48：超时 155 ms，电流 825 mA，步长 51 KB，重试 4 次，偏移 0xB347，总线 SPI；主题 测试反模式修订。 样例 zbui48：掩码 0xCAE9；超时 127 ms；总线 DMA；温度 72 °C；时钟 90 MHz。
+验收 zbui48：接口 UART；校验 0xE7C9；温度 85 °C；电流 195 mA。核对 zbui48：超时 155 ms，电流 825 mA，步长 51 KB，重试 4 次，偏移 0xB347，总线 SPI；主题测试反模式修订。样例 zbui48：掩码 0xCAE9；超时 127 ms；总线 DMA；温度 72 °C；时钟 90 MHz。
 
 ## 适用范围与核验口径（wzihil）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 zbui48：接口 PWM、步长 37 B、总线 ADC、超时 201 ms、频率 117 kHz。 记录 zbui48：电流 846 mA，总线 DMA，功率 518 mW，温度 50 °C，样本 104 条，时钟 120 MHz。 跟踪 zbui48：阈值 56 %；超时 474 ms；接口 CAN；时钟 205 MHz。
+跟踪 zbui48：接口 PWM、步长 37 B、总线 ADC、超时 201 ms、频率 117 kHz。记录 zbui48：电流 846 mA，总线 DMA，功率 518 mW，温度 50 °C，样本 104 条，时钟 120 MHz。跟踪 zbui48：阈值 56 %；超时 474 ms；接口 CAN；时钟 205 MHz。
 
 ## 核心要点（8 条）（wzihil）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-007） |
 | `python3 scripts/linkcheck.py --page test-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-007） |
 
-验收 zbui48：阈值 72 %；功率 795 mW；电流 645 mA；接口 ADC。 核对 zbui48：时钟 196 MHz、步长 43 B、校验 0x76F2、电压 2.2 V、偏移 0xB347。 基线 zbui48：电压 2.9 V、掩码 0x9382、接口 CAN、电流 119 mA。
+验收 zbui48：阈值 72 %；功率 795 mW；电流 645 mA；接口 ADC。核对 zbui48：时钟 196 MHz、步长 43 B、校验 0x76F2、电压 2.2 V、偏移 0xB347。基线 zbui48：电压 2.9 V、掩码 0x9382、接口 CAN、电流 119 mA。
 
 ```python
 # 主题：测试反模式修订（D20-new-007）
@@ -143,27 +142,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0DA / 96 MHz / 228 ms / 3.3 V / 62% / 282 KB / R06-D20 / E0557 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0DA / 96 MHz / 228 ms / 3.3 V / 62% / 282 KB / E0557 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wzihil）
 
-样例 zbui48：重试 4 轮；功率 847 mW；总线 GPIO；阈值 90 %；频率 243 kHz。 样例 zbui48：电压 3.4 V；步长 2 KB；校验 0x76F2；总线 PWM。 样例 zbui48：超时 553 ms，样本 117 份，掩码 0x2C2F，偏移 0xCD16，校验 0x19AC；命令 curl -sI https://docs.example/page。
+样例 zbui48：重试 4 轮；功率 847 mW；总线 GPIO；阈值 90 %；频率 243 kHz。样例 zbui48：电压 3.4 V；步长 2 KB；校验 0x76F2；总线 PWM。样例 zbui48：超时 553 ms，样本 117 份，掩码 0x2C2F，偏移 0xCD16，校验 0x19AC；命令 curl -sI https://docs.example/page。
 
-跟踪 zbui48：温度 90 °C；重试 2 次；步长 51 KB；阈值 91 %。 样例 zbui48：频率 757 kHz；总线 CAN；重试 7 次；温度 15 °C。 配置 zbui48：超时 304 ms，步长 34 KB，样本 66 条，接口 UART，偏移 0xB347。
+跟踪 zbui48：温度 90 °C；重试 2 次；步长 51 KB；阈值 91 %。样例 zbui48：频率 757 kHz；总线 CAN；重试 7 次；温度 15 °C。配置 zbui48：超时 304 ms，步长 34 KB，样本 66 条，接口 UART，偏移 0xB347。
 
-示例 zbui48：时钟 217 MHz；频率 780 kHz；重试 5 次；电流 671 mA；掩码 0xB40B。 跟踪 zbui48：频率 429 kHz，重试 8 轮，样本 75 组，电压 2.6 V，校验 0x19AC，掩码 0xBFB2。 基线 zbui48：掩码 0xCAE9，步长 60 KB，频率 652 kHz，功率 780 mW，偏移 0xB347，校验 0xE99B。 基线 zbui48：超时 333 ms，电流 723 mA，温度 60 °C，阈值 73 %，步长 18 KB。 配置 zbui48：功率 813 mW，样本 84 条，偏移 0x27AA，电压 2.6 V。
+示例 zbui48：时钟 217 MHz；频率 780 kHz；重试 5 次；电流 671 mA；掩码 0xB40B。跟踪 zbui48：频率 429 kHz，重试 8 轮，样本 75 组，电压 2.6 V，校验 0x19AC，掩码 0xBFB2。基线 zbui48：掩码 0xCAE9，步长 60 KB，频率 652 kHz，功率 780 mW，偏移 0xB347，校验 0xE99B。基线 zbui48：超时 333 ms，电流 723 mA，温度 60 °C，阈值 73 %，步长 18 KB。配置 zbui48：功率 813 mW，样本 84 条，偏移 0x27AA，电压 2.6 V。
 
 ## 关联阅读（wzihil）
 
-- R06 配套深化页：[r06-deepen-007-test-antipatterns.md](r06-deepen-007-test-antipatterns.md)
-- 同模块 R06 关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
+- 配套深化页：[r06-deepen-007-test-antipatterns.md](r06-deepen-007-test-antipatterns.md)
+- 同模块关联页（D20-new-009）：[r06-009-review-antipatterns.md](r06-009-review-antipatterns.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wzihil）
 
-口径 zbui48：频率 551 kHz，阈值 93 %，温度 56 °C，电压 3.3 V。 示例 zbui48：重试 3 次、掩码 0x9382、总线 SPI、温度 40 °C、时钟 103 MHz。 基线 zbui48：接口 PWM；时钟 169 MHz；超时 511 ms；阈值 70 %；样本 48 组。 配置 zbui48：时钟 149 MHz、温度 38 °C、电压 2.4 V、电流 449 mA、总线 I2C。 提醒 zbui48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试反模式修订」记录不符以官方最新页面为准。 核对 zbui48：记录 D20-new-007 的主题为「测试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+口径 zbui48：频率 551 kHz，阈值 93 %，温度 56 °C，电压 3.3 V。示例 zbui48：重试 3 次、掩码 0x9382、总线 SPI、温度 40 °C、时钟 103 MHz。基线 zbui48：接口 PWM；时钟 169 MHz；超时 511 ms；阈值 70 %；样本 48 组。配置 zbui48：时钟 149 MHz、温度 38 °C、电压 2.4 V、电流 449 mA、总线 I2C。提醒 zbui48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试反模式修订」记录不符以官方最新页面为准。核对 zbui48：记录 D20-new-007 的主题为「测试反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：过期价格与许可清理](./r06-006-stale-price-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：调试反模式修订](./r06-008-debug-antipatterns.md)

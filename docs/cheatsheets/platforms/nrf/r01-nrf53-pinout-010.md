@@ -1,15 +1,13 @@
 ---
-title: "nRF5340 引脚映射速查表：P0.11 / P0.12 / P0.24 / P0.25（nRF5340-DK (PCA10095) · R01-010）"
-description: "nRF5340 引脚映射速查表：P0.11 / P0.12 / P0.24 / P0.25；适用 nRF5340-DK (PCA10095) 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF5340 引脚映射速查表：P0.11 / P0.12 / P0.24 / P0.25（nRF5340-DK (PCA10095)）"
+description: "nRF5340 引脚映射速查表：P0.11 / P0.12 / P0.24 / P0.25；适用 nRF5340-DK (PCA10095) 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340-DK (PCA10095) / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF5340 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# nRF5340 引脚映射速查表：P0.11 / P0.12 / P0.24 / P0.25（nRF5340-DK (PCA10095) · R01-010）
+# nRF5340 引脚映射速查表：P0.11 / P0.12 / P0.24 / P0.25（nRF5340-DK (PCA10095)）
 
-> **适用型号/版本**：nRF5340（代表型号：nRF5340-DK (PCA10095)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF5340（代表型号：nRF5340-DK (PCA10095)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,10 +41,10 @@ sources:
 6. **P0.17–P0.22** 支持 GPIO / SPI / 通用外设（按 DK）；边界条件：pinctrl/设备树配置；与按键/外设冲突查 Hardware Guide；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **P1.00–P1.15**：复用/功能为 GPIO 扩展端口（应用核）；电气与使用约束：nRF5340 应用核与网络核有独立 GPIO 网络；跨核控制需 IPC/共享内存或引脚中断。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **调试 SWD/JTAG**（SWDIO/SWCLK/RESET（应用核/网络核调试））：nRF5340-DK 板载调试器；west flash 需指定 cpuapp/cpunet；APPROTECT 恢复；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **USB / VDD / VBUS / NFC** 支持 电源与 USB；边界条件：nRF5340 供电范围 1.7–5.5V；USB 5V 经稳压；RF 天线匹配按参考设计；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **USB / VDD / VBUS / NFC** 支持电源与 USB；边界条件：nRF5340 供电范围 1.7–5.5V；USB 5V 经稳压；RF 天线匹配按参考设计；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **P0.06**：复用/功能为 UART TXD（应用核，DK 默认）；电气与使用约束：控制台串口常用；注意网络核也有 UART，别选错 cpuapp/cpunet。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **P0.13–P0.16**（DK LED1–LED4（低电平点亮））：可作 PWM/GPIO；外接负载注意 LED 电路；应用核 dts 配置；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **PWM/定时器资源（nRF5340）** 支持 应用核 Cortex-M33 128 MHz + 网络核 Cortex-M33 64 MHz 的定时器/PWM 通道；边界条件：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **PWM/定时器资源（nRF5340）** 支持应用核 Cortex-M33 128 MHz + 网络核 Cortex-M33 64 MHz 的定时器/PWM 通道；边界条件：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF5340 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF5340 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-nrf53-pinout-004](./r01-nrf53-pinout-004.md)
+
+---
+
+**上一篇**：[nRF5340 引脚映射速查表：P0.13–P0.16（nRF5340 SoC (QKAA)](./r01-nrf53-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射（n](./r01-nrf53-porting-001.md)

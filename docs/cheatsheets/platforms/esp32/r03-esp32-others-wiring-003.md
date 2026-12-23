@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI Flash/EEPROM 模块接线（ESP32-C61-DevKitC-1 · R03-003）"
-description: "ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI Flash/EEPROM 模块接线；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI Flash/EEPROM 模块接线（ESP32-C61-DevKitC-1）"
+description: "ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI Flash/EEPROM 模块接线；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
   - "series/esp32-others"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61-DevKitC-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI Flash/EEPROM 模块接线（ESP32-C61-DevKitC-1 · R03-003）
+# ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI Flash/EEPROM 模块接线（ESP32-C61-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,15 +39,15 @@ sources:
 
 1. **总线定位与适用范围｜SPI Flash/EEPROM 模块接线**：ESP32-C2/C5/C61/H2/P4（适用 ESP32-C61-DevKitC-1）以 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） 为工具链，本篇聚焦「SPI Flash/EEPROM 模块接线」（SPI）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **SPI 模块与平台匹配**：ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）接「SPI Flash/EEPROM 模块接线」模块前，先核实模块供电/逻辑电平与 3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连） 一致；QSPI 按型号）；信号线以 SPI Flash 占用引脚（按模组规格书） 与 SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 为候选。
-3. **SPI Flash/EEPROM 模块接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 SPI Flash/PSRAM 占用引脚禁止外接 与 SPI Flash 占用引脚（按模组规格书） 的电流/上拉/终端约束，防止大电流模块共用细地线。
+3. **SPI Flash/EEPROM 模块接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 SPI Flash/PSRAM 占用引脚禁止外接与 SPI Flash 占用引脚（按模组规格书） 的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **SPI Flash/EEPROM 模块接线｜信号线与上拉/终端**：SPI Flash/PSRAM 占用引脚禁止外接；SPI Flash 占用引脚（按模组规格书）；DMA 模式下缓冲需 DMA 可用内存。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **SPI Flash/EEPROM 模块接线｜电平转换与保护**：3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **SPI Flash/EEPROM 模块接线｜四类总线接线交叉查验**：同页还需查验 I2C：GPIO 矩阵/IO_MUX 可重映射，先查 ESP-IDF target 头文件；UART：UART0 TX/RX（默认下载日志）；CAN：无内置则 SPI 外接 MCP2515 + 收发器；防止同一排针/跳帽并且占用或电平冲突。
 7. **SPI Flash/EEPROM 模块接线｜典型模块接线示例**：PWM 调光 LED（LEDC 通道）、舵机 SG90（LEDC 50 Hz）、WS2812 灯带（RMT TX）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **SPI Flash/EEPROM 模块接线｜驱动设定与软件配合**：spi_bus_add_device() 与 SPI_CLKDIV_REG 配合设定引脚方向/开漏/上下拉/波特率/模式；ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） 出现时先断线量电平，再查寄存器与日志。
+8. **SPI Flash/EEPROM 模块接线｜驱动设定与软件配合**：spi_bus_add_device 与 SPI_CLKDIV_REG 配合设定引脚方向/开漏/上下拉/波特率/模式；ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） 出现时先断线量电平，再查寄存器与日志。
 9. **SPI Flash/EEPROM 模块接线｜时钟/终端/走线约束**：GPIO 矩阵可重映射但避开 Flash/PSRAM 与 strapping 引脚；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **SPI Flash/EEPROM 模块接线｜多模块冲突规划**：并且运用 无源蜂鸣器（LEDC） 与 I2C OLED（SDA/SCL 按板级引脚） 时列出各自占用引脚/地址/片选/总线实例；比对 SPI_USER_REG 冲突并分配独立 CS/中断/电源使能。
-11. **SPI Flash/EEPROM 模块接线｜测量、抓包与复用复核**：用 idf.py build 校验设置，用示波器/逻辑分析仪看 SPI Flash/PSRAM 占用引脚禁止外接 波形；迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
+10. **SPI Flash/EEPROM 模块接线｜多模块冲突规划**：并且运用无源蜂鸣器（LEDC） 与 I2C OLED（SDA/SCL 按板级引脚） 时列出各自占用引脚/地址/片选/总线实例；比对 SPI_USER_REG 冲突并分配独立 CS/中断/电源使能。
+11. **SPI Flash/EEPROM 模块接线｜测量、抓包与复用复核**：用 idf.py build 校验设置，用示波器/逻辑分析仪看 SPI Flash/PSRAM 占用引脚禁止外接波形；迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **SPI Flash/EEPROM 模块接线｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-C2 / C5 / C61 / H2 / P4 Series Datasheet Pin Definitions（2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · R03-003
+// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · 
 // 主题: SPI Flash/EEPROM 模块接线 | 适用: ESP32-C61-DevKitC-1 | SCK=GPIO12 MOSI=GPIO11 MISO=GPIO13 CS=GPIO10
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -88,7 +86,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「SPI Flash/EEPROM 模块接线」时，把 SPI Flash 占用引脚（按模组规格书） 作为入口、SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「SPI Flash/EEPROM 模块接线」时，把 SPI Flash 占用引脚（按模组规格书） 作为入口、SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,54 +100,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「SPI Flash/EEPROM 模块接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-C61-DevKitC-1）：围绕「SPI Flash/EEPROM 模块接线」在 SPI Flash 占用引脚（按模组规格书） 上搭建最小复验，记录 `idf.py -p /dev/ttyACM0 flash monitor` 的输出，并比对 `SPI_USER_REG` 的读回值。
-- 任务 B：以 SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 作交叉查验，对照 `SPI_W0_REG` 与 `SPI Flash 占用引脚（按模组规格书）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 作交叉查验，对照 `SPI_W0_REG` 与 `SPI Flash 占用引脚（按模组规格书）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「E (xxx) spi: spi_bus_initialize: no free SPI host」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
 # 主题: SPI Flash/EEPROM 模块接线 | 总线: SPI | 焦点: SPI Flash 占用引脚（按模组规格书）
 idf.py set-target esp32c5
 idf.py set-target esp32h2
 idf.py set-target esp32p4
 idf.py build
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI Flash 占用引脚（按模组规格书）；SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） | SPI Flash 占用引脚（按模组规格书） / SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 复用与电平核对 | R03-003-P486 |
-| 寄存器与标志 | SPI_MOSI_DLEN_REG / SPI_CMD_REG | 示例地址 0x53；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-003-R747 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T320 |
-| 错误注入与恢复 | ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） | 轮询超时 5 ms；清标志后重试并记录波形 | R03-003-E191 |
-| 复核命令与证据 | `idf.py --version` | ESP32-C61-DevKitC-1；保留日志/抓包/寄存器读回 | R03-003-C414 |
+| 本页引脚组合 | SPI Flash 占用引脚（按模组规格书）；SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） | SPI Flash 占用引脚（按模组规格书） / SPI SCK/MOSI/MISO/CS 按型号 IO_MUX 表（SPI2 或 QSPI） 复用与电平核对 | |
+| 寄存器与标志 | SPI_MOSI_DLEN_REG / SPI_CMD_REG | 示例地址 0x53；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） | 轮询超时 5 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py --version` | ESP32-C61-DevKitC-1；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：SPI Flash 占用引脚（按模组规格书） → SPI_MOSI_DLEN_REG → ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败） → `idf.py --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-esp32-others-spi-4247；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x0A 0x88 0x1F 0x3E` | SPI 命令/回读字节比对 | R03-003-V572 |
-| V2 | `0x9F 0x29 0x70 0x4D 0x60` | SPI 命令/回读字节比对 | R03-003-V339 |
-| V3 | `0x9F 0x14 0xA5 0x51 0x3C` | SPI 命令/回读字节比对 | R03-003-V740 |
-| V4 | `0x9F 0x7B 0x5B 0xE7 0xE7` | SPI 命令/回读字节比对 | R03-003-V817 |
-| V5 | `0x9F 0x69 0x88 0xF4 0x5A` | SPI 命令/回读字节比对 | R03-003-V654 |
-| V6 | `0x9F 0xB9 0x1D 0xA2 0x3C` | SPI 命令/回读字节比对 | R03-003-V703 |
-| V7 | `0x9F 0x91 0xB9 0x12 0x1A` | SPI 命令/回读字节比对 | R03-003-V339 |
-| V8 | `0x9F 0x1D 0x29 0x70 0x6C` | SPI 命令/回读字节比对 | R03-003-V914 |
+| V1 | `0x9F 0x0A 0x88 0x1F 0x3E` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x29 0x70 0x4D 0x60` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x14 0xA5 0x51 0x3C` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x7B 0x5B 0xE7 0xE7` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x69 0x88 0xF4 0x5A` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xB9 0x1D 0xA2 0x3C` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x91 0xB9 0x12 0x1A` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x1D 0x29 0x70 0x6C` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x53; SPEED=200000; BITRATE=500k; SAMPLE=83; TIMEOUT_MS=5
-echo 'R03-003 spi esp32-others 089713'
+echo ' spi esp32-others 089713'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-003 spi esp32-others 089713'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-esp32-others-wiring-004.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-wiring-003.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-wiring-004.md)
+- [上一轮同类速查表](./r02-esp32-others-wiring-003.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI TFT/OLED 屏模块接线](./r03-esp32-others-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 模块接线速查表：SPI 多从机片选与共用总线（ESP](./r03-esp32-others-wiring-004.md)

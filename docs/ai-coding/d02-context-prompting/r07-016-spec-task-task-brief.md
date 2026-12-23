@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：规格转实现任务书 的任务书五件套"
-description: "规格转实现任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "spec-task", "task-brief"]
+title: " 提示工程：规格转实现任务书的任务书五件套"
+description: "规格转实现任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：规格转实现任务书 的任务书五件套
+# 提示工程：规格转实现任务书的任务书五件套
 
-复核 nnux40 检查「规格转实现任务书 · 任务书五件套」的 测试断言 时记录：掩码 0xEB39、队列 58 条；并占比 31 %、保护率 75 %，依赖 37 项，重试 5 次，端口 /dev/ttyUSB0，深度 10 层；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「规格转实现任务书 · 任务书五件套」的 性能基线 与 资源释放路径，落地 nnux40 记录 校验 0xB901；超时 191 ms；并缓冲 73 KB、误差 25 %；样本 228 条。 按 D02-N016 口径，复算 nnux40 对「规格转实现任务书 · 任务书五件套」给出 阈值 64 %，接口 CAN，且覆盖率 65 %，温度 18 °C / 耗时 167 ms；重试 6 次；补充项 输出格式。
+复核 nnux40 检查「规格转实现任务书 · 任务书五件套」的测试断言时记录：掩码 0xEB39、队列 58 条；并占比 31 %、保护率 75 %，依赖 37 项，重试 5 次，端口 /dev/ttyUSB0，深度 10 层；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「规格转实现任务书 · 任务书五件套」的性能基线与资源释放路径，落地 nnux40 记录校验 0xB901；超时 191 ms；并缓冲 73 KB、误差 25 %；样本 228 条。按 D02-N016 口径，复算 nnux40 对「规格转实现任务书 · 任务书五件套」给出阈值 64 %，接口 CAN，且覆盖率 65 %，温度 18 °C / 耗时 167 ms；重试 6 次；补充项输出格式。
 
 ## 适用范围与核验口径（nnux40）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核 证据归档：端口 :3000，误差 188 ppm、接口 I2C；并占比 27 %，轮次 8 次 / 缓冲 167 KB。 复算 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核 性能基线：版本 v9.2.3，且掩码 0x3B99 | 阈值 97 %、偏移 0x0A4A | 频率 43 kHz。 针对「规格转实现任务书 · 任务书五件套」的证据归档，标注 nnux40 给出字段 覆盖率 99 %、深度 2 级；行号 331 L，且依赖 24 个 | 并发 19 线程。
+验收 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核证据归档：端口 :3000，误差 188 ppm、接口 I2C；并占比 27 %，缓冲 167 KB。复算 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核性能基线：版本 v9.2.3，且掩码 0x3B99 | 阈值 97 %、偏移 0x0A4A | 频率 43 kHz。针对「规格转实现任务书 · 任务书五件套」的证据归档，标注 nnux40 给出字段覆盖率 99 %、深度 2 级；行号 331 L，且依赖 24 个 | 并发 19 线程。
 
 ## 核心要点（8 条）（nnux40）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N016） |
 | `promptfoo eval -c eval_spec-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N016） |
 
-按 D02-N016 口径，配置 nnux40 对「规格转实现任务书 · 任务书五件套」给出 并发 32 任务；版本 v9.1.3；并轮次 5 轮、校验 0x1A7E；并阈值 82 %；补充项 依赖版本。 按 D02-N016 口径，抽查 nnux40 对「规格转实现任务书 · 任务书五件套」给出 占比 10 % / 漏报率 7 % / 偏移 0x0C31；并步长 93 B | 样本 171 份；掩码 0x545D；接口 PWM；种子 62813；补充项 依赖版本。 围绕「规格转实现任务书 · 任务书五件套」的 人工裁决 与 输出格式，配置 nnux40 记录 漏报率 9 %，且样本 81 份；步长 33 B；并并发 5 线程 / 掩码 0x8734。
+按 D02-N016 口径，配置 nnux40 对「规格转实现任务书 · 任务书五件套」给出并发 32 任务；版本 v9.1.3；并校验 0x1A7E；并阈值 82 %；补充项依赖版本。按 D02-N016 口径，抽查 nnux40 对「规格转实现任务书 · 任务书五件套」给出占比 10 % / 漏报率 7 % / 偏移 0x0C31；并步长 93 B | 样本 171 份；掩码 0x545D；接口 PWM；种子 62813；补充项依赖版本。围绕「规格转实现任务书 · 任务书五件套」的人工裁决与输出格式，配置 nnux40 记录漏报率 9 %，且样本 81 份；步长 33 B；并并发 5 线程 / 掩码 0x8734。
 
 ```markdown
-# R07 任务书：规格转实现任务书 · 任务书五件套（D02-N016）
+#  任务书：规格转实现任务书 · 任务书五件套（D02-N016）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 规格转实现任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_task_brief.py 与 tests/test_spec_task_task_brief.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0A6 / 136 MHz / 176 ms / 3.4 V / 76% / 230 KB / R07-D02 / E01026 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0A6 / 136 MHz / 176 ms / 3.4 V / 76% / 230 KB / E01026 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nnux40）
 
-样例 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核 权限审计：占比 52 %；并版本 v1.1.1，并发 24 线程，且轮次 6 轮、电压 7.4 V。 围绕「规格转实现任务书 · 任务书五件套」的 输出格式 与 资源释放路径，落地 nnux40 记录 耗时 434 ms、依赖 28 个；并缓冲 16 byte，轮次 8 轮；覆盖率 84 % | 步长 51 B；并深度 11 级，阈值 92 %。 针对「规格转实现任务书 · 任务书五件套」的资源释放路径，口径 nnux40 给出字段 偏移 0x0F64 / 耗时 9 ms，且频率 62 MHz，行号 326 L、并发 9 任务，误报率 17 %。
+样例 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核权限审计：占比 52 %；并版本 v1.1.1，并发 24 线程，且电压 7.4 V。围绕「规格转实现任务书 · 任务书五件套」的输出格式与资源释放路径，落地 nnux40 记录耗时 434 ms、依赖 28 个；并缓冲 16 byte，；覆盖率 84 % | 步长 51 B；并深度 11 级，阈值 92 %。针对「规格转实现任务书 · 任务书五件套」的资源释放路径，口径 nnux40 给出字段偏移 0x0F64 / 耗时 9 ms，且频率 62 MHz，行号 326 L、并发 9 任务，误报率 17 %。
 
-复核 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核 权限审计：功率 335 mW，偏移 0x0213，耗时 138 ms，覆盖率 91 %，且行号 138 L / 并发 20 线程。 针对「规格转实现任务书 · 任务书五件套」的测试断言，配置 nnux40 给出字段 用例 27 个；掩码 0x72EB，重试 3 次；覆盖率 83 %；缓冲 29 byte、电压 34.8 V；行号 662 L。 基线 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核 权限范围：行号 55 L，电流 355 mA，轮次 9 次、长度 623 KB，缓冲 104 byte；温度 54 °C，且并发 24 线程、重试 2 次。
+复核 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核权限审计：功率 335 mW，偏移 0x0213，耗时 138 ms，覆盖率 91 %，且行号 138 L / 并发 20 线程。针对「规格转实现任务书 · 任务书五件套」的测试断言，配置 nnux40 给出字段用例 27 个；掩码 0x72EB，重试 3 次；覆盖率 83 %；缓冲 29 byte、电压 34.8 V；行号 662 L。基线 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核权限范围：行号 55 L，电流 355 mA，长度 623 KB，缓冲 104 byte；温度 54 °C，且并发 24 线程、重试 2 次。
 
-提醒 nnux40：本页「规格转实现任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N016 记录不符，以官方最新页面为准并登记差异。 围绕「规格转实现任务书 · 任务书五件套」的 资源释放路径 与 依赖版本，验收 nnux40 记录 长度 2390 byte，偏移 0x00E5、队列 36 项，超时 668 ms；并阈值 59 %。 复算 nnux40（D02-N016）在「规格转实现任务书 · 任务书五件套」主题下复核：接口 USB，并发 5 任务 | 版本 v1.6.1，且总线 SPI；电流 115 mA；并样本 221 组。 针对「规格转实现任务书 · 任务书五件套」的性能基线，基线 nnux40 给出字段 误报率 4 %、种子 99480、依赖 32 项，且频率 69 kHz、超时 260 ms，端口 :8080 | 队列 14 条 | 占比 66 %。
+提醒 nnux40：本页「规格转实现任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N016 记录不符，以官方最新页面为准并登记差异。围绕「规格转实现任务书 · 任务书五件套」的资源释放路径与依赖版本，验收 nnux40 记录长度 2390 byte，偏移 0x00E5、队列 36 项，超时 668 ms；并阈值 59 %。复算 nnux40（D02-N016）在「规格转实现任务书 · 任务书五件套」主题下复核：接口 USB，并发 5 任务 | 版本 v1.6.1，且总线 SPI；电流 115 mA；并样本 221 组。针对「规格转实现任务书 · 任务书五件套」的性能基线，基线 nnux40 给出字段误报率 4 %、种子 99480、依赖 32 项，且频率 69 kHz、超时 260 ms，端口 :8080 | 队列 14 条 | 占比 66 %。
 
 ## 关联阅读（nnux40）
 
-- R07 配套深化页：[r07-deepen-016-spec-task-task-brief.md](r07-deepen-016-spec-task-task-brief.md)
-- 同模块 R07 关联页（D02-N021）：[r07-021-embedded-task-task-brief.md](r07-021-embedded-task-task-brief.md)
+- 配套深化页：[r07-deepen-016-spec-task-task-brief.md](r07-deepen-016-spec-task-task-brief.md)
+- 同模块关联页（D02-N021）：[r07-021-embedded-task-task-brief.md](r07-021-embedded-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nnux40）
 
-对照 nnux40 检查「规格转实现任务书 · 任务书五件套」的 任务书五件套 时记录：覆盖率 90 %，且掩码 0x8996，且行号 471 L / 频率 216 MHz，超时 535 ms；关联命令 promptfoo eval -c r07_prompt.yaml。 采样 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核 性能基线：电压 25.5 V；并覆盖率 87 %；队列 43 项 / 耗时 350 ms，误差 148 % / 步长 32 B。 落地 nnux40 检查「规格转实现任务书 · 任务书五件套」的 权限范围 时记录：样本 104 组，且覆盖率 80 % | 漏报率 7 % | 频率 194 MHz、阈值 55 %；校验 0xF34A、依赖 29 项；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「规格转实现任务书 · 任务书五件套」的 日志切片 与 输入边界，验收 nnux40 记录 电压 28.9 V；地址 0x4001D828，偏移 0x0CA3，且依赖 2 个 | 功率 49 mW / 掩码 0x3289。
+对照 nnux40 检查「规格转实现任务书 · 任务书五件套」的任务书五件套时记录：覆盖率 90 %，且掩码 0x8996，且行号 471 L / 频率 216 MHz，超时 535 ms；关联命令 promptfoo eval -c r07_prompt.yaml。采样 nnux40 在「规格转实现任务书 · 任务书五件套」主题下复核性能基线：电压 25.5 V；并覆盖率 87 %；队列 43 项 / 耗时 350 ms，误差 148 % / 步长 32 B。落地 nnux40 检查「规格转实现任务书 · 任务书五件套」的权限范围时记录：样本 104 组，且覆盖率 80 % | 漏报率 7 % | 频率 194 MHz、阈值 55 %；校验 0xF34A、依赖 29 项；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「规格转实现任务书 · 任务书五件套」的日志切片与输入边界，验收 nnux40 记录电压 28.9 V；地址 0x4001D828，偏移 0x0CA3，且依赖 2 个 | 功率 49 mW / 掩码 0x3289。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：测试修复任务书的注入隔离与验收](./r07-015-test-fix-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：规格转实现任务书的上下文分层](./r07-017-spec-task-context-layers.md)

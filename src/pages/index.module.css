@@ -30,6 +30,17 @@
   margin-bottom: 1.8rem;
 }
 
+.subtitle a {
+  color: #a9dcff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.subtitle a:hover {
+  color: #fff;
+}
+
 .buttons {
   display: flex;
   gap: 1rem;

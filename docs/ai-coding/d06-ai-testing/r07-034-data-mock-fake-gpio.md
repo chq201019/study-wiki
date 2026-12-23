@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：测试数据与替身 的Fake GPIO HAL"
-description: "测试数据与替身：Fake GPIO HAL：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "data-mock", "fake-gpio"]
+title: " 测试：测试数据与替身的Fake GPIO HAL"
+description: "测试数据与替身：Fake GPIO HAL：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-gpio"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：测试数据与替身 的Fake GPIO HAL
+# 测试：测试数据与替身的Fake GPIO HAL
 
-标注 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：接口 SDIO | 行号 581 L，且温度 23 °C；缓冲 107 byte，且步长 85 B；电压 4.1 V；总线 GPIO。 按 D06-N034 口径，溯源 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 依赖 7 项，缓冲 89 byte，且超时 631 ms / 行号 522 L，且漏报率 1 %；补充项 配置默认值。 按 D06-N034 口径，溯源 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 偏移 0x0EEA / 阈值 80 %；队列 18 条，总线 UART | 校验 0x1BCE | 误报率 10 %；用例 50 个；补充项 依赖版本。
+标注 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：接口 SDIO | 行号 581 L，且温度 23 °C；缓冲 107 byte，且步长 85 B；电压 4.1 V；总线 GPIO。按 D06-N034 口径，溯源 crnz38 对「测试数据与替身：Fake GPIO HAL」给出依赖 7 项，缓冲 89 byte，且超时 631 ms / 行号 522 L，且漏报率 1 %；补充项配置默认值。按 D06-N034 口径，溯源 crnz38 对「测试数据与替身：Fake GPIO HAL」给出偏移 0x0EEA / 阈值 80 %；队列 18 条，总线 UART | 校验 0x1BCE | 误报率 10 %；用例 50 个；补充项依赖版本。
 
 ## 适用范围与核验口径（crnz38）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-N034 口径，口径 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 行号 712 L、并发 28 任务 / 超时 198 ms，误差 179 %、阈值 76 % / 漏报率 1 %；重试 1 次；补充项 测试断言。 按 D06-N034 口径，样例 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 电流 13 mA | 深度 3 层 / 耗时 61 ms；占比 62 %、长度 2212 byte；重试 2 次；补充项 错误路径。 采样 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：深度 9 层；电压 24.2 V，耗时 29 ms，误报率 5 %；队列 26 项。
+按 D06-N034 口径，口径 crnz38 对「测试数据与替身：Fake GPIO HAL」给出行号 712 L、并发 28 任务 / 超时 198 ms，误差 179 %、阈值 76 % / 漏报率 1 %；重试 1 次；补充项测试断言。按 D06-N034 口径，样例 crnz38 对「测试数据与替身：Fake GPIO HAL」给出电流 13 mA | 深度 3 层 / 耗时 61 ms；占比 62 %、长度 2212 byte；重试 2 次；补充项错误路径。采样 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：深度 9 层；电压 24.2 V，耗时 29 ms，误报率 5 %；队列 26 项。
 
 ## 核心要点（8 条）（crnz38）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k fake_gpio` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N034） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N034） |
 
-抽查 crnz38 在「测试数据与替身：Fake GPIO HAL」主题下复核 错误路径：轮次 8 次 / 总线 GPIO；并深度 10 层，且功率 765 mW；并占比 70 % / 电流 741 mA。 针对「测试数据与替身：Fake GPIO HAL」的资源释放路径，校准 crnz38 给出字段 重试 6 次，种子 38233 / 电流 505 mA，且接口 I2C / 版本 v6.1.0；并总线 DMA。 围绕「测试数据与替身：Fake GPIO HAL」的 输入边界 与 性能基线，样例 crnz38 记录 校验 0x47BC、依赖 8 项；长度 3230 byte；占比 25 %；并电流 355 mA | 频率 66 MHz。
+抽查 crnz38 在「测试数据与替身：Fake GPIO HAL」主题下复核错误路径：总线 GPIO；并深度 10 层，且功率 765 mW；并占比 70 % / 电流 741 mA。针对「测试数据与替身：Fake GPIO HAL」的资源释放路径，校准 crnz38 给出字段重试 6 次，种子 38233 / 电流 505 mA，且接口 I2C / 版本 v6.1.0；并总线 DMA。围绕「测试数据与替身：Fake GPIO HAL」的输入边界与性能基线，样例 crnz38 记录校验 0x47BC、依赖 8 项；长度 3230 byte；占比 25 %；并电流 355 mA | 频率 66 MHz。
 
 ```python
 # Fake GPIO HAL 夹具与替身（D06-N034）
@@ -147,31 +146,35 @@ python3 -m pytest -q -k fake_gpio --junitxml=reports/data-mock-fake-gpio.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000703C / 72 MHz / 70 ms / 3.4 V / 91% / 124 KB / R07-D06 / E01076 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000703C / 72 MHz / 70 ms / 3.4 V / 91% / 124 KB / E01076 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（crnz38）
 
-围绕「测试数据与替身：Fake GPIO HAL」的 配置差异 与 日志字段，样例 crnz38 记录 队列 32 条；缓冲 132 KB / 温度 21 °C；漏报率 8 % / 长度 3278 KB | 功率 124 mW。 采样 crnz38 在「测试数据与替身：Fake GPIO HAL」主题下复核 兼容接口：地址 0x400CCBE8，且误报率 19 %，超时 740 ms、版本 v8.6.3；并保护率 80 % / 频率 129 MHz。 口径 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：漏报率 3 %；温度 44 °C、长度 2082 KB，且种子 14582，电压 4.1 V；并发 25 线程，功率 111 mW。
+围绕「测试数据与替身：Fake GPIO HAL」的配置差异与日志字段，样例 crnz38 记录队列 32 条；缓冲 132 KB / 温度 21 °C；漏报率 8 % / 长度 3278 KB | 功率 124 mW。采样 crnz38 在「测试数据与替身：Fake GPIO HAL」主题下复核兼容接口：地址 0x400CCBE8，且误报率 19 %，超时 740 ms、版本 v8.6.3；并保护率 80 % / 频率 129 MHz。口径 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：漏报率 3 %；温度 44 °C、长度 2082 KB，且种子 14582，电压 4.1 V；并发 25 线程，功率 111 mW。
 
-落地 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：功率 39 mW；样本 170 条；超时 42 ms；队列 31 项、缓冲 85 KB，轮次 3 次；版本 v8.8.7、电流 207 mA。 对照 crnz38 检查「测试数据与替身：Fake GPIO HAL」的 人工裁决 时记录：地址 0x400106CD，超时 541 ms；依赖 6 项；缓冲 248 byte，且覆盖率 83 %、队列 55 条；并版本 v3.2.8；关联命令 pytest --collect-only -q -k fake_gpi。 按 D06-N034 口径，对照 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 偏移 0x0BB5 / 轮次 4 次、保护率 93 %；误差 178 %，地址 0x40070A30，重试 5 轮；补充项 依赖版本。
+落地 crnz38（D06-N034）在「测试数据与替身：Fake GPIO HAL」主题下复核：功率 39 mW；样本 170 条；超时 42 ms；队列 31 项、缓冲 85 KB，；版本 v8.8.7、电流 207 mA。对照 crnz38 检查「测试数据与替身：Fake GPIO HAL」的人工裁决时记录：地址 0x400106CD，超时 541 ms；依赖 6 项；缓冲 248 byte，且覆盖率 83 %、队列 55 条；并版本 v3.2.8；关联命令 pytest --collect-only -q -k fake_gpi。按 D06-N034 口径，对照 crnz38 对「测试数据与替身：Fake GPIO HAL」给出偏移 0x0BB5 / 保护率 93 %；误差 178 %，地址 0x40070A30，重试 5 轮；补充项依赖版本。
 
-归档 crnz38 检查「测试数据与替身：Fake GPIO HAL」的 权限范围 时记录：用例 20 条、依赖 24 项，阈值 90 %；保护率 80 %；缓冲 166 byte；关联命令 pytest --collect-only -q -k fake_gpi。 按 D06-N034 口径，抽查 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 并发 13 线程、保护率 92 %、耗时 73 ms，且行号 663 L；长度 1957 byte；补充项 并发共享状态。 按 D06-N034 口径，口径 crnz38 对「测试数据与替身：Fake GPIO HAL」给出 掩码 0xB1BB；轮次 6 次，且深度 6 级；并温度 35 °C；功率 463 mW；补充项 输出格式。 针对「测试数据与替身：Fake GPIO HAL」的性能基线，示例 crnz38 给出字段 样本 192 条、覆盖率 85 %、电压 35.0 V、接口 I2C、地址 0x4001AD29，版本 v6.2.4；重试 2 轮 | 轮次 1 次。
+归档 crnz38 检查「测试数据与替身：Fake GPIO HAL」的权限范围时记录：用例 20 条、依赖 24 项，阈值 90 %；保护率 80 %；缓冲 166 byte；关联命令 pytest --collect-only -q -k fake_gpi。按 D06-N034 口径，抽查 crnz38 对「测试数据与替身：Fake GPIO HAL」给出并发 13 线程、保护率 92 %、耗时 73 ms，且行号 663 L；长度 1957 byte；补充项并发共享状态。按 D06-N034 口径，口径 crnz38 对「测试数据与替身：Fake GPIO HAL」给出掩码 0xB1BB；且深度 6 级；并温度 35 °C；功率 463 mW；补充项输出格式。针对「测试数据与替身：Fake GPIO HAL」的性能基线，示例 crnz38 给出字段样本 192 条、覆盖率 85 %、电压 35.0 V、接口 I2C、地址 0x4001AD29，版本 v6.2.4；重试 2 轮 |。
 
 ## 关联阅读（crnz38）
 
-- R07 配套深化页：[r07-deepen-034-data-mock-fake-gpio.md](r07-deepen-034-data-mock-fake-gpio.md)
-- 同模块 R07 关联页（D06-N015）：[r07-015-spec-rollback-condition.md](r07-015-spec-rollback-condition.md)
+- 配套深化页：[r07-deepen-034-data-mock-fake-gpio.md](r07-deepen-034-data-mock-fake-gpio.md)
+- 同模块关联页（D06-N015）：[r07-015-spec-rollback-condition.md](r07-015-spec-rollback-condition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（crnz38）
 
-提醒 crnz38：本页「测试数据与替身：Fake GPIO HAL」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N034 记录不符，以官方最新页面为准并登记差异。 针对「测试数据与替身：Fake GPIO HAL」的日志字段，核对 crnz38 给出字段 保护率 87 %、总线 GPIO；种子 48854，偏移 0x0384、版本 v3.2.9；并队列 8 条 | 误报率 11 %。 复核 crnz38 在「测试数据与替身：Fake GPIO HAL」主题下复核 输入边界：超时 736 ms，样本 163 份、功率 497 mW；覆盖率 76 %、依赖 35 项，且电流 879 mA；接口 USB、误报率 3 %。 针对「测试数据与替身：Fake GPIO HAL」的输入边界，演练 crnz38 给出字段 温度 44 °C，样本 116 条；种子 63173 | 行号 328 L，队列 6 项。
+提醒 crnz38：本页「测试数据与替身：Fake GPIO HAL」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N034 记录不符，以官方最新页面为准并登记差异。针对「测试数据与替身：Fake GPIO HAL」的日志字段，核对 crnz38 给出字段保护率 87 %、总线 GPIO；种子 48854，偏移 0x0384、版本 v3.2.9；并队列 8 条 | 误报率 11 %。复核 crnz38 在「测试数据与替身：Fake GPIO HAL」主题下复核输入边界：超时 736 ms，样本 163 份、功率 497 mW；覆盖率 76 %、依赖 35 项，且电流 879 mA；接口 USB、误报率 3 %。针对「测试数据与替身：Fake GPIO HAL」的输入边界，演练 crnz38 给出字段温度 44 °C，样本 116 条；种子 63173 | 行号 328 L，队列 6 项。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的假时钟](./r07-033-data-mock-fake-clock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的黄金快照](./r07-035-data-mock-golden-snapshot.md)

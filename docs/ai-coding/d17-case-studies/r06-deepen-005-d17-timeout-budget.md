@@ -1,12 +1,10 @@
 ---
 title: "深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算）"
-description: "深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "timeout-budget"]
+description: "深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "timeout-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-005-d17-mutation-gate.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算）
 
-对照 dzkt84：阈值 55 %、总线 DMA、超时 408 ms、偏移 0x6101。 样例 dzkt84：样本 43 组；重试 6 次；超时 128 ms；电流 132 mA；时钟 165 MHz；主题 深化实测：单测耗时预算的累计超限判定测试门禁 / 超时预算。 验收 dzkt84：电压 3.6 V，总线 PWM，超时 350 ms，温度 33 °C。
+对照 dzkt84：阈值 55 %、总线 DMA、超时 408 ms、偏移 0x6101。样例 dzkt84：样本 43 组；重试 6 次；超时 128 ms；电流 132 mA；时钟 165 MHz；主题深化实测：单测耗时预算的累计超限判定测试门禁 / 超时预算。验收 dzkt84：电压 3.6 V，总线 PWM，超时 350 ms，温度 33 °C。
 
 ## 适用范围与核验口径（keunax）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 dzkt84：步长 45 B，频率 654 kHz，功率 417 mW，超时 405 ms，重试 2 次，接口 SPI。 口径 dzkt84：偏移 0xE19E；温度 25 °C；重试 7 轮；时钟 41 MHz。 对照 dzkt84：电压 2.7 V，频率 529 kHz，功率 490 mW，温度 41 °C，接口 UART，校验 0x850F。
+归档 dzkt84：步长 45 B，频率 654 kHz，功率 417 mW，超时 405 ms，重试 2 次，接口 SPI。口径 dzkt84：偏移 0xE19E；温度 25 °C；重试 7 轮；时钟 41 MHz。对照 dzkt84：电压 2.7 V，频率 529 kHz，功率 490 mW，温度 41 °C，接口 UART，校验 0x850F。
 
 ## 核心要点（8 条）（keunax）
 
 1. 【timeout-budget】进入目录 /tmp/opencode/ai_r06_cases/timeout-budget，修复前运行 `python3 test_impl.py`：4/8 通过，rc=1，尾行 `PASS 4/8`（PWM / 98 ms / 核验日期：2026-12-17）（D17-deepen-005）
-2. 缺陷与修复：首版拿单个用例耗时与总预算比较而不是累计值，多个 40ms 用例合计超 100ms 仍被判通过。 修复做法：按执行顺序累计耗时，返回累计值严格超过 budget_ms 的用例下标列表（从 0 开始）。（UART / 105 ms / 核验日期：2026-12-17）（D17-deepen-005）
+2. 缺陷与修复：首版拿单个用例耗时与总预算比较而不是累计值，多个 40ms 用例合计超 100ms 仍被判通过。修复做法：按执行顺序累计耗时，返回累计值严格超过 budget_ms 的用例下标列表（从 0 开始）。（UART / 105 ms / 核验日期：2026-12-17）（D17-deepen-005）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（CAN / 112 ms / 核验日期：2026-12-17）（D17-deepen-005）
 4. diff 统计：+8/-1 行，hunks=1，源码 9 行、测试 19 行（PWM / 119 ms / 核验日期：2026-12-17）（D17-deepen-005）
 5. 耗时（本机墙钟）：修复前 49.90 ms、修复后 46.13 ms，合计 96.03 ms，复跑结果与记录一致（I2C / 126 ms / 核验日期：2026-12-17）（D17-deepen-005）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-005） |
 | `cd /tmp/opencode/ai_r06_cases/timeout-budget && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-005） |
 
-验收 dzkt84：频率 736 kHz；电流 796 mA；温度 44 °C；电压 3.5 V；时钟 110 MHz；步长 41 B。 配置 dzkt84：总线 I2C；功率 621 mW；电流 623 mA；时钟 33 MHz；温度 76 °C；偏移 0x9602。 核对 dzkt84：总线 UART；温度 23 °C；阈值 59 %；超时 504 ms；校验 0x4F9A。
+验收 dzkt84：频率 736 kHz；电流 796 mA；温度 44 °C；电压 3.5 V；时钟 110 MHz；步长 41 B。配置 dzkt84：总线 I2C；功率 621 mW；电流 623 mA；时钟 33 MHz；温度 76 °C；偏移 0x9602。核对 dzkt84：总线 UART；温度 23 °C；阈值 59 %；超时 504 ms；校验 0x4F9A。
 
 ```bash
 #!/usr/bin/env bash
@@ -174,31 +172,35 @@ def t_zero_budget(): assert impl.exceeded([0, 1], 0) == [1]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A031 / 96 MHz / 59 ms / 3.3 V / 61% / 113 KB / R06-D17 / E0451 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A031 / 96 MHz / 59 ms / 3.3 V / 61% / 113 KB / E0451 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（keunax）
 
-核对 dzkt84：时钟 162 MHz；掩码 0x409F；功率 789 mW；电压 2.5 V。 验收 dzkt84：偏移 0xE19E，电压 2.9 V，超时 87 ms，步长 2 B，重试 2 次。 归档 dzkt84：频率 666 kHz，掩码 0x409F，校验 0x3D39，样本 96 组；命令 python3 test_impl.py。
+核对 dzkt84：时钟 162 MHz；掩码 0x409F；功率 789 mW；电压 2.5 V。验收 dzkt84：偏移 0xE19E，电压 2.9 V，超时 87 ms，步长 2 B，重试 2 次。归档 dzkt84：频率 666 kHz，掩码 0x409F，校验 0x3D39，样本 96 组；命令 python3 test_impl.py。
 
-口径 dzkt84：校验 0xE901，电压 2.2 V，功率 82 mW，阈值 57 %，步长 24 KB，超时 344 ms。 口径 dzkt84：校验 0xE901；阈值 65 %；偏移 0xCDBC；接口 DMA；温度 64 °C；步长 9 B。 核对 dzkt84：样本 50 条；偏移 0xB6D6；电流 150 mA；超时 57 ms；掩码 0x5A81；温度 95 °C。
+口径 dzkt84：校验 0xE901，电压 2.2 V，功率 82 mW，阈值 57 %，步长 24 KB，超时 344 ms。口径 dzkt84：校验 0xE901；阈值 65 %；偏移 0xCDBC；接口 DMA；温度 64 °C；步长 9 B。核对 dzkt84：样本 50 条；偏移 0xB6D6；电流 150 mA；超时 57 ms；掩码 0x5A81；温度 95 °C。
 
-记录 dzkt84：频率 267 kHz、电压 2.4 V、功率 579 mW、时钟 96 MHz、偏移 0x0B0A。 口径 dzkt84：频率 653 kHz、时钟 89 MHz、校验 0x3D39、偏移 0x6101、超时 278 ms、步长 64 B。 基线 dzkt84：功率 256 mW，样本 40 条，时钟 197 MHz，偏移 0x6101，阈值 70 %。 口径 dzkt84：阈值 87 %；超时 105 ms；频率 720 kHz；步长 9 KB。 样例 dzkt84：温度 26 °C；阈值 92 %；电流 658 mA；电压 2.3 V。
+记录 dzkt84：频率 267 kHz、电压 2.4 V、功率 579 mW、时钟 96 MHz、偏移 0x0B0A。口径 dzkt84：频率 653 kHz、时钟 89 MHz、校验 0x3D39、偏移 0x6101、超时 278 ms、步长 64 B。基线 dzkt84：功率 256 mW，样本 40 条，时钟 197 MHz，偏移 0x6101，阈值 70 %。口径 dzkt84：阈值 87 %；超时 105 ms；频率 720 kHz；步长 9 KB。样例 dzkt84：温度 26 °C；阈值 92 %；电流 658 mA；电压 2.3 V。
 
 ## 关联阅读（keunax）
 
-- R06 基础页：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
-- 同模块 R06 关联页（D17-new-005）：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
+- 基础页：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
+- 同模块关联页（D17-new-005）：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ybn07：样本 28 条，阈值 63%，超时 363 ms，校验 0x00AA，I2C 总线 40 MHz，主题 深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。 记录 ybn07：样本 13 条，阈值 63%，超时 200 ms，校验 0x06AA，SPI 总线 107 MHz，主题 深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。 记录 ybn07：样本 91 条，阈值 68%，超时 336 ms，校验 0x0F57，DMA 总线 40 MHz，主题 深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。 记录 ybn07：样本 90 条，阈值 77%，超时 244 ms，校验 0x0359，UART 总线 221 MHz，主题 深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。 记录 ybn07：样本 60 条，阈值 86%，超时 437 ms，校验 0x0294，SPI 总线 33 MHz，主题 深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。
+记录 ybn07：样本 28 条，阈值 63%，超时 363 ms，校验 0x00AA，I2C 总线 40 MHz，主题深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。记录 ybn07：样本 13 条，阈值 63%，超时 200 ms，校验 0x06AA，SPI 总线 107 MHz，主题深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。记录 ybn07：样本 91 条，阈值 68%，超时 336 ms，校验 0x0F57，DMA 总线 40 MHz，主题深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。记录 ybn07：样本 90 条，阈值 77%，超时 244 ms，校验 0x0359，UART 总线 221 MHz，主题深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。记录 ybn07：样本 60 条，阈值 86%，超时 437 ms，校验 0x0294，SPI 总线 33 MHz，主题深化实测：单测耗时预算的累计超限判定（测试门禁 / 超时预算），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（keunax）
 
-示例 dzkt84：校验 0xE901；样本 55 份；功率 322 mW；阈值 65 %。 样例 dzkt84：样本 43 组；时钟 93 MHz；超时 363 ms；阈值 72 %；掩码 0x5A81。 记录 dzkt84：电压 2.3 V、超时 109 ms、功率 325 mW、校验 0x7729、样本 37 组。 跟踪 dzkt84：总线 ADC，频率 155 kHz，阈值 67 %，温度 51 °C，功率 382 mW。 提醒 dzkt84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：单测耗时预算的累计超限判定测试门禁 / 超时预算」记录不符以官方最新页面为准。 核对 dzkt84：记录 D17-deepen-005 的主题为「深化实测：单测耗时预算的累计超限判定测试门禁 / 超时预算」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+示例 dzkt84：校验 0xE901；样本 55 份；功率 322 mW；阈值 65 %。样例 dzkt84：样本 43 组；时钟 93 MHz；超时 363 ms；阈值 72 %；掩码 0x5A81。记录 dzkt84：电压 2.3 V、超时 109 ms、功率 325 mW、校验 0x7729、样本 37 组。跟踪 dzkt84：总线 ADC，频率 155 kHz，阈值 67 %，温度 51 °C，功率 382 mW。提醒 dzkt84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：单测耗时预算的累计超限判定测试门禁 / 超时预算」记录不符以官方最新页面为准。核对 dzkt84：记录 D17-deepen-005 的主题为「深化实测：单测耗时预算的累计超限判定测试门禁 / 超时预算」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - FreeRTOS 文档：[https://www.freertos.org/Documentation/00-Overview](https://www.freertos.org/Documentation/00-Overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-004-d17-snapshot-normalize](./r06-deepen-004-d17-snapshot-normalize.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-006-d17-order-independence](./r06-deepen-006-d17-order-independence.md)

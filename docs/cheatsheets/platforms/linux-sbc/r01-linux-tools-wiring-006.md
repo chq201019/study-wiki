@@ -1,15 +1,13 @@
 ---
-title: "Linux pinmux/设备树/工具 模块接线速查表：L298N/TB6612 电机驱动（Raspberry Pi 4B/5 · R01-006）"
-description: "Linux pinmux/设备树/工具 模块接线速查表：L298N/TB6612 电机驱动；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具模块接线速查表：L298N/TB6612 电机驱动（Raspberry Pi 4B/5）"
+description: "Linux pinmux/设备树/工具模块接线速查表：L298N/TB6612 电机驱动；适用 Raspberry Pi 4B/5 与 libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Raspberry Pi 4B/5 / libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x"
@@ -20,9 +18,9 @@ sources:
   - "Linux pinmux/设备树/工具 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 模块接线速查表：L298N/TB6612 电机驱动（Raspberry Pi 4B/5 · R01-006）
+# Linux pinmux/设备树/工具模块接线速查表：L298N/TB6612 电机驱动（Raspberry Pi 4B/5）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表型号：Raspberry Pi 4B/5）｜ **SDK/工具链**：libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声与电流隔离；3.3V 逻辑兼容 TB6612；施工提示：软件 PWM 或硬件 PWM overlay；电源容量与保护；避免 GPIO 过流。
+1. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声与电流隔离；3.3V 逻辑兼容 TB6612；施工提示：软件 PWM 或硬件 PWM overlay；电源容量与保护；避免 GPIO 过流。
 2. **BME280/BMP280** 接线：VCC→3V3，GND→GND，SDA→I2C1（/dev/i2c-1），SCL→I2C1（/dev/i2c-1）；电平/上拉/供电约束：3.3V；地址 0x76/0x77；注意：i2c-tools 扫描；Python smbus2/Adafruit 库；5V 模块 I2C 上拉电平需确认；上电前用万用表核对 VCC-GND 不短路。
 3. **HX711 称重** — VCC→3.3V，GND→GND，DT→GPIO，SCK→GPIO；边界条件：模块逻辑 3.3V；AVDD 噪声敏感；易错点：Python 库 bit-bang GPIO；去抖/校准；实时性；首次接线先只接电源与地，确认无发热再接入信号线。
 4. **继电器模块**：推荐接线 VCC→5V，GND→GND，IN→GPIO（触发确认；部分 3.3V 可触发）；电气要求：继电器模块 5V；3.3V GPIO 可能不足以触发 5V 高电平输入模块，用 MOSFET/逻辑电平转换；施工提示：绝对不要用 3.3V GPIO 直接驱动继电器线圈；强电隔离；上电默认态。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 引脚与总线排查片段（R01）
+# Linux pinmux/设备树/工具 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-用于 Linux pinmux/设备树/工具 项目评审时，可按「L298N/TB6612 电机驱动」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 Raspberry Pi 4B/5 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 Linux pinmux/设备树/工具项目评审时，可按「L298N/TB6612 电机驱动」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 Raspberry Pi 4B/5 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：软件 PWM 或硬件 PWM overlay；电源容量与保护；避免 GPIO 过流。
 - 边界条件：3.3V；地址 0x76/0x77。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 Linux pinmux/设备树/工具对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「L298N/TB6612 电机驱动」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「L298N/TB6612 电机驱动」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「L298N/TB6612 电机驱动」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -91,7 +89,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - Linux kernel Documentation: gpio, pinctrl, devicetree, i2c, spi, serial（2026-12 核验）
 - Raspberry Pi / Rockchip / Allwinner / BeagleBone / Jetson 官方文档（2026-12 核验）
 - libgpiod v2.x Documentation & man pages (gpioinfo/gpioget/gpioset)
-- Linux pinmux/设备树/工具 硬件设计指南与模块数据手册（2026-12 核验）
+- Linux pinmux/设备树/工具硬件设计指南与模块数据手册（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-linux-tools-wiring-001](./r01-linux-tools-wiring-001.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具模块接线速查表：BME280/BMP280（Jetson](./r01-linux-tools-wiring-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对](./r01-other-sbc-api-001.md)

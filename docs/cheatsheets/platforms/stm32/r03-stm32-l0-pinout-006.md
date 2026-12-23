@@ -1,18 +1,16 @@
 ---
-title: "STM32L0 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（STM32L053R8T6 · R03-006）"
-description: "STM32L0 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射；适用 STM32L053R8T6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L0 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（STM32L053R8T6）"
+description: "STM32L0 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射；适用 STM32L053R8T6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-l0"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-l0"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / STM32L053R8T6 / STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L0 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（STM32L053R8T6 · R03-006）
+# STM32L0 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（STM32L053R8T6）
 
-> **适用型号/版本**：STM32L0（代表：STM32L053R8T6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：STM32L0（代表：STM32L053R8T6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **SPI SCK/MOSI/MISO/CS 引脚映射｜启动、调试与下载避让**：PB0/PB1（TIM3_CH3/CH4）、PB6/PB7（I2C1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake --build build --target firmware。
 7. **SPI SCK/MOSI/MISO/CS 引脚映射｜四类总线交叉复核**：同页还需复核 I2C：I2C1/I2C2（按型号）；UART：USART1/USART2/LPUART1（按型号）；CAN：无内置 CAN 控制器（SPI 外接 MCP2515 + CAN 收发器）；防止同一引脚被多总线/多外设占用。
 8. **SPI SCK/MOSI/MISO/CS 引脚映射｜典型模块引脚选择**：低功耗唤醒按键（EXTI + Stop）、ADC 光敏（PA1 ADC_IN1） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI SCK/MOSI/MISO/CS 引脚映射｜中断/DMA 引脚限制**：HAL_SPI_ErrorCallback() 与 SPI_CR1 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI SCK/MOSI/MISO/CS 引脚映射｜中断/DMA 引脚限制**：HAL_SPI_ErrorCallback 与 SPI_CR1 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI SCK/MOSI/MISO/CS 引脚映射｜封装/板卡差异**：同系列不同封装或板卡（Nucleo-L053R8 等）排针引出不同；以板级原理图和 ST RM0377 STM32L0x1/x2/x3 Reference Manual 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **SPI SCK/MOSI/MISO/CS 引脚映射｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI SCK/MOSI/MISO/CS 引脚映射｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32CubeL0 v1.12.x HAL/LL Drivers Documentation 与 ST STM32L0 系列 Errata（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L0 HAL · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · R03-006
+/* STM32Cube STM32L0 HAL · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · 
  * 主题: SPI SCK/MOSI/MISO/CS 引脚映射 | 适用: STM32L053R8T6 | SPI 模式 2 */
 #include "stm32l0xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32L053R8T6 的「SPI SCK/MOSI/MISO/CS 引脚映射」排查清单比对 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 与 SPI TFT（PA5/PA6/PA7），以免把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STM32L053R8T6 的「SPI SCK/MOSI/MISO/CS 引脚映射」排查清单比对 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 与 SPI TFT（PA5/PA6/PA7），以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI SCK/MOSI/MISO/CS 引脚映射」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（STM32L053R8T6）：围绕「SPI SCK/MOSI/MISO/CS 引脚映射」在 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并比对 `SPI_CR2` 的读回值。
-- 任务 B：以 SPI TFT（PA5/PA6/PA7） 作交叉排查，对照 `SPI_SR` 与 `SPI TFT（PA5/PA6/PA7）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 SPI TFT（PA5/PA6/PA7） 作交叉排查，对照 `SPI_SR` 与 `SPI TFT（PA5/PA6/PA7）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L053R8T6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 STM32L053R8T6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | STM32L0 | STM32L053R8T6
+#  复核命令单 | STM32L0 | STM32L053R8T6
 # 主题: SPI SCK/MOSI/MISO/CS 引脚映射 | 总线: SPI | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（PA5/PA6/PA7）；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） / SPI TFT（PA5/PA6/PA7） 复用与电平核对 | R03-006-P663 |
-| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x10；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual 读回 | R03-006-R517 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T431 |
-| 错误注入与恢复 | HAL_SPI_ERROR_CRC（CRC 校验失败） | 轮询超时 28 ms；清标志后重试并记录波形 | R03-006-E287 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler` | STM32L053R8T6；保留日志/抓包/寄存器读回 | R03-006-C793 |
+| 本页引脚组合 | SPI TFT（PA5/PA6/PA7）；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） / SPI TFT（PA5/PA6/PA7） 复用与电平核对 | |
+| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x10；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_CRC（CRC 校验失败） | 轮询超时 28 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler` | STM32L053R8T6；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：SPI TFT（PA5/PA6/PA7） → SPI_DR → HAL_SPI_ERROR_CRC（CRC 校验失败） → `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-stm32-l0-spi-0741；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x6D 0x3A 0x1D 0xBA` | SPI 命令/回读字节比对 | R03-006-V849 |
-| V2 | `0x9F 0xD9 0x8F 0x0E 0xF2` | SPI 命令/回读字节比对 | R03-006-V164 |
-| V3 | `0x9F 0x42 0x03 0xBC 0x8E` | SPI 命令/回读字节比对 | R03-006-V331 |
-| V4 | `0x9F 0x7A 0x43 0x97 0x72` | SPI 命令/回读字节比对 | R03-006-V173 |
-| V5 | `0x9F 0x20 0x29 0xE2 0xB6` | SPI 命令/回读字节比对 | R03-006-V071 |
-| V6 | `0x9F 0x2B 0xB2 0x78 0xC5` | SPI 命令/回读字节比对 | R03-006-V690 |
-| V7 | `0x9F 0xD9 0xAF 0xDB 0x94` | SPI 命令/回读字节比对 | R03-006-V591 |
-| V8 | `0x9F 0x0B 0xDF 0x07 0xB1` | SPI 命令/回读字节比对 | R03-006-V836 |
+| V1 | `0x9F 0x6D 0x3A 0x1D 0xBA` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xD9 0x8F 0x0E 0xF2` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x42 0x03 0xBC 0x8E` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x7A 0x43 0x97 0x72` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x20 0x29 0xE2 0xB6` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x2B 0xB2 0x78 0xC5` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xD9 0xAF 0xDB 0x94` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x0B 0xDF 0x07 0xB1` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x10; SPEED=300000; BITRATE=250k; SAMPLE=82; TIMEOUT_MS=28
-echo 'R03-006 spi stm32-l0 774036'
+echo ' spi stm32-l0 774036'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-006 spi stm32-l0 774036'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-stm32-l0-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-stm32-l0-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l0-pinout-001.md)
+- [上一轮同类速查表](./r02-stm32-l0-pinout-006.md)
+
+---
+
+**上一篇**：[STM32L0 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气（STM32L031](./r03-stm32-l0-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 移植/验证速查表：从 STM32F3 迁到 STM32L0——UART RS48](./r03-stm32-l0-porting-001.md)

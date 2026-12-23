@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 位定时/采样点计算命令（ESP32-H2-DevKitM-1 · R03-014）"
-description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 位定时/采样点计算命令；适用 ESP32-H2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 位定时/采样点计算命令（ESP32-H2-DevKitM-1）"
+description: "ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 位定时/采样点计算命令；适用 ESP32-H2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-others"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2-DevKitM-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 位定时/采样点计算命令（ESP32-H2-DevKitM-1 · R03-014）
+# ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 位定时/采样点计算命令（ESP32-H2-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-H2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-014
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-H2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 4. **CAN 位定时/采样点计算命令｜目标/总线设置**：写代码前先锁定 idf.py set-target esp32p4 相应的 CAN 外设启用、引脚与时钟设置；CNF3、TXB0CTRL 在菜单/设备树/初始化代码中核实。
 5. **CAN 位定时/采样点计算命令｜构建与烧录命令**：idf.py -p /dev/ttyACM0 flash monitor；esptool.py --chip esp32c5 chip_id。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **CAN 位定时/采样点计算命令｜调试与寄存器查看**：idf.py --version；用调试器 halt 后读 CNF3 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **CAN 位定时/采样点计算命令｜抓包与波形测试**：C2/C5/C61/H2/P4 的 CAN 能力差异大：先查 ESP-IDF v5.5.x target 支持表与相应 TRM，再选内置控制器或 SPI 外接 MCP2515；用示波器/逻辑分析仪/SDK 监视器比对 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 与 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **CAN 位定时/采样点计算命令｜抓包与波形测试**：C2/C5/C61/H2/P4 的 CAN 能力差异大：先查 ESP-IDF v5.5.x target 支持表与相应 TRM，再选内置控制器或 SPI 外接 MCP2515；用示波器/逻辑分析仪/SDK 监视器比对 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器与 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器的波形、ACK/NACK、CS 与波特率/位定时。
 8. **CAN 位定时/采样点计算命令｜日志与错误定位**：CANINTF.TX0IF/RX0IF 未清导致中断重复；EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **CAN 位定时/采样点计算命令｜四类总线命令交叉复核**：同页还需比对 I2C：idf.py set-target esp32p4；SPI：idf.py build；UART：idf.py -p /dev/ttyACM0 flash monitor；切换总线时查明引脚复用、时钟与电源域无冲突。
 10. **CAN 位定时/采样点计算命令｜批量复现与回归**：把 idf.py -p /dev/ttyACM0 flash monitor 与设置版本写入脚本/CI，保存 idf.py set-target esp32p4 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 位定时/采样点计算命令） | `idf.py set-target esp32p4` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-014 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 位定时/采样点计算命令） | `idf.py build` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-014 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 位定时/采样点计算命令） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-014 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 位定时/采样点计算命令） | `esptool.py --chip esp32c5 chip_id` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-014 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 位定时/采样点计算命令） | `idf.py --version` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | R03-014 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 位定时/采样点计算命令） | `idf.py set-target esp32p4` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 位定时/采样点计算命令） | `idf.py build` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 位定时/采样点计算命令） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 位定时/采样点计算命令） | `esptool.py --chip esp32c5 chip_id` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 位定时/采样点计算命令） | `idf.py --version` | ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） | 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-014 · ESP32-C2/C5/C61/H2/P4 · CAN 工具链 | 核验日期 2026-12-16
+#  · ESP32-C2/C5/C61/H2/P4 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c5 chip_id
@@ -73,12 +71,12 @@ esptool.py --chip esp32h2 read_mac
 riscv32-esp-elf-gdb build/app.elf
 idf.py --version
 idf.py set-target esp32c2
-echo 'verify R03-014 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C2/C5/C61/H2/P4（ESP32-H2-DevKitM-1）的「CAN 位定时/采样点计算命令」场景，先锁定焦点资源 idf.py set-target esp32p4 与 idf.py -p /dev/ttyACM0 flash monitor，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-C2/C5/C61/H2/P4（ESP32-H2-DevKitM-1）的「CAN 位定时/采样点计算命令」场景，先锁定焦点资源 idf.py set-target esp32p4 与 idf.py -p /dev/ttyACM0 flash monitor，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-014 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 位定时/采样点计算命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-014）
+## 总线实作任务单
 
 - 任务 A（ESP32-H2-DevKitM-1）：围绕「CAN 位定时/采样点计算命令」在 idf.py set-target esp32p4 上搭建最小测试，记录 `idf.py build` 的输出，并查验 `CNF3` 的读回值。
-- 任务 B：以 idf.py -p /dev/ttyACM0 flash monitor 作交叉查验，对照 `TXB0CTRL` 与 `CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器` 查验波形、电平与状态标志，记录 R03-014 实测数据。
+- 任务 B：以 idf.py -p /dev/ttyACM0 flash monitor 作交叉查验，对照 `TXB0CTRL` 与 `CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c5 chip_id` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-H2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-014｜核验人/日期：______。
+- 验收记录：型号 ESP32-H2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-014 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-H2-DevKitM-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-H2-DevKitM-1
 # 主题: CAN 位定时/采样点计算命令 | 总线: CAN | 焦点: idf.py set-target esp32p4
 idf.py set-target esp32c2
 idf.py set-target esp32c5
 idf.py set-target esp32h2
 idf.py set-target esp32p4
-echo 'verify R03-014 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 | idf.py set-target esp32p4 / idf.py -p /dev/ttyACM0 flash monitor 复用与电平核对 | R03-014-P110 |
-| 寄存器与标志 | CNF3 / RXB0CTRL | 示例地址 0x2B；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-014-R873 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-014-T024 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致中断重复 | 轮询超时 47 ms；清标志后重试并记录波形 | R03-014-E195 |
-| 复核命令与证据 | `esptool.py --chip esp32c5 chip_id` | ESP32-H2-DevKitM-1；保留日志/抓包/寄存器读回 | R03-014-C016 |
+| 本页引脚组合 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 | idf.py set-target esp32p4 / idf.py -p /dev/ttyACM0 flash monitor 复用与电平核对 | |
+| 寄存器与标志 | CNF3 / RXB0CTRL | 示例地址 0x2B；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致中断重复 | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32c5 chip_id` | ESP32-H2-DevKitM-1；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 → CNF3 → CANINTF.TX0IF/RX0IF 未清导致中断重复 → `esptool.py --chip esp32c5 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-014-esp32-others-can-0859；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x669 DLC=4 04 D9 77 8D 66` | CAN 2.0B 收发抓包比对 | R03-014-V879 |
-| V2 | `ID 0x503 DLC=4 19 85 C2 29 8D` | CAN 2.0B 收发抓包比对 | R03-014-V239 |
-| V3 | `ID 0x505 DLC=8 5E 5F 6A B8 6B` | CAN 2.0B 收发抓包比对 | R03-014-V421 |
-| V4 | `ID 0x681 DLC=3 7D EA DA A1 9E` | CAN 2.0B 收发抓包比对 | R03-014-V664 |
-| V5 | `ID 0x55F DLC=1 B8 F5 4F F6 8D` | CAN 2.0B 收发抓包比对 | R03-014-V610 |
-| V6 | `ID 0x491 DLC=2 BE A1 03 FD FB` | CAN 2.0B 收发抓包比对 | R03-014-V890 |
-| V7 | `ID 0x1AC DLC=7 A8 0A EF 70 22` | CAN 2.0B 收发抓包比对 | R03-014-V421 |
-| V8 | `ID 0x688 DLC=4 03 52 DF E3 F5` | CAN 2.0B 收发抓包比对 | R03-014-V308 |
+| V1 | `ID 0x669 DLC=4 04 D9 77 8D 66` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x503 DLC=4 19 85 C2 29 8D` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x505 DLC=8 5E 5F 6A B8 6B` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x681 DLC=3 7D EA DA A1 9E` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x55F DLC=1 B8 F5 4F F6 8D` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x491 DLC=2 BE A1 03 FD FB` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x1AC DLC=7 A8 0A EF 70 22` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x688 DLC=4 03 52 DF E3 F5` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-014 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2B; SPEED=300000; BITRATE=375k; SAMPLE=85; TIMEOUT_MS=47
-echo 'R03-014 can esp32-others 805599'
+echo ' can esp32-others 805599'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-014 can esp32-others 805599'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-esp32-others-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-toolchain-001.md)
+- [上一轮同类速查表](./r02-esp32-others-toolchain-014.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 工具链命令速查表：CAN 2.0B 配置与 mtu](./r03-esp32-others-toolchain-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP3](./r03-esp32-others-wiring-001.md)

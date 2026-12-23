@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：HAL mock 检查清单"
-description: "HAL mock 检查清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "hal"]
+description: "HAL mock 检查清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "hal"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：HAL mock 检查清单
 
-跟踪 vavn83：时钟 86 MHz；电压 3.4 V；频率 505 kHz；阈值 73 %。 验收 vavn83：温度 30 °C；阈值 71 %；电压 2.5 V；电流 261 mA；步长 26 B；主题 HAL mock 检查清单。 示例 vavn83：步长 22 B；掩码 0x6DE0；校验 0x8EE8；温度 81 °C。
+跟踪 vavn83：时钟 86 MHz；电压 3.4 V；频率 505 kHz；阈值 73 %。验收 vavn83：温度 30 °C；阈值 71 %；电压 2.5 V；电流 261 mA；步长 26 B；主题 HAL mock 检查清单。示例 vavn83：步长 22 B；掩码 0x6DE0；校验 0x8EE8；温度 81 °C。
 
 ## 适用范围与核验口径（whpqoe）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 vavn83：接口 DMA，样本 85 组，总线 ADC，时钟 206 MHz，步长 23 B。 配置 vavn83：样本 49 份，频率 582 kHz，偏移 0x1A4A，电压 3.6 V。 样例 vavn83：温度 67 °C；功率 427 mW；步长 46 B；掩码 0xF9DC；总线 ADC。
+验收 vavn83：接口 DMA，样本 85 组，总线 ADC，时钟 206 MHz，步长 23 B。配置 vavn83：样本 49 份，频率 582 kHz，偏移 0x1A4A，电压 3.6 V。样例 vavn83：温度 67 °C；功率 427 mW；步长 46 B；掩码 0xF9DC；总线 ADC。
 
 ## 核心要点（8 条）（whpqoe）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-004） |
 | `python3 scripts/check_checklist.py --file hal-mock-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-004） |
 
-对照 vavn83：偏移 0x4567、接口 PWM、温度 71 °C、掩码 0xF9DC、超时 301 ms。 记录 vavn83：时钟 40 MHz，样本 108 份，校验 0x8EE8，电压 2.8 V，总线 I2C，接口 GPIO。 归档 vavn83：时钟 100 MHz，接口 PWM，超时 493 ms，偏移 0x7276，电流 470 mA，校验 0x5E2F。
+对照 vavn83：偏移 0x4567、接口 PWM、温度 71 °C、掩码 0xF9DC、超时 301 ms。记录 vavn83：时钟 40 MHz，样本 108 份，校验 0x8EE8，电压 2.8 V，总线 I2C，接口 GPIO。归档 vavn83：时钟 100 MHz，接口 PWM，超时 493 ms，偏移 0x7276，电流 470 mA，校验 0x5E2F。
 
 ```markdown
 # 清单模板：HAL mock 检查清单（D18-new-004）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070CF / 72 MHz / 217 ms / 3.4 V / 62% / 271 KB / R06-D18 / E0802 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070CF / 72 MHz / 217 ms / 3.4 V / 62% / 271 KB / E0802 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（whpqoe）
 
-归档 vavn83：温度 50 °C；总线 PWM；偏移 0x1A4A；步长 7 KB；频率 791 kHz；样本 52 条。 对照 vavn83：重试 4 轮；温度 67 °C；步长 24 KB；超时 411 ms。 记录 vavn83：时钟 135 MHz；电流 800 mA；总线 ADC；偏移 0x7276；步长 30 B；命令 cp templates/test-plan.md docs/test-plan.md。
+归档 vavn83：温度 50 °C；总线 PWM；偏移 0x1A4A；步长 7 KB；频率 791 kHz；样本 52 条。对照 vavn83：重试 4 轮；温度 67 °C；步长 24 KB；超时 411 ms。记录 vavn83：时钟 135 MHz；电流 800 mA；总线 ADC；偏移 0x7276；步长 30 B；命令 cp templates/test-plan.md docs/test-plan.md。
 
-对照 vavn83：超时 144 ms；阈值 78 %；掩码 0x8670；总线 PWM；频率 733 kHz；接口 ADC。 核对 vavn83：时钟 61 MHz，超时 179 ms，样本 59 份，掩码 0xF9DC，电压 3.2 V，偏移 0x48A0。 基线 vavn83：接口 ADC，电压 2.5 V，重试 4 轮，超时 480 ms，电流 423 mA。
+对照 vavn83：超时 144 ms；阈值 78 %；掩码 0x8670；总线 PWM；频率 733 kHz；接口 ADC。核对 vavn83：时钟 61 MHz，超时 179 ms，样本 59 份，掩码 0xF9DC，电压 3.2 V，偏移 0x48A0。基线 vavn83：接口 ADC，电压 2.5 V，重试 4 轮，超时 480 ms，电流 423 mA。
 
-验收 vavn83：阈值 76 %；接口 SPI；电压 2.3 V；总线 UART。 对照 vavn83：频率 778 kHz，超时 551 ms，样本 79 条，温度 75 °C，功率 104 mW。 基线 vavn83：频率 239 kHz、步长 7 KB、时钟 73 MHz、总线 ADC。 口径 vavn83：电压 1.8 V，阈值 77 %，时钟 28 MHz，校验 0x3027，样本 50 组，频率 623 kHz。 记录 vavn83：电压 2.6 V；掩码 0x6DE0；阈值 78 %；接口 CAN；重试 1 轮。
+验收 vavn83：阈值 76 %；接口 SPI；电压 2.3 V；总线 UART。对照 vavn83：频率 778 kHz，超时 551 ms，样本 79 条，温度 75 °C，功率 104 mW。基线 vavn83：频率 239 kHz、步长 7 KB、时钟 73 MHz、总线 ADC。口径 vavn83：电压 1.8 V，阈值 77 %，时钟 28 MHz，校验 0x3027，样本 50 组，频率 623 kHz。记录 vavn83：电压 2.6 V；掩码 0x6DE0；阈值 78 %；接口 CAN；重试 1 轮。
 
 ## 关联阅读（whpqoe）
 
-- R06 配套深化页：[r06-deepen-004-hal-mock-checklist.md](r06-deepen-004-hal-mock-checklist.md)
-- 同模块 R06 关联页（D18-new-003）：[r06-003-rtos-acceptance-checklist.md](r06-003-rtos-acceptance-checklist.md)
+- 配套深化页：[r06-deepen-004-hal-mock-checklist.md](r06-deepen-004-hal-mock-checklist.md)
+- 同模块关联页（D18-new-003）：[r06-003-rtos-acceptance-checklist.md](r06-003-rtos-acceptance-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（whpqoe）
 
-基线 vavn83：校验 0x884D；重试 6 轮；温度 73 °C；偏移 0x7276。 口径 vavn83：样本 17 条，校验 0xA006，总线 GPIO，电流 744 mA。 基线 vavn83：时钟 229 MHz，超时 243 ms，电流 133 mA，校验 0x3027，功率 535 mW。 示例 vavn83：接口 PWM，电流 417 mA，电压 2.3 V，总线 UART，重试 6 次，超时 531 ms。 提醒 vavn83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL mock 检查清单」记录不符以官方最新页面为准。 核对 vavn83：记录 D18-new-004 的主题为「HAL mock 检查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+基线 vavn83：校验 0x884D；重试 6 轮；温度 73 °C；偏移 0x7276。口径 vavn83：样本 17 条，校验 0xA006，总线 GPIO，电流 744 mA。基线 vavn83：时钟 229 MHz，超时 243 ms，电流 133 mA，校验 0x3027，功率 535 mW。示例 vavn83：接口 PWM，电流 417 mA，电压 2.3 V，总线 UART，重试 6 次，超时 531 ms。提醒 vavn83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HAL mock 检查清单」记录不符以官方最新页面为准。核对 vavn83：记录 D18-new-004 的主题为「HAL mock 检查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：RTOS 验收清单](./r06-003-rtos-acceptance-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：属性测试模板](./r06-005-property-test-template.md)

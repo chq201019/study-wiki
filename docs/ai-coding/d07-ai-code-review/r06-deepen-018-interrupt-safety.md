@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：中断上下文安全——R06 失败案例、复现验证与清单"
-description: "中断上下文安全：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "interrupt", "deepen"]
+title: "深化：AI 辅助代码审查：中断上下文安全—— 失败案例、复现验证与清单"
+description: "中断上下文安全：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "interrupt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-018-interrupt-safety.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：中断上下文安全——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：中断上下文安全—— 失败案例、复现验证与清单
 
-基线 hfbp60：总线 CAN、温度 16 °C、掩码 0x5BBB、偏移 0x8EE9。 验收 hfbp60：超时 492 ms，时钟 43 MHz，温度 25 °C，接口 ADC；主题 中断上下文安全。 验收 hfbp60：步长 44 B，校验 0x6BAF，频率 47 kHz，超时 400 ms。
+基线 hfbp60：总线 CAN、温度 16 °C、掩码 0x5BBB、偏移 0x8EE9。验收 hfbp60：超时 492 ms，时钟 43 MHz，温度 25 °C，接口 ADC；主题中断上下文安全。验收 hfbp60：步长 44 B，校验 0x6BAF，频率 47 kHz，超时 400 ms。
 
 ## 适用范围与核验口径（gruocv）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 hfbp60：接口 GPIO；超时 44 ms；功率 357 mW；频率 774 kHz；掩码 0x09D5；样本 98 组。 口径 hfbp60：温度 61 °C、阈值 90 %、掩码 0x5BBB、步长 58 B。 归档 hfbp60：校验 0x211F；总线 I2C；温度 43 °C；频率 255 kHz；时钟 160 MHz。
+记录 hfbp60：接口 GPIO；超时 44 ms；功率 357 mW；频率 774 kHz；掩码 0x09D5；样本 98 组。口径 hfbp60：温度 61 °C、阈值 90 %、掩码 0x5BBB、步长 58 B。归档 hfbp60：校验 0x211F；总线 I2C；温度 43 °C；频率 255 kHz；时钟 160 MHz。
 
 ## 核心要点（8 条）（gruocv）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-018） |
 | `git diff --unified=0 -- src/ \| head -90` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-018） |
 
-跟踪 hfbp60：频率 656 kHz，掩码 0x027E，偏移 0x4F92，阈值 63 %。 记录 hfbp60：样本 63 组，接口 PWM，时钟 175 MHz，超时 291 ms，功率 837 mW。 复核 hfbp60：重试 5 次、温度 65 °C、阈值 95 %、校验 0x145A、步长 52 B、频率 28 kHz。
+跟踪 hfbp60：频率 656 kHz，掩码 0x027E，偏移 0x4F92，阈值 63 %。记录 hfbp60：样本 63 组，接口 PWM，时钟 175 MHz，超时 291 ms，功率 837 mW。复核 hfbp60：重试 5 次、温度 65 °C、阈值 95 %、校验 0x145A、步长 52 B、频率 28 kHz。
 
 ```python
 # 主题：中断上下文安全（D07-deepen-018）
@@ -141,27 +139,31 @@ def test_review_interrupt_safety(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000701C / 72 MHz / 38 ms / 3.4 V / 90% / 92 KB / R06-D07 / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000701C / 72 MHz / 38 ms / 3.4 V / 90% / 92 KB / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gruocv）
 
-口径 hfbp60：总线 DMA，温度 90 °C，接口 SPI，超时 292 ms。 口径 hfbp60：总线 I2C，步长 44 KB，频率 215 kHz，掩码 0x3D09，时钟 152 MHz，偏移 0x2A28。 基线 hfbp60：接口 ADC、校验 0x6BAF、样本 41 组、阈值 65 %；命令 git diff --unified=0。
+口径 hfbp60：总线 DMA，温度 90 °C，接口 SPI，超时 292 ms。口径 hfbp60：总线 I2C，步长 44 KB，频率 215 kHz，掩码 0x3D09，时钟 152 MHz，偏移 0x2A28。基线 hfbp60：接口 ADC、校验 0x6BAF、样本 41 组、阈值 65 %；命令 git diff --unified=0。
 
-对照 hfbp60：阈值 91 %；电压 3.3 V；偏移 0x4F92；掩码 0x3D09；重试 1 次。 配置 hfbp60：阈值 71 %，超时 572 ms，总线 CAN，频率 290 kHz，校验 0x0540。 跟踪 hfbp60：重试 2 次，超时 67 ms，掩码 0x5BBB，电压 1.9 V，电流 328 mA。
+对照 hfbp60：阈值 91 %；电压 3.3 V；偏移 0x4F92；掩码 0x3D09；重试 1 次。配置 hfbp60：阈值 71 %，超时 572 ms，总线 CAN，频率 290 kHz，校验 0x0540。跟踪 hfbp60：重试 2 次，超时 67 ms，掩码 0x5BBB，电压 1.9 V，电流 328 mA。
 
-样例 hfbp60：步长 29 KB，总线 SPI，偏移 0x4F92，电流 95 mA，电压 2.3 V。 基线 hfbp60：偏移 0x3EB5、掩码 0x027E、总线 SPI、电流 227 mA、步长 37 KB。 对照 hfbp60：温度 68 °C，时钟 207 MHz，功率 348 mW，频率 182 kHz。 口径 hfbp60：阈值 87 %；频率 31 kHz；电压 2.9 V；掩码 0x3D09。 基线 hfbp60：步长 50 B；超时 382 ms；功率 130 mW；接口 I2C。
+样例 hfbp60：步长 29 KB，总线 SPI，偏移 0x4F92，电流 95 mA，电压 2.3 V。基线 hfbp60：偏移 0x3EB5、掩码 0x027E、总线 SPI、电流 227 mA、步长 37 KB。对照 hfbp60：温度 68 °C，时钟 207 MHz，功率 348 mW，频率 182 kHz。口径 hfbp60：阈值 87 %；频率 31 kHz；电压 2.9 V；掩码 0x3D09。基线 hfbp60：步长 50 B；超时 382 ms；功率 130 mW；接口 I2C。
 
 ## 关联阅读（gruocv）
 
-- R06 基础页：[r06-018-interrupt-safety.md](r06-018-interrupt-safety.md)
-- 同模块 R06 关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
+- 基础页：[r06-018-interrupt-safety.md](r06-018-interrupt-safety.md)
+- 同模块关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gruocv）
 
-口径 hfbp60：掩码 0x9AB4；超时 280 ms；阈值 93 %；频率 633 kHz；电流 31 mA；步长 10 KB。 口径 hfbp60：频率 284 kHz，掩码 0x027E，电流 822 mA，样本 50 份。 对照 hfbp60：样本 79 条，重试 3 次，温度 68 °C，接口 PWM，电流 569 mA。 样例 hfbp60：功率 316 mW，频率 724 kHz，阈值 65 %，总线 I2C，接口 PWM。 提醒 hfbp60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断上下文安全」记录不符以官方最新页面为准。 核对 hfbp60：记录 D07-deepen-018 的主题为「中断上下文安全」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 hfbp60：掩码 0x9AB4；超时 280 ms；阈值 93 %；频率 633 kHz；电流 31 mA；步长 10 KB。口径 hfbp60：频率 284 kHz，掩码 0x027E，电流 822 mA，样本 50 份。对照 hfbp60：样本 79 条，重试 3 次，温度 68 °C，接口 PWM，电流 569 mA。样例 hfbp60：功率 316 mW，频率 724 kHz，阈值 65 %，总线 I2C，接口 PWM。提醒 hfbp60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断上下文安全」记录不符以官方最新页面为准。核对 hfbp60：记录 D07-deepen-018 的主题为「中断上下文安全」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：寄存器访问与 volatile—— 失败案例、复现验证与清单](./r06-deepen-017-register-access.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：DMA 与 Cache 一致性—— 失败案例、复现验证与清单](./r06-deepen-019-dma-cache.md)

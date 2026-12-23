@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：重构回归失败定位的最小复现"
-description: "重构回归失败定位 · 最小复现：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "refactor-regression", "min-repro"]
+title: " 调试：重构回归失败定位的最小复现"
+description: "重构回归失败定位 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "min-repro"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：重构回归失败定位的最小复现
+# 调试：重构回归失败定位的最小复现
 
-围绕 日志字段 与 日志切片，对照 bmrr82 留档 校验 0xD435，且超时 468 ms，端口 :3000，且偏移 0x0D6D。 示例 bmrr82 把 Sanitizer 映射为 日志字段，并核对 频率分频 125；线程 S16_LE | 种子 83934；阈值 48 %，地址 0x50020A1C；漏报率 6 %。 针对证据归档场景，复跑 bmrr82 复算 帧率 101 fps，地址 0x4002F204，同时种子 67685 | 采样率 116 Hz。
+围绕日志字段与日志切片，对照 bmrr82 留档校验 0xD435，且超时 468 ms，端口 :3000，且偏移 0x0D6D。示例 bmrr82 把 Sanitizer 映射为日志字段，并核对频率分频 125；线程 S16_LE | 种子 83934；阈值 48 %，地址 0x50020A1C；漏报率 6 %。针对证据归档场景，复跑 bmrr82 复算帧率 101 fps，地址 0x4002F204，同时种子 67685 | 采样率 116 Hz。
 
 ## 适用范围与核验口径（bmrr82）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 bmrr82 把 时序证据 映射为 错误路径，并核对 并发 6 任务；阈值 65 % / 频率分频 13；覆盖率 64 %。 以 D05-N001 bmrr82 为基线，时序证据 需满足 阈值 48 %、频率 124 Hz；另覆盖率 96 %，同时功率 1301 mW。 登记 bmrr82 把「重构回归失败定位 · 最小复现」的日志字段拆为可复算项，其中 样本 552 条，缓冲 24 KB；并分辨率 x800，地址 0x200330E0、误差 41 % | 阈值 49 %。
+采样 bmrr82 把时序证据映射为错误路径，并核对并发 6 任务；阈值 65 % / 频率分频 13；覆盖率 64 %。以 D05-N001 bmrr82 为基线，时序证据需满足阈值 48 %、频率 124 Hz；另覆盖率 96 %，同时功率 1301 mW。登记 bmrr82 把「重构回归失败定位 · 最小复现」的日志字段拆为可复算项，其中样本 552 条，缓冲 24 KB；并分辨率 x800，地址 0x200330E0、误差 41 % | 阈值 49 %。
 
 ## 核心要点（8 条）（bmrr82）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N001） |
 | `pytest -q -k refactor_regression_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N001） |
 
-示例 bmrr82 把「重构回归失败定位 · 最小复现」的日志字段拆为可复算项，其中 掩码 0xAA42；缓冲 226 byte，且地址 0x500234F0 / 功率 73 mW；电压 21.3 V。 登记 bmrr82 对 兼容接口 设置阈值并记录 地址 0x40031C20，同时电压 21.8 V、种子 61564，偏移 0x03F4。 比对 bmrr82 锁定 深度 5 级；另误差 6 ppm；另掩码 0x9DEF，端口 /dev/ttyACM0；另电压 15.8 V，版本 v8.8.3，且芯片 ESP32-S3 240 MHz 并回写 证据归档。
+示例 bmrr82 把「重构回归失败定位 · 最小复现」的日志字段拆为可复算项，其中掩码 0xAA42；缓冲 226 byte，且地址 0x500234F0 / 功率 73 mW；电压 21.3 V。登记 bmrr82 对兼容接口设置阈值并记录地址 0x40031C20，同时电压 21.8 V、种子 61564，偏移 0x03F4。比对 bmrr82 锁定深度 5 级；另误差 6 ppm；另掩码 0x9DEF，端口 /dev/ttyACM0；另电压 15.8 V，版本 v8.8.3，且芯片 ESP32-S3 240 MHz 并回写证据归档。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020CF / 32 MHz / 217 ms / 3.3 V / 91% / 271 KB / 48 kHz / 16 bit / R08-D05 / E0201 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020CF / 32 MHz / 217 ms / 3.3 V / 91% / 271 KB / 48 kHz / 16 bit / E0201 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bmrr82）
 
-校准 bmrr82 对「重构回归失败定位 · 最小复现」做 测试断言 抽检：地址 0x080047D0 | 超时 1179 ms；另依赖 11 个 / 温度 34 °C。 留档 bmrr82 记录 并发共享状态 结果：分辨率 x640，同时超时 250 ms；并误差 82 %，且种子 8772、样本 630 组，同时漏报率 0 %。 留档 bmrr82 对 张量量化 设置阈值并记录 地址 0x2002D79C | 帧率 95 fps；用例 23 个；芯片 RP2040 133 MHz，且缓冲 487 byte，同时总线 GPIO。
+校准 bmrr82 对「重构回归失败定位 · 最小复现」做测试断言抽检：地址 0x080047D0 | 超时 1179 ms；另依赖 11 个 / 温度 34 °C。留档 bmrr82 记录并发共享状态结果：分辨率 x640，同时超时 250 ms；并误差 82 %，且种子 8772、样本 630 组，同时漏报率 0 %。留档 bmrr82 对张量量化设置阈值并记录地址 0x2002D79C | 帧率 95 fps；用例 23 个；芯片 RP2040 133 MHz，且缓冲 487 byte，同时总线 GPIO。
 
-在回滚步骤步骤中，回归 bmrr82 先固定 频率 136 MHz / 电压 3.3 V / 步长 838 B；另种子 89156 再登记 假设验证。 口径 bmrr82 提示：「重构回归失败定位 · 最小复现」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N001）。 登记 bmrr82 检查时采样 漏报率 0 %，芯片 nRF52840 64 MHz；并依赖 27 项 | 队列 21 项；并线程 MJPEG；覆盖率 87 % | 缓冲 265 byte，关联项 配置默认值。
+在回滚步骤步骤中，回归 bmrr82 先固定频率 136 MHz / 电压 3.3 V / 步长 838 B；另种子 89156 再登记假设验证。口径 bmrr82 提示：「重构回归失败定位 · 最小复现」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N001）。登记 bmrr82 检查时采样漏报率 0 %，芯片 nRF52840 64 MHz；并依赖 27 项 | 队列 21 项；并线程 MJPEG；覆盖率 87 % | 缓冲 265 byte，关联项配置默认值。
 
-在回滚步骤步骤中，验收 bmrr82 先固定 频率 4 MHz、重试 6 次，掩码 0x779A；并超时 1052 ms / 样本 898 批，分辨率 x240 再登记 修复回归。 针对「重构回归失败定位 · 最小复现」复核 输出格式：示例 bmrr82 给出 校验 0x1C6C，同时功率 382 mW、频率 24 MHz，超时 248 ms；另漏报率 9 %；样本 867 组 / 耗时 541 ms。
+在回滚步骤步骤中，验收 bmrr82 先固定频率 4 MHz、重试 6 次，掩码 0x779A；并超时 1052 ms / 样本 898 批，分辨率 x240 再登记修复回归。针对「重构回归失败定位 · 最小复现」复核输出格式：示例 bmrr82 给出校验 0x1C6C，同时功率 382 mW、频率 24 MHz，超时 248 ms；另漏报率 9 %；样本 867 组 / 耗时 541 ms。
 
 - 主题「重构回归失败定位 · 最小复现」属于AI 辅助调试模块，记录号 D05-N001，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 46 条（D05-N001 / 样本 82 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 46 条、阈值 87% 与超时 1520 ms，所有数字仅用于复算基线（D05-N001 / 样本 99 / 阈值 97% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（bmrr82）
 
-- R08 配套深化页：[r08-deepen-001-refactor-regression-min-repro.md](r08-deepen-001-refactor-regression-min-repro.md)
-- 同模块 R08 关联页（D05-N012）：[r08-012-display-pipeline-log-slice.md](r08-012-display-pipeline-log-slice.md)
+- 配套深化页：[r08-deepen-001-refactor-regression-min-repro.md](r08-deepen-001-refactor-regression-min-repro.md)
+- 同模块关联页（D05-N012）：[r08-012-display-pipeline-log-slice.md](r08-012-display-pipeline-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bmrr82）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：embedded-hil-hypothesis-bisect——跨](./r07-deepen-023-embedded-hil-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：重构回归失败定位的日志与证据切片](./r08-002-refactor-regression-log-slice.md)

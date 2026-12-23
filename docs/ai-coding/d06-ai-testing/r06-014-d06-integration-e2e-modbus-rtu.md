@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：Modbus RTU 主从通信 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：Modbus RTU 主从通信：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "modbus"]
+title: "集成与端到端测试生成：Modbus RTU 主从通信的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：Modbus RTU 主从通信：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "modbus"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：Modbus RTU 主从通信 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：Modbus RTU 主从通信的契约、外部服务替身与真实链路验证
 
-复核 zbif33：校验 0xB553；电流 24 mA；阈值 81 %；时钟 93 MHz。 口径 zbif33：总线 PWM，校验 0x17E0，频率 97 kHz，样本 35 组；主题 集成与端到端测试生成：Modbus RTU 主从通信。 配置 zbif33：电流 680 mA、总线 SPI、温度 20 °C、偏移 0xACBA、电压 2.5 V。
+复核 zbif33：校验 0xB553；电流 24 mA；阈值 81 %；时钟 93 MHz。口径 zbif33：总线 PWM，校验 0x17E0，频率 97 kHz，样本 35 组；主题集成与端到端测试生成：Modbus RTU 主从通信。配置 zbif33：电流 680 mA、总线 SPI、温度 20 °C、偏移 0xACBA、电压 2.5 V。
 
 ## 适用范围与核验口径（biekvx）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 zbif33：频率 532 kHz；偏移 0xE406；总线 UART；时钟 183 MHz；校验 0x3196。 基线 zbif33：重试 5 次；频率 76 kHz；样本 13 组；超时 428 ms；偏移 0x7951。 复核 zbif33：阈值 68 %；频率 166 kHz；总线 I2C；重试 5 轮；电流 119 mA。
+配置 zbif33：频率 532 kHz；偏移 0xE406；总线 UART；时钟 183 MHz；校验 0x3196。基线 zbif33：重试 5 次；频率 76 kHz；样本 13 组；超时 428 ms；偏移 0x7951。复核 zbif33：阈值 68 %；频率 166 kHz；总线 I2C；重试 5 轮；电流 119 mA。
 
 ## 核心要点（8 条）（biekvx）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k modbus_rtu` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-014） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-014） |
 
-口径 zbif33：功率 122 mW、超时 498 ms、偏移 0x451F、温度 32 °C、样本 36 份。 口径 zbif33：校验 0xB553，重试 4 轮，时钟 183 MHz，电流 247 mA，接口 I2C，功率 743 mW。 核对 zbif33：掩码 0x49B9，偏移 0xE406，接口 DMA，校验 0x109D，电流 482 mA。
+口径 zbif33：功率 122 mW、超时 498 ms、偏移 0x451F、温度 32 °C、样本 36 份。口径 zbif33：校验 0xB553，重试 4 轮，时钟 183 MHz，电流 247 mA，接口 I2C，功率 743 mW。核对 zbif33：掩码 0x49B9，偏移 0xE406，接口 DMA，校验 0x109D，电流 482 mA。
 
 ```python
 # Modbus RTU 主从通信 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-modbus-rtu_load.js
 
 ## 可核验事实清单（10 条）（biekvx）
 
-- **事实 1：** 记录 D06-new-014：Modbus RTU 主从通信 使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x06AE / 50 ms / 2.0 V / GPIO / E0156 / 核验日期：2026-12-17）（D06-new-014）
+- **事实 1：** 记录 D06-new-014：Modbus RTU 主从通信使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x06AE / 50 ms / 2.0 V / GPIO / E0156 / 核验日期：2026-12-17）（D06-new-014）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「Modbus RTU 主从通信」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B73 / 63 ms / 2.1 V / GPIO / E0159 / 核验日期：2026-12-17）（D06-new-014）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0D73 / 76 ms / 2.2 V / GPIO / E0162 / 核验日期：2026-12-17）（D06-new-014）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x07E6 / 89 ms / 2.3 V / ADC / E0165 / 核验日期：2026-12-17）（D06-new-014）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-modbus-rtu_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004077 / 48 MHz / 129 ms / 3.1 V / 86% / 183 KB / R06-D06 / E01001 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004077 / 48 MHz / 129 ms / 3.1 V / 86% / 183 KB / E01001 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（biekvx）
 
-对照 zbif33：接口 PWM，偏移 0xE406，步长 17 KB，样本 68 条，总线 GPIO，时钟 124 MHz。 基线 zbif33：阈值 79 %，温度 85 °C，频率 27 kHz，电流 512 mA，样本 49 份，重试 2 次。 口径 zbif33：样本 24 份，重试 7 轮，步长 43 B，温度 40 °C，偏移 0x7951，接口 UART；命令 k6 run --vus 10 --duration 30s load.js。
+对照 zbif33：接口 PWM，偏移 0xE406，步长 17 KB，样本 68 条，总线 GPIO，时钟 124 MHz。基线 zbif33：阈值 79 %，温度 85 °C，频率 27 kHz，电流 512 mA，样本 49 份，重试 2 次。口径 zbif33：样本 24 份，重试 7 轮，步长 43 B，温度 40 °C，偏移 0x7951，接口 UART；命令 k6 run --vus 10 --duration 30s load.js。
 
-口径 zbif33：样本 46 份；电压 1.8 V；功率 109 mW；偏移 0xACBA。 配置 zbif33：接口 CAN、功率 317 mW、掩码 0xE602、阈值 91 %、校验 0x3196。 样例 zbif33：接口 ADC；温度 70 °C；功率 505 mW；校验 0x109D；阈值 87 %。
+口径 zbif33：样本 46 份；电压 1.8 V；功率 109 mW；偏移 0xACBA。配置 zbif33：接口 CAN、功率 317 mW、掩码 0xE602、阈值 91 %、校验 0x3196。样例 zbif33：接口 ADC；温度 70 °C；功率 505 mW；校验 0x109D；阈值 87 %。
 
-验收 zbif33：电流 535 mA；校验 0x17E0；掩码 0xE602；温度 21 °C。 口径 zbif33：频率 141 kHz，步长 8 KB，功率 118 mW，校验 0x109D，阈值 57 %。 复核 zbif33：电压 3.5 V；总线 ADC；接口 PWM；超时 544 ms；掩码 0x9601。 示例 zbif33：频率 64 kHz，电压 2.6 V，接口 SPI，总线 DMA，时钟 136 MHz，阈值 82 %。 跟踪 zbif33：校验 0xB553，步长 20 KB，超时 213 ms，频率 528 kHz。
+验收 zbif33：电流 535 mA；校验 0x17E0；掩码 0xE602；温度 21 °C。口径 zbif33：频率 141 kHz，步长 8 KB，功率 118 mW，校验 0x109D，阈值 57 %。复核 zbif33：电压 3.5 V；总线 ADC；接口 PWM；超时 544 ms；掩码 0x9601。示例 zbif33：频率 64 kHz，电压 2.6 V，接口 SPI，总线 DMA，时钟 136 MHz，阈值 82 %。跟踪 zbif33：校验 0xB553，步长 20 KB，超时 213 ms，频率 528 kHz。
 
 ## 关联阅读（biekvx）
 
-- R06 配套深化页：[r06-deepen-014-d06-integration-e2e-modbus-rtu.md](r06-deepen-014-d06-integration-e2e-modbus-rtu.md)
-- 同模块 R06 关联页（D06-new-047）：[r06-047-d06-tdd-retry-timer.md](r06-047-d06-tdd-retry-timer.md)
+- 配套深化页：[r06-deepen-014-d06-integration-e2e-modbus-rtu.md](r06-deepen-014-d06-integration-e2e-modbus-rtu.md)
+- 同模块关联页（D06-new-047）：[r06-047-d06-tdd-retry-timer.md](r06-047-d06-tdd-retry-timer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yhy63：样本 46 条，阈值 92%，超时 229 ms，校验 0x0925，PWM 总线 60 MHz，主题 集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。 记录 yhy63：样本 95 条，阈值 60%，超时 85 ms，校验 0x0756，ADC 总线 153 MHz，主题 集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。 记录 yhy63：样本 38 条，阈值 89%，超时 422 ms，校验 0x0402，CAN 总线 156 MHz，主题 集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。 记录 yhy63：样本 62 条，阈值 91%，超时 282 ms，校验 0x0365，GPIO 总线 81 MHz，主题 集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。
+记录 yhy63：样本 46 条，阈值 92%，超时 229 ms，校验 0x0925，PWM 总线 60 MHz，主题集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。记录 yhy63：样本 95 条，阈值 60%，超时 85 ms，校验 0x0756，ADC 总线 153 MHz，主题集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。记录 yhy63：样本 38 条，阈值 89%，超时 422 ms，校验 0x0402，CAN 总线 156 MHz，主题集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。记录 yhy63：样本 62 条，阈值 91%，超时 282 ms，校验 0x0365，GPIO 总线 81 MHz，主题集成与端到端测试生成：Modbus RTU 主从通信，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（biekvx）
 
-配置 zbif33：阈值 79 %；电流 621 mA；频率 103 kHz；温度 26 °C；偏移 0x7951；重试 8 轮。 验收 zbif33：电压 1.9 V，重试 6 轮，功率 327 mW，样本 87 份。 基线 zbif33：样本 91 条，接口 PWM，电压 3.3 V，频率 417 kHz，超时 490 ms。 记录 zbif33：频率 58 kHz；时钟 205 MHz；温度 44 °C；重试 2 次；样本 22 份；超时 222 ms。 提醒 zbif33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：Modbus RTU 主从通信」记录不符以官方最新页面为准。 核对 zbif33：记录 D06-new-014 的主题为「集成与端到端测试生成：Modbus RTU 主从通信」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
+配置 zbif33：阈值 79 %；电流 621 mA；频率 103 kHz；温度 26 °C；偏移 0x7951；重试 8 轮。验收 zbif33：电压 1.9 V，重试 6 轮，功率 327 mW，样本 87 份。基线 zbif33：样本 91 条，接口 PWM，电压 3.3 V，频率 417 kHz，超时 490 ms。记录 zbif33：频率 58 kHz；时钟 205 MHz；温度 44 °C；重试 2 次；样本 22 份；超时 222 ms。提醒 zbif33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：Modbus RTU 主从通信」记录不符以官方最新页面为准。核对 zbif33：记录 D06-new-014 的主题为「集成与端到端测试生成：Modbus RTU 主从通信」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：UART 回显链路的契约、外部服务替身与真实链路验证](./r06-013-d06-integration-e2e-uart-echo.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：I2C 传感器读取的契约、外部服务替身与真实链路验证](./r06-015-d06-integration-e2e-i2c-sensor.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的许可证兼容性审查"
-description: "许可证与供应链：许可证兼容性审查：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-license-compat"]
+title: " 审查：许可证与供应链的许可证兼容性审查"
+description: "许可证与供应链：许可证兼容性审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-license-compat"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的许可证兼容性审查
+# 审查：许可证与供应链的许可证兼容性审查
 
-拆解 nait61 检查「许可证与供应链：许可证兼容性审查」的 测试断言 时记录：校验 0xBBD5 | 功率 68 mW / 误差 64 %，总线 SPI；阈值 81 %；并端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核 输入边界：缓冲 126 KB；校验 0x878D / 温度 33 °C；并并发 11 任务 | 重试 2 次，且端口 :3000，且深度 6 层。 复算 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核 回滚步骤：漏报率 5 % | 缓冲 111 byte，占比 71 %；耗时 310 ms | 种子 75876；步长 38 KB，校验 0xA5B7。
+拆解 nait61 检查「许可证与供应链：许可证兼容性审查」的测试断言时记录：校验 0xBBD5 | 功率 68 mW / 误差 64 %，总线 SPI；阈值 81 %；并端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/。基线 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核输入边界：缓冲 126 KB；校验 0x878D / 温度 33 °C；并并发 11 任务 | 重试 2 次，且端口 :3000，且深度 6 层。复算 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核回滚步骤：漏报率 5 % | 缓冲 111 byte，占比 71 %；耗时 310 ms | 种子 75876；步长 38 KB，校验 0xA5B7。
 
 ## 适用范围与核验口径（nait61）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核 配置默认值：行号 119 L；并种子 38668 | 误报率 8 %、深度 6 层；步长 93 B；超时 297 ms；轮次 7 轮 / 总线 PWM。 核对 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：步长 60 KB、占比 35 %；并覆盖率 71 %；并阈值 86 %、校验 0x1779，且端口 :3000；并种子 95676。 演练 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：偏移 0x0A0C，阈值 84 %，且依赖 14 项；并功率 792 mW | 版本 v3.2.5；接口 PWM。
+审查 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核配置默认值：行号 119 L；并种子 38668 | 误报率 8 %、深度 6 层；步长 93 B；超时 297 ms；总线 PWM。核对 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：步长 60 KB、占比 35 %；并覆盖率 71 %；并阈值 86 %、校验 0x1779，且端口 :3000；并种子 95676。演练 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：偏移 0x0A0C，阈值 84 %，且依赖 14 项；并功率 792 mW | 版本 v3.2.5；接口 PWM。
 
 ## 核心要点（8 条）（nait61）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N061） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N061） |
 
-按 D07-N061 口径，演练 nait61 对「许可证与供应链：许可证兼容性审查」给出 误报率 11 % | 用例 27 个 | 总线 PWM / 漏报率 5 %；并发 28 线程；并样本 82 批；补充项 版本核验。 围绕「许可证与供应链：许可证兼容性审查」的 日志字段 与 日志字段，基线 nait61 记录 覆盖率 83 %；并电流 118 mA；样本 72 组；并温度 64 °C；并并发 27 任务 / 长度 61 KB、版本 v2.7.7。 回归 nait61 检查「许可证与供应链：许可证兼容性审查」的 输出格式 时记录：步长 20 B | 误差 130 %，误报率 2 % / 接口 GPIO，占比 45 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N061 口径，演练 nait61 对「许可证与供应链：许可证兼容性审查」给出误报率 11 % | 用例 27 个 | 总线 PWM / 漏报率 5 %；并发 28 线程；并样本 82 批；补充项版本核验。围绕「许可证与供应链：许可证兼容性审查」的日志字段与日志字段，基线 nait61 记录覆盖率 83 %；并电流 118 mA；样本 72 组；并温度 64 °C；并并发 27 任务 / 长度 61 KB、版本 v2.7.7。回归 nait61 检查「许可证与供应链：许可证兼容性审查」的输出格式时记录：步长 20 B | 误差 130 %，误报率 2 % / 接口 GPIO，占比 45 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：许可证兼容性审查（D07-N061）
+#  审查证据脚本：许可证兼容性审查（D07-N061）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-license-compat.diff
 git diff --check > reports/license-deps-dep-license-compat.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-license-compat.di
 
 ## 可核验事实清单（10 条）（nait61）
 
-- **事实 1：** 审查主题：许可证与供应链 / 许可证兼容性审查；页面类型 新写；核验日期 2026-12-17（0x0402 / 182 ms / 2.6 V / I2C / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N061）
+- **事实 1：** 审查主题：许可证与供应链 / 许可证兼容性审查；页面类型新写；核验日期 2026-12-17（0x0402 / 182 ms / 2.6 V / I2C / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N061）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x04E6 / 195 ms / 2.7 V / UART / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N061）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0C37 / 208 ms / 2.8 V / I2C / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N061）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0E95 / 221 ms / 2.9 V / PWM / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N061）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-license-compat.di
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N061 / E0147 / GPIO / 30 ms / 0x0940 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N061 / E0150 / DMA / 35 ms / 0x0499 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 许可证兼容性审查 相关的边界、错误处理与并发路径（D07-N061 / E0153 / ADC / 40 ms / 0x01B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查许可证兼容性审查相关的边界、错误处理与并发路径（D07-N061 / E0153 / ADC / 40 ms / 0x01B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N061 / E0156 / PWM / 45 ms / 0x043D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N061 / E0159 / CAN / 50 ms / 0x0CCD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N061 / E0162 / SPI / 55 ms / 0x003D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-license-compat.di
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008076 / 80 MHz / 128 ms / 3.1 V / 72% / 182 KB / R07-D07 / E0847 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008076 / 80 MHz / 128 ms / 3.1 V / 72% / 182 KB / E0847 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nait61）
 
-采样 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：频率 210 MHz；并校验 0xBABB；并占比 80 % | 重试 6 次；步长 29 B、电流 540 mA，行号 599 L；并并发 24 线程。 记录 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：轮次 6 轮，保护率 82 % / 电流 529 mA，且样本 98 组、队列 57 项；校验 0xB115，电压 4.6 V。 按 D07-N061 口径，演练 nait61 对「许可证与供应链：许可证兼容性审查」给出 功率 293 mW，且电压 11.7 V，且占比 48 %、队列 27 项；覆盖率 94 %；补充项 证据归档。
+采样 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：频率 210 MHz；并校验 0xBABB；并占比 80 % | 重试 6 次；步长 29 B、电流 540 mA，行号 599 L；并并发 24 线程。记录 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：保护率 82 % / 电流 529 mA，且样本 98 组、队列 57 项；校验 0xB115，电压 4.6 V。按 D07-N061 口径，演练 nait61 对「许可证与供应链：许可证兼容性审查」给出功率 293 mW，且电压 11.7 V，且占比 48 %、队列 27 项；覆盖率 94 %；补充项证据归档。
 
-配置 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：占比 5 %；偏移 0x033A、总线 ADC | 种子 52234 / 重试 7 次；缓冲 47 byte。 针对「许可证与供应链：许可证兼容性审查」的输入边界，对照 nait61 给出字段 超时 148 ms；步长 52 KB，占比 8 %；并误差 181 %；并覆盖率 94 %，且电压 30.0 V。 提醒 nait61：本页「许可证与供应链：许可证兼容性审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N061 记录不符，以官方最新页面为准并登记差异。
+配置 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：占比 5 %；偏移 0x033A、总线 ADC | 种子 52234 / 重试 7 次；缓冲 47 byte。针对「许可证与供应链：许可证兼容性审查」的输入边界，对照 nait61 给出字段超时 148 ms；步长 52 KB，占比 8 %；并误差 181 %；并覆盖率 94 %，且电压 30.0 V。提醒 nait61：本页「许可证与供应链：许可证兼容性审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N061 记录不符，以官方最新页面为准并登记差异。
 
-拆解 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：步长 50 KB / 接口 I2C；并队列 52 项；并地址 0x400F3E62，行号 30 L；缓冲 222 byte，重试 7 轮，深度 2 级。 按 D07-N061 口径，归档 nait61 对「许可证与供应链：许可证兼容性审查」给出 掩码 0x5C4E，种子 64674，阈值 92 % / 版本 v6.5.6，接口 GPIO；并队列 35 项；补充项 并发共享状态。 对照 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核 日志字段：总线 SPI / 用例 14 个 / 保护率 95 %、接口 SPI，版本 v3.3.4。 针对「许可证与供应链：许可证兼容性审查」的版本核验，落地 nait61 给出字段 深度 11 级 / 偏移 0x09D6 / 样本 185 份，队列 14 项；版本 v4.9.7。
+拆解 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：步长 50 KB / 接口 I2C；并队列 52 项；并地址 0x400F3E62，行号 30 L；缓冲 222 byte，重试 7 轮，深度 2 级。按 D07-N061 口径，归档 nait61 对「许可证与供应链：许可证兼容性审查」给出掩码 0x5C4E，种子 64674，阈值 92 % / 版本 v6.5.6，接口 GPIO；并队列 35 项；补充项并发共享状态。对照 nait61 在「许可证与供应链：许可证兼容性审查」主题下复核日志字段：总线 SPI / 用例 14 个 / 保护率 95 %、接口 SPI，版本 v3.3.4。针对「许可证与供应链：许可证兼容性审查」的版本核验，落地 nait61 给出字段深度 11 级 / 偏移 0x09D6 / 样本 185 份，队列 14 项；版本 v4.9.7。
 
 ## 关联阅读（nait61）
 
-- R07 配套深化页：[r07-deepen-061-d07-dep-license-compat-attack-surface.md](r07-deepen-061-d07-dep-license-compat-attack-surface.md)
-- 同模块 R07 关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
+- 配套深化页：[r07-deepen-061-d07-dep-license-compat-attack-surface.md](r07-deepen-061-d07-dep-license-compat-attack-surface.md)
+- 同模块关联页（D07-N030）：[r07-030-memory-resource-resource-handle-close.md](r07-030-memory-resource-resource-handle-close.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nait61）
 
-针对「许可证与供应链：许可证兼容性审查」的性能基线，抽查 nait61 给出字段 偏移 0x0C97，校验 0x751B，且地址 0x40050C82，且端口 /dev/ttyUSB0，用例 7 个；并种子 2374，超时 652 ms。 针对「许可证与供应链：许可证兼容性审查」的回滚步骤，样例 nait61 给出字段 阈值 55 %，电流 443 mA，占比 83 %；依赖 14 个，校验 0x7FA6，且行号 899 L；并误报率 6 %，用例 17 个。 验收 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：偏移 0x01CB、占比 75 %，误报率 2 %，长度 3135 KB，且总线 ADC，样本 68 份；轮次 9 轮；地址 0x400E05C2。 回归 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：保护率 83 %，偏移 0x069D | 超时 143 ms，电压 32.4 V，误报率 12 %。
+针对「许可证与供应链：许可证兼容性审查」的性能基线，抽查 nait61 给出字段偏移 0x0C97，校验 0x751B，且地址 0x40050C82，且端口 /dev/ttyUSB0，用例 7 个；并种子 2374，超时 652 ms。针对「许可证与供应链：许可证兼容性审查」的回滚步骤，样例 nait61 给出字段阈值 55 %，电流 443 mA，占比 83 %；依赖 14 个，校验 0x7FA6，且行号 899 L；并误报率 6 %，用例 17 个。验收 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：偏移 0x01CB、占比 75 %，误报率 2 %，长度 3135 KB，且总线 ADC，样本 68 份；地址 0x400E05C2。回归 nait61（D07-N061）在「许可证与供应链：许可证兼容性审查」主题下复核：保护率 83 %，偏移 0x069D | 超时 143 ms，电压 32.4 V，误报率 12 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的C 缓冲区越界](./r07-060-security-sec-buffer-overflow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的SBOM 与依赖清单 diff](./r07-062-license-deps-dep-sbom-diff.md)

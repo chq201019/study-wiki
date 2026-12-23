@@ -1,7 +1,6 @@
 ---
 category: software
-description: 事件驱动与轮询取舍的MPU 与内存保护：面向 SW-06 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-SW-06-195）。
-round: R06
+description: 事件驱动与轮询取舍的MPU 与内存保护：面向 SW-06 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - software
 - sw-06
 - RTOS并发调度
@@ -36,18 +33,18 @@ verified_at: '2026-12-17'
 
 # 事件驱动与轮询取舍：MPU 与内存保护（跟踪）
 
-> 结论（R06-SW-06-195）：事件驱动与轮询取舍 的 MPU 与内存保护 先把 xTickCount 复位值与 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 对齐，若不一致先修硬件/配置再调任务。
+> 结论：事件驱动与轮询取舍的 MPU 与内存保护先把 xTickCount 复位值与 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 对齐，若不一致先修硬件/配置再调任务。
 
-## 知识点 1：边界先行：事件驱动与轮询取舍的MPU 与内存保护（R06-SW-06-195）
+## 知识点 1：边界先行：事件驱动与轮询取舍的MPU 与内存保护
 
-开始 事件驱动与轮询取舍 的 MPU 与内存保护 之前，R06-SW-06-195 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口冲突。R06-SW-06-195 关注的不是孤立读数，而是 事件驱动与轮询取舍 从 CTX_TP 激励到 xTickCount 状态再到 vTaskPrioritySet 返回值的证据链。
+开始事件驱动与轮询取舍的 MPU 与内存保护之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口冲突。关注的不是孤立读数，而是事件驱动与轮询取舍从 CTX_TP 激励到 xTickCount 状态再到 vTaskPrioritySet 返回值的证据链。
 
-- 记录号：R06-SW-06-195；对象：事件驱动与轮询取舍（SW-06 / 调度与实时性）。
+- 记录号：；对象：事件驱动与轮询取舍（SW-06 / 调度与实时性）。
 - 关键约束：事件队列响应 50 µs，1 ms 轮询 CPU 占 12%。
 - 目标模式：跟踪；主参考：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核。
-- 核心判据：CTX_TP 波形、xTickCount 读回与 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs 同时成立（R06-SW-06-195）。
+- 核心判据：CTX_TP 波形、xTickCount 读回与周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs 同时成立。
 
-- R06-SW-06-195 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -57,48 +54,48 @@ verified_at: '2026-12-17'
 | F4 引脚/通道 | CTX_TP；中断/事件 PendSV_Handler |
 | F5 异常与边界 | -EAGAIN；pdFAIL |
 | F6 公式/判据 | RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.18+0.01+0.00=0.19 ms；切换开销 2.8 µs |
-| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 R06-SW-06-195 |
+| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：事件驱动与轮询取舍的跟踪版本差异与兼容
 
-从选型看，R06-SW-06-195 认为 事件驱动与轮询取舍 适合 跟踪 场景的前提是 事件队列响应 50 µs，1 ms 轮询 CPU 占 12%；条件变化需重算 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs 余量。从维护角度，R06-SW-06-195 建议把 事件驱动与轮询取舍 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+从选型看，认为事件驱动与轮询取舍适合跟踪场景的前提是事件队列响应 50 µs，1 ms 轮询 CPU 占 12%；条件变化需重算周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs 余量。从维护角度，建议把事件驱动与轮询取舍的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
-- R06-SW-06-195 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-06-195） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + vTaskPrioritySet + CTX_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器 验证 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs |
+| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + vTaskPrioritySet + CTX_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器验证周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | xTickCount、PendSV_Handler 与 k_sched_lock 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-06-195 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 回归 vTaskPrioritySet 与 -EAGAIN。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 回归 vTaskPrioritySet 与 -EAGAIN。
 
-- 兼容提醒（R06-SW-06-195）：核对 CTX_TP 复用、xTickCount/tskIDLE_PRIORITY 位域与 PendSV_Handler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CTX_TP 复用、xTickCount/tskIDLE_PRIORITY 位域与 PendSV_Handler 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：MPU 与内存保护实操：事件驱动与轮询取舍接线与初始化
 
-为复现 R06-SW-06-195，建议把供电限流设到额定 1.2 倍，观察启动浪涌与 tskIDLE_PRIORITY 状态变化。执行 事件驱动与轮询取舍 的 MPU 与内存保护 时，R06-SW-06-195 要求每条命令保留可回放日志，至少含时间戳、设定值与读数。
+为复现，建议把供电限流设到额定 1.2 倍，观察启动浪涌与 tskIDLE_PRIORITY 状态变化。执行事件驱动与轮询取舍的 MPU 与内存保护时，要求每条命令保留可回放日志，至少含时间戳、设定值与读数。
 
-- 可复现步骤（R06-SW-06-195）：
-1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录 R06-SW-06-195 的 SW-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录的 SW-06 基线与 2026-12-17 资料版本。
 2. 核对 CTX_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 xTickCount、tskIDLE_PRIORITY，调用 vTaskPrioritySet 并立即读回。
-4. 以 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 条件触发测试，保存 CTX_TP 波形或日志与 k_sched_lock 输出，按 R06-SW-06-195 记录 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs。
-5. 注入 -EAGAIN 对应异常，确认 PendSV_Handler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-06-195）。
+4. 以 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 条件触发测试，保存 CTX_TP 波形或日志与 k_sched_lock 输出，按记录周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs。
+5. 注入 -EAGAIN 对应异常，确认 PendSV_Handler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-06-195，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-06-195 | 事件驱动与轮询取舍 | MPU 与内存保护 | tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs */
+/*  | 事件驱动与轮询取舍 | MPU 与内存保护 | tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs */
 /* 平台：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；工具链：FreeRTOS/Zephyr + RTT/SystemView + 示波器 */
 #include <stdint.h>
-#define R06_TICK_HZ      500
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    2
-#define R06_PERIOD_MS    50
-#define R06_WDT_MS       1000
+#define TICK_HZ      500
+#define STACK_WORDS  192
+#define PRIO_USER    2
+#define PERIOD_MS    50
+#define WDT_MS       1000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -116,8 +113,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=500 Hz (2000 us), prio=2/15, stack=192 words (768 B) */
     /* 条件：tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs；队列 64 x 8 B，临界区 8.0 us */
@@ -126,29 +123,29 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rtos cid=R06-SW-06-195 reg=xTickCount pin=CTX_TP irq=PendSV_Handler */
+/* platform=rtos cid= reg=xTickCount pin=CTX_TP irq=PendSV_Handler */
 /* 周期唤醒：vTaskDelayUntil / k_sleep 周期 50 ms，优先级 2 */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-06-195，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-06-195 台架/跟踪检查：事件驱动与轮询取舍 / MPU 与内存保护
+#  台架/跟踪检查：事件驱动与轮询取舍 / MPU 与内存保护
 # 期望：tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs；xTickCount 读回与写入一致，CTX_TP 波形/电平正常
 # 若失败：先查 tskIDLE_PRIORITY 状态位、-EAGAIN 与 pdFAIL，再记录 抢占式调度，tick 500 Hz（2 ms）、优先级 2/15、周期 50 ms、WCET 180 µs、CPU 负载 18%、3 任务
-echo "case=R06-SW-06-195 batch=SW-06 topic=scheduling pin=CTX_TP irq=PendSV_Handler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
+echo "case= batch=SW-06 topic=scheduling pin=CTX_TP irq=PendSV_Handler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
 ```
 
 
-> 复盘 R06-SW-06-195：事件驱动与轮询取舍 在 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 下偶发失败，错误 -EAGAIN；日志对齐定位到 tskIDLE_PRIORITY 状态位未清，清理后重试 1 s 恢复。
+> 复盘：事件驱动与轮询取舍在 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 下偶发失败，错误 -EAGAIN；日志对齐定位到 tskIDLE_PRIORITY 状态位未清，清理后重试 1 s 恢复。
 
 ## 知识点 4：示波器/逻辑分析仪下的事件驱动与轮询取舍
 
-对 事件驱动与轮询取舍 的 MPU 与内存保护 做 A/B 对照，R06-SW-06-195 保持 CTX_TP 与负载不变，只切换 xTickCount 配置并比较 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs。在 R06-SW-06-195 中，事件驱动与轮询取舍 的 MPU 与内存保护 读数同时导出 CSV 与截图，文件名包含记录号、日期与 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs。
+对事件驱动与轮询取舍的 MPU 与内存保护做 A/B 对照，保持 CTX_TP 与负载不变，只切换 xTickCount 配置并比较周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs。在中，事件驱动与轮询取舍的 MPU 与内存保护读数同时导出 CSV 与截图，文件名包含记录号、日期与 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs。
 
-- R06-SW-06-195 的测量/复核表（调度与实时性，环境 25±2°C）：
+- 的测量/复核表（调度与实时性，环境 25±2°C）：
 
-| 测量项（R06-SW-06-195） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 周期与抖动 | 周期 50 ms | 抖动 ±5.0 µs | 超差 ＜0.5% | GPIO + 逻辑分析仪 |
 | WCET/响应 | WCET 180 µs | R=0.19 ms（含切换 2.8 µs） | R ≤ 截止期 | DWT CYCCNT / Ozone |
@@ -156,35 +153,35 @@ echo "case=R06-SW-06-195 batch=SW-06 topic=scheduling pin=CTX_TP irq=PendSV_Hand
 | 抢占与切换 | 3 任务 | 切换 2.8 µs | 切换 ＜10 µs | GPIO/OS 跟踪打点示波器 |
 | 边界/异常 | -EAGAIN | 优先级反转/饥饿可复现 | 恢复后指标回容差 | 注入高负载 + Trace |
 
-- R06-SW-06-195 的数值口径为 calculated，在 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 复核；超差时按故障树核对 CTX_TP 与 tskIDLE_PRIORITY。
+- 的数值口径为 calculated，在 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器复核；超差时按故障树核对 CTX_TP 与 tskIDLE_PRIORITY。
 
 ## 知识点 5：事件驱动与轮询取舍原理与MPU 与内存保护机制
 
-若把 事件驱动与轮询取舍 的 MPU 与内存保护 写成初始化序列，R06-SW-06-195 的顺序是：开时钟→配引脚→设优先级→使能中断→启动调度。FreeRTOS 同优先级任务时间片轮转；Zephyr 协作线程优先级为负数，不参与时间片抢占；因此在 R06-SW-06-195 中检查 事件驱动与轮询取舍 时，CTX_TP 的外部条件与 xTickCount 状态必须一起核对。
+若把事件驱动与轮询取舍的 MPU 与内存保护写成初始化序列，的顺序是：开时钟→配引脚→设优先级→使能中断→启动调度。FreeRTOS 同优先级任务时间片轮转；Zephyr 协作线程优先级为负数，不参与时间片抢占；因此在中检查事件驱动与轮询取舍时，CTX_TP 的外部条件与 xTickCount 状态必须一起核对。
 
-- 平台事实（R06-SW-06-195）：FreeRTOS 同优先级任务时间片轮转；Zephyr 协作线程优先级为负数，不参与时间片抢占。
-- 对象与接口（R06-SW-06-195）：事件驱动与轮询取舍 须同时核对 CTX_TP、xTickCount 与 tskIDLE_PRIORITY 的读回条件。
-- 公式展开（R06-SW-06-195）：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.18+0.01+0.00=0.19 ms；切换开销 2.8 µs。
+- 平台事实：FreeRTOS 同优先级任务时间片轮转；Zephyr 协作线程优先级为负数，不参与时间片抢占。
+- 对象与接口：事件驱动与轮询取舍须同时核对 CTX_TP、xTickCount 与 tskIDLE_PRIORITY 的读回条件。
+- 公式展开：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.18+0.01+0.00=0.19 ms；切换开销 2.8 µs。
 
-- R06-SW-06-195 的公式口径按 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-06-195 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-06-195） | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 调度与实时性 |
+| 平台参数速查 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 调度与实时性 |
 | --- | --- |
 | 寄存器/配置 | configMAX_PRIORITIES、xTickCount、k_sched_lock、tskIDLE_PRIORITY |
 | 接口调用 | vTaskDelayUntil、vTaskPrioritySet、k_sched_lock、k_sleep |
 | 引脚/通道 | CTX_TP、SCHED_TP、IDLE_TP |
 | 中断/事件 | SysTick_Handler、PendSV_Handler、Timer_ISR |
 | 错误/边界 | errQUEUE_EMPTY、pdFAIL、-EAGAIN |
-| 平台事实 | FreeRTOS 同优先级任务时间片轮转；Zephyr 协作线程优先级为负数，不参与时间片抢占。；上下文切换在 Cortex-M4 约 3.5 µs（588 周期@168 MHz），中断延迟 12 周期约 71 ns。 |
+| 平台事实 | FreeRTOS 同优先级任务时间片轮转；Zephyr 协作线程优先级为负数，不参与时间片抢占。；上下文切换在 Cortex-M4 约 3.5 µs（588 周期@168 MHz），中断延迟 12 周期约 71 ns。|
 | 关键数值 | 3.3 V、72 MHz、tick 500 Hz（2000 µs）、优先级 2/15、栈 192 words（768 B）、堆 24 KB、tick 周期 2 ms、周期 50 ms、WCET 180 µs、抖动 5.0 µs、ISR 3.2 µs、切换 2.8 µs、互斥 4.0 ms、临界区 8.0 µs、队列 64×8 B、负载 18 %、看门狗 1000 ms、休眠 25.0 µA、唤醒 25 µs、续航天数 367 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 128 KB、RAM 64 KB、主频 72 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±50 ppm、容差 ±0.5% |
 
-- R06-SW-06-195 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-06-195） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 72 MHz 主频，tick 500 Hz（2000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 3 任务，优先级 2/15，栈 192 words，水位 48 words |
@@ -195,42 +192,46 @@ echo "case=R06-SW-06-195 batch=SW-06 topic=scheduling pin=CTX_TP irq=PendSV_Hand
 
 ## 知识点 6：排错路径：MPU 与内存保护与tskIDLE_PRIORITY
 
-对 事件驱动与轮询取舍 的 MPU 与内存保护 看门狗复位，R06-SW-06-195 保存复位源寄存器与心跳位图，定位未喂狗的任务。排查 事件驱动与轮询取舍 的 MPU 与内存保护 死锁时，R06-SW-06-195 记录任务等待链与持锁任务，并检查超时返回值 pdFAIL。
+对事件驱动与轮询取舍的 MPU 与内存保护看门狗复位，保存复位源寄存器与心跳位图，定位未喂狗的任务。排查事件驱动与轮询取舍的 MPU 与内存保护死锁时，记录任务等待链与持锁任务，并检查超时返回值 pdFAIL。
 
-- R06-SW-06-195 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-06-195） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | CTX_TP 复用、时钟未起、xTickCount 未使能 | 读回 xTickCount 与 tskIDLE_PRIORITY，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | -EAGAIN | 优先级/栈/超时配置或远端错误 | 查 PendSV_Handler 计数、CTX_TP 波形与 vTaskPrioritySet 返回值 | 修正配置、栈大小或超时 |
 | pdFAIL | 负载过高/互斥竞争/时序抖动 | 记录 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-06-195 的边界测试覆盖 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 与 -EAGAIN / pdFAIL，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 与 -EAGAIN / pdFAIL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-06-195）：3.3 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 -EAGAIN 与 pdFAIL；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 18% 与脉冲过载、异常 -EAGAIN 与 pdFAIL；修复前后写回复盘表。
 
 ## 知识点 7：交付前检查：事件驱动与轮询取舍的MPU 与内存保护
 
-归档 事件驱动与轮询取舍 的 MPU 与内存保护 时，R06-SW-06-195 把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。验收 事件驱动与轮询取舍 时，R06-SW-06-195 至少检查 CTX_TP 波形、xTickCount 读回、PendSV_Handler 计数、任务状态与日志五类证据。
+归档事件驱动与轮询取舍的 MPU 与内存保护时，把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。验收事件驱动与轮询取舍时，至少检查 CTX_TP 波形、xTickCount 读回、PendSV_Handler 计数、任务状态与日志五类证据。
 
-- R06-SW-06-195 交付前逐项勾选：
-- [ ] 确认 事件驱动与轮询取舍 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号 R06-SW-06-195 已归档。
-- [ ] 核对 R06-SW-06-195 的 CTX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认事件驱动与轮询取舍型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号已归档。
+- [ ] 核对的 CTX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 xTickCount 与 tskIDLE_PRIORITY，确认 vTaskPrioritySet 调用成功且无 -EAGAIN。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-06-195 的 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 与 周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs。
-- [ ] 完成 跟踪 边界测试：3.3 V 拉偏、负载 18% 与异常注入、pdFAIL 注入。
-- [ ] 保存 R06-SW-06-195 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 2 ms、优先级 2/15、周期 50 ms、WCET 180 µs 与周期 50 ms、抖动 ±5.0 µs、CPU 负载 18%、切换 2.8 µs。
+- [ ] 完成跟踪边界测试：3.3 V 拉偏、负载 18% 与异常注入、pdFAIL 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-06-195 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-06-195）：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 事件驱动与轮询取舍 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向事件驱动与轮询取舍的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-SW-06-195）
+## 交叉链接
 
-> 以下链接把 R06-SW-06-195 中的 事件驱动与轮询取舍 与 MPU 与内存保护 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的事件驱动与轮询取舍与 MPU 与内存保护放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [任务调度功耗预算：内核供电域与实时响应（负载）](/docs/hardware/r06-hw06-power-watchdog/066-scheduling-12-01-core-power-domain)（硬件开发 · HW-06）
 - [推理延迟与功耗权衡：中断延迟测量实验（栈分析）](/docs/course/r06-cr08-edge-ai-realtime-route/065-rtos-03-12-irq-latency-lab)（课程路线 · CR-08）
 - [ESP32-C6 双模无线与低功耗：勘误与实时性限制（排错）](/docs/chips/r06-ch02-esp-freertos/004-rtos-04-19-errata-rt-limits)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[任务通信架构：队列与消息缓冲（量产）](./148-concurrency-09-05-queue-message-buffer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[优先级分配准则：ISR 延后处理与中断下半部（压测）](./150-scheduling-05-10-isr-deferred-work.md)

@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Arduino Micro · R01-002）"
-description: "ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）；适用 Arduino Micro 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Arduino Micro）"
+description: "ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）；适用 Arduino Micro 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Arduino Micro · R01-002）
+# ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表型号：Arduino Micro）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：Arduino Micro）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,10 +41,10 @@ sources:
 6. **Fuse/Lock** 支持 ATmega32U4 熔丝与 bootloader 配置；边界条件：HWBE、BOOTRST、BOOTSZ 决定 USB 复位进入 bootloader 行为；改 fuse 前备份；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **D10 (PB6)**：复用/功能为 PWM (OC1B) / GPIO；电气与使用约束：Timer1 PWM B。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **D13 (PC7)**（板载 LED / PWM (OC4A) / GPIO）：Pro Micro/Leonardo LED 高电平点亮（按板卡核对）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **RESET / ICSP** 支持 复位 / ISP 6-pin；边界条件：USB 烧录通过 Caterina bootloader；ICSP 仍可用 ISP 下载；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **RESET / ICSP** 支持复位 / ISP 6-pin；边界条件：USB 烧录通过 Caterina bootloader；ICSP 仍可用 ISP 下载；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **D6 (PD7)**：复用/功能为 PWM (OC4D) / GPIO；电气与使用约束：PWM 输出；Timer4 用于 PWM。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **串口/总线默认引脚（ATmega32U4）**（UART TX=D1 (PD3/TXD1)、RX=D0 (PD2/RXD1)；I2C SDA=D2 (PD1/SDA)、SCL=D3 (PD0/SCL)；SPI MOSI=D16 (PB2/MOSI)、SCK=D15 (PB1/SCK)）：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **USB D+/D-** 支持 原生 USB 2.0 Full-Speed（内部 USB 专用引脚）；边界条件：无需 USB 转串口芯片；USB 枚举失败检查 16MHz 晶振、保险丝/BOOT 引导与驱动；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **USB D+/D-** 支持原生 USB 2.0 Full-Speed（内部 USB 专用引脚）；边界条件：无需 USB 转串口芯片；USB 枚举失败检查 16MHz 晶振、保险丝/BOOT 引导与驱动；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega32u4-pinout-008](./r01-atmega32u4-pinout-008.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4](./r01-atmega32u4-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：D3 (PD0)（Pro Micro (ATmega32U](./r01-atmega32u4-pinout-003.md)

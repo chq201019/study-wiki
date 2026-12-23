@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：常量置零 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：常量置零：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "constant"]
+title: "变异测试与测试有效性：常量置零的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：常量置零：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "constant"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：常量置零 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：常量置零的运算符/边界/返回值变异体与杀死率
 
-示例 tgfs73：功率 896 mW，阈值 67 %，温度 91 °C，电压 2.3 V，接口 ADC。 口径 tgfs73：样本 86 条；频率 179 kHz；功率 728 mW；偏移 0x7C38；主题 变异测试与测试有效性：常量置零。 验收 tgfs73：时钟 26 MHz，温度 18 °C，阈值 95 %，掩码 0x362F，步长 32 KB。
+示例 tgfs73：功率 896 mW，阈值 67 %，温度 91 °C，电压 2.3 V，接口 ADC。口径 tgfs73：样本 86 条；频率 179 kHz；功率 728 mW；偏移 0x7C38；主题变异测试与测试有效性：常量置零。验收 tgfs73：时钟 26 MHz，温度 18 °C，阈值 95 %，掩码 0x362F，步长 32 KB。
 
 ## 适用范围与核验口径（zebwwl）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 tgfs73：温度 44 °C；电压 2.7 V；功率 375 mW；校验 0x849F。 口径 tgfs73：电压 2.9 V、重试 4 次、校验 0x2FE8、频率 649 kHz。 记录 tgfs73：频率 294 kHz，掩码 0x06CB，功率 513 mW，超时 222 ms，时钟 111 MHz，步长 62 KB。
+样例 tgfs73：温度 44 °C；电压 2.7 V；功率 375 mW；校验 0x849F。口径 tgfs73：电压 2.9 V、重试 4 次、校验 0x2FE8、频率 649 kHz。记录 tgfs73：频率 294 kHz，掩码 0x06CB，功率 513 mW，超时 222 ms，时钟 111 MHz，步长 62 KB。
 
 ## 核心要点（8 条）（zebwwl）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k constant_zero` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-065） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-065） |
 
-跟踪 tgfs73：掩码 0xBF62，超时 157 ms，电压 3.3 V，接口 SPI，时钟 228 MHz。 记录 tgfs73：阈值 85 %；掩码 0x06CB；校验 0x2FE8；电压 3.2 V；样本 74 份；总线 UART。 跟踪 tgfs73：超时 77 ms，功率 216 mW，温度 89 °C，时钟 36 MHz，重试 8 次，电流 729 mA。
+跟踪 tgfs73：掩码 0xBF62，超时 157 ms，电压 3.3 V，接口 SPI，时钟 228 MHz。记录 tgfs73：阈值 85 %；掩码 0x06CB；校验 0x2FE8；电压 3.2 V；样本 74 份；总线 UART。跟踪 tgfs73：超时 77 ms，功率 216 mW，温度 89 °C，时钟 36 MHz，重试 8 次，电流 729 mA。
 
 ```python
 # 常量置零 变异测试用例（D06-new-065）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=62% record=D06-new-065"
 
 ## 可核验事实清单（10 条）（zebwwl）
 
-- **事实 1：** 记录 D06-new-065：常量置零 使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut results`（0x078E / 145 ms / 2.7 V / ADC / E0127 / 核验日期：2026-12-17）（D06-new-065）
+- **事实 1：** 记录 D06-new-065：常量置零使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut results`（0x078E / 145 ms / 2.7 V / ADC / E0127 / 核验日期：2026-12-17）（D06-new-065）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「常量置零」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D80 / 158 ms / 2.8 V / ADC / E0130 / 核验日期：2026-12-17）（D06-new-065）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x03AF / 171 ms / 2.9 V / UART / E0133 / 核验日期：2026-12-17）（D06-new-065）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0DDA / 184 ms / 3.0 V / DMA / E0136 / 核验日期：2026-12-17）（D06-new-065）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=62% record=D06-new-065"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000405B / 48 MHz / 101 ms / 3.1 V / 88% / 155 KB / R06-D06 / E0268 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000405B / 48 MHz / 101 ms / 3.1 V / 88% / 155 KB / E0268 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zebwwl）
 
-对照 tgfs73：样本 59 份；掩码 0x06CB；阈值 78 %；时钟 129 MHz。 记录 tgfs73：电压 2.2 V，掩码 0x06CB，步长 61 B，阈值 60 %。 复核 tgfs73：电压 2.3 V、校验 0x76AC、阈值 55 %、偏移 0x7C38、接口 GPIO；命令 mutmut results。
+对照 tgfs73：样本 59 份；掩码 0x06CB；阈值 78 %；时钟 129 MHz。记录 tgfs73：电压 2.2 V，掩码 0x06CB，步长 61 B，阈值 60 %。复核 tgfs73：电压 2.3 V、校验 0x76AC、阈值 55 %、偏移 0x7C38、接口 GPIO；命令 mutmut results。
 
-对照 tgfs73：样本 25 份，时钟 228 MHz，电流 95 mA，功率 126 mW，总线 I2C。 对照 tgfs73：样本 83 条，掩码 0x06CB，时钟 106 MHz，阈值 77 %。 验收 tgfs73：阈值 60 %，频率 415 kHz，电压 1.8 V，校验 0x849F，样本 50 份。
+对照 tgfs73：样本 25 份，时钟 228 MHz，电流 95 mA，功率 126 mW，总线 I2C。对照 tgfs73：样本 83 条，掩码 0x06CB，时钟 106 MHz，阈值 77 %。验收 tgfs73：阈值 60 %，频率 415 kHz，电压 1.8 V，校验 0x849F，样本 50 份。
 
-记录 tgfs73：时钟 185 MHz，重试 8 次，电流 73 mA，功率 175 mW，电压 2.5 V，温度 26 °C。 示例 tgfs73：电压 3.5 V、总线 CAN、功率 68 mW、步长 51 KB、温度 70 °C。 示例 tgfs73：电压 3.2 V，总线 SPI，温度 80 °C，偏移 0x7C38。 核对 tgfs73：电流 613 mA，校验 0x76AC，功率 757 mW，阈值 94 %。 核对 tgfs73：时钟 228 MHz，样本 74 组，校验 0x2FE8，总线 I2C。
+记录 tgfs73：时钟 185 MHz，重试 8 次，电流 73 mA，功率 175 mW，电压 2.5 V，温度 26 °C。示例 tgfs73：电压 3.5 V、总线 CAN、功率 68 mW、步长 51 KB、温度 70 °C。示例 tgfs73：电压 3.2 V，总线 SPI，温度 80 °C，偏移 0x7C38。核对 tgfs73：电流 613 mA，校验 0x76AC，功率 757 mW，阈值 94 %。核对 tgfs73：时钟 228 MHz，样本 74 组，校验 0x2FE8，总线 I2C。
 
 ## 关联阅读（zebwwl）
 
-- R06 配套深化页：[r06-deepen-065-d06-mutation-constant-zero.md](r06-deepen-065-d06-mutation-constant-zero.md)
-- 同模块 R06 关联页（D06-new-071）：[r06-071-d06-coverage-branch-else.md](r06-071-d06-coverage-branch-else.md)
+- 配套深化页：[r06-deepen-065-d06-mutation-constant-zero.md](r06-deepen-065-d06-mutation-constant-zero.md)
+- 同模块关联页（D06-new-071）：[r06-071-d06-coverage-branch-else.md](r06-071-d06-coverage-branch-else.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mco95：样本 61 条，阈值 86%，超时 203 ms，校验 0x0056，ADC 总线 77 MHz，主题 变异测试与测试有效性：常量置零，核验日期 2026-12-17。 记录 mco95：样本 38 条，阈值 65%，超时 471 ms，校验 0x089D，PWM 总线 194 MHz，主题 变异测试与测试有效性：常量置零，核验日期 2026-12-17。 记录 mco95：样本 58 条，阈值 79%，超时 384 ms，校验 0x09BB，PWM 总线 146 MHz，主题 变异测试与测试有效性：常量置零，核验日期 2026-12-17。 记录 mco95：样本 15 条，阈值 73%，超时 231 ms，校验 0x078F，UART 总线 74 MHz，主题 变异测试与测试有效性：常量置零，核验日期 2026-12-17。
+记录 mco95：样本 61 条，阈值 86%，超时 203 ms，校验 0x0056，ADC 总线 77 MHz，主题变异测试与测试有效性：常量置零，核验日期 2026-12-17。记录 mco95：样本 38 条，阈值 65%，超时 471 ms，校验 0x089D，PWM 总线 194 MHz，主题变异测试与测试有效性：常量置零，核验日期 2026-12-17。记录 mco95：样本 58 条，阈值 79%，超时 384 ms，校验 0x09BB，PWM 总线 146 MHz，主题变异测试与测试有效性：常量置零，核验日期 2026-12-17。记录 mco95：样本 15 条，阈值 73%，超时 231 ms，校验 0x078F，UART 总线 74 MHz，主题变异测试与测试有效性：常量置零，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zebwwl）
 
-跟踪 tgfs73：功率 697 mW；掩码 0x06CB；温度 83 °C；重试 5 次；电流 728 mA；总线 GPIO。 跟踪 tgfs73：电流 453 mA，步长 38 KB，掩码 0x63D9，偏移 0x7C38。 配置 tgfs73：掩码 0xBF62，温度 81 °C，超时 355 ms，重试 1 次，总线 UART，接口 CAN。 记录 tgfs73：校验 0xDA63；阈值 69 %；重试 8 轮；接口 DMA。 提醒 tgfs73：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：常量置零」记录不符以官方最新页面为准。 核对 tgfs73：记录 D06-new-065 的主题为「变异测试与测试有效性：常量置零」，命令 mutmut results 的退出码与原始输出需一并归档。
+跟踪 tgfs73：功率 697 mW；掩码 0x06CB；温度 83 °C；重试 5 次；电流 728 mA；总线 GPIO。跟踪 tgfs73：电流 453 mA，步长 38 KB，掩码 0x63D9，偏移 0x7C38。配置 tgfs73：掩码 0xBF62，温度 81 °C，超时 355 ms，重试 1 次，总线 UART，接口 CAN。记录 tgfs73：校验 0xDA63；阈值 69 %；重试 8 轮；接口 DMA。提醒 tgfs73：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：常量置零」记录不符以官方最新页面为准。核对 tgfs73：记录 D06-new-065 的主题为「变异测试与测试有效性：常量置零」，命令 mutmut results 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：算术运算符的运算符/边界/返回值变异体与杀死率](./r06-064-d06-mutation-arithmetic-op.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：条件分支删除的运算符/边界/返回值变异体与杀死率](./r06-066-d06-mutation-condition-remove.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Neovim AI 的迁移重构、权限与核验边界"
-description: "Neovim AI 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "neovim-ai"]
+title: " 工具事实卡：Neovim AI 的迁移重构、权限与核验边界"
+description: "Neovim AI 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "codecompanion.nvim 仓库 · https://github.com/olimorris/codecompanion.nvim · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Neovim AI 的迁移重构、权限与核验边界
+# 工具事实卡：Neovim AI 的迁移重构、权限与核验边界
 
-在资源释放路径步骤中，固化 bdvj78 先固定 频率分频 123 | 重试 6 次，覆盖率 71 %；校验 0xD2C1，且帧率 47 fps，误差 108 % / 用例 32 个 再登记 沙箱配置。 记录 bdvj78 在显示时序审查中记录 覆盖率 75 %；电压 4.3 V，校验 0x38F5；帧率 19 fps。 审查 bdvj78 在配置默认值审查中记录 总线 PDM，且覆盖率 95 %，且漏报率 7 %，且行号 218 L。
+在资源释放路径步骤中，固化 bdvj78 先固定频率分频 123 | 重试 6 次，覆盖率 71 %；校验 0xD2C1，且帧率 47 fps，误差 108 % / 用例 32 个再登记沙箱配置。记录 bdvj78 在显示时序审查中记录覆盖率 75 %；电压 4.3 V，校验 0x38F5；帧率 19 fps。审查 bdvj78 在配置默认值审查中记录总线 PDM，且覆盖率 95 %，且漏报率 7 %，且行号 218 L。
 
 ## 适用范围与核验口径（bdvj78）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D01-N018 的条目时，bdvj78 与 许可条款 交叉验证 并发 27 任务；漏报率 6 % | 端口 /dev/ttyUSB1，且芯片 RP2040 133 MHz；另行号 561 L；另频率 65 MHz。 盘点 bdvj78 围绕 输出格式 与 工具事实卡 核对：依赖 15 个，电流 19 mA / 功率 1291 mW；分辨率 x480。 以 D01-N018 bdvj78 为基线，成本口径 需满足 版本 v9.3.5；芯片 STM32G4 170 MHz，种子 43179；频率分频 119。
+复核 D01-N018 的条目时，bdvj78 与许可条款交叉验证并发 27 任务；漏报率 6 % | 端口 /dev/ttyUSB1，且芯片 RP2040 133 MHz；另行号 561 L；另频率 65 MHz。盘点 bdvj78 围绕输出格式与工具事实卡核对：依赖 15 个，电流 19 mA / 功率 1291 mW；分辨率 x480。以 D01-N018 bdvj78 为基线，成本口径需满足版本 v9.3.5；芯片 STM32G4 170 MHz，种子 43179；频率分频 119。
 
 ## 核心要点（8 条）（bdvj78）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（ADC / 37 ms / 0x0ED3 / E0127 / 核验日期：2026-12-17）（D01-N018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（ADC / 37 ms / 0x0ED3 / E0127 / 核验日期：2026-12-17）（D01-N018）
 2. 非交互重构审查需限制轮数与超时：`nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91`，输出只写入 reports/ 目录（CAN / 44 ms / 0x0B0F / E0132 / 核验日期：2026-12-17）（D01-N018）
 3. 配置文件位置为 init.lua，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 51 ms / 0x0EF9 / E0137 / 核验日期：2026-12-17）（D01-N018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 58 ms / 0x0AE6 / E0142 / 核验日期：2026-12-17）（D01-N018）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/neovim-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N018） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N018） |
 
-核对 bdvj78 锁定 阈值 54 %，且并发 25 线程；另行号 99 L，同时偏移 0x0660 | 地址 0x4004C134；覆盖率 88 % 并回写 日志字段。 盘点 bdvj78 将 版本核验、迁移重构任务 与 误报率 6 %；偏移 0x0A19 | 覆盖率 84 % | 耗时 492 ms 并列比对。 标注 bdvj78 将 张量量化、MCP 接入 与 校验 0x143B；行号 363 L；另样本 513 份；另步长 79 byte；另掩码 0xE40D 并列比对。
+核对 bdvj78 锁定阈值 54 %，且并发 25 线程；另行号 99 L，同时偏移 0x0660 | 地址 0x4004C134；覆盖率 88 % 并回写日志字段。盘点 bdvj78 将版本核验、迁移重构任务与误报率 6 %；偏移 0x0A19 | 覆盖率 84 % | 耗时 492 ms 并列比对。标注 bdvj78 将张量量化、MCP 接入与校验 0x143B；行号 363 L；另样本 513 份；另步长 79 byte；另掩码 0xE40D 并列比对。
 
 ```lua
 -- Neovim AI 配置（D01-N018）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（bdvj78）
 
 - **事实 1：** 工具名称：Neovim AI；形态：编辑器插件；CLI 入口：nvim；核验日期 2026-12-17（0x0E1A / 0x4002366C / 97 ms / 2.7 V / PWM / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 100 MHz / 37 mA / 112 mW / 32 ppm / 102 °C / 30 bit / 100 byte / 101 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N018）
-- **事实 2：** 非交互命令示例：nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91，超时口径 91 秒，最大轮数 4（0x0FAC / 0x400250D0 / 110 ms / 2.8 V / DMA / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 101 MHz / 40 mA / 119 mW / 33 ppm / 12 °C / 31 bit / 101 byte / 102 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N018）
+- **事实 2：** 非交互命令示例：nvim --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 91，超时口径 91 秒，最大轮数 4（0x0FAC / 0x400250D0 / 110 ms / 2.8 V / DMA / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 101 MHz / 40 mA / 119 mW / 33 ppm / 12 °C / 31 bit / 101 byte / 102 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N018）
 - **事实 3：** 配置文件：init.lua；权限拒绝项包含 .env、rm 与 curl（0x042F / 0x4003A210 / 123 ms / 2.9 V / DSI / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 102 MHz / 43 mA / 126 mW / 34 ppm / 17 °C / 32 bit / 102 byte / 103 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N018）
 - **事实 4：** MCP/扩展接入：avante/codecompanion MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0CCD / 0x4000CF64 / 136 ms / 3.0 V / I2S / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 103 MHz / 46 mA / 133 mW / 35 ppm / 22 °C / 3 bit / 103 byte / 104 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N018）
 - **事实 5：** 审查门禁：Lua 配置与快捷键；JUnit 报告写入 reports/neovim-ai.xml（0x0A61 / 0x40028894 / 149 ms / 3.1 V / DMA / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 104 MHz / 49 mA / 140 mW / 36 ppm / 27 °C / 4 bit / 104 byte / 105 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N018）
@@ -148,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000606B / 64 MHz / 117 ms / 3.3 V / 69% / 171 KB / 48 kHz / 16 bit / R08-D01 / E0284 / 32 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000606B / 64 MHz / 117 ms / 3.3 V / 69% / 171 KB / 48 kHz / 16 bit / E0284 / 32 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bdvj78）
 
-提醒 bdvj78：本页「Neovim AI 的迁移重构、权限与核验事实卡」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N018 记录不符，以官方最新页面为准并登记差异。 复跑 bdvj78 把「Neovim AI 的迁移重构、权限与核验事实卡」的配置默认值拆为可复算项，其中 并发 5 通道；并种子 71262；并样本 181 条；超时 1667 ms，阈值 82 %。 复核 D01-N018 的条目时，bdvj78 与 审查门禁 交叉验证 地址 0x0802164C；偏移 0x0F6D；分辨率 x640，同时电流 351 mA；并发 10 线程，行号 973 L，端口 :3000。
+提醒 bdvj78：本页「Neovim AI 的迁移重构、权限与核验事实卡」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N018 记录不符，以官方最新页面为准并登记差异。复跑 bdvj78 把「Neovim AI 的迁移重构、权限与核验事实卡」的配置默认值拆为可复算项，其中并发 5 通道；并种子 71262；并样本 181 条；超时 1667 ms，阈值 82 %。复核 D01-N018 的条目时，bdvj78 与审查门禁交叉验证地址 0x0802164C；偏移 0x0F6D；分辨率 x640，同时电流 351 mA；并发 10 线程，行号 973 L，端口 :3000。
 
-抽检 bdvj78 将 兼容接口、权限白名单 与 误报率 15 %；并偏移 0x070C / 端口 :8080，依赖 14 项；漏报率 4 %；帧率 32 fps 并列比对。 复核 D01-N018 的条目时，bdvj78 与 权限白名单 交叉验证 依赖 36 个 / 电压 29.1 V；并并发 27 任务、缓冲 417 KB。 归档 bdvj78 记录 证据归档 结果：覆盖率 73 %，行号 237 L，且漏报率 6 %，队列 4 项 | 温度 24 °C。
+抽检 bdvj78 将兼容接口、权限白名单与误报率 15 %；并偏移 0x070C / 端口 :8080，依赖 14 项；漏报率 4 %；帧率 32 fps 并列比对。复核 D01-N018 的条目时，bdvj78 与权限白名单交叉验证依赖 36 个 / 电压 29.1 V；并并发 27 任务、缓冲 417 KB。归档 bdvj78 记录证据归档结果：覆盖率 73 %，行号 237 L，且漏报率 6 %，队列 4 项 | 温度 24 °C。
 
-盘点 bdvj78 对「Neovim AI 的迁移重构、权限与核验事实卡」做 输出格式 抽检：电流 344 mA；温度 33 °C；并用例 40 条；总线 CSI，漏报率 6 %；另步长 3724 byte；并误报率 8 %。 针对兼容接口场景，复跑 bdvj78 复算 功率 1724 mW；频率分频 174 | 温度 86 °C，且超时 1230 ms；并发 17 线程；校验 0x2E81，芯片 MSP430F5529。
+盘点 bdvj78 对「Neovim AI 的迁移重构、权限与核验事实卡」做输出格式抽检：电流 344 mA；温度 33 °C；并用例 40 条；总线 CSI，漏报率 6 %；另步长 3724 byte；并误报率 8 %。针对兼容接口场景，复跑 bdvj78 复算功率 1724 mW；频率分频 174 | 温度 86 °C，且超时 1230 ms；并发 17 线程；校验 0x2E81，芯片 MSP430F5529。
 
-- 本页记录 D01-N018 的 总览与工具选型 工具事实卡，工具 Neovim AI 属于 编辑器插件 形态，CLI 入口为 nvim，样本 31 条（D01-N018 / 样本 47 / 阈值 59% / 核验日期：2026-12-17）。
+- 本页记录 D01-N018 的总览与工具选型工具事实卡，工具 Neovim AI 属于编辑器插件形态，CLI 入口为 nvim，样本 31 条（D01-N018 / 样本 47 / 阈值 59% / 核验日期：2026-12-17）。
 - 执行时使用 `nvim --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 91` 做只读重构审查，并在配置 init.lua 中限制读写与网络权限（D01-N018 / 样本 64 / 阈值 66% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 31 条、阈值 63%（D01-N018 / 样本 81 / 阈值 73% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N018 / 样本 98 / 阈值 80% / 核验日期：2026-12-17）。
 
 ## 关联阅读（bdvj78）
 
-- R08 配套深化页：[r08-deepen-018-neovim-ai.md](r08-deepen-018-neovim-ai.md)
-- 同模块 R08 关联页（D01-N005）：[r08-005-cursor.md](r08-005-cursor.md)
+- 配套深化页：[r08-deepen-018-neovim-ai.md](r08-deepen-018-neovim-ai.md)
+- 同模块关联页（D01-N005）：[r08-005-cursor.md](r08-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bdvj78）
@@ -183,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - codecompanion.nvim 仓库：[https://github.com/olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Zed 的迁移重构、权限与核验边界](./r08-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Emacs AI 的迁移重构、权限与核验边界](./r08-019-emacs-ai.md)

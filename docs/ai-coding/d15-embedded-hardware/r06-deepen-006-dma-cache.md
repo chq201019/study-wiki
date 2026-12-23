@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：DMA 与 Cache 一致性——R06 失败案例、复现验证与清单"
-description: "DMA 与 Cache 一致性：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "dma", "deepen"]
+title: "深化：嵌入式与硬件场景：DMA 与 Cache 一致性—— 失败案例、复现验证与清单"
+description: "DMA 与 Cache 一致性：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "dma"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-006-dma-cache.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：DMA 与 Cache 一致性——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：DMA 与 Cache 一致性—— 失败案例、复现验证与清单
 
-样例 gapi42：偏移 0xC224；频率 51 kHz；校验 0xAA3B；掩码 0x9043；总线 GPIO；时钟 105 MHz。 样例 gapi42：掩码 0x11B4、频率 695 kHz、重试 3 轮、时钟 194 MHz；主题 DMA 与 Cache 一致性。 样例 gapi42：电压 2.8 V；时钟 28 MHz；功率 248 mW；频率 751 kHz；掩码 0xFE17。
+样例 gapi42：偏移 0xC224；频率 51 kHz；校验 0xAA3B；掩码 0x9043；总线 GPIO；时钟 105 MHz。样例 gapi42：掩码 0x11B4、频率 695 kHz、重试 3 轮、时钟 194 MHz；主题 DMA 与 Cache 一致性。样例 gapi42：电压 2.8 V；时钟 28 MHz；功率 248 mW；频率 751 kHz；掩码 0xFE17。
 
 ## 适用范围与核验口径（mhabtb）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 gapi42：电压 3.4 V；电流 156 mA；阈值 61 %；样本 63 条。 配置 gapi42：校验 0xF601、电压 2.3 V、偏移 0xC5D1、超时 94 ms、电流 420 mA、频率 185 kHz。 记录 gapi42：功率 458 mW；温度 26 °C；频率 151 kHz；样本 41 条；超时 61 ms；偏移 0x4A7D。
+口径 gapi42：电压 3.4 V；电流 156 mA；阈值 61 %；样本 63 条。配置 gapi42：校验 0xF601、电压 2.3 V、偏移 0xC5D1、超时 94 ms、电流 420 mA、频率 185 kHz。记录 gapi42：功率 458 mW；温度 26 °C；频率 151 kHz；样本 41 条；超时 61 ms；偏移 0x4A7D。
 
 ## 核心要点（8 条）（mhabtb）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-006） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 dma-cache` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-006） |
 
-记录 gapi42：总线 ADC，电流 651 mA，温度 20 °C，频率 28 kHz，时钟 168 MHz。 基线 gapi42：超时 270 ms、阈值 66 %、总线 PWM、样本 74 条、步长 31 KB。 跟踪 gapi42：超时 551 ms，温度 49 °C，偏移 0xC5D1，掩码 0x9043，时钟 98 MHz，步长 63 B。
+记录 gapi42：总线 ADC，电流 651 mA，温度 20 °C，频率 28 kHz，时钟 168 MHz。基线 gapi42：超时 270 ms、阈值 66 %、总线 PWM、样本 74 条、步长 31 KB。跟踪 gapi42：超时 551 ms，温度 49 °C，偏移 0xC5D1，掩码 0x9043，时钟 98 MHz，步长 63 B。
 
 ```c
 /* 外设配置示例：DMA 与 Cache 一致性（D15-deepen-006） */
@@ -148,31 +146,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k dma_cache
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D09C / 120 MHz / 166 ms / 3.2 V / 89% / 220 KB / R06-D15 / E0934 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D09C / 120 MHz / 166 ms / 3.2 V / 89% / 220 KB / E0934 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mhabtb）
 
-口径 gapi42：偏移 0xC224；时钟 175 MHz；样本 19 条；功率 879 mW；超时 455 ms；掩码 0xFC2B。 记录 gapi42：电流 56 mA、时钟 95 MHz、偏移 0xC5D1、重试 8 轮。 样例 gapi42：功率 130 mW；频率 334 kHz；温度 50 °C；校验 0x79BC；电压 3.0 V；命令 idf.py set-target esp32s3 && idf.py build。
+口径 gapi42：偏移 0xC224；时钟 175 MHz；样本 19 条；功率 879 mW；超时 455 ms；掩码 0xFC2B。记录 gapi42：电流 56 mA、时钟 95 MHz、偏移 0xC5D1、重试 8 轮。样例 gapi42：功率 130 mW；频率 334 kHz；温度 50 °C；校验 0x79BC；电压 3.0 V；命令 idf.py set-target esp32s3 && idf.py build。
 
-对照 gapi42：时钟 201 MHz；电压 3.1 V；电流 582 mA；功率 188 mW；频率 602 kHz。 基线 gapi42：接口 SPI；频率 320 kHz；步长 31 B；掩码 0x9043；校验 0x9B7F；时钟 59 MHz。 示例 gapi42：重试 2 次、阈值 94 %、接口 I2C、超时 463 ms。
+对照 gapi42：时钟 201 MHz；电压 3.1 V；电流 582 mA；功率 188 mW；频率 602 kHz。基线 gapi42：接口 SPI；频率 320 kHz；步长 31 B；掩码 0x9043；校验 0x9B7F；时钟 59 MHz。示例 gapi42：重试 2 次、阈值 94 %、接口 I2C、超时 463 ms。
 
-对照 gapi42：阈值 55 %，校验 0xB52F，接口 DMA，偏移 0xA328，功率 208 mW。 复核 gapi42：超时 483 ms，频率 250 kHz，步长 28 KB，校验 0x79BC，接口 GPIO。 验收 gapi42：功率 346 mW、电流 91 mA、频率 106 kHz、电压 2.0 V、阈值 71 %、温度 54 °C。 跟踪 gapi42：频率 320 kHz；总线 I2C；重试 8 轮；功率 832 mW。 对照 gapi42：掩码 0x11B4；功率 341 mW；温度 90 °C；时钟 158 MHz；重试 1 次；接口 GPIO。
+对照 gapi42：阈值 55 %，校验 0xB52F，接口 DMA，偏移 0xA328，功率 208 mW。复核 gapi42：超时 483 ms，频率 250 kHz，步长 28 KB，校验 0x79BC，接口 GPIO。验收 gapi42：功率 346 mW、电流 91 mA、频率 106 kHz、电压 2.0 V、阈值 71 %、温度 54 °C。跟踪 gapi42：频率 320 kHz；总线 I2C；重试 8 轮；功率 832 mW。对照 gapi42：掩码 0x11B4；功率 341 mW；温度 90 °C；时钟 158 MHz；重试 1 次；接口 GPIO。
 
 ## 关联阅读（mhabtb）
 
-- R06 基础页：[r06-006-dma-cache.md](r06-006-dma-cache.md)
-- 同模块 R06 关联页（D15-new-002）：[r06-002-datasheet-reading.md](r06-002-datasheet-reading.md)
+- 基础页：[r06-006-dma-cache.md](r06-006-dma-cache.md)
+- 同模块关联页（D15-new-002）：[r06-002-datasheet-reading.md](r06-002-datasheet-reading.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 owu86：样本 59 条，阈值 67%，超时 128 ms，校验 0x0357，I2C 总线 205 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。 记录 owu86：样本 95 条，阈值 61%，超时 397 ms，校验 0x04ED，GPIO 总线 133 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。
+记录 owu86：样本 59 条，阈值 67%，超时 128 ms，校验 0x0357，I2C 总线 205 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。记录 owu86：样本 95 条，阈值 61%，超时 397 ms，校验 0x04ED，GPIO 总线 133 MHz，主题 DMA 与 Cache 一致性，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（mhabtb）
 
-归档 gapi42：阈值 55 %，温度 58 °C，偏移 0xC5D1，电流 77 mA，步长 44 B。 示例 gapi42：阈值 79 %；超时 410 ms；频率 319 kHz；功率 754 mW。 对照 gapi42：频率 393 kHz、掩码 0xDC0E、总线 CAN、接口 I2C、时钟 236 MHz、样本 73 条。 对照 gapi42：时钟 13 MHz、步长 25 B、电压 2.5 V、校验 0x79BC。 提醒 gapi42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「DMA 与 Cache 一致性」记录不符以官方最新页面为准。 核对 gapi42：记录 D15-deepen-006 的主题为「DMA 与 Cache 一致性」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+归档 gapi42：阈值 55 %，温度 58 °C，偏移 0xC5D1，电流 77 mA，步长 44 B。示例 gapi42：阈值 79 %；超时 410 ms；频率 319 kHz；功率 754 mW。对照 gapi42：频率 393 kHz、掩码 0xDC0E、总线 CAN、接口 I2C、时钟 236 MHz、样本 73 条。对照 gapi42：时钟 13 MHz、步长 25 B、电压 2.5 V、校验 0x79BC。提醒 gapi42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「DMA 与 Cache 一致性」记录不符以官方最新页面为准。核对 gapi42：记录 D15-deepen-006 的主题为「DMA 与 Cache 一致性」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenOCD 文档：[https://openocd.org/doc/html/index.html](https://openocd.org/doc/html/index.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：中断安全与临界区—— 失败案例、复现验证与清单](./r06-deepen-005-interrupt-safety.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：串口与逻辑分析仪协作—— 失败案例、复现验证与清单](./r06-deepen-007-uart-logic-analyzer.md)

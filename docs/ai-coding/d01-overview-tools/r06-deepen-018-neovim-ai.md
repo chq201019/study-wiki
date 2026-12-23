@@ -1,12 +1,10 @@
 ---
 title: "深化：Neovim AI 的测试门禁、失败回退与许可核验"
-description: "Neovim AI 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "neovim-ai", "deepen"]
+description: "Neovim AI 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-018-neovim-ai.md"
 fact_card: true
 official_page: "https://github.com/yetone/avante.nvim"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Neovim AI 的测试门禁、失败回退与许可核验
+# Neovim AI 的测试门禁、失败回退与许可核验
 
-验收 ijae42：接口 CAN；时钟 151 MHz；阈值 82 %；超时 474 ms。 记录 ijae42：电流 884 mA；接口 PWM；样本 51 组；阈值 71 %；校验 0x5658；主题 Neovim AI 的测试门禁、失败回退与许可核验。 示例 ijae42：校验 0x4F59，接口 PWM，温度 85 °C，超时 471 ms，总线 UART。
+验收 ijae42：接口 CAN；时钟 151 MHz；阈值 82 %；超时 474 ms。记录 ijae42：电流 884 mA；接口 PWM；样本 51 组；阈值 71 %；校验 0x5658；主题 Neovim AI 的测试门禁、失败回退与许可核验。示例 ijae42：校验 0x4F59，接口 PWM，温度 85 °C，超时 471 ms，总线 UART。
 
 ## 适用范围与核验口径（divfss）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ijae42：接口 CAN，步长 38 KB，样本 43 条，阈值 71 %，电压 2.0 V，总线 ADC。 口径 ijae42：样本 52 组，温度 30 °C，接口 PWM，时钟 33 MHz，重试 2 轮，步长 7 B。 口径 ijae42：时钟 165 MHz、电流 38 mA、偏移 0xE959、步长 12 KB、重试 1 轮、阈值 90 %。
+复核 ijae42：接口 CAN，步长 38 KB，样本 43 条，阈值 71 %，电压 2.0 V，总线 ADC。口径 ijae42：样本 52 组，温度 30 °C，接口 PWM，时钟 33 MHz，重试 2 轮，步长 7 B。口径 ijae42：时钟 165 MHz、电流 38 mA、偏移 0xE959、步长 12 KB、重试 1 轮、阈值 90 %。
 
 ## 核心要点（8 条）（divfss）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（ADC / 81 ms / 核验日期：2026-12-17）（D01-deepen-018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（ADC / 81 ms / 核验日期：2026-12-17）（D01-deepen-018）
 2. 非交互调用可用于 CI 与批量修复：`nvim run --non-interactive --timeout 112`，需设置最大轮数与超时避免失控（DMA / 88 ms / 核验日期：2026-12-17）（D01-deepen-018）
 3. 配置文件位置为 init.lua，权限白名单只放开 pytest、git diff 与必要读取路径（I2C / 95 ms / 核验日期：2026-12-17）（D01-deepen-018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 102 ms / 核验日期：2026-12-17）（D01-deepen-018）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-018） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-018） |
 
-记录 ijae42：总线 GPIO；样本 60 条；功率 150 mW；频率 359 kHz。 核对 ijae42：温度 84 °C，掩码 0x4D4B，时钟 201 MHz，样本 37 份。 基线 ijae42：功率 885 mW，温度 63 °C，阈值 86 %，总线 SPI，接口 I2C。
+记录 ijae42：总线 GPIO；样本 60 条；功率 150 mW；频率 359 kHz。核对 ijae42：温度 84 °C，掩码 0x4D4B，时钟 201 MHz，样本 37 份。基线 ijae42：功率 885 mW，温度 63 °C，阈值 86 %，总线 SPI，接口 I2C。
 
 ```lua
 -- Neovim AI 配置（D01-deepen-018）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070B9 / 72 MHz / 195 ms / 3.4 V / 60% / 249 KB / R06-D01 / E0205 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070B9 / 72 MHz / 195 ms / 3.4 V / 60% / 249 KB / E0205 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（divfss）
 
-归档 ijae42：接口 ADC，步长 30 B，偏移 0xE959，时钟 218 MHz。 口径 ijae42：总线 PWM、电流 781 mA、步长 31 B、超时 164 ms。 复核 ijae42：接口 GPIO，温度 61 °C，步长 64 B，偏移 0x01FE；命令 nvim --version。
+归档 ijae42：接口 ADC，步长 30 B，偏移 0xE959，时钟 218 MHz。口径 ijae42：总线 PWM、电流 781 mA、步长 31 B、超时 164 ms。复核 ijae42：接口 GPIO，温度 61 °C，步长 64 B，偏移 0x01FE；命令 nvim --version。
 
-跟踪 ijae42：校验 0x4F59；超时 205 ms；样本 67 份；电压 3.5 V；重试 6 轮。 配置 ijae42：总线 UART，重试 3 轮，温度 90 °C，校验 0x7EAF，电流 811 mA。 记录 ijae42：接口 I2C，样本 116 组，步长 7 KB，电流 809 mA。
+跟踪 ijae42：校验 0x4F59；超时 205 ms；样本 67 份；电压 3.5 V；重试 6 轮。配置 ijae42：总线 UART，重试 3 轮，温度 90 °C，校验 0x7EAF，电流 811 mA。记录 ijae42：接口 I2C，样本 116 组，步长 7 KB，电流 809 mA。
 
-口径 ijae42：掩码 0xF048；电流 356 mA；偏移 0xE959；总线 GPIO。 复核 ijae42：电流 804 mA，掩码 0x4D4B，总线 SPI，样本 107 组。 示例 ijae42：时钟 41 MHz；电流 52 mA；电压 2.4 V；重试 7 轮；阈值 57 %；接口 I2C。 示例 ijae42：校验 0x4F59，样本 41 组，接口 DMA，重试 8 轮，偏移 0x12A7。 记录 ijae42：样本 89 组；校验 0x68B3；重试 2 次；温度 51 °C。
+口径 ijae42：掩码 0xF048；电流 356 mA；偏移 0xE959；总线 GPIO。复核 ijae42：电流 804 mA，掩码 0x4D4B，总线 SPI，样本 107 组。示例 ijae42：时钟 41 MHz；电流 52 mA；电压 2.4 V；重试 7 轮；阈值 57 %；接口 I2C。示例 ijae42：校验 0x4F59，样本 41 组，接口 DMA，重试 8 轮，偏移 0x12A7。记录 ijae42：样本 89 组；校验 0x68B3；重试 2 次；温度 51 °C。
 
 ## 关联阅读（divfss）
 
-- R06 基础页：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
-- 同模块 R06 关联页（D01-new-010）：[r06-010-aider.md](r06-010-aider.md)
+- 基础页：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
+- 同模块关联页（D01-new-010）：[r06-010-aider.md](r06-010-aider.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 azb05：样本 75 条，阈值 95%，超时 151 ms，校验 0x0056，ADC 总线 205 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 azb05：样本 31 条，阈值 61%，超时 299 ms，校验 0x0AF2，GPIO 总线 169 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 azb05：样本 54 条，阈值 89%，超时 223 ms，校验 0x0318，I2C 总线 202 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 azb05：样本 72 条，阈值 86%，超时 82 ms，校验 0x0787，SPI 总线 210 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 azb05：样本 30 条，阈值 82%，超时 452 ms，校验 0x0A8E，CAN 总线 28 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 azb05：样本 75 条，阈值 95%，超时 151 ms，校验 0x0056，ADC 总线 205 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 azb05：样本 31 条，阈值 61%，超时 299 ms，校验 0x0AF2，GPIO 总线 169 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 azb05：样本 54 条，阈值 89%，超时 223 ms，校验 0x0318，I2C 总线 202 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 azb05：样本 72 条，阈值 86%，超时 82 ms，校验 0x0787，SPI 总线 210 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 azb05：样本 30 条，阈值 82%，超时 452 ms，校验 0x0A8E，CAN 总线 28 MHz，主题 Neovim AI 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（divfss）
 
-样例 ijae42：功率 564 mW；温度 64 °C；电压 2.1 V；校验 0x7EAF；偏移 0x12A7；总线 DMA。 核对 ijae42：接口 SPI，总线 CAN，偏移 0xE959，重试 4 轮，温度 54 °C，阈值 90 %。 示例 ijae42：超时 59 ms，总线 CAN，样本 53 份，步长 15 B，频率 204 kHz。 核对 ijae42：偏移 0x904F，超时 75 ms，接口 GPIO，总线 PWM。 提醒 ijae42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 ijae42：记录 D01-deepen-018 的主题为「Neovim AI 的测试门禁、失败回退与许可核验」，命令 nvim --version 的退出码与原始输出需一并归档。
+样例 ijae42：功率 564 mW；温度 64 °C；电压 2.1 V；校验 0x7EAF；偏移 0x12A7；总线 DMA。核对 ijae42：接口 SPI，总线 CAN，偏移 0xE959，重试 4 轮，温度 54 °C，阈值 90 %。示例 ijae42：超时 59 ms，总线 CAN，样本 53 份，步长 15 B，频率 204 kHz。核对 ijae42：偏移 0x904F，超时 75 ms，接口 GPIO，总线 PWM。提醒 ijae42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 ijae42：记录 D01-deepen-018 的主题为「Neovim AI 的测试门禁、失败回退与许可核验」，命令 nvim --version 的退出码与原始输出需一并归档。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Zed 的测试门禁、失败回退与许可核验](./r06-deepen-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Emacs AI 的测试门禁、失败回退与许可核验](./r06-deepen-019-emacs-ai.md)

@@ -1,9 +1,8 @@
 ---
-title: "提示工程：CI 回归门禁 的结构化输出 Schema"
-description: "CI 回归门禁 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "ci-regression", "output-schema"]
+title: "提示工程：CI 回归门禁的结构化输出 Schema"
+description: "CI 回归门禁 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "ci-regression", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：CI 回归门禁 的结构化输出 Schema
+# 提示工程：CI 回归门禁的结构化输出 Schema
 
-跟踪 dsat91：阈值 89 %、步长 56 B、掩码 0xBF2A、校验 0x4328、温度 60 °C、电压 3.4 V。 示例 dsat91：阈值 69 %、功率 166 mW、偏移 0x2804、接口 PWM；主题 CI 回归门禁 · 结构化输出 Schema。 口径 dsat91：阈值 92 %，掩码 0x7190，频率 759 kHz，步长 12 KB，重试 1 次。
+跟踪 dsat91：阈值 89 %、步长 56 B、掩码 0xBF2A、校验 0x4328、温度 60 °C、电压 3.4 V。示例 dsat91：阈值 69 %、功率 166 mW、偏移 0x2804、接口 PWM；主题 CI 回归门禁 · 结构化输出 Schema。口径 dsat91：阈值 92 %，掩码 0x7190，频率 759 kHz，步长 12 KB，重试 1 次。
 
 ## 适用范围与核验口径（djkbye）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 dsat91：步长 63 KB、电压 2.7 V、频率 133 kHz、温度 43 °C、样本 91 份、功率 560 mW。 核对 dsat91：频率 393 kHz，阈值 64 %，掩码 0xBF2A，电流 365 mA，温度 36 °C。 口径 dsat91：功率 599 mW、温度 67 °C、掩码 0xBF2A、接口 DMA、校验 0xC82D、频率 720 kHz。
+记录 dsat91：步长 63 KB、电压 2.7 V、频率 133 kHz、温度 43 °C、样本 91 份、功率 560 mW。核对 dsat91：频率 393 kHz，阈值 64 %，掩码 0xBF2A，电流 365 mA，温度 36 °C。口径 dsat91：功率 599 mW、温度 67 °C、掩码 0xBF2A、接口 DMA、校验 0xC82D、频率 720 kHz。
 
 ## 核心要点（8 条）（djkbye）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-024） |
 | `promptfoo eval -c eval_ci-regression-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-024） |
 
-配置 dsat91：接口 I2C，掩码 0x7190，功率 347 mW，重试 3 次，频率 663 kHz，超时 436 ms。 验收 dsat91：温度 28 °C，超时 542 ms，电压 3.0 V，总线 SPI。 跟踪 dsat91：频率 515 kHz、掩码 0x7190、温度 53 °C、偏移 0xB209、功率 103 mW。
+配置 dsat91：接口 I2C，掩码 0x7190，功率 347 mW，重试 3 次，频率 663 kHz，超时 436 ms。验收 dsat91：温度 28 °C，超时 542 ms，电压 3.0 V，总线 SPI。跟踪 dsat91：频率 515 kHz、掩码 0x7190、温度 53 °C、偏移 0xB209、功率 103 mW。
 
 ```markdown
 # 任务书模板：CI 回归门禁 · 结构化输出 Schema（D02-new-024）
@@ -141,27 +140,30 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A030 / 96 MHz / 58 ms / 3.3 V / 67% / 112 KB / R06-D02 / E0457 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A030 / 96 MHz / 58 ms / 3.3 V / 67% / 112 KB / E0457 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（djkbye）
 
-核对 dsat91：重试 1 轮；频率 770 kHz；功率 373 mW；掩码 0xAA8C。 跟踪 dsat91：时钟 52 MHz，接口 ADC，掩码 0xBF2A，步长 43 B，样本 12 份。 记录 dsat91：电压 3.3 V；偏移 0xE1BE；校验 0xE5C2；样本 83 条；功率 464 mW；命令 promptfoo eval -c promptfooconfig.yaml。
+核对 dsat91：重试 1 轮；频率 770 kHz；功率 373 mW；掩码 0xAA8C。跟踪 dsat91：时钟 52 MHz，接口 ADC，掩码 0xBF2A，步长 43 B，样本 12 份。记录 dsat91：电压 3.3 V；偏移 0xE1BE；校验 0xE5C2；样本 83 条；功率 464 mW；命令 promptfoo eval -c promptfooconfig.yaml。
 
-示例 dsat91：步长 41 KB；阈值 92 %；温度 50 °C；超时 418 ms。 口径 dsat91：校验 0xAC85，总线 GPIO，温度 61 °C，接口 UART。 样例 dsat91：总线 DMA、超时 332 ms、阈值 60 %、步长 14 B、温度 30 °C、频率 765 kHz。
+示例 dsat91：步长 41 KB；阈值 92 %；温度 50 °C；超时 418 ms。口径 dsat91：校验 0xAC85，总线 GPIO，温度 61 °C，接口 UART。样例 dsat91：总线 DMA、超时 332 ms、阈值 60 %、步长 14 B、温度 30 °C、频率 765 kHz。
 
-记录 dsat91：总线 ADC，偏移 0xE1BE，温度 45 °C，掩码 0xAA8C，样本 63 份。 复核 dsat91：样本 47 份，超时 349 ms，偏移 0x2804，电流 717 mA，功率 207 mW。 验收 dsat91：阈值 63 %、超时 289 ms、校验 0xE5C2、功率 668 mW、电流 181 mA。 核对 dsat91：样本 97 组，接口 PWM，偏移 0x2804，时钟 128 MHz，温度 29 °C。 记录 dsat91：接口 SPI，温度 84 °C，电流 528 mA，掩码 0xAA8C，重试 4 轮，校验 0x8FD7。
+记录 dsat91：总线 ADC，偏移 0xE1BE，温度 45 °C，掩码 0xAA8C，样本 63 份。复核 dsat91：样本 47 份，超时 349 ms，偏移 0x2804，电流 717 mA，功率 207 mW。验收 dsat91：阈值 63 %、超时 289 ms、校验 0xE5C2、功率 668 mW、电流 181 mA。核对 dsat91：样本 97 组，接口 PWM，偏移 0x2804，时钟 128 MHz，温度 29 °C。记录 dsat91：接口 SPI，温度 84 °C，电流 528 mA，掩码 0xAA8C，重试 4 轮，校验 0x8FD7。
 
 ## 关联阅读（djkbye）
 
-- R06 原位补强原页：[r01-013-context.md](r01-013-context.md)
-- 同模块 R06 关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
+- 同模块关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（djkbye）
 
-对照 dsat91：电流 741 mA；时钟 35 MHz；电压 2.8 V；阈值 71 %。 验收 dsat91：总线 PWM，温度 28 °C，阈值 75 %，重试 1 次，步长 56 KB。 示例 dsat91：阈值 81 %，超时 371 ms，电压 2.4 V，功率 233 mW，频率 60 kHz，重试 7 次。 样例 dsat91：温度 67 °C；频率 546 kHz；总线 I2C；样本 72 组；掩码 0x6555。 提醒 dsat91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 dsat91：记录 D02-new-024 的主题为「CI 回归门禁 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+对照 dsat91：电流 741 mA；时钟 35 MHz；电压 2.8 V；阈值 71 %。验收 dsat91：总线 PWM，温度 28 °C，阈值 75 %，重试 1 次，步长 56 KB。示例 dsat91：阈值 81 %，超时 371 ms，电压 2.4 V，功率 233 mW，频率 60 kHz，重试 7 次。样例 dsat91：温度 67 °C；频率 546 kHz；总线 I2C；样本 72 组；掩码 0x6555。提醒 dsat91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 dsat91：记录 D02-new-024 的主题为「CI 回归门禁 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：CI 回归门禁的Few-shot 与反例](./r06-023-ci-regression-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：CI 回归门禁的注入隔离与验收](./r06-025-ci-regression-injection-gate.md)

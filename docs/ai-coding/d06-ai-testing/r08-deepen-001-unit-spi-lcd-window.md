@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：SPI LCD 窗口钳位——安全边界与验收证据"
-description: "深化·安全边界：SPI LCD 窗口钳位 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "unit", "spi-lcd-window", "deepen"]
+title: "深化·AI 辅助测试：SPI LCD 窗口钳位——安全边界与验收证据"
+description: "深化·安全边界：SPI LCD 窗口钳位的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "spi-lcd-window"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-001-unit-spi-lcd-window.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest -q -k spi_lcd_window"
@@ -19,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：SPI LCD 窗口钳位——安全边界与验收证据
+# 深化·AI 辅助测试：SPI LCD 窗口钳位——安全边界与验收证据
 
-核对 D06-D001 hhwn93 的 日志字段 结论：误报率 6 %、漏报率 3 %；超时 511 ms，地址 0x20015AD4；样本 267 批，且电压 10.1 V。 针对版本核验场景，跟踪 hhwn93 复算 步长 1756 B、温度 82 °C；另端口 :3000，同时地址 0x2001F948，队列 7 项；并误差 152 ppm。 在兼容接口步骤中，标注 hhwn93 先固定 样本 713 组；种子 82032；功率 181 mW；另缓冲 188 KB；另芯片 ATmega328P 16 MHz 再登记 边界用例。
+核对 D06-D001 hhwn93 的日志字段结论：误报率 6 %、漏报率 3 %；超时 511 ms，地址 0x20015AD4；样本 267 批，且电压 10.1 V。针对版本核验场景，跟踪 hhwn93 复算步长 1756 B、温度 82 °C；另端口 :3000，同时地址 0x2001F948，队列 7 项；并误差 152 ppm。在兼容接口步骤中，标注 hhwn93 先固定样本 713 组；种子 82032；功率 181 mW；另缓冲 188 KB；另芯片 ATmega328P 16 MHz 再登记边界用例。
 
 ## 适用范围与核验口径（hhwn93）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 hhwn93：本页「深化·安全边界：SPI LCD 窗口钳位 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D001 记录不符，以官方最新页面为准并登记差异。 落地 hhwn93 在权限审计审查中记录 温度 43 °C、电压 1.8 V | 地址 0x20017B88；另重试 7 次。 围绕 权限范围 与 夹具清理，跟踪 hhwn93 留档 频率 87 kHz、温度 46 °C，并发 18 线程、行号 797 L。
+提醒 hhwn93：本页「深化·安全边界：SPI LCD 窗口钳位的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D001 记录不符，以官方最新页面为准并登记差异。落地 hhwn93 在权限审计审查中记录温度 43 °C、电压 1.8 V | 地址 0x20017B88；另重试 7 次。围绕权限范围与夹具清理，跟踪 hhwn93 留档频率 87 kHz、温度 46 °C，并发 18 线程、行号 797 L。
 
 ## 核心要点（8 条）（hhwn93）
 
 1. 【SPI LCD 窗口钳位】框架与命令：pytest 8.x / GoogleTest 1.14 / Unity；主验证命令 `pytest -q -k spi_lcd_window`，核验日期 2026-12-17（ADC / 36 ms / 0x0A33 / E0126 / 核验日期：2026-12-17）（D06-D001）
 2. 测试目标：SPI LCD 窗口钳位；断言口径为「unit；针对「SPI LCD 窗口钳位」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（UART / 43 ms / 0x0AF0 / E0131 / 核验日期：2026-12-17）（D06-D001）
-3. 失败案例：安全边界：SPI LCD 窗口钳位 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 50 ms / 0x0E3F / E0136 / 核验日期：2026-12-17）（D06-D001）
+3. 失败案例：安全边界：SPI LCD 窗口钳位审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 50 ms / 0x0E3F / E0136 / 核验日期：2026-12-17）（D06-D001）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 9 个用例（PWM / 57 ms / 0x0CBD / E0141 / 核验日期：2026-12-17）（D06-D001）
 5. 确定性：固定随机种子 1008、清理临时目录、禁用外网，重复运行 20 次结果一致（CAN / 64 ms / 0x0906 / E0146 / 核验日期：2026-12-17）（D06-D001）
 6. 覆盖率与有效性：变更行覆盖率不低于 83%，变异杀死率不低于 69%（PDM / 71 ms / 0x03FD / E0151 / 核验日期：2026-12-17）（D06-D001）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D001） |
 | `pytest -q -k spi_lcd_window --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D001） |
 
-跟踪 hhwn93 对照 资源释放路径 与 flaky 隔离，固化 线程 RGB565、电压 34.2 V；频率 110 MHz，种子 82347 / 深度 9 级；另依赖 12 个 | 样本 246 帧。 在错误路径步骤中，校准 hhwn93 先固定 覆盖率 75 %；并地址 0x40032BC8 / 电流 2221 mA | 步长 939 B，偏移 0x0E56，端口 /dev/ttyACM0 再登记 失败复现。 配置 hhwn93 对「深化·安全边界：SPI LCD 窗口钳位 的测试审查与失」做 证据归档 抽检：种子 90321，端口 /dev/ttyUSB1；耗时 523 ms；电流 1809 mA，且总线 GPIO；并功率 948 mW。
+跟踪 hhwn93 对照资源释放路径与 flaky 隔离，固化线程 RGB565、电压 34.2 V；频率 110 MHz，种子 82347 / 深度 9 级；另依赖 12 个 | 样本 246 帧。在错误路径步骤中，校准 hhwn93 先固定覆盖率 75 %；并地址 0x40032BC8 / 电流 2221 mA | 步长 939 B，偏移 0x0E56，端口 /dev/ttyACM0 再登记失败复现。配置 hhwn93 对「深化·安全边界：SPI LCD 窗口钳位的测试审查与失」做证据归档抽检：种子 90321，端口 /dev/ttyUSB1；耗时 523 ms；电流 1809 mA，且总线 GPIO；并功率 948 mW。
 
 ```python
 # SPI LCD 窗口钳位 单元测试（D06-D001）
@@ -77,7 +75,7 @@ def test_spi_lcd_window_8_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-D001）
+#  单元测试命令与报告（D06-D001）
 set -euo pipefail
 pytest -q -k spi_lcd_window --maxfail=1 --junitxml=reports/unit-spi-lcd-window-security.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -98,9 +96,9 @@ test -f reports/unit-spi-lcd-window-security.xml && echo "PASS D06-D001"
 
 ## 可核验事实清单（10 条）（hhwn93）
 
-- **事实 1：** 记录 D06-D001：SPI LCD 窗口钳位 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k spi_lcd_window`（0x0213 / 0x4002CB38 / 105 ms / 2.6 V / ADC / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 108 MHz / 36 mA / 120 mW / 31 ppm / 15 °C / 29 bit / 108 byte / 98 Hz / 105 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
+- **事实 1：** 记录 D06-D001：SPI LCD 窗口钳位使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k spi_lcd_window`（0x0213 / 0x4002CB38 / 105 ms / 2.6 V / ADC / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 108 MHz / 36 mA / 120 mW / 31 ppm / 15 °C / 29 bit / 108 byte / 98 Hz / 105 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
 - **事实 2：** 测试断言：unit；针对「SPI LCD 窗口钳位」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x090A / 0x4002C7D0 / 118 ms / 2.7 V / DMA / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 109 MHz / 39 mA / 127 mW / 32 ppm / 20 °C / 30 bit / 109 byte / 99 Hz / 108 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
-- **事实 3：** 失败模式：安全边界：SPI LCD 窗口钳位 审查发现断言过弱、边界遗漏或夹具残留（0x0093 / 0x40022090 / 131 ms / 2.8 V / DSI / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 110 MHz / 42 mA / 134 mW / 33 ppm / 25 °C / 31 bit / 110 byte / 100 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
+- **事实 3：** 失败模式：安全边界：SPI LCD 窗口钳位审查发现断言过弱、边界遗漏或夹具残留（0x0093 / 0x40022090 / 131 ms / 2.8 V / DSI / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 110 MHz / 42 mA / 134 mW / 33 ppm / 25 °C / 31 bit / 110 byte / 100 Hz / 111 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x05CA / 0x40005A04 / 144 ms / 2.9 V / SDIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 111 MHz / 45 mA / 141 mW / 34 ppm / 30 °C / 32 bit / 111 byte / 101 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
 - **事实 5：** 随机种子固定为 1008，重复运行 20 次目标 0 次抖动（0x07D0 / 0x4003D780 / 157 ms / 3.0 V / GPIO / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 112 MHz / 48 mA / 148 mW / 35 ppm / 35 °C / 3 bit / 112 byte / 102 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
 - **事实 6：** 变更行覆盖率目标 0.83，变异杀死率目标 0.69（0x0309 / 0x40019DB4 / 170 ms / 3.1 V / I2C / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 113 MHz / 51 mA / 155 mW / 36 ppm / 40 °C / 4 bit / 113 byte / 103 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D001）
@@ -146,32 +144,32 @@ test -f reports/unit-spi-lcd-window-security.xml && echo "PASS D06-D001"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0F8 / 120 MHz / 258 ms / 3.2 V / 94% / 312 KB / 48 kHz / 16 bit / R08-D06 / E0239 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0F8 / 120 MHz / 258 ms / 3.2 V / 94% / 312 KB / 48 kHz / 16 bit / E0239 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hhwn93）
 
-拆解 hhwn93 将 配置默认值、HIL 证据 与 校验 0xDC24；重试 6 次，同时温度 65 °C，耗时 66 ms / 缓冲 31 KB；并并发 3 通道，同时芯片 ATmega328P 16 MHz 并列比对。 基线 hhwn93 对「深化·安全边界：SPI LCD 窗口钳位 的测试审查与失」做 回滚步骤 抽检：电流 1674 mA；另种子 66840；并行号 659 L；并偏移 0x09FB | 掩码 0x1FB0，同时深度 6 级 / 端口 spidev0.0。 按 D06-D001 hhwn93 口径，边界用例 给出 总线 CSI，同时帧率 77 fps；种子 23527；行号 335 L；并掩码 0xB663，同时芯片 nRF52840 64 MHz。
+拆解 hhwn93 将配置默认值、HIL 证据与校验 0xDC24；重试 6 次，同时温度 65 °C，耗时 66 ms / 缓冲 31 KB；并并发 3 通道，同时芯片 ATmega328P 16 MHz 并列比对。基线 hhwn93 对「深化·安全边界：SPI LCD 窗口钳位的测试审查与失」做回滚步骤抽检：电流 1674 mA；另种子 66840；并行号 659 L；并偏移 0x09FB | 掩码 0x1FB0，同时深度 6 级 / 端口 spidev0.0。按 D06-D001 hhwn93 口径，边界用例给出总线 CSI，同时帧率 77 fps；种子 23527；行号 335 L；并掩码 0xB663，同时芯片 nRF52840 64 MHz。
 
-示例 hhwn93 对 资源释放路径 设置阈值并记录 行号 250 L，且漏报率 9 %，同时偏移 0x0077，同时端口 /dev/ttyUSB1，频率 137 MHz。 复跑 hhwn93 将 显示时序、断言强度 与 线程 RGB565，同时电流 840 mA；功率 774 mW，校验 0xA9D0，同时用例 31 个 并列比对。 在配置默认值步骤中，示例 hhwn93 先固定 缓冲 137 byte，同时偏移 0x0A22；误报率 11 %；频率分频 70、并发 31 通道 | 耗时 198 ms 再登记 属性不变量。
+示例 hhwn93 对资源释放路径设置阈值并记录行号 250 L，且漏报率 9 %，同时偏移 0x0077，同时端口 /dev/ttyUSB1，频率 137 MHz。复跑 hhwn93 将显示时序、断言强度与线程 RGB565，同时电流 840 mA；功率 774 mW，校验 0xA9D0，同时用例 31 个并列比对。在配置默认值步骤中，示例 hhwn93 先固定缓冲 137 byte，同时偏移 0x0A22；误报率 11 %；频率分频 70、并发 31 通道 | 耗时 198 ms 再登记属性不变量。
 
-按 D06-D001 hhwn93 口径，变更行覆盖率 给出 总线 PDM；另误差 34 ppm，同时深度 5 级；并队列 4 条；缓冲 417 byte，同时步长 3237 byte，频率分频 145。 比对 hhwn93 在性能基线审查中记录 漏报率 8 %，同时阈值 65 %、线程 float32；另误差 87 ppm。
+按 D06-D001 hhwn93 口径，变更行覆盖率给出总线 PDM；另误差 34 ppm，同时深度 5 级；并队列 4 条；缓冲 417 byte，同时步长 3237 byte，频率分频 145。比对 hhwn93 在性能基线审查中记录漏报率 8 %，同时阈值 65 %、线程 float32；另误差 87 ppm。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「SPI LCD 窗口钳位」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest -q -k spi_lcd_window`，样本 8 条（D06-D001 / 样本 46 / 阈值 67% / 核验日期：2026-12-17）。
-- 失败案例为「安全边界：SPI LCD 窗口钳位 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/unit-spi-lcd-window-security.xml` 重跑并检查 JUnit 报告（D06-D001 / 样本 63 / 阈值 74% / 核验日期：2026-12-17）。
+- 失败案例为「安全边界：SPI LCD 窗口钳位审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/unit-spi-lcd-window-security.xml` 重跑并检查 JUnit 报告（D06-D001 / 样本 63 / 阈值 74% / 核验日期：2026-12-17）。
 - 关键阈值：样本 8 条、变更行覆盖 0.83、变异杀死 0.69、种子 1008（D06-D001 / 样本 80 / 阈值 81% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D001 / 样本 97 / 阈值 88% / 核验日期：2026-12-17）。
 
 ## 关联阅读（hhwn93）
 
-- R08 基础页：[r08-001-unit-spi-lcd-window.md](r08-001-unit-spi-lcd-window.md)
-- 同模块 R08 关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
+- 基础页：[r08-001-unit-spi-lcd-window.md](r08-001-unit-spi-lcd-window.md)
+- 同模块关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hhwn93）
@@ -181,3 +179,7 @@ test -f reports/unit-spi-lcd-window-security.xml && echo "PASS D06-D001"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL的状态寄存器读改写](./r08-040-embedded-hil-status-register-rmw.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：I2S 音量 Q15 换算——跨平台核验与验收证据](./r08-deepen-002-unit-i2s-volume-q15.md)

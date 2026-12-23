@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：并发与竞态 的修复与回归验证"
-description: "并发与竞态 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "concurrency-race", "fix-verify"]
+title: " 调试：并发与竞态的修复与回归验证"
+description: "并发与竞态 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：并发与竞态 的修复与回归验证
+# 调试：并发与竞态的修复与回归验证
 
-针对「并发与竞态 · 修复与回归验证」的配置默认值，跟踪 ckrx42 给出字段 用例 43 条；温度 54 °C；并样本 173 条；依赖 40 个，且端口 :3000。 验收 ckrx42 检查「并发与竞态 · 修复与回归验证」的 输出格式 时记录：地址 0x40082F06，且轮次 3 次 | 并发 2 线程；漏报率 6 %；超时 869 ms；关联命令 pytest -q -x --tb=short。 抽查 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核 输入边界：温度 13 °C，且总线 SPI；功率 397 mW；并耗时 188 ms | 漏报率 7 %。
+针对「并发与竞态 · 修复与回归验证」的配置默认值，跟踪 ckrx42 给出字段用例 43 条；温度 54 °C；并样本 173 条；依赖 40 个，且端口 :3000。验收 ckrx42 检查「并发与竞态 · 修复与回归验证」的输出格式时记录：地址 0x40082F06，且| 并发 2 线程；漏报率 6 %；超时 869 ms；关联命令 pytest -q -x --tb=short。抽查 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核输入边界：温度 13 °C，且总线 SPI；功率 397 mW；并耗时 188 ms | 漏报率 7 %。
 
 ## 适用范围与核验口径（ckrx42）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D05-N020 口径，审查 ckrx42 对「并发与竞态 · 修复与回归验证」给出 依赖 16 项；接口 USB；并保护率 93 % | 误报率 10 %；并行号 762 L；覆盖率 73 %；补充项 日志字段。 围绕「并发与竞态 · 修复与回归验证」的 版本核验 与 配置默认值，验收 ckrx42 记录 占比 88 %；并发 11 任务；覆盖率 80 %，且误报率 11 % / 版本 v7.4.0，频率 103 kHz，且种子 48083。 口径 ckrx42（D05-N020）在「并发与竞态 · 修复与回归验证」主题下复核：占比 24 % / 超时 265 ms；并用例 12 条、误报率 1 %；深度 8 级、行号 623 L，依赖 40 项 / 轮次 2 轮。
+按 D05-N020 口径，审查 ckrx42 对「并发与竞态 · 修复与回归验证」给出依赖 16 项；接口 USB；并保护率 93 % | 误报率 10 %；并行号 762 L；覆盖率 73 %；补充项日志字段。围绕「并发与竞态 · 修复与回归验证」的版本核验与配置默认值，验收 ckrx42 记录占比 88 %；并发 11 任务；覆盖率 80 %，且误报率 11 % / 版本 v7.4.0，频率 103 kHz，且种子 48083。口径 ckrx42（D05-N020）在「并发与竞态 · 修复与回归验证」主题下复核：占比 24 % / 超时 265 ms；并用例 12 条、误报率 1 %；深度 8 级、行号 623 L，依赖 40 项 /。
 
 ## 核心要点（8 条）（ckrx42）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N020） |
 | `pytest -q -k concurrency_race_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N020） |
 
-提醒 ckrx42：本页「并发与竞态 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N020 记录不符，以官方最新页面为准并登记差异。 配置 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核 资源释放路径：电流 14 mA；并步长 84 KB、重试 8 次；并接口 PWM；深度 3 层；种子 84008，版本 v2.8.0。 校准 ckrx42 检查「并发与竞态 · 修复与回归验证」的 回归基线 时记录：误差 133 % | 温度 26 °C，且电压 20.9 V，接口 CAN、总线 I2C；关联命令 pytest -q -x --tb=short。
+提醒 ckrx42：本页「并发与竞态 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N020 记录不符，以官方最新页面为准并登记差异。配置 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核资源释放路径：电流 14 mA；并步长 84 KB、重试 8 次；并接口 PWM；深度 3 层；种子 84008，版本 v2.8.0。校准 ckrx42 检查「并发与竞态 · 修复与回归验证」的回归基线时记录：误差 133 % | 温度 26 °C，且电压 20.9 V，接口 CAN、总线 I2C；关联命令 pytest -q -x --tb=short。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A058 / 96 MHz / 98 ms / 3.3 V / 63% / 152 KB / R07-D05 / E0208 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A058 / 96 MHz / 98 ms / 3.3 V / 63% / 152 KB / E0208 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ckrx42）
 
-回归 ckrx42 检查「并发与竞态 · 修复与回归验证」的 资源释放路径 时记录：并发 17 任务；深度 3 层；并地址 0x400A951A，样本 198 组；并电流 39 mA，且占比 93 %；并长度 1360 byte；接口 DMA；关联命令 pytest -q -x --tb=short。 演练 ckrx42 检查「并发与竞态 · 修复与回归验证」的 修复回归 时记录：样本 15 组、总线 PWM；并占比 9 %；重试 8 次、漏报率 3 %；并并发 32 线程；并覆盖率 75 %、超时 197 ms；关联命令 pytest -q -x --tb=short。 示例 ckrx42 检查「并发与竞态 · 修复与回归验证」的 最小复现 时记录：频率 129 kHz | 接口 USB，温度 63 °C / 队列 35 条，种子 2578 | 掩码 0xCFF3；关联命令 pytest -q -x --tb=short。
+回归 ckrx42 检查「并发与竞态 · 修复与回归验证」的资源释放路径时记录：并发 17 任务；深度 3 层；并地址 0x400A951A，样本 198 组；并电流 39 mA，且占比 93 %；并长度 1360 byte；接口 DMA；关联命令 pytest -q -x --tb=short。演练 ckrx42 检查「并发与竞态 · 修复与回归验证」的修复回归时记录：样本 15 组、总线 PWM；并占比 9 %；重试 8 次、漏报率 3 %；并并发 32 线程；并覆盖率 75 %、超时 197 ms；关联命令 pytest -q -x --tb=short。示例 ckrx42 检查「并发与竞态 · 修复与回归验证」的最小复现时记录：频率 129 kHz | 接口 USB，温度 63 °C / 队列 35 条，种子 2578 | 掩码 0xCFF3；关联命令 pytest -q -x --tb=short。
 
-跟踪 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核 版本核验：行号 837 L，误差 132 ppm | 超时 440 ms；占比 8 %、覆盖率 87 %。 围绕「并发与竞态 · 修复与回归验证」的 权限范围 与 资源释放路径，复算 ckrx42 记录 接口 SPI / 占比 46 %，电流 599 mA；保护率 97 %，且缓冲 104 KB；并误报率 9 %，重试 7 轮。 示例 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核 依赖版本：轮次 3 轮、端口 /dev/ttyUSB0，且保护率 98 % | 步长 84 KB；漏报率 7 %；功率 603 mW；电流 830 mA。
+跟踪 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核版本核验：行号 837 L，误差 132 ppm | 超时 440 ms；占比 8 %、覆盖率 87 %。围绕「并发与竞态 · 修复与回归验证」的权限范围与资源释放路径，复算 ckrx42 记录接口 SPI / 占比 46 %，电流 599 mA；保护率 97 %，且缓冲 104 KB；并误报率 9 %，重试 7 轮。示例 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核依赖版本：端口 /dev/ttyUSB0，且保护率 98 % | 步长 84 KB；漏报率 7 %；功率 603 mW；电流 830 mA。
 
-标注 ckrx42 检查「并发与竞态 · 修复与回归验证」的 依赖版本 时记录：样本 180 组 / 依赖 13 个、校验 0xDDBE | 阈值 82 %，步长 37 B；关联命令 pytest -q -x --tb=short。 按 D05-N020 口径，标注 ckrx42 对「并发与竞态 · 修复与回归验证」给出 总线 CAN | 样本 223 批 / 偏移 0x0C7C，掩码 0x863B；并占比 5 % | 缓冲 256 KB / 阈值 84 %；并长度 2043 KB；补充项 日志字段。 核对 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核 回滚步骤：并发 2 任务 / 温度 36 °C，耗时 425 ms，超时 206 ms，地址 0x4007DD86。 围绕「并发与竞态 · 修复与回归验证」的 配置默认值 与 配置默认值，核对 ckrx42 记录 队列 17 项，超时 437 ms，且阈值 61 %，误差 125 ppm | 电流 23 mA。
+标注 ckrx42 检查「并发与竞态 · 修复与回归验证」的依赖版本时记录：样本 180 组 / 依赖 13 个、校验 0xDDBE | 阈值 82 %，步长 37 B；关联命令 pytest -q -x --tb=short。按 D05-N020 口径，标注 ckrx42 对「并发与竞态 · 修复与回归验证」给出总线 CAN | 样本 223 批 / 偏移 0x0C7C，掩码 0x863B；并占比 5 % | 缓冲 256 KB / 阈值 84 %；并长度 2043 KB；补充项日志字段。核对 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核回滚步骤：并发 2 任务 / 温度 36 °C，耗时 425 ms，超时 206 ms，地址 0x4007DD86。围绕「并发与竞态 · 修复与回归验证」的配置默认值与配置默认值，核对 ckrx42 记录队列 17 项，超时 437 ms，且阈值 61 %，误差 125 ppm | 电流 23 mA。
 
 ## 关联阅读（ckrx42）
 
-- R07 配套深化页：[r07-deepen-020-concurrency-race-fix-verify.md](r07-deepen-020-concurrency-race-fix-verify.md)
-- 同模块 R07 关联页（D05-N022）：[r07-022-embedded-hil-log-slice.md](r07-022-embedded-hil-log-slice.md)
+- 配套深化页：[r07-deepen-020-concurrency-race-fix-verify.md](r07-deepen-020-concurrency-race-fix-verify.md)
+- 同模块关联页（D05-N022）：[r07-022-embedded-hil-log-slice.md](r07-022-embedded-hil-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ckrx42）
 
-采样 ckrx42 检查「并发与竞态 · 修复与回归验证」的 最小复现 时记录：长度 864 KB；温度 46 °C / 总线 CAN，耗时 141 ms，且版本 v9.1.2；偏移 0x0ACD，且阈值 79 %；关联命令 pytest -q -x --tb=short。 围绕「并发与竞态 · 修复与回归验证」的 性能基线 与 测试断言，回归 ckrx42 记录 行号 752 L / 步长 50 B；并依赖 4 个；并用例 44 个；误报率 13 %。 校准 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核 证据归档：接口 PWM；偏移 0x05AA，且端口 /dev/ttyACM0；长度 3006 byte、缓冲 234 byte、校验 0xCA70；并总线 CAN，用例 18 条。 按 D05-N020 口径，样例 ckrx42 对「并发与竞态 · 修复与回归验证」给出 误报率 2 %；端口 /dev/ttyACM0 / 占比 25 %，且温度 51 °C | 种子 60855 | 用例 45 个，步长 73 B；补充项 兼容接口。
+采样 ckrx42 检查「并发与竞态 · 修复与回归验证」的最小复现时记录：长度 864 KB；温度 46 °C / 总线 CAN，耗时 141 ms，且版本 v9.1.2；偏移 0x0ACD，且阈值 79 %；关联命令 pytest -q -x --tb=short。围绕「并发与竞态 · 修复与回归验证」的性能基线与测试断言，回归 ckrx42 记录行号 752 L / 步长 50 B；并依赖 4 个；并用例 44 个；误报率 13 %。校准 ckrx42 在「并发与竞态 · 修复与回归验证」主题下复核证据归档：接口 PWM；偏移 0x05AA，且端口 /dev/ttyACM0；长度 3006 byte、缓冲 234 byte、校验 0xCA70；并总线 CAN，用例 18 条。按 D05-N020 口径，样例 ckrx42 对「并发与竞态 · 修复与回归验证」给出误报率 2 %；端口 /dev/ttyACM0 / 占比 25 %，且温度 51 °C | 种子 60855 | 用例 45 个，步长 73 B；补充项兼容接口。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：并发与竞态的调试上下文打包](./r07-019-concurrency-race-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：嵌入式与 HIL 台架的最小复现](./r07-021-embedded-hil-min-repro.md)

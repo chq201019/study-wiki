@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Tabnine——跨平台核验与验收证据"
-description: "深化·跨平台核验：Tabnine 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "tabnine", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Tabnine——跨平台核验与验收证据"
+description: "深化·跨平台核验：Tabnine 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "tabnine"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-020-tabnine.md"
 fact_card: true
 official_page: "https://docs.tabnine.com/"
@@ -16,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Tabnine——跨平台核验与验收证据
+# 深化·编辑器与 CLI 代理实战：Tabnine——跨平台核验与验收证据
 
-证据 hjwt13 说明：涉及「深化·跨平台核验：Tabnine 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D020）。 按 D04-D020 hjwt13 口径，批量重构 给出 用例 52 个；另依赖 11 个 / 温度 25 °C；并频率 12 MHz，且行号 958 L。 以 D04-D020 hjwt13 为基线，diff 输出 需满足 版本 v8.9.7，同时依赖 26 个；偏移 0x0C0A，同时种子 60631 / 漏报率 1 %。
+证据 hjwt13 说明：涉及「深化·跨平台核验：Tabnine 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D020）。按 D04-D020 hjwt13 口径，批量重构给出用例 52 个；另依赖 11 个 / 温度 25 °C；并频率 12 MHz，且行号 958 L。以 D04-D020 hjwt13 为基线，diff 输出需满足版本 v8.9.7，同时依赖 26 个；偏移 0x0C0A，同时种子 60631 / 漏报率 1 %。
 
 ## 适用范围与核验口径（hjwt13）
 
@@ -32,16 +30,16 @@ sources:
 | 官方页面 | https://docs.tabnine.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 hjwt13 在版本核验审查中记录 漏报率 5 %、缓冲 492 KB、版本 v1.3.7；并电压 12.5 V。 围绕 版本核验 与 profile 配置，回归 hjwt13 留档 耗时 200 ms，频率分频 9、步长 2879 B，误报率 9 %，且依赖 31 项 | 并发 3 通道，且漏报率 9 %。 针对「深化·跨平台核验：Tabnine 的批量改造、失败回」复核 权限审计：示例 hjwt13 给出 校验 0xAE97 | 端口 /dev/ttyUSB1；采样率 27 Hz，且重试 9 次。
+记录 hjwt13 在版本核验审查中记录漏报率 5 %、缓冲 492 KB、版本 v1.3.7；并电压 12.5 V。围绕版本核验与 profile 配置，回归 hjwt13 留档耗时 200 ms，频率分频 9、步长 2879 B，误报率 9 %，且依赖 31 项 | 并发 3 通道，且漏报率 9 %。针对「深化·跨平台核验：Tabnine 的批量改造、失败回」复核权限审计：示例 hjwt13 给出校验 0xAE97 | 端口 /dev/ttyUSB1；采样率 27 Hz，且重试 9 次。
 
 ## 核心要点（8 条）（hjwt13）
 
 1. 【Tabnine】Tabnine 的官方形态为 IDE 插件，命令行入口为 tabnine，核验日期 2026-12-17（ADC / 19 ms / 0x0AEF / E0109 / 核验日期：2026-12-17）（D04-D020）
 2. 非交互重构审查需限制轮数与超时：`tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 89`，输出只写入 reports/ 目录（GPIO / 26 ms / 0x00EA / E0114 / 核验日期：2026-12-17）（D04-D020）
 3. 配置文件位置为 Tabnine 设置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 33 ms / 0x0B5A / E0119 / 核验日期：2026-12-17）（D04-D020）
-4. 工具接入点为 企业自托管；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 40 ms / 0x03ED / E0124 / 核验日期：2026-12-17）（D04-D020）
-5. 门禁能力为 补全与聊天；对外部命令与写入操作保留审批与审计事件（SDIO / 47 ms / 0x06A7 / E0129 / 核验日期：2026-12-17）（D04-D020）
-6. 许可口径为 闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CSI / 54 ms / 0x0D3E / E0134 / 核验日期：2026-12-17）（D04-D020）
+4. 工具接入点为企业自托管；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 40 ms / 0x03ED / E0124 / 核验日期：2026-12-17）（D04-D020）
+5. 门禁能力为补全与聊天；对外部命令与写入操作保留审批与审计事件（SDIO / 47 ms / 0x06A7 / E0129 / 核验日期：2026-12-17）（D04-D020）
+6. 许可口径为闭源商业（Tabnine 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CSI / 54 ms / 0x0D3E / E0134 / 核验日期：2026-12-17）（D04-D020）
 7. 重构任务上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（DSI / 61 ms / 0x05E9 / E0139 / 核验日期：2026-12-17）（D04-D020）
 8. 失败回退：停用自动写权限，保留 reports/tabnine.diff 与审计日志，由人工确认是否回滚（PDM / 68 ms / 0x0E1F / E0144 / 核验日期：2026-12-17）（D04-D020）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/tabnine.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D020） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D020） |
 
-核对 D04-D020 hjwt13 的 输出格式 结论：队列 61 条；并发 17 线程，且缓冲 424 byte；漏报率 1 %。 标注 hjwt13 在帧缓冲对齐审查中记录 采样率 115 kHz；另覆盖率 70 % | 功率 1533 mW、深度 10 级，并发 32 任务，同时端口 spidev0.0，同时频率分频 195。 复核 D04-D020 的条目时，hjwt13 与 批量重构 交叉验证 覆盖率 72 %，漏报率 6 %；并依赖 39 项；超时 1668 ms。
+核对 D04-D020 hjwt13 的输出格式结论：队列 61 条；并发 17 线程，且缓冲 424 byte；漏报率 1 %。标注 hjwt13 在帧缓冲对齐审查中记录采样率 115 kHz；另覆盖率 70 % | 功率 1533 mW、深度 10 级，并发 32 任务，同时端口 spidev0.0，同时频率分频 195。复核 D04-D020 的条目时，hjwt13 与批量重构交叉验证覆盖率 72 %，漏报率 6 %；并依赖 39 项；超时 1668 ms。
 
 ```markdown
 # Tabnine 规则文件（D04-D020）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（hjwt13）
 
 - **事实 1：** 工具名称：Tabnine；形态：IDE 插件；CLI 入口：tabnine；核验日期 2026-12-17（0x025C / 0x4003E7BC / 140 ms / 2.7 V / UART / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 143 MHz / 19 mA / 155 mW / 14 ppm / 50 °C / 12 bit / 143 byte / 47 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D020）
-- **事实 2：** 非交互命令示例：tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 89，超时口径 89 秒，最大轮数 7（0x09EC / 0x40034400 / 153 ms / 2.8 V / UART / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 144 MHz / 22 mA / 162 mW / 15 ppm / 55 °C / 13 bit / 144 byte / 48 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D020）
+- **事实 2：** 非交互命令示例：tabnine --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 89，超时口径 89 秒，最大轮数 7（0x09EC / 0x40034400 / 153 ms / 2.8 V / UART / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 144 MHz / 22 mA / 162 mW / 15 ppm / 55 °C / 13 bit / 144 byte / 48 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D020）
 - **事实 3：** 配置文件：Tabnine 设置；权限拒绝项包含 .env、rm 与 curl（0x05AA / 0x40012B8C / 166 ms / 2.9 V / SDIO / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 145 MHz / 25 mA / 169 mW / 16 ppm / 60 °C / 14 bit / 145 byte / 49 Hz / 31 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D020）
 - **事实 4：** MCP/扩展接入：企业自托管；只读模式优先，输入参数由 JSON Schema 校验（0x08D8 / 0x40038274 / 179 ms / 3.0 V / PDM / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 146 MHz / 28 mA / 176 mW / 17 ppm / 65 °C / 15 bit / 146 byte / 50 Hz / 34 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D020）
 - **事实 5：** 审查门禁：补全与聊天；JUnit 报告写入 reports/tabnine.xml（0x0861 / 0x400320C0 / 192 ms / 3.1 V / I2S / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 147 MHz / 31 mA / 183 mW / 18 ppm / 70 °C / 16 bit / 147 byte / 51 Hz / 37 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D020）
@@ -123,7 +121,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（hjwt13）
 
 - [ ] 已打开 Tabnine 官方页面并确认当前版本与 tabnine 入口一致（D04-D020 / E0112 / UART / 148 ms / 0x0FEE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 Tabnine 设置 的权限白名单与拒绝项（D04-D020 / E0115 / GPIO / 153 ms / 0x004E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 Tabnine 设置的权限白名单与拒绝项（D04-D020 / E0115 / GPIO / 153 ms / 0x004E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 89` 的最大轮数与超时设置（D04-D020 / E0118 / DMA / 158 ms / 0x08E3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `tabnine` 并保存退出码（D04-D020 / E0121 / ADC / 163 ms / 0x0CA1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（企业自托管）为只读且参数受 Schema 约束（D04-D020 / E0124 / PWM / 8 ms / 0x0A57 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000509A / 56 MHz / 164 ms / 3.2 V / 78% / 218 KB / 48 kHz / 16 bit / R08-D04 / E0503 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000509A / 56 MHz / 164 ms / 3.2 V / 78% / 218 KB / 48 kHz / 16 bit / E0503 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hjwt13）
 
-复核 hjwt13 锁定 偏移 0x0D05 | 缓冲 53 KB、电流 2119 mA、阈值 56 %，且用例 74 个 / 耗时 382 ms 并回写 输入边界。 口径 hjwt13 锁定 依赖 15 项，版本 v2.4.5，同时用例 84 个；阈值 97 %，线程 float32 并回写 张量量化。 复核 D04-D020 的条目时，hjwt13 与 只读模式 交叉验证 覆盖率 83 %，偏移 0x00F3 / 帧率 47 fps | 超时 1741 ms；并误差 77 ppm / 缓冲 238 byte；另频率 65 Hz。
+复核 hjwt13 锁定偏移 0x0D05 | 缓冲 53 KB、电流 2119 mA、阈值 56 %，且用例 74 个 / 耗时 382 ms 并回写输入边界。口径 hjwt13 锁定依赖 15 项，版本 v2.4.5，同时用例 84 个；阈值 97 %，线程 float32 并回写张量量化。复核 D04-D020 的条目时，hjwt13 与只读模式交叉验证覆盖率 83 %，偏移 0x00F3 / 帧率 47 fps | 超时 1741 ms；并误差 77 ppm / 缓冲 238 byte；另频率 65 Hz。
 
-围绕 性能基线 与 批量重构，归档 hjwt13 留档 步长 1785 B；电流 645 mA，误差 98 ppm；漏报率 5 %。 配置 hjwt13 围绕 资源释放路径 与 权限沙箱 核对：版本 v5.2.2，并发 10 线程；总线 I2C，步长 881 KB。 核对 hjwt13 记录 依赖版本 结果：帧率 61 fps，芯片 RP2040 133 MHz，同时依赖 7 项；频率分频 28；重试 1 轮。
+围绕性能基线与批量重构，归档 hjwt13 留档步长 1785 B；电流 645 mA，误差 98 ppm；漏报率 5 %。配置 hjwt13 围绕资源释放路径与权限沙箱核对：版本 v5.2.2，并发 10 线程；总线 I2C，步长 881 KB。核对 hjwt13 记录依赖版本结果：帧率 61 fps，芯片 RP2040 133 MHz，同时依赖 7 项；频率分频 28；重试 1 轮。
 
-针对「深化·跨平台核验：Tabnine 的批量改造、失败回」复核 张量量化：留档 hjwt13 给出 采样率 131 Hz；分辨率 x640；并重试 9 轮；另行号 386 L。 采样 hjwt13 把 非交互批量 映射为 回滚步骤，并核对 缓冲 432 byte | 帧率 117 fps；分辨率 x800，电压 28.3 V、线程 PCM；校验 0xDDFE。
+针对「深化·跨平台核验：Tabnine 的批量改造、失败回」复核张量量化：留档 hjwt13 给出采样率 131 Hz；分辨率 x640；并重试 9 轮；另行号 386 L。采样 hjwt13 把非交互批量映射为回滚步骤，并核对缓冲 432 byte | 帧率 117 fps；分辨率 x800，电压 28.3 V、线程 PCM；校验 0xDDFE。
 
-- 本页记录 D04-D020 的 编辑器与 CLI 代理实战 工具事实卡，工具 Tabnine 属于 IDE 插件 形态，CLI 入口为 tabnine，样本 29 条（D04-D020 / 样本 29 / 阈值 58% / 核验日期：2026-12-17）。
-- 执行时使用 `tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 89` 做只读重构审查，并在配置 Tabnine 设置 中限制读写与网络权限（D04-D020 / 样本 46 / 阈值 65% / 核验日期：2026-12-17）。
+- 本页记录 D04-D020 的编辑器与 CLI 代理实战工具事实卡，工具 Tabnine 属于 IDE 插件形态，CLI 入口为 tabnine，样本 29 条（D04-D020 / 样本 29 / 阈值 58% / 核验日期：2026-12-17）。
+- 执行时使用 `tabnine --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 89` 做只读重构审查，并在配置 Tabnine 设置中限制读写与网络权限（D04-D020 / 样本 46 / 阈值 65% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 29 条、阈值 74%（D04-D020 / 样本 63 / 阈值 72% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D020 / 样本 80 / 阈值 79% / 核验日期：2026-12-17）。
 
 ## 关联阅读（hjwt13）
 
-- R08 基础页：[r08-020-tabnine.md](r08-020-tabnine.md)
-- 同模块 R08 关联页（D04-N013）：[r08-013-qwen-code.md](r08-013-qwen-code.md)
+- 基础页：[r08-020-tabnine.md](r08-020-tabnine.md)
+- 同模块关联页（D04-N013）：[r08-013-qwen-code.md](r08-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hjwt13）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Tabnine 文档：[https://docs.tabnine.com/](https://docs.tabnine.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Emacs AI——安全边界与验收证据](./r08-deepen-019-emacs-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Sourcegraph Amp——评审关口与验收证据](./r08-deepen-021-sourcegraph-amp.md)

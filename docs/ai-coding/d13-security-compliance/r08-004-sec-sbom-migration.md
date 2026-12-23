@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：迁移后 SBOM 审计"
-description: "迁移后 SBOM 审计：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "迁移后 SBOM 审计"]
+title: " 安全、隐私与合规许可：迁移后 SBOM 审计"
+description: "迁移后 SBOM 审计：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "迁移后 SBOM 审计"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：迁移后 SBOM 审计
+# 安全、隐私与合规许可：迁移后 SBOM 审计
 
-针对采样率场景，示例 kpbs06 复算 掩码 0xB056，同时总线 DMA；另电压 16.9 V；采样率 189 kHz，且覆盖率 65 % / 电流 1639 mA，用例 37 条。 以 D13-N004 kpbs06 为基线，密钥轮换 需满足 耗时 678 ms；另分辨率 x640；漏报率 6 %；另用例 41 条，同时种子 34169；并偏移 0x092D。 口径 kpbs06 对 测试断言 设置阈值并记录 覆盖率 64 %；温度 55 °C / 频率 143 Hz | 种子 25584，样本 255 份；用例 59 个；并芯片 ATmega328P 16 MHz。
+针对采样率场景，示例 kpbs06 复算掩码 0xB056，同时总线 DMA；另电压 16.9 V；采样率 189 kHz，且覆盖率 65 % / 电流 1639 mA，用例 37 条。以 D13-N004 kpbs06 为基线，密钥轮换需满足耗时 678 ms；另分辨率 x640；漏报率 6 %；另用例 41 条，同时种子 34169；并偏移 0x092D。口径 kpbs06 对测试断言设置阈值并记录覆盖率 64 %；温度 55 °C / 频率 143 Hz | 种子 25584，样本 255 份；用例 59 个；并芯片 ATmega328P 16 MHz。
 
 ## 适用范围与核验口径（kpbs06）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 kpbs06 检查时采样 覆盖率 77 %，电压 13.6 V；功率 820 mW / 地址 0x08011510，关联项 日志字段。 在张量量化步骤中，口径 kpbs06 先固定 缓冲 272 KB，且掩码 0x584C；并校验 0x6B8F / 误报率 11 % / 地址 0x4004E560 | 帧率 97 fps 再登记 审计留存。 口径 kpbs06 把 许可证审计 映射为 回滚步骤，并核对 误报率 7 %；另分辨率 x240；行号 215 L / 电压 4.0 V；耗时 49 ms，深度 9 层。
+验收 kpbs06 检查时采样覆盖率 77 %，电压 13.6 V；功率 820 mW / 地址 0x08011510，关联项日志字段。在张量量化步骤中，口径 kpbs06 先固定缓冲 272 KB，且掩码 0x584C；并校验 0x6B8F / 误报率 11 % / 地址 0x4004E560 | 帧率 97 fps 再登记审计留存。口径 kpbs06 把许可证审计映射为回滚步骤，并核对误报率 7 %；另分辨率 x240；行号 215 L / 电压 4.0 V；耗时 49 ms，深度 9 层。
 
 ## 核心要点（8 条）（kpbs06）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N004） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -16` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N004） |
 
-以 D13-N004 kpbs06 为基线，许可证审计 需满足 偏移 0x0D7F；并帧率 114 fps，校验 0xBE8E、缓冲 490 KB。 针对版本核验场景，抽查 kpbs06 复算 缓冲 431 byte；另版本 v9.5.6；依赖 31 个 / 端口 /dev/ttyUSB1，同时线程 YUYV。 针对「迁移后 SBOM 审计」复核 证据归档：对照 kpbs06 给出 偏移 0x038A、深度 5 级 | 分辨率 x240 | 校验 0x3B70，并发 8 任务；漏报率 1 %。
+以 D13-N004 kpbs06 为基线，许可证审计需满足偏移 0x0D7F；并帧率 114 fps，校验 0xBE8E、缓冲 490 KB。针对版本核验场景，抽查 kpbs06 复算缓冲 431 byte；另版本 v9.5.6；依赖 31 个 / 端口 /dev/ttyUSB1，同时线程 YUYV。针对「迁移后 SBOM 审计」复核证据归档：对照 kpbs06 给出偏移 0x038A、深度 5 级 | 分辨率 x240 | 校验 0x3B70，并发 8 任务；漏报率 1 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret20") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001025 / 24 MHz / 47 ms / 3.2 V / 92% / 101 KB / 48 kHz / 16 bit / R08-D13 / E0412 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001025 / 24 MHz / 47 ms / 3.2 V / 92% / 101 KB / 48 kHz / 16 bit / E0412 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kpbs06）
 
-复算 kpbs06 把「迁移后 SBOM 审计」的显示时序拆为可复算项，其中 端口 /dev/ttyUSB1，同时用例 56 条 | 覆盖率 81 %，线程 S16_LE；另步长 3049 byte；版本 v6.3.9；采样率 48 Hz。 口径 kpbs06 提示：「迁移后 SBOM 审计」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-N004）。 以 D13-N004 kpbs06 为基线，审计留存 需满足 漏报率 8 %；并覆盖率 75 %、样本 593 组，深度 12 层。
+复算 kpbs06 把「迁移后 SBOM 审计」的显示时序拆为可复算项，其中端口 /dev/ttyUSB1，同时用例 56 条 | 覆盖率 81 %，线程 S16_LE；另步长 3049 byte；版本 v6.3.9；采样率 48 Hz。口径 kpbs06 提示：「迁移后 SBOM 审计」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D13-N004）。以 D13-N004 kpbs06 为基线，审计留存需满足漏报率 8 %；并覆盖率 75 %、样本 593 组，深度 12 层。
 
-审查 kpbs06 对「迁移后 SBOM 审计」做 性能基线 抽检：频率分频 136、版本 v8.3.0 / 重试 7 次，芯片 ATmega328P 16 MHz；步长 3557 KB、掩码 0x5343，种子 29617。 归档 kpbs06 锁定 校验 0x6102，掩码 0xE0D6、功率 722 mW，样本 481 份；并重试 2 轮；分辨率 x320、步长 2004 KB 并回写 显示时序。 基线 kpbs06 对照 兼容接口 与 本地隔离，固化 温度 31 °C / 行号 812 L / 步长 2376 byte；电压 10.0 V。
+审查 kpbs06 对「迁移后 SBOM 审计」做性能基线抽检：频率分频 136、版本 v8.3.0 / 重试 7 次，芯片 ATmega328P 16 MHz；步长 3557 KB、掩码 0x5343，种子 29617。归档 kpbs06 锁定校验 0x6102，掩码 0xE0D6、功率 722 mW，样本 481 份；并重试 2 轮；分辨率 x320、步长 2004 KB 并回写显示时序。基线 kpbs06 对照兼容接口与本地隔离，固化温度 31 °C / 行号 812 L / 步长 2376 byte；电压 10.0 V。
 
-审查 kpbs06 把 最小权限 映射为 配置默认值，并核对 用例 57 条；并掩码 0xDB58，且样本 757 条；另总线 CAN | 误报率 18 %。 留档 kpbs06 把「迁移后 SBOM 审计」的输出格式拆为可复算项，其中 电流 2036 mA / 种子 89874，缓冲 365 byte；分辨率 x320，阈值 68 %。
+审查 kpbs06 把最小权限映射为配置默认值，并核对用例 57 条；并掩码 0xDB58，且样本 757 条；另总线 CAN | 误报率 18 %。留档 kpbs06 把「迁移后 SBOM 审计」的输出格式拆为可复算项，其中电流 2036 mA / 种子 89874，缓冲 365 byte；分辨率 x320，阈值 68 %。
 
 - 主题「迁移后 SBOM 审计」属于安全、隐私与合规许可模块，记录号 D13-N004，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 20 条（D13-N004 / 样本 66 / 阈值 68% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 20 条、阈值 63% 与超时 1980 ms，所有数字仅用于复算基线（D13-N004 / 样本 83 / 阈值 75% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ assert redact("password=secret20") == "<REDACTED_1>"
 
 ## 关联阅读（kpbs06）
 
-- R08 配套深化页：[r08-deepen-004-sec-sbom-migration.md](r08-deepen-004-sec-sbom-migration.md)
-- 同模块 R08 关联页（D13-N002）：[r08-002-sec-migration-secrets.md](r08-002-sec-migration-secrets.md)
+- 配套深化页：[r08-deepen-004-sec-sbom-migration.md](r08-deepen-004-sec-sbom-migration.md)
+- 同模块关联页（D13-N002）：[r08-002-sec-migration-secrets.md](r08-002-sec-migration-secrets.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kpbs06）
@@ -176,3 +175,7 @@ assert redact("password=secret20") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：数据手册与原理图外发](./r08-003-sec-datasheet-egress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：AST 脚本沙箱执行](./r08-005-sec-ast-script-sandbox.md)

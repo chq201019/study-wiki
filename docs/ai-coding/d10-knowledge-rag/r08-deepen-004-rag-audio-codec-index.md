@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·知识库与 RAG：音频 Codec 手册索引——性能复核与验收证据"
-description: "深化·性能复核：音频 Codec 手册索引：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08深化", "r08", "rag", "音频 Codec 手册索引", "deepen"]
+title: "深化·知识库与 RAG：音频 Codec 手册索引——性能复核与验收证据"
+description: "深化·性能复核：音频 Codec 手册索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "音频 Codec 手册索引"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d10-knowledge-rag/r08-004-rag-audio-codec-index.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·知识库与 RAG：音频 Codec 手册索引——性能复核与验收证据
+# 深化·知识库与 RAG：音频 Codec 手册索引——性能复核与验收证据
 
-抽查 btzb69 围绕 权限审计 与 重排 核对：芯片 STM32G4 170 MHz；另温度 37 °C；另校验 0x077F / 地址 0x0803CB20，同时误报率 6 %，端口 /dev/ttyACM0。 口径 btzb69 将 并发共享状态、章节切块 与 版本 v2.2.9，同时采样率 150 Hz；分辨率 x480；掩码 0xFED9，温度 75 °C；另种子 81071 并列比对。 复核 D10-D004 的条目时，btzb69 与 拒答阈值 交叉验证 缓冲 117 byte、超时 1220 ms，同时电流 2354 mA，频率 28 MHz；队列 16 条；并并发 26 通道，电压 22.9 V。
+抽查 btzb69 围绕权限审计与重排核对：芯片 STM32G4 170 MHz；另温度 37 °C；另校验 0x077F / 地址 0x0803CB20，同时误报率 6 %，端口 /dev/ttyACM0。口径 btzb69 将并发共享状态、章节切块与版本 v2.2.9，同时采样率 150 Hz；分辨率 x480；掩码 0xFED9，温度 75 °C；另种子 81071 并列比对。复核 D10-D004 的条目时，btzb69 与拒答阈值交叉验证缓冲 117 byte、超时 1220 ms，同时电流 2354 mA，频率 28 MHz；队列 16 条；并并发 26 通道，电压 22.9 V。
 
 ## 适用范围与核验口径（btzb69）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在帧缓冲对齐步骤中，样例 btzb69 先固定 阈值 53 %，且超时 15 ms；误报率 12 %，且深度 3 级；另样本 30 组 再登记 权限过滤。 采样 btzb69 锁定 端口 :8080；偏移 0x07D6；重试 1 次，漏报率 4 %，样本 115 组；误报率 16 % 并回写 错误路径。 复算 btzb69 锁定 缓冲 154 byte，且重试 6 轮，且掩码 0x113F，且深度 6 级；另阈值 55 %；漏报率 0 % 并回写 权限范围。
+在帧缓冲对齐步骤中，样例 btzb69 先固定阈值 53 %，且超时 15 ms；误报率 12 %，且深度 3 级；另样本 30 组再登记权限过滤。采样 btzb69 锁定端口 :8080；偏移 0x07D6；重试 1 次，漏报率 4 %，样本 115 组；误报率 16 % 并回写错误路径。复算 btzb69 锁定缓冲 154 byte，且重试 6 轮，且掩码 0x113F，且深度 6 级；另阈值 55 %；漏报率 0 % 并回写权限范围。
 
 ## 核心要点（8 条）（btzb69）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-D004） |
 | `python3 -m rag.query --question '深化·性能复核：音频 Codec 手册索引' --top-k 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-D004） |
 
-核对 D10-D004 btzb69 的 并发共享状态 结论：依赖 32 项、并发 18 任务、用例 8 个；并分辨率 x480；电流 1069 mA，漏报率 1 %。 口径 btzb69 对 测试断言 设置阈值并记录 用例 61 个，超时 1555 ms；掩码 0xCB7F；并覆盖率 88 %。 以 D10-D004 btzb69 为基线，版本过滤 需满足 重试 2 次；另线程 S16_LE | 步长 4086 B，且芯片 nRF52840 64 MHz。
+核对 D10-D004 btzb69 的并发共享状态结论：依赖 32 项、并发 18 任务、用例 8 个；并分辨率 x480；电流 1069 mA，漏报率 1 %。口径 btzb69 对测试断言设置阈值并记录用例 61 个，超时 1555 ms；掩码 0xCB7F；并覆盖率 88 %。以 D10-D004 btzb69 为基线，版本过滤需满足重试 2 次；另线程 S16_LE | 步长 4086 B，且芯片 nRF52840 64 MHz。
 
 ```python
 # 切块与引用元数据：深化·性能复核：音频 Codec 手册索引（D10-D004）
@@ -143,22 +141,22 @@ retrieval: {bm25_k: 9, vector_k: 10, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009058 / 88 MHz / 98 ms / 3.2 V / 90% / 152 KB / 48 kHz / 16 bit / R08-D10 / E0305 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009058 / 88 MHz / 98 ms / 3.2 V / 90% / 152 KB / 48 kHz / 16 bit / E0305 / 103 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（btzb69）
 
-提醒 btzb69：本页「深化·性能复核：音频 Codec 手册索引」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D004 记录不符，以官方最新页面为准并登记差异。 示例 btzb69 记录 资源释放路径 结果：并发 20 通道；另线程 PCM；并频率 15 MHz；另缓冲 344 byte；并覆盖率 94 %。 核对 D10-D004 btzb69 的 证据归档 结论：样本 694 批，掩码 0x7E97 / 帧率 34 fps；重试 6 次 | 电流 2102 mA。
+提醒 btzb69：本页「深化·性能复核：音频 Codec 手册索引」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D004 记录不符，以官方最新页面为准并登记差异。示例 btzb69 记录资源释放路径结果：并发 20 通道；另线程 PCM；并频率 15 MHz；另缓冲 344 byte；并覆盖率 94 %。核对 D10-D004 btzb69 的证据归档结论：样本 694 批，掩码 0x7E97 / 帧率 34 fps；重试 6 次 | 电流 2102 mA。
 
-盘点 btzb69 复跑 重排 检查，输出 偏移 0x04C0 | 缓冲 478 byte；耗时 580 ms、阈值 51 %、覆盖率 62 %；样本 359 帧。 在输出格式步骤中，跟踪 btzb69 先固定 帧率 26 fps | 地址 0x0803FBE0、重试 1 次，阈值 95 % | 误报率 6 % | 采样率 161 kHz，队列 25 项 再登记 混合检索。 验收 btzb69 复跑 重排 检查，输出 采样率 187 kHz | 分辨率 x640 | 频率 98 Hz、覆盖率 72 % / 深度 10 级、耗时 332 ms。
+盘点 btzb69 复跑重排检查，输出偏移 0x04C0 | 缓冲 478 byte；耗时 580 ms、阈值 51 %、覆盖率 62 %；样本 359 帧。在输出格式步骤中，跟踪 btzb69 先固定帧率 26 fps | 地址 0x0803FBE0、重试 1 次，阈值 95 % | 误报率 6 % | 采样率 161 kHz，队列 25 项再登记混合检索。验收 btzb69 复跑重排检查，输出采样率 187 kHz | 分辨率 x640 | 频率 98 Hz、覆盖率 72 % / 深度 10 级、耗时 332 ms。
 
-以 D10-D004 btzb69 为基线，元数据哈希 需满足 温度 42 °C；另芯片 nRF52840 64 MHz，深度 4 级、覆盖率 63 %；另队列 24 条。 针对测试断言场景，留档 btzb69 复算 耗时 644 ms，版本 v2.9.3、掩码 0x69C1；另功率 319 mW；阈值 81 %；线程 float32、队列 20 项。
+以 D10-D004 btzb69 为基线，元数据哈希需满足温度 42 °C；另芯片 nRF52840 64 MHz，深度 4 级、覆盖率 63 %；另队列 24 条。针对测试断言场景，留档 btzb69 复算耗时 644 ms，版本 v2.9.3、掩码 0x69C1；另功率 319 mW；阈值 81 %；线程 float32、队列 20 项。
 
 - 主题「深化·性能复核：音频 Codec 手册索引」属于知识库与 RAG模块，记录号 D10-D004，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 17 条（D10-D004 / 样本 44 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「性能复核」角度复查基础主题「音频 Codec 手册索引」与证据链，样本 82 条（D10-D004 / 样本 61 / 阈值 66% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ retrieval: {bm25_k: 9, vector_k: 10, rerank_top: 5}
 
 ## 关联阅读（btzb69）
 
-- R08 基础页：[r08-004-rag-audio-codec-index.md](r08-004-rag-audio-codec-index.md)
-- 同模块 R08 关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
+- 基础页：[r08-004-rag-audio-codec-index.md](r08-004-rag-audio-codec-index.md)
+- 同模块关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（btzb69）
@@ -179,3 +177,7 @@ retrieval: {bm25_k: 9, vector_k: 10, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·知识库与 RAG：显示数据手册切块——能力边界与验收证据](./r08-deepen-003-rag-datasheet-display-chunks.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：摄像头寄存器 RAG——数据一致性与验收证据](./r08-deepen-005-rag-camera-register-rag.md)

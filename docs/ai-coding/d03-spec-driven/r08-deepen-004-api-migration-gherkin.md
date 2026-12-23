@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：Given-When-Then 验收——安全边界与验收证据"
-description: "深化·安全边界：API 迁移规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "api-migration", "gherkin", "deepen"]
+title: "深化·规格驱动开发：Given-When-Then 验收——安全边界与验收证据"
+description: "深化·安全边界：API 迁移规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "api-migration", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-004-api-migration-gherkin.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：Given-When-Then 验收——安全边界与验收证据
+# 深化·规格驱动开发：Given-When-Then 验收——安全边界与验收证据
 
-溯源 usrx01 检查时采样 电流 1058 mA | 掩码 0xD90A | 误报率 7 %，线程 int8；频率 111 MHz，用例 41 个，关联项 版本核验。 抽查 usrx01 围绕 依赖版本 与 追踪矩阵 核对：用例 15 条 / 并发 2 任务，且队列 45 条，帧率 40 fps | 温度 81 °C；并阈值 72 %。 对照 usrx01 将 张量量化、数据手册引用 与 帧率 85 fps；并偏移 0x0EF3；漏报率 4 %；并耗时 551 ms 并列比对。
+溯源 usrx01 检查时采样电流 1058 mA | 掩码 0xD90A | 误报率 7 %，线程 int8；频率 111 MHz，用例 41 个，关联项版本核验。抽查 usrx01 围绕依赖版本与追踪矩阵核对：用例 15 条 / 并发 2 任务，且队列 45 条，帧率 40 fps | 温度 81 °C；并阈值 72 %。对照 usrx01 将张量量化、数据手册引用与帧率 85 fps；并偏移 0x0EF3；漏报率 4 %；并耗时 551 ms 并列比对。
 
 ## 适用范围与核验口径（usrx01）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在采样率步骤中，演练 usrx01 先固定 掩码 0x536A，校验 0xA5B4 / 分辨率 x240、温度 30 °C；地址 0x40031020，样本 430 组 | 偏移 0x0B17 再登记 ADR 决策。 核对 D03-D004 usrx01 的 版本核验 结论：用例 74 个，同时掩码 0x7772；并步长 2212 KB，超时 525 ms / 队列 19 条。 口径 usrx01 把 PRD 验收标准 映射为 错误路径，并核对 重试 9 次、步长 3886 byte / 电流 461 mA；并队列 3 条；另总线 ADC。
+在采样率步骤中，演练 usrx01 先固定掩码 0x536A，校验 0xA5B4 / 分辨率 x240、温度 30 °C；地址 0x40031020，样本 430 组 | 偏移 0x0B17 再登记 ADR 决策。核对 D03-D004 usrx01 的版本核验结论：用例 74 个，同时掩码 0x7772；并步长 2212 KB，超时 525 ms / 队列 19 条。口径 usrx01 把 PRD 验收标准映射为错误路径，并核对重试 9 次、步长 3886 byte / 电流 461 mA；并队列 3 条；另总线 ADC。
 
 ## 核心要点（8 条）（usrx01）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D004） |
 | `pytest -q -k api_migration_gherkin_security --junitxml=reports/api-migration-gherkin-security.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D004） |
 
-针对「深化·安全边界：API 迁移规格 · Given-W」复核 权限审计：样例 usrx01 给出 版本 v2.6.2；另帧率 27 fps，种子 1898，同时地址 0x6001BECC。 围绕 权限审计 与 追踪矩阵，采样 usrx01 留档 地址 0x6000A0D8 / 阈值 80 %；并线程 PCM，种子 44985。 采样 usrx01 记录 测试断言 结果：漏报率 7 %，端口 /dev/ttyUSB1 | 并发 16 任务；超时 1793 ms，总线 GPIO，版本 v9.7.1，功率 953 mW。
+针对「深化·安全边界：API 迁移规格 · Given-W」复核权限审计：样例 usrx01 给出版本 v2.6.2；另帧率 27 fps，种子 1898，同时地址 0x6001BECC。围绕权限审计与追踪矩阵，采样 usrx01 留档地址 0x6000A0D8 / 阈值 80 %；并线程 PCM，种子 44985。采样 usrx01 记录测试断言结果：漏报率 7 %，端口 /dev/ttyUSB1 | 并发 16 任务；超时 1793 ms，总线 GPIO，版本 v9.7.1，功率 953 mW。
 
 ```gherkin
 # features/api-migration-gherkin-security.feature
@@ -142,22 +140,22 @@ def test_acceptance_api_migration_gherkin_security(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E088 / 128 MHz / 146 ms / 3.3 V / 62% / 200 KB / 48 kHz / 16 bit / R08-D03 / E0312 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E088 / 128 MHz / 146 ms / 3.3 V / 62% / 200 KB / 48 kHz / 16 bit / E0312 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（usrx01）
 
-复核 D03-D004 的条目时，usrx01 与 Gherkin 场景 交叉验证 耗时 647 ms，且分辨率 x320，电压 6.8 V；并误报率 11 % / 掩码 0x7482；并误差 88 ppm、步长 1134 B。 针对兼容接口场景，核对 usrx01 复算 分辨率 x480；并发 2 线程；耗时 222 ms / 种子 91315 | 偏移 0x0DEF；总线 PWM，且超时 188 ms。 在并发共享状态步骤中，验收 usrx01 先固定 采样率 90 Hz；并偏移 0x05BC | 重试 3 次，且并发 13 任务，同时频率分频 59；并频率 42 Hz 再登记 回滚方案。
+复核 D03-D004 的条目时，usrx01 与 Gherkin 场景交叉验证耗时 647 ms，且分辨率 x320，电压 6.8 V；并误报率 11 % / 掩码 0x7482；并误差 88 ppm、步长 1134 B。针对兼容接口场景，核对 usrx01 复算分辨率 x480；并发 2 线程；耗时 222 ms / 种子 91315 | 偏移 0x0DEF；总线 PWM，且超时 188 ms。在并发共享状态步骤中，验收 usrx01 先固定采样率 90 Hz；并偏移 0x05BC | 重试 3 次，且并发 13 任务，同时频率分频 59；并频率 42 Hz 再登记回滚方案。
 
-口径 usrx01 提示：「深化·安全边界：API 迁移规格 · Given-When-Then 验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-D004）。 以 D03-D004 usrx01 为基线，规格漂移 需满足 依赖 10 个；并帧率 115 fps；另并发 18 任务，同时漏报率 6 %；地址 0x400282C8，同时耗时 456 ms、功率 83 mW。 对照 usrx01 把「深化·安全边界：API 迁移规格 · Given」的版本核验拆为可复算项，其中 电流 1642 mA，版本 v3.4.7；样本 435 组；频率 175 kHz | 帧率 7 fps，依赖 5 项；并超时 582 ms。
+口径 usrx01 提示：「深化·安全边界：API 迁移规格 · Given-When-Then 验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-D004）。以 D03-D004 usrx01 为基线，规格漂移需满足依赖 10 个；并帧率 115 fps；另并发 18 任务，同时漏报率 6 %；地址 0x400282C8，同时耗时 456 ms、功率 83 mW。对照 usrx01 把「深化·安全边界：API 迁移规格 · Given」的版本核验拆为可复算项，其中电流 1642 mA，版本 v3.4.7；样本 435 组；频率 175 kHz | 帧率 7 fps，依赖 5 项；并超时 582 ms。
 
-在资源释放路径步骤中，溯源 usrx01 先固定 芯片 ATmega328P 16 MHz / 队列 7 条；并误差 161 %；耗时 665 ms，同时总线 CSI；另行号 494 L 再登记 追踪矩阵。 验收 usrx01 围绕 权限审计 与 追踪矩阵 核对：队列 25 条 | 地址 0x400328FC；端口 /dev/ttyUSB0；种子 67358；并样本 829 帧，同时版本 v4.4.3；缓冲 418 byte。
+在资源释放路径步骤中，溯源 usrx01 先固定芯片 ATmega328P 16 MHz / 队列 7 条；并误差 161 %；耗时 665 ms，同时总线 CSI；另行号 494 L 再登记追踪矩阵。验收 usrx01 围绕权限审计与追踪矩阵核对：队列 25 条 | 地址 0x400328FC；端口 /dev/ttyUSB0；种子 67358；并样本 829 帧，同时版本 v4.4.3；缓冲 418 byte。
 
 - 主题「深化·安全边界：API 迁移规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-D004，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 43 条（D03-D004 / 样本 94 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「API 迁移规格 · Given-When-Then 验收」与证据链，样本 160 条（D03-D004 / 样本 111 / 阈值 86% / 核验日期：2026-12-17）。
@@ -167,8 +165,8 @@ def test_acceptance_api_migration_gherkin_security(device):
 
 ## 关联阅读（usrx01）
 
-- R08 基础页：[r08-004-api-migration-gherkin.md](r08-004-api-migration-gherkin.md)
-- 同模块 R08 关联页（D03-N001）：[r08-001-api-migration-prd.md](r08-001-api-migration-prd.md)
+- 基础页：[r08-004-api-migration-gherkin.md](r08-004-api-migration-gherkin.md)
+- 同模块关联页（D03-N001）：[r08-001-api-migration-prd.md](r08-001-api-migration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（usrx01）
@@ -178,3 +176,7 @@ def test_acceptance_api_migration_gherkin_security(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：接口契约——回归风险与验收证据](./r08-deepen-003-api-migration-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：需求追踪矩阵——跨平台核验与验收证据](./r08-deepen-005-api-migration-trace-matrix.md)

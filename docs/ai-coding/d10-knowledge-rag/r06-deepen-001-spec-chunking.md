@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：规范文档切分——R06 失败案例、复现验证与清单"
-description: "规范文档切分：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "spec", "deepen"]
+title: "深化：知识库与 RAG：规范文档切分—— 失败案例、复现验证与清单"
+description: "规范文档切分：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "spec"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-001-spec-chunking.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：规范文档切分——R06 失败案例、复现验证与清单
+# 知识库与 RAG：规范文档切分—— 失败案例、复现验证与清单
 
-配置 xarj50：频率 517 kHz；阈值 62 %；校验 0x3A32；偏移 0x85E8；电压 2.7 V。 基线 xarj50：阈值 73 %；偏移 0x1AC2；总线 UART；电压 2.4 V；温度 56 °C；电流 236 mA；主题 规范文档切分。 配置 xarj50：功率 821 mW，样本 77 条，总线 GPIO，电流 383 mA。
+配置 xarj50：频率 517 kHz；阈值 62 %；校验 0x3A32；偏移 0x85E8；电压 2.7 V。基线 xarj50：阈值 73 %；偏移 0x1AC2；总线 UART；电压 2.4 V；温度 56 °C；电流 236 mA；主题规范文档切分。配置 xarj50：功率 821 mW，样本 77 条，总线 GPIO，电流 383 mA。
 
 ## 适用范围与核验口径（rurmui）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 xarj50：超时 290 ms；校验 0x910F；步长 31 B；掩码 0x46E5。 对照 xarj50：阈值 67 %、校验 0x910F、总线 DMA、超时 194 ms。 归档 xarj50：时钟 149 MHz，阈值 60 %，接口 I2C，步长 56 B。
+核对 xarj50：超时 290 ms；校验 0x910F；步长 31 B；掩码 0x46E5。对照 xarj50：阈值 67 %、校验 0x910F、总线 DMA、超时 194 ms。归档 xarj50：时钟 149 MHz，阈值 60 %，接口 I2C，步长 56 B。
 
 ## 核心要点（8 条）（rurmui）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-001） |
 | `python3 -m rag.query --question '规范文档切分' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-001） |
 
-记录 xarj50：校验 0xFFC3、频率 659 kHz、时钟 123 MHz、功率 782 mW。 核对 xarj50：校验 0xFFC3、温度 21 °C、功率 653 mW、步长 47 KB、阈值 59 %、电压 2.9 V。 口径 xarj50：电流 180 mA；阈值 93 %；超时 183 ms；校验 0x37AE；样本 92 组；掩码 0xF802。
+记录 xarj50：校验 0xFFC3、频率 659 kHz、时钟 123 MHz、功率 782 mW。核对 xarj50：校验 0xFFC3、温度 21 °C、功率 653 mW、步长 47 KB、阈值 59 %、电压 2.9 V。口径 xarj50：电流 180 mA；阈值 93 %；超时 183 ms；校验 0x37AE；样本 92 组；掩码 0xF802。
 
 ```python
 # 主题：规范文档切分（D10-deepen-001）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 13, vector_k: 14, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003073 / 40 MHz / 125 ms / 3.4 V / 94% / 179 KB / R06-D10 / E0834 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003073 / 40 MHz / 125 ms / 3.4 V / 94% / 179 KB / E0834 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rurmui）
 
-示例 xarj50：电压 2.7 V；超时 430 ms；总线 SPI；阈值 59 %。 口径 xarj50：超时 548 ms、偏移 0x1AC2、电流 73 mA、接口 DMA、掩码 0xED2C。 基线 xarj50：电流 519 mA；步长 20 KB；阈值 62 %；温度 76 °C；偏移 0xEE6A；命令 python3 -m rag.index --incremental。
+示例 xarj50：电压 2.7 V；超时 430 ms；总线 SPI；阈值 59 %。口径 xarj50：超时 548 ms、偏移 0x1AC2、电流 73 mA、接口 DMA、掩码 0xED2C。基线 xarj50：电流 519 mA；步长 20 KB；阈值 62 %；温度 76 °C；偏移 0xEE6A；命令 python3 -m rag.index --incremental。
 
-对照 xarj50：总线 PWM，电压 3.5 V，频率 477 kHz，重试 2 次，校验 0x3A56，超时 109 ms。 基线 xarj50：总线 GPIO；频率 327 kHz；阈值 89 %；接口 DMA；样本 116 条。 示例 xarj50：温度 55 °C；功率 223 mW；总线 I2C；电压 2.4 V。
+对照 xarj50：总线 PWM，电压 3.5 V，频率 477 kHz，重试 2 次，校验 0x3A56，超时 109 ms。基线 xarj50：总线 GPIO；频率 327 kHz；阈值 89 %；接口 DMA；样本 116 条。示例 xarj50：温度 55 °C；功率 223 mW；总线 I2C；电压 2.4 V。
 
-验收 xarj50：电流 849 mA、功率 409 mW、温度 29 °C、接口 GPIO。 记录 xarj50：阈值 60 %、偏移 0x1AC2、步长 20 KB、时钟 167 MHz、超时 306 ms。 核对 xarj50：校验 0xFFC3、电流 483 mA、阈值 88 %、功率 435 mW、掩码 0xED2C。 样例 xarj50：阈值 78 %，接口 I2C，样本 114 份，温度 69 °C，掩码 0xED2C，电压 1.9 V。 复核 xarj50：步长 44 B，功率 786 mW，偏移 0x58E9，温度 86 °C。
+验收 xarj50：电流 849 mA、功率 409 mW、温度 29 °C、接口 GPIO。记录 xarj50：阈值 60 %、偏移 0x1AC2、步长 20 KB、时钟 167 MHz、超时 306 ms。核对 xarj50：校验 0xFFC3、电流 483 mA、阈值 88 %、功率 435 mW、掩码 0xED2C。样例 xarj50：阈值 78 %，接口 I2C，样本 114 份，温度 69 °C，掩码 0xED2C，电压 1.9 V。复核 xarj50：步长 44 B，功率 786 mW，偏移 0x58E9，温度 86 °C。
 
 ## 关联阅读（rurmui）
 
-- R06 基础页：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
-- 同模块 R06 关联页（D10-new-008）：[r06-008-hybrid-rerank.md](r06-008-hybrid-rerank.md)
+- 基础页：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
+- 同模块关联页（D10-new-008）：[r06-008-hybrid-rerank.md](r06-008-hybrid-rerank.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rurmui）
 
-验收 xarj50：温度 53 °C、重试 5 次、步长 15 B、样本 62 份、电流 727 mA、总线 DMA。 归档 xarj50：接口 CAN，样本 55 条，电压 3.2 V，总线 SPI。 示例 xarj50：偏移 0x7673；电压 3.0 V；接口 GPIO；温度 76 °C；校验 0x3A56。 配置 xarj50：总线 DMA；样本 42 份；重试 8 次；频率 157 kHz。 提醒 xarj50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规范文档切分」记录不符以官方最新页面为准。 核对 xarj50：记录 D10-deepen-001 的主题为「规范文档切分」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+验收 xarj50：温度 53 °C、重试 5 次、步长 15 B、样本 62 份、电流 727 mA、总线 DMA。归档 xarj50：接口 CAN，样本 55 条，电压 3.2 V，总线 SPI。示例 xarj50：偏移 0x7673；电压 3.0 V；接口 GPIO；温度 76 °C；校验 0x3A56。配置 xarj50：总线 DMA；样本 42 份；重试 8 次；频率 157 kHz。提醒 xarj50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规范文档切分」记录不符以官方最新页面为准。核对 xarj50：记录 D10-deepen-001 的主题为「规范文档切分」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：离线索引与增量更新](./r06-010-offline-incremental.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：寄存器手册索引—— 失败案例、复现验证与清单](./r06-deepen-002-register-manual-index.md)

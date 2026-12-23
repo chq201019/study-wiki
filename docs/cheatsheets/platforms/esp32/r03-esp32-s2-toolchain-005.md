@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令（ESP32-S2-Kaluga-1 · R03-005）"
-description: "ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令；适用 ESP32-S2-Kaluga-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令（ESP32-S2-Kaluga-1）"
+description: "ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令；适用 ESP32-S2-Kaluga-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
   - "series/esp32-s2"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
 series: "esp32-s2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-Kaluga-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令（ESP32-S2-Kaluga-1 · R03-005）
+# ESP32-S2 工具链命令速查表：SPI Flash ID/读写擦除命令（ESP32-S2-Kaluga-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-Kaluga-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-Kaluga-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI Flash ID/读写擦除命令） | `idf.py --version` | ESP-IDF v5.5.x | R03-005 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI Flash ID/读写擦除命令） | `idf.py set-target esp32s2` | ESP-IDF v5.5.x | R03-005 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI Flash ID/读写擦除命令） | `idf.py build` | ESP-IDF v5.5.x | R03-005 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI Flash ID/读写擦除命令） | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP-IDF v5.5.x | R03-005 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI Flash ID/读写擦除命令） | `esptool.py --chip esp32s2 chip_id` | ESP-IDF v5.5.x | R03-005 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI Flash ID/读写擦除命令） | `idf.py --version` | ESP-IDF v5.5.x | 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI Flash ID/读写擦除命令） | `idf.py set-target esp32s2` | ESP-IDF v5.5.x | 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI Flash ID/读写擦除命令） | `idf.py build` | ESP-IDF v5.5.x | 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI Flash ID/读写擦除命令） | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP-IDF v5.5.x | 焦点: GPIO45（strapping，VDD_SPI 电压选择）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI Flash ID/读写擦除命令） | `esptool.py --chip esp32s2 chip_id` | ESP-IDF v5.5.x | 焦点: GPIO11 SCK / GPIO12 MOSI / GPIO13 MISO / GPIO10 CS（SPI2/FSPI）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-005 · ESP32-S2 · SPI 工具链 | 核验日期 2026-12-16
+#  · ESP32-S2 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）
 esptool.py --chip esp32s2 chip_id
 esptool.py --chip esp32s2 read_mac
@@ -73,12 +71,12 @@ openocd -f board/esp32s2-kaluga-1.cfg
 xtensa-esp32s2-elf-gdb build/app.elf
 idf.py size
 idf.py --version
-echo 'verify R03-005 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-本页面向 ESP32-S2（ESP32-S2-Kaluga-1）的「SPI Flash ID/读写擦除命令」场景，先锁定焦点资源 idf.py --version 与 idf.py build，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-S2（ESP32-S2-Kaluga-1）的「SPI Flash ID/读写擦除命令」场景，先锁定焦点资源 idf.py --version 与 idf.py build，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-005 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「SPI Flash ID/读写擦除命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（ESP32-S2-Kaluga-1）：围绕「SPI Flash ID/读写擦除命令」在 idf.py --version 上搭建最小测试，记录 `idf.py set-target esp32s2` 的输出，并查验 `SPI_MISO_DLEN_REG` 的读回值。
-- 任务 B：以 idf.py build 作交叉复核，对照 `SPI_CMD_REG` 与 `GPIO45（strapping，VDD_SPI 电压选择）` 复核波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 idf.py build 作交叉复核，对照 `SPI_CMD_REG` 与 `GPIO45（strapping，VDD_SPI 电压选择）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败）」边界场景，按本篇定位步骤排查并用 `idf.py -p /dev/ttyUSB0 flash monitor` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S2-Kaluga-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-Kaluga-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | ESP32-S2 | ESP32-S2-Kaluga-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-Kaluga-1
 # 主题: SPI Flash ID/读写擦除命令 | 总线: SPI | 焦点: idf.py --version
 esptool.py --chip esp32s2 read_mac
 openocd -f board/esp32s2-kaluga-1.cfg
 xtensa-esp32s2-elf-gdb build/app.elf
 idf.py --version
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO45（strapping，VDD_SPI 电压选择）；GPIO45（strapping，VDD_SPI 电压选择） | idf.py --version / idf.py build 复用与电平核对 | R03-005-P239 |
-| 寄存器与标志 | SPI_CLKDIV_REG / SPI_W0_REG | 示例地址 0x20；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R03-005-R818 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T253 |
-| 错误注入与恢复 | ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） | 轮询超时 16 ms；清标志后重试并记录波形 | R03-005-E480 |
-| 复核命令与证据 | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP32-S2-Kaluga-1；保留日志/抓包/寄存器读回 | R03-005-C321 |
+| 本页引脚组合 | GPIO45（strapping，VDD_SPI 电压选择）；GPIO45（strapping，VDD_SPI 电压选择） | idf.py --version / idf.py build 复用与电平核对 | |
+| 寄存器与标志 | SPI_CLKDIV_REG / SPI_W0_REG | 示例地址 0x20；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_ARG（host/时钟/模式/CS 配置错误） | 轮询超时 16 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyUSB0 flash monitor` | ESP32-S2-Kaluga-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：GPIO45（strapping，VDD_SPI 电压选择） → SPI_CLKDIV_REG → ESP_ERR_INVALID_ARG（host/时钟/模式/CS 设定错误） → `idf.py -p /dev/ttyUSB0 flash monitor`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-005-esp32-s2-spi-3529；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x51 0xA4 0x8D 0xFA` | SPI 命令/回读字节比对 | R03-005-V489 |
-| V2 | `0x9F 0xCB 0xCE 0x1D 0x05` | SPI 命令/回读字节比对 | R03-005-V209 |
-| V3 | `0x9F 0x03 0x83 0x85 0xCF` | SPI 命令/回读字节比对 | R03-005-V636 |
-| V4 | `0x9F 0x12 0xD4 0x2A 0xFA` | SPI 命令/回读字节比对 | R03-005-V415 |
-| V5 | `0x9F 0x69 0xF4 0x26 0x59` | SPI 命令/回读字节比对 | R03-005-V170 |
-| V6 | `0x9F 0x39 0xA8 0x36 0x89` | SPI 命令/回读字节比对 | R03-005-V604 |
-| V7 | `0x9F 0x87 0x48 0x7B 0x06` | SPI 命令/回读字节比对 | R03-005-V025 |
-| V8 | `0x9F 0x65 0x7D 0x3C 0xC5` | SPI 命令/回读字节比对 | R03-005-V524 |
+| V1 | `0x9F 0x51 0xA4 0x8D 0xFA` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xCB 0xCE 0x1D 0x05` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x03 0x83 0x85 0xCF` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x12 0xD4 0x2A 0xFA` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x69 0xF4 0x26 0x59` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x39 0xA8 0x36 0x89` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x87 0x48 0x7B 0x06` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x65 0x7D 0x3C 0xC5` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x20; SPEED=300000; BITRATE=125k; SAMPLE=82; TIMEOUT_MS=16
-echo 'R03-005 spi esp32-s2 348726'
+echo ' spi esp32-s2 348726'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-005 spi esp32-s2 348726'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-esp32-s2-toolchain-006.md)
-- [上一轮同类速查表 R02](./r02-esp32-s2-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s2-toolchain-006.md)
+- [上一轮同类速查表](./r02-esp32-s2-toolchain-005.md)
+
+---
+
+**上一篇**：[ESP32-S2 工具链命令速查表：SPI 逻辑分析仪模式解码命令（ESP32-S2-MINI](./r03-esp32-s2-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（ESP32-S2-WR](./r03-esp32-s2-toolchain-006.md)

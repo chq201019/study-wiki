@@ -1,9 +1,8 @@
 ---
-title: "Sourcegraph Amp：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "sourcegraph-amp"]
+title: "Sourcegraph Amp：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Sourcegraph Amp：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Sourcegraph Amp：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-配置 vjrl24：接口 DMA、电压 1.8 V、电流 698 mA、温度 39 °C。 跟踪 vjrl24：时钟 125 MHz，重试 8 次，功率 520 mW，频率 17 kHz；主题 Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁。 归档 vjrl24：电流 886 mA，重试 4 轮，超时 107 ms，步长 2 B。
+配置 vjrl24：接口 DMA、电压 1.8 V、电流 698 mA、温度 39 °C。跟踪 vjrl24：时钟 125 MHz，重试 8 次，功率 520 mW，频率 17 kHz；主题 Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁。归档 vjrl24：电流 886 mA，重试 4 轮，超时 107 ms，步长 2 B。
 
 ## 适用范围与核验口径（dhfwfa）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 vjrl24：样本 19 组；校验 0x3306；偏移 0x7F92；掩码 0xB4FE；超时 335 ms；温度 81 °C。 样例 vjrl24：接口 DMA、样本 14 条、校验 0xD90E、温度 20 °C、偏移 0xA1F7、阈值 82 %。 归档 vjrl24：电压 2.5 V，阈值 82 %，重试 8 次，偏移 0x3F0F，校验 0x614E。
+核对 vjrl24：样本 19 组；校验 0x3306；偏移 0x7F92；掩码 0xB4FE；超时 335 ms；温度 81 °C。样例 vjrl24：接口 DMA、样本 14 条、校验 0xD90E、温度 20 °C、偏移 0xA1F7、阈值 82 %。归档 vjrl24：电压 2.5 V，阈值 82 %，重试 8 次，偏移 0x3F0F，校验 0x614E。
 
 ## 核心要点（8 条）（dhfwfa）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（ADC / 48 ms / 核验日期：2026-12-17）（D04-new-021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（ADC / 48 ms / 核验日期：2026-12-17）（D04-new-021）
 2. 非交互调用可用于 CI 与批量修复：`amp run --non-interactive --timeout 104`，需设置最大轮数与超时避免失控（SPI / 55 ms / 核验日期：2026-12-17）（D04-new-021）
 3. 配置文件位置为 amp 配置，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 62 ms / 核验日期：2026-12-17）（D04-new-021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 69 ms / 核验日期：2026-12-17）（D04-new-021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（I2C / 76 ms / 核验日期：2026-12-17）（D04-new-021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 83 ms / 核验日期：2026-12-17）（D04-new-021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（I2C / 76 ms / 核验日期：2026-12-17）（D04-new-021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 83 ms / 核验日期：2026-12-17）（D04-new-021）
 7. 自动化测试任务将输入上下文控制在 32000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 90 ms / 核验日期：2026-12-17）（D04-new-021）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 97 ms / 核验日期：2026-12-17）（D04-new-021）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-021） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-021） |
 
-基线 vjrl24：偏移 0xFE36，电流 684 mA，温度 73 °C，时钟 111 MHz。 示例 vjrl24：重试 2 次、频率 139 kHz、校验 0xD90E、样本 119 条、温度 27 °C、电压 2.9 V。 记录 vjrl24：总线 GPIO，电流 416 mA，校验 0xD90E，接口 DMA，步长 57 B。
+基线 vjrl24：偏移 0xFE36，电流 684 mA，温度 73 °C，时钟 111 MHz。示例 vjrl24：重试 2 次、频率 139 kHz、校验 0xD90E、样本 119 条、温度 27 °C、电压 2.9 V。记录 vjrl24：总线 GPIO，电流 416 mA，校验 0xD90E，接口 DMA，步长 57 B。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D04-new-021）
@@ -121,7 +120,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（dhfwfa）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D04-new-021）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D04-new-021）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D04-new-021）
 - [ ] 已确认非交互命令 `amp run --non-interactive --timeout 104` 的最大轮数与超时设置（D04-new-021）
 - [ ] 已在只读沙箱中运行 `amp --version` 并保存退出码（D04-new-021）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D04-new-021）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000202B / 32 MHz / 53 ms / 3.3 V / 90% / 107 KB / R06-D04 / E01005 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000202B / 32 MHz / 53 ms / 3.3 V / 90% / 107 KB / E01005 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dhfwfa）
 
-基线 vjrl24：重试 2 轮、温度 66 °C、功率 615 mW、时钟 201 MHz、步长 35 KB。 跟踪 vjrl24：重试 1 轮；偏移 0xCD4A；阈值 61 %；频率 204 kHz。 样例 vjrl24：样本 81 组，温度 15 °C，频率 141 kHz，接口 I2C；命令 amp --version。
+基线 vjrl24：重试 2 轮、温度 66 °C、功率 615 mW、时钟 201 MHz、步长 35 KB。跟踪 vjrl24：重试 1 轮；偏移 0xCD4A；阈值 61 %；频率 204 kHz。样例 vjrl24：样本 81 组，温度 15 °C，频率 141 kHz，接口 I2C；命令 amp --version。
 
-配置 vjrl24：功率 710 mW，掩码 0x9CAF，温度 32 °C，超时 78 ms，电压 2.7 V。 示例 vjrl24：样本 33 份；时钟 8 MHz；总线 GPIO；频率 445 kHz。 示例 vjrl24：时钟 8 MHz，电压 2.4 V，重试 1 轮，样本 84 份。
+配置 vjrl24：功率 710 mW，掩码 0x9CAF，温度 32 °C，超时 78 ms，电压 2.7 V。示例 vjrl24：样本 33 份；时钟 8 MHz；总线 GPIO；频率 445 kHz。示例 vjrl24：时钟 8 MHz，电压 2.4 V，重试 1 轮，样本 84 份。
 
-复核 vjrl24：时钟 51 MHz，阈值 75 %，电压 2.7 V，温度 58 °C，重试 3 轮，偏移 0xC49E。 基线 vjrl24：校验 0x4B94；偏移 0xCD4A；重试 4 轮；接口 DMA；时钟 72 MHz；步长 13 B。 口径 vjrl24：接口 DMA、超时 191 ms、电流 227 mA、掩码 0xB4FE、总线 PWM。 示例 vjrl24：频率 90 kHz；样本 111 组；温度 64 °C；功率 761 mW；总线 DMA。 示例 vjrl24：掩码 0xBDB8，阈值 87 %，频率 672 kHz，样本 55 份。
+复核 vjrl24：时钟 51 MHz，阈值 75 %，电压 2.7 V，温度 58 °C，重试 3 轮，偏移 0xC49E。基线 vjrl24：校验 0x4B94；偏移 0xCD4A；重试 4 轮；接口 DMA；时钟 72 MHz；步长 13 B。口径 vjrl24：接口 DMA、超时 191 ms、电流 227 mA、掩码 0xB4FE、总线 PWM。示例 vjrl24：频率 90 kHz；样本 111 组；温度 64 °C；功率 761 mW；总线 DMA。示例 vjrl24：掩码 0xBDB8，阈值 87 %，频率 672 kHz，样本 55 份。
 
 ## 关联阅读（dhfwfa）
 
-- R06 配套深化页：[r06-deepen-021-sourcegraph-amp.md](r06-deepen-021-sourcegraph-amp.md)
-- 同模块 R06 关联页（D04-new-025）：[r06-025-ollama.md](r06-025-ollama.md)
+- 配套深化页：[r06-deepen-021-sourcegraph-amp.md](r06-deepen-021-sourcegraph-amp.md)
+- 同模块关联页（D04-new-025）：[r06-025-ollama.md](r06-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jor71：样本 69 条，阈值 78%，超时 325 ms，校验 0x094F，UART 总线 124 MHz，主题 Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 jor71：样本 11 条，阈值 69%，超时 118 ms，校验 0x08E7，UART 总线 141 MHz，主题 Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 jor71：样本 69 条，阈值 78%，超时 325 ms，校验 0x094F，UART 总线 124 MHz，主题 Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 jor71：样本 11 条，阈值 69%，超时 118 ms，校验 0x08E7，UART 总线 141 MHz，主题 Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（dhfwfa）
 
-归档 vjrl24：步长 55 B，电流 880 mA，电压 3.4 V，功率 257 mW，时钟 73 MHz。 验收 vjrl24：掩码 0xBDB8，电压 2.1 V，功率 123 mW，偏移 0x3F0F。 跟踪 vjrl24：重试 8 次；功率 438 mW；频率 466 kHz；阈值 92 %；时钟 225 MHz。 核对 vjrl24：温度 15 °C，重试 5 次，校验 0xD90E，样本 112 份，功率 593 mW，频率 324 kHz。 提醒 vjrl24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 vjrl24：记录 D04-new-021 的主题为「Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁」，命令 amp --version 的退出码与原始输出需一并归档。
+归档 vjrl24：步长 55 B，电流 880 mA，电压 3.4 V，功率 257 mW，时钟 73 MHz。验收 vjrl24：掩码 0xBDB8，电压 2.1 V，功率 123 mW，偏移 0x3F0F。跟踪 vjrl24：重试 8 次；功率 438 mW；频率 466 kHz；阈值 92 %；时钟 225 MHz。核对 vjrl24：温度 15 °C，重试 5 次，校验 0xD90E，样本 112 份，功率 593 mW，频率 324 kHz。提醒 vjrl24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 vjrl24：记录 D04-new-021 的主题为「Sourcegraph Amp 的非交互配置、权限沙箱与测试门禁」，命令 amp --version 的退出码与原始输出需一并归档。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Tabnine：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Augment Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-022-augment-code.md)

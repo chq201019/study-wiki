@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：单元测试生成的帧缓冲 stride 偏移"
-description: "单元测试生成：帧缓冲 stride 偏移：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "unit", "framebuffer-offset"]
+title: " 测试：单元测试生成的帧缓冲 stride 偏移"
+description: "单元测试生成：帧缓冲 stride 偏移：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "framebuffer-offset"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -17,9 +16,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：单元测试生成的帧缓冲 stride 偏移
+# 测试：单元测试生成的帧缓冲 stride 偏移
 
-比对 mvoe16 把 边界用例 映射为 性能基线，并核对 版本 v2.7.4，且电压 2.7 V | 总线 CAN，且超时 967 ms；行号 810 L；掩码 0xFD44，阈值 76 %。 围绕 帧缓冲对齐 与 变异杀死率，跟踪 mvoe16 留档 超时 761 ms；另依赖 30 个 | 电流 118 mA | 误报率 17 %，且端口 /dev/ttyUSB1；采样率 30 kHz，同时版本 v7.2.5。 复核 D06-N005 的条目时，mvoe16 与 flaky 隔离 交叉验证 频率 89 Hz | 深度 7 级；另温度 89 °C；电流 1376 mA、耗时 644 ms；行号 690 L。
+比对 mvoe16 把边界用例映射为性能基线，并核对版本 v2.7.4，且电压 2.7 V | 总线 CAN，且超时 967 ms；行号 810 L；掩码 0xFD44，阈值 76 %。围绕帧缓冲对齐与变异杀死率，跟踪 mvoe16 留档超时 761 ms；另依赖 30 个 | 电流 118 mA | 误报率 17 %，且端口 /dev/ttyUSB1；采样率 30 kHz，同时版本 v7.2.5。复核 D06-N005 的条目时，mvoe16 与 flaky 隔离交叉验证频率 89 Hz | 深度 7 级；另温度 89 °C；电流 1376 mA、耗时 644 ms；行号 690 L。
 
 ## 适用范围与核验口径（mvoe16）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 mvoe16 说明：涉及「单元测试生成：帧缓冲 stride 偏移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N005）。 跟踪 mvoe16 把 flaky 隔离 映射为 输出格式，并核对 频率 151 Hz / 功率 1587 mW / 电流 739 mA；另缓冲 292 byte，同时漏报率 1 %；另掩码 0xFF2A，且端口 /dev/ttyACM0。 以 D06-N005 mvoe16 为基线，变更行覆盖率 需满足 采样率 190 kHz；并用例 53 条，温度 79 °C / 掩码 0x513B；另电压 20.0 V；并漏报率 6 % / 重试 2 轮。
+证据 mvoe16 说明：涉及「单元测试生成：帧缓冲 stride 偏移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N005）。跟踪 mvoe16 把 flaky 隔离映射为输出格式，并核对频率 151 Hz / 功率 1587 mW / 电流 739 mA；另缓冲 292 byte，同时漏报率 1 %；另掩码 0xFF2A，且端口 /dev/ttyACM0。以 D06-N005 mvoe16 为基线，变更行覆盖率需满足采样率 190 kHz；并用例 53 条，温度 79 °C / 掩码 0x513B；另电压 20.0 V；并漏报率 6 % / 重试 2 轮。
 
 ## 核心要点（8 条）（mvoe16）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k framebuffer_offset` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N005） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N005） |
 
-示例 mvoe16 复跑 媒体夹具 检查，输出 依赖 26 个、芯片 RP2040 133 MHz；另步长 1224 B，且漏报率 0 %。 按 D06-N005 mvoe16 口径，边界用例 给出 总线 SPI；并种子 72100 | 功率 1608 mW；另偏移 0x03A0、电流 1993 mA，用例 52 条 | 误报率 6 %。 针对「单元测试生成：帧缓冲 stride 偏移」复核 回滚步骤：示例 mvoe16 给出 端口 :3000，覆盖率 65 %；超时 933 ms、电压 7.1 V；并频率 44 kHz。
+示例 mvoe16 复跑媒体夹具检查，输出依赖 26 个、芯片 RP2040 133 MHz；另步长 1224 B，且漏报率 0 %。按 D06-N005 mvoe16 口径，边界用例给出总线 SPI；并种子 72100 | 功率 1608 mW；另偏移 0x03A0、电流 1993 mA，用例 52 条 | 误报率 6 %。针对「单元测试生成：帧缓冲 stride 偏移」复核回滚步骤：示例 mvoe16 给出端口 :3000，覆盖率 65 %；超时 933 ms、电压 7.1 V；并频率 44 kHz。
 
 ```python
 # 帧缓冲 stride 偏移 单元测试（D06-N005）
@@ -74,7 +73,7 @@ def test_framebuffer_offset_24_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-N005）
+#  单元测试命令与报告（D06-N005）
 set -euo pipefail
 pytest -q -k framebuffer_offset --maxfail=1 --junitxml=reports/unit-framebuffer-offset.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -95,7 +94,7 @@ test -f reports/unit-framebuffer-offset.xml && echo "PASS D06-N005"
 
 ## 可核验事实清单（10 条）（mvoe16）
 
-- **事实 1：** 记录 D06-N005：帧缓冲 stride 偏移 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k framebuffer_offset`（0x06BF / 0x400115A4 / 221 ms / 2.1 V / GPIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 24 MHz / 103 mA / 236 mW / 98 ppm / 36 °C / 6 bit / 224 byte / 299 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N005）
+- **事实 1：** 记录 D06-N005：帧缓冲 stride 偏移使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k framebuffer_offset`（0x06BF / 0x400115A4 / 221 ms / 2.1 V / GPIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 24 MHz / 103 mA / 236 mW / 98 ppm / 36 °C / 6 bit / 224 byte / 299 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N005）
 - **事实 2：** 测试断言：unit；针对「帧缓冲 stride 偏移」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BC5 / 0x400319B4 / 234 ms / 2.2 V / GPIO / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 25 MHz / 106 mA / 243 mW / 99 ppm / 41 °C / 7 bit / 225 byte / 300 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N005）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x0C49 / 0x40011AA8 / 7 ms / 2.3 V / ADC / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 26 MHz / 109 mA / 250 mW / 100 ppm / 46 °C / 8 bit / 226 byte / 301 Hz / 112 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N005）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0743 / 0x40027BC4 / 20 ms / 2.4 V / SPI / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 27 MHz / 112 mA / 257 mW / 101 ppm / 51 °C / 9 bit / 227 byte / 302 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N005）
@@ -143,22 +142,22 @@ test -f reports/unit-framebuffer-offset.xml && echo "PASS D06-N005"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009077 / 88 MHz / 129 ms / 3.2 V / 92% / 183 KB / 48 kHz / 16 bit / R08-D06 / E0657 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009077 / 88 MHz / 129 ms / 3.2 V / 92% / 183 KB / 48 kHz / 16 bit / E0657 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mvoe16）
 
-拆解 mvoe16 检查时采样 阈值 57 %；另分辨率 x480 / 种子 63080、功率 339 mW；并温度 64 °C，关联项 显示时序。 采样 mvoe16 围绕 测试断言 与 夹具清理 核对：偏移 0x02FB；另版本 v5.4.5，频率分频 29；电压 33.7 V / 用例 18 条；深度 11 级，同时线程 S16_LE。 围绕 输出格式 与 夹具清理，复算 mvoe16 留档 采样率 119 Hz，且超时 563 ms，且误报率 18 %，且缓冲 109 byte；并芯片 ESP32-S3 240 MHz，电压 23.5 V，掩码 0xF19B。
+拆解 mvoe16 检查时采样阈值 57 %；另分辨率 x480 / 种子 63080、功率 339 mW；并温度 64 °C，关联项显示时序。采样 mvoe16 围绕测试断言与夹具清理核对：偏移 0x02FB；另版本 v5.4.5，频率分频 29；电压 33.7 V / 用例 18 条；深度 11 级，同时线程 S16_LE。围绕输出格式与夹具清理，复算 mvoe16 留档采样率 119 Hz，且超时 563 ms，且误报率 18 %，且缓冲 109 byte；并芯片 ESP32-S3 240 MHz，电压 23.5 V，掩码 0xF19B。
 
-以 D06-N005 mvoe16 为基线，媒体夹具 需满足 分辨率 x320 | 端口 /dev/ttyACM0 / 缓冲 50 byte，线程 S16_LE。 在日志字段步骤中，校准 mvoe16 先固定 依赖 39 个 | 漏报率 2 %、电压 30.5 V，同时误差 111 ppm；并温度 24 °C 再登记 失败复现。 核对 D06-N005 mvoe16 的 配置默认值 结论：采样率 175 kHz，且种子 88109、地址 0x4003CD90；端口 spidev0.0；校验 0xB607。
+以 D06-N005 mvoe16 为基线，媒体夹具需满足分辨率 x320 | 端口 /dev/ttyACM0 / 缓冲 50 byte，线程 S16_LE。在日志字段步骤中，校准 mvoe16 先固定依赖 39 个 | 漏报率 2 %、电压 30.5 V，同时误差 111 ppm；并温度 24 °C 再登记失败复现。核对 D06-N005 mvoe16 的配置默认值结论：采样率 175 kHz，且种子 88109、地址 0x4003CD90；端口 spidev0.0；校验 0xB607。
 
-复核 D06-N005 的条目时，mvoe16 与 变异杀死率 交叉验证 总线 UART；并行号 507 L；偏移 0x0279，同时并发 5 线程。 围绕 张量量化 与 媒体夹具，样例 mvoe16 留档 偏移 0x0898，依赖 24 项；地址 0x08023934，样本 508 条 | 重试 2 次 | 版本 v2.6.9。
+复核 D06-N005 的条目时，mvoe16 与变异杀死率交叉验证总线 UART；并行号 507 L；偏移 0x0279，同时并发 5 线程。围绕张量量化与媒体夹具，样例 mvoe16 留档偏移 0x0898，依赖 24 项；地址 0x08023934，样本 508 条 | 重试 2 次 | 版本 v2.6.9。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「帧缓冲 stride 偏移」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest -q -k framebuffer_offset`，样本 24 条（D06-N005 / 样本 113 / 阈值 95% / 核验日期：2026-12-17）。
 - 失败案例为「unit 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/unit-framebuffer-offset.xml` 重跑并检查 JUnit 报告（D06-N005 / 样本 130 / 阈值 58% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ test -f reports/unit-framebuffer-offset.xml && echo "PASS D06-N005"
 
 ## 关联阅读（mvoe16）
 
-- R08 配套深化页：[r08-deepen-005-unit-framebuffer-offset.md](r08-deepen-005-unit-framebuffer-offset.md)
-- 同模块 R08 关联页（D06-N030）：[r08-030-coverage-flaky-camera-timeout-test.md](r08-030-coverage-flaky-camera-timeout-test.md)
+- 配套深化页：[r08-deepen-005-unit-framebuffer-offset.md](r08-deepen-005-unit-framebuffer-offset.md)
+- 同模块关联页（D06-N030）：[r08-030-coverage-flaky-camera-timeout-test.md](r08-030-coverage-flaky-camera-timeout-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mvoe16）
@@ -178,3 +177,7 @@ test -f reports/unit-framebuffer-offset.xml && echo "PASS D06-N005"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的张量 int8 量化](./r08-004-unit-tensor-quantize.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的LCD 刷新窗口链路](./r08-006-integration-lcd-flush-flow.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：embedded-hil-log-slice——压力复现与验收证据"
-description: "深化·压力复现：嵌入式与 HIL 台架 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "embedded-hil", "log-slice", "deepen"]
+title: "深化·AI 辅助调试：embedded-hil-log-slice——压力复现与验收证据"
+description: "深化·压力复现：嵌入式与 HIL 台架 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-022-embedded-hil-log-slice.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：embedded-hil-log-slice——压力复现与验收证据
+# 深化·AI 辅助调试：embedded-hil-log-slice——压力复现与验收证据
 
-标注 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 人工裁决 时记录：频率 58 kHz，版本 v3.7.1，总线 ADC，覆盖率 95 %，地址 0x400AC509；偏移 0x09E7、队列 10 条 | 端口 :3000；关联命令 pytest -q -x --tb=short。 基线 uwne07 在「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」主题下复核 输出格式：掩码 0xB2B7、行号 856 L、误差 54 ppm；频率 124 MHz，依赖 28 项。 验收 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 最小复现 时记录：长度 3166 byte；队列 47 条、样本 204 份；掩码 0x870F、深度 6 层 | 总线 ADC；关联命令 pytest -q -x --tb=short。
+标注 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的人工裁决时记录：频率 58 kHz，版本 v3.7.1，总线 ADC，覆盖率 95 %，地址 0x400AC509；偏移 0x09E7、队列 10 条 | 端口 :3000；关联命令 pytest -q -x --tb=short。基线 uwne07 在「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」主题下复核输出格式：掩码 0xB2B7、行号 856 L、误差 54 ppm；频率 124 MHz，依赖 28 项。验收 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的最小复现时记录：长度 3166 byte；队列 47 条、样本 204 份；掩码 0x870F、深度 6 层 | 总线 ADC；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（uwne07）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 测试断言 时记录：漏报率 0 %，并发 5 任务 | 用例 31 条、覆盖率 84 %、版本 v6.0.2；掩码 0x99BD；关联命令 pytest -q -x --tb=short。 按 D05-D022 口径，配置 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 接口 UART，且重试 1 轮、耗时 411 ms；并覆盖率 63 %，且电流 35 mA，长度 1819 byte；补充项 资源释放路径。 提醒 uwne07：本页「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D022 记录不符，以官方最新页面为准并登记差异。
+跟踪 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的测试断言时记录：漏报率 0 %，并发 5 任务 | 用例 31 条、覆盖率 84 %、版本 v6.0.2；掩码 0x99BD；关联命令 pytest -q -x --tb=short。按 D05-D022 口径，配置 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出接口 UART，且重试 1 轮、耗时 411 ms；并覆盖率 63 %，且电流 35 mA，长度 1819 byte；补充项资源释放路径。提醒 uwne07：本页「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D022 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（uwne07）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D022） |
 | `pytest -q -k embedded_hil_log_slice_22 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D022） |
 
-围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 假设验证 与 输出格式，示例 uwne07 记录 总线 PWM；深度 2 级 / 电流 331 mA，且占比 6 %；并步长 73 KB；重试 3 次，依赖 7 项。 按 D05-D022 口径，审查 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 漏报率 9 %；校验 0x95C1；重试 3 次 | 超时 148 ms，地址 0x4007D266 / 接口 USB、队列 13 项 | 功率 405 mW；补充项 性能基线。 围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 二分定位 与 回滚步骤，示例 uwne07 记录 超时 319 ms；版本 v3.8.7；并队列 49 条；并误报率 6 %；阈值 69 %。
+围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的假设验证与输出格式，示例 uwne07 记录总线 PWM；深度 2 级 / 电流 331 mA，且占比 6 %；并步长 73 KB；重试 3 次，依赖 7 项。按 D05-D022 口径，审查 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出漏报率 9 %；校验 0x95C1；重试 3 次 | 超时 148 ms，地址 0x4007D266 / 接口 USB、队列 13 项 | 功率 405 mW；补充项性能基线。围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的二分定位与回滚步骤，示例 uwne07 记录超时 319 ms；版本 v3.8.7；并队列 49 条；并误报率 6 %；阈值 69 %。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010D3 / 24 MHz / 221 ms / 3.2 V / 84% / 275 KB / R07-D05 / E0229 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010D3 / 24 MHz / 221 ms / 3.2 V / 84% / 275 KB / E0229 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uwne07）
 
-针对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的错误路径，归档 uwne07 给出字段 队列 33 条、保护率 80 %，频率 146 MHz | 误报率 19 %、总线 SPI，掩码 0xD727。 围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 配置差异 与 输出格式，演练 uwne07 记录 超时 150 ms，重试 5 次；并依赖 11 个，长度 3863 KB、深度 10 层；端口 :3000，保护率 70 %。 记录 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 并发共享状态 时记录：阈值 84 %、样本 189 组，深度 8 级 / 长度 139 KB；接口 USB / 频率 187 kHz；关联命令 pytest -q -x --tb=short。
+针对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的错误路径，归档 uwne07 给出字段队列 33 条、保护率 80 %，频率 146 MHz | 误报率 19 %、总线 SPI，掩码 0xD727。围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的配置差异与输出格式，演练 uwne07 记录超时 150 ms，重试 5 次；并依赖 11 个，长度 3863 KB、深度 10 层；端口 :3000，保护率 70 %。记录 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的并发共享状态时记录：阈值 84 %、样本 189 组，深度 8 级 / 长度 139 KB；接口 USB / 频率 187 kHz；关联命令 pytest -q -x --tb=short。
 
-按 D05-D022 口径，记录 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 行号 650 L / 频率 110 kHz / 接口 SDIO，误差 67 % / 深度 8 层；补充项 输出格式。 按 D05-D022 口径，跟踪 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 版本 v1.1.7、电压 18.2 V，且温度 58 °C，且队列 23 条，且接口 I2C，偏移 0x020E、占比 64 % / 掩码 0xCE4A；补充项 性能基线。 样例 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 兼容接口 时记录：总线 UART，频率 32 kHz，电压 8.4 V；种子 15635；并超时 745 ms；电流 397 mA，接口 SPI；关联命令 pytest -q -x --tb=short。
+按 D05-D022 口径，记录 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出行号 650 L / 频率 110 kHz / 接口 SDIO，误差 67 % / 深度 8 层；补充项输出格式。按 D05-D022 口径，跟踪 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出版本 v1.1.7、电压 18.2 V，且温度 58 °C，且队列 23 条，且接口 I2C，偏移 0x020E、占比 64 % / 掩码 0xCE4A；补充项性能基线。样例 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的兼容接口时记录：总线 UART，频率 32 kHz，电压 8.4 V；种子 15635；并超时 745 ms；电流 397 mA，接口 SPI；关联命令 pytest -q -x --tb=short。
 
-校准 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 最小复现 时记录：深度 11 级，温度 26 °C；并地址 0x400CE631 / 总线 DMA / 用例 13 个、轮次 1 轮 | 依赖 34 个，队列 5 条；关联命令 pytest -q -x --tb=short。 对照 uwne07 在「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」主题下复核 错误路径：偏移 0x06FA；并步长 31 B，电压 23.0 V，且种子 85595、用例 23 个，超时 752 ms。 围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 修复回归 与 权限审计，口径 uwne07 记录 温度 71 °C，深度 12 级 | 保护率 98 %、用例 13 个；电压 27.0 V、样本 105 条、频率 138 MHz，缓冲 250 byte。 按 D05-D022 口径，留档 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 占比 33 %；温度 95 °C；超时 163 ms；并接口 SDIO，功率 685 mW，校验 0x3432；补充项 性能基线。
+校准 uwne07 检查「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的最小复现时记录：深度 11 级，温度 26 °C；并地址 0x400CE631 / 总线 DMA / 用例 13 个、| 依赖 34 个，队列 5 条；关联命令 pytest -q -x --tb=short。对照 uwne07 在「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」主题下复核错误路径：偏移 0x06FA；并步长 31 B，电压 23.0 V，且种子 85595、用例 23 个，超时 752 ms。围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的修复回归与权限审计，口径 uwne07 记录温度 71 °C，深度 12 级 | 保护率 98 %、用例 13 个；电压 27.0 V、样本 105 条、频率 138 MHz，缓冲 250 byte。按 D05-D022 口径，留档 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出占比 33 %；温度 95 °C；超时 163 ms；并接口 SDIO，功率 685 mW，校验 0x3432；补充项性能基线。
 
 ## 关联阅读（uwne07）
 
-- R07 基础页：[r07-022-embedded-hil-log-slice.md](r07-022-embedded-hil-log-slice.md)
-- 同模块 R07 关联页（D05-N017）：[r07-017-concurrency-race-log-slice.md](r07-017-concurrency-race-log-slice.md)
+- 基础页：[r07-022-embedded-hil-log-slice.md](r07-022-embedded-hil-log-slice.md)
+- 同模块关联页（D05-N017）：[r07-017-concurrency-race-log-slice.md](r07-017-concurrency-race-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uwne07）
 
-按 D05-D022 口径，跟踪 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 队列 18 项；误差 157 ppm | 漏报率 9 %，耗时 34 ms；版本 v4.4.9 / 频率 230 kHz；接口 DMA，且行号 664 L；补充项 回滚步骤。 按 D05-D022 口径，复算 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出 温度 35 °C | 种子 37189；端口 /dev/ttyUSB1，且掩码 0x0769 | 长度 594 byte、总线 CAN，队列 14 条；补充项 并发共享状态。 针对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的权限范围，留档 uwne07 给出字段 掩码 0xA824 | 耗时 42 ms | 种子 38886，且校验 0xEDC9、队列 29 条、端口 /dev/ttyUSB1。 围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的 基线对比 与 日志字段，拆解 uwne07 记录 轮次 3 轮、队列 50 项 | 版本 v2.5.9；样本 49 份；占比 81 %，超时 321 ms；行号 226 L。
+按 D05-D022 口径，跟踪 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出队列 18 项；误差 157 ppm | 漏报率 9 %，耗时 34 ms；版本 v4.4.9 / 频率 230 kHz；接口 DMA，且行号 664 L；补充项回滚步骤。按 D05-D022 口径，复算 uwne07 对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」给出温度 35 °C | 种子 37189；端口 /dev/ttyUSB1，且掩码 0x0769 | 长度 594 byte、总线 CAN，队列 14 条；补充项并发共享状态。针对「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的权限范围，留档 uwne07 给出字段掩码 0xA824 | 耗时 42 ms | 种子 38886，且校验 0xEDC9、队列 29 条、端口 /dev/ttyUSB1。围绕「深化·压力复现：嵌入式与 HIL 台架 · 日志切片」的基线对比与日志字段，拆解 uwne07 记录队列 50 项 | 版本 v2.5.9；样本 49 份；占比 81 %，超时 321 ms；行号 226 L。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：embedded-hil-min-repro——攻击面复核与验收证](./r07-deepen-021-embedded-hil-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：embedded-hil-hypothesis-bisect——跨](./r07-deepen-023-embedded-hil-hypothesis-bisect.md)

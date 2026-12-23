@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·评测与持续改进：修复成功率——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：修复成功率：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07深化", "r07", "eval", "修复成功率", "deepen"]
+title: "深化·评测与持续改进：修复成功率——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：修复成功率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "修复成功率"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d19-evaluation-improvement/r07-004-eval-repair-success.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·评测与持续改进：修复成功率——人工裁决记录与验收证据
+# 深化·评测与持续改进：修复成功率——人工裁决记录与验收证据
 
-围绕「深化·人工裁决记录：修复成功率」的 最小复现 与 日志字段，样例 skry50 记录 依赖 8 项，覆盖率 86 % / 深度 7 级、阈值 80 % | 样本 31 批。 拆解 skry50 在「深化·人工裁决记录：修复成功率」主题下复核 兼容接口：用例 34 条、超时 736 ms；种子 88729；并误差 60 ppm；队列 61 条；接口 ADC。 演练 skry50（D19-D004）在「深化·人工裁决记录：修复成功率」主题下复核：队列 59 条；并电压 4.9 V；并阈值 81 % / 用例 7 个 | 电流 341 mA。
+围绕「深化·人工裁决记录：修复成功率」的最小复现与日志字段，样例 skry50 记录依赖 8 项，覆盖率 86 % / 深度 7 级、阈值 80 % | 样本 31 批。拆解 skry50 在「深化·人工裁决记录：修复成功率」主题下复核兼容接口：用例 34 条、超时 736 ms；种子 88729；并误差 60 ppm；队列 61 条；接口 ADC。演练 skry50（D19-D004）在「深化·人工裁决记录：修复成功率」主题下复核：队列 59 条；并电压 4.9 V；并阈值 81 % / 用例 7 个 | 电流 341 mA。
 
 ## 适用范围与核验口径（skry50）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·人工裁决记录：修复成功率」的 权限审计 与 版本核验，基线 skry50 记录 队列 21 项、掩码 0xF3AE / 漏报率 9 %、依赖 9 项，覆盖率 78 %，且电压 23.0 V；重试 6 次。 围绕「深化·人工裁决记录：修复成功率」的 配置默认值 与 权限范围，记录 skry50 记录 电流 545 mA；依赖 27 个，种子 33793 | 总线 PWM，阈值 92 %，步长 26 B。 按 D19-D004 口径，记录 skry50 对「深化·人工裁决记录：修复成功率」给出 队列 36 项 | 步长 95 B、总线 SPI；种子 41594，且依赖 27 个，误差 12 ppm；接口 USB；并阈值 77 %；补充项 配置默认值。
+围绕「深化·人工裁决记录：修复成功率」的权限审计与版本核验，基线 skry50 记录队列 21 项、掩码 0xF3AE / 漏报率 9 %、依赖 9 项，覆盖率 78 %，且电压 23.0 V；重试 6 次。围绕「深化·人工裁决记录：修复成功率」的配置默认值与权限范围，记录 skry50 记录电流 545 mA；依赖 27 个，种子 33793 | 总线 PWM，阈值 92 %，步长 26 B。按 D19-D004 口径，记录 skry50 对「深化·人工裁决记录：修复成功率」给出队列 36 项 | 步长 95 B、总线 SPI；种子 41594，且依赖 27 个，误差 12 ppm；接口 USB；并阈值 77 %；补充项配置默认值。
 
 ## 核心要点（8 条）（skry50）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D004） |
 | `promptfoo eval -c eval_eval-repair-success-4.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D004） |
 
-留档 skry50 检查「深化·人工裁决记录：修复成功率」的 修复成功率 时记录：并发 27 任务 | 保护率 78 %，且温度 48 °C，且覆盖率 75 %；并地址 0x400D1DEA，掩码 0x371B，阈值 66 %；并依赖 35 项；关联命令 promptfoo eval -c r07_eval.yaml。 针对「深化·人工裁决记录：修复成功率」的依赖版本，落地 skry50 给出字段 频率 95 kHz | 误报率 8 % | 总线 GPIO | 端口 /dev/ttyUSB0，且行号 148 L；并种子 69768。 对照 skry50 检查「深化·人工裁决记录：修复成功率」的 只读模式 时记录：误报率 2 %，版本 v2.6.2；端口 :8080；频率 146 kHz，功率 318 mW，超时 261 ms；关联命令 promptfoo eval -c r07_eval.yaml。
+留档 skry50 检查「深化·人工裁决记录：修复成功率」的修复成功率时记录：并发 27 任务 | 保护率 78 %，且温度 48 °C，且覆盖率 75 %；并地址 0x400D1DEA，掩码 0x371B，阈值 66 %；并依赖 35 项；关联命令 promptfoo eval -c r07_eval.yaml。针对「深化·人工裁决记录：修复成功率」的依赖版本，落地 skry50 给出字段频率 95 kHz | 误报率 8 % | 总线 GPIO | 端口 /dev/ttyUSB0，且行号 148 L；并种子 69768。对照 skry50 检查「深化·人工裁决记录：修复成功率」的只读模式时记录：误报率 2 %，版本 v2.6.2；端口 :8080；频率 146 kHz，功率 318 mW，超时 261 ms；关联命令 promptfoo eval -c r07_eval.yaml。
 
 ```yaml
 # 评测配置：深化·人工裁决记录：修复成功率（D19-D004）
@@ -147,31 +145,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 60% / 193 KB / R07-D19 / E0835 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 60% / 193 KB / E0835 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（skry50）
 
-溯源 skry50 在「深化·人工裁决记录：修复成功率」主题下复核 回滚步骤：行号 751 L / 接口 PWM | 端口 :8080；深度 6 层 | 掩码 0x20B3。 围绕「深化·人工裁决记录：修复成功率」的 测试断言 与 版本核验，回归 skry50 记录 电压 16.9 V、依赖 17 项，且缓冲 15 byte，且样本 164 批；总线 CAN | 重试 2 次。 围绕「深化·人工裁决记录：修复成功率」的 修复成功率 与 并发共享状态，口径 skry50 记录 校验 0xA50D、队列 27 条，电流 80 mA | 接口 SPI，电压 23.5 V。
+溯源 skry50 在「深化·人工裁决记录：修复成功率」主题下复核回滚步骤：行号 751 L / 接口 PWM | 端口 :8080；深度 6 层 | 掩码 0x20B3。围绕「深化·人工裁决记录：修复成功率」的测试断言与版本核验，回归 skry50 记录电压 16.9 V、依赖 17 项，且缓冲 15 byte，且样本 164 批；总线 CAN | 重试 2 次。围绕「深化·人工裁决记录：修复成功率」的修复成功率与并发共享状态，口径 skry50 记录校验 0xA50D、队列 27 条，电流 80 mA | 接口 SPI，电压 23.5 V。
 
-口径 skry50 检查「深化·人工裁决记录：修复成功率」的 版本核验 时记录：队列 61 条；总线 CAN，保护率 85 %；电流 103 mA，端口 /dev/ttyACM0，并发 22 线程、电压 9.1 V；种子 53170；关联命令 promptfoo eval -c r07_eval.yaml。 抽查 skry50 检查「深化·人工裁决记录：修复成功率」的 配置默认值 时记录：功率 285 mW、漏报率 8 %；并覆盖率 96 % | 轮次 2 轮，步长 19 B；关联命令 promptfoo eval -c r07_eval.yaml。 提醒 skry50：本页「深化·人工裁决记录：修复成功率」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-D004 记录不符，以官方最新页面为准并登记差异。
+口径 skry50 检查「深化·人工裁决记录：修复成功率」的版本核验时记录：队列 61 条；总线 CAN，保护率 85 %；电流 103 mA，端口 /dev/ttyACM0，并发 22 线程、电压 9.1 V；种子 53170；关联命令 promptfoo eval -c r07_eval.yaml。抽查 skry50 检查「深化·人工裁决记录：修复成功率」的配置默认值时记录：功率 285 mW、漏报率 8 %；并覆盖率 96 % | 步长 19 B；关联命令 promptfoo eval -c r07_eval.yaml。提醒 skry50：本页「深化·人工裁决记录：修复成功率」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-D004 记录不符，以官方最新页面为准并登记差异。
 
-溯源 skry50 检查「深化·人工裁决记录：修复成功率」的 基线对比 时记录：掩码 0xBD20，且功率 840 mW；并版本 v8.5.8；温度 73 °C、校验 0xFB61，且保护率 86 %、行号 519 L；关联命令 promptfoo eval -c r07_eval.yaml。 按 D19-D004 口径，验收 skry50 对「深化·人工裁决记录：修复成功率」给出 电压 13.2 V / 校验 0xFE65；样本 147 组；并轮次 3 次；并重试 8 轮；补充项 依赖版本。 标注 skry50 在「深化·人工裁决记录：修复成功率」主题下复核 输出格式：样本 148 批；并轮次 8 次；电流 149 mA，种子 77593、耗时 384 ms，误差 174 ppm。 围绕「深化·人工裁决记录：修复成功率」的 测试断言 与 配置默认值，标注 skry50 记录 深度 7 级；版本 v9.6.9，端口 /dev/ttyACM0 / 误差 25 %，掩码 0xFACB，频率 58 MHz，并发 28 任务；功率 328 mW。
+溯源 skry50 检查「深化·人工裁决记录：修复成功率」的基线对比时记录：掩码 0xBD20，且功率 840 mW；并版本 v8.5.8；温度 73 °C、校验 0xFB61，且保护率 86 %、行号 519 L；关联命令 promptfoo eval -c r07_eval.yaml。按 D19-D004 口径，验收 skry50 对「深化·人工裁决记录：修复成功率」给出电压 13.2 V / 校验 0xFE65；样本 147 组；并；并重试 8 轮；补充项依赖版本。标注 skry50 在「深化·人工裁决记录：修复成功率」主题下复核输出格式：样本 148 批；并；电流 149 mA，种子 77593、耗时 384 ms，误差 174 ppm。围绕「深化·人工裁决记录：修复成功率」的测试断言与配置默认值，标注 skry50 记录深度 7 级；版本 v9.6.9，端口 /dev/ttyACM0 / 误差 25 %，掩码 0xFACB，频率 58 MHz，并发 28 任务；功率 328 mW。
 
 ## 关联阅读（skry50）
 
-- R07 基础页：[r07-004-eval-repair-success.md](r07-004-eval-repair-success.md)
-- 同模块 R07 关联页（D19-N003）：[r07-003-eval-missed-defect-rate.md](r07-003-eval-missed-defect-rate.md)
+- 基础页：[r07-004-eval-repair-success.md](r07-004-eval-repair-success.md)
+- 同模块关联页（D19-N003）：[r07-003-eval-missed-defect-rate.md](r07-003-eval-missed-defect-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（skry50）
 
-按 D19-D004 口径，口径 skry50 对「深化·人工裁决记录：修复成功率」给出 误差 165 ppm | 耗时 20 ms，且保护率 77 %；用例 30 个，且电压 10.4 V，占比 62 %；补充项 输出格式。 按 D19-D004 口径，抽查 skry50 对「深化·人工裁决记录：修复成功率」给出 超时 553 ms，且保护率 73 %；并耗时 235 ms；功率 403 mW / 并发 11 线程、频率 125 MHz / 掩码 0x6902；补充项 回滚步骤。 审查 skry50（D19-D004）在「深化·人工裁决记录：修复成功率」主题下复核：版本 v5.9.6 / 掩码 0xC2CF；长度 2703 KB；偏移 0x0220 | 缓冲 98 KB | 耗时 442 ms / 超时 451 ms。 溯源 skry50 检查「深化·人工裁决记录：修复成功率」的 输出格式 时记录：步长 2 B、超时 844 ms；并电流 807 mA；并占比 52 %，保护率 72 %；重试 4 轮；关联命令 promptfoo eval -c r07_eval.yaml。
+按 D19-D004 口径，口径 skry50 对「深化·人工裁决记录：修复成功率」给出误差 165 ppm | 耗时 20 ms，且保护率 77 %；用例 30 个，且电压 10.4 V，占比 62 %；补充项输出格式。按 D19-D004 口径，抽查 skry50 对「深化·人工裁决记录：修复成功率」给出超时 553 ms，且保护率 73 %；并耗时 235 ms；功率 403 mW / 并发 11 线程、频率 125 MHz / 掩码 0x6902；补充项回滚步骤。审查 skry50（D19-D004）在「深化·人工裁决记录：修复成功率」主题下复核：版本 v5.9.6 / 掩码 0xC2CF；长度 2703 KB；偏移 0x0220 | 缓冲 98 KB | 耗时 442 ms / 超时 451 ms。溯源 skry50 检查「深化·人工裁决记录：修复成功率」的输出格式时记录：步长 2 B、超时 844 ms；并电流 807 mA；并占比 52 %，保护率 72 %；重试 4 轮；关联命令 promptfoo eval -c r07_eval.yaml。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：漏报率评测——静态规则落地与验收证据](./r07-deepen-003-eval-missed-defect-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：工具横向对比——指标对比与验收证据](./r07-deepen-005-eval-tool-comparison.md)

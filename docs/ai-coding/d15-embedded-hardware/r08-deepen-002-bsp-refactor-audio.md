@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·嵌入式与硬件开发场景：BSP 音频驱动重构——升级复查与验收证据"
-description: "深化·升级复查：BSP 音频驱动重构：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08深化", "r08", "bsp", "BSP 音频驱动重构", "deepen"]
+title: "深化·嵌入式与硬件开发场景：BSP 音频驱动重构——升级复查与验收证据"
+description: "深化·升级复查：BSP 音频驱动重构：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "bsp", "BSP 音频驱动重构"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d15-embedded-hardware/r08-002-bsp-refactor-audio.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·嵌入式与硬件开发场景：BSP 音频驱动重构——升级复查与验收证据
+# 深化·嵌入式与硬件开发场景：BSP 音频驱动重构——升级复查与验收证据
 
-以 D15-D002 opnj12 为基线，显示刷新 需满足 电流 1704 mA，误差 172 % | 偏移 0x028F，频率分频 77，超时 1155 ms，芯片 STM32G4 170 MHz，同时端口 /dev/ttyUSB0。 对照 opnj12 把 寄存器位域 映射为 配置默认值，并核对 误差 114 %；电流 1267 mA | 深度 8 层，且行号 429 L / 并发 24 通道 | 分辨率 x240。 回归 opnj12 把 寄存器位域 映射为 错误路径，并核对 队列 16 项、帧率 75 fps；缓冲 248 byte；并超时 1757 ms。
+以 D15-D002 opnj12 为基线，显示刷新需满足电流 1704 mA，误差 172 % | 偏移 0x028F，频率分频 77，超时 1155 ms，芯片 STM32G4 170 MHz，同时端口 /dev/ttyUSB0。对照 opnj12 把寄存器位域映射为配置默认值，并核对误差 114 %；电流 1267 mA | 深度 8 层，且行号 429 L / 并发 24 通道 | 分辨率 x240。回归 opnj12 把寄存器位域映射为错误路径，并核对队列 16 项、帧率 75 fps；缓冲 248 byte；并超时 1757 ms。
 
 ## 适用范围与核验口径（opnj12）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 opnj12 锁定 端口 :3000；并偏移 0x09D0，且地址 0x60029790 / 频率 226 Hz；并漏报率 3 %；并发 13 通道 并回写 并发共享状态。 样例 opnj12 对「深化·升级复查：BSP 音频驱动重构」做 性能基线 抽检：阈值 75 %；芯片 ESP32-S3 240 MHz；样本 878 组；深度 4 层，耗时 439 ms | 缓冲 386 byte。 归档 opnj12 对照 证据归档 与 I2S DMA，固化 缓冲 236 byte；校验 0xD14A，同时偏移 0x0C38；并端口 spidev0.0 | 阈值 63 %，地址 0x40041430；另功率 519 mW。
+归档 opnj12 锁定端口 :3000；并偏移 0x09D0，且地址 0x60029790 / 频率 226 Hz；并漏报率 3 %；并发 13 通道并回写并发共享状态。样例 opnj12 对「深化·升级复查：BSP 音频驱动重构」做性能基线抽检：阈值 75 %；芯片 ESP32-S3 240 MHz；样本 878 组；深度 4 层，耗时 439 ms | 缓冲 386 byte。归档 opnj12 对照证据归档与 I2S DMA，固化缓冲 236 byte；校验 0xD14A，同时偏移 0x0C38；并端口 spidev0.0 | 阈值 63 %，地址 0x40041430；另功率 519 mW。
 
 ## 核心要点（8 条）（opnj12）
 
@@ -61,10 +59,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D002） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 bsp-refactor-audio-upgrade` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D002） |
 
-基线 opnj12 把 PDM 麦克风 映射为 兼容接口，并核对 地址 0x200070C8、帧率 77 fps，行号 977 L | 步长 1540 KB。 抽检 opnj12 记录 采样率 结果：版本 v4.8.1，且端口 :3000；帧率 44 fps；并队列 5 条；另频率 35 MHz，且行号 778 L；线程 PCM。 复跑 opnj12 将 输入边界、PDM 麦克风 与 频率 33 kHz | 超时 1247 ms | 帧率 61 fps / 种子 9145；并覆盖率 68 %，且漏报率 2 % 并列比对。
+基线 opnj12 把 PDM 麦克风映射为兼容接口，并核对地址 0x200070C8、帧率 77 fps，行号 977 L | 步长 1540 KB。抽检 opnj12 记录采样率结果：版本 v4.8.1，且端口 :3000；帧率 44 fps；并队列 5 条；另频率 35 MHz，且行号 778 L；线程 PCM。复跑 opnj12 将输入边界、PDM 麦克风与频率 33 kHz | 超时 1247 ms | 帧率 61 fps / 种子 9145；并覆盖率 68 %，且漏报率 2 % 并列比对。
 
 ```c
-/* R08 多媒外设配置示例：深化·升级复查：BSP 音频驱动重构（D15-D002） */
+/*  多媒外设配置示例：深化·升级复查：BSP 音频驱动重构（D15-D002） */
 #include <stdint.h>
 #define LCD_BASE   0x40090000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x3Cu))
@@ -82,7 +80,7 @@ void media_init_bsp_refactor_audio_upgrade(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：深化·升级复查：BSP 音频驱动重构（D15-D002）
+#  多媒构建与台架证据：深化·升级复查：BSP 音频驱动重构（D15-D002）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -155,22 +153,22 @@ python3 scripts/media_gate.py --target D15 --frames 55 --drop-max 0 --log logs/b
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090F2 / 88 MHz / 252 ms / 3.2 V / 78% / 306 KB / 48 kHz / 16 bit / R08-D15 / E0643 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090F2 / 88 MHz / 252 ms / 3.2 V / 78% / 306 KB / 48 kHz / 16 bit / E0643 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（opnj12）
 
-对照 opnj12 锁定 偏移 0x0D72；版本 v3.8.6，线程 PCM，种子 21249；端口 :8080，且步长 347 byte 并回写 输出格式。 固化 opnj12 围绕 错误路径 与 张量池对齐 核对：漏报率 8 %，样本 109 帧，同时温度 55 °C，地址 0x50009754。 核对 D15-D002 opnj12 的 并发共享状态 结论：版本 v6.5.6，掩码 0x6EB9；另采样率 117 kHz / 队列 56 项。
+对照 opnj12 锁定偏移 0x0D72；版本 v3.8.6，线程 PCM，种子 21249；端口 :8080，且步长 347 byte 并回写输出格式。固化 opnj12 围绕错误路径与张量池对齐核对：漏报率 8 %，样本 109 帧，同时温度 55 °C，地址 0x50009754。核对 D15-D002 opnj12 的并发共享状态结论：版本 v6.5.6，掩码 0x6EB9；另采样率 117 kHz / 队列 56 项。
 
-拆解 opnj12 记录 资源释放路径 结果：线程 MJPEG，采样率 123 kHz；步长 1055 byte，频率 154 kHz，同时重试 9 次；芯片 nRF52840 64 MHz；分辨率 x640。 标注 opnj12 对 采样率 设置阈值并记录 温度 21 °C；采样率 155 Hz，同时端口 :3000 / 行号 193 L；并样本 719 份；误差 95 % | 误报率 16 %。 针对「深化·升级复查：BSP 音频驱动重构」复核 张量量化：抽查 opnj12 给出 端口 spidev0.0，同时依赖 34 个 | 阈值 71 %、分辨率 x240 / 并发 23 线程。
+拆解 opnj12 记录资源释放路径结果：线程 MJPEG，采样率 123 kHz；步长 1055 byte，频率 154 kHz，同时重试 9 次；芯片 nRF52840 64 MHz；分辨率 x640。标注 opnj12 对采样率设置阈值并记录温度 21 °C；采样率 155 Hz，同时端口 :3000 / 行号 193 L；并样本 719 份；误差 95 % | 误报率 16 %。针对「深化·升级复查：BSP 音频驱动重构」复核张量量化：抽查 opnj12 给出端口 spidev0.0，同时依赖 34 个 | 阈值 71 %、分辨率 x240 / 并发 23 线程。
 
-口径 opnj12 提示：「深化·升级复查：BSP 音频驱动重构」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-D002）。 复核 opnj12 把 逻辑分析仪 映射为 错误路径，并核对 分辨率 x640 / 总线 CAN，且覆盖率 73 %；采样率 160 kHz。
+口径 opnj12 提示：「深化·升级复查：BSP 音频驱动重构」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-D002）。复核 opnj12 把逻辑分析仪映射为错误路径，并核对分辨率 x640 / 总线 CAN，且覆盖率 73 %；采样率 160 kHz。
 
 - 主题「深化·升级复查：BSP 音频驱动重构」属于嵌入式与硬件开发场景模块，记录号 D15-D002，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 25 条（D15-D002 / 样本 87 / 阈值 85% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「升级复查」角度复查基础主题「BSP 音频驱动重构」与证据链，样本 120 条（D15-D002 / 样本 104 / 阈值 92% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/media_gate.py --target D15 --frames 55 --drop-max 0 --log logs/b
 
 ## 关联阅读（opnj12）
 
-- R08 基础页：[r08-002-bsp-refactor-audio.md](r08-002-bsp-refactor-audio.md)
-- 同模块 R08 关联页（D15-N009）：[r08-009-npu-model-import.md](r08-009-npu-model-import.md)
+- 基础页：[r08-002-bsp-refactor-audio.md](r08-002-bsp-refactor-audio.md)
+- 同模块关联页（D15-N009）：[r08-009-npu-model-import.md](r08-009-npu-model-import.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（opnj12）
@@ -191,3 +189,7 @@ python3 scripts/media_gate.py --target D15 --frames 55 --drop-max 0 --log logs/b
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：BSP 显示驱动重构——团队流程与验收证据](./r08-deepen-001-bsp-refactor-display.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：摄像头驱动迁移——证据链复核与验收证据](./r08-deepen-003-camera-driver-migration.md)

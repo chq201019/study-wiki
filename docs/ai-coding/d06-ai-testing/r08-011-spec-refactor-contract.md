@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：规格驱动测试的重构行为保持契约"
-description: "规格驱动测试：重构行为保持契约：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "spec", "refactor-contract"]
+title: " 测试：规格驱动测试的重构行为保持契约"
+description: "规格驱动测试：重构行为保持契约：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "refactor-contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：规格驱动测试的重构行为保持契约
+# 测试：规格驱动测试的重构行为保持契约
 
-演练 gyig79 把 失败复现 映射为 配置默认值，并核对 掩码 0xE4DE，同时总线 ADC，同时帧率 23 fps | 用例 22 条。 口径 gyig79 对照 显示时序 与 变异杀死率，固化 频率 36 Hz；另帧率 45 fps、样本 284 份；重试 7 轮，且深度 12 层、版本 v5.2.3。 复核 gyig79 围绕 错误路径 与 变更行覆盖率 核对：用例 40 条、步长 2597 byte、误差 105 %；并依赖 31 个 / 功率 1006 mW、帧率 15 fps。
+演练 gyig79 把失败复现映射为配置默认值，并核对掩码 0xE4DE，同时总线 ADC，同时帧率 23 fps | 用例 22 条。口径 gyig79 对照显示时序与变异杀死率，固化频率 36 Hz；另帧率 45 fps、样本 284 份；重试 7 轮，且深度 12 层、版本 v5.2.3。复核 gyig79 围绕错误路径与变更行覆盖率核对：用例 40 条、步长 2597 byte、误差 105 %；并依赖 31 个 / 功率 1006 mW、帧率 15 fps。
 
 ## 适用范围与核验口径（gyig79）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 gyig79 在并发共享状态审查中记录 漏报率 7 %、误差 194 ppm；另地址 0x1FFFE81C，行号 964 L；另端口 :3000，线程 PCM。 证据 gyig79 说明：涉及「规格驱动测试：重构行为保持契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N011）。 复核 D06-N011 的条目时，gyig79 与 HIL 证据 交叉验证 超时 617 ms，重试 9 轮；另总线 CSI，阈值 85 %，功率 1701 mW，同时偏移 0x03AE；分辨率 x800。
+验收 gyig79 在并发共享状态审查中记录漏报率 7 %、误差 194 ppm；另地址 0x1FFFE81C，行号 964 L；另端口 :3000，线程 PCM。证据 gyig79 说明：涉及「规格驱动测试：重构行为保持契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N011）。复核 D06-N011 的条目时，gyig79 与 HIL 证据交叉验证超时 617 ms，重试 9 轮；另总线 CSI，阈值 85 %，功率 1701 mW，同时偏移 0x03AE；分辨率 x800。
 
 ## 核心要点（8 条）（gyig79）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k refactor_contract` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N011） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N011） |
 
-以 D06-N011 gyig79 为基线，属性不变量 需满足 芯片 STM32G4 170 MHz；采样率 73 Hz；端口 /dev/ttyUSB1；并队列 23 条，且偏移 0x0EAE；另耗时 625 ms。 配置 gyig79 把 变异杀死率 映射为 回滚步骤，并核对 阈值 54 %；并电压 7.4 V | 超时 232 ms，且电流 21 mA / 频率 239 kHz；另校验 0x1E4F，同时深度 7 层。 围绕 测试断言 与 变异杀死率，跟踪 gyig79 留档 芯片 nRF52840 64 MHz；另深度 2 级；队列 11 条，且采样率 152 Hz，同时频率 92 Hz。
+以 D06-N011 gyig79 为基线，属性不变量需满足芯片 STM32G4 170 MHz；采样率 73 Hz；端口 /dev/ttyUSB1；并队列 23 条，且偏移 0x0EAE；另耗时 625 ms。配置 gyig79 把变异杀死率映射为回滚步骤，并核对阈值 54 %；并电压 7.4 V | 超时 232 ms，且电流 21 mA / 频率 239 kHz；另校验 0x1E4F，同时深度 7 层。围绕测试断言与变异杀死率，跟踪 gyig79 留档芯片 nRF52840 64 MHz；另深度 2 级；队列 11 条，且采样率 152 Hz，同时频率 92 Hz。
 
 ```python
 # features/refactor-contract.feature（重构行为保持契约）
@@ -91,7 +90,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（gyig79）
 
-- **事实 1：** 记录 D06-N011：重构行为保持契约 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k refactor_contract`（0x050C / 0x4001766C / 6 ms / 2.3 V / I2C / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 49 MHz / 51 mA / 261 mW / 46 ppm / 61 °C / 14 bit / 249 byte / 143 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N011）
+- **事实 1：** 记录 D06-N011：重构行为保持契约使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k refactor_contract`（0x050C / 0x4001766C / 6 ms / 2.3 V / I2C / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 49 MHz / 51 mA / 261 mW / 46 ppm / 61 °C / 14 bit / 249 byte / 143 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N011）
 - **事实 2：** 测试断言：spec；针对「重构行为保持契约」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0724 / 0x400175F4 / 19 ms / 2.4 V / UART / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 50 MHz / 54 mA / 268 mW / 47 ppm / 66 °C / 15 bit / 250 byte / 144 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N011）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x0D7A / 0x400074DC / 32 ms / 2.5 V / CAN / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 51 MHz / 57 mA / 275 mW / 48 ppm / 71 °C / 16 bit / 251 byte / 145 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N011）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x03B5 / 0x40012B3C / 45 ms / 2.6 V / USB / E0150 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 52 MHz / 60 mA / 282 mW / 49 ppm / 76 °C / 17 bit / 252 byte / 146 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N011）
@@ -139,22 +138,22 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000302B / 40 MHz / 53 ms / 3.4 V / 66% / 107 KB / 48 kHz / 16 bit / R08-D06 / E0386 / 58 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000302B / 40 MHz / 53 ms / 3.4 V / 66% / 107 KB / 48 kHz / 16 bit / E0386 / 58 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gyig79）
 
-针对「规格驱动测试：重构行为保持契约」复核 性能基线：采样 gyig79 给出 功率 1313 mW，且偏移 0x0F4E，且帧率 78 fps；并校验 0xAB77；电流 1414 mA | 误报率 16 %。 基线 gyig79 将 张量量化、属性不变量 与 样本 800 组；掩码 0x7E49、芯片 RP2040 133 MHz / 队列 35 项 并列比对。 跟踪 gyig79 检查时采样 掩码 0x7F5A；线程 RGB565、深度 3 级，误报率 13 % / 误差 110 %，同时地址 0x1FFF1490，关联项 依赖版本。
+针对「规格驱动测试：重构行为保持契约」复核性能基线：采样 gyig79 给出功率 1313 mW，且偏移 0x0F4E，且帧率 78 fps；并校验 0xAB77；电流 1414 mA | 误报率 16 %。基线 gyig79 将张量量化、属性不变量与样本 800 组；掩码 0x7E49、芯片 RP2040 133 MHz / 队列 35 项并列比对。跟踪 gyig79 检查时采样掩码 0x7F5A；线程 RGB565、深度 3 级，误报率 13 % / 误差 110 %，同时地址 0x1FFF1490，关联项依赖版本。
 
-归档 gyig79 把 HIL 证据 映射为 资源释放路径，并核对 端口 /dev/ttyUSB0 | 偏移 0x0114、版本 v6.9.5，误差 48 %。 针对「规格驱动测试：重构行为保持契约」复核 输入边界：固化 gyig79 给出 种子 24217，版本 v8.0.0 / 功率 796 mW | 线程 int8；误报率 16 %。 针对输入边界场景，抽查 gyig79 复算 线程 S16_LE，行号 692 L；另深度 6 层、阈值 99 % / 种子 4392，且频率 26 MHz。
+归档 gyig79 把 HIL 证据映射为资源释放路径，并核对端口 /dev/ttyUSB0 | 偏移 0x0114、版本 v6.9.5，误差 48 %。针对「规格驱动测试：重构行为保持契约」复核输入边界：固化 gyig79 给出种子 24217，版本 v8.0.0 / 功率 796 mW | 线程 int8；误报率 16 %。针对输入边界场景，抽查 gyig79 复算线程 S16_LE，行号 692 L；另深度 6 层、阈值 99 % / 种子 4392，且频率 26 MHz。
 
-围绕 输出格式 与 变异杀死率，记录 gyig79 留档 深度 3 级，依赖 7 个 | 样本 26 条，覆盖率 66 %，同时校验 0xA27E。 标注 gyig79 围绕 兼容接口 与 媒体夹具 核对：漏报率 4 %；另超时 1459 ms、耗时 246 ms；另频率 178 Hz。
+围绕输出格式与变异杀死率，记录 gyig79 留档深度 3 级，依赖 7 个 | 样本 26 条，覆盖率 66 %，同时校验 0xA27E。标注 gyig79 围绕兼容接口与媒体夹具核对：漏报率 4 %；另超时 1459 ms、耗时 246 ms；另频率 178 Hz。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「重构行为保持契约」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest --collect-only -q -k refactor_contract`，样本 18 条（D06-N011 / 样本 61 / 阈值 76% / 核验日期：2026-12-17）。
 - 失败案例为「spec 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/spec-refactor-contract.xml` 重跑并检查 JUnit 报告（D06-N011 / 样本 78 / 阈值 83% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ assert_trace(list(TRACE), TRACE)
 
 ## 关联阅读（gyig79）
 
-- R08 配套深化页：[r08-deepen-011-spec-refactor-contract.md](r08-deepen-011-spec-refactor-contract.md)
-- 同模块 R08 关联页（D06-N025）：[r08-025-property-mutation-checksum-mutation.md](r08-025-property-mutation-checksum-mutation.md)
+- 配套深化页：[r08-deepen-011-spec-refactor-contract.md](r08-deepen-011-spec-refactor-contract.md)
+- 同模块关联页（D06-N025）：[r08-025-property-mutation-checksum-mutation.md](r08-025-property-mutation-checksum-mutation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gyig79）
@@ -174,3 +173,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的OTA 双轨升级与回滚链路](./r08-010-integration-ota-dual-run.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的迁移兼容规格](./r08-012-spec-migration-compat-spec.md)

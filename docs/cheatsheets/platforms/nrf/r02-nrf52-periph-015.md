@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：寄存器读写宽度与保留位（nRF52832-DK · R02-015）"
-description: "nRF52 外设/寄存器速查表：寄存器读写宽度与保留位；适用 nRF52832-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：寄存器读写宽度与保留位（nRF52832-DK）"
+description: "nRF52 外设/寄存器速查表：寄存器读写宽度与保留位；适用 nRF52832-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52832-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：寄存器读写宽度与保留位（nRF52832-DK · R02-015）
+# nRF52 外设/寄存器速查表：寄存器读写宽度与保留位（nRF52832-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52832-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-015
+> **适用型号/版本**：nRF52（代表：nRF52832-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **寄存器读写宽度与保留位｜中断优先级与并发**：SAADC_IRQn 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **寄存器读写宽度与保留位 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF52；NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） 是「寄存器读写宽度与保留位」高发故障；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 寄存器读写宽度与保留位**：运用 west flash --runner nrfjprog、nrfjprog --ids 或调试器读回 GPIO_IN 与外设状态寄存器；结合 P0.11（按钮/普通 IO 常用） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性复核（寄存器读写宽度与保留位）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUTSET 等目标寄存器逐项测试。
-12. **寄存器读写宽度与保留位｜来源与边界说明**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **迁移与兼容性复核（寄存器读写宽度与保留位）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUTSET 等目标寄存器逐项测试。
+12. **寄存器读写宽度与保留位｜来源与边界说明**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · nRF52832-DK · R02-015
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · nRF52832-DK · 
  * 主题: 寄存器读写宽度与保留位 | 焦点: GPIO_IN */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -77,35 +75,35 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-围绕 nRF52 的「寄存器读写宽度与保留位」，先在实板或仿真中测试 GPIO_IN，再对照 GPIOTE_CONFIG[n]（MODE/PSEL/POLARITY/OUTINIT） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-015 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 nRF52 的「寄存器读写宽度与保留位」，先在实板或仿真中测试 GPIO_IN，再对照 GPIOTE_CONFIG[n]（MODE/PSEL/POLARITY/OUTINIT） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）。
 - NRF_ERROR_NO_MEM（GPIOTE 通道耗尽）。
 - NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输）。
-- 复现边界：R02-015 的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「寄存器读写宽度与保留位」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-015）
+## 实作任务单
 
 - 任务 A（nRF52832-DK）：围绕「寄存器读写宽度与保留位」在 GPIO_IN 上搭建最小测试，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并比对 `GPIO_OUT` 的读回值。
-- 任务 B：以 GPIOTE_CONFIG[n]（MODE/PSEL/POLARITY/OUTINIT） 作交叉排查，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 排查周期、触发沿与标志清除，记录 R02-015 实测波形。
+- 任务 B：以 GPIOTE_CONFIG[n]（MODE/PSEL/POLARITY/OUTINIT） 作交叉排查，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN）」边界场景，按本页定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52832-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-015｜核验人/日期：______。
+- 验收记录：型号 nRF52832-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-015 复核命令单 | nRF52 | nRF52832-DK
+#  复核命令单 | nRF52 | nRF52832-DK
 # 主题: 寄存器读写宽度与保留位 | 焦点: GPIO_IN
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -t menuconfig
-echo 'verify R02-015 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -124,4 +122,8 @@ echo 'verify R02-015 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-016（同系列同表型）](./r02-nrf52-periph-016.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-periph-016.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：GPIO 原子置位/翻转寄存器（nRF52840 Dongle](./r02-nrf52-periph-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：GPIO 模式与数据寄存器（nRF52833-DK ·](./r02-nrf52-periph-016.md)

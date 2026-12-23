@@ -1,15 +1,13 @@
 ---
-title: "跨平台 API 对照 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 · R01-010）"
-description: "跨平台 API 对照 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 与 各平台官方 SDK 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台 API 对照移植/验证速查表：从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）"
+description: "跨平台 API 对照移植/验证速查表：从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派与各平台官方 SDK 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台 API 对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 / 各平台官方 SDK 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台 API 对照 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 · R01-010）
+# 跨平台 API 对照移植/验证速查表：从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）
 
-> **适用型号/版本**：跨平台 API 对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）｜ **SDK/工具链**：各平台官方 SDK 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台 API 对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）｜ **SDK/工具链**：各平台官方 SDK 2026-12 核验版本 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,7 +40,7 @@ sources:
 5. **烧录与调试**：源（MSP430G2 LaunchPad）MSP430G2 LaunchPad：`msp430-elf-objcopy -O ihex main.elf main.hex`；目标（STM32L0）STM32L0：`STM32CubeMX -q project.ioc`；迁移动作/验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
 6. **RTC/低功耗时钟** — MSP430G2 LaunchPad 侧：MSP430G2 LaunchPad：16-bit RISC 16 MHz（MSP430G2553）；STM32L0 侧：STM32L0：Cortex-M0+ 32 MHz（超低功耗）；从 MSP430G2 LaunchPad 迁到 STM32L0 时执行并验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
 7. **DMA、缓存与内存**：源（MSP430G2 LaunchPad）MSP430G2 LaunchPad 内存/存储：16 KB Flash / 512 B RAM（G2553）；8 KB / 256 B（G2452）；目标（STM32L0）STM32L0 内存/存储：16–192 KB Flash，2–20 KB SRAM；迁移动作/验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
-8. **GPIO 与外设 API** — MSP430G2 LaunchPad 侧：Energia/Arduino：Energia/Arduino: pinMode(PIN, OUTPUT); digitalWrite(PIN, HIGH)；STM32L0 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 MSP430G2 LaunchPad 迁到 STM32L0 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+8. **GPIO 与外设 API** — MSP430G2 LaunchPad 侧：Energia/Arduino：Energia/Arduino: pinMode(PIN, OUTPUT); digitalWrite(PIN, HIGH)；STM32L0 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；从 MSP430G2 LaunchPad 迁到 STM32L0 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 9. **错误码与诊断**：源（MSP430G2 LaunchPad）MSP430G2 LaunchPad 示例：mspdebug: could not open device / no FET / Failed to connect to target；目标（STM32L0）STM32L0 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 10. **量产与恢复路径** — MSP430G2 LaunchPad 侧：源平台：MSP430G2 LaunchPad；STM32L0 侧：目标平台：STM32L0；从 MSP430G2 LaunchPad 迁到 STM32L0 时执行并验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
 11. **存储与配置迁移**：源（MSP430G2 LaunchPad）MSP430G2 LaunchPad：16 KB Flash / 512 B RAM（G2553）；8 KB / 256 B（G2452）；目标（STM32L0）STM32L0：16–192 KB Flash，2–20 KB SRAM；迁移动作/验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
@@ -76,13 +74,13 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 跨平台 API 对照「从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立跨平台 API 对照「从 MSP430G2 LaunchPad 迁到 STM32L0：调试/日志与错误码」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：**DMA 通道与缓存一致性**：源（MSP430G2 LaunchPad）MSP430G2 LaunchPad 存储/DMA：16 KB Flash / 512 B RAM（G2553）；8 KB / 256 B（G2452）；目标（STM32L0）STM32L0 存储/DMA：16–192 KB Flash，2–2。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台 API 对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台 API 对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 MSP430G2 LaunchPad 迁到 STM32L0）
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-api-porting-002](./r01-cross-api-porting-002.md)
+
+---
+
+**上一篇**：[跨平台 API 对照移植/验证速查表：从 ATmega328P 迁到 RP2040：工具链与烧](./r01-cross-api-porting-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照移植/验证速查表：从 STM32L0 迁到 MSP430G2 Launch](./r01-cross-api-porting-011.md)

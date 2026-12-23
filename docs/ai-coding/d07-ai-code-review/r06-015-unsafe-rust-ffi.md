@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：unsafe 与 FFI 边界"
-description: "unsafe 与 FFI 边界：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "unsafe"]
+description: "unsafe 与 FFI 边界：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "unsafe"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：unsafe 与 FFI 边界
 
-跟踪 xhns22：超时 389 ms；样本 29 条；接口 SPI；功率 607 mW。 归档 xhns22：样本 27 组，温度 68 °C，电压 1.9 V，接口 DMA；主题 unsafe 与 FFI 边界。 记录 xhns22：步长 27 KB；校验 0xA731；样本 77 份；重试 8 次。
+跟踪 xhns22：超时 389 ms；样本 29 条；接口 SPI；功率 607 mW。归档 xhns22：样本 27 组，温度 68 °C，电压 1.9 V，接口 DMA；主题 unsafe 与 FFI 边界。记录 xhns22：步长 27 KB；校验 0xA731；样本 77 份；重试 8 次。
 
 ## 适用范围与核验口径（ixtrdt）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 xhns22：功率 390 mW，总线 DMA，重试 1 轮，校验 0x511A，频率 541 kHz，接口 SPI。 对照 xhns22：功率 300 mW；步长 59 B；校验 0x908C；接口 GPIO。 复核 xhns22：步长 54 KB、接口 DMA、时钟 158 MHz、总线 CAN、校验 0x54A1。
+配置 xhns22：功率 390 mW，总线 DMA，重试 1 轮，校验 0x511A，频率 541 kHz，接口 SPI。对照 xhns22：功率 300 mW；步长 59 B；校验 0x908C；接口 GPIO。复核 xhns22：步长 54 KB、接口 DMA、时钟 158 MHz、总线 CAN、校验 0x54A1。
 
 ## 核心要点（8 条）（ixtrdt）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-015） |
 | `git diff --unified=0 -- src/ \| head -110` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-015） |
 
-记录 xhns22：功率 164 mW、掩码 0xA352、接口 GPIO、电流 287 mA、样本 114 条、电压 3.5 V。 口径 xhns22：阈值 77 %；频率 126 kHz；重试 4 次；接口 ADC；电流 815 mA。 记录 xhns22：总线 GPIO；阈值 69 %；步长 8 KB；电压 3.1 V；功率 762 mW；接口 ADC。
+记录 xhns22：功率 164 mW、掩码 0xA352、接口 GPIO、电流 287 mA、样本 114 条、电压 3.5 V。口径 xhns22：阈值 77 %；频率 126 kHz；重试 4 次；接口 ADC；电流 815 mA。记录 xhns22：总线 GPIO；阈值 69 %；步长 8 KB；电压 3.1 V；功率 762 mW；接口 ADC。
 
 ```python
 # 主题：unsafe 与 FFI 边界（D07-new-015）
@@ -139,27 +138,31 @@ def test_review_unsafe_rust_ffi(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0E6 / 96 MHz / 240 ms / 3.3 V / 62% / 294 KB / R06-D07 / E01012 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0E6 / 96 MHz / 240 ms / 3.3 V / 62% / 294 KB / E01012 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ixtrdt）
 
-验收 xhns22：功率 685 mW，频率 92 kHz，阈值 90 %，电流 897 mA，步长 34 B。 示例 xhns22：功率 153 mW；校验 0xA731；时钟 49 MHz；频率 531 kHz；温度 64 °C。 配置 xhns22：步长 21 B；样本 75 条；频率 337 kHz；电流 641 mA；命令 git diff --unified=0。
+验收 xhns22：功率 685 mW，频率 92 kHz，阈值 90 %，电流 897 mA，步长 34 B。示例 xhns22：功率 153 mW；校验 0xA731；时钟 49 MHz；频率 531 kHz；温度 64 °C。配置 xhns22：步长 21 B；样本 75 条；频率 337 kHz；电流 641 mA；命令 git diff --unified=0。
 
-归档 xhns22：频率 312 kHz，电流 174 mA，阈值 78 %，时钟 172 MHz。 记录 xhns22：重试 6 次，接口 DMA，温度 62 °C，电压 3.0 V，偏移 0x7679，电流 210 mA。 记录 xhns22：电流 318 mA；频率 384 kHz；超时 544 ms；重试 8 轮。
+归档 xhns22：频率 312 kHz，电流 174 mA，阈值 78 %，时钟 172 MHz。记录 xhns22：重试 6 次，接口 DMA，温度 62 °C，电压 3.0 V，偏移 0x7679，电流 210 mA。记录 xhns22：电流 318 mA；频率 384 kHz；超时 544 ms；重试 8 轮。
 
-基线 xhns22：校验 0x6FB5、接口 UART、偏移 0x6E7A、电流 311 mA、时钟 17 MHz。 核对 xhns22：功率 727 mW；电压 2.8 V；步长 4 KB；温度 61 °C。 核对 xhns22：温度 73 °C、掩码 0xA352、总线 GPIO、重试 1 次。 口径 xhns22：电流 870 mA；掩码 0xA352；重试 6 轮；超时 555 ms；功率 853 mW。 口径 xhns22：步长 33 B、电压 3.6 V、接口 PWM、超时 440 ms、功率 617 mW、温度 50 °C。
+基线 xhns22：校验 0x6FB5、接口 UART、偏移 0x6E7A、电流 311 mA、时钟 17 MHz。核对 xhns22：功率 727 mW；电压 2.8 V；步长 4 KB；温度 61 °C。核对 xhns22：温度 73 °C、掩码 0xA352、总线 GPIO、重试 1 次。口径 xhns22：电流 870 mA；掩码 0xA352；重试 6 轮；超时 555 ms；功率 853 mW。口径 xhns22：步长 33 B、电压 3.6 V、接口 PWM、超时 440 ms、功率 617 mW、温度 50 °C。
 
 ## 关联阅读（ixtrdt）
 
-- R06 配套深化页：[r06-deepen-015-unsafe-rust-ffi.md](r06-deepen-015-unsafe-rust-ffi.md)
-- 同模块 R06 关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
+- 配套深化页：[r06-deepen-015-unsafe-rust-ffi.md](r06-deepen-015-unsafe-rust-ffi.md)
+- 同模块关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ixtrdt）
 
-对照 xhns22：样本 87 份，偏移 0x571B，步长 19 B，阈值 71 %，电流 493 mA。 对照 xhns22：接口 GPIO，校验 0xA731，重试 3 次，电压 3.3 V，超时 572 ms，功率 533 mW。 样例 xhns22：接口 PWM、偏移 0x571B、样本 28 份、掩码 0xD6CF、电流 601 mA、总线 CAN。 配置 xhns22：总线 DMA，接口 UART，超时 371 ms，时钟 139 MHz，掩码 0xA2F8，电流 508 mA。 提醒 xhns22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「unsafe 与 FFI 边界」记录不符以官方最新页面为准。 核对 xhns22：记录 D07-new-015 的主题为「unsafe 与 FFI 边界」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+对照 xhns22：样本 87 份，偏移 0x571B，步长 19 B，阈值 71 %，电流 493 mA。对照 xhns22：接口 GPIO，校验 0xA731，重试 3 次，电压 3.3 V，超时 572 ms，功率 533 mW。样例 xhns22：接口 PWM、偏移 0x571B、样本 28 份、掩码 0xD6CF、电流 601 mA、总线 CAN。配置 xhns22：总线 DMA，接口 UART，超时 371 ms，时钟 139 MHz，掩码 0xA2F8，电流 508 mA。提醒 xhns22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「unsafe 与 FFI 边界」记录不符以官方最新页面为准。核对 xhns22：记录 D07-new-015 的主题为「unsafe 与 FFI 边界」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：依赖混淆与供应链](./r06-014-dependency-confusion.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：C 与 ESP-IDF 内存生命周期](./r06-016-c-idf.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘"
-description: "失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准 场景的对比表、模板、反例与验收证据（第2层 R04，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r04", "上下文与提示工程", "深化", "adc-sample"]
+description: "失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准场景的对比表、模板、反例与验收证据（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "adc-sample"]
 category: AI 辅助开发
-round: R04
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R04
 base_page: "d02-context-prompting/r04-011-token-budget-adc-sample.md"
 sources:
   - "ESP-IDF ESP32-S3 ADC oneshot 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc_oneshot.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,16 +15,16 @@ sources:
   - "Anthropic 上下文工程 · https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘
+# ADC 采样与校准项目如何做token 预算测算——失败归因复盘
 
-本页从工程落地角度拆解「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」，把「失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准…」转成可执行的输入、动作、产物与证据，覆盖 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…。 本页记录 D02-deepen-011：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」，核验日期 2026-12-16。
+本页从工程落地角度拆解「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」，把「失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准…」转成可执行的输入、动作、产物与证据，覆盖 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…。本页记录 D02-deepen-011：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」，核验日期 2026-12-16。
 
 ## 本页事实锚点：深化：ADC 采样与校准项目如何做t…（D02-deepen-011）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040 ADC（ADC 采样与校准） · 记录 D02-deepen-011 |
-| 主题焦点 | 失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准 场景的对比表、模板、反例与验收证据 · 记录 D02-deepen-011 |
+| 主题焦点 | 失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准场景的对比表、模板、反例与验收证据 · 记录 D02-deepen-011 |
 | 关键参数/锚点 | 模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10 kSPS、采样保持 ≥2 µs、DMA 半缓冲 128 点；输入…；记录 D02-deepen-011 · 记录 D02-deepen-011 |
 | 寄存器/事实/环境 | STM32G4 ADC_CR/CFGR/SQR1/DR 与 DMA_CCR/CNDTR；ESP32-S3 ADC oneshot 衰减与校准配置；RP2040 ADC_CS/ADC_FIFO（12 位）；手册依据：ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4… · 记录 D02-deepen-011 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py build` · 记录 D02-deepen-011 |
@@ -50,25 +48,25 @@ sources:
 
 这是一页可以照着执行的「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」记录：先看事实锚点与边界，再运行示例，最后用检查清单逐项签字。
 
-本页 token-budget-adc-sample-postmortem-cause 强调证据层级：编译通过不等于测试通过，主机模型通过也不等于上板通过；涉及 失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC… 的寄存器、时序或电气参数必须回到 ESP-IDF ESP32-S3 ADC oneshot 文档 核对并标注验证方式（D02-deepen-011）。
+本页 token-budget-adc-sample-postmortem-cause 强调证据层级：编译通过不等于测试通过，主机模型通过也不等于上板通过；涉及失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC… 的寄存器、时序或电气参数必须回到 ESP-IDF ESP32-S3 ADC oneshot 文档核对并标注验证方式（D02-deepen-011）。
 
-场景补充（token-budget-adc-sample-postmortem-cause）：对象为 ESP32-S3 ADC1 / STM32G4 ADC1+DMA /…，当前核验版本与日期是 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…。执行时只开放必要目录与工具，敏感数据先脱敏，预算按 评审工时、回归测试时间与代理上下文 token 预算（D02-deepen-011） 记录（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
+场景补充（token-budget-adc-sample-postmortem-cause）：对象为 ESP32-S3 ADC1 / STM32G4 ADC1+DMA /…，当前核验版本与日期是 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…。执行时只开放必要目录与工具，敏感数据先脱敏，预算按评审工时、回归测试时间与代理上下文 token 预算（D02-deepen-011） 记录（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
 
 ## 核心操作要点（D02-deepen-011）
 
-1. **范围与完成定义。** 在「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」开始前固定范围：对象是 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，验收以「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」为唯一完成定义，超出部分记录到后续清单。 记录 D02-deepen-011 的对象为 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，范围为 ADC 采样与校准 的规格、实现、测试与验收证据（D02-deepen-011）。
-2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 ADC oneshot 文档 的官方章节与本地命令输出放在同一证据目录，按 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040… 的版本过滤；与 失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC… 无关的长日志先裁剪成带路径的索引。 本页输入标识 token-budget-adc-sample-postmortem-cause，来源锚点 ESP-IDF ESP32-S3 ADC oneshot 文档，禁止噪声 未标注版本的旧手册、无关聊天记录、整段原始日志与未脱敏的客户/台架数据。
-3. **事实参数与口径。** 把「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」的易变事实（价格、版本、寄存器、API、库行为）全部标注核验日期 2026-12-16 与适用版本，禁止把某一时点信息写成永久结论。 核验口径 D02-deepen-011：参数 模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10…；手册依据 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…。
-4. **执行步骤与复现。** 执行按小步推进：先运行 `git diff --stat && git diff --check && idf.py…` 记录基线，再实施与 失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC… 相关的最小改动，每步运行 `idf.py set-target esp32s3 && idf.py build` 并保存退出码、输出摘要与耗时。 步骤记录 D02-deepen-011：基线命令 git diff --stat && git diff --check && idf.py…，验证命令 idf.py set-target esp32s3 && idf.py build。
-5. **验证方法与通过标准。** 「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」的通过标准不是“能跑”，而是 输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码… 可重复复现；涉及硬件时明确区分主机模型验证与上板验证，不得混写。 通过标准（D02-deepen-011）：输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…；证据形态 规格 YAML/Markdown、命令输出、测试计数、主机模型或上板波形/寄存器读回（ADC 采样与校准）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
-6. **失败模式与纠偏。** 重点检查 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐 与 规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件：前者影响功能正确性，后者影响可追溯性与验收有效性，两者都应有对应检查项或测试用例（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。 反例记录（D02-deepen-011）：VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐；次级风险 规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
-7. **权限数据与成本边界。** 执行前确认工具权限档位、沙箱范围与可写目录；不确定的命令先只读或干跑，再决定是否放行，并保存审批记录（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。 边界记录（D02-deepen-011）：规格、日志、波形与截图脱敏后再交给代理；eFuse/量产烧录/写保护等不可逆步骤禁止自动执行，必须人工确认；成本口径 评审工时、回归测试时间与代理上下文 token 预算（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
-8. **归档复查与迁移。** 本页结论只适用于已核验的 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…；升级后先做小样本回归，再更新页面事实、来源日期与相关模板（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。 复查安排（D02-deepen-011）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
+1. **范围与完成定义。** 在「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」开始前固定范围：对象是 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，验收以「输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…」为唯一完成定义，超出部分记录到后续清单。记录 D02-deepen-011 的对象为 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040…，范围为 ADC 采样与校准的规格、实现、测试与验收证据（D02-deepen-011）。
+2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 ADC oneshot 文档的官方章节与本地命令输出放在同一证据目录，按 ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040… 的版本过滤；与失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC… 无关的长日志先裁剪成带路径的索引。本页输入标识 token-budget-adc-sample-postmortem-cause，来源锚点 ESP-IDF ESP32-S3 ADC oneshot 文档，禁止噪声未标注版本的旧手册、无关聊天记录、整段原始日志与未脱敏的客户/台架数据。
+3. **事实参数与口径。** 把「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」的易变事实（价格、版本、寄存器、API、库行为）全部标注核验日期 2026-12-16 与适用版本，禁止把某一时点信息写成永久结论。核验口径 D02-deepen-011：参数模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应 GPIO1–GPIO10…；12 位转换、目标 10…；手册依据 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…。
+4. **执行步骤与复现。** 执行按小步推进：先运行 `git diff --stat && git diff --check && idf.py…` 记录基线，再实施与失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC… 相关的最小改动，每步运行 `idf.py set-target esp32s3 && idf.py build` 并保存退出码、输出摘要与耗时。步骤记录 D02-deepen-011：基线命令 git diff --stat && git diff --check && idf.py…，验证命令 idf.py set-target esp32s3 && idf.py build。
+5. **验证方法与通过标准。** 「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」的通过标准不是“能跑”，而是输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码… 可重复复现；涉及硬件时明确区分主机模型验证与上板验证，不得混写。通过标准（D02-deepen-011）：输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA 溢出与超量程边界并记录原始码…；证据形态规格 YAML/Markdown、命令输出、测试计数、主机模型或上板波形/寄存器读回（ADC 采样与校准）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
+6. **失败模式与纠偏。** 重点检查 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐与规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件：前者影响功能正确性，后者影响可追溯性与验收有效性，两者都应有对应检查项或测试用例（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。反例记录（D02-deepen-011）：VDDA 噪声与基准漂移、高阻源采样时间不足、DMA 缓冲被覆盖或未对齐；次级风险规格、寄存器或时序只存在聊天记录中，未形成带版本与验收命令的可追踪文件（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
+7. **权限数据与成本边界。** 执行前确认工具权限档位、沙箱范围与可写目录；不确定的命令先只读或干跑，再决定是否放行，并保存审批记录（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。边界记录（D02-deepen-011）：规格、日志、波形与截图脱敏后再交给代理；eFuse/量产烧录/写保护等不可逆步骤禁止自动执行，必须人工确认；成本口径评审工时、回归测试时间与代理上下文 token 预算（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
+8. **归档复查与迁移。** 本页结论只适用于已核验的 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…；升级后先做小样本回归，再更新页面事实、来源日期与相关模板（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。复查安排（D02-deepen-011）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 ESP-IDF ESP32-S3 ADC oneshot 文档；ESP32-S3 TRM ADC 章节；STM32G4 RM0440 ADC 章节…（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）。
 
 ### 任务书五件套与预算测算：ADC 采样校准（D02-deepen-011）
 
 ```markdown
-# R04 任务书模板（D02-deepen-011）：深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘
+#  任务书模板（D02-deepen-011）：深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘
 ## 1. 目标（单句可验收）
 - 场景：失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出 ADC 采样与校准 场景的对比表、模板、反例与验收证据
 - 对象：ESP32-S3 ADC1 / STM32G4 ADC1+DMA / RP2040 ADC / ADC 采样与校准；仅允许修改驱动、测试与文档目录
@@ -98,8 +96,8 @@ sources:
 
 | 维度 | 坏提示/反例 | 修复后的好提示 | 本页落点 |
 | --- | --- | --- | --- |
-| 目标 | “把 深化：ADC 采样与校准项目如何做token… 改好” | 单一目标 + 允许目录 + 禁止项 + 验收命令 | D02-deepen-011 |
-| 事实 | 粘贴整份旧手册或聊天截图 | 给 ESP-IDF ESP32-S3 ADC oneshot 文档 章节/版本：STM32G4 ADC_CR/CFGR/SQR1/DR 与… | D02-deepen-011 |
+| 目标 | “把深化：ADC 采样与校准项目如何做token… 改好” | 单一目标 + 允许目录 + 禁止项 + 验收命令 | D02-deepen-011 |
+| 事实 | 粘贴整份旧手册或聊天截图 | 给 ESP-IDF ESP32-S3 ADC oneshot 文档章节/版本：STM32G4 ADC_CR/CFGR/SQR1/DR 与… | D02-deepen-011 |
 | 输出 | 只给自然语言描述 | 要求 unified diff 与可执行验收输出 | `idf.py set-target esp32s3 &&…` |
 | 验证 | “应该没问题” | 断言：输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA… | 失败日志原样保留 |
 
@@ -108,14 +106,14 @@ sources:
 | 检查维度 | 「深化：ADC 采样与校准项目如何做token…」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D02-deepen-011） |
-| 事实来源 | 是否标注 ESP-IDF ESP32-S3 ADC oneshot 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D02-deepen-011） |
+| 事实来源 | 是否标注 ESP-IDF ESP32-S3 ADC oneshot 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D02-deepen-011） |
 | 执行复现 | `idf.py set-target esp32s3 && idf.py build` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D02-deepen-011） |
 | 风险样例 | 是否覆盖 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA… | 反例、日志或测试用例 | 记录 D02-deepen-011 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D02-deepen-011 |
 
 ## 失败样例（D02-deepen-011）
 
-1. **误区（D02-deepen-011）：** 在「深化：ADC 采样与校准项目如何做token…」中把「失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出…」当口号，没有写成可执行验收标准（D02-deepen-011）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过 输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA…，留档输出与未覆盖边界。
+1. **误区（D02-deepen-011）：** 在「深化：ADC 采样与校准项目如何做token…」中把「失败归因复盘：围绕「ADC 采样与校准项目如何做token 预算测算」给出…」当口号，没有写成可执行验收标准（D02-deepen-011）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过输入 0 V、VREF/2、满量程直流核对线性与噪声，注入 DMA…，留档输出与未覆盖边界。
 2. **误区（D02-deepen-011）：** 处理「深化：ADC 采样与校准项目如何做token…」时忽略 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA… 的触发条件，只按顺利路径测试（D02-deepen-011）；**纠正：** 为 D02-deepen-011 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区（D02-deepen-011）：** 撰写「深化：ADC 采样与校准项目如何做token…」时引用未标版本的二手资料或模型自造参数，替代 ESP-IDF ESP32-S3 ADC oneshot 文档（D02-deepen-011）；**纠正：** 回到 D02-deepen-011 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对。
 4. **误区（D02-deepen-011）：** 推进「深化：ADC 采样与校准项目如何做token…」时放任范围扩张、密钥进入上下文或无关文件被改写（D02-deepen-011）；**纠正：** 对 D02-deepen-011 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
@@ -124,17 +122,17 @@ sources:
 ## 自查清单（D02-deepen-011）
 
 - [ ] 已写明「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」的范围、禁止项与完成定义（D02-deepen-011）
-- [ ] 已核对 ESP-IDF ESP32-S3 ADC oneshot 文档 的版本/章节并记录核验日期 2026-12-16（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
-- [ ] 已确认关键参数 模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应… 与 ESP32-S3 ADC1 / STM32G4… 实际版本一致（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
+- [ ] 已核对 ESP-IDF ESP32-S3 ADC oneshot 文档的版本/章节并记录核验日期 2026-12-16（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
+- [ ] 已确认关键参数模拟输入通道（ESP32-S3 ADC1 CH0–CH9 对应… 与 ESP32-S3 ADC1 / STM32G4… 实际版本一致（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - [ ] 已运行 `idf.py set-target esp32s3 && idf.py build` 并保存输出、退出码或波形/日志证据（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - [ ] 已为 VDDA 噪声与基准漂移、高阻源采样时间不足、DMA… 准备失败注入或反例检查（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
-- [ ] 已将本页与相关 R04 页面互链并在团队模板/记录中归档（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
+- [ ] 已将本页与相关页面互链并在团队模板/记录中归档（D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 
 ## 关联页面（D02-deepen-011）
 
-- R04 基础页：[r04-011-token-budget-adc-sample.md](r04-011-token-budget-adc-sample.md)
+- 基础页：[r04-011-token-budget-adc-sample.md](r04-011-token-budget-adc-sample.md)
 - 同模块关联：[r04-deepen-016-few-shot-adc-sample-role-boundary.md](r04-deepen-016-few-shot-adc-sample-role-boundary.md)
 - 跨模块阅读 D05：[r04-001-adc-noise-repro.md](../d05-ai-debugging/r04-001-adc-noise-repro.md)（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - 专栏入口：[index.mdx](../index.mdx)（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
@@ -149,3 +147,7 @@ sources:
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
 - Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-011）（补充：见「深化：ADC 采样与校准项目如何做token 预算测算——失败归因复盘」）
+
+---
+
+**上一篇**：[上下文分层与压缩模板：电机编码器与速度环任务单——会话恢复演练](./r04-deepen-010-context-budget-motor-encoder-resume-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[token 预算测算——面向PWM 死区与互补输出的可验收写法——模型版本复核](./r04-deepen-012-token-budget-pwm-deadtime-version-recheck.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF54 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置（nRF54L15 DK · R02-006）"
-description: "nRF54 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF54 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置（nRF54L15 DK）"
+description: "nRF54 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf54"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf54"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L15 DK / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置（nRF54L15 DK · R02-006）
+# nRF54 外设/寄存器速查表：GPIO_PIN_CNF 与 PSEL 配置（nRF54L15 DK）
 
-> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **GPIO_PIN_CNF 与 PSEL 设定 / 中断优先级与并发**：TIMER00_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · GPIO_PIN_CNF 与 PSEL 设置**：禁止把其他系列寄存器/位域套用到 nRF54；NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同） 是「GPIO_PIN_CNF 与 PSEL 设置」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（GPIO_PIN_CNF 与 PSEL 设置）**：运用 west build -b nrf54l15dk/nrf54l15/cpuapp -p、west flash --runner nrfjprog 或调试器读回 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与外设状态寄存器；结合 UARTE TX/RX（按 DK） 的实测波形/电平判断是设置异常还是电气异常。
-11. **GPIO_PIN_CNF 与 PSEL 设置｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PIN_CNF 类设置（nrfx 3.x 抽象） 等目标寄存器逐项测试。
+11. **GPIO_PIN_CNF 与 PSEL 设置｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PIN_CNF 类设置（nrfx 3.x 抽象） 等目标寄存器逐项测试。
 12. **GPIO_PIN_CNF 与 PSEL 设置 / 来源与边界说明**：核验日期 2026-12-16；基于 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK） 与 Nordic nRF54H20 Product Specification（多核/外设域）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · nRF54L15 DK · R02-006
+/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · nRF54L15 DK · 
  * 主题: GPIO_PIN_CNF 与 PSEL 配置 | 焦点: GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -77,7 +75,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF54L15 DK 的「GPIO_PIN_CNF 与 PSEL 设置」复核清单查验 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与 GPIO_PIN_CNF 类设置（nrfx 3.x 抽象），防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF54L15 DK 的「GPIO_PIN_CNF 与 PSEL 设置」复核清单查验 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与 GPIO_PIN_CNF 类设置（nrfx 3.x 抽象），防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -91,21 +89,21 @@ void r02_gpio_init(const struct device *port) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「GPIO_PIN_CNF 与 PSEL 设置」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（nRF54L15 DK）：围绕「GPIO_PIN_CNF 与 PSEL 设定」在 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 上搭建最小测试，记录 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 的输出，并比对 `GPIOTE_CONFIG[n]（nRF54 系列新实例）` 的读回值。
-- 任务 B：以 GPIO_PIN_CNF 类设定（nrfx 3.x 抽象） 作交叉查验，对照 `GRTC_MAIN 计数器/比较通道` 与 `CLOCK_IRQn` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIO_PIN_CNF 类设定（nrfx 3.x 抽象） 作交叉查验，对照 `GRTC_MAIN 计数器/比较通道` 与 `CLOCK_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TrustZone 非安全访问安全外设触发 SecureFault」边界场景，按本页定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | nRF54 | nRF54L15 DK
+#  复核命令单 | nRF54 | nRF54L15 DK
 # 主题: GPIO_PIN_CNF 与 PSEL 配置 | 焦点: GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
 west --version
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -124,4 +122,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-nrf54-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-nrf54-periph-007.md)
+
+---
+
+**上一篇**：[nRF54 外设/寄存器速查表：外设时钟使能与复位（Seeed XIAO nRF54L15](./r02-nrf54-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 外设/寄存器速查表：TIMER 捕获与 GPIOTE 事件（nRF54L15（QFN](./r02-nrf54-periph-007.md)

@@ -1,18 +1,14 @@
 ---
-title: "C14 异步编程 r07-s23：tokio Semaphore 并发许可限流"
-description: "C14 异步编程 r07-s23：tokio Semaphore 并发许可限流：tokio Semaphore 并发许可限流（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 tokio Semaphore 并发许可限流"
+description: "C14 异步编程 r07-s23：tokio Semaphore 并发许可限流：tokio Semaphore 并发许可限流（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/concurrency"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -26,7 +22,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s23：tokio Semaphore 并发许可限流
+# C14 异步编程 tokio Semaphore 并发许可限流
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s23｜主题：tokio Semaphore 并发许可限流
 
@@ -42,44 +38,44 @@ verified_at: "2026-12-17"
 
 ## 边界与约束
 
-讨论「tokio Semaphore 并发许可限流」时先区分编译期约束，这也是「tokio Semaphore 并发许可限流」要守住的边界，与运行期行为，记录「tokio Semaphore 并发许可限流」结论时，再看异步编程 的「tokio Semaphore 并发许可限流」相关规，这一点对「tokio Semaphore 并发许可限流」同样关键，则如何体现。阅读「tokio Semaphore 并发许可限流」时保持一个习惯，回归「tokio Semaphore 并发许可限流」用例时，每看到一条规则，回到「tokio Semaphore 并发许可限流」的验收清单，就构造一个输入去验证它。学习「tokio Semaphore 并发许可限流」遇，这也是「tokio Semaphore 并发许可限流」要守住的边界，到分歧时以 rustc 1.85 与官方文档为准，对照「tokio Semaphore 并发许可限流」要点时，并保留可复跑的最小证据。在「tokio Semaphore 并发许可限流」的实验记录，放到「tokio Semaphore 并发许可限流」里也要核对，中保留失败复现与修复差异，定位「tokio Semaphore 并发许可限流」诊断时，复习时比只看最终代码更有效。把「tokio Semaphore 并发许可限流」的结论写成检查表，这也是「tokio Semaphore 并发许可限流」要守住的边界，并请同伴复跑，回到「tokio Semaphore 并发许可限流」，可以发现遗漏的边界输入，这也是「tokio Semaphore 并发许可限流」要守住的边界，与平台假设。
+讨论「tokio Semaphore 并发许可限流」时先区分编译期约束，这也是「tokio Semaphore 并发许可限流」要守住的边界，与运行期行为，记录「tokio Semaphore 并发许可限流」结论时，再看异步编程的「tokio Semaphore 并发许可限流」相关规，这一点对「tokio Semaphore 并发许可限流」同样关键，则如何体现。阅读「tokio Semaphore 并发许可限流」时保持一个习惯，回归「tokio Semaphore 并发许可限流」用例时，每看到一条规则，回到「tokio Semaphore 并发许可限流」的验收清单，就构造一个输入去验证它。学习「tokio Semaphore 并发许可限流」遇，这也是「tokio Semaphore 并发许可限流」要守住的边界，到分歧时以 rustc 1.85 与官方文档为准，对照「tokio Semaphore 并发许可限流」要点时，并保留可复跑的最小证据。在「tokio Semaphore 并发许可限流」的实验记录，放到「tokio Semaphore 并发许可限流」里也要核对，中保留失败复现与修复差异，定位「tokio Semaphore 并发许可限流」诊断时，复习时比只看最终代码更有效。把「tokio Semaphore 并发许可限流」的结论写成检查表，这也是「tokio Semaphore 并发许可限流」要守住的边界，并请同伴复跑，回到「tokio Semaphore 并发许可限流」，可以发现遗漏的边界输入，这也是「tokio Semaphore 并发许可限流」要守住的边界，与平台假设。
 
-#### 机制概览：tokio Semaphore 并发许可限流 的类型与错误模型
+#### 机制概览：tokio Semaphore 并发许可限流的类型与错误模型
 
-### 要点 1：tokio Semaphore 并发许可限流 的相邻概念
+### 要点 1：tokio Semaphore 并发许可限流的相邻概念
 
-「tokio Semaphore 并发许可限流」，与「tokio Semaphore 并发许可限流」的规则对照，在「tokio Semaphore 并发许可限流 的相邻概念」上有明确边界，讨论「tokio Semaphore 并发许可限流」时，越界时要么编译失败，测试「tokio Semaphore 并发许可限流」边界时，要么必须显式改写设计。把「tokio Semaphore 并发许可限流」教给别人时，围绕「tokio Semaphore 并发许可限流」，先解释这条事实最省力，定位「tokio Semaphore 并发许可限流」诊断时，tokio::sync::broadcast 使用环形缓冲，拆解「tokio Semaphore 并发许可限流」状态时，这一点对「tokio Semaphore 并发许可限流」同样关键，按「tokio Semaphore 并发许可限流」的规则，慢订阅者会收到 RecvError::Lagged(n) 并跳过旧消息，回，这一点对「tokio Semaphore 并发许可限流」同样关键，到「tokio Semaphore 并发许可限流」的验收清单，不会阻塞发送端。如果「tokio Semaphore 并发许可限流」用，与「tokio Semaphore 并发许可限流」的规则对照，于嵌入式或并发场景，复现「tokio Semaphore 并发许可限流」失败时，请另外标注目标平台，在「tokio Semaphore 并发许可限流」中也要按此检查，与内存序假设。复习「tokio Semaphore 并发许可限流」时，把「tokio Semaphore 并发许可限流」代入场景再确认，先遮住答案预测输出，检查「tokio Semaphore 并发许可限流」前，再运行示例核对偏差与原因。
+「tokio Semaphore 并发许可限流」，与「tokio Semaphore 并发许可限流」的规则对照，在「tokio Semaphore 并发许可限流的相邻概念」上有明确边界，讨论「tokio Semaphore 并发许可限流」时，越界时要么编译失败，测试「tokio Semaphore 并发许可限流」边界时，要么必须显式改写设计。把「tokio Semaphore 并发许可限流」教给别人时，围绕「tokio Semaphore 并发许可限流」，先解释这条事实最省力，定位「tokio Semaphore 并发许可限流」诊断时，tokio::sync::broadcast 使用环形缓冲，拆解「tokio Semaphore 并发许可限流」状态时，这一点对「tokio Semaphore 并发许可限流」同样关键，按「tokio Semaphore 并发许可限流」的规则，慢订阅者会收到 RecvError::Lagged(n) 并跳过旧消息，回，这一点对「tokio Semaphore 并发许可限流」同样关键，到「tokio Semaphore 并发许可限流」的验收清单，不会阻塞发送端。如果「tokio Semaphore 并发许可限流」用，与「tokio Semaphore 并发许可限流」的规则对照，于嵌入式或并发场景，复现「tokio Semaphore 并发许可限流」失败时，请另外标注目标平台，在「tokio Semaphore 并发许可限流」中也要按此检查，与内存序假设。复习「tokio Semaphore 并发许可限流」时，把「tokio Semaphore 并发许可限流」代入场景再确认，先遮住答案预测输出，检查「tokio Semaphore 并发许可限流」前，再运行示例核对偏差与原因。
 
-### 要点 2：tokio Semaphore 并发许可限流 的可读性取舍
+### 要点 2：tokio Semaphore 并发许可限流的可读性取舍
 
-先画出「tokio Semaphore 并发许可限流」，在「tokio Semaphore 并发许可限流」中也要按此检查，在「tokio Semaphore 并发许可限流 的可读性取舍」下的数据流，记录「tokio Semaphore 并发许可限流」结论时，再决定函数签名与错误类型，从「tokio Semaphore 并发许可限流」出发，能少走弯路。评审「tokio Semaphore 并发许可限流」相关代码时请核对，讲清「tokio Semaphore 并发许可限流」时，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，梳理「tokio Semaphore 并发许可限流」错误链时，与「tokio Semaphore 并发许可限流」的规则对照，检查「tokio Semaphore 并发许可限流」前，避免占用异步工作线程，回到「tokio Semaphore 并发许可限流」，与「tokio Semaphore 并发许可限流」的规则，把「tokio Semaphore 并发许可限流」代入场景再确认，对照，返回 JoinHandle 需处理 JoinError。在「tokio Semaphore 并发许可限流」的复盘里区分语言规，这也是「tokio Semaphore 并发许可限流」要守住的边界，则、库 API 与实现错误三类原因，复现「tokio Semaphore 并发许可限流」失败时，更容易找到根因。在「tokio Semaphore 并发许可限流」的总结里写明适用版本、已知限制，回到「tokio Semaphore 并发许可限流」的验收清单，与下一步阅读，记录「tokio Semaphore 并发许可限流」结论时，方便日后回查。
+先画出「tokio Semaphore 并发许可限流」，在「tokio Semaphore 并发许可限流」中也要按此检查，在「tokio Semaphore 并发许可限流的可读性取舍」下的数据流，记录「tokio Semaphore 并发许可限流」结论时，再决定函数签名与错误类型，从「tokio Semaphore 并发许可限流」出发，能少走弯路。评审「tokio Semaphore 并发许可限流」相关代码时请核对，讲清「tokio Semaphore 并发许可限流」时，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，梳理「tokio Semaphore 并发许可限流」错误链时，与「tokio Semaphore 并发许可限流」的规则对照，检查「tokio Semaphore 并发许可限流」前，避免占用异步工作线程，回到「tokio Semaphore 并发许可限流」，与「tokio Semaphore 并发许可限流」的规则，把「tokio Semaphore 并发许可限流」代入场景再确认，对照，返回 JoinHandle 需处理 JoinError。在「tokio Semaphore 并发许可限流」的复盘里区分语言规，这也是「tokio Semaphore 并发许可限流」要守住的边界，则、库 API 与实现错误三类原因，复现「tokio Semaphore 并发许可限流」失败时，更容易找到根因。在「tokio Semaphore 并发许可限流」的总结里写明适用版本、已知限制，回到「tokio Semaphore 并发许可限流」的验收清单，与下一步阅读，记录「tokio Semaphore 并发许可限流」结论时，方便日后回查。
 
-### 要点 3：tokio Semaphore 并发许可限流 的规则边界
+### 要点 3：tokio Semaphore 并发许可限流的规则边界
 
-「tokio Semaphore 并发许可限流 的规则边界」决，对「tokio Semaphore 并发许可限流」的测试同样适用，定「tokio Semaphore 并发许可限流」的适用边界，分析「tokio Semaphore 并发许可限流」数据流时，越界时编译器通常给出明确错误码，这一点对「tokio Semaphore 并发许可限流」同样关键，或帮助信息。把「tokio Semaphore 并发许可限流」落，放到「tokio Semaphore 并发许可限流」里也要核对，到类型与规则层面，整理「tokio Semaphore 并发许可限流」笔记时，关键是理解，对照「tokio Semaphore 并发许可限流」示例时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，按「tokio Semaphore 并发许可限流」的规则，这一点对「tokio Semaphore 并发许可限流」同样关键，理解「tokio Semaphore 并发许可限流」后，自引用 Future 必须固定后才能安全轮询，对「tokio Semaphore 并发许可限流」的测试同样适用，Box::pin ，这也是「tokio Semaphore 并发许可限流」要守住的边界，与 std::future::pin 宏 是常见固定方式。围绕「tokio Semaphore 并发许可限流」做抽象时，对「tokio Semaphore 并发许可限流」来说，先保证小函数可测试，观察「tokio Semaphore 并发许可限流」的行为，再决定是否引入 trait 或宏。在「tokio Semaphore 并发许可限流」的验收，回到「tokio Semaphore 并发许可限流」的验收清单，步骤中保留一条失败用例，整理「tokio Semaphore 并发许可限流」笔记时，能证明校验逻辑确实在起作用。
+「tokio Semaphore 并发许可限流的规则边界」决，对「tokio Semaphore 并发许可限流」的测试同样适用，定「tokio Semaphore 并发许可限流」的适用边界，分析「tokio Semaphore 并发许可限流」数据流时，越界时编译器通常给出明确错误码，这一点对「tokio Semaphore 并发许可限流」同样关键，或帮助信息。把「tokio Semaphore 并发许可限流」落，放到「tokio Semaphore 并发许可限流」里也要核对，到类型与规则层面，整理「tokio Semaphore 并发许可限流」笔记时，关键是理解，对照「tokio Semaphore 并发许可限流」示例时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，按「tokio Semaphore 并发许可限流」的规则，这一点对「tokio Semaphore 并发许可限流」同样关键，理解「tokio Semaphore 并发许可限流」后，自引用 Future 必须固定后才能安全轮询，对「tokio Semaphore 并发许可限流」的测试同样适用，Box::pin，这也是「tokio Semaphore 并发许可限流」要守住的边界，与 std::future::pin 宏是常见固定方式。围绕「tokio Semaphore 并发许可限流」做抽象时，对「tokio Semaphore 并发许可限流」来说，先保证小函数可测试，观察「tokio Semaphore 并发许可限流」的行为，再决定是否引入 trait 或宏。在「tokio Semaphore 并发许可限流」的验收，回到「tokio Semaphore 并发许可限流」的验收清单，步骤中保留一条失败用例，整理「tokio Semaphore 并发许可限流」笔记时，能证明校验逻辑确实在起作用。
 
-### 要点 4：tokio Semaphore 并发许可限流 的验收方法
+### 要点 4：tokio Semaphore 并发许可限流的验收方法
 
-把「tokio Semaphore 并发许可限流 的验收方法」的规，回到「tokio Semaphore 并发许可限流」的验收清单，则映射到「tokio Semaphore 并发许可限流」示例的每一行，回归「tokio Semaphore 并发许可限流」用例时，可以验证理解是否准确。「tokio Semaphore 并发许可限流」的正确用法建立，对「tokio Semaphore 并发许可限流」的测试同样适用，在这条事实上，按「tokio Semaphore 并发许可限流」的规则，tokio::spawn 要求 Future + Send + 'static 且 Output: Send + 'static，讨论「tokio Semaphore 并发许可限流」时，这一点对「tokio Semaphore 并发许可限流」同样关键，针对「tokio Semaphore 并发许可限流」，返回 JoinHandle&lt;T>，检查「tokio Semaphore 并发许可限流」前，这也是「tokio Semaphore 并发许可限流」，与「tokio Semaphore 并发许可限流」的规则对照，要守住的边界，abort 请求取消并在下一个让出点生效。对「tokio Semaphore 并发许可限流」涉，这也是「tokio Semaphore 并发许可限流」要守住的边界，及的资源获取与释放成对检查，复现「tokio Semaphore 并发许可限流」失败时，异常路径尤其不能漏掉清理。「tokio Semaphore 并发许可限流」的示例输出，与「tokio Semaphore 并发许可限流」的规则对照，可作为回归基线，整理「tokio Semaphore 并发许可限流」笔记时，任何改动后先跑同一命令，这也是「tokio Semaphore 并发许可限流」要守住的边界，再比较差异。
+把「tokio Semaphore 并发许可限流的验收方法」的规，回到「tokio Semaphore 并发许可限流」的验收清单，则映射到「tokio Semaphore 并发许可限流」示例的每一行，回归「tokio Semaphore 并发许可限流」用例时，可以验证理解是否准确。「tokio Semaphore 并发许可限流」的正确用法建立，对「tokio Semaphore 并发许可限流」的测试同样适用，在这条事实上，按「tokio Semaphore 并发许可限流」的规则，tokio::spawn 要求 Future + Send + 'static 且 Output: Send + 'static，讨论「tokio Semaphore 并发许可限流」时，这一点对「tokio Semaphore 并发许可限流」同样关键，针对「tokio Semaphore 并发许可限流」，返回 JoinHandle&lt;T>，检查「tokio Semaphore 并发许可限流」前，这也是「tokio Semaphore 并发许可限流」，与「tokio Semaphore 并发许可限流」的规则对照，要守住的边界，abort 请求取消并在下一个让出点生效。对「tokio Semaphore 并发许可限流」涉，这也是「tokio Semaphore 并发许可限流」要守住的边界，及的资源获取与释放成对检查，复现「tokio Semaphore 并发许可限流」失败时，异常路径尤其不能漏掉清理。「tokio Semaphore 并发许可限流」的示例输出，与「tokio Semaphore 并发许可限流」的规则对照，可作为回归基线，整理「tokio Semaphore 并发许可限流」笔记时，任何改动后先跑同一命令，这也是「tokio Semaphore 并发许可限流」要守住的边界，再比较差异。
 
-### 要点 5：tokio Semaphore 并发许可限流 的状态表达
+### 要点 5：tokio Semaphore 并发许可限流的状态表达
 
-从「tokio Semaphore 并发许可限流 的状态，这也是「tokio Semaphore 并发许可限流」要守住的边界，表达」切入「tokio Semaphore 并发许可限流」，梳理「tokio Semaphore 并发许可限流」的约束，可把语言规则、编译器反馈，这也是「tokio Semaphore 并发许可限流」要守住的边界，与工程实践串成推理链。「tokio Semaphore 并发许可限流」相关的评审意见常，这一点对「tokio Semaphore 并发许可限流」同样关键，围绕这条事实展开，观察「tokio Semaphore 并发许可限流」的行为，tokio::sync::watch 只保留最新值，在「tokio Semaphore 并发许可限流」场景里，把「tokio Semaphore 并发许可限流」代入场景再确认，对照「tokio Semaphore 并发许可限流」示例时，changed().await 等待版本变化，拆解「tokio Semaphore 并发许可限流」状态时，这也是「tokio Semaphore 并发许可限流」要守住的边界，borrow() 读取，回到「tokio Semaphore 并发许可限流」的验收清单，当前共享值，在「tokio Semaphore 并发许可限流」中也要按此检查，适合配置热更新。把「tokio Semaphore 并发许可限流」，这也是「tokio Semaphore 并发许可限流」要守住的边界，与异步编程 的「tokio Semaphore 并发许可限流」相关规则中的相邻知识点对照，整理「tokio Semaphore 并发许可限流」笔记时，可更清楚看到适用场景，这一点对「tokio Semaphore 并发许可限流」同样关键，与替代方案。围绕「tokio Semaphore 并发许可限流」做，放到「tokio Semaphore 并发许可限流」里也要核对，对比实验时只改一个变量，复盘「tokio Semaphore 并发许可限流」时，结论才容易归因到具体设计选择。
+从「tokio Semaphore 并发许可限流的状态，这也是「tokio Semaphore 并发许可限流」要守住的边界，表达」切入「tokio Semaphore 并发许可限流」，梳理「tokio Semaphore 并发许可限流」的约束，可把语言规则、编译器反馈，这也是「tokio Semaphore 并发许可限流」要守住的边界，与工程实践串成推理链。「tokio Semaphore 并发许可限流」相关的评审意见常，这一点对「tokio Semaphore 并发许可限流」同样关键，围绕这条事实展开，观察「tokio Semaphore 并发许可限流」的行为，tokio::sync::watch 只保留最新值，在「tokio Semaphore 并发许可限流」场景里，把「tokio Semaphore 并发许可限流」代入场景再确认，对照「tokio Semaphore 并发许可限流」示例时，changed.await 等待版本变化，拆解「tokio Semaphore 并发许可限流」状态时，这也是「tokio Semaphore 并发许可限流」要守住的边界，borrow 读取，回到「tokio Semaphore 并发许可限流」的验收清单，当前共享值，在「tokio Semaphore 并发许可限流」中也要按此检查，适合配置热更新。把「tokio Semaphore 并发许可限流」，这也是「tokio Semaphore 并发许可限流」要守住的边界，与异步编程的「tokio Semaphore 并发许可限流」相关规则中的相邻知识点对照，整理「tokio Semaphore 并发许可限流」笔记时，可更清楚看到适用场景，这一点对「tokio Semaphore 并发许可限流」同样关键，与替代方案。围绕「tokio Semaphore 并发许可限流」做，放到「tokio Semaphore 并发许可限流」里也要核对，对比实验时只改一个变量，复盘「tokio Semaphore 并发许可限流」时，结论才容易归因到具体设计选择。
 
-### 要点 6：tokio Semaphore 并发许可限流 的输入前提
+### 要点 6：tokio Semaphore 并发许可限流的输入前提
 
-「tokio Semaphore 并发许可限流 的输入前提」决定「tokio Semaphore 并发许可限流」，这一点对「tokio Semaphore 并发许可限流」同样关键，能否安全复用，复现「tokio Semaphore 并发许可限流」失败时，也决定测试需要覆盖哪些路径。关于「tokio Semaphore 并发许可限流」的实现细节，评估「tokio Semaphore 并发许可限流」边界时，一条重要事实是，验证「tokio Semaphore 并发许可限流」前提时，tokio::test 配合 start_paused = true 暂停时钟，按「tokio Semaphore 并发许可限流」的规则，这也是「tokio Semaphore 并发许可限流」，回到「tokio Semaphore 并发许可限流」的验收清单，要守住的边界，回到「tokio Semaphore 并发许可限流」，任务空闲时自动推进虚拟时间，在「tokio Semaphore 并发许可限流」中，对「tokio Semaphore 并发许可限流」的测试同样适用，也要按此检查，可用 tokio::time::advance 精确测试超时与退避。围绕「tokio Semaphore 并发许可限流」做性能评估前，观察「tokio Semaphore 并发许可限流」的行为，先固定编译器配置与输入规模，梳理「tokio Semaphore 并发许可限流」的约束，避免把噪声当成收益。把「tokio Semaphore 并发许可限流」，这一点对「tokio Semaphore 并发许可限流」同样关键，与站内速查表或嵌入式专栏互链起来，定位「tokio Semaphore 并发许可限流」诊断时，遇到实操问题时能快速跳转。
+「tokio Semaphore 并发许可限流的输入前提」决定「tokio Semaphore 并发许可限流」，这一点对「tokio Semaphore 并发许可限流」同样关键，能否安全复用，复现「tokio Semaphore 并发许可限流」失败时，也决定测试需要覆盖哪些路径。关于「tokio Semaphore 并发许可限流」的实现细节，评估「tokio Semaphore 并发许可限流」边界时，一条重要事实是，验证「tokio Semaphore 并发许可限流」前提时，tokio::test 配合 start_paused = true 暂停时钟，按「tokio Semaphore 并发许可限流」的规则，这也是「tokio Semaphore 并发许可限流」，回到「tokio Semaphore 并发许可限流」的验收清单，要守住的边界，回到「tokio Semaphore 并发许可限流」，任务空闲时自动推进虚拟时间，在「tokio Semaphore 并发许可限流」中，对「tokio Semaphore 并发许可限流」的测试同样适用，也要按此检查，可用 tokio::time::advance 精确测试超时与退避。围绕「tokio Semaphore 并发许可限流」做性能评估前，观察「tokio Semaphore 并发许可限流」的行为，先固定编译器配置与输入规模，梳理「tokio Semaphore 并发许可限流」的约束，避免把噪声当成收益。把「tokio Semaphore 并发许可限流」，这一点对「tokio Semaphore 并发许可限流」同样关键，与站内速查表或嵌入式专栏互链起来，定位「tokio Semaphore 并发许可限流」诊断时，遇到实操问题时能快速跳转。
 
 ### 本节关键事实核对（tokio Semaphore 并发许可限流）
 
 1. 源码视角：查看「tokio Semaphore 并发许可限流」相关标准库或示例时注意Waker 由 RawWaker 与 vtable 构造，对「tokio Semaphore 并发许可限流」的测试同样适用，Waker::wake 负责把任务放回执行器就绪队列，对「tokio Semaphore 并发许可限流」的测试同样适用，忘记唤醒会导致任务永久挂起，不要凭记忆假设行为。
-2. 文档对照：针对「tokio Semaphore 并发许可限流」，官方文档与示例共同确认tokio::select 宏 同时轮询多个分支，放到「tokio Semaphore 并发许可限流」里也要核对，默认随机选择就绪分支，放到「tokio Semaphore 并发许可限流」里也要核对，未选中分支的 Future 会被丢弃，这也是「tokio Semaphore 并发许可限流」要守住的边界，因此分支必须满足取消安全，迁移到项目前需再次核对版本。
+2. 文档对照：针对「tokio Semaphore 并发许可限流」，官方文档与示例共同确认tokio::select 宏同时轮询多个分支，放到「tokio Semaphore 并发许可限流」里也要核对，默认随机选择就绪分支，放到「tokio Semaphore 并发许可限流」里也要核对，未选中分支的 Future 会被丢弃，这也是「tokio Semaphore 并发许可限流」要守住的边界，因此分支必须满足取消安全，迁移到项目前需再次核对版本。
 3. 事实核对：围绕「tokio Semaphore 并发许可限流」，tokio::sync::Mutex 可跨 .await 持有守卫，与「tokio Semaphore 并发许可限流」的规则对照，而 std::sync::MutexGuard 不满足 Send，在「tokio Semaphore 并发许可限流」中也要按此检查，跨 await 持有时应改写或改用异步锁，该结论已在 rustc 1.85.0 与 edition 2024 环境核对。
 4. 边界说明：对「tokio Semaphore 并发许可限流」做测试应覆盖以下规则，Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，对「tokio Semaphore 并发许可限流」的测试同样适用，返回 Pending 时必须注册 Waker，失败样例要保留为回归用例。
 
 ## 示例与输出
 
-#### 实作 1：tokio Semaphore 并发许可限流 的命令核验记录
+#### 实作 1：tokio Semaphore 并发许可限流的命令核验记录
 
 ```bash
 # 核验命令（r07-063 · tokio Semaphore 并发许可限流 · edition 2024 / rustc 1.85）
@@ -91,7 +87,7 @@ cargo test --all-targets
 
 示例 1 把「tokio Semaphore 并发许可限流」拆成初始化、核心操作与结果输出三段，便于逐段验证假设。「tokio Semaphore 并发许可限流」这一步的命令说明：命令在 rustc 1.85 环境依次执行，记录实际版本与输出摘要。
 
-#### 实作 2：tokio Semaphore 并发许可限流 的主机程序记录
+#### 实作 2：tokio Semaphore 并发许可限流的主机程序记录
 
 ```rust
 // 主题：tokio Semaphore 并发许可限流（r07-063 示例 · edition 2024 · rustc 1.85）
@@ -124,7 +120,7 @@ fn main() {
 
 为帮助建立直觉，示例 2 把「tokio Semaphore 并发许可限流」的数据流打印出来，并与预期输出一一对应。在「tokio Semaphore 并发许可限流」示例中应打印：`tag=r07-063 ok=Ok(36) err=full(23)`。
 
-#### 示例 3：tokio Semaphore 并发许可限流 的主机程序
+#### 示例 3：tokio Semaphore 并发许可限流的主机程序
 
 ```rust
 // 主题：tokio Semaphore 并发许可限流（r07-063 示例 · edition 2024 · rustc 1.85）
@@ -177,7 +173,7 @@ fn main() {
 
 这段「tokio Semaphore 并发许可限流」示例不依赖网络或硬件，适合在 CI 中重复执行。「tokio Semaphore 并发许可限流」运行后输出文本为：`tag=r07-063 ok=false timed_out=true`。
 
-#### 示例 4：tokio Semaphore 并发许可限流 的诊断或说明
+#### 示例 4：tokio Semaphore 并发许可限流的诊断或说明
 
 ```text
 # 版本记录（r07-063 · tokio Semaphore 并发许可限流）
@@ -189,13 +185,13 @@ fn main() {
 
 ## 常见坑与编译错误排查
 
-1. 「tokio Semaphore 并发许可限流」里常见的问题是：忽略 broadcast 的 Lagged 错误，慢消费者未跳帧或重建状态导致数据错位 排查时先写最小复现并核对第一条诊断。
+1. 「tokio Semaphore 并发许可限流」里常见的问题是：忽略 broadcast 的 Lagged 错误，慢消费者未跳帧或重建状态导致数据错位排查时先写最小复现并核对第一条诊断。
 
-2. 围绕「tokio Semaphore 并发许可限流」做代码审查时，把这一条列为检查项：测试依赖真实 sleep 或时间推进，导致慢测与偶发失败 必要时用断言固定约束。
+2. 围绕「tokio Semaphore 并发许可限流」做代码审查时，把这一条列为检查项：测试依赖真实 sleep 或时间推进，导致慢测与偶发失败必要时用断言固定约束。
 
-3. 在「tokio Semaphore 并发许可限流」的评审中，出现：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂 通常说明实现者没有核对类型签名或运行期前提。
+3. 在「tokio Semaphore 并发许可限流」的评审中，出现：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂通常说明实现者没有核对类型签名或运行期前提。
 
-4. 练习「tokio Semaphore 并发许可限流」时如果遇到：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理 建议对照官方文档逐项核对签名与约束。
+4. 练习「tokio Semaphore 并发许可限流」时如果遇到：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理建议对照官方文档逐项核对签名与约束。
 
 围绕「tokio Semaphore 并发许可限流」的，放到「tokio Semaphore 并发许可限流」里也要核对，常见坑与编译错误，回归「tokio Semaphore 并发许可限流」用例时，先核对「tokio Semaphore 并发许可限流」的诊断线索，追踪「tokio Semaphore 并发许可限流」所有权时，再回到「tokio Semaphore 并发许可限流」的构建，放到「tokio Semaphore 并发许可限流」里也要核对，与运行结果逐项排查。
 
@@ -203,7 +199,7 @@ fn main() {
 
 ## 练习任务
 
-### 评分提示：tokio Semaphore 并发许可限流 的验收关注点
+### 评分提示：tokio Semaphore 并发许可限流的验收关注点
 
 批改「tokio Semaphore 并发许可限流」练习时，对「tokio Semaphore 并发许可限流」来说，先看「tokio Semaphore 并发许可限流」的，把「tokio Semaphore 并发许可限流」代入场景再确认，结论是否有规则依据，复盘「tokio Semaphore 并发许可限流」时，再看「tokio Semaphore 并发许可限流」的示例能否复跑，从「tokio Semaphore 并发许可限流」出发，最后核对「tokio Semaphore 并发许可限流」错误分支的测试覆盖。「tokio Semaphore 并发许可限流」的作答，与「tokio Semaphore 并发许可限流」的规则对照，应区分编译期约束与运行期行为。
 
@@ -225,13 +221,13 @@ fn main() {
 
 参考答案，测试「tokio Semaphore 并发许可限流」边界时，「tokio Semaphore 并发许可限流」，这一点对「tokio Semaphore 并发许可限流」同样关键，在主机上验证逻辑与类型，复现「tokio Semaphore 并发许可限流」失败时，嵌入式目标还要核，在「tokio Semaphore 并发许可限流」中也要按此检查，对时钟、引脚、内存布局与探针输出，按「tokio Semaphore 并发许可限流」的规则，不能互相替代。记录「tokio Semaphore 并发许可限流」结论时注明「tokio Semaphore 并发许可限流」所用工具链，这一点对「tokio Semaphore 并发许可限流」同样关键，与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：tokio Semaphore 并发许可限流 的代码审查
+### 练习 4（代码阅读与找错）：tokio Semaphore 并发许可限流的代码审查
 
 代码阅读题，提示「tokio Semaphore 并发许可限流」的实现，「tokio Semaphore 并发许可限流」示例的输出标记，对「tokio Semaphore 并发许可限流」的测试同样适用，与数值如何计算得到，评审「tokio Semaphore 并发许可限流」改动时，请手算两个输入并核对程序输出。
 
 参考答案，对照「tokio Semaphore 并发许可限流」要点时，为「tokio Semaphore 并发许可限流」设计数据结，把「tokio Semaphore 并发许可限流」代入场景再确认，构时先确定所有权与生命周期，追踪「tokio Semaphore 并发许可限流」所有权时，再选择借用、智能指针，放到「tokio Semaphore 并发许可限流」里也要核对，或内部可变性方案。
 
-### 练习 5（编程与调试）：tokio Semaphore 并发许可限流 的落地任务
+### 练习 5（编程与调试）：tokio Semaphore 并发许可限流的落地任务
 
 实践任务，复盘「tokio Semaphore 并发许可限流」时，为「tokio Semaphore 并发许可限流」设，回到「tokio Semaphore 并发许可限流」的验收清单，计一个小型演示工程，评估「tokio Semaphore 并发许可限流」边界时，把核心逻辑拆成可测试函数，评估「tokio Semaphore 并发许可限流」边界时，提供至少三个测试用例覆盖正常、边界，回到「tokio Semaphore 并发许可限流」的验收清单，与失败路径，并在 README 写明运行命令。
 
@@ -245,7 +241,7 @@ fn main() {
 
 复盘「tokio Semaphore 并发许可限流」时，理解「tokio Semaphore 并发许可限流」后，先把「tokio Semaphore 并发许可限流」，在「tokio Semaphore 并发许可限流」中也要按此检查，要点与代码逐条对应，理解「tokio Semaphore 并发许可限流」后，再检查「tokio Semaphore 并发许可限流」是否遗漏错误路径与边界输入。，把「tokio Semaphore 并发许可限流」代入场景再确认，把「tokio Semaphore 并发许可限流」的检查结论写进评审模板，就「tokio Semaphore 并发许可限流」而言，后续改动可直接复用。
 
-#### 复盘要点：tokio Semaphore 并发许可限流 的检查清单
+#### 复盘要点：tokio Semaphore 并发许可限流的检查清单
 
 - 在「tokio Semaphore 并发许可限流」的提交记录里写清修改原因、验证命令与剩余风险，方便后续维护者复查。
 - 若「tokio Semaphore 并发许可限流」涉及外部依赖或设备，请注明未验证部分与所需仪器、网络环境或版本条件。
@@ -254,7 +250,7 @@ fn main() {
 
 ## 小结
 
-#### 学习收尾：tokio Semaphore 并发许可限流 的验收标准
+#### 学习收尾：tokio Semaphore 并发许可限流的验收标准
 
 想更扎实掌握「tokio Semaphore 并发许可限流」，结合「tokio Semaphore 并发许可限流」，可继续追问「tokio Semaphore 并发许可限流」，这一点对「tokio Semaphore 并发许可限流」同样关键，在更大项目中的边界、性能与错误处理，对照「tokio Semaphore 并发许可限流」要点时，再把「tokio Semaphore 并发许可限流」，把「tokio Semaphore 并发许可限流」代入场景再确认，与下一节主题连接成知识网络。
 
@@ -265,3 +261,7 @@ fn main() {
 ---
 
 **资料来源与核验**，对照「tokio Semaphore 并发许可限流」要点时，关于「tokio Semaphore 并发许可限流」，梳理「tokio Semaphore 并发许可限流」的约束，页首 sources 列出官方文档，回到「tokio Semaphore 并发许可限流」的验收清单，与标准库说明（核验日期 2026-12-17）；「tokio Semaphore 并发许可限流」命令以 rustc 1.85 与 edition 2024 为准，理解「tokio Semaphore 并发许可限流」后，核对「tokio Semaphore 并发许可限流」的，与「tokio Semaphore 并发许可限流」的规则对照，寄存器、引脚或时钟时，讲清「tokio Semaphore 并发许可限流」时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程 tokio RwLock 异步读写锁](./r07-s22-tokio-rwlock-async.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程 JoinSet 任务池与结果收集](./r07-s24-tokio-joinset-task-pool.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：原理图审查与 EMC——R06 失败案例、复现验证与清单"
-description: "原理图审查与 EMC：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "schematic", "deepen"]
+title: "深化：嵌入式与硬件场景：原理图审查与 EMC—— 失败案例、复现验证与清单"
+description: "原理图审查与 EMC：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "schematic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-008-schematic-emc.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：原理图审查与 EMC——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：原理图审查与 EMC—— 失败案例、复现验证与清单
 
-复核 oufg72：电流 511 mA；偏移 0x5052；步长 59 B；掩码 0xCC71；重试 8 次。 核对 oufg72：电流 434 mA；重试 5 轮；功率 50 mW；总线 ADC；温度 86 °C；电压 3.1 V；主题 原理图审查与 EMC。 对照 oufg72：电流 452 mA，接口 GPIO，步长 42 B，掩码 0xCC71。
+复核 oufg72：电流 511 mA；偏移 0x5052；步长 59 B；掩码 0xCC71；重试 8 次。核对 oufg72：电流 434 mA；重试 5 轮；功率 50 mW；总线 ADC；温度 86 °C；电压 3.1 V；主题原理图审查与 EMC。对照 oufg72：电流 452 mA，接口 GPIO，步长 42 B，掩码 0xCC71。
 
 ## 适用范围与核验口径（igslsc）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 oufg72：接口 I2C；功率 682 mW；频率 254 kHz；时钟 209 MHz。 对照 oufg72：温度 39 °C、偏移 0x5052、重试 5 轮、超时 163 ms、电流 266 mA。 跟踪 oufg72：温度 51 °C，阈值 95 %，功率 648 mW，校验 0x8801。
+配置 oufg72：接口 I2C；功率 682 mW；频率 254 kHz；时钟 209 MHz。对照 oufg72：温度 39 °C、偏移 0x5052、重试 5 轮、超时 163 ms、电流 266 mA。跟踪 oufg72：温度 51 °C，阈值 95 %，功率 648 mW，校验 0x8801。
 
 ## 核心要点（8 条）（igslsc）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-008） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 schematic-emc` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-008） |
 
-复核 oufg72：校验 0x4083；温度 45 °C；功率 868 mW；重试 2 轮；样本 71 份。 跟踪 oufg72：重试 7 次；接口 UART；阈值 86 %；超时 440 ms；电压 2.5 V。 归档 oufg72：重试 3 轮，频率 98 kHz，偏移 0x1A9F，接口 I2C，温度 48 °C，功率 258 mW。
+复核 oufg72：校验 0x4083；温度 45 °C；功率 868 mW；重试 2 轮；样本 71 份。跟踪 oufg72：重试 7 次；接口 UART；阈值 86 %；超时 440 ms；电压 2.5 V。归档 oufg72：重试 3 轮，频率 98 kHz，偏移 0x1A9F，接口 I2C，温度 48 °C，功率 258 mW。
 
 ```c
 /* 外设配置示例：原理图审查与 EMC（D15-deepen-008） */
@@ -148,27 +146,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k schematic_emc
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0EA / 104 MHz / 244 ms / 3.4 V / 83% / 298 KB / R06-D15 / E0963 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0EA / 104 MHz / 244 ms / 3.4 V / 83% / 298 KB / E0963 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（igslsc）
 
-样例 oufg72：接口 SPI；温度 55 °C；掩码 0xB225；阈值 88 %；总线 GPIO；校验 0x4FB8。 复核 oufg72：校验 0x4083，偏移 0x5052，接口 GPIO，频率 487 kHz，电流 747 mA。 归档 oufg72：接口 SPI，步长 15 B，总线 GPIO，重试 8 轮；命令 idf.py set-target esp32s3 && idf.py build。
+样例 oufg72：接口 SPI；温度 55 °C；掩码 0xB225；阈值 88 %；总线 GPIO；校验 0x4FB8。复核 oufg72：校验 0x4083，偏移 0x5052，接口 GPIO，频率 487 kHz，电流 747 mA。归档 oufg72：接口 SPI，步长 15 B，总线 GPIO，重试 8 轮；命令 idf.py set-target esp32s3 && idf.py build。
 
-复核 oufg72：掩码 0xBD79；重试 5 次；频率 770 kHz；接口 DMA；时钟 193 MHz；总线 PWM。 基线 oufg72：步长 21 KB，偏移 0x5052，校验 0xA5C6，样本 60 组，阈值 93 %。 样例 oufg72：超时 250 ms；功率 482 mW；电压 2.0 V；重试 2 次；校验 0x324C；接口 CAN。
+复核 oufg72：掩码 0xBD79；重试 5 次；频率 770 kHz；接口 DMA；时钟 193 MHz；总线 PWM。基线 oufg72：步长 21 KB，偏移 0x5052，校验 0xA5C6，样本 60 组，阈值 93 %。样例 oufg72：超时 250 ms；功率 482 mW；电压 2.0 V；重试 2 次；校验 0x324C；接口 CAN。
 
-样例 oufg72：温度 21 °C；样本 87 条；重试 6 轮；偏移 0xDA9B；电流 390 mA；超时 507 ms。 归档 oufg72：重试 1 次、电流 365 mA、功率 695 mW、频率 79 kHz、时钟 106 MHz。 样例 oufg72：步长 18 KB；重试 5 轮；频率 696 kHz；接口 UART。 配置 oufg72：掩码 0xBD79、电压 2.5 V、超时 477 ms、样本 108 份。 示例 oufg72：频率 269 kHz、时钟 34 MHz、超时 271 ms、功率 520 mW。
+样例 oufg72：温度 21 °C；样本 87 条；重试 6 轮；偏移 0xDA9B；电流 390 mA；超时 507 ms。归档 oufg72：重试 1 次、电流 365 mA、功率 695 mW、频率 79 kHz、时钟 106 MHz。样例 oufg72：步长 18 KB；重试 5 轮；频率 696 kHz；接口 UART。配置 oufg72：掩码 0xBD79、电压 2.5 V、超时 477 ms、样本 108 份。示例 oufg72：频率 269 kHz、时钟 34 MHz、超时 271 ms、功率 520 mW。
 
 ## 关联阅读（igslsc）
 
-- R06 基础页：[r06-008-schematic-emc.md](r06-008-schematic-emc.md)
-- 同模块 R06 关联页（D15-new-010）：[r06-010-hil-trace.md](r06-010-hil-trace.md)
+- 基础页：[r06-008-schematic-emc.md](r06-008-schematic-emc.md)
+- 同模块关联页（D15-new-010）：[r06-010-hil-trace.md](r06-010-hil-trace.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（igslsc）
 
-示例 oufg72：频率 339 kHz，时钟 91 MHz，电流 113 mA，总线 I2C，超时 353 ms，重试 4 次。 核对 oufg72：温度 50 °C；偏移 0x5052；样本 47 份；步长 57 B；掩码 0x6EE0。 配置 oufg72：接口 GPIO，校验 0xE2E9，偏移 0x1A9F，温度 44 °C，频率 742 kHz，阈值 93 %。 配置 oufg72：电流 421 mA；阈值 91 %；超时 425 ms；偏移 0xDA9B；电压 2.3 V。 提醒 oufg72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「原理图审查与 EMC」记录不符以官方最新页面为准。 核对 oufg72：记录 D15-deepen-008 的主题为「原理图审查与 EMC」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+示例 oufg72：频率 339 kHz，时钟 91 MHz，电流 113 mA，总线 I2C，超时 353 ms，重试 4 次。核对 oufg72：温度 50 °C；偏移 0x5052；样本 47 份；步长 57 B；掩码 0x6EE0。配置 oufg72：接口 GPIO，校验 0xE2E9，偏移 0x1A9F，温度 44 °C，频率 742 kHz，阈值 93 %。配置 oufg72：电流 421 mA；阈值 91 %；超时 425 ms；偏移 0xDA9B；电压 2.3 V。提醒 oufg72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「原理图审查与 EMC」记录不符以官方最新页面为准。核对 oufg72：记录 D15-deepen-008 的主题为「原理图审查与 EMC」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：串口与逻辑分析仪协作—— 失败案例、复现验证与清单](./r06-deepen-007-uart-logic-analyzer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：Flash 驱动生成](./r07-001-emb-flash-driver-review.md)

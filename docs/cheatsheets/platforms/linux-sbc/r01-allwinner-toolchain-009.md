@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：查找 GPIO 名（MangoPi MQ-R (D1) · R01-009）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：查找 GPIO 名；适用 MangoPi MQ-R (D1) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：查找 GPIO 名（MangoPi MQ-R (D1)）"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：查找 GPIO 名；适用 MangoPi MQ-R (D1) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / MangoPi MQ-R (D1) / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：查找 GPIO 名（MangoPi MQ-R (D1) · R01-009）
+# 全志 H3/H6/A64/D1 工具链命令速查表：查找 GPIO 名（MangoPi MQ-R (D1)）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：MangoPi MQ-R (D1)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：MangoPi MQ-R (D1)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ i2cdetect -y 1
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 全志 H3/H6/A64/D1「查找 GPIO 名」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 MangoPi MQ-R (D1) 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立全志 H3/H6/A64/D1「查找 GPIO 名」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 MangoPi MQ-R (D1) 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：按 line name 查找 chip/offset；设备树未命名则查 `gpioinfo`。
 - 边界条件：内核头文件需匹配运行内核；MODULE_LICENSE；insmod/rmmod；dmesg 查 probe。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「查找 GPIO 名」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「查找 GPIO 名」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「查找 GPIO 名」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ i2cdetect -y 1
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-allwinner-toolchain-006](./r01-allwinner-toolchain-006.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：USB/串口权限（Pine64 A64-LTS](./r01-allwinner-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：I2C 读写（Allwinner D1 · R](./r01-allwinner-toolchain-010.md)

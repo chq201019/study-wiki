@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：AI 审查清单——R06 失败案例、复现验证与清单"
-description: "AI 审查清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "ai", "deepen"]
+title: "深化：清单与模板库：AI 审查清单—— 失败案例、复现验证与清单"
+description: "AI 审查清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-008-ai-review-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：AI 审查清单——R06 失败案例、复现验证与清单
+# 清单与模板库：AI 审查清单—— 失败案例、复现验证与清单
 
-口径 jvtq15：超时 515 ms，样本 43 组，阈值 67 %，重试 3 次，电压 2.3 V。 验收 jvtq15：功率 218 mW；步长 46 KB；重试 8 次；样本 64 组；阈值 85 %；主题 AI 审查清单。 样例 jvtq15：校验 0xDF84；频率 680 kHz；总线 CAN；电压 3.2 V；超时 80 ms。
+口径 jvtq15：超时 515 ms，样本 43 组，阈值 67 %，重试 3 次，电压 2.3 V。验收 jvtq15：功率 218 mW；步长 46 KB；重试 8 次；样本 64 组；阈值 85 %；主题 AI 审查清单。样例 jvtq15：校验 0xDF84；频率 680 kHz；总线 CAN；电压 3.2 V；超时 80 ms。
 
 ## 适用范围与核验口径（clekmb）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 jvtq15：时钟 117 MHz；温度 15 °C；阈值 63 %；电流 72 mA。 对照 jvtq15：功率 377 mW；重试 2 轮；频率 239 kHz；电压 3.2 V。 样例 jvtq15：电压 1.8 V、偏移 0xF021、样本 106 组、功率 690 mW、步长 22 KB、超时 131 ms。
+示例 jvtq15：时钟 117 MHz；温度 15 °C；阈值 63 %；电流 72 mA。对照 jvtq15：功率 377 mW；重试 2 轮；频率 239 kHz；电压 3.2 V。样例 jvtq15：电压 1.8 V、偏移 0xF021、样本 106 组、功率 690 mW、步长 22 KB、超时 131 ms。
 
 ## 核心要点（8 条）（clekmb）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-008） |
 | `python3 scripts/check_checklist.py --file ai-review-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-008） |
 
-样例 jvtq15：步长 52 B；总线 ADC；频率 193 kHz；校验 0xA80C。 核对 jvtq15：频率 520 kHz；时钟 198 MHz；接口 CAN；样本 118 组；功率 480 mW。 示例 jvtq15：总线 GPIO、电压 2.7 V、掩码 0x1F8A、时钟 220 MHz、频率 736 kHz。
+样例 jvtq15：步长 52 B；总线 ADC；频率 193 kHz；校验 0xA80C。核对 jvtq15：频率 520 kHz；时钟 198 MHz；接口 CAN；样本 118 组；功率 480 mW。示例 jvtq15：总线 GPIO、电压 2.7 V、掩码 0x1F8A、时钟 220 MHz、频率 736 kHz。
 
 ```markdown
 # 清单模板：AI 审查清单（D18-deepen-008）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001057 / 24 MHz / 97 ms / 3.2 V / 63% / 151 KB / R06-D18 / E0488 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001057 / 24 MHz / 97 ms / 3.2 V / 63% / 151 KB / E0488 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（clekmb）
 
-样例 jvtq15：超时 149 ms，重试 5 轮，偏移 0x6831，电压 3.1 V，电流 157 mA，掩码 0x61B0。 样例 jvtq15：时钟 163 MHz；温度 95 °C；总线 PWM；超时 595 ms。 归档 jvtq15：偏移 0x8585，总线 GPIO，重试 8 轮，掩码 0x1F9D；命令 cp templates/test-plan.md docs/test-plan.md。
+样例 jvtq15：超时 149 ms，重试 5 轮，偏移 0x6831，电压 3.1 V，电流 157 mA，掩码 0x61B0。样例 jvtq15：时钟 163 MHz；温度 95 °C；总线 PWM；超时 595 ms。归档 jvtq15：偏移 0x8585，总线 GPIO，重试 8 轮，掩码 0x1F9D；命令 cp templates/test-plan.md docs/test-plan.md。
 
-配置 jvtq15：电压 2.3 V；功率 612 mW；接口 GPIO；频率 361 kHz；偏移 0x15B1；温度 30 °C。 记录 jvtq15：总线 DMA、掩码 0x897D、电流 143 mA、阈值 59 %。 基线 jvtq15：电压 3.0 V，超时 459 ms，功率 681 mW，频率 511 kHz，校验 0xB5B8，时钟 47 MHz。
+配置 jvtq15：电压 2.3 V；功率 612 mW；接口 GPIO；频率 361 kHz；偏移 0x15B1；温度 30 °C。记录 jvtq15：总线 DMA、掩码 0x897D、电流 143 mA、阈值 59 %。基线 jvtq15：电压 3.0 V，超时 459 ms，功率 681 mW，频率 511 kHz，校验 0xB5B8，时钟 47 MHz。
 
-验收 jvtq15：电压 3.0 V，校验 0x1665，电流 786 mA，接口 CAN，频率 575 kHz。 样例 jvtq15：超时 427 ms；电流 303 mA；重试 7 轮；步长 64 B；样本 116 条。 基线 jvtq15：样本 18 条、温度 30 °C、步长 6 B、电压 3.4 V、频率 683 kHz。 归档 jvtq15：频率 666 kHz，校验 0x1665，电压 3.2 V，接口 CAN，阈值 92 %。 口径 jvtq15：偏移 0x8585；超时 128 ms；总线 GPIO；电流 818 mA。
+验收 jvtq15：电压 3.0 V，校验 0x1665，电流 786 mA，接口 CAN，频率 575 kHz。样例 jvtq15：超时 427 ms；电流 303 mA；重试 7 轮；步长 64 B；样本 116 条。基线 jvtq15：样本 18 条、温度 30 °C、步长 6 B、电压 3.4 V、频率 683 kHz。归档 jvtq15：频率 666 kHz，校验 0x1665，电压 3.2 V，接口 CAN，阈值 92 %。口径 jvtq15：偏移 0x8585；超时 128 ms；总线 GPIO；电流 818 mA。
 
 ## 关联阅读（clekmb）
 
-- R06 基础页：[r06-008-ai-review-checklist.md](r06-008-ai-review-checklist.md)
-- 同模块 R06 关联页（D18-new-009）：[r06-009-security-license-checklist.md](r06-009-security-license-checklist.md)
+- 基础页：[r06-008-ai-review-checklist.md](r06-008-ai-review-checklist.md)
+- 同模块关联页（D18-new-009）：[r06-009-security-license-checklist.md](r06-009-security-license-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（clekmb）
 
-核对 jvtq15：接口 I2C；电压 3.2 V；阈值 82 %；样本 102 组；偏移 0x15B1；功率 894 mW。 示例 jvtq15：温度 65 °C，电流 415 mA，步长 14 KB，时钟 64 MHz。 跟踪 jvtq15：电流 587 mA；偏移 0xF021；温度 18 °C；掩码 0x1F9D；重试 3 轮。 样例 jvtq15：总线 CAN、步长 64 B、功率 323 mW、时钟 220 MHz、频率 339 kHz。 提醒 jvtq15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 审查清单」记录不符以官方最新页面为准。 核对 jvtq15：记录 D18-deepen-008 的主题为「AI 审查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+核对 jvtq15：接口 I2C；电压 3.2 V；阈值 82 %；样本 102 组；偏移 0x15B1；功率 894 mW。示例 jvtq15：温度 65 °C，电流 415 mA，步长 14 KB，时钟 64 MHz。跟踪 jvtq15：电流 587 mA；偏移 0xF021；温度 18 °C；掩码 0x1F9D；重试 3 轮。样例 jvtq15：总线 CAN、步长 64 B、功率 323 mW、时钟 220 MHz、频率 339 kHz。提醒 jvtq15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 审查清单」记录不符以官方最新页面为准。核对 jvtq15：记录 D18-deepen-008 的主题为「AI 审查清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：Flaky 排查单—— 失败案例、复现验证与清单](./r06-deepen-007-flaky-triage-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：安全与许可清单—— 失败案例、复现验证与清单](./r06-deepen-009-security-license-checklist.md)

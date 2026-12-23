@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：CAN 波特率不匹配与错误被动（STM32F4 ↔ STM32L4/L4+ · R03-006）"
-description: "STM32F4 ↔ STM32L4/L4+ 错误码速查表：CAN 波特率不匹配与错误被动；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：CAN 波特率不匹配与错误被动（STM32F4 ↔ STM32L4/L4+）"
+description: "STM32F4 ↔ STM32L4/L4+ 错误码速查表：CAN 波特率不匹配与错误被动；适用 STM32F4 ↔ STM32L4/L4+ 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-wiring"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-wiring"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ STM32L4/L4+ / STM32F4 ↔ STM32L4/L4+ / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表"
 ---
 
-# 跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：CAN 波特率不匹配与错误被动（STM32F4 ↔ STM32L4/L4+ · R03-006）
+# 跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：CAN 波特率不匹配与错误被动（STM32F4 ↔ STM32L4/L4+）
 
-> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：STM32F4 ↔ STM32L4/L4+（代表：STM32F4 ↔ STM32L4/L4+）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 波特率不匹配与错误被动｜典型错误与触发条件**：STM32F4：HAL_CAN_ERROR_EPV（错误被动）；STM32F4：HAL_CAN_ERROR_EWG（错误警告）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **CAN 波特率不匹配与错误被动｜状态与寄存器定位**：设定前排查 STM32F4：HAL_CAN_ERROR_EWG（错误警告） 与 STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 的状态/错误标志；STM32F4：CAN_MSR、STM32F4：CAN_TSR 需回读；STM32F4：HAL_CAN_ERROR_ACK（无节点 ACK）。
 5. **CAN 波特率不匹配与错误被动｜电气与接线排查**：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；STM32L4/L4+：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；STM32L4/L4+：bxCAN 需设置 BTR 位定时（Prescaler/BS1/BS2/SJW）与过滤器（FMR/FM1R/Fs1R）。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **CAN 波特率不匹配与错误被动｜时钟/波特率/位定时比对**：STM32F4：CAN_RF0R 与 STM32F4：HAL_CAN_Stop() 相应的时钟源/分频/采样点按数据手册重算；STM32F4：HAL_CAN_ERROR_ACK（无节点 ACK） 常由时钟误差、预分频或晶振负载电容引起。
+6. **CAN 波特率不匹配与错误被动｜时钟/波特率/位定时比对**：STM32F4：CAN_RF0R 与 STM32F4：HAL_CAN_Stop 相应的时钟源/分频/采样点按数据手册重算；STM32F4：HAL_CAN_ERROR_ACK（无节点 ACK） 常由时钟误差、预分频或晶振负载电容引起。
 7. **CAN 波特率不匹配与错误被动｜中断/DMA/标志清除边界**：STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **CAN 波特率不匹配与错误被动｜四类总线错误交叉区分**：同页还需区分 I2C：STM32F4：HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）；SPI：STM32F4：HAL_SPI_ERROR_CRC（CRC 校验失败）；UART：STM32F4：HAL_UART_ERROR_PE（校验错误）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **CAN 波特率不匹配与错误被动｜定位命令与日志**：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；cmake --build build --target firmware；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -67,7 +65,7 @@ sources:
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-006
+/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: CAN 波特率不匹配与错误被动 | 适用: STM32F4 ↔ STM32L4/L4+ | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f4xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -91,7 +89,7 @@ void r03_can_tx(void) {
 ### STM32L4/L4+ 侧片段
 
 ```c
-/* STM32Cube STM32L4/L4+ bxCAN · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · R03-006
+/* STM32Cube STM32L4/L4+ bxCAN · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · 
  * 主题: CAN 波特率不匹配与错误被动 | 适用: STM32F4 ↔ STM32L4/L4+ | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32l4xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -114,7 +112,7 @@ void r03_can_tx(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ STM32L4/L4+（STM32F4 ↔ STM32L4/L4+）的「CAN 波特率不匹配与错误被动」时，把 STM32F4：HAL_CAN_ERROR_EWG（错误警告） 作为入口、STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 作为交叉查验项，按对照表与代码片段做最小复验。 本表为跨平台对照，涉及 STM32F4 与 STM32L4/L4+；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ STM32L4/L4+（STM32F4 ↔ STM32L4/L4+）的「CAN 波特率不匹配与错误被动」时，把 STM32F4：HAL_CAN_ERROR_EWG（错误警告） 作为入口、STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 作为交叉查验项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 STM32F4 与 STM32L4/L4+；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -128,54 +126,54 @@ void r03_can_tx(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 STM32L4/L4+；迁移前先比对本表「CAN 波特率不匹配与错误被动」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（STM32F4 ↔ STM32L4/L4+）：围绕「CAN 波特率不匹配与错误被动」在 STM32F4：HAL_CAN_ERROR_EWG（错误警告） 上搭建最小测试，记录 `arm-none-eabi-gcc --version` 的输出，并查验 `STM32L4/L4+：CAN_MSR` 的读回值。
-- 任务 B：以 STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 作交叉复核，对照 `STM32L4/L4+：CAN_TSR` 与 `STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）` 复核波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 作交叉复核，对照 `STM32L4/L4+：CAN_TSR` 与 `STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STM32L4/L4+：HAL_CAN_ERROR_EWG（错误警告）」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ STM32L4/L4+｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
+#  复核命令单 | STM32F4 ↔ STM32L4/L4+ | STM32F4 ↔ STM32L4/L4+
 # 主题: CAN 波特率不匹配与错误被动 | 总线: CAN | 焦点: STM32F4：HAL_CAN_ERROR_EWG（错误警告）
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | STM32F4：HAL_CAN_ERROR_EWG（错误警告） / STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 复用与电平核对 | R03-006-P473 |
-| 寄存器与标志 | STM32L4/L4+：CAN_MSR / STM32L4/L4+：CAN_RF0R | 示例地址 0x51；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R03-006-R211 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T537 |
-| 错误注入与恢复 | STM32L4/L4+：HAL_CAN_ERROR_EPV（错误被动） | 轮询超时 47 ms；清标志后重试并记录波形 | R03-006-E034 |
-| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` | STM32F4 ↔ STM32L4/L4+；保留日志/抓包/寄存器读回 | R03-006-C478 |
+| 本页引脚组合 | STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表）；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | STM32F4：HAL_CAN_ERROR_EWG（错误警告） / STM32F4：HAL_TIMEOUT（发送邮箱无空闲或总线忙） 复用与电平核对 | |
+| 寄存器与标志 | STM32L4/L4+：CAN_MSR / STM32L4/L4+：CAN_RF0R | 示例地址 0x51；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | STM32L4/L4+：HAL_CAN_ERROR_EPV（错误被动） | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` | STM32F4 ↔ STM32L4/L4+；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） → STM32L4/L4+：CAN_MSR → STM32L4/L4+：HAL_CAN_ERROR_EPV（错误被动） → `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-cross-wiring-can-2991；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x56F DLC=5 2A C4 3F B7 70` | CAN 2.0B 收发抓包比对 | R03-006-V222 |
-| V2 | `ID 0x6ED DLC=5 C0 06 6F 2D 29` | CAN 2.0B 收发抓包比对 | R03-006-V888 |
-| V3 | `ID 0x1E1 DLC=1 EB CF 60 F0 96` | CAN 2.0B 收发抓包比对 | R03-006-V451 |
-| V4 | `ID 0x738 DLC=7 94 D1 2A 1F 57` | CAN 2.0B 收发抓包比对 | R03-006-V697 |
-| V5 | `ID 0x342 DLC=3 61 5B 78 A5 D6` | CAN 2.0B 收发抓包比对 | R03-006-V902 |
-| V6 | `ID 0x709 DLC=5 F1 EF 2D 27 0A` | CAN 2.0B 收发抓包比对 | R03-006-V070 |
-| V7 | `ID 0x518 DLC=5 D3 6A 93 5B 10` | CAN 2.0B 收发抓包比对 | R03-006-V261 |
-| V8 | `ID 0x770 DLC=6 03 E7 F9 03 F9` | CAN 2.0B 收发抓包比对 | R03-006-V259 |
+| V1 | `ID 0x56F DLC=5 2A C4 3F B7 70` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x6ED DLC=5 C0 06 6F 2D 29` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x1E1 DLC=1 EB CF 60 F0 96` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x738 DLC=7 94 D1 2A 1F 57` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x342 DLC=3 61 5B 78 A5 D6` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x709 DLC=5 F1 EF 2D 27 0A` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x518 DLC=5 D3 6A 93 5B 10` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x770 DLC=6 03 E7 F9 03 F9` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x51; SPEED=400000; BITRATE=250k; SAMPLE=78; TIMEOUT_MS=47
-echo 'R03-006 can cross-wiring 554952'
+echo ' can cross-wiring 554952'
 ```
 
 ## 来源与口径
@@ -194,5 +192,9 @@ echo 'R03-006 can cross-wiring 554952'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-cross-wiring-error-001.md)
-- [上一轮同类速查表 R02](./r02-cross-wiring-error-006.md)
+- [相关速查表：（同系列同表型）](./r03-cross-wiring-error-001.md)
+- [上一轮同类速查表](./r02-cross-wiring-error-006.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜STM32F4 ↔ STM32G4 错误码速查表：CAN 位定时/采样点不匹配错](./r03-cross-wiring-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32-S3 ↔ MSP430G2 LaunchPad 外设/寄存器速查表](./r03-cross-wiring-periph-001.md)

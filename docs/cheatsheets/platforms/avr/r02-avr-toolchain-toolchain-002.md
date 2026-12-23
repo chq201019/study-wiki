@@ -1,18 +1,16 @@
 ---
-title: "AVR 工具链/熔丝/ISP 工具链命令速查表：OpenOCD/GDB 脚本（Arduino CLI 1.2.x · R02-002）"
-description: "AVR 工具链/熔丝/ISP 工具链命令速查表：OpenOCD/GDB 脚本；适用 Arduino CLI 1.2.x 与 avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 工具链命令速查表：OpenOCD/GDB 脚本（Arduino CLI 1.2.x）"
+description: "AVR 工具链/熔丝/ISP 工具链命令速查表：OpenOCD/GDB 脚本；适用 Arduino CLI 1.2.x 与 avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/avr-toolchain"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "avr-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / Arduino CLI 1.2.x / avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x"
@@ -23,9 +21,9 @@ sources:
   - "Arduino CLI 1.2.x / PlatformIO 6.x Documentation（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 工具链命令速查表：OpenOCD/GDB 脚本（Arduino CLI 1.2.x · R02-002）
+# AVR 工具链/熔丝/ISP 工具链命令速查表：OpenOCD/GDB 脚本（Arduino CLI 1.2.x）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表：Arduino CLI 1.2.x）｜ **SDK/工具链**：avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表：Arduino CLI 1.2.x）｜ **SDK/工具链**：avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 的校验/回读选项；UPDI 烧录失败（tinyAVR 1/2 用 ISP 或接线错误） 高发于烧录链路或目标设定异常；须改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：调试低功耗需断开 ISP/串口电源；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 或外接电流表测试各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；基于 Arduino CLI 1.2.x / PlatformIO 6.x Documentation（2026-12 核验） 与 GNU avr-gcc 14.2 Manual（AVR Options / mmcu / F_CPU）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（OpenOCD/GDB 脚本） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x | R02-002 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2（按本篇版本） | R02-002 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2（按本篇版本） | R02-002 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2（按本表版本） | R02-002 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i` | avr-gcc 14.2（按本表版本） | R02-002 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 版本/环境核对（OpenOCD/GDB 脚本） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2（按本篇版本） | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2（按本篇版本） | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `avr-size --format=avr --mcu=atmega328p firmware.elf` | avr-gcc 14.2（按本表版本） | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i` | avr-gcc 14.2（按本表版本） | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# AVR 工具链/熔丝/ISP · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# AVR 工具链/熔丝/ISP · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: Arduino CLI 1.2.x | SDK: avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x | 核验: 2026-12-16
 arduino-cli compile --fqbn arduino:avr:uno
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
@@ -74,12 +72,12 @@ avr-size --format=avr --mcu=atmega328p firmware.elf
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino CLI 1.2.x 的「OpenOCD/GDB 脚本」比对清单排查 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:uno，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino CLI 1.2.x 的「OpenOCD/GDB 脚本」比对清单排查 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:uno，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - UPDI 烧录失败（tinyAVR 1/2 用 ISP 或接线错误）。
-- avrdude: stk500_getsync() attempt 1 of 10: not in sync: resp=0x00（端口/波特率/复位自动复位干扰）。
+- avrdude: stk500_getsync attempt 1 of 10: not in sync: resp=0x00（端口/波特率/复位自动复位干扰）。
 - avrdude: initialization failed, rc=-1（接线/供电/编程器驱动）。
 - 设定边界：avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 与 arduino-cli compile --fqbn arduino:avr:uno 不可直接照搬其他型号的复用/时钟/中断设置，需按 GNU avr-gcc 14.2 Manual 对照复位值与保留位。
 - 版本边界：avr-gcc 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
@@ -88,21 +86,21 @@ avr-size --format=avr --mcu=atmega328p firmware.elf
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（Arduino CLI 1.2.x）：围绕「OpenOCD/GDB 脚本」在 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i 上搭建最小复验，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并查验 `lock bits` 的读回值。
-- 任务 B：以 arduino-cli compile --fqbn arduino:avr:uno 作交叉复核，对照 `ICR1` 与 `TIMER0_OVF_vect` 复核周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 arduino-cli compile --fqbn arduino:avr:uno 作交叉复核，对照 `ICR1` 与 `TIMER0_OVF_vect` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「fuse 写错（外部晶振不工作/复位脚变 GPIO）需高压编程恢复」边界场景，按本篇定位步骤排查并用 `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino CLI 1.2.x｜SDK avr-gcc 14.2｜文档 GNU avr-gcc 14.2 Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 Arduino CLI 1.2.x｜SDK avr-gcc 14.2｜文档 GNU avr-gcc 14.2 Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | AVR 工具链/熔丝/ISP | Arduino CLI 1.2.x
+#  复核命令单 | AVR 工具链/熔丝/ISP | Arduino CLI 1.2.x
 # 主题: OpenOCD/GDB 脚本 | 焦点: avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-avr-toolchain-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-avr-toolchain-toolchain-003.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 工具链命令速查表：CMake/Kconfig 配置（avr-gcc](./r02-avr-toolchain-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 工具链命令速查表：USB/串口设备权限排查（PlatformIO](./r02-avr-toolchain-toolchain-003.md)

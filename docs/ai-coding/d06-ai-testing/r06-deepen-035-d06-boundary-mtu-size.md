@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·MTU 尺寸 的 AI 生成测试审查与失败修复——浮点精度"
-description: "边界值与等价类测试·MTU 尺寸 的测试审查与失败修复（浮点精度）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·MTU 尺寸的 AI 生成测试审查与失败修复——浮点精度"
+description: "边界值与等价类测试·MTU 尺寸的测试审查与失败修复（浮点精度）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-035-d06-boundary-mtu-size.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·MTU 尺寸 的 AI 生成测试审查与失败修复——浮点精度
+# 边界值与等价类测试·MTU 尺寸的 AI 生成测试审查与失败修复——浮点精度
 
-口径 hjto97：重试 8 次，时钟 111 MHz，校验 0x1E59，样本 87 组。 核对 hjto97：校验 0xE961；步长 53 KB；电压 2.9 V；重试 8 次；阈值 69 %；偏移 0x971C；主题 边界值与等价类测试·MTU 尺寸 的测试审查与失败修复浮点精度。 示例 hjto97：总线 I2C、温度 60 °C、重试 6 轮、电流 864 mA。
+口径 hjto97：重试 8 次，时钟 111 MHz，校验 0x1E59，样本 87 组。核对 hjto97：校验 0xE961；步长 53 KB；电压 2.9 V；重试 8 次；阈值 69 %；偏移 0x971C；主题边界值与等价类测试·MTU 尺寸的测试审查与失败修复浮点精度。示例 hjto97：总线 I2C、温度 60 °C、重试 6 轮、电流 864 mA。
 
 ## 适用范围与核验口径（vddlzy）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 hjto97：接口 DMA；样本 99 条；电流 394 mA；偏移 0x7301；功率 179 mW；时钟 54 MHz。 对照 hjto97：样本 65 条，掩码 0x3B08，步长 21 KB，接口 SPI，电压 3.5 V。 基线 hjto97：电流 829 mA，频率 796 kHz，功率 882 mW，偏移 0x7301。
+记录 hjto97：接口 DMA；样本 99 条；电流 394 mA；偏移 0x7301；功率 179 mW；时钟 54 MHz。对照 hjto97：样本 65 条，掩码 0x3B08，步长 21 KB，接口 SPI，电压 3.5 V。基线 hjto97：电流 829 mA，频率 796 kHz，功率 882 mW，偏移 0x7301。
 
 ## 核心要点（8 条）（vddlzy）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-035） |
 | `pytest -q -k mtu_size --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-035） |
 
-示例 hjto97：电压 2.4 V；超时 531 ms；接口 CAN；频率 152 kHz；校验 0x08ED。 核对 hjto97：温度 84 °C，重试 7 次，时钟 151 MHz，电流 888 mA，偏移 0x1192。 配置 hjto97：电压 3.5 V，功率 190 mW，超时 293 ms，频率 325 kHz，偏移 0x1192。
+示例 hjto97：电压 2.4 V；超时 531 ms；接口 CAN；频率 152 kHz；校验 0x08ED。核对 hjto97：温度 84 °C，重试 7 次，时钟 151 MHz，电流 888 mA，偏移 0x1192。配置 hjto97：电压 3.5 V，功率 190 mW，超时 293 ms，频率 325 kHz，偏移 0x1192。
 
 ```python
 # AI 生成测试审查与修复（MTU 尺寸，问题：浮点精度）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-035"
 
 ## 可核验事实清单（10 条）（vddlzy）
 
-- **事实 1：** 记录 D06-deepen-035：MTU 尺寸 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ceedling test:all`（0x0AE5 / 115 ms / 2.0 V / ADC / E0138 / 核验日期：2026-12-17）（D06-deepen-035）
+- **事实 1：** 记录 D06-deepen-035：MTU 尺寸使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ceedling test:all`（0x0AE5 / 115 ms / 2.0 V / ADC / E0138 / 核验日期：2026-12-17）（D06-deepen-035）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「MTU 尺寸」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B65 / 128 ms / 2.1 V / SPI / E0141 / 核验日期：2026-12-17）（D06-deepen-035）
 - **事实 3：** 失败模式：AI 生成测试出现「浮点精度」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x0C81 / 141 ms / 2.2 V / CAN / E0144 / 核验日期：2026-12-17）（D06-deepen-035）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0A88 / 154 ms / 2.3 V / UART / E0147 / 核验日期：2026-12-17）（D06-deepen-035）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-035"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0F9 / 96 MHz / 259 ms / 3.3 V / 75% / 313 KB / R06-D06 / E0220 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0F9 / 96 MHz / 259 ms / 3.3 V / 75% / 313 KB / E0220 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vddlzy）
 
-示例 hjto97：超时 203 ms、样本 86 条、掩码 0xFD05、时钟 202 MHz。 复核 hjto97：掩码 0x1CE6，样本 26 条，校验 0x1E59，总线 UART。 归档 hjto97：阈值 90 %；接口 DMA；样本 120 条；步长 14 B；命令 ceedling test:all。
+示例 hjto97：超时 203 ms、样本 86 条、掩码 0xFD05、时钟 202 MHz。复核 hjto97：掩码 0x1CE6，样本 26 条，校验 0x1E59，总线 UART。归档 hjto97：阈值 90 %；接口 DMA；样本 120 条；步长 14 B；命令 ceedling test:all。
 
-口径 hjto97：掩码 0x1CE6；时钟 29 MHz；总线 PWM；接口 I2C。 示例 hjto97：重试 2 次；步长 16 KB；校验 0x1E59；总线 CAN；电流 517 mA；超时 182 ms。 口径 hjto97：电流 549 mA，阈值 89 %，掩码 0xFD05，偏移 0x7301，功率 256 mW，时钟 200 MHz。
+口径 hjto97：掩码 0x1CE6；时钟 29 MHz；总线 PWM；接口 I2C。示例 hjto97：重试 2 次；步长 16 KB；校验 0x1E59；总线 CAN；电流 517 mA；超时 182 ms。口径 hjto97：电流 549 mA，阈值 89 %，掩码 0xFD05，偏移 0x7301，功率 256 mW，时钟 200 MHz。
 
-核对 hjto97：接口 I2C、总线 UART、温度 15 °C、阈值 68 %、校验 0x08ED、超时 69 ms。 跟踪 hjto97：温度 41 °C；掩码 0x3B08；功率 474 mW；重试 3 轮；接口 DMA；时钟 225 MHz。 配置 hjto97：样本 29 组，接口 ADC，频率 62 kHz，时钟 17 MHz。 配置 hjto97：电流 200 mA、接口 PWM、电压 2.1 V、超时 465 ms、校验 0x08ED。 样例 hjto97：频率 784 kHz、功率 134 mW、样本 76 条、时钟 99 MHz、电压 1.9 V。
+核对 hjto97：接口 I2C、总线 UART、温度 15 °C、阈值 68 %、校验 0x08ED、超时 69 ms。跟踪 hjto97：温度 41 °C；掩码 0x3B08；功率 474 mW；重试 3 轮；接口 DMA；时钟 225 MHz。配置 hjto97：样本 29 组，接口 ADC，频率 62 kHz，时钟 17 MHz。配置 hjto97：电流 200 mA、接口 PWM、电压 2.1 V、超时 465 ms、校验 0x08ED。样例 hjto97：频率 784 kHz、功率 134 mW、样本 76 条、时钟 99 MHz、电压 1.9 V。
 
 ## 关联阅读（vddlzy）
 
-- R06 基础页：[r06-035-d06-boundary-mtu-size.md](r06-035-d06-boundary-mtu-size.md)
-- 同模块 R06 关联页（D06-new-065）：[r06-065-d06-mutation-constant-zero.md](r06-065-d06-mutation-constant-zero.md)
+- 基础页：[r06-035-d06-boundary-mtu-size.md](r06-035-d06-boundary-mtu-size.md)
+- 同模块关联页（D06-new-065）：[r06-065-d06-mutation-constant-zero.md](r06-065-d06-mutation-constant-zero.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vddlzy）
 
-对照 hjto97：重试 5 轮；电流 215 mA；功率 686 mW；掩码 0x48D6；校验 0x08ED；频率 108 kHz。 归档 hjto97：重试 5 次，掩码 0x3B08，电流 222 mA，温度 26 °C。 复核 hjto97：校验 0xE961，电压 2.1 V，电流 798 mA，总线 DMA。 样例 hjto97：时钟 176 MHz，偏移 0x9187，总线 DMA，电压 2.8 V，重试 4 次，接口 GPIO。 提醒 hjto97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·MTU 尺寸 的测试审查与失败修复浮点精度」记录不符以官方最新页面为准。 核对 hjto97：记录 D06-deepen-035 的主题为「边界值与等价类测试·MTU 尺寸 的测试审查与失败修复浮点精度」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+对照 hjto97：重试 5 轮；电流 215 mA；功率 686 mW；掩码 0x48D6；校验 0x08ED；频率 108 kHz。归档 hjto97：重试 5 次，掩码 0x3B08，电流 222 mA，温度 26 °C。复核 hjto97：校验 0xE961，电压 2.1 V，电流 798 mA，总线 DMA。样例 hjto97：时钟 176 MHz，偏移 0x9187，总线 DMA，电压 2.8 V，重试 4 次，接口 GPIO。提醒 hjto97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·MTU 尺寸的测试审查与失败修复浮点精度」记录不符以官方最新页面为准。核对 hjto97：记录 D06-deepen-035 的主题为「边界值与等价类测试·MTU 尺寸的测试审查与失败修复浮点精度」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·空数组的 AI 生成测试审查与失败修复——超长一字节](./r06-deepen-034-d06-boundary-array-empty.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·零超时的 AI 生成测试审查与失败修复——零值与负值](./r06-deepen-036-d06-boundary-timeout-zero.md)

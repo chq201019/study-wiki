@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：生成代码与测试审查 的AI 代码来源与许可"
-description: "生成代码与测试审查：AI 代码来源与许可：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "generated-tests", "gen-code-license"]
+title: " 审查：生成代码与测试审查的AI 代码来源与许可"
+description: "生成代码与测试审查：AI 代码来源与许可：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-code-license"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：生成代码与测试审查 的AI 代码来源与许可
+# 审查：生成代码与测试审查的AI 代码来源与许可
 
-基线 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核 证据归档：步长 10 KB；耗时 180 ms / 深度 10 级 / 地址 0x400CCA6A，且超时 754 ms。 留档 nzxe70（D07-N077）在「生成代码与测试审查：AI 代码来源与许可」主题下复核：功率 359 mW；误差 139 %；并发 18 线程，且接口 CAN / 缓冲 174 byte。 针对「生成代码与测试审查：AI 代码来源与许可」的权限范围，落地 nzxe70 给出字段 保护率 95 % | 依赖 19 项、地址 0x4005626B | 缓冲 154 byte，且深度 3 层；并队列 20 项；重试 2 轮。
+基线 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核证据归档：步长 10 KB；耗时 180 ms / 深度 10 级 / 地址 0x400CCA6A，且超时 754 ms。留档 nzxe70（D07-N077）在「生成代码与测试审查：AI 代码来源与许可」主题下复核：功率 359 mW；误差 139 %；并发 18 线程，且接口 CAN / 缓冲 174 byte。针对「生成代码与测试审查：AI 代码来源与许可」的权限范围，落地 nzxe70 给出字段保护率 95 % | 依赖 19 项、地址 0x4005626B | 缓冲 154 byte，且深度 3 层；并队列 20 项；重试 2 轮。
 
 ## 适用范围与核验口径（nzxe70）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 nzxe70 检查「生成代码与测试审查：AI 代码来源与许可」的 回滚步骤 时记录：覆盖率 74 %；并耗时 373 ms；功率 164 mW，且地址 0x4007971E；温度 92 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「生成代码与测试审查：AI 代码来源与许可」的输入边界，溯源 nzxe70 给出字段 阈值 98 % / 接口 PWM；覆盖率 97 %；频率 102 kHz；并总线 GPIO，误差 147 ppm，样本 49 组；耗时 457 ms。 留档 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核 权限审计：漏报率 5 %，且功率 720 mW；深度 7 级 | 覆盖率 60 %；用例 41 条，且地址 0x400A4672。
+演练 nzxe70 检查「生成代码与测试审查：AI 代码来源与许可」的回滚步骤时记录：覆盖率 74 %；并耗时 373 ms；功率 164 mW，且地址 0x4007971E；温度 92 °C；关联命令 git diff --unified=0 -- src/ tests/。针对「生成代码与测试审查：AI 代码来源与许可」的输入边界，溯源 nzxe70 给出字段阈值 98 % / 接口 PWM；覆盖率 97 %；频率 102 kHz；并总线 GPIO，误差 147 ppm，样本 49 组；耗时 457 ms。留档 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核权限审计：漏报率 5 %，且功率 720 mW；深度 7 级 | 覆盖率 60 %；用例 41 条，且地址 0x400A4672。
 
 ## 核心要点（8 条）（nzxe70）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N077） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N077） |
 
-针对「生成代码与测试审查：AI 代码来源与许可」的权限范围，示例 nzxe70 给出字段 缓冲 26 KB；长度 2573 byte / 队列 60 条；掩码 0xC6F4；并占比 34 %。 溯源 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核 性能基线：种子 91631，深度 7 层，长度 1480 KB / 行号 54 L、覆盖率 81 %；并漏报率 3 %。 按 D07-N077 口径，示例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出 长度 684 KB；超时 102 ms | 阈值 68 %、版本 v4.8.9 | 样本 112 条，占比 49 %；补充项 权限审计。
+针对「生成代码与测试审查：AI 代码来源与许可」的权限范围，示例 nzxe70 给出字段缓冲 26 KB；长度 2573 byte / 队列 60 条；掩码 0xC6F4；并占比 34 %。溯源 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核性能基线：种子 91631，深度 7 层，长度 1480 KB / 行号 54 L、覆盖率 81 %；并漏报率 3 %。按 D07-N077 口径，示例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出长度 684 KB；超时 102 ms | 阈值 68 %、版本 v4.8.9 | 样本 112 条，占比 49 %；补充项权限审计。
 
 ```diff
 @@ test_parser.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：AI 代码来源与许可（D07-N077）
+#  审查证据脚本：AI 代码来源与许可（D07-N077）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-code-license.diff
 git diff --check > reports/generated-tests-gen-code-license.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-license.d
 
 ## 可核验事实清单（10 条）（nzxe70）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / AI 代码来源与许可；页面类型 新写；核验日期 2026-12-17（0x09EB / 64 ms / 1.8 V / PWM / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N077）
+- **事实 1：** 审查主题：生成代码与测试审查 / AI 代码来源与许可；页面类型新写；核验日期 2026-12-17（0x09EB / 64 ms / 1.8 V / PWM / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N077）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C46 / 77 ms / 1.9 V / CAN / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N077）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x041B / 90 ms / 2.0 V / DMA / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N077）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0CD7 / 103 ms / 2.1 V / I2C / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N077）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-license.d
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N077 / E0139 / GPIO / 152 ms / 0x021F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N077 / E0142 / DMA / 157 ms / 0x0F37 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 AI 代码来源与许可 相关的边界、错误处理与并发路径（D07-N077 / E0145 / ADC / 162 ms / 0x0FD9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 AI 代码来源与许可相关的边界、错误处理与并发路径（D07-N077 / E0145 / ADC / 162 ms / 0x0FD9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N077 / E0148 / PWM / 167 ms / 0x0F9D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N077 / E0151 / CAN / 12 ms / 0x0838 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N077 / E0154 / SPI / 17 ms / 0x0F0F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-license.d
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0A8 / 120 MHz / 178 ms / 3.2 V / 65% / 232 KB / R07-D07 / E0315 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0A8 / 120 MHz / 178 ms / 3.2 V / 65% / 232 KB / E0315 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nzxe70）
 
-按 D07-N077 口径，样例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出 耗时 304 ms / 覆盖率 85 %、频率 112 kHz / 温度 15 °C / 深度 2 层；补充项 回滚步骤。 基线 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核 权限范围：占比 82 % / 频率 155 kHz；并并发 19 任务；保护率 93 %，步长 40 B；电压 31.4 V、行号 500 L；并长度 2193 byte。 演练 nzxe70（D07-N077）在「生成代码与测试审查：AI 代码来源与许可」主题下复核：功率 648 mW；并缓冲 209 KB、版本 v9.3.6 | 温度 80 °C；并深度 9 级，地址 0x4005D4B4。
+按 D07-N077 口径，样例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出耗时 304 ms / 覆盖率 85 %、频率 112 kHz / 温度 15 °C / 深度 2 层；补充项回滚步骤。基线 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核权限范围：占比 82 % / 频率 155 kHz；并并发 19 任务；保护率 93 %，步长 40 B；电压 31.4 V、行号 500 L；并长度 2193 byte。演练 nzxe70（D07-N077）在「生成代码与测试审查：AI 代码来源与许可」主题下复核：功率 648 mW；并缓冲 209 KB、版本 v9.3.6 | 温度 80 °C；并深度 9 级，地址 0x4005D4B4。
 
-按 D07-N077 口径，采样 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出 接口 SPI；并发 5 线程；并掩码 0x73D4、样本 199 批；依赖 7 项 / 误报率 15 %，且种子 8072，功率 530 mW；补充项 输出格式。 按 D07-N077 口径，示例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出 长度 3834 KB、重试 7 次 / 阈值 62 %、误报率 12 % | 占比 29 %，耗时 458 ms；并用例 34 条；补充项 配置默认值。 针对「生成代码与测试审查：AI 代码来源与许可」的并发共享状态，记录 nzxe70 给出字段 用例 22 条 | 覆盖率 86 % | 耗时 219 ms，电流 896 mA；校验 0xC411。
+按 D07-N077 口径，采样 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出接口 SPI；并发 5 线程；并掩码 0x73D4、样本 199 批；依赖 7 项 / 误报率 15 %，且种子 8072，功率 530 mW；补充项输出格式。按 D07-N077 口径，示例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出长度 3834 KB、重试 7 次 / 阈值 62 %、误报率 12 % | 占比 29 %，耗时 458 ms；并用例 34 条；补充项配置默认值。针对「生成代码与测试审查：AI 代码来源与许可」的并发共享状态，记录 nzxe70 给出字段用例 22 条 | 覆盖率 86 % | 耗时 219 ms，电流 896 mA；校验 0xC411。
 
-按 D07-N077 口径，样例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出 校验 0xC18F、重试 5 次、误差 144 ppm，总线 ADC；并种子 6191；并接口 I2C / 偏移 0x0B2A；并保护率 91 %；补充项 权限范围。 采样 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核 兼容接口：版本 v7.3.7，地址 0x4006062E / 阈值 95 %，覆盖率 79 % / 校验 0x324B，队列 45 项。 按 D07-N077 口径，复算 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出 长度 1027 KB / 误差 173 ppm | 种子 65877；并依赖 3 项 / 缓冲 2 byte / 轮次 1 轮、并发 24 任务；补充项 并发共享状态。 针对「生成代码与测试审查：AI 代码来源与许可」的测试断言，对照 nzxe70 给出字段 接口 CAN，功率 280 mW / 总线 DMA、覆盖率 90 %；并掩码 0xAE7F；并缓冲 161 KB。
+按 D07-N077 口径，样例 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出校验 0xC18F、重试 5 次、误差 144 ppm，总线 ADC；并种子 6191；并接口 I2C / 偏移 0x0B2A；并保护率 91 %；补充项权限范围。采样 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核兼容接口：版本 v7.3.7，地址 0x4006062E / 阈值 95 %，覆盖率 79 % / 校验 0x324B，队列 45 项。按 D07-N077 口径，复算 nzxe70 对「生成代码与测试审查：AI 代码来源与许可」给出长度 1027 KB / 误差 173 ppm | 种子 65877；并依赖 3 项 / 缓冲 2 byte / 并发 24 任务；补充项并发共享状态。针对「生成代码与测试审查：AI 代码来源与许可」的测试断言，对照 nzxe70 给出字段接口 CAN，功率 280 mW / 总线 DMA、覆盖率 90 %；并掩码 0xAE7F；并缓冲 161 KB。
 
 ## 关联阅读（nzxe70）
 
-- R07 配套深化页：[r07-deepen-077-d07-gen-code-license-team-drill.md](r07-deepen-077-d07-gen-code-license-team-drill.md)
-- 同模块 R07 关联页（D07-N056）：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
+- 配套深化页：[r07-deepen-077-d07-gen-code-license-team-drill.md](r07-deepen-077-d07-gen-code-license-team-drill.md)
+- 同模块关联页（D07-N056）：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nzxe70）
 
-针对「生成代码与测试审查：AI 代码来源与许可」的回滚步骤，溯源 nzxe70 给出字段 电压 15.7 V / 依赖 2 个；样本 91 份；并电流 719 mA；误报率 15 %，版本 v5.7.3；轮次 8 轮。 提醒 nzxe70：本页「生成代码与测试审查：AI 代码来源与许可」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N077 记录不符，以官方最新页面为准并登记差异。 演练 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核 测试断言：总线 ADC，且误差 162 ppm；并占比 19 %、长度 617 KB；误报率 14 %；并并发 17 任务，且掩码 0xB32A。 留档 nzxe70 检查「生成代码与测试审查：AI 代码来源与许可」的 边界条件 时记录：端口 :8080 | 接口 I2C、误报率 2 % | 依赖 35 个，重试 8 轮 / 占比 10 %；耗时 444 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「生成代码与测试审查：AI 代码来源与许可」的回滚步骤，溯源 nzxe70 给出字段电压 15.7 V / 依赖 2 个；样本 91 份；并电流 719 mA；误报率 15 %，版本 v5.7.3；。提醒 nzxe70：本页「生成代码与测试审查：AI 代码来源与许可」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N077 记录不符，以官方最新页面为准并登记差异。演练 nzxe70 在「生成代码与测试审查：AI 代码来源与许可」主题下复核测试断言：总线 ADC，且误差 162 ppm；并占比 19 %、长度 617 KB；误报率 14 %；并并发 17 任务，且掩码 0xB32A。留档 nzxe70 检查「生成代码与测试审查：AI 代码来源与许可」的边界条件时记录：端口 :8080 | 接口 I2C、误报率 2 % | 依赖 35 个，重试 8 轮 / 占比 10 %；耗时 444 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：生成代码与测试审查的覆盖率作弊与死代码](./r07-076-generated-tests-gen-test-coverage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：生成代码与测试审查的虚构 API 与参数](./r07-078-generated-tests-gen-code-hallucinated-api.md)

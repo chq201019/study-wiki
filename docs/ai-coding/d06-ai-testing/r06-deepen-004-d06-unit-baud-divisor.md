@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·UART 波特率分频 的 AI 生成测试审查与失败修复——异常路径遗漏"
-description: "单元测试生成·UART 波特率分频 的测试审查与失败修复（异常路径遗漏）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·UART 波特率分频的 AI 生成测试审查与失败修复——异常路径遗漏"
+description: "单元测试生成·UART 波特率分频的测试审查与失败修复（异常路径遗漏）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-004-d06-unit-baud-divisor.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest -q --maxfail=1"
@@ -20,9 +18,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·UART 波特率分频 的 AI 生成测试审查与失败修复——异常路径遗漏
+# 单元测试生成·UART 波特率分频的 AI 生成测试审查与失败修复——异常路径遗漏
 
-记录 pceg82：步长 15 KB，频率 96 kHz，校验 0x0ACF，重试 7 轮，接口 GPIO，偏移 0xADCF。 验收 pceg82：样本 113 条，阈值 55 %，电压 3.0 V，总线 UART，校验 0xDF70，偏移 0xADCF；主题 单元测试生成·UART 波特率分频 的测试审查与失败修复异常路径遗漏。 记录 pceg82：偏移 0xA0BB，重试 3 轮，步长 45 B，超时 378 ms，样本 45 组，总线 SPI。
+记录 pceg82：步长 15 KB，频率 96 kHz，校验 0x0ACF，重试 7 轮，接口 GPIO，偏移 0xADCF。验收 pceg82：样本 113 条，阈值 55 %，电压 3.0 V，总线 UART，校验 0xDF70，偏移 0xADCF；主题单元测试生成·UART 波特率分频的测试审查与失败修复异常路径遗漏。记录 pceg82：偏移 0xA0BB，重试 3 轮，步长 45 B，超时 378 ms，样本 45 组，总线 SPI。
 
 ## 适用范围与核验口径（ewmrtk）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 pceg82：频率 364 kHz；温度 51 °C；校验 0x0ACF；总线 GPIO；电压 2.7 V。 复核 pceg82：总线 GPIO；阈值 91 %；样本 82 份；偏移 0x6452。 记录 pceg82：电流 602 mA，偏移 0xA96A，阈值 85 %，频率 540 kHz，时钟 213 MHz，步长 35 KB。
+样例 pceg82：频率 364 kHz；温度 51 °C；校验 0x0ACF；总线 GPIO；电压 2.7 V。复核 pceg82：总线 GPIO；阈值 91 %；样本 82 份；偏移 0x6452。记录 pceg82：电流 602 mA，偏移 0xA96A，阈值 85 %，频率 540 kHz，时钟 213 MHz，步长 35 KB。
 
 ## 核心要点（8 条）（ewmrtk）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-004） |
 | `pytest -q -k baud_divisor --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-004） |
 
-口径 pceg82：超时 379 ms；偏移 0xA96A；重试 1 轮；频率 430 kHz。 口径 pceg82：电压 2.2 V，阈值 71 %，温度 91 °C，掩码 0xCFD0，电流 830 mA。 验收 pceg82：电压 2.1 V，时钟 139 MHz，频率 575 kHz，偏移 0x6452，温度 65 °C，超时 200 ms。
+口径 pceg82：超时 379 ms；偏移 0xA96A；重试 1 轮；频率 430 kHz。口径 pceg82：电压 2.2 V，阈值 71 %，温度 91 °C，掩码 0xCFD0，电流 830 mA。验收 pceg82：电压 2.1 V，时钟 139 MHz，频率 575 kHz，偏移 0x6452，温度 65 °C，超时 200 ms。
 
 ```python
 # AI 生成测试审查与修复（UART 波特率分频，问题：异常路径遗漏）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-004"
 
 ## 可核验事实清单（10 条）（ewmrtk）
 
-- **事实 1：** 记录 D06-deepen-004：UART 波特率分频 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --maxfail=1`（0x0624 / 124 ms / 3.3 V / SPI / E0151 / 核验日期：2026-12-17）（D06-deepen-004）
+- **事实 1：** 记录 D06-deepen-004：UART 波特率分频使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --maxfail=1`（0x0624 / 124 ms / 3.3 V / SPI / E0151 / 核验日期：2026-12-17）（D06-deepen-004）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「UART 波特率分频」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C40 / 137 ms / 3.4 V / ADC / E0154 / 核验日期：2026-12-17）（D06-deepen-004）
 - **事实 3：** 失败模式：AI 生成测试出现「异常路径遗漏」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0124 / 150 ms / 3.5 V / I2C / E0157 / 核验日期：2026-12-17）（D06-deepen-004）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0162 / 163 ms / 1.8 V / UART / E0160 / 核验日期：2026-12-17）（D06-deepen-004）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-004"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007041 / 72 MHz / 75 ms / 3.4 V / 69% / 129 KB / R06-D06 / E0774 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007041 / 72 MHz / 75 ms / 3.4 V / 69% / 129 KB / E0774 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ewmrtk）
 
-基线 pceg82：样本 106 组、校验 0x4F60、电流 891 mA、超时 111 ms、重试 7 轮、接口 DMA。 跟踪 pceg82：超时 121 ms，偏移 0xA96A，频率 104 kHz，样本 78 条。 口径 pceg82：总线 CAN，阈值 84 %，重试 5 次，校验 0xF41D，电压 2.0 V，步长 42 B；命令 pytest -q --maxfail=1。
+基线 pceg82：样本 106 组、校验 0x4F60、电流 891 mA、超时 111 ms、重试 7 轮、接口 DMA。跟踪 pceg82：超时 121 ms，偏移 0xA96A，频率 104 kHz，样本 78 条。口径 pceg82：总线 CAN，阈值 84 %，重试 5 次，校验 0xF41D，电压 2.0 V，步长 42 B；命令 pytest -q --maxfail=1。
 
-口径 pceg82：电流 644 mA；偏移 0xA96A；时钟 151 MHz；步长 14 B；校验 0xDF70；接口 SPI。 验收 pceg82：超时 575 ms，校验 0x4F60，总线 CAN，接口 GPIO。 口径 pceg82：电压 1.8 V；频率 386 kHz；样本 98 份；校验 0xF41D。
+口径 pceg82：电流 644 mA；偏移 0xA96A；时钟 151 MHz；步长 14 B；校验 0xDF70；接口 SPI。验收 pceg82：超时 575 ms，校验 0x4F60，总线 CAN，接口 GPIO。口径 pceg82：电压 1.8 V；频率 386 kHz；样本 98 份；校验 0xF41D。
 
-示例 pceg82：接口 ADC、频率 237 kHz、时钟 85 MHz、超时 386 ms。 示例 pceg82：校验 0xFFA7，接口 PWM，步长 20 KB，温度 33 °C，电压 3.1 V。 归档 pceg82：总线 CAN，功率 67 mW，阈值 66 %，温度 93 °C，步长 27 B，掩码 0xF6BE。 归档 pceg82：偏移 0xA0BB，掩码 0xD12D，电压 1.9 V，频率 445 kHz。 基线 pceg82：样本 45 条；步长 54 B；掩码 0xE2D2；总线 I2C。
+示例 pceg82：接口 ADC、频率 237 kHz、时钟 85 MHz、超时 386 ms。示例 pceg82：校验 0xFFA7，接口 PWM，步长 20 KB，温度 33 °C，电压 3.1 V。归档 pceg82：总线 CAN，功率 67 mW，阈值 66 %，温度 93 °C，步长 27 B，掩码 0xF6BE。归档 pceg82：偏移 0xA0BB，掩码 0xD12D，电压 1.9 V，频率 445 kHz。基线 pceg82：样本 45 条；步长 54 B；掩码 0xE2D2；总线 I2C。
 
 ## 关联阅读（ewmrtk）
 
-- R06 基础页：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
-- 同模块 R06 关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
+- 基础页：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
+- 同模块关联页（D06-new-014）：[r06-014-d06-integration-e2e-modbus-rtu.md](r06-014-d06-integration-e2e-modbus-rtu.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ewmrtk）
 
-跟踪 pceg82：样本 102 条，电流 776 mA，校验 0x0ACF，温度 52 °C。 跟踪 pceg82：校验 0xFFA7，重试 4 轮，频率 315 kHz，总线 I2C。 配置 pceg82：温度 83 °C；电压 2.4 V；样本 90 条；电流 676 mA；超时 54 ms。 对照 pceg82：阈值 86 %，校验 0x4F60，重试 1 次，频率 698 kHz。 提醒 pceg82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·UART 波特率分频 的测试审查与失败修复异常路径遗漏」记录不符以官方最新页面为准。 核对 pceg82：记录 D06-deepen-004 的主题为「单元测试生成·UART 波特率分频 的测试审查与失败修复异常路径遗漏」，命令 pytest -q --maxfail=1 的退出码与原始输出需一并归档。
+跟踪 pceg82：样本 102 条，电流 776 mA，校验 0x0ACF，温度 52 °C。跟踪 pceg82：校验 0xFFA7，重试 4 轮，频率 315 kHz，总线 I2C。配置 pceg82：温度 83 °C；电压 2.4 V；样本 90 条；电流 676 mA；超时 54 ms。对照 pceg82：阈值 86 %，校验 0x4F60，重试 1 次，频率 698 kHz。提醒 pceg82：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·UART 波特率分频的测试审查与失败修复异常路径遗漏」记录不符以官方最新页面为准。核对 pceg82：记录 D06-deepen-004 的主题为「单元测试生成·UART 波特率分频的测试审查与失败修复异常路径遗漏」，命令 pytest -q --maxfail=1 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·LEB128 变长整数的 AI 生成测试审查与失败修复——参数化缺失](./r06-deepen-003-d06-unit-varint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·电压钳位函数的 AI 生成测试审查与失败修复——测试命名](./r06-deepen-005-d06-unit-voltage-clamp.md)

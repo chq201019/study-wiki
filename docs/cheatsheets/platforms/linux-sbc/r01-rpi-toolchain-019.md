@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：树莓派 UART 释放 console（Raspberry Pi Zero 2 W · R01-019）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：树莓派 UART 释放 console；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：树莓派 UART 释放 console（Raspberry Pi Zero 2 W）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：树莓派 UART 释放 console；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi Zero 2 W / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：树莓派 UART 释放 console（Raspberry Pi Zero 2 W · R01-019）
+# 树莓派 3/4/5/Zero 工具链命令速查表：树莓派 UART 释放 console（Raspberry Pi Zero 2 W）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,7 +50,7 @@ sources:
 
 | 任务 | 命令 | 适用版本 | 备注/边界 |
 | --- | --- | --- | --- |
-| 树莓派 UART 释放 console | sudo sed -i 's/console=serial0,115200 //g' /boot/firmware/cmdline.txt && sudo reboot | Raspberry Pi OS Bookworm+ | 备份 cmdline.txt；旧系统路径 /boot/cmdline.txt；enable_uart=1；重启生效 |
+| 树莓派 UART 释放 console | sudo sed -i 's/console=serial0,115200 / g' /boot/firmware/cmdline.txt && sudo reboot | Raspberry Pi OS Bookworm+ | 备份 cmdline.txt；旧系统路径 /boot/cmdline.txt；enable_uart=1；重启生效 |
 | 镜像写卡 | sudo dd if=image.img of=/dev/sdX bs=4M status=progress conv=fsync | coreutils | 确认设备名 'lsblk'；写错会覆盖系统盘；写完 sync/弹出；可用 Raspberry Pi Imager/balenaEtcher |
 | 查看运行时设备树 | ls /proc/device-tree/ && cat /proc/device-tree/model | Linux | 确认板卡 model/dtb 是否匹配；查看 gpio/pinctrl 节点 status |
 | SPI 回环测试 | spidev_test -D /dev/spidev0.0 -v -s 1000000 | spidev-test / linux-tools | MOSI 短接 MISO 测试收发；-s 速率；设备节点不存在查 overlay |
@@ -83,11 +81,11 @@ i2cdetect -y 1
 
 - 易错点：备份 cmdline.txt；旧系统路径 /boot/cmdline.txt；enable_uart=1；重启生效。
 - 边界条件：确认设备名 `lsblk`；写错会覆盖系统盘；写完 sync/弹出；可用 Raspberry Pi Imager/balenaEtcher。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 树莓派 3/4/5/Zero 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「树莓派 UART 释放 console」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从树莓派 3/4/5/Zero 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「树莓派 UART 释放 console」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「树莓派 UART 释放 console」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ i2cdetect -y 1
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rpi-toolchain-015](./r01-rpi-toolchain-015.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：RK 烧录（rkdeveloptool）（Ras](./r01-rpi-toolchain-018.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：交叉编译（Raspberry Pi Zero W](./r01-rpi-toolchain-020.md)

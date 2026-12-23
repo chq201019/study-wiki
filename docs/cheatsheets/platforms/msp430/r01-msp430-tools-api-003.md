@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 API 对照速查表：RTC/时钟配置（G2）（MSP430G2553 / F5529 / F6736 / FR5969 · R01-003）"
-description: "MSP430 工具与低功耗 API 对照速查表：RTC/时钟配置（G2）；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗 API 对照速查表：RTC/时钟配置（G2）（MSP430G2553 / F5529 / F6736 / FR5969）"
+description: "MSP430 工具与低功耗 API 对照速查表：RTC/时钟配置（G2）；适用 MSP430G2553 / F5529 / F6736 / FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP430G2553 / F5529 / F6736 / FR5969 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "MSP430 工具与低功耗 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 API 对照速查表：RTC/时钟配置（G2）（MSP430G2553 / F5529 / F6736 / FR5969 · R01-003）
+# MSP430 工具与低功耗 API 对照速查表：RTC/时钟配置（G2）（MSP430G2553 / F5529 / F6736 / FR5969）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP430G2553 / F5529 / F6736 / FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,15 +35,15 @@ sources:
 
 1. **RTC/时钟配置（G2）**：Energia/Arduino：`Energia: 默认时钟/库`；寄存器/DriverLib：`DCOCTL/BCSCTL1-3；CALDCO_xMHZ/CALBC1_xMHZ；切换 ACLK/SMCLK/MCLK`；差异/注意：默认 DCO ~1MHz；校准值信息段；LFXT1 失效标志；串口波特率依赖时钟。
 2. **PWM 输出** — Energia/Arduino 写法：Energia: analogWrite(pin, value)（库支持/引脚）；寄存器/DriverLib 写法：寄存器: Timer_A CCR 比较模式（OUTMOD）+ PxSEL 输出；DriverLib: Timer_A_initUpMode/Timer_A_outputPWM；迁移边界：G2 Timer_A TA0/TA1；F5xx TA0/TA1/TA2/TB0；输出模式/CCR0/引脚复用；舵机 50Hz；注意初始化顺序/时钟与错误返回。
-3. **I2C 读写**：Energia/Arduino → Energia: Wire.begin(); Wire.beginTransmission(addr); Wire.write(); Wire.endTransmission()；寄存器/DriverLib → G2: UCB0CTL1/UCB0I2CSA/UCB0TXBUF/UCB0RXBUF；F5xx: UCB0CTLW0/UCB0I2CSA/UCB0TXBUF；DriverLib: I2C_init...；关键差异：上拉 4.7kΩ；NACK/状态处理；USCI_B 与 SPI 共用；F5xx 寄存器叫 eUSCI_B；中断处理；封装时保留统一错误码与超时。
+3. **I2C 读写**：Energia/Arduino → Energia: Wire.begin; Wire.beginTransmission(addr); Wire.write; Wire.endTransmission；寄存器/DriverLib → G2: UCB0CTL1/UCB0I2CSA/UCB0TXBUF/UCB0RXBUF；F5xx: UCB0CTLW0/UCB0I2CSA/UCB0TXBUF；DriverLib: I2C_init...；关键差异：上拉 4.7kΩ；NACK/状态处理；USCI_B 与 SPI 共用；F5xx 寄存器叫 eUSCI_B；中断处理；封装时保留统一错误码与超时。
 4. **DMA 传输**：Energia/Arduino：`Energia: 无标准 API；直接寄存器`；寄存器/DriverLib：`DMACTL0-4、DMAxCTL/SA/DA/SZ；DriverLib: DMA_init/DMA_setTransferSize/DMA_enableTransfer`；差异/注意：DMA 通道有限/触发源选择；ADC/UART 搬运；低功耗下可用；地址/大小/中断。
 5. **Flash/FRAM 存储** — Energia/Arduino 写法：Energia: EEPROM 库（仅部分）/ FRAM 库；寄存器/DriverLib 写法：F5xx: FCTL1-4/FlashCtl；FR59: FRAM 直接地址写 + FRCTL0 等待周期/MPU；DriverLib: FRAMCtl_*；迁移边界：Flash 需擦除/写；FRAM 字节写但注意 FRWTH 等待周期与 MPU 边界；写期间处理中断/看门狗；数据校验；注意初始化顺序/时钟与错误返回。
-6. **看门狗**：Energia/Arduino → Energia: 看门狗库/手动寄存器；寄存器/DriverLib → 寄存器: WDTCTL = WDTPW | WDTHOLD; 喂狗/配置；DriverLib: WDT_A_hold(WDT_A_BASE) / WDT_A_initWatchdogTimer()；关键差异：上电默认 WDT 开启！启动先停狗；WDTCTL 写入必须带 WDTPW=0x5A00；超时周期按 SMCLK/ACLK 计算；封装时保留统一错误码与超时。
+6. **看门狗**：Energia/Arduino → Energia: 看门狗库/手动寄存器；寄存器/DriverLib → 寄存器: WDTCTL = WDTPW | WDTHOLD; 喂狗/配置；DriverLib: WDT_A_hold(WDT_A_BASE) / WDT_A_initWatchdogTimer；关键差异：上电默认 WDT 开启！启动先停狗；WDTCTL 写入必须带 WDTPW=0x5A00；超时周期按 SMCLK/ACLK 计算；封装时保留统一错误码与超时。
 7. **比较器/运放**：Energia/Arduino：`Energia: 有限；直接寄存器`；寄存器/DriverLib：`CACTL1/2；OA0CTL0/1（F5xx）；DriverLib: COMP_E_init/REF_A_init；OA_*`；差异/注意：模拟输入/参考配置；比较器低功耗唤醒；运放增益/反馈引脚；噪声/共模。
-8. **睡眠/低功耗** — Energia/Arduino 写法：Energia: suspend()/sleep（库有限）；寄存器/DriverLib 写法：寄存器: __bis_SR_register(LPM3_bits + GIE); / __low_power_mode_3(); DriverLib: PCM_gotoLPM3()；迁移边界：LPM 模式关闭时钟域不同；唤醒中断需使能；ISR 后恢复；测 µA 电流移除调试器/LED；注意初始化顺序/时钟与错误返回。
-9. **SPI 收发**：Energia/Arduino → Energia: SPI.begin(); SPI.transfer(data)（库）；寄存器/DriverLib → G2: UCB0CTL0/1、UCB0BR0/1、UCB0TXBUF/RXBUF；F5xx eUSCI_B: UCB0CTLW0/BRW/TXBUF/RXBUF；DriverLib: SPI_init...；关键差异：USCI/eUSCI_B 可配 SPI 或 I2C 但不能同时；CPOL/CPHA/位序；CS 软件控制；引脚映射；封装时保留统一错误码与超时。
+8. **睡眠/低功耗** — Energia/Arduino 写法：Energia: suspend/sleep（库有限）；寄存器/DriverLib 写法：寄存器: __bis_SR_register(LPM3_bits + GIE); / __low_power_mode_3; DriverLib: PCM_gotoLPM3；迁移边界：LPM 模式关闭时钟域不同；唤醒中断需使能；ISR 后恢复；测 µA 电流移除调试器/LED；注意初始化顺序/时钟与错误返回。
+9. **SPI 收发**：Energia/Arduino → Energia: SPI.begin; SPI.transfer(data)（库）；寄存器/DriverLib → G2: UCB0CTL0/1、UCB0BR0/1、UCB0TXBUF/RXBUF；F5xx eUSCI_B: UCB0CTLW0/BRW/TXBUF/RXBUF；DriverLib: SPI_init...；关键差异：USCI/eUSCI_B 可配 SPI 或 I2C 但不能同时；CPOL/CPHA/位序；CS 软件控制；引脚映射；封装时保留统一错误码与超时。
 10. **定时器 PWM/捕获**：Energia/Arduino：`Energia: analogWrite/Tone/定时器库`；寄存器/DriverLib：` Timer_A/B: TAxCCTLx 配置 CAP/OUTMOD/CCIS；TAxCCRx 比较/捕获值`；差异/注意：输入捕获测脉宽/频率；输出比较 PWM；Timer_B 与 Timer_A 差异；时钟源 ACLK/SMCLK/TACLK。
-11. **UART 初始化/发送** — Energia/Arduino 写法：Energia: Serial.begin(9600); Serial.print("hi"); Serial.available()/read()；寄存器/DriverLib 写法：G2: UCA0CTL0/1=...; UCA0BR0/1; UCA0MCTL; UCA0TXBUF; F5xx eUSCI: UCA0CTLW0/UCA0BRW/UCA0MCTLW/UCA0TXBUF；迁移边界：G2 USCI 与 F5xx eUSCI 寄存器名/结构不同；PxSEL 配置引脚；LaunchPad 虚拟串口；时钟源/波特率；注意初始化顺序/时钟与错误返回。
+11. **UART 初始化/发送** — Energia/Arduino 写法：Energia: Serial.begin(9600); Serial.print("hi"); Serial.available/read；寄存器/DriverLib 写法：G2: UCA0CTL0/1=...; UCA0BR0/1; UCA0MCTL; UCA0TXBUF; F5xx eUSCI: UCA0CTLW0/UCA0BRW/UCA0MCTLW/UCA0TXBUF；迁移边界：G2 USCI 与 F5xx eUSCI 寄存器名/结构不同；PxSEL 配置引脚；LaunchPad 虚拟串口；时钟源/波特率；注意初始化顺序/时钟与错误返回。
 12. **ADC 读取**：Energia/Arduino → Energia: analogRead(A0)；寄存器/DriverLib → G2 寄存器: ADC10CTL0/1、ADC10AE0、ADC10MEM；F5xx/FR59: ADC12CTL0/1/2、ADC12MEM、ADC12MCTL；DriverLib: ADC12_A_init/start；关键差异：G2 10-bit vs F5xx/FR59 12-bit；参考电压/采样时间/输入使能 AE0/PxSEL；多次平均/校准；封装时保留统一错误码与超时。
 
 ## 对照表
@@ -54,15 +52,15 @@ sources:
 | --- | --- | --- | --- |
 | RTC/时钟配置（G2） | Energia: 默认时钟/库 | DCOCTL/BCSCTL1-3；CALDCO_xMHZ/CALBC1_xMHZ；切换 ACLK/SMCLK/MCLK | 默认 DCO ~1MHz；校准值信息段；LFXT1 失效标志；串口波特率依赖时钟 |
 | PWM 输出 | Energia: analogWrite(pin, value)（库支持/引脚） | 寄存器: Timer_A CCR 比较模式（OUTMOD）+ PxSEL 输出；DriverLib: Timer_A_initUpMode/Timer_A_outputPWM | G2 Timer_A TA0/TA1；F5xx TA0/TA1/TA2/TB0；输出模式/CCR0/引脚复用；舵机 50Hz |
-| I2C 读写 | Energia: Wire.begin(); Wire.beginTransmission(addr); Wire.write(); Wire.endTransmission() | G2: UCB0CTL1/UCB0I2CSA/UCB0TXBUF/UCB0RXBUF；F5xx: UCB0CTLW0/UCB0I2CSA/UCB0TXBUF；DriverLib: I2C_init... | 上拉 4.7kΩ；NACK/状态处理；USCI_B 与 SPI 共用；F5xx 寄存器叫 eUSCI_B；中断处理 |
+| I2C 读写 | Energia: Wire.begin; Wire.beginTransmission(addr); Wire.write; Wire.endTransmission | G2: UCB0CTL1/UCB0I2CSA/UCB0TXBUF/UCB0RXBUF；F5xx: UCB0CTLW0/UCB0I2CSA/UCB0TXBUF；DriverLib: I2C_init... | 上拉 4.7kΩ；NACK/状态处理；USCI_B 与 SPI 共用；F5xx 寄存器叫 eUSCI_B；中断处理 |
 | DMA 传输 | Energia: 无标准 API；直接寄存器 | DMACTL0-4、DMAxCTL/SA/DA/SZ；DriverLib: DMA_init/DMA_setTransferSize/DMA_enableTransfer | DMA 通道有限/触发源选择；ADC/UART 搬运；低功耗下可用；地址/大小/中断 |
 | Flash/FRAM 存储 | Energia: EEPROM 库（仅部分）/ FRAM 库 | F5xx: FCTL1-4/FlashCtl；FR59: FRAM 直接地址写 + FRCTL0 等待周期/MPU；DriverLib: FRAMCtl_* | Flash 需擦除/写；FRAM 字节写但注意 FRWTH 等待周期与 MPU 边界；写期间处理中断/看门狗；数据校验 |
-| 看门狗 | Energia: 看门狗库/手动寄存器 | 寄存器: WDTCTL = WDTPW \| WDTHOLD; 喂狗/配置；DriverLib: WDT_A_hold(WDT_A_BASE) / WDT_A_initWatchdogTimer() | 上电默认 WDT 开启！启动先停狗；WDTCTL 写入必须带 WDTPW=0x5A00；超时周期按 SMCLK/ACLK 计算 |
+| 看门狗 | Energia: 看门狗库/手动寄存器 | 寄存器: WDTCTL = WDTPW \| WDTHOLD; 喂狗/配置；DriverLib: WDT_A_hold(WDT_A_BASE) / WDT_A_initWatchdogTimer | 上电默认 WDT 开启！启动先停狗；WDTCTL 写入必须带 WDTPW=0x5A00；超时周期按 SMCLK/ACLK 计算 |
 
 ## 命令 / 代码片段
 
 ```c
-/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -86,7 +84,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 
 - 易错点：默认 DCO ~1MHz；校准值信息段；LFXT1 失效标志；串口波特率依赖时钟。
 - 边界条件：G2 Timer_A TA0/TA1；F5xx TA0/TA1/TA2/TB0；输出模式/CCR0/引脚复用；舵机 50Hz。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -98,7 +96,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - TI MSP430 Hardware Tools User's Guide SLAU278AF
 - TI MSP430x2xx / F5xx / FR58xx User's Guides（SLAU144J / SLAU208Q / SLAU367P）
 - TI MSP430-GCC 9.3.1.11 & mspdebug 0.25 Documentation
-- MSP430 工具与低功耗 官方 SDK API 参考与例程（2026-12 核验）
+- MSP430 工具与低功耗官方 SDK API 参考与例程（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-msp430-tools-api-004](./r01-msp430-tools-api-004.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗 API 对照速查表：看门狗（MSP-EXP430G2ET / F55](./r01-msp430-tools-api-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗 API 对照速查表：ADC 读取（MSP-EXP430G2ET /](./r01-msp430-tools-api-004.md)

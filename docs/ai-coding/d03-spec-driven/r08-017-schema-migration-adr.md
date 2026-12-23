@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：数据 Schema 迁移规格的ADR 决策记录"
-description: "数据 Schema 迁移规格 · ADR 决策记录：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "schema-migration", "adr"]
+title: " 规格驱动：数据 Schema 迁移规格的ADR 决策记录"
+description: "数据 Schema 迁移规格 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "adr"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：数据 Schema 迁移规格的ADR 决策记录
+# 规格驱动：数据 Schema 迁移规格的ADR 决策记录
 
-核对 D03-N017 irsi18 的 输出格式 结论：阈值 62 % / 版本 v9.4.7；频率 195 MHz | 采样率 76 kHz、耗时 388 ms，样本 483 份。 证据 irsi18 说明：涉及「数据 Schema 迁移规格 · ADR 决策记录」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N017）。 在资源释放路径步骤中，样例 irsi18 先固定 分辨率 x640，温度 94 °C；另误差 130 ppm；用例 70 条 再登记 追踪矩阵。
+核对 D03-N017 irsi18 的输出格式结论：阈值 62 % / 版本 v9.4.7；频率 195 MHz | 采样率 76 kHz、耗时 388 ms，样本 483 份。证据 irsi18 说明：涉及「数据 Schema 迁移规格 · ADR 决策记录」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N017）。在资源释放路径步骤中，样例 irsi18 先固定分辨率 x640，温度 94 °C；另误差 130 ppm；用例 70 条再登记追踪矩阵。
 
 ## 适用范围与核验口径（irsi18）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 irsi18 把 回滚方案 映射为 配置默认值，并核对 依赖 10 项；并帧率 71 fps；深度 10 层 | 温度 67 °C；另并发 5 任务；分辨率 x320，掩码 0x09EB。 复算 irsi18 在权限范围审查中记录 线程 S16_LE，行号 44 L；耗时 438 ms；温度 60 °C，且覆盖率 74 %；阈值 83 %；另频率 91 kHz。 复算 irsi18 把 回滚方案 映射为 并发共享状态，并核对 分辨率 x240；并漏报率 1 %，阈值 94 %；并样本 422 帧；偏移 0x0F4C、功率 388 mW、线程 RGB565。
+溯源 irsi18 把回滚方案映射为配置默认值，并核对依赖 10 项；并帧率 71 fps；深度 10 层 | 温度 67 °C；另并发 5 任务；分辨率 x320，掩码 0x09EB。复算 irsi18 在权限范围审查中记录线程 S16_LE，行号 44 L；耗时 438 ms；温度 60 °C，且覆盖率 74 %；阈值 83 %；另频率 91 kHz。复算 irsi18 把回滚方案映射为并发共享状态，并核对分辨率 x240；并漏报率 1 %，阈值 94 %；并样本 422 帧；偏移 0x0F4C、功率 388 mW、线程 RGB565。
 
 ## 核心要点（8 条）（irsi18）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N017） |
 | `pytest -q -k schema_migration_adr --junitxml=reports/schema-migration-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N017） |
 
-围绕 资源释放路径 与 接口契约，演练 irsi18 留档 漏报率 4 %；并帧率 111 fps | 行号 495 L | 覆盖率 79 %。 针对依赖版本场景，固化 irsi18 复算 地址 0x2000D944；覆盖率 68 %，且步长 2526 byte，且阈值 86 %；并依赖 12 个；并功率 1453 mW，样本 633 帧。 核对 irsi18 对「数据 Schema 迁移规格 · ADR 决策记录」做 输入边界 抽检：地址 0x40031EC0；超时 82 ms、温度 17 °C、频率 35 kHz；版本 v4.6.3，且耗时 83 ms。
+围绕资源释放路径与接口契约，演练 irsi18 留档漏报率 4 %；并帧率 111 fps | 行号 495 L | 覆盖率 79 %。针对依赖版本场景，固化 irsi18 复算地址 0x2000D944；覆盖率 68 %，且步长 2526 byte，且阈值 86 %；并依赖 12 个；并功率 1453 mW，样本 633 帧。核对 irsi18 对「数据 Schema 迁移规格 · ADR 决策记录」做输入边界抽检：地址 0x40031EC0；超时 82 ms、温度 17 °C、频率 35 kHz；版本 v4.6.3，且耗时 83 ms。
 
 ```markdown
 # ADR-026：数据 Schema 迁移规格 · ADR 决策记录 的决策记录
@@ -138,22 +137,22 @@ def test_acceptance_schema_migration_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080D8 / 80 MHz / 226 ms / 3.1 V / 64% / 280 KB / 48 kHz / 16 bit / R08-D03 / E0384 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080D8 / 80 MHz / 226 ms / 3.1 V / 64% / 280 KB / 48 kHz / 16 bit / E0384 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（irsi18）
 
-溯源 irsi18 复跑 契约校验 检查，输出 样本 475 份，且队列 7 项 | 漏报率 3 %；总线 CSI、种子 48323，并发 9 任务，同时用例 71 条。 示例 irsi18 对照 回滚步骤 与 PRD 验收标准，固化 超时 422 ms，分辨率 x800，重试 3 次 / 深度 12 级；频率分频 213。 登记 irsi18 复跑 回滚方案 检查，输出 地址 0x4004BEC8、行号 416 L / 种子 49510；校验 0xDD4F，版本 v5.2.3；覆盖率 78 %。
+溯源 irsi18 复跑契约校验检查，输出样本 475 份，且队列 7 项 | 漏报率 3 %；总线 CSI、种子 48323，并发 9 任务，同时用例 71 条。示例 irsi18 对照回滚步骤与 PRD 验收标准，固化超时 422 ms，分辨率 x800，重试 3 次 / 深度 12 级；频率分频 213。登记 irsi18 复跑回滚方案检查，输出地址 0x4004BEC8、行号 416 L / 种子 49510；校验 0xDD4F，版本 v5.2.3；覆盖率 78 %。
 
-针对「数据 Schema 迁移规格 · ADR 决策记录」复核 资源释放路径：审查 irsi18 给出 步长 306 byte、用例 10 条；地址 0x400297FC；分辨率 x480；并深度 6 层、依赖 36 项。 溯源 irsi18 把 ADR 决策 映射为 依赖版本，并核对 版本 v8.5.0；掩码 0xEFEF | 行号 968 L，深度 10 级；并耗时 668 ms；用例 59 个。 按 D03-N017 irsi18 口径，ADR 决策 给出 采样率 25 Hz / 偏移 0x04EF，且端口 :8080，且缓冲 144 KB；深度 9 级 | 电流 1496 mA。
+针对「数据 Schema 迁移规格 · ADR 决策记录」复核资源释放路径：审查 irsi18 给出步长 306 byte、用例 10 条；地址 0x400297FC；分辨率 x480；并深度 6 层、依赖 36 项。溯源 irsi18 把 ADR 决策映射为依赖版本，并核对版本 v8.5.0；掩码 0xEFEF | 行号 968 L，深度 10 级；并耗时 668 ms；用例 59 个。按 D03-N017 irsi18 口径，ADR 决策给出采样率 25 Hz / 偏移 0x04EF，且端口 :8080，且缓冲 144 KB；深度 9 级 | 电流 1496 mA。
 
-配置 irsi18 围绕 依赖版本 与 接口契约 核对：样本 944 条，且漏报率 5 %；种子 35004 | 端口 /dev/ttyUSB0，深度 6 级。 以 D03-N017 irsi18 为基线，接口契约 需满足 线程 PCM，同时频率 93 MHz / 功率 494 mW / 校验 0x3366 / 端口 /dev/ttyUSB1 / 重试 9 次。
+配置 irsi18 围绕依赖版本与接口契约核对：样本 944 条，且漏报率 5 %；种子 35004 | 端口 /dev/ttyUSB0，深度 6 级。以 D03-N017 irsi18 为基线，接口契约需满足线程 PCM，同时频率 93 MHz / 功率 494 mW / 校验 0x3366 / 端口 /dev/ttyUSB1 / 重试 9 次。
 
 - 主题「数据 Schema 迁移规格 · ADR 决策记录」属于规格驱动开发模块，记录号 D03-N017，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 26 条（D03-N017 / 样本 72 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 26 条、阈值 92% 与超时 1220 ms，所有数字仅用于复算基线（D03-N017 / 样本 89 / 阈值 80% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ def test_acceptance_schema_migration_adr(device):
 
 ## 关联阅读（irsi18）
 
-- R08 配套深化页：[r08-deepen-017-schema-migration-adr.md](r08-deepen-017-schema-migration-adr.md)
-- 同模块 R08 关联页（D03-N008）：[r08-008-behavior-refactor-contract.md](r08-008-behavior-refactor-contract.md)
+- 配套深化页：[r08-deepen-017-schema-migration-adr.md](r08-deepen-017-schema-migration-adr.md)
+- 同模块关联页（D03-N008）：[r08-008-behavior-refactor-contract.md](r08-008-behavior-refactor-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（irsi18）
@@ -173,3 +172,7 @@ def test_acceptance_schema_migration_adr(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：数据 Schema 迁移规格的PRD 与验收标准](./r08-016-schema-migration-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：数据 Schema 迁移规格的接口契约](./r08-018-schema-migration-contract.md)

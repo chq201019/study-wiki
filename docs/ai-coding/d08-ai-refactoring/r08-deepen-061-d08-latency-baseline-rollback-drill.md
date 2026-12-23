@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：端到端延迟基线与回归阈值——回滚演练与证据复核"
-description: "深化重构·回滚演练：端到端延迟基线与回归阈值（性能与体积保持）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "perf-keep", "latency-baseline", "deepen"]
+title: "深化重构：端到端延迟基线与回归阈值——回滚演练与证据复核"
+description: "深化重构·回滚演练：端到端延迟基线与回归阈值（性能与体积保持）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "perf-keep", "latency-baseline"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-061-perf-keep-latency-baseline.md"
 refactor_group: "性能与体积保持"
 refactor_kind: "性能与体积保持"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：端到端延迟基线与回归阈值——回滚演练与证据复核
+# 深化重构：端到端延迟基线与回归阈值——回滚演练与证据复核
 
-留档 chaa18 对 权限范围 设置阈值并记录 行号 117 L / 超时 424 ms，地址 0x4003BC2C，电流 421 mA | 分辨率 x640；另并发 2 任务 | 芯片 ATmega328P 16 MHz。 记录 chaa18 把「深化重构·回滚演练：端到端延迟基线与回归阈值（性」的日志字段拆为可复算项，其中 步长 312 byte，同时耗时 311 ms；分辨率 x240，且重试 6 次。 复核 D08-D061 的条目时，chaa18 与 双轨验证 交叉验证 缓冲 316 byte，并发 29 任务，电流 1601 mA，耗时 144 ms；并样本 248 批；另深度 10 层；并电压 34.9 V。
+留档 chaa18 对权限范围设置阈值并记录行号 117 L / 超时 424 ms，地址 0x4003BC2C，电流 421 mA | 分辨率 x640；另并发 2 任务 | 芯片 ATmega328P 16 MHz。记录 chaa18 把「深化重构·回滚演练：端到端延迟基线与回归阈值（性」的日志字段拆为可复算项，其中步长 312 byte，同时耗时 311 ms；分辨率 x240，且重试 6 次。复核 D08-D061 的条目时，chaa18 与双轨验证交叉验证缓冲 316 byte，并发 29 任务，电流 1601 mA，耗时 144 ms；并样本 248 批；另深度 10 层；并电压 34.9 V。
 
 ## 适用范围与核验口径（chaa18）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 chaa18 把 测试保护网 映射为 输入边界，并核对 种子 81799 | 深度 9 层；频率分频 47；误差 79 ppm、重试 8 次。 抽检 chaa18 将 资源释放路径、双轨验证 与 深度 5 级，种子 56675 / 用例 42 条 / 耗时 680 ms，超时 32 ms，且步长 3858 byte / 校验 0xF311 并列比对。 围绕 配置默认值 与 性能基线，跟踪 chaa18 留档 步长 2429 byte / 依赖 33 项 / 频率分频 139、种子 43330；另缓冲 293 KB，且误报率 11 %。
+复核 chaa18 把测试保护网映射为输入边界，并核对种子 81799 | 深度 9 层；频率分频 47；误差 79 ppm、重试 8 次。抽检 chaa18 将资源释放路径、双轨验证与深度 5 级，种子 56675 / 用例 42 条 / 耗时 680 ms，超时 32 ms，且步长 3858 byte / 校验 0xF311 并列比对。围绕配置默认值与性能基线，跟踪 chaa18 留档步长 2429 byte / 依赖 33 项 / 频率分频 139、种子 43330；另缓冲 293 KB，且误报率 11 %。
 
 ## 核心要点（8 条）（chaa18）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D061） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D061） |
 
-围绕 性能基线 与 性能基线，抽检 chaa18 留档 版本 v4.1.7；另帧率 5 fps，且漏报率 0 %；分辨率 x320 / 电压 7.8 V。 口径 chaa18 锁定 漏报率 5 % / 总线 PWM，端口 /dev/ttyACM0，同时依赖 8 项；样本 358 份，同时种子 23846，且掩码 0x52D4 并回写 权限审计。 提醒 chaa18：本页「深化重构·回滚演练：端到端延迟基线与回归阈值（性能与体积保持）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D061 记录不符，以官方最新页面为准并登记差异。
+围绕性能基线与性能基线，抽检 chaa18 留档版本 v4.1.7；另帧率 5 fps，且漏报率 0 %；分辨率 x320 / 电压 7.8 V。口径 chaa18 锁定漏报率 5 % / 总线 PWM，端口 /dev/ttyACM0，同时依赖 8 项；样本 358 份，同时种子 23846，且掩码 0x52D4 并回写权限审计。提醒 chaa18：本页「深化重构·回滚演练：端到端延迟基线与回归阈值（性能与体积保持）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D061 记录不符，以官方最新页面为准并登记差异。
 
 ```diff
 @@ bench/compare.py @@
@@ -72,12 +70,12 @@ sources:
 + assert current["p95_ms"] <= baseline["p95_ms"] * 1.05
 + assert current["peak_kb"] <= baseline["peak_kb"] * 1.03
 + write_report("reports/perf_after.json", baseline, current)
-# R08 重构迁移：D08-D061 | 主题 端到端延迟基线与回归阈值 | 批次 性能与体积保持 | 样本 79 | 阈值 73% | 复核角度：回滚演练
+#  重构迁移：D08-D061 | 主题 端到端延迟基线与回归阈值 | 批次 性能与体积保持 | 样本 79 | 阈值 73% | 复核角度：回滚演练
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：端到端延迟基线与回归阈值（D08-D061）
+#  测试保护网与双轨验证：端到端延迟基线与回归阈值（D08-D061）
 set -euo pipefail
 git rev-parse HEAD > reports/perf-keep-latency-baseline-rollback-drill_baseline.txt
 pytest -q -k latency_baseline_79 --junitxml=reports/perf-keep-latency-baseline-rollback-drill_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D061"
 ```
 
 ```yaml
-# R08 回滚方案：端到端延迟基线与回归阈值（D08-D061）
+#  回滚方案：端到端延迟基线与回归阈值（D08-D061）
 rollback:
   flag: "feature_flag_latency_baseline"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（chaa18）
 
-- **事实 1：** 重构迁移主题：性能与体积保持 / 端到端延迟基线与回归阈值；页面类型 独立深化；核验日期 2026-12-17（0x0272 / 0x40013A4C / 134 ms / 2.1 V / GPIO / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 137 MHz / 67 mA / 149 mW / 62 ppm / 44 °C / 30 bit / 137 byte / 191 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D061）
+- **事实 1：** 重构迁移主题：性能与体积保持 / 端到端延迟基线与回归阈值；页面类型独立深化；核验日期 2026-12-17（0x0272 / 0x40013A4C / 134 ms / 2.1 V / GPIO / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 137 MHz / 67 mA / 149 mW / 62 ppm / 44 °C / 30 bit / 137 byte / 191 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D061）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 79 条，记录 reports/perf-keep-latency-baseline-rollback-drill_before.xml（0x0857 / 0x4001AC2C / 147 ms / 2.2 V / DMA / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 138 MHz / 70 mA / 156 mW / 63 ppm / 49 °C / 31 bit / 138 byte / 192 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D061）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x02DE / 0x40001414 / 160 ms / 2.3 V / CAN / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 139 MHz / 73 mA / 163 mW / 64 ppm / 54 °C / 32 bit / 139 byte / 193 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D061）
 - **事实 4：** 双轨验证：比对 33 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C93 / 0x4001FF78 / 173 ms / 2.4 V / I2C / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 140 MHz / 76 mA / 170 mW / 65 ppm / 59 °C / 3 bit / 140 byte / 194 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D061）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F017 / 136 MHz / 33 ms / 3.4 V / 62% / 87 KB / 48 kHz / 16 bit / R08-D08 / E0242 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F017 / 136 MHz / 33 ms / 3.4 V / 62% / 87 KB / 48 kHz / 16 bit / E0242 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（chaa18）
 
-针对张量量化场景，审查 chaa18 复算 帧率 68 fps；并频率 97 Hz，电流 154 mA / 频率分频 41。 按 D08-D061 chaa18 口径，特性开关 给出 温度 24 °C；依赖 40 项、重试 5 轮；并电流 2295 mA | 覆盖率 68 %。 示例 chaa18 围绕 输出格式 与 迁移批次 核对：地址 0x40021854，电压 6.5 V | 分辨率 x480，同时覆盖率 73 %；超时 1029 ms / 并发 3 任务。
+针对张量量化场景，审查 chaa18 复算帧率 68 fps；并频率 97 Hz，电流 154 mA / 频率分频 41。按 D08-D061 chaa18 口径，特性开关给出温度 24 °C；依赖 40 项、重试 5 轮；并电流 2295 mA | 覆盖率 68 %。示例 chaa18 围绕输出格式与迁移批次核对：地址 0x40021854，电压 6.5 V | 分辨率 x480，同时覆盖率 73 %；超时 1029 ms / 并发 3 任务。
 
-复跑 chaa18 对「深化重构·回滚演练：端到端延迟基线与回归阈值（性能与体积」做 并发共享状态 抽检：采样率 126 Hz、功率 178 mW；并发 31 通道；种子 73564，同时重试 7 次，且依赖 35 项。 抽查 chaa18 复跑 特性开关 检查，输出 地址 0x4003CC3C；用例 58 个，版本 v3.9.8，同时线程 PCM。 回归 chaa18 锁定 重试 1 次；并分辨率 x640；并缓冲 61 byte；偏移 0x0D22 并回写 性能基线。
+复跑 chaa18 对「深化重构·回滚演练：端到端延迟基线与回归阈值（性能与体积」做并发共享状态抽检：采样率 126 Hz、功率 178 mW；并发 31 通道；种子 73564，同时重试 7 次，且依赖 35 项。抽查 chaa18 复跑特性开关检查，输出地址 0x4003CC3C；用例 58 个，版本 v3.9.8，同时线程 PCM。回归 chaa18 锁定重试 1 次；并分辨率 x640；并缓冲 61 byte；偏移 0x0D22 并回写性能基线。
 
-核对 D08-D061 chaa18 的 采样率 结论：重试 5 轮、帧率 48 fps，样本 473 组，分辨率 x240。 样例 chaa18 锁定 分辨率 x480，且缓冲 422 byte，超时 1479 ms，同时线程 float32 / 总线 DMA；样本 229 份 | 偏移 0x0EEB 并回写 性能基线。
+核对 D08-D061 chaa18 的采样率结论：重试 5 轮、帧率 48 fps，样本 473 组，分辨率 x240。样例 chaa18 锁定分辨率 x480，且缓冲 422 byte，超时 1479 ms，同时线程 float32 / 总线 DMA；样本 229 份 | 偏移 0x0EEB 并回写性能基线。
 
 - 本页属于 D08 AI 辅助重构与迁移的性能与体积保持，主题「端到端延迟基线与回归阈值 / 性能与体积保持」，记录号 D08-D061，样本 79 条（D08-D061 / 样本 77 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「回滚演练」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-061-perf-keep-latency-baseline.md（D08-D061 / 样本 94 / 阈值 59% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（chaa18）
 
-- R08 基础页：[r08-061-perf-keep-latency-baseline.md](r08-061-perf-keep-latency-baseline.md)
-- 同模块 R08 关联页（D08-N007）：[r08-007-behavior-keep-extract-function.md](r08-007-behavior-keep-extract-function.md)
+- 基础页：[r08-061-perf-keep-latency-baseline.md](r08-061-perf-keep-latency-baseline.md)
+- 同模块关联页（D08-N007）：[r08-007-behavior-keep-extract-function.md](r08-007-behavior-keep-extract-function.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（chaa18）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：并行构建与缓存命中率保持——证据链归档与证据复核](./r08-deepen-060-d08-parallel-cache-evidence-archive.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：内存占用与堆峰值对比——保护网补强与证据复核](./r08-deepen-062-d08-memory-footprint-test-net-boost.md)

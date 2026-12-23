@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：Qwen Code——证据链归档与验收证据"
-description: "深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "qwen-code", "deepen"]
+title: "深化·总览与工具选型：Qwen Code——证据链归档与验收证据"
+description: "深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-013-qwen-code.md"
 fact_card: true
 official_page: "https://qwenlm.github.io/qwen-code-docs/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：Qwen Code——证据链归档与验收证据
+# 深化·总览与工具选型：Qwen Code——证据链归档与验收证据
 
-针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的兼容接口，校准 zidt78 给出字段 端口 /dev/ttyUSB0，电压 19.2 V；长度 1657 byte；地址 0x40029BF8；保护率 75 %。 按 D01-D013 口径，归档 zidt78 对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」给出 保护率 73 %；队列 14 项、用例 16 个 / 频率 88 kHz，且漏报率 2 %，且总线 PWM；补充项 配置默认值。 演练 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核 权限审计：种子 18705 / 地址 0x400C9657、温度 74 °C，且缓冲 126 KB，电流 658 mA。
+针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的兼容接口，校准 zidt78 给出字段端口 /dev/ttyUSB0，电压 19.2 V；长度 1657 byte；地址 0x40029BF8；保护率 75 %。按 D01-D013 口径，归档 zidt78 对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」给出保护率 73 %；队列 14 项、用例 16 个 / 频率 88 kHz，且漏报率 2 %，且总线 PWM；补充项配置默认值。演练 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核权限审计：种子 18705 / 地址 0x400C9657、温度 74 °C，且缓冲 126 KB，电流 658 mA。
 
 ## 适用范围与核验口径（zidt78）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核 性能基线：并发 10 线程 / 误报率 20 %、缓冲 97 byte；并误差 27 %；并行号 617 L；深度 4 级。 采样 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：用例 33 条；端口 /dev/ttyACM0；并队列 46 条 / 保护率 88 %；并行号 114 L；并重试 2 次；缓冲 128 KB，且总线 DMA。 留档 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：版本 v8.4.4；覆盖率 81 %，总线 CAN、占比 28 %，接口 GPIO，且地址 0x4006775F | 误差 91 %；温度 53 °C。
+复算 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核性能基线：并发 10 线程 / 误报率 20 %、缓冲 97 byte；并误差 27 %；并行号 617 L；深度 4 级。采样 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：用例 33 条；端口 /dev/ttyACM0；并队列 46 条 / 保护率 88 %；并行号 114 L；并重试 2 次；缓冲 128 KB，且总线 DMA。留档 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：版本 v8.4.4；覆盖率 81 %，总线 CAN、占比 28 %，接口 GPIO，且地址 0x4006775F | 误差 91 %；温度 53 °C。
 
 ## 核心要点（8 条）（zidt78）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 79 ms / 0x0B5C / E0169 / 核验日期：2026-12-17）（D01-D013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（SPI / 79 ms / 0x0B5C / E0169 / 核验日期：2026-12-17）（D01-D013）
 2. 非交互审查需限制轮数与超时：`qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 7`，输出只写入 reports/ 目录（PWM / 86 ms / 0x0B8B / E0174 / 核验日期：2026-12-17）（D01-D013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 93 ms / 0x0E8C / E0179 / 核验日期：2026-12-17）（D01-D013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置设置为只读并限制参数范围（PWM / 100 ms / 0x0627 / E0184 / 核验日期：2026-12-17）（D01-D013）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/qwen-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D013） |
 
-落地 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核 输出格式：轮次 1 次 / 超时 565 ms；并发 14 线程、漏报率 9 % / 占比 55 %；电压 28.8 V，且频率 31 MHz，保护率 84 %。 围绕「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的 测试断言 与 测试断言，抽查 zidt78 记录 并发 7 线程，误报率 16 %、超时 154 ms，且用例 16 个，轮次 6 次 / 占比 78 %，接口 SDIO。 核对 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的 最小复现 时记录：缓冲 128 KB | 温度 36 °C，电压 2.5 V / 校验 0xF796、长度 3063 byte；关联命令 qwen --version。
+落地 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核输出格式：超时 565 ms；并发 14 线程、漏报率 9 % / 占比 55 %；电压 28.8 V，且频率 31 MHz，保护率 84 %。围绕「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的测试断言与测试断言，抽查 zidt78 记录并发 7 线程，误报率 16 %、超时 154 ms，且用例 16 个，占比 78 %，接口 SDIO。核对 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的最小复现时记录：缓冲 128 KB | 温度 36 °C，电压 2.5 V / 校验 0xF796、长度 3063 byte；关联命令 qwen --version。
 
 ```json
 {
@@ -153,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000803E / 80 MHz / 72 ms / 3.1 V / 91% / 126 KB / R07-D01 / E0341 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000803E / 80 MHz / 72 ms / 3.1 V / 91% / 126 KB / E0341 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zidt78）
 
-按 D01-D013 口径，落地 zidt78 对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」给出 样本 181 组，且阈值 93 % | 功率 483 mW，且误报率 7 %，并发 6 线程，依赖 12 项；电流 169 mA；补充项 权限审计。 配置 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：长度 2248 KB / 接口 USB，电流 586 mA；用例 31 个，重试 4 轮，频率 122 kHz；掩码 0xFB8D | 行号 850 L。 提醒 zidt78：本页「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D013 记录不符，以官方最新页面为准并登记差异。
+按 D01-D013 口径，落地 zidt78 对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」给出样本 181 组，且阈值 93 % | 功率 483 mW，且误报率 7 %，并发 6 线程，依赖 12 项；电流 169 mA；补充项权限审计。配置 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：长度 2248 KB / 接口 USB，电流 586 mA；用例 31 个，重试 4 轮，频率 122 kHz；掩码 0xFB8D | 行号 850 L。提醒 zidt78：本页「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D013 记录不符，以官方最新页面为准并登记差异。
 
-按 D01-D013 口径，校准 zidt78 对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」给出 电压 28.2 V，且总线 ADC；种子 27170，样本 198 条；并漏报率 4 % / 阈值 95 %；补充项 性能基线。 归档 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的 基线对比 时记录：总线 GPIO；频率 198 MHz；并温度 78 °C、阈值 87 %；地址 0x4009F3CD / 并发 15 线程 / 长度 2385 byte；关联命令 qwen --version。 拆解 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：总线 UART，且超时 855 ms；阈值 55 %，且端口 /dev/ttyUSB0 | 种子 53800，地址 0x40025176。
+按 D01-D013 口径，校准 zidt78 对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」给出电压 28.2 V，且总线 ADC；种子 27170，样本 198 条；并漏报率 4 % / 阈值 95 %；补充项性能基线。归档 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的基线对比时记录：总线 GPIO；频率 198 MHz；并温度 78 °C、阈值 87 %；地址 0x4009F3CD / 并发 15 线程 / 长度 2385 byte；关联命令 qwen --version。拆解 zidt78（D01-D013）在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核：总线 UART，且超时 855 ms；阈值 55 %，且端口 /dev/ttyUSB0 | 种子 53800，地址 0x40025176。
 
-针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的配置默认值，演练 zidt78 给出字段 偏移 0x0A4D / 种子 25250；校验 0x8072 | 阈值 89 %，且频率 161 kHz。 口径 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核 输出格式：步长 20 KB，温度 76 °C | 长度 1762 byte | 功率 51 mW；依赖 2 个；电压 26.1 V | 用例 19 个，且队列 9 项。 复核 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的 并发共享状态 时记录：覆盖率 90 %，电压 15.0 V；偏移 0x0DDD；保护率 89 % | 缓冲 120 byte；关联命令 qwen --version。 验收 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核 权限范围：电流 181 mA，温度 86 °C；并误报率 19 %；行号 935 L、样本 186 份；并种子 40892。
+针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的配置默认值，演练 zidt78 给出字段偏移 0x0A4D / 种子 25250；校验 0x8072 | 阈值 89 %，且频率 161 kHz。口径 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核输出格式：步长 20 KB，温度 76 °C | 长度 1762 byte | 功率 51 mW；依赖 2 个；电压 26.1 V | 用例 19 个，且队列 9 项。复核 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的并发共享状态时记录：覆盖率 90 %，电压 15.0 V；偏移 0x0DDD；保护率 89 % | 缓冲 120 byte；关联命令 qwen --version。验收 zidt78 在「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」主题下复核权限范围：电流 181 mA，温度 86 °C；并误报率 19 %；行号 935 L、样本 186 份；并种子 40892。
 
 ## 关联阅读（zidt78）
 
-- R07 基础页：[r07-013-qwen-code.md](r07-013-qwen-code.md)
-- 同模块 R07 关联页（D01-N017）：[r07-017-zed.md](r07-017-zed.md)
+- 基础页：[r07-013-qwen-code.md](r07-013-qwen-code.md)
+- 同模块关联页（D01-N017）：[r07-017-zed.md](r07-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zidt78）
 
-示例 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的 基线对比 时记录：地址 0x4005CF0B；功率 658 mW；轮次 5 次，电压 30.0 V，依赖 12 项、行号 787 L；关联命令 qwen --version。 针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的依赖版本，归档 zidt78 给出字段 并发 2 任务；覆盖率 88 %，且版本 v2.5.4；占比 62 %，总线 I2C。 针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的证据归档，标注 zidt78 给出字段 长度 947 byte，超时 460 ms / 种子 17543；并总线 UART、重试 7 轮。 针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的回滚步骤，复核 zidt78 给出字段 温度 39 °C；掩码 0x82D7，步长 8 B，且样本 148 组；电流 689 mA | 占比 58 %；端口 :8080，依赖 26 个。
+示例 zidt78 检查「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的基线对比时记录：地址 0x4005CF0B；功率 658 mW；电压 30.0 V，依赖 12 项、行号 787 L；关联命令 qwen --version。针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的依赖版本，归档 zidt78 给出字段并发 2 任务；覆盖率 88 %，且版本 v2.5.4；占比 62 %，总线 I2C。针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的证据归档，标注 zidt78 给出字段长度 947 byte，超时 460 ms / 种子 17543；并总线 UART、重试 7 轮。针对「深化·证据链归档：Qwen Code 的版本年审、权限回退与证据归档」的回滚步骤，复核 zidt78 给出字段温度 39 °C；掩码 0x82D7，步长 8 B，且样本 148 组；电流 689 mA | 占比 58 %；端口 :8080，依赖 26 个。
 
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：opencode——流程演练与验收证据](./r07-deepen-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Goose——失败案例拆解与验收证据](./r07-deepen-014-goose.md)

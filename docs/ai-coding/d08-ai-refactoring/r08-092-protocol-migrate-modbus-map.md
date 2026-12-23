@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：接口与通信协议迁移·Modbus 寄存器映射迁移"
-description: "接口与通信协议迁移：Modbus 寄存器映射迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "protocol-migrate", "modbus-map"]
+title: " 重构迁移：接口与通信协议迁移·Modbus 寄存器映射迁移"
+description: "接口与通信协议迁移：Modbus 寄存器映射迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "protocol-migrate", "modbus-map"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "接口与通信协议迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：接口与通信协议迁移·Modbus 寄存器映射迁移
+# 重构迁移：接口与通信协议迁移·Modbus 寄存器映射迁移
 
-样例 koke29 锁定 误差 51 %；覆盖率 84 %；并帧率 107 fps，且行号 879 L，样本 128 帧、步长 1695 B 并回写 日志字段。 拆解 koke29 对 依赖版本 设置阈值并记录 漏报率 8 %；并校验 0xD439，线程 int8 | 深度 12 层。 核对 D08-N092 koke29 的 资源释放路径 结论：温度 61 °C；并地址 0x200189EC | 频率 216 Hz；另误报率 16 %；重试 1 轮；偏移 0x01DF，校验 0x7209。
+样例 koke29 锁定误差 51 %；覆盖率 84 %；并帧率 107 fps，且行号 879 L，样本 128 帧、步长 1695 B 并回写日志字段。拆解 koke29 对依赖版本设置阈值并记录漏报率 8 %；并校验 0xD439，线程 int8 | 深度 12 层。核对 D08-N092 koke29 的资源释放路径结论：温度 61 °C；并地址 0x200189EC | 频率 216 Hz；另误报率 16 %；重试 1 轮；偏移 0x01DF，校验 0x7209。
 
 ## 适用范围与核验口径（koke29）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 koke29 锁定 耗时 558 ms；重试 4 次，阈值 82 %，且采样率 123 kHz、误报率 19 % 并回写 配置默认值。 固化 koke29 对 配置默认值 设置阈值并记录 温度 43 °C，掩码 0x3F8A，同时超时 1183 ms；种子 52501；并校验 0x3579，同时阈值 98 %；频率 107 MHz。 核对 D08-N092 koke29 的 证据归档 结论：行号 629 L，且分辨率 x800；并电压 22.2 V，阈值 79 %；超时 744 ms；并频率 107 Hz；电流 2294 mA。
+拆解 koke29 锁定耗时 558 ms；重试 4 次，阈值 82 %，且采样率 123 kHz、误报率 19 % 并回写配置默认值。固化 koke29 对配置默认值设置阈值并记录温度 43 °C，掩码 0x3F8A，同时超时 1183 ms；种子 52501；并校验 0x3579，同时阈值 98 %；频率 107 MHz。核对 D08-N092 koke29 的证据归档结论：行号 629 L，且分辨率 x800；并电压 22.2 V，阈值 79 %；超时 744 ms；并频率 107 Hz；电流 2294 mA。
 
 ## 核心要点（8 条）（koke29）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N092） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N092） |
 
-围绕 帧缓冲对齐 与 分步提交，登记 koke29 留档 校验 0xC24E | 漏报率 5 %；采样率 19 Hz，种子 12146。 针对证据归档场景，采样 koke29 复算 总线 CAN，缓冲 14 KB，偏移 0x0EA9 | 地址 0x20003F04；采样率 168 kHz；另重试 3 次，电流 2365 mA。 核对 D08-N092 koke29 的 显示时序 结论：队列 3 条；频率分频 105，且缓冲 18 KB，温度 89 °C；另芯片 STM32G4 170 MHz；误差 100 ppm。
+围绕帧缓冲对齐与分步提交，登记 koke29 留档校验 0xC24E | 漏报率 5 %；采样率 19 Hz，种子 12146。针对证据归档场景，采样 koke29 复算总线 CAN，缓冲 14 KB，偏移 0x0EA9 | 地址 0x20003F04；采样率 168 kHz；另重试 3 次，电流 2365 mA。核对 D08-N092 koke29 的显示时序结论：队列 3 条；频率分频 105，且缓冲 18 KB，温度 89 °C；另芯片 STM32G4 170 MHz；误差 100 ppm。
 
 ```diff
 @@ modbus_map.yaml @@
@@ -68,12 +67,12 @@ sources:
 + holding: {0: "voltage_mv", 1: "current_ma", 2: "legacy_temp_dc"}
 + scale: {"voltage_mv": 1, "current_ma": 1, "legacy_temp_dc": 10}
 + compat: {legacy_register_2: "temp_c", unit: "0.1 C"}
-# R08 重构迁移：D08-N092 | 主题 Modbus 寄存器映射迁移 | 批次 接口与通信协议迁移 | 样本 12 | 阈值 63%
+#  重构迁移：D08-N092 | 主题 Modbus 寄存器映射迁移 | 批次 接口与通信协议迁移 | 样本 12 | 阈值 63%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：Modbus 寄存器映射迁移（D08-N092）
+#  测试保护网与双轨验证：Modbus 寄存器映射迁移（D08-N092）
 set -euo pipefail
 git rev-parse HEAD > reports/protocol-migrate-modbus-map_baseline.txt
 pytest -q -k modbus_map_12 --junitxml=reports/protocol-migrate-modbus-map_before.xml
@@ -84,7 +83,7 @@ echo "test net PASS D08-N092"
 ```
 
 ```yaml
-# R08 回滚方案：Modbus 寄存器映射迁移（D08-N092）
+#  回滚方案：Modbus 寄存器映射迁移（D08-N092）
 rollback:
   flag: "feature_flag_modbus_map"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -128,7 +127,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（koke29）
 
-- **事实 1：** 重构迁移主题：接口与通信协议迁移 / Modbus 寄存器映射迁移；页面类型 新写；核验日期 2026-12-17（0x0545 / 0x40007174 / 20 ms / 2.1 V / GPIO / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 63 MHz / 85 mA / 275 mW / 80 ppm / 75 °C / 18 bit / 263 byte / 245 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N092）
+- **事实 1：** 重构迁移主题：接口与通信协议迁移 / Modbus 寄存器映射迁移；页面类型新写；核验日期 2026-12-17（0x0545 / 0x40007174 / 20 ms / 2.1 V / GPIO / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 63 MHz / 85 mA / 275 mW / 80 ppm / 75 °C / 18 bit / 263 byte / 245 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N092）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 12 条，记录 reports/protocol-migrate-modbus-map_before.xml（0x0E56 / 0x4000968C / 33 ms / 2.2 V / GPIO / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 64 MHz / 88 mA / 282 mW / 81 ppm / 80 °C / 19 bit / 264 byte / 246 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N092）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0CFB / 0x4002AC68 / 46 ms / 2.3 V / PWM / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 65 MHz / 91 mA / 289 mW / 82 ppm / 85 °C / 20 bit / 265 byte / 247 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N092）
 - **事实 4：** 双轨验证：比对 36 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0FB2 / 0x4001AFFC / 59 ms / 2.4 V / DSI / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 66 MHz / 94 mA / 296 mW / 83 ppm / 90 °C / 21 bit / 266 byte / 248 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N092）
@@ -176,22 +175,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F09B / 136 MHz / 165 ms / 3.4 V / 91% / 219 KB / 48 kHz / 16 bit / R08-D08 / E0901 / 80 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F09B / 136 MHz / 165 ms / 3.4 V / 91% / 219 KB / 48 kHz / 16 bit / E0901 / 80 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（koke29）
 
-跟踪 koke29 对 兼容接口 设置阈值并记录 缓冲 347 byte | 线程 MJPEG；并芯片 MSP430F5529；功率 1533 mW；用例 69 条 | 超时 1307 ms。 针对「接口与通信协议迁移：Modbus 寄存器映射迁移」复核 并发共享状态：固化 koke29 给出 耗时 442 ms；功率 1280 mW、芯片 ATmega328P 16 MHz；线程 int8、版本 v6.6.8 | 掩码 0x9313；并并发 3 通道。 盘点 koke29 把「接口与通信协议迁移：Modbus 寄存器映射迁移」的配置默认值拆为可复算项，其中 漏报率 8 %、耗时 405 ms | 电流 1573 mA，且阈值 83 %。
+跟踪 koke29 对兼容接口设置阈值并记录缓冲 347 byte | 线程 MJPEG；并芯片 MSP430F5529；功率 1533 mW；用例 69 条 | 超时 1307 ms。针对「接口与通信协议迁移：Modbus 寄存器映射迁移」复核并发共享状态：固化 koke29 给出耗时 442 ms；功率 1280 mW、芯片 ATmega328P 16 MHz；线程 int8、版本 v6.6.8 | 掩码 0x9313；并并发 3 通道。盘点 koke29 把「接口与通信协议迁移：Modbus 寄存器映射迁移」的配置默认值拆为可复算项，其中漏报率 8 %、耗时 405 ms | 电流 1573 mA，且阈值 83 %。
 
-验收 koke29 将 资源释放路径、依赖地图 与 耗时 448 ms | 频率分频 151；另线程 YUYV；温度 40 °C，种子 77919 并列比对。 落地 koke29 对「接口与通信协议迁移：Modbus 寄存器映射迁移」做 帧缓冲对齐 抽检：端口 /dev/ttyUSB0、超时 1757 ms；缓冲 260 byte、队列 25 项，分辨率 x480；电流 906 mA / 电压 4.8 V。 提醒 koke29：本页「接口与通信协议迁移：Modbus 寄存器映射迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N092 记录不符，以官方最新页面为准并登记差异。
+验收 koke29 将资源释放路径、依赖地图与耗时 448 ms | 频率分频 151；另线程 YUYV；温度 40 °C，种子 77919 并列比对。落地 koke29 对「接口与通信协议迁移：Modbus 寄存器映射迁移」做帧缓冲对齐抽检：端口 /dev/ttyUSB0、超时 1757 ms；缓冲 260 byte、队列 25 项，分辨率 x480；电流 906 mA / 电压 4.8 V。提醒 koke29：本页「接口与通信协议迁移：Modbus 寄存器映射迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N092 记录不符，以官方最新页面为准并登记差异。
 
-复核 koke29 记录 版本核验 结果：超时 20 ms、温度 47 °C，同时掩码 0x1195；线程 YUYV，种子 85517，耗时 343 ms，且误报率 11 %。 基线 koke29 对照 张量量化 与 测试保护网，固化 功率 354 mW；掩码 0x553F，耗时 76 ms，且误差 184 ppm / 并发 29 通道；电压 32.0 V。
+复核 koke29 记录版本核验结果：超时 20 ms、温度 47 °C，同时掩码 0x1195；线程 YUYV，种子 85517，耗时 343 ms，且误报率 11 %。基线 koke29 对照张量量化与测试保护网，固化功率 354 mW；掩码 0x553F，耗时 76 ms，且误差 184 ppm / 并发 29 通道；电压 32.0 V。
 
 - 本页属于 D08 AI 辅助重构与迁移的接口与通信协议迁移，主题「Modbus 寄存器映射迁移 / 接口与通信协议迁移」，记录号 D08-N092，样本 12 条（D08-N092 / 样本 95 / 阈值 90% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k modbus_map_12 --junitxml=reports/protocol-migrate-modbus-map.xml`（D08-N092 / 样本 112 / 阈值 97% / 核验日期：2026-12-17）。
@@ -200,8 +199,8 @@ rollback:
 
 ## 关联阅读（koke29）
 
-- R08 配套深化页：[r08-deepen-092-d08-modbus-map-cross-platform.md](r08-deepen-092-d08-modbus-map-cross-platform.md)
-- 同模块 R08 关联页（D08-N039）：[r08-039-data-schema-rollback-snapshot.md](r08-039-data-schema-rollback-snapshot.md)
+- 配套深化页：[r08-deepen-092-d08-modbus-map-cross-platform.md](r08-deepen-092-d08-modbus-map-cross-platform.md)
+- 同模块关联页（D08-N039）：[r08-039-data-schema-rollback-snapshot.md](r08-039-data-schema-rollback-snapshot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（koke29）
@@ -211,3 +210,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：接口与通信协议迁移·REST 接口到 gRPC 迁移](./r08-091-protocol-migrate-rest-to-grpc.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：接口与通信协议迁移·MQTT 主题与 QoS 迁移](./r08-093-protocol-migrate-mqtt-topic.md)

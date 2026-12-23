@@ -1,18 +1,16 @@
 ---
-title: "ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32 classic ↔ ESP32-C6 · R03-002）"
-description: "ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：UART 控制寄存器与使能位配置；适用 ESP32 classic ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32 classic ↔ ESP32-C6）"
+description: "ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：UART 控制寄存器与使能位配置；适用 ESP32 classic ↔ ESP32-C6 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-cross"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-C6 / ESP32 classic ↔ ESP32-C6 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / LP Core / Sleep Modes"
 ---
 
-# ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32 classic ↔ ESP32-C6 · R03-002）
+# ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C6 外设/寄存器速查表：UART 控制寄存器与使能位配置（ESP32 classic ↔ ESP32-C6）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-C6（代表：ESP32 classic ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32 classic ↔ ESP32-C6（代表：ESP32 classic ↔ ESP32-C6）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **UART 控制寄存器与使能位设置｜控制与命令寄存器**：ESP32 classic：UART_STATUS_REG、ESP32 classic：UART_FIFO_REG；实板测试重点 ESP32 classic：UART_INT_RAW_REG 的启停位、模式位与时钟使能；DMA 可用时开启 UART DMA + IDLE 断帧。
 4. **UART 控制寄存器与使能位设定｜状态与错误标志**：ESP32 classic：UART_INT_RAW_REG、ESP32-C6：UART_CONF0_REG；ESP32 classic：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，以免中断风暴或丢事件。
 5. **UART 控制寄存器与使能位设定｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；ESP32-C6：UART0 默认用于下载与日志，外设通信优先 UART1/UART2；ESP32 classic：GPIO15（strapping，Strapping 打印使能） 与 ESP32 classic：GPIO34（仅输入 ADC1_CH6） 的复用编号要在初始化前锁定。
-6. **UART 控制寄存器与使能位设定｜中断/DMA/过滤器设定**：ESP32-C6：UART_CONF1_REG、ESP32-C6：UART_CLKDIV_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32 classic：uart_write_bytes() 与 ESP32 classic：uart_read_bytes() 配合使用时注意缓冲生命周期与错误回调。
+6. **UART 控制寄存器与使能位设定｜中断/DMA/过滤器设定**：ESP32-C6：UART_CONF1_REG、ESP32-C6：UART_CLKDIV_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；ESP32 classic：uart_write_bytes 与 ESP32 classic：uart_read_bytes 配合使用时注意缓冲生命周期与错误回调。
 7. **UART 控制寄存器与使能位设置｜四类总线寄存器交叉查验**：同页还需查验 I2C：ESP32 classic：I2C_STATUS_REG；SPI：ESP32 classic：SPI_MOSI_DLEN_REG；CAN：ESP32 classic：TWAI_ACCEPTANCE_FILTER_REG；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **UART 控制寄存器与使能位设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 ESP32 classic：UART_INT_RAW_REG 与 ESP32-C6：UART_CONF1_REG 核实写入生效。
 9. **UART 控制寄存器与使能位设定｜寄存器读回与排错**：用调试器或 idf.py -p /dev/ttyUSB0 flash monitor 读回关键寄存器；ESP32 classic：UART_FIFO_OVF / UART_BUFFER_FULL（未及时获取导致溢出） 是「UART 控制寄存器与使能位设定」高发异常；对照 ESP32 Technical Reference Manual v5.3 的复位值与勘误表排查。
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-002
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: UART 控制寄存器与使能位配置 | 适用: ESP32 classic ↔ ESP32-C6 | TX=GPIO1 RX=GPIO3
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### ESP32-C6 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C6 · R03-002
+// ESP-IDF v5.5.x · ESP32-C6 · 
 // 主题: UART 控制寄存器与使能位配置 | 适用: ESP32 classic ↔ ESP32-C6 | TX=GPIO16 RX=GPIO17
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -106,68 +104,68 @@ void r03_uart_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ ESP32-C6 的「UART 控制寄存器与使能位设置」，先在实板或仿真中测试 ESP32 classic：UART_INT_RAW_REG，再对照 ESP32-C6：UART_CONF1_REG 与下方表格完成设置复核。 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic ↔ ESP32-C6 的「UART 控制寄存器与使能位设置」，先在实板或仿真中测试 ESP32 classic：UART_INT_RAW_REG，再对照 ESP32-C6：UART_CONF1_REG 与下方表格完成设置复核。本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP32 classic：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）。
 - ESP32 classic：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）。
 - ESP32 classic：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）。
-- 复现边界：R03-002 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C6；迁移前先比对本篇「UART 控制寄存器与使能位设定」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-C6）：围绕「UART 控制寄存器与使能位设定」在 ESP32 classic：UART_INT_RAW_REG 上搭建最小测试，记录 `openocd -f board/esp32c6-builtin.cfg` 的输出，并查验 `ESP32-C6：UART_FIFO_REG` 的读回值。
-- 任务 B：以 ESP32-C6：UART_CONF1_REG 作交叉排查，对照 `ESP32-C6：UART_INT_RAW_REG` 与 `ESP32-C6：GPIO16 TX / GPIO17 RX（UART0，按板级原理图）` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 ESP32-C6：UART_CONF1_REG 作交叉排查，对照 `ESP32-C6：UART_INT_RAW_REG` 与 `ESP32-C6：GPIO16 TX / GPIO17 RX（UART0，按板级原理图）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C6：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）」边界场景，按本页定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-C6｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32 classic ↔ ESP32-C6 | ESP32 classic ↔ ESP32-C6
+#  复核命令单 | ESP32 classic ↔ ESP32-C6 | ESP32 classic ↔ ESP32-C6
 # 主题: UART 控制寄存器与使能位配置 | 总线: UART | 焦点: ESP32 classic：UART_INT_RAW_REG
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C6：WS2812 灯带（GPIO8，RMT TX）；ESP32 classic：GPIO1 TX / GPIO3 RX（UART0） | ESP32 classic：UART_INT_RAW_REG / ESP32-C6：UART_CONF1_REG 复用与电平核对 | R03-002-P063 |
-| 寄存器与标志 | ESP32 classic：UART_CONF0_REG / ESP32 classic：UART_CLKDIV_REG | 示例地址 0x47；按 ESP32 Technical Reference Manual v5.3 读回 | R03-002-R408 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T144 |
-| 错误注入与恢复 | ESP32-C6：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 25 ms；清标志后重试并记录波形 | R03-002-E082 |
-| 复核命令与证据 | `idf.py build` | ESP32 classic ↔ ESP32-C6；保留日志/抓包/寄存器读回 | R03-002-C238 |
+| 本页引脚组合 | ESP32-C6：WS2812 灯带（GPIO8，RMT TX）；ESP32 classic：GPIO1 TX / GPIO3 RX（UART0） | ESP32 classic：UART_INT_RAW_REG / ESP32-C6：UART_CONF1_REG 复用与电平核对 | |
+| 寄存器与标志 | ESP32 classic：UART_CONF0_REG / ESP32 classic：UART_CLKDIV_REG | 示例地址 0x47；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-C6：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 25 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32 classic ↔ ESP32-C6；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：ESP32-C6：WS2812 灯带（GPIO8，RMT TX） → ESP32 classic：UART_CONF0_REG → ESP32-C6：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-esp32-cross-uart-5750；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x07 0xB5 0xD1 0x11 41` | UART 回显/帧解析比对 | R03-002-V119 |
-| V2 | `3F 0D 0A 0xEE 0xB4 0x1C 0x76 41` | UART 回显/帧解析比对 | R03-002-V528 |
-| V3 | `3F 0D 0A 0x72 0x62 0x39 0xF3 41` | UART 回显/帧解析比对 | R03-002-V176 |
-| V4 | `3F 0D 0A 0xDB 0x43 0x38 0x45 41` | UART 回显/帧解析比对 | R03-002-V909 |
-| V5 | `3F 0D 0A 0xC6 0x00 0x3D 0xD4 41` | UART 回显/帧解析比对 | R03-002-V261 |
-| V6 | `3F 0D 0A 0xB0 0xB4 0x4F 0x29 41` | UART 回显/帧解析比对 | R03-002-V299 |
-| V7 | `3F 0D 0A 0xD5 0x8F 0xD7 0x0B 41` | UART 回显/帧解析比对 | R03-002-V652 |
-| V8 | `3F 0D 0A 0x44 0xE4 0x5B 0x7A 41` | UART 回显/帧解析比对 | R03-002-V985 |
+| V1 | `3F 0D 0A 0x07 0xB5 0xD1 0x11 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xEE 0xB4 0x1C 0x76 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x72 0x62 0x39 0xF3 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xDB 0x43 0x38 0x45 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xC6 0x00 0x3D 0xD4 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xB0 0xB4 0x4F 0x29 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xD5 0x8F 0xD7 0x0B 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x44 0xE4 0x5B 0x7A 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x47; SPEED=200000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=25
-echo 'R03-002 uart esp32-cross 468673'
+echo ' uart esp32-cross 468673'
 ```
 
 ## 来源与口径
@@ -186,5 +184,9 @@ echo 'R03-002 uart esp32-cross 468673'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-esp32-cross-periph-003.md)
-- [上一轮同类速查表 R02](./r02-esp32-cross-periph-002.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-cross-periph-003.md)
+- [上一轮同类速查表](./r02-esp32-cross-periph-002.md)
+
+---
+
+**上一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：S](./r03-esp32-cross-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 家族跨型号｜ESP32 classic ↔ ESP32-C2/C5/C61/H2/P](./r03-esp32-cross-periph-003.md)

@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：Flaky 复现 的假设迭代与二分定位"
-description: "Flaky 复现 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "flaky-repro", "hypothesis-bisect"]
+title: "AI 辅助调试：Flaky 复现的假设迭代与二分定位"
+description: "Flaky 复现 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "flaky-repro", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：Flaky 复现 的假设迭代与二分定位
+# AI 辅助调试：Flaky 复现的假设迭代与二分定位
 
-记录 nrqq85：功率 553 mW，时钟 95 MHz，偏移 0xEE87，总线 UART。 基线 nrqq85：温度 18 °C；掩码 0x9EA0；步长 3 KB；电流 501 mA；电压 3.5 V；主题 Flaky 复现 · 假设迭代与二分定位。 归档 nrqq85：总线 PWM；时钟 96 MHz；掩码 0x0DF9；阈值 73 %；功率 717 mW。
+记录 nrqq85：功率 553 mW，时钟 95 MHz，偏移 0xEE87，总线 UART。基线 nrqq85：温度 18 °C；掩码 0x9EA0；步长 3 KB；电流 501 mA；电压 3.5 V；主题 Flaky 复现 · 假设迭代与二分定位。归档 nrqq85：总线 PWM；时钟 96 MHz；掩码 0x0DF9；阈值 73 %；功率 717 mW。
 
 ## 适用范围与核验口径（tdhplc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 nrqq85：偏移 0xF612，样本 112 份，功率 193 mW，步长 21 KB，超时 581 ms。 基线 nrqq85：时钟 167 MHz、温度 18 °C、超时 151 ms、校验 0x8E6A、频率 584 kHz。 样例 nrqq85：掩码 0x757C，重试 7 轮，功率 468 mW，超时 431 ms，样本 102 份。
+归档 nrqq85：偏移 0xF612，样本 112 份，功率 193 mW，步长 21 KB，超时 581 ms。基线 nrqq85：时钟 167 MHz、温度 18 °C、超时 151 ms、校验 0x8E6A、频率 584 kHz。样例 nrqq85：掩码 0x757C，重试 7 轮，功率 468 mW，超时 431 ms，样本 102 份。
 
 ## 核心要点（8 条）（tdhplc）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-017） |
 | `pytest -q -k flaky_repro_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-017） |
 
-验收 nrqq85：阈值 65 %；功率 757 mW；频率 608 kHz；温度 46 °C；总线 SPI；偏移 0xDD58。 记录 nrqq85：接口 ADC；总线 CAN；温度 38 °C；掩码 0x2AC5；步长 34 B；功率 597 mW。 示例 nrqq85：功率 242 mW，超时 194 ms，总线 DMA，偏移 0x6DBC，频率 732 kHz，电流 417 mA。
+验收 nrqq85：阈值 65 %；功率 757 mW；频率 608 kHz；温度 46 °C；总线 SPI；偏移 0xDD58。记录 nrqq85：接口 ADC；总线 CAN；温度 38 °C；掩码 0x2AC5；步长 34 B；功率 597 mW。示例 nrqq85：功率 242 mW，超时 194 ms，总线 DMA，偏移 0x6DBC，频率 732 kHz，电流 417 mA。
 
 ```python
 # 主题：Flaky 复现 · 假设迭代与二分定位（D05-new-017）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C09A / 112 MHz / 164 ms / 3.1 V / 68% / 218 KB / R06-D05 / E0773 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C09A / 112 MHz / 164 ms / 3.1 V / 68% / 218 KB / E0773 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tdhplc）
 
-验收 nrqq85：步长 26 KB；重试 6 次；温度 46 °C；功率 395 mW；校验 0xA514。 基线 nrqq85：超时 209 ms；重试 6 轮；总线 DMA；偏移 0x6DBC。 核对 nrqq85：超时 571 ms，温度 42 °C，校验 0x4991，偏移 0x6DBC，掩码 0xF443，阈值 65 %；命令 pytest -q -x --tb=short。
+验收 nrqq85：步长 26 KB；重试 6 次；温度 46 °C；功率 395 mW；校验 0xA514。基线 nrqq85：超时 209 ms；重试 6 轮；总线 DMA；偏移 0x6DBC。核对 nrqq85：超时 571 ms，温度 42 °C，校验 0x4991，偏移 0x6DBC，掩码 0xF443，阈值 65 %；命令 pytest -q -x --tb=short。
 
-复核 nrqq85：步长 45 KB，偏移 0x07AE，重试 6 轮，样本 64 组，校验 0xA514，接口 GPIO。 对照 nrqq85：偏移 0xF612；阈值 94 %；功率 850 mW；电流 389 mA；接口 PWM。 配置 nrqq85：偏移 0xF612；电流 556 mA；校验 0x4991；超时 558 ms；功率 213 mW；阈值 79 %。
+复核 nrqq85：步长 45 KB，偏移 0x07AE，重试 6 轮，样本 64 组，校验 0xA514，接口 GPIO。对照 nrqq85：偏移 0xF612；阈值 94 %；功率 850 mW；电流 389 mA；接口 PWM。配置 nrqq85：偏移 0xF612；电流 556 mA；校验 0x4991；超时 558 ms；功率 213 mW；阈值 79 %。
 
-示例 nrqq85：时钟 28 MHz；功率 352 mW；步长 23 B；阈值 95 %。 口径 nrqq85：掩码 0x757C；频率 63 kHz；偏移 0xEE87；温度 86 °C；样本 51 组；功率 338 mW。 归档 nrqq85：校验 0xF988、接口 UART、样本 12 份、掩码 0x2AC5、总线 I2C。 对照 nrqq85：步长 45 B，功率 647 mW，超时 513 ms，偏移 0x6DBC。 对照 nrqq85：超时 439 ms、阈值 69 %、电流 751 mA、总线 CAN、偏移 0x89D3。
+示例 nrqq85：时钟 28 MHz；功率 352 mW；步长 23 B；阈值 95 %。口径 nrqq85：掩码 0x757C；频率 63 kHz；偏移 0xEE87；温度 86 °C；样本 51 组；功率 338 mW。归档 nrqq85：校验 0xF988、接口 UART、样本 12 份、掩码 0x2AC5、总线 I2C。对照 nrqq85：步长 45 B，功率 647 mW，超时 513 ms，偏移 0x6DBC。对照 nrqq85：超时 439 ms、阈值 69 %、电流 751 mA、总线 CAN、偏移 0x89D3。
 
 ## 关联阅读（tdhplc）
 
-- R06 配套深化页：[r06-deepen-017-flaky-repro-hypothesis-bisect.md](r06-deepen-017-flaky-repro-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-002）：[r06-002-unit-fail-hypothesis-bisect.md](r06-002-unit-fail-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-017-flaky-repro-hypothesis-bisect.md](r06-deepen-017-flaky-repro-hypothesis-bisect.md)
+- 同模块关联页（D05-new-002）：[r06-002-unit-fail-hypothesis-bisect.md](r06-002-unit-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tdhplc）
 
-示例 nrqq85：总线 UART，功率 79 mW，重试 4 轮，超时 72 ms，电流 286 mA。 复核 nrqq85：校验 0xF988；电流 273 mA；接口 DMA；偏移 0x6DBC；温度 74 °C；频率 375 kHz。 基线 nrqq85：总线 CAN；温度 64 °C；接口 UART；重试 4 轮；步长 47 KB。 归档 nrqq85：接口 CAN，频率 237 kHz，功率 63 mW，校验 0x8E6A，超时 277 ms。 提醒 nrqq85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 nrqq85：记录 D05-new-017 的主题为「Flaky 复现 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+示例 nrqq85：总线 UART，功率 79 mW，重试 4 轮，超时 72 ms，电流 286 mA。复核 nrqq85：校验 0xF988；电流 273 mA；接口 DMA；偏移 0x6DBC；温度 74 °C；频率 375 kHz。基线 nrqq85：总线 CAN；温度 64 °C；接口 UART；重试 4 轮；步长 47 KB。归档 nrqq85：接口 CAN，频率 237 kHz，功率 63 mW，校验 0x8E6A，超时 277 ms。提醒 nrqq85：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 复现 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 nrqq85：记录 D05-new-017 的主题为「Flaky 复现 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：Flaky 复现的最小复现已观测证据](./r06-016-flaky-repro-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：Flaky 复现的调试上下文打包与修复验证](./r06-018-flaky-repro-context-pack.md)

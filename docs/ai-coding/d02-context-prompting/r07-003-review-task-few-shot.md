@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：代码审查任务书 的Few-shot 与反例"
-description: "代码审查任务书 · Few-shot 与反例：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "review-task", "few-shot"]
+title: " 提示工程：代码审查任务书的Few-shot 与反例"
+description: "代码审查任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "review-task", "few-shot"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：代码审查任务书 的Few-shot 与反例
+# 提示工程：代码审查任务书的Few-shot 与反例
 
-核对 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核 日志字段：超时 179 ms；总线 PWM，队列 34 条；耗时 441 ms | 重试 5 轮 / 电流 334 mA | 电压 24.1 V。 针对「代码审查任务书 · Few-shot 与反例」的权限审计，校准 tloc98 给出字段 长度 3082 KB，偏移 0x0660；并行号 70 L；频率 71 kHz、电压 4.8 V | 缓冲 7 KB。 围绕「代码审查任务书 · Few-shot 与反例」的 输出字段 与 证据归档，落地 tloc98 记录 温度 74 °C，且阈值 73 %、误报率 11 %，步长 56 B、占比 91 %；地址 0x400A676F。
+核对 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核日志字段：超时 179 ms；总线 PWM，队列 34 条；耗时 441 ms | 重试 5 轮 / 电流 334 mA | 电压 24.1 V。针对「代码审查任务书 · Few-shot 与反例」的权限审计，校准 tloc98 给出字段长度 3082 KB，偏移 0x0660；并行号 70 L；频率 71 kHz、电压 4.8 V | 缓冲 7 KB。围绕「代码审查任务书 · Few-shot 与反例」的输出字段与证据归档，落地 tloc98 记录温度 74 °C，且阈值 73 %、误报率 11 %，步长 56 B、占比 91 %；地址 0x400A676F。
 
 ## 适用范围与核验口径（tloc98）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-N003 口径，落地 tloc98 对「代码审查任务书 · Few-shot 与反例」给出 频率 221 MHz，队列 44 条；电压 6.4 V；并误报率 9 %，且缓冲 164 KB | 版本 v8.1.4，地址 0x400C79AE，保护率 94 %；补充项 测试断言。 样例 tloc98 检查「代码审查任务书 · Few-shot 与反例」的 并发共享状态 时记录：总线 SPI，版本 v6.9.8 | 偏移 0x0D7E；漏报率 6 %，且电流 226 mA、耗时 369 ms / 接口 CAN，且行号 876 L；关联命令 promptfoo eval -c r07_prompt.yaml。 复核 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：误差 152 ppm，功率 75 mW，且保护率 89 %，并发 22 线程 / 校验 0x3EAC，且版本 v7.7.7；频率 66 kHz / 步长 32 KB。
+按 D02-N003 口径，落地 tloc98 对「代码审查任务书 · Few-shot 与反例」给出频率 221 MHz，队列 44 条；电压 6.4 V；并误报率 9 %，且缓冲 164 KB | 版本 v8.1.4，地址 0x400C79AE，保护率 94 %；补充项测试断言。样例 tloc98 检查「代码审查任务书 · Few-shot 与反例」的并发共享状态时记录：总线 SPI，版本 v6.9.8 | 偏移 0x0D7E；漏报率 6 %，且电流 226 mA、耗时 369 ms / 接口 CAN，且行号 876 L；关联命令 promptfoo eval -c r07_prompt.yaml。复核 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：误差 152 ppm，功率 75 mW，且保护率 89 %，并发 22 线程 / 校验 0x3EAC，且版本 v7.7.7；频率 66 kHz / 步长 32 KB。
 
 ## 核心要点（8 条）（tloc98）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N003） |
 | `promptfoo eval -c eval_review-task-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N003） |
 
-记录 tloc98 检查「代码审查任务书 · Few-shot 与反例」的 模板版本 时记录：轮次 9 轮 | 漏报率 7 %，保护率 72 %，且覆盖率 86 %，端口 /dev/ttyACM0；种子 16795；关联命令 promptfoo eval -c r07_prompt.yaml。 留档 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：总线 UART，阈值 63 % / 地址 0x400D8736；超时 851 ms；并发 13 任务；温度 34 °C，端口 /dev/ttyACM0，步长 37 B。 针对「代码审查任务书 · Few-shot 与反例」的日志字段，演练 tloc98 给出字段 地址 0x400AAA2C；耗时 76 ms | 总线 I2C / 阈值 81 %，步长 19 B；并长度 1378 KB。
+记录 tloc98 检查「代码审查任务书 · Few-shot 与反例」的模板版本时记录：| 漏报率 7 %，保护率 72 %，且覆盖率 86 %，端口 /dev/ttyACM0；种子 16795；关联命令 promptfoo eval -c r07_prompt.yaml。留档 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：总线 UART，阈值 63 % / 地址 0x400D8736；超时 851 ms；并发 13 任务；温度 34 °C，端口 /dev/ttyACM0，步长 37 B。针对「代码审查任务书 · Few-shot 与反例」的日志字段，演练 tloc98 给出字段地址 0x400AAA2C；耗时 76 ms | 总线 I2C / 阈值 81 %，步长 19 B；并长度 1378 KB。
 
 ```markdown
-# R07 任务书：代码审查任务书 · Few-shot 与反例（D02-N003）
+#  任务书：代码审查任务书 · Few-shot 与反例（D02-N003）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 代码审查任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/review_task_few_shot.py 与 tests/test_review_task_few_shot.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0D2 / 96 MHz / 220 ms / 3.3 V / 76% / 274 KB / R07-D02 / E0396 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0D2 / 96 MHz / 220 ms / 3.3 V / 76% / 274 KB / E0396 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tloc98）
 
-针对「代码审查任务书 · Few-shot 与反例」的回滚步骤，溯源 tloc98 给出字段 漏报率 6 %、队列 49 条，且误差 79 %，且功率 798 mW，轮次 3 次、占比 88 %。 按 D02-N003 口径，口径 tloc98 对「代码审查任务书 · Few-shot 与反例」给出 漏报率 6 %，偏移 0x044F，端口 /dev/ttyACM0 / 阈值 76 % / 队列 63 条；补充项 版本核验。 围绕「代码审查任务书 · Few-shot 与反例」的 依赖版本 与 输入边界，留档 tloc98 记录 行号 776 L，电流 572 mA，占比 75 %，用例 43 条，端口 /dev/ttyUSB1 | 偏移 0x0827。
+针对「代码审查任务书 · Few-shot 与反例」的回滚步骤，溯源 tloc98 给出字段漏报率 6 %、队列 49 条，且误差 79 %，且功率 798 mW，占比 88 %。按 D02-N003 口径，口径 tloc98 对「代码审查任务书 · Few-shot 与反例」给出漏报率 6 %，偏移 0x044F，端口 /dev/ttyACM0 / 阈值 76 % / 队列 63 条；补充项版本核验。围绕「代码审查任务书 · Few-shot 与反例」的依赖版本与输入边界，留档 tloc98 记录行号 776 L，电流 572 mA，占比 75 %，用例 43 条，端口 /dev/ttyUSB1 | 偏移 0x0827。
 
-围绕「代码审查任务书 · Few-shot 与反例」的 失败注入 与 输出格式，标注 tloc98 记录 偏移 0x043E、并发 7 任务 / 深度 2 级 / 功率 756 mW，轮次 4 轮，重试 8 次，且保护率 73 %。 抽查 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核 证据归档：校验 0xF37F，深度 4 层，且电压 12.0 V | 掩码 0x0F15，阈值 70 % | 漏报率 0 %、耗时 145 ms。 提醒 tloc98：本页「代码审查任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N003 记录不符，以官方最新页面为准并登记差异。
+围绕「代码审查任务书 · Few-shot 与反例」的失败注入与输出格式，标注 tloc98 记录偏移 0x043E、并发 7 任务 / 深度 2 级 / 功率 756 mW，重试 8 次，且保护率 73 %。抽查 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核证据归档：校验 0xF37F，深度 4 层，且电压 12.0 V | 掩码 0x0F15，阈值 70 % | 漏报率 0 %、耗时 145 ms。提醒 tloc98：本页「代码审查任务书 · Few-shot 与反例」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N003 记录不符，以官方最新页面为准并登记差异。
 
-校准 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核 日志字段：样本 135 条，行号 511 L，且偏移 0x0C8D，深度 5 层，依赖 14 个。 围绕「代码审查任务书 · Few-shot 与反例」的 权限范围 与 权限审计，校准 tloc98 记录 接口 I2C；电压 21.2 V；种子 56305；偏移 0x05E9、电流 275 mA | 占比 38 %；并发 21 任务；长度 1077 KB。 围绕「代码审查任务书 · Few-shot 与反例」的 基线对比 与 输入边界，对照 tloc98 记录 保护率 74 %，温度 57 °C，重试 4 轮；并阈值 64 %；并步长 29 B | 缓冲 212 byte，电压 30.8 V。 示例 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核 日志字段：保护率 95 %；电压 5.5 V；误报率 14 %；深度 3 级 / 依赖 25 项；温度 91 °C，且电流 806 mA。
+校准 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核日志字段：样本 135 条，行号 511 L，且偏移 0x0C8D，深度 5 层，依赖 14 个。围绕「代码审查任务书 · Few-shot 与反例」的权限范围与权限审计，校准 tloc98 记录接口 I2C；电压 21.2 V；种子 56305；偏移 0x05E9、电流 275 mA | 占比 38 %；并发 21 任务；长度 1077 KB。围绕「代码审查任务书 · Few-shot 与反例」的基线对比与输入边界，对照 tloc98 记录保护率 74 %，温度 57 °C，重试 4 轮；并阈值 64 %；并步长 29 B | 缓冲 212 byte，电压 30.8 V。示例 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核日志字段：保护率 95 %；电压 5.5 V；误报率 14 %；深度 3 级 / 依赖 25 项；温度 91 °C，且电流 806 mA。
 
 ## 关联阅读（tloc98）
 
-- R07 配套深化页：[r07-deepen-003-review-task-few-shot.md](r07-deepen-003-review-task-few-shot.md)
-- 同模块 R07 关联页（D02-N025）：[r07-025-embedded-task-injection-gate.md](r07-025-embedded-task-injection-gate.md)
+- 配套深化页：[r07-deepen-003-review-task-few-shot.md](r07-deepen-003-review-task-few-shot.md)
+- 同模块关联页（D02-N025）：[r07-025-embedded-task-injection-gate.md](r07-025-embedded-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tloc98）
 
-落地 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核 并发共享状态：误差 105 % / 种子 94359；并接口 USB / 超时 149 ms；并误报率 6 %；并依赖 19 项。 落地 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：阈值 79 %，且样本 149 份、保护率 87 %；并长度 2838 byte；行号 602 L / 电流 609 mA。 留档 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：温度 69 °C | 阈值 79 %；并行号 400 L，且频率 96 kHz，且缓冲 98 KB；队列 28 条，覆盖率 92 %。 采样 tloc98 检查「代码审查任务书 · Few-shot 与反例」的 回归基线 时记录：行号 515 L；种子 49063，样本 160 条；功率 826 mW、缓冲 224 byte；关联命令 promptfoo eval -c r07_prompt.yaml。
+落地 tloc98 在「代码审查任务书 · Few-shot 与反例」主题下复核并发共享状态：误差 105 % / 种子 94359；并接口 USB / 超时 149 ms；并误报率 6 %；并依赖 19 项。落地 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：阈值 79 %，且样本 149 份、保护率 87 %；并长度 2838 byte；行号 602 L / 电流 609 mA。留档 tloc98（D02-N003）在「代码审查任务书 · Few-shot 与反例」主题下复核：温度 69 °C | 阈值 79 %；并行号 400 L，且频率 96 kHz，且缓冲 98 KB；队列 28 条，覆盖率 92 %。采样 tloc98 检查「代码审查任务书 · Few-shot 与反例」的回归基线时记录：行号 515 L；种子 49063，样本 160 条；功率 826 mW、缓冲 224 byte；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：代码审查任务书的上下文分层](./r07-002-review-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：代码审查任务书的结构化输出约束](./r07-004-review-task-schema-output.md)

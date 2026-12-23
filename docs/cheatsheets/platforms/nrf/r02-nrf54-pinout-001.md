@@ -1,18 +1,16 @@
 ---
-title: "nRF54 引脚映射速查表：GPIO 输入输出与上下拉（nRF54L15 DK · R02-001）"
-description: "nRF54 引脚映射速查表：GPIO 输入输出与上下拉；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF54 引脚映射速查表：GPIO 输入输出与上下拉（nRF54L15 DK）"
+description: "nRF54 引脚映射速查表：GPIO 输入输出与上下拉；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
   - "series/nrf54"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf54"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L15 DK / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 引脚映射速查表：GPIO 输入输出与上下拉（nRF54L15 DK · R02-001）
+# nRF54 引脚映射速查表：GPIO 输入输出与上下拉（nRF54L15 DK）
 
-> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,14 +40,14 @@ sources:
 2. **GPIO 输入输出与上下拉｜复用与方向设置机制**：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR、GPIOTE_CONFIG[n]（nRF54 系列新实例） 决定引脚方向与复用；GPIO 低功耗唤醒运用 SENSE/LATCH 类机制（按型号 PS）；nRF54 系列（尤其 L 系列）运用新一代外设架构：GPIOTE/DPPIC/GRTC 寄存器按 nRF54 系列定义，旧版 SDK 驱动代码不能直接复用。本篇焦点资源为 SPIM SCK/MOSI/MISO/CS 引脚，需与 SAADC AIN 引脚（按封装） 一并查验是否共享同一端口/定时器/中断组。
 3. **GPIO 输入输出与上下拉 / 中断/定时器/PWM 引脚**：Cortex-M33 NVIC 16 级 + TrustZone（nRF54L15）；定时器资源：nRF54L15：GRTC（Global Real-Time Counter，低功耗全局计数器）作为主低功耗时基 + TIMER 实例（16/24/32-bit）；PWM 资源：nRF54 系列无独立硬 PWM 外设（按产品规格）。常用向量/通道参考 UARTE0_IRQn、SPIM00_IRQn，输出引脚以复用表与板级图为准。
 4. **电源、复位与启动边界 · GPIO 输入输出与上下拉**：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD）；重点引脚（含复位/启动相关）NFC 天线引脚（按型号是否支持）、SWDIO/SWCLK 调试；上电默认电平、strapping/BOOT 与外部上下拉冲突是「GPIO 输入输出与上下拉」的首要排查项。
-5. **GPIO 电气与驱动能力（GPIO 输入输出与上下拉）**：设置前查验 SPIM SCK/MOSI/MISO/CS 引脚 的输入阈值/输出电流/上下拉设置；务必以 nrfx 3.10+ / nRF Connect SDK v3.0.x 头文件与 nRF54 Product Specification 为准；GPIO 低功耗唤醒运用 SENSE/LATCH 类机制（按型号 PS）；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
+5. **GPIO 电气与驱动能力（GPIO 输入输出与上下拉）**：设置前查验 SPIM SCK/MOSI/MISO/CS 引脚的输入阈值/输出电流/上下拉设置；务必以 nrfx 3.10+ / nRF Connect SDK v3.0.x 头文件与 nRF54 Product Specification 为准；GPIO 低功耗唤醒运用 SENSE/LATCH 类机制（按型号 PS）；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
 6. **GPIO 输入输出与上下拉｜调试、烧录与启动复用**：调试/烧录接口条件见 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'；RESET 引脚（按 DK） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前查明 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x 的目标设置。
 7. **GPIO 输入输出与上下拉 / 焦点引脚/资源细查**：SPIM SCK/MOSI/MISO/CS 引脚 —— 对照本篇版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 SAADC AIN 引脚（按封装） 组合运用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：SAADC 光敏（按 DK AIN）、双核/多域任务协同（nRF54H20）、按键（GPIOTE 输入事件 + 上拉） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 设计电平与限流。
-9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；低功耗唤醒引脚需来自 GPIO 唤醒/SENSE 设定 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
+9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；低功耗唤醒引脚需来自 GPIO 唤醒/SENSE 设定相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（Seeed XIAO nRF54L15、nRF54L15 DK）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
-12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定 与 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定与 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF54L15 DK · R02-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF54L15 DK · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: SPIM SCK/MOSI/MISO/CS 引脚 */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -78,35 +76,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 nRF54（nRF54L15 DK）的「GPIO 输入输出与上下拉」时，把 SPIM SCK/MOSI/MISO/CS 引脚 作为入口、SAADC AIN 引脚（按封装） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF54（nRF54L15 DK）的「GPIO 输入输出与上下拉」时，把 SPIM SCK/MOSI/MISO/CS 引脚作为入口、SAADC AIN 引脚（按封装） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - TrustZone 非安全访问安全外设触发 SecureFault。
 - 低功耗电流偏高（GRTC/调试器/未用域未关）。
 - NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同）。
-- 电气边界：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD），焦点 SPIM SCK/MOSI/MISO/CS 引脚 的驱动能力/上下拉/耐压按本页数据手册复核，实板异常先断开负载量测。
+- 电气边界：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD），焦点 SPIM SCK/MOSI/MISO/CS 引脚的驱动能力/上下拉/耐压按本页数据手册复核，实板异常先断开负载量测。
 - 版本边界：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
-- 任务 A（nRF54L15 DK）：围绕「GPIO 输入输出与上下拉」在 SPIM SCK/MOSI/MISO/CS 引脚 上搭建最小复验，记录 `west build -b nrf54h20dk/nrf54h20/cpuapp -p` 的输出，并复核 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
-- 任务 B：以 SAADC AIN 引脚（按封装） 作交叉查验，对照 `GRTC_MAIN 计数器/比较通道` 与 `TIMER10_IRQn` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 A（nRF54L15 DK）：围绕「GPIO 输入输出与上下拉」在 SPIM SCK/MOSI/MISO/CS 引脚上搭建最小复验，记录 `west build -b nrf54h20dk/nrf54h20/cpuapp -p` 的输出，并复核 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
+- 任务 B：以 SAADC AIN 引脚（按封装） 作交叉查验，对照 `GRTC_MAIN 计数器/比较通道` 与 `TIMER10_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「west build: board target 错误（nrf54l15dk/nrf54l15/cpuapp）」边界场景，按本篇定位步骤排查并用 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | nRF54 | nRF54L15 DK
+#  复核命令单 | nRF54 | nRF54L15 DK
 # 主题: GPIO 输入输出与上下拉 | 焦点: SPIM SCK/MOSI/MISO/CS 引脚
 nrfutil device list
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-nrf54-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-nrf54-pinout-002.md)
+
+---
+
+**上一篇**：[nRF54 外设/寄存器速查表：ADC/比较器触发与采样寄存器（nRF54H20 DK · R0](./r02-nrf54-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 引脚映射速查表：中断引脚与边沿触发映射（nRF54L15（QFN/USB） · R0](./r02-nrf54-pinout-002.md)

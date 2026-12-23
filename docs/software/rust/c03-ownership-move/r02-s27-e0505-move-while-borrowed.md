@@ -1,16 +1,12 @@
 ---
-title: "C03 所有权与移动 r02-s27：E0505 cannot move out because borrowed 的成因"
-description: "C03 所有权与移动 r02-s27：E0505 cannot move out because borrowed 的成因：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C03 所有权与移动 E0505 cannot move out because borrowed 的成因"
+description: "C03 所有权与移动 r02-s27：E0505 cannot move out because borrowed 的成因：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c03"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C03 所有权与移动 r02-s27：E0505 cannot move out because borrowed 的成因
+# C03 所有权与移动 E0505 cannot move out because borrowed 的成因
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C03 所有权与移动｜类型：主章节｜节号：r02-s27
 
@@ -79,7 +75,7 @@ fn main() {
 }
 ```
 
-示例 1 关注「E0505 cannot move out because borrowed 的成因」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「E0505 cannot move out because borrowed 的成因」预期输出：`tag=r02-027 total=28 max=29 joined=4,15,10,29,23`。 示例中的命名与注释都与「E0505 cannot move out because borrowed 的成因」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 1 关注「E0505 cannot move out because borrowed 的成因」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「E0505 cannot move out because borrowed 的成因」预期输出：`tag=r02-027 total=28 max=29 joined=4,15,10,29,23`。示例中的命名与注释都与「E0505 cannot move out because borrowed 的成因」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ### 示例 2：对比示例：验证「E0505 cannot move out because borrowed 的成因」的边界与输出
 
@@ -97,7 +93,7 @@ fn main() {
 }
 ```
 
-下面这段示例把「E0505 cannot move out because borrowed 的成因」的关键步骤压缩到最小范围，运行后可对照预期结果检查理解。 「E0505 cannot move out because borrowed 的成因」预期输出：`picked=r02-027-primary len=15`。 若「E0505 cannot move out because borrowed 的成因」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
+下面这段示例把「E0505 cannot move out because borrowed 的成因」的关键步骤压缩到最小范围，运行后可对照预期结果检查理解。「E0505 cannot move out because borrowed 的成因」预期输出：`picked=r02-027-primary len=15`。若「E0505 cannot move out because borrowed 的成因」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
 
 ### 示例 3：命令行核验与复现：E0505 cannot move out because borrowed 的成因
 
@@ -107,7 +103,7 @@ rustc --edition 2024 --crate-name check_r02_027 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 采用依赖精简的写法展示「E0505 cannot move out because borrowed 的成因」，便于把注意力集中在规则本身与输出变化上。 「E0505 cannot move out because borrowed 的成因」执行提示：`「E0505 cannot move out because borrowed 的成因」的 cargo check 退出码 0，edition 2024 下无错误`。 运行后建议记录「E0505 cannot move out because borrowed 的成因」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
+示例 3 采用依赖精简的写法展示「E0505 cannot move out because borrowed 的成因」，便于把注意力集中在规则本身与输出变化上。「E0505 cannot move out because borrowed 的成因」执行提示：`「E0505 cannot move out because borrowed 的成因」的 cargo check 退出码 0，edition 2024 下无错误`。运行后建议记录「E0505 cannot move out because borrowed 的成因」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
 
 ## 三、常见坑与编译错误
 
@@ -127,7 +123,7 @@ rustc --edition 2024 --crate-name check_r02_027 --emit=metadata -
 
 概念题：判断下列说法是否正确并说明理由——「只要记住语法就能安全使用 E0505 cannot move out because borrowed 的成因」。
 
-参考答案：该说法不完整，E0505 cannot move out because borrowed 的成因 需要结合编译期规则、运行时行为与工具链版本判断，绑定被 move 后原变量处于未初始化状态，编译器用 E0382 阻止读取，但在重新赋值后该绑定可以恢复使用，只背语法容易忽略边界与报错线索。
+参考答案：该说法不完整，E0505 cannot move out because borrowed 的成因需要结合编译期规则、运行时行为与工具链版本判断，绑定被 move 后原变量处于未初始化状态，编译器用 E0382 阻止读取，但在重新赋值后该绑定可以恢复使用，只背语法容易忽略边界与报错线索。
 
 ### 练习 2（概念）
 
@@ -143,7 +139,7 @@ rustc --edition 2024 --crate-name check_r02_027 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-综合任务：把「E0505 cannot move out because borrowed 的成因」融入一个命令行小工具或固件状态模块，要求输出结构化结果、至少处理一种错误输入，并提供可以重复执行的验收命令。 参考答案与验收标准：先为「E0505 cannot move out because borrowed 的成因」写失败复现并保留报错文本，再小步修复问题，通过标准包括错误消失、行为符合预期、没有引入额外不安全代码，且原因说明可以复述。 可参考「E0505 cannot move out because borrowed 的成因」的事实：栈帧里的局部绑定离开作用域时按声明逆序销毁，堆上的 String 与 Vec 由栈上的胖指针指向独立缓冲区。
+综合任务：把「E0505 cannot move out because borrowed 的成因」融入一个命令行小工具或固件状态模块，要求输出结构化结果、至少处理一种错误输入，并提供可以重复执行的验收命令。参考答案与验收标准：先为「E0505 cannot move out because borrowed 的成因」写失败复现并保留报错文本，再小步修复问题，通过标准包括错误消失、行为符合预期、没有引入额外不安全代码，且原因说明可以复述。可参考「E0505 cannot move out because borrowed 的成因」的事实：栈帧里的局部绑定离开作用域时按声明逆序销毁，堆上的 String 与 Vec 由栈上的胖指针指向独立缓冲区。
 
 **自检清单**：(1) 写清「E0505 cannot move out because borrowed 的成因」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「E0505 cannot move out because borrowed 的成因」示例对照预期输出并记录工具链版本与命令；(3) 检查「E0505 cannot move out because borrowed 的成因」是否触发常见编译错误或运行时边界并补测试；(4) 确认「E0505 cannot move out because borrowed 的成因」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「E0505 cannot move out because borrowed 的成因」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -162,3 +158,7 @@ rustc --edition 2024 --crate-name check_r02_027 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「E0505 cannot move out because borrowed 的成因」参考 The Rust Programming Language: What Is Ownership（doc.rust-lang.org/book/ch04-01-what-is-ownership.html，核验日期 2026-12-16）、Rust Reference: Destructors（doc.rust-lang.org/reference/destructors.html，核验日期 2026-12-16）、std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）。「E0505 cannot move out because borrowed 的成因」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C03 所有权与移动 E0382 use of moved value 的阅读与修复](./r02-s26-e0382-moved-value.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C03 所有权与移动 E0507 与 E0509 从借用或 Drop 类型中移出](./r02-s28-e0507-e0509-move-out.md)

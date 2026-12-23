@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（MSP-EXP430G2ET（MSP430G2553） · R03-001）"
-description: "MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令；适用 MSP-EXP430G2ET（MSP430G2553） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（MSP-EXP430G2ET（MSP430G2553））"
+description: "MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令；适用 MSP-EXP430G2ET（MSP430G2553） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430g2"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430g2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP-EXP430G2ET（MSP430G2553） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（MSP-EXP430G2ET（MSP430G2553） · R03-001）
+# MSP430G2 LaunchPad 工具链命令速查表：SPI 错误日志与寄存器 dump 命令（MSP-EXP430G2ET（MSP430G2553））
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP-EXP430G2ET（MSP430G2553））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP-EXP430G2ET（MSP430G2553））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 错误日志与寄存器 dump 命令） | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 | R03-001 焦点: P1.4（按键 S1/UCA0RXD/UCA0SOMI/A4）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 错误日志与寄存器 dump 命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2 | R03-001 焦点: P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 错误日志与寄存器 dump 命令） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2 | R03-001 焦点: P1.7（TA0.2/UCB0SDA/UCB0SIMO/A7）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 错误日志与寄存器 dump 命令） | `mspdebug rf2500 'prog firmware.elf'` | TI MSP430 GCC 14.2 | R03-001 焦点: P1.5 UCA0CLK / P1.6 UCB0SIMO / P1.7 UCB0SOMI（SPI 示例）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 错误日志与寄存器 dump 命令） | `mspdebug rf2500 'erase'` | TI MSP430 GCC 14.2 | R03-001 焦点: P1.4/P1.5 复用 UCA0 引脚；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 错误日志与寄存器 dump 命令） | `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 | 焦点: P1.4（按键 S1/UCA0RXD/UCA0SOMI/A4）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 错误日志与寄存器 dump 命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2 | 焦点: P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 错误日志与寄存器 dump 命令） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2 | 焦点: P1.7（TA0.2/UCB0SDA/UCB0SIMO/A7）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 错误日志与寄存器 dump 命令） | `mspdebug rf2500 'prog firmware.elf'` | TI MSP430 GCC 14.2 | 焦点: P1.5 UCA0CLK / P1.6 UCB0SIMO / P1.7 UCB0SOMI（SPI 示例）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 错误日志与寄存器 dump 命令） | `mspdebug rf2500 'erase'` | TI MSP430 GCC 14.2 | 焦点: P1.4/P1.5 复用 UCA0 引脚；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-001 · MSP430G2 LaunchPad · SPI 工具链 | 核验日期 2026-12-16
+#  · MSP430G2 LaunchPad · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
@@ -73,12 +71,12 @@ msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
 mspdebug rf2500 'erase'
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R03-001 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 MSP430G2 LaunchPad（MSP-EXP430G2ET（MSP430G2553））的「SPI 错误日志与寄存器 dump 命令」场景，先锁定焦点资源 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c 与 msp430-size firmware.elf，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 MSP430G2 LaunchPad（MSP-EXP430G2ET（MSP430G2553））的「SPI 错误日志与寄存器 dump 命令」场景，先锁定焦点资源 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c 与 msp430-size firmware.elf，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-001 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI 错误日志与寄存器 dump 命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（MSP-EXP430G2ET（MSP430G2553））：围绕「SPI 错误日志与寄存器 dump 命令」在 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c 上搭建最小测试，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并复核 `UCB0CTL1` 的读回值。
-- 任务 B：以 msp430-size firmware.elf 作交叉排查，对照 `UCA0CTL0` 与 `P1.1（TA0.1/UCA0RXD/A1）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 msp430-size firmware.elf 作交叉排查，对照 `UCA0CTL0` 与 `P1.1（TA0.1/UCA0RXD/A1）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CS 未由 GPIO 控制/未拉低」边界场景，按本页定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP-EXP430G2ET（MSP430G2553）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 MSP-EXP430G2ET（MSP430G2553）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | MSP430G2 LaunchPad | MSP-EXP430G2ET（MSP430G2553）
+#  复核命令单 | MSP430G2 LaunchPad | MSP-EXP430G2ET（MSP430G2553）
 # 主题: SPI 错误日志与寄存器 dump 命令 | 总线: SPI | 焦点: msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P1.5 UCA0CLK / P1.6 UCB0SIMO / P1.7 UCB0SOMI（SPI 示例）；P1.1（TA0.1/UCA0RXD/A1） | msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c / msp430-size firmware.elf 复用与电平核对 | R03-001-P214 |
-| 寄存器与标志 | UCA0RXBUF / UCB0CTL1 | 示例地址 0x3C；按 MSP430G2553 Datasheet SLAS735 读回 | R03-001-R706 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T434 |
-| 错误注入与恢复 | UCB0/UCA0 中断标志未清导致传输阻塞 | 轮询超时 25 ms；清标志后重试并记录波形 | R03-001-E133 |
-| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP-EXP430G2ET（MSP430G2553）；保留日志/抓包/寄存器读回 | R03-001-C492 |
+| 本页引脚组合 | P1.5 UCA0CLK / P1.6 UCB0SIMO / P1.7 UCB0SOMI（SPI 示例）；P1.1（TA0.1/UCA0RXD/A1） | msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c / msp430-size firmware.elf 复用与电平核对 | |
+| 寄存器与标志 | UCA0RXBUF / UCB0CTL1 | 示例地址 0x3C；按 MSP430G2553 Datasheet SLAS735 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | UCB0/UCA0 中断标志未清导致传输阻塞 | 轮询超时 25 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug rf2500 'prog firmware.elf'` | MSP-EXP430G2ET（MSP430G2553）；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P1.5 UCA0CLK / P1.6 UCB0SIMO / P1.7 UCB0SOMI（SPI 示例） → UCA0RXBUF → UCB0/UCA0 中断标志未清导致传输阻塞 → `mspdebug rf2500 'prog firmware.elf'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-msp430g2-spi-7974；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xE8 0x6B 0x7B 0x3F` | SPI 命令/回读字节比对 | R03-001-V319 |
-| V2 | `0x9F 0x9A 0x17 0xDA 0xF5` | SPI 命令/回读字节比对 | R03-001-V421 |
-| V3 | `0x9F 0x25 0x75 0xFB 0xA5` | SPI 命令/回读字节比对 | R03-001-V427 |
-| V4 | `0x9F 0x3A 0x29 0x7A 0xC0` | SPI 命令/回读字节比对 | R03-001-V359 |
-| V5 | `0x9F 0x9F 0x97 0xF1 0xC3` | SPI 命令/回读字节比对 | R03-001-V793 |
-| V6 | `0x9F 0xFD 0xC7 0x8B 0xF3` | SPI 命令/回读字节比对 | R03-001-V701 |
-| V7 | `0x9F 0x7C 0xAF 0xBD 0xD7` | SPI 命令/回读字节比对 | R03-001-V557 |
-| V8 | `0x9F 0x23 0xBD 0x9C 0xE2` | SPI 命令/回读字节比对 | R03-001-V327 |
+| V1 | `0x9F 0xE8 0x6B 0x7B 0x3F` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x9A 0x17 0xDA 0xF5` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x25 0x75 0xFB 0xA5` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x3A 0x29 0x7A 0xC0` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x9F 0x97 0xF1 0xC3` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xFD 0xC7 0x8B 0xF3` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x7C 0xAF 0xBD 0xD7` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x23 0xBD 0x9C 0xE2` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3C; SPEED=300000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=25
-echo 'R03-001 spi msp430g2 054627'
+echo ' spi msp430g2 054627'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 spi msp430g2 054627'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-msp430g2-toolchain-002.md)
-- [上一轮同类速查表 R02](./r02-msp430g2-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r03-msp430g2-toolchain-002.md)
+- [上一轮同类速查表](./r02-msp430g2-toolchain-001.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 移植/验证速查表：从 MSP430FR59xx 迁到 MS](./r03-msp430g2-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 工具链命令速查表：UART 串口工具与波特率测试命令（MS](./r03-msp430g2-toolchain-002.md)

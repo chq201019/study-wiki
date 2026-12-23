@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：同步阻塞调用改异步——兼容层拆除与证据复核"
-description: "深化重构·兼容层拆除：同步阻塞调用改异步（并发与异步模型迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "concurrency-migrate", "sync-to-async", "deepen"]
+title: "深化重构：同步阻塞调用改异步——兼容层拆除与证据复核"
+description: "深化重构·兼容层拆除：同步阻塞调用改异步（并发与异步模型迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "concurrency-migrate", "sync-to-async"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-101-concurrency-migrate-sync-to-async.md"
 refactor_group: "并发与异步模型迁移"
 refactor_kind: "并发与异步模型迁移"
@@ -22,9 +20,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：同步阻塞调用改异步——兼容层拆除与证据复核
+# 深化重构：同步阻塞调用改异步——兼容层拆除与证据复核
 
-演练 onxc69 检查时采样 帧率 45 fps，且覆盖率 65 %、耗时 262 ms / 电压 11.4 V；掩码 0xC7C9、种子 88706，分辨率 x240，关联项 版本核验。 登记 onxc69 锁定 步长 3738 byte；电流 1990 mA，漏报率 5 %；功率 75 mW 并回写 权限审计。 拆解 onxc69 锁定 重试 7 轮，且误差 85 ppm / 功率 1784 mW；另用例 72 个；另误报率 20 % | 温度 56 °C、超时 102 ms 并回写 证据归档。
+演练 onxc69 检查时采样帧率 45 fps，且覆盖率 65 %、耗时 262 ms / 电压 11.4 V；掩码 0xC7C9、种子 88706，分辨率 x240，关联项版本核验。登记 onxc69 锁定步长 3738 byte；电流 1990 mA，漏报率 5 %；功率 75 mW 并回写权限审计。拆解 onxc69 锁定重试 7 轮，且误差 85 ppm / 功率 1784 mW；另用例 72 个；另误报率 20 % | 温度 56 °C、超时 102 ms 并回写证据归档。
 
 ## 适用范围与核验口径（onxc69）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 onxc69 锁定 地址 0x5000E554，同时并发 13 任务 / 采样率 19 Hz，且校验 0xC188；温度 46 °C，掩码 0xB766 并回写 配置默认值。 回归 onxc69 对 配置默认值 设置阈值并记录 耗时 211 ms / 并发 17 通道 / 电压 5.9 V；另覆盖率 95 %。 核对 onxc69 围绕 帧缓冲对齐 与 性能基线 核对：样本 116 帧 / 电压 23.2 V；并阈值 47 % / 种子 62304；深度 2 层，且漏报率 4 %。
+留档 onxc69 锁定地址 0x5000E554，同时并发 13 任务 / 采样率 19 Hz，且校验 0xC188；温度 46 °C，掩码 0xB766 并回写配置默认值。回归 onxc69 对配置默认值设置阈值并记录耗时 211 ms / 并发 17 通道 / 电压 5.9 V；另覆盖率 95 %。核对 onxc69 围绕帧缓冲对齐与性能基线核对：样本 116 帧 / 电压 23.2 V；并阈值 47 % / 种子 62304；深度 2 层，且漏报率 4 %。
 
 ## 核心要点（8 条）（onxc69）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D101） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D101） |
 
-标注 onxc69 围绕 输出格式 与 分步提交 核对：地址 0x50018804，样本 443 组，误报率 19 %，且步长 1380 byte，误差 5 %；并依赖 8 项；分辨率 x800。 以 D08-D101 onxc69 为基线，特性开关 需满足 功率 1641 mW；误报率 1 %，同时地址 0x4000B764；分辨率 x240，深度 5 级。 核对 D08-D101 onxc69 的 错误路径 结论：耗时 449 ms、校验 0xB615；用例 77 条，且覆盖率 67 % / 版本 v7.9.1。
+标注 onxc69 围绕输出格式与分步提交核对：地址 0x50018804，样本 443 组，误报率 19 %，且步长 1380 byte，误差 5 %；并依赖 8 项；分辨率 x800。以 D08-D101 onxc69 为基线，特性开关需满足功率 1641 mW；误报率 1 %，同时地址 0x4000B764；分辨率 x240，深度 5 级。核对 D08-D101 onxc69 的错误路径结论：耗时 449 ms、校验 0xB615；用例 77 条，且覆盖率 67 % / 版本 v7.9.1。
 
 ```diff
 @@ worker.py @@
@@ -75,12 +73,12 @@ sources:
 +     metrics.inc("fetch_timeout")
 +     raise
 + # 取消路径必须关闭连接并释放缓冲区
-# R08 重构迁移：D08-D101 | 主题 同步阻塞调用改异步 | 批次 并发与异步模型迁移 | 样本 91 | 阈值 68% | 复核角度：兼容层拆除
+#  重构迁移：D08-D101 | 主题 同步阻塞调用改异步 | 批次 并发与异步模型迁移 | 样本 91 | 阈值 68% | 复核角度：兼容层拆除
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：同步阻塞调用改异步（D08-D101）
+#  测试保护网与双轨验证：同步阻塞调用改异步（D08-D101）
 set -euo pipefail
 git rev-parse HEAD > reports/concurrency-migrate-sync-to-async-compat-removal_baseline.txt
 pytest -q -k sync_to_async_91 --junitxml=reports/concurrency-migrate-sync-to-async-compat-removal_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D101"
 ```
 
 ```yaml
-# R08 回滚方案：同步阻塞调用改异步（D08-D101）
+#  回滚方案：同步阻塞调用改异步（D08-D101）
 rollback:
   flag: "feature_flag_sync_to_async"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（onxc69）
 
-- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 同步阻塞调用改异步；页面类型 独立深化；核验日期 2026-12-17（0x0A32 / 0x40020FC0 / 65 ms / 3.0 V / I2S / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 68 MHz / 58 mA / 80 mW / 53 ppm / 70 °C / 21 bit / 68 byte / 164 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D101）
+- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 同步阻塞调用改异步；页面类型独立深化；核验日期 2026-12-17（0x0A32 / 0x40020FC0 / 65 ms / 3.0 V / I2S / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 68 MHz / 58 mA / 80 mW / 53 ppm / 70 °C / 21 bit / 68 byte / 164 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D101）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 91 条，记录 reports/concurrency-migrate-sync-to-async-compat-removal_before.xml（0x0E98 / 0x40028B1C / 78 ms / 3.1 V / GPIO / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 69 MHz / 61 mA / 87 mW / 54 ppm / 75 °C / 22 bit / 69 byte / 165 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D101）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x014B / 0x40039F0C / 91 ms / 3.2 V / CAN / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 54 KB / 70 MHz / 64 mA / 94 mW / 55 ppm / 80 °C / 23 bit / 70 byte / 166 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D101）
 - **事实 4：** 双轨验证：比对 45 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0DA2 / 0x40019E88 / 104 ms / 3.3 V / PDM / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 71 MHz / 67 mA / 101 mW / 56 ppm / 85 °C / 24 bit / 71 byte / 167 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D101）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E075 / 128 MHz / 127 ms / 3.3 V / 75% / 181 KB / 48 kHz / 16 bit / R08-D08 / E0780 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E075 / 128 MHz / 127 ms / 3.3 V / 75% / 181 KB / 48 kHz / 16 bit / E0780 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（onxc69）
 
-按 D08-D101 onxc69 口径，分步提交 给出 误差 178 % | 阈值 46 %；帧率 18 fps；另超时 1322 ms | 并发 23 通道。 核对 D08-D101 onxc69 的 并发共享状态 结论：行号 62 L | 地址 0x2000B394，耗时 207 ms；并深度 7 层；种子 62496。 以 D08-D101 onxc69 为基线，特性开关 需满足 种子 70698 / 样本 526 组，电压 35.6 V；温度 56 °C，同时并发 5 任务；误差 22 ppm。
+按 D08-D101 onxc69 口径，分步提交给出误差 178 % | 阈值 46 %；帧率 18 fps；另超时 1322 ms | 并发 23 通道。核对 D08-D101 onxc69 的并发共享状态结论：行号 62 L | 地址 0x2000B394，耗时 207 ms；并深度 7 层；种子 62496。以 D08-D101 onxc69 为基线，特性开关需满足种子 70698 / 样本 526 组，电压 35.6 V；温度 56 °C，同时并发 5 任务；误差 22 ppm。
 
-抽检 onxc69 对「深化重构·兼容层拆除：同步阻塞调用改异步（并发与异步模型」做 日志字段 抽检：偏移 0x07BA，并发 23 任务；分辨率 x800；步长 3767 byte / 依赖 35 项。 在权限审计步骤中，抽查 onxc69 先固定 分辨率 x800；另总线 DMA / 校验 0x8F10；端口 :3000，误差 44 ppm 再登记 双轨验证。 口径 onxc69 提示：「深化重构·兼容层拆除：同步阻塞调用改异步（并发与异步模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D101）。
+抽检 onxc69 对「深化重构·兼容层拆除：同步阻塞调用改异步（并发与异步模型」做日志字段抽检：偏移 0x07BA，并发 23 任务；分辨率 x800；步长 3767 byte / 依赖 35 项。在权限审计步骤中，抽查 onxc69 先固定分辨率 x800；另总线 DMA / 校验 0x8F10；端口 :3000，误差 44 ppm 再登记双轨验证。口径 onxc69 提示：「深化重构·兼容层拆除：同步阻塞调用改异步（并发与异步模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D101）。
 
-复核 onxc69 检查时采样 误差 95 ppm，且电流 2006 mA；耗时 234 ms | 覆盖率 63 %，阈值 71 %，关联项 证据归档。 溯源 onxc69 将 输出格式、特性开关 与 总线 DMA；频率分频 196，同时超时 321 ms，漏报率 4 % | 覆盖率 62 % 并列比对。
+复核 onxc69 检查时采样误差 95 ppm，且电流 2006 mA；耗时 234 ms | 覆盖率 63 %，阈值 71 %，关联项证据归档。溯源 onxc69 将输出格式、特性开关与总线 DMA；频率分频 196，同时超时 321 ms，漏报率 4 % | 覆盖率 62 % 并列比对。
 
 - 本页属于 D08 AI 辅助重构与迁移的并发与异步模型迁移，主题「同步阻塞调用改异步 / 并发与异步模型迁移」，记录号 D08-D101，样本 91 条（D08-D101 / 样本 68 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「兼容层拆除」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-101-concurrency-migrate-sync-to-async.md（D08-D101 / 样本 85 / 阈值 78% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（onxc69）
 
-- R08 基础页：[r08-101-concurrency-migrate-sync-to-async.md](r08-101-concurrency-migrate-sync-to-async.md)
-- 同模块 R08 关联页（D08-N008）：[r08-008-behavior-keep-inline-temporary.md](r08-008-behavior-keep-inline-temporary.md)
+- 基础页：[r08-101-concurrency-migrate-sync-to-async.md](r08-101-concurrency-migrate-sync-to-async.md)
+- 同模块关联页（D08-N008）：[r08-008-behavior-keep-inline-temporary.md](r08-008-behavior-keep-inline-temporary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（onxc69）
@@ -219,3 +217,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：日志文件格式升级与读取兼容——性能回归与证据复核](./r08-deepen-100-d08-log-format-v2-perf-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：线程池到事件循环迁移——双轨比对与证据复核](./r08-deepen-102-d08-threadpool-to-eventloop-dual-run-compare.md)

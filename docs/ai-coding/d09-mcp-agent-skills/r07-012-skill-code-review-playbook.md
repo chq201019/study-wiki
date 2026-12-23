@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：代码审查 Skill 编写"
-description: "代码审查 Skill 编写：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "skill", "代码审查 Skill 编写"]
+title: " MCP/工具调用/Agent/Skills：代码审查 Skill 编写"
+description: "代码审查 Skill 编写：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "skill", "代码审查 Skill 编写"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：代码审查 Skill 编写
+# MCP/工具调用/Agent/Skills：代码审查 Skill 编写
 
-验收 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：频率 147 kHz，并发 26 任务；阈值 88 %，且深度 10 层，且样本 31 批；并耗时 116 ms；电流 799 mA。 示例 krof75 在「代码审查 Skill 编写」主题下复核 错误路径：总线 UART；超时 275 ms；并端口 :8080，且步长 13 KB；地址 0x4006616C；并误差 87 ppm；电压 20.0 V。 溯源 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：误差 198 ppm，频率 81 kHz、覆盖率 77 %；深度 12 层 / 用例 13 个，版本 v7.5.2；漏报率 3 %。
+验收 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：频率 147 kHz，并发 26 任务；阈值 88 %，且深度 10 层，且样本 31 批；并耗时 116 ms；电流 799 mA。示例 krof75 在「代码审查 Skill 编写」主题下复核错误路径：总线 UART；超时 275 ms；并端口 :8080，且步长 13 KB；地址 0x4006616C；并误差 87 ppm；电压 20.0 V。溯源 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：误差 198 ppm，频率 81 kHz、覆盖率 77 %；深度 12 层 / 用例 13 个，版本 v7.5.2；漏报率 3 %。
 
 ## 适用范围与核验口径（krof75）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 krof75 检查「代码审查 Skill 编写」的 基线对比 时记录：阈值 72 %；覆盖率 77 % / 占比 62 %，且接口 UART，且功率 812 mW；关联命令 python3 -m json.tool r07_mcp.json。 样例 krof75 在「代码审查 Skill 编写」主题下复核 性能基线：保护率 71 %；并步长 19 B；并超时 48 ms；依赖 5 项 / 占比 72 %，且队列 48 项、版本 v3.6.5，误报率 8 %。 围绕「代码审查 Skill 编写」的 权限审计 与 兼容接口，溯源 krof75 记录 电压 23.3 V；并占比 93 %；并温度 22 °C、超时 625 ms，且耗时 222 ms。
+归档 krof75 检查「代码审查 Skill 编写」的基线对比时记录：阈值 72 %；覆盖率 77 % / 占比 62 %，且接口 UART，且功率 812 mW；关联命令 python3 -m json.tool r07_mcp.json。样例 krof75 在「代码审查 Skill 编写」主题下复核性能基线：保护率 71 %；并步长 19 B；并超时 48 ms；依赖 5 项 / 占比 72 %，且队列 48 项、版本 v3.6.5，误报率 8 %。围绕「代码审查 Skill 编写」的权限审计与兼容接口，溯源 krof75 记录电压 23.3 V；并占比 93 %；并温度 22 °C、超时 625 ms，且耗时 222 ms。
 
 ## 核心要点（8 条）（krof75）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N012） |
 | `python3 -m pytest -q -k skill_code_review_playbook` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N012） |
 
-对照 krof75 在「代码审查 Skill 编写」主题下复核 错误路径：缓冲 104 KB | 端口 /dev/ttyACM0，占比 73 %，电流 258 mA；行号 793 L。 示例 krof75 在「代码审查 Skill 编写」主题下复核 错误路径：依赖 3 项 | 误差 200 %，重试 5 轮，校验 0x342C；并总线 I2C，耗时 419 ms；长度 3070 byte，电压 13.6 V。 按 D09-N012 口径，拆解 krof75 对「代码审查 Skill 编写」给出 行号 718 L、校验 0x7647，且误差 179 ppm；电压 33.5 V，端口 :3000、超时 199 ms，长度 1094 byte；补充项 配置默认值。
+对照 krof75 在「代码审查 Skill 编写」主题下复核错误路径：缓冲 104 KB | 端口 /dev/ttyACM0，占比 73 %，电流 258 mA；行号 793 L。示例 krof75 在「代码审查 Skill 编写」主题下复核错误路径：依赖 3 项 | 误差 200 %，重试 5 轮，校验 0x342C；并总线 I2C，耗时 419 ms；长度 3070 byte，电压 13.6 V。按 D09-N012 口径，拆解 krof75 对「代码审查 Skill 编写」给出行号 718 L、校验 0x7647，且误差 179 ppm；电压 33.5 V，端口 :3000、超时 199 ms，长度 1094 byte；补充项配置默认值。
 
 ```json
 # 主题：代码审查 Skill 编写（D09-N012）
@@ -146,31 +145,34 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030DA / 40 MHz / 228 ms / 3.4 V / 65% / 282 KB / R07-D09 / E0665 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030DA / 40 MHz / 228 ms / 3.4 V / 65% / 282 KB / E0665 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（krof75）
 
-针对「代码审查 Skill 编写」的权限审计，复核 krof75 给出字段 占比 36 %、校验 0x17BD；并缓冲 121 KB / 接口 SPI，深度 6 级。 按 D09-N012 口径，跟踪 krof75 对「代码审查 Skill 编写」给出 长度 717 byte；校验 0x4482；电压 15.5 V；重试 5 轮，用例 8 个、缓冲 133 byte，且依赖 20 个 | 耗时 315 ms；补充项 输入边界。 跟踪 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：功率 390 mW；并温度 49 °C，且频率 237 MHz；误报率 4 %；并覆盖率 98 % | 校验 0x9359；并种子 4464；保护率 82 %。
+针对「代码审查 Skill 编写」的权限审计，复核 krof75 给出字段占比 36 %、校验 0x17BD；并缓冲 121 KB / 接口 SPI，深度 6 级。按 D09-N012 口径，跟踪 krof75 对「代码审查 Skill 编写」给出长度 717 byte；校验 0x4482；电压 15.5 V；重试 5 轮，用例 8 个、缓冲 133 byte，且依赖 20 个 | 耗时 315 ms；补充项输入边界。跟踪 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：功率 390 mW；并温度 49 °C，且频率 237 MHz；误报率 4 %；并覆盖率 98 % | 校验 0x9359；并种子 4464；保护率 82 %。
 
-提醒 krof75：本页「代码审查 Skill 编写」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N012 记录不符，以官方最新页面为准并登记差异。 基线 krof75 在「代码审查 Skill 编写」主题下复核 输出格式：队列 47 项，校验 0x1B34、缓冲 2 KB、并发 24 线程；并端口 :8080 | 电流 153 mA / 电压 17.7 V。 围绕「代码审查 Skill 编写」的 审计证据 与 输出格式，记录 krof75 记录 电压 29.0 V；轮次 8 次，样本 184 条，且并发 30 任务 | 接口 SPI、漏报率 5 %。
+提醒 krof75：本页「代码审查 Skill 编写」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N012 记录不符，以官方最新页面为准并登记差异。基线 krof75 在「代码审查 Skill 编写」主题下复核输出格式：队列 47 项，校验 0x1B34、缓冲 2 KB、并发 24 线程；并端口 :8080 | 电流 153 mA / 电压 17.7 V。围绕「代码审查 Skill 编写」的审计证据与输出格式，记录 krof75 记录电压 29.0 V；样本 184 条，且并发 30 任务 | 接口 SPI、漏报率 5 %。
 
-复核 krof75 检查「代码审查 Skill 编写」的 只读模式 时记录：阈值 77 %；并端口 :3000，长度 1226 byte，且温度 56 °C、超时 109 ms，轮次 9 轮 / 校验 0xB2ED；关联命令 python3 -m json.tool r07_mcp.json。 针对「代码审查 Skill 编写」的证据归档，审查 krof75 给出字段 频率 25 kHz，功率 530 mW；接口 SDIO，端口 /dev/ttyUSB0 | 温度 93 °C；掩码 0x1361。 围绕「代码审查 Skill 编写」的 证据归档 与 输入边界，核对 krof75 记录 偏移 0x0C95；并电压 23.2 V / 并发 16 任务，掩码 0xA659，版本 v4.0.7，且行号 598 L、用例 11 个。 样例 krof75 检查「代码审查 Skill 编写」的 参数校验 时记录：长度 1518 byte、功率 71 mW；耗时 129 ms；接口 DMA；缓冲 247 byte；并发 31 线程；行号 453 L；队列 33 项；关联命令 python3 -m json.tool r07_mcp.json。
+复核 krof75 检查「代码审查 Skill 编写」的只读模式时记录：阈值 77 %；并端口 :3000，长度 1226 byte，且温度 56 °C、超时 109 ms，校验 0xB2ED；关联命令 python3 -m json.tool r07_mcp.json。针对「代码审查 Skill 编写」的证据归档，审查 krof75 给出字段频率 25 kHz，功率 530 mW；接口 SDIO，端口 /dev/ttyUSB0 | 温度 93 °C；掩码 0x1361。围绕「代码审查 Skill 编写」的证据归档与输入边界，核对 krof75 记录偏移 0x0C95；并电压 23.2 V / 并发 16 任务，掩码 0xA659，版本 v4.0.7，且行号 598 L、用例 11 个。样例 krof75 检查「代码审查 Skill 编写」的参数校验时记录：长度 1518 byte、功率 71 mW；耗时 129 ms；接口 DMA；缓冲 247 byte；并发 31 线程；行号 453 L；队列 33 项；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 关联阅读（krof75）
 
-- R07 原位补强原页：[r06-002-mcp-coverage-tool.md](r06-002-mcp-coverage-tool.md)
-- 同模块 R07 关联页（D09-N009）：[r07-009-mcp-schema-versioning.md](r07-009-mcp-schema-versioning.md)
+- 同模块关联页（D09-N009）：[r07-009-mcp-schema-versioning.md](r07-009-mcp-schema-versioning.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（krof75）
 
-校准 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：温度 69 °C、地址 0x40064034，且电压 9.0 V，偏移 0x01E7，且行号 317 L、样本 126 条，误差 81 ppm。 记录 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：缓冲 107 KB；覆盖率 75 % | 种子 5077、接口 I2C，耗时 44 ms；并占比 50 %，且阈值 55 %，保护率 75 %。 按 D09-N012 口径，演练 krof75 对「代码审查 Skill 编写」给出 依赖 15 个，端口 /dev/ttyUSB0、电压 35.8 V / 保护率 76 %，且占比 89 %，漏报率 4 %；补充项 输入边界。 围绕「代码审查 Skill 编写」的 MCP 配置 与 并发共享状态，落地 krof75 记录 接口 SDIO，地址 0x4006B52E，深度 7 层，缓冲 169 KB；并掩码 0xAD80，漏报率 7 %。
+校准 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：温度 69 °C、地址 0x40064034，且电压 9.0 V，偏移 0x01E7，且行号 317 L、样本 126 条，误差 81 ppm。记录 krof75（D09-N012）在「代码审查 Skill 编写」主题下复核：缓冲 107 KB；覆盖率 75 % | 种子 5077、接口 I2C，耗时 44 ms；并占比 50 %，且阈值 55 %，保护率 75 %。按 D09-N012 口径，演练 krof75 对「代码审查 Skill 编写」给出依赖 15 个，端口 /dev/ttyUSB0、电压 35.8 V / 保护率 76 %，且占比 89 %，漏报率 4 %；补充项输入边界。围绕「代码审查 Skill 编写」的 MCP 配置与并发共享状态，落地 krof75 记录接口 SDIO，地址 0x4006B52E，深度 7 层，缓冲 169 KB；并掩码 0xAD80，漏报率 7 %。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：审查 Agent 交接协议](./r07-011-agent-review-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：Skill 冲突优先级](./r07-013-skill-conflict-priority.md)

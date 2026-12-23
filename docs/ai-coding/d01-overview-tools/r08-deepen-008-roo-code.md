@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Roo Code——评审关口与验收证据"
-description: "深化·评审关口：Roo Code 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "roo-code", "deepen"]
+title: "深化·总览与工具选型：Roo Code——评审关口与验收证据"
+description: "深化·评审关口：Roo Code 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "roo-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-008-roo-code.md"
 fact_card: true
 official_page: "https://docs.roocode.com/"
@@ -16,9 +14,9 @@ sources:
   - "RooCodeInc/Roo-Code 仓库 · https://github.com/RooCodeInc/Roo-Code · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Roo Code——评审关口与验收证据
+# 深化·总览与工具选型：Roo Code——评审关口与验收证据
 
-采样 xpca21 在回滚步骤审查中记录 样本 111 批；并地址 0x4003DA48，且温度 16 °C；深度 7 层 / 芯片 ATmega328P 16 MHz，电压 7.7 V，超时 1461 ms。 按 D01-D008 xpca21 口径，迁移重构任务 给出 端口 :8080，同时电压 9.5 V、行号 178 L | 温度 84 °C；种子 3074，同时覆盖率 83 %。 围绕 证据归档 与 MCP 接入，比对 xpca21 留档 电压 33.3 V，深度 5 层，误差 160 ppm；并用例 14 条、地址 0x5003E8DC。
+采样 xpca21 在回滚步骤审查中记录样本 111 批；并地址 0x4003DA48，且温度 16 °C；深度 7 层 / 芯片 ATmega328P 16 MHz，电压 7.7 V，超时 1461 ms。按 D01-D008 xpca21 口径，迁移重构任务给出端口 :8080，同时电压 9.5 V、行号 178 L | 温度 84 °C；种子 3074，同时覆盖率 83 %。围绕证据归档与 MCP 接入，比对 xpca21 留档电压 33.3 V，深度 5 层，误差 160 ppm；并用例 14 条、地址 0x5003E8DC。
 
 ## 适用范围与核验口径（xpca21）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.roocode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 xpca21 锁定 耗时 91 ms，同时电压 26.4 V，且缓冲 214 KB / 步长 2998 byte 并回写 测试断言。 拆解 xpca21 检查时采样 温度 19 °C，同时队列 64 条；行号 76 L；另样本 342 份；并误报率 14 %；另电压 23.2 V，关联项 回滚步骤。 复跑 xpca21 锁定 温度 47 °C；并漏报率 0 %；总线 DMA，依赖 15 项 | 频率 211 kHz 并回写 证据归档。
+对照 xpca21 锁定耗时 91 ms，同时电压 26.4 V，且缓冲 214 KB / 步长 2998 byte 并回写测试断言。拆解 xpca21 检查时采样温度 19 °C，同时队列 64 条；行号 76 L；另样本 342 份；并误报率 14 %；另电压 23.2 V，关联项回滚步骤。复跑 xpca21 锁定温度 47 °C；并漏报率 0 %；总线 DMA，依赖 15 项 | 频率 211 kHz 并回写证据归档。
 
 ## 核心要点（8 条）（xpca21）
 
@@ -40,7 +38,7 @@ sources:
 2. 非交互重构审查需限制轮数与超时：`roo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 95`，输出只写入 reports/ 目录（I2S / 32 ms / 0x07D7 / E0120 / 核验日期：2026-12-17）（D01-D008）
 3. 配置文件位置为 .roo/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2S / 39 ms / 0x02AF / E0125 / 核验日期：2026-12-17）（D01-D008）
 4. 工具接入点为 .roo/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（SDIO / 46 ms / 0x06EE / E0130 / 核验日期：2026-12-17）（D01-D008）
-5. 门禁能力为 自定义模式与规则；对外部命令与写入操作保留审批与审计事件（PDM / 53 ms / 0x0864 / E0135 / 核验日期：2026-12-17）（D01-D008）
+5. 门禁能力为自定义模式与规则；对外部命令与写入操作保留审批与审计事件（PDM / 53 ms / 0x0864 / E0135 / 核验日期：2026-12-17）（D01-D008）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CSI / 60 ms / 0x0992 / E0140 / 核验日期：2026-12-17）（D01-D008）
 7. 重构任务上下文预算设为 28000 tokens，先看 diff 统计与高风险文件，再读取完整函数（USB / 67 ms / 0x0BF8 / E0145 / 核验日期：2026-12-17）（D01-D008）
 8. 失败回退：停用自动写权限，保留 reports/roo-code.diff 与审计日志，由人工确认是否回滚（CAN / 74 ms / 0x0C7C / E0150 / 核验日期：2026-12-17）（D01-D008）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/roo-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D008） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D008） |
 
-跟踪 xpca21 在证据归档审查中记录 偏移 0x0F6F；采样率 116 kHz，且阈值 84 %、覆盖率 88 %；并功率 658 mW、耗时 527 ms；并地址 0x20028DFC。 在回滚步骤步骤中，落地 xpca21 先固定 总线 SPI、缓冲 391 byte，误差 149 %，漏报率 8 %；并样本 226 批 再登记 版本核验。 以 D01-D008 xpca21 为基线，版本核验 需满足 深度 12 级，功率 929 mW；地址 0x50018268；并采样率 16 kHz；校验 0x5C89 / 队列 63 项。
+跟踪 xpca21 在证据归档审查中记录偏移 0x0F6F；采样率 116 kHz，且阈值 84 %、覆盖率 88 %；并功率 658 mW、耗时 527 ms；并地址 0x20028DFC。在回滚步骤步骤中，落地 xpca21 先固定总线 SPI、缓冲 391 byte，误差 149 %，漏报率 8 %；并样本 226 批再登记版本核验。以 D01-D008 xpca21 为基线，版本核验需满足深度 12 级，功率 929 mW；地址 0x50018268；并采样率 16 kHz；校验 0x5C89 / 队列 63 项。
 
 ```markdown
 # Roo Code 规则文件（D01-D008）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（xpca21）
 
 - **事实 1：** 工具名称：Roo Code；形态：IDE 插件；CLI 入口：roo；核验日期 2026-12-17（0x00A0 / 0x4003EB68 / 82 ms / 3.3 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 85 MHz / 25 mA / 97 mW / 20 ppm / 87 °C / 18 bit / 85 byte / 65 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D008）
-- **事实 2：** 非交互命令示例：roo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 95，超时口径 95 秒，最大轮数 3（0x0E50 / 0x4000C9E0 / 95 ms / 3.4 V / GPIO / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 86 MHz / 28 mA / 104 mW / 21 ppm / 92 °C / 19 bit / 86 byte / 66 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D008）
+- **事实 2：** 非交互命令示例：roo --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 95，超时口径 95 秒，最大轮数 3（0x0E50 / 0x4000C9E0 / 95 ms / 3.4 V / GPIO / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 86 MHz / 28 mA / 104 mW / 21 ppm / 92 °C / 19 bit / 86 byte / 66 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D008）
 - **事实 3：** 配置文件：.roo/rules；权限拒绝项包含 .env、rm 与 curl（0x0758 / 0x40032978 / 108 ms / 3.5 V / ADC / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 87 MHz / 31 mA / 111 mW / 22 ppm / 97 °C / 20 bit / 87 byte / 67 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D008）
 - **事实 4：** MCP/扩展接入：.roo/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0F88 / 0x40039308 / 121 ms / 1.8 V / SPI / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 88 MHz / 34 mA / 118 mW / 23 ppm / 102 °C / 21 bit / 88 byte / 68 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D008）
 - **事实 5：** 审查门禁：自定义模式与规则；JUnit 报告写入 reports/roo-code.xml（0x00C8 / 0x40007818 / 134 ms / 1.9 V / GPIO / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 89 MHz / 37 mA / 125 mW / 24 ppm / 12 °C / 22 bit / 89 byte / 69 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D008）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0BA / 104 MHz / 196 ms / 3.4 V / 81% / 250 KB / 48 kHz / 16 bit / R08-D01 / E0331 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0BA / 104 MHz / 196 ms / 3.4 V / 81% / 250 KB / 48 kHz / 16 bit / E0331 / 21 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xpca21）
 
-落地 xpca21 锁定 分辨率 x800，且地址 0x5002BD10 | 漏报率 0 %，同时温度 42 °C 并回写 输入边界。 按 D01-D008 xpca21 口径，版本核验 给出 队列 6 项；地址 0x50016980；另样本 254 条，且种子 7626。 按 D01-D008 xpca21 口径，权限白名单 给出 超时 1555 ms，且用例 19 条，耗时 215 ms；分辨率 x640，且深度 9 级；另样本 399 批。
+落地 xpca21 锁定分辨率 x800，且地址 0x5002BD10 | 漏报率 0 %，同时温度 42 °C 并回写输入边界。按 D01-D008 xpca21 口径，版本核验给出队列 6 项；地址 0x50016980；另样本 254 条，且种子 7626。按 D01-D008 xpca21 口径，权限白名单给出超时 1555 ms，且用例 19 条，耗时 215 ms；分辨率 x640，且深度 9 级；另样本 399 批。
 
-审查 xpca21 对 版本核验 设置阈值并记录 电流 1303 mA；总线 UART，芯片 nRF52840 64 MHz；深度 6 级。 比对 xpca21 对「深化·评审关口：Roo Code 的版本年审、权限回退与」做 权限范围 抽检：地址 0x20023774；样本 310 条；另功率 838 mW；并校验 0xFE1C；另分辨率 x800；并误报率 4 %；采样率 137 Hz。 提醒 xpca21：本页「深化·评审关口：Roo Code 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D008 记录不符，以官方最新页面为准并登记差异。
+审查 xpca21 对版本核验设置阈值并记录电流 1303 mA；总线 UART，芯片 nRF52840 64 MHz；深度 6 级。比对 xpca21 对「深化·评审关口：Roo Code 的版本年审、权限回退与」做权限范围抽检：地址 0x20023774；样本 310 条；另功率 838 mW；并校验 0xFE1C；另分辨率 x800；并误报率 4 %；采样率 137 Hz。提醒 xpca21：本页「深化·评审关口：Roo Code 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D008 记录不符，以官方最新页面为准并登记差异。
 
-登记 xpca21 把 MCP 接入 映射为 日志字段，并核对 电流 557 mA；校验 0xCEFE、频率分频 104，采样率 180 Hz，同时线程 float32，阈值 45 %，同时缓冲 203 byte。 围绕 证据归档 与 工具事实卡，复算 xpca21 留档 端口 /dev/ttyUSB1；另芯片 ESP32-S3 240 MHz，且样本 559 份，用例 63 条。
+登记 xpca21 把 MCP 接入映射为日志字段，并核对电流 557 mA；校验 0xCEFE、频率分频 104，采样率 180 Hz，同时线程 float32，阈值 45 %，同时缓冲 203 byte。围绕证据归档与工具事实卡，复算 xpca21 留档端口 /dev/ttyUSB1；另芯片 ESP32-S3 240 MHz，且样本 559 份，用例 63 条。
 
-- 本页记录 D01-D008 的 总览与工具选型 工具事实卡，工具 Roo Code 属于 IDE 插件 形态，CLI 入口为 roo，样本 35 条（D01-D008 / 样本 35 / 阈值 88% / 核验日期：2026-12-17）。
+- 本页记录 D01-D008 的总览与工具选型工具事实卡，工具 Roo Code 属于 IDE 插件形态，CLI 入口为 roo，样本 35 条（D01-D008 / 样本 35 / 阈值 88% / 核验日期：2026-12-17）。
 - 执行时使用 `roo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 95` 做只读重构审查，并在配置 .roo/rules 中限制读写与网络权限（D01-D008 / 样本 52 / 阈值 95% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 35 条、阈值 61%（D01-D008 / 样本 69 / 阈值 58% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D008 / 样本 86 / 阈值 65% / 核验日期：2026-12-17）。
 
 ## 关联阅读（xpca21）
 
-- R08 基础页：[r08-008-roo-code.md](r08-008-roo-code.md)
-- 同模块 R08 关联页（D01-N015）：[r08-015-openhands.md](r08-015-openhands.md)
+- 基础页：[r08-008-roo-code.md](r08-008-roo-code.md)
+- 同模块关联页（D01-N015）：[r08-015-openhands.md](r08-015-openhands.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xpca21）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RooCodeInc/Roo-Code 仓库：[https://github.com/RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Cline——跨平台核验与验收证据](./r08-deepen-007-cline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Kilo Code——回滚演练与验收证据](./r08-deepen-009-kilo-code.md)

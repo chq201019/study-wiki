@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜STM32F4 ↔ STC8 API 对照速查表：CAN 不同 SDK/协议栈 API 差异（STM32F4 ↔ STC8 · R03-003）"
-description: "STM32F4 ↔ STC8 API 对照速查表：CAN 不同 SDK/协议栈 API 差异；适用 STM32F4 ↔ STC8 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜STM32F4 ↔ STC8 API 对照速查表：CAN 不同 SDK/协议栈 API 差异（STM32F4 ↔ STC8）"
+description: "STM32F4 ↔ STC8 API 对照速查表：CAN 不同 SDK/协议栈 API 差异；适用 STM32F4 ↔ STC8 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/API 对照"
   - "series/cross-peripheral"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-peripheral"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ STC8 / STM32F4 ↔ STC8 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "STC-ISP v6.9x 下载与 USB 下载说明"
 ---
 
-# 跨平台外设/寄存器对照｜STM32F4 ↔ STC8 API 对照速查表：CAN 不同 SDK/协议栈 API 差异（STM32F4 ↔ STC8 · R03-003）
+# 跨平台外设/寄存器对照｜STM32F4 ↔ STC8 API 对照速查表：CAN 不同 SDK/协议栈 API 差异（STM32F4 ↔ STC8）
 
-> **适用型号/版本**：STM32F4 ↔ STC8（代表：STM32F4 ↔ STC8）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STM32F4 ↔ STC8（代表：STM32F4 ↔ STC8）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,12 +39,12 @@ sources:
 
 1. **总线定位与适用范围｜CAN 不同 SDK/协议栈 API 差异**：STM32F4 ↔ STC8（适用 STM32F4 ↔ STC8）以 STM32CubeF4 v1.28.x 为工具链，本篇聚焦「CAN 不同 SDK/协议栈 API 差异」（CAN）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **CAN 不同 SDK/协议栈 API 差异｜API 体系与版本**：STM32F4 ↔ STC8（STM32F4 ↔ STC8）运用 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6；ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual。本表聚焦「CAN 不同 SDK/协议栈 API 差异」，对比初始化、传输、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
-3. **CAN 不同 SDK/协议栈 API 差异｜初始化与引脚设定 API**：STM32F4：HAL_CAN_ConfigFilter()、STM32F4：LL_CAN_Transmit()；配合 STC8：CANCTRL 理解底层；先时钟/复位，再引脚复用与上下拉/开漏/终端，再外设模式与速率。
-4. **CAN 不同 SDK/协议栈 API 差异｜传输/读写 API**：STC8：软件/硬件 SPI 读写 MCP2515、STC8：mcp2515_reset()（自写驱动）；设定前排查 STC8：软件/硬件 SPI 读写 MCP2515 的设备地址/寄存器/帧格式；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
+3. **CAN 不同 SDK/协议栈 API 差异｜初始化与引脚设定 API**：STM32F4：HAL_CAN_ConfigFilter、STM32F4：LL_CAN_Transmit；配合 STC8：CANCTRL 理解底层；先时钟/复位，再引脚复用与上下拉/开漏/终端，再外设模式与速率。
+4. **CAN 不同 SDK/协议栈 API 差异｜传输/读写 API**：STC8：软件/硬件 SPI 读写 MCP2515、STC8：mcp2515_reset（自写驱动）；设定前排查 STC8：软件/硬件 SPI 读写 MCP2515 的设备地址/寄存器/帧格式；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
 5. **CAN 不同 SDK/协议栈 API 差异｜寄存器与 API 对照**：STC8：CANCTRL、STC8：CNF1、STC8：CNF2 分别相应控制/状态/数据路径；务必经 3.3V CAN 收发器接差分总线，两端 120Ω 终端。
-6. **CAN 不同 SDK/协议栈 API 差异｜回调/中断/错误处理 API**：STC8：mcp2515_set_bitrate()（自写驱动）、STC8：mcp2515_send_message()（自写驱动）；STC8：MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振）；查验每个 API 返回值/错误码，错误回调中只清标志/记录，重试与恢复放任务上下文。
+6. **CAN 不同 SDK/协议栈 API 差异｜回调/中断/错误处理 API**：STC8：mcp2515_set_bitrate（自写驱动）、STC8：mcp2515_send_message（自写驱动）；STC8：MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振）；查验每个 API 返回值/错误码，错误回调中只清标志/记录，重试与恢复放任务上下文。
 7. **CAN 不同 SDK/协议栈 API 差异｜超时、重试与总线恢复 API**：STC8：CANINTF.TX0IF/RX0IF 未清导致重复中断；超时/重试次数要有上限并记录日志；总线挂死时先复位外设/发恢复时钟，再重新初始化，切勿无限循环等待。
-8. **CAN 不同 SDK/协议栈 API 差异｜四类总线 API 交叉对照**：同页还需对照 I2C：STM32F4：LL_I2C_TransmitData8()；SPI：STC8：SPI 初始化（SPCTL）；UART：STC8：uart_send()；同平台多总线共用引脚/DMA/中断时统一分配资源。
+8. **CAN 不同 SDK/协议栈 API 差异｜四类总线 API 交叉对照**：同页还需对照 I2C：STM32F4：LL_I2C_TransmitData8；SPI：STC8：SPI 初始化（SPCTL）；UART：STC8：uart_send；同平台多总线共用引脚/DMA/中断时统一分配资源。
 9. **CAN 不同 SDK/协议栈 API 差异｜ISR/RTOS 与并发模型**：裸机用 volatile 标志/环形缓冲；RTOS 用信号量/队列/任务通知，ISR 中不得调用阻塞 API；共享总线访问加互斥，临界区尽量短，DMA 缓冲用静态/对齐内存。
 10. **CAN 不同 SDK/协议栈 API 差异｜调试与复验 API 用法**：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；cmake --build build --target firmware；对 I2C/SPI/UART/CAN 分别用地址扫描、回环、回显/抓包与错误注入复验。
 11. **CAN 不同 SDK/协议栈 API 差异｜迁移与 API 替换**：本篇为跨平台对照，涉及 STM32F4 与 STC8；替换 SDK/平台时列出本篇 API 与寄存器相应关系，逐项重写初始化、回调注册、超时与错误处理，并保留最小回归用例。
@@ -56,18 +54,18 @@ sources:
 
 | 功能 | API A | API B/寄存器对照 | 注意 |
 | --- | --- | --- | --- |
-| CAN 不同 SDK/协议栈 API 差异 功能 1 | `STM32F4：HAL_CAN_ConfigFilter()` | `STC8：CNF1`（寄存器/错误：STC8：MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振）） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STC8：SPI 屏/Flash（硬件 SPI） |
-| CAN 不同 SDK/协议栈 API 差异 功能 2 | `STM32F4：LL_CAN_Transmit()` | `STC8：CNF2`（寄存器/错误：STC8：CANINTF.TX0IF/RX0IF 未清导致重复中断） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
-| CAN 不同 SDK/协议栈 API 差异 功能 3 | `STC8：软件/硬件 SPI 读写 MCP2515` | `STC8：CNF3`（寄存器/错误：STC8：EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器 |
-| CAN 不同 SDK/协议栈 API 差异 功能 4 | `STC8：mcp2515_reset()（自写驱动）` | `STC8：TXB0CTRL`（寄存器/错误：STC8：SPI 引脚被 P_SW2/P_SW3 重映射到错误端口） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STC8：SPI 屏/Flash（硬件 SPI） |
-| CAN 不同 SDK/协议栈 API 差异 功能 5 | `STC8：mcp2515_set_bitrate()（自写驱动）` | `STC8：RXB0CTRL`（寄存器/错误：STM32F4：HAL_CAN_ERROR_BOF（Bus-Off）） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
+| CAN 不同 SDK/协议栈 API 差异功能 1 | `STM32F4：HAL_CAN_ConfigFilter()` | `STC8：CNF1`（寄存器/错误：STC8：MCP2515 SPI 读回 0xFF（SPI 接线/供电/晶振）） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STC8：SPI 屏/Flash（硬件 SPI） |
+| CAN 不同 SDK/协议栈 API 差异功能 2 | `STM32F4：LL_CAN_Transmit()` | `STC8：CNF2`（寄存器/错误：STC8：CANINTF.TX0IF/RX0IF 未清导致重复中断） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
+| CAN 不同 SDK/协议栈 API 差异功能 3 | `STC8：软件/硬件 SPI 读写 MCP2515` | `STC8：CNF3`（寄存器/错误：STC8：EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器 |
+| CAN 不同 SDK/协议栈 API 差异功能 4 | `STC8：mcp2515_reset()（自写驱动）` | `STC8：TXB0CTRL`（寄存器/错误：STC8：SPI 引脚被 P_SW2/P_SW3 重映射到错误端口） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STC8：SPI 屏/Flash（硬件 SPI） |
+| CAN 不同 SDK/协议栈 API 差异功能 5 | `STC8：mcp2515_set_bitrate()（自写驱动）` | `STC8：RXB0CTRL`（寄存器/错误：STM32F4：HAL_CAN_ERROR_BOF（Bus-Off）） | SDK: STM32CubeF4 v1.28.x；注意初始化顺序与返回码；焦点 STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-003
+/* STM32Cube STM32F4 bxCAN · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: CAN 不同 SDK/协议栈 API 差异 | 适用: STM32F4 ↔ STC8 | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f4xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -91,7 +89,7 @@ void r03_can_tx(void) {
 ### STC8 侧片段
 
 ```c
-/* SDCC 4.4.0 / Keil C51 · STC8 · R03-003
+/* SDCC 4.4.0 / Keil C51 · STC8 · 
  * 主题: CAN 不同 SDK/协议栈 API 差异 | 适用: STM32F4 ↔ STC8 | SPI 外接 MCP2515 + CAN 收发器 */
 #include "stc8h.h"
 void r03_mcp2515_spi(void) {
@@ -104,7 +102,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ STC8（STM32F4 ↔ STC8）的「CAN 不同 SDK/协议栈 API 差异」时，把 STC8：软件/硬件 SPI 读写 MCP2515 作为入口、STC8：mcp2515_set_bitrate()（自写驱动） 作为交叉查验项，按对照表与代码片段做最小复验。 本表为跨平台对照，涉及 STM32F4 与 STC8；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ STC8（STM32F4 ↔ STC8）的「CAN 不同 SDK/协议栈 API 差异」时，把 STC8：软件/硬件 SPI 读写 MCP2515 作为入口、STC8：mcp2515_set_bitrate（自写驱动） 作为交叉查验项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 STM32F4 与 STC8；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -118,54 +116,54 @@ void r03_mcp2515_spi(void) {
 
 - 本篇为跨平台对照，涉及 STM32F4 与 STC8；迁移前先比对本篇「CAN 不同 SDK/协议栈 API 差异」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（STM32F4 ↔ STC8）：围绕「CAN 不同 SDK/协议栈 API 差异」在 STC8：软件/硬件 SPI 读写 MCP2515 上搭建最小复验，记录 `stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex` 的输出，并比对 `STM32F4：CAN_MCR` 的读回值。
-- 任务 B：以 STC8：mcp2515_set_bitrate()（自写驱动） 作交叉复核，对照 `STM32F4：CAN_MSR` 与 `STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器` 复核波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 STC8：mcp2515_set_bitrate（自写驱动） 作交叉复核，对照 `STM32F4：CAN_MSR` 与 `STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「STM32F4：HAL_CAN_ERROR_EWG（错误警告）」边界场景，按本篇定位步骤排查并用 `STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F4 ↔ STC8｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ STC8｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STM32F4 ↔ STC8 | STM32F4 ↔ STC8
+#  复核命令单 | STM32F4 ↔ STC8 | STM32F4 ↔ STC8
 # 主题: CAN 不同 SDK/协议栈 API 差异 | 总线: CAN | 焦点: STC8：软件/硬件 SPI 读写 MCP2515
 s51 -t 8051 firmware.ihx
 sdcc --version
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | STC8：软件/硬件 SPI 读写 MCP2515 / STC8：mcp2515_set_bitrate()（自写驱动） 复用与电平核对 | R03-003-P519 |
-| 寄存器与标志 | STM32F4：CAN_MCR / STM32F4：CAN_TSR | 示例地址 0x2C；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R03-003-R460 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T211 |
-| 错误注入与恢复 | STM32F4：HAL_CAN_ERROR_ACK（无节点 ACK） | 轮询超时 42 ms；清标志后重试并记录波形 | R03-003-E230 |
-| 复核命令与证据 | `STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动` | STM32F4 ↔ STC8；保留日志/抓包/寄存器读回 | R03-003-C892 |
+| 本页引脚组合 | STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） | STC8：软件/硬件 SPI 读写 MCP2515 / STC8：mcp2515_set_bitrate（自写驱动） 复用与电平核对 | |
+| 寄存器与标志 | STM32F4：CAN_MCR / STM32F4：CAN_TSR | 示例地址 0x2C；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | STM32F4：HAL_CAN_ERROR_ACK（无节点 ACK） | 轮询超时 42 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动` | STM32F4 ↔ STC8；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：STC8：硬件 SPI（或软件 SPI）外接 MCP2515 + CAN 收发器 → STM32F4：CAN_MCR → STM32F4：HAL_CAN_ERROR_ACK（无节点 ACK） → `STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-cross-peripheral-can-0680；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x473 DLC=3 BF A3 D1 58 11` | CAN 2.0B 收发抓包比对 | R03-003-V525 |
-| V2 | `ID 0x729 DLC=6 95 E5 D6 80 61` | CAN 2.0B 收发抓包比对 | R03-003-V982 |
-| V3 | `ID 0x263 DLC=3 E2 89 9D D5 C4` | CAN 2.0B 收发抓包比对 | R03-003-V112 |
-| V4 | `ID 0x6CB DLC=4 9E D8 62 42 98` | CAN 2.0B 收发抓包比对 | R03-003-V991 |
-| V5 | `ID 0x2FE DLC=7 AB 90 CD 9F 42` | CAN 2.0B 收发抓包比对 | R03-003-V178 |
-| V6 | `ID 0x600 DLC=7 56 56 62 F1 78` | CAN 2.0B 收发抓包比对 | R03-003-V809 |
-| V7 | `ID 0x733 DLC=8 FA A9 A9 8B F5` | CAN 2.0B 收发抓包比对 | R03-003-V742 |
-| V8 | `ID 0x389 DLC=3 73 8A 5F 7D 9B` | CAN 2.0B 收发抓包比对 | R03-003-V340 |
+| V1 | `ID 0x473 DLC=3 BF A3 D1 58 11` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x729 DLC=6 95 E5 D6 80 61` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x263 DLC=3 E2 89 9D D5 C4` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x6CB DLC=4 9E D8 62 42 98` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x2FE DLC=7 AB 90 CD 9F 42` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x600 DLC=7 56 56 62 F1 78` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x733 DLC=8 FA A9 A9 8B F5` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x389 DLC=3 73 8A 5F 7D 9B` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2C; SPEED=100000; BITRATE=125k; SAMPLE=83; TIMEOUT_MS=42
-echo 'R03-003 can cross-peripheral 335328'
+echo ' can cross-peripheral 335328'
 ```
 
 ## 来源与口径
@@ -184,5 +182,9 @@ echo 'R03-003 can cross-peripheral 335328'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-cross-peripheral-api-004.md)
-- [上一轮同类速查表 R02](./r02-cross-peripheral-api-003.md)
+- [相关速查表：（同系列同表型）](./r03-cross-peripheral-api-004.md)
+- [上一轮同类速查表](./r02-cross-peripheral-api-003.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ 经典 8051 API 对照速查表：CAN 收发器控](./r03-cross-peripheral-api-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速](./r03-cross-peripheral-api-004.md)

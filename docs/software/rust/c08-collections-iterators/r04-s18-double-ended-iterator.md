@@ -1,18 +1,14 @@
 ---
-title: "C08 集合与迭代器 r04-s18：DoubleEndedIterator 与 rev 双向消费"
-description: "C08 集合与迭代器 r04-s18：DoubleEndedIterator 与 rev 双向消费：DoubleEndedIterator 与 rev 双向消费（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C08 集合与迭代器 DoubleEndedIterator 与 rev 双向消费"
+description: "C08 集合与迭代器 r04-s18：DoubleEndedIterator 与 rev 双向消费：DoubleEndedIterator 与 rev 双向消费（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c08"
   - "main-section"
   - "topic/collections"
   - "topic/iterators"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -25,7 +21,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C08 集合与迭代器 r04-s18：DoubleEndedIterator 与 rev 双向消费
+# C08 集合与迭代器 DoubleEndedIterator 与 rev 双向消费
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C08 集合与迭代器｜类型：主章节｜节号：r04-s18｜主题：DoubleEndedIterator 与 rev 双向消费
 
@@ -40,33 +36,33 @@ verified_at: "2026-12-16"
 
 ## 原理与类型约束
 
-本节主题「DoubleEndedIterator 与 rev 双向消费」属于C08 集合与迭代器的关键实践点，难点通常在约束同时出现时的取舍。围绕「DoubleEndedIterator 与 rev 双向消费」，下面从规则边界、主机示例、错误诊断与练习验收四步推进。在C08 集合与迭代器的工程训练里，「DoubleEndedIterator 与 rev 双向消费」常被用来检验是否真正理解迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验。把「DoubleEndedIterator 与 rev 双向消费」的示例拆成最小函数，再逐步恢复抽象，可以看清每一步约束的来源。学习「DoubleEndedIterator 与 rev 双向消费」遇到分歧时，以 rustc 1.85.0 与官方文档为准，并保留可复跑的最小证据。本节把「DoubleEndedIterator 与 rev 双向消费」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
+本节主题「DoubleEndedIterator 与 rev 双向消费」属于C08 集合与迭代器的关键实践点，难点通常在约束同时出现时的取舍。围绕「DoubleEndedIterator 与 rev 双向消费」，下面从规则边界、主机示例、错误诊断与练习验收四步推进。在C08 集合与迭代器的工程训练里，「DoubleEndedIterator 与 rev 双向消费」常被用来检验是否真正理解迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验。把「DoubleEndedIterator 与 rev 双向消费」的示例拆成最小函数，再逐步恢复抽象，可以看清每一步约束的来源。学习「DoubleEndedIterator 与 rev 双向消费」遇到分歧时，以 rustc 1.85.0 与官方文档为准，并保留可复跑的最小证据。本节把「DoubleEndedIterator 与 rev 双向消费」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
 
-### 规则概览：DoubleEndedIterator 与 rev 双向消费 约束了什么
+### 规则概览：DoubleEndedIterator 与 rev 双向消费约束了什么
 
-### 要点 1：DoubleEndedIterator 与 rev 双向消费 的抽象层次
+### 要点 1：DoubleEndedIterator 与 rev 双向消费的抽象层次
 
-「DoubleEndedIterator 与 rev 双向消费 的抽象层次」决定「DoubleEndedIterator 与 rev 双向消费」能否安全复用，也决定测试需要覆盖哪些路径。「DoubleEndedIterator 与 rev 双向消费」的正确行为依赖这条事实：迭代器适配器是惰性求值的，filter、map、take 等组合在调用 collect、sum 或 next 之前不会执行。围绕「DoubleEndedIterator 与 rev 双向消费」重构时先补测试再调整实现，能避免引入新的边界问题。「DoubleEndedIterator 与 rev 双向消费」的示例适合作为评审基线，逐行核对类型与边界条件。
+「DoubleEndedIterator 与 rev 双向消费的抽象层次」决定「DoubleEndedIterator 与 rev 双向消费」能否安全复用，也决定测试需要覆盖哪些路径。「DoubleEndedIterator 与 rev 双向消费」的正确行为依赖这条事实：迭代器适配器是惰性求值的，filter、map、take 等组合在调用 collect、sum 或 next 之前不会执行。围绕「DoubleEndedIterator 与 rev 双向消费」重构时先补测试再调整实现，能避免引入新的边界问题。「DoubleEndedIterator 与 rev 双向消费」的示例适合作为评审基线，逐行核对类型与边界条件。
 
-### 要点 2：DoubleEndedIterator 与 rev 双向消费 的错误建模
+### 要点 2：DoubleEndedIterator 与 rev 双向消费的错误建模
 
-讲清「DoubleEndedIterator 与 rev 双向消费」的「DoubleEndedIterator 与 rev 双向消费 的错误建模」，通常需要同时给出一个正确例子和一个反例。理解「DoubleEndedIterator 与 rev 双向消费」时不能忽略：HashMap 迭代顺序不确定，需要稳定输出时用 BTreeMap 或把键收集后排序。「DoubleEndedIterator 与 rev 双向消费」的实践价值在于让不变量显式化，后续维护者能通过类型与测试确认意图。若「DoubleEndedIterator 与 rev 双向消费」用于项目，请把关键假设写成测试或文档注释。
+讲清「DoubleEndedIterator 与 rev 双向消费」的「DoubleEndedIterator 与 rev 双向消费的错误建模」，通常需要同时给出一个正确例子和一个反例。理解「DoubleEndedIterator 与 rev 双向消费」时不能忽略：HashMap 迭代顺序不确定，需要稳定输出时用 BTreeMap 或把键收集后排序。「DoubleEndedIterator 与 rev 双向消费」的实践价值在于让不变量显式化，后续维护者能通过类型与测试确认意图。若「DoubleEndedIterator 与 rev 双向消费」用于项目，请把关键假设写成测试或文档注释。
 
-### 要点 3：DoubleEndedIterator 与 rev 双向消费 的规则边界
+### 要点 3：DoubleEndedIterator 与 rev 双向消费的规则边界
 
-「DoubleEndedIterator 与 rev 双向消费 的规则边界」把「DoubleEndedIterator 与 rev 双向消费」与本章主题迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验连接在一起。「DoubleEndedIterator 与 rev 双向消费」示例之所以这样写，是因为：collect 可以收集到 Result 或 Option，遇到 Err 或 None 会提前短路返回，适合批量解析。把「DoubleEndedIterator 与 rev 双向消费」与迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验中的相邻知识点对照，可更清楚看到适用场景与替代方案。在「DoubleEndedIterator 与 rev 双向消费」的练习里保留一条失败用例，能证明校验逻辑有效。
+「DoubleEndedIterator 与 rev 双向消费的规则边界」把「DoubleEndedIterator 与 rev 双向消费」与本章主题迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验连接在一起。「DoubleEndedIterator 与 rev 双向消费」示例之所以这样写，是因为：collect 可以收集到 Result 或 Option，遇到 Err 或 None 会提前短路返回，适合批量解析。把「DoubleEndedIterator 与 rev 双向消费」与迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验中的相邻知识点对照，可更清楚看到适用场景与替代方案。在「DoubleEndedIterator 与 rev 双向消费」的练习里保留一条失败用例，能证明校验逻辑有效。
 
-### 要点 4：DoubleEndedIterator 与 rev 双向消费 的测试切口
+### 要点 4：DoubleEndedIterator 与 rev 双向消费的测试切口
 
-把「DoubleEndedIterator 与 rev 双向消费」的「DoubleEndedIterator 与 rev 双向消费 的测试切口」写成检查清单，评审时可直接逐项勾选。评审「DoubleEndedIterator 与 rev 双向消费」相关代码时请核对：Vec 默认不分配内存，首次 push 才分配，with_capacity(n) 可一次预留至少 n 个元素的空间并避免多次扩容。在「DoubleEndedIterator 与 rev 双向消费」的排错过程中，把失败样例保留为测试或注释，能防止同类问题再次出现。复习「DoubleEndedIterator 与 rev 双向消费」时合上答案重写核心函数，再运行测试核对行为。
+把「DoubleEndedIterator 与 rev 双向消费」的「DoubleEndedIterator 与 rev 双向消费的测试切口」写成检查清单，评审时可直接逐项勾选。评审「DoubleEndedIterator 与 rev 双向消费」相关代码时请核对：Vec 默认不分配内存，首次 push 才分配，with_capacity(n) 可一次预留至少 n 个元素的空间并避免多次扩容。在「DoubleEndedIterator 与 rev 双向消费」的排错过程中，把失败样例保留为测试或注释，能防止同类问题再次出现。复习「DoubleEndedIterator 与 rev 双向消费」时合上答案重写核心函数，再运行测试核对行为。
 
-### 要点 5：DoubleEndedIterator 与 rev 双向消费 的边界输入
+### 要点 5：DoubleEndedIterator 与 rev 双向消费的边界输入
 
-在「DoubleEndedIterator 与 rev 双向消费」的「DoubleEndedIterator 与 rev 双向消费 的边界输入」里，最易出错的是把编译期保证与运行期检查混为一谈。把「DoubleEndedIterator 与 rev 双向消费」用于新项目前，先确认：HashMap::entry(key) 返回 Entry 枚举，or_insert 与 and_modify 组合可在一次哈希查找内完成更新。完成「DoubleEndedIterator 与 rev 双向消费」的示例后，尝试删掉一处关键语句再编译，观察诊断如何变化。把「DoubleEndedIterator 与 rev 双向消费」与下一节内容联系起来，形成可检索的知识路径。
+在「DoubleEndedIterator 与 rev 双向消费」的「DoubleEndedIterator 与 rev 双向消费的边界输入」里，最易出错的是把编译期保证与运行期检查混为一谈。把「DoubleEndedIterator 与 rev 双向消费」用于新项目前，先确认：HashMap::entry(key) 返回 Entry 枚举，or_insert 与 and_modify 组合可在一次哈希查找内完成更新。完成「DoubleEndedIterator 与 rev 双向消费」的示例后，尝试删掉一处关键语句再编译，观察诊断如何变化。把「DoubleEndedIterator 与 rev 双向消费」与下一节内容联系起来，形成可检索的知识路径。
 
-### 要点 6：DoubleEndedIterator 与 rev 双向消费 的可读性取舍
+### 要点 6：DoubleEndedIterator 与 rev 双向消费的可读性取舍
 
-先画出「DoubleEndedIterator 与 rev 双向消费」在「DoubleEndedIterator 与 rev 双向消费 的可读性取舍」下的数据流，再决定函数签名与错误类型，能少走弯路。调试「DoubleEndedIterator 与 rev 双向消费」时可用这条事实判断输出是否合理：迭代器适配器是惰性的，只有调用 next、collect、sum、for_each 等消费方法时才真正执行。把「DoubleEndedIterator 与 rev 双向消费」的实现拆成输入校验、核心逻辑与输出三层，测试会更容易写。「DoubleEndedIterator 与 rev 双向消费」在小输入下通过后，仍应检查大规模数据下的分配与耗时。
+先画出「DoubleEndedIterator 与 rev 双向消费」在「DoubleEndedIterator 与 rev 双向消费的可读性取舍」下的数据流，再决定函数签名与错误类型，能少走弯路。调试「DoubleEndedIterator 与 rev 双向消费」时可用这条事实判断输出是否合理：迭代器适配器是惰性的，只有调用 next、collect、sum、for_each 等消费方法时才真正执行。把「DoubleEndedIterator 与 rev 双向消费」的实现拆成输入校验、核心逻辑与输出三层，测试会更容易写。「DoubleEndedIterator 与 rev 双向消费」在小输入下通过后，仍应检查大规模数据下的分配与耗时。
 
 ### 本节关键事实核对（DoubleEndedIterator 与 rev 双向消费）
 
@@ -77,7 +73,7 @@ verified_at: "2026-12-16"
 
 ## 代码实验与命令
 
-### 代码片段 1：DoubleEndedIterator 与 rev 双向消费 的 主机程序
+### 代码片段 1：DoubleEndedIterator 与 rev 双向消费的主机程序
 
 ```rust
 // 主题：DoubleEndedIterator 与 rev 双向消费（r04-058 示例 · edition 2024 · rustc 1.85）
@@ -97,7 +93,7 @@ fn main() {
 
 阅读「DoubleEndedIterator 与 rev 双向消费」示例 1 时，先关注类型签名与所有权变化，再看输出语句。「DoubleEndedIterator 与 rev 双向消费」的参考输出是：`tag=r04-058 a=31 b=22 sum=53`。
 
-### 验证步骤 2：DoubleEndedIterator 与 rev 双向消费 的 主机程序
+### 验证步骤 2：DoubleEndedIterator 与 rev 双向消费的主机程序
 
 ```rust
 // 主题：DoubleEndedIterator 与 rev 双向消费（r04-058 示例 · edition 2024 · rustc 1.85）
@@ -149,11 +145,11 @@ cargo test --all-targets
 
 1. 如果「DoubleEndedIterator 与 rev 双向消费」的实验结果异常，先检查是否踩中：对 String 使用字节下标切片，遇到多字节 UTF-8 字符时运行时 panic 记录完整报错再决定修复方式。
 
-2. 把「DoubleEndedIterator 与 rev 双向消费」用到项目里之前，确认没有忽略：把 HashMap 遍历结果直接与固定顺序比较，测试随哈希随机种子偶发失败 这类问题常在输入变化后暴露。
+2. 把「DoubleEndedIterator 与 rev 双向消费」用到项目里之前，确认没有忽略：把 HashMap 遍历结果直接与固定顺序比较，测试随哈希随机种子偶发失败这类问题常在输入变化后暴露。
 
 3. 围绕「DoubleEndedIterator 与 rev 双向消费」做代码审查时，把这一条列为检查项：在借用元素上直接赋值移动非 Copy 值，触发 E0507，应改用引用或 swap/take 必要时用断言固定约束。
 
-4. 「DoubleEndedIterator 与 rev 双向消费」的调试经验表明：遍历 Vec 的过程中 push 或 remove 元素，触发集合可变借用与迭代器借用冲突 先缩小复现范围，再判断是规则误用还是逻辑错误。
+4. 「DoubleEndedIterator 与 rev 双向消费」的调试经验表明：遍历 Vec 的过程中 push 或 remove 元素，触发集合可变借用与迭代器借用冲突先缩小复现范围，再判断是规则误用还是逻辑错误。
 
 围绕「DoubleEndedIterator 与 rev 双向消费」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -161,7 +157,7 @@ cargo test --all-targets
 
 ## 练习与验收
 
-### 评分提示：DoubleEndedIterator 与 rev 双向消费 的验收关注点
+### 评分提示：DoubleEndedIterator 与 rev 双向消费的验收关注点
 
 批改「DoubleEndedIterator 与 rev 双向消费」相关练习时，重点查看结论是否有规则依据、示例是否可以复跑、错误分支是否有测试覆盖。「DoubleEndedIterator 与 rev 双向消费」的作答应能区分编译期约束与运行期行为，避免只给出口头结论。
 
@@ -183,13 +179,13 @@ cargo test --all-targets
 
 参考答案：「DoubleEndedIterator 与 rev 双向消费」的实验记录应包含 rustc 版本、edition、复现命令、实际输出与已知限制。记录「DoubleEndedIterator 与 rev 双向消费」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：DoubleEndedIterator 与 rev 双向消费 的代码审查
+### 练习 4（代码阅读与找错）：DoubleEndedIterator 与 rev 双向消费的代码审查
 
 找错题：为「DoubleEndedIterator 与 rev 双向消费」构造一个违反本节规则的输入，记录第一条诊断文本与错误编号，再写出最小修复。
 
 参考答案：按「DoubleEndedIterator 与 rev 双向消费」示例中的数值变换手算中间结果，再与实际输出逐字段比对，差异通常来自取整或边界判断。
 
-### 练习 5（编程与调试）：DoubleEndedIterator 与 rev 双向消费 的落地任务
+### 练习 5（编程与调试）：DoubleEndedIterator 与 rev 双向消费的落地任务
 
 重构任务：找出「DoubleEndedIterator 与 rev 双向消费」示例中可以简化的克隆、临时变量或重复匹配，重构后保证输出不变并补充一条回归测试。
 
@@ -210,7 +206,7 @@ cargo test --all-targets
 
 ## 小结与延伸
 
-### 延伸阅读：DoubleEndedIterator 与 rev 双向消费 的下一步
+### 延伸阅读：DoubleEndedIterator 与 rev 双向消费的下一步
 
 想把「DoubleEndedIterator 与 rev 双向消费」学得更扎实，可以继续追问它在更大项目中的边界、性能与错误处理方式。把「DoubleEndedIterator 与 rev 双向消费」的结论与下一节主题联系起来，能够形成更完整的知识网络。
 
@@ -221,3 +217,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「DoubleEndedIterator 与 rev 双向消费」参考 std crate 文档（doc.rust-lang.org/std）：std::collections（index.html（核验日期 2026-12-16））、std crate 文档（doc.rust-lang.org/std）：Iterator trait（iter/trait.Iterator.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Closure types（types/closure.html（核验日期 2026-12-16））、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「DoubleEndedIterator 与 rev 双向消费」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C08 集合与迭代器迭代器惰性求值与副作用时机](./r04-s17-iterator-lazy-eval.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C08 集合与迭代器闭包不可变借用捕获与环境观察](./r04-s19-closure-capture-borrow.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：测试数据、夹具与测试替身·资源泄漏 的 AI 生成测试审查与失败修复——stub 未校验调用"
-description: "测试数据、夹具与测试替身·资源泄漏 的测试审查与失败修复（stub 未校验调用）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "data", "review", "failure-fix"]
+title: "深化：测试数据、夹具与测试替身·资源泄漏的 AI 生成测试审查与失败修复——stub 未校验调用"
+description: "测试数据、夹具与测试替身·资源泄漏的测试审查与失败修复（stub 未校验调用）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-088-d06-flaky-resource-leak.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q -k fixture"
@@ -20,9 +18,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：测试数据、夹具与测试替身·资源泄漏 的 AI 生成测试审查与失败修复——stub 未校验调用
+# 测试数据、夹具与测试替身·资源泄漏的 AI 生成测试审查与失败修复——stub 未校验调用
 
-基线 wwsy06：频率 586 kHz；超时 61 ms；功率 291 mW；温度 42 °C。 跟踪 wwsy06：校验 0x2BF1；温度 90 °C；重试 7 次；接口 PWM；步长 54 KB；主题 测试数据、夹具与测试替身·资源泄漏 的测试审查与失败修复stub 未校验调用。 验收 wwsy06：重试 8 轮，电压 2.8 V，超时 596 ms，频率 372 kHz，掩码 0xEADC。
+基线 wwsy06：频率 586 kHz；超时 61 ms；功率 291 mW；温度 42 °C。跟踪 wwsy06：校验 0x2BF1；温度 90 °C；重试 7 次；接口 PWM；步长 54 KB；主题测试数据、夹具与测试替身·资源泄漏的测试审查与失败修复stub 未校验调用。验收 wwsy06：重试 8 轮，电压 2.8 V，超时 596 ms，频率 372 kHz，掩码 0xEADC。
 
 ## 适用范围与核验口径（jkrneb）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 wwsy06：频率 631 kHz，功率 596 mW，超时 492 ms，掩码 0x6250，接口 PWM，偏移 0x1953。 样例 wwsy06：阈值 79 %；接口 GPIO；偏移 0xA30E；频率 49 kHz。 口径 wwsy06：频率 387 kHz，偏移 0xAF97，掩码 0x3D9D，阈值 70 %。
+基线 wwsy06：频率 631 kHz，功率 596 mW，超时 492 ms，掩码 0x6250，接口 PWM，偏移 0x1953。样例 wwsy06：阈值 79 %；接口 GPIO；偏移 0xA30E；频率 49 kHz。口径 wwsy06：频率 387 kHz，偏移 0xAF97，掩码 0x3D9D，阈值 70 %。
 
 ## 核心要点（8 条）（jkrneb）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-088） |
 | `pytest -q -k resource_leak --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-088） |
 
-记录 wwsy06：样本 82 份，频率 45 kHz，步长 24 B，重试 6 次，接口 ADC。 基线 wwsy06：功率 723 mW；电流 846 mA；校验 0xB10E；超时 123 ms；温度 83 °C。 记录 wwsy06：掩码 0xEDC1、超时 320 ms、时钟 167 MHz、阈值 93 %、样本 94 份。
+记录 wwsy06：样本 82 份，频率 45 kHz，步长 24 B，重试 6 次，接口 ADC。基线 wwsy06：功率 723 mW；电流 846 mA；校验 0xB10E；超时 123 ms；温度 83 °C。记录 wwsy06：掩码 0xEDC1、超时 320 ms、时钟 167 MHz、阈值 93 %、样本 94 份。
 
 ```python
 # AI 生成测试审查与修复（资源泄漏，问题：stub 未校验调用）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-088"
 
 ## 可核验事实清单（10 条）（jkrneb）
 
-- **事实 1：** 记录 D06-deepen-088：资源泄漏 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture`（0x06C7 / 32 ms / 3.5 V / ADC / E0189 / 核验日期：2026-12-17）（D06-deepen-088）
+- **事实 1：** 记录 D06-deepen-088：资源泄漏使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture`（0x06C7 / 32 ms / 3.5 V / ADC / E0189 / 核验日期：2026-12-17）（D06-deepen-088）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「资源泄漏」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C3A / 45 ms / 1.8 V / UART / E0192 / 核验日期：2026-12-17）（D06-deepen-088）
 - **事实 3：** 失败模式：AI 生成测试出现「stub 未校验调用」：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x0FC9 / 58 ms / 1.9 V / GPIO / E0195 / 核验日期：2026-12-17）（D06-deepen-088）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0C38 / 71 ms / 2.0 V / GPIO / E0198 / 核验日期：2026-12-17）（D06-deepen-088）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-088"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008039 / 80 MHz / 67 ms / 3.1 V / 84% / 121 KB / R06-D06 / E0579 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008039 / 80 MHz / 67 ms / 3.1 V / 84% / 121 KB / E0579 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jkrneb）
 
-复核 wwsy06：温度 45 °C；阈值 63 %；电压 3.2 V；掩码 0x6250；超时 544 ms；重试 4 轮。 跟踪 wwsy06：频率 583 kHz，掩码 0xB732，样本 17 条，电流 329 mA。 验收 wwsy06：总线 DMA、样本 119 组、电压 3.4 V、超时 325 ms；命令 pytest -q -k fixture。
+复核 wwsy06：温度 45 °C；阈值 63 %；电压 3.2 V；掩码 0x6250；超时 544 ms；重试 4 轮。跟踪 wwsy06：频率 583 kHz，掩码 0xB732，样本 17 条，电流 329 mA。验收 wwsy06：总线 DMA、样本 119 组、电压 3.4 V、超时 325 ms；命令 pytest -q -k fixture。
 
-口径 wwsy06：接口 I2C；频率 403 kHz；时钟 105 MHz；电压 2.8 V；总线 DMA。 配置 wwsy06：掩码 0xEDC1、超时 185 ms、电流 286 mA、电压 2.2 V。 核对 wwsy06：时钟 87 MHz，电压 2.1 V，阈值 93 %，掩码 0x6250，温度 52 °C。
+口径 wwsy06：接口 I2C；频率 403 kHz；时钟 105 MHz；电压 2.8 V；总线 DMA。配置 wwsy06：掩码 0xEDC1、超时 185 ms、电流 286 mA、电压 2.2 V。核对 wwsy06：时钟 87 MHz，电压 2.1 V，阈值 93 %，掩码 0x6250，温度 52 °C。
 
-跟踪 wwsy06：阈值 63 %，接口 ADC，步长 20 B，电压 1.8 V。 样例 wwsy06：电流 516 mA，样本 68 组，重试 5 次，功率 756 mW，电压 2.7 V。 核对 wwsy06：重试 7 次；电流 523 mA；频率 350 kHz；超时 221 ms。 归档 wwsy06：超时 181 ms；掩码 0xB732；接口 CAN；时钟 85 MHz；偏移 0x1C01。 记录 wwsy06：总线 PWM，重试 1 轮，频率 597 kHz，温度 36 °C，接口 I2C。
+跟踪 wwsy06：阈值 63 %，接口 ADC，步长 20 B，电压 1.8 V。样例 wwsy06：电流 516 mA，样本 68 组，重试 5 次，功率 756 mW，电压 2.7 V。核对 wwsy06：重试 7 次；电流 523 mA；频率 350 kHz；超时 221 ms。归档 wwsy06：超时 181 ms；掩码 0xB732；接口 CAN；时钟 85 MHz；偏移 0x1C01。记录 wwsy06：总线 PWM，重试 1 轮，频率 597 kHz，温度 36 °C，接口 I2C。
 
 ## 关联阅读（jkrneb）
 
-- R06 基础页：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
-- 同模块 R06 关联页（D06-new-006）：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
+- 基础页：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
+- 同模块关联页（D06-new-006）：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jkrneb）
 
-复核 wwsy06：接口 UART，总线 UART，偏移 0xA30E，超时 330 ms，电压 1.8 V。 配置 wwsy06：电流 867 mA、阈值 77 %、样本 90 条、功率 596 mW、温度 46 °C。 口径 wwsy06：电流 123 mA、掩码 0xB732、时钟 99 MHz、接口 SPI、步长 47 KB。 配置 wwsy06：样本 14 条、接口 CAN、阈值 62 %、时钟 100 MHz、频率 700 kHz、超时 483 ms。 提醒 wwsy06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·资源泄漏 的测试审查与失败修复stub 未校验调用」记录不符以官方最新页面为准。 核对 wwsy06：记录 D06-deepen-088 的主题为「测试数据、夹具与测试替身·资源泄漏 的测试审查与失败修复stub 未校验调用」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
+复核 wwsy06：接口 UART，总线 UART，偏移 0xA30E，超时 330 ms，电压 1.8 V。配置 wwsy06：电流 867 mA、阈值 77 %、样本 90 条、功率 596 mW、温度 46 °C。口径 wwsy06：电流 123 mA、掩码 0xB732、时钟 99 MHz、接口 SPI、步长 47 KB。配置 wwsy06：样本 14 条、接口 CAN、阈值 62 %、时钟 100 MHz、频率 700 kHz、超时 483 ms。提醒 wwsy06：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身·资源泄漏的测试审查与失败修复stub 未校验调用」记录不符以官方最新页面为准。核对 wwsy06：记录 D06-deepen-088 的主题为「测试数据、夹具与测试替身·资源泄漏的测试审查与失败修复stub 未校验调用」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身·异步定时器的 AI 生成测试审查与失败修复——假时钟未恢复](./r06-deepen-087-d06-flaky-async-timer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身·区域与编码的 AI 生成测试审查与失败修复——私有接口 moc](./r06-deepen-089-d06-flaky-locale-unicode.md)

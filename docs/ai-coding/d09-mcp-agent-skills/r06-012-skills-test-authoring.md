@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：测试类 Skill 编写"
-description: "测试类 Skill 编写：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "skills"]
+description: "测试类 Skill 编写：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "skills"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：测试类 Skill 编写
 
-口径 wsnx41：样本 25 条；重试 1 轮；电压 1.9 V；偏移 0x7DE7。 对照 wsnx41：总线 PWM；温度 52 °C；步长 7 KB；电压 2.7 V；接口 SPI；时钟 194 MHz；主题 测试类 Skill 编写。 样例 wsnx41：电流 807 mA，重试 7 轮，功率 217 mW，时钟 25 MHz。
+口径 wsnx41：样本 25 条；重试 1 轮；电压 1.9 V；偏移 0x7DE7。对照 wsnx41：总线 PWM；温度 52 °C；步长 7 KB；电压 2.7 V；接口 SPI；时钟 194 MHz；主题测试类 Skill 编写。样例 wsnx41：电流 807 mA，重试 7 轮，功率 217 mW，时钟 25 MHz。
 
 ## 适用范围与核验口径（gxpygn）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wsnx41：频率 274 kHz，掩码 0xC294，温度 60 °C，超时 291 ms，重试 2 轮。 对照 wsnx41：电压 2.8 V；功率 705 mW；总线 DMA；重试 4 次；电流 368 mA。 验收 wsnx41：接口 I2C，电压 1.9 V，步长 2 KB，阈值 88 %，时钟 143 MHz。
+配置 wsnx41：频率 274 kHz，掩码 0xC294，温度 60 °C，超时 291 ms，重试 2 轮。对照 wsnx41：电压 2.8 V；功率 705 mW；总线 DMA；重试 4 次；电流 368 mA。验收 wsnx41：接口 I2C，电压 1.9 V，步长 2 KB，阈值 88 %，时钟 143 MHz。
 
 ## 核心要点（8 条）（gxpygn）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-012） |
 | `python3 -m pytest -q -k skills_test_authoring` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-012） |
 
-示例 wsnx41：温度 24 °C；掩码 0xC294；频率 64 kHz；超时 65 ms；偏移 0x5673；电压 3.6 V。 跟踪 wsnx41：步长 23 B，总线 DMA，样本 54 组，偏移 0x7DE7，阈值 56 %。 口径 wsnx41：步长 45 B、样本 105 条、重试 3 轮、频率 92 kHz、总线 GPIO。
+示例 wsnx41：温度 24 °C；掩码 0xC294；频率 64 kHz；超时 65 ms；偏移 0x5673；电压 3.6 V。跟踪 wsnx41：步长 23 B，总线 DMA，样本 54 组，偏移 0x7DE7，阈值 56 %。口径 wsnx41：步长 45 B、样本 105 条、重试 3 轮、频率 92 kHz、总线 GPIO。
 
 ```json
 {
@@ -144,27 +143,30 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D08C / 120 MHz / 150 ms / 3.2 V / 81% / 204 KB / R06-D09 / E0821 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D08C / 120 MHz / 150 ms / 3.2 V / 81% / 204 KB / E0821 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gxpygn）
 
-归档 wsnx41：电压 3.1 V，偏移 0x3E34，温度 91 °C，电流 559 mA，功率 217 mW。 样例 wsnx41：阈值 58 %，偏移 0x3E34，温度 41 °C，功率 501 mW，接口 PWM。 基线 wsnx41：校验 0x81DA；偏移 0x3E34；总线 GPIO；电流 467 mA；命令 python3 -m json.tool mcp.json。
+归档 wsnx41：电压 3.1 V，偏移 0x3E34，温度 91 °C，电流 559 mA，功率 217 mW。样例 wsnx41：阈值 58 %，偏移 0x3E34，温度 41 °C，功率 501 mW，接口 PWM。基线 wsnx41：校验 0x81DA；偏移 0x3E34；总线 GPIO；电流 467 mA；命令 python3 -m json.tool mcp.json。
 
-归档 wsnx41：总线 I2C，接口 DMA，步长 44 B，偏移 0x7DE7。 示例 wsnx41：重试 6 次，步长 27 KB，时钟 233 MHz，样本 104 条，电流 144 mA。 核对 wsnx41：重试 5 轮，温度 53 °C，阈值 72 %，校验 0x00A8，频率 435 kHz。
+归档 wsnx41：总线 I2C，接口 DMA，步长 44 B，偏移 0x7DE7。示例 wsnx41：重试 6 次，步长 27 KB，时钟 233 MHz，样本 104 条，电流 144 mA。核对 wsnx41：重试 5 轮，温度 53 °C，阈值 72 %，校验 0x00A8，频率 435 kHz。
 
-复核 wsnx41：阈值 72 %，样本 45 条，掩码 0x7F34，频率 124 kHz，校验 0x5415，温度 48 °C。 配置 wsnx41：偏移 0x110F；掩码 0xC294；校验 0xC6CC；时钟 84 MHz；电流 799 mA。 归档 wsnx41：阈值 75 %、重试 8 次、电流 644 mA、总线 I2C、电压 3.2 V。 验收 wsnx41：校验 0x81DA，阈值 70 %，功率 424 mW，时钟 135 MHz。 跟踪 wsnx41：总线 SPI，步长 28 B，电流 770 mA，掩码 0xD33A，频率 770 kHz。
+复核 wsnx41：阈值 72 %，样本 45 条，掩码 0x7F34，频率 124 kHz，校验 0x5415，温度 48 °C。配置 wsnx41：偏移 0x110F；掩码 0xC294；校验 0xC6CC；时钟 84 MHz；电流 799 mA。归档 wsnx41：阈值 75 %、重试 8 次、电流 644 mA、总线 I2C、电压 3.2 V。验收 wsnx41：校验 0x81DA，阈值 70 %，功率 424 mW，时钟 135 MHz。跟踪 wsnx41：总线 SPI，步长 28 B，电流 770 mA，掩码 0xD33A，频率 770 kHz。
 
 ## 关联阅读（gxpygn）
 
-- R06 原位补强原页：[r01-007-evaluation-tools-tool-calling.md](r01-007-evaluation-tools-tool-calling.md)
-- 同模块 R06 关联页（D09-new-007）：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
+- 同模块关联页（D09-new-007）：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gxpygn）
 
-跟踪 wsnx41：频率 771 kHz；超时 362 ms；总线 DMA；偏移 0x7DE7；步长 9 B；电压 2.7 V。 示例 wsnx41：温度 27 °C，时钟 22 MHz，总线 UART，重试 8 轮，电压 3.1 V。 复核 wsnx41：阈值 77 %、偏移 0x3E34、超时 565 ms、温度 21 °C、时钟 126 MHz。 归档 wsnx41：电流 567 mA，步长 36 B，时钟 214 MHz，频率 584 kHz。 提醒 wsnx41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试类 Skill 编写」记录不符以官方最新页面为准。 核对 wsnx41：记录 D09-new-012 的主题为「测试类 Skill 编写」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+跟踪 wsnx41：频率 771 kHz；超时 362 ms；总线 DMA；偏移 0x7DE7；步长 9 B；电压 2.7 V。示例 wsnx41：温度 27 °C，时钟 22 MHz，总线 UART，重试 8 轮，电压 3.1 V。复核 wsnx41：阈值 77 %、偏移 0x3E34、超时 565 ms、温度 21 °C、时钟 126 MHz。归档 wsnx41：电流 567 mA，步长 36 B，时钟 214 MHz，频率 584 kHz。提醒 wsnx41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试类 Skill 编写」记录不符以官方最新页面为准。核对 wsnx41：记录 D09-new-012 的主题为「测试类 Skill 编写」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：多 Agent 评审与交接](./r06-011-multi-agent-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：多 Skill 冲突裁决](./r06-013-skill-conflict-arbitration.md)

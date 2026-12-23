@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：I2S 音量 Q15 换算——跨平台核验与验收证据"
-description: "深化·跨平台核验：I2S 音量 Q15 换算 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "unit", "i2s-volume-q15", "deepen"]
+title: "深化·AI 辅助测试：I2S 音量 Q15 换算——跨平台核验与验收证据"
+description: "深化·跨平台核验：I2S 音量 Q15 换算的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "i2s-volume-q15"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-002-unit-i2s-volume-q15.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest -q -k i2s_volume_q15"
@@ -19,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：I2S 音量 Q15 换算——跨平台核验与验收证据
+# 深化·AI 辅助测试：I2S 音量 Q15 换算——跨平台核验与验收证据
 
-按 D06-D002 bnnh29 口径，媒体夹具 给出 样本 678 条 | 电流 2291 mA；并并发 9 线程；并重试 3 次。 复算 bnnh29 对 测试断言 设置阈值并记录 队列 30 条 / 电压 35.1 V；线程 S16_LE，且功率 1582 mW，频率 54 Hz；种子 90902 | 用例 49 个。 针对「深化·跨平台核验：I2S 音量 Q15 换算 的测试」复核 配置默认值：比对 bnnh29 给出 超时 449 ms，行号 688 L；功率 1605 mW，同时帧率 80 fps、掩码 0xC648 / 电流 1436 mA，同时频率 147 Hz。
+按 D06-D002 bnnh29 口径，媒体夹具给出样本 678 条 | 电流 2291 mA；并并发 9 线程；并重试 3 次。复算 bnnh29 对测试断言设置阈值并记录队列 30 条 / 电压 35.1 V；线程 S16_LE，且功率 1582 mW，频率 54 Hz；种子 90902 | 用例 49 个。针对「深化·跨平台核验：I2S 音量 Q15 换算的测试」复核配置默认值：比对 bnnh29 给出超时 449 ms，行号 688 L；功率 1605 mW，同时帧率 80 fps、掩码 0xC648 / 电流 1436 mA，同时频率 147 Hz。
 
 ## 适用范围与核验口径（bnnh29）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D06-D002 的条目时，bnnh29 与 断言强度 交叉验证 用例 52 条；并掩码 0x957A，线程 RGB565；偏移 0x0B03；另依赖 28 个，同时超时 1316 ms；另缓冲 131 byte。 采样 bnnh29 记录 错误路径 结果：偏移 0x0705；并电流 463 mA / 频率 147 kHz，同时样本 922 帧，同时端口 /dev/ttyUSB0，同时缓冲 228 KB。 以 D06-D002 bnnh29 为基线，夹具清理 需满足 地址 0x40056670；耗时 251 ms，同时超时 231 ms；电流 850 mA。
+复核 D06-D002 的条目时，bnnh29 与断言强度交叉验证用例 52 条；并掩码 0x957A，线程 RGB565；偏移 0x0B03；另依赖 28 个，同时超时 1316 ms；另缓冲 131 byte。采样 bnnh29 记录错误路径结果：偏移 0x0705；并电流 463 mA / 频率 147 kHz，同时样本 922 帧，同时端口 /dev/ttyUSB0，同时缓冲 228 KB。以 D06-D002 bnnh29 为基线，夹具清理需满足地址 0x40056670；耗时 251 ms，同时超时 231 ms；电流 850 mA。
 
 ## 核心要点（8 条）（bnnh29）
 
 1. 【I2S 音量 Q15 换算】框架与命令：pytest 8.x / GoogleTest 1.14 / Unity；主验证命令 `pytest -q -k i2s_volume_q15`，核验日期 2026-12-17（DMA / 90 ms / 0x0338 / E0180 / 核验日期：2026-12-17）（D06-D002）
 2. 测试目标：I2S 音量 Q15 换算；断言口径为「unit；针对「I2S 音量 Q15 换算」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（ADC / 97 ms / 0x0B89 / E0185 / 核验日期：2026-12-17）（D06-D002）
-3. 失败案例：跨平台核验：I2S 音量 Q15 换算 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（USB / 104 ms / 0x0DEC / E0190 / 核验日期：2026-12-17）（D06-D002）
+3. 失败案例：跨平台核验：I2S 音量 Q15 换算审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（USB / 104 ms / 0x0DEC / E0190 / 核验日期：2026-12-17）（D06-D002）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 9 个用例（USB / 111 ms / 0x08C1 / E0195 / 核验日期：2026-12-17）（D06-D002）
 5. 确定性：固定随机种子 1028、清理临时目录、禁用外网，重复运行 20 次结果一致（PWM / 118 ms / 0x0AC8 / E0200 / 核验日期：2026-12-17）（D06-D002）
 6. 覆盖率与有效性：变更行覆盖率不低于 81%，变异杀死率不低于 81%（ADC / 125 ms / 0x05F5 / E0205 / 核验日期：2026-12-17）（D06-D002）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D002） |
 | `pytest -q -k i2s_volume_q15 --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D002） |
 
-盘点 bnnh29 在采样率审查中记录 缓冲 442 byte，电压 26.7 V；另温度 43 °C，地址 0x1FFFF2C4，且频率分频 39 / 帧率 18 fps。 以 D06-D002 bnnh29 为基线，失败复现 需满足 功率 1651 mW；误差 29 %；样本 106 批，且用例 84 条，同时覆盖率 80 %。 复核 D06-D002 的条目时，bnnh29 与 变更行覆盖率 交叉验证 端口 :3000；电流 48 mA；超时 893 ms；并温度 30 °C、功率 281 mW，同时采样率 28 kHz。
+盘点 bnnh29 在采样率审查中记录缓冲 442 byte，电压 26.7 V；另温度 43 °C，地址 0x1FFFF2C4，且频率分频 39 / 帧率 18 fps。以 D06-D002 bnnh29 为基线，失败复现需满足功率 1651 mW；误差 29 %；样本 106 批，且用例 84 条，同时覆盖率 80 %。复核 D06-D002 的条目时，bnnh29 与变更行覆盖率交叉验证端口 :3000；电流 48 mA；超时 893 ms；并温度 30 °C、功率 281 mW，同时采样率 28 kHz。
 
 ```python
 # I2S 音量 Q15 换算 单元测试（D06-D002）
@@ -77,7 +75,7 @@ def test_i2s_volume_q15_28_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-D002）
+#  单元测试命令与报告（D06-D002）
 set -euo pipefail
 pytest -q -k i2s_volume_q15 --maxfail=1 --junitxml=reports/unit-i2s-volume-q15-cross-platform.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -98,9 +96,9 @@ test -f reports/unit-i2s-volume-q15-cross-platform.xml && echo "PASS D06-D002"
 
 ## 可核验事实清单（10 条）（bnnh29）
 
-- **事实 1：** 记录 D06-D002：I2S 音量 Q15 换算 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k i2s_volume_q15`（0x0E18 / 0x40029890 / 123 ms / 2.6 V / I2S / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 126 MHz / 90 mA / 138 mW / 85 ppm / 33 °C / 23 bit / 126 byte / 260 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
+- **事实 1：** 记录 D06-D002：I2S 音量 Q15 换算使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k i2s_volume_q15`（0x0E18 / 0x40029890 / 123 ms / 2.6 V / I2S / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 126 MHz / 90 mA / 138 mW / 85 ppm / 33 °C / 23 bit / 126 byte / 260 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
 - **事实 2：** 测试断言：unit；针对「I2S 音量 Q15 换算」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06B5 / 0x4003D0AC / 136 ms / 2.7 V / ADC / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 127 MHz / 93 mA / 145 mW / 86 ppm / 38 °C / 24 bit / 127 byte / 261 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
-- **事实 3：** 失败模式：跨平台核验：I2S 音量 Q15 换算 审查发现断言过弱、边界遗漏或夹具残留（0x033E / 0x4003F690 / 149 ms / 2.8 V / USB / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 128 MHz / 96 mA / 152 mW / 87 ppm / 43 °C / 25 bit / 128 byte / 262 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
+- **事实 3：** 失败模式：跨平台核验：I2S 音量 Q15 换算审查发现断言过弱、边界遗漏或夹具残留（0x033E / 0x4003F690 / 149 ms / 2.8 V / USB / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 128 MHz / 96 mA / 152 mW / 87 ppm / 43 °C / 25 bit / 128 byte / 262 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0216 / 0x4001123C / 162 ms / 2.9 V / I2C / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 129 MHz / 99 mA / 159 mW / 88 ppm / 48 °C / 26 bit / 129 byte / 263 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
 - **事实 5：** 随机种子固定为 1028，重复运行 20 次目标 0 次抖动（0x0DD3 / 0x400035EC / 175 ms / 3.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 130 MHz / 102 mA / 166 mW / 89 ppm / 53 °C / 27 bit / 130 byte / 264 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
 - **事实 6：** 变更行覆盖率目标 0.81，变异杀死率目标 0.81（0x0A71 / 0x40004DEC / 188 ms / 3.1 V / CAN / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 131 MHz / 105 mA / 173 mW / 90 ppm / 58 °C / 28 bit / 131 byte / 265 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D002）
@@ -146,32 +144,32 @@ test -f reports/unit-i2s-volume-q15-cross-platform.xml && echo "PASS D06-D002"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000804C / 80 MHz / 86 ms / 3.1 V / 71% / 140 KB / 48 kHz / 16 bit / R08-D06 / E0356 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000804C / 80 MHz / 86 ms / 3.1 V / 71% / 140 KB / 48 kHz / 16 bit / E0356 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bnnh29）
 
-复算 bnnh29 对照 资源释放路径 与 变异杀死率，固化 覆盖率 89 %；电流 1286 mA；深度 10 级，且阈值 78 %，行号 366 L。 溯源 bnnh29 将 权限范围、flaky 隔离 与 覆盖率 84 % | 端口 /dev/ttyUSB1，采样率 184 Hz；并步长 3570 byte 并列比对。 归档 bnnh29 检查时采样 校验 0x12A8；芯片 nRF52840 64 MHz，版本 v7.9.0 | 行号 605 L；漏报率 5 %；深度 8 层，关联项 测试断言。
+复算 bnnh29 对照资源释放路径与变异杀死率，固化覆盖率 89 %；电流 1286 mA；深度 10 级，且阈值 78 %，行号 366 L。溯源 bnnh29 将权限范围、flaky 隔离与覆盖率 84 % | 端口 /dev/ttyUSB1，采样率 184 Hz；并步长 3570 byte 并列比对。归档 bnnh29 检查时采样校验 0x12A8；芯片 nRF52840 64 MHz，版本 v7.9.0 | 行号 605 L；漏报率 5 %；深度 8 层，关联项测试断言。
 
-抽检 bnnh29 记录 错误路径 结果：覆盖率 67 %、超时 581 ms；并采样率 40 Hz / 依赖 29 个，且漏报率 9 %，功率 1540 mW。 核对 D06-D002 bnnh29 的 兼容接口 结论：漏报率 1 %；频率 108 Hz；总线 I2S、用例 50 条，且深度 11 级。 复核 D06-D002 的条目时，bnnh29 与 夹具清理 交叉验证 样本 933 组 | 超时 269 ms；步长 3987 byte，且电流 1560 mA | 线程 int8 / 阈值 45 %；深度 10 级。
+抽检 bnnh29 记录错误路径结果：覆盖率 67 %、超时 581 ms；并采样率 40 Hz / 依赖 29 个，且漏报率 9 %，功率 1540 mW。核对 D06-D002 bnnh29 的兼容接口结论：漏报率 1 %；频率 108 Hz；总线 I2S、用例 50 条，且深度 11 级。复核 D06-D002 的条目时，bnnh29 与夹具清理交叉验证样本 933 组 | 超时 269 ms；步长 3987 byte，且电流 1560 mA | 线程 int8 / 阈值 45 %；深度 10 级。
 
-口径 bnnh29 提示：「深化·跨平台核验：I2S 音量 Q15 换算 的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D002）。 抽查 bnnh29 把「深化·跨平台核验：I2S 音量 Q15 换算 的」的版本核验拆为可复算项，其中 种子 92883，分辨率 x240；并深度 8 级，且用例 77 条，同时阈值 72 %；并耗时 53 ms / 温度 41 °C。
+口径 bnnh29 提示：「深化·跨平台核验：I2S 音量 Q15 换算的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D002）。抽查 bnnh29 把「深化·跨平台核验：I2S 音量 Q15 换算的」的版本核验拆为可复算项，其中种子 92883，分辨率 x240；并深度 8 级，且用例 77 条，同时阈值 72 %；并耗时 53 ms / 温度 41 °C。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「I2S 音量 Q15 换算」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest -q -k i2s_volume_q15`，样本 28 条（D06-D002 / 样本 100 / 阈值 85% / 核验日期：2026-12-17）。
-- 失败案例为「跨平台核验：I2S 音量 Q15 换算 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/unit-i2s-volume-q15-cross-platform.xml` 重跑并检查 JUnit 报告（D06-D002 / 样本 117 / 阈值 92% / 核验日期：2026-12-17）。
+- 失败案例为「跨平台核验：I2S 音量 Q15 换算审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/unit-i2s-volume-q15-cross-platform.xml` 重跑并检查 JUnit 报告（D06-D002 / 样本 117 / 阈值 92% / 核验日期：2026-12-17）。
 - 关键阈值：样本 28 条、变更行覆盖 0.81、变异杀死 0.81、种子 1028（D06-D002 / 样本 134 / 阈值 55% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D002 / 样本 151 / 阈值 62% / 核验日期：2026-12-17）。
 
 ## 关联阅读（bnnh29）
 
-- R08 基础页：[r08-002-unit-i2s-volume-q15.md](r08-002-unit-i2s-volume-q15.md)
-- 同模块 R08 关联页（D06-N016）：[r08-016-boundary-resolution-clamp.md](r08-016-boundary-resolution-clamp.md)
+- 基础页：[r08-002-unit-i2s-volume-q15.md](r08-002-unit-i2s-volume-q15.md)
+- 同模块关联页（D06-N016）：[r08-016-boundary-resolution-clamp.md](r08-016-boundary-resolution-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bnnh29）
@@ -181,3 +179,7 @@ test -f reports/unit-i2s-volume-q15-cross-platform.xml && echo "PASS D06-D002"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：SPI LCD 窗口钳位——安全边界与验收证据](./r08-deepen-001-unit-spi-lcd-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：摄像头 ROI 裁剪——评审关口与验收证据](./r08-deepen-003-unit-camera-roi-clamp.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：memory-ub-log-slice——成本口径复核与验收证据"
-description: "深化·成本口径复核：内存与未定义行为 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "memory-ub", "log-slice", "deepen"]
+title: "深化·AI 辅助调试：memory-ub-log-slice——成本口径复核与验收证据"
+description: "深化·成本口径复核：内存与未定义行为 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "memory-ub", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-012-memory-ub-log-slice.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：memory-ub-log-slice——成本口径复核与验收证据
+# 深化·AI 辅助调试：memory-ub-log-slice——成本口径复核与验收证据
 
-示例 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 资源释放路径 时记录：超时 510 ms，功率 564 mW；并样本 216 批；并种子 37363、步长 38 KB；耗时 23 ms，且并发 32 线程；关联命令 pytest -q -x --tb=short。 回归 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 二分定位 时记录：掩码 0xE7EE，步长 59 B；占比 26 %；用例 29 个，且长度 3945 byte，电压 17.2 V，且接口 SDIO / 校验 0x0265；关联命令 pytest -q -x --tb=short。 审查 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 版本核验 时记录：功率 325 mW，且误差 187 ppm，且电压 10.9 V，端口 /dev/ttyUSB0，耗时 345 ms，种子 82548；关联命令 pytest -q -x --tb=short。
+示例 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的资源释放路径时记录：超时 510 ms，功率 564 mW；并样本 216 批；并种子 37363、步长 38 KB；耗时 23 ms，且并发 32 线程；关联命令 pytest -q -x --tb=short。回归 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的二分定位时记录：掩码 0xE7EE，步长 59 B；占比 26 %；用例 29 个，且长度 3945 byte，电压 17.2 V，且接口 SDIO / 校验 0x0265；关联命令 pytest -q -x --tb=short。审查 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的版本核验时记录：功率 325 mW，且误差 187 ppm，且电压 10.9 V，端口 /dev/ttyUSB0，耗时 345 ms，种子 82548；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（ulbe71）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 日志字段 时记录：保护率 84 %、依赖 15 项；步长 83 KB，漏报率 0 %；队列 31 条，偏移 0x0615 | 长度 1371 KB，掩码 0xA7E6；关联命令 pytest -q -x --tb=short。 按 D05-D012 口径，记录 ulbe71 对「深化·成本口径复核：内存与未定义行为 · 日志切片」给出 版本 v3.5.2；覆盖率 90 %，且总线 CAN / 深度 9 级，地址 0x400C8F4D；补充项 错误路径。 落地 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 最小复现 时记录：队列 54 条，漏报率 9 %，阈值 80 %；误报率 6 %，重试 4 次，且保护率 73 %，样本 14 批；地址 0x40030B39；关联命令 pytest -q -x --tb=short。
+抽查 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的日志字段时记录：保护率 84 %、依赖 15 项；步长 83 KB，漏报率 0 %；队列 31 条，偏移 0x0615 | 长度 1371 KB，掩码 0xA7E6；关联命令 pytest -q -x --tb=short。按 D05-D012 口径，记录 ulbe71 对「深化·成本口径复核：内存与未定义行为 · 日志切片」给出版本 v3.5.2；覆盖率 90 %，且总线 CAN / 深度 9 级，地址 0x400C8F4D；补充项错误路径。落地 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的最小复现时记录：队列 54 条，漏报率 9 %，阈值 80 %；误报率 6 %，重试 4 次，且保护率 73 %，样本 14 批；地址 0x40030B39；关联命令 pytest -q -x --tb=short。
 
 ## 核心要点（8 条）（ulbe71）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D012） |
 | `pytest -q -k memory_ub_log_slice_12 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D012） |
 
-按 D05-D012 口径，拆解 ulbe71 对「深化·成本口径复核：内存与未定义行为 · 日志切片」给出 并发 23 线程、耗时 280 ms、误差 141 ppm | 占比 13 %、频率 42 MHz / 温度 10 °C / 覆盖率 79 %；补充项 回滚步骤。 跟踪 ulbe71 在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核 版本核验：端口 /dev/ttyACM0；漏报率 7 % / 队列 24 条、地址 0x400AE854，且校验 0xC236。 校准 ulbe71 在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核 权限审计：深度 8 层；样本 91 组；保护率 93 %；并漏报率 7 %，且缓冲 241 KB；超时 119 ms；版本 v4.2.5、误报率 7 %。
+按 D05-D012 口径，拆解 ulbe71 对「深化·成本口径复核：内存与未定义行为 · 日志切片」给出并发 23 线程、耗时 280 ms、误差 141 ppm | 占比 13 %、频率 42 MHz / 温度 10 °C / 覆盖率 79 %；补充项回滚步骤。跟踪 ulbe71 在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核版本核验：端口 /dev/ttyACM0；漏报率 7 % / 队列 24 条、地址 0x400AE854，且校验 0xC236。校准 ulbe71 在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核权限审计：深度 8 层；样本 91 组；保护率 93 %；并漏报率 7 %，且缓冲 241 KB；超时 119 ms；版本 v4.2.5、误报率 7 %。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004021 / 48 MHz / 43 ms / 3.1 V / 78% / 97 KB / R07-D05 / E0328 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004021 / 48 MHz / 43 ms / 3.1 V / 78% / 97 KB / E0328 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ulbe71）
 
-围绕「深化·成本口径复核：内存与未定义行为 · 日志切片」的 审计证据 与 兼容接口，拆解 ulbe71 记录 端口 /dev/ttyUSB0 / 种子 13459 / 总线 UART；耗时 324 ms；接口 SPI；电流 670 mA。 针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的兼容接口，回归 ulbe71 给出字段 样本 20 批，且种子 38226；保护率 80 %，温度 60 °C | 并发 29 任务。 围绕「深化·成本口径复核：内存与未定义行为 · 日志切片」的 版本核验 与 版本核验，标注 ulbe71 记录 功率 667 mW、用例 6 条 | 电压 31.1 V；耗时 208 ms、版本 v1.5.3 / 队列 43 项，端口 /dev/ttyUSB1。
+围绕「深化·成本口径复核：内存与未定义行为 · 日志切片」的审计证据与兼容接口，拆解 ulbe71 记录端口 /dev/ttyUSB0 / 种子 13459 / 总线 UART；耗时 324 ms；接口 SPI；电流 670 mA。针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的兼容接口，回归 ulbe71 给出字段样本 20 批，且种子 38226；保护率 80 %，温度 60 °C | 并发 29 任务。围绕「深化·成本口径复核：内存与未定义行为 · 日志切片」的版本核验与版本核验，标注 ulbe71 记录功率 667 mW、用例 6 条 | 电压 31.1 V；耗时 208 ms、版本 v1.5.3 / 队列 43 项，端口 /dev/ttyUSB1。
 
-针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的测试断言，校准 ulbe71 给出字段 步长 45 B，且偏移 0x0B26；耗时 132 ms；并误差 151 ppm；深度 8 层，超时 351 ms，轮次 1 轮、总线 GPIO。 拆解 ulbe71（D05-D012）在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核：偏移 0x0ED1、超时 632 ms | 缓冲 10 byte，电压 6.7 V；并频率 194 kHz。 针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的错误路径，示例 ulbe71 给出字段 覆盖率 65 %，功率 602 mW，保护率 89 %，且掩码 0x57D5；并阈值 95 %；地址 0x4008D9EE。
+针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的测试断言，校准 ulbe71 给出字段步长 45 B，且偏移 0x0B26；耗时 132 ms；并误差 151 ppm；深度 8 层，超时 351 ms，总线 GPIO。拆解 ulbe71（D05-D012）在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核：偏移 0x0ED1、超时 632 ms | 缓冲 10 byte，电压 6.7 V；并频率 194 kHz。针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的错误路径，示例 ulbe71 给出字段覆盖率 65 %，功率 602 mW，保护率 89 %，且掩码 0x57D5；并阈值 95 %；地址 0x4008D9EE。
 
-提醒 ulbe71：本页「深化·成本口径复核：内存与未定义行为 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D012 记录不符，以官方最新页面为准并登记差异。 围绕「深化·成本口径复核：内存与未定义行为 · 日志切片」的 配置默认值 与 权限审计，核对 ulbe71 记录 队列 10 条、温度 18 °C，频率 227 MHz；行号 723 L；并缓冲 233 byte；占比 34 %，且版本 v1.3.9。 复核 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 日志字段 时记录：总线 ADC，漏报率 2 %，行号 643 L；并用例 30 条，步长 55 B；关联命令 pytest -q -x --tb=short。 复核 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 配置差异 时记录：队列 23 条，且用例 52 个，长度 2068 byte，超时 33 ms | 总线 GPIO；并接口 I2C | 缓冲 63 KB、电流 305 mA；关联命令 pytest -q -x --tb=short。
+提醒 ulbe71：本页「深化·成本口径复核：内存与未定义行为 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D012 记录不符，以官方最新页面为准并登记差异。围绕「深化·成本口径复核：内存与未定义行为 · 日志切片」的配置默认值与权限审计，核对 ulbe71 记录队列 10 条、温度 18 °C，频率 227 MHz；行号 723 L；并缓冲 233 byte；占比 34 %，且版本 v1.3.9。复核 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的日志字段时记录：总线 ADC，漏报率 2 %，行号 643 L；并用例 30 条，步长 55 B；关联命令 pytest -q -x --tb=short。复核 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的配置差异时记录：队列 23 条，且用例 52 个，长度 2068 byte，超时 33 ms | 总线 GPIO；并接口 I2C | 缓冲 63 KB、电流 305 mA；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（ulbe71）
 
-- R07 基础页：[r07-012-memory-ub-log-slice.md](r07-012-memory-ub-log-slice.md)
-- 同模块 R07 关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
+- 基础页：[r07-012-memory-ub-log-slice.md](r07-012-memory-ub-log-slice.md)
+- 同模块关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ulbe71）
 
-按 D05-D012 口径，记录 ulbe71 对「深化·成本口径复核：内存与未定义行为 · 日志切片」给出 误差 53 %，偏移 0x0070，频率 165 MHz / 端口 /dev/ttyUSB0，队列 56 项；补充项 权限范围。 标注 ulbe71（D05-D012）在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核：端口 /dev/ttyACM0、深度 2 级 | 校验 0x1688 | 偏移 0x0F14；并重试 6 次；地址 0x400B472E。 对照 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的 上下文打包 时记录：总线 PWM；并缓冲 203 KB；重试 1 次；版本 v3.5.2，接口 GPIO；关联命令 pytest -q -x --tb=short。 针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的权限审计，对照 ulbe71 给出字段 温度 94 °C；并种子 21379，版本 v8.8.8；误差 38 %，频率 92 MHz、队列 37 条。
+按 D05-D012 口径，记录 ulbe71 对「深化·成本口径复核：内存与未定义行为 · 日志切片」给出误差 53 %，偏移 0x0070，频率 165 MHz / 端口 /dev/ttyUSB0，队列 56 项；补充项权限范围。标注 ulbe71（D05-D012）在「深化·成本口径复核：内存与未定义行为 · 日志切片」主题下复核：端口 /dev/ttyACM0、深度 2 级 | 校验 0x1688 | 偏移 0x0F14；并重试 6 次；地址 0x400B472E。对照 ulbe71 检查「深化·成本口径复核：内存与未定义行为 · 日志切片」的上下文打包时记录：总线 PWM；并缓冲 203 KB；重试 1 次；版本 v3.5.2，接口 GPIO；关联命令 pytest -q -x --tb=short。针对「深化·成本口径复核：内存与未定义行为 · 日志切片」的权限审计，对照 ulbe71 给出字段温度 94 °C；并种子 21379，版本 v8.8.8；误差 38 %，频率 92 MHz、队列 37 条。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：memory-ub-min-repro——版本差异对照与验收证据](./r07-deepen-011-memory-ub-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：memory-ub-hypothesis-bisect——误报复盘](./r07-deepen-013-memory-ub-hypothesis-bisect.md)

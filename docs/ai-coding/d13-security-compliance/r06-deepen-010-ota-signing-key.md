@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：OTA 签名密钥——R06 失败案例、复现验证与清单"
-description: "OTA 签名密钥：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "ota", "deepen"]
+title: "深化：安全与合规：OTA 签名密钥—— 失败案例、复现验证与清单"
+description: "OTA 签名密钥：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "ota"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-010-ota-signing-key.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：OTA 签名密钥——R06 失败案例、复现验证与清单
+# 安全与合规：OTA 签名密钥—— 失败案例、复现验证与清单
 
-配置 kbwh21：时钟 141 MHz、功率 803 mW、步长 16 B、阈值 65 %、接口 I2C、重试 8 次。 验收 kbwh21：功率 65 mW；频率 237 kHz；总线 ADC；电流 880 mA；主题 OTA 签名密钥。 归档 kbwh21：功率 372 mW；阈值 59 %；接口 UART；频率 604 kHz；重试 6 次；电流 343 mA。
+配置 kbwh21：时钟 141 MHz、功率 803 mW、步长 16 B、阈值 65 %、接口 I2C、重试 8 次。验收 kbwh21：功率 65 mW；频率 237 kHz；总线 ADC；电流 880 mA；主题 OTA 签名密钥。归档 kbwh21：功率 372 mW；阈值 59 %；接口 UART；频率 604 kHz；重试 6 次；电流 343 mA。
 
 ## 适用范围与核验口径（pcraml）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 kbwh21：步长 17 KB，偏移 0xF2FE，电流 167 mA，接口 CAN，时钟 12 MHz，校验 0xCC71。 归档 kbwh21：超时 293 ms、校验 0x29D5、阈值 67 %、功率 217 mW。 配置 kbwh21：偏移 0x13FB，掩码 0x67F9，阈值 78 %，重试 5 轮。
+复核 kbwh21：步长 17 KB，偏移 0xF2FE，电流 167 mA，接口 CAN，时钟 12 MHz，校验 0xCC71。归档 kbwh21：超时 293 ms、校验 0x29D5、阈值 67 %、功率 217 mW。配置 kbwh21：偏移 0x13FB，掩码 0x67F9，阈值 78 %，重试 5 轮。
 
 ## 核心要点（8 条）（pcraml）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-010） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -18` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-010） |
 
-跟踪 kbwh21：频率 384 kHz，阈值 82 %，偏移 0x4735，总线 PWM，功率 541 mW，掩码 0xD0D3。 复核 kbwh21：接口 I2C，阈值 94 %，超时 362 ms，步长 16 KB，电压 1.9 V。 记录 kbwh21：接口 CAN；电流 771 mA；校验 0xF8EB；功率 685 mW；频率 621 kHz。
+跟踪 kbwh21：频率 384 kHz，阈值 82 %，偏移 0x4735，总线 PWM，功率 541 mW，掩码 0xD0D3。复核 kbwh21：接口 I2C，阈值 94 %，超时 362 ms，步长 16 KB，电压 1.9 V。记录 kbwh21：接口 CAN；电流 771 mA；校验 0xF8EB；功率 685 mW；频率 621 kHz。
 
 ```bash
 # 主题：OTA 签名密钥（D13-deepen-010）
@@ -144,27 +142,31 @@ assert redact("password=secret8") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030EF / 40 MHz / 249 ms / 3.4 V / 60% / 303 KB / R06-D13 / E0520 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030EF / 40 MHz / 249 ms / 3.4 V / 60% / 303 KB / E0520 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pcraml）
 
-归档 kbwh21：样本 88 条，总线 CAN，重试 8 轮，掩码 0x29B3，电流 238 mA，接口 GPIO。 验收 kbwh21：总线 UART；时钟 69 MHz；掩码 0x8861；重试 8 次；温度 90 °C。 记录 kbwh21：偏移 0x13FB、步长 13 KB、温度 25 °C、电流 338 mA、校验 0x74BB、重试 5 次；命令 gitleaks detect --source .。
+归档 kbwh21：样本 88 条，总线 CAN，重试 8 轮，掩码 0x29B3，电流 238 mA，接口 GPIO。验收 kbwh21：总线 UART；时钟 69 MHz；掩码 0x8861；重试 8 次；温度 90 °C。记录 kbwh21：偏移 0x13FB、步长 13 KB、温度 25 °C、电流 338 mA、校验 0x74BB、重试 5 次；命令 gitleaks detect --source .。
 
-对照 kbwh21：时钟 112 MHz；超时 113 ms；重试 7 轮；接口 UART；温度 25 °C；步长 9 KB。 验收 kbwh21：阈值 89 %，样本 68 条，重试 4 轮，电压 3.4 V，频率 147 kHz，时钟 46 MHz。 记录 kbwh21：温度 39 °C；阈值 94 %；掩码 0x8861；接口 I2C。
+对照 kbwh21：时钟 112 MHz；超时 113 ms；重试 7 轮；接口 UART；温度 25 °C；步长 9 KB。验收 kbwh21：阈值 89 %，样本 68 条，重试 4 轮，电压 3.4 V，频率 147 kHz，时钟 46 MHz。记录 kbwh21：温度 39 °C；阈值 94 %；掩码 0x8861；接口 I2C。
 
-验收 kbwh21：超时 277 ms；温度 48 °C；校验 0xF8EB；总线 PWM。 样例 kbwh21：掩码 0x6561，接口 PWM，步长 43 B，偏移 0xB293，功率 724 mW，总线 GPIO。 示例 kbwh21：功率 670 mW，接口 DMA，电压 3.1 V，温度 33 °C，偏移 0x7DA0，校验 0xCC71。 跟踪 kbwh21：电流 341 mA；阈值 71 %；超时 261 ms；步长 5 KB；功率 791 mW。 复核 kbwh21：重试 2 轮，电流 55 mA，温度 16 °C，接口 UART，时钟 228 MHz，总线 PWM。
+验收 kbwh21：超时 277 ms；温度 48 °C；校验 0xF8EB；总线 PWM。样例 kbwh21：掩码 0x6561，接口 PWM，步长 43 B，偏移 0xB293，功率 724 mW，总线 GPIO。示例 kbwh21：功率 670 mW，接口 DMA，电压 3.1 V，温度 33 °C，偏移 0x7DA0，校验 0xCC71。跟踪 kbwh21：电流 341 mA；阈值 71 %；超时 261 ms；步长 5 KB；功率 791 mW。复核 kbwh21：重试 2 轮，电流 55 mA，温度 16 °C，接口 UART，时钟 228 MHz，总线 PWM。
 
 ## 关联阅读（pcraml）
 
-- R06 基础页：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
-- 同模块 R06 关联页（D13-new-003）：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
+- 基础页：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
+- 同模块关联页（D13-new-003）：[r06-003-firmware-external-control.md](r06-003-firmware-external-control.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pcraml）
 
-口径 kbwh21：温度 24 °C；偏移 0xF2FE；频率 236 kHz；时钟 140 MHz；总线 SPI；电流 312 mA。 归档 kbwh21：功率 433 mW、超时 404 ms、电流 884 mA、总线 PWM、重试 6 轮。 对照 kbwh21：重试 6 轮，接口 I2C，阈值 73 %，时钟 135 MHz，偏移 0x7DA0。 核对 kbwh21：频率 243 kHz、总线 PWM、样本 56 条、电压 2.0 V、电流 649 mA。 提醒 kbwh21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OTA 签名密钥」记录不符以官方最新页面为准。 核对 kbwh21：记录 D13-deepen-010 的主题为「OTA 签名密钥」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+口径 kbwh21：温度 24 °C；偏移 0xF2FE；频率 236 kHz；时钟 140 MHz；总线 SPI；电流 312 mA。归档 kbwh21：功率 433 mW、超时 404 ms、电流 884 mA、总线 PWM、重试 6 轮。对照 kbwh21：重试 6 轮，接口 I2C，阈值 73 %，时钟 135 MHz，偏移 0x7DA0。核对 kbwh21：频率 243 kHz、总线 PWM、样本 56 条、电压 2.0 V、电流 649 mA。提醒 kbwh21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OTA 签名密钥」记录不符以官方最新页面为准。核对 kbwh21：记录 D13-deepen-010 的主题为「OTA 签名密钥」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：云服务 DPA 与留存条款—— 失败案例、复现验证与清单](./r06-deepen-009-cloud-dpa.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：提示注入红队—— 失败案例、复现验证与清单](./r06-deepen-011-prompt-injection-redteam.md)

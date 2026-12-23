@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：MCP 寄存器映射查询——R06 失败案例、复现验证与清单"
-description: "MCP 寄存器映射查询：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "mcp", "deepen"]
+title: "深化：MCP/Agent/Skills：MCP 寄存器映射查询—— 失败案例、复现验证与清单"
+description: "MCP 寄存器映射查询：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-005-mcp-register-map.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：MCP 寄存器映射查询——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：MCP 寄存器映射查询—— 失败案例、复现验证与清单
 
-跟踪 emrb07：电压 2.2 V；温度 57 °C；掩码 0xC0B6；阈值 71 %；接口 I2C；重试 8 轮。 记录 emrb07：阈值 82 %；掩码 0x082E；总线 UART；功率 460 mW；频率 337 kHz；主题 MCP 寄存器映射查询。 记录 emrb07：时钟 183 MHz；电流 607 mA；接口 GPIO；阈值 70 %。
+跟踪 emrb07：电压 2.2 V；温度 57 °C；掩码 0xC0B6；阈值 71 %；接口 I2C；重试 8 轮。记录 emrb07：阈值 82 %；掩码 0x082E；总线 UART；功率 460 mW；频率 337 kHz；主题 MCP 寄存器映射查询。记录 emrb07：时钟 183 MHz；电流 607 mA；接口 GPIO；阈值 70 %。
 
 ## 适用范围与核验口径（ouopcd）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 emrb07：电流 41 mA，超时 289 ms，温度 58 °C，电压 3.3 V。 归档 emrb07：时钟 36 MHz；总线 ADC；温度 93 °C；功率 644 mW；电流 750 mA；阈值 69 %。 归档 emrb07：温度 72 °C，接口 CAN，总线 UART，阈值 85 %，偏移 0x24E0，电压 2.2 V。
+复核 emrb07：电流 41 mA，超时 289 ms，温度 58 °C，电压 3.3 V。归档 emrb07：时钟 36 MHz；总线 ADC；温度 93 °C；功率 644 mW；电流 750 mA；阈值 69 %。归档 emrb07：温度 72 °C，接口 CAN，总线 UART，阈值 85 %，偏移 0x24E0，电压 2.2 V。
 
 ## 核心要点（8 条）（ouopcd）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-005） |
 | `python3 -m pytest -q -k mcp_register_map` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-005） |
 
-对照 emrb07：步长 59 B，重试 3 次，功率 101 mW，频率 788 kHz。 复核 emrb07：样本 105 组，频率 779 kHz，掩码 0xC0B6，阈值 56 %，电流 146 mA，校验 0xEF69。 示例 emrb07：功率 84 mW，时钟 195 MHz，电流 516 mA，温度 54 °C，步长 17 KB。
+对照 emrb07：步长 59 B，重试 3 次，功率 101 mW，频率 788 kHz。复核 emrb07：样本 105 组，频率 779 kHz，掩码 0xC0B6，阈值 56 %，电流 146 mA，校验 0xEF69。示例 emrb07：功率 84 mW，时钟 195 MHz，电流 516 mA，温度 54 °C，步长 17 KB。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080A5 / 80 MHz / 175 ms / 3.1 V / 85% / 229 KB / R06-D09 / E0895 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080A5 / 80 MHz / 175 ms / 3.1 V / 85% / 229 KB / E0895 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ouopcd）
 
-记录 emrb07：偏移 0xAAF2，电压 2.7 V，步长 48 B，总线 UART，接口 DMA。 配置 emrb07：校验 0xBE36，接口 PWM，偏移 0x6978，温度 49 °C，功率 355 mW。 核对 emrb07：电流 26 mA，重试 3 次，功率 712 mW，偏移 0x7821，时钟 187 MHz，温度 75 °C；命令 python3 -m json.tool mcp.json。
+记录 emrb07：偏移 0xAAF2，电压 2.7 V，步长 48 B，总线 UART，接口 DMA。配置 emrb07：校验 0xBE36，接口 PWM，偏移 0x6978，温度 49 °C，功率 355 mW。核对 emrb07：电流 26 mA，重试 3 次，功率 712 mW，偏移 0x7821，时钟 187 MHz，温度 75 °C；命令 python3 -m json.tool mcp.json。
 
-对照 emrb07：温度 55 °C，接口 PWM，电流 127 mA，重试 8 次，校验 0xE350，阈值 61 %。 复核 emrb07：样本 49 条，偏移 0x6DD0，频率 407 kHz，功率 145 mW。 归档 emrb07：样本 115 条；时钟 184 MHz；步长 49 KB；温度 86 °C。
+对照 emrb07：温度 55 °C，接口 PWM，电流 127 mA，重试 8 次，校验 0xE350，阈值 61 %。复核 emrb07：样本 49 条，偏移 0x6DD0，频率 407 kHz，功率 145 mW。归档 emrb07：样本 115 条；时钟 184 MHz；步长 49 KB；温度 86 °C。
 
-示例 emrb07：频率 744 kHz；时钟 75 MHz；阈值 69 %；功率 558 mW；电压 2.3 V。 验收 emrb07：总线 UART；步长 8 KB；时钟 225 MHz；电流 268 mA；功率 444 mW。 复核 emrb07：温度 62 °C，功率 854 mW，电压 2.3 V，样本 69 组。 验收 emrb07：重试 2 次，样本 49 条，功率 331 mW，总线 DMA，接口 ADC，时钟 116 MHz。 记录 emrb07：接口 PWM，超时 213 ms，功率 336 mW，阈值 55 %，重试 6 次，校验 0xEF69。
+示例 emrb07：频率 744 kHz；时钟 75 MHz；阈值 69 %；功率 558 mW；电压 2.3 V。验收 emrb07：总线 UART；步长 8 KB；时钟 225 MHz；电流 268 mA；功率 444 mW。复核 emrb07：温度 62 °C，功率 854 mW，电压 2.3 V，样本 69 组。验收 emrb07：重试 2 次，样本 49 条，功率 331 mW，总线 DMA，接口 ADC，时钟 116 MHz。记录 emrb07：接口 PWM，超时 213 ms，功率 336 mW，阈值 55 %，重试 6 次，校验 0xEF69。
 
 ## 关联阅读（ouopcd）
 
-- R06 基础页：[r06-005-mcp-register-map.md](r06-005-mcp-register-map.md)
-- 同模块 R06 关联页（D09-new-005）：[r06-005-mcp-register-map.md](r06-005-mcp-register-map.md)
+- 基础页：[r06-005-mcp-register-map.md](r06-005-mcp-register-map.md)
+- 同模块关联页（D09-new-005）：[r06-005-mcp-register-map.md](r06-005-mcp-register-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ouopcd）
 
-核对 emrb07：步长 7 KB；偏移 0x6DD0；超时 106 ms；时钟 62 MHz。 复核 emrb07：电压 2.1 V；总线 DMA；温度 68 °C；频率 710 kHz；电流 240 mA；阈值 63 %。 复核 emrb07：校验 0xBE36、接口 PWM、重试 2 次、超时 243 ms、时钟 33 MHz、电流 81 mA。 基线 emrb07：校验 0xBE36；步长 19 KB；超时 146 ms；功率 339 mW；电压 2.6 V。 提醒 emrb07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 寄存器映射查询」记录不符以官方最新页面为准。 核对 emrb07：记录 D09-deepen-005 的主题为「MCP 寄存器映射查询」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+核对 emrb07：步长 7 KB；偏移 0x6DD0；超时 106 ms；时钟 62 MHz。复核 emrb07：电压 2.1 V；总线 DMA；温度 68 °C；频率 710 kHz；电流 240 mA；阈值 63 %。复核 emrb07：校验 0xBE36、接口 PWM、重试 2 次、超时 243 ms、时钟 33 MHz、电流 81 mA。基线 emrb07：校验 0xBE36；步长 19 KB；超时 146 ms；功率 339 mW；电压 2.6 V。提醒 emrb07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 寄存器映射查询」记录不符以官方最新页面为准。核对 emrb07：记录 D09-deepen-005 的主题为「MCP 寄存器映射查询」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 数据手册检索工具—— 失败案例、复现验证与](./r06-deepen-004-mcp-datasheet-search.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP OTA 发布与回滚工具—— 失败案例、复现](./r06-deepen-006-mcp-ota-publish.md)

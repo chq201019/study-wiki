@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/hw-01-deepen/036-shenhua-obj23-asp04.md
-deepened_in: 第2层R06
 description: GD32F103C8T6 最小系统板的电气特性与安全边界：面向深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -28,12 +22,9 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-01
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
@@ -41,8 +32,6 @@ tags:
 - adc
 - platform/riscv
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -55,20 +44,18 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「多核间通信硬件与共享内存」对《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-01-226）。
 
-> **第 2 层 R04 深化说明**：围绕「上电时序与软启动」对《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-01-219）。
 
-# 深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）
+# GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）
 
 > 结论先行：针对 **GD32F103C8T6 最小系统板** 的 **电气特性与安全边界**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：电气特性与安全边界的结论与适用边界
 
-电气边界要严格区分推荐工作范围与绝对最大额定值，设计余量通常按电压 20%、电流 30%、结温留 20 摄氏度以上考虑，超边界即使短时也可能造成隐性损伤。 在「GD32F103C8T6 最小系统板」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+电气边界要严格区分推荐工作范围与绝对最大额定值，设计余量通常按电压 20%、电流 30%、结温留 20 摄氏度以上考虑，超边界即使短时也可能造成隐性损伤。在「GD32F103C8T6 最小系统板」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「电气特性与安全边界」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「电气特性与安全边界」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -112,7 +99,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-把Cortex-M3 108MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `Cortex-M3 108MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把Cortex-M3 108MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `Cortex-M3 108MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 处理GD32F103C8T6 最小系统板相关问题时，建立可重复的最小测试台：固定供电、固定接线、固定固件版本，每次只改动一个变量，避免同时更换多个条件导致无法归因。
 
@@ -139,8 +126,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| GD32F103C8T6 最小系统板 参数 | Cortex-M3 108MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 电气特性与安全边界 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| GD32F103C8T6 最小系统板参数 | Cortex-M3 108MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 电气特性与安全边界实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -194,91 +181,90 @@ PY
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：Standby 与后备域：量产测试与验收（排错）](/docs/hardware/r02-hw-05-deepen/r02-deepen-hw-05-027)
-
----
-
-### R03 独立深化页互链
-
-- [深化：MSP430G2553 LaunchPad：ESD/TVS与浪涌保护（进阶）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-008)
-
+- [Standby 与后备域：量产测试与验收（排错）](/docs/hardware/r02-hw-05-deepen/r02-deepen-hw-05-027)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 阅读提示：R04-HW-01-219 属于 硬件开发 · HW-01「开发板模拟/电源接口与排针入门」，聚焦 电源与保护，示例按 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 与 2026-12-16 资料口径编写。
+- [MSP430G2553 LaunchPad：ESD/TVS与浪涌保护（进阶）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-008)
+
+
+---
+
+
+> 阅读提示：属于硬件开发 · HW-01「开发板模拟/电源接口与排针入门」，聚焦电源与保护，示例按 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 与 2026-12-16 资料口径编写。
 
 ## 知识点 1：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》：排错场景下的上电时序与软启动结论
 
-R04-HW-01-219 将 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 上电时序与软启动 放回 模拟/电源/电机/电池 专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 用于 排错 场景前，R04-HW-01-219 先界定安全边界：供电不得超过 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 允许上限，模拟输入不得高于参考电压域。
+ 将 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的上电时序与软启动放回模拟/电源/电机/电池专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 用于排错场景前，先界定安全边界：供电不得超过 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 允许上限，模拟输入不得高于参考电压域。
 
-记录号 R04-HW-01-219 中，本页对象「《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》」在 HW-01 的关键约束为：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-01-219 将主题 电源与保护 与 排错 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》」在 HW-01 的关键约束为：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与排错模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01 / 电源与保护）。
 - 目标模式：排错；主参考：RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808）。
-- 核心判据：PA7/TIMER0_CH1 波形、RCU_APB2EN 读回与 88.2% 效率/误差目标同时成立（R04-HW-01-219）。
+- 核心判据：PA7/TIMER0_CH1 波形、RCU_APB2EN 读回与 88.2% 效率/误差目标同时成立。
 
-下表把 R04-HW-01-219 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01）：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01）：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 9 V 输入转 3.3 V/0.5 A，开关 1200 kHz，纹波 10 mVpp，目标效率 88.2% |
 | F3 寄存器/配置 | RCU_APB2EN 与 TIMER_CTL0；接口调用 adc_calibration_enable / adc_software_trigger_enable |
 | F4 引脚/通道 | PA7/TIMER0_CH1；中断/事件 TIMER0_BRK_IRQn |
 | F5 异常与边界 | 外设时钟 RCU 未使能；PLIC 未 complete |
 | F6 公式/判据 | η=Pout/Pin，输出 1.6 W；若效率 88.2%，输入约 1.9 W，损耗 0.2 W |
-| F7 工具链/平台 | RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808）；厂商 SDK + RISC-V GCC + OpenOCD + 示波器；记录号 R04-HW-01-219 |
+| F7 工具链/平台 | RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808）；厂商 SDK + RISC-V GCC + OpenOCD + 示波器；记录号 |
 | F8 资料与版本 | GigaDevice GD32F303 User Manual、WCH CH32V307 Reference Manual、HDSC HC32F460 User Manual 与 Bouffalo BL602/BL808 Datasheet；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》跨平台对照与选型
 
-对照实验 R04-HW-01-219 显示，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 在 20 kHz 与 1.8 V 参考下的表现优于通用轮询方案，但占用 RCU_APB2EN 与 PA7/TIMER0_CH1 资源。从物料与维护角度，R04-HW-01-219 建议把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+对照实验显示，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 在 20 kHz 与 1.8 V 参考下的表现优于通用轮询方案，但占用 RCU_APB2EN 与 PA7/TIMER0_CH1 资源。从物料与维护角度，建议把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
-R04-HW-01-219 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-01-219） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） + adc_calibration_enable + PA7/TIMER0_CH1 | 厂商 SDK + RISC-V GCC + OpenOCD + 示波器 验证 |
+| 本页方案 | RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） + adc_calibration_enable + PA7/TIMER0_CH1 | 厂商 SDK + RISC-V GCC + OpenOCD + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | RCU_APB2EN、TIMER0_BRK_IRQn 与 adc_software_trigger_enable 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-01-219）：本页所引 GigaDevice GD32F303 User Manual、WCH CH32V307 Reference Manual、HDSC HC32F460 User Manual 与 Bouffalo BL602/BL808 Datasheet；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA7/TIMER0_CH1 后，R04-HW-01-219 要求用同一组 1.8 V / 20 kHz / 20 kSPS 用例重跑，确认 adc_calibration_enable 行为与 外设时钟 RCU 未使能 处理不变。
+版本与兼容提醒：本页所引 GigaDevice GD32F303 User Manual、WCH CH32V307 Reference Manual、HDSC HC32F460 User Manual 与 Bouffalo BL602/BL808 Datasheet；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PA7/TIMER0_CH1 后，要求用同一组 1.8 V / 20 kHz / 20 kSPS 用例重跑，确认 adc_calibration_enable 行为与外设时钟 RCU 未使能处理不变。
 
 ## 知识点 3：上电时序与软启动背后的电路、公式与RCU_APB2EN
 
-在 排错 场景，R04-HW-01-219 还把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 上电时序与软启动 与温度联系起来：环境 25°C 下效率约 88.2%，温升 54°C 会改变基准与采样电阻。在 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 上配置 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》，R04-HW-01-219 先通过 adc_calibration_enable 初始化，再读回 RCU_APB2EN 确认时钟、参考与通道配置真正生效。
+在排错场景，还把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的上电时序与软启动与温度联系起来：环境 25°C 下效率约 88.2%，温升 54°C 会改变基准与采样电阻。在 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 上配置 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》，先通过 adc_calibration_enable 初始化，再读回 RCU_APB2EN 确认时钟、参考与通道配置真正生效。
 
-平台事实（R04-HW-01-219）：HC32F460 有 3 个 12 位 ADC 单元共 16 通道，BL602 ADC 为 12 位 5 通道，BL808 多核平台含 12 位 ADC。本页对象 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（R04-HW-01-219）的 上电时序与软启动 因此必须同时核对 PA7/TIMER0_CH1、RCU_APB2EN 与 TIMER_CTL0 的实测/读回条件。
+平台事实：HC32F460 有 3 个 12 位 ADC 单元共 16 通道，BL602 ADC 为 12 位 5 通道，BL808 多核平台含 12 位 ADC。本页对象 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》的上电时序与软启动因此必须同时核对 PA7/TIMER0_CH1、RCU_APB2EN 与 TIMER_CTL0 的实测/读回条件。
 
-公式与口径（R04-HW-01-219）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 4：上电时序与软启动最终检查：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》
 
-面向后续维护，R04-HW-01-219 在文档中写明 RCU_APB2EN 的敏感位、PA7/TIMER0_CH1 的复用冲突与 外设时钟 RCU 未使能 的恢复步骤，避免误改。对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 上电时序与软启动 做复盘，R04-HW-01-219 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
+面向后续维护，在文档中写明 RCU_APB2EN 的敏感位、PA7/TIMER0_CH1 的复用冲突与外设时钟 RCU 未使能的恢复步骤，避免误改。对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的上电时序与软启动做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
 
-R04-HW-01-219 交付前逐项勾选：
-- [ ] 确认 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 型号/修订版、RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 工具链版本（厂商 SDK + RISC-V GCC + OpenOCD + 示波器）与记录号 R04-HW-01-219 已归档。
-- [ ] 核对 R04-HW-01-219 的 PA7/TIMER0_CH1 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
-- [ ] 读回 RCU_APB2EN 与 TIMER_CTL0，确认 adc_calibration_enable 调用成功且无 外设时钟 RCU 未使能。
-- [ ] 用示波器/万用表实测 R04-HW-01-219 的 20 kHz、30%、500 ns 死区与 10 mVpp 纹波条件。
-- [ ] 完成 排错 边界测试：9 V 拉偏、0.5 A 负载、125°C 过温与 PLIC 未 complete 注入。
-- [ ] 保存 R04-HW-01-219 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 型号/修订版、RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 工具链版本（厂商 SDK + RISC-V GCC + OpenOCD + 示波器）与记录号已归档。
+- [ ] 核对的 PA7/TIMER0_CH1 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 RCU_APB2EN 与 TIMER_CTL0，确认 adc_calibration_enable 调用成功且无外设时钟 RCU 未使能。
+- [ ] 用示波器/万用表实测的 20 kHz、30%、500 ns 死区与 10 mVpp 纹波条件。
+- [ ] 完成排错边界测试：9 V 拉偏、0.5 A 负载、125°C 过温与 PLIC 未 complete 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-01-219）：GigaDevice GD32F303 User Manual、WCH CH32V307 Reference Manual、HDSC HC32F460 User Manual 与 Bouffalo BL602/BL808 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：GigaDevice GD32F303 User Manual、WCH CH32V307 Reference Manual、HDSC HC32F460 User Manual 与 Bouffalo BL602/BL808 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 5：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》的排错台架与判据
 
-在 R04-HW-01-219 中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测量与仪器预热 10 分钟后再读数。在 R04-HW-01-219 的台架记录中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 上电时序与软启动 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
+在中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测量与仪器预热 10 分钟后再读数。在的台架记录中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的上电时序与软启动同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。
 
-R04-HW-01-219 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-HW-01-219） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 9 V → 3.3 V/0.5 A | Pout=1.6 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 88.2% | Pin≈1.9 W，损耗≈0.2 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -286,38 +272,38 @@ R04-HW-01-219 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤54°C | 过温 125°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-HW-01-219）：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在 R04-HW-01-219 中实际测试需在 9 V 输入、0.5 A 负载、25±2°C 环境下用 厂商 SDK + RISC-V GCC + OpenOCD + 示波器 复核；若 R04-HW-01-219 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在中实际测试需在 9 V 输入、0.5 A 负载、25±2°C 环境下用厂商 SDK + RISC-V GCC + OpenOCD + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 6：从TIMER0_BRK_IRQn查《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》的上电时序与软启动异常
 
-面对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的异常，R04-HW-01-219 按“供电 9 V→共地→参考/引脚复用→RCU_APB2EN 配置→TIMER0_BRK_IRQn 计数→保护动作”六层排查。排查 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 上电时序与软启动 时，R04-HW-01-219 首先核对 外设时钟 RCU 未使能 与 PLIC 未 complete 的出现条件，而不是直接更换芯片或模块。
+面对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的异常，按“供电 9 V→共地→参考/引脚复用→RCU_APB2EN 配置→TIMER0_BRK_IRQn 计数→保护动作”六层排查。排查 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的上电时序与软启动时，首先核对外设时钟 RCU 未使能与 PLIC 未 complete 的出现条件，而不是直接更换芯片或模块。
 
-R04-HW-01-219 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-01-219） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | PA7/TIMER0_CH1 复用、时钟门控、RCU_APB2EN 未使能 | 读回 RCU_APB2EN 与 TIMER_CTL0，量供电 9 V | 按初始化顺序修复并回归 |
 | 外设时钟 RCU 未使能 | 标志未清/模式不匹配/外围过载 | 查 TIMER0_BRK_IRQn 计数与 PA7/TIMER0_CH1 波形 | 清标志、降额或重配 |
 | PLIC 未 complete | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 54°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-01-219）：至少覆盖 9 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 125°C、外设时钟 RCU 未使能 与 PLIC 未 complete 两类异常；每次只改一个变量，并把修复前后 PA7/TIMER0_CH1 波形与 RCU_APB2EN 读回写入复盘表。
+边界条件：至少覆盖 9 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 125°C、外设时钟 RCU 未使能与 PLIC 未 complete 两类异常；每次只改一个变量，并把修复前后 PA7/TIMER0_CH1 波形与 RCU_APB2EN 读回写入复盘表。
 
 ## 知识点 7：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》接线、配置与代码
 
-接线前在 R04-HW-01-219 中用万用表确认 9 V 电源极性、共地与 PA7/TIMER0_CH1 无短路，再上电执行 adc_calibration_enable 初始化。R04-HW-01-219 提供的命令只用于教学台架，运行前核对 厂商 SDK + RISC-V GCC + OpenOCD + 示波器 版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
+接线前在中用万用表确认 9 V 电源极性、共地与 PA7/TIMER0_CH1 无短路，再上电执行 adc_calibration_enable 初始化。提供的命令只用于教学台架，运行前核对厂商 SDK + RISC-V GCC + OpenOCD + 示波器版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
 
-可复现步骤（R04-HW-01-219）：
-1. 确认 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 工具链（厂商 SDK + RISC-V GCC + OpenOCD + 示波器）版本与目标型号，记录 R04-HW-01-219 的 HW-01 基线。
+可复现步骤：
+1. 确认 RISC-V/国产 MCU（GD32/CH32/HC32/BL602/BL808） 工具链（厂商 SDK + RISC-V GCC + OpenOCD + 示波器）版本与目标型号，记录的 HW-01 基线。
 2. 核对 PA7/TIMER0_CH1 的复用、外围分压/上拉与共地，先测 9 V 输入与 1.8 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 RCU_APB2EN、TIMER_CTL0，调用 adc_calibration_enable 并立即读回。
-4. 以 20 kHz / 20 kSPS 条件触发测试，保存 PA7/TIMER0_CH1 波形与 adc_software_trigger_enable 输出，按 R04-HW-01-219 记录偏差。
-5. 注入 外设时钟 RCU 未使能 对应异常，确认 TIMER0_BRK_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-HW-01-219）。
+4. 以 20 kHz / 20 kSPS 条件触发测试，保存 PA7/TIMER0_CH1 波形与 adc_software_trigger_enable 输出，按记录偏差。
+5. 注入外设时钟 RCU 未使能对应异常，确认 TIMER0_BRK_IRQn 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-01-219，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-HW-01-219 | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 | PA7/TIMER0_CH1 | GD32/CH32 10-bit ADC */
+/*  | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 | PA7/TIMER0_CH1 | GD32/CH32 10-bit ADC */
 rcu_periph_clock_enable(RCU_GPIOA);
 rcu_periph_clock_enable(RCU_ADC0);
 gpio_init(GPIOA, GPIO_MODE_AIN, GPIO_OSPEED_50MHZ, GPIO_PIN_0);
@@ -333,21 +319,21 @@ uint16_t raw = adc_routine_data_read(ADC0);
 /* LSB=1.76mV, RCU_APB2EN/TIMER_CTL0 */
 ```
 
-配套台架检查命令（R04-HW-01-219，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-01-219 台架检查：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 / 上电时序与软启动
+#  台架检查：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 / 上电时序与软启动
 # 期望：PA7/TIMER0_CH1 满足 1.8 V 参考、20 kHz / 20 kSPS 条件，RCU_APB2EN 读回与写入一致
 # 若失败：先查 TIMER_CTL0 状态位、外设时钟 RCU 未使能 与 PLIC 未 complete，再记录输入 9 V / 负载 0.5 A
-echo "case=R04-HW-01-219 batch=HW-01 topic=power pin=PA7/TIMER0_CH1 tool=厂商 SDK + RISC-V GCC + OpenOCD + 示波器"
+echo "case= batch=HW-01 topic=power pin=PA7/TIMER0_CH1 tool=厂商 SDK + RISC-V GCC + OpenOCD + 示波器"
 ```
 
 
-案例记录 R04-HW-01-219：在某次 排错 验证中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 出现“外设时钟 RCU 未使能”。在 R04-HW-01-219 现场，工程师先测量 9 V 供电与 PA7/TIMER0_CH1 对地阻抗，再用 厂商 SDK + RISC-V GCC + OpenOCD + 示波器 观察 TIMER0_BRK_IRQn 是否有边沿/错误帧，随后读回 RCU_APB2EN 发现目标位未按预期生效。该 R04-HW-01-219 案例的根因是初始化顺序与 adc_calibration_enable 的调用时机冲突；修正后恢复到 20 kHz/30% 设定，误差降至容差内，温升 54°C。
+案例记录：在某次排错验证中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 出现“外设时钟 RCU 未使能”。在现场，工程师先测量 9 V 供电与 PA7/TIMER0_CH1 对地阻抗，再用厂商 SDK + RISC-V GCC + OpenOCD + 示波器观察 TIMER0_BRK_IRQn 是否有边沿/错误帧，随后读回 RCU_APB2EN 发现目标位未按预期生效。该案例的根因是初始化顺序与 adc_calibration_enable 的调用时机冲突；修正后恢复到 20 kHz/30% 设定，误差降至容差内，温升 54°C。
 
-## 交叉链接（R04-HW-01-219）
+## 交叉链接
 
-以下链接用于把 R04-HW-01-219 中的 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 与 上电时序与软启动 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 与上电时序与软启动放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [电池监控 MQTT 看板：采样触发、定时器与 DMA（排错）](/docs/software/r04-sw09-host-gui-pipeline/051-battery-02-03-timer-dma)（软件编程 · SW-09）
 - [保护与 EMC 验收：学习目标与先修评估（成本）](/docs/course/r04-cr05-hardware-power-route/024-power-05-01-goals-prereq)（课程路线 · CR-05）
@@ -355,66 +341,65 @@ echo "case=R04-HW-01-219 batch=HW-01 topic=power pin=PA7/TIMER0_CH1 tool=厂商 
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：M.2/U.FL/SMA 天线连接与接地：射频前端 PA/LNA 与共存（清单）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-001)
+- [M.2/U.FL/SMA 天线连接与接地：射频前端 PA/LNA 与共存（清单）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-001)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 阅读提示：R06-HW-01-226 属于 硬件开发 · HW-01「开发板多核/RTOS 硬件资源与中断控制器/SysTick/核间通信入门」，聚焦 RTOS 内核与任务，资料口径 2026-12-17。
+> 阅读提示：属于硬件开发 · HW-01「开发板多核/RTOS 硬件资源与中断控制器/SysTick/核间通信入门」，聚焦 RTOS 内核与任务，资料口径 2026-12-17。
 
-## 知识点 1：R06-HW-01-226：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》与多核间通信硬件与共享内存的边界
+## 知识点 1：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》与多核间通信硬件与共享内存的边界
 
-R06-HW-01-226 提醒 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 多核间通信硬件与共享内存 先确认 pxCurrentTCB 状态字与 PA2/IDLE_TP 复用，再谈 taskENTER_CRITICAL 的任务级参数。在 基础 阶段处理 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 多核间通信硬件与共享内存，R06-HW-01-226 建议先做最小系统验证，再逐项接入外设、负载与安全策略。
+ 提醒 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的多核间通信硬件与共享内存先确认 pxCurrentTCB 状态字与 PA2/IDLE_TP 复用，再谈 taskENTER_CRITICAL 的任务级参数。在基础阶段处理 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的多核间通信硬件与共享内存，建议先做最小系统验证，再逐项接入外设、负载与安全策略。
 
-- 记录号：R06-HW-01-226；对象：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01 / RTOS 内核与任务）。
-- 关键约束：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01 / RTOS 内核与任务）。
+- 关键约束：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：基础；主参考：国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread。
-- 核心判据：PA2/IDLE_TP 波形、SysTick_CTRL 读回与 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB 同时成立（R06-HW-01-226）。
+- 核心判据：PA2/IDLE_TP 波形、SysTick_CTRL 读回与 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB 同时成立。
 
-- R06-HW-01-226 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01）：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
-| F2 关键条件 | RTOS 内核 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，tick 500 Hz（2 ms）、最大优先级 15、当前任务优先级 6、栈 384 words（1536 B）、堆余 24 KB |
+| F1 对象与型号 | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》（HW-01）：围绕GD32F103C8T6 最小系统板做电气特性与安全边界时，建议先把现象、数据和版本证据收集齐，再下判断；本文以「电气特性与安全边界」为主线，结合 HW 01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F2 关键条件 | RTOS 内核国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，tick 500 Hz（2 ms）、最大优先级 15、当前任务优先级 6、栈 384 words（1536 B）、堆余 24 KB |
 | F3 寄存器/配置 | SysTick_CTRL 与 pxCurrentTCB；接口调用 taskENTER_CRITICAL / vTaskDelay |
 | F4 引脚/通道 | PA2/IDLE_TP；中断/事件 PendSV_IRQn |
 | F5 异常与边界 | STACK_OVERFLOW；RTOS_ERR_TIMEOUT |
 | F6 公式/判据 | tick 周期=1/500 s=2000 µs；栈余=384−24=360 words（1440 B，93.8%）；堆余 24 KB |
-| F7 工具链/平台 | 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread；GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪；记录号 R06-HW-01-226 |
+| F7 工具链/平台 | 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread；GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪；记录号 |
 | F8 资料与版本 | GigaDevice GD32F3/F4/H7 用户手册与固件库、HDSC HC32F460 用户手册、Arm Cortex-M4/M7 Technical Reference Manual 与 FreeRTOS/RT-Thread 端口文档；FreeRTOS Kernel V1；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》的多核间通信硬件与共享内存：手册口径
 
-在 R06-HW-01-226 中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 多核间通信硬件与共享内存 依赖 taskENTER_CRITICAL 与 vTaskDelay 的协作，任一返回错误都会让 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB 偏离预期。在 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread 上配置 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》，R06-HW-01-226 先经 taskENTER_CRITICAL 初始化，再读回 SysTick_CTRL 确认时钟与优先级设置生效。
+在中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的多核间通信硬件与共享内存依赖 taskENTER_CRITICAL 与 vTaskDelay 的协作，任一返回错误都会让 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB 偏离预期。在国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread 上配置 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》，先经 taskENTER_CRITICAL 初始化，再读回 SysTick_CTRL 确认时钟与优先级设置生效。
 
-- 平台事实（R06-HW-01-226）：GD32F407 为 Cortex-M4 168 MHz，GD32 固件库提供 systick_config 与 NVIC 优先级分组配置，RT-Thread 可用相同 Cortex-M 端口。
-- 对象与接口（R06-HW-01-226）：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 须同时核对 PA2/IDLE_TP、SysTick_CTRL 与 pxCurrentTCB 的读回条件。
-- 公式展开（R06-HW-01-226）：tick 周期=1/500 s=2000 µs；栈余=384−24=360 words（1440 B，93.8%）；堆余 24 KB。
+- 平台事实：GD32F407 为 Cortex-M4 168 MHz，GD32 固件库提供 systick_config 与 NVIC 优先级分组配置，RT-Thread 可用相同 Cortex-M 端口。
+- 对象与接口：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 须同时核对 PA2/IDLE_TP、SysTick_CTRL 与 pxCurrentTCB 的读回条件。
+- 公式展开：tick 周期=1/500 s=2000 µs；栈余=384−24=360 words（1440 B，93.8%）；堆余 24 KB。
 
-- R06-HW-01-226 的公式口径按 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-01-226 的平台参数速查（国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，2026-12-17 资料口径）：
+- 的平台参数速查（国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-01-226） | 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread · RTOS 内核与任务 |
+| 平台参数速查 | 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | SysTick_CTRL、SysTick_LOAD、NVIC_IPR、pxCurrentTCB |
 | 接口调用 | xTaskCreate、vTaskStartScheduler、vTaskDelay、taskENTER_CRITICAL |
 | 引脚/通道 | PA0/TASK_TP、PA1/STACK_TP、PA2/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | RTOS_ERR_TIMEOUT、STACK_OVERFLOW、HardFault_Handler |
-| 平台事实 | GD32F303RCT6 为 Cortex-M4 120 MHz，NVIC 4 位优先级、SysTick 24 位，FreeRTOS port.c 以 PendSV 切换任务。；GD32F407 为 Cortex-M4 168 MHz，GD32 固件库提供 systick_config 与 NVIC 优先级分组配置，RT-Thread 可用相同 Cortex-M 端口。 |
+| 平台事实 | GD32F303RCT6 为 Cortex-M4 120 MHz，NVIC 4 位优先级、SysTick 24 位，FreeRTOS port.c 以 PendSV 切换任务。；GD32F407 为 Cortex-M4 168 MHz，GD32 固件库提供 systick_config 与 NVIC 优先级分组配置，RT-Thread 可用相同 Cortex-M 端口。|
 | 关键数值 | 3.3 V、64 MHz、tick 500 Hz（2000 µs）、优先级 6/15、栈 384 words（1536 B）、堆 24 KB、tick 周期 2 ms、周期 10 ms、WCET 250 µs、抖动 5.0 µs、ISR 3.2 µs、切换 2.8 µs、互斥 18.0 ms、临界区 12.0 µs、队列 32×4 B、负载 78 %、看门狗 100 ms、休眠 5.0 µA、唤醒 12 µs、续航天数 1833 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 128 KB、RAM 64 KB、主频 64 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 168 h、晶振 ±50 ppm、容差 ±5% |
 
-- R06-HW-01-226 的核对基线（国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，2026-12-17 资料口径）：
+- 的核对基线（国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-01-226） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 64 MHz 主频，tick 500 Hz（2000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 6 任务，优先级 6/15，栈 384 words，水位 24 words |
@@ -425,77 +410,77 @@ R06-HW-01-226 提醒 《深化：GD32F103C8T6 最小系统板：电气特性与�
 
 ## 知识点 3：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》与相邻方案对照
 
-若把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 迁移到其他平台，R06-HW-01-226 要求复用同一组 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 用例，比较 PA2/IDLE_TP 时序与 STACK_OVERFLOW 处理差异。若将 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 用于量产，R06-HW-01-226 提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。
+若把 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 迁移到其他平台，要求复用同一组 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 用例，比较 PA2/IDLE_TP 时序与 STACK_OVERFLOW 处理差异。若将 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 用于量产，提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。
 
-- R06-HW-01-226 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-01-226） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread + taskENTER_CRITICAL + PA2/IDLE_TP | GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪 验证 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB |
+| 本页方案 | 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread + taskENTER_CRITICAL + PA2/IDLE_TP | GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪验证 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | SysTick_CTRL、PendSV_IRQn 与 vTaskDelay 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-01-226 所引 GigaDevice GD32F3/F4/H7 用户手册与固件库、HDSC HC32F460 用户手册、Arm Cortex-M4/M7 Technical Reference Manual 与 FreeRTOS/RT-Thread 端口文档；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 回归 taskENTER_CRITICAL 与 STACK_OVERFLOW。
+- 所引 GigaDevice GD32F3/F4/H7 用户手册与固件库、HDSC HC32F460 用户手册、Arm Cortex-M4/M7 Technical Reference Manual 与 FreeRTOS/RT-Thread 端口文档；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 回归 taskENTER_CRITICAL 与 STACK_OVERFLOW。
 
-- 兼容提醒（R06-HW-01-226）：核对 PA2/IDLE_TP 复用、SysTick_CTRL/pxCurrentTCB 位域与 PendSV_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA2/IDLE_TP 复用、SysTick_CTRL/pxCurrentTCB 位域与 PendSV_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：验收与来源：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》的多核间通信硬件与共享内存
 
-最后检查 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的跨栏目链接与资料来源，R06-HW-01-226 确认寄存器名、引脚号与版本说明与当前页面一致。量产前复核 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》，R06-HW-01-226 建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
+最后检查 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明与当前页面一致。量产前复核 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》，建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
 
-- R06-HW-01-226 交付前逐项勾选：
-- [ ] 确认 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 型号/修订版、国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread 工具链版本（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪）与记录号 R06-HW-01-226 已归档。
-- [ ] 核对 R06-HW-01-226 的 PA2/IDLE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 型号/修订版、国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread 工具链版本（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PA2/IDLE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SysTick_CTRL 与 pxCurrentTCB，确认 taskENTER_CRITICAL 调用成功且无 STACK_OVERFLOW。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-01-226 的 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 与 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB。
-- [ ] 完成 基础 边界测试：3.3 V 拉偏、负载 78% 与异常注入、RTOS_ERR_TIMEOUT 注入。
-- [ ] 保存 R06-HW-01-226 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 与 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB。
+- [ ] 完成基础边界测试：3.3 V 拉偏、负载 78% 与异常注入、RTOS_ERR_TIMEOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-01-226 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-01-226）：GigaDevice GD32F3/F4/H7 用户手册与固件库、HDSC HC32F460 用户手册、Arm Cortex-M4/M7 Technical Reference Manual 与 FreeRTOS/RT-Thread 端口文档；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：GigaDevice GD32F3/F4/H7 用户手册与固件库、HDSC HC32F460 用户手册、Arm Cortex-M4/M7 Technical Reference Manual 与 FreeRTOS/RT-Thread 端口文档；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 5：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》常见失败模式与RTOS_ERR_TIMEOUT
 
-如果 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 在低功耗唤醒后失效，R06-HW-01-226 检查 SysTick_CTRL 是否掉电复位、时钟是否稳定与 PA2/IDLE_TP 电平。面对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的异常，R06-HW-01-226 按“供电 3.3 V→共地→PA2/IDLE_TP→SysTick_CTRL→PendSV_IRQn→任务状态”六层排查。
+如果 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 在低功耗唤醒后失效，检查 SysTick_CTRL 是否掉电复位、时钟是否稳定与 PA2/IDLE_TP 电平。面对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的异常，按“供电 3.3 V→共地→PA2/IDLE_TP→SysTick_CTRL→PendSV_IRQn→任务状态”六层排查。
 
-- R06-HW-01-226 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-01-226） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | PA2/IDLE_TP 复用、时钟未起、SysTick_CTRL 未使能 | 读回 SysTick_CTRL 与 pxCurrentTCB，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | STACK_OVERFLOW | 优先级/栈/超时配置或远端错误 | 查 PendSV_IRQn 计数、PA2/IDLE_TP 波形与 taskENTER_CRITICAL 返回值 | 修正配置、栈大小或超时 |
 | RTOS_ERR_TIMEOUT | 负载过高/互斥竞争/时序抖动 | 记录 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-01-226 的边界测试覆盖 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 与 STACK_OVERFLOW / RTOS_ERR_TIMEOUT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 与 STACK_OVERFLOW / RTOS_ERR_TIMEOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-01-226）：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 STACK_OVERFLOW 与 RTOS_ERR_TIMEOUT；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 STACK_OVERFLOW 与 RTOS_ERR_TIMEOUT；修复前后写回复盘表。
 
 ## 知识点 6：一步一验：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》的多核间通信硬件与共享内存
 
-面向 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 多核间通信硬件与共享内存，R06-HW-01-226 按下面 基础 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。若 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 多核间通信硬件与共享内存 涉及临界区，R06-HW-01-226 在代码中标出关中断区间并测量其持续时间，不得超过 12.0 µs。
+面向 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的多核间通信硬件与共享内存，按下面基础步骤执行；顺序可按板卡调整，但读回与验证不得跳过。若 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的多核间通信硬件与共享内存涉及临界区，在代码中标出关中断区间并测量其持续时间，不得超过 12.0 µs。
 
-- 可复现步骤（R06-HW-01-226）：
-1. 确认 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread 工具链（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪）版本与目标型号，记录 R06-HW-01-226 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread 工具链（GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 PA2/IDLE_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 SysTick_CTRL、pxCurrentTCB，调用 taskENTER_CRITICAL 并立即读回。
-4. 以 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 条件触发测试，保存 PA2/IDLE_TP 波形或日志与 vTaskDelay 输出，按 R06-HW-01-226 记录 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB。
-5. 注入 STACK_OVERFLOW 对应异常，确认 PendSV_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-01-226）。
+4. 以 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 条件触发测试，保存 PA2/IDLE_TP 波形或日志与 vTaskDelay 输出，按记录 tick 500 Hz、优先级 6/15、栈水位 24 words、堆余 24 KB。
+5. 注入 STACK_OVERFLOW 对应异常，确认 PendSV_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-01-226，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-01-226 | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 | 多核间通信硬件与共享内存 | tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B */
+/*  | 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 | 多核间通信硬件与共享内存 | tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B */
 /* 平台：国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread；工具链：GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      500
-#define R06_STACK_WORDS  384
-#define R06_PRIO_USER    6
-#define R06_PERIOD_MS    10
-#define R06_WDT_MS       100
+#define TICK_HZ      500
+#define STACK_WORDS  384
+#define PRIO_USER    6
+#define PERIOD_MS    10
+#define WDT_MS       100
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -513,8 +498,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=500 Hz (2000 us), prio=6/15, stack=384 words (1536 B) */
     /* 条件：tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B；队列 32 x 4 B，临界区 12.0 us */
@@ -523,28 +508,28 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=arm_cn cid=R06-HW-01-226 reg=SysTick_CTRL pin=PA2/IDLE_TP irq=PendSV_IRQn */
+/* platform=arm_cn cid= reg=SysTick_CTRL pin=PA2/IDLE_TP irq=PendSV_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-01-226，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-01-226 台架/跟踪检查：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 / 多核间通信硬件与共享内存
+#  台架/跟踪检查：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 / 多核间通信硬件与共享内存
 # 期望：tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B；SysTick_CTRL 读回与写入一致，PA2/IDLE_TP 波形/电平正常
 # 若失败：先查 pxCurrentTCB 状态位、STACK_OVERFLOW 与 RTOS_ERR_TIMEOUT，再记录 RTOS 内核 国产 ARM Cortex-M（GD32F3/F4/H7、HC32F460）与 FreeRTOS/RT-Thread，tick 500 Hz（2 ms）、最大优先级 15、当前任务优先级 6、栈 384 words（1536 B）、堆余 24 KB
-echo "case=R06-HW-01-226 batch=HW-01 topic=rtos-kernel pin=PA2/IDLE_TP irq=PendSV_IRQn tool=GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪"
+echo "case= batch=HW-01 topic=rtos-kernel pin=PA2/IDLE_TP irq=PendSV_IRQn tool=GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪"
 ```
 
 
-> 调试 R06-HW-01-226：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 在 基础 模式出现 RTOS_ERR_TIMEOUT；核对时钟、优先级与 PA2/IDLE_TP 电平，读回 SysTick_CTRL/pxCurrentTCB 发现 taskENTER_CRITICAL 配置与预期不符，改为 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 后通过。
+> 调试：《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 在基础模式出现 RTOS_ERR_TIMEOUT；核对时钟、优先级与 PA2/IDLE_TP 电平，读回 SysTick_CTRL/pxCurrentTCB 发现 taskENTER_CRITICAL 配置与预期不符，改为 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 后通过。
 
 ## 知识点 7：测量记录：多核间通信硬件与共享内存在《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》上的表现
 
-在 R06-HW-01-226 中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。针对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的 多核间通信硬件与共享内存，R06-HW-01-226 建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。
+在中，《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。针对 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 的多核间通信硬件与共享内存，建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。
 
-- R06-HW-01-226 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-01-226） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 500 Hz / 2000 µs | tick 2 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 384 words（1536 B） | 水位 24 words，余量 1440 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -552,11 +537,11 @@ echo "case=R06-HW-01-226 batch=HW-01 topic=rtos-kernel pin=PA2/IDLE_TP irq=PendS
 | 堆与分配 | 24 KB | 最低水位 ≥6 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | STACK_OVERFLOW | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-01-226 的数值口径为 datasheet，在 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 条件下用 GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪 复核；超差时按故障树核对 PA2/IDLE_TP 与 pxCurrentTCB。
+- 的数值口径为 datasheet，在 tick 500 Hz（2 ms）、优先级 6/15、栈 384×4 B 条件下用 GD32/HC32 固件库 + GCC Arm/Keil MDK + J-Link/OpenOCD + 逻辑分析仪复核；超差时按故障树核对 PA2/IDLE_TP 与 pxCurrentTCB。
 
-## 交叉链接（R06-HW-01-226）
+## 交叉链接
 
-> 以下链接把 R06-HW-01-226 中的 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 与 多核间通信硬件与共享内存 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）》 与多核间通信硬件与共享内存放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [调度甘特图生成：WCET 与抖动预算（对照）](/docs/software/r06-sw09-host-gui-sim/049-scheduling-06-17-wcet-jitter-budget)（软件编程 · SW-09）
 - [SWD/SWO 与调试接口路线：工具链与跟踪环境（栈分析）](/docs/course/r06-cr05-hardware-rtos-route/024-isr-priority-03-07-rtos-toolchain-trace)（课程路线 · CR-05）
@@ -564,12 +549,16 @@ echo "case=R06-HW-01-226 batch=HW-01 topic=rtos-kernel pin=PA2/IDLE_TP irq=PendS
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：GD32F407VET6 外部 Flash 与 SDIO：SPI/QSPI/OSPI 总线与时钟模式（验收）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-033)
+- [GD32F407VET6 外部 Flash 与 SDIO：SPI/QSPI/OSPI 总线与时钟模式（验收）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-033)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）：接口引脚与供电电平（标定）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-008)
+- [GD32F103C8T6 最小系统板：电气特性与安全边界（进阶）：接口引脚与供电电平（标定）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-008)
+
+---
+
+**上一篇**：[035-shenhua-obj08-asp26](./035-shenhua-obj08-asp26.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[037-shenhua-obj19-asp20](./037-shenhua-obj19-asp20.md)

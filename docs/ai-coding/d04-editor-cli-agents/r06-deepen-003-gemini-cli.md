@@ -1,12 +1,10 @@
 ---
 title: "深化：Gemini CLI 的非交互批量、权限回退与审计核验"
-description: "Gemini CLI 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "gemini-cli", "deepen"]
+description: "Gemini CLI 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-003-gemini-cli.md"
 fact_card: true
 official_page: "https://google-gemini.github.io/gemini-cli/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Gemini CLI 的非交互批量、权限回退与审计核验
+# Gemini CLI 的非交互批量、权限回退与审计核验
 
-示例 lnkc72：校验 0x3F6D、步长 24 KB、频率 759 kHz、阈值 65 %、功率 109 mW、温度 57 °C。 记录 lnkc72：阈值 85 %；校验 0x6F5A；超时 511 ms；重试 3 轮；步长 25 B；掩码 0xD9DD；主题 Gemini CLI 的非交互批量、权限回退与审计核验。 配置 lnkc72：功率 854 mW；频率 752 kHz；总线 ADC；阈值 91 %；接口 SPI；电压 2.0 V。
+示例 lnkc72：校验 0x3F6D、步长 24 KB、频率 759 kHz、阈值 65 %、功率 109 mW、温度 57 °C。记录 lnkc72：阈值 85 %；校验 0x6F5A；超时 511 ms；重试 3 轮；步长 25 B；掩码 0xD9DD；主题 Gemini CLI 的非交互批量、权限回退与审计核验。配置 lnkc72：功率 854 mW；频率 752 kHz；总线 ADC；阈值 91 %；接口 SPI；电压 2.0 V。
 
 ## 适用范围与核验口径（rpwigs）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 lnkc72：样本 101 条，超时 96 ms，校验 0x38ED，阈值 87 %，总线 ADC。 归档 lnkc72：掩码 0xDFD9，总线 I2C，步长 20 B，温度 78 °C，偏移 0x6B3F。 核对 lnkc72：阈值 80 %、时钟 155 MHz、超时 423 ms、功率 312 mW、偏移 0x6B3F、掩码 0xD9DD。
+对照 lnkc72：样本 101 条，超时 96 ms，校验 0x38ED，阈值 87 %，总线 ADC。归档 lnkc72：掩码 0xDFD9，总线 I2C，步长 20 B，温度 78 °C，偏移 0x6B3F。核对 lnkc72：阈值 80 %、时钟 155 MHz、超时 423 ms、功率 312 mW、偏移 0x6B3F、掩码 0xD9DD。
 
 ## 核心要点（8 条）（rpwigs）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（I2C / 104 ms / 核验日期：2026-12-17）（D04-deepen-003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（I2C / 104 ms / 核验日期：2026-12-17）（D04-deepen-003）
 2. 非交互调用可用于 CI 与批量修复：`gemini -p "修复失败测试并运行 pytest -q" --max-turns 4`，需设置最大轮数与超时避免失控（PWM / 111 ms / 核验日期：2026-12-17）（D04-deepen-003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 118 ms / 核验日期：2026-12-17）（D04-deepen-003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 125 ms / 核验日期：2026-12-17）（D04-deepen-003）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-003） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-003） |
 
-归档 lnkc72：偏移 0x2BFA、总线 UART、接口 SPI、频率 385 kHz、重试 4 轮、校验 0x7D53。 验收 lnkc72：电压 3.2 V；掩码 0xA824；总线 CAN；电流 416 mA；偏移 0x6B3F。 核对 lnkc72：电流 764 mA、掩码 0xA824、重试 5 轮、校验 0x38D3。
+归档 lnkc72：偏移 0x2BFA、总线 UART、接口 SPI、频率 385 kHz、重试 4 轮、校验 0x7D53。验收 lnkc72：电压 3.2 V；掩码 0xA824；总线 CAN；电流 416 mA；偏移 0x6B3F。核对 lnkc72：电流 764 mA、掩码 0xA824、重试 5 轮、校验 0x38D3。
 
 ```json
 {
@@ -150,31 +148,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000903B / 88 MHz / 69 ms / 3.2 V / 87% / 123 KB / R06-D04 / E0477 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000903B / 88 MHz / 69 ms / 3.2 V / 87% / 123 KB / E0477 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rpwigs）
 
-样例 lnkc72：接口 UART，频率 746 kHz，温度 34 °C，功率 717 mW，阈值 78 %，时钟 77 MHz。 对照 lnkc72：偏移 0x2BFA，步长 62 KB，频率 591 kHz，掩码 0xF732。 基线 lnkc72：电流 869 mA、掩码 0xA824、重试 6 轮、超时 51 ms、样本 109 份、频率 595 kHz；命令 gemini --version。
+样例 lnkc72：接口 UART，频率 746 kHz，温度 34 °C，功率 717 mW，阈值 78 %，时钟 77 MHz。对照 lnkc72：偏移 0x2BFA，步长 62 KB，频率 591 kHz，掩码 0xF732。基线 lnkc72：电流 869 mA、掩码 0xA824、重试 6 轮、超时 51 ms、样本 109 份、频率 595 kHz；命令 gemini --version。
 
-口径 lnkc72：重试 7 轮、校验 0x6F5A、步长 49 B、掩码 0xF732、频率 644 kHz、偏移 0x940D。 口径 lnkc72：温度 16 °C，校验 0x6F5A，超时 588 ms，步长 46 B，样本 46 条，电压 3.1 V。 复核 lnkc72：偏移 0x2BFA；阈值 83 %；温度 48 °C；接口 I2C；频率 748 kHz。
+口径 lnkc72：重试 7 轮、校验 0x6F5A、步长 49 B、掩码 0xF732、频率 644 kHz、偏移 0x940D。口径 lnkc72：温度 16 °C，校验 0x6F5A，超时 588 ms，步长 46 B，样本 46 条，电压 3.1 V。复核 lnkc72：偏移 0x2BFA；阈值 83 %；温度 48 °C；接口 I2C；频率 748 kHz。
 
-基线 lnkc72：步长 19 B；电压 2.4 V；掩码 0x9BFD；偏移 0x26EB；频率 71 kHz。 口径 lnkc72：温度 20 °C，重试 3 次，样本 43 组，阈值 58 %，校验 0xAA09。 样例 lnkc72：掩码 0xDFD9，时钟 167 MHz，偏移 0xFE3B，步长 52 KB，温度 83 °C，接口 CAN。 核对 lnkc72：温度 30 °C，电流 857 mA，超时 557 ms，电压 2.0 V，样本 33 组。 核对 lnkc72：电压 2.8 V，时钟 228 MHz，掩码 0x9BFD，功率 822 mW。
+基线 lnkc72：步长 19 B；电压 2.4 V；掩码 0x9BFD；偏移 0x26EB；频率 71 kHz。口径 lnkc72：温度 20 °C，重试 3 次，样本 43 组，阈值 58 %，校验 0xAA09。样例 lnkc72：掩码 0xDFD9，时钟 167 MHz，偏移 0xFE3B，步长 52 KB，温度 83 °C，接口 CAN。核对 lnkc72：温度 30 °C，电流 857 mA，超时 557 ms，电压 2.0 V，样本 33 组。核对 lnkc72：电压 2.8 V，时钟 228 MHz，掩码 0x9BFD，功率 822 mW。
 
 ## 关联阅读（rpwigs）
 
-- R06 基础页：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
-- 同模块 R06 关联页（D04-new-002）：[r06-002-codex.md](r06-002-codex.md)
+- 基础页：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
+- 同模块关联页（D04-new-002）：[r06-002-codex.md](r06-002-codex.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 eii40：样本 21 条，阈值 93%，超时 87 ms，校验 0x069D，PWM 总线 112 MHz，主题 Gemini CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 eii40：样本 39 条，阈值 64%，超时 487 ms，校验 0x084F，CAN 总线 78 MHz，主题 Gemini CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 eii40：样本 16 条，阈值 73%，超时 198 ms，校验 0x0D88，SPI 总线 163 MHz，主题 Gemini CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 eii40：样本 21 条，阈值 93%，超时 87 ms，校验 0x069D，PWM 总线 112 MHz，主题 Gemini CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 eii40：样本 39 条，阈值 64%，超时 487 ms，校验 0x084F，CAN 总线 78 MHz，主题 Gemini CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 eii40：样本 16 条，阈值 73%，超时 198 ms，校验 0x0D88，SPI 总线 163 MHz，主题 Gemini CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rpwigs）
 
-配置 lnkc72：电压 3.0 V，样本 106 条，时钟 208 MHz，阈值 68 %，校验 0xAA09，温度 75 °C。 归档 lnkc72：阈值 62 %、电压 2.6 V、超时 234 ms、温度 62 °C。 口径 lnkc72：步长 37 B，偏移 0x080E，重试 4 次，功率 818 mW，阈值 61 %。 基线 lnkc72：重试 8 轮，阈值 60 %，频率 435 kHz，时钟 77 MHz，超时 110 ms。 提醒 lnkc72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Gemini CLI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 lnkc72：记录 D04-deepen-003 的主题为「Gemini CLI 的非交互批量、权限回退与审计核验」，命令 gemini --version 的退出码与原始输出需一并归档。
+配置 lnkc72：电压 3.0 V，样本 106 条，时钟 208 MHz，阈值 68 %，校验 0xAA09，温度 75 °C。归档 lnkc72：阈值 62 %、电压 2.6 V、超时 234 ms、温度 62 °C。口径 lnkc72：步长 37 B，偏移 0x080E，重试 4 次，功率 818 mW，阈值 61 %。基线 lnkc72：重试 8 轮，阈值 60 %，频率 435 kHz，时钟 77 MHz，超时 110 ms。提醒 lnkc72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Gemini CLI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 lnkc72：记录 D04-deepen-003 的主题为「Gemini CLI 的非交互批量、权限回退与审计核验」，命令 gemini --version 的退出码与原始输出需一并归档。
 
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[OpenAI Codex CLI 的非交互批量、权限回退与审计核验](./r06-deepen-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[GitHub Copilot CLI 的非交互批量、权限回退与审计核验](./r06-deepen-004-github-copilot-cli.md)

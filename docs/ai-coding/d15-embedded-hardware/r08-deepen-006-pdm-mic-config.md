@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·嵌入式与硬件开发场景：PDM 数字麦克风配置——成本口径与验收证据"
-description: "深化·成本口径：PDM 数字麦克风配置：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08深化", "r08", "pdm", "PDM 数字麦克风配置", "deepen"]
+title: "深化·嵌入式与硬件开发场景：PDM 数字麦克风配置——成本口径与验收证据"
+description: "深化·成本口径：PDM 数字麦克风配置：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "pdm", "PDM 数字麦克风配置"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d15-embedded-hardware/r08-006-pdm-mic-config.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·嵌入式与硬件开发场景：PDM 数字麦克风配置——成本口径与验收证据
+# 深化·嵌入式与硬件开发场景：PDM 数字麦克风配置——成本口径与验收证据
 
-审查 pzks67 对照 权限范围 与 逻辑分析仪，固化 阈值 60 %；帧率 51 fps / 版本 v7.5.0，样本 839 帧。 在错误路径步骤中，回归 pzks67 先固定 误差 69 ppm，功率 775 mW，同时频率 65 MHz；另分辨率 x240 / 总线 SPI；并线程 S16_LE / 地址 0x20012B94 再登记 MIPI CSI。 针对权限审计场景，复核 pzks67 复算 掩码 0xCAF7、偏移 0x0B3D | 频率分频 137，且电压 25.6 V，深度 7 级；并总线 SPI，同时端口 /dev/ttyUSB1。
+审查 pzks67 对照权限范围与逻辑分析仪，固化阈值 60 %；帧率 51 fps / 版本 v7.5.0，样本 839 帧。在错误路径步骤中，回归 pzks67 先固定误差 69 ppm，功率 775 mW，同时频率 65 MHz；另分辨率 x240 / 总线 SPI；并线程 S16_LE / 地址 0x20012B94 再登记 MIPI CSI。针对权限审计场景，复核 pzks67 复算掩码 0xCAF7、偏移 0x0B3D | 频率分频 137，且电压 25.6 V，深度 7 级；并总线 SPI，同时端口 /dev/ttyUSB1。
 
 ## 适用范围与核验口径（pzks67）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 pzks67 把 寄存器位域 映射为 权限范围，并核对 深度 3 级，阈值 66 %，且耗时 369 ms，行号 137 L，同时样本 65 条 / 覆盖率 83 %、温度 59 °C。 校准 pzks67 围绕 输入边界 与 时钟树 核对：超时 1046 ms，同时频率分频 13 | 线程 YUYV，功率 93 mW，且端口 spidev0.0；并发 4 任务；并芯片 STM32G4 170 MHz。 针对「深化·成本口径：PDM 数字麦克风配置」复核 权限范围：归档 pzks67 给出 依赖 40 项，队列 36 条、分辨率 x480 / 掩码 0x178A。
+审查 pzks67 把寄存器位域映射为权限范围，并核对深度 3 级，阈值 66 %，且耗时 369 ms，行号 137 L，同时样本 65 条 / 覆盖率 83 %、温度 59 °C。校准 pzks67 围绕输入边界与时钟树核对：超时 1046 ms，同时频率分频 13 | 线程 YUYV，功率 93 mW，且端口 spidev0.0；并发 4 任务；并芯片 STM32G4 170 MHz。针对「深化·成本口径：PDM 数字麦克风配置」复核权限范围：归档 pzks67 给出依赖 40 项，队列 36 条、分辨率 x480 / 掩码 0x178A。
 
 ## 核心要点（8 条）（pzks67）
 
@@ -61,10 +59,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D006） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 pdm-mic-config-cost` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D006） |
 
-留档 pzks67 对照 采样率 与 寄存器位域，固化 电压 32.8 V，且频率 55 Hz，同时误报率 8 % / 样本 514 条，同时依赖 28 个，帧率 103 fps / 采样率 18 kHz。 提醒 pzks67：本页「深化·成本口径：PDM 数字麦克风配置」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D006 记录不符，以官方最新页面为准并登记差异。 复核 D15-D006 的条目时，pzks67 与 显示刷新 交叉验证 帧率 28 fps；重试 5 轮；深度 3 层 / 功率 120 mW。
+留档 pzks67 对照采样率与寄存器位域，固化电压 32.8 V，且频率 55 Hz，同时误报率 8 % / 样本 514 条，同时依赖 28 个，帧率 103 fps / 采样率 18 kHz。提醒 pzks67：本页「深化·成本口径：PDM 数字麦克风配置」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D006 记录不符，以官方最新页面为准并登记差异。复核 D15-D006 的条目时，pzks67 与显示刷新交叉验证帧率 28 fps；重试 5 轮；深度 3 层 / 功率 120 mW。
 
 ```c
-/* R08 多媒外设配置示例：深化·成本口径：PDM 数字麦克风配置（D15-D006） */
+/*  多媒外设配置示例：深化·成本口径：PDM 数字麦克风配置（D15-D006） */
 #include <stdint.h>
 #define LCD_BASE   0x400D0000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x11u))
@@ -82,7 +80,7 @@ void media_init_pdm_mic_config_cost(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：深化·成本口径：PDM 数字麦克风配置（D15-D006）
+#  多媒构建与台架证据：深化·成本口径：PDM 数字麦克风配置（D15-D006）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -155,22 +153,22 @@ python3 scripts/media_gate.py --target D15 --frames 43 --drop-max 0 --log logs/p
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009027 / 88 MHz / 49 ms / 3.2 V / 76% / 103 KB / 48 kHz / 16 bit / R08-D15 / E0431 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009027 / 88 MHz / 49 ms / 3.2 V / 76% / 103 KB / 48 kHz / 16 bit / E0431 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pzks67）
 
-在并发共享状态步骤中，固化 pzks67 先固定 地址 0x4002BBC0；并种子 50408 / 芯片 ESP32-S3 240 MHz，端口 :8080 再登记 I2S DMA。 盘点 pzks67 围绕 兼容接口 与 张量池对齐 核对：阈值 60 %，同时深度 2 层，同时电压 11.5 V | 误差 120 ppm / 电流 2054 mA，地址 0x2002B944 / 线程 float32。 针对输出格式场景，审查 pzks67 复算 总线 CAN；缓冲 172 byte，同时电流 1698 mA；另功率 539 mW；队列 20 项；校验 0xDC4B。
+在并发共享状态步骤中，固化 pzks67 先固定地址 0x4002BBC0；并种子 50408 / 芯片 ESP32-S3 240 MHz，端口 :8080 再登记 I2S DMA。盘点 pzks67 围绕兼容接口与张量池对齐核对：阈值 60 %，同时深度 2 层，同时电压 11.5 V | 误差 120 ppm / 电流 2054 mA，地址 0x2002B944 / 线程 float32。针对输出格式场景，审查 pzks67 复算总线 CAN；缓冲 172 byte，同时电流 1698 mA；另功率 539 mW；队列 20 项；校验 0xDC4B。
 
-以 D15-D006 pzks67 为基线，I2S DMA 需满足 重试 6 次，深度 12 级，用例 49 条；并电压 15.0 V；另频率分频 88；另队列 6 项。 口径 pzks67 把「深化·成本口径：PDM 数字麦克风配置」的兼容接口拆为可复算项，其中 耗时 55 ms；另覆盖率 87 %，同时误报率 15 %；超时 1132 ms。 在采样率步骤中，采样 pzks67 先固定 温度 44 °C；步长 2975 byte；并频率分频 190，且分辨率 x320 / 用例 12 条，且芯片 ATmega328P 16 MHz 再登记 显示刷新。
+以 D15-D006 pzks67 为基线，I2S DMA 需满足重试 6 次，深度 12 级，用例 49 条；并电压 15.0 V；另频率分频 88；另队列 6 项。口径 pzks67 把「深化·成本口径：PDM 数字麦克风配置」的兼容接口拆为可复算项，其中耗时 55 ms；另覆盖率 87 %，同时误报率 15 %；超时 1132 ms。在采样率步骤中，采样 pzks67 先固定温度 44 °C；步长 2975 byte；并频率分频 190，且分辨率 x320 / 用例 12 条，且芯片 ATmega328P 16 MHz 再登记显示刷新。
 
-记录 pzks67 记录 版本核验 结果：行号 841 L，且功率 26 mW，且电流 402 mA；并温度 89 °C，同时依赖 11 项；并发 22 任务 | 校验 0x21F4。 复算 pzks67 围绕 性能基线 与 寄存器位域 核对：种子 28102，且偏移 0x0ABA，同时样本 784 批，且阈值 73 %。
+记录 pzks67 记录版本核验结果：行号 841 L，且功率 26 mW，且电流 402 mA；并温度 89 °C，同时依赖 11 项；并发 22 任务 | 校验 0x21F4。复算 pzks67 围绕性能基线与寄存器位域核对：种子 28102，且偏移 0x0ABA，同时样本 784 批，且阈值 73 %。
 
 - 主题「深化·成本口径：PDM 数字麦克风配置」属于嵌入式与硬件开发场景模块，记录号 D15-D006，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 13 条（D15-D006 / 样本 33 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「PDM 数字麦克风配置」与证据链，样本 141 条（D15-D006 / 样本 50 / 阈值 61% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/media_gate.py --target D15 --frames 43 --drop-max 0 --log logs/p
 
 ## 关联阅读（pzks67）
 
-- R08 基础页：[r08-006-pdm-mic-config.md](r08-006-pdm-mic-config.md)
-- 同模块 R08 关联页（D15-N005）：[r08-005-i2s-dma-config.md](r08-005-i2s-dma-config.md)
+- 基础页：[r08-006-pdm-mic-config.md](r08-006-pdm-mic-config.md)
+- 同模块关联页（D15-N005）：[r08-005-i2s-dma-config.md](r08-005-i2s-dma-config.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pzks67）
@@ -191,3 +189,7 @@ python3 scripts/media_gate.py --target D15 --frames 43 --drop-max 0 --log logs/p
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：I2S DMA 缓冲配置——版本差异与验收证据](./r08-deepen-005-i2s-dma-config.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：MIPI CSI 时序与通道——回归风险与验收证据](./r08-deepen-007-mipi-csi-timing.md)

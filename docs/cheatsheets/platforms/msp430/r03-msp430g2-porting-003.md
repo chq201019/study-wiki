@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 移植/验证速查表：从 ATmega328P 迁到 MSP430G2 LaunchPad——SPI 引脚/CS/电平迁移（ATmega328P → MSP430G2 LaunchPad · R03-003）"
-description: "MSP430G2 LaunchPad 移植/验证速查表：SPI 引脚/CS/电平迁移；适用 ATmega328P → MSP430G2 LaunchPad 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 移植/验证速查表：从 ATmega328P 迁到 MSP430G2 LaunchPad——SPI 引脚/CS/电平迁移（ATmega328P → MSP430G2 LaunchPad）"
+description: "MSP430G2 LaunchPad 移植/验证速查表：SPI 引脚/CS/电平迁移；适用 ATmega328P → MSP430G2 LaunchPad 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
   - "series/msp430g2"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
 series: "msp430g2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / ATmega328P → MSP430G2 LaunchPad / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 移植/验证速查表：从 ATmega328P 迁到 MSP430G2 LaunchPad——SPI 引脚/CS/电平迁移（ATmega328P → MSP430G2 LaunchPad · R03-003）
+# MSP430G2 LaunchPad 移植/验证速查表：从 ATmega328P 迁到 MSP430G2 LaunchPad——SPI 引脚/CS/电平迁移（ATmega328P → MSP430G2 LaunchPad）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：ATmega328P → MSP430G2 LaunchPad）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：ATmega328P → MSP430G2 LaunchPad）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,9 +41,9 @@ sources:
 2. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜核心差异总览**：源 SPI 控制器：SPI0（主机/从机，最高 F_CPU/2）；目标：USCI_A0/USCI_B0（SPI 主机/从机，3 线/4 线）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜引脚/电平/终端查验**：源侧 SPI 移位寄存器 74HC595（D13/D11/D12）（5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换）；目标侧 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5）（1.8–3.6 V（LaunchPad 3.3 V））。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜控制器实例与寄存器改写**：源侧 SPDR；目标侧 UCA0BR1；USCI SPI 需设置 UCA0CTL0 的 CKPL/CKPH/MSB 与 UCA0CTL1 时钟源。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜API/驱动调用对照**：源侧 SPDR = 0x9F；目标侧 SPI.transfer()；UCA0CLK 输出给从机时注意 3.3V 电平。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜API/驱动调用对照**：源侧 SPDR = 0x9F；目标侧 SPI.transfer；UCA0CLK 输出给从机时注意 3.3V 电平。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜时钟/波特率/位定时与采样点**：源侧 SPCR 的参数按源时钟计算；目标侧按 UCA0TXBUF 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
-7. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 多从机 CS 未独立控制导致数据冲突；目标侧 USCI 模块未使能（UCTL1.USCI 未置位）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
+7. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义多从机 CS 未独立控制导致数据冲突；目标侧 USCI 模块未使能（UCTL1.USCI 未置位）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜工具链/构建/烧录迁移**：源侧 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i；目标侧 mspdebug rf2500 'prog firmware.elf'；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
 9. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜5 步迁移流程**：步骤 1 引脚/电平/上拉终端对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/过滤器迁移；步骤 4 时钟/位定时/错误处理回归；步骤 5 工具链构建烧录与实板验收。
 10. **从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台｜复验清单与通过标准**：最小回环/地址扫描 → 寄存器读写 → 中断/DMA 传输 → 多帧/多从机/长线压力 → 错误注入（NACK、断线、终端缺失）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | ATmega328P：SPI 移位寄存器 74HC595（D13/D11/D12） | MSP430G2 LaunchPad：P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-003 |
-| 控制器实例/寄存器 | ATmega328P：SPDR | MSP430G2 LaunchPad：UCA0BR1 | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-003 |
-| API/驱动调用 | ATmega328P：SPDR = 0x9F | MSP430G2 LaunchPad：SPI.transfer() | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-003 |
-| 中断/DMA/错误处理 | ATmega328P：多从机 CS 未独立控制导致数据冲突 | MSP430G2 LaunchPad：USCI 模块未使能（UCTL1.USCI 未置位） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-003 |
-| 工具链/测试/验证 | ATmega328P：avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i | MSP430G2 LaunchPad：mspdebug rf2500 'prog firmware.elf' | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-003 |
+| 引脚/电平/上拉终端 | ATmega328P：SPI 移位寄存器 74HC595（D13/D11/D12） | MSP430G2 LaunchPad：P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | ATmega328P：SPDR | MSP430G2 LaunchPad：UCA0BR1 | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| API/驱动调用 | ATmega328P：SPDR = 0x9F | MSP430G2 LaunchPad：SPI.transfer | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | ATmega328P：多从机 CS 未独立控制导致数据冲突 | MSP430G2 LaunchPad：USCI 模块未使能（UCTL1.USCI 未置位） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| 工具链/测试/验证 | ATmega328P：avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i | MSP430G2 LaunchPad：mspdebug rf2500 'prog firmware.elf' | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · R03-003
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · 
  * 主题: SPI 引脚/CS/电平迁移 | 适用: ATmega328P → MSP430G2 LaunchPad | USCI_B0 SPI 主机 */
 #include <msp430.h>
 void r03_spi_xfer(void) {
@@ -84,72 +82,72 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430G2 LaunchPad 的「SPI 引脚/CS/电平迁移」，先在实板或仿真中测试 UCA0CTL1，再对照 UCA0BR1 与下方表格完成设置复核。 推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430G2 LaunchPad 的「SPI 引脚/CS/电平迁移」，先在实板或仿真中测试 UCA0CTL1，再对照 UCA0BR1 与下方表格完成设置复核。推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - USCI 模块未使能（UCTL1.USCI 未置位）。
 - SPI 时钟/极性/相位与从机不匹配。
 - UCB0/UCA0 中断标志未清导致传输阻塞。
-- 复现边界：R03-003 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 ATmega328P 平台迁到 MSP430G2 LaunchPad 平台（5 步）
 
 - 步骤 1（引脚与电气）：比对 ATmega328P 与 MSP430G2 LaunchPad 的 SPI 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 UCA0CTL1 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 SPDR 改写为目标侧 UCA0BR1，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 SPDR = 0x9F 改写为目标侧 SPI.transfer()，按目标平台重写中断/DMA/过滤器与 USCI 模块未使能（UCTL1.USCI 未置位） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 SPDR = 0x9F 改写为目标侧 SPI.transfer，按目标平台重写中断/DMA/过滤器与 USCI 模块未使能（UCTL1.USCI 未置位） 的错误恢复。
 - 步骤 4（工具链与实测）：按 mspdebug rf2500 'prog firmware.elf' 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 MSP430G2553 Datasheet SLAS735 / MSP430G2 LaunchPad User's Guide SLAU772 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ATmega328P → MSP430G2 LaunchPad）：围绕「SPI 引脚/CS/电平迁移」在 UCA0CTL1 上搭建最小复验，记录 `mspdebug rf2500 'erase'` 的输出，并复核 `UCA0BR0` 的读回值。
-- 任务 B：以 UCA0BR1 作交叉查验，对照 `UCA0BR1` 与 `P1.2（TA0.1/UCA0TXD/A2）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 UCA0BR1 作交叉查验，对照 `UCA0BR1` 与 `P1.2（TA0.1/UCA0TXD/A2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UCB0/UCA0 中断标志未清导致传输阻塞」边界场景，按本篇定位步骤排查并用 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATmega328P → MSP430G2 LaunchPad｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ATmega328P → MSP430G2 LaunchPad｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | MSP430G2 LaunchPad | ATmega328P → MSP430G2 LaunchPad
+#  复核命令单 | MSP430G2 LaunchPad | ATmega328P → MSP430G2 LaunchPad
 # 主题: SPI 引脚/CS/电平迁移 | 总线: SPI | 焦点: UCA0CTL1
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P1.4/P1.5 复用 UCA0 引脚；P1.2（TA0.1/UCA0TXD/A2） | UCA0CTL1 / UCA0BR1 复用与电平核对 | R03-003-P590 |
-| 寄存器与标志 | UCA0CTL0 / UCA0BR0 | 示例地址 0x39；按 MSP430G2553 Datasheet SLAS735 读回 | R03-003-R076 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T704 |
-| 错误注入与恢复 | SPI 时钟/极性/相位与从机不匹配 | 轮询超时 25 ms；清标志后重试并记录波形 | R03-003-E307 |
-| 复核命令与证据 | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | ATmega328P → MSP430G2 LaunchPad；保留日志/抓包/寄存器读回 | R03-003-C198 |
+| 本页引脚组合 | P1.4/P1.5 复用 UCA0 引脚；P1.2（TA0.1/UCA0TXD/A2） | UCA0CTL1 / UCA0BR1 复用与电平核对 | |
+| 寄存器与标志 | UCA0CTL0 / UCA0BR0 | 示例地址 0x39；按 MSP430G2553 Datasheet SLAS735 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 时钟/极性/相位与从机不匹配 | 轮询超时 25 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | ATmega328P → MSP430G2 LaunchPad；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P1.4/P1.5 复用 UCA0 引脚 → UCA0CTL0 → SPI 时钟/极性/相位与从机不匹配 → `msp430-objdump -d firmware.elf / grep -A12 PORT1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-msp430g2-spi-6154；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xC5 0x61 0x9C 0x3E` | SPI 命令/回读字节比对 | R03-003-V497 |
-| V2 | `0x9F 0x39 0xC4 0x26 0xA5` | SPI 命令/回读字节比对 | R03-003-V214 |
-| V3 | `0x9F 0x91 0xA4 0x9A 0x68` | SPI 命令/回读字节比对 | R03-003-V588 |
-| V4 | `0x9F 0x5E 0x4C 0x0D 0xA9` | SPI 命令/回读字节比对 | R03-003-V904 |
-| V5 | `0x9F 0xED 0x06 0x83 0xF0` | SPI 命令/回读字节比对 | R03-003-V900 |
-| V6 | `0x9F 0x6C 0xDE 0xCD 0xA4` | SPI 命令/回读字节比对 | R03-003-V819 |
-| V7 | `0x9F 0x8A 0xF0 0x11 0xBA` | SPI 命令/回读字节比对 | R03-003-V651 |
-| V8 | `0x9F 0x1F 0x2A 0x71 0xEB` | SPI 命令/回读字节比对 | R03-003-V379 |
+| V1 | `0x9F 0xC5 0x61 0x9C 0x3E` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x39 0xC4 0x26 0xA5` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x91 0xA4 0x9A 0x68` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x5E 0x4C 0x0D 0xA9` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xED 0x06 0x83 0xF0` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x6C 0xDE 0xCD 0xA4` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x8A 0xF0 0x11 0xBA` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x1F 0x2A 0x71 0xEB` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x39; SPEED=200000; BITRATE=125k; SAMPLE=80; TIMEOUT_MS=25
-echo 'R03-003 spi msp430g2 293180'
+echo ' spi msp430g2 293180'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-003 spi msp430g2 293180'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-msp430g2-porting-004.md)
-- [上一轮同类速查表 R02](./r02-msp430g2-porting-003.md)
+- [相关速查表：（同系列同表型）](./r03-msp430g2-porting-004.md)
+- [上一轮同类速查表](./r02-msp430g2-porting-003.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 移植/验证速查表：从 MSP430F5529 迁到 MSP](./r03-msp430g2-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 移植/验证速查表：从 ATmega328P 迁到 MSP4](./r03-msp430g2-porting-004.md)

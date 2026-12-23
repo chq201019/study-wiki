@@ -1,12 +1,10 @@
 ---
 title: "深化：Flaky 测试治理·数据流 def-use 的 AI 生成测试审查与失败修复——顺序耦合"
-description: "Flaky 测试治理·数据流 def-use 的测试审查与失败修复（顺序耦合）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+description: "Flaky 测试治理·数据流 def-use 的测试审查与失败修复（顺序耦合）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-074-d06-coverage-data-flow.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest --durations=10"
@@ -20,9 +18,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·数据流 def-use 的 AI 生成测试审查与失败修复——顺序耦合
+# Flaky 测试治理·数据流 def-use 的 AI 生成测试审查与失败修复——顺序耦合
 
-示例 aogq93：偏移 0x72FE，超时 421 ms，频率 370 kHz，功率 116 mW，接口 PWM。 验收 aogq93：时钟 110 MHz；样本 21 份；接口 ADC；偏移 0xC5F0；阈值 89 %；超时 450 ms；主题 Flaky 测试治理·数据流 def-use 的测试审查与失败修复顺序耦合。 归档 aogq93：校验 0x475D、总线 CAN、重试 6 轮、时钟 86 MHz、掩码 0x70B7、超时 375 ms。
+示例 aogq93：偏移 0x72FE，超时 421 ms，频率 370 kHz，功率 116 mW，接口 PWM。验收 aogq93：时钟 110 MHz；样本 21 份；接口 ADC；偏移 0xC5F0；阈值 89 %；超时 450 ms；主题 Flaky 测试治理·数据流 def-use 的测试审查与失败修复顺序耦合。归档 aogq93：校验 0x475D、总线 CAN、重试 6 轮、时钟 86 MHz、掩码 0x70B7、超时 375 ms。
 
 ## 适用范围与核验口径（nfycea）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 aogq93：阈值 78 %，电压 1.9 V，超时 475 ms，总线 SPI，重试 4 次。 归档 aogq93：电压 2.5 V；重试 1 次；掩码 0xFB3E；样本 82 组；总线 UART。 复核 aogq93：电压 3.0 V；时钟 119 MHz；重试 2 次；温度 75 °C；阈值 79 %。
+验收 aogq93：阈值 78 %，电压 1.9 V，超时 475 ms，总线 SPI，重试 4 次。归档 aogq93：电压 2.5 V；重试 1 次；掩码 0xFB3E；样本 82 组；总线 UART。复核 aogq93：电压 3.0 V；时钟 119 MHz；重试 2 次；温度 75 °C；阈值 79 %。
 
 ## 核心要点（8 条）（nfycea）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-074） |
 | `pytest -q -k data_flow --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-074） |
 
-对照 aogq93：阈值 62 %，步长 48 B，温度 76 °C，总线 DMA，重试 8 次。 示例 aogq93：步长 45 KB，总线 PWM，接口 GPIO，电流 377 mA。 归档 aogq93：掩码 0x8569、频率 70 kHz、电压 2.1 V、步长 15 B、重试 1 次、功率 859 mW。
+对照 aogq93：阈值 62 %，步长 48 B，温度 76 °C，总线 DMA，重试 8 次。示例 aogq93：步长 45 KB，总线 PWM，接口 GPIO，电流 377 mA。归档 aogq93：掩码 0x8569、频率 70 kHz、电压 2.1 V、步长 15 B、重试 1 次、功率 859 mW。
 
 ```python
 # AI 生成测试审查与修复（数据流 def-use，问题：顺序耦合）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=83%, record=D06-deepen-074"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D054 / 120 MHz / 94 ms / 3.2 V / 73% / 148 KB / R06-D06 / E0673 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D054 / 120 MHz / 94 ms / 3.2 V / 73% / 148 KB / E0673 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nfycea）
 
-口径 aogq93：样本 24 组；重试 6 轮；频率 410 kHz；温度 70 °C；掩码 0x70B7；总线 GPIO。 对照 aogq93：阈值 85 %、步长 58 KB、频率 213 kHz、电压 3.3 V、校验 0xD20D。 跟踪 aogq93：超时 95 ms，温度 63 °C，接口 UART，电压 2.5 V，时钟 238 MHz，电流 418 mA；命令 pytest --durations=10。
+口径 aogq93：样本 24 组；重试 6 轮；频率 410 kHz；温度 70 °C；掩码 0x70B7；总线 GPIO。对照 aogq93：阈值 85 %、步长 58 KB、频率 213 kHz、电压 3.3 V、校验 0xD20D。跟踪 aogq93：超时 95 ms，温度 63 °C，接口 UART，电压 2.5 V，时钟 238 MHz，电流 418 mA；命令 pytest --durations=10。
 
-示例 aogq93：校验 0x475D、总线 SPI、重试 2 次、温度 31 °C、超时 565 ms、功率 633 mW。 对照 aogq93：样本 109 组，电流 161 mA，功率 402 mW，频率 18 kHz，掩码 0x70B7。 验收 aogq93：温度 68 °C，重试 2 次，掩码 0xFB3E，校验 0x199C，时钟 155 MHz。
+示例 aogq93：校验 0x475D、总线 SPI、重试 2 次、温度 31 °C、超时 565 ms、功率 633 mW。对照 aogq93：样本 109 组，电流 161 mA，功率 402 mW，频率 18 kHz，掩码 0x70B7。验收 aogq93：温度 68 °C，重试 2 次，掩码 0xFB3E，校验 0x199C，时钟 155 MHz。
 
-基线 aogq93：电流 750 mA，时钟 52 MHz，偏移 0xEEF6，重试 4 次。 记录 aogq93：样本 75 条；重试 6 轮；频率 434 kHz；电压 1.8 V；功率 122 mW；电流 898 mA。 跟踪 aogq93：时钟 16 MHz，电流 314 mA，阈值 55 %，样本 70 组，偏移 0xFD22，电压 2.6 V。 归档 aogq93：阈值 77 %，接口 PWM，步长 8 B，频率 112 kHz，时钟 202 MHz，掩码 0x91A8。 对照 aogq93：总线 CAN；频率 75 kHz；超时 564 ms；重试 6 轮；样本 42 份；时钟 8 MHz。
+基线 aogq93：电流 750 mA，时钟 52 MHz，偏移 0xEEF6，重试 4 次。记录 aogq93：样本 75 条；重试 6 轮；频率 434 kHz；电压 1.8 V；功率 122 mW；电流 898 mA。跟踪 aogq93：时钟 16 MHz，电流 314 mA，阈值 55 %，样本 70 组，偏移 0xFD22，电压 2.6 V。归档 aogq93：阈值 77 %，接口 PWM，步长 8 B，频率 112 kHz，时钟 202 MHz，掩码 0x91A8。对照 aogq93：总线 CAN；频率 75 kHz；超时 564 ms；重试 6 轮；样本 42 份；时钟 8 MHz。
 
 ## 关联阅读（nfycea）
 
-- R06 基础页：[r06-074-d06-coverage-data-flow.md](r06-074-d06-coverage-data-flow.md)
-- 同模块 R06 关联页（D06-new-052）：[r06-052-d06-property-checksum-detect.md](r06-052-d06-property-checksum-detect.md)
+- 基础页：[r06-074-d06-coverage-data-flow.md](r06-074-d06-coverage-data-flow.md)
+- 同模块关联页（D06-new-052）：[r06-052-d06-property-checksum-detect.md](r06-052-d06-property-checksum-detect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nfycea）
 
-复核 aogq93：校验 0x475D；重试 3 轮；电压 1.9 V；步长 42 B；偏移 0xFD22。 示例 aogq93：总线 CAN；频率 196 kHz；电压 3.0 V；接口 GPIO；重试 6 次。 记录 aogq93：温度 22 °C、电流 109 mA、接口 CAN、频率 162 kHz。 基线 aogq93：校验 0x475D；超时 240 ms；掩码 0xFB3E；电流 464 mA；温度 82 °C。 提醒 aogq93：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·数据流 def-use 的测试审查与失败修复顺序耦合」记录不符以官方最新页面为准。 核对 aogq93：记录 D06-deepen-074 的主题为「Flaky 测试治理·数据流 def-use 的测试审查与失败修复顺序耦合」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
+复核 aogq93：校验 0x475D；重试 3 轮；电压 1.9 V；步长 42 B；偏移 0xFD22。示例 aogq93：总线 CAN；频率 196 kHz；电压 3.0 V；接口 GPIO；重试 6 次。记录 aogq93：温度 22 °C、电流 109 mA、接口 CAN、频率 162 kHz。基线 aogq93：校验 0x475D；超时 240 ms；掩码 0xFB3E；电流 464 mA；温度 82 °C。提醒 aogq93：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·数据流 def-use 的测试审查与失败修复顺序耦合」记录不符以官方最新页面为准。核对 aogq93：记录 D06-deepen-074 的主题为「Flaky 测试治理·数据流 def-use 的测试审查与失败修复顺序耦合」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·状态迁移的 AI 生成测试审查与失败修复——端口写死](./r06-deepen-073-d06-coverage-state-transition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·异常路径的 AI 生成测试审查与失败修复——异步 sleep](./r06-deepen-075-d06-coverage-exception-path.md)

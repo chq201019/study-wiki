@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——错误码/日志语义迁移（ESP32-S3 → RK3568/RK3566/RK3588 · R02-007）"
-description: "RK3568/RK3566/RK3588 移植/验证速查表：错误码/日志语义迁移；适用 ESP32-S3 → RK3568/RK3566/RK3588 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——错误码/日志语义迁移（ESP32-S3 → RK3568/RK3566/RK3588）"
+description: "RK3568/RK3566/RK3588 移植/验证速查表：错误码/日志语义迁移；适用 ESP32-S3 → RK3568/RK3566/RK3588 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/移植/验证"
   - "series/rockchip"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "移植/验证"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / ESP32-S3 → RK3568/RK3566/RK3588 / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——错误码/日志语义迁移（ESP32-S3 → RK3568/RK3566/RK3588 · R02-007）
+# RK3568/RK3566/RK3588 移植/验证速查表：从 ESP32-S3 迁到 RK3568/RK3566/RK3588——错误码/日志语义迁移（ESP32-S3 → RK3568/RK3566/RK3588）
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：ESP32-S3 → RK3568/RK3566/RK3588）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：ESP32-S3 → RK3568/RK3566/RK3588）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,10 +38,10 @@ sources:
 
 1. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台 / 迁移范围与版本基线**：目标为 RK3568/RK3566/RK3588（ESP32-S3 → RK3568/RK3566/RK3588），目标 SDK 为 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；源平台为 ESP32-S3（ESP-IDF v5.5.x）。本篇围绕「错误码/日志语义迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **核心差异总览 · 从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台**：源 GPIO 模型 GPIO_IN_REG；目标 GPIO 模型 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM）；源中断：可设定中断亲和性；目标中断：Linux GPIO 中断：设备树 gpio-keys/gpio-leds/外设节点设定 `interrupt-parent = <&gpioX>; interrupts = <RK_Pxy IRQ_TYPE_EDGE_FALLING>;`。重点标记不能直接映射的引脚、寄存器与 API。
-3. **引脚/封装/电气比对（从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台）**：源引脚条件 GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用），电平 3.3 V；GPIO 非 5 V 耐压；目标引脚条件 电源 3.3V/5V/GND 排针引脚，电平 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。先建立引脚对照表并比对启动/调试/复用/驱动能力，必要时加电平转换。
-4. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜GPIO 初始化改写**：把源侧 gpio_get_level() 改写为目标侧 设备树 gpio-keys/leds 节点，并且按 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 设定方向/上下拉/复用；目标侧 用户态经由 libgpiod 的 line 编号（不是 bank 表达式）访问，需先用 `gpioinfo` 看 line 名称/offset
+3. **引脚/封装/电气比对（从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台）**：源引脚条件 GPIO15/GPIO16/GPIO17/GPIO18（LEDC/通用），电平 3.3 V；GPIO 非 5 V 耐压；目标引脚条件电源 3.3V/5V/GND 排针引脚，电平 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。先建立引脚对照表并比对启动/调试/复用/驱动能力，必要时加电平转换。
+4. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜GPIO 初始化改写**：把源侧 gpio_get_level 改写为目标侧设备树 gpio-keys/leds 节点，并且按 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 设定方向/上下拉/复用；目标侧用户态经由 libgpiod 的 line 编号（不是 bank 表达式）访问，需先用 `gpioinfo` 看 line 名称/offset
 5. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台 / 中断与回调改写**：源运用 GPIO_INTR_HIGH_LEVEL，目标运用 I2C/SPI/UART DMA 中断；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项查验。
-6. **定时器/PWM/时钟改写 · 从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台**：源定时器 S3 另有 LP 定时器与 esp_timer；目标定时器 看门狗 `/dev/watchdog`（dw_wdt）；将源寄存器 TIMG_T0ALARMHI_REG 与目标 timerfd_settime()（用户态） 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
+6. **定时器/PWM/时钟改写 · 从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台**：源定时器 S3 另有 LP 定时器与 esp_timer；目标定时器看门狗 `/dev/watchdog`（dw_wdt）；将源寄存器 TIMG_T0ALARMHI_REG 与目标 timerfd_settime（用户态） 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
 7. **低功耗/看门狗改写（从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台）**：源低功耗 ULP-RISC-V 协处理器可在低功耗域运行；目标低功耗 Linux SBC 以 `poweroff`/`reboot`/suspend-to-RAM（若内核与 PMIC 支持）、关闭未用外设（HDMI/以太网/USB/PCIe）、CPU 调频（cpufreq/ondemand）、温控风扇策略；重写唤醒源、时钟门控与状态保存，复核看门狗超时/喂狗与复位行为，测量各模式电流。
 8. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台｜工具链/构建改写**：目标构建命令 echo 0 > /sys/class/pwm/pwmchip0/export；烧录/调试按目标文档版本与调试接口设定；源工具链命令（如 idf.py build）不得直接复用，更新启动文件/链接脚本/板级设定。
 9. **从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台 / 5 步迁移法（要点版）**：① 引脚/电源/电平比对；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归复验与记录；相应下方 5 步清单逐项打勾。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIO_IN_REG | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 按 错误码/日志语义迁移 改写并回归复验；R02-007 目标 RK3568/RK3566/RK3588 |
-| 中断与回调 | GPIO_INTR_HIGH_LEVEL | I2C/SPI/UART DMA 中断 | 按 错误码/日志语义迁移 改写并回归复验；R02-007 目标 RK3568/RK3566/RK3588 |
-| 定时器/PWM | TIMG_T0ALARMHI_REG | timerfd_settime()（用户态） | 按 错误码/日志语义迁移 改写并回归复验；R02-007 目标 RK3568/RK3566/RK3588 |
-| 低功耗/唤醒 | RTC_CNTL_STATE0_REG | PMIC 节点（rk806/rk808）与 rtc 唤醒 | 按 错误码/日志语义迁移 改写并回归测试；R02-007 目标 RK3568/RK3566/RK3588 |
-| 工具链/烧录 | idf.py build | echo 0 > /sys/class/pwm/pwmchip0/export | 按 错误码/日志语义迁移 改写并回归复验；R02-007 目标 RK3568/RK3566/RK3588 |
+| GPIO 引脚/复用 | GPIO_IN_REG | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 按错误码/日志语义迁移改写并回归复验；目标 RK3568/RK3566/RK3588 |
+| 中断与回调 | GPIO_INTR_HIGH_LEVEL | I2C/SPI/UART DMA 中断 | 按错误码/日志语义迁移改写并回归复验；目标 RK3568/RK3566/RK3588 |
+| 定时器/PWM | TIMG_T0ALARMHI_REG | timerfd_settime（用户态） | 按错误码/日志语义迁移改写并回归复验；目标 RK3568/RK3566/RK3588 |
+| 低功耗/唤醒 | RTC_CNTL_STATE0_REG | PMIC 节点（rk806/rk808）与 rtc 唤醒 | 按错误码/日志语义迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
+| 工具链/烧录 | idf.py build | echo 0 > /sys/class/pwm/pwmchip0/export | 按错误码/日志语义迁移改写并回归复验；目标 RK3568/RK3566/RK3588 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · ESP32-S3 → RK3568/RK3566/RK3588 · R02-007 | 主题: 错误码/日志语义迁移
+# RK3568/RK3566/RK3588 · ESP32-S3 → RK3568/RK3566/RK3588 ·  | 主题: 错误码/日志语义迁移
 # 焦点: 调试串口 UART2（通常 1500000 8N1） | 工具版本: libgpiod 2.x / Linux 6.6+
 echo 0 > /sys/class/pwm/pwmchip0/export
 cat /sys/class/gpio/gpiochip0/label
@@ -74,39 +72,39 @@ cat /sys/kernel/debug/gpio
 
 ## 使用与核验建议
 
-围绕 RK3568/RK3566/RK3588 的「错误码/日志语义迁移」，先在实板或仿真中复验 调试串口 UART2（通常 1500000 8N1），再对照 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 与下方表格完成设定复核。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RK3568/RK3566/RK3588 的「错误码/日志语义迁移」，先在实板或仿真中复验调试串口 UART2（通常 1500000 8N1），再对照 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 与下方表格完成设定复核。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - pinctrl 设定冲突导致外设不工作（同一引脚被多节点复用）。
 - sysfs gpio 编号换算错误（未按 bank×32+port×8+pin）。
 - pwmchip export 报 EINVAL/EBUSY（pwm 节点未启用或引脚未 pinmux）。
-- 复现边界：R02-007 的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 ESP32-S3 平台迁到 RK3568/RK3566/RK3588 平台（5 步）
 
-- 步骤 1（引脚与电气）：比对 ESP32-S3 与 RK3568/RK3566/RK3588 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 调试串口 UART2（通常 1500000 8N1） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIO_IN_REG / gpio_get_level() 改为目标侧 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） / 设备树 gpio-keys/leds 节点，并测试上下拉、开漏与方向。
-- 步骤 3（中断/定时器/PWM）：重写 GPIO_INTR_HIGH_LEVEL 到 I2C/SPI/UART DMA 中断、TIMG_T0ALARMHI_REG 到 timerfd_settime()（用户态），按目标时钟重算分频/周期/占空比并测波形。
-- 步骤 4（低功耗与工具链）：按目标 PMIC 节点（rk806/rk808）与 rtc 唤醒 设置低功耗与唤醒，按 echo 0 > /sys/class/pwm/pwmchip0/export 构建/烧录/调试，比对看门狗与复位行为。
+- 步骤 1（引脚与电气）：比对 ESP32-S3 与 RK3568/RK3566/RK3588 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出调试串口 UART2（通常 1500000 8N1） 的目标引脚。
+- 步骤 2（GPIO 与复用）：把源侧 GPIO_IN_REG / gpio_get_level 改为目标侧 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） / 设备树 gpio-keys/leds 节点，并测试上下拉、开漏与方向。
+- 步骤 3（中断/定时器/PWM）：重写 GPIO_INTR_HIGH_LEVEL 到 I2C/SPI/UART DMA 中断、TIMG_T0ALARMHI_REG 到 timerfd_settime（用户态），按目标时钟重算分频/周期/占空比并测波形。
+- 步骤 4（低功耗与工具链）：按目标 PMIC 节点（rk806/rk808）与 rtc 唤醒设置低功耗与唤醒，按 echo 0 > /sys/class/pwm/pwmchip0/export 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
-- 任务 A（ESP32-S3 → RK3568/RK3566/RK3588）：围绕「错误码/日志语义迁移」在 调试串口 UART2（通常 1500000 8N1） 上搭建最小测试，记录 `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` 的输出，并比对 `GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM）` 的读回值。
-- 任务 B：以 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 作交叉复核，对照 `rtc 节点 /dev/rtc0（hctosys/wakealarm）` 与 `libgpiod gpiomon 边沿事件` 复核周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 A（ESP32-S3 → RK3568/RK3566/RK3588）：围绕「错误码/日志语义迁移」在调试串口 UART2（通常 1500000 8N1） 上搭建最小测试，记录 `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` 的输出，并比对 `GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM）` 的读回值。
+- 任务 B：以 GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2） 作交叉复核，对照 `rtc 节点 /dev/rtc0（hctosys/wakealarm）` 与 `libgpiod gpiomon 边沿事件` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Mainline 与 BSP 设备树引脚编号/外设可用性不同」边界场景，按本页定位步骤排查并用 `ls /sys/class/pwm/` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 → RK3568/RK3566/RK3588｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 → RK3568/RK3566/RK3588｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | RK3568/RK3566/RK3588 | ESP32-S3 → RK3568/RK3566/RK3588
+#  复核命令单 | RK3568/RK3566/RK3588 | ESP32-S3 → RK3568/RK3566/RK3588
 # 主题: 错误码/日志语义迁移 | 焦点: 调试串口 UART2（通常 1500000 8N1）
 cat /sys/class/gpio/gpiochip0/label
 wdctl / systemctl status watchdog（查看看门狗状态）
 dmesg | grep -i pinctrl
 gpiodetect
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-rockchip-porting-008.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-porting-008.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 移植/验证速查表：从 BeagleBone/Orang](./r02-rockchip-porting-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 移植/验证速查表：从树莓派 3/4/5/Zero 迁](./r02-rockchip-porting-008.md)

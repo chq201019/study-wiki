@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入捕获/编码器对照（ESP32 classic ↔ STM32G4 · R02-007）"
-description: "ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入捕获/编码器对照；适用 ESP32 classic ↔ STM32G4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入捕获/编码器对照（ESP32 classic ↔ STM32G4）"
+description: "ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入捕获/编码器对照；适用 ESP32 classic ↔ STM32G4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-toolchain"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32G4 / ESP32 classic ↔ STM32G4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeG4 v1.6.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台工具链命令｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入捕获/编码器对照（ESP32 classic ↔ STM32G4 · R02-007）
+# 跨平台工具链命令｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入捕获/编码器对照（ESP32 classic ↔ STM32G4）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32G4（代表：ESP32 classic ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：ESP32 classic ↔ STM32G4（代表：ESP32 classic ↔ STM32G4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **跨平台输入捕获/编码器对照｜中断优先级与并发**：EXTI9_5 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **跨平台输入捕获/编码器对照 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32G4；E (xxx) pcnt: pcnt_unit not initialized 是「跨平台输入捕获/编码器对照」高发异常；对照本篇手册与勘误表比对寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 跨平台输入捕获/编码器对照**：运用 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst、openocd -f interface/stlink.cfg -f target/stm32g4x.cfg 或调试器读回 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与外设状态寄存器；结合 GPIO23/25/26/27（VSPI/LEDC/普通 IO） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性查验（跨平台输入捕获/编码器对照）**：本表为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 等目标寄存器逐项复验。
+11. **迁移与兼容性查验（跨平台输入捕获/编码器对照）**：本表为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 等目标寄存器逐项复验。
 12. **跨平台输入捕获/编码器对照｜来源与边界说明**：核验日期 2026-12-16；参照 ST STM32CubeG4 v1.6.x HAL/LL Drivers Documentation 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ STM32G4 · R02-007
+// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ STM32G4 · 
 // 主题: 跨平台输入捕获/编码器对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 参考: GPIO23/25/26/27（VSPI/LEDC/普通 IO）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### STM32G4 侧片段
 
 ```c
-/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · ESP32 classic ↔ STM32G4 · R02-007
+/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · ESP32 classic ↔ STM32G4 · 
  * 主题: 跨平台输入捕获/编码器对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC */
 #include "stm32g4xx_hal.h"
 void r02_gpio_init(void) {
@@ -104,35 +102,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ STM32G4 的「跨平台输入捕获/编码器对照」，先在实板或仿真中测试 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC，再对照 8051 P0–P3 / PxM0/PxM1（STC） 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic ↔ STM32G4 的「跨平台输入捕获/编码器对照」，先在实板或仿真中测试 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC，再对照 8051 P0–P3 / PxM0/PxM1（STC） 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - E (xxx) pcnt: pcnt_unit not initialized。
 - HardFault_Handler（FPU 上下文/非法访问/栈溢出）。
 - EXTI 中断不进（EXTI_EXTICR 未写或 EXTI_IMR1 未置位）。
-- 复现边界：R02-007 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 STM32G4 两侧；迁移前先查验本表「跨平台输入捕获/编码器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32G4）：围绕「跨平台输入捕获/编码器对照」在 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 上搭建最小复验，记录 `idf.py -p /dev/ttyUSB0 flash monitor` 的输出，并比对 `ESP32 classic：GPIO_IN_REG` 的读回值。
-- 任务 B：以 8051 P0–P3 / PxM0/PxM1（STC） 作交叉比对，对照 `HRTIM_MCR（G474）` 与 `TIMx_CCx` 比对周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 8051 P0–P3 / PxM0/PxM1（STC） 作交叉比对，对照 `HRTIM_MCR（G474）` 与 `TIMx_CCx` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Stop 唤醒后 HSE 未就绪导致 USB/UART 异常」边界场景，按本页定位步骤排查并用 `esptool.py --chip esp32 read_mac` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32G4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | ESP32 classic ↔ STM32G4 | ESP32 classic ↔ STM32G4
+#  复核命令单 | ESP32 classic ↔ STM32G4 | ESP32 classic ↔ STM32G4
 # 主题: 跨平台输入捕获/编码器对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC
 xtensa-esp32-elf-gdb build/app.elf
 idf.py size-components
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -151,4 +149,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-toolchain-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-toolchain-periph-001.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚](./r02-cross-toolchain-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜ESP32-S3 ↔ STM32G4 引脚映射速查表：GPIO 输入输出与上下](./r02-cross-toolchain-pinout-001.md)

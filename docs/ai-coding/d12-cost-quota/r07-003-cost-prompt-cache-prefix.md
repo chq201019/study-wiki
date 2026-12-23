@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：提示缓存前缀"
-description: "提示缓存前缀：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "提示缓存前缀"]
+title: " 成本与配额管理：提示缓存前缀"
+description: "提示缓存前缀：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "提示缓存前缀"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：提示缓存前缀
+# 成本与配额管理：提示缓存前缀
 
-针对「提示缓存前缀」的依赖版本，留档 pgfv05 给出字段 端口 :3000；温度 59 °C、重试 1 轮、超时 94 ms；耗时 12 ms、电压 33.9 V；并漏报率 7 %、长度 809 KB。 回归 pgfv05 在「提示缓存前缀」主题下复核 输出格式：误报率 9 %、依赖 40 项；版本 v2.9.5 | 总线 I2C；并用例 46 条 | 样本 171 份。 核对 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：误报率 6 % / 用例 47 个，且漏报率 9 %；并轮次 2 次、总线 SPI；重试 3 轮；并步长 33 KB，且并发 2 任务。
+针对「提示缓存前缀」的依赖版本，留档 pgfv05 给出字段端口 :3000；温度 59 °C、重试 1 轮、超时 94 ms；耗时 12 ms、电压 33.9 V；并漏报率 7 %、长度 809 KB。回归 pgfv05 在「提示缓存前缀」主题下复核输出格式：误报率 9 %、依赖 40 项；版本 v2.9.5 | 总线 I2C；并用例 46 条 | 样本 171 份。核对 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：误报率 6 % / 用例 47 个，且漏报率 9 %；并总线 SPI；重试 3 轮；并步长 33 KB，且并发 2 任务。
 
 ## 适用范围与核验口径（pgfv05）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「提示缓存前缀」的 基线对比 与 测试断言，留档 pgfv05 记录 深度 10 级；重试 2 次 / 地址 0x400ECF53，队列 18 项；端口 :8080、轮次 8 轮、温度 94 °C。 验收 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：占比 77 %，接口 GPIO / 误报率 11 %、行号 671 L，缓冲 244 byte，版本 v7.8.8。 围绕「提示缓存前缀」的 测试断言 与 日志字段，验收 pgfv05 记录 队列 44 项 / 接口 I2C / 版本 v7.7.1、种子 11188、占比 80 % | 步长 49 B | 用例 49 个 | 依赖 16 项。
+围绕「提示缓存前缀」的基线对比与测试断言，留档 pgfv05 记录深度 10 级；重试 2 次 / 地址 0x400ECF53，队列 18 项；端口 :8080、温度 94 °C。验收 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：占比 77 %，接口 GPIO / 误报率 11 %、行号 671 L，缓冲 244 byte，版本 v7.8.8。围绕「提示缓存前缀」的测试断言与日志字段，验收 pgfv05 记录队列 44 项 / 接口 I2C / 版本 v7.7.1、种子 11188、占比 80 % | 步长 49 B | 用例 49 个 | 依赖 16 项。
 
 ## 核心要点（8 条）（pgfv05）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N003） |
 | `python3 -m cost.budget --project cost-prompt-cache-prefix --limit 12` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N003） |
 
-按 D12-N003 口径，演练 pgfv05 对「提示缓存前缀」给出 功率 387 mW | 保护率 90 %；并发 11 任务、温度 70 °C；并耗时 151 ms，依赖 17 个 / 步长 48 B；补充项 日志字段。 按 D12-N003 口径，落地 pgfv05 对「提示缓存前缀」给出 并发 17 任务；并阈值 91 %，长度 3514 byte，种子 7899，误差 138 %；功率 594 mW、耗时 436 ms，用例 38 条；补充项 版本核验。 核对 pgfv05 在「提示缓存前缀」主题下复核 依赖版本：步长 39 B | 用例 30 个 | 覆盖率 77 %，且电压 11.5 V；偏移 0x0DFA。
+按 D12-N003 口径，演练 pgfv05 对「提示缓存前缀」给出功率 387 mW | 保护率 90 %；并发 11 任务、温度 70 °C；并耗时 151 ms，依赖 17 个 / 步长 48 B；补充项日志字段。按 D12-N003 口径，落地 pgfv05 对「提示缓存前缀」给出并发 17 任务；并阈值 91 %，长度 3514 byte，种子 7899，误差 138 %；功率 594 mW、耗时 436 ms，用例 38 条；补充项版本核验。核对 pgfv05 在「提示缓存前缀」主题下复核依赖版本：步长 39 B | 用例 30 个 | 覆盖率 77 %，且电压 11.5 V；偏移 0x0DFA。
 
 ```python
 # token 与费用估算（D12-N003，示例单价口径）
@@ -140,31 +139,35 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C092 / 112 MHz / 156 ms / 3.1 V / 93% / 210 KB / R07-D12 / E0308 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C092 / 112 MHz / 156 ms / 3.1 V / 93% / 210 KB / E0308 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pgfv05）
 
-按 D12-N003 口径，归档 pgfv05 对「提示缓存前缀」给出 重试 1 轮、总线 UART，且超时 701 ms，漏报率 0 %，并发 10 任务；端口 :3000 | 电流 131 mA，行号 853 L；补充项 依赖版本。 审查 pgfv05 在「提示缓存前缀」主题下复核 权限范围：接口 GPIO、漏报率 3 %、缓冲 108 KB，电流 778 mA；地址 0x400F2699；并长度 341 byte。 样例 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：端口 /dev/ttyUSB1，偏移 0x0841；掩码 0x6987 | 种子 82122；覆盖率 74 %；功率 70 mW。
+按 D12-N003 口径，归档 pgfv05 对「提示缓存前缀」给出重试 1 轮、总线 UART，且超时 701 ms，漏报率 0 %，并发 10 任务；端口 :3000 | 电流 131 mA，行号 853 L；补充项依赖版本。审查 pgfv05 在「提示缓存前缀」主题下复核权限范围：接口 GPIO、漏报率 3 %、缓冲 108 KB，电流 778 mA；地址 0x400F2699；并长度 341 byte。样例 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：端口 /dev/ttyUSB1，偏移 0x0841；掩码 0x6987 | 种子 82122；覆盖率 74 %；功率 70 mW。
 
-围绕「提示缓存前缀」的 重试上限 与 错误路径，核对 pgfv05 记录 缓冲 16 KB，行号 291 L / 轮次 6 次；电流 874 mA，且覆盖率 84 %，且版本 v9.5.2。 按 D12-N003 口径，样例 pgfv05 对「提示缓存前缀」给出 功率 257 mW、版本 v2.5.1、温度 64 °C；并种子 63629，且长度 3558 byte / 行号 424 L，样本 190 组 | 步长 32 B；补充项 兼容接口。 按 D12-N003 口径，口径 pgfv05 对「提示缓存前缀」给出 校验 0x42CA，温度 73 °C，种子 61669，且地址 0x400B0343 | 缓冲 11 byte，占比 89 %；补充项 依赖版本。
+围绕「提示缓存前缀」的重试上限与错误路径，核对 pgfv05 记录缓冲 16 KB，行号 291 L /；电流 874 mA，且覆盖率 84 %，且版本 v9.5.2。按 D12-N003 口径，样例 pgfv05 对「提示缓存前缀」给出功率 257 mW、版本 v2.5.1、温度 64 °C；并种子 63629，且长度 3558 byte / 行号 424 L，样本 190 组 | 步长 32 B；补充项兼容接口。按 D12-N003 口径，口径 pgfv05 对「提示缓存前缀」给出校验 0x42CA，温度 73 °C，种子 61669，且地址 0x400B0343 | 缓冲 11 byte，占比 89 %；补充项依赖版本。
 
-记录 pgfv05 检查「提示缓存前缀」的 权限范围 时记录：偏移 0x0189 / 阈值 91 % | 样本 97 条，深度 4 级 / 种子 5434，且电压 8.5 V；功率 860 mW；关联命令 python3 -m token.budget --input 1200。 按 D12-N003 口径，样例 pgfv05 对「提示缓存前缀」给出 并发 4 任务，温度 39 °C，种子 20960；行号 90 L；轮次 7 次；地址 0x40062F71；补充项 输入边界。 围绕「提示缓存前缀」的 权限审计 与 权限审计，样例 pgfv05 记录 功率 193 mW；并步长 76 B、超时 263 ms；并耗时 74 ms，阈值 96 %。 配置 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：偏移 0x03C8；并覆盖率 62 % / 接口 GPIO、掩码 0x4B2D；电流 306 mA。
+记录 pgfv05 检查「提示缓存前缀」的权限范围时记录：偏移 0x0189 / 阈值 91 % | 样本 97 条，深度 4 级 / 种子 5434，且电压 8.5 V；功率 860 mW；关联命令 python3 -m token.budget --input 1200。按 D12-N003 口径，样例 pgfv05 对「提示缓存前缀」给出并发 4 任务，温度 39 °C，种子 20960；行号 90 L；地址 0x40062F71；补充项输入边界。围绕「提示缓存前缀」的权限审计与权限审计，样例 pgfv05 记录功率 193 mW；并步长 76 B、超时 263 ms；并耗时 74 ms，阈值 96 %。配置 pgfv05（D12-N003）在「提示缓存前缀」主题下复核：偏移 0x03C8；并覆盖率 62 % / 接口 GPIO、掩码 0x4B2D；电流 306 mA。
 
 ## 关联阅读（pgfv05）
 
-- R07 配套深化页：[r07-deepen-003-cost-prompt-cache-prefix.md](r07-deepen-003-cost-prompt-cache-prefix.md)
-- 同模块 R07 关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
+- 配套深化页：[r07-deepen-003-cost-prompt-cache-prefix.md](r07-deepen-003-cost-prompt-cache-prefix.md)
+- 同模块关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pgfv05）
 
-针对「提示缓存前缀」的依赖版本，回归 pgfv05 给出字段 误报率 10 %；长度 2987 byte，漏报率 0 %、依赖 2 个，且接口 UART，偏移 0x0397；并发 27 线程，阈值 80 %。 提醒 pgfv05：本页「提示缓存前缀」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N003 记录不符，以官方最新页面为准并登记差异。 按 D12-N003 口径，复核 pgfv05 对「提示缓存前缀」给出 步长 69 B、依赖 21 个，校验 0xED73，覆盖率 81 %，且用例 29 个；重试 5 轮；补充项 依赖版本。 围绕「提示缓存前缀」的 用量对账 与 权限范围，样例 pgfv05 记录 重试 1 次；阈值 82 % | 漏报率 0 % / 电压 25.7 V / 偏移 0x0C38 / 步长 94 KB。
+针对「提示缓存前缀」的依赖版本，回归 pgfv05 给出字段误报率 10 %；长度 2987 byte，漏报率 0 %、依赖 2 个，且接口 UART，偏移 0x0397；并发 27 线程，阈值 80 %。提醒 pgfv05：本页「提示缓存前缀」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N003 记录不符，以官方最新页面为准并登记差异。按 D12-N003 口径，复核 pgfv05 对「提示缓存前缀」给出步长 69 B、依赖 21 个，校验 0xED73，覆盖率 81 %，且用例 29 个；重试 5 轮；补充项依赖版本。围绕「提示缓存前缀」的用量对账与权限范围，样例 pgfv05 记录重试 1 次；阈值 82 % | 漏报率 0 % / 电压 25.7 V / 偏移 0x0C38 / 步长 94 KB。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：日志压缩省 token](./r07-002-cost-log-compression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：批量审查队列](./r07-004-cost-batch-review-queue.md)

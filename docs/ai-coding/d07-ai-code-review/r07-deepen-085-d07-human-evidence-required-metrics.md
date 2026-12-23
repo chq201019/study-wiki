@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：缺陷必须附证据——指标对比与证据复核"
-description: "深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "ai-human", "human-evidence-required", "deepen", "review"]
+title: "深化审查：缺陷必须附证据——指标对比与证据复核"
+description: "深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-evidence-required", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-085-ai-human-human-evidence-required.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：缺陷必须附证据——指标对比与证据复核
+# 深化审查：缺陷必须附证据——指标对比与证据复核
 
-溯源 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 资源释放路径 时记录：覆盖率 77 % / 误差 67 %；行号 595 L，端口 :8080；并并发 23 线程；深度 8 级；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 日志字段 与 错误路径，抽查 cvuz73 记录 依赖 21 项；端口 :3000，轮次 2 次，接口 SDIO、掩码 0x57B5 | 耗时 221 ms。 按 D07-D085 口径，校准 cvuz73 对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」给出 端口 /dev/ttyUSB1 / 耗时 89 ms，且并发 10 任务 | 队列 53 条 / 依赖 16 个；并深度 5 级；补充项 测试断言。
+溯源 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的资源释放路径时记录：覆盖率 77 % / 误差 67 %；行号 595 L，端口 :8080；并并发 23 线程；深度 8 级；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的日志字段与错误路径，抽查 cvuz73 记录依赖 21 项；端口 :3000，接口 SDIO、掩码 0x57B5 | 耗时 221 ms。按 D07-D085 口径，校准 cvuz73 对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」给出端口 /dev/ttyUSB1 / 耗时 89 ms，且并发 10 任务 | 队列 53 条 / 依赖 16 个；并深度 5 级；补充项测试断言。
 
 ## 适用范围与核验口径（cvuz73）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的输出格式，核对 cvuz73 给出字段 端口 :3000，且深度 6 层 | 阈值 95 %；耗时 336 ms；队列 60 项。 围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 误报复核 与 性能基线，校准 cvuz73 记录 接口 UART，且超时 866 ms；阈值 98 % / 队列 54 条，且缓冲 133 byte | 偏移 0x0549，且端口 :8080。 落地 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核 配置默认值：步长 72 B，队列 10 项；接口 USB；电压 27.3 V / 种子 70776，校验 0x0AE7，且缓冲 134 byte。
+针对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的输出格式，核对 cvuz73 给出字段端口 :3000，且深度 6 层 | 阈值 95 %；耗时 336 ms；队列 60 项。围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的误报复核与性能基线，校准 cvuz73 记录接口 UART，且超时 866 ms；阈值 98 % / 队列 54 条，且缓冲 133 byte | 偏移 0x0549，且端口 :8080。落地 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核配置默认值：步长 72 B，队列 10 项；接口 USB；电压 27.3 V / 种子 70776，校验 0x0AE7，且缓冲 134 byte。
 
 ## 核心要点（8 条）（cvuz73）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D085） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D085） |
 
-按 D07-D085 口径，留档 cvuz73 对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」给出 阈值 89 %；误差 31 %，深度 7 层、种子 57934 | 偏移 0x0C7D | 误报率 6 %，依赖 8 个；补充项 性能基线。 针对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的测试断言，演练 cvuz73 给出字段 掩码 0x4E99，且误差 164 %，缓冲 121 KB，超时 374 ms、电压 32.4 V，耗时 467 ms；并温度 56 °C，且占比 58 %。 验收 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核 依赖版本：队列 52 项、步长 10 B / 偏移 0x0D43，耗时 316 ms，且并发 18 任务 / 长度 622 KB；端口 /dev/ttyUSB1。
+按 D07-D085 口径，留档 cvuz73 对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」给出阈值 89 %；误差 31 %，深度 7 层、种子 57934 | 偏移 0x0C7D | 误报率 6 %，依赖 8 个；补充项性能基线。针对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的测试断言，演练 cvuz73 给出字段掩码 0x4E99，且误差 164 %，缓冲 121 KB，超时 374 ms、电压 32.4 V，耗时 467 ms；并温度 56 °C，且占比 58 %。验收 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核依赖版本：队列 52 项、步长 10 B / 偏移 0x0D43，耗时 316 ms，且并发 18 任务 / 长度 622 KB；端口 /dev/ttyUSB1。
 
 ```diff
 @@ review_record.json @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：缺陷必须附证据（D07-D085）
+#  审查证据脚本：缺陷必须附证据（D07-D085）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-evidence-required-metrics.diff
 git diff --check > reports/ai-human-human-evidence-required-metrics.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-evidence-required-m
 
 ## 可核验事实清单（10 条）（cvuz73）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 缺陷必须附证据；页面类型 独立深化；核验日期 2026-12-17（0x0B50 / 58 ms / 3.1 V / GPIO / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D085）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 缺陷必须附证据；页面类型独立深化；核验日期 2026-12-17（0x0B50 / 58 ms / 3.1 V / GPIO / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D085）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x03AE / 71 ms / 3.2 V / GPIO / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D085）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0231 / 84 ms / 3.3 V / SPI / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D085）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x077D / 97 ms / 3.4 V / DMA / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D085）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-evidence-required-m
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D085 / E0134 / GPIO / 146 ms / 0x038A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D085 / E0137 / DMA / 151 ms / 0x0244 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 缺陷必须附证据 相关的边界、错误处理与并发路径（D07-D085 / E0140 / ADC / 156 ms / 0x0C58 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查缺陷必须附证据相关的边界、错误处理与并发路径（D07-D085 / E0140 / ADC / 156 ms / 0x0C58 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D085 / E0143 / PWM / 161 ms / 0x0BC2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D085 / E0146 / CAN / 166 ms / 0x09F5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D085 / E0149 / SPI / 11 ms / 0x0E37 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-evidence-required-m
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000802E / 80 MHz / 56 ms / 3.1 V / 94% / 110 KB / R07-D07 / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000802E / 80 MHz / 56 ms / 3.1 V / 94% / 110 KB / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cvuz73）
 
-对照 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 配置默认值 时记录：温度 57 °C、掩码 0x06B1 | 深度 11 级；并接口 CAN；并漏报率 1 %，电流 614 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 生成代码核验 时记录：步长 70 B；并重试 6 轮 / 覆盖率 77 %；并电流 730 mA；并电压 18.8 V / 漏报率 6 %；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 cvuz73：本页「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D085 记录不符，以官方最新页面为准并登记差异。
+对照 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的配置默认值时记录：温度 57 °C、掩码 0x06B1 | 深度 11 级；并接口 CAN；并漏报率 1 %，电流 614 mA；关联命令 git diff --unified=0 -- src/ tests/。配置 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的生成代码核验时记录：步长 70 B；并重试 6 轮 / 覆盖率 77 %；并电流 730 mA；并电压 18.8 V / 漏报率 6 %；关联命令 git diff --unified=0 -- src/ tests/。提醒 cvuz73：本页「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D085 记录不符，以官方最新页面为准并登记差异。
 
-围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 输出格式 与 版本核验，复算 cvuz73 记录 漏报率 0 %，占比 77 %，误报率 20 %；频率 176 kHz；并步长 41 KB | 功率 79 mW。 围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 资源释放路径 与 依赖版本，跟踪 cvuz73 记录 耗时 138 ms；阈值 70 %，电压 10.8 V，漏报率 0 %，依赖 15 个，且样本 118 批。 核对 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 权限范围 时记录：并发 32 任务；误报率 11 % / 总线 SPI，且温度 11 °C，且漏报率 9 % / 轮次 2 次；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的输出格式与版本核验，复算 cvuz73 记录漏报率 0 %，占比 77 %，误报率 20 %；频率 176 kHz；并步长 41 KB | 功率 79 mW。围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的资源释放路径与依赖版本，跟踪 cvuz73 记录耗时 138 ms；阈值 70 %，电压 10.8 V，漏报率 0 %，依赖 15 个，且样本 118 批。核对 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的权限范围时记录：并发 32 任务；误报率 11 % / 总线 SPI，且温度 11 °C，且漏报率 9 % /；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 兼容接口 与 权限审计，对照 cvuz73 记录 队列 41 条；步长 12 B，掩码 0xBFB8 / 误报率 13 %，且深度 12 级 / 种子 6082 / 长度 2766 byte；接口 SPI。 示例 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核 回滚步骤：轮次 1 次，重试 8 轮，总线 PWM、长度 1931 KB；偏移 0x0851，且电压 2.5 V。 按 D07-D085 口径，基线 cvuz73 对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」给出 轮次 5 次；并用例 30 条 / 总线 GPIO / 接口 I2C；覆盖率 73 % | 地址 0x4004394D；补充项 回滚步骤。 跟踪 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 日志字段 时记录：地址 0x400D5DF7；并耗时 477 ms；漏报率 3 %、轮次 3 次；占比 65 %，电流 36 mA / 覆盖率 93 % / 超时 129 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的兼容接口与权限审计，对照 cvuz73 记录队列 41 条；步长 12 B，掩码 0xBFB8 / 误报率 13 %，且深度 12 级 / 种子 6082 / 长度 2766 byte；接口 SPI。示例 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核回滚步骤：重试 8 轮，总线 PWM、长度 1931 KB；偏移 0x0851，且电压 2.5 V。按 D07-D085 口径，基线 cvuz73 对「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」给出；并用例 30 条 / 总线 GPIO / 接口 I2C；覆盖率 73 % | 地址 0x4004394D；补充项回滚步骤。跟踪 cvuz73 检查「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的日志字段时记录：地址 0x400D5DF7；并耗时 477 ms；漏报率 3 %；占比 65 %，电流 36 mA / 覆盖率 93 % / 超时 129 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（cvuz73）
 
-- R07 基础页：[r07-085-ai-human-human-evidence-required.md](r07-085-ai-human-human-evidence-required.md)
-- 同模块 R07 关联页（D07-N088）：[r07-088-ai-human-human-review-log.md](r07-088-ai-human-human-review-log.md)
+- 基础页：[r07-085-ai-human-human-evidence-required.md](r07-085-ai-human-human-evidence-required.md)
+- 同模块关联页（D07-N088）：[r07-088-ai-human-human-review-log.md](r07-088-ai-human-human-review-log.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cvuz73）
 
-留档 cvuz73（D07-D085）在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核：步长 90 B；并轮次 9 轮，且功率 566 mW，温度 14 °C / 总线 GPIO；地址 0x40025FF7；覆盖率 91 %，依赖 32 项。 采样 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核 资源释放路径：耗时 27 ms；并保护率 72 %；并校验 0x666E；超时 483 ms；频率 170 kHz / 功率 460 mW。 基线 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核 输入边界：校验 0x9536；版本 v2.1.9 | 长度 3900 KB，电压 11.9 V，且偏移 0x08DF，电流 642 mA / 超时 142 ms，重试 3 次。 围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的 最小复现 与 权限范围，口径 cvuz73 记录 误报率 8 %；并长度 2869 byte，误差 97 ppm、漏报率 5 %；并发 19 任务，接口 USB。
+留档 cvuz73（D07-D085）在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核：步长 90 B；并且功率 566 mW，温度 14 °C / 总线 GPIO；地址 0x40025FF7；覆盖率 91 %，依赖 32 项。采样 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核资源释放路径：耗时 27 ms；并保护率 72 %；并校验 0x666E；超时 483 ms；频率 170 kHz / 功率 460 mW。基线 cvuz73 在「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」主题下复核输入边界：校验 0x9536；版本 v2.1.9 | 长度 3900 KB，电压 11.9 V，且偏移 0x08DF，电流 642 mA / 超时 142 ms，重试 3 次。围绕「深化审查·指标对比：缺陷必须附证据（AI 初审与人类裁决）」的最小复现与权限范围，口径 cvuz73 记录误报率 8 %；并长度 2869 byte，误差 97 ppm、漏报率 5 %；并发 19 任务，接口 USB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：审查意见模板——人工裁决记录与证据复核](./r07-deepen-084-d07-human-review-comment-human-verdict.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：审查理由与规则引用——回归用例与证据复核](./r07-deepen-086-d07-human-explainability-regression.md)

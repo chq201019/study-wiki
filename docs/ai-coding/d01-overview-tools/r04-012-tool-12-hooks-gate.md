@@ -1,9 +1,8 @@
 ---
 title: "Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点"
-description: "围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出 任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（第2层 R04，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r04", "总览与工具选型", "新写", "工具事实卡", "pwm-deadtime"]
+description: "围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "pwm-deadtime"]
 category: AI 辅助开发
-round: R04
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点
 
-用「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」完成一次闭环交付，需要同时照顾参数正确、证据可追溯与权限可控；下面按这三点组织内容。 本页记录 D01-new-012：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…」，核验日期 2026-12-16。
+用「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」完成一次闭环交付，需要同时照顾参数正确、证据可追溯与权限可控；下面按这三点组织内容。本页记录 D01-new-012：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…」，核验日期 2026-12-16。
 
 ## 场景事实卡：Aider 在电源与电机项目中的…（D01-new-012）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Aider（终端结对编程 CLI · Aider） · 记录 D01-new-012 |
-| 主题焦点 | 围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出 任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源 · 记录 D01-new-012 |
+| 主题焦点 | 围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源 · 记录 D01-new-012 |
 | 关键参数/锚点 | 版本：2026-12 当前版本；命令：pipx install aider-chat；aider --model anthropic/claude-sonnet-4；/add file.py；…；计费口径：开源免费（Apache-2.0… · 记录 D01-new-012 |
 | 寄存器/事实/环境 | 许可：Apache-2.0 开源（Aider-AI/aider 仓库为准）。；权限：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always 可免确认…；上下文：以 git 仓库为上下文，使用仓库地图（tree-sitter）与 /add 指定文件；token 预算可用… · 记录 D01-new-012 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py build` · 记录 D01-new-012 |
@@ -47,20 +46,20 @@ sources:
 
 「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」不假设读者已记住手册细节，因此把对象 Aider（终端结对编程 CLI · Aider） 的关键寄存器/命令、来源版本与失败样例都写在本页。
 
-若要把本页 tool-12-hooks-gate 迁移到新芯片、新 SDK 或新工具版本，先重跑 idf.py set-target esp32s3 && idf.py build 与关键边界样例，确认 默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交…… 与 本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定…… 的检查仍然有效，再更新来源日期与适用版本（D01-new-012）。
+若要把本页 tool-12-hooks-gate 迁移到新芯片、新 SDK 或新工具版本，先重跑 idf.py set-target esp32s3 && idf.py build 与关键边界样例，确认默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交…… 与本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定…… 的检查仍然有效，再更新来源日期与适用版本（D01-new-012）。
 
-若本页 tool-12-hooks-gate 的检查结果与预期不一致，按三步处理：保存失败现场 → 对照 Aider 文档 核对版本/章节 → 用 idf.py set-target esp32s3 && idf.py build 构造最小回归断言。修复后在记录 D01-new-012 中写明旧结论、新结论与复查日期。
+若本页 tool-12-hooks-gate 的检查结果与预期不一致，按三步处理：保存失败现场 → 对照 Aider 文档核对版本/章节 → 用 idf.py set-target esp32s3 && idf.py build 构造最小回归断言。修复后在记录 D01-new-012 中写明旧结论、新结论与复查日期。
 
 ## 落地步骤要点（D01-new-012）
 
-1. **范围与完成定义。** 面向「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」，先签任务卡再动手：完成条件为 逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…，禁止修改与 Aider 的hooks 门禁与失败阻断与 PWM 死区与互补输出 项目落地 无关的文件、配置与依赖。 记录 D01-new-012 的对象为 Aider（终端结对编程 CLI · Aider），范围为 Aider 的hooks 门禁与失败阻断与 PWM 死区与互补输出 项目落地。
-2. **输入证据与上下文。** 把 Aider 文档 的官方章节与本地命令输出放在同一证据目录，按 Aider（终端结对编程 CLI · Aider） 的版本过滤；与 围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出 任务… 无关的长日志先裁剪成带路径的索引。 本页输入标识 tool-12-hooks-gate，来源锚点 Aider 文档，禁止噪声 旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
-3. **事实参数与口径。** 参数与事实以 版本：2026-12 当前版本；命令：pipx install aider-chat；aider --model… 为准，写明单位、位宽与量纲（ms/µs、kHz/MHz、‰/%、十六进制位域）；涉及寄存器时按 许可：Apache-2.0 开源（Aider-AI/aider 仓库为准）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。；权限：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff… 核对复位值与写后读回（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。 核验口径 D01-new-012：参数 版本：2026-12 当前版本；命令：pipx install aider-chat；aider --model…；手册依据 2026-12 当前版本；核验日期：2026-12-16。
-4. **执行步骤与复现。** 用 `pipx install aider-chat` 确认起始状态后，仅修改允许目录内文件；每次修改立即运行 `idf.py set-target esp32s3 && idf.py build` 并记录耗时与失败原因，连续两轮不收敛就回到最小复现。 步骤记录 D01-new-012：基线命令 pipx install aider-chat，验证命令 idf.py set-target esp32s3 && idf.py build。
-5. **验证方法与通过标准。** 验收时先核对版本与基线，再复跑 `idf.py set-target esp32s3 && idf.py build`：证据需包含 Aider 事实卡九项字段（价格/许可/数据/限制/平台/命令/权限/版本/来源）落表并可复核（D01-new-012）、失败日志原文与结论；无法自动验证的部分写明人工步骤、检查人与日期。 通过标准（D01-new-012）：逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…；证据形态 官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
-6. **失败模式与纠偏。** 最常见失误是把 默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交…… 当成小问题跳过，结果在 Aider（终端结对编程 CLI · Aider） 上表现为间歇性故障、重复返工或无法复现的回归；把它写成反例与失败注入（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。 反例记录（D01-new-012）：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交……；次级风险 本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定……（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
-7. **权限数据与成本边界。** 把权限、脱敏与预算检查写入任务书与 hooks 门禁；不可逆操作（eFuse、量产烧录、写保护、签名密钥使用）必须人工确认并留痕（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。 边界记录（D01-new-012）：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定…；固件镜像…；成本口径 计费口径：开源免费（Apache-2.0）；模型费用由用户自带 API key…；按任务记录调用量…（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
-8. **归档复查与迁移。** 交付后写清「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」的适用边界、围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出 任务… 的遗留项与下次复查日期，把有效做法回写团队模板与检查清单。 复查安排（D01-new-012）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 2026-12 当前版本；核验日期：2026-12-16（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
+1. **范围与完成定义。** 面向「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」，先签任务卡再动手：完成条件为逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…，禁止修改与 Aider 的hooks 门禁与失败阻断与 PWM 死区与互补输出项目落地无关的文件、配置与依赖。记录 D01-new-012 的对象为 Aider（终端结对编程 CLI · Aider），范围为 Aider 的hooks 门禁与失败阻断与 PWM 死区与互补输出项目落地。
+2. **输入证据与上下文。** 把 Aider 文档的官方章节与本地命令输出放在同一证据目录，按 Aider（终端结对编程 CLI · Aider） 的版本过滤；与围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出任务… 无关的长日志先裁剪成带路径的索引。本页输入标识 tool-12-hooks-gate，来源锚点 Aider 文档，禁止噪声旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
+3. **事实参数与口径。** 参数与事实以版本：2026-12 当前版本；命令：pipx install aider-chat；aider --model… 为准，写明单位、位宽与量纲（ms/µs、kHz/MHz、‰/%、十六进制位域）；涉及寄存器时按许可：Apache-2.0 开源（Aider-AI/aider 仓库为准）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。；权限：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff… 核对复位值与写后读回（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。核验口径 D01-new-012：参数版本：2026-12 当前版本；命令：pipx install aider-chat；aider --model…；手册依据 2026-12 当前版本；核验日期：2026-12-16。
+4. **执行步骤与复现。** 用 `pipx install aider-chat` 确认起始状态后，仅修改允许目录内文件；每次修改立即运行 `idf.py set-target esp32s3 && idf.py build` 并记录耗时与失败原因，连续两轮不收敛就回到最小复现。步骤记录 D01-new-012：基线命令 pipx install aider-chat，验证命令 idf.py set-target esp32s3 && idf.py build。
+5. **验证方法与通过标准。** 验收时先核对版本与基线，再复跑 `idf.py set-target esp32s3 && idf.py build`：证据需包含 Aider 事实卡九项字段（价格/许可/数据/限制/平台/命令/权限/版本/来源）落表并可复核（D01-new-012）、失败日志原文与结论；无法自动验证的部分写明人工步骤、检查人与日期。通过标准（D01-new-012）：逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…；证据形态官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
+6. **失败模式与纠偏。** 最常见失误是把默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交…… 当成小问题跳过，结果在 Aider（终端结对编程 CLI · Aider） 上表现为间歇性故障、重复返工或无法复现的回归；把它写成反例与失败注入（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。反例记录（D01-new-012）：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交……；次级风险本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定……（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
+7. **权限数据与成本边界。** 把权限、脱敏与预算检查写入任务书与 hooks 门禁；不可逆操作（eFuse、量产烧录、写保护、签名密钥使用）必须人工确认并留痕（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。边界记录（D01-new-012）：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定…；固件镜像…；成本口径计费口径：开源免费（Apache-2.0）；模型费用由用户自带 API key…；按任务记录调用量…（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
+8. **归档复查与迁移。** 交付后写清「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」的适用边界、围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM 死区与互补输出任务… 的遗留项与下次复查日期，把有效做法回写团队模板与检查清单。复查安排（D01-new-012）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 2026-12 当前版本；核验日期：2026-12-16（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）。
 
 ### 选型核验命令：Aider（D01-new-012）
 
@@ -86,7 +85,7 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-012.log
 | 对象与版本 | Aider（终端结对编程 CLI · Aider） | 适用版本 2026-12 当前版本；记录 D01-new-012 |
 | 权限与审批 | 默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always 可免确认… | 审批/配置/日志证据 |
 | 成本与配额 | 开源免费（Apache-2.0）；模型费用由用户自带 API key 承担；可接 DeepSeek/OpenAI… | 账单或配额面板 + 人工工时 |
-| 数据与合规 | 本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。 | 隐私条款/DPA/脱敏清单 |
+| 数据与合规 | 本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。| 隐私条款/DPA/脱敏清单 |
 | 退出与迁移 | 导出规则与命令，保留替代工具复跑路径（Aider 在电源与电机项目中的 hooks…） | 迁移清单与回滚提交 |
 
 ## 验收判定表：Aider 在电源与电机项目中的…（D01-new-012）
@@ -94,15 +93,15 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-012.log
 | 检查维度 | 「Aider 在电源与电机项目中的 hooks…」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D01-new-012） |
-| 事实来源 | 是否标注 Aider 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-new-012） |
+| 事实来源 | 是否标注 Aider 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-new-012） |
 | 执行复现 | `idf.py set-target esp32s3 && idf.py build` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D01-new-012） |
-| 风险样例 | 是否覆盖 默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成… | 反例、日志或测试用例 | 记录 D01-new-012 |
+| 风险样例 | 是否覆盖默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成… | 反例、日志或测试用例 | 记录 D01-new-012 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D01-new-012 |
 
 ## 常见误区（D01-new-012）
 
-1. **误区（D01-new-012）：** 在「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」中把「围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM…」当口号，没有写成可执行验收标准（D01-new-012）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过 逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令…，留档输出与未覆盖边界。
-2. **误区（D01-new-012）：** 处理「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」时忽略 默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成… 的触发条件，只按顺利路径测试（D01-new-012）；**纠正：** 为 D01-new-012 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
+1. **误区（D01-new-012）：** 在「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」中把「围绕 Aider 核验hooks 门禁与失败阻断并映射到 PWM…」当口号，没有写成可执行验收标准（D01-new-012）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过逐项核对 Aider 的价格档位、许可、数据条款、上下文限制、平台模型、命令…，留档输出与未覆盖边界。
+2. **误区（D01-new-012）：** 处理「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」时忽略默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成… 的触发条件，只按顺利路径测试（D01-new-012）；**纠正：** 为 D01-new-012 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区（D01-new-012）：** 撰写「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」时引用未标版本的二手资料或模型自造参数，替代 Aider 文档（D01-new-012）；**纠正：** 回到 D01-new-012 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对。
 4. **误区（D01-new-012）：** 推进「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」时放任范围扩张、密钥进入上下文或无关文件被改写（D01-new-012）；**纠正：** 对 D01-new-012 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
 5. **误区（D01-new-012）：** 交付「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」时只记录成功结果，不保存失败尝试、耗时与成本口径（D01-new-012）；**纠正：** 为 D01-new-012 用固定记录表登记失败、修复、人工耗时或 token 估算口径，便于复盘与迁移。
@@ -110,17 +109,17 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-012.log
 ## 验收核对表（D01-new-012）
 
 - [ ] 已写明「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」的范围、禁止项与完成定义（D01-new-012）
-- [ ] 已核对 Aider 文档 的版本/章节并记录核验日期 2026-12-16（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
-- [ ] 已确认关键参数 版本：2026-12 当前版本；命令：pipx install aider-chat… 与 Aider（终端结对编程 CLI · Aider） 实际版本一致（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
+- [ ] 已核对 Aider 文档的版本/章节并记录核验日期 2026-12-16（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
+- [ ] 已确认关键参数版本：2026-12 当前版本；命令：pipx install aider-chat… 与 Aider（终端结对编程 CLI · Aider） 实际版本一致（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 - [ ] 已运行 `idf.py set-target esp32s3 && idf.py build` 并保存输出、退出码或波形/日志证据（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
-- [ ] 已为 默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成… 准备失败注入或反例检查（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
+- [ ] 已为默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成… 准备失败注入或反例检查（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 - [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 - [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
-- [ ] 已将本页与相关 R04 页面互链并在团队模板/记录中归档（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
+- [ ] 已将本页与相关页面互链并在团队模板/记录中归档（D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 
 ## 延伸页面（D01-new-012）
 
-- R04 配套深化页：[r04-deepen-012-tool-12-hooks-gate-ci-noninteractive.md](r04-deepen-012-tool-12-hooks-gate-ci-noninteractive.md)
+- 配套深化页：[r04-deepen-012-tool-12-hooks-gate-ci-noninteractive.md](r04-deepen-012-tool-12-hooks-gate-ci-noninteractive.md)
 - 同模块关联：[r04-001-tool-01-capability.md](r04-001-tool-01-capability.md)
 - 跨模块阅读 D04：[r04-001-tool-01-config-rule.md](../d04-editor-cli-agents/r04-001-tool-01-config-rule.md)（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 - 专栏入口：[index.mdx](../index.mdx)（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
@@ -133,3 +132,7 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-012.log
 - Aider 仓库：[https://github.com/Aider-AI/aider](https://github.com/Aider-AI/aider)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 - OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
 - Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-012）（补充：见「Aider 在电源与电机项目中的 hooks 门禁与失败阻断要点」）
+
+---
+
+**上一篇**：[Kilo Code 事实卡：多文件补丁与冲突处理的版本、价格与边界](./r04-011-tool-11-multifile-patch.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Continue 本地模型与离线可用性速查：从官方来源到项目验收](./r04-013-tool-13-local-offline.md)

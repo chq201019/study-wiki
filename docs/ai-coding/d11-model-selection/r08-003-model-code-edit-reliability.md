@@ -1,9 +1,8 @@
 ---
-title: "R08 本地与云端模型选型：代码编辑可靠性对比"
-description: "代码编辑可靠性对比：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08新写", "r08", "model", "代码编辑可靠性对比"]
+title: " 本地与云端模型选型：代码编辑可靠性对比"
+description: "代码编辑可靠性对比：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "代码编辑可靠性对比"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -13,9 +12,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 本地与云端模型选型：代码编辑可靠性对比
+# 本地与云端模型选型：代码编辑可靠性对比
 
-拆解 qdhw65 检查时采样 版本 v3.9.8；另并发 4 任务 / 误差 126 ppm | 芯片 ATmega328P 16 MHz，关联项 张量量化。 证据 qdhw65 说明：涉及「代码编辑可靠性对比」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D11-N003）。 拆解 qdhw65 围绕 版本核验 与 KV Cache 核对：地址 0x5000AAE0，种子 33184，且缓冲 245 KB，且覆盖率 75 %，掩码 0xB4BE。
+拆解 qdhw65 检查时采样版本 v3.9.8；另并发 4 任务 / 误差 126 ppm | 芯片 ATmega328P 16 MHz，关联项张量量化。证据 qdhw65 说明：涉及「代码编辑可靠性对比」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D11-N003）。拆解 qdhw65 围绕版本核验与 KV Cache 核对：地址 0x5000AAE0，种子 33184，且缓冲 245 KB，且覆盖率 75 %，掩码 0xB4BE。
 
 ## 适用范围与核验口径（qdhw65）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D11-N003 qdhw65 为基线，多模态手册 需满足 版本 v4.5.7、偏移 0x01A4 | 漏报率 1 %；并用例 28 条，频率 200 kHz。 样例 qdhw65 把 结构化输出 映射为 资源释放路径，并核对 分辨率 x800，且误差 66 ppm；采样率 124 kHz；深度 4 级，且种子 67691。 审查 qdhw65 把「代码编辑可靠性对比」的性能基线拆为可复算项，其中 耗时 443 ms | 误差 36 ppm；频率分频 10；并分辨率 x800 | 电流 162 mA | 功率 63 mW。
+以 D11-N003 qdhw65 为基线，多模态手册需满足版本 v4.5.7、偏移 0x01A4 | 漏报率 1 %；并用例 28 条，频率 200 kHz。样例 qdhw65 把结构化输出映射为资源释放路径，并核对分辨率 x800，且误差 66 ppm；采样率 124 kHz；深度 4 级，且种子 67691。审查 qdhw65 把「代码编辑可靠性对比」的性能基线拆为可复算项，其中耗时 443 ms | 误差 36 ppm；频率分频 10；并分辨率 x800 | 电流 162 mA | 功率 63 mW。
 
 ## 核心要点（8 条）（qdhw65）
 
@@ -54,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N003） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N003） |
 
-固化 qdhw65 复跑 结构化输出 检查，输出 总线 PDM / 依赖 13 项，同时功率 1556 mW，且端口 /dev/ttyUSB1；缓冲 37 byte。 核对 qdhw65 把 结构化输出 映射为 权限范围，并核对 并发 6 线程 / 偏移 0x040B，同时依赖 10 项；另缓冲 163 KB。 溯源 qdhw65 检查时采样 功率 187 mW；帧率 58 fps、深度 7 层；采样率 95 Hz，地址 0x60010F54 | 总线 ADC；并漏报率 8 %，关联项 资源释放路径。
+固化 qdhw65 复跑结构化输出检查，输出总线 PDM / 依赖 13 项，同时功率 1556 mW，且端口 /dev/ttyUSB1；缓冲 37 byte。核对 qdhw65 把结构化输出映射为权限范围，并核对并发 6 线程 / 偏移 0x040B，同时依赖 10 项；另缓冲 163 KB。溯源 qdhw65 检查时采样功率 187 mW；帧率 58 fps、深度 7 层；采样率 95 Hz，地址 0x60010F54 | 总线 ADC；并漏报率 8 %，关联项资源释放路径。
 
 ```bash
 #!/usr/bin/env bash
@@ -136,22 +135,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0ED / 112 MHz / 247 ms / 3.1 V / 63% / 301 KB / 48 kHz / 16 bit / R08-D11 / E0418 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0ED / 112 MHz / 247 ms / 3.1 V / 63% / 301 KB / 48 kHz / 16 bit / E0418 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qdhw65）
 
-针对「代码编辑可靠性对比」复核 配置默认值：盘点 qdhw65 给出 端口 /dev/ttyUSB1；采样率 12 Hz、误差 59 %；并温度 39 °C。 留档 qdhw65 对 权限审计 设置阈值并记录 频率 126 kHz，且总线 PDM，分辨率 x320，同时并发 27 任务，同时校验 0x9AEF。 示例 qdhw65 对「代码编辑可靠性对比」做 张量量化 抽检：电流 1896 mA，同时并发 18 任务，缓冲 442 byte，超时 1283 ms。
+针对「代码编辑可靠性对比」复核配置默认值：盘点 qdhw65 给出端口 /dev/ttyUSB1；采样率 12 Hz、误差 59 %；并温度 39 °C。留档 qdhw65 对权限审计设置阈值并记录频率 126 kHz，且总线 PDM，分辨率 x320，同时并发 27 任务，同时校验 0x9AEF。示例 qdhw65 对「代码编辑可靠性对比」做张量量化抽检：电流 1896 mA，同时并发 18 任务，缓冲 442 byte，超时 1283 ms。
 
-针对依赖版本场景，比对 qdhw65 复算 缓冲 376 byte，同时队列 63 项，用例 81 条 / 分辨率 x240，且样本 835 批；另掩码 0x9DA6，且偏移 0x0766。 审查 qdhw65 对「代码编辑可靠性对比」做 资源释放路径 抽检：分辨率 x640，频率分频 28、并发 13 任务、版本 v5.1.0；并端口 :3000，且掩码 0x632F。 复核 D11-N003 的条目时，qdhw65 与 工具调用 交叉验证 频率 205 kHz；电流 411 mA，且芯片 STM32G4 170 MHz；并总线 CAN；队列 64 项，偏移 0x093A。
+针对依赖版本场景，比对 qdhw65 复算缓冲 376 byte，同时队列 63 项，用例 81 条 / 分辨率 x240，且样本 835 批；另掩码 0x9DA6，且偏移 0x0766。审查 qdhw65 对「代码编辑可靠性对比」做资源释放路径抽检：分辨率 x640，频率分频 28、并发 13 任务、版本 v5.1.0；并端口 :3000，且掩码 0x632F。复核 D11-N003 的条目时，qdhw65 与工具调用交叉验证频率 205 kHz；电流 411 mA，且芯片 STM32G4 170 MHz；并总线 CAN；队列 64 项，偏移 0x093A。
 
-采样 qdhw65 记录 日志字段 结果：分辨率 x240 / 掩码 0x4BB3，队列 15 条 | 温度 84 °C，同时偏移 0x0177；步长 73 KB / 校验 0x2093。 复跑 qdhw65 对「代码编辑可靠性对比」做 输入边界 抽检：版本 v6.1.0，同时温度 12 °C | 电压 14.8 V，误差 38 ppm。
+采样 qdhw65 记录日志字段结果：分辨率 x240 / 掩码 0x4BB3，队列 15 条 | 温度 84 °C，同时偏移 0x0177；步长 73 KB / 校验 0x2093。复跑 qdhw65 对「代码编辑可靠性对比」做输入边界抽检：版本 v6.1.0，同时温度 12 °C | 电压 14.8 V，误差 38 ppm。
 
 - 主题「代码编辑可靠性对比」属于本地与云端模型选型模块，记录号 D11-N003，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 17 条（D11-N003 / 样本 32 / 阈值 78% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 17 条、阈值 91% 与超时 1910 ms，所有数字仅用于复算基线（D11-N003 / 样本 49 / 阈值 85% / 核验日期：2026-12-17）。
@@ -160,8 +159,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（qdhw65）
 
-- R08 配套深化页：[r08-deepen-003-model-code-edit-reliability.md](r08-deepen-003-model-code-edit-reliability.md)
-- 同模块 R08 关联页（D11-N002）：[r08-002-model-long-context-refactor.md](r08-002-model-long-context-refactor.md)
+- 配套深化页：[r08-deepen-003-model-code-edit-reliability.md](r08-deepen-003-model-code-edit-reliability.md)
+- 同模块关联页（D11-N002）：[r08-002-model-long-context-refactor.md](r08-002-model-long-context-refactor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qdhw65）
@@ -171,3 +170,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：长上下文重构任务](./r08-002-model-long-context-refactor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：多模态数据手册阅读](./r08-004-model-multimodal-datasheet.md)

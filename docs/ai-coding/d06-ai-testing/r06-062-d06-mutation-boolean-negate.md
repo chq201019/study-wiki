@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：布尔条件取反 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：布尔条件取反：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "boolean"]
+title: "变异测试与测试有效性：布尔条件取反的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：布尔条件取反：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "boolean"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：布尔条件取反 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：布尔条件取反的运算符/边界/返回值变异体与杀死率
 
-样例 rlhm74：校验 0xE118，时钟 61 MHz，阈值 68 %，样本 103 组，超时 369 ms，电流 641 mA。 验收 rlhm74：阈值 67 %，总线 PWM，时钟 138 MHz，掩码 0xFF5C；主题 变异测试与测试有效性：布尔条件取反。 归档 rlhm74：频率 111 kHz、偏移 0x6A5D、重试 1 次、电压 2.6 V、步长 28 KB。
+样例 rlhm74：校验 0xE118，时钟 61 MHz，阈值 68 %，样本 103 组，超时 369 ms，电流 641 mA。验收 rlhm74：阈值 67 %，总线 PWM，时钟 138 MHz，掩码 0xFF5C；主题变异测试与测试有效性：布尔条件取反。归档 rlhm74：频率 111 kHz、偏移 0x6A5D、重试 1 次、电压 2.6 V、步长 28 KB。
 
 ## 适用范围与核验口径（hvydbq）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 rlhm74：步长 28 KB，功率 822 mW，频率 141 kHz，偏移 0x88AA。 示例 rlhm74：掩码 0x1636；频率 317 kHz；校验 0x64D8；偏移 0x88AA；温度 31 °C。 跟踪 rlhm74：电压 2.5 V，接口 PWM，样本 58 组，总线 ADC，超时 403 ms。
+样例 rlhm74：步长 28 KB，功率 822 mW，频率 141 kHz，偏移 0x88AA。示例 rlhm74：掩码 0x1636；频率 317 kHz；校验 0x64D8；偏移 0x88AA；温度 31 °C。跟踪 rlhm74：电压 2.5 V，接口 PWM，样本 58 组，总线 ADC，超时 403 ms。
 
 ## 核心要点（8 条）（hvydbq）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k boolean_negate` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-062） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-062） |
 
-口径 rlhm74：频率 199 kHz，电压 1.8 V，时钟 173 MHz，校验 0x4423，偏移 0x52AD，电流 173 mA。 跟踪 rlhm74：频率 243 kHz，重试 3 次，温度 41 °C，校验 0x4423。 样例 rlhm74：校验 0xE118；电流 616 mA；电压 2.1 V；重试 2 次；样本 67 份；超时 463 ms。
+口径 rlhm74：频率 199 kHz，电压 1.8 V，时钟 173 MHz，校验 0x4423，偏移 0x52AD，电流 173 mA。跟踪 rlhm74：频率 243 kHz，重试 3 次，温度 41 °C，校验 0x4423。样例 rlhm74：校验 0xE118；电流 616 mA；电压 2.1 V；重试 2 次；样本 67 份；超时 463 ms。
 
 ```python
 # 布尔条件取反 变异测试用例（D06-new-062）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=60% record=D06-new-062"
 
 ## 可核验事实清单（10 条）（hvydbq）
 
-- **事实 1：** 记录 D06-new-062：布尔条件取反 使用 mutmut / Stryker / cargo-mutants，主命令 `npx stryker run`（0x0F36 / 104 ms / 2.6 V / GPIO / E0144 / 核验日期：2026-12-17）（D06-new-062）
+- **事实 1：** 记录 D06-new-062：布尔条件取反使用 mutmut / Stryker / cargo-mutants，主命令 `npx stryker run`（0x0F36 / 104 ms / 2.6 V / GPIO / E0144 / 核验日期：2026-12-17）（D06-new-062）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「布尔条件取反」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B21 / 117 ms / 2.7 V / GPIO / E0147 / 核验日期：2026-12-17）（D06-new-062）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x0C87 / 130 ms / 2.8 V / PWM / E0150 / 核验日期：2026-12-17）（D06-new-062）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0526 / 143 ms / 2.9 V / CAN / E0153 / 核验日期：2026-12-17）（D06-new-062）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=60% record=D06-new-062"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0F8 / 136 MHz / 258 ms / 3.4 V / 73% / 312 KB / R06-D06 / E0463 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0F8 / 136 MHz / 258 ms / 3.4 V / 73% / 312 KB / E0463 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hvydbq）
 
-归档 rlhm74：电流 58 mA；总线 SPI；频率 627 kHz；时钟 37 MHz；步长 3 B；超时 457 ms。 样例 rlhm74：掩码 0x1636，温度 82 °C，总线 PWM，接口 DMA，频率 152 kHz。 记录 rlhm74：步长 28 KB；总线 I2C；电流 732 mA；样本 92 组；接口 DMA；校验 0x7929；命令 npx stryker run。
+归档 rlhm74：电流 58 mA；总线 SPI；频率 627 kHz；时钟 37 MHz；步长 3 B；超时 457 ms。样例 rlhm74：掩码 0x1636，温度 82 °C，总线 PWM，接口 DMA，频率 152 kHz。记录 rlhm74：步长 28 KB；总线 I2C；电流 732 mA；样本 92 组；接口 DMA；校验 0x7929；命令 npx stryker run。
 
-对照 rlhm74：接口 SPI、校验 0x091D、电压 2.0 V、步长 40 B、重试 7 次。 口径 rlhm74：功率 375 mW，校验 0x091D，电压 2.3 V，温度 40 °C，步长 53 B。 核对 rlhm74：功率 74 mW；校验 0x091D；超时 326 ms；阈值 65 %；重试 7 次；频率 227 kHz。
+对照 rlhm74：接口 SPI、校验 0x091D、电压 2.0 V、步长 40 B、重试 7 次。口径 rlhm74：功率 375 mW，校验 0x091D，电压 2.3 V，温度 40 °C，步长 53 B。核对 rlhm74：功率 74 mW；校验 0x091D；超时 326 ms；阈值 65 %；重试 7 次；频率 227 kHz。
 
-基线 rlhm74：功率 286 mW、电流 594 mA、温度 90 °C、频率 401 kHz、步长 48 KB、时钟 169 MHz。 跟踪 rlhm74：电流 325 mA；偏移 0x6A5D；总线 I2C；电压 2.3 V；时钟 141 MHz；样本 101 份。 对照 rlhm74：总线 ADC，重试 7 次，样本 105 份，温度 16 °C。 归档 rlhm74：总线 DMA，超时 353 ms，校验 0x64D8，电流 162 mA，时钟 21 MHz，电压 3.1 V。 验收 rlhm74：校验 0xE118；重试 5 轮；电压 2.1 V；超时 383 ms；时钟 60 MHz。
+基线 rlhm74：功率 286 mW、电流 594 mA、温度 90 °C、频率 401 kHz、步长 48 KB、时钟 169 MHz。跟踪 rlhm74：电流 325 mA；偏移 0x6A5D；总线 I2C；电压 2.3 V；时钟 141 MHz；样本 101 份。对照 rlhm74：总线 ADC，重试 7 次，样本 105 份，温度 16 °C。归档 rlhm74：总线 DMA，超时 353 ms，校验 0x64D8，电流 162 mA，时钟 21 MHz，电压 3.1 V。验收 rlhm74：校验 0xE118；重试 5 轮；电压 2.1 V；超时 383 ms；时钟 60 MHz。
 
 ## 关联阅读（hvydbq）
 
-- R06 配套深化页：[r06-deepen-062-d06-mutation-boolean-negate.md](r06-deepen-062-d06-mutation-boolean-negate.md)
-- 同模块 R06 关联页（D06-new-038）：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
+- 配套深化页：[r06-deepen-062-d06-mutation-boolean-negate.md](r06-deepen-062-d06-mutation-boolean-negate.md)
+- 同模块关联页（D06-new-038）：[r06-038-d06-boundary-temp-range.md](r06-038-d06-boundary-temp-range.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mnc15：样本 58 条，阈值 93%，超时 417 ms，校验 0x0358，DMA 总线 42 MHz，主题 变异测试与测试有效性：布尔条件取反，核验日期 2026-12-17。 记录 mnc15：样本 21 条，阈值 80%，超时 350 ms，校验 0x0239，SPI 总线 25 MHz，主题 变异测试与测试有效性：布尔条件取反，核验日期 2026-12-17。
+记录 mnc15：样本 58 条，阈值 93%，超时 417 ms，校验 0x0358，DMA 总线 42 MHz，主题变异测试与测试有效性：布尔条件取反，核验日期 2026-12-17。记录 mnc15：样本 21 条，阈值 80%，超时 350 ms，校验 0x0239，SPI 总线 25 MHz，主题变异测试与测试有效性：布尔条件取反，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hvydbq）
 
-复核 rlhm74：偏移 0xCBD3，超时 165 ms，电压 3.0 V，功率 658 mW，重试 3 轮。 跟踪 rlhm74：时钟 165 MHz，掩码 0x547F，阈值 88 %，接口 CAN，重试 1 次，样本 42 份。 口径 rlhm74：步长 46 B；总线 I2C；偏移 0xCA8F；电压 2.7 V；掩码 0x64DA；超时 199 ms。 验收 rlhm74：频率 545 kHz，偏移 0x6A5D，时钟 103 MHz，电流 567 mA。 提醒 rlhm74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：布尔条件取反」记录不符以官方最新页面为准。 核对 rlhm74：记录 D06-new-062 的主题为「变异测试与测试有效性：布尔条件取反」，命令 npx stryker run 的退出码与原始输出需一并归档。
+复核 rlhm74：偏移 0xCBD3，超时 165 ms，电压 3.0 V，功率 658 mW，重试 3 轮。跟踪 rlhm74：时钟 165 MHz，掩码 0x547F，阈值 88 %，接口 CAN，重试 1 次，样本 42 份。口径 rlhm74：步长 46 B；总线 I2C；偏移 0xCA8F；电压 2.7 V；掩码 0x64DA；超时 199 ms。验收 rlhm74：频率 545 kHz，偏移 0x6A5D，时钟 103 MHz，电流 567 mA。提醒 rlhm74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：布尔条件取反」记录不符以官方最新页面为准。核对 rlhm74：记录 D06-new-062 的主题为「变异测试与测试有效性：布尔条件取反」，命令 npx stryker run 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：比较运算符边界的运算符/边界/返回值变异体与杀死率](./r06-061-d06-mutation-boundary-operator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：返回值替换的运算符/边界/返回值变异体与杀死率](./r06-063-d06-mutation-return-value.md)

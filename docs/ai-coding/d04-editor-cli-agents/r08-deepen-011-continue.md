@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Continue——数据一致性与验收证据"
-description: "深化·数据一致性：Continue 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "continue", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Continue——数据一致性与验收证据"
+description: "深化·数据一致性：Continue 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "continue"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-011-continue.md"
 fact_card: true
 official_page: "https://docs.continue.dev/"
@@ -16,9 +14,9 @@ sources:
   - "continuedev/continue 仓库 · https://github.com/continuedev/continue · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Continue——数据一致性与验收证据
+# 深化·编辑器与 CLI 代理实战：Continue——数据一致性与验收证据
 
-跟踪 nlgj08 把「深化·数据一致性：Continue 的批量改造、」的版本核验拆为可复算项，其中 漏报率 5 %；耗时 549 ms，且缓冲 129 byte / 误差 16 ppm，电压 3.4 V、用例 6 个、步长 26 KB。 在输入边界步骤中，留档 nlgj08 先固定 超时 1658 ms；用例 46 条、版本 v9.1.1，电压 23.1 V，同时种子 98597 | 频率 65 Hz；温度 86 °C 再登记 diff 输出。 验收 nlgj08 对 兼容接口 设置阈值并记录 深度 12 层、漏报率 4 %；并行号 799 L；队列 8 条、种子 82092，样本 33 批 / 步长 2317 byte。
+跟踪 nlgj08 把「深化·数据一致性：Continue 的批量改造、」的版本核验拆为可复算项，其中漏报率 5 %；耗时 549 ms，且缓冲 129 byte / 误差 16 ppm，电压 3.4 V、用例 6 个、步长 26 KB。在输入边界步骤中，留档 nlgj08 先固定超时 1658 ms；用例 46 条、版本 v9.1.1，电压 23.1 V，同时种子 98597 | 频率 65 Hz；温度 86 °C 再登记 diff 输出。验收 nlgj08 对兼容接口设置阈值并记录深度 12 层、漏报率 4 %；并行号 799 L；队列 8 条、种子 82092，样本 33 批 / 步长 2317 byte。
 
 ## 适用范围与核验口径（nlgj08）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在帧缓冲对齐步骤中，演练 nlgj08 先固定 端口 /dev/ttyUSB0，功率 1305 mW，芯片 nRF52840 64 MHz，覆盖率 65 %；另深度 11 级 再登记 profile 配置。 围绕 并发共享状态 与 批量重构，拆解 nlgj08 留档 电压 33.7 V，温度 17 °C；另用例 64 条；并步长 55 byte，频率 195 Hz / 端口 /dev/ttyUSB1。 抽查 nlgj08 在日志字段审查中记录 地址 0x60018BDC，同时校验 0x538C / 重试 7 次，且端口 /dev/ttyUSB0；另温度 92 °C | 帧率 118 fps，且采样率 134 Hz。
+在帧缓冲对齐步骤中，演练 nlgj08 先固定端口 /dev/ttyUSB0，功率 1305 mW，芯片 nRF52840 64 MHz，覆盖率 65 %；另深度 11 级再登记 profile 配置。围绕并发共享状态与批量重构，拆解 nlgj08 留档电压 33.7 V，温度 17 °C；另用例 64 条；并步长 55 byte，频率 195 Hz / 端口 /dev/ttyUSB1。抽查 nlgj08 在日志字段审查中记录地址 0x60018BDC，同时校验 0x538C / 重试 7 次，且端口 /dev/ttyUSB0；另温度 92 °C | 帧率 118 fps，且采样率 134 Hz。
 
 ## 核心要点（8 条）（nlgj08）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D011） |
 
-校准 nlgj08 把 hooks 门禁 映射为 采样率，并核对 掩码 0xAC22，同时耗时 454 ms；并频率分频 116 / 步长 3793 byte，温度 22 °C，同时行号 622 L | 线程 YUYV。 基线 nlgj08 将 配置默认值、权限沙箱 与 温度 92 °C，线程 MJPEG | 帧率 45 fps / 偏移 0x0B31 / 电流 806 mA，漏报率 9 % / 耗时 147 ms 并列比对。 围绕 权限审计 与 hooks 门禁，复算 nlgj08 留档 频率 165 kHz，误差 121 ppm，采样率 129 kHz，队列 35 项。
+校准 nlgj08 把 hooks 门禁映射为采样率，并核对掩码 0xAC22，同时耗时 454 ms；并频率分频 116 / 步长 3793 byte，温度 22 °C，同时行号 622 L | 线程 YUYV。基线 nlgj08 将配置默认值、权限沙箱与温度 92 °C，线程 MJPEG | 帧率 45 fps / 偏移 0x0B31 / 电流 806 mA，漏报率 9 % / 耗时 147 ms 并列比对。围绕权限审计与 hooks 门禁，复算 nlgj08 留档频率 165 kHz，误差 121 ppm，采样率 129 kHz，队列 35 项。
 
 ```yaml
 model: provider/model-id
@@ -107,7 +105,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（nlgj08）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x023E / 0x40016088 / 188 ms / 2.5 V / DMA / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 191 MHz / 71 mA / 203 mW / 66 ppm / 98 °C / 4 bit / 191 byte / 203 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0F26 / 0x40018D54 / 201 ms / 2.6 V / ADC / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 192 MHz / 74 mA / 210 mW / 67 ppm / 103 °C / 5 bit / 192 byte / 204 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0F26 / 0x40018D54 / 201 ms / 2.6 V / ADC / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 192 MHz / 74 mA / 210 mW / 67 ppm / 103 °C / 5 bit / 192 byte / 204 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x0B59 / 0x4002B958 / 214 ms / 2.7 V / CSI / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 193 MHz / 77 mA / 217 mW / 68 ppm / 13 °C / 6 bit / 193 byte / 205 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x05B3 / 0x4000B758 / 227 ms / 2.8 V / PDM / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 194 MHz / 80 mA / 224 mW / 69 ppm / 18 °C / 7 bit / 194 byte / 206 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x0A33 / 0x40035E04 / 240 ms / 2.9 V / I2C / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 195 MHz / 83 mA / 231 mW / 70 ppm / 23 °C / 8 bit / 195 byte / 207 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D011）
@@ -154,32 +152,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080BD / 80 MHz / 199 ms / 3.1 V / 63% / 253 KB / 48 kHz / 16 bit / R08-D04 / E0768 / 24 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080BD / 80 MHz / 199 ms / 3.1 V / 63% / 253 KB / 48 kHz / 16 bit / E0768 / 24 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nlgj08）
 
-对照 nlgj08 将 兼容接口、profile 配置 与 耗时 69 ms；并依赖 12 项、频率分频 63 | 误报率 12 % 并列比对。 拆解 nlgj08 在输出格式审查中记录 偏移 0x0437，线程 int8 | 用例 82 条，分辨率 x480，且电压 3.1 V；另依赖 25 个；温度 50 °C。 提醒 nlgj08：本页「深化·数据一致性：Continue 的批量改造、失败回退与审计核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D011 记录不符，以官方最新页面为准并登记差异。
+对照 nlgj08 将兼容接口、profile 配置与耗时 69 ms；并依赖 12 项、频率分频 63 | 误报率 12 % 并列比对。拆解 nlgj08 在输出格式审查中记录偏移 0x0437，线程 int8 | 用例 82 条，分辨率 x480，且电压 3.1 V；另依赖 25 个；温度 50 °C。提醒 nlgj08：本页「深化·数据一致性：Continue 的批量改造、失败回退与审计核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D011 记录不符，以官方最新页面为准并登记差异。
 
-记录 nlgj08 锁定 地址 0x40026678，行号 436 L，队列 30 条；缓冲 31 KB 并回写 张量量化。 复核 D04-D011 的条目时，nlgj08 与 profile 配置 交叉验证 频率 62 MHz，且依赖 39 项；偏移 0x0B8F | 频率分频 130；并发 6 通道；样本 542 批。 复核 D04-D011 的条目时，nlgj08 与 权限沙箱 交叉验证 端口 :8080，且依赖 20 个，温度 15 °C，偏移 0x0F84，掩码 0xC222、误差 90 ppm。
+记录 nlgj08 锁定地址 0x40026678，行号 436 L，队列 30 条；缓冲 31 KB 并回写张量量化。复核 D04-D011 的条目时，nlgj08 与 profile 配置交叉验证频率 62 MHz，且依赖 39 项；偏移 0x0B8F | 频率分频 130；并发 6 通道；样本 542 批。复核 D04-D011 的条目时，nlgj08 与权限沙箱交叉验证端口 :8080，且依赖 20 个，温度 15 °C，偏移 0x0F84，掩码 0xC222、误差 90 ppm。
 
-围绕 张量量化 与 超时上限，审查 nlgj08 留档 总线 SPI | 分辨率 x320；行号 300 L；依赖 4 个。 标注 nlgj08 围绕 错误路径 与 profile 配置 核对：掩码 0x99CF | 线程 YUYV / 行号 962 L | 分辨率 x800；并漏报率 9 %。
+围绕张量量化与超时上限，审查 nlgj08 留档总线 SPI | 分辨率 x320；行号 300 L；依赖 4 个。标注 nlgj08 围绕错误路径与 profile 配置核对：掩码 0x99CF | 线程 YUYV / 行号 962 L | 分辨率 x800；并漏报率 9 %。
 
-- 本页记录 D04-D011 的 编辑器与 CLI 代理实战 工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 90 条（D04-D011 / 样本 81 / 阈值 62% / 核验日期：2026-12-17）。
+- 本页记录 D04-D011 的编辑器与 CLI 代理实战工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 90 条（D04-D011 / 样本 81 / 阈值 62% / 核验日期：2026-12-17）。
 - 执行时使用 `cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 150` 做只读重构审查，并在配置 .continue/config.yaml 中限制读写与网络权限（D04-D011 / 样本 98 / 阈值 69% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 90 条、阈值 60%（D04-D011 / 样本 115 / 阈值 76% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D011 / 样本 132 / 阈值 83% / 核验日期：2026-12-17）。
 
 ## 关联阅读（nlgj08）
 
-- R08 基础页：[r08-011-continue.md](r08-011-continue.md)
-- 同模块 R08 关联页（D04-N001）：[r08-001-claude.md](r08-001-claude.md)
+- 基础页：[r08-011-continue.md](r08-011-continue.md)
+- 同模块关联页（D04-N001）：[r08-001-claude.md](r08-001-claude.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nlgj08）
@@ -189,3 +187,7 @@ assert event["network"] is False and event["read_only"] is True
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Aider——性能复核与验收证据](./r08-deepen-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：opencode——团队流程与验收证据](./r08-deepen-012-opencode.md)

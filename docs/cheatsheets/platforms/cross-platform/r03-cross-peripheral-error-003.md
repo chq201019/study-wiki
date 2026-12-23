@@ -1,18 +1,16 @@
 ---
-title: "跨平台外设/寄存器对照｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C3 ↔ RK3568/RK3566/RK3588 · R03-003）"
-description: "ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART RS485 方向切换丢包错误；适用 ESP32-C3 ↔ RK3568/RK3566/RK3588 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C3 ↔ RK3568/RK3566/RK3588）"
+description: "ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART RS485 方向切换丢包错误；适用 ESP32-C3 ↔ RK3568/RK3566/RK3588 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-peripheral"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-peripheral"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ RK3568/RK3566/RK3588 / ESP32-C3 ↔ RK3568/RK3566/RK3588 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图"
 ---
 
-# 跨平台外设/寄存器对照｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C3 ↔ RK3568/RK3566/RK3588 · R03-003）
+# 跨平台外设/寄存器对照｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C3 ↔ RK3568/RK3566/RK3588）
 
-> **适用型号/版本**：ESP32-C3 ↔ RK3568/RK3566/RK3588（代表：ESP32-C3 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32-C3 ↔ RK3568/RK3566/RK3588（代表：ESP32-C3 ↔ RK3568/RK3566/RK3588）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **UART RS485 方向切换丢包错误｜典型错误与触发条件**：ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）；ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **UART RS485 方向切换丢包错误｜状态与寄存器定位**：调试时优先查明 ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） 与 RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） 的状态/错误标志；RK3568/RK3566/RK3588：serial_core、RK3568/RK3566/RK3588：tty/serial 需回读；ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）。
 5. **UART RS485 方向切换丢包错误｜电气与接线排查**：ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RK3568/RK3566/RK3588：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；TX/RX 交叉、3.3V 电平，长线加保护。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **UART RS485 方向切换丢包错误｜时钟/波特率/位定时复核**：RK3568/RK3566/RK3588：termios 与 RK3568/RK3566/RK3588：open()/tcsetattr()/read()/write() 相应的时钟源/分频/采样点按数据手册重算；ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） 常由时钟误差、预分频或晶振负载电容引起。
+6. **UART RS485 方向切换丢包错误｜时钟/波特率/位定时复核**：RK3568/RK3566/RK3588：termios 与 RK3568/RK3566/RK3588：open/tcsetattr/read/write 相应的时钟源/分频/采样点按数据手册重算；ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） 常由时钟误差、预分频或晶振负载电容引起。
 7. **UART RS485 方向切换丢包错误｜中断/DMA/标志清除边界**：ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **UART RS485 方向切换丢包错误｜四类总线错误交叉区分**：同页还需区分 I2C：ESP32-C3：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）；SPI：ESP32-C3：ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败）；CAN：ESP32-C3：SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **UART RS485 方向切换丢包错误｜定位命令与日志**：gpioget -c gpiochip0 42；gpioset -c gpiochip0 42=1；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -60,14 +58,14 @@ sources:
 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 电气/终端/上拉问题（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：tty/serial 与日志；gpioset -c gpiochip0 42=1 | 回读状态寄存器；RK3568/RK3566/RK3588：调试串口 UART2（通常 1500000 8N1） |
 | ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） | 时钟/波特率/位定时误差（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：termios 与日志；gpiomon -c gpiochip0 42 | 重算时钟/位定时；ESP32-C3：GPIO20 RX / GPIO21 TX（UART0） |
 | ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed | 标志未清/FIFO 溢出（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：DT aliases/serial 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 清标志后重测；ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用） |
-| RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） | 引脚复用/驱动配置错（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：RS485 属性 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 对照勘误与手册；ESP32-C3：GPIO20/GPIO21（UART0 RX/TX） |
+| RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） | 引脚复用/驱动配置错（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：RS485 属性与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 对照勘误与手册；ESP32-C3：GPIO20/GPIO21（UART0 RX/TX） |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · R03-003
+// ESP-IDF v5.5.x · ESP32-C3 · 
 // 主题: UART RS485 方向切换丢包错误 | 适用: ESP32-C3 ↔ RK3568/RK3566/RK3588 | TX=GPIO21 RX=GPIO20
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### RK3568/RK3566/RK3588 侧片段
 
 ```bash
-# R03-003 · RK3568/RK3566/RK3588 · UART · ESP32-C3 ↔ RK3568/RK3566/RK3588
+#  · RK3568/RK3566/RK3588 · UART · ESP32-C3 ↔ RK3568/RK3566/RK3588
 # 主题: UART RS485 方向切换丢包错误
 stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb
 minicom -D /dev/ttyS0 -b 115200
@@ -96,12 +94,12 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
-echo 'verify R03-003'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C3 ↔ RK3568/RK3566/RK3588 的「UART RS485 方向切换丢包错误」查验清单查验 ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） 与 RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同），防止把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C3 ↔ RK3568/RK3566/RK3588 的「UART RS485 方向切换丢包错误」查验清单查验 ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） 与 RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同），防止把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -115,54 +113,54 @@ echo 'verify R03-003'
 
 - 本页为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；迁移前先比对本表「UART RS485 方向切换丢包错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ RK3568/RK3566/RK3588）：围绕「UART RS485 方向切换丢包错误」在 ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） 上搭建最小测试，记录 `idf.py -p /dev/ttyACM0 flash monitor` 的输出，并比对 `ESP32-C3：UART_CLKDIV_REG` 的读回值。
-- 任务 B：以 RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） 作交叉查验，对照 `ESP32-C3：UART_STATUS_REG` 与 `ESP32-C3：WS2812 灯带（GPIO8，RMT TX）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） 作交叉查验，对照 `ESP32-C3：UART_STATUS_REG` 与 `ESP32-C3：WS2812 灯带（GPIO8，RMT TX）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RK3568/RK3566/RK3588：console 占用导致登录/业务冲突」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c3 read_mac` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ RK3568/RK3566/RK3588｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ RK3568/RK3566/RK3588｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32-C3 ↔ RK3568/RK3566/RK3588 | ESP32-C3 ↔ RK3568/RK3566/RK3588
+#  复核命令单 | ESP32-C3 ↔ RK3568/RK3566/RK3588 | ESP32-C3 ↔ RK3568/RK3566/RK3588
 # 主题: UART RS485 方向切换丢包错误 | 总线: UART | 焦点: ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）
 riscv32-esp-elf-gdb build/app.elf
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C3：USB CDC 串口（GPIO18/19）；RK3568/RK3566/RK3588：UART TX/RX 按板级排针与 pinmux 表 | ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） / RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） 复用与电平核对 | R03-003-P330 |
-| 寄存器与标志 | ESP32-C3：UART_INT_RAW_REG / RK3568/RK3566/RK3588：tty/serial | 示例地址 0x1C；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-003-R216 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T995 |
-| 错误注入与恢复 | RK3568/RK3566/RK3588：Permission denied（tty 组权限） | 轮询超时 36 ms；清标志后重试并记录波形 | R03-003-E292 |
-| 复核命令与证据 | `esptool.py --chip esp32c3 read_mac` | ESP32-C3 ↔ RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | R03-003-C363 |
+| 本页引脚组合 | ESP32-C3：USB CDC 串口（GPIO18/19）；RK3568/RK3566/RK3588：UART TX/RX 按板级排针与 pinmux 表 | ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） / RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） 复用与电平核对 | |
+| 寄存器与标志 | ESP32-C3：UART_INT_RAW_REG / RK3568/RK3566/RK3588：tty/serial | 示例地址 0x1C；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RK3568/RK3566/RK3588：Permission denied（tty 组权限） | 轮询超时 36 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32c3 read_mac` | ESP32-C3 ↔ RK3568/RK3566/RK3588；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：ESP32-C3：USB CDC 串口（GPIO18/19） → ESP32-C3：UART_INT_RAW_REG → RK3568/RK3566/RK3588：Permission denied（tty 组权限） → `esptool.py --chip esp32c3 read_mac`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-cross-peripheral-uart-8336；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x3F 0x2E 0x5D 0xED 41` | UART 回显/帧解析比对 | R03-003-V679 |
-| V2 | `3F 0D 0A 0x0F 0x0E 0x00 0xC2 41` | UART 回显/帧解析比对 | R03-003-V045 |
-| V3 | `3F 0D 0A 0x85 0xBC 0xAE 0xA6 41` | UART 回显/帧解析比对 | R03-003-V463 |
-| V4 | `3F 0D 0A 0xA3 0x30 0x46 0x39 41` | UART 回显/帧解析比对 | R03-003-V655 |
-| V5 | `3F 0D 0A 0x3F 0x9D 0xE0 0xD9 41` | UART 回显/帧解析比对 | R03-003-V749 |
-| V6 | `3F 0D 0A 0xDC 0x1B 0xBE 0x50 41` | UART 回显/帧解析比对 | R03-003-V393 |
-| V7 | `3F 0D 0A 0xAD 0x5D 0x16 0x7F 41` | UART 回显/帧解析比对 | R03-003-V766 |
-| V8 | `3F 0D 0A 0xFE 0xAE 0xE2 0xD4 41` | UART 回显/帧解析比对 | R03-003-V867 |
+| V1 | `3F 0D 0A 0x3F 0x2E 0x5D 0xED 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x0F 0x0E 0x00 0xC2 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x85 0xBC 0xAE 0xA6 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xA3 0x30 0x46 0x39 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x3F 0x9D 0xE0 0xD9 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xDC 0x1B 0xBE 0x50 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xAD 0x5D 0x16 0x7F 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xFE 0xAE 0xE2 0xD4 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1C; SPEED=200000; BITRATE=500k; SAMPLE=79; TIMEOUT_MS=36
-echo 'R03-003 uart cross-peripheral 258787'
+echo ' uart cross-peripheral 258787'
 ```
 
 ## 来源与口径
@@ -181,5 +179,9 @@ echo 'R03-003 uart cross-peripheral 258787'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-cross-peripheral-error-004.md)
-- [上一轮同类速查表 R02](./r02-cross-peripheral-error-003.md)
+- [相关速查表：（同系列同表型）](./r03-cross-peripheral-error-004.md)
+- [上一轮同类速查表](./r02-cross-peripheral-error-003.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜ESP32-C3 ↔ 树莓派 3/4/5/Zero 错误码速查表：UAR](./r03-cross-peripheral-error-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：CA](./r03-cross-peripheral-error-004.md)

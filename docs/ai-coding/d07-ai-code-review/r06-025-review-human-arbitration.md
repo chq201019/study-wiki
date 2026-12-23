@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：AI 初审与人类裁决"
-description: "AI 初审与人类裁决：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "review"]
+description: "AI 初审与人类裁决：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "review"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：AI 初审与人类裁决
 
-口径 rhod59：阈值 69 %；接口 SPI；样本 103 份；频率 791 kHz；步长 12 KB。 验收 rhod59：电流 200 mA、偏移 0x52D3、重试 6 轮、温度 88 °C、时钟 177 MHz；主题 AI 初审与人类裁决。 核对 rhod59：总线 SPI；掩码 0x2DD4；阈值 77 %；重试 4 轮；电流 188 mA；步长 51 KB。
+口径 rhod59：阈值 69 %；接口 SPI；样本 103 份；频率 791 kHz；步长 12 KB。验收 rhod59：电流 200 mA、偏移 0x52D3、重试 6 轮、温度 88 °C、时钟 177 MHz；主题 AI 初审与人类裁决。核对 rhod59：总线 SPI；掩码 0x2DD4；阈值 77 %；重试 4 轮；电流 188 mA；步长 51 KB。
 
 ## 适用范围与核验口径（pfmuts）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 rhod59：偏移 0x698C，样本 43 组，电压 2.5 V，掩码 0x7899，重试 5 次，步长 35 B。 口径 rhod59：校验 0xCDCF，掩码 0x2DD4，超时 151 ms，电流 273 mA，总线 PWM，步长 23 B。 基线 rhod59：总线 I2C、偏移 0x52D3、超时 410 ms、电压 2.3 V、校验 0xB482。
+核对 rhod59：偏移 0x698C，样本 43 组，电压 2.5 V，掩码 0x7899，重试 5 次，步长 35 B。口径 rhod59：校验 0xCDCF，掩码 0x2DD4，超时 151 ms，电流 273 mA，总线 PWM，步长 23 B。基线 rhod59：总线 I2C、偏移 0x52D3、超时 410 ms、电压 2.3 V、校验 0xB482。
 
 ## 核心要点（8 条）（pfmuts）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-025） |
 | `git diff --unified=0 -- src/ \| head -106` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-025） |
 
-基线 rhod59：时钟 45 MHz，偏移 0x52D3，功率 200 mW，接口 PWM，校验 0xB482。 跟踪 rhod59：总线 PWM，电流 809 mA，偏移 0xA12B，掩码 0x7899，校验 0xB482。 复核 rhod59：偏移 0x698C，电压 3.6 V，重试 4 次，阈值 61 %，功率 704 mW，温度 64 °C。
+基线 rhod59：时钟 45 MHz，偏移 0x52D3，功率 200 mW，接口 PWM，校验 0xB482。跟踪 rhod59：总线 PWM，电流 809 mA，偏移 0xA12B，掩码 0x7899，校验 0xB482。复核 rhod59：偏移 0x698C，电压 3.6 V，重试 4 次，阈值 61 %，功率 704 mW，温度 64 °C。
 
 ```python
 # 主题：AI 初审与人类裁决（D07-new-025）
@@ -139,27 +138,30 @@ def test_review_review_human_arbitration(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000802A / 80 MHz / 52 ms / 3.1 V / 61% / 106 KB / R06-D07 / E0731 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000802A / 80 MHz / 52 ms / 3.1 V / 61% / 106 KB / E0731 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pfmuts）
 
-记录 rhod59：校验 0xCDCF；电流 457 mA；样本 65 组；功率 666 mW；重试 5 次；掩码 0xD80E。 复核 rhod59：偏移 0x698C，阈值 56 %，电压 3.3 V，总线 PWM，重试 5 次，超时 548 ms。 配置 rhod59：时钟 148 MHz，温度 46 °C，样本 26 组，偏移 0x9146；命令 git diff --unified=0。
+记录 rhod59：校验 0xCDCF；电流 457 mA；样本 65 组；功率 666 mW；重试 5 次；掩码 0xD80E。复核 rhod59：偏移 0x698C，阈值 56 %，电压 3.3 V，总线 PWM，重试 5 次，超时 548 ms。配置 rhod59：时钟 148 MHz，温度 46 °C，样本 26 组，偏移 0x9146；命令 git diff --unified=0。
 
-记录 rhod59：掩码 0x7EE5，重试 1 轮，阈值 81 %，超时 325 ms，校验 0xB482。 归档 rhod59：样本 41 组；掩码 0x2DD4；电压 3.4 V；频率 594 kHz；温度 71 °C。 归档 rhod59：超时 104 ms；电压 3.3 V；偏移 0xA12B；步长 8 KB；温度 90 °C；重试 2 次。
+记录 rhod59：掩码 0x7EE5，重试 1 轮，阈值 81 %，超时 325 ms，校验 0xB482。归档 rhod59：样本 41 组；掩码 0x2DD4；电压 3.4 V；频率 594 kHz；温度 71 °C。归档 rhod59：超时 104 ms；电压 3.3 V；偏移 0xA12B；步长 8 KB；温度 90 °C；重试 2 次。
 
-对照 rhod59：偏移 0x698C；重试 6 次；功率 840 mW；步长 11 KB；电流 610 mA；掩码 0xD80E。 基线 rhod59：步长 43 KB；重试 5 轮；偏移 0xA12B；阈值 72 %；掩码 0x889F；总线 PWM。 对照 rhod59：电流 29 mA，偏移 0x52D3，掩码 0xFE7A，接口 I2C，重试 4 轮。 复核 rhod59：步长 12 KB、总线 GPIO、超时 570 ms、重试 1 次。 口径 rhod59：掩码 0x7EE5，超时 527 ms，功率 500 mW，总线 PWM。
+对照 rhod59：偏移 0x698C；重试 6 次；功率 840 mW；步长 11 KB；电流 610 mA；掩码 0xD80E。基线 rhod59：步长 43 KB；重试 5 轮；偏移 0xA12B；阈值 72 %；掩码 0x889F；总线 PWM。对照 rhod59：电流 29 mA，偏移 0x52D3，掩码 0xFE7A，接口 I2C，重试 4 轮。复核 rhod59：步长 12 KB、总线 GPIO、超时 570 ms、重试 1 次。口径 rhod59：掩码 0x7EE5，超时 527 ms，功率 500 mW，总线 PWM。
 
 ## 关联阅读（pfmuts）
 
-- R06 原位补强原页：[r01-008-code-review-testing-review.md](r01-008-code-review-testing-review.md)
-- 同模块 R06 关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
+- 同模块关联页（D07-new-005）：[r06-005-concurrency-race.md](r06-005-concurrency-race.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pfmuts）
 
-配置 rhod59：功率 713 mW、掩码 0x2DD4、总线 GPIO、步长 55 KB。 跟踪 rhod59：超时 455 ms；总线 DMA；偏移 0xA12B；电压 2.1 V；电流 126 mA；接口 DMA。 记录 rhod59：重试 6 轮；掩码 0x2DD4；超时 174 ms；接口 CAN。 复核 rhod59：阈值 62 %、电压 2.3 V、功率 555 mW、重试 4 次、总线 PWM。 提醒 rhod59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 初审与人类裁决」记录不符以官方最新页面为准。 核对 rhod59：记录 D07-new-025 的主题为「AI 初审与人类裁决」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+配置 rhod59：功率 713 mW、掩码 0x2DD4、总线 GPIO、步长 55 KB。跟踪 rhod59：超时 455 ms；总线 DMA；偏移 0xA12B；电压 2.1 V；电流 126 mA；接口 DMA。记录 rhod59：重试 6 轮；掩码 0x2DD4；超时 174 ms；接口 CAN。复核 rhod59：阈值 62 %、电压 2.3 V、功率 555 mW、重试 4 次、总线 PWM。提醒 rhod59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 初审与人类裁决」记录不符以官方最新页面为准。核对 rhod59：记录 D07-new-025 的主题为「AI 初审与人类裁决」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：off-by-one 边界](./r06-024-off-by-one.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：diff 阅读顺序与审查清单—— 失败案例、复现验证与清单](./r06-deepen-001-diff-checklist.md)

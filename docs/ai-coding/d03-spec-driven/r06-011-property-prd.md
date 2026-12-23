@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：属性与变异测试 的PRD 与验收标准"
-description: "属性与变异测试 · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "property", "prd"]
+title: "规格驱动：属性与变异测试的PRD 与验收标准"
+description: "属性与变异测试 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：属性与变异测试 的PRD 与验收标准
+# 规格驱动：属性与变异测试的PRD 与验收标准
 
-复核 jhrc58：电压 3.0 V，总线 GPIO，功率 755 mW，重试 1 次，校验 0x3401。 示例 jhrc58：接口 GPIO；样本 104 条；校验 0x84F9；重试 4 轮；主题 属性与变异测试 · PRD 与验收标准。 口径 jhrc58：超时 468 ms，重试 1 次，时钟 229 MHz，频率 514 kHz，总线 CAN。
+复核 jhrc58：电压 3.0 V，总线 GPIO，功率 755 mW，重试 1 次，校验 0x3401。示例 jhrc58：接口 GPIO；样本 104 条；校验 0x84F9；重试 4 轮；主题属性与变异测试 · PRD 与验收标准。口径 jhrc58：超时 468 ms，重试 1 次，时钟 229 MHz，频率 514 kHz，总线 CAN。
 
 ## 适用范围与核验口径（ggrxoc）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 jhrc58：偏移 0x6DDD，电压 2.5 V，接口 PWM，重试 6 轮，频率 609 kHz。 归档 jhrc58：电压 2.5 V；样本 29 条；校验 0x84F9；超时 197 ms。 核对 jhrc58：时钟 236 MHz，阈值 59 %，超时 241 ms，步长 59 KB，接口 CAN。
+记录 jhrc58：偏移 0x6DDD，电压 2.5 V，接口 PWM，重试 6 轮，频率 609 kHz。归档 jhrc58：电压 2.5 V；样本 29 条；校验 0x84F9；超时 197 ms。核对 jhrc58：时钟 236 MHz，阈值 59 %，超时 241 ms，步长 59 KB，接口 CAN。
 
 ## 核心要点（8 条）（ggrxoc）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-011） |
 | `pytest -q -k property_prd --junitxml=reports/property-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-011） |
 
-验收 jhrc58：样本 73 条；重试 4 次；校验 0x84F9；偏移 0x9AC6；时钟 150 MHz；阈值 60 %。 记录 jhrc58：功率 252 mW、重试 4 次、时钟 203 MHz、步长 53 KB、接口 DMA、电流 828 mA。 验收 jhrc58：超时 429 ms；电压 2.8 V；频率 466 kHz；步长 33 KB；样本 106 组；校验 0x7383。
+验收 jhrc58：样本 73 条；重试 4 次；校验 0x84F9；偏移 0x9AC6；时钟 150 MHz；阈值 60 %。记录 jhrc58：功率 252 mW、重试 4 次、时钟 203 MHz、步长 53 KB、接口 DMA、电流 828 mA。验收 jhrc58：超时 429 ms；电压 2.8 V；频率 466 kHz；步长 33 KB；样本 106 组；校验 0x7383。
 
 ```markdown
 # 测试计划：属性与变异测试 · PRD 与验收标准（D03-new-011）
@@ -139,27 +138,31 @@ def test_acceptance_property_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000207B / 32 MHz / 133 ms / 3.3 V / 84% / 187 KB / R06-D03 / E0579 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000207B / 32 MHz / 133 ms / 3.3 V / 84% / 187 KB / E0579 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ggrxoc）
 
-验收 jhrc58：电压 3.5 V、温度 80 °C、频率 795 kHz、步长 51 KB。 对照 jhrc58：超时 95 ms、阈值 58 %、重试 5 轮、功率 241 mW、样本 76 组。 验收 jhrc58：频率 386 kHz，阈值 94 %，电压 3.5 V，电流 174 mA，步长 58 KB；命令 pytest --collect-only -q。
+验收 jhrc58：电压 3.5 V、温度 80 °C、频率 795 kHz、步长 51 KB。对照 jhrc58：超时 95 ms、阈值 58 %、重试 5 轮、功率 241 mW、样本 76 组。验收 jhrc58：频率 386 kHz，阈值 94 %，电压 3.5 V，电流 174 mA，步长 58 KB；命令 pytest --collect-only -q。
 
-基线 jhrc58：超时 395 ms；接口 UART；步长 9 B；电流 477 mA；频率 239 kHz；时钟 102 MHz。 基线 jhrc58：样本 77 份；超时 311 ms；温度 21 °C；校验 0xEC2C；频率 534 kHz；步长 6 KB。 配置 jhrc58：电压 3.0 V；温度 94 °C；频率 174 kHz；总线 CAN；样本 117 份。
+基线 jhrc58：超时 395 ms；接口 UART；步长 9 B；电流 477 mA；频率 239 kHz；时钟 102 MHz。基线 jhrc58：样本 77 份；超时 311 ms；温度 21 °C；校验 0xEC2C；频率 534 kHz；步长 6 KB。配置 jhrc58：电压 3.0 V；温度 94 °C；频率 174 kHz；总线 CAN；样本 117 份。
 
-样例 jhrc58：频率 291 kHz，时钟 231 MHz，校验 0x84F9，温度 19 °C，接口 DMA，样本 58 条。 样例 jhrc58：步长 17 KB；电流 188 mA；掩码 0xA898；功率 307 mW；超时 369 ms。 口径 jhrc58：校验 0x22E8；重试 8 轮；阈值 95 %；电压 3.2 V；频率 367 kHz。 验收 jhrc58：电流 701 mA、重试 8 次、步长 54 KB、接口 UART、偏移 0x5B66。 配置 jhrc58：样本 74 条；阈值 70 %；功率 638 mW；校验 0xEC2C；偏移 0x5B66。
+样例 jhrc58：频率 291 kHz，时钟 231 MHz，校验 0x84F9，温度 19 °C，接口 DMA，样本 58 条。样例 jhrc58：步长 17 KB；电流 188 mA；掩码 0xA898；功率 307 mW；超时 369 ms。口径 jhrc58：校验 0x22E8；重试 8 轮；阈值 95 %；电压 3.2 V；频率 367 kHz。验收 jhrc58：电流 701 mA、重试 8 次、步长 54 KB、接口 UART、偏移 0x5B66。配置 jhrc58：样本 74 条；阈值 70 %；功率 638 mW；校验 0xEC2C；偏移 0x5B66。
 
 ## 关联阅读（ggrxoc）
 
-- R06 配套深化页：[r06-deepen-011-property-prd.md](r06-deepen-011-property-prd.md)
-- 同模块 R06 关联页（D03-new-013）：[r06-013-property-contract.md](r06-013-property-contract.md)
+- 配套深化页：[r06-deepen-011-property-prd.md](r06-deepen-011-property-prd.md)
+- 同模块关联页（D03-new-013）：[r06-013-property-contract.md](r06-013-property-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ggrxoc）
 
-记录 jhrc58：阈值 70 %，电流 817 mA，电压 3.3 V，温度 43 °C，功率 627 mW，时钟 40 MHz。 示例 jhrc58：重试 6 轮；总线 UART；校验 0x84F9；电压 3.4 V；超时 439 ms；时钟 227 MHz。 样例 jhrc58：偏移 0x6DDD、掩码 0xF974、接口 I2C、校验 0xEC2C。 记录 jhrc58：步长 54 KB，电压 2.7 V，接口 SPI，超时 93 ms，样本 105 条，频率 533 kHz。 提醒 jhrc58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · PRD 与验收标准」记录不符以官方最新页面为准。 核对 jhrc58：记录 D03-new-011 的主题为「属性与变异测试 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+记录 jhrc58：阈值 70 %，电流 817 mA，电压 3.3 V，温度 43 °C，功率 627 mW，时钟 40 MHz。示例 jhrc58：重试 6 轮；总线 UART；校验 0x84F9；电压 3.4 V；超时 439 ms；时钟 227 MHz。样例 jhrc58：偏移 0x6DDD、掩码 0xF974、接口 I2C、校验 0xEC2C。记录 jhrc58：步长 54 KB，电压 2.7 V，接口 SPI，超时 93 ms，样本 105 条，频率 533 kHz。提醒 jhrc58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · PRD 与验收标准」记录不符以官方最新页面为准。核对 jhrc58：记录 D03-new-011 的主题为「属性与变异测试 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的测试计划与追踪](./r06-010-integration-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的ADR 决策记录](./r06-012-property-adr.md)

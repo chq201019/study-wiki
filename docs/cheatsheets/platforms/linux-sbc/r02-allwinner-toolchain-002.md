@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：OpenOCD/GDB 脚本（Allwinner H6（Orange Pi 3/One Plus） · R02-002）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：OpenOCD/GDB 脚本；适用 Allwinner H6（Orange Pi 3/One Plus） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：OpenOCD/GDB 脚本（Allwinner H6（Orange Pi 3/One Plus））"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：OpenOCD/GDB 脚本；适用 Allwinner H6（Orange Pi 3/One Plus） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/allwinner"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner H6（Orange Pi 3/One Plus） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：OpenOCD/GDB 脚本（Allwinner H6（Orange Pi 3/One Plus） · R02-002）
+# 全志 H3/H6/A64/D1 工具链命令速查表：OpenOCD/GDB 脚本（Allwinner H6（Orange Pi 3/One Plus））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H6（Orange Pi 3/One Plus））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner H6（Orange Pi 3/One Plus））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：ls /sys/class/pwm/；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先核实 dmesg | grep -i sunxi 的校验/回读选项；pinctrl 设置冲突导致引脚无输出（DT 中同一引脚功能重复） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：深度 suspend 支持因板/内核而异，先 `cat /sys/power/state` 核实；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 ls /sys/class/pwm/ 或外接电流表复验各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定 与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；依据 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（OpenOCD/GDB 脚本） | `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` | Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | R02-002 焦点: gpioinfo；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `cat /sys/kernel/debug/pinctrl/*/pinmux-pins` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-002 焦点: gpioinfo；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `ls /sys/class/pwm/` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-002 焦点: gpioinfo；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `echo 0 > /sys/class/pwm/pwmchip0/export` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-002 焦点: gpioinfo；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `cat /sys/class/thermal/thermal_zone0/temp` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-002 焦点: gpioinfo；接线按板级原理图 |
+| 版本/环境排查（OpenOCD/GDB 脚本） | `dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts` | Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | 焦点: gpioinfo；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `cat /sys/kernel/debug/pinctrl/*/pinmux-pins` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: gpioinfo；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `ls /sys/class/pwm/` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: gpioinfo；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `echo 0 > /sys/class/pwm/pwmchip0/export` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: gpioinfo；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `cat /sys/class/thermal/thermal_zone0/temp` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: gpioinfo；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# 全志 H3/H6/A64/D1 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: Allwinner H6（Orange Pi 3/One Plus） | SDK: Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | 核验: 2026-12-16
 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/*/pinmux-pins
@@ -74,7 +72,7 @@ echo 0 > /sys/class/pwm/pwmchip0/export
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Allwinner H6（Orange Pi 3/One Plus） 的「OpenOCD/GDB 脚本」查验清单复核 gpioinfo 与 gpioset -c gpiochip0 6=1，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Allwinner H6（Orange Pi 3/One Plus） 的「OpenOCD/GDB 脚本」查验清单复核 gpioinfo 与 gpioset -c gpiochip0 6=1，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ echo 0 > /sys/class/pwm/pwmchip0/export
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（Allwinner H6（Orange Pi 3/One Plus））：围绕「OpenOCD/GDB 脚本」在 gpioinfo 上搭建最小复验，记录 `gpioget -c gpiochip0 6` 的输出，并查验 `Pn_INT_CFG/INT_CTL/INT_STA/INT_DEB（中断）` 的读回值。
-- 任务 B：以 gpioset -c gpiochip0 6=1 作交叉复核，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `PIO 端口中断（PA/PC/PD/PE/PF/PG/PL）` 复核周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 gpioset -c gpiochip0 6=1 作交叉复核，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `PIO 端口中断（PA/PC/PD/PE/PF/PG/PL）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「watchdog 重启（未喂狗或默认启用）」边界场景，按本篇定位步骤排查并用 `gpiomon -c gpiochip0 6` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner H6（Orange Pi 3/One Plus）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 Allwinner H6（Orange Pi 3/One Plus）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H6（Orange Pi 3/One Plus）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner H6（Orange Pi 3/One Plus）
 # 主题: OpenOCD/GDB 脚本 | 焦点: gpioinfo
 cat /sys/kernel/debug/pinctrl/*/pinmux-pins
 ls /sys/class/pwm/
 echo 0 > /sys/class/pwm/pwmchip0/export
 cat /sys/class/thermal/thermal_zone0/temp
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-allwinner-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-toolchain-003.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：CMake/Kconfig 配置（Allwin](./r02-allwinner-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：USB/串口设备权限排查（Allwinner](./r02-allwinner-toolchain-003.md)

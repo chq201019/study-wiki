@@ -1,18 +1,16 @@
 ---
-title: "STM32L5 错误码速查表：定时器/PWM 无输出（Nucleo-L552ZE-Q · R02-004）"
-description: "STM32L5 错误码速查表：定时器/PWM 无输出；适用 Nucleo-L552ZE-Q 与 STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L5 错误码速查表：定时器/PWM 无输出（Nucleo-L552ZE-Q）"
+description: "STM32L5 错误码速查表：定时器/PWM 无输出；适用 Nucleo-L552ZE-Q 与 STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-l5"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-l5"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L5 / Nucleo-L552ZE-Q / STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L5 错误码速查表：定时器/PWM 无输出（Nucleo-L552ZE-Q · R02-004）
+# STM32L5 错误码速查表：定时器/PWM 无输出（Nucleo-L552ZE-Q）
 
-> **适用型号/版本**：STM32L5（代表：Nucleo-L552ZE-Q）｜ **SDK/工具链**：STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32L5（代表：Nucleo-L552ZE-Q）｜ **SDK/工具链**：STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,9 +36,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **定时器/PWM 无输出｜错误域与排查总览**：STM32L5（Nucleo-L552ZE-Q）在 STM32CubeL5 v1.6.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本表以 EXTI 中断不进（端口选择未配或 NVIC 未使能） 与 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 为入口，结合本页版本手册定位。
+1. **定时器/PWM 无输出｜错误域与排查总览**：STM32L5（Nucleo-L552ZE-Q）在 STM32CubeL5 v1.6.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本表以 EXTI 中断不进（端口选择未配或 NVIC 未使能） 与 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错为入口，结合本页版本手册定位。
 2. **定时器/PWM 无输出 / 典型错误与触发条件**：EXTI 中断不进（端口选择未配或 NVIC 未使能）；TIM1/TIM8 PWM 无输出（BDTR.MOE=0）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
-3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 与 IWDG 复位（喂狗超时） 的设置是否与目标系列匹配；GPIOA_OTYPER、TIM1_ARR 与 EXTI2 标志位需回读；查验外设时钟/复位、引脚复用与启动设置。
+3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错与 IWDG 复位（喂狗超时） 的设置是否与目标系列匹配；GPIOA_OTYPER、TIM1_ARR 与 EXTI2 标志位需回读；查验外设时钟/复位、引脚复用与启动设置。
 4. **定位命令与日志（定时器/PWM 无输出）**：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；cmake --build build --target firmware；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **定时器/PWM 无输出｜修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设定方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **定时器/PWM 无输出 / 中断相关错误边界**：EXTI 线按安全属性路由；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：Stop 模式 SRAM 保持与唤醒源可配；唤醒失败比对唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发复核清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：切勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新测试 TIM1/TIM8 PWM 无输出（BDTR.MOE=0） 是否仍存在、openocd -f interface/stlink.cfg -f target/stm32l5x.cfg 工具参数是否变化，并对比修改前后寄存器读值。
-12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 ST STM32L5 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeL5 v1.6.x HAL/LL Drivers Documentation；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新测试 TIM1/TIM8 PWM 无输出（BDTR.MOE=0） 是否仍存在、openocd -f interface/stlink.cfg -f target/stm32l5x.cfg 工具参数是否变化，并对比修改前后寄存器读值。
+12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 ST STM32L5 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeL5 v1.6.x HAL/LL Drivers Documentation；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| EXTI 中断不进（端口选择未配或 NVIC 未使能） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_OTYPER 与日志；EXTI2 | 先复核时钟/复位；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
-| TIM1/TIM8 PWM 无输出（BDTR.MOE=0） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_OSPEEDR 与日志；EXTI3 | 回读状态寄存器；参考 cmake --build build --target firmware |
-| LPTIM 不计数（LSE/LSI 未就绪） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_PUPDR 与日志；EXTI4 | 复核引脚复用；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；EXTI9_5 | 清标志后重测；参考 openocd -f interface/stlink.cfg -f target/stm32l5x.cfg |
-| RCC 外设时钟未使能，寄存器写入无效 | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_BSRR 与日志；EXTI15_10 | 对照勘误表；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
+| EXTI 中断不进（端口选择未配或 NVIC 未使能） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_OTYPER 与日志；EXTI2 | 先复核时钟/复位；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
+| TIM1/TIM8 PWM 无输出（BDTR.MOE=0） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_OSPEEDR 与日志；EXTI3 | 回读状态寄存器；参考 cmake --build build --target firmware |
+| LPTIM 不计数（LSE/LSI 未就绪） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_PUPDR 与日志；EXTI4 | 复核引脚复用；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；EXTI9_5 | 清标志后重测；参考 openocd -f interface/stlink.cfg -f target/stm32l5x.cfg |
+| RCC 外设时钟未使能，寄存器写入无效 | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_BSRR 与日志；EXTI15_10 | 对照勘误表；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L5 HAL · STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x · Nucleo-L552ZE-Q · R02-004
+/* STM32Cube STM32L5 HAL · STM32CubeL5 v1.6.x / HAL v1.6.x / LL v1.6.x · Nucleo-L552ZE-Q · 
  * 主题: 定时器/PWM 无输出 | 焦点: Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 */
 #include "stm32l5xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32L5（Nucleo-L552ZE-Q）的「定时器/PWM 无输出」场景，先锁定焦点资源 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 与 IWDG 复位（喂狗超时），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32L5（Nucleo-L552ZE-Q）的「定时器/PWM 无输出」场景，先锁定焦点资源 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错与 IWDG 复位（喂狗超时），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
-- 任务 A（Nucleo-L552ZE-Q）：围绕「定时器/PWM 无输出」在 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错 上搭建最小测试，记录 `cmake --build build --target firmware` 的输出，并查验 `GPIOA_MODER` 的读回值。
-- 任务 B：以 IWDG 复位（喂狗超时） 作交叉查验，对照 `TIM1_PSC` 与 `TIMx_UP` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 A（Nucleo-L552ZE-Q）：围绕「定时器/PWM 无输出」在 Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错上搭建最小测试，记录 `cmake --build build --target firmware` 的输出，并查验 `GPIOA_MODER` 的读回值。
+- 任务 B：以 IWDG 复位（喂狗超时） 作交叉查验，对照 `TIM1_PSC` 与 `TIMx_UP` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIO 安全属性设定错误导致非安全代码访问失败」边界场景，按本篇定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32l5x.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-L552ZE-Q｜SDK STM32CubeL5 v1.6.x｜文档 ST STM32L552xx/L562xx Reference Manual（RM0434 系列文档，GPIO/EXTI/NVIC/TIM/RCC/PWR）/ STM32L5 系列数据手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-L552ZE-Q｜SDK STM32CubeL5 v1.6.x｜文档 ST STM32L552xx/L562xx Reference Manual（RM0434 系列文档，GPIO/EXTI/NVIC/TIM/RCC/PWR）/ STM32L5 系列数据手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32L5 | Nucleo-L552ZE-Q
+#  复核命令单 | STM32L5 | Nucleo-L552ZE-Q
 # 主题: 定时器/PWM 无输出 | 焦点: Stop 唤醒后时钟仍为 MSI 导致 UART 波特率错
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-l5-error-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l5-error-001.md)
+
+---
+
+**上一篇**：[STM32L5 错误码速查表：中断不进与中断风暴（STM32L552CET6](./r02-stm32-l5-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L5 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM3](./r02-stm32-l5-periph-001.md)

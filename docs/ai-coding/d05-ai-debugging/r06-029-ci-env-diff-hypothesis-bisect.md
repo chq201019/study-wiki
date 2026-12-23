@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：CI 环境差异 的假设迭代与二分定位"
-description: "CI 环境差异 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "ci-env-diff", "hypothesis-bisect"]
+title: "AI 辅助调试：CI 环境差异的假设迭代与二分定位"
+description: "CI 环境差异 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "ci-env-diff", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：CI 环境差异 的假设迭代与二分定位
+# AI 辅助调试：CI 环境差异的假设迭代与二分定位
 
-跟踪 ypri35：掩码 0x3A56、电流 76 mA、步长 11 KB、总线 CAN、超时 405 ms、频率 615 kHz。 核对 ypri35：功率 599 mW，频率 269 kHz，总线 I2C，接口 UART，阈值 57 %，温度 49 °C；主题 CI 环境差异 · 假设迭代与二分定位。 记录 ypri35：阈值 56 %、样本 115 条、时钟 78 MHz、步长 52 B、电流 499 mA。
+跟踪 ypri35：掩码 0x3A56、电流 76 mA、步长 11 KB、总线 CAN、超时 405 ms、频率 615 kHz。核对 ypri35：功率 599 mW，频率 269 kHz，总线 I2C，接口 UART，阈值 57 %，温度 49 °C；主题 CI 环境差异 · 假设迭代与二分定位。记录 ypri35：阈值 56 %、样本 115 条、时钟 78 MHz、步长 52 B、电流 499 mA。
 
 ## 适用范围与核验口径（mzdzti）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 ypri35：接口 I2C；温度 36 °C；电压 2.2 V；阈值 82 %；超时 526 ms。 核对 ypri35：接口 PWM；总线 I2C；时钟 182 MHz；重试 6 轮。 示例 ypri35：校验 0xF3EA；样本 53 组；重试 6 轮；偏移 0xEF91。
+验收 ypri35：接口 I2C；温度 36 °C；电压 2.2 V；阈值 82 %；超时 526 ms。核对 ypri35：接口 PWM；总线 I2C；时钟 182 MHz；重试 6 轮。示例 ypri35：校验 0xF3EA；样本 53 组；重试 6 轮；偏移 0xEF91。
 
 ## 核心要点（8 条）（mzdzti）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-029） |
 | `pytest -q -k ci_env_diff_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-029） |
 
-样例 ypri35：阈值 70 %，步长 23 KB，样本 24 份，偏移 0xEF91，超时 161 ms。 核对 ypri35：校验 0xF3EA、样本 33 组、接口 I2C、重试 5 轮、温度 67 °C、总线 I2C。 配置 ypri35：电流 154 mA、频率 530 kHz、总线 I2C、步长 57 B、校验 0x0C02、时钟 238 MHz。
+样例 ypri35：阈值 70 %，步长 23 KB，样本 24 份，偏移 0xEF91，超时 161 ms。核对 ypri35：校验 0xF3EA、样本 33 组、接口 I2C、重试 5 轮、温度 67 °C、总线 I2C。配置 ypri35：电流 154 mA、频率 530 kHz、总线 I2C、步长 57 B、校验 0x0C02、时钟 238 MHz。
 
 ```python
 # 主题：CI 环境差异 · 假设迭代与二分定位（D05-new-029）
@@ -142,27 +141,30 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006043 / 64 MHz / 77 ms / 3.3 V / 93% / 131 KB / R06-D05 / E0728 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006043 / 64 MHz / 77 ms / 3.3 V / 93% / 131 KB / E0728 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mzdzti）
 
-配置 ypri35：重试 2 轮；接口 I2C；偏移 0x68DC；总线 CAN。 对照 ypri35：阈值 75 %、偏移 0x2177、时钟 115 MHz、总线 CAN。 复核 ypri35：接口 I2C、功率 870 mW、超时 91 ms、电压 3.0 V、阈值 67 %；命令 pytest -q -x --tb=short。
+配置 ypri35：重试 2 轮；接口 I2C；偏移 0x68DC；总线 CAN。对照 ypri35：阈值 75 %、偏移 0x2177、时钟 115 MHz、总线 CAN。复核 ypri35：接口 I2C、功率 870 mW、超时 91 ms、电压 3.0 V、阈值 67 %；命令 pytest -q -x --tb=short。
 
-配置 ypri35：功率 603 mW；电压 3.4 V；频率 668 kHz；掩码 0x7864；重试 5 次。 归档 ypri35：电压 2.2 V、重试 3 轮、偏移 0x68DC、样本 105 组、功率 256 mW。 复核 ypri35：校验 0xF3EA；样本 70 条；步长 21 KB；功率 405 mW；阈值 59 %。
+配置 ypri35：功率 603 mW；电压 3.4 V；频率 668 kHz；掩码 0x7864；重试 5 次。归档 ypri35：电压 2.2 V、重试 3 轮、偏移 0x68DC、样本 105 组、功率 256 mW。复核 ypri35：校验 0xF3EA；样本 70 条；步长 21 KB；功率 405 mW；阈值 59 %。
 
-跟踪 ypri35：接口 DMA，阈值 87 %，步长 4 B，重试 4 轮，时钟 56 MHz，频率 55 kHz。 归档 ypri35：偏移 0x0A38，接口 UART，时钟 143 MHz，掩码 0x7864，阈值 68 %。 配置 ypri35：时钟 187 MHz；超时 343 ms；重试 2 次；频率 354 kHz；掩码 0x4DB8；总线 CAN。 跟踪 ypri35：阈值 94 %；温度 86 °C；总线 CAN；掩码 0x7864；超时 594 ms。 对照 ypri35：温度 17 °C，偏移 0x2177，阈值 88 %，电压 2.4 V，接口 UART，校验 0x9927。
+跟踪 ypri35：接口 DMA，阈值 87 %，步长 4 B，重试 4 轮，时钟 56 MHz，频率 55 kHz。归档 ypri35：偏移 0x0A38，接口 UART，时钟 143 MHz，掩码 0x7864，阈值 68 %。配置 ypri35：时钟 187 MHz；超时 343 ms；重试 2 次；频率 354 kHz；掩码 0x4DB8；总线 CAN。跟踪 ypri35：阈值 94 %；温度 86 °C；总线 CAN；掩码 0x7864；超时 594 ms。对照 ypri35：温度 17 °C，偏移 0x2177，阈值 88 %，电压 2.4 V，接口 UART，校验 0x9927。
 
 ## 关联阅读（mzdzti）
 
-- R06 原位补强原页：[r01-006-debugging-driver.md](r01-006-debugging-driver.md)
-- 同模块 R06 关联页（D05-new-002）：[r06-002-unit-fail-hypothesis-bisect.md](r06-002-unit-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-new-002）：[r06-002-unit-fail-hypothesis-bisect.md](r06-002-unit-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mzdzti）
 
-配置 ypri35：阈值 81 %，接口 PWM，频率 459 kHz，温度 47 °C。 复核 ypri35：步长 36 B；总线 CAN；温度 27 °C；时钟 30 MHz；功率 446 mW；电流 337 mA。 验收 ypri35：频率 269 kHz、时钟 132 MHz、温度 57 °C、电流 145 mA、掩码 0x4DB8、重试 6 次。 验收 ypri35：样本 30 条；功率 65 mW；超时 334 ms；时钟 208 MHz；阈值 67 %；电流 55 mA。 提醒 ypri35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 环境差异 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 ypri35：记录 D05-new-029 的主题为「CI 环境差异 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+配置 ypri35：阈值 81 %，接口 PWM，频率 459 kHz，温度 47 °C。复核 ypri35：步长 36 B；总线 CAN；温度 27 °C；时钟 30 MHz；功率 446 mW；电流 337 mA。验收 ypri35：频率 269 kHz、时钟 132 MHz、温度 57 °C、电流 145 mA、掩码 0x4DB8、重试 6 次。验收 ypri35：样本 30 条；功率 65 mW；超时 334 ms；时钟 208 MHz；阈值 67 %；电流 55 mA。提醒 ypri35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 环境差异 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 ypri35：记录 D05-new-029 的主题为「CI 环境差异 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：CI 环境差异的最小复现已观测证据](./r06-028-ci-env-diff-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：CI 环境差异的调试上下文打包与修复验证](./r06-030-ci-env-diff-context-pack.md)

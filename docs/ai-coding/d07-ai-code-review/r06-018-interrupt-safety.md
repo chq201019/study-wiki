@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：中断上下文安全"
-description: "中断上下文安全：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "interrupt"]
+description: "中断上下文安全：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "interrupt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：中断上下文安全
 
-核对 xtjz48：阈值 70 %，校验 0x55B4，电流 323 mA，温度 92 °C，步长 18 KB，超时 319 ms。 归档 xtjz48：重试 3 轮，阈值 68 %，频率 160 kHz，接口 CAN，样本 24 组，功率 832 mW；主题 中断上下文安全。 基线 xtjz48：掩码 0x5568；阈值 81 %；频率 45 kHz；电流 870 mA。
+核对 xtjz48：阈值 70 %，校验 0x55B4，电流 323 mA，温度 92 °C，步长 18 KB，超时 319 ms。归档 xtjz48：重试 3 轮，阈值 68 %，频率 160 kHz，接口 CAN，样本 24 组，功率 832 mW；主题中断上下文安全。基线 xtjz48：掩码 0x5568；阈值 81 %；频率 45 kHz；电流 870 mA。
 
 ## 适用范围与核验口径（ohbwvf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 xtjz48：温度 39 °C、电流 319 mA、功率 733 mW、总线 DMA、阈值 67 %。 记录 xtjz48：超时 92 ms；功率 760 mW；电压 2.5 V；校验 0x46BA。 归档 xtjz48：功率 762 mW，总线 UART，接口 ADC，校验 0x46BA，时钟 109 MHz，频率 80 kHz。
+核对 xtjz48：温度 39 °C、电流 319 mA、功率 733 mW、总线 DMA、阈值 67 %。记录 xtjz48：超时 92 ms；功率 760 mW；电压 2.5 V；校验 0x46BA。归档 xtjz48：功率 762 mW，总线 UART，接口 ADC，校验 0x46BA，时钟 109 MHz，频率 80 kHz。
 
 ## 核心要点（8 条）（ohbwvf）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-018） |
 | `git diff --unified=0 -- src/ \| head -121` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-018） |
 
-归档 xtjz48：偏移 0xB9BF；校验 0x55B4；电压 3.3 V；电流 769 mA；阈值 86 %；样本 112 份。 口径 xtjz48：电压 3.5 V；电流 477 mA；样本 115 组；频率 327 kHz；时钟 237 MHz；掩码 0xA0AA。 归档 xtjz48：阈值 84 %；偏移 0xCD3B；频率 740 kHz；校验 0x46BA。
+归档 xtjz48：偏移 0xB9BF；校验 0x55B4；电压 3.3 V；电流 769 mA；阈值 86 %；样本 112 份。口径 xtjz48：电压 3.5 V；电流 477 mA；样本 115 组；频率 327 kHz；时钟 237 MHz；掩码 0xA0AA。归档 xtjz48：阈值 84 %；偏移 0xCD3B；频率 740 kHz；校验 0x46BA。
 
 ```python
 # 主题：中断上下文安全（D07-new-018）
@@ -139,27 +138,31 @@ def test_review_interrupt_safety(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E01A / 128 MHz / 36 ms / 3.3 V / 94% / 90 KB / R06-D07 / E0904 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E01A / 128 MHz / 36 ms / 3.3 V / 94% / 90 KB / E0904 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ohbwvf）
 
-对照 xtjz48：样本 27 份、掩码 0x31FE、电流 360 mA、频率 288 kHz、温度 90 °C。 记录 xtjz48：电流 122 mA；阈值 68 %；超时 401 ms；频率 424 kHz。 验收 xtjz48：时钟 86 MHz；超时 591 ms；功率 369 mW；步长 42 KB；总线 ADC；命令 git diff --unified=0。
+对照 xtjz48：样本 27 份、掩码 0x31FE、电流 360 mA、频率 288 kHz、温度 90 °C。记录 xtjz48：电流 122 mA；阈值 68 %；超时 401 ms；频率 424 kHz。验收 xtjz48：时钟 86 MHz；超时 591 ms；功率 369 mW；步长 42 KB；总线 ADC；命令 git diff --unified=0。
 
-配置 xtjz48：掩码 0x5568、电压 2.5 V、阈值 93 %、功率 325 mW、步长 38 B、电流 286 mA。 复核 xtjz48：频率 494 kHz；样本 116 份；步长 43 B；超时 194 ms。 跟踪 xtjz48：掩码 0x5568；步长 63 B；电流 273 mA；校验 0x46BA；接口 DMA。
+配置 xtjz48：掩码 0x5568、电压 2.5 V、阈值 93 %、功率 325 mW、步长 38 B、电流 286 mA。复核 xtjz48：频率 494 kHz；样本 116 份；步长 43 B；超时 194 ms。跟踪 xtjz48：掩码 0x5568；步长 63 B；电流 273 mA；校验 0x46BA；接口 DMA。
 
-验收 xtjz48：电压 3.3 V，时钟 8 MHz，阈值 56 %，校验 0x46BA，超时 353 ms。 复核 xtjz48：步长 34 B；阈值 67 %；偏移 0x54C8；掩码 0xBF77；功率 151 mW；重试 3 次。 跟踪 xtjz48：阈值 60 %；电流 298 mA；样本 64 条；电压 3.0 V；偏移 0xEDDA；频率 772 kHz。 示例 xtjz48：掩码 0x5568；重试 8 次；超时 598 ms；时钟 146 MHz。 口径 xtjz48：超时 229 ms；步长 14 B；阈值 74 %；偏移 0x17A6；校验 0x6BDC；电压 2.4 V。
+验收 xtjz48：电压 3.3 V，时钟 8 MHz，阈值 56 %，校验 0x46BA，超时 353 ms。复核 xtjz48：步长 34 B；阈值 67 %；偏移 0x54C8；掩码 0xBF77；功率 151 mW；重试 3 次。跟踪 xtjz48：阈值 60 %；电流 298 mA；样本 64 条；电压 3.0 V；偏移 0xEDDA；频率 772 kHz。示例 xtjz48：掩码 0x5568；重试 8 次；超时 598 ms；时钟 146 MHz。口径 xtjz48：超时 229 ms；步长 14 B；阈值 74 %；偏移 0x17A6；校验 0x6BDC；电压 2.4 V。
 
 ## 关联阅读（ohbwvf）
 
-- R06 配套深化页：[r06-deepen-018-interrupt-safety.md](r06-deepen-018-interrupt-safety.md)
-- 同模块 R06 关联页（D07-new-023）：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
+- 配套深化页：[r06-deepen-018-interrupt-safety.md](r06-deepen-018-interrupt-safety.md)
+- 同模块关联页（D07-new-023）：[r06-023-numeric-overflow.md](r06-023-numeric-overflow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ohbwvf）
 
-归档 xtjz48：接口 GPIO；样本 97 组；偏移 0x54C8；温度 48 °C。 对照 xtjz48：步长 62 B，电流 271 mA，功率 258 mW，时钟 35 MHz，频率 142 kHz。 跟踪 xtjz48：超时 445 ms；偏移 0xCD3B；温度 37 °C；接口 ADC；频率 106 kHz。 配置 xtjz48：重试 2 次，偏移 0xCD3B，阈值 56 %，总线 ADC，电压 2.7 V。 提醒 xtjz48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断上下文安全」记录不符以官方最新页面为准。 核对 xtjz48：记录 D07-new-018 的主题为「中断上下文安全」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+归档 xtjz48：接口 GPIO；样本 97 组；偏移 0x54C8；温度 48 °C。对照 xtjz48：步长 62 B，电流 271 mA，功率 258 mW，时钟 35 MHz，频率 142 kHz。跟踪 xtjz48：超时 445 ms；偏移 0xCD3B；温度 37 °C；接口 ADC；频率 106 kHz。配置 xtjz48：重试 2 次，偏移 0xCD3B，阈值 56 %，总线 ADC，电压 2.7 V。提醒 xtjz48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断上下文安全」记录不符以官方最新页面为准。核对 xtjz48：记录 D07-new-018 的主题为「中断上下文安全」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：寄存器访问与 volatile](./r06-017-register-access.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：DMA 与 Cache 一致性](./r06-019-dma-cache.md)

@@ -1,9 +1,8 @@
 ---
 title: "评审与合并门禁——面向RTOS 网络崩溃的操作与验收"
-description: "定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r05", "团队流程与治理", "新写", "rtos-net-crash", "topic/rtos"]
+description: "定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4 (Cortex-M4F, FreeRTOS) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "rtos-net-crash", "topic/rtos"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,14 +16,14 @@ sources:
 
 # 评审与合并门禁——面向RTOS 网络崩溃的操作与验收
 
-「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D16-new-003）。 本页按 评审与合并门禁 组织：验收命令为 `git diff --check && pytest -q`，通过标准为「必过检查全部生效」，核验日期 2026-12-16；算例口径 种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。
+「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D16-new-003）。本页按评审与合并门禁组织：验收命令为 `git diff --check && pytest -q`，通过标准为「必过检查全部生效」，核验日期 2026-12-16；算例口径种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。
 
 ## 工程锚点表：评审与合并门禁——面向RTOS…（D16-new-003）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 联网任务 HardFault/竞态/栈溢出 · 记录 D16-new-003 |
-| 主题焦点 | 定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据；结合 联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4… · 记录 D16-new-003 |
+| 主题焦点 | 定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据；结合联网任务 HardFault/竞态/栈溢出（ESP32-S3 (Xtensa LX7, FreeRTOS) / STM32G4… · 记录 D16-new-003 |
 | 关键参数/锚点 | 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… · 记录 D16-new-003 |
 | 寄存器/环境/约束 | Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED… · 记录 D16-new-003 |
 | 主验证命令 | `git diff --check && pytest -q` · 记录 D16-new-003 |
@@ -55,40 +54,40 @@ sources:
 - **事实 5：** Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D16-new-003）
 - **事实 6：** Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D16-new-003）
 - **事实 7：** CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D16-new-003）
-- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D16-new-003）
-- **事实 9：** 定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D16-new-003）
+- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D16-new-003）
+- **事实 9：** 定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D16-new-003）
 - **事实 10：** 种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）（D16-new-003）
 
 ## 对象拆解与边界：评审与合并门禁——面向RTOS…（D16-new-003）
 
-「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」是 D16-new-003 的核心记录：对象 联网任务 HardFault/竞态/栈溢出，方法 评审与合并门禁，所有数值均标注来源/测试条件，种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。（记录 S6462-7683/1） 事实依据来自 ESP-IDF Fatal Errors 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…。（记录 S6462-7683/2）
+「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」是 D16-new-003 的核心记录：对象联网任务 HardFault/竞态/栈溢出，方法评审与合并门禁，所有数值均标注来源/测试条件，种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。（记录 S6462-7683/1） 事实依据来自 ESP-IDF Fatal Errors 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…。（记录 S6462-7683/2）
 
-把以下内容写入 D16-new-003 的复现记录：CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D16-new-003）（S6462-7683）。 围绕 D16-new-003，定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D16-new-003）；该条对应记录编号 S6462-7683。 现场记录要点：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP tcpip_thread；socket 句柄所有权单线程；填写时附上 D16-new-003 与编号 S6462-7683。
+把以下内容写入 D16-new-003 的复现记录：CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D16-new-003）（S6462-7683）。围绕 D16-new-003，定义代码评审、AI 预审与提交门禁，覆盖网络协议/安全/测试证据：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D16-new-003）；该条对应记录编号 S6462-7683。现场记录要点：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP tcpip_thread；socket 句柄所有权单线程；填写时附上 D16-new-003 与编号 S6462-7683。
 
-从 联网任务 HardFault/竞态/栈溢出 的观测点出发，Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED；ESP32 异常打印 PC/EXCVADDR/Backtrace；D16-new-003 的复跑结果记入 S6462-7683。 结合 联网任务 HardFault/竞态/栈溢出 的现场条件，J-Link/ST-Link + gdb + addr2line + RTT/串口 + espcoredump + 电压跌落注入 + 任务水线统计；在 D16-new-003 中以 `git diff --check && pytest -q` 复验并登记 S6462-7683。 记录 D16-new-003/S6462-7683 的示例参数：110 B 帧、0xC1DE 校验、-67 dBm、4 s 退避、1182/342 token（USD 0.000765）（补充：见「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」）。
+从联网任务 HardFault/竞态/栈溢出的观测点出发，Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED；ESP32 异常打印 PC/EXCVADDR/Backtrace；D16-new-003 的复跑结果记入 S6462-7683。结合联网任务 HardFault/竞态/栈溢出的现场条件，J-Link/ST-Link + gdb + addr2line + RTT/串口 + espcoredump + 电压跌落注入 + 任务水线统计；在 D16-new-003 中以 `git diff --check && pytest -q` 复验并登记 S6462-7683。记录 D16-new-003/S6462-7683 的示例参数：110 B 帧、0xC1DE 校验、-67 dBm、4 s 退避、1182/342 token（USD 0.000765）（补充：见「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」）。
 
-如果 ESP-IDF Fatal Errors 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」）。（记录 S6462-7683/3） 最终交付包含：证据包、命令记录、种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765） 的预算说明、风险清单与验收签字。（记录 S6462-7683/4）
+如果 ESP-IDF Fatal Errors 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」）。（记录 S6462-7683/3） 最终交付包含：证据包、命令记录、种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765） 的预算说明、风险清单与验收签字。（记录 S6462-7683/4）
 
-在 D16-new-003 的核查（编号 S6462-7683）中，典型故障现象：任务卡死但看门狗未触发。 在 联网任务 HardFault/竞态/栈溢出 任务里，日志样例：Guru Meditation Error: Core 0 panic'ed (LoadProhibited). Exception was unhandled.，随后用 D16-new-003/S6462-7683 的记录对照预期。 本页证据要求写明：日志样例：Backtrace: 0x42012345:0x3fc91234 0x4200abcd:0x3fc91260，并据此记录 S6462-7683。 记录 D16-new-003/S6462-7683 的示例参数：110 B 帧、0xC1DE 校验、-67 dBm、4 s 退避、1182/342 token（USD 0.000765）（补充：见「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」）。
+在 D16-new-003 的核查（编号 S6462-7683）中，典型故障现象：任务卡死但看门狗未触发。在联网任务 HardFault/竞态/栈溢出任务里，日志样例：Guru Meditation Error: Core 0 panic'ed (LoadProhibited). Exception was unhandled.，随后用 D16-new-003/S6462-7683 的记录对照预期。本页证据要求写明：日志样例：Backtrace: 0x42012345:0x3fc91234 0x4200abcd:0x3fc91260，并据此记录 S6462-7683。记录 D16-new-003/S6462-7683 的示例参数：110 B 帧、0xC1DE 校验、-67 dBm、4 s 退避、1182/342 token（USD 0.000765）（补充：见「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」）。
 
-页面 D16-new-003 以 联网任务 HardFault/竞态/栈溢出 为中心，不做范围外改动；主线 评审与合并门禁，种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。（记录 S6462-7683/5） 本页 D16-new-003 的种子算例（S6462-7683）：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（USD 0.000765）。 完成后把本页 D16-new-003 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6462-7683/6）
+页面 D16-new-003 以联网任务 HardFault/竞态/栈溢出为中心，不做范围外改动；主线评审与合并门禁，种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。（记录 S6462-7683/5） 本页 D16-new-003 的种子算例（S6462-7683）：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（USD 0.000765）。完成后把本页 D16-new-003 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6462-7683/6）
 
-检查 D16-new-003 时不要漏掉：配置 CI 必过检查与分支保护；把它对应到编号 S6462-7683 的命令输出。 针对 评审与合并门禁 的落地：测试故意失败/缺证据的合并是否被阻止；把 D16-new-003 的判定结果写入 S6462-7683。 对 D16-new-003 而言，AI 预审结果仅作线索，需人工确认；阻断问题不可豁免除非记录风险与期限。（D16-new-003），这是后续判定与回归的依据（S6462-7683）。
+检查 D16-new-003 时不要漏掉：配置 CI 必过检查与分支保护；把它对应到编号 S6462-7683 的命令输出。针对评审与合并门禁的落地：测试故意失败/缺证据的合并是否被阻止；把 D16-new-003 的判定结果写入 S6462-7683。对 D16-new-003 而言，AI 预审结果仅作线索，需人工确认；阻断问题不可豁免除非记录风险与期限。（D16-new-003），这是后续判定与回归的依据（S6462-7683）。
 
 ## 交付要点（8 条）（D16-new-003）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `git diff --check && pytest -q` 的退出码/摘要，再决定是否修改配置或代码。 记录 D16-new-003：对象 联网任务 HardFault/竞态/栈溢出，方法 评审与合并门禁，验收命令 `git diff --check && pytest -q`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 review-gates，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算 种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765） 仅用于说明计算口径。 核验口径 D16-new-003：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `git diff --check && pytest -q` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D16-new-003：先执行 `git diff --check && pytest -q` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D16-new-003）：必过检查全部生效；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：用 --no-verify 绕过 hooks；次级风险：AI 预审当人工批准。两者都应写成反例/失败注入并加入回归集。 反例记录（D16-new-003）：用 --no-verify 绕过 hooks；次级风险 AI 预审当人工批准。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D16-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D16-new-003）：下次重跑 `git diff --check && pytest -q`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `git diff --check && pytest -q` 的退出码/摘要，再决定是否修改配置或代码。记录 D16-new-003：对象联网任务 HardFault/竞态/栈溢出，方法评审与合并门禁，验收命令 `git diff --check && pytest -q`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 review-gates，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765） 仅用于说明计算口径。核验口径 D16-new-003：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `git diff --check && pytest -q` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D16-new-003：先执行 `git diff --check && pytest -q` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D16-new-003）：必过检查全部生效；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：用 --no-verify 绕过 hooks；次级风险：AI 预审当人工批准。两者都应写成反例/失败注入并加入回归集。反例记录（D16-new-003）：用 --no-verify 绕过 hooks；次级风险 AI 预审当人工批准。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D16-new-003）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D16-new-003）：下次重跑 `git diff --check && pytest -q`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D16-new-003）
 
-以下命令按 联网任务 HardFault/竞态/栈溢出 与 评审与合并门禁 的路径改写后执行，输出与版本需保存到证据目录（记录 D16-new-003）。
+以下命令按联网任务 HardFault/竞态/栈溢出与评审与合并门禁的路径改写后执行，输出与版本需保存到证据目录（记录 D16-new-003）。
 
 ```bash
 git diff --check && pytest -q
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D16-new-003）
 
-- **误区 1：** 把「用 --no-verify 绕过 hooks」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D16-new-003）。 纠正：AI 预审当人工批准（记录 D16-new-003）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档 的适用版本/章节需与 联网任务 HardFault/竞态/栈溢出 匹配（D16-new-003）。 纠正：缺少测试/证据仍合并（记录 D16-new-003）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 AI 预审当人工批准，必须保留失败输出与 diff（D16-new-003）。 纠正：门禁过多导致普遍绕过（记录 D16-new-003）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765） 仅作口径说明，上板需仪器与环境记录（D16-new-003）。 纠正：网络回调中阻塞/递归导致栈溢出（记录 D16-new-003）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D16-new-003）。 纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D16-new-003）。
+- **误区 1：** 把「用 --no-verify 绕过 hooks」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D16-new-003）。纠正：AI 预审当人工批准（记录 D16-new-003）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档的适用版本/章节需与联网任务 HardFault/竞态/栈溢出匹配（D16-new-003）。纠正：缺少测试/证据仍合并（记录 D16-new-003）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 AI 预审当人工批准，必须保留失败输出与 diff（D16-new-003）。纠正：门禁过多导致普遍绕过（记录 D16-new-003）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6462 示例：帧长 110 B、CRC16=0xC1DE、RSSI -67 dBm、退避 4 s、输入约 1182 token/输出约 342 token（示例单价折算 USD 0.000765） 仅作口径说明，上板需仪器与环境记录（D16-new-003）。纠正：网络回调中阻塞/递归导致栈溢出（记录 D16-new-003）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D16-new-003）。纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D16-new-003）。
 
 ## 交付前自查（D16-new-003）
 
@@ -158,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 24 h 压力测试 0 HardFault（D16-new-003）
 - [ ] 所有任务水线 ≥25%（D16-new-003）
 - [ ] 已保存 `git diff --check && pytest -q` 的原始输出、退出码与版本/日期（2026-12-16）（D16-new-003）
-- [ ] 已核对 ESP-IDF Fatal Errors 文档 的适用版本/章节并标注来源（D16-new-003）
+- [ ] 已核对 ESP-IDF Fatal Errors 文档的适用版本/章节并标注来源（D16-new-003）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D16-new-003）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D16-new-003）
 
 ## 相关条目（D16-new-003）
 
-- R05 配套深化页：[r05-deepen-003-review-gates-upgrade-regression.md](r05-deepen-003-review-gates-upgrade-regression.md)
+- 配套深化页：[r05-deepen-003-review-gates-upgrade-regression.md](r05-deepen-003-review-gates-upgrade-regression.md)
 - 同模块关联：[r05-006-task-assignment.md](r05-006-task-assignment.md)
 - 跨模块阅读 D19：[r05-001-eval-set-design.md](../d19-evaluation-improvement/r05-001-eval-set-design.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D16-new-003）
 
-以下来源用于「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」R05 口径核对（记录 D16-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「评审与合并门禁——面向RTOS 网络崩溃的操作与验收」 口径核对（记录 D16-new-003），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Fatal Errors 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D16-new-003）
 - ESP-IDF Core Dump 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D16-new-003）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - ESP-IDF 看门狗文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D16-new-003）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D16-new-003）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D16-new-003）
+
+---
+
+**上一篇**：[以太网 PHY/RJ45 链路与 RMII场景下的抓包数据管理](./r05-002-pcap-data-management.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[专题：分支与 Worktree 协作策略（BLE GATT）](./r05-004-branch-worktree-policy.md)

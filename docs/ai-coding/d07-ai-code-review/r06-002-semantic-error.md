@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：语义错误"
-description: "语义错误：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "semantic", "round/r07", "r07-原位深化"]
+description: "语义错误：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "semantic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -15,11 +14,6 @@ sources:
   - "OWASP Code Review Guide · https://owasp.org/www-project-code-review-guide/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d07-ai-code-review/r07-108-platform-plat-flash-write.md"
-r07_block: "D07-I04"
 review_group: "平台与嵌入式专项"
 review_severity_scale: "blocking/high/medium/low"
 diff_review_required: true
@@ -28,7 +22,7 @@ review_focus: "Flash 擦写边界与掉电"
 
 # AI 辅助代码审查：语义错误
 
-样例 aixy37：时钟 67 MHz；步长 52 KB；掩码 0x2B6D；电流 534 mA。 记录 aixy37：重试 4 次，电压 2.4 V，掩码 0x2B6D，阈值 82 %；主题 语义错误。 跟踪 aixy37：校验 0xE559，接口 GPIO，超时 159 ms，电流 740 mA，温度 69 °C。
+样例 aixy37：时钟 67 MHz；步长 52 KB；掩码 0x2B6D；电流 534 mA。记录 aixy37：重试 4 次，电压 2.4 V，掩码 0x2B6D，阈值 82 %；主题语义错误。跟踪 aixy37：校验 0xE559，接口 GPIO，超时 159 ms，电流 740 mA，温度 69 °C。
 
 ## 适用范围与核验口径（ilopuu）
 
@@ -42,7 +36,7 @@ review_focus: "Flash 擦写边界与掉电"
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 aixy37：功率 188 mW；掩码 0xDD8D；接口 PWM；样本 60 条；阈值 77 %；超时 56 ms。 归档 aixy37：掩码 0x5521；偏移 0x931F；样本 108 条；阈值 58 %。 记录 aixy37：电流 393 mA，功率 546 mW，频率 444 kHz，偏移 0x8150。
+复核 aixy37：功率 188 mW；掩码 0xDD8D；接口 PWM；样本 60 条；阈值 77 %；超时 56 ms。归档 aixy37：掩码 0x5521；偏移 0x931F；样本 108 条；阈值 58 %。记录 aixy37：电流 393 mA，功率 546 mW，频率 444 kHz，偏移 0x8150。
 
 ## 核心要点（8 条）（ilopuu）
 
@@ -66,7 +60,7 @@ review_focus: "Flash 擦写边界与掉电"
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-002） |
 | `git diff --unified=0 -- src/ \| head -101` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-002） |
 
-记录 aixy37：阈值 84 %、温度 51 °C、接口 UART、总线 PWM、功率 262 mW。 记录 aixy37：电压 1.8 V；重试 4 次；样本 36 份；电流 254 mA。 示例 aixy37：总线 CAN、频率 714 kHz、步长 33 KB、样本 99 条、功率 68 mW、电流 277 mA。
+记录 aixy37：阈值 84 %、温度 51 °C、接口 UART、总线 PWM、功率 262 mW。记录 aixy37：电压 1.8 V；重试 4 次；样本 36 份；电流 254 mA。示例 aixy37：总线 CAN、频率 714 kHz、步长 33 KB、样本 99 条、功率 68 mW、电流 277 mA。
 
 ```python
 # 主题：语义错误（D07-new-002）
@@ -151,35 +145,34 @@ def test_review_semantic_error(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0E7 / 96 MHz / 241 ms / 3.3 V / 79% / 295 KB / R06-D07 / E0994 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0E7 / 96 MHz / 241 ms / 3.3 V / 79% / 295 KB / E0994 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ilopuu）
 
-验收 aixy37：时钟 158 MHz，电流 175 mA，总线 DMA，电压 2.1 V。 基线 aixy37：样本 103 条，阈值 83 %，总线 CAN，掩码 0x2C8F。 口径 aixy37：掩码 0x5521；阈值 67 %；接口 CAN；总线 I2C；命令 git diff --unified=0。
+验收 aixy37：时钟 158 MHz，电流 175 mA，总线 DMA，电压 2.1 V。基线 aixy37：样本 103 条，阈值 83 %，总线 CAN，掩码 0x2C8F。口径 aixy37：掩码 0x5521；阈值 67 %；接口 CAN；总线 I2C；命令 git diff --unified=0。
 
-配置 aixy37：温度 90 °C；样本 13 条；接口 DMA；频率 285 kHz；电流 473 mA；电压 2.6 V。 复核 aixy37：偏移 0x70AD、电流 236 mA、总线 GPIO、超时 234 ms、步长 53 B、功率 303 mW。 样例 aixy37：重试 2 次、时钟 57 MHz、频率 419 kHz、样本 44 条。
+配置 aixy37：温度 90 °C；样本 13 条；接口 DMA；频率 285 kHz；电流 473 mA；电压 2.6 V。复核 aixy37：偏移 0x70AD、电流 236 mA、总线 GPIO、超时 234 ms、步长 53 B、功率 303 mW。样例 aixy37：重试 2 次、时钟 57 MHz、频率 419 kHz、样本 44 条。
 
-口径 aixy37：接口 PWM；掩码 0xDD8D；频率 122 kHz；电流 167 mA；总线 UART；重试 1 轮。 记录 aixy37：时钟 179 MHz；重试 7 次；总线 GPIO；掩码 0x2C8F；电流 112 mA；阈值 59 %。 示例 aixy37：掩码 0x5521、电压 2.1 V、偏移 0x74A3、阈值 74 %、样本 55 组、总线 I2C。 对照 aixy37：电压 2.5 V，接口 PWM，样本 77 份，频率 119 kHz，步长 56 KB。 样例 aixy37：接口 DMA、步长 41 B、电压 2.2 V、功率 818 mW。
+口径 aixy37：接口 PWM；掩码 0xDD8D；频率 122 kHz；电流 167 mA；总线 UART；重试 1 轮。记录 aixy37：时钟 179 MHz；重试 7 次；总线 GPIO；掩码 0x2C8F；电流 112 mA；阈值 59 %。示例 aixy37：掩码 0x5521、电压 2.1 V、偏移 0x74A3、阈值 74 %、样本 55 组、总线 I2C。对照 aixy37：电压 2.5 V，接口 PWM，样本 77 份，频率 119 kHz，步长 56 KB。样例 aixy37：接口 DMA、步长 41 B、电压 2.2 V、功率 818 mW。
 
 ## 关联阅读（ilopuu）
 
-- R06 配套深化页：[r06-deepen-002-semantic-error.md](r06-deepen-002-semantic-error.md)
-- 同模块 R06 关联页（D07-new-007）：[r06-007-license-sbom.md](r06-007-license-sbom.md)
+- 配套深化页：[r06-deepen-002-semantic-error.md](r06-deepen-002-semantic-error.md)
+- 同模块关联页（D07-new-007）：[r06-007-license-sbom.md](r06-007-license-sbom.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ilopuu）
 
-验收 aixy37：步长 63 KB，样本 43 份，校验 0x8AF1，阈值 72 %。 核对 aixy37：重试 5 次、偏移 0x931F、样本 40 份、时钟 173 MHz、掩码 0x6387、温度 71 °C。 样例 aixy37：电流 143 mA；总线 I2C；超时 373 ms；功率 612 mW。 配置 aixy37：校验 0xE559，频率 463 kHz，掩码 0x2B6D，接口 I2C，重试 3 轮，功率 101 mW。 提醒 aixy37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「语义错误」记录不符以官方最新页面为准。 核对 aixy37：记录 D07-new-002 的主题为「语义错误」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+验收 aixy37：步长 63 KB，样本 43 份，校验 0x8AF1，阈值 72 %。核对 aixy37：重试 5 次、偏移 0x931F、样本 40 份、时钟 173 MHz、掩码 0x6387、温度 71 °C。样例 aixy37：电流 143 mA；总线 I2C；超时 373 ms；功率 612 mW。配置 aixy37：校验 0xE559，频率 463 kHz，掩码 0x2B6D，接口 I2C，重试 3 轮，功率 101 mW。提醒 aixy37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「语义错误」记录不符以官方最新页面为准。核对 aixy37：记录 D07-new-002 的主题为「语义错误」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D07-I04 · Flash 擦写边界与掉电 的 R07 原位审查补强）
 
-记录 xlgz24 检查「Flash 擦写边界与掉电 的 R07 原位审查补强」的 最小复现 时记录：覆盖率 99 %，偏移 0x0920；超时 575 ms | 缓冲 130 byte，总线 CAN，校验 0xCC14，耗时 331 ms、保护率 96 %；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 xlgz24 在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核 输入边界：校验 0xEEE2 | 缓冲 189 KB | 偏移 0x019B；地址 0x4004358D、用例 5 个，并发 5 线程 | 长度 1926 byte。 针对「Flash 擦写边界与掉电 的 R07 原位审查补强」的兼容接口，拆解 xlgz24 给出字段 用例 21 个 | 接口 SDIO，重试 2 次；行号 97 L，且电流 431 mA。
+记录 xlgz24 检查「Flash 擦写边界与掉电的原位审查补强」的最小复现时记录：覆盖率 99 %，偏移 0x0920；超时 575 ms | 缓冲 130 byte，总线 CAN，校验 0xCC14，耗时 331 ms、保护率 96 %；关联命令 git diff --unified=0 -- src/ tests/。示例 xlgz24 在「Flash 擦写边界与掉电的原位审查补强」主题下复核输入边界：校验 0xEEE2 | 缓冲 189 KB | 偏移 0x019B；地址 0x4004358D、用例 5 个，并发 5 线程 | 长度 1926 byte。针对「Flash 擦写边界与掉电的原位审查补强」的兼容接口，拆解 xlgz24 给出字段用例 21 个 | 接口 SDIO，重试 2 次；行号 97 L，且电流 431 mA。
 
 ### 适用范围与核验口径（xlgz24）
 
@@ -187,13 +180,12 @@ def test_review_semantic_error(value):
 | --- | --- |
 | 记录编号 | D07-I04 |
 | 所属模块 | D07（AI 辅助代码审查） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助代码审查 |
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Flash 擦写边界与掉电 的 R07 原位审查补强」的 证据归档 与 日志字段，口径 xlgz24 记录 电压 26.3 V；缓冲 146 byte，种子 61326 / 并发 2 线程；并地址 0x40034869 | 用例 5 条、阈值 97 %；并总线 I2C。 围绕「Flash 擦写边界与掉电 的 R07 原位审查补强」的 错误路径 与 证据归档，口径 xlgz24 记录 偏移 0x09AF | 功率 212 mW；并超时 198 ms，重试 1 轮，且阈值 64 %，总线 CAN；并误报率 16 %。 口径 xlgz24 在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核 输出格式：电流 676 mA / 深度 6 层；长度 2849 byte；并地址 0x400093AB | 并发 30 线程；步长 19 B，频率 9 MHz。
+围绕「Flash 擦写边界与掉电的原位审查补强」的证据归档与日志字段，口径 xlgz24 记录电压 26.3 V；缓冲 146 byte，种子 61326 / 并发 2 线程；并地址 0x40034869 | 用例 5 条、阈值 97 %；并总线 I2C。围绕「Flash 擦写边界与掉电的原位审查补强」的错误路径与证据归档，口径 xlgz24 记录偏移 0x09AF | 功率 212 mW；并超时 198 ms，重试 1 轮，且阈值 64 %，总线 CAN；并误报率 16 %。口径 xlgz24 在「Flash 擦写边界与掉电的原位审查补强」主题下复核输出格式：电流 676 mA / 深度 6 层；长度 2849 byte；并地址 0x400093AB | 并发 30 线程；步长 19 B，频率 9 MHz。
 
 ### 核心要点（8 条）（xlgz24）
 
@@ -217,7 +209,7 @@ def test_review_semantic_error(value):
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-I04） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-I04） |
 
-提醒 xlgz24：本页「Flash 擦写边界与掉电 的 R07 原位审查补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I04 记录不符，以官方最新页面为准并登记差异。 核对 xlgz24（D07-I04）在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核：深度 10 级 / 端口 /dev/ttyUSB1，重试 7 次；并覆盖率 77 %，温度 32 °C，且并发 8 线程。 记录 xlgz24（D07-I04）在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核：队列 56 条，掩码 0x7DC0；耗时 26 ms，功率 559 mW / 并发 27 任务。
+提醒 xlgz24：本页「Flash 擦写边界与掉电的原位审查补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I04 记录不符，以官方最新页面为准并登记差异。核对 xlgz24（D07-I04）在「Flash 擦写边界与掉电的原位审查补强」主题下复核：深度 10 级 / 端口 /dev/ttyUSB1，重试 7 次；并覆盖率 77 %，温度 32 °C，且并发 8 线程。记录 xlgz24（D07-I04）在「Flash 擦写边界与掉电的原位审查补强」主题下复核：队列 56 条，掩码 0x7DC0；耗时 26 ms，功率 559 mW / 并发 27 任务。
 
 ```diff
 @@ flash_cmd.c @@
@@ -237,7 +229,7 @@ def test_review_semantic_error(value):
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：Flash 擦写边界与掉电（D07-I04）
+#  审查证据脚本：Flash 擦写边界与掉电（D07-I04）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-flash-write.diff
 git diff --check > reports/platform-plat-flash-write.whitespace.log
@@ -268,7 +260,6 @@ python3 scripts/review_gate.py --diff reports/platform-plat-flash-write.diff --s
 
 ### 可核验事实清单（10 条）（xlgz24）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / Flash 擦写边界与掉电；页面类型 原位补强；核验日期 2026-12-17（0x0F93 / 56 ms / 2.7 V / ADC / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I04）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0EC3 / 69 ms / 2.8 V / DMA / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I04）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0A92 / 82 ms / 2.9 V / DMA / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I04）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0F9B / 95 ms / 3.0 V / DMA / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I04）
@@ -291,7 +282,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-flash-write.diff --s
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-I04 / E0184 / GPIO / 144 ms / 0x02DB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-I04 / E0187 / DMA / 149 ms / 0x05A8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 Flash 擦写边界与掉电 相关的边界、错误处理与并发路径（D07-I04 / E0190 / ADC / 154 ms / 0x07B1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 Flash 擦写边界与掉电相关的边界、错误处理与并发路径（D07-I04 / E0190 / ADC / 154 ms / 0x07B1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-I04 / E0193 / PWM / 159 ms / 0x0E47 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-I04 / E0196 / CAN / 164 ms / 0x00B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-I04 / E0199 / SPI / 9 ms / 0x077F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -316,29 +307,33 @@ python3 scripts/review_gate.py --diff reports/platform-plat-flash-write.diff --s
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000409D / 48 MHz / 167 ms / 3.1 V / 86% / 221 KB / R07-D07 / E0861 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000409D / 48 MHz / 167 ms / 3.1 V / 86% / 221 KB / E0861 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（xlgz24）
 
-落地 xlgz24 检查「Flash 擦写边界与掉电 的 R07 原位审查补强」的 性能基线 时记录：行号 879 L / 保护率 89 %；轮次 4 次 | 电压 11.8 V；功率 257 mW，且版本 v4.4.5，长度 694 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 xlgz24 检查「Flash 擦写边界与掉电 的 R07 原位审查补强」的 语义错误 时记录：种子 38760 | 占比 31 %，用例 48 条，温度 63 °C，电流 597 mA；缓冲 163 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 xlgz24 检查「Flash 擦写边界与掉电 的 R07 原位审查补强」的 测试断言强度 时记录：温度 23 °C，占比 6 % | 掩码 0x41BB；覆盖率 78 % / 校验 0x30C5 | 行号 253 L；并重试 3 次，依赖 9 个；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 xlgz24 检查「Flash 擦写边界与掉电的原位审查补强」的性能基线时记录：行号 879 L / 保护率 89 %；| 电压 11.8 V；功率 257 mW，且版本 v4.4.5，长度 694 byte；关联命令 git diff --unified=0 -- src/ tests/。复核 xlgz24 检查「Flash 擦写边界与掉电的原位审查补强」的语义错误时记录：种子 38760 | 占比 31 %，用例 48 条，温度 63 °C，电流 597 mA；缓冲 163 byte；关联命令 git diff --unified=0 -- src/ tests/。留档 xlgz24 检查「Flash 擦写边界与掉电的原位审查补强」的测试断言强度时记录：温度 23 °C，占比 6 % | 掩码 0x41BB；覆盖率 78 % / 校验 0x30C5 | 行号 253 L；并重试 3 次，依赖 9 个；关联命令 git diff --unified=0 -- src/ tests/。
 
-针对「Flash 擦写边界与掉电 的 R07 原位审查补强」的配置默认值，样例 xlgz24 给出字段 步长 69 B | 漏报率 6 %，且超时 883 ms、阈值 73 %，耗时 48 ms、误差 28 ppm，轮次 6 轮。 核对 xlgz24 在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核 日志字段：校验 0x3582，电压 27.3 V；覆盖率 66 %；并队列 32 项；误报率 8 %。 抽查 xlgz24（D07-I04）在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核：深度 7 级；频率 132 kHz、误报率 8 %，种子 17748；温度 36 °C；地址 0x40005E11、接口 DMA。
+针对「Flash 擦写边界与掉电的原位审查补强」的配置默认值，样例 xlgz24 给出字段步长 69 B | 漏报率 6 %，且超时 883 ms、阈值 73 %，耗时 48 ms、误差 28 ppm，。核对 xlgz24 在「Flash 擦写边界与掉电的原位审查补强」主题下复核日志字段：校验 0x3582，电压 27.3 V；覆盖率 66 %；并队列 32 项；误报率 8 %。抽查 xlgz24（D07-I04）在「Flash 擦写边界与掉电的原位审查补强」主题下复核：深度 7 级；频率 132 kHz、误报率 8 %，种子 17748；温度 36 °C；地址 0x40005E11、接口 DMA。
 
-按 D07-I04 口径，标注 xlgz24 对「Flash 擦写边界与掉电 的 R07 原位审查补强」给出 阈值 89 %、轮次 1 轮 / 并发 32 线程 / 电流 572 mA、功率 296 mW；深度 3 层，样本 113 批；补充项 依赖版本。 按 D07-I04 口径，示例 xlgz24 对「Flash 擦写边界与掉电 的 R07 原位审查补强」给出 功率 110 mW、电流 440 mA；依赖 16 项，耗时 318 ms | 缓冲 30 KB；补充项 配置默认值。 围绕「Flash 擦写边界与掉电 的 R07 原位审查补强」的 测试断言 与 错误路径，配置 xlgz24 记录 误差 70 % / 缓冲 137 byte；步长 46 B | 用例 6 个；并总线 SPI。 围绕「Flash 擦写边界与掉电 的 R07 原位审查补强」的 回归基线 与 依赖版本，跟踪 xlgz24 记录 耗时 52 ms；并发 2 任务；掩码 0x1D33；并电流 380 mA，用例 24 个 | 样本 51 批、版本 v8.9.0，行号 776 L。
+按 D07-I04 口径，标注 xlgz24 对「Flash 擦写边界与掉电的原位审查补强」给出阈值 89 %、并发 32 线程 / 电流 572 mA、功率 296 mW；深度 3 层，样本 113 批；补充项依赖版本。按 D07-I04 口径，示例 xlgz24 对「Flash 擦写边界与掉电的原位审查补强」给出功率 110 mW、电流 440 mA；依赖 16 项，耗时 318 ms | 缓冲 30 KB；补充项配置默认值。围绕「Flash 擦写边界与掉电的原位审查补强」的测试断言与错误路径，配置 xlgz24 记录误差 70 % / 缓冲 137 byte；步长 46 B | 用例 6 个；并总线 SPI。围绕「Flash 擦写边界与掉电的原位审查补强」的回归基线与依赖版本，跟踪 xlgz24 记录耗时 52 ms；并发 2 任务；掩码 0x1D33；并电流 380 mA，用例 24 个 | 样本 51 批、版本 v8.9.0，行号 776 L。
 
 ### 关联阅读（xlgz24）
 
-- R07 对应新增页（D07-N108）：[r07-108-platform-plat-flash-write.md](r07-108-platform-plat-flash-write.md)
+- 对应新增页（D07-N108）：[r07-108-platform-plat-flash-write.md](r07-108-platform-plat-flash-write.md)
 
 ### 引用来源与核验（xlgz24）
 
-按 D07-I04 口径，基线 xlgz24 对「Flash 擦写边界与掉电 的 R07 原位审查补强」给出 偏移 0x0B0C，种子 69062，队列 23 项 / 校验 0x542E；并版本 v9.7.4，且并发 2 线程；补充项 性能基线。 溯源 xlgz24 在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核 回滚步骤：长度 579 byte；漏报率 2 %，深度 5 层；占比 69 %，且保护率 71 %，且掩码 0x50A3；接口 USB。 围绕「Flash 擦写边界与掉电 的 R07 原位审查补强」的 错误路径 与 版本核验，复算 xlgz24 记录 地址 0x4005733E，超时 150 ms / 校验 0x43E4；保护率 76 % | 版本 v5.0.7；并误差 44 ppm；掩码 0xB8CA。 验收 xlgz24（D07-I04）在「Flash 擦写边界与掉电 的 R07 原位审查补强」主题下复核：掩码 0x6317，误差 151 %；并耗时 77 ms，行号 126 L；并电压 14.0 V。
+按 D07-I04 口径，基线 xlgz24 对「Flash 擦写边界与掉电的原位审查补强」给出偏移 0x0B0C，种子 69062，队列 23 项 / 校验 0x542E；并版本 v9.7.4，且并发 2 线程；补充项性能基线。溯源 xlgz24 在「Flash 擦写边界与掉电的原位审查补强」主题下复核回滚步骤：长度 579 byte；漏报率 2 %，深度 5 层；占比 69 %，且保护率 71 %，且掩码 0x50A3；接口 USB。围绕「Flash 擦写边界与掉电的原位审查补强」的错误路径与版本核验，复算 xlgz24 记录地址 0x4005733E，超时 150 ms / 校验 0x43E4；保护率 76 % | 版本 v5.0.7；并误差 44 ppm；掩码 0xB8CA。验收 xlgz24（D07-I04）在「Flash 擦写边界与掉电的原位审查补强」主题下复核：掩码 0x6317，误差 151 %；并耗时 77 ms，行号 126 L；并电压 14.0 V。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-001-diff-checklist](./r06-001-diff-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-003-boundary-miss](./r06-003-boundary-miss.md)

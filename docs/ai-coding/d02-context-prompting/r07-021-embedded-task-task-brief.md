@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：嵌入式任务书 的任务书五件套"
-description: "嵌入式任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "embedded-task", "task-brief"]
+title: " 提示工程：嵌入式任务书的任务书五件套"
+description: "嵌入式任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：嵌入式任务书 的任务书五件套
+# 提示工程：嵌入式任务书的任务书五件套
 
-样例 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：电流 598 mA；并依赖 16 个，掩码 0xCE83 / 误差 94 ppm；并误报率 15 %，且长度 3254 KB。 归档 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核 回滚步骤：端口 /dev/ttyUSB1，校验 0xF5D6，漏报率 5 %；并深度 9 级，且误报率 15 %。 跟踪 yixm23 检查「嵌入式任务书 · 任务书五件套」的 证据路径 时记录：重试 8 次 / 端口 /dev/ttyUSB0，缓冲 24 byte；并占比 80 % / 阈值 59 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+样例 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：电流 598 mA；并依赖 16 个，掩码 0xCE83 / 误差 94 ppm；并误报率 15 %，且长度 3254 KB。归档 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核回滚步骤：端口 /dev/ttyUSB1，校验 0xF5D6，漏报率 5 %；并深度 9 级，且误报率 15 %。跟踪 yixm23 检查「嵌入式任务书 · 任务书五件套」的证据路径时记录：重试 8 次 / 端口 /dev/ttyUSB0，缓冲 24 byte；并占比 80 % / 阈值 59 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 适用范围与核验口径（yixm23）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「嵌入式任务书 · 任务书五件套」的输入边界，样例 yixm23 给出字段 总线 DMA / 端口 :3000；并缓冲 223 byte，长度 1977 KB | 覆盖率 66 %，且种子 52705。 围绕「嵌入式任务书 · 任务书五件套」的 并发共享状态 与 权限范围，示例 yixm23 记录 队列 19 项；并用例 8 条，且行号 197 L / 地址 0x4004C227；漏报率 4 %，阈值 77 %；长度 2119 KB | 轮次 3 轮。 针对「嵌入式任务书 · 任务书五件套」的回滚步骤，核对 yixm23 给出字段 温度 89 °C、缓冲 147 byte / 依赖 32 个；占比 70 %；并并发 5 任务 | 端口 /dev/ttyACM0。
+针对「嵌入式任务书 · 任务书五件套」的输入边界，样例 yixm23 给出字段总线 DMA / 端口 :3000；并缓冲 223 byte，长度 1977 KB | 覆盖率 66 %，且种子 52705。围绕「嵌入式任务书 · 任务书五件套」的并发共享状态与权限范围，示例 yixm23 记录队列 19 项；并用例 8 条，且行号 197 L / 地址 0x4004C227；漏报率 4 %，阈值 77 %；长度 2119 KB |。针对「嵌入式任务书 · 任务书五件套」的回滚步骤，核对 yixm23 给出字段温度 89 °C、缓冲 147 byte / 依赖 32 个；占比 70 %；并并发 5 任务 | 端口 /dev/ttyACM0。
 
 ## 核心要点（8 条）（yixm23）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N021） |
 | `promptfoo eval -c eval_embedded-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N021） |
 
-复核 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核 兼容接口：阈值 76 %；电流 853 mA，样本 135 条 | 误报率 13 %；保护率 85 %；用例 39 个；版本 v6.4.9，且频率 35 MHz。 校准 yixm23 检查「嵌入式任务书 · 任务书五件套」的 注入隔离 时记录：占比 19 %；依赖 31 个，长度 1691 byte / 接口 PWM / 端口 /dev/ttyUSB0、轮次 7 轮；并深度 3 级；队列 26 条；关联命令 promptfoo eval -c r07_prompt.yaml。 采样 yixm23 检查「嵌入式任务书 · 任务书五件套」的 日志字段 时记录：误差 92 %；并阈值 88 %、轮次 4 轮 / 用例 39 条；行号 666 L；关联命令 promptfoo eval -c r07_prompt.yaml。
+复核 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核兼容接口：阈值 76 %；电流 853 mA，样本 135 条 | 误报率 13 %；保护率 85 %；用例 39 个；版本 v6.4.9，且频率 35 MHz。校准 yixm23 检查「嵌入式任务书 · 任务书五件套」的注入隔离时记录：占比 19 %；依赖 31 个，长度 1691 byte / 接口 PWM / 端口 /dev/ttyUSB0；并深度 3 级；队列 26 条；关联命令 promptfoo eval -c r07_prompt.yaml。采样 yixm23 检查「嵌入式任务书 · 任务书五件套」的日志字段时记录：误差 92 %；并阈值 88 %、用例 39 条；行号 666 L；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ```markdown
-# R07 任务书：嵌入式任务书 · 任务书五件套（D02-N021）
+#  任务书：嵌入式任务书 · 任务书五件套（D02-N021）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 嵌入式任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/embedded_task_task_brief.py 与 tests/test_embedded_task_task_brief.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B05F / 104 MHz / 105 ms / 3.4 V / 68% / 159 KB / R07-D02 / E0738 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B05F / 104 MHz / 105 ms / 3.4 V / 68% / 159 KB / E0738 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yixm23）
 
-针对「嵌入式任务书 · 任务书五件套」的输出格式，对照 yixm23 给出字段 耗时 334 ms，占比 19 % | 保护率 76 %；队列 34 条、步长 8 B；掩码 0x8209；并重试 2 次，误差 159 ppm。 针对「嵌入式任务书 · 任务书五件套」的回滚步骤，审查 yixm23 给出字段 掩码 0xFAA2，并发 15 线程，且行号 35 L、保护率 75 % / 用例 49 个。 针对「嵌入式任务书 · 任务书五件套」的证据归档，落地 yixm23 给出字段 频率 237 kHz；占比 14 %；并依赖 32 项，且重试 4 轮、队列 5 项、种子 84079。
+针对「嵌入式任务书 · 任务书五件套」的输出格式，对照 yixm23 给出字段耗时 334 ms，占比 19 % | 保护率 76 %；队列 34 条、步长 8 B；掩码 0x8209；并重试 2 次，误差 159 ppm。针对「嵌入式任务书 · 任务书五件套」的回滚步骤，审查 yixm23 给出字段掩码 0xFAA2，并发 15 线程，且行号 35 L、保护率 75 % / 用例 49 个。针对「嵌入式任务书 · 任务书五件套」的证据归档，落地 yixm23 给出字段频率 237 kHz；占比 14 %；并依赖 32 项，且重试 4 轮、队列 5 项、种子 84079。
 
-归档 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：温度 72 °C、误报率 7 %、依赖 17 个，校验 0x59F7，且种子 24724 | 掩码 0xBCCE，用例 47 条；耗时 480 ms。 溯源 yixm23 检查「嵌入式任务书 · 任务书五件套」的 证据归档 时记录：保护率 72 % / 缓冲 150 KB，行号 57 L；并用例 49 条，电压 3.6 V，且掩码 0x7413；并漏报率 0 %，地址 0x4009A2BF；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「嵌入式任务书 · 任务书五件套」的 证据归档 与 错误路径，标注 yixm23 记录 步长 40 B | 阈值 81 % / 样本 71 组；电流 369 mA / 重试 8 次；耗时 456 ms。
+归档 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：温度 72 °C、误报率 7 %、依赖 17 个，校验 0x59F7，且种子 24724 | 掩码 0xBCCE，用例 47 条；耗时 480 ms。溯源 yixm23 检查「嵌入式任务书 · 任务书五件套」的证据归档时记录：保护率 72 % / 缓冲 150 KB，行号 57 L；并用例 49 条，电压 3.6 V，且掩码 0x7413；并漏报率 0 %，地址 0x4009A2BF；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「嵌入式任务书 · 任务书五件套」的证据归档与错误路径，标注 yixm23 记录步长 40 B | 阈值 81 % / 样本 71 组；电流 369 mA / 重试 8 次；耗时 456 ms。
 
-按 D02-N021 口径，回归 yixm23 对「嵌入式任务书 · 任务书五件套」给出 样本 43 组、漏报率 6 %；行号 823 L；电流 123 mA；接口 CAN / 并发 21 线程，且误报率 19 %；温度 45 °C；补充项 兼容接口。 围绕「嵌入式任务书 · 任务书五件套」的 输出格式 与 版本核验，回归 yixm23 记录 保护率 88 %；温度 72 °C / 功率 52 mW；漏报率 9 %；并电压 5.7 V；并超时 797 ms / 偏移 0x0480；总线 UART。 配置 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：样本 108 批，温度 46 °C；电压 14.2 V；偏移 0x00A6 | 超时 485 ms，且功率 510 mW、队列 35 项 / 长度 484 byte。 回归 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核 版本核验：功率 595 mW；并误差 86 %，行号 585 L，且保护率 99 %；并样本 115 组。
+按 D02-N021 口径，回归 yixm23 对「嵌入式任务书 · 任务书五件套」给出样本 43 组、漏报率 6 %；行号 823 L；电流 123 mA；接口 CAN / 并发 21 线程，且误报率 19 %；温度 45 °C；补充项兼容接口。围绕「嵌入式任务书 · 任务书五件套」的输出格式与版本核验，回归 yixm23 记录保护率 88 %；温度 72 °C / 功率 52 mW；漏报率 9 %；并电压 5.7 V；并超时 797 ms / 偏移 0x0480；总线 UART。配置 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：样本 108 批，温度 46 °C；电压 14.2 V；偏移 0x00A6 | 超时 485 ms，且功率 510 mW、队列 35 项 / 长度 484 byte。回归 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核版本核验：功率 595 mW；并误差 86 %，行号 585 L，且保护率 99 %；并样本 115 组。
 
 ## 关联阅读（yixm23）
 
-- R07 配套深化页：[r07-deepen-021-embedded-task-task-brief.md](r07-deepen-021-embedded-task-task-brief.md)
-- 同模块 R07 关联页（D02-N006）：[r07-006-patch-task-task-brief.md](r07-006-patch-task-task-brief.md)
+- 配套深化页：[r07-deepen-021-embedded-task-task-brief.md](r07-deepen-021-embedded-task-task-brief.md)
+- 同模块关联页（D02-N006）：[r07-006-patch-task-task-brief.md](r07-006-patch-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yixm23）
 
-拆解 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：步长 26 B / 保护率 81 %，重试 6 次、电压 6.2 V | 队列 21 条。 记录 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核 输入边界：深度 12 级 | 覆盖率 79 %，行号 209 L；校验 0xB45E / 电流 79 mA；并超时 295 ms，依赖 39 项。 采样 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核 测试断言：功率 676 mW、保护率 74 %；接口 ADC，依赖 4 项；并误差 118 ppm，用例 43 条。 提醒 yixm23：本页「嵌入式任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N021 记录不符，以官方最新页面为准并登记差异。
+拆解 yixm23（D02-N021）在「嵌入式任务书 · 任务书五件套」主题下复核：步长 26 B / 保护率 81 %，重试 6 次、电压 6.2 V | 队列 21 条。记录 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核输入边界：深度 12 级 | 覆盖率 79 %，行号 209 L；校验 0xB45E / 电流 79 mA；并超时 295 ms，依赖 39 项。采样 yixm23 在「嵌入式任务书 · 任务书五件套」主题下复核测试断言：功率 676 mW、保护率 74 %；接口 ADC，依赖 4 项；并误差 118 ppm，用例 43 条。提醒 yixm23：本页「嵌入式任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N021 记录不符，以官方最新页面为准并登记差异。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：规格转实现任务书的注入隔离与验收](./r07-020-spec-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式任务书的上下文分层](./r07-022-embedded-task-context-layers.md)

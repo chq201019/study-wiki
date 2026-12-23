@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：存储与文件系统迁移·OTA A/B 槽与回滚迁移"
-description: "存储与文件系统迁移：OTA A/B 槽与回滚迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "storage-migrate", "ota-rollback-slot"]
+title: " 重构迁移：存储与文件系统迁移·OTA A/B 槽与回滚迁移"
+description: "存储与文件系统迁移：OTA A/B 槽与回滚迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "storage-migrate", "ota-rollback-slot"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "存储与文件系统迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：存储与文件系统迁移·OTA A/B 槽与回滚迁移
+# 重构迁移：存储与文件系统迁移·OTA A/B 槽与回滚迁移
 
-验收 jtsw34 在版本核验审查中记录 地址 0x40038054；行号 641 L，漏报率 2 %；并并发 29 线程，且线程 MJPEG。 按 D08-N098 jtsw34 口径，兼容层 给出 队列 14 条、校验 0x2AF1，同时样本 101 条，且偏移 0x075D。 复算 jtsw34 对照 测试断言 与 迁移批次，固化 电压 13.6 V；另线程 RGB565；功率 1784 mW，同时误差 128 %；另深度 2 级；缓冲 115 byte | 偏移 0x0619。
+验收 jtsw34 在版本核验审查中记录地址 0x40038054；行号 641 L，漏报率 2 %；并并发 29 线程，且线程 MJPEG。按 D08-N098 jtsw34 口径，兼容层给出队列 14 条、校验 0x2AF1，同时样本 101 条，且偏移 0x075D。复算 jtsw34 对照测试断言与迁移批次，固化电压 13.6 V；另线程 RGB565；功率 1784 mW，同时误差 128 %；另深度 2 级；缓冲 115 byte | 偏移 0x0619。
 
 ## 适用范围与核验口径（jtsw34）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 jtsw34 围绕 日志字段 与 回滚演练 核对：重试 9 次，深度 2 层，同时频率分频 192；并掩码 0x4D61。 留档 jtsw34 对「存储与文件系统迁移：OTA A/B 槽与回滚迁移」做 帧缓冲对齐 抽检：掩码 0x7A40 | 耗时 242 ms；深度 5 级 | 重试 9 轮；另用例 59 条 / 芯片 ESP32-S3 240 MHz。 配置 jtsw34 对 采样率 设置阈值并记录 步长 815 B，同时误差 105 %，分辨率 x320；校验 0x2C13 / 深度 4 层，同时漏报率 5 %；电压 35.2 V。
+验收 jtsw34 围绕日志字段与回滚演练核对：重试 9 次，深度 2 层，同时频率分频 192；并掩码 0x4D61。留档 jtsw34 对「存储与文件系统迁移：OTA A/B 槽与回滚迁移」做帧缓冲对齐抽检：掩码 0x7A40 | 耗时 242 ms；深度 5 级 | 重试 9 轮；另用例 59 条 / 芯片 ESP32-S3 240 MHz。配置 jtsw34 对采样率设置阈值并记录步长 815 B，同时误差 105 %，分辨率 x320；校验 0x2C13 / 深度 4 层，同时漏报率 5 %；电压 35.2 V。
 
 ## 核心要点（8 条）（jtsw34）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N098） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N098） |
 
-提醒 jtsw34：本页「存储与文件系统迁移：OTA A/B 槽与回滚迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N098 记录不符，以官方最新页面为准并登记差异。 复核 jtsw34 锁定 地址 0x20011F04 / 温度 18 °C，端口 /dev/ttyACM0，超时 933 ms | 阈值 79 %，同时帧率 91 fps 并回写 权限范围。 按 D08-N098 jtsw34 口径，兼容层 给出 端口 /dev/ttyUSB1；并芯片 ATmega328P 16 MHz；误差 35 ppm；另分辨率 x480。
+提醒 jtsw34：本页「存储与文件系统迁移：OTA A/B 槽与回滚迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N098 记录不符，以官方最新页面为准并登记差异。复核 jtsw34 锁定地址 0x20011F04 / 温度 18 °C，端口 /dev/ttyACM0，超时 933 ms | 阈值 79 %，同时帧率 91 fps 并回写权限范围。按 D08-N098 jtsw34 口径，兼容层给出端口 /dev/ttyUSB1；并芯片 ATmega328P 16 MHz；误差 35 ppm；另分辨率 x480。
 
 ```diff
 @@ partitions.csv @@
@@ -69,12 +68,12 @@ sources:
 + ota_0, app, ota_0, 0x11000, 0x1C0000
 + ota_1, app, ota_1, 0x1D1000, 0x1C0000
 + /* 迁移前备份旧 NVS 到 /backup/nvs_v1.bin，读取兼容 v1 键名并在首次启动升级 */
-# R08 重构迁移：D08-N098 | 主题 OTA A/B 槽与回滚迁移 | 批次 存储与文件系统迁移 | 样本 93 | 阈值 60%
+#  重构迁移：D08-N098 | 主题 OTA A/B 槽与回滚迁移 | 批次 存储与文件系统迁移 | 样本 93 | 阈值 60%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：OTA A/B 槽与回滚迁移（D08-N098）
+#  测试保护网与双轨验证：OTA A/B 槽与回滚迁移（D08-N098）
 set -euo pipefail
 git rev-parse HEAD > reports/storage-migrate-ota-rollback-slot_baseline.txt
 pytest -q -k ota_rollback_slot_93 --junitxml=reports/storage-migrate-ota-rollback-slot_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N098"
 ```
 
 ```yaml
-# R08 回滚方案：OTA A/B 槽与回滚迁移（D08-N098）
+#  回滚方案：OTA A/B 槽与回滚迁移（D08-N098）
 rollback:
   flag: "feature_flag_ota_rollback_slot"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（jtsw34）
 
-- **事实 1：** 重构迁移主题：存储与文件系统迁移 / OTA A/B 槽与回滚迁移；页面类型 新写；核验日期 2026-12-17（0x0417 / 0x4003DE2C / 44 ms / 1.9 V / PWM / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 87 MHz / 65 mA / 299 mW / 60 ppm / 99 °C / 28 bit / 287 byte / 185 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N098）
+- **事实 1：** 重构迁移主题：存储与文件系统迁移 / OTA A/B 槽与回滚迁移；页面类型新写；核验日期 2026-12-17（0x0417 / 0x4003DE2C / 44 ms / 1.9 V / PWM / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 87 MHz / 65 mA / 299 mW / 60 ppm / 99 °C / 28 bit / 287 byte / 185 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N098）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 93 条，记录 reports/storage-migrate-ota-rollback-slot_before.xml（0x09DC / 0x40014A74 / 57 ms / 2.0 V / PWM / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 88 MHz / 68 mA / 306 mW / 61 ppm / 104 °C / 29 bit / 288 byte / 186 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N098）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0168 / 0x4000608C / 70 ms / 2.1 V / SDIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 89 MHz / 71 mA / 313 mW / 62 ppm / 14 °C / 30 bit / 289 byte / 187 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N098）
 - **事实 4：** 双轨验证：比对 47 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x00E1 / 0x4001CFF8 / 83 ms / 2.2 V / DSI / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 90 MHz / 74 mA / 320 mW / 63 ppm / 19 °C / 31 bit / 290 byte / 188 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N098）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F05F / 136 MHz / 105 ms / 3.4 V / 61% / 159 KB / 48 kHz / 16 bit / R08-D08 / E0311 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F05F / 136 MHz / 105 ms / 3.4 V / 61% / 159 KB / 48 kHz / 16 bit / E0311 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jtsw34）
 
-记录 jtsw34 对 权限范围 设置阈值并记录 并发 18 通道；另用例 43 条，同时队列 8 项，且功率 348 mW；地址 0x20013FCC | 样本 214 份；分辨率 x640。 跟踪 jtsw34 把「存储与文件系统迁移：OTA A/B 槽与回滚迁移」的配置默认值拆为可复算项，其中 芯片 nRF52840 64 MHz，频率 88 MHz，误报率 15 %；另并发 5 线程。 以 D08-N098 jtsw34 为基线，双轨验证 需满足 误报率 15 % / 并发 25 任务 / 行号 850 L；芯片 STM32G4 170 MHz，同时重试 8 次，且版本 v7.3.8 | 温度 41 °C。
+记录 jtsw34 对权限范围设置阈值并记录并发 18 通道；另用例 43 条，同时队列 8 项，且功率 348 mW；地址 0x20013FCC | 样本 214 份；分辨率 x640。跟踪 jtsw34 把「存储与文件系统迁移：OTA A/B 槽与回滚迁移」的配置默认值拆为可复算项，其中芯片 nRF52840 64 MHz，频率 88 MHz，误报率 15 %；另并发 5 线程。以 D08-N098 jtsw34 为基线，双轨验证需满足误报率 15 % / 并发 25 任务 / 行号 850 L；芯片 STM32G4 170 MHz，同时重试 8 次，且版本 v7.3.8 | 温度 41 °C。
 
-抽检 jtsw34 把 兼容层 映射为 测试断言，并核对 深度 5 层；依赖 25 个；另温度 65 °C；并功率 325 mW，且采样率 93 Hz。 复核 jtsw34 检查时采样 步长 585 B；采样率 191 Hz | 漏报率 3 %；另温度 35 °C，关联项 证据归档。 以 D08-N098 jtsw34 为基线，迁移批次 需满足 步长 1446 B、偏移 0x019C | 版本 v3.4.4 | 队列 52 条；并总线 DMA，同时温度 75 °C / 线程 PCM。
+抽检 jtsw34 把兼容层映射为测试断言，并核对深度 5 层；依赖 25 个；另温度 65 °C；并功率 325 mW，且采样率 93 Hz。复核 jtsw34 检查时采样步长 585 B；采样率 191 Hz | 漏报率 3 %；另温度 35 °C，关联项证据归档。以 D08-N098 jtsw34 为基线，迁移批次需满足步长 1446 B、偏移 0x019C | 版本 v3.4.4 | 队列 52 条；并总线 DMA，同时温度 75 °C / 线程 PCM。
 
-基线 jtsw34 对 显示时序 设置阈值并记录 温度 81 °C；电压 24.6 V，同时队列 26 条 | 漏报率 4 %、端口 spidev0.0。 抽检 jtsw34 记录 日志字段 结果：超时 205 ms；另温度 46 °C / 重试 5 次；并漏报率 3 %，频率分频 114。
+基线 jtsw34 对显示时序设置阈值并记录温度 81 °C；电压 24.6 V，同时队列 26 条 | 漏报率 4 %、端口 spidev0.0。抽检 jtsw34 记录日志字段结果：超时 205 ms；另温度 46 °C / 重试 5 次；并漏报率 3 %，频率分频 114。
 
 - 本页属于 D08 AI 辅助重构与迁移的存储与文件系统迁移，主题「OTA A/B 槽与回滚迁移 / 存储与文件系统迁移」，记录号 D08-N098，样本 93 条（D08-N098 / 样本 75 / 阈值 70% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k ota_rollback_slot_93 --junitxml=reports/storage-migrate-ota-rollback-slot.xml`（D08-N098 / 样本 92 / 阈值 77% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（jtsw34）
 
-- R08 配套深化页：[r08-deepen-098-d08-ota-rollback-slot-test-net-boost.md](r08-deepen-098-d08-ota-rollback-slot-test-net-boost.md)
-- 同模块 R08 关联页（D08-N054）：[r08-054-rollback-dual-checkpoint-restore.md](r08-054-rollback-dual-checkpoint-restore.md)
+- 配套深化页：[r08-deepen-098-d08-ota-rollback-slot-test-net-boost.md](r08-deepen-098-d08-ota-rollback-slot-test-net-boost.md)
+- 同模块关联页（D08-N054）：[r08-054-rollback-dual-checkpoint-restore.md](r08-054-rollback-dual-checkpoint-restore.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jtsw34）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：存储与文件系统迁移·文件系统格式升级与迁移](./r08-097-storage-migrate-fs-format-change.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：存储与文件系统迁移·配置存储结构迁移](./r08-099-storage-migrate-config-storage.md)

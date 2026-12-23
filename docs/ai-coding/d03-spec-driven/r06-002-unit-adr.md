@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：单元测试策略 的ADR 决策记录"
-description: "单元测试策略 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "unit", "adr"]
+title: "规格驱动：单元测试策略的ADR 决策记录"
+description: "单元测试策略 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：单元测试策略 的ADR 决策记录
+# 规格驱动：单元测试策略的ADR 决策记录
 
-跟踪 dosc01：阈值 56 %、接口 UART、样本 22 组、步长 51 KB、偏移 0xB094。 跟踪 dosc01：时钟 215 MHz，偏移 0x5DFF，温度 55 °C，重试 1 次，掩码 0x9623，步长 7 B；主题 单元测试策略 · ADR 决策记录。 对照 dosc01：功率 871 mW，掩码 0x01E9，样本 82 条，超时 355 ms，时钟 191 MHz，重试 6 轮。
+跟踪 dosc01：阈值 56 %、接口 UART、样本 22 组、步长 51 KB、偏移 0xB094。跟踪 dosc01：时钟 215 MHz，偏移 0x5DFF，温度 55 °C，重试 1 次，掩码 0x9623，步长 7 B；主题单元测试策略 · ADR 决策记录。对照 dosc01：功率 871 mW，掩码 0x01E9，样本 82 条，超时 355 ms，时钟 191 MHz，重试 6 轮。
 
 ## 适用范围与核验口径（jwsarq）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 dosc01：偏移 0x64A6，电流 533 mA，电压 2.9 V，时钟 178 MHz，阈值 84 %。 复核 dosc01：步长 52 KB；电压 3.6 V；超时 217 ms；频率 526 kHz。 配置 dosc01：步长 38 KB，掩码 0x01E9，阈值 68 %，温度 75 °C，接口 CAN，重试 2 轮。
+记录 dosc01：偏移 0x64A6，电流 533 mA，电压 2.9 V，时钟 178 MHz，阈值 84 %。复核 dosc01：步长 52 KB；电压 3.6 V；超时 217 ms；频率 526 kHz。配置 dosc01：步长 38 KB，掩码 0x01E9，阈值 68 %，温度 75 °C，接口 CAN，重试 2 轮。
 
 ## 核心要点（8 条）（jwsarq）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-002） |
 | `pytest -q -k unit_adr --junitxml=reports/unit-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-002） |
 
-验收 dosc01：步长 20 KB，接口 SPI，频率 226 kHz，偏移 0x0805，温度 68 °C，电压 3.1 V。 核对 dosc01：掩码 0x4F86、阈值 63 %、电压 3.6 V、时钟 36 MHz。 示例 dosc01：频率 187 kHz，掩码 0x01E9，步长 34 B，电压 2.6 V，样本 33 条。
+验收 dosc01：步长 20 KB，接口 SPI，频率 226 kHz，偏移 0x0805，温度 68 °C，电压 3.1 V。核对 dosc01：掩码 0x4F86、阈值 63 %、电压 3.6 V、时钟 36 MHz。示例 dosc01：频率 187 kHz，掩码 0x01E9，步长 34 B，电压 2.6 V，样本 33 条。
 
 ```markdown
 # ADR-008：单元测试策略 · ADR 决策记录 的决策记录
@@ -138,27 +137,31 @@ def test_acceptance_unit_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E04B / 128 MHz / 85 ms / 3.3 V / 82% / 139 KB / R06-D03 / E0227 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E04B / 128 MHz / 85 ms / 3.3 V / 82% / 139 KB / E0227 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jwsarq）
 
-记录 dosc01：样本 30 条；阈值 78 %；接口 UART；校验 0xCA18；超时 462 ms。 记录 dosc01：掩码 0x4F86，时钟 72 MHz，样本 88 组，阈值 62 %，功率 129 mW。 样例 dosc01：电流 516 mA，频率 458 kHz，接口 DMA，重试 5 轮，样本 97 组；命令 pytest --collect-only -q。
+记录 dosc01：样本 30 条；阈值 78 %；接口 UART；校验 0xCA18；超时 462 ms。记录 dosc01：掩码 0x4F86，时钟 72 MHz，样本 88 组，阈值 62 %，功率 129 mW。样例 dosc01：电流 516 mA，频率 458 kHz，接口 DMA，重试 5 轮，样本 97 组；命令 pytest --collect-only -q。
 
-记录 dosc01：电压 2.6 V、功率 797 mW、阈值 89 %、温度 39 °C、接口 ADC、时钟 171 MHz。 跟踪 dosc01：超时 198 ms、校验 0x48B8、温度 85 °C、偏移 0x0805、电流 709 mA。 示例 dosc01：步长 17 KB、电压 3.0 V、超时 584 ms、温度 43 °C、重试 3 次、样本 33 组。
+记录 dosc01：电压 2.6 V、功率 797 mW、阈值 89 %、温度 39 °C、接口 ADC、时钟 171 MHz。跟踪 dosc01：超时 198 ms、校验 0x48B8、温度 85 °C、偏移 0x0805、电流 709 mA。示例 dosc01：步长 17 KB、电压 3.0 V、超时 584 ms、温度 43 °C、重试 3 次、样本 33 组。
 
-示例 dosc01：样本 107 份、阈值 93 %、温度 71 °C、时钟 21 MHz。 样例 dosc01：步长 39 KB、总线 PWM、样本 64 组、电压 3.4 V、温度 89 °C、偏移 0x46E1。 跟踪 dosc01：样本 61 条，频率 697 kHz，超时 474 ms，时钟 48 MHz，校验 0x396F。 基线 dosc01：温度 67 °C；重试 5 轮；偏移 0x86D3；样本 82 组。 样例 dosc01：超时 595 ms；电流 244 mA；步长 58 B；温度 15 °C；总线 PWM。
+示例 dosc01：样本 107 份、阈值 93 %、温度 71 °C、时钟 21 MHz。样例 dosc01：步长 39 KB、总线 PWM、样本 64 组、电压 3.4 V、温度 89 °C、偏移 0x46E1。跟踪 dosc01：样本 61 条，频率 697 kHz，超时 474 ms，时钟 48 MHz，校验 0x396F。基线 dosc01：温度 67 °C；重试 5 轮；偏移 0x86D3；样本 82 组。样例 dosc01：超时 595 ms；电流 244 mA；步长 58 B；温度 15 °C；总线 PWM。
 
 ## 关联阅读（jwsarq）
 
-- R06 配套深化页：[r06-deepen-002-unit-adr.md](r06-deepen-002-unit-adr.md)
-- 同模块 R06 关联页（D03-new-011）：[r06-011-property-prd.md](r06-011-property-prd.md)
+- 配套深化页：[r06-deepen-002-unit-adr.md](r06-deepen-002-unit-adr.md)
+- 同模块关联页（D03-new-011）：[r06-011-property-prd.md](r06-011-property-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jwsarq）
 
-核对 dosc01：频率 398 kHz；接口 UART；步长 16 KB；温度 19 °C；总线 DMA；功率 498 mW。 样例 dosc01：时钟 209 MHz，阈值 90 %，温度 70 °C，样本 88 份，功率 499 mW，校验 0x9A99。 对照 dosc01：电压 2.0 V，掩码 0x01E9，频率 530 kHz，时钟 112 MHz，重试 4 次，温度 29 °C。 复核 dosc01：电压 2.0 V；样本 97 份；阈值 58 %；接口 GPIO；偏移 0xB094；频率 443 kHz。 提醒 dosc01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · ADR 决策记录」记录不符以官方最新页面为准。 核对 dosc01：记录 D03-new-002 的主题为「单元测试策略 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+核对 dosc01：频率 398 kHz；接口 UART；步长 16 KB；温度 19 °C；总线 DMA；功率 498 mW。样例 dosc01：时钟 209 MHz，阈值 90 %，温度 70 °C，样本 88 份，功率 499 mW，校验 0x9A99。对照 dosc01：电压 2.0 V，掩码 0x01E9，频率 530 kHz，时钟 112 MHz，重试 4 次，温度 29 °C。复核 dosc01：电压 2.0 V；样本 97 份；阈值 58 %；接口 GPIO；偏移 0xB094；频率 443 kHz。提醒 dosc01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · ADR 决策记录」记录不符以官方最新页面为准。核对 dosc01：记录 D03-new-002 的主题为「单元测试策略 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的PRD 与验收标准](./r06-001-unit-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的接口契约](./r06-003-unit-contract.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ STM32F4 · R02-003）"
-description: "ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32 classic ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ STM32F4）"
+description: "ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗模式与唤醒寄存器；适用 ESP32 classic ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-api"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32F4 / ESP32 classic ↔ STM32F4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ STM32F4 · R02-003）
+# 跨平台 API 对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32 classic ↔ STM32F4）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F4（代表：ESP32 classic ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：ESP32 classic ↔ STM32F4（代表：ESP32 classic ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **低功耗模式与唤醒寄存器｜中断优先级与并发**：GPIO_INTR_LOW_LEVEL 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **低功耗模式与唤醒寄存器 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F4；TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） 是「低功耗模式与唤醒寄存器」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 低功耗模式与唤醒寄存器**：运用 idf.py build、idf.py -p /dev/ttyUSB0 flash monitor 或调试器读回 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与外设状态寄存器；结合 GPIO21/22（I2C 常用 SDA/SCL） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性查验（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 等目标寄存器逐项复验。
+11. **迁移与兼容性查验（低功耗模式与唤醒寄存器）**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 等目标寄存器逐项复验。
 12. **低功耗模式与唤醒寄存器｜来源与边界说明**：核验日期 2026-12-16；依据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -59,7 +57,7 @@ sources:
 | STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | 中断/复用设定（低功耗模式与唤醒寄存器） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 定时器/PWM（低功耗模式与唤醒寄存器） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前校验时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 低功耗/唤醒（低功耗模式与唤醒寄存器） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| TIMG_T0ALARMHI_REG | 外设时钟/状态（低功耗模式与唤醒寄存器） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| TIMG_T0ALARMHI_REG | 外设时钟/状态（低功耗模式与唤醒寄存器） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | PWR_CSR | 看门狗/复位（低功耗模式与唤醒寄存器） | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 写前查明时钟已使能；RTC WDT 标志需按手册清除 |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ STM32F4 · R02-003
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ STM32F4 · 
 // 主题: 低功耗模式与唤醒寄存器 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · ESP32 classic ↔ STM32F4 · R02-003
+/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · ESP32 classic ↔ STM32F4 · 
  * 主题: 低功耗模式与唤醒寄存器 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO */
 #include "stm32f4xx_hal.h"
 void r02_exti_init(void) {
@@ -103,35 +101,35 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ STM32F4 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO，再对照 AVR DDRx/PORTx/PINx 与下方表格完成设定复核。 本表为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic ↔ STM32F4 的「低功耗模式与唤醒寄存器」，先在实板或仿真中复验 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO，再对照 AVR DDRx/PORTx/PINx 与下方表格完成设定复核。本表为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）。
 - RCC 外设时钟未使能，寄存器写入无效。
 - Stop 唤醒后 HSE 未就绪导致 USART 波特率异常。
-- 复现边界：R02-003 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；迁移前先查验本表「低功耗模式与唤醒寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32F4）：围绕「低功耗模式与唤醒寄存器」在 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `Linux /dev/gpiochipN + libgpiod/pinctrl/DT` 的读回值。
-- 任务 B：以 AVR DDRx/PORTx/PINx 作交叉比对，对照 `TIM1_ARR` 与 `RTC WDT` 比对周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 AVR DDRx/PORTx/PINx 作交叉比对，对照 `TIM1_ARR` 与 `RTC WDT` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（gpio_config 参数越界）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | ESP32 classic ↔ STM32F4 | ESP32 classic ↔ STM32F4
+#  复核命令单 | ESP32 classic ↔ STM32F4 | ESP32 classic ↔ STM32F4
 # 主题: 低功耗模式与唤醒寄存器 | 焦点: RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 idf.py --version
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-cross-api-periph-004.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-periph-004.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平](./r02-cross-api-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台](./r02-cross-api-periph-004.md)

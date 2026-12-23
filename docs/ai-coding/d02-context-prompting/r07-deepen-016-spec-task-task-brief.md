@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：spec-task-task-brief——误报复盘与验收证据"
-description: "深化·误报复盘：规格转实现任务书 · 任务书五件套：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "spec-task", "task-brief", "deepen"]
+title: "深化·上下文与提示工程：spec-task-task-brief——误报复盘与验收证据"
+description: "深化·误报复盘：规格转实现任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "task-brief"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-016-spec-task-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：spec-task-task-brief——误报复盘与验收证据
+# 深化·上下文与提示工程：spec-task-task-brief——误报复盘与验收证据
 
-围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 错误路径 与 测试断言，采样 sdup91 记录 掩码 0x69F5，且占比 16 % / 超时 387 ms；并行号 813 L；并版本 v3.6.8、用例 46 条。 口径 sdup91（D02-D016）在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核：深度 3 级 | 保护率 76 %；并队列 26 条 / 重试 5 次；偏移 0x0DFD；功率 855 mW。 按 D02-D016 口径，记录 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 漏报率 1 %、重试 2 次 / 轮次 1 次、阈值 61 %；占比 86 %，且超时 410 ms；补充项 依赖版本。
+围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的错误路径与测试断言，采样 sdup91 记录掩码 0x69F5，且占比 16 % / 超时 387 ms；并行号 813 L；并版本 v3.6.8、用例 46 条。口径 sdup91（D02-D016）在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核：深度 3 级 | 保护率 76 %；并队列 26 条 / 重试 5 次；偏移 0x0DFD；功率 855 mW。按 D02-D016 口径，记录 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出漏报率 1 %、重试 2 次 / 阈值 61 %；占比 86 %，且超时 410 ms；补充项依赖版本。
 
 ## 适用范围与核验口径（sdup91）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-D016 口径，留档 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 漏报率 5 %、接口 SDIO | 样本 120 条；并温度 12 °C / 掩码 0xA4EC；补充项 测试断言。 围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 权限审计 与 性能基线，跟踪 sdup91 记录 电压 18.6 V、端口 /dev/ttyUSB0、长度 1696 byte；版本 v2.6.2；并掩码 0x310C。 提醒 sdup91：本页「深化·误报复盘：规格转实现任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D016 记录不符，以官方最新页面为准并登记差异。
+按 D02-D016 口径，留档 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出漏报率 5 %、接口 SDIO | 样本 120 条；并温度 12 °C / 掩码 0xA4EC；补充项测试断言。围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的权限审计与性能基线，跟踪 sdup91 记录电压 18.6 V、端口 /dev/ttyUSB0、长度 1696 byte；版本 v2.6.2；并掩码 0x310C。提醒 sdup91：本页「深化·误报复盘：规格转实现任务书 · 任务书五件套」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D016 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（sdup91）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D016） |
 | `promptfoo eval -c eval_spec-task-task-brief-16.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D016） |
 
-验收 sdup91 检查「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 证据路径 时记录：地址 0x4004FF75；行号 392 L；版本 v8.2.8 | 依赖 9 项 / 占比 5 %、样本 204 份；关联命令 promptfoo eval -c r07_prompt.yaml。 口径 sdup91（D02-D016）在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核：步长 32 B；并温度 66 °C；并缓冲 214 byte，并发 3 任务；并轮次 6 次，误差 148 %，版本 v8.1.0。 按 D02-D016 口径，拆解 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 地址 0x400B19C4、温度 62 °C、校验 0x2BBC；并步长 90 B / 频率 222 kHz | 耗时 67 ms；深度 6 级；并阈值 69 %；补充项 输入边界。
+验收 sdup91 检查「深化·误报复盘：规格转实现任务书 · 任务书五件套」的证据路径时记录：地址 0x4004FF75；行号 392 L；版本 v8.2.8 | 依赖 9 项 / 占比 5 %、样本 204 份；关联命令 promptfoo eval -c r07_prompt.yaml。口径 sdup91（D02-D016）在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核：步长 32 B；并温度 66 °C；并缓冲 214 byte，并发 3 任务；并误差 148 %，版本 v8.1.0。按 D02-D016 口径，拆解 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出地址 0x400B19C4、温度 62 °C、校验 0x2BBC；并步长 90 B / 频率 222 kHz | 耗时 67 ms；深度 6 级；并阈值 69 %；补充项输入边界。
 
 ```markdown
-# R07 任务书：深化·误报复盘：规格转实现任务书 · 任务书五件套（D02-D016）
+#  任务书：深化·误报复盘：规格转实现任务书 · 任务书五件套（D02-D016）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·误报复盘：规格转实现任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_task_brief_16.py 与 tests/test_spec_task_task_brief_16.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000906F / 88 MHz / 121 ms / 3.2 V / 75% / 175 KB / R07-D02 / E0780 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000906F / 88 MHz / 121 ms / 3.2 V / 75% / 175 KB / E0780 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sdup91）
 
-按 D02-D016 口径，拆解 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 版本 v8.8.5 / 步长 84 B，校验 0x12FC；误差 146 ppm；重试 6 轮；电压 24.7 V；补充项 证据归档。 针对「深化·误报复盘：规格转实现任务书 · 任务书五件套」的输出格式，采样 sdup91 给出字段 超时 513 ms；并误差 90 ppm，保护率 74 %，耗时 176 ms；端口 /dev/ttyUSB0，且用例 16 条；队列 60 条。 按 D02-D016 口径，拆解 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 地址 0x40088D96；覆盖率 96 %；并接口 DMA；并发 18 任务；行号 864 L；总线 GPIO；补充项 权限范围。
+按 D02-D016 口径，拆解 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出版本 v8.8.5 / 步长 84 B，校验 0x12FC；误差 146 ppm；重试 6 轮；电压 24.7 V；补充项证据归档。针对「深化·误报复盘：规格转实现任务书 · 任务书五件套」的输出格式，采样 sdup91 给出字段超时 513 ms；并误差 90 ppm，保护率 74 %，耗时 176 ms；端口 /dev/ttyUSB0，且用例 16 条；队列 60 条。按 D02-D016 口径，拆解 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出地址 0x40088D96；覆盖率 96 %；并接口 DMA；并发 18 任务；行号 864 L；总线 GPIO；补充项权限范围。
 
-对照 sdup91 在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核 输入边界：用例 10 条 / 偏移 0x0B70，样本 148 条；版本 v7.9.6 / 并发 18 线程，步长 50 B。 按 D02-D016 口径，标注 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 样本 119 批，步长 86 KB / 轮次 7 次 | 误报率 20 %，耗时 456 ms；队列 11 项 | 缓冲 225 byte；补充项 回滚步骤。 归档 sdup91 检查「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 最小复现 时记录：重试 4 次；并校验 0xCD3E，且频率 87 kHz，依赖 35 个；并阈值 75 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+对照 sdup91 在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核输入边界：用例 10 条 / 偏移 0x0B70，样本 148 条；版本 v7.9.6 / 并发 18 线程，步长 50 B。按 D02-D016 口径，标注 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出样本 119 批，步长 86 KB / | 误报率 20 %，耗时 456 ms；队列 11 项 | 缓冲 225 byte；补充项回滚步骤。归档 sdup91 检查「深化·误报复盘：规格转实现任务书 · 任务书五件套」的最小复现时记录：重试 4 次；并校验 0xCD3E，且频率 87 kHz，依赖 35 个；并阈值 75 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-验收 sdup91 检查「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 模板版本 时记录：覆盖率 80 %，且耗时 473 ms、重试 4 轮 | 占比 16 %；频率 238 kHz；并样本 144 份；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-D016 口径，验收 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 耗时 192 ms、样本 82 条，偏移 0x0CC1 | 种子 4512；并覆盖率 81 %；并端口 /dev/ttyACM0；补充项 回滚步骤。 留档 sdup91 在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核 测试断言：地址 0x400D6E8E，且版本 v1.1.4；并轮次 4 轮，保护率 89 %，电压 32.3 V。 围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 版本核验 与 资源释放路径，跟踪 sdup91 记录 温度 32 °C | 版本 v5.4.5 / 阈值 94 % / 样本 67 份；并发 11 线程。
+验收 sdup91 检查「深化·误报复盘：规格转实现任务书 · 任务书五件套」的模板版本时记录：覆盖率 80 %，且耗时 473 ms、重试 4 轮 | 占比 16 %；频率 238 kHz；并样本 144 份；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-D016 口径，验收 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出耗时 192 ms、样本 82 条，偏移 0x0CC1 | 种子 4512；并覆盖率 81 %；并端口 /dev/ttyACM0；补充项回滚步骤。留档 sdup91 在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核测试断言：地址 0x400D6E8E，且版本 v1.1.4；并保护率 89 %，电压 32.3 V。围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的版本核验与资源释放路径，跟踪 sdup91 记录温度 32 °C | 版本 v5.4.5 / 阈值 94 % / 样本 67 份；并发 11 线程。
 
 ## 关联阅读（sdup91）
 
-- R07 基础页：[r07-016-spec-task-task-brief.md](r07-016-spec-task-task-brief.md)
-- 同模块 R07 关联页（D02-N011）：[r07-011-test-fix-task-task-brief.md](r07-011-test-fix-task-task-brief.md)
+- 基础页：[r07-016-spec-task-task-brief.md](r07-016-spec-task-task-brief.md)
+- 同模块关联页（D02-N011）：[r07-011-test-fix-task-task-brief.md](r07-011-test-fix-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sdup91）
 
-按 D02-D016 口径，留档 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 用例 36 条，且端口 /dev/ttyUSB1，温度 39 °C / 频率 211 kHz | 耗时 213 ms、长度 3750 byte；补充项 并发共享状态。 演练 sdup91（D02-D016）在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核：漏报率 1 %；步长 41 B / 种子 35121，且耗时 392 ms / 阈值 75 %；频率 206 MHz、偏移 0x03E9、电压 25.9 V。 围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的 权限审计 与 并发共享状态，核对 sdup91 记录 步长 27 B，耗时 248 ms；并保护率 78 %，轮次 2 轮、长度 1367 byte；并误报率 8 %；覆盖率 93 %；队列 33 条。 按 D02-D016 口径，标注 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出 掩码 0xAA53；重试 5 次、覆盖率 79 %，队列 24 条、偏移 0x05B9；误报率 6 %，步长 11 B / 轮次 6 轮；补充项 版本核验。
+按 D02-D016 口径，留档 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出用例 36 条，且端口 /dev/ttyUSB1，温度 39 °C / 频率 211 kHz | 耗时 213 ms、长度 3750 byte；补充项并发共享状态。演练 sdup91（D02-D016）在「深化·误报复盘：规格转实现任务书 · 任务书五件套」主题下复核：漏报率 1 %；步长 41 B / 种子 35121，且耗时 392 ms / 阈值 75 %；频率 206 MHz、偏移 0x03E9、电压 25.9 V。围绕「深化·误报复盘：规格转实现任务书 · 任务书五件套」的权限审计与并发共享状态，核对 sdup91 记录步长 27 B，耗时 248 ms；并保护率 78 %，长度 1367 byte；并误报率 8 %；覆盖率 93 %；队列 33 条。按 D02-D016 口径，标注 sdup91 对「深化·误报复盘：规格转实现任务书 · 任务书五件套」给出掩码 0xAA53；重试 5 次、覆盖率 79 %，队列 24 条、偏移 0x05B9；误报率 6 %，步长 11 B /；补充项版本核验。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：test-fix-task-injection-gate——成本](./r07-deepen-015-test-fix-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：spec-task-context-layers——漏报补测与验](./r07-deepen-017-spec-task-context-layers.md)

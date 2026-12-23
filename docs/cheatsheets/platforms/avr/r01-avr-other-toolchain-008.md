@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 工具链命令速查表：烧录 bootloader（ATmega4809 (megaAVR 0-series) · R01-008）"
-description: "其他 AVR 工具链命令速查表：烧录 bootloader；适用 ATmega4809 (megaAVR 0-series) 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 工具链命令速查表：烧录 bootloader（ATmega4809 (megaAVR 0-series)）"
+description: "其他 AVR 工具链命令速查表：烧录 bootloader；适用 ATmega4809 (megaAVR 0-series) 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega4809 (megaAVR 0-series) / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 其他 AVR 工具链命令速查表：烧录 bootloader（ATmega4809 (megaAVR 0-series) · R01-008）
+# 其他 AVR 工具链命令速查表：烧录 bootloader（ATmega4809 (megaAVR 0-series)）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega4809 (megaAVR 0-series)）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega4809 (megaAVR 0-series)）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ avrdude -c arduino -p m4809 -P /dev/ttyUSB0 -b 115200 -U flash:w:app.hex:i
 
 ## 使用与核验建议
 
-把本表当作 其他 AVR 的「烧录 bootloader」检查单：硬件上先查 ATmega4809 (megaAVR 0-series) 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作其他 AVR 的「烧录 bootloader」检查单：硬件上先查 ATmega4809 (megaAVR 0-series) 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：仅作示意：fuse 值必须按目标板/晶振/波特率核对；板卡间不通用。
 - 边界条件：platformio.ini 配置 board/framework/upload_port；库依赖。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「烧录 bootloader」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「烧录 bootloader」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「烧录 bootloader」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ avrdude -c arduino -p m4809 -P /dev/ttyUSB0 -b 115200 -U flash:w:app.hex:i
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-avr-other-toolchain-004](./r01-avr-other-toolchain-004.md)
+
+---
+
+**上一篇**：[其他 AVR 工具链命令速查表：avr-gcc 直接编译（ATmega1284P](./r01-avr-other-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 工具链命令速查表：查看开发板/端口（ATmega32A）](./r01-avr-other-toolchain-009.md)

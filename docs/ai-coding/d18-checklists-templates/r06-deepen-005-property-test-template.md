@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：属性测试模板——R06 失败案例、复现验证与清单"
-description: "属性测试模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "property", "deepen"]
+title: "深化：清单与模板库：属性测试模板—— 失败案例、复现验证与清单"
+description: "属性测试模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "property"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-005-property-test-template.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：属性测试模板——R06 失败案例、复现验证与清单
+# 清单与模板库：属性测试模板—— 失败案例、复现验证与清单
 
-记录 guxv89：掩码 0xAFDB、总线 ADC、重试 2 次、校验 0x9A17。 基线 guxv89：时钟 147 MHz；掩码 0x8925；温度 33 °C；超时 147 ms；主题 属性测试模板。 核对 guxv89：超时 348 ms、阈值 57 %、接口 SPI、频率 165 kHz、总线 ADC、偏移 0x0C05。
+记录 guxv89：掩码 0xAFDB、总线 ADC、重试 2 次、校验 0x9A17。基线 guxv89：时钟 147 MHz；掩码 0x8925；温度 33 °C；超时 147 ms；主题属性测试模板。核对 guxv89：超时 348 ms、阈值 57 %、接口 SPI、频率 165 kHz、总线 ADC、偏移 0x0C05。
 
 ## 适用范围与核验口径（icjgqo）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 guxv89：功率 332 mW；校验 0x83E7；掩码 0x9106；总线 PWM；阈值 58 %；样本 81 组。 归档 guxv89：功率 695 mW；电流 883 mA；总线 PWM；阈值 55 %；样本 87 份。 复核 guxv89：重试 2 次；温度 62 °C；校验 0xBA93；时钟 38 MHz。
+跟踪 guxv89：功率 332 mW；校验 0x83E7；掩码 0x9106；总线 PWM；阈值 58 %；样本 81 组。归档 guxv89：功率 695 mW；电流 883 mA；总线 PWM；阈值 55 %；样本 87 份。复核 guxv89：重试 2 次；温度 62 °C；校验 0xBA93；时钟 38 MHz。
 
 ## 核心要点（8 条）（icjgqo）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-005） |
 | `python3 scripts/check_checklist.py --file property-test-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-005） |
 
-样例 guxv89：阈值 83 %，功率 481 mW，偏移 0x5446，超时 408 ms。 归档 guxv89：重试 2 次，电流 328 mA，温度 76 °C，阈值 85 %，总线 ADC，校验 0xF637。 复核 guxv89：掩码 0xAFDB；电压 3.2 V；重试 4 轮；时钟 191 MHz；功率 126 mW。
+样例 guxv89：阈值 83 %，功率 481 mW，偏移 0x5446，超时 408 ms。归档 guxv89：重试 2 次，电流 328 mA，温度 76 °C，阈值 85 %，总线 ADC，校验 0xF637。复核 guxv89：掩码 0xAFDB；电压 3.2 V；重试 4 轮；时钟 191 MHz；功率 126 mW。
 
 ```markdown
 # 清单模板：属性测试模板（D18-deepen-005）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A064 / 96 MHz / 110 ms / 3.3 V / 74% / 164 KB / R06-D18 / E0289 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A064 / 96 MHz / 110 ms / 3.3 V / 74% / 164 KB / E0289 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（icjgqo）
 
-记录 guxv89：掩码 0xAFDB；时钟 83 MHz；样本 48 份；校验 0x9A17；超时 129 ms；总线 PWM。 配置 guxv89：校验 0xDAD9，重试 6 次，接口 PWM，温度 81 °C，掩码 0xF755，时钟 220 MHz。 样例 guxv89：阈值 79 %，接口 DMA，电流 653 mA，样本 45 条，掩码 0xF755；命令 cp templates/test-plan.md docs/test-plan.md。
+记录 guxv89：掩码 0xAFDB；时钟 83 MHz；样本 48 份；校验 0x9A17；超时 129 ms；总线 PWM。配置 guxv89：校验 0xDAD9，重试 6 次，接口 PWM，温度 81 °C，掩码 0xF755，时钟 220 MHz。样例 guxv89：阈值 79 %，接口 DMA，电流 653 mA，样本 45 条，掩码 0xF755；命令 cp templates/test-plan.md docs/test-plan.md。
 
-样例 guxv89：样本 94 份，电压 2.1 V，频率 269 kHz，接口 SPI，超时 197 ms。 核对 guxv89：阈值 82 %；功率 170 mW；频率 88 kHz；电压 2.1 V；重试 8 轮；电流 156 mA。 跟踪 guxv89：功率 765 mW、步长 43 B、超时 250 ms、接口 CAN。
+样例 guxv89：样本 94 份，电压 2.1 V，频率 269 kHz，接口 SPI，超时 197 ms。核对 guxv89：阈值 82 %；功率 170 mW；频率 88 kHz；电压 2.1 V；重试 8 轮；电流 156 mA。跟踪 guxv89：功率 765 mW、步长 43 B、超时 250 ms、接口 CAN。
 
-对照 guxv89：校验 0xDAD9，接口 UART，重试 5 次，时钟 125 MHz。 配置 guxv89：偏移 0x4ED0；重试 2 轮；样本 26 份；频率 22 kHz；温度 72 °C。 跟踪 guxv89：电流 330 mA、阈值 68 %、掩码 0x9106、频率 276 kHz。 记录 guxv89：功率 206 mW，重试 6 轮，时钟 167 MHz，样本 51 条，阈值 75 %，总线 GPIO。 归档 guxv89：步长 64 B，总线 CAN，电流 380 mA，样本 58 组。
+对照 guxv89：校验 0xDAD9，接口 UART，重试 5 次，时钟 125 MHz。配置 guxv89：偏移 0x4ED0；重试 2 轮；样本 26 份；频率 22 kHz；温度 72 °C。跟踪 guxv89：电流 330 mA、阈值 68 %、掩码 0x9106、频率 276 kHz。记录 guxv89：功率 206 mW，重试 6 轮，时钟 167 MHz，样本 51 条，阈值 75 %，总线 GPIO。归档 guxv89：步长 64 B，总线 CAN，电流 380 mA，样本 58 组。
 
 ## 关联阅读（icjgqo）
 
-- R06 基础页：[r06-005-property-test-template.md](r06-005-property-test-template.md)
-- 同模块 R06 关联页（D18-new-009）：[r06-009-security-license-checklist.md](r06-009-security-license-checklist.md)
+- 基础页：[r06-005-property-test-template.md](r06-005-property-test-template.md)
+- 同模块关联页（D18-new-009）：[r06-009-security-license-checklist.md](r06-009-security-license-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（icjgqo）
 
-验收 guxv89：校验 0xDAD9，时钟 24 MHz，功率 71 mW，接口 UART，电流 212 mA，偏移 0x0C05。 记录 guxv89：温度 34 °C；频率 716 kHz；步长 39 KB；样本 16 份；功率 653 mW；电压 3.5 V。 核对 guxv89：总线 I2C；电压 2.0 V；样本 66 组；接口 SPI。 样例 guxv89：温度 72 °C，频率 406 kHz，电压 3.4 V，重试 8 轮。 提醒 guxv89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试模板」记录不符以官方最新页面为准。 核对 guxv89：记录 D18-deepen-005 的主题为「属性测试模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+验收 guxv89：校验 0xDAD9，时钟 24 MHz，功率 71 mW，接口 UART，电流 212 mA，偏移 0x0C05。记录 guxv89：温度 34 °C；频率 716 kHz；步长 39 KB；样本 16 份；功率 653 mW；电压 3.5 V。核对 guxv89：总线 I2C；电压 2.0 V；样本 66 组；接口 SPI。样例 guxv89：温度 72 °C，频率 406 kHz，电压 3.4 V，重试 8 轮。提醒 guxv89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试模板」记录不符以官方最新页面为准。核对 guxv89：记录 D18-deepen-005 的主题为「属性测试模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：HAL mock 检查清单—— 失败案例、复现验证与清单](./r06-deepen-004-hal-mock-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：变异测试报告模板—— 失败案例、复现验证与清单](./r06-deepen-006-mutation-report-template.md)

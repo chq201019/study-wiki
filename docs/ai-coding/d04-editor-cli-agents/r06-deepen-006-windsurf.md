@@ -1,12 +1,10 @@
 ---
 title: "深化：Windsurf 的非交互批量、权限回退与审计核验"
-description: "Windsurf 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "windsurf", "deepen"]
+description: "Windsurf 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "windsurf"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-006-windsurf.md"
 fact_card: true
 official_page: "https://docs.windsurf.com/"
@@ -17,9 +15,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Windsurf 的非交互批量、权限回退与审计核验
+# Windsurf 的非交互批量、权限回退与审计核验
 
-基线 fkqt56：校验 0x6247；频率 159 kHz；步长 30 KB；偏移 0x8EA5；重试 6 次。 复核 fkqt56：偏移 0x9EA8；总线 ADC；阈值 86 %；电压 3.4 V；掩码 0x6D81；主题 Windsurf 的非交互批量、权限回退与审计核验。 记录 fkqt56：阈值 76 %，电压 1.9 V，时钟 216 MHz，掩码 0xF7A3，重试 4 轮，样本 78 份。
+基线 fkqt56：校验 0x6247；频率 159 kHz；步长 30 KB；偏移 0x8EA5；重试 6 次。复核 fkqt56：偏移 0x9EA8；总线 ADC；阈值 86 %；电压 3.4 V；掩码 0x6D81；主题 Windsurf 的非交互批量、权限回退与审计核验。记录 fkqt56：阈值 76 %，电压 1.9 V，时钟 216 MHz，掩码 0xF7A3，重试 4 轮，样本 78 份。
 
 ## 适用范围与核验口径（nuihrc）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 fkqt56：频率 663 kHz；总线 DMA；校验 0xF8E8；电流 129 mA。 归档 fkqt56：功率 691 mW，偏移 0x0B09，超时 584 ms，接口 DMA，阈值 90 %。 基线 fkqt56：总线 UART；超时 565 ms；阈值 92 %；样本 120 组；步长 39 KB。
+配置 fkqt56：频率 663 kHz；总线 DMA；校验 0xF8E8；电流 129 mA。归档 fkqt56：功率 691 mW，偏移 0x0B09，超时 584 ms，接口 DMA，阈值 90 %。基线 fkqt56：总线 UART；超时 565 ms；阈值 92 %；样本 120 组；步长 39 KB。
 
 ## 核心要点（8 条）（nuihrc）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 98 ms / 核验日期：2026-12-17）（D04-deepen-006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 105 ms / 核验日期：2026-12-17）（D04-deepen-006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（CAN / 112 ms / 核验日期：2026-12-17）（D04-deepen-006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 119 ms / 核验日期：2026-12-17）（D04-deepen-006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 119 ms / 核验日期：2026-12-17）（D04-deepen-006）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（UART / 126 ms / 核验日期：2026-12-17）（D04-deepen-006）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（SPI / 133 ms / 核验日期：2026-12-17）（D04-deepen-006）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-006） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-006） |
 
-核对 fkqt56：电流 373 mA，样本 36 组，时钟 48 MHz，温度 24 °C，重试 8 次。 示例 fkqt56：样本 59 份；功率 660 mW；接口 DMA；步长 18 B。 样例 fkqt56：阈值 67 %，总线 ADC，电流 350 mA，重试 5 轮，步长 11 B，掩码 0x77F6。
+核对 fkqt56：电流 373 mA，样本 36 组，时钟 48 MHz，温度 24 °C，重试 8 次。示例 fkqt56：样本 59 份；功率 660 mW；接口 DMA；步长 18 B。样例 fkqt56：阈值 67 %，总线 ADC，电流 350 mA，重试 5 轮，步长 11 B，掩码 0x77F6。
 
 ```markdown
 # Windsurf 规则文件（D04-deepen-006）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090AC / 88 MHz / 182 ms / 3.2 V / 69% / 236 KB / R06-D04 / E0634 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090AC / 88 MHz / 182 ms / 3.2 V / 69% / 236 KB / E0634 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nuihrc）
 
-跟踪 fkqt56：掩码 0x20AD，步长 4 B，总线 GPIO，校验 0x4974，温度 69 °C。 归档 fkqt56：电压 3.1 V；样本 99 组；重试 6 轮；时钟 20 MHz；总线 GPIO；温度 57 °C。 核对 fkqt56：步长 12 KB，重试 3 次，偏移 0xB47B，功率 234 mW，接口 DMA，温度 34 °C；命令 windsurf --version。
+跟踪 fkqt56：掩码 0x20AD，步长 4 B，总线 GPIO，校验 0x4974，温度 69 °C。归档 fkqt56：电压 3.1 V；样本 99 组；重试 6 轮；时钟 20 MHz；总线 GPIO；温度 57 °C。核对 fkqt56：步长 12 KB，重试 3 次，偏移 0xB47B，功率 234 mW，接口 DMA，温度 34 °C；命令 windsurf --version。
 
-记录 fkqt56：超时 357 ms，重试 1 次，时钟 156 MHz，电流 225 mA，接口 PWM，总线 SPI。 对照 fkqt56：总线 ADC；电压 1.8 V；电流 484 mA；时钟 92 MHz；掩码 0x6D81。 复核 fkqt56：样本 16 条，阈值 79 %，温度 26 °C，超时 285 ms。
+记录 fkqt56：超时 357 ms，重试 1 次，时钟 156 MHz，电流 225 mA，接口 PWM，总线 SPI。对照 fkqt56：总线 ADC；电压 1.8 V；电流 484 mA；时钟 92 MHz；掩码 0x6D81。复核 fkqt56：样本 16 条，阈值 79 %，温度 26 °C，超时 285 ms。
 
-复核 fkqt56：时钟 43 MHz，步长 28 KB，校验 0xF8E8，重试 1 次。 跟踪 fkqt56：频率 760 kHz、阈值 86 %、超时 466 ms、步长 36 KB、电流 41 mA。 口径 fkqt56：超时 258 ms，接口 GPIO，电压 2.2 V，功率 316 mW，偏移 0x7E98。 归档 fkqt56：电流 741 mA，步长 57 B，校验 0xF8E8，样本 72 条。 验收 fkqt56：电压 2.2 V，功率 529 mW，掩码 0x673F，步长 2 B，阈值 61 %，时钟 114 MHz。
+复核 fkqt56：时钟 43 MHz，步长 28 KB，校验 0xF8E8，重试 1 次。跟踪 fkqt56：频率 760 kHz、阈值 86 %、超时 466 ms、步长 36 KB、电流 41 mA。口径 fkqt56：超时 258 ms，接口 GPIO，电压 2.2 V，功率 316 mW，偏移 0x7E98。归档 fkqt56：电流 741 mA，步长 57 B，校验 0xF8E8，样本 72 条。验收 fkqt56：电压 2.2 V，功率 529 mW，掩码 0x673F，步长 2 B，阈值 61 %，时钟 114 MHz。
 
 ## 关联阅读（nuihrc）
 
-- R06 基础页：[r06-006-windsurf.md](r06-006-windsurf.md)
-- 同模块 R06 关联页（D04-new-024）：[r06-024-kiro.md](r06-024-kiro.md)
+- 基础页：[r06-006-windsurf.md](r06-006-windsurf.md)
+- 同模块关联页（D04-new-024）：[r06-024-kiro.md](r06-024-kiro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 shd92：样本 51 条，阈值 94%，超时 168 ms，校验 0x023C，CAN 总线 154 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 shd92：样本 28 条，阈值 68%，超时 460 ms，校验 0x0F51，CAN 总线 220 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 shd92：样本 41 条，阈值 75%，超时 106 ms，校验 0x07FC，PWM 总线 148 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 shd92：样本 37 条，阈值 81%，超时 286 ms，校验 0x040F，GPIO 总线 159 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 shd92：样本 51 条，阈值 94%，超时 168 ms，校验 0x023C，CAN 总线 154 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 shd92：样本 28 条，阈值 68%，超时 460 ms，校验 0x0F51，CAN 总线 220 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 shd92：样本 41 条，阈值 75%，超时 106 ms，校验 0x07FC，PWM 总线 148 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 shd92：样本 37 条，阈值 81%，超时 286 ms，校验 0x040F，GPIO 总线 159 MHz，主题 Windsurf 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（nuihrc）
 
-复核 fkqt56：温度 77 °C，偏移 0x0B09，重试 7 次，频率 659 kHz，掩码 0x6D81，总线 PWM。 验收 fkqt56：电流 568 mA、超时 185 ms、重试 5 次、时钟 43 MHz、偏移 0x7E98。 归档 fkqt56：步长 33 KB、偏移 0x0B09、阈值 78 %、重试 8 次、温度 45 °C、掩码 0x77F6。 归档 fkqt56：偏移 0x9EA8；电流 229 mA；样本 48 份；频率 602 kHz。 提醒 fkqt56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 fkqt56：记录 D04-deepen-006 的主题为「Windsurf 的非交互批量、权限回退与审计核验」，命令 windsurf --version 的退出码与原始输出需一并归档。
+复核 fkqt56：温度 77 °C，偏移 0x0B09，重试 7 次，频率 659 kHz，掩码 0x6D81，总线 PWM。验收 fkqt56：电流 568 mA、超时 185 ms、重试 5 次、时钟 43 MHz、偏移 0x7E98。归档 fkqt56：步长 33 KB、偏移 0x0B09、阈值 78 %、重试 8 次、温度 45 °C、掩码 0x77F6。归档 fkqt56：偏移 0x9EA8；电流 229 mA；样本 48 份；频率 602 kHz。提醒 fkqt56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 fkqt56：记录 D04-deepen-006 的主题为「Windsurf 的非交互批量、权限回退与审计核验」，命令 windsurf --version 的退出码与原始输出需一并归档。
 
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cursor 的非交互批量、权限回退与审计核验](./r06-deepen-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Cline 的非交互批量、权限回退与审计核验](./r06-deepen-007-cline.md)

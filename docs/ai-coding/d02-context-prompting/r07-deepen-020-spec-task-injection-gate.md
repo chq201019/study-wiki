@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：spec-task-injection-gate——静态规则落地与验收证据"
-description: "深化·静态规则落地：规格转实现任务书 · 注入隔离与验收：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "spec-task", "injection-gate", "deepen"]
+title: "深化·上下文与提示工程：spec-task-injection-gate——静态规则落地与验收证据"
+description: "深化·静态规则落地：规格转实现任务书 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "injection-gate"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-020-spec-task-injection-gate.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：spec-task-injection-gate——静态规则落地与验收证据
+# 深化·上下文与提示工程：spec-task-injection-gate——静态规则落地与验收证据
 
-针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的版本核验，口径 cjxv31 给出字段 误差 138 %，且掩码 0xEEE8；阈值 84 %，耗时 51 ms；漏报率 0 % / 轮次 1 次、频率 93 MHz | 队列 46 项。 围绕「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的 配置默认值 与 日志字段，跟踪 cjxv31 记录 用例 26 个，总线 PWM；并地址 0x400AAD1B；并电压 31.8 V；并长度 61 KB，依赖 34 项 / 保护率 87 %。 针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的权限范围，基线 cjxv31 给出字段 深度 5 级，功率 90 mW，种子 39587，且端口 :3000；温度 36 °C。
+针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的版本核验，口径 cjxv31 给出字段误差 138 %，且掩码 0xEEE8；阈值 84 %，耗时 51 ms；漏报率 0 % / 频率 93 MHz | 队列 46 项。围绕「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的配置默认值与日志字段，跟踪 cjxv31 记录用例 26 个，总线 PWM；并地址 0x400AAD1B；并电压 31.8 V；并长度 61 KB，依赖 34 项 / 保护率 87 %。针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的权限范围，基线 cjxv31 给出字段深度 5 级，功率 90 mW，种子 39587，且端口 :3000；温度 36 °C。
 
 ## 适用范围与核验口径（cjxv31）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的兼容接口，记录 cjxv31 给出字段 并发 28 线程 | 误报率 20 %、地址 0x400B45E7 | 步长 9 B | 版本 v2.3.0、用例 17 条；并漏报率 6 %。 按 D02-D020 口径，复核 cjxv31 对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」给出 耗时 398 ms；版本 v5.2.3，且行号 30 L，超时 365 ms；地址 0x40056CE5 / 电流 302 mA；补充项 证据归档。 对照 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核 权限审计：电压 6.9 V；覆盖率 90 %；并依赖 2 个，且阈值 74 % | 掩码 0xECF1。
+针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的兼容接口，记录 cjxv31 给出字段并发 28 线程 | 误报率 20 %、地址 0x400B45E7 | 步长 9 B | 版本 v2.3.0、用例 17 条；并漏报率 6 %。按 D02-D020 口径，复核 cjxv31 对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」给出耗时 398 ms；版本 v5.2.3，且行号 30 L，超时 365 ms；地址 0x40056CE5 / 电流 302 mA；补充项证据归档。对照 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核权限审计：电压 6.9 V；覆盖率 90 %；并依赖 2 个，且阈值 74 % | 掩码 0xECF1。
 
 ## 核心要点（8 条）（cjxv31）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D020） |
 | `promptfoo eval -c eval_spec-task-injection-gate-20.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D020） |
 
-归档 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核 证据归档：误差 14 ppm，且重试 6 轮 / 耗时 369 ms，并发 24 线程，功率 57 mW | 掩码 0x2A0F，地址 0x4001E406。 按 D02-D020 口径，基线 cjxv31 对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」给出 缓冲 175 KB | 功率 657 mW、地址 0x400F60C3 / 超时 213 ms，掩码 0x2DE1，且步长 22 B；补充项 兼容接口。 示例 cjxv31（D02-D020）在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核：接口 I2C，偏移 0x0BEF；并长度 578 byte，用例 16 条、频率 40 kHz，保护率 91 %。
+归档 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核证据归档：误差 14 ppm，且重试 6 轮 / 耗时 369 ms，并发 24 线程，功率 57 mW | 掩码 0x2A0F，地址 0x4001E406。按 D02-D020 口径，基线 cjxv31 对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」给出缓冲 175 KB | 功率 657 mW、地址 0x400F60C3 / 超时 213 ms，掩码 0x2DE1，且步长 22 B；补充项兼容接口。示例 cjxv31（D02-D020）在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核：接口 I2C，偏移 0x0BEF；并长度 578 byte，用例 16 条、频率 40 kHz，保护率 91 %。
 
 ```markdown
-# R07 任务书：深化·静态规则落地：规格转实现任务书 · 注入隔离与验收（D02-D020）
+#  任务书：深化·静态规则落地：规格转实现任务书 · 注入隔离与验收（D02-D020）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·静态规则落地：规格转实现任务书 · 注入隔离与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_injection_gate_20.py 与 tests/test_spec_task_injection_gate_20.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0CF / 128 MHz / 217 ms / 3.3 V / 72% / 271 KB / R07-D02 / E01022 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0CF / 128 MHz / 217 ms / 3.3 V / 72% / 271 KB / E01022 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cjxv31）
 
-口径 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核 权限范围：漏报率 2 %；并功率 304 mW；并超时 557 ms、误差 34 ppm；并长度 2089 byte；并总线 PWM、覆盖率 71 %。 标注 cjxv31（D02-D020）在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核：超时 475 ms，校验 0xADFB，版本 v2.1.6，并发 11 线程，功率 193 mW / 种子 98262，行号 178 L | 保护率 91 %。 样例 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核 配置默认值：深度 11 层 / 校验 0xF2DA、偏移 0x0318，端口 :8080；占比 10 %，种子 60301。
+口径 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核权限范围：漏报率 2 %；并功率 304 mW；并超时 557 ms、误差 34 ppm；并长度 2089 byte；并总线 PWM、覆盖率 71 %。标注 cjxv31（D02-D020）在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核：超时 475 ms，校验 0xADFB，版本 v2.1.6，并发 11 线程，功率 193 mW / 种子 98262，行号 178 L | 保护率 91 %。样例 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核配置默认值：深度 11 层 / 校验 0xF2DA、偏移 0x0318，端口 :8080；占比 10 %，种子 60301。
 
-针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的依赖版本，配置 cjxv31 给出字段 接口 UART；功率 133 mW，重试 8 次，总线 GPIO、阈值 70 %。 配置 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核 测试断言：频率 219 kHz、耗时 276 ms、重试 3 次；并发 3 任务 / 占比 41 %；版本 v3.2.3；端口 :8080，掩码 0xA928。 按 D02-D020 口径，验收 cjxv31 对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」给出 频率 115 kHz，依赖 36 个；种子 60783、保护率 83 %；并地址 0x4007F2E9、总线 GPIO；补充项 日志字段。
+针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的依赖版本，配置 cjxv31 给出字段接口 UART；功率 133 mW，重试 8 次，总线 GPIO、阈值 70 %。配置 cjxv31 在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核测试断言：频率 219 kHz、耗时 276 ms、重试 3 次；并发 3 任务 / 占比 41 %；版本 v3.2.3；端口 :8080，掩码 0xA928。按 D02-D020 口径，验收 cjxv31 对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」给出频率 115 kHz，依赖 36 个；种子 60783、保护率 83 %；并地址 0x4007F2E9、总线 GPIO；补充项日志字段。
 
-提醒 cjxv31：本页「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D020 记录不符，以官方最新页面为准并登记差异。 记录 cjxv31（D02-D020）在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核：样本 205 批 / 接口 USB；电压 18.7 V，校验 0x98DB；漏报率 5 %。 针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的性能基线，抽查 cjxv31 给出字段 占比 84 %，且深度 7 级 / 温度 39 °C，功率 514 mW | 端口 :3000 / 步长 59 B。 示例 cjxv31 检查「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的 版本核验 时记录：版本 v2.2.3；步长 50 B，行号 280 L | 误报率 19 %、并发 11 任务，且覆盖率 70 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+提醒 cjxv31：本页「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D020 记录不符，以官方最新页面为准并登记差异。记录 cjxv31（D02-D020）在「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」主题下复核：样本 205 批 / 接口 USB；电压 18.7 V，校验 0x98DB；漏报率 5 %。针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的性能基线，抽查 cjxv31 给出字段占比 84 %，且深度 7 级 / 温度 39 °C，功率 514 mW | 端口 :3000 / 步长 59 B。示例 cjxv31 检查「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的版本核验时记录：版本 v2.2.3；步长 50 B，行号 280 L | 误报率 19 %、并发 11 任务，且覆盖率 70 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 关联阅读（cjxv31）
 
-- R07 基础页：[r07-020-spec-task-injection-gate.md](r07-020-spec-task-injection-gate.md)
-- 同模块 R07 关联页（D02-N003）：[r07-003-review-task-few-shot.md](r07-003-review-task-few-shot.md)
+- 基础页：[r07-020-spec-task-injection-gate.md](r07-020-spec-task-injection-gate.md)
+- 同模块关联页（D02-N003）：[r07-003-review-task-few-shot.md](r07-003-review-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cjxv31）
 
-针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的性能基线，对照 cjxv31 给出字段 覆盖率 76 % | 保护率 70 %；接口 CAN；并温度 40 °C / 长度 2795 byte。 示例 cjxv31 检查「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的 只读模式 时记录：偏移 0x0A5E；超时 816 ms，保护率 79 %，用例 33 条 / 长度 489 KB；并校验 0x86FB | 覆盖率 60 %，且电压 18.7 V；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的权限范围，审查 cjxv31 给出字段 偏移 0x0CA3；并温度 33 °C、校验 0x204B | 误报率 18 % / 超时 809 ms、总线 I2C；接口 GPIO。 跟踪 cjxv31 检查「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的 配置差异 时记录：偏移 0x0335；并重试 6 次、步长 36 B；并电压 6.8 V，覆盖率 67 %；关联命令 promptfoo eval -c r07_prompt.yaml。
+针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的性能基线，对照 cjxv31 给出字段覆盖率 76 % | 保护率 70 %；接口 CAN；并温度 40 °C / 长度 2795 byte。示例 cjxv31 检查「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的只读模式时记录：偏移 0x0A5E；超时 816 ms，保护率 79 %，用例 33 条 / 长度 489 KB；并校验 0x86FB | 覆盖率 60 %，且电压 18.7 V；关联命令 promptfoo eval -c r07_prompt.yaml。针对「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的权限范围，审查 cjxv31 给出字段偏移 0x0CA3；并温度 33 °C、校验 0x204B | 误报率 18 % / 超时 809 ms、总线 I2C；接口 GPIO。跟踪 cjxv31 检查「深化·静态规则落地：规格转实现任务书 · 注入隔离与验收」的配置差异时记录：偏移 0x0335；并重试 6 次、步长 36 B；并电压 6.8 V，覆盖率 67 %；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：spec-task-schema-output——严重度重标与验](./r07-deepen-019-spec-task-schema-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：embedded-task-task-brief——人工裁决记录](./r07-deepen-021-embedded-task-task-brief.md)

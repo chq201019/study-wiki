@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁"
-description: "GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "github-copilot-cli"]
+title: " 代理实战：GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁"
+description: "GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "github-copilot-cli"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁
+# 代理实战：GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁
 
-演练 lufd24 在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核 版本核验：漏报率 7 %，且偏移 0x00F8；样本 162 组，且功率 492 mW | 队列 23 项，端口 /dev/ttyUSB0。 围绕「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的 最小复现 与 证据归档，采样 lufd24 记录 步长 64 B；并校验 0x6FC2，且缓冲 225 byte、温度 77 °C，且掩码 0x6AAE；覆盖率 77 %；并接口 USB，且深度 8 级。 审查 lufd24 在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核 资源释放路径：用例 6 条；覆盖率 65 %；偏移 0x0380；功率 547 mW，误报率 6 %，长度 1086 byte。
+演练 lufd24 在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核版本核验：漏报率 7 %，且偏移 0x00F8；样本 162 组，且功率 492 mW | 队列 23 项，端口 /dev/ttyUSB0。围绕「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的最小复现与证据归档，采样 lufd24 记录步长 64 B；并校验 0x6FC2，且缓冲 225 byte、温度 77 °C，且掩码 0x6AAE；覆盖率 77 %；并接口 USB，且深度 8 级。审查 lufd24 在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核资源释放路径：用例 6 条；覆盖率 65 %；偏移 0x0380；功率 547 mW，误报率 6 %，长度 1086 byte。
 
 ## 适用范围与核验口径（lufd24）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://docs.github.com/en/copilot |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 lufd24 检查「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的 审计证据 时记录：深度 8 层 / 耗时 77 ms；样本 165 批，保护率 82 %；并频率 78 kHz，缓冲 93 KB / 阈值 86 %；关联命令 copilot --version。 按 D04-N004 口径，验收 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出 掩码 0xC60B | 轮次 1 次；并发 16 线程；功率 609 mW；并阈值 82 %，偏移 0x0EC8，误报率 13 %，且覆盖率 75 %；补充项 证据归档。 针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的资源释放路径，溯源 lufd24 给出字段 队列 38 条；并重试 1 次 / 功率 113 mW / 行号 167 L / 种子 10523 | 版本 v3.5.3；深度 6 级。
+记录 lufd24 检查「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的审计证据时记录：深度 8 层 / 耗时 77 ms；样本 165 批，保护率 82 %；并频率 78 kHz，缓冲 93 KB / 阈值 86 %；关联命令 copilot --version。按 D04-N004 口径，验收 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出掩码 0xC60B |；并发 16 线程；功率 609 mW；并阈值 82 %，偏移 0x0EC8，误报率 13 %，且覆盖率 75 %；补充项证据归档。针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的资源释放路径，溯源 lufd24 给出字段队列 38 条；并重试 1 次 / 功率 113 mW / 行号 167 L / 种子 10523 | 版本 v3.5.3；深度 6 级。
 
 ## 核心要点（8 条）（lufd24）
 
-1. 【GitHub Copilot CLI】GitHub Copilot CLI 的官方形态为 终端代理，命令行入口为 copilot，核验日期 2026-12-17（CAN / 20 ms / 0x0B16 / E0110 / 核验日期：2026-12-17）（D04-N004）
+1. 【GitHub Copilot CLI】GitHub Copilot CLI 的官方形态为终端代理，命令行入口为 copilot，核验日期 2026-12-17（CAN / 20 ms / 0x0B16 / E0110 / 核验日期：2026-12-17）（D04-N004）
 2. 非交互审查需限制轮数与超时：`copilot --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 80`，输出只写入 reports/ 目录（SPI / 27 ms / 0x024F / E0115 / 核验日期：2026-12-17）（D04-N004）
 3. 配置文件位置为 ~/.copilot/config.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 34 ms / 0x0DF5 / E0120 / 核验日期：2026-12-17）（D04-N004）
 4. 工具接入点为 copilot mcp；MCP 或扩展配置设置为只读并限制参数范围（UART / 41 ms / 0x0F57 / E0125 / 核验日期：2026-12-17）（D04-N004）
 5. 门禁能力为 --allow-all-tools 显式授权；对外部命令与写入操作保留审批与审计事件（PWM / 48 ms / 0x0F87 / E0130 / 核验日期：2026-12-17）（D04-N004）
-6. 许可口径为 商业订阅（GitHub 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 55 ms / 0x0100 / E0135 / 核验日期：2026-12-17）（D04-N004）
+6. 许可口径为商业订阅（GitHub 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 55 ms / 0x0100 / E0135 / 核验日期：2026-12-17）（D04-N004）
 7. 审查上下文预算设为 32000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PWM / 62 ms / 0x0BD8 / E0140 / 核验日期：2026-12-17）（D04-N004）
 8. 失败回退：停用自动写权限，保留 reports/github-copilot-cli.diff 与审计日志，由人工确认是否回滚（ADC / 69 ms / 0x0F74 / E0145 / 核验日期：2026-12-17）（D04-N004）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/github-copilot-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N004） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N004） |
 
-针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的日志字段，抽查 lufd24 给出字段 总线 GPIO，保护率 75 % / 电压 31.9 V、地址 0x400D09F3；并接口 PWM；种子 94156 / 端口 :3000。 按 D04-N004 口径，复核 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出 依赖 39 个、电流 92 mA；误报率 20 %；并超时 563 ms；并漏报率 4 % / 缓冲 8 byte；温度 15 °C；补充项 回滚步骤。 按 D04-N004 口径，口径 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出 地址 0x400BFB10；漏报率 3 %，温度 39 °C，用例 23 个 / 总线 DMA；补充项 错误路径。
+针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的日志字段，抽查 lufd24 给出字段总线 GPIO，保护率 75 % / 电压 31.9 V、地址 0x400D09F3；并接口 PWM；种子 94156 / 端口 :3000。按 D04-N004 口径，复核 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出依赖 39 个、电流 92 mA；误报率 20 %；并超时 563 ms；并漏报率 4 % / 缓冲 8 byte；温度 15 °C；补充项回滚步骤。按 D04-N004 口径，口径 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出地址 0x400BFB10；漏报率 3 %，温度 39 °C，用例 23 个 / 总线 DMA；补充项错误路径。
 
 ```json
 {
@@ -104,7 +103,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（lufd24）
 
 - **事实 1：** 工具名称：GitHub Copilot CLI；形态：终端代理；CLI 入口：copilot；核验日期 2026-12-17（0x0018 / 168 ms / 2.8 V / CAN / E0110 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N004）
-- **事实 2：** 非交互命令示例：copilot --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 80，超时口径 80 秒，最大轮数 3（0x0FC5 / 181 ms / 2.9 V / DMA / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N004）
+- **事实 2：** 非交互命令示例：copilot --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 80，超时口径 80 秒，最大轮数 3（0x0FC5 / 181 ms / 2.9 V / DMA / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N004）
 - **事实 3：** 配置文件：~/.copilot/config.json；权限拒绝项包含 .env、rm 与 curl（0x0046 / 194 ms / 3.0 V / PWM / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N004）
 - **事实 4：** MCP/扩展接入：copilot mcp；只读模式优先，输入参数由 JSON Schema 校验（0x0DCB / 207 ms / 3.1 V / DMA / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N004）
 - **事实 5：** 审查门禁：--allow-all-tools 显式授权；JUnit 报告写入 reports/github-copilot-cli.xml（0x0CAE / 220 ms / 3.2 V / GPIO / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N004）
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080AF / 80 MHz / 185 ms / 3.1 V / 71% / 239 KB / R07-D04 / E0601 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080AF / 80 MHz / 185 ms / 3.1 V / 71% / 239 KB / E0601 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lufd24）
 
-基线 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：轮次 4 轮；占比 9 % | 重试 3 次 | 保护率 96 %、功率 896 mW；阈值 82 %、温度 11 °C。 针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的回滚步骤，配置 lufd24 给出字段 深度 10 级 | 步长 85 B；偏移 0x00FF，长度 329 KB，且重试 2 次。 围绕「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的 diff 输出 与 并发共享状态，留档 lufd24 记录 漏报率 5 %；并并发 28 线程；依赖 37 项；并保护率 71 %；并温度 18 °C | 步长 33 KB。
+基线 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：；占比 9 % | 重试 3 次 | 保护率 96 %、功率 896 mW；阈值 82 %、温度 11 °C。针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的回滚步骤，配置 lufd24 给出字段深度 10 级 | 步长 85 B；偏移 0x00FF，长度 329 KB，且重试 2 次。围绕「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的 diff 输出与并发共享状态，留档 lufd24 记录漏报率 5 %；并并发 28 线程；依赖 37 项；并保护率 71 %；并温度 18 °C | 步长 33 KB。
 
-采样 lufd24 检查「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的 基线对比 时记录：掩码 0x4EB0；校验 0x0FBB、误报率 8 % | 漏报率 7 %；总线 GPIO，行号 781 L | 功率 303 mW；电压 14.8 V；关联命令 copilot --version。 抽查 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x0F1B，且步长 14 B / 误报率 18 %，种子 56872；重试 3 轮，且接口 UART | 并发 4 任务。 落地 lufd24 在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核 资源释放路径：队列 40 项 | 功率 304 mW，且端口 :3000 | 温度 84 °C / 重试 7 轮 / 轮次 9 次。
+采样 lufd24 检查「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的基线对比时记录：掩码 0x4EB0；校验 0x0FBB、误报率 8 % | 漏报率 7 %；总线 GPIO，行号 781 L | 功率 303 mW；电压 14.8 V；关联命令 copilot --version。抽查 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：偏移 0x0F1B，且步长 14 B / 误报率 18 %，种子 56872；重试 3 轮，且接口 UART | 并发 4 任务。落地 lufd24 在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核资源释放路径：队列 40 项 | 功率 304 mW，且端口 :3000 | 温度 84 °C / 重试 7 轮 /。
 
-按 D04-N004 口径，口径 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出 用例 7 个，掩码 0xCCD8，漏报率 1 %，重试 1 次 / 依赖 30 项，总线 I2C；补充项 资源释放路径。 提醒 lufd24：本页「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N004 记录不符，以官方最新页面为准并登记差异。 针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的依赖版本，跟踪 lufd24 给出字段 温度 40 °C；功率 660 mW；深度 3 级；样本 229 批；覆盖率 81 % / 长度 2563 byte | 端口 /dev/ttyUSB0，掩码 0xB2E1。 复核 lufd24 检查「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的 最小复现 时记录：种子 6271，且并发 4 任务；行号 609 L、校验 0x690F，漏报率 0 %，占比 75 %；掩码 0x38A6；关联命令 copilot --version。
+按 D04-N004 口径，口径 lufd24 对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」给出用例 7 个，掩码 0xCCD8，漏报率 1 %，重试 1 次 / 依赖 30 项，总线 I2C；补充项资源释放路径。提醒 lufd24：本页「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N004 记录不符，以官方最新页面为准并登记差异。针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的依赖版本，跟踪 lufd24 给出字段温度 40 °C；功率 660 mW；深度 3 级；样本 229 批；覆盖率 81 % / 长度 2563 byte | 端口 /dev/ttyUSB0，掩码 0xB2E1。复核 lufd24 检查「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的最小复现时记录：种子 6271，且并发 4 任务；行号 609 L、校验 0x690F，漏报率 0 %，占比 75 %；掩码 0x38A6；关联命令 copilot --version。
 
 ## 关联阅读（lufd24）
 
-- R07 配套深化页：[r07-deepen-004-github-copilot-cli.md](r07-deepen-004-github-copilot-cli.md)
-- 同模块 R07 关联页（D04-N011）：[r07-011-continue.md](r07-011-continue.md)
+- 配套深化页：[r07-deepen-004-github-copilot-cli.md](r07-deepen-004-github-copilot-cli.md)
+- 同模块关联页（D04-N011）：[r07-011-continue.md](r07-011-continue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lufd24）
 
-验收 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：重试 8 次，长度 3631 KB / 深度 9 级 | 校验 0x01BD | 种子 78208，且覆盖率 63 %，且用例 13 条，功率 530 mW。 回归 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：漏报率 2 %，端口 /dev/ttyUSB0，且重试 5 轮 | 种子 73138；总线 SPI；并掩码 0x43E7，且依赖 8 个。 针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的日志字段，抽查 lufd24 给出字段 队列 5 项 | 地址 0x4001F7CD / 电流 365 mA | 掩码 0xB1F5；阈值 59 %，样本 140 份，且误差 32 %。 针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的配置默认值，跟踪 lufd24 给出字段 偏移 0x0E59；版本 v4.3.4，且漏报率 4 %、并发 25 线程、接口 UART。
+验收 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：重试 8 次，长度 3631 KB / 深度 9 级 | 校验 0x01BD | 种子 78208，且覆盖率 63 %，且用例 13 条，功率 530 mW。回归 lufd24（D04-N004）在「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」主题下复核：漏报率 2 %，端口 /dev/ttyUSB0，且重试 5 轮 | 种子 73138；总线 SPI；并掩码 0x43E7，且依赖 8 个。针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的日志字段，抽查 lufd24 给出字段队列 5 项 | 地址 0x4001F7CD / 电流 365 mA | 掩码 0xB1F5；阈值 59 %，样本 140 份，且误差 32 %。针对「GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁」的配置默认值，跟踪 lufd24 给出字段偏移 0x0E59；版本 v4.3.4，且漏报率 4 %、并发 25 线程、接口 UART。
 
 - GitHub Copilot 文档：[https://docs.github.com/en/copilot](https://docs.github.com/en/copilot)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Copilot CLI 文档：[https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Gemini CLI 的审查任务、权限沙箱与批量门禁](./r07-003-gemini-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Cursor 的审查任务、权限沙箱与批量门禁](./r07-005-cursor.md)

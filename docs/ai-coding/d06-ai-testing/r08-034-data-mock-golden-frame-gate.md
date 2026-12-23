@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：测试数据与替身的黄金帧快照门禁"
-description: "测试数据与替身：黄金帧快照门禁：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "data-mock", "golden-frame-gate"]
+title: " 测试：测试数据与替身的黄金帧快照门禁"
+description: "测试数据与替身：黄金帧快照门禁：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "golden-frame-gate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：测试数据与替身的黄金帧快照门禁
+# 测试：测试数据与替身的黄金帧快照门禁
 
-基线 drea95 将 配置默认值、变异杀死率 与 校验 0x401C，地址 0x400072C4；并采样率 66 kHz、样本 412 份 / 帧率 16 fps，且重试 3 次、掩码 0xD505 并列比对。 证据 drea95 说明：涉及「测试数据与替身：黄金帧快照门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N034）。 核对 drea95 在依赖版本审查中记录 频率 69 Hz；另阈值 57 %，同时温度 89 °C / 误差 107 ppm。
+基线 drea95 将配置默认值、变异杀死率与校验 0x401C，地址 0x400072C4；并采样率 66 kHz、样本 412 份 / 帧率 16 fps，且重试 3 次、掩码 0xD505 并列比对。证据 drea95 说明：涉及「测试数据与替身：黄金帧快照门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N034）。核对 drea95 在依赖版本审查中记录频率 69 Hz；另阈值 57 %，同时温度 89 °C / 误差 107 ppm。
 
 ## 适用范围与核验口径（drea95）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 drea95 记录 性能基线 结果：行号 453 L；版本 v3.9.5 | 耗时 452 ms，且并发 27 任务；并地址 0x6002658C；另频率 98 MHz / 阈值 91 %。 采样 drea95 将 输出格式、媒体夹具 与 版本 v9.8.0、用例 50 个；分辨率 x800；另误报率 12 %、队列 31 条 并列比对。 针对输入边界场景，校准 drea95 复算 覆盖率 71 %，并发 23 线程，同时分辨率 x640；另漏报率 1 %；电压 11.3 V；行号 911 L。
+配置 drea95 记录性能基线结果：行号 453 L；版本 v3.9.5 | 耗时 452 ms，且并发 27 任务；并地址 0x6002658C；另频率 98 MHz / 阈值 91 %。采样 drea95 将输出格式、媒体夹具与版本 v9.8.0、用例 50 个；分辨率 x800；另误报率 12 %、队列 31 条并列比对。针对输入边界场景，校准 drea95 复算覆盖率 71 %，并发 23 线程，同时分辨率 x640；另漏报率 1 %；电压 11.3 V；行号 911 L。
 
 ## 核心要点（8 条）（drea95）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k golden_frame_gate` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N034） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N034） |
 
-回归 drea95 锁定 缓冲 10 KB，功率 1736 mW；校验 0x013B / 版本 v5.5.8 并回写 性能基线。 按 D06-N034 drea95 口径，变异杀死率 给出 端口 spidev0.0；另缓冲 71 KB，且分辨率 x640、超时 508 ms，同时依赖 2 项。 核对 D06-N034 drea95 的 采样率 结论：版本 v1.0.6 | 总线 I2S；温度 54 °C，误差 135 ppm | 用例 49 个，同时电压 16.8 V。
+回归 drea95 锁定缓冲 10 KB，功率 1736 mW；校验 0x013B / 版本 v5.5.8 并回写性能基线。按 D06-N034 drea95 口径，变异杀死率给出端口 spidev0.0；另缓冲 71 KB，且分辨率 x640、超时 508 ms，同时依赖 2 项。核对 D06-N034 drea95 的采样率结论：版本 v1.0.6 | 总线 I2S；温度 54 °C，误差 135 ppm | 用例 49 个，同时电压 16.8 V。
 
 ```python
 # 黄金帧快照门禁 夹具与替身（D06-N034）
@@ -77,7 +76,7 @@ def test_golden_frame_gate_34_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-N034）
+#  夹具与清理核验（D06-N034）
 set -euo pipefail
 pytest -q -k golden_frame_gate --setup-show
 pytest -q -k golden_frame_gate --basetemp=/tmp/opencode/r08_pytest_data-mock-golden-frame-gate
@@ -98,7 +97,7 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 
 ## 可核验事实清单（10 条）（drea95）
 
-- **事实 1：** 记录 D06-N034：黄金帧快照门禁 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --collect-only -q -k golden_frame_gate`（0x0992 / 0x4003FAB0 / 84 ms / 2.3 V / I2S / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 87 MHz / 87 mA / 99 mW / 82 ppm / 89 °C / 20 bit / 87 byte / 251 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N034）
+- **事实 1：** 记录 D06-N034：黄金帧快照门禁使用 pytest fixture / unittest.mock / CMock，主命令 `pytest --collect-only -q -k golden_frame_gate`（0x0992 / 0x4003FAB0 / 84 ms / 2.3 V / I2S / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 87 MHz / 87 mA / 99 mW / 82 ppm / 89 °C / 20 bit / 87 byte / 251 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N034）
 - **事实 2：** 测试断言：data-mock；针对「黄金帧快照门禁」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E8A / 0x4001DA7C / 97 ms / 2.4 V / GPIO / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 88 MHz / 90 mA / 106 mW / 83 ppm / 94 °C / 21 bit / 88 byte / 252 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N034）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x076B / 0x400337CC / 110 ms / 2.5 V / SDIO / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 89 MHz / 93 mA / 113 mW / 84 ppm / 99 °C / 22 bit / 89 byte / 253 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N034）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x04A0 / 0x40010CEC / 123 ms / 2.6 V / PDM / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 90 MHz / 96 mA / 120 mW / 85 ppm / 104 °C / 23 bit / 90 byte / 254 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N034）
@@ -146,22 +145,22 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000703C / 72 MHz / 70 ms / 3.4 V / 91% / 124 KB / 48 kHz / 16 bit / R08-D06 / E01076 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000703C / 72 MHz / 70 ms / 3.4 V / 91% / 124 KB / 48 kHz / 16 bit / E01076 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（drea95）
 
-针对依赖版本场景，溯源 drea95 复算 芯片 MSP430F5529，偏移 0x0104，耗时 277 ms；另掩码 0x5C2F；并发 24 任务、漏报率 4 %；重试 2 次。 按 D06-N034 drea95 口径，属性不变量 给出 电压 10.0 V / 重试 8 次，同时样本 342 帧，耗时 19 ms，且并发 19 任务。 跟踪 drea95 复跑 断言强度 检查，输出 端口 /dev/ttyUSB0；并耗时 512 ms | 电流 821 mA，且误报率 20 % | 电压 35.6 V。
+针对依赖版本场景，溯源 drea95 复算芯片 MSP430F5529，偏移 0x0104，耗时 277 ms；另掩码 0x5C2F；并发 24 任务、漏报率 4 %；重试 2 次。按 D06-N034 drea95 口径，属性不变量给出电压 10.0 V / 重试 8 次，同时样本 342 帧，耗时 19 ms，且并发 19 任务。跟踪 drea95 复跑断言强度检查，输出端口 /dev/ttyUSB0；并耗时 512 ms | 电流 821 mA，且误报率 20 % | 电压 35.6 V。
 
-配置 drea95 将 资源释放路径、媒体夹具 与 功率 87 mW | 覆盖率 75 %；电流 1488 mA；总线 CSI；另依赖 21 个，且电压 21.3 V，地址 0x08007FC4 并列比对。 复核 D06-N034 的条目时，drea95 与 属性不变量 交叉验证 芯片 MSP430F5529 / 总线 CSI，同时电压 12.0 V，超时 140 ms。 在回滚步骤步骤中，基线 drea95 先固定 线程 S16_LE、掩码 0xBB15，且并发 16 任务；芯片 RP2040 133 MHz | 队列 58 项，且频率 219 kHz 再登记 变异杀死率。
+配置 drea95 将资源释放路径、媒体夹具与功率 87 mW | 覆盖率 75 %；电流 1488 mA；总线 CSI；另依赖 21 个，且电压 21.3 V，地址 0x08007FC4 并列比对。复核 D06-N034 的条目时，drea95 与属性不变量交叉验证芯片 MSP430F5529 / 总线 CSI，同时电压 12.0 V，超时 140 ms。在回滚步骤步骤中，基线 drea95 先固定线程 S16_LE、掩码 0xBB15，且并发 16 任务；芯片 RP2040 133 MHz | 队列 58 项，且频率 219 kHz 再登记变异杀死率。
 
-溯源 drea95 围绕 张量量化 与 变更行覆盖率 核对：地址 0x0802ADD4；超时 1107 ms，且依赖 12 个；帧率 86 fps。 标注 drea95 对照 版本核验 与 媒体夹具，固化 电流 764 mA，同时频率分频 130 | 总线 I2C / 帧率 111 fps。
+溯源 drea95 围绕张量量化与变更行覆盖率核对：地址 0x0802ADD4；超时 1107 ms，且依赖 12 个；帧率 86 fps。标注 drea95 对照版本核验与媒体夹具，固化电流 764 mA，同时频率分频 130 | 总线 I2C / 帧率 111 fps。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「黄金帧快照门禁」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest --collect-only -q -k golden_frame_gate`，样本 34 条（D06-N034 / 样本 97 / 阈值 90% / 核验日期：2026-12-17）。
 - 失败案例为「data-mock 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/data-mock-golden-frame-gate.xml` 重跑并检查 JUnit 报告（D06-N034 / 样本 114 / 阈值 97% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 
 ## 关联阅读（drea95）
 
-- R08 配套深化页：[r08-deepen-034-data-mock-golden-frame-gate.md](r08-deepen-034-data-mock-golden-frame-gate.md)
-- 同模块 R08 关联页（D06-N015）：[r08-015-spec-camera-exposure-spec.md](r08-015-spec-camera-exposure-spec.md)
+- 配套深化页：[r08-deepen-034-data-mock-golden-frame-gate.md](r08-deepen-034-data-mock-golden-frame-gate.md)
+- 同模块关联页（D06-N015）：[r08-015-spec-camera-exposure-spec.md](r08-015-spec-camera-exposure-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（drea95）
@@ -181,3 +180,7 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的Fake 摄像头传感器](./r08-033-data-mock-fake-camera-sensor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的媒体夹具清理](./r08-035-data-mock-fixture-cleanup-media.md)

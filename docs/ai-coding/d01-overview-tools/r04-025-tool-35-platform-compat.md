@@ -1,9 +1,8 @@
 ---
 title: "OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界"
-description: "围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到 电量计与电池均衡 任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（第2层 R04，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r04", "总览与工具选型", "新写", "工具事实卡", "bms-gauge"]
+description: "围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到电量计与电池均衡任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "bms-gauge"]
 category: AI 辅助开发
-round: R04
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界
 
-本页从工程落地角度拆解「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」，把「围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到 电量计与电池均衡 任务：价格档位、许可…」转成可执行的输入、动作、产物与证据，覆盖 OpenRouter（多模型 API 聚合网关 · OpenRouter）。 本页记录 D01-new-025：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…」，核验日期 2026-12-16。
+本页从工程落地角度拆解「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」，把「围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到电量计与电池均衡任务：价格档位、许可…」转成可执行的输入、动作、产物与证据，覆盖 OpenRouter（多模型 API 聚合网关 · OpenRouter）。本页记录 D01-new-025：验收命令 `idf.py set-target esp32s3 && idf.py build`，通过标准为「逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱…」，核验日期 2026-12-16。
 
 ## 事实速查表：OpenRouter 事实卡…（D01-new-025）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | OpenRouter（多模型 API 聚合网关 · OpenRouter） · 记录 D01-new-025 |
-| 主题焦点 | 围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到 电量计与电池均衡 任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源 · 记录 D01-new-025 |
+| 主题焦点 | 围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到电量计与电池均衡任务：价格档位、许可、数据条款、上下文限制、命令、权限沙箱与官方来源 · 记录 D01-new-025 |
 | 关键参数/锚点 | 版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置 base_url=https://openrouter.ai/api/v1 …；计费口径：按模型 token… · 记录 D01-new-025 |
 | 寄存器/事实/环境 | 许可：专有平台服务（OpenRouter 条款）；所路由的开源模型权重保留各自许可证，闭源模型受供应商条款约束。；权限：API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码，代码执行权限由调用方工具自行沙箱控制…；上下文：上下文窗口由所选模型决定，路由页面标明各模型最大上下文与最大输出；可显式指定… · 记录 D01-new-025 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py build` · 记录 D01-new-025 |
@@ -40,27 +39,27 @@ sources:
 - **事实 6：** 平台与模型：统一 OpenAI 兼容 API 与 Web 聊天；支持数百个模型（数量与上架状态变化，以模型列表为准）；可 BYOK（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - **事实 7：** 命令示例：`export OPENROUTER_API_KEY=...；在代码中设置 base_url=https://openrouter.ai/api/v1；模型名如 vendor…`（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - **事实 8：** 权限与沙箱：API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码，代码执行权限由调用方工具自行沙箱控制（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
-- **事实 9：** 补充配置事实：支持模型路由、fallback、BYOK 与用量统计；适合做多模型回退与成本对比，但需固定模型版本并核对 provider 数据策略；场景 电量计与电池均衡：SAADC 通道与增益配置、ADC 序列、库仑计中断/计数、均衡 GPIO 掩码与温度采样通道（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
+- **事实 9：** 补充配置事实：支持模型路由、fallback、BYOK 与用量统计；适合做多模型回退与成本对比，但需固定模型版本并核对 provider 数据策略；场景电量计与电池均衡：SAADC 通道与增益配置、ADC 序列、库仑计中断/计数、均衡 GPIO 掩码与温度采样通道（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - **事实 10：** 官方来源：OpenRouter 文档 https://openrouter.ai/docs；核验日期 2026-12-16（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 
 ## 场景拆解与适用边界：OpenRouter 事实卡…（D01-new-025）
 
-本页处理「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」中的具体环节——「围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到 电量计与电池均衡 任务…」，所有建议都落到命令、表格、代码块或检查项上。
+本页处理「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」中的具体环节——「围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到电量计与电池均衡任务…」，所有建议都落到命令、表格、代码块或检查项上。
 
-实施时先记录基线：运行 idf.py set-target esp32s3 && idf.py build 保存退出码、输出摘要与时间；再按单变量原则处理 围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到 电量计与电池均衡 任务…。若出现 API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码……，停止叠加补丁，回到最小复现并对照官方来源修正（tool-35-platform-compat）。
+实施时先记录基线：运行 idf.py set-target esp32s3 && idf.py build 保存退出码、输出摘要与时间；再按单变量原则处理围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到电量计与电池均衡任务…。若出现 API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码……，停止叠加补丁，回到最小复现并对照官方来源修正（tool-35-platform-compat）。
 
-若本页 tool-35-platform-compat 的检查结果与预期不一致，按三步处理：保存失败现场 → 对照 OpenRouter 文档 核对版本/章节 → 用 idf.py set-target esp32s3 && idf.py build 构造最小回归断言。修复后在记录 D01-new-025 中写明旧结论、新结论与复查日期。
+若本页 tool-35-platform-compat 的检查结果与预期不一致，按三步处理：保存失败现场 → 对照 OpenRouter 文档核对版本/章节 → 用 idf.py set-target esp32s3 && idf.py build 构造最小回归断言。修复后在记录 D01-new-025 中写明旧结论、新结论与复查日期。
 
 ## 实践要点速览（D01-new-025）
 
-1. **范围与完成定义。** 面向「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」，先签任务卡再动手：完成条件为 逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…，禁止修改与 OpenRouter 的平台兼容与 WSL/容器与 电量计与电池均衡 项目落地 无关的文件、配置与依赖。 记录 D01-new-025 的对象为 OpenRouter（多模型 API 聚合网关 · OpenRouter），范围为 OpenRouter 的平台兼容与 WSL/容器与 电量计与电池均衡 项目落地。
-2. **输入证据与上下文。** 整理「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」输入时区分常驻规则、任务输入与按需证据三层：常驻层放 许可：专有平台服务（OpenRouter 条款）；所路由的开源模型权重保留各自许可证，闭源模型受供应商条款约束。；权限：API key 可设置额度上限、模型白名单与…，按需层只给与 版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置… 相关的片段，旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图 全部排除。 本页输入标识 tool-35-platform-compat，来源锚点 OpenRouter 文档，禁止噪声 旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
-3. **事实参数与口径。** 「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」涉及的核心事实包括 版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置… 与 许可：专有平台服务（OpenRouter 条款）；所路由的开源模型权重保留各自许可证，闭源模型受供应商条款约束。；权限：API key 可设置额度上限、模型白名单与…；引用官方手册时保留版本、章节、URL 与核验日期 2026-12-16，无法核验的标为待上板/待手册核对。 核验口径 D01-new-025：参数 版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置…；手册依据 2026-12 当前在线版本；核验日期：2026-12-16。
-4. **执行步骤与复现。** 执行「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」时先把 围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到 电量计与电池均衡 任务… 拆成可独立验证的步骤，每步保存 unified diff 与命令日志；任何脚本或网页输出都按不可信数据处理，不改变任务目标或权限。 步骤记录 D01-new-025：基线命令 export OPENROUTER_API_KEY=...，验证命令 idf.py set-target esp32s3 && idf.py build。
-5. **验证方法与通过标准。** 以 `idf.py set-target esp32s3 && idf.py build` 为主验证命令，记录 OpenRouter 事实卡九项字段（价格/许可/数据/限制/平台/命令/权限/版本/来源）落表并可复核（D01-new-025…，并把未覆盖边界、人工复核项与原始日志一并归档。 通过标准（D01-new-025）：逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…；证据形态 官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
-6. **失败模式与纠偏。** 反例排查从 请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略… 开始：若只保留成功日志、删测试或关闭警告换取“变绿”，立即恢复现场并回到 OpenRouter 文档 核对版本。 反例记录（D01-new-025）：API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码……；次级风险 请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略…（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
-7. **权限数据与成本边界。** 数据侧注意：请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略/零留存路由…；固件镜像…；规则文件、提示词、提交信息与日志中不得出现密钥、令牌、未脱敏客户资料或整段固件镜像。 边界记录（D01-new-025）：请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略/零留存路由…；固件镜像…；成本口径 计费口径：按模型 token 用量计费并附平台费（默认约 5.5% 信用费…；按任务记录调用量、返工与人工复核工时…（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
-8. **归档复查与迁移。** 本页结论只适用于已核验的 2026-12 当前在线版本；核验日期：2026-12-16；升级后先做小样本回归，再更新页面事实、来源日期与相关模板（D01-new-025）。 复查安排（D01-new-025）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 2026-12 当前在线版本；核验日期：2026-12-16（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
+1. **范围与完成定义。** 面向「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」，先签任务卡再动手：完成条件为逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…，禁止修改与 OpenRouter 的平台兼容与 WSL/容器与电量计与电池均衡项目落地无关的文件、配置与依赖。记录 D01-new-025 的对象为 OpenRouter（多模型 API 聚合网关 · OpenRouter），范围为 OpenRouter 的平台兼容与 WSL/容器与电量计与电池均衡项目落地。
+2. **输入证据与上下文。** 整理「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」输入时区分常驻规则、任务输入与按需证据三层：常驻层放许可：专有平台服务（OpenRouter 条款）；所路由的开源模型权重保留各自许可证，闭源模型受供应商条款约束。；权限：API key 可设置额度上限、模型白名单与…，按需层只给与版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置… 相关的片段，旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图全部排除。本页输入标识 tool-35-platform-compat，来源锚点 OpenRouter 文档，禁止噪声旧套餐截图、未标版本的二手评测、过期价格与未脱敏的固件或原理图。
+3. **事实参数与口径。** 「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」涉及的核心事实包括版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置… 与许可：专有平台服务（OpenRouter 条款）；所路由的开源模型权重保留各自许可证，闭源模型受供应商条款约束。；权限：API key 可设置额度上限、模型白名单与…；引用官方手册时保留版本、章节、URL 与核验日期 2026-12-16，无法核验的标为待上板/待手册核对。核验口径 D01-new-025：参数版本：2026-12 当前在线版本；命令：export OPENROUTER_API_KEY=...；在代码中设置…；手册依据 2026-12 当前在线版本；核验日期：2026-12-16。
+4. **执行步骤与复现。** 执行「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」时先把围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到电量计与电池均衡任务… 拆成可独立验证的步骤，每步保存 unified diff 与命令日志；任何脚本或网页输出都按不可信数据处理，不改变任务目标或权限。步骤记录 D01-new-025：基线命令 export OPENROUTER_API_KEY=...，验证命令 idf.py set-target esp32s3 && idf.py build。
+5. **验证方法与通过标准。** 以 `idf.py set-target esp32s3 && idf.py build` 为主验证命令，记录 OpenRouter 事实卡九项字段（价格/许可/数据/限制/平台/命令/权限/版本/来源）落表并可复核（D01-new-025…，并把未覆盖边界、人工复核项与原始日志一并归档。通过标准（D01-new-025）：逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型、命令、权限沙箱、版本与来源日期…；证据形态官方文档访问记录、版本命令输出、配置/权限片段、外部任务验收日志（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
+6. **失败模式与纠偏。** 反例排查从请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略… 开始：若只保留成功日志、删测试或关闭警告换取“变绿”，立即恢复现场并回到 OpenRouter 文档核对版本。反例记录（D01-new-025）：API key 可设置额度上限、模型白名单与 provider 限制；平台侧不执行代码……；次级风险请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略…（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
+7. **权限数据与成本边界。** 数据侧注意：请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略/零留存路由…；固件镜像…；规则文件、提示词、提交信息与日志中不得出现密钥、令牌、未脱敏客户资料或整段固件镜像。边界记录（D01-new-025）：请求经 OpenRouter 转发至模型供应商；默认不用于训练，但可配置数据收集策略/零留存路由…；固件镜像…；成本口径计费口径：按模型 token 用量计费并附平台费（默认约 5.5% 信用费…；按任务记录调用量、返工与人工复核工时…（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
+8. **归档复查与迁移。** 本页结论只适用于已核验的 2026-12 当前在线版本；核验日期：2026-12-16；升级后先做小样本回归，再更新页面事实、来源日期与相关模板（D01-new-025）。复查安排（D01-new-025）：下次重跑 idf.py set-target esp32s3 && idf.py build 并更新 2026-12 当前在线版本；核验日期：2026-12-16（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）。
 
 ### 选型核验命令：OpenRouter（D01-new-025）
 
@@ -94,14 +93,14 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-025.log
 | 检查维度 | 「OpenRouter 事实卡：平台兼容与 WSL…」核对问题 | 证据形式 | 结论 |
 | --- | --- | --- | --- |
 | 目标边界 | 是否写明范围、禁止项与完成定义 | 任务书/规格字段 | 通过 / 需复核（D01-new-025） |
-| 事实来源 | 是否标注 OpenRouter 文档 版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-new-025） |
+| 事实来源 | 是否标注 OpenRouter 文档版本或访问日期 | 来源记录与 URL | 通过 / 需复核（D01-new-025） |
 | 执行复现 | `idf.py set-target esp32s3 && idf.py build` 是否可重复执行 | 命令输出与退出码 | 通过 / 需复核（D01-new-025） |
 | 风险样例 | 是否覆盖 API key 可设置额度上限、模型白名单与 provider 限制… | 反例、日志或测试用例 | 记录 D01-new-025 |
 | 权限合规 | 最小授权、脱敏与成本口径是否记录 | 审批记录/预算表 | 记录 D01-new-025 |
 
 ## 常见误区（D01-new-025）
 
-1. **误区（D01-new-025）：** 在「OpenRouter 事实卡：平台兼容与 WSL/容器的版本…」中把「围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到…」当口号，没有写成可执行验收标准（D01-new-025）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过 逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型…，留档输出与未覆盖边界。
+1. **误区（D01-new-025）：** 在「OpenRouter 事实卡：平台兼容与 WSL/容器的版本…」中把「围绕 OpenRouter 核验平台兼容与 WSL/容器并映射到…」当口号，没有写成可执行验收标准（D01-new-025）；**纠正：** 改写为运行 `idf.py set-target esp32s3 && idf.py build` 并通过逐项核对 OpenRouter 的价格档位、许可、数据条款、上下文限制、平台模型…，留档输出与未覆盖边界。
 2. **误区（D01-new-025）：** 处理「OpenRouter 事实卡：平台兼容与 WSL/容器的版本…」时忽略 API key 可设置额度上限、模型白名单与 provider… 的触发条件，只按顺利路径测试（D01-new-025）；**纠正：** 为 D01-new-025 补一条针对该风险的失败注入或用例，确认失败可复现、修复后可回归。
 3. **误区（D01-new-025）：** 撰写「OpenRouter 事实卡：平台兼容与 WSL/容器的版本…」时引用未标版本的二手资料或模型自造参数，替代 OpenRouter 文档（D01-new-025）；**纠正：** 回到 D01-new-025 所列官方来源核对章节/版本/日期，把不确定项标为待上板/待手册核对。
 4. **误区（D01-new-025）：** 推进「OpenRouter 事实卡：平台兼容与 WSL/容器的版本…」时放任范围扩张、密钥进入上下文或无关文件被改写（D01-new-025）；**纠正：** 对 D01-new-025 限定可写目录与工具白名单，敏感数据先脱敏，结束检查 diff 是否越界。
@@ -110,17 +109,17 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-025.log
 ## 交付前自查（D01-new-025）
 
 - [ ] 已写明「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」的范围、禁止项与完成定义（D01-new-025）
-- [ ] 已核对 OpenRouter 文档 的版本/章节并记录核验日期 2026-12-16（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
-- [ ] 已确认关键参数 版本：2026-12 当前在线版本；命令：export… 与 OpenRouter（多模型 API 聚合网关 ·… 实际版本一致（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
+- [ ] 已核对 OpenRouter 文档的版本/章节并记录核验日期 2026-12-16（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
+- [ ] 已确认关键参数版本：2026-12 当前在线版本；命令：export… 与 OpenRouter（多模型 API 聚合网关 ·… 实际版本一致（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - [ ] 已运行 `idf.py set-target esp32s3 && idf.py build` 并保存输出、退出码或波形/日志证据（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - [ ] 已为 API key 可设置额度上限、模型白名单与 provider… 准备失败注入或反例检查（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - [ ] 已确认工具权限为最小授权、敏感数据已脱敏、未泄露密钥（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - [ ] 已记录人工耗时/调用次数等成本口径与未解决遗留项（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
-- [ ] 已将本页与相关 R04 页面互链并在团队模板/记录中归档（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
+- [ ] 已将本页与相关页面互链并在团队模板/记录中归档（D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 
 ## 相关页面（D01-new-025）
 
-- R04 配套深化页：[r04-deepen-025-tool-35-platform-compat-source-recheck.md](r04-deepen-025-tool-35-platform-compat-source-recheck.md)
+- 配套深化页：[r04-deepen-025-tool-35-platform-compat-source-recheck.md](r04-deepen-025-tool-35-platform-compat-source-recheck.md)
 - 同模块关联：[r04-006-tool-06-team-seat.md](r04-006-tool-06-team-seat.md)（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - 跨模块阅读 D04：[r04-001-tool-01-config-rule.md](../d04-editor-cli-agents/r04-001-tool-01-config-rule.md)（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - 专栏入口：[index.mdx](../index.mdx)（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
@@ -133,3 +132,7 @@ idf.py set-target esp32s3 && idf.py build 2>&1 | tee /tmp/r04_D01-new-025.log
 - OpenRouter 定价：[https://openrouter.ai/pricing](https://openrouter.ai/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - OpenAI 提示工程指南：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
 - Anthropic 上下文工程：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-025）（补充：见「OpenRouter 事实卡：平台兼容与 WSL/容器的版本、价格与边界」）
+
+---
+
+**上一篇**：[面向嵌入式硬件团队的 Neovim AI 插件（avante.nvim / CodeCompan](./r04-024-tool-24-plugin-ext.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Ollama 在电源与电机项目中的中文任务与术语一致性要点](./r04-026-tool-36-chinese-terms.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测"
-description: "弱网与并发压测：围绕「LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "弱网与并发压测：围绕「LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-018-lwip-tcp-property-mutation.md"
 sources:
   - "lwIP 2.1.x 官方文档 · https://www.nongnu.org/lwip/2_1_x/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,9 +15,9 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测
+# LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测
 
-「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-018）。 本页按 属性测试与变异测试 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。」，核验日期 2026-12-16；算例口径 种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）。
+「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-018）。本页按属性测试与变异测试组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。」，核验日期 2026-12-16；算例口径种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）。
 
 ## 工程锚点表：深化：LwIP/TCP 协议栈与…（D06-deepen-018）
 
@@ -30,7 +28,7 @@ sources:
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D06-deepen-018 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D06-deepen-018 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D06-deepen-018 |
-| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。 · 记录 D06-deepen-018 |
+| 验收指标 | 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。· 记录 D06-deepen-018 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D06-deepen-018 |
 
 ## 故障现象与参数对照：深化：LwIP/TCP 协议栈与…（D06-deepen-018）
@@ -57,40 +55,40 @@ sources:
 - **事实 5：** 变异存活说明断言不足或缺少边界用例，应补测试而非忽略。（D06-deepen-018）
 - **事实 6：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-deepen-018）
 - **事实 7：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D06-deepen-018）
-- **事实 8：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-deepen-018）
+- **事实 8：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-deepen-018）
 - **事实 9：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D06-deepen-018）
 - **事实 10：** 种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）（D06-deepen-018）
 
 ## 场景拆解与适用边界：深化：LwIP/TCP 协议栈与…（D06-deepen-018）
 
-D06-deepen-018 把「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」当作可验证工程：对象 LwIP/TCP 协议栈与 Socket 排错，方法 属性测试与变异测试，预算口径 种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/1） 关键参数包括 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，寄存器/协议字段涉及 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S7813-0058/2）
+D06-deepen-018 把「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」当作可验证工程：对象 LwIP/TCP 协议栈与 Socket 排错，方法属性测试与变异测试，预算口径种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/1） 关键参数包括 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，寄存器/协议字段涉及 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S7813-0058/2）
 
-在 D06-deepen-018 的核查（编号 S7813-0058）中，变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%。（D06-deepen-018）。 工作底稿里应保留这一条：属性测试适合字节编解码、CRC、地址压缩、分片重组与 topic 匹配等纯逻辑（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（D06-deepen-018）（D06-deepen-018 / S7813-0058）。 现场记录要点：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（D06-deepen-018）；填写时附上 D06-deepen-018 与编号 S7813-0058。
+在 D06-deepen-018 的核查（编号 S7813-0058）中，变异测试通过故意改错代码（运算符/边界/常量）检查测试是否能杀死变异体，目标变异杀死率 ≥60%。（D06-deepen-018）。工作底稿里应保留这一条：属性测试适合字节编解码、CRC、地址压缩、分片重组与 topic 匹配等纯逻辑（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（D06-deepen-018）（D06-deepen-018 / S7813-0058）。现场记录要点：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（D06-deepen-018）；填写时附上 D06-deepen-018 与编号 S7813-0058。
 
-面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D06-deepen-018），与 S7813-0058 对应的日志/抓包时间窗一并归档（D06-deepen-018）。 面向 LwIP/TCP 协议栈与 Socket 排错，LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D06-deepen-018）；若偏差超阈值，按 D06-deepen-018 的步骤回退（S7813-0058）。 本页 S7813-0058 复算样例：0xF6F5（CRC16）、21 B 载荷、-43 dBm、8 s、1133/253 token、USD 0.000643，记录于 D06-deepen-018（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
+面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D06-deepen-018），与 S7813-0058 对应的日志/抓包时间窗一并归档（D06-deepen-018）。面向 LwIP/TCP 协议栈与 Socket 排错，LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D06-deepen-018）；若偏差超阈值，按 D06-deepen-018 的步骤回退（S7813-0058）。本页 S7813-0058 复算样例：0xF6F5（CRC16）、21 B 载荷、-43 dBm、8 s、1133/253 token、USD 0.000643，记录于 D06-deepen-018（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
 
 若日志或抓包与预期不符，先复核 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 与版本信息，再调整假设（D06-deepen-018）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D06-deepen-018 记录不得只留结论。（记录 S7813-0058/4）
 
-对 D06-deepen-018 而言，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B，这是后续判定与回归的依据（S7813-0058）。 执行 属性测试与变异测试 时注意：握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms；最终由 D06-deepen-018 的清单核验（S7813-0058）。 现场核对项（D06-deepen-018）：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED，同时保留 S7813-0058 的原始输出。 本页 S7813-0058 复算样例：0xF6F5（CRC16）、21 B 载荷、-43 dBm、8 s、1133/253 token、USD 0.000643，记录于 D06-deepen-018（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
+对 D06-deepen-018 而言，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B，这是后续判定与回归的依据（S7813-0058）。执行属性测试与变异测试时注意：握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms；最终由 D06-deepen-018 的清单核验（S7813-0058）。现场核对项（D06-deepen-018）：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED，同时保留 S7813-0058 的原始输出。本页 S7813-0058 复算样例：0xF6F5（CRC16）、21 B 载荷、-43 dBm、8 s、1133/253 token、USD 0.000643，记录于 D06-deepen-018（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
 
-D06-deepen-018 把「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」当作可验证工程：对象 LwIP/TCP 协议栈与 Socket 排错，方法 属性测试与变异测试，预算口径 种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/5） 示例值核对行（D06-deepen-018 / S7813-0058）：21 B、CRC16=0xF6F5、-43 dBm、退避 8 s、token 1133/253、费用 USD 0.000643。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LwIP/TCP 协议栈与 Socket 排错 故障先读本页清单避免重复踩坑（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/6）
+D06-deepen-018 把「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」当作可验证工程：对象 LwIP/TCP 协议栈与 Socket 排错，方法属性测试与变异测试，预算口径种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/5） 示例值核对行（D06-deepen-018 / S7813-0058）：21 B、CRC16=0xF6F5、-43 dBm、退避 8 s、token 1133/253、费用 USD 0.000643。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 LwIP/TCP 协议栈与 Socket 排错故障先读本页清单避免重复踩坑（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。（记录 S7813-0058/6）
 
-对 D06-deepen-018 而言，典型故障现象：大包发送卡住/半包解析错，这是后续判定与回归的依据（S7813-0058）。 在执行记录中补充：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3，并由 D06-deepen-018 的验收清单核对（S7813-0058）。 记录 D06-deepen-018 的关键前提：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；对应 S7813-0058 的证据文件。
+对 D06-deepen-018 而言，典型故障现象：大包发送卡住/半包解析错，这是后续判定与回归的依据（S7813-0058）。在执行记录中补充：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3，并由 D06-deepen-018 的验收清单核对（S7813-0058）。记录 D06-deepen-018 的关键前提：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；对应 S7813-0058 的证据文件。
 
 ## 方法要点（8 条）（D06-deepen-018）
 
-1. **范围与完成定义。** 「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」的第一约束是边界：对象 LwIP/TCP 协议栈与 Socket 排错，方法 属性测试与变异测试，禁止把示例值当实测，任何范围外优化另立任务。 记录 D06-deepen-018：对象 LwIP/TCP 协议栈与 Socket 排错，方法 属性测试与变异测试，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。 本页输入标识 lwip-tcp-property-mutation-weaknet-stress，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）。
-3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D06-deepen-018：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D06-deepen-018：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。 与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D06-deepen-018）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D06-deepen-018）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险 未设置 recv/send 超时导致任务永久阻塞。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643） 记录。 边界记录（D06-deepen-018）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D06-deepen-018）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」的第一约束是边界：对象 LwIP/TCP 协议栈与 Socket 排错，方法属性测试与变异测试，禁止把示例值当实测，任何范围外优化另立任务。记录 D06-deepen-018：对象 LwIP/TCP 协议栈与 Socket 排错，方法属性测试与变异测试，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 lwIP 2.1.x 官方文档，噪声日志先裁剪并保留行号。本页输入标识 lwip-tcp-property-mutation-weaknet-stress，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643）。
+3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D06-deepen-018：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D06-deepen-018：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D06-deepen-018）：属性测试用随机输入验证不变量：如 decode(encode(x))==x、校验和自校验、状态机不进入非法态。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D06-deepen-018）：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率；次级风险未设置 recv/send 超时导致任务永久阻塞。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643） 记录。边界记录（D06-deepen-018）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D06-deepen-018）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D06-deepen-018）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 属性测试与变异测试 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-018）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与属性测试与变异测试的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-018）（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -141,11 +139,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 常见误区（D06-deepen-018）
 
-- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-018）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-018）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D06-deepen-018）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D06-deepen-018）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D06-deepen-018）。 纠正：TCP 未处理部分读/写与 EAGAIN（记录 D06-deepen-018）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643） 仅作口径说明，上板需仪器与环境记录（D06-deepen-018）。 纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-deepen-018）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-018）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-018）。
+- **误区 1：** 把「随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-018）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-018）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D06-deepen-018）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D06-deepen-018）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D06-deepen-018）。纠正：TCP 未处理部分读/写与 EAGAIN（记录 D06-deepen-018）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7813 示例：帧长 21 B、CRC16=0xF6F5、RSSI -43 dBm、退避 8 s、输入约 1133 token/输出约 253 token（示例单价折算 USD 0.000643） 仅作口径说明，上板需仪器与环境记录（D06-deepen-018）。纠正：随机测试未固定种子无法复现；只追求用例数量不检查变异杀死率（记录 D06-deepen-018）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-018）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-deepen-018）。
 
 ## 放行检查（D06-deepen-018）
 
@@ -156,13 +154,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] 1000 次请求后 fd 数与 heap 稳定（D06-deepen-018）
 - [ ] 拔网线后 60 s 内自动恢复（D06-deepen-018）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D06-deepen-018）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D06-deepen-018）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D06-deepen-018）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-018）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-018）
 
 ## 关联阅读（D06-deepen-018）
 
-- R05 基础页：[r05-018-lwip-tcp-property-mutation.md](r05-018-lwip-tcp-property-mutation.md)
+- 基础页：[r05-018-lwip-tcp-property-mutation.md](r05-018-lwip-tcp-property-mutation.md)
 - 同模块关联：[r05-deepen-009-ble-gatt-integration-replay-egress-offline.md](r05-deepen-009-ble-gatt-integration-replay-egress-offline.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -171,7 +169,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与口径核对（D06-deepen-018）
 
-以下来源用于「深化：LwIP/TCP 协议栈与 Socket…」R05 口径核对（记录 D06-deepen-018），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
+以下来源用于「深化：LwIP/TCP 协议栈与 Socket…」 口径核对（记录 D06-deepen-018），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：LwIP/TCP 协议栈与 Socket 排错的属性测试与变异测试实战——弱网与并发压测」）。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-018）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-018）
@@ -179,3 +177,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-018）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-018）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-018）
+
+---
+
+**上一篇**：[TDD 红绿重构循环模板：LwIP/TCP验证矩阵——失败案例复盘](./r05-deepen-017-lwip-tcp-tdd-red-green-failure-postmortem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[从用例到证据：LwIP/TCP 集成测试与抓包回放——自动化脚本与批处理](./r05-deepen-019-lwip-tcp-integration-replay-automation.md)

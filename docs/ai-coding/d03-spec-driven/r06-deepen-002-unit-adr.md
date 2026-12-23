@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：单元测试策略 的ADR 决策记录——R06 失败案例、复现验证与清单"
-description: "单元测试策略 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "unit", "adr", "deepen"]
+title: "深化：规格驱动：单元测试策略的ADR 决策记录—— 失败案例、复现验证与清单"
+description: "单元测试策略 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-002-unit-adr.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：单元测试策略 的ADR 决策记录——R06 失败案例、复现验证与清单
+# 规格驱动：单元测试策略的ADR 决策记录—— 失败案例、复现验证与清单
 
-样例 znva39：功率 550 mW、掩码 0xF783、步长 10 B、电流 501 mA。 基线 znva39：偏移 0x9A1C、掩码 0xF783、总线 DMA、超时 555 ms；主题 单元测试策略 · ADR 决策记录。 口径 znva39：频率 168 kHz；时钟 138 MHz；电压 1.8 V；超时 92 ms。
+样例 znva39：功率 550 mW、掩码 0xF783、步长 10 B、电流 501 mA。基线 znva39：偏移 0x9A1C、掩码 0xF783、总线 DMA、超时 555 ms；主题单元测试策略 · ADR 决策记录。口径 znva39：频率 168 kHz；时钟 138 MHz；电压 1.8 V；超时 92 ms。
 
 ## 适用范围与核验口径（vjfkjn）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 znva39：超时 570 ms，重试 3 轮，电流 777 mA，功率 426 mW，步长 57 KB，校验 0x37A7。 验收 znva39：时钟 23 MHz，步长 15 KB，超时 294 ms，温度 76 °C，重试 2 轮。 口径 znva39：温度 45 °C、步长 3 KB、掩码 0x92C0、超时 533 ms。
+记录 znva39：超时 570 ms，重试 3 轮，电流 777 mA，功率 426 mW，步长 57 KB，校验 0x37A7。验收 znva39：时钟 23 MHz，步长 15 KB，超时 294 ms，温度 76 °C，重试 2 轮。口径 znva39：温度 45 °C、步长 3 KB、掩码 0x92C0、超时 533 ms。
 
 ## 核心要点（8 条）（vjfkjn）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-002） |
 | `pytest -q -k unit_adr --junitxml=reports/unit-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-002） |
 
-归档 znva39：重试 2 次，功率 667 mW，步长 63 KB，温度 48 °C。 基线 znva39：总线 UART，频率 685 kHz，电压 3.4 V，功率 770 mW，偏移 0xE6D4，步长 34 B。 样例 znva39：校验 0x851B；超时 119 ms；温度 43 °C；重试 7 次；时钟 154 MHz。
+归档 znva39：重试 2 次，功率 667 mW，步长 63 KB，温度 48 °C。基线 znva39：总线 UART，频率 685 kHz，电压 3.4 V，功率 770 mW，偏移 0xE6D4，步长 34 B。样例 znva39：校验 0x851B；超时 119 ms；温度 43 °C；重试 7 次；时钟 154 MHz。
 
 ```markdown
 # ADR-022：单元测试策略 · ADR 决策记录 的决策记录
@@ -140,27 +138,31 @@ def test_acceptance_unit_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0A0 / 112 MHz / 170 ms / 3.1 V / 79% / 224 KB / R06-D03 / E0504 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0A0 / 112 MHz / 170 ms / 3.1 V / 79% / 224 KB / E0504 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vjfkjn）
 
-口径 znva39：步长 9 B；总线 UART；样本 45 组；校验 0x14FB；时钟 31 MHz；频率 688 kHz。 基线 znva39：频率 449 kHz；步长 60 KB；重试 4 次；时钟 74 MHz。 口径 znva39：样本 38 组；重试 1 轮；时钟 209 MHz；掩码 0xB3B1；命令 pytest --collect-only -q。
+口径 znva39：步长 9 B；总线 UART；样本 45 组；校验 0x14FB；时钟 31 MHz；频率 688 kHz。基线 znva39：频率 449 kHz；步长 60 KB；重试 4 次；时钟 74 MHz。口径 znva39：样本 38 组；重试 1 轮；时钟 209 MHz；掩码 0xB3B1；命令 pytest --collect-only -q。
 
-对照 znva39：总线 SPI，温度 43 °C，校验 0x20EB，电压 3.0 V。 样例 znva39：步长 61 KB；电流 197 mA；样本 95 份；接口 UART。 记录 znva39：阈值 82 %、电流 722 mA、样本 109 组、步长 31 KB、接口 CAN。
+对照 znva39：总线 SPI，温度 43 °C，校验 0x20EB，电压 3.0 V。样例 znva39：步长 61 KB；电流 197 mA；样本 95 份；接口 UART。记录 znva39：阈值 82 %、电流 722 mA、样本 109 组、步长 31 KB、接口 CAN。
 
-口径 znva39：阈值 92 %，总线 I2C，重试 1 次，功率 456 mW，电流 728 mA，时钟 33 MHz。 口径 znva39：样本 106 份；校验 0xC80C；步长 42 B；重试 7 轮；功率 635 mW；总线 GPIO。 归档 znva39：温度 54 °C；阈值 88 %；超时 121 ms；样本 109 组；掩码 0xF0D6。 样例 znva39：时钟 51 MHz；校验 0xC80C；阈值 58 %；总线 SPI。 样例 znva39：电流 82 mA；总线 GPIO；时钟 68 MHz；阈值 58 %；功率 711 mW。
+口径 znva39：阈值 92 %，总线 I2C，重试 1 次，功率 456 mW，电流 728 mA，时钟 33 MHz。口径 znva39：样本 106 份；校验 0xC80C；步长 42 B；重试 7 轮；功率 635 mW；总线 GPIO。归档 znva39：温度 54 °C；阈值 88 %；超时 121 ms；样本 109 组；掩码 0xF0D6。样例 znva39：时钟 51 MHz；校验 0xC80C；阈值 58 %；总线 SPI。样例 znva39：电流 82 mA；总线 GPIO；时钟 68 MHz；阈值 58 %；功率 711 mW。
 
 ## 关联阅读（vjfkjn）
 
-- R06 基础页：[r06-002-unit-adr.md](r06-002-unit-adr.md)
-- 同模块 R06 关联页（D03-new-014）：[r06-014-property-gherkin.md](r06-014-property-gherkin.md)
+- 基础页：[r06-002-unit-adr.md](r06-002-unit-adr.md)
+- 同模块关联页（D03-new-014）：[r06-014-property-gherkin.md](r06-014-property-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vjfkjn）
 
-核对 znva39：温度 37 °C；掩码 0xF783；重试 6 轮；电流 286 mA。 跟踪 znva39：重试 5 轮；阈值 76 %；电压 2.2 V；温度 60 °C；总线 UART；偏移 0xEC34。 基线 znva39：总线 ADC，阈值 95 %，频率 12 kHz，功率 763 mW。 跟踪 znva39：总线 ADC、电流 846 mA、温度 80 °C、校验 0x14FB、超时 93 ms。 提醒 znva39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · ADR 决策记录」记录不符以官方最新页面为准。 核对 znva39：记录 D03-deepen-002 的主题为「单元测试策略 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+核对 znva39：温度 37 °C；掩码 0xF783；重试 6 轮；电流 286 mA。跟踪 znva39：重试 5 轮；阈值 76 %；电压 2.2 V；温度 60 °C；总线 UART；偏移 0xEC34。基线 znva39：总线 ADC，阈值 95 %，频率 12 kHz，功率 763 mW。跟踪 znva39：总线 ADC、电流 846 mA、温度 80 °C、校验 0x14FB、超时 93 ms。提醒 znva39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · ADR 决策记录」记录不符以官方最新页面为准。核对 znva39：记录 D03-deepen-002 的主题为「单元测试策略 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-001-unit-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的接口契约—— 失败案例、复现验证与清单](./r06-deepen-003-unit-contract.md)

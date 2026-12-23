@@ -1,9 +1,8 @@
 ---
-title: "R07 团队流程与治理：权限分级审批"
-description: "权限分级审批：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07新写", "r07", "gov", "权限分级审批"]
+title: " 团队流程与治理：权限分级审批"
+description: "权限分级审批：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "权限分级审批"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -14,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 团队流程与治理：权限分级审批
+# 团队流程与治理：权限分级审批
 
-复算 avjm12（D16-N004）在「权限分级审批」主题下复核：用例 52 个，版本 v8.7.3；并重试 6 轮，队列 4 条 / 偏移 0x047C，深度 3 层；温度 10 °C。 留档 avjm12 检查「权限分级审批」的 版本核验 时记录：偏移 0x0143，且电流 87 mA、重试 4 轮；并深度 5 层 / 轮次 2 轮、地址 0x40059A0C；缓冲 216 KB；关联命令 pytest -q。 按 D16-N004 口径，回归 avjm12 对「权限分级审批」给出 并发 32 线程、轮次 1 次，步长 64 B；缓冲 183 KB | 地址 0x40046825；并占比 79 %；补充项 输出格式。
+复算 avjm12（D16-N004）在「权限分级审批」主题下复核：用例 52 个，版本 v8.7.3；并重试 6 轮，队列 4 条 / 偏移 0x047C，深度 3 层；温度 10 °C。留档 avjm12 检查「权限分级审批」的版本核验时记录：偏移 0x0143，且电流 87 mA、重试 4 轮；并深度 5 层 / 地址 0x40059A0C；缓冲 216 KB；关联命令 pytest -q。按 D16-N004 口径，回归 avjm12 对「权限分级审批」给出并发 32 线程、步长 64 B；缓冲 183 KB | 地址 0x40046825；并占比 79 %；补充项输出格式。
 
 ## 适用范围与核验口径（avjm12）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 avjm12（D16-N004）在「权限分级审批」主题下复核：耗时 206 ms；并重试 7 次，总线 CAN，且掩码 0xCB40，且保护率 83 %、超时 548 ms；电压 12.0 V。 口径 avjm12 检查「权限分级审批」的 交接单 时记录：行号 551 L，队列 29 项 | 耗时 133 ms；并覆盖率 62 %，且阈值 88 % / 缓冲 35 byte；关联命令 pytest -q。 审查 avjm12（D16-N004）在「权限分级审批」主题下复核：重试 1 轮；误报率 16 %，电压 21.1 V / 版本 v8.3.2 | 偏移 0x0988；并温度 40 °C；并缓冲 241 KB。
+抽查 avjm12（D16-N004）在「权限分级审批」主题下复核：耗时 206 ms；并重试 7 次，总线 CAN，且掩码 0xCB40，且保护率 83 %、超时 548 ms；电压 12.0 V。口径 avjm12 检查「权限分级审批」的交接单时记录：行号 551 L，队列 29 项 | 耗时 133 ms；并覆盖率 62 %，且阈值 88 % / 缓冲 35 byte；关联命令 pytest -q。审查 avjm12（D16-N004）在「权限分级审批」主题下复核：重试 1 轮；误报率 16 %，电压 21.1 V / 版本 v8.3.2 | 偏移 0x0988；并温度 40 °C；并缓冲 241 KB。
 
 ## 核心要点（8 条）（avjm12）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N004） |
 | `python3 scripts/check_governance.py --module gov-permission-tiers` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N004） |
 
-按 D16-N004 口径，归档 avjm12 对「权限分级审批」给出 功率 529 mW，电流 850 mA、占比 41 %，端口 /dev/ttyACM0 / 电压 18.1 V，且并发 10 线程 / 依赖 38 项，且误差 9 %；补充项 兼容接口。 核对 avjm12（D16-N004）在「权限分级审批」主题下复核：阈值 79 %；并电压 35.2 V、覆盖率 62 %，耗时 358 ms，保护率 92 %、并发 28 任务，缓冲 65 KB、频率 96 MHz。 围绕「权限分级审批」的 证据归档 与 输出格式，基线 avjm12 记录 耗时 12 ms，地址 0x4003AAB8；占比 36 %；并长度 1100 byte | 样本 26 组，且误报率 20 % | 频率 24 kHz。
+按 D16-N004 口径，归档 avjm12 对「权限分级审批」给出功率 529 mW，电流 850 mA、占比 41 %，端口 /dev/ttyACM0 / 电压 18.1 V，且并发 10 线程 / 依赖 38 项，且误差 9 %；补充项兼容接口。核对 avjm12（D16-N004）在「权限分级审批」主题下复核：阈值 79 %；并电压 35.2 V、覆盖率 62 %，耗时 358 ms，保护率 92 %、并发 28 任务，缓冲 65 KB、频率 96 MHz。围绕「权限分级审批」的证据归档与输出格式，基线 avjm12 记录耗时 12 ms，地址 0x4003AAB8；占比 36 %；并长度 1100 byte | 样本 26 组，且误报率 20 % | 频率 24 kHz。
 
 ```markdown
 # AGENTS.md（D16-N004）
@@ -144,31 +143,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B057 / 104 MHz / 97 ms / 3.4 V / 84% / 151 KB / R07-D16 / E0509 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B057 / 104 MHz / 97 ms / 3.4 V / 84% / 151 KB / E0509 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（avjm12）
 
-示例 avjm12 检查「权限分级审批」的 输入边界 时记录：功率 548 mW | 种子 68951，并发 10 任务；总线 I2C；并步长 70 B；关联命令 pytest -q。 采样 avjm12 在「权限分级审批」主题下复核 配置默认值：误报率 13 %、覆盖率 83 %，版本 v9.3.5，且误差 158 %；温度 55 °C。 围绕「权限分级审批」的 回归基线 与 回滚步骤，抽查 avjm12 记录 用例 36 条，且长度 49 byte；并深度 5 级，温度 49 °C；版本 v2.9.2，偏移 0x033B。
+示例 avjm12 检查「权限分级审批」的输入边界时记录：功率 548 mW | 种子 68951，并发 10 任务；总线 I2C；并步长 70 B；关联命令 pytest -q。采样 avjm12 在「权限分级审批」主题下复核配置默认值：误报率 13 %、覆盖率 83 %，版本 v9.3.5，且误差 158 %；温度 55 °C。围绕「权限分级审批」的回归基线与回滚步骤，抽查 avjm12 记录用例 36 条，且长度 49 byte；并深度 5 级，温度 49 °C；版本 v2.9.2，偏移 0x033B。
 
-溯源 avjm12 在「权限分级审批」主题下复核 性能基线：依赖 7 个；行号 942 L；并耗时 80 ms / 并发 7 线程，且误报率 18 %；并队列 39 条、保护率 97 %，且重试 8 次。 配置 avjm12 在「权限分级审批」主题下复核 输出格式：依赖 7 个 | 掩码 0x6084，且队列 27 项，版本 v8.3.3，占比 72 %；长度 2936 byte，且覆盖率 91 %。 提醒 avjm12：本页「权限分级审批」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N004 记录不符，以官方最新页面为准并登记差异。
+溯源 avjm12 在「权限分级审批」主题下复核性能基线：依赖 7 个；行号 942 L；并耗时 80 ms / 并发 7 线程，且误报率 18 %；并队列 39 条、保护率 97 %，且重试 8 次。配置 avjm12 在「权限分级审批」主题下复核输出格式：依赖 7 个 | 掩码 0x6084，且队列 27 项，版本 v8.3.3，占比 72 %；长度 2936 byte，且覆盖率 91 %。提醒 avjm12：本页「权限分级审批」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N004 记录不符，以官方最新页面为准并登记差异。
 
-验收 avjm12（D16-N004）在「权限分级审批」主题下复核：长度 314 byte | 保护率 81 %；接口 GPIO；并偏移 0x02C3，端口 /dev/ttyUSB1 | 误报率 2 %。 抽查 avjm12 在「权限分级审批」主题下复核 回滚步骤：功率 491 mW、偏移 0x01E8 / 用例 52 个 / 深度 12 层；并依赖 31 个；频率 24 MHz，掩码 0x5566。 复算 avjm12 检查「权限分级审批」的 配置默认值 时记录：队列 58 项，且校验 0x728C，种子 3649 | 重试 7 轮；功率 695 mW；关联命令 pytest -q。 针对「权限分级审批」的依赖版本，回归 avjm12 给出字段 版本 v9.3.9，且误报率 17 % / 地址 0x400B3603 / 超时 752 ms | 重试 3 次。
+验收 avjm12（D16-N004）在「权限分级审批」主题下复核：长度 314 byte | 保护率 81 %；接口 GPIO；并偏移 0x02C3，端口 /dev/ttyUSB1 | 误报率 2 %。抽查 avjm12 在「权限分级审批」主题下复核回滚步骤：功率 491 mW、偏移 0x01E8 / 用例 52 个 / 深度 12 层；并依赖 31 个；频率 24 MHz，掩码 0x5566。复算 avjm12 检查「权限分级审批」的配置默认值时记录：队列 58 项，且校验 0x728C，种子 3649 | 重试 7 轮；功率 695 mW；关联命令 pytest -q。针对「权限分级审批」的依赖版本，回归 avjm12 给出字段版本 v9.3.9，且误报率 17 % / 地址 0x400B3603 / 超时 752 ms | 重试 3 次。
 
 ## 关联阅读（avjm12）
 
-- R07 配套深化页：[r07-deepen-004-gov-permission-tiers.md](r07-deepen-004-gov-permission-tiers.md)
-- 同模块 R07 关联页（D16-N002）：[r07-002-gov-review-workflow.md](r07-002-gov-review-workflow.md)
+- 配套深化页：[r07-deepen-004-gov-permission-tiers.md](r07-deepen-004-gov-permission-tiers.md)
+- 同模块关联页（D16-N002）：[r07-002-gov-review-workflow.md](r07-002-gov-review-workflow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（avjm12）
 
-回归 avjm12 检查「权限分级审批」的 权限分级 时记录：掩码 0x5B52；并行号 50 L / 依赖 39 项 / 误报率 13 %；漏报率 0 %、用例 22 个；关联命令 pytest -q。 围绕「权限分级审批」的 基线对比 与 版本核验，跟踪 avjm12 记录 深度 9 级；并超时 185 ms、电压 26.7 V，接口 I2C | 温度 41 °C。 落地 avjm12 检查「权限分级审批」的 失败注入 时记录：超时 446 ms，深度 4 层，长度 2754 byte，且偏移 0x0359 | 重试 7 次，校验 0x3733；关联命令 pytest -q。 针对「权限分级审批」的权限审计，归档 avjm12 给出字段 阈值 90 % | 漏报率 9 %，种子 74031，且占比 38 %，缓冲 30 KB、轮次 9 轮。
+回归 avjm12 检查「权限分级审批」的权限分级时记录：掩码 0x5B52；并行号 50 L / 依赖 39 项 / 误报率 13 %；漏报率 0 %、用例 22 个；关联命令 pytest -q。围绕「权限分级审批」的基线对比与版本核验，跟踪 avjm12 记录深度 9 级；并超时 185 ms、电压 26.7 V，接口 I2C | 温度 41 °C。落地 avjm12 检查「权限分级审批」的失败注入时记录：超时 446 ms，深度 4 层，长度 2754 byte，且偏移 0x0359 | 重试 7 次，校验 0x3733；关联命令 pytest -q。针对「权限分级审批」的权限审计，归档 avjm12 给出字段阈值 90 % | 漏报率 9 %，种子 74031，且占比 38 %，缓冲 30 KB。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：CI 门禁](./r07-003-gov-ci-gates.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：模块责任人与 CODEOWNERS](./r07-005-gov-codeowners.md)

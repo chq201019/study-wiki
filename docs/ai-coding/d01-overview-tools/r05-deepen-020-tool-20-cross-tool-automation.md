@@ -1,12 +1,10 @@
 ---
 title: "深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理"
-description: "自动化脚本与批处理：围绕 Replit Agent 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 以太网 PHY/RJ45 链路与 RMII 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "eth-phy", "topic/ethernet"]
+description: "自动化脚本与批处理：围绕 Replit Agent 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务以太网 PHY/RJ45 链路与 RMII 调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-020-tool-20-cross-tool.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "STM32G4 参考手册 RM0440 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理
+# Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理
 
-「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-020）。 本页按 自动化脚本与批处理 组织：验收命令为 `在 Replit 项目点击 Agent 按钮或用提示框描述需求`，通过标准为「核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。
+「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」不假设读者已记住手册细节，因此把对象「Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-020）。本页按自动化脚本与批处理组织：验收命令为 `在 Replit 项目点击 Agent 按钮或用提示框描述需求`，通过标准为「核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。
 
 ## 场景事实卡：深化：Replit Agent 事实卡…（D01-deepen-020）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景） · 记录 D01-deepen-020 |
-| 主题焦点 | 自动化脚本与批处理：围绕 Replit Agent 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 以太网 PHY/RJ45 链路与 RMII 调试 · 记录 D01-deepen-020 |
+| 主题焦点 | 自动化脚本与批处理：围绕 Replit Agent 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务以太网 PHY/RJ45 链路与 RMII 调试 · 记录 D01-deepen-020 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D01-deepen-020 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D01-deepen-020 |
 | 主验证命令 | `在 Replit 项目点击 Agent 按钮或用提示框描述需求` · 记录 D01-deepen-020 |
@@ -36,7 +34,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D01-deepen-020） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D01-deepen-020） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：浏览器 Web IDE 与移动端；内置 Postgres、对象存储、部署与域名；模型由 Replit 托管并自动路由。（D01-deepen-020）
 - **事实 7：** 命令示例：`在 Replit 项目点击 Agent 按钮或用提示框描述需求；Agent 自动创建文件并运行；通过 Shell 面板执行命令。`（D01-deepen-020）
 - **事实 8：** 权限与沙箱：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支/副本中试验。（D01-deepen-020）
-- **事实 9：** 补充能力与网络调试映射：适合快速原型、Web 应用与教学；Checkpoint 可回滚到历史版本，团队版提供协作与权限管理。；本页角度 自动化脚本与批处理，场景 以太网 PHY/RJ45 链路与 RMII（D01-deepen-020）
+- **事实 9：** 补充能力与网络调试映射：适合快速原型、Web 应用与教学；Checkpoint 可回滚到历史版本，团队版提供协作与权限管理。；本页角度自动化脚本与批处理，场景以太网 PHY/RJ45 链路与 RMII（D01-deepen-020）
 - **事实 10：** 官方来源：Replit Agent 文档 https://docs.replit.com/replitai/agent；核验日期 2026-12-16（D01-deepen-020）
 
 ## 场景拆解与适用边界：深化：Replit Agent 事实卡…（D01-deepen-020）
 
-本页 D01-deepen-020 的讨论边界限定在 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景）：不做无关 refactor，只围绕 自动化脚本与批处理 收集可验证证据，种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。（记录 S2962-2661/1） 事实依据来自 Replit Agent 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…。（记录 S2962-2661/2）
+本页 D01-deepen-020 的讨论边界限定在 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景）：不做无关 refactor，只围绕自动化脚本与批处理收集可验证证据，种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。（记录 S2962-2661/1） 事实依据来自 Replit Agent 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…。（记录 S2962-2661/2）
 
-现场核对项（D01-deepen-020）：日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full，同时保留 S2962-2661 的原始输出。 检查 D01-deepen-020 时不要漏掉：日志样例：W (5200) lan8720: BMCR=0x3100 BMSR=0x782d；把它对应到编号 S2962-2661 的命令输出。 将 项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款 列为 D01-deepen-020 的必填证据（编号 S2962-2661）。
+现场核对项（D01-deepen-020）：日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full，同时保留 S2962-2661 的原始输出。检查 D01-deepen-020 时不要漏掉：日志样例：W (5200) lan8720: BMCR=0x3100 BMSR=0x782d；把它对应到编号 S2962-2661 的命令输出。将项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款列为 D01-deepen-020 的必填证据（编号 S2962-2661）。
 
-从 以太网 PHY/RJ45 链路与 RMII 的观测点出发，RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大；D01-deepen-020 的复跑结果记入 S2962-2661。 从风险控制角度，核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16）；在 D01-deepen-020 中把它写成失败注入或回归用例（S2962-2661）。 本页 S2962-2661 复算样例：0x01F2（CRC16）、90 B 载荷、-87 dBm、4 s、482/202 token、USD 0.000387，记录于 D01-deepen-020。
+从以太网 PHY/RJ45 链路与 RMII 的观测点出发，RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大；D01-deepen-020 的复跑结果记入 S2962-2661。从风险控制角度，核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16）；在 D01-deepen-020 中把它写成失败注入或回归用例（S2962-2661）。本页 S2962-2661 复算样例：0x01F2（CRC16）、90 B 载荷、-87 dBm、4 s、482/202 token、USD 0.000387，记录于 D01-deepen-020。
 
-如果 Replit Agent 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S2962-2661/3） 记录 D01-deepen-020 的下一步：按 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 复跑并保存输出；若仍失败，把 Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支… 写成最小反例。（记录 S2962-2661/4）
+如果 Replit Agent 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S2962-2661/3） 记录 D01-deepen-020 的下一步：按 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 复跑并保存输出；若仍失败，把 Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支… 写成最小反例。（记录 S2962-2661/4）
 
-在 D01-deepen-020 的证据表中补一行：只读/写操作权限分级并测试拒绝越界（编号 S2962-2661）。 另一条可核验信息：核对官方文档、版本与价格/许可字段；它决定 以太网 PHY/RJ45 链路与 RMII 的排错顺序与回退点（D01-deepen-020 / S2962-2661）（补充：见「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」）。 复核 D01-deepen-020 时逐字确认：用网络调试任务验证命令与输出（S2962-2661）。 示例值核对行（D01-deepen-020 / S2962-2661）：90 B、CRC16=0x01F2、-87 dBm、退避 4 s、token 482/202、费用 USD 0.000387。
+在 D01-deepen-020 的证据表中补一行：只读/写操作权限分级并测试拒绝越界（编号 S2962-2661）。另一条可核验信息：核对官方文档、版本与价格/许可字段；它决定以太网 PHY/RJ45 链路与 RMII 的排错顺序与回退点（D01-deepen-020 / S2962-2661）（补充：见「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」）。复核 D01-deepen-020 时逐字确认：用网络调试任务验证命令与输出（S2962-2661）。示例值核对行（D01-deepen-020 / S2962-2661）：90 B、CRC16=0x01F2、-87 dBm、退避 4 s、token 482/202、费用 USD 0.000387。
 
-「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」是 D01-deepen-020 的核心记录：对象 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景），方法 自动化脚本与批处理，所有数值均标注来源/测试条件，种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。（记录 S2962-2661/5） 本页 S2962-2661 复算样例：0x01F2（CRC16）、90 B 载荷、-87 dBm、4 s、482/202 token、USD 0.000387，记录于 D01-deepen-020。 遗留项须写清影响范围、临时绕过方式与到期复查日；D01-deepen-020 记录不得只留结论。（记录 S2962-2661/6）
+「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」是 D01-deepen-020 的核心记录：对象 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景），方法自动化脚本与批处理，所有数值均标注来源/测试条件，种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。（记录 S2962-2661/5） 本页 S2962-2661 复算样例：0x01F2（CRC16）、90 B 载荷、-87 dBm、4 s、482/202 token、USD 0.000387，记录于 D01-deepen-020。遗留项须写清影响范围、临时绕过方式与到期复查日；D01-deepen-020 记录不得只留结论。（记录 S2962-2661/6）
 
-围绕 D01-deepen-020，计费事实：随 Replit 订阅提供：Starter 免费有限额度，Core 约 20 美元/月、Teams 按席位、Enterprise 定制；Agent 用量按 credits/checkpoint…（D01-deepen-020）；该条对应记录编号 S2962-2661。 在执行记录中补充：数据条款：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。（D01-deepen-020），并由 D01-deepen-020 的验收清单核对（S2962-2661）。 现场记录要点：平台与模型：浏览器 Web IDE 与移动端；内置 Postgres、对象存储、部署与域名；模型由 Replit 托管并自动路由。（D01-deepen-020）；填写时附上 D01-deepen-020 与编号 S2962-2661。
+围绕 D01-deepen-020，计费事实：随 Replit 订阅提供：Starter 免费有限额度，Core 约 20 美元/月、Teams 按席位、Enterprise 定制；Agent 用量按 credits/checkpoint…（D01-deepen-020）；该条对应记录编号 S2962-2661。在执行记录中补充：数据条款：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。（D01-deepen-020），并由 D01-deepen-020 的验收清单核对（S2962-2661）。现场记录要点：平台与模型：浏览器 Web IDE 与移动端；内置 Postgres、对象存储、部署与域名；模型由 Replit 托管并自动路由。（D01-deepen-020）；填写时附上 D01-deepen-020 与编号 S2962-2661。
 
 ## 落地步骤要点（8 条）（D01-deepen-020）
 
-1. **范围与完成定义。** 「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」的第一约束是边界：对象 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景），方法 自动化脚本与批处理，禁止把示例值当实测，任何范围外优化另立任务。 记录 D01-deepen-020：对象 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景），方法 自动化脚本与批处理，验收命令 `在 Replit 项目点击 Agent 按钮或用提示框描述需求`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Replit Agent 文档，噪声日志先裁剪并保留行号。 本页输入标识 tool-20-cross-tool-automation，来源锚点 Replit Agent 文档，算例/预算 种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。
-3. **事实参数与口径。** 引用官方来源 Replit Agent 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D01-deepen-020：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D01-deepen-020：先执行 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D01-deepen-020）：核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支…；次级风险：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。。两者都应写成反例/失败注入并加入回归集。 反例记录（D01-deepen-020）：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支…；次级风险 项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387） 记录。 边界记录（D01-deepen-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D01-deepen-020）：下次重跑 `在 Replit 项目点击 Agent 按钮或用提示框描述需求`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」的第一约束是边界：对象 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景），方法自动化脚本与批处理，禁止把示例值当实测，任何范围外优化另立任务。记录 D01-deepen-020：对象 Replit Agent（以太网 PHY/RJ45 链路与 RMII 场景），方法自动化脚本与批处理，验收命令 `在 Replit 项目点击 Agent 按钮或用提示框描述需求`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Replit Agent 文档，噪声日志先裁剪并保留行号。本页输入标识 tool-20-cross-tool-automation，来源锚点 Replit Agent 文档，算例/预算种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387）。
+3. **事实参数与口径。** 引用官方来源 Replit Agent 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D01-deepen-020：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D01-deepen-020：先执行 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D01-deepen-020）：核验 Replit Agent 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支…；次级风险：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。两者都应写成反例/失败注入并加入回归集。反例记录（D01-deepen-020）：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支…；次级风险项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387） 记录。边界记录（D01-deepen-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D01-deepen-020）：下次重跑 `在 Replit 项目点击 Agent 按钮或用提示框描述需求`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D01-deepen-020）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 自动化脚本与批处理 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-020）（补充：见「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与自动化脚本与批处理的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-020）（补充：见「深化：Replit Agent 事实卡：跨工具同任务对照的价格、许可、权限与限制——自动化脚本与批处理」）。
 
 ```bash
 在 Replit 项目点击 Agent 按钮或用提示框描述需求
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D01-deepen-020）
 
-- **误区 1：** 把「Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-020）。 纠正：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。（记录 D01-deepen-020）。
-- **误区 2：** 未核对版本与来源就引用参数：Replit Agent 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D01-deepen-020）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D01-deepen-020）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设…，必须保留失败输出与 diff（D01-deepen-020）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-020）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387） 仅作口径说明，上板需仪器与环境记录（D01-deepen-020）。 纠正：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支…（记录 D01-deepen-020）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-020）。 纠正：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。（记录 D01-deepen-020）。
+- **误区 1：** 把「Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-020）。纠正：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。（记录 D01-deepen-020）。
+- **误区 2：** 未核对版本与来源就引用参数：Replit Agent 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D01-deepen-020）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D01-deepen-020）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设…，必须保留失败输出与 diff（D01-deepen-020）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-020）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2962 示例：帧长 90 B、CRC16=0x01F2、RSSI -87 dBm、退避 4 s、输入约 482 token/输出约 202 token（示例单价折算 USD 0.000387） 仅作口径说明，上板需仪器与环境记录（D01-deepen-020）。纠正：Agent 在 Replit 云容器运行，可读写项目与数据库；生产部署与 secrets 需人工确认，建议在分支…（记录 D01-deepen-020）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-020）。纠正：项目与数据存于 Replit 云端，公开/私有 Repl 可见性可设；训练与留存按隐私政策，企业需核对团队数据条款。（记录 D01-deepen-020）。
 
 ## 签字前检查（D01-deepen-020）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-deepen-020）
 - [ ] 团队席位/预算/退出迁移有记录（D01-deepen-020）
 - [ ] 已保存 `在 Replit 项目点击 Agent 按钮或用提示框描述需求` 的原始输出、退出码与版本/日期（2026-12-16）（D01-deepen-020）
-- [ ] 已核对 Replit Agent 文档 的适用版本/章节并标注来源（D01-deepen-020）
+- [ ] 已核对 Replit Agent 文档的适用版本/章节并标注来源（D01-deepen-020）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-deepen-020）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-deepen-020）
 
 ## 相关页面（D01-deepen-020）
 
-- R05 基础页：[r05-020-tool-20-cross-tool.md](r05-020-tool-20-cross-tool.md)
+- 基础页：[r05-020-tool-20-cross-tool.md](r05-020-tool-20-cross-tool.md)
 - 同模块关联：[r05-deepen-025-tool-25-egress-offline-routing-context.md](r05-deepen-025-tool-25-egress-offline-routing-context.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D01-deepen-020）
 
-以下来源用于「深化：Replit Agent 事实卡：跨工具同任务对照的价格…」R05 口径核对（记录 D01-deepen-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Replit Agent 事实卡：跨工具同任务对照的价格…」 口径核对（记录 D01-deepen-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Replit Agent 文档：[https://docs.replit.com/replitai/agent](https://docs.replit.com/replitai/agent)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-020）
 - Replit 定价：[https://replit.com/pricing](https://replit.com/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-020）
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-020）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-020）
+
+---
+
+**上一篇**：[Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测](./r05-deepen-019-tool-19-upgrade-regression-weaknet-stress.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[JetBrains AI Assistant 失败案例复盘核对表：版本、命令与数据边界—](./r05-deepen-021-tool-21-failure-postmortem-handoff.md)

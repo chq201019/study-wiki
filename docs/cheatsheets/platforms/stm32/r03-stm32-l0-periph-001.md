@@ -1,18 +1,16 @@
 ---
-title: "STM32L0 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（STM32L053R8T6 · R03-001）"
-description: "STM32L0 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧；适用 STM32L053R8T6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L0 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（STM32L053R8T6）"
+description: "STM32L0 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧；适用 STM32L053R8T6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-l0"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l0"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / STM32L053R8T6 / STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L0 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（STM32L053R8T6 · R03-001）
+# STM32L0 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（STM32L053R8T6）
 
-> **适用型号/版本**：STM32L0（代表：STM32L053R8T6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32L0（代表：STM32L053R8T6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 数据寄存器与 8/16 位帧｜控制与命令寄存器**：SPI_SR、SPI_DR；记录与复现时保留 SPI_CR1 的启停位、模式位与时钟使能；SPI 需按从机手册设置 CPOL/CPHA（模式 0–3）、数据宽度与波特率预分频。
 4. **SPI 数据寄存器与 8/16 位帧｜状态与错误标志**：SPI_CR1、SPI_CR2；HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，以免中断风暴或丢事件。
 5. **SPI 数据寄存器与 8/16 位帧｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；NSS 软件管理时从机 CS 由 GPIO 控制，防止 MODF；LPTIM1 输出引脚（按 AF 表） 与 RTC 唤醒引脚（WKUP） 的复用编号要在初始化前锁定。
-6. **SPI 数据寄存器与 8/16 位帧｜中断/DMA/过滤器设置**：SPI_SR、SPI_DR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_Transmit() 与 HAL_SPI_Receive() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 数据寄存器与 8/16 位帧｜中断/DMA/过滤器设置**：SPI_SR、SPI_DR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_Transmit 与 HAL_SPI_Receive 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 数据寄存器与 8/16 位帧｜四类总线寄存器交叉查验**：同页还需查验 I2C：I2C_RXDR；UART：USART_TDR；CAN：CANCTRL；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI 数据寄存器与 8/16 位帧｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_CR1 与 SPI_SR 核实写入生效。
 9. **SPI 数据寄存器与 8/16 位帧｜寄存器读回与排错**：用调试器或 arm-none-eabi-size build/firmware.elf 读回关键寄存器；HAL_TIMEOUT（DMA/轮询超时） 是「SPI 数据寄存器与 8/16 位帧」高发异常；对照 ST RM0377 STM32L0x1/x2/x3 Reference Manual 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L0 HAL · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · R03-001
+/* STM32Cube STM32L0 HAL · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · 
  * 主题: SPI 数据寄存器与 8/16 位帧 | 适用: STM32L053R8T6 | SPI 模式 2 */
 #include "stm32l0xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32L053R8T6 的「SPI 数据寄存器与 8/16 位帧」查验清单查验 SPI_CR1 与 SPI_SR，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32L053R8T6 的「SPI 数据寄存器与 8/16 位帧」查验清单查验 SPI_CR1 与 SPI_SR，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「SPI 数据寄存器与 8/16 位帧」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32L053R8T6）：围绕「SPI 数据寄存器与 8/16 位帧」在 SPI_CR1 上搭建最小测试，记录 `STM32CubeMX -q project.ioc` 的输出，并复核 `SPI_CR2` 的读回值。
-- 任务 B：以 SPI_SR 作交叉比对，对照 `SPI_SR` 与 `SPI TFT（PA5/PA6/PA7）` 比对波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 SPI_SR 作交叉比对，对照 `SPI_SR` 与 `SPI TFT（PA5/PA6/PA7）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_TIMEOUT（DMA/轮询超时）」边界场景，按本篇定位步骤排查并用 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L053R8T6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32L053R8T6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32L0 | STM32L053R8T6
+#  复核命令单 | STM32L0 | STM32L053R8T6
 # 主题: SPI 数据寄存器与 8/16 位帧 | 总线: SPI | 焦点: SPI_CR1
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l0.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（PA5/PA6/PA7）；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） | SPI_CR1 / SPI_SR 复用与电平核对 | R03-001-P151 |
-| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x12；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual 读回 | R03-001-R738 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T869 |
-| 错误注入与恢复 | HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） | 轮询超时 27 ms；清标志后重试并记录波形 | R03-001-E771 |
-| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32L053R8T6；保留日志/抓包/寄存器读回 | R03-001-C497 |
+| 本页引脚组合 | SPI TFT（PA5/PA6/PA7）；PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） | SPI_CR1 / SPI_SR 复用与电平核对 | |
+| 寄存器与标志 | SPI_DR / SPI_CR2 | 示例地址 0x12；按 ST RM0377 STM32L0x1/x2/x3 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32L053R8T6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：SPI TFT（PA5/PA6/PA7） → SPI_DR → HAL_SPI_ERROR_FLAG（非法访问/时钟未使能） → `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-stm32-l0-spi-9945；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xDE 0x30 0xE6 0x12` | SPI 命令/回读字节比对 | R03-001-V921 |
-| V2 | `0x9F 0x1B 0xFC 0xAB 0xAA` | SPI 命令/回读字节比对 | R03-001-V466 |
-| V3 | `0x9F 0xFE 0x6C 0xB6 0xF6` | SPI 命令/回读字节比对 | R03-001-V908 |
-| V4 | `0x9F 0x36 0x69 0xD0 0x2D` | SPI 命令/回读字节比对 | R03-001-V826 |
-| V5 | `0x9F 0x77 0x3C 0xF3 0xFF` | SPI 命令/回读字节比对 | R03-001-V597 |
-| V6 | `0x9F 0xD4 0x30 0x8C 0xB1` | SPI 命令/回读字节比对 | R03-001-V432 |
-| V7 | `0x9F 0xE4 0x05 0x2E 0xDF` | SPI 命令/回读字节比对 | R03-001-V275 |
-| V8 | `0x9F 0xBD 0x1F 0x1D 0xA7` | SPI 命令/回读字节比对 | R03-001-V642 |
+| V1 | `0x9F 0xDE 0x30 0xE6 0x12` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x1B 0xFC 0xAB 0xAA` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xFE 0x6C 0xB6 0xF6` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x36 0x69 0xD0 0x2D` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x77 0x3C 0xF3 0xFF` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xD4 0x30 0x8C 0xB1` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xE4 0x05 0x2E 0xDF` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xBD 0x1F 0x1D 0xA7` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x12; SPEED=100000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=27
-echo 'R03-001 spi stm32-l0 126426'
+echo ' spi stm32-l0 126426'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-001 spi stm32-l0 126426'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-l0-periph-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-l0-periph-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l0-periph-002.md)
+- [上一轮同类速查表](./r02-stm32-l0-periph-001.md)
+
+---
+
+**上一篇**：[STM32L0 错误码速查表：I2C DMA/中断标志未清错误（Nucleo-L053R8](./r03-stm32-l0-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32L073RZ](./r03-stm32-l0-periph-002.md)

@@ -1,18 +1,16 @@
 ---
-title: "AVR 工具链/熔丝/ISP 引脚映射速查表：GPIO 输入输出与上下拉（avr-gcc 14.2 + avrdude 8.1 · R02-001）"
-description: "AVR 工具链/熔丝/ISP 引脚映射速查表：GPIO 输入输出与上下拉；适用 avr-gcc 14.2 + avrdude 8.1 与 avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 引脚映射速查表：GPIO 输入输出与上下拉（avr-gcc 14.2 + avrdude 8.1）"
+description: "AVR 工具链/熔丝/ISP 引脚映射速查表：GPIO 输入输出与上下拉；适用 avr-gcc 14.2 + avrdude 8.1 与 avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/avr-toolchain"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "avr-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / avr-gcc 14.2 + avrdude 8.1 / avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x"
@@ -23,9 +21,9 @@ sources:
   - "Arduino CLI 1.2.x / PlatformIO 6.x Documentation（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 引脚映射速查表：GPIO 输入输出与上下拉（avr-gcc 14.2 + avrdude 8.1 · R02-001）
+# AVR 工具链/熔丝/ISP 引脚映射速查表：GPIO 输入输出与上下拉（avr-gcc 14.2 + avrdude 8.1）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表：avr-gcc 14.2 + avrdude 8.1）｜ **SDK/工具链**：avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表：avr-gcc 14.2 + avrdude 8.1）｜ **SDK/工具链**：avr-gcc 14.2 / avr-binutils 2.42 / avr-libc 2.2.0 / avrdude 8.1 / Arduino CLI 1.2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,12 +41,12 @@ sources:
 3. **GPIO 输入输出与上下拉 / 中断/定时器/PWM 引脚**：avr-gcc 中断经由 ISR(vector) 宏与向量表；定时器资源：时钟频率由 F_CPU 宏与 fuse 决定；PWM 资源：工具链层关注 PWM 生成：可用 avr-gcc 直接操作 TCCR/OCR。常用向量/通道参考 TIMER1_COMPA_vect、WDT_vect，输出引脚以复用表与板级图为准。
 4. **电源、复位与启动边界 · GPIO 输入输出与上下拉**：按目标板 5 V 或 3.3 V；编程器电平需与目标一致；重点引脚（含复位/启动相关）USBasp 跳线（慢时钟/供电）、Arduino as ISP 引脚 D11–D13 + RST；上电默认电平、strapping/BOOT 与外部上下拉冲突是「GPIO 输入输出与上下拉」的首要排查项。
 5. **GPIO 电气与驱动能力（GPIO 输入输出与上下拉）**：设置前查验 ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND 的输入阈值/输出电流/上下拉设置；Arduino as ISP 需先给编程器烧 ArduinoISP 并在 RESET 与目标 RESET 间加 10 µF 电容（防自动复位）；UPDI 为单线半双工，需串口转换器/专用 UPDI 适配器；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
-6. **GPIO 输入输出与上下拉｜调试、烧录与启动复用**：调试/烧录接口条件见 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h；目标板 RESET 10k 上拉 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前校验 avr-gcc 14.2 的目标设置。
+6. **GPIO 输入输出与上下拉｜调试、烧录与启动复用**：调试/烧录接口条件见 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h；目标板 RESET 10k 上拉等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前校验 avr-gcc 14.2 的目标设置。
 7. **GPIO 输入输出与上下拉 / 焦点引脚/资源细查**：ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND —— 对照本页版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 UPDI 单线引脚（目标板 PA0 等） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：USBasp 烧录（10-pin ISP 接线）、UPDI 烧录 tinyAVR/megaAVR 0、ATmega328P fuse 获取与校准 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 按目标板 5 V 或 3.3 V；编程器电平需与目标一致 设计电平与限流。
+8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：USBasp 烧录（10-pin ISP 接线）、UPDI 烧录 tinyAVR/megaAVR 0、ATmega328P fuse 获取与校准优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按按目标板 5 V 或 3.3 V；编程器电平需与目标一致设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：调试低功耗需断开 ISP/串口电源；低功耗唤醒引脚需来自 SMCR（SE/SM2:0） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（Arduino CLI 1.2.x、PlatformIO 6.x）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；参照 avrdude 8.1 Documentation（Programmer/ISP/UPDI/fuse 读写） 与 Microchip ATmega328P/ATmega2560/ATtiny 数据手册 Memory Programming 与 Fuse Bits 章节；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试参照。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · AVR 工具链/熔丝/ISP · avr-gcc 14.2 + avrdude 8.1 · R02-001
+/* avr-gcc 14.2 / avr-libc 2.2.0 · AVR 工具链/熔丝/ISP · avr-gcc 14.2 + avrdude 8.1 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,7 +77,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 AVR 工具链/熔丝/ISP（avr-gcc 14.2 + avrdude 8.1）的「GPIO 输入输出与上下拉」时，把 ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND 作为入口、UPDI 单线引脚（目标板 PA0 等） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 AVR 工具链/熔丝/ISP（avr-gcc 14.2 + avrdude 8.1）的「GPIO 输入输出与上下拉」时，把 ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND 作为入口、UPDI 单线引脚（目标板 PA0 等） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（avr-gcc 14.2 + avrdude 8.1）：围绕「GPIO 输入输出与上下拉」在 ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND 上搭建最小复验，记录 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 的输出，并比对 `SPI 引脚 MISO（PB4）/MOSI（PB3）/SCK（PB5）/RESET（PC6）` 的读回值。
-- 任务 B：以 UPDI 单线引脚（目标板 PA0 等） 作交叉复核，对照 `OCR0A/OCR0B` 与 `RESET_vect（向量 0）` 复核周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 UPDI 单线引脚（目标板 PA0 等） 作交叉复核，对照 `OCR0A/OCR0B` 与 `RESET_vect（向量 0）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「avrdude: initialization failed, rc=-1（接线/供电/编程器驱动）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m328p -U flash:r:backup.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 avr-gcc 14.2 + avrdude 8.1｜SDK avr-gcc 14.2｜文档 GNU avr-gcc 14.2 Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 avr-gcc 14.2 + avrdude 8.1｜SDK avr-gcc 14.2｜文档 GNU avr-gcc 14.2 Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | AVR 工具链/熔丝/ISP | avr-gcc 14.2 + avrdude 8.1
+#  复核命令单 | AVR 工具链/熔丝/ISP | avr-gcc 14.2 + avrdude 8.1
 # 主题: GPIO 输入输出与上下拉 | 焦点: ASP/ISP 6-pin：MISO/MOSI/SCK/RESET/VCC/GND
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 arduino-cli compile --fqbn arduino:avr:uno
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-avr-toolchain-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-avr-toolchain-pinout-002.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 外设/寄存器速查表：ADC/比较器触发与采样寄存器（Platfor](./r02-avr-toolchain-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 引脚映射速查表：中断引脚与边沿触发映射（Arduino CLI 1](./r02-avr-toolchain-pinout-002.md)

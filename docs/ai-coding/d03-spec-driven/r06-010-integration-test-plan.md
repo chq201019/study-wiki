@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：集成测试 的测试计划与追踪"
-description: "集成测试 · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "integration", "test-plan"]
+title: "规格驱动：集成测试的测试计划与追踪"
+description: "集成测试 · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：集成测试 的测试计划与追踪
+# 规格驱动：集成测试的测试计划与追踪
 
-示例 ddoa72：重试 1 次、样本 47 组、阈值 88 %、温度 28 °C、校验 0x8C98。 验收 ddoa72：掩码 0xDC60，步长 63 KB，时钟 109 MHz，电压 2.0 V；主题 集成测试 · 测试计划与追踪。 核对 ddoa72：偏移 0x7691、重试 1 轮、功率 729 mW、校验 0x2016、超时 312 ms、电压 2.0 V。
+示例 ddoa72：重试 1 次、样本 47 组、阈值 88 %、温度 28 °C、校验 0x8C98。验收 ddoa72：掩码 0xDC60，步长 63 KB，时钟 109 MHz，电压 2.0 V；主题集成测试 · 测试计划与追踪。核对 ddoa72：偏移 0x7691、重试 1 轮、功率 729 mW、校验 0x2016、超时 312 ms、电压 2.0 V。
 
 ## 适用范围与核验口径（fwqdlb）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ddoa72：校验 0xFC85，超时 348 ms，温度 37 °C，重试 1 轮。 对照 ddoa72：超时 290 ms；偏移 0x7AA9；重试 2 次；时钟 238 MHz。 记录 ddoa72：接口 I2C、阈值 77 %、掩码 0xF867、电压 3.4 V、样本 36 组。
+基线 ddoa72：校验 0xFC85，超时 348 ms，温度 37 °C，重试 1 轮。对照 ddoa72：超时 290 ms；偏移 0x7AA9；重试 2 次；时钟 238 MHz。记录 ddoa72：接口 I2C、阈值 77 %、掩码 0xF867、电压 3.4 V、样本 36 组。
 
 ## 核心要点（8 条）（fwqdlb）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-010） |
 | `pytest -q -k integration_test_plan --junitxml=reports/integration-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-010） |
 
-复核 ddoa72：阈值 95 %，时钟 232 MHz，步长 38 KB，重试 3 轮，超时 406 ms，电流 157 mA。 对照 ddoa72：功率 382 mW，样本 61 组，电流 214 mA，超时 526 ms，接口 DMA，电压 1.9 V。 示例 ddoa72：样本 99 份，电流 799 mA，校验 0xA3FE，时钟 218 MHz，掩码 0x8459，偏移 0x3532。
+复核 ddoa72：阈值 95 %，时钟 232 MHz，步长 38 KB，重试 3 轮，超时 406 ms，电流 157 mA。对照 ddoa72：功率 382 mW，样本 61 组，电流 214 mA，超时 526 ms，接口 DMA，电压 1.9 V。示例 ddoa72：样本 99 份，电流 799 mA，校验 0xA3FE，时钟 218 MHz，掩码 0x8459，偏移 0x3532。
 
 ```markdown
 # 测试计划：集成测试 · 测试计划与追踪（D03-new-010）
@@ -139,27 +138,31 @@ def test_acceptance_integration_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E059 / 128 MHz / 99 ms / 3.3 V / 72% / 153 KB / R06-D03 / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E059 / 128 MHz / 99 ms / 3.3 V / 72% / 153 KB / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fwqdlb）
 
-配置 ddoa72：总线 GPIO，重试 8 轮，电压 2.5 V，超时 94 ms，频率 480 kHz，电流 373 mA。 复核 ddoa72：掩码 0xDC60、偏移 0x7AA9、温度 90 °C、步长 16 B。 基线 ddoa72：温度 83 °C、步长 16 B、偏移 0xF338、校验 0x2016、超时 462 ms；命令 pytest --collect-only -q。
+配置 ddoa72：总线 GPIO，重试 8 轮，电压 2.5 V，超时 94 ms，频率 480 kHz，电流 373 mA。复核 ddoa72：掩码 0xDC60、偏移 0x7AA9、温度 90 °C、步长 16 B。基线 ddoa72：温度 83 °C、步长 16 B、偏移 0xF338、校验 0x2016、超时 462 ms；命令 pytest --collect-only -q。
 
-跟踪 ddoa72：时钟 68 MHz，总线 SPI，频率 454 kHz，掩码 0x21A4。 复核 ddoa72：功率 739 mW；掩码 0xB3C0；偏移 0xF338；样本 53 条；阈值 74 %。 核对 ddoa72：重试 1 轮，校验 0x2C49，功率 763 mW，电压 2.6 V。
+跟踪 ddoa72：时钟 68 MHz，总线 SPI，频率 454 kHz，掩码 0x21A4。复核 ddoa72：功率 739 mW；掩码 0xB3C0；偏移 0xF338；样本 53 条；阈值 74 %。核对 ddoa72：重试 1 轮，校验 0x2C49，功率 763 mW，电压 2.6 V。
 
-样例 ddoa72：接口 I2C，总线 UART，电流 800 mA，偏移 0xF423，掩码 0x8459。 配置 ddoa72：电流 243 mA，阈值 55 %，偏移 0xF338，接口 CAN，重试 6 轮，掩码 0x6F5E。 样例 ddoa72：电压 3.1 V；样本 62 组；掩码 0xF867；温度 18 °C；步长 60 B；接口 DMA。 核对 ddoa72：时钟 77 MHz，阈值 92 %，电压 1.9 V，接口 UART，重试 4 次，功率 106 mW。 口径 ddoa72：步长 48 KB；电压 1.8 V；频率 496 kHz；电流 558 mA；接口 UART。
+样例 ddoa72：接口 I2C，总线 UART，电流 800 mA，偏移 0xF423，掩码 0x8459。配置 ddoa72：电流 243 mA，阈值 55 %，偏移 0xF338，接口 CAN，重试 6 轮，掩码 0x6F5E。样例 ddoa72：电压 3.1 V；样本 62 组；掩码 0xF867；温度 18 °C；步长 60 B；接口 DMA。核对 ddoa72：时钟 77 MHz，阈值 92 %，电压 1.9 V，接口 UART，重试 4 次，功率 106 mW。口径 ddoa72：步长 48 KB；电压 1.8 V；频率 496 kHz；电流 558 mA；接口 UART。
 
 ## 关联阅读（fwqdlb）
 
-- R06 配套深化页：[r06-deepen-010-integration-test-plan.md](r06-deepen-010-integration-test-plan.md)
-- 同模块 R06 关联页（D03-new-003）：[r06-003-unit-contract.md](r06-003-unit-contract.md)
+- 配套深化页：[r06-deepen-010-integration-test-plan.md](r06-deepen-010-integration-test-plan.md)
+- 同模块关联页（D03-new-003）：[r06-003-unit-contract.md](r06-003-unit-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fwqdlb）
 
-样例 ddoa72：时钟 158 MHz；电压 2.1 V；频率 42 kHz；电流 218 mA。 对照 ddoa72：偏移 0x7691，电流 264 mA，频率 713 kHz，超时 387 ms，总线 GPIO。 归档 ddoa72：时钟 131 MHz；阈值 77 %；掩码 0xF867；电流 693 mA；步长 49 KB。 验收 ddoa72：时钟 201 MHz，频率 462 kHz，阈值 91 %，超时 404 ms，接口 GPIO。 提醒 ddoa72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 测试计划与追踪」记录不符以官方最新页面为准。 核对 ddoa72：记录 D03-new-010 的主题为「集成测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+样例 ddoa72：时钟 158 MHz；电压 2.1 V；频率 42 kHz；电流 218 mA。对照 ddoa72：偏移 0x7691，电流 264 mA，频率 713 kHz，超时 387 ms，总线 GPIO。归档 ddoa72：时钟 131 MHz；阈值 77 %；掩码 0xF867；电流 693 mA；步长 49 KB。验收 ddoa72：时钟 201 MHz，频率 462 kHz，阈值 91 %，超时 404 ms，接口 GPIO。提醒 ddoa72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · 测试计划与追踪」记录不符以官方最新页面为准。核对 ddoa72：记录 D03-new-010 的主题为「集成测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的Given-When-Then 验收](./r06-009-integration-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：属性与变异测试的PRD 与验收标准](./r06-011-property-prd.md)

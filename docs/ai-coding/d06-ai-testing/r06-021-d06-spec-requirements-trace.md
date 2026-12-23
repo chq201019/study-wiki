@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：需求追踪 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：需求追踪：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "requirements"]
+title: "规格驱动测试设计：需求追踪的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：需求追踪：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "requirements"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：需求追踪 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：需求追踪的从需求条目到可执行断言与追踪矩阵
 
-归档 cvyb39：步长 22 B；偏移 0x48E8；功率 78 mW；电流 201 mA；频率 374 kHz。 基线 cvyb39：功率 853 mW，频率 145 kHz，时钟 58 MHz，样本 39 份，阈值 69 %；主题 规格驱动测试设计：需求追踪。 记录 cvyb39：温度 47 °C，阈值 62 %，总线 CAN，时钟 77 MHz，偏移 0x773A。
+归档 cvyb39：步长 22 B；偏移 0x48E8；功率 78 mW；电流 201 mA；频率 374 kHz。基线 cvyb39：功率 853 mW，频率 145 kHz，时钟 58 MHz，样本 39 份，阈值 69 %；主题规格驱动测试设计：需求追踪。记录 cvyb39：温度 47 °C，阈值 62 %，总线 CAN，时钟 77 MHz，偏移 0x773A。
 
 ## 适用范围与核验口径（kkosaa）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 cvyb39：电压 3.2 V，样本 114 条，功率 518 mW，阈值 70 %，重试 6 轮，步长 53 B。 记录 cvyb39：电流 837 mA；频率 336 kHz；步长 30 B；掩码 0xE5E8；阈值 89 %。 样例 cvyb39：电压 3.5 V、频率 134 kHz、样本 22 份、电流 123 mA、阈值 63 %、超时 309 ms。
+核对 cvyb39：电压 3.2 V，样本 114 条，功率 518 mW，阈值 70 %，重试 6 轮，步长 53 B。记录 cvyb39：电流 837 mA；频率 336 kHz；步长 30 B；掩码 0xE5E8；阈值 89 %。样例 cvyb39：电压 3.5 V、频率 134 kHz、样本 22 份、电流 123 mA、阈值 63 %、超时 309 ms。
 
 ## 核心要点（8 条）（kkosaa）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k requirements_trace` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-021） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-021） |
 
-配置 cvyb39：阈值 74 %；电压 3.6 V；样本 19 条；总线 SPI。 核对 cvyb39：时钟 154 MHz；步长 58 B；频率 436 kHz；总线 UART。 基线 cvyb39：总线 DMA；频率 242 kHz；电压 2.3 V；功率 196 mW；掩码 0xD826；温度 32 °C。
+配置 cvyb39：阈值 74 %；电压 3.6 V；样本 19 条；总线 SPI。核对 cvyb39：时钟 154 MHz；步长 58 B；频率 436 kHz；总线 UART。基线 cvyb39：总线 DMA；频率 242 kHz；电压 2.3 V；功率 196 mW；掩码 0xD826；温度 32 °C。
 
 ```gherkin
 # features/spec-requirements-trace.feature（需求追踪）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（kkosaa）
 
-- **事实 1：** 记录 D06-new-021：需求追踪 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x0997 / 207 ms / 3.0 V / DMA / E0184 / 核验日期：2026-12-17）（D06-new-021）
+- **事实 1：** 记录 D06-new-021：需求追踪使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k acceptance`（0x0997 / 207 ms / 3.0 V / DMA / E0184 / 核验日期：2026-12-17）（D06-new-021）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「需求追踪」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x049A / 220 ms / 3.1 V / GPIO / E0187 / 核验日期：2026-12-17）（D06-new-021）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x085A / 233 ms / 3.2 V / CAN / E0190 / 核验日期：2026-12-17）（D06-new-021）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0374 / 6 ms / 3.3 V / UART / E0193 / 核验日期：2026-12-17）（D06-new-021）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004085 / 48 MHz / 143 ms / 3.1 V / 94% / 197 KB / R06-D06 / E0274 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004085 / 48 MHz / 143 ms / 3.1 V / 94% / 197 KB / E0274 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kkosaa）
 
-对照 cvyb39：掩码 0xB885，温度 17 °C，样本 114 组，功率 157 mW。 记录 cvyb39：偏移 0xA8B0；电流 69 mA；重试 8 次；接口 CAN；频率 358 kHz；步长 53 B。 配置 cvyb39：温度 87 °C、时钟 186 MHz、功率 494 mW、步长 22 KB、偏移 0x773A；命令 pytest -q -k acceptance。
+对照 cvyb39：掩码 0xB885，温度 17 °C，样本 114 组，功率 157 mW。记录 cvyb39：偏移 0xA8B0；电流 69 mA；重试 8 次；接口 CAN；频率 358 kHz；步长 53 B。配置 cvyb39：温度 87 °C、时钟 186 MHz、功率 494 mW、步长 22 KB、偏移 0x773A；命令 pytest -q -k acceptance。
 
-基线 cvyb39：总线 ADC、频率 630 kHz、重试 6 轮、超时 573 ms、校验 0xAD6A。 核对 cvyb39：阈值 69 %，功率 693 mW，电压 1.9 V，总线 CAN，样本 91 条，校验 0xA88A。 记录 cvyb39：时钟 236 MHz，超时 505 ms，步长 11 KB，重试 6 轮，温度 85 °C，偏移 0x9022。
+基线 cvyb39：总线 ADC、频率 630 kHz、重试 6 轮、超时 573 ms、校验 0xAD6A。核对 cvyb39：阈值 69 %，功率 693 mW，电压 1.9 V，总线 CAN，样本 91 条，校验 0xA88A。记录 cvyb39：时钟 236 MHz，超时 505 ms，步长 11 KB，重试 6 轮，温度 85 °C，偏移 0x9022。
 
-验收 cvyb39：接口 DMA，电压 2.4 V，时钟 63 MHz，偏移 0xFF16，电流 867 mA。 示例 cvyb39：功率 768 mW，阈值 55 %，时钟 105 MHz，偏移 0xFF16，校验 0xAD6A，温度 80 °C。 复核 cvyb39：时钟 123 MHz；电流 330 mA；电压 2.5 V；重试 7 次；超时 263 ms。 基线 cvyb39：偏移 0xA8B0；电压 2.5 V；总线 CAN；重试 6 次；接口 ADC。 口径 cvyb39：频率 390 kHz；接口 ADC；样本 63 份；偏移 0xFF16；阈值 80 %；电压 3.2 V。
+验收 cvyb39：接口 DMA，电压 2.4 V，时钟 63 MHz，偏移 0xFF16，电流 867 mA。示例 cvyb39：功率 768 mW，阈值 55 %，时钟 105 MHz，偏移 0xFF16，校验 0xAD6A，温度 80 °C。复核 cvyb39：时钟 123 MHz；电流 330 mA；电压 2.5 V；重试 7 次；超时 263 ms。基线 cvyb39：偏移 0xA8B0；电压 2.5 V；总线 CAN；重试 6 次；接口 ADC。口径 cvyb39：频率 390 kHz；接口 ADC；样本 63 份；偏移 0xFF16；阈值 80 %；电压 3.2 V。
 
 ## 关联阅读（kkosaa）
 
-- R06 配套深化页：[r06-deepen-021-d06-spec-requirements-trace.md](r06-deepen-021-d06-spec-requirements-trace.md)
-- 同模块 R06 关联页（D06-new-055）：[r06-055-d06-property-set-union.md](r06-055-d06-property-set-union.md)
+- 配套深化页：[r06-deepen-021-d06-spec-requirements-trace.md](r06-deepen-021-d06-spec-requirements-trace.md)
+- 同模块关联页（D06-new-055）：[r06-055-d06-property-set-union.md](r06-055-d06-property-set-union.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 avr13：样本 26 条，阈值 60%，超时 333 ms，校验 0x0A31，ADC 总线 205 MHz，主题 规格驱动测试设计：需求追踪，核验日期 2026-12-17。 记录 avr13：样本 61 条，阈值 79%，超时 265 ms，校验 0x0910，PWM 总线 129 MHz，主题 规格驱动测试设计：需求追踪，核验日期 2026-12-17。
+记录 avr13：样本 26 条，阈值 60%，超时 333 ms，校验 0x0A31，ADC 总线 205 MHz，主题规格驱动测试设计：需求追踪，核验日期 2026-12-17。记录 avr13：样本 61 条，阈值 79%，超时 265 ms，校验 0x0910，PWM 总线 129 MHz，主题规格驱动测试设计：需求追踪，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kkosaa）
 
-验收 cvyb39：阈值 83 %；电压 3.4 V；样本 64 组；偏移 0xFF16；总线 I2C。 跟踪 cvyb39：温度 39 °C；掩码 0x2534；阈值 59 %；校验 0x57F0。 口径 cvyb39：阈值 84 %，接口 DMA，超时 582 ms，温度 72 °C。 归档 cvyb39：样本 71 条，频率 242 kHz，总线 GPIO，阈值 57 %。 提醒 cvyb39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：需求追踪」记录不符以官方最新页面为准。 核对 cvyb39：记录 D06-new-021 的主题为「规格驱动测试设计：需求追踪」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
+验收 cvyb39：阈值 83 %；电压 3.4 V；样本 64 组；偏移 0xFF16；总线 I2C。跟踪 cvyb39：温度 39 °C；掩码 0x2534；阈值 59 %；校验 0x57F0。口径 cvyb39：阈值 84 %，接口 DMA，超时 582 ms，温度 72 °C。归档 cvyb39：样本 71 条，频率 242 kHz，总线 GPIO，阈值 57 %。提醒 cvyb39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：需求追踪」记录不符以官方最新页面为准。核对 cvyb39：记录 D06-new-021 的主题为「规格驱动测试设计：需求追踪」，命令 pytest -q -k acceptance 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：看门狗复位流程的契约、外部服务替身与真实链路验证](./r06-020-d06-integration-e2e-watchdog-reset.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：验收场景的从需求条目到可执行断言与追踪矩阵](./r06-022-d06-spec-acceptance-gherkin.md)

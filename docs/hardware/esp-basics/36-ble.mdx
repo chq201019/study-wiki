@@ -1,13 +1,7 @@
 ---
 category: hardware
-deepened_batch: HW-03
-deepened_from: hardware/esp-basics/36-ble.mdx
-deepened_in: 第2层R06
 description: BLE 与经典蓝牙的区别、GATT 的角色与层次、广播与连接、MTU 与吞吐、以及用 ESP32 做 BLE 服务端的最小例子。
 id: 36-ble
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sidebar_position: 36
 sources:
 - IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
@@ -23,19 +17,14 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 - STC8H 系列 Technical Reference Manual（中断优先级 IP/IPH、Timer0-2、WDT、RTC、低功耗）与 Keil C51/SDCC 用户指南（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-03
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/battery
 - battery
 - platform/bench
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -46,11 +35,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「热设计对时钟与实时性」对《36 BLE 入门》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-03-224）。
 
-> **第 2 层 R04 深化说明**：围绕「Buck/Boost 占空比与纹波」对《36 BLE 入门》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-03-231）。
 
-> **第 2 层 R01 深化说明**：围绕「最小系统与初始化」对《36 BLE 入门》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 36 BLE 入门
 
@@ -110,7 +96,7 @@ Profile（规范，如心率、HID）
 
 **典型错误**：手机端看不到你的服务，因为 UUID 字节序不匹配。
 
-**建议**：用 ESP_UUID128_INIT() 宏按字面顺序写，别手动拼字节。
+**建议**：用 ESP_UUID128_INIT 宏按字面顺序写，别手动拼字节。
 :::
 
 ## 三种操作方式
@@ -216,7 +202,7 @@ static void gatts_profile_event_handler(esp_gatts_cb_event_t event,
 | 现象 | 原因 | 解决 |
 | --- | --- | --- |
 | 手机搜不到设备 | 没开广播 / 广播包超 31 字节 | 检查 adv 配置 |
-| 连上但看不到服务 | UUID 字节序错 | 用 ESP_UUID128_INIT() |
+| 连上但看不到服务 | UUID 字节序错 | 用 ESP_UUID128_INIT |
 | 收不到 Notify | 客户端没订阅 CCCD | 检查写 CCCD 的处理 |
 | 传输很慢 | MTU 太小 / 连接间隔大 | 协商 MTU、请求小间隔 |
 | 连接频繁断 | 连接参数不被接受 | 用手机端推荐参数 |
@@ -250,16 +236,15 @@ static void gatts_profile_event_handler(esp_gatts_cb_event_t event,
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《36 BLE 入门》** 的 **最小系统与初始化**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「电源、电池、BMS 与上电时序基础」（HW-03，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「电源、电池、BMS 与上电时序基础」（HW-03，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：最小系统与初始化的结论与适用边界
 
-最小系统由电源、时钟、复位、启动配置和下载调试接口组成，Bring-up 时应先只焊最小系统并确认供电电流正常，再逐项增加外设。 在「《36 BLE 入门》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+最小系统由电源、时钟、复位、启动配置和下载调试接口组成，Bring-up 时应先只焊最小系统并确认供电电流正常，再逐项增加外设。在「《36 BLE 入门》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理《36 BLE 入门》的最小系统与初始化问题，最忌讳的是只背结论不看适用条件。 本文以「最小系统与初始化」为主线，结合 HW-03 的主题「电源、电池、BMS 与上电时序基础」给出可复现步骤、参数对照表和常见误区。
+工程上处理《36 BLE 入门》的最小系统与初始化问题，最忌讳的是只背结论不看适用条件。本文以「最小系统与初始化」为主线，结合 HW-03 的主题「电源、电池、BMS 与上电时序基础」给出可复现步骤、参数对照表和常见误区。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -267,7 +252,7 @@ static void gatts_profile_event_handler(esp_gatts_cb_event_t event,
 
 最小系统由电源、时钟、复位、启动配置和下载调试接口组成，Bring-up 时应先只焊最小系统并确认供电电流正常，再逐项增加外设。
 
-从《36 BLE 入门》的规格来看，关键事实包括：本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务；维度 经典蓝牙（BR/EDR） BLE 典型用途 音频、串口（SPP） 传感器、可穿戴、IoT 功耗 高 低（休眠占空比） 吞吐 高（2 Mbps） 较低（实际几十 KB/s） 连接建立 快 较慢（要广播+扫描） 大文件 可以 不适合 ESP32 的射频是共享的；BLE + WiFi ：可以共存。这些参数在「最小系统与初始化」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《36 BLE 入门》的规格来看，关键事实包括：本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务；维度经典蓝牙（BR/EDR） BLE 典型用途音频、串口（SPP） 传感器、可穿戴、IoT 功耗高低（休眠占空比） 吞吐高（2 Mbps） 较低（实际几十 KB/s） 连接建立快较慢（要广播+扫描） 大文件可以不适合 ESP32 的射频是共享的；BLE + WiFi：可以共存。这些参数在「最小系统与初始化」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 处理《36 BLE 入门》相关问题时，建立可重复的最小测试台：固定供电、固定接线、固定固件版本，每次只改动一个变量，避免同时更换多个条件导致无法归因。
 
@@ -275,8 +260,8 @@ static void gatts_profile_event_handler(esp_gatts_cb_event_t event,
 
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
-| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务 | 查手册并记录版本与页码 |
-| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 维度 经典蓝牙（BR/EDR） BLE 典型用途 音频、串口（SPP） 传感器、可穿戴、IoT 功耗 高 低（休眠占空比） 吞吐 高（2 Mbps） 较低（实际几十 KB/s） 连接建立 快 较慢（要广播+扫描） 大文件 可以 不适合 ESP32 的射频是共享的 | 查手册并与最小系统/工程配置比对 |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务 | 查手册并记录版本与页码 |
+| 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 维度经典蓝牙（BR/EDR） BLE 典型用途音频、串口（SPP） 传感器、可穿戴、IoT 功耗高低（休眠占空比） 吞吐高（2 Mbps） 较低（实际几十 KB/s） 连接建立快较慢（要广播+扫描） 大文件可以不适合 ESP32 的射频是共享的 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 最小系统与初始化相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | HW-03 主题：上电·接线·通信·调试基座 | 对照清单复核与归档 |
 
@@ -285,7 +270,7 @@ static void gatts_profile_event_handler(esp_gatts_cb_event_t event,
 以下步骤适用于《36 BLE 入门》的最小系统与初始化落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
 
 1. 明确边界：围绕《36 BLE 入门》列出本次最小系统与初始化的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
-2. 核对资料：对照官方手册确认「本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+2. 核对资料：对照官方手册确认「本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
 3. 搭建最小基线：仅保留《36 BLE 入门》完成最小系统与初始化所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
 4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
 5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
@@ -303,7 +288,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-具体做法是把本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。 特别要确认 `本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+具体做法是把本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。特别要确认 `本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 成本优化优先从简化电源树、合并同类连接器和选择通用封装入手，关键器件保留第二来源，替代料需核对引脚、参数、温度等级与供货周期。
 
@@ -330,12 +315,12 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《36 BLE 入门》 参数 | 本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 最小系统与初始化 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《36 BLE 入门》 参数 | 本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 最小系统与初始化实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
-如果条件允许，用两台仪器或两种方法交叉验证本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务，避免单一测量工具带来误判。
+如果条件允许，用两台仪器或两种方法交叉验证本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务，避免单一测量工具带来误判。
 
 在《36 BLE 入门》上处理最小系统与初始化时，先把电源、地、信号和机械固定四条路径画清楚，任何悬空引脚、反接风险或未共地模块都要在接线图上显式标注。
 
@@ -365,7 +350,7 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 - [ ] 已确认《36 BLE 入门》的适用型号、修订版、供电与电平条件，并记录资料来源。
 - [ ] 已完成最小系统与初始化所需的最小系统/最小工程验证，基础日志或波形正常。
-- [ ] 已核对「本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已核对「本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务」与当前硬件/软件配置一致，无引脚复用或资源冲突。
 - [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
 - [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
 - [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
@@ -380,147 +365,146 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 - [编译与烧录：工程创建与目录结构（进阶）](/docs/quickstart/r01-qs05-nrf-probe-rs/046-obj04-asp03)（快速上手·QS-05）
 - [焊接与返修：面试题与工程问答（复盘）](/docs/course/r01-cr05-hardware-roadmap/041-obj04-asp21)（课程路线·CR-05）
-- [深化：封装与焊盘图：表格读法与字段解释（复盘）](/docs/reference/rf-07-deepen/009-shenhua-obj07-asp09)（参考速查·RF-07）
+- [封装与焊盘图：表格读法与字段解释（复盘）](/docs/reference/rf-07-deepen/009-shenhua-obj07-asp09)（参考速查·RF-07）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：Buck 降压转换器：低功耗与热管理](/docs/hardware/hw-03-deepen/031-shenhua-obj02-asp15)
-
----
-
-### R02 独立深化页互链
-
-- [深化：中断向量表重映射：中断源与触发边沿（进阶）](/docs/hardware/r02-hw-04-deepen/r02-deepen-hw-04-047)
+- [Buck 降压转换器：低功耗与热管理](/docs/hardware/hw-03-deepen/031-shenhua-obj02-asp15)
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：SPI 菊花链移位寄存器：帧格式与协议握手（复盘）](/docs/hardware/r03-hw-03-deepen/r03-deepen-hw-03-012)
+- [中断向量表重映射：中断源与触发边沿（进阶）](/docs/hardware/r02-hw-04-deepen/r02-deepen-hw-04-047)
+
+---
+
+### 延伸阅读
+
+- [SPI 菊花链移位寄存器：帧格式与协议握手（复盘）](/docs/hardware/r03-hw-03-deepen/r03-deepen-hw-03-012)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 适用边界：R04-HW-03-231 讨论 《36 BLE 入门》 的 Buck/Boost 占空比与纹波，供电/参考/温度等条件随页给出，量产前须按具体型号数据手册复核。
+> 适用边界：讨论 《36 BLE 入门》 的 Buck/Boost 占空比与纹波，供电/参考/温度等条件随页给出，量产前须按具体型号数据手册复核。
 
 ## 知识点 1：《36 BLE 入门》的Buck/Boost 占空比与纹波：量产适用条件
 
-在 R04-HW-03-231 中，《36 BLE 入门》 的 Buck/Boost 占空比与纹波 被量化成可测指标：1.8 V 参考、20 kHz 开关频率与 10 mV 级纹波预算。R04-HW-03-231 将 《36 BLE 入门》 的 Buck/Boost 占空比与纹波 放回 模拟/电源/电机/电池 专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。
+在中，《36 BLE 入门》 的 Buck/Boost 占空比与纹波被量化成可测指标：1.8 V 参考、20 kHz 开关频率与 10 mV 级纹波预算。将 《36 BLE 入门》 的 Buck/Boost 占空比与纹波放回模拟/电源/电机/电池专题，强调同一颗芯片的模拟、电源与电机通道共享参考、地与时钟资源。
 
-记录号 R04-HW-03-231 中，本页对象「《36 BLE 入门》」在 HW-03 的关键约束为：本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务；BLE + WiFi ：可以共存（分时） 经典蓝牙 + WiFi ：会严重互相干扰 产品设计时要注意这个约束；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-03-231 将主题 电池与充电 与 量产 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《36 BLE 入门》」在 HW-03 的关键约束为：本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务；BLE + WiFi：可以共存（分时） 经典蓝牙 + WiFi：会严重互相干扰产品设计时要注意这个约束；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电池与充电与量产模式绑定，所有结论都带适用条件。
 
 - 适用对象：《36 BLE 入门》（HW-03 / 电池与充电）。
 - 目标模式：量产；主参考：通用电源/电机测量台架。
-- 核心判据：TP6(VBAT) 波形、TEMP_T1 读回与 85.2% 效率/误差目标同时成立（R04-HW-03-231）。
+- 核心判据：TP6(VBAT) 波形、TEMP_T1 读回与 85.2% 效率/误差目标同时成立。
 
-下表把 R04-HW-03-231 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《36 BLE 入门》（HW-03）：本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务；BLE + WiFi ：可以共存（分时） 经典蓝牙 + WiFi ：会严重互相干扰 产品设计时要注意这个约束；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《36 BLE 入门》（HW-03）：本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务；BLE + WiFi：可以共存（分时） 经典蓝牙 + WiFi：会严重互相干扰产品设计时要注意这个约束；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 电芯 3.2 V、满充 3.65 V、截止 2.5 V、容量 1500 mAh、0.2C 充电 0.3 A |
 | F3 寄存器/配置 | TEMP_T1 与 BENCH_LOG；接口调用 temp_log / calibrate_shunt |
-| F4 引脚/通道 | TP6(VBAT)；中断/事件 电流探头通道 |
+| F4 引脚/通道 | TP6(VBAT)；中断/事件电流探头通道 |
 | F5 异常与边界 | 探头接地环路引入振铃；温升超过 40°C |
 | F6 公式/判据 | 续航 t=容量×0.85/平均电流；1500 mAh 以 0.3 A 充理论约 5.0 h（不含 CV 阶段） |
-| F7 工具链/平台 | 通用电源/电机测量台架；4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪；记录号 R04-HW-03-231 |
+| F7 工具链/平台 | 通用电源/电机测量台架；4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪；记录号 |
 | F8 资料与版本 | TI BQ25895/BQ76920、Analog Devices MAX17048、TP4056/DW01A 官方数据手册与 JEDEC/UN38.3 电池规范；TI/ADI/MPS 电源器件官方数据手册；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《36 BLE 入门》故障树与Buck/Boost 占空比与纹波错误码
 
-在 R04-HW-03-231 的故障树中，《36 BLE 入门》 的 Buck/Boost 占空比与纹波 失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。遇到 《36 BLE 入门》 的 温升超过 40°C，R04-HW-03-231 用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。
+在的故障树中，《36 BLE 入门》 的 Buck/Boost 占空比与纹波失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。遇到 《36 BLE 入门》 的温升超过 40°C，用排除法依次断开负载、外设与电机，确认是电源跌落、信号串扰还是软件标志未清。
 
-R04-HW-03-231 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-03-231） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | TP6(VBAT) 复用、时钟门控、TEMP_T1 未使能 | 读回 TEMP_T1 与 BENCH_LOG，量供电 24 V | 按初始化顺序修复并回归 |
-| 探头接地环路引入振铃 | 标志未清/模式不匹配/外围过载 | 查 电流探头通道 计数与 TP6(VBAT) 波形 | 清标志、降额或重配 |
+| 探头接地环路引入振铃 | 标志未清/模式不匹配/外围过载 | 查电流探头通道计数与 TP6(VBAT) 波形 | 清标志、降额或重配 |
 | 温升超过 40°C | 参考/共地/采样时序偏差 | 测 VREF、地与 100.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 36°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-03-231）：至少覆盖 24 V ±10%、5.0 V 负载 1 A、环境 25°C 至 100°C、探头接地环路引入振铃 与 温升超过 40°C 两类异常；每次只改一个变量，并把修复前后 TP6(VBAT) 波形与 TEMP_T1 读回写入复盘表。
+边界条件：至少覆盖 24 V ±10%、5.0 V 负载 1 A、环境 25°C 至 100°C、探头接地环路引入振铃与温升超过 40°C 两类异常；每次只改一个变量，并把修复前后 TP6(VBAT) 波形与 TEMP_T1 读回写入复盘表。
 
 ## 知识点 3：Buck/Boost 占空比与纹波最终检查：《36 BLE 入门》
 
-量产前复核 《36 BLE 入门》，R04-HW-03-231 建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。面向后续维护，R04-HW-03-231 在文档中写明 TEMP_T1 的敏感位、TP6(VBAT) 的复用冲突与 探头接地环路引入振铃 的恢复步骤，避免误改。
+量产前复核 《36 BLE 入门》，建议加入上电自检、参考电压抽查、采样零点校准与保护阈值抽测。面向后续维护，在文档中写明 TEMP_T1 的敏感位、TP6(VBAT) 的复用冲突与探头接地环路引入振铃的恢复步骤，避免误改。
 
-R04-HW-03-231 交付前逐项勾选：
-- [ ] 确认 《36 BLE 入门》 型号/修订版、通用电源/电机测量台架 工具链版本（4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪）与记录号 R04-HW-03-231 已归档。
-- [ ] 核对 R04-HW-03-231 的 TP6(VBAT) 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
-- [ ] 读回 TEMP_T1 与 BENCH_LOG，确认 temp_log 调用成功且无 探头接地环路引入振铃。
-- [ ] 用示波器/万用表实测 R04-HW-03-231 的 20 kHz、70%、1000 ns 死区与 10 mVpp 纹波条件。
-- [ ] 完成 量产 边界测试：24 V 拉偏、1 A 负载、100°C 过温与 温升超过 40°C 注入。
-- [ ] 保存 R04-HW-03-231 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+ 交付前逐项勾选：
+- [ ] 确认 《36 BLE 入门》 型号/修订版、通用电源/电机测量台架工具链版本（4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪）与记录号已归档。
+- [ ] 核对的 TP6(VBAT) 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 TEMP_T1 与 BENCH_LOG，确认 temp_log 调用成功且无探头接地环路引入振铃。
+- [ ] 用示波器/万用表实测的 20 kHz、70%、1000 ns 死区与 10 mVpp 纹波条件。
+- [ ] 完成量产边界测试：24 V 拉偏、1 A 负载、100°C 过温与温升超过 40°C 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-03-231）：TI BQ25895/BQ76920、Analog Devices MAX17048、TP4056/DW01A 官方数据手册与 JEDEC/UN38.3 电池规范；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《36 BLE 入门》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：TI BQ25895/BQ76920、Analog Devices MAX17048、TP4056/DW01A 官方数据手册与 JEDEC/UN38.3 电池规范；TI/ADI/MPS 电源器件官方数据手册；本页全部寄存器、引脚、电气参数与数值均为面向 《36 BLE 入门》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 4：《36 BLE 入门》原理：Buck/Boost 占空比与纹波与BENCH_LOG
 
-从数据手册视角，《36 BLE 入门》 的 Buck/Boost 占空比与纹波 对应 TEMP_T1、BENCH_LOG 与 电流探头通道 三组资源，R04-HW-03-231 逐项列出位域、复位值与写入条件。在 通用电源/电机测量台架 上配置 《36 BLE 入门》，R04-HW-03-231 先通过 temp_log 初始化，再读回 TEMP_T1 确认时钟、参考与通道配置真正生效。
+从数据手册视角，《36 BLE 入门》 的 Buck/Boost 占空比与纹波对应 TEMP_T1、BENCH_LOG 与电流探头通道三组资源，逐项列出位域、复位值与写入条件。在通用电源/电机测量台架上配置 《36 BLE 入门》，先通过 temp_log 初始化，再读回 TEMP_T1 确认时钟、参考与通道配置真正生效。
 
-平台事实（R04-HW-03-231）：锂电池循环测试通常 0.5C 充至 4.2 V 转恒压至 0.05C，再 0.5C 放至 3.0 V，记录容量、内阻与温升。本页对象 《36 BLE 入门》（R04-HW-03-231）的 Buck/Boost 占空比与纹波 因此必须同时核对 TP6(VBAT)、TEMP_T1 与 BENCH_LOG 的实测/读回条件。
+平台事实：锂电池循环测试通常 0.5C 充至 4.2 V 转恒压至 0.05C，再 0.5C 放至 3.0 V，记录容量、内阻与温升。本页对象 《36 BLE 入门》的 Buck/Boost 占空比与纹波因此必须同时核对 TP6(VBAT)、TEMP_T1 与 BENCH_LOG 的实测/读回条件。
 
-公式与口径（R04-HW-03-231）：电池与充电 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电池与充电的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 5：《36 BLE 入门》的量产实现与代码
 
-下面代码块给出 《36 BLE 入门》 在 通用电源/电机测量台架 上的最小实现骨架，R04-HW-03-231 中所有寄存器名与 API 均按该平台命名，不混用其他芯片。接线前在 R04-HW-03-231 中用万用表确认 24 V 电源极性、共地与 TP6(VBAT) 无短路，再上电执行 temp_log 初始化。
+下面代码块给出 《36 BLE 入门》 在通用电源/电机测量台架上的最小实现骨架，中所有寄存器名与 API 均按该平台命名，不混用其他芯片。接线前在中用万用表确认 24 V 电源极性、共地与 TP6(VBAT) 无短路，再上电执行 temp_log 初始化。
 
-可复现步骤（R04-HW-03-231）：
-1. 确认 通用电源/电机测量台架 工具链（4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪）版本与目标型号，记录 R04-HW-03-231 的 HW-03 基线。
+可复现步骤：
+1. 确认通用电源/电机测量台架工具链（4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪）版本与目标型号，记录的 HW-03 基线。
 2. 核对 TP6(VBAT) 的复用、外围分压/上拉与共地，先测 24 V 输入与 1.8 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 TEMP_T1、BENCH_LOG，调用 temp_log 并立即读回。
-4. 以 20 kHz / 10 kSPS 条件触发测试，保存 TP6(VBAT) 波形与 calibrate_shunt 输出，按 R04-HW-03-231 记录偏差。
-5. 注入 探头接地环路引入振铃 对应异常，确认 电流探头通道 计数、保护动作与恢复时间符合本页故障树（R04-HW-03-231）。
+4. 以 20 kHz / 10 kSPS 条件触发测试，保存 TP6(VBAT) 波形与 calibrate_shunt 输出，按记录偏差。
+5. 注入探头接地环路引入振铃对应异常，确认电流探头通道计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-03-231，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```python
-# R04-HW-03-231 | 《36 BLE 入门》 | 台架复算 3.2V/3.65V/2.5V 1500mAh
+#  | 《36 BLE 入门》 | 台架复算 3.2V/3.65V/2.5V 1500mAh
 cap_mah, charge_a, cr = 1500, 0.3, 0.2
 t_cc = cap_mah / 1000 / charge_a
-print("R04-HW-03-231", "charge_A", charge_a, "C_rate", cr, "CC_h", round(t_cc, 2))
+print("", "charge_A", charge_a, "C_rate", cr, "CC_h", round(t_cc, 2))
 print("NTC window 0..45C, check", "TEMP_T1", "BENCH_LOG", "探头接地环路引入振铃")
 ```
 
-配套台架检查命令（R04-HW-03-231，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-03-231 台架检查：《36 BLE 入门》 / Buck/Boost 占空比与纹波
+#  台架检查：《36 BLE 入门》 / Buck/Boost 占空比与纹波
 # 期望：TP6(VBAT) 满足 1.8 V 参考、20 kHz / 10 kSPS 条件，TEMP_T1 读回与写入一致
 # 若失败：先查 BENCH_LOG 状态位、探头接地环路引入振铃 与 温升超过 40°C，再记录输入 24 V / 负载 1 A
-echo "case=R04-HW-03-231 batch=HW-03 topic=battery pin=TP6(VBAT) tool=4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪"
+echo "case= batch=HW-03 topic=battery pin=TP6(VBAT) tool=4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪"
 ```
 
 
-案例记录 R04-HW-03-231：在某次 量产 验证中，《36 BLE 入门》 出现“探头接地环路引入振铃”。在 R04-HW-03-231 现场，工程师先测量 24 V 供电与 TP6(VBAT) 对地阻抗，再用 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪 观察 电流探头通道 是否有边沿/错误帧，随后读回 TEMP_T1 发现目标位未按预期生效。该 R04-HW-03-231 案例的根因是初始化顺序与 temp_log 的调用时机冲突；修正后恢复到 20 kHz/70% 设定，误差降至容差内，温升 36°C。
+案例记录：在某次量产验证中，《36 BLE 入门》 出现“探头接地环路引入振铃”。在现场，工程师先测量 24 V 供电与 TP6(VBAT) 对地阻抗，再用 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪观察电流探头通道是否有边沿/错误帧，随后读回 TEMP_T1 发现目标位未按预期生效。该案例的根因是初始化顺序与 temp_log 的调用时机冲突；修正后恢复到 20 kHz/70% 设定，误差降至容差内，温升 36°C。
 
 ## 知识点 6：Buck/Boost 占空比与纹波选型：《36 BLE 入门》的替代与边界
 
-在 通用电源/电机测量台架 与相邻平台之间移植 《36 BLE 入门》 时，R04-HW-03-231 先对齐参考电压、分辨率与采样时序，再迁移 temp_log 调用。从选型看，R04-HW-03-231 认为 《36 BLE 入门》 适合 量产 场景的前提是 本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务；若条件变化，需重新核算 10 mV 与 36°C 余量。
+在通用电源/电机测量台架与相邻平台之间移植 《36 BLE 入门》 时，先对齐参考电压、分辨率与采样时序，再迁移 temp_log 调用。从选型看，认为 《36 BLE 入门》 适合量产场景的前提是本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务；若条件变化，需重新核算 10 mV 与 36°C 余量。
 
-R04-HW-03-231 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-03-231） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用电源/电机测量台架 + temp_log + TP6(VBAT) | 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪 验证 |
+| 本页方案 | 通用电源/电机测量台架 + temp_log + TP6(VBAT) | 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
-| 移植注意 | TEMP_T1、电流探头通道 与 calibrate_shunt 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | TEMP_T1、电流探头通道与 calibrate_shunt 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-03-231）：本页所引 TI BQ25895/BQ76920、Analog Devices MAX17048、TP4056/DW01A 官方数据手册与 JEDEC/UN38.3 电池规范；TI/ADI/MPS 电源器件官方数据手册 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 TP6(VBAT) 后，R04-HW-03-231 要求用同一组 1.8 V / 20 kHz / 10 kSPS 用例重跑，确认 temp_log 行为与 探头接地环路引入振铃 处理不变。
+版本与兼容提醒：本页所引 TI BQ25895/BQ76920、Analog Devices MAX17048、TP4056/DW01A 官方数据手册与 JEDEC/UN38.3 电池规范；TI/ADI/MPS 电源器件官方数据手册以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 TP6(VBAT) 后，要求用同一组 1.8 V / 20 kHz / 10 kSPS 用例重跑，确认 temp_log 行为与探头接地环路引入振铃处理不变。
 
 ## 知识点 7：示波器/万用表下的《36 BLE 入门》
 
-为了让第二个人复现 R04-HW-03-231，每次调整只改一个变量，并保存调整前后 TP6(VBAT) 波形、TEMP_T1 读回与串口日志。对 《36 BLE 入门》 的效率测试，R04-HW-03-231 以 η=Pout/Pin 计算：输入 24 V、输出 5.0 V/1 A 时，目标效率不低于 85.2%。
+为了让第二个人复现，每次调整只改一个变量，并保存调整前后 TP6(VBAT) 波形、TEMP_T1 读回与串口日志。对 《36 BLE 入门》 的效率测试，以 η=Pout/Pin 计算：输入 24 V、输出 5.0 V/1 A 时，目标效率不低于 85.2%。
 
-R04-HW-03-231 的测量/复核表（电池与充电，环境 25±2°C）：
+ 的测量/复核表（电池与充电，环境 25±2°C）：
 
-| 测量项（R04-HW-03-231） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 电芯/电压 | 3.2 V 标称 | 满充 3.65 V / 截止 2.5 V | 单节误差 ±25 mV | 四线测电池端电压 |
 | 容量/充电 | 1500 mAh / 0.2C | 充电 0.3 A | CC/CV 截止 0.05C | 库仑计记录容量 |
@@ -528,90 +512,89 @@ R04-HW-03-231 的测量/复核表（电池与充电，环境 25±2°C）：
 | 均衡/保护 | 均衡阈值 4.18 V 或 3.6 V | 压差 >30 mV 启动 | 过放 2.4–3.0 V 关断 | 模拟单体压差验证 |
 | 能量/续航 | 1500 mAh | 0.85×容量/平均电流 | 记录实际放电曲线 | 电子负载 0.2C/0.5C 放电 |
 
-数值口径说明（R04-HW-03-231）：datasheet。本页表格中的期望值按 HW-03 对象说明与公式计算，在 R04-HW-03-231 中实际测试需在 24 V 输入、1 A 负载、25±2°C 环境下用 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪 复核；若 R04-HW-03-231 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-03 对象说明与公式计算，在中实际测试需在 24 V 输入、1 A 负载、25±2°C 环境下用 4.5–6.5 位万用表 + 示波器 + 电子负载 + 电流探头 + 热像仪复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
-## 交叉链接（R04-HW-03-231）
+## 交叉链接
 
-以下链接用于把 R04-HW-03-231 中的 《36 BLE 入门》 与 Buck/Boost 占空比与纹波 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《36 BLE 入门》 与 Buck/Boost 占空比与纹波放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [电机日志与 CSV 导出：充电状态机与 CC/CV（低功耗）](/docs/software/r04-sw09-host-gui-pipeline/046-battery-04-10-charge-state-machine)（软件编程 · SW-09）
-- [深化：L0 点亮与串口调试：PID/控制闭环练习](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-132)（课程路线 · CR-01）
+- [L0 点亮与串口调试：PID/控制闭环练习](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-132)（课程路线 · CR-01）
 - [ESP32-C2/C5/C61/P4 模拟对比：模拟前端与阈值监测（热设计）](/docs/chips/r04-ch02-esp-analog/003-power-05-10-opamp-comparator)（芯片专栏 · CH-02）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：CYW43439 Wi-Fi/BLE 模组（Pico W）：时钟/晶振频偏与载波（对照）](/docs/hardware/r05-hw-03-deepen/r05-deepen-hw-03-019)
+- [CYW43439 Wi-Fi/BLE 模组（Pico W）：时钟/晶振频偏与载波（对照）](/docs/hardware/r05-hw-03-deepen/r05-deepen-hw-03-019)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 适用边界：R06-HW-03-224 讨论 《36 BLE 入门》 的 热设计对时钟与实时性，RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 14、栈 192 words（768 B）、堆余 24 KB，超出边界需按新条件重算。
+> 适用边界：讨论 《36 BLE 入门》 的热设计对时钟与实时性，RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 14、栈 192 words（768 B）、堆余 24 KB，超出边界需按新条件重算。
 
 ## 知识点 1：《36 BLE 入门》：跟踪场景下的热设计对时钟与实时性结论
 
-对 《36 BLE 入门》 的 热设计对时钟与实时性，R06-HW-03-224 先把 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 写进测试配置，再让日志与仪器共用同一时间基准。在 跟踪 阶段处理 《36 BLE 入门》 的 热设计对时钟与实时性，R06-HW-03-224 建议先做最小系统验证，再逐项接入外设、负载与安全策略。
+对 《36 BLE 入门》 的热设计对时钟与实时性，先把 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 写进测试配置，再让日志与仪器共用同一时间基准。在跟踪阶段处理 《36 BLE 入门》 的热设计对时钟与实时性，建议先做最小系统验证，再逐项接入外设、负载与安全策略。
 
-- 记录号：R06-HW-03-224；对象：《36 BLE 入门》（HW-03 / RTOS 内核与任务）。
-- 关键约束：本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务；产品设计时要注意这个约束；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《36 BLE 入门》（HW-03 / RTOS 内核与任务）。
+- 关键约束：本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务；产品设计时要注意这个约束；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：跟踪；主参考：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP。
-- 核心判据：GPIO5/STACK_TP 波形、xTaskCreate 读回与 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB 同时成立（R06-HW-03-224）。
+- 核心判据：GPIO5/STACK_TP 波形、xTaskCreate 读回与 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB 同时成立。
 
-- R06-HW-03-224 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《36 BLE 入门》（HW-03）：本课目标 ：搞清 GATT 模型，能自己定义一个 BLE 服务；产品设计时要注意这个约束；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《36 BLE 入门》（HW-03）：本课目标：搞清 GATT 模型，能自己定义一个 BLE 服务；产品设计时要注意这个约束；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 14、栈 192 words（768 B）、堆余 24 KB |
 | F3 寄存器/配置 | xTaskCreate 与 configTICK_RATE_HZ；接口调用 vTaskDelay / xTaskGetTickCount |
 | F4 引脚/通道 | GPIO5/STACK_TP；中断/事件 SysTick_IRQn |
 | F5 异常与边界 | ESP_ERR_TIMEOUT；ESP_ERR_INVALID_ARG |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 24 KB |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R06-HW-03-224 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；STMicroelectronics STM32 Reference Manual 与 HA；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《36 BLE 入门》的跟踪版本差异与兼容
 
-在 R06-HW-03-224 中比较 《36 BLE 入门》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。与裸机方案相比，R06-HW-03-224 指出 《36 BLE 入门》 的 RTOS 抽象能降低耦合，但需匹配平台优先级配置与栈预算。
+在中比较 《36 BLE 入门》 的两种实现：硬件定时器抖动小但资源固定，软件定时器灵活但受调度延迟影响。与裸机方案相比，指出 《36 BLE 入门》 的 RTOS 抽象能降低耦合，但需匹配平台优先级配置与栈预算。
 
-- R06-HW-03-224 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-03-224） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + vTaskDelay + GPIO5/STACK_TP | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 验证 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + vTaskDelay + GPIO5/STACK_TP | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪验证 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | xTaskCreate、SysTick_IRQn 与 xTaskGetTickCount 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-03-224 所引 Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 回归 vTaskDelay 与 ESP_ERR_TIMEOUT。
+- 所引 Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 回归 vTaskDelay 与 ESP_ERR_TIMEOUT。
 
-- 兼容提醒（R06-HW-03-224）：核对 GPIO5/STACK_TP 复用、xTaskCreate/configTICK_RATE_HZ 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO5/STACK_TP 复用、xTaskCreate/configTICK_RATE_HZ 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：一步一验：《36 BLE 入门》的热设计对时钟与实时性
 
-为避免把配置错误误判为硬件故障，R06-HW-03-224 先用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 检查时钟、复位与引脚复用，再看 GPIO5/STACK_TP 波形。R06-HW-03-224 提供的命令仅用于教学台架，运行前核对 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 版本、目标型号与接线图，避免地址误用。
+为避免把配置错误误判为硬件故障，先用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪检查时钟、复位与引脚复用，再看 GPIO5/STACK_TP 波形。提供的命令仅用于教学台架，运行前核对 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪版本、目标型号与接线图，避免地址误用。
 
-- 可复现步骤（R06-HW-03-224）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R06-HW-03-224 的 HW-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 HW-03 基线与 2026-12-17 资料版本。
 2. 核对 GPIO5/STACK_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 xTaskCreate、configTICK_RATE_HZ，调用 vTaskDelay 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 条件触发测试，保存 GPIO5/STACK_TP 波形或日志与 xTaskGetTickCount 输出，按 R06-HW-03-224 记录 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB。
-5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-HW-03-224）。
+4. 以 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 条件触发测试，保存 GPIO5/STACK_TP 波形或日志与 xTaskGetTickCount 输出，按记录 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-03-224，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-03-224 | 《36 BLE 入门》 | 热设计对时钟与实时性 | tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B */
+/*  | 《36 BLE 入门》 | 热设计对时钟与实时性 | tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；工具链：ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    14
-#define R06_PERIOD_MS    20
-#define R06_WDT_MS       100
+#define TICK_HZ      100
+#define STACK_WORDS  192
+#define PRIO_USER    14
+#define PERIOD_MS    20
+#define WDT_MS       100
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -629,8 +612,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=14/15, stack=192 words (768 B) */
     /* 条件：tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B；队列 16 x 4 B，临界区 5.0 us */
@@ -639,65 +622,65 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=esp cid=R06-HW-03-224 reg=xTaskCreate pin=GPIO5/STACK_TP irq=SysTick_IRQn */
+/* platform=esp cid= reg=xTaskCreate pin=GPIO5/STACK_TP irq=SysTick_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-03-224，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-03-224 台架/跟踪检查：《36 BLE 入门》 / 热设计对时钟与实时性
+#  台架/跟踪检查：《36 BLE 入门》 / 热设计对时钟与实时性
 # 期望：tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B；xTaskCreate 读回与写入一致，GPIO5/STACK_TP 波形/电平正常
 # 若失败：先查 configTICK_RATE_HZ 状态位、ESP_ERR_TIMEOUT 与 ESP_ERR_INVALID_ARG，再记录 RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 14、栈 192 words（768 B）、堆余 24 KB
-echo "case=R06-HW-03-224 batch=HW-03 topic=rtos-kernel pin=GPIO5/STACK_TP irq=SysTick_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=HW-03 topic=rtos-kernel pin=GPIO5/STACK_TP irq=SysTick_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 复盘 R06-HW-03-224：《36 BLE 入门》 在 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 下偶发失败，错误 ESP_ERR_TIMEOUT；日志对齐定位到 configTICK_RATE_HZ 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《36 BLE 入门》 在 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 下偶发失败，错误 ESP_ERR_TIMEOUT；日志对齐定位到 configTICK_RATE_HZ 状态位未清，清理后重试 1 s 恢复。
 
 ## 知识点 4：异常定位：《36 BLE 入门》的ESP_ERR_TIMEOUT
 
-处理 《36 BLE 入门》 的 热设计对时钟与实时性 故障时，R06-HW-03-224 先设重试退避与保护阈值，避免反复复位掩盖真实问题。在 R06-HW-03-224 中，《36 BLE 入门》 的 热设计对时钟与实时性 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
+处理 《36 BLE 入门》 的热设计对时钟与实时性故障时，先设重试退避与保护阈值，避免反复复位掩盖真实问题。在中，《36 BLE 入门》 的热设计对时钟与实时性若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
 
-- R06-HW-03-224 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-03-224） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO5/STACK_TP 复用、时钟未起、xTaskCreate 未使能 | 读回 xTaskCreate 与 configTICK_RATE_HZ，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_TIMEOUT | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、GPIO5/STACK_TP 波形与 vTaskDelay 返回值 | 修正配置、栈大小或超时 |
 | ESP_ERR_INVALID_ARG | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-03-224 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_INVALID_ARG，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_INVALID_ARG，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-03-224）：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_INVALID_ARG；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_INVALID_ARG；修复前后写回复盘表。
 
 ## 知识点 5：公式与事实：《36 BLE 入门》的热设计对时钟与实时性
 
-对 《36 BLE 入门》，R06-HW-03-224 提醒量程与调度参数是两回事：vTaskDelay 的参数须与 GPIO5/STACK_TP 电平及 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 匹配。R06-HW-03-224 强调 《36 BLE 入门》 的 热设计对时钟与实时性 存在共享资源竞争：GPIO5/STACK_TP、xTaskCreate 与任务栈都需在初始化阶段一次性规划。
+对 《36 BLE 入门》，提醒量程与调度参数是两回事：vTaskDelay 的参数须与 GPIO5/STACK_TP 电平及 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 匹配。强调 《36 BLE 入门》 的热设计对时钟与实时性存在共享资源竞争：GPIO5/STACK_TP、xTaskCreate 与任务栈都需在初始化阶段一次性规划。
 
-- 平台事实（R06-HW-03-224）：ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。
-- 对象与接口（R06-HW-03-224）：《36 BLE 入门》 须同时核对 GPIO5/STACK_TP、xTaskCreate 与 configTICK_RATE_HZ 的读回条件。
-- 公式展开（R06-HW-03-224）：tick 周期=1/100 s=10000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 24 KB。
+- 平台事实：ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。
+- 对象与接口：《36 BLE 入门》 须同时核对 GPIO5/STACK_TP、xTaskCreate 与 configTICK_RATE_HZ 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 24 KB。
 
-- R06-HW-03-224 的公式口径按 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-03-224 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-03-224） | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | xTaskCreate、configMAX_PRIORITIES、pxCurrentTCB、configTICK_RATE_HZ |
 | 接口调用 | xTaskCreatePinnedToCore、vTaskDelete、vTaskDelay、xTaskGetTickCount |
 | 引脚/通道 | GPIO4/TASK_LED、GPIO5/STACK_TP、GPIO6/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | ESP_ERR_NO_MEM、ESP_ERR_INVALID_ARG、ESP_ERR_TIMEOUT |
-| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。 |
+| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。|
 | 关键数值 | 3.3 V、168 MHz、tick 100 Hz（10000 µs）、优先级 14/15、栈 192 words（768 B）、堆 24 KB、tick 周期 10 ms、周期 20 ms、WCET 120 µs、抖动 1.2 µs、ISR 1.8 µs、切换 3.5 µs、互斥 18.0 ms、临界区 5.0 µs、队列 16×4 B、负载 63 %、看门狗 100 ms、休眠 3.0 µA、唤醒 40 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 512 KB、RAM 8 KB、主频 168 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±20 ppm、容差 ±5% |
 
-- R06-HW-03-224 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-03-224） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 168 MHz 主频，tick 100 Hz（10000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 4 任务，优先级 14/15，栈 192 words，水位 24 words |
@@ -708,11 +691,11 @@ echo "case=R06-HW-03-224 batch=HW-03 topic=rtos-kernel pin=GPIO5/STACK_TP irq=Sy
 
 ## 知识点 6：示波器/逻辑分析仪下的《36 BLE 入门》
 
-R06-HW-03-224 的测量顺序是：静态电压与共地，再 GPIO5/STACK_TP 波形与 SysTick_IRQn 计数，然后带载测 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB，最后做异常与恢复。R06-HW-03-224 把 《36 BLE 入门》 的 热设计对时钟与实时性 实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
+ 的测量顺序是：静态电压与共地，再 GPIO5/STACK_TP 波形与 SysTick_IRQn 计数，然后带载测 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB，最后做异常与恢复。把 《36 BLE 入门》 的热设计对时钟与实时性实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。
 
-- R06-HW-03-224 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-03-224） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 24 words，余量 672 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -720,41 +703,45 @@ R06-HW-03-224 的测量顺序是：静态电压与共地，再 GPIO5/STACK_TP �
 | 堆与分配 | 24 KB | 最低水位 ≥6 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | ESP_ERR_TIMEOUT | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-03-224 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO5/STACK_TP 与 configTICK_RATE_HZ。
+- 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO5/STACK_TP 与 configTICK_RATE_HZ。
 
-## 知识点 7：《36 BLE 入门》的跟踪证据链与复盘（R06-HW-03-224）
+## 知识点 7：《36 BLE 入门》的跟踪证据链与复盘
 
-归档 《36 BLE 入门》 的 热设计对时钟与实时性 时，R06-HW-03-224 把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。维护建议（R06-HW-03-224）：为 《36 BLE 入门》 的 热设计对时钟与实时性 建立月度回归，覆盖 ESP_ERR_TIMEOUT、ESP_ERR_INVALID_ARG 与 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB 三类回归项。
+归档 《36 BLE 入门》 的热设计对时钟与实时性时，把固件 commit、配置表、仪器序列号与测试环境绑定，便于批次追溯。维护建议：为 《36 BLE 入门》 的热设计对时钟与实时性建立月度回归，覆盖 ESP_ERR_TIMEOUT、ESP_ERR_INVALID_ARG 与 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB 三类回归项。
 
-- R06-HW-03-224 交付前逐项勾选：
-- [ ] 确认 《36 BLE 入门》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R06-HW-03-224 已归档。
-- [ ] 核对 R06-HW-03-224 的 GPIO5/STACK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《36 BLE 入门》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO5/STACK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 xTaskCreate 与 configTICK_RATE_HZ，确认 vTaskDelay 调用成功且无 ESP_ERR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-03-224 的 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 与 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB。
-- [ ] 完成 跟踪 边界测试：3.3 V 拉偏、负载 63% 与异常注入、ESP_ERR_INVALID_ARG 注入。
-- [ ] 保存 R06-HW-03-224 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 14/15、栈 192×4 B 与 tick 100 Hz、优先级 14/15、栈水位 24 words、堆余 24 KB。
+- [ ] 完成跟踪边界测试：3.3 V 拉偏、负载 63% 与异常注入、ESP_ERR_INVALID_ARG 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-03-224 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-03-224）：Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《36 BLE 入门》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual；STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档；寄存器、引脚、RTOS 参数均为面向 《36 BLE 入门》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-HW-03-224）
+## 交叉链接
 
-> 以下链接把 R06-HW-03-224 中的 《36 BLE 入门》 与 热设计对时钟与实时性 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《36 BLE 入门》 与热设计对时钟与实时性放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [实时波形显示：ISR 延后处理与中断下半部（量产）](/docs/software/r06-sw09-host-gui-sim/044-scheduling-04-10-isr-deferred-work)（软件编程 · SW-09）
-- [深化：课程实验规范与安全操作：学习计划与面试复盘（优先级）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-132)（课程路线 · CR-01）
+- [课程实验规范与安全操作：学习计划与面试复盘（优先级）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-132)（课程路线 · CR-01）
 - [ESP32-C6 双模无线与低功耗：时钟树与 tick 源（低功耗）](/docs/chips/r06-ch02-esp-freertos/003-rtos-04-05-clock-tree-tick)（芯片专栏 · CH-02）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：AT24C256 I2C EEPROM 接线：存储接口引脚与供电（加密）](/docs/hardware/r07-hw-03-deepen/r07-deepen-hw-03-041)
+- [AT24C256 I2C EEPROM 接线：存储接口引脚与供电（加密）](/docs/hardware/r07-hw-03-deepen/r07-deepen-hw-03-041)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：36 BLE 入门：排线连接器与整机装配（量化）](/docs/hardware/r08-hw-03-deepen/r08-deepen-hw-03-041)
+- [36 BLE 入门：排线连接器与整机装配（量化）](/docs/hardware/r08-hw-03-deepen/r08-deepen-hw-03-041)
+
+---
+
+**上一篇**：[35-adc-esp](./35-adc-esp.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[37 MQTT 实战](./37-mqtt.mdx)

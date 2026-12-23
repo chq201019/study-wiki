@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：覆盖率评测——R06 失败案例、复现验证与清单"
-description: "覆盖率评测：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "coverage", "deepen"]
+title: "深化：评测与持续改进：覆盖率评测—— 失败案例、复现验证与清单"
+description: "覆盖率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "coverage"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-005-coverage-eval.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：覆盖率评测——R06 失败案例、复现验证与清单
+# 评测与持续改进：覆盖率评测—— 失败案例、复现验证与清单
 
-核对 ieig61：阈值 89 %、频率 477 kHz、时钟 125 MHz、重试 7 次、接口 SPI。 配置 ieig61：步长 21 KB、样本 90 组、重试 3 轮、温度 85 °C、超时 328 ms；主题 覆盖率评测。 对照 ieig61：阈值 64 %，超时 417 ms，接口 DMA，电流 32 mA，温度 82 °C。
+核对 ieig61：阈值 89 %、频率 477 kHz、时钟 125 MHz、重试 7 次、接口 SPI。配置 ieig61：步长 21 KB、样本 90 组、重试 3 轮、温度 85 °C、超时 328 ms；主题覆盖率评测。对照 ieig61：阈值 64 %，超时 417 ms，接口 DMA，电流 32 mA，温度 82 °C。
 
 ## 适用范围与核验口径（dqjtvl）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ieig61：偏移 0x5F63、频率 705 kHz、功率 681 mW、总线 ADC、电流 883 mA。 验收 ieig61：样本 111 条、重试 4 次、接口 I2C、功率 229 mW。 基线 ieig61：超时 596 ms；电流 630 mA；样本 48 份；接口 SPI；温度 50 °C；总线 CAN。
+复核 ieig61：偏移 0x5F63、频率 705 kHz、功率 681 mW、总线 ADC、电流 883 mA。验收 ieig61：样本 111 条、重试 4 次、接口 I2C、功率 229 mW。基线 ieig61：超时 596 ms；电流 630 mA；样本 48 份；接口 SPI；温度 50 °C；总线 CAN。
 
 ## 核心要点（8 条）（dqjtvl）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-005） |
 | `promptfoo eval -c eval_coverage-eval.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-005） |
 
-示例 ieig61：重试 6 次，阈值 55 %，校验 0xACB4，样本 72 条。 归档 ieig61：步长 14 KB，接口 ADC，阈值 72 %，功率 54 mW。 配置 ieig61：阈值 88 %，掩码 0xD216，电流 285 mA，总线 ADC，样本 67 组，温度 89 °C。
+示例 ieig61：重试 6 次，阈值 55 %，校验 0xACB4，样本 72 条。归档 ieig61：步长 14 KB，接口 ADC，阈值 72 %，功率 54 mW。配置 ieig61：阈值 88 %，掩码 0xD216，电流 285 mA，总线 ADC，样本 67 组，温度 89 °C。
 
 ```yaml
 # 评测配置：覆盖率评测（D19-deepen-005）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D084 / 120 MHz / 142 ms / 3.2 V / 89% / 196 KB / R06-D19 / E0829 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D084 / 120 MHz / 142 ms / 3.2 V / 89% / 196 KB / E0829 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dqjtvl）
 
-核对 ieig61：超时 239 ms；阈值 91 %；电压 2.1 V；步长 10 B；校验 0xDB3F。 基线 ieig61：电压 3.5 V，功率 274 mW，时钟 41 MHz，偏移 0x3B91。 配置 ieig61：功率 231 mW，接口 ADC，电流 868 mA，样本 17 组，重试 2 轮；命令 promptfoo eval -c eval.yaml。
+核对 ieig61：超时 239 ms；阈值 91 %；电压 2.1 V；步长 10 B；校验 0xDB3F。基线 ieig61：电压 3.5 V，功率 274 mW，时钟 41 MHz，偏移 0x3B91。配置 ieig61：功率 231 mW，接口 ADC，电流 868 mA，样本 17 组，重试 2 轮；命令 promptfoo eval -c eval.yaml。
 
-复核 ieig61：接口 DMA；样本 13 组；电流 251 mA；重试 4 轮。 验收 ieig61：步长 50 KB；校验 0x2CB2；阈值 92 %；掩码 0xDA17；重试 6 轮。 对照 ieig61：频率 19 kHz、接口 GPIO、电压 2.9 V、时钟 157 MHz、重试 3 次。
+复核 ieig61：接口 DMA；样本 13 组；电流 251 mA；重试 4 轮。验收 ieig61：步长 50 KB；校验 0x2CB2；阈值 92 %；掩码 0xDA17；重试 6 轮。对照 ieig61：频率 19 kHz、接口 GPIO、电压 2.9 V、时钟 157 MHz、重试 3 次。
 
-跟踪 ieig61：总线 PWM，接口 CAN，频率 35 kHz，偏移 0x3B91。 记录 ieig61：总线 PWM、时钟 168 MHz、步长 30 KB、阈值 72 %、样本 15 条。 样例 ieig61：步长 55 KB，总线 UART，校验 0xACB4，时钟 158 MHz，超时 299 ms，偏移 0x8F10。 归档 ieig61：电流 791 mA、校验 0x2CB2、阈值 65 %、功率 392 mW。 验收 ieig61：电流 567 mA，校验 0x2CB2，阈值 86 %，总线 SPI，接口 UART，温度 59 °C。
+跟踪 ieig61：总线 PWM，接口 CAN，频率 35 kHz，偏移 0x3B91。记录 ieig61：总线 PWM、时钟 168 MHz、步长 30 KB、阈值 72 %、样本 15 条。样例 ieig61：步长 55 KB，总线 UART，校验 0xACB4，时钟 158 MHz，超时 299 ms，偏移 0x8F10。归档 ieig61：电流 791 mA、校验 0x2CB2、阈值 65 %、功率 392 mW。验收 ieig61：电流 567 mA，校验 0x2CB2，阈值 86 %，总线 SPI，接口 UART，温度 59 °C。
 
 ## 关联阅读（dqjtvl）
 
-- R06 基础页：[r06-005-coverage-eval.md](r06-005-coverage-eval.md)
-- 同模块 R06 关联页（D19-new-007）：[r06-007-regression-gate.md](r06-007-regression-gate.md)
+- 基础页：[r06-005-coverage-eval.md](r06-005-coverage-eval.md)
+- 同模块关联页（D19-new-007）：[r06-007-regression-gate.md](r06-007-regression-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dqjtvl）
 
-核对 ieig61：温度 82 °C；功率 50 mW；接口 I2C；总线 ADC；频率 728 kHz。 配置 ieig61：总线 PWM，样本 32 份，偏移 0x6BE4，功率 486 mW，重试 5 次。 配置 ieig61：总线 I2C；频率 473 kHz；电压 2.9 V；电流 86 mA。 样例 ieig61：重试 3 轮，步长 9 KB，接口 PWM，校验 0x1F53，电流 727 mA。 提醒 ieig61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率评测」记录不符以官方最新页面为准。 核对 ieig61：记录 D19-deepen-005 的主题为「覆盖率评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+核对 ieig61：温度 82 °C；功率 50 mW；接口 I2C；总线 ADC；频率 728 kHz。配置 ieig61：总线 PWM，样本 32 份，偏移 0x6BE4，功率 486 mW，重试 5 次。配置 ieig61：总线 I2C；频率 473 kHz；电压 2.9 V；电流 86 mA。样例 ieig61：重试 3 轮，步长 9 KB，接口 PWM，校验 0x1F53，电流 727 mA。提醒 ieig61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率评测」记录不符以官方最新页面为准。核对 ieig61：记录 D19-deepen-005 的主题为「覆盖率评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - HumanEval 仓库：[https://github.com/openai/human-eval](https://github.com/openai/human-eval)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：变异评测—— 失败案例、复现验证与清单](./r06-deepen-004-mutation-eval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：工具横向对比—— 失败案例、复现验证与清单](./r06-deepen-006-tool-comparison.md)

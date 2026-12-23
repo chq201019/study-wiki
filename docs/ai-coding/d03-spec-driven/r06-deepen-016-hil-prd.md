@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：嵌入式 HIL 的PRD 与验收标准——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "hil", "prd", "deepen"]
+title: "深化：规格驱动：嵌入式 HIL 的PRD 与验收标准—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-016-hil-prd.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：嵌入式 HIL 的PRD 与验收标准——R06 失败案例、复现验证与清单
+# 规格驱动：嵌入式 HIL 的PRD 与验收标准—— 失败案例、复现验证与清单
 
-对照 cjke07：温度 61 °C，总线 PWM，阈值 91 %，电流 140 mA。 归档 cjke07：偏移 0x4042；掩码 0x7084；超时 382 ms；阈值 72 %；功率 196 mW；温度 49 °C；主题 嵌入式 HIL · PRD 与验收标准。 归档 cjke07：电流 65 mA、偏移 0xD79A、频率 24 kHz、校验 0x2768、接口 ADC。
+对照 cjke07：温度 61 °C，总线 PWM，阈值 91 %，电流 140 mA。归档 cjke07：偏移 0x4042；掩码 0x7084；超时 382 ms；阈值 72 %；功率 196 mW；温度 49 °C；主题嵌入式 HIL · PRD 与验收标准。归档 cjke07：电流 65 mA、偏移 0xD79A、频率 24 kHz、校验 0x2768、接口 ADC。
 
 ## 适用范围与核验口径（omdacr）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 cjke07：时钟 129 MHz、接口 CAN、阈值 74 %、重试 8 次、电流 672 mA。 配置 cjke07：掩码 0x0DD4，样本 70 份，电压 2.2 V，总线 CAN，阈值 78 %。 跟踪 cjke07：总线 ADC，接口 GPIO，频率 175 kHz，温度 31 °C，掩码 0x53D5，重试 1 次。
+对照 cjke07：时钟 129 MHz、接口 CAN、阈值 74 %、重试 8 次、电流 672 mA。配置 cjke07：掩码 0x0DD4，样本 70 份，电压 2.2 V，总线 CAN，阈值 78 %。跟踪 cjke07：总线 ADC，接口 GPIO，频率 175 kHz，温度 31 °C，掩码 0x53D5，重试 1 次。
 
 ## 核心要点（8 条）（omdacr）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-016） |
 | `pytest -q -k hil_prd --junitxml=reports/hil-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-016） |
 
-配置 cjke07：阈值 69 %、步长 13 B、接口 GPIO、掩码 0x85AD。 验收 cjke07：掩码 0x0DD4；电压 2.7 V；阈值 60 %；电流 430 mA；偏移 0x7454。 验收 cjke07：步长 22 KB，重试 4 轮，频率 625 kHz，校验 0x2768。
+配置 cjke07：阈值 69 %、步长 13 B、接口 GPIO、掩码 0x85AD。验收 cjke07：掩码 0x0DD4；电压 2.7 V；阈值 60 %；电流 430 mA；偏移 0x7454。验收 cjke07：步长 22 KB，重试 4 轮，频率 625 kHz，校验 0x2768。
 
 ```markdown
 # 测试计划：嵌入式 HIL · PRD 与验收标准（D03-deepen-016）
@@ -141,27 +139,31 @@ def test_acceptance_hil_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080D0 / 80 MHz / 218 ms / 3.1 V / 80% / 272 KB / R06-D03 / E01030 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080D0 / 80 MHz / 218 ms / 3.1 V / 80% / 272 KB / E01030 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（omdacr）
 
-归档 cjke07：阈值 68 %，重试 2 次，样本 39 组，接口 SPI，步长 51 KB。 跟踪 cjke07：接口 PWM，阈值 90 %，电流 499 mA，重试 5 次。 验收 cjke07：电流 417 mA，功率 85 mW，重试 7 轮，温度 90 °C，偏移 0x7454；命令 pytest --collect-only -q。
+归档 cjke07：阈值 68 %，重试 2 次，样本 39 组，接口 SPI，步长 51 KB。跟踪 cjke07：接口 PWM，阈值 90 %，电流 499 mA，重试 5 次。验收 cjke07：电流 417 mA，功率 85 mW，重试 7 轮，温度 90 °C，偏移 0x7454；命令 pytest --collect-only -q。
 
-示例 cjke07：偏移 0x4042、校验 0x3652、样本 28 条、重试 1 轮、接口 GPIO。 归档 cjke07：偏移 0x4042、步长 29 B、重试 6 轮、阈值 92 %。 复核 cjke07：步长 6 KB，阈值 69 %，时钟 202 MHz，超时 254 ms，总线 I2C。
+示例 cjke07：偏移 0x4042、校验 0x3652、样本 28 条、重试 1 轮、接口 GPIO。归档 cjke07：偏移 0x4042、步长 29 B、重试 6 轮、阈值 92 %。复核 cjke07：步长 6 KB，阈值 69 %，时钟 202 MHz，超时 254 ms，总线 I2C。
 
-基线 cjke07：温度 87 °C；步长 55 B；超时 393 ms；掩码 0x85AD；接口 DMA。 示例 cjke07：总线 ADC，重试 8 轮，温度 63 °C，阈值 60 %，掩码 0x53D5，偏移 0xAC87。 对照 cjke07：电流 696 mA；频率 778 kHz；时钟 163 MHz；接口 I2C。 示例 cjke07：温度 89 °C，总线 UART，校验 0x4907，样本 111 条，功率 131 mW，频率 308 kHz。 归档 cjke07：温度 43 °C，时钟 122 MHz，阈值 71 %，超时 445 ms，掩码 0x53D5。
+基线 cjke07：温度 87 °C；步长 55 B；超时 393 ms；掩码 0x85AD；接口 DMA。示例 cjke07：总线 ADC，重试 8 轮，温度 63 °C，阈值 60 %，掩码 0x53D5，偏移 0xAC87。对照 cjke07：电流 696 mA；频率 778 kHz；时钟 163 MHz；接口 I2C。示例 cjke07：温度 89 °C，总线 UART，校验 0x4907，样本 111 条，功率 131 mW，频率 308 kHz。归档 cjke07：温度 43 °C，时钟 122 MHz，阈值 71 %，超时 445 ms，掩码 0x53D5。
 
 ## 关联阅读（omdacr）
 
-- R06 基础页：[r06-016-hil-prd.md](r06-016-hil-prd.md)
-- 同模块 R06 关联页（D03-new-013）：[r06-013-property-contract.md](r06-013-property-contract.md)
+- 基础页：[r06-016-hil-prd.md](r06-016-hil-prd.md)
+- 同模块关联页（D03-new-013）：[r06-013-property-contract.md](r06-013-property-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（omdacr）
 
-复核 cjke07：样本 116 条、接口 DMA、温度 18 °C、偏移 0x9F90。 基线 cjke07：总线 PWM，功率 650 mW，步长 25 B，接口 UART，样本 111 份。 复核 cjke07：温度 77 °C；偏移 0xD79A；样本 23 条；电流 506 mA；阈值 76 %；接口 ADC。 记录 cjke07：掩码 0x0DD4；校验 0x3652；总线 I2C；超时 279 ms；电压 2.3 V。 提醒 cjke07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · PRD 与验收标准」记录不符以官方最新页面为准。 核对 cjke07：记录 D03-deepen-016 的主题为「嵌入式 HIL · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+复核 cjke07：样本 116 条、接口 DMA、温度 18 °C、偏移 0x9F90。基线 cjke07：总线 PWM，功率 650 mW，步长 25 B，接口 UART，样本 111 份。复核 cjke07：温度 77 °C；偏移 0xD79A；样本 23 条；电流 506 mA；阈值 76 %；接口 ADC。记录 cjke07：掩码 0x0DD4；校验 0x3652；总线 I2C；超时 279 ms；电压 2.3 V。提醒 cjke07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · PRD 与验收标准」记录不符以官方最新页面为准。核对 cjke07：记录 D03-deepen-016 的主题为「嵌入式 HIL · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的测试计划与追踪—— 失败案例、复现验证与清单](./r06-deepen-015-property-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-017-hil-adr.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：嵌入式 HIL 的测试计划与追踪——R06 失败案例、复现验证与清单"
-description: "嵌入式 HIL · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "hil", "test-plan", "deepen"]
+title: "深化：规格驱动：嵌入式 HIL 的测试计划与追踪—— 失败案例、复现验证与清单"
+description: "嵌入式 HIL · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-020-hil-test-plan.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：嵌入式 HIL 的测试计划与追踪——R06 失败案例、复现验证与清单
+# 规格驱动：嵌入式 HIL 的测试计划与追踪—— 失败案例、复现验证与清单
 
-归档 qntd39：温度 17 °C；电流 98 mA；掩码 0xC068；偏移 0x9914；校验 0x45B0；超时 580 ms。 配置 qntd39：掩码 0xB24C、校验 0xA532、超时 246 ms、温度 69 °C、电流 58 mA、样本 51 条；主题 嵌入式 HIL · 测试计划与追踪。 基线 qntd39：阈值 86 %；掩码 0x4BA6；频率 46 kHz；总线 GPIO；接口 I2C；步长 49 KB。
+归档 qntd39：温度 17 °C；电流 98 mA；掩码 0xC068；偏移 0x9914；校验 0x45B0；超时 580 ms。配置 qntd39：掩码 0xB24C、校验 0xA532、超时 246 ms、温度 69 °C、电流 58 mA、样本 51 条；主题嵌入式 HIL · 测试计划与追踪。基线 qntd39：阈值 86 %；掩码 0x4BA6；频率 46 kHz；总线 GPIO；接口 I2C；步长 49 KB。
 
 ## 适用范围与核验口径（tdotld）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qntd39：重试 3 轮、步长 40 B、掩码 0xC068、电压 2.0 V、接口 UART、电流 885 mA。 验收 qntd39：重试 5 次、阈值 59 %、步长 24 B、温度 31 °C、校验 0x45B0、电压 2.5 V。 验收 qntd39：功率 575 mW，阈值 80 %，重试 2 次，总线 UART，温度 19 °C，偏移 0x3D54。
+口径 qntd39：重试 3 轮、步长 40 B、掩码 0xC068、电压 2.0 V、接口 UART、电流 885 mA。验收 qntd39：重试 5 次、阈值 59 %、步长 24 B、温度 31 °C、校验 0x45B0、电压 2.5 V。验收 qntd39：功率 575 mW，阈值 80 %，重试 2 次，总线 UART，温度 19 °C，偏移 0x3D54。
 
 ## 核心要点（8 条）（tdotld）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-020） |
 | `pytest -q -k hil_test_plan --junitxml=reports/hil-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-020） |
 
-配置 qntd39：接口 GPIO；电流 722 mA；偏移 0x12A1；掩码 0x4A13。 核对 qntd39：偏移 0x3D3C；电流 612 mA；超时 441 ms；重试 2 轮；电压 2.5 V；掩码 0x710E。 归档 qntd39：样本 103 份；功率 373 mW；时钟 15 MHz；步长 44 B。
+配置 qntd39：接口 GPIO；电流 722 mA；偏移 0x12A1；掩码 0x4A13。核对 qntd39：偏移 0x3D3C；电流 612 mA；超时 441 ms；重试 2 轮；电压 2.5 V；掩码 0x710E。归档 qntd39：样本 103 份；功率 373 mW；时钟 15 MHz；步长 44 B。
 
 ```markdown
 # 测试计划：嵌入式 HIL · 测试计划与追踪（D03-deepen-020）
@@ -141,27 +139,31 @@ def test_acceptance_hil_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B05F / 104 MHz / 105 ms / 3.4 V / 90% / 159 KB / R06-D03 / E0690 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B05F / 104 MHz / 105 ms / 3.4 V / 90% / 159 KB / E0690 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tdotld）
 
-对照 qntd39：功率 528 mW；时钟 49 MHz；超时 112 ms；样本 66 条；校验 0x45B0。 归档 qntd39：接口 ADC，时钟 72 MHz，电流 727 mA，电压 3.0 V。 配置 qntd39：功率 452 mW，温度 68 °C，电流 238 mA，掩码 0x4A13，时钟 44 MHz；命令 pytest --collect-only -q。
+对照 qntd39：功率 528 mW；时钟 49 MHz；超时 112 ms；样本 66 条；校验 0x45B0。归档 qntd39：接口 ADC，时钟 72 MHz，电流 727 mA，电压 3.0 V。配置 qntd39：功率 452 mW，温度 68 °C，电流 238 mA，掩码 0x4A13，时钟 44 MHz；命令 pytest --collect-only -q。
 
-核对 qntd39：温度 81 °C；掩码 0x4BA6；时钟 216 MHz；频率 557 kHz；偏移 0x115F。 记录 qntd39：步长 41 B，偏移 0x10CF，校验 0xB6A7，样本 115 份。 记录 qntd39：电流 340 mA；阈值 95 %；超时 200 ms；温度 34 °C；偏移 0x115F。
+核对 qntd39：温度 81 °C；掩码 0x4BA6；时钟 216 MHz；频率 557 kHz；偏移 0x115F。记录 qntd39：步长 41 B，偏移 0x10CF，校验 0xB6A7，样本 115 份。记录 qntd39：电流 340 mA；阈值 95 %；超时 200 ms；温度 34 °C；偏移 0x115F。
 
-核对 qntd39：时钟 134 MHz，超时 242 ms，校验 0xB6A7，偏移 0x9914，步长 64 B，接口 ADC。 核对 qntd39：阈值 90 %，频率 698 kHz，步长 63 KB，样本 41 条，总线 PWM。 复核 qntd39：掩码 0xB24C；步长 9 KB；样本 37 份；温度 94 °C；时钟 135 MHz。 对照 qntd39：重试 2 轮，掩码 0x4BA6，偏移 0x12A1，步长 51 KB，超时 311 ms，时钟 67 MHz。 基线 qntd39：电流 779 mA、掩码 0x4BA6、频率 90 kHz、接口 PWM。
+核对 qntd39：时钟 134 MHz，超时 242 ms，校验 0xB6A7，偏移 0x9914，步长 64 B，接口 ADC。核对 qntd39：阈值 90 %，频率 698 kHz，步长 63 KB，样本 41 条，总线 PWM。复核 qntd39：掩码 0xB24C；步长 9 KB；样本 37 份；温度 94 °C；时钟 135 MHz。对照 qntd39：重试 2 轮，掩码 0x4BA6，偏移 0x12A1，步长 51 KB，超时 311 ms，时钟 67 MHz。基线 qntd39：电流 779 mA、掩码 0x4BA6、频率 90 kHz、接口 PWM。
 
 ## 关联阅读（tdotld）
 
-- R06 基础页：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
-- 同模块 R06 关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
+- 基础页：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
+- 同模块关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tdotld）
 
-基线 qntd39：电流 635 mA，样本 118 份，掩码 0xC068，超时 575 ms，校验 0x45B0，频率 309 kHz。 记录 qntd39：接口 PWM，掩码 0x4BA6，超时 179 ms，总线 I2C。 口径 qntd39：偏移 0x3D3C，时钟 40 MHz，功率 424 mW，校验 0xB800，步长 62 KB，阈值 95 %。 基线 qntd39：偏移 0x3D3C，总线 GPIO，超时 202 ms，校验 0xB800，电压 1.8 V。 提醒 qntd39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 测试计划与追踪」记录不符以官方最新页面为准。 核对 qntd39：记录 D03-deepen-020 的主题为「嵌入式 HIL · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+基线 qntd39：电流 635 mA，样本 118 份，掩码 0xC068，超时 575 ms，校验 0x45B0，频率 309 kHz。记录 qntd39：接口 PWM，掩码 0x4BA6，超时 179 ms，总线 I2C。口径 qntd39：偏移 0x3D3C，时钟 40 MHz，功率 424 mW，校验 0xB800，步长 62 KB，阈值 95 %。基线 qntd39：偏移 0x3D3C，总线 GPIO，超时 202 ms，校验 0xB800，电压 1.8 V。提醒 qntd39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 测试计划与追踪」记录不符以官方最新页面为准。核对 qntd39：记录 D03-deepen-020 的主题为「嵌入式 HIL · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的Given-When-Then 验收—— 失败案例、复现](./r06-deepen-019-hil-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-021-ci-prd.md)

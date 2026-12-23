@@ -1,15 +1,13 @@
 ---
-title: "跨平台错误码对照 引脚映射速查表：BeagleBone ADC 1.8V 上限（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-002）"
-description: "跨平台错误码对照 引脚映射速查表：BeagleBone ADC 1.8V 上限；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与 各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台错误码对照引脚映射速查表：BeagleBone ADC 1.8V 上限（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）"
+description: "跨平台错误码对照引脚映射速查表：BeagleBone ADC 1.8V 上限；适用 ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC 与各平台官方工具链与 SDK 文档 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台错误码对照 / ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC / 各平台官方工具链与 SDK 文档 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "跨平台错误码对照 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 跨平台错误码对照 引脚映射速查表：BeagleBone ADC 1.8V 上限（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC · R01-002）
+# 跨平台错误码对照引脚映射速查表：BeagleBone ADC 1.8V 上限（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）
 
-> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台错误码对照（代表型号：ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux SBC）｜ **SDK/工具链**：各平台官方工具链与 SDK 文档 2026-12 核验版 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| BeagleBone ADC 1.8V 上限 | BBB AIN0–AIN7 最大 1.8V | 3.3V/5V 模拟信号必须分压或运放调理；否则损坏 SoC | 按 跨平台错误码对照 数据手册确认默认功能/上下拉后使用 |
-| 5V 逻辑平台（AVR/ATmega、8051/STC） | GPIO 5V 逻辑；部分引脚可 3.3V 输入但阈值需查 datasheet | 3.3V 模块输入高电平可能不够（VIH 典型 0.6VCC=3.0V 边缘）；建议电平转换 | 按 跨平台错误码对照 数据手册确认默认功能/上下拉后使用 |
-| RP2040/RP2350 BOOTSEL/Flash CS | BOOTSEL 拉低 QSPI CS（GPIO_QSPI_SS）进入 Bootrom UF2 | 上电时拉低；Flash 损坏仍可进 Bootrom；自定义板需保证 CS 可控；Pico W/Pico 2 W 按键/CS 电路不同；UF2 family ID 与芯片匹配 | 按 跨平台错误码对照 数据手册确认默认功能/上下拉后使用 |
-| AVR RESET / SPIEN | RESET 兼 ISP；RSTDISBL/DWEN fuse 可禁用 ISP/调试 | 保留 ISP 下载能力；误烧 fuse 需高压编程器救砖；下载前备份 fuse | 按 跨平台错误码对照 数据手册确认默认功能/上下拉后使用 |
-| Flash/PSRAM/存储占用（跨平台错误码对照） | 按平台 | 模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护 | 按 跨平台错误码对照 数据手册确认默认功能/上下拉后使用 |
-| 1-Wire / DS18B20 上拉 | DQ 线上 4.7kΩ 上拉到逻辑电压（3.3V 或 5V） | 长线需减小上拉/屏蔽/降低速率；寄生供电需强上拉；上拉过小增加功耗/拉不动；过大导致上升沿慢/通信失败 | 按 跨平台错误码对照 数据手册确认默认功能/上下拉后使用 |
+| BeagleBone ADC 1.8V 上限 | BBB AIN0–AIN7 最大 1.8V | 3.3V/5V 模拟信号必须分压或运放调理；否则损坏 SoC | 按跨平台错误码对照数据手册确认默认功能/上下拉后使用 |
+| 5V 逻辑平台（AVR/ATmega、8051/STC） | GPIO 5V 逻辑；部分引脚可 3.3V 输入但阈值需查 datasheet | 3.3V 模块输入高电平可能不够（VIH 典型 0.6VCC=3.0V 边缘）；建议电平转换 | 按跨平台错误码对照数据手册确认默认功能/上下拉后使用 |
+| RP2040/RP2350 BOOTSEL/Flash CS | BOOTSEL 拉低 QSPI CS（GPIO_QSPI_SS）进入 Bootrom UF2 | 上电时拉低；Flash 损坏仍可进 Bootrom；自定义板需保证 CS 可控；Pico W/Pico 2 W 按键/CS 电路不同；UF2 family ID 与芯片匹配 | 按跨平台错误码对照数据手册确认默认功能/上下拉后使用 |
+| AVR RESET / SPIEN | RESET 兼 ISP；RSTDISBL/DWEN fuse 可禁用 ISP/调试 | 保留 ISP 下载能力；误烧 fuse 需高压编程器救砖；下载前备份 fuse | 按跨平台错误码对照数据手册确认默认功能/上下拉后使用 |
+| Flash/PSRAM/存储占用（跨平台错误码对照） | 按平台 | 模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护 | 按跨平台错误码对照数据手册确认默认功能/上下拉后使用 |
+| 1-Wire / DS18B20 上拉 | DQ 线上 4.7kΩ 上拉到逻辑电压（3.3V 或 5V） | 长线需减小上拉/屏蔽/降低速率；寄生供电需强上拉；上拉过小增加功耗/拉不动；过大导致上升沿慢/通信失败 | 按跨平台错误码对照数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台错误码对照（R01）
+# 跨平台检查片段：跨平台错误码对照
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：BeagleBone ADC 1.8V 上限
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -76,7 +74,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 - 易错点：3.3V/5V 模拟信号必须分压或运放调理；否则损坏 SoC。
 - 边界条件：3.3V 模块输入高电平可能不够（VIH 典型 0.6VCC=3.0V 边缘）；建议电平转换。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台错误码对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台错误码对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-cross-error-pinout-006](./r01-cross-error-pinout-006.md)
+
+---
+
+**上一篇**：[跨平台错误码对照引脚映射速查表：电平转换方案选择（ESP32 / STM32 / RP2040](./r01-cross-error-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照引脚映射速查表：Linux SBC 3.3V 与 5V 容忍（ESP32 /](./r01-cross-error-pinout-003.md)

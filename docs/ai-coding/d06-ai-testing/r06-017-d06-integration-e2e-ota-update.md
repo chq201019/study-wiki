@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：OTA 升级与回滚 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：OTA 升级与回滚：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "ota"]
+title: "集成与端到端测试生成：OTA 升级与回滚的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：OTA 升级与回滚：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "ota"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：OTA 升级与回滚 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：OTA 升级与回滚的契约、外部服务替身与真实链路验证
 
-核对 tojx99：偏移 0x2141；频率 280 kHz；时钟 37 MHz；电流 897 mA；校验 0x5318；重试 4 轮。 跟踪 tojx99：阈值 60 %；总线 GPIO；掩码 0xB7C6；样本 87 份；接口 UART；主题 集成与端到端测试生成：OTA 升级与回滚。 样例 tojx99：总线 PWM；功率 495 mW；掩码 0xB7C6；接口 I2C。
+核对 tojx99：偏移 0x2141；频率 280 kHz；时钟 37 MHz；电流 897 mA；校验 0x5318；重试 4 轮。跟踪 tojx99：阈值 60 %；总线 GPIO；掩码 0xB7C6；样本 87 份；接口 UART；主题集成与端到端测试生成：OTA 升级与回滚。样例 tojx99：总线 PWM；功率 495 mW；掩码 0xB7C6；接口 I2C。
 
 ## 适用范围与核验口径（hhocsy）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 tojx99：接口 ADC、校验 0xA6FB、偏移 0x3179、阈值 90 %、电压 2.2 V、样本 66 组。 验收 tojx99：温度 57 °C，阈值 67 %，电压 3.1 V，接口 CAN，超时 270 ms。 对照 tojx99：时钟 104 MHz、样本 25 份、总线 CAN、接口 I2C、校验 0x5318。
+记录 tojx99：接口 ADC、校验 0xA6FB、偏移 0x3179、阈值 90 %、电压 2.2 V、样本 66 组。验收 tojx99：温度 57 °C，阈值 67 %，电压 3.1 V，接口 CAN，超时 270 ms。对照 tojx99：时钟 104 MHz、样本 25 份、总线 CAN、接口 I2C、校验 0x5318。
 
 ## 核心要点（8 条）（hhocsy）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ota_update` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-017） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-017） |
 
-验收 tojx99：时钟 227 MHz；温度 53 °C；重试 5 轮；步长 37 KB；接口 GPIO。 复核 tojx99：温度 85 °C；重试 6 次；阈值 91 %；校验 0x1F9A；电压 2.7 V。 样例 tojx99：功率 302 mW，样本 101 份，掩码 0xB7C6，电压 3.1 V。
+验收 tojx99：时钟 227 MHz；温度 53 °C；重试 5 轮；步长 37 KB；接口 GPIO。复核 tojx99：温度 85 °C；重试 6 次；阈值 91 %；校验 0x1F9A；电压 2.7 V。样例 tojx99：功率 302 mW，样本 101 份，掩码 0xB7C6，电压 3.1 V。
 
 ```python
 # OTA 升级与回滚 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-ota-update_load.js
 
 ## 可核验事实清单（10 条）（hhocsy）
 
-- **事实 1：** 记录 D06-new-017：OTA 升级与回滚 使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x00FA / 145 ms / 2.6 V / ADC / E0180 / 核验日期：2026-12-17）（D06-new-017）
+- **事实 1：** 记录 D06-new-017：OTA 升级与回滚使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x00FA / 145 ms / 2.6 V / ADC / E0180 / 核验日期：2026-12-17）（D06-new-017）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「OTA 升级与回滚」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0F8F / 158 ms / 2.7 V / GPIO / E0183 / 核验日期：2026-12-17）（D06-new-017）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x05EC / 171 ms / 2.8 V / DMA / E0186 / 核验日期：2026-12-17）（D06-new-017）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0117 / 184 ms / 2.9 V / ADC / E0189 / 核验日期：2026-12-17）（D06-new-017）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-ota-update_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A061 / 96 MHz / 107 ms / 3.3 V / 88% / 161 KB / R06-D06 / E0338 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A061 / 96 MHz / 107 ms / 3.3 V / 88% / 161 KB / E0338 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hhocsy）
 
-核对 tojx99：超时 389 ms；电流 293 mA；电压 3.2 V；阈值 56 %；重试 8 次。 对照 tojx99：掩码 0x3FBF，接口 CAN，温度 23 °C，步长 47 B，重试 8 次，电压 1.8 V。 归档 tojx99：电压 3.3 V，步长 42 KB，样本 24 组，功率 565 mW；命令 npx playwright test --reporter=list。
+核对 tojx99：超时 389 ms；电流 293 mA；电压 3.2 V；阈值 56 %；重试 8 次。对照 tojx99：掩码 0x3FBF，接口 CAN，温度 23 °C，步长 47 B，重试 8 次，电压 1.8 V。归档 tojx99：电压 3.3 V，步长 42 KB，样本 24 组，功率 565 mW；命令 npx playwright test --reporter=list。
 
-样例 tojx99：电压 2.7 V；频率 120 kHz；校验 0x99CA；接口 UART；掩码 0x0429；步长 28 KB。 样例 tojx99：温度 36 °C；超时 178 ms；阈值 65 %；电压 2.6 V。 对照 tojx99：电流 216 mA；温度 73 °C；阈值 61 %；频率 415 kHz；时钟 55 MHz；电压 2.0 V。
+样例 tojx99：电压 2.7 V；频率 120 kHz；校验 0x99CA；接口 UART；掩码 0x0429；步长 28 KB。样例 tojx99：温度 36 °C；超时 178 ms；阈值 65 %；电压 2.6 V。对照 tojx99：电流 216 mA；温度 73 °C；阈值 61 %；频率 415 kHz；时钟 55 MHz；电压 2.0 V。
 
-对照 tojx99：总线 UART，阈值 62 %，频率 64 kHz，温度 93 °C，电流 38 mA。 跟踪 tojx99：电流 92 mA；接口 CAN；电压 2.4 V；重试 2 轮；频率 306 kHz。 跟踪 tojx99：频率 354 kHz，阈值 86 %，功率 709 mW，步长 15 B。 口径 tojx99：校验 0xFA17，电压 2.2 V，时钟 154 MHz，阈值 79 %，掩码 0x0429。 样例 tojx99：功率 661 mW，偏移 0x547E，超时 564 ms，掩码 0xABE3。
+对照 tojx99：总线 UART，阈值 62 %，频率 64 kHz，温度 93 °C，电流 38 mA。跟踪 tojx99：电流 92 mA；接口 CAN；电压 2.4 V；重试 2 轮；频率 306 kHz。跟踪 tojx99：频率 354 kHz，阈值 86 %，功率 709 mW，步长 15 B。口径 tojx99：校验 0xFA17，电压 2.2 V，时钟 154 MHz，阈值 79 %，掩码 0x0429。样例 tojx99：功率 661 mW，偏移 0x547E，超时 564 ms，掩码 0xABE3。
 
 ## 关联阅读（hhocsy）
 
-- R06 配套深化页：[r06-deepen-017-d06-integration-e2e-ota-update.md](r06-deepen-017-d06-integration-e2e-ota-update.md)
-- 同模块 R06 关联页（D06-new-105）：[r06-105-d06-embedded-dma-align.md](r06-105-d06-embedded-dma-align.md)
+- 配套深化页：[r06-deepen-017-d06-integration-e2e-ota-update.md](r06-deepen-017-d06-integration-e2e-ota-update.md)
+- 同模块关联页（D06-new-105）：[r06-105-d06-embedded-dma-align.md](r06-105-d06-embedded-dma-align.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 chj49：样本 90 条，阈值 67%，超时 388 ms，校验 0x09D2，GPIO 总线 38 MHz，主题 集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。 记录 chj49：样本 85 条，阈值 88%，超时 85 ms，校验 0x07F7，CAN 总线 98 MHz，主题 集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。 记录 chj49：样本 77 条，阈值 62%，超时 152 ms，校验 0x08A6，ADC 总线 214 MHz，主题 集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。 记录 chj49：样本 92 条，阈值 62%，超时 415 ms，校验 0x040B，I2C 总线 65 MHz，主题 集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。
+记录 chj49：样本 90 条，阈值 67%，超时 388 ms，校验 0x09D2，GPIO 总线 38 MHz，主题集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。记录 chj49：样本 85 条，阈值 88%，超时 85 ms，校验 0x07F7，CAN 总线 98 MHz，主题集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。记录 chj49：样本 77 条，阈值 62%，超时 152 ms，校验 0x08A6，ADC 总线 214 MHz，主题集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。记录 chj49：样本 92 条，阈值 62%，超时 415 ms，校验 0x040B，I2C 总线 65 MHz，主题集成与端到端测试生成：OTA 升级与回滚，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hhocsy）
 
-核对 tojx99：温度 61 °C；频率 75 kHz；总线 PWM；步长 53 KB；校验 0x5318。 核对 tojx99：接口 I2C、掩码 0x2970、总线 SPI、超时 54 ms。 记录 tojx99：电压 2.2 V；接口 ADC；超时 315 ms；功率 782 mW。 验收 tojx99：时钟 224 MHz；总线 SPI；阈值 78 %；功率 58 mW；步长 30 B。 提醒 tojx99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：OTA 升级与回滚」记录不符以官方最新页面为准。 核对 tojx99：记录 D06-new-017 的主题为「集成与端到端测试生成：OTA 升级与回滚」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
+核对 tojx99：温度 61 °C；频率 75 kHz；总线 PWM；步长 53 KB；校验 0x5318。核对 tojx99：接口 I2C、掩码 0x2970、总线 SPI、超时 54 ms。记录 tojx99：电压 2.2 V；接口 ADC；超时 315 ms；功率 782 mW。验收 tojx99：时钟 224 MHz；总线 SPI；阈值 78 %；功率 58 mW；步长 30 B。提醒 tojx99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：OTA 升级与回滚」记录不符以官方最新页面为准。核对 tojx99：记录 D06-new-017 的主题为「集成与端到端测试生成：OTA 升级与回滚」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：BLE GATT 特征读写的契约、外部服务替身与真实链路验证](./r06-016-d06-integration-e2e-ble-gatt.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：SPI Flash 读写擦除的契约、外部服务替身与真实链路验证](./r06-018-d06-integration-e2e-spi-flash.md)

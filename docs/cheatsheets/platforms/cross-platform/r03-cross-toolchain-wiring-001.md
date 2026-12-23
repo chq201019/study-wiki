@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜ESP32 classic ↔ nRF54 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ nRF54 · R03-001）"
-description: "ESP32 classic ↔ nRF54 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 ESP32 classic ↔ nRF54 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜ESP32 classic ↔ nRF54 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ nRF54）"
+description: "ESP32 classic ↔ nRF54 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 ESP32 classic ↔ nRF54 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/模块接线"
   - "series/cross-toolchain"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ nRF54 / ESP32 classic ↔ nRF54 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# 跨平台工具链命令｜ESP32 classic ↔ nRF54 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ nRF54 · R03-001）
+# 跨平台工具链命令｜ESP32 classic ↔ nRF54 模块接线速查表：I2C 逻辑分析仪抓包接线（ESP32 classic ↔ nRF54）
 
-> **适用型号/版本**：ESP32 classic ↔ nRF54（代表：ESP32 classic ↔ nRF54）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32 classic ↔ nRF54（代表：ESP32 classic ↔ nRF54）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,11 +44,11 @@ sources:
 5. **I2C 逻辑分析仪抓包接线｜电平转换与保护**：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实）；nRF54：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 逻辑分析仪抓包接线｜四类总线接线交叉排查**：同页还需排查 SPI：nRF54：SPIM SCK/MOSI/MISO/CS 引脚；UART：ESP32 classic：红外接收头（GPIO27，RMT RX）；CAN：nRF54：WS2812 灯带（PWM 驱动/SPI）；防止同一排针/跳帽并占用或电平冲突。
 7. **I2C 逻辑分析仪抓包接线｜典型模块接线示例**：ESP32 classic：舵机 SG90（GPIO13，50 Hz LEDC）、ESP32 classic：无源蜂鸣器（GPIO25，LEDC/RMT）、ESP32 classic：红外接收头（GPIO27，RMT RX）；按模块数据手册复核引脚顺序与电平，先空载量电压再插模块。
-8. **I2C 逻辑分析仪抓包接线｜驱动设定与软件配合**：ESP32 classic：i2c_master_receive() 与 nRF54：TWIM_TASKS_STARTTX 配合设定引脚方向/开漏/上下拉/波特率/模式；ESP32 classic：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 出现时先断线量电平，再查寄存器与日志。
-9. **I2C 逻辑分析仪抓包接线｜时钟/终端/走线约束**：先 i2c_master_probe() 扫地址再传数据；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
+8. **I2C 逻辑分析仪抓包接线｜驱动设定与软件配合**：ESP32 classic：i2c_master_receive 与 nRF54：TWIM_TASKS_STARTTX 配合设定引脚方向/开漏/上下拉/波特率/模式；ESP32 classic：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 出现时先断线量电平，再查寄存器与日志。
+9. **I2C 逻辑分析仪抓包接线｜时钟/终端/走线约束**：先 i2c_master_probe 扫地址再传数据；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
 10. **I2C 逻辑分析仪抓包接线｜多模块冲突规划**：并且运用 ESP32 classic：编码器测速（GPIO34/35 仅输入） 与 ESP32 classic：继电器模块（GPIO26 + 光耦/三极管） 时列出各自占用引脚/地址/片选/总线实例；复核 nRF54：TWIM_TASKS_STARTRX 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 逻辑分析仪抓包接线｜测量、抓包与复用复核**：用 nrfutil device list 校验设置，用示波器/逻辑分析仪看 nRF54：TWIM SDA/SCL 按 nrf54l15dk 原理图与 Devicetree 波形；本篇为跨平台对照，涉及 ESP32 classic 与 nRF54；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
-12. **I2C 逻辑分析仪抓包接线｜来源与核验边界**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
+12. **I2C 逻辑分析仪抓包接线｜来源与核验边界**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -59,7 +57,7 @@ sources:
 | ESP32 classic：舵机 SG90（GPIO13，50 Hz LEDC） | 模块供电/共地：nRF54：TWIM SDA/SCL 按 nrf54l15dk 原理图与 Devicetree | nRF54：TWIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree；3.3V/5V 电平核对 | 先断电量线再上电；ESP32 classic：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） |
 | ESP32 classic：无源蜂鸣器（GPIO25，LEDC/RMT） | 主信号线：nRF54：TWIM SDA/SCL（按 DK 原理图） | ESP32 classic：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；4.7k 上拉 | 先断电量线再上电；ESP32 classic：ESP_FAIL（从机 NACK 设备地址或寄存器） |
 | ESP32 classic：红外接收头（GPIO27，RMT RX） | 时钟/控制线：nRF54：I2C OLED（TWIM，按 DK 引脚） | nRF54：TWIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree；120Ω 终端 | 先断电量线再上电；ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
-| ESP32 classic：编码器测速（GPIO34/35 仅输入） | 上拉/终端/保护：ESP32 classic：GPIO21 SDA / GPIO22 SCL（I2C1 常用） | ESP32 classic：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；串联电阻/ESD 保护 | 先断电量线再上电；ESP32 classic：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 |
+| ESP32 classic：编码器测速（GPIO34/35 仅输入） | 上拉/终端/保护：ESP32 classic：GPIO21 SDA / GPIO22 SCL（I2C1 常用） | ESP32 classic：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；串联电阻/ESD 保护 | 先断电量线再上电；ESP32 classic：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 |
 | ESP32 classic：继电器模块（GPIO26 + 光耦/三极管） | 测量与抓包点：ESP32 classic：GPIO25/GPIO26 可重映射任意 GPIO | nRF54：TWIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree；独立供电共地 | 先断电量线再上电；nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） |
 
 ## 命令 / 代码片段
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-001
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: I2C 逻辑分析仪抓包接线 | 适用: ESP32 classic ↔ nRF54 | SDA=GPIO21 SCL=GPIO22
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -99,7 +97,7 @@ void r03_i2c_probe(void) {
 ### nRF54 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · R03-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · 
  * 主题: I2C 逻辑分析仪抓包接线 | 适用: ESP32 classic ↔ nRF54 | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -117,68 +115,68 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic ↔ nRF54 的「I2C 逻辑分析仪抓包接线」，先在实板或仿真中测试 ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL），再对照 nRF54：TWIM SDA/SCL（按 DK 原理图） 与下方表格完成设置复核。 本表为跨平台对照，涉及 ESP32 classic 与 nRF54；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic ↔ nRF54 的「I2C 逻辑分析仪抓包接线」，先在实板或仿真中测试 ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL），再对照 nRF54：TWIM SDA/SCL（按 DK 原理图） 与下方表格完成设置复核。本表为跨平台对照，涉及 ESP32 classic 与 nRF54；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP32 classic：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）。
 - ESP32 classic：ESP_FAIL（从机 NACK 设备地址或寄存器）。
 - ESP32 classic：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备）。
-- 复现边界：R03-001 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 nRF54；迁移前先复核本表「I2C 逻辑分析仪抓包接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32 classic ↔ nRF54）：围绕「I2C 逻辑分析仪抓包接线」在 ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL） 上搭建最小复验，记录 `esptool.py --chip esp32 chip_id` 的输出，并复核 `nRF54：TWIM_FREQUENCY` 的读回值。
-- 任务 B：以 nRF54：TWIM SDA/SCL（按 DK 原理图） 作交叉查验，对照 `nRF54：TWIM_ERRORSRC` 与 `ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 nRF54：TWIM SDA/SCL（按 DK 原理图） 作交叉查验，对照 `nRF54：TWIM_ERRORSRC` 与 `ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「nRF54：NRF_ERROR_BUSY（TWIM 传输开展中）」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32-wrover-kit-3.3v.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32 classic ↔ nRF54｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ nRF54｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32 classic ↔ nRF54 | ESP32 classic ↔ nRF54
+#  复核命令单 | ESP32 classic ↔ nRF54 | ESP32 classic ↔ nRF54
 # 主题: I2C 逻辑分析仪抓包接线 | 总线: I2C | 焦点: ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL）
 west --version
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
 nrfutil device list
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL）；nRF54：TWIM SDA/SCL（按 DK 原理图） | ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL） / nRF54：TWIM SDA/SCL（按 DK 原理图） 复用与电平核对 | R03-001-P134 |
-| 寄存器与标志 | nRF54：TWIM_PSEL.SCL / nRF54：TWIM_ERRORSRC | 示例地址 0x6C；按 ESP32 Technical Reference Manual v5.3 读回 | R03-001-R509 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T184 |
-| 错误注入与恢复 | nRF54：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） | 轮询超时 19 ms；清标志后重试并记录波形 | R03-001-E807 |
-| 复核命令与证据 | `openocd -f board/esp32-wrover-kit-3.3v.cfg` | ESP32 classic ↔ nRF54；保留日志/抓包/寄存器读回 | R03-001-C577 |
+| 本页引脚组合 | ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL）；nRF54：TWIM SDA/SCL（按 DK 原理图） | ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL） / nRF54：TWIM SDA/SCL（按 DK 原理图） 复用与电平核对 | |
+| 寄存器与标志 | nRF54：TWIM_PSEL.SCL / nRF54：TWIM_ERRORSRC | 示例地址 0x6C；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | nRF54：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） | 轮询超时 19 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f board/esp32-wrover-kit-3.3v.cfg` | ESP32 classic ↔ nRF54；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：ESP32 classic：GPIO21/22（I2C 常用 SDA/SCL） → nRF54：TWIM_PSEL.SCL → nRF54：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能） → `openocd -f board/esp32-wrover-kit-3.3v.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-cross-toolchain-i2c-6815；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x66 0x29 0x7A 0x09 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V615 |
-| V2 | `[S] 0x68 0x0C 0xA4 0xD9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V231 |
-| V3 | `[S] 0x5D 0xE8 0xFA 0xC6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V019 |
-| V4 | `[S] 0x3B 0x23 0xF7 0x2B [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V302 |
-| V5 | `[S] 0x3F 0x4E 0x74 0xCC [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V313 |
-| V6 | `[S] 0x44 0xC8 0x05 0xEB [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V207 |
-| V7 | `[S] 0x6A 0x89 0x47 0xF1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V111 |
-| V8 | `[S] 0x2B 0xBB 0xAC 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V934 |
+| V1 | `[S] 0x66 0x29 0x7A 0x09 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x68 0x0C 0xA4 0xD9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x5D 0xE8 0xFA 0xC6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x3B 0x23 0xF7 0x2B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x3F 0x4E 0x74 0xCC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x44 0xC8 0x05 0xEB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x6A 0x89 0x47 0xF1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x2B 0xBB 0xAC 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6C; SPEED=300000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=19
-echo 'R03-001 i2c cross-toolchain 894887'
+echo ' i2c cross-toolchain 894887'
 ```
 
 ## 来源与口径
@@ -197,5 +195,9 @@ echo 'R03-001 i2c cross-toolchain 894887'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-toolchain-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-cross-toolchain-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-toolchain-wiring-002.md)
+- [上一轮同类速查表](./r02-cross-toolchain-wiring-001.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜ESP32-C3 ↔ nRF54 工具链命令速查表：UART DMA/中断吞吐](./r03-cross-toolchain-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜ESP32 classic ↔ ATmega328P 模块接线速查表：SPI](./r03-cross-toolchain-wiring-002.md)

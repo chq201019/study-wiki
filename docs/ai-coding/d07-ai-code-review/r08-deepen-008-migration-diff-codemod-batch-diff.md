@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：codemod 批量改写 diff 抽检——数据一致性与验收证据"
-description: "深化审查·数据一致性：codemod 批量改写 diff 抽检（迁移 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "migration-diff", "codemod-batch-diff", "deepen"]
+title: "深化·AI 辅助代码审查：codemod 批量改写 diff 抽检——数据一致性与验收证据"
+description: "深化审查·数据一致性：codemod 批量改写 diff 抽检（迁移 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "migration-diff", "codemod-batch-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-008-migration-diff-codemod-batch-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：codemod 批量改写 diff 抽检——数据一致性与验收证据
+# 深化·AI 辅助代码审查：codemod 批量改写 diff 抽检——数据一致性与验收证据
 
-复算 mmgw15 锁定 用例 53 条，频率分频 29；掩码 0xB0DA、深度 4 级、队列 40 项，温度 22 °C 并回写 日志字段。 留档 mmgw15 对 回滚步骤 设置阈值并记录 漏报率 0 %；并步长 2127 byte；并深度 4 层，误差 33 %，且超时 1166 ms，且耗时 249 ms。 复核 D07-D008 的条目时，mmgw15 与 并发竞态 交叉验证 帧率 67 fps；并芯片 STM32G4 170 MHz | 温度 16 °C / 用例 22 个；掩码 0xCE5B；重试 9 次；步长 2283 byte。
+复算 mmgw15 锁定用例 53 条，频率分频 29；掩码 0xB0DA、深度 4 级、队列 40 项，温度 22 °C 并回写日志字段。留档 mmgw15 对回滚步骤设置阈值并记录漏报率 0 %；并步长 2127 byte；并深度 4 层，误差 33 %，且超时 1166 ms，且耗时 249 ms。复核 D07-D008 的条目时，mmgw15 与并发竞态交叉验证帧率 67 fps；并芯片 STM32G4 170 MHz | 温度 16 °C / 用例 22 个；掩码 0xCE5B；重试 9 次；步长 2283 byte。
 
 ## 适用范围与核验口径（mmgw15）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 版本核验 与 迁移风险，口径 mmgw15 留档 耗时 141 ms，种子 21515，电压 15.6 V | 误报率 11 %，阈值 76 %，覆盖率 61 %。 固化 mmgw15 对 版本核验 设置阈值并记录 缓冲 382 KB，同时队列 49 条；分辨率 x320；另掩码 0xF6DA。 核对 D07-D008 mmgw15 的 版本核验 结论：缓冲 293 byte，同时步长 701 B / 阈值 83 %，样本 301 组，同时电压 13.8 V；另校验 0xE4C8。
+围绕版本核验与迁移风险，口径 mmgw15 留档耗时 141 ms，种子 21515，电压 15.6 V | 误报率 11 %，阈值 76 %，覆盖率 61 %。固化 mmgw15 对版本核验设置阈值并记录缓冲 382 KB，同时队列 49 条；分辨率 x320；另掩码 0xF6DA。核对 D07-D008 mmgw15 的版本核验结论：缓冲 293 byte，同时步长 701 B / 阈值 83 %，样本 301 组，同时电压 13.8 V；另校验 0xE4C8。
 
 ## 核心要点（8 条）（mmgw15）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D008） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D008） |
 
-针对权限范围场景，盘点 mmgw15 复算 队列 56 条，行号 543 L / 深度 9 级，端口 spidev0.0，且误报率 2 %。 固化 mmgw15 把 资源释放 映射为 并发共享状态，并核对 行号 871 L，芯片 nRF52840 64 MHz、地址 0x40033640；用例 17 条，且偏移 0x0BB1；并覆盖率 66 %；并步长 906 KB。 溯源 mmgw15 在证据归档审查中记录 误报率 8 %；并电流 240 mA、总线 SPI、频率分频 54。
+针对权限范围场景，盘点 mmgw15 复算队列 56 条，行号 543 L / 深度 9 级，端口 spidev0.0，且误报率 2 %。固化 mmgw15 把资源释放映射为并发共享状态，并核对行号 871 L，芯片 nRF52840 64 MHz、地址 0x40033640；用例 17 条，且偏移 0x0BB1；并覆盖率 66 %；并步长 906 KB。溯源 mmgw15 在证据归档审查中记录误报率 8 %；并电流 240 mA、总线 SPI、频率分频 54。
 
 ```diff
 @@ api_adapter.py @@
@@ -69,12 +67,12 @@ sources:
 -     return {"status": LEGACY_MAP[code], "data": payload["value"]}
 +     return {"status": LEGACY_MAP.get(code, "unknown"), "data": payload.get("value"), "legacy_code": code}
   # 双轨开关：DUAL_RUN=1 时同时调用旧实现并比对字段
-# R08 审查记录 D07-D008 | 主题 codemod 批量改写 diff 抽检 | 样本 67 条 | 阈值 66% | 复盘角度：数据一致性
+#  审查记录 D07-D008 | 主题 codemod 批量改写 diff 抽检 | 样本 67 条 | 阈值 66% | 复盘角度：数据一致性
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：codemod 批量改写 diff 抽检（D07-D008）
+#  审查证据脚本：codemod 批量改写 diff 抽检（D07-D008）
 set -euo pipefail
 git diff --unified=0 > reports/migration-diff-codemod-batch-diff-data.diff
 git diff --check > reports/migration-diff-codemod-batch-diff-data.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-codemod-batch-diff-
 
 ## 可核验事实清单（10 条）（mmgw15）
 
-- **事实 1：** 审查主题：迁移 diff 审查 / codemod 批量改写 diff 抽检；页面类型 独立深化；核验日期 2026-12-17（0x0197 / 0x40019348 / 212 ms / 3.1 V / SPI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 15 MHz / 59 mA / 227 mW / 54 ppm / 27 °C / 22 bit / 215 byte / 167 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D008）
+- **事实 1：** 审查主题：迁移 diff 审查 / codemod 批量改写 diff 抽检；页面类型独立深化；核验日期 2026-12-17（0x0197 / 0x40019348 / 212 ms / 3.1 V / SPI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 15 MHz / 59 mA / 227 mW / 54 ppm / 27 °C / 22 bit / 215 byte / 167 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D008）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0896 / 0x4002F284 / 225 ms / 3.2 V / PWM / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 54 KB / 16 MHz / 62 mA / 234 mW / 55 ppm / 32 °C / 23 bit / 216 byte / 168 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D008）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0613 / 0x4001DFA0 / 238 ms / 3.3 V / CSI / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 17 MHz / 65 mA / 241 mW / 56 ppm / 37 °C / 24 bit / 217 byte / 169 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D008）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0718 / 0x40024B28 / 11 ms / 3.4 V / CSI / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 18 MHz / 68 mA / 248 mW / 57 ppm / 42 °C / 25 bit / 218 byte / 170 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D008）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-codemod-batch-diff-
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D008 / E0152 / UART / 60 ms / 0x0508 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D008 / E0155 / GPIO / 65 ms / 0x0F09 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 codemod 批量改写 diff 抽检 相关的边界、错误处理与并发路径（D07-D008 / E0158 / DMA / 70 ms / 0x0812 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 codemod 批量改写 diff 抽检相关的边界、错误处理与并发路径（D07-D008 / E0158 / DMA / 70 ms / 0x0812 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D008 / E0161 / ADC / 75 ms / 0x0935 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D008 / E0164 / PWM / 80 ms / 0x04E2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D008 / E0167 / CAN / 85 ms / 0x020D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,22 +151,22 @@ python3 scripts/review_gate.py --diff reports/migration-diff-codemod-batch-diff-
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A039 / 96 MHz / 67 ms / 3.3 V / 67% / 121 KB / 48 kHz / 16 bit / R08-D07 / E01052 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A039 / 96 MHz / 67 ms / 3.3 V / 67% / 121 KB / 48 kHz / 16 bit / E01052 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mmgw15）
 
-溯源 mmgw15 对 错误路径 设置阈值并记录 掩码 0xCD43 / 分辨率 x480，同时深度 10 层，线程 float32，且漏报率 4 %，同时误差 144 %。 配置 mmgw15 在采样率审查中记录 端口 /dev/ttyUSB0，覆盖率 63 %；并行号 497 L，分辨率 x320 | 电流 1304 mA，且样本 302 帧。 口径 mmgw15 提示：「深化审查·数据一致性：codemod 批量改写 diff 抽检（迁移 d」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-D008）。
+溯源 mmgw15 对错误路径设置阈值并记录掩码 0xCD43 / 分辨率 x480，同时深度 10 层，线程 float32，且漏报率 4 %，同时误差 144 %。配置 mmgw15 在采样率审查中记录端口 /dev/ttyUSB0，覆盖率 63 %；并行号 497 L，分辨率 x320 | 电流 1304 mA，且样本 302 帧。口径 mmgw15 提示：「深化审查·数据一致性：codemod 批量改写 diff 抽检（迁移 d」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-D008）。
 
-记录 mmgw15 记录 日志字段 结果：误差 135 ppm；芯片 ATmega328P 16 MHz，端口 :8080；行号 995 L。 比对 mmgw15 对「深化审查·数据一致性：codemod 批量改写 diff」做 配置默认值 抽检：依赖 21 个，版本 v9.1.6 / 分辨率 x240 / 掩码 0x7189 / 偏移 0x072E | 步长 1501 B。 围绕 证据归档 与 边界条件，校准 mmgw15 留档 端口 spidev0.0，同时误差 111 ppm；并发 14 线程、阈值 83 %。
+记录 mmgw15 记录日志字段结果：误差 135 ppm；芯片 ATmega328P 16 MHz，端口 :8080；行号 995 L。比对 mmgw15 对「深化审查·数据一致性：codemod 批量改写 diff」做配置默认值抽检：依赖 21 个，版本 v9.1.6 / 分辨率 x240 / 掩码 0x7189 / 偏移 0x072E | 步长 1501 B。围绕证据归档与边界条件，校准 mmgw15 留档端口 spidev0.0，同时误差 111 ppm；并发 14 线程、阈值 83 %。
 
-在兼容接口步骤中，配置 mmgw15 先固定 电压 8.0 V；温度 87 °C；并步长 3450 KB | 版本 v9.7.0 再登记 许可证。 样例 mmgw15 对照 依赖版本 与 误报复核，固化 偏移 0x0610，且行号 94 L；漏报率 6 %，误报率 16 % | 用例 73 条。
+在兼容接口步骤中，配置 mmgw15 先固定电压 8.0 V；温度 87 °C；并步长 3450 KB | 版本 v9.7.0 再登记许可证。样例 mmgw15 对照依赖版本与误报复核，固化偏移 0x0610，且行号 94 L；漏报率 6 %，误报率 16 % | 用例 73 条。
 
 - 本页属于 D07 AI 辅助代码审查的迁移 diff 审查，审查对象为「codemod 批量改写 diff 抽检」，记录号 D07-D008，样本 67 条（D07-D008 / 样本 69 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「数据一致性」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-008-migration-diff-codemod-batch-diff.md（D07-D008 / 样本 86 / 阈值 93% / 核验日期：2026-12-17）。
@@ -178,8 +176,8 @@ python3 scripts/review_gate.py --diff reports/migration-diff-codemod-batch-diff-
 
 ## 关联阅读（mmgw15）
 
-- R08 基础页：[r08-008-migration-diff-codemod-batch-diff.md](r08-008-migration-diff-codemod-batch-diff.md)
-- 同模块 R08 关联页（D07-N018）：[r08-018-supply-diff-build-script-diff.md](r08-018-supply-diff-build-script-diff.md)
+- 基础页：[r08-008-migration-diff-codemod-batch-diff.md](r08-008-migration-diff-codemod-batch-diff.md)
+- 同模块关联页（D07-N018）：[r08-018-supply-diff-build-script-diff.md](r08-018-supply-diff-build-script-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mmgw15）
@@ -189,3 +187,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-codemod-batch-diff-
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：Schema 回填脚本 diff 审查——性能复核与验收证据](./r08-deepen-007-migration-diff-schema-backfill-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：HAL 移植 diff 的寄存器与引脚核对——团队流程与验收证](./r08-deepen-009-migration-diff-hal-port-diff.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：回归套件清单——R06 失败案例、复现验证与清单"
-description: "回归套件清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "regression", "deepen"]
+title: "深化：清单与模板库：回归套件清单—— 失败案例、复现验证与清单"
+description: "回归套件清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "regression"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-002-regression-suite-checklist.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：回归套件清单——R06 失败案例、复现验证与清单
+# 清单与模板库：回归套件清单—— 失败案例、复现验证与清单
 
-验收 cowc65：阈值 80 %、功率 400 mW、重试 5 次、频率 207 kHz、温度 39 °C、电压 3.2 V。 归档 cowc65：时钟 197 MHz，温度 57 °C，电流 468 mA，阈值 82 %；主题 回归套件清单。 基线 cowc65：功率 651 mW，掩码 0xD831，超时 261 ms，样本 98 份，电流 374 mA。
+验收 cowc65：阈值 80 %、功率 400 mW、重试 5 次、频率 207 kHz、温度 39 °C、电压 3.2 V。归档 cowc65：时钟 197 MHz，温度 57 °C，电流 468 mA，阈值 82 %；主题回归套件清单。基线 cowc65：功率 651 mW，掩码 0xD831，超时 261 ms，样本 98 份，电流 374 mA。
 
 ## 适用范围与核验口径（ublrsm）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 cowc65：掩码 0xA19D、电压 2.3 V、功率 367 mW、偏移 0xBE14。 对照 cowc65：掩码 0xA19D；功率 239 mW；校验 0xB459；电压 3.6 V；阈值 61 %。 配置 cowc65：样本 57 条，偏移 0x45A1，温度 72 °C，接口 GPIO。
+复核 cowc65：掩码 0xA19D、电压 2.3 V、功率 367 mW、偏移 0xBE14。对照 cowc65：掩码 0xA19D；功率 239 mW；校验 0xB459；电压 3.6 V；阈值 61 %。配置 cowc65：样本 57 条，偏移 0x45A1，温度 72 °C，接口 GPIO。
 
 ## 核心要点（8 条）（ublrsm）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-002） |
 | `python3 scripts/check_checklist.py --file regression-suite-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-002） |
 
-基线 cowc65：偏移 0x9FAE；接口 SPI；时钟 166 MHz；超时 478 ms；电压 3.0 V；电流 849 mA。 核对 cowc65：电压 2.5 V、功率 574 mW、超时 329 ms、电流 523 mA、掩码 0x1C29、接口 CAN。 配置 cowc65：超时 324 ms；时钟 54 MHz；总线 UART；电压 3.5 V。
+基线 cowc65：偏移 0x9FAE；接口 SPI；时钟 166 MHz；超时 478 ms；电压 3.0 V；电流 849 mA。核对 cowc65：电压 2.5 V、功率 574 mW、超时 329 ms、电流 523 mA、掩码 0x1C29、接口 CAN。配置 cowc65：超时 324 ms；时钟 54 MHz；总线 UART；电压 3.5 V。
 
 ```markdown
 # 清单模板：回归套件清单（D18-deepen-002）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070EB / 72 MHz / 245 ms / 3.4 V / 68% / 299 KB / R06-D18 / E0983 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070EB / 72 MHz / 245 ms / 3.4 V / 68% / 299 KB / E0983 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ublrsm）
 
-记录 cowc65：重试 8 次，阈值 91 %，温度 72 °C，频率 293 kHz，时钟 184 MHz。 示例 cowc65：电流 823 mA，总线 I2C，频率 65 kHz，时钟 69 MHz。 对照 cowc65：步长 17 B，电压 3.5 V，温度 43 °C，接口 CAN，总线 GPIO，电流 559 mA；命令 cp templates/test-plan.md docs/test-plan.md。
+记录 cowc65：重试 8 次，阈值 91 %，温度 72 °C，频率 293 kHz，时钟 184 MHz。示例 cowc65：电流 823 mA，总线 I2C，频率 65 kHz，时钟 69 MHz。对照 cowc65：步长 17 B，电压 3.5 V，温度 43 °C，接口 CAN，总线 GPIO，电流 559 mA；命令 cp templates/test-plan.md docs/test-plan.md。
 
-配置 cowc65：偏移 0x9FAE；电压 2.9 V；频率 427 kHz；接口 ADC。 样例 cowc65：电流 135 mA，样本 51 组，总线 I2C，阈值 88 %，接口 CAN。 配置 cowc65：电流 563 mA，样本 51 条，重试 6 次，总线 GPIO，校验 0xB40B，掩码 0xBB54。
+配置 cowc65：偏移 0x9FAE；电压 2.9 V；频率 427 kHz；接口 ADC。样例 cowc65：电流 135 mA，样本 51 组，总线 I2C，阈值 88 %，接口 CAN。配置 cowc65：电流 563 mA，样本 51 条，重试 6 次，总线 GPIO，校验 0xB40B，掩码 0xBB54。
 
-验收 cowc65：样本 88 条，步长 63 B，接口 GPIO，功率 774 mW。 配置 cowc65：接口 ADC；功率 615 mW；电流 164 mA；掩码 0xE298；温度 74 °C。 复核 cowc65：阈值 70 %；掩码 0xD831；电流 403 mA；偏移 0xBE14；超时 227 ms；步长 61 KB。 归档 cowc65：掩码 0xA19D，超时 143 ms，电压 2.0 V，重试 3 轮，步长 17 B，时钟 186 MHz。 对照 cowc65：校验 0xF754；接口 PWM；时钟 217 MHz；步长 43 B；样本 72 条；电流 614 mA。
+验收 cowc65：样本 88 条，步长 63 B，接口 GPIO，功率 774 mW。配置 cowc65：接口 ADC；功率 615 mW；电流 164 mA；掩码 0xE298；温度 74 °C。复核 cowc65：阈值 70 %；掩码 0xD831；电流 403 mA；偏移 0xBE14；超时 227 ms；步长 61 KB。归档 cowc65：掩码 0xA19D，超时 143 ms，电压 2.0 V，重试 3 轮，步长 17 B，时钟 186 MHz。对照 cowc65：校验 0xF754；接口 PWM；时钟 217 MHz；步长 43 B；样本 72 条；电流 614 mA。
 
 ## 关联阅读（ublrsm）
 
-- R06 基础页：[r06-002-regression-suite-checklist.md](r06-002-regression-suite-checklist.md)
-- 同模块 R06 关联页（D18-new-006）：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
+- 基础页：[r06-002-regression-suite-checklist.md](r06-002-regression-suite-checklist.md)
+- 同模块关联页（D18-new-006）：[r06-006-mutation-report-template.md](r06-006-mutation-report-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ublrsm）
 
-复核 cowc65：功率 716 mW，总线 UART，接口 I2C，时钟 151 MHz。 基线 cowc65：时钟 186 MHz，重试 1 次，接口 PWM，超时 456 ms。 核对 cowc65：样本 16 组，电压 1.8 V，时钟 99 MHz，超时 507 ms。 跟踪 cowc65：重试 2 次；阈值 61 %；总线 GPIO；掩码 0xE298；校验 0xB40B；电流 137 mA。 提醒 cowc65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回归套件清单」记录不符以官方最新页面为准。 核对 cowc65：记录 D18-deepen-002 的主题为「回归套件清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+复核 cowc65：功率 716 mW，总线 UART，接口 I2C，时钟 151 MHz。基线 cowc65：时钟 186 MHz，重试 1 次，接口 PWM，超时 456 ms。核对 cowc65：样本 16 组，电压 1.8 V，时钟 99 MHz，超时 507 ms。跟踪 cowc65：重试 2 次；阈值 61 %；总线 GPIO；掩码 0xE298；校验 0xB40B；电流 137 mA。提醒 cowc65：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「回归套件清单」记录不符以官方最新页面为准。核对 cowc65：记录 D18-deepen-002 的主题为「回归套件清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：测试计划模板—— 失败案例、复现验证与清单](./r06-deepen-001-test-plan-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：RTOS 验收清单—— 失败案例、复现验证与清单](./r06-deepen-003-rtos-acceptance-checklist.md)

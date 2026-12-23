@@ -1,12 +1,10 @@
 ---
 title: "深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff coverage）"
-description: "深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff coverage）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "diff-coverage-gate"]
+description: "深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff coverage）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "diff-coverage-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-008-d17-mock-hal-gpio.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff coverage）
 
-对照 quoj60：电压 3.0 V；掩码 0x7C79；偏移 0x4588；校验 0xF5BB；重试 2 轮。 示例 quoj60：超时 572 ms；校验 0x8BEC；重试 6 轮；接口 GPIO；掩码 0x0BA5；主题 深化实测：变更行覆盖率门禁的分母口径覆盖率盲区 / diff coverage。 核对 quoj60：电压 2.4 V，阈值 68 %，温度 48 °C，超时 45 ms。
+对照 quoj60：电压 3.0 V；掩码 0x7C79；偏移 0x4588；校验 0xF5BB；重试 2 轮。示例 quoj60：超时 572 ms；校验 0x8BEC；重试 6 轮；接口 GPIO；掩码 0x0BA5；主题深化实测：变更行覆盖率门禁的分母口径覆盖率盲区 / diff coverage。核对 quoj60：电压 2.4 V，阈值 68 %，温度 48 °C，超时 45 ms。
 
 ## 适用范围与核验口径（yzowke）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 quoj60：步长 43 KB；样本 54 组；时钟 122 MHz；接口 CAN。 配置 quoj60：电压 2.8 V；时钟 192 MHz；功率 159 mW；校验 0xF5BB；偏移 0xD546。 复核 quoj60：步长 30 KB；总线 SPI；掩码 0x01EA；超时 121 ms。
+口径 quoj60：步长 43 KB；样本 54 组；时钟 122 MHz；接口 CAN。配置 quoj60：电压 2.8 V；时钟 192 MHz；功率 159 mW；校验 0xF5BB；偏移 0xD546。复核 quoj60：步长 30 KB；总线 SPI；掩码 0x01EA；超时 121 ms。
 
 ## 核心要点（8 条）（yzowke）
 
 1. 【diff-coverage-gate】进入目录 /tmp/opencode/ai_r06_cases/diff-coverage-gate，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（I2C / 75 ms / 核验日期：2026-12-17）（D17-deepen-008）
-2. 缺陷与修复：首版用全仓可执行行作分母，改动 10 行覆盖 8 行却被低覆盖历史文件拖成 0.12 而误失败。 修复做法：只以 changed_lines 中可执行行集合为分母，忽略空行/注释，阈值默认 0.80。（UART / 82 ms / 核验日期：2026-12-17）（D17-deepen-008）
+2. 缺陷与修复：首版用全仓可执行行作分母，改动 10 行覆盖 8 行却被低覆盖历史文件拖成 0.12 而误失败。修复做法：只以 changed_lines 中可执行行集合为分母，忽略空行/注释，阈值默认 0.80。（UART / 82 ms / 核验日期：2026-12-17）（D17-deepen-008）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（CAN / 89 ms / 核验日期：2026-12-17）（D17-deepen-008）
 4. diff 统计：+6/-2 行，hunks=1，源码 7 行、测试 19 行（ADC / 96 ms / 核验日期：2026-12-17）（D17-deepen-008）
 5. 耗时（本机墙钟）：修复前 39.45 ms、修复后 42.53 ms，合计 81.98 ms，复跑结果与记录一致（ADC / 103 ms / 核验日期：2026-12-17）（D17-deepen-008）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-008） |
 | `cd /tmp/opencode/ai_r06_cases/diff-coverage-gate && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-008） |
 
-基线 quoj60：掩码 0xAD64，超时 378 ms，功率 684 mW，电流 205 mA，总线 ADC，重试 1 次。 记录 quoj60：电流 229 mA；偏移 0x52CE；重试 3 轮；校验 0xF5BB。 验收 quoj60：样本 95 组；功率 498 mW；电压 3.4 V；温度 16 °C；校验 0x8168。
+基线 quoj60：掩码 0xAD64，超时 378 ms，功率 684 mW，电流 205 mA，总线 ADC，重试 1 次。记录 quoj60：电流 229 mA；偏移 0x52CE；重试 3 轮；校验 0xF5BB。验收 quoj60：样本 95 组；功率 498 mW；电压 3.4 V；温度 16 °C；校验 0x8168。
 
 ```bash
 #!/usr/bin/env bash
@@ -173,31 +171,35 @@ def t_bad_threshold():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000809C / 80 MHz / 166 ms / 3.1 V / 67% / 220 KB / R06-D17 / E0632 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000809C / 80 MHz / 166 ms / 3.1 V / 67% / 220 KB / E0632 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yzowke）
 
-记录 quoj60：总线 DMA、偏移 0x52CE、电压 3.6 V、样本 72 份、步长 54 KB、功率 856 mW。 核对 quoj60：总线 SPI，温度 41 °C，电流 821 mA，频率 210 kHz，样本 85 条，时钟 126 MHz。 验收 quoj60：频率 624 kHz；超时 60 ms；阈值 76 %；偏移 0x6586；接口 DMA；时钟 141 MHz；命令 python3 test_impl.py。
+记录 quoj60：总线 DMA、偏移 0x52CE、电压 3.6 V、样本 72 份、步长 54 KB、功率 856 mW。核对 quoj60：总线 SPI，温度 41 °C，电流 821 mA，频率 210 kHz，样本 85 条，时钟 126 MHz。验收 quoj60：频率 624 kHz；超时 60 ms；阈值 76 %；偏移 0x6586；接口 DMA；时钟 141 MHz；命令 python3 test_impl.py。
 
-核对 quoj60：温度 44 °C，阈值 95 %，总线 I2C，重试 5 次，超时 568 ms，功率 445 mW。 对照 quoj60：电流 292 mA，偏移 0x52CE，电压 1.9 V，重试 3 次，时钟 38 MHz。 归档 quoj60：总线 DMA；掩码 0x7C79；重试 7 轮；校验 0xF5BB。
+核对 quoj60：温度 44 °C，阈值 95 %，总线 I2C，重试 5 次，超时 568 ms，功率 445 mW。对照 quoj60：电流 292 mA，偏移 0x52CE，电压 1.9 V，重试 3 次，时钟 38 MHz。归档 quoj60：总线 DMA；掩码 0x7C79；重试 7 轮；校验 0xF5BB。
 
-归档 quoj60：样本 30 组；温度 56 °C；掩码 0x01EA；频率 82 kHz；校验 0x8168。 核对 quoj60：电流 653 mA，超时 75 ms，步长 35 B，时钟 204 MHz，校验 0x8168。 示例 quoj60：超时 250 ms，重试 2 次，掩码 0x01EA，样本 30 份，接口 PWM。 基线 quoj60：超时 577 ms；总线 UART；步长 62 B；功率 149 mW；温度 24 °C。 归档 quoj60：总线 ADC；接口 PWM；阈值 56 %；电压 3.2 V；步长 3 KB；样本 17 条。
+归档 quoj60：样本 30 组；温度 56 °C；掩码 0x01EA；频率 82 kHz；校验 0x8168。核对 quoj60：电流 653 mA，超时 75 ms，步长 35 B，时钟 204 MHz，校验 0x8168。示例 quoj60：超时 250 ms，重试 2 次，掩码 0x01EA，样本 30 份，接口 PWM。基线 quoj60：超时 577 ms；总线 UART；步长 62 B；功率 149 mW；温度 24 °C。归档 quoj60：总线 ADC；接口 PWM；阈值 56 %；电压 3.2 V；步长 3 KB；样本 17 条。
 
 ## 关联阅读（yzowke）
 
-- R06 基础页：[r06-008-d17-mock-hal-gpio.md](r06-008-d17-mock-hal-gpio.md)
-- 同模块 R06 关联页（D17-new-003）：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
+- 基础页：[r06-008-d17-mock-hal-gpio.md](r06-008-d17-mock-hal-gpio.md)
+- 同模块关联页（D17-new-003）：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 pmo17：样本 73 条，阈值 91%，超时 65 ms，校验 0x00ED，CAN 总线 216 MHz，主题 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。 记录 pmo17：样本 86 条，阈值 83%，超时 92 ms，校验 0x0A47，I2C 总线 213 MHz，主题 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。 记录 pmo17：样本 79 条，阈值 85%，超时 375 ms，校验 0x01EE，DMA 总线 18 MHz，主题 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。 记录 pmo17：样本 89 条，阈值 76%，超时 243 ms，校验 0x0110，UART 总线 104 MHz，主题 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。 记录 pmo17：样本 30 条，阈值 83%，超时 267 ms，校验 0x021A，ADC 总线 234 MHz，主题 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。 记录 pmo17：样本 64 条，阈值 63%，超时 361 ms，校验 0x0DA3，CAN 总线 157 MHz，主题 深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。
+记录 pmo17：样本 73 条，阈值 91%，超时 65 ms，校验 0x00ED，CAN 总线 216 MHz，主题深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。记录 pmo17：样本 86 条，阈值 83%，超时 92 ms，校验 0x0A47，I2C 总线 213 MHz，主题深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。记录 pmo17：样本 79 条，阈值 85%，超时 375 ms，校验 0x01EE，DMA 总线 18 MHz，主题深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。记录 pmo17：样本 89 条，阈值 76%，超时 243 ms，校验 0x0110，UART 总线 104 MHz，主题深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。记录 pmo17：样本 30 条，阈值 83%，超时 267 ms，校验 0x021A，ADC 总线 234 MHz，主题深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。记录 pmo17：样本 64 条，阈值 63%，超时 361 ms，校验 0x0DA3，CAN 总线 157 MHz，主题深化实测：变更行覆盖率门禁的分母口径（覆盖率盲区 / diff cove，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（yzowke）
 
-样例 quoj60：总线 I2C、时钟 127 MHz、超时 202 ms、偏移 0x6586、电流 711 mA。 复核 quoj60：功率 434 mW；步长 53 B；频率 470 kHz；阈值 82 %。 基线 quoj60：超时 162 ms，接口 I2C，样本 21 条，重试 1 轮，温度 46 °C。 记录 quoj60：偏移 0xA9ED，温度 95 °C，电压 2.1 V，电流 401 mA，频率 528 kHz，功率 415 mW。 提醒 quoj60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：变更行覆盖率门禁的分母口径覆盖率盲区 / diff coverage」记录不符以官方最新页面为准。 核对 quoj60：记录 D17-deepen-008 的主题为「深化实测：变更行覆盖率门禁的分母口径覆盖率盲区 / diff coverage」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+样例 quoj60：总线 I2C、时钟 127 MHz、超时 202 ms、偏移 0x6586、电流 711 mA。复核 quoj60：功率 434 mW；步长 53 B；频率 470 kHz；阈值 82 %。基线 quoj60：超时 162 ms，接口 I2C，样本 21 条，重试 1 轮，温度 46 °C。记录 quoj60：偏移 0xA9ED，温度 95 °C，电压 2.1 V，电流 401 mA，频率 528 kHz，功率 415 mW。提醒 quoj60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：变更行覆盖率门禁的分母口径覆盖率盲区 / diff coverage」记录不符以官方最新页面为准。核对 quoj60：记录 D17-deepen-008 的主题为「深化实测：变更行覆盖率门禁的分母口径覆盖率盲区 / diff coverage」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-007-d17-junit-xml-gate](./r06-deepen-007-d17-junit-xml-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-009-d17-mutation-operators](./r06-deepen-009-d17-mutation-operators.md)

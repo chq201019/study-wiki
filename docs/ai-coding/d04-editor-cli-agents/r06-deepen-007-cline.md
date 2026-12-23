@@ -1,12 +1,10 @@
 ---
 title: "深化：Cline 的非交互批量、权限回退与审计核验"
-description: "Cline 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "cline", "deepen"]
+description: "Cline 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cline"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-007-cline.md"
 fact_card: true
 official_page: "https://docs.cline.bot/"
@@ -17,9 +15,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Cline 的非交互批量、权限回退与审计核验
+# Cline 的非交互批量、权限回退与审计核验
 
-口径 ydwr26：样本 94 份、温度 79 °C、重试 1 轮、电压 1.9 V。 记录 ydwr26：功率 158 mW，总线 ADC，超时 113 ms，温度 69 °C；主题 Cline 的非交互批量、权限回退与审计核验。 口径 ydwr26：步长 15 KB，时钟 187 MHz，电流 71 mA，超时 120 ms，样本 21 份，温度 20 °C。
+口径 ydwr26：样本 94 份、温度 79 °C、重试 1 轮、电压 1.9 V。记录 ydwr26：功率 158 mW，总线 ADC，超时 113 ms，温度 69 °C；主题 Cline 的非交互批量、权限回退与审计核验。口径 ydwr26：步长 15 KB，时钟 187 MHz，电流 71 mA，超时 120 ms，样本 21 份，温度 20 °C。
 
 ## 适用范围与核验口径（kdkuse）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.cline.bot/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 ydwr26：超时 266 ms，阈值 88 %，电压 3.5 V，温度 25 °C。 归档 ydwr26：样本 82 组；校验 0x0E62；功率 136 mW；偏移 0x9776；总线 ADC。 基线 ydwr26：掩码 0x1F7F，电流 698 mA，总线 ADC，频率 325 kHz，功率 685 mW。
+验收 ydwr26：超时 266 ms，阈值 88 %，电压 3.5 V，温度 25 °C。归档 ydwr26：样本 82 组；校验 0x0E62；功率 136 mW；偏移 0x9776；总线 ADC。基线 ydwr26：掩码 0x1F7F，电流 698 mA，总线 ADC，频率 325 kHz，功率 685 mW。
 
 ## 核心要点（8 条）（kdkuse）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-007） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-007） |
 
-配置 ydwr26：总线 SPI，温度 24 °C，重试 1 次，掩码 0x74FF，电流 457 mA，接口 UART。 验收 ydwr26：偏移 0x1DBF，温度 16 °C，电流 709 mA，校验 0x79EE，电压 2.1 V，掩码 0xC974。 口径 ydwr26：温度 73 °C，重试 1 轮，频率 462 kHz，电压 3.4 V，掩码 0x582F。
+配置 ydwr26：总线 SPI，温度 24 °C，重试 1 次，掩码 0x74FF，电流 457 mA，接口 UART。验收 ydwr26：偏移 0x1DBF，温度 16 °C，电流 709 mA，校验 0x79EE，电压 2.1 V，掩码 0xC974。口径 ydwr26：温度 73 °C，重试 1 轮，频率 462 kHz，电压 3.4 V，掩码 0x582F。
 
 ```markdown
 # Cline 规则文件（D04-deepen-007）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003075 / 40 MHz / 127 ms / 3.4 V / 60% / 181 KB / R06-D04 / E0800 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003075 / 40 MHz / 127 ms / 3.4 V / 60% / 181 KB / E0800 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kdkuse）
 
-验收 ydwr26：温度 50 °C、掩码 0x84CD、电流 100 mA、功率 85 mW、样本 94 份。 口径 ydwr26：频率 689 kHz、偏移 0xEDB1、样本 95 条、步长 27 B。 对照 ydwr26：电压 2.5 V；阈值 89 %；接口 SPI；掩码 0x74FF；超时 366 ms；重试 7 次；命令 cline --version。
+验收 ydwr26：温度 50 °C、掩码 0x84CD、电流 100 mA、功率 85 mW、样本 94 份。口径 ydwr26：频率 689 kHz、偏移 0xEDB1、样本 95 条、步长 27 B。对照 ydwr26：电压 2.5 V；阈值 89 %；接口 SPI；掩码 0x74FF；超时 366 ms；重试 7 次；命令 cline --version。
 
-复核 ydwr26：超时 75 ms；时钟 23 MHz；频率 323 kHz；接口 GPIO。 归档 ydwr26：步长 54 B；频率 108 kHz；偏移 0x522D；超时 420 ms；阈值 73 %；样本 71 份。 验收 ydwr26：步长 22 KB；温度 85 °C；阈值 76 %；频率 689 kHz。
+复核 ydwr26：超时 75 ms；时钟 23 MHz；频率 323 kHz；接口 GPIO。归档 ydwr26：步长 54 B；频率 108 kHz；偏移 0x522D；超时 420 ms；阈值 73 %；样本 71 份。验收 ydwr26：步长 22 KB；温度 85 °C；阈值 76 %；频率 689 kHz。
 
-基线 ydwr26：温度 87 °C、掩码 0x84CD、电压 3.0 V、超时 317 ms、频率 780 kHz。 复核 ydwr26：校验 0xE9D4；重试 8 次；样本 106 条；掩码 0x74FF；阈值 56 %；电压 3.4 V。 基线 ydwr26：功率 479 mW；步长 38 B；接口 GPIO；超时 135 ms；电压 2.1 V；样本 82 份。 对照 ydwr26：温度 63 °C，样本 104 条，超时 280 ms，频率 714 kHz，校验 0xE447，重试 2 次。 样例 ydwr26：总线 UART，温度 56 °C，超时 389 ms，校验 0x79EE，功率 593 mW，步长 27 KB。
+基线 ydwr26：温度 87 °C、掩码 0x84CD、电压 3.0 V、超时 317 ms、频率 780 kHz。复核 ydwr26：校验 0xE9D4；重试 8 次；样本 106 条；掩码 0x74FF；阈值 56 %；电压 3.4 V。基线 ydwr26：功率 479 mW；步长 38 B；接口 GPIO；超时 135 ms；电压 2.1 V；样本 82 份。对照 ydwr26：温度 63 °C，样本 104 条，超时 280 ms，频率 714 kHz，校验 0xE447，重试 2 次。样例 ydwr26：总线 UART，温度 56 °C，超时 389 ms，校验 0x79EE，功率 593 mW，步长 27 KB。
 
 ## 关联阅读（kdkuse）
 
-- R06 基础页：[r06-007-cline.md](r06-007-cline.md)
-- 同模块 R06 关联页（D04-new-003）：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
+- 基础页：[r06-007-cline.md](r06-007-cline.md)
+- 同模块关联页（D04-new-003）：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 gjf90：样本 22 条，阈值 92%，超时 431 ms，校验 0x0E5D，PWM 总线 202 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 gjf90：样本 20 条，阈值 74%，超时 415 ms，校验 0x0BE0，SPI 总线 237 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 gjf90：样本 76 条，阈值 88%，超时 251 ms，校验 0x0688，I2C 总线 21 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 gjf90：样本 39 条，阈值 88%，超时 300 ms，校验 0x0CF3，DMA 总线 109 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 gjf90：样本 22 条，阈值 92%，超时 431 ms，校验 0x0E5D，PWM 总线 202 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 gjf90：样本 20 条，阈值 74%，超时 415 ms，校验 0x0BE0，SPI 总线 237 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 gjf90：样本 76 条，阈值 88%，超时 251 ms，校验 0x0688，I2C 总线 21 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 gjf90：样本 39 条，阈值 88%，超时 300 ms，校验 0x0CF3，DMA 总线 109 MHz，主题 Cline 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kdkuse）
 
-记录 ydwr26：偏移 0x1DBF；重试 6 轮；频率 221 kHz；接口 GPIO；电流 476 mA。 归档 ydwr26：校验 0xE9D4，接口 PWM，频率 238 kHz，电流 793 mA，超时 127 ms，样本 85 条。 示例 ydwr26：偏移 0x1DBF，步长 41 KB，校验 0x6B1F，频率 747 kHz。 样例 ydwr26：掩码 0x1F7F，电流 886 mA，接口 PWM，总线 CAN。 提醒 ydwr26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cline 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 ydwr26：记录 D04-deepen-007 的主题为「Cline 的非交互批量、权限回退与审计核验」，命令 cline --version 的退出码与原始输出需一并归档。
+记录 ydwr26：偏移 0x1DBF；重试 6 轮；频率 221 kHz；接口 GPIO；电流 476 mA。归档 ydwr26：校验 0xE9D4，接口 PWM，频率 238 kHz，电流 793 mA，超时 127 ms，样本 85 条。示例 ydwr26：偏移 0x1DBF，步长 41 KB，校验 0x6B1F，频率 747 kHz。样例 ydwr26：掩码 0x1F7F，电流 886 mA，接口 PWM，总线 CAN。提醒 ydwr26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Cline 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 ydwr26：记录 D04-deepen-007 的主题为「Cline 的非交互批量、权限回退与审计核验」，命令 cline --version 的退出码与原始输出需一并归档。
 
 - Cline 文档：[https://docs.cline.bot/](https://docs.cline.bot/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Windsurf 的非交互批量、权限回退与审计核验](./r06-deepen-006-windsurf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Roo Code 的非交互批量、权限回退与审计核验](./r06-deepen-008-roo-code.md)

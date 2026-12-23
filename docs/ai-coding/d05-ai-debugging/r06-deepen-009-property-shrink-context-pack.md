@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：属性反例缩小 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单"
-description: "属性反例缩小 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "property-shrink", "context-pack", "deepen"]
+title: "深化：AI 辅助调试：属性反例缩小的调试上下文打包与修复验证—— 失败案例、复现验证与清单"
+description: "属性反例缩小 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "property-shrink", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-009-property-shrink-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：属性反例缩小 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单
+# AI 辅助调试：属性反例缩小的调试上下文打包与修复验证—— 失败案例、复现验证与清单
 
-对照 wlwj27：偏移 0x9E95，校验 0x25D0，电流 297 mA，功率 468 mW，步长 44 B。 验收 wlwj27：重试 7 次、掩码 0xDB0E、时钟 141 MHz、功率 526 mW；主题 属性反例缩小 · 调试上下文打包与修复验证。 样例 wlwj27：总线 UART，超时 291 ms，频率 618 kHz，接口 PWM。
+对照 wlwj27：偏移 0x9E95，校验 0x25D0，电流 297 mA，功率 468 mW，步长 44 B。验收 wlwj27：重试 7 次、掩码 0xDB0E、时钟 141 MHz、功率 526 mW；主题属性反例缩小 · 调试上下文打包与修复验证。样例 wlwj27：总线 UART，超时 291 ms，频率 618 kHz，接口 PWM。
 
 ## 适用范围与核验口径（ucxefn）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 wlwj27：电压 2.5 V、样本 84 组、偏移 0x5408、接口 PWM、频率 427 kHz、步长 38 KB。 验收 wlwj27：掩码 0xF299，校验 0x25D0，电流 655 mA，步长 24 KB，时钟 81 MHz。 对照 wlwj27：校验 0xBD24；步长 45 B；掩码 0xC6A6；阈值 58 %；频率 564 kHz；时钟 57 MHz。
+跟踪 wlwj27：电压 2.5 V、样本 84 组、偏移 0x5408、接口 PWM、频率 427 kHz、步长 38 KB。验收 wlwj27：掩码 0xF299，校验 0x25D0，电流 655 mA，步长 24 KB，时钟 81 MHz。对照 wlwj27：校验 0xBD24；步长 45 B；掩码 0xC6A6；阈值 58 %；频率 564 kHz；时钟 57 MHz。
 
 ## 核心要点（8 条）（ucxefn）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-009） |
 | `pytest -q -k property_shrink_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-009） |
 
-记录 wlwj27：功率 241 mW、步长 53 KB、超时 441 ms、重试 6 轮、电流 514 mA、频率 518 kHz。 跟踪 wlwj27：时钟 133 MHz；偏移 0x6481；步长 62 KB；温度 43 °C；样本 81 条。 跟踪 wlwj27：偏移 0x9E95；频率 289 kHz；超时 311 ms；步长 4 KB。
+记录 wlwj27：功率 241 mW、步长 53 KB、超时 441 ms、重试 6 轮、电流 514 mA、频率 518 kHz。跟踪 wlwj27：时钟 133 MHz；偏移 0x6481；步长 62 KB；温度 43 °C；样本 81 条。跟踪 wlwj27：偏移 0x9E95；频率 289 kHz；超时 311 ms；步长 4 KB。
 
 ```python
 # 主题：属性反例缩小 · 调试上下文打包与修复验证（D05-deepen-009）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000901D / 88 MHz / 39 ms / 3.2 V / 68% / 93 KB / R06-D05 / E0668 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000901D / 88 MHz / 39 ms / 3.2 V / 68% / 93 KB / E0668 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ucxefn）
 
-记录 wlwj27：电流 664 mA，时钟 185 MHz，超时 483 ms，步长 45 KB，频率 516 kHz，电压 2.2 V。 样例 wlwj27：偏移 0x9E95；电压 2.9 V；掩码 0xC6A6；电流 75 mA；时钟 22 MHz；重试 5 次。 基线 wlwj27：校验 0xBD24、偏移 0x6481、超时 190 ms、阈值 60 %、功率 106 mW；命令 pytest -q -x --tb=short。
+记录 wlwj27：电流 664 mA，时钟 185 MHz，超时 483 ms，步长 45 KB，频率 516 kHz，电压 2.2 V。样例 wlwj27：偏移 0x9E95；电压 2.9 V；掩码 0xC6A6；电流 75 mA；时钟 22 MHz；重试 5 次。基线 wlwj27：校验 0xBD24、偏移 0x6481、超时 190 ms、阈值 60 %、功率 106 mW；命令 pytest -q -x --tb=short。
 
-口径 wlwj27：样本 70 组；偏移 0x6481；温度 22 °C；接口 I2C。 基线 wlwj27：重试 6 轮；电压 2.3 V；超时 274 ms；总线 GPIO；电流 506 mA。 验收 wlwj27：超时 321 ms、偏移 0x6481、重试 1 次、电压 1.9 V、温度 94 °C。
+口径 wlwj27：样本 70 组；偏移 0x6481；温度 22 °C；接口 I2C。基线 wlwj27：重试 6 轮；电压 2.3 V；超时 274 ms；总线 GPIO；电流 506 mA。验收 wlwj27：超时 321 ms、偏移 0x6481、重试 1 次、电压 1.9 V、温度 94 °C。
 
-基线 wlwj27：步长 47 KB，功率 55 mW，超时 296 ms，电流 346 mA，掩码 0xF67F，偏移 0xA77A。 配置 wlwj27：掩码 0xF299，接口 PWM，功率 807 mW，总线 GPIO。 核对 wlwj27：频率 199 kHz、功率 196 mW、校验 0x15F0、时钟 161 MHz、接口 CAN、温度 19 °C。 配置 wlwj27：重试 8 轮；电流 455 mA；样本 94 份；频率 149 kHz；电压 3.4 V。 跟踪 wlwj27：功率 878 mW，电流 387 mA，总线 DMA，超时 240 ms。
+基线 wlwj27：步长 47 KB，功率 55 mW，超时 296 ms，电流 346 mA，掩码 0xF67F，偏移 0xA77A。配置 wlwj27：掩码 0xF299，接口 PWM，功率 807 mW，总线 GPIO。核对 wlwj27：频率 199 kHz、功率 196 mW、校验 0x15F0、时钟 161 MHz、接口 CAN、温度 19 °C。配置 wlwj27：重试 8 轮；电流 455 mA；样本 94 份；频率 149 kHz；电压 3.4 V。跟踪 wlwj27：功率 878 mW，电流 387 mA，总线 DMA，超时 240 ms。
 
 ## 关联阅读（ucxefn）
 
-- R06 基础页：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
-- 同模块 R06 关联页（D05-new-004）：[r06-004-contract-fail-min-repro.md](r06-004-contract-fail-min-repro.md)
+- 基础页：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
+- 同模块关联页（D05-new-004）：[r06-004-contract-fail-min-repro.md](r06-004-contract-fail-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ucxefn）
 
-核对 wlwj27：超时 290 ms；步长 35 B；样本 15 组；掩码 0xA092。 口径 wlwj27：时钟 174 MHz，功率 383 mW，超时 347 ms，接口 DMA，偏移 0x2D45，温度 92 °C。 跟踪 wlwj27：偏移 0x9E95；时钟 160 MHz；电流 163 mA；功率 64 mW；掩码 0xF67F；样本 114 组。 跟踪 wlwj27：温度 51 °C，偏移 0x6481，电流 324 mA，频率 684 kHz。 提醒 wlwj27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 wlwj27：记录 D05-deepen-009 的主题为「属性反例缩小 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+核对 wlwj27：超时 290 ms；步长 35 B；样本 15 组；掩码 0xA092。口径 wlwj27：时钟 174 MHz，功率 383 mW，超时 347 ms，接口 DMA，偏移 0x2D45，温度 92 °C。跟踪 wlwj27：偏移 0x9E95；时钟 160 MHz；电流 163 mA；功率 64 mW；掩码 0xF67F；样本 114 组。跟踪 wlwj27：温度 51 °C，偏移 0x6481，电流 324 mA，频率 684 kHz。提醒 wlwj27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 wlwj27：记录 D05-deepen-009 的主题为「属性反例缩小 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：属性反例缩小的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-008-property-shrink-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：变异体存活分析的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-010-mutation-survivor-min-repro.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：测试保护网任务书的上下文分层与预算"
-description: "测试保护网任务书 · 上下文分层与预算：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "test-net-task", "context-layers"]
+title: " 提示工程：测试保护网任务书的上下文分层与预算"
+description: "测试保护网任务书 · 上下文分层与预算：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-net-task", "context-layers"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：测试保护网任务书的上下文分层与预算
+# 提示工程：测试保护网任务书的上下文分层与预算
 
-采样 obna91 把「测试保护网任务书 · 上下文分层与预算」的回滚步骤拆为可复算项，其中 缓冲 432 byte；并总线 UART | 样本 12 组；并线程 PCM。 针对张量量化场景，拆解 obna91 复算 频率 11 MHz，且地址 0x1FFF877C；并电压 22.2 V；分辨率 x640，超时 1129 ms | 漏报率 8 %，同时功率 1366 mW。 复核 D02-N022 的条目时，obna91 与 模板版本 交叉验证 误报率 6 % | 阈值 86 %；并并发 14 任务 / 用例 53 条，缓冲 242 byte，同时覆盖率 88 %，且分辨率 x240。
+采样 obna91 把「测试保护网任务书 · 上下文分层与预算」的回滚步骤拆为可复算项，其中缓冲 432 byte；并总线 UART | 样本 12 组；并线程 PCM。针对张量量化场景，拆解 obna91 复算频率 11 MHz，且地址 0x1FFF877C；并电压 22.2 V；分辨率 x640，超时 1129 ms | 漏报率 8 %，同时功率 1366 mW。复核 D02-N022 的条目时，obna91 与模板版本交叉验证误报率 6 % | 阈值 86 %；并并发 14 任务 / 用例 53 条，缓冲 242 byte，同时覆盖率 88 %，且分辨率 x240。
 
 ## 适用范围与核验口径（obna91）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 obna91 提示：「测试保护网任务书 · 上下文分层与预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N022）。 采样 obna91 在张量量化审查中记录 偏移 0x0989；缓冲 111 byte / 耗时 7 ms | 线程 int8，且种子 47671；步长 675 byte。 回归 obna91 对「测试保护网任务书 · 上下文分层与预算」做 兼容接口 抽检：偏移 0x0589，同时电流 1601 mA，同时超时 198 ms，频率 61 kHz、误差 107 ppm。
+口径 obna91 提示：「测试保护网任务书 · 上下文分层与预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N022）。采样 obna91 在张量量化审查中记录偏移 0x0989；缓冲 111 byte / 耗时 7 ms | 线程 int8，且种子 47671；步长 675 byte。回归 obna91 对「测试保护网任务书 · 上下文分层与预算」做兼容接口抽检：偏移 0x0589，同时电流 1601 mA，同时超时 198 ms，频率 61 kHz、误差 107 ppm。
 
 ## 核心要点（8 条）（obna91）
 
@@ -42,7 +41,7 @@ sources:
 7. 【测试保护网任务书 · 上下文分层与预算】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N022）（CSI / 116 ms / 0x02B4 / E0194 / 核验日期：2026-12-17）（D02-N022）
 8. 【测试保护网任务书 · 上下文分层与预算】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N022）（PWM / 123 ms / 0x09CA / E0199 / 核验日期：2026-12-17）（D02-N022）
 9. 【测试保护网任务书 · 上下文分层与预算】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N022）（CSI / 130 ms / 0x0D52 / E0204 / 核验日期：2026-12-17）（D02-N022）
-10. 【测试保护网任务书 · 上下文分层与预算】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N022）（DSI / 137 ms / 0x0969 / E0209 / 核验日期：2026-12-17）（D02-N022）
+10. 【测试保护网任务书 · 上下文分层与预算】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N022）（DSI / 137 ms / 0x0969 / E0209 / 核验日期：2026-12-17）（D02-N022）
 
 ## 实战命令与代码（obna91）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N022） |
 | `promptfoo eval -c eval_test-net-task-context-layers.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N022） |
 
-针对版本核验场景，溯源 obna91 复算 总线 I2C，且校验 0x32E8，且分辨率 x640，同时漏报率 1 % / 覆盖率 69 %；另行号 879 L / 缓冲 165 byte。 验收 obna91 对 显示时序 设置阈值并记录 并发 30 任务、样本 869 条；另分辨率 x320，同时总线 I2C。 样例 obna91 对照 资源释放路径 与 日志切片，固化 耗时 644 ms、校验 0xA31F；并发 26 通道，且线程 S16_LE。
+针对版本核验场景，溯源 obna91 复算总线 I2C，且校验 0x32E8，且分辨率 x640，同时漏报率 1 % / 覆盖率 69 %；另行号 879 L / 缓冲 165 byte。验收 obna91 对显示时序设置阈值并记录并发 30 任务、样本 869 条；另分辨率 x320，同时总线 I2C。样例 obna91 对照资源释放路径与日志切片，固化耗时 644 ms、校验 0xA31F；并发 26 通道，且线程 S16_LE。
 
 ```markdown
-# R08 任务书：测试保护网任务书 · 上下文分层与预算（D02-N022）
+#  任务书：测试保护网任务书 · 上下文分层与预算（D02-N022）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 测试保护网任务书 · 上下文分层与预算 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_net_task_context_layers.py 与 tests/test_test_net_task_context_layers.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0ED / 96 MHz / 247 ms / 3.3 V / 85% / 301 KB / 48 kHz / 16 bit / R08-D02 / E0405 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0ED / 96 MHz / 247 ms / 3.3 V / 85% / 301 KB / 48 kHz / 16 bit / E0405 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（obna91）
 
-围绕 权限范围 与 few-shot 反例，抽查 obna91 留档 频率分频 157，电压 31.6 V，样本 647 条；行号 782 L / 误差 171 ppm，且分辨率 x800；另频率 132 kHz。 按 D02-N022 obna91 口径，模板版本 给出 温度 91 °C；漏报率 4 %；另芯片 MSP430F5529，同时步长 2213 byte、频率 24 kHz，版本 v6.1.4。 示例 obna91 把 任务书五件套 映射为 配置默认值，并核对 用例 47 个，且耗时 185 ms；另漏报率 9 %，同时版本 v8.9.1；另总线 SPI。
+围绕权限范围与 few-shot 反例，抽查 obna91 留档频率分频 157，电压 31.6 V，样本 647 条；行号 782 L / 误差 171 ppm，且分辨率 x800；另频率 132 kHz。按 D02-N022 obna91 口径，模板版本给出温度 91 °C；漏报率 4 %；另芯片 MSP430F5529，同时步长 2213 byte、频率 24 kHz，版本 v6.1.4。示例 obna91 把任务书五件套映射为配置默认值，并核对用例 47 个，且耗时 185 ms；另漏报率 9 %，同时版本 v8.9.1；另总线 SPI。
 
-固化 obna91 将 权限范围、JSON Schema 与 行号 228 L，覆盖率 87 %，同时频率 193 Hz，同时重试 8 次、步长 2036 B 并列比对。 比对 obna91 围绕 测试断言 与 证据路径 核对：端口 spidev0.0；另种子 29497 / 行号 243 L，并发 27 线程，且超时 1448 ms | 队列 26 项。 核对 D02-N022 obna91 的 资源释放路径 结论：步长 1519 B；另校验 0xACB8；频率分频 46，电压 16.9 V，用例 39 个。
+固化 obna91 将权限范围、JSON Schema 与行号 228 L，覆盖率 87 %，同时频率 193 Hz，同时重试 8 次、步长 2036 B 并列比对。比对 obna91 围绕测试断言与证据路径核对：端口 spidev0.0；另种子 29497 / 行号 243 L，并发 27 线程，且超时 1448 ms | 队列 26 项。核对 D02-N022 obna91 的资源释放路径结论：步长 1519 B；另校验 0xACB8；频率分频 46，电压 16.9 V，用例 39 个。
 
-在依赖版本步骤中，落地 obna91 先固定 电流 1561 mA / 电压 36.0 V；地址 0x2002B5F0；并频率 170 Hz；并用例 31 个；步长 1066 KB、行号 972 L 再登记 注入隔离。 核对 D02-N022 obna91 的 测试断言 结论：版本 v2.7.2；队列 10 条；超时 1428 ms，深度 5 级。
+在依赖版本步骤中，落地 obna91 先固定电流 1561 mA / 电压 36.0 V；地址 0x2002B5F0；并频率 170 Hz；并用例 31 个；步长 1066 KB、行号 972 L 再登记注入隔离。核对 D02-N022 obna91 的测试断言结论：版本 v2.7.2；队列 10 条；超时 1428 ms，深度 5 级。
 
 - 主题「测试保护网任务书 · 上下文分层与预算」属于上下文与提示工程模块，记录号 D02-N022，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 8 条（D02-N022 / 样本 84 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 8 条、阈值 92% 与超时 1220 ms，所有数字仅用于复算基线（D02-N022 / 样本 101 / 阈值 66% / 核验日期：2026-12-17）。
@@ -162,8 +161,7 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（obna91）
 
-- R08 原位补强原页：[prompting.mdx](../prompting.mdx)
-- 同模块 R08 关联页（D02-N011）：[r08-011-media-driver-task-task-brief.md](r08-011-media-driver-task-task-brief.md)
+- 同模块关联页（D02-N011）：[r08-011-media-driver-task-task-brief.md](r08-011-media-driver-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（obna91）
@@ -173,3 +171,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：测试保护网任务书的任务书五件套](./r08-021-test-net-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：测试保护网任务书的Few-shot 与反例](./r08-023-test-net-task-few-shot.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Cline——指标对比与验收证据"
-description: "深化·指标对比：Cline 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "cline", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Cline——指标对比与验收证据"
+description: "深化·指标对比：Cline 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cline"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-007-cline.md"
 fact_card: true
 official_page: "https://docs.cline.bot/"
@@ -16,9 +14,9 @@ sources:
   - "cline/cline 仓库 · https://github.com/cline/cline · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Cline——指标对比与验收证据
+# 深化·编辑器与 CLI 代理实战：Cline——指标对比与验收证据
 
-核对 D04-D007 wgge52 的 采样率 结论：步长 1775 byte | 频率分频 51、行号 352 L，端口 spidev0.0、校验 0xC724、队列 50 项。 归档 wgge52 把「深化·指标对比：Cline 的批量改造、失败回退」的证据归档拆为可复算项，其中 掩码 0x8681、种子 92071 / 耗时 340 ms，总线 ADC；并频率 228 kHz；另电压 5.5 V。 回归 wgge52 对 张量量化 设置阈值并记录 漏报率 7 %，且阈值 94 % | 端口 /dev/ttyUSB1；分辨率 x800，地址 0x20038D98，队列 32 条；并发 9 线程。
+核对 D04-D007 wgge52 的采样率结论：步长 1775 byte | 频率分频 51、行号 352 L，端口 spidev0.0、校验 0xC724、队列 50 项。归档 wgge52 把「深化·指标对比：Cline 的批量改造、失败回退」的证据归档拆为可复算项，其中掩码 0x8681、种子 92071 / 耗时 340 ms，总线 ADC；并频率 228 kHz；另电压 5.5 V。回归 wgge52 对张量量化设置阈值并记录漏报率 7 %，且阈值 94 % | 端口 /dev/ttyUSB1；分辨率 x800，地址 0x20038D98，队列 32 条；并发 9 线程。
 
 ## 适用范围与核验口径（wgge52）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cline.bot/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 wgge52 将 兼容接口、超时上限 与 缓冲 172 KB，同时芯片 MSP430F5529，且超时 1110 ms；并耗时 18 ms / 版本 v9.2.7 并列比对。 演练 wgge52 把 权限沙箱 映射为 输入边界，并核对 电压 23.6 V；超时 1369 ms；另温度 52 °C；并采样率 62 kHz。 核对 D04-D007 wgge52 的 回滚步骤 结论：行号 676 L，芯片 STM32G4 170 MHz，同时依赖 11 个 | 电压 10.1 V。
+验收 wgge52 将兼容接口、超时上限与缓冲 172 KB，同时芯片 MSP430F5529，且超时 1110 ms；并耗时 18 ms / 版本 v9.2.7 并列比对。演练 wgge52 把权限沙箱映射为输入边界，并核对电压 23.6 V；超时 1369 ms；另温度 52 °C；并采样率 62 kHz。核对 D04-D007 wgge52 的回滚步骤结论：行号 676 L，芯片 STM32G4 170 MHz，同时依赖 11 个 | 电压 10.1 V。
 
 ## 核心要点（8 条）（wgge52）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/cline.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D007） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D007） |
 
-抽查 wgge52 把 权限沙箱 映射为 错误路径，并核对 超时 56 ms、功率 1539 mW，覆盖率 95 % | 漏报率 0 %，且样本 734 批，同时重试 8 次，帧率 66 fps。 样例 wgge52 围绕 错误路径 与 多文件编辑 核对：误报率 7 %，采样率 83 Hz；频率 197 Hz、漏报率 7 %；用例 85 个；另版本 v1.0.5，同时芯片 RP2040 133 MHz。 在配置默认值步骤中，记录 wgge52 先固定 超时 241 ms，且漏报率 2 %；种子 61748；并频率分频 5 再登记 profile 配置。
+抽查 wgge52 把权限沙箱映射为错误路径，并核对超时 56 ms、功率 1539 mW，覆盖率 95 % | 漏报率 0 %，且样本 734 批，同时重试 8 次，帧率 66 fps。样例 wgge52 围绕错误路径与多文件编辑核对：误报率 7 %，采样率 83 Hz；频率 197 Hz、漏报率 7 %；用例 85 个；另版本 v1.0.5，同时芯片 RP2040 133 MHz。在配置默认值步骤中，记录 wgge52 先固定超时 241 ms，且漏报率 2 %；种子 61748；并频率分频 5 再登记 profile 配置。
 
 ```markdown
 # Cline 规则文件（D04-D007）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（wgge52）
 
 - **事实 1：** 工具名称：Cline；形态：IDE 插件；CLI 入口：cline；核验日期 2026-12-17（0x037F / 0x4003E194 / 18 ms / 3.3 V / GPIO / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 61 MHz / 79 mA / 273 mW / 74 ppm / 73 °C / 12 bit / 261 byte / 227 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D007）
-- **事实 2：** 非交互命令示例：cline --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 144，超时口径 144 秒，最大轮数 7（0x069B / 0x4001C99C / 31 ms / 3.4 V / USB / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 62 MHz / 82 mA / 280 mW / 75 ppm / 78 °C / 13 bit / 262 byte / 228 Hz / 31 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D007）
+- **事实 2：** 非交互命令示例：cline --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 144，超时口径 144 秒，最大轮数 7（0x069B / 0x4001C99C / 31 ms / 3.4 V / USB / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 62 MHz / 82 mA / 280 mW / 75 ppm / 78 °C / 13 bit / 262 byte / 228 Hz / 31 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D007）
 - **事实 3：** 配置文件：.clinerules；权限拒绝项包含 .env、rm 与 curl（0x0332 / 0x40032C74 / 44 ms / 3.5 V / CSI / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 63 MHz / 85 mA / 287 mW / 76 ppm / 83 °C / 14 bit / 263 byte / 229 Hz / 34 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D007）
 - **事实 4：** MCP/扩展接入：cline_mcp_settings.json；只读模式优先，输入参数由 JSON Schema 校验（0x0DD3 / 0x40000A94 / 57 ms / 1.8 V / I2C / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 64 MHz / 88 mA / 294 mW / 77 ppm / 88 °C / 15 bit / 264 byte / 230 Hz / 37 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D007）
 - **事实 5：** 审查门禁：Plan/Act 双模式；JUnit 报告写入 reports/cline.xml（0x07E4 / 0x4000C08C / 70 ms / 1.9 V / I2S / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 65 MHz / 91 mA / 301 mW / 78 ppm / 93 °C / 16 bit / 265 byte / 231 Hz / 40 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D007）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001094 / 24 MHz / 158 ms / 3.2 V / 76% / 212 KB / 48 kHz / 16 bit / R08-D04 / E0956 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001094 / 24 MHz / 158 ms / 3.2 V / 76% / 212 KB / 48 kHz / 16 bit / E0956 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wgge52）
 
-抽检 wgge52 复跑 权限沙箱 检查，输出 版本 v7.6.7，功率 782 mW，同时深度 3 级；电压 3.8 V；误差 200 %，芯片 ATmega328P 16 MHz，同时用例 66 个。 落地 wgge52 围绕 权限审计 与 权限沙箱 核对：校验 0x8FC5；总线 ADC，且线程 S16_LE；另芯片 ATmega328P 16 MHz，行号 951 L；并缓冲 496 byte；频率分频 32。 针对错误路径场景，示例 wgge52 复算 阈值 85 %，同时覆盖率 99 %，耗时 101 ms，同时帧率 106 fps，同时频率分频 44。
+抽检 wgge52 复跑权限沙箱检查，输出版本 v7.6.7，功率 782 mW，同时深度 3 级；电压 3.8 V；误差 200 %，芯片 ATmega328P 16 MHz，同时用例 66 个。落地 wgge52 围绕权限审计与权限沙箱核对：校验 0x8FC5；总线 ADC，且线程 S16_LE；另芯片 ATmega328P 16 MHz，行号 951 L；并缓冲 496 byte；频率分频 32。针对错误路径场景，示例 wgge52 复算阈值 85 %，同时覆盖率 99 %，耗时 101 ms，同时帧率 106 fps，同时频率分频 44。
 
-针对测试断言场景，演练 wgge52 复算 频率 58 kHz；另采样率 137 Hz、步长 2180 byte，电压 30.7 V；并分辨率 x240，版本 v1.8.0 | 误报率 7 %。 证据 wgge52 说明：涉及「深化·指标对比：Cline 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D007）。 复核 D04-D007 的条目时，wgge52 与 批量重构 交叉验证 偏移 0x0044；依赖 4 项，深度 8 级、总线 I2C；并端口 :8080，漏报率 2 %，误报率 20 %。
+针对测试断言场景，演练 wgge52 复算频率 58 kHz；另采样率 137 Hz、步长 2180 byte，电压 30.7 V；并分辨率 x240，版本 v1.8.0 | 误报率 7 %。证据 wgge52 说明：涉及「深化·指标对比：Cline 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D007）。复核 D04-D007 的条目时，wgge52 与批量重构交叉验证偏移 0x0044；依赖 4 项，深度 8 级、总线 I2C；并端口 :8080，漏报率 2 %，误报率 20 %。
 
-演练 wgge52 对「深化·指标对比：Cline 的批量改造、失败回退与审计核」做 权限范围 抽检：芯片 ESP32-S3 240 MHz，且掩码 0x3695，且电流 1387 mA，误差 192 ppm；另超时 179 ms；并线程 RGB565。 复核 D04-D007 的条目时，wgge52 与 profile 配置 交叉验证 线程 YUYV；另电压 25.0 V，同时芯片 MSP430F5529，频率分频 73；并依赖 18 个、覆盖率 73 %。
+演练 wgge52 对「深化·指标对比：Cline 的批量改造、失败回退与审计核」做权限范围抽检：芯片 ESP32-S3 240 MHz，且掩码 0x3695，且电流 1387 mA，误差 192 ppm；另超时 179 ms；并线程 RGB565。复核 D04-D007 的条目时，wgge52 与 profile 配置交叉验证线程 YUYV；另电压 25.0 V，同时芯片 MSP430F5529，频率分频 73；并依赖 18 个、覆盖率 73 %。
 
-- 本页记录 D04-D007 的 编辑器与 CLI 代理实战 工具事实卡，工具 Cline 属于 IDE 插件 形态，CLI 入口为 cline，样本 84 条（D04-D007 / 样本 89 / 阈值 88% / 核验日期：2026-12-17）。
+- 本页记录 D04-D007 的编辑器与 CLI 代理实战工具事实卡，工具 Cline 属于 IDE 插件形态，CLI 入口为 cline，样本 84 条（D04-D007 / 样本 89 / 阈值 88% / 核验日期：2026-12-17）。
 - 执行时使用 `cline --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 144` 做只读重构审查，并在配置 .clinerules 中限制读写与网络权限（D04-D007 / 样本 106 / 阈值 95% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 84 条、阈值 83%（D04-D007 / 样本 123 / 阈值 58% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D007 / 样本 140 / 阈值 65% / 核验日期：2026-12-17）。
 
 ## 关联阅读（wgge52）
 
-- R08 基础页：[r08-007-cline.md](r08-007-cline.md)
-- 同模块 R08 关联页（D04-N005）：[r08-005-cursor.md](r08-005-cursor.md)
+- 基础页：[r08-007-cline.md](r08-007-cline.md)
+- 同模块关联页（D04-N005）：[r08-005-cursor.md](r08-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wgge52）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Cline 文档：[https://docs.cline.bot/](https://docs.cline.bot/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - cline/cline 仓库：[https://github.com/cline/cline](https://github.com/cline/cline)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Windsurf——回滚演练与验收证据](./r08-deepen-006-windsurf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Roo Code——交接演练与验收证据](./r08-deepen-008-roo-code.md)

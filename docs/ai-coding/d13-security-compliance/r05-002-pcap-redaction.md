@@ -1,9 +1,8 @@
 ---
 title: "LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存"
-description: "抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关）给出可执行命令…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r05", "安全、隐私与合规许可", "新写", "lorawan", "topic/lorawan"]
+description: "抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关）给出可执行命令…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存
 
-「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D13-new-002）。 本页按 抓包脱敏与保存 组织：验收命令为 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，通过标准为「脱敏副本 0 命中敏感模式」，核验日期 2026-12-16；算例口径 种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。
+「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D13-new-002）。本页按抓包脱敏与保存组织：验收命令为 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，通过标准为「脱敏副本 0 命中敏感模式」，核验日期 2026-12-16；算例口径种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。
 
 ## 输入与约束锚点：LoRa/LoRaWAN 入网与距离排错…（D13-new-002）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D13-new-002）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D13-new-002）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D13-new-002）
-- **事实 9：** 抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D13-new-002）
+- **事实 9：** 抓包文件中的凭据、MAC、IP、载荷脱敏与访问控制：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D13-new-002）
 - **事实 10：** 种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）（D13-new-002）
 
 ## 工程边界与上下文：LoRa/LoRaWAN 入网与距离排错…（D13-new-002）
 
-D13-new-002 记录的对象为 LoRa/LoRaWAN 入网与距离排错，主验证命令 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`；本文用 抓包脱敏与保存 组织事实、操作与反例，种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。（记录 S3338-3520/1） 操作时先读 Semtech SX1276 产品页 的版本与章节，再对照本地 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异。（记录 S3338-3520/2）
+D13-new-002 记录的对象为 LoRa/LoRaWAN 入网与距离排错，主验证命令 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`；本文用抓包脱敏与保存组织事实、操作与反例，种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。（记录 S3338-3520/1） 操作时先读 Semtech SX1276 产品页的版本与章节，再对照本地 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异。（记录 S3338-3520/2）
 
-记录 D13-new-002 的关键前提：原文件加密存储、限期保存，访问需审批并记录。（D13-new-002）；对应 S3338-3520 的证据文件。 在 D13-new-002 的核查（编号 S3338-3520）中，LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D13-new-002）。 现场记录要点：SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。（D13-new-002）；填写时附上 D13-new-002 与编号 S3338-3520。
+记录 D13-new-002 的关键前提：原文件加密存储、限期保存，访问需审批并记录。（D13-new-002）；对应 S3338-3520 的证据文件。在 D13-new-002 的核查（编号 S3338-3520）中，LoRa 符号时间 Tsym = 2^SF / BW：SF7 BW125 为 1.024 ms，SF12 BW125 为 32.768 ms。（D13-new-002）。现场记录要点：SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。（D13-new-002）；填写时附上 D13-new-002 与编号 S3338-3520。
 
-另一条可核验信息：LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D13-new-002）；它决定 LoRa/LoRaWAN 入网与距离排错 的排错顺序与回退点（D13-new-002 / S3338-3520）（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。 结合 LoRa/LoRaWAN 入网与距离排错 的现场条件，种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）（D13-new-002）；在 D13-new-002 中以 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 复验并登记 S3338-3520。 本页 S3338-3520 复算样例：0xBDEA（CRC16）、106 B 载荷、-78 dBm、8 s、858/578 token、USD 0.000951，记录于 D13-new-002。
+另一条可核验信息：LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D13-new-002）；它决定 LoRa/LoRaWAN 入网与距离排错的排错顺序与回退点（D13-new-002 / S3338-3520）（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。结合 LoRa/LoRaWAN 入网与距离排错的现场条件，种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）（D13-new-002）；在 D13-new-002 中以 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 复验并登记 S3338-3520。本页 S3338-3520 复算样例：0xBDEA（CRC16）、106 B 载荷、-78 dBm、8 s、858/578 token、USD 0.000951，记录于 D13-new-002。
 
-事实依据来自 Semtech SX1276 产品页 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。（记录 S3338-3520/3） 本页算例/预算口径：种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S3338-3520/4）
+事实依据来自 Semtech SX1276 产品页与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。（记录 S3338-3520/3） 本页算例/预算口径：种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S3338-3520/4）
 
-复核 D13-new-002 时逐字确认：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00（S3338-3520）。 结合 抓包脱敏与保存，SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；若与预期不符，按 S3338-3520 回到原始证据定位（D13-new-002）。 对 D13-new-002 而言，典型故障现象：上报距离只有 200 m，这是后续判定与回归的依据（S3338-3520）。 示例值核对行（D13-new-002 / S3338-3520）：106 B、CRC16=0xBDEA、-78 dBm、退避 8 s、token 858/578、费用 USD 0.000951。
+复核 D13-new-002 时逐字确认：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00（S3338-3520）。结合抓包脱敏与保存，SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；若与预期不符，按 S3338-3520 回到原始证据定位（D13-new-002）。对 D13-new-002 而言，典型故障现象：上报距离只有 200 m，这是后续判定与回归的依据（S3338-3520）。示例值核对行（D13-new-002 / S3338-3520）：106 B、CRC16=0xBDEA、-78 dBm、退避 8 s、token 858/578、费用 USD 0.000951。
 
-本页 D13-new-002 的讨论边界限定在 LoRa/LoRaWAN 入网与距离排错：不做无关 refactor，只围绕 抓包脱敏与保存 收集可验证证据，种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。（记录 S3338-3520/5） 示例值核对行（D13-new-002 / S3338-3520）：106 B、CRC16=0xBDEA、-78 dBm、退避 8 s、token 858/578、费用 USD 0.000951。 本页 D13-new-002 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S3338-3520/6）
+本页 D13-new-002 的讨论边界限定在 LoRa/LoRaWAN 入网与距离排错：不做无关 refactor，只围绕抓包脱敏与保存收集可验证证据，种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。（记录 S3338-3520/5） 示例值核对行（D13-new-002 / S3338-3520）：106 B、CRC16=0xBDEA、-78 dBm、退避 8 s、token 858/578、费用 USD 0.000951。本页 D13-new-002 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S3338-3520/6）
 
-在 D13-new-002 的核查（编号 S3338-3520）中，日志样例：I (1200) lorawan: JoinRequest DevEUI=... DevNonce=0x1A2B。 针对 抓包脱敏与保存 的落地：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)；把 D13-new-002 的判定结果写入 S3338-3520。 现场记录要点：BLE 配对 LTK 外泄；填写时附上 D13-new-002 与编号 S3338-3520。
+在 D13-new-002 的核查（编号 S3338-3520）中，日志样例：I (1200) lorawan: JoinRequest DevEUI=... DevNonce=0x1A2B。针对抓包脱敏与保存的落地：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)；把 D13-new-002 的判定结果写入 S3338-3520。现场记录要点：BLE 配对 LTK 外泄；填写时附上 D13-new-002 与编号 S3338-3520。
 
 ## 方法要点（8 条）（D13-new-002）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D13-new-002：对象 LoRa/LoRaWAN 入网与距离排错，方法 抓包脱敏与保存，验收命令 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。 本页输入标识 pcap-redaction，来源锚点 Semtech SX1276 产品页，算例/预算 种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951） 仅用于说明计算口径。 核验口径 D13-new-002：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D13-new-002：先执行 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 脱敏副本 0 命中敏感模式 与异常路径；保留 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D13-new-002）：脱敏副本 0 命中敏感模式；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D13-new-002）：直接把含凭据 pcap 发群/工单；次级风险 脱敏只改文件名。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951） 记录。 边界记录（D13-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D13-new-002）：下次重跑 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 的退出码/摘要，再决定是否修改配置或代码。记录 D13-new-002：对象 LoRa/LoRaWAN 入网与距离排错，方法抓包脱敏与保存，验收命令 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。本页输入标识 pcap-redaction，来源锚点 Semtech SX1276 产品页，算例/预算种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951） 仅用于说明计算口径。核验口径 D13-new-002：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D13-new-002：先执行 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖脱敏副本 0 命中敏感模式与异常路径；保留 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D13-new-002）：脱敏副本 0 命中敏感模式；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D13-new-002）：直接把含凭据 pcap 发群/工单；次级风险脱敏只改文件名。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951） 记录。边界记录（D13-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D13-new-002）：下次重跑 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D13-new-002）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 抓包脱敏与保存 的路径改写后执行，输出与版本需保存到证据目录（记录 D13-new-002）（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与抓包脱敏与保存的路径改写后执行，输出与版本需保存到证据目录（记录 D13-new-002）（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」）。
 
 ```bash
 tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization' -V | head -40
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D13-new-002）
 
-- **误区 1：** 把「直接把含凭据 pcap 发群/工单」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D13-new-002）。 纠正：脱敏只改文件名（记录 D13-new-002）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D13-new-002）。 纠正：未设置保留期限（记录 D13-new-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 脱敏只改文件名，必须保留失败输出与 diff（D13-new-002）。 纠正：BLE 配对 LTK 外泄（记录 D13-new-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951） 仅作口径说明，上板需仪器与环境记录（D13-new-002）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D13-new-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D13-new-002）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D13-new-002）。
+- **误区 1：** 把「直接把含凭据 pcap 发群/工单」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D13-new-002）。纠正：脱敏只改文件名（记录 D13-new-002）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D13-new-002）。纠正：未设置保留期限（记录 D13-new-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖脱敏只改文件名，必须保留失败输出与 diff（D13-new-002）。纠正：BLE 配对 LTK 外泄（记录 D13-new-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3338 示例：帧长 106 B、CRC16=0xBDEA、RSSI -78 dBm、退避 8 s、输入约 858 token/输出约 578 token（示例单价折算 USD 0.000951） 仅作口径说明，上板需仪器与环境记录（D13-new-002）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D13-new-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D13-new-002）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D13-new-002）。
 
 ## 验收检查清单（D13-new-002）
 
@@ -157,14 +156,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D13-new-002）
 - [ ] 连续 100 帧上报丢包 <2%（D13-new-002）
 - [ ] 已保存 `tshark -r in.pcap -Y 'mqtt.msgtype == 1 || http.authorization'…` 的原始输出、退出码与版本/日期（2026-12-16…（D13-new-002）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D13-new-002）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D13-new-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D13-new-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D13-new-002）
 
 ## 参考与互链（D13-new-002）
 
-- R05 配套深化页：[r05-deepen-002-pcap-redaction-mcp-perm.md](r05-deepen-002-pcap-redaction-mcp-perm.md)
-- R05 原位补强原页：[r01-007-logs-audit.md](r01-007-logs-audit.md)
+- 配套深化页：[r05-deepen-002-pcap-redaction-mcp-perm.md](r05-deepen-002-pcap-redaction-mcp-perm.md)
 - 同模块关联：[r05-003-firmware-egress-control.md](r05-003-firmware-egress-control.md)
 - 跨模块阅读 D16：[r05-001-team-network-debug-spec.md](../d16-team-governance/r05-001-team-network-debug-spec.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D13-new-002）
 
-以下来源用于「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」R05 口径核对（记录 D13-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「LoRa/LoRaWAN 入网与距离排错场景下的抓包脱敏与保存」 口径核对（记录 D13-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-new-002）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-new-002）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-new-002）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-new-002）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D13-new-002）
+
+---
+
+**上一篇**：[密钥泄露应急分诊：BLE GATT 实战](./r05-001-secret-leak-triage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[固件/原理图外发控制——面向以太网 PHY的操作与验收](./r05-003-firmware-egress-control.md)

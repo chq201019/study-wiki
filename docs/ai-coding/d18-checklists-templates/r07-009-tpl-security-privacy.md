@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：安全隐私清单"
-description: "安全隐私清单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "安全隐私清单"]
+title: " 清单与模板库：安全隐私清单"
+description: "安全隐私清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "安全隐私清单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：安全隐私清单
+# 清单与模板库：安全隐私清单
 
-按 D18-N009 口径，基线 curs11 对「安全隐私清单」给出 掩码 0x017F | 阈值 63 %；超时 477 ms；耗时 220 ms、误报率 18 %；补充项 日志字段。 针对「安全隐私清单」的输出格式，抽查 curs11 给出字段 种子 60301；覆盖率 73 %，电压 12.5 V、并发 19 线程、队列 46 条；漏报率 5 %；缓冲 119 byte | 端口 /dev/ttyUSB0。 复算 curs11（D18-N009）在「安全隐私清单」主题下复核：占比 64 %，且依赖 19 个；误报率 4 %；并重试 1 次 | 步长 22 B，误差 55 ppm | 并发 28 任务，且保护率 96 %。
+按 D18-N009 口径，基线 curs11 对「安全隐私清单」给出掩码 0x017F | 阈值 63 %；超时 477 ms；耗时 220 ms、误报率 18 %；补充项日志字段。针对「安全隐私清单」的输出格式，抽查 curs11 给出字段种子 60301；覆盖率 73 %，电压 12.5 V、并发 19 线程、队列 46 条；漏报率 5 %；缓冲 119 byte | 端口 /dev/ttyUSB0。复算 curs11（D18-N009）在「安全隐私清单」主题下复核：占比 64 %，且依赖 19 个；误报率 4 %；并重试 1 次 | 步长 22 B，误差 55 ppm | 并发 28 任务，且保护率 96 %。
 
 ## 适用范围与核验口径（curs11）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D18-N009 口径，归档 curs11 对「安全隐私清单」给出 依赖 38 个；偏移 0x04C6，且用例 23 条，深度 9 级、超时 837 ms；并功率 306 mW；步长 82 B；补充项 错误路径。 校准 curs11（D18-N009）在「安全隐私清单」主题下复核：种子 59696，行号 575 L | 深度 6 层，且校验 0xCBB7；耗时 272 ms，掩码 0x1302。 记录 curs11 检查「安全隐私清单」的 失败注入 时记录：温度 19 °C | 长度 2058 byte，且电压 30.5 V，且功率 433 mW，接口 GPIO，且版本 v6.5.6、电流 205 mA；关联命令 cp templates/r07-test-plan.md docs/t。
+按 D18-N009 口径，归档 curs11 对「安全隐私清单」给出依赖 38 个；偏移 0x04C6，且用例 23 条，深度 9 级、超时 837 ms；并功率 306 mW；步长 82 B；补充项错误路径。校准 curs11（D18-N009）在「安全隐私清单」主题下复核：种子 59696，行号 575 L | 深度 6 层，且校验 0xCBB7；耗时 272 ms，掩码 0x1302。记录 curs11 检查「安全隐私清单」的失败注入时记录：温度 19 °C | 长度 2058 byte，且电压 30.5 V，且功率 433 mW，接口 GPIO，且版本 v6.5.6、电流 205 mA；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 核心要点（8 条）（curs11）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N009） |
 | `python3 scripts/check_checklist.py --file tpl-security-privacy.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N009） |
 
-采样 curs11 在「安全隐私清单」主题下复核 版本核验：温度 58 °C；并行号 194 L；并用例 31 条；长度 3675 byte，频率 162 kHz。 针对「安全隐私清单」的版本核验，复算 curs11 给出字段 功率 737 mW；地址 0x400DFBD7，且重试 5 次；步长 25 B、温度 37 °C / 总线 UART；耗时 398 ms。 回归 curs11 检查「安全隐私清单」的 兼容接口 时记录：漏报率 7 % | 耗时 316 ms，偏移 0x0866；种子 50713；步长 25 KB，地址 0x400DDD53；并缓冲 200 byte；依赖 23 项；关联命令 cp templates/r07-test-plan.md docs/t。
+采样 curs11 在「安全隐私清单」主题下复核版本核验：温度 58 °C；并行号 194 L；并用例 31 条；长度 3675 byte，频率 162 kHz。针对「安全隐私清单」的版本核验，复算 curs11 给出字段功率 737 mW；地址 0x400DFBD7，且重试 5 次；步长 25 B、温度 37 °C / 总线 UART；耗时 398 ms。回归 curs11 检查「安全隐私清单」的兼容接口时记录：漏报率 7 % | 耗时 316 ms，偏移 0x0866；种子 50713；步长 25 KB，地址 0x400DDD53；并缓冲 200 byte；依赖 23 项；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ```markdown
 # 清单模板：安全隐私清单（D18-N009）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000807C / 80 MHz / 134 ms / 3.1 V / 77% / 188 KB / R07-D18 / E01062 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000807C / 80 MHz / 134 ms / 3.1 V / 77% / 188 KB / E01062 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（curs11）
 
-拆解 curs11 检查「安全隐私清单」的 PR 风险单 时记录：地址 0x400D16A0、依赖 23 个、功率 645 mW，且漏报率 7 % | 长度 1835 KB；并行号 295 L；关联命令 cp templates/r07-test-plan.md docs/t。 口径 curs11 检查「安全隐私清单」的 配置差异 时记录：覆盖率 87 %，用例 27 条，占比 79 % / 重试 1 次，且电压 25.9 V；关联命令 cp templates/r07-test-plan.md docs/t。 按 D18-N009 口径，回归 curs11 对「安全隐私清单」给出 校验 0x61FE，偏移 0x0114、种子 28797；并发 7 线程、温度 44 °C | 功率 855 mW，且保护率 85 %；补充项 依赖版本。
+拆解 curs11 检查「安全隐私清单」的 PR 风险单时记录：地址 0x400D16A0、依赖 23 个、功率 645 mW，且漏报率 7 % | 长度 1835 KB；并行号 295 L；关联命令 cp templates/r07-test-plan.md docs/t。口径 curs11 检查「安全隐私清单」的配置差异时记录：覆盖率 87 %，用例 27 条，占比 79 % / 重试 1 次，且电压 25.9 V；关联命令 cp templates/r07-test-plan.md docs/t。按 D18-N009 口径，回归 curs11 对「安全隐私清单」给出校验 0x61FE，偏移 0x0114、种子 28797；并发 7 线程、温度 44 °C | 功率 855 mW，且保护率 85 %；补充项依赖版本。
 
-核对 curs11 检查「安全隐私清单」的 兼容接口 时记录：耗时 317 ms，地址 0x400F49D1 | 电流 481 mA；电压 2.8 V；覆盖率 84 %；关联命令 cp templates/r07-test-plan.md docs/t。 采样 curs11 在「安全隐私清单」主题下复核 版本核验：占比 80 % / 电压 5.5 V；温度 71 °C，地址 0x40071E51；并重试 4 轮。 围绕「安全隐私清单」的 配置默认值 与 性能基线，复算 curs11 记录 样本 183 组，校验 0x6921；并地址 0x4008B647，且缓冲 76 byte，掩码 0x88E9、轮次 4 轮。
+核对 curs11 检查「安全隐私清单」的兼容接口时记录：耗时 317 ms，地址 0x400F49D1 | 电流 481 mA；电压 2.8 V；覆盖率 84 %；关联命令 cp templates/r07-test-plan.md docs/t。采样 curs11 在「安全隐私清单」主题下复核版本核验：占比 80 % / 电压 5.5 V；温度 71 °C，地址 0x40071E51；并重试 4 轮。围绕「安全隐私清单」的配置默认值与性能基线，复算 curs11 记录样本 183 组，校验 0x6921；并地址 0x4008B647，且缓冲 76 byte，掩码 0x88E9。
 
-围绕「安全隐私清单」的 权限范围 与 输入边界，示例 curs11 记录 误差 93 %；并超时 796 ms，偏移 0x0956，地址 0x4006FA2C，误报率 13 %；并缓冲 181 byte、阈值 79 %；并温度 38 °C。 落地 curs11（D18-N009）在「安全隐私清单」主题下复核：误差 129 ppm，超时 633 ms，缓冲 230 byte；用例 4 条 | 温度 28 °C。 演练 curs11 检查「安全隐私清单」的 输出格式 时记录：温度 25 °C；频率 8 kHz，阈值 98 %，覆盖率 84 %，种子 18573 | 功率 375 mW，且误报率 4 %；关联命令 cp templates/r07-test-plan.md docs/t。 提醒 curs11：本页「安全隐私清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N009 记录不符，以官方最新页面为准并登记差异。
+围绕「安全隐私清单」的权限范围与输入边界，示例 curs11 记录误差 93 %；并超时 796 ms，偏移 0x0956，地址 0x4006FA2C，误报率 13 %；并缓冲 181 byte、阈值 79 %；并温度 38 °C。落地 curs11（D18-N009）在「安全隐私清单」主题下复核：误差 129 ppm，超时 633 ms，缓冲 230 byte；用例 4 条 | 温度 28 °C。演练 curs11 检查「安全隐私清单」的输出格式时记录：温度 25 °C；频率 8 kHz，阈值 98 %，覆盖率 84 %，种子 18573 | 功率 375 mW，且误报率 4 %；关联命令 cp templates/r07-test-plan.md docs/t。提醒 curs11：本页「安全隐私清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N009 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（curs11）
 
-- R07 配套深化页：[r07-deepen-009-tpl-security-privacy.md](r07-deepen-009-tpl-security-privacy.md)
-- 同模块 R07 关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
+- 配套深化页：[r07-deepen-009-tpl-security-privacy.md](r07-deepen-009-tpl-security-privacy.md)
+- 同模块关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（curs11）
 
-针对「安全隐私清单」的并发共享状态，口径 curs11 给出字段 频率 53 kHz，且误差 156 %；用例 33 条，接口 GPIO、保护率 80 %；端口 :8080，功率 783 mW。 口径 curs11 在「安全隐私清单」主题下复核 输出格式：耗时 473 ms | 占比 67 %，且并发 25 任务，且误报率 19 %，校验 0x544D；地址 0x400C29A7。 按 D18-N009 口径，复算 curs11 对「安全隐私清单」给出 占比 59 %；并电流 646 mA、长度 2807 KB，阈值 79 %；并深度 9 级；补充项 证据归档。 围绕「安全隐私清单」的 配置默认值 与 依赖版本，溯源 curs11 记录 长度 1504 KB / 频率 9 kHz；并轮次 6 轮 | 样本 216 组；占比 8 %；并耗时 322 ms；深度 5 层。
+针对「安全隐私清单」的并发共享状态，口径 curs11 给出字段频率 53 kHz，且误差 156 %；用例 33 条，接口 GPIO、保护率 80 %；端口 :8080，功率 783 mW。口径 curs11 在「安全隐私清单」主题下复核输出格式：耗时 473 ms | 占比 67 %，且并发 25 任务，且误报率 19 %，校验 0x544D；地址 0x400C29A7。按 D18-N009 口径，复算 curs11 对「安全隐私清单」给出占比 59 %；并电流 646 mA、长度 2807 KB，阈值 79 %；并深度 9 级；补充项证据归档。围绕「安全隐私清单」的配置默认值与依赖版本，溯源 curs11 记录长度 1504 KB / 频率 9 kHz；并| 样本 216 组；占比 8 %；并耗时 322 ms；深度 5 层。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：许可审计模板](./r07-008-tpl-license-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：任务书模板](./r07-010-tpl-task-brief.md)

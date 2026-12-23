@@ -1,18 +1,16 @@
 ---
-title: "STM32L4/L4+ 错误码速查表：SPI 时钟过高/走线导致的误码（STM32L476VGT6 · R03-002）"
-description: "STM32L4/L4+ 错误码速查表：SPI 时钟过高/走线导致的误码；适用 STM32L476VGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L4/L4+ 错误码速查表：SPI 时钟过高/走线导致的误码（STM32L476VGT6）"
+description: "STM32L4/L4+ 错误码速查表：SPI 时钟过高/走线导致的误码；适用 STM32L476VGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-l4"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-l4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L476VGT6 / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4/L4+ 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 错误码速查表：SPI 时钟过高/走线导致的误码（STM32L476VGT6 · R03-002）
+# STM32L4/L4+ 错误码速查表：SPI 时钟过高/走线导致的误码（STM32L476VGT6）
 
-> **适用型号/版本**：STM32L4/L4+（代表：STM32L476VGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：STM32L4/L4+（代表：STM32L476VGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI 时钟过高/走线导致的误码｜典型错误与触发条件**：HAL_TIMEOUT（DMA/轮询超时）；HAL_SPI_ERROR_OVR（接收溢出未及时读）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **SPI 时钟过高/走线导致的误码｜状态与寄存器定位**：实板测试重点 HAL_SPI_ERROR_OVR（接收溢出未及时读） 与 HAL_SPI_ERROR_CRC（CRC 校验失败） 的状态/错误标志；SPI_DR、SPI_CR1 需回读；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）。
 5. **SPI 时钟过高/走线导致的误码｜电气与接线排查**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；NSS 软件管理时从机 CS 由 GPIO 控制，防止 MODF。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 时钟过高/走线导致的误码｜时钟/波特率/位定时复核**：SPI_CR2 与 HAL_SPI_Transmit_DMA() 相应的时钟源/分频/采样点按数据手册重算；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 时钟过高/走线导致的误码｜时钟/波特率/位定时复核**：SPI_CR2 与 HAL_SPI_Transmit_DMA 相应的时钟源/分频/采样点按数据手册重算；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 时钟过高/走线导致的误码｜中断/DMA/标志清除边界**：HAL_SPI_ERROR_CRC（CRC 校验失败）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 时钟过高/走线导致的误码｜四类总线错误交叉区分**：同页还需区分 I2C：HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）；UART：HAL_UART_ERROR_ORE（接收溢出）；CAN：HAL_CAN_ERROR_EPV（错误被动）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 时钟过高/走线导致的误码｜定位命令与日志**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；openocd -f interface/stlink.cfg -f target/stm32l4x.cfg；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · R03-002
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · 
  * 主题: SPI 时钟过高/走线导致的误码 | 适用: STM32L476VGT6 | SPI 模式 3 */
 #include "stm32l4xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,68 +85,68 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 STM32L4/L4+ 的「SPI 时钟过高/走线导致的误码」，先在实板或仿真中测试 HAL_SPI_ERROR_OVR（接收溢出未及时读），再对照 HAL_SPI_ERROR_CRC（CRC 校验失败） 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32L4/L4+ 的「SPI 时钟过高/走线导致的误码」，先在实板或仿真中测试 HAL_SPI_ERROR_OVR（接收溢出未及时读），再对照 HAL_SPI_ERROR_CRC（CRC 校验失败） 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_TIMEOUT（DMA/轮询超时）。
 - HAL_SPI_ERROR_OVR（接收溢出未及时读）。
 - HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）。
-- 复现边界：R03-002 的结论以 STM32CubeL4 v1.18.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeL4 v1.18.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeL4 v1.18.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 时钟过高/走线导致的误码」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（STM32L476VGT6）：围绕「SPI 时钟过高/走线导致的误码」在 HAL_SPI_ERROR_OVR（接收溢出未及时读） 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` 的输出，并查验 `SPI_SR` 的读回值。
-- 任务 B：以 HAL_SPI_ERROR_CRC（CRC 校验失败） 作交叉查验，对照 `SPI_DR` 与 `PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 HAL_SPI_ERROR_CRC（CRC 校验失败） 作交叉查验，对照 `SPI_DR` 与 `PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_OVR（接收溢出未及时读）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L476VGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 STM32L476VGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | STM32L4/L4+ | STM32L476VGT6
+#  复核命令单 | STM32L4/L4+ | STM32L476VGT6
 # 主题: SPI 时钟过高/走线导致的误码 | 总线: SPI | 焦点: HAL_SPI_ERROR_OVR（接收溢出未及时读）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；PB12–PB15（SPI2/TIM1_BKIN） | HAL_SPI_ERROR_OVR（接收溢出未及时读） / HAL_SPI_ERROR_CRC（CRC 校验失败） 复用与电平核对 | R03-002-P158 |
-| 寄存器与标志 | SPI_CR1 / SPI_SR | 示例地址 0x28；按 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册 读回 | R03-002-R101 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T599 |
-| 错误注入与恢复 | HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 12 ms；清标志后重试并记录波形 | R03-002-E605 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32L476VGT6；保留日志/抓包/寄存器读回 | R03-002-C371 |
+| 本页引脚组合 | PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；PB12–PB15（SPI2/TIM1_BKIN） | HAL_SPI_ERROR_OVR（接收溢出未及时读） / HAL_SPI_ERROR_CRC（CRC 校验失败） 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR1 / SPI_SR | 示例地址 0x28；按 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_TIMEOUT（DMA/轮询超时） | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32L476VGT6；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） → SPI_CR1 → HAL_TIMEOUT（DMA/轮询超时） → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-stm32-l4-spi-3683；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x97 0xA5 0xCC 0xF6` | SPI 命令/回读字节比对 | R03-002-V076 |
-| V2 | `0x9F 0x6E 0x9B 0x13 0x77` | SPI 命令/回读字节比对 | R03-002-V034 |
-| V3 | `0x9F 0x70 0x1B 0xB0 0x34` | SPI 命令/回读字节比对 | R03-002-V686 |
-| V4 | `0x9F 0x4B 0x65 0xED 0x0B` | SPI 命令/回读字节比对 | R03-002-V684 |
-| V5 | `0x9F 0x08 0x44 0x9F 0x1F` | SPI 命令/回读字节比对 | R03-002-V669 |
-| V6 | `0x9F 0xE2 0x9C 0xB1 0x78` | SPI 命令/回读字节比对 | R03-002-V982 |
-| V7 | `0x9F 0x0F 0xF2 0x72 0x79` | SPI 命令/回读字节比对 | R03-002-V341 |
-| V8 | `0x9F 0x0B 0xD1 0x96 0x1F` | SPI 命令/回读字节比对 | R03-002-V268 |
+| V1 | `0x9F 0x97 0xA5 0xCC 0xF6` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x6E 0x9B 0x13 0x77` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x70 0x1B 0xB0 0x34` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x4B 0x65 0xED 0x0B` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x08 0x44 0x9F 0x1F` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xE2 0x9C 0xB1 0x78` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x0F 0xF2 0x72 0x79` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x0B 0xD1 0x96 0x1F` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x28; SPEED=200000; BITRATE=250k; SAMPLE=80; TIMEOUT_MS=12
-echo 'R03-002 spi stm32-l4 866904'
+echo ' spi stm32-l4 866904'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-002 spi stm32-l4 866904'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-stm32-l4-error-003.md)
-- [上一轮同类速查表 R02](./r02-stm32-l4-error-002.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l4-error-003.md)
+- [上一轮同类速查表](./r02-stm32-l4-error-002.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 错误码速查表：SPI 片选 CS 错误与 MODF（STM32L476R](./r03-stm32-l4-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 错误码速查表：SPI 接收溢出 OVR 与数据丢失（STM32L431R](./r03-stm32-l4-error-003.md)

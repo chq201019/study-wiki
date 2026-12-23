@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：CI 回归门禁 的PRD 与验收标准"
-description: "CI 回归门禁 · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "ci", "prd"]
+title: "规格驱动：CI 回归门禁的PRD 与验收标准"
+description: "CI 回归门禁 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：CI 回归门禁 的PRD 与验收标准
+# 规格驱动：CI 回归门禁的PRD 与验收标准
 
-验收 zogl95：时钟 149 MHz，步长 61 B，总线 GPIO，电流 356 mA，偏移 0x58D9，阈值 91 %。 基线 zogl95：重试 1 轮；频率 460 kHz；电压 2.6 V；偏移 0x6125；超时 441 ms；主题 CI 回归门禁 · PRD 与验收标准。 示例 zogl95：时钟 80 MHz；阈值 88 %；总线 UART；频率 92 kHz；重试 6 轮。
+验收 zogl95：时钟 149 MHz，步长 61 B，总线 GPIO，电流 356 mA，偏移 0x58D9，阈值 91 %。基线 zogl95：重试 1 轮；频率 460 kHz；电压 2.6 V；偏移 0x6125；超时 441 ms；主题 CI 回归门禁 · PRD 与验收标准。示例 zogl95：时钟 80 MHz；阈值 88 %；总线 UART；频率 92 kHz；重试 6 轮。
 
 ## 适用范围与核验口径（zgkdzh）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 zogl95：电压 2.8 V；步长 17 KB；重试 1 轮；功率 686 mW；阈值 72 %；时钟 211 MHz。 口径 zogl95：总线 ADC、频率 63 kHz、功率 125 mW、温度 65 °C。 验收 zogl95：温度 33 °C、电流 593 mA、超时 218 ms、总线 GPIO。
+跟踪 zogl95：电压 2.8 V；步长 17 KB；重试 1 轮；功率 686 mW；阈值 72 %；时钟 211 MHz。口径 zogl95：总线 ADC、频率 63 kHz、功率 125 mW、温度 65 °C。验收 zogl95：温度 33 °C、电流 593 mA、超时 218 ms、总线 GPIO。
 
 ## 核心要点（8 条）（zgkdzh）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-021） |
 | `pytest -q -k ci_prd --junitxml=reports/ci-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-021） |
 
-记录 zogl95：步长 39 KB，电压 1.8 V，功率 654 mW，阈值 73 %。 对照 zogl95：总线 SPI；步长 61 B；校验 0x981E；接口 ADC。 示例 zogl95：阈值 60 %、校验 0x9B13、功率 608 mW、超时 418 ms、接口 PWM、温度 32 °C。
+记录 zogl95：步长 39 KB，电压 1.8 V，功率 654 mW，阈值 73 %。对照 zogl95：总线 SPI；步长 61 B；校验 0x981E；接口 ADC。示例 zogl95：阈值 60 %、校验 0x9B13、功率 608 mW、超时 418 ms、接口 PWM、温度 32 °C。
 
 ```markdown
 # 测试计划：CI 回归门禁 · PRD 与验收标准（D03-new-021）
@@ -139,27 +138,31 @@ def test_acceptance_ci_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 89% / 220 KB / R06-D03 / E0374 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000309C / 40 MHz / 166 ms / 3.4 V / 89% / 220 KB / E0374 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zgkdzh）
 
-样例 zogl95：样本 105 条，电压 2.1 V，接口 PWM，校验 0x046C，阈值 73 %，电流 527 mA。 核对 zogl95：掩码 0x9379；时钟 63 MHz；步长 10 KB；样本 44 份；重试 3 轮；偏移 0xA1C6。 记录 zogl95：偏移 0xA386、电流 705 mA、总线 DMA、样本 80 份、阈值 95 %、超时 522 ms；命令 pytest --collect-only -q。
+样例 zogl95：样本 105 条，电压 2.1 V，接口 PWM，校验 0x046C，阈值 73 %，电流 527 mA。核对 zogl95：掩码 0x9379；时钟 63 MHz；步长 10 KB；样本 44 份；重试 3 轮；偏移 0xA1C6。记录 zogl95：偏移 0xA386、电流 705 mA、总线 DMA、样本 80 份、阈值 95 %、超时 522 ms；命令 pytest --collect-only -q。
 
-配置 zogl95：偏移 0xA386、频率 57 kHz、功率 687 mW、电流 519 mA。 复核 zogl95：样本 92 条，掩码 0xA731，功率 195 mW，总线 I2C，时钟 212 MHz，电流 571 mA。 基线 zogl95：校验 0xCD9D；步长 15 KB；重试 7 轮；阈值 69 %；掩码 0x1E32；功率 349 mW。
+配置 zogl95：偏移 0xA386、频率 57 kHz、功率 687 mW、电流 519 mA。复核 zogl95：样本 92 条，掩码 0xA731，功率 195 mW，总线 I2C，时钟 212 MHz，电流 571 mA。基线 zogl95：校验 0xCD9D；步长 15 KB；重试 7 轮；阈值 69 %；掩码 0x1E32；功率 349 mW。
 
-验收 zogl95：总线 UART，电流 143 mA，步长 47 B，阈值 93 %，偏移 0x58D9，掩码 0xD55D。 归档 zogl95：掩码 0x9379，重试 7 轮，校验 0x981E，接口 I2C，温度 50 °C，频率 466 kHz。 示例 zogl95：校验 0xCD9D、重试 6 轮、步长 46 KB、超时 224 ms。 样例 zogl95：功率 768 mW；步长 16 KB；总线 CAN；温度 71 °C；接口 GPIO。 口径 zogl95：阈值 58 %；步长 48 KB；电压 1.8 V；温度 51 °C；功率 460 mW；接口 UART。
+验收 zogl95：总线 UART，电流 143 mA，步长 47 B，阈值 93 %，偏移 0x58D9，掩码 0xD55D。归档 zogl95：掩码 0x9379，重试 7 轮，校验 0x981E，接口 I2C，温度 50 °C，频率 466 kHz。示例 zogl95：校验 0xCD9D、重试 6 轮、步长 46 KB、超时 224 ms。样例 zogl95：功率 768 mW；步长 16 KB；总线 CAN；温度 71 °C；接口 GPIO。口径 zogl95：阈值 58 %；步长 48 KB；电压 1.8 V；温度 51 °C；功率 460 mW；接口 UART。
 
 ## 关联阅读（zgkdzh）
 
-- R06 配套深化页：[r06-deepen-021-ci-prd.md](r06-deepen-021-ci-prd.md)
-- 同模块 R06 关联页（D03-new-020）：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
+- 配套深化页：[r06-deepen-021-ci-prd.md](r06-deepen-021-ci-prd.md)
+- 同模块关联页（D03-new-020）：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zgkdzh）
 
-归档 zogl95：阈值 71 %，偏移 0x53CC，接口 DMA，样本 39 份。 对照 zogl95：校验 0xCD9D；电压 1.8 V；总线 ADC；频率 232 kHz；接口 I2C；步长 19 B。 对照 zogl95：步长 47 KB，时钟 61 MHz，掩码 0xA6CE，超时 224 ms，接口 PWM，样本 77 条。 口径 zogl95：超时 304 ms；偏移 0x53CC；电压 2.0 V；总线 UART；时钟 152 MHz；功率 430 mW。 提醒 zogl95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · PRD 与验收标准」记录不符以官方最新页面为准。 核对 zogl95：记录 D03-new-021 的主题为「CI 回归门禁 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+归档 zogl95：阈值 71 %，偏移 0x53CC，接口 DMA，样本 39 份。对照 zogl95：校验 0xCD9D；电压 1.8 V；总线 ADC；频率 232 kHz；接口 I2C；步长 19 B。对照 zogl95：步长 47 KB，时钟 61 MHz，掩码 0xA6CE，超时 224 ms，接口 PWM，样本 77 条。口径 zogl95：超时 304 ms；偏移 0x53CC；电压 2.0 V；总线 UART；时钟 152 MHz；功率 430 mW。提醒 zogl95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · PRD 与验收标准」记录不符以官方最新页面为准。核对 zogl95：记录 D03-new-021 的主题为「CI 回归门禁 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的测试计划与追踪](./r06-020-hil-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的ADR 决策记录](./r06-022-ci-adr.md)

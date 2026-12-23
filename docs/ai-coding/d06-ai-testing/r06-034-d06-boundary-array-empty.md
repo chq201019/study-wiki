@@ -1,9 +1,8 @@
 ---
-title: "边界值与等价类测试：空数组 的闭区间端点、字节宽度与资源上限"
-description: "边界值与等价类测试：空数组：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "boundary", "array"]
+title: "边界值与等价类测试：空数组的闭区间端点、字节宽度与资源上限"
+description: "边界值与等价类测试：空数组：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "array"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 边界值与等价类测试：空数组 的闭区间端点、字节宽度与资源上限
+# 边界值与等价类测试：空数组的闭区间端点、字节宽度与资源上限
 
-验收 kyhu88：偏移 0x37F3，时钟 137 MHz，超时 51 ms，阈值 68 %，重试 8 轮。 基线 kyhu88：电流 255 mA；校验 0xD9F8；总线 DMA；功率 441 mW；样本 101 份；接口 CAN；主题 边界值与等价类测试：空数组。 归档 kyhu88：时钟 87 MHz，频率 305 kHz，步长 56 B，接口 CAN。
+验收 kyhu88：偏移 0x37F3，时钟 137 MHz，超时 51 ms，阈值 68 %，重试 8 轮。基线 kyhu88：电流 255 mA；校验 0xD9F8；总线 DMA；功率 441 mW；样本 101 份；接口 CAN；主题边界值与等价类测试：空数组。归档 kyhu88：时钟 87 MHz，频率 305 kHz，步长 56 B，接口 CAN。
 
 ## 适用范围与核验口径（gzsiis）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 kyhu88：样本 54 份，时钟 221 MHz，超时 250 ms，总线 PWM，步长 64 KB。 记录 kyhu88：样本 107 份；时钟 112 MHz；超时 409 ms；偏移 0x6AFC；频率 644 kHz。 示例 kyhu88：掩码 0xAC19，总线 UART，频率 64 kHz，校验 0x1249。
+对照 kyhu88：样本 54 份，时钟 221 MHz，超时 250 ms，总线 PWM，步长 64 KB。记录 kyhu88：样本 107 份；时钟 112 MHz；超时 409 ms；偏移 0x6AFC；频率 644 kHz。示例 kyhu88：掩码 0xAC19，总线 UART，频率 64 kHz，校验 0x1249。
 
 ## 核心要点（8 条）（gzsiis）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k array_empty` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-034） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-034） |
 
-基线 kyhu88：电流 766 mA，功率 859 mW，样本 105 份，温度 78 °C，电压 3.3 V。 验收 kyhu88：总线 DMA；超时 466 ms；电流 643 mA；样本 108 组。 口径 kyhu88：超时 300 ms，温度 67 °C，接口 UART，偏移 0x6AFC，时钟 171 MHz。
+基线 kyhu88：电流 766 mA，功率 859 mW，样本 105 份，温度 78 °C，电压 3.3 V。验收 kyhu88：总线 DMA；超时 466 ms；电流 643 mA；样本 108 组。口径 kyhu88：超时 300 ms，温度 67 °C，接口 UART，偏移 0x6AFC，时钟 171 MHz。
 
 ```python
 # 空数组 边界值参数化（D06-new-034）
@@ -90,7 +89,7 @@ pytest -q -k array_empty -o junit_family=xunit2 --junitxml=reports/boundary-arra
 
 ## 可核验事实清单（10 条）（gzsiis）
 
-- **事实 1：** 记录 D06-new-034：空数组 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x0CD9 / 169 ms / 3.1 V / ADC / E0167 / 核验日期：2026-12-17）（D06-new-034）
+- **事实 1：** 记录 D06-new-034：空数组使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x0CD9 / 169 ms / 3.1 V / ADC / E0167 / 核验日期：2026-12-17）（D06-new-034）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「空数组」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B5D / 182 ms / 3.2 V / PWM / E0170 / 核验日期：2026-12-17）（D06-new-034）
 - **事实 3：** 失败模式：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x039A / 195 ms / 3.3 V / CAN / E0173 / 核验日期：2026-12-17）（D06-new-034）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x03B2 / 208 ms / 3.4 V / CAN / E0176 / 核验日期：2026-12-17）（D06-new-034）
@@ -138,31 +137,35 @@ pytest -q -k array_empty -o junit_family=xunit2 --junitxml=reports/boundary-arra
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008041 / 80 MHz / 75 ms / 3.1 V / 66% / 129 KB / R06-D06 / E0701 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008041 / 80 MHz / 75 ms / 3.1 V / 66% / 129 KB / E0701 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gzsiis）
 
-对照 kyhu88：阈值 90 %、功率 607 mW、偏移 0xA92F、样本 17 组。 对照 kyhu88：步长 28 KB，电流 359 mA，电压 1.8 V，掩码 0x821B，接口 DMA。 归档 kyhu88：时钟 82 MHz，接口 CAN，功率 484 mW，重试 1 轮；命令 ctest -R boundary --output-on-failure。
+对照 kyhu88：阈值 90 %、功率 607 mW、偏移 0xA92F、样本 17 组。对照 kyhu88：步长 28 KB，电流 359 mA，电压 1.8 V，掩码 0x821B，接口 DMA。归档 kyhu88：时钟 82 MHz，接口 CAN，功率 484 mW，重试 1 轮；命令 ctest -R boundary --output-on-failure。
 
-对照 kyhu88：校验 0xB3A6，阈值 71 %，偏移 0xA92F，重试 5 次，电压 2.3 V。 记录 kyhu88：重试 6 次，阈值 92 %，样本 103 条，超时 558 ms。 归档 kyhu88：接口 UART，偏移 0x5313，时钟 175 MHz，电压 2.2 V。
+对照 kyhu88：校验 0xB3A6，阈值 71 %，偏移 0xA92F，重试 5 次，电压 2.3 V。记录 kyhu88：重试 6 次，阈值 92 %，样本 103 条，超时 558 ms。归档 kyhu88：接口 UART，偏移 0x5313，时钟 175 MHz，电压 2.2 V。
 
-配置 kyhu88：时钟 132 MHz，温度 70 °C，接口 ADC，步长 38 B，重试 1 次，阈值 83 %。 复核 kyhu88：频率 575 kHz；电压 3.4 V；步长 28 KB；重试 6 次；功率 464 mW；掩码 0xACF2。 口径 kyhu88：总线 GPIO，温度 41 °C，电压 2.8 V，偏移 0x6AFC。 验收 kyhu88：步长 9 B，偏移 0x5313，总线 CAN，阈值 70 %，接口 DMA。 样例 kyhu88：步长 8 KB，接口 UART，偏移 0xA92F，功率 849 mW。
+配置 kyhu88：时钟 132 MHz，温度 70 °C，接口 ADC，步长 38 B，重试 1 次，阈值 83 %。复核 kyhu88：频率 575 kHz；电压 3.4 V；步长 28 KB；重试 6 次；功率 464 mW；掩码 0xACF2。口径 kyhu88：总线 GPIO，温度 41 °C，电压 2.8 V，偏移 0x6AFC。验收 kyhu88：步长 9 B，偏移 0x5313，总线 CAN，阈值 70 %，接口 DMA。样例 kyhu88：步长 8 KB，接口 UART，偏移 0xA92F，功率 849 mW。
 
 ## 关联阅读（gzsiis）
 
-- R06 配套深化页：[r06-deepen-034-d06-boundary-array-empty.md](r06-deepen-034-d06-boundary-array-empty.md)
-- 同模块 R06 关联页（D06-new-061）：[r06-061-d06-mutation-boundary-operator.md](r06-061-d06-mutation-boundary-operator.md)
+- 配套深化页：[r06-deepen-034-d06-boundary-array-empty.md](r06-deepen-034-d06-boundary-array-empty.md)
+- 同模块关联页（D06-new-061）：[r06-061-d06-mutation-boundary-operator.md](r06-061-d06-mutation-boundary-operator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 otb16：样本 50 条，阈值 95%，超时 421 ms，校验 0x0D41，PWM 总线 70 MHz，主题 边界值与等价类测试：空数组，核验日期 2026-12-17。 记录 otb16：样本 55 条，阈值 62%，超时 290 ms，校验 0x0CAF，ADC 总线 195 MHz，主题 边界值与等价类测试：空数组，核验日期 2026-12-17。 记录 otb16：样本 83 条，阈值 83%，超时 119 ms，校验 0x0613，SPI 总线 63 MHz，主题 边界值与等价类测试：空数组，核验日期 2026-12-17。 记录 otb16：样本 83 条，阈值 70%，超时 456 ms，校验 0x014C，I2C 总线 31 MHz，主题 边界值与等价类测试：空数组，核验日期 2026-12-17。 记录 otb16：样本 53 条，阈值 91%，超时 197 ms，校验 0x0E0E，UART 总线 137 MHz，主题 边界值与等价类测试：空数组，核验日期 2026-12-17。
+记录 otb16：样本 50 条，阈值 95%，超时 421 ms，校验 0x0D41，PWM 总线 70 MHz，主题边界值与等价类测试：空数组，核验日期 2026-12-17。记录 otb16：样本 55 条，阈值 62%，超时 290 ms，校验 0x0CAF，ADC 总线 195 MHz，主题边界值与等价类测试：空数组，核验日期 2026-12-17。记录 otb16：样本 83 条，阈值 83%，超时 119 ms，校验 0x0613，SPI 总线 63 MHz，主题边界值与等价类测试：空数组，核验日期 2026-12-17。记录 otb16：样本 83 条，阈值 70%，超时 456 ms，校验 0x014C，I2C 总线 31 MHz，主题边界值与等价类测试：空数组，核验日期 2026-12-17。记录 otb16：样本 53 条，阈值 91%，超时 197 ms，校验 0x0E0E，UART 总线 137 MHz，主题边界值与等价类测试：空数组，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（gzsiis）
 
-记录 kyhu88：功率 542 mW，偏移 0x5313，接口 CAN，频率 361 kHz，超时 262 ms，样本 103 份。 配置 kyhu88：电流 586 mA；超时 218 ms；样本 63 份；接口 UART。 核对 kyhu88：电流 687 mA，频率 68 kHz，偏移 0xA92F，掩码 0x821B，超时 191 ms，温度 53 °C。 示例 kyhu88：温度 67 °C，频率 396 kHz，接口 PWM，功率 113 mW。 提醒 kyhu88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：空数组」记录不符以官方最新页面为准。 核对 kyhu88：记录 D06-new-034 的主题为「边界值与等价类测试：空数组」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
+记录 kyhu88：功率 542 mW，偏移 0x5313，接口 CAN，频率 361 kHz，超时 262 ms，样本 103 份。配置 kyhu88：电流 586 mA；超时 218 ms；样本 63 份；接口 UART。核对 kyhu88：电流 687 mA，频率 68 kHz，偏移 0xA92F，掩码 0x821B，超时 191 ms，温度 53 °C。示例 kyhu88：温度 67 °C，频率 396 kHz，接口 PWM，功率 113 mW。提醒 kyhu88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：空数组」记录不符以官方最新页面为准。核对 kyhu88：记录 D06-new-034 的主题为「边界值与等价类测试：空数组」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试：字符串长度的闭区间端点、字节宽度与资源上限](./r06-033-d06-boundary-string-length.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试：MTU 尺寸的闭区间端点、字节宽度与资源上限](./r06-035-d06-boundary-mtu-size.md)

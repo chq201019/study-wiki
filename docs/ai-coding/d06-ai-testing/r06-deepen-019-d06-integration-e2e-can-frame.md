@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·CAN 帧收发 的 AI 生成测试审查与失败修复——响应只判状态"
-description: "集成与端到端测试生成·CAN 帧收发 的测试审查与失败修复（响应只判状态）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·CAN 帧收发的 AI 生成测试审查与失败修复——响应只判状态"
+description: "集成与端到端测试生成·CAN 帧收发的测试审查与失败修复（响应只判状态）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-019-d06-integration-e2e-can-frame.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q --junitxml=reports/integration.xml"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·CAN 帧收发 的 AI 生成测试审查与失败修复——响应只判状态
+# 集成与端到端测试生成·CAN 帧收发的 AI 生成测试审查与失败修复——响应只判状态
 
-样例 ivgs77：重试 5 轮，温度 51 °C，校验 0x5FAF，功率 312 mW，电压 2.2 V。 核对 ivgs77：电流 183 mA，阈值 95 %，功率 718 mW，电压 2.5 V；主题 集成与端到端测试生成·CAN 帧收发 的测试审查与失败修复响应只判状态。 对照 ivgs77：总线 I2C；阈值 60 %；电压 2.9 V；掩码 0xFC5B；样本 43 条；温度 27 °C。
+样例 ivgs77：重试 5 轮，温度 51 °C，校验 0x5FAF，功率 312 mW，电压 2.2 V。核对 ivgs77：电流 183 mA，阈值 95 %，功率 718 mW，电压 2.5 V；主题集成与端到端测试生成·CAN 帧收发的测试审查与失败修复响应只判状态。对照 ivgs77：总线 I2C；阈值 60 %；电压 2.9 V；掩码 0xFC5B；样本 43 条；温度 27 °C。
 
 ## 适用范围与核验口径（ndpzld）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ivgs77：温度 83 °C；重试 2 次；步长 26 B；掩码 0xFC5B；接口 PWM；电流 131 mA。 复核 ivgs77：偏移 0xDD08、重试 1 次、频率 724 kHz、电压 2.0 V、功率 293 mW。 对照 ivgs77：重试 2 次、时钟 179 MHz、掩码 0xAFC3、偏移 0x0ED7、温度 56 °C。
+基线 ivgs77：温度 83 °C；重试 2 次；步长 26 B；掩码 0xFC5B；接口 PWM；电流 131 mA。复核 ivgs77：偏移 0xDD08、重试 1 次、频率 724 kHz、电压 2.0 V、功率 293 mW。对照 ivgs77：重试 2 次、时钟 179 MHz、掩码 0xAFC3、偏移 0x0ED7、温度 56 °C。
 
 ## 核心要点（8 条）（ndpzld）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-019） |
 | `pytest -q -k can_frame --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-019） |
 
-验收 ivgs77：步长 36 B，电流 56 mA，电压 2.8 V，重试 1 轮，阈值 64 %，总线 I2C。 复核 ivgs77：偏移 0xDD08，温度 67 °C，重试 6 轮，样本 83 份。 示例 ivgs77：电流 767 mA；阈值 68 %；时钟 224 MHz；功率 72 mW；频率 290 kHz。
+验收 ivgs77：步长 36 B，电流 56 mA，电压 2.8 V，重试 1 轮，阈值 64 %，总线 I2C。复核 ivgs77：偏移 0xDD08，温度 67 °C，重试 6 轮，样本 83 份。示例 ivgs77：电流 767 mA；阈值 68 %；时钟 224 MHz；功率 72 mW；频率 290 kHz。
 
 ```python
 # AI 生成测试审查与修复（CAN 帧收发，问题：响应只判状态）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=70%, record=D06-deepen-019"
 
 ## 可核验事实清单（10 条）（ndpzld）
 
-- **事实 1：** 记录 D06-deepen-019：CAN 帧收发 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x0843 / 187 ms / 3.5 V / I2C / E0117 / 核验日期：2026-12-17）（D06-deepen-019）
+- **事实 1：** 记录 D06-deepen-019：CAN 帧收发使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x0843 / 187 ms / 3.5 V / I2C / E0117 / 核验日期：2026-12-17）（D06-deepen-019）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「CAN 帧收发」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0625 / 200 ms / 1.8 V / ADC / E0120 / 核验日期：2026-12-17）（D06-deepen-019）
 - **事实 3：** 失败模式：AI 生成测试出现「响应只判状态」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0E71 / 213 ms / 1.9 V / PWM / E0123 / 核验日期：2026-12-17）（D06-deepen-019）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0F65 / 226 ms / 2.0 V / SPI / E0126 / 核验日期：2026-12-17）（D06-deepen-019）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=70%, record=D06-deepen-019"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050EC / 56 MHz / 246 ms / 3.2 V / 62% / 300 KB / R06-D06 / E0977 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050EC / 56 MHz / 246 ms / 3.2 V / 62% / 300 KB / E0977 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ndpzld）
 
-样例 ivgs77：接口 I2C、样本 89 组、温度 90 °C、电流 370 mA。 复核 ivgs77：接口 CAN；掩码 0x379B；步长 15 KB；总线 DMA。 复核 ivgs77：时钟 131 MHz、功率 514 mW、样本 18 份、频率 350 kHz、偏移 0x8D15、电压 2.7 V；命令 pytest -q --junitxml=reports/integration.xml。
+样例 ivgs77：接口 I2C、样本 89 组、温度 90 °C、电流 370 mA。复核 ivgs77：接口 CAN；掩码 0x379B；步长 15 KB；总线 DMA。复核 ivgs77：时钟 131 MHz、功率 514 mW、样本 18 份、频率 350 kHz、偏移 0x8D15、电压 2.7 V；命令 pytest -q --junitxml=reports/integration.xml。
 
-跟踪 ivgs77：步长 26 B；电压 2.0 V；偏移 0x077D；样本 71 条；接口 GPIO。 口径 ivgs77：校验 0x3498，阈值 84 %，重试 4 轮，电流 161 mA。 对照 ivgs77：接口 I2C；校验 0x91F8；总线 CAN；重试 4 轮。
+跟踪 ivgs77：步长 26 B；电压 2.0 V；偏移 0x077D；样本 71 条；接口 GPIO。口径 ivgs77：校验 0x3498，阈值 84 %，重试 4 轮，电流 161 mA。对照 ivgs77：接口 I2C；校验 0x91F8；总线 CAN；重试 4 轮。
 
-跟踪 ivgs77：样本 99 份，频率 278 kHz，偏移 0x077D，功率 436 mW，电流 227 mA。 复核 ivgs77：接口 DMA；阈值 86 %；超时 130 ms；掩码 0xFC5B；步长 63 KB；频率 178 kHz。 记录 ivgs77：总线 PWM；频率 794 kHz；电流 279 mA；温度 77 °C；偏移 0x8D15；步长 27 KB。 配置 ivgs77：步长 27 B；接口 CAN；电流 693 mA；电压 1.8 V。 样例 ivgs77：温度 80 °C，偏移 0xFBAE，重试 4 次，阈值 88 %，超时 534 ms。
+跟踪 ivgs77：样本 99 份，频率 278 kHz，偏移 0x077D，功率 436 mW，电流 227 mA。复核 ivgs77：接口 DMA；阈值 86 %；超时 130 ms；掩码 0xFC5B；步长 63 KB；频率 178 kHz。记录 ivgs77：总线 PWM；频率 794 kHz；电流 279 mA；温度 77 °C；偏移 0x8D15；步长 27 KB。配置 ivgs77：步长 27 B；接口 CAN；电流 693 mA；电压 1.8 V。样例 ivgs77：温度 80 °C，偏移 0xFBAE，重试 4 次，阈值 88 %，超时 534 ms。
 
 ## 关联阅读（ndpzld）
 
-- R06 基础页：[r06-019-d06-integration-e2e-can-frame.md](r06-019-d06-integration-e2e-can-frame.md)
-- 同模块 R06 关联页（D06-new-044）：[r06-044-d06-tdd-pool-allocator.md](r06-044-d06-tdd-pool-allocator.md)
+- 基础页：[r06-019-d06-integration-e2e-can-frame.md](r06-019-d06-integration-e2e-can-frame.md)
+- 同模块关联页（D06-new-044）：[r06-044-d06-tdd-pool-allocator.md](r06-044-d06-tdd-pool-allocator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ndpzld）
 
-复核 ivgs77：超时 172 ms；重试 4 次；掩码 0xAFC3；校验 0x8171；步长 2 B；功率 549 mW。 配置 ivgs77：温度 94 °C，频率 538 kHz，时钟 35 MHz，接口 GPIO。 口径 ivgs77：重试 2 次；电流 635 mA；超时 213 ms；阈值 91 %。 对照 ivgs77：样本 17 份，校验 0x91F8，步长 61 KB，功率 193 mW，温度 79 °C。 提醒 ivgs77：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·CAN 帧收发 的测试审查与失败修复响应只判状态」记录不符以官方最新页面为准。 核对 ivgs77：记录 D06-deepen-019 的主题为「集成与端到端测试生成·CAN 帧收发 的测试审查与失败修复响应只判状态」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
+复核 ivgs77：超时 172 ms；重试 4 次；掩码 0xAFC3；校验 0x8171；步长 2 B；功率 549 mW。配置 ivgs77：温度 94 °C，频率 538 kHz，时钟 35 MHz，接口 GPIO。口径 ivgs77：重试 2 次；电流 635 mA；超时 213 ms；阈值 91 %。对照 ivgs77：样本 17 份，校验 0x91F8，步长 61 KB，功率 193 mW，温度 79 °C。提醒 ivgs77：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·CAN 帧收发的测试审查与失败修复响应只判状态」记录不符以官方最新页面为准。核对 ivgs77：记录 D06-deepen-019 的主题为「集成与端到端测试生成·CAN 帧收发的测试审查与失败修复响应只判状态」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·SPI Flash 读写擦除的 AI 生成测试审查与失败修复——服](./r06-deepen-018-d06-integration-e2e-spi-flash.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·看门狗复位流程的 AI 生成测试审查与失败修复——失败截图缺失](./r06-deepen-020-d06-integration-e2e-watchdog-reset.md)

@@ -1,15 +1,13 @@
 ---
-title: "RP2040 工具链命令速查表：RISC-V 构建（RP2350）（Adafruit Feather RP2040 · R01-008）"
-description: "RP2040 工具链命令速查表：RISC-V 构建（RP2350）；适用 Adafruit Feather RP2040 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040 工具链命令速查表：RISC-V 构建（RP2350）（Adafruit Feather RP2040）"
+description: "RP2040 工具链命令速查表：RISC-V 构建（RP2350）；适用 Adafruit Feather RP2040 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / Adafruit Feather RP2040 / pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# RP2040 工具链命令速查表：RISC-V 构建（RP2350）（Adafruit Feather RP2040 · R01-008）
+# RP2040 工具链命令速查表：RISC-V 构建（RP2350）（Adafruit Feather RP2040）
 
-> **适用型号/版本**：RP2040（代表型号：Adafruit Feather RP2040）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040（代表型号：Adafruit Feather RP2040）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ rm -rf build && cmake -B build -G Ninja -DPICO_BOARD=pico
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rp2040-toolchain-003](./r01-rp2040-toolchain-003.md)
+
+---
+
+**上一篇**：[RP2040 工具链命令速查表：MicroPython 文件操作（RP2040-Zero · R](./r01-rp2040-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 工具链命令速查表：复制到 RPI-RP2（RP2040 (Raspberry Pi](./r01-rp2040-toolchain-009.md)

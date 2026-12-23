@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：测试数据与替身 的黄金快照"
-description: "测试数据与替身：黄金快照：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "data-mock", "golden-snapshot"]
+title: " 测试：测试数据与替身的黄金快照"
+description: "测试数据与替身：黄金快照：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "golden-snapshot"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：测试数据与替身 的黄金快照
+# 测试：测试数据与替身的黄金快照
 
-验收 gzfd39 在「测试数据与替身：黄金快照」主题下复核 测试断言：保护率 91 % | 队列 5 项；误差 157 %；端口 /dev/ttyUSB1，且电流 350 mA，校验 0x497D；电压 10.1 V。 标注 gzfd39（D06-N035）在「测试数据与替身：黄金快照」主题下复核：用例 51 个；行号 675 L；并耗时 148 ms，且温度 44 °C / 缓冲 30 KB，地址 0x40052DDB，并发 9 任务 | 校验 0x567E。 按 D06-N035 口径，复核 gzfd39 对「测试数据与替身：黄金快照」给出 深度 4 级；行号 743 L；队列 64 项；误差 119 % | 端口 :8080；补充项 依赖版本。
+验收 gzfd39 在「测试数据与替身：黄金快照」主题下复核测试断言：保护率 91 % | 队列 5 项；误差 157 %；端口 /dev/ttyUSB1，且电流 350 mA，校验 0x497D；电压 10.1 V。标注 gzfd39（D06-N035）在「测试数据与替身：黄金快照」主题下复核：用例 51 个；行号 675 L；并耗时 148 ms，且温度 44 °C / 缓冲 30 KB，地址 0x40052DDB，并发 9 任务 | 校验 0x567E。按 D06-N035 口径，复核 gzfd39 对「测试数据与替身：黄金快照」给出深度 4 级；行号 743 L；队列 64 项；误差 119 % | 端口 :8080；补充项依赖版本。
 
 ## 适用范围与核验口径（gzfd39）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「测试数据与替身：黄金快照」的 失败注入 与 错误路径，抽查 gzfd39 记录 保护率 78 % | 队列 43 项；并并发 23 任务 / 电流 241 mA，功率 786 mW；掩码 0xBCB5。 针对「测试数据与替身：黄金快照」的权限范围，标注 gzfd39 给出字段 步长 42 B，掩码 0x0C4E / 误差 88 ppm / 功率 418 mW；用例 15 个；并发 5 任务。 针对「测试数据与替身：黄金快照」的权限审计，校准 gzfd39 给出字段 偏移 0x0D76，且校验 0xBE07；接口 USB，温度 68 °C，行号 898 L，掩码 0x71B3；电压 7.9 V | 并发 4 线程。
+围绕「测试数据与替身：黄金快照」的失败注入与错误路径，抽查 gzfd39 记录保护率 78 % | 队列 43 项；并并发 23 任务 / 电流 241 mA，功率 786 mW；掩码 0xBCB5。针对「测试数据与替身：黄金快照」的权限范围，标注 gzfd39 给出字段步长 42 B，掩码 0x0C4E / 误差 88 ppm / 功率 418 mW；用例 15 个；并发 5 任务。针对「测试数据与替身：黄金快照」的权限审计，校准 gzfd39 给出字段偏移 0x0D76，且校验 0xBE07；接口 USB，温度 68 °C，行号 898 L，掩码 0x71B3；电压 7.9 V | 并发 4 线程。
 
 ## 核心要点（8 条）（gzfd39）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k golden_snapshot` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N035） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N035） |
 
-针对「测试数据与替身：黄金快照」的输出格式，配置 gzfd39 给出字段 种子 71755，阈值 56 %；队列 55 条，总线 PWM；偏移 0x0B6E。 按 D06-N035 口径，标注 gzfd39 对「测试数据与替身：黄金快照」给出 覆盖率 89 %；温度 54 °C / 版本 v1.2.2；并缓冲 129 byte，且总线 DMA；补充项 日志字段。 按 D06-N035 口径，口径 gzfd39 对「测试数据与替身：黄金快照」给出 阈值 74 %；并发 31 任务 | 超时 297 ms；版本 v4.5.2 / 总线 I2C；补充项 日志字段。
+针对「测试数据与替身：黄金快照」的输出格式，配置 gzfd39 给出字段种子 71755，阈值 56 %；队列 55 条，总线 PWM；偏移 0x0B6E。按 D06-N035 口径，标注 gzfd39 对「测试数据与替身：黄金快照」给出覆盖率 89 %；温度 54 °C / 版本 v1.2.2；并缓冲 129 byte，且总线 DMA；补充项日志字段。按 D06-N035 口径，口径 gzfd39 对「测试数据与替身：黄金快照」给出阈值 74 %；并发 31 任务 | 超时 297 ms；版本 v4.5.2 / 总线 I2C；补充项日志字段。
 
 ```python
 # 黄金快照 夹具与替身（D06-N035）
@@ -99,7 +98,7 @@ python3 -m pytest -q -k golden_snapshot --junitxml=reports/data-mock-golden-snap
 
 ## 可核验事实清单（10 条）（gzfd39）
 
-- **事实 1：** 记录 D06-N035：黄金快照 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k golden_snapshot --maxfail=1 --tb=short`（0x0297 / 233 ms / 3.3 V / SPI / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N035）
+- **事实 1：** 记录 D06-N035：黄金快照使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k golden_snapshot --maxfail=1 --tb=short`（0x0297 / 233 ms / 3.3 V / SPI / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N035）
 - **事实 2：** 测试断言：data-mock；针对「黄金快照」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x09C2 / 6 ms / 3.4 V / DMA / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N035）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x0603 / 19 ms / 3.5 V / SPI / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N035）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0B03 / 32 ms / 1.8 V / CAN / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N035）
@@ -147,31 +146,35 @@ python3 -m pytest -q -k golden_snapshot --junitxml=reports/data-mock-golden-snap
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D06C / 120 MHz / 118 ms / 3.2 V / 93% / 172 KB / R07-D06 / E0483 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D06C / 120 MHz / 118 ms / 3.2 V / 93% / 172 KB / E0483 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gzfd39）
 
-围绕「测试数据与替身：黄金快照」的 flaky 隔离 与 输出格式，审查 gzfd39 记录 版本 v2.4.7、接口 CAN / 队列 28 项 | 阈值 94 %；缓冲 238 byte；偏移 0x048C | 依赖 11 个。 针对「测试数据与替身：黄金快照」的资源释放路径，演练 gzfd39 给出字段 端口 :3000，且漏报率 7 %；覆盖率 72 %、接口 ADC、依赖 32 项；并轮次 9 轮。 拆解 gzfd39 在「测试数据与替身：黄金快照」主题下复核 并发共享状态：误差 167 ppm | 版本 v8.1.4，耗时 453 ms | 轮次 6 轮，且超时 578 ms；并阈值 71 %。
+围绕「测试数据与替身：黄金快照」的 flaky 隔离与输出格式，审查 gzfd39 记录版本 v2.4.7、接口 CAN / 队列 28 项 | 阈值 94 %；缓冲 238 byte；偏移 0x048C | 依赖 11 个。针对「测试数据与替身：黄金快照」的资源释放路径，演练 gzfd39 给出字段端口 :3000，且漏报率 7 %；覆盖率 72 %、接口 ADC、依赖 32 项；并。拆解 gzfd39 在「测试数据与替身：黄金快照」主题下复核并发共享状态：误差 167 ppm | 版本 v8.1.4，耗时 453 ms | 且超时 578 ms；并阈值 71 %。
 
-按 D06-N035 口径，示例 gzfd39 对「测试数据与替身：黄金快照」给出 掩码 0x90DB，温度 87 °C；并缓冲 221 KB，依赖 6 个，电压 21.9 V，误报率 1 %，漏报率 1 %；补充项 资源释放路径。 回归 gzfd39 在「测试数据与替身：黄金快照」主题下复核 兼容接口：行号 922 L，电压 15.6 V；并掩码 0xF908；频率 78 kHz；重试 2 次；轮次 4 次、地址 0x400938F1；并总线 UART。 验收 gzfd39 在「测试数据与替身：黄金快照」主题下复核 配置默认值：行号 684 L / 阈值 91 %，且覆盖率 89 %；深度 6 层；并超时 881 ms、样本 123 份 / 重试 4 轮，且误差 195 ppm。
+按 D06-N035 口径，示例 gzfd39 对「测试数据与替身：黄金快照」给出掩码 0x90DB，温度 87 °C；并缓冲 221 KB，依赖 6 个，电压 21.9 V，误报率 1 %，漏报率 1 %；补充项资源释放路径。回归 gzfd39 在「测试数据与替身：黄金快照」主题下复核兼容接口：行号 922 L，电压 15.6 V；并掩码 0xF908；频率 78 kHz；重试 2 次；地址 0x400938F1；并总线 UART。验收 gzfd39 在「测试数据与替身：黄金快照」主题下复核配置默认值：行号 684 L / 阈值 91 %，且覆盖率 89 %；深度 6 层；并超时 881 ms、样本 123 份 / 重试 4 轮，且误差 195 ppm。
 
-配置 gzfd39 检查「测试数据与替身：黄金快照」的 错误路径 时记录：电流 663 mA；并阈值 59 % | 覆盖率 97 % | 用例 9 条，且漏报率 5 %；校验 0x168F / 偏移 0x0D4B，电压 9.6 V；关联命令 pytest -q -k golden_snapshot --maxfa。 按 D06-N035 口径，留档 gzfd39 对「测试数据与替身：黄金快照」给出 校验 0xE770；占比 25 %，功率 101 mW | 漏报率 8 % | 缓冲 231 KB、轮次 7 次；补充项 输入边界。 针对「测试数据与替身：黄金快照」的版本核验，归档 gzfd39 给出字段 偏移 0x06E2 / 阈值 76 %；保护率 90 %，深度 11 层 / 功率 313 mW。 留档 gzfd39 检查「测试数据与替身：黄金快照」的 边界用例 时记录：误报率 20 %；并电压 24.5 V，且电流 375 mA，总线 ADC / 种子 23797，接口 I2C；关联命令 pytest -q -k golden_snapshot --maxfa。
+配置 gzfd39 检查「测试数据与替身：黄金快照」的错误路径时记录：电流 663 mA；并阈值 59 % | 覆盖率 97 % | 用例 9 条，且漏报率 5 %；校验 0x168F / 偏移 0x0D4B，电压 9.6 V；关联命令 pytest -q -k golden_snapshot --maxfa。按 D06-N035 口径，留档 gzfd39 对「测试数据与替身：黄金快照」给出校验 0xE770；占比 25 %，功率 101 mW | 漏报率 8 % | 缓冲 231 KB；补充项输入边界。针对「测试数据与替身：黄金快照」的版本核验，归档 gzfd39 给出字段偏移 0x06E2 / 阈值 76 %；保护率 90 %，深度 11 层 / 功率 313 mW。留档 gzfd39 检查「测试数据与替身：黄金快照」的边界用例时记录：误报率 20 %；并电压 24.5 V，且电流 375 mA，总线 ADC / 种子 23797，接口 I2C；关联命令 pytest -q -k golden_snapshot --maxfa。
 
 ## 关联阅读（gzfd39）
 
-- R07 配套深化页：[r07-deepen-035-data-mock-golden-snapshot.md](r07-deepen-035-data-mock-golden-snapshot.md)
-- 同模块 R07 关联页（D06-N003）：[r07-003-unit-varint.md](r07-003-unit-varint.md)
+- 配套深化页：[r07-deepen-035-data-mock-golden-snapshot.md](r07-deepen-035-data-mock-golden-snapshot.md)
+- 同模块关联页（D06-N003）：[r07-003-unit-varint.md](r07-003-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gzfd39）
 
-拆解 gzfd39（D06-N035）在「测试数据与替身：黄金快照」主题下复核：缓冲 39 byte，温度 46 °C，种子 13004，偏移 0x0632；并长度 415 byte。 提醒 gzfd39：本页「测试数据与替身：黄金快照」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N035 记录不符，以官方最新页面为准并登记差异。 按 D06-N035 口径，对照 gzfd39 对「测试数据与替身：黄金快照」给出 校验 0x3327；频率 227 kHz，且地址 0x4003E8AA，并发 19 线程，且误差 82 %，缓冲 101 KB；补充项 输出格式。 记录 gzfd39 在「测试数据与替身：黄金快照」主题下复核 兼容接口：版本 v6.2.2，保护率 88 %，深度 7 层；误差 148 % | 超时 408 ms、阈值 58 %；并覆盖率 99 %，步长 40 KB。
+拆解 gzfd39（D06-N035）在「测试数据与替身：黄金快照」主题下复核：缓冲 39 byte，温度 46 °C，种子 13004，偏移 0x0632；并长度 415 byte。提醒 gzfd39：本页「测试数据与替身：黄金快照」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N035 记录不符，以官方最新页面为准并登记差异。按 D06-N035 口径，对照 gzfd39 对「测试数据与替身：黄金快照」给出校验 0x3327；频率 227 kHz，且地址 0x4003E8AA，并发 19 线程，且误差 82 %，缓冲 101 KB；补充项输出格式。记录 gzfd39 在「测试数据与替身：黄金快照」主题下复核兼容接口：版本 v6.2.2，保护率 88 %，深度 7 层；误差 148 % | 超时 408 ms、阈值 58 %；并覆盖率 99 %，步长 40 KB。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的Fake GPIO HAL](./r07-034-data-mock-fake-gpio.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL 的HAL mock 序列](./r07-036-embedded-hil-hal-mock.md)

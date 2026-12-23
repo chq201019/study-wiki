@@ -1,12 +1,10 @@
 ---
-title: "深化：清单与模板库：Flaky 排查单——R06 失败案例、复现验证与清单"
-description: "Flaky 排查单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "深化", "r06", "flaky", "deepen"]
+title: "深化：清单与模板库：Flaky 排查单—— 失败案例、复现验证与清单"
+description: "Flaky 排查单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "flaky"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d18-checklists-templates/r06-007-flaky-triage-template.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：清单与模板库：Flaky 排查单——R06 失败案例、复现验证与清单
+# 清单与模板库：Flaky 排查单—— 失败案例、复现验证与清单
 
-基线 nuky16：步长 14 B，重试 6 轮，样本 47 组，频率 241 kHz，超时 362 ms，掩码 0x045E。 样例 nuky16：掩码 0xCED0，偏移 0x8B4B，总线 GPIO，阈值 63 %；主题 Flaky 排查单。 示例 nuky16：时钟 47 MHz；重试 1 轮；样本 114 条；频率 86 kHz；总线 UART；步长 51 B。
+基线 nuky16：步长 14 B，重试 6 轮，样本 47 组，频率 241 kHz，超时 362 ms，掩码 0x045E。样例 nuky16：掩码 0xCED0，偏移 0x8B4B，总线 GPIO，阈值 63 %；主题 Flaky 排查单。示例 nuky16：时钟 47 MHz；重试 1 轮；样本 114 条；频率 86 kHz；总线 UART；步长 51 B。
 
 ## 适用范围与核验口径（riuodl）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 nuky16：重试 1 次、时钟 172 MHz、阈值 62 %、超时 307 ms、样本 74 条、总线 I2C。 核对 nuky16：电压 3.6 V；偏移 0x8B4B；步长 23 KB；功率 641 mW；频率 754 kHz；电流 636 mA。 配置 nuky16：校验 0xEE81；步长 26 B；接口 CAN；频率 380 kHz；偏移 0x463F。
+基线 nuky16：重试 1 次、时钟 172 MHz、阈值 62 %、超时 307 ms、样本 74 条、总线 I2C。核对 nuky16：电压 3.6 V；偏移 0x8B4B；步长 23 KB；功率 641 mW；频率 754 kHz；电流 636 mA。配置 nuky16：校验 0xEE81；步长 26 B；接口 CAN；频率 380 kHz；偏移 0x463F。
 
 ## 核心要点（8 条）（riuodl）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-deepen-007） |
 | `python3 scripts/check_checklist.py --file flaky-triage-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-deepen-007） |
 
-跟踪 nuky16：温度 60 °C、校验 0xB021、接口 DMA、电流 713 mA、阈值 58 %、样本 86 份。 对照 nuky16：超时 504 ms，时钟 203 MHz，电流 142 mA，重试 3 次。 记录 nuky16：偏移 0x2DAF、温度 35 °C、阈值 63 %、掩码 0xD808。
+跟踪 nuky16：温度 60 °C、校验 0xB021、接口 DMA、电流 713 mA、阈值 58 %、样本 86 份。对照 nuky16：超时 504 ms，时钟 203 MHz，电流 142 mA，重试 3 次。记录 nuky16：偏移 0x2DAF、温度 35 °C、阈值 63 %、掩码 0xD808。
 
 ```markdown
 # 清单模板：Flaky 排查单（D18-deepen-007）
@@ -139,27 +137,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080CB / 80 MHz / 213 ms / 3.1 V / 94% / 267 KB / R06-D18 / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080CB / 80 MHz / 213 ms / 3.1 V / 94% / 267 KB / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（riuodl）
 
-归档 nuky16：电流 673 mA、温度 37 °C、掩码 0x8173、步长 12 KB。 验收 nuky16：偏移 0x2DAF，校验 0xB021，电流 689 mA，步长 38 KB，样本 50 组，掩码 0x045E。 基线 nuky16：功率 767 mW，偏移 0x8B4B，样本 37 组，掩码 0xD808，校验 0x912F；命令 cp templates/test-plan.md docs/test-plan.md。
+归档 nuky16：电流 673 mA、温度 37 °C、掩码 0x8173、步长 12 KB。验收 nuky16：偏移 0x2DAF，校验 0xB021，电流 689 mA，步长 38 KB，样本 50 组，掩码 0x045E。基线 nuky16：功率 767 mW，偏移 0x8B4B，样本 37 组，掩码 0xD808，校验 0x912F；命令 cp templates/test-plan.md docs/test-plan.md。
 
-归档 nuky16：重试 5 轮、功率 115 mW、校验 0x2478、总线 SPI。 基线 nuky16：频率 558 kHz；电流 632 mA；温度 44 °C；总线 SPI；功率 751 mW；校验 0x217C。 配置 nuky16：超时 460 ms，电压 1.9 V，样本 89 组，电流 791 mA，频率 645 kHz，重试 3 轮。
+归档 nuky16：重试 5 轮、功率 115 mW、校验 0x2478、总线 SPI。基线 nuky16：频率 558 kHz；电流 632 mA；温度 44 °C；总线 SPI；功率 751 mW；校验 0x217C。配置 nuky16：超时 460 ms，电压 1.9 V，样本 89 组，电流 791 mA，频率 645 kHz，重试 3 轮。
 
-对照 nuky16：偏移 0x2DAF，电压 3.2 V，频率 732 kHz，阈值 89 %，超时 540 ms，步长 11 B。 样例 nuky16：偏移 0x2DAF；时钟 169 MHz；总线 DMA；温度 92 °C。 归档 nuky16：总线 GPIO；接口 I2C；偏移 0x930B；样本 50 份；超时 239 ms。 验收 nuky16：校验 0xEE81；功率 107 mW；电流 197 mA；样本 12 组；阈值 58 %；超时 585 ms。 示例 nuky16：重试 3 次；频率 86 kHz；校验 0x2478；温度 50 °C。
+对照 nuky16：偏移 0x2DAF，电压 3.2 V，频率 732 kHz，阈值 89 %，超时 540 ms，步长 11 B。样例 nuky16：偏移 0x2DAF；时钟 169 MHz；总线 DMA；温度 92 °C。归档 nuky16：总线 GPIO；接口 I2C；偏移 0x930B；样本 50 份；超时 239 ms。验收 nuky16：校验 0xEE81；功率 107 mW；电流 197 mA；样本 12 组；阈值 58 %；超时 585 ms。示例 nuky16：重试 3 次；频率 86 kHz；校验 0x2478；温度 50 °C。
 
 ## 关联阅读（riuodl）
 
-- R06 基础页：[r06-007-flaky-triage-template.md](r06-007-flaky-triage-template.md)
-- 同模块 R06 关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 基础页：[r06-007-flaky-triage-template.md](r06-007-flaky-triage-template.md)
+- 同模块关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（riuodl）
 
-对照 nuky16：掩码 0xCED0、总线 DMA、校验 0x2478、温度 20 °C、电压 1.8 V、步长 47 B。 验收 nuky16：步长 49 B、样本 29 组、阈值 93 %、频率 363 kHz、偏移 0x463F。 样例 nuky16：超时 494 ms；接口 I2C；时钟 89 MHz；重试 4 轮；总线 DMA。 对照 nuky16：频率 485 kHz；步长 7 B；阈值 58 %；总线 CAN。 提醒 nuky16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 排查单」记录不符以官方最新页面为准。 核对 nuky16：记录 D18-deepen-007 的主题为「Flaky 排查单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+对照 nuky16：掩码 0xCED0、总线 DMA、校验 0x2478、温度 20 °C、电压 1.8 V、步长 47 B。验收 nuky16：步长 49 B、样本 29 组、阈值 93 %、频率 363 kHz、偏移 0x463F。样例 nuky16：超时 494 ms；接口 I2C；时钟 89 MHz；重试 4 轮；总线 DMA。对照 nuky16：频率 485 kHz；步长 7 B；阈值 58 %；总线 CAN。提醒 nuky16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 排查单」记录不符以官方最新页面为准。核对 nuky16：记录 D18-deepen-007 的主题为「Flaky 排查单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：变异测试报告模板—— 失败案例、复现验证与清单](./r06-deepen-006-mutation-report-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：AI 审查清单—— 失败案例、复现验证与清单](./r06-deepen-008-ai-review-checklist.md)

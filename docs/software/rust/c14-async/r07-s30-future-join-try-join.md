@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s30：Future 组合器 join 与 try_join"
-description: "C14 异步编程 r07-s30：Future 组合器 join 与 try_join：Future 组合器 join 与 try_join（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 Future 组合器 join 与 try_join"
+description: "C14 异步编程 r07-s30：Future 组合器 join 与 try_join：Future 组合器 join 与 try_join（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s30：Future 组合器 join 与 try_join
+# C14 异步编程 Future 组合器 join 与 try_join
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s30｜主题：Future 组合器 join 与 try_join
 
@@ -47,7 +43,7 @@ verified_at: "2026-12-17"
 
 ### 要点 1：Future 组合器 join 与 try_join 的约束传递
 
-学习「Future 组合器 join 与 try_join」的「Future 组合，把「Future 组合器 join 与 try_join」代入场景再确认，器 join 与 try_join 的约束传递」部分，追踪「Future 组合器 join 与 try_join」所有权时，建议先预测结果再运行示例，梳理「Future 组合器 join 与 try_join」错误链时，用输出修正心智模型。调试「Future 组合器 join 与 try_join」时，把「Future 组合器 join 与 try_join」代入场景再确认，可用这条事实判断输出是否合理，复盘「Future 组合器 join 与 try_join」时，std 标准库不提供内置 block_on 执行器，拆解「Future 组合器 join 与 try_join」状态时，把「Future 组合器 join 与 try_join」代入场景再确认，追踪「Future 组合器 join 与 try_join」所有权时，最小执行器可用自定义 Waker ，验证「Future 组合器 join 与 try_join」前提时，在「Future 组合器 join 与 try_join」中也要按此检查，与循环 poll 实现，，这一点对「Future 组合器 join 与 try_join」同样关键，对「Future 组合器 join 与 try_join」的测试同样适用，适合实验与理解 Future 契约。围绕「Future 组合器 join 与 try_join」重构时，这一点对「Future 组合器 join 与 try_join」同样关键，先补测试再调整实现，讨论「Future 组合器 join 与 try_join」时，能避免引入新的边界问题。若把「Future 组合器 join 与 try_join」交给同伴复核，提示「Future 组合器 join 与 try_join」的实现，附上最小复现，在「Future 组合器 join 与 try_join」中也要按此检查，与预期输出比只贴结论更有帮助。
+学习「Future 组合器 join 与 try_join」的「Future 组合，把「Future 组合器 join 与 try_join」代入场景再确认，器 join 与 try_join 的约束传递」部分，追踪「Future 组合器 join 与 try_join」所有权时，建议先预测结果再运行示例，梳理「Future 组合器 join 与 try_join」错误链时，用输出修正心智模型。调试「Future 组合器 join 与 try_join」时，把「Future 组合器 join 与 try_join」代入场景再确认，可用这条事实判断输出是否合理，复盘「Future 组合器 join 与 try_join」时，std 标准库不提供内置 block_on 执行器，拆解「Future 组合器 join 与 try_join」状态时，把「Future 组合器 join 与 try_join」代入场景再确认，追踪「Future 组合器 join 与 try_join」所有权时，最小执行器可用自定义 Waker，验证「Future 组合器 join 与 try_join」前提时，在「Future 组合器 join 与 try_join」中也要按此检查，与循环 poll 实现，这一点对「Future 组合器 join 与 try_join」同样关键，对「Future 组合器 join 与 try_join」的测试同样适用，适合实验与理解 Future 契约。围绕「Future 组合器 join 与 try_join」重构时，这一点对「Future 组合器 join 与 try_join」同样关键，先补测试再调整实现，讨论「Future 组合器 join 与 try_join」时，能避免引入新的边界问题。若把「Future 组合器 join 与 try_join」交给同伴复核，提示「Future 组合器 join 与 try_join」的实现，附上最小复现，在「Future 组合器 join 与 try_join」中也要按此检查，与预期输出比只贴结论更有帮助。
 
 ### 要点 2：Future 组合器 join 与 try_join 的运行期代价
 
@@ -55,15 +51,15 @@ verified_at: "2026-12-17"
 
 ### 要点 3：Future 组合器 join 与 try_join 的工具链支撑
 
-学习「Future 组合器 join 与 try_join」时，放到「Future 组合器 join 与 try_join」里也要核对，把「Future 组合器 join 与 try_join 的工具链支撑」拆成输入、约束与输出，按「Future 组合器 join 与 try_join」的规则，逐项核对更容易发现偏差。从实现角度看「Future 组合器 join 与 try_join」，梳理「Future 组合器 join 与 try_join」错误链时，可以抓住这样一条事实，对照「Future 组合器 join 与 try_join」示例时，tokio::sync::Mutex 可跨 .await 持有守卫，围绕「Future 组合器 join 与 try_join」，放到「Future 组合器 join 与 try_join」里也要核对，拆解「Future 组合器 join 与 try_join」状态时，而 std::sync::MutexGuard 不满足 Send，，这一点对「Future 组合器 join 与 try_join」同样关键，与「Future 组合器 join 与 try_join」的规则对照，跨 await 持有时应改写或改用异步锁。把「Future 组合器 join 与 try_join」的代码模，这一点对「Future 组合器 join 与 try_join」同样关键，式整理成可搜索片段，提示「Future 组合器 join 与 try_join」的实现，团队遇到同类问题可直接复用。在「Future 组合器 join 与 try_join」的提交说明里写清，在「Future 组合器 join 与 try_join」中也要按此检查，修改动机、边界影响与验证命令，核对「Future 组合器 join 与 try_join」时，评审会更快。
+学习「Future 组合器 join 与 try_join」时，放到「Future 组合器 join 与 try_join」里也要核对，把「Future 组合器 join 与 try_join 的工具链支撑」拆成输入、约束与输出，按「Future 组合器 join 与 try_join」的规则，逐项核对更容易发现偏差。从实现角度看「Future 组合器 join 与 try_join」，梳理「Future 组合器 join 与 try_join」错误链时，可以抓住这样一条事实，对照「Future 组合器 join 与 try_join」示例时，tokio::sync::Mutex 可跨 .await 持有守卫，围绕「Future 组合器 join 与 try_join」，放到「Future 组合器 join 与 try_join」里也要核对，拆解「Future 组合器 join 与 try_join」状态时，而 std::sync::MutexGuard 不满足 Send，这一点对「Future 组合器 join 与 try_join」同样关键，与「Future 组合器 join 与 try_join」的规则对照，跨 await 持有时应改写或改用异步锁。把「Future 组合器 join 与 try_join」的代码模，这一点对「Future 组合器 join 与 try_join」同样关键，式整理成可搜索片段，提示「Future 组合器 join 与 try_join」的实现，团队遇到同类问题可直接复用。在「Future 组合器 join 与 try_join」的提交说明里写清，在「Future 组合器 join 与 try_join」中也要按此检查，修改动机、边界影响与验证命令，核对「Future 组合器 join 与 try_join」时，评审会更快。
 
 ### 要点 4：Future 组合器 join 与 try_join 的验证顺序
 
-对于「Future 组合器 join 与 try_join」的「Future 组合器 join 与 try_join 的验证顺序」，回到「Future 组合器 join 与 try_join」，先问数据归谁所有、借用到哪里结束，核对「Future 组合器 join 与 try_join」时，再讨论写法。「Future 组合器 join 与 try_join」不是孤立技巧，观察「Future 组合器 join 与 try_join」的行为，它遵循这样的规则，定位「Future 组合器 join 与 try_join」诊断时，Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，回到「Future 组合器 join 与 try_join」，把「Future 组合器 join 与 try_join」代入场景再确认，追踪「Future 组合器 join 与 try_join」所有权时，返回 Pending 时必须注册 Waker。在「Future 组合器 join 与 try_join」的实验中，这一点对「Future 组合器 join 与 try_join」同样关键，记录失败输入与修复 diff，结合「Future 组合器 join 与 try_join」，比只保留最终代码更有复习价值。对「Future 组合器 join 与 try_join」做代码走查时，复现「Future 组合器 join 与 try_join」失败时，检查是否存在未处理的 None、Err ，在「Future 组合器 join 与 try_join」中也要按此检查，或截断分支。
+对于「Future 组合器 join 与 try_join」的「Future 组合器 join 与 try_join 的验证顺序」，回到「Future 组合器 join 与 try_join」，先问数据归谁所有、借用到哪里结束，核对「Future 组合器 join 与 try_join」时，再讨论写法。「Future 组合器 join 与 try_join」不是孤立技巧，观察「Future 组合器 join 与 try_join」的行为，它遵循这样的规则，定位「Future 组合器 join 与 try_join」诊断时，Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，回到「Future 组合器 join 与 try_join」，把「Future 组合器 join 与 try_join」代入场景再确认，追踪「Future 组合器 join 与 try_join」所有权时，返回 Pending 时必须注册 Waker。在「Future 组合器 join 与 try_join」的实验中，这一点对「Future 组合器 join 与 try_join」同样关键，记录失败输入与修复 diff，结合「Future 组合器 join 与 try_join」，比只保留最终代码更有复习价值。对「Future 组合器 join 与 try_join」做代码走查时，复现「Future 组合器 join 与 try_join」失败时，检查是否存在未处理的 None、Err，在「Future 组合器 join 与 try_join」中也要按此检查，或截断分支。
 
 ### 要点 5：Future 组合器 join 与 try_join 的测试切口
 
-从「Future 组合器 join 与 try_join 的测试切，回到「Future 组合器 join 与 try_join」的验收清单，口」出发复盘「Future 组合器 join 与 try_join」，复现「Future 组合器 join 与 try_join」失败时，应能说出至少一个适用，回到「Future 组合器 join 与 try_join」的验收清单，与一个应避免的场景。理解「Future 组合器 join 与 try_join」时不能忽略，测试「Future 组合器 join 与 try_join」边界时，Future 跨线程 spawn 需要 Send + 'static，对照「Future 组合器 join 与 try_join」要点时，把「Future 组合器 join 与 try_join」代入场景再确认，核对「Future 组合器 join 与 try_join」时，若在 .await 期间持有 Rc&lt;T>，结合「Future 组合器 join 与 try_join」，在「Future 组合器 join 与 try_join」中也要按此检查，RefCell 借用或 std::sync::MutexGuard，回，把「Future 组合器 join 与 try_join」代入场景再确认，到「Future 组合器 join 与 try_join」的验收清单，生成的 Future 会变成 非 Send 并触发 E0277。把「Future 组合器 join 与 try_join」的结论放回，与「Future 组合器 join 与 try_join」的规则对照，真实输入规模再检查一次，迁移「Future 组合器 join 与 try_join」到项目时，避免只在小样例上成立。把「Future 组合器 join 与 try_join」的边界输入，把「Future 组合器 join 与 try_join」代入场景再确认，按空、满、超时、损坏四类归档，测试「Future 组合器 join 与 try_join」边界时，回归集会更完整。
+从「Future 组合器 join 与 try_join 的测试切，回到「Future 组合器 join 与 try_join」的验收清单，口」出发复盘「Future 组合器 join 与 try_join」，复现「Future 组合器 join 与 try_join」失败时，应能说出至少一个适用，回到「Future 组合器 join 与 try_join」的验收清单，与一个应避免的场景。理解「Future 组合器 join 与 try_join」时不能忽略，测试「Future 组合器 join 与 try_join」边界时，Future 跨线程 spawn 需要 Send + 'static，对照「Future 组合器 join 与 try_join」要点时，把「Future 组合器 join 与 try_join」代入场景再确认，核对「Future 组合器 join 与 try_join」时，若在 .await 期间持有 Rc&lt;T>，结合「Future 组合器 join 与 try_join」，在「Future 组合器 join 与 try_join」中也要按此检查，RefCell 借用或 std::sync::MutexGuard，回，把「Future 组合器 join 与 try_join」代入场景再确认，到「Future 组合器 join 与 try_join」的验收清单，生成的 Future 会变成非 Send 并触发 E0277。把「Future 组合器 join 与 try_join」的结论放回，与「Future 组合器 join 与 try_join」的规则对照，真实输入规模再检查一次，迁移「Future 组合器 join 与 try_join」到项目时，避免只在小样例上成立。把「Future 组合器 join 与 try_join」的边界输入，把「Future 组合器 join 与 try_join」代入场景再确认，按空、满、超时、损坏四类归档，测试「Future 组合器 join 与 try_join」边界时，回归集会更完整。
 
 ### 要点 6：Future 组合器 join 与 try_join 的版本差异
 
@@ -75,10 +71,10 @@ verified_at: "2026-12-17"
 
 ### 本节关键事实核对（Future 组合器 join 与 try_join）
 
-1. 规则摘要：在「Future 组合器 join 与 try_join」的练习中，tokio::sync::Semaphore::new(n) 分配 n 个许可，放到「Future 组合器 join 与 try_join」里也要核对，acquire().await 返回 SemaphorePermit，放到「Future 组合器 join 与 try_join」里也要核对，释放许可才允许后续任务继续，这条事实可直接用于代码评审与测试设计。
+1. 规则摘要：在「Future 组合器 join 与 try_join」的练习中，tokio::sync::Semaphore::new(n) 分配 n 个许可，放到「Future 组合器 join 与 try_join」里也要核对，acquire.await 返回 SemaphorePermit，放到「Future 组合器 join 与 try_join」里也要核对，释放许可才允许后续任务继续，这条事实可直接用于代码评审与测试设计。
 2. 源码视角：查看「Future 组合器 join 与 try_join」相关标准库或示例时注意async fn 返回实现 Future 的匿名类型，回到「Future 组合器 join 与 try_join」的验收清单，函数体在首次 poll 之前不，回到「Future 组合器 join 与 try_join」的验收清单，会执行任何语句，不要凭记忆假设行为。
 3. 文档对照：针对「Future 组合器 join 与 try_join」，官方文档与示例共同确认tokio::runtime::Builder 支持 new_current_thread 与 new_multi_thread，放到「Future 组合器 join 与 try_join」里也要核对，必须启用 enable_all 或对应 IO/time 驱动，在「Future 组合器 join 与 try_join」中也要按此检查，Runtime::block_on 驱动根 Future，迁移到项目前需再次核对版本。
-4. 事实核对：围绕「Future 组合器 join 与 try_join」，tokio::sync::mpsc::channel(cap) 是有界通道，在「Future 组合器 join 与 try_join」中也要按此检查，send().await 在满时等待容量，放到「Future 组合器 join 与 try_join」里也要核对，Receiver::recv 在全部发送端释放后返回 None，该结论已在 rustc 1.85.0 与 edition 2024 环境核对。
+4. 事实核对：围绕「Future 组合器 join 与 try_join」，tokio::sync::mpsc::channel(cap) 是有界通道，在「Future 组合器 join 与 try_join」中也要按此检查，send.await 在满时等待容量，放到「Future 组合器 join 与 try_join」里也要核对，Receiver::recv 在全部发送端释放后返回 None，该结论已在 rustc 1.85.0 与 edition 2024 环境核对。
 
 ## 示例与命令
 
@@ -163,13 +159,13 @@ cargo test --all-targets
 
 ## 常见坑与错误处理
 
-1. 在「Future 组合器 join 与 try_join」的评审中，出现：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成 非 Send 并导致 tokio::spawn 编译失败 通常说明实现者没有核对类型签名或运行期前提。
+1. 在「Future 组合器 join 与 try_join」的评审中，出现：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成非 Send 并导致 tokio::spawn 编译失败通常说明实现者没有核对类型签名或运行期前提。
 
-2. 练习「Future 组合器 join 与 try_join」时如果遇到：在 tokio::select 宏 分支中执行取消不安全的写操作，分支被丢弃时数据只写一半 建议对照官方文档逐项核对签名与约束。
+2. 练习「Future 组合器 join 与 try_join」时如果遇到：在 tokio::select 宏分支中执行取消不安全的写操作，分支被丢弃时数据只写一半建议对照官方文档逐项核对签名与约束。
 
-3. 「Future 组合器 join 与 try_join」上手阶段容易踩到：在异步锁内执行网络请求或长时间等待，降低并发吞吐 把失败样例与修复差异一起记入笔记更有效。
+3. 「Future 组合器 join 与 try_join」上手阶段容易踩到：在异步锁内执行网络请求或长时间等待，降低并发吞吐把失败样例与修复差异一起记入笔记更有效。
 
-4. 从「Future 组合器 join 与 try_join」的经验看，以下问题最容易被忽略：在异步任务中调用阻塞 IO 或长 sleep，卡住整个执行器线程 修复后记得补上自检步骤。
+4. 从「Future 组合器 join 与 try_join」的经验看，以下问题最容易被忽略：在异步任务中调用阻塞 IO 或长 sleep，卡住整个执行器线程修复后记得补上自检步骤。
 
 围绕「Future 组合器 join 与 try_join」的常见坑与编译错误，分析「Future 组合器 join 与 try_join」数据流时，先核对「Future 组合器 join 与 try_join」的诊断线索，围绕「Future 组合器 join 与 try_join」，再回到「Future 组合器 join 与 try_join」的构建，与「Future 组合器 join 与 try_join」的规则对照，与运行结果逐项排查。
 
@@ -235,3 +231,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，核对「Future 组合器 join 与 try_join」时，关于「Future 组合器 join 与 try_join」，分析「Future 组合器 join 与 try_join」数据流时，页首 sources 列出官方文档，这一点对「Future 组合器 join 与 try_join」同样关键，与标准库说明（核验日期 2026-12-17）；「Future 组合器 join 与 try_join」命令以 rustc 1.85 与 edition 2024 为准，核对「Future 组合器 join 与 try_join」时，核对「Future 组合器 join 与 try_join」的寄存器、引脚或时钟时，对照「Future 组合器 join 与 try_join」示例时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程异步串口与 IO 边界模型](./r07-s29-async-io-serial-boundary.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程调试案例：跨 await 持有非 Send 类型](./r07-s31-debug-non-send-across-await.md)

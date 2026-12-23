@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：集成/E2E 测试 的任务书五件套——R06 失败案例、复现验证与清单"
-description: "集成/E2E 测试 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "integration-e2e", "task-brief", "deepen"]
+title: "深化：提示工程：集成/E2E 测试的任务书五件套—— 失败案例、复现验证与清单"
+description: "集成/E2E 测试 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-006-integration-e2e-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OWASP LLM01 Prompt Injection · https://genai.owasp.org/llmrisk/llm01-prompt-injection/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：集成/E2E 测试 的任务书五件套——R06 失败案例、复现验证与清单
+# 提示工程：集成/E2E 测试的任务书五件套—— 失败案例、复现验证与清单
 
-基线 duxp18：功率 850 mW；重试 2 轮；偏移 0xD1B6；时钟 120 MHz；电流 110 mA；接口 I2C。 记录 duxp18：总线 CAN；时钟 53 MHz；超时 209 ms；阈值 60 %；主题 集成/E2E 测试 · 任务书五件套。 跟踪 duxp18：超时 546 ms，校验 0xBCAB，时钟 230 MHz，频率 79 kHz。
+基线 duxp18：功率 850 mW；重试 2 轮；偏移 0xD1B6；时钟 120 MHz；电流 110 mA；接口 I2C。记录 duxp18：总线 CAN；时钟 53 MHz；超时 209 ms；阈值 60 %；主题集成/E2E 测试 · 任务书五件套。跟踪 duxp18：超时 546 ms，校验 0xBCAB，时钟 230 MHz，频率 79 kHz。
 
 ## 适用范围与核验口径（qcrjss）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 duxp18：校验 0xF21F，温度 20 °C，超时 229 ms，接口 SPI，总线 UART，重试 2 轮。 示例 duxp18：样本 21 条；掩码 0x814F；温度 20 °C；接口 PWM。 对照 duxp18：温度 43 °C；阈值 83 %；重试 1 次；时钟 45 MHz；频率 243 kHz；样本 115 份。
+样例 duxp18：校验 0xF21F，温度 20 °C，超时 229 ms，接口 SPI，总线 UART，重试 2 轮。示例 duxp18：样本 21 条；掩码 0x814F；温度 20 °C；接口 PWM。对照 duxp18：温度 43 °C；阈值 83 %；重试 1 次；时钟 45 MHz；频率 243 kHz；样本 115 份。
 
 ## 核心要点（8 条）（qcrjss）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-006） |
 | `promptfoo eval -c eval_integration-e2e-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-006） |
 
-基线 duxp18：接口 DMA；超时 277 ms；阈值 79 %；功率 315 mW；掩码 0x2CE0；温度 67 °C。 验收 duxp18：频率 101 kHz，超时 471 ms，步长 16 KB，阈值 63 %，功率 570 mW，时钟 89 MHz。 归档 duxp18：阈值 90 %，重试 8 轮，超时 403 ms，电流 724 mA，时钟 189 MHz。
+基线 duxp18：接口 DMA；超时 277 ms；阈值 79 %；功率 315 mW；掩码 0x2CE0；温度 67 °C。验收 duxp18：频率 101 kHz，超时 471 ms，步长 16 KB，阈值 63 %，功率 570 mW，时钟 89 MHz。归档 duxp18：阈值 90 %，重试 8 轮，超时 403 ms，电流 724 mA，时钟 189 MHz。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 任务书五件套（D02-deepen-006）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003028 / 40 MHz / 50 ms / 3.4 V / 92% / 104 KB / R06-D02 / E0657 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003028 / 40 MHz / 50 ms / 3.4 V / 92% / 104 KB / E0657 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qcrjss）
 
-验收 duxp18：掩码 0x1A8A；重试 6 轮；功率 53 mW；接口 PWM；频率 34 kHz。 跟踪 duxp18：偏移 0xED87、重试 1 次、掩码 0xE5DE、样本 65 条、超时 514 ms、时钟 159 MHz。 验收 duxp18：频率 799 kHz，校验 0xBCAB，电压 2.1 V，超时 181 ms；命令 promptfoo eval -c promptfooconfig.yaml。
+验收 duxp18：掩码 0x1A8A；重试 6 轮；功率 53 mW；接口 PWM；频率 34 kHz。跟踪 duxp18：偏移 0xED87、重试 1 次、掩码 0xE5DE、样本 65 条、超时 514 ms、时钟 159 MHz。验收 duxp18：频率 799 kHz，校验 0xBCAB，电压 2.1 V，超时 181 ms；命令 promptfoo eval -c promptfooconfig.yaml。
 
-对照 duxp18：样本 39 条，温度 81 °C，接口 DMA，偏移 0x044B。 跟踪 duxp18：掩码 0x1A8A；偏移 0x1D52；电压 2.9 V；电流 478 mA；温度 44 °C。 核对 duxp18：时钟 168 MHz，功率 217 mW，步长 32 B，重试 3 轮，校验 0x392E。
+对照 duxp18：样本 39 条，温度 81 °C，接口 DMA，偏移 0x044B。跟踪 duxp18：掩码 0x1A8A；偏移 0x1D52；电压 2.9 V；电流 478 mA；温度 44 °C。核对 duxp18：时钟 168 MHz，功率 217 mW，步长 32 B，重试 3 轮，校验 0x392E。
 
-跟踪 duxp18：阈值 68 %；温度 78 °C；超时 288 ms；电压 2.9 V；频率 304 kHz。 对照 duxp18：时钟 118 MHz；阈值 93 %；功率 579 mW；偏移 0x044B；校验 0x392E；总线 DMA。 配置 duxp18：时钟 85 MHz，重试 3 轮，阈值 89 %，步长 25 KB，温度 61 °C，电流 370 mA。 跟踪 duxp18：接口 DMA，频率 81 kHz，重试 8 轮，样本 20 组，温度 25 °C，阈值 66 %。 对照 duxp18：电压 2.5 V；超时 55 ms；电流 894 mA；样本 23 组。
+跟踪 duxp18：阈值 68 %；温度 78 °C；超时 288 ms；电压 2.9 V；频率 304 kHz。对照 duxp18：时钟 118 MHz；阈值 93 %；功率 579 mW；偏移 0x044B；校验 0x392E；总线 DMA。配置 duxp18：时钟 85 MHz，重试 3 轮，阈值 89 %，步长 25 KB，温度 61 °C，电流 370 mA。跟踪 duxp18：接口 DMA，频率 81 kHz，重试 8 轮，样本 20 组，温度 25 °C，阈值 66 %。对照 duxp18：电压 2.5 V；超时 55 ms；电流 894 mA；样本 23 组。
 
 ## 关联阅读（qcrjss）
 
-- R06 基础页：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
-- 同模块 R06 关联页（D02-new-016）：[r06-016-embedded-hil-task-brief.md](r06-016-embedded-hil-task-brief.md)
+- 基础页：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
+- 同模块关联页（D02-new-016）：[r06-016-embedded-hil-task-brief.md](r06-016-embedded-hil-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qcrjss）
 
-核对 duxp18：温度 31 °C；总线 ADC；电压 3.4 V；校验 0x32CD。 验收 duxp18：超时 477 ms、阈值 75 %、频率 423 kHz、样本 116 份。 口径 duxp18：校验 0xF21F；温度 79 °C；阈值 82 %；电压 2.8 V。 复核 duxp18：样本 104 份；电压 2.0 V；功率 372 mW；阈值 62 %。 提醒 duxp18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 任务书五件套」记录不符以官方最新页面为准。 核对 duxp18：记录 D02-deepen-006 的主题为「集成/E2E 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+核对 duxp18：温度 31 °C；总线 ADC；电压 3.4 V；校验 0x32CD。验收 duxp18：超时 477 ms、阈值 75 %、频率 423 kHz、样本 116 份。口径 duxp18：校验 0xF21F；温度 79 °C；阈值 82 %；电压 2.8 V。复核 duxp18：样本 104 份；电压 2.0 V；功率 372 mW；阈值 62 %。提醒 duxp18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 任务书五件套」记录不符以官方最新页面为准。核对 duxp18：记录 D02-deepen-006 的主题为「集成/E2E 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-005-unit-test-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-007-integration-e2e-context-budget.md)

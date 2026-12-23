@@ -1,18 +1,16 @@
 ---
-title: "MSP430FR59xx 模块接线速查表：光敏/LDR 与 ADC 分压（MSP430FR5969 · R02-001）"
-description: "MSP430FR59xx 模块接线速查表：光敏/LDR 与 ADC 分压；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430FR59xx 模块接线速查表：光敏/LDR 与 ADC 分压（MSP430FR5969）"
+description: "MSP430FR59xx 模块接线速查表：光敏/LDR 与 ADC 分压；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/模块接线"
   - "series/msp430fr59"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "模块接线"
 series: "msp430fr59"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5969 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 模块接线速查表：光敏/LDR 与 ADC 分压（MSP430FR5969 · R02-001）
+# MSP430FR59xx 模块接线速查表：光敏/LDR 与 ADC 分压（MSP430FR5969）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **多模块引脚冲突规划 · 光敏/LDR 与 ADC 分压**：旋转编码器 EC11（P1.2/P1.3 或 Timer_A 捕获） 与 PWM 调光 LED（Timer_A CCR） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；FRAM 数据记录（免擦写/掉电保持） 与 I2C OLED（USCI_B0/B1） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **上电与复位行为查验（光敏/LDR 与 ADC 分压）**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；P2.0–P2.7（PORT2 中断/GPIO/外设） 等启动相关引脚勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **光敏/LDR 与 ADC 分压｜调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 msp430-objcopy -O ihex firmware.elf firmware.hex 核实目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 WDTCTL 设定与实测频率。
-11. **光敏/LDR 与 ADC 分压 / 迁移与替换模块复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+11. **光敏/LDR 与 ADC 分压 / 迁移与替换模块复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **来源与核验边界 · 光敏/LDR 与 ADC 分压**：核验日期 2026-12-16；依据 TI MSP430FR58xx/FR59xx/FR68xx/FR69xx Family User's Guide SLAU367 与 TI MSP430FR59xx FRAM Controller（FRCTL）与低功耗应用报告；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · MSP430FR5969 · R02-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · MSP430FR5969 · 
  * 主题: 光敏/LDR 与 ADC 分压 | 焦点: I2C OLED（USCI_B0/B1） */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -78,7 +76,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 MSP430FR59xx（MSP430FR5969）的「光敏/LDR 与 ADC 分压」时，把 I2C OLED（USCI_B0/B1） 作为入口、FRAM 数据记录（免擦写/掉电保持） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430FR59xx（MSP430FR5969）的「光敏/LDR 与 ADC 分压」时，把 I2C OLED（USCI_B0/B1） 作为入口、FRAM 数据记录（免擦写/掉电保持） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「光敏/LDR 与 ADC 分压」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（MSP430FR5969）：围绕「光敏/LDR 与 ADC 分压」在 I2C OLED（USCI_B0/B1） 上搭建最小测试，记录 `msp430-size firmware.elf` 的输出，并比对 `P2DIR...P4DIR/P4OUT/P4IN/P4REN/P4SEL` 的读回值。
-- 任务 B：以 FRAM 数据记录（免擦写/掉电保持） 作交叉排查，对照 `TA0CTL/TA0CCTL0–4/TA0R/TA0CCR0–4` 与 `USCI_A0/A1/B0/B1 向量` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 FRAM 数据记录（免擦写/掉电保持） 作交叉排查，对照 `TA0CTL/TA0CCTL0–4/TA0R/TA0CCR0–4` 与 `USCI_A0/A1/B0/B1 向量` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Timer_B 影子寄存器设置错导致 PWM 不更新」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'erase'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | MSP430FR59xx | MSP430FR5969
+#  复核命令单 | MSP430FR59xx | MSP430FR5969
 # 主题: 光敏/LDR 与 ADC 分压 | 焦点: I2C OLED（USCI_B0/B1）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-msp430fr59-wiring-002.md)
+- [相关速查表：（同系列同表型）](./r02-msp430fr59-wiring-002.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 工具链命令速查表：USB/串口设备权限排查（MSP-EXP430FR5](./r02-msp430fr59-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 模块接线速查表：1-Wire DS18B20 温度传感器（MSP430](./r02-msp430fr59-wiring-002.md)

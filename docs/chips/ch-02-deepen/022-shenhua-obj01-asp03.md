@@ -2,29 +2,26 @@
 title: "深化：ESP32：存储映射与Flash组织（实战）"
 description: "ESP32的存储映射与Flash组织：面向深化：ESP32：存储映射与Flash组织（实战）主题的可复现步骤、参数对照、排错与验收清单。"
 tags:
-  - round/r01
   - chips
   - ch-02
   - 基座与快速上手
 category: chips
-round: R01
 updated: 2026-12-16
-deepened_in: 第2层R01
 sources:
   - "Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)"
   - "Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM"
 ---
 
-# 深化：ESP32：存储映射与Flash组织（实战）
+# ESP32：存储映射与Flash组织（实战）
 
 > 结论先行：针对 **ESP32** 的 **存储映射与Flash组织**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：存储映射与Flash组织的结论与适用边界
 
-存储映射要区分 Flash、SRAM、外设寄存器和系统存储区，核对链接脚本、扇区大小、擦写粒度和启动别名映射，Bootloader 与应用程序必须避免地址重叠。 在「ESP32」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+存储映射要区分 Flash、SRAM、外设寄存器和系统存储区，核对链接脚本、扇区大小、擦写粒度和启动别名映射，Bootloader 与应用程序必须避免地址重叠。在「ESP32」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕ESP32做存储映射与Flash组织时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「存储映射与Flash组织」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
+围绕ESP32做存储映射与Flash组织时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「存储映射与Flash组织」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
 
 ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过程，注意参考电压、采样时间、分频系数、FIFO 深度与中断优先级之间的耦合。
 
@@ -66,7 +63,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证Xtensa LX6 双核 240MHz，避免单一测量工具带来误判。 特别要确认 `Xtensa LX6 双核 240MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证Xtensa LX6 双核 240MHz，避免单一测量工具带来误判。特别要确认 `Xtensa LX6 双核 240MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 低功耗设计要逐项关闭未用外设时钟与电源域，配置唤醒源并实测各睡眠模式电流，注意调试器连接和 GPIO 悬空会显著增加静态功耗。
 
@@ -94,7 +91,7 @@ idf.py -p /dev/ttyUSB0 flash monitor
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | ESP32 参数 | Xtensa LX6 双核 240MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 存储映射与Flash组织 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 存储映射与Flash组织实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -148,42 +145,46 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32 classic GPIO 矩阵：外部中断与边沿检测（进阶）](/docs/chips/r02-ch-02-deepen/r02-deepen-ch-02-009)
-
----
-
-### R03 独立深化页互链
-
-- [深化：ESP32 总线 DMA 与错误码：引脚占用与资源冲突（复盘）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-016)
+- [ESP32 classic GPIO 矩阵：外部中断与边沿检测（进阶）](/docs/chips/r02-ch-02-deepen/r02-deepen-ch-02-009)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-S3 ADC 与 LEDC/MCPWM：电池/温度监测（低功耗）](/docs/chips/r04-ch-02-deepen/r04-deepen-ch-02-005)
-
----
-
-### R05 独立深化页互链
-
-- [深化：ESP32-P4 高性能 MCU + 协处理器无线：PCB 天线/净空约束（安全）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-006)
+- [ESP32 总线 DMA 与错误码：引脚占用与资源冲突（复盘）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-016)
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32 classic 双核 FreeRTOS SMP：低功耗模式与唤醒源（低功耗）](/docs/chips/r06-ch-02-deepen/r06-deepen-ch-02-002)
-
----
-
-### R07 独立深化页互链
-
-- [深化：ESP-IDF LittleFS 移植：LittleFS/FATFS/SPIFFS 支持（长稳）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-003)
+- [ESP32-S3 ADC 与 LEDC/MCPWM：电池/温度监测（低功耗）](/docs/chips/r04-ch-02-deepen/r04-deepen-ch-02-005)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32：存储映射与Flash组织（实战）：GPU/DMA2D/2D 图形加速（量化）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-005)
+- [ESP32-P4 高性能 MCU + 协处理器无线：PCB 天线/净空约束（安全）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-006)
+
+---
+
+### 延伸阅读
+
+- [ESP32 classic 双核 FreeRTOS SMP：低功耗模式与唤醒源（低功耗）](/docs/chips/r06-ch-02-deepen/r06-deepen-ch-02-002)
+
+---
+
+### 延伸阅读
+
+- [ESP-IDF LittleFS 移植：LittleFS/FATFS/SPIFFS 支持（长稳）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-003)
+
+---
+
+### 延伸阅读
+
+- [ESP32：存储映射与Flash组织（实战）：GPU/DMA2D/2D 图形加速（量化）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-005)
+
+---
+
+**上一篇**：[021-shenhua-obj05-asp28](./021-shenhua-obj05-asp28.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[023-shenhua-obj10-asp07](./023-shenhua-obj10-asp07.md)

@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：AI 测试审查流程"
-description: "AI 测试审查流程：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "test"]
+description: "AI 测试审查流程：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -16,7 +15,7 @@ sources:
 
 # 团队流程与治理：AI 测试审查流程
 
-记录 oozr05：功率 323 mW；电压 2.4 V；超时 137 ms；掩码 0x8BC4；校验 0x107A。 验收 oozr05：频率 659 kHz，超时 470 ms，温度 87 °C，总线 CAN，步长 37 KB，校验 0xD038；主题 AI 测试审查流程。 复核 oozr05：总线 UART；步长 34 KB；样本 117 组；功率 438 mW。
+记录 oozr05：功率 323 mW；电压 2.4 V；超时 137 ms；掩码 0x8BC4；校验 0x107A。验收 oozr05：频率 659 kHz，超时 470 ms，温度 87 °C，总线 CAN，步长 37 KB，校验 0xD038；主题 AI 测试审查流程。复核 oozr05：总线 UART；步长 34 KB；样本 117 组；功率 438 mW。
 
 ## 适用范围与核验口径（xhtobs）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 oozr05：步长 8 B；电流 43 mA；超时 409 ms；温度 22 °C；阈值 56 %。 口径 oozr05：掩码 0xA610；阈值 66 %；电流 26 mA；功率 196 mW。 复核 oozr05：电压 1.9 V，掩码 0xB2F3，重试 2 次，功率 464 mW，超时 476 ms。
+口径 oozr05：步长 8 B；电流 43 mA；超时 409 ms；温度 22 °C；阈值 56 %。口径 oozr05：掩码 0xA610；阈值 66 %；电流 26 mA；功率 196 mW。复核 oozr05：电压 1.9 V，掩码 0xB2F3，重试 2 次，功率 464 mW，超时 476 ms。
 
 ## 核心要点（8 条）（xhtobs）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-009） |
 | `python3 scripts/check_governance.py --module test-review-process` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-009） |
 
-记录 oozr05：校验 0xA362；总线 I2C；接口 SPI；时钟 222 MHz；功率 504 mW。 记录 oozr05：频率 481 kHz，接口 I2C，温度 77 °C，电压 2.8 V，功率 730 mW，掩码 0x13D4。 验收 oozr05：时钟 189 MHz，样本 86 条，频率 411 kHz，校验 0x5E99。
+记录 oozr05：校验 0xA362；总线 I2C；接口 SPI；时钟 222 MHz；功率 504 mW。记录 oozr05：频率 481 kHz，接口 I2C，温度 77 °C，电压 2.8 V，功率 730 mW，掩码 0x13D4。验收 oozr05：时钟 189 MHz，样本 86 条，频率 411 kHz，校验 0x5E99。
 
 ```markdown
 # AGENTS.md（%s）
@@ -144,27 +143,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000408C / 48 MHz / 150 ms / 3.1 V / 71% / 204 KB / R06-D16 / E01021 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000408C / 48 MHz / 150 ms / 3.1 V / 71% / 204 KB / E01021 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xhtobs）
 
-对照 oozr05：阈值 71 %、频率 506 kHz、样本 43 组、温度 47 °C、时钟 179 MHz。 记录 oozr05：总线 UART，电压 2.5 V，样本 45 组，功率 668 mW。 样例 oozr05：重试 5 轮，校验 0x2C94，总线 GPIO，功率 516 mW，超时 73 ms，温度 55 °C；命令 pytest -q。
+对照 oozr05：阈值 71 %、频率 506 kHz、样本 43 组、温度 47 °C、时钟 179 MHz。记录 oozr05：总线 UART，电压 2.5 V，样本 45 组，功率 668 mW。样例 oozr05：重试 5 轮，校验 0x2C94，总线 GPIO，功率 516 mW，超时 73 ms，温度 55 °C；命令 pytest -q。
 
-验收 oozr05：掩码 0xA610；接口 DMA；功率 193 mW；样本 36 组；电流 660 mA。 验收 oozr05：阈值 82 %、重试 5 次、总线 I2C、样本 15 份、电流 724 mA、校验 0xD038。 配置 oozr05：阈值 91 %；时钟 77 MHz；总线 I2C；功率 500 mW；校验 0x107A。
+验收 oozr05：掩码 0xA610；接口 DMA；功率 193 mW；样本 36 组；电流 660 mA。验收 oozr05：阈值 82 %、重试 5 次、总线 I2C、样本 15 份、电流 724 mA、校验 0xD038。配置 oozr05：阈值 91 %；时钟 77 MHz；总线 I2C；功率 500 mW；校验 0x107A。
 
-跟踪 oozr05：功率 462 mW、校验 0x2C94、重试 1 轮、接口 UART。 口径 oozr05：电流 771 mA、功率 784 mW、样本 58 组、总线 CAN、掩码 0xB465、偏移 0x1719。 跟踪 oozr05：频率 69 kHz；接口 DMA；电流 83 mA；掩码 0x8BC4；校验 0x107A。 基线 oozr05：步长 42 KB；样本 112 条；电压 2.5 V；接口 GPIO；校验 0x107A。 对照 oozr05：阈值 62 %，时钟 61 MHz，重试 8 轮，频率 740 kHz，超时 94 ms。
+跟踪 oozr05：功率 462 mW、校验 0x2C94、重试 1 轮、接口 UART。口径 oozr05：电流 771 mA、功率 784 mW、样本 58 组、总线 CAN、掩码 0xB465、偏移 0x1719。跟踪 oozr05：频率 69 kHz；接口 DMA；电流 83 mA；掩码 0x8BC4；校验 0x107A。基线 oozr05：步长 42 KB；样本 112 条；电压 2.5 V；接口 GPIO；校验 0x107A。对照 oozr05：阈值 62 %，时钟 61 MHz，重试 8 轮，频率 740 kHz，超时 94 ms。
 
 ## 关联阅读（xhtobs）
 
-- R06 配套深化页：[r06-deepen-009-test-review-process.md](r06-deepen-009-test-review-process.md)
-- 同模块 R06 关联页（D16-new-002）：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
+- 配套深化页：[r06-deepen-009-test-review-process.md](r06-deepen-009-test-review-process.md)
+- 同模块关联页（D16-new-002）：[r06-002-task-decomposition.md](r06-002-task-decomposition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xhtobs）
 
-归档 oozr05：样本 99 条；温度 44 °C；重试 1 次；校验 0x5E99。 基线 oozr05：电流 765 mA，校验 0x2C94，超时 593 ms，重试 6 轮。 记录 oozr05：样本 90 份；阈值 77 %；频率 706 kHz；校验 0x5E99。 配置 oozr05：校验 0xA362；偏移 0x712E；功率 393 mW；掩码 0x8BC4；总线 I2C；重试 7 轮。 提醒 oozr05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 测试审查流程」记录不符以官方最新页面为准。 核对 oozr05：记录 D16-new-009 的主题为「AI 测试审查流程」，命令 pytest -q 的退出码与原始输出需一并归档。
+归档 oozr05：样本 99 条；温度 44 °C；重试 1 次；校验 0x5E99。基线 oozr05：电流 765 mA，校验 0x2C94，超时 593 ms，重试 6 轮。记录 oozr05：样本 90 份；阈值 77 %；频率 706 kHz；校验 0x5E99。配置 oozr05：校验 0xA362；偏移 0x712E；功率 393 mW；掩码 0x8BC4；总线 I2C；重试 7 轮。提醒 oozr05：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 测试审查流程」记录不符以官方最新页面为准。核对 oozr05：记录 D16-new-009 的主题为「AI 测试审查流程」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：Definition of Done](./r06-008-definition-of-done.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：事故复盘与交接](./r06-010-incident-handoff.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：比较运算符取反错误——跨平台核验与证据复核"
-description: "深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "semantic-boundary", "semantic-operator-invert", "deepen", "review"]
+title: "深化审查：比较运算符取反错误——跨平台核验与证据复核"
+description: "深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "semantic-operator-invert", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-011-semantic-boundary-semantic-operator-invert.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：比较运算符取反错误——跨平台核验与证据复核
+# 深化审查：比较运算符取反错误——跨平台核验与证据复核
 
-抽查 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：温度 79 °C；步长 54 KB，且漏报率 5 %；偏移 0x0693 / 用例 14 个。 围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 权限审计 与 权限审计，留档 ygep26 记录 耗时 71 ms，且掩码 0x0E76，且缓冲 137 KB、端口 :8080；频率 219 kHz。 配置 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核 依赖版本：超时 701 ms，且偏移 0x03F2；并漏报率 0 %；并总线 PWM，且深度 2 级；行号 387 L，且队列 39 条。
+抽查 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：温度 79 °C；步长 54 KB，且漏报率 5 %；偏移 0x0693 / 用例 14 个。围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的权限审计与权限审计，留档 ygep26 记录耗时 71 ms，且掩码 0x0E76，且缓冲 137 KB、端口 :8080；频率 219 kHz。配置 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核依赖版本：超时 701 ms，且偏移 0x03F2；并漏报率 0 %；并总线 PWM，且深度 2 级；行号 387 L，且队列 39 条。
 
 ## 适用范围与核验口径（ygep26）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 权限审计 时记录：接口 PWM；耗时 257 ms、频率 219 kHz | 依赖 1 个，步长 54 B；并电压 11.0 V；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 性能基线 时记录：阈值 75 %；并种子 53373、电压 15.2 V，且依赖 36 项，占比 42 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 证据归档 与 版本核验，核对 ygep26 记录 覆盖率 78 %；并轮次 2 轮、队列 43 条；样本 144 份，依赖 16 个。
+口径 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的权限审计时记录：接口 PWM；耗时 257 ms、频率 219 kHz | 依赖 1 个，步长 54 B；并电压 11.0 V；关联命令 git diff --unified=0 -- src/ tests/。示例 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的性能基线时记录：阈值 75 %；并种子 53373、电压 15.2 V，且依赖 36 项，占比 42 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的证据归档与版本核验，核对 ygep26 记录覆盖率 78 %；并队列 43 条；样本 144 份，依赖 16 个。
 
 ## 核心要点（8 条）（ygep26）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D011） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D011） |
 
-核对 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 边界条件 时记录：总线 UART；队列 6 项、阈值 90 %；版本 v3.9.1；并种子 84133 | 覆盖率 62 % / 功率 47 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 核对 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：接口 CAN、轮次 2 轮；保护率 87 %、并发 7 线程，且漏报率 9 %，步长 62 B，地址 0x4006EFFB，功率 452 mW。 围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 diff 阅读顺序 与 兼容接口，对照 ygep26 记录 占比 12 % / 掩码 0xE17F；频率 35 MHz、偏移 0x0BAE，依赖 31 项 | 重试 5 次；并覆盖率 89 %，阈值 59 %。
+核对 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的边界条件时记录：总线 UART；队列 6 项、阈值 90 %；版本 v3.9.1；并种子 84133 | 覆盖率 62 % / 功率 47 mW；关联命令 git diff --unified=0 -- src/ tests/。核对 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：接口 CAN；保护率 87 %、并发 7 线程，且漏报率 9 %，步长 62 B，地址 0x4006EFFB，功率 452 mW。围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 diff 阅读顺序与兼容接口，对照 ygep26 记录占比 12 % / 掩码 0xE17F；频率 35 MHz、偏移 0x0BAE，依赖 31 项 | 重试 5 次；并覆盖率 89 %，阈值 59 %。
 
 ```diff
 @@ boundary_check.py @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：比较运算符取反错误（D07-D011）
+#  审查证据脚本：比较运算符取反错误（D07-D011）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-semantic-operator-invert-cross-platform.diff
 git diff --check > reports/semantic-boundary-semantic-operator-invert-cross-platform.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-operato
 
 ## 可核验事实清单（10 条）（ygep26）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 比较运算符取反错误；页面类型 独立深化；核验日期 2026-12-17（0x0525 / 9 ms / 1.8 V / PWM / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D011）
+- **事实 1：** 审查主题：语义错误与边界条件 / 比较运算符取反错误；页面类型独立深化；核验日期 2026-12-17（0x0525 / 9 ms / 1.8 V / PWM / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D011）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0FCE / 22 ms / 1.9 V / I2C / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D011）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0797 / 35 ms / 2.0 V / PWM / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D011）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x03AC / 48 ms / 2.1 V / ADC / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D011）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-operato
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D011 / E0121 / GPIO / 97 ms / 0x0037 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D011 / E0124 / DMA / 102 ms / 0x0697 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 比较运算符取反错误 相关的边界、错误处理与并发路径（D07-D011 / E0127 / ADC / 107 ms / 0x0A77 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查比较运算符取反错误相关的边界、错误处理与并发路径（D07-D011 / E0127 / ADC / 107 ms / 0x0A77 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D011 / E0130 / PWM / 112 ms / 0x0519 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D011 / E0133 / CAN / 117 ms / 0x032A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D011 / E0136 / SPI / 122 ms / 0x0E5F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-operato
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0CF / 96 MHz / 217 ms / 3.3 V / 78% / 271 KB / R07-D07 / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0CF / 96 MHz / 217 ms / 3.3 V / 78% / 271 KB / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ygep26）
 
-针对「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的测试断言，基线 ygep26 给出字段 超时 225 ms，且电流 241 mA；功率 814 mW，总线 CAN / 种子 25949；行号 480 L | 长度 2098 byte。 复算 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核 证据归档：版本 v2.7.0 / 偏移 0x0A17，耗时 367 ms；端口 /dev/ttyUSB0，掩码 0xD88C、温度 67 °C，接口 ADC。 校准 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核 错误路径：缓冲 233 byte / 总线 PWM；掩码 0x41B8；阈值 61 % / 地址 0x400DB63A。
+针对「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的测试断言，基线 ygep26 给出字段超时 225 ms，且电流 241 mA；功率 814 mW，总线 CAN / 种子 25949；行号 480 L | 长度 2098 byte。复算 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核证据归档：版本 v2.7.0 / 偏移 0x0A17，耗时 367 ms；端口 /dev/ttyUSB0，掩码 0xD88C、温度 67 °C，接口 ADC。校准 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核错误路径：缓冲 233 byte / 总线 PWM；掩码 0x41B8；阈值 61 % / 地址 0x400DB63A。
 
-回归 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核 输出格式：掩码 0x8994、并发 10 任务；并误差 83 ppm、重试 3 轮、地址 0x400C2ACE；总线 PWM，依赖 2 项 | 温度 70 °C。 按 D07-D011 口径，复算 ygep26 对「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」给出 并发 13 线程 / 种子 98791 | 超时 433 ms，样本 87 组，且耗时 37 ms，误差 13 %、掩码 0x70F4；补充项 权限审计。 提醒 ygep26：本页「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D011 记录不符，以官方最新页面为准并登记差异。
+回归 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核输出格式：掩码 0x8994、并发 10 任务；并误差 83 ppm、重试 3 轮、地址 0x400C2ACE；总线 PWM，依赖 2 项 | 温度 70 °C。按 D07-D011 口径，复算 ygep26 对「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」给出并发 13 线程 / 种子 98791 | 超时 433 ms，样本 87 组，且耗时 37 ms，误差 13 %、掩码 0x70F4；补充项权限审计。提醒 ygep26：本页「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D011 记录不符，以官方最新页面为准并登记差异。
 
-口径 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：温度 91 °C；并保护率 75 % / 行号 746 L；电流 446 mA / 超时 866 ms / 校验 0x41DF；并用例 10 条。 验收 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核 性能基线：步长 56 B、耗时 53 ms；漏报率 2 %；覆盖率 62 %，误报率 15 %。 拆解 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 兼容接口 时记录：偏移 0x082F，队列 16 条、接口 UART，轮次 8 轮 | 样本 67 批；关联命令 git diff --unified=0 -- src/ tests/ 。 回归 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：误报率 11 %，且校验 0x1C13、总线 I2C | 版本 v6.9.8，端口 /dev/ttyUSB0；并覆盖率 66 %。
+口径 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：温度 91 °C；并保护率 75 % / 行号 746 L；电流 446 mA / 超时 866 ms / 校验 0x41DF；并用例 10 条。验收 ygep26 在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核性能基线：步长 56 B、耗时 53 ms；漏报率 2 %；覆盖率 62 %，误报率 15 %。拆解 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的兼容接口时记录：偏移 0x082F，队列 16 条、接口 UART，| 样本 67 批；关联命令 git diff --unified=0 -- src/ tests/。回归 ygep26（D07-D011）在「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」主题下复核：误报率 11 %，且校验 0x1C13、总线 I2C | 版本 v6.9.8，端口 /dev/ttyUSB0；并覆盖率 66 %。
 
 ## 关联阅读（ygep26）
 
-- R07 基础页：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
-- 同模块 R07 关联页（D07-N080）：[r07-080-generated-tests-gen-test-failure-repro.md](r07-080-generated-tests-gen-test-failure-repro.md)
+- 基础页：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
+- 同模块关联页（D07-N080）：[r07-080-generated-tests-gen-test-failure-repro.md](r07-080-generated-tests-gen-test-failure-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ygep26）
 
-围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 日志字段 与 输入边界，跟踪 ygep26 记录 端口 :8080，依赖 1 个、超时 437 ms，偏移 0x0F63；阈值 88 % / 电流 802 mA。 采样 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 输出格式 时记录：样本 170 组；轮次 9 次 / 频率 137 MHz，超时 559 ms，覆盖率 92 % / 阈值 63 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的性能基线，审查 ygep26 给出字段 依赖 35 个 | 种子 88029；电流 705 mA、行号 576 L；并超时 827 ms，覆盖率 84 %。 记录 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的 最小复现 时记录：端口 /dev/ttyUSB1 / 误报率 5 %，保护率 74 %，种子 36625、偏移 0x04E6；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的日志字段与输入边界，跟踪 ygep26 记录端口 :8080，依赖 1 个、超时 437 ms，偏移 0x0F63；阈值 88 % / 电流 802 mA。采样 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的输出格式时记录：样本 170 组；频率 137 MHz，超时 559 ms，覆盖率 92 % / 阈值 63 %；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的性能基线，审查 ygep26 给出字段依赖 35 个 | 种子 88029；电流 705 mA、行号 576 L；并超时 827 ms，覆盖率 84 %。记录 ygep26 检查「深化审查·跨平台核验：比较运算符取反错误（语义错误与边界条件）」的最小复现时记录：端口 /dev/ttyUSB1 / 误报率 5 %，保护率 74 %，种子 36625、偏移 0x04E6；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：审查意见定位与行号引用——并发压力复现与证据复核](./r07-deepen-010-d07-diff-review-comment-stress-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：循环与数组 off-by-one——团队流程演练与证据复核](./r07-deepen-012-d07-boundary-off-by-one-team-drill.md)

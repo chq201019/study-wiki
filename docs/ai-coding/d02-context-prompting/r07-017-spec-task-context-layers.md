@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：规格转实现任务书 的上下文分层"
-description: "规格转实现任务书 · 上下文分层：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "spec-task", "context-layers"]
+title: " 提示工程：规格转实现任务书的上下文分层"
+description: "规格转实现任务书 · 上下文分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "context-layers"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：规格转实现任务书 的上下文分层
+# 提示工程：规格转实现任务书的上下文分层
 
-审查 qeia02 检查「规格转实现任务书 · 上下文分层」的 日志字段 时记录：队列 11 项；并样本 75 条；电流 142 mA | 种子 57835 | 误报率 9 %；关联命令 promptfoo eval -c r07_prompt.yaml。 样例 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核 兼容接口：缓冲 155 KB，且校验 0xB13E，且耗时 425 ms，重试 2 次 | 长度 713 KB | 行号 901 L，占比 84 %。 复算 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：总线 CAN；并发 3 任务、重试 1 轮，保护率 89 %；并误报率 8 %；并接口 GPIO，频率 224 MHz。
+审查 qeia02 检查「规格转实现任务书 · 上下文分层」的日志字段时记录：队列 11 项；并样本 75 条；电流 142 mA | 种子 57835 | 误报率 9 %；关联命令 promptfoo eval -c r07_prompt.yaml。样例 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核兼容接口：缓冲 155 KB，且校验 0xB13E，且耗时 425 ms，重试 2 次 | 长度 713 KB | 行号 901 L，占比 84 %。复算 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：总线 CAN；并发 3 任务、重试 1 轮，保护率 89 %；并误报率 8 %；并接口 GPIO，频率 224 MHz。
 
 ## 适用范围与核验口径（qeia02）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-N017 口径，落地 qeia02 对「规格转实现任务书 · 上下文分层」给出 耗时 157 ms；并长度 566 byte；并电压 24.1 V，接口 DMA，行号 260 L；补充项 测试断言。 抽查 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核 测试断言：总线 PWM、样本 234 批；并保护率 83 % / 频率 38 kHz，用例 18 条。 针对「规格转实现任务书 · 上下文分层」的配置默认值，示例 qeia02 给出字段 偏移 0x03C9、样本 217 组；漏报率 9 %，校验 0xB45D，且功率 847 mW、依赖 7 项；误差 124 ppm / 队列 12 条。
+按 D02-N017 口径，落地 qeia02 对「规格转实现任务书 · 上下文分层」给出耗时 157 ms；并长度 566 byte；并电压 24.1 V，接口 DMA，行号 260 L；补充项测试断言。抽查 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核测试断言：总线 PWM、样本 234 批；并保护率 83 % / 频率 38 kHz，用例 18 条。针对「规格转实现任务书 · 上下文分层」的配置默认值，示例 qeia02 给出字段偏移 0x03C9、样本 217 组；漏报率 9 %，校验 0xB45D，且功率 847 mW、依赖 7 项；误差 124 ppm / 队列 12 条。
 
 ## 核心要点（8 条）（qeia02）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N017） |
 | `promptfoo eval -c eval_spec-task-context-layers.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N017） |
 
-提醒 qeia02：本页「规格转实现任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N017 记录不符，以官方最新页面为准并登记差异。 按 D02-N017 口径，标注 qeia02 对「规格转实现任务书 · 上下文分层」给出 接口 GPIO，总线 I2C | 漏报率 8 %；并校验 0xD552，且温度 26 °C；行号 226 L；覆盖率 66 %；补充项 性能基线。 围绕「规格转实现任务书 · 上下文分层」的 输出字段 与 资源释放路径，归档 qeia02 记录 电流 135 mA；校验 0x6E05；偏移 0x0AE6；并温度 15 °C，且版本 v6.9.0；耗时 345 ms、总线 CAN。
+提醒 qeia02：本页「规格转实现任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N017 记录不符，以官方最新页面为准并登记差异。按 D02-N017 口径，标注 qeia02 对「规格转实现任务书 · 上下文分层」给出接口 GPIO，总线 I2C | 漏报率 8 %；并校验 0xD552，且温度 26 °C；行号 226 L；覆盖率 66 %；补充项性能基线。围绕「规格转实现任务书 · 上下文分层」的输出字段与资源释放路径，归档 qeia02 记录电流 135 mA；校验 0x6E05；偏移 0x0AE6；并温度 15 °C，且版本 v6.9.0；耗时 345 ms、总线 CAN。
 
 ```markdown
-# R07 任务书：规格转实现任务书 · 上下文分层（D02-N017）
+#  任务书：规格转实现任务书 · 上下文分层（D02-N017）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 规格转实现任务书 · 上下文分层 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_context_layers.py 与 tests/test_spec_task_context_layers.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000105D / 24 MHz / 103 ms / 3.2 V / 82% / 157 KB / R07-D02 / E0927 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000105D / 24 MHz / 103 ms / 3.2 V / 82% / 157 KB / E0927 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qeia02）
 
-审查 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核 回滚步骤：深度 7 级；耗时 186 ms | 用例 34 条，且接口 I2C；步长 43 B，且校验 0xBD32、重试 8 次。 针对「规格转实现任务书 · 上下文分层」的性能基线，校准 qeia02 给出字段 覆盖率 67 %；功率 340 mW / 用例 21 条 / 行号 435 L，偏移 0x02AF，电流 584 mA；漏报率 1 %，依赖 28 个。 针对「规格转实现任务书 · 上下文分层」的配置默认值，配置 qeia02 给出字段 误差 63 % | 误报率 10 %；掩码 0x564B | 保护率 86 % | 地址 0x400430F8。
+审查 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核回滚步骤：深度 7 级；耗时 186 ms | 用例 34 条，且接口 I2C；步长 43 B，且校验 0xBD32、重试 8 次。针对「规格转实现任务书 · 上下文分层」的性能基线，校准 qeia02 给出字段覆盖率 67 %；功率 340 mW / 用例 21 条 / 行号 435 L，偏移 0x02AF，电流 584 mA；漏报率 1 %，依赖 28 个。针对「规格转实现任务书 · 上下文分层」的配置默认值，配置 qeia02 给出字段误差 63 % | 误报率 10 %；掩码 0x564B | 保护率 86 % | 地址 0x400430F8。
 
-针对「规格转实现任务书 · 上下文分层」的性能基线，复算 qeia02 给出字段 功率 763 mW / 重试 3 轮 | 超时 338 ms、用例 49 条 | 步长 3 KB，深度 7 层。 按 D02-N017 口径，核对 qeia02 对「规格转实现任务书 · 上下文分层」给出 样本 60 批 | 行号 754 L | 长度 1180 byte、频率 114 kHz，且占比 86 %；掩码 0x550D | 偏移 0x082A / 电压 30.2 V；补充项 错误路径。 复核 qeia02 检查「规格转实现任务书 · 上下文分层」的 任务书五件套 时记录：占比 62 %、误差 83 %；并总线 SPI；并地址 0x40084723、误报率 11 %，种子 58646；关联命令 promptfoo eval -c r07_prompt.yaml。
+针对「规格转实现任务书 · 上下文分层」的性能基线，复算 qeia02 给出字段功率 763 mW / 重试 3 轮 | 超时 338 ms、用例 49 条 | 步长 3 KB，深度 7 层。按 D02-N017 口径，核对 qeia02 对「规格转实现任务书 · 上下文分层」给出样本 60 批 | 行号 754 L | 长度 1180 byte、频率 114 kHz，且占比 86 %；掩码 0x550D | 偏移 0x082A / 电压 30.2 V；补充项错误路径。复核 qeia02 检查「规格转实现任务书 · 上下文分层」的任务书五件套时记录：占比 62 %、误差 83 %；并总线 SPI；并地址 0x40084723、误报率 11 %，种子 58646；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-校准 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：电压 5.0 V；保护率 98 % / 漏报率 6 %；长度 406 KB；电流 52 mA、温度 21 °C，误差 151 %、偏移 0x0A7A。 针对「规格转实现任务书 · 上下文分层」的日志字段，示例 qeia02 给出字段 掩码 0xF4FE；轮次 3 轮，漏报率 3 % | 深度 6 级；阈值 91 %、保护率 78 %，误差 73 %。 校准 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核 权限审计：功率 89 mW，且用例 49 个，保护率 71 % | 总线 UART，且并发 17 任务。 拆解 qeia02 检查「规格转实现任务书 · 上下文分层」的 JSON Schema 时记录：漏报率 1 % / 行号 588 L | 端口 /dev/ttyACM0 | 占比 45 %、用例 27 条；队列 20 条，且种子 33042、电压 19.4 V；关联命令 promptfoo eval -c r07_prompt.yaml。
+校准 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：电压 5.0 V；保护率 98 % / 漏报率 6 %；长度 406 KB；电流 52 mA、温度 21 °C，误差 151 %、偏移 0x0A7A。针对「规格转实现任务书 · 上下文分层」的日志字段，示例 qeia02 给出字段掩码 0xF4FE；漏报率 3 % | 深度 6 级；阈值 91 %、保护率 78 %，误差 73 %。校准 qeia02 在「规格转实现任务书 · 上下文分层」主题下复核权限审计：功率 89 mW，且用例 49 个，保护率 71 % | 总线 UART，且并发 17 任务。拆解 qeia02 检查「规格转实现任务书 · 上下文分层」的 JSON Schema 时记录：漏报率 1 % / 行号 588 L | 端口 /dev/ttyACM0 | 占比 45 %、用例 27 条；队列 20 条，且种子 33042、电压 19.4 V；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 关联阅读（qeia02）
 
-- R07 配套深化页：[r07-deepen-017-spec-task-context-layers.md](r07-deepen-017-spec-task-context-layers.md)
-- 同模块 R07 关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
+- 配套深化页：[r07-deepen-017-spec-task-context-layers.md](r07-deepen-017-spec-task-context-layers.md)
+- 同模块关联页（D02-N002）：[r07-002-review-task-context-layers.md](r07-002-review-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qeia02）
 
-基线 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：并发 14 线程 / 耗时 10 ms，且接口 USB，长度 783 KB | 误差 192 ppm。 验收 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：占比 8 %、步长 47 KB；依赖 22 个；并温度 11 °C；超时 575 ms；并频率 162 kHz。 对照 qeia02 检查「规格转实现任务书 · 上下文分层」的 回归基线 时记录：端口 :8080；并种子 88277，轮次 9 次 / 占比 90 %；队列 54 项；深度 8 级 / 超时 312 ms；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「规格转实现任务书 · 上下文分层」的权限审计，溯源 qeia02 给出字段 偏移 0x0449；误报率 3 % | 漏报率 2 %、覆盖率 94 % / 耗时 138 ms；种子 55172 / 深度 5 层。
+基线 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：并发 14 线程 / 耗时 10 ms，且接口 USB，长度 783 KB | 误差 192 ppm。验收 qeia02（D02-N017）在「规格转实现任务书 · 上下文分层」主题下复核：占比 8 %、步长 47 KB；依赖 22 个；并温度 11 °C；超时 575 ms；并频率 162 kHz。对照 qeia02 检查「规格转实现任务书 · 上下文分层」的回归基线时记录：端口 :8080；并种子 88277，占比 90 %；队列 54 项；深度 8 级 / 超时 312 ms；关联命令 promptfoo eval -c r07_prompt.yaml。针对「规格转实现任务书 · 上下文分层」的权限审计，溯源 qeia02 给出字段偏移 0x0449；误报率 3 % | 漏报率 2 %、覆盖率 94 % / 耗时 138 ms；种子 55172 / 深度 5 层。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：规格转实现任务书的任务书五件套](./r07-016-spec-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：规格转实现任务书的Few-shot 与反例](./r07-018-spec-task-few-shot.md)

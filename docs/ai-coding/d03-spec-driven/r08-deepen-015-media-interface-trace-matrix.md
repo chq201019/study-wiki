@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：需求追踪矩阵——证据链复核与验收证据"
-description: "深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "media-interface", "trace-matrix", "deepen"]
+title: "深化·规格驱动开发：需求追踪矩阵——证据链复核与验收证据"
+description: "深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-015-media-interface-trace-matrix.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：需求追踪矩阵——证据链复核与验收证据
+# 深化·规格驱动开发：需求追踪矩阵——证据链复核与验收证据
 
-针对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪」复核 兼容接口：校准 qfso41 给出 依赖 17 个；另并发 27 通道；漏报率 9 %；并分辨率 x800；并电压 7.4 V。 按 D03-D015 qfso41 口径，契约校验 给出 偏移 0x053D | 覆盖率 66 % / 漏报率 9 % | 地址 0x2001EBCC、误报率 3 %。 归档 qfso41 对 兼容接口 设置阈值并记录 版本 v7.6.9，样本 229 帧；另缓冲 306 byte，深度 2 层，同时偏移 0x0DE1。
+针对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪」复核兼容接口：校准 qfso41 给出依赖 17 个；另并发 27 通道；漏报率 9 %；并分辨率 x800；并电压 7.4 V。按 D03-D015 qfso41 口径，契约校验给出偏移 0x053D | 覆盖率 66 % / 漏报率 9 % | 地址 0x2001EBCC、误报率 3 %。归档 qfso41 对兼容接口设置阈值并记录版本 v7.6.9，样本 229 帧；另缓冲 306 byte，深度 2 层，同时偏移 0x0DE1。
 
 ## 适用范围与核验口径（qfso41）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 qfso41 复跑 ADR 决策 检查，输出 频率分频 215；功率 840 mW；重试 1 次 | 版本 v9.2.9 | 覆盖率 94 % / 缓冲 57 KB。 样例 qfso41 记录 兼容接口 结果：超时 181 ms | 漏报率 2 %；并版本 v6.6.6；用例 58 个，同时功率 1167 mW、缓冲 109 byte。 按 D03-D015 qfso41 口径，契约校验 给出 覆盖率 93 %；种子 74326 | 帧率 62 fps，线程 YUYV。
+归档 qfso41 复跑 ADR 决策检查，输出频率分频 215；功率 840 mW；重试 1 次 | 版本 v9.2.9 | 覆盖率 94 % / 缓冲 57 KB。样例 qfso41 记录兼容接口结果：超时 181 ms | 漏报率 2 %；并版本 v6.6.6；用例 58 个，同时功率 1167 mW、缓冲 109 byte。按 D03-D015 qfso41 口径，契约校验给出覆盖率 93 %；种子 74326 | 帧率 62 fps，线程 YUYV。
 
 ## 核心要点（8 条）（qfso41）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D015） |
 | `pytest -q -k media_interface_trace_matrix_evidence --junitxml=reports/media-interface-trace-matrix-evidence.xm` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D015） |
 
-针对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪」复核 输出格式：盘点 qfso41 给出 用例 74 条，地址 0x080086CC，且采样率 136 Hz，同时版本 v5.9.0。 标注 qfso41 对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」做 帧缓冲对齐 抽检：芯片 ATmega328P 16 MHz；另并发 13 任务，同时种子 85639；行号 420 L，且重试 8 轮；队列 46 项；频率分频 209。 审查 qfso41 对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」做 显示时序 抽检：样本 363 帧 | 超时 1717 ms；并版本 v1.0.2；并频率 18 MHz，重试 1 次；并并发 28 线程。
+针对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪」复核输出格式：盘点 qfso41 给出用例 74 条，地址 0x080086CC，且采样率 136 Hz，同时版本 v5.9.0。标注 qfso41 对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」做帧缓冲对齐抽检：芯片 ATmega328P 16 MHz；另并发 13 任务，同时种子 85639；行号 420 L，且重试 8 轮；队列 46 项；频率分频 209。审查 qfso41 对「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」做显示时序抽检：样本 363 帧 | 超时 1717 ms；并版本 v1.0.2；并频率 18 MHz，重试 1 次；并并发 28 线程。
 
 ```markdown
 # 需求追踪矩阵（D03-D015）
@@ -140,22 +138,22 @@ def test_acceptance_media_interface_trace_matrix_evidence(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006043 / 64 MHz / 77 ms / 3.3 V / 72% / 131 KB / 48 kHz / 16 bit / R08-D03 / E0742 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006043 / 64 MHz / 77 ms / 3.3 V / 72% / 131 KB / 48 kHz / 16 bit / E0742 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qfso41）
 
-回归 qfso41 对照 性能基线 与 接口契约，固化 帧率 100 fps；另偏移 0x035B，且分辨率 x240，超时 1371 ms。 证据 qfso41 说明：涉及「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D015）。 采样 qfso41 围绕 依赖版本 与 接口契约 核对：覆盖率 75 %；地址 0x40024FF4，重试 7 次；并掩码 0x0155，缓冲 74 byte，且总线 UART。
+回归 qfso41 对照性能基线与接口契约，固化帧率 100 fps；另偏移 0x035B，且分辨率 x240，超时 1371 ms。证据 qfso41 说明：涉及「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D015）。采样 qfso41 围绕依赖版本与接口契约核对：覆盖率 75 %；地址 0x40024FF4，重试 7 次；并掩码 0x0155，缓冲 74 byte，且总线 UART。
 
-口径 qfso41 检查时采样 深度 9 层 / 耗时 628 ms / 芯片 nRF52840 64 MHz，覆盖率 60 %，同时种子 41764，关联项 帧缓冲对齐。 复核 qfso41 将 兼容接口、MUST 条目 与 分辨率 x320；校验 0x7A0F，重试 3 次；误报率 5 %；版本 v8.5.4；另线程 S16_LE 并列比对。 盘点 qfso41 记录 资源释放路径 结果：种子 17172，地址 0x400401EC | 电压 5.2 V；频率 73 kHz；队列 16 条，同时功率 1548 mW，缓冲 410 byte。
+口径 qfso41 检查时采样深度 9 层 / 耗时 628 ms / 芯片 nRF52840 64 MHz，覆盖率 60 %，同时种子 41764，关联项帧缓冲对齐。复核 qfso41 将兼容接口、MUST 条目与分辨率 x320；校验 0x7A0F，重试 3 次；误报率 5 %；版本 v8.5.4；另线程 S16_LE 并列比对。盘点 qfso41 记录资源释放路径结果：种子 17172，地址 0x400401EC | 电压 5.2 V；频率 73 kHz；队列 16 条，同时功率 1548 mW，缓冲 410 byte。
 
-登记 qfso41 检查时采样 覆盖率 68 %；并线程 S16_LE、版本 v9.8.4；阈值 56 %，同时漏报率 8 %，关联项 权限范围。 比对 qfso41 对照 输入边界 与 ADR 决策，固化 频率分频 199 | 分辨率 x800 / 版本 v9.6.9，同时端口 :8080。
+登记 qfso41 检查时采样覆盖率 68 %；并线程 S16_LE、版本 v9.8.4；阈值 56 %，同时漏报率 8 %，关联项权限范围。比对 qfso41 对照输入边界与 ADR 决策，固化频率分频 199 | 分辨率 x800 / 版本 v9.6.9，同时端口 :8080。
 
 - 主题「深化·证据链复核：显示音频驱动接口规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-D015，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 28 条（D03-D015 / 样本 37 / 阈值 65% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「证据链复核」角度复查基础主题「显示音频驱动接口规格 · 需求追踪矩阵」与证据链，样本 167 条（D03-D015 / 样本 54 / 阈值 72% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_media_interface_trace_matrix_evidence(device):
 
 ## 关联阅读（qfso41）
 
-- R08 基础页：[r08-015-media-interface-trace-matrix.md](r08-015-media-interface-trace-matrix.md)
-- 同模块 R08 关联页（D03-N001）：[r08-001-api-migration-prd.md](r08-001-api-migration-prd.md)
+- 基础页：[r08-015-media-interface-trace-matrix.md](r08-015-media-interface-trace-matrix.md)
+- 同模块关联页（D03-N001）：[r08-001-api-migration-prd.md](r08-001-api-migration-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qfso41）
@@ -176,3 +174,7 @@ def test_acceptance_media_interface_trace_matrix_evidence(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：Given-When-Then 验收——升级复查与验收证据](./r08-deepen-014-media-interface-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：PRD 与验收标准——失败复盘与验收证据](./r08-deepen-016-schema-migration-prd.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 外设/寄存器速查表：I2C 时钟分频/时序寄存器计算（STM32F405RGT6 · R03-007）"
-description: "STM32F4 外设/寄存器速查表：I2C 时钟分频/时序寄存器计算；适用 STM32F405RGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F4 外设/寄存器速查表：I2C 时钟分频/时序寄存器计算（STM32F405RGT6）"
+description: "STM32F4 外设/寄存器速查表：I2C 时钟分频/时序寄存器计算；适用 STM32F405RGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f4"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F405RGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 外设/寄存器速查表：I2C 时钟分频/时序寄存器计算（STM32F405RGT6 · R03-007）
+# STM32F4 外设/寄存器速查表：I2C 时钟分频/时序寄存器计算（STM32F405RGT6）
 
-> **适用型号/版本**：STM32F4（代表：STM32F405RGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：STM32F4（代表：STM32F405RGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 时钟分频/时序寄存器计算｜控制与命令寄存器**：I2C_TRISE、I2C_CR1；实板测试重点 I2C_CR2 的启停位、模式位与时钟使能；先使能 RCC 外设时钟，再设置 GPIO 复用 AF 与 I2C 时序/CCR+TRISE。
 4. **I2C 时钟分频/时序寄存器计算｜状态与错误标志**：I2C_CR2、I2C_SR1；HAL_I2C_ERROR_ARLO（多主仲裁丢失）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，以免中断风暴或丢事件。
 5. **I2C 时钟分频/时序寄存器计算｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；发送地址左移 1 位（7-bit）；SWD/JTAG 调试引脚（PA13–PA15/PB3/PB4） 与 PA0（WKUP/EXTI0/TIM2_CH1/TIM5_CH1） 的复用编号要在初始化前锁定。
-6. **I2C 时钟分频/时序寄存器计算｜中断/DMA/过滤器设定**：I2C_SR2、I2C_DR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_I2C_Master_Receive() 与 HAL_I2C_Mem_Read() 配合使用时注意缓冲生命周期与错误回调。
+6. **I2C 时钟分频/时序寄存器计算｜中断/DMA/过滤器设定**：I2C_SR2、I2C_DR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_I2C_Master_Receive 与 HAL_I2C_Mem_Read 配合使用时注意缓冲生命周期与错误回调。
 7. **I2C 时钟分频/时序寄存器计算｜四类总线寄存器交叉查验**：同页还需查验 SPI：SPI_DR；UART：USART_BRR；CAN：CAN_MSR；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 时钟分频/时序寄存器计算｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 I2C_CR2 与 I2C_SR2 核实写入生效。
 9. **I2C 时钟分频/时序寄存器计算｜寄存器读回与排错**：用调试器或 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 读回关键寄存器；HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时） 是「I2C 时钟分频/时序寄存器计算」高发故障；对照 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-007
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: I2C 时钟分频/时序寄存器计算 | 适用: STM32F405RGT6 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f4xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,68 +79,68 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F4 的「I2C 时钟分频/时序寄存器计算」，先在实板或仿真中测试 I2C_CR2，再对照 I2C_SR2 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F4 的「I2C 时钟分频/时序寄存器计算」，先在实板或仿真中测试 I2C_CR2，再对照 I2C_SR2 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_I2C_ERROR_ARLO（多主仲裁丢失）。
 - HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）。
 - HAL_BUSY / HAL_TIMEOUT（外设忙或总线未释放）。
-- 复现边界：R03-007 的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「I2C 时钟分频/时序寄存器计算」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（STM32F405RGT6）：围绕「I2C 时钟分频/时序寄存器计算」在 I2C_CR2 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 的输出，并查验 `I2C_TRISE` 的读回值。
-- 任务 B：以 I2C_SR2 作交叉排查，对照 `I2C_CR1` 与 `PB6 SCL / PB7 SDA（I2C1）` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 I2C_SR2 作交叉排查，对照 `I2C_CR1` 与 `PB6 SCL / PB7 SDA（I2C1）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F405RGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 STM32F405RGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | STM32F4 | STM32F405RGT6
+#  复核命令单 | STM32F4 | STM32F405RGT6
 # 主题: I2C 时钟分频/时序寄存器计算 | 总线: I2C | 焦点: I2C_CR2
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB6 SCL / PB7 SDA（I2C1）；PB6/PB7（I2C1，TIM4_CH1/CH2） | I2C_CR2 / I2C_SR2 复用与电平核对 | R03-007-P161 |
-| 寄存器与标志 | I2C_TRISE / I2C_CR2 | 示例地址 0x3C；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R03-007-R660 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T684 |
-| 错误注入与恢复 | HAL_I2C_ERROR_ARLO（多主仲裁丢失） | 轮询超时 27 ms；清标志后重试并记录波形 | R03-007-E303 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F405RGT6；保留日志/抓包/寄存器读回 | R03-007-C131 |
+| 本页引脚组合 | PB6 SCL / PB7 SDA（I2C1）；PB6/PB7（I2C1，TIM4_CH1/CH2） | I2C_CR2 / I2C_SR2 复用与电平核对 | |
+| 寄存器与标志 | I2C_TRISE / I2C_CR2 | 示例地址 0x3C；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_ARLO（多主仲裁丢失） | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F405RGT6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PB6 SCL / PB7 SDA（I2C1） → I2C_TRISE → HAL_I2C_ERROR_ARLO（多主仲裁丢失） → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-stm32-f4-i2c-0353；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x5D 0x02 0x3E 0x4E [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V384 |
-| V2 | `[S] 0x51 0xA3 0xEA 0x03 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V145 |
-| V3 | `[S] 0x3A 0x77 0x83 0x75 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V768 |
-| V4 | `[S] 0x48 0x48 0xFB 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V729 |
-| V5 | `[S] 0x33 0xC7 0xCF 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V299 |
-| V6 | `[S] 0x3B 0x22 0x0F 0xA7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V910 |
-| V7 | `[S] 0x33 0xA3 0x7A 0x2C [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V423 |
-| V8 | `[S] 0x52 0x3E 0xCC 0xC1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-007-V086 |
+| V1 | `[S] 0x5D 0x02 0x3E 0x4E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x51 0xA3 0xEA 0x03 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x3A 0x77 0x83 0x75 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x48 0x48 0xFB 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x33 0xC7 0xCF 0x5E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3B 0x22 0x0F 0xA7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x33 0xA3 0x7A 0x2C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x52 0x3E 0xCC 0xC1 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3C; SPEED=100000; BITRATE=500k; SAMPLE=78; TIMEOUT_MS=27
-echo 'R03-007 i2c stm32-f4 677610'
+echo ' i2c stm32-f4 677610'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-007 i2c stm32-f4 677610'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-stm32-f4-periph-008.md)
-- [上一轮同类速查表 R02](./r02-stm32-f4-periph-007.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f4-periph-008.md)
+- [上一轮同类速查表](./r02-stm32-f4-periph-007.md)
+
+---
+
+**上一篇**：[STM32F4 外设/寄存器速查表：I2C 地址寄存器与读写位配置（STM32F407VGT6](./r03-stm32-f4-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志（STM32F411](./r03-stm32-f4-periph-008.md)

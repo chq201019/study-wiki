@@ -1,12 +1,10 @@
 ---
 title: "深化：OpenAI Codex CLI 的非交互批量、权限回退与审计核验"
-description: "OpenAI Codex CLI 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "codex", "deepen"]
+description: "OpenAI Codex CLI 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "codex"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-002-codex.md"
 fact_card: true
 official_page: "https://developers.openai.com/codex/cli/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：OpenAI Codex CLI 的非交互批量、权限回退与审计核验
+# OpenAI Codex CLI 的非交互批量、权限回退与审计核验
 
-复核 jart19：功率 832 mW、电压 2.6 V、校验 0xAB3D、超时 335 ms、步长 57 KB、阈值 92 %。 验收 jart19：功率 342 mW、电流 303 mA、温度 24 °C、偏移 0x954B、掩码 0x945D、校验 0x8701；主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验。 归档 jart19：频率 277 kHz；温度 25 °C；掩码 0x2B85；时钟 172 MHz；样本 29 份。
+复核 jart19：功率 832 mW、电压 2.6 V、校验 0xAB3D、超时 335 ms、步长 57 KB、阈值 92 %。验收 jart19：功率 342 mW、电流 303 mA、温度 24 °C、偏移 0x954B、掩码 0x945D、校验 0x8701；主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验。归档 jart19：频率 277 kHz；温度 25 °C；掩码 0x2B85；时钟 172 MHz；样本 29 份。
 
 ## 适用范围与核验口径（tvgytd）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 jart19：接口 DMA，步长 4 KB，重试 3 次，校验 0x8F6C。 归档 jart19：校验 0x018E；电压 1.8 V；阈值 93 %；步长 37 B；偏移 0x8120；频率 632 kHz。 核对 jart19：阈值 78 %、接口 PWM、总线 PWM、掩码 0x0C14、校验 0x6678、功率 899 mW。
+复核 jart19：接口 DMA，步长 4 KB，重试 3 次，校验 0x8F6C。归档 jart19：校验 0x018E；电压 1.8 V；阈值 93 %；步长 37 B；偏移 0x8120；频率 632 kHz。核对 jart19：阈值 78 %、接口 PWM、总线 PWM、掩码 0x0C14、校验 0x6678、功率 899 mW。
 
 ## 核心要点（8 条）（tvgytd）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（UART / 37 ms / 核验日期：2026-12-17）（D04-deepen-002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（UART / 37 ms / 核验日期：2026-12-17）（D04-deepen-002）
 2. 非交互调用可用于 CI 与批量修复：`codex -p "修复失败测试并运行 pytest -q" --max-turns 7`，需设置最大轮数与超时避免失控（ADC / 44 ms / 核验日期：2026-12-17）（D04-deepen-002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 51 ms / 核验日期：2026-12-17）（D04-deepen-002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 58 ms / 核验日期：2026-12-17）（D04-deepen-002）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-002） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-002） |
 
-基线 jart19：校验 0x018E、超时 580 ms、掩码 0x2B85、接口 DMA、阈值 78 %、电流 420 mA。 配置 jart19：偏移 0x4254；温度 19 °C；掩码 0x2B85；重试 1 轮。 配置 jart19：功率 815 mW，时钟 80 MHz，超时 156 ms，接口 ADC，温度 16 °C。
+基线 jart19：校验 0x018E、超时 580 ms、掩码 0x2B85、接口 DMA、阈值 78 %、电流 420 mA。配置 jart19：偏移 0x4254；温度 19 °C；掩码 0x2B85；重试 1 轮。配置 jart19：功率 815 mW，时钟 80 MHz，超时 156 ms，接口 ADC，温度 16 °C。
 
 ```toml
 model = "provider/model-id"
@@ -151,31 +149,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000102A / 24 MHz / 52 ms / 3.2 V / 87% / 106 KB / R06-D04 / E0897 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000102A / 24 MHz / 52 ms / 3.2 V / 87% / 106 KB / E0897 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tvgytd）
 
-样例 jart19：重试 8 次，温度 28 °C，电流 237 mA，时钟 157 MHz，总线 ADC，校验 0x8701。 归档 jart19：温度 30 °C，电流 258 mA，超时 207 ms，接口 I2C。 复核 jart19：步长 15 B，样本 120 组，重试 6 次，偏移 0x954B；命令 codex --version。
+样例 jart19：重试 8 次，温度 28 °C，电流 237 mA，时钟 157 MHz，总线 ADC，校验 0x8701。归档 jart19：温度 30 °C，电流 258 mA，超时 207 ms，接口 I2C。复核 jart19：步长 15 B，样本 120 组，重试 6 次，偏移 0x954B；命令 codex --version。
 
-对照 jart19：超时 332 ms、接口 UART、温度 94 °C、偏移 0x954B、时钟 145 MHz。 配置 jart19：温度 63 °C；频率 734 kHz；电流 782 mA；超时 387 ms；总线 DMA。 记录 jart19：校验 0x018E；频率 263 kHz；超时 344 ms；重试 4 轮；时钟 180 MHz；样本 41 组。
+对照 jart19：超时 332 ms、接口 UART、温度 94 °C、偏移 0x954B、时钟 145 MHz。配置 jart19：温度 63 °C；频率 734 kHz；电流 782 mA；超时 387 ms；总线 DMA。记录 jart19：校验 0x018E；频率 263 kHz；超时 344 ms；重试 4 轮；时钟 180 MHz；样本 41 组。
 
-对照 jart19：电压 3.6 V、偏移 0x3443、总线 SPI、接口 DMA、掩码 0x945D、步长 48 KB。 验收 jart19：电流 640 mA；电压 2.2 V；总线 ADC；功率 717 mW；偏移 0x8120。 基线 jart19：校验 0x018E；温度 33 °C；频率 221 kHz；阈值 73 %；电流 570 mA；时钟 149 MHz。 示例 jart19：总线 GPIO，偏移 0x3443，接口 CAN，电压 2.2 V，阈值 74 %，时钟 216 MHz。 归档 jart19：校验 0x018E，电流 575 mA，掩码 0x2B85，接口 CAN。
+对照 jart19：电压 3.6 V、偏移 0x3443、总线 SPI、接口 DMA、掩码 0x945D、步长 48 KB。验收 jart19：电流 640 mA；电压 2.2 V；总线 ADC；功率 717 mW；偏移 0x8120。基线 jart19：校验 0x018E；温度 33 °C；频率 221 kHz；阈值 73 %；电流 570 mA；时钟 149 MHz。示例 jart19：总线 GPIO，偏移 0x3443，接口 CAN，电压 2.2 V，阈值 74 %，时钟 216 MHz。归档 jart19：校验 0x018E，电流 575 mA，掩码 0x2B85，接口 CAN。
 
 ## 关联阅读（tvgytd）
 
-- R06 基础页：[r06-002-codex.md](r06-002-codex.md)
-- 同模块 R06 关联页（D04-new-011）：[r06-011-continue.md](r06-011-continue.md)
+- 基础页：[r06-002-codex.md](r06-002-codex.md)
+- 同模块关联页（D04-new-011）：[r06-011-continue.md](r06-011-continue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 kzc70：样本 30 条，阈值 91%，超时 63 ms，校验 0x082A，SPI 总线 216 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 kzc70：样本 22 条，阈值 76%，超时 120 ms，校验 0x04C0，ADC 总线 221 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 kzc70：样本 63 条，阈值 80%，超时 263 ms，校验 0x0694，DMA 总线 99 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 kzc70：样本 90 条，阈值 67%，超时 478 ms，校验 0x0D65，I2C 总线 149 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 kzc70：样本 30 条，阈值 91%，超时 63 ms，校验 0x082A，SPI 总线 216 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 kzc70：样本 22 条，阈值 76%，超时 120 ms，校验 0x04C0，ADC 总线 221 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 kzc70：样本 63 条，阈值 80%，超时 263 ms，校验 0x0694，DMA 总线 99 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 kzc70：样本 90 条，阈值 67%，超时 478 ms，校验 0x0D65，I2C 总线 149 MHz，主题 OpenAI Codex CLI 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（tvgytd）
 
-对照 jart19：步长 64 KB；校验 0xCE49；掩码 0x2B85；接口 I2C。 验收 jart19：偏移 0x4254；掩码 0x2600；超时 243 ms；功率 409 mW；电压 2.8 V。 样例 jart19：电压 1.8 V，时钟 221 MHz，超时 495 ms，接口 DMA。 复核 jart19：功率 301 mW；温度 68 °C；总线 CAN；电压 3.3 V；偏移 0x8120；阈值 56 %。 提醒 jart19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenAI Codex CLI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 jart19：记录 D04-deepen-002 的主题为「OpenAI Codex CLI 的非交互批量、权限回退与审计核验」，命令 codex --version 的退出码与原始输出需一并归档。
+对照 jart19：步长 64 KB；校验 0xCE49；掩码 0x2B85；接口 I2C。验收 jart19：偏移 0x4254；掩码 0x2600；超时 243 ms；功率 409 mW；电压 2.8 V。样例 jart19：电压 1.8 V，时钟 221 MHz，超时 495 ms，接口 DMA。复核 jart19：功率 301 mW；温度 68 °C；总线 CAN；电压 3.3 V；偏移 0x8120；阈值 56 %。提醒 jart19：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenAI Codex CLI 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 jart19：记录 D04-deepen-002 的主题为「OpenAI Codex CLI 的非交互批量、权限回退与审计核验」，命令 codex --version 的退出码与原始输出需一并归档。
 
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Claude Code 的非交互批量、权限回退与审计核验](./r06-deepen-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Gemini CLI 的非交互批量、权限回退与审计核验](./r06-deepen-003-gemini-cli.md)

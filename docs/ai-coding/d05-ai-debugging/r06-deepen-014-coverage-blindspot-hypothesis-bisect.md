@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：覆盖率盲区定位 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "覆盖率盲区定位 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "coverage-blindspot", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "覆盖率盲区定位 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "coverage-blindspot", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-014-coverage-blindspot-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：覆盖率盲区定位 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-验收 dhxe89：温度 22 °C；电流 309 mA；掩码 0xC3D2；频率 189 kHz；时钟 159 MHz；重试 6 轮。 示例 dhxe89：重试 6 次，掩码 0xF7FF，总线 CAN，温度 86 °C；主题 覆盖率盲区定位 · 假设迭代与二分定位。 配置 dhxe89：样本 66 条，阈值 77 %，频率 495 kHz，功率 289 mW。
+验收 dhxe89：温度 22 °C；电流 309 mA；掩码 0xC3D2；频率 189 kHz；时钟 159 MHz；重试 6 轮。示例 dhxe89：重试 6 次，掩码 0xF7FF，总线 CAN，温度 86 °C；主题覆盖率盲区定位 · 假设迭代与二分定位。配置 dhxe89：样本 66 条，阈值 77 %，频率 495 kHz，功率 289 mW。
 
 ## 适用范围与核验口径（vwjkff）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 dhxe89：重试 2 次；电流 696 mA；时钟 143 MHz；超时 56 ms。 对照 dhxe89：阈值 57 %；温度 52 °C；重试 7 轮；校验 0xB305。 示例 dhxe89：步长 6 KB，样本 41 条，温度 27 °C，重试 3 次。
+对照 dhxe89：重试 2 次；电流 696 mA；时钟 143 MHz；超时 56 ms。对照 dhxe89：阈值 57 %；温度 52 °C；重试 7 轮；校验 0xB305。示例 dhxe89：步长 6 KB，样本 41 条，温度 27 °C，重试 3 次。
 
 ## 核心要点（8 条）（vwjkff）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-014） |
 | `pytest -q -k coverage_blindspot_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-014） |
 
-复核 dhxe89：功率 336 mW，超时 353 ms，校验 0x74C7，偏移 0x4660。 验收 dhxe89：掩码 0xC547，接口 SPI，电流 589 mA，总线 I2C，温度 81 °C，校验 0xDACE。 跟踪 dhxe89：电压 2.7 V；步长 11 KB；总线 DMA；偏移 0x4660。
+复核 dhxe89：功率 336 mW，超时 353 ms，校验 0x74C7，偏移 0x4660。验收 dhxe89：掩码 0xC547，接口 SPI，电流 589 mA，总线 I2C，温度 81 °C，校验 0xDACE。跟踪 dhxe89：电压 2.7 V；步长 11 KB；总线 DMA；偏移 0x4660。
 
 ```python
 # 主题：覆盖率盲区定位 · 假设迭代与二分定位（D05-deepen-014）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B075 / 104 MHz / 127 ms / 3.4 V / 75% / 181 KB / R06-D05 / E0325 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B075 / 104 MHz / 127 ms / 3.4 V / 75% / 181 KB / E0325 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vwjkff）
 
-跟踪 dhxe89：频率 119 kHz，功率 494 mW，温度 29 °C，样本 13 份，重试 4 次，电压 3.0 V。 配置 dhxe89：阈值 65 %、电压 1.9 V、接口 DMA、偏移 0x4660、温度 94 °C、功率 703 mW。 口径 dhxe89：温度 58 °C；电压 2.7 V；掩码 0xC3D2；电流 588 mA；频率 44 kHz；校验 0xDACE；命令 pytest -q -x --tb=short。
+跟踪 dhxe89：频率 119 kHz，功率 494 mW，温度 29 °C，样本 13 份，重试 4 次，电压 3.0 V。配置 dhxe89：阈值 65 %、电压 1.9 V、接口 DMA、偏移 0x4660、温度 94 °C、功率 703 mW。口径 dhxe89：温度 58 °C；电压 2.7 V；掩码 0xC3D2；电流 588 mA；频率 44 kHz；校验 0xDACE；命令 pytest -q -x --tb=short。
 
-验收 dhxe89：温度 23 °C；校验 0x9FB6；电流 353 mA；掩码 0x16E7；样本 65 份；时钟 182 MHz。 配置 dhxe89：温度 44 °C，频率 723 kHz，接口 ADC，步长 22 KB，超时 100 ms。 复核 dhxe89：重试 5 轮；偏移 0x544C；电流 71 mA；接口 GPIO；温度 88 °C。
+验收 dhxe89：温度 23 °C；校验 0x9FB6；电流 353 mA；掩码 0x16E7；样本 65 份；时钟 182 MHz。配置 dhxe89：温度 44 °C，频率 723 kHz，接口 ADC，步长 22 KB，超时 100 ms。复核 dhxe89：重试 5 轮；偏移 0x544C；电流 71 mA；接口 GPIO；温度 88 °C。
 
-验收 dhxe89：接口 PWM，电流 69 mA，校验 0x74C7，偏移 0x4660。 对照 dhxe89：总线 CAN；样本 99 条；掩码 0xC3D2；电压 3.2 V；偏移 0x2901；电流 879 mA。 核对 dhxe89：重试 1 轮，电流 874 mA，温度 35 °C，步长 43 B。 记录 dhxe89：频率 141 kHz，重试 8 轮，样本 80 条，校验 0xB305，温度 26 °C，掩码 0x35ED。 配置 dhxe89：步长 25 B、温度 58 °C、超时 344 ms、偏移 0x4660、重试 2 轮。
+验收 dhxe89：接口 PWM，电流 69 mA，校验 0x74C7，偏移 0x4660。对照 dhxe89：总线 CAN；样本 99 条；掩码 0xC3D2；电压 3.2 V；偏移 0x2901；电流 879 mA。核对 dhxe89：重试 1 轮，电流 874 mA，温度 35 °C，步长 43 B。记录 dhxe89：频率 141 kHz，重试 8 轮，样本 80 条，校验 0xB305，温度 26 °C，掩码 0x35ED。配置 dhxe89：步长 25 B、温度 58 °C、超时 344 ms、偏移 0x4660、重试 2 轮。
 
 ## 关联阅读（vwjkff）
 
-- R06 基础页：[r06-014-coverage-blindspot-hypothesis-bisect.md](r06-014-coverage-blindspot-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-025）：[r06-025-hardfault-hil-min-repro.md](r06-025-hardfault-hil-min-repro.md)
+- 基础页：[r06-014-coverage-blindspot-hypothesis-bisect.md](r06-014-coverage-blindspot-hypothesis-bisect.md)
+- 同模块关联页（D05-new-025）：[r06-025-hardfault-hil-min-repro.md](r06-025-hardfault-hil-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vwjkff）
 
-示例 dhxe89：超时 169 ms，校验 0x9FB6，重试 7 次，偏移 0x4660，样本 119 份，接口 I2C。 核对 dhxe89：样本 40 条；掩码 0xF7FF；接口 UART；电压 3.2 V；偏移 0x2901。 复核 dhxe89：校验 0x8205，总线 DMA，接口 I2C，阈值 81 %，电压 2.4 V，超时 582 ms。 核对 dhxe89：步长 27 KB；偏移 0x544C；电流 542 mA；样本 84 份；重试 2 次。 提醒 dhxe89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 dhxe89：记录 D05-deepen-014 的主题为「覆盖率盲区定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+示例 dhxe89：超时 169 ms，校验 0x9FB6，重试 7 次，偏移 0x4660，样本 119 份，接口 I2C。核对 dhxe89：样本 40 条；掩码 0xF7FF；接口 UART；电压 3.2 V；偏移 0x2901。复核 dhxe89：校验 0x8205，总线 DMA，接口 I2C，阈值 81 %，电压 2.4 V，超时 582 ms。核对 dhxe89：步长 27 KB；偏移 0x544C；电流 542 mA；样本 84 份；重试 2 次。提醒 dhxe89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 dhxe89：记录 D05-deepen-014 的主题为「覆盖率盲区定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：覆盖率盲区定位的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-013-coverage-blindspot-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：覆盖率盲区定位的调试上下文打包与修复验证—— 失败案例、复现验证与](./r06-deepen-015-coverage-blindspot-context-pack.md)

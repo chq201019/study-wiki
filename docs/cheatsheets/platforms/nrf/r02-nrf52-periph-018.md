@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：GPIO 中断使能与标志清除（Adafruit Feather nRF52840 · R02-018）"
-description: "nRF52 外设/寄存器速查表：GPIO 中断使能与标志清除；适用 Adafruit Feather nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：GPIO 中断使能与标志清除（Adafruit Feather nRF52840）"
+description: "nRF52 外设/寄存器速查表：GPIO 中断使能与标志清除；适用 Adafruit Feather nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Adafruit Feather nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：GPIO 中断使能与标志清除（Adafruit Feather nRF52840 · R02-018）
+# nRF52 外设/寄存器速查表：GPIO 中断使能与标志清除（Adafruit Feather nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Adafruit Feather nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-018
+> **适用型号/版本**：nRF52（代表：Adafruit Feather nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提（GPIO 中断使能与标志清除）**：调试时优先校验 GPIO_OUTSET 的外设时钟/复位是否已使能；nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **GPIO 中断使能与标志清除｜寄存器设定顺序（焦点 GPIO_OUTSET）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_OUTSET 与 GPIO_IN 查明写入生效。
 8. **GPIO 中断使能与标志清除 / 中断优先级与并发**：SAADC_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **典型寄存器误配与勘误 · GPIO 中断使能与标志清除**：禁止把其他系列寄存器/位域套用到 nRF52；APP_ERROR_CHECK 触发断言/死循环 是「GPIO 中断使能与标志清除」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
+9. **典型寄存器误配与勘误 · GPIO 中断使能与标志清除**：禁止把其他系列寄存器/位域套用到 nRF52；APP_ERROR_CHECK 触发断言/死循环是「GPIO 中断使能与标志清除」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（GPIO 中断使能与标志清除）**：运用 nrfutil device list、arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 或调试器读回 GPIO_OUTSET 与外设状态寄存器；结合 P0.05–P0.08（GPIOTE/普通 IO） 的实测波形/电平判断是设定故障还是电气故障。
-11. **GPIO 中断使能与标志清除｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） 等目标寄存器逐项复验。
+11. **GPIO 中断使能与标志清除｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等） 等目标寄存器逐项复验。
 12. **GPIO 中断使能与标志清除 / 来源与边界说明**：核验日期 2026-12-16；基于 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · Adafruit Feather nRF52840 · R02-018
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · Adafruit Feather nRF52840 · 
  * 主题: GPIO 中断使能与标志清除 | 焦点: GPIO_OUTSET */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -77,7 +75,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Adafruit Feather nRF52840 的「GPIO 中断使能与标志清除」比对清单排查 GPIO_OUTSET 与 GPIO_IN，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-018 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Adafruit Feather nRF52840 的「GPIO 中断使能与标志清除」比对清单排查 GPIO_OUTSET 与 GPIO_IN，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -91,21 +89,21 @@ void r02_gpio_init(const struct device *port) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「GPIO 中断使能与标志清除」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-018）
+## 实作任务单
 
 - 任务 A（Adafruit Feather nRF52840）：围绕「GPIO 中断使能与标志清除」在 GPIO_OUTSET 上搭建最小测试，记录 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 的输出，并复核 `GPIOTE_INTENSET/EVENTS_IN[n]` 的读回值。
-- 任务 B：以 GPIO_IN 作交叉查验，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 查验周期、触发沿与标志清除，记录 R02-018 实测波形。
+- 任务 B：以 GPIO_IN 作交叉查验，对照 `TIMER_PRESCALER` 与 `POWER_CLOCK_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NO_MEM（GPIOTE 通道耗尽）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Adafruit Feather nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-018｜核验人/日期：______。
+- 验收记录：型号 Adafruit Feather nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-018 复核命令单 | nRF52 | Adafruit Feather nRF52840
+#  复核命令单 | nRF52 | Adafruit Feather nRF52840
 # 主题: GPIO 中断使能与标志清除 | 焦点: GPIO_OUTSET
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
-echo 'verify R02-018 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -124,4 +122,8 @@ echo 'verify R02-018 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-019（同系列同表型）](./r02-nrf52-periph-019.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-periph-019.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：上下拉/开漏/驱动强度配置（Seeed XIAO nRF5284](./r02-nrf52-periph-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：GPIOTE/PPI/DPPIC 中断路由（nRF52840-D](./r02-nrf52-periph-019.md)

@@ -1,9 +1,8 @@
 ---
-title: "单元测试生成：版本号比较 的隔离依赖、单输入单断言与失败定位"
-description: "单元测试生成：版本号比较：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "unit", "version"]
+title: "单元测试生成：版本号比较的隔离依赖、单输入单断言与失败定位"
+description: "单元测试生成：版本号比较：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "version"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 单元测试生成：版本号比较 的隔离依赖、单输入单断言与失败定位
+# 单元测试生成：版本号比较的隔离依赖、单输入单断言与失败定位
 
-验收 jvzt64：频率 403 kHz；步长 63 B；校验 0x453D；偏移 0x431E；功率 438 mW；接口 SPI。 基线 jvzt64：接口 CAN，步长 39 B，重试 1 次，阈值 55 %，校验 0x0062；主题 单元测试生成：版本号比较。 对照 jvzt64：总线 I2C；温度 28 °C；电流 761 mA；步长 64 KB；超时 476 ms；功率 294 mW。
+验收 jvzt64：频率 403 kHz；步长 63 B；校验 0x453D；偏移 0x431E；功率 438 mW；接口 SPI。基线 jvzt64：接口 CAN，步长 39 B，重试 1 次，阈值 55 %，校验 0x0062；主题单元测试生成：版本号比较。对照 jvzt64：总线 I2C；温度 28 °C；电流 761 mA；步长 64 KB；超时 476 ms；功率 294 mW。
 
 ## 适用范围与核验口径（wdrqxf）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 jvzt64：掩码 0xE5BB、步长 20 B、电流 510 mA、功率 555 mW、阈值 94 %、频率 269 kHz。 跟踪 jvzt64：样本 76 组；重试 6 轮；时钟 223 MHz；步长 46 KB；功率 696 mW；温度 25 °C。 配置 jvzt64：温度 83 °C、校验 0x7AD5、步长 40 B、电压 3.0 V。
+口径 jvzt64：掩码 0xE5BB、步长 20 B、电流 510 mA、功率 555 mW、阈值 94 %、频率 269 kHz。跟踪 jvzt64：样本 76 组；重试 6 轮；时钟 223 MHz；步长 46 KB；功率 696 mW；温度 25 °C。配置 jvzt64：温度 83 °C、校验 0x7AD5、步长 40 B、电压 3.0 V。
 
 ## 核心要点（8 条）（wdrqxf）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k version_compare` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-009） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-009） |
 
-复核 jvzt64：总线 I2C，校验 0x7AD5，步长 23 B，电压 3.3 V，电流 228 mA，温度 72 °C。 复核 jvzt64：掩码 0xE5BB；接口 UART；电流 384 mA；超时 109 ms。 归档 jvzt64：阈值 91 %；温度 16 °C；接口 ADC；时钟 216 MHz；偏移 0x82DA；掩码 0x0039。
+复核 jvzt64：总线 I2C，校验 0x7AD5，步长 23 B，电压 3.3 V，电流 228 mA，温度 72 °C。复核 jvzt64：掩码 0xE5BB；接口 UART；电流 384 mA；超时 109 ms。归档 jvzt64：阈值 91 %；温度 16 °C；接口 ADC；时钟 216 MHz；偏移 0x82DA；掩码 0x0039。
 
 ```python
 # 版本号比较（pytest 8.x 参数化单元测试）
@@ -94,7 +93,7 @@ test -f reports/unit-version-compare.xml && echo "PASS D06-new-009"
 
 ## 可核验事实清单（10 条）（wdrqxf）
 
-- **事实 1：** 记录 D06-new-009：版本号比较 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x0165 / 193 ms / 2.1 V / PWM / E0139 / 核验日期：2026-12-17）（D06-new-009）
+- **事实 1：** 记录 D06-new-009：版本号比较使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x0165 / 193 ms / 2.1 V / PWM / E0139 / 核验日期：2026-12-17）（D06-new-009）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「版本号比较」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x023A / 206 ms / 2.2 V / DMA / E0142 / 核验日期：2026-12-17）（D06-new-009）
 - **事实 3：** 失败模式：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0CEE / 219 ms / 2.3 V / ADC / E0145 / 核验日期：2026-12-17）（D06-new-009）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0A0F / 232 ms / 2.4 V / DMA / E0148 / 核验日期：2026-12-17）（D06-new-009）
@@ -142,31 +141,35 @@ test -f reports/unit-version-compare.xml && echo "PASS D06-new-009"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000808C / 80 MHz / 150 ms / 3.1 V / 94% / 204 KB / R06-D06 / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000808C / 80 MHz / 150 ms / 3.1 V / 94% / 204 KB / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wdrqxf）
 
-样例 jvzt64：阈值 68 %，重试 8 轮，功率 685 mW，掩码 0x4122，电流 464 mA，接口 ADC。 核对 jvzt64：校验 0x3624，电流 735 mA，功率 771 mW，步长 61 B。 配置 jvzt64：超时 233 ms，电压 2.1 V，电流 238 mA，掩码 0x4122；命令 pytest --cov=src --cov-report=term-missing。
+样例 jvzt64：阈值 68 %，重试 8 轮，功率 685 mW，掩码 0x4122，电流 464 mA，接口 ADC。核对 jvzt64：校验 0x3624，电流 735 mA，功率 771 mW，步长 61 B。配置 jvzt64：超时 233 ms，电压 2.1 V，电流 238 mA，掩码 0x4122；命令 pytest --cov=src --cov-report=term-missing。
 
-归档 jvzt64：电流 369 mA；接口 GPIO；重试 6 轮；功率 550 mW；总线 DMA；阈值 77 %。 样例 jvzt64：电压 2.2 V、偏移 0x5819、超时 256 ms、步长 5 B。 归档 jvzt64：频率 526 kHz，样本 14 份，温度 82 °C，功率 501 mW，阈值 77 %。
+归档 jvzt64：电流 369 mA；接口 GPIO；重试 6 轮；功率 550 mW；总线 DMA；阈值 77 %。样例 jvzt64：电压 2.2 V、偏移 0x5819、超时 256 ms、步长 5 B。归档 jvzt64：频率 526 kHz，样本 14 份，温度 82 °C，功率 501 mW，阈值 77 %。
 
-口径 jvzt64：样本 68 份、电压 3.1 V、超时 489 ms、偏移 0x431E、温度 63 °C、阈值 67 %。 归档 jvzt64：总线 CAN，重试 3 轮，电流 641 mA，阈值 67 %。 对照 jvzt64：阈值 68 %，接口 PWM，温度 79 °C，频率 171 kHz。 验收 jvzt64：功率 139 mW，电压 2.9 V，频率 441 kHz，样本 15 份，阈值 59 %，温度 54 °C。 样例 jvzt64：时钟 189 MHz，超时 59 ms，总线 SPI，温度 90 °C，电流 662 mA。
+口径 jvzt64：样本 68 份、电压 3.1 V、超时 489 ms、偏移 0x431E、温度 63 °C、阈值 67 %。归档 jvzt64：总线 CAN，重试 3 轮，电流 641 mA，阈值 67 %。对照 jvzt64：阈值 68 %，接口 PWM，温度 79 °C，频率 171 kHz。验收 jvzt64：功率 139 mW，电压 2.9 V，频率 441 kHz，样本 15 份，阈值 59 %，温度 54 °C。样例 jvzt64：时钟 189 MHz，超时 59 ms，总线 SPI，温度 90 °C，电流 662 mA。
 
 ## 关联阅读（wdrqxf）
 
-- R06 配套深化页：[r06-deepen-009-d06-unit-version-compare.md](r06-deepen-009-d06-unit-version-compare.md)
-- 同模块 R06 关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
+- 配套深化页：[r06-deepen-009-d06-unit-version-compare.md](r06-deepen-009-d06-unit-version-compare.md)
+- 同模块关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 wyn98：样本 52 条，阈值 64%，超时 354 ms，校验 0x0B1A，CAN 总线 196 MHz，主题 单元测试生成：版本号比较，核验日期 2026-12-17。 记录 wyn98：样本 34 条，阈值 95%，超时 46 ms，校验 0x0490，CAN 总线 123 MHz，主题 单元测试生成：版本号比较，核验日期 2026-12-17。 记录 wyn98：样本 59 条，阈值 70%，超时 473 ms，校验 0x0A65，I2C 总线 35 MHz，主题 单元测试生成：版本号比较，核验日期 2026-12-17。
+记录 wyn98：样本 52 条，阈值 64%，超时 354 ms，校验 0x0B1A，CAN 总线 196 MHz，主题单元测试生成：版本号比较，核验日期 2026-12-17。记录 wyn98：样本 34 条，阈值 95%，超时 46 ms，校验 0x0490，CAN 总线 123 MHz，主题单元测试生成：版本号比较，核验日期 2026-12-17。记录 wyn98：样本 59 条，阈值 70%，超时 473 ms，校验 0x0A65，I2C 总线 35 MHz，主题单元测试生成：版本号比较，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wdrqxf）
 
-跟踪 jvzt64：时钟 137 MHz；样本 98 份；校验 0x453D；步长 15 B；总线 SPI。 复核 jvzt64：接口 DMA，功率 355 mW，电压 3.3 V，掩码 0x4122，步长 54 KB。 对照 jvzt64：频率 743 kHz，温度 33 °C，电压 3.5 V，电流 153 mA。 配置 jvzt64：总线 I2C；校验 0x7AD5；电压 2.7 V；超时 280 ms；样本 111 份。 提醒 jvzt64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：版本号比较」记录不符以官方最新页面为准。 核对 jvzt64：记录 D06-new-009 的主题为「单元测试生成：版本号比较」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
+跟踪 jvzt64：时钟 137 MHz；样本 98 份；校验 0x453D；步长 15 B；总线 SPI。复核 jvzt64：接口 DMA，功率 355 mW，电压 3.3 V，掩码 0x4122，步长 54 KB。对照 jvzt64：频率 743 kHz，温度 33 °C，电压 3.5 V，电流 153 mA。配置 jvzt64：总线 I2C；校验 0x7AD5；电压 2.7 V；超时 280 ms；样本 111 份。提醒 jvzt64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：版本号比较」记录不符以官方最新页面为准。核对 jvzt64：记录 D06-new-009 的主题为「单元测试生成：版本号比较」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成：8 位校验和的隔离依赖、单输入单断言与失败定位](./r06-008-d06-unit-checksum8.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成：定点缩放运算的隔离依赖、单输入单断言与失败定位](./r06-010-d06-unit-fixed-point.md)

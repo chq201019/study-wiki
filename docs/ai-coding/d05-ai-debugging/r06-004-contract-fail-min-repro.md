@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：集成与契约失败 的最小复现已观测证据"
-description: "集成与契约失败 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "contract-fail", "min-repro", "round/r07", "r07-原位深化"]
+title: "AI 辅助调试：集成与契约失败的最小复现已观测证据"
+description: "集成与契约失败 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -15,16 +14,11 @@ sources:
   - "git bisect 文档 · https://git-scm.com/docs/git-bisect · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d05-ai-debugging/r07-025-embedded-hil-fix-verify.md"
-r07_block: "D05-I02"
 ---
 
-# AI 辅助调试：集成与契约失败 的最小复现已观测证据
+# AI 辅助调试：集成与契约失败的最小复现已观测证据
 
-记录 hrcf42：功率 255 mW，电压 2.4 V，接口 CAN，超时 237 ms。 基线 hrcf42：重试 4 次；时钟 130 MHz；阈值 85 %；频率 786 kHz；校验 0xD776；掩码 0x59F5；主题 集成与契约失败 · 最小复现已观测证据。 核对 hrcf42：总线 ADC、频率 595 kHz、时钟 144 MHz、温度 46 °C。
+记录 hrcf42：功率 255 mW，电压 2.4 V，接口 CAN，超时 237 ms。基线 hrcf42：重试 4 次；时钟 130 MHz；阈值 85 %；频率 786 kHz；校验 0xD776；掩码 0x59F5；主题集成与契约失败 · 最小复现已观测证据。核对 hrcf42：总线 ADC、频率 595 kHz、时钟 144 MHz、温度 46 °C。
 
 ## 适用范围与核验口径（xwljha）
 
@@ -38,7 +32,7 @@ r07_block: "D05-I02"
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 hrcf42：掩码 0x009F，总线 ADC，温度 55 °C，样本 47 组，偏移 0x523F，阈值 55 %。 归档 hrcf42：校验 0xE41F；电压 3.4 V；阈值 63 %；掩码 0x55DD。 口径 hrcf42：样本 80 组；步长 20 B；接口 PWM；校验 0x8C09。
+对照 hrcf42：掩码 0x009F，总线 ADC，温度 55 °C，样本 47 组，偏移 0x523F，阈值 55 %。归档 hrcf42：校验 0xE41F；电压 3.4 V；阈值 63 %；掩码 0x55DD。口径 hrcf42：样本 80 组；步长 20 B；接口 PWM；校验 0x8C09。
 
 ## 核心要点（8 条）（xwljha）
 
@@ -62,7 +56,7 @@ r07_block: "D05-I02"
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-004） |
 | `pytest -q -k contract_fail_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-004） |
 
-记录 hrcf42：阈值 70 %；电流 894 mA；重试 3 轮；电压 2.8 V；偏移 0x523F；掩码 0x59F5。 跟踪 hrcf42：重试 5 轮、阈值 92 %、温度 64 °C、电压 3.6 V、超时 304 ms。 样例 hrcf42：超时 209 ms、电压 2.3 V、重试 3 轮、偏移 0xFE2A。
+记录 hrcf42：阈值 70 %；电流 894 mA；重试 3 轮；电压 2.8 V；偏移 0x523F；掩码 0x59F5。跟踪 hrcf42：重试 5 轮、阈值 92 %、温度 64 °C、电压 3.6 V、超时 304 ms。样例 hrcf42：超时 209 ms、电压 2.3 V、重试 3 轮、偏移 0xFE2A。
 
 ```python
 # 主题：集成与契约失败 · 最小复现已观测证据（D05-new-004）
@@ -150,35 +144,33 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B01A / 104 MHz / 36 ms / 3.4 V / 86% / 90 KB / R06-D05 / E0826 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B01A / 104 MHz / 36 ms / 3.4 V / 86% / 90 KB / E0826 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xwljha）
 
-复核 hrcf42：接口 UART、校验 0x7FC3、样本 30 条、偏移 0xFE2A。 示例 hrcf42：时钟 23 MHz，功率 241 mW，总线 I2C，偏移 0xFE2A，校验 0xD776。 复核 hrcf42：频率 368 kHz，阈值 73 %，重试 8 次，时钟 168 MHz，掩码 0xA2D2；命令 pytest -q -x --tb=short。
+复核 hrcf42：接口 UART、校验 0x7FC3、样本 30 条、偏移 0xFE2A。示例 hrcf42：时钟 23 MHz，功率 241 mW，总线 I2C，偏移 0xFE2A，校验 0xD776。复核 hrcf42：频率 368 kHz，阈值 73 %，重试 8 次，时钟 168 MHz，掩码 0xA2D2；命令 pytest -q -x --tb=short。
 
-跟踪 hrcf42：接口 UART；时钟 184 MHz；温度 37 °C；电压 3.0 V。 记录 hrcf42：掩码 0x009F、超时 154 ms、重试 1 轮、时钟 127 MHz、总线 I2C。 归档 hrcf42：样本 95 份、掩码 0xD16D、重试 4 轮、电流 281 mA、总线 SPI。
+跟踪 hrcf42：接口 UART；时钟 184 MHz；温度 37 °C；电压 3.0 V。记录 hrcf42：掩码 0x009F、超时 154 ms、重试 1 轮、时钟 127 MHz、总线 I2C。归档 hrcf42：样本 95 份、掩码 0xD16D、重试 4 轮、电流 281 mA、总线 SPI。
 
-归档 hrcf42：电流 102 mA，功率 640 mW，时钟 29 MHz，偏移 0xFE2A。 样例 hrcf42：接口 PWM；校验 0x7FC3；电压 2.3 V；样本 27 份。 跟踪 hrcf42：频率 273 kHz，步长 31 B，掩码 0x5C5E，校验 0x8C09，功率 721 mW，阈值 77 %。 跟踪 hrcf42：步长 16 KB，温度 70 °C，超时 453 ms，电流 395 mA。 记录 hrcf42：校验 0xE41F、时钟 151 MHz、电流 230 mA、偏移 0xFE2A、温度 80 °C。
+归档 hrcf42：电流 102 mA，功率 640 mW，时钟 29 MHz，偏移 0xFE2A。样例 hrcf42：接口 PWM；校验 0x7FC3；电压 2.3 V；样本 27 份。跟踪 hrcf42：频率 273 kHz，步长 31 B，掩码 0x5C5E，校验 0x8C09，功率 721 mW，阈值 77 %。跟踪 hrcf42：步长 16 KB，温度 70 °C，超时 453 ms，电流 395 mA。记录 hrcf42：校验 0xE41F、时钟 151 MHz、电流 230 mA、偏移 0xFE2A、温度 80 °C。
 
 ## 关联阅读（xwljha）
 
-- R06 配套深化页：[r06-deepen-004-contract-fail-min-repro.md](r06-deepen-004-contract-fail-min-repro.md)
-- 同模块 R06 关联页（D05-new-017）：[r06-017-flaky-repro-hypothesis-bisect.md](r06-017-flaky-repro-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-004-contract-fail-min-repro.md](r06-deepen-004-contract-fail-min-repro.md)
+- 同模块关联页（D05-new-017）：[r06-017-flaky-repro-hypothesis-bisect.md](r06-017-flaky-repro-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xwljha）
 
-口径 hrcf42：重试 8 轮，功率 764 mW，超时 78 ms，电流 528 mA，步长 17 KB。 基线 hrcf42：频率 35 kHz、偏移 0xF1E6、电流 205 mA、校验 0x8C09、掩码 0xA2D2、功率 601 mW。 对照 hrcf42：偏移 0xA5EB；功率 435 mW；样本 103 份；步长 26 B。 对照 hrcf42：频率 260 kHz，偏移 0xF1E6，电流 760 mA，重试 1 次，掩码 0xA2D2，校验 0xE4FB。 提醒 hrcf42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 hrcf42：记录 D05-new-004 的主题为「集成与契约失败 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+口径 hrcf42：重试 8 轮，功率 764 mW，超时 78 ms，电流 528 mA，步长 17 KB。基线 hrcf42：频率 35 kHz、偏移 0xF1E6、电流 205 mA、校验 0x8C09、掩码 0xA2D2、功率 601 mW。对照 hrcf42：偏移 0xA5EB；功率 435 mW；样本 103 份；步长 26 B。对照 hrcf42：频率 260 kHz，偏移 0xF1E6，电流 760 mA，重试 1 次，掩码 0xA2D2，校验 0xE4FB。提醒 hrcf42：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与契约失败 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 hrcf42：记录 D05-new-004 的主题为「集成与契约失败 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D05-I02 · 嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强）
 
-按 D05-I02 口径，溯源 ivmm14 对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」给出 并发 29 任务；端口 /dev/ttyUSB1；电流 83 mA，误差 8 % / 频率 194 MHz；功率 595 mW；轮次 6 轮；补充项 配置默认值。 针对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的依赖版本，落地 ivmm14 给出字段 误报率 3 % | 用例 6 个，且误差 15 %；超时 414 ms、深度 11 级，且步长 83 KB / 版本 v9.8.1。 按 D05-I02 口径，抽查 ivmm14 对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」给出 缓冲 148 byte；温度 92 °C，且轮次 5 次、占比 51 % / 长度 3463 byte，版本 v9.1.4，阈值 70 % / 功率 555 mW；补充项 版本核验。
 
 ### 适用范围与核验口径（ivmm14）
 
@@ -186,24 +178,14 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | --- | --- |
 | 记录编号 | D05-I02 |
 | 所属模块 | D05（AI 辅助调试） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助调试 |
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ivmm14 检查「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 配置默认值 时记录：频率 54 kHz，占比 65 %；版本 v4.8.0；温度 87 °C，深度 8 级；并队列 30 项；关联命令 pytest -q -x --tb=short。 复核 ivmm14（D05-I02）在「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」主题下复核：误报率 3 %，频率 103 MHz，偏移 0x0375；并并发 24 线程，电流 869 mA，且长度 2885 byte、步长 24 B、校验 0x1369。 复核 ivmm14 检查「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 抓包对比 时记录：覆盖率 97 %；并耗时 264 ms；掩码 0xA3C5；并接口 PWM；阈值 82 %，地址 0x400F7062；关联命令 pytest -q -x --tb=short。
 
 ### 核心要点（8 条）（ivmm14）
 
-1. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】先把现象压缩成最小可复现输入，固定环境、剥离无关模块，保留失败断言与完整退出码（记录 D05-I02）（CAN / 96 ms / 0x0C9B / E0186 / 核验日期：2026-12-17）（D05-I02）
-2. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】日志证据按时间戳对齐，记录串口波特率、日志级别与来源文件，不只贴最后一行报错（记录 D05-I02）（CAN / 103 ms / 0x0BAD / E0191 / 核验日期：2026-12-17）（D05-I02）
-3. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】假设列表一次只验证一条，每条假设写明预期观测、实际观测与判定结论（记录 D05-I02）（DMA / 110 ms / 0x0D29 / E0196 / 核验日期：2026-12-17）（D05-I02）
-4. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】二分定位使用 git bisect，每次验证一个提交并保存 first-bad 与 last-good 哈希（记录 D05-I02）（GPIO / 117 ms / 0x0899 / E0201 / 核验日期：2026-12-17）（D05-I02）
-5. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】内存问题优先用 AddressSanitizer 与 UBSan 复现，并发问题使用 ThreadSanitizer（记录 D05-I02）（ADC / 124 ms / 0x0C9B / E0206 / 核验日期：2026-12-17）（D05-I02）
-6. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】core dump 与寄存器转储保存原始文件与解析脚本版本，回溯符号化后再归档（记录 D05-I02）（SPI / 131 ms / 0x05A7 / E0211 / 核验日期：2026-12-17）（D05-I02）
-7. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】修复后用同一最小输入重跑，确认目标用例转绿且相邻回归用例无退化（记录 D05-I02）（UART / 138 ms / 0x02CA / E0216 / 核验日期：2026-12-17）（D05-I02）
-8. 【嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强】调试上下文打包包含任务书、复现命令、证据文件、假设表与已排除项，便于交接（记录 D05-I02）（UART / 145 ms / 0x082C / E0221 / 核验日期：2026-12-17）（D05-I02）
 
 ### 实战命令与代码（ivmm14）
 
@@ -216,11 +198,10 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-I02） |
 | `pytest -q -k embedded_hil_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-I02） |
 
-按 D05-I02 口径，审查 ivmm14 对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」给出 接口 ADC | 电压 16.4 V、误报率 5 %，且依赖 20 个、电流 316 mA；版本 v2.1.7、校验 0xC550；补充项 版本核验。 标注 ivmm14（D05-I02）在「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」主题下复核：轮次 2 次，保护率 91 % | 偏移 0x00CD；样本 167 条，依赖 8 个；步长 63 B，且接口 DMA、功率 303 mW。 针对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的版本核验，拆解 ivmm14 给出字段 种子 46314，占比 6 %，温度 17 °C | 校验 0x72F5；端口 /dev/ttyUSB0，缓冲 165 KB；并耗时 32 ms | 样本 225 份。
 
 ```python
 #!/usr/bin/env python3
-# 最小复现包装：嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强（D05-I02）
+# 最小复现包装：嵌入式与 HIL 台架 · 修复与回归验证 的 补充（D05-I02）
 import subprocess, sys, time
 cmd = ["pytest", "-q", "-k", "embedded_hil_fix_verify", "--tb=short"]
 t0 = time.time()
@@ -254,7 +235,6 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ### 可核验事实清单（10 条）（ivmm14）
 
-- **事实 1：** 主题「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」：git bisect 对 N 个提交的定位次数约为 log2(N)，每次用 good/bad 标记提交（0x0C17 / 146 ms / 3.2 V / ADC / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D05-I02）
 - **事实 2：** AddressSanitizer 编译参数为 -fsanitize=address -g -O1，UBSan 使用 -fsanitize=undefined（0x05CB / 159 ms / 3.3 V / UART / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D05-I02）
 - **事实 3：** ThreadSanitizer 使用 -fsanitize=thread 检测数据竞争，不能与 ASan 同时启用（0x0449 / 172 ms / 3.4 V / UART / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D05-I02）
 - **事实 4：** pytest 退出码 0 全绿、1 用例失败、2 中断、5 无用例（0x0228 / 185 ms / 3.5 V / CAN / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D05-I02）
@@ -302,29 +282,29 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A062 / 96 MHz / 108 ms / 3.3 V / 86% / 162 KB / R07-D05 / E0896 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A062 / 96 MHz / 108 ms / 3.3 V / 86% / 162 KB / E0896 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（ivmm14）
 
-按 D05-I02 口径，采样 ivmm14 对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」给出 样本 68 条，频率 239 kHz；深度 3 级；重试 2 次；轮次 2 次；并偏移 0x0CE8；补充项 回滚步骤。 围绕「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 修复回归 与 证据归档，跟踪 ivmm14 记录 种子 98783；并用例 38 条、占比 31 % / 耗时 103 ms，且偏移 0x0785，掩码 0x1527；漏报率 2 %。 围绕「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 人工裁决 与 权限范围，拆解 ivmm14 记录 校验 0xA850 | 端口 /dev/ttyUSB0 / 重试 7 次、功率 778 mW；缓冲 65 byte、超时 833 ms。
 
-按 D05-I02 口径，标注 ivmm14 对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」给出 队列 52 条 | 并发 17 线程，阈值 97 %，掩码 0xEA40 | 版本 v5.7.7 | 保护率 85 %；补充项 输出格式。 按 D05-I02 口径，演练 ivmm14 对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」给出 覆盖率 99 % | 步长 90 B；版本 v3.9.2；功率 127 mW，温度 68 °C；用例 51 个；种子 3004；补充项 依赖版本。 拆解 ivmm14（D05-I02）在「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」主题下复核：误差 186 ppm、步长 87 B；并依赖 18 个，电流 688 mA | 样本 99 批；并覆盖率 77 % / 保护率 96 % | 用例 16 条。
 
-针对「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的依赖版本，核对 ivmm14 给出字段 重试 8 轮 / 掩码 0x994E，依赖 26 项 / 超时 66 ms | 轮次 7 次，长度 298 KB。 提醒 ivmm14：本页「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-I02 记录不符，以官方最新页面为准并登记差异。 标注 ivmm14 检查「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 最小复现 时记录：漏报率 3 %，端口 /dev/ttyUSB1，行号 430 L | 用例 12 个；保护率 93 %；电流 600 mA，占比 44 %；关联命令 pytest -q -x --tb=short。 留档 ivmm14 检查「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 人工裁决 时记录：保护率 72 %，且占比 69 %；版本 v1.0.1；并用例 16 个、阈值 89 %，电压 26.9 V；关联命令 pytest -q -x --tb=short。
 
 ### 关联阅读（ivmm14）
 
-- R07 对应新增页（D05-N025）：[r07-025-embedded-hil-fix-verify.md](r07-025-embedded-hil-fix-verify.md)
+- 对应新增页（D05-N025）：[r07-025-embedded-hil-fix-verify.md](r07-025-embedded-hil-fix-verify.md)
 
 ### 引用来源与核验（ivmm14）
 
-围绕「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 日志字段 与 版本核验，复算 ivmm14 记录 误差 48 ppm，样本 223 批，种子 92483，电压 25.7 V；并总线 DMA。 围绕「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」的 回滚步骤 与 输入边界，采样 ivmm14 记录 版本 v6.0.1；并耗时 248 ms；并温度 60 °C、漏报率 8 %，步长 76 B，行号 422 L；偏移 0x0D29。 回归 ivmm14 在「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」主题下复核 日志字段：版本 v3.9.2、重试 5 次、依赖 32 项、行号 637 L；偏移 0x0191；用例 46 条 | 误差 105 % | 深度 7 级。 对照 ivmm14（D05-I02）在「嵌入式与 HIL 台架 · 修复与回归验证 的 R07 原位补强」主题下复核：重试 8 次 | 步长 49 B / 地址 0x4005B5FB，且阈值 62 %，电压 10.3 V；超时 386 ms。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证](./r06-003-unit-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：集成与契约失败的假设迭代与二分定位](./r06-005-contract-fail-hypothesis-bisect.md)

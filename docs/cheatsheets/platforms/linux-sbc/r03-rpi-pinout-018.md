@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚（Raspberry Pi 3B+ · R03-018）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/rpi"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rpi"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚（Raspberry Pi 3B+ · R03-018）
+# 树莓派 3/4/5/Zero 引脚映射速查表：SPI 双线/四线 QSPI/OSPI 引脚（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-018
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜SPI 双线/四线 QSPI/OSPI 引脚**：树莓派 3/4/5/Zero（适用 Raspberry Pi 3B+）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本篇聚焦「SPI 双线/四线 QSPI/OSPI 引脚」（SPI）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **SPI 实例与引脚总览**：SPI0（GPIO7–11，40-pin 19/21/23/24/26）+ SPI1（GPIO16–21，按 Pi 4/5 启用）；焦点资源 SPI TFT（GPIO10/9/11/8/7），备用/交叉资源 物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0）。先按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 校验封装与引脚复用编号，再改原理图或板级连线。
+2. **SPI 实例与引脚总览**：SPI0（GPIO7–11，40-pin 19/21/23/24/26）+ SPI1（GPIO16–21，按 Pi 4/5 启用）；焦点资源 SPI TFT（GPIO10/9/11/8/7），备用/交叉资源物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0）。先按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 校验封装与引脚复用编号，再改原理图或板级连线。
 3. **SPI 双线/四线 QSPI/OSPI 引脚｜信号分组与方向**：光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C）；物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0）。查验每个引脚的输入/输出/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **SPI 双线/四线 QSPI/OSPI 引脚｜电平、上拉与终端**：SPI1 需 dtoverlay=spi1-* 启用；3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
 5. **SPI 双线/四线 QSPI/OSPI 引脚｜时钟与引脚复用约束**：调试时优先核实 SPI TFT（GPIO10/9/11/8/7） 的外设时钟源与复用选择；spidev_test 与 spidev 决定分频/模式；SPI0（GPIO7–11，40-pin 19/21/23/24/26）+ SPI1（GPIO16–21，按 Pi 4/5 启用）。
@@ -50,7 +48,7 @@ sources:
 9. **SPI 双线/四线 QSPI/OSPI 引脚｜中断/DMA 引脚限制**：dtoverlay/DT overlay 与 spi-core 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI 双线/四线 QSPI/OSPI 引脚｜封装/板卡差异**：同系列不同封装或板卡（Raspberry Pi 5 (8GB) 等）排针引出不同；以板级原理图和 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **SPI 双线/四线 QSPI/OSPI 引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **SPI 双线/四线 QSPI/OSPI 引脚｜来源与核验边界**：核验日期 2026-12-16；依据 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档 与 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
+12. **SPI 双线/四线 QSPI/OSPI 引脚｜来源与核验边界**：核验日期 2026-12-16；依据 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档与 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-018 · 树莓派 3/4/5/Zero · SPI · Raspberry Pi 3B+
+#  · 树莓派 3/4/5/Zero · SPI · Raspberry Pi 3B+
 # 主题: SPI 双线/四线 QSPI/OSPI 引脚
 ls /sys/class/spidev/
 spidev_test -D /dev/spidev0.0 -s 1000000
@@ -74,73 +72,73 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-018'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Raspberry Pi 3B+ 的「SPI 双线/四线 QSPI/OSPI 引脚」查验清单查验 SPI TFT（GPIO10/9/11/8/7） 与 物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-018 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Raspberry Pi 3B+ 的「SPI 双线/四线 QSPI/OSPI 引脚」查验清单查验 SPI TFT（GPIO10/9/11/8/7） 与物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 频率过高导致数据错位/CRC 失败。
 - SPI1 未启用或引脚被蓝牙/其他功能占用。
 - spidev_test: can't open /dev/spidev0.0（spi 未启用或 CE 设备不存在）。
-- 设定边界：SPI TFT（GPIO10/9/11/8/7） 与 物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0） 不可直接照搬其他型号的复用/时钟/中断设置，需按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 对照复位值与保留位。
+- 设定边界：SPI TFT（GPIO10/9/11/8/7） 与物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0） 不可直接照搬其他型号的复用/时钟/中断设置，需按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 对照复位值与保留位。
 - 版本边界：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI 双线/四线 QSPI/OSPI 引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-018）
+## 总线实作任务单
 
 - 任务 A（Raspberry Pi 3B+）：围绕「SPI 双线/四线 QSPI/OSPI 引脚」在 SPI TFT（GPIO10/9/11/8/7） 上搭建最小测试，记录 `gpioset -c gpiochip0 17=1` 的输出，并比对 `spi-core` 的读回值。
-- 任务 B：以 物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0） 作交叉复核，对照 `DT spi 节点` 与 `光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C）` 复核波形、电平与状态标志，记录 R03-018 实测数据。
+- 任务 B：以物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0） 作交叉复核，对照 `DT spi 节点` 与 `光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「spidev_test: can't open /dev/spidev0.0（spi 未启用或 CE 设备不存在）」边界场景，按本页定位步骤排查并用 `gpionotify -c gpiochip0 17` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-018｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-018 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
 # 主题: SPI 双线/四线 QSPI/OSPI 引脚 | 总线: SPI | 焦点: SPI TFT（GPIO10/9/11/8/7）
 raspi-gpio get 18（旧 Pi）
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
-echo 'verify R03-018 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0）；SPI TFT（GPIO10/9/11/8/7） | SPI TFT（GPIO10/9/11/8/7） / 物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0） 复用与电平核对 | R03-018-P322 |
-| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x3F；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R03-018-R053 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-018-T616 |
-| 错误注入与恢复 | SPI1 未启用或引脚被蓝牙/其他功能占用 | 轮询超时 41 ms；清标志后重试并记录波形 | R03-018-E349 |
-| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Raspberry Pi 3B+；保留日志/抓包/寄存器读回 | R03-018-C858 |
+| 本页引脚组合 | 物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0）；SPI TFT（GPIO10/9/11/8/7） | SPI TFT（GPIO10/9/11/8/7） / 物理 19/21/23/24/26：GPIO10 MISO / GPIO9 MOSI / GPIO11 SCLK / GPIO8 CE0 / GPIO7 CE1（SPI0） 复用与电平核对 | |
+| 寄存器与标志 | spidev / DT spi 节点 | 示例地址 0x3F；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI1 未启用或引脚被蓝牙/其他功能占用 | 轮询超时 41 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Raspberry Pi 3B+；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0） → spidev → SPI1 未启用或引脚被蓝牙/其他功能占用 → `gpionotify -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-018-rpi-spi-5251；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xF2 0xB0 0x2F 0x42` | SPI 命令/回读字节比对 | R03-018-V298 |
-| V2 | `0x9F 0x34 0x5F 0xC7 0xE0` | SPI 命令/回读字节比对 | R03-018-V485 |
-| V3 | `0x9F 0xBB 0xF0 0xA1 0xF8` | SPI 命令/回读字节比对 | R03-018-V366 |
-| V4 | `0x9F 0x0D 0x21 0x7A 0xD0` | SPI 命令/回读字节比对 | R03-018-V356 |
-| V5 | `0x9F 0xB5 0xF0 0x86 0xFD` | SPI 命令/回读字节比对 | R03-018-V979 |
-| V6 | `0x9F 0x81 0x6F 0x04 0x47` | SPI 命令/回读字节比对 | R03-018-V625 |
-| V7 | `0x9F 0x5B 0xAA 0x33 0x52` | SPI 命令/回读字节比对 | R03-018-V842 |
-| V8 | `0x9F 0x81 0xCB 0x66 0x76` | SPI 命令/回读字节比对 | R03-018-V819 |
+| V1 | `0x9F 0xF2 0xB0 0x2F 0x42` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x34 0x5F 0xC7 0xE0` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xBB 0xF0 0xA1 0xF8` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x0D 0x21 0x7A 0xD0` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xB5 0xF0 0x86 0xFD` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x81 0x6F 0x04 0x47` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x5B 0xAA 0x33 0x52` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x81 0xCB 0x66 0x76` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-018 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3F; SPEED=400000; BITRATE=125k; SAMPLE=81; TIMEOUT_MS=41
-echo 'R03-018 spi rpi 630382'
+echo ' spi rpi 630382'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-018 spi rpi 630382'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-019（同系列同表型）](./r03-rpi-pinout-019.md)
-- [上一轮同类速查表 R02](./r02-rpi-pinout-018.md)
+- [相关速查表：（同系列同表型）](./r03-rpi-pinout-019.md)
+- [上一轮同类速查表](./r02-rpi-pinout-018.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：SPI 多从机 CS 引脚与片选扩展（Raspbe](./r03-rpi-pinout-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：SPI DMA 通道与引脚复用（Raspberry](./r03-rpi-pinout-019.md)

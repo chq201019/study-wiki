@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：边缘模型推理链路——数据一致性与验收证据"
-description: "深化·数据一致性：边缘模型推理链路 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "integration", "model-infer-flow", "deepen"]
+title: "深化·AI 辅助测试：边缘模型推理链路——数据一致性与验收证据"
+description: "深化·数据一致性：边缘模型推理链路的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "model-infer-flow"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-009-integration-model-infer-flow.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q -k model_infer_flow --maxfail=1 --tb=short"
@@ -19,9 +17,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：边缘模型推理链路——数据一致性与验收证据
+# 深化·AI 辅助测试：边缘模型推理链路——数据一致性与验收证据
 
-按 D06-D009 mhdq48 口径，HIL 证据 给出 电压 19.0 V | 电流 306 mA，依赖 15 个 / 分辨率 x320。 围绕 资源释放路径 与 失败复现，拆解 mhdq48 留档 掩码 0x7F70；缓冲 129 KB / 超时 450 ms，频率分频 50；另种子 95019；并帧率 84 fps；并漏报率 0 %。 针对「深化·数据一致性：边缘模型推理链路 的测试审查与失败」复核 帧缓冲对齐：比对 mhdq48 给出 队列 62 项；电流 1327 mA，同时样本 634 批；另缓冲 455 byte，芯片 nRF52840 64 MHz。
+按 D06-D009 mhdq48 口径，HIL 证据给出电压 19.0 V | 电流 306 mA，依赖 15 个 / 分辨率 x320。围绕资源释放路径与失败复现，拆解 mhdq48 留档掩码 0x7F70；缓冲 129 KB / 超时 450 ms，频率分频 50；另种子 95019；并帧率 84 fps；并漏报率 0 %。针对「深化·数据一致性：边缘模型推理链路的测试审查与失败」复核帧缓冲对齐：比对 mhdq48 给出队列 62 项；电流 1327 mA，同时样本 634 批；另缓冲 455 byte，芯片 nRF52840 64 MHz。
 
 ## 适用范围与核验口径（mhdq48）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·数据一致性：边缘模型推理链路 的测试审查与失败」复核 错误路径：标注 mhdq48 给出 频率 28 kHz，同时帧率 75 fps / 掩码 0x4DED，种子 17662；误报率 7 % / 并发 4 通道，电压 10.2 V。 以 D06-D009 mhdq48 为基线，断言强度 需满足 误报率 18 %，且步长 1052 KB；另地址 0x40036478，且漏报率 7 %。 按 D06-D009 mhdq48 口径，HIL 证据 给出 阈值 57 %，种子 29221 | 芯片 MSP430F5529 / 偏移 0x05F8；另掩码 0xA093，帧率 8 fps；队列 6 项。
+针对「深化·数据一致性：边缘模型推理链路的测试审查与失败」复核错误路径：标注 mhdq48 给出频率 28 kHz，同时帧率 75 fps / 掩码 0x4DED，种子 17662；误报率 7 % / 并发 4 通道，电压 10.2 V。以 D06-D009 mhdq48 为基线，断言强度需满足误报率 18 %，且步长 1052 KB；另地址 0x40036478，且漏报率 7 %。按 D06-D009 mhdq48 口径，HIL 证据给出阈值 57 %，种子 29221 | 芯片 MSP430F5529 / 偏移 0x05F8；另掩码 0xA093，帧率 8 fps；队列 6 项。
 
 ## 核心要点（8 条）（mhdq48）
 
 1. 【边缘模型推理链路】框架与命令：pytest + requests / Playwright / k6；主验证命令 `pytest -q -k model_infer_flow --maxfail=1 --tb=short`，核验日期 2026-12-17（SPI / 43 ms / 0x0613 / E0133 / 核验日期：2026-12-17）（D06-D009）
 2. 测试目标：边缘模型推理链路；断言口径为「integration；针对「边缘模型推理链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（CAN / 50 ms / 0x026E / E0138 / 核验日期：2026-12-17）（D06-D009）
-3. 失败案例：数据一致性：边缘模型推理链路 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（USB / 57 ms / 0x0E15 / E0143 / 核验日期：2026-12-17）（D06-D009）
+3. 失败案例：数据一致性：边缘模型推理链路审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（USB / 57 ms / 0x0E15 / E0143 / 核验日期：2026-12-17）（D06-D009）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 7 个用例（UART / 64 ms / 0x0688 / E0148 / 核验日期：2026-12-17）（D06-D009）
 5. 确定性：固定随机种子 1011、清理临时目录、禁用外网，重复运行 20 次结果一致（PDM / 71 ms / 0x05C6 / E0153 / 核验日期：2026-12-17）（D06-D009）
 6. 覆盖率与有效性：变更行覆盖率不低于 70%，变异杀死率不低于 78%（ADC / 78 ms / 0x0664 / E0158 / 核验日期：2026-12-17）（D06-D009）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D009） |
 | `pytest -q -k model_infer_flow --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D009） |
 
-按 D06-D009 mhdq48 口径，属性不变量 给出 覆盖率 65 %，功率 947 mW | 重试 3 轮，同时线程 RGB565；并电流 143 mA；地址 0x200166C4。 溯源 mhdq48 在证据归档审查中记录 误差 182 ppm / 阈值 56 %；频率分频 187；误报率 11 %；并耗时 476 ms；采样率 124 Hz，且掩码 0xECC4。 复核 D06-D009 的条目时，mhdq48 与 HIL 证据 交叉验证 漏报率 8 %；偏移 0x094B，队列 46 条，且行号 476 L。
+按 D06-D009 mhdq48 口径，属性不变量给出覆盖率 65 %，功率 947 mW | 重试 3 轮，同时线程 RGB565；并电流 143 mA；地址 0x200166C4。溯源 mhdq48 在证据归档审查中记录误差 182 ppm / 阈值 56 %；频率分频 187；误报率 11 %；并耗时 476 ms；采样率 124 Hz，且掩码 0xECC4。复核 D06-D009 的条目时，mhdq48 与 HIL 证据交叉验证漏报率 8 %；偏移 0x094B，队列 46 条，且行号 476 L。
 
 ```python
 # 边缘模型推理链路 集成测试（D06-D009，pytest + requests）
@@ -75,7 +73,7 @@ def test_model_infer_flow_11_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-D009）
+#  集成与报告归档（D06-D009）
 set -euo pipefail
 pytest -q -m integration -k model_infer_flow --junitxml=reports/integration-model-infer-flow-data.xml
 npx playwright test tests/model-infer-flow.spec.ts --reporter=list || true
@@ -96,9 +94,9 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 
 ## 可核验事实清单（10 条）（mhdq48）
 
-- **事实 1：** 记录 D06-D009：边缘模型推理链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k model_infer_flow --maxfail=1 --tb=short`（0x078F / 0x4001427C / 129 ms / 3.3 V / ADC / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 132 MHz / 43 mA / 144 mW / 38 ppm / 39 °C / 6 bit / 132 byte / 119 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
+- **事实 1：** 记录 D06-D009：边缘模型推理链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k model_infer_flow --maxfail=1 --tb=short`（0x078F / 0x4001427C / 129 ms / 3.3 V / ADC / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 132 MHz / 43 mA / 144 mW / 38 ppm / 39 °C / 6 bit / 132 byte / 119 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
 - **事实 2：** 测试断言：integration；针对「边缘模型推理链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x05A1 / 0x4001D5EC / 142 ms / 3.4 V / SDIO / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 133 MHz / 46 mA / 151 mW / 39 ppm / 44 °C / 7 bit / 133 byte / 120 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
-- **事实 3：** 失败模式：数据一致性：边缘模型推理链路 审查发现断言过弱、边界遗漏或夹具残留（0x08DB / 0x400275E4 / 155 ms / 3.5 V / USB / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 134 MHz / 49 mA / 158 mW / 40 ppm / 49 °C / 8 bit / 134 byte / 121 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
+- **事实 3：** 失败模式：数据一致性：边缘模型推理链路审查发现断言过弱、边界遗漏或夹具残留（0x08DB / 0x400275E4 / 155 ms / 3.5 V / USB / E0139 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 134 MHz / 49 mA / 158 mW / 40 ppm / 49 °C / 8 bit / 134 byte / 121 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0E58 / 0x400305FC / 168 ms / 1.8 V / PDM / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 135 MHz / 52 mA / 165 mW / 41 ppm / 54 °C / 9 bit / 135 byte / 122 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
 - **事实 5：** 随机种子固定为 1011，重复运行 20 次目标 0 次抖动（0x0D1E / 0x4001F268 / 181 ms / 1.9 V / DSI / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 136 MHz / 55 mA / 172 mW / 42 ppm / 59 °C / 10 bit / 136 byte / 123 Hz / 26 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
 - **事实 6：** 变更行覆盖率目标 0.70，变异杀死率目标 0.78（0x0CAE / 0x4001DF40 / 194 ms / 2.0 V / UART / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 137 MHz / 58 mA / 179 mW / 43 ppm / 64 °C / 11 bit / 137 byte / 124 Hz / 29 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D009）
@@ -144,32 +142,32 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E0EB / 128 MHz / 245 ms / 3.3 V / 61% / 299 KB / 48 kHz / 16 bit / R08-D06 / E0591 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E0EB / 128 MHz / 245 ms / 3.3 V / 61% / 299 KB / 48 kHz / 16 bit / E0591 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mhdq48）
 
-跟踪 mhdq48 检查时采样 误报率 10 %，同时版本 v8.8.2，频率 57 kHz，用例 68 个，同时超时 832 ms；种子 23358；另误差 168 %，关联项 张量量化。 标注 mhdq48 对 权限范围 设置阈值并记录 电压 28.4 V；并电流 2338 mA，版本 v5.9.5、误差 101 ppm；芯片 ESP32-S3 240 MHz，同时阈值 61 %、行号 645 L。 演练 mhdq48 对 回滚步骤 设置阈值并记录 深度 10 级；并重试 6 轮，同时超时 976 ms；并功率 131 mW，线程 PCM / 样本 414 帧，且用例 42 个。
+跟踪 mhdq48 检查时采样误报率 10 %，同时版本 v8.8.2，频率 57 kHz，用例 68 个，同时超时 832 ms；种子 23358；另误差 168 %，关联项张量量化。标注 mhdq48 对权限范围设置阈值并记录电压 28.4 V；并电流 2338 mA，版本 v5.9.5、误差 101 ppm；芯片 ESP32-S3 240 MHz，同时阈值 61 %、行号 645 L。演练 mhdq48 对回滚步骤设置阈值并记录深度 10 级；并重试 6 轮，同时超时 976 ms；并功率 131 mW，线程 PCM / 样本 414 帧，且用例 42 个。
 
-比对 mhdq48 在日志字段审查中记录 误差 75 ppm；电压 17.2 V / 版本 v7.2.2 / 地址 0x5001D808，漏报率 0 % | 超时 1176 ms。 对照 mhdq48 把「深化·数据一致性：边缘模型推理链路 的测试审查与」的依赖版本拆为可复算项，其中 覆盖率 81 %；另线程 float32；总线 ADC；另样本 211 帧；帧率 47 fps。 基线 mhdq48 对「深化·数据一致性：边缘模型推理链路 的测试审查与失败修复」做 资源释放路径 抽检：总线 UART，频率 57 kHz；依赖 18 项 | 重试 1 次；另版本 v8.5.8。
+比对 mhdq48 在日志字段审查中记录误差 75 ppm；电压 17.2 V / 版本 v7.2.2 / 地址 0x5001D808，漏报率 0 % | 超时 1176 ms。对照 mhdq48 把「深化·数据一致性：边缘模型推理链路的测试审查与」的依赖版本拆为可复算项，其中覆盖率 81 %；另线程 float32；总线 ADC；另样本 211 帧；帧率 47 fps。基线 mhdq48 对「深化·数据一致性：边缘模型推理链路的测试审查与失败修复」做资源释放路径抽检：总线 UART，频率 57 kHz；依赖 18 项 | 重试 1 次；另版本 v8.5.8。
 
-证据 mhdq48 说明：涉及「深化·数据一致性：边缘模型推理链路 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D009）。 标注 mhdq48 对「深化·数据一致性：边缘模型推理链路 的测试审查与失败修复」做 采样率 抽检：采样率 186 Hz；另帧率 111 fps；并并发 18 线程 | 队列 58 项；重试 9 轮，版本 v7.9.7。
+证据 mhdq48 说明：涉及「深化·数据一致性：边缘模型推理链路的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D009）。标注 mhdq48 对「深化·数据一致性：边缘模型推理链路的测试审查与失败修复」做采样率抽检：采样率 186 Hz；另帧率 111 fps；并并发 18 线程 | 队列 58 项；重试 9 轮，版本 v7.9.7。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「边缘模型推理链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k model_infer_flow --maxfail=1 --tb=short`，样本 11 条（D06-D009 / 样本 53 / 阈值 91% / 核验日期：2026-12-17）。
-- 失败案例为「数据一致性：边缘模型推理链路 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-model-infer-flow-data.xml` 重跑并检查 JUnit 报告（D06-D009 / 样本 70 / 阈值 98% / 核验日期：2026-12-17）。
+- 失败案例为「数据一致性：边缘模型推理链路审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-model-infer-flow-data.xml` 重跑并检查 JUnit 报告（D06-D009 / 样本 70 / 阈值 98% / 核验日期：2026-12-17）。
 - 关键阈值：样本 11 条、变更行覆盖 0.70、变异杀死 0.78、种子 1011（D06-D009 / 样本 87 / 阈值 61% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D009 / 样本 104 / 阈值 68% / 核验日期：2026-12-17）。
 
 ## 关联阅读（mhdq48）
 
-- R08 基础页：[r08-009-integration-model-infer-flow.md](r08-009-integration-model-infer-flow.md)
-- 同模块 R08 关联页（D06-N033）：[r08-033-data-mock-fake-camera-sensor.md](r08-033-data-mock-fake-camera-sensor.md)
+- 基础页：[r08-009-integration-model-infer-flow.md](r08-009-integration-model-infer-flow.md)
+- 同模块关联页（D06-N033）：[r08-033-data-mock-fake-camera-sensor.md](r08-033-data-mock-fake-camera-sensor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mhdq48）
@@ -179,3 +177,7 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：摄像头采集配置链路——性能复核与验收证据](./r08-deepen-008-integration-camera-capture-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：OTA 双轨升级与回滚链路——团队流程与验收证据](./r08-deepen-010-integration-ota-dual-run.md)

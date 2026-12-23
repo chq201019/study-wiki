@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ESP32-C61-DevKitC-1 · R03-008）"
-description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ESP32-C61-DevKitC-1）"
+description: "ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-others"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61-DevKitC-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ESP32-C61-DevKitC-1 · R03-008）
+# ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 时钟拉伸与超时恢复寄存器（ESP32-C61-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 时钟拉伸与超时恢复寄存器｜控制与命令寄存器**：I2C_SCL_LOW_PERIOD_REG、I2C_SDA_HIGH_PERIOD_REG；调试时优先核实 I2C_CTR_REG 的启停位、模式位与时钟使能；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小）。
 4. **I2C 时钟拉伸与超时恢复寄存器｜状态与错误标志**：I2C_CTR_REG、I2C_STATUS_REG；ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **I2C 时钟拉伸与超时恢复寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device；BOOT/strapping 引脚（按型号 DS 表） 与 UART0 TX/RX（默认下载日志） 的复用编号要在初始化前锁定。
-6. **I2C 时钟拉伸与超时恢复寄存器｜中断/DMA/过滤器设置**：I2C_CMD0_REG、I2C_FIFO_CONF_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；i2c_new_master_bus() 与 i2c_master_bus_add_device() 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C 时钟拉伸与超时恢复寄存器｜中断/DMA/过滤器设置**：I2C_CMD0_REG、I2C_FIFO_CONF_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；i2c_new_master_bus 与 i2c_master_bus_add_device 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 时钟拉伸与超时恢复寄存器｜四类总线寄存器交叉查验**：同页还需查验 SPI：SPI_CMD_REG；UART：UART_CONF1_REG；CAN：CNF2；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 时钟拉伸与超时恢复寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 I2C_CTR_REG 与 I2C_CMD0_REG 查明写入生效。
 9. **I2C 时钟拉伸与超时恢复寄存器｜寄存器读回与排错**：用调试器或 idf.py set-target esp32c5 读回关键寄存器；ESP_FAIL（从机 NACK 设备地址或寄存器） 是「I2C 时钟拉伸与超时恢复寄存器」高发异常；对照 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 的复位值与勘误表排查。
@@ -58,14 +56,14 @@ sources:
 | --- | --- | --- | --- |
 | I2C_SCL_LOW_PERIOD_REG | 控制/使能寄存器（I2C 时钟拉伸与超时恢复寄存器） | 开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 先时钟/复位再配置；查 I2C_SDA_HIGH_PERIOD_REG 与 ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） |
 | I2C_SDA_HIGH_PERIOD_REG | 状态/错误标志（I2C 时钟拉伸与超时恢复寄存器） | ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 先时钟/复位再配置；查 I2C_CTR_REG 与 ESP_FAIL（从机 NACK 设备地址或寄存器） |
-| I2C_CTR_REG | 数据/FIFO 寄存器（I2C 时钟拉伸与超时恢复寄存器） | 先 i2c_master_probe() 扫地址再传数据 | 先时钟/复位再配置；查 I2C_STATUS_REG 与 ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
-| I2C_STATUS_REG | 时钟/引脚复用配置（I2C 时钟拉伸与超时恢复寄存器） | 开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 先时钟/复位再配置；查 I2C_CMD0_REG 与 E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低 |
+| I2C_CTR_REG | 数据/FIFO 寄存器（I2C 时钟拉伸与超时恢复寄存器） | 先 i2c_master_probe 扫地址再传数据 | 先时钟/复位再配置；查 I2C_STATUS_REG 与 ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备） |
+| I2C_STATUS_REG | 时钟/引脚复用配置（I2C 时钟拉伸与超时恢复寄存器） | 开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 先时钟/复位再配置；查 I2C_CMD0_REG 与 E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低 |
 | I2C_CMD0_REG | 中断/DMA/过滤器（I2C 时钟拉伸与超时恢复寄存器） | ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 先时钟/复位再配置；查 I2C_FIFO_CONF_REG 与 ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · R03-008
+// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · 
 // 主题: I2C 时钟拉伸与超时恢复寄存器 | 适用: ESP32-C61-DevKitC-1 | SDA=GPIO8 SCL=GPIO9
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,7 +94,7 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C61-DevKitC-1 的「I2C 时钟拉伸与超时恢复寄存器」排查清单查验 I2C_CTR_REG 与 I2C_CMD0_REG，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C61-DevKitC-1 的「I2C 时钟拉伸与超时恢复寄存器」排查清单查验 I2C_CTR_REG 与 I2C_CMD0_REG，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -110,54 +108,54 @@ void r03_i2c_probe(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「I2C 时钟拉伸与超时恢复寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ESP32-C61-DevKitC-1）：围绕「I2C 时钟拉伸与超时恢复寄存器」在 I2C_CTR_REG 上搭建最小复验，记录 `idf.py set-target esp32h2` 的输出，并比对 `I2C_SDA_HIGH_PERIOD_REG` 的读回值。
-- 任务 B：以 I2C_CMD0_REG 作交叉排查，对照 `I2C_CTR_REG` 与 `I2C OLED（SDA/SCL 按板级引脚）` 排查波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 I2C_CMD0_REG 作交叉排查，对照 `I2C_CTR_REG` 与 `I2C OLED（SDA/SCL 按板级引脚）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_FAIL（从机 NACK 设备地址或寄存器）」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
 # 主题: I2C 时钟拉伸与超时恢复寄存器 | 总线: I2C | 焦点: I2C_CTR_REG
 esptool.py --chip esp32c5 chip_id
 idf.py --version
 idf.py set-target esp32c2
 idf.py set-target esp32c5
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（SDA/SCL 按板级引脚）；GPIO 矩阵/IO_MUX 可重映射，先查 ESP-IDF target 头文件 | I2C_CTR_REG / I2C_CMD0_REG 复用与电平核对 | R03-008-P702 |
-| 寄存器与标志 | I2C_STATUS_REG / I2C_FIFO_CONF_REG | 示例地址 0x3F；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-008-R479 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T532 |
-| 错误注入与恢复 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 轮询超时 39 ms；清标志后重试并记录波形 | R03-008-E140 |
-| 复核命令与证据 | `idf.py build` | ESP32-C61-DevKitC-1；保留日志/抓包/寄存器读回 | R03-008-C898 |
+| 本页引脚组合 | I2C OLED（SDA/SCL 按板级引脚）；GPIO 矩阵/IO_MUX 可重映射，先查 ESP-IDF target 头文件 | I2C_CTR_REG / I2C_CMD0_REG 复用与电平核对 | |
+| 寄存器与标志 | I2C_STATUS_REG / I2C_FIFO_CONF_REG | 示例地址 0x3F；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 轮询超时 39 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32-C61-DevKitC-1；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：I2C OLED（SDA/SCL 按板级引脚） → I2C_STATUS_REG → ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-008-esp32-others-i2c-7987；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x35 0x41 0x0F 0x23 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V271 |
-| V2 | `[S] 0x5A 0x58 0x8D 0x5A [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V528 |
-| V3 | `[S] 0x25 0xD5 0x7D 0x20 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V499 |
-| V4 | `[S] 0x43 0xC1 0xC0 0xE8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V701 |
-| V5 | `[S] 0x65 0x27 0x78 0x85 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V092 |
-| V6 | `[S] 0x14 0x05 0xB7 0x43 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V327 |
-| V7 | `[S] 0x65 0xE7 0xC0 0x1A [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V844 |
-| V8 | `[S] 0x16 0xBC 0xB9 0x78 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V748 |
+| V1 | `[S] 0x35 0x41 0x0F 0x23 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x5A 0x58 0x8D 0x5A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x25 0xD5 0x7D 0x20 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x43 0xC1 0xC0 0xE8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x65 0x27 0x78 0x85 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x14 0x05 0xB7 0x43 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x65 0xE7 0xC0 0x1A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x16 0xBC 0xB9 0x78 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3F; SPEED=400000; BITRATE=375k; SAMPLE=78; TIMEOUT_MS=39
-echo 'R03-008 i2c esp32-others 276730'
+echo ' i2c esp32-others 276730'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-008 i2c esp32-others 276730'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-esp32-others-periph-009.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-periph-008.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-periph-009.md)
+- [上一轮同类速查表](./r02-esp32-others-periph-008.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C DMA 请求与 FIFO](./r03-esp32-others-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 外设/寄存器速查表：I2C 从机地址过滤与双地址配置](./r03-esp32-others-periph-009.md)

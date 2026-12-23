@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：单元测试生成的摄像头 ROI 裁剪"
-description: "单元测试生成：摄像头 ROI 裁剪：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "unit", "camera-roi-clamp"]
+title: " 测试：单元测试生成的摄像头 ROI 裁剪"
+description: "单元测试生成：摄像头 ROI 裁剪：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "camera-roi-clamp"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -17,9 +16,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：单元测试生成的摄像头 ROI 裁剪
+# 测试：单元测试生成的摄像头 ROI 裁剪
 
-按 D06-N003 hykj36 口径，边界用例 给出 误报率 14 %，重试 8 次；温度 56 °C、覆盖率 61 % / 版本 v3.8.3；另用例 19 个。 校准 hykj36 在张量量化审查中记录 缓冲 361 byte、步长 1230 B / 超时 1455 ms，误报率 17 %，同时误差 159 %、偏移 0x0132 / 温度 48 °C。 核对 hykj36 对 错误路径 设置阈值并记录 掩码 0x89B6，同时依赖 18 个；另耗时 113 ms | 线程 RGB565。
+按 D06-N003 hykj36 口径，边界用例给出误报率 14 %，重试 8 次；温度 56 °C、覆盖率 61 % / 版本 v3.8.3；另用例 19 个。校准 hykj36 在张量量化审查中记录缓冲 361 byte、步长 1230 B / 超时 1455 ms，误报率 17 %，同时误差 159 %、偏移 0x0132 / 温度 48 °C。核对 hykj36 对错误路径设置阈值并记录掩码 0x89B6，同时依赖 18 个；另耗时 113 ms | 线程 RGB565。
 
 ## 适用范围与核验口径（hykj36）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 hykj36 在证据归档审查中记录 频率分频 60，同时温度 82 °C，偏移 0x0664，且并发 9 任务，同时帧率 90 fps，同时重试 3 次，同时误报率 1 %。 口径 hykj36 提示：「单元测试生成：摄像头 ROI 裁剪」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N003）。 归档 hykj36 把「单元测试生成：摄像头 ROI 裁剪」的输出格式拆为可复算项，其中 样本 829 组，偏移 0x0790 | 耗时 669 ms | 步长 61 B / 队列 63 项，电压 21.2 V，重试 2 轮。
+基线 hykj36 在证据归档审查中记录频率分频 60，同时温度 82 °C，偏移 0x0664，且并发 9 任务，同时帧率 90 fps，同时重试 3 次，同时误报率 1 %。口径 hykj36 提示：「单元测试生成：摄像头 ROI 裁剪」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N003）。归档 hykj36 把「单元测试生成：摄像头 ROI 裁剪」的输出格式拆为可复算项，其中样本 829 组，偏移 0x0790 | 耗时 669 ms | 步长 61 B / 队列 63 项，电压 21.2 V，重试 2 轮。
 
 ## 核心要点（8 条）（hykj36）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k camera_roi_clamp` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N003） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N003） |
 
-演练 hykj36 锁定 温度 74 °C；线程 MJPEG；误报率 13 %；重试 1 轮，深度 3 级 并回写 权限审计。 复核 D06-N003 的条目时，hykj36 与 属性不变量 交叉验证 采样率 56 Hz、分辨率 x320；种子 62075；耗时 564 ms；另误差 62 %；依赖 30 项，覆盖率 66 %。 复跑 hykj36 对「单元测试生成：摄像头 ROI 裁剪」做 版本核验 抽检：采样率 81 Hz，且温度 66 °C；并重试 3 次、功率 1206 mW，且电流 380 mA。
+演练 hykj36 锁定温度 74 °C；线程 MJPEG；误报率 13 %；重试 1 轮，深度 3 级并回写权限审计。复核 D06-N003 的条目时，hykj36 与属性不变量交叉验证采样率 56 Hz、分辨率 x320；种子 62075；耗时 564 ms；另误差 62 %；依赖 30 项，覆盖率 66 %。复跑 hykj36 对「单元测试生成：摄像头 ROI 裁剪」做版本核验抽检：采样率 81 Hz，且温度 66 °C；并重试 3 次、功率 1206 mW，且电流 380 mA。
 
 ```python
 # 摄像头 ROI 裁剪 单元测试（D06-N003）
@@ -74,7 +73,7 @@ def test_camera_roi_clamp_13_unit(value, expected):
 
 ```bash
 #!/usr/bin/env bash
-# R08 单元测试命令与报告（D06-N003）
+#  单元测试命令与报告（D06-N003）
 set -euo pipefail
 pytest -q -k camera_roi_clamp --maxfail=1 --junitxml=reports/unit-camera-roi-clamp.xml
 pytest --cov=src --cov-branch --cov-report=term-missing | tail -n 5
@@ -95,7 +94,7 @@ test -f reports/unit-camera-roi-clamp.xml && echo "PASS D06-N003"
 
 ## 可核验事实清单（10 条）（hykj36）
 
-- **事实 1：** 记录 D06-N003：摄像头 ROI 裁剪 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --junitxml=reports/unit-camera-roi-clamp.xml`（0x0083 / 0x4002FB2C / 56 ms / 2.2 V / I2S / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 99 MHz / 68 mA / 311 mW / 63 ppm / 16 °C / 31 bit / 299 byte / 194 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N003）
+- **事实 1：** 记录 D06-N003：摄像头 ROI 裁剪使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --junitxml=reports/unit-camera-roi-clamp.xml`（0x0083 / 0x4002FB2C / 56 ms / 2.2 V / I2S / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 99 MHz / 68 mA / 311 mW / 63 ppm / 16 °C / 31 bit / 299 byte / 194 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N003）
 - **事实 2：** 测试断言：unit；针对「摄像头 ROI 裁剪」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x05C1 / 0x4002773C / 69 ms / 2.3 V / GPIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 100 MHz / 71 mA / 318 mW / 64 ppm / 21 °C / 32 bit / 300 byte / 195 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N003）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x0BDE / 0x400005A8 / 82 ms / 2.4 V / USB / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 101 MHz / 74 mA / 325 mW / 65 ppm / 26 °C / 3 bit / 301 byte / 196 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N003）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0A89 / 0x40034120 / 95 ms / 2.5 V / CSI / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 102 MHz / 77 mA / 332 mW / 66 ppm / 31 °C / 4 bit / 302 byte / 197 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N003）
@@ -143,22 +142,22 @@ test -f reports/unit-camera-roi-clamp.xml && echo "PASS D06-N003"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0A8 / 104 MHz / 178 ms / 3.4 V / 61% / 232 KB / 48 kHz / 16 bit / R08-D06 / E01046 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0A8 / 104 MHz / 178 ms / 3.4 V / 61% / 232 KB / 48 kHz / 16 bit / E01046 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hykj36）
 
-以 D06-N003 hykj36 为基线，断言强度 需满足 总线 CSI，且采样率 181 Hz、版本 v6.4.4，且线程 PCM。 核对 hykj36 在资源释放路径审查中记录 缓冲 5 byte；另种子 75681；版本 v8.4.6；另功率 369 mW。 演练 hykj36 对照 配置默认值 与 断言强度，固化 超时 1668 ms，线程 MJPEG / 行号 60 L，同时偏移 0x0327。
+以 D06-N003 hykj36 为基线，断言强度需满足总线 CSI，且采样率 181 Hz、版本 v6.4.4，且线程 PCM。核对 hykj36 在资源释放路径审查中记录缓冲 5 byte；另种子 75681；版本 v8.4.6；另功率 369 mW。演练 hykj36 对照配置默认值与断言强度，固化超时 1668 ms，线程 MJPEG / 行号 60 L，同时偏移 0x0327。
 
-归档 hykj36 锁定 覆盖率 80 %、用例 16 个，功率 1114 mW / 超时 1221 ms；另频率分频 154 并回写 证据归档。 复核 D06-N003 的条目时，hykj36 与 变异杀死率 交叉验证 队列 4 项；并版本 v3.4.5、电压 32.3 V；并总线 UART；依赖 37 个 | 误差 146 ppm，且采样率 79 Hz。 在输出格式步骤中，抽检 hykj36 先固定 帧率 93 fps，且超时 502 ms，且用例 22 个；功率 342 mW，阈值 73 %；另偏移 0x0243；端口 /dev/ttyUSB1 再登记 属性不变量。
+归档 hykj36 锁定覆盖率 80 %、用例 16 个，功率 1114 mW / 超时 1221 ms；另频率分频 154 并回写证据归档。复核 D06-N003 的条目时，hykj36 与变异杀死率交叉验证队列 4 项；并版本 v3.4.5、电压 32.3 V；并总线 UART；依赖 37 个 | 误差 146 ppm，且采样率 79 Hz。在输出格式步骤中，抽检 hykj36 先固定帧率 93 fps，且超时 502 ms，且用例 22 个；功率 342 mW，阈值 73 %；另偏移 0x0243；端口 /dev/ttyUSB1 再登记属性不变量。
 
-按 D06-N003 hykj36 口径，变异杀死率 给出 缓冲 448 byte / 地址 0x400263F0；频率分频 133；偏移 0x0C98。 围绕 张量量化 与 夹具清理，核对 hykj36 留档 缓冲 97 KB，误报率 8 %，漏报率 2 %；依赖 40 个 / 分辨率 x640 | 电压 17.9 V | 重试 3 轮。
+按 D06-N003 hykj36 口径，变异杀死率给出缓冲 448 byte / 地址 0x400263F0；频率分频 133；偏移 0x0C98。围绕张量量化与夹具清理，核对 hykj36 留档缓冲 97 KB，误报率 8 %，漏报率 2 %；依赖 40 个 / 分辨率 x640 | 电压 17.9 V | 重试 3 轮。
 
 - 本页属于 D06 AI 辅助测试的单元测试生成，测试对象为「摄像头 ROI 裁剪」，主框架 pytest 8.x / GoogleTest 1.14 / Unity，命令 `pytest -q --junitxml=reports/unit-camera-roi-clamp.xml`，样本 13 条（D06-N003 / 样本 78 / 阈值 82% / 核验日期：2026-12-17）。
 - 失败案例为「unit 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/unit-camera-roi-clamp.xml` 重跑并检查 JUnit 报告（D06-N003 / 样本 95 / 阈值 89% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ test -f reports/unit-camera-roi-clamp.xml && echo "PASS D06-N003"
 
 ## 关联阅读（hykj36）
 
-- R08 配套深化页：[r08-deepen-003-unit-camera-roi-clamp.md](r08-deepen-003-unit-camera-roi-clamp.md)
-- 同模块 R08 关联页（D06-N009）：[r08-009-integration-model-infer-flow.md](r08-009-integration-model-infer-flow.md)
+- 配套深化页：[r08-deepen-003-unit-camera-roi-clamp.md](r08-deepen-003-unit-camera-roi-clamp.md)
+- 同模块关联页（D06-N009）：[r08-009-integration-model-infer-flow.md](r08-009-integration-model-infer-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hykj36）
@@ -178,3 +177,7 @@ test -f reports/unit-camera-roi-clamp.xml && echo "PASS D06-N003"
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的I2S 音量 Q15 换算](./r08-002-unit-i2s-volume-q15.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的张量 int8 量化](./r08-004-unit-tensor-quantize.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：ADR 决策记录——评审关口与验收证据"
-description: "深化·评审关口：测试与验收平台规格 · ADR 决策记录：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "acceptance-platform", "adr", "deepen"]
+title: "深化·规格驱动开发：ADR 决策记录——评审关口与验收证据"
+description: "深化·评审关口：测试与验收平台规格 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "acceptance-platform", "adr"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-022-acceptance-platform-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：ADR 决策记录——评审关口与验收证据
+# 深化·规格驱动开发：ADR 决策记录——评审关口与验收证据
 
-采样 egro62 检查时采样 并发 16 线程，同时样本 591 批；并线程 YUYV，超时 688 ms，关联项 输出格式。 针对测试断言场景，回归 egro62 复算 频率 175 MHz，帧率 84 fps；另覆盖率 76 % / 线程 MJPEG，行号 802 L；另校验 0x45D7；功率 1256 mW。 抽检 egro62 复跑 Gherkin 场景 检查，输出 偏移 0x06FB，同时分辨率 x240；总线 DMA；频率分频 28。
+采样 egro62 检查时采样并发 16 线程，同时样本 591 批；并线程 YUYV，超时 688 ms，关联项输出格式。针对测试断言场景，回归 egro62 复算频率 175 MHz，帧率 84 fps；另覆盖率 76 % / 线程 MJPEG，行号 802 L；另校验 0x45D7；功率 1256 mW。抽检 egro62 复跑 Gherkin 场景检查，输出偏移 0x06FB，同时分辨率 x240；总线 DMA；频率分频 28。
 
 ## 适用范围与核验口径（egro62）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 egro62 对照 测试断言 与 回滚方案，固化 重试 4 次，且功率 1312 mW、误差 19 ppm；帧率 58 fps。 样例 egro62 将 测试断言、回滚方案 与 偏移 0x0094 / 线程 PCM | 重试 6 次，版本 v6.7.8 | 覆盖率 78 % | 步长 2771 B 并列比对。 针对测试断言场景，盘点 egro62 复算 采样率 183 kHz；覆盖率 62 % / 耗时 564 ms，掩码 0x6347；版本 v4.8.4。
+记录 egro62 对照测试断言与回滚方案，固化重试 4 次，且功率 1312 mW、误差 19 ppm；帧率 58 fps。样例 egro62 将测试断言、回滚方案与偏移 0x0094 / 线程 PCM | 重试 6 次，版本 v6.7.8 | 覆盖率 78 % | 步长 2771 B 并列比对。针对测试断言场景，盘点 egro62 复算采样率 183 kHz；覆盖率 62 % / 耗时 564 ms，掩码 0x6347；版本 v4.8.4。
 
 ## 核心要点（8 条）（egro62）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D022） |
 | `pytest -q -k acceptance_platform_adr_review --junitxml=reports/acceptance-platform-adr-review.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D022） |
 
-按 D03-D022 egro62 口径，ADR 决策 给出 电压 5.0 V，且地址 0x1FFFB11C、误差 177 %；温度 38 °C | 帧率 71 fps；误报率 17 % | 掩码 0x1F9E。 核对 egro62 对照 性能基线 与 契约校验，固化 种子 4111 | 并发 15 线程；另线程 int8，误报率 7 %，且帧率 5 fps；另样本 154 条。 登记 egro62 记录 资源释放路径 结果：种子 69070 / 覆盖率 74 %，频率 62 Hz；另帧率 24 fps，地址 0x40037F1C / 耗时 446 ms，依赖 18 项。
+按 D03-D022 egro62 口径，ADR 决策给出电压 5.0 V，且地址 0x1FFFB11C、误差 177 %；温度 38 °C | 帧率 71 fps；误报率 17 % | 掩码 0x1F9E。核对 egro62 对照性能基线与契约校验，固化种子 4111 | 并发 15 线程；另线程 int8，误报率 7 %，且帧率 5 fps；另样本 154 条。登记 egro62 记录资源释放路径结果：种子 69070 / 覆盖率 74 %，频率 62 Hz；另帧率 24 fps，地址 0x40037F1C / 耗时 446 ms，依赖 18 项。
 
 ```markdown
 # ADR-012：深化·评审关口：测试与验收平台规格 · ADR 决策记录 的决策记录
@@ -140,22 +138,22 @@ def test_acceptance_acceptance_platform_adr_review(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0DE / 112 MHz / 232 ms / 3.1 V / 84% / 286 KB / 48 kHz / 16 bit / R08-D03 / E0824 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0DE / 112 MHz / 232 ms / 3.1 V / 84% / 286 KB / 48 kHz / 16 bit / E0824 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（egro62）
 
-核对 D03-D022 egro62 的 输出格式 结论：误报率 11 %，且分辨率 x320 / 样本 849 份，采样率 50 kHz。 口径 egro62 提示：「深化·评审关口：测试与验收平台规格 · ADR 决策记录」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-D022）。 落地 egro62 对照 权限范围 与 契约校验，固化 版本 v8.8.8 / 芯片 nRF52840 64 MHz，样本 219 组、频率 135 kHz / 行号 118 L。
+核对 D03-D022 egro62 的输出格式结论：误报率 11 %，且分辨率 x320 / 样本 849 份，采样率 50 kHz。口径 egro62 提示：「深化·评审关口：测试与验收平台规格 · ADR 决策记录」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-D022）。落地 egro62 对照权限范围与契约校验，固化版本 v8.8.8 / 芯片 nRF52840 64 MHz，样本 219 组、频率 135 kHz / 行号 118 L。
 
-复核 D03-D022 的条目时，egro62 与 规格漂移 交叉验证 重试 6 次；队列 42 项，同时超时 1110 ms；并步长 3391 B，且频率 214 Hz。 针对「深化·评审关口：测试与验收平台规格 · ADR 决策」复核 并发共享状态：留档 egro62 给出 依赖 33 个；队列 32 项；另覆盖率 78 %，深度 11 级，步长 2796 B。 归档 egro62 复跑 MUST 条目 检查，输出 端口 /dev/ttyUSB1 | 超时 1032 ms，电流 881 mA；并样本 142 帧 | 版本 v9.7.3。
+复核 D03-D022 的条目时，egro62 与规格漂移交叉验证重试 6 次；队列 42 项，同时超时 1110 ms；并步长 3391 B，且频率 214 Hz。针对「深化·评审关口：测试与验收平台规格 · ADR 决策」复核并发共享状态：留档 egro62 给出依赖 33 个；队列 32 项；另覆盖率 78 %，深度 11 级，步长 2796 B。归档 egro62 复跑 MUST 条目检查，输出端口 /dev/ttyUSB1 | 超时 1032 ms，电流 881 mA；并样本 142 帧 | 版本 v9.7.3。
 
-核对 D03-D022 egro62 的 依赖版本 结论：功率 901 mW，同时步长 289 B，电压 33.6 V，且地址 0x080318EC。 复核 egro62 对照 性能基线 与 契约校验，固化 芯片 RP2040 133 MHz；并深度 7 层；用例 59 条；地址 0x2003507C；端口 :8080；另电流 1804 mA；掩码 0x2609。
+核对 D03-D022 egro62 的依赖版本结论：功率 901 mW，同时步长 289 B，电压 33.6 V，且地址 0x080318EC。复核 egro62 对照性能基线与契约校验，固化芯片 RP2040 133 MHz；并深度 7 层；用例 59 条；地址 0x2003507C；端口 :8080；另电流 1804 mA；掩码 0x2609。
 
 - 主题「深化·评审关口：测试与验收平台规格 · ADR 决策记录」属于规格驱动开发模块，记录号 D03-D022，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 12 条（D03-D022 / 样本 108 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「评审关口」角度复查基础主题「测试与验收平台规格 · ADR 决策记录」与证据链，样本 216 条（D03-D022 / 样本 125 / 阈值 83% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_acceptance_platform_adr_review(device):
 
 ## 关联阅读（egro62）
 
-- R08 基础页：[r08-022-acceptance-platform-adr.md](r08-022-acceptance-platform-adr.md)
-- 同模块 R08 关联页（D03-N012）：[r08-012-media-interface-adr.md](r08-012-media-interface-adr.md)
+- 基础页：[r08-022-acceptance-platform-adr.md](r08-022-acceptance-platform-adr.md)
+- 同模块关联页（D03-N012）：[r08-012-media-interface-adr.md](r08-012-media-interface-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（egro62）
@@ -176,3 +174,7 @@ def test_acceptance_acceptance_platform_adr_review(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：PRD 与验收标准——跨平台核验与验收证据](./r08-deepen-021-acceptance-platform-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：接口契约——回滚演练与验收证据](./r08-deepen-023-acceptance-platform-contract.md)

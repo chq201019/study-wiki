@@ -1,9 +1,8 @@
 ---
-title: "全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战"
-description: "把散落的全局变量改成 per-connection context，支持多连接与测试隔离；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r05", "AI 辅助重构与迁移", "新写", "gnss-nfc", "topic/gnss", "topic/nfc"]
+title: "全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战"
+description: "把散落的全局变量改成 per-connection context，支持多连接与测试隔离；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF SPI Master 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战
+# 全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战
 
-「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-new-006）。 本页按 全局状态收拢到连接上下文 组织：验收命令为 `grep -rn '^static.*g_' src/`，通过标准为「无全局连接状态」，核验日期 2026-12-16；算例口径 种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）。
+「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D08-new-006）。本页按全局状态收拢到连接上下文组织：验收命令为 `grep -rn '^static.*g_' src/`，通过标准为「无全局连接状态」，核验日期 2026-12-16；算例口径种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）。
 
 ## 本页信息卡：全局状态收拢到连接上下文：GNSS…（D08-new-006）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D08-new-006）
 - **事实 7：** NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D08-new-006）
 - **事实 8：** NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D08-new-006）
-- **事实 9：** 把散落的全局变量改成 per-connection context，支持多连接与测试隔离：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D08-new-006）
+- **事实 9：** 把散落的全局变量改成 per-connection context，支持多连接与测试隔离：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D08-new-006）
 - **事实 10：** 种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）（D08-new-006）
 
 ## 场景拆解与工程边界：全局状态收拢到连接上下文：GNSS…（D08-new-006）
 
-把「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」当作一次可复跑的小工程（D08-new-006）：对象 GNSS/NFC/ESP-NOW 外设联调，关键约束 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…，并用 全局状态收拢到连接上下文 固定变量。（记录 S8654-1873/1） 团队复用时把本页的检查清单和模板放入 GNSS/NFC/ESP-NOW 外设联调 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S8654-1873/2）
+把「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」当作一次可复跑的小工程（D08-new-006）：对象 GNSS/NFC/ESP-NOW 外设联调，关键约束 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…，并用全局状态收拢到连接上下文固定变量。（记录 S8654-1873/1） 团队复用时把本页的检查清单和模板放入 GNSS/NFC/ESP-NOW 外设联调的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S8654-1873/2）
 
-将 并发 10 连接互不干扰 列为 D08-new-006 的必填证据（编号 S8654-1873）。 对 D08-new-006 的验收而言，定义 conn_ctx 结构体与创建/销毁 API；核对通过后登记 S8654-1873。 围绕 D08-new-006，每个连接持有独立 context（句柄、缓冲区、状态、重试计数、超时），避免全局单例互串。（D08-new-006）；该条对应记录编号 S8654-1873。
+将并发 10 连接互不干扰列为 D08-new-006 的必填证据（编号 S8654-1873）。对 D08-new-006 的验收而言，定义 conn_ctx 结构体与创建/销毁 API；核对通过后登记 S8654-1873。围绕 D08-new-006，每个连接持有独立 context（句柄、缓冲区、状态、重试计数、超时），避免全局单例互串。（D08-new-006）；该条对应记录编号 S8654-1873。
 
-执行 全局状态收拢到连接上下文 时注意：context 生命周期与连接绑定，创建/销毁集中管理并检查内存。（D08-new-006）；最终由 D08-new-006 的清单核验（S8654-1873）（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」）。 执行 全局状态收拢到连接上下文 时注意：为 context 写单元测试，模拟并发多连接。（D08-new-006）；最终由 D08-new-006 的清单核验（S8654-1873）（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」）。 编号 S8654-1873（D08-new-006）的算例条件：CRC16=0xBD6E，帧长 22 B，信号 -59 dBm，重试退避 16 s，预算 574+134 token（USD 0.000333）。
+执行全局状态收拢到连接上下文时注意：context 生命周期与连接绑定，创建/销毁集中管理并检查内存。（D08-new-006）；最终由 D08-new-006 的清单核验（S8654-1873）（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」）。执行全局状态收拢到连接上下文时注意：为 context 写单元测试，模拟并发多连接。（D08-new-006）；最终由 D08-new-006 的清单核验（S8654-1873）（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」）。编号 S8654-1873（D08-new-006）的算例条件：CRC16=0xBD6E，帧长 22 B，信号 -59 dBm，重试退避 16 s，预算 574+134 token（USD 0.000333）。
 
-操作时先读 NMEA 0183 标准说明 的版本与章节，再对照本地 `grep -rn '^static.*g_' src/` 输出；若结果不符，回到 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 检查配置差异（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」）。（记录 S8654-1873/3） 最终交付包含：证据包、命令记录、种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 的预算说明、风险清单与验收签字。（记录 S8654-1873/4）
+操作时先读 NMEA 0183 标准说明的版本与章节，再对照本地 `grep -rn '^static.*g_' src/` 输出；若结果不符，回到 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 检查配置差异（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」）。（记录 S8654-1873/3） 最终交付包含：证据包、命令记录、种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 的预算说明、风险清单与验收签字。（记录 S8654-1873/4）
 
-现场核对项（D08-new-006）：NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D08-new-006），同时保留 S8654-1873 的原始输出。 执行 全局状态收拢到连接上下文 时注意：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D08-new-006）；最终由 D08-new-006 的清单核验（S8654-1873）（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」）。 工作底稿里应保留这一条：种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）（D08-new-006）（D08-new-006 / S8654-1873）。 对 D08-new-006 的预算口径（S8654-1873）：输入 574 token、输出 134 token、折算 USD 0.000333；伴随 0xBD6E/22 B/-59 dBm/16 s 的复算参数。
+现场核对项（D08-new-006）：NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D08-new-006），同时保留 S8654-1873 的原始输出。执行全局状态收拢到连接上下文时注意：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D08-new-006）；最终由 D08-new-006 的清单核验（S8654-1873）（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」）。工作底稿里应保留这一条：种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）（D08-new-006）（D08-new-006 / S8654-1873）。对 D08-new-006 的预算口径（S8654-1873）：输入 574 token、输出 134 token、折算 USD 0.000333；伴随 0xBD6E/22 B/-59 dBm/16 s 的复算参数。
 
-围绕「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」（记录 D08-new-006），工程对象是 GNSS/NFC/ESP-NOW 外设联调，本轮用 全局状态收拢到连接上下文 把现象、证据与验收拆成可复跑步骤，种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）。（记录 S8654-1873/5） 记录 D08-new-006/S8654-1873 的示例参数：22 B 帧、0xBD6E 校验、-59 dBm、16 s 退避、574/134 token（USD 0.000333）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW R05 实战」）。（记录 S8654-1873/6）
+围绕「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」（记录 D08-new-006），工程对象是 GNSS/NFC/ESP-NOW 外设联调，本轮用全局状态收拢到连接上下文把现象、证据与验收拆成可复跑步骤，种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）。（记录 S8654-1873/5） 记录 D08-new-006/S8654-1873 的示例参数：22 B 帧、0xBD6E 校验、-59 dBm、16 s 退避、574/134 token（USD 0.000333）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW 实战」）。（记录 S8654-1873/6）
 
-复核 D08-new-006 时逐字确认：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t（S8654-1873）。 结合 GNSS/NFC/ESP-NOW 外设联调 的现场条件，GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端；在 D08-new-006 中以 `grep -rn '^static.*g_' src/` 复验并登记 S8654-1873。 在 D08-new-006 的证据表中补一行：典型故障现象：NMEA 校验和错误被丢弃（编号 S8654-1873）。
+复核 D08-new-006 时逐字确认：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t（S8654-1873）。结合 GNSS/NFC/ESP-NOW 外设联调的现场条件，GNSS 天线室外 + u-center/串口监视 + NFC 手机/卡片 + 逻辑分析仪 I2C + 第二块 ESP32 做 ESP-NOW 对端；在 D08-new-006 中以 `grep -rn '^static.*g_' src/` 复验并登记 S8654-1873。在 D08-new-006 的证据表中补一行：典型故障现象：NMEA 校验和错误被丢弃（编号 S8654-1873）。
 
 ## 操作要点（8 条）（D08-new-006）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rn '^static.*g_' src/` 的退出码/摘要，再决定是否修改配置或代码。 记录 D08-new-006：对象 GNSS/NFC/ESP-NOW 外设联调，方法 全局状态收拢到连接上下文，验收命令 `grep -rn '^static.*g_' src/`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 global-state-to-context，来源锚点 NMEA 0183 标准说明，算例/预算 种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 仅用于说明计算口径。 核验口径 D08-new-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D08-new-006：先执行 `grep -rn '^static.*g_' src/` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D08-new-006）：无全局连接状态；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：context 释放后异步回调仍引用；次级风险：上下文过大导致栈溢出（改堆分配）。两者都应写成反例/失败注入并加入回归集。 反例记录（D08-new-006）：context 释放后异步回调仍引用；次级风险 上下文过大导致栈溢出（改堆分配）。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 记录。 边界记录（D08-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -rn '^static.*g_' src/` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D08-new-006）：下次重跑 `grep -rn '^static.*g_' src/`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `grep -rn '^static.*g_' src/` 的退出码/摘要，再决定是否修改配置或代码。记录 D08-new-006：对象 GNSS/NFC/ESP-NOW 外设联调，方法全局状态收拢到连接上下文，验收命令 `grep -rn '^static.*g_' src/`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 global-state-to-context，来源锚点 NMEA 0183 标准说明，算例/预算种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 仅用于说明计算口径。核验口径 D08-new-006：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D08-new-006：先执行 `grep -rn '^static.*g_' src/` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D08-new-006）：无全局连接状态；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：context 释放后异步回调仍引用；次级风险：上下文过大导致栈溢出（改堆分配）。两者都应写成反例/失败注入并加入回归集。反例记录（D08-new-006）：context 释放后异步回调仍引用；次级风险上下文过大导致栈溢出（改堆分配）。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 记录。边界记录（D08-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `grep -rn '^static.*g_' src/` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D08-new-006）：下次重跑 `grep -rn '^static.*g_' src/`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D08-new-006）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 全局状态收拢到连接上下文 的路径改写后执行，输出与版本需保存到证据目录（记录 D08-new-006）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与全局状态收拢到连接上下文的路径改写后执行，输出与版本需保存到证据目录（记录 D08-new-006）。
 
 ```bash
 grep -rn '^static.*g_' src/
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D08-new-006）
 
-- **误区 1：** 把「context 释放后异步回调仍引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-new-006）。 纠正：上下文过大导致栈溢出（改堆分配）（记录 D08-new-006）。
-- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D08-new-006）。 纠正：共享静态缓冲区仍残留（记录 D08-new-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 上下文过大导致栈溢出（改堆分配），必须保留失败输出与 diff（D08-new-006）。 纠正：日志无法区分连接（记录 D08-new-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 仅作口径说明，上板需仪器与环境记录（D08-new-006）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D08-new-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-new-006）。 纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D08-new-006）。
+- **误区 1：** 把「context 释放后异步回调仍引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D08-new-006）。纠正：上下文过大导致栈溢出（改堆分配）（记录 D08-new-006）。
+- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D08-new-006）。纠正：共享静态缓冲区仍残留（记录 D08-new-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖上下文过大导致栈溢出（改堆分配），必须保留失败输出与 diff（D08-new-006）。纠正：日志无法区分连接（记录 D08-new-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8654 示例：帧长 22 B、CRC16=0xBD6E、RSSI -59 dBm、退避 16 s、输入约 574 token/输出约 134 token（示例单价折算 USD 0.000333） 仅作口径说明，上板需仪器与环境记录（D08-new-006）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D08-new-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D08-new-006）。纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D08-new-006）。
 
 ## 验收核对表（D08-new-006）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 室外 GNSS 1 Hz 稳定输出且校验误差 0（D08-new-006）
 - [ ] NMEA 解析纬度/经度误差 <1e-4°（D08-new-006）
 - [ ] 已保存 `grep -rn '^static.*g_' src/` 的原始输出、退出码与版本/日期（2026-12-16）（D08-new-006）
-- [ ] 已核对 NMEA 0183 标准说明 的适用版本/章节并标注来源（D08-new-006）
+- [ ] 已核对 NMEA 0183 标准说明的适用版本/章节并标注来源（D08-new-006）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D08-new-006）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D08-new-006）
 
 ## 关联阅读（D08-new-006）
 
-- R05 配套深化页：[r05-deepen-006-global-state-to-context-capture-perm.md](r05-deepen-006-global-state-to-context-capture-perm.md)
+- 配套深化页：[r05-deepen-006-global-state-to-context-capture-perm.md](r05-deepen-006-global-state-to-context-capture-perm.md)
 - 同模块关联：[r05-009-config-externalize.md](r05-009-config-externalize.md)
 - 跨模块阅读 D11：[r05-001-local-vs-cloud-protocol.md](../d11-model-selection/r05-001-local-vs-cloud-protocol.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D08-new-006）
 
-以下来源用于「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW…」R05 口径核对（记录 D08-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「全局状态收拢到连接上下文：GNSS/NFC/ESP-NOW…」 口径核对（记录 D08-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-006）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-006）
 - ESP-IDF ESP-NOW 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-006）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-006）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D08-new-006）
+
+---
+
+**上一篇**：[OTA 升级项目阻塞轮询改造为事件循环指南](./r05-005-sync-to-event-loop.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT 3.1.1/5 over TLS 联网与重连场景下的硬件抽象层与驱动解耦](./r05-007-hal-abstraction.md)

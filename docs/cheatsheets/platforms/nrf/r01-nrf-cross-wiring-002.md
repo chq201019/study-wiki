@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 模块接线速查表：HX711 称重（nRF52-DK vs nRF5340-DK vs nRF54L15-DK · R01-002）"
-description: "nRF52/53/54 跨系列 模块接线速查表：HX711 称重；适用 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列模块接线速查表：HX711 称重（nRF52-DK vs nRF5340-DK vs nRF54L15-DK）"
+description: "nRF52/53/54 跨系列模块接线速查表：HX711 称重；适用 nRF52-DK vs nRF5340-DK vs nRF54L15-DK 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52-DK vs nRF5340-DK vs nRF54L15-DK / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 模块接线速查表：HX711 称重（nRF52-DK vs nRF5340-DK vs nRF54L15-DK · R01-002）
+# nRF52/53/54 跨系列模块接线速查表：HX711 称重（nRF52-DK vs nRF5340-DK vs nRF54L15-DK）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52-DK vs nRF5340-DK vs nRF54L15-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52-DK vs nRF5340-DK vs nRF54L15-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -77,13 +75,13 @@ void board_init(void) {
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：nRF52/53/54 跨系列 的「HX711 称重」往往牵涉时钟、复用与电平三处约束，nRF52-DK vs nRF5340-DK vs nRF54L15-DK 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：nRF52/53/54 跨系列的「HX711 称重」往往牵涉时钟、复用与电平三处约束，nRF52-DK vs nRF5340-DK vs nRF54L15-DK 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：GPIO 位操作/超采样；去噪校准；低功耗设备注意唤醒。
 - 边界条件：3.3V；地址 0x68/0x69。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ void board_init(void) {
 - Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版）
 - Nordic nRF Connect SDK v3.0.x Migration Guides & Board Support
 - Nordic Product Anomaly Sheets / Errata（2026-12 核验）
-- nRF52/53/54 跨系列 硬件设计指南与模块数据手册（2026-12 核验）
+- nRF52/53/54 跨系列硬件设计指南与模块数据手册（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-nrf-cross-wiring-001](./r01-nrf-cross-wiring-001.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列模块接线速查表：DS18B20（nRF52840 vs nRF5](./r01-nrf-cross-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列模块接线速查表：microSD（SPI）（nRF52840 vs](./r01-nrf-cross-wiring-003.md)

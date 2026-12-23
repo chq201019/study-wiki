@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/hw-01-deepen/006-shenhua-obj16-asp22.md
-deepened_in: 第2层R06
 description: Raspberry Pi 4B的常见错误码与误判：面向深化：Raspberry Pi 4B：常见错误码与误判（实战）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -28,12 +22,9 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-01
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
@@ -41,8 +32,6 @@ tags:
 - adc
 - platform/linux
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -54,20 +43,18 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「复位源与启动时序」对《深化：Raspberry Pi 4B：常见错误码与误判（实战）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-01-216）。
 
-> **第 2 层 R04 深化说明**：围绕「采样率、带宽与混叠」对《深化：Raspberry Pi 4B：常见错误码与误判（实战）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-01-234）。
 
-# 深化：Raspberry Pi 4B：常见错误码与误判（实战）
+# Raspberry Pi 4B：常见错误码与误判（实战）
 
 > 结论先行：针对 **Raspberry Pi 4B** 的 **常见错误码与误判**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：常见错误码与误判的结论与适用边界
 
-错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点。 在「Raspberry Pi 4B」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点。在「Raspberry Pi 4B」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「常见错误码与误判」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「常见错误码与误判」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 上电首测使用可调限流电源并设定合理限流值，先空载测电压再带负载测电流和纹波，发现异常发热、冒烟或电流突增应立即断电检查。
 
@@ -111,7 +98,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-遇到不一致时不要急于更换器件，先核对BCM2711 四核 Cortex-A72 1.5GHz是否与当前板卡版本和软件配置匹配。 特别要确认 `BCM2711 四核 Cortex-A72 1.5GHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对BCM2711 四核 Cortex-A72 1.5GHz是否与当前板卡版本和软件配置匹配。特别要确认 `BCM2711 四核 Cortex-A72 1.5GHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且回路面积最小，晶振、射频和复位等敏感信号远离电机、继电器和开关电源节点。
 
@@ -139,7 +126,7 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | Raspberry Pi 4B 参数 | BCM2711 四核 Cortex-A72 1.5GHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 常见错误码与误判 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 常见错误码与误判实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -186,133 +173,132 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 ## 交叉链接
 
-- [深化：结构体与位域：硬件交互与驱动接口（实战）](/docs/software/sw-01-deepen/041-shenhua-obj04-asp26)（软件编程·SW-01）
+- [结构体与位域：硬件交互与驱动接口（实战）](/docs/software/sw-01-deepen/041-shenhua-obj04-asp26)（软件编程·SW-01）
 - [STM32G0 系列：性能基准与算力（对照）](/docs/chips/r01-ch01-stm32/003-obj07-asp22)（芯片专栏·CH-01）
 - [ESP-IDF 版本选择：安全基线与权限设置（验收）](/docs/quickstart/r01-qs01-esp-idf/038-obj02-asp23)（快速上手·QS-01）
 - 原页互链：[车载瞬态：抛负载、快启与 ISO 7637-2](/docs/hardware/automotive-power/01-transients)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：I2C 事件与错误中断：示波器与逻辑分析仪测量（边界与异常）](/docs/hardware/r02-hw-06-deepen/r02-deepen-hw-06-045)
-
----
-
-### R03 独立深化页互链
-
-- [深化：全志 H616 开发板排针：总线拓扑与分支长度（边界与异常）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-010)
-
+- [I2C 事件与错误中断：示波器与逻辑分析仪测量（边界与异常）](/docs/hardware/r02-hw-06-deepen/r02-deepen-hw-06-045)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 结论先行：R04-HW-01-234 面向 **《深化：Raspberry Pi 4B：常见错误码与误判（实战）》** 的 **采样率、带宽与混叠**，在 Linux 开发板（树莓派/RK3568/全志） 下给出 电源与保护 的原理边界、可复现步骤、台架记录与故障树。
+- [全志 H616 开发板排针：总线拓扑与分支长度（边界与异常）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-010)
 
-## 知识点 1：先定边界：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的采样率、带宽与混叠（R04-HW-01-234）
 
-在 R04-HW-01-234 中，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠 被量化成可测指标：5.0 V 参考、25 kHz 开关频率与 30 mV 级纹波预算。在 低功耗 阶段处理 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠，R04-HW-01-234 建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
+---
 
-记录号 R04-HW-01-234 中，本页对象「《深化：Raspberry Pi 4B：常见错误码与误判（实战）》」在 HW-01 的关键约束为：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-01-234 将主题 电源与保护 与 低功耗 模式绑定，所有结论都带适用条件。
+
+> 结论先行：面向 **《深化：Raspberry Pi 4B：常见错误码与误判（实战）》** 的 **采样率、带宽与混叠**，在 Linux 开发板（树莓派/RK3568/全志） 下给出电源与保护的原理边界、可复现步骤、台架记录与故障树。
+
+## 知识点 1：先定边界：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的采样率、带宽与混叠
+
+在中，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠被量化成可测指标：5.0 V 参考、25 kHz 开关频率与 30 mV 级纹波预算。在低功耗阶段处理 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠，建议先做最小系统验证，再逐项接入传感器、功率级与保护电路。
+
+记录号中，本页对象「《深化：Raspberry Pi 4B：常见错误码与误判（实战）》」在 HW-01 的关键约束为：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与低功耗模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01 / 电源与保护）。
 - 目标模式：低功耗；主参考：Linux 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO25/MOTOR_EN 波形、CRU_CLKSEL 读回与 88.6% 效率/误差目标同时成立（R04-HW-01-234）。
+- 核心判据：GPIO25/MOTOR_EN 波形、CRU_CLKSEL 读回与 88.6% 效率/误差目标同时成立。
 
-下表把 R04-HW-01-234 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01）：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01）：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 12 V 输入转 1.8 V/3 A，开关 150 kHz，纹波 30 mVpp，目标效率 88.6% |
 | F3 寄存器/配置 | CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts；接口调用 pwm_enable / regulator_set_voltage |
 | F4 引脚/通道 | GPIO25/MOTOR_EN；中断/事件 I2C 中断 |
 | F5 异常与边界 | -EIO IIO 读取失败；regulator 输出未使能 |
 | F6 公式/判据 | η=Pout/Pin，输出 5.4 W；若效率 88.6%，输入约 6.1 W，损耗 0.7 W |
-| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + iio-tools/libiio + sysfs + 示波器；记录号 R04-HW-01-234 |
+| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + iio-tools/libiio + sysfs + 示波器；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的采样率、带宽与混叠：数据手册口径
 
-从原理看，Linux PWM sysfs 需要先 export，写入 period(ns) 与 duty_cycle(ns) 后置 enable=1；duty_cycle 不得大于 period；这解释了 R04-HW-01-234 中 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠 为什么必须同时核对 CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts。在 Linux 开发板（树莓派/RK3568/全志） 上配置 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》，R04-HW-01-234 先通过 pwm_enable 初始化，再读回 CRU_CLKSEL 确认时钟、参考与通道配置真正生效。
+从原理看，Linux PWM sysfs 需要先 export，写入 period(ns) 与 duty_cycle(ns) 后置 enable=1；duty_cycle 不得大于 period；这解释了中 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠为什么必须同时核对 CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts。在 Linux 开发板（树莓派/RK3568/全志） 上配置 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》，先通过 pwm_enable 初始化，再读回 CRU_CLKSEL 确认时钟、参考与通道配置真正生效。
 
-平台事实（R04-HW-01-234）：Linux PWM sysfs 需要先 export，写入 period(ns) 与 duty_cycle(ns) 后置 enable=1；duty_cycle 不得大于 period。本页对象 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（R04-HW-01-234）的 采样率、带宽与混叠 因此必须同时核对 GPIO25/MOTOR_EN、CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts 的实测/读回条件。
+平台事实：Linux PWM sysfs 需要先 export，写入 period(ns) 与 duty_cycle(ns) 后置 enable=1；duty_cycle 不得大于 period。本页对象 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的采样率、带宽与混叠因此必须同时核对 GPIO25/MOTOR_EN、CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts 的实测/读回条件。
 
-公式与口径（R04-HW-01-234）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 3：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》接线、配置与代码
 
-R04-HW-01-234 提供的命令只用于教学台架，运行前核对 Linux 6.x + iio-tools/libiio + sysfs + 示波器 版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。执行 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠 时，R04-HW-01-234 要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
+ 提供的命令只用于教学台架，运行前核对 Linux 6.x + iio-tools/libiio + sysfs + 示波器版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。执行 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠时，要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。
 
-可复现步骤（R04-HW-01-234）：
-1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + iio-tools/libiio + sysfs + 示波器）版本与目标型号，记录 R04-HW-01-234 的 HW-01 基线。
+可复现步骤：
+1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + iio-tools/libiio + sysfs + 示波器）版本与目标型号，记录的 HW-01 基线。
 2. 核对 GPIO25/MOTOR_EN 的复用、外围分压/上拉与共地，先测 12 V 输入与 5.0 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 CRU_CLKSEL、/sys/class/regulator/regulator.0/microvolts，调用 pwm_enable 并立即读回。
-4. 以 25 kHz / 2 kSPS 条件触发测试，保存 GPIO25/MOTOR_EN 波形与 regulator_set_voltage 输出，按 R04-HW-01-234 记录偏差。
-5. 注入 -EIO IIO 读取失败 对应异常，确认 I2C 中断 计数、保护动作与恢复时间符合本页故障树（R04-HW-01-234）。
+4. 以 25 kHz / 2 kSPS 条件触发测试，保存 GPIO25/MOTOR_EN 波形与 regulator_set_voltage 输出，按记录偏差。
+5. 注入 -EIO IIO 读取失败对应异常，确认 I2C 中断计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-01-234，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
-# R04-HW-01-234 | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 | 12V->1.8V/3A | thermal/regulator
+#  | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 | 12V->1.8V/3A | thermal/regulator
 echo "thermal_zone0=$(cat /sys/class/thermal/thermal_zone0/temp) mC"
 for r in /sys/class/regulator/regulator.*; do
   echo "$(basename $r) $(cat $r/name 2>/dev/null) $(cat $r/microvolts 2>/dev/null)"
 done
-python3 -c "vin,vout,iout,eff=12,1.8,3,88.6; print('R04-HW-01-234','eff',eff,'pout_W',round(vout*iout,2),'ripple_limit_mV',30)"
+python3 -c "vin,vout,iout,eff=12,1.8,3,88.6; print('','eff',eff,'pout_W',round(vout*iout,2),'ripple_limit_mV',30)"
 # -EIO IIO 读取失败 时查 dmesg 与设备树 regulator/thermal 节点
 ```
 
-配套台架检查命令（R04-HW-01-234，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-01-234 台架检查：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 / 采样率、带宽与混叠
+#  台架检查：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 / 采样率、带宽与混叠
 # 期望：GPIO25/MOTOR_EN 满足 5.0 V 参考、25 kHz / 2 kSPS 条件，CRU_CLKSEL 读回与写入一致
 # 若失败：先查 /sys/class/regulator/regulator.0/microvolts 状态位、-EIO IIO 读取失败 与 regulator 输出未使能，再记录输入 12 V / 负载 3 A
-echo "case=R04-HW-01-234 batch=HW-01 topic=power pin=GPIO25/MOTOR_EN tool=Linux 6.x + iio-tools/libiio + sysfs + 示波器"
+echo "case= batch=HW-01 topic=power pin=GPIO25/MOTOR_EN tool=Linux 6.x + iio-tools/libiio + sysfs + 示波器"
 ```
 
 
-案例记录 R04-HW-01-234：在某次 低功耗 验证中，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 出现“-EIO IIO 读取失败”。在 R04-HW-01-234 现场，工程师先测量 12 V 供电与 GPIO25/MOTOR_EN 对地阻抗，再用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 观察 I2C 中断 是否有边沿/错误帧，随后读回 CRU_CLKSEL 发现目标位未按预期生效。该 R04-HW-01-234 案例的根因是初始化顺序与 pwm_enable 的调用时机冲突；修正后恢复到 25 kHz/30% 设定，误差降至容差内，温升 36°C。
+案例记录：在某次低功耗验证中，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 出现“-EIO IIO 读取失败”。在现场，工程师先测量 12 V 供电与 GPIO25/MOTOR_EN 对地阻抗，再用 Linux 6.x + iio-tools/libiio + sysfs + 示波器观察 I2C 中断是否有边沿/错误帧，随后读回 CRU_CLKSEL 发现目标位未按预期生效。该案例的根因是初始化顺序与 pwm_enable 的调用时机冲突；修正后恢复到 25 kHz/30% 设定，误差降至容差内，温升 36°C。
 
 ## 知识点 4：采样率、带宽与混叠选型：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的替代与边界
 
-与纯软件滤波相比，R04-HW-01-234 指出 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 500.0 µs 采样窗口与 DMA 带宽。在 R04-HW-01-234 的对照表中，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
+与纯软件滤波相比，指出 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 500.0 µs 采样窗口与 DMA 带宽。在的对照表中，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
 
-R04-HW-01-234 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-01-234） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Linux 开发板（树莓派/RK3568/全志） + pwm_enable + GPIO25/MOTOR_EN | Linux 6.x + iio-tools/libiio + sysfs + 示波器 验证 |
+| 本页方案 | Linux 开发板（树莓派/RK3568/全志） + pwm_enable + GPIO25/MOTOR_EN | Linux 6.x + iio-tools/libiio + sysfs + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
-| 移植注意 | CRU_CLKSEL、I2C 中断 与 regulator_set_voltage 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | CRU_CLKSEL、I2C 中断与 regulator_set_voltage 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-01-234）：本页所引 Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO25/MOTOR_EN 后，R04-HW-01-234 要求用同一组 5.0 V / 25 kHz / 2 kSPS 用例重跑，确认 pwm_enable 行为与 -EIO IIO 读取失败 处理不变。
+版本与兼容提醒：本页所引 Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO25/MOTOR_EN 后，要求用同一组 5.0 V / 25 kHz / 2 kSPS 用例重跑，确认 pwm_enable 行为与 -EIO IIO 读取失败处理不变。
 
 ## 知识点 5：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》放行清单与维护要点
 
-在 R04-HW-01-234 的 sign-off 清单里，任何未解释的 regulator 输出未使能 日志、未关闭的警告或临时跳线都不得进入下一阶段。最后检查 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的跨栏目链接与资料来源，R04-HW-01-234 确认寄存器名、引脚号与版本说明均与当前页面一致。
+在的 sign-off 清单里，任何未解释的 regulator 输出未使能日志、未关闭的警告或临时跳线都不得进入下一阶段。最后检查 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明均与当前页面一致。
 
-R04-HW-01-234 交付前逐项勾选：
-- [ ] 确认 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + iio-tools/libiio + sysfs + 示波器）与记录号 R04-HW-01-234 已归档。
-- [ ] 核对 R04-HW-01-234 的 GPIO25/MOTOR_EN 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + iio-tools/libiio + sysfs + 示波器）与记录号已归档。
+- [ ] 核对的 GPIO25/MOTOR_EN 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts，确认 pwm_enable 调用成功且无 -EIO IIO 读取失败。
-- [ ] 用示波器/万用表实测 R04-HW-01-234 的 25 kHz、30%、200 ns 死区与 30 mVpp 纹波条件。
-- [ ] 完成 低功耗 边界测试：12 V 拉偏、3 A 负载、100°C 过温与 regulator 输出未使能 注入。
-- [ ] 保存 R04-HW-01-234 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 25 kHz、30%、200 ns 死区与 30 mVpp 纹波条件。
+- [ ] 完成低功耗边界测试：12 V 拉偏、3 A 负载、100°C 过温与 regulator 输出未使能注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-01-234）：Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 6：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的低功耗台架与判据
 
-为了让第二个人复现 R04-HW-01-234，每次调整只改一个变量，并保存调整前后 GPIO25/MOTOR_EN 波形、CRU_CLKSEL 读回与串口日志。检查 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠 时，R04-HW-01-234 用电流探头测 0.5 A 级电流、用分流 10 mΩ 交叉核对，偏差超过 2% 要查探头零点。
+为了让第二个人复现，每次调整只改一个变量，并保存调整前后 GPIO25/MOTOR_EN 波形、CRU_CLKSEL 读回与串口日志。检查 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠时，用电流探头测 0.5 A 级电流、用分流 10 mΩ 交叉核对，偏差超过 2% 要查探头零点。
 
-R04-HW-01-234 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-HW-01-234） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 12 V → 1.8 V/3 A | Pout=5.4 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 88.6% | Pin≈6.1 W，损耗≈0.7 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -320,145 +306,144 @@ R04-HW-01-234 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤36°C | 过温 100°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-HW-01-234）：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在 R04-HW-01-234 中实际测试需在 12 V 输入、3 A 负载、25±2°C 环境下用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 复核；若 R04-HW-01-234 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在中实际测试需在 12 V 输入、3 A 负载、25±2°C 环境下用 Linux 6.x + iio-tools/libiio + sysfs + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》常见失败模式与regulator 输出未使能
 
-处理 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠 故障时，R04-HW-01-234 要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。若 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 采样率、带宽与混叠 只在带载时失败，R04-HW-01-234 会对比空载与 3 A 负载的 CRU_CLKSEL 读回、波形和温升差异。
+处理 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠故障时，要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。若 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的采样率、带宽与混叠只在带载时失败，会对比空载与 3 A 负载的 CRU_CLKSEL 读回、波形和温升差异。
 
-R04-HW-01-234 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-01-234） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO25/MOTOR_EN 复用、时钟门控、CRU_CLKSEL 未使能 | 读回 CRU_CLKSEL 与 /sys/class/regulator/regulator.0/microvolts，量供电 12 V | 按初始化顺序修复并回归 |
-| -EIO IIO 读取失败 | 标志未清/模式不匹配/外围过载 | 查 I2C 中断 计数与 GPIO25/MOTOR_EN 波形 | 清标志、降额或重配 |
+| -EIO IIO 读取失败 | 标志未清/模式不匹配/外围过载 | 查 I2C 中断计数与 GPIO25/MOTOR_EN 波形 | 清标志、降额或重配 |
 | regulator 输出未使能 | 参考/共地/采样时序偏差 | 测 VREF、地与 500.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 36°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-01-234）：至少覆盖 12 V ±10%、1.8 V 负载 3 A、环境 25°C 至 100°C、-EIO IIO 读取失败 与 regulator 输出未使能 两类异常；每次只改一个变量，并把修复前后 GPIO25/MOTOR_EN 波形与 CRU_CLKSEL 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、1.8 V 负载 3 A、环境 25°C 至 100°C、-EIO IIO 读取失败与 regulator 输出未使能两类异常；每次只改一个变量，并把修复前后 GPIO25/MOTOR_EN 波形与 CRU_CLKSEL 读回写入复盘表。
 
-## 交叉链接（R04-HW-01-234）
+## 交叉链接
 
-以下链接用于把 R04-HW-01-234 中的 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 与 采样率、带宽与混叠 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 与采样率、带宽与混叠放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [03 `_Static_assert`：编译期断言](/docs/software/c/syntax-03)（软件编程 · SW-02）
 - [保护与测试阶段：常见卡点与突破（成本）](/docs/course/r04-cr04-embedded-analog-route/102-power-06-14-stuck-points)（课程路线 · CR-04）
-- [深化：nRF52840 PWM 与 PPI：电气阈值与驱动能力（排错）](/docs/chips/r04-ch-04-deepen/r04-deepen-ch-04-009)（芯片专栏 · CH-04）
+- [nRF52840 PWM 与 PPI：电气阈值与驱动能力（排错）](/docs/chips/r04-ch-04-deepen/r04-deepen-ch-04-009)（芯片专栏 · CH-04）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：MSP430G2553 LaunchPad + SX1276 LoRa：链路预算与覆盖距离（进阶）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-013)
+- [MSP430G2553 LaunchPad + SX1276 LoRa：链路预算与覆盖距离（进阶）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-013)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 实测导向（R06-HW-01-216）：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 采用 datasheet 口径，数值条件为 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B，禁止把计算值当实测。
+> 实测导向：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序采用 datasheet 口径，数值条件为 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B，禁止把计算值当实测。
 
 ## 知识点 1：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的复位源与启动时序：栈分析适用条件
 
-《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 常见误区是把典型值当保证值；R06-HW-01-216 区分手册典型值、公式计算值与台架复核基线。R06-HW-01-216 把 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 拆成时钟、GPIO17/TASK_TP 电平、pthread_attr_t 状态与 epoll 计数四层，任一层不吻合即判失败。
+《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序常见误区是把典型值当保证值；区分手册典型值、公式计算值与台架复核基线。把 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序拆成时钟、GPIO17/TASK_TP 电平、pthread_attr_t 状态与 epoll 计数四层，任一层不吻合即判失败。
 
-- 记录号：R06-HW-01-216；对象：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01 / RTOS 内核与任务）。
-- 关键约束：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01 / RTOS 内核与任务）。
+- 关键约束：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：栈分析；主参考：Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO17/TASK_TP 波形、pthread_attr_t 读回与 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB 同时成立（R06-HW-01-216）。
+- 核心判据：GPIO17/TASK_TP 波形、pthread_attr_t 读回与 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB 同时成立。
 
-- R06-HW-01-216 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01）：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》（HW-01）：错误码要结合上下文判断：先区分硬件连接、供电、时钟、配置和固件逻辑五类根因，再到手册错误码表核对含义，避免把连锁故障误判为最后一个报错点；围绕Raspberry Pi 4B做常见错误码与误判时，建议先把现象、数据和版本证据收集齐，再下判断；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），tick 1000 Hz（1 ms）、最大优先级 7、当前任务优先级 6、栈 512 words（2048 B）、堆余 32 KB |
 | F3 寄存器/配置 | pthread_attr_t 与 /proc/sys/kernel/sched_rt_runtime_us；接口调用 pthread_create / pthread_join |
 | F4 引脚/通道 | GPIO17/TASK_TP；中断/事件 epoll |
 | F5 异常与边界 | EAGAIN pthread_create；EPERM sched_setscheduler |
 | F6 公式/判据 | tick 周期=1/1000 s=1000 µs；栈余=512−32=480 words（1920 B，93.8%）；堆余 32 KB |
-| F7 工具链/平台 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；Linux 6.x + chrt/taskset/cyclictest/perf/ftrace；记录号 R06-HW-01-216 |
+| F7 工具链/平台 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；Linux 6.x + chrt/taskset/cyclictest/perf/ftrace；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》故障树与复位源与启动时序错误码
 
-若 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 只在高负载失败，R06-HW-01-216 对比空载与满载下的 pthread_attr_t 读回、tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB 与日志差异。在 R06-HW-01-216 的排错记录里，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 多定位到初始化顺序、供电跌落、栈不足或优先级配置错误。
+若 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序只在高负载失败，对比空载与满载下的 pthread_attr_t 读回、tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB 与日志差异。在的排错记录里，《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序多定位到初始化顺序、供电跌落、栈不足或优先级配置错误。
 
-- R06-HW-01-216 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-01-216） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO17/TASK_TP 复用、时钟未起、pthread_attr_t 未使能 | 读回 pthread_attr_t 与 /proc/sys/kernel/sched_rt_runtime_us，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | EAGAIN pthread_create | 优先级/栈/超时配置或远端错误 | 查 epoll 计数、GPIO17/TASK_TP 波形与 pthread_create 返回值 | 修正配置、栈大小或超时 |
 | EPERM sched_setscheduler | 负载过高/互斥竞争/时序抖动 | 记录 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-01-216 的边界测试覆盖 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 与 EAGAIN pthread_create / EPERM sched_setscheduler，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 与 EAGAIN pthread_create / EPERM sched_setscheduler，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-01-216）：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 EAGAIN pthread_create 与 EPERM sched_setscheduler；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 EAGAIN pthread_create 与 EPERM sched_setscheduler；修复前后写回复盘表。
 
 ## 知识点 3：复位源与启动时序实操：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》接线与初始化
 
-下方主代码给出 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 在 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 上的最小实现骨架，R06-HW-01-216 的寄存器与 API 均按该平台命名。复现步骤里 R06-HW-01-216 固定使用 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B，每次只改一个变量并保存前后日志与波形。
+下方主代码给出 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 在 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 上的最小实现骨架，的寄存器与 API 均按该平台命名。复现步骤里固定使用 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B，每次只改一个变量并保存前后日志与波形。
 
-- 可复现步骤（R06-HW-01-216）：
-1. 确认 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）版本与目标型号，记录 R06-HW-01-216 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GPIO17/TASK_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 pthread_attr_t、/proc/sys/kernel/sched_rt_runtime_us，调用 pthread_create 并立即读回。
-4. 以 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 条件触发测试，保存 GPIO17/TASK_TP 波形或日志与 pthread_join 输出，按 R06-HW-01-216 记录 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB。
-5. 注入 EAGAIN pthread_create 对应异常，确认 epoll 计数、恢复动作与恢复时间符合本页故障树（R06-HW-01-216）。
+4. 以 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 条件触发测试，保存 GPIO17/TASK_TP 波形或日志与 pthread_join 输出，按记录 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB。
+5. 注入 EAGAIN pthread_create 对应异常，确认 epoll 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-01-216，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R06-HW-01-216 | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 | 复位源与启动时序 | tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B
+#  | 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 | 复位源与启动时序 | tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B
 # 平台：Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志）；工具链：Linux 6.x + chrt/taskset/cyclictest/perf/ftrace
 set -euo pipefail
 # reg=pthread_attr_t reg2=/proc/sys/kernel/sched_rt_runtime_us pin=GPIO17/TASK_TP irq=epoll；pthread_create / pthread_join
-echo "case=R06-HW-01-216 tick_hz=1000 prio=6/7 wdt_ms=500"
+echo "case= tick_hz=1000 prio=6/7 wdt_ms=500"
 chrt -f 6 true 2>/dev/null || true
 taskset -c 3 true 2>/dev/null || true
 # 失败检查：EAGAIN pthread_create / EPERM sched_setscheduler；期望 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB
 echo "cond=tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B stack_margin_bytes=1920"
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-01-216，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-01-216 台架/跟踪检查：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 / 复位源与启动时序
+#  台架/跟踪检查：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 / 复位源与启动时序
 # 期望：tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B；pthread_attr_t 读回与写入一致，GPIO17/TASK_TP 波形/电平正常
 # 若失败：先查 /proc/sys/kernel/sched_rt_runtime_us 状态位、EAGAIN pthread_create 与 EPERM sched_setscheduler，再记录 RTOS 内核 Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），tick 1000 Hz（1 ms）、最大优先级 7、当前任务优先级 6、栈 512 words（2048 B）、堆余 32 KB
-echo "case=R06-HW-01-216 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=epoll tool=Linux 6.x + chrt/taskset/cyclictest/perf/ftrace"
+echo "case= batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=epoll tool=Linux 6.x + chrt/taskset/cyclictest/perf/ftrace"
 ```
 
 
-> 排障 R06-HW-01-216：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 出现 EAGAIN pthread_create，复现条件 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B；保存 /proc/sys/kernel/sched_rt_runtime_us 状态与 GPIO17/TASK_TP 波形后排除外围，确认 pthread_create 返回值被忽略，补错误检查后通过。
+> 排障：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序出现 EAGAIN pthread_create，复现条件 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B；保存 /proc/sys/kernel/sched_rt_runtime_us 状态与 GPIO17/TASK_TP 波形后排除外围，确认 pthread_create 返回值被忽略，补错误检查后通过。
 
 ## 知识点 4：复位源与启动时序选型：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的替代与边界
 
-版本对照提醒（R06-HW-01-216）：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 涉及的 SDK/RTOS 文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。从 栈分析 角度看，R06-HW-01-216 认为 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 应保留裸机回退路径，便于定位 RTOS 配置问题。
+版本对照提醒：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 涉及的 SDK/RTOS 文档在 2026-12-17 已核对，但勘误表仍可能改变默认值与时序。从栈分析角度看，认为 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序应保留裸机回退路径，便于定位 RTOS 配置问题。
 
-- R06-HW-01-216 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-01-216） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） + pthread_create + GPIO17/TASK_TP | Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 验证 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | pthread_attr_t、epoll 与 pthread_join 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-01-216 所引 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 回归 pthread_create 与 EAGAIN pthread_create。
+- 所引 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 回归 pthread_create 与 EAGAIN pthread_create。
 
-- 兼容提醒（R06-HW-01-216）：核对 GPIO17/TASK_TP 复用、pthread_attr_t//proc/sys/kernel/sched_rt_runtime_us 位域与 epoll 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO17/TASK_TP 复用、pthread_attr_t / proc/sys/kernel/sched_rt_runtime_us 位域与 epoll 语义，升级后按同一组用例重跑。
 
 ## 知识点 5：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的复位源与启动时序：期望值、容差与读数
 
-验收 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 时，R06-HW-01-216 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。复核 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 时，R06-HW-01-216 对照 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 核对版本与测试条件，确认数值适用于 2026-12-17。
+验收 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。复核 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序时，对照 Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual 核对版本与测试条件，确认数值适用于 2026-12-17。
 
-- R06-HW-01-216 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-01-216） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 1000 Hz / 1000 µs | tick 1 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 512 words（2048 B） | 水位 32 words，余量 1920 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -466,35 +451,35 @@ echo "case=R06-HW-01-216 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=ep
 | 堆与分配 | 32 KB | 最低水位 ≥8 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | EAGAIN pthread_create | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-01-216 的数值口径为 datasheet，在 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 条件下用 Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 复核；超差时按故障树核对 GPIO17/TASK_TP 与 /proc/sys/kernel/sched_rt_runtime_us。
+- 的数值口径为 datasheet，在 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 条件下用 Linux 6.x + chrt/taskset/cyclictest/perf/ftrace 复核；超差时按故障树核对 GPIO17/TASK_TP 与 /proc/sys/kernel/sched_rt_runtime_us。
 
 ## 知识点 6：从pthread_attr_t看《深化：Raspberry Pi 4B：常见错误码与误判（实战）》的复位源与启动时序
 
-对 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序，R06-HW-01-216 把执行链拆成时钟、pthread_attr_t 配置、pthread_join 任务逻辑与 epoll 通知四段。从误差预算看，R06-HW-01-216 将 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。
+对 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序，把执行链拆成时钟、pthread_attr_t 配置、pthread_join 任务逻辑与 epoll 通知四段。从误差预算看，将 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。
 
-- 平台事实（R06-HW-01-216）：Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。
-- 对象与接口（R06-HW-01-216）：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 须同时核对 GPIO17/TASK_TP、pthread_attr_t 与 /proc/sys/kernel/sched_rt_runtime_us 的读回条件。
-- 公式展开（R06-HW-01-216）：tick 周期=1/1000 s=1000 µs；栈余=512−32=480 words（1920 B，93.8%）；堆余 32 KB。
+- 平台事实：Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。
+- 对象与接口：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 须同时核对 GPIO17/TASK_TP、pthread_attr_t 与 /proc/sys/kernel/sched_rt_runtime_us 的读回条件。
+- 公式展开：tick 周期=1/1000 s=1000 µs；栈余=512−32=480 words（1920 B，93.8%）；堆余 32 KB。
 
-- R06-HW-01-216 的公式口径按 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-01-216 的平台参数速查（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-01-216） | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） · RTOS 内核与任务 |
+| 平台参数速查 | Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | sched_setscheduler、pthread_attr_t、/proc/sys/kernel/sched_rt_runtime_us、RLIMIT_RTPRIO |
 | 接口调用 | pthread_create、sched_setscheduler、pthread_join、mlockall |
 | 引脚/通道 | /dev/cpu_dma_latency、/proc/self/status、GPIO17/TASK_TP |
 | 中断/事件 | timerfd、epoll、SIGALRM |
 | 错误/边界 | EPERM sched_setscheduler、EAGAIN pthread_create、ENOMEM mlockall |
-| 平台事实 | Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。；PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。 |
+| 平台事实 | Linux 实时任务需 CAP_SYS_NICE 或 RLIMIT_RTPRIO，SCHED_FIFO 优先级 1–99，默认线程优先级 0。；PREEMPT_RT 将大部分中断处理线程化，spinlock 变为 rt_mutex，cyclictest 最大延迟可降到 60–120 µs。|
 | 关键数值 | 3.3 V、200 MHz、tick 1000 Hz（1000 µs）、优先级 6/7、栈 512 words（2048 B）、堆 32 KB、tick 周期 1 ms、周期 5 ms、WCET 420 µs、抖动 3.5 µs、ISR 1.2 µs、切换 2.8 µs、互斥 6.5 ms、临界区 8.0 µs、队列 32×4 B、负载 63 %、看门狗 500 ms、休眠 5.0 µA、唤醒 12 µs、续航天数 1833 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 32 KB、主频 200 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±10 ppm、容差 ±5% |
 
-- R06-HW-01-216 的核对基线（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志），2026-12-17 资料口径）：
 
-| 基线项（R06-HW-01-216） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 200 MHz 主频，tick 1000 Hz（1000 µs），晶振 ±10 ppm |
 | 任务与优先级 | 6 任务，优先级 6/7，栈 512 words，水位 32 words |
@@ -505,37 +490,41 @@ echo "case=R06-HW-01-216 batch=HW-01 topic=rtos-kernel pin=GPIO17/TASK_TP irq=ep
 
 ## 知识点 7：《深化：Raspberry Pi 4B：常见错误码与误判（实战）》验收清单与归档
 
-完成 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的 复位源与启动时序 后，R06-HW-01-216 复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。验收 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 时，R06-HW-01-216 至少检查 GPIO17/TASK_TP 波形、pthread_attr_t 读回、epoll 计数、任务状态与日志五类证据。
+完成 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的复位源与启动时序后，复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。验收 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 时，至少检查 GPIO17/TASK_TP 波形、pthread_attr_t 读回、epoll 计数、任务状态与日志五类证据。
 
-- R06-HW-01-216 交付前逐项勾选：
-- [ ] 确认 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 型号/修订版、Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）与记录号 R06-HW-01-216 已归档。
-- [ ] 核对 R06-HW-01-216 的 GPIO17/TASK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 型号/修订版、Linux 6.x / PREEMPT_RT 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + chrt/taskset/cyclictest/perf/ftrace）与记录号已归档。
+- [ ] 核对的 GPIO17/TASK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 pthread_attr_t 与 /proc/sys/kernel/sched_rt_runtime_us，确认 pthread_create 调用成功且无 EAGAIN pthread_create。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-01-216 的 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 与 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB。
-- [ ] 完成 栈分析 边界测试：3.3 V 拉偏、负载 63% 与异常注入、EPERM sched_setscheduler 注入。
-- [ ] 保存 R06-HW-01-216 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 1000 Hz（1 ms）、优先级 6/7、栈 512×4 B 与 tick 1000 Hz、优先级 6/7、栈水位 32 words、堆余 32 KB。
+- [ ] 完成栈分析边界测试：3.3 V 拉偏、负载 63% 与异常注入、EPERM sched_setscheduler 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-01-216 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-01-216）：Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Linux Kernel Documentation；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-HW-01-216）
+## 交叉链接
 
-> 以下链接把 R06-HW-01-216 中的 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 与 复位源与启动时序 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：Raspberry Pi 4B：常见错误码与误判（实战）》 与复位源与启动时序放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [03 X-Macro：一份定义，多处生成](/docs/software/c/preprocessor-03)（软件编程 · SW-02）
 - [实时性分析与测量路线：工具链与跟踪环境（清单）](/docs/course/r06-cr04-embedded-rtos-route/102-scheduling-04-07-rtos-toolchain-trace)（课程路线 · CR-04）
-- [深化：nRF5340 应用核/网络核 IPC：多核/协核与 IPC（量产）](/docs/chips/r06-ch-04-deepen/r06-deepen-ch-04-009)（芯片专栏 · CH-04）
+- [nRF5340 应用核/网络核 IPC：多核/协核与 IPC（量产）](/docs/chips/r06-ch-04-deepen/r06-deepen-ch-04-009)（芯片专栏 · CH-04）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：RK3568 开发板 eMMC/SD/SPI NOR：Flash 寿命/坏块与数据保留（长稳）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-047)
+- [RK3568 开发板 eMMC/SD/SPI NOR：Flash 寿命/坏块与数据保留（长稳）](/docs/hardware/r07-hw-01-deepen/r07-deepen-hw-01-047)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：Raspberry Pi 4B：常见错误码与误判（实战）：跨平台接口选型与替代（干扰）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-009)
+- [Raspberry Pi 4B：常见错误码与误判（实战）：跨平台接口选型与替代（干扰）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-009)
+
+---
+
+**上一篇**：[005-shenhua-obj15-asp14](./005-shenhua-obj15-asp14.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[007-shenhua-obj13-asp17](./007-shenhua-obj13-asp17.md)

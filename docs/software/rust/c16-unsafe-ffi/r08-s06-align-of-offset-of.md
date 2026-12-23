@@ -1,17 +1,13 @@
 ---
-title: "C16 Unsafe 与 FFI r08-s06：内存对齐 align_of 与 offset_of"
-description: "C16 Unsafe 与 FFI r08-s06：内存对齐 align_of 与 offset_of：内存对齐 align_of 与 offset_of（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C16 Unsafe 与 FFI 内存对齐 align_of 与 offset_of"
+description: "C16 Unsafe 与 FFI r08-s06：内存对齐 align_of 与 offset_of：内存对齐 align_of 与 offset_of（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c16"
   - "main-section"
   - "topic/unsafe"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "cbindgen 文档（github.com/mozilla/cbindgen，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C16 Unsafe 与 FFI r08-s06：内存对齐 align_of 与 offset_of
+# C16 Unsafe 与 FFI 内存对齐 align_of 与 offset_of
 
 > 「内存对齐 align_of 与 offset_of」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「内存对齐 align_of 与 offset_of」所属：C16 Unsafe 与 FFI｜类型：主章节｜节号：r08-s06｜主题：内存对齐 align_of 与 offset_of
 
@@ -138,13 +134,13 @@ cargo check --all-targets
 
 #### 错误定位：内存对齐 align_of 与 offset_of 的编译与运行信号
 
-1. 评审「内存对齐 align_of 与 offset_of」代码时要留意：把 CString 临时值传入（核对「内存对齐 align_of 与 offset_of」） C 函数后立即释放，C 侧保存的指针变成悬垂指针 不要只改表面报错（「内存对齐 align_of 与 offset_of」），要同时检查类型与所有权约束，对「内存对齐 align_of 与 offset_of」示例同样成立。
+1. 评审「内存对齐 align_of 与 offset_of」代码时要留意：把 CString 临时值传入（核对「内存对齐 align_of 与 offset_of」） C 函数后立即释放，C 侧保存的指针变成悬垂指针不要只改表面报错（「内存对齐 align_of 与 offset_of」），要同时检查类型与所有权约束，对「内存对齐 align_of 与 offset_of」示例同样成立。
 
 2. 围绕「内存对齐 align_of 与 offset_of」做代码审查时，把这一条列为检查项（核对「内存对齐 align_of 与 offset_of」）：裸指针解引用前未检查空指针（「内存对齐 align_of 与 offset_of」）、对齐与初始化，导致未定义行为而非稳定（核对「内存对齐 align_of 与 offset_of」） panic 必要时用断言固定约束，可在「内存对齐 align_of 与 offset_of」中复核。
 
-3. 「内存对齐 align_of 与 offset_of」的示例一旦改动输入，就要检查是否触发（见「内存对齐 align_of 与 offset_of」）：extern "C" 回调中（「内存对齐 align_of 与 offset_of」） panic，跨语言边界未捕获导致进程中止 别只验证原有成功路径，这一点在「内存对齐 align_of 与 offset_of」中很关键。
+3. 「内存对齐 align_of 与 offset_of」的示例一旦改动输入，就要检查是否触发（见「内存对齐 align_of 与 offset_of」）：extern "C" 回调中（「内存对齐 align_of 与 offset_of」） panic，跨语言边界未捕获导致进程中止别只验证原有成功路径，这一点在「内存对齐 align_of 与 offset_of」中很关键。
 
-4. 从「内存对齐 align_of 与 offset_of」的经验看，以下问题最容易被忽略（「内存对齐 align_of 与 offset_of」）：MaybeUninit 未完全初始化就调用（核对「内存对齐 align_of 与 offset_of」） assume_init（参照「内存对齐 align_of 与 offset_of」），包含无效字节或引用 修复后记得补上自检步骤，对「内存对齐 align_of 与 offset_of」示例同样成立。
+4. 从「内存对齐 align_of 与 offset_of」的经验看，以下问题最容易被忽略（「内存对齐 align_of 与 offset_of」）：MaybeUninit 未完全初始化就调用（核对「内存对齐 align_of 与 offset_of」） assume_init（参照「内存对齐 align_of 与 offset_of」），包含无效字节或引用修复后记得补上自检步骤，对「内存对齐 align_of 与 offset_of」示例同样成立。
 
 复盘「内存对齐 align_of 与 offset_of」时，看生命周期，对照模型标签（对应「内存对齐 align_of 与 offset_of」），并写入测试。
 
@@ -211,3 +207,7 @@ cargo check --all-targets
 
 
 **核验说明·内存对齐 align_of 与 offset_of**：std 文档见页首 sources（2026-12-17），「内存对齐 align_of 与 offset_of」命令按 rustc 1.85 与（见「内存对齐 align_of 与 offset_of」） edition 2024（参照「内存对齐 align_of 与 offset_of」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C16 Unsafe 与 FFI 指针算术 offset add sub 边界](./r08-s05-offset-add-sub.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C16 Unsafe 与 FFI 栈堆布局与 repr C repr transparent](./r08-s07-repr-c-repr-transparent.md)

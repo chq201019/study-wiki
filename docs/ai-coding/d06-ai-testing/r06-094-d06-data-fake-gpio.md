@@ -1,9 +1,8 @@
 ---
 title: "测试数据、夹具与测试替身：Fake GPIO HAL 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：Fake GPIO HAL：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "fake"]
+description: "测试数据、夹具与测试替身：Fake GPIO HAL：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "fake"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -20,7 +19,7 @@ sources:
 
 # 测试数据、夹具与测试替身：Fake GPIO HAL 的工厂、假时钟、Fake HAL、快照与 teardown
 
-对照 ccod04：掩码 0x54D6；校验 0x50BC；偏移 0x6B3F；功率 740 mW。 核对 ccod04：接口 ADC，温度 26 °C，阈值 60 %，电流 845 mA；主题 测试数据、夹具与测试替身：Fake GPIO HAL。 样例 ccod04：时钟 118 MHz，样本 13 组，总线 CAN，掩码 0x409B，功率 550 mW，阈值 92 %。
+对照 ccod04：掩码 0x54D6；校验 0x50BC；偏移 0x6B3F；功率 740 mW。核对 ccod04：接口 ADC，温度 26 °C，阈值 60 %，电流 845 mA；主题测试数据、夹具与测试替身：Fake GPIO HAL。样例 ccod04：时钟 118 MHz，样本 13 组，总线 CAN，掩码 0x409B，功率 550 mW，阈值 92 %。
 
 ## 适用范围与核验口径（cdeojq）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ccod04：频率 565 kHz，时钟 120 MHz，步长 54 B，超时 451 ms，掩码 0xCB97，功率 876 mW。 配置 ccod04：电压 3.2 V，重试 3 次，电流 754 mA，温度 59 °C，超时 541 ms，步长 60 KB。 归档 ccod04：重试 5 轮、偏移 0xE900、掩码 0xAC6A、功率 733 mW。
+对照 ccod04：频率 565 kHz，时钟 120 MHz，步长 54 B，超时 451 ms，掩码 0xCB97，功率 876 mW。配置 ccod04：电压 3.2 V，重试 3 次，电流 754 mA，温度 59 °C，超时 541 ms，步长 60 KB。归档 ccod04：重试 5 轮、偏移 0xE900、掩码 0xAC6A、功率 733 mW。
 
 ## 核心要点（8 条）（cdeojq）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k fake_gpio` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-094） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-094） |
 
-对照 ccod04：时钟 178 MHz、电流 374 mA、超时 254 ms、阈值 76 %、样本 36 条。 跟踪 ccod04：温度 83 °C；校验 0x50BC；超时 513 ms；总线 ADC；阈值 57 %；掩码 0xFE30。 样例 ccod04：步长 61 KB；校验 0x50BC；总线 SPI；偏移 0x43F5；阈值 72 %。
+对照 ccod04：时钟 178 MHz、电流 374 mA、超时 254 ms、阈值 76 %、样本 36 条。跟踪 ccod04：温度 83 °C；校验 0x50BC；超时 513 ms；总线 ADC；阈值 57 %；掩码 0xFE30。样例 ccod04：步长 61 KB；校验 0x50BC；总线 SPI；偏移 0x43F5；阈值 72 %。
 
 ```python
 # Fake GPIO HAL 夹具与替身（D06-new-094）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k fake_gpio --junitxml=reports/data-fake-gpio.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A015 / 96 MHz / 31 ms / 3.3 V / 78% / 85 KB / R06-D06 / E0608 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A015 / 96 MHz / 31 ms / 3.3 V / 78% / 85 KB / E0608 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cdeojq）
 
-复核 ccod04：温度 54 °C；步长 56 B；超时 345 ms；总线 PWM。 配置 ccod04：样本 120 份、校验 0x50BC、电流 275 mA、重试 7 轮、偏移 0x0A1E、电压 2.9 V。 样例 ccod04：偏移 0x7467，时钟 206 MHz，校验 0x275F，掩码 0x409B；命令 ceedling test:all。
+复核 ccod04：温度 54 °C；步长 56 B；超时 345 ms；总线 PWM。配置 ccod04：样本 120 份、校验 0x50BC、电流 275 mA、重试 7 轮、偏移 0x0A1E、电压 2.9 V。样例 ccod04：偏移 0x7467，时钟 206 MHz，校验 0x275F，掩码 0x409B；命令 ceedling test:all。
 
-基线 ccod04：校验 0x445F；总线 DMA；掩码 0xAC6A；频率 723 kHz；接口 PWM；步长 63 B。 基线 ccod04：频率 243 kHz、总线 GPIO、阈值 67 %、偏移 0x43F5、样本 99 份、步长 2 B。 复核 ccod04：掩码 0x54D6；频率 417 kHz；电流 178 mA；阈值 89 %；温度 16 °C；功率 197 mW。
+基线 ccod04：校验 0x445F；总线 DMA；掩码 0xAC6A；频率 723 kHz；接口 PWM；步长 63 B。基线 ccod04：频率 243 kHz、总线 GPIO、阈值 67 %、偏移 0x43F5、样本 99 份、步长 2 B。复核 ccod04：掩码 0x54D6；频率 417 kHz；电流 178 mA；阈值 89 %；温度 16 °C；功率 197 mW。
 
-示例 ccod04：功率 426 mW，电压 3.3 V，阈值 68 %，温度 23 °C，时钟 47 MHz，重试 2 轮。 配置 ccod04：功率 175 mW，样本 38 条，电压 2.0 V，阈值 70 %，时钟 113 MHz。 跟踪 ccod04：频率 573 kHz；电压 3.2 V；功率 99 mW；校验 0xB8F0。 核对 ccod04：校验 0x445F，超时 215 ms，样本 74 组，温度 81 °C，掩码 0xCB97，功率 386 mW。 跟踪 ccod04：掩码 0x54D6；总线 DMA；温度 66 °C；阈值 93 %；步长 64 B；时钟 79 MHz。
+示例 ccod04：功率 426 mW，电压 3.3 V，阈值 68 %，温度 23 °C，时钟 47 MHz，重试 2 轮。配置 ccod04：功率 175 mW，样本 38 条，电压 2.0 V，阈值 70 %，时钟 113 MHz。跟踪 ccod04：频率 573 kHz；电压 3.2 V；功率 99 mW；校验 0xB8F0。核对 ccod04：校验 0x445F，超时 215 ms，样本 74 组，温度 81 °C，掩码 0xCB97，功率 386 mW。跟踪 ccod04：掩码 0x54D6；总线 DMA；温度 66 °C；阈值 93 %；步长 64 B；时钟 79 MHz。
 
 ## 关联阅读（cdeojq）
 
-- R06 配套深化页：[r06-deepen-094-d06-data-fake-gpio.md](r06-deepen-094-d06-data-fake-gpio.md)
-- 同模块 R06 关联页（D06-new-004）：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
+- 配套深化页：[r06-deepen-094-d06-data-fake-gpio.md](r06-deepen-094-d06-data-fake-gpio.md)
+- 同模块关联页（D06-new-004）：[r06-004-d06-unit-baud-divisor.md](r06-004-d06-unit-baud-divisor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ajr40：样本 70 条，阈值 77%，超时 105 ms，校验 0x0078，SPI 总线 231 MHz，主题 测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。 记录 ajr40：样本 94 条，阈值 73%，超时 149 ms，校验 0x0E30，I2C 总线 177 MHz，主题 测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。 记录 ajr40：样本 43 条，阈值 85%，超时 470 ms，校验 0x0D91，UART 总线 156 MHz，主题 测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。 记录 ajr40：样本 86 条，阈值 69%，超时 418 ms，校验 0x021B，PWM 总线 207 MHz，主题 测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。 记录 ajr40：样本 76 条，阈值 77%，超时 266 ms，校验 0x0509，GPIO 总线 135 MHz，主题 测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。
+记录 ajr40：样本 70 条，阈值 77%，超时 105 ms，校验 0x0078，SPI 总线 231 MHz，主题测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。记录 ajr40：样本 94 条，阈值 73%，超时 149 ms，校验 0x0E30，I2C 总线 177 MHz，主题测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。记录 ajr40：样本 43 条，阈值 85%，超时 470 ms，校验 0x0D91，UART 总线 156 MHz，主题测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。记录 ajr40：样本 86 条，阈值 69%，超时 418 ms，校验 0x021B，PWM 总线 207 MHz，主题测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。记录 ajr40：样本 76 条，阈值 77%，超时 266 ms，校验 0x0509，GPIO 总线 135 MHz，主题测试数据、夹具与测试替身：Fake GPIO HAL，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（cdeojq）
 
-基线 ccod04：频率 391 kHz；偏移 0xE900；温度 68 °C；阈值 86 %；重试 5 轮；功率 135 mW。 复核 ccod04：接口 ADC、步长 58 B、样本 103 条、频率 717 kHz、电压 1.8 V。 样例 ccod04：阈值 57 %；电流 60 mA；样本 96 条；功率 341 mW；步长 60 B。 记录 ccod04：电流 362 mA、功率 581 mW、温度 79 °C、样本 98 条、步长 13 KB。 提醒 ccod04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：Fake GPIO HAL」记录不符以官方最新页面为准。 核对 ccod04：记录 D06-new-094 的主题为「测试数据、夹具与测试替身：Fake GPIO HAL」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+基线 ccod04：频率 391 kHz；偏移 0xE900；温度 68 °C；阈值 86 %；重试 5 轮；功率 135 mW。复核 ccod04：接口 ADC、步长 58 B、样本 103 条、频率 717 kHz、电压 1.8 V。样例 ccod04：阈值 57 %；电流 60 mA；样本 96 条；功率 341 mW；步长 60 B。记录 ccod04：电流 362 mA、功率 581 mW、温度 79 °C、样本 98 条、步长 13 KB。提醒 ccod04：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：Fake GPIO HAL」记录不符以官方最新页面为准。核对 ccod04：记录 D06-new-094 的主题为「测试数据、夹具与测试替身：Fake GPIO HAL」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：假时钟的工厂、假时钟、Fake HAL、快照与 teardown](./r06-093-d06-data-fake-clock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：网络 Stub 的工厂、假时钟、Fake HAL、快照与 teardo](./r06-095-d06-data-stub-network.md)

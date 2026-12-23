@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：分支检查点与可回滚提交——行为差异复核与证据复核"
-description: "深化重构·行为差异复核：分支检查点与可回滚提交（大重构拆步与提交粒度）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "big-refactor", "branch-checkpoint", "deepen"]
+title: "深化重构：分支检查点与可回滚提交——行为差异复核与证据复核"
+description: "深化重构·行为差异复核：分支检查点与可回滚提交（大重构拆步与提交粒度）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "big-refactor", "branch-checkpoint"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-003-big-refactor-branch-checkpoint.md"
 refactor_group: "大重构拆步与提交粒度"
 refactor_kind: "大重构拆步与提交粒度"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：分支检查点与可回滚提交——行为差异复核与证据复核
+# 深化重构：分支检查点与可回滚提交——行为差异复核与证据复核
 
-复算 zvhy88 记录 输入边界 结果：行号 370 L / 电流 806 mA、芯片 ATmega328P 16 MHz，同时线程 PCM；另校验 0x9735；温度 53 °C。 口径 zvhy88 提示：「深化重构·行为差异复核：分支检查点与可回滚提交（大重构拆步与提交粒度）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D003）。 校准 zvhy88 对照 并发共享状态 与 迁移批次，固化 行号 411 L、并发 30 通道；总线 GPIO | 采样率 172 kHz。
+复算 zvhy88 记录输入边界结果：行号 370 L / 电流 806 mA、芯片 ATmega328P 16 MHz，同时线程 PCM；另校验 0x9735；温度 53 °C。口径 zvhy88 提示：「深化重构·行为差异复核：分支检查点与可回滚提交（大重构拆步与提交粒度）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D003）。校准 zvhy88 对照并发共享状态与迁移批次，固化行号 411 L、并发 30 通道；总线 GPIO | 采样率 172 kHz。
 
 ## 适用范围与核验口径（zvhy88）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 zvhy88 在显示时序审查中记录 总线 SPI，地址 0x2001E984、频率 165 kHz，且误差 147 % | 掩码 0xAE32；步长 2343 B；阈值 97 %。 落地 zvhy88 把 性能基线 映射为 资源释放路径，并核对 端口 :8080，同时电流 1284 mA / 并发 11 通道；频率 73 kHz、采样率 142 Hz，队列 25 项；步长 3645 byte。 记录 zvhy88 检查时采样 版本 v5.5.0，误报率 6 % / 覆盖率 83 %，依赖 32 个，校验 0xBAEE，频率分频 176 | 深度 10 层，关联项 配置默认值。
+记录 zvhy88 在显示时序审查中记录总线 SPI，地址 0x2001E984、频率 165 kHz，且误差 147 % | 掩码 0xAE32；步长 2343 B；阈值 97 %。落地 zvhy88 把性能基线映射为资源释放路径，并核对端口 :8080，同时电流 1284 mA / 并发 11 通道；频率 73 kHz、采样率 142 Hz，队列 25 项；步长 3645 byte。记录 zvhy88 检查时采样版本 v5.5.0，误报率 6 % / 覆盖率 83 %，依赖 32 个，校验 0xBAEE，频率分频 176 | 深度 10 层，关联项配置默认值。
 
 ## 核心要点（8 条）（zvhy88）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D003） |
 
-针对日志字段场景，比对 zvhy88 复算 覆盖率 94 %；并电压 5.0 V | 掩码 0xD339 | 采样率 74 kHz、温度 31 °C，且缓冲 274 KB。 固化 zvhy88 复跑 迁移批次 检查，输出 电压 1.8 V；校验 0x72A5；并版本 v4.0.1，且总线 CSI。 采样 zvhy88 在性能基线审查中记录 缓冲 375 byte，端口 :8080；频率 30 MHz；频率分频 247；并并发 24 通道，漏报率 5 %；另行号 575 L。
+针对日志字段场景，比对 zvhy88 复算覆盖率 94 %；并电压 5.0 V | 掩码 0xD339 | 采样率 74 kHz、温度 31 °C，且缓冲 274 KB。固化 zvhy88 复跑迁移批次检查，输出电压 1.8 V；校验 0x72A5；并版本 v4.0.1，且总线 CSI。采样 zvhy88 在性能基线审查中记录缓冲 375 byte，端口 :8080；频率 30 MHz；频率分频 247；并并发 24 通道，漏报率 5 %；另行号 575 L。
 
 ```diff
 @@ refactor_plan.yaml @@
@@ -71,12 +69,12 @@ sources:
 +   - {name: "step-01-inventory", files: 3, tests: "pytest -q", rollback: "git revert"}
 +   - {name: "step-02-extract", files: 4, tests: "pytest -q -k extracted", rollback: "feature-flag"}
 +   - {name: "step-03-switch", files: 2, tests: "pytest -q && python scripts/dual_run.py", rollback: "flag-off"}
-# R08 重构迁移：D08-D003 | 主题 分支检查点与可回滚提交 | 批次 大重构拆步与提交粒度 | 样本 59 | 阈值 66% | 复核角度：行为差异复核
+#  重构迁移：D08-D003 | 主题 分支检查点与可回滚提交 | 批次 大重构拆步与提交粒度 | 样本 59 | 阈值 66% | 复核角度：行为差异复核
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：分支检查点与可回滚提交（D08-D003）
+#  测试保护网与双轨验证：分支检查点与可回滚提交（D08-D003）
 set -euo pipefail
 git rev-parse HEAD > reports/big-refactor-branch-checkpoint-behavior-diff_baseline.txt
 pytest -q -k branch_checkpoint_59 --junitxml=reports/big-refactor-branch-checkpoint-behavior-diff_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D003"
 ```
 
 ```yaml
-# R08 回滚方案：分支检查点与可回滚提交（D08-D003）
+#  回滚方案：分支检查点与可回滚提交（D08-D003）
 rollback:
   flag: "feature_flag_branch_checkpoint"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（zvhy88）
 
-- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 分支检查点与可回滚提交；页面类型 独立深化；核验日期 2026-12-17（0x0B7F / 0x4000CF90 / 129 ms / 2.7 V / UART / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 132 MHz / 73 mA / 144 mW / 68 ppm / 39 °C / 6 bit / 132 byte / 209 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D003）
+- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 分支检查点与可回滚提交；页面类型独立深化；核验日期 2026-12-17（0x0B7F / 0x4000CF90 / 129 ms / 2.7 V / UART / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 132 MHz / 73 mA / 144 mW / 68 ppm / 39 °C / 6 bit / 132 byte / 209 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D003）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 59 条，记录 reports/big-refactor-branch-checkpoint-behavior-diff_before.xml（0x0A42 / 0x4001A6B8 / 142 ms / 2.8 V / GPIO / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 133 MHz / 76 mA / 151 mW / 69 ppm / 44 °C / 7 bit / 133 byte / 210 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D003）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x052A / 0x4002A118 / 155 ms / 2.9 V / PDM / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 134 MHz / 79 mA / 158 mW / 70 ppm / 49 °C / 8 bit / 134 byte / 211 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D003）
 - **事实 4：** 双轨验证：比对 83 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x096E / 0x4002A45C / 168 ms / 3.0 V / USB / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 6 KB / 135 MHz / 82 mA / 165 mW / 71 ppm / 54 °C / 9 bit / 135 byte / 212 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D003）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E067 / 128 MHz / 113 ms / 3.3 V / 78% / 167 KB / 48 kHz / 16 bit / R08-D08 / E0398 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E067 / 128 MHz / 113 ms / 3.3 V / 78% / 167 KB / 48 kHz / 16 bit / E0398 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zvhy88）
 
-复核 zvhy88 记录 配置默认值 结果：校验 0xD213，同时深度 7 层；偏移 0x0674；采样率 39 Hz，且端口 :3000。 演练 zvhy88 对 输入边界 设置阈值并记录 覆盖率 99 % | 误报率 1 %；另超时 453 ms，电流 329 mA。 溯源 zvhy88 把 测试保护网 映射为 采样率，并核对 行号 601 L；并并发 31 通道 / 缓冲 100 byte，同时总线 GPIO；另种子 78550、电流 2335 mA，温度 67 °C。
+复核 zvhy88 记录配置默认值结果：校验 0xD213，同时深度 7 层；偏移 0x0674；采样率 39 Hz，且端口 :3000。演练 zvhy88 对输入边界设置阈值并记录覆盖率 99 % | 误报率 1 %；另超时 453 ms，电流 329 mA。溯源 zvhy88 把测试保护网映射为采样率，并核对行号 601 L；并并发 31 通道 / 缓冲 100 byte，同时总线 GPIO；另种子 78550、电流 2335 mA，温度 67 °C。
 
-验收 zvhy88 对 输出格式 设置阈值并记录 分辨率 x240 / 频率 33 kHz | 偏移 0x0BCA；并用例 37 个。 复核 zvhy88 记录 输出格式 结果：掩码 0x3B73，行号 150 L、深度 8 级；并依赖 22 个。 归档 zvhy88 复跑 回滚演练 检查，输出 线程 float32；深度 10 层，且行号 40 L / 帧率 87 fps。
+验收 zvhy88 对输出格式设置阈值并记录分辨率 x240 / 频率 33 kHz | 偏移 0x0BCA；并用例 37 个。复核 zvhy88 记录输出格式结果：掩码 0x3B73，行号 150 L、深度 8 级；并依赖 22 个。归档 zvhy88 复跑回滚演练检查，输出线程 float32；深度 10 层，且行号 40 L / 帧率 87 fps。
 
-复跑 zvhy88 围绕 输出格式 与 迁移批次 核对：偏移 0x08A7，且地址 0x20028F64；误报率 19 %，样本 443 批；种子 70431；另行号 242 L。 固化 zvhy88 围绕 兼容接口 与 依赖地图 核对：电流 777 mA、缓冲 344 byte；另重试 7 次 | 用例 80 条、误差 66 %。
+复跑 zvhy88 围绕输出格式与迁移批次核对：偏移 0x08A7，且地址 0x20028F64；误报率 19 %，样本 443 批；种子 70431；另行号 242 L。固化 zvhy88 围绕兼容接口与依赖地图核对：电流 777 mA、缓冲 344 byte；另重试 7 次 | 用例 80 条、误差 66 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的大重构拆步与提交粒度，主题「分支检查点与可回滚提交 / 大重构拆步与提交粒度」，记录号 D08-D003，样本 59 条（D08-D003 / 样本 83 / 阈值 91% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「行为差异复核」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-003-big-refactor-branch-checkpoint.md（D08-D003 / 样本 100 / 阈值 98% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（zvhy88）
 
-- R08 基础页：[r08-003-big-refactor-branch-checkpoint.md](r08-003-big-refactor-branch-checkpoint.md)
-- 同模块 R08 关联页（D08-N040）：[r08-040-data-schema-id-mapping.md](r08-040-data-schema-id-mapping.md)
+- 基础页：[r08-003-big-refactor-branch-checkpoint.md](r08-003-big-refactor-branch-checkpoint.md)
+- 同模块关联页（D08-N040）：[r08-040-data-schema-id-mapping.md](r08-040-data-schema-id-mapping.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zvhy88）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：单提交单维度切片策略——保护网补强与证据复核](./r08-deepen-002-d08-commit-slice-test-net-boost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：接口冻结与内部替换分步——性能回归与证据复核](./r08-deepen-004-d08-api-freeze-step-perf-regression.md)

@@ -1,18 +1,16 @@
 ---
-title: "ATmega2560 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志（Arduino Mega 2560 R3 · R03-001）"
-description: "ATmega2560 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega2560 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志（Arduino Mega 2560 R3）"
+description: "ATmega2560 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/atmega2560"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega2560"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / Arduino Mega 2560 R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega2560 Errata（2026-12 核验）"
 ---
 
-# ATmega2560 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志（Arduino Mega 2560 R3 · R03-001）
+# ATmega2560 外设/寄存器速查表：I2C 状态寄存器与 NACK/仲裁标志（Arduino Mega 2560 R3）
 
-> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **I2C 状态寄存器与 NACK/仲裁标志｜控制与命令寄存器**：TWCR、TWAMR；记录与复现时保留 TWBR 的启停位、模式位与时钟使能；TWBR 按 F_CPU 计算，100 kHz@16 MHz 常用 TWBR=72、TWSR 预分频 0。
 4. **I2C 状态寄存器与 NACK/仲裁标志｜状态与错误标志**：TWBR、TWSR；SCL 频率超过 400 kHz 或上拉不足；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **I2C 状态寄存器与 NACK/仲裁标志｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；每次操作后查 TWSR 状态码而不是只轮询 TWINT；D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） 与 D22–D29（PA0–PA7） 的复用编号要在初始化前锁定。
-6. **I2C 状态寄存器与 NACK/仲裁标志｜中断/DMA/过滤器设置**：TWAR、TWDR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；Wire.read() 与 TWBR = 72; TWCR = (1 &lt;&lt; TWEN) | (1 &lt;&lt; TWSTA) | (1 &lt;&lt; TWINT) 配合运用时注意缓冲生命周期与错误回调。
+6. **I2C 状态寄存器与 NACK/仲裁标志｜中断/DMA/过滤器设置**：TWAR、TWDR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；Wire.read 与 TWBR = 72; TWCR = (1 &lt;&lt; TWEN) | (1 &lt;&lt; TWSTA) | (1 &lt;&lt; TWINT) 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 状态寄存器与 NACK/仲裁标志｜四类总线寄存器交叉查验**：同页还需查验 SPI：SPSR；UART：UDR0；CAN：CANINTF；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 状态寄存器与 NACK/仲裁标志｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 TWBR 与 TWAR 核实写入生效。
 9. **I2C 状态寄存器与 NACK/仲裁标志｜寄存器读回与排错**：用调试器或 arduino-cli compile --fqbn arduino:avr:mega 读回关键寄存器；TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） 是「I2C 状态寄存器与 NACK/仲裁标志」高发异常；对照 Microchip ATmega2560 Datasheet DS40002200 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · R03-001
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · 
  * 主题: I2C 状态寄存器与 NACK/仲裁标志 | 适用: Arduino Mega 2560 R3 | TWI 100 kHz @ 16 MHz（需 4.7k 上拉） */
 #include <avr/io.h>
 void r03_twi_start(void) {
@@ -82,7 +80,7 @@ void r03_twi_start(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 Arduino Mega 2560 R3 的「I2C 状态寄存器与 NACK/仲裁标志」比对清单查验 TWBR 与 TWAR，以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 Arduino Mega 2560 R3 的「I2C 状态寄存器与 NACK/仲裁标志」比对清单查验 TWBR 与 TWAR，以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_twi_start(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 状态寄存器与 NACK/仲裁标志」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（Arduino Mega 2560 R3）：围绕「I2C 状态寄存器与 NACK/仲裁标志」在 TWBR 上搭建最小测试，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并复核 `TWAMR` 的读回值。
-- 任务 B：以 TWAR 作交叉排查，对照 `TWBR` 与 `D20/PD1 SDA / D21/PD0 SCL（TWI 硬件 I2C，需上拉）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 TWAR 作交叉排查，对照 `TWBR` 与 `D20/PD1 SDA / D21/PD0 SCL（TWI 硬件 I2C，需上拉）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失）」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ATmega2560 | Arduino Mega 2560 R3
+#  复核命令单 | ATmega2560 | Arduino Mega 2560 R3
 # 主题: I2C 状态寄存器与 NACK/仲裁标志 | 总线: I2C | 焦点: TWBR
 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:mega
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D20/PD1 SDA / D21/PD0 SCL（TWI 硬件 I2C，需上拉）；I2C OLED（D20/SDA，D21/SCL） | TWBR / TWAR 复用与电平核对 | R03-001-P822 |
-| 寄存器与标志 | TWSR / TWDR | 示例地址 0x3D；按 Microchip ATmega2560 Datasheet DS40002200 读回 | R03-001-R444 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T143 |
-| 错误注入与恢复 | SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足 | 轮询超时 30 ms；清标志后重试并记录波形 | R03-001-E682 |
-| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Mega 2560 R3；保留日志/抓包/寄存器读回 | R03-001-C332 |
+| 本页引脚组合 | D20/PD1 SDA / D21/PD0 SCL（TWI 硬件 I2C，需上拉）；I2C OLED（D20/SDA，D21/SCL） | TWBR / TWAR 复用与电平核对 | |
+| 寄存器与标志 | TWSR / TWDR | 示例地址 0x3D；按 Microchip ATmega2560 Datasheet DS40002200 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足 | 轮询超时 30 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | Arduino Mega 2560 R3；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：D20/PD1 SDA / D21/PD0 SCL（TWI 硬件 I2C，需上拉） → TWSR → SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足 → `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-atmega2560-i2c-0607；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x2F 0x6C 0xB7 0x22 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V032 |
-| V2 | `[S] 0x47 0xAA 0xFF 0x42 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V991 |
-| V3 | `[S] 0x19 0x79 0xF1 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V901 |
-| V4 | `[S] 0x6A 0xE5 0x31 0x6A [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V678 |
-| V5 | `[S] 0x3A 0xCE 0x63 0x9C [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V620 |
-| V6 | `[S] 0x4B 0xBE 0x49 0x4C [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V643 |
-| V7 | `[S] 0x4A 0xEA 0x22 0x57 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V152 |
-| V8 | `[S] 0x16 0x0C 0xA4 0x8D [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V160 |
+| V1 | `[S] 0x2F 0x6C 0xB7 0x22 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x47 0xAA 0xFF 0x42 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x19 0x79 0xF1 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x6A 0xE5 0x31 0x6A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x3A 0xCE 0x63 0x9C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x4B 0xBE 0x49 0x4C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x4A 0xEA 0x22 0x57 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x16 0x0C 0xA4 0x8D [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3D; SPEED=100000; BITRATE=500k; SAMPLE=83; TIMEOUT_MS=30
-echo 'R03-001 i2c atmega2560 029811'
+echo ' i2c atmega2560 029811'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-001 i2c atmega2560 029811'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-atmega2560-periph-002.md)
-- [上一轮同类速查表 R02](./r02-atmega2560-periph-001.md)
+- [相关速查表：（同系列同表型）](./r03-atmega2560-periph-002.md)
+- [上一轮同类速查表](./r02-atmega2560-periph-001.md)
+
+---
+
+**上一篇**：[ATmega2560 错误码速查表：CAN 隔离器/共模干扰错误（RAMPS 1.4 控制板](./r03-atmega2560-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 外设/寄存器速查表：I2C 中断使能、标志清除与服务函数（Arduino](./r03-atmega2560-periph-002.md)

@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：验收场景 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：验收场景：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "acceptance"]
+title: "规格驱动测试设计：验收场景的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：验收场景：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "acceptance"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：验收场景 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：验收场景的从需求条目到可执行断言与追踪矩阵
 
-归档 ivsq38：总线 UART、接口 CAN、样本 57 组、时钟 170 MHz。 对照 ivsq38：接口 PWM，电压 2.5 V，温度 67 °C，频率 262 kHz，超时 509 ms；主题 规格驱动测试设计：验收场景。 示例 ivsq38：校验 0x64B7，温度 76 °C，总线 PWM，步长 63 KB，频率 553 kHz。
+归档 ivsq38：总线 UART、接口 CAN、样本 57 组、时钟 170 MHz。对照 ivsq38：接口 PWM，电压 2.5 V，温度 67 °C，频率 262 kHz，超时 509 ms；主题规格驱动测试设计：验收场景。示例 ivsq38：校验 0x64B7，温度 76 °C，总线 PWM，步长 63 KB，频率 553 kHz。
 
 ## 适用范围与核验口径（riyrcr）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ivsq38：电流 301 mA；总线 ADC；电压 3.6 V；温度 22 °C。 配置 ivsq38：阈值 57 %；电压 3.0 V；样本 54 组；总线 ADC；时钟 117 MHz。 口径 ivsq38：步长 58 B；超时 216 ms；电流 336 mA；阈值 63 %；偏移 0xFD34；掩码 0x5A23。
+样例 ivsq38：电流 301 mA；总线 ADC；电压 3.6 V；温度 22 °C。配置 ivsq38：阈值 57 %；电压 3.0 V；样本 54 组；总线 ADC；时钟 117 MHz。口径 ivsq38：步长 58 B；超时 216 ms；电流 336 mA；阈值 63 %；偏移 0xFD34；掩码 0x5A23。
 
 ## 核心要点（8 条）（riyrcr）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k acceptance_gherkin` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-022） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-022） |
 
-验收 ivsq38：超时 431 ms；重试 4 轮；电流 708 mA；频率 475 kHz；电压 3.2 V；校验 0x21AC。 示例 ivsq38：超时 46 ms；总线 PWM；时钟 139 MHz；阈值 94 %；偏移 0xFD34。 核对 ivsq38：超时 131 ms、接口 I2C、电压 2.4 V、温度 50 °C、阈值 68 %。
+验收 ivsq38：超时 431 ms；重试 4 轮；电流 708 mA；频率 475 kHz；电压 3.2 V；校验 0x21AC。示例 ivsq38：超时 46 ms；总线 PWM；时钟 139 MHz；阈值 94 %；偏移 0xFD34。核对 ivsq38：超时 131 ms、接口 I2C、电压 2.4 V、温度 50 °C、阈值 68 %。
 
 ```gherkin
 # features/spec-acceptance-gherkin.feature（验收场景）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（riyrcr）
 
-- **事实 1：** 记录 D06-new-022：验收场景 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0982 / 218 ms / 2.3 V / SPI / E0141 / 核验日期：2026-12-17）（D06-new-022）
+- **事实 1：** 记录 D06-new-022：验收场景使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0982 / 218 ms / 2.3 V / SPI / E0141 / 核验日期：2026-12-17）（D06-new-022）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「验收场景」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0CF9 / 231 ms / 2.4 V / GPIO / E0144 / 核验日期：2026-12-17）（D06-new-022）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x03C2 / 244 ms / 2.5 V / SPI / E0147 / 核验日期：2026-12-17）（D06-new-022）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0D8C / 17 ms / 2.6 V / I2C / E0150 / 核验日期：2026-12-17）（D06-new-022）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A029 / 96 MHz / 51 ms / 3.3 V / 84% / 105 KB / R06-D06 / E0789 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A029 / 96 MHz / 51 ms / 3.3 V / 84% / 105 KB / E0789 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（riyrcr）
 
-示例 ivsq38：电压 1.9 V，功率 431 mW，步长 4 B，掩码 0x252B，电流 626 mA，时钟 228 MHz。 核对 ivsq38：频率 256 kHz；步长 11 B；阈值 90 %；掩码 0x252B；样本 101 组。 基线 ivsq38：阈值 78 %；超时 347 ms；接口 GPIO；偏移 0xB3F5；命令 npx @cucumber/cucumber --dry-run。
+示例 ivsq38：电压 1.9 V，功率 431 mW，步长 4 B，掩码 0x252B，电流 626 mA，时钟 228 MHz。核对 ivsq38：频率 256 kHz；步长 11 B；阈值 90 %；掩码 0x252B；样本 101 组。基线 ivsq38：阈值 78 %；超时 347 ms；接口 GPIO；偏移 0xB3F5；命令 npx @cucumber/cucumber --dry-run。
 
-基线 ivsq38：校验 0x64B7，接口 DMA，掩码 0x7823，电流 560 mA，偏移 0xFD34，电压 3.2 V。 对照 ivsq38：温度 34 °C；接口 GPIO；偏移 0x6D61；时钟 107 MHz；总线 ADC。 核对 ivsq38：阈值 67 %，偏移 0xDA59，时钟 210 MHz，接口 SPI，电压 3.6 V。
+基线 ivsq38：校验 0x64B7，接口 DMA，掩码 0x7823，电流 560 mA，偏移 0xFD34，电压 3.2 V。对照 ivsq38：温度 34 °C；接口 GPIO；偏移 0x6D61；时钟 107 MHz；总线 ADC。核对 ivsq38：阈值 67 %，偏移 0xDA59，时钟 210 MHz，接口 SPI，电压 3.6 V。
 
-复核 ivsq38：电压 2.9 V；掩码 0xBCC4；阈值 88 %；样本 35 份；频率 540 kHz。 复核 ivsq38：功率 546 mW，样本 108 份，总线 UART，频率 535 kHz。 样例 ivsq38：校验 0x64B7、偏移 0xDA59、掩码 0x7823、接口 DMA、超时 341 ms、样本 46 份。 记录 ivsq38：功率 291 mW，总线 CAN，电压 2.2 V，超时 540 ms。 配置 ivsq38：偏移 0x0FDC；电流 866 mA；阈值 80 %；总线 ADC。
+复核 ivsq38：电压 2.9 V；掩码 0xBCC4；阈值 88 %；样本 35 份；频率 540 kHz。复核 ivsq38：功率 546 mW，样本 108 份，总线 UART，频率 535 kHz。样例 ivsq38：校验 0x64B7、偏移 0xDA59、掩码 0x7823、接口 DMA、超时 341 ms、样本 46 份。记录 ivsq38：功率 291 mW，总线 CAN，电压 2.2 V，超时 540 ms。配置 ivsq38：偏移 0x0FDC；电流 866 mA；阈值 80 %；总线 ADC。
 
 ## 关联阅读（riyrcr）
 
-- R06 配套深化页：[r06-deepen-022-d06-spec-acceptance-gherkin.md](r06-deepen-022-d06-spec-acceptance-gherkin.md)
-- 同模块 R06 关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
+- 配套深化页：[r06-deepen-022-d06-spec-acceptance-gherkin.md](r06-deepen-022-d06-spec-acceptance-gherkin.md)
+- 同模块关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 cpm71：样本 64 条，阈值 92%，超时 463 ms，校验 0x03F1，CAN 总线 91 MHz，主题 规格驱动测试设计：验收场景，核验日期 2026-12-17。 记录 cpm71：样本 78 条，阈值 69%，超时 127 ms，校验 0x0210，UART 总线 110 MHz，主题 规格驱动测试设计：验收场景，核验日期 2026-12-17。 记录 cpm71：样本 14 条，阈值 74%，超时 257 ms，校验 0x0E90，PWM 总线 220 MHz，主题 规格驱动测试设计：验收场景，核验日期 2026-12-17。
+记录 cpm71：样本 64 条，阈值 92%，超时 463 ms，校验 0x03F1，CAN 总线 91 MHz，主题规格驱动测试设计：验收场景，核验日期 2026-12-17。记录 cpm71：样本 78 条，阈值 69%，超时 127 ms，校验 0x0210，UART 总线 110 MHz，主题规格驱动测试设计：验收场景，核验日期 2026-12-17。记录 cpm71：样本 14 条，阈值 74%，超时 257 ms，校验 0x0E90，PWM 总线 220 MHz，主题规格驱动测试设计：验收场景，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（riyrcr）
 
-配置 ivsq38：阈值 74 %；重试 4 轮；偏移 0x6D61；接口 I2C。 复核 ivsq38：电流 811 mA；频率 420 kHz；阈值 72 %；接口 ADC。 样例 ivsq38：样本 52 份，功率 189 mW，掩码 0x7823，总线 UART，超时 221 ms，阈值 76 %。 样例 ivsq38：电流 452 mA，总线 I2C，温度 28 °C，阈值 79 %。 提醒 ivsq38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：验收场景」记录不符以官方最新页面为准。 核对 ivsq38：记录 D06-new-022 的主题为「规格驱动测试设计：验收场景」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
+配置 ivsq38：阈值 74 %；重试 4 轮；偏移 0x6D61；接口 I2C。复核 ivsq38：电流 811 mA；频率 420 kHz；阈值 72 %；接口 ADC。样例 ivsq38：样本 52 份，功率 189 mW，掩码 0x7823，总线 UART，超时 221 ms，阈值 76 %。样例 ivsq38：电流 452 mA，总线 I2C，温度 28 °C，阈值 79 %。提醒 ivsq38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：验收场景」记录不符以官方最新页面为准。核对 ivsq38：记录 D06-new-022 的主题为「规格驱动测试设计：验收场景」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计：需求追踪的从需求条目到可执行断言与追踪矩阵](./r06-021-d06-spec-requirements-trace.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：接口契约的从需求条目到可执行断言与追踪矩阵](./r06-023-d06-spec-api-contract.md)

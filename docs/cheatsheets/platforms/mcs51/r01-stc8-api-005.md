@@ -1,15 +1,13 @@
 ---
-title: "STC8 API 对照速查表：低功耗/空闲模式（STC8H8K64U · R01-005）"
-description: "STC8 API 对照速查表：低功耗/空闲模式；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 API 对照速查表：低功耗/空闲模式（STC8H8K64U）"
+description: "STC8 API 对照速查表：低功耗/空闲模式；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# STC8 API 对照速查表：低功耗/空闲模式（STC8H8K64U · R01-005）
+# STC8 API 对照速查表：低功耗/空闲模式（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,11 +34,11 @@ sources:
 ## 12 个核心要点
 
 1. **低功耗/空闲模式**：Keil C51：`Keil: PCON |= 0x01; // IDL 空闲；PCON |= 0x02; // PD 掉电`；SDCC：`SDCC: 相同；STC8 可能有 PCON2/额外控制`；差异/注意：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数。
-2. **Keil 中断嵌套/优先级** — Keil C51 写法：Keil: IP/IE；`using 1` 切换寄存器组；void isr() interrupt 1 using 1；SDCC 写法：SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC）；迁移边界：8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用；注意初始化顺序/时钟与错误返回。
+2. **Keil 中断嵌套/优先级** — Keil C51 写法：Keil: IP/IE；`using 1` 切换寄存器组；void isr interrupt 1 using 1；SDCC 写法：SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC）；迁移边界：8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用；注意初始化顺序/时钟与错误返回。
 3. **STC8 硬件 USB（部分型号）**：Keil C51 → Keil (STC8H8K64U): USB 相关 SFR/中断/端点配置；STC USB 库/例程；SDCC → SDCC: 对应头文件/寄存器；需确认支持；关键差异：仅部分型号带 USB；3.3V 供电/D+/D- 走线；下载/CDC 协议与 STC-ISP 版本匹配；封装时保留统一错误码与超时。
 4. **硬件 I2C 主机**：Keil C51：`Keil C51: STC8 I2CMSCR/I2CMSST/I2CCFG/I2CDR 寄存器操作`；SDCC：`SDCC: 同 SFR 名（STC8 头文件）`；差异/注意：需上拉 4.7kΩ；启动/发送/接收/停止状态机；硬件 I2C 与软件模拟差异。
 5. **外部中断配置** — Keil C51 写法：Keil: IT0=1; EX0=1; EA=1; void int0_isr(void) interrupt 0；SDCC 写法：SDCC: IT0=1; EX0=1; EA=1; void int0_isr(void) __interrupt(0)；迁移边界：INT0=P3.2 中断号 0，INT1=P3.3 中断号 2；下降沿 ITx=1/低电平 ITx=0；INT0/1 标志 IE0/IE1 自动清除；注意初始化顺序/时钟与错误返回。
-6. **看门狗**：Keil C51 → Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR |= 0x10; // 喂狗；SDCC → SDCC: 相同；经典 8051 无内置 WDT；关键差异：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；封装时保留统一错误码与超时。
+6. **看门狗**：Keil C51 → Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR |= 0x10; / 喂狗；SDCC → SDCC: 相同；经典 8051 无内置 WDT；关键差异：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；封装时保留统一错误码与超时。
 7. **UART 初始化/发送**：Keil C51：`Keil: SCON = 0x50; TMOD |= 0x20; TH1 = 0xFD; TR1 = 1; TI = 1; SBUF = ch; while(!TI); TI = 0;`；SDCC：`SDCC: 相同；STC15/8 多串口 S2CON/SADDR/IE2/ES2 等`；差异/注意：SMOD 波特率加倍位 PCON；11.0592MHz 常用；STC15/8 1T/多串口寄存器不同；中断方式收发。
 8. **ADC 读取** — Keil C51 写法：Keil (STC8): ADC_CONTR = ...; while(!(ADC_CONTR & 0x20)); result = (ADC_RES<<4)|(ADC_RESL);；SDCC 写法：SDCC: 同 SFR 名（使用 STC8 头文件）；STC15 用 P1ASF/ADC_CONTR/10-bit；迁移边界：STC15 10-bit、STC8 12-bit；通道/速度/输入高阻配置；经典 8051 无内置 ADC，需外接 ADC0832 等；注意初始化顺序/时钟与错误返回。
 9. **增强 PWM**：Keil C51 → Keil C51: PWMCFG/PWMCR/PWMCKS/PWMxT1/PWMxT2/PWMxCR 配置；SDCC → SDCC: 同 SFR；软件 PWM 备选；关键差异：15-bit PWM/多通道/死区/刹车；时钟源/分频；引脚映射按型号；封装时保留统一错误码与超时。
@@ -52,17 +50,17 @@ sources:
 
 | 功能 | API A（Keil C51） | API B（SDCC） | 差异/注意 |
 | --- | --- | --- | --- |
-| 低功耗/空闲模式 | Keil: PCON \|= 0x01; // IDL 空闲；PCON \|= 0x02; // PD 掉电 | SDCC: 相同；STC8 可能有 PCON2/额外控制 | 进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数 |
-| Keil 中断嵌套/优先级 | Keil: IP/IE；'using 1' 切换寄存器组；void isr() interrupt 1 using 1 | SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC） | 8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用 |
+| 低功耗/空闲模式 | Keil: PCON \|= 0x01; / IDL 空闲；PCON \|= 0x02; / PD 掉电 | SDCC: 相同；STC8 可能有 PCON2/额外控制 | 进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数 |
+| Keil 中断嵌套/优先级 | Keil: IP/IE；'using 1' 切换寄存器组；void isr interrupt 1 using 1 | SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC） | 8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用 |
 | STC8 硬件 USB（部分型号） | Keil (STC8H8K64U): USB 相关 SFR/中断/端点配置；STC USB 库/例程 | SDCC: 对应头文件/寄存器；需确认支持 | 仅部分型号带 USB；3.3V 供电/D+/D- 走线；下载/CDC 协议与 STC-ISP 版本匹配 |
 | 硬件 I2C 主机 | Keil C51: STC8 I2CMSCR/I2CMSST/I2CCFG/I2CDR 寄存器操作 | SDCC: 同 SFR 名（STC8 头文件） | 需上拉 4.7kΩ；启动/发送/接收/停止状态机；硬件 I2C 与软件模拟差异 |
 | 外部中断配置 | Keil: IT0=1; EX0=1; EA=1; void int0_isr(void) interrupt 0 | SDCC: IT0=1; EX0=1; EA=1; void int0_isr(void) __interrupt(0) | INT0=P3.2 中断号 0，INT1=P3.3 中断号 2；下降沿 ITx=1/低电平 ITx=0；INT0/1 标志 IE0/IE1 自动清除 |
-| 看门狗 | Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR \|= 0x10; // 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
+| 看门狗 | Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR \|= 0x10; / 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
 
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-stc8-api-002](./r01-stc8-api-002.md)
+
+---
+
+**上一篇**：[STC8 API 对照速查表：Keil 中断嵌套/优先级（STC8H4K64TL](./r01-stc8-api-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 API 对照速查表：8051 与 STC 扩展外设对照（STC8G1K08A · R0](./r01-stc8-api-006.md)

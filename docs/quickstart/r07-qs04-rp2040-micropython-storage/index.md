@@ -1,0 +1,71 @@
+---
+title: "RP2040 SDK / MicroPython / PIO：定时器 / GPIO IRQ / PWM"
+description: "RP2040 SDK / MicroPython / PIO：定时器 / GPIO IRQ / PWM：共 57 篇文档"
+sidebar_label: "目录"
+---
+
+# RP2040 SDK / MicroPython / PIO：定时器 / GPIO IRQ / PWM
+
+> 本目录共 **57 篇**。
+
+[← 上一目录：STM32CubeIDE：EXTI 按键 / TIM PWM / 输入捕获 / 低功耗](../r07-qs03-stm32cubeide-storage/index.md) ｜ [↑ 上级目录](../index.mdx) ｜ [下一目录：ESP-IDF GPIO / 中断 / GPTimer / LEDC / 低功耗首例 →](../r07-qs-01-deepen/index.md)
+
+## 目录
+
+1. [RP2040 双分区 OTA 首例：写入/读取/校验首例（验收）](./001-ota-06-08-write-read-verify-first-run.md)
+2. [RP2040 Pico SDK Flash 读 ID 首例：Flash 擦除/写入/读回首例（清单）](./002-spi-flash-01-06-flash-ewr-first-run.md)
+3. [RP2040 Pico SDK LittleFS 首例：写入/读取/校验首例（验收）](./003-filesystem-02-08-write-read-verify-first-run.md)
+4. [RP2040 Pico SDK LittleFS 首例：写入/读取/校验首例（加密）](./004-filesystem-02-08-write-read-verify-first-run.md)
+5. [RP2350 Pico 2 存储首例：双分区与 OTA 升级首例（验收）](./005-spi-flash-07-11-dualbank-ota-first-run.md)
+6. [RP2040 UF2 烧录首例：串口/RTT 日志验证（加密）](./006-ota-03-14-uart-rtt-check.md)
+7. [RP2040 Pico SDK LittleFS 首例：文件系统挂载首例（长稳）](./007-filesystem-02-07-fs-mount-first-run.md)
+8. [RP2040 UF2 烧录首例：写入/读取/校验首例（回滚）](./008-ota-03-08-write-read-verify-first-run.md)
+9. [RP2040 串口验证与故障排查：环境准备与版本确认（对照）](./009-sdcard-08-01-env-version.md)
+10. [RP2040 MicroPython 文件系统首例：写入/读取/校验首例（排错）](./010-filesystem-04-08-write-read-verify-first-run.md)
+11. [RP2040 双分区 OTA 首例：串口/RTT 日志验证（压测）](./011-ota-06-14-uart-rtt-check.md)
+12. [RP2040 串口验证与故障排查：常见报错与修复（双分区）](./012-sdcard-08-19-common-error-fix.md)
+13. [RP2040 串口验证与故障排查：串口/RTT 日志验证（低功耗）](./013-sdcard-08-14-uart-rtt-check.md)
+14. [RP2040 Pico SDK Flash 读 ID 首例：写入/读取/校验首例（压测）](./014-spi-flash-01-08-write-read-verify-first-run.md)
+15. [RP2040 双分区 OTA 首例：坏块与 ECC 首例（高速）](./015-ota-06-18-badblock-ecc-first-run.md)
+16. [RP2040 Pico SDK Flash 读 ID 首例：写入/读取/校验首例（满盘）](./016-spi-flash-01-08-write-read-verify-first-run.md)
+17. [RP2040 串口验证与故障排查：环境准备与版本确认（双分区）](./017-sdcard-08-01-env-version.md)
+18. [RP2040 双分区 OTA 首例：坏块与 ECC 首例](./018-ota-06-18-badblock-ecc-first-run.md)
+19. [RP2040 UF2 烧录首例：坏块与 ECC 首例（高速）](./019-ota-03-18-badblock-ecc-first-run.md)
+20. [RP2040 UF2 烧录首例：Flash 擦除/写入/读回首例（高速）](./020-ota-03-06-flash-ewr-first-run.md)
+21. [RP2040 串口验证与故障排查：OTA 回滚首例（冷启动）](./021-sdcard-08-12-ota-rollback-first-run.md)
+22. [RP2040 串口验证与故障排查：USB DFU/UART 下载首例（排错）](./022-sdcard-08-13-usb-dfu-uart-first-run.md)
+23. [RP2040 双分区 OTA 首例：坏块与 ECC 首例（冷启动）](./023-ota-06-18-badblock-ecc-first-run.md)
+24. [RP2040 MicroPython 文件系统首例：文件系统挂载首例（验收）](./024-filesystem-04-07-fs-mount-first-run.md)
+25. [RP2040 Pico SDK LittleFS 首例：环境准备与版本确认（双分区）](./025-filesystem-02-01-env-version.md)
+26. [RP2040 双分区 OTA 首例：环境准备与版本确认（双分区）](./026-ota-06-01-env-version.md)
+27. [RP2040 Pico SDK LittleFS 首例：常见报错与修复（回滚）](./027-filesystem-02-19-common-error-fix.md)
+28. [RP2040 MicroPython 文件系统首例：文件系统挂载首例（排错）](./028-filesystem-04-07-fs-mount-first-run.md)
+29. [RP2040 Pico SDK Flash 读 ID 首例：写入/读取/校验首例（高速）](./029-spi-flash-01-08-write-read-verify-first-run.md)
+30. [RP2040 Pico SDK LittleFS 首例：常见报错与修复（清单）](./030-filesystem-02-19-common-error-fix.md)
+31. [RP2040 UF2 烧录首例：USB DFU/UART 下载首例（回滚）](./031-ota-03-13-usb-dfu-uart-first-run.md)
+32. [RP2040 串口验证与故障排查：常见报错与修复](./032-sdcard-08-19-common-error-fix.md)
+33. [RP2040 串口验证与故障排查：文件系统挂载首例（量产）](./033-sdcard-08-07-fs-mount-first-run.md)
+34. [RP2040 Pico SDK LittleFS 首例：文件系统挂载首例（低功耗）](./034-filesystem-02-07-fs-mount-first-run.md)
+35. [RP2040 Pico SDK LittleFS 首例：双分区与 OTA 升级首例（高速）](./035-filesystem-02-11-dualbank-ota-first-run.md)
+36. [RP2350 Pico 2 存储首例：环境准备与版本确认（双分区）](./036-spi-flash-07-01-env-version.md)
+37. [RP2040 UF2 烧录首例：写入/读取/校验首例（清单）](./037-ota-03-08-write-read-verify-first-run.md)
+38. [RP2040 Pico SDK Flash 读 ID 首例：环境准备与版本确认（验收）](./038-spi-flash-01-01-env-version.md)
+39. [RP2040 UF2 烧录首例：串口/RTT 日志验证（长稳）](./039-ota-03-14-uart-rtt-check.md)
+40. [RP2040 双分区 OTA 首例：USB DFU/UART 下载首例（验收）](./040-ota-06-13-usb-dfu-uart-first-run.md)
+41. [RP2040 双分区 OTA 首例：双分区与 OTA 升级首例（低功耗）](./041-ota-06-11-dualbank-ota-first-run.md)
+42. [RP2040 Pico SDK LittleFS 首例：常见报错与修复](./042-filesystem-02-19-common-error-fix.md)
+43. [RP2040 MicroPython 文件系统首例：空间不足/满盘首例（量产）](./043-filesystem-04-17-full-disk-first-run.md)
+44. [RP2040 MicroPython SD 卡首例：SD/eMMC 读写首例（对照）](./044-sdcard-05-09-sd-emmc-first-run.md)
+45. [RP2040 双分区 OTA 首例：双分区与 OTA 升级首例](./045-ota-06-11-dualbank-ota-first-run.md)
+46. [RP2040 双分区 OTA 首例：串口/RTT 日志验证（量产）](./046-ota-06-14-uart-rtt-check.md)
+47. [RP2040 Pico SDK LittleFS 首例：掉电保存与恢复首例（高速）](./047-filesystem-02-10-powerloss-save-first-run.md)
+48. [RP2040 Pico SDK Flash 读 ID 首例：环境准备与版本确认（加密）](./048-spi-flash-01-01-env-version.md)
+49. [RP2040 双分区 OTA 首例：USB DFU/UART 下载首例（坏块）](./049-ota-06-13-usb-dfu-uart-first-run.md)
+50. [RP2040 串口验证与故障排查：板卡/调试器连接核对（高速）](./050-sdcard-08-02-board-debugger-check.md)
+51. [RP2040 串口验证与故障排查：USB DFU/UART 下载首例（长稳）](./051-sdcard-08-13-usb-dfu-uart-first-run.md)
+52. [RP2040 串口验证与故障排查：SD/eMMC 读写首例（掉电）](./052-sdcard-08-09-sd-emmc-first-run.md)
+53. [RP2350 Pico 2 存储首例：OTA 回滚首例（回滚）](./053-spi-flash-07-12-ota-rollback-first-run.md)
+54. [RP2040 双分区 OTA 首例：USB DFU/UART 下载首例（低功耗）](./054-ota-06-13-usb-dfu-uart-first-run.md)
+55. [RP2040 Pico SDK Flash 读 ID 首例：环境准备与版本确认（满盘）](./055-spi-flash-01-01-env-version.md)
+56. [RP2040 双分区 OTA 首例：双分区与 OTA 升级首例（排错）](./056-ota-06-11-dualbank-ota-first-run.md)
+57. [RP2040 UF2 烧录首例：USB DFU/UART 下载首例（高速）](./057-ota-03-13-usb-dfu-uart-first-run.md)

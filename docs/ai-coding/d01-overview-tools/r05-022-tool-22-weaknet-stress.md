@@ -1,9 +1,8 @@
 ---
-title: "JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）"
-description: "核验 JetBrains Junie 在弱网与并发压测上的事实与边界，并映射到 串口 AT 模组与 UART 日志排错 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "新写", "工具事实卡", "at-uart", "topic/uart"]
+title: "JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）"
+description: "核验 JetBrains Junie 在弱网与并发压测上的事实与边界，并映射到串口 AT 模组与 UART 日志排错调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -14,16 +13,16 @@ sources:
   - "ESP-IDF UART 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）
+# JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）
 
-「JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）」不假设读者已记住手册细节，因此把对象「JetBrains Junie（串口 AT 模组与 UART 日志排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-022）。 本页按 弱网与并发压测 组织：验收命令为 `工具窗打开 Junie，输入任务并选择 Plan/Execute`，通过标准为「核验 JetBrains Junie 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。
+「JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）」不假设读者已记住手册细节，因此把对象「JetBrains Junie（串口 AT 模组与 UART 日志排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-022）。本页按弱网与并发压测组织：验收命令为 `工具窗打开 Junie，输入任务并选择 Plan/Execute`，通过标准为「核验 JetBrains Junie 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。
 
 ## 事实与参数锚点：JetBrains Junie 事实卡…（D01-new-022）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | JetBrains Junie（串口 AT 模组与 UART 日志排错 场景） · 记录 D01-new-022 |
-| 主题焦点 | 核验 JetBrains Junie 在弱网与并发压测上的事实与边界，并映射到 串口 AT 模组与 UART 日志排错 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期… · 记录 D01-new-022 |
+| 页面对象 | JetBrains Junie（串口 AT 模组与 UART 日志排错场景） · 记录 D01-new-022 |
+| 主题焦点 | 核验 JetBrains Junie 在弱网与并发压测上的事实与边界，并映射到串口 AT 模组与 UART 日志排错调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期… · 记录 D01-new-022 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D01-new-022 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D01-new-022 |
 | 主验证命令 | `工具窗打开 Junie，输入任务并选择 Plan/Execute` · 记录 D01-new-022 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：JetBrains 全系 IDE；支持云端模型与部分本地模型配置；提供 Junie CLI（抢先体验，以文档为准）。（D01-new-022）
 - **事实 7：** 命令示例：`工具窗打开 Junie，输入任务并选择 Plan/Execute；使用 @file 引用上下文；在设置中配置 Junie 的模型与审批行为。`（D01-new-022）
 - **事实 8：** 权限与沙箱：默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制，需谨慎启用。（D01-new-022）
-- **事实 9：** 补充能力与网络调试映射：支持项目级 Guidelines（.junie/guidelines.md 等）、自定义命令与 MCP；与 IDE 重构/测试运行器深度集成。；本页角度 弱网与并发压测，场景 串口 AT 模组与 UART 日志排错（D01-new-022）
+- **事实 9：** 补充能力与网络调试映射：支持项目级 Guidelines（.junie/guidelines.md 等）、自定义命令与 MCP；与 IDE 重构/测试运行器深度集成。；本页角度弱网与并发压测，场景串口 AT 模组与 UART 日志排错（D01-new-022）
 - **事实 10：** 官方来源：Junie 文档 https://www.jetbrains.com/help/junie/；核验日期 2026-12-16（D01-new-022）
 
 ## 工程场景与边界条件：JetBrains Junie 事实卡…（D01-new-022）
 
-D01-new-022 把「JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）」当作可验证工程：对象 JetBrains Junie（串口 AT 模组与 UART 日志排错 场景），方法 弱网与并发压测，预算口径 种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。（记录 S3143-7428/1） 事实依据来自 Junie 文档 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S3143-7428/2）
+D01-new-022 把「JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）」当作可验证工程：对象 JetBrains Junie（串口 AT 模组与 UART 日志排错场景），方法弱网与并发压测，预算口径种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。（记录 S3143-7428/1） 事实依据来自 Junie 文档与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…。（记录 S3143-7428/2）
 
-在 D01-new-022 的核查（编号 S3143-7428）中，UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入。 把以下内容写入 D01-new-022 的复现记录：典型故障现象：AT 无响应/乱码（S3143-7428）。 本页证据要求写明：典型故障现象：AT+CIPSEND 后无 SEND OK，并据此记录 S3143-7428。
+在 D01-new-022 的核查（编号 S3143-7428）中，UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入。把以下内容写入 D01-new-022 的复现记录：典型故障现象：AT 无响应/乱码（S3143-7428）。本页证据要求写明：典型故障现象：AT+CIPSEND 后无 SEND OK，并据此记录 S3143-7428。
 
-在执行记录中补充：日志样例：AT+CWMODE=1 OK，并由 D01-new-022 的验收清单核对（S3143-7428）。 在执行记录中补充：日志样例：AT+CIPSEND=5 OK > hello SEND OK，并由 D01-new-022 的验收清单核对（S3143-7428）。 编号 S3143-7428（D01-new-022）的算例条件：CRC16=0x0C17，帧长 31 B，信号 -48 dBm，重试退避 8 s，预算 663+383 token（USD 0.000658）（补充：见「JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）」）。
+在执行记录中补充：日志样例：AT+CWMODE=1 OK，并由 D01-new-022 的验收清单核对（S3143-7428）。在执行记录中补充：日志样例：AT+CIPSEND=5 OK > hello SEND OK，并由 D01-new-022 的验收清单核对（S3143-7428）。编号 S3143-7428（D01-new-022）的算例条件：CRC16=0x0C17，帧长 31 B，信号 -48 dBm，重试退避 8 s，预算 663+383 token（USD 0.000658）（补充：见「JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）」）。
 
-操作时先读 Junie 文档 的版本与章节，再对照本地 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S3143-7428/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S3143-7428/4）
+操作时先读 Junie 文档的版本与章节，再对照本地 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S3143-7428/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S3143-7428/4）
 
-复核清单第 D01-new-022 项：代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…（编号 S3143-7428）。 面向 串口 AT 模组与 UART 日志排错 的交叉验证：把工具默认权限当最小授权，未审查外发与记录，与 S3143-7428 对应的日志/抓包时间窗一并归档（D01-new-022）。 在 D01-new-022 的证据表中补一行：规则文件/配置与当前版本字段一致（编号 S3143-7428）。 编号 S3143-7428（D01-new-022）的算例条件：CRC16=0x0C17，帧长 31 B，信号 -48 dBm，重试退避 8 s，预算 663+383 token（USD 0.000658）（补充：见「JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）」）。
+复核清单第 D01-new-022 项：代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…（编号 S3143-7428）。面向串口 AT 模组与 UART 日志排错的交叉验证：把工具默认权限当最小授权，未审查外发与记录，与 S3143-7428 对应的日志/抓包时间窗一并归档（D01-new-022）。在 D01-new-022 的证据表中补一行：规则文件/配置与当前版本字段一致（编号 S3143-7428）。编号 S3143-7428（D01-new-022）的算例条件：CRC16=0x0C17，帧长 31 B，信号 -48 dBm，重试退避 8 s，预算 663+383 token（USD 0.000658）（补充：见「JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）」）。
 
-本页 D01-new-022 的讨论边界限定在 JetBrains Junie（串口 AT 模组与 UART 日志排错 场景）：不做无关 refactor，只围绕 弱网与并发压测 收集可验证证据，种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。（记录 S3143-7428/5） 本页 S3143-7428 复算样例：0x0C17（CRC16）、31 B 载荷、-48 dBm、8 s、663/383 token、USD 0.000658，记录于 D01-new-022。 记录 D01-new-022 的下一步：按 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 复跑并保存输出；若仍失败，把 默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制… 写成最小反例。（记录 S3143-7428/6）
+本页 D01-new-022 的讨论边界限定在 JetBrains Junie（串口 AT 模组与 UART 日志排错场景）：不做无关 refactor，只围绕弱网与并发压测收集可验证证据，种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。（记录 S3143-7428/5） 本页 S3143-7428 复算样例：0x0C17（CRC16）、31 B 载荷、-48 dBm、8 s、663/383 token、USD 0.000658，记录于 D01-new-022。记录 D01-new-022 的下一步：按 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 复跑并保存输出；若仍失败，把默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制… 写成最小反例。（记录 S3143-7428/6）
 
-本页证据要求写明：抓包/日志输出脱敏且不含 token 或密码，并据此记录 S3143-7428。 面向 串口 AT 模组与 UART 日志排错 的交叉验证：按最小权限配置规则/沙箱并测试越界，与 S3143-7428 对应的日志/抓包时间窗一并归档（D01-new-022）。 工作底稿里应保留这一条：工具身份：JetBrains Junie 属于IDE 内编码代理，厂商 JetBrains，适用版本 2026-12 当前版本（D01-new-022）（D01-new-022 / S3143-7428）。
+本页证据要求写明：抓包/日志输出脱敏且不含 token 或密码，并据此记录 S3143-7428。面向串口 AT 模组与 UART 日志排错的交叉验证：按最小权限配置规则/沙箱并测试越界，与 S3143-7428 对应的日志/抓包时间窗一并归档（D01-new-022）。工作底稿里应保留这一条：工具身份：JetBrains Junie 属于IDE 内编码代理，厂商 JetBrains，适用版本 2026-12 当前版本（D01-new-022）（D01-new-022 / S3143-7428）。
 
 ## 方法要点（8 条）（D01-new-022）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-new-022：对象 JetBrains Junie（串口 AT 模组与 UART 日志排错 场景），方法 弱网与并发压测，验收命令 `工具窗打开 Junie，输入任务并选择 Plan/Execute`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-22-weaknet-stress，来源锚点 Junie 文档，算例/预算 种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658） 仅用于说明计算口径。 核验口径 D01-new-022：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `工具窗打开 Junie，输入任务并选择 Plan/Execute` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D01-new-022：先执行 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-new-022）：核验 JetBrains Junie 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D01-new-022）：默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制…；次级风险 代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D01-new-022）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-new-022）：下次重跑 `工具窗打开 Junie，输入任务并选择 Plan/Execute`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-new-022：对象 JetBrains Junie（串口 AT 模组与 UART 日志排错场景），方法弱网与并发压测，验收命令 `工具窗打开 Junie，输入任务并选择 Plan/Execute`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-22-weaknet-stress，来源锚点 Junie 文档，算例/预算种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658） 仅用于说明计算口径。核验口径 D01-new-022：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `工具窗打开 Junie，输入任务并选择 Plan/Execute` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D01-new-022：先执行 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-new-022）：核验 JetBrains Junie 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D01-new-022）：默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制…；次级风险代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D01-new-022）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D01-new-022）：下次重跑 `工具窗打开 Junie，输入任务并选择 Plan/Execute`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D01-new-022）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 弱网与并发压测 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-022）（补充：见「JetBrains Junie 事实卡：弱网与并发压测（R05 网络/协议调试边界）」）。
+以下命令按串口 AT 模组与 UART 日志排错与弱网与并发压测的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-022）（补充：见「JetBrains Junie 事实卡：弱网与并发压测（网络/协议调试边界）」）。
 
 ```bash
 工具窗打开 Junie，输入任务并选择 Plan/Execute
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D01-new-022）
 
-- **误区 1：** 把「默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-022）。 纠正：代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…（记录 D01-new-022）。
-- **误区 2：** 未核对版本与来源就引用参数：Junie 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D01-new-022）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D01-new-022）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 代码与上下文发往 JetBrains AI 服务或所选 provider…，必须保留失败输出与 diff（D01-new-022）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-022）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658） 仅作口径说明，上板需仪器与环境记录（D01-new-022）。 纠正：默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制…（记录 D01-new-022）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-022）。 纠正：代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…（记录 D01-new-022）。
+- **误区 1：** 把「默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-022）。纠正：代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…（记录 D01-new-022）。
+- **误区 2：** 未核对版本与来源就引用参数：Junie 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D01-new-022）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D01-new-022）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖代码与上下文发往 JetBrains AI 服务或所选 provider…，必须保留失败输出与 diff（D01-new-022）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-022）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3143 示例：帧长 31 B、CRC16=0x0C17、RSSI -48 dBm、退避 8 s、输入约 663 token/输出约 383 token（示例单价折算 USD 0.000658） 仅作口径说明，上板需仪器与环境记录（D01-new-022）。纠正：默认对文件修改与命令执行请求确认；可配置允许的 shell 命令与自动执行策略；Brave Mode 会放宽限制…（记录 D01-new-022）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-022）。纠正：代码与上下文发往 JetBrains AI 服务或所选 provider；企业可通过 JetBrains AI…（记录 D01-new-022）。
 
 ## 签字前检查（D01-new-022）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-new-022）
 - [ ] 团队席位/预算/退出迁移有记录（D01-new-022）
 - [ ] 已保存 `工具窗打开 Junie，输入任务并选择 Plan/Execute` 的原始输出、退出码与版本/日期（2026-12-16）（D01-new-022）
-- [ ] 已核对 Junie 文档 的适用版本/章节并标注来源（D01-new-022）
+- [ ] 已核对 Junie 文档的适用版本/章节并标注来源（D01-new-022）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-new-022）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-new-022）
 
 ## 关联阅读（D01-new-022）
 
-- R05 配套深化页：[r05-deepen-022-tool-22-weaknet-stress-egress-offline.md](r05-deepen-022-tool-22-weaknet-stress-egress-offline.md)
+- 配套深化页：[r05-deepen-022-tool-22-weaknet-stress-egress-offline.md](r05-deepen-022-tool-22-weaknet-stress-egress-offline.md)
 - 同模块关联：[r05-007-tool-07-upgrade-regression.md](r05-007-tool-07-upgrade-regression.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D01-new-022）
 
-以下来源用于「JetBrains Junie 事实卡：弱网与并发压测（R05…」R05 口径核对（记录 D01-new-022），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「JetBrains Junie 事实卡：弱网与并发压测（…」 口径核对（记录 D01-new-022），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Junie 文档：[https://www.jetbrains.com/help/junie/](https://www.jetbrains.com/help/junie/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-022）
 - JetBrains AI 定价：[https://www.jetbrains.com/ai-ides/buy/](https://www.jetbrains.com/ai-ides/buy/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-022）
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-022）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-022）
+
+---
+
+**上一篇**：[JetBrains AI Assistant 失败案例复盘核对表：版本、命令与数据边界](./r05-021-tool-21-failure-postmortem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Zed 自动化脚本与批处理评估：从官方来源到无线项目验收](./r05-023-tool-23-automation.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发"
-description: "MCP 工具权限与数据外发：围绕「RTOS 网络崩溃项目版本差异知识库指南」补充 联网任务 HardFault/竞态/栈溢出 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r05", "知识库与 RAG", "深化", "r05-独立深化", "rtos-net-crash", "topic/rtos"]
+description: "MCP 工具权限与数据外发：围绕「RTOS 网络崩溃项目版本差异知识库指南」补充联网任务 HardFault/竞态/栈溢出场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rtos-net-crash", "topic/rtos"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d10-knowledge-rag/r05-005-rag-version-diff.md"
 sources:
   - "ESP-IDF Fatal Errors 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,16 +15,16 @@ sources:
   - "nRF Connect SDK 文档 · https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发
+# RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发
 
-「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-deepen-005）。 本页按 MCP 工具权限与数据外发 组织：验收命令为 `python3 tools/verdiff.py query --component esp-idf --from v5.1…`，通过标准为「条目含版本范围/来源/日期」，核验日期 2026-12-16；算例口径 种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。
+「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「联网任务 HardFault/竞态/栈溢出」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-deepen-005）。本页按 MCP 工具权限与数据外发组织：验收命令为 `python3 tools/verdiff.py query --component esp-idf --from v5.1…`，通过标准为「条目含版本范围/来源/日期」，核验日期 2026-12-16；算例口径种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。
 
 ## 本页信息卡：深化：RTOS 网络崩溃项目版本差异知识…（D10-deepen-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 联网任务 HardFault/竞态/栈溢出 · 记录 D10-deepen-005 |
-| 主题焦点 | MCP 工具权限与数据外发：围绕「RTOS 网络崩溃项目版本差异知识库指南」补充 联网任务 HardFault/竞态/栈溢出 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D10-deepen-005 |
+| 主题焦点 | MCP 工具权限与数据外发：围绕「RTOS 网络崩溃项目版本差异知识库指南」补充联网任务 HardFault/竞态/栈溢出场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D10-deepen-005 |
 | 关键参数/锚点 | 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP… · 记录 D10-deepen-005 |
 | 寄存器/环境/约束 | Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE/UNDEFINSTR/DIVBYZERO/UNALIGNED… · 记录 D10-deepen-005 |
 | 主验证命令 | `python3 tools/verdiff.py query --component esp-idf --from v5.1…` · 记录 D10-deepen-005 |
@@ -57,40 +55,40 @@ sources:
 - **事实 5：** Cortex-M4 异常入栈自动保存 R0–R3、R12、LR、PC、xPSR 共 8 个字（32 字节），栈对齐时 xPSR bit9 置 1 并额外对齐。（D10-deepen-005）
 - **事实 6：** Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D10-deepen-005）
 - **事实 7：** CFSR 关键位：IACCVIOL、DACCVIOL、MSTKERR（入栈出错）、MUNSTKERR（出栈出错）、INVSTATE、UNDEFINSTR、DIVBYZERO、UNALIGNED。（D10-deepen-005）
-- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D10-deepen-005）
-- **事实 9：** 维护 SDK/协议/工具版本差异文档，支持按版本对比迁移要点：本页采用 联网任务 HardFault/竞态/栈溢出 作为落地对象，示例值均标注条件（D10-deepen-005）
+- **事实 8：** FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D10-deepen-005）
+- **事实 9：** 维护 SDK/协议/工具版本差异文档，支持按版本对比迁移要点：本页采用联网任务 HardFault/竞态/栈溢出作为落地对象，示例值均标注条件（D10-deepen-005）
 - **事实 10：** 种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）（D10-deepen-005）
 
 ## 问题背景与适用边界：深化：RTOS 网络崩溃项目版本差异知识…（D10-deepen-005）
 
-本页 D10-deepen-005 的讨论边界限定在 联网任务 HardFault/竞态/栈溢出：不做无关 refactor，只围绕 MCP 工具权限与数据外发 收集可验证证据，种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。（记录 S0615-3300/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF Fatal Errors 文档 的版本与访问日期。（记录 S0615-3300/2）
+本页 D10-deepen-005 的讨论边界限定在联网任务 HardFault/竞态/栈溢出：不做无关 refactor，只围绕 MCP 工具权限与数据外发收集可验证证据，种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。（记录 S0615-3300/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF Fatal Errors 文档的版本与访问日期。（记录 S0615-3300/2）
 
-复核清单第 D10-deepen-005 项：典型故障现象：任务卡死但看门狗未触发（编号 S0615-3300）。 复核清单第 D10-deepen-005 项：日志样例：Guru Meditation Error: Core 0 panic'ed (LoadProhibited). Exception was unhandled.（编号 S0615-3300）。 记录 D10-deepen-005 的关键前提：日志样例：Backtrace: 0x42012345:0x3fc91234 0x4200abcd:0x3fc91260；对应 S0615-3300 的证据文件。
+复核清单第 D10-deepen-005 项：典型故障现象：任务卡死但看门狗未触发（编号 S0615-3300）。复核清单第 D10-deepen-005 项：日志样例：Guru Meditation Error: Core 0 panic'ed (LoadProhibited). Exception was unhandled.（编号 S0615-3300）。记录 D10-deepen-005 的关键前提：日志样例：Backtrace: 0x42012345:0x3fc91234 0x4200abcd:0x3fc91260；对应 S0615-3300 的证据文件。
 
-结合 MCP 工具权限与数据外发，把 latest 当固定版本；若与预期不符，按 S0615-3300 回到原始证据定位（D10-deepen-005）。 针对 MCP 工具权限与数据外发 的落地：收集 release notes 与迁移指南；把 D10-deepen-005 的判定结果写入 S0615-3300。 本页 D10-deepen-005 的种子算例（S0615-3300）：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（USD 0.000586）（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。
+结合 MCP 工具权限与数据外发，把 latest 当固定版本；若与预期不符，按 S0615-3300 回到原始证据定位（D10-deepen-005）。针对 MCP 工具权限与数据外发的落地：收集 release notes 与迁移指南；把 D10-deepen-005 的判定结果写入 S0615-3300。本页 D10-deepen-005 的种子算例（S0615-3300）：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（USD 0.000586）（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。
 
-风险前置检查：把 latest 当固定版本；同时避免 遗漏破坏性变更。两项都要写成失败注入或回归用例（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。（记录 S0615-3300/3） 本页算例/预算口径：种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0615-3300/4）
+风险前置检查：把 latest 当固定版本；同时避免遗漏破坏性变更。两项都要写成失败注入或回归用例（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。（记录 S0615-3300/3） 本页算例/预算口径：种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0615-3300/4）
 
-现场记录要点：加版本过滤检索并核对历史版本；填写时附上 D10-deepen-005 与编号 S0615-3300。 从风险控制角度，按组件（ESP-IDF、LwIP、mbedTLS、Android/Matter 等）分别建索引和标签。（D10-deepen-005）；在 D10-deepen-005 中把它写成失败注入或回归用例（S0615-3300）。 对 D10-deepen-005 而言，版本差异结论需配可复现验证命令（编译/测试/抓包）。（D10-deepen-005），这是后续判定与回归的依据（S0615-3300）。 本页 D10-deepen-005 的种子算例（S0615-3300）：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（USD 0.000586）（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。
+现场记录要点：加版本过滤检索并核对历史版本；填写时附上 D10-deepen-005 与编号 S0615-3300。从风险控制角度，按组件（ESP-IDF、LwIP、mbedTLS、Android/Matter 等）分别建索引和标签。（D10-deepen-005）；在 D10-deepen-005 中把它写成失败注入或回归用例（S0615-3300）。对 D10-deepen-005 而言，版本差异结论需配可复现验证命令（编译/测试/抓包）。（D10-deepen-005），这是后续判定与回归的依据（S0615-3300）。本页 D10-deepen-005 的种子算例（S0615-3300）：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（USD 0.000586）（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。
 
-本页 D10-deepen-005 处理「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」，对象锁定为 联网任务 HardFault/竞态/栈溢出，方法以 MCP 工具权限与数据外发 为主线，先固定 种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。（记录 S0615-3300/5） 编号 S0615-3300（D10-deepen-005）的算例条件：CRC16=0x5837，帧长 23 B，信号 -50 dBm，重试退避 1 s，预算 935+255 token（USD 0.000586）。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 联网任务 HardFault/竞态/栈溢出 故障先读本页清单避免重复踩坑（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。（记录 S0615-3300/6）
+本页 D10-deepen-005 处理「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」，对象锁定为联网任务 HardFault/竞态/栈溢出，方法以 MCP 工具权限与数据外发为主线，先固定种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。（记录 S0615-3300/5） 编号 S0615-3300（D10-deepen-005）的算例条件：CRC16=0x5837，帧长 23 B，信号 -50 dBm，重试退避 1 s，预算 935+255 token（USD 0.000586）。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类联网任务 HardFault/竞态/栈溢出故障先读本页清单避免重复踩坑（补充：见「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP 工具权限与数据外发」）。（记录 S0615-3300/6）
 
-复核清单第 D10-deepen-005 项：Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D10-deepen-005）（编号 S0615-3300）。 面向 联网任务 HardFault/竞态/栈溢出，FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark() 返回历史最小剩余栈（单位 StackType_t）。（D10-deepen-005）；若偏差超阈值，按 D10-deepen-005 的步骤回退（S0615-3300）。 现场核对项（D10-deepen-005）：种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）（D10-deepen-005），同时保留 S0615-3300 的原始输出。
+复核清单第 D10-deepen-005 项：Cortex-M4F 故障状态寄存器 CFSR 位于 0xE000ED28，HFSR 位于 0xE000ED2C，MMFAR 0xE000ED34，BFAR 0xE000ED38。（D10-deepen-005）（编号 S0615-3300）。面向联网任务 HardFault/竞态/栈溢出，FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2 可检测栈溢出并调用 vApplicationStackOverflowHook；uxTaskGetStackHighWaterMark 返回历史最小剩余栈（单位 StackType_t）。（D10-deepen-005）；若偏差超阈值，按 D10-deepen-005 的步骤回退（S0615-3300）。现场核对项（D10-deepen-005）：种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）（D10-deepen-005），同时保留 S0615-3300 的原始输出。
 
 ## 交付要点（8 条）（D10-deepen-005）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/verdiff.py query --component esp-idf --from v5.1…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D10-deepen-005：对象 联网任务 HardFault/竞态/栈溢出，方法 MCP 工具权限与数据外发，验收命令 `python3 tools/verdiff.py query --component esp-idf --from v5.1…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Fatal Errors 文档，噪声日志先裁剪并保留行号。 本页输入标识 rag-version-diff-mcp-perm，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算 种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。
-3. **事实参数与口径。** 参数与寄存器以 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 为准，写清单位、位宽与条件（如 任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…）；涉及写 1 清除/只读位需回读确认。 核验口径 D10-deepen-005：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D10-deepen-005：先执行 `python3 tools/verdiff.py query --component esp-idf --from v5.1…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D10-deepen-005）：条目含版本范围/来源/日期；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：把 latest 当固定版本；次级风险：遗漏破坏性变更。两者都应写成反例/失败注入并加入回归集。 反例记录（D10-deepen-005）：把 latest 当固定版本；次级风险 遗漏破坏性变更。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D10-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D10-deepen-005）：下次重跑 `python3 tools/verdiff.py query --component esp-idf --from v5.1…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/verdiff.py query --component esp-idf --from v5.1…` 的退出码/摘要，再决定是否修改配置或代码。记录 D10-deepen-005：对象联网任务 HardFault/竞态/栈溢出，方法 MCP 工具权限与数据外发，验收命令 `python3 tools/verdiff.py query --component esp-idf --from v5.1…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Fatal Errors 文档，噪声日志先裁剪并保留行号。本页输入标识 rag-version-diff-mcp-perm，来源锚点 ESP-IDF Fatal Errors 文档，算例/预算种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586）。
+3. **事实参数与口径。** 参数与寄存器以 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE… 为准，写清单位、位宽与条件（如任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…）；涉及写 1 清除/只读位需回读确认。核验口径 D10-deepen-005：任务栈示例 4096 B（按实测水线调整）；Cortex-M4 异常压栈 8 寄存器；FreeRTOS configCHECK_FOR_STACK_OVERFLOW=2；TWDT 5 s；LwIP…；寄存器/字段 Cortex-M4F CFSR 0xE000ED28、HFSR 0xE000ED2C、MMFAR 0xE000ED34、BFAR 0xE000ED38；CFSR 位：IACCVIOL/DACCVIOL/MSTKERR/MUNSTKERR/INVSTATE…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D10-deepen-005：先执行 `python3 tools/verdiff.py query --component esp-idf --from v5.1…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D10-deepen-005）：条目含版本范围/来源/日期；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：把 latest 当固定版本；次级风险：遗漏破坏性变更。两者都应写成反例/失败注入并加入回归集。反例记录（D10-deepen-005）：把 latest 当固定版本；次级风险遗漏破坏性变更。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D10-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D10-deepen-005）：下次重跑 `python3 tools/verdiff.py query --component esp-idf --from v5.1…`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D10-deepen-005）
 
-以下命令按 联网任务 HardFault/竞态/栈溢出 与 MCP 工具权限与数据外发 的路径改写后执行，输出与版本需保存到证据目录（记录 D10-deepen-005）。
+以下命令按联网任务 HardFault/竞态/栈溢出与 MCP 工具权限与数据外发的路径改写后执行，输出与版本需保存到证据目录（记录 D10-deepen-005）。
 
 ```bash
 python3 tools/verdiff.py query --component esp-idf --from v5.1 --to v5.3
@@ -145,11 +143,11 @@ git diff --stat && git diff --check
 
 ## 常见误区（D10-deepen-005）
 
-- **误区 1：** 把「把 latest 当固定版本」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-deepen-005）。 纠正：遗漏破坏性变更（记录 D10-deepen-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档 的适用版本/章节需与 联网任务 HardFault/竞态/栈溢出 匹配（D10-deepen-005）。 纠正：版本号/分支名混淆（记录 D10-deepen-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 遗漏破坏性变更，必须保留失败输出与 diff（D10-deepen-005）。 纠正：链接失效未更新（记录 D10-deepen-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586） 仅作口径说明，上板需仪器与环境记录（D10-deepen-005）。 纠正：网络回调中阻塞/递归导致栈溢出（记录 D10-deepen-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-deepen-005）。 纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D10-deepen-005）。
+- **误区 1：** 把「把 latest 当固定版本」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-deepen-005）。纠正：遗漏破坏性变更（记录 D10-deepen-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Fatal Errors 文档的适用版本/章节需与联网任务 HardFault/竞态/栈溢出匹配（D10-deepen-005）。纠正：版本号/分支名混淆（记录 D10-deepen-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖遗漏破坏性变更，必须保留失败输出与 diff（D10-deepen-005）。纠正：链接失效未更新（记录 D10-deepen-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 615 示例：帧长 23 B、CRC16=0x5837、RSSI -50 dBm、退避 1 s、输入约 935 token/输出约 255 token（示例单价折算 USD 0.000586） 仅作口径说明，上板需仪器与环境记录（D10-deepen-005）。纠正：网络回调中阻塞/递归导致栈溢出（记录 D10-deepen-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-deepen-005）。纠正：ISR 中调用非 FromISR API 或优先级配置错误（记录 D10-deepen-005）。
 
 ## 交付前自查（D10-deepen-005）
 
@@ -160,13 +158,13 @@ git diff --stat && git diff --check
 - [ ] 24 h 压力测试 0 HardFault（D10-deepen-005）
 - [ ] 所有任务水线 ≥25%（D10-deepen-005）
 - [ ] 已保存 `python3 tools/verdiff.py query --component esp-idf --from v5.1…` 的原始输出、退出码与版本/日期（2026-12-16…（D10-deepen-005）
-- [ ] 已核对 ESP-IDF Fatal Errors 文档 的适用版本/章节并标注来源（D10-deepen-005）
+- [ ] 已核对 ESP-IDF Fatal Errors 文档的适用版本/章节并标注来源（D10-deepen-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D10-deepen-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D10-deepen-005）
 
 ## 参考与互链（D10-deepen-005）
 
-- R05 基础页：[r05-005-rag-version-diff.md](r05-005-rag-version-diff.md)
+- 基础页：[r05-005-rag-version-diff.md](r05-005-rag-version-diff.md)
 - 同模块关联：[r05-deepen-009-rag-rerank-upgrade-regression.md](r05-deepen-009-rag-rerank-upgrade-regression.md)
 - 跨模块阅读 D13：[r05-001-secret-leak-triage.md](../d13-security-compliance/r05-001-secret-leak-triage.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -175,7 +173,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D10-deepen-005）
 
-以下来源用于「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP…」R05 口径核对（记录 D10-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：RTOS 网络崩溃项目版本差异知识库指南——MCP…」 口径核对（记录 D10-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Fatal Errors 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/fatal-errors.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-005）
 - ESP-IDF Core Dump 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/core_dump.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-005）
@@ -183,3 +181,7 @@ git diff --stat && git diff --check
 - ESP-IDF 看门狗文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/system/wdts.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-005）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-005）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-005）
+
+---
+
+**上一篇**：[专题：错误码知识库（以太网 PHY）——抓包/串口命令审批与沙箱](./r05-deepen-004-rag-error-code-kb-capture-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[引用落地与拒绝机制：BLE GATT 实战——模型路由、上下文窗口与长日志](./r05-deepen-006-rag-citation-grounding-routing-context.md)

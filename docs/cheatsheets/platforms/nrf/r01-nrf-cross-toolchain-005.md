@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 工具链命令速查表：J-Link 命令（nRF52840 vs nRF5340 vs nRF54L15 · R01-005）"
-description: "nRF52/53/54 跨系列 工具链命令速查表：J-Link 命令；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列工具链命令速查表：J-Link 命令（nRF52840 vs nRF5340 vs nRF54L15）"
+description: "nRF52/53/54 跨系列工具链命令速查表：J-Link 命令；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52840 vs nRF5340 vs nRF54L15 / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 工具链命令速查表：J-Link 命令（nRF52840 vs nRF5340 vs nRF54L15 · R01-005）
+# nRF52/53/54 跨系列工具链命令速查表：J-Link 命令（nRF52840 vs nRF5340 vs nRF54L15）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ openocd -f interface/jlink.cfg -f target/nrf52.cfg -c "program build/zephyr/merg
 
 ## 使用与核验建议
 
-本页聚焦 nRF52/53/54 跨系列 的「J-Link 命令」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 nRF52840 vs nRF5340 vs nRF54L15 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦 nRF52/53/54 跨系列的「J-Link 命令」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 nRF52840 vs nRF5340 vs nRF54L15 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：APPROTECT 会阻止连接；需要 nrfjprog --recover；VCC 检测/供电。
 - 边界条件：替代 nrfjprog 的新一代工具；确认固件/芯片系列与选项。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ openocd -f interface/jlink.cfg -f target/nrf52.cfg -c "program build/zephyr/merg
 - Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版）
 - Nordic nRF Connect SDK v3.0.x Migration Guides & Board Support
 - Nordic Product Anomaly Sheets / Errata（2026-12 核验）
-- nRF52/53/54 跨系列 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- nRF52/53/54 跨系列官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ openocd -f interface/jlink.cfg -f target/nrf52.cfg -c "program build/zephyr/merg
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-nrf-cross-toolchain-004](./r01-nrf-cross-toolchain-004.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列工具链命令速查表：nrfjprog 擦除（nRF52-DK vs](./r01-nrf-cross-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列模块接线速查表：DS18B20（nRF52840 vs nRF5](./r01-nrf-cross-wiring-001.md)

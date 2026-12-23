@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 模块接线速查表：中断按键与低功耗唤醒（Linux pwm/pinctrl/watchdog 子系统 · R02-005）"
-description: "Linux pinmux/设备树/工具 模块接线速查表：中断按键与低功耗唤醒；适用 Linux pwm/pinctrl/watchdog 子系统 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具模块接线速查表：中断按键与低功耗唤醒（Linux pwm/pinctrl/watchdog 子系统）"
+description: "Linux pinmux/设备树/工具模块接线速查表：中断按键与低功耗唤醒；适用 Linux pwm/pinctrl/watchdog 子系统与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/模块接线"
   - "series/linux-tools"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "模块接线"
 series: "linux-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Linux pwm/pinctrl/watchdog 子系统 / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 模块接线速查表：中断按键与低功耗唤醒（Linux pwm/pinctrl/watchdog 子系统 · R02-005）
+# Linux pinmux/设备树/工具模块接线速查表：中断按键与低功耗唤醒（Linux pwm/pinctrl/watchdog 子系统）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux pwm/pinctrl/watchdog 子系统）｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux pwm/pinctrl/watchdog 子系统）｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,18 +36,18 @@ sources:
 
 ## 12 个核心要点
 
-1. **模块与平台匹配（中断按键与低功耗唤醒）**：Linux pinmux/设备树/工具（Linux pwm/pinctrl/watchdog 子系统）接「中断按键与低功耗唤醒」模块前，先查明模块供电/逻辑电平与 板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电 一致；本篇以 RTC 定时唤醒（rtcwake） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
-2. **中断按键与低功耗唤醒｜信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 RTC 定时唤醒（rtcwake） 或 旋转编码器 EC11（两路 GPIO + gpiomon 双向事件）；以免占用启动/程序存储/USB/调试引脚；调试串口 /dev/ttyS0 或 /dev/ttyAMA0、3.3V/5V/GND 电源引脚 可作候选但需复核复用。
+1. **模块与平台匹配（中断按键与低功耗唤醒）**：Linux pinmux/设备树/工具（Linux pwm/pinctrl/watchdog 子系统）接「中断按键与低功耗唤醒」模块前，先查明模块供电/逻辑电平与板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电一致；本篇以 RTC 定时唤醒（rtcwake） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
+2. **中断按键与低功耗唤醒｜信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 RTC 定时唤醒（rtcwake） 或旋转编码器 EC11（两路 GPIO + gpiomon 双向事件）；以免占用启动/程序存储/USB/调试引脚；调试串口 /dev/ttyS0 或 /dev/ttyAMA0、3.3V/5V/GND 电源引脚可作候选但需复核复用。
 3. **中断按键与低功耗唤醒 / GPIO 设定与驱动方式**：pinctrl（Raspberry Pi 5/raspi-utils） 设定方向/上下拉/开漏/推挽；`gpionotify` 监听 line 状态变化；gpioset 进程退出会释放 line（除非 `--mode=wait`/`--mode=time`）。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
-4. **中断与去抖接线 · 中断按键与低功耗唤醒**：中断共享/去抖可用内核 `debounce` 或用户态时间戳过滤 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚以免长线悬浮；典型中断源 epoll_wait 监听 GPIO fd，ISR 中只置标志，消抖与业务放到主循环/任务。
+4. **中断与去抖接线 · 中断按键与低功耗唤醒**：中断共享/去抖可用内核 `debounce` 或用户态时间戳过滤用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚以免长线悬浮；典型中断源 epoll_wait 监听 GPIO fd，ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **定时器/PWM 接线（中断按键与低功耗唤醒）**：内核定时：hrtimer、PWM 子系统、watchdog；用户态可用 Python `periphery`/`gpiozero` 部分封装，或直接 sysfs；将模块控制脚接到相应定时器/PWM 通道，复核频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **中断按键与低功耗唤醒｜电平转换与保护电路**：板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
 7. **中断按键与低功耗唤醒 / 低功耗与唤醒接线**：Linux 低功耗：用户态关闭不必要服务/外设，`/sys/power/state` 查看支持状态（freeze/mem/disk），`rtcwake` 定时唤醒（若 RTC 支持），CPU idle/cpufreq 调频；需低功耗唤醒的按键/传感器接到可唤醒引脚（参考 DT：wakeup-source），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
 8. **多模块引脚冲突规划 · 中断按键与低功耗唤醒**：I2C OLED（i2c-dev） 与 SPI TFT（spidev） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 与 RTC 定时唤醒（rtcwake） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **上电与复位行为查验（中断按键与低功耗唤醒）**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；/dev/gpiochipN line（offset/name） 等启动相关引脚勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **中断按键与低功耗唤醒｜调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 gpioinfo 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 /sys/class/pwm/pwmchipN/pwmX/period 设定与实测频率。
-11. **中断按键与低功耗唤醒 / 迁移与替换模块复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
-12. **来源与核验边界 · 中断按键与低功耗唤醒**：核验日期 2026-12-16；依据 Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南 与 Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
+11. **中断按键与低功耗唤醒 / 迁移与替换模块复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+12. **来源与核验边界 · 中断按键与低功耗唤醒**：核验日期 2026-12-16；依据 Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南与 Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -57,14 +55,14 @@ sources:
 | --- | --- | --- | --- |
 | I2C OLED（i2c-dev） | RTC 定时唤醒（rtcwake） | 上拉/限流/去抖 | Linux pwm/pinctrl/watchdog 子系统：比对引脚复用与 epoll_wait 监听 GPIO fd 边界 |
 | SPI TFT（spidev） | RTC 定时唤醒（rtcwake） | PWM 通道与频率 | Linux pwm/pinctrl/watchdog 子系统：比对引脚复用与 PWM/定时器中断（驱动） 边界 |
-| 超声波 HC-SR04（GPIO 驱动 + 电平分压） | RTC 定时唤醒（rtcwake） | 独立供电共地 | Linux pwm/pinctrl/watchdog 子系统：复核引脚复用与 watchdog 中断/复位 边界 |
-| 1-Wire 温度（DT w1-gpio） | RTC 定时唤醒（rtcwake） | 续流/电平转换 | Linux pwm/pinctrl/watchdog 子系统：查验引脚复用与 I2C/SPI/UART 中断 边界 |
+| 超声波 HC-SR04（GPIO 驱动 + 电平分压） | RTC 定时唤醒（rtcwake） | 独立供电共地 | Linux pwm/pinctrl/watchdog 子系统：复核引脚复用与 watchdog 中断/复位边界 |
+| 1-Wire 温度（DT w1-gpio） | RTC 定时唤醒（rtcwake） | 续流/电平转换 | Linux pwm/pinctrl/watchdog 子系统：查验引脚复用与 I2C/SPI/UART 中断边界 |
 | 看门狗守护（/dev/watchdog + systemd） | RTC 定时唤醒（rtcwake） | ADC 分压与参考 | Linux pwm/pinctrl/watchdog 子系统：查验引脚复用与 timerfd（用户态定时） 边界 |
 
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 · Linux pwm/pinctrl/watchdog 子系统 · R02-005 | 主题: 中断按键与低功耗唤醒
+# Linux pinmux/设备树/工具 · Linux pwm/pinctrl/watchdog 子系统 ·  | 主题: 中断按键与低功耗唤醒
 # 焦点: RTC 定时唤醒（rtcwake） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioinfo
 gpioget -c gpiochip0 17
@@ -74,7 +72,7 @@ uname -r
 
 ## 使用与核验建议
 
-处理 Linux pinmux/设备树/工具（Linux pwm/pinctrl/watchdog 子系统）的「中断按键与低功耗唤醒」时，把 RTC 定时唤醒（rtcwake） 作为入口、旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 Linux pinmux/设备树/工具（Linux pwm/pinctrl/watchdog 子系统）的「中断按键与低功耗唤醒」时，把 RTC 定时唤醒（rtcwake） 作为入口、旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ uname -r
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「中断按键与低功耗唤醒」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Linux pwm/pinctrl/watchdog 子系统）：围绕「中断按键与低功耗唤醒」在 RTC 定时唤醒（rtcwake） 上搭建最小测试，记录 `dtc -I dtb -O dts /boot/dtb/board.dtb > board.dts` 的输出，并查验 `pinctrl（Raspberry Pi 5/raspi-utils）` 的读回值。
-- 任务 B：以 旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 作交叉复核，对照 `/sys/class/pwm/pwmchipN/pwmX/period` 与 `pinctrl 中断调试（/proc/interrupts）` 复核周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 作交叉复核，对照 `/sys/class/pwm/pwmchipN/pwmX/period` 与 `pinctrl 中断调试（/proc/interrupts）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「watchdog 默认开启导致系统重启（需喂狗或禁用）」边界场景，按本篇定位步骤排查并用 `fdtdump board.dtb` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Linux pwm/pinctrl/watchdog 子系统｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Linux pwm/pinctrl/watchdog 子系统｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | Linux pinmux/设备树/工具 | Linux pwm/pinctrl/watchdog 子系统
+#  复核命令单 | Linux pinmux/设备树/工具 | Linux pwm/pinctrl/watchdog 子系统
 # 主题: 中断按键与低功耗唤醒 | 焦点: RTC 定时唤醒（rtcwake）
 dmesg | grep -i gpio
 gpiodetect --version
 gpiodetect
 gpioinfo
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -112,7 +110,7 @@ echo 'verify R02-005 done'
 - Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南
 - Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）
 
-- 口径说明：核验口径：Linux pinmux/设备树/工具 的 RTC 定时唤醒（rtcwake） 与 旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 相关数据来自 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages / Linux 6.6 LTS（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+- 口径说明：核验口径：Linux pinmux/设备树/工具的 RTC 定时唤醒（rtcwake） 与旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 相关数据来自 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages / Linux 6.6 LTS（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
 
 ## 相关速查表与入口
 
@@ -121,4 +119,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-linux-tools-wiring-006.md)
+- [相关速查表：（同系列同表型）](./r02-linux-tools-wiring-006.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具模块接线速查表：旋转编码器 + 定时器正交解码（Devi](./r02-linux-tools-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具模块接线速查表：多模块共地与电源分配（libgpiod](./r02-linux-tools-wiring-006.md)

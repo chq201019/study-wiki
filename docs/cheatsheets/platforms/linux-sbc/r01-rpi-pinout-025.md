@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：Pi 5 特有（Raspberry Pi Zero W · R01-025）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：Pi 5 特有；适用 Raspberry Pi Zero W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：Pi 5 特有（Raspberry Pi Zero W）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：Pi 5 特有；适用 Raspberry Pi Zero W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi Zero W / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "树莓派 3/4/5/Zero Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：Pi 5 特有（Raspberry Pi Zero W · R01-025）
+# 树莓派 3/4/5/Zero 引脚映射速查表：Pi 5 特有（Raspberry Pi Zero W）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| Pi 5 特有 | RP1 I/O 控制器、pinctrl 工具（如已安装）、新 gpiochip 命名 | Pi 5 的 GPIO 仍兼容 40-pin 排列，但底层芯片是 RP1；用 gpiodetect/gpioinfo 确认 chip 名 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO26 (pin 37) | GPIO / 通用 / SPI1（按型号） | Pi 4/Pi 5 均可作 GPIO；Pi 5 RP1 引脚复用表不同 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO19 (pin 35) | PCM_FS / PWM1 / SPI1 MISO / GPIO | SPI1 或 PWM；配置前查 pinmux/overlay | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO14 (pin 8) | UART0 TXD / GPIO | 默认串口控制台可能占用；要作普通 UART 需在 config.txt 启用 enable_uart=1 并移除 console=serial0 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO27 (pin 13) | GPIO / 通用 | 3.3V；可作为 HAT 自定义信号 | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
-| GPIO2 (pin 3) | I2C1 SDA / GPIO / 1-Wire 禁用后可用 | 3.3V 逻辑非 5V 容忍；需 1.8k–4.7kΩ 上拉；配置 dtoverlay=i2c1 或 raspi-config | 按 树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| Pi 5 特有 | RP1 I/O 控制器、pinctrl 工具（如已安装）、新 gpiochip 命名 | Pi 5 的 GPIO 仍兼容 40-pin 排列，但底层芯片是 RP1；用 gpiodetect/gpioinfo 确认 chip 名 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO26 (pin 37) | GPIO / 通用 / SPI1（按型号） | Pi 4/Pi 5 均可作 GPIO；Pi 5 RP1 引脚复用表不同 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO19 (pin 35) | PCM_FS / PWM1 / SPI1 MISO / GPIO | SPI1 或 PWM；配置前查 pinmux/overlay | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO14 (pin 8) | UART0 TXD / GPIO | 默认串口控制台可能占用；要作普通 UART 需在 config.txt 启用 enable_uart=1 并移除 console=serial0 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO27 (pin 13) | GPIO / 通用 | 3.3V；可作为 HAT 自定义信号 | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
+| GPIO2 (pin 3) | I2C1 SDA / GPIO / 1-Wire 禁用后可用 | 3.3V 逻辑非 5V 容忍；需 1.8k–4.7kΩ 上拉；配置 dtoverlay=i2c1 或 raspi-config | 按树莓派 3/4/5/Zero 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero 引脚与总线排查片段（R01）
+# 树莓派 3/4/5/Zero 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-本页聚焦 树莓派 3/4/5/Zero 的「Pi 5 特有」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Raspberry Pi Zero W 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦树莓派 3/4/5/Zero 的「Pi 5 特有」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 Raspberry Pi Zero W 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：Pi 5 的 GPIO 仍兼容 40-pin 排列，但底层芯片是 RP1；用 gpiodetect/gpioinfo 确认 chip 名。
 - 边界条件：Pi 4/Pi 5 均可作 GPIO；Pi 5 RP1 引脚复用表不同。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 RK3568/RK3566/RK3588 迁到 全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「Pi 5 特有」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 RK3568/RK3566/RK3588 迁到全志 H3/H6/A64/D1 时：先核对目标平台 Pin Definitions/设备树中与「Pi 5 特有」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「Pi 5 特有」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-rpi-pinout-014](./r01-rpi-pinout-014.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：GPIO6 (pin 31)（Raspberry](./r01-rpi-pinout-024.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：GPIO9 (pin 21)（Raspberry](./r01-rpi-pinout-026.md)

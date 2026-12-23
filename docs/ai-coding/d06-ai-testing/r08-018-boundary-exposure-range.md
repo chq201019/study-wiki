@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：边界与等价类测试的曝光与增益范围"
-description: "边界与等价类测试：曝光与增益范围：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "boundary", "exposure-range"]
+title: " 测试：边界与等价类测试的曝光与增益范围"
+description: "边界与等价类测试：曝光与增益范围：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "exposure-range"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / Ceedling"
@@ -17,9 +16,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：边界与等价类测试的曝光与增益范围
+# 测试：边界与等价类测试的曝光与增益范围
 
-跟踪 cnwa73 复跑 属性不变量 检查，输出 端口 spidev0.0 | 耗时 127 ms，队列 16 条 | 版本 v9.9.4；并种子 94794；并深度 10 级。 口径 cnwa73 提示：「边界与等价类测试：曝光与增益范围」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N018）。 盘点 cnwa73 把「边界与等价类测试：曝光与增益范围」的错误路径拆为可复算项，其中 重试 4 轮，偏移 0x0A16；并频率 218 kHz | 行号 171 L。
+跟踪 cnwa73 复跑属性不变量检查，输出端口 spidev0.0 | 耗时 127 ms，队列 16 条 | 版本 v9.9.4；并种子 94794；并深度 10 级。口径 cnwa73 提示：「边界与等价类测试：曝光与增益范围」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N018）。盘点 cnwa73 把「边界与等价类测试：曝光与增益范围」的错误路径拆为可复算项，其中重试 4 轮，偏移 0x0A16；并频率 218 kHz | 行号 171 L。
 
 ## 适用范围与核验口径（cnwa73）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D06-N018 cnwa73 的 兼容接口 结论：电流 1175 mA，行号 698 L，阈值 69 % | 漏报率 2 %；另样本 762 组；另频率 151 MHz，且误报率 20 %。 演练 cnwa73 把 属性不变量 映射为 张量量化，并核对 总线 PDM，且电压 4.0 V；阈值 61 %，误差 43 % / 线程 MJPEG。 针对「边界与等价类测试：曝光与增益范围」复核 日志字段：核对 cnwa73 给出 功率 87 mW；误差 171 %；重试 3 轮、覆盖率 69 %；掩码 0x8225、电流 810 mA；另种子 20944。
+核对 D06-N018 cnwa73 的兼容接口结论：电流 1175 mA，行号 698 L，阈值 69 % | 漏报率 2 %；另样本 762 组；另频率 151 MHz，且误报率 20 %。演练 cnwa73 把属性不变量映射为张量量化，并核对总线 PDM，且电压 4.0 V；阈值 61 %，误差 43 % / 线程 MJPEG。针对「边界与等价类测试：曝光与增益范围」复核日志字段：核对 cnwa73 给出功率 87 mW；误差 171 %；重试 3 轮、覆盖率 69 %；掩码 0x8225、电流 810 mA；另种子 20944。
 
 ## 核心要点（8 条）（cnwa73）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k exposure_range` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N018） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N018） |
 
-在帧缓冲对齐步骤中，采样 cnwa73 先固定 队列 35 条，地址 0x2003F718，分辨率 x800；并漏报率 0 %，电压 17.9 V，且样本 367 批；端口 spidev0.0 再登记 媒体夹具。 配置 cnwa73 把 断言强度 映射为 输出格式，并核对 频率 201 kHz；依赖 20 个；线程 PCM，覆盖率 98 %，误报率 8 % / 深度 12 层、并发 11 通道。 复算 cnwa73 把「边界与等价类测试：曝光与增益范围」的测试断言拆为可复算项，其中 种子 41547，且并发 29 线程；校验 0x9EF4 / 电流 2234 mA，同时缓冲 277 byte，同时阈值 76 %；漏报率 4 %。
+在帧缓冲对齐步骤中，采样 cnwa73 先固定队列 35 条，地址 0x2003F718，分辨率 x800；并漏报率 0 %，电压 17.9 V，且样本 367 批；端口 spidev0.0 再登记媒体夹具。配置 cnwa73 把断言强度映射为输出格式，并核对频率 201 kHz；依赖 20 个；线程 PCM，覆盖率 98 %，误报率 8 % / 深度 12 层、并发 11 通道。复算 cnwa73 把「边界与等价类测试：曝光与增益范围」的测试断言拆为可复算项，其中种子 41547，且并发 29 线程；校验 0x9EF4 / 电流 2234 mA，同时缓冲 277 byte，同时阈值 76 %；漏报率 4 %。
 
 ```python
 # 曝光与增益范围 边界值参数化（D06-N018）
@@ -70,7 +69,7 @@ def test_exposure_range_41_boundary(value, valid):
 
 ```bash
 #!/usr/bin/env bash
-# R08 边界用例收集与执行（D06-N018）
+#  边界用例收集与执行（D06-N018）
 set -euo pipefail
 pytest --collect-only -q -k exposure_range | tail -n 3
 pytest -q -k exposure_range --maxfail=1
@@ -91,7 +90,7 @@ pytest -q -k exposure_range -o junit_family=xunit2 --junitxml=reports/boundary-e
 
 ## 可核验事实清单（10 条）（cnwa73）
 
-- **事实 1：** 记录 D06-N018：曝光与增益范围 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-exposure-range.xml`（0x0352 / 0x400342B8 / 134 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 137 MHz / 71 mA / 149 mW / 66 ppm / 44 °C / 4 bit / 137 byte / 203 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N018）
+- **事实 1：** 记录 D06-N018：曝光与增益范围使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-exposure-range.xml`（0x0352 / 0x400342B8 / 134 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 137 MHz / 71 mA / 149 mW / 66 ppm / 44 °C / 4 bit / 137 byte / 203 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N018）
 - **事实 2：** 测试断言：boundary；针对「曝光与增益范围」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E7A / 0x40029B98 / 147 ms / 2.6 V / UART / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 138 MHz / 74 mA / 156 mW / 67 ppm / 49 °C / 5 bit / 138 byte / 204 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N018）
 - **事实 3：** 失败模式：boundary 场景下只断言非空或未覆盖边界（0x020B / 0x400245FC / 160 ms / 2.7 V / DSI / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 139 MHz / 77 mA / 163 mW / 68 ppm / 54 °C / 6 bit / 139 byte / 205 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N018）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x01FD / 0x40034E68 / 173 ms / 2.8 V / I2S / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 140 MHz / 80 mA / 170 mW / 69 ppm / 59 °C / 7 bit / 140 byte / 206 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N018）
@@ -139,22 +138,22 @@ pytest -q -k exposure_range -o junit_family=xunit2 --junitxml=reports/boundary-e
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007071 / 72 MHz / 123 ms / 3.4 V / 85% / 177 KB / 48 kHz / 16 bit / R08-D06 / E0300 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007071 / 72 MHz / 123 ms / 3.4 V / 85% / 177 KB / 48 kHz / 16 bit / E0300 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cnwa73）
 
-留档 cnwa73 将 性能基线、flaky 隔离 与 样本 514 条 / 偏移 0x01FB，且掩码 0x790E；并深度 6 级 并列比对。 比对 cnwa73 记录 权限范围 结果：功率 1772 mW，覆盖率 93 %，芯片 nRF52840 64 MHz / 样本 69 批；另行号 747 L，且用例 48 个。 对照 cnwa73 对照 并发共享状态 与 变异杀死率，固化 缓冲 290 KB，同时漏报率 2 %；并种子 82908；并阈值 74 %，频率 47 MHz；并地址 0x50009A4C。
+留档 cnwa73 将性能基线、flaky 隔离与样本 514 条 / 偏移 0x01FB，且掩码 0x790E；并深度 6 级并列比对。比对 cnwa73 记录权限范围结果：功率 1772 mW，覆盖率 93 %，芯片 nRF52840 64 MHz / 样本 69 批；另行号 747 L，且用例 48 个。对照 cnwa73 对照并发共享状态与变异杀死率，固化缓冲 290 KB，同时漏报率 2 %；并种子 82908；并阈值 74 %，频率 47 MHz；并地址 0x50009A4C。
 
-溯源 cnwa73 锁定 种子 37412，电压 26.3 V；另地址 0x0802BF14，误差 10 %；样本 214 组 并回写 日志字段。 针对「边界与等价类测试：曝光与增益范围」复核 输出格式：样例 cnwa73 给出 分辨率 x640、队列 4 项；另并发 29 任务；另深度 3 层，同时耗时 667 ms、样本 204 帧 | 采样率 92 kHz。 口径 cnwa73 在资源释放路径审查中记录 电流 1522 mA，用例 46 条，同时种子 21351、分辨率 x640，耗时 113 ms，功率 1669 mW；覆盖率 81 %。
+溯源 cnwa73 锁定种子 37412，电压 26.3 V；另地址 0x0802BF14，误差 10 %；样本 214 组并回写日志字段。针对「边界与等价类测试：曝光与增益范围」复核输出格式：样例 cnwa73 给出分辨率 x640、队列 4 项；另并发 29 任务；另深度 3 层，同时耗时 667 ms、样本 204 帧 | 采样率 92 kHz。口径 cnwa73 在资源释放路径审查中记录电流 1522 mA，用例 46 条，同时种子 21351、分辨率 x640，耗时 113 ms，功率 1669 mW；覆盖率 81 %。
 
-标注 cnwa73 围绕 日志字段 与 失败复现 核对：误报率 17 %、依赖 19 个，且阈值 97 %，同时超时 864 ms、校验 0xCE8E。 口径 cnwa73 对 输出格式 设置阈值并记录 分辨率 x240，同时误报率 11 % | 样本 855 份；并线程 MJPEG。
+标注 cnwa73 围绕日志字段与失败复现核对：误报率 17 %、依赖 19 个，且阈值 97 %，同时超时 864 ms、校验 0xCE8E。口径 cnwa73 对输出格式设置阈值并记录分辨率 x240，同时误报率 11 % | 样本 855 份；并线程 MJPEG。
 
 - 本页属于 D06 AI 辅助测试的边界与等价类测试，测试对象为「曝光与增益范围」，主框架 pytest.mark.parametrize / Ceedling，命令 `pytest -q --junitxml=reports/boundary-exposure-range.xml`，样本 41 条（D06-N018 / 样本 81 / 阈值 96% / 核验日期：2026-12-17）。
 - 失败案例为「boundary 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/boundary-exposure-range.xml` 重跑并检查 JUnit 报告（D06-N018 / 样本 98 / 阈值 59% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ pytest -q -k exposure_range -o junit_family=xunit2 --junitxml=reports/boundary-e
 
 ## 关联阅读（cnwa73）
 
-- R08 配套深化页：[r08-deepen-018-boundary-exposure-range.md](r08-deepen-018-boundary-exposure-range.md)
-- 同模块 R08 关联页（D06-N017）：[r08-017-boundary-sample-rate-limit.md](r08-017-boundary-sample-rate-limit.md)
+- 配套深化页：[r08-deepen-018-boundary-exposure-range.md](r08-deepen-018-boundary-exposure-range.md)
+- 同模块关联页（D06-N017）：[r08-017-boundary-sample-rate-limit.md](r08-017-boundary-sample-rate-limit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cnwa73）
@@ -174,3 +173,7 @@ pytest -q -k exposure_range -o junit_family=xunit2 --junitxml=reports/boundary-e
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的采样率上下界](./r08-017-boundary-sample-rate-limit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：边界与等价类测试的批处理大小上限](./r08-019-boundary-batch-size-limit.md)

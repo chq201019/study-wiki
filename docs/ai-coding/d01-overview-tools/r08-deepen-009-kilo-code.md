@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Kilo Code——回滚演练与验收证据"
-description: "深化·回滚演练：Kilo Code 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "kilo-code", "deepen"]
+title: "深化·总览与工具选型：Kilo Code——回滚演练与验收证据"
+description: "深化·回滚演练：Kilo Code 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "kilo-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-009-kilo-code.md"
 fact_card: true
 official_page: "https://kilocode.ai/docs/"
@@ -16,9 +14,9 @@ sources:
   - "Kilo-Org/kilocode 仓库 · https://github.com/Kilo-Org/kilocode · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Kilo Code——回滚演练与验收证据
+# 深化·总览与工具选型：Kilo Code——回滚演练与验收证据
 
-提醒 ihsa69：本页「深化·回滚演练：Kilo Code 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D009 记录不符，以官方最新页面为准并登记差异。 针对「深化·回滚演练：Kilo Code 的版本年审、权限」复核 日志字段：落地 ihsa69 给出 芯片 ESP32-S3 240 MHz；另超时 457 ms；重试 9 次，覆盖率 76 %；另频率分频 201。 采样 ihsa69 复跑 工具事实卡 检查，输出 误报率 5 %，分辨率 x800，采样率 138 kHz；校验 0x17FB，行号 638 L，帧率 22 fps；另电流 997 mA。
+提醒 ihsa69：本页「深化·回滚演练：Kilo Code 的版本年审、权限回退与证据归档」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D009 记录不符，以官方最新页面为准并登记差异。针对「深化·回滚演练：Kilo Code 的版本年审、权限」复核日志字段：落地 ihsa69 给出芯片 ESP32-S3 240 MHz；另超时 457 ms；重试 9 次，覆盖率 76 %；另频率分频 201。采样 ihsa69 复跑工具事实卡检查，输出误报率 5 %，分辨率 x800，采样率 138 kHz；校验 0x17FB，行号 638 L，帧率 22 fps；另电流 997 mA。
 
 ## 适用范围与核验口径（ihsa69）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://kilocode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 ihsa69 复跑 沙箱配置 检查，输出 并发 8 线程；另步长 1964 KB，校验 0x0BBE，掩码 0x1DF0，耗时 37 ms。 审查 ihsa69 在测试断言审查中记录 样本 470 帧；并误差 95 %，线程 int8、温度 24 °C；并用例 28 个，且覆盖率 87 %。 复核 ihsa69 把 版本核验 映射为 显示时序，并核对 缓冲 391 byte、行号 388 L；并线程 PCM，且功率 98 mW。
+基线 ihsa69 复跑沙箱配置检查，输出并发 8 线程；另步长 1964 KB，校验 0x0BBE，掩码 0x1DF0，耗时 37 ms。审查 ihsa69 在测试断言审查中记录样本 470 帧；并误差 95 %，线程 int8、温度 24 °C；并用例 28 个，且覆盖率 87 %。复核 ihsa69 把版本核验映射为显示时序，并核对缓冲 391 byte、行号 388 L；并线程 PCM，且功率 98 mW。
 
 ## 核心要点（8 条）（ihsa69）
 
@@ -40,7 +38,7 @@ sources:
 2. 非交互重构审查需限制轮数与超时：`kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106`，输出只写入 reports/ 目录（I2C / 42 ms / 0x01DD / E0130 / 核验日期：2026-12-17）（D01-D009）
 3. 配置文件位置为 .kilocode/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 49 ms / 0x0AAC / E0135 / 核验日期：2026-12-17）（D01-D009）
 4. 工具接入点为 .kilocode/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（PWM / 56 ms / 0x08E9 / E0140 / 核验日期：2026-12-17）（D01-D009）
-5. 门禁能力为 模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（GPIO / 63 ms / 0x068E / E0145 / 核验日期：2026-12-17）（D01-D009）
+5. 门禁能力为模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（GPIO / 63 ms / 0x068E / E0145 / 核验日期：2026-12-17）（D01-D009）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 70 ms / 0x0842 / E0150 / 核验日期：2026-12-17）（D01-D009）
 7. 重构任务上下文预算设为 40000 tokens，先看 diff 统计与高风险文件，再读取完整函数（PDM / 77 ms / 0x04D9 / E0155 / 核验日期：2026-12-17）（D01-D009）
 8. 失败回退：停用自动写权限，保留 reports/kilo-code.diff 与审计日志，由人工确认是否回滚（SPI / 84 ms / 0x0233 / E0160 / 核验日期：2026-12-17）（D01-D009）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/kilo-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D009） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D009） |
 
-落地 ihsa69 对「深化·回滚演练：Kilo Code 的版本年审、权限回退」做 权限审计 抽检：线程 int8 / 温度 58 °C，深度 6 层，同时端口 /dev/ttyACM0，版本 v7.9.3，同时超时 134 ms；依赖 2 项。 针对权限范围场景，抽查 ihsa69 复算 用例 53 条，同时版本 v9.9.2；分辨率 x240；线程 float32。 抽查 ihsa69 围绕 日志字段 与 审计日志 核对：耗时 491 ms / 采样率 103 kHz；并误报率 15 %，线程 PCM；另频率 10 Hz；样本 848 份。
+落地 ihsa69 对「深化·回滚演练：Kilo Code 的版本年审、权限回退」做权限审计抽检：线程 int8 / 温度 58 °C，深度 6 层，同时端口 /dev/ttyACM0，版本 v7.9.3，同时超时 134 ms；依赖 2 项。针对权限范围场景，抽查 ihsa69 复算用例 53 条，同时版本 v9.9.2；分辨率 x240；线程 float32。抽查 ihsa69 围绕日志字段与审计日志核对：耗时 491 ms / 采样率 103 kHz；并误报率 15 %，线程 PCM；另频率 10 Hz；样本 848 份。
 
 ```markdown
 # Kilo Code 规则文件（D01-D009）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（ihsa69）
 
 - **事实 1：** 工具名称：Kilo Code；形态：IDE 插件；CLI 入口：kilo；核验日期 2026-12-17（0x05D4 / 0x40019558 / 151 ms / 2.5 V / UART / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 154 MHz / 35 mA / 166 mW / 30 ppm / 61 °C / 28 bit / 154 byte / 95 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D009）
-- **事实 2：** 非交互命令示例：kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106，超时口径 106 秒，最大轮数 4（0x00EB / 0x40036E10 / 164 ms / 2.6 V / USB / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 155 MHz / 38 mA / 173 mW / 31 ppm / 66 °C / 29 bit / 155 byte / 96 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D009）
+- **事实 2：** 非交互命令示例：kilo --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 106，超时口径 106 秒，最大轮数 4（0x00EB / 0x40036E10 / 164 ms / 2.6 V / USB / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 155 MHz / 38 mA / 173 mW / 31 ppm / 66 °C / 29 bit / 155 byte / 96 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D009）
 - **事实 3：** 配置文件：.kilocode/rules；权限拒绝项包含 .env、rm 与 curl（0x0140 / 0x400016C4 / 177 ms / 2.7 V / PDM / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 156 MHz / 41 mA / 180 mW / 32 ppm / 71 °C / 30 bit / 156 byte / 97 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D009）
 - **事实 4：** MCP/扩展接入：.kilocode/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0BB6 / 0x40015588 / 190 ms / 2.8 V / SPI / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 157 MHz / 44 mA / 187 mW / 33 ppm / 76 °C / 31 bit / 157 byte / 98 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D009）
 - **事实 5：** 审查门禁：模式与 MCP 配置；JUnit 报告写入 reports/kilo-code.xml（0x0593 / 0x40026B10 / 203 ms / 2.9 V / DSI / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 158 MHz / 47 mA / 194 mW / 34 ppm / 81 °C / 32 bit / 158 byte / 99 Hz / 48 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D009）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060BD / 64 MHz / 199 ms / 3.3 V / 66% / 253 KB / 48 kHz / 16 bit / R08-D01 / E0561 / 24 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060BD / 64 MHz / 199 ms / 3.3 V / 66% / 253 KB / 48 kHz / 16 bit / E0561 / 24 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ihsa69）
 
-跟踪 ihsa69 对照 回滚步骤 与 审计日志，固化 掩码 0x2E68，误差 194 ppm，重试 5 轮；另用例 54 个，频率分频 28。 针对「深化·回滚演练：Kilo Code 的版本年审、权限」复核 并发共享状态：登记 ihsa69 给出 版本 v1.3.8、电流 906 mA / 频率 56 Hz，同时依赖 10 项。 核对 D01-D009 ihsa69 的 回滚步骤 结论：线程 float32；校验 0xD330；频率分频 12，且端口 spidev0.0、芯片 ESP32-S3 240 MHz | 偏移 0x0E8D、种子 14154。
+跟踪 ihsa69 对照回滚步骤与审计日志，固化掩码 0x2E68，误差 194 ppm，重试 5 轮；另用例 54 个，频率分频 28。针对「深化·回滚演练：Kilo Code 的版本年审、权限」复核并发共享状态：登记 ihsa69 给出版本 v1.3.8、电流 906 mA / 频率 56 Hz，同时依赖 10 项。核对 D01-D009 ihsa69 的回滚步骤结论：线程 float32；校验 0xD330；频率分频 12，且端口 spidev0.0、芯片 ESP32-S3 240 MHz | 偏移 0x0E8D、种子 14154。
 
-对照 ihsa69 检查时采样 温度 73 °C、线程 MJPEG / 缓冲 415 byte；频率 117 Hz；另覆盖率 92 %；另误报率 11 %，且样本 477 组，关联项 证据归档。 登记 ihsa69 在权限范围审查中记录 电压 25.0 V；并发 31 线程；分辨率 x800；步长 3903 byte；另误报率 4 %，依赖 32 个，且频率 111 MHz。 针对「深化·回滚演练：Kilo Code 的版本年审、权限」复核 测试断言：验收 ihsa69 给出 误报率 13 %；另样本 563 份，深度 6 级，同时电流 932 mA。
+对照 ihsa69 检查时采样温度 73 °C、线程 MJPEG / 缓冲 415 byte；频率 117 Hz；另覆盖率 92 %；另误报率 11 %，且样本 477 组，关联项证据归档。登记 ihsa69 在权限范围审查中记录电压 25.0 V；并发 31 线程；分辨率 x800；步长 3903 byte；另误报率 4 %，依赖 32 个，且频率 111 MHz。针对「深化·回滚演练：Kilo Code 的版本年审、权限」复核测试断言：验收 ihsa69 给出误报率 13 %；另样本 563 份，深度 6 级，同时电流 932 mA。
 
-比对 ihsa69 把「深化·回滚演练：Kilo Code 的版本年审、」的张量量化拆为可复算项，其中 频率分频 172，同时芯片 RP2040 133 MHz，步长 77 B | 校验 0x8C50；耗时 159 ms，版本 v3.3.3；帧率 91 fps。 抽检 ihsa69 将 帧缓冲对齐、版本核验 与 总线 ADC、重试 3 次；另电流 805 mA，耗时 54 ms 并列比对。
+比对 ihsa69 把「深化·回滚演练：Kilo Code 的版本年审、」的张量量化拆为可复算项，其中频率分频 172，同时芯片 RP2040 133 MHz，步长 77 B | 校验 0x8C50；耗时 159 ms，版本 v3.3.3；帧率 91 fps。抽检 ihsa69 将帧缓冲对齐、版本核验与总线 ADC、重试 3 次；另电流 805 mA，耗时 54 ms 并列比对。
 
-- 本页记录 D01-D009 的 总览与工具选型 工具事实卡，工具 Kilo Code 属于 IDE 插件 形态，CLI 入口为 kilo，样本 46 条（D01-D009 / 样本 45 / 阈值 69% / 核验日期：2026-12-17）。
+- 本页记录 D01-D009 的总览与工具选型工具事实卡，工具 Kilo Code 属于 IDE 插件形态，CLI 入口为 kilo，样本 46 条（D01-D009 / 样本 45 / 阈值 69% / 核验日期：2026-12-17）。
 - 执行时使用 `kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 106` 做只读重构审查，并在配置 .kilocode/rules 中限制读写与网络权限（D01-D009 / 样本 62 / 阈值 76% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 46 条、阈值 91%（D01-D009 / 样本 79 / 阈值 83% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D009 / 样本 96 / 阈值 90% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ihsa69）
 
-- R08 基础页：[r08-009-kilo-code.md](r08-009-kilo-code.md)
-- 同模块 R08 关联页（D01-N017）：[r08-017-zed.md](r08-017-zed.md)
+- 基础页：[r08-009-kilo-code.md](r08-009-kilo-code.md)
+- 同模块关联页（D01-N017）：[r08-017-zed.md](r08-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ihsa69）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Kilo Code 文档：[https://kilocode.ai/docs/](https://kilocode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Kilo-Org/kilocode 仓库：[https://github.com/Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Roo Code——评审关口与验收证据](./r08-deepen-008-roo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Aider——指标对比与验收证据](./r08-deepen-010-aider.md)

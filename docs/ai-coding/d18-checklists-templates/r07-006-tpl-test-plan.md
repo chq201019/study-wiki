@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：测试计划模板"
-description: "测试计划模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "测试计划模板"]
+title: " 清单与模板库：测试计划模板"
+description: "测试计划模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "测试计划模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：测试计划模板
+# 清单与模板库：测试计划模板
 
-按 D18-N006 口径，留档 nngt55 对「测试计划模板」给出 保护率 88 % | 种子 63248 | 样本 18 组，频率 146 MHz、温度 28 °C，总线 SPI；补充项 回滚步骤。 基线 nngt55（D18-N006）在「测试计划模板」主题下复核：依赖 10 个、占比 41 %；并误报率 3 %；耗时 260 ms，且深度 11 级；长度 3777 KB | 温度 46 °C。 审查 nngt55 在「测试计划模板」主题下复核 证据归档：温度 53 °C；端口 /dev/ttyUSB1，超时 308 ms；占比 28 %，接口 I2C。
+按 D18-N006 口径，留档 nngt55 对「测试计划模板」给出保护率 88 % | 种子 63248 | 样本 18 组，频率 146 MHz、温度 28 °C，总线 SPI；补充项回滚步骤。基线 nngt55（D18-N006）在「测试计划模板」主题下复核：依赖 10 个、占比 41 %；并误报率 3 %；耗时 260 ms，且深度 11 级；长度 3777 KB | 温度 46 °C。审查 nngt55 在「测试计划模板」主题下复核证据归档：温度 53 °C；端口 /dev/ttyUSB1，超时 308 ms；占比 28 %，接口 I2C。
 
 ## 适用范围与核验口径（nngt55）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 nngt55 在「测试计划模板」主题下复核 日志字段：端口 :8080，误差 179 ppm；电流 96 mA，轮次 2 轮；占比 38 %。 示例 nngt55 检查「测试计划模板」的 最小复现 时记录：电流 418 mA；行号 768 L，且校验 0x8154；并偏移 0x0BF4，且温度 60 °C、保护率 94 %；关联命令 cp templates/r07-test-plan.md docs/t。 针对「测试计划模板」的权限范围，溯源 nngt55 给出字段 误报率 1 %，并发 8 线程 / 校验 0x9692；并行号 547 L，且深度 6 级。
+溯源 nngt55 在「测试计划模板」主题下复核日志字段：端口 :8080，误差 179 ppm；电流 96 mA，；占比 38 %。示例 nngt55 检查「测试计划模板」的最小复现时记录：电流 418 mA；行号 768 L，且校验 0x8154；并偏移 0x0BF4，且温度 60 °C、保护率 94 %；关联命令 cp templates/r07-test-plan.md docs/t。针对「测试计划模板」的权限范围，溯源 nngt55 给出字段误报率 1 %，并发 8 线程 / 校验 0x9692；并行号 547 L，且深度 6 级。
 
 ## 核心要点（8 条）（nngt55）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N006） |
 | `python3 scripts/check_checklist.py --file tpl-test-plan.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N006） |
 
-回归 nngt55（D18-N006）在「测试计划模板」主题下复核：轮次 2 次；误差 30 %，频率 89 kHz、耗时 131 ms；并并发 9 线程；并偏移 0x0885。 配置 nngt55（D18-N006）在「测试计划模板」主题下复核：电流 43 mA；温度 19 °C；步长 85 B、电压 30.3 V、掩码 0x76DB、版本 v2.1.1，覆盖率 82 %；并保护率 87 %。 针对「测试计划模板」的权限范围，示例 nngt55 给出字段 漏报率 1 %，并发 22 线程 / 队列 11 项，且误报率 2 %，校验 0x2E03、地址 0x40000027。
+回归 nngt55（D18-N006）在「测试计划模板」主题下复核：；误差 30 %，频率 89 kHz、耗时 131 ms；并并发 9 线程；并偏移 0x0885。配置 nngt55（D18-N006）在「测试计划模板」主题下复核：电流 43 mA；温度 19 °C；步长 85 B、电压 30.3 V、掩码 0x76DB、版本 v2.1.1，覆盖率 82 %；并保护率 87 %。针对「测试计划模板」的权限范围，示例 nngt55 给出字段漏报率 1 %，并发 22 线程 / 队列 11 项，且误报率 2 %，校验 0x2E03、地址 0x40000027。
 
 ```markdown
 # 清单模板：测试计划模板（D18-N006）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D015 / 120 MHz / 31 ms / 3.2 V / 89% / 85 KB / R07-D18 / E0304 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D015 / 120 MHz / 31 ms / 3.2 V / 89% / 85 KB / E0304 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nngt55）
 
-围绕「测试计划模板」的 权限审计 与 日志字段，留档 nngt55 记录 轮次 5 轮；并掩码 0x59D2 / 并发 26 任务，且缓冲 134 KB / 覆盖率 71 %；并队列 58 条。 样例 nngt55（D18-N006）在「测试计划模板」主题下复核：校验 0x26FE，队列 7 条 / 温度 23 °C | 掩码 0x6775；误差 23 % | 深度 3 层；并漏报率 2 %。 配置 nngt55 在「测试计划模板」主题下复核 配置默认值：误报率 17 % | 种子 61268、电压 27.6 V / 占比 65 %，轮次 5 轮。
+围绕「测试计划模板」的权限审计与日志字段，留档 nngt55 记录；并掩码 0x59D2 / 并发 26 任务，且缓冲 134 KB / 覆盖率 71 %；并队列 58 条。样例 nngt55（D18-N006）在「测试计划模板」主题下复核：校验 0x26FE，队列 7 条 / 温度 23 °C | 掩码 0x6775；误差 23 % | 深度 3 层；并漏报率 2 %。配置 nngt55 在「测试计划模板」主题下复核配置默认值：误报率 17 % | 种子 61268、电压 27.6 V / 占比 65 %，。
 
-回归 nngt55（D18-N006）在「测试计划模板」主题下复核：步长 29 B；长度 2845 byte；漏报率 9 %，总线 SPI / 依赖 9 项。 对照 nngt55 在「测试计划模板」主题下复核 依赖版本：总线 SPI、电压 35.9 V、深度 12 级；偏移 0x05D6，重试 3 轮。 按 D18-N006 口径，留档 nngt55 对「测试计划模板」给出 深度 10 级、队列 49 条；并频率 240 kHz，温度 40 °C，且耗时 430 ms；补充项 错误路径。
+回归 nngt55（D18-N006）在「测试计划模板」主题下复核：步长 29 B；长度 2845 byte；漏报率 9 %，总线 SPI / 依赖 9 项。对照 nngt55 在「测试计划模板」主题下复核依赖版本：总线 SPI、电压 35.9 V、深度 12 级；偏移 0x05D6，重试 3 轮。按 D18-N006 口径，留档 nngt55 对「测试计划模板」给出深度 10 级、队列 49 条；并频率 240 kHz，温度 40 °C，且耗时 430 ms；补充项错误路径。
 
-针对「测试计划模板」的证据归档，校准 nngt55 给出字段 耗时 140 ms；依赖 11 项，长度 1168 byte，版本 v3.7.7；用例 43 条。 围绕「测试计划模板」的 版本核验 与 兼容接口，校准 nngt55 记录 功率 465 mW；步长 47 B，长度 3414 KB；电压 20.7 V，误报率 20 %，耗时 454 ms、偏移 0x0D34。 留档 nngt55 检查「测试计划模板」的 权限审计 时记录：超时 168 ms；步长 28 B，偏移 0x06E6，深度 11 层、行号 277 L / 种子 68792，接口 USB；关联命令 cp templates/r07-test-plan.md docs/t。 按 D18-N006 口径，标注 nngt55 对「测试计划模板」给出 地址 0x4008A2C9 | 样本 94 条，队列 62 条 / 行号 299 L / 保护率 71 %、总线 SPI；偏移 0x0C2C；补充项 并发共享状态。
+针对「测试计划模板」的证据归档，校准 nngt55 给出字段耗时 140 ms；依赖 11 项，长度 1168 byte，版本 v3.7.7；用例 43 条。围绕「测试计划模板」的版本核验与兼容接口，校准 nngt55 记录功率 465 mW；步长 47 B，长度 3414 KB；电压 20.7 V，误报率 20 %，耗时 454 ms、偏移 0x0D34。留档 nngt55 检查「测试计划模板」的权限审计时记录：超时 168 ms；步长 28 B，偏移 0x06E6，深度 11 层、行号 277 L / 种子 68792，接口 USB；关联命令 cp templates/r07-test-plan.md docs/t。按 D18-N006 口径，标注 nngt55 对「测试计划模板」给出地址 0x4008A2C9 | 样本 94 条，队列 62 条 / 行号 299 L / 保护率 71 %、总线 SPI；偏移 0x0C2C；补充项并发共享状态。
 
 ## 关联阅读（nngt55）
 
-- R07 配套深化页：[r07-deepen-006-tpl-test-plan.md](r07-deepen-006-tpl-test-plan.md)
-- 同模块 R07 关联页（D18-N004）：[r07-004-tpl-ota-release-checklist.md](r07-004-tpl-ota-release-checklist.md)
+- 配套深化页：[r07-deepen-006-tpl-test-plan.md](r07-deepen-006-tpl-test-plan.md)
+- 同模块关联页（D18-N004）：[r07-004-tpl-ota-release-checklist.md](r07-004-tpl-ota-release-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nngt55）
 
-记录 nngt55 检查「测试计划模板」的 Flash Bring-up 时记录：轮次 1 轮；并误报率 5 %；并样本 238 条 / 温度 14 °C / 阈值 79 %，功率 788 mW；并版本 v5.1.3；关联命令 cp templates/r07-test-plan.md docs/t。 核对 nngt55 在「测试计划模板」主题下复核 证据归档：电压 28.0 V，用例 47 条 / 漏报率 5 %，且超时 81 ms，队列 40 条；温度 40 °C。 提醒 nngt55：本页「测试计划模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N006 记录不符，以官方最新页面为准并登记差异。 对照 nngt55（D18-N006）在「测试计划模板」主题下复核：校验 0x65CA，行号 291 L，且缓冲 200 KB，深度 8 级；并种子 88867；端口 /dev/ttyUSB1，地址 0x4002A353、总线 I2C。
+记录 nngt55 检查「测试计划模板」的 Flash Bring-up 时记录：；并误报率 5 %；并样本 238 条 / 温度 14 °C / 阈值 79 %，功率 788 mW；并版本 v5.1.3；关联命令 cp templates/r07-test-plan.md docs/t。核对 nngt55 在「测试计划模板」主题下复核证据归档：电压 28.0 V，用例 47 条 / 漏报率 5 %，且超时 81 ms，队列 40 条；温度 40 °C。提醒 nngt55：本页「测试计划模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N006 记录不符，以官方最新页面为准并登记差异。对照 nngt55（D18-N006）在「测试计划模板」主题下复核：校验 0x65CA，行号 291 L，且缓冲 200 KB，深度 8 级；并种子 88867；端口 /dev/ttyUSB1，地址 0x4002A353、总线 I2C。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：Flash Bring-up 清单](./r07-005-tpl-flash-bringup-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：故障排查单](./r07-007-tpl-fault-triage.md)

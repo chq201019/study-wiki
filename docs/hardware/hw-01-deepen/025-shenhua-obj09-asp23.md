@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/hw-01-deepen/025-shenhua-obj09-asp23.md
-deepened_in: 第2层R08
 description: RP2350 Pico 2的移植适配与兼容：面向深化：RP2350 Pico 2：移植适配与兼容（对照）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R07
-previous_round: R07
-round: R08
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -38,16 +32,12 @@ tags:
 - hardware
 - hw-01
 - 基座与快速上手
-- r04
 - 模拟电源电机电池
 - power
 - adc
 - inplace
-- r07
 - 存储文件系统OTA
 - filesystem
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/display
 - display
@@ -68,22 +58,19 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「故障根因与复位恢复」对《深化：RP2350 Pico 2：移植适配与兼容（对照）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-HW-01-217）。
 
-> **第 2 层 R07 深化说明**：围绕「存储测试点与仪器探头」对《深化：RP2350 Pico 2：移植适配与兼容（对照）》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-HW-01-223）。
 
-> **第 2 层 R04 深化说明**：围绕「RC/磁珠/滤波与去耦」对《深化：RP2350 Pico 2：移植适配与兼容（对照）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-HW-01-226）。
 
-# 深化：RP2350 Pico 2：移植适配与兼容（对照）
+# RP2350 Pico 2：移植适配与兼容（对照）
 
 > 结论先行：针对 **RP2350 Pico 2** 的 **移植适配与兼容**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：移植适配与兼容的结论与适用边界
 
-移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归。 在「RP2350 Pico 2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归。在「RP2350 Pico 2」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「移植适配与兼容」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「移植适配与兼容」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 在RP2350 Pico 2上处理移植适配与兼容时，先把电源、地、信号和机械固定四条路径画清楚，任何悬空引脚、反接风险或未共地模块都要在接线图上显式标注。
 
@@ -127,7 +114,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-遇到不一致时不要急于更换器件，先核对双核 Cortex-M33 或 RISC-V Hazard3 150MHz是否与当前板卡版本和软件配置匹配。 特别要确认 `双核 Cortex-M33 或 RISC-V Hazard3 150MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对双核 Cortex-M33 或 RISC-V Hazard3 150MHz是否与当前板卡版本和软件配置匹配。特别要确认 `双核 Cortex-M33 或 RISC-V Hazard3 150MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且回路面积最小，晶振、射频和复位等敏感信号远离电机、继电器和开关电源节点。
 
@@ -155,7 +142,7 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | RP2350 Pico 2 参数 | 双核 Cortex-M33 或 RISC-V Hazard3 150MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 移植适配与兼容 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 移植适配与兼容实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -203,119 +190,118 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 ## 交叉链接
 
 - [QS-3 Arduino IDE（可选）](/docs/quickstart/arduino-ide)（快速上手·QS-02）
-- [深化：l3 Arduino 阶段：复习方法与记忆巩固（实战）](/docs/course/cr-01-deepen/206-shenhua-obj04-asp20)（课程路线·CR-01）
+- [l3 Arduino 阶段：复习方法与记忆巩固（实战）](/docs/course/cr-01-deepen/206-shenhua-obj04-asp20)（课程路线·CR-01）
 - [NFC 模块接线：测试点与探针布置（进阶）](/docs/reference/r01-rf03-module-wiring/021-obj16-asp27)（参考速查·RF-03）
 - 原页互链：[树莓派（Raspberry Pi 5 / 4B）](/docs/hardware/boards/linux/raspberry-pi)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：RK3568 开发板扩展排针：电平匹配与阈值核算（对照）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-009)
+- [RK3568 开发板扩展排针：电平匹配与阈值核算（对照）](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-009)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 阅读提示：R04-HW-01-226 属于 硬件开发 · HW-01「开发板模拟/电源接口与排针入门」，聚焦 电源与保护，示例按 RP2040/RP2350 Pico SDK 2.1.x 与 2026-12-16 资料口径编写。
+> 阅读提示：属于硬件开发 · HW-01「开发板模拟/电源接口与排针入门」，聚焦电源与保护，示例按 RP2040/RP2350 Pico SDK 2.1.x 与 2026-12-16 资料口径编写。
 
 ## 知识点 1：《深化：RP2350 Pico 2：移植适配与兼容（对照）》：排错场景下的RC/磁珠/滤波与去耦结论
 
-对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 做 RC/磁珠/滤波与去耦 时，R04-HW-01-226 要求记录对象型号、CLOCKS_CLK_ADC_CTRL 复位值、VSYS/3V3 外部网络与负载条件，否则结论不可复核。如果只保留一条关于 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的结论，R04-HW-01-226 认为是先把 VSYS/3V3 的物理条件量清楚，再读回 CLOCKS_CLK_ADC_CTRL，不要直接在软件里反复改参数。
+对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 做 RC/磁珠/滤波与去耦时，要求记录对象型号、CLOCKS_CLK_ADC_CTRL 复位值、VSYS/3V3 外部网络与负载条件，否则结论不可复核。如果只保留一条关于 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的结论，认为是先把 VSYS/3V3 的物理条件量清楚，再读回 CLOCKS_CLK_ADC_CTRL，不要直接在软件里反复改参数。
 
-记录号 R04-HW-01-226 中，本页对象「《深化：RP2350 Pico 2：移植适配与兼容（对照）》」在 HW-01 的关键约束为：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-HW-01-226 将主题 电源与保护 与 排错 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：RP2350 Pico 2：移植适配与兼容（对照）》」在 HW-01 的关键约束为：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与排错模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01 / 电源与保护）。
 - 目标模式：排错；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：VSYS/3V3 波形、CLOCKS_CLK_ADC_CTRL 读回与 92.5% 效率/误差目标同时成立（R04-HW-01-226）。
+- 核心判据：VSYS/3V3 波形、CLOCKS_CLK_ADC_CTRL 读回与 92.5% 效率/误差目标同时成立。
 
-下表把 R04-HW-01-226 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01）：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01）：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 5 V 输入转 3.3 V/5 A，开关 800 kHz，纹波 80 mVpp，目标效率 92.5% |
 | F3 寄存器/配置 | CLOCKS_CLK_ADC_CTRL 与 PWM_EN；接口调用 adc_set_clkdiv / pwm_set_enabled |
 | F4 引脚/通道 | VSYS/3V3；中断/事件 DMA_IRQ_0 |
 | F5 异常与边界 | ADC FIFO 溢出；PWM wrap 为 0 无输出 |
 | F6 公式/判据 | η=Pout/Pin，输出 16.5 W；若效率 92.5%，输入约 17.8 W，损耗 1.3 W |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + 示波器；记录号 R04-HW-01-226 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + 示波器；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的排错版本差异与兼容
 
-从物料与维护角度，R04-HW-01-226 建议把 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。在 RP2040/RP2350 Pico SDK 2.1.x 与相邻平台之间移植 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 时，R04-HW-01-226 先对齐参考电压、分辨率与采样时序，再迁移 adc_set_clkdiv 调用。
+从物料与维护角度，建议把 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的关键参数集中到配置表，换料或换平台时只改板级适配层。在 RP2040/RP2350 Pico SDK 2.1.x 与相邻平台之间移植 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 时，先对齐参考电压、分辨率与采样时序，再迁移 adc_set_clkdiv 调用。
 
-R04-HW-01-226 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-01-226） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + adc_set_clkdiv + VSYS/3V3 | Pico SDK + CMake/Ninja + picotool + 示波器 验证 |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + adc_set_clkdiv + VSYS/3V3 | Pico SDK + CMake/Ninja + picotool + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | CLOCKS_CLK_ADC_CTRL、DMA_IRQ_0 与 pwm_set_enabled 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-01-226）：本页所引 Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 VSYS/3V3 后，R04-HW-01-226 要求用同一组 2.5 V / 5 kHz / 20 kSPS 用例重跑，确认 adc_set_clkdiv 行为与 ADC FIFO 溢出 处理不变。
+版本与兼容提醒：本页所引 Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 VSYS/3V3 后，要求用同一组 2.5 V / 5 kHz / 20 kSPS 用例重跑，确认 adc_set_clkdiv 行为与 ADC FIFO 溢出处理不变。
 
 ## 知识点 3：验收与来源：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的RC/磁珠/滤波与去耦
 
-交付 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦 之前，R04-HW-01-226 要求两件事可复现：同一接线重复上电结果一致，换人按清单操作也能得到相同数据。归档 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦 时，R04-HW-01-226 把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。
+交付 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦之前，要求两件事可复现：同一接线重复上电结果一致，换人按清单操作也能得到相同数据。归档 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦时，把校准系数、固件 commit 与仪器序列号绑定，便于后续批次追溯。
 
-R04-HW-01-226 交付前逐项勾选：
-- [ ] 确认 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + 示波器）与记录号 R04-HW-01-226 已归档。
-- [ ] 核对 R04-HW-01-226 的 VSYS/3V3 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + 示波器）与记录号已归档。
+- [ ] 核对的 VSYS/3V3 复用、外围分压/上拉、参考 2.5 V 与共地，未用引脚已处理。
 - [ ] 读回 CLOCKS_CLK_ADC_CTRL 与 PWM_EN，确认 adc_set_clkdiv 调用成功且无 ADC FIFO 溢出。
-- [ ] 用示波器/万用表实测 R04-HW-01-226 的 5 kHz、30%、500 ns 死区与 80 mVpp 纹波条件。
-- [ ] 完成 排错 边界测试：5 V 拉偏、5 A 负载、100°C 过温与 PWM wrap 为 0 无输出 注入。
-- [ ] 保存 R04-HW-01-226 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 5 kHz、30%、500 ns 死区与 80 mVpp 纹波条件。
+- [ ] 完成排错边界测试：5 V 拉偏、5 A 负载、100°C 过温与 PWM wrap 为 0 无输出注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-01-226）：Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Raspberry Pi RP2040 Datasheet；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 4：从CLOCKS_CLK_ADC_CTRL到adc_set_clkdiv：《深化：RP2350 Pico 2：移植适配与兼容（对照）》配置
 
-为了复现 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦，R04-HW-01-226 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 PWM_EN 状态变化。在 排错 实现中，R04-HW-01-226 把 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的参数写成可配置常量，禁止把 5 kHz、500 ns 等关键值散落在多个文件。
+为了复现 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 PWM_EN 状态变化。在排错实现中，把 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的参数写成可配置常量，禁止把 5 kHz、500 ns 等关键值散落在多个文件。
 
-可复现步骤（R04-HW-01-226）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + 示波器）版本与目标型号，记录 R04-HW-01-226 的 HW-01 基线。
+可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + 示波器）版本与目标型号，记录的 HW-01 基线。
 2. 核对 VSYS/3V3 的复用、外围分压/上拉与共地，先测 5 V 输入与 2.5 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 CLOCKS_CLK_ADC_CTRL、PWM_EN，调用 adc_set_clkdiv 并立即读回。
-4. 以 5 kHz / 20 kSPS 条件触发测试，保存 VSYS/3V3 波形与 pwm_set_enabled 输出，按 R04-HW-01-226 记录偏差。
-5. 注入 ADC FIFO 溢出 对应异常，确认 DMA_IRQ_0 计数、保护动作与恢复时间符合本页故障树（R04-HW-01-226）。
+4. 以 5 kHz / 20 kSPS 条件触发测试，保存 VSYS/3V3 波形与 pwm_set_enabled 输出，按记录偏差。
+5. 注入 ADC FIFO 溢出对应异常，确认 DMA_IRQ_0 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-01-226，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
-# R04-HW-01-226 | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 | 5V->3.3V/5A | 800 kHz
+#  | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 | 5V->3.3V/5A | 800 kHz
 python3 -c "
 vin, vout, iout, eff = 5, 3.3, 5, 92.5
 pin = vout * iout / (eff / 100.0)
-print('R04-HW-01-226', 'pout_W', round(vout*iout, 2), 'pin_W', round(pin, 2), 'loss_W', round(pin-vout*iout, 2))
+print('', 'pout_W', round(vout*iout, 2), 'pin_W', round(pin, 2), 'loss_W', round(pin-vout*iout, 2))
 print('check CLOCKS_CLK_ADC_CTRL / PWM_EN; ripple target < 80 mVpp')
 "
 # ADC FIFO 溢出: 检查 VSYS/3V3 分压与 3.3 V 供电
 ```
 
-配套台架检查命令（R04-HW-01-226，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-01-226 台架检查：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 / RC/磁珠/滤波与去耦
+#  台架检查：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 / RC/磁珠/滤波与去耦
 # 期望：VSYS/3V3 满足 2.5 V 参考、5 kHz / 20 kSPS 条件，CLOCKS_CLK_ADC_CTRL 读回与写入一致
 # 若失败：先查 PWM_EN 状态位、ADC FIFO 溢出 与 PWM wrap 为 0 无输出，再记录输入 5 V / 负载 5 A
-echo "case=R04-HW-01-226 batch=HW-01 topic=power pin=VSYS/3V3 tool=Pico SDK + CMake/Ninja + picotool + 示波器"
+echo "case= batch=HW-01 topic=power pin=VSYS/3V3 tool=Pico SDK + CMake/Ninja + picotool + 示波器"
 ```
 
 
-案例记录 R04-HW-01-226：在某次 排错 验证中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 出现“ADC FIFO 溢出”。在 R04-HW-01-226 现场，工程师先测量 5 V 供电与 VSYS/3V3 对地阻抗，再用 Pico SDK + CMake/Ninja + picotool + 示波器 观察 DMA_IRQ_0 是否有边沿/错误帧，随后读回 CLOCKS_CLK_ADC_CTRL 发现目标位未按预期生效。该 R04-HW-01-226 案例的根因是初始化顺序与 adc_set_clkdiv 的调用时机冲突；修正后恢复到 5 kHz/30% 设定，误差降至容差内，温升 20°C。
+案例记录：在某次排错验证中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 出现“ADC FIFO 溢出”。在现场，工程师先测量 5 V 供电与 VSYS/3V3 对地阻抗，再用 Pico SDK + CMake/Ninja + picotool + 示波器观察 DMA_IRQ_0 是否有边沿/错误帧，随后读回 CLOCKS_CLK_ADC_CTRL 发现目标位未按预期生效。该案例的根因是初始化顺序与 adc_set_clkdiv 的调用时机冲突；修正后恢复到 5 kHz/30% 设定，误差降至容差内，温升 20°C。
 
 ## 知识点 5：台架复核：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的RC/磁珠/滤波与去耦
 
-在 R04-HW-01-226 的台架记录中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦 同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。验收 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦 时，R04-HW-01-226 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
+在的台架记录中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦同时用万用表与示波器交叉验证，避免探头地环路或量程设置造成假象。验收 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。
 
-R04-HW-01-226 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-HW-01-226） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 5 V → 3.3 V/5 A | Pout=16.5 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 92.5% | Pin≈17.8 W，损耗≈1.3 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -323,34 +309,34 @@ R04-HW-01-226 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤20°C | 过温 100°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-HW-01-226）：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在 R04-HW-01-226 中实际测试需在 5 V 输入、5 A 负载、25±2°C 环境下用 Pico SDK + CMake/Ninja + picotool + 示波器 复核；若 R04-HW-01-226 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在中实际测试需在 5 V 输入、5 A 负载、25±2°C 环境下用 Pico SDK + CMake/Ninja + picotool + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 6：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的RC/磁珠/滤波与去耦：数据手册口径
 
-从原理看，Pico 板载 RT6150 Buck-Boost 将 1.8–5.5 V 输入转换为 3.3 V；VSYS 经 3:1 分压送到 GP29/ADC3，可估算电池电压；这解释了 R04-HW-01-226 中 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦 为什么必须同时核对 CLOCKS_CLK_ADC_CTRL 与 PWM_EN。若把 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦 写成初始化序列，R04-HW-01-226 的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。
+从原理看，Pico 板载 RT6150 Buck-Boost 将 1.8–5.5 V 输入转换为 3.3 V；VSYS 经 3:1 分压送到 GP29/ADC3，可估算电池电压；这解释了中 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦为什么必须同时核对 CLOCKS_CLK_ADC_CTRL 与 PWM_EN。若把 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 RC/磁珠/滤波与去耦写成初始化序列，的顺序是：开时钟→配引脚/模拟模式→设参考与增益→设频率/占空比→使能中断/输出。
 
-平台事实（R04-HW-01-226）：Pico 板载 RT6150 Buck-Boost 将 1.8–5.5 V 输入转换为 3.3 V；VSYS 经 3:1 分压送到 GP29/ADC3，可估算电池电压。本页对象 《深化：RP2350 Pico 2：移植适配与兼容（对照）》（R04-HW-01-226）的 RC/磁珠/滤波与去耦 因此必须同时核对 VSYS/3V3、CLOCKS_CLK_ADC_CTRL 与 PWM_EN 的实测/读回条件。
+平台事实：Pico 板载 RT6150 Buck-Boost 将 1.8–5.5 V 输入转换为 3.3 V；VSYS 经 3:1 分压送到 GP29/ADC3，可估算电池电压。本页对象 《深化：RP2350 Pico 2：移植适配与兼容（对照）》的 RC/磁珠/滤波与去耦因此必须同时核对 VSYS/3V3、CLOCKS_CLK_ADC_CTRL 与 PWM_EN 的实测/读回条件。
 
-公式与口径（R04-HW-01-226）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 7：从DMA_IRQ_0查《深化：RP2350 Pico 2：移植适配与兼容（对照）》的RC/磁珠/滤波与去耦异常
 
-在 R04-HW-01-226 中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 ADC FIFO 溢出 通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。面对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的异常，R04-HW-01-226 按“供电 5 V→共地→参考/引脚复用→CLOCKS_CLK_ADC_CTRL 配置→DMA_IRQ_0 计数→保护动作”六层排查。
+在中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 ADC FIFO 溢出通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。面对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的异常，按“供电 5 V→共地→参考/引脚复用→CLOCKS_CLK_ADC_CTRL 配置→DMA_IRQ_0 计数→保护动作”六层排查。
 
-R04-HW-01-226 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-01-226） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | VSYS/3V3 复用、时钟门控、CLOCKS_CLK_ADC_CTRL 未使能 | 读回 CLOCKS_CLK_ADC_CTRL 与 PWM_EN，量供电 5 V | 按初始化顺序修复并回归 |
 | ADC FIFO 溢出 | 标志未清/模式不匹配/外围过载 | 查 DMA_IRQ_0 计数与 VSYS/3V3 波形 | 清标志、降额或重配 |
 | PWM wrap 为 0 无输出 | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 20°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-01-226）：至少覆盖 5 V ±10%、3.3 V 负载 5 A、环境 25°C 至 100°C、ADC FIFO 溢出 与 PWM wrap 为 0 无输出 两类异常；每次只改一个变量，并把修复前后 VSYS/3V3 波形与 CLOCKS_CLK_ADC_CTRL 读回写入复盘表。
+边界条件：至少覆盖 5 V ±10%、3.3 V 负载 5 A、环境 25°C 至 100°C、ADC FIFO 溢出与 PWM wrap 为 0 无输出两类异常；每次只改一个变量，并把修复前后 VSYS/3V3 波形与 CLOCKS_CLK_ADC_CTRL 读回写入复盘表。
 
-## 交叉链接（R04-HW-01-226）
+## 交叉链接
 
-以下链接用于把 R04-HW-01-226 中的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 与 RC/磁珠/滤波与去耦 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 与 RC/磁珠/滤波与去耦放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [过采样与分辨率提升：实时曲线与数据管道（热设计）](/docs/software/r04-sw03-adc-sampling-dsp/139-power-01-18-realtime-pipeline)（软件编程 · SW-03）
 - [PWM 与电机驱动阶段：故障模拟与排错（对照）](/docs/course/r04-cr04-embedded-analog-route/034-motor-03-09-fault-lab)（课程路线 · CR-04）
@@ -358,71 +344,70 @@ R04-HW-01-226 的故障与错误索引：
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C6-DevKitC-1 Wi-Fi 6/802.15.4 接口：EMC 预测试与认证项（进阶）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-032)
-
----
-
-### R06 独立深化页互链
-
-- [深化：全志 H616 四核 A53 与实时调度：多核间通信硬件与共享内存（验收）](/docs/hardware/r06-hw-01-deepen/r06-deepen-hw-01-025)
-
+- [ESP32-C6-DevKitC-1 Wi-Fi 6/802.15.4 接口：EMC 预测试与认证项（进阶）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-032)
 
 ---
 
-## 第 2 层 R07 深化说明
+### 延伸阅读
 
-> 记录 R07-HW-01-223：HW-01 的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 在 存储测试点与仪器探头 上围绕 文件系统与掉电一致性 展开，公式、代码、复核表与故障树同页可查。
+- [全志 H616 四核 A53 与实时调度：多核间通信硬件与共享内存（验收）](/docs/hardware/r06-hw-01-deepen/r06-deepen-hw-01-025)
 
-R07-HW-01-223 索引：storage-testpoint-probe；存储测试点与仪器探头；双分区；《深化：RP2350 Pico 2：移植适配与兼容（对照）》；XIP_CTRL；FLASH_QSPI_CTRL；flash_range_program；flash_do_cmd；GP1/QSPI_SS；TIMER_IRQ_0；PICO_ERROR_IO；ba8d192ac043；校验 fc6d47d563d37aa7ac3a5377；指纹 3defd17a927d0841e45a9707。 0xfc6d47d563d37aa7ac3a5377 0x3defd17a927d0841e45a9707 0xba8d192ac043 0xfc6d47d563d3ba8d19。
 
-## 知识点 1：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 · 存储测试点与仪器探头：双分区结论与边界（R07-HW-01-223）
+---
 
-在 R07-HW-01-223 中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头，先固定 GP1/QSPI_SS 电平与 XIP_CTRL 复位值，任一层不吻合就回到故障树。就 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头 而言，R07-HW-01-223，把 datasheet 口径与 2026-12-17 版本一起记录，超出条件需要重新计算 容量 0.50 MB、fsync 8.0 ms、掉电 500 次。
 
-- 记录号：R07-HW-01-223；对象：《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01 / 文件系统与掉电一致性）。
-- 关键约束：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+> 记录：HW-01 的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 在存储测试点与仪器探头上围绕文件系统与掉电一致性展开，公式、代码、复核表与故障树同页可查。
+
+ 索引：storage-testpoint-probe；存储测试点与仪器探头；双分区；《深化：RP2350 Pico 2：移植适配与兼容（对照）》；XIP_CTRL；FLASH_QSPI_CTRL；flash_range_program；flash_do_cmd；GP1/QSPI_SS；TIMER_IRQ_0；PICO_ERROR_IO；ba8d192ac043；校验 fc6d47d563d37aa7ac3a5377；指纹 3defd17a927d0841e45a9707。0xfc6d47d563d37aa7ac3a5377 0x3defd17a927d0841e45a9707 0xba8d192ac043 0xfc6d47d563d3ba8d19。
+
+## 知识点 1：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 · 存储测试点与仪器探头：双分区结论与边界
+
+在中，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头，先固定 GP1/QSPI_SS 电平与 XIP_CTRL 复位值，任一层不吻合就回到故障树。就 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头而言，把 datasheet 口径与 2026-12-17 版本一起记录，超出条件需要重新计算容量 0.50 MB、fsync 8.0 ms、掉电 500 次。
+
+- 记录号：；对象：《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01 / 文件系统与掉电一致性）。
+- 关键约束：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：双分区；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP1/QSPI_SS 波形、XIP_CTRL 读回与 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 同时成立（R07-HW-01-223）。
+- 核心判据：GP1/QSPI_SS 波形、XIP_CTRL 读回与块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 同时成立。
 
-- R07-HW-01-223 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01）：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》（HW-01）：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 512 B×1024 块，挂载 15 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC32 |
 | F3 寄存器/配置 | XIP_CTRL 与 FLASH_QSPI_CTRL；接口调用 flash_range_program / flash_do_cmd |
 | F4 引脚/通道 | GP1/QSPI_SS；中断/事件 TIMER_IRQ_0 |
 | F5 异常与边界 | PICO_ERROR_IO；PICO_ERROR_INVALID_ARG |
 | F6 公式/判据 | 容量=512×1024/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.06 MB/s |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R07-HW-01-223 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Associ；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：存储测试点与仪器探头最终检查：《深化：RP2350 Pico 2：移植适配与兼容（对照）》（R07-HW-01-223）
+## 知识点 2：存储测试点与仪器探头最终检查：《深化：RP2350 Pico 2：移植适配与兼容（对照）》
 
-验收记录（R07-HW-01-223）需包含失败用例与恢复时间：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 在过载/断电/错配置下能否自恢复是稳定性关键。对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头，R07-HW-01-223，确认跨栏目链接与来源可达，把失败用例与恢复时间附在报告后。
+验收记录需包含失败用例与恢复时间：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 在过载/断电/错配置下能否自恢复是稳定性关键。对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头，确认跨栏目链接与来源可达，把失败用例与恢复时间附在报告后。
 
-- R07-HW-01-223 交付前逐项勾选：
-- [ ] 确认 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R07-HW-01-223 已归档。
-- [ ] 核对 R07-HW-01-223 的 GP1/QSPI_SS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP1/QSPI_SS 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 XIP_CTRL 与 FLASH_QSPI_CTRL，确认 flash_range_program 调用成功且无 PICO_ERROR_IO。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-01-223 的 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
-- [ ] 完成 双分区 边界测试：3.3 V 拉偏、满盘/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
-- [ ] 保存 R07-HW-01-223 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
+- [ ] 完成双分区边界测试：3.3 V 拉偏、满盘/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-01-223 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-01-223）：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；寄存器、引脚、存储参数均为面向 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；寄存器、引脚、存储参数均为面向 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头：期望值、容差与读数（R07-HW-01-223）
+## 知识点 3：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头：期望值、容差与读数
 
-《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头 在 R07-HW-01-223 里，记录仪器带宽、采样率与触发电平，所有文件名包含记录号与日期。在 R07-HW-01-223 的 双分区 实测卡里，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。
+《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头在里，记录仪器带宽、采样率与触发电平，所有文件名包含记录号与日期。在的双分区实测卡里，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。
 
-- R07-HW-01-223 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-HW-01-223） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 512 B×1024 | 容量 0.50 MB，挂载 15 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 8.0 ms | CRC32 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -430,82 +415,82 @@ R07-HW-01-223 索引：storage-testpoint-probe；存储测试点与仪器探头�
 | 空间与 GC | 1024 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | PICO_ERROR_IO | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-HW-01-223 的数值口径为 datasheet，在 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP1/QSPI_SS 与 FLASH_QSPI_CTRL。
+- 的数值口径为 datasheet，在块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP1/QSPI_SS 与 FLASH_QSPI_CTRL。
 
-## 知识点 4：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头边界与恢复（R07-HW-01-223）
+## 知识点 4：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头边界与恢复
 
-面对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的异常，R07-HW-01-223 按“供电 3.3 V→共地→GP1/QSPI_SS→XIP_CTRL→TIMER_IRQ_0→文件系统/升级状态”六层排查。按 R07-HW-01-223 的记录，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头，确认时钟、写保护与空间余量，确认 TIMER_IRQ_0 计数与事件数一致。
+面对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的异常，按“供电 3.3 V→共地→GP1/QSPI_SS→XIP_CTRL→TIMER_IRQ_0→文件系统/升级状态”六层排查。按的记录，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头，确认时钟、写保护与空间余量，确认 TIMER_IRQ_0 计数与事件数一致。
 
-- R07-HW-01-223 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-01-223） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | GP1/QSPI_SS 复用、供电未起、XIP_CTRL 未使能 | 读回 XIP_CTRL 与 FLASH_QSPI_CTRL，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | PICO_ERROR_IO | 页边界/写保护/超时配置或介质错误 | 查 TIMER_IRQ_0 事件计数、GP1/QSPI_SS 波形与 flash_range_program 返回值 | 修正配置、擦除对齐或超时 |
-| PICO_ERROR_INVALID_ARG | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| PICO_ERROR_INVALID_ARG | 空间不足/校验失败/负载过高 | 记录块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-01-223 的边界测试覆盖 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-01-223）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
 
-## 知识点 5：从XIP_CTRL看《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头（R07-HW-01-223）
+## 知识点 5：从XIP_CTRL看《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头
 
-R07-HW-01-223 给出的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 关键条件是 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32，公式口径见本页 F6 行与下方基线表。R07-HW-01-223 针对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头，按 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 估算余量与耗时，避免把典型值当作保证值。
+ 给出的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 关键条件是块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32，公式口径见本页 F6 行与下方基线表。针对 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头，按块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 估算余量与耗时，避免把典型值当作保证值。
 
-- 平台事实（R07-HW-01-223）：RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。
-- 对象与接口（R07-HW-01-223）：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 须同时核对 GP1/QSPI_SS、XIP_CTRL 与 FLASH_QSPI_CTRL 的读回条件。
-- 公式展开（R07-HW-01-223）：容量=512×1024/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.06 MB/s。
+- 平台事实：RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。
+- 对象与接口：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 须同时核对 GP1/QSPI_SS、XIP_CTRL 与 FLASH_QSPI_CTRL 的读回条件。
+- 公式展开：容量=512×1024/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.06 MB/s。
 
-- R07-HW-01-223 的公式口径按 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-01-223 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-01-223） | RP2040/RP2350 Pico SDK 2.1.x · 文件系统与掉电一致性 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | FLASH_QSPI_CTRL、XIP_CTRL、BOOTROM_CFG、WATCHDOG_CTRL |
 | 接口调用 | flash_range_erase、flash_range_program、flash_do_cmd、multicore_fifo_push_blocking |
 | 引脚/通道 | GP1/QSPI_SS、GP16/SD_MISO、GP17/SD_CS |
 | 中断/事件 | TIMER_IRQ_0、IO_IRQ_BANK0、USBCTRL_IRQ |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。；RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。 |
-| 关键数值 | 容量与块 块 512 B×1024，容量 0.50 MB；挂载与同步 挂载 15 ms，fsync/commit 8.0 ms，CRC32；掉电测试 随机掉电 500 次 |
+| 平台事实 | RP2040 2 MB QSPI XIP Flash 接 GP0–GP5，擦除 4 KB 45 ms，页编程 256 B，XIP 缓存 16 KB。；RP2040 BOOTSEL 拉低 QSPI CS 进 ROM USB Boot，UF2 块 512 B，写入 2 MB Flash 约 3 s。|
+| 关键数值 | 容量与块块 512 B×1024，容量 0.50 MB；挂载与同步挂载 15 ms，fsync/commit 8.0 ms，CRC32；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 数据手册为准 |
 
-- R07-HW-01-223 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-01-223） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 512 B×1024，容量 0.50 MB |
 | 挂载与同步 | 挂载 15 ms，fsync/commit 8.0 ms，CRC32 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 50 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
 
-## 知识点 6：代码路径：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头（R07-HW-01-223）
+## 知识点 6：代码路径：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的存储测试点与仪器探头
 
-按 R07-HW-01-223 的记录，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头，保留 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 日志并导出原始读数，每改一个参数就保存前后波形。执行 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头 时，R07-HW-01-223 要求每条命令保留可回放日志，至少含时间戳、地址、长度与读回值。
+按的记录，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头，保留 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪日志并导出原始读数，每改一个参数就保存前后波形。执行 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头时，要求每条命令保留可回放日志，至少含时间戳、地址、长度与读回值。
 
-- 可复现步骤（R07-HW-01-223）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R07-HW-01-223 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GP1/QSPI_SS 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 XIP_CTRL、FLASH_QSPI_CTRL，调用 flash_range_program 并立即读回。
-4. 以 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 GP1/QSPI_SS 波形或日志与 flash_do_cmd 输出，按 R07-HW-01-223 记录 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
-5. 注入 PICO_ERROR_IO 对应异常，确认 TIMER_IRQ_0 计数、恢复动作与恢复时间符合本页故障树（R07-HW-01-223）。
+4. 以块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 GP1/QSPI_SS 波形或日志与 flash_do_cmd 输出，按记录块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
+5. 注入 PICO_ERROR_IO 对应异常，确认 TIMER_IRQ_0 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-01-223，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-01-223 | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 | 存储测试点与仪器探头 | 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 */
+/*  | 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 | 存储测试点与仪器探头 | 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     512
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     512
+#define PAGE_B     512
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -525,8 +510,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* PICO_ERROR_IO / PICO_ERROR_INVALID_ARG */
     }
@@ -534,42 +519,42 @@ int r07_storage_selftest(void) {
     /* 条件：块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32；页 512 B、块 512 B、容量 512 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=rp topic=filesystem cid=R07-HW-01-223 pin=GP1/QSPI_SS reg=XIP_CTRL irq=TIMER_IRQ_0 */
+/* platform=rp topic=filesystem cid= pin=GP1/QSPI_SS reg=XIP_CTRL irq=TIMER_IRQ_0 */
 /* 文件系统：块 512 B×1024、fsync 8.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-01-223，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-01-223 台架/跟踪检查：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 / 存储测试点与仪器探头
+#  台架/跟踪检查：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 / 存储测试点与仪器探头
 # 期望：块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32；XIP_CTRL 读回与写入一致，GP1/QSPI_SS 波形/电平正常
 # 若失败：先查 FLASH_QSPI_CTRL 状态位、PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG，再记录 块 512 B×1024 块，挂载 15 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC32
-echo "case=R07-HW-01-223 batch=HW-01 topic=filesystem pin=GP1/QSPI_SS irq=TIMER_IRQ_0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=HW-01 topic=filesystem pin=GP1/QSPI_SS irq=TIMER_IRQ_0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 复盘 R07-HW-01-223：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 在 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 下偶发失败，错误 PICO_ERROR_IO；日志对齐定位到 FLASH_QSPI_CTRL 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《深化：RP2350 Pico 2：移植适配与兼容（对照）》 在块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 下偶发失败，错误 PICO_ERROR_IO；日志对齐定位到 FLASH_QSPI_CTRL 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 7：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的双分区版本差异与兼容（R07-HW-01-223）
+## 知识点 7：《深化：RP2350 Pico 2：移植适配与兼容（对照）》的双分区版本差异与兼容
 
-按 R07-HW-01-223 的记录，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头，比较不同介质在容量、寿命与成本上的取舍，避免只凭典型值做选型结论。就 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的 存储测试点与仪器探头 而言，R07-HW-01-223，把 XIP_CTRL、FLASH_QSPI_CTRL 位域做成兼容矩阵，避免只凭典型值做选型结论。
+按的记录，《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头，比较不同介质在容量、寿命与成本上的取舍，避免只凭典型值做选型结论。就 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 的存储测试点与仪器探头而言，把 XIP_CTRL、FLASH_QSPI_CTRL 位域做成兼容矩阵，避免只凭典型值做选型结论。
 
-- R07-HW-01-223 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-01-223） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + flash_range_program + GP1/QSPI_SS | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + flash_range_program + GP1/QSPI_SS | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | XIP_CTRL、TIMER_IRQ_0 与 flash_do_cmd 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-01-223 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 回归 flash_range_program 与 PICO_ERROR_IO。
+- 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用块 512 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 回归 flash_range_program 与 PICO_ERROR_IO。
 
-- 兼容提醒（R07-HW-01-223）：核对 GP1/QSPI_SS 复用、XIP_CTRL/FLASH_QSPI_CTRL 位域与 TIMER_IRQ_0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP1/QSPI_SS 复用、XIP_CTRL/FLASH_QSPI_CTRL 位域与 TIMER_IRQ_0 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R07-HW-01-223）
+## 交叉链接
 
-> 以下链接把 R07-HW-01-223 中的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 与 存储测试点与仪器探头 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：RP2350 Pico 2：移植适配与兼容（对照）》 与存储测试点与仪器探头放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Flash 地址映射与分区表：分区表与 NVS/配置存储（长稳）](/docs/software/r07-sw03-flash-driver-filesystem/140-filesystem-04-06-partition-nvs)（软件编程 · SW-03）
 - [存储路线项目 3 双向同步配置：故障树与排错记录（满盘）](/docs/course/r07-cr04-embedded-storage-roadmap/034-eeprom-11-17-storage-fault-tree)（课程路线 · CR-04）
@@ -578,195 +563,198 @@ echo "case=R07-HW-01-223 batch=HW-01 topic=filesystem pin=GP1/QSPI_SS irq=TIMER_
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 记录 R08-HW-01-217：HW-01 的 深化：RP2350 Pico 2：移植适配与兼容（对照） 在 故障根因与复位恢复 上围绕 显示与图形接口 展开，公式、代码、复核表与故障树同页可查。
+> 记录：HW-01 的深化：RP2350 Pico 2：移植适配与兼容（对照） 在故障根因与复位恢复上围绕显示与图形接口展开，公式、代码、复核表与故障树同页可查。
 
-R08-HW-01-217 索引：hw-fault-rootcause；故障根因与复位恢复；故障；深化：RP2350 Pico 2：移植适配与兼容（对照）；DMA_CH0_READ_ADDR；PIO0_CTRL；pio_add_program；dma_channel_configure；GP16/SPI0_MISO；PIO0_IRQ_0；PICO_ERROR_IO；561bf06f8bb0；校验 2d52281e1a8e6cd067f021a5；指纹 34eaf16b27655158ff4e6bc7。 0x2d52281e1a8e6cd067f021a5 0x34eaf16b27655158ff4e6bc7 0x561bf06f8bb0 0x2d52281e1a8e561bf0。
+ 索引：hw-fault-rootcause；故障根因与复位恢复；故障；深化：RP2350 Pico 2：移植适配与兼容（对照）；DMA_CH0_READ_ADDR；PIO0_CTRL；pio_add_program；dma_channel_configure；GP16/SPI0_MISO；PIO0_IRQ_0；PICO_ERROR_IO；561bf06f8bb0；校验 2d52281e1a8e6cd067f021a5；指纹 34eaf16b27655158ff4e6bc7。0x2d52281e1a8e6cd067f021a5 0x34eaf16b27655158ff4e6bc7 0x561bf06f8bb0 0x2d52281e1a8e561bf0。
 
-## 知识点 1：故障根因与复位恢复落点：深化：RP2350 Pico 2：移植适配与兼容（对照）判定口径（R08-HW-01-217）
+## 知识点 1：故障根因与复位恢复落点：深化：RP2350 Pico 2：移植适配与兼容（对照）判定口径
 
-R08-HW-01-217 处理 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复 时，核对 pio_add_program 返回，判据是 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。对 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复，R08-HW-01-217，检查 PICO_ERROR_IO 边界，再查 PIO0_IRQ_0 计数。
+ 处理深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复时，核对 pio_add_program 返回，判据是帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。对深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复，检查 PICO_ERROR_IO 边界，再查 PIO0_IRQ_0 计数。
 
-- 记录号：R08-HW-01-217；对象：深化：RP2350 Pico 2：移植适配与兼容（对照）（HW-01 / 显示与图形接口）。
-- 关键约束：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；R08 参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.3 Hz，1 bpp，背光 3.3 V/11 mA，亮度 127 nit，触摸 无；SSD1306，页缓冲刷新；I2C0 GP4/GP5。
+- 记录号：；对象：深化：RP2350 Pico 2：移植适配与兼容（对照）（HW-01 / 显示与图形接口）。
+- 关键约束：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.3 Hz，1 bpp，背光 3.3 V/11 mA，亮度 127 nit，触摸无；SSD1306，页缓冲刷新；I2C0 GP4/GP5。
 - 目标模式：故障；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP16/SPI0_MISO 波形、DMA_CH0_READ_ADDR 读回与 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit 同时成立（R08-HW-01-217）。
+- 核心判据：GP16/SPI0_MISO 波形、DMA_CH0_READ_ADDR 读回与帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit 同时成立。
 
-- R08-HW-01-217 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：RP2350 Pico 2：移植适配与兼容（对照）（HW-01）：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；R08 参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.3 Hz，1 bpp，背光 3.3 V/11 mA，亮度 127 nit，触摸 无；SSD1306，页缓冲刷新；I2C0 GP4/GP5 |
+| F1 对象与型号 | 深化：RP2350 Pico 2：移植适配与兼容（对照）（HW-01）：移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归；围绕RP2350 Pico 2做移植适配与兼容时，建议先把现象、数据和版本证据收集齐，再下判断；参照模块：128×64（0.96 英寸），I2C 时钟 0.4 MHz（400 kHz），刷新 20.3 Hz，1 bpp，背光 3.3 V/11 mA，亮度 127 nit，触摸无；SSD1306，页缓冲刷新；I2C0 GP4/GP5 |
 | F2 关键条件 | 128×64（0.96 英寸）I2C，时钟 0.4 MHz，刷新 20.3 Hz，1 bpp，帧 1024 B（1.0 KB），帧周期 49.26 ms，原始像素率 0.02 MB/s，链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps，亮度 127 nit，背光 36 mW |
 | F3 寄存器/配置 | DMA_CH0_READ_ADDR 与 PIO0_CTRL；接口调用 pio_add_program / dma_channel_configure |
 | F4 引脚/通道 | GP16/SPI0_MISO；中断/事件 PIO0_IRQ_0 |
 | F5 异常与边界 | PICO_ERROR_IO；PICO_ERROR_INVALID_ARG |
 | F6 公式/判据 | 像素=128×64=8192；帧大小=8192×1/8=1024 B；帧周期=1000/20.3=49.26 ms；原始像素率=0.02 MB/s；链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps；背光功率=3.3 V×11 mA=36 mW |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 R08-HW-01-217 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复数据表与误差（R08-HW-01-217）
+## 知识点 2：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复数据表与误差
 
-记录 R08-HW-01-217 显示 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复，记录 25±2°C 环境，记录 48 h 老化。围绕 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复，R08-HW-01-217，用 Pico SDK 采样 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit，查 PICO_ERROR_IO 次数。
+记录显示深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复，记录 25±2°C 环境，记录 48 h 老化。围绕深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复，用 Pico SDK 采样帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit，查 PICO_ERROR_IO 次数。
 
-- R08-HW-01-217 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-HW-01-217） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 128×64，I2C 0.4 MHz | 读 ID 与 无 触摸返回正常 | ID/坐标与手册一致 | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 抓 GP16/SPI0_MISO 与 PIO0_IRQ_0 |
+| 上电/面板 ID | 128×64，I2C 0.4 MHz | 读 ID 与无触摸返回正常 | ID/坐标与手册一致 | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪抓 GP16/SPI0_MISO 与 PIO0_IRQ_0 |
 | 刷新/帧时间 | 20.3 Hz，1 bpp | 帧 1024 B，帧周期 49.26 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | I2C 0.4 MHz | 0.02 MB/s（帧 1024 B、49.26 ms/帧、0.02 MB/s、背光 36 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 3.3 V/11 mA | 36 mW，127 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | PICO_ERROR_IO | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-HW-01-217 的数值口径为 datasheet，在 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 复核；超差时按故障树核对 GP16/SPI0_MISO 与 PIO0_CTRL。
+- 的数值口径为 datasheet，在 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无条件下用 Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪复核；超差时按故障树核对 GP16/SPI0_MISO 与 PIO0_CTRL。
 
-## 知识点 3：交付前检查：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复（R08-HW-01-217）
+## 知识点 3：交付前检查：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复
 
-检查 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复：R08-HW-01-217，检查 GP16/SPI0_MISO 波形与 DMA_CH0_READ_ADDR，归档 DMA_CH0_READ_ADDR 转储。在 R08-HW-01-217 中，深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复，核对 128×64/I2C 0.4 MHz/20.3 Hz/1 bit 与 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit，核对 dma_channel_configure 输出。
+检查深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复：，检查 GP16/SPI0_MISO 波形与 DMA_CH0_READ_ADDR，归档 DMA_CH0_READ_ADDR 转储。在中，深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复，核对 128×64/I2C 0.4 MHz/20.3 Hz/1 bit 与帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit，核对 dma_channel_configure 输出。
 
-- R08-HW-01-217 交付前逐项勾选：
-- [ ] 确认 深化：RP2350 Pico 2：移植适配与兼容（对照） 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号 R08-HW-01-217 已归档。
-- [ ] 核对 R08-HW-01-217 的 GP16/SPI0_MISO 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：RP2350 Pico 2：移植适配与兼容（对照） 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GP16/SPI0_MISO 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 DMA_CH0_READ_ADDR 与 PIO0_CTRL，确认 pio_add_program 调用成功且无 PICO_ERROR_IO。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-01-217 的 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 与 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。
-- [ ] 完成 故障 边界测试：3.3 V 拉偏、满载/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
-- [ ] 保存 R08-HW-01-217 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无与帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。
+- [ ] 完成故障边界测试：3.3 V 拉偏、满载/断电与异常注入、PICO_ERROR_INVALID_ARG 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-01-217 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-01-217）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 深化：RP2350 Pico 2：移植适配与兼容（对照） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向深化：RP2350 Pico 2：移植适配与兼容（对照） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 4：排错路径：故障根因与复位恢复与PIO0_CTRL（R08-HW-01-217）
+## 知识点 4：排错路径：故障根因与复位恢复与PIO0_CTRL
 
-遇到 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复 时，R08-HW-01-217，检查 DMA 缓冲所有权，验证 PIO0_IRQ_0 与日志。R08-HW-01-217 记录恢复时间、PIO0_IRQ_0 计数与 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit 前后差异。
+遇到深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复时，检查 DMA 缓冲所有权，验证 PIO0_IRQ_0 与日志。记录恢复时间、PIO0_IRQ_0 计数与帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit 前后差异。
 
-- R08-HW-01-217 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-01-217） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | GP16/SPI0_MISO 复用、背光使能/升压未起、复位时序错 | 读回 DMA_CH0_READ_ADDR，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
 | PICO_ERROR_IO | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 PIO0_IRQ_0 与 pio_add_program 返回值、抓 GP16/SPI0_MISO 波形 | 修正模式/时钟或降频 |
-| PICO_ERROR_INVALID_ARG | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| PICO_ERROR_INVALID_ARG | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无与帧周期 | 降分辨率、缩短排线或加缓冲 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-HW-01-217 的边界测试覆盖 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无与 PICO_ERROR_IO / PICO_ERROR_INVALID_ARG，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-01-217）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
+- 边界清单：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG；修复前后写回复盘表。
 
-## 知识点 5：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障版本差异与兼容（R08-HW-01-217）
+## 知识点 5：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障版本差异与兼容
 
-遇到 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复 时，R08-HW-01-217，记录 帧 1024 B、49.26 ms/帧、0.02 MB/s、背光 36 mW 对照，复测 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。遇到 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复 时，R08-HW-01-217，对照帧缓冲/采样率/模型，保留 移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归 回退。
+遇到深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复时，记录帧 1024 B、49.26 ms/帧、0.02 MB/s、背光 36 mW 对照，复测帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。遇到深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复时，对照帧缓冲/采样率/模型，保留移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归回退。
 
-- R08-HW-01-217 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-01-217） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pio_add_program + GP16/SPI0_MISO | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪 验证 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit |
+| 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + pio_add_program + GP16/SPI0_MISO | Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪验证帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | DMA_CH0_READ_ADDR、PIO0_IRQ_0 与 dma_channel_configure 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-01-217 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 回归 pio_add_program 与 PICO_ERROR_IO。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无回归 pio_add_program 与 PICO_ERROR_IO。
 
-- 兼容提醒（R08-HW-01-217）：核对 GP16/SPI0_MISO 复用、DMA_CH0_READ_ADDR/PIO0_CTRL 位域与 PIO0_IRQ_0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP16/SPI0_MISO 复用、DMA_CH0_READ_ADDR/PIO0_CTRL 位域与 PIO0_IRQ_0 语义，升级后按同一组用例重跑。
 
-## 知识点 6：从DMA_CH0_READ_ADDR看深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复（R08-HW-01-217）
+## 知识点 6：从DMA_CH0_READ_ADDR看深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复
 
-围绕 深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复，R08-HW-01-217，画 pio_add_program→dma_channel_configure 时序，对照 RP2040/RP2350 Pico 手册。按 R08-HW-01-217 的复核，深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复，区分典型值与保证值，读回 PIO0_CTRL 确认。
+围绕深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复，画 pio_add_program→dma_channel_configure 时序，对照 RP2040/RP2350 Pico 手册。按的复核，深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复，区分典型值与保证值，读回 PIO0_CTRL 确认。
 
-- 平台事实（R08-HW-01-217）：RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。
-- 补充事实（R08-HW-01-217）：RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。
-- 对象与接口（R08-HW-01-217）：深化：RP2350 Pico 2：移植适配与兼容（对照） 须同时核对 GP16/SPI0_MISO、DMA_CH0_READ_ADDR 与 PIO0_CTRL 的读回条件。
-- 公式展开（R08-HW-01-217）：像素=128×64=8192；帧大小=8192×1/8=1024 B；帧周期=1000/20.3=49.26 ms；原始像素率=0.02 MB/s；链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps；背光功率=3.3 V×11 mA=36 mW。
+- 平台事实：RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。
+- 补充事实：RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。
+- 对象与接口：深化：RP2350 Pico 2：移植适配与兼容（对照） 须同时核对 GP16/SPI0_MISO、DMA_CH0_READ_ADDR 与 PIO0_CTRL 的读回条件。
+- 公式展开：像素=128×64=8192；帧大小=8192×1/8=1024 B；帧周期=1000/20.3=49.26 ms；原始像素率=0.02 MB/s；链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps；背光功率=3.3 V×11 mA=36 mW。
 
-- R08-HW-01-217 的公式口径按 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-01-217 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的平台参数速查（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-01-217） | RP2040/RP2350 Pico SDK 2.1.x · 显示与图形接口 |
+| 平台参数速查 | RP2040/RP2350 Pico SDK 2.1.x · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | PIO0_CTRL、DMA_CH0_READ_ADDR、PWM_CC、SIO_GPIO_OUT |
 | 接口调用 | pio_sm_config、pio_add_program、dma_channel_configure、pwm_set_gpio_level |
 | 引脚/通道 | GP16/SPI0_MISO、GP18/SPI0_SCK、GP19/SPI0_MOSI、GP17/SPI0_CS |
 | 中断/事件 | PIO0_IRQ_0、DMA_IRQ_0、TIMER_IRQ_0 |
 | 错误/边界 | PICO_ERROR_TIMEOUT、PICO_ERROR_IO、PICO_ERROR_INVALID_ARG |
-| 平台事实 | RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。；RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。 |
-| 关键数值 | 分辨率与面板 128×64，0.96 英寸，I2C，1 bpp，触摸 无；时钟与带宽 I2C 0.4 MHz，刷新 20.3 Hz，原始 0.02 MB/s，帧 1024 B；背光与亮度 3.3 V/11 mA（36 mW），亮度 127 nit；时序与判定 帧周期 49.26 ms，单帧上限由 I2C 0.4 MHz 约束 |
+| 平台事实 | RP2040 的 PIO 可模拟 SPI/DVI 时序，DMA 负责把帧缓冲搬到 PIO FIFO；Pico DVI 以 252 MHz 像素时钟输出 640×480 测试图，占用大部分 SRAM。；RP2040 264 KB SRAM 放 320×240 RGB565 单帧需 150 KB，双缓冲会超出片内 SRAM，常见做法是单帧加分区刷新或降色深。|
+| 关键数值 | 分辨率与面板 128×64，0.96 英寸，I2C，1 bpp，触摸无；时钟与带宽 I2C 0.4 MHz，刷新 20.3 Hz，原始 0.02 MB/s，帧 1024 B；背光与亮度 3.3 V/11 mA（36 mW），亮度 127 nit；时序与判定帧周期 49.26 ms，单帧上限由 I2C 0.4 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 71 mA；具体资源以 深化：RP2350 Pico 2：移植适配与兼容（对照） 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 71 mA；具体资源以深化：RP2350 Pico 2：移植适配与兼容（对照） 数据手册为准 |
 
-- R08-HW-01-217 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
+- 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-01-217） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
-| 分辨率与面板 | 128×64，0.96 英寸，I2C，1 bpp，触摸 无 |
+| 分辨率与面板 | 128×64，0.96 英寸，I2C，1 bpp，触摸无 |
 | 时钟与带宽 | I2C 0.4 MHz，刷新 20.3 Hz，原始 0.02 MB/s，帧 1024 B |
 | 背光与亮度 | 3.3 V/11 mA（36 mW），亮度 127 nit |
 | 时序与判定 | 帧周期 49.26 ms，单帧上限由 I2C 0.4 MHz 约束 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 71 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±1% |
 
-## 知识点 7：一步一验：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复（R08-HW-01-217）
+## 知识点 7：一步一验：深化：RP2350 Pico 2：移植适配与兼容（对照）的故障根因与复位恢复
 
-R08-HW-01-217 的代码把 故障根因与复位恢复 分成板级、驱动、数据流与校验四段。深化：RP2350 Pico 2：移植适配与兼容（对照） 的 故障根因与复位恢复 在 R08-HW-01-217 里，固定 移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归 参数，条件固定 128×64/I2C 0.4 MHz/20.3 Hz/1 bit。
+ 的代码把故障根因与复位恢复分成板级、驱动、数据流与校验四段。深化：RP2350 Pico 2：移植适配与兼容（对照） 的故障根因与复位恢复在里，固定移植时先列出原平台与外设差异矩阵，包括引脚复用、时钟频率、中断向量、API 名称和时序要求，再用最小点灯与串口例程建立基线，逐项替换并回归参数，条件固定 128×64/I2C 0.4 MHz/20.3 Hz/1 bit。
 
-- 可复现步骤（R08-HW-01-217）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录 R08-HW-01-217 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 GP16/SPI0_MISO 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 DMA_CH0_READ_ADDR、PIO0_CTRL，调用 pio_add_program 并立即读回。
-4. 以 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 条件触发数据流/采集/推理测试，保存 GP16/SPI0_MISO 波形或日志与 dma_channel_configure 输出，按 R08-HW-01-217 记录 帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。
-5. 注入 PICO_ERROR_IO 对应异常，确认 PIO0_IRQ_0 计数、恢复动作与恢复时间符合本页故障树（R08-HW-01-217）。
+4. 以 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无条件触发数据流/采集/推理测试，保存 GP16/SPI0_MISO 波形或日志与 dma_channel_configure 输出，按记录帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit。
+5. 注入 PICO_ERROR_IO 对应异常，确认 PIO0_IRQ_0 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-01-217，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-HW-01-217 | 深化：RP2350 Pico 2：移植适配与兼容（对照） | 故障根因与复位恢复 | 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 */
+/*  | 深化：RP2350 Pico 2：移植适配与兼容（对照） | 故障根因与复位恢复 | 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 */
 /* 平台：RP2040/RP2350 Pico SDK 2.1.x；工具链：Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪；reg=DMA_CH0_READ_ADDR reg2=PIO0_CTRL pin=GP16/SPI0_MISO irq=PIO0_IRQ_0 */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1024
-#define R08_TIMEOUT_MS 100
+#define VALUE 1024
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：pio_add_program -> dma_channel_configure；错误：PICO_ERROR_IO / PICO_ERROR_INVALID_ARG */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* PICO_ERROR_IO */
     }
-    printf("R08-HW-01-217 value=%u timeout=%u pin=GP16/SPI0_MISO\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=GP16/SPI0_MISO\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 1024 B、49.26 ms、0.02 MB/s、背光 36 mW、亮度 127 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-01-217 failed: PICO_ERROR_IO / PICO_ERROR_INVALID_ARG\n");
+        fprintf(stderr, " failed: PICO_ERROR_IO / PICO_ERROR_INVALID_ARG\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-01-217，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-01-217 台架/跟踪检查：深化：RP2350 Pico 2：移植适配与兼容（对照） / 故障根因与复位恢复
+#  台架/跟踪检查：深化：RP2350 Pico 2：移植适配与兼容（对照） / 故障根因与复位恢复
 # 期望：128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无；DMA_CH0_READ_ADDR 读回与写入一致，GP16/SPI0_MISO 波形/电平正常
 # 若失败：先查 PIO0_CTRL 状态位、PICO_ERROR_IO 与 PICO_ERROR_INVALID_ARG，再记录 128×64（0.96 英寸）I2C，时钟 0.4 MHz，刷新 20.3 Hz，1 bpp，帧 1024 B（1.0 KB），帧周期 49.26 ms，原始像素率 0.02 MB/s，链路 I2C 0.4 MHz 上限 0.040 MB/s，整帧上限 39.1 fps，亮度 127 nit，背光 36 mW
-echo "case=R08-HW-01-217 batch=HW-01 topic=display pin=GP16/SPI0_MISO irq=PIO0_IRQ_0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
+echo "case= batch=HW-01 topic=display pin=GP16/SPI0_MISO irq=PIO0_IRQ_0 tool=Pico SDK + CMake/Ninja + OpenOCD + picotool + 逻辑分析仪"
 ```
 
 
-> 复盘 R08-HW-01-217：深化：RP2350 Pico 2：移植适配与兼容（对照） 在 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸 无 下偶发失败，错误 PICO_ERROR_IO；日志对齐定位到 PIO0_CTRL 状态位未清，清理后重试 1 s 恢复。
+> 复盘：深化：RP2350 Pico 2：移植适配与兼容（对照） 在 128×64 像素、I2C 0.4 MHz、20.3 Hz、1 bit、背光 3.3 V/11 mA、127 nit、触摸无下偶发失败，错误 PICO_ERROR_IO；日志对齐定位到 PIO0_CTRL 状态位未清，清理后重试 1 s 恢复。
 
-## 交叉链接（R08-HW-01-217）
+## 交叉链接
 
-> 以下链接把 R08-HW-01-217 中的 深化：RP2350 Pico 2：移植适配与兼容（对照） 与 故障根因与复位恢复 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：RP2350 Pico 2：移植适配与兼容（对照） 与故障根因与复位恢复放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Linux LVDS 屏背光与色彩校准：LVGL/字体/图片与触摸校准（压测）](/docs/software/r08-sw03-display-driver-graphics/140-display-13-03-sw-lvgl-graphics-touch)（软件编程 · SW-03）
 - [嵌入式全栈路线·INT8 推理首例：图像质量/曝光/白平衡实验（双缓冲）](/docs/course/r08-cr04-embedded-fullstack-route/034-edge-ai-08-09-course-image-quality-lab)（课程路线 · CR-04）
 - [BL808 三核 RISC-V NPU 视觉：低功耗显示/音频/采集模式（接线）](/docs/chips/r08-ch06-riscv-domestic/030-edge-ai-10-10-chip-lowpower-mode)（芯片专栏 · CH-06）
+
+---
+
+**上一篇**：[024-shenhua-obj13-asp07](./024-shenhua-obj13-asp07.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[026-shenhua-obj08-asp29](./026-shenhua-obj08-asp29.md)

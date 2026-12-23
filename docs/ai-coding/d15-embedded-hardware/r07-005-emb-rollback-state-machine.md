@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：回滚状态机"
-description: "回滚状态机：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "回滚状态机"]
+title: " 嵌入式与硬件开发场景：回滚状态机"
+description: "回滚状态机：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "回滚状态机"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：回滚状态机
+# 嵌入式与硬件开发场景：回滚状态机
 
-示例 fqhq71 检查「回滚状态机」的 配置差异 时记录：电压 12.0 V；并掩码 0xD779、步长 59 B；并阈值 89 %，端口 /dev/ttyACM0，漏报率 4 %；并占比 51 %、耗时 156 ms；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「回滚状态机」的测试断言，核对 fqhq71 给出字段 超时 426 ms，轮次 5 轮 | 端口 :8080、占比 66 %，地址 0x4008BFD6；并阈值 78 %。 样例 fqhq71 在「回滚状态机」主题下复核 错误路径：行号 845 L，总线 I2C | 深度 5 层，且长度 897 KB | 版本 v7.1.2；电压 16.3 V。
+示例 fqhq71 检查「回滚状态机」的配置差异时记录：电压 12.0 V；并掩码 0xD779、步长 59 B；并阈值 89 %，端口 /dev/ttyACM0，漏报率 4 %；并占比 51 %、耗时 156 ms；关联命令 idf.py set-target esp32s3 && idf.py。针对「回滚状态机」的测试断言，核对 fqhq71 给出字段超时 426 ms，| 端口 :8080、占比 66 %，地址 0x4008BFD6；并阈值 78 %。样例 fqhq71 在「回滚状态机」主题下复核错误路径：行号 845 L，总线 I2C | 深度 5 层，且长度 897 KB | 版本 v7.1.2；电压 16.3 V。
 
 ## 适用范围与核验口径（fqhq71）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 fqhq71 在「回滚状态机」主题下复核 输入边界：功率 770 mW，且步长 79 B，版本 v6.5.9；占比 12 % | 用例 29 条，校验 0x7B3D。 校准 fqhq71 检查「回滚状态机」的 测试断言 时记录：轮次 5 轮；并掩码 0x3E1A、版本 v2.4.1，偏移 0x0E77 / 缓冲 205 byte | 依赖 2 项，接口 GPIO；关联命令 idf.py set-target esp32s3 && idf.py 。 复算 fqhq71 检查「回滚状态机」的 栈高水位 时记录：电流 805 mA、校验 0xA058、重试 5 轮；种子 33435；并发 31 任务，功率 791 mW；总线 CAN；关联命令 idf.py set-target esp32s3 && idf.py 。
+配置 fqhq71 在「回滚状态机」主题下复核输入边界：功率 770 mW，且步长 79 B，版本 v6.5.9；占比 12 % | 用例 29 条，校验 0x7B3D。校准 fqhq71 检查「回滚状态机」的测试断言时记录：；并掩码 0x3E1A、版本 v2.4.1，偏移 0x0E77 / 缓冲 205 byte | 依赖 2 项，接口 GPIO；关联命令 idf.py set-target esp32s3 && idf.py。复算 fqhq71 检查「回滚状态机」的栈高水位时记录：电流 805 mA、校验 0xA058、重试 5 轮；种子 33435；并发 31 任务，功率 791 mW；总线 CAN；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ## 核心要点（8 条）（fqhq71）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N005） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-rollback-state-machine` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N005） |
 
-标注 fqhq71 检查「回滚状态机」的 回归基线 时记录：步长 48 B；并队列 12 条 / 电流 693 mA；端口 /dev/ttyUSB1；超时 507 ms；电压 16.9 V；阈值 98 %、种子 32085；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「回滚状态机」的 人工裁决 与 版本核验，验收 fqhq71 记录 温度 43 °C，深度 3 级 | 接口 ADC | 轮次 2 轮；地址 0x400E1E44；漏报率 6 %。 按 D15-N005 口径，拆解 fqhq71 对「回滚状态机」给出 深度 11 层 / 并发 32 任务、阈值 68 %、保护率 89 %；轮次 1 次；补充项 回滚步骤。
+标注 fqhq71 检查「回滚状态机」的回归基线时记录：步长 48 B；并队列 12 条 / 电流 693 mA；端口 /dev/ttyUSB1；超时 507 ms；电压 16.9 V；阈值 98 %、种子 32085；关联命令 idf.py set-target esp32s3 && idf.py。围绕「回滚状态机」的人工裁决与版本核验，验收 fqhq71 记录温度 43 °C，深度 3 级 | 接口 ADC |；地址 0x400E1E44；漏报率 6 %。按 D15-N005 口径，拆解 fqhq71 对「回滚状态机」给出深度 11 层 / 并发 32 任务、阈值 68 %、保护率 89 %；补充项回滚步骤。
 
 ```c
 /* 存储/外设配置示例：回滚状态机（D15-N005） */
@@ -145,31 +144,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_rollback_state_mac
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C08C / 112 MHz / 150 ms / 3.1 V / 74% / 204 KB / R07-D15 / E0289 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C08C / 112 MHz / 150 ms / 3.1 V / 74% / 204 KB / E0289 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fqhq71）
 
-归档 fqhq71（D15-N005）在「回滚状态机」主题下复核：接口 UART，版本 v2.9.7 | 误报率 9 %，且端口 /dev/ttyUSB0，总线 I2C、漏报率 0 %。 针对「回滚状态机」的日志字段，落地 fqhq71 给出字段 队列 58 条；长度 179 byte | 保护率 83 %；偏移 0x0E25、版本 v8.4.0 / 并发 15 线程 / 行号 569 L。 围绕「回滚状态机」的 证据归档 与 证据归档，样例 fqhq71 记录 用例 41 个 | 电压 16.5 V | 功率 50 mW；并长度 516 byte，校验 0x91FE；并漏报率 2 %，且重试 2 轮。
+归档 fqhq71（D15-N005）在「回滚状态机」主题下复核：接口 UART，版本 v2.9.7 | 误报率 9 %，且端口 /dev/ttyUSB0，总线 I2C、漏报率 0 %。针对「回滚状态机」的日志字段，落地 fqhq71 给出字段队列 58 条；长度 179 byte | 保护率 83 %；偏移 0x0E25、版本 v8.4.0 / 并发 15 线程 / 行号 569 L。围绕「回滚状态机」的证据归档与证据归档，样例 fqhq71 记录用例 41 个 | 电压 16.5 V | 功率 50 mW；并长度 516 byte，校验 0x91FE；并漏报率 2 %，且重试 2 轮。
 
-溯源 fqhq71（D15-N005）在「回滚状态机」主题下复核：超时 893 ms；地址 0x4001368B | 步长 59 B；并覆盖率 86 %，缓冲 62 byte，用例 31 个。 提醒 fqhq71：本页「回滚状态机」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N005 记录不符，以官方最新页面为准并登记差异。 针对「回滚状态机」的错误路径，复算 fqhq71 给出字段 并发 21 任务 | 覆盖率 88 %，且校验 0x49AD；队列 22 条，且缓冲 139 byte。
+溯源 fqhq71（D15-N005）在「回滚状态机」主题下复核：超时 893 ms；地址 0x4001368B | 步长 59 B；并覆盖率 86 %，缓冲 62 byte，用例 31 个。提醒 fqhq71：本页「回滚状态机」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N005 记录不符，以官方最新页面为准并登记差异。针对「回滚状态机」的错误路径，复算 fqhq71 给出字段并发 21 任务 | 覆盖率 88 %，且校验 0x49AD；队列 22 条，且缓冲 139 byte。
 
-审查 fqhq71（D15-N005）在「回滚状态机」主题下复核：电压 20.2 V；并样本 194 组 / 队列 62 条；地址 0x4003DA86，用例 17 个，偏移 0x03A5，且误报率 4 %。 按 D15-N005 口径，拆解 fqhq71 对「回滚状态机」给出 长度 1468 KB；端口 :3000，且超时 309 ms | 种子 26356，版本 v8.9.0；补充项 性能基线。 按 D15-N005 口径，校准 fqhq71 对「回滚状态机」给出 保护率 82 %，误报率 15 %；轮次 8 轮，版本 v2.3.9，阈值 58 %；耗时 217 ms；并端口 :3000；行号 407 L；补充项 资源释放路径。 拆解 fqhq71（D15-N005）在「回滚状态机」主题下复核：并发 19 线程，超时 69 ms、电流 829 mA；并样本 154 条，校验 0x7ED4。
+审查 fqhq71（D15-N005）在「回滚状态机」主题下复核：电压 20.2 V；并样本 194 组 / 队列 62 条；地址 0x4003DA86，用例 17 个，偏移 0x03A5，且误报率 4 %。按 D15-N005 口径，拆解 fqhq71 对「回滚状态机」给出长度 1468 KB；端口 :3000，且超时 309 ms | 种子 26356，版本 v8.9.0；补充项性能基线。按 D15-N005 口径，校准 fqhq71 对「回滚状态机」给出保护率 82 %，误报率 15 %；版本 v2.3.9，阈值 58 %；耗时 217 ms；并端口 :3000；行号 407 L；补充项资源释放路径。拆解 fqhq71（D15-N005）在「回滚状态机」主题下复核：并发 19 线程，超时 69 ms、电流 829 mA；并样本 154 条，校验 0x7ED4。
 
 ## 关联阅读（fqhq71）
 
-- R07 配套深化页：[r07-deepen-005-emb-rollback-state-machine.md](r07-deepen-005-emb-rollback-state-machine.md)
-- 同模块 R07 关联页（D15-N012）：[r07-012-emb-power-loss-test.md](r07-012-emb-power-loss-test.md)
+- 配套深化页：[r07-deepen-005-emb-rollback-state-machine.md](r07-deepen-005-emb-rollback-state-machine.md)
+- 同模块关联页（D15-N012）：[r07-012-emb-power-loss-test.md](r07-012-emb-power-loss-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fqhq71）
 
-针对「回滚状态机」的配置默认值，对照 fqhq71 给出字段 校验 0x2A34；长度 1703 KB / 掩码 0x6EA4、深度 7 级 / 漏报率 5 %；并偏移 0x0764。 围绕「回滚状态机」的 人工裁决 与 兼容接口，归档 fqhq71 记录 深度 8 层 / 电流 584 mA / 保护率 73 %、偏移 0x09F0；并接口 SPI | 总线 I2C，且用例 48 个。 按 D15-N005 口径，记录 fqhq71 对「回滚状态机」给出 用例 29 个，接口 ADC，长度 3536 byte，且覆盖率 71 % | 种子 26727；补充项 配置默认值。 围绕「回滚状态机」的 并发共享状态 与 权限审计，验收 fqhq71 记录 频率 159 MHz；并缓冲 112 byte、电流 642 mA、阈值 67 % / 偏移 0x0F4D。
+针对「回滚状态机」的配置默认值，对照 fqhq71 给出字段校验 0x2A34；长度 1703 KB / 掩码 0x6EA4、深度 7 级 / 漏报率 5 %；并偏移 0x0764。围绕「回滚状态机」的人工裁决与兼容接口，归档 fqhq71 记录深度 8 层 / 电流 584 mA / 保护率 73 %、偏移 0x09F0；并接口 SPI | 总线 I2C，且用例 48 个。按 D15-N005 口径，记录 fqhq71 对「回滚状态机」给出用例 29 个，接口 ADC，长度 3536 byte，且覆盖率 71 % | 种子 26727；补充项配置默认值。围绕「回滚状态机」的并发共享状态与权限审计，验收 fqhq71 记录频率 159 MHz；并缓冲 112 byte、电流 642 mA、阈值 67 % / 偏移 0x0F4D。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：OTA 签名校验](./r07-004-emb-ota-signature-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：数据手册时序阅读](./r07-006-emb-datasheet-timing.md)

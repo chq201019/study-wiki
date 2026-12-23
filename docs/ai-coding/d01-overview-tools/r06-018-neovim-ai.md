@@ -1,9 +1,8 @@
 ---
-title: "Neovim AI：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Neovim AI 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "neovim-ai"]
+title: "Neovim AI：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Neovim AI 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "neovim-ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Neovim AI：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Neovim AI：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-基线 mupr33：总线 PWM，步长 36 B，重试 4 次，电压 3.0 V。 样例 mupr33：样本 118 份、步长 11 B、电压 1.8 V、超时 451 ms、掩码 0xC50B；主题 Neovim AI 的测试/CI 能力与核验事实卡。 核对 mupr33：总线 ADC；电流 126 mA；时钟 9 MHz；掩码 0xDC02；超时 70 ms。
+基线 mupr33：总线 PWM，步长 36 B，重试 4 次，电压 3.0 V。样例 mupr33：样本 118 份、步长 11 B、电压 1.8 V、超时 451 ms、掩码 0xC50B；主题 Neovim AI 的测试/CI 能力与核验事实卡。核对 mupr33：总线 ADC；电流 126 mA；时钟 9 MHz；掩码 0xDC02；超时 70 ms。
 
 ## 适用范围与核验口径（tzzlwg）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://github.com/yetone/avante.nvim |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 mupr33：总线 UART；功率 846 mW；电压 3.0 V；接口 CAN；掩码 0xC50B；频率 92 kHz。 记录 mupr33：样本 54 条、接口 I2C、时钟 115 MHz、频率 783 kHz、温度 40 °C、重试 7 轮。 配置 mupr33：掩码 0xDC1C，重试 3 次，样本 108 组，温度 76 °C，频率 781 kHz，接口 SPI。
+验收 mupr33：总线 UART；功率 846 mW；电压 3.0 V；接口 CAN；掩码 0xC50B；频率 92 kHz。记录 mupr33：样本 54 条、接口 I2C、时钟 115 MHz、频率 783 kHz、温度 40 °C、重试 7 轮。配置 mupr33：掩码 0xDC1C，重试 3 次，样本 108 组，温度 76 °C，频率 781 kHz，接口 SPI。
 
 ## 核心要点（8 条）（tzzlwg）
 
-1. 【Neovim AI】Neovim AI 的官方形态为 编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（GPIO / 99 ms / 核验日期：2026-12-17）（D01-new-018）
+1. 【Neovim AI】Neovim AI 的官方形态为编辑器插件，命令行入口为 nvim，核验日期 2026-12-17（GPIO / 99 ms / 核验日期：2026-12-17）（D01-new-018）
 2. 非交互调用可用于 CI 与批量修复：`nvim run --non-interactive --timeout 87`，需设置最大轮数与超时避免失控（DMA / 106 ms / 核验日期：2026-12-17）（D01-new-018）
 3. 配置文件位置为 init.lua，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 113 ms / 核验日期：2026-12-17）（D01-new-018）
 4. 工具接入点为 avante/codecompanion MCP；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 120 ms / 核验日期：2026-12-17）（D01-new-018）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-018） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-018） |
 
-归档 mupr33：功率 360 mW；掩码 0x19AC；偏移 0xBB78；阈值 94 %；超时 406 ms。 基线 mupr33：温度 52 °C，频率 69 kHz，电流 41 mA，校验 0xB99C，接口 GPIO。 基线 mupr33：步长 37 B；掩码 0x19AC；时钟 100 MHz；阈值 91 %。
+归档 mupr33：功率 360 mW；掩码 0x19AC；偏移 0xBB78；阈值 94 %；超时 406 ms。基线 mupr33：温度 52 °C，频率 69 kHz，电流 41 mA，校验 0xB99C，接口 GPIO。基线 mupr33：步长 37 B；掩码 0x19AC；时钟 100 MHz；阈值 91 %。
 
 ```lua
 -- Neovim AI 配置（D01-new-018）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0A5 / 128 MHz / 175 ms / 3.3 V / 71% / 229 KB / R06-D01 / E0706 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0A5 / 128 MHz / 175 ms / 3.3 V / 71% / 229 KB / E0706 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tzzlwg）
 
-示例 mupr33：掩码 0xDC1C；校验 0x4B49；时钟 124 MHz；电流 31 mA；总线 ADC。 口径 mupr33：阈值 68 %、掩码 0x19AC、功率 117 mW、重试 7 次。 归档 mupr33：样本 21 条；步长 25 B；偏移 0xBB78；温度 52 °C；重试 7 轮；阈值 74 %；命令 nvim --version。
+示例 mupr33：掩码 0xDC1C；校验 0x4B49；时钟 124 MHz；电流 31 mA；总线 ADC。口径 mupr33：阈值 68 %、掩码 0x19AC、功率 117 mW、重试 7 次。归档 mupr33：样本 21 条；步长 25 B；偏移 0xBB78；温度 52 °C；重试 7 轮；阈值 74 %；命令 nvim --version。
 
-归档 mupr33：接口 UART、步长 41 B、总线 DMA、功率 790 mW。 验收 mupr33：功率 281 mW、掩码 0x19AC、电压 2.8 V、时钟 233 MHz。 配置 mupr33：温度 36 °C，频率 676 kHz，重试 7 轮，电压 3.3 V。
+归档 mupr33：接口 UART、步长 41 B、总线 DMA、功率 790 mW。验收 mupr33：功率 281 mW、掩码 0x19AC、电压 2.8 V、时钟 233 MHz。配置 mupr33：温度 36 °C，频率 676 kHz，重试 7 轮，电压 3.3 V。
 
-记录 mupr33：掩码 0xDC1C；总线 SPI；阈值 60 %；温度 84 °C；步长 14 KB；时钟 86 MHz。 验收 mupr33：总线 PWM；频率 344 kHz；时钟 222 MHz；超时 227 ms；电压 2.1 V。 对照 mupr33：步长 55 B、频率 618 kHz、重试 3 次、阈值 71 %、电流 590 mA。 归档 mupr33：样本 62 条；偏移 0x1011；超时 64 ms；阈值 68 %。 记录 mupr33：重试 8 轮；阈值 71 %；校验 0x6403；电流 232 mA；偏移 0x5378。
+记录 mupr33：掩码 0xDC1C；总线 SPI；阈值 60 %；温度 84 °C；步长 14 KB；时钟 86 MHz。验收 mupr33：总线 PWM；频率 344 kHz；时钟 222 MHz；超时 227 ms；电压 2.1 V。对照 mupr33：步长 55 B、频率 618 kHz、重试 3 次、阈值 71 %、电流 590 mA。归档 mupr33：样本 62 条；偏移 0x1011；超时 64 ms；阈值 68 %。记录 mupr33：重试 8 轮；阈值 71 %；校验 0x6403；电流 232 mA；偏移 0x5378。
 
 ## 关联阅读（tzzlwg）
 
-- R06 配套深化页：[r06-deepen-018-neovim-ai.md](r06-deepen-018-neovim-ai.md)
-- 同模块 R06 关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 配套深化页：[r06-deepen-018-neovim-ai.md](r06-deepen-018-neovim-ai.md)
+- 同模块关联页（D01-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 rwn49：样本 33 条，阈值 88%，超时 405 ms，校验 0x04A0，PWM 总线 187 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 rwn49：样本 92 条，阈值 69%，超时 96 ms，校验 0x0C6C，GPIO 总线 178 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 rwn49：样本 87 条，阈值 64%，超时 195 ms，校验 0x07BC，GPIO 总线 26 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 rwn49：样本 52 条，阈值 75%，超时 240 ms，校验 0x0999，SPI 总线 191 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 rwn49：样本 37 条，阈值 69%，超时 183 ms，校验 0x0A02，ADC 总线 15 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 rwn49：样本 41 条，阈值 69%，超时 403 ms，校验 0x0F5A，PWM 总线 112 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 rwn49：样本 33 条，阈值 88%，超时 405 ms，校验 0x04A0，PWM 总线 187 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 rwn49：样本 92 条，阈值 69%，超时 96 ms，校验 0x0C6C，GPIO 总线 178 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 rwn49：样本 87 条，阈值 64%，超时 195 ms，校验 0x07BC，GPIO 总线 26 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 rwn49：样本 52 条，阈值 75%，超时 240 ms，校验 0x0999，SPI 总线 191 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 rwn49：样本 37 条，阈值 69%，超时 183 ms，校验 0x0A02，ADC 总线 15 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 rwn49：样本 41 条，阈值 69%，超时 403 ms，校验 0x0F5A，PWM 总线 112 MHz，主题 Neovim AI 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（tzzlwg）
 
-样例 mupr33：偏移 0xE3CF、温度 63 °C、重试 6 轮、总线 CAN。 基线 mupr33：掩码 0xDC1C；偏移 0x1011；时钟 208 MHz；样本 88 条；功率 430 mW。 口径 mupr33：样本 24 组；功率 848 mW；接口 CAN；总线 CAN；温度 46 °C；电流 729 mA。 对照 mupr33：总线 ADC；接口 DMA；偏移 0xBB78；时钟 35 MHz；功率 402 mW；阈值 62 %。 提醒 mupr33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 mupr33：记录 D01-new-018 的主题为「Neovim AI 的测试/CI 能力与核验事实卡」，命令 nvim --version 的退出码与原始输出需一并归档。
+样例 mupr33：偏移 0xE3CF、温度 63 °C、重试 6 轮、总线 CAN。基线 mupr33：掩码 0xDC1C；偏移 0x1011；时钟 208 MHz；样本 88 条；功率 430 mW。口径 mupr33：样本 24 组；功率 848 mW；接口 CAN；总线 CAN；温度 46 °C；电流 729 mA。对照 mupr33：总线 ADC；接口 DMA；偏移 0xBB78；时钟 35 MHz；功率 402 mW；阈值 62 %。提醒 mupr33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Neovim AI 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 mupr33：记录 D01-new-018 的主题为「Neovim AI 的测试/CI 能力与核验事实卡」，命令 nvim --version 的退出码与原始输出需一并归档。
 
 - avante.nvim 仓库：[https://github.com/yetone/avante.nvim](https://github.com/yetone/avante.nvim)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Zed：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-017-zed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Emacs AI：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-019-emacs-ai.md)

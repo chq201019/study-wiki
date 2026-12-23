@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：工具调用稳定性——R06 失败案例、复现验证与清单"
-description: "工具调用稳定性：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "tool", "deepen"]
+title: "深化：模型选型：工具调用稳定性—— 失败案例、复现验证与清单"
+description: "工具调用稳定性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-004-tool-calling-reliability.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：工具调用稳定性——R06 失败案例、复现验证与清单
+# 模型选型：工具调用稳定性—— 失败案例、复现验证与清单
 
-记录 pfhe74：阈值 76 %；温度 78 °C；电压 3.3 V；校验 0x39F7；步长 39 KB。 核对 pfhe74：电流 805 mA，阈值 70 %，样本 81 份，频率 672 kHz，功率 783 mW，电压 2.2 V；主题 工具调用稳定性。 样例 pfhe74：电压 1.9 V，样本 63 条，掩码 0x9412，步长 38 KB，超时 497 ms，频率 45 kHz。
+记录 pfhe74：阈值 76 %；温度 78 °C；电压 3.3 V；校验 0x39F7；步长 39 KB。核对 pfhe74：电流 805 mA，阈值 70 %，样本 81 份，频率 672 kHz，功率 783 mW，电压 2.2 V；主题工具调用稳定性。样例 pfhe74：电压 1.9 V，样本 63 条，掩码 0x9412，步长 38 KB，超时 497 ms，频率 45 kHz。
 
 ## 适用范围与核验口径（grstli）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 pfhe74：频率 282 kHz，总线 I2C，电流 741 mA，样本 29 份，电压 2.5 V，重试 4 轮。 示例 pfhe74：时钟 21 MHz、总线 I2C、阈值 93 %、电流 324 mA、掩码 0x7C41、超时 276 ms。 配置 pfhe74：步长 23 KB，阈值 90 %，超时 366 ms，温度 57 °C，时钟 82 MHz，掩码 0xB79C。
+复核 pfhe74：频率 282 kHz，总线 I2C，电流 741 mA，样本 29 份，电压 2.5 V，重试 4 轮。示例 pfhe74：时钟 21 MHz、总线 I2C、阈值 93 %、电流 324 mA、掩码 0x7C41、超时 276 ms。配置 pfhe74：步长 23 KB，阈值 90 %，超时 366 ms，温度 57 °C，时钟 82 MHz，掩码 0xB79C。
 
 ## 核心要点（8 条）（grstli）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-004） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-004） |
 
-口径 pfhe74：时钟 116 MHz，掩码 0x4F8A，超时 297 ms，样本 95 份，频率 470 kHz。 归档 pfhe74：接口 DMA，样本 68 组，阈值 65 %，校验 0x39F7，总线 GPIO，温度 61 °C。 验收 pfhe74：电压 2.1 V，样本 83 份，掩码 0x9412，步长 49 KB，接口 CAN，功率 663 mW。
+口径 pfhe74：时钟 116 MHz，掩码 0x4F8A，超时 297 ms，样本 95 份，频率 470 kHz。归档 pfhe74：接口 DMA，样本 68 组，阈值 65 %，校验 0x39F7，总线 GPIO，温度 61 °C。验收 pfhe74：电压 2.1 V，样本 83 份，掩码 0x9412，步长 49 KB，接口 CAN，功率 663 mW。
 
 ```bash
 # 主题：工具调用稳定性（D11-deepen-004）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B046 / 104 MHz / 80 ms / 3.4 V / 61% / 134 KB / R06-D11 / E0661 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B046 / 104 MHz / 80 ms / 3.4 V / 61% / 134 KB / E0661 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（grstli）
 
-归档 pfhe74：偏移 0x957F，时钟 27 MHz，功率 67 mW，总线 ADC。 基线 pfhe74：偏移 0x957F；功率 169 mW；校验 0x2DC6；电压 2.1 V。 示例 pfhe74：频率 588 kHz、阈值 86 %、温度 78 °C、步长 10 KB、样本 87 份、接口 SPI；命令 ollama run qwen2.5:7b。
+归档 pfhe74：偏移 0x957F，时钟 27 MHz，功率 67 mW，总线 ADC。基线 pfhe74：偏移 0x957F；功率 169 mW；校验 0x2DC6；电压 2.1 V。示例 pfhe74：频率 588 kHz、阈值 86 %、温度 78 °C、步长 10 KB、样本 87 份、接口 SPI；命令 ollama run qwen2.5:7b。
 
-基线 pfhe74：电压 2.0 V，时钟 21 MHz，温度 36 °C，阈值 63 %，接口 ADC，样本 110 条。 跟踪 pfhe74：偏移 0x957F；功率 166 mW；重试 2 轮；样本 16 条；接口 GPIO。 配置 pfhe74：总线 I2C；温度 58 °C；偏移 0x45B9；样本 98 条；步长 16 KB；掩码 0xB79C。
+基线 pfhe74：电压 2.0 V，时钟 21 MHz，温度 36 °C，阈值 63 %，接口 ADC，样本 110 条。跟踪 pfhe74：偏移 0x957F；功率 166 mW；重试 2 轮；样本 16 条；接口 GPIO。配置 pfhe74：总线 I2C；温度 58 °C；偏移 0x45B9；样本 98 条；步长 16 KB；掩码 0xB79C。
 
-核对 pfhe74：掩码 0x30BB，阈值 89 %，偏移 0x45B9，频率 150 kHz，功率 846 mW，时钟 221 MHz。 对照 pfhe74：掩码 0x30BB，样本 52 份，温度 50 °C，频率 14 kHz，步长 25 KB，超时 491 ms。 示例 pfhe74：总线 GPIO；温度 94 °C；步长 22 KB；偏移 0xCBFF。 对照 pfhe74：偏移 0x957F；重试 3 次；电流 693 mA；时钟 228 MHz；步长 52 B。 跟踪 pfhe74：步长 12 KB；偏移 0xCE6B；掩码 0x9412；校验 0x39F7；重试 4 次。
+核对 pfhe74：掩码 0x30BB，阈值 89 %，偏移 0x45B9，频率 150 kHz，功率 846 mW，时钟 221 MHz。对照 pfhe74：掩码 0x30BB，样本 52 份，温度 50 °C，频率 14 kHz，步长 25 KB，超时 491 ms。示例 pfhe74：总线 GPIO；温度 94 °C；步长 22 KB；偏移 0xCBFF。对照 pfhe74：偏移 0x957F；重试 3 次；电流 693 mA；时钟 228 MHz；步长 52 B。跟踪 pfhe74：步长 12 KB；偏移 0xCE6B；掩码 0x9412；校验 0x39F7；重试 4 次。
 
 ## 关联阅读（grstli）
 
-- R06 基础页：[r06-004-tool-calling-reliability.md](r06-004-tool-calling-reliability.md)
-- 同模块 R06 关联页（D11-new-003）：[r06-003-quantization-quality.md](r06-003-quantization-quality.md)
+- 基础页：[r06-004-tool-calling-reliability.md](r06-004-tool-calling-reliability.md)
+- 同模块关联页（D11-new-003）：[r06-003-quantization-quality.md](r06-003-quantization-quality.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（grstli）
 
-验收 pfhe74：校验 0x25F7，电压 3.3 V，阈值 71 %，时钟 102 MHz，样本 40 条。 口径 pfhe74：超时 458 ms、总线 PWM、时钟 123 MHz、频率 211 kHz、掩码 0x7C41。 口径 pfhe74：掩码 0x30BB、接口 PWM、超时 313 ms、样本 107 条、功率 818 mW。 跟踪 pfhe74：频率 301 kHz，总线 GPIO，偏移 0x45B9，掩码 0x7AF2，校验 0x94DB。 提醒 pfhe74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具调用稳定性」记录不符以官方最新页面为准。 核对 pfhe74：记录 D11-deepen-004 的主题为「工具调用稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+验收 pfhe74：校验 0x25F7，电压 3.3 V，阈值 71 %，时钟 102 MHz，样本 40 条。口径 pfhe74：超时 458 ms、总线 PWM、时钟 123 MHz、频率 211 kHz、掩码 0x7C41。口径 pfhe74：掩码 0x30BB、接口 PWM、超时 313 ms、样本 107 条、功率 818 mW。跟踪 pfhe74：频率 301 kHz，总线 GPIO，偏移 0x45B9，掩码 0x7AF2，校验 0x94DB。提醒 pfhe74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具调用稳定性」记录不符以官方最新页面为准。核对 pfhe74：记录 D11-deepen-004 的主题为「工具调用稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：GGUF 量化与质量—— 失败案例、复现验证与清单](./r06-deepen-003-quantization-quality.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：结构化输出稳定性—— 失败案例、复现验证与清单](./r06-deepen-005-structured-output.md)

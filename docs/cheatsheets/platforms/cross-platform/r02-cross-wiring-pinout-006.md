@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32-S3 ↔ nRF54 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ nRF54 · R02-006）"
-description: "ESP32-S3 ↔ nRF54 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-S3 ↔ nRF54 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32-S3 ↔ nRF54 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ nRF54）"
+description: "ESP32-S3 ↔ nRF54 引脚映射速查表：启动/Strapping 与复位引脚；适用 ESP32-S3 ↔ nRF54 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-wiring"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ nRF54 / ESP32-S3 ↔ nRF54 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# 跨平台模块接线｜ESP32-S3 ↔ nRF54 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ nRF54 · R02-006）
+# 跨平台模块接线｜ESP32-S3 ↔ nRF54 引脚映射速查表：启动/Strapping 与复位引脚（ESP32-S3 ↔ nRF54）
 
-> **适用型号/版本**：ESP32-S3 ↔ nRF54（代表：ESP32-S3 ↔ nRF54）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-S3 ↔ nRF54（代表：ESP32-S3 ↔ nRF54）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：低功耗唤醒按键（GRTC/GPIO 唤醒）、SAADC 光敏（按 DK AIN）、双核/多域任务协同（nRF54H20） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；nRF54：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 设计电平与限流。
 9. **低功耗与定时引脚约束 · 启动/Strapping 与复位引脚**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；nRF54：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；nRF54H20 多域独立电源管理（按型号 PS 的 power domains）；低功耗唤醒引脚需来自 RTC_CNTL_STATE0_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（启动/Strapping 与复位引脚）**：同系列不同封装或板卡（继电器/蜂鸣器/WS2812 驱动电路、超声波/光敏/I2C 传感器跨平台接线）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **启动/Strapping 与复位引脚｜迁移与原理图复用排查**：本篇为跨平台对照，涉及 ESP32-S3 与 nRF54 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **启动/Strapping 与复位引脚｜迁移与原理图复用排查**：本篇为跨平台对照，涉及 ESP32-S3 与 nRF54 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **启动/Strapping 与复位引脚 / 核验与来源**：核验日期 2026-12-16；基于 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ nRF54 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ nRF54 · 
 // 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO26–GPIO32（SPI Flash/PSRAM 占用）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -86,7 +84,7 @@ void r02_timer_init(void) {
 ### nRF54 侧片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · ESP32-S3 ↔ nRF54 · R02-006
+/* Zephyr / nRF Connect SDK v3.0.x · nRF54 · ESP32-S3 ↔ nRF54 · 
  * 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO26–GPIO32（SPI Flash/PSRAM 占用） */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -98,7 +96,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ nRF54 的「启动/Strapping 与复位引脚」比对清单查验 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 与 GPIO1/GPIO2（ADC1/普通 IO），防止把其他系列或旧版本的设置套用到本篇对象。 本表为跨平台对照，涉及 ESP32-S3 与 nRF54 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ nRF54 的「启动/Strapping 与复位引脚」比对清单查验 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 与 GPIO1/GPIO2（ADC1/普通 IO），防止把其他系列或旧版本的设置套用到本篇对象。本表为跨平台对照，涉及 ESP32-S3 与 nRF54 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -112,21 +110,21 @@ void r02_gpio_init(const struct device *port) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 nRF54 两侧；迁移前先复核本篇「启动/Strapping 与复位引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ nRF54）：围绕「启动/Strapping 与复位引脚」在 GPIO26–GPIO32（SPI Flash/PSRAM 占用） 上搭建最小测试，记录 `esptool.py --chip esp32s3 chip_id` 的输出，并比对 `RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO` 的读回值。
-- 任务 B：以 GPIO1/GPIO2（ADC1/普通 IO） 作交叉比对，对照 `LP_TIMER 相关寄存器（按 TRM）` 与 `GPIO_INTR_ANYEDGE` 比对周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIO1/GPIO2（ADC1/普通 IO） 作交叉比对，对照 `LP_TIMER 相关寄存器（按 TRM）` 与 `GPIO_INTR_ANYEDGE` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIOTE/GRTC 中断不触发（Devicetree 中断未设定）」边界场景，按本篇定位步骤排查并用 `openocd -f board/esp32s3-builtin.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ nRF54｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ nRF54｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-S3 ↔ nRF54 | ESP32-S3 ↔ nRF54
+#  复核命令单 | ESP32-S3 ↔ nRF54 | ESP32-S3 ↔ nRF54
 # 主题: 启动/Strapping 与复位引脚 | 焦点: GPIO26–GPIO32（SPI Flash/PSRAM 占用）
 idf.py flash
 west --version
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -145,4 +143,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-wiring-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-pinout-001.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ nRF5340 引脚映射速查表：低功耗唤醒引脚（ESP32](./r02-cross-wiring-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜STM32F1 ↔ 经典 8051 移植/验证速查表：从 STM32F1 迁到](./r02-cross-wiring-porting-001.md)

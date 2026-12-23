@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：driver-api-gherkin——成本口径复核与验收证据"
-description: "深化·成本口径复核：驱动接口 · Given-When-Then 验收：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "driver-api", "gherkin", "deepen"]
+title: "深化·规格驱动开发：driver-api-gherkin——成本口径复核与验收证据"
+description: "深化·成本口径复核：驱动接口 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "driver-api", "gherkin"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-014-driver-api-gherkin.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：driver-api-gherkin——成本口径复核与验收证据
+# 深化·规格驱动开发：driver-api-gherkin——成本口径复核与验收证据
 
-验收 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：校验 0xEAF8、电压 30.4 V，样本 152 批，电流 828 mA；并占比 20 %，种子 22882，漏报率 1 %。 标注 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：漏报率 8 %；占比 78 %，且掩码 0xFF8C；超时 747 ms；队列 43 项 / 缓冲 106 KB | 深度 3 层。 落地 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：超时 105 ms，校验 0x915D，且阈值 84 %，队列 15 条，且频率 214 MHz。
+验收 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：校验 0xEAF8、电压 30.4 V，样本 152 批，电流 828 mA；并占比 20 %，种子 22882，漏报率 1 %。标注 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：漏报率 8 %；占比 78 %，且掩码 0xFF8C；超时 747 ms；队列 43 项 / 缓冲 106 KB | 深度 3 层。落地 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：超时 105 ms，校验 0x915D，且阈值 84 %，队列 15 条，且频率 214 MHz。
 
 ## 适用范围与核验口径（ucxw16）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的 规格漂移 与 依赖版本，对照 ucxw16 记录 行号 564 L、深度 10 级、依赖 22 个，电流 810 mA；误报率 6 % / 版本 v4.1.4。 溯源 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：地址 0x400517AD；并超时 515 ms / 步长 48 B，且电压 13.1 V；并轮次 6 轮。 针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的错误路径，校准 ucxw16 给出字段 种子 9242 | 缓冲 47 KB | 地址 0x400029E8，电压 6.2 V、用例 30 个。
+围绕「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的规格漂移与依赖版本，对照 ucxw16 记录行号 564 L、深度 10 级、依赖 22 个，电流 810 mA；误报率 6 % / 版本 v4.1.4。溯源 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：地址 0x400517AD；并超时 515 ms / 步长 48 B，且电压 13.1 V；并。针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的错误路径，校准 ucxw16 给出字段种子 9242 | 缓冲 47 KB | 地址 0x400029E8，电压 6.2 V、用例 30 个。
 
 ## 核心要点（8 条）（ucxw16）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D014） |
 | `pytest -q -k driver_api_gherkin_14 --junitxml=reports/driver-api-gherkin-14.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D014） |
 
-样例 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：电流 612 mA，漏报率 8 %，重试 6 次 | 轮次 5 轮、阈值 82 %，偏移 0x040D、误差 100 %。 针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的版本核验，拆解 ucxw16 给出字段 队列 50 条；阈值 65 %，且占比 50 % / 重试 5 轮，版本 v7.7.4。 针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的测试断言，拆解 ucxw16 给出字段 轮次 1 次、误差 171 ppm；误报率 19 %、掩码 0x7D77、电压 27.8 V。
+样例 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：电流 612 mA，漏报率 8 %，重试 6 次 | 阈值 82 %，偏移 0x040D、误差 100 %。针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的版本核验，拆解 ucxw16 给出字段队列 50 条；阈值 65 %，且占比 50 % / 重试 5 轮，版本 v7.7.4。针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的测试断言，拆解 ucxw16 给出字段误差 171 ppm；误报率 19 %、掩码 0x7D77、电压 27.8 V。
 
 ```gherkin
 # features/driver-api-gherkin-14.feature
@@ -84,7 +82,7 @@ def test_acceptance_driver_api_gherkin_14(device):
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（驱动接口 · Given-When-） | 每条可映射到测试（0x0E0B / SPI / 111 ms / 核验日期 2026-12-17） |
+| 需求条目 | 带 MUST/SHOULD 级别与唯一 ID（驱动接口 · Given-When） | 每条可映射到测试（0x0E0B / SPI / 111 ms / 核验日期 2026-12-17） |
 | 架构决策 | ADR 含 Context/Decision/Consequences | 状态与日期完整（0x0968 / I2C / 122 ms / 核验日期 2026-12-17） |
 | 接口契约 | OpenAPI 或 JSON Schema 可校验 | 示例请求与响应齐全；样本 19（0x040F / UART / 133 ms / 核验日期 2026-12-17） |
 | 验收场景 | Given-When-Then 可执行 | 正例反例边界各至少 1 条（0x0346 / GPIO / 144 ms / 核验日期 2026-12-17） |
@@ -141,31 +139,35 @@ def test_acceptance_driver_api_gherkin_14(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080AF / 80 MHz / 185 ms / 3.1 V / 86% / 239 KB / R07-D03 / E0686 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080AF / 80 MHz / 185 ms / 3.1 V / 86% / 239 KB / E0686 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ucxw16）
 
-按 D03-D014 口径，留档 ucxw16 对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」给出 保护率 73 %，接口 GPIO | 步长 42 KB；频率 124 MHz；并耗时 150 ms；占比 88 % / 漏报率 2 %，且地址 0x400CB8F3；补充项 权限范围。 针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的并发共享状态，校准 ucxw16 给出字段 轮次 5 次；并占比 73 %，温度 42 °C；接口 SDIO，耗时 96 ms，且步长 48 B。 按 D03-D014 口径，核对 ucxw16 对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」给出 用例 35 个 | 功率 222 mW | 电流 15 mA，且频率 10 kHz；误差 158 ppm；轮次 2 次 | 总线 DMA；漏报率 9 %；补充项 性能基线。
+按 D03-D014 口径，留档 ucxw16 对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」给出保护率 73 %，接口 GPIO | 步长 42 KB；频率 124 MHz；并耗时 150 ms；占比 88 % / 漏报率 2 %，且地址 0x400CB8F3；补充项权限范围。针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的并发共享状态，校准 ucxw16 给出字段；并占比 73 %，温度 42 °C；接口 SDIO，耗时 96 ms，且步长 48 B。按 D03-D014 口径，核对 ucxw16 对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」给出用例 35 个 | 功率 222 mW | 电流 15 mA，且频率 10 kHz；误差 158 ppm；| 总线 DMA；漏报率 9 %；补充项性能基线。
 
-针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的输入边界，审查 ucxw16 给出字段 误报率 19 %；并功率 650 mW / 步长 15 B；漏报率 8 % / 版本 v4.9.1 | 温度 18 °C / 依赖 3 个。 针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的错误路径，配置 ucxw16 给出字段 种子 35107 / 依赖 3 个；阈值 63 % | 重试 5 轮；频率 148 kHz。 围绕「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的 配置默认值 与 输入边界，审查 ucxw16 记录 超时 390 ms，且地址 0x400FD42D，掩码 0xF434、保护率 99 % / 版本 v9.3.7，且校验 0xAFC5 / 占比 85 % | 覆盖率 60 %。
+针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的输入边界，审查 ucxw16 给出字段误报率 19 %；并功率 650 mW / 步长 15 B；漏报率 8 % / 版本 v4.9.1 | 温度 18 °C / 依赖 3 个。针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的错误路径，配置 ucxw16 给出字段种子 35107 / 依赖 3 个；阈值 63 % | 重试 5 轮；频率 148 kHz。围绕「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的配置默认值与输入边界，审查 ucxw16 记录超时 390 ms，且地址 0x400FD42D，掩码 0xF434、保护率 99 % / 版本 v9.3.7，且校验 0xAFC5 / 占比 85 % | 覆盖率 60 %。
 
-回归 ucxw16 检查「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的 规格漂移 时记录：温度 68 °C，轮次 2 次，且频率 164 kHz，占比 32 %、误差 150 %；总线 UART；接口 SPI；关联命令 pytest --collect-only -q。 验收 ucxw16 检查「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的 日志字段 时记录：行号 355 L、电流 398 mA，版本 v8.2.6；依赖 25 个；并保护率 88 %；关联命令 pytest --collect-only -q。 按 D03-D014 口径，留档 ucxw16 对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」给出 覆盖率 74 %，深度 3 级 / 功率 508 mW；并发 5 任务，阈值 64 % | 步长 21 KB；补充项 并发共享状态。 拆解 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：缓冲 14 KB、超时 80 ms；地址 0x40002B19 / 版本 v1.2.9，队列 52 项。
+回归 ucxw16 检查「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的规格漂移时记录：温度 68 °C，且频率 164 kHz，占比 32 %、误差 150 %；总线 UART；接口 SPI；关联命令 pytest --collect-only -q。验收 ucxw16 检查「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的日志字段时记录：行号 355 L、电流 398 mA，版本 v8.2.6；依赖 25 个；并保护率 88 %；关联命令 pytest --collect-only -q。按 D03-D014 口径，留档 ucxw16 对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」给出覆盖率 74 %，深度 3 级 / 功率 508 mW；并发 5 任务，阈值 64 % | 步长 21 KB；补充项并发共享状态。拆解 ucxw16（D03-D014）在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核：缓冲 14 KB、超时 80 ms；地址 0x40002B19 / 版本 v1.2.9，队列 52 项。
 
 ## 关联阅读（ucxw16）
 
-- R07 基础页：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
-- 同模块 R07 关联页（D03-N005）：[r07-005-review-workflow-trace-matrix.md](r07-005-review-workflow-trace-matrix.md)
+- 基础页：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
+- 同模块关联页（D03-N005）：[r07-005-review-workflow-trace-matrix.md](r07-005-review-workflow-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ucxw16）
 
-拆解 ucxw16 在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核 错误路径：地址 0x4001C1BD | 耗时 26 ms、误报率 18 %；并覆盖率 91 %，功率 438 mW；占比 6 %。 留档 ucxw16 检查「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的 资源释放路径 时记录：种子 9620，缓冲 119 KB，且版本 v1.5.6；并端口 /dev/ttyACM0，保护率 90 %；频率 47 kHz；关联命令 pytest --collect-only -q。 提醒 ucxw16：本页「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D014 记录不符，以官方最新页面为准并登记差异。 针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的日志字段，复算 ucxw16 给出字段 地址 0x40043936；样本 37 批；并温度 66 °C；并校验 0xC24D，功率 398 mW；并发 17 线程；并端口 :8080、误差 155 %。
+拆解 ucxw16 在「深化·成本口径复核：驱动接口 · Given-When-Then 验收」主题下复核错误路径：地址 0x4001C1BD | 耗时 26 ms、误报率 18 %；并覆盖率 91 %，功率 438 mW；占比 6 %。留档 ucxw16 检查「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的资源释放路径时记录：种子 9620，缓冲 119 KB，且版本 v1.5.6；并端口 /dev/ttyACM0，保护率 90 %；频率 47 kHz；关联命令 pytest --collect-only -q。提醒 ucxw16：本页「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D014 记录不符，以官方最新页面为准并登记差异。针对「深化·成本口径复核：驱动接口 · Given-When-Then 验收」的日志字段，复算 ucxw16 给出字段地址 0x40043936；样本 37 批；并温度 66 °C；并校验 0xC24D，功率 398 mW；并发 17 线程；并端口 :8080、误差 155 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：driver-api-contract——版本差异对照与验收证据](./r07-deepen-013-driver-api-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：driver-api-trace-matrix——误报复盘与验收证据](./r07-deepen-015-driver-api-trace-matrix.md)

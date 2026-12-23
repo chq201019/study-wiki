@@ -1,15 +1,13 @@
 ---
-title: "STM32F2 工具链命令速查表：查看尺寸/段（STM32F217ZGT6 · R01-003）"
-description: "STM32F2 工具链命令速查表：查看尺寸/段；适用 STM32F217ZGT6 与 STM32CubeF2 v1.9.0 / HAL v1.9.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F2 工具链命令速查表：查看尺寸/段（STM32F217ZGT6）"
+description: "STM32F2 工具链命令速查表：查看尺寸/段；适用 STM32F217ZGT6 与 STM32CubeF2 v1.9.0 / HAL v1.9.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F217ZGT6 / STM32CubeF2 v1.9.0 / HAL v1.9.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F2 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32F2 工具链命令速查表：查看尺寸/段（STM32F217ZGT6 · R01-003）
+# STM32F2 工具链命令速查表：查看尺寸/段（STM32F217ZGT6）
 
-> **适用型号/版本**：STM32F2（代表型号：STM32F217ZGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.0 / HAL v1.9.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F2（代表型号：STM32F217ZGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.0 / HAL v1.9.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ arm-none-eabi-gcc --version && arm-none-eabi-size --version
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-f2-toolchain-004](./r01-stm32-f2-toolchain-004.md)
+
+---
+
+**上一篇**：[STM32F2 工具链命令速查表：CMake 配置构建（STM32F207ZGT6 ·](./r01-stm32-f2-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 工具链命令速查表：OpenOCD 烧录（STM32F205RGT6 ·](./r01-stm32-f2-toolchain-004.md)

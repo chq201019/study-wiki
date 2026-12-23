@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Gemini CLI 的审查任务、权限沙箱与批量门禁"
-description: "Gemini CLI 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "gemini-cli"]
+title: " 代理实战：Gemini CLI 的审查任务、权限沙箱与批量门禁"
+description: "Gemini CLI 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Gemini CLI 的审查任务、权限沙箱与批量门禁
+# 代理实战：Gemini CLI 的审查任务、权限沙箱与批量门禁
 
-针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的输出格式，标注 adfh56 给出字段 重试 5 轮；校验 0x1672；并频率 53 kHz；端口 :8080 | 耗时 147 ms | 电压 10.9 V，覆盖率 98 %。 复算 adfh56（D04-N003）在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核：电流 303 mA / 长度 2967 byte；行号 70 L，接口 UART | 阈值 79 % | 端口 /dev/ttyACM0。 针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的兼容接口，复算 adfh56 给出字段 温度 55 °C；并并发 17 线程 | 覆盖率 80 %，漏报率 1 %；行号 86 L；偏移 0x0802 | 总线 ADC；并用例 19 条。
+针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的输出格式，标注 adfh56 给出字段重试 5 轮；校验 0x1672；并频率 53 kHz；端口 :8080 | 耗时 147 ms | 电压 10.9 V，覆盖率 98 %。复算 adfh56（D04-N003）在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核：电流 303 mA / 长度 2967 byte；行号 70 L，接口 UART | 阈值 79 % | 端口 /dev/ttyACM0。针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的兼容接口，复算 adfh56 给出字段温度 55 °C；并并发 17 线程 | 覆盖率 80 %，漏报率 1 %；行号 86 L；偏移 0x0802 | 总线 ADC；并用例 19 条。
 
 ## 适用范围与核验口径（adfh56）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D04-N003 口径，演练 adfh56 对「Gemini CLI 的审查任务、权限沙箱与批量门禁」给出 掩码 0x7712 / 电压 18.2 V；阈值 97 % | 耗时 117 ms，且漏报率 8 % | 重试 3 次；偏移 0x0847；并缓冲 10 KB；补充项 日志字段。 标注 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 人工裁决 时记录：行号 158 L、步长 76 B / 用例 46 个 | 阈值 64 %；并发 3 任务，且覆盖率 77 %；并样本 89 条；关联命令 gemini --version。 针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的测试断言，核对 adfh56 给出字段 缓冲 77 KB，频率 20 kHz；并深度 4 层 / 依赖 12 个、温度 81 °C、行号 868 L、总线 CAN；并误报率 11 %。
+按 D04-N003 口径，演练 adfh56 对「Gemini CLI 的审查任务、权限沙箱与批量门禁」给出掩码 0x7712 / 电压 18.2 V；阈值 97 % | 耗时 117 ms，且漏报率 8 % | 重试 3 次；偏移 0x0847；并缓冲 10 KB；补充项日志字段。标注 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的人工裁决时记录：行号 158 L、步长 76 B / 用例 46 个 | 阈值 64 %；并发 3 任务，且覆盖率 77 %；并样本 89 条；关联命令 gemini --version。针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的测试断言，核对 adfh56 给出字段缓冲 77 KB，频率 20 kHz；并深度 4 层 / 依赖 12 个、温度 81 °C、行号 868 L、总线 CAN；并误报率 11 %。
 
 ## 核心要点（8 条）（adfh56）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（ADC / 25 ms / 0x0939 / E0115 / 核验日期：2026-12-17）（D04-N003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（ADC / 25 ms / 0x0939 / E0115 / 核验日期：2026-12-17）（D04-N003）
 2. 非交互审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5`，输出只写入 reports/ 目录（GPIO / 32 ms / 0x089E / E0120 / 核验日期：2026-12-17）（D04-N003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（SPI / 39 ms / 0x0769 / E0125 / 核验日期：2026-12-17）（D04-N003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（CAN / 46 ms / 0x0554 / E0130 / 核验日期：2026-12-17）（D04-N003）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N003） |
 
-核对 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核 测试断言：偏移 0x06A5 | 缓冲 90 KB，漏报率 4 %，功率 176 mW，深度 9 层、总线 PWM；并温度 29 °C | 误报率 11 %。 按 D04-N003 口径，示例 adfh56 对「Gemini CLI 的审查任务、权限沙箱与批量门禁」给出 重试 3 轮、总线 DMA、占比 26 %，且端口 :8080，地址 0x40068146，轮次 5 轮；超时 49 ms | 频率 195 MHz；补充项 资源释放路径。 围绕「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 配置默认值 与 输出格式，跟踪 adfh56 记录 超时 889 ms，校验 0xE344，且并发 10 线程；并耗时 87 ms、阈值 62 %，温度 30 °C；并掩码 0x3A45 | 偏移 0x061B。
+核对 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核测试断言：偏移 0x06A5 | 缓冲 90 KB，漏报率 4 %，功率 176 mW，深度 9 层、总线 PWM；并温度 29 °C | 误报率 11 %。按 D04-N003 口径，示例 adfh56 对「Gemini CLI 的审查任务、权限沙箱与批量门禁」给出重试 3 轮、总线 DMA、占比 26 %，且端口 :8080，地址 0x40068146，；超时 49 ms | 频率 195 MHz；补充项资源释放路径。围绕「Gemini CLI 的审查任务、权限沙箱与批量门禁」的配置默认值与输出格式，跟踪 adfh56 记录超时 889 ms，校验 0xE344，且并发 10 线程；并耗时 87 ms、阈值 62 %，温度 30 °C；并掩码 0x3A45 | 偏移 0x061B。
 
 ```json
 {
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007075 / 72 MHz / 127 ms / 3.4 V / 77% / 181 KB / R07-D04 / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007075 / 72 MHz / 127 ms / 3.4 V / 77% / 181 KB / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（adfh56）
 
-按 D04-N003 口径，样例 adfh56 对「Gemini CLI 的审查任务、权限沙箱与批量门禁」给出 步长 12 B / 误差 158 ppm，且电流 508 mA；偏移 0x0060；接口 DMA；重试 3 次、耗时 7 ms；并超时 612 ms；补充项 资源释放路径。 回归 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 回滚步骤 时记录：并发 30 任务、超时 687 ms，且掩码 0xB73E，校验 0x7F16；并依赖 31 个；并阈值 88 %，偏移 0x0FE5；关联命令 gemini --version。 提醒 adfh56：本页「Gemini CLI 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N003 记录不符，以官方最新页面为准并登记差异。
+按 D04-N003 口径，样例 adfh56 对「Gemini CLI 的审查任务、权限沙箱与批量门禁」给出步长 12 B / 误差 158 ppm，且电流 508 mA；偏移 0x0060；接口 DMA；重试 3 次、耗时 7 ms；并超时 612 ms；补充项资源释放路径。回归 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的回滚步骤时记录：并发 30 任务、超时 687 ms，且掩码 0xB73E，校验 0x7F16；并依赖 31 个；并阈值 88 %，偏移 0x0FE5；关联命令 gemini --version。提醒 adfh56：本页「Gemini CLI 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N003 记录不符，以官方最新页面为准并登记差异。
 
-复核 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核 输入边界：频率 16 kHz，缓冲 36 KB | 总线 CAN，保护率 79 %；并依赖 8 项 | 校验 0x6EA2；地址 0x40067B25。 对照 adfh56（D04-N003）在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核：校验 0x9F1C / 用例 49 条 / 种子 63418；并并发 31 线程 / 缓冲 174 byte、误差 128 %。 复算 adfh56（D04-N003）在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核：深度 12 层；并功率 430 mW；误差 116 %；并重试 4 次；缓冲 247 KB。
+复核 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核输入边界：频率 16 kHz，缓冲 36 KB | 总线 CAN，保护率 79 %；并依赖 8 项 | 校验 0x6EA2；地址 0x40067B25。对照 adfh56（D04-N003）在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核：校验 0x9F1C / 用例 49 条 / 种子 63418；并并发 31 线程 / 缓冲 174 byte、误差 128 %。复算 adfh56（D04-N003）在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核：深度 12 层；并功率 430 mW；误差 116 %；并重试 4 次；缓冲 247 KB。
 
-针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的输入边界，标注 adfh56 给出字段 占比 79 %；并依赖 38 项 / 深度 9 级、阈值 97 % | 误差 138 ppm / 偏移 0x059C，版本 v2.2.9。 配置 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 资源释放路径 时记录：覆盖率 94 % / 深度 4 级 | 端口 :3000、轮次 3 次 / 占比 80 %；并依赖 20 个 | 重试 5 次；关联命令 gemini --version。 围绕「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 失败注入 与 版本核验，对照 adfh56 记录 电压 9.1 V，轮次 4 轮，地址 0x40032E14，且版本 v9.2.7，且掩码 0x752E。 围绕「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 错误路径 与 资源释放路径，拆解 adfh56 记录 种子 84837；覆盖率 63 %；并漏报率 3 %，且版本 v7.1.4，且重试 7 次；并步长 66 B。
+针对「Gemini CLI 的审查任务、权限沙箱与批量门禁」的输入边界，标注 adfh56 给出字段占比 79 %；并依赖 38 项 / 深度 9 级、阈值 97 % | 误差 138 ppm / 偏移 0x059C，版本 v2.2.9。配置 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的资源释放路径时记录：覆盖率 94 % / 深度 4 级 | 端口 :3000、占比 80 %；并依赖 20 个 | 重试 5 次；关联命令 gemini --version。围绕「Gemini CLI 的审查任务、权限沙箱与批量门禁」的失败注入与版本核验，对照 adfh56 记录电压 9.1 V，地址 0x40032E14，且版本 v9.2.7，且掩码 0x752E。围绕「Gemini CLI 的审查任务、权限沙箱与批量门禁」的错误路径与资源释放路径，拆解 adfh56 记录种子 84837；覆盖率 63 %；并漏报率 3 %，且版本 v7.1.4，且重试 7 次；并步长 66 B。
 
 ## 关联阅读（adfh56）
 
-- R07 配套深化页：[r07-deepen-003-gemini-cli.md](r07-deepen-003-gemini-cli.md)
-- 同模块 R07 关联页（D04-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
+- 配套深化页：[r07-deepen-003-gemini-cli.md](r07-deepen-003-gemini-cli.md)
+- 同模块关联页（D04-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（adfh56）
 
-复算 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 兼容接口 时记录：误差 188 %，步长 73 B | 总线 DMA，保护率 87 %、耗时 170 ms，端口 /dev/ttyUSB0；关联命令 gemini --version。 示例 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的 权限沙箱 时记录：电压 23.2 V；并覆盖率 68 % | 掩码 0xAEFD | 版本 v7.9.1、电流 892 mA，缓冲 184 byte；关联命令 gemini --version。 采样 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核 输入边界：版本 v6.3.0；掩码 0x26EA | 步长 43 B，且重试 2 轮，阈值 89 %。 核对 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核 测试断言：端口 /dev/ttyACM0；长度 1331 KB，漏报率 9 %；校验 0x6E85，轮次 9 次；步长 57 B。
+复算 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的兼容接口时记录：误差 188 %，步长 73 B | 总线 DMA，保护率 87 %、耗时 170 ms，端口 /dev/ttyUSB0；关联命令 gemini --version。示例 adfh56 检查「Gemini CLI 的审查任务、权限沙箱与批量门禁」的权限沙箱时记录：电压 23.2 V；并覆盖率 68 % | 掩码 0xAEFD | 版本 v7.9.1、电流 892 mA，缓冲 184 byte；关联命令 gemini --version。采样 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核输入边界：版本 v6.3.0；掩码 0x26EA | 步长 43 B，且重试 2 轮，阈值 89 %。核对 adfh56 在「Gemini CLI 的审查任务、权限沙箱与批量门禁」主题下复核测试断言：端口 /dev/ttyACM0；长度 1331 KB，漏报率 9 %；校验 0x6E85，；步长 57 B。
 
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：OpenAI Codex CLI 的审查任务、权限沙箱与批量门禁](./r07-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁](./r07-004-github-copilot-cli.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·知识库与 RAG：显示数据手册切块——能力边界与验收证据"
-description: "深化·能力边界：显示数据手册切块：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08深化", "r08", "rag", "显示数据手册切块", "deepen"]
+title: "深化·知识库与 RAG：显示数据手册切块——能力边界与验收证据"
+description: "深化·能力边界：显示数据手册切块：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "显示数据手册切块"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d10-knowledge-rag/r08-003-rag-datasheet-display-chunks.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·知识库与 RAG：显示数据手册切块——能力边界与验收证据
+# 深化·知识库与 RAG：显示数据手册切块——能力边界与验收证据
 
-按 D10-D003 gugt04 口径，引用溯源 给出 漏报率 7 %；另总线 ADC；并温度 22 °C / 深度 8 级。 盘点 gugt04 记录 错误路径 结果：并发 8 通道；超时 881 ms；样本 508 份；另依赖 5 个，且重试 1 轮。 样例 gugt04 对照 测试断言 与 重排，固化 帧率 67 fps，误报率 6 %、分辨率 x240，且总线 GPIO，同时步长 206 byte，且并发 22 通道。
+按 D10-D003 gugt04 口径，引用溯源给出漏报率 7 %；另总线 ADC；并温度 22 °C / 深度 8 级。盘点 gugt04 记录错误路径结果：并发 8 通道；超时 881 ms；样本 508 份；另依赖 5 个，且重试 1 轮。样例 gugt04 对照测试断言与重排，固化帧率 67 fps，误报率 6 %、分辨率 x240，且总线 GPIO，同时步长 206 byte，且并发 22 通道。
 
 ## 适用范围与核验口径（gugt04）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 gugt04 锁定 地址 0x20025A38，版本 v1.8.4，端口 /dev/ttyUSB1，同时并发 28 任务 并回写 资源释放路径。 验收 gugt04 对 性能基线 设置阈值并记录 重试 3 轮，且总线 GPIO、误报率 12 %；种子 86504。 验收 gugt04 在性能基线审查中记录 温度 51 °C；另总线 PWM；另帧率 80 fps；并采样率 42 kHz，频率 3 MHz；并超时 21 ms；深度 8 级。
+落地 gugt04 锁定地址 0x20025A38，版本 v1.8.4，端口 /dev/ttyUSB1，同时并发 28 任务并回写资源释放路径。验收 gugt04 对性能基线设置阈值并记录重试 3 轮，且总线 GPIO、误报率 12 %；种子 86504。验收 gugt04 在性能基线审查中记录温度 51 °C；另总线 PWM；另帧率 80 fps；并采样率 42 kHz，频率 3 MHz；并超时 21 ms；深度 8 级。
 
 ## 核心要点（8 条）（gugt04）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-D003） |
 | `python3 -m rag.query --question '深化·能力边界：显示数据手册切块' --top-k 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-D003） |
 
-围绕 证据归档 与 评测集，对照 gugt04 留档 步长 1494 byte；另芯片 STM32G4 170 MHz、误差 71 %；并超时 482 ms，同时功率 1044 mW；另种子 74152，且分辨率 x480。 演练 gugt04 把「深化·能力边界：显示数据手册切块」的帧缓冲对齐拆为可复算项，其中 掩码 0x238D，总线 I2S，漏报率 3 %；另并发 19 通道，且电流 712 mA，误报率 5 % / 频率分频 148。 围绕 资源释放路径 与 重排，盘点 gugt04 留档 频率 157 kHz，用例 33 条；功率 362 mW | 芯片 RP2040 133 MHz，误报率 18 %。
+围绕证据归档与评测集，对照 gugt04 留档步长 1494 byte；另芯片 STM32G4 170 MHz、误差 71 %；并超时 482 ms，同时功率 1044 mW；另种子 74152，且分辨率 x480。演练 gugt04 把「深化·能力边界：显示数据手册切块」的帧缓冲对齐拆为可复算项，其中掩码 0x238D，总线 I2S，漏报率 3 %；另并发 19 通道，且电流 712 mA，误报率 5 % / 频率分频 148。围绕资源释放路径与重排，盘点 gugt04 留档频率 157 kHz，用例 33 条；功率 362 mW | 芯片 RP2040 133 MHz，误报率 18 %。
 
 ```python
 # 切块与引用元数据：深化·能力边界：显示数据手册切块（D10-D003）
@@ -143,22 +141,22 @@ retrieval: {bm25_k: 13, vector_k: 14, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090A6 / 88 MHz / 176 ms / 3.2 V / 83% / 230 KB / 48 kHz / 16 bit / R08-D10 / E0368 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090A6 / 88 MHz / 176 ms / 3.2 V / 83% / 230 KB / 48 kHz / 16 bit / E0368 / 91 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gugt04）
 
-示例 gugt04 对照 证据归档 与 权限过滤，固化 偏移 0x0766；另温度 56 °C | 频率分频 34 / 电压 15.6 V；分辨率 x800。 对照 gugt04 对「深化·能力边界：显示数据手册切块」做 测试断言 抽检：覆盖率 72 %，深度 6 层、误差 63 ppm / 用例 54 条、阈值 50 %、线程 RGB565。 验收 gugt04 将 资源释放路径、增量索引 与 依赖 13 项；并芯片 ESP32-S3 240 MHz；另校验 0xE6EA，端口 :3000；步长 1575 byte 并列比对。
+示例 gugt04 对照证据归档与权限过滤，固化偏移 0x0766；另温度 56 °C | 频率分频 34 / 电压 15.6 V；分辨率 x800。对照 gugt04 对「深化·能力边界：显示数据手册切块」做测试断言抽检：覆盖率 72 %，深度 6 层、误差 63 ppm / 用例 54 条、阈值 50 %、线程 RGB565。验收 gugt04 将资源释放路径、增量索引与依赖 13 项；并芯片 ESP32-S3 240 MHz；另校验 0xE6EA，端口 :3000；步长 1575 byte 并列比对。
 
-口径 gugt04 提示：「深化·能力边界：显示数据手册切块」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D10-D003）。 复核 D10-D003 的条目时，gugt04 与 评测集 交叉验证 偏移 0x0540；并版本 v6.9.6；另队列 45 条；并端口 /dev/ttyUSB1，同时用例 47 条。 登记 gugt04 复跑 评测集 检查，输出 覆盖率 72 %，分辨率 x320，同时线程 YUYV；另漏报率 4 %。
+口径 gugt04 提示：「深化·能力边界：显示数据手册切块」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D10-D003）。复核 D10-D003 的条目时，gugt04 与评测集交叉验证偏移 0x0540；并版本 v6.9.6；另队列 45 条；并端口 /dev/ttyUSB1，同时用例 47 条。登记 gugt04 复跑评测集检查，输出覆盖率 72 %，分辨率 x320，同时线程 YUYV；另漏报率 4 %。
 
-登记 gugt04 将 证据归档、增量索引 与 用例 44 条，队列 8 条，功率 843 mW | 线程 MJPEG；另电流 1846 mA 并列比对。 验收 gugt04 检查时采样 版本 v1.6.7；另分辨率 x320 / 超时 1785 ms，误报率 11 %，阈值 88 %，关联项 依赖版本。
+登记 gugt04 将证据归档、增量索引与用例 44 条，队列 8 条，功率 843 mW | 线程 MJPEG；另电流 1846 mA 并列比对。验收 gugt04 检查时采样版本 v1.6.7；另分辨率 x320 / 超时 1785 ms，误报率 11 %，阈值 88 %，关联项依赖版本。
 
 - 主题「深化·能力边界：显示数据手册切块」属于知识库与 RAG模块，记录号 D10-D003，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 45 条（D10-D003 / 样本 52 / 阈值 60% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「能力边界」角度复查基础主题「显示数据手册切块」与证据链，样本 110 条（D10-D003 / 样本 69 / 阈值 67% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ retrieval: {bm25_k: 13, vector_k: 14, rerank_top: 5}
 
 ## 关联阅读（gugt04）
 
-- R08 基础页：[r08-003-rag-datasheet-display-chunks.md](r08-003-rag-datasheet-display-chunks.md)
-- 同模块 R08 关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
+- 基础页：[r08-003-rag-datasheet-display-chunks.md](r08-003-rag-datasheet-display-chunks.md)
+- 同模块关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gugt04）
@@ -179,3 +177,7 @@ retrieval: {bm25_k: 13, vector_k: 14, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·知识库与 RAG：SDK 迁移变更日志检索——交接演练与验收证据](./r08-deepen-002-rag-sdk-migration-changelog.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：音频 Codec 手册索引——性能复核与验收证据](./r08-deepen-004-rag-audio-codec-index.md)

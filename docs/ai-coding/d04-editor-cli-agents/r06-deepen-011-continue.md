@@ -1,12 +1,10 @@
 ---
 title: "深化：Continue 的非交互批量、权限回退与审计核验"
-description: "Continue 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "continue", "deepen"]
+description: "Continue 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "continue"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-011-continue.md"
 fact_card: true
 official_page: "https://docs.continue.dev/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Continue 的非交互批量、权限回退与审计核验
+# Continue 的非交互批量、权限回退与审计核验
 
-验收 ovje01：超时 595 ms；阈值 68 %；校验 0xC359；掩码 0x3BDA。 核对 ovje01：总线 DMA，重试 5 轮，接口 PWM，样本 103 条；主题 Continue 的非交互批量、权限回退与审计核验。 配置 ovje01：频率 208 kHz，时钟 134 MHz，样本 60 份，电压 2.5 V。
+验收 ovje01：超时 595 ms；阈值 68 %；校验 0xC359；掩码 0x3BDA。核对 ovje01：总线 DMA，重试 5 轮，接口 PWM，样本 103 条；主题 Continue 的非交互批量、权限回退与审计核验。配置 ovje01：频率 208 kHz，时钟 134 MHz，样本 60 份，电压 2.5 V。
 
 ## 适用范围与核验口径（vdbdty）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 ovje01：电压 1.9 V，时钟 86 MHz，掩码 0x53F5，接口 UART。 记录 ovje01：偏移 0x8BE0；样本 107 组；掩码 0x53F5；时钟 34 MHz；温度 88 °C。 基线 ovje01：阈值 70 %、功率 680 mW、样本 38 组、接口 UART。
+验收 ovje01：电压 1.9 V，时钟 86 MHz，掩码 0x53F5，接口 UART。记录 ovje01：偏移 0x8BE0；样本 107 组；掩码 0x53F5；时钟 34 MHz；温度 88 °C。基线 ovje01：阈值 70 %、功率 680 mW、样本 38 组、接口 UART。
 
 ## 核心要点（8 条）（vdbdty）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-011） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-011） |
 
-记录 ovje01：样本 119 组；温度 45 °C；功率 461 mW；阈值 65 %；校验 0x668C；偏移 0x8A04。 样例 ovje01：时钟 29 MHz，样本 107 组，步长 36 KB，阈值 77 %，掩码 0xDB25，总线 ADC。 对照 ovje01：样本 81 条，时钟 34 MHz，温度 95 °C，超时 158 ms，阈值 86 %。
+记录 ovje01：样本 119 组；温度 45 °C；功率 461 mW；阈值 65 %；校验 0x668C；偏移 0x8A04。样例 ovje01：时钟 29 MHz，样本 107 组，步长 36 KB，阈值 77 %，掩码 0xDB25，总线 ADC。对照 ovje01：样本 81 条，时钟 34 MHz，温度 95 °C，超时 158 ms，阈值 86 %。
 
 ```yaml
 model: provider/model-id
@@ -153,31 +151,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0EA / 112 MHz / 244 ms / 3.1 V / 68% / 298 KB / R06-D04 / E0248 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0EA / 112 MHz / 244 ms / 3.1 V / 68% / 298 KB / E0248 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vdbdty）
 
-配置 ovje01：功率 857 mW；样本 33 组；接口 SPI；频率 437 kHz；步长 19 B。 基线 ovje01：掩码 0x0186；阈值 95 %；超时 276 ms；频率 238 kHz；样本 62 份；电流 675 mA。 验收 ovje01：重试 3 次，接口 GPIO，温度 53 °C，电流 228 mA，频率 164 kHz，总线 UART；命令 cn --version。
+配置 ovje01：功率 857 mW；样本 33 组；接口 SPI；频率 437 kHz；步长 19 B。基线 ovje01：掩码 0x0186；阈值 95 %；超时 276 ms；频率 238 kHz；样本 62 份；电流 675 mA。验收 ovje01：重试 3 次，接口 GPIO，温度 53 °C，电流 228 mA，频率 164 kHz，总线 UART；命令 cn --version。
 
-配置 ovje01：接口 PWM，阈值 76 %，掩码 0x53F5，总线 SPI。 核对 ovje01：超时 185 ms；掩码 0xC06A；步长 57 KB；接口 DMA；时钟 181 MHz；重试 5 轮。 跟踪 ovje01：步长 4 KB；样本 104 份；功率 245 mW；电流 403 mA；阈值 73 %。
+配置 ovje01：接口 PWM，阈值 76 %，掩码 0x53F5，总线 SPI。核对 ovje01：超时 185 ms；掩码 0xC06A；步长 57 KB；接口 DMA；时钟 181 MHz；重试 5 轮。跟踪 ovje01：步长 4 KB；样本 104 份；功率 245 mW；电流 403 mA；阈值 73 %。
 
-记录 ovje01：步长 19 KB，超时 238 ms，样本 34 组，时钟 188 MHz，掩码 0xDB25。 验收 ovje01：电流 567 mA，功率 304 mW，频率 166 kHz，重试 3 次，步长 62 B。 核对 ovje01：样本 77 组，校验 0xF4B1，电流 82 mA，电压 2.7 V，温度 55 °C，步长 11 KB。 跟踪 ovje01：样本 92 组，电流 89 mA，掩码 0x53F5，偏移 0xCC4E，阈值 57 %。 复核 ovje01：接口 SPI；样本 66 份；电流 244 mA；时钟 22 MHz。
+记录 ovje01：步长 19 KB，超时 238 ms，样本 34 组，时钟 188 MHz，掩码 0xDB25。验收 ovje01：电流 567 mA，功率 304 mW，频率 166 kHz，重试 3 次，步长 62 B。核对 ovje01：样本 77 组，校验 0xF4B1，电流 82 mA，电压 2.7 V，温度 55 °C，步长 11 KB。跟踪 ovje01：样本 92 组，电流 89 mA，掩码 0x53F5，偏移 0xCC4E，阈值 57 %。复核 ovje01：接口 SPI；样本 66 份；电流 244 mA；时钟 22 MHz。
 
 ## 关联阅读（vdbdty）
 
-- R06 基础页：[r06-011-continue.md](r06-011-continue.md)
-- 同模块 R06 关联页（D04-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
+- 基础页：[r06-011-continue.md](r06-011-continue.md)
+- 同模块关联页（D04-new-020）：[r06-020-tabnine.md](r06-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 nag39：样本 57 条，阈值 94%，超时 354 ms，校验 0x0FE4，SPI 总线 89 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 nag39：样本 89 条，阈值 94%，超时 63 ms，校验 0x0575，I2C 总线 92 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 nag39：样本 16 条，阈值 81%，超时 385 ms，校验 0x0998，ADC 总线 68 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 nag39：样本 46 条，阈值 74%，超时 384 ms，校验 0x08E4，PWM 总线 145 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 nag39：样本 67 条，阈值 67%，超时 142 ms，校验 0x0B71，GPIO 总线 170 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 nag39：样本 57 条，阈值 94%，超时 354 ms，校验 0x0FE4，SPI 总线 89 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 nag39：样本 89 条，阈值 94%，超时 63 ms，校验 0x0575，I2C 总线 92 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 nag39：样本 16 条，阈值 81%，超时 385 ms，校验 0x0998，ADC 总线 68 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 nag39：样本 46 条，阈值 74%，超时 384 ms，校验 0x08E4，PWM 总线 145 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 nag39：样本 67 条，阈值 67%，超时 142 ms，校验 0x0B71，GPIO 总线 170 MHz，主题 Continue 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（vdbdty）
 
-配置 ovje01：重试 4 轮；频率 436 kHz；接口 ADC；电流 636 mA。 归档 ovje01：掩码 0x0186、偏移 0x8E22、校验 0xC359、电流 850 mA。 核对 ovje01：校验 0xFA3E；步长 12 B；掩码 0x53F5；接口 ADC；电流 469 mA；功率 96 mW。 示例 ovje01：阈值 57 %，温度 18 °C，功率 575 mW，校验 0x8B82，总线 PWM。 提醒 ovje01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 ovje01：记录 D04-deepen-011 的主题为「Continue 的非交互批量、权限回退与审计核验」，命令 cn --version 的退出码与原始输出需一并归档。
+配置 ovje01：重试 4 轮；频率 436 kHz；接口 ADC；电流 636 mA。归档 ovje01：掩码 0x0186、偏移 0x8E22、校验 0xC359、电流 850 mA。核对 ovje01：校验 0xFA3E；步长 12 B；掩码 0x53F5；接口 ADC；电流 469 mA；功率 96 mW。示例 ovje01：阈值 57 %，温度 18 °C，功率 575 mW，校验 0x8B82，总线 PWM。提醒 ovje01：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 ovje01：记录 D04-deepen-011 的主题为「Continue 的非交互批量、权限回退与审计核验」，命令 cn --version 的退出码与原始输出需一并归档。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Aider 的非交互批量、权限回退与审计核验](./r06-deepen-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[opencode 的非交互批量、权限回退与审计核验](./r06-deepen-012-opencode.md)

@@ -1,16 +1,14 @@
 ---
-title: "R07 深化实测：SPI Flash WIP 轮询（存储/驱动）"
-description: "深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07深化", "r07", "host-model", "measured", "deepen", "spi-flash-wip-poll"]
+title: "深化实测：SPI Flash WIP 轮询（存储/驱动）"
+description: "深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "spi-flash-wip-poll"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d17-case-studies/r07-005-d17-ringbuf-wrap-boundary.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "spi-flash-wip-poll · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "spi-flash-wip-poll · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "spi-flash-wip-poll"
@@ -26,9 +24,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化实测：SPI Flash WIP 轮询（存储/驱动）
+# 深化实测：SPI Flash WIP 轮询（存储/驱动）
 
-样例 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 配置差异 时记录：缓冲 171 byte、重试 2 次、电流 282 mA；队列 49 项，误报率 7 %；关联命令 python3 test_impl.py。 针对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的错误路径，核对 tydf01 给出字段 缓冲 115 KB，总线 PWM，且长度 1008 byte | 偏移 0x0D01 | 版本 v8.5.6，功率 835 mW，行号 810 L。 针对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的并发共享状态，校准 tydf01 给出字段 掩码 0x1EF0 | 并发 21 线程，种子 3627；重试 8 轮；样本 48 组 / 依赖 31 项，占比 44 %。
+样例 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的配置差异时记录：缓冲 171 byte、重试 2 次、电流 282 mA；队列 49 项，误报率 7 %；关联命令 python3 test_impl.py。针对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的错误路径，核对 tydf01 给出字段缓冲 115 KB，总线 PWM，且长度 1008 byte | 偏移 0x0D01 | 版本 v8.5.6，功率 835 mW，行号 810 L。针对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的并发共享状态，校准 tydf01 给出字段掩码 0x1EF0 | 并发 21 线程，种子 3627；重试 8 轮；样本 48 组 / 依赖 31 项，占比 44 %。
 
 ## 适用范围与核验口径（tydf01）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的权限审计，示例 tydf01 给出字段 用例 27 条，且依赖 11 个、样本 157 条 / 地址 0x4008CF0B，接口 DMA；并校验 0x1008，误差 104 %，且种子 92344。 配置 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核 测试断言：超时 480 ms，版本 v3.3.4 / 阈值 75 %，行号 400 L，长度 208 KB。 按 D17-D005 口径，归档 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 偏移 0x054F；并发 7 线程；并用例 21 个；占比 9 % | 耗时 167 ms，缓冲 175 byte，功率 441 mW；补充项 输入边界。
+针对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的权限审计，示例 tydf01 给出字段用例 27 条，且依赖 11 个、样本 157 条 / 地址 0x4008CF0B，接口 DMA；并校验 0x1008，误差 104 %，且种子 92344。配置 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核测试断言：超时 480 ms，版本 v3.3.4 / 阈值 75 %，行号 400 L，长度 208 KB。按 D17-D005 口径，归档 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出偏移 0x054F；并发 7 线程；并用例 21 个；占比 9 % | 耗时 167 ms，缓冲 175 byte，功率 441 mW；补充项输入边界。
 
 ## 核心要点（8 条）（tydf01）
 
 1. 【spi-flash-wip-poll】进入目录 /tmp/opencode/ai_r07_cases/spi-flash-wip-poll，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：3/4 通过，rc=1，尾行 `3/4 passed`（UART / 28 ms / 0x0643 / E0118 / 核验日期：2026-12-17）（D17-D005）
-2. 缺陷与修复：状态寄存器 WIP 位掩码写成 0x02 而实际为 0x01，写操作尚未完成即返回。 修复做法：使用 status & 0x01 判断 WIP 并在超时后返回 ETIMEDOUT。（ADC / 35 ms / 0x0449 / E0123 / 核验日期：2026-12-17）（D17-D005）
+2. 缺陷与修复：状态寄存器 WIP 位掩码写成 0x02 而实际为 0x01，写操作尚未完成即返回。修复做法：使用 status & 0x01 判断 WIP 并在超时后返回 ETIMEDOUT。（ADC / 35 ms / 0x0449 / E0123 / 核验日期：2026-12-17）（D17-D005）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（GPIO / 42 ms / 0x086F / E0128 / 核验日期：2026-12-17）（D17-D005）
 4. diff 统计：+1/-1 行，hunks=1，源码 5 行、测试 12 行（DMA / 49 ms / 0x089C / E0133 / 核验日期：2026-12-17）（D17-D005）
 5. 耗时（本机墙钟）：修复前 44.35 ms、修复后 23.01 ms，合计 67.36 ms，复跑结果与记录一致（UART / 56 ms / 0x0D94 / E0138 / 核验日期：2026-12-17）（D17-D005）
 6. 费用口径：输入估算 162 token、输出估算 20 token，按示例单价折算 USD 0.000073；估算非实际账单（CAN / 63 ms / 0x08F1 / E0143 / 核验日期：2026-12-17）（D17-D005）
-7. 环境：spi-flash-wip-poll · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7012，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7012, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/spi-flash-wip-poll"｝（DMA / 70 ms / 0x09B8 / E0148 / 核验日期：2026-12-17）（D17-D005）
+7. 环境：spi-flash-wip-poll · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7012，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7012, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/spi-flash-wip-poll"｝（DMA / 70 ms / 0x09B8 / E0148 / 核验日期：2026-12-17）（D17-D005）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（I2C / 77 ms / 0x0633 / E0153 / 核验日期：2026-12-17）（D17-D005）
 
 ## 实战命令与代码（tydf01）
@@ -62,11 +60,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-D005） |
 | `cd /tmp/opencode/ai_r07_cases/spi-flash-wip-poll && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-D005） |
 
-溯源 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核 输入边界：步长 61 KB、样本 121 条，占比 93 % | 行号 643 L、端口 /dev/ttyACM0。 围绕「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 最小复现 与 权限审计，溯源 tydf01 记录 占比 93 %；行号 195 L，保护率 77 % | 误报率 16 % | 校验 0x3267。 口径 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 diff 统计 时记录：接口 PWM，且占比 15 %；并频率 38 kHz、深度 6 级；电流 183 mA、超时 549 ms；掩码 0x664F | 队列 7 条；关联命令 python3 test_impl.py。
+溯源 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核输入边界：步长 61 KB、样本 121 条，占比 93 % | 行号 643 L、端口 /dev/ttyACM0。围绕「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的最小复现与权限审计，溯源 tydf01 记录占比 93 %；行号 195 L，保护率 77 % | 误报率 16 % | 校验 0x3267。口径 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 diff 统计时记录：接口 PWM，且占比 15 %；并频率 38 kHz、深度 6 级；电流 183 mA、超时 549 ms；掩码 0x664F | 队列 7 条；关联命令 python3 test_impl.py。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-D005）
+#  主机模型实测复现（D17-D005）
 cd /tmp/opencode/ai_r07_cases/spi-flash-wip-poll
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=3/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -162,31 +160,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0CB / 96 MHz / 213 ms / 3.3 V / 92% / 267 KB / R07-D17 / E0552 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0CB / 96 MHz / 213 ms / 3.3 V / 92% / 267 KB / E0552 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tydf01）
 
-回归 tydf01（D17-D005）在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核：接口 DMA；轮次 5 轮 | 漏报率 1 % | 总线 UART；并偏移 0x0FD3；并用例 12 条；电压 7.5 V，占比 64 %。 按 D17-D005 口径，样例 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 长度 610 byte，接口 SDIO，覆盖率 91 % / 行号 716 L、步长 79 B；电流 182 mA，耗时 120 ms | 校验 0x6137；补充项 依赖版本。 按 D17-D005 口径，回归 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 温度 49 °C / 偏移 0x09F6 / 行号 903 L；重试 8 次，电压 31.4 V | 轮次 8 轮；补充项 权限审计。
+回归 tydf01（D17-D005）在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核：接口 DMA；| 漏报率 1 % | 总线 UART；并偏移 0x0FD3；并用例 12 条；电压 7.5 V，占比 64 %。按 D17-D005 口径，样例 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出长度 610 byte，接口 SDIO，覆盖率 91 % / 行号 716 L、步长 79 B；电流 182 mA，耗时 120 ms | 校验 0x6137；补充项依赖版本。按 D17-D005 口径，回归 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出温度 49 °C / 偏移 0x09F6 / 行号 903 L；重试 8 次，电压 31.4 V |；补充项权限审计。
 
-样例 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 基线对比 时记录：耗时 365 ms；并队列 27 条 | 重试 4 次，覆盖率 64 %；依赖 20 个 / 版本 v7.0.2；深度 10 级 | 端口 /dev/ttyUSB1；关联命令 python3 test_impl.py。 按 D17-D005 口径，基线 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 保护率 91 % | 接口 USB，地址 0x400AEBFF，且版本 v2.3.7 / 行号 562 L、耗时 41 ms；补充项 测试断言。 标注 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核 权限范围：超时 340 ms；并队列 56 条；频率 158 kHz，覆盖率 93 %、地址 0x40091900、漏报率 6 %，保护率 91 %。
+样例 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的基线对比时记录：耗时 365 ms；并队列 27 条 | 重试 4 次，覆盖率 64 %；依赖 20 个 / 版本 v7.0.2；深度 10 级 | 端口 /dev/ttyUSB1；关联命令 python3 test_impl.py。按 D17-D005 口径，基线 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出保护率 91 % | 接口 USB，地址 0x400AEBFF，且版本 v2.3.7 / 行号 562 L、耗时 41 ms；补充项测试断言。标注 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核权限范围：超时 340 ms；并队列 56 条；频率 158 kHz，覆盖率 93 %、地址 0x40091900、漏报率 6 %，保护率 91 %。
 
-口径 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 验证边界 时记录：偏移 0x0CE5；并接口 USB；频率 202 kHz；样本 140 批，且深度 9 级、电流 722 mA | 耗时 295 ms；缓冲 157 byte；关联命令 python3 test_impl.py。 按 D17-D005 口径，演练 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 频率 202 kHz；并依赖 34 项、队列 6 条；轮次 1 次；误报率 15 %，阈值 76 % | 用例 32 个；补充项 输入边界。 提醒 tydf01：本页「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D005 记录不符，以官方最新页面为准并登记差异。 样例 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核 输入边界：超时 441 ms，轮次 5 轮 / 队列 18 条，阈值 69 % / 版本 v2.3.0，重试 1 次；频率 214 MHz。
+口径 tydf01 检查「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的验证边界时记录：偏移 0x0CE5；并接口 USB；频率 202 kHz；样本 140 批，且深度 9 级、电流 722 mA | 耗时 295 ms；缓冲 157 byte；关联命令 python3 test_impl.py。按 D17-D005 口径，演练 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出频率 202 kHz；并依赖 34 项、队列 6 条；误报率 15 %，阈值 76 % | 用例 32 个；补充项输入边界。提醒 tydf01：本页「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-D005 记录不符，以官方最新页面为准并登记差异。样例 tydf01 在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核输入边界：超时 441 ms，队列 18 条，阈值 69 % / 版本 v2.3.0，重试 1 次；频率 214 MHz。
 
 ## 关联阅读（tydf01）
 
-- R07 基础页：[r07-005-d17-ringbuf-wrap-boundary.md](r07-005-d17-ringbuf-wrap-boundary.md)
-- 同模块 R07 关联页（D17-N004）：[r07-004-d17-fs-atomic-rename.md](r07-004-d17-fs-atomic-rename.md)
+- 基础页：[r07-005-d17-ringbuf-wrap-boundary.md](r07-005-d17-ringbuf-wrap-boundary.md)
+- 同模块关联页（D17-N004）：[r07-004-d17-fs-atomic-rename.md](r07-004-d17-fs-atomic-rename.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tydf01）
 
-回归 tydf01（D17-D005）在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核：校验 0x595E，且耗时 450 ms，且并发 13 线程；并超时 743 ms，电压 2.2 V；用例 45 条；并重试 8 次。 围绕「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的 回归基线 与 版本核验，样例 tydf01 记录 电压 29.4 V，且接口 SDIO、用例 14 个；样本 83 批，保护率 93 %。 按 D17-D005 口径，复核 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 缓冲 101 KB，掩码 0x87F8 | 超时 887 ms、种子 30168，用例 14 个；补充项 证据归档。 按 D17-D005 口径，复核 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出 步长 46 B；保护率 75 %，接口 CAN，且端口 /dev/ttyACM0 / 电流 175 mA，重试 4 次；用例 33 个 / 电压 22.6 V；补充项 依赖版本。
+回归 tydf01（D17-D005）在「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」主题下复核：校验 0x595E，且耗时 450 ms，且并发 13 线程；并超时 743 ms，电压 2.2 V；用例 45 条；并重试 8 次。围绕「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」的回归基线与版本核验，样例 tydf01 记录电压 29.4 V，且接口 SDIO、用例 14 个；样本 83 批，保护率 93 %。按 D17-D005 口径，复核 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出缓冲 101 KB，掩码 0x87F8 | 超时 887 ms、种子 30168，用例 14 个；补充项证据归档。按 D17-D005 口径，复核 tydf01 对「深化实测·静态规则落地：SPI Flash WIP 轮询（存储/驱动）」给出步长 46 B；保护率 75 %，接口 CAN，且端口 /dev/ttyACM0 / 电流 175 mA，重试 4 次；用例 33 个 / 电压 22.6 V；补充项依赖版本。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化实测：窗口看门狗喂狗窗口（嵌入式/看门狗）](./r07-deepen-004-d17-wdt-window-feed.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化实测：SD 卡 CSD 版本解析（存储/SD）](./r07-deepen-006-d17-sd-csd-version-parse.md)

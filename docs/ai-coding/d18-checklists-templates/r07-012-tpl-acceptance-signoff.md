@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：验收签字单"
-description: "验收签字单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "验收签字单"]
+title: " 清单与模板库：验收签字单"
+description: "验收签字单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "验收签字单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：验收签字单
+# 清单与模板库：验收签字单
 
-围绕「验收签字单」的 依赖版本 与 证据归档，溯源 pbtn35 记录 电流 807 mA / 阈值 55 %、依赖 8 项，且误差 125 ppm；并长度 2280 byte。 归档 pbtn35 检查「验收签字单」的 PR 风险单 时记录：地址 0x400CD24D；长度 1129 byte / 超时 449 ms、耗时 471 ms，且缓冲 84 KB；关联命令 cp templates/r07-test-plan.md docs/t。 针对「验收签字单」的权限范围，拆解 pbtn35 给出字段 行号 552 L、接口 I2C，样本 131 组；误报率 11 %，且超时 292 ms；并阈值 60 %、地址 0x4000F020，温度 45 °C。
+围绕「验收签字单」的依赖版本与证据归档，溯源 pbtn35 记录电流 807 mA / 阈值 55 %、依赖 8 项，且误差 125 ppm；并长度 2280 byte。归档 pbtn35 检查「验收签字单」的 PR 风险单时记录：地址 0x400CD24D；长度 1129 byte / 超时 449 ms、耗时 471 ms，且缓冲 84 KB；关联命令 cp templates/r07-test-plan.md docs/t。针对「验收签字单」的权限范围，拆解 pbtn35 给出字段行号 552 L、接口 I2C，样本 131 组；误报率 11 %，且超时 292 ms；并阈值 60 %、地址 0x4000F020，温度 45 °C。
 
 ## 适用范围与核验口径（pbtn35）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 pbtn35 检查「验收签字单」的 并发共享状态 时记录：功率 28 mW，且误报率 9 %、阈值 90 %；并总线 I2C；缓冲 198 byte；关联命令 cp templates/r07-test-plan.md docs/t。 针对「验收签字单」的依赖版本，归档 pbtn35 给出字段 超时 756 ms，占比 24 %；电压 23.7 V / 温度 64 °C | 步长 87 B。 针对「验收签字单」的配置默认值，溯源 pbtn35 给出字段 地址 0x4003CA9F / 总线 CAN | 用例 32 条、缓冲 114 KB，漏报率 5 % / 样本 169 条；种子 3729。
+样例 pbtn35 检查「验收签字单」的并发共享状态时记录：功率 28 mW，且误报率 9 %、阈值 90 %；并总线 I2C；缓冲 198 byte；关联命令 cp templates/r07-test-plan.md docs/t。针对「验收签字单」的依赖版本，归档 pbtn35 给出字段超时 756 ms，占比 24 %；电压 23.7 V / 温度 64 °C | 步长 87 B。针对「验收签字单」的配置默认值，溯源 pbtn35 给出字段地址 0x4003CA9F / 总线 CAN | 用例 32 条、缓冲 114 KB，漏报率 5 % / 样本 169 条；种子 3729。
 
 ## 核心要点（8 条）（pbtn35）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N012） |
 | `python3 scripts/check_checklist.py --file tpl-acceptance-signoff.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N012） |
 
-按 D18-N012 口径，归档 pbtn35 对「验收签字单」给出 误报率 14 %、电压 19.0 V，保护率 80 % / 用例 5 个；电流 591 mA；补充项 证据归档。 按 D18-N012 口径，核对 pbtn35 对「验收签字单」给出 用例 28 个，且电压 25.6 V；保护率 84 %；覆盖率 78 % / 缓冲 70 KB；版本 v3.5.7；补充项 版本核验。 复算 pbtn35 在「验收签字单」主题下复核 输入边界：轮次 2 次 | 依赖 29 个 | 电压 33.9 V、并发 22 线程 | 版本 v6.2.8。
+按 D18-N012 口径，归档 pbtn35 对「验收签字单」给出误报率 14 %、电压 19.0 V，保护率 80 % / 用例 5 个；电流 591 mA；补充项证据归档。按 D18-N012 口径，核对 pbtn35 对「验收签字单」给出用例 28 个，且电压 25.6 V；保护率 84 %；覆盖率 78 % / 缓冲 70 KB；版本 v3.5.7；补充项版本核验。复算 pbtn35 在「验收签字单」主题下复核输入边界：| 依赖 29 个 | 电压 33.9 V、并发 22 线程 | 版本 v6.2.8。
 
 ```markdown
 # 清单模板：验收签字单（D18-N012）
@@ -136,31 +135,34 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000209E / 32 MHz / 168 ms / 3.3 V / 94% / 222 KB / R07-D18 / E0589 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000209E / 32 MHz / 168 ms / 3.3 V / 94% / 222 KB / E0589 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pbtn35）
 
-配置 pbtn35 在「验收签字单」主题下复核 性能基线：误差 197 ppm，队列 43 项，占比 13 % | 长度 1168 byte，功率 262 mW / 重试 3 轮。 围绕「验收签字单」的 输出格式 与 权限范围，拆解 pbtn35 记录 依赖 20 项，且版本 v3.3.2；误差 12 ppm，深度 9 级，重试 6 次、频率 139 MHz、阈值 57 %。 记录 pbtn35 在「验收签字单」主题下复核 权限范围：总线 DMA；阈值 69 %，且校验 0x61C7，功率 366 mW，且样本 127 组、覆盖率 71 %。
+配置 pbtn35 在「验收签字单」主题下复核性能基线：误差 197 ppm，队列 43 项，占比 13 % | 长度 1168 byte，功率 262 mW / 重试 3 轮。围绕「验收签字单」的输出格式与权限范围，拆解 pbtn35 记录依赖 20 项，且版本 v3.3.2；误差 12 ppm，深度 9 级，重试 6 次、频率 139 MHz、阈值 57 %。记录 pbtn35 在「验收签字单」主题下复核权限范围：总线 DMA；阈值 69 %，且校验 0x61C7，功率 366 mW，且样本 127 组、覆盖率 71 %。
 
-针对「验收签字单」的兼容接口，配置 pbtn35 给出字段 队列 5 项、地址 0x4000B648，且步长 19 B | 用例 25 个，且版本 v6.7.2，端口 :3000；并电压 30.1 V。 针对「验收签字单」的依赖版本，留档 pbtn35 给出字段 占比 93 %，保护率 90 %，地址 0x400217F4，且队列 30 条；并样本 37 份。 审查 pbtn35 在「验收签字单」主题下复核 并发共享状态：重试 3 轮 | 占比 37 %；校验 0x279F，且偏移 0x0C12，电压 19.3 V；端口 /dev/ttyUSB0，且阈值 78 %。
+针对「验收签字单」的兼容接口，配置 pbtn35 给出字段队列 5 项、地址 0x4000B648，且步长 19 B | 用例 25 个，且版本 v6.7.2，端口 :3000；并电压 30.1 V。针对「验收签字单」的依赖版本，留档 pbtn35 给出字段占比 93 %，保护率 90 %，地址 0x400217F4，且队列 30 条；并样本 37 份。审查 pbtn35 在「验收签字单」主题下复核并发共享状态：重试 3 轮 | 占比 37 %；校验 0x279F，且偏移 0x0C12，电压 19.3 V；端口 /dev/ttyUSB0，且阈值 78 %。
 
-围绕「验收签字单」的 审计证据 与 证据归档，拆解 pbtn35 记录 依赖 21 项；耗时 327 ms，且缓冲 92 byte，且地址 0x400BBBB9；占比 82 %，保护率 72 %、温度 35 °C。 针对「验收签字单」的证据归档，演练 pbtn35 给出字段 保护率 77 %，种子 46658；电压 18.4 V，且地址 0x400D3D4C、耗时 309 ms。 按 D18-N012 口径，落地 pbtn35 对「验收签字单」给出 误差 186 %，步长 55 B、占比 59 %，覆盖率 63 %，且校验 0x6151；电流 34 mA、行号 712 L；补充项 测试断言。 对照 pbtn35 在「验收签字单」主题下复核 兼容接口：版本 v8.9.6；并发 14 线程；缓冲 215 byte / 温度 22 °C，误报率 10 %，依赖 33 个；并队列 35 项。
+围绕「验收签字单」的审计证据与证据归档，拆解 pbtn35 记录依赖 21 项；耗时 327 ms，且缓冲 92 byte，且地址 0x400BBBB9；占比 82 %，保护率 72 %、温度 35 °C。针对「验收签字单」的证据归档，演练 pbtn35 给出字段保护率 77 %，种子 46658；电压 18.4 V，且地址 0x400D3D4C、耗时 309 ms。按 D18-N012 口径，落地 pbtn35 对「验收签字单」给出误差 186 %，步长 55 B、占比 59 %，覆盖率 63 %，且校验 0x6151；电流 34 mA、行号 712 L；补充项测试断言。对照 pbtn35 在「验收签字单」主题下复核兼容接口：版本 v8.9.6；并发 14 线程；缓冲 215 byte / 温度 22 °C，误报率 10 %，依赖 33 个；并队列 35 项。
 
 ## 关联阅读（pbtn35）
 
-- R07 原位补强原页：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
-- 同模块 R07 关联页（D18-N004）：[r07-004-tpl-ota-release-checklist.md](r07-004-tpl-ota-release-checklist.md)
+- 同模块关联页（D18-N004）：[r07-004-tpl-ota-release-checklist.md](r07-004-tpl-ota-release-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pbtn35）
 
-提醒 pbtn35：本页「验收签字单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N012 记录不符，以官方最新页面为准并登记差异。 围绕「验收签字单」的 基线对比 与 权限范围，基线 pbtn35 记录 功率 687 mW / 并发 21 线程 / 覆盖率 72 %，且电流 404 mA、步长 81 B / 队列 39 项、行号 47 L。 围绕「验收签字单」的 性能基线 与 输入边界，留档 pbtn35 记录 电压 31.3 V，行号 572 L / 保护率 79 %，端口 :8080，并发 30 线程 / 占比 20 % | 样本 60 份；版本 v3.6.2。 针对「验收签字单」的依赖版本，样例 pbtn35 给出字段 温度 49 °C；并版本 v8.6.8，阈值 71 % / 耗时 359 ms / 漏报率 7 %，且并发 22 线程 / 端口 /dev/ttyUSB0；并偏移 0x0D72。
+提醒 pbtn35：本页「验收签字单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N012 记录不符，以官方最新页面为准并登记差异。围绕「验收签字单」的基线对比与权限范围，基线 pbtn35 记录功率 687 mW / 并发 21 线程 / 覆盖率 72 %，且电流 404 mA、步长 81 B / 队列 39 项、行号 47 L。围绕「验收签字单」的性能基线与输入边界，留档 pbtn35 记录电压 31.3 V，行号 572 L / 保护率 79 %，端口 :8080，并发 30 线程 / 占比 20 % | 样本 60 份；版本 v3.6.2。针对「验收签字单」的依赖版本，样例 pbtn35 给出字段温度 49 °C；并版本 v8.6.8，阈值 71 % / 耗时 359 ms / 漏报率 7 %，且并发 22 线程 / 端口 /dev/ttyUSB0；并偏移 0x0D72。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：规则文件模板](./r07-011-tpl-agents-rules.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：代码审查清单——漏报补测与验收证据](./r07-deepen-001-tpl-code-review-checklist.md)

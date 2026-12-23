@@ -1,9 +1,8 @@
 ---
-title: "嵌入式 HAL mock、HIL 与协议测试：优先级天花板 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
-description: "嵌入式 HAL mock、HIL 与协议测试：优先级天花板：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "embedded", "priority"]
+title: "嵌入式 HAL mock、HIL 与协议测试：优先级天花板的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
+description: "嵌入式 HAL mock、HIL 与协议测试：优先级天花板：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "priority"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 嵌入式 HAL mock、HIL 与协议测试：优先级天花板 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
+# 嵌入式 HAL mock、HIL 与协议测试：优先级天花板的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
 
-归档 gcws96：超时 295 ms、电压 1.8 V、阈值 91 %、偏移 0x1A51、总线 I2C、电流 282 mA。 样例 gcws96：步长 5 KB、电压 3.5 V、重试 5 轮、掩码 0x8CA1、接口 DMA；主题 嵌入式 HAL mock、HIL 与协议测试：优先级天花板。 记录 gcws96：总线 UART；电流 849 mA；校验 0xE20E；阈值 75 %；频率 337 kHz；步长 62 KB。
+归档 gcws96：超时 295 ms、电压 1.8 V、阈值 91 %、偏移 0x1A51、总线 I2C、电流 282 mA。样例 gcws96：步长 5 KB、电压 3.5 V、重试 5 轮、掩码 0x8CA1、接口 DMA；主题嵌入式 HAL mock、HIL 与协议测试：优先级天花板。记录 gcws96：总线 UART；电流 849 mA；校验 0xE20E；阈值 75 %；频率 337 kHz；步长 62 KB。
 
 ## 适用范围与核验口径（ppkqeh）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 gcws96：温度 62 °C，功率 470 mW，总线 ADC，样本 106 条，步长 30 B，阈值 64 %。 配置 gcws96：阈值 59 %、频率 626 kHz、功率 127 mW、偏移 0x1A51、电压 3.0 V、电流 346 mA。 核对 gcws96：电压 2.5 V；超时 261 ms；总线 DMA；温度 36 °C；时钟 225 MHz。
+配置 gcws96：温度 62 °C，功率 470 mW，总线 ADC，样本 106 条，步长 30 B，阈值 64 %。配置 gcws96：阈值 59 %、频率 626 kHz、功率 127 mW、偏移 0x1A51、电压 3.0 V、电流 346 mA。核对 gcws96：电压 2.5 V；超时 261 ms；总线 DMA；温度 36 °C；时钟 225 MHz。
 
 ## 核心要点（8 条）（ppkqeh）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k priority_ceiling` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-109） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-109） |
 
-跟踪 gcws96：接口 CAN；步长 31 KB；校验 0xE20E；电压 2.4 V。 跟踪 gcws96：电流 499 mA，总线 UART，重试 8 次，频率 547 kHz，掩码 0x47CE。 复核 gcws96：总线 DMA，频率 316 kHz，样本 18 组，接口 CAN，校验 0xCA58，电压 1.8 V。
+跟踪 gcws96：接口 CAN；步长 31 KB；校验 0xE20E；电压 2.4 V。跟踪 gcws96：电流 499 mA，总线 UART，重试 8 次，频率 547 kHz，掩码 0x47CE。复核 gcws96：总线 DMA，频率 316 kHz，样本 18 组，接口 CAN，校验 0xCA58，电压 1.8 V。
 
 ```c
 #include <stdint.h>
@@ -96,7 +95,7 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.70 --report reports/
 
 ## 可核验事实清单（10 条）（ppkqeh）
 
-- **事实 1：** 记录 D06-new-109：优先级天花板 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --embedded-services esp,idf --target esp32s3 -q`（0x0AD7 / 47 ms / 1.8 V / DMA / E0118 / 核验日期：2026-12-17）（D06-new-109）
+- **事实 1：** 记录 D06-new-109：优先级天花板使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --embedded-services esp,idf --target esp32s3 -q`（0x0AD7 / 47 ms / 1.8 V / DMA / E0118 / 核验日期：2026-12-17）（D06-new-109）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「优先级天花板」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x009E / 60 ms / 1.9 V / DMA / E0121 / 核验日期：2026-12-17）（D06-new-109）
 - **事实 3：** 失败模式：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x0F1F / 73 ms / 2.0 V / PWM / E0124 / 核验日期：2026-12-17）（D06-new-109）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x082C / 86 ms / 2.1 V / DMA / E0127 / 核验日期：2026-12-17）（D06-new-109）
@@ -144,31 +143,34 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.70 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 76% / 285 KB / R06-D06 / E0816 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 76% / 285 KB / E0816 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ppkqeh）
 
-归档 gcws96：电流 749 mA，温度 54 °C，接口 PWM，总线 I2C，时钟 150 MHz，样本 99 份。 配置 gcws96：阈值 61 %，超时 451 ms，总线 CAN，时钟 86 MHz。 核对 gcws96：接口 SPI、步长 10 B、校验 0xE20E、功率 742 mW、掩码 0x47CE；命令 pytest --embedded-services esp,idf --target esp32s。
+归档 gcws96：电流 749 mA，温度 54 °C，接口 PWM，总线 I2C，时钟 150 MHz，样本 99 份。配置 gcws96：阈值 61 %，超时 451 ms，总线 CAN，时钟 86 MHz。核对 gcws96：接口 SPI、步长 10 B、校验 0xE20E、功率 742 mW、掩码 0x47CE；命令 pytest --embedded-services esp,idf --target esp32s。
 
-样例 gcws96：阈值 56 %；时钟 234 MHz；接口 CAN；电压 2.5 V；重试 3 轮。 示例 gcws96：总线 ADC；电流 487 mA；时钟 71 MHz；功率 864 mW。 口径 gcws96：电压 2.9 V，温度 88 °C，步长 41 KB，阈值 87 %。
+样例 gcws96：阈值 56 %；时钟 234 MHz；接口 CAN；电压 2.5 V；重试 3 轮。示例 gcws96：总线 ADC；电流 487 mA；时钟 71 MHz；功率 864 mW。口径 gcws96：电压 2.9 V，温度 88 °C，步长 41 KB，阈值 87 %。
 
-核对 gcws96：重试 3 次、步长 18 KB、掩码 0x2DB9、偏移 0x1A51、校验 0xCA58、温度 90 °C。 对照 gcws96：超时 305 ms；频率 637 kHz；时钟 216 MHz；电压 2.0 V；掩码 0x47CE；偏移 0x6ED9。 样例 gcws96：电压 3.0 V；偏移 0x8E24；时钟 18 MHz；接口 PWM；超时 487 ms。 复核 gcws96：时钟 13 MHz、电压 2.7 V、阈值 69 %、总线 CAN。 口径 gcws96：偏移 0x257B，重试 1 轮，超时 351 ms，频率 165 kHz，温度 26 °C，步长 13 KB。
+核对 gcws96：重试 3 次、步长 18 KB、掩码 0x2DB9、偏移 0x1A51、校验 0xCA58、温度 90 °C。对照 gcws96：超时 305 ms；频率 637 kHz；时钟 216 MHz；电压 2.0 V；掩码 0x47CE；偏移 0x6ED9。样例 gcws96：电压 3.0 V；偏移 0x8E24；时钟 18 MHz；接口 PWM；超时 487 ms。复核 gcws96：时钟 13 MHz、电压 2.7 V、阈值 69 %、总线 CAN。口径 gcws96：偏移 0x257B，重试 1 轮，超时 351 ms，频率 165 kHz，温度 26 °C，步长 13 KB。
 
 ## 关联阅读（ppkqeh）
 
-- R06 原位补强原页：[r01-deepen-002-hal-mock.md](r01-deepen-002-hal-mock.md)
-- 同模块 R06 关联页（D06-new-101）：[r06-101-d06-embedded-hal-mock.md](r06-101-d06-embedded-hal-mock.md)
+- 同模块关联页（D06-new-101）：[r06-101-d06-embedded-hal-mock.md](r06-101-d06-embedded-hal-mock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 tcb44：样本 22 条，阈值 61%，超时 129 ms，校验 0x0C74，GPIO 总线 151 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：优先级天花板，核验日期 2026-12-17。 记录 tcb44：样本 84 条，阈值 66%，超时 288 ms，校验 0x0FD3，UART 总线 100 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：优先级天花板，核验日期 2026-12-17。
+记录 tcb44：样本 22 条，阈值 61%，超时 129 ms，校验 0x0C74，GPIO 总线 151 MHz，主题嵌入式 HAL mock、HIL 与协议测试：优先级天花板，核验日期 2026-12-17。记录 tcb44：样本 84 条，阈值 66%，超时 288 ms，校验 0x0FD3，UART 总线 100 MHz，主题嵌入式 HAL mock、HIL 与协议测试：优先级天花板，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ppkqeh）
 
-跟踪 gcws96：电流 323 mA；偏移 0x8E24；超时 120 ms；步长 62 KB；样本 24 组；接口 SPI。 示例 gcws96：频率 340 kHz，电流 601 mA，超时 525 ms，校验 0xEE98，温度 56 °C，功率 268 mW。 口径 gcws96：接口 I2C，偏移 0x8E24，阈值 71 %，电压 2.8 V。 核对 gcws96：超时 507 ms；温度 50 °C；重试 7 次；校验 0xEE98。 提醒 gcws96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：优先级天花板」记录不符以官方最新页面为准。 核对 gcws96：记录 D06-new-109 的主题为「嵌入式 HAL mock、HIL 与协议测试：优先级天花板」，命令 pytest --embedded-services esp,idf --target esp32s3 -q 的退出码与原始输出需一并归档。
+跟踪 gcws96：电流 323 mA；偏移 0x8E24；超时 120 ms；步长 62 KB；样本 24 组；接口 SPI。示例 gcws96：频率 340 kHz，电流 601 mA，超时 525 ms，校验 0xEE98，温度 56 °C，功率 268 mW。口径 gcws96：接口 I2C，偏移 0x8E24，阈值 71 %，电压 2.8 V。核对 gcws96：超时 507 ms；温度 50 °C；重试 7 次；校验 0xEE98。提醒 gcws96：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：优先级天花板」记录不符以官方最新页面为准。核对 gcws96：记录 D06-new-109 的主题为「嵌入式 HAL mock、HIL 与协议测试：优先级天花板」，命令 pytest --embedded-services esp,idf --target esp32s3 -q 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量的寄存器位域、DMA/定时器、R](./r06-108-d06-embedded-frame-vectors.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁的寄存器位域](./r06-110-d06-embedded-ci-junit-gate.md)

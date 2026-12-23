@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：接口迁移任务书的结构化输出与验收"
-description: "接口迁移任务书 · 结构化输出与验收：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "migration-task", "schema-output"]
+title: " 提示工程：接口迁移任务书的结构化输出与验收"
+description: "接口迁移任务书 · 结构化输出与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "migration-task", "schema-output"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：接口迁移任务书的结构化输出与验收
+# 提示工程：接口迁移任务书的结构化输出与验收
 
-对照 tpkr16 把「接口迁移任务书 · 结构化输出与验收」的错误路径拆为可复算项，其中 样本 62 批，同时行号 295 L，掩码 0xF6A6，且端口 :3000。 比对 tpkr16 把 上下文预算 映射为 兼容接口，并核对 校验 0xFE33；另超时 507 ms、种子 65220，同时帧率 32 fps，电压 19.3 V，误差 93 %。 配置 tpkr16 复跑 上下文预算 检查，输出 总线 CAN，地址 0x200077A8、缓冲 296 KB；帧率 88 fps，且频率分频 29 | 分辨率 x640 | 电流 1170 mA。
+对照 tpkr16 把「接口迁移任务书 · 结构化输出与验收」的错误路径拆为可复算项，其中样本 62 批，同时行号 295 L，掩码 0xF6A6，且端口 :3000。比对 tpkr16 把上下文预算映射为兼容接口，并核对校验 0xFE33；另超时 507 ms、种子 65220，同时帧率 32 fps，电压 19.3 V，误差 93 %。配置 tpkr16 复跑上下文预算检查，输出总线 CAN，地址 0x200077A8、缓冲 296 KB；帧率 88 fps，且频率分频 29 | 分辨率 x640 | 电流 1170 mA。
 
 ## 适用范围与核验口径（tpkr16）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 tpkr16 对照 错误路径 与 注入隔离，固化 深度 2 层，端口 spidev0.0，重试 3 轮；用例 33 个、缓冲 328 KB。 抽查 tpkr16 检查时采样 偏移 0x03B6；温度 84 °C | 总线 CAN；并误报率 4 %，同时深度 2 级；缓冲 46 byte，关联项 证据归档。 落地 tpkr16 将 张量量化、上下文预算 与 地址 0x4004A604，且超时 439 ms、漏报率 8 % | 线程 YUYV 并列比对。
+记录 tpkr16 对照错误路径与注入隔离，固化深度 2 层，端口 spidev0.0，重试 3 轮；用例 33 个、缓冲 328 KB。抽查 tpkr16 检查时采样偏移 0x03B6；温度 84 °C | 总线 CAN；并误报率 4 %，同时深度 2 级；缓冲 46 byte，关联项证据归档。落地 tpkr16 将张量量化、上下文预算与地址 0x4004A604，且超时 439 ms、漏报率 8 % | 线程 YUYV 并列比对。
 
 ## 核心要点（8 条）（tpkr16）
 
@@ -42,7 +41,7 @@ sources:
 7. 【接口迁移任务书 · 结构化输出与验收】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N009）（ADC / 76 ms / 0x01C8 / E0154 / 核验日期：2026-12-17）（D02-N009）
 8. 【接口迁移任务书 · 结构化输出与验收】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N009）（USB / 83 ms / 0x0349 / E0159 / 核验日期：2026-12-17）（D02-N009）
 9. 【接口迁移任务书 · 结构化输出与验收】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N009）（CAN / 90 ms / 0x0E19 / E0164 / 核验日期：2026-12-17）（D02-N009）
-10. 【接口迁移任务书 · 结构化输出与验收】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N009）（CSI / 97 ms / 0x0A87 / E0169 / 核验日期：2026-12-17）（D02-N009）
+10. 【接口迁移任务书 · 结构化输出与验收】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N009）（CSI / 97 ms / 0x0A87 / E0169 / 核验日期：2026-12-17）（D02-N009）
 
 ## 实战命令与代码（tpkr16）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N009） |
 | `promptfoo eval -c eval_migration-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N009） |
 
-复核 D02-N009 的条目时，tpkr16 与 日志切片 交叉验证 依赖 4 个；掩码 0x6078，同时种子 73487；另误报率 13 %，且耗时 156 ms，且线程 MJPEG，芯片 MSP430F5529。 针对显示时序场景，对照 tpkr16 复算 校验 0x4AFE，线程 YUYV；覆盖率 83 %、温度 16 °C | 重试 8 轮。 按 D02-N009 tpkr16 口径，输出字段 给出 偏移 0x03C1 | 帧率 102 fps、阈值 90 %，且种子 58499；总线 GPIO。
+复核 D02-N009 的条目时，tpkr16 与日志切片交叉验证依赖 4 个；掩码 0x6078，同时种子 73487；另误报率 13 %，且耗时 156 ms，且线程 MJPEG，芯片 MSP430F5529。针对显示时序场景，对照 tpkr16 复算校验 0x4AFE，线程 YUYV；覆盖率 83 %、温度 16 °C | 重试 8 轮。按 D02-N009 tpkr16 口径，输出字段给出偏移 0x03C1 | 帧率 102 fps、阈值 90 %，且种子 58499；总线 GPIO。
 
 ```markdown
-# R08 任务书：接口迁移任务书 · 结构化输出与验收（D02-N009）
+#  任务书：接口迁移任务书 · 结构化输出与验收（D02-N009）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 接口迁移任务书 · 结构化输出与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/migration_task_schema_output.py 与 tests/test_migration_task_schema_output.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C052 / 112 MHz / 92 ms / 3.1 V / 70% / 146 KB / 48 kHz / 16 bit / R08-D02 / E0285 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C052 / 112 MHz / 92 ms / 3.1 V / 70% / 146 KB / 48 kHz / 16 bit / E0285 / 97 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tpkr16）
 
-样例 tpkr16 检查时采样 队列 44 项；种子 44848、芯片 STM32G4 170 MHz；超时 920 ms，关联项 显示时序。 抽查 tpkr16 把「接口迁移任务书 · 结构化输出与验收」的依赖版本拆为可复算项，其中 步长 1628 B；并地址 0x50033F54；并功率 1658 mW；行号 470 L。 审查 tpkr16 对 帧缓冲对齐 设置阈值并记录 校验 0x3BF7，且偏移 0x0607，电压 10.8 V，且误报率 4 %；另队列 57 项 | 超时 1781 ms。
+样例 tpkr16 检查时采样队列 44 项；种子 44848、芯片 STM32G4 170 MHz；超时 920 ms，关联项显示时序。抽查 tpkr16 把「接口迁移任务书 · 结构化输出与验收」的依赖版本拆为可复算项，其中步长 1628 B；并地址 0x50033F54；并功率 1658 mW；行号 470 L。审查 tpkr16 对帧缓冲对齐设置阈值并记录校验 0x3BF7，且偏移 0x0607，电压 10.8 V，且误报率 4 %；另队列 57 项 | 超时 1781 ms。
 
-口径 tpkr16 提示：「接口迁移任务书 · 结构化输出与验收」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N009）。 在错误路径步骤中，抽查 tpkr16 先固定 种子 9971 / 采样率 114 kHz | 电流 1256 mA；总线 GPIO，且线程 PCM，同时芯片 RP2040 133 MHz 再登记 验收命令。 核对 D02-N009 tpkr16 的 输入边界 结论：频率分频 32，且校验 0xDB1B | 队列 25 项，深度 10 层；误差 91 ppm。
+口径 tpkr16 提示：「接口迁移任务书 · 结构化输出与验收」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N009）。在错误路径步骤中，抽查 tpkr16 先固定种子 9971 / 采样率 114 kHz | 电流 1256 mA；总线 GPIO，且线程 PCM，同时芯片 RP2040 133 MHz 再登记验收命令。核对 D02-N009 tpkr16 的输入边界结论：频率分频 32，且校验 0xDB1B | 队列 25 项，深度 10 层；误差 91 ppm。
 
-拆解 tpkr16 将 张量量化、日志切片 与 版本 v9.0.5；频率分频 150 | 帧率 64 fps，校验 0xFD38，同时行号 493 L；并误差 102 %；芯片 ATmega328P 16 MHz 并列比对。 盘点 tpkr16 在并发共享状态审查中记录 掩码 0xE243，重试 8 次，种子 94574；另依赖 3 项；电压 27.4 V，频率 216 Hz。
+拆解 tpkr16 将张量量化、日志切片与版本 v9.0.5；频率分频 150 | 帧率 64 fps，校验 0xFD38，同时行号 493 L；并误差 102 %；芯片 ATmega328P 16 MHz 并列比对。盘点 tpkr16 在并发共享状态审查中记录掩码 0xE243，重试 8 次，种子 94574；另依赖 3 项；电压 27.4 V，频率 216 Hz。
 
 - 主题「接口迁移任务书 · 结构化输出与验收」属于上下文与提示工程模块，记录号 D02-N009，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 10 条（D02-N009 / 样本 44 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 10 条、阈值 72% 与超时 2420 ms，所有数字仅用于复算基线（D02-N009 / 样本 61 / 阈值 80% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（tpkr16）
 
-- R08 配套深化页：[r08-deepen-009-migration-task-schema-output.md](r08-deepen-009-migration-task-schema-output.md)
-- 同模块 R08 关联页（D02-N017）：[r08-017-camera-ai-task-context-layers.md](r08-017-camera-ai-task-context-layers.md)
+- 配套深化页：[r08-deepen-009-migration-task-schema-output.md](r08-deepen-009-migration-task-schema-output.md)
+- 同模块关联页（D02-N017）：[r08-017-camera-ai-task-context-layers.md](r08-017-camera-ai-task-context-layers.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tpkr16）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：接口迁移任务书的Few-shot 与反例](./r08-008-migration-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：接口迁移任务书的注入隔离与证据门禁](./r08-010-migration-task-injection-gate.md)

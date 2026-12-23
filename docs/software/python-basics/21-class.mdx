@@ -1,13 +1,7 @@
 ---
 category: software
-deepened_batch: SW-08
-deepened_from: software/python-basics/21-class.mdx
-deepened_in: 第2层R06
 description: 类是什么、__init__ 与 self 到底在做什么、实例属性与方法，以及什么时候该用类。
 id: 21-class
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sidebar_position: 21
 sources:
 - NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
@@ -24,19 +18,14 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
 tags:
-- round/r01
 - software
 - sw-08
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
 - platform/rtos
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -47,11 +36,8 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「就绪队列与调度器钩子」对《21 面向对象：类与对象》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-08-172）。
 
-> **第 2 层 R04 深化说明**：围绕「寄存器与 HAL 双实现」对《21 面向对象：类与对象》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-SW-08-182）。
 
-> **第 2 层 R01 深化说明**：围绕「依赖管理与版本控制」对《21 面向对象：类与对象》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 21 面向对象：类与对象
 
@@ -409,16 +395,15 @@ Dog(name=旺财, age=3)
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《21 面向对象：类与对象》** 的 **依赖管理与版本控制**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「协议栈与安全启动基础」（SW-08，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「协议栈与安全启动基础」（SW-08，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：依赖管理与版本控制的结论与适用边界
 
-依赖要锁定版本并记录来源与许可证，定期审计漏洞与更新；版本控制提交保持原子性，提交信息说明动机与验证方式，发布打标签并保留可回滚制品。 在「《21 面向对象：类与对象》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+依赖要锁定版本并记录来源与许可证，定期审计漏洞与更新；版本控制提交保持原子性，提交信息说明动机与验证方式，发布打标签并保留可回滚制品。在「《21 面向对象：类与对象》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-对《21 面向对象：类与对象》而言，依赖管理与版本控制不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。 本文以「依赖管理与版本控制」为主线，结合 SW-08 的主题「协议栈与安全启动基础」给出可复现步骤、参数对照表和常见误区。
+对《21 面向对象：类与对象》而言，依赖管理与版本控制不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。本文以「依赖管理与版本控制」为主线，结合 SW-08 的主题「协议栈与安全启动基础」给出可复现步骤、参数对照表和常见误区。
 
 代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
 
@@ -426,7 +411,7 @@ Dog(name=旺财, age=3)
 
 依赖要锁定版本并记录来源与许可证，定期审计漏洞与更新；版本控制提交保持原子性，提交信息说明动机与验证方式，发布打标签并保留可回滚制品。
 
-从《21 面向对象：类与对象》的规格来看，关键事实包括：本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；用字典： 能用，但有问题： 数据和操作分开了 ： get level 是个游离的函数，必须手动传 student 结构没有保证 ：写错键名 student "scroe" 要到运行时才报错 加功能就加函数 ，函数越堆越多 用类： 数据和操作打包在一起了。这些参数在「依赖管理与版本控制」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《21 面向对象：类与对象》的规格来看，关键事实包括：本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；用字典：能用，但有问题：数据和操作分开了：get level 是个游离的函数，必须手动传 student 结构没有保证：写错键名 student "scroe" 要到运行时才报错加功能就加函数，函数越堆越多用类：数据和操作打包在一起了。这些参数在「依赖管理与版本控制」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
 
@@ -434,7 +419,7 @@ Dog(name=旺财, age=3)
 
 | 核对维度 | 工程要求与判据 | 在对象上的落点 | 验证方式 |
 | --- | --- | --- | --- |
-| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起 | 查手册并记录版本与页码 |
+| 关键规格 | 只采用手册推荐条件，不把典型值当保证值 | 本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起 | 查手册并记录版本与页码 |
 | 资源与接口 | 核对存储、引脚、总线与外设资源是否够用 | 假设要管理学生信息 | 查手册并与最小系统/工程配置比对 |
 | 异常与保护 | 错误可检测、可恢复、可记录 | 依赖管理与版本控制相关保护与超时配置 | 注入断线、掉电或错误输入 |
 | 文档与版本 | 参数、代码、接线与测试记录一致 | SW-08 主题：基座与快速上手 | 对照清单复核与归档 |
@@ -444,7 +429,7 @@ Dog(name=旺财, age=3)
 以下步骤适用于《21 面向对象：类与对象》的依赖管理与版本控制落地，可按实际板卡与工具链调整参数，但不要跳过任何验证环节：
 
 1. 明确边界：围绕《21 面向对象：类与对象》列出本次依赖管理与版本控制的目标、供电与电平条件、接口方向、软件版本和可接受误差，把不确定项单独标记。
-2. 核对资料：对照官方手册确认「本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
+2. 核对资料：对照官方手册确认「本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起」，记录文档版本与章节号，并检查是否存在适用于当前芯片修订版的勘误说明。
 3. 搭建最小基线：仅保留《21 面向对象：类与对象》完成依赖管理与版本控制所需的最小电路或最小工程，先确认供电、时钟、复位、下载与基础通信全部正常。
 4. 分步配置：按照先时钟/环境、再引脚/接口、后业务参数的顺序逐项启用，每改一项就观察日志、波形或测量值并记录。
 5. 边界与异常：在最低/最高供电、最大负载、断线、错误输入或重复启动等条件下验证保护、超时、重试和恢复行为。
@@ -460,7 +445,7 @@ stty -F /dev/ttyUSB0 115200 raw -echo
 gpioinfo | head -n 20
 ```
 
-遇到不一致时不要急于更换器件，先核对本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起是否与当前板卡版本和软件配置匹配。 特别要确认 `本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起是否与当前板卡版本和软件配置匹配。特别要确认 `本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 编写与《21 面向对象：类与对象》相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
 
@@ -487,12 +472,12 @@ gpioinfo | head -n 20
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《21 面向对象：类与对象》 参数 | 本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 依赖管理与版本控制 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《21 面向对象：类与对象》 参数 | 本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 依赖管理与版本控制实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
-记录时至少保留正常样本与异常样本各一组，注明本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起对应的引脚、寄存器或配置项。
+记录时至少保留正常样本与异常样本各一组，注明本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起对应的引脚、寄存器或配置项。
 
 调试问题先读第一条错误信息和调用栈，使用断点、单步、日志与内存检查工具交叉验证；不要用注释掉代码的方式猜测根因。
 
@@ -522,7 +507,7 @@ gpioinfo | head -n 20
 
 - [ ] 已确认《21 面向对象：类与对象》的适用型号、修订版、供电与电平条件，并记录资料来源。
 - [ ] 已完成依赖管理与版本控制所需的最小系统/最小工程验证，基础日志或波形正常。
-- [ ] 已核对「本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起」与当前硬件/软件配置一致，无引脚复用或资源冲突。
+- [ ] 已核对「本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起」与当前硬件/软件配置一致，无引脚复用或资源冲突。
 - [ ] 已测量关键电压、电流或时序，并保存原始数据与测试条件。
 - [ ] 已覆盖边界条件、异常输入、断线或重启恢复，并记录处理结果。
 - [ ] 已检查错误码与日志，确认没有静默失败或未处理的返回值。
@@ -539,89 +524,88 @@ gpioinfo | head -n 20
 - [介质与板材损耗：核心原理与工作机制](/docs/hardware/r01-hw07-rf-antenna/049-obj17-asp02)（硬件开发·HW-07）
 - [GD32F407：常见故障与排错（排错）](/docs/chips/r01-ch06-riscv-domestic/002-obj02-asp25)（芯片专栏·CH-06）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：HTTP 基础：抽象设计与接口隔离（清单）](/docs/software/sw-08-deepen/017-shenhua-obj02-asp16)
-
----
-
-### R02 独立深化页互链
-
-- [深化：表驱动状态机：环形缓冲与队列通信](/docs/software/r02-sw-05-deepen/r02-deepen-sw-05-001)
+- [HTTP 基础：抽象设计与接口隔离（清单）](/docs/software/sw-08-deepen/017-shenhua-obj02-asp16)
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：任务间队列通信：阻塞与中断模式取舍（量产）](/docs/software/r03-sw-08-deepen/r03-deepen-sw-08-006)
+- [表驱动状态机：环形缓冲与队列通信](/docs/software/r02-sw-05-deepen/r02-deepen-sw-05-001)
+
+---
+
+### 延伸阅读
+
+- [任务间队列通信：阻塞与中断模式取舍（量产）](/docs/software/r03-sw-08-deepen/r03-deepen-sw-08-006)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 本页速览：围绕 **《21 面向对象：类与对象》** 的 **寄存器与 HAL 双实现**，以记录号 R04-SW-08-182 固定 SW-08 主题，所有示例值标注数值口径与适用条件。
+> 本页速览：围绕 **《21 面向对象：类与对象》** 的 **寄存器与 HAL 双实现**，以记录号固定 SW-08 主题，所有示例值标注数值口径与适用条件。
 
 ## 知识点 1：寄存器与 HAL 双实现落点：《21 面向对象：类与对象》判定口径
 
-围绕 《21 面向对象：类与对象》 的 寄存器与 HAL 双实现，R04-SW-08-182 把验收条件固定为：本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；所有数值都绑定 FreeRTOS V11 / Zephyr 4.0 实时控制 与 2026-12-16 资料版本。R04-SW-08-182 关注的不是孤立读数，而是 《21 面向对象：类与对象》 从 FAULT_IN 激励到 DMA_NDTR 状态再到 xQueueSendFromISR 返回值的完整闭环。
+围绕 《21 面向对象：类与对象》 的寄存器与 HAL 双实现，把验收条件固定为：本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；所有数值都绑定 FreeRTOS V11 / Zephyr 4.0 实时控制与 2026-12-16 资料版本。关注的不是孤立读数，而是 《21 面向对象：类与对象》 从 FAULT_IN 激励到 DMA_NDTR 状态再到 xQueueSendFromISR 返回值的完整闭环。
 
-记录号 R04-SW-08-182 中，本页对象「《21 面向对象：类与对象》」在 SW-08 的关键约束为：本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-SW-08-182 将主题 电源与保护 与 安全 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《21 面向对象：类与对象》」在 SW-08 的关键约束为：本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与安全模式绑定，所有结论都带适用条件。
 
 - 适用对象：《21 面向对象：类与对象》（SW-08 / 电源与保护）。
 - 目标模式：安全；主参考：FreeRTOS V11 / Zephyr 4.0 实时控制。
-- 核心判据：FAULT_IN 波形、DMA_NDTR 读回与 92.0% 效率/误差目标同时成立（R04-SW-08-182）。
+- 核心判据：FAULT_IN 波形、DMA_NDTR 读回与 92.0% 效率/误差目标同时成立。
 
-下表把 R04-SW-08-182 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《21 面向对象：类与对象》（SW-08）：本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《21 面向对象：类与对象》（SW-08）：本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 24 V 输入转 1.8 V/2 A，开关 150 kHz，纹波 30 mVpp，目标效率 92.0% |
 | F3 寄存器/配置 | DMA_NDTR 与 IWDG_KR；接口调用 xQueueSendFromISR / xSemaphoreGive |
 | F4 引脚/通道 | FAULT_IN；中断/事件 DMA_IRQn |
 | F5 异常与边界 | 错过控制截止时间；互斥锁死锁 |
 | F6 公式/判据 | η=Pout/Pin，输出 3.6 W；若效率 92.0%，输入约 3.9 W，损耗 0.3 W |
-| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 R04-SW-08-182 |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IE；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：异常定位：《21 面向对象：类与对象》的错过控制截止时间
 
-如果 《21 面向对象：类与对象》 在低功耗唤醒后失效，R04-SW-08-182 检查 DMA_NDTR 是否掉电复位、时钟是否稳定以及 FAULT_IN 是否保持模拟高阻。在 R04-SW-08-182 的故障树中，《21 面向对象：类与对象》 的 寄存器与 HAL 双实现 失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。
+如果 《21 面向对象：类与对象》 在低功耗唤醒后失效，检查 DMA_NDTR 是否掉电复位、时钟是否稳定以及 FAULT_IN 是否保持模拟高阻。在的故障树中，《21 面向对象：类与对象》 的寄存器与 HAL 双实现失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。
 
-R04-SW-08-182 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-SW-08-182） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | FAULT_IN 复用、时钟门控、DMA_NDTR 未使能 | 读回 DMA_NDTR 与 IWDG_KR，量供电 24 V | 按初始化顺序修复并回归 |
 | 错过控制截止时间 | 标志未清/模式不匹配/外围过载 | 查 DMA_IRQn 计数与 FAULT_IN 波形 | 清标志、降额或重配 |
 | 互斥锁死锁 | 参考/共地/采样时序偏差 | 测 VREF、地与 100.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 47°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-SW-08-182）：至少覆盖 24 V ±10%、1.8 V 负载 2 A、环境 25°C 至 105°C、错过控制截止时间 与 互斥锁死锁 两类异常；每次只改一个变量，并把修复前后 FAULT_IN 波形与 DMA_NDTR 读回写入复盘表。
+边界条件：至少覆盖 24 V ±10%、1.8 V 负载 2 A、环境 25°C 至 105°C、错过控制截止时间与互斥锁死锁两类异常；每次只改一个变量，并把修复前后 FAULT_IN 波形与 DMA_NDTR 读回写入复盘表。
 
 ## 知识点 3：《21 面向对象：类与对象》放行清单与维护要点
 
-最后检查 《21 面向对象：类与对象》 的跨栏目链接与资料来源，R04-SW-08-182 确认寄存器名、引脚号与版本说明均与当前页面一致。面向后续维护，R04-SW-08-182 在文档中写明 DMA_NDTR 的敏感位、FAULT_IN 的复用冲突与 错过控制截止时间 的恢复步骤，避免误改。
+最后检查 《21 面向对象：类与对象》 的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明均与当前页面一致。面向后续维护，在文档中写明 DMA_NDTR 的敏感位、FAULT_IN 的复用冲突与错过控制截止时间的恢复步骤，避免误改。
 
-R04-SW-08-182 交付前逐项勾选：
-- [ ] 确认 《21 面向对象：类与对象》 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制 工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号 R04-SW-08-182 已归档。
-- [ ] 核对 R04-SW-08-182 的 FAULT_IN 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
-- [ ] 读回 DMA_NDTR 与 IWDG_KR，确认 xQueueSendFromISR 调用成功且无 错过控制截止时间。
-- [ ] 用示波器/万用表实测 R04-SW-08-182 的 10 kHz、20%、1000 ns 死区与 30 mVpp 纹波条件。
-- [ ] 完成 安全 边界测试：24 V 拉偏、2 A 负载、105°C 过温与 互斥锁死锁 注入。
-- [ ] 保存 R04-SW-08-182 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+ 交付前逐项勾选：
+- [ ] 确认 《21 面向对象：类与对象》 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 FAULT_IN 复用、外围分压/上拉、参考 1.8 V 与共地，未用引脚已处理。
+- [ ] 读回 DMA_NDTR 与 IWDG_KR，确认 xQueueSendFromISR 调用成功且无错过控制截止时间。
+- [ ] 用示波器/万用表实测的 10 kHz、20%、1000 ns 死区与 30 mVpp 纹波条件。
+- [ ] 完成安全边界测试：24 V 拉偏、2 A 负载、105°C 过温与互斥锁死锁注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-SW-08-182）：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准；本页全部寄存器、引脚、电气参数与数值均为面向 《21 面向对象：类与对象》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准；本页全部寄存器、引脚、电气参数与数值均为面向 《21 面向对象：类与对象》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 4：示波器/万用表下的《21 面向对象：类与对象》
 
-对 《21 面向对象：类与对象》 的 寄存器与 HAL 双实现 做温升测试，R04-SW-08-182 记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。R04-SW-08-182 的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。
+对 《21 面向对象：类与对象》 的寄存器与 HAL 双实现做温升测试，记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。
 
-R04-SW-08-182 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-SW-08-182） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 24 V → 1.8 V/2 A | Pout=3.6 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 92.0% | Pin≈3.9 W，损耗≈0.3 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -629,27 +613,27 @@ R04-SW-08-182 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤47°C | 过温 105°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-SW-08-182）：datasheet。本页表格中的期望值按 SW-08 对象说明与公式计算，在 R04-SW-08-182 中实际测试需在 24 V 输入、2 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 复核；若 R04-SW-08-182 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 SW-08 对象说明与公式计算，在中实际测试需在 24 V 输入、2 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 5：一步一验：《21 面向对象：类与对象》的寄存器与 HAL 双实现
 
-在 R04-SW-08-182 的 安全 版本里，参数按 24 V 输入、1.8 V 输出、2 A 负载写入，并在串口输出中打印实际读数。为了复现 《21 面向对象：类与对象》 的 寄存器与 HAL 双实现，R04-SW-08-182 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 IWDG_KR 状态变化。
+在的安全版本里，参数按 24 V 输入、1.8 V 输出、2 A 负载写入，并在串口输出中打印实际读数。为了复现 《21 面向对象：类与对象》 的寄存器与 HAL 双实现，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 IWDG_KR 状态变化。
 
-可复现步骤（R04-SW-08-182）：
-1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制 工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录 R04-SW-08-182 的 SW-08 基线。
+可复现步骤：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录的 SW-08 基线。
 2. 核对 FAULT_IN 的复用、外围分压/上拉与共地，先测 24 V 输入与 1.8 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 DMA_NDTR、IWDG_KR，调用 xQueueSendFromISR 并立即读回。
-4. 以 10 kHz / 10 kSPS 条件触发测试，保存 FAULT_IN 波形与 xSemaphoreGive 输出，按 R04-SW-08-182 记录偏差。
-5. 注入 错过控制截止时间 对应异常，确认 DMA_IRQn 计数、保护动作与恢复时间符合本页故障树（R04-SW-08-182）。
+4. 以 10 kHz / 10 kSPS 条件触发测试，保存 FAULT_IN 波形与 xSemaphoreGive 输出，按记录偏差。
+5. 注入错过控制截止时间对应异常，确认 DMA_IRQn 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-SW-08-182，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-SW-08-182 | 《21 面向对象：类与对象》 | 24V->1.8V/2A | RTOS 监控 */
+/*  | 《21 面向对象：类与对象》 | 24V->1.8V/2A | RTOS 监控 */
 void power_monitor_task(void *arg) {
     for (;;) {
         float eff = measure_efficiency(24, 1.8, 2);
-        if (eff < 87f) log_warn("R04-SW-08-182 eff=%.1f", eff);
+        if (eff < 87f) log_warn(" eff=%.1f", eff);
         if (temp_c() > 105) {
             pwm_stop(); /* 错过控制截止时间: 过温/过流进入 SAFE_OFF */
         }
@@ -658,108 +642,107 @@ void power_monitor_task(void *arg) {
 }
 ```
 
-配套台架检查命令（R04-SW-08-182，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-SW-08-182 台架检查：《21 面向对象：类与对象》 / 寄存器与 HAL 双实现
+#  台架检查：《21 面向对象：类与对象》 / 寄存器与 HAL 双实现
 # 期望：FAULT_IN 满足 1.8 V 参考、10 kHz / 10 kSPS 条件，DMA_NDTR 读回与写入一致
 # 若失败：先查 IWDG_KR 状态位、错过控制截止时间 与 互斥锁死锁，再记录输入 24 V / 负载 2 A
-echo "case=R04-SW-08-182 batch=SW-08 topic=power pin=FAULT_IN tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
+echo "case= batch=SW-08 topic=power pin=FAULT_IN tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
 ```
 
 
-案例记录 R04-SW-08-182：在某次 安全 验证中，《21 面向对象：类与对象》 出现“错过控制截止时间”。在 R04-SW-08-182 现场，工程师先测量 24 V 供电与 FAULT_IN 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 观察 DMA_IRQn 是否有边沿/错误帧，随后读回 DMA_NDTR 发现目标位未按预期生效。该 R04-SW-08-182 案例的根因是初始化顺序与 xQueueSendFromISR 的调用时机冲突；修正后恢复到 10 kHz/20% 设定，误差降至容差内，温升 47°C。
+案例记录：在某次安全验证中，《21 面向对象：类与对象》 出现“错过控制截止时间”。在现场，工程师先测量 24 V 供电与 FAULT_IN 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪观察 DMA_IRQn 是否有边沿/错误帧，随后读回 DMA_NDTR 发现目标位未按预期生效。该案例的根因是初始化顺序与 xQueueSendFromISR 的调用时机冲突；修正后恢复到 10 kHz/20% 设定，误差降至容差内，温升 47°C。
 
 ## 知识点 6：《21 面向对象：类与对象》与相邻方案的对照
 
-在 R04-SW-08-182 的兼容矩阵中，《21 面向对象：类与对象》 的寄存器位域、DMA_IRQn 语义与 xSemaphoreGive 返回码是迁移时最容易出错的三处。在 R04-SW-08-182 的对照表中，《21 面向对象：类与对象》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
+在的兼容矩阵中，《21 面向对象：类与对象》 的寄存器位域、DMA_IRQn 语义与 xSemaphoreGive 返回码是迁移时最容易出错的三处。在的对照表中，《21 面向对象：类与对象》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
 
-R04-SW-08-182 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-SW-08-182） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + xQueueSendFromISR + FAULT_IN | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 验证 |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + xQueueSendFromISR + FAULT_IN | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | DMA_NDTR、DMA_IRQn 与 xSemaphoreGive 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-SW-08-182）：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 FAULT_IN 后，R04-SW-08-182 要求用同一组 1.8 V / 10 kHz / 10 kSPS 用例重跑，确认 xQueueSendFromISR 行为与 错过控制截止时间 处理不变。
+版本与兼容提醒：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；Modbus Application Protocol V1.1b3、CiA 301 CANopen、UN38.3 Rev.8 与 IEC 62133-2 电池安全标准以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 FAULT_IN 后，要求用同一组 1.8 V / 10 kHz / 10 kSPS 用例重跑，确认 xQueueSendFromISR 行为与错过控制截止时间处理不变。
 
 ## 知识点 7：公式与事实：《21 面向对象：类与对象》的寄存器与 HAL 双实现
 
-xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portYIELD_FROM_ISR 触发上下文切换；因此在 R04-SW-08-182 中检查 《21 面向对象：类与对象》 时，FAULT_IN 的外部阻抗 100 Ω 与采样时间 100.0 µs 必须一起核对。R04-SW-08-182 用公式把 《21 面向对象：类与对象》 的 寄存器与 HAL 双实现 落到数值：输入 24 V、输出 1.8 V/2 A 时，理想占空比约 1.8/24，实际需补偿压降与死区。
+xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portYIELD_FROM_ISR 触发上下文切换；因此在中检查 《21 面向对象：类与对象》 时，FAULT_IN 的外部阻抗 100 Ω 与采样时间 100.0 µs 必须一起核对。用公式把 《21 面向对象：类与对象》 的寄存器与 HAL 双实现落到数值：输入 24 V、输出 1.8 V/2 A 时，理想占空比约 1.8/24，实际需补偿压降与死区。
 
-平台事实（R04-SW-08-182）：xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portYIELD_FROM_ISR 触发上下文切换。本页对象 《21 面向对象：类与对象》（R04-SW-08-182）的 寄存器与 HAL 双实现 因此必须同时核对 FAULT_IN、DMA_NDTR 与 IWDG_KR 的实测/读回条件。
+平台事实：xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portYIELD_FROM_ISR 触发上下文切换。本页对象 《21 面向对象：类与对象》的寄存器与 HAL 双实现因此必须同时核对 FAULT_IN、DMA_NDTR 与 IWDG_KR 的实测/读回条件。
 
-公式与口径（R04-SW-08-182）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
-## 交叉链接（R04-SW-08-182）
+## 交叉链接
 
-以下链接用于把 R04-SW-08-182 中的 《21 面向对象：类与对象》 与 寄存器与 HAL 双实现 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《21 面向对象：类与对象》 与寄存器与 HAL 双实现放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [Keysight 34465A 直流电压测量：栅极驱动与续流回路（清单）](/docs/hardware/r04-hw08-power-motor-test/040-motor-01-17-gate-freewheel)（硬件开发 · HW-08）
-- [深化：L2 寄存器与定时器 PWM：故障模拟与排错（清单）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-054)（课程路线 · CR-01）
+- [L2 寄存器与定时器 PWM：故障模拟与排错（清单）](/docs/course/r04-cr-01-deepen/r04-deepen-cr-01-054)（课程路线 · CR-01）
 - [RP2350 扩展 ADC 与 PWM：稳压器/PMIC 配置（面试）](/docs/chips/r04-ch03-rp2040-analog/007-power-02-13-regulator-pmic)（芯片专栏 · CH-03）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：Flash 加密与调试口保护：Socket/连接状态机（清单）](/docs/software/r05-sw-08-deepen/r05-deepen-sw-08-012)
+- [Flash 加密与调试口保护：Socket/连接状态机（清单）](/docs/software/r05-sw-08-deepen/r05-deepen-sw-08-012)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 工程提醒：R06-SW-08-172 要求同时留存固件/SDK 版本、tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 设置与 Python 3.11 + threading/asyncio + pytest + pyserial 的测量证据。
+> 工程提醒：要求同时留存固件/SDK 版本、tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 设置与 Python 3.11 + threading/asyncio + pytest + pyserial 的测量证据。
 
 ## 知识点 1：就绪队列与调度器钩子落点：《21 面向对象：类与对象》判定口径
 
-开始 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 之前，R06-SW-08-172 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口冲突。R06-SW-08-172 将 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 视为实时性问题：任何超时、抖动或阻塞都要落到 threading.Thread 与 select 的具体证据。
+开始 《21 面向对象：类与对象》 的就绪队列与调度器钩子之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口冲突。将 《21 面向对象：类与对象》 的就绪队列与调度器钩子视为实时性问题：任何超时、抖动或阻塞都要落到 threading.Thread 与 select 的具体证据。
 
-- 记录号：R06-SW-08-172；对象：《21 面向对象：类与对象》（SW-08 / RTOS 内核与任务）。
-- 关键约束：本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《21 面向对象：类与对象》（SW-08 / RTOS 内核与任务）。
+- 关键约束：本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：压测；主参考：Python 3.11 主机 RTOS 仿真/采集/自动化。
-- 核心判据：/dev/ttyUSB0 波形、concurrent.futures.ThreadPoolExecutor 读回与 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB 同时成立（R06-SW-08-172）。
+- 核心判据：/dev/ttyUSB0 波形、concurrent.futures.ThreadPoolExecutor 读回与 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB 同时成立。
 
-- R06-SW-08-172 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《21 面向对象：类与对象》（SW-08）：本课目标 ：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《21 面向对象：类与对象》（SW-08）：本课目标：理解「类是模板、对象是实例」，会用类把数据和操作打包在一起；假设要管理学生信息；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 Python 3.11 主机 RTOS 仿真/采集/自动化，tick 100 Hz（10 ms）、最大优先级 5、当前任务优先级 1、栈 128 words（512 B）、堆余 16 KB |
 | F3 寄存器/配置 | concurrent.futures.ThreadPoolExecutor 与 threading.Thread；接口调用 concurrent.futures.ThreadPoolExecutor.submit / threading.Thread.join |
 | F4 引脚/通道 | /dev/ttyUSB0；中断/事件 select |
 | F5 异常与边界 | threading.BrokenBarrierError；subprocess.TimeoutExpired |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 16 KB |
-| F7 工具链/平台 | Python 3.11 主机 RTOS 仿真/采集/自动化；Python 3.11 + threading/asyncio + pytest + pyserial；记录号 R06-SW-08-172 |
+| F7 工具链/平台 | Python 3.11 主机 RTOS 仿真/采集/自动化；Python 3.11 + threading/asyncio + pytest + pyserial；记录号 |
 | F8 资料与版本 | Python 3.11 官方文档；FreeRTOS Kernel V11.1 Reference Manual；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：《21 面向对象：类与对象》的压测证据链与复盘（R06-SW-08-172）
+## 知识点 2：《21 面向对象：类与对象》的压测证据链与复盘
 
-在 R06-SW-08-172 的交付清单中，《21 面向对象：类与对象》 的 就绪队列与调度器钩子 需注明测试温度、供电电压与固件/SDK 精确版本号。放行前（R06-SW-08-172）确认 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 在冷启动 100 次中无失败，且看门狗与栈水位记录完整。
+在的交付清单中，《21 面向对象：类与对象》 的就绪队列与调度器钩子需注明测试温度、供电电压与固件/SDK 精确版本号。放行前确认 《21 面向对象：类与对象》 的就绪队列与调度器钩子在冷启动 100 次中无失败，且看门狗与栈水位记录完整。
 
-- R06-SW-08-172 交付前逐项勾选：
-- [ ] 确认 《21 面向对象：类与对象》 型号/修订版、Python 3.11 主机 RTOS 仿真/采集/自动化 工具链版本（Python 3.11 + threading/asyncio + pytest + pyserial）与记录号 R06-SW-08-172 已归档。
-- [ ] 核对 R06-SW-08-172 的 /dev/ttyUSB0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《21 面向对象：类与对象》 型号/修订版、Python 3.11 主机 RTOS 仿真/采集/自动化工具链版本（Python 3.11 + threading/asyncio + pytest + pyserial）与记录号已归档。
+- [ ] 核对的 /dev/ttyUSB0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 concurrent.futures.ThreadPoolExecutor 与 threading.Thread，确认 concurrent.futures.ThreadPoolExecutor.submit 调用成功且无 threading.BrokenBarrierError。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-08-172 的 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 与 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB。
-- [ ] 完成 压测 边界测试：3.3 V 拉偏、负载 36% 与异常注入、subprocess.TimeoutExpired 注入。
-- [ ] 保存 R06-SW-08-172 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 与 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB。
+- [ ] 完成压测边界测试：3.3 V 拉偏、负载 36% 与异常注入、subprocess.TimeoutExpired 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-08-172 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-08-172）：Python 3.11 官方文档；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《21 面向对象：类与对象》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Python 3.11 官方文档；FreeRTOS Kernel V11.1 Reference Manual；寄存器、引脚、RTOS 参数均为面向 《21 面向对象：类与对象》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 3：《21 面向对象：类与对象》的就绪队列与调度器钩子数据表与误差
 
-在 R06-SW-08-172 的 压测 实测卡里，《21 面向对象：类与对象》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。针对 《21 面向对象：类与对象》 的 就绪队列与调度器钩子，R06-SW-08-172 建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。
+在的压测实测卡里，《21 面向对象：类与对象》 的期望值来自手册或公式，台架读数与误差分列，不冒充原始波形。针对 《21 面向对象：类与对象》 的就绪队列与调度器钩子，建议保存失败现场的波形与日志，因为成功路径常掩盖边界条件。
 
-- R06-SW-08-172 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-SW-08-172） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 128 words（512 B） | 水位 64 words，余量 256 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -767,35 +750,35 @@ xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portY
 | 堆与分配 | 16 KB | 最低水位 ≥4 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | threading.BrokenBarrierError | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-SW-08-172 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 条件下用 Python 3.11 + threading/asyncio + pytest + pyserial 复核；超差时按故障树核对 /dev/ttyUSB0 与 threading.Thread。
+- 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 条件下用 Python 3.11 + threading/asyncio + pytest + pyserial 复核；超差时按故障树核对 /dev/ttyUSB0 与 threading.Thread。
 
 ## 知识点 4：公式与事实：《21 面向对象：类与对象》的就绪队列与调度器钩子
 
-从 concurrent.futures.ThreadPoolExecutor 位域看，R06-SW-08-172 将 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 归因于优先级编码、时钟源选择与 threading.Thread 使能位三项。从误差预算看，R06-SW-08-172 将 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。
+从 concurrent.futures.ThreadPoolExecutor 位域看，将 《21 面向对象：类与对象》 的就绪队列与调度器钩子归因于优先级编码、时钟源选择与 threading.Thread 使能位三项。从误差预算看，将 《21 面向对象：类与对象》 的就绪队列与调度器钩子分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。
 
-- 平台事实（R06-SW-08-172）：threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。
-- 对象与接口（R06-SW-08-172）：《21 面向对象：类与对象》 须同时核对 /dev/ttyUSB0、concurrent.futures.ThreadPoolExecutor 与 threading.Thread 的读回条件。
-- 公式展开（R06-SW-08-172）：tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 16 KB。
+- 平台事实：threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。
+- 对象与接口：《21 面向对象：类与对象》 须同时核对 /dev/ttyUSB0、concurrent.futures.ThreadPoolExecutor 与 threading.Thread 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 16 KB。
 
-- R06-SW-08-172 的公式口径按 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-SW-08-172 的平台参数速查（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
+- 的平台参数速查（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-08-172） | Python 3.11 主机 RTOS 仿真/采集/自动化 · RTOS 内核与任务 |
+| 平台参数速查 | Python 3.11 主机 RTOS 仿真/采集/自动化 · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | threading.Thread、concurrent.futures.ThreadPoolExecutor、os.sched_param、sys.setswitchinterval |
 | 接口调用 | threading.Thread.start、concurrent.futures.ThreadPoolExecutor.submit、threading.Thread.join、os.sched_setscheduler |
 | 引脚/通道 | /dev/ttyUSB0、CPU3、GPIO17/TASK_TP |
 | 中断/事件 | GIL switch、pthread cond wait、select |
 | 错误/边界 | RuntimeError: cannot start new thread、threading.BrokenBarrierError、subprocess.TimeoutExpired |
-| 平台事实 | Python 3.11 GIL 默认切换间隔 sys.getswitchinterval()=0.005 s，CPU 密集并发需 multiprocessing 或 asyncio 子进程。；threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。 |
+| 平台事实 | Python 3.11 GIL 默认切换间隔 sys.getswitchinterval=0.005 s，CPU 密集并发需 multiprocessing 或 asyncio 子进程。；threading.Thread daemon=True 在主线程退出时终止，显式 join(timeout=1.0) 避免僵尸线程。|
 | 关键数值 | 3.3 V、144 MHz、tick 100 Hz（10000 µs）、优先级 1/5、栈 128 words（512 B）、堆 16 KB、tick 周期 10 ms、周期 5 ms、WCET 320 µs、抖动 8.0 µs、ISR 1.8 µs、切换 8.4 µs、互斥 18.0 ms、临界区 3.5 µs、队列 8×8 B、负载 36 %、看门狗 500 ms、休眠 8.0 µA、唤醒 25 µs、续航天数 1146 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 128 KB、RAM 128 KB、主频 144 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±50 ppm、容差 ±2% |
 
-- R06-SW-08-172 的核对基线（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
+- 的核对基线（Python 3.11 主机 RTOS 仿真/采集/自动化，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-08-172） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 144 MHz 主频，tick 100 Hz（10000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 3 任务，优先级 1/5，栈 128 words，水位 64 words |
@@ -806,53 +789,53 @@ xQueueSendFromISR/xTaskNotifyFromISR 是中断安全 API，退出前按需 portY
 
 ## 知识点 5：对照与取舍：《21 面向对象：类与对象》的就绪队列与调度器钩子
 
-在 Python 3.11 主机 RTOS 仿真/采集/自动化 与相邻平台之间移植 《21 面向对象：类与对象》 时，R06-SW-08-172 先对齐时钟/优先级与接口电平，再迁移 concurrent.futures.ThreadPoolExecutor.submit 调用。对 《21 面向对象：类与对象》 的 就绪队列与调度器钩子，R06-SW-08-172 对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
+在 Python 3.11 主机 RTOS 仿真/采集/自动化与相邻平台之间移植 《21 面向对象：类与对象》 时，先对齐时钟/优先级与接口电平，再迁移 concurrent.futures.ThreadPoolExecutor.submit 调用。对 《21 面向对象：类与对象》 的就绪队列与调度器钩子，对比中断驱动与轮询方案：前者延迟低但并发复杂，后者简单但 CPU 占用高。
 
-- R06-SW-08-172 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-08-172） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Python 3.11 主机 RTOS 仿真/采集/自动化 + concurrent.futures.ThreadPoolExecutor.submit + /dev/ttyUSB0 | Python 3.11 + threading/asyncio + pytest + pyserial 验证 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | concurrent.futures.ThreadPoolExecutor、select 与 threading.Thread.join 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-08-172 所引 Python 3.11 官方文档；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 回归 concurrent.futures.ThreadPoolExecutor.submit 与 threading.BrokenBarrierError。
+- 所引 Python 3.11 官方文档；FreeRTOS Kernel V11.1 Reference Manual 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 回归 concurrent.futures.ThreadPoolExecutor.submit 与 threading.BrokenBarrierError。
 
-- 兼容提醒（R06-SW-08-172）：核对 /dev/ttyUSB0 复用、concurrent.futures.ThreadPoolExecutor/threading.Thread 位域与 select 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/ttyUSB0 复用、concurrent.futures.ThreadPoolExecutor/threading.Thread 位域与 select 语义，升级后按同一组用例重跑。
 
 ## 知识点 6：《21 面向对象：类与对象》故障树与就绪队列与调度器钩子错误码
 
-在 R06-SW-08-172 中，《21 面向对象：类与对象》 的 就绪队列与调度器钩子 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。若 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 触发 HardFault，R06-SW-08-172 读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
+在中，《21 面向对象：类与对象》 的就绪队列与调度器钩子若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。若 《21 面向对象：类与对象》 的就绪队列与调度器钩子触发 HardFault，读 CFSR/UFSR/MMFAR 与栈帧 PC，再定位越界或空指针。
 
-- R06-SW-08-172 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-08-172） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | /dev/ttyUSB0 复用、时钟未起、concurrent.futures.ThreadPoolExecutor 未使能 | 读回 concurrent.futures.ThreadPoolExecutor 与 threading.Thread，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | threading.BrokenBarrierError | 优先级/栈/超时配置或远端错误 | 查 select 计数、/dev/ttyUSB0 波形与 concurrent.futures.ThreadPoolExecutor.submit 返回值 | 修正配置、栈大小或超时 |
 | subprocess.TimeoutExpired | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-08-172 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 与 threading.BrokenBarrierError / subprocess.TimeoutExpired，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 与 threading.BrokenBarrierError / subprocess.TimeoutExpired，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-08-172）：3.3 V ±10%、25°C 至高温、负载 36% 与脉冲过载、异常 threading.BrokenBarrierError 与 subprocess.TimeoutExpired；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 36% 与脉冲过载、异常 threading.BrokenBarrierError 与 subprocess.TimeoutExpired；修复前后写回复盘表。
 
 ## 知识点 7：可复现步骤：《21 面向对象：类与对象》的就绪队列与调度器钩子
 
-执行 《21 面向对象：类与对象》 的 就绪队列与调度器钩子 时，R06-SW-08-172 要求每条命令保留可回放日志，至少含时间戳、设定值与读数。为复现 R06-SW-08-172，建议把供电限流设到额定 1.2 倍，观察启动浪涌与 threading.Thread 状态变化。
+执行 《21 面向对象：类与对象》 的就绪队列与调度器钩子时，要求每条命令保留可回放日志，至少含时间戳、设定值与读数。为复现，建议把供电限流设到额定 1.2 倍，观察启动浪涌与 threading.Thread 状态变化。
 
-- 可复现步骤（R06-SW-08-172）：
-1. 确认 Python 3.11 主机 RTOS 仿真/采集/自动化 工具链（Python 3.11 + threading/asyncio + pytest + pyserial）版本与目标型号，记录 R06-SW-08-172 的 SW-08 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Python 3.11 主机 RTOS 仿真/采集/自动化工具链（Python 3.11 + threading/asyncio + pytest + pyserial）版本与目标型号，记录的 SW-08 基线与 2026-12-17 资料版本。
 2. 核对 /dev/ttyUSB0 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 concurrent.futures.ThreadPoolExecutor、threading.Thread，调用 concurrent.futures.ThreadPoolExecutor.submit 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 条件触发测试，保存 /dev/ttyUSB0 波形或日志与 threading.Thread.join 输出，按 R06-SW-08-172 记录 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB。
-5. 注入 threading.BrokenBarrierError 对应异常，确认 select 计数、恢复动作与恢复时间符合本页故障树（R06-SW-08-172）。
+4. 以 tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B 条件触发测试，保存 /dev/ttyUSB0 波形或日志与 threading.Thread.join 输出，按记录 tick 100 Hz、优先级 1/5、栈水位 64 words、堆余 16 KB。
+5. 注入 threading.BrokenBarrierError 对应异常，确认 select 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-08-172，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```python
-# R06-SW-08-172 | 《21 面向对象：类与对象》 | 就绪队列与调度器钩子 | tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B（Python 3.11）
+#  | 《21 面向对象：类与对象》 | 就绪队列与调度器钩子 | tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B（Python 3.11）
 # 平台：Python 3.11 主机 RTOS 仿真/采集/自动化；工具链：Python 3.11 + threading/asyncio + pytest + pyserial
 import threading
 import time
@@ -874,40 +857,44 @@ def main():
     t = threading.Thread(target=lambda: (time.sleep(tick_ms / 1000.0), ev.set()), daemon=True)
     t.start()
     ev.wait(timeout=100 / 1000.0)
-    print("R06-SW-08-172", "pin", "/dev/ttyUSB0", "prio", prio, "q_bytes", q_bytes, "irq", "select")
+    print("", "pin", "/dev/ttyUSB0", "prio", prio, "q_bytes", q_bytes, "irq", "select")
 
 if __name__ == "__main__":
     main()
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-08-172，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-08-172 台架/跟踪检查：《21 面向对象：类与对象》 / 就绪队列与调度器钩子
+#  台架/跟踪检查：《21 面向对象：类与对象》 / 就绪队列与调度器钩子
 # 期望：tick 100 Hz（10 ms）、优先级 1/5、栈 128×4 B；concurrent.futures.ThreadPoolExecutor 读回与写入一致，/dev/ttyUSB0 波形/电平正常
 # 若失败：先查 threading.Thread 状态位、threading.BrokenBarrierError 与 subprocess.TimeoutExpired，再记录 RTOS 内核 Python 3.11 主机 RTOS 仿真/采集/自动化，tick 100 Hz（10 ms）、最大优先级 5、当前任务优先级 1、栈 128 words（512 B）、堆余 16 KB
-echo "case=R06-SW-08-172 batch=SW-08 topic=rtos-kernel pin=/dev/ttyUSB0 irq=select tool=Python 3.11 + threading/asyncio + pytest + pyserial"
+echo "case= batch=SW-08 topic=rtos-kernel pin=/dev/ttyUSB0 irq=select tool=Python 3.11 + threading/asyncio + pytest + pyserial"
 ```
 
 
-> 现场 R06-SW-08-172：《21 面向对象：类与对象》 的 压测 版本首次运行报 threading.BrokenBarrierError；检查发现 /dev/ttyUSB0 复用与默认配置冲突、concurrent.futures.ThreadPoolExecutor 写入顺序错误，按 threading.Thread.join→concurrent.futures.ThreadPoolExecutor.submit 修正并复测。
+> 现场：《21 面向对象：类与对象》 的压测版本首次运行报 threading.BrokenBarrierError；检查发现 /dev/ttyUSB0 复用与默认配置冲突、concurrent.futures.ThreadPoolExecutor 写入顺序错误，按 threading.Thread.join→concurrent.futures.ThreadPoolExecutor.submit 修正并复测。
 
-## 交叉链接（R06-SW-08-172）
+## 交叉链接
 
-> 以下链接把 R06-SW-08-172 中的 《21 面向对象：类与对象》 与 就绪队列与调度器钩子 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《21 面向对象：类与对象》 与就绪队列与调度器钩子放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [逻辑分析仪测上下文切换：中断控制器与中断优先级（缓存）](/docs/hardware/r06-hw08-debug-trace/040-scheduling-06-02-nvic-priority-group)（硬件开发 · HW-08）
-- [深化：l0 起步级 RTOS 并发专题：分步实验与接线（栈分析）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-054)（课程路线 · CR-01）
+- [l0 起步级 RTOS 并发专题：分步实验与接线（栈分析）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-054)（课程路线 · CR-01）
 - [RP2040 双核 FIFO 与 SDK 多核：勘误与实时性限制](/docs/chips/r06-ch03-rp2040-2350-rtos/007-concurrency-01-19-errata-rt-limits)（芯片专栏 · CH-03）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：断网续传与升级状态持久化：HTTP/MQTT OTA 下载与断点续传（加密）](/docs/software/r07-sw-08-deepen/r07-deepen-sw-08-037)
+- [断网续传与升级状态持久化：HTTP/MQTT OTA 下载与断点续传（加密）](/docs/software/r07-sw-08-deepen/r07-deepen-sw-08-037)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：21 面向对象：类与对象：低功耗采集与唤醒策略（验收）](/docs/software/r08-sw-08-deepen/r08-deepen-sw-08-025)
+- [21 面向对象：类与对象：低功耗采集与唤醒策略（验收）](/docs/software/r08-sw-08-deepen/r08-deepen-sw-08-025)
+
+---
+
+**上一篇**：[20-exceptions](./20-exceptions.mdx) ｜ **返回目录**：[目录](./index.mdx) ｜ **下一篇**：[22-inherit](./22-inherit.mdx)

@@ -1,9 +1,8 @@
 ---
-title: "提示工程：属性与变异测试 的上下文预算与分层"
-description: "属性与变异测试 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "property-mutation", "context-budget"]
+title: "提示工程：属性与变异测试的上下文预算与分层"
+description: "属性与变异测试 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：属性与变异测试 的上下文预算与分层
+# 提示工程：属性与变异测试的上下文预算与分层
 
-跟踪 woaw45：偏移 0xCE3E；样本 98 份；步长 15 KB；校验 0x5776。 跟踪 woaw45：校验 0x49F2，电流 255 mA，阈值 80 %，掩码 0xFE52，样本 42 份；主题 属性与变异测试 · 上下文预算与分层。 验收 woaw45：样本 15 份；时钟 102 MHz；掩码 0xFE6D；超时 517 ms；功率 717 mW。
+跟踪 woaw45：偏移 0xCE3E；样本 98 份；步长 15 KB；校验 0x5776。跟踪 woaw45：校验 0x49F2，电流 255 mA，阈值 80 %，掩码 0xFE52，样本 42 份；主题属性与变异测试 · 上下文预算与分层。验收 woaw45：样本 15 份；时钟 102 MHz；掩码 0xFE6D；超时 517 ms；功率 717 mW。
 
 ## 适用范围与核验口径（plwkal）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 woaw45：电压 2.0 V，步长 28 B，偏移 0xD90D，样本 53 条，超时 41 ms。 归档 woaw45：电压 2.8 V，阈值 95 %，频率 262 kHz，电流 389 mA，重试 7 次。 样例 woaw45：偏移 0xCE3E，重试 6 次，功率 845 mW，步长 40 B。
+核对 woaw45：电压 2.0 V，步长 28 B，偏移 0xD90D，样本 53 条，超时 41 ms。归档 woaw45：电压 2.8 V，阈值 95 %，频率 262 kHz，电流 389 mA，重试 7 次。样例 woaw45：偏移 0xCE3E，重试 6 次，功率 845 mW，步长 40 B。
 
 ## 核心要点（8 条）（plwkal）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-012） |
 | `promptfoo eval -c eval_property-mutation-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-012） |
 
-对照 woaw45：接口 SPI，掩码 0xF551，温度 42 °C，功率 352 mW。 口径 woaw45：样本 88 组，掩码 0xF551，步长 49 B，校验 0x5776。 基线 woaw45：超时 576 ms；频率 542 kHz；重试 7 轮；电流 881 mA。
+对照 woaw45：接口 SPI，掩码 0xF551，温度 42 °C，功率 352 mW。口径 woaw45：样本 88 组，掩码 0xF551，步长 49 B，校验 0x5776。基线 woaw45：超时 576 ms；频率 542 kHz；重试 7 轮；电流 881 mA。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 上下文预算与分层（D02-new-012）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040C4 / 48 MHz / 206 ms / 3.1 V / 70% / 260 KB / R06-D02 / E0740 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040C4 / 48 MHz / 206 ms / 3.1 V / 70% / 260 KB / E0740 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（plwkal）
 
-口径 woaw45：阈值 66 %；温度 72 °C；电压 2.7 V；功率 612 mW；校验 0x4223；超时 414 ms。 归档 woaw45：校验 0x49F2、偏移 0x9464、功率 180 mW、阈值 75 %。 验收 woaw45：超时 571 ms；掩码 0xF551；重试 7 轮；接口 GPIO；步长 42 B；命令 promptfoo eval -c promptfooconfig.yaml。
+口径 woaw45：阈值 66 %；温度 72 °C；电压 2.7 V；功率 612 mW；校验 0x4223；超时 414 ms。归档 woaw45：校验 0x49F2、偏移 0x9464、功率 180 mW、阈值 75 %。验收 woaw45：超时 571 ms；掩码 0xF551；重试 7 轮；接口 GPIO；步长 42 B；命令 promptfoo eval -c promptfooconfig.yaml。
 
-复核 woaw45：电流 342 mA；样本 59 份；频率 427 kHz；阈值 73 %；总线 DMA；校验 0xF9B0。 样例 woaw45：掩码 0xA38D、校验 0x0DA7、步长 57 KB、接口 ADC、偏移 0x757B、超时 546 ms。 复核 woaw45：时钟 236 MHz，功率 769 mW，样本 14 条，超时 342 ms。
+复核 woaw45：电流 342 mA；样本 59 份；频率 427 kHz；阈值 73 %；总线 DMA；校验 0xF9B0。样例 woaw45：掩码 0xA38D、校验 0x0DA7、步长 57 KB、接口 ADC、偏移 0x757B、超时 546 ms。复核 woaw45：时钟 236 MHz，功率 769 mW，样本 14 条，超时 342 ms。
 
-对照 woaw45：步长 41 B、重试 3 轮、阈值 80 %、校验 0x5776、时钟 34 MHz。 验收 woaw45：接口 I2C，总线 I2C，电压 2.1 V，偏移 0x26CB，掩码 0xC41D。 基线 woaw45：偏移 0xCE3E，电压 3.2 V，步长 4 KB，频率 382 kHz，接口 PWM。 示例 woaw45：总线 CAN；功率 606 mW；频率 518 kHz；校验 0x5776；超时 296 ms。 示例 woaw45：超时 396 ms；温度 68 °C；频率 429 kHz；时钟 88 MHz。
+对照 woaw45：步长 41 B、重试 3 轮、阈值 80 %、校验 0x5776、时钟 34 MHz。验收 woaw45：接口 I2C，总线 I2C，电压 2.1 V，偏移 0x26CB，掩码 0xC41D。基线 woaw45：偏移 0xCE3E，电压 3.2 V，步长 4 KB，频率 382 kHz，接口 PWM。示例 woaw45：总线 CAN；功率 606 mW；频率 518 kHz；校验 0x5776；超时 296 ms。示例 woaw45：超时 396 ms；温度 68 °C；频率 429 kHz；时钟 88 MHz。
 
 ## 关联阅读（plwkal）
 
-- R06 配套深化页：[r06-deepen-012-property-mutation-context-budget.md](r06-deepen-012-property-mutation-context-budget.md)
-- 同模块 R06 关联页（D02-new-003）：[r06-003-unit-test-few-shot.md](r06-003-unit-test-few-shot.md)
+- 配套深化页：[r06-deepen-012-property-mutation-context-budget.md](r06-deepen-012-property-mutation-context-budget.md)
+- 同模块关联页（D02-new-003）：[r06-003-unit-test-few-shot.md](r06-003-unit-test-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（plwkal）
 
-对照 woaw45：时钟 124 MHz，掩码 0xF551，频率 697 kHz，重试 6 轮。 归档 woaw45：超时 222 ms、时钟 152 MHz、接口 GPIO、重试 3 次、功率 552 mW。 口径 woaw45：频率 147 kHz，校验 0x0DA7，时钟 82 MHz，样本 76 组，电压 3.1 V。 记录 woaw45：总线 UART，校验 0x0DA7，重试 7 轮，电流 342 mA，超时 598 ms，电压 2.7 V。 提醒 woaw45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 woaw45：记录 D02-new-012 的主题为「属性与变异测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+对照 woaw45：时钟 124 MHz，掩码 0xF551，频率 697 kHz，重试 6 轮。归档 woaw45：超时 222 ms、时钟 152 MHz、接口 GPIO、重试 3 次、功率 552 mW。口径 woaw45：频率 147 kHz，校验 0x0DA7，时钟 82 MHz，样本 76 组，电压 3.1 V。记录 woaw45：总线 UART，校验 0x0DA7，重试 7 轮，电流 342 mA，超时 598 ms，电压 2.7 V。提醒 woaw45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 上下文预算与分层」记录不符以官方最新页面为准。核对 woaw45：记录 D02-new-012 的主题为「属性与变异测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的任务书五件套](./r06-011-property-mutation-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的Few-shot 与反例](./r06-013-property-mutation-few-shot.md)

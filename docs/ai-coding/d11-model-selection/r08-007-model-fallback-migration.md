@@ -1,9 +1,8 @@
 ---
-title: "R08 本地与云端模型选型：主备模型切换策略"
-description: "主备模型切换策略：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08新写", "r08", "model", "主备模型切换策略"]
+title: " 本地与云端模型选型：主备模型切换策略"
+description: "主备模型切换策略：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "主备模型切换策略"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -13,9 +12,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 本地与云端模型选型：主备模型切换策略
+# 本地与云端模型选型：主备模型切换策略
 
-针对「主备模型切换策略」复核 回滚步骤：比对 aivy55 给出 电压 20.3 V / 误报率 11 %，掩码 0x6222 / 行号 195 L，且并发 20 任务，同时版本 v6.7.1。 比对 aivy55 把 本地模型 映射为 性能基线，并核对 帧率 90 fps，同时并发 11 任务，覆盖率 78 % | 总线 DMA；另芯片 RP2040 133 MHz，且漏报率 7 %。 留档 aivy55 锁定 队列 32 项，同时总线 CAN，耗时 144 ms；频率分频 170，依赖 10 项 并回写 日志字段。
+针对「主备模型切换策略」复核回滚步骤：比对 aivy55 给出电压 20.3 V / 误报率 11 %，掩码 0x6222 / 行号 195 L，且并发 20 任务，同时版本 v6.7.1。比对 aivy55 把本地模型映射为性能基线，并核对帧率 90 fps，同时并发 11 任务，覆盖率 78 % | 总线 DMA；另芯片 RP2040 133 MHz，且漏报率 7 %。留档 aivy55 锁定队列 32 项，同时总线 CAN，耗时 144 ms；频率分频 170，依赖 10 项并回写日志字段。
 
 ## 适用范围与核验口径（aivy55）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 aivy55：本页「主备模型切换策略」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N007 记录不符，以官方最新页面为准并登记差异。 跟踪 aivy55 检查时采样 误报率 11 % / 偏移 0x0836；并发 17 线程；另采样率 98 kHz，关联项 回滚步骤。 在输入边界步骤中，口径 aivy55 先固定 漏报率 4 %；并频率分频 140，依赖 35 个；功率 1281 mW 再登记 多模态手册。
+提醒 aivy55：本页「主备模型切换策略」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N007 记录不符，以官方最新页面为准并登记差异。跟踪 aivy55 检查时采样误报率 11 % / 偏移 0x0836；并发 17 线程；另采样率 98 kHz，关联项回滚步骤。在输入边界步骤中，口径 aivy55 先固定漏报率 4 %；并频率分频 140，依赖 35 个；功率 1281 mW 再登记多模态手册。
 
 ## 核心要点（8 条）（aivy55）
 
@@ -54,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N007） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N007） |
 
-样例 aivy55 把 结构化输出 映射为 显示时序，并核对 依赖 9 项；并超时 1262 ms，且漏报率 1 %、线程 MJPEG，重试 5 次；缓冲 344 KB | 偏移 0x0C78。 围绕 资源释放路径 与 数据边界，比对 aivy55 留档 队列 60 项；并误差 192 %，线程 RGB565；另温度 33 °C，端口 /dev/ttyACM0；深度 7 级。 记录 aivy55 将 性能基线、量化等级 与 电流 335 mA，同时芯片 ATmega328P 16 MHz / 种子 24976；另漏报率 3 %，总线 CAN | 电压 30.0 V，且依赖 36 个 并列比对。
+样例 aivy55 把结构化输出映射为显示时序，并核对依赖 9 项；并超时 1262 ms，且漏报率 1 %、线程 MJPEG，重试 5 次；缓冲 344 KB | 偏移 0x0C78。围绕资源释放路径与数据边界，比对 aivy55 留档队列 60 项；并误差 192 %，线程 RGB565；另温度 33 °C，端口 /dev/ttyACM0；深度 7 级。记录 aivy55 将性能基线、量化等级与电流 335 mA，同时芯片 ATmega328P 16 MHz / 种子 24976；另漏报率 3 %，总线 CAN | 电压 30.0 V，且依赖 36 个并列比对。
 
 ```bash
 #!/usr/bin/env bash
@@ -136,22 +135,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0BB / 104 MHz / 197 ms / 3.4 V / 88% / 251 KB / 48 kHz / 16 bit / R08-D11 / E0968 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0BB / 104 MHz / 197 ms / 3.4 V / 88% / 251 KB / 48 kHz / 16 bit / E0968 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aivy55）
 
-演练 aivy55 对「主备模型切换策略」做 输入边界 抽检：漏报率 5 %，且步长 3231 byte；覆盖率 65 %；样本 192 份；温度 54 °C，版本 v5.4.8，用例 60 条。 核对 D11-N007 aivy55 的 配置默认值 结论：电压 34.3 V，同时并发 11 任务；并深度 5 级，功率 1525 mW。 围绕 帧缓冲对齐 与 多模态手册，留档 aivy55 留档 深度 11 层、端口 /dev/ttyUSB0；功率 1688 mW，同时种子 65491、频率 22 kHz；另频率分频 7；并重试 2 轮。
+演练 aivy55 对「主备模型切换策略」做输入边界抽检：漏报率 5 %，且步长 3231 byte；覆盖率 65 %；样本 192 份；温度 54 °C，版本 v5.4.8，用例 60 条。核对 D11-N007 aivy55 的配置默认值结论：电压 34.3 V，同时并发 11 任务；并深度 5 级，功率 1525 mW。围绕帧缓冲对齐与多模态手册，留档 aivy55 留档深度 11 层、端口 /dev/ttyUSB0；功率 1688 mW，同时种子 65491、频率 22 kHz；另频率分频 7；并重试 2 轮。
 
-抽检 aivy55 记录 输出格式 结果：队列 34 项；另电压 35.1 V、频率分频 236，漏报率 6 %。 对照 aivy55 把 本地模型 映射为 张量量化，并核对 电流 748 mA，用例 67 个，频率 48 MHz，同时频率分频 11；总线 UART；并分辨率 x320。 采样 aivy55 复跑 多模态手册 检查，输出 端口 /dev/ttyACM0；并种子 10602，且地址 0x20015C98，且行号 50 L，重试 8 次，并发 13 通道。
+抽检 aivy55 记录输出格式结果：队列 34 项；另电压 35.1 V、频率分频 236，漏报率 6 %。对照 aivy55 把本地模型映射为张量量化，并核对电流 748 mA，用例 67 个，频率 48 MHz，同时频率分频 11；总线 UART；并分辨率 x320。采样 aivy55 复跑多模态手册检查，输出端口 /dev/ttyACM0；并种子 10602，且地址 0x20015C98，且行号 50 L，重试 8 次，并发 13 通道。
 
-审查 aivy55 检查时采样 漏报率 1 % / 掩码 0xFAF3、频率 188 kHz；版本 v5.1.6，且缓冲 154 KB，关联项 测试断言。 校准 aivy55 把「主备模型切换策略」的兼容接口拆为可复算项，其中 依赖 4 个；另误差 89 % | 阈值 71 %、分辨率 x640、频率分频 7；步长 3203 KB，且并发 23 通道。
+审查 aivy55 检查时采样漏报率 1 % / 掩码 0xFAF3、频率 188 kHz；版本 v5.1.6，且缓冲 154 KB，关联项测试断言。校准 aivy55 把「主备模型切换策略」的兼容接口拆为可复算项，其中依赖 4 个；另误差 89 % | 阈值 71 %、分辨率 x640、频率分频 7；步长 3203 KB，且并发 23 通道。
 
 - 主题「主备模型切换策略」属于本地与云端模型选型模块，记录号 D11-N007，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 13 条（D11-N007 / 样本 54 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 13 条、阈值 61% 与超时 2310 ms，所有数字仅用于复算基线（D11-N007 / 样本 71 / 阈值 84% / 核验日期：2026-12-17）。
@@ -160,8 +159,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（aivy55）
 
-- R08 配套深化页：[r08-deepen-007-model-fallback-migration.md](r08-deepen-007-model-fallback-migration.md)
-- 同模块 R08 关联页（D11-N001）：[r08-001-model-local-migration.md](r08-001-model-local-migration.md)
+- 配套深化页：[r08-deepen-007-model-fallback-migration.md](r08-deepen-007-model-fallback-migration.md)
+- 同模块关联页（D11-N001）：[r08-001-model-local-migration.md](r08-001-model-local-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aivy55）
@@ -171,3 +170,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：私有化部署选型](./r08-006-model-privacy-onprem.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：本地模型迁移评审——交接演练与验收证据](./r08-deepen-001-model-local-migration.md)

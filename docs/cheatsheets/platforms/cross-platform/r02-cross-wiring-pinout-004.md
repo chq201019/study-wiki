@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32-S3 ↔ nRF52 引脚映射速查表：跨平台引脚复用与调试接口（ESP32-S3 ↔ nRF52 · R02-004）"
-description: "ESP32-S3 ↔ nRF52 引脚映射速查表：跨平台引脚复用与调试接口；适用 ESP32-S3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32-S3 ↔ nRF52 引脚映射速查表：跨平台引脚复用与调试接口（ESP32-S3 ↔ nRF52）"
+description: "ESP32-S3 ↔ nRF52 引脚映射速查表：跨平台引脚复用与调试接口；适用 ESP32-S3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-wiring"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ nRF52 / ESP32-S3 ↔ nRF52 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台模块接线｜ESP32-S3 ↔ nRF52 引脚映射速查表：跨平台引脚复用与调试接口（ESP32-S3 ↔ nRF52 · R02-004）
+# 跨平台模块接线｜ESP32-S3 ↔ nRF52 引脚映射速查表：跨平台引脚复用与调试接口（ESP32-S3 ↔ nRF52）
 
-> **适用型号/版本**：ESP32-S3 ↔ nRF52（代表：ESP32-S3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32-S3 ↔ nRF52（代表：ESP32-S3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（跨平台引脚复用与调试接口）**：I2C OLED（GPIO8 SDA / GPIO9 SCL）、SPI TFT（SCK=12/MOSI=11/CS=10/DC=9）、超声波 HC-SR04（TRIG=5，ECHO=6 分压） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；nRF52：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD） 设计电平与限流。
 9. **跨平台引脚复用与调试接口｜低功耗与定时引脚约束**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；nRF52：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；CONSTLAT/DCDC 设定；低频时钟可切 LFXO/LFRC 或合成时钟；低功耗唤醒引脚需来自 POWER_RAMON/RAMOFF 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **跨平台引脚复用与调试接口 / 封装/板卡/版本差异**：同系列不同封装或板卡（Linux 40-pin 接电机/舵机/LED、继电器/蜂鸣器/WS2812 驱动电路）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用查验 · 跨平台引脚复用与调试接口**：本篇为跨平台对照，涉及 ESP32-S3 与 nRF52 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **迁移与原理图复用查验 · 跨平台引脚复用与调试接口**：本篇为跨平台对照，涉及 ESP32-S3 与 nRF52 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **核验与来源（跨平台引脚复用与调试接口）**：核验日期 2026-12-16；参照 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验参照。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ nRF52 · R02-004
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ nRF52 · 
 // 主题: 跨平台引脚复用与调试接口 | 焦点: GPIO19/GPIO20（USB D-/D+） | 参考: GPIO26–GPIO32（SPI Flash/PSRAM 占用）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -87,7 +85,7 @@ void r02_gpio_init(void) {
 ### nRF52 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · ESP32-S3 ↔ nRF52 · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · ESP32-S3 ↔ nRF52 · 
  * 主题: 跨平台引脚复用与调试接口 | 焦点: GPIO19/GPIO20（USB D-/D+） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -101,7 +99,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3 ↔ nRF52（ESP32-S3 ↔ nRF52）的「跨平台引脚复用与调试接口」场景，先锁定焦点资源 GPIO19/GPIO20（USB D-/D+） 与 GPIO33–GPIO37（Octal PSRAM 模组占用），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 ESP32-S3 与 nRF52 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3 ↔ nRF52（ESP32-S3 ↔ nRF52）的「跨平台引脚复用与调试接口」场景，先锁定焦点资源 GPIO19/GPIO20（USB D-/D+） 与 GPIO33–GPIO37（Octal PSRAM 模组占用），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32-S3 与 nRF52 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -115,21 +113,21 @@ void r02_gpio_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 nRF52 两侧；迁移前先查验本表「跨平台引脚复用与调试接口」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ nRF52）：围绕「跨平台引脚复用与调试接口」在 GPIO19/GPIO20（USB D-/D+） 上搭建最小测试，记录 `esptool.py --chip esp32s3 read_mac` 的输出，并比对 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 GPIO33–GPIO37（Octal PSRAM 模组占用） 作交叉排查，对照 `TIMER_PRESCALER` 与 `GPIO_INTR_POSEDGE` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIO33–GPIO37（Octal PSRAM 模组占用） 作交叉排查，对照 `TIMER_PRESCALER` 与 `GPIO_INTR_POSEDGE` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) gpio: Output is not enabled」边界场景，按本篇定位步骤排查并用 `xtensa-esp32s3-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32-S3 ↔ nRF52 | ESP32-S3 ↔ nRF52
+#  复核命令单 | ESP32-S3 ↔ nRF52 | ESP32-S3 ↔ nRF52
 # 主题: 跨平台引脚复用与调试接口 | 焦点: GPIO19/GPIO20（USB D-/D+）
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -148,4 +146,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-wiring-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-pinout-005.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ RP2350 引脚映射速查表：定时器通道与 PWM 输出引](./r02-cross-wiring-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32-S3 ↔ nRF5340 引脚映射速查表：低功耗唤醒引脚（ESP32](./r02-cross-wiring-pinout-005.md)

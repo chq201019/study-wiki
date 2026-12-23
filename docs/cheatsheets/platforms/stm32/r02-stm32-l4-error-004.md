@@ -1,18 +1,16 @@
 ---
-title: "STM32L4/L4+ 错误码速查表：定时器/PWM 无输出（Nucleo-L476RG · R02-004）"
-description: "STM32L4/L4+ 错误码速查表：定时器/PWM 无输出；适用 Nucleo-L476RG 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L4/L4+ 错误码速查表：定时器/PWM 无输出（Nucleo-L476RG）"
+description: "STM32L4/L4+ 错误码速查表：定时器/PWM 无输出；适用 Nucleo-L476RG 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-l4"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-l4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / Nucleo-L476RG / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4/L4+ 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 错误码速查表：定时器/PWM 无输出（Nucleo-L476RG · R02-004）
+# STM32L4/L4+ 错误码速查表：定时器/PWM 无输出（Nucleo-L476RG）
 
-> **适用型号/版本**：STM32L4/L4+（代表：Nucleo-L476RG）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32L4/L4+（代表：Nucleo-L476RG）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,9 +36,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **定时器/PWM 无输出｜错误域与排查总览**：STM32L4/L4+（Nucleo-L476RG）在 STM32CubeL4 v1.18.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本篇以 Stop 2 唤醒后 SRAM2 内容丢失（未设定 SRAM2 保持） 与 低功耗电流偏高（未用 GPIO 悬空/调试器连接） 为入口，结合本篇版本手册定位。
+1. **定时器/PWM 无输出｜错误域与排查总览**：STM32L4/L4+（Nucleo-L476RG）在 STM32CubeL4 v1.18.x 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本篇以 Stop 2 唤醒后 SRAM2 内容丢失（未设定 SRAM2 保持） 与低功耗电流偏高（未用 GPIO 悬空/调试器连接） 为入口，结合本篇版本手册定位。
 2. **定时器/PWM 无输出 / 典型错误与触发条件**：Stop 2 唤醒后 SRAM2 内容丢失（未设定 SRAM2 保持）；RCC 外设时钟未使能，寄存器写入无效。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
-3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 低功耗电流偏高（未用 GPIO 悬空/调试器连接） 与 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 的设置是否与目标系列匹配；GPIOA_IDR/ODR、TIM1_ARR 与 TIMx_UP 标志位需回读；查验外设时钟/复位、引脚复用与启动设置。
+3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定低功耗电流偏高（未用 GPIO 悬空/调试器连接） 与 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 的设置是否与目标系列匹配；GPIOA_IDR/ODR、TIM1_ARR 与 TIMx_UP 标志位需回读；查验外设时钟/复位、引脚复用与启动设置。
 4. **定位命令与日志（定时器/PWM 无输出）**：openocd -f interface/stlink.cfg -f target/stm32l4x.cfg；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **定时器/PWM 无输出｜修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设置方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **定时器/PWM 无输出 / 中断相关错误边界**：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：Sleep / Low-power run / Low-power sleep / Stop 0 / Stop 1 / Stop 2 / Standby / Shutdown；唤醒失败查验唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 arm-none-eabi-size build/firmware.elf 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； SDK/芯片升级后重新复验 RCC 外设时钟未使能，寄存器写入无效 是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；SDK/芯片升级后重新复验 RCC 外设时钟未使能，寄存器写入无效是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；依据 ST RM0351 STM32L47x/48x Reference Manual（GPIO/EXTI/NVIC/TIM/LPTIM/RCC/PWR） 与 ST RM0394 STM32L41x/42x/43x Reference Manual（L4+ 含 DMA2D/GFXMMU）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| Stop 2 唤醒后 SRAM2 内容丢失（未设定 SRAM2 保持） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；TIMx_UP | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg |
-| RCC 外设时钟未使能，寄存器写入无效 | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_BSRR/BRR 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
-| IWDG 复位（喂狗超时） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；EXTI0 | 比对引脚复用；参考 arm-none-eabi-size build/firmware.elf |
-| 低功耗电流偏高（未用 GPIO 悬空/调试器连接） | 定时器/PWM 无输出 相关现象/触发条件 | 查 EXTI_IMR1/RTSR1/FTSR1/PR1 与日志；EXTI1 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| HardFault_Handler（FPU 上下文/栈溢出/非法访问） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOA_MODER 与日志；EXTI2 | 对照勘误表；参考 arm-none-eabi-gcc --version |
+| Stop 2 唤醒后 SRAM2 内容丢失（未设定 SRAM2 保持） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；TIMx_UP | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg |
+| RCC 外设时钟未使能，寄存器写入无效 | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_BSRR/BRR 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler |
+| IWDG 复位（喂狗超时） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；EXTI0 | 比对引脚复用；参考 arm-none-eabi-size build/firmware.elf |
+| 低功耗电流偏高（未用 GPIO 悬空/调试器连接） | 定时器/PWM 无输出相关现象/触发条件 | 查 EXTI_IMR1/RTSR1/FTSR1/PR1 与日志；EXTI1 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
+| HardFault_Handler（FPU 上下文/栈溢出/非法访问） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOA_MODER 与日志；EXTI2 | 对照勘误表；参考 arm-none-eabi-gcc --version |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · Nucleo-L476RG · R02-004
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · Nucleo-L476RG · 
  * 主题: 定时器/PWM 无输出 | 焦点: 低功耗电流偏高（未用 GPIO 悬空/调试器连接） */
 #include "stm32l4xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32L4/L4+（Nucleo-L476RG）的「定时器/PWM 无输出」场景，先锁定焦点资源 低功耗电流偏高（未用 GPIO 悬空/调试器连接） 与 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32L4/L4+（Nucleo-L476RG）的「定时器/PWM 无输出」场景，先锁定焦点资源低功耗电流偏高（未用 GPIO 悬空/调试器连接） 与 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
-- 任务 A（Nucleo-L476RG）：围绕「定时器/PWM 无输出」在 低功耗电流偏高（未用 GPIO 悬空/调试器连接） 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 的输出，并比对 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 作交叉比对，对照 `TIM1_CR1` 与 `EXTI3` 比对周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 A（Nucleo-L476RG）：围绕「定时器/PWM 无输出」在低功耗电流偏高（未用 GPIO 悬空/调试器连接） 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 的输出，并比对 `GPIOA_PUPDR` 的读回值。
+- 任务 B：以 EXTI 中断不进（EXTI 端口选择未配或 EXTI_IMR1 未置位） 作交叉比对，对照 `TIM1_CR1` 与 `EXTI3` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 AF 编号错）」边界场景，按本页定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-L476RG｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-L476RG｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32L4/L4+ | Nucleo-L476RG
+#  复核命令单 | STM32L4/L4+ | Nucleo-L476RG
 # 主题: 定时器/PWM 无输出 | 焦点: 低功耗电流偏高（未用 GPIO 悬空/调试器连接）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-stm32-l4-error-005.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l4-error-005.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 错误码速查表：中断不进与中断风暴（STM32L431RCT6](./r02-stm32-l4-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 错误码速查表：时钟/波特率偏差（STM32L4R5ZI（L4+） · R](./r02-stm32-l4-error-005.md)

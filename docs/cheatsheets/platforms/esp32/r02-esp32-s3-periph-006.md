@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S3-WROOM-1 N16R8 · R02-006）"
-description: "ESP32-S3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S3-WROOM-1 N16R8）"
+description: "ESP32-S3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s3"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-WROOM-1 N16R8 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S3-WROOM-1 N16R8 · R02-006）
+# ESP32-S3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-S3-WROOM-1 N16R8）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,19 +43,19 @@ sources:
 5. **低功耗控制寄存器 · IO_MUX 与 GPIO 矩阵复用**：支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；相关寄存器 RTC_CNTL_WAKEUP_STATE_REG、RTC_GPIO_ENABLE_W1TS_REG；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
 6. **时钟使能、复位与访问前提（IO_MUX 与 GPIO 矩阵复用）**：记录与复现时保留 RTC_GPIO_OUT/ENABLE/STATUS 的外设时钟/复位是否已使能；idf.py flash 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **IO_MUX 与 GPIO 矩阵复用｜寄存器设置顺序（焦点 RTC_GPIO_OUT/ENABLE/STATUS）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 RTC_GPIO_OUT/ENABLE/STATUS 与 GPIO_OUT_REG 核实写入生效。
-8. **IO_MUX 与 GPIO 矩阵复用 / 中断优先级与并发**：LP_GPIO 唤醒中断 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **IO_MUX 与 GPIO 矩阵复用 / 中断优先级与并发**：LP_GPIO 唤醒中断等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · IO_MUX 与 GPIO 矩阵复用**：禁止把其他系列寄存器/位域套用到 ESP32-S3；E (xxx) gptimer: gptimer_new_timer: no free timer 是「IO_MUX 与 GPIO 矩阵复用」高发故障；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（IO_MUX 与 GPIO 矩阵复用）**：使用 idf.py --version、idf.py set-target esp32s3 或调试器读回 RTC_GPIO_OUT/ENABLE/STATUS 与外设状态寄存器；结合 GPIO33–GPIO37（Octal PSRAM 模组占用） 的实测波形/电平判断是设定故障还是电气故障。
-11. **IO_MUX 与 GPIO 矩阵复用｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PINn_REG（INT_ENA/WAKEUP） 等目标寄存器逐项测试。
+11. **IO_MUX 与 GPIO 矩阵复用｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_PINn_REG（INT_ENA/WAKEUP） 等目标寄存器逐项测试。
 12. **IO_MUX 与 GPIO 矩阵复用 / 来源与边界说明**：核验日期 2026-12-16；基于 Espressif ESP32-S3 Series Datasheet v1.9 Pin Definitions 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本篇焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| GPIO_PINn_REG（INT_ENA/WAKEUP） | GPIO 模式/数据（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| GPIO_PINn_REG（INT_ENA/WAKEUP） | GPIO 模式/数据（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | IO_MUX_GPIOx_REG | 中断/复用设置（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；RTC WDT 标志需按手册清除 |
-| RTC_GPIO_OUT/ENABLE/STATUS | 定时器/PWM（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前查明时钟已使能；LP_GPIO 唤醒中断 标志需按手册清除 |
+| RTC_GPIO_OUT/ENABLE/STATUS | 定时器/PWM（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前查明时钟已使能；LP_GPIO 唤醒中断标志需按手册清除 |
 | LP_TIMER 相关寄存器（按 TRM） | 低功耗/唤醒（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 外设时钟/状态（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前查明时钟已使能；GPIO_INTR_POSEDGE 标志需按手册清除 |
 | RTC_CNTL_WAKEUP_STATE_REG | 看门狗/复位（IO_MUX 与 GPIO 矩阵复用） | RTC_GPIO_OUT/ENABLE/STATUS | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-WROOM-1 N16R8 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-WROOM-1 N16R8 · 
 // 主题: IO_MUX 与 GPIO 矩阵复用 | 焦点: RTC_GPIO_OUT/ENABLE/STATUS
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -84,7 +82,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32-S3-WROOM-1 N16R8 的「IO_MUX 与 GPIO 矩阵复用」复核清单查验 RTC_GPIO_OUT/ENABLE/STATUS 与 GPIO_OUT_REG，防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32-S3-WROOM-1 N16R8 的「IO_MUX 与 GPIO 矩阵复用」复核清单查验 RTC_GPIO_OUT/ENABLE/STATUS 与 GPIO_OUT_REG，防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「IO_MUX 与 GPIO 矩阵复用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-S3-WROOM-1 N16R8）：围绕「IO_MUX 与 GPIO 矩阵复用」在 RTC_GPIO_OUT/ENABLE/STATUS 上搭建最小复验，记录 `idf.py flash` 的输出，并比对 `GPIO_IN_REG` 的读回值。
-- 任务 B：以 GPIO_OUT_REG 作交叉比对，对照 `TIMG_T0ALARMLO_REG` 与 `GPIO_INTR_NEGEDGE` 比对周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIO_OUT_REG 作交叉比对，对照 `TIMG_T0ALARMLO_REG` 与 `GPIO_INTR_NEGEDGE` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: rmt_new_tx_channel: no free channels」边界场景，按本页定位步骤排查并用 `idf.py set-target esp32s3` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3-WROOM-1 N16R8｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-WROOM-1 N16R8｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1 N16R8
+#  复核命令单 | ESP32-S3 | ESP32-S3-WROOM-1 N16R8
 # 主题: IO_MUX 与 GPIO 矩阵复用 | 焦点: RTC_GPIO_OUT/ENABLE/STATUS
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-esp32-s3-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s3-periph-007.md)
+
+---
+
+**上一篇**：[ESP32-S3 外设/寄存器速查表：外设时钟使能与复位（ESP32-S3-WROOM-1U](./r02-esp32-s3-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获（ESP32-S3-DevKi](./r02-esp32-s3-periph-007.md)

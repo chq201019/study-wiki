@@ -1,15 +1,13 @@
 ---
-title: "nRF5340 模块接线速查表：继电器模块（nRF5340 Audio DK · R01-005）"
-description: "nRF5340 模块接线速查表：继电器模块；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF5340 模块接线速查表：继电器模块（nRF5340 Audio DK）"
+description: "nRF5340 模块接线速查表：继电器模块；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 Audio DK / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF5340 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# nRF5340 模块接线速查表：继电器模块（nRF5340 Audio DK · R01-005）
+# nRF5340 模块接线速查表：继电器模块（nRF5340 Audio DK）
 
-> **适用型号/版本**：nRF5340（代表型号：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF5340（代表型号：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF5340 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF5340 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-nrf53-wiring-003](./r01-nrf53-wiring-003.md)
+
+---
+
+**上一篇**：[nRF5340 模块接线速查表：BME280/BMP280（nRF5340-DK (PCA100](./r01-nrf53-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 API 对照速查表：BLE 自定义 GATT（nRF54L15-DK (PCA101](./r01-nrf54-api-001.md)

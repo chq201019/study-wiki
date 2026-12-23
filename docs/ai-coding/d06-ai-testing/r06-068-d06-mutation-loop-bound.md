@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：循环边界 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：循环边界：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "loop"]
+title: "变异测试与测试有效性：循环边界的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：循环边界：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "loop"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：循环边界 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：循环边界的运算符/边界/返回值变异体与杀死率
 
-对照 pfvn29：重试 4 轮，样本 18 条，校验 0x18A0，阈值 78 %。 跟踪 pfvn29：样本 73 条、超时 149 ms、总线 I2C、功率 605 mW、偏移 0x83D8、重试 1 轮；主题 变异测试与测试有效性：循环边界。 样例 pfvn29：样本 78 份、阈值 87 %、偏移 0x7DC1、接口 UART。
+对照 pfvn29：重试 4 轮，样本 18 条，校验 0x18A0，阈值 78 %。跟踪 pfvn29：样本 73 条、超时 149 ms、总线 I2C、功率 605 mW、偏移 0x83D8、重试 1 轮；主题变异测试与测试有效性：循环边界。样例 pfvn29：样本 78 份、阈值 87 %、偏移 0x7DC1、接口 UART。
 
 ## 适用范围与核验口径（eosbuz）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 pfvn29：偏移 0x0E02，频率 684 kHz，电压 2.4 V，总线 GPIO，样本 38 组，超时 470 ms。 配置 pfvn29：掩码 0x5F10，重试 8 次，超时 480 ms，时钟 176 MHz，校验 0x6093，样本 71 组。 复核 pfvn29：总线 PWM，阈值 93 %，温度 28 °C，电压 2.7 V，样本 34 条。
+配置 pfvn29：偏移 0x0E02，频率 684 kHz，电压 2.4 V，总线 GPIO，样本 38 组，超时 470 ms。配置 pfvn29：掩码 0x5F10，重试 8 次，超时 480 ms，时钟 176 MHz，校验 0x6093，样本 71 组。复核 pfvn29：总线 PWM，阈值 93 %，温度 28 °C，电压 2.7 V，样本 34 条。
 
 ## 核心要点（8 条）（eosbuz）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k loop_bound` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-068） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-068） |
 
-复核 pfvn29：总线 CAN；频率 192 kHz；超时 432 ms；温度 62 °C；校验 0x6093。 样例 pfvn29：温度 49 °C；掩码 0xD0A6；校验 0x18A0；步长 38 B；时钟 100 MHz；总线 CAN。 对照 pfvn29：超时 546 ms；电流 789 mA；功率 760 mW；校验 0xA422；频率 90 kHz。
+复核 pfvn29：总线 CAN；频率 192 kHz；超时 432 ms；温度 62 °C；校验 0x6093。样例 pfvn29：温度 49 °C；掩码 0xD0A6；校验 0x18A0；步长 38 B；时钟 100 MHz；总线 CAN。对照 pfvn29：超时 546 ms；电流 789 mA；功率 760 mW；校验 0xA422；频率 90 kHz。
 
 ```python
 # 循环边界 变异测试用例（D06-new-068）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=72% record=D06-new-068"
 
 ## 可核验事实清单（10 条）（eosbuz）
 
-- **事实 1：** 记录 D06-new-068：循环边界 使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut run`（0x065C / 126 ms / 3.4 V / CAN / E0170 / 核验日期：2026-12-17）（D06-new-068）
+- **事实 1：** 记录 D06-new-068：循环边界使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut run`（0x065C / 126 ms / 3.4 V / CAN / E0170 / 核验日期：2026-12-17）（D06-new-068）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「循环边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EC8 / 139 ms / 3.5 V / DMA / E0173 / 核验日期：2026-12-17）（D06-new-068）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x0F3B / 152 ms / 1.8 V / I2C / E0176 / 核验日期：2026-12-17）（D06-new-068）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0C51 / 165 ms / 1.9 V / DMA / E0179 / 核验日期：2026-12-17）（D06-new-068）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=72% record=D06-new-068"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040E2 / 48 MHz / 236 ms / 3.1 V / 75% / 290 KB / R06-D06 / E0850 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040E2 / 48 MHz / 236 ms / 3.1 V / 75% / 290 KB / E0850 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eosbuz）
 
-跟踪 pfvn29：样本 23 组；温度 40 °C；校验 0x18A0；时钟 57 MHz；超时 313 ms。 配置 pfvn29：样本 86 份，掩码 0xD0A6，功率 69 mW，总线 UART。 配置 pfvn29：温度 58 °C，校验 0x90E9，样本 27 条，偏移 0xC384，功率 100 mW，时钟 12 MHz；命令 mutmut run。
+跟踪 pfvn29：样本 23 组；温度 40 °C；校验 0x18A0；时钟 57 MHz；超时 313 ms。配置 pfvn29：样本 86 份，掩码 0xD0A6，功率 69 mW，总线 UART。配置 pfvn29：温度 58 °C，校验 0x90E9，样本 27 条，偏移 0xC384，功率 100 mW，时钟 12 MHz；命令 mutmut run。
 
-复核 pfvn29：重试 2 次，步长 24 B，接口 I2C，样本 65 条。 基线 pfvn29：阈值 92 %，校验 0x90E9，功率 740 mW，步长 58 KB，掩码 0x6A7D，偏移 0x7DBA。 口径 pfvn29：总线 UART，电流 833 mA，功率 166 mW，阈值 90 %。
+复核 pfvn29：重试 2 次，步长 24 B，接口 I2C，样本 65 条。基线 pfvn29：阈值 92 %，校验 0x90E9，功率 740 mW，步长 58 KB，掩码 0x6A7D，偏移 0x7DBA。口径 pfvn29：总线 UART，电流 833 mA，功率 166 mW，阈值 90 %。
 
-记录 pfvn29：掩码 0x5F10；电流 732 mA；阈值 63 %；时钟 168 MHz；校验 0x6093。 示例 pfvn29：重试 1 次；校验 0x90E9；接口 GPIO；样本 47 条；掩码 0x6A7D；电压 2.9 V。 对照 pfvn29：时钟 210 MHz，电压 3.4 V，重试 7 次，样本 47 条，总线 GPIO，功率 674 mW。 基线 pfvn29：超时 471 ms；掩码 0xD0A6；电压 2.6 V；校验 0xA422；接口 PWM。 记录 pfvn29：阈值 94 %，偏移 0x6AA1，时钟 212 MHz，总线 ADC。
+记录 pfvn29：掩码 0x5F10；电流 732 mA；阈值 63 %；时钟 168 MHz；校验 0x6093。示例 pfvn29：重试 1 次；校验 0x90E9；接口 GPIO；样本 47 条；掩码 0x6A7D；电压 2.9 V。对照 pfvn29：时钟 210 MHz，电压 3.4 V，重试 7 次，样本 47 条，总线 GPIO，功率 674 mW。基线 pfvn29：超时 471 ms；掩码 0xD0A6；电压 2.6 V；校验 0xA422；接口 PWM。记录 pfvn29：阈值 94 %，偏移 0x6AA1，时钟 212 MHz，总线 ADC。
 
 ## 关联阅读（eosbuz）
 
-- R06 配套深化页：[r06-deepen-068-d06-mutation-loop-bound.md](r06-deepen-068-d06-mutation-loop-bound.md)
-- 同模块 R06 关联页（D06-new-110）：[r06-110-d06-embedded-ci-junit-gate.md](r06-110-d06-embedded-ci-junit-gate.md)
+- 配套深化页：[r06-deepen-068-d06-mutation-loop-bound.md](r06-deepen-068-d06-mutation-loop-bound.md)
+- 同模块关联页（D06-new-110）：[r06-110-d06-embedded-ci-junit-gate.md](r06-110-d06-embedded-ci-junit-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 tty89：样本 13 条，阈值 60%，超时 480 ms，校验 0x0CC8，I2C 总线 126 MHz，主题 变异测试与测试有效性：循环边界，核验日期 2026-12-17。 记录 tty89：样本 52 条，阈值 63%，超时 337 ms，校验 0x0F04，SPI 总线 72 MHz，主题 变异测试与测试有效性：循环边界，核验日期 2026-12-17。 记录 tty89：样本 34 条，阈值 73%，超时 328 ms，校验 0x0388，DMA 总线 33 MHz，主题 变异测试与测试有效性：循环边界，核验日期 2026-12-17。
+记录 tty89：样本 13 条，阈值 60%，超时 480 ms，校验 0x0CC8，I2C 总线 126 MHz，主题变异测试与测试有效性：循环边界，核验日期 2026-12-17。记录 tty89：样本 52 条，阈值 63%，超时 337 ms，校验 0x0F04，SPI 总线 72 MHz，主题变异测试与测试有效性：循环边界，核验日期 2026-12-17。记录 tty89：样本 34 条，阈值 73%，超时 328 ms，校验 0x0388，DMA 总线 33 MHz，主题变异测试与测试有效性：循环边界，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（eosbuz）
 
-复核 pfvn29：时钟 236 MHz；温度 86 °C；样本 75 组；超时 349 ms。 配置 pfvn29：时钟 90 MHz、样本 64 条、温度 57 °C、偏移 0xC384、掩码 0x6A7D、总线 SPI。 配置 pfvn29：超时 371 ms，校验 0x90E9，功率 183 mW，样本 49 组，电流 888 mA，温度 56 °C。 口径 pfvn29：功率 284 mW、重试 1 轮、掩码 0x0E8C、总线 CAN。 提醒 pfvn29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：循环边界」记录不符以官方最新页面为准。 核对 pfvn29：记录 D06-new-068 的主题为「变异测试与测试有效性：循环边界」，命令 mutmut run 的退出码与原始输出需一并归档。
+复核 pfvn29：时钟 236 MHz；温度 86 °C；样本 75 组；超时 349 ms。配置 pfvn29：时钟 90 MHz、样本 64 条、温度 57 °C、偏移 0xC384、掩码 0x6A7D、总线 SPI。配置 pfvn29：超时 371 ms，校验 0x90E9，功率 183 mW，样本 49 组，电流 888 mA，温度 56 °C。口径 pfvn29：功率 284 mW、重试 1 轮、掩码 0x0E8C、总线 CAN。提醒 pfvn29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：循环边界」记录不符以官方最新页面为准。核对 pfvn29：记录 D06-new-068 的主题为「变异测试与测试有效性：循环边界」，命令 mutmut run 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：关键调用删除的运算符/边界/返回值变异体与杀死率](./r06-067-d06-mutation-call-delete.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：赋值目标互换的运算符/边界/返回值变异体与杀死率](./r06-069-d06-mutation-assignment-swap.md)

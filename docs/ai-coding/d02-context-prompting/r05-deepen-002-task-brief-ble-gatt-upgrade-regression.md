@@ -1,12 +1,10 @@
 ---
 title: "深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归"
-description: "版本升级回归：围绕「围绕BLE GATT/GAP 连接与通知的任务书五件套指南」补充 BLE GATT/GAP 连接与通知 的失败样例、裁剪前后 token 对比、反例与团队复用清单（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r05", "上下文与提示工程", "深化", "r05-独立深化", "ble-gatt", "topic/ble"]
+description: "版本升级回归：围绕「围绕BLE GATT/GAP 连接与通知的任务书五件套指南」补充 BLE GATT/GAP 连接与通知的失败样例、裁剪前后 token 对比、反例与团队复用清单（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d02-context-prompting/r05-002-task-brief-ble-gatt.md"
 sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,20 +14,20 @@ sources:
   - "ESP-IDF ESP32-C6 蓝牙文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归
+# 围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归
 
-「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-deepen-002）。 本页按 任务书五件套 组织：验收命令为 `bluetoothctl`，通过标准为「写目标与完成定义（一条可执行验收命令）（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。」，核验日期 2026-12-16；算例口径 种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853）。
+「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-deepen-002）。本页按任务书五件套组织：验收命令为 `bluetoothctl`，通过标准为「写目标与完成定义（一条可执行验收命令）（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。」，核验日期 2026-12-16；算例口径种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853）。
 
 ## 场景事实卡：深化：围绕BLE GATT/GAP…（D02-deepen-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | BLE GATT/GAP 连接与通知 · 记录 D02-deepen-002 |
-| 主题焦点 | 版本升级回归：围绕「围绕BLE GATT/GAP 连接与通知的任务书五件套指南」补充 BLE GATT/GAP 连接与通知 的失败样例、裁剪前后 token 对比、反例与团队复用清单 · 记录 D02-deepen-002 |
+| 主题焦点 | 版本升级回归：围绕「围绕BLE GATT/GAP 连接与通知的任务书五件套指南」补充 BLE GATT/GAP 连接与通知的失败样例、裁剪前后 token 对比、反例与团队复用清单 · 记录 D02-deepen-002 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D02-deepen-002 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D02-deepen-002 |
 | 主验证命令 | `bluetoothctl` · 记录 D02-deepen-002 |
-| 验收指标 | 写目标与完成定义（一条可执行验收命令）。 · 记录 D02-deepen-002 |
+| 验收指标 | 写目标与完成定义（一条可执行验收命令）。· 记录 D02-deepen-002 |
 | 适用版本/核验日期 | nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4；核验日期：2026-12-16 · 记录 D02-deepen-002 |
 
 ## 协议字段与现象速查：深化：围绕BLE GATT/GAP…（D02-deepen-002）
@@ -62,34 +60,34 @@ sources:
 
 ## 场景说明与限制条件：深化：围绕BLE GATT/GAP…（D02-deepen-002）
 
-面向 BLE GATT/GAP 连接与通知 的「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」（D02-deepen-002）：先列 任务书五件套 的输入/输出与判定阈值，再运行 `bluetoothctl` 对照结果（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。（记录 S2225-2805/1） 把正常与异常现象都转为可判定条目，并保存到 BLE GATT/GAP 连接与通知 的证据目录；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节。（记录 S2225-2805/2）
+面向 BLE GATT/GAP 连接与通知的「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」（D02-deepen-002）：先列任务书五件套的输入/输出与判定阈值，再运行 `bluetoothctl` 对照结果（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。（记录 S2225-2805/1） 把正常与异常现象都转为可判定条目，并保存到 BLE GATT/GAP 连接与通知的证据目录；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节。（记录 S2225-2805/2）
 
-围绕 D02-deepen-002，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；该条对应记录编号 S2225-2805。 本页证据要求写明：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流，并据此记录 S2225-2805。 具体到 D02-deepen-002：典型故障现象：写特征返回 ATT 0x0D。
+围绕 D02-deepen-002，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；该条对应记录编号 S2225-2805。本页证据要求写明：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流，并据此记录 S2225-2805。具体到 D02-deepen-002：典型故障现象：写特征返回 ATT 0x0D。
 
-针对 任务书五件套 的落地：典型故障现象：notify 不触发或丢包；把 D02-deepen-002 的判定结果写入 S2225-2805。 执行 任务书五件套 时注意：日志样例：W (15320) bt: supervision timeout, reason=0x08；最终由 D02-deepen-002 的清单核验（S2225-2805）。 本页 S2225-2805 复算样例：0xAB61（CRC16）、73 B 载荷、-65 dBm、1 s、1145/425 token、USD 0.000853，记录于 D02-deepen-002（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。
+针对任务书五件套的落地：典型故障现象：notify 不触发或丢包；把 D02-deepen-002 的判定结果写入 S2225-2805。执行任务书五件套时注意：日志样例：W (15320) bt: supervision timeout, reason=0x08；最终由 D02-deepen-002 的清单核验（S2225-2805）。本页 S2225-2805 复算样例：0xAB61（CRC16）、73 B 载荷、-65 dBm、1 s、1145/425 token、USD 0.000853，记录于 D02-deepen-002（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。
 
 关键参数包括 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，寄存器/协议字段涉及 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…；任何示例值都写成可复算条件而非“实测”口吻（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。（记录 S2225-2805/3） 完成后把本页 D02-deepen-002 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S2225-2805/4）
 
-现场核对项（D02-deepen-002）：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改，同时保留 S2225-2805 的原始输出。 在执行记录中补充：CCCD 没有写入或写入了错误句柄，并由 D02-deepen-002 的验收清单核对（S2225-2805）。 检查 D02-deepen-002 时不要漏掉：写目标与完成定义（一条可执行验收命令）；把它对应到编号 S2225-2805 的命令输出。 本页 S2225-2805 复算样例：0xAB61（CRC16）、73 B 载荷、-65 dBm、1 s、1145/425 token、USD 0.000853，记录于 D02-deepen-002（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。
+现场核对项（D02-deepen-002）：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改，同时保留 S2225-2805 的原始输出。在执行记录中补充：CCCD 没有写入或写入了错误句柄，并由 D02-deepen-002 的验收清单核对（S2225-2805）。检查 D02-deepen-002 时不要漏掉：写目标与完成定义（一条可执行验收命令）；把它对应到编号 S2225-2805 的命令输出。本页 S2225-2805 复算样例：0xAB61（CRC16）、73 B 载荷、-65 dBm、1 s、1145/425 token、USD 0.000853，记录于 D02-deepen-002（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。
 
-面向 BLE GATT/GAP 连接与通知 的「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」（D02-deepen-002）：先列 任务书五件套 的输入/输出与判定阈值，再运行 `bluetoothctl` 对照结果（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。（记录 S2225-2805/5） 记录 D02-deepen-002/S2225-2805 的示例参数：73 B 帧、0xAB61 校验、-65 dBm、1 s 退避、1145/425 token（USD 0.000853）。 遗留项须写清影响范围、临时绕过方式与到期复查日；D02-deepen-002 记录不得只留结论。（记录 S2225-2805/6）
+面向 BLE GATT/GAP 连接与通知的「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」（D02-deepen-002）：先列任务书五件套的输入/输出与判定阈值，再运行 `bluetoothctl` 对照结果（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。（记录 S2225-2805/5） 记录 D02-deepen-002/S2225-2805 的示例参数：73 B 帧、0xAB61 校验、-65 dBm、1 s 退避、1145/425 token（USD 0.000853）。遗留项须写清影响范围、临时绕过方式与到期复查日；D02-deepen-002 记录不得只留结论。（记录 S2225-2805/6）
 
-复核清单第 D02-deepen-002 项：写清允许修改范围与验收/回滚标准（编号 S2225-2805）。 从风险控制角度，目标必须写成可验证结果（测试通过/日志无错误/时延达标），禁止写「优化一下」这类不可验收目标。（D02-deepen-002）；在 D02-deepen-002 中把它写成失败注入或回归用例（S2225-2805）。 复核清单第 D02-deepen-002 项：事实参数写清单位、位宽、协议版本与来源章节，例如 MQTT 3.1.1 Keep Alive 60 s、2.4 GHz 信道 6。（D02-deepen-002）（编号 S2225-2805）。
+复核清单第 D02-deepen-002 项：写清允许修改范围与验收/回滚标准（编号 S2225-2805）。从风险控制角度，目标必须写成可验证结果（测试通过/日志无错误/时延达标），禁止写「优化一下」这类不可验收目标。（D02-deepen-002）；在 D02-deepen-002 中把它写成失败注入或回归用例（S2225-2805）。复核清单第 D02-deepen-002 项：事实参数写清单位、位宽、协议版本与来源章节，例如 MQTT 3.1.1 Keep Alive 60 s、2.4 GHz 信道 6。（D02-deepen-002）（编号 S2225-2805）。
 
 ## 操作要点（8 条）（D02-deepen-002）
 
-1. **范围与完成定义。** 「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」的第一约束是边界：对象 BLE GATT/GAP 连接与通知，方法 任务书五件套，禁止把示例值当实测，任何范围外优化另立任务。 记录 D02-deepen-002：对象 BLE GATT/GAP 连接与通知，方法 任务书五件套，验收命令 `bluetoothctl`。
-2. **输入证据与上下文。** 把 Bluetooth SIG 规范页 的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 task-brief-ble-gatt-upgrade-regression，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853）。
-3. **事实参数与口径。** 参数与寄存器以 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 为准，写清单位、位宽与条件（如 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节）；涉及写 1 清除/只读位需回读确认。 核验口径 D02-deepen-002：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `bluetoothctl` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D02-deepen-002：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D02-deepen-002）：写目标与完成定义（一条可执行验收命令）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险：连接参数与手机策略不兼容导致监督超时。两者都应写成反例/失败注入并加入回归集。 反例记录（D02-deepen-002）：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险 连接参数与手机策略不兼容导致监督超时。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853） 记录。 边界记录（D02-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D02-deepen-002）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」的第一约束是边界：对象 BLE GATT/GAP 连接与通知，方法任务书五件套，禁止把示例值当实测，任何范围外优化另立任务。记录 D02-deepen-002：对象 BLE GATT/GAP 连接与通知，方法任务书五件套，验收命令 `bluetoothctl`。
+2. **输入证据与上下文。** 把 Bluetooth SIG 规范页的适用版本、章节与本地 `bluetoothctl` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 task-brief-ble-gatt-upgrade-regression，来源锚点 Bluetooth SIG 规范页，算例/预算种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853）。
+3. **事实参数与口径。** 参数与寄存器以 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 为准，写清单位、位宽与条件（如 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节）；涉及写 1 清除/只读位需回读确认。核验口径 D02-deepen-002：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `bluetoothctl` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D02-deepen-002：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D02-deepen-002）：写目标与完成定义（一条可执行验收命令）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险：连接参数与手机策略不兼容导致监督超时。两者都应写成反例/失败注入并加入回归集。反例记录（D02-deepen-002）：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险连接参数与手机策略不兼容导致监督超时。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853） 记录。边界记录（D02-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D02-deepen-002）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D02-deepen-002）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 任务书五件套 的路径改写后执行，输出与版本需保存到证据目录（记录 D02-deepen-002）（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。
+以下命令按 BLE GATT/GAP 连接与通知与任务书五件套的路径改写后执行，输出与版本需保存到证据目录（记录 D02-deepen-002）（补充：见「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南——版本升级回归」）。
 
 ```bash
 bluetoothctl
@@ -124,8 +122,8 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 | 检查维度 1 | 「深化：围绕BLE GATT/GAP…」核对：连上后 30 s 断开 | 监督超时小于 (1+latency)×interval×2 或丢包 | btmon/btsnoop + 连接参数日志 | timeout ≥ 2×(1+latency)×interval 且实测保持 10… |
 | 检查维度 2 | 「深化：围绕BLE GATT/GAP…」核对：写特征返回 ATT 0x0D | 写入长度与特性值长度不符 | GATT 表 + btmon ATT Write 请求 | 长度/偏移与 GATT 定义一致且返回 0x00 |
 | 检查维度 3 | 「深化：围绕BLE GATT/GAP…」核对：notify 不触发 | 客户端未写 CCCD 0x2902 或未使能 | btmon Handle Value Indication/Notification | CCCD=0x0001 且每次 notify 有 ATT 包 |
-| 检查维度 4 | 「深化：围绕BLE GATT/GAP…」核对：写目标与完成定义（一条可执行验收命令）。 | 是否满足「写目标与完成定义（一条可执行验收命令）。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D02-deepen-002） |
-| 检查维度 5 | 「深化：围绕BLE GATT/GAP…」核对：列出输入证据路径与版本。 | 是否满足「列出输入证据路径与版本。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D02-deepen-002） |
+| 检查维度 4 | 「深化：围绕BLE GATT/GAP…」核对：写目标与完成定义（一条可执行验收命令）。| 是否满足「写目标与完成定义（一条可执行验收命令）。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D02-deepen-002） |
+| 检查维度 5 | 「深化：围绕BLE GATT/GAP…」核对：列出输入证据路径与版本。| 是否满足「列出输入证据路径与版本。」 | 命令 `bluetoothctl` 输出/日志 | 通过 / 需复核（D02-deepen-002） |
 
 ## token/重试预算表（D02-deepen-002）
 
@@ -139,11 +137,11 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 反例与修正（D02-deepen-002）
 
-- **误区 1：** 把「任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-deepen-002）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D02-deepen-002）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D02-deepen-002）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D02-deepen-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 连接参数与手机策略不兼容导致监督超时，必须保留失败输出与 diff（D02-deepen-002）。 纠正：特征长度/偏移校验缺失返回 0x0D（记录 D02-deepen-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853） 仅作口径说明，上板需仪器与环境记录（D02-deepen-002）。 纠正：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改（记录 D02-deepen-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-deepen-002）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D02-deepen-002）。
+- **误区 1：** 把「任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-deepen-002）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D02-deepen-002）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D02-deepen-002）。纠正：CCCD 没有写入或写入了错误句柄（记录 D02-deepen-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖连接参数与手机策略不兼容导致监督超时，必须保留失败输出与 diff（D02-deepen-002）。纠正：特征长度/偏移校验缺失返回 0x0D（记录 D02-deepen-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2225 示例：帧长 73 B、CRC16=0xAB61、RSSI -65 dBm、退避 1 s、输入约 1145 token/输出约 425 token（示例单价折算 USD 0.000853） 仅作口径说明，上板需仪器与环境记录（D02-deepen-002）。纠正：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改（记录 D02-deepen-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-deepen-002）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D02-deepen-002）。
 
 ## 验收核对表（D02-deepen-002）
 
@@ -154,13 +152,13 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - [ ] 任务书含验收命令与禁止项（D02-deepen-002）
 - [ ] 上下文先给路径/时间窗再看全文（D02-deepen-002）
 - [ ] 已保存 `bluetoothctl` 的原始输出、退出码与版本/日期（2026-12-16）（D02-deepen-002）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D02-deepen-002）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D02-deepen-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D02-deepen-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D02-deepen-002）
 
 ## 相关条目（D02-deepen-002）
 
-- R05 基础页：[r05-002-task-brief-ble-gatt.md](r05-002-task-brief-ble-gatt.md)
+- 基础页：[r05-002-task-brief-ble-gatt.md](r05-002-task-brief-ble-gatt.md)
 - 同模块关联：[r05-deepen-014-few-shot-lwip-tcp-upgrade-regression.md](r05-deepen-014-few-shot-lwip-tcp-upgrade-regression.md)
 - 跨模块阅读 D05：[r05-001-min-repro-wifi-provision.md](../d05-ai-debugging/r05-001-min-repro-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,10 +167,14 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 来源与口径核对（D02-deepen-002）
 
-以下来源用于「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南…」R05 口径核对（记录 D02-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：围绕BLE GATT/GAP 连接与通知的任务书五件套指南…」 口径核对（记录 D02-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-002）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-002）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-002）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-002）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-002）
+
+---
+
+**上一篇**：[任务书五件套：Wi-Fi STA/AP 配网与断连场景的可验收写法——审计证据、合规与许可](./r05-deepen-001-task-brief-wifi-provision-audit-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[任务书五件套模板：MQTT 3.1.1/5 over TLS 联网与重连调试任务单——跨工](./r05-deepen-003-task-brief-mqtt-tls-cross-tool.md)

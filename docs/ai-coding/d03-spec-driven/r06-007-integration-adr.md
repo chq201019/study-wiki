@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：集成测试 的ADR 决策记录"
-description: "集成测试 · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "integration", "adr"]
+title: "规格驱动：集成测试的ADR 决策记录"
+description: "集成测试 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "integration", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：集成测试 的ADR 决策记录
+# 规格驱动：集成测试的ADR 决策记录
 
-示例 oely91：电压 2.8 V；超时 533 ms；总线 UART；掩码 0xFF7D。 归档 oely91：步长 48 B；偏移 0x6D2E；功率 138 mW；电流 392 mA；电压 3.4 V；总线 CAN；主题 集成测试 · ADR 决策记录。 示例 oely91：重试 8 次；温度 53 °C；频率 306 kHz；总线 UART。
+示例 oely91：电压 2.8 V；超时 533 ms；总线 UART；掩码 0xFF7D。归档 oely91：步长 48 B；偏移 0x6D2E；功率 138 mW；电流 392 mA；电压 3.4 V；总线 CAN；主题集成测试 · ADR 决策记录。示例 oely91：重试 8 次；温度 53 °C；频率 306 kHz；总线 UART。
 
 ## 适用范围与核验口径（nyulxy）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 oely91：偏移 0x2562；阈值 56 %；温度 80 °C；超时 540 ms；电压 3.4 V；总线 SPI。 样例 oely91：重试 8 轮；频率 577 kHz；阈值 74 %；掩码 0xFF7D；总线 I2C。 跟踪 oely91：频率 167 kHz；样本 75 组；接口 I2C；重试 3 轮；步长 50 B。
+核对 oely91：偏移 0x2562；阈值 56 %；温度 80 °C；超时 540 ms；电压 3.4 V；总线 SPI。样例 oely91：重试 8 轮；频率 577 kHz；阈值 74 %；掩码 0xFF7D；总线 I2C。跟踪 oely91：频率 167 kHz；样本 75 组；接口 I2C；重试 3 轮；步长 50 B。
 
 ## 核心要点（8 条）（nyulxy）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-007） |
 | `pytest -q -k integration_adr --junitxml=reports/integration-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-007） |
 
-验收 oely91：功率 601 mW，偏移 0x6D2E，校验 0x3731，时钟 21 MHz，步长 45 B，频率 473 kHz。 对照 oely91：电压 3.0 V；时钟 136 MHz；超时 392 ms；接口 CAN；电流 362 mA；偏移 0xEB71。 口径 oely91：超时 247 ms、掩码 0xCADA、电压 3.3 V、功率 810 mW。
+验收 oely91：功率 601 mW，偏移 0x6D2E，校验 0x3731，时钟 21 MHz，步长 45 B，频率 473 kHz。对照 oely91：电压 3.0 V；时钟 136 MHz；超时 392 ms；接口 CAN；电流 362 mA；偏移 0xEB71。口径 oely91：超时 247 ms、掩码 0xCADA、电压 3.3 V、功率 810 mW。
 
 ```markdown
 # ADR-014：集成测试 · ADR 决策记录 的决策记录
@@ -138,27 +137,31 @@ def test_acceptance_integration_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009035 / 88 MHz / 63 ms / 3.2 V / 92% / 117 KB / R06-D03 / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009035 / 88 MHz / 63 ms / 3.2 V / 92% / 117 KB / E0412 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nyulxy）
 
-验收 oely91：电流 140 mA，频率 292 kHz，掩码 0xAF67，总线 ADC，步长 9 B。 归档 oely91：时钟 174 MHz；掩码 0xCADA；频率 640 kHz；偏移 0x440E；阈值 72 %；超时 258 ms。 归档 oely91：电压 2.3 V，步长 42 B，偏移 0x8B1E，掩码 0xFF7D，温度 31 °C，电流 478 mA；命令 pytest --collect-only -q。
+验收 oely91：电流 140 mA，频率 292 kHz，掩码 0xAF67，总线 ADC，步长 9 B。归档 oely91：时钟 174 MHz；掩码 0xCADA；频率 640 kHz；偏移 0x440E；阈值 72 %；超时 258 ms。归档 oely91：电压 2.3 V，步长 42 B，偏移 0x8B1E，掩码 0xFF7D，温度 31 °C，电流 478 mA；命令 pytest --collect-only -q。
 
-配置 oely91：温度 17 °C、偏移 0x6D2E、重试 5 次、接口 UART、频率 463 kHz。 示例 oely91：偏移 0x2562，接口 PWM，电流 458 mA，电压 2.6 V，总线 UART。 验收 oely91：重试 4 次，功率 900 mW，校验 0x3731，超时 218 ms。
+配置 oely91：温度 17 °C、偏移 0x6D2E、重试 5 次、接口 UART、频率 463 kHz。示例 oely91：偏移 0x2562，接口 PWM，电流 458 mA，电压 2.6 V，总线 UART。验收 oely91：重试 4 次，功率 900 mW，校验 0x3731，超时 218 ms。
 
-样例 oely91：重试 1 次；电流 747 mA；掩码 0xAF67；校验 0xEAE7；总线 PWM。 对照 oely91：功率 605 mW、电流 147 mA、频率 605 kHz、样本 39 份、总线 DMA。 基线 oely91：样本 84 条；掩码 0xCADA；步长 53 KB；重试 2 轮；时钟 161 MHz。 复核 oely91：样本 43 条、校验 0xE425、功率 494 mW、温度 94 °C、接口 GPIO。 跟踪 oely91：总线 PWM；掩码 0xCADA；阈值 81 %；温度 73 °C；重试 4 轮。
+样例 oely91：重试 1 次；电流 747 mA；掩码 0xAF67；校验 0xEAE7；总线 PWM。对照 oely91：功率 605 mW、电流 147 mA、频率 605 kHz、样本 39 份、总线 DMA。基线 oely91：样本 84 条；掩码 0xCADA；步长 53 KB；重试 2 轮；时钟 161 MHz。复核 oely91：样本 43 条、校验 0xE425、功率 494 mW、温度 94 °C、接口 GPIO。跟踪 oely91：总线 PWM；掩码 0xCADA；阈值 81 %；温度 73 °C；重试 4 轮。
 
 ## 关联阅读（nyulxy）
 
-- R06 配套深化页：[r06-deepen-007-integration-adr.md](r06-deepen-007-integration-adr.md)
-- 同模块 R06 关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
+- 配套深化页：[r06-deepen-007-integration-adr.md](r06-deepen-007-integration-adr.md)
+- 同模块关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nyulxy）
 
-核对 oely91：功率 834 mW，接口 SPI，电压 2.6 V，样本 67 份，超时 334 ms。 归档 oely91：电流 60 mA、样本 31 条、接口 SPI、步长 14 KB。 基线 oely91：步长 48 B，重试 2 次，总线 DMA，校验 0xEAE7。 跟踪 oely91：样本 90 条、重试 2 轮、温度 38 °C、时钟 129 MHz、频率 758 kHz。 提醒 oely91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · ADR 决策记录」记录不符以官方最新页面为准。 核对 oely91：记录 D03-new-007 的主题为「集成测试 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+核对 oely91：功率 834 mW，接口 SPI，电压 2.6 V，样本 67 份，超时 334 ms。归档 oely91：电流 60 mA、样本 31 条、接口 SPI、步长 14 KB。基线 oely91：步长 48 B，重试 2 次，总线 DMA，校验 0xEAE7。跟踪 oely91：样本 90 条、重试 2 轮、温度 38 °C、时钟 129 MHz、频率 758 kHz。提醒 oely91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成测试 · ADR 决策记录」记录不符以官方最新页面为准。核对 oely91：记录 D03-new-007 的主题为「集成测试 · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：集成测试的PRD 与验收标准](./r06-006-integration-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的接口契约](./r06-008-integration-contract.md)

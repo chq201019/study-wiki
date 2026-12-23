@@ -1,9 +1,8 @@
 ---
 title: "从需求到证据：MQTT/TLS 验收标准"
-description: "为 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 + Zephyr MQTT）编写 验收标准：字段…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "为 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 + Zephyr MQTT）编写验收标准：字段…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16"
@@ -18,7 +17,7 @@ sources:
 
 # 从需求到证据：MQTT/TLS 验收标准
 
-「从需求到证据：MQTT/TLS 验收标准」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-014）。 本页按 验收标准 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词（补充：见「从需求到证据：MQTT/TLS 验收标准」）。」，核验日期 2026-12-16；算例口径 种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）。
+「从需求到证据：MQTT/TLS 验收标准」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-014）。本页按验收标准组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词（补充：见「从需求到证据：MQTT/TLS 验收标准」）。」，核验日期 2026-12-16；算例口径种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）。
 
 ## 场景事实卡：从需求到证据：MQTT/TLS 验收标准（D03-new-014）
 
@@ -29,7 +28,7 @@ sources:
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D03-new-014 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D03-new-014 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D03-new-014 |
-| 验收指标 | 验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。 · 记录 D03-new-014 |
+| 验收指标 | 验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。· 记录 D03-new-014 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D03-new-014 |
 
 ## 硬件/网络参数速查：从需求到证据：MQTT/TLS 验收标准（D03-new-014）
@@ -62,34 +61,34 @@ sources:
 
 ## 工程边界与上下文：从需求到证据：MQTT/TLS 验收标准（D03-new-014）
 
-「从需求到证据：MQTT/TLS 验收标准」（D03-new-014）不假设读者记住手册细节，先把 MQTT 3.1.1/5 over TLS 联网与重连 的寄存器/协议字段与 验收标准 的观测点放到同一证据目录。（记录 S4385-6142/1） 风险前置检查：验收标准 缺少可测字段或版本引用；同时避免 规格与测试/接口契约不一致。两项都要写成失败注入或回归用例（补充：见「从需求到证据：MQTT/TLS 验收标准」）。（记录 S4385-6142/2）
+「从需求到证据：MQTT/TLS 验收标准」（D03-new-014）不假设读者记住手册细节，先把 MQTT 3.1.1/5 over TLS 联网与重连的寄存器/协议字段与验收标准的观测点放到同一证据目录。（记录 S4385-6142/1） 风险前置检查：验收标准缺少可测字段或版本引用；同时避免规格与测试/接口契约不一致。两项都要写成失败注入或回归用例（补充：见「从需求到证据：MQTT/TLS 验收标准」）。（记录 S4385-6142/2）
 
-现场记录要点：典型故障现象：CONNACK 0x05 not authorized；填写时附上 D03-new-014 与编号 S4385-6142。 对 D03-new-014 的验收而言，典型故障现象：每 90 s 断线重连；核对通过后登记 S4385-6142。 本页证据要求写明：日志样例：E (5130) esp-tls: mbedtls_x509_crt_verify failed -0x2D00，并据此记录 S4385-6142。
+现场记录要点：典型故障现象：CONNACK 0x05 not authorized；填写时附上 D03-new-014 与编号 S4385-6142。对 D03-new-014 的验收而言，典型故障现象：每 90 s 断线重连；核对通过后登记 S4385-6142。本页证据要求写明：日志样例：E (5130) esp-tls: mbedtls_x509_crt_verify failed -0x2D00，并据此记录 S4385-6142。
 
-结合 验收标准，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0；若与预期不符，按 S4385-6142 回到原始证据定位（D03-new-014）。 另一条可核验信息：规格与测试/接口契约不一致；它决定 MQTT 3.1.1/5 over TLS 联网与重连 的排错顺序与回退点（D03-new-014 / S4385-6142）。 本页 S4385-6142 复算样例：0x70D1（CRC16）、73 B 载荷、-80 dBm、1 s、505/185 token、USD 0.000373，记录于 D03-new-014。
+结合验收标准，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0；若与预期不符，按 S4385-6142 回到原始证据定位（D03-new-014）。另一条可核验信息：规格与测试/接口契约不一致；它决定 MQTT 3.1.1/5 over TLS 联网与重连的排错顺序与回退点（D03-new-014 / S4385-6142）。本页 S4385-6142 复算样例：0x70D1（CRC16）、73 B 载荷、-80 dBm、1 s、505/185 token、USD 0.000373，记录于 D03-new-014。
 
-操作时先读 OASIS MQTT 3.1.1 规范 的版本与章节，再对照本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出；若结果不符，回到 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 检查配置差异（补充：见「从需求到证据：MQTT/TLS 验收标准」）。（记录 S4385-6142/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 MQTT 3.1.1/5 over TLS 联网与重连 故障先读本页清单避免重复踩坑。（记录 S4385-6142/4）
+操作时先读 OASIS MQTT 3.1.1 规范的版本与章节，再对照本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出；若结果不符，回到固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code… 检查配置差异（补充：见「从需求到证据：MQTT/TLS 验收标准」）。（记录 S4385-6142/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 MQTT 3.1.1/5 over TLS 联网与重连故障先读本页清单避免重复踩坑。（记录 S4385-6142/4）
 
-复核清单第 D03-new-014 项：CA 证书未烧录或用错 SNI/域名（编号 S4385-6142）。 把上述事实落到 MQTT 3.1.1/5 over TLS 联网与重连 场景：每条验收项对应一条可执行命令：pytest 用例、mosquitto_sub 断言、tshark 字段检查或串口日志正则，最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D03-new-014 / S4385-6142）。 本页证据要求写明：量化阈值写明测量条件：ping 1000 包丢包率 0%（有线）、弱网 tc netem 5% 丢包下重连 <60 s，并据此记录 S4385-6142。 对 D03-new-014 的预算口径（S4385-6142）：输入 505 token、输出 185 token、折算 USD 0.000373；伴随 0x70D1/73 B/-80 dBm/1 s 的复算参数。
+复核清单第 D03-new-014 项：CA 证书未烧录或用错 SNI/域名（编号 S4385-6142）。把上述事实落到 MQTT 3.1.1/5 over TLS 联网与重连场景：每条验收项对应一条可执行命令：pytest 用例、mosquitto_sub 断言、tshark 字段检查或串口日志正则，最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D03-new-014 / S4385-6142）。本页证据要求写明：量化阈值写明测量条件：ping 1000 包丢包率 0%（有线）、弱网 tc netem 5% 丢包下重连 <60 s，并据此记录 S4385-6142。对 D03-new-014 的预算口径（S4385-6142）：输入 505 token、输出 185 token、折算 USD 0.000373；伴随 0x70D1/73 B/-80 dBm/1 s 的复算参数。
 
-D03-new-014 把「从需求到证据：MQTT/TLS 验收标准」当作可验证工程：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 验收标准，预算口径 种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）。（记录 S4385-6142/5） 对 D03-new-014 的预算口径（S4385-6142）：输入 505 token、输出 185 token、折算 USD 0.000373；伴随 0x70D1/73 B/-80 dBm/1 s 的复算参数。 本页算例/预算口径：种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S4385-6142/6）
+D03-new-014 把「从需求到证据：MQTT/TLS 验收标准」当作可验证工程：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法验收标准，预算口径种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）。（记录 S4385-6142/5） 对 D03-new-014 的预算口径（S4385-6142）：输入 505 token、输出 185 token、折算 USD 0.000373；伴随 0x70D1/73 B/-80 dBm/1 s 的复算参数。本页算例/预算口径：种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S4385-6142/6）
 
-复核清单第 D03-new-014 项：填写验收标准字段并标注来源（编号 S4385-6142）。 从风险控制角度，验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。（D03-new-014）；在 D03-new-014 中把它写成失败注入或回归用例（S4385-6142）。 对 D03-new-014 的验收而言，网络类验收必须包含负面测试：错误密码 CONNACK 0x05、证书过期、断网 30 s 重连。（D03-new-014）；核对通过后登记 S4385-6142。
+复核清单第 D03-new-014 项：填写验收标准字段并标注来源（编号 S4385-6142）。从风险控制角度，验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。（D03-new-014）；在 D03-new-014 中把它写成失败注入或回归用例（S4385-6142）。对 D03-new-014 的验收而言，网络类验收必须包含负面测试：错误密码 CONNACK 0x05、证书过期、断网 30 s 重连。（D03-new-014）；核对通过后登记 S4385-6142。
 
 ## 操作要点（8 条）（D03-new-014）
 
-1. **范围与完成定义。** 「从需求到证据：MQTT/TLS 验收标准」的第一约束是边界：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 验收标准，禁止把示例值当实测，任何范围外优化另立任务。 记录 D03-new-014：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 验收标准，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 mqtt-tls-acceptance，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373） 仅用于说明计算口径。 核验口径 D03-new-014：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D03-new-014：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D03-new-014）：验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D03-new-014）：验收标准 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D03-new-014）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D03-new-014）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「从需求到证据：MQTT/TLS 验收标准」的第一约束是边界：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法验收标准，禁止把示例值当实测，任何范围外优化另立任务。记录 D03-new-014：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法验收标准，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 mqtt-tls-acceptance，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373） 仅用于说明计算口径。核验口径 D03-new-014：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D03-new-014：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D03-new-014）：验收标准使用 Given-When-Then 或「操作→可观测结果→判定命令」格式，避免主观词。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D03-new-014）：验收标准缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D03-new-014）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `openssl s_client -connect broker.example:8883 -servername brok…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D03-new-014）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D03-new-014）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 验收标准 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-014）（补充：见「从需求到证据：MQTT/TLS 验收标准」）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与验收标准的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-014）（补充：见「从需求到证据：MQTT/TLS 验收标准」）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -103,7 +102,7 @@ sha256sum evidence_D03-new-014.log 2>/dev/null || true
 git diff --stat && git diff --check
 ```
 
-### 验收标准 字段模板（D03-new-014）
+### 验收标准字段模板（D03-new-014）
 
 ```yaml
 - field: "验收项编号与关联需求"
@@ -139,11 +138,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D03-new-014）
 
-- **误区 1：** 把「验收标准 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-014）。 纠正：规格与测试/接口契约不一致（记录 D03-new-014）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D03-new-014）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D03-new-014）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-014）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D03-new-014）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373） 仅作口径说明，上板需仪器与环境记录（D03-new-014）。 纠正：验收标准 缺少可测字段或版本引用（记录 D03-new-014）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-014）。 纠正：规格与测试/接口契约不一致（记录 D03-new-014）。
+- **误区 1：** 把「验收标准缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-014）。纠正：规格与测试/接口契约不一致（记录 D03-new-014）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D03-new-014）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D03-new-014）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-014）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D03-new-014）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4385 示例：帧长 73 B、CRC16=0x70D1、RSSI -80 dBm、退避 1 s、输入约 505 token/输出约 185 token（示例单价折算 USD 0.000373） 仅作口径说明，上板需仪器与环境记录（D03-new-014）。纠正：验收标准缺少可测字段或版本引用（记录 D03-new-014）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-014）。纠正：规格与测试/接口契约不一致（记录 D03-new-014）。
 
 ## 交付前自查（D03-new-014）
 
@@ -154,13 +153,13 @@ git diff --stat && git diff --check
 - [ ] 验收证据保存命令、版本、原始输出与时间戳，失败项不勾选。（D03-new-014）
 - [ ] 字段带型号/版本/来源章节（D03-new-014）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D03-new-014）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D03-new-014）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D03-new-014）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D03-new-014）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D03-new-014）
 
 ## 关联阅读（D03-new-014）
 
-- R05 配套深化页：[r05-deepen-014-mqtt-tls-acceptance-failure-postmortem.md](r05-deepen-014-mqtt-tls-acceptance-failure-postmortem.md)
+- 配套深化页：[r05-deepen-014-mqtt-tls-acceptance-failure-postmortem.md](r05-deepen-014-mqtt-tls-acceptance-failure-postmortem.md)
 - 同模块关联：[r05-018-coap-thread-contract.md](r05-018-coap-thread-contract.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D03-new-014）
 
-以下来源用于「从需求到证据：MQTT/TLS 验收标准」R05 口径核对（记录 D03-new-014），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「从需求到证据：MQTT/TLS 验收标准」 口径核对（记录 D03-new-014），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-014）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-014）
@@ -177,3 +176,7 @@ git diff --stat && git diff --check
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-014）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-014）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-014）
+
+---
+
+**上一篇**：[MQTT 3.1.1/5 over TLS 联网与重连接口契约撰写指南](./r05-013-mqtt-tls-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT/TLS项目测试计划字段与判定表](./r05-015-mqtt-tls-testplan.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：检查点恢复与制品校验——双轨比对与证据复核"
-description: "深化重构·双轨比对：检查点恢复与制品校验（回滚与双轨验证）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "rollback-dual", "checkpoint-restore", "deepen"]
+title: "深化重构：检查点恢复与制品校验——双轨比对与证据复核"
+description: "深化重构·双轨比对：检查点恢复与制品校验（回滚与双轨验证）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "checkpoint-restore"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-054-rollback-dual-checkpoint-restore.md"
 refactor_group: "回滚与双轨验证"
 refactor_kind: "回滚与双轨验证"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：检查点恢复与制品校验——双轨比对与证据复核
+# 深化重构：检查点恢复与制品校验——双轨比对与证据复核
 
-复核 otou44 把 测试保护网 映射为 输出格式，并核对 地址 0x080342EC，同时并发 14 通道 | 端口 /dev/ttyUSB0；另依赖 28 个 / 电流 973 mA，种子 7849。 针对证据归档场景，抽检 otou44 复算 用例 71 条，且依赖 20 个；重试 7 轮 | 超时 1589 ms；版本 v6.2.4，同时地址 0x40049858；另阈值 65 %。 盘点 otou44 对 配置默认值 设置阈值并记录 误报率 20 %；并版本 v9.8.6；另地址 0x60019094 | 种子 98958；电流 655 mA；并校验 0x84B8。
+复核 otou44 把测试保护网映射为输出格式，并核对地址 0x080342EC，同时并发 14 通道 | 端口 /dev/ttyUSB0；另依赖 28 个 / 电流 973 mA，种子 7849。针对证据归档场景，抽检 otou44 复算用例 71 条，且依赖 20 个；重试 7 轮 | 超时 1589 ms；版本 v6.2.4，同时地址 0x40049858；另阈值 65 %。盘点 otou44 对配置默认值设置阈值并记录误报率 20 %；并版本 v9.8.6；另地址 0x60019094 | 种子 98958；电流 655 mA；并校验 0x84B8。
 
 ## 适用范围与核验口径（otou44）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 otou44 把「深化重构·双轨比对：检查点恢复与制品校验（回滚与」的测试断言拆为可复算项，其中 芯片 STM32G4 170 MHz / 版本 v3.1.9；掩码 0xABEE，频率分频 210；用例 20 条 / 地址 0x40015038。 登记 otou44 将 采样率、调用图 与 帧率 30 fps，同时步长 2901 B、误报率 12 %；芯片 ESP32-S3 240 MHz / 掩码 0x507D | 耗时 572 ms 并列比对。 针对错误路径场景，归档 otou44 复算 偏移 0x049F；并版本 v2.3.6 / 行号 961 L；并电流 1932 mA，误差 153 %。
+示例 otou44 把「深化重构·双轨比对：检查点恢复与制品校验（回滚与」的测试断言拆为可复算项，其中芯片 STM32G4 170 MHz / 版本 v3.1.9；掩码 0xABEE，频率分频 210；用例 20 条 / 地址 0x40015038。登记 otou44 将采样率、调用图与帧率 30 fps，同时步长 2901 B、误报率 12 %；芯片 ESP32-S3 240 MHz / 掩码 0x507D | 耗时 572 ms 并列比对。针对错误路径场景，归档 otou44 复算偏移 0x049F；并版本 v2.3.6 / 行号 961 L；并电流 1932 mA，误差 153 %。
 
 ## 核心要点（8 条）（otou44）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D054） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D054） |
 
-核对 D08-D054 otou44 的 回滚步骤 结论：阈值 95 %；误差 52 ppm；行号 81 L | 线程 YUYV | 偏移 0x067C；并地址 0x40005FB8 / 掩码 0x9EA3。 口径 otou44 提示：「深化重构·双轨比对：检查点恢复与制品校验（回滚与双轨验证）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D054）。 以 D08-D054 otou44 为基线，兼容层 需满足 总线 CSI，同时深度 3 级，误差 149 % | 覆盖率 62 % / 线程 S16_LE；另并发 19 线程。
+核对 D08-D054 otou44 的回滚步骤结论：阈值 95 %；误差 52 ppm；行号 81 L | 线程 YUYV | 偏移 0x067C；并地址 0x40005FB8 / 掩码 0x9EA3。口径 otou44 提示：「深化重构·双轨比对：检查点恢复与制品校验（回滚与双轨验证）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D054）。以 D08-D054 otou44 为基线，兼容层需满足总线 CSI，同时深度 3 级，误差 149 % | 覆盖率 62 % / 线程 S16_LE；另并发 19 线程。
 
 ```diff
 @@ rollback.yaml @@
@@ -72,12 +70,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-D054 | 主题 检查点恢复与制品校验 | 批次 回滚与双轨验证 | 样本 27 | 阈值 76% | 复核角度：双轨比对
+#  重构迁移：D08-D054 | 主题 检查点恢复与制品校验 | 批次 回滚与双轨验证 | 样本 27 | 阈值 76% | 复核角度：双轨比对
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：检查点恢复与制品校验（D08-D054）
+#  测试保护网与双轨验证：检查点恢复与制品校验（D08-D054）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-checkpoint-restore-dual-run-compare_baseline.txt
 pytest -q -k checkpoint_restore_27 --junitxml=reports/rollback-dual-checkpoint-restore-dual-run-compare_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D054"
 ```
 
 ```yaml
-# R08 回滚方案：检查点恢复与制品校验（D08-D054）
+#  回滚方案：检查点恢复与制品校验（D08-D054）
 rollback:
   flag: "feature_flag_checkpoint_restore"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（otou44）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / 检查点恢复与制品校验；页面类型 独立深化；核验日期 2026-12-17（0x0476 / 0x400036E4 / 49 ms / 3.3 V / ADC / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 92 MHz / 61 mA / 304 mW / 56 ppm / 104 °C / 24 bit / 292 byte / 173 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D054）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / 检查点恢复与制品校验；页面类型独立深化；核验日期 2026-12-17（0x0476 / 0x400036E4 / 49 ms / 3.3 V / ADC / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 92 MHz / 61 mA / 304 mW / 56 ppm / 104 °C / 24 bit / 292 byte / 173 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D054）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 27 条，记录 reports/rollback-dual-checkpoint-restore-dual-run-compare_before.xml（0x0A02 / 0x40018BA0 / 62 ms / 3.4 V / SDIO / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 93 MHz / 64 mA / 311 mW / 57 ppm / 14 °C / 25 bit / 293 byte / 174 Hz / 62 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D054）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x04C6 / 0x400207E4 / 75 ms / 3.5 V / CAN / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 94 MHz / 67 mA / 318 mW / 58 ppm / 19 °C / 26 bit / 294 byte / 175 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D054）
 - **事实 4：** 双轨验证：比对 51 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C6E / 0x4001A4A8 / 88 ms / 1.8 V / I2S / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 95 MHz / 70 mA / 325 mW / 59 ppm / 24 °C / 27 bit / 295 byte / 176 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D054）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030E7 / 40 MHz / 241 ms / 3.4 V / 94% / 295 KB / 48 kHz / 16 bit / R08-D08 / E0659 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030E7 / 40 MHz / 241 ms / 3.4 V / 94% / 295 KB / 48 kHz / 16 bit / E0659 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（otou44）
 
-按 D08-D054 otou44 口径，双轨验证 给出 缓冲 239 byte | 依赖 5 项，且耗时 83 ms，用例 55 条。 在兼容接口步骤中，复跑 otou44 先固定 采样率 88 Hz / 覆盖率 95 %；用例 41 条，且版本 v5.0.3、误差 94 ppm 再登记 双轨验证。 样例 otou44 检查时采样 行号 212 L | 队列 34 项；掩码 0x94D4，误差 101 ppm | 深度 5 层 | 芯片 ATmega328P 16 MHz，关联项 配置默认值。
+按 D08-D054 otou44 口径，双轨验证给出缓冲 239 byte | 依赖 5 项，且耗时 83 ms，用例 55 条。在兼容接口步骤中，复跑 otou44 先固定采样率 88 Hz / 覆盖率 95 %；用例 41 条，且版本 v5.0.3、误差 94 ppm 再登记双轨验证。样例 otou44 检查时采样行号 212 L | 队列 34 项；掩码 0x94D4，误差 101 ppm | 深度 5 层 | 芯片 ATmega328P 16 MHz，关联项配置默认值。
 
-围绕 性能基线 与 性能基线，演练 otou44 留档 地址 0x50025680，且温度 68 °C，且端口 /dev/ttyUSB0，帧率 35 fps、依赖 17 个；样本 172 批，同时频率分频 141。 针对「深化重构·双轨比对：检查点恢复与制品校验（回滚与双轨」复核 兼容接口：对照 otou44 给出 耗时 546 ms，同时深度 9 级，分辨率 x800，且频率分频 255 / 缓冲 28 KB；步长 505 KB，且功率 535 mW。 以 D08-D054 otou44 为基线，分步提交 需满足 线程 PCM；另端口 /dev/ttyUSB0；频率 162 kHz；超时 1798 ms；芯片 ATmega328P 16 MHz。
+围绕性能基线与性能基线，演练 otou44 留档地址 0x50025680，且温度 68 °C，且端口 /dev/ttyUSB0，帧率 35 fps、依赖 17 个；样本 172 批，同时频率分频 141。针对「深化重构·双轨比对：检查点恢复与制品校验（回滚与双轨」复核兼容接口：对照 otou44 给出耗时 546 ms，同时深度 9 级，分辨率 x800，且频率分频 255 / 缓冲 28 KB；步长 505 KB，且功率 535 mW。以 D08-D054 otou44 为基线，分步提交需满足线程 PCM；另端口 /dev/ttyUSB0；频率 162 kHz；超时 1798 ms；芯片 ATmega328P 16 MHz。
 
-以 D08-D054 otou44 为基线，迁移批次 需满足 样本 467 组；频率 233 Hz，且缓冲 454 byte | 芯片 RP2040 133 MHz，同时采样率 9 kHz；另线程 YUYV，端口 spidev0.0。 围绕 帧缓冲对齐 与 依赖地图，口径 otou44 留档 帧率 60 fps、频率 200 kHz，且校验 0x0DB7；队列 51 项 / 地址 0x20009F74，芯片 MSP430F5529，且误报率 10 %。
+以 D08-D054 otou44 为基线，迁移批次需满足样本 467 组；频率 233 Hz，且缓冲 454 byte | 芯片 RP2040 133 MHz，同时采样率 9 kHz；另线程 YUYV，端口 spidev0.0。围绕帧缓冲对齐与依赖地图，口径 otou44 留档帧率 60 fps、频率 200 kHz，且校验 0x0DB7；队列 51 项 / 地址 0x20009F74，芯片 MSP430F5529，且误报率 10 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「检查点恢复与制品校验 / 回滚与双轨验证」，记录号 D08-D054，样本 27 条（D08-D054 / 样本 71 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「双轨比对」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-054-rollback-dual-checkpoint-restore.md（D08-D054 / 样本 88 / 阈值 82% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（otou44）
 
-- R08 基础页：[r08-054-rollback-dual-checkpoint-restore.md](r08-054-rollback-dual-checkpoint-restore.md)
-- 同模块 R08 关联页（D08-N109）：[r08-109-dependency-upgrade-linter-config-move.md](r08-109-dependency-upgrade-linter-config-move.md)
+- 基础页：[r08-054-rollback-dual-checkpoint-restore.md](r08-054-rollback-dual-checkpoint-restore.md)
+- 同模块关联页（D08-N109）：[r08-109-dependency-upgrade-linter-config-move.md](r08-109-dependency-upgrade-linter-config-move.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（otou44）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：影子流量双轨结果比对——兼容层拆除与证据复核](./r08-deepen-053-d08-shadow-compare-compat-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：回滚手册与联系人清单——失败回退记录与证据复核](./r08-deepen-055-d08-rollback-runbook-failure-record.md)

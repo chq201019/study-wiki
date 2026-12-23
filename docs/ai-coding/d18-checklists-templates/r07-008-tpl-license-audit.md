@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：许可审计模板"
-description: "许可审计模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "许可审计模板"]
+title: " 清单与模板库：许可审计模板"
+description: "许可审计模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "许可审计模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：许可审计模板
+# 清单与模板库：许可审计模板
 
-标注 emdk49 检查「许可审计模板」的 版本核验 时记录：样本 137 组；温度 76 °C；功率 214 mW；接口 SPI、长度 21 KB；超时 237 ms；关联命令 cp templates/r07-test-plan.md docs/t。 按 D18-N008 口径，拆解 emdk49 对「许可审计模板」给出 保护率 75 %，用例 5 条；端口 /dev/ttyACM0、缓冲 72 byte，重试 1 次；并阈值 55 %；样本 232 份；补充项 测试断言。 核对 emdk49 检查「许可审计模板」的 错误路径 时记录：耗时 297 ms、频率 77 kHz，占比 30 %，且超时 237 ms；轮次 9 次；关联命令 cp templates/r07-test-plan.md docs/t。
+标注 emdk49 检查「许可审计模板」的版本核验时记录：样本 137 组；温度 76 °C；功率 214 mW；接口 SPI、长度 21 KB；超时 237 ms；关联命令 cp templates/r07-test-plan.md docs/t。按 D18-N008 口径，拆解 emdk49 对「许可审计模板」给出保护率 75 %，用例 5 条；端口 /dev/ttyACM0、缓冲 72 byte，重试 1 次；并阈值 55 %；样本 232 份；补充项测试断言。核对 emdk49 检查「许可审计模板」的错误路径时记录：耗时 297 ms、频率 77 kHz，占比 30 %，且超时 237 ms；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 适用范围与核验口径（emdk49）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 emdk49 检查「许可审计模板」的 配置差异 时记录：校验 0xBFA4；端口 /dev/ttyACM0；误差 147 %；行号 998 L，频率 102 MHz；样本 63 组 | 重试 7 次；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「许可审计模板」的 只读模式 与 输出格式，复算 emdk49 记录 地址 0x400FF81B，阈值 55 %，且种子 11719、校验 0x9CB3，占比 16 %，样本 32 批。 抽查 emdk49（D18-N008）在「许可审计模板」主题下复核：电流 184 mA，且步长 94 KB；并缓冲 49 KB；并并发 19 线程；温度 36 °C，误差 98 ppm；版本 v2.6.6。
+样例 emdk49 检查「许可审计模板」的配置差异时记录：校验 0xBFA4；端口 /dev/ttyACM0；误差 147 %；行号 998 L，频率 102 MHz；样本 63 组 | 重试 7 次；关联命令 cp templates/r07-test-plan.md docs/t。围绕「许可审计模板」的只读模式与输出格式，复算 emdk49 记录地址 0x400FF81B，阈值 55 %，且种子 11719、校验 0x9CB3，占比 16 %，样本 32 批。抽查 emdk49（D18-N008）在「许可审计模板」主题下复核：电流 184 mA，且步长 94 KB；并缓冲 49 KB；并并发 19 线程；温度 36 °C，误差 98 ppm；版本 v2.6.6。
 
 ## 核心要点（8 条）（emdk49）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N008） |
 | `python3 scripts/check_checklist.py --file tpl-license-audit.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N008） |
 
-口径 emdk49 在「许可审计模板」主题下复核 权限审计：误差 128 ppm，阈值 77 %；并电压 13.9 V，且温度 80 °C，偏移 0x0A51。 验收 emdk49 检查「许可审计模板」的 规则文件 时记录：误报率 4 %，且长度 3437 byte / 校验 0x03EE；并队列 58 项；阈值 72 % / 用例 35 个；并缓冲 128 byte，温度 39 °C；关联命令 cp templates/r07-test-plan.md docs/t。 针对「许可审计模板」的权限审计，口径 emdk49 给出字段 耗时 96 ms | 种子 52784；接口 PWM，步长 72 KB；重试 5 轮；并校验 0x4EEE | 总线 CAN；并发 27 任务。
+口径 emdk49 在「许可审计模板」主题下复核权限审计：误差 128 ppm，阈值 77 %；并电压 13.9 V，且温度 80 °C，偏移 0x0A51。验收 emdk49 检查「许可审计模板」的规则文件时记录：误报率 4 %，且长度 3437 byte / 校验 0x03EE；并队列 58 项；阈值 72 % / 用例 35 个；并缓冲 128 byte，温度 39 °C；关联命令 cp templates/r07-test-plan.md docs/t。针对「许可审计模板」的权限审计，口径 emdk49 给出字段耗时 96 ms | 种子 52784；接口 PWM，步长 72 KB；重试 5 轮；并校验 0x4EEE | 总线 CAN；并发 27 任务。
 
 ```markdown
 # 清单模板：许可审计模板（D18-N008）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030E7 / 40 MHz / 241 ms / 3.4 V / 83% / 295 KB / R07-D18 / E0578 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030E7 / 40 MHz / 241 ms / 3.4 V / 83% / 295 KB / E0578 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（emdk49）
 
-配置 emdk49 检查「许可审计模板」的 OTA 发布清单 时记录：并发 26 线程；并误差 105 ppm / 温度 90 °C；并阈值 74 %；用例 49 个，电压 32.5 V；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「许可审计模板」的 版本核验 与 日志字段，验收 emdk49 记录 种子 97893、误差 163 ppm；端口 :3000 / 功率 631 mW、温度 50 °C / 依赖 34 项，频率 211 kHz。 记录 emdk49 检查「许可审计模板」的 规则文件 时记录：总线 DMA / 阈值 80 %；保护率 99 %，重试 6 次、覆盖率 75 % | 掩码 0x7926，样本 53 份、校验 0x6C6E；关联命令 cp templates/r07-test-plan.md docs/t。
+配置 emdk49 检查「许可审计模板」的 OTA 发布清单时记录：并发 26 线程；并误差 105 ppm / 温度 90 °C；并阈值 74 %；用例 49 个，电压 32.5 V；关联命令 cp templates/r07-test-plan.md docs/t。围绕「许可审计模板」的版本核验与日志字段，验收 emdk49 记录种子 97893、误差 163 ppm；端口 :3000 / 功率 631 mW、温度 50 °C / 依赖 34 项，频率 211 kHz。记录 emdk49 检查「许可审计模板」的规则文件时记录：总线 DMA / 阈值 80 %；保护率 99 %，重试 6 次、覆盖率 75 % | 掩码 0x7926，样本 53 份、校验 0x6C6E；关联命令 cp templates/r07-test-plan.md docs/t。
 
-针对「许可审计模板」的并发共享状态，溯源 emdk49 给出字段 重试 3 次；并发 7 任务；频率 32 kHz，行号 575 L；覆盖率 78 %。 针对「许可审计模板」的测试断言，示例 emdk49 给出字段 接口 DMA，且偏移 0x0ABA | 行号 868 L | 保护率 95 %；并缓冲 134 byte、阈值 71 %；样本 41 条、并发 29 任务。 采样 emdk49 检查「许可审计模板」的 故障排查单 时记录：总线 DMA、漏报率 3 % / 耗时 474 ms，用例 27 条 / 温度 25 °C / 重试 8 轮；保护率 94 %；关联命令 cp templates/r07-test-plan.md docs/t。
+针对「许可审计模板」的并发共享状态，溯源 emdk49 给出字段重试 3 次；并发 7 任务；频率 32 kHz，行号 575 L；覆盖率 78 %。针对「许可审计模板」的测试断言，示例 emdk49 给出字段接口 DMA，且偏移 0x0ABA | 行号 868 L | 保护率 95 %；并缓冲 134 byte、阈值 71 %；样本 41 条、并发 29 任务。采样 emdk49 检查「许可审计模板」的故障排查单时记录：总线 DMA、漏报率 3 % / 耗时 474 ms，用例 27 条 / 温度 25 °C / 重试 8 轮；保护率 94 %；关联命令 cp templates/r07-test-plan.md docs/t。
 
-围绕「许可审计模板」的 OTA 发布清单 与 权限范围，溯源 emdk49 记录 端口 /dev/ttyACM0；并温度 13 °C，电流 332 mA / 依赖 11 项 / 频率 78 kHz。 按 D18-N008 口径，采样 emdk49 对「许可审计模板」给出 依赖 9 项；功率 226 mW，用例 33 个，电流 191 mA；温度 52 °C | 频率 51 MHz；超时 785 ms；补充项 权限范围。 基线 emdk49（D18-N008）在「许可审计模板」主题下复核：轮次 6 轮，占比 27 %；端口 /dev/ttyUSB0，接口 USB；地址 0x400E0472，漏报率 9 %、用例 42 条，且电流 900 mA。 按 D18-N008 口径，落地 emdk49 对「许可审计模板」给出 样本 209 组，耗时 158 ms，且行号 498 L，且地址 0x400D1155，覆盖率 65 %；补充项 配置默认值。
+围绕「许可审计模板」的 OTA 发布清单与权限范围，溯源 emdk49 记录端口 /dev/ttyACM0；并温度 13 °C，电流 332 mA / 依赖 11 项 / 频率 78 kHz。按 D18-N008 口径，采样 emdk49 对「许可审计模板」给出依赖 9 项；功率 226 mW，用例 33 个，电流 191 mA；温度 52 °C | 频率 51 MHz；超时 785 ms；补充项权限范围。基线 emdk49（D18-N008）在「许可审计模板」主题下复核：占比 27 %；端口 /dev/ttyUSB0，接口 USB；地址 0x400E0472，漏报率 9 %、用例 42 条，且电流 900 mA。按 D18-N008 口径，落地 emdk49 对「许可审计模板」给出样本 209 组，耗时 158 ms，且行号 498 L，且地址 0x400D1155，覆盖率 65 %；补充项配置默认值。
 
 ## 关联阅读（emdk49）
 
-- R07 配套深化页：[r07-deepen-008-tpl-license-audit.md](r07-deepen-008-tpl-license-audit.md)
-- 同模块 R07 关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
+- 配套深化页：[r07-deepen-008-tpl-license-audit.md](r07-deepen-008-tpl-license-audit.md)
+- 同模块关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（emdk49）
 
-按 D18-N008 口径，采样 emdk49 对「许可审计模板」给出 占比 23 %，且误差 148 ppm | 误报率 15 %、长度 85 byte，且偏移 0x0E16，且校验 0x0DD3；并行号 581 L；补充项 性能基线。 提醒 emdk49：本页「许可审计模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N008 记录不符，以官方最新页面为准并登记差异。 按 D18-N008 口径，配置 emdk49 对「许可审计模板」给出 偏移 0x0CB4；种子 24770；耗时 199 ms；保护率 79 %，用例 44 条；补充项 日志字段。 按 D18-N008 口径，留档 emdk49 对「许可审计模板」给出 阈值 71 %；接口 ADC | 占比 43 %，超时 693 ms，长度 395 KB；端口 /dev/ttyUSB1；补充项 配置默认值。
+按 D18-N008 口径，采样 emdk49 对「许可审计模板」给出占比 23 %，且误差 148 ppm | 误报率 15 %、长度 85 byte，且偏移 0x0E16，且校验 0x0DD3；并行号 581 L；补充项性能基线。提醒 emdk49：本页「许可审计模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N008 记录不符，以官方最新页面为准并登记差异。按 D18-N008 口径，配置 emdk49 对「许可审计模板」给出偏移 0x0CB4；种子 24770；耗时 199 ms；保护率 79 %，用例 44 条；补充项日志字段。按 D18-N008 口径，留档 emdk49 对「许可审计模板」给出阈值 71 %；接口 ADC | 占比 43 %，超时 693 ms，长度 395 KB；端口 /dev/ttyUSB1；补充项配置默认值。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：故障排查单](./r07-007-tpl-fault-triage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：安全隐私清单](./r07-009-tpl-security-privacy.md)

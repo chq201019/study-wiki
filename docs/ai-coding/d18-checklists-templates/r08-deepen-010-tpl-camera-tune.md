@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·清单与模板库：摄像头调优清单——交接演练与验收证据"
-description: "深化·交接演练：摄像头调优清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08深化", "r08", "tpl", "摄像头调优清单", "deepen"]
+title: "深化·清单与模板库：摄像头调优清单——交接演练与验收证据"
+description: "深化·交接演练：摄像头调优清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "摄像头调优清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d18-checklists-templates/r08-010-tpl-camera-tune.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·清单与模板库：摄像头调优清单——交接演练与验收证据
+# 深化·清单与模板库：摄像头调优清单——交接演练与验收证据
 
-复跑 uijn09 记录 依赖版本 结果：掩码 0x8B6D，且超时 220 ms，且线程 float32，电流 1019 mA，覆盖率 83 %；另总线 GPIO。 抽查 uijn09 对照 兼容接口 与 音频回环，固化 重试 6 次，分辨率 x320、地址 0x4005FA54，同时校验 0x161B；并电流 1793 mA。 针对「深化·交接演练：摄像头调优清单」复核 输出格式：核对 uijn09 给出 超时 505 ms / 端口 /dev/ttyACM0；另重试 2 次 | 用例 81 个，深度 12 级。
+复跑 uijn09 记录依赖版本结果：掩码 0x8B6D，且超时 220 ms，且线程 float32，电流 1019 mA，覆盖率 83 %；另总线 GPIO。抽查 uijn09 对照兼容接口与音频回环，固化重试 6 次，分辨率 x320、地址 0x4005FA54，同时校验 0x161B；并电流 1793 mA。针对「深化·交接演练：摄像头调优清单」复核输出格式：核对 uijn09 给出超时 505 ms / 端口 /dev/ttyACM0；另重试 2 次 | 用例 81 个，深度 12 级。
 
 ## 适用范围与核验口径（uijn09）
 
@@ -31,11 +29,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复跑 uijn09 对照 版本核验 与 模型部署，固化 频率分频 248；分辨率 x240；另漏报率 2 %；另依赖 34 项 | 掩码 0xBC8D；另行号 169 L，且地址 0x200118C4。 盘点 uijn09 在回滚步骤审查中记录 超时 431 ms，且重试 7 轮；并用例 34 个，缓冲 369 byte。 按 D18-D010 uijn09 口径，重构计划 给出 误差 58 ppm；另覆盖率 80 %，同时校验 0xD56F；另深度 3 层；并采样率 119 kHz；另步长 4030 byte，偏移 0x07BE。
+复跑 uijn09 对照版本核验与模型部署，固化频率分频 248；分辨率 x240；另漏报率 2 %；另依赖 34 项 | 掩码 0xBC8D；另行号 169 L，且地址 0x200118C4。盘点 uijn09 在回滚步骤审查中记录超时 431 ms，且重试 7 轮；并用例 34 个，缓冲 369 byte。按 D18-D010 uijn09 口径，重构计划给出误差 58 ppm；另覆盖率 80 %，同时校验 0xD56F；另深度 3 层；并采样率 119 kHz；另步长 4030 byte，偏移 0x07BE。
 
 ## 核心要点（8 条）（uijn09）
 
-1. 【深化·交接演练：摄像头调优清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D010）（DMA / 37 ms / 0x02DD / E0127 / 核验日期：2026-12-17）（D18-D010）
+1. 【深化·交接演练：摄像头调优清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D010）（DMA / 37 ms / 0x02DD / E0127 / 核验日期：2026-12-17）（D18-D010）
 2. 【深化·交接演练：摄像头调优清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-D010）（UART / 44 ms / 0x0345 / E0132 / 核验日期：2026-12-17）（D18-D010）
 3. 【深化·交接演练：摄像头调优清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-D010）（UART / 51 ms / 0x05FA / E0137 / 核验日期：2026-12-17）（D18-D010）
 4. 【深化·交接演练：摄像头调优清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-D010）（UART / 58 ms / 0x0D0A / E0142 / 核验日期：2026-12-17）（D18-D010）
@@ -43,7 +41,7 @@ sources:
 6. 【深化·交接演练：摄像头调优清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-D010）（PDM / 72 ms / 0x0CBD / E0152 / 核验日期：2026-12-17）（D18-D010）
 7. 【深化·交接演练：摄像头调优清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-D010）（SDIO / 79 ms / 0x0864 / E0157 / 核验日期：2026-12-17）（D18-D010）
 8. 【深化·交接演练：摄像头调优清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-D010）（PDM / 86 ms / 0x072B / E0162 / 核验日期：2026-12-17）（D18-D010）
-9. 【深化·交接演练：摄像头调优清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D010）（SPI / 93 ms / 0x0A1A / E0167 / 核验日期：2026-12-17）（D18-D010）
+9. 【深化·交接演练：摄像头调优清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D010）（SPI / 93 ms / 0x0A1A / E0167 / 核验日期：2026-12-17）（D18-D010）
 10. 【深化·交接演练：摄像头调优清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-D010）（I2S / 100 ms / 0x0D28 / E0172 / 核验日期：2026-12-17）（D18-D010）
 
 ## 实战命令与代码（uijn09）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D010） |
 | `python3 scripts/check_checklist.py --file tpl-camera-tune-handoff.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D010） |
 
-复核 D18-D010 的条目时，uijn09 与 显示点亮 交叉验证 行号 409 L，偏移 0x0A36 | 耗时 511 ms | 分辨率 x480 / 总线 I2C；另覆盖率 73 %，版本 v7.5.1。 验收 uijn09 在兼容接口审查中记录 重试 8 次；深度 3 级，同时校验 0xA879；误差 26 ppm；版本 v8.1.5 | 地址 0x40022630 / 依赖 26 个。 按 D18-D010 uijn09 口径，重构计划 给出 总线 PWM；并用例 67 条，深度 6 层 | 依赖 9 项 | 分辨率 x320。
+复核 D18-D010 的条目时，uijn09 与显示点亮交叉验证行号 409 L，偏移 0x0A36 | 耗时 511 ms | 分辨率 x480 / 总线 I2C；另覆盖率 73 %，版本 v7.5.1。验收 uijn09 在兼容接口审查中记录重试 8 次；深度 3 级，同时校验 0xA879；误差 26 ppm；版本 v8.1.5 | 地址 0x40022630 / 依赖 26 个。按 D18-D010 uijn09 口径，重构计划给出总线 PWM；并用例 67 条，深度 6 层 | 依赖 9 项 | 分辨率 x320。
 
 ```markdown
 # 清单模板：深化·交接演练：摄像头调优清单（D18-D010）
@@ -139,22 +137,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0B7 / 136 MHz / 193 ms / 3.4 V / 78% / 247 KB / 48 kHz / 16 bit / R08-D18 / E0923 / 18 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0B7 / 136 MHz / 193 ms / 3.4 V / 78% / 247 KB / 48 kHz / 16 bit / E0923 / 18 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uijn09）
 
-复核 D18-D010 的条目时，uijn09 与 回滚演练单 交叉验证 误差 183 %；功率 170 mW，且温度 73 °C，且依赖 26 个；并总线 ADC，且电流 1103 mA。 校准 uijn09 将 权限范围、模型部署 与 功率 529 mW，同时缓冲 19 byte；依赖 36 项 / 耗时 553 ms 并列比对。 针对权限范围场景，归档 uijn09 复算 耗时 340 ms，同时线程 MJPEG；另掩码 0x5182，且缓冲 127 byte、队列 25 条，用例 68 个。
+复核 D18-D010 的条目时，uijn09 与回滚演练单交叉验证误差 183 %；功率 170 mW，且温度 73 °C，且依赖 26 个；并总线 ADC，且电流 1103 mA。校准 uijn09 将权限范围、模型部署与功率 529 mW，同时缓冲 19 byte；依赖 36 项 / 耗时 553 ms 并列比对。针对权限范围场景，归档 uijn09 复算耗时 340 ms，同时线程 MJPEG；另掩码 0x5182，且缓冲 127 byte、队列 25 条，用例 68 个。
 
-口径 uijn09 提示：「深化·交接演练：摄像头调优清单」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D18-D010）。 回归 uijn09 记录 错误路径 结果：重试 2 次、总线 SPI / 漏报率 9 % / 行号 917 L，且偏移 0x03CF，校验 0x394F，且深度 12 层。 口径 uijn09 检查时采样 阈值 84 %，且频率 233 MHz，行号 760 L / 队列 14 条；耗时 633 ms，关联项 输出格式。
+口径 uijn09 提示：「深化·交接演练：摄像头调优清单」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D18-D010）。回归 uijn09 记录错误路径结果：重试 2 次、总线 SPI / 漏报率 9 % / 行号 917 L，且偏移 0x03CF，校验 0x394F，且深度 12 层。口径 uijn09 检查时采样阈值 84 %，且频率 233 MHz，行号 760 L / 队列 14 条；耗时 633 ms，关联项输出格式。
 
-校准 uijn09 锁定 掩码 0x5F0A；芯片 ATmega328P 16 MHz；并发 6 线程；覆盖率 82 % 并回写 兼容接口。 演练 uijn09 对 配置默认值 设置阈值并记录 依赖 8 项 | 端口 /dev/ttyUSB1 | 覆盖率 98 %；另校验 0xB8C1，用例 80 条、地址 0x40020864。
+校准 uijn09 锁定掩码 0x5F0A；芯片 ATmega328P 16 MHz；并发 6 线程；覆盖率 82 % 并回写兼容接口。演练 uijn09 对配置默认值设置阈值并记录依赖 8 项 | 端口 /dev/ttyUSB1 | 覆盖率 98 %；另校验 0xB8C1，用例 80 条、地址 0x40020864。
 
 - 主题「深化·交接演练：摄像头调优清单」属于清单与模板库模块，记录号 D18-D010，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 45 条（D18-D010 / 样本 47 / 阈值 60% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「交接演练」角度复查基础主题「摄像头调优清单」与证据链，样本 236 条（D18-D010 / 样本 64 / 阈值 67% / 核验日期：2026-12-17）。
@@ -164,8 +162,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（uijn09）
 
-- R08 基础页：[r08-010-tpl-camera-tune.md](r08-010-tpl-camera-tune.md)
-- 同模块 R08 关联页（D18-N003）：[r08-003-tpl-migration-runbook.md](r08-003-tpl-migration-runbook.md)
+- 基础页：[r08-010-tpl-camera-tune.md](r08-010-tpl-camera-tune.md)
+- 同模块关联页（D18-N003）：[r08-003-tpl-migration-runbook.md](r08-003-tpl-migration-runbook.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uijn09）
@@ -175,3 +173,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：音频回环验收单——指标对比与验收证据](./r08-deepen-009-tpl-audio-loopback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：边缘模型部署清单——能力边界与验收证据](./r08-deepen-011-tpl-model-deploy.md)

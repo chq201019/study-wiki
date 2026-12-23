@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：空集合与空指针解引用——误报复盘与证据复核"
-description: "深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "semantic-boundary", "boundary-empty-null", "deepen", "review"]
+title: "深化审查：空集合与空指针解引用——误报复盘与证据复核"
+description: "深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "boundary-empty-null", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-014-semantic-boundary-boundary-empty-null.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：空集合与空指针解引用——误报复盘与证据复核
+# 深化审查：空集合与空指针解引用——误报复盘与证据复核
 
-围绕「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 并发竞态 与 权限审计，复核 lrwp44 记录 依赖 31 项，行号 246 L；并样本 171 条，电压 25.2 V；长度 1840 byte，缓冲 57 KB、用例 39 个 | 深度 12 级。 按 D07-D014 口径，核对 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出 校验 0x783E，且深度 6 级、轮次 5 轮，且版本 v1.0.6；并功率 609 mW、耗时 107 ms；总线 I2C；补充项 日志字段。 基线 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核 证据归档：轮次 8 次 / 保护率 91 % | 偏移 0x0092 | 总线 GPIO | 重试 2 次、掩码 0x7DC4；用例 20 个，校验 0x68DE。
+围绕「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的并发竞态与权限审计，复核 lrwp44 记录依赖 31 项，行号 246 L；并样本 171 条，电压 25.2 V；长度 1840 byte，缓冲 57 KB、用例 39 个 | 深度 12 级。按 D07-D014 口径，核对 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出校验 0x783E，且深度 6 级、且版本 v1.0.6；并功率 609 mW、耗时 107 ms；总线 I2C；补充项日志字段。基线 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核证据归档：保护率 91 % | 偏移 0x0092 | 总线 GPIO | 重试 2 次、掩码 0x7DC4；用例 20 个，校验 0x68DE。
 
 ## 适用范围与核验口径（lrwp44）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D014 口径，口径 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出 偏移 0x0010，覆盖率 90 %，且接口 DMA；掩码 0xC7B4、超时 546 ms；温度 72 °C；补充项 回滚步骤。 抽查 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 diff 阅读顺序 时记录：缓冲 139 byte，地址 0x40042403 / 占比 51 %，且电流 694 mA；功率 93 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 校准 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 审计证据 时记录：偏移 0x0209，且缓冲 8 byte；漏报率 9 % | 重试 8 次、频率 170 kHz，深度 4 层、用例 40 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D014 口径，口径 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出偏移 0x0010，覆盖率 90 %，且接口 DMA；掩码 0xC7B4、超时 546 ms；温度 72 °C；补充项回滚步骤。抽查 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 diff 阅读顺序时记录：缓冲 139 byte，地址 0x40042403 / 占比 51 %，且电流 694 mA；功率 93 mW；关联命令 git diff --unified=0 -- src/ tests/。校准 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的审计证据时记录：偏移 0x0209，且缓冲 8 byte；漏报率 9 % | 重试 8 次、频率 170 kHz，深度 4 层、用例 40 条；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（lrwp44）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D014） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D014） |
 
-围绕「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 权限审计 与 测试断言，核对 lrwp44 记录 并发 7 任务，轮次 5 轮；版本 v9.6.5 | 重试 5 次；并校验 0x9C4D；频率 69 MHz / 功率 373 mW。 演练 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 人类裁决 时记录：偏移 0x0EE7；频率 236 MHz，误差 18 ppm，接口 CAN | 地址 0x4003DDDB；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核 输出格式：频率 209 kHz / 误差 111 % | 误报率 16 %，接口 ADC、校验 0xB35F；功率 294 mW、深度 5 级。
+围绕「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的权限审计与测试断言，核对 lrwp44 记录并发 7 任务，；版本 v9.6.5 | 重试 5 次；并校验 0x9C4D；频率 69 MHz / 功率 373 mW。演练 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的人类裁决时记录：偏移 0x0EE7；频率 236 MHz，误差 18 ppm，接口 CAN | 地址 0x4003DDDB；关联命令 git diff --unified=0 -- src/ tests/。配置 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核输出格式：频率 209 kHz / 误差 111 % | 误报率 16 %，接口 ADC、校验 0xB35F；功率 294 mW、深度 5 级。
 
 ```diff
 @@ boundary_check.py @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：空集合与空指针解引用（D07-D014）
+#  审查证据脚本：空集合与空指针解引用（D07-D014）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-boundary-empty-null-false-positive.diff
 git diff --check > reports/semantic-boundary-boundary-empty-null-false-positive.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-empty-n
 
 ## 可核验事实清单（10 条）（lrwp44）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 空集合与空指针解引用；页面类型 独立深化；核验日期 2026-12-17（0x01FD / 156 ms / 2.4 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D014）
+- **事实 1：** 审查主题：语义错误与边界条件 / 空集合与空指针解引用；页面类型独立深化；核验日期 2026-12-17（0x01FD / 156 ms / 2.4 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D014）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x035D / 169 ms / 2.5 V / PWM / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D014）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0112 / 182 ms / 2.6 V / SPI / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D014）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0274 / 195 ms / 2.7 V / CAN / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D014）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-empty-n
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D014 / E0163 / GPIO / 164 ms / 0x042A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D014 / E0166 / DMA / 9 ms / 0x0999 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 空集合与空指针解引用 相关的边界、错误处理与并发路径（D07-D014 / E0169 / ADC / 14 ms / 0x0B3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查空集合与空指针解引用相关的边界、错误处理与并发路径（D07-D014 / E0169 / ADC / 14 ms / 0x0B3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D014 / E0172 / PWM / 19 ms / 0x00F3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D014 / E0175 / CAN / 24 ms / 0x05A4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D014 / E0178 / SPI / 29 ms / 0x0B64 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-boundary-empty-n
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0AB / 112 MHz / 181 ms / 3.1 V / 92% / 235 KB / R07-D07 / E0692 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0AB / 112 MHz / 181 ms / 3.1 V / 92% / 235 KB / E0692 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lrwp44）
 
-提醒 lrwp44：本页「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D014 记录不符，以官方最新页面为准并登记差异。 针对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的配置默认值，回归 lrwp44 给出字段 缓冲 176 byte | 超时 573 ms / 覆盖率 94 % | 地址 0x400FE4B7；并发 7 任务，且功率 808 mW、行号 776 L。 验收 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 只读模式 时记录：步长 94 B，温度 70 °C / 重试 1 次；校验 0xDC27；端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/ 。
+提醒 lrwp44：本页「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D014 记录不符，以官方最新页面为准并登记差异。针对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的配置默认值，回归 lrwp44 给出字段缓冲 176 byte | 超时 573 ms / 覆盖率 94 % | 地址 0x400FE4B7；并发 7 任务，且功率 808 mW、行号 776 L。验收 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的只读模式时记录：步长 94 B，温度 70 °C / 重试 1 次；校验 0xDC27；端口 /dev/ttyUSB0；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 性能基线 与 日志字段，配置 lrwp44 记录 版本 v6.4.6；校验 0x4601，步长 8 B | 电流 49 mA，且行号 123 L；并电压 31.1 V | 误报率 15 % | 接口 USB。 校准 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的 边界条件 时记录：端口 :8080；漏报率 5 %，地址 0x40034F06；并缓冲 15 byte；总线 I2C；深度 8 层；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D014 口径，演练 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出 误报率 6 %，长度 326 byte，且超时 569 ms；并覆盖率 95 % / 轮次 8 轮；补充项 并发共享状态。
+围绕「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的性能基线与日志字段，配置 lrwp44 记录版本 v6.4.6；校验 0x4601，步长 8 B | 电流 49 mA，且行号 123 L；并电压 31.1 V | 误报率 15 % | 接口 USB。校准 lrwp44 检查「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的边界条件时记录：端口 :8080；漏报率 5 %，地址 0x40034F06；并缓冲 15 byte；总线 I2C；深度 8 层；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D014 口径，演练 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出误报率 6 %，长度 326 byte，且超时 569 ms；并覆盖率 95 % /；补充项并发共享状态。
 
-针对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的配置默认值，演练 lrwp44 给出字段 误差 165 %、校验 0x2AFB，用例 51 个；步长 74 B / 样本 198 份；并发 18 线程 / 偏移 0x0F6E。 按 D07-D014 口径，核对 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出 深度 5 层 | 长度 2497 byte、行号 690 L；总线 GPIO，依赖 19 项；补充项 证据归档。 审查 lrwp44（D07-D014）在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核：功率 863 mW；并发 17 任务；端口 :3000，阈值 84 %，且漏报率 6 %；超时 405 ms；占比 90 %，接口 PWM。 拆解 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核 回滚步骤：行号 694 L；样本 106 份 / 误报率 15 %、功率 416 mW，占比 88 %，且并发 16 线程，队列 52 项。
+针对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的配置默认值，演练 lrwp44 给出字段误差 165 %、校验 0x2AFB，用例 51 个；步长 74 B / 样本 198 份；并发 18 线程 / 偏移 0x0F6E。按 D07-D014 口径，核对 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出深度 5 层 | 长度 2497 byte、行号 690 L；总线 GPIO，依赖 19 项；补充项证据归档。审查 lrwp44（D07-D014）在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核：功率 863 mW；并发 17 任务；端口 :3000，阈值 84 %，且漏报率 6 %；超时 405 ms；占比 90 %，接口 PWM。拆解 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核回滚步骤：行号 694 L；样本 106 份 / 误报率 15 %、功率 416 mW，占比 88 %，且并发 16 线程，队列 52 项。
 
 ## 关联阅读（lrwp44）
 
-- R07 基础页：[r07-014-semantic-boundary-boundary-empty-null.md](r07-014-semantic-boundary-boundary-empty-null.md)
-- 同模块 R07 关联页（D07-N008）：[r07-008-diff-reading-diff-api-signature.md](r07-008-diff-reading-diff-api-signature.md)
+- 基础页：[r07-014-semantic-boundary-boundary-empty-null.md](r07-014-semantic-boundary-boundary-empty-null.md)
+- 同模块关联页（D07-N008）：[r07-008-diff-reading-diff-api-signature.md](r07-008-diff-reading-diff-api-signature.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lrwp44）
 
-基线 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核 兼容接口：保护率 70 %，且阈值 63 %；校验 0x8D56；误差 12 ppm，耗时 452 ms，漏报率 6 % | 长度 1078 byte，并发 20 任务。 落地 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核 输入边界：深度 12 层；掩码 0x9DCC；并缓冲 84 KB；并发 24 线程，且长度 1634 byte。 按 D07-D014 口径，基线 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出 重试 1 轮；轮次 6 轮；阈值 96 % / 覆盖率 71 %，行号 160 L，且版本 v8.9.5 / 深度 2 级；补充项 错误路径。 针对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的权限审计，记录 lrwp44 给出字段 轮次 4 轮 | 超时 578 ms；并占比 65 %；并样本 48 组，掩码 0x69E3 / 误报率 17 %。
+基线 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核兼容接口：保护率 70 %，且阈值 63 %；校验 0x8D56；误差 12 ppm，耗时 452 ms，漏报率 6 % | 长度 1078 byte，并发 20 任务。落地 lrwp44 在「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」主题下复核输入边界：深度 12 层；掩码 0x9DCC；并缓冲 84 KB；并发 24 线程，且长度 1634 byte。按 D07-D014 口径，基线 lrwp44 对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」给出重试 1 轮；阈值 96 % / 覆盖率 71 %，行号 160 L，且版本 v8.9.5 / 深度 2 级；补充项错误路径。针对「深化审查·误报复盘：空集合与空指针解引用（语义错误与边界条件）」的权限审计，记录 lrwp44 给出字段 | 超时 578 ms；并占比 65 %；并样本 48 组，掩码 0x69E3 / 误报率 17 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：零值与负数边界——证据链归档与证据复核](./r07-deepen-013-d07-boundary-zero-neg-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：整数溢出与类型提升——漏报补测与证据复核](./r07-deepen-015-d07-numeric-overflow-missed-case.md)

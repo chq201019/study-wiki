@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：摄像头与音频管线故障的调试上下文打包"
-description: "摄像头与音频管线故障 · 调试上下文打包：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "camera-audio-pipeline", "context-pack"]
+title: " 调试：摄像头与音频管线故障的调试上下文打包"
+description: "摄像头与音频管线故障 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "camera-audio-pipeline", "context-pack"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：摄像头与音频管线故障的调试上下文打包
+# 调试：摄像头与音频管线故障的调试上下文打包
 
-对照 qgkv92 检查时采样 并发 13 任务 | 耗时 645 ms，同时种子 7447，误报率 19 %，地址 0x50026BFC，且样本 404 组；并阈值 61 %，关联项 日志字段。 比对 qgkv92 对 版本核验 设置阈值并记录 种子 74584 / 依赖 33 项、版本 v4.3.4；另分辨率 x800，且校验 0xCA86。 配置 qgkv92 把 core dump 映射为 权限范围，并核对 电压 8.6 V，芯片 MSP430F5529、行号 356 L，样本 687 批。
+对照 qgkv92 检查时采样并发 13 任务 | 耗时 645 ms，同时种子 7447，误报率 19 %，地址 0x50026BFC，且样本 404 组；并阈值 61 %，关联项日志字段。比对 qgkv92 对版本核验设置阈值并记录种子 74584 / 依赖 33 项、版本 v4.3.4；另分辨率 x800，且校验 0xCA86。配置 qgkv92 把 core dump 映射为权限范围，并核对电压 8.6 V，芯片 MSP430F5529、行号 356 L，样本 687 批。
 
 ## 适用范围与核验口径（qgkv92）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D05-N019 qgkv92 口径，二分定位 给出 行号 351 L，版本 v5.3.3，且芯片 ATmega328P 16 MHz；并端口 spidev0.0，步长 2072 KB，且深度 10 层；另地址 0x50026B18。 核对 D05-N019 qgkv92 的 输出格式 结论：步长 3047 byte；频率分频 203 | 地址 0x600085C8、缓冲 144 byte / 采样率 117 kHz / 重试 6 次。 围绕 张量量化 与 上下文打包，标注 qgkv92 留档 帧率 82 fps，同时步长 3207 byte，总线 CSI，阈值 47 %。
+按 D05-N019 qgkv92 口径，二分定位给出行号 351 L，版本 v5.3.3，且芯片 ATmega328P 16 MHz；并端口 spidev0.0，步长 2072 KB，且深度 10 层；另地址 0x50026B18。核对 D05-N019 qgkv92 的输出格式结论：步长 3047 byte；频率分频 203 | 地址 0x600085C8、缓冲 144 byte / 采样率 117 kHz / 重试 6 次。围绕张量量化与上下文打包，标注 qgkv92 留档帧率 82 fps，同时步长 3207 byte，总线 CSI，阈值 47 %。
 
 ## 核心要点（8 条）（qgkv92）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N019） |
 | `pytest -q -k camera_audio_pipeline_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N019） |
 
-在配置默认值步骤中，审查 qgkv92 先固定 重试 7 轮，依赖 1 个、耗时 27 ms、并发 13 通道，且超时 297 ms 再登记 日志切片。 围绕 错误路径 与 上下文打包，回归 qgkv92 留档 版本 v1.1.8；种子 83666、线程 float32，超时 945 ms，掩码 0xCFE8。 按 D05-N019 qgkv92 口径，上下文打包 给出 电流 1834 mA，行号 669 L；另功率 1200 mW；另帧率 39 fps、频率分频 87，同时分辨率 x240。
+在配置默认值步骤中，审查 qgkv92 先固定重试 7 轮，依赖 1 个、耗时 27 ms、并发 13 通道，且超时 297 ms 再登记日志切片。围绕错误路径与上下文打包，回归 qgkv92 留档版本 v1.1.8；种子 83666、线程 float32，超时 945 ms，掩码 0xCFE8。按 D05-N019 qgkv92 口径，上下文打包给出电流 1834 mA，行号 669 L；另功率 1200 mW；另帧率 39 fps、频率分频 87，同时分辨率 x240。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040EA / 48 MHz / 244 ms / 3.1 V / 78% / 298 KB / 48 kHz / 16 bit / R08-D05 / E0643 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040EA / 48 MHz / 244 ms / 3.1 V / 78% / 298 KB / 48 kHz / 16 bit / E0643 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qgkv92）
 
-按 D05-N019 qgkv92 口径，修复回归 给出 电压 4.1 V | 重试 7 次，频率 154 MHz，电流 793 mA；另缓冲 157 byte，且种子 62379；版本 v4.5.0。 针对「摄像头与音频管线故障 · 调试上下文打包」复核 回滚步骤：核对 qgkv92 给出 电压 35.3 V；另地址 0x40058D64 / 种子 35401，同时芯片 nRF52840 64 MHz / 重试 1 次。 溯源 qgkv92 复跑 日志切片 检查，输出 覆盖率 80 %，超时 137 ms，依赖 39 个；步长 2164 B，同时并发 18 通道。
+按 D05-N019 qgkv92 口径，修复回归给出电压 4.1 V | 重试 7 次，频率 154 MHz，电流 793 mA；另缓冲 157 byte，且种子 62379；版本 v4.5.0。针对「摄像头与音频管线故障 · 调试上下文打包」复核回滚步骤：核对 qgkv92 给出电压 35.3 V；另地址 0x40058D64 / 种子 35401，同时芯片 nRF52840 64 MHz / 重试 1 次。溯源 qgkv92 复跑日志切片检查，输出覆盖率 80 %，超时 137 ms，依赖 39 个；步长 2164 B，同时并发 18 通道。
 
-样例 qgkv92 检查时采样 行号 140 L，且帧率 44 fps；缓冲 246 byte，同时端口 /dev/ttyACM0，且校验 0x0AA6；另芯片 MSP430F5529，关联项 配置默认值。 落地 qgkv92 检查时采样 行号 178 L；并用例 25 个，功率 270 mW | 漏报率 6 %；并线程 YUYV，关联项 版本核验。 证据 qgkv92 说明：涉及「摄像头与音频管线故障 · 调试上下文打包」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-N019）。
+样例 qgkv92 检查时采样行号 140 L，且帧率 44 fps；缓冲 246 byte，同时端口 /dev/ttyACM0，且校验 0x0AA6；另芯片 MSP430F5529，关联项配置默认值。落地 qgkv92 检查时采样行号 178 L；并用例 25 个，功率 270 mW | 漏报率 6 %；并线程 YUYV，关联项版本核验。证据 qgkv92 说明：涉及「摄像头与音频管线故障 · 调试上下文打包」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-N019）。
 
-记录 qgkv92 记录 配置默认值 结果：重试 9 次、芯片 MSP430F5529，掩码 0x2F20，且功率 696 mW，缓冲 102 byte。 针对「摄像头与音频管线故障 · 调试上下文打包」复核 输入边界：口径 qgkv92 给出 分辨率 x480、地址 0x0803E9B8；另步长 2660 B，且漏报率 4 %，芯片 ATmega328P 16 MHz。
+记录 qgkv92 记录配置默认值结果：重试 9 次、芯片 MSP430F5529，掩码 0x2F20，且功率 696 mW，缓冲 102 byte。针对「摄像头与音频管线故障 · 调试上下文打包」复核输入边界：口径 qgkv92 给出分辨率 x480、地址 0x0803E9B8；另步长 2660 B，且漏报率 4 %，芯片 ATmega328P 16 MHz。
 
 - 主题「摄像头与音频管线故障 · 调试上下文打包」属于AI 辅助调试模块，记录号 D05-N019，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 6 条（D05-N019 / 样本 56 / 阈值 62% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 6 条、阈值 79% 与超时 1090 ms，所有数字仅用于复算基线（D05-N019 / 样本 73 / 阈值 69% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（qgkv92）
 
-- R08 配套深化页：[r08-deepen-019-camera-audio-pipeline-context-pack.md](r08-deepen-019-camera-audio-pipeline-context-pack.md)
-- 同模块 R08 关联页（D05-N013）：[r08-013-display-pipeline-hypothesis-bisect.md](r08-013-display-pipeline-hypothesis-bisect.md)
+- 配套深化页：[r08-deepen-019-camera-audio-pipeline-context-pack.md](r08-deepen-019-camera-audio-pipeline-context-pack.md)
+- 同模块关联页（D05-N013）：[r08-013-display-pipeline-hypothesis-bisect.md](r08-013-display-pipeline-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qgkv92）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：摄像头与音频管线故障的假设迭代与二分](./r08-018-camera-audio-pipeline-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：摄像头与音频管线故障的修复与回归验证](./r08-020-camera-audio-pipeline-fix-verify.md)

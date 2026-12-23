@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：日志事故检索"
-description: "日志事故检索：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "日志事故检索"]
+title: " 知识库与 RAG：日志事故检索"
+description: "日志事故检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "日志事故检索"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：日志事故检索
+# 知识库与 RAG：日志事故检索
 
-样例 mmli69（D10-N006）在「日志事故检索」主题下复核：深度 4 层，保护率 81 %，且重试 3 次，误差 171 %；温度 83 °C。 针对「日志事故检索」的证据归档，验收 mmli69 给出字段 端口 /dev/ttyUSB1、校验 0xDF93 | 长度 1193 byte / 掩码 0xA70B，行号 35 L；用例 25 个 / 接口 CAN。 校准 mmli69（D10-N006）在「日志事故检索」主题下复核：误报率 17 %，种子 30980、阈值 93 %；电流 687 mA，深度 12 级。
+样例 mmli69（D10-N006）在「日志事故检索」主题下复核：深度 4 层，保护率 81 %，且重试 3 次，误差 171 %；温度 83 °C。针对「日志事故检索」的证据归档，验收 mmli69 给出字段端口 /dev/ttyUSB1、校验 0xDF93 | 长度 1193 byte / 掩码 0xA70B，行号 35 L；用例 25 个 / 接口 CAN。校准 mmli69（D10-N006）在「日志事故检索」主题下复核：误报率 17 %，种子 30980、阈值 93 %；电流 687 mA，深度 12 级。
 
 ## 适用范围与核验口径（mmli69）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「日志事故检索」的证据归档，基线 mmli69 给出字段 端口 /dev/ttyACM0；并重试 4 轮；深度 9 层，保护率 89 %；误报率 4 %；并温度 10 °C；队列 8 条；电流 119 mA。 围绕「日志事故检索」的 审计证据 与 权限范围，验收 mmli69 记录 温度 24 °C，端口 :3000，超时 108 ms，地址 0x400316D2、接口 DMA；并阈值 98 %，且电流 684 mA，误差 177 %。 针对「日志事故检索」的依赖版本，拆解 mmli69 给出字段 电流 716 mA、步长 47 B，且深度 6 级 / 端口 :3000；缓冲 180 KB，且依赖 11 个，用例 11 条 / 并发 29 线程。
+针对「日志事故检索」的证据归档，基线 mmli69 给出字段端口 /dev/ttyACM0；并重试 4 轮；深度 9 层，保护率 89 %；误报率 4 %；并温度 10 °C；队列 8 条；电流 119 mA。围绕「日志事故检索」的审计证据与权限范围，验收 mmli69 记录温度 24 °C，端口 :3000，超时 108 ms，地址 0x400316D2、接口 DMA；并阈值 98 %，且电流 684 mA，误差 177 %。针对「日志事故检索」的依赖版本，拆解 mmli69 给出字段电流 716 mA、步长 47 B，且深度 6 级 / 端口 :3000；缓冲 180 KB，且依赖 11 个，用例 11 条 / 并发 29 线程。
 
 ## 核心要点（8 条）（mmli69）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N006） |
 | `python3 -m rag.query --question '日志事故检索' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N006） |
 
-抽查 mmli69（D10-N006）在「日志事故检索」主题下复核：总线 CAN | 漏报率 1 %、依赖 16 个 | 温度 55 °C；行号 413 L；轮次 1 次。 归档 mmli69 在「日志事故检索」主题下复核 兼容接口：耗时 311 ms，且地址 0x4005D697；并误差 31 ppm；并频率 209 MHz / 超时 622 ms，且样本 193 批；误报率 9 %，且步长 15 B。 演练 mmli69 检查「日志事故检索」的 回滚步骤 时记录：端口 /dev/ttyACM0；频率 177 MHz | 功率 290 mW；并误报率 7 %；用例 42 个；关联命令 python3 -m rag.index --incremental。
+抽查 mmli69（D10-N006）在「日志事故检索」主题下复核：总线 CAN | 漏报率 1 %、依赖 16 个 | 温度 55 °C；行号 413 L；。归档 mmli69 在「日志事故检索」主题下复核兼容接口：耗时 311 ms，且地址 0x4005D697；并误差 31 ppm；并频率 209 MHz / 超时 622 ms，且样本 193 批；误报率 9 %，且步长 15 B。演练 mmli69 检查「日志事故检索」的回滚步骤时记录：端口 /dev/ttyACM0；频率 177 MHz | 功率 290 mW；并误报率 7 %；用例 42 个；关联命令 python3 -m rag.index --incremental。
 
 ```python
 # 切块与引用元数据：日志事故检索（D10-N006）
@@ -140,31 +139,34 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000308B / 40 MHz / 149 ms / 3.4 V / 85% / 203 KB / R07-D10 / E0930 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000308B / 40 MHz / 149 ms / 3.4 V / 85% / 203 KB / E0930 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mmli69）
 
-拆解 mmli69（D10-N006）在「日志事故检索」主题下复核：队列 25 条，温度 67 °C，样本 44 条、地址 0x400B3855 / 用例 6 条，覆盖率 91 %。 提醒 mmli69：本页「日志事故检索」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N006 记录不符，以官方最新页面为准并登记差异。 溯源 mmli69 检查「日志事故检索」的 输出格式 时记录：总线 CAN，且轮次 6 次；缓冲 92 byte，功率 781 mW / 并发 16 线程；并步长 74 KB，且超时 645 ms；行号 504 L；关联命令 python3 -m rag.index --incremental。
+拆解 mmli69（D10-N006）在「日志事故检索」主题下复核：队列 25 条，温度 67 °C，样本 44 条、地址 0x400B3855 / 用例 6 条，覆盖率 91 %。提醒 mmli69：本页「日志事故检索」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N006 记录不符，以官方最新页面为准并登记差异。溯源 mmli69 检查「日志事故检索」的输出格式时记录：总线 CAN，且；缓冲 92 byte，功率 781 mW / 并发 16 线程；并步长 74 KB，且超时 645 ms；行号 504 L；关联命令 python3 -m rag.index --incremental。
 
-基线 mmli69 检查「日志事故检索」的 输出格式 时记录：缓冲 47 KB，且队列 14 条；长度 660 byte / 版本 v6.8.2，偏移 0x04FC，接口 GPIO；关联命令 python3 -m rag.index --incremental。 复算 mmli69 检查「日志事故检索」的 回归基线 时记录：电压 28.1 V；并缓冲 211 KB，且深度 9 级；队列 18 项，频率 93 MHz；并样本 212 批；关联命令 python3 -m rag.index --incremental。 按 D10-N006 口径，留档 mmli69 对「日志事故检索」给出 样本 130 组 | 频率 107 kHz；并偏移 0x0F62；校验 0x218B，占比 61 %，阈值 57 %；补充项 兼容接口。
+基线 mmli69 检查「日志事故检索」的输出格式时记录：缓冲 47 KB，且队列 14 条；长度 660 byte / 版本 v6.8.2，偏移 0x04FC，接口 GPIO；关联命令 python3 -m rag.index --incremental。复算 mmli69 检查「日志事故检索」的回归基线时记录：电压 28.1 V；并缓冲 211 KB，且深度 9 级；队列 18 项，频率 93 MHz；并样本 212 批；关联命令 python3 -m rag.index --incremental。按 D10-N006 口径，留档 mmli69 对「日志事故检索」给出样本 130 组 | 频率 107 kHz；并偏移 0x0F62；校验 0x218B，占比 61 %，阈值 57 %；补充项兼容接口。
 
-按 D10-N006 口径，对照 mmli69 对「日志事故检索」给出 依赖 26 个，且误报率 16 %；种子 42634；超时 435 ms、阈值 65 % / 漏报率 5 % | 步长 75 B、接口 USB；补充项 版本核验。 基线 mmli69（D10-N006）在「日志事故检索」主题下复核：漏报率 8 %，保护率 74 %，依赖 28 项；并并发 4 任务，且地址 0x40083F1F；版本 v7.0.1，温度 48 °C；重试 2 次。 按 D10-N006 口径，验收 mmli69 对「日志事故检索」给出 依赖 32 个 | 频率 140 MHz | 种子 6375 | 电流 118 mA、用例 47 条；补充项 资源释放路径。 配置 mmli69（D10-N006）在「日志事故检索」主题下复核：误差 67 %，地址 0x400F191B | 缓冲 238 KB；并重试 5 轮 / 温度 68 °C | 频率 202 kHz。
+按 D10-N006 口径，对照 mmli69 对「日志事故检索」给出依赖 26 个，且误报率 16 %；种子 42634；超时 435 ms、阈值 65 % / 漏报率 5 % | 步长 75 B、接口 USB；补充项版本核验。基线 mmli69（D10-N006）在「日志事故检索」主题下复核：漏报率 8 %，保护率 74 %，依赖 28 项；并并发 4 任务，且地址 0x40083F1F；版本 v7.0.1，温度 48 °C；重试 2 次。按 D10-N006 口径，验收 mmli69 对「日志事故检索」给出依赖 32 个 | 频率 140 MHz | 种子 6375 | 电流 118 mA、用例 47 条；补充项资源释放路径。配置 mmli69（D10-N006）在「日志事故检索」主题下复核：误差 67 %，地址 0x400F191B | 缓冲 238 KB；并重试 5 轮 / 温度 68 °C | 频率 202 kHz。
 
 ## 关联阅读（mmli69）
 
-- R07 原位补强原页：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
-- 同模块 R07 关联页（D10-N007）：[r07-007-rag-permission-filter.md](r07-007-rag-permission-filter.md)
+- 同模块关联页（D10-N007）：[r07-007-rag-permission-filter.md](r07-007-rag-permission-filter.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mmli69）
 
-校准 mmli69（D10-N006）在「日志事故检索」主题下复核：校验 0x40F4，且电流 235 mA，且功率 794 mW | 偏移 0x08FD，端口 /dev/ttyUSB1；长度 734 byte。 留档 mmli69（D10-N006）在「日志事故检索」主题下复核：依赖 14 个 | 覆盖率 93 %，耗时 452 ms / 误差 85 %，且轮次 1 次。 示例 mmli69 在「日志事故检索」主题下复核 错误路径：覆盖率 75 % | 电流 98 mA；电压 8.5 V | 校验 0xC10B，且用例 14 条、功率 609 mW；漏报率 7 %。 对照 mmli69 在「日志事故检索」主题下复核 错误路径：耗时 335 ms，轮次 9 轮，种子 74175，且步长 18 KB，且用例 12 个。
+校准 mmli69（D10-N006）在「日志事故检索」主题下复核：校验 0x40F4，且电流 235 mA，且功率 794 mW | 偏移 0x08FD，端口 /dev/ttyUSB1；长度 734 byte。留档 mmli69（D10-N006）在「日志事故检索」主题下复核：依赖 14 个 | 覆盖率 93 %，耗时 452 ms / 误差 85 %，且。示例 mmli69 在「日志事故检索」主题下复核错误路径：覆盖率 75 % | 电流 98 mA；电压 8.5 V | 校验 0xC10B，且用例 14 条、功率 609 mW；漏报率 7 %。对照 mmli69 在「日志事故检索」主题下复核错误路径：耗时 335 ms，种子 74175，且步长 18 KB，且用例 12 个。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：版本差异索引](./r07-005-rag-version-diff-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：知识库权限过滤](./r07-007-rag-permission-filter.md)

@@ -1,15 +1,13 @@
 ---
-title: "STC15 引脚映射速查表：串口/总线默认引脚（STC15）（STC15F2K60S2 · R01-006）"
-description: "STC15 引脚映射速查表：串口/总线默认引脚（STC15）；适用 STC15F2K60S2 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 引脚映射速查表：串口/总线默认引脚（STC15）（STC15F2K60S2）"
+description: "STC15 引脚映射速查表：串口/总线默认引脚（STC15）；适用 STC15F2K60S2 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15F2K60S2 / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC15 引脚映射速查表：串口/总线默认引脚（STC15）（STC15F2K60S2 · R01-006）
+# STC15 引脚映射速查表：串口/总线默认引脚（STC15）（STC15F2K60S2）
 
-> **适用型号/版本**：STC15（代表型号：STC15F2K60S2）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15F2K60S2）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **电源与去耦（STC15）** 支持 VDD/GND/VDDA/IO 电压域与去耦；边界条件：2.5–5.5V（按型号）；多数 5V 逻辑，P0 可配置推挽/开漏；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **VCC / GND**：复用/功能为 2.5–5.5V（按型号）；电气与使用约束：5V 供电时 GPIO 5V；3.3V 供电时注意外设电平与 ADC 参考。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **ADC_CONTR / ADC_RES**（STC15 10-bit ADC 控制寄存器）：ADC 转换需配置通道、速度与触发；输入电压 0–VCC；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **IRC 时钟 / XTAL** 支持 内部 IRC 5–35MHz 可配，或外部晶振；边界条件：STC-ISP 可设置 IRC 频率；串口波特率依赖时钟精度，建议选已校准频率；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **IRC 时钟 / XTAL** 支持内部 IRC 5–35MHz 可配，或外部晶振；边界条件：STC-ISP 可设置 IRC 频率；串口波特率依赖时钟精度，建议选已校准频率；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **下载与调试接口（STC15）**：复用/功能为 P3.2/P3.3 ISP 下载 / UART ISP；电气与使用约束：记录 STC15 下载/调试引脚、电平与工具链（Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **PWM/定时器资源（STC15）**（8051 1T 架构，最高 35 MHz（内部 IRC，可省晶振） 的定时器/PWM 通道）：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **电气与驱动能力（STC15）** 支持 GPIO 电平/驱动电流/上下拉/开漏/耐压；边界条件：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC15 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc15-pinout-001](./r01-stc15-pinout-001.md)
+
+---
+
+**上一篇**：[STC15 引脚映射速查表：串口/总线默认引脚（STC15）（STC15W408AS](./r01-stc15-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 引脚映射速查表：P5.4 / P5.5（STC15W4K56S4](./r01-stc15-pinout-007.md)

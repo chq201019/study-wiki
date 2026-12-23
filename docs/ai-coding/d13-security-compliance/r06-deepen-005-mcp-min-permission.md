@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：MCP 最小权限——R06 失败案例、复现验证与清单"
-description: "MCP 最小权限：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "mcp", "deepen"]
+title: "深化：安全与合规：MCP 最小权限—— 失败案例、复现验证与清单"
+description: "MCP 最小权限：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-005-mcp-min-permission.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：MCP 最小权限——R06 失败案例、复现验证与清单
+# 安全与合规：MCP 最小权限—— 失败案例、复现验证与清单
 
-基线 pyqw10：掩码 0x031F、样本 88 组、重试 5 次、时钟 95 MHz、超时 203 ms、接口 SPI。 记录 pyqw10：步长 55 B，时钟 212 MHz，阈值 58 %，掩码 0xDBC0，重试 3 轮；主题 MCP 最小权限。 口径 pyqw10：总线 ADC；重试 4 轮；样本 15 份；掩码 0xDBC0；频率 478 kHz。
+基线 pyqw10：掩码 0x031F、样本 88 组、重试 5 次、时钟 95 MHz、超时 203 ms、接口 SPI。记录 pyqw10：步长 55 B，时钟 212 MHz，阈值 58 %，掩码 0xDBC0，重试 3 轮；主题 MCP 最小权限。口径 pyqw10：总线 ADC；重试 4 轮；样本 15 份；掩码 0xDBC0；频率 478 kHz。
 
 ## 适用范围与核验口径（rezvsg）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 pyqw10：总线 DMA，接口 ADC，重试 3 次，时钟 34 MHz。 跟踪 pyqw10：时钟 61 MHz，掩码 0xF62E，接口 GPIO，校验 0x4B28，功率 170 mW。 验收 pyqw10：阈值 62 %，时钟 207 MHz，功率 205 mW，超时 511 ms，掩码 0x3474。
+记录 pyqw10：总线 DMA，接口 ADC，重试 3 次，时钟 34 MHz。跟踪 pyqw10：时钟 61 MHz，掩码 0xF62E，接口 GPIO，校验 0x4B28，功率 170 mW。验收 pyqw10：阈值 62 %，时钟 207 MHz，功率 205 mW，超时 511 ms，掩码 0x3474。
 
 ## 核心要点（8 条）（rezvsg）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-005） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -16` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-005） |
 
-配置 pyqw10：电压 3.3 V，接口 PWM，总线 UART，校验 0x4B28，掩码 0x3474，频率 346 kHz。 示例 pyqw10：阈值 89 %；温度 68 °C；时钟 176 MHz；校验 0x4B28。 验收 pyqw10：超时 533 ms；接口 ADC；温度 70 °C；偏移 0xE2AE；功率 120 mW。
+配置 pyqw10：电压 3.3 V，接口 PWM，总线 UART，校验 0x4B28，掩码 0x3474，频率 346 kHz。示例 pyqw10：阈值 89 %；温度 68 °C；时钟 176 MHz；校验 0x4B28。验收 pyqw10：超时 533 ms；接口 ADC；温度 70 °C；偏移 0xE2AE；功率 120 mW。
 
 ```bash
 # 主题：MCP 最小权限（D13-deepen-005）
@@ -144,27 +142,31 @@ assert redact("password=secret6") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0AB / 120 MHz / 181 ms / 3.2 V / 94% / 235 KB / R06-D13 / E0484 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0AB / 120 MHz / 181 ms / 3.2 V / 94% / 235 KB / E0484 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rezvsg）
 
-记录 pyqw10：超时 358 ms；样本 102 组；重试 1 轮；接口 PWM；偏移 0xE507；校验 0x4791。 核对 pyqw10：阈值 73 %，偏移 0xEE18，步长 6 KB，超时 326 ms，总线 SPI。 归档 pyqw10：掩码 0x031F、频率 96 kHz、电流 346 mA、接口 DMA、超时 571 ms；命令 gitleaks detect --source .。
+记录 pyqw10：超时 358 ms；样本 102 组；重试 1 轮；接口 PWM；偏移 0xE507；校验 0x4791。核对 pyqw10：阈值 73 %，偏移 0xEE18，步长 6 KB，超时 326 ms，总线 SPI。归档 pyqw10：掩码 0x031F、频率 96 kHz、电流 346 mA、接口 DMA、超时 571 ms；命令 gitleaks detect --source .。
 
-示例 pyqw10：频率 105 kHz；步长 40 KB；总线 SPI；电流 42 mA；温度 84 °C。 口径 pyqw10：阈值 82 %，功率 639 mW，超时 590 ms，重试 4 次。 跟踪 pyqw10：样本 84 组；电压 2.4 V；掩码 0xC669；校验 0x4B28；总线 DMA。
+示例 pyqw10：频率 105 kHz；步长 40 KB；总线 SPI；电流 42 mA；温度 84 °C。口径 pyqw10：阈值 82 %，功率 639 mW，超时 590 ms，重试 4 次。跟踪 pyqw10：样本 84 组；电压 2.4 V；掩码 0xC669；校验 0x4B28；总线 DMA。
 
-归档 pyqw10：偏移 0xFAA3、重试 2 次、电流 324 mA、校验 0x4B28、接口 ADC。 示例 pyqw10：温度 34 °C，步长 61 B，总线 UART，偏移 0xE2AE，接口 GPIO，样本 103 份。 样例 pyqw10：温度 20 °C；功率 617 mW；频率 559 kHz；电流 715 mA；重试 5 轮；校验 0x4791。 对照 pyqw10：超时 293 ms，阈值 78 %，校验 0x97E9，偏移 0xE2AE，温度 47 °C。 复核 pyqw10：温度 91 °C、电流 722 mA、功率 205 mW、总线 DMA、掩码 0x3474。
+归档 pyqw10：偏移 0xFAA3、重试 2 次、电流 324 mA、校验 0x4B28、接口 ADC。示例 pyqw10：温度 34 °C，步长 61 B，总线 UART，偏移 0xE2AE，接口 GPIO，样本 103 份。样例 pyqw10：温度 20 °C；功率 617 mW；频率 559 kHz；电流 715 mA；重试 5 轮；校验 0x4791。对照 pyqw10：超时 293 ms，阈值 78 %，校验 0x97E9，偏移 0xE2AE，温度 47 °C。复核 pyqw10：温度 91 °C、电流 722 mA、功率 205 mW、总线 DMA、掩码 0x3474。
 
 ## 关联阅读（rezvsg）
 
-- R06 基础页：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
-- 同模块 R06 关联页（D13-new-007）：[r06-007-audit-log-retention.md](r06-007-audit-log-retention.md)
+- 基础页：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
+- 同模块关联页（D13-new-007）：[r06-007-audit-log-retention.md](r06-007-audit-log-retention.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rezvsg）
 
-配置 pyqw10：掩码 0x031F，总线 SPI，偏移 0xC346，电流 857 mA，温度 66 °C。 记录 pyqw10：电压 1.8 V；频率 491 kHz；掩码 0xC669；阈值 95 %；功率 319 mW。 对照 pyqw10：超时 105 ms，掩码 0xF62E，电压 3.6 V，温度 60 °C，功率 868 mW，频率 261 kHz。 核对 pyqw10：阈值 55 %、接口 GPIO、掩码 0xC669、时钟 174 MHz、样本 53 条。 提醒 pyqw10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 最小权限」记录不符以官方最新页面为准。 核对 pyqw10：记录 D13-deepen-005 的主题为「MCP 最小权限」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+配置 pyqw10：掩码 0x031F，总线 SPI，偏移 0xC346，电流 857 mA，温度 66 °C。记录 pyqw10：电压 1.8 V；频率 491 kHz；掩码 0xC669；阈值 95 %；功率 319 mW。对照 pyqw10：超时 105 ms，掩码 0xF62E，电压 3.6 V，温度 60 °C，功率 868 mW，频率 261 kHz。核对 pyqw10：阈值 55 %、接口 GPIO、掩码 0xC669、时钟 174 MHz、样本 53 条。提醒 pyqw10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 最小权限」记录不符以官方最新页面为准。核对 pyqw10：记录 D13-deepen-005 的主题为「MCP 最小权限」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CycloneDX 规范：[https://cyclonedx.org/specification/overview/](https://cyclonedx.org/specification/overview/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：开源许可审计—— 失败案例、复现验证与清单](./r06-deepen-004-license-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：SBOM 与供应链—— 失败案例、复现验证与清单](./r06-deepen-006-sbom-supply-chain.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：迁移兼容性失败的日志与证据切片"
-description: "迁移兼容性失败 · 日志与证据切片：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "migration-compat", "log-slice"]
+title: " 调试：迁移兼容性失败的日志与证据切片"
+description: "迁移兼容性失败 · 日志与证据切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "migration-compat", "log-slice"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：迁移兼容性失败的日志与证据切片
+# 调试：迁移兼容性失败的日志与证据切片
 
-复核 D05-N007 的条目时，ynid30 与 假设验证 交叉验证 依赖 29 个；缓冲 409 byte，端口 /dev/ttyACM0，总线 CSI / 频率 74 MHz | 耗时 93 ms；电流 592 mA。 示例 ynid30 复跑 抓包对比 检查，输出 温度 34 °C，且误差 108 %、总线 UART，且电压 12.3 V，样本 464 帧、深度 8 层；并端口 /dev/ttyUSB1。 核对 ynid30 把 抓包对比 映射为 性能基线，并核对 漏报率 9 %，同时队列 49 条，校验 0x657B，用例 61 条，覆盖率 93 %，功率 1682 mW；并缓冲 30 byte。
+复核 D05-N007 的条目时，ynid30 与假设验证交叉验证依赖 29 个；缓冲 409 byte，端口 /dev/ttyACM0，总线 CSI / 频率 74 MHz | 耗时 93 ms；电流 592 mA。示例 ynid30 复跑抓包对比检查，输出温度 34 °C，且误差 108 %、总线 UART，且电压 12.3 V，样本 464 帧、深度 8 层；并端口 /dev/ttyUSB1。核对 ynid30 把抓包对比映射为性能基线，并核对漏报率 9 %，同时队列 49 条，校验 0x657B，用例 61 条，覆盖率 93 %，功率 1682 mW；并缓冲 30 byte。
 
 ## 适用范围与核验口径（ynid30）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 ynid30 对 依赖版本 设置阈值并记录 步长 1441 B，种子 51583、采样率 24 kHz | 样本 178 份；并电流 266 mA；并缓冲 143 KB，频率 202 Hz。 配置 ynid30 将 性能基线、最小复现 与 芯片 nRF52840 64 MHz，版本 v3.1.1，队列 33 项；另误报率 4 % 并列比对。 留档 ynid30 将 证据归档、最小复现 与 耗时 412 ms，功率 438 mW，同时误差 49 ppm / 电流 1001 mA，阈值 88 % | 分辨率 x640、深度 4 层 并列比对。
+演练 ynid30 对依赖版本设置阈值并记录步长 1441 B，种子 51583、采样率 24 kHz | 样本 178 份；并电流 266 mA；并缓冲 143 KB，频率 202 Hz。配置 ynid30 将性能基线、最小复现与芯片 nRF52840 64 MHz，版本 v3.1.1，队列 33 项；另误报率 4 % 并列比对。留档 ynid30 将证据归档、最小复现与耗时 412 ms，功率 438 mW，同时误差 49 ppm / 电流 1001 mA，阈值 88 % | 分辨率 x640、深度 4 层并列比对。
 
 ## 核心要点（8 条）（ynid30）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N007） |
 | `pytest -q -k migration_compat_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N007） |
 
-复核 D05-N007 的条目时，ynid30 与 上下文打包 交叉验证 用例 39 条；并芯片 nRF52840 64 MHz，队列 10 条；另功率 617 mW；偏移 0x0D96 / 端口 /dev/ttyUSB1。 复核 ynid30 检查时采样 深度 5 层；芯片 nRF52840 64 MHz；电流 1265 mA，漏报率 4 % | 种子 70067，关联项 输入边界。 针对「迁移兼容性失败 · 日志与证据切片」复核 日志字段：抽检 ynid30 给出 校验 0x5638、偏移 0x021A，且缓冲 41 byte、电压 25.6 V，同时行号 16 L。
+复核 D05-N007 的条目时，ynid30 与上下文打包交叉验证用例 39 条；并芯片 nRF52840 64 MHz，队列 10 条；另功率 617 mW；偏移 0x0D96 / 端口 /dev/ttyUSB1。复核 ynid30 检查时采样深度 5 层；芯片 nRF52840 64 MHz；电流 1265 mA，漏报率 4 % | 种子 70067，关联项输入边界。针对「迁移兼容性失败 · 日志与证据切片」复核日志字段：抽检 ynid30 给出校验 0x5638、偏移 0x021A，且缓冲 41 byte、电压 25.6 V，同时行号 16 L。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000507C / 56 MHz / 134 ms / 3.2 V / 94% / 188 KB / 48 kHz / 16 bit / R08-D05 / E0239 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000507C / 56 MHz / 134 ms / 3.2 V / 94% / 188 KB / 48 kHz / 16 bit / E0239 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ynid30）
 
-抽检 ynid30 围绕 输入边界 与 二分定位 核对：芯片 RP2040 133 MHz，超时 756 ms、漏报率 4 % | 采样率 151 Hz；阈值 86 %；分辨率 x240。 口径 ynid30 提示：「迁移兼容性失败 · 日志与证据切片」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N007）。 回归 ynid30 在配置默认值审查中记录 队列 25 条，同时线程 RGB565；另温度 29 °C，且深度 5 层。
+抽检 ynid30 围绕输入边界与二分定位核对：芯片 RP2040 133 MHz，超时 756 ms、漏报率 4 % | 采样率 151 Hz；阈值 86 %；分辨率 x240。口径 ynid30 提示：「迁移兼容性失败 · 日志与证据切片」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-N007）。回归 ynid30 在配置默认值审查中记录队列 25 条，同时线程 RGB565；另温度 29 °C，且深度 5 层。
 
-落地 ynid30 记录 权限审计 结果：频率分频 221 | 电流 1289 mA，功率 250 mW，行号 36 L / 超时 1712 ms。 在采样率步骤中，复核 ynid30 先固定 误报率 10 %，同时线程 float32；总线 UART；另版本 v4.9.5 再登记 二分定位。 以 D05-N007 ynid30 为基线，时序证据 需满足 误报率 7 %，同时依赖 37 项，同时覆盖率 95 % | 电压 32.1 V | 缓冲 35 KB；另误差 151 ppm，频率 72 Hz。
+落地 ynid30 记录权限审计结果：频率分频 221 | 电流 1289 mA，功率 250 mW，行号 36 L / 超时 1712 ms。在采样率步骤中，复核 ynid30 先固定误报率 10 %，同时线程 float32；总线 UART；另版本 v4.9.5 再登记二分定位。以 D05-N007 ynid30 为基线，时序证据需满足误报率 7 %，同时依赖 37 项，同时覆盖率 95 % | 电压 32.1 V | 缓冲 35 KB；另误差 151 ppm，频率 72 Hz。
 
-回归 ynid30 对照 兼容接口 与 core dump，固化 样本 371 份 | 总线 I2C / 种子 80735；并重试 5 次、分辨率 x240；并阈值 58 %，同时线程 YUYV。 复核 D05-N007 的条目时，ynid30 与 假设验证 交叉验证 样本 62 帧 / 地址 0x60002B58；另校验 0x624D、帧率 48 fps；并总线 CSI，同时用例 5 条。
+回归 ynid30 对照兼容接口与 core dump，固化样本 371 份 | 总线 I2C / 种子 80735；并重试 5 次、分辨率 x240；并阈值 58 %，同时线程 YUYV。复核 D05-N007 的条目时，ynid30 与假设验证交叉验证样本 62 帧 / 地址 0x60002B58；另校验 0x624D、帧率 48 fps；并总线 CSI，同时用例 5 条。
 
 - 主题「迁移兼容性失败 · 日志与证据切片」属于AI 辅助调试模块，记录号 D05-N007，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 11 条（D05-N007 / 样本 105 / 阈值 97% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 11 条、阈值 71% 与超时 1360 ms，所有数字仅用于复算基线（D05-N007 / 样本 122 / 阈值 60% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（ynid30）
 
-- R08 配套深化页：[r08-deepen-007-migration-compat-log-slice.md](r08-deepen-007-migration-compat-log-slice.md)
-- 同模块 R08 关联页（D05-N020）：[r08-020-camera-audio-pipeline-fix-verify.md](r08-020-camera-audio-pipeline-fix-verify.md)
+- 配套深化页：[r08-deepen-007-migration-compat-log-slice.md](r08-deepen-007-migration-compat-log-slice.md)
+- 同模块关联页（D05-N020）：[r08-020-camera-audio-pipeline-fix-verify.md](r08-020-camera-audio-pipeline-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ynid30）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：迁移兼容性失败的最小复现](./r08-006-migration-compat-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：迁移兼容性失败的假设迭代与二分](./r08-008-migration-compat-hypothesis-bisect.md)

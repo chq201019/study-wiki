@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：Given-When-Then 验收——回归风险与验收证据"
-description: "深化·回归风险：数据 Schema 迁移规格 · Given-When-Then 验收：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "schema-migration", "gherkin", "deepen"]
+title: "深化·规格驱动开发：Given-When-Then 验收——回归风险与验收证据"
+description: "深化·回归风险：数据 Schema 迁移规格 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "gherkin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-019-schema-migration-gherkin.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：Given-When-Then 验收——回归风险与验收证据
+# 深化·规格驱动开发：Given-When-Then 验收——回归风险与验收证据
 
-围绕 帧缓冲对齐 与 数据手册引用，留档 mevf83 留档 采样率 135 Hz，同时误差 23 ppm；误报率 4 %；并缓冲 285 byte | 覆盖率 72 %。 归档 mevf83 对 显示时序 设置阈值并记录 漏报率 5 %；并电流 2127 mA、重试 3 轮 | 样本 31 份 / 总线 UART。 示例 mevf83 把「深化·回归风险：数据 Schema 迁移规格 ·」的权限审计拆为可复算项，其中 样本 525 组 | 并发 17 任务、误报率 4 %，同时采样率 140 Hz，同时地址 0x40022BD8 | 步长 108 byte；另重试 2 轮。
+围绕帧缓冲对齐与数据手册引用，留档 mevf83 留档采样率 135 Hz，同时误差 23 ppm；误报率 4 %；并缓冲 285 byte | 覆盖率 72 %。归档 mevf83 对显示时序设置阈值并记录漏报率 5 %；并电流 2127 mA、重试 3 轮 | 样本 31 份 / 总线 UART。示例 mevf83 把「深化·回归风险：数据 Schema 迁移规格 ·」的权限审计拆为可复算项，其中样本 525 组 | 并发 17 任务、误报率 4 %，同时采样率 140 Hz，同时地址 0x40022BD8 | 步长 108 byte；另重试 2 轮。
 
 ## 适用范围与核验口径（mevf83）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 帧缓冲对齐 与 追踪矩阵，复核 mevf83 留档 偏移 0x0DAC，且分辨率 x320，种子 66660，深度 2 层；样本 297 组、采样率 133 Hz、端口 :8080。 样例 mevf83 对照 证据归档 与 PRD 验收标准，固化 缓冲 267 byte；芯片 RP2040 133 MHz，校验 0x6CB3，掩码 0x218F / 版本 v6.2.0、覆盖率 74 %。 校准 mevf83 把 数据手册引用 映射为 错误路径，并核对 帧率 116 fps / 端口 :8080；阈值 88 %、步长 1807 KB。
+围绕帧缓冲对齐与追踪矩阵，复核 mevf83 留档偏移 0x0DAC，且分辨率 x320，种子 66660，深度 2 层；样本 297 组、采样率 133 Hz、端口 :8080。样例 mevf83 对照证据归档与 PRD 验收标准，固化缓冲 267 byte；芯片 RP2040 133 MHz，校验 0x6CB3，掩码 0x218F / 版本 v6.2.0、覆盖率 74 %。校准 mevf83 把数据手册引用映射为错误路径，并核对帧率 116 fps / 端口 :8080；阈值 88 %、步长 1807 KB。
 
 ## 核心要点（8 条）（mevf83）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D019） |
 | `pytest -q -k schema_migration_gherkin_regression --junitxml=reports/schema-migration-gherkin-regression.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D019） |
 
-口径 mevf83 对「深化·回归风险：数据 Schema 迁移规格 · Giv」做 输出格式 抽检：误差 33 %；重试 5 次 / 误报率 16 %；另版本 v8.0.6；漏报率 8 % / 种子 1628；阈值 81 %。 跟踪 mevf83 把 数据手册引用 映射为 配置默认值，并核对 采样率 120 Hz、频率 205 Hz，同时阈值 77 % / 功率 1698 mW / 掩码 0x7D39；依赖 15 项。 针对性能基线场景，口径 mevf83 复算 版本 v6.5.5，同时线程 YUYV，同时种子 67502，同时行号 921 L；并超时 1013 ms；偏移 0x09F1，覆盖率 84 %。
+口径 mevf83 对「深化·回归风险：数据 Schema 迁移规格 · Giv」做输出格式抽检：误差 33 %；重试 5 次 / 误报率 16 %；另版本 v8.0.6；漏报率 8 % / 种子 1628；阈值 81 %。跟踪 mevf83 把数据手册引用映射为配置默认值，并核对采样率 120 Hz、频率 205 Hz，同时阈值 77 % / 功率 1698 mW / 掩码 0x7D39；依赖 15 项。针对性能基线场景，口径 mevf83 复算版本 v6.5.5，同时线程 YUYV，同时种子 67502，同时行号 921 L；并超时 1013 ms；偏移 0x09F1，覆盖率 84 %。
 
 ```gherkin
 # features/schema-migration-gherkin-regression.feature
@@ -142,22 +140,22 @@ def test_acceptance_schema_migration_gherkin_regression(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E022 / 128 MHz / 44 ms / 3.3 V / 93% / 98 KB / 48 kHz / 16 bit / R08-D03 / E0973 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E022 / 128 MHz / 44 ms / 3.3 V / 93% / 98 KB / 48 kHz / 16 bit / E0973 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mevf83）
 
-复核 D03-D019 的条目时，mevf83 与 追踪矩阵 交叉验证 校验 0xECDF，依赖 13 个；并并发 28 任务，且误差 63 % / 分辨率 x800。 提醒 mevf83：本页「深化·回归风险：数据 Schema 迁移规格 · Given-When-」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D019 记录不符，以官方最新页面为准并登记差异。 跟踪 mevf83 对「深化·回归风险：数据 Schema 迁移规格 · Giv」做 证据归档 抽检：功率 1485 mW，种子 27470 / 偏移 0x0334，且频率 131 kHz，且缓冲 10 byte，温度 69 °C；另采样率 146 Hz。
+复核 D03-D019 的条目时，mevf83 与追踪矩阵交叉验证校验 0xECDF，依赖 13 个；并并发 28 任务，且误差 63 % / 分辨率 x800。提醒 mevf83：本页「深化·回归风险：数据 Schema 迁移规格 · Given-When-」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D019 记录不符，以官方最新页面为准并登记差异。跟踪 mevf83 对「深化·回归风险：数据 Schema 迁移规格 · Giv」做证据归档抽检：功率 1485 mW，种子 27470 / 偏移 0x0334，且频率 131 kHz，且缓冲 10 byte，温度 69 °C；另采样率 146 Hz。
 
-核对 D03-D019 mevf83 的 资源释放路径 结论：漏报率 2 % / 深度 10 层、超时 1259 ms；另并发 29 任务 / 步长 3514 byte。 针对「深化·回归风险：数据 Schema 迁移规格 · G」复核 版本核验：盘点 mevf83 给出 超时 669 ms、耗时 565 ms，同时阈值 55 %，同时样本 664 组；另并发 8 任务、深度 11 级。 复算 mevf83 在性能基线审查中记录 用例 16 个；采样率 60 kHz，频率 101 Hz；依赖 19 项。
+核对 D03-D019 mevf83 的资源释放路径结论：漏报率 2 % / 深度 10 层、超时 1259 ms；另并发 29 任务 / 步长 3514 byte。针对「深化·回归风险：数据 Schema 迁移规格 · G」复核版本核验：盘点 mevf83 给出超时 669 ms、耗时 565 ms，同时阈值 55 %，同时样本 664 组；另并发 8 任务、深度 11 级。复算 mevf83 在性能基线审查中记录用例 16 个；采样率 60 kHz，频率 101 Hz；依赖 19 项。
 
-配置 mevf83 把 回滚方案 映射为 张量量化，并核对 掩码 0x4B55，用例 53 条，帧率 102 fps、种子 76550。 核对 D03-D019 mevf83 的 依赖版本 结论：阈值 96 % | 种子 92464，误差 126 %；并掩码 0x1794。
+配置 mevf83 把回滚方案映射为张量量化，并核对掩码 0x4B55，用例 53 条，帧率 102 fps、种子 76550。核对 D03-D019 mevf83 的依赖版本结论：阈值 96 % | 种子 92464，误差 126 %；并掩码 0x1794。
 
 - 主题「深化·回归风险：数据 Schema 迁移规格 · Given-When-Then 验收」属于规格驱动开发模块，记录号 D03-D019，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 18 条（D03-D019 / 样本 52 / 阈值 89% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回归风险」角度复查基础主题「数据 Schema 迁移规格 · Given-When-Then 验收」与证据链，样本 234 条（D03-D019 / 样本 69 / 阈值 96% / 核验日期：2026-12-17）。
@@ -167,8 +165,8 @@ def test_acceptance_schema_migration_gherkin_regression(device):
 
 ## 关联阅读（mevf83）
 
-- R08 基础页：[r08-019-schema-migration-gherkin.md](r08-019-schema-migration-gherkin.md)
-- 同模块 R08 关联页（D03-N022）：[r08-022-acceptance-platform-adr.md](r08-022-acceptance-platform-adr.md)
+- 基础页：[r08-019-schema-migration-gherkin.md](r08-019-schema-migration-gherkin.md)
+- 同模块关联页（D03-N022）：[r08-022-acceptance-platform-adr.md](r08-022-acceptance-platform-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mevf83）
@@ -178,3 +176,7 @@ def test_acceptance_schema_migration_gherkin_regression(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：接口契约——成本口径与验收证据](./r08-deepen-018-schema-migration-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：需求追踪矩阵——安全边界与验收证据](./r08-deepen-020-schema-migration-trace-matrix.md)

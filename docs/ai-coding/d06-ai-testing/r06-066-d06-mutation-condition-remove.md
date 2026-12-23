@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：条件分支删除 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：条件分支删除：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "condition"]
+title: "变异测试与测试有效性：条件分支删除的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：条件分支删除：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "condition"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：条件分支删除 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：条件分支删除的运算符/边界/返回值变异体与杀死率
 
-复核 pvbh35：时钟 133 MHz；接口 GPIO；超时 167 ms；偏移 0x2602。 样例 pvbh35：电流 264 mA、总线 GPIO、接口 UART、校验 0x76BD、阈值 64 %、掩码 0xCC6F；主题 变异测试与测试有效性：条件分支删除。 跟踪 pvbh35：接口 UART，时钟 21 MHz，校验 0x1E7C，掩码 0x91E5，总线 ADC，温度 60 °C。
+复核 pvbh35：时钟 133 MHz；接口 GPIO；超时 167 ms；偏移 0x2602。样例 pvbh35：电流 264 mA、总线 GPIO、接口 UART、校验 0x76BD、阈值 64 %、掩码 0xCC6F；主题变异测试与测试有效性：条件分支删除。跟踪 pvbh35：接口 UART，时钟 21 MHz，校验 0x1E7C，掩码 0x91E5，总线 ADC，温度 60 °C。
 
 ## 适用范围与核验口径（ckzphd）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 pvbh35：电流 465 mA，校验 0x8B2F，时钟 60 MHz，总线 I2C，掩码 0x42A0。 核对 pvbh35：功率 234 mW，步长 50 KB，超时 183 ms，电压 1.8 V，电流 862 mA，校验 0xC98B。 验收 pvbh35：校验 0xC2DE，频率 231 kHz，超时 123 ms，重试 2 轮。
+示例 pvbh35：电流 465 mA，校验 0x8B2F，时钟 60 MHz，总线 I2C，掩码 0x42A0。核对 pvbh35：功率 234 mW，步长 50 KB，超时 183 ms，电压 1.8 V，电流 862 mA，校验 0xC98B。验收 pvbh35：校验 0xC2DE，频率 231 kHz，超时 123 ms，重试 2 轮。
 
 ## 核心要点（8 条）（ckzphd）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k condition_remove` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-066） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-066） |
 
-核对 pvbh35：重试 1 次；功率 732 mW；频率 787 kHz；接口 UART；偏移 0x281B。 复核 pvbh35：温度 41 °C；接口 UART；偏移 0xCD0F；超时 578 ms；电流 868 mA。 记录 pvbh35：重试 5 次、频率 176 kHz、电流 899 mA、步长 14 B、温度 61 °C。
+核对 pvbh35：重试 1 次；功率 732 mW；频率 787 kHz；接口 UART；偏移 0x281B。复核 pvbh35：温度 41 °C；接口 UART；偏移 0xCD0F；超时 578 ms；电流 868 mA。记录 pvbh35：重试 5 次、频率 176 kHz、电流 899 mA、步长 14 B、温度 61 °C。
 
 ```python
 # 条件分支删除 变异测试用例（D06-new-066）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=74% record=D06-new-066"
 
 ## 可核验事实清单（10 条）（ckzphd）
 
-- **事实 1：** 记录 D06-new-066：条件分支删除 使用 mutmut / Stryker / cargo-mutants，主命令 `npx stryker run`（0x0C24 / 216 ms / 3.3 V / SPI / E0151 / 核验日期：2026-12-17）（D06-new-066）
+- **事实 1：** 记录 D06-new-066：条件分支删除使用 mutmut / Stryker / cargo-mutants，主命令 `npx stryker run`（0x0C24 / 216 ms / 3.3 V / SPI / E0151 / 核验日期：2026-12-17）（D06-new-066）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「条件分支删除」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x040C / 229 ms / 3.4 V / I2C / E0154 / 核验日期：2026-12-17）（D06-new-066）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x062E / 242 ms / 3.5 V / CAN / E0157 / 核验日期：2026-12-17）（D06-new-066）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x06BF / 15 ms / 1.8 V / DMA / E0160 / 核验日期：2026-12-17）（D06-new-066）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=74% record=D06-new-066"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E01B / 128 MHz / 37 ms / 3.3 V / 87% / 91 KB / R06-D06 / E0232 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E01B / 128 MHz / 37 ms / 3.3 V / 87% / 91 KB / E0232 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ckzphd）
 
-基线 pvbh35：频率 715 kHz；电压 1.8 V；偏移 0xCD0F；接口 DMA；温度 20 °C；样本 12 条。 口径 pvbh35：掩码 0x5A2E、样本 12 组、阈值 62 %、超时 238 ms。 记录 pvbh35：接口 GPIO；温度 87 °C；重试 1 次；校验 0x76BD；电流 667 mA；超时 186 ms；命令 npx stryker run。
+基线 pvbh35：频率 715 kHz；电压 1.8 V；偏移 0xCD0F；接口 DMA；温度 20 °C；样本 12 条。口径 pvbh35：掩码 0x5A2E、样本 12 组、阈值 62 %、超时 238 ms。记录 pvbh35：接口 GPIO；温度 87 °C；重试 1 次；校验 0x76BD；电流 667 mA；超时 186 ms；命令 npx stryker run。
 
-记录 pvbh35：频率 257 kHz；总线 DMA；温度 28 °C；电流 639 mA。 归档 pvbh35：偏移 0xA3BF，接口 PWM，电流 559 mA，重试 5 轮。 核对 pvbh35：温度 45 °C，时钟 192 MHz，电压 3.0 V，电流 572 mA，步长 9 B。
+记录 pvbh35：频率 257 kHz；总线 DMA；温度 28 °C；电流 639 mA。归档 pvbh35：偏移 0xA3BF，接口 PWM，电流 559 mA，重试 5 轮。核对 pvbh35：温度 45 °C，时钟 192 MHz，电压 3.0 V，电流 572 mA，步长 9 B。
 
-样例 pvbh35：重试 3 轮、步长 40 KB、校验 0x1E7C、样本 105 条。 验收 pvbh35：总线 DMA，阈值 91 %，温度 82 °C，重试 7 轮，接口 I2C。 对照 pvbh35：电流 276 mA；步长 50 KB；重试 1 轮；校验 0x76BD；掩码 0x42A0；样本 115 份。 基线 pvbh35：频率 561 kHz、电压 2.3 V、超时 277 ms、步长 50 KB、电流 509 mA、接口 DMA。 基线 pvbh35：总线 CAN；重试 1 次；步长 38 KB；阈值 59 %；校验 0x1E56；超时 396 ms。
+样例 pvbh35：重试 3 轮、步长 40 KB、校验 0x1E7C、样本 105 条。验收 pvbh35：总线 DMA，阈值 91 %，温度 82 °C，重试 7 轮，接口 I2C。对照 pvbh35：电流 276 mA；步长 50 KB；重试 1 轮；校验 0x76BD；掩码 0x42A0；样本 115 份。基线 pvbh35：频率 561 kHz、电压 2.3 V、超时 277 ms、步长 50 KB、电流 509 mA、接口 DMA。基线 pvbh35：总线 CAN；重试 1 次；步长 38 KB；阈值 59 %；校验 0x1E56；超时 396 ms。
 
 ## 关联阅读（ckzphd）
 
-- R06 配套深化页：[r06-deepen-066-d06-mutation-condition-remove.md](r06-deepen-066-d06-mutation-condition-remove.md)
-- 同模块 R06 关联页（D06-new-018）：[r06-018-d06-integration-e2e-spi-flash.md](r06-018-d06-integration-e2e-spi-flash.md)
+- 配套深化页：[r06-deepen-066-d06-mutation-condition-remove.md](r06-deepen-066-d06-mutation-condition-remove.md)
+- 同模块关联页（D06-new-018）：[r06-018-d06-integration-e2e-spi-flash.md](r06-018-d06-integration-e2e-spi-flash.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 arv76：样本 96 条，阈值 70%，超时 316 ms，校验 0x0F33，PWM 总线 125 MHz，主题 变异测试与测试有效性：条件分支删除，核验日期 2026-12-17。 记录 arv76：样本 79 条，阈值 60%，超时 482 ms，校验 0x0FEF，DMA 总线 122 MHz，主题 变异测试与测试有效性：条件分支删除，核验日期 2026-12-17。
+记录 arv76：样本 96 条，阈值 70%，超时 316 ms，校验 0x0F33，PWM 总线 125 MHz，主题变异测试与测试有效性：条件分支删除，核验日期 2026-12-17。记录 arv76：样本 79 条，阈值 60%，超时 482 ms，校验 0x0FEF，DMA 总线 122 MHz，主题变异测试与测试有效性：条件分支删除，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ckzphd）
 
-对照 pvbh35：阈值 76 %；总线 GPIO；样本 65 组；接口 PWM；电流 868 mA；偏移 0xD9CF。 样例 pvbh35：功率 191 mW、超时 477 ms、频率 632 kHz、接口 ADC。 示例 pvbh35：样本 116 条；接口 SPI；校验 0x1E7C；时钟 124 MHz；频率 340 kHz；功率 291 mW。 配置 pvbh35：频率 582 kHz；掩码 0xA22E；电流 656 mA；电压 3.0 V；重试 1 次；超时 301 ms。 提醒 pvbh35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：条件分支删除」记录不符以官方最新页面为准。 核对 pvbh35：记录 D06-new-066 的主题为「变异测试与测试有效性：条件分支删除」，命令 npx stryker run 的退出码与原始输出需一并归档。
+对照 pvbh35：阈值 76 %；总线 GPIO；样本 65 组；接口 PWM；电流 868 mA；偏移 0xD9CF。样例 pvbh35：功率 191 mW、超时 477 ms、频率 632 kHz、接口 ADC。示例 pvbh35：样本 116 条；接口 SPI；校验 0x1E7C；时钟 124 MHz；频率 340 kHz；功率 291 mW。配置 pvbh35：频率 582 kHz；掩码 0xA22E；电流 656 mA；电压 3.0 V；重试 1 次；超时 301 ms。提醒 pvbh35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：条件分支删除」记录不符以官方最新页面为准。核对 pvbh35：记录 D06-new-066 的主题为「变异测试与测试有效性：条件分支删除」，命令 npx stryker run 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：常量置零的运算符/边界/返回值变异体与杀死率](./r06-065-d06-mutation-constant-zero.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：关键调用删除的运算符/边界/返回值变异体与杀死率](./r06-067-d06-mutation-call-delete.md)

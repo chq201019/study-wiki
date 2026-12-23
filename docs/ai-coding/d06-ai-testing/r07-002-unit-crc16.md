@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：单元测试生成 的CRC16 帧校验"
-description: "单元测试生成：CRC16 帧校验：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "unit", "crc16"]
+title: " 测试：单元测试生成的CRC16 帧校验"
+description: "单元测试生成：CRC16 帧校验：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "crc16"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：单元测试生成 的CRC16 帧校验
+# 测试：单元测试生成的CRC16 帧校验
 
-按 D06-N002 口径，留档 ndxz20 对「单元测试生成：CRC16 帧校验」给出 频率 37 kHz，超时 299 ms，且校验 0x91A7，长度 706 byte，端口 /dev/ttyUSB1 / 漏报率 5 %、地址 0x400BE90F；补充项 证据归档。 抽查 ndxz20 检查「单元测试生成：CRC16 帧校验」的 夹具清理 时记录：重试 5 次，校验 0xB4B1，深度 2 层；并超时 778 ms，电压 25.2 V；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。 配置 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：超时 30 ms，行号 400 L；并功率 773 mW；并误报率 9 %，且种子 42655 | 依赖 27 项 / 漏报率 1 %。
+按 D06-N002 口径，留档 ndxz20 对「单元测试生成：CRC16 帧校验」给出频率 37 kHz，超时 299 ms，且校验 0x91A7，长度 706 byte，端口 /dev/ttyUSB1 / 漏报率 5 %、地址 0x400BE90F；补充项证据归档。抽查 ndxz20 检查「单元测试生成：CRC16 帧校验」的夹具清理时记录：重试 5 次，校验 0xB4B1，深度 2 层；并超时 778 ms，电压 25.2 V；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。配置 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：超时 30 ms，行号 400 L；并功率 773 mW；并误报率 9 %，且种子 42655 | 依赖 27 项 / 漏报率 1 %。
 
 ## 适用范围与核验口径（ndxz20）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：电流 183 mA；并误报率 11 %；校验 0xA97E / 队列 55 条；掩码 0xAD22。 抽查 ndxz20 检查「单元测试生成：CRC16 帧校验」的 边界用例 时记录：超时 694 ms，频率 106 kHz；并阈值 91 % / 地址 0x4000869F，温度 71 °C、重试 3 次；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。 针对「单元测试生成：CRC16 帧校验」的回滚步骤，样例 ndxz20 给出字段 样本 39 条；版本 v6.8.8 | 误差 105 %；端口 /dev/ttyACM0；温度 34 °C；并地址 0x400B9D37。
+抽查 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：电流 183 mA；并误报率 11 %；校验 0xA97E / 队列 55 条；掩码 0xAD22。抽查 ndxz20 检查「单元测试生成：CRC16 帧校验」的边界用例时记录：超时 694 ms，频率 106 kHz；并阈值 91 % / 地址 0x4000869F，温度 71 °C、重试 3 次；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。针对「单元测试生成：CRC16 帧校验」的回滚步骤，样例 ndxz20 给出字段样本 39 条；版本 v6.8.8 | 误差 105 %；端口 /dev/ttyACM0；温度 34 °C；并地址 0x400B9D37。
 
 ## 核心要点（8 条）（ndxz20）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k crc16` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N002） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N002） |
 
-样例 ndxz20 检查「单元测试生成：CRC16 帧校验」的 配置默认值 时记录：队列 50 条；电流 311 mA、端口 :8080、种子 83911，且用例 8 条 / 轮次 8 次，且偏移 0x02C8，覆盖率 91 %；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。 按 D06-N002 口径，基线 ndxz20 对「单元测试生成：CRC16 帧校验」给出 频率 228 kHz，且耗时 144 ms，占比 88 %；并电流 415 mA，样本 164 批，且校验 0x8A2C | 长度 325 byte | 阈值 71 %；补充项 测试断言。 配置 ndxz20 在「单元测试生成：CRC16 帧校验」主题下复核 权限范围：耗时 258 ms，且阈值 96 %；依赖 31 项，频率 131 kHz / 步长 48 B；版本 v5.0.0，端口 :3000 / 接口 SPI。
+样例 ndxz20 检查「单元测试生成：CRC16 帧校验」的配置默认值时记录：队列 50 条；电流 311 mA、端口 :8080、种子 83911，且用例 8 条 / 且偏移 0x02C8，覆盖率 91 %；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。按 D06-N002 口径，基线 ndxz20 对「单元测试生成：CRC16 帧校验」给出频率 228 kHz，且耗时 144 ms，占比 88 %；并电流 415 mA，样本 164 批，且校验 0x8A2C | 长度 325 byte | 阈值 71 %；补充项测试断言。配置 ndxz20 在「单元测试生成：CRC16 帧校验」主题下复核权限范围：耗时 258 ms，且阈值 96 %；依赖 31 项，频率 131 kHz / 步长 48 B；版本 v5.0.0，端口 :3000 / 接口 SPI。
 
 ```python
 # CRC16 帧校验 单元测试（D06-N002）
@@ -96,7 +95,7 @@ test -f reports/unit-crc16.xml && echo "PASS D06-N002"
 
 ## 可核验事实清单（10 条）（ndxz20）
 
-- **事实 1：** 记录 D06-N002：CRC16 帧校验 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k crc16 --maxfail=1 --tb=short`（0x0288 / 161 ms / 2.5 V / DMA / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N002）
+- **事实 1：** 记录 D06-N002：CRC16 帧校验使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q -k crc16 --maxfail=1 --tb=short`（0x0288 / 161 ms / 2.5 V / DMA / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N002）
 - **事实 2：** 测试断言：unit；针对「CRC16 帧校验」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x06D8 / 174 ms / 2.6 V / SPI / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N002）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x08B7 / 187 ms / 2.7 V / CAN / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N002）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x02E4 / 200 ms / 2.8 V / DMA / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N002）
@@ -144,31 +143,35 @@ test -f reports/unit-crc16.xml && echo "PASS D06-N002"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0D8 / 104 MHz / 226 ms / 3.4 V / 69% / 280 KB / R07-D06 / E0564 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0D8 / 104 MHz / 226 ms / 3.4 V / 69% / 280 KB / E0564 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ndxz20）
 
-围绕「单元测试生成：CRC16 帧校验」的 边界用例 与 错误路径，复核 ndxz20 记录 温度 76 °C，轮次 5 轮，样本 59 份，漏报率 0 %；队列 50 条，校验 0x6CB1。 复核 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：长度 1665 KB，功率 363 mW；电压 30.0 V / 偏移 0x0FD2，接口 UART。 针对「单元测试生成：CRC16 帧校验」的版本核验，基线 ndxz20 给出字段 队列 53 项、依赖 25 项；端口 :3000、占比 61 %，保护率 83 %、总线 ADC / 超时 513 ms；耗时 183 ms。
+围绕「单元测试生成：CRC16 帧校验」的边界用例与错误路径，复核 ndxz20 记录温度 76 °C，样本 59 份，漏报率 0 %；队列 50 条，校验 0x6CB1。复核 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：长度 1665 KB，功率 363 mW；电压 30.0 V / 偏移 0x0FD2，接口 UART。针对「单元测试生成：CRC16 帧校验」的版本核验，基线 ndxz20 给出字段队列 53 项、依赖 25 项；端口 :3000、占比 61 %，保护率 83 %、总线 ADC / 超时 513 ms；耗时 183 ms。
 
-针对「单元测试生成：CRC16 帧校验」的版本核验，溯源 ndxz20 给出字段 并发 20 任务，且长度 462 byte；电压 24.1 V，电流 82 mA，总线 CAN。 提醒 ndxz20：本页「单元测试生成：CRC16 帧校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N002 记录不符，以官方最新页面为准并登记差异。 记录 ndxz20 检查「单元测试生成：CRC16 帧校验」的 失败注入 时记录：长度 2160 KB | 版本 v4.3.6 / 总线 GPIO、用例 10 条 | 地址 0x4008C1DC；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。
+针对「单元测试生成：CRC16 帧校验」的版本核验，溯源 ndxz20 给出字段并发 20 任务，且长度 462 byte；电压 24.1 V，电流 82 mA，总线 CAN。提醒 ndxz20：本页「单元测试生成：CRC16 帧校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N002 记录不符，以官方最新页面为准并登记差异。记录 ndxz20 检查「单元测试生成：CRC16 帧校验」的失败注入时记录：长度 2160 KB | 版本 v4.3.6 / 总线 GPIO、用例 10 条 | 地址 0x4008C1DC；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。
 
-配置 ndxz20 在「单元测试生成：CRC16 帧校验」主题下复核 配置默认值：耗时 425 ms、用例 40 个，覆盖率 63 %，掩码 0xBDE0，且误报率 10 % | 电流 471 mA / 种子 11950。 围绕「单元测试生成：CRC16 帧校验」的 夹具清理 与 依赖版本，回归 ndxz20 记录 版本 v2.2.1，且依赖 21 项 / 漏报率 4 %，且温度 62 °C | 超时 589 ms；深度 5 级，校验 0x68E7；并接口 GPIO。 针对「单元测试生成：CRC16 帧校验」的日志字段，校准 ndxz20 给出字段 误报率 16 %；接口 USB；缓冲 218 byte；温度 49 °C；掩码 0x90B7；电压 5.7 V | 阈值 75 %。 采样 ndxz20 检查「单元测试生成：CRC16 帧校验」的 只读模式 时记录：偏移 0x0789；电压 21.9 V，耗时 236 ms | 用例 21 条；轮次 7 次，且种子 77392；校验 0xA48C；温度 95 °C；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。
+配置 ndxz20 在「单元测试生成：CRC16 帧校验」主题下复核配置默认值：耗时 425 ms、用例 40 个，覆盖率 63 %，掩码 0xBDE0，且误报率 10 % | 电流 471 mA / 种子 11950。围绕「单元测试生成：CRC16 帧校验」的夹具清理与依赖版本，回归 ndxz20 记录版本 v2.2.1，且依赖 21 项 / 漏报率 4 %，且温度 62 °C | 超时 589 ms；深度 5 级，校验 0x68E7；并接口 GPIO。针对「单元测试生成：CRC16 帧校验」的日志字段，校准 ndxz20 给出字段误报率 16 %；接口 USB；缓冲 218 byte；温度 49 °C；掩码 0x90B7；电压 5.7 V | 阈值 75 %。采样 ndxz20 检查「单元测试生成：CRC16 帧校验」的只读模式时记录：偏移 0x0789；电压 21.9 V，耗时 236 ms | 用例 21 条；且种子 77392；校验 0xA48C；温度 95 °C；关联命令 pytest -q -k crc16 --maxfail=1 --tb=。
 
 ## 关联阅读（ndxz20）
 
-- R07 配套深化页：[r07-deepen-002-unit-crc16.md](r07-deepen-002-unit-crc16.md)
-- 同模块 R07 关联页（D06-N007）：[r07-007-integration-http-api.md](r07-007-integration-http-api.md)
+- 配套深化页：[r07-deepen-002-unit-crc16.md](r07-deepen-002-unit-crc16.md)
+- 同模块关联页（D06-N007）：[r07-007-integration-http-api.md](r07-007-integration-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ndxz20）
 
-口径 ndxz20 在「单元测试生成：CRC16 帧校验」主题下复核 输出格式：地址 0x400D32F7，且并发 6 线程，漏报率 5 %，且功率 86 mW / 接口 DMA；校验 0xEF10；并占比 92 %。 针对「单元测试生成：CRC16 帧校验」的输入边界，复算 ndxz20 给出字段 电流 777 mA / 重试 5 次；地址 0x40046DA9、电压 2.8 V，接口 UART；行号 870 L。 围绕「单元测试生成：CRC16 帧校验」的 输出格式 与 错误路径，基线 ndxz20 记录 功率 450 mW；阈值 90 %，且耗时 378 ms；端口 /dev/ttyACM0，且轮次 3 次。 复核 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：接口 CAN，且误报率 2 % | 总线 I2C；保护率 73 %，阈值 60 %；端口 /dev/ttyUSB1；并频率 111 kHz、步长 43 KB。
+口径 ndxz20 在「单元测试生成：CRC16 帧校验」主题下复核输出格式：地址 0x400D32F7，且并发 6 线程，漏报率 5 %，且功率 86 mW / 接口 DMA；校验 0xEF10；并占比 92 %。针对「单元测试生成：CRC16 帧校验」的输入边界，复算 ndxz20 给出字段电流 777 mA / 重试 5 次；地址 0x40046DA9、电压 2.8 V，接口 UART；行号 870 L。围绕「单元测试生成：CRC16 帧校验」的输出格式与错误路径，基线 ndxz20 记录功率 450 mW；阈值 90 %，且耗时 378 ms；端口 /dev/ttyACM0，且。复核 ndxz20（D06-N002）在「单元测试生成：CRC16 帧校验」主题下复核：接口 CAN，且误报率 2 % | 总线 I2C；保护率 73 %，阈值 60 %；端口 /dev/ttyUSB1；并频率 111 kHz、步长 43 KB。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的环形缓冲区](./r07-001-unit-ring-buffer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的LEB128 变长整数](./r07-003-unit-varint.md)

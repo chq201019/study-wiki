@@ -1,12 +1,10 @@
 ---
 title: "深化：Zed 的测试门禁、失败回退与许可核验"
-description: "Zed 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "zed", "deepen"]
+description: "Zed 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "zed"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-017-zed.md"
 fact_card: true
 official_page: "https://zed.dev/docs/"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Zed 的测试门禁、失败回退与许可核验
+# Zed 的测试门禁、失败回退与许可核验
 
-验收 vruz27：频率 464 kHz，接口 DMA，偏移 0xE1BE，掩码 0xEF24，校验 0x85E0，阈值 77 %。 核对 vruz27：样本 85 组；电流 215 mA；频率 746 kHz；功率 237 mW；步长 52 B；总线 I2C；主题 Zed 的测试门禁、失败回退与许可核验。 核对 vruz27：偏移 0xB939、电流 608 mA、接口 PWM、样本 87 条。
+验收 vruz27：频率 464 kHz，接口 DMA，偏移 0xE1BE，掩码 0xEF24，校验 0x85E0，阈值 77 %。核对 vruz27：样本 85 组；电流 215 mA；频率 746 kHz；功率 237 mW；步长 52 B；总线 I2C；主题 Zed 的测试门禁、失败回退与许可核验。核对 vruz27：偏移 0xB939、电流 608 mA、接口 PWM、样本 87 条。
 
 ## 适用范围与核验口径（japdzg）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://zed.dev/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 vruz27：样本 16 份，接口 PWM，温度 56 °C，功率 359 mW。 样例 vruz27：偏移 0xB939；功率 701 mW；频率 654 kHz；接口 SPI；电压 2.8 V；时钟 218 MHz。 口径 vruz27：功率 779 mW；超时 578 ms；时钟 223 MHz；电压 2.6 V。
+示例 vruz27：样本 16 份，接口 PWM，温度 56 °C，功率 359 mW。样例 vruz27：偏移 0xB939；功率 701 mW；频率 654 kHz；接口 SPI；电压 2.8 V；时钟 218 MHz。口径 vruz27：功率 779 mW；超时 578 ms；时钟 223 MHz；电压 2.6 V。
 
 ## 核心要点（8 条）（japdzg）
 
-1. 【Zed】Zed 的官方形态为 编辑器，命令行入口为 zed，核验日期 2026-12-17（PWM / 29 ms / 核验日期：2026-12-17）（D01-deepen-017）
+1. 【Zed】Zed 的官方形态为编辑器，命令行入口为 zed，核验日期 2026-12-17（PWM / 29 ms / 核验日期：2026-12-17）（D01-deepen-017）
 2. 非交互调用可用于 CI 与批量修复：`zed run --non-interactive --timeout 131`，需设置最大轮数与超时避免失控（UART / 36 ms / 核验日期：2026-12-17）（D01-deepen-017）
 3. 配置文件位置为 .rules，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 43 ms / 核验日期：2026-12-17）（D01-deepen-017）
 4. 工具接入点为 settings.json context_servers；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 50 ms / 核验日期：2026-12-17）（D01-deepen-017）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-017） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-017） |
 
-归档 vruz27：功率 655 mW、接口 CAN、超时 540 ms、掩码 0xEF24、电流 99 mA。 跟踪 vruz27：超时 191 ms，总线 GPIO，阈值 74 %，掩码 0xEF24，时钟 16 MHz。 核对 vruz27：电压 2.1 V，重试 8 轮，步长 55 KB，偏移 0x4226。
+归档 vruz27：功率 655 mW、接口 CAN、超时 540 ms、掩码 0xEF24、电流 99 mA。跟踪 vruz27：超时 191 ms，总线 GPIO，阈值 74 %，掩码 0xEF24，时钟 16 MHz。核对 vruz27：电压 2.1 V，重试 8 轮，步长 55 KB，偏移 0x4226。
 
 ```markdown
 # Zed 规则文件（D01-deepen-017）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030C8 / 40 MHz / 210 ms / 3.4 V / 72% / 264 KB / R06-D01 / E01057 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030C8 / 40 MHz / 210 ms / 3.4 V / 72% / 264 KB / E01057 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（japdzg）
 
-示例 vruz27：步长 13 B，超时 181 ms，掩码 0xB1F1，电流 121 mA，校验 0x85E0，阈值 76 %。 复核 vruz27：重试 8 轮；总线 CAN；校验 0xABA8；掩码 0xEF24；电流 506 mA；偏移 0xCF73。 口径 vruz27：掩码 0xFC71，温度 85 °C，阈值 63 %，步长 36 B；命令 zed --version。
+示例 vruz27：步长 13 B，超时 181 ms，掩码 0xB1F1，电流 121 mA，校验 0x85E0，阈值 76 %。复核 vruz27：重试 8 轮；总线 CAN；校验 0xABA8；掩码 0xEF24；电流 506 mA；偏移 0xCF73。口径 vruz27：掩码 0xFC71，温度 85 °C，阈值 63 %，步长 36 B；命令 zed --version。
 
-验收 vruz27：电压 2.9 V，电流 754 mA，频率 369 kHz，校验 0x6D27，偏移 0xE146。 归档 vruz27：总线 SPI；温度 21 °C；样本 78 条；接口 SPI；偏移 0xE146。 归档 vruz27：超时 274 ms，电压 2.0 V，偏移 0xE1BE，频率 14 kHz，接口 DMA。
+验收 vruz27：电压 2.9 V，电流 754 mA，频率 369 kHz，校验 0x6D27，偏移 0xE146。归档 vruz27：总线 SPI；温度 21 °C；样本 78 条；接口 SPI；偏移 0xE146。归档 vruz27：超时 274 ms，电压 2.0 V，偏移 0xE1BE，频率 14 kHz，接口 DMA。
 
-基线 vruz27：频率 382 kHz，接口 ADC，电流 689 mA，重试 6 轮，阈值 87 %，时钟 72 MHz。 基线 vruz27：阈值 89 %，校验 0xDAF6，时钟 148 MHz，温度 23 °C，重试 1 轮，超时 380 ms。 复核 vruz27：偏移 0xB939，步长 9 B，校验 0xABA8，总线 ADC，电流 761 mA，时钟 14 MHz。 复核 vruz27：偏移 0xB939，校验 0xDAF6，接口 ADC，重试 6 轮，功率 504 mW，超时 483 ms。 配置 vruz27：步长 15 B，超时 80 ms，电压 2.3 V，重试 8 次，接口 PWM，样本 55 份。
+基线 vruz27：频率 382 kHz，接口 ADC，电流 689 mA，重试 6 轮，阈值 87 %，时钟 72 MHz。基线 vruz27：阈值 89 %，校验 0xDAF6，时钟 148 MHz，温度 23 °C，重试 1 轮，超时 380 ms。复核 vruz27：偏移 0xB939，步长 9 B，校验 0xABA8，总线 ADC，电流 761 mA，时钟 14 MHz。复核 vruz27：偏移 0xB939，校验 0xDAF6，接口 ADC，重试 6 轮，功率 504 mW，超时 483 ms。配置 vruz27：步长 15 B，超时 80 ms，电压 2.3 V，重试 8 次，接口 PWM，样本 55 份。
 
 ## 关联阅读（japdzg）
 
-- R06 基础页：[r06-017-zed.md](r06-017-zed.md)
-- 同模块 R06 关联页（D01-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
+- 基础页：[r06-017-zed.md](r06-017-zed.md)
+- 同模块关联页（D01-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 djf99：样本 63 条，阈值 82%，超时 495 ms，校验 0x0368，DMA 总线 197 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 djf99：样本 23 条，阈值 76%，超时 83 ms，校验 0x07A1，SPI 总线 171 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 djf99：样本 66 条，阈值 70%，超时 386 ms，校验 0x0398，CAN 总线 36 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 djf99：样本 31 条，阈值 86%，超时 489 ms，校验 0x078C，PWM 总线 149 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 djf99：样本 28 条，阈值 94%，超时 82 ms，校验 0x0D1A，I2C 总线 11 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 djf99：样本 63 条，阈值 82%，超时 495 ms，校验 0x0368，DMA 总线 197 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 djf99：样本 23 条，阈值 76%，超时 83 ms，校验 0x07A1，SPI 总线 171 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 djf99：样本 66 条，阈值 70%，超时 386 ms，校验 0x0398，CAN 总线 36 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 djf99：样本 31 条，阈值 86%，超时 489 ms，校验 0x078C，PWM 总线 149 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 djf99：样本 28 条，阈值 94%，超时 82 ms，校验 0x0D1A，I2C 总线 11 MHz，主题 Zed 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（japdzg）
 
-归档 vruz27：频率 504 kHz；功率 824 mW；掩码 0xB1F1；阈值 94 %。 配置 vruz27：电压 2.2 V，阈值 55 %，频率 506 kHz，校验 0x6D27，步长 42 B，重试 6 轮。 复核 vruz27：接口 PWM、功率 90 mW、超时 584 ms、电流 616 mA、温度 44 °C。 验收 vruz27：功率 535 mW、偏移 0x3228、重试 7 次、频率 762 kHz。 提醒 vruz27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Zed 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 vruz27：记录 D01-deepen-017 的主题为「Zed 的测试门禁、失败回退与许可核验」，命令 zed --version 的退出码与原始输出需一并归档。
+归档 vruz27：频率 504 kHz；功率 824 mW；掩码 0xB1F1；阈值 94 %。配置 vruz27：电压 2.2 V，阈值 55 %，频率 506 kHz，校验 0x6D27，步长 42 B，重试 6 轮。复核 vruz27：接口 PWM、功率 90 mW、超时 584 ms、电流 616 mA、温度 44 °C。验收 vruz27：功率 535 mW、偏移 0x3228、重试 7 次、频率 762 kHz。提醒 vruz27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Zed 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 vruz27：记录 D01-deepen-017 的主题为「Zed 的测试门禁、失败回退与许可核验」，命令 zed --version 的退出码与原始输出需一并归档。
 
 - Zed 文档：[https://zed.dev/docs/](https://zed.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[JetBrains AI Assistant 的测试门禁、失败回退与许可核验](./r06-deepen-016-jetbrains-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Neovim AI 的测试门禁、失败回退与许可核验](./r06-deepen-018-neovim-ai.md)

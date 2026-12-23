@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 模块接线速查表：I2C 逻辑分析仪抓包接线（Arduino Leonardo · R03-001）"
-description: "ATmega32U4 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 模块接线速查表：I2C 逻辑分析仪抓包接线（Arduino Leonardo）"
+description: "ATmega32U4 模块接线速查表：I2C 逻辑分析仪抓包接线；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
   - "series/atmega32u4"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
 series: "atmega32u4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Leonardo / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 模块接线速查表：I2C 逻辑分析仪抓包接线（Arduino Leonardo · R03-001）
+# ATmega32U4 模块接线速查表：I2C 逻辑分析仪抓包接线（Arduino Leonardo）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **I2C 逻辑分析仪抓包接线｜电平转换与保护**：5 V（Leonardo/Micro/Pro Micro 5V）；3.3V 版 Pro Micro 为 8 MHz/3.3 V；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **I2C 逻辑分析仪抓包接线｜四类总线接线交叉排查**：同页还需排查 SPI：D15/PB1 SCK / D16/PB2 MOSI / D14/PB3 MISO / D17/PB0 SS（SPI 硬件）；UART：D0/RX（PD2，USB 复用，勿作普通 IO）；CAN：SPI 移位寄存器（D15/D16/D14）；防止同一排针/跳帽并占用或电平冲突。
 7. **I2C 逻辑分析仪抓包接线｜典型模块接线示例**：按键（D2/PD1 或 D4/PD4 + 中断）、旋转编码器 EC11（D2/D3 + PCINT）、PWM 调光 LED（D9/PB5，Timer1）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **I2C 逻辑分析仪抓包接线｜驱动设置与软件配合**：Wire.begin() 与 TWBR 配合设置引脚方向/开漏/上下拉/波特率/模式；TWINT 未清/未轮询导致总线挂起 出现时先断线量电平，再查寄存器与日志。
+8. **I2C 逻辑分析仪抓包接线｜驱动设置与软件配合**：Wire.begin 与 TWBR 配合设置引脚方向/开漏/上下拉/波特率/模式；TWINT 未清/未轮询导致总线挂起出现时先断线量电平，再查寄存器与日志。
 9. **I2C 逻辑分析仪抓包接线｜时钟/终端/走线约束**：TWBR 按 F_CPU 计算，100 kHz@16 MHz 常用 TWBR=72、TWSR 预分频 0；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **I2C 逻辑分析仪抓包接线｜多模块冲突规划**：并且运用 舵机 SG90（D9/PB5，Timer1 50 Hz） 与 无源蜂鸣器（D8/PB4） 时列出各自占用引脚/地址/片选/总线实例；查验 TWSR 冲突并分配独立 CS/中断/电源使能。
+10. **I2C 逻辑分析仪抓包接线｜多模块冲突规划**：并且运用舵机 SG90（D9/PB5，Timer1 50 Hz） 与无源蜂鸣器（D8/PB4） 时列出各自占用引脚/地址/片选/总线实例；查验 TWSR 冲突并分配独立 CS/中断/电源使能。
 11. **I2C 逻辑分析仪抓包接线｜测量、抓包与复用复核**：用 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i 查明设定，用示波器/逻辑分析仪看 D2/PD1 SDA / D3/PD0 SCL（TWI 硬件 I2C，需上拉） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **I2C 逻辑分析仪抓包接线｜来源与核验边界**：核验日期 2026-12-16；根据 Microchip ATmega32U4 Datasheet DS40002166（I/O Ports / External Interrupts / Timer0,1,3,4 / USB / WDT） 与 Arduino Leonardo / Micro Schematic 与 Pin Mapping（2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · R03-001
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · 
  * 主题: I2C 逻辑分析仪抓包接线 | 适用: Arduino Leonardo | TWI 100 kHz @ 16 MHz（需 4.7k 上拉） */
 #include <avr/io.h>
 void r03_twi_start(void) {
@@ -82,7 +80,7 @@ void r03_twi_start(void) {
 
 ## 使用与核验建议
 
-本篇面向 ATmega32U4（Arduino Leonardo）的「I2C 逻辑分析仪抓包接线」场景，先锁定焦点资源 D2/SDA（PD1/INT1/PCINT） 与 I2C OLED（D2 SDA / D3 SCL），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ATmega32U4（Arduino Leonardo）的「I2C 逻辑分析仪抓包接线」场景，先锁定焦点资源 D2/SDA（PD1/INT1/PCINT） 与 I2C OLED（D2 SDA / D3 SCL），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_twi_start(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 逻辑分析仪抓包接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（Arduino Leonardo）：围绕「I2C 逻辑分析仪抓包接线」在 D2/SDA（PD1/INT1/PCINT） 上搭建最小复验，记录 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 的输出，并复核 `TWSR` 的读回值。
-- 任务 B：以 I2C OLED（D2 SDA / D3 SCL） 作交叉查验，对照 `TWAR` 与 `D2/SDA（PD1/INT1/PCINT）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 I2C OLED（D2 SDA / D3 SCL） 作交叉查验，对照 `TWAR` 与 `D2/SDA（PD1/INT1/PCINT）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SDA 被从机拉低需发 9 个 SCL 恢复；SCL 频率超过 400 kHz 或上拉不足」边界场景，按本页定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ATmega32U4 | Arduino Leonardo
+#  复核命令单 | ATmega32U4 | Arduino Leonardo
 # 主题: I2C 逻辑分析仪抓包接线 | 总线: I2C | 焦点: D2/SDA（PD1/INT1/PCINT）
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D2/SDA（PD1/INT1/PCINT）；I2C OLED（D2 SDA / D3 SCL） | D2/SDA（PD1/INT1/PCINT） / I2C OLED（D2 SDA / D3 SCL） 复用与电平核对 | R03-001-P591 |
-| 寄存器与标志 | TWDR / TWAMR | 示例地址 0x2D；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R03-001-R001 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T987 |
-| 错误注入与恢复 | TWINT 未清/未轮询导致总线挂起 | 轮询超时 20 ms；清标志后重试并记录波形 | R03-001-E020 |
-| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Arduino Leonardo；保留日志/抓包/寄存器读回 | R03-001-C651 |
+| 本页引脚组合 | D2/SDA（PD1/INT1/PCINT）；I2C OLED（D2 SDA / D3 SCL） | D2/SDA（PD1/INT1/PCINT） / I2C OLED（D2 SDA / D3 SCL） 复用与电平核对 | |
+| 寄存器与标志 | TWDR / TWAMR | 示例地址 0x2D；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWINT 未清/未轮询导致总线挂起 | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Arduino Leonardo；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：D2/SDA（PD1/INT1/PCINT） → TWDR → TWINT 未清/未轮询导致总线挂起 → `avr-objdump -d firmware.elf / grep -A15 __vector_1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-atmega32u4-i2c-1785；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x26 0x17 0x03 0x3B [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V449 |
-| V2 | `[S] 0x26 0xCA 0xF0 0xBC [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V320 |
-| V3 | `[S] 0x47 0xDB 0x3F 0x64 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V710 |
-| V4 | `[S] 0x5D 0x42 0x7D 0xF1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V549 |
-| V5 | `[S] 0x1B 0xA0 0xED 0xEF [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V635 |
-| V6 | `[S] 0x2D 0x20 0xAD 0xC9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V019 |
-| V7 | `[S] 0x1B 0xA7 0xA1 0x63 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V651 |
-| V8 | `[S] 0x57 0x82 0xCF 0x87 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V814 |
+| V1 | `[S] 0x26 0x17 0x03 0x3B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x26 0xCA 0xF0 0xBC [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x47 0xDB 0x3F 0x64 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x5D 0x42 0x7D 0xF1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1B 0xA0 0xED 0xEF [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x2D 0x20 0xAD 0xC9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x1B 0xA7 0xA1 0x63 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x57 0x82 0xCF 0x87 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2D; SPEED=100000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=20
-echo 'R03-001 i2c atmega32u4 594237'
+echo ' i2c atmega32u4 594237'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-001 i2c atmega32u4 594237'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-atmega32u4-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-atmega32u4-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-atmega32u4-wiring-002.md)
+- [上一轮同类速查表](./r02-atmega32u4-wiring-001.md)
+
+---
+
+**上一篇**：[ATmega32U4 工具链命令速查表：UART DMA/中断吞吐测试命令（Arduino Le](./r03-atmega32u4-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 模块接线速查表：SPI TFT/OLED 屏模块接线（Arduino Mi](./r03-atmega32u4-wiring-002.md)

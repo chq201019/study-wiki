@@ -1,18 +1,16 @@
 ---
-title: "STM32F3 工具链命令速查表：SPI Flash ID/读写擦除命令（STM32F334R8T6 · R03-003）"
-description: "STM32F3 工具链命令速查表：SPI Flash ID/读写擦除命令；适用 STM32F334R8T6 与 STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F3 工具链命令速查表：SPI Flash ID/读写擦除命令（STM32F334R8T6）"
+description: "STM32F3 工具链命令速查表：SPI Flash ID/读写擦除命令；适用 STM32F334R8T6 与 STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-f3"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-f3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F3 / STM32F334R8T6 / STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F3 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F3 工具链命令速查表：SPI Flash ID/读写擦除命令（STM32F334R8T6 · R03-003）
+# STM32F3 工具链命令速查表：SPI Flash ID/读写擦除命令（STM32F334R8T6）
 
-> **适用型号/版本**：STM32F3（代表：STM32F334R8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STM32F3（代表：STM32F334R8T6）｜ **SDK/工具链**：STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -50,22 +48,22 @@ sources:
 9. **SPI Flash ID/读写擦除命令｜四类总线命令交叉复核**：同页还需查验 I2C：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；UART：cmake --build build --target firmware；CAN：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；切换总线时核实引脚复用、时钟与电源域无冲突。
 10. **SPI Flash ID/读写擦除命令｜批量复现与回归**：把 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI Flash ID/读写擦除命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
-12. **SPI Flash ID/读写擦除命令｜来源与核验**：核验日期 2026-12-16；根据 ST STM32F3 系列 Datasheet Pin Definitions 与 OPAMP/COMP 模拟引脚表 与 ST STM32CubeF3 v1.11.x HAL/LL Drivers Documentation；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+12. **SPI Flash ID/读写擦除命令｜来源与核验**：核验日期 2026-12-16；根据 ST STM32F3 系列 Datasheet Pin Definitions 与 OPAMP/COMP 模拟引脚表与 ST STM32CubeF3 v1.11.x HAL/LL Drivers Documentation；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI Flash ID/读写擦除命令） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeF3 v1.11.x | R03-003 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/ADC）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI Flash ID/读写擦除命令） | `cmake --build build --target firmware` | STM32CubeF3 v1.11.x | R03-003 焦点: PB12–PB15（SPI2/TIM1 互补）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI Flash ID/读写擦除命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF3 v1.11.x | R03-003 焦点: SPI TFT（PA5/PA6/PA7）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI Flash ID/读写擦除命令） | `openocd -f interface/stlink.cfg -f target/stm32f3x.cfg` | STM32CubeF3 v1.11.x | R03-003 焦点: PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI Flash ID/读写擦除命令） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` | STM32CubeF3 v1.11.x | R03-003 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/ADC）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI Flash ID/读写擦除命令） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeF3 v1.11.x | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/ADC）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI Flash ID/读写擦除命令） | `cmake --build build --target firmware` | STM32CubeF3 v1.11.x | 焦点: PB12–PB15（SPI2/TIM1 互补）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI Flash ID/读写擦除命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF3 v1.11.x | 焦点: SPI TFT（PA5/PA6/PA7）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI Flash ID/读写擦除命令） | `openocd -f interface/stlink.cfg -f target/stm32f3x.cfg` | STM32CubeF3 v1.11.x | 焦点: PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI Flash ID/读写擦除命令） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM16_IRQHandler` | STM32CubeF3 v1.11.x | 焦点: PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/ADC）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-003 · STM32F3 · SPI 工具链 | 核验日期 2026-12-16
+#  · STM32F3 · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeF3 v1.11.x / HAL v1.11.x / LL v1.11.x
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
@@ -73,12 +71,12 @@ STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f3x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R03-003 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-处理 STM32F3（STM32F334R8T6）的「SPI Flash ID/读写擦除命令」时，把 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作为入口、STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F3（STM32F334R8T6）的「SPI Flash ID/读写擦除命令」时，把 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作为入口、STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-003 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「SPI Flash ID/读写擦除命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（STM32F334R8T6）：围绕「SPI Flash ID/读写擦除命令」在 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 上搭建最小测试，记录 `cmake --build build --target firmware` 的输出，并比对 `SPI_CR1` 的读回值。
-- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉查验，对照 `SPI_CR2` 与 `PB12–PB15（SPI2/TIM1 互补）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉查验，对照 `SPI_CR2` 与 `PB12–PB15（SPI2/TIM1 互补）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）」边界场景，按本页定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32f3x.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F334R8T6｜SDK STM32CubeF3 v1.11.x｜文档 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 STM32F334R8T6｜SDK STM32CubeF3 v1.11.x｜文档 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STM32F3 | STM32F334R8T6
+#  复核命令单 | STM32F3 | STM32F334R8T6
 # 主题: SPI Flash ID/读写擦除命令 | 总线: SPI | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB12–PB15（SPI2/TIM1 互补）；PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake / STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 复用与电平核对 | R03-003-P797 |
-| 寄存器与标志 | SPI_SR / SPI_CR1 | 示例地址 0x46；按 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册 读回 | R03-003-R496 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T038 |
-| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 10 ms；清标志后重试并记录波形 | R03-003-E342 |
-| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32f3x.cfg` | STM32F334R8T6；保留日志/抓包/寄存器读回 | R03-003-C433 |
+| 本页引脚组合 | PB12–PB15（SPI2/TIM1 互补）；PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake / STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 复用与电平核对 | |
+| 寄存器与标志 | SPI_SR / SPI_CR1 | 示例地址 0x46；按 ST RM0316 STM32F303xB/xC/xD/xE/xF/xG 参考手册读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 10 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32f3x.cfg` | STM32F334R8T6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PB12–PB15（SPI2/TIM1 互补） → SPI_SR → HAL_SPI_ERROR_OVR（接收溢出未及时读） → `openocd -f interface/stlink.cfg -f target/stm32f3x.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-003-stm32-f3-spi-5323；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x8E 0x27 0x99 0x84` | SPI 命令/回读字节比对 | R03-003-V178 |
-| V2 | `0x9F 0x76 0x33 0x24 0x01` | SPI 命令/回读字节比对 | R03-003-V454 |
-| V3 | `0x9F 0x6F 0xB8 0x65 0x9F` | SPI 命令/回读字节比对 | R03-003-V469 |
-| V4 | `0x9F 0xC3 0x89 0xC0 0xDA` | SPI 命令/回读字节比对 | R03-003-V723 |
-| V5 | `0x9F 0xA6 0x8B 0x18 0xFD` | SPI 命令/回读字节比对 | R03-003-V905 |
-| V6 | `0x9F 0x24 0x46 0xE0 0x51` | SPI 命令/回读字节比对 | R03-003-V815 |
-| V7 | `0x9F 0x25 0xE3 0x98 0xDD` | SPI 命令/回读字节比对 | R03-003-V900 |
-| V8 | `0x9F 0x07 0xBA 0xF8 0x55` | SPI 命令/回读字节比对 | R03-003-V896 |
+| V1 | `0x9F 0x8E 0x27 0x99 0x84` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x76 0x33 0x24 0x01` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x6F 0xB8 0x65 0x9F` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xC3 0x89 0xC0 0xDA` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA6 0x8B 0x18 0xFD` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x24 0x46 0xE0 0x51` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x25 0xE3 0x98 0xDD` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x07 0xBA 0xF8 0x55` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x46; SPEED=100000; BITRATE=500k; SAMPLE=83; TIMEOUT_MS=10
-echo 'R03-003 spi stm32-f3 514148'
+echo ' spi stm32-f3 514148'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-003 spi stm32-f3 514148'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-stm32-f3-toolchain-004.md)
-- [上一轮同类速查表 R02](./r02-stm32-f3-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f3-toolchain-004.md)
+- [上一轮同类速查表](./r02-stm32-f3-toolchain-003.md)
+
+---
+
+**上一篇**：[STM32F3 工具链命令速查表：SPI 逻辑分析仪模式解码命令（STM32F303VCT6](./r03-stm32-f3-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F3 工具链命令速查表：SPI 时钟/CS 波形与示波器测量（Nucleo-F303R](./r03-stm32-f3-toolchain-004.md)

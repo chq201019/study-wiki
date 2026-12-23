@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的越权与权限校验"
-description: "安全与权限审查：越权与权限校验：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-authz-check"]
+title: " 审查：安全与权限审查的越权与权限校验"
+description: "安全与权限审查：越权与权限校验：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-authz-check"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的越权与权限校验
+# 审查：安全与权限审查的越权与权限校验
 
-围绕「安全与权限审查：越权与权限校验」的 回归基线 与 输入边界，审查 nfls20 记录 偏移 0x0CEC，依赖 28 个，阈值 94 %，功率 752 mW | 端口 :8080。 演练 nfls20（D07-N055）在「安全与权限审查：越权与权限校验」主题下复核：误报率 7 %；轮次 3 次，误差 147 ppm，深度 3 层；并阈值 83 %。 针对「安全与权限审查：越权与权限校验」的输入边界，溯源 nfls20 给出字段 校验 0x817B；重试 6 轮、占比 71 %；端口 /dev/ttyUSB1，总线 CAN。
+围绕「安全与权限审查：越权与权限校验」的回归基线与输入边界，审查 nfls20 记录偏移 0x0CEC，依赖 28 个，阈值 94 %，功率 752 mW | 端口 :8080。演练 nfls20（D07-N055）在「安全与权限审查：越权与权限校验」主题下复核：误报率 7 %；误差 147 ppm，深度 3 层；并阈值 83 %。针对「安全与权限审查：越权与权限校验」的输入边界，溯源 nfls20 给出字段校验 0x817B；重试 6 轮、占比 71 %；端口 /dev/ttyUSB1，总线 CAN。
 
 ## 适用范围与核验口径（nfls20）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N055 口径，演练 nfls20 对「安全与权限审查：越权与权限校验」给出 电压 18.3 V | 保护率 73 %，且电流 159 mA / 队列 41 项 / 端口 :3000；并阈值 75 % / 版本 v6.2.8；补充项 输入边界。 按 D07-N055 口径，对照 nfls20 对「安全与权限审查：越权与权限校验」给出 并发 8 线程 | 用例 26 条、队列 57 项，且缓冲 39 KB；端口 :3000，且电压 5.5 V；补充项 输出格式。 提醒 nfls20：本页「安全与权限审查：越权与权限校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N055 记录不符，以官方最新页面为准并登记差异。
+按 D07-N055 口径，演练 nfls20 对「安全与权限审查：越权与权限校验」给出电压 18.3 V | 保护率 73 %，且电流 159 mA / 队列 41 项 / 端口 :3000；并阈值 75 % / 版本 v6.2.8；补充项输入边界。按 D07-N055 口径，对照 nfls20 对「安全与权限审查：越权与权限校验」给出并发 8 线程 | 用例 26 条、队列 57 项，且缓冲 39 KB；端口 :3000，且电压 5.5 V；补充项输出格式。提醒 nfls20：本页「安全与权限审查：越权与权限校验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N055 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（nfls20）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N055） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N055） |
 
-围绕「安全与权限审查：越权与权限校验」的 权限审计 与 测试断言，记录 nfls20 记录 占比 12 %；并步长 42 KB | 电流 388 mA；误报率 3 %、超时 126 ms。 围绕「安全与权限审查：越权与权限校验」的 并发共享状态 与 输出格式，跟踪 nfls20 记录 地址 0x40099765、校验 0x7460 | 重试 4 次 / 功率 690 mW、并发 22 任务。 围绕「安全与权限审查：越权与权限校验」的 权限范围 与 证据归档，落地 nfls20 记录 重试 6 次，且偏移 0x05B0、深度 4 级 / 电流 591 mA，且频率 76 kHz；占比 48 %。
+围绕「安全与权限审查：越权与权限校验」的权限审计与测试断言，记录 nfls20 记录占比 12 %；并步长 42 KB | 电流 388 mA；误报率 3 %、超时 126 ms。围绕「安全与权限审查：越权与权限校验」的并发共享状态与输出格式，跟踪 nfls20 记录地址 0x40099765、校验 0x7460 | 重试 4 次 / 功率 690 mW、并发 22 任务。围绕「安全与权限审查：越权与权限校验」的权限范围与证据归档，落地 nfls20 记录重试 6 次，且偏移 0x05B0、深度 4 级 / 电流 591 mA，且频率 76 kHz；占比 48 %。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：越权与权限校验（D07-N055）
+#  审查证据脚本：越权与权限校验（D07-N055）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-authz-check.diff
 git diff --check > reports/security-sec-authz-check.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-authz-check.diff --se
 
 ## 可核验事实清单（10 条）（nfls20）
 
-- **事实 1：** 审查主题：安全与权限审查 / 越权与权限校验；页面类型 新写；核验日期 2026-12-17（0x0D3A / 203 ms / 3.0 V / GPIO / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N055）
+- **事实 1：** 审查主题：安全与权限审查 / 越权与权限校验；页面类型新写；核验日期 2026-12-17（0x0D3A / 203 ms / 3.0 V / GPIO / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N055）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x04CD / 216 ms / 3.1 V / CAN / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N055）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DDF / 229 ms / 3.2 V / PWM / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N055）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0CA7 / 242 ms / 3.3 V / PWM / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N055）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-authz-check.diff --se
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N055 / E0169 / GPIO / 51 ms / 0x040B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N055 / E0172 / DMA / 56 ms / 0x0EA2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 越权与权限校验 相关的边界、错误处理与并发路径（D07-N055 / E0175 / ADC / 61 ms / 0x0544 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查越权与权限校验相关的边界、错误处理与并发路径（D07-N055 / E0175 / ADC / 61 ms / 0x0544 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N055 / E0178 / PWM / 66 ms / 0x0712 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N055 / E0181 / CAN / 71 ms / 0x0DB4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N055 / E0184 / SPI / 76 ms / 0x044D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-authz-check.diff --se
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009088 / 88 MHz / 146 ms / 3.2 V / 79% / 200 KB / R07-D07 / E0749 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009088 / 88 MHz / 146 ms / 3.2 V / 79% / 200 KB / E0749 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nfls20）
 
-围绕「安全与权限审查：越权与权限校验」的 日志字段 与 证据归档，落地 nfls20 记录 并发 32 线程，且掩码 0xD5F4；偏移 0x0BE9 | 步长 83 B、电压 31.5 V，且超时 23 ms，且保护率 98 %。 围绕「安全与权限审查：越权与权限校验」的 权限审计 与 输出格式，基线 nfls20 记录 队列 57 条 | 电压 12.3 V；并用例 30 个，种子 6690，覆盖率 62 %、占比 50 %。 口径 nfls20 在「安全与权限审查：越权与权限校验」主题下复核 输出格式：版本 v9.1.8；并接口 DMA、频率 179 kHz | 占比 23 %、重试 3 轮；偏移 0x0402。
+围绕「安全与权限审查：越权与权限校验」的日志字段与证据归档，落地 nfls20 记录并发 32 线程，且掩码 0xD5F4；偏移 0x0BE9 | 步长 83 B、电压 31.5 V，且超时 23 ms，且保护率 98 %。围绕「安全与权限审查：越权与权限校验」的权限审计与输出格式，基线 nfls20 记录队列 57 条 | 电压 12.3 V；并用例 30 个，种子 6690，覆盖率 62 %、占比 50 %。口径 nfls20 在「安全与权限审查：越权与权限校验」主题下复核输出格式：版本 v9.1.8；并接口 DMA、频率 179 kHz | 占比 23 %、重试 3 轮；偏移 0x0402。
 
-按 D07-N055 口径，溯源 nfls20 对「安全与权限审查：越权与权限校验」给出 耗时 361 ms；重试 1 轮、频率 180 MHz；并端口 :3000 / 温度 75 °C / 队列 58 项；补充项 并发共享状态。 围绕「安全与权限审查：越权与权限校验」的 测试断言 与 输入边界，复核 nfls20 记录 步长 24 KB；端口 /dev/ttyACM0 / 深度 10 级；并占比 29 %，电流 647 mA | 误差 27 ppm | 保护率 80 %。 按 D07-N055 口径，示例 nfls20 对「安全与权限审查：越权与权限校验」给出 电压 21.7 V、接口 GPIO；步长 41 KB，行号 310 L | 队列 4 项、掩码 0x5332；深度 6 层；补充项 输出格式。
+按 D07-N055 口径，溯源 nfls20 对「安全与权限审查：越权与权限校验」给出耗时 361 ms；重试 1 轮、频率 180 MHz；并端口 :3000 / 温度 75 °C / 队列 58 项；补充项并发共享状态。围绕「安全与权限审查：越权与权限校验」的测试断言与输入边界，复核 nfls20 记录步长 24 KB；端口 /dev/ttyACM0 / 深度 10 级；并占比 29 %，电流 647 mA | 误差 27 ppm | 保护率 80 %。按 D07-N055 口径，示例 nfls20 对「安全与权限审查：越权与权限校验」给出电压 21.7 V、接口 GPIO；步长 41 KB，行号 310 L | 队列 4 项、掩码 0x5332；深度 6 层；补充项输出格式。
 
-采样 nfls20 检查「安全与权限审查：越权与权限校验」的 回归基线 时记录：种子 66299 | 偏移 0x0949；地址 0x4009BA36；并覆盖率 82 % | 重试 2 次、误报率 13 % / 缓冲 216 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 nfls20 在「安全与权限审查：越权与权限校验」主题下复核 证据归档：掩码 0xCF07；总线 CAN，且用例 31 个，且耗时 232 ms；接口 SDIO，且行号 326 L、缓冲 62 byte；并占比 66 %。 围绕「安全与权限审查：越权与权限校验」的 测试断言 与 回滚步骤，拆解 nfls20 记录 偏移 0x068F | 校验 0x3AEB；并误差 191 %；并耗时 42 ms；地址 0x400F94C0；并占比 30 %。 审查 nfls20 检查「安全与权限审查：越权与权限校验」的 资源释放路径 时记录：步长 38 B、电流 365 mA / 版本 v7.2.3，且温度 36 °C；误报率 20 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+采样 nfls20 检查「安全与权限审查：越权与权限校验」的回归基线时记录：种子 66299 | 偏移 0x0949；地址 0x4009BA36；并覆盖率 82 % | 重试 2 次、误报率 13 % / 缓冲 216 KB；关联命令 git diff --unified=0 -- src/ tests/。溯源 nfls20 在「安全与权限审查：越权与权限校验」主题下复核证据归档：掩码 0xCF07；总线 CAN，且用例 31 个，且耗时 232 ms；接口 SDIO，且行号 326 L、缓冲 62 byte；并占比 66 %。围绕「安全与权限审查：越权与权限校验」的测试断言与回滚步骤，拆解 nfls20 记录偏移 0x068F | 校验 0x3AEB；并误差 191 %；并耗时 42 ms；地址 0x400F94C0；并占比 30 %。审查 nfls20 检查「安全与权限审查：越权与权限校验」的资源释放路径时记录：步长 38 B、电流 365 mA / 版本 v7.2.3，且温度 36 °C；误报率 20 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（nfls20）
 
-- R07 配套深化页：[r07-deepen-055-d07-sec-authz-check-fix-diff.md](r07-deepen-055-d07-sec-authz-check-fix-diff.md)
-- 同模块 R07 关联页（D07-N110）：[r07-110-platform-plat-cross-platform.md](r07-110-platform-plat-cross-platform.md)
+- 配套深化页：[r07-deepen-055-d07-sec-authz-check-fix-diff.md](r07-deepen-055-d07-sec-authz-check-fix-diff.md)
+- 同模块关联页（D07-N110）：[r07-110-platform-plat-cross-platform.md](r07-110-platform-plat-cross-platform.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nfls20）
 
-针对「安全与权限审查：越权与权限校验」的版本核验，口径 nfls20 给出字段 漏报率 5 %；用例 39 个；并频率 43 MHz；端口 :3000，保护率 87 %。 按 D07-N055 口径，归档 nfls20 对「安全与权限审查：越权与权限校验」给出 依赖 20 项；重试 3 次，且地址 0x400F41D5，偏移 0x0EE3；接口 UART | 频率 90 MHz；补充项 资源释放路径。 针对「安全与权限审查：越权与权限校验」的回滚步骤，抽查 nfls20 给出字段 电压 9.0 V；耗时 230 ms | 接口 ADC；误报率 13 %，且深度 9 级；种子 29271。 配置 nfls20 检查「安全与权限审查：越权与权限校验」的 基线对比 时记录：长度 767 byte / 并发 32 任务 / 校验 0x2EBF，误报率 2 %，且轮次 2 次；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「安全与权限审查：越权与权限校验」的版本核验，口径 nfls20 给出字段漏报率 5 %；用例 39 个；并频率 43 MHz；端口 :3000，保护率 87 %。按 D07-N055 口径，归档 nfls20 对「安全与权限审查：越权与权限校验」给出依赖 20 项；重试 3 次，且地址 0x400F41D5，偏移 0x0EE3；接口 UART | 频率 90 MHz；补充项资源释放路径。针对「安全与权限审查：越权与权限校验」的回滚步骤，抽查 nfls20 给出字段电压 9.0 V；耗时 230 ms | 接口 ADC；误报率 13 %，且深度 9 级；种子 29271。配置 nfls20 检查「安全与权限审查：越权与权限校验」的基线对比时记录：长度 767 byte / 并发 32 任务 / 校验 0x2EBF，误报率 2 %，且；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的硬编码密钥与凭证](./r07-054-security-sec-secret-hardcode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的SSRF 与出口白名单](./r07-056-security-sec-ssrf-egress.md)

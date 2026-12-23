@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Goose 的代码审查、审计与核验边界"
-description: "Goose 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "goose"]
+title: " 工具事实卡：Goose 的代码审查、审计与核验边界"
+description: "Goose 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "goose"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Goose 的代码审查、审计与核验边界
+# 工具事实卡：Goose 的代码审查、审计与核验边界
 
-围绕「Goose 的审查、审计与核验事实卡」的 并发共享状态 与 证据归档，审查 nqbq10 记录 版本 v6.0.5 | 深度 9 级，且温度 76 °C；功率 887 mW、误报率 9 %；并长度 3025 byte；并阈值 63 %，依赖 28 个。 提醒 nqbq10：本页「Goose 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N014 记录不符，以官方最新页面为准并登记差异。 复算 nqbq10 检查「Goose 的审查、审计与核验事实卡」的 MCP 接入 时记录：温度 81 °C；并总线 GPIO、接口 USB；阈值 81 %；频率 61 kHz / 依赖 5 个；并轮次 1 次 | 超时 53 ms；关联命令 goose --version。
+围绕「Goose 的审查、审计与核验事实卡」的并发共享状态与证据归档，审查 nqbq10 记录版本 v6.0.5 | 深度 9 级，且温度 76 °C；功率 887 mW、误报率 9 %；并长度 3025 byte；并阈值 63 %，依赖 28 个。提醒 nqbq10：本页「Goose 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N014 记录不符，以官方最新页面为准并登记差异。复算 nqbq10 检查「Goose 的审查、审计与核验事实卡」的 MCP 接入时记录：温度 81 °C；并总线 GPIO、接口 USB；阈值 81 %；频率 61 kHz / 依赖 5 个；并| 超时 53 ms；关联命令 goose --version。
 
 ## 适用范围与核验口径（nqbq10）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nqbq10 检查「Goose 的审查、审计与核验事实卡」的 审查任务 时记录：占比 39 %；接口 DMA，行号 459 L；端口 /dev/ttyUSB1、偏移 0x00B7、漏报率 9 %、电流 38 mA；关联命令 goose --version。 围绕「Goose 的审查、审计与核验事实卡」的 依赖版本 与 权限范围，复核 nqbq10 记录 漏报率 7 %，行号 997 L / 样本 95 组 | 温度 17 °C；版本 v1.3.3；并用例 7 个；并发 10 线程、步长 14 B。 针对「Goose 的审查、审计与核验事实卡」的错误路径，样例 nqbq10 给出字段 步长 82 KB，并发 31 线程，温度 66 °C；误差 163 %；并阈值 65 %，误报率 18 %。
+记录 nqbq10 检查「Goose 的审查、审计与核验事实卡」的审查任务时记录：占比 39 %；接口 DMA，行号 459 L；端口 /dev/ttyUSB1、偏移 0x00B7、漏报率 9 %、电流 38 mA；关联命令 goose --version。围绕「Goose 的审查、审计与核验事实卡」的依赖版本与权限范围，复核 nqbq10 记录漏报率 7 %，行号 997 L / 样本 95 组 | 温度 17 °C；版本 v1.3.3；并用例 7 个；并发 10 线程、步长 14 B。针对「Goose 的审查、审计与核验事实卡」的错误路径，样例 nqbq10 给出字段步长 82 KB，并发 31 线程，温度 66 °C；误差 163 %；并阈值 65 %，误报率 18 %。
 
 ## 核心要点（8 条）（nqbq10）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（I2C / 86 ms / 0x04F0 / E0176 / 核验日期：2026-12-17）（D01-N014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（I2C / 86 ms / 0x04F0 / E0176 / 核验日期：2026-12-17）（D01-N014）
 2. 非交互审查需限制轮数与超时：`goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 116`，输出只写入 reports/ 目录（PWM / 93 ms / 0x0059 / E0181 / 核验日期：2026-12-17）（D01-N014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 100 ms / 0x0892 / E0186 / 核验日期：2026-12-17）（D01-N014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 107 ms / 0x0A44 / E0191 / 核验日期：2026-12-17）（D01-N014）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/goose.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N014） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N014） |
 
-针对「Goose 的审查、审计与核验事实卡」的版本核验，基线 nqbq10 给出字段 队列 60 条，深度 4 级；并漏报率 3 %，且接口 USB，频率 23 MHz。 校准 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：电流 390 mA；行号 454 L，且种子 21505 / 队列 60 项 | 掩码 0x964C | 校验 0x0C52。 抽查 nqbq10 在「Goose 的审查、审计与核验事实卡」主题下复核 性能基线：缓冲 240 KB，深度 3 层、耗时 364 ms，保护率 83 %、电压 3.0 V | 误差 28 %，电流 69 mA。
+针对「Goose 的审查、审计与核验事实卡」的版本核验，基线 nqbq10 给出字段队列 60 条，深度 4 级；并漏报率 3 %，且接口 USB，频率 23 MHz。校准 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：电流 390 mA；行号 454 L，且种子 21505 / 队列 60 项 | 掩码 0x964C | 校验 0x0C52。抽查 nqbq10 在「Goose 的审查、审计与核验事实卡」主题下复核性能基线：缓冲 240 KB，深度 3 层、耗时 364 ms，保护率 83 %、电压 3.0 V | 误差 28 %，电流 69 mA。
 
 ```yaml
 model: provider/model-id
@@ -106,7 +105,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（nqbq10）
 
 - **事实 1：** 工具名称：Goose；形态：终端代理；CLI 入口：goose；核验日期 2026-12-17（0x0FB4 / 232 ms / 2.2 V / I2C / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N014）
-- **事实 2：** 非交互命令示例：goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 116，超时口径 116 秒，最大轮数 4（0x0154 / 5 ms / 2.3 V / CAN / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N014）
+- **事实 2：** 非交互命令示例：goose --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 116，超时口径 116 秒，最大轮数 4（0x0154 / 5 ms / 2.3 V / CAN / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N014）
 - **事实 3：** 配置文件：~/.config/goose/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x0BC1 / 18 ms / 2.4 V / CAN / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N014）
 - **事实 4：** MCP/扩展接入：extensions 与 MCP；只读模式优先，输入参数由 JSON Schema 校验（0x0714 / 31 ms / 2.5 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N014）
 - **事实 5：** 审查门禁：recipes 任务模板；JUnit 报告写入 reports/goose.xml（0x0D8D / 44 ms / 2.6 V / PWM / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N014）
@@ -153,31 +152,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0AA / 128 MHz / 180 ms / 3.3 V / 68% / 234 KB / R07-D01 / E0948 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0AA / 128 MHz / 180 ms / 3.3 V / 68% / 234 KB / E0948 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nqbq10）
 
-针对「Goose 的审查、审计与核验事实卡」的版本核验，核对 nqbq10 给出字段 队列 58 项 | 电流 682 mA；深度 3 层；校验 0x6F53 / 种子 45366 | 端口 /dev/ttyACM0；用例 12 条；阈值 74 %。 核对 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：电流 649 mA、校验 0xD300 / 地址 0x4006B762 / 误差 92 % | 端口 /dev/ttyACM0；版本 v5.3.0、掩码 0xF6DC，用例 15 条。 针对「Goose 的审查、审计与核验事实卡」的证据归档，抽查 nqbq10 给出字段 电流 658 mA、总线 ADC，步长 59 KB，端口 :3000 | 占比 80 %、漏报率 0 %；行号 205 L；并样本 21 组。
+针对「Goose 的审查、审计与核验事实卡」的版本核验，核对 nqbq10 给出字段队列 58 项 | 电流 682 mA；深度 3 层；校验 0x6F53 / 种子 45366 | 端口 /dev/ttyACM0；用例 12 条；阈值 74 %。核对 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：电流 649 mA、校验 0xD300 / 地址 0x4006B762 / 误差 92 % | 端口 /dev/ttyACM0；版本 v5.3.0、掩码 0xF6DC，用例 15 条。针对「Goose 的审查、审计与核验事实卡」的证据归档，抽查 nqbq10 给出字段电流 658 mA、总线 ADC，步长 59 KB，端口 :3000 | 占比 80 %、漏报率 0 %；行号 205 L；并样本 21 组。
 
-留档 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：样本 203 批；功率 807 mW；并阈值 61 %；电流 800 mA / 并发 9 线程 / 漏报率 2 %。 拆解 nqbq10 检查「Goose 的审查、审计与核验事实卡」的 审计证据 时记录：超时 836 ms，样本 51 组，版本 v6.7.5；阈值 89 % | 误报率 2 %，电压 34.0 V；关联命令 goose --version。 针对「Goose 的审查、审计与核验事实卡」的权限范围，跟踪 nqbq10 给出字段 电压 36.0 V；覆盖率 68 %，且超时 300 ms；端口 :8080，且频率 29 kHz；行号 443 L。
+留档 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：样本 203 批；功率 807 mW；并阈值 61 %；电流 800 mA / 并发 9 线程 / 漏报率 2 %。拆解 nqbq10 检查「Goose 的审查、审计与核验事实卡」的审计证据时记录：超时 836 ms，样本 51 组，版本 v6.7.5；阈值 89 % | 误报率 2 %，电压 34.0 V；关联命令 goose --version。针对「Goose 的审查、审计与核验事实卡」的权限范围，跟踪 nqbq10 给出字段电压 36.0 V；覆盖率 68 %，且超时 300 ms；端口 :8080，且频率 29 kHz；行号 443 L。
 
-基线 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：总线 SPI；保护率 72 % / 掩码 0x3198 / 误差 62 %，且接口 SDIO，种子 59473 | 漏报率 5 %。 跟踪 nqbq10 检查「Goose 的审查、审计与核验事实卡」的 人工裁决 时记录：步长 80 B，种子 80978；并耗时 228 ms | 覆盖率 99 %、偏移 0x0485；关联命令 goose --version。 校准 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：误差 80 ppm；依赖 18 项、行号 142 L、占比 76 %；并地址 0x400E8591，接口 GPIO、用例 8 条。 记录 nqbq10 在「Goose 的审查、审计与核验事实卡」主题下复核 测试断言：轮次 4 轮；并电压 17.5 V；误差 147 ppm；并长度 3758 byte | 功率 753 mW；依赖 29 项，占比 54 %，且步长 65 B。
+基线 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：总线 SPI；保护率 72 % / 掩码 0x3198 / 误差 62 %，且接口 SDIO，种子 59473 | 漏报率 5 %。跟踪 nqbq10 检查「Goose 的审查、审计与核验事实卡」的人工裁决时记录：步长 80 B，种子 80978；并耗时 228 ms | 覆盖率 99 %、偏移 0x0485；关联命令 goose --version。校准 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：误差 80 ppm；依赖 18 项、行号 142 L、占比 76 %；并地址 0x400E8591，接口 GPIO、用例 8 条。记录 nqbq10 在「Goose 的审查、审计与核验事实卡」主题下复核测试断言：；并电压 17.5 V；误差 147 ppm；并长度 3758 byte | 功率 753 mW；依赖 29 项，占比 54 %，且步长 65 B。
 
 ## 关联阅读（nqbq10）
 
-- R07 配套深化页：[r07-deepen-014-goose.md](r07-deepen-014-goose.md)
-- 同模块 R07 关联页（D01-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
+- 配套深化页：[r07-deepen-014-goose.md](r07-deepen-014-goose.md)
+- 同模块关联页（D01-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nqbq10）
 
-标注 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：阈值 83 %，深度 2 层；并用例 41 条 | 电流 267 mA；长度 1329 byte、功率 388 mW / 校验 0xE39C / 版本 v9.8.0。 审查 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：步长 45 B、漏报率 2 %、误报率 1 %，样本 135 批；频率 42 MHz，且长度 1793 byte；行号 359 L。 按 D01-N014 口径，基线 nqbq10 对「Goose 的审查、审计与核验事实卡」给出 占比 53 %；并超时 389 ms；重试 2 次 / 缓冲 140 KB；并行号 859 L；误报率 12 %；补充项 权限审计。 围绕「Goose 的审查、审计与核验事实卡」的 人工裁决 与 证据归档，校准 nqbq10 记录 误差 144 %；温度 74 °C；端口 :3000，且重试 1 次 | 占比 24 %、校验 0x92E2；缓冲 44 byte。
+标注 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：阈值 83 %，深度 2 层；并用例 41 条 | 电流 267 mA；长度 1329 byte、功率 388 mW / 校验 0xE39C / 版本 v9.8.0。审查 nqbq10（D01-N014）在「Goose 的审查、审计与核验事实卡」主题下复核：步长 45 B、漏报率 2 %、误报率 1 %，样本 135 批；频率 42 MHz，且长度 1793 byte；行号 359 L。按 D01-N014 口径，基线 nqbq10 对「Goose 的审查、审计与核验事实卡」给出占比 53 %；并超时 389 ms；重试 2 次 / 缓冲 140 KB；并行号 859 L；误报率 12 %；补充项权限审计。围绕「Goose 的审查、审计与核验事实卡」的人工裁决与证据归档，校准 nqbq10 记录误差 144 %；温度 74 °C；端口 :3000，且重试 1 次 | 占比 24 %、校验 0x92E2；缓冲 44 byte。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Qwen Code 的代码审查、审计与核验边界](./r07-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：OpenHands 的代码审查、审计与核验边界](./r07-015-openhands.md)

@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：修复成功率"
-description: "修复成功率：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "repair"]
+description: "修复成功率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "repair"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：修复成功率
 
-基线 fhcs26：样本 81 条；超时 495 ms；接口 UART；功率 406 mW；重试 4 次；温度 82 °C。 基线 fhcs26：偏移 0x50A3、总线 UART、掩码 0xABF6、步长 13 KB、功率 432 mW；主题 修复成功率。 核对 fhcs26：功率 603 mW；阈值 74 %；样本 30 条；时钟 176 MHz。
+基线 fhcs26：样本 81 条；超时 495 ms；接口 UART；功率 406 mW；重试 4 次；温度 82 °C。基线 fhcs26：偏移 0x50A3、总线 UART、掩码 0xABF6、步长 13 KB、功率 432 mW；主题修复成功率。核对 fhcs26：功率 603 mW；阈值 74 %；样本 30 条；时钟 176 MHz。
 
 ## 适用范围与核验口径（fyyymm）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 fhcs26：超时 402 ms，电流 352 mA，步长 47 KB，温度 53 °C。 配置 fhcs26：偏移 0x50A3，时钟 204 MHz，功率 127 mW，阈值 79 %。 记录 fhcs26：偏移 0x50A3；电压 2.7 V；接口 GPIO；时钟 68 MHz；阈值 69 %。
+跟踪 fhcs26：超时 402 ms，电流 352 mA，步长 47 KB，温度 53 °C。配置 fhcs26：偏移 0x50A3，时钟 204 MHz，功率 127 mW，阈值 79 %。记录 fhcs26：偏移 0x50A3；电压 2.7 V；接口 GPIO；时钟 68 MHz；阈值 69 %。
 
 ## 核心要点（8 条）（fyyymm）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-003） |
 | `promptfoo eval -c eval_repair-success-rate.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-003） |
 
-记录 fhcs26：接口 GPIO、电压 2.4 V、阈值 93 %、功率 84 mW。 跟踪 fhcs26：重试 6 次、校验 0xEF8D、样本 69 组、温度 53 °C、电流 287 mA、掩码 0xD1F5。 复核 fhcs26：电压 2.2 V，接口 PWM，校验 0x7B30，重试 1 次，电流 405 mA。
+记录 fhcs26：接口 GPIO、电压 2.4 V、阈值 93 %、功率 84 mW。跟踪 fhcs26：重试 6 次、校验 0xEF8D、样本 69 组、温度 53 °C、电流 287 mA、掩码 0xD1F5。复核 fhcs26：电压 2.2 V，接口 PWM，校验 0x7B30，重试 1 次，电流 405 mA。
 
 ```yaml
 # 评测配置：修复成功率（D19-new-003）
@@ -146,27 +145,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000908B / 88 MHz / 149 ms / 3.2 V / 76% / 203 KB / R06-D19 / E0781 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000908B / 88 MHz / 149 ms / 3.2 V / 76% / 203 KB / E0781 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fyyymm）
 
-样例 fhcs26：温度 73 °C，步长 39 KB，电流 220 mA，阈值 91 %，偏移 0xAE9A。 复核 fhcs26：总线 SPI，样本 23 条，温度 86 °C，电流 112 mA，掩码 0x0B64，时钟 13 MHz。 归档 fhcs26：功率 828 mW；阈值 82 %；步长 14 B；样本 106 条；命令 promptfoo eval -c eval.yaml。
+样例 fhcs26：温度 73 °C，步长 39 KB，电流 220 mA，阈值 91 %，偏移 0xAE9A。复核 fhcs26：总线 SPI，样本 23 条，温度 86 °C，电流 112 mA，掩码 0x0B64，时钟 13 MHz。归档 fhcs26：功率 828 mW；阈值 82 %；步长 14 B；样本 106 条；命令 promptfoo eval -c eval.yaml。
 
-配置 fhcs26：校验 0x9B54；频率 413 kHz；功率 296 mW；时钟 113 MHz；偏移 0xAE9A。 归档 fhcs26：时钟 78 MHz、电压 1.8 V、样本 53 条、接口 GPIO、步长 2 KB。 归档 fhcs26：频率 427 kHz；校验 0xEF8D；掩码 0xABF6；样本 114 份；接口 I2C。
+配置 fhcs26：校验 0x9B54；频率 413 kHz；功率 296 mW；时钟 113 MHz；偏移 0xAE9A。归档 fhcs26：时钟 78 MHz、电压 1.8 V、样本 53 条、接口 GPIO、步长 2 KB。归档 fhcs26：频率 427 kHz；校验 0xEF8D；掩码 0xABF6；样本 114 份；接口 I2C。
 
-验收 fhcs26：电流 866 mA，总线 ADC，重试 3 轮，偏移 0x24FA。 跟踪 fhcs26：功率 231 mW，电压 3.4 V，阈值 88 %，时钟 96 MHz，偏移 0xAE9A。 验收 fhcs26：功率 115 mW；超时 370 ms；接口 CAN；步长 53 B；样本 55 组。 归档 fhcs26：阈值 64 %，接口 GPIO，电压 3.5 V，电流 605 mA，样本 66 份，超时 387 ms。 配置 fhcs26：电流 108 mA、偏移 0xAAEA、温度 78 °C、接口 UART、步长 39 B、功率 234 mW。
+验收 fhcs26：电流 866 mA，总线 ADC，重试 3 轮，偏移 0x24FA。跟踪 fhcs26：功率 231 mW，电压 3.4 V，阈值 88 %，时钟 96 MHz，偏移 0xAE9A。验收 fhcs26：功率 115 mW；超时 370 ms；接口 CAN；步长 53 B；样本 55 组。归档 fhcs26：阈值 64 %，接口 GPIO，电压 3.5 V，电流 605 mA，样本 66 份，超时 387 ms。配置 fhcs26：电流 108 mA、偏移 0xAAEA、温度 78 °C、接口 UART、步长 39 B、功率 234 mW。
 
 ## 关联阅读（fyyymm）
 
-- R06 配套深化页：[r06-deepen-003-repair-success-rate.md](r06-deepen-003-repair-success-rate.md)
-- 同模块 R06 关联页（D19-new-010）：[r06-010-upgrade-reeval.md](r06-010-upgrade-reeval.md)
+- 配套深化页：[r06-deepen-003-repair-success-rate.md](r06-deepen-003-repair-success-rate.md)
+- 同模块关联页（D19-new-010）：[r06-010-upgrade-reeval.md](r06-010-upgrade-reeval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fyyymm）
 
-归档 fhcs26：重试 5 次，电流 477 mA，偏移 0xD9D6，阈值 84 %，总线 CAN，步长 10 B。 核对 fhcs26：总线 CAN、重试 7 次、频率 297 kHz、温度 24 °C、超时 119 ms。 样例 fhcs26：偏移 0x50A3；步长 4 B；重试 6 次；样本 59 份。 记录 fhcs26：样本 37 份，功率 670 mW，偏移 0xD9D6，总线 PWM。 提醒 fhcs26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「修复成功率」记录不符以官方最新页面为准。 核对 fhcs26：记录 D19-new-003 的主题为「修复成功率」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+归档 fhcs26：重试 5 次，电流 477 mA，偏移 0xD9D6，阈值 84 %，总线 CAN，步长 10 B。核对 fhcs26：总线 CAN、重试 7 次、频率 297 kHz、温度 24 °C、超时 119 ms。样例 fhcs26：偏移 0x50A3；步长 4 B；重试 6 次；样本 59 份。记录 fhcs26：样本 37 份，功率 670 mW，偏移 0xD9D6，总线 PWM。提醒 fhcs26：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「修复成功率」记录不符以官方最新页面为准。核对 fhcs26：记录 D19-new-003 的主题为「修复成功率」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：测试 Agent 基准](./r06-002-test-agent-benchmark.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：变异评测](./r06-004-mutation-eval.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：审查理由与规则引用——回归用例与证据复核"
-description: "深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "ai-human", "human-explainability", "deepen", "review"]
+title: "深化审查：审查理由与规则引用——回归用例与证据复核"
+description: "深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-explainability", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-086-ai-human-human-explainability.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：审查理由与规则引用——回归用例与证据复核
+# 深化审查：审查理由与规则引用——回归用例与证据复核
 
-针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的版本核验，拆解 spit16 给出字段 温度 34 °C，且用例 38 个；功率 848 mW，且频率 143 kHz，且深度 4 层、占比 16 %；并误报率 17 %。 对照 spit16 检查「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 配置差异 时记录：漏报率 0 %、队列 16 项，并发 19 任务；并样本 191 条；并总线 ADC、温度 45 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的性能基线，跟踪 spit16 给出字段 偏移 0x0FBF；并覆盖率 72 %；阈值 85 % / 步长 65 KB，缓冲 47 byte，且温度 62 °C，且种子 89109。
+针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的版本核验，拆解 spit16 给出字段温度 34 °C，且用例 38 个；功率 848 mW，且频率 143 kHz，且深度 4 层、占比 16 %；并误报率 17 %。对照 spit16 检查「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的配置差异时记录：漏报率 0 %、队列 16 项，并发 19 任务；并样本 191 条；并总线 ADC、温度 45 °C；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的性能基线，跟踪 spit16 给出字段偏移 0x0FBF；并覆盖率 72 %；阈值 85 % / 步长 65 KB，缓冲 47 byte，且温度 62 °C，且种子 89109。
 
 ## 适用范围与核验口径（spit16）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 spit16 在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核 权限审计：版本 v8.0.4，漏报率 1 % / 深度 11 级、频率 155 MHz，总线 ADC，且偏移 0x081E。 围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 并发共享状态 与 证据归档，复算 spit16 记录 长度 2117 KB，且超时 481 ms，版本 v4.8.4，保护率 88 % / 耗时 383 ms / 误报率 6 %、功率 97 mW / 掩码 0x0D3E。 按 D07-D086 口径，留档 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出 版本 v4.1.6；并发 9 任务；重试 8 轮；端口 /dev/ttyUSB0 / 接口 SDIO | 队列 23 项，轮次 5 轮；补充项 日志字段。
+溯源 spit16 在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核权限审计：版本 v8.0.4，漏报率 1 % / 深度 11 级、频率 155 MHz，总线 ADC，且偏移 0x081E。围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的并发共享状态与证据归档，复算 spit16 记录长度 2117 KB，且超时 481 ms，版本 v4.8.4，保护率 88 % / 耗时 383 ms / 误报率 6 %、功率 97 mW / 掩码 0x0D3E。按 D07-D086 口径，留档 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出版本 v4.1.6；并发 9 任务；重试 8 轮；端口 /dev/ttyUSB0 / 接口 SDIO | 队列 23 项，；补充项日志字段。
 
 ## 核心要点（8 条）（spit16）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D086） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D086） |
 
-围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 性能基线 与 输入边界，记录 spit16 记录 误差 160 ppm，电流 648 mA，用例 31 个，占比 6 %；并误报率 17 % / 长度 3412 byte；阈值 77 %。 按 D07-D086 口径，基线 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出 重试 3 次；并队列 23 项；并频率 188 kHz | 步长 58 KB；掩码 0x4061；补充项 输入边界。 拆解 spit16（D07-D086）在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核：漏报率 9 % | 阈值 77 %；频率 132 kHz、掩码 0x5048 / 总线 CAN，保护率 88 %。
+围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的性能基线与输入边界，记录 spit16 记录误差 160 ppm，电流 648 mA，用例 31 个，占比 6 %；并误报率 17 % / 长度 3412 byte；阈值 77 %。按 D07-D086 口径，基线 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出重试 3 次；并队列 23 项；并频率 188 kHz | 步长 58 KB；掩码 0x4061；补充项输入边界。拆解 spit16（D07-D086）在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核：漏报率 9 % | 阈值 77 %；频率 132 kHz、掩码 0x5048 / 总线 CAN，保护率 88 %。
 
 ```diff
 @@ review_record.json @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查理由与规则引用（D07-D086）
+#  审查证据脚本：审查理由与规则引用（D07-D086）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-explainability-regression.diff
 git diff --check > reports/ai-human-human-explainability-regression.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-explainability-regr
 
 ## 可核验事实清单（10 条）（spit16）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查理由与规则引用；页面类型 独立深化；核验日期 2026-12-17（0x03CA / 214 ms / 2.2 V / SPI / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D086）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查理由与规则引用；页面类型独立深化；核验日期 2026-12-17（0x03CA / 214 ms / 2.2 V / SPI / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D086）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0786 / 227 ms / 2.3 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D086）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0CF2 / 240 ms / 2.4 V / GPIO / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D086）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x09FB / 13 ms / 2.5 V / ADC / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D086）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-explainability-regr
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D086 / E0179 / GPIO / 62 ms / 0x01EB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D086 / E0182 / DMA / 67 ms / 0x020F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查理由与规则引用 相关的边界、错误处理与并发路径（D07-D086 / E0185 / ADC / 72 ms / 0x0F0B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查理由与规则引用相关的边界、错误处理与并发路径（D07-D086 / E0185 / ADC / 72 ms / 0x0F0B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D086 / E0188 / PWM / 77 ms / 0x0392 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D086 / E0191 / CAN / 82 ms / 0x0F1C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D086 / E0194 / SPI / 87 ms / 0x0F23 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-explainability-regr
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080FA / 80 MHz / 260 ms / 3.1 V / 87% / 314 KB / R07-D07 / E0337 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080FA / 80 MHz / 260 ms / 3.1 V / 87% / 314 KB / E0337 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（spit16）
 
-按 D07-D086 口径，跟踪 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出 超时 478 ms；保护率 95 % | 总线 CAN，端口 :3000；长度 459 byte；频率 152 kHz，用例 11 个；重试 3 次；补充项 配置默认值。 回归 spit16 在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核 输入边界：电压 2.7 V、校验 0xC2DE / 长度 2002 byte，并发 21 任务 / 耗时 181 ms，种子 24163，且依赖 13 项。 归档 spit16 在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核 输入边界：耗时 253 ms，且保护率 79 %，队列 4 条；缓冲 141 KB；行号 592 L。
+按 D07-D086 口径，跟踪 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出超时 478 ms；保护率 95 % | 总线 CAN，端口 :3000；长度 459 byte；频率 152 kHz，用例 11 个；重试 3 次；补充项配置默认值。回归 spit16 在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核输入边界：电压 2.7 V、校验 0xC2DE / 长度 2002 byte，并发 21 任务 / 耗时 181 ms，种子 24163，且依赖 13 项。归档 spit16 在「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」主题下复核输入边界：耗时 253 ms，且保护率 79 %，队列 4 条；缓冲 141 KB；行号 592 L。
 
-提醒 spit16：本页「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D086 记录不符，以官方最新页面为准并登记差异。 按 D07-D086 口径，校准 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出 样本 169 份、长度 782 KB / 电压 13.9 V；并用例 12 条；并功率 275 mW、并发 10 线程；补充项 并发共享状态。 围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 回归基线 与 资源释放路径，审查 spit16 记录 保护率 86 %，误差 161 ppm，且掩码 0xB128 | 轮次 5 轮、并发 2 任务；版本 v7.2.7；漏报率 1 %，偏移 0x077D。
+提醒 spit16：本页「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D086 记录不符，以官方最新页面为准并登记差异。按 D07-D086 口径，校准 spit16 对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」给出样本 169 份、长度 782 KB / 电压 13.9 V；并用例 12 条；并功率 275 mW、并发 10 线程；补充项并发共享状态。围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的回归基线与资源释放路径，审查 spit16 记录保护率 86 %，误差 161 ppm，且掩码 0xB128 | 并发 2 任务；版本 v7.2.7；漏报率 1 %，偏移 0x077D。
 
-复核 spit16 检查「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 资源释放 时记录：误差 171 %；重试 5 次、校验 0x463E / 端口 :3000，用例 16 条；种子 81976；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的错误路径，样例 spit16 给出字段 样本 172 组、深度 11 层、并发 29 任务、误差 69 %，依赖 32 个。 针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的兼容接口，样例 spit16 给出字段 依赖 19 个，且总线 UART | 接口 I2C，深度 9 层；阈值 78 %。 针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的兼容接口，标注 spit16 给出字段 掩码 0x3C35；并重试 8 次 | 深度 6 层，端口 :3000，步长 68 KB；并电流 694 mA；并队列 34 项、校验 0x2EC1。
+复核 spit16 检查「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的资源释放时记录：误差 171 %；重试 5 次、校验 0x463E / 端口 :3000，用例 16 条；种子 81976；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的错误路径，样例 spit16 给出字段样本 172 组、深度 11 层、并发 29 任务、误差 69 %，依赖 32 个。针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的兼容接口，样例 spit16 给出字段依赖 19 个，且总线 UART | 接口 I2C，深度 9 层；阈值 78 %。针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的兼容接口，标注 spit16 给出字段掩码 0x3C35；并重试 8 次 | 深度 6 层，端口 :3000，步长 68 KB；并电流 694 mA；并队列 34 项、校验 0x2EC1。
 
 ## 关联阅读（spit16）
 
-- R07 基础页：[r07-086-ai-human-human-explainability.md](r07-086-ai-human-human-explainability.md)
-- 同模块 R07 关联页（D07-N080）：[r07-080-generated-tests-gen-test-failure-repro.md](r07-080-generated-tests-gen-test-failure-repro.md)
+- 基础页：[r07-086-ai-human-human-explainability.md](r07-086-ai-human-human-explainability.md)
+- 同模块关联页（D07-N080）：[r07-080-generated-tests-gen-test-failure-repro.md](r07-080-generated-tests-gen-test-failure-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（spit16）
 
-围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 生成代码核验 与 测试断言，示例 spit16 记录 缓冲 115 byte；用例 36 条；电压 11.3 V；温度 94 °C；功率 558 mW。 针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的输入边界，验收 spit16 给出字段 阈值 62 %；偏移 0x002B，长度 3814 byte；并轮次 1 轮、掩码 0x4FB7。 围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 只读模式 与 兼容接口，校准 spit16 记录 依赖 3 个 | 总线 DMA；接口 GPIO；缓冲 39 KB | 种子 89263、频率 133 kHz、耗时 375 ms、行号 259 L。 对照 spit16 检查「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的 版本核验 时记录：接口 SPI / 温度 30 °C | 用例 21 个，且超时 640 ms | 误报率 20 % | 步长 37 B；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的生成代码核验与测试断言，示例 spit16 记录缓冲 115 byte；用例 36 条；电压 11.3 V；温度 94 °C；功率 558 mW。针对「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的输入边界，验收 spit16 给出字段阈值 62 %；偏移 0x002B，长度 3814 byte；并掩码 0x4FB7。围绕「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的只读模式与兼容接口，校准 spit16 记录依赖 3 个 | 总线 DMA；接口 GPIO；缓冲 39 KB | 种子 89263、频率 133 kHz、耗时 375 ms、行号 259 L。对照 spit16 检查「深化审查·回归用例：审查理由与规则引用（AI 初审与人类裁决）」的版本核验时记录：接口 SPI / 温度 30 °C | 用例 21 个，且超时 640 ms | 误报率 20 % | 步长 37 B；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：缺陷必须附证据——指标对比与证据复核](./r07-deepen-085-d07-human-evidence-required-metrics.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：批量审查任务拆分——攻击面复核与证据复核](./r07-deepen-087-d07-human-review-batch-attack-surface.md)

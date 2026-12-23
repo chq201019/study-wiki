@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：DMA 长度与对齐边界——回滚演练与验收证据"
-description: "深化·回滚演练：DMA 长度与对齐边界 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "boundary", "dma-length-align", "deepen"]
+title: "深化·AI 辅助测试：DMA 长度与对齐边界——回滚演练与验收证据"
+description: "深化·回滚演练：DMA 长度与对齐边界的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "dma-length-align"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-020-boundary-dma-length-align.md"
 test_framework: "pytest.mark.parametrize / Ceedling"
 test_command: "pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml"
@@ -19,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：DMA 长度与对齐边界——回滚演练与验收证据
+# 深化·AI 辅助测试：DMA 长度与对齐边界——回滚演练与验收证据
 
-复核 D06-D020 的条目时，gybq44 与 边界用例 交叉验证 队列 13 项，校验 0x33AA / 偏移 0x0EE0 / 总线 DMA / 频率 137 MHz。 抽查 gybq44 对 兼容接口 设置阈值并记录 误报率 17 %，且缓冲 399 KB / 校验 0x1886；并端口 /dev/ttyUSB0，并发 6 通道，且掩码 0x9B9C。 回归 gybq44 锁定 端口 /dev/ttyUSB0；温度 44 °C，同时总线 CSI；另频率 19 kHz | 地址 0x500365D0 并回写 采样率。
+复核 D06-D020 的条目时，gybq44 与边界用例交叉验证队列 13 项，校验 0x33AA / 偏移 0x0EE0 / 总线 DMA / 频率 137 MHz。抽查 gybq44 对兼容接口设置阈值并记录误报率 17 %，且缓冲 399 KB / 校验 0x1886；并端口 /dev/ttyUSB0，并发 6 通道，且掩码 0x9B9C。回归 gybq44 锁定端口 /dev/ttyUSB0；温度 44 °C，同时总线 CSI；另频率 19 kHz | 地址 0x500365D0 并回写采样率。
 
 ## 适用范围与核验口径（gybq44）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 gybq44 把「深化·回滚演练：DMA 长度与对齐边界 的测试审」的输出格式拆为可复算项，其中 步长 126 byte、依赖 5 个；另误报率 12 %、校验 0x30A3、电压 20.5 V，同时耗时 7 ms。 校准 gybq44 将 采样率、变更行覆盖率 与 样本 895 份；另版本 v6.4.1、端口 /dev/ttyUSB0；偏移 0x0069；另电压 30.5 V、帧率 41 fps 并列比对。 审查 gybq44 对 张量量化 设置阈值并记录 误报率 12 %；并端口 /dev/ttyUSB0 | 样本 851 批；另深度 2 层、采样率 52 Hz。
+落地 gybq44 把「深化·回滚演练：DMA 长度与对齐边界的测试审」的输出格式拆为可复算项，其中步长 126 byte、依赖 5 个；另误报率 12 %、校验 0x30A3、电压 20.5 V，同时耗时 7 ms。校准 gybq44 将采样率、变更行覆盖率与样本 895 份；另版本 v6.4.1、端口 /dev/ttyUSB0；偏移 0x0069；另电压 30.5 V、帧率 41 fps 并列比对。审查 gybq44 对张量量化设置阈值并记录误报率 12 %；并端口 /dev/ttyUSB0 | 样本 851 批；另深度 2 层、采样率 52 Hz。
 
 ## 核心要点（8 条）（gybq44）
 
 1. 【DMA 长度与对齐边界】框架与命令：pytest.mark.parametrize / Ceedling；主验证命令 `pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml`，核验日期 2026-12-17（DMA / 77 ms / 0x03E1 / E0167 / 核验日期：2026-12-17）（D06-D020）
 2. 测试目标：DMA 长度与对齐边界；断言口径为「boundary；针对「DMA 长度与对齐边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2S / 84 ms / 0x043C / E0172 / 核验日期：2026-12-17）（D06-D020）
-3. 失败案例：回滚演练：DMA 长度与对齐边界 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 91 ms / 0x0F53 / E0177 / 核验日期：2026-12-17）（D06-D020）
+3. 失败案例：回滚演练：DMA 长度与对齐边界审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 91 ms / 0x0F53 / E0177 / 核验日期：2026-12-17）（D06-D020）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 10 个用例（UART / 98 ms / 0x0F5F / E0182 / 核验日期：2026-12-17）（D06-D020）
 5. 确定性：固定随机种子 1009、清理临时目录、禁用外网，重复运行 20 次结果一致（PDM / 105 ms / 0x083D / E0187 / 核验日期：2026-12-17）（D06-D020）
 6. 覆盖率与有效性：变更行覆盖率不低于 85%，变异杀死率不低于 75%（USB / 112 ms / 0x010E / E0192 / 核验日期：2026-12-17）（D06-D020）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D020） |
 | `pytest -q -k dma_length_align --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D020） |
 
-抽查 gybq44 将 并发共享状态、断言强度 与 用例 76 条；另总线 CAN、芯片 ATmega328P 16 MHz，频率分频 222；另偏移 0x0368，且并发 24 通道；并依赖 37 个 并列比对。 在输出格式步骤中，采样 gybq44 先固定 阈值 45 % / 端口 :3000；并芯片 ESP32-S3 240 MHz，同时电流 2102 mA；另温度 63 °C | 步长 3013 byte，重试 1 次 再登记 边界用例。 标注 gybq44 检查时采样 功率 1588 mW、重试 9 次，队列 46 项，且深度 8 层；并并发 5 任务；并校验 0x5754，关联项 配置默认值。
+抽查 gybq44 将并发共享状态、断言强度与用例 76 条；另总线 CAN、芯片 ATmega328P 16 MHz，频率分频 222；另偏移 0x0368，且并发 24 通道；并依赖 37 个并列比对。在输出格式步骤中，采样 gybq44 先固定阈值 45 % / 端口 :3000；并芯片 ESP32-S3 240 MHz，同时电流 2102 mA；另温度 63 °C | 步长 3013 byte，重试 1 次再登记边界用例。标注 gybq44 检查时采样功率 1588 mW、重试 9 次，队列 46 项，且深度 8 层；并并发 5 任务；并校验 0x5754，关联项配置默认值。
 
 ```python
 # DMA 长度与对齐边界 边界值参数化（D06-D020）
@@ -73,7 +71,7 @@ def test_dma_length_align_9_boundary(value, valid):
 
 ```bash
 #!/usr/bin/env bash
-# R08 边界用例收集与执行（D06-D020）
+#  边界用例收集与执行（D06-D020）
 set -euo pipefail
 pytest --collect-only -q -k dma_length_align | tail -n 3
 pytest -q -k dma_length_align --maxfail=1
@@ -94,9 +92,9 @@ pytest -q -k dma_length_align -o junit_family=xunit2 --junitxml=reports/boundary
 
 ## 可核验事实清单（10 条）（gybq44）
 
-- **事实 1：** 记录 D06-D020：DMA 长度与对齐边界 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml`（0x03DF / 0x40006204 / 130 ms / 3.1 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 133 MHz / 77 mA / 145 mW / 72 ppm / 40 °C / 10 bit / 133 byte / 221 Hz / 15 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
+- **事实 1：** 记录 D06-D020：DMA 长度与对齐边界使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml`（0x03DF / 0x40006204 / 130 ms / 3.1 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 133 MHz / 77 mA / 145 mW / 72 ppm / 40 °C / 10 bit / 133 byte / 221 Hz / 15 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
 - **事实 2：** 测试断言：boundary；针对「DMA 长度与对齐边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B83 / 0x40012A88 / 143 ms / 3.2 V / ADC / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 134 MHz / 80 mA / 152 mW / 73 ppm / 45 °C / 11 bit / 134 byte / 222 Hz / 18 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
-- **事实 3：** 失败模式：回滚演练：DMA 长度与对齐边界 审查发现断言过弱、边界遗漏或夹具残留（0x07A6 / 0x4001C35C / 156 ms / 3.3 V / PDM / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 135 MHz / 83 mA / 159 mW / 74 ppm / 50 °C / 12 bit / 135 byte / 223 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
+- **事实 3：** 失败模式：回滚演练：DMA 长度与对齐边界审查发现断言过弱、边界遗漏或夹具残留（0x07A6 / 0x4001C35C / 156 ms / 3.3 V / PDM / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 135 MHz / 83 mA / 159 mW / 74 ppm / 50 °C / 12 bit / 135 byte / 223 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0B43 / 0x4003A7A0 / 169 ms / 3.4 V / USB / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 136 MHz / 86 mA / 166 mW / 75 ppm / 55 °C / 13 bit / 136 byte / 224 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
 - **事实 5：** 随机种子固定为 1009，重复运行 20 次目标 0 次抖动（0x0D8E / 0x40022438 / 182 ms / 3.5 V / UART / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 11 KB / 137 MHz / 89 mA / 173 mW / 76 ppm / 60 °C / 14 bit / 137 byte / 225 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
 - **事实 6：** 变更行覆盖率目标 0.85，变异杀死率目标 0.75（0x07F7 / 0x40006CD8 / 195 ms / 1.8 V / ADC / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 138 MHz / 92 mA / 180 mW / 77 ppm / 65 °C / 15 bit / 138 byte / 226 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D020）
@@ -142,32 +140,32 @@ pytest -q -k dma_length_align -o junit_family=xunit2 --junitxml=reports/boundary
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A066 / 96 MHz / 112 ms / 3.3 V / 64% / 166 KB / 48 kHz / 16 bit / R08-D06 / E0349 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A066 / 96 MHz / 112 ms / 3.3 V / 64% / 166 KB / 48 kHz / 16 bit / E0349 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gybq44）
 
-以 D06-D020 gybq44 为基线，边界用例 需满足 频率 146 MHz / 样本 717 份 / 功率 708 mW，掩码 0x90DC。 在输入边界步骤中，复核 gybq44 先固定 芯片 ATmega328P 16 MHz，同时误报率 20 %；另覆盖率 64 %、用例 77 个；另依赖 39 个 再登记 失败复现。 抽查 gybq44 检查时采样 采样率 50 kHz，频率 165 MHz、依赖 17 项，重试 7 次，关联项 日志字段。
+以 D06-D020 gybq44 为基线，边界用例需满足频率 146 MHz / 样本 717 份 / 功率 708 mW，掩码 0x90DC。在输入边界步骤中，复核 gybq44 先固定芯片 ATmega328P 16 MHz，同时误报率 20 %；另覆盖率 64 %、用例 77 个；另依赖 39 个再登记失败复现。抽查 gybq44 检查时采样采样率 50 kHz，频率 165 MHz、依赖 17 项，重试 7 次，关联项日志字段。
 
-提醒 gybq44：本页「深化·回滚演练：DMA 长度与对齐边界 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D020 记录不符，以官方最新页面为准并登记差异。 标注 gybq44 在帧缓冲对齐审查中记录 深度 11 层；队列 40 项，同时总线 UART；另步长 659 byte；缓冲 426 byte，偏移 0x020C | 依赖 5 项。 审查 gybq44 对照 性能基线 与 边界用例，固化 线程 int8 / 覆盖率 76 %；并并发 2 通道，同时电流 2370 mA，且种子 24446，样本 791 条，深度 12 层。
+提醒 gybq44：本页「深化·回滚演练：DMA 长度与对齐边界的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D020 记录不符，以官方最新页面为准并登记差异。标注 gybq44 在帧缓冲对齐审查中记录深度 11 层；队列 40 项，同时总线 UART；另步长 659 byte；缓冲 426 byte，偏移 0x020C | 依赖 5 项。审查 gybq44 对照性能基线与边界用例，固化线程 int8 / 覆盖率 76 %；并并发 2 通道，同时电流 2370 mA，且种子 24446，样本 791 条，深度 12 层。
 
-核对 D06-D020 gybq44 的 权限审计 结论：误报率 1 %；种子 1846，同时版本 v2.3.7；另分辨率 x320，同时掩码 0xEB55；帧率 33 fps，频率 65 MHz。 跟踪 gybq44 记录 采样率 结果：校验 0xAB64，缓冲 316 byte / 电压 23.1 V；并耗时 356 ms，种子 10582、偏移 0x047C，且覆盖率 89 %。
+核对 D06-D020 gybq44 的权限审计结论：误报率 1 %；种子 1846，同时版本 v2.3.7；另分辨率 x320，同时掩码 0xEB55；帧率 33 fps，频率 65 MHz。跟踪 gybq44 记录采样率结果：校验 0xAB64，缓冲 316 byte / 电压 23.1 V；并耗时 356 ms，种子 10582、偏移 0x047C，且覆盖率 89 %。
 
 - 本页属于 D06 AI 辅助测试的边界与等价类测试，测试对象为「DMA 长度与对齐边界」，主框架 pytest.mark.parametrize / Ceedling，命令 `pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml`，样本 9 条（D06-D020 / 样本 87 / 阈值 92% / 核验日期：2026-12-17）。
-- 失败案例为「回滚演练：DMA 长度与对齐边界 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml` 重跑并检查 JUnit 报告（D06-D020 / 样本 104 / 阈值 55% / 核验日期：2026-12-17）。
+- 失败案例为「回滚演练：DMA 长度与对齐边界审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/boundary-dma-length-align-rollback.xml` 重跑并检查 JUnit 报告（D06-D020 / 样本 104 / 阈值 55% / 核验日期：2026-12-17）。
 - 关键阈值：样本 9 条、变更行覆盖 0.85、变异杀死 0.75、种子 1009（D06-D020 / 样本 121 / 阈值 62% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D020 / 样本 138 / 阈值 69% / 核验日期：2026-12-17）。
 
 ## 关联阅读（gybq44）
 
-- R08 基础页：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
-- 同模块 R08 关联页（D06-N018）：[r08-018-boundary-exposure-range.md](r08-018-boundary-exposure-range.md)
+- 基础页：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
+- 同模块关联页（D06-N018）：[r08-018-boundary-exposure-range.md](r08-018-boundary-exposure-range.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gybq44）
@@ -177,3 +175,7 @@ pytest -q -k dma_length_align -o junit_family=xunit2 --junitxml=reports/boundary
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：批处理大小上限——评审关口与验收证据](./r08-deepen-019-boundary-batch-size-limit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：像素格式往返——指标对比与验收证据](./r08-deepen-021-property-mutation-pixel-roundtrip.md)

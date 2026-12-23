@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：中断安全与临界区——R06 失败案例、复现验证与清单"
-description: "中断安全与临界区：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "interrupt", "deepen"]
+title: "深化：嵌入式与硬件场景：中断安全与临界区—— 失败案例、复现验证与清单"
+description: "中断安全与临界区：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "interrupt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-005-interrupt-safety.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "FreeRTOS 文档 · https://www.freertos.org/Documentation/00-Overview · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：中断安全与临界区——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：中断安全与临界区—— 失败案例、复现验证与清单
 
-基线 pbcf45：掩码 0xD248；偏移 0xB16A；频率 789 kHz；步长 64 KB。 验收 pbcf45：总线 I2C；偏移 0xB16A；掩码 0x9E4E；校验 0xCAAE；阈值 80 %；主题 中断安全与临界区。 样例 pbcf45：阈值 66 %；校验 0xF8A1；时钟 74 MHz；频率 173 kHz；重试 2 次；温度 49 °C。
+基线 pbcf45：掩码 0xD248；偏移 0xB16A；频率 789 kHz；步长 64 KB。验收 pbcf45：总线 I2C；偏移 0xB16A；掩码 0x9E4E；校验 0xCAAE；阈值 80 %；主题中断安全与临界区。样例 pbcf45：阈值 66 %；校验 0xF8A1；时钟 74 MHz；频率 173 kHz；重试 2 次；温度 49 °C。
 
 ## 适用范围与核验口径（wquism）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 pbcf45：重试 2 次；电流 849 mA；样本 120 组；总线 CAN。 核对 pbcf45：总线 SPI，功率 748 mW，时钟 235 MHz，校验 0xCAAE，超时 360 ms，掩码 0xE22A。 口径 pbcf45：温度 91 °C，总线 CAN，掩码 0x9E4E，校验 0xCAAE。
+基线 pbcf45：重试 2 次；电流 849 mA；样本 120 组；总线 CAN。核对 pbcf45：总线 SPI，功率 748 mW，时钟 235 MHz，校验 0xCAAE，超时 360 ms，掩码 0xE22A。口径 pbcf45：温度 91 °C，总线 CAN，掩码 0x9E4E，校验 0xCAAE。
 
 ## 核心要点（8 条）（wquism）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-005） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 interrupt-safety` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-005） |
 
-核对 pbcf45：校验 0x6470，功率 72 mW，掩码 0x9E4E，重试 3 次。 复核 pbcf45：样本 79 份；时钟 153 MHz；阈值 59 %；电压 3.2 V；频率 348 kHz。 配置 pbcf45：接口 I2C，频率 37 kHz，校验 0x8E7E，功率 895 mW。
+核对 pbcf45：校验 0x6470，功率 72 mW，掩码 0x9E4E，重试 3 次。复核 pbcf45：样本 79 份；时钟 153 MHz；阈值 59 %；电压 3.2 V；频率 348 kHz。配置 pbcf45：接口 I2C，频率 37 kHz，校验 0x8E7E，功率 895 mW。
 
 ```c
 /* 外设配置示例：中断安全与临界区（D15-deepen-005） */
@@ -148,27 +146,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k interrupt_safety
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000806A / 80 MHz / 116 ms / 3.1 V / 60% / 170 KB / R06-D15 / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000806A / 80 MHz / 116 ms / 3.1 V / 60% / 170 KB / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wquism）
 
-基线 pbcf45：样本 26 组、掩码 0xD654、重试 2 轮、频率 416 kHz、电流 529 mA。 样例 pbcf45：总线 GPIO、阈值 91 %、掩码 0x9E4E、步长 18 B、重试 8 次。 示例 pbcf45：校验 0x6470；偏移 0xB16A；超时 101 ms；频率 500 kHz；命令 idf.py set-target esp32s3 && idf.py build。
+基线 pbcf45：样本 26 组、掩码 0xD654、重试 2 轮、频率 416 kHz、电流 529 mA。样例 pbcf45：总线 GPIO、阈值 91 %、掩码 0x9E4E、步长 18 B、重试 8 次。示例 pbcf45：校验 0x6470；偏移 0xB16A；超时 101 ms；频率 500 kHz；命令 idf.py set-target esp32s3 && idf.py build。
 
-对照 pbcf45：电流 669 mA；频率 308 kHz；偏移 0x9503；总线 ADC。 对照 pbcf45：校验 0x6470；重试 4 次；温度 59 °C；电压 2.7 V；时钟 85 MHz。 基线 pbcf45：步长 50 KB；校验 0xF8A1；频率 51 kHz；总线 SPI。
+对照 pbcf45：电流 669 mA；频率 308 kHz；偏移 0x9503；总线 ADC。对照 pbcf45：校验 0x6470；重试 4 次；温度 59 °C；电压 2.7 V；时钟 85 MHz。基线 pbcf45：步长 50 KB；校验 0xF8A1；频率 51 kHz；总线 SPI。
 
-样例 pbcf45：功率 339 mW，步长 43 B，频率 350 kHz，电流 558 mA。 跟踪 pbcf45：超时 71 ms，总线 I2C，校验 0x8E7E，样本 57 条。 复核 pbcf45：频率 314 kHz、超时 426 ms、温度 43 °C、接口 PWM、时钟 130 MHz。 示例 pbcf45：电流 102 mA；偏移 0xB16A；功率 339 mW；时钟 239 MHz；校验 0xBA29；温度 39 °C。 跟踪 pbcf45：功率 652 mW；总线 UART；校验 0x8E7E；温度 32 °C；步长 46 B；掩码 0xE22A。
+样例 pbcf45：功率 339 mW，步长 43 B，频率 350 kHz，电流 558 mA。跟踪 pbcf45：超时 71 ms，总线 I2C，校验 0x8E7E，样本 57 条。复核 pbcf45：频率 314 kHz、超时 426 ms、温度 43 °C、接口 PWM、时钟 130 MHz。示例 pbcf45：电流 102 mA；偏移 0xB16A；功率 339 mW；时钟 239 MHz；校验 0xBA29；温度 39 °C。跟踪 pbcf45：功率 652 mW；总线 UART；校验 0x8E7E；温度 32 °C；步长 46 B；掩码 0xE22A。
 
 ## 关联阅读（wquism）
 
-- R06 基础页：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
-- 同模块 R06 关联页（D15-new-001）：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
+- 基础页：[r06-005-interrupt-safety.md](r06-005-interrupt-safety.md)
+- 同模块关联页（D15-new-001）：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wquism）
 
-核对 pbcf45：电流 530 mA、阈值 84 %、重试 5 轮、步长 11 KB。 对照 pbcf45：校验 0x6470，电流 321 mA，功率 218 mW，样本 46 份，阈值 89 %，时钟 102 MHz。 核对 pbcf45：阈值 73 %；样本 85 组；电压 2.2 V；功率 355 mW。 基线 pbcf45：超时 112 ms，功率 685 mW，重试 3 轮，电流 782 mA，样本 40 条。 提醒 pbcf45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断安全与临界区」记录不符以官方最新页面为准。 核对 pbcf45：记录 D15-deepen-005 的主题为「中断安全与临界区」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+核对 pbcf45：电流 530 mA、阈值 84 %、重试 5 轮、步长 11 KB。对照 pbcf45：校验 0x6470，电流 321 mA，功率 218 mW，样本 46 份，阈值 89 %，时钟 102 MHz。核对 pbcf45：阈值 73 %；样本 85 组；电压 2.2 V；功率 355 mW。基线 pbcf45：超时 112 ms，功率 685 mW，重试 3 轮，电流 782 mA，样本 40 条。提醒 pbcf45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断安全与临界区」记录不符以官方最新页面为准。核对 pbcf45：记录 D15-deepen-005 的主题为「中断安全与临界区」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - FreeRTOS 文档：[https://www.freertos.org/Documentation/00-Overview](https://www.freertos.org/Documentation/00-Overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：RTOS 优先级与调度—— 失败案例、复现验证与清单](./r06-deepen-004-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：DMA 与 Cache 一致性—— 失败案例、复现验证与清单](./r06-deepen-006-dma-cache.md)

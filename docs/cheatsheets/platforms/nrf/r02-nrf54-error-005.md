@@ -1,18 +1,16 @@
 ---
-title: "nRF54 错误码速查表：时钟/波特率偏差（Seeed XIAO nRF54L15 · R02-005）"
-description: "nRF54 错误码速查表：时钟/波特率偏差；适用 Seeed XIAO nRF54L15 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF54 错误码速查表：时钟/波特率偏差（Seeed XIAO nRF54L15）"
+description: "nRF54 错误码速查表：时钟/波特率偏差；适用 Seeed XIAO nRF54L15 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf54"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf54"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / Seeed XIAO nRF54L15 / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 错误码速查表：时钟/波特率偏差（Seeed XIAO nRF54L15 · R02-005）
+# nRF54 错误码速查表：时钟/波特率偏差（Seeed XIAO nRF54L15）
 
-> **适用型号/版本**：nRF54（代表：Seeed XIAO nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：nRF54（代表：Seeed XIAO nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 时钟/波特率偏差**：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；唤醒失败复核唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发复核清单（时钟/波特率偏差）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 west --version 的构建产物与日志用于比对。
 10. **时钟/波特率偏差｜与其他错误区分**：勿把「时钟/波特率偏差」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **时钟/波特率偏差 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； SDK/芯片升级后重新复验 低功耗电流偏高（GRTC/调试器/未用域未关） 是否仍存在、west build -b nrf54l15dk/nrf54l15/cpuapp -p 工具参数是否变化，并对比修改前后寄存器读值。
-12. **来源与核验边界 · 时钟/波特率偏差**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定 与 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **时钟/波特率偏差 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；SDK/芯片升级后重新复验低功耗电流偏高（GRTC/调试器/未用域未关） 是否仍存在、west build -b nrf54l15dk/nrf54l15/cpuapp -p 工具参数是否变化，并对比修改前后寄存器读值。
+12. **来源与核验边界 · 时钟/波特率偏差**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定与 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| TrustZone 非安全访问安全外设触发 SecureFault | 时钟/波特率偏差 相关现象/触发条件 | 查 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；CLOCK_IRQn | 先复核时钟/复位；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
-| 低功耗电流偏高（GRTC/调试器/未用域未关） | 时钟/波特率偏差 相关现象/触发条件 | 查 GPIOTE_CONFIG[n]（nRF54 系列新实例） 与日志；POWER_IRQn | 回读状态寄存器；参考 west build -b nrf54h20dk/nrf54h20/cpuapp -p |
-| NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同） | 时钟/波特率偏差 相关现象/触发条件 | 查 GPIO_PIN_CNF 类设定（nrfx 3.x 抽象） 与日志；UARTE0_IRQn | 比对引脚复用；参考 west --version |
-| NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设） | 时钟/波特率偏差 相关现象/触发条件 | 查 GPIO_OUT/OUTSET/OUTCLR/IN 与日志；SPIM00_IRQn | 清标志后重测；参考 west build -b nrf54l15dk/nrf54l15/cpuapp -p |
-| 旧版 SDK 驱动访问 nRF54 寄存器导致 HardFault | 时钟/波特率偏差 相关现象/触发条件 | 查 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；GPIOTE20_IRQn（按型号实例） | 对照勘误表；参考 west flash --runner nrfjprog |
+| TrustZone 非安全访问安全外设触发 SecureFault | 时钟/波特率偏差相关现象/触发条件 | 查 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；CLOCK_IRQn | 先复核时钟/复位；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
+| 低功耗电流偏高（GRTC/调试器/未用域未关） | 时钟/波特率偏差相关现象/触发条件 | 查 GPIOTE_CONFIG[n]（nRF54 系列新实例） 与日志；POWER_IRQn | 回读状态寄存器；参考 west build -b nrf54h20dk/nrf54h20/cpuapp -p |
+| NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同） | 时钟/波特率偏差相关现象/触发条件 | 查 GPIO_PIN_CNF 类设定（nrfx 3.x 抽象） 与日志；UARTE0_IRQn | 比对引脚复用；参考 west --version |
+| NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设） | 时钟/波特率偏差相关现象/触发条件 | 查 GPIO_OUT/OUTSET/OUTCLR/IN 与日志；SPIM00_IRQn | 清标志后重测；参考 west build -b nrf54l15dk/nrf54l15/cpuapp -p |
+| 旧版 SDK 驱动访问 nRF54 寄存器导致 HardFault | 时钟/波特率偏差相关现象/触发条件 | 查 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；GPIOTE20_IRQn（按型号实例） | 对照勘误表；参考 west flash --runner nrfjprog |
 
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF54 · Seeed XIAO nRF54L15 · R02-005
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF54 · Seeed XIAO nRF54L15 · 
  * 主题: 时钟/波特率偏差 | 焦点: NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设） */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -78,7 +76,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-处理 nRF54（Seeed XIAO nRF54L15）的「时钟/波特率偏差」时，把 NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设） 作为入口、GPIOTE/GRTC 中断不触发（Devicetree 中断未设置） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF54（Seeed XIAO nRF54L15）的「时钟/波特率偏差」时，把 NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设） 作为入口、GPIOTE/GRTC 中断不触发（Devicetree 中断未设置） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「时钟/波特率偏差」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（Seeed XIAO nRF54L15）：围绕「时钟/波特率偏差」在 NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设） 上搭建最小测试，记录 `west build -b nrf54h20dk/nrf54h20/cpuapp -p` 的输出，并比对 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
-- 任务 B：以 GPIOTE/GRTC 中断不触发（Devicetree 中断未设置） 作交叉比对，对照 `TIMER_EVENTS_COMPARE[n]` 与 `GRTC_IRQn` 比对周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 GPIOTE/GRTC 中断不触发（Devicetree 中断未设置） 作交叉比对，对照 `TIMER_EVENTS_COMPARE[n]` 与 `GRTC_IRQn` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「west build: board target 错误（nrf54l15dk/nrf54l15/cpuapp）」边界场景，按本篇定位步骤排查并用 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Seeed XIAO nRF54L15｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 Seeed XIAO nRF54L15｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | nRF54 | Seeed XIAO nRF54L15
+#  复核命令单 | nRF54 | Seeed XIAO nRF54L15
 # 主题: 时钟/波特率偏差 | 焦点: NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设）
 nrfutil device list
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-nrf54-error-001.md)
+- [相关速查表：（同系列同表型）](./r02-nrf54-error-001.md)
+
+---
+
+**上一篇**：[nRF54 错误码速查表：定时器/PWM 无输出（nRF54L10）](./r02-nrf54-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 外设/寄存器速查表：TIMER CC 与 GPIOTE 输出事件（nRF54L15](./r02-nrf54-periph-001.md)

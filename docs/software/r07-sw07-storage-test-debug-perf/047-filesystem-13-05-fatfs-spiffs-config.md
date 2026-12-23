@@ -1,7 +1,6 @@
 ---
 category: software
-description: Python pytest 文件系统测试的FATFS/SPIFFS 配置与兼容：面向 SW-07 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-SW-07-086）。
-round: R07
+description: Python pytest 文件系统测试的FATFS/SPIFFS 配置与兼容：面向 SW-07 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册（核验日期 2026-12-17）
 - LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - Python 3.11 官方文档（os/io/mmap/struct/csv/json/hashlib）、pyserial 3.5、PyQt6 与 pytest 8 文档（核验日期 2026-12-17）
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - software
 - sw-07
 - 存储文件系统OTA
@@ -30,20 +27,20 @@ verified_at: '2026-12-17'
 
 # Python pytest 文件系统测试：FATFS/SPIFFS 配置与兼容（对照）
 
-> 记录 R07-SW-07-086：SW-07 的 Python pytest 文件系统测试 在 FATFS/SPIFFS 配置与兼容 上围绕 文件系统与掉电一致性 展开，公式、代码、复核表与故障树同页可查。
+> 记录：SW-07 的 Python pytest 文件系统测试在 FATFS/SPIFFS 配置与兼容上围绕文件系统与掉电一致性展开，公式、代码、复核表与故障树同页可查。
 
-R07-SW-07-086 索引：fatfs-spiffs-config；FATFS/SPIFFS 配置与兼容；对照；Python pytest 文件系统测试；statvfs.f_bavail；os.O_DIRECT；os.replace；os.fsync；/dev/sdX；selectors.EpollSelector；FileNotFoundError；c5bdbccad24c；校验 a7b3dc6a3c39cc43552e6d78；指纹 22c76560d6bc49612c858cf7。 0xa7b3dc6a3c39cc43552e6d78 0x22c76560d6bc49612c858cf7 0xc5bdbccad24c 0xa7b3dc6a3c39c5bdbc。
+ 索引：fatfs-spiffs-config；FATFS/SPIFFS 配置与兼容；对照；Python pytest 文件系统测试；statvfs.f_bavail；os.O_DIRECT；os.replace；os.fsync；/dev/sdX；selectors.EpollSelector；FileNotFoundError；c5bdbccad24c；校验 a7b3dc6a3c39cc43552e6d78；指纹 22c76560d6bc49612c858cf7。0xa7b3dc6a3c39cc43552e6d78 0x22c76560d6bc49612c858cf7 0xc5bdbccad24c 0xa7b3dc6a3c39c5bdbc。
 
-## 知识点 1：Python pytest 文件系统测试的FATFS/SPIFFS 配置与兼容：对照适用条件（R07-SW-07-086）
+## 知识点 1：Python pytest 文件系统测试的FATFS/SPIFFS 配置与兼容：对照适用条件
 
-记录号 R07-SW-07-086 把 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容 与 SW-07 绑定，要求每个结论可追溯到型号、固件版本与 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。就 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容 而言，R07-SW-07-086，以 3.3 V 供电与 os.O_DIRECT 状态为起判条件，超出条件需要重新计算 容量 0.50 MB、fsync 8.0 ms、掉电 500 次。
+记录号把 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容与 SW-07 绑定，要求每个结论可追溯到型号、固件版本与块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。就 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容而言，以 3.3 V 供电与 os.O_DIRECT 状态为起判条件，超出条件需要重新计算容量 0.50 MB、fsync 8.0 ms、掉电 500 次。
 
-- 记录号：R07-SW-07-086；对象：Python pytest 文件系统测试（SW-07 / 文件系统与掉电一致性）。
+- 记录号：；对象：Python pytest 文件系统测试（SW-07 / 文件系统与掉电一致性）。
 - 关键约束：tmp_path 临时目录，测试原子写/磁盘满/权限错误/长文件名 255 B/并发 rename，fixture 清理，12 个用例 0.8 s。
 - 目标模式：对照；主参考：Python 3.11 主机存储工具/测试/上位机。
-- 核心判据：/dev/sdX 波形、statvfs.f_bavail 读回与 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 同时成立（R07-SW-07-086）。
+- 核心判据：/dev/sdX 波形、statvfs.f_bavail 读回与块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 同时成立。
 
-- R07-SW-07-086 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,58 +50,58 @@ R07-SW-07-086 索引：fatfs-spiffs-config；FATFS/SPIFFS 配置与兼容；对�
 | F4 引脚/通道 | /dev/sdX；中断/事件 selectors.EpollSelector |
 | F5 异常与边界 | FileNotFoundError；PermissionError |
 | F6 公式/判据 | 容量=4096×128/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s |
-| F7 工具链/平台 | Python 3.11 主机存储工具/测试/上位机；Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链；记录号 R07-SW-07-086 |
+| F7 工具链/平台 | Python 3.11 主机存储工具/测试/上位机；Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链；记录号 |
 | F8 资料与版本 | Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：机制拆解：FATFS/SPIFFS 配置与兼容如何作用于Python pytest 文件系统测试（R07-SW-07-086）
+## 知识点 2：机制拆解：FATFS/SPIFFS 配置与兼容如何作用于Python pytest 文件系统测试
 
-若把 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容 写成初始化序列，R07-SW-07-086 的顺序是：上电稳定→配引脚→设接口模式→读 ID→擦写→挂载/升级。R07-SW-07-086 面向 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容，依据 Python 3.11 主机存储工具/测试/上位机 手册核对位域与复位值，这样能解释 FileNotFoundError 的出现条件。
+若把 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容写成初始化序列，的顺序是：上电稳定→配引脚→设接口模式→读 ID→擦写→挂载/升级。面向 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容，依据 Python 3.11 主机存储工具/测试/上位机手册核对位域与复位值，这样能解释 FileNotFoundError 的出现条件。
 
-- 平台事实（R07-SW-07-086）：Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。
-- 对象与接口（R07-SW-07-086）：Python pytest 文件系统测试 须同时核对 /dev/sdX、statvfs.f_bavail 与 os.O_DIRECT 的读回条件。
-- 公式展开（R07-SW-07-086）：容量=4096×128/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s。
+- 平台事实：Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。
+- 对象与接口：Python pytest 文件系统测试须同时核对 /dev/sdX、statvfs.f_bavail 与 os.O_DIRECT 的读回条件。
+- 公式展开：容量=4096×128/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s。
 
-- R07-SW-07-086 的公式口径按 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-SW-07-086 的平台参数速查（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
+- 的平台参数速查（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-SW-07-086） | Python 3.11 主机存储工具/测试/上位机 · 文件系统与掉电一致性 |
+| 平台参数速查 | Python 3.11 主机存储工具/测试/上位机 · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | os.O_DIRECT、os.fsync、json.dump、statvfs.f_bavail |
 | 接口调用 | os.replace、os.fsync、mmap.mmap、struct.unpack |
 | 引脚/通道 | /dev/ttyUSB0、/dev/sdX、/dev/mtd0 |
 | 中断/事件 | SIGALRM、selectors.EpollSelector、timerfd |
 | 错误/边界 | OSError: [Errno 28] ENOSPC、FileNotFoundError、PermissionError |
-| 平台事实 | Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。；pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。 |
-| 关键数值 | 容量与块 块 4096 B×128，容量 0.50 MB；挂载与同步 挂载 15 ms，fsync/commit 8.0 ms，CRC32；掉电测试 随机掉电 500 次 |
+| 平台事实 | Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。；pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。|
+| 关键数值 | 容量与块块 4096 B×128，容量 0.50 MB；挂载与同步挂载 15 ms，fsync/commit 8.0 ms，CRC32；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 300 mA；具体资源以 Python pytest 文件系统测试 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 300 mA；具体资源以 Python pytest 文件系统测试数据手册为准 |
 
-- R07-SW-07-086 的核对基线（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
+- 的核对基线（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
 
-| 基线项（R07-SW-07-086） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 4096 B×128，容量 0.50 MB |
 | 挂载与同步 | 挂载 15 ms，fsync/commit 8.0 ms，CRC32 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 300 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±0.5% |
 
-## 知识点 3：Python pytest 文件系统测试的对照实现与代码（R07-SW-07-086）
+## 知识点 3：Python pytest 文件系统测试的对照实现与代码
 
-就 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容 而言，R07-SW-07-086，保留 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 日志并导出原始读数，将结果写入验收记录与归档。对 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容，R07-SW-07-086，把超时设为 100 ms 并检查返回值，失败时按 FileNotFoundError 分支记录现场。
+就 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容而言，保留 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链日志并导出原始读数，将结果写入验收记录与归档。对 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容，把超时设为 100 ms 并检查返回值，失败时按 FileNotFoundError 分支记录现场。
 
-- 可复现步骤（R07-SW-07-086）：
-1. 确认 Python 3.11 主机存储工具/测试/上位机 工具链（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）版本与目标型号，记录 R07-SW-07-086 的 SW-07 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Python 3.11 主机存储工具/测试/上位机工具链（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）版本与目标型号，记录的 SW-07 基线与 2026-12-17 资料版本。
 2. 核对 /dev/sdX 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 statvfs.f_bavail、os.O_DIRECT，调用 os.replace 并立即读回。
-4. 以 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 /dev/sdX 波形或日志与 os.fsync 输出，按 R07-SW-07-086 记录 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
-5. 注入 FileNotFoundError 对应异常，确认 selectors.EpollSelector 计数、恢复动作与恢复时间符合本页故障树（R07-SW-07-086）。
+4. 以块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 /dev/sdX 波形或日志与 os.fsync 输出，按记录块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
+5. 注入 FileNotFoundError 对应异常，确认 selectors.EpollSelector 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-SW-07-086，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R07-SW-07-086 | Python pytest 文件系统测试 | FATFS/SPIFFS 配置与兼容 | 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32（Python 3.11）
+#  | Python pytest 文件系统测试 | FATFS/SPIFFS 配置与兼容 | 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32（Python 3.11）
 # 平台：Python 3.11 主机存储工具/测试/上位机；工具链：Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链
 import os
 import tempfile
@@ -140,83 +137,83 @@ def atomic_write(path, payload):
 
 def main():
     pages, block = storage_step()
-    atomic_write("r07-R07-SW-07-086.json", b'{"cid":"R07-SW-07-086","pages":%d}' % pages)
-    print("R07-SW-07-086", "pages", pages, "block", block, "pin", "/dev/sdX", "irq", "selectors.EpollSelector")
+    atomic_write("r07-.json", b'{"cid":"","pages":%d}' % pages)
+    print("", "pages", pages, "block", block, "pin", "/dev/sdX", "irq", "selectors.EpollSelector")
 
 if __name__ == "__main__":
     main()
 ```
 
-- 配套台架/跟踪检查命令（R07-SW-07-086，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-SW-07-086 台架/跟踪检查：Python pytest 文件系统测试 / FATFS/SPIFFS 配置与兼容
+#  台架/跟踪检查：Python pytest 文件系统测试 / FATFS/SPIFFS 配置与兼容
 # 期望：块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32；statvfs.f_bavail 读回与写入一致，/dev/sdX 波形/电平正常
 # 若失败：先查 os.O_DIRECT 状态位、FileNotFoundError 与 PermissionError，再记录 块 4096 B×128 块，挂载 15 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC32
-echo "case=R07-SW-07-086 batch=SW-07 topic=filesystem pin=/dev/sdX irq=selectors.EpollSelector tool=Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链"
+echo "case= batch=SW-07 topic=filesystem pin=/dev/sdX irq=selectors.EpollSelector tool=Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链"
 ```
 
 
-> 排障 R07-SW-07-086：Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容 出现 FileNotFoundError，复现条件 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32；保存 os.O_DIRECT 状态与 /dev/sdX 波形后排除外围，确认 os.replace 返回值被忽略，补错误检查后通过。
+> 排障：Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容出现 FileNotFoundError，复现条件块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32；保存 os.O_DIRECT 状态与 /dev/sdX 波形后排除外围，确认 os.replace 返回值被忽略，补错误检查后通过。
 
-## 知识点 4：Python pytest 文件系统测试：故障定位与保护动作（R07-SW-07-086）
+## 知识点 4：Python pytest 文件系统测试：故障定位与保护动作
 
-R07-SW-07-086 面向 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容，先查 os.O_DIRECT 状态位与 FileNotFoundError 的触发条件，保存现场后再决定是否更换器件。遇到 Python pytest 文件系统测试 的 PermissionError，R07-SW-07-086 用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。
+ 面向 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容，先查 os.O_DIRECT 状态位与 FileNotFoundError 的触发条件，保存现场后再决定是否更换器件。遇到 Python pytest 文件系统测试的 PermissionError，用排除法依次断开外设、负载与通信对端，确认是硬件、配置还是软件标志。
 
-- R07-SW-07-086 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-SW-07-086） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | /dev/sdX 复用、供电未起、statvfs.f_bavail 未使能 | 读回 statvfs.f_bavail 与 os.O_DIRECT，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | FileNotFoundError | 页边界/写保护/超时配置或介质错误 | 查 selectors.EpollSelector 事件计数、/dev/sdX 波形与 os.replace 返回值 | 修正配置、擦除对齐或超时 |
-| PermissionError | 空间不足/校验失败/负载过高 | 记录 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| PermissionError | 空间不足/校验失败/负载过高 | 记录块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-SW-07-086 的边界测试覆盖 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 FileNotFoundError / PermissionError，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 FileNotFoundError / PermissionError，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-SW-07-086）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FileNotFoundError 与 PermissionError；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 FileNotFoundError 与 PermissionError；修复前后写回复盘表。
 
-## 知识点 5：Python pytest 文件系统测试在寿命、速率与掉电间的权衡（R07-SW-07-086）
+## 知识点 5：Python pytest 文件系统测试在寿命、速率与掉电间的权衡
 
-在 R07-SW-07-086 中，Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容，比较不同介质在容量、寿命与成本上的取舍，升级 SDK 后复跑关键路径。在 R07-SW-07-086 中比较 Python pytest 文件系统测试 的两种实现：硬件接口速率高但资源固定，软件模拟灵活但受调度延迟影响。
+在中，Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容，比较不同介质在容量、寿命与成本上的取舍，升级 SDK 后复跑关键路径。在中比较 Python pytest 文件系统测试的两种实现：硬件接口速率高但资源固定，软件模拟灵活但受调度延迟影响。
 
-- R07-SW-07-086 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-SW-07-086） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Python 3.11 主机存储工具/测试/上位机 + os.replace + /dev/sdX | Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 验证 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 |
+| 本页方案 | Python 3.11 主机存储工具/测试/上位机 + os.replace + /dev/sdX | Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链验证块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | statvfs.f_bavail、selectors.EpollSelector 与 os.fsync 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-SW-07-086 所引 Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 回归 os.replace 与 FileNotFoundError。
+- 所引 Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义以 2026-12-17 核验；升级 SDK 或更换修订版后用块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 回归 os.replace 与 FileNotFoundError。
 
-- 兼容提醒（R07-SW-07-086）：核对 /dev/sdX 复用、statvfs.f_bavail/os.O_DIRECT 位域与 selectors.EpollSelector 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/sdX 复用、statvfs.f_bavail/os.O_DIRECT 位域与 selectors.EpollSelector 语义，升级后按同一组用例重跑。
 
-## 知识点 6：Python pytest 文件系统测试的FATFS/SPIFFS 配置与兼容归档与下一步（R07-SW-07-086）
+## 知识点 6：Python pytest 文件系统测试的FATFS/SPIFFS 配置与兼容归档与下一步
 
-面向后续维护，R07-SW-07-086 在文档中写明 statvfs.f_bavail 的敏感位、/dev/sdX 的复用冲突与 FileNotFoundError 的恢复步骤。如果 Python pytest 文件系统测试 涉及低功耗或故障安全，R07-SW-07-086 放行前额外确认唤醒源、看门狗超时与调试口锁定。
+面向后续维护，在文档中写明 statvfs.f_bavail 的敏感位、/dev/sdX 的复用冲突与 FileNotFoundError 的恢复步骤。如果 Python pytest 文件系统测试涉及低功耗或故障安全，放行前额外确认唤醒源、看门狗超时与调试口锁定。
 
-- R07-SW-07-086 交付前逐项勾选：
-- [ ] 确认 Python pytest 文件系统测试 型号/修订版、Python 3.11 主机存储工具/测试/上位机 工具链版本（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）与记录号 R07-SW-07-086 已归档。
-- [ ] 核对 R07-SW-07-086 的 /dev/sdX 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 Python pytest 文件系统测试型号/修订版、Python 3.11 主机存储工具/测试/上位机工具链版本（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）与记录号已归档。
+- [ ] 核对的 /dev/sdX 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 statvfs.f_bavail 与 os.O_DIRECT，确认 os.replace 调用成功且无 FileNotFoundError。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-07-086 的 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
-- [ ] 完成 对照 边界测试：3.3 V 拉偏、满盘/断电与异常注入、PermissionError 注入。
-- [ ] 保存 R07-SW-07-086 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 与块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32。
+- [ ] 完成对照边界测试：3.3 V 拉偏、满盘/断电与异常注入、PermissionError 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-SW-07-086 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-SW-07-086）：Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义；寄存器、引脚、存储参数均为面向 Python pytest 文件系统测试 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义；寄存器、引脚、存储参数均为面向 Python pytest 文件系统测试的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：逻辑分析仪/示波器下的Python pytest 文件系统测试（R07-SW-07-086）
+## 知识点 7：逻辑分析仪/示波器下的Python pytest 文件系统测试
 
-R07-SW-07-086 处理 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容 时，用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 采样 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32，误差超过 0.5% 时按故障树复测。R07-SW-07-086 针对 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与兼容，保存原始 CSV、截图与失败现场，必要时用第二台仪表交叉验证。
+ 处理 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容时，用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链采样块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32，误差超过 0.5% 时按故障树复测。针对 Python pytest 文件系统测试的 FATFS/SPIFFS 配置与兼容，保存原始 CSV、截图与失败现场，必要时用第二台仪表交叉验证。
 
-- R07-SW-07-086 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-SW-07-086） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 4096 B×128 | 容量 0.50 MB，挂载 15 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 8.0 ms | CRC32 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -224,12 +221,16 @@ R07-SW-07-086 处理 Python pytest 文件系统测试 的 FATFS/SPIFFS 配置与
 | 空间与 GC | 128 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | FileNotFoundError | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-SW-07-086 的数值口径为 calculated，在 块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件下用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 复核；超差时按故障树核对 /dev/sdX 与 os.O_DIRECT。
+- 的数值口径为 calculated，在块 4096 B、挂载 15 ms、fsync 8.0 ms、掉电 500 次、CRC32 条件下用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链复核；超差时按故障树核对 /dev/sdX 与 os.O_DIRECT。
 
-## 交叉链接（R07-SW-07-086）
+## 交叉链接
 
-> 以下链接把 R07-SW-07-086 中的 Python pytest 文件系统测试 与 FATFS/SPIFFS 配置与兼容 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 Python pytest 文件系统测试与 FATFS/SPIFFS 配置与兼容放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：RS-232 串口：调试方法与排错](/docs/hardware/hw-06-deepen/051-shenhua-obj06-asp13)（硬件开发 · HW-06）
-- [深化：l5 无线 OTA 专题：OTA 分区与升级实验（校验）](/docs/course/r07-cr-01-deepen/r07-deepen-cr-01-164)（课程路线 · CR-01）
-- [深化：nRF54L15：数据手册与参考手册读法（进阶）](/docs/chips/ch-04-deepen/010-shenhua-obj08-asp23)（芯片专栏 · CH-04）
+- [RS-232 串口：调试方法与排错](/docs/hardware/hw-06-deepen/051-shenhua-obj06-asp13)（硬件开发 · HW-06）
+- [l5 无线 OTA 专题：OTA 分区与升级实验（校验）](/docs/course/r07-cr-01-deepen/r07-deepen-cr-01-164)（课程路线 · CR-01）
+- [nRF54L15：数据手册与参考手册读法（进阶）](/docs/chips/ch-04-deepen/010-shenhua-obj08-asp23)（芯片专栏 · CH-04）
+
+---
+
+**上一篇**：[Python pytest 文件系统测试：FATFS/SPIFFS 配置与兼容（低功耗）](./046-filesystem-13-05-fatfs-spiffs-config.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与边界用例：CRC/ECC/校验和与数据恢复（双分区）](./048-filesystem-10-10-crc-ecc-recovery.md)

@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：变异评测"
-description: "变异评测：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "mutation"]
+description: "变异评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "mutation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：变异评测
 
-核对 anau11：步长 41 KB，功率 814 mW，电流 866 mA，时钟 129 MHz，样本 68 条，总线 DMA。 样例 anau11：掩码 0xAAEA；温度 83 °C；总线 PWM；阈值 60 %；频率 576 kHz；接口 ADC；主题 变异评测。 示例 anau11：超时 590 ms；温度 23 °C；频率 233 kHz；掩码 0x7340。
+核对 anau11：步长 41 KB，功率 814 mW，电流 866 mA，时钟 129 MHz，样本 68 条，总线 DMA。样例 anau11：掩码 0xAAEA；温度 83 °C；总线 PWM；阈值 60 %；频率 576 kHz；接口 ADC；主题变异评测。示例 anau11：超时 590 ms；温度 23 °C；频率 233 kHz；掩码 0x7340。
 
 ## 适用范围与核验口径（wpyuyc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 anau11：时钟 129 MHz、阈值 89 %、接口 SPI、电压 2.3 V。 口径 anau11：样本 87 组，电压 2.8 V，阈值 56 %，时钟 38 MHz。 记录 anau11：接口 ADC；功率 853 mW；时钟 67 MHz；频率 259 kHz；电压 2.7 V；温度 28 °C。
+记录 anau11：时钟 129 MHz、阈值 89 %、接口 SPI、电压 2.3 V。口径 anau11：样本 87 组，电压 2.8 V，阈值 56 %，时钟 38 MHz。记录 anau11：接口 ADC；功率 853 mW；时钟 67 MHz；频率 259 kHz；电压 2.7 V；温度 28 °C。
 
 ## 核心要点（8 条）（wpyuyc）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-004） |
 | `promptfoo eval -c eval_mutation-eval.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-004） |
 
-对照 anau11：阈值 59 %，功率 807 mW，校验 0xCF28，时钟 22 MHz。 记录 anau11：样本 36 条；温度 85 °C；功率 608 mW；总线 ADC。 核对 anau11：电流 887 mA；电压 1.9 V；时钟 233 MHz；阈值 88 %。
+对照 anau11：阈值 59 %，功率 807 mW，校验 0xCF28，时钟 22 MHz。记录 anau11：样本 36 条；温度 85 °C；功率 608 mW；总线 ADC。核对 anau11：电流 887 mA；电压 1.9 V；时钟 233 MHz；阈值 88 %。
 
 ```yaml
 # 评测配置：变异评测（D19-new-004）
@@ -146,31 +145,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003070 / 40 MHz / 122 ms / 3.4 V / 93% / 176 KB / R06-D19 / E0448 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003070 / 40 MHz / 122 ms / 3.4 V / 93% / 176 KB / E0448 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wpyuyc）
 
-验收 anau11：功率 655 mW、阈值 94 %、偏移 0x1870、重试 5 次。 复核 anau11：时钟 87 MHz、步长 20 KB、总线 DMA、校验 0x30C7、接口 GPIO。 示例 anau11：频率 133 kHz，掩码 0xC7E1，校验 0xCF28，样本 30 条，电流 640 mA，步长 29 B；命令 promptfoo eval -c eval.yaml。
+验收 anau11：功率 655 mW、阈值 94 %、偏移 0x1870、重试 5 次。复核 anau11：时钟 87 MHz、步长 20 KB、总线 DMA、校验 0x30C7、接口 GPIO。示例 anau11：频率 133 kHz，掩码 0xC7E1，校验 0xCF28，样本 30 条，电流 640 mA，步长 29 B；命令 promptfoo eval -c eval.yaml。
 
-验收 anau11：电流 696 mA；温度 75 °C；频率 475 kHz；掩码 0x7340；总线 SPI。 口径 anau11：样本 41 份、温度 51 °C、电流 172 mA、阈值 81 %。 配置 anau11：温度 44 °C、重试 8 次、掩码 0xE4E5、时钟 206 MHz、校验 0x2735。
+验收 anau11：电流 696 mA；温度 75 °C；频率 475 kHz；掩码 0x7340；总线 SPI。口径 anau11：样本 41 份、温度 51 °C、电流 172 mA、阈值 81 %。配置 anau11：温度 44 °C、重试 8 次、掩码 0xE4E5、时钟 206 MHz、校验 0x2735。
 
-核对 anau11：偏移 0xE016，超时 195 ms，电流 817 mA，电压 3.2 V，重试 6 轮。 记录 anau11：步长 11 KB，重试 5 轮，超时 531 ms，偏移 0xF603，接口 CAN。 记录 anau11：样本 41 条；阈值 90 %；步长 14 B；温度 43 °C；校验 0x2735；功率 593 mW。 基线 anau11：偏移 0xE016，阈值 89 %，接口 GPIO，样本 82 份，超时 539 ms，频率 308 kHz。 复核 anau11：校验 0x036D；接口 UART；掩码 0xE4E5；偏移 0xF603；功率 550 mW；超时 455 ms。
+核对 anau11：偏移 0xE016，超时 195 ms，电流 817 mA，电压 3.2 V，重试 6 轮。记录 anau11：步长 11 KB，重试 5 轮，超时 531 ms，偏移 0xF603，接口 CAN。记录 anau11：样本 41 条；阈值 90 %；步长 14 B；温度 43 °C；校验 0x2735；功率 593 mW。基线 anau11：偏移 0xE016，阈值 89 %，接口 GPIO，样本 82 份，超时 539 ms，频率 308 kHz。复核 anau11：校验 0x036D；接口 UART；掩码 0xE4E5；偏移 0xF603；功率 550 mW；超时 455 ms。
 
 ## 关联阅读（wpyuyc）
 
-- R06 配套深化页：[r06-deepen-004-mutation-eval.md](r06-deepen-004-mutation-eval.md)
-- 同模块 R06 关联页（D19-new-007）：[r06-007-regression-gate.md](r06-007-regression-gate.md)
+- 配套深化页：[r06-deepen-004-mutation-eval.md](r06-deepen-004-mutation-eval.md)
+- 同模块关联页（D19-new-007）：[r06-007-regression-gate.md](r06-007-regression-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vdh53：样本 80 条，阈值 68%，超时 476 ms，校验 0x0F2C，DMA 总线 208 MHz，主题 变异评测，核验日期 2026-12-17。 记录 vdh53：样本 44 条，阈值 61%，超时 418 ms，校验 0x00E5，DMA 总线 212 MHz，主题 变异评测，核验日期 2026-12-17。 记录 vdh53：样本 26 条，阈值 85%，超时 67 ms，校验 0x0CF0，PWM 总线 128 MHz，主题 变异评测，核验日期 2026-12-17。
+记录 vdh53：样本 80 条，阈值 68%，超时 476 ms，校验 0x0F2C，DMA 总线 208 MHz，主题变异评测，核验日期 2026-12-17。记录 vdh53：样本 44 条，阈值 61%，超时 418 ms，校验 0x00E5，DMA 总线 212 MHz，主题变异评测，核验日期 2026-12-17。记录 vdh53：样本 26 条，阈值 85%，超时 67 ms，校验 0x0CF0，PWM 总线 128 MHz，主题变异评测，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wpyuyc）
 
-对照 anau11：接口 PWM；功率 168 mW；校验 0xCF28；温度 46 °C。 归档 anau11：掩码 0xAAEA、电流 543 mA、温度 75 °C、频率 500 kHz、重试 1 轮。 口径 anau11：频率 590 kHz，掩码 0xC7E1，功率 295 mW，阈值 83 %。 对照 anau11：总线 CAN、步长 59 KB、样本 30 份、接口 GPIO、重试 8 轮、功率 107 mW。 提醒 anau11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异评测」记录不符以官方最新页面为准。 核对 anau11：记录 D19-new-004 的主题为「变异评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+对照 anau11：接口 PWM；功率 168 mW；校验 0xCF28；温度 46 °C。归档 anau11：掩码 0xAAEA、电流 543 mA、温度 75 °C、频率 500 kHz、重试 1 轮。口径 anau11：频率 590 kHz，掩码 0xC7E1，功率 295 mW，阈值 83 %。对照 anau11：总线 CAN、步长 59 KB、样本 30 份、接口 GPIO、重试 8 轮、功率 107 mW。提醒 anau11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异评测」记录不符以官方最新页面为准。核对 anau11：记录 D19-new-004 的主题为「变异评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：修复成功率](./r06-003-repair-success-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：覆盖率评测](./r06-005-coverage-eval.md)

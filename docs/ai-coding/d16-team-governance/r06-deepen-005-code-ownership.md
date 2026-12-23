@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：代码所有权与评审责任——R06 失败案例、复现验证与清单"
-description: "代码所有权与评审责任：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "code", "deepen"]
+title: "深化：团队流程与治理：代码所有权与评审责任—— 失败案例、复现验证与清单"
+description: "代码所有权与评审责任：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-005-code-ownership.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Conventional Commits · https://www.conventionalcommits.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：代码所有权与评审责任——R06 失败案例、复现验证与清单
+# 团队流程与治理：代码所有权与评审责任—— 失败案例、复现验证与清单
 
-基线 pnxa02：电流 408 mA，时钟 44 MHz，功率 256 mW，阈值 64 %，电压 2.0 V。 归档 pnxa02：时钟 97 MHz；频率 661 kHz；校验 0xA36E；样本 115 组；重试 1 轮；主题 代码所有权与评审责任。 复核 pnxa02：电压 3.1 V，阈值 66 %，校验 0xA36E，总线 I2C。
+基线 pnxa02：电流 408 mA，时钟 44 MHz，功率 256 mW，阈值 64 %，电压 2.0 V。归档 pnxa02：时钟 97 MHz；频率 661 kHz；校验 0xA36E；样本 115 组；重试 1 轮；主题代码所有权与评审责任。复核 pnxa02：电压 3.1 V，阈值 66 %，校验 0xA36E，总线 I2C。
 
 ## 适用范围与核验口径（aeejkk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 pnxa02：频率 750 kHz；电流 624 mA；温度 38 °C；阈值 95 %；偏移 0x56D2；功率 481 mW。 归档 pnxa02：总线 I2C；时钟 188 MHz；偏移 0x5ADC；重试 2 轮。 口径 pnxa02：接口 I2C，阈值 71 %，频率 370 kHz，样本 55 份，电流 199 mA。
+验收 pnxa02：频率 750 kHz；电流 624 mA；温度 38 °C；阈值 95 %；偏移 0x56D2；功率 481 mW。归档 pnxa02：总线 I2C；时钟 188 MHz；偏移 0x5ADC；重试 2 轮。口径 pnxa02：接口 I2C，阈值 71 %，频率 370 kHz，样本 55 份，电流 199 mA。
 
 ## 核心要点（8 条）（aeejkk）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-005） |
 | `python3 scripts/check_governance.py --module code-ownership` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-005） |
 
-归档 pnxa02：掩码 0xA514，频率 506 kHz，样本 83 组，重试 3 轮，校验 0xD0CA，时钟 32 MHz。 跟踪 pnxa02：电压 2.2 V、电流 335 mA、样本 37 份、接口 SPI。 示例 pnxa02：温度 30 °C；阈值 83 %；超时 360 ms；功率 471 mW；电压 3.3 V；重试 6 次。
+归档 pnxa02：掩码 0xA514，频率 506 kHz，样本 83 组，重试 3 轮，校验 0xD0CA，时钟 32 MHz。跟踪 pnxa02：电压 2.2 V、电流 335 mA、样本 37 份、接口 SPI。示例 pnxa02：温度 30 °C；阈值 83 %；超时 360 ms；功率 471 mW；电压 3.3 V；重试 6 次。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B075 / 104 MHz / 127 ms / 3.4 V / 61% / 181 KB / R06-D16 / E0346 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B075 / 104 MHz / 127 ms / 3.4 V / 61% / 181 KB / E0346 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aeejkk）
 
-验收 pnxa02：频率 367 kHz；功率 731 mW；时钟 9 MHz；掩码 0x154C。 示例 pnxa02：校验 0x9C7F；接口 I2C；重试 3 轮；掩码 0x154C。 复核 pnxa02：偏移 0x98EF、接口 DMA、校验 0xA36E、频率 318 kHz、时钟 88 MHz；命令 pytest -q。
+验收 pnxa02：频率 367 kHz；功率 731 mW；时钟 9 MHz；掩码 0x154C。示例 pnxa02：校验 0x9C7F；接口 I2C；重试 3 轮；掩码 0x154C。复核 pnxa02：偏移 0x98EF、接口 DMA、校验 0xA36E、频率 318 kHz、时钟 88 MHz；命令 pytest -q。
 
-样例 pnxa02：总线 DMA；频率 248 kHz；校验 0xA36E；电压 2.8 V。 口径 pnxa02：电流 612 mA；掩码 0x78B7；电压 3.6 V；时钟 199 MHz。 对照 pnxa02：重试 2 轮，温度 50 °C，偏移 0x5ADC，时钟 224 MHz。
+样例 pnxa02：总线 DMA；频率 248 kHz；校验 0xA36E；电压 2.8 V。口径 pnxa02：电流 612 mA；掩码 0x78B7；电压 3.6 V；时钟 199 MHz。对照 pnxa02：重试 2 轮，温度 50 °C，偏移 0x5ADC，时钟 224 MHz。
 
-对照 pnxa02：电压 3.0 V，样本 68 组，偏移 0x5ADC，温度 32 °C。 样例 pnxa02：偏移 0x98EF、阈值 66 %、样本 71 组、超时 215 ms。 示例 pnxa02：时钟 66 MHz，样本 113 组，功率 143 mW，接口 GPIO。 示例 pnxa02：偏移 0x98EF；接口 SPI；校验 0xA36E；步长 52 B；电流 695 mA；总线 CAN。 基线 pnxa02：阈值 89 %，样本 66 条，校验 0xA36E，电压 2.2 V，偏移 0x56D2。
+对照 pnxa02：电压 3.0 V，样本 68 组，偏移 0x5ADC，温度 32 °C。样例 pnxa02：偏移 0x98EF、阈值 66 %、样本 71 组、超时 215 ms。示例 pnxa02：时钟 66 MHz，样本 113 组，功率 143 mW，接口 GPIO。示例 pnxa02：偏移 0x98EF；接口 SPI；校验 0xA36E；步长 52 B；电流 695 mA；总线 CAN。基线 pnxa02：阈值 89 %，样本 66 条，校验 0xA36E，电压 2.2 V，偏移 0x56D2。
 
 ## 关联阅读（aeejkk）
 
-- R06 基础页：[r06-005-code-ownership.md](r06-005-code-ownership.md)
-- 同模块 R06 关联页（D16-new-010）：[r06-010-incident-handoff.md](r06-010-incident-handoff.md)
+- 基础页：[r06-005-code-ownership.md](r06-005-code-ownership.md)
+- 同模块关联页（D16-new-010）：[r06-010-incident-handoff.md](r06-010-incident-handoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aeejkk）
 
-记录 pnxa02：重试 5 轮；校验 0xE8F0；温度 59 °C；总线 ADC。 对照 pnxa02：偏移 0x98EF，重试 6 轮，电压 2.0 V，掩码 0x154C。 记录 pnxa02：步长 42 KB，掩码 0x78B7，时钟 89 MHz，校验 0xE73B。 样例 pnxa02：接口 I2C；超时 132 ms；阈值 60 %；功率 796 mW；电流 126 mA。 提醒 pnxa02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「代码所有权与评审责任」记录不符以官方最新页面为准。 核对 pnxa02：记录 D16-deepen-005 的主题为「代码所有权与评审责任」，命令 pytest -q 的退出码与原始输出需一并归档。
+记录 pnxa02：重试 5 轮；校验 0xE8F0；温度 59 °C；总线 ADC。对照 pnxa02：偏移 0x98EF，重试 6 轮，电压 2.0 V，掩码 0x154C。记录 pnxa02：步长 42 KB，掩码 0x78B7，时钟 89 MHz，校验 0xE73B。样例 pnxa02：接口 I2C；超时 132 ms；阈值 60 %；功率 796 mW；电流 126 mA。提醒 pnxa02：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「代码所有权与评审责任」记录不符以官方最新页面为准。核对 pnxa02：记录 D16-deepen-005 的主题为「代码所有权与评审责任」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pre-commit 文档：[https://pre-commit.com/](https://pre-commit.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：权限分级与审批—— 失败案例、复现验证与清单](./r06-deepen-004-permission-tiers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：测试与交付度量—— 失败案例、复现验证与清单](./r06-deepen-006-metrics.md)

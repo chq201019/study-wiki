@@ -1,9 +1,8 @@
 ---
 title: "MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理"
-description: "模板库与版本管理在 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 + Zephyr MQTT…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r05", "上下文与提示工程", "新写", "mqtt-tls", "topic/mqtt", "topic/tls"]
+description: "模板库与版本管理在 MQTT 3.1.1/5 over TLS 联网与重连（ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 + Zephyr MQTT…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "mqtt-tls", "topic/mqtt", "topic/tls"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理
 
-「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-new-028）。 本页按 模板库与版本管理 组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「把验证有效的提示词/检查表沉淀为模板并编号（补充：见「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」）。」，核验日期 2026-12-16；算例口径 种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）。
+「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」不假设读者已记住手册细节，因此把对象「MQTT 3.1.1/5 over TLS 联网与重连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-new-028）。本页按模板库与版本管理组织：验收命令为 `openssl s_client -connect broker.example:8883 -servername brok…`，通过标准为「把验证有效的提示词/检查表沉淀为模板并编号（补充：见「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」）。」，核验日期 2026-12-16；算例口径种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）。
 
 ## 输入与约束锚点：MQTT 3.1.1/5 over…（D02-new-028）
 
@@ -28,7 +27,7 @@ sources:
 | 关键参数/锚点 | 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加… · 记录 D02-new-028 |
 | 寄存器/环境/约束 | 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI… · 记录 D02-new-028 |
 | 主验证命令 | `openssl s_client -connect broker.example:8883 -servername brok…` · 记录 D02-new-028 |
-| 验收指标 | 把验证有效的提示词/检查表沉淀为模板并编号。 · 记录 D02-new-028 |
+| 验收指标 | 把验证有效的提示词/检查表沉淀为模板并编号。· 记录 D02-new-028 |
 | 适用版本/核验日期 | ESP32-S3 + esp-mqtt / STM32G4+W5500 + 轻量 MQTT / Linux mosquitto / nRF52840 +…；核验日期：2026-12-16 · 记录 D02-new-028 |
 
 ## 参数、时序与日志速查：MQTT 3.1.1/5 over TLS…（D02-new-028）
@@ -61,34 +60,34 @@ sources:
 
 ## 场景拆解与适用边界：MQTT 3.1.1/5 over…（D02-new-028）
 
-本页 D02-new-028 的讨论边界限定在 MQTT 3.1.1/5 over TLS 联网与重连：不做无关 refactor，只围绕 模板库与版本管理 收集可验证证据，种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）。（记录 S4734-1972/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S4734-1972/2）
+本页 D02-new-028 的讨论边界限定在 MQTT 3.1.1/5 over TLS 联网与重连：不做无关 refactor，只围绕模板库与版本管理收集可验证证据，种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）。（记录 S4734-1972/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S4734-1972/2）
 
-复核 D02-new-028 时逐字确认：模板变更与回归样例一起提交审查，旧版本保留可回滚。（D02-new-028）（S4734-1972）。 检查 D02-new-028 时不要漏掉：模板使用率与失败率纳入评估，低效模板定期淘汰。（D02-new-028）；把它对应到编号 S4734-1972 的命令输出。 在 D02-new-028 的证据表中补一行：Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D02-new-028）（编号 S4734-1972）。
+复核 D02-new-028 时逐字确认：模板变更与回归样例一起提交审查，旧版本保留可回滚。（D02-new-028）（S4734-1972）。检查 D02-new-028 时不要漏掉：模板使用率与失败率纳入评估，低效模板定期淘汰。（D02-new-028）；把它对应到编号 S4734-1972 的命令输出。在 D02-new-028 的证据表中补一行：Remaining Length 使用变长编码，1 字节最大 127，2 字节最大 16,383，4 字节最大 268,435,455；128 编码为 0x80 0x01。（D02-new-028）（编号 S4734-1972）。
 
-针对 模板库与版本管理 的落地：MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权。（D02-new-028）；把 D02-new-028 的判定结果写入 S4734-1972。 把上述事实落到 MQTT 3.1.1/5 over TLS 联网与重连 场景：种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）（D02-new-028），最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D02-new-028 / S4734-1972）。 本页 S4734-1972 复算样例：0x571E（CRC16）、62 B 载荷、-44 dBm、16 s、854/534 token、USD 0.000897，记录于 D02-new-028。
+针对模板库与版本管理的落地：MQTT 3.1.1 CONNACK 返回码：0x00 接收、0x01 协议版本不支持、0x02 客户端 ID 非法、0x03 服务不可用、0x04 用户名或密码错误、0x05 未授权。（D02-new-028）；把 D02-new-028 的判定结果写入 S4734-1972。把上述事实落到 MQTT 3.1.1/5 over TLS 联网与重连场景：种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）（D02-new-028），最终以 `openssl s_client -connect broker.example:8883 -servername brok…` 输出复核（D02-new-028 / S4734-1972）。本页 S4734-1972 复算样例：0x571E（CRC16）、62 B 载荷、-44 dBm、16 s、854/534 token、USD 0.000897，记录于 D02-new-028。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 OASIS MQTT 3.1.1 规范 的版本与访问日期（补充：见「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」）。（记录 S4734-1972/3） 记录 D02-new-028 的下一步：按 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并保存输出；若仍失败，把 模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token 写成最小反例。（记录 S4734-1972/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 OASIS MQTT 3.1.1 规范的版本与访问日期（补充：见「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」）。（记录 S4734-1972/3） 记录 D02-new-028 的下一步：按 `openssl s_client -connect broker.example:8883 -servername brok…` 复跑并保存输出；若仍失败，把模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token 写成最小反例。（记录 S4734-1972/4）
 
-对 D02-new-028 的验收而言，固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16；核对通过后登记 S4734-1972。 从 MQTT 3.1.1/5 over TLS 联网与重连 的观测点出发，Mosquitto broker + 自签 CA（openssl）+ Wireshark 抓 8883 + 可断网路由器 + 串口日志；D02-new-028 的复跑结果记入 S4734-1972。 现场核对项（D02-new-028）：典型故障现象：TLS 握手失败 -0x7280/cert verify failed，同时保留 S4734-1972 的原始输出。 记录 D02-new-028/S4734-1972 的示例参数：62 B 帧、0x571E 校验、-44 dBm、16 s 退避、854/534 token（USD 0.000897）。
+对 D02-new-028 的验收而言，固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code 0x00/0x87/0x8E/0x97；TLS 扩展 SNI type=0、ALPN type=16；核对通过后登记 S4734-1972。从 MQTT 3.1.1/5 over TLS 联网与重连的观测点出发，Mosquitto broker + 自签 CA（openssl）+ Wireshark 抓 8883 + 可断网路由器 + 串口日志；D02-new-028 的复跑结果记入 S4734-1972。现场核对项（D02-new-028）：典型故障现象：TLS 握手失败 -0x7280/cert verify failed，同时保留 S4734-1972 的原始输出。记录 D02-new-028/S4734-1972 的示例参数：62 B 帧、0x571E 校验、-44 dBm、16 s 退避、854/534 token（USD 0.000897）。
 
-对「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」而言（D02-new-028），最省时间的顺序是先核对 明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按 模板库与版本管理 执行并保留 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出。（记录 S4734-1972/5） 记录 D02-new-028/S4734-1972 的示例参数：62 B 帧、0x571E 校验、-44 dBm、16 s 退避、854/534 token（USD 0.000897）。 完成后把本页 D02-new-028 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S4734-1972/6）
+对「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」而言（D02-new-028），最省时间的顺序是先核对明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…，再按模板库与版本管理执行并保留 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出。（记录 S4734-1972/5） 记录 D02-new-028/S4734-1972 的示例参数：62 B 帧、0x571E 校验、-44 dBm、16 s 退避、854/534 token（USD 0.000897）。完成后把本页 D02-new-028 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S4734-1972/6）
 
-具体到 D02-new-028：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280。 在 MQTT 3.1.1/5 over TLS 联网与重连 任务里，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0，随后用 D02-new-028/S4734-1972 的记录对照预期。 记录 D02-new-028 的关键前提：未做 SNTP 时间同步导致证书有效期检查失败；对应 S4734-1972 的证据文件。
+具体到 D02-new-028：日志样例：E (5120) mqtt_client: Error transport connect, err=0x7280。在 MQTT 3.1.1/5 over TLS 联网与重连任务里，日志样例：I (6010) mqtt_client: MQTT_EVENT_CONNECTED session_present=0，随后用 D02-new-028/S4734-1972 的记录对照预期。记录 D02-new-028 的关键前提：未做 SNTP 时间同步导致证书有效期检查失败；对应 S4734-1972 的证据文件。
 
 ## 实践要点速览（8 条）（D02-new-028）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `openssl s_client -connect broker.example:8883 -servername brok…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D02-new-028：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法 模板库与版本管理，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
-2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范 的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 template-lib-mqtt-tls，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算 种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）。
-3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D02-new-028：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段 固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D02-new-028：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 把验证有效的提示词/检查表沉淀为模板并编号。 与异常路径；保留 `openssl s_client -connect broker.example:8883 -servername brok…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D02-new-028）：把验证有效的提示词/检查表沉淀为模板并编号。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D02-new-028）：模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token；次级风险 未做 SNTP 时间同步导致证书有效期检查失败。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D02-new-028）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D02-new-028）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `openssl s_client -connect broker.example:8883 -servername brok…` 的退出码/摘要，再决定是否修改配置或代码。记录 D02-new-028：对象 MQTT 3.1.1/5 over TLS 联网与重连，方法模板库与版本管理，验收命令 `openssl s_client -connect broker.example:8883 -servername brok…`。
+2. **输入证据与上下文。** 把 OASIS MQTT 3.1.1 规范的适用版本、章节与本地 `openssl s_client -connect broker.example:8883 -servername brok…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 template-lib-mqtt-tls，来源锚点 OASIS MQTT 3.1.1 规范，算例/预算种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897）。
+3. **事实参数与口径。** 引用官方来源 OASIS MQTT 3.1.1 规范时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D02-new-028：明文 1883、TLS 8883；Keep Alive 0–65535 s 常用 60 s；MQTT 3.1.1 Remaining Length 1–4 字节最大 268,435,455；MQTT 5 增加…；寄存器/字段固定头 byte1：type(7–4)+flags(3–0)；PUBLISH flags DUP(bit3)/QoS(bit2–1)/RETAIN(bit0)；CONNACK 3.1.1 返回码 0x00–0x05；MQTT 5 Reason Code…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D02-new-028：先执行 `openssl s_client -connect broker.example:8883 -servername brok…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖把验证有效的提示词/检查表沉淀为模板并编号。与异常路径；保留 `openssl s_client -connect broker.example:8883 -servername brok…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D02-new-028）：把验证有效的提示词/检查表沉淀为模板并编号。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D02-new-028）：模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token；次级风险未做 SNTP 时间同步导致证书有效期检查失败。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D02-new-028）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D02-new-028）：下次重跑 `openssl s_client -connect broker.example:8883 -servername brok…`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D02-new-028）
 
-以下命令按 MQTT 3.1.1/5 over TLS 联网与重连 与 模板库与版本管理 的路径改写后执行，输出与版本需保存到证据目录（记录 D02-new-028）。
+以下命令按 MQTT 3.1.1/5 over TLS 联网与重连与模板库与版本管理的路径改写后执行，输出与版本需保存到证据目录（记录 D02-new-028）。
 
 ```bash
 openssl s_client -connect broker.example:8883 -servername broker.example -showcerts -tls1_2
@@ -123,8 +122,8 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 | 检查维度 1 | 「MQTT 3.1.1/5 over TLS…」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
 | 检查维度 2 | 「MQTT 3.1.1/5 over TLS…」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
 | 检查维度 3 | 「MQTT 3.1.1/5 over TLS…」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
-| 检查维度 4 | 「MQTT 3.1.1/5 over TLS…」核对：把验证有效的提示词/检查表沉淀为模板并编号。 | 是否满足「把验证有效的提示词/检查表沉淀为模板并编号。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D02-new-028） |
-| 检查维度 5 | 「MQTT 3.1.1/5 over TLS…」核对：抽取变量替换标记并写清必填项。 | 是否满足「抽取变量替换标记并写清必填项。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D02-new-028） |
+| 检查维度 4 | 「MQTT 3.1.1/5 over TLS…」核对：把验证有效的提示词/检查表沉淀为模板并编号。| 是否满足「把验证有效的提示词/检查表沉淀为模板并编号。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D02-new-028） |
+| 检查维度 5 | 「MQTT 3.1.1/5 over TLS…」核对：抽取变量替换标记并写清必填项。| 是否满足「抽取变量替换标记并写清必填项。」 | 命令 `openssl s_client -connect broker.example:888… | 通过 / 需复核（D02-new-028） |
 
 ## 资源与成本口径（D02-new-028）
 
@@ -138,11 +137,11 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 反模式提醒（D02-new-028）
 
-- **误区 1：** 把「模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-new-028）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D02-new-028）。
-- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范 的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连 匹配（D02-new-028）。 纠正：CA 证书未烧录或用错 SNI/域名（记录 D02-new-028）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未做 SNTP 时间同步导致证书有效期检查失败，必须保留失败输出与 diff（D02-new-028）。 纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D02-new-028）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897） 仅作口径说明，上板需仪器与环境记录（D02-new-028）。 纠正：模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token（记录 D02-new-028）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-new-028）。 纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D02-new-028）。
+- **误区 1：** 把「模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-new-028）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D02-new-028）。
+- **误区 2：** 未核对版本与来源就引用参数：OASIS MQTT 3.1.1 规范的适用版本/章节需与 MQTT 3.1.1/5 over TLS 联网与重连匹配（D02-new-028）。纠正：CA 证书未烧录或用错 SNI/域名（记录 D02-new-028）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未做 SNTP 时间同步导致证书有效期检查失败，必须保留失败输出与 diff（D02-new-028）。纠正：keepalive 过短且 PINGREQ 被阻塞（记录 D02-new-028）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4734 示例：帧长 62 B、CRC16=0x571E、RSSI -44 dBm、退避 16 s、输入约 854 token/输出约 534 token（示例单价折算 USD 0.000897） 仅作口径说明，上板需仪器与环境记录（D02-new-028）。纠正：模板复制后长期不更新，引用过期 SDK/价格；模板里硬编码了个人 token（记录 D02-new-028）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-new-028）。纠正：未做 SNTP 时间同步导致证书有效期检查失败（记录 D02-new-028）。
 
 ## 交付前自查（D02-new-028）
 
@@ -153,7 +152,7 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - [ ] 任务书含验收命令与禁止项（D02-new-028）
 - [ ] 上下文先给路径/时间窗再看全文（D02-new-028）
 - [ ] 已保存 `openssl s_client -connect broker.example:8883 -servername brok…` 的原始输出、退出码与版本/日期（2026-12-16…（D02-new-028）
-- [ ] 已核对 OASIS MQTT 3.1.1 规范 的适用版本/章节并标注来源（D02-new-028）
+- [ ] 已核对 OASIS MQTT 3.1.1 规范的适用版本/章节并标注来源（D02-new-028）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D02-new-028）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D02-new-028）
 
@@ -167,7 +166,7 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 来源与访问日期（D02-new-028）
 
-以下来源用于「MQTT 3.1.1/5 over TLS…」R05 口径核对（记录 D02-new-028），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」）。
+以下来源用于「MQTT 3.1.1/5 over TLS…」 口径核对（记录 D02-new-028），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「MQTT 3.1.1/5 over TLS 联网与重连项目如何做模板库与版本管理」）。
 
 - OASIS MQTT 3.1.1 规范：[https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-028）
 - OASIS MQTT 5.0 规范：[https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-028）
@@ -175,3 +174,7 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - ESP-IDF esp_tls 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/protocols/esp_tls.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-028）
 - mosquitto_sub 手册页：[https://mosquitto.org/man/mosquitto_sub-1.html](https://mosquitto.org/man/mosquitto_sub-1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-028）
 - RFC 8446 TLS 1.3：[https://www.rfc-editor.org/rfc/rfc8446.html](https://www.rfc-editor.org/rfc/rfc8446.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-028）
+
+---
+
+**上一篇**：[模板库与版本管理模板：BLE GATT/GAP 连接与通知调试任务单](./r05-027-template-lib-ble-gatt.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模板库与版本管理——面向LwIP/TCP的上下文与提示设计](./r05-029-template-lib-lwip-tcp.md)

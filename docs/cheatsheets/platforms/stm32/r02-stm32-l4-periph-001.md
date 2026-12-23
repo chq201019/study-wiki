@@ -1,18 +1,16 @@
 ---
-title: "STM32L4/L4+ 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32L476RGT6 · R02-001）"
-description: "STM32L4/L4+ 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER；适用 STM32L476RGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L4/L4+ 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32L476RGT6）"
+description: "STM32L4/L4+ 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER；适用 STM32L476RGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-l4"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L476RGT6 / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4/L4+ 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32L476RGT6 · R02-001）
+# STM32L4/L4+ 外设/寄存器速查表：TIMx PWM 通道 CCMR/CCR/CCER（STM32L476RGT6）
 
-> **适用型号/版本**：STM32L4/L4+（代表：STM32L476RGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32L4/L4+（代表：STM32L476RGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **中断优先级与并发 · TIMx PWM 通道 CCMR/CCR/CCER**：EXTI9_5 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（TIMx PWM 通道 CCMR/CCR/CCER）**：禁止把其他系列寄存器/位域套用到 STM32L4/L4+；TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 AF 编号错） 是「TIMx PWM 通道 CCMR/CCR/CCER」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **TIMx PWM 通道 CCMR/CCR/CCER｜调试观测与读回**：运用 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst、openocd -f interface/stlink.cfg -f target/stm32l4x.cfg 或调试器读回 GPIOA_IDR/ODR 与外设状态寄存器；结合 PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） 的实测波形/电平判断是设置故障还是电气故障。
-11. **TIMx PWM 通道 CCMR/CCR/CCER / 迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_OSPEEDR 等目标寄存器逐项测试。
-12. **来源与边界说明 · TIMx PWM 通道 CCMR/CCR/CCER**：核验日期 2026-12-16；依据 ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32L4/L4+ 系列 Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **TIMx PWM 通道 CCMR/CCR/CCER / 迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_OSPEEDR 等目标寄存器逐项测试。
+12. **来源与边界说明 · TIMx PWM 通道 CCMR/CCR/CCER**：核验日期 2026-12-16；依据 ST STM32L4 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32L4/L4+ 系列 Errata（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32L476RGT6 · R02-001
+/* STM32Cube STM32L4/L4+ HAL · STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x · STM32L476RGT6 · 
  * 主题: TIMx PWM 通道 CCMR/CCR/CCER | 焦点: GPIOA_IDR/ODR */
 #include "stm32l4xx_hal.h"
 void r02_gpio_init(void) {
@@ -81,7 +79,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32L4/L4+（STM32L476RGT6）的「TIMx PWM 通道 CCMR/CCR/CCER」时，把 GPIOA_IDR/ODR 作为入口、GPIOA_AFRL/AFRH 作为交叉比对项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32L4/L4+（STM32L476RGT6）的「TIMx PWM 通道 CCMR/CCR/CCER」时，把 GPIOA_IDR/ODR 作为入口、GPIOA_AFRL/AFRH 作为交叉比对项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「TIMx PWM 通道 CCMR/CCR/CCER」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32L476RGT6）：围绕「TIMx PWM 通道 CCMR/CCR/CCER」在 GPIOA_IDR/ODR 上搭建最小复验，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并比对 `GPIOA_OTYPER` 的读回值。
-- 任务 B：以 GPIOA_AFRL/AFRH 作交叉查验，对照 `TIM1_CR1` 与 `TIMx_CCx` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 GPIOA_AFRL/AFRH 作交叉查验，对照 `TIM1_CR1` 与 `TIMx_CCx` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「HardFault_Handler（FPU 上下文/栈溢出/非法访问）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32L476RGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32L476RGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32L4/L4+ | STM32L476RGT6
+#  复核命令单 | STM32L4/L4+ | STM32L476RGT6
 # 主题: TIMx PWM 通道 CCMR/CCR/CCER | 焦点: GPIOA_IDR/ODR
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-l4-periph-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l4-periph-002.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 错误码速查表：低功耗无法唤醒/电流偏高（STM32L476RGT6](./r02-stm32-l4-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 外设/寄存器速查表：高级定时器死区与刹车 BDTR（STM32L476V](./r02-stm32-l4-periph-002.md)

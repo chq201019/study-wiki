@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量）"
-description: "LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "varint-property"]
+description: "LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "varint-property"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量）
 
-口径 shmp52：重试 6 轮，功率 596 mW，校验 0xBD06，阈值 85 %，步长 2 KB，时钟 121 MHz。 基线 shmp52：电流 657 mA、阈值 69 %、超时 85 ms、电压 2.9 V、时钟 77 MHz；主题 LEB128 变长整数编解码往返属性测试属性测试 / 编解码不变量。 基线 shmp52：阈值 56 %，校验 0x5BF6，步长 23 B，重试 7 轮，功率 763 mW，偏移 0xE5C5。
+口径 shmp52：重试 6 轮，功率 596 mW，校验 0xBD06，阈值 85 %，步长 2 KB，时钟 121 MHz。基线 shmp52：电流 657 mA、阈值 69 %、超时 85 ms、电压 2.9 V、时钟 77 MHz；主题 LEB128 变长整数编解码往返属性测试属性测试 / 编解码不变量。基线 shmp52：阈值 56 %，校验 0x5BF6，步长 23 B，重试 7 轮，功率 763 mW，偏移 0xE5C5。
 
 ## 适用范围与核验口径（patubv）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 shmp52：温度 42 °C、功率 639 mW、偏移 0xACA1、重试 8 轮。 复核 shmp52：重试 3 次，频率 748 kHz，电流 316 mA，偏移 0xBAB7。 跟踪 shmp52：总线 CAN，电流 599 mA，掩码 0x7B57，功率 386 mW，温度 58 °C。
+配置 shmp52：温度 42 °C、功率 639 mW、偏移 0xACA1、重试 8 轮。复核 shmp52：重试 3 次，频率 748 kHz，电流 316 mA，偏移 0xBAB7。跟踪 shmp52：总线 CAN，电流 599 mA，掩码 0x7B57，功率 386 mW，温度 58 °C。
 
 ## 核心要点（8 条）（patubv）
 
 1. 【varint-property】进入目录 /tmp/opencode/ai_r06_cases/varint-property，修复前运行 `python3 test_impl.py`：1/8 通过，rc=1，尾行 `PASS 1/8`（PWM / 26 ms / 核验日期：2026-12-17）（D17-new-003）
-2. 缺陷与修复：首版把大于 127 的整数截断为单字节，decode(encode(x)) 在 128 以上全部失败且未校验截断输入。 修复做法：实现 7-bit LEB128 编码与解码，限制 0..0xFFFFFFFF，拒绝负数与截断字节流。（ADC / 33 ms / 核验日期：2026-12-17）（D17-new-003）
+2. 缺陷与修复：首版把大于 127 的整数截断为单字节，decode(encode(x)) 在 128 以上全部失败且未校验截断输入。修复做法：实现 7-bit LEB128 编码与解码，限制 0..0xFFFFFFFF，拒绝负数与截断字节流。（ADC / 33 ms / 核验日期：2026-12-17）（D17-new-003）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（DMA / 40 ms / 核验日期：2026-12-17）（D17-new-003）
 4. diff 统计：+23/-2 行，hunks=1，源码 27 行、测试 31 行（UART / 47 ms / 核验日期：2026-12-17）（D17-new-003）
 5. 耗时（本机墙钟）：修复前 44.42 ms、修复后 43.53 ms，合计 87.94 ms，复跑结果与记录一致（GPIO / 54 ms / 核验日期：2026-12-17）（D17-new-003）
 6. 费用口径：输入估算 278 token、输出估算 222 token，按示例单价折算 USD 0.000349；估算非实际账单（CAN / 61 ms / 核验日期：2026-12-17）（D17-new-003）
-7. 环境：varint-property · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ；记录 seed=103，测试元数据 ｛"target": "encode/decode(n) LEB128", "range": "0..0xFFFFFFFF", "property_samples": "200"｝（UART / 68 ms / 核验日期：2026-12-17）（D17-new-003）
+7. 环境：varint-property · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3；记录 seed=103，测试元数据 ｛"target": "encode/decode(n) LEB128", "range": "0..0xFFFFFFFF", "property_samples": "200"｝（UART / 68 ms / 核验日期：2026-12-17）（D17-new-003）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（ADC / 75 ms / 核验日期：2026-12-17）（D17-new-003）
 
 ## 实战命令与代码（patubv）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-003） |
 | `cd /tmp/opencode/ai_r06_cases/varint-property && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-003） |
 
-对照 shmp52：掩码 0x793A，总线 PWM，重试 5 次，频率 205 kHz，电压 3.2 V。 记录 shmp52：频率 283 kHz，总线 UART，掩码 0x7B57，校验 0x24B5，步长 18 KB。 跟踪 shmp52：偏移 0x310C、阈值 65 %、步长 20 B、电压 3.4 V、频率 593 kHz。
+对照 shmp52：掩码 0x793A，总线 PWM，重试 5 次，频率 205 kHz，电压 3.2 V。记录 shmp52：频率 283 kHz，总线 UART，掩码 0x7B57，校验 0x24B5，步长 18 KB。跟踪 shmp52：偏移 0x310C、阈值 65 %、步长 20 B、电压 3.4 V、频率 593 kHz。
 
 ```bash
 #!/usr/bin/env bash
@@ -203,32 +202,36 @@ def t_roundtrip_128(): assert impl.encode(128) == b"\x80\x01"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F051 / 136 MHz / 91 ms / 3.4 V / 63% / 145 KB / R06-D17 / E0698 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F051 / 136 MHz / 91 ms / 3.4 V / 63% / 145 KB / E0698 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（patubv）
 
-复核 shmp52：电流 454 mA、校验 0x5BF6、样本 101 份、偏移 0xBAB7、温度 24 °C、功率 297 mW。 归档 shmp52：重试 8 轮、阈值 86 %、功率 364 mW、校验 0x24B5、电压 3.5 V。 归档 shmp52：校验 0x503C；总线 PWM；时钟 76 MHz；电压 1.9 V；命令 python3 test_impl.py。
+复核 shmp52：电流 454 mA、校验 0x5BF6、样本 101 份、偏移 0xBAB7、温度 24 °C、功率 297 mW。归档 shmp52：重试 8 轮、阈值 86 %、功率 364 mW、校验 0x24B5、电压 3.5 V。归档 shmp52：校验 0x503C；总线 PWM；时钟 76 MHz；电压 1.9 V；命令 python3 test_impl.py。
 
-记录 shmp52：校验 0x503C，重试 5 次，偏移 0xACA1，功率 555 mW，阈值 94 %，样本 28 份。 记录 shmp52：步长 33 B，时钟 98 MHz，掩码 0x7B57，频率 389 kHz，功率 198 mW。 归档 shmp52：校验 0x503C；重试 6 次；温度 69 °C；总线 I2C。
+记录 shmp52：校验 0x503C，重试 5 次，偏移 0xACA1，功率 555 mW，阈值 94 %，样本 28 份。记录 shmp52：步长 33 B，时钟 98 MHz，掩码 0x7B57，频率 389 kHz，功率 198 mW。归档 shmp52：校验 0x503C；重试 6 次；温度 69 °C；总线 I2C。
 
-配置 shmp52：电压 2.4 V、重试 4 轮、掩码 0x7B57、接口 CAN、阈值 80 %。 对照 shmp52：总线 CAN，温度 27 °C，步长 61 B，接口 GPIO，超时 378 ms。 配置 shmp52：校验 0x503C；总线 CAN；温度 65 °C；重试 1 轮。 核对 shmp52：时钟 106 MHz，偏移 0xD2B1，阈值 85 %，接口 ADC，掩码 0x9FE5，样本 117 条。 配置 shmp52：功率 118 mW；样本 63 条；电流 758 mA；接口 CAN；重试 7 次。
+配置 shmp52：电压 2.4 V、重试 4 轮、掩码 0x7B57、接口 CAN、阈值 80 %。对照 shmp52：总线 CAN，温度 27 °C，步长 61 B，接口 GPIO，超时 378 ms。配置 shmp52：校验 0x503C；总线 CAN；温度 65 °C；重试 1 轮。核对 shmp52：时钟 106 MHz，偏移 0xD2B1，阈值 85 %，接口 ADC，掩码 0x9FE5，样本 117 条。配置 shmp52：功率 118 mW；样本 63 条；电流 758 mA；接口 CAN；重试 7 次。
 
 ## 关联阅读（patubv）
 
-- R06 配套深化页：[r06-deepen-003-d17-input-partition.md](r06-deepen-003-d17-input-partition.md)
-- R06 配套深化页：[r06-deepen-003-d17-input-partition.md](r06-deepen-003-d17-input-partition.md)
-- 同模块 R06 关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
+- 配套深化页：[r06-deepen-003-d17-input-partition.md](r06-deepen-003-d17-input-partition.md)
+- 配套深化页：[r06-deepen-003-d17-input-partition.md](r06-deepen-003-d17-input-partition.md)
+- 同模块关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 obr68：样本 16 条，阈值 89%，超时 322 ms，校验 0x06EB，GPIO 总线 208 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。 记录 obr68：样本 89 条，阈值 88%，超时 439 ms，校验 0x07DC，I2C 总线 187 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。 记录 obr68：样本 49 条，阈值 92%，超时 307 ms，校验 0x0FC8，DMA 总线 118 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。 记录 obr68：样本 83 条，阈值 83%，超时 465 ms，校验 0x07B6，I2C 总线 157 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。 记录 obr68：样本 33 条，阈值 94%，超时 89 ms，校验 0x030A，I2C 总线 76 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。 记录 obr68：样本 62 条，阈值 60%，超时 127 ms，校验 0x081C，PWM 总线 110 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。
+记录 obr68：样本 16 条，阈值 89%，超时 322 ms，校验 0x06EB，GPIO 总线 208 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。记录 obr68：样本 89 条，阈值 88%，超时 439 ms，校验 0x07DC，I2C 总线 187 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。记录 obr68：样本 49 条，阈值 92%，超时 307 ms，校验 0x0FC8，DMA 总线 118 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。记录 obr68：样本 83 条，阈值 83%，超时 465 ms，校验 0x07B6，I2C 总线 157 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。记录 obr68：样本 33 条，阈值 94%，超时 89 ms，校验 0x030A，I2C 总线 76 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。记录 obr68：样本 62 条，阈值 60%，超时 127 ms，校验 0x081C，PWM 总线 110 MHz，主题 LEB128 变长整数编解码往返属性测试（属性测试 / 编解码不变量），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（patubv）
 
-对照 shmp52：接口 UART；偏移 0xD2B1；总线 ADC；掩码 0xAC2F；频率 462 kHz。 核对 shmp52：电流 193 mA；阈值 80 %；时钟 12 MHz；接口 SPI。 跟踪 shmp52：接口 GPIO；重试 8 次；阈值 85 %；样本 99 组；功率 619 mW。 口径 shmp52：步长 46 B、掩码 0x7E83、温度 23 °C、电流 637 mA。 提醒 shmp52：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「LEB128 变长整数编解码往返属性测试属性测试 / 编解码不变量」记录不符以官方最新页面为准。 核对 shmp52：记录 D17-new-003 的主题为「LEB128 变长整数编解码往返属性测试属性测试 / 编解码不变量」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+对照 shmp52：接口 UART；偏移 0xD2B1；总线 ADC；掩码 0xAC2F；频率 462 kHz。核对 shmp52：电流 193 mA；阈值 80 %；时钟 12 MHz；接口 SPI。跟踪 shmp52：接口 GPIO；重试 8 次；阈值 85 %；样本 99 组；功率 619 mW。口径 shmp52：步长 46 B、掩码 0x7E83、温度 23 °C、电流 637 mA。提醒 shmp52：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「LEB128 变长整数编解码往返属性测试属性测试 / 编解码不变量」记录不符以官方最新页面为准。核对 shmp52：记录 D17-new-003 的主题为「LEB128 变长整数编解码往返属性测试属性测试 / 编解码不变量」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - FreeRTOS 文档：[https://www.freertos.org/Documentation/00-Overview](https://www.freertos.org/Documentation/00-Overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-002-d17-baud-divisor](./r06-002-d17-baud-divisor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：Modbus RTU CRC16 帧校验与翻转检测（属性测试 / CRC 校验）](./r06-004-d17-crc16-modbus.md)

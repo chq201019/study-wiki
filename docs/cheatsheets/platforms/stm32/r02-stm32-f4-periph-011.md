@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 外设/寄存器速查表：中断优先级与向量表配置（STM32F407VGT6 · R02-011）"
-description: "STM32F4 外设/寄存器速查表：中断优先级与向量表配置；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F4 外设/寄存器速查表：中断优先级与向量表配置（STM32F407VGT6）"
+description: "STM32F4 外设/寄存器速查表：中断优先级与向量表配置；适用 STM32F407VGT6 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f4"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32F407VGT6 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 外设/寄存器速查表：中断优先级与向量表配置（STM32F407VGT6 · R02-011）
+# STM32F4 外设/寄存器速查表：中断优先级与向量表配置（STM32F407VGT6）
 
-> **适用型号/版本**：STM32F4（代表：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-011
+> **适用型号/版本**：STM32F4（代表：STM32F407VGT6）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提 · 中断优先级与向量表设置**：实板复验重点 GPIOA_AFRL/AFRH 的外设时钟/复位是否已使能；openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设置顺序（焦点 GPIOA_AFRL/AFRH）（中断优先级与向量表设置）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 GPIOA_AFRL/AFRH 与 GPIOA_MODER 查明写入生效。
 8. **中断优先级与向量表设定｜中断优先级与并发**：EXTI0 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **中断优先级与向量表设置 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32F4；Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 是「中断优先级与向量表设置」高发异常；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **中断优先级与向量表设置 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32F4；Stop 唤醒后 HSE 未就绪导致 USART 波特率异常是「中断优先级与向量表设置」高发异常；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · 中断优先级与向量表设定**：运用 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler、arm-none-eabi-size build/firmware.elf 或调试器读回 GPIOA_AFRL/AFRH 与外设状态寄存器；结合 NRST/BOOT0 的实测波形/电平判断是设定故障还是电气故障。
-11. **迁移与兼容性比对（中断优先级与向量表设定）**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_IDR/ODR 等目标寄存器逐项复验。
+11. **迁移与兼容性比对（中断优先级与向量表设定）**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_IDR/ODR 等目标寄存器逐项复验。
 12. **中断优先级与向量表设置｜来源与边界说明**：核验日期 2026-12-16；参照 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F405xx/407xx Datasheet DS8626 Pin Definitions；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F407VGT6 · R02-011
+/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F407VGT6 · 
  * 主题: 中断优先级与向量表配置 | 焦点: GPIOA_AFRL/AFRH */
 #include "stm32f4xx_hal.h"
 void r02_pwm_init(void) {
@@ -82,35 +80,35 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F4 的「中断优先级与向量表设置」，先在实板或仿真中测试 GPIOA_AFRL/AFRH，再对照 GPIOA_MODER 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F4 的「中断优先级与向量表设置」，先在实板或仿真中测试 GPIOA_AFRL/AFRH，再对照 GPIOA_MODER 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - Stop 唤醒后 HSE 未就绪导致 USART 波特率异常。
 - HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）。
 - IWDG 复位（喂狗超时或 LSI 时钟偏差）。
-- 复现边界：R02-011 的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「中断优先级与向量表设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-011）
+## 实作任务单
 
 - 任务 A（STM32F407VGT6）：围绕「中断优先级与向量表设置」在 GPIOA_AFRL/AFRH 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并比对 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 GPIOA_MODER 作交叉复核，对照 `TIM1_CR1` 与 `EXTI3` 复核周期、触发沿与标志清除，记录 R02-011 实测波形。
+- 任务 B：以 GPIOA_MODER 作交叉复核，对照 `TIM1_CR1` 与 `EXTI3` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）」边界场景，按本页定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F407VGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-011｜核验人/日期：______。
+- 验收记录：型号 STM32F407VGT6｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-011 复核命令单 | STM32F4 | STM32F407VGT6
+#  复核命令单 | STM32F4 | STM32F407VGT6
 # 主题: 中断优先级与向量表配置 | 焦点: GPIOA_AFRL/AFRH
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg
-echo 'verify R02-011 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-011 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-012（同系列同表型）](./r02-stm32-f4-periph-012.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f4-periph-012.md)
+
+---
+
+**上一篇**：[STM32F4 外设/寄存器速查表：DMA 与 TIMx 更新/CC 事件联动（Discover](./r02-stm32-f4-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（STM32F405RGT](./r02-stm32-f4-periph-012.md)

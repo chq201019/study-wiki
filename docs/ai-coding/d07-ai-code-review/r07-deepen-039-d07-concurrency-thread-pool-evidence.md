@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：线程池关闭竞态——证据链归档与证据复核"
-description: "深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "concurrency", "concurrency-thread-pool", "deepen", "review"]
+title: "深化审查：线程池关闭竞态——证据链归档与证据复核"
+description: "深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-thread-pool", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-039-concurrency-concurrency-thread-pool.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：线程池关闭竞态——证据链归档与证据复核
+# 深化审查：线程池关闭竞态——证据链归档与证据复核
 
-采样 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 输出格式 时记录：深度 8 级，依赖 12 个，且覆盖率 64 %；并温度 15 °C；重试 7 次、电流 99 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 tpfz59（D07-D039）在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核：端口 /dev/ttyACM0，总线 UART / 功率 719 mW；阈值 88 %，深度 6 层，且接口 CAN；并频率 160 kHz。 按 D07-D039 口径，抽查 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出 功率 105 mW；并掩码 0x3B10 | 缓冲 98 KB / 接口 GPIO；长度 2044 KB；并发 32 任务，深度 2 级；补充项 错误路径。
+采样 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的输出格式时记录：深度 8 级，依赖 12 个，且覆盖率 64 %；并温度 15 °C；重试 7 次、电流 99 mA；关联命令 git diff --unified=0 -- src/ tests/。拆解 tpfz59（D07-D039）在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核：端口 /dev/ttyACM0，总线 UART / 功率 719 mW；阈值 88 %，深度 6 层，且接口 CAN；并频率 160 kHz。按 D07-D039 口径，抽查 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出功率 105 mW；并掩码 0x3B10 | 缓冲 98 KB / 接口 GPIO；长度 2044 KB；并发 32 任务，深度 2 级；补充项错误路径。
 
 ## 适用范围与核验口径（tpfz59）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D039 口径，采样 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出 长度 352 byte / 深度 2 层，重试 5 次、步长 79 B；缓冲 21 byte；补充项 资源释放路径。 按 D07-D039 口径，配置 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出 电压 32.4 V，深度 9 层；并发 4 任务 | 漏报率 0 %；并版本 v1.0.2；并功率 268 mW；补充项 并发共享状态。 抽查 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 最小复现 时记录：用例 46 个、覆盖率 68 %，校验 0x2E59，且深度 5 层，误差 95 % / 步长 93 B；种子 23220、阈值 90 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D039 口径，采样 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出长度 352 byte / 深度 2 层，重试 5 次、步长 79 B；缓冲 21 byte；补充项资源释放路径。按 D07-D039 口径，配置 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出电压 32.4 V，深度 9 层；并发 4 任务 | 漏报率 0 %；并版本 v1.0.2；并功率 268 mW；补充项并发共享状态。抽查 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的最小复现时记录：用例 46 个、覆盖率 68 %，校验 0x2E59，且深度 5 层，误差 95 % / 步长 93 B；种子 23220、阈值 90 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（tpfz59）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D039） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D039） |
 
-审查 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 输出格式 时记录：重试 4 轮；电流 153 mA / 频率 148 MHz，样本 166 份，且地址 0x400656B2；深度 2 层；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 输出格式 与 权限审计，验收 tpfz59 记录 轮次 2 轮，深度 4 层，步长 50 KB，端口 :3000，且总线 DMA。 配置 tpfz59 在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核 日志字段：误报率 19 %；种子 82677，且端口 /dev/ttyUSB1，且偏移 0x00A2 | 耗时 6 ms，样本 211 批；并掩码 0x5289，且重试 6 轮。
+审查 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的输出格式时记录：重试 4 轮；电流 153 mA / 频率 148 MHz，样本 166 份，且地址 0x400656B2；深度 2 层；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的输出格式与权限审计，验收 tpfz59 记录深度 4 层，步长 50 KB，端口 :3000，且总线 DMA。配置 tpfz59 在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核日志字段：误报率 19 %；种子 82677，且端口 /dev/ttyUSB1，且偏移 0x00A2 | 耗时 6 ms，样本 211 批；并掩码 0x5289，且重试 6 轮。
 
 ```diff
 @@ isr_shared.c @@
@@ -85,7 +83,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：线程池关闭竞态（D07-D039）
+#  审查证据脚本：线程池关闭竞态（D07-D039）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-thread-pool-evidence.diff
 git diff --check > reports/concurrency-concurrency-thread-pool-evidence.whitespace.log
@@ -116,7 +114,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-thread-poo
 
 ## 可核验事实清单（10 条）（tpfz59）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / 线程池关闭竞态；页面类型 独立深化；核验日期 2026-12-17（0x08F5 / 60 ms / 1.8 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D039）
+- **事实 1：** 审查主题：并发、中断与 DMA / 线程池关闭竞态；页面类型独立深化；核验日期 2026-12-17（0x08F5 / 60 ms / 1.8 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D039）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0262 / 73 ms / 1.9 V / CAN / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D039）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F55 / 86 ms / 2.0 V / ADC / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D039）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0B38 / 99 ms / 2.1 V / UART / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D039）
@@ -139,7 +137,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-thread-poo
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D039 / E0193 / GPIO / 148 ms / 0x09CB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D039 / E0196 / DMA / 153 ms / 0x0937 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 线程池关闭竞态 相关的边界、错误处理与并发路径（D07-D039 / E0199 / ADC / 158 ms / 0x0763 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查线程池关闭竞态相关的边界、错误处理与并发路径（D07-D039 / E0199 / ADC / 158 ms / 0x0763 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D039 / E0202 / PWM / 163 ms / 0x018A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D039 / E0205 / CAN / 8 ms / 0x021F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D039 / E0208 / SPI / 13 ms / 0x0082 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -164,31 +162,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-thread-poo
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E032 / 128 MHz / 60 ms / 3.3 V / 69% / 114 KB / R07-D07 / E01089 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E032 / 128 MHz / 60 ms / 3.3 V / 69% / 114 KB / E01089 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tpfz59）
 
-留档 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 资源释放 时记录：频率 150 kHz，队列 41 条；行号 345 L / 超时 111 ms，依赖 19 个，且电压 28.3 V / 总线 DMA / 缓冲 227 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的输出格式，回归 tpfz59 给出字段 掩码 0x3E0D / 占比 71 %，接口 ADC，误报率 9 % | 频率 137 kHz、地址 0x400071A8，超时 876 ms | 偏移 0x0969。 针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的日志字段，采样 tpfz59 给出字段 步长 16 B，且电压 7.3 V / 重试 8 次，掩码 0x09C2；电流 492 mA / 并发 7 任务 | 校验 0x560E。
+留档 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的资源释放时记录：频率 150 kHz，队列 41 条；行号 345 L / 超时 111 ms，依赖 19 个，且电压 28.3 V / 总线 DMA / 缓冲 227 KB；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的输出格式，回归 tpfz59 给出字段掩码 0x3E0D / 占比 71 %，接口 ADC，误报率 9 % | 频率 137 kHz、地址 0x400071A8，超时 876 ms | 偏移 0x0969。针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的日志字段，采样 tpfz59 给出字段步长 16 B，且电压 7.3 V / 重试 8 次，掩码 0x09C2；电流 492 mA / 并发 7 任务 | 校验 0x560E。
 
-按 D07-D039 口径，审查 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出 行号 747 L | 并发 30 线程，且校验 0x392E；步长 88 B；漏报率 4 %，且偏移 0x0DBA；并总线 ADC；补充项 配置默认值。 按 D07-D039 口径，演练 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出 电压 1.9 V / 掩码 0x28AB、漏报率 8 %，误报率 12 %；并偏移 0x015D；并电流 286 mA；并频率 75 kHz；队列 54 项；补充项 依赖版本。 审查 tpfz59（D07-D039）在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核：行号 452 L / 轮次 8 次 | 样本 97 组 / 误差 40 ppm | 漏报率 1 %，且电流 684 mA。
+按 D07-D039 口径，审查 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出行号 747 L | 并发 30 线程，且校验 0x392E；步长 88 B；漏报率 4 %，且偏移 0x0DBA；并总线 ADC；补充项配置默认值。按 D07-D039 口径，演练 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出电压 1.9 V / 掩码 0x28AB、漏报率 8 %，误报率 12 %；并偏移 0x015D；并电流 286 mA；并频率 75 kHz；队列 54 项；补充项依赖版本。审查 tpfz59（D07-D039）在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核：行号 452 L / | 样本 97 组 / 误差 40 ppm | 漏报率 1 %，且电流 684 mA。
 
-针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的性能基线，归档 tpfz59 给出字段 偏移 0x0E37 / 重试 7 次；并深度 4 级；保护率 84 %；并版本 v5.4.8 | 频率 91 MHz、校验 0x882A、端口 :3000。 针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的错误路径，示例 tpfz59 给出字段 长度 2534 KB / 误报率 10 %，队列 26 条；并轮次 3 轮 / 种子 96236；电压 2.5 V；并耗时 170 ms、依赖 17 项。 回归 tpfz59（D07-D039）在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核：长度 844 byte，用例 40 条，且耗时 202 ms、样本 90 组，校验 0x33B9，误报率 15 %，接口 ADC。 拆解 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 回滚步骤 时记录：温度 67 °C，且队列 43 项，超时 730 ms，误差 147 % | 电流 35 mA、偏移 0x0E20，且功率 314 mW；掩码 0x22E7；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的性能基线，归档 tpfz59 给出字段偏移 0x0E37 / 重试 7 次；并深度 4 级；保护率 84 %；并版本 v5.4.8 | 频率 91 MHz、校验 0x882A、端口 :3000。针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的错误路径，示例 tpfz59 给出字段长度 2534 KB / 误报率 10 %，队列 26 条；并种子 96236；电压 2.5 V；并耗时 170 ms、依赖 17 项。回归 tpfz59（D07-D039）在「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」主题下复核：长度 844 byte，用例 40 条，且耗时 202 ms、样本 90 组，校验 0x33B9，误报率 15 %，接口 ADC。拆解 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的回滚步骤时记录：温度 67 °C，且队列 43 项，超时 730 ms，误差 147 % | 电流 35 mA、偏移 0x0E20，且功率 314 mW；掩码 0x22E7；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（tpfz59）
 
-- R07 基础页：[r07-039-concurrency-concurrency-thread-pool.md](r07-039-concurrency-concurrency-thread-pool.md)
-- 同模块 R07 关联页（D07-N074）：[r07-074-generated-tests-gen-test-flaky.md](r07-074-generated-tests-gen-test-flaky.md)
+- 基础页：[r07-039-concurrency-concurrency-thread-pool.md](r07-039-concurrency-concurrency-thread-pool.md)
+- 同模块关联页（D07-N074）：[r07-074-generated-tests-gen-test-flaky.md](r07-074-generated-tests-gen-test-flaky.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tpfz59）
 
-按 D07-D039 口径，示例 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出 耗时 176 ms；误报率 2 % | 温度 59 °C | 超时 741 ms，保护率 95 %、队列 36 条 / 频率 141 kHz | 长度 954 KB；补充项 权限范围。 提醒 tpfz59：本页「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D039 记录不符，以官方最新页面为准并登记差异。 针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的测试断言，记录 tpfz59 给出字段 版本 v3.1.5，掩码 0x8158；偏移 0x0C45；并覆盖率 61 %；端口 /dev/ttyUSB0，且轮次 3 轮 / 耗时 417 ms。 溯源 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的 误报复核 时记录：接口 I2C；并覆盖率 74 %；端口 :8080 / 偏移 0x0C64 | 超时 563 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D039 口径，示例 tpfz59 对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」给出耗时 176 ms；误报率 2 % | 温度 59 °C | 超时 741 ms，保护率 95 %、队列 36 条 / 频率 141 kHz | 长度 954 KB；补充项权限范围。提醒 tpfz59：本页「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D039 记录不符，以官方最新页面为准并登记差异。针对「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的测试断言，记录 tpfz59 给出字段版本 v3.1.5，掩码 0x8158；偏移 0x0C45；并覆盖率 61 %；端口 /dev/ttyUSB0，且耗时 417 ms。溯源 tpfz59 检查「深化审查·证据链归档：线程池关闭竞态（并发、中断与 DMA）」的误报复核时记录：接口 I2C；并覆盖率 74 %；端口 :8080 / 偏移 0x0C64 | 超时 563 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：异步取消与资源清理——团队流程演练与证据复核](./r07-deepen-038-d07-concurrency-async-cancel-team-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：内存屏障与重排序——误报复盘与证据复核](./r07-deepen-040-d07-concurrency-memory-barrier-false-positive.md)

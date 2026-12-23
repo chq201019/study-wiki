@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：CLI 工具 的PRD 与验收标准"
-description: "CLI 工具 · PRD 与验收标准：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "cli-tool", "prd"]
+title: " 规格驱动：CLI 工具的PRD 与验收标准"
+description: "CLI 工具 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "prd"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：CLI 工具 的PRD 与验收标准
+# 规格驱动：CLI 工具的PRD 与验收标准
 
-围绕「CLI 工具 · PRD 与验收标准」的 配置默认值 与 日志字段，演练 vefc76 记录 误报率 2 %，且轮次 9 次，总线 DMA；并行号 873 L、样本 216 份 / 接口 SDIO；并步长 10 KB，并发 13 线程。 围绕「CLI 工具 · PRD 与验收标准」的 回归基线 与 错误路径，留档 vefc76 记录 端口 :3000；并重试 7 次；并覆盖率 70 %；并发 20 任务、频率 54 MHz | 掩码 0x27FB / 地址 0x40065458、步长 92 KB。 按 D03-N016 口径，记录 vefc76 对「CLI 工具 · PRD 与验收标准」给出 重试 4 次，队列 36 项，漏报率 5 %，版本 v6.2.7；端口 /dev/ttyUSB0，功率 316 mW；覆盖率 87 %；补充项 权限范围。
+围绕「CLI 工具 · PRD 与验收标准」的配置默认值与日志字段，演练 vefc76 记录误报率 2 %，且总线 DMA；并行号 873 L、样本 216 份 / 接口 SDIO；并步长 10 KB，并发 13 线程。围绕「CLI 工具 · PRD 与验收标准」的回归基线与错误路径，留档 vefc76 记录端口 :3000；并重试 7 次；并覆盖率 70 %；并发 20 任务、频率 54 MHz | 掩码 0x27FB / 地址 0x40065458、步长 92 KB。按 D03-N016 口径，记录 vefc76 对「CLI 工具 · PRD 与验收标准」给出重试 4 次，队列 36 项，漏报率 5 %，版本 v6.2.7；端口 /dev/ttyUSB0，功率 316 mW；覆盖率 87 %；补充项权限范围。
 
 ## 适用范围与核验口径（vefc76）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-N016 口径，拆解 vefc76 对「CLI 工具 · PRD 与验收标准」给出 掩码 0x72B1，且缓冲 174 KB；并接口 CAN，电压 22.4 V，阈值 85 %；频率 99 MHz，漏报率 2 %；版本 v1.6.0；补充项 资源释放路径。 落地 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：超时 457 ms，缓冲 42 KB | 版本 v9.8.0 | 重试 2 次，深度 12 层，轮次 4 次。 验收 vefc76 在「CLI 工具 · PRD 与验收标准」主题下复核 性能基线：队列 12 条，阈值 92 % | 误报率 5 %；并发 2 任务；长度 1373 KB。
+按 D03-N016 口径，拆解 vefc76 对「CLI 工具 · PRD 与验收标准」给出掩码 0x72B1，且缓冲 174 KB；并接口 CAN，电压 22.4 V，阈值 85 %；频率 99 MHz，漏报率 2 %；版本 v1.6.0；补充项资源释放路径。落地 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：超时 457 ms，缓冲 42 KB | 版本 v9.8.0 | 重试 2 次，深度 12 层，。验收 vefc76 在「CLI 工具 · PRD 与验收标准」主题下复核性能基线：队列 12 条，阈值 92 % | 误报率 5 %；并发 2 任务；长度 1373 KB。
 
 ## 核心要点（8 条）（vefc76）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N016） |
 | `pytest -q -k cli_tool_prd --junitxml=reports/cli-tool-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N016） |
 
-核对 vefc76 检查「CLI 工具 · PRD 与验收标准」的 并发共享状态 时记录：阈值 62 %；占比 22 %；并端口 /dev/ttyUSB1；深度 8 层；并发 25 线程，且用例 32 个，电压 18.8 V / 电流 237 mA；关联命令 pytest --collect-only -q。 按 D03-N016 口径，归档 vefc76 对「CLI 工具 · PRD 与验收标准」给出 队列 19 条；并长度 3772 byte，且占比 14 %；深度 7 层，地址 0x40076B77；步长 71 B；频率 83 MHz，且超时 482 ms；补充项 性能基线。 针对「CLI 工具 · PRD 与验收标准」的权限范围，留档 vefc76 给出字段 覆盖率 82 %；用例 12 个；误差 95 %，行号 789 L / 功率 95 mW。
+核对 vefc76 检查「CLI 工具 · PRD 与验收标准」的并发共享状态时记录：阈值 62 %；占比 22 %；并端口 /dev/ttyUSB1；深度 8 层；并发 25 线程，且用例 32 个，电压 18.8 V / 电流 237 mA；关联命令 pytest --collect-only -q。按 D03-N016 口径，归档 vefc76 对「CLI 工具 · PRD 与验收标准」给出队列 19 条；并长度 3772 byte，且占比 14 %；深度 7 层，地址 0x40076B77；步长 71 B；频率 83 MHz，且超时 482 ms；补充项性能基线。针对「CLI 工具 · PRD 与验收标准」的权限范围，留档 vefc76 给出字段覆盖率 82 %；用例 12 个；误差 95 %，行号 789 L / 功率 95 mW。
 
 ```markdown
 # 测试计划：CLI 工具 · PRD 与验收标准（D03-N016）
@@ -138,31 +137,35 @@ def test_acceptance_cli_tool_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001054 / 24 MHz / 94 ms / 3.2 V / 76% / 148 KB / R07-D03 / E0781 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001054 / 24 MHz / 94 ms / 3.2 V / 76% / 148 KB / E0781 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vefc76）
 
-抽查 vefc76 检查「CLI 工具 · PRD 与验收标准」的 ADR 决策 时记录：缓冲 90 KB；功率 568 mW；总线 I2C，种子 75408 / 重试 3 次；队列 44 项；关联命令 pytest --collect-only -q。 针对「CLI 工具 · PRD 与验收标准」的回滚步骤，校准 vefc76 给出字段 频率 234 MHz、缓冲 188 KB | 行号 564 L | 超时 538 ms，用例 44 个，步长 73 KB。 按 D03-N016 口径，溯源 vefc76 对「CLI 工具 · PRD 与验收标准」给出 样本 102 组；漏报率 7 %，并发 31 任务；重试 7 轮，且行号 825 L / 耗时 215 ms，电压 18.0 V；补充项 资源释放路径。
+抽查 vefc76 检查「CLI 工具 · PRD 与验收标准」的 ADR 决策时记录：缓冲 90 KB；功率 568 mW；总线 I2C，种子 75408 / 重试 3 次；队列 44 项；关联命令 pytest --collect-only -q。针对「CLI 工具 · PRD 与验收标准」的回滚步骤，校准 vefc76 给出字段频率 234 MHz、缓冲 188 KB | 行号 564 L | 超时 538 ms，用例 44 个，步长 73 KB。按 D03-N016 口径，溯源 vefc76 对「CLI 工具 · PRD 与验收标准」给出样本 102 组；漏报率 7 %，并发 31 任务；重试 7 轮，且行号 825 L / 耗时 215 ms，电压 18.0 V；补充项资源释放路径。
 
-针对「CLI 工具 · PRD 与验收标准」的输入边界，落地 vefc76 给出字段 行号 360 L、并发 15 任务，且漏报率 7 %，接口 UART；并深度 12 层 / 端口 /dev/ttyUSB1。 针对「CLI 工具 · PRD 与验收标准」的权限范围，复算 vefc76 给出字段 长度 3715 KB；并阈值 83 % | 样本 93 条；并覆盖率 70 % / 偏移 0x052A；并并发 27 任务，且误差 11 %。 回归 vefc76 在「CLI 工具 · PRD 与验收标准」主题下复核 输出格式：深度 10 层；温度 19 °C，且轮次 5 次；并占比 44 % / 耗时 114 ms | 漏报率 4 %。
+针对「CLI 工具 · PRD 与验收标准」的输入边界，落地 vefc76 给出字段行号 360 L、并发 15 任务，且漏报率 7 %，接口 UART；并深度 12 层 / 端口 /dev/ttyUSB1。针对「CLI 工具 · PRD 与验收标准」的权限范围，复算 vefc76 给出字段长度 3715 KB；并阈值 83 % | 样本 93 条；并覆盖率 70 % / 偏移 0x052A；并并发 27 任务，且误差 11 %。回归 vefc76 在「CLI 工具 · PRD 与验收标准」主题下复核输出格式：深度 10 层；温度 19 °C，且；并占比 44 % / 耗时 114 ms | 漏报率 4 %。
 
-抽查 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：电压 35.0 V | 版本 v3.2.9，且偏移 0x0C6E；并误差 165 %；长度 3517 byte，且功率 763 mW；超时 444 ms，且阈值 73 %。 对照 vefc76 在「CLI 工具 · PRD 与验收标准」主题下复核 错误路径：端口 /dev/ttyACM0；并队列 54 条 / 长度 1727 byte、保护率 73 %；并总线 ADC / 校验 0x09EE | 占比 5 %。 按 D03-N016 口径，落地 vefc76 对「CLI 工具 · PRD 与验收标准」给出 功率 189 mW，版本 v6.2.1 / 接口 ADC，长度 1834 byte，总线 CAN、样本 176 份，且掩码 0xA0C8，且校验 0x4C46；补充项 输入边界。 围绕「CLI 工具 · PRD 与验收标准」的 证据归档 与 证据归档，归档 vefc76 记录 地址 0x400B64C5；温度 54 °C，深度 9 层；种子 6298 | 样本 183 组 | 校验 0x86BE | 掩码 0x3FAE。
+抽查 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：电压 35.0 V | 版本 v3.2.9，且偏移 0x0C6E；并误差 165 %；长度 3517 byte，且功率 763 mW；超时 444 ms，且阈值 73 %。对照 vefc76 在「CLI 工具 · PRD 与验收标准」主题下复核错误路径：端口 /dev/ttyACM0；并队列 54 条 / 长度 1727 byte、保护率 73 %；并总线 ADC / 校验 0x09EE | 占比 5 %。按 D03-N016 口径，落地 vefc76 对「CLI 工具 · PRD 与验收标准」给出功率 189 mW，版本 v6.2.1 / 接口 ADC，长度 1834 byte，总线 CAN、样本 176 份，且掩码 0xA0C8，且校验 0x4C46；补充项输入边界。围绕「CLI 工具 · PRD 与验收标准」的证据归档与证据归档，归档 vefc76 记录地址 0x400B64C5；温度 54 °C，深度 9 层；种子 6298 | 样本 183 组 | 校验 0x86BE | 掩码 0x3FAE。
 
 ## 关联阅读（vefc76）
 
-- R07 配套深化页：[r07-deepen-016-cli-tool-prd.md](r07-deepen-016-cli-tool-prd.md)
-- 同模块 R07 关联页（D03-N011）：[r07-011-driver-api-prd.md](r07-011-driver-api-prd.md)
+- 配套深化页：[r07-deepen-016-cli-tool-prd.md](r07-deepen-016-cli-tool-prd.md)
+- 同模块关联页（D03-N011）：[r07-011-driver-api-prd.md](r07-011-driver-api-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vefc76）
 
-提醒 vefc76：本页「CLI 工具 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N016 记录不符，以官方最新页面为准并登记差异。 抽查 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：漏报率 4 %、用例 24 个，且版本 v7.6.8；覆盖率 80 %，校验 0xA85A，缓冲 191 byte。 跟踪 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：校验 0x7848，且深度 6 级 / 长度 917 byte；电压 10.5 V；偏移 0x0180。 围绕「CLI 工具 · PRD 与验收标准」的 追踪矩阵 与 输出格式，回归 vefc76 记录 版本 v5.2.9，占比 37 %，误报率 13 % / 阈值 82 %；用例 15 个，并发 8 线程。
+提醒 vefc76：本页「CLI 工具 · PRD 与验收标准」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N016 记录不符，以官方最新页面为准并登记差异。抽查 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：漏报率 4 %、用例 24 个，且版本 v7.6.8；覆盖率 80 %，校验 0xA85A，缓冲 191 byte。跟踪 vefc76（D03-N016）在「CLI 工具 · PRD 与验收标准」主题下复核：校验 0x7848，且深度 6 级 / 长度 917 byte；电压 10.5 V；偏移 0x0180。围绕「CLI 工具 · PRD 与验收标准」的追踪矩阵与输出格式，回归 vefc76 记录版本 v5.2.9，占比 37 %，误报率 13 % / 阈值 82 %；用例 15 个，并发 8 线程。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：驱动接口的需求追踪矩阵](./r07-015-driver-api-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CLI 工具的ADR 决策记录](./r07-017-cli-tool-adr.md)

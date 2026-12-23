@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：CI 回归门禁 的PRD 与验收标准——R06 失败案例、复现验证与清单"
-description: "CI 回归门禁 · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "ci", "prd", "deepen"]
+title: "深化：规格驱动：CI 回归门禁的PRD 与验收标准—— 失败案例、复现验证与清单"
+description: "CI 回归门禁 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-021-ci-prd.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：CI 回归门禁 的PRD 与验收标准——R06 失败案例、复现验证与清单
+# 规格驱动：CI 回归门禁的PRD 与验收标准—— 失败案例、复现验证与清单
 
-配置 bvnr03：重试 7 轮，超时 587 ms，阈值 77 %，功率 66 mW，接口 ADC，温度 56 °C。 样例 bvnr03：功率 382 mW，步长 25 KB，阈值 63 %，掩码 0x8CD6，校验 0xBAA4；主题 CI 回归门禁 · PRD 与验收标准。 配置 bvnr03：偏移 0xA3C7、掩码 0x8B28、总线 GPIO、频率 360 kHz。
+配置 bvnr03：重试 7 轮，超时 587 ms，阈值 77 %，功率 66 mW，接口 ADC，温度 56 °C。样例 bvnr03：功率 382 mW，步长 25 KB，阈值 63 %，掩码 0x8CD6，校验 0xBAA4；主题 CI 回归门禁 · PRD 与验收标准。配置 bvnr03：偏移 0xA3C7、掩码 0x8B28、总线 GPIO、频率 360 kHz。
 
 ## 适用范围与核验口径（sjtczc）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 bvnr03：阈值 90 %、掩码 0x8B28、重试 4 轮、步长 48 KB、电压 2.6 V、校验 0x80A1。 配置 bvnr03：接口 GPIO；总线 GPIO；温度 22 °C；掩码 0x8CD6；步长 53 KB。 验收 bvnr03：温度 94 °C，重试 2 轮，超时 349 ms，频率 417 kHz。
+样例 bvnr03：阈值 90 %、掩码 0x8B28、重试 4 轮、步长 48 KB、电压 2.6 V、校验 0x80A1。配置 bvnr03：接口 GPIO；总线 GPIO；温度 22 °C；掩码 0x8CD6；步长 53 KB。验收 bvnr03：温度 94 °C，重试 2 轮，超时 349 ms，频率 417 kHz。
 
 ## 核心要点（8 条）（sjtczc）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-021） |
 | `pytest -q -k ci_prd --junitxml=reports/ci-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-021） |
 
-验收 bvnr03：超时 456 ms，样本 108 条，时钟 161 MHz，总线 UART。 配置 bvnr03：偏移 0xA3C7、时钟 28 MHz、超时 461 ms、阈值 56 %、接口 UART。 配置 bvnr03：电压 2.1 V，校验 0x8CF2，步长 47 KB，时钟 199 MHz。
+验收 bvnr03：超时 456 ms，样本 108 条，时钟 161 MHz，总线 UART。配置 bvnr03：偏移 0xA3C7、时钟 28 MHz、超时 461 ms、阈值 56 %、接口 UART。配置 bvnr03：电压 2.1 V，校验 0x8CF2，步长 47 KB，时钟 199 MHz。
 
 ```markdown
 # 测试计划：CI 回归门禁 · PRD 与验收标准（D03-deepen-021）
@@ -141,27 +139,31 @@ def test_acceptance_ci_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F03E / 136 MHz / 72 ms / 3.4 V / 93% / 126 KB / R06-D03 / E0588 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F03E / 136 MHz / 72 ms / 3.4 V / 93% / 126 KB / E0588 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sjtczc）
 
-对照 bvnr03：频率 222 kHz；电压 1.9 V；步长 6 KB；总线 ADC。 对照 bvnr03：步长 63 KB，偏移 0x45CC，温度 29 °C，超时 548 ms，掩码 0x2763。 对照 bvnr03：温度 59 °C，阈值 70 %，步长 63 B，频率 332 kHz，掩码 0x2763；命令 pytest --collect-only -q。
+对照 bvnr03：频率 222 kHz；电压 1.9 V；步长 6 KB；总线 ADC。对照 bvnr03：步长 63 KB，偏移 0x45CC，温度 29 °C，超时 548 ms，掩码 0x2763。对照 bvnr03：温度 59 °C，阈值 70 %，步长 63 B，频率 332 kHz，掩码 0x2763；命令 pytest --collect-only -q。
 
-示例 bvnr03：时钟 63 MHz；掩码 0x8B28；电流 829 mA；总线 CAN；功率 825 mW。 归档 bvnr03：偏移 0xA3C7、校验 0x8CF2、阈值 91 %、总线 I2C、时钟 227 MHz。 验收 bvnr03：样本 60 组，电流 253 mA，步长 62 KB，超时 443 ms，校验 0xBAA4，总线 SPI。
+示例 bvnr03：时钟 63 MHz；掩码 0x8B28；电流 829 mA；总线 CAN；功率 825 mW。归档 bvnr03：偏移 0xA3C7、校验 0x8CF2、阈值 91 %、总线 I2C、时钟 227 MHz。验收 bvnr03：样本 60 组，电流 253 mA，步长 62 KB，超时 443 ms，校验 0xBAA4，总线 SPI。
 
-验收 bvnr03：频率 668 kHz，偏移 0x45CC，温度 16 °C，电流 42 mA，重试 3 次。 对照 bvnr03：步长 16 B、接口 ADC、偏移 0x1D7C、校验 0xDDAD、总线 CAN。 基线 bvnr03：超时 84 ms、阈值 59 %、校验 0x3F8B、接口 I2C、步长 50 B、重试 5 轮。 验收 bvnr03：电压 2.2 V，电流 643 mA，接口 GPIO，校验 0xDDAD，重试 6 次，总线 SPI。 核对 bvnr03：接口 GPIO；阈值 64 %；总线 DMA；校验 0xDDAD；样本 15 组；重试 5 次。
+验收 bvnr03：频率 668 kHz，偏移 0x45CC，温度 16 °C，电流 42 mA，重试 3 次。对照 bvnr03：步长 16 B、接口 ADC、偏移 0x1D7C、校验 0xDDAD、总线 CAN。基线 bvnr03：超时 84 ms、阈值 59 %、校验 0x3F8B、接口 I2C、步长 50 B、重试 5 轮。验收 bvnr03：电压 2.2 V，电流 643 mA，接口 GPIO，校验 0xDDAD，重试 6 次，总线 SPI。核对 bvnr03：接口 GPIO；阈值 64 %；总线 DMA；校验 0xDDAD；样本 15 组；重试 5 次。
 
 ## 关联阅读（sjtczc）
 
-- R06 基础页：[r06-021-ci-prd.md](r06-021-ci-prd.md)
-- 同模块 R06 关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
+- 基础页：[r06-021-ci-prd.md](r06-021-ci-prd.md)
+- 同模块关联页（D03-new-005）：[r06-005-unit-test-plan.md](r06-005-unit-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sjtczc）
 
-口径 bvnr03：功率 160 mW，温度 94 °C，样本 32 条，总线 PWM。 复核 bvnr03：时钟 68 MHz；校验 0x8CF2；重试 3 轮；电流 724 mA；偏移 0x9FAC。 口径 bvnr03：样本 104 份、频率 648 kHz、重试 2 次、总线 CAN。 配置 bvnr03：时钟 118 MHz，样本 16 条，重试 1 轮，超时 499 ms，频率 562 kHz。 提醒 bvnr03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · PRD 与验收标准」记录不符以官方最新页面为准。 核对 bvnr03：记录 D03-deepen-021 的主题为「CI 回归门禁 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+口径 bvnr03：功率 160 mW，温度 94 °C，样本 32 条，总线 PWM。复核 bvnr03：时钟 68 MHz；校验 0x8CF2；重试 3 轮；电流 724 mA；偏移 0x9FAC。口径 bvnr03：样本 104 份、频率 648 kHz、重试 2 次、总线 CAN。配置 bvnr03：时钟 118 MHz，样本 16 条，重试 1 轮，超时 499 ms，频率 562 kHz。提醒 bvnr03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · PRD 与验收标准」记录不符以官方最新页面为准。核对 bvnr03：记录 D03-deepen-021 的主题为「CI 回归门禁 · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的测试计划与追踪—— 失败案例、复现验证与清单](./r06-deepen-020-hil-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的ADR 决策记录—— 失败案例、复现验证与清单](./r06-deepen-022-ci-adr.md)

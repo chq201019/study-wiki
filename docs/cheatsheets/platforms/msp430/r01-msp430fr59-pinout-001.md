@@ -1,15 +1,13 @@
 ---
-title: "MSP430FR59xx 引脚映射速查表：RST/NMI / TEST（MSP430FR5969 · R01-001）"
-description: "MSP430FR59xx 引脚映射速查表：RST/NMI / TEST；适用 MSP430FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430FR59xx 引脚映射速查表：RST/NMI / TEST（MSP430FR5969）"
+description: "MSP430FR59xx 引脚映射速查表：RST/NMI / TEST；适用 MSP430FR5969 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5969 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia"
@@ -20,9 +18,9 @@ sources:
   - "MSP430FR59xx Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# MSP430FR59xx 引脚映射速查表：RST/NMI / TEST（MSP430FR5969 · R01-001）
+# MSP430FR59xx 引脚映射速查表：RST/NMI / TEST（MSP430FR5969）
 
-> **适用型号/版本**：MSP430FR59xx（代表型号：MSP430FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430FR59xx（代表型号：MSP430FR5969）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,9 +33,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **RST/NMI / TEST**：复用/功能为 复位 / SBW 调试；电气与使用约束：SBW 两线；FRAM 型 MCU 复位后代码从 FRAM 启动。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **RST/NMI / TEST**：复用/功能为复位 / SBW 调试；电气与使用约束：SBW 两线；FRAM 型 MCU 复位后代码从 FRAM 启动。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **P3.0–P3.7**（GPIO / ADC12 / Timer / 比较器）：模拟输入 0–VREF；高阻信号源加缓冲；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **引脚分配与 strapping 检查（MSP430FR59xx）** 支持 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 MSP430FR5969；1.8–3.6V；GPIO 3.3V 逻辑；FRAM 写入无需擦除；按 TI MSP430FR5969 Datasheet SLAS704F, Pin Functions / FRAM / eUSCI / ADC12 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **引脚分配与 strapping 检查（MSP430FR59xx）** 支持上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；边界条件：适用 MSP430FR5969；1.8–3.6V；GPIO 3.3V 逻辑；FRAM 写入无需擦除；按 TI MSP430FR5969 Datasheet SLAS704F, Pin Functions / FRAM / eUSCI / ADC12 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **P1.0–P1.7**：复用/功能为 GPIO / eUSCI_A0/B0 / Timer_A / 外部中断；电气与使用约束：3.3V 逻辑；FR5969 LaunchPad 40-pin 排针引出，具体复用查 Pin Functions 表。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **Timer_A / Timer_B**（TA0CTL/CCR、TB0CTL/CCR）：多定时器 PWM/捕获；低功耗定时唤醒；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **USB / 通信** 支持 FR5969 无原生 USB（按型号）；需外接 USB-UART；边界条件：FR5994 等型号差异大；以具体型号数据手册为准；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430FR59xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430FR59xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-msp430fr59-pinout-004](./r01-msp430fr59-pinout-004.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 外设/寄存器速查表：GPIO（MSP430FR5969](./r01-msp430fr59-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 引脚映射速查表：电源与去耦（MSP430FR59xx）（MSP430F](./r01-msp430fr59-pinout-002.md)

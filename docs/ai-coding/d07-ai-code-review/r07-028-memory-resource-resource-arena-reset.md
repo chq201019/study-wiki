@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：内存资源与生命周期 的内存池与 arena 重置"
-description: "内存资源与生命周期：内存池与 arena 重置：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "memory-resource", "resource-arena-reset"]
+title: " 审查：内存资源与生命周期的内存池与 arena 重置"
+description: "内存资源与生命周期：内存池与 arena 重置：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-arena-reset"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：内存资源与生命周期 的内存池与 arena 重置
+# 审查：内存资源与生命周期的内存池与 arena 重置
 
-校准 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：偏移 0x0EE2；漏报率 4 %；并用例 10 条；并总线 CAN；地址 0x400B09B4，长度 2741 byte。 提醒 jihl19：本页「内存资源与生命周期：内存池与 arena 重置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N028 记录不符，以官方最新页面为准并登记差异。 复算 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 并发共享状态：功率 620 mW；队列 9 条 / 超时 169 ms / 步长 5 KB；误差 191 ppm，且地址 0x40091164 | 漏报率 7 %。
+校准 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：偏移 0x0EE2；漏报率 4 %；并用例 10 条；并总线 CAN；地址 0x400B09B4，长度 2741 byte。提醒 jihl19：本页「内存资源与生命周期：内存池与 arena 重置」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N028 记录不符，以官方最新页面为准并登记差异。复算 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核并发共享状态：功率 620 mW；队列 9 条 / 超时 169 ms / 步长 5 KB；误差 191 ppm，且地址 0x40091164 | 漏报率 7 %。
 
 ## 适用范围与核验口径（jihl19）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 jihl19 检查「内存资源与生命周期：内存池与 arena 重置」的 并发共享状态 时记录：误差 93 %、并发 28 线程；并保护率 89 %、步长 67 KB；温度 15 °C，掩码 0x94FA；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 输出格式：并发 19 线程；温度 48 °C，队列 62 条 / 频率 192 MHz，掩码 0x8848 | 总线 CAN，耗时 22 ms。 针对「内存资源与生命周期：内存池与 arena 重置」的证据归档，记录 jihl19 给出字段 并发 18 线程 | 保护率 98 %、种子 90213，且行号 762 L / 掩码 0x2908 / 依赖 2 个。
+样例 jihl19 检查「内存资源与生命周期：内存池与 arena 重置」的并发共享状态时记录：误差 93 %、并发 28 线程；并保护率 89 %、步长 67 KB；温度 15 °C，掩码 0x94FA；关联命令 git diff --unified=0 -- src/ tests/。记录 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核输出格式：并发 19 线程；温度 48 °C，队列 62 条 / 频率 192 MHz，掩码 0x8848 | 总线 CAN，耗时 22 ms。针对「内存资源与生命周期：内存池与 arena 重置」的证据归档，记录 jihl19 给出字段并发 18 线程 | 保护率 98 %、种子 90213，且行号 762 L / 掩码 0x2908 / 依赖 2 个。
 
 ## 核心要点（8 条）（jihl19）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N028） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N028） |
 
-留档 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 资源释放路径：耗时 6 ms，接口 SPI / 缓冲 24 byte / 超时 179 ms，地址 0x400A3B7A。 演练 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 并发共享状态：依赖 1 项 | 版本 v8.4.3，误报率 4 % / 步长 19 B；温度 13 °C、深度 9 级；漏报率 6 %；阈值 68 %。 演练 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 权限审计：种子 59929 / 耗时 316 ms；并超时 529 ms；行号 498 L；步长 13 B，轮次 7 次；漏报率 0 %；样本 63 份。
+留档 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核资源释放路径：耗时 6 ms，接口 SPI / 缓冲 24 byte / 超时 179 ms，地址 0x400A3B7A。演练 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核并发共享状态：依赖 1 项 | 版本 v8.4.3，误报率 4 % / 步长 19 B；温度 13 °C、深度 9 级；漏报率 6 %；阈值 68 %。演练 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核权限审计：种子 59929 / 耗时 316 ms；并超时 529 ms；行号 498 L；步长 13 B，；漏报率 0 %；样本 63 份。
 
 ```diff
 @@ resource.c @@
@@ -79,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：内存池与 arena 重置（D07-N028）
+#  审查证据脚本：内存池与 arena 重置（D07-N028）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-arena-reset.diff
 git diff --check > reports/memory-resource-resource-arena-reset.whitespace.log
@@ -110,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-arena-res
 
 ## 可核验事实清单（10 条）（jihl19）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 内存池与 arena 重置；页面类型 新写；核验日期 2026-12-17（0x0736 / 194 ms / 3.2 V / I2C / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N028）
+- **事实 1：** 审查主题：内存资源与生命周期 / 内存池与 arena 重置；页面类型新写；核验日期 2026-12-17（0x0736 / 194 ms / 3.2 V / I2C / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N028）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x087A / 207 ms / 3.3 V / CAN / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N028）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x039A / 220 ms / 3.4 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N028）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0C25 / 233 ms / 3.5 V / SPI / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N028）
@@ -133,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-arena-res
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N028 / E0189 / GPIO / 42 ms / 0x0B50 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N028 / E0192 / DMA / 47 ms / 0x0A34 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 内存池与 arena 重置 相关的边界、错误处理与并发路径（D07-N028 / E0195 / ADC / 52 ms / 0x018E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查内存池与 arena 重置相关的边界、错误处理与并发路径（D07-N028 / E0195 / ADC / 52 ms / 0x018E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N028 / E0198 / PWM / 57 ms / 0x0307 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N028 / E0201 / CAN / 62 ms / 0x0B81 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N028 / E0204 / SPI / 67 ms / 0x06C0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-arena-res
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080F2 / 80 MHz / 252 ms / 3.1 V / 94% / 306 KB / R07-D07 / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080F2 / 80 MHz / 252 ms / 3.1 V / 94% / 306 KB / E01044 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jihl19）
 
-跟踪 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 测试断言：占比 65 %、漏报率 7 % / 样本 100 条、端口 /dev/ttyUSB0，且保护率 70 %；误差 116 ppm，校验 0x1B3D；电流 441 mA。 记录 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 回滚步骤：端口 :3000；并发 25 任务 | 依赖 20 个，且轮次 2 轮 | 超时 112 ms；误报率 13 %。 落地 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：温度 59 °C；并队列 53 项 | 用例 41 个 / 长度 2532 KB；总线 ADC，且频率 167 kHz，功率 159 mW，步长 22 B。
+跟踪 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核测试断言：占比 65 %、漏报率 7 % / 样本 100 条、端口 /dev/ttyUSB0，且保护率 70 %；误差 116 ppm，校验 0x1B3D；电流 441 mA。记录 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核回滚步骤：端口 :3000；并发 25 任务 | 依赖 20 个，且| 超时 112 ms；误报率 13 %。落地 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：温度 59 °C；并队列 53 项 | 用例 41 个 / 长度 2532 KB；总线 ADC，且频率 167 kHz，功率 159 mW，步长 22 B。
 
-留档 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：缓冲 39 byte；深度 6 层；种子 99644；并电压 8.9 V；并校验 0xCCDF / 误报率 7 %、队列 19 条。 样例 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：用例 14 个；版本 v5.4.1 / 深度 7 层；并长度 3075 byte，行号 723 L，重试 3 次，漏报率 9 % / 覆盖率 63 %。 按 D07-N028 口径，复核 jihl19 对「内存资源与生命周期：内存池与 arena 重置」给出 用例 19 个；并保护率 78 %，超时 78 ms、掩码 0x8CF0、频率 114 kHz；补充项 测试断言。
+留档 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：缓冲 39 byte；深度 6 层；种子 99644；并电压 8.9 V；并校验 0xCCDF / 误报率 7 %、队列 19 条。样例 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：用例 14 个；版本 v5.4.1 / 深度 7 层；并长度 3075 byte，行号 723 L，重试 3 次，漏报率 9 % / 覆盖率 63 %。按 D07-N028 口径，复核 jihl19 对「内存资源与生命周期：内存池与 arena 重置」给出用例 19 个；并保护率 78 %，超时 78 ms、掩码 0x8CF0、频率 114 kHz；补充项测试断言。
 
-留档 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 回滚步骤：功率 299 mW；电压 12.1 V；并轮次 5 次，且掩码 0xC1F3；并样本 39 组；并重试 7 轮、接口 CAN。 针对「内存资源与生命周期：内存池与 arena 重置」的日志字段，对照 jihl19 给出字段 耗时 387 ms；队列 20 条 / 并发 16 线程、版本 v5.9.1，且地址 0x4002EBEE，长度 3413 byte，接口 USB。 验收 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 回滚步骤：端口 /dev/ttyUSB0，且耗时 40 ms | 总线 SPI，且队列 7 项、重试 8 次、样本 209 组。 口径 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 错误路径：超时 536 ms、功率 890 mW | 电流 838 mA；并占比 48 %，掩码 0x8CAE；漏报率 7 % | 覆盖率 62 %，且耗时 138 ms。
+留档 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核回滚步骤：功率 299 mW；电压 12.1 V；并且掩码 0xC1F3；并样本 39 组；并重试 7 轮、接口 CAN。针对「内存资源与生命周期：内存池与 arena 重置」的日志字段，对照 jihl19 给出字段耗时 387 ms；队列 20 条 / 并发 16 线程、版本 v5.9.1，且地址 0x4002EBEE，长度 3413 byte，接口 USB。验收 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核回滚步骤：端口 /dev/ttyUSB0，且耗时 40 ms | 总线 SPI，且队列 7 项、重试 8 次、样本 209 组。口径 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核错误路径：超时 536 ms、功率 890 mW | 电流 838 mA；并占比 48 %，掩码 0x8CAE；漏报率 7 % | 覆盖率 62 %，且耗时 138 ms。
 
 ## 关联阅读（jihl19）
 
-- R07 配套深化页：[r07-deepen-028-d07-resource-arena-reset-missed-case.md](r07-deepen-028-d07-resource-arena-reset-missed-case.md)
-- 同模块 R07 关联页（D07-N040）：[r07-040-concurrency-concurrency-memory-barrier.md](r07-040-concurrency-concurrency-memory-barrier.md)
+- 配套深化页：[r07-deepen-028-d07-resource-arena-reset-missed-case.md](r07-deepen-028-d07-resource-arena-reset-missed-case.md)
+- 同模块关联页（D07-N040）：[r07-040-concurrency-concurrency-memory-barrier.md](r07-040-concurrency-concurrency-memory-barrier.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jihl19）
 
-口径 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：接口 CAN；样本 185 组；用例 25 条；重试 2 次，深度 10 级 | 超时 508 ms，且依赖 19 项 / 校验 0x0450。 针对「内存资源与生命周期：内存池与 arena 重置」的配置默认值，校准 jihl19 给出字段 队列 8 条 | 电流 402 mA；并并发 20 任务 / 误差 39 ppm、接口 UART，且深度 6 层。 按 D07-N028 口径，标注 jihl19 对「内存资源与生命周期：内存池与 arena 重置」给出 地址 0x400C20E0；电流 29 mA，依赖 24 个，缓冲 221 KB | 重试 7 次；并误差 18 ppm；并长度 2427 byte；补充项 输入边界。 核对 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核 并发共享状态：电压 15.9 V / 掩码 0x3FE7；深度 8 级；缓冲 34 KB / 步长 64 KB、占比 54 %；重试 8 轮。
+口径 jihl19（D07-N028）在「内存资源与生命周期：内存池与 arena 重置」主题下复核：接口 CAN；样本 185 组；用例 25 条；重试 2 次，深度 10 级 | 超时 508 ms，且依赖 19 项 / 校验 0x0450。针对「内存资源与生命周期：内存池与 arena 重置」的配置默认值，校准 jihl19 给出字段队列 8 条 | 电流 402 mA；并并发 20 任务 / 误差 39 ppm、接口 UART，且深度 6 层。按 D07-N028 口径，标注 jihl19 对「内存资源与生命周期：内存池与 arena 重置」给出地址 0x400C20E0；电流 29 mA，依赖 24 个，缓冲 221 KB | 重试 7 次；并误差 18 ppm；并长度 2427 byte；补充项输入边界。核对 jihl19 在「内存资源与生命周期：内存池与 arena 重置」主题下复核并发共享状态：电压 15.9 V / 掩码 0x3FE7；深度 8 级；缓冲 34 KB / 步长 64 KB、占比 54 %；重试 8 轮。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的Rust 所有权与借用边界](./r07-027-memory-resource-resource-rust-ownership.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：内存资源与生命周期的锁在所有路径释放](./r07-029-memory-resource-resource-lock-release.md)

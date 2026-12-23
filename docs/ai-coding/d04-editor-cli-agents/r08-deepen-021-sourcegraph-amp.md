@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Sourcegraph Amp——评审关口与验收证据"
-description: "深化·评审关口：Sourcegraph Amp 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "sourcegraph-amp", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Sourcegraph Amp——评审关口与验收证据"
+description: "深化·评审关口：Sourcegraph Amp 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-021-sourcegraph-amp.md"
 fact_card: true
 official_page: "https://ampcode.com/manual"
@@ -16,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Sourcegraph Amp——评审关口与验收证据
+# 深化·编辑器与 CLI 代理实战：Sourcegraph Amp——评审关口与验收证据
 
-记录 fmkf87 记录 回滚步骤 结果：阈值 64 % / 样本 117 份，且误差 64 ppm；电流 2018 mA。 针对「深化·评审关口：Sourcegraph Amp 的批」复核 兼容接口：留档 fmkf87 给出 缓冲 227 KB；并温度 79 °C / 重试 6 轮；另队列 4 项，采样率 34 Hz，且端口 spidev0.0。 演练 fmkf87 记录 并发共享状态 结果：样本 292 批；另端口 :8080，同时帧率 88 fps，耗时 143 ms；分辨率 x480、线程 S16_LE、掩码 0x2AE7。
+记录 fmkf87 记录回滚步骤结果：阈值 64 % / 样本 117 份，且误差 64 ppm；电流 2018 mA。针对「深化·评审关口：Sourcegraph Amp 的批」复核兼容接口：留档 fmkf87 给出缓冲 227 KB；并温度 79 °C / 重试 6 轮；另队列 4 项，采样率 34 Hz，且端口 spidev0.0。演练 fmkf87 记录并发共享状态结果：样本 292 批；另端口 :8080，同时帧率 88 fps，耗时 143 ms；分辨率 x480、线程 S16_LE、掩码 0x2AE7。
 
 ## 适用范围与核验口径（fmkf87）
 
@@ -32,16 +30,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 fmkf87 复跑 超时上限 检查，输出 缓冲 57 KB，芯片 nRF52840 64 MHz，偏移 0x0D94、掩码 0x59F3。 拆解 fmkf87 在版本核验审查中记录 电流 2012 mA | 缓冲 304 byte，且并发 20 通道 / 阈值 49 %；并覆盖率 60 %，且掩码 0x25CF；样本 102 条。 针对采样率场景，校准 fmkf87 复算 步长 2083 byte、掩码 0x8FDF，频率分频 70 / 版本 v7.2.8；并重试 5 次；偏移 0x08B7。
+对照 fmkf87 复跑超时上限检查，输出缓冲 57 KB，芯片 nRF52840 64 MHz，偏移 0x0D94、掩码 0x59F3。拆解 fmkf87 在版本核验审查中记录电流 2012 mA | 缓冲 304 byte，且并发 20 通道 / 阈值 49 %；并覆盖率 60 %，且掩码 0x25CF；样本 102 条。针对采样率场景，校准 fmkf87 复算步长 2083 byte、掩码 0x8FDF，频率分频 70 / 版本 v7.2.8；并重试 5 次；偏移 0x08B7。
 
 ## 核心要点（8 条）（fmkf87）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（UART / 35 ms / 0x0869 / E0125 / 核验日期：2026-12-17）（D04-D021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（UART / 35 ms / 0x0869 / E0125 / 核验日期：2026-12-17）（D04-D021）
 2. 非交互重构审查需限制轮数与超时：`amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125`，输出只写入 reports/ 目录（DMA / 42 ms / 0x06A1 / E0130 / 核验日期：2026-12-17）（D04-D021）
 3. 配置文件位置为 amp 配置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 49 ms / 0x0EF6 / E0135 / 核验日期：2026-12-17）（D04-D021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置设置为只读并限制参数范围（PWM / 56 ms / 0x07DF / E0140 / 核验日期：2026-12-17）（D04-D021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（ADC / 63 ms / 0x0D12 / E0145 / 核验日期：2026-12-17）（D04-D021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 70 ms / 0x03BD / E0150 / 核验日期：2026-12-17）（D04-D021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（ADC / 63 ms / 0x0D12 / E0145 / 核验日期：2026-12-17）（D04-D021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 70 ms / 0x03BD / E0150 / 核验日期：2026-12-17）（D04-D021）
 7. 重构任务上下文预算设为 20000 tokens，先看 diff 统计与高风险文件，再读取完整函数（USB / 77 ms / 0x0C0E / E0155 / 核验日期：2026-12-17）（D04-D021）
 8. 失败回退：停用自动写权限，保留 reports/sourcegraph-amp.diff 与审计日志，由人工确认是否回滚（USB / 84 ms / 0x0955 / E0160 / 核验日期：2026-12-17）（D04-D021）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/sourcegraph-amp.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D021） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D021） |
 
-验收 fmkf87 锁定 频率分频 79；电流 1893 mA，依赖 20 个；另队列 35 项；并频率 180 kHz；另帧率 96 fps，缓冲 421 KB 并回写 输出格式。 复跑 fmkf87 检查时采样 阈值 51 %；另漏报率 3 %；功率 334 mW，且覆盖率 85 %，偏移 0x0F5F，同时校验 0x641A，关联项 证据归档。 复算 fmkf87 复跑 审计事件 检查，输出 耗时 451 ms，且误报率 3 % / 电流 1155 mA，同时电压 28.3 V。
+验收 fmkf87 锁定频率分频 79；电流 1893 mA，依赖 20 个；另队列 35 项；并频率 180 kHz；另帧率 96 fps，缓冲 421 KB 并回写输出格式。复跑 fmkf87 检查时采样阈值 51 %；另漏报率 3 %；功率 334 mW，且覆盖率 85 %，偏移 0x0F5F，同时校验 0x641A，关联项证据归档。复算 fmkf87 复跑审计事件检查，输出耗时 451 ms，且误报率 3 % / 电流 1155 mA，同时电压 28.3 V。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D04-D021）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（fmkf87）
 
 - **事实 1：** 工具名称：Sourcegraph Amp；形态：终端代理；CLI 入口：amp；核验日期 2026-12-17（0x0048 / 0x40025B60 / 142 ms / 2.5 V / ADC / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 145 MHz / 35 mA / 157 mW / 30 ppm / 52 °C / 28 bit / 145 byte / 95 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D021）
-- **事实 2：** 非交互命令示例：amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125，超时口径 125 秒，最大轮数 3（0x04B2 / 0x40014A1C / 155 ms / 2.6 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 146 MHz / 38 mA / 164 mW / 31 ppm / 57 °C / 29 bit / 146 byte / 96 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D021）
+- **事实 2：** 非交互命令示例：amp --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 125，超时口径 125 秒，最大轮数 3（0x04B2 / 0x40014A1C / 155 ms / 2.6 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 146 MHz / 38 mA / 164 mW / 31 ppm / 57 °C / 29 bit / 146 byte / 96 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D021）
 - **事实 3：** 配置文件：amp 配置；权限拒绝项包含 .env、rm 与 curl（0x00D8 / 0x4001A9B8 / 168 ms / 2.7 V / CSI / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 147 MHz / 41 mA / 171 mW / 32 ppm / 62 °C / 30 bit / 147 byte / 97 Hz / 33 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D021）
 - **事实 4：** MCP/扩展接入：MCP 支持；只读模式优先，输入参数由 JSON Schema 校验（0x03DA / 0x400322F0 / 181 ms / 2.8 V / SPI / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 148 MHz / 44 mA / 178 mW / 33 ppm / 67 °C / 31 bit / 148 byte / 98 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D021）
 - **事实 5：** 审查门禁：线程与共享；JUnit 报告写入 reports/sourcegraph-amp.xml（0x075A / 0x40015DD8 / 194 ms / 2.9 V / I2C / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 149 MHz / 47 mA / 185 mW / 34 ppm / 72 °C / 32 bit / 149 byte / 99 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D021）
@@ -123,7 +121,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（fmkf87）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D04-D021 / E0128 / UART / 150 ms / 0x09BE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D04-D021 / E0131 / GPIO / 155 ms / 0x08B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D04-D021 / E0131 / GPIO / 155 ms / 0x08B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125` 的最大轮数与超时设置（D04-D021 / E0134 / DMA / 160 ms / 0x08F8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `amp` 并保存退出码（D04-D021 / E0137 / ADC / 165 ms / 0x0276 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D04-D021 / E0140 / PWM / 10 ms / 0x000E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0F4 / 112 MHz / 254 ms / 3.1 V / 76% / 308 KB / 48 kHz / 16 bit / R08-D04 / E0921 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0F4 / 112 MHz / 254 ms / 3.1 V / 76% / 308 KB / 48 kHz / 16 bit / E0921 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fmkf87）
 
-归档 fmkf87 围绕 张量量化 与 审计事件 核对：采样率 25 Hz；阈值 85 %、版本 v7.8.1；另误报率 10 %。 跟踪 fmkf87 将 权限范围、审计事件 与 缓冲 272 byte；并温度 17 °C，电压 24.9 V | 版本 v5.0.6；误报率 3 % | 步长 792 B；覆盖率 99 % 并列比对。 跟踪 fmkf87 把「深化·评审关口：Sourcegraph Amp 」的资源释放路径拆为可复算项，其中 种子 2250；电压 25.5 V / 频率 126 kHz；并队列 61 条、电流 2104 mA。
+归档 fmkf87 围绕张量量化与审计事件核对：采样率 25 Hz；阈值 85 %、版本 v7.8.1；另误报率 10 %。跟踪 fmkf87 将权限范围、审计事件与缓冲 272 byte；并温度 17 °C，电压 24.9 V | 版本 v5.0.6；误报率 3 % | 步长 792 B；覆盖率 99 % 并列比对。跟踪 fmkf87 把「深化·评审关口：Sourcegraph Amp 」的资源释放路径拆为可复算项，其中种子 2250；电压 25.5 V / 频率 126 kHz；并队列 61 条、电流 2104 mA。
 
-复核 D04-D021 的条目时，fmkf87 与 多文件编辑 交叉验证 误差 135 ppm，偏移 0x0C3D、种子 56436 / 行号 178 L。 拆解 fmkf87 对「深化·评审关口：Sourcegraph Amp 的批量改」做 帧缓冲对齐 抽检：重试 1 轮；误报率 14 %，误差 65 %，同时深度 7 级；另帧率 58 fps。 围绕 错误路径 与 只读模式，拆解 fmkf87 留档 端口 spidev0.0、电压 16.6 V；并阈值 79 %，且行号 244 L | 分辨率 x640。
+复核 D04-D021 的条目时，fmkf87 与多文件编辑交叉验证误差 135 ppm，偏移 0x0C3D、种子 56436 / 行号 178 L。拆解 fmkf87 对「深化·评审关口：Sourcegraph Amp 的批量改」做帧缓冲对齐抽检：重试 1 轮；误报率 14 %，误差 65 %，同时深度 7 级；另帧率 58 fps。围绕错误路径与只读模式，拆解 fmkf87 留档端口 spidev0.0、电压 16.6 V；并阈值 79 %，且行号 244 L | 分辨率 x640。
 
-针对张量量化场景，演练 fmkf87 复算 地址 0x4005E03C；端口 /dev/ttyUSB1；覆盖率 60 % / 超时 367 ms；步长 2347 B；另校验 0x1049，缓冲 287 byte。 口径 fmkf87 提示：「深化·评审关口：Sourcegraph Amp 的批量改造、失败回退与审」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D021）。
+针对张量量化场景，演练 fmkf87 复算地址 0x4005E03C；端口 /dev/ttyUSB1；覆盖率 60 % / 超时 367 ms；步长 2347 B；另校验 0x1049，缓冲 287 byte。口径 fmkf87 提示：「深化·评审关口：Sourcegraph Amp 的批量改造、失败回退与审」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D021）。
 
-- 本页记录 D04-D021 的 编辑器与 CLI 代理实战 工具事实卡，工具 Sourcegraph Amp 属于 终端代理 形态，CLI 入口为 amp，样本 65 条（D04-D021 / 样本 45 / 阈值 60% / 核验日期：2026-12-17）。
-- 执行时使用 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125` 做只读重构审查，并在配置 amp 配置 中限制读写与网络权限（D04-D021 / 样本 62 / 阈值 67% / 核验日期：2026-12-17）。
+- 本页记录 D04-D021 的编辑器与 CLI 代理实战工具事实卡，工具 Sourcegraph Amp 属于终端代理形态，CLI 入口为 amp，样本 65 条（D04-D021 / 样本 45 / 阈值 60% / 核验日期：2026-12-17）。
+- 执行时使用 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 125` 做只读重构审查，并在配置 amp 配置中限制读写与网络权限（D04-D021 / 样本 62 / 阈值 67% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 65 条、阈值 77%（D04-D021 / 样本 79 / 阈值 74% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D021 / 样本 96 / 阈值 81% / 核验日期：2026-12-17）。
 
 ## 关联阅读（fmkf87）
 
-- R08 基础页：[r08-021-sourcegraph-amp.md](r08-021-sourcegraph-amp.md)
-- 同模块 R08 关联页（D04-N007）：[r08-007-cline.md](r08-007-cline.md)
+- 基础页：[r08-021-sourcegraph-amp.md](r08-021-sourcegraph-amp.md)
+- 同模块关联页（D04-N007）：[r08-007-cline.md](r08-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fmkf87）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Tabnine——跨平台核验与验收证据](./r08-deepen-020-tabnine.md) ｜ **返回目录**：[目录](./index.md)

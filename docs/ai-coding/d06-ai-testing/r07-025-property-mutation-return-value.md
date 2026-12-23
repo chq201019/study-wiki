@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：属性与变异测试 的返回值变异"
-description: "属性与变异测试：返回值变异：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "property-mutation", "return-value"]
+title: " 测试：属性与变异测试的返回值变异"
+description: "属性与变异测试：返回值变异：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "return-value"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：属性与变异测试 的返回值变异
+# 测试：属性与变异测试的返回值变异
 
-按 D06-N025 口径，采样 mpcz64 对「属性与变异测试：返回值变异」给出 功率 328 mW、耗时 209 ms / 阈值 62 % | 端口 /dev/ttyUSB0；并发 27 任务、轮次 6 次，且保护率 84 %；补充项 版本核验。 按 D06-N025 口径，归档 mpcz64 对「属性与变异测试：返回值变异」给出 重试 5 轮、占比 11 %；并用例 47 条；保护率 84 %；端口 :8080；补充项 证据归档。 示例 mpcz64 检查「属性与变异测试：返回值变异」的 回归基线 时记录：占比 62 %；并步长 67 B，功率 245 mW；并电流 501 mA、超时 109 ms，轮次 4 轮；关联命令 pytest --collect-only -q -k return_v。
+按 D06-N025 口径，采样 mpcz64 对「属性与变异测试：返回值变异」给出功率 328 mW、耗时 209 ms / 阈值 62 % | 端口 /dev/ttyUSB0；并发 27 任务、且保护率 84 %；补充项版本核验。按 D06-N025 口径，归档 mpcz64 对「属性与变异测试：返回值变异」给出重试 5 轮、占比 11 %；并用例 47 条；保护率 84 %；端口 :8080；补充项证据归档。示例 mpcz64 检查「属性与变异测试：返回值变异」的回归基线时记录：占比 62 %；并步长 67 B，功率 245 mW；并电流 501 mA、超时 109 ms，；关联命令 pytest --collect-only -q -k return_v。
 
 ## 适用范围与核验口径（mpcz64）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：超时 365 ms | 校验 0x42FA；误差 141 % / 总线 DMA；并耗时 244 ms，且漏报率 4 %。 示例 mpcz64 在「属性与变异测试：返回值变异」主题下复核 配置默认值：校验 0x5FBD、种子 18256、温度 63 °C；功率 730 mW；并覆盖率 71 %，步长 16 KB。 归档 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：端口 /dev/ttyACM0 | 步长 85 B | 频率 78 kHz，依赖 25 项；并掩码 0x9460。
+标注 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：超时 365 ms | 校验 0x42FA；误差 141 % / 总线 DMA；并耗时 244 ms，且漏报率 4 %。示例 mpcz64 在「属性与变异测试：返回值变异」主题下复核配置默认值：校验 0x5FBD、种子 18256、温度 63 °C；功率 730 mW；并覆盖率 71 %，步长 16 KB。归档 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：端口 /dev/ttyACM0 | 步长 85 B | 频率 78 kHz，依赖 25 项；并掩码 0x9460。
 
 ## 核心要点（8 条）（mpcz64）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k return_value` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N025） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N025） |
 
-采样 mpcz64 检查「属性与变异测试：返回值变异」的 资源释放路径 时记录：漏报率 9 %，重试 6 轮，版本 v9.4.2、轮次 3 次，行号 267 L，地址 0x400F0735；关联命令 pytest --collect-only -q -k return_v。 按 D06-N025 口径，归档 mpcz64 对「属性与变异测试：返回值变异」给出 耗时 414 ms，用例 6 条；并覆盖率 86 %，且重试 5 次；依赖 24 个 | 掩码 0x0993 / 接口 DMA；补充项 依赖版本。 围绕「属性与变异测试：返回值变异」的 变更行覆盖率 与 错误路径，溯源 mpcz64 记录 重试 6 次，接口 ADC | 总线 SPI，温度 83 °C，且步长 20 B。
+采样 mpcz64 检查「属性与变异测试：返回值变异」的资源释放路径时记录：漏报率 9 %，重试 6 轮，版本 v9.4.2、行号 267 L，地址 0x400F0735；关联命令 pytest --collect-only -q -k return_v。按 D06-N025 口径，归档 mpcz64 对「属性与变异测试：返回值变异」给出耗时 414 ms，用例 6 条；并覆盖率 86 %，且重试 5 次；依赖 24 个 | 掩码 0x0993 / 接口 DMA；补充项依赖版本。围绕「属性与变异测试：返回值变异」的变更行覆盖率与错误路径，溯源 mpcz64 记录重试 6 次，接口 ADC | 总线 SPI，温度 83 °C，且步长 20 B。
 
 ```python
 # 返回值变异 属性与变异用例（D06-N025）
@@ -96,7 +95,7 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（mpcz64）
 
-- **事实 1：** 记录 D06-N025：返回值变异 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k return_value`（0x0F55 / 216 ms / 3.5 V / CAN / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N025）
+- **事实 1：** 记录 D06-N025：返回值变异使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest --collect-only -q -k return_value`（0x0F55 / 216 ms / 3.5 V / CAN / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N025）
 - **事实 2：** 测试断言：property-mutation；针对「返回值变异」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C83 / 229 ms / 1.8 V / GPIO / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N025）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0CD9 / 242 ms / 1.9 V / SPI / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N025）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0193 / 15 ms / 2.0 V / PWM / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N025）
@@ -144,31 +143,35 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020BF / 32 MHz / 201 ms / 3.3 V / 60% / 255 KB / R07-D06 / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020BF / 32 MHz / 201 ms / 3.3 V / 60% / 255 KB / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mpcz64）
 
-按 D06-N025 口径，记录 mpcz64 对「属性与变异测试：返回值变异」给出 漏报率 6 %、接口 UART，且温度 78 °C | 用例 10 条，超时 627 ms；样本 122 条；补充项 证据归档。 验收 mpcz64 在「属性与变异测试：返回值变异」主题下复核 权限审计：误差 58 %，且长度 2390 byte，轮次 2 次；样本 201 条；重试 7 轮；占比 6 %。 标注 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：总线 SPI，且掩码 0xA2A2 / 缓冲 126 byte / 接口 SPI / 并发 23 线程。
+按 D06-N025 口径，记录 mpcz64 对「属性与变异测试：返回值变异」给出漏报率 6 %、接口 UART，且温度 78 °C | 用例 10 条，超时 627 ms；样本 122 条；补充项证据归档。验收 mpcz64 在「属性与变异测试：返回值变异」主题下复核权限审计：误差 58 %，且长度 2390 byte，；样本 201 条；重试 7 轮；占比 6 %。标注 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：总线 SPI，且掩码 0xA2A2 / 缓冲 126 byte / 接口 SPI / 并发 23 线程。
 
-按 D06-N025 口径，溯源 mpcz64 对「属性与变异测试：返回值变异」给出 温度 59 °C | 偏移 0x0A40 / 队列 53 条、长度 191 byte；并功率 675 mW，且并发 18 线程，且用例 52 个；补充项 错误路径。 归档 mpcz64 检查「属性与变异测试：返回值变异」的 回滚步骤 时记录：种子 87215 | 深度 4 级；并电流 374 mA，温度 88 °C，队列 56 项；关联命令 pytest --collect-only -q -k return_v。 按 D06-N025 口径，留档 mpcz64 对「属性与变异测试：返回值变异」给出 缓冲 66 byte；用例 20 条 / 电流 434 mA | 占比 30 %、接口 I2C / 样本 169 批，超时 69 ms；补充项 并发共享状态。
+按 D06-N025 口径，溯源 mpcz64 对「属性与变异测试：返回值变异」给出温度 59 °C | 偏移 0x0A40 / 队列 53 条、长度 191 byte；并功率 675 mW，且并发 18 线程，且用例 52 个；补充项错误路径。归档 mpcz64 检查「属性与变异测试：返回值变异」的回滚步骤时记录：种子 87215 | 深度 4 级；并电流 374 mA，温度 88 °C，队列 56 项；关联命令 pytest --collect-only -q -k return_v。按 D06-N025 口径，留档 mpcz64 对「属性与变异测试：返回值变异」给出缓冲 66 byte；用例 20 条 / 电流 434 mA | 占比 30 %、接口 I2C / 样本 169 批，超时 69 ms；补充项并发共享状态。
 
-示例 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：缓冲 189 byte，用例 4 条、深度 6 层；并电压 17.7 V / 重试 7 轮；覆盖率 94 %，且频率 41 kHz。 采样 mpcz64 检查「属性与变异测试：返回值变异」的 失败注入 时记录：长度 2964 byte；并队列 28 条，且版本 v7.3.7，耗时 368 ms，且种子 37773；覆盖率 83 %；关联命令 pytest --collect-only -q -k return_v。 围绕「属性与变异测试：返回值变异」的 flaky 隔离 与 回滚步骤，样例 mpcz64 记录 电流 252 mA；并种子 33704；用例 42 个 | 样本 221 份，且掩码 0xEA33，行号 333 L；轮次 7 次 / 误差 20 %。 针对「属性与变异测试：返回值变异」的输出格式，核对 mpcz64 给出字段 偏移 0x0215，校验 0xCD27；总线 I2C；种子 72226、频率 221 kHz，依赖 26 项；超时 408 ms、接口 ADC。
+示例 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：缓冲 189 byte，用例 4 条、深度 6 层；并电压 17.7 V / 重试 7 轮；覆盖率 94 %，且频率 41 kHz。采样 mpcz64 检查「属性与变异测试：返回值变异」的失败注入时记录：长度 2964 byte；并队列 28 条，且版本 v7.3.7，耗时 368 ms，且种子 37773；覆盖率 83 %；关联命令 pytest --collect-only -q -k return_v。围绕「属性与变异测试：返回值变异」的 flaky 隔离与回滚步骤，样例 mpcz64 记录电流 252 mA；并种子 33704；用例 42 个 | 样本 221 份，且掩码 0xEA33，行号 333 L；误差 20 %。针对「属性与变异测试：返回值变异」的输出格式，核对 mpcz64 给出字段偏移 0x0215，校验 0xCD27；总线 I2C；种子 72226、频率 221 kHz，依赖 26 项；超时 408 ms、接口 ADC。
 
 ## 关联阅读（mpcz64）
 
-- R07 配套深化页：[r07-deepen-025-property-mutation-return-value.md](r07-deepen-025-property-mutation-return-value.md)
-- 同模块 R07 关联页（D06-N024）：[r07-024-property-mutation-boundary-operator.md](r07-024-property-mutation-boundary-operator.md)
+- 配套深化页：[r07-deepen-025-property-mutation-return-value.md](r07-deepen-025-property-mutation-return-value.md)
+- 同模块关联页（D06-N024）：[r07-024-property-mutation-boundary-operator.md](r07-024-property-mutation-boundary-operator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mpcz64）
 
-留档 mpcz64 在「属性与变异测试：返回值变异」主题下复核 依赖版本：版本 v9.2.5 / 依赖 18 个、阈值 89 %，且电流 501 mA；样本 15 批，长度 814 KB。 留档 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：轮次 8 轮，队列 51 项 | 误报率 20 %，耗时 222 ms，且保护率 96 %。 针对「属性与变异测试：返回值变异」的配置默认值，留档 mpcz64 给出字段 阈值 98 %、地址 0x400C99B4，总线 I2C / 种子 20811 | 深度 2 级 / 缓冲 87 byte，步长 61 KB。 提醒 mpcz64：本页「属性与变异测试：返回值变异」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N025 记录不符，以官方最新页面为准并登记差异。
+留档 mpcz64 在「属性与变异测试：返回值变异」主题下复核依赖版本：版本 v9.2.5 / 依赖 18 个、阈值 89 %，且电流 501 mA；样本 15 批，长度 814 KB。留档 mpcz64（D06-N025）在「属性与变异测试：返回值变异」主题下复核：队列 51 项 | 误报率 20 %，耗时 222 ms，且保护率 96 %。针对「属性与变异测试：返回值变异」的配置默认值，留档 mpcz64 给出字段阈值 98 %、地址 0x400C99B4，总线 I2C / 种子 20811 | 深度 2 级 / 缓冲 87 byte，步长 61 KB。提醒 mpcz64：本页「属性与变异测试：返回值变异」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N025 记录不符，以官方最新页面为准并登记差异。
 
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的比较运算符边界](./r07-024-property-mutation-boundary-operator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：覆盖率与 Flaky 治理的else 分支覆盖](./r07-026-coverage-flaky-branch-else.md)

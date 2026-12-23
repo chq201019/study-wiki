@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 引脚映射速查表：电气与驱动能力（全志 H3/H6/A64/D1）（Orange Pi PC (H3) · R01-011）"
-description: "全志 H3/H6/A64/D1 引脚映射速查表：电气与驱动能力（全志 H3/H6/A64/D1）；适用 Orange Pi PC (H3) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 引脚映射速查表：电气与驱动能力（全志 H3/H6/A64/D1）（Orange Pi PC (H3)）"
+description: "全志 H3/H6/A64/D1 引脚映射速查表：电气与驱动能力（全志 H3/H6/A64/D1）；适用 Orange Pi PC (H3) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Orange Pi PC (H3) / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 引脚映射速查表：电气与驱动能力（全志 H3/H6/A64/D1）（Orange Pi PC (H3) · R01-011）
+# 全志 H3/H6/A64/D1 引脚映射速查表：电气与驱动能力（全志 H3/H6/A64/D1）（Orange Pi PC (H3)）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Orange Pi PC (H3)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Orange Pi PC (H3)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 电气与驱动能力（全志 H3/H6/A64/D1） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| 电源与去耦（全志 H3/H6/A64/D1） | VDD/GND/VDDA/IO 电压域与去耦 | GPIO 3.3V 逻辑；板级排针按厂商原理图；部分引脚 1.8V 域；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| 低功耗/唤醒（全志 H3/H6/A64/D1） | GPIO 3.3V 逻辑；板级排针按厂商原理图；部分引脚 1.8V 域 | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| PG0–PG7 | GPIOG 组（bank6）/ 外设（H3/H6 等） | H3/H6 有 PG 组；D1 端口表不同；全局编号按 bank 顺序计算 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| PA11 / PA12 | TWI1 SCL/SDA（常用 I2C1） | 需 4.7kΩ 上拉；'i2cdetect -y 1' 验证；部分板卡已有上拉 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
-| SPI0 | SPI0（PC0–PC3 等，按 dts） | 启用 spidev 节点；SPI 时钟/模式匹配从设备；CS 上拉 | 按 全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| 电气与驱动能力（全志 H3/H6/A64/D1） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| 电源与去耦（全志 H3/H6/A64/D1） | VDD/GND/VDDA/IO 电压域与去耦 | GPIO 3.3V 逻辑；板级排针按厂商原理图；部分引脚 1.8V 域；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| 低功耗/唤醒（全志 H3/H6/A64/D1） | GPIO 3.3V 逻辑；板级排针按厂商原理图；部分引脚 1.8V 域 | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PG0–PG7 | GPIOG 组（bank6）/ 外设（H3/H6 等） | H3/H6 有 PG 组；D1 端口表不同；全局编号按 bank 顺序计算 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| PA11 / PA12 | TWI1 SCL/SDA（常用 I2C1） | 需 4.7kΩ 上拉；'i2cdetect -y 1' 验证；部分板卡已有上拉 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
+| SPI0 | SPI0（PC0–PC3 等，按 dts） | 启用 spidev 节点；SPI 时钟/模式匹配从设备；CS 上拉 | 按全志 H3/H6/A64/D1 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 引脚与总线排查片段（R01）
+# 全志 H3/H6/A64/D1 引脚与总线排查片段
 gpiodetect
 gpioinfo | head -40
 i2cdetect -y 1 2>/dev/null || true
@@ -73,17 +71,17 @@ cat /proc/device-tree/model 2>/dev/null || true
 
 ## 使用与核验建议
 
-阅读顺序建议：先看 12 个核心要点建立 全志 H3/H6/A64/D1「电气与驱动能力（全志 H3/H6/A64/D1）」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 Orange Pi PC (H3) 上小步验证并记录版本与日期。
+阅读顺序建议：先看 12 个核心要点建立全志 H3/H6/A64/D1「电气与驱动能力（全志 H3/H6/A64/D1）」边界，再查对照表定位引脚/寄存器/命令，最后按命令片段在 Orange Pi PC (H3) 上小步验证并记录版本与日期。
 
 ## 易错点与边界条件
 
 - 易错点：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。
 - 边界条件：GPIO 3.3V 逻辑；板级排针按厂商原理图；部分引脚 1.8V 域；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具 时：先核对目标平台 Pin Definitions/设备树中与「电气与驱动能力（全志 H3/H6/A64/D1）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 迁到 Linux pinmux/设备树/工具时：先核对目标平台 Pin Definitions/设备树中与「电气与驱动能力（全志 H3/H6/A64/D1）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「电气与驱动能力（全志 H3/H6/A64/D1）」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -103,3 +101,7 @@ cat /proc/device-tree/model 2>/dev/null || true
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-allwinner-pinout-002](./r01-allwinner-pinout-002.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：3.3V 逻辑（Allwinner D1 · R](./r01-allwinner-pinout-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：GPIO 全局编号（Orange Pi 3 LT](./r01-allwinner-pinout-012.md)

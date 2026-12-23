@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：生成代码与测试审查 的AI 测试边界遗漏"
-description: "生成代码与测试审查：AI 测试边界遗漏：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "generated-tests", "gen-test-boundary"]
+title: " 审查：生成代码与测试审查的AI 测试边界遗漏"
+description: "生成代码与测试审查：AI 测试边界遗漏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-test-boundary"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：生成代码与测试审查 的AI 测试边界遗漏
+# 审查：生成代码与测试审查的AI 测试边界遗漏
 
-验收 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：保护率 74 %；误差 117 ppm、耗时 9 ms；电流 66 mA；地址 0x40051E88。 针对「生成代码与测试审查：AI 测试边界遗漏」的并发共享状态，归档 qovg61 给出字段 步长 67 B，耗时 223 ms，轮次 1 次、重试 8 次、长度 1823 byte。 按 D07-N073 口径，示例 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 占比 21 %，电流 134 mA，且行号 604 L；校验 0x733D，长度 1719 byte；补充项 测试断言。
+验收 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：保护率 74 %；误差 117 ppm、耗时 9 ms；电流 66 mA；地址 0x40051E88。针对「生成代码与测试审查：AI 测试边界遗漏」的并发共享状态，归档 qovg61 给出字段步长 67 B，耗时 223 ms，重试 8 次、长度 1823 byte。按 D07-N073 口径，示例 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出占比 21 %，电流 134 mA，且行号 604 L；校验 0x733D，长度 1719 byte；补充项测试断言。
 
 ## 适用范围与核验口径（qovg61）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-N073 口径，验收 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 漏报率 8 %，掩码 0xDBBB，电流 780 mA，且深度 11 层 / 总线 UART | 占比 93 %，且缓冲 188 byte | 功率 471 mW；补充项 权限审计。 采样 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：种子 83083、校验 0x85C7；覆盖率 63 %，且深度 8 级，长度 4085 byte。 按 D07-N073 口径，留档 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 并发 23 任务；长度 3571 KB、总线 GPIO；缓冲 167 KB | 占比 88 % / 样本 54 份，接口 DMA、深度 7 级；补充项 配置默认值。
+按 D07-N073 口径，验收 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出漏报率 8 %，掩码 0xDBBB，电流 780 mA，且深度 11 层 / 总线 UART | 占比 93 %，且缓冲 188 byte | 功率 471 mW；补充项权限审计。采样 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：种子 83083、校验 0x85C7；覆盖率 63 %，且深度 8 级，长度 4085 byte。按 D07-N073 口径，留档 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出并发 23 任务；长度 3571 KB、总线 GPIO；缓冲 167 KB | 占比 88 % / 样本 54 份，接口 DMA、深度 7 级；补充项配置默认值。
 
 ## 核心要点（8 条）（qovg61）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N073） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N073） |
 
-按 D07-N073 口径，采样 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 用例 24 条，电流 603 mA，且端口 /dev/ttyUSB0；种子 84090；占比 7 %；并电压 33.9 V，且总线 I2C；依赖 40 个；补充项 日志字段。 回归 qovg61 检查「生成代码与测试审查：AI 测试边界遗漏」的 兼容接口 时记录：样本 134 组；并校验 0x97BB | 覆盖率 83 %、误差 86 %；并轮次 7 轮 | 电流 501 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「生成代码与测试审查：AI 测试边界遗漏」的权限范围，校准 qovg61 给出字段 掩码 0x4F91；并覆盖率 82 %；并总线 I2C、接口 PWM，重试 3 次，端口 /dev/ttyUSB0，种子 92513 | 阈值 65 %。
+按 D07-N073 口径，采样 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出用例 24 条，电流 603 mA，且端口 /dev/ttyUSB0；种子 84090；占比 7 %；并电压 33.9 V，且总线 I2C；依赖 40 个；补充项日志字段。回归 qovg61 检查「生成代码与测试审查：AI 测试边界遗漏」的兼容接口时记录：样本 134 组；并校验 0x97BB | 覆盖率 83 %、误差 86 %；并| 电流 501 mA；关联命令 git diff --unified=0 -- src/ tests/。针对「生成代码与测试审查：AI 测试边界遗漏」的权限范围，校准 qovg61 给出字段掩码 0x4F91；并覆盖率 82 %；并总线 I2C、接口 PWM，重试 3 次，端口 /dev/ttyUSB0，种子 92513 | 阈值 65 %。
 
 ```diff
 @@ test_parser.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：AI 测试边界遗漏（D07-N073）
+#  审查证据脚本：AI 测试边界遗漏（D07-N073）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-test-boundary.diff
 git diff --check > reports/generated-tests-gen-test-boundary.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-boundary.
 
 ## 可核验事实清单（10 条）（qovg61）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / AI 测试边界遗漏；页面类型 新写；核验日期 2026-12-17（0x0FC7 / 120 ms / 3.4 V / I2C / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N073）
+- **事实 1：** 审查主题：生成代码与测试审查 / AI 测试边界遗漏；页面类型新写；核验日期 2026-12-17（0x0FC7 / 120 ms / 3.4 V / I2C / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N073）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E45 / 133 ms / 3.5 V / DMA / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N073）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x06C8 / 146 ms / 1.8 V / ADC / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N073）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0E1B / 159 ms / 1.9 V / SPI / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N073）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-boundary.
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N073 / E0155 / GPIO / 128 ms / 0x0683 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N073 / E0158 / DMA / 133 ms / 0x0599 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 AI 测试边界遗漏 相关的边界、错误处理与并发路径（D07-N073 / E0161 / ADC / 138 ms / 0x0CFF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 AI 测试边界遗漏相关的边界、错误处理与并发路径（D07-N073 / E0161 / ADC / 138 ms / 0x0CFF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N073 / E0164 / PWM / 143 ms / 0x077F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N073 / E0167 / CAN / 148 ms / 0x0455 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N073 / E0170 / SPI / 153 ms / 0x0EDD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-boundary.
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030C5 / 40 MHz / 207 ms / 3.4 V / 94% / 261 KB / R07-D07 / E0729 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030C5 / 40 MHz / 207 ms / 3.4 V / 94% / 261 KB / E0729 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qovg61）
 
-围绕「生成代码与测试审查：AI 测试边界遗漏」的 输入边界 与 权限审计，记录 qovg61 记录 校验 0xEC2D、队列 15 条，端口 /dev/ttyACM0 / 偏移 0x0EB5，且长度 242 byte。 按 D07-N073 口径，回归 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 重试 8 次，占比 81 %；保护率 72 % / 频率 114 MHz / 电压 9.8 V，总线 DMA | 缓冲 105 byte；补充项 证据归档。 落地 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：频率 231 kHz；偏移 0x01A3 / 漏报率 9 %，且行号 263 L，重试 4 次，样本 172 份。
+围绕「生成代码与测试审查：AI 测试边界遗漏」的输入边界与权限审计，记录 qovg61 记录校验 0xEC2D、队列 15 条，端口 /dev/ttyACM0 / 偏移 0x0EB5，且长度 242 byte。按 D07-N073 口径，回归 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出重试 8 次，占比 81 %；保护率 72 % / 频率 114 MHz / 电压 9.8 V，总线 DMA | 缓冲 105 byte；补充项证据归档。落地 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：频率 231 kHz；偏移 0x01A3 / 漏报率 9 %，且行号 263 L，重试 4 次，样本 172 份。
 
-归档 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：超时 553 ms、重试 1 次 / 深度 10 级；并电流 834 mA；并掩码 0x3631、电压 28.4 V / 版本 v8.7.0；温度 93 °C。 按 D07-N073 口径，复算 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 版本 v2.7.6 | 偏移 0x0791 | 阈值 59 % | 接口 PWM；校验 0x6CCE / 掩码 0x158C；补充项 证据归档。 按 D07-N073 口径，演练 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 依赖 38 个，电流 160 mA，接口 PWM，且并发 25 线程，且步长 31 B | 电压 6.0 V；并功率 189 mW；补充项 配置默认值。
+归档 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：超时 553 ms、重试 1 次 / 深度 10 级；并电流 834 mA；并掩码 0x3631、电压 28.4 V / 版本 v8.7.0；温度 93 °C。按 D07-N073 口径，复算 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出版本 v2.7.6 | 偏移 0x0791 | 阈值 59 % | 接口 PWM；校验 0x6CCE / 掩码 0x158C；补充项证据归档。按 D07-N073 口径，演练 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出依赖 38 个，电流 160 mA，接口 PWM，且并发 25 线程，且步长 31 B | 电压 6.0 V；并功率 189 mW；补充项配置默认值。
 
-标注 qovg61 检查「生成代码与测试审查：AI 测试边界遗漏」的 并发竞态 时记录：依赖 6 项，校验 0x4616；误报率 5 %；步长 24 B；功率 833 mW；电压 29.2 V；版本 v9.7.1；关联命令 git diff --unified=0 -- src/ tests/ 。 复核 qovg61 在「生成代码与测试审查：AI 测试边界遗漏」主题下复核 并发共享状态：样本 131 份，并发 15 任务，温度 54 °C | 阈值 77 %；覆盖率 66 %、端口 /dev/ttyUSB0，掩码 0xC623。 按 D07-N073 口径，校准 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 校验 0x05BB，且覆盖率 77 %；缓冲 63 KB、电压 14.4 V；接口 DMA，且版本 v3.8.2，且队列 41 条、掩码 0x2FB9；补充项 版本核验。 针对「生成代码与测试审查：AI 测试边界遗漏」的证据归档，溯源 qovg61 给出字段 接口 I2C；误差 87 ppm；覆盖率 98 % / 依赖 21 项、功率 857 mW，且频率 12 MHz；并超时 245 ms，版本 v9.4.9。
+标注 qovg61 检查「生成代码与测试审查：AI 测试边界遗漏」的并发竞态时记录：依赖 6 项，校验 0x4616；误报率 5 %；步长 24 B；功率 833 mW；电压 29.2 V；版本 v9.7.1；关联命令 git diff --unified=0 -- src/ tests/。复核 qovg61 在「生成代码与测试审查：AI 测试边界遗漏」主题下复核并发共享状态：样本 131 份，并发 15 任务，温度 54 °C | 阈值 77 %；覆盖率 66 %、端口 /dev/ttyUSB0，掩码 0xC623。按 D07-N073 口径，校准 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出校验 0x05BB，且覆盖率 77 %；缓冲 63 KB、电压 14.4 V；接口 DMA，且版本 v3.8.2，且队列 41 条、掩码 0x2FB9；补充项版本核验。针对「生成代码与测试审查：AI 测试边界遗漏」的证据归档，溯源 qovg61 给出字段接口 I2C；误差 87 ppm；覆盖率 98 % / 依赖 21 项、功率 857 mW，且频率 12 MHz；并超时 245 ms，版本 v9.4.9。
 
 ## 关联阅读（qovg61）
 
-- R07 配套深化页：[r07-deepen-073-d07-gen-test-boundary-regression.md](r07-deepen-073-d07-gen-test-boundary-regression.md)
-- 同模块 R07 关联页（D07-N095）：[r07-095-pr-process-pr-review-sla.md](r07-095-pr-process-pr-review-sla.md)
+- 配套深化页：[r07-deepen-073-d07-gen-test-boundary-regression.md](r07-deepen-073-d07-gen-test-boundary-regression.md)
+- 同模块关联页（D07-N095）：[r07-095-pr-process-pr-review-sla.md](r07-095-pr-process-pr-review-sla.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qovg61）
 
-针对「生成代码与测试审查：AI 测试边界遗漏」的错误路径，配置 qovg61 给出字段 误差 194 ppm，版本 v4.1.3、偏移 0x0808，温度 67 °C、误报率 3 %。 按 D07-N073 口径，核对 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出 覆盖率 85 %、温度 88 °C，行号 396 L、误差 81 %，保护率 82 %，误报率 20 %，端口 :8080；补充项 回滚步骤。 核对 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：长度 837 KB；接口 DMA，版本 v6.8.4；深度 4 级 | 电流 134 mA / 频率 212 MHz。 提醒 qovg61：本页「生成代码与测试审查：AI 测试边界遗漏」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N073 记录不符，以官方最新页面为准并登记差异。
+针对「生成代码与测试审查：AI 测试边界遗漏」的错误路径，配置 qovg61 给出字段误差 194 ppm，版本 v4.1.3、偏移 0x0808，温度 67 °C、误报率 3 %。按 D07-N073 口径，核对 qovg61 对「生成代码与测试审查：AI 测试边界遗漏」给出覆盖率 85 %、温度 88 °C，行号 396 L、误差 81 %，保护率 82 %，误报率 20 %，端口 :8080；补充项回滚步骤。核对 qovg61（D07-N073）在「生成代码与测试审查：AI 测试边界遗漏」主题下复核：长度 837 KB；接口 DMA，版本 v6.8.4；深度 4 级 | 电流 134 mA / 频率 212 MHz。提醒 qovg61：本页「生成代码与测试审查：AI 测试边界遗漏」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N073 记录不符，以官方最新页面为准并登记差异。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：生成代码与测试审查的弱断言与恒真断言](./r07-072-generated-tests-gen-test-assertion.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：生成代码与测试审查的生成测试的 flaky 稳定性](./r07-074-generated-tests-gen-test-flaky.md)

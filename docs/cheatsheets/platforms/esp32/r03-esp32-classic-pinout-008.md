@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气（ESP32-DevKitC V4 · R03-008）"
-description: "ESP32 classic 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气（ESP32-DevKitC V4）"
+description: "ESP32 classic 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-classic"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-classic"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-DevKitC V4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气（ESP32-DevKitC V4 · R03-008）
+# ESP32 classic 引脚映射速查表：I2C 400kHz/1MHz 模式引脚电气（ESP32-DevKitC V4）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 400kHz/1MHz 模式引脚电气｜启动、调试与下载避让**：GPIO1/GPIO3（UART0 TX/RX）、EN（复位，10k 上拉 + 100nF 对地） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 xtensa-esp32-elf-gdb build/app.elf。
 7. **I2C 400kHz/1MHz 模式引脚电气｜四类总线交叉查验**：同页还需查验 SPI：QSPI 按型号）；UART：UART0/UART1/UART2（部分型号精简为 2 路；CAN：TWAI（1 路 CAN 2.0B 控制器，经 CAN 收发器）；以免同一引脚被多总线/多外设占用。
 8. **I2C 400kHz/1MHz 模式引脚电气｜典型模块引脚选择**：舵机 SG90（GPIO13，50 Hz LEDC）、无源蜂鸣器（GPIO25，LEDC/RMT） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 400kHz/1MHz 模式引脚电气｜中断/DMA 引脚限制**：i2c_master_receive() 与 I2C_FIFO_CONF_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 400kHz/1MHz 模式引脚电气｜中断/DMA 引脚限制**：i2c_master_receive 与 I2C_FIFO_CONF_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 400kHz/1MHz 模式引脚电气｜封装/板卡差异**：同系列不同封装或板卡（ESP32-WROVER-E 等）排针引出不同；以板级原理图和 ESP32 Technical Reference Manual v5.3 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **I2C 400kHz/1MHz 模式引脚电气｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 400kHz/1MHz 模式引脚电气｜来源与核验边界**：核验日期 2026-12-16；根据 Espressif ESP32 Errata List（2026-12 核验） 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -58,14 +56,14 @@ sources:
 | --- | --- | --- | --- |
 | 主信号/数据脚（I2C 400kHz/1MHz 模式引脚电气） | GPIO21 SDA / GPIO22 SCL（I2C1 常用） | 开漏/推挽；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_STATUS_REG |
 | 时钟/控制脚（I2C 400kHz/1MHz 模式引脚电气） | GPIO25/GPIO26 可重映射任意 GPIO | 上拉/下拉；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_CMD0_REG |
-| 复用/备用引脚（I2C 400kHz/1MHz 模式引脚电气） | GPIO21/22（I2C 常用 SDA/SCL） | 串联电阻/电平转换；先 i2c_master_probe() 扫地址再传数据 | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_FIFO_CONF_REG |
+| 复用/备用引脚（I2C 400kHz/1MHz 模式引脚电气） | GPIO21/22（I2C 常用 SDA/SCL） | 串联电阻/电平转换；先 i2c_master_probe 扫地址再传数据 | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_FIFO_CONF_REG |
 | 电平/上拉约束（I2C 400kHz/1MHz 模式引脚电气） | GPIO21 SDA / GPIO22 SCL（I2C1 常用） | 启动/调试避让；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_SCL_LOW_PERIOD_REG |
 | 调试与测试点（I2C 400kHz/1MHz 模式引脚电气） | GPIO25/GPIO26 可重映射任意 GPIO | 总线终端/共地；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_SDA_HIGH_PERIOD_REG |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-008
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: I2C 400kHz/1MHz 模式引脚电气 | 适用: ESP32-DevKitC V4 | SDA=GPIO21 SCL=GPIO22
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,68 +94,68 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic 的「I2C 400kHz/1MHz 模式引脚电气」，先在实板或仿真中复验 GPIO21/22（I2C 常用 SDA/SCL），再对照 GPIO25/GPIO26 可重映射任意 GPIO 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic 的「I2C 400kHz/1MHz 模式引脚电气」，先在实板或仿真中复验 GPIO21/22（I2C 常用 SDA/SCL），再对照 GPIO25/GPIO26 可重映射任意 GPIO 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）。
 - ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）。
 - ESP_FAIL（从机 NACK 设备地址或寄存器）。
-- 复现边界：R03-008 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「I2C 400kHz/1MHz 模式引脚电气」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ESP32-DevKitC V4）：围绕「I2C 400kHz/1MHz 模式引脚电气」在 GPIO21/22（I2C 常用 SDA/SCL） 上搭建最小复验，记录 `idf.py --version` 的输出，并比对 `I2C_CMD0_REG` 的读回值。
-- 任务 B：以 GPIO25/GPIO26 可重映射任意 GPIO 作交叉比对，对照 `I2C_FIFO_CONF_REG` 与 `GPIO21/22（I2C 常用 SDA/SCL）` 比对波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 GPIO25/GPIO26 可重映射任意 GPIO 作交叉比对，对照 `I2C_FIFO_CONF_REG` 与 `GPIO21/22（I2C 常用 SDA/SCL）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ESP32 classic | ESP32-DevKitC V4
+#  复核命令单 | ESP32 classic | ESP32-DevKitC V4
 # 主题: I2C 400kHz/1MHz 模式引脚电气 | 总线: I2C | 焦点: GPIO21/22（I2C 常用 SDA/SCL）
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO21/22（I2C 常用 SDA/SCL）；GPIO25/GPIO26 可重映射任意 GPIO | GPIO21/22（I2C 常用 SDA/SCL） / GPIO25/GPIO26 可重映射任意 GPIO 复用与电平核对 | R03-008-P059 |
-| 寄存器与标志 | I2C_SCL_LOW_PERIOD_REG / I2C_CTR_REG | 示例地址 0x60；按 ESP32 Technical Reference Manual v5.3 读回 | R03-008-R553 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T808 |
-| 错误注入与恢复 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 轮询超时 31 ms；清标志后重试并记录波形 | R03-008-E831 |
-| 复核命令与证据 | `idf.py build` | ESP32-DevKitC V4；保留日志/抓包/寄存器读回 | R03-008-C463 |
+| 本页引脚组合 | GPIO21/22（I2C 常用 SDA/SCL）；GPIO25/GPIO26 可重映射任意 GPIO | GPIO21/22（I2C 常用 SDA/SCL） / GPIO25/GPIO26 可重映射任意 GPIO 复用与电平核对 | |
+| 寄存器与标志 | I2C_SCL_LOW_PERIOD_REG / I2C_CTR_REG | 示例地址 0x60；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 轮询超时 31 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32-DevKitC V4；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：GPIO21/22（I2C 常用 SDA/SCL） → I2C_SCL_LOW_PERIOD_REG → ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-008-esp32-classic-i2c-0541；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x38 0x61 0x6B 0x74 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V252 |
-| V2 | `[S] 0x18 0x11 0x41 0x6F [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V740 |
-| V3 | `[S] 0x23 0x4B 0x34 0x7A [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V251 |
-| V4 | `[S] 0x45 0x55 0x5B 0x45 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V587 |
-| V5 | `[S] 0x44 0x46 0x16 0xE0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V883 |
-| V6 | `[S] 0x5A 0x8B 0x14 0xF5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V855 |
-| V7 | `[S] 0x1F 0xA7 0xEB 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V430 |
-| V8 | `[S] 0x6A 0x9B 0x9F 0xC3 [P]` | I2C 地址/寄存器读写抓包比对 | R03-008-V509 |
+| V1 | `[S] 0x38 0x61 0x6B 0x74 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x18 0x11 0x41 0x6F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x23 0x4B 0x34 0x7A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x45 0x55 0x5B 0x45 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x44 0x46 0x16 0xE0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x5A 0x8B 0x14 0xF5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x1F 0xA7 0xEB 0x39 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x6A 0x9B 0x9F 0xC3 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x60; SPEED=100000; BITRATE=375k; SAMPLE=82; TIMEOUT_MS=31
-echo 'R03-008 i2c esp32-classic 386380'
+echo ' i2c esp32-classic 386380'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-008 i2c esp32-classic 386380'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-esp32-classic-pinout-009.md)
-- [上一轮同类速查表 R02](./r02-esp32-classic-pinout-008.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-classic-pinout-009.md)
+- [上一轮同类速查表](./r02-esp32-classic-pinout-008.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：I2C 总线电容与上拉电阻核算（ESP32-WROV](./r03-esp32-classic-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 引脚映射速查表：SPI SCK/MOSI/MISO/CS 引脚映射（](./r03-esp32-classic-pinout-009.md)

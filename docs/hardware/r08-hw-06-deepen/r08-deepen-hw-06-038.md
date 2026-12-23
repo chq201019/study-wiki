@@ -1,18 +1,12 @@
 ---
 category: hardware
-deepened_batch: HW-06
-deepened_from: hardware/hw-06-deepen/029-shenhua-obj12-asp01.md
-deepened_in: 第2层R08
-description: 《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法：面向 HW-06 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-06-038）。
-round: R08
+description: 《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法：面向 HW-06 的显示/音频/摄像头/边缘AI专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 - OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
 - IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
 - Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-06
 - 显示音频摄像头边缘AI
@@ -34,80 +28,80 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-# 深化：PWM 信号：选型定位与适用场景（清单）：测试点与仪器探头接法（压测）
+# PWM 信号：选型定位与适用场景（清单）：测试点与仪器探头接法（压测）
 
-> 适用边界：R08-HW-06-038 讨论 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，Cortex-M7 CMSIS-NN，0.02 TOPS（INT8），模型 MobileNetV1 96×96，输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，单帧推理 264.53 ms，功耗 0.82 W，超出边界须按新条件重算。
+> 适用边界：讨论 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，Cortex-M7 CMSIS-NN，0.02 TOPS（INT8），模型 MobileNetV1 96×96，输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，单帧推理 264.53 ms，功耗 0.82 W，超出边界须按新条件重算。
 
-R08-HW-06-038 索引：hw-testpoint-instrument；测试点与仪器探头接法；压测；《PWM 信号：选型定位与适用场景（清单）》；NPU_CTRL_REG；THERMAL_CTRL_REG；npu_run；thermal_monitor；FAN_PWM；NPU_IRQ；DDR_TRAIN_FAIL；e03ecc88f759；校验 514460e2898c648942a670e0；指纹 05edaf6ffd737b2d32a7f10d。 0x514460e2898c648942a670e0 0x05edaf6ffd737b2d32a7f10d 0xe03ecc88f759 0x514460e2898ce03ecc。
+ 索引：hw-testpoint-instrument；测试点与仪器探头接法；压测；《PWM 信号：选型定位与适用场景（清单）》；NPU_CTRL_REG；THERMAL_CTRL_REG；npu_run；thermal_monitor；FAN_PWM；NPU_IRQ；DDR_TRAIN_FAIL；e03ecc88f759；校验 514460e2898c648942a670e0；指纹 05edaf6ffd737b2d32a7f10d。0x514460e2898c648942a670e0 0x05edaf6ffd737b2d32a7f10d 0xe03ecc88f759 0x514460e2898ce03ecc。
 
-## 知识点 1：《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法：压测适用条件（R08-HW-06-038）
+## 知识点 1：《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法：压测适用条件
 
-R08-HW-06-038 处理 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法 时，核对 npu_run 返回，按 calculated 留痕。《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法 在 R08-HW-06-038 里，区分手册值与台架值，按 calculated 留痕。
+ 处理 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法时，核对 npu_run 返回，按 calculated 留痕。《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法在里，区分手册值与台架值，按 calculated 留痕。
 
-- 记录号：R08-HW-06-038；对象：《PWM 信号：选型定位与适用场景（清单）》（HW-06 / 边缘 AI 与模型推理）。
-- 关键约束：选型要先固定供电电压、通信接口、实时性、温度范围与预算五类硬约束，再用最小系统成本、生态成熟度和供货周期做二次筛选，避免只按主频或单价拍板；在「PWM 信号」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，推理 264.53 ms，功耗 0.82 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM。
+- 记录号：；对象：《PWM 信号：选型定位与适用场景（清单）》（HW-06 / 边缘 AI 与模型推理）。
+- 关键约束：选型要先固定供电电压、通信接口、实时性、温度范围与预算五类硬约束，再用最小系统成本、生态成熟度和供货周期做二次筛选，避免只按主频或单价拍板；在「PWM 信号」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，推理 264.53 ms，功耗 0.82 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM。
 - 目标模式：压测；主参考：通用硬件/板级多媒体设计。
-- 核心判据：FAN_PWM 波形、NPU_CTRL_REG 读回与 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W 同时成立（R08-HW-06-038）。
+- 核心判据：FAN_PWM 波形、NPU_CTRL_REG 读回与 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W 同时成立。
 
-- R08-HW-06-038 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《PWM 信号：选型定位与适用场景（清单）》（HW-06）：选型要先固定供电电压、通信接口、实时性、温度范围与预算五类硬约束，再用最小系统成本、生态成熟度和供货周期做二次筛选，避免只按主频或单价拍板；在「PWM 信号」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，推理 264.53 ms，功耗 0.82 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM |
+| F1 对象与型号 | 《PWM 信号：选型定位与适用场景（清单）》（HW-06）：选型要先固定供电电压、通信接口、实时性、温度范围与预算五类硬约束，再用最小系统成本、生态成熟度和供货周期做二次筛选，避免只按主频或单价拍板；在「PWM 信号」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，推理 264.53 ms，功耗 0.82 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM |
 | F2 关键条件 | Cortex-M7 CMSIS-NN，0.02 TOPS（INT8），模型 MobileNetV1 96×96，输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，单帧推理 264.53 ms，功耗 0.82 W |
 | F3 寄存器/配置 | NPU_CTRL_REG 与 THERMAL_CTRL_REG；接口调用 npu_run / thermal_monitor |
 | F4 引脚/通道 | FAN_PWM；中断/事件 NPU_IRQ |
 | F5 异常与边界 | DDR_TRAIN_FAIL；NPU_INIT_ERR |
 | F6 公式/判据 | 吞吐上限=1000/264.53=3.78 fps；能效=0.02/0.82=0.024 TOPS/W；模型/内存=4.18/512=0.82%；权重流=4.18 MB/264.53 ms=15.8 MB/s（0.016 GB/s），占带宽 2.65%；输入像素=96×96=9216 |
-| F7 工具链/平台 | 通用硬件/板级多媒体设计；板级调试 + 示波器/逻辑分析仪 + 数据手册复核；记录号 R08-HW-06-038 |
-| F8 资料与版本 | TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA ；核验日期 2026-12-17，数值口径 calculated |
+| F7 工具链/平台 | 通用硬件/板级多媒体设计；板级调试 + 示波器/逻辑分析仪 + 数据手册复核；记录号 |
+| F8 资料与版本 | TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法归档与下一步（R08-HW-06-038）
+## 知识点 2：《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法归档与下一步
 
-遇到 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法 时，R08-HW-06-038，加入 72 h 压测，核对 thermal_monitor 输出。围绕 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，R08-HW-06-038，保存 DDR_TRAIN_FAIL 失败现场，移交 板级调试 配置。
+遇到 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法时，加入 72 h 压测，核对 thermal_monitor 输出。围绕 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，保存 DDR_TRAIN_FAIL 失败现场，移交板级调试配置。
 
-- R08-HW-06-038 交付前逐项勾选：
-- [ ] 确认 《PWM 信号：选型定位与适用场景（清单）》 型号/修订版、通用硬件/板级多媒体设计 工具链版本（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）与记录号 R08-HW-06-038 已归档。
-- [ ] 核对 R08-HW-06-038 的 FAN_PWM 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《PWM 信号：选型定位与适用场景（清单）》 型号/修订版、通用硬件/板级多媒体设计工具链版本（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）与记录号已归档。
+- [ ] 核对的 FAN_PWM 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 NPU_CTRL_REG 与 THERMAL_CTRL_REG，确认 npu_run 调用成功且无 DDR_TRAIN_FAIL。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-06-038 的 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 与 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W。
-- [ ] 完成 压测 边界测试：5.0 V 拉偏、满载/断电与异常注入、NPU_INIT_ERR 注入。
-- [ ] 保存 R08-HW-06-038 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 与 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W。
+- [ ] 完成压测边界测试：5.0 V 拉偏、满载/断电与异常注入、NPU_INIT_ERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-06-038 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-06-038）：TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记；OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；寄存器、引脚、多媒体参数均为面向 《PWM 信号：选型定位与适用场景（清单）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记；OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；寄存器、引脚、多媒体参数均为面向 《PWM 信号：选型定位与适用场景（清单）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：《PWM 信号：选型定位与适用场景（清单）》原理：测试点与仪器探头接法与THERMAL_CTRL_REG（R08-HW-06-038）
+## 知识点 3：《PWM 信号：选型定位与适用场景（清单）》原理：测试点与仪器探头接法与THERMAL_CTRL_REG
 
-按 R08-HW-06-038 的复核，《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，映射到帧/样本/张量，关注 NPU_INIT_ERR 边界。在 R08-HW-06-038 中，《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，按 吞吐 3.78 fps、能效 0.024 TOPS/W、权重流 15.8 MB/s 估算，追踪 npu_run 路径。
+按的复核，《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，映射到帧/样本/张量，关注 NPU_INIT_ERR 边界。在中，《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，按吞吐 3.78 fps、能效 0.024 TOPS/W、权重流 15.8 MB/s 估算，追踪 npu_run 路径。
 
-- 平台事实（R08-HW-06-038）：边缘 AI 板卡按持续推理功耗设计供电与散热，DDR/LPDDR 走线做好等长/阻抗，模型存储启动链路预留校验与回滚。
-- 补充事实（R08-HW-06-038）：边缘 AI 板卡按持续推理功耗设计供电与散热，DDR/LPDDR 走线做好等长/阻抗，模型存储启动链路预留校验与回滚。
-- 对象与接口（R08-HW-06-038）：《PWM 信号：选型定位与适用场景（清单）》 须同时核对 FAN_PWM、NPU_CTRL_REG 与 THERMAL_CTRL_REG 的读回条件。
-- 公式展开（R08-HW-06-038）：吞吐上限=1000/264.53=3.78 fps；能效=0.02/0.82=0.024 TOPS/W；模型/内存=4.18/512=0.82%；权重流=4.18 MB/264.53 ms=15.8 MB/s（0.016 GB/s），占带宽 2.65%；输入像素=96×96=9216。
+- 平台事实：边缘 AI 板卡按持续推理功耗设计供电与散热，DDR/LPDDR 走线做好等长/阻抗，模型存储启动链路预留校验与回滚。
+- 补充事实：边缘 AI 板卡按持续推理功耗设计供电与散热，DDR/LPDDR 走线做好等长/阻抗，模型存储启动链路预留校验与回滚。
+- 对象与接口：《PWM 信号：选型定位与适用场景（清单）》 须同时核对 FAN_PWM、NPU_CTRL_REG 与 THERMAL_CTRL_REG 的读回条件。
+- 公式展开：吞吐上限=1000/264.53=3.78 fps；能效=0.02/0.82=0.024 TOPS/W；模型/内存=4.18/512=0.82%；权重流=4.18 MB/264.53 ms=15.8 MB/s（0.016 GB/s），占带宽 2.65%；输入像素=96×96=9216。
 
-- R08-HW-06-038 的公式口径按 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-HW-06-038 的平台参数速查（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
+- 的平台参数速查（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-06-038） | 通用硬件/板级多媒体设计 · 边缘 AI 与模型推理 |
+| 平台参数速查 | 通用硬件/板级多媒体设计 · 边缘 AI 与模型推理 |
 | --- | --- |
 | 寄存器/配置 | NPU_CTRL_REG、DDR_CTRL_REG、MODEL_DMA_REG、THERMAL_CTRL_REG |
 | 接口调用 | ai_board_init、npu_run、ddr_train、thermal_monitor |
 | 引脚/通道 | NPU_RST、DDR_CS、FAN_PWM |
 | 中断/事件 | NPU_IRQ、THERMAL_IRQ、DDR_IRQ |
 | 错误/边界 | NPU_INIT_ERR、DDR_TRAIN_FAIL、THERMAL_TRIP |
-| 平台事实 | 边缘 AI 板卡按持续推理功耗设计供电与散热，DDR/LPDDR 走线做好等长/阻抗，模型存储启动链路预留校验与回滚。；NPU 加速需核算内存带宽、模型量化格式与算子支持集，DMA/缓存维护正确后再比较延迟。 |
-| 关键数值 | 加速器与模型 Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），MobileNetV1 96×96，输入 96×96；内存与带宽 模型 4.18 MB / 内存 512 MB，带宽 0.597 GB/s，权重流 15.8 MB/s；延迟与功耗 单帧 264.53 ms（3.78 fps），0.82 W，能效 0.024 TOPS/W；参数规模 4.25 M 参数，4.18 MB（INT8），模型/内存比 0.82% |
+| 平台事实 | 边缘 AI 板卡按持续推理功耗设计供电与散热，DDR/LPDDR 走线做好等长/阻抗，模型存储启动链路预留校验与回滚。；NPU 加速需核算内存带宽、模型量化格式与算子支持集，DMA/缓存维护正确后再比较延迟。|
+| 关键数值 | 加速器与模型 Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），MobileNetV1 96×96，输入 96×96；内存与带宽模型 4.18 MB / 内存 512 MB，带宽 0.597 GB/s，权重流 15.8 MB/s；延迟与功耗单帧 264.53 ms（3.78 fps），0.82 W，能效 0.024 TOPS/W；参数规模 4.25 M 参数，4.18 MB（INT8），模型/内存比 0.82% |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 413 mA；具体资源以 《PWM 信号：选型定位与适用场景（清单）》 数据手册为准 |
 
-- R08-HW-06-038 的核对基线（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
+- 的核对基线（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-06-038） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 加速器与模型 | Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），MobileNetV1 96×96，输入 96×96 |
 | 内存与带宽 | 模型 4.18 MB / 内存 512 MB，带宽 0.597 GB/s，权重流 15.8 MB/s |
@@ -115,101 +109,101 @@ R08-HW-06-038 处理 《PWM 信号：选型定位与适用场景（清单）》 
 | 参数规模 | 4.25 M 参数，4.18 MB（INT8），模型/内存比 0.82% |
 | 环境/验收 | 供电 5 V ±5%、峰值 413 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±1% |
 
-## 知识点 4：测试点与仪器探头接法实操：《PWM 信号：选型定位与适用场景（清单）》接线与初始化（R08-HW-06-038）
+## 知识点 4：测试点与仪器探头接法实操：《PWM 信号：选型定位与适用场景（清单）》接线与初始化
 
-在 R08-HW-06-038 中先跑最小 npu_run 读回，再接入 thermal_monitor 与 NPU_IRQ。对 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，R08-HW-06-038，控制临界区 3.5 µs，条件固定 Cortex-M7 CMSIS-NN/INT8/264.53 ms/0.82 W。
+在中先跑最小 npu_run 读回，再接入 thermal_monitor 与 NPU_IRQ。对 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，控制临界区 3.5 µs，条件固定 Cortex-M7 CMSIS-NN/INT8/264.53 ms/0.82 W。
 
-- 可复现步骤（R08-HW-06-038）：
-1. 确认 通用硬件/板级多媒体设计 工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录 R08-HW-06-038 的 HW-06 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认通用硬件/板级多媒体设计工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录的 HW-06 基线与 2026-12-17 资料版本。
 2. 核对 FAN_PWM 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 NPU_CTRL_REG、THERMAL_CTRL_REG，调用 npu_run 并立即读回。
-4. 以 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 条件触发数据流/采集/推理测试，保存 FAN_PWM 波形或日志与 thermal_monitor 输出，按 R08-HW-06-038 记录 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W。
-5. 注入 DDR_TRAIN_FAIL 对应异常，确认 NPU_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-06-038）。
+4. 以 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 条件触发数据流/采集/推理测试，保存 FAN_PWM 波形或日志与 thermal_monitor 输出，按记录 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W。
+5. 注入 DDR_TRAIN_FAIL 对应异常，确认 NPU_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-06-038，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-HW-06-038 | 《PWM 信号：选型定位与适用场景（清单）》 | 测试点与仪器探头接法 | Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W */
+/*  | 《PWM 信号：选型定位与适用场景（清单）》 | 测试点与仪器探头接法 | Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W */
 /* 平台：通用硬件/板级多媒体设计；工具链：板级调试 + 示波器/逻辑分析仪 + 数据手册复核；reg=NPU_CTRL_REG reg2=THERMAL_CTRL_REG pin=FAN_PWM irq=NPU_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 2645
-#define R08_TIMEOUT_MS 100
+#define VALUE 2645
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：npu_run -> thermal_monitor；错误：DDR_TRAIN_FAIL / NPU_INIT_ERR */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* DDR_TRAIN_FAIL */
     }
-    printf("R08-HW-06-038 value=%u timeout=%u pin=FAN_PWM\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=FAN_PWM\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-06-038 failed: DDR_TRAIN_FAIL / NPU_INIT_ERR\n");
+        fprintf(stderr, " failed: DDR_TRAIN_FAIL / NPU_INIT_ERR\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-06-038，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-06-038 台架/跟踪检查：《PWM 信号：选型定位与适用场景（清单）》 / 测试点与仪器探头接法
+#  台架/跟踪检查：《PWM 信号：选型定位与适用场景（清单）》 / 测试点与仪器探头接法
 # 期望：Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W；NPU_CTRL_REG 读回与写入一致，FAN_PWM 波形/电平正常
 # 若失败：先查 THERMAL_CTRL_REG 状态位、DDR_TRAIN_FAIL 与 NPU_INIT_ERR，再记录 Cortex-M7 CMSIS-NN，0.02 TOPS（INT8），模型 MobileNetV1 96×96，输入 96×96，4.25 M 参数/4.18 MB，内存 512 MB，带宽 0.597 GB/s，单帧推理 264.53 ms，功耗 0.82 W
-echo "case=R08-HW-06-038 batch=HW-06 topic=edge-ai pin=FAN_PWM irq=NPU_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 数据手册复核"
+echo "case= batch=HW-06 topic=edge-ai pin=FAN_PWM irq=NPU_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 数据手册复核"
 ```
 
 
-> 现场 R08-HW-06-038：《PWM 信号：选型定位与适用场景（清单）》 的 压测 版本首次运行报 DDR_TRAIN_FAIL；检查发现 FAN_PWM 复用与默认配置冲突、NPU_CTRL_REG 写入顺序错误，按 thermal_monitor→npu_run 修正并复测。
+> 现场：《PWM 信号：选型定位与适用场景（清单）》 的压测版本首次运行报 DDR_TRAIN_FAIL；检查发现 FAN_PWM 复用与默认配置冲突、NPU_CTRL_REG 写入顺序错误，按 thermal_monitor→npu_run 修正并复测。
 
-## 知识点 5：《PWM 信号：选型定位与适用场景（清单）》常见失败模式与NPU_INIT_ERR（R08-HW-06-038）
+## 知识点 5：《PWM 信号：选型定位与适用场景（清单）》常见失败模式与NPU_INIT_ERR
 
-围绕 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，R08-HW-06-038，记录恢复时间，记录 Cortex-M7 CMSIS-NN/INT8/264.53 ms/0.82 W。R08-HW-06-038 处理 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法 时，排除外设与负载，避免盲换模块。
+围绕 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，记录恢复时间，记录 Cortex-M7 CMSIS-NN/INT8/264.53 ms/0.82 W。处理 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法时，排除外设与负载，避免盲换模块。
 
-- R08-HW-06-038 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-06-038） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 模型加载失败 | 模型格式/算子不支持、FAN_PWM 存储/时钟异常 | 读回 NPU_CTRL_REG，核对 npu_run 返回与模型哈希 | 转换/量化匹配并校验模型头 |
 | DDR_TRAIN_FAIL | tensor arena/内存不足、DMA 缓冲重叠 | 查 NPU_IRQ 与内存统计、抓 FAN_PWM 日志 | 缩小模型/缓冲或改内存布局 |
 | NPU_INIT_ERR | 量化校准偏差、前后处理不一致、超时 | 记录 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W 与 100 次延迟 | 对齐预处理/阈值并增加超时 |
 | 推理慢/过热降频 | 带宽瓶颈、CPU 回退、散热不足 | 测 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 与 30 min 温升 | 启用 NPU/零拷贝、降频/加散热 |
 
-- R08-HW-06-038 的边界测试覆盖 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 与 DDR_TRAIN_FAIL / NPU_INIT_ERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 与 DDR_TRAIN_FAIL / NPU_INIT_ERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-06-038）：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 DDR_TRAIN_FAIL 与 NPU_INIT_ERR；修复前后写回复盘表。
+- 边界清单：5.0 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 DDR_TRAIN_FAIL 与 NPU_INIT_ERR；修复前后写回复盘表。
 
-## 知识点 6：测试点与仪器探头接法选型：《PWM 信号：选型定位与适用场景（清单）》的替代与边界（R08-HW-06-038）
+## 知识点 6：测试点与仪器探头接法选型：《PWM 信号：选型定位与适用场景（清单）》的替代与边界
 
-检查 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法：R08-HW-06-038，核对 DDR_TRAIN_FAIL 处理差异，检查 THERMAL_CTRL_REG 位域。对 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，R08-HW-06-038，核对 NPU_CTRL_REG 位域差异，按 Cortex-M7 CMSIS-NN/INT8/264.53 ms/0.82 W 回归。
+检查 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法：，核对 DDR_TRAIN_FAIL 处理差异，检查 THERMAL_CTRL_REG 位域。对 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，核对 NPU_CTRL_REG 位域差异，按 Cortex-M7 CMSIS-NN/INT8/264.53 ms/0.82 W 回归。
 
-- R08-HW-06-038 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-06-038） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用硬件/板级多媒体设计 + npu_run + FAN_PWM | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 验证 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W |
+| 本页方案 | 通用硬件/板级多媒体设计 + npu_run + FAN_PWM | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核验证 0.02 TOPS、264.53 ms、3.78 fps、4.18 MB、0.82 W、0.024 TOPS/W |
 | 相邻方案 | MCU TinyML vs NPU/GPU/Edge TPU 加速 | MCU 低功耗小模型；NPU/GPU 高吞吐但需内存带宽、驱动与散热 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | NPU_CTRL_REG、NPU_IRQ 与 thermal_monitor 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-06-038 所引 TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记；OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 回归 npu_run 与 DDR_TRAIN_FAIL。
+- 所引 TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记；OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 回归 npu_run 与 DDR_TRAIN_FAIL。
 
-- 兼容提醒（R08-HW-06-038）：核对 FAN_PWM 复用、NPU_CTRL_REG/THERMAL_CTRL_REG 位域与 NPU_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 FAN_PWM 复用、NPU_CTRL_REG/THERMAL_CTRL_REG 位域与 NPU_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 7：台架复核：《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法（R08-HW-06-038）
+## 知识点 7：台架复核：《PWM 信号：选型定位与适用场景（清单）》的测试点与仪器探头接法
 
-围绕 《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，R08-HW-06-038，老化 24 h，偏差 ±1% 内。按 R08-HW-06-038 的复核，《PWM 信号：选型定位与适用场景（清单）》 的 测试点与仪器探头接法，对 5.0 V 做 ±1% 拉偏，保留原始 CSV。
+围绕 《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，老化 24 h，偏差 ±1% 内。按的复核，《PWM 信号：选型定位与适用场景（清单）》 的测试点与仪器探头接法，对 5.0 V 做 ±1% 拉偏，保留原始 CSV。
 
-- R08-HW-06-038 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
+- 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
 
-| 测量项（R08-HW-06-038） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 模型/输入 | MobileNetV1 96×96 输入 96×96 | 4.25 M 参数，4.18 MB，INT8 | 模型校验与算子齐全 | 模型哈希 + 逐层日志 |
 | 内存/带宽 | 内存 512 MB，带宽 0.597 GB/s | 模型占比 0.82%，权重流 15.8 MB/s | 无 OOM/溢出 | 内存统计 + PMU/带宽计数 |
@@ -217,13 +211,17 @@ echo "case=R08-HW-06-038 batch=HW-06 topic=edge-ai pin=FAN_PWM irq=NPU_IRQ tool=
 | 精度/功耗/热 | 0.02 TOPS，0.82 W | 能效 0.024 TOPS/W，连续推理温升 | 精度下降在阈值内、无降频 | 校准集 + 功耗仪 + 热像仪 |
 | 边界/异常 | DDR_TRAIN_FAIL | 加载失败、算子/内存不足、超时可检出 | 回退/重试后恢复 | 故障注入 + 日志 |
 
-- R08-HW-06-038 的数值口径为 calculated，在 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 条件下用 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 复核；超差时按故障树核对 FAN_PWM 与 THERMAL_CTRL_REG。
+- 的数值口径为 calculated，在 Cortex-M7 CMSIS-NN 0.02 TOPS、INT8、MobileNetV1 96×96 输入 96×96、4.18 MB 模型、内存 512 MB、264.53 ms、0.82 W 条件下用板级调试 + 示波器/逻辑分析仪 + 数据手册复核复核；超差时按故障树核对 FAN_PWM 与 THERMAL_CTRL_REG。
 
-## 交叉链接（R08-HW-06-038）
+## 交叉链接
 
-> 以下链接把 R08-HW-06-038 中的 《PWM 信号：选型定位与适用场景（清单）》 与 测试点与仪器探头接法 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《PWM 信号：选型定位与适用场景（清单）》 与测试点与仪器探头接法放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [RP2040 GC9A01 圆形屏 LVGL 移植：上位机/Qt/Web 预览与日志（散热）](/docs/software/r08-sw03-display-driver-graphics/009-display-06-16-sw-host-gui-preview)（软件编程 · SW-03）
 - [Linux 路线·HDMI 热插拔与 EDID：验收标准与自测清单（对照）](/docs/course/r08-cr07-linux-driver-route/041-display-03-13-course-acceptance-check)（课程路线 · CR-07）
-- [深化：Cortex-M4F 内核：时钟树与RCC配置（排错）](/docs/chips/ch-04-deepen/008-shenhua-obj09-asp04)（芯片专栏 · CH-04）
-- 原页互链：[PWM 信号：选型定位与适用场景（清单）](/docs/hardware/hw-06-deepen/029-shenhua-obj12-asp01)（同栏目基础页，R08 独立深化对应原页）
+- [Cortex-M4F 内核：时钟树与RCC配置（排错）](/docs/chips/ch-04-deepen/008-shenhua-obj09-asp04)（芯片专栏 · CH-04）
+- 原页互链：[PWM 信号：选型定位与适用场景（清单）](/docs/hardware/hw-06-deepen/029-shenhua-obj12-asp01)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[UART 串口：电气特性与安全边界（对照）：RGB 并口与 MIPI DSI/LVDS/e](./r08-deepen-hw-06-037.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RS-232 串口：信号完整性与PCB布局（实战）：量产校准与测试治具（驱动）](./r08-deepen-hw-06-039.md)

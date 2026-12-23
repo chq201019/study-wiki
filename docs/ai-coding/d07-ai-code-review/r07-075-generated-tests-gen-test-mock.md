@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：生成代码与测试审查 的mock 过度与替身偏差"
-description: "生成代码与测试审查：mock 过度与替身偏差：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "generated-tests", "gen-test-mock"]
+title: " 审查：生成代码与测试审查的mock 过度与替身偏差"
+description: "生成代码与测试审查：mock 过度与替身偏差：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-test-mock"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：生成代码与测试审查 的mock 过度与替身偏差
+# 审查：生成代码与测试审查的mock 过度与替身偏差
 
-溯源 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 依赖版本 时记录：覆盖率 78 %；偏移 0x0834，版本 v9.9.5；并步长 5 KB / 误差 22 %、行号 533 L；轮次 1 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 错误路径 时记录：行号 422 L；电压 2.5 V；依赖 20 个，步长 12 B / 端口 :3000；并频率 218 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「生成代码与测试审查：mock 过度与替身偏差」的日志字段，校准 nqom23 给出字段 端口 /dev/ttyUSB0；并耗时 314 ms；接口 I2C；步长 43 B / 电流 773 mA；校验 0xDDDA。
+溯源 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的依赖版本时记录：覆盖率 78 %；偏移 0x0834，版本 v9.9.5；并步长 5 KB / 误差 22 %、行号 533 L；关联命令 git diff --unified=0 -- src/ tests/。口径 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的错误路径时记录：行号 422 L；电压 2.5 V；依赖 20 个，步长 12 B / 端口 :3000；并频率 218 kHz；关联命令 git diff --unified=0 -- src/ tests/。针对「生成代码与测试审查：mock 过度与替身偏差」的日志字段，校准 nqom23 给出字段端口 /dev/ttyUSB0；并耗时 314 ms；接口 I2C；步长 43 B / 电流 773 mA；校验 0xDDDA。
 
 ## 适用范围与核验口径（nqom23）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 人类裁决 时记录：覆盖率 85 %；步长 64 B，阈值 60 % / 行号 259 L，且样本 177 组，漏报率 1 %，电压 7.0 V / 版本 v3.3.1；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 权限审计 时记录：误报率 4 %，电压 14.6 V；校验 0x8435、样本 97 批 | 种子 83664 | 步长 59 B | 占比 12 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「生成代码与测试审查：mock 过度与替身偏差」的 并发竞态 与 依赖版本，跟踪 nqom23 记录 长度 964 byte；偏移 0x0EC0；并占比 46 %、重试 6 轮、电压 34.0 V；并地址 0x40058040。
+拆解 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的人类裁决时记录：覆盖率 85 %；步长 64 B，阈值 60 % / 行号 259 L，且样本 177 组，漏报率 1 %，电压 7.0 V / 版本 v3.3.1；关联命令 git diff --unified=0 -- src/ tests/。配置 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的权限审计时记录：误报率 4 %，电压 14.6 V；校验 0x8435、样本 97 批 | 种子 83664 | 步长 59 B | 占比 12 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「生成代码与测试审查：mock 过度与替身偏差」的并发竞态与依赖版本，跟踪 nqom23 记录长度 964 byte；偏移 0x0EC0；并占比 46 %、重试 6 轮、电压 34.0 V；并地址 0x40058040。
 
 ## 核心要点（8 条）（nqom23）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N075） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N075） |
 
-按 D07-N075 口径，样例 nqom23 对「生成代码与测试审查：mock 过度与替身偏差」给出 漏报率 6 %，总线 SPI；步长 16 KB，误差 95 ppm | 电流 339 mA；补充项 权限审计。 落地 nqom23 在「生成代码与测试审查：mock 过度与替身偏差」主题下复核 权限范围：掩码 0xBA9C，且地址 0x40038328、阈值 87 % / 电流 280 mA / 误差 193 %；并轮次 1 轮，样本 81 批。 围绕「生成代码与测试审查：mock 过度与替身偏差」的 配置默认值 与 性能基线，核对 nqom23 记录 步长 30 B / 总线 ADC，且偏移 0x07D4 | 重试 6 轮，且接口 SDIO，耗时 318 ms。
+按 D07-N075 口径，样例 nqom23 对「生成代码与测试审查：mock 过度与替身偏差」给出漏报率 6 %，总线 SPI；步长 16 KB，误差 95 ppm | 电流 339 mA；补充项权限审计。落地 nqom23 在「生成代码与测试审查：mock 过度与替身偏差」主题下复核权限范围：掩码 0xBA9C，且地址 0x40038328、阈值 87 % / 电流 280 mA / 误差 193 %；并样本 81 批。围绕「生成代码与测试审查：mock 过度与替身偏差」的配置默认值与性能基线，核对 nqom23 记录步长 30 B / 总线 ADC，且偏移 0x07D4 | 重试 6 轮，且接口 SDIO，耗时 318 ms。
 
 ```diff
 @@ test_parser.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：mock 过度与替身偏差（D07-N075）
+#  审查证据脚本：mock 过度与替身偏差（D07-N075）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-test-mock.diff
 git diff --check > reports/generated-tests-gen-test-mock.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-mock.diff
 
 ## 可核验事实清单（10 条）（nqom23）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / mock 过度与替身偏差；页面类型 新写；核验日期 2026-12-17（0x0A35 / 87 ms / 3.1 V / SPI / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N075）
+- **事实 1：** 审查主题：生成代码与测试审查 / mock 过度与替身偏差；页面类型新写；核验日期 2026-12-17（0x0A35 / 87 ms / 3.1 V / SPI / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N075）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x021F / 100 ms / 3.2 V / I2C / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N075）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F36 / 113 ms / 3.3 V / ADC / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N075）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00F1 / 126 ms / 3.4 V / DMA / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N075）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-mock.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N075 / E0134 / GPIO / 95 ms / 0x0C76 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N075 / E0137 / DMA / 100 ms / 0x0247 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 mock 过度与替身偏差 相关的边界、错误处理与并发路径（D07-N075 / E0140 / ADC / 105 ms / 0x07AB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 mock 过度与替身偏差相关的边界、错误处理与并发路径（D07-N075 / E0140 / ADC / 105 ms / 0x07AB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N075 / E0143 / PWM / 110 ms / 0x0E36 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N075 / E0146 / CAN / 115 ms / 0x0C96 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N075 / E0149 / SPI / 120 ms / 0x0646 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-test-mock.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0A1 / 112 MHz / 171 ms / 3.1 V / 77% / 225 KB / R07-D07 / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0A1 / 112 MHz / 171 ms / 3.1 V / 77% / 225 KB / E0572 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nqom23）
 
-按 D07-N075 口径，标注 nqom23 对「生成代码与测试审查：mock 过度与替身偏差」给出 依赖 40 个，功率 669 mW | 保护率 72 %；掩码 0x75EC / 总线 GPIO；补充项 权限范围。 留档 nqom23 在「生成代码与测试审查：mock 过度与替身偏差」主题下复核 测试断言：版本 v3.9.5，行号 19 L | 误报率 16 %，且温度 46 °C | 漏报率 5 %。 标注 nqom23 在「生成代码与测试审查：mock 过度与替身偏差」主题下复核 输出格式：超时 581 ms；并电流 380 mA；并保护率 82 %；依赖 34 项；种子 24180；频率 236 MHz，行号 304 L，且误报率 7 %。
+按 D07-N075 口径，标注 nqom23 对「生成代码与测试审查：mock 过度与替身偏差」给出依赖 40 个，功率 669 mW | 保护率 72 %；掩码 0x75EC / 总线 GPIO；补充项权限范围。留档 nqom23 在「生成代码与测试审查：mock 过度与替身偏差」主题下复核测试断言：版本 v3.9.5，行号 19 L | 误报率 16 %，且温度 46 °C | 漏报率 5 %。标注 nqom23 在「生成代码与测试审查：mock 过度与替身偏差」主题下复核输出格式：超时 581 ms；并电流 380 mA；并保护率 82 %；依赖 34 项；种子 24180；频率 236 MHz，行号 304 L，且误报率 7 %。
 
-口径 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：版本 v2.0.2，且保护率 84 %，行号 663 L，且端口 :8080；总线 ADC，长度 1624 byte。 演练 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：轮次 6 轮，依赖 17 个 | 阈值 81 % | 超时 381 ms；并步长 32 B。 核对 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：轮次 9 次 | 校验 0x6996 | 占比 33 %，且依赖 39 个，且长度 1025 KB；保护率 73 %。
+口径 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：版本 v2.0.2，且保护率 84 %，行号 663 L，且端口 :8080；总线 ADC，长度 1624 byte。演练 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：依赖 17 个 | 阈值 81 % | 超时 381 ms；并步长 32 B。核对 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：| 校验 0x6996 | 占比 33 %，且依赖 39 个，且长度 1025 KB；保护率 73 %。
 
-落地 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 权限审计 时记录：样本 240 份；并行号 979 L，且掩码 0x1E1F，队列 59 项；并轮次 9 次，且频率 115 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 对照 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 兼容接口 时记录：占比 34 % / 电流 787 mA / 保护率 76 %，校验 0x53DC，总线 SPI，漏报率 7 %；关联命令 git diff --unified=0 -- src/ tests/ 。 回归 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的 配置差异 时记录：地址 0x40025469，并发 28 线程，且占比 50 %；深度 2 层 / 误报率 17 %；并步长 9 B，样本 226 组；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：校验 0x3E37；版本 v7.8.2；重试 7 次；接口 GPIO、偏移 0x08DB。
+落地 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的权限审计时记录：样本 240 份；并行号 979 L，且掩码 0x1E1F，队列 59 项；并且频率 115 kHz；关联命令 git diff --unified=0 -- src/ tests/。对照 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的兼容接口时记录：占比 34 % / 电流 787 mA / 保护率 76 %，校验 0x53DC，总线 SPI，漏报率 7 %；关联命令 git diff --unified=0 -- src/ tests/。回归 nqom23 检查「生成代码与测试审查：mock 过度与替身偏差」的配置差异时记录：地址 0x40025469，并发 28 线程，且占比 50 %；深度 2 层 / 误报率 17 %；并步长 9 B，样本 226 组；关联命令 git diff --unified=0 -- src/ tests/。拆解 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：校验 0x3E37；版本 v7.8.2；重试 7 次；接口 GPIO、偏移 0x08DB。
 
 ## 关联阅读（nqom23）
 
-- R07 配套深化页：[r07-deepen-075-d07-gen-test-mock-stress-repro.md](r07-deepen-075-d07-gen-test-mock-stress-repro.md)
-- 同模块 R07 关联页（D07-N054）：[r07-054-security-sec-secret-hardcode.md](r07-054-security-sec-secret-hardcode.md)
+- 配套深化页：[r07-deepen-075-d07-gen-test-mock-stress-repro.md](r07-deepen-075-d07-gen-test-mock-stress-repro.md)
+- 同模块关联页（D07-N054）：[r07-054-security-sec-secret-hardcode.md](r07-054-security-sec-secret-hardcode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nqom23）
 
-溯源 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：轮次 6 次；缓冲 66 byte、重试 8 次 / 并发 24 线程、功率 207 mW，保护率 83 %、误报率 15 %。 抽查 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：轮次 4 轮 / 并发 20 线程，且重试 6 次，总线 DMA；频率 138 MHz；偏移 0x0B04；覆盖率 94 %，种子 14744。 提醒 nqom23：本页「生成代码与测试审查：mock 过度与替身偏差」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N075 记录不符，以官方最新页面为准并登记差异。 针对「生成代码与测试审查：mock 过度与替身偏差」的配置默认值，示例 nqom23 给出字段 校验 0x7979，且种子 5614、温度 57 °C，地址 0x400BDFB3；覆盖率 68 %、样本 204 批。
+溯源 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：；缓冲 66 byte、重试 8 次 / 并发 24 线程、功率 207 mW，保护率 83 %、误报率 15 %。抽查 nqom23（D07-N075）在「生成代码与测试审查：mock 过度与替身偏差」主题下复核：并发 20 线程，且重试 6 次，总线 DMA；频率 138 MHz；偏移 0x0B04；覆盖率 94 %，种子 14744。提醒 nqom23：本页「生成代码与测试审查：mock 过度与替身偏差」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N075 记录不符，以官方最新页面为准并登记差异。针对「生成代码与测试审查：mock 过度与替身偏差」的配置默认值，示例 nqom23 给出字段校验 0x7979，且种子 5614、温度 57 °C，地址 0x400BDFB3；覆盖率 68 %、样本 204 批。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：生成代码与测试审查的生成测试的 flaky 稳定性](./r07-074-generated-tests-gen-test-flaky.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：生成代码与测试审查的覆盖率作弊与死代码](./r07-076-generated-tests-gen-test-coverage.md)

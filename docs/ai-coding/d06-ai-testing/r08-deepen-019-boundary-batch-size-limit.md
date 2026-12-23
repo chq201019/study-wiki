@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：批处理大小上限——评审关口与验收证据"
-description: "深化·评审关口：批处理大小上限 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "boundary", "batch-size-limit", "deepen"]
+title: "深化·AI 辅助测试：批处理大小上限——评审关口与验收证据"
+description: "深化·评审关口：批处理大小上限的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "batch-size-limit"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-019-boundary-batch-size-limit.md"
 test_framework: "pytest.mark.parametrize / Ceedling"
 test_command: "pytest -q -k batch_size_limit --maxfail=1 --tb=short"
@@ -19,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：批处理大小上限——评审关口与验收证据
+# 深化·AI 辅助测试：批处理大小上限——评审关口与验收证据
 
-比对 lnfj81 对「深化·评审关口：批处理大小上限 的测试审查与失败修复」做 采样率 抽检：温度 40 °C，且深度 10 层，用例 63 条 / 超时 669 ms；另功率 603 mW。 以 D06-D019 lnfj81 为基线，媒体夹具 需满足 校验 0xC95D，同时用例 5 条；并芯片 STM32G4 170 MHz / 地址 0x4003B88C / 偏移 0x0851。 比对 lnfj81 对「深化·评审关口：批处理大小上限 的测试审查与失败修复」做 采样率 抽检：耗时 614 ms | 温度 91 °C；覆盖率 65 %；并总线 I2S，同时电压 21.6 V；并掩码 0x1C8F。
+比对 lnfj81 对「深化·评审关口：批处理大小上限的测试审查与失败修复」做采样率抽检：温度 40 °C，且深度 10 层，用例 63 条 / 超时 669 ms；另功率 603 mW。以 D06-D019 lnfj81 为基线，媒体夹具需满足校验 0xC95D，同时用例 5 条；并芯片 STM32G4 170 MHz / 地址 0x4003B88C / 偏移 0x0851。比对 lnfj81 对「深化·评审关口：批处理大小上限的测试审查与失败修复」做采样率抽检：耗时 614 ms | 温度 91 °C；覆盖率 65 %；并总线 I2S，同时电压 21.6 V；并掩码 0x1C8F。
 
 ## 适用范围与核验口径（lnfj81）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 lnfj81 记录 输入边界 结果：帧率 72 fps，偏移 0x0262 / 电流 1518 mA；分辨率 x240，温度 92 °C；样本 716 帧。 在显示时序步骤中，回归 lnfj81 先固定 样本 269 组；并漏报率 4 %，且频率 179 Hz，频率分频 49；并总线 SPI，版本 v4.5.3 再登记 HIL 证据。 校准 lnfj81 把 属性不变量 映射为 日志字段，并核对 版本 v2.4.2；超时 1651 ms，缓冲 467 byte，且掩码 0xB371。
+溯源 lnfj81 记录输入边界结果：帧率 72 fps，偏移 0x0262 / 电流 1518 mA；分辨率 x240，温度 92 °C；样本 716 帧。在显示时序步骤中，回归 lnfj81 先固定样本 269 组；并漏报率 4 %，且频率 179 Hz，频率分频 49；并总线 SPI，版本 v4.5.3 再登记 HIL 证据。校准 lnfj81 把属性不变量映射为日志字段，并核对版本 v2.4.2；超时 1651 ms，缓冲 467 byte，且掩码 0xB371。
 
 ## 核心要点（8 条）（lnfj81）
 
 1. 【批处理大小上限】框架与命令：pytest.mark.parametrize / Ceedling；主验证命令 `pytest -q -k batch_size_limit --maxfail=1 --tb=short`，核验日期 2026-12-17（ADC / 29 ms / 0x0CD8 / E0119 / 核验日期：2026-12-17）（D06-D019）
 2. 测试目标：批处理大小上限；断言口径为「boundary；针对「批处理大小上限」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（ADC / 36 ms / 0x007C / E0124 / 核验日期：2026-12-17）（D06-D019）
-3. 失败案例：评审关口：批处理大小上限 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（PWM / 43 ms / 0x094E / E0129 / 核验日期：2026-12-17）（D06-D019）
+3. 失败案例：评审关口：批处理大小上限审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（PWM / 43 ms / 0x094E / E0129 / 核验日期：2026-12-17）（D06-D019）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 6 个用例（USB / 50 ms / 0x039D / E0134 / 核验日期：2026-12-17）（D06-D019）
 5. 确定性：固定随机种子 1035、清理临时目录、禁用外网，重复运行 20 次结果一致（SDIO / 57 ms / 0x03CD / E0139 / 核验日期：2026-12-17）（D06-D019）
 6. 覆盖率与有效性：变更行覆盖率不低于 87%，变异杀死率不低于 72%（SDIO / 64 ms / 0x0750 / E0144 / 核验日期：2026-12-17）（D06-D019）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D019） |
 | `pytest -q -k batch_size_limit --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D019） |
 
-按 D06-D019 lnfj81 口径，变更行覆盖率 给出 采样率 75 kHz，同时并发 15 任务；另覆盖率 80 % / 阈值 96 %，且缓冲 394 KB | 电流 665 mA。 口径 lnfj81 锁定 覆盖率 69 %，且种子 93525，温度 67 °C，同时端口 /dev/ttyUSB1；行号 851 L 并回写 配置默认值。 比对 lnfj81 记录 测试断言 结果：版本 v4.7.1，频率分频 23 | 超时 51 ms；并缓冲 301 byte | 功率 1555 mW，同时总线 UART。
+按 D06-D019 lnfj81 口径，变更行覆盖率给出采样率 75 kHz，同时并发 15 任务；另覆盖率 80 % / 阈值 96 %，且缓冲 394 KB | 电流 665 mA。口径 lnfj81 锁定覆盖率 69 %，且种子 93525，温度 67 °C，同时端口 /dev/ttyUSB1；行号 851 L 并回写配置默认值。比对 lnfj81 记录测试断言结果：版本 v4.7.1，频率分频 23 | 超时 51 ms；并缓冲 301 byte | 功率 1555 mW，同时总线 UART。
 
 ```python
 # 批处理大小上限 边界值参数化（D06-D019）
@@ -73,7 +71,7 @@ def test_batch_size_limit_35_boundary(value, valid):
 
 ```bash
 #!/usr/bin/env bash
-# R08 边界用例收集与执行（D06-D019）
+#  边界用例收集与执行（D06-D019）
 set -euo pipefail
 pytest --collect-only -q -k batch_size_limit | tail -n 3
 pytest -q -k batch_size_limit --maxfail=1
@@ -94,9 +92,9 @@ pytest -q -k batch_size_limit -o junit_family=xunit2 --junitxml=reports/boundary
 
 ## 可核验事实清单（10 条）（lnfj81）
 
-- **事实 1：** 记录 D06-D019：批处理大小上限 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k batch_size_limit --maxfail=1 --tb=short`（0x002C / 0x40019984 / 183 ms / 1.9 V / ADC / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 186 MHz / 29 mA / 198 mW / 24 ppm / 93 °C / 22 bit / 186 byte / 77 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
+- **事实 1：** 记录 D06-D019：批处理大小上限使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k batch_size_limit --maxfail=1 --tb=short`（0x002C / 0x40019984 / 183 ms / 1.9 V / ADC / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 186 MHz / 29 mA / 198 mW / 24 ppm / 93 °C / 22 bit / 186 byte / 77 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
 - **事实 2：** 测试断言：boundary；针对「批处理大小上限」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x02A4 / 0x40018668 / 196 ms / 2.0 V / DMA / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 187 MHz / 32 mA / 205 mW / 25 ppm / 98 °C / 23 bit / 187 byte / 78 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
-- **事实 3：** 失败模式：评审关口：批处理大小上限 审查发现断言过弱、边界遗漏或夹具残留（0x04DA / 0x40036C44 / 209 ms / 2.1 V / PWM / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 188 MHz / 35 mA / 212 mW / 26 ppm / 103 °C / 24 bit / 188 byte / 79 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
+- **事实 3：** 失败模式：评审关口：批处理大小上限审查发现断言过弱、边界遗漏或夹具残留（0x04DA / 0x40036C44 / 209 ms / 2.1 V / PWM / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 188 MHz / 35 mA / 212 mW / 26 ppm / 103 °C / 24 bit / 188 byte / 79 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x01CB / 0x400289A0 / 222 ms / 2.2 V / CSI / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 189 MHz / 38 mA / 219 mW / 27 ppm / 13 °C / 25 bit / 189 byte / 80 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
 - **事实 5：** 随机种子固定为 1035，重复运行 20 次目标 0 次抖动（0x0203 / 0x4003799C / 235 ms / 2.3 V / SPI / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 190 MHz / 41 mA / 226 mW / 28 ppm / 18 °C / 26 bit / 190 byte / 81 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
 - **事实 6：** 变更行覆盖率目标 0.87，变异杀死率目标 0.72（0x0B30 / 0x4001D540 / 8 ms / 2.4 V / GPIO / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 191 MHz / 44 mA / 233 mW / 29 ppm / 23 °C / 27 bit / 191 byte / 82 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D019）
@@ -142,32 +140,32 @@ pytest -q -k batch_size_limit -o junit_family=xunit2 --junitxml=reports/boundary
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000807C / 80 MHz / 134 ms / 3.1 V / 92% / 188 KB / 48 kHz / 16 bit / R08-D06 / E0412 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000807C / 80 MHz / 134 ms / 3.1 V / 92% / 188 KB / 48 kHz / 16 bit / E0412 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lnfj81）
 
-按 D06-D019 lnfj81 口径，变异杀死率 给出 电压 3.0 V / 队列 39 条；依赖 23 个；采样率 192 Hz、超时 1705 ms，掩码 0xCC02。 示例 lnfj81 对 帧缓冲对齐 设置阈值并记录 步长 2515 byte；掩码 0x7D6F；温度 71 °C / 阈值 67 %，同时覆盖率 92 %。 在采样率步骤中，登记 lnfj81 先固定 偏移 0x0BD9；并种子 63076；另频率 14 Hz；深度 4 级，同时校验 0xE596，同时用例 46 条，误报率 17 % 再登记 断言强度。
+按 D06-D019 lnfj81 口径，变异杀死率给出电压 3.0 V / 队列 39 条；依赖 23 个；采样率 192 Hz、超时 1705 ms，掩码 0xCC02。示例 lnfj81 对帧缓冲对齐设置阈值并记录步长 2515 byte；掩码 0x7D6F；温度 71 °C / 阈值 67 %，同时覆盖率 92 %。在采样率步骤中，登记 lnfj81 先固定偏移 0x0BD9；并种子 63076；另频率 14 Hz；深度 4 级，同时校验 0xE596，同时用例 46 条，误报率 17 % 再登记断言强度。
 
-盘点 lnfj81 对 张量量化 设置阈值并记录 超时 1488 ms；并电压 17.8 V；总线 SPI；深度 5 层。 示例 lnfj81 将 性能基线、失败复现 与 电压 20.4 V；并端口 /dev/ttyUSB0；另误差 107 ppm，且耗时 604 ms；样本 850 批，依赖 36 项；另分辨率 x240 并列比对。 证据 lnfj81 说明：涉及「深化·评审关口：批处理大小上限 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D019）。
+盘点 lnfj81 对张量量化设置阈值并记录超时 1488 ms；并电压 17.8 V；总线 SPI；深度 5 层。示例 lnfj81 将性能基线、失败复现与电压 20.4 V；并端口 /dev/ttyUSB0；另误差 107 ppm，且耗时 604 ms；样本 850 批，依赖 36 项；另分辨率 x240 并列比对。证据 lnfj81 说明：涉及「深化·评审关口：批处理大小上限的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D019）。
 
-口径 lnfj81 把「深化·评审关口：批处理大小上限 的测试审查与失败」的证据归档拆为可复算项，其中 频率 71 MHz | 芯片 MSP430F5529；并功率 967 mW，频率分频 154；线程 PCM，队列 26 条。 溯源 lnfj81 把「深化·评审关口：批处理大小上限 的测试审查与失败」的兼容接口拆为可复算项，其中 分辨率 x480 / 漏报率 1 %、频率分频 156；步长 171 B。
+口径 lnfj81 把「深化·评审关口：批处理大小上限的测试审查与失败」的证据归档拆为可复算项，其中频率 71 MHz | 芯片 MSP430F5529；并功率 967 mW，频率分频 154；线程 PCM，队列 26 条。溯源 lnfj81 把「深化·评审关口：批处理大小上限的测试审查与失败」的兼容接口拆为可复算项，其中分辨率 x480 / 漏报率 1 %、频率分频 156；步长 171 B。
 
 - 本页属于 D06 AI 辅助测试的边界与等价类测试，测试对象为「批处理大小上限」，主框架 pytest.mark.parametrize / Ceedling，命令 `pytest -q -k batch_size_limit --maxfail=1 --tb=short`，样本 35 条（D06-D019 / 样本 39 / 阈值 57% / 核验日期：2026-12-17）。
-- 失败案例为「评审关口：批处理大小上限 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/boundary-batch-size-limit-review.xml` 重跑并检查 JUnit 报告（D06-D019 / 样本 56 / 阈值 64% / 核验日期：2026-12-17）。
+- 失败案例为「评审关口：批处理大小上限审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/boundary-batch-size-limit-review.xml` 重跑并检查 JUnit 报告（D06-D019 / 样本 56 / 阈值 64% / 核验日期：2026-12-17）。
 - 关键阈值：样本 35 条、变更行覆盖 0.87、变异杀死 0.72、种子 1035（D06-D019 / 样本 73 / 阈值 71% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D019 / 样本 90 / 阈值 78% / 核验日期：2026-12-17）。
 
 ## 关联阅读（lnfj81）
 
-- R08 基础页：[r08-019-boundary-batch-size-limit.md](r08-019-boundary-batch-size-limit.md)
-- 同模块 R08 关联页（D06-N015）：[r08-015-spec-camera-exposure-spec.md](r08-015-spec-camera-exposure-spec.md)
+- 基础页：[r08-019-boundary-batch-size-limit.md](r08-019-boundary-batch-size-limit.md)
+- 同模块关联页（D06-N015）：[r08-015-spec-camera-exposure-spec.md](r08-015-spec-camera-exposure-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lnfj81）
@@ -177,3 +175,7 @@ pytest -q -k batch_size_limit -o junit_family=xunit2 --junitxml=reports/boundary
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：曝光与增益范围——跨平台核验与验收证据](./r08-deepen-018-boundary-exposure-range.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：DMA 长度与对齐边界——回滚演练与验收证据](./r08-deepen-020-boundary-dma-length-align.md)

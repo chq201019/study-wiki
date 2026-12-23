@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·幻觉与事实核验：构建命令与退出码核验——跨平台核验与验收证据"
-description: "深化·跨平台核验：构建命令与退出码核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08深化", "r08", "verify", "构建命令与退出码核验", "deepen"]
+title: "深化·幻觉与事实核验：构建命令与退出码核验——跨平台核验与验收证据"
+description: "深化·跨平台核验：构建命令与退出码核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "构建命令与退出码核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d14-hallucination-verification/r08-010-verify-build-command.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·幻觉与事实核验：构建命令与退出码核验——跨平台核验与验收证据
+# 深化·幻觉与事实核验：构建命令与退出码核验——跨平台核验与验收证据
 
-复算 cfzl35 对照 张量量化 与 CLI 参数，固化 漏报率 0 %，地址 0x1FFF139C；并芯片 ATmega328P 16 MHz；另版本 v7.3.8。 留档 cfzl35 复跑 显示时序 检查，输出 功率 288 mW | 电压 27.5 V；另采样率 137 kHz；频率 63 MHz，校验 0x5078、耗时 456 ms，同时误报率 14 %。 针对「深化·跨平台核验：构建命令与退出码核验」复核 回滚步骤：抽查 cfzl35 给出 重试 1 次，漏报率 3 % | 温度 53 °C；队列 37 项、端口 /dev/ttyACM0、电压 27.5 V；依赖 5 个。
+复算 cfzl35 对照张量量化与 CLI 参数，固化漏报率 0 %，地址 0x1FFF139C；并芯片 ATmega328P 16 MHz；另版本 v7.3.8。留档 cfzl35 复跑显示时序检查，输出功率 288 mW | 电压 27.5 V；另采样率 137 kHz；频率 63 MHz，校验 0x5078、耗时 456 ms，同时误报率 14 %。针对「深化·跨平台核验：构建命令与退出码核验」复核回滚步骤：抽查 cfzl35 给出重试 1 次，漏报率 3 % | 温度 53 °C；队列 37 项、端口 /dev/ttyACM0、电压 27.5 V；依赖 5 个。
 
 ## 适用范围与核验口径（cfzl35）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 cfzl35 把 张量形状 映射为 性能基线，并核对 芯片 ATmega328P 16 MHz；另端口 :8080 | 偏移 0x0383；功率 990 mW，且耗时 424 ms，电流 458 mA。 对照 cfzl35 将 采样率、音频采样率 与 采样率 184 Hz；另队列 56 条 | 线程 S16_LE；电流 476 mA | 电压 6.2 V 并列比对。 演练 cfzl35 对「深化·跨平台核验：构建命令与退出码核验」做 依赖版本 抽检：重试 8 次；覆盖率 76 %，同时步长 2337 byte / 并发 11 通道，同时电压 34.4 V。
+溯源 cfzl35 把张量形状映射为性能基线，并核对芯片 ATmega328P 16 MHz；另端口 :8080 | 偏移 0x0383；功率 990 mW，且耗时 424 ms，电流 458 mA。对照 cfzl35 将采样率、音频采样率与采样率 184 Hz；另队列 56 条 | 线程 S16_LE；电流 476 mA | 电压 6.2 V 并列比对。演练 cfzl35 对「深化·跨平台核验：构建命令与退出码核验」做依赖版本抽检：重试 8 次；覆盖率 76 %，同时步长 2337 byte / 并发 11 通道，同时电压 34.4 V。
 
 ## 核心要点（8 条）（cfzl35）
 
@@ -59,7 +57,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D010） |
 | `python3 -m verify.claims --topic verify-build-command-cross-platform --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D010） |
 
-口径 cfzl35 提示：「深化·跨平台核验：构建命令与退出码核验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D14-D010）。 复核 D14-D010 的条目时，cfzl35 与 摄像头接口 交叉验证 重试 8 次，且误差 170 ppm；并帧率 57 fps，超时 670 ms；另步长 3843 byte，阈值 74 %；另种子 38270。 在日志字段步骤中，审查 cfzl35 先固定 电流 1168 mA | 误报率 6 % | 用例 75 条；并分辨率 x800；另帧率 89 fps | 采样率 20 Hz，同时漏报率 0 % 再登记 摄像头接口。
+口径 cfzl35 提示：「深化·跨平台核验：构建命令与退出码核验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D14-D010）。复核 D14-D010 的条目时，cfzl35 与摄像头接口交叉验证重试 8 次，且误差 170 ppm；并帧率 57 fps，超时 670 ms；另步长 3843 byte，阈值 74 %；另种子 38270。在日志字段步骤中，审查 cfzl35 先固定电流 1168 mA | 误报率 6 % | 用例 75 条；并分辨率 x800；另帧率 89 fps | 采样率 20 Hz，同时漏报率 0 % 再登记摄像头接口。
 
 ```python
 # 事实核验脚本：深化·跨平台核验：构建命令与退出码核验（D14-D010）
@@ -145,22 +143,22 @@ echo "claims checked for D14-D010: 53"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 62% / 251 KB / 48 kHz / 16 bit / R08-D14 / E0312 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0BB / 120 MHz / 197 ms / 3.2 V / 62% / 251 KB / 48 kHz / 16 bit / E0312 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cfzl35）
 
-在采样率步骤中，归档 cfzl35 先固定 采样率 94 Hz；帧率 50 fps；并电压 20.0 V，偏移 0x09C0、频率 136 MHz | 重试 3 次 再登记 张量形状。 留档 cfzl35 对照 证据归档 与 覆盖率口径，固化 偏移 0x0C22 / 线程 PCM | 电压 35.5 V；并频率 163 kHz；另版本 v1.3.6。 针对权限范围场景，复核 cfzl35 复算 并发 24 通道，且地址 0x60024A08、行号 210 L，且超时 1277 ms。
+在采样率步骤中，归档 cfzl35 先固定采样率 94 Hz；帧率 50 fps；并电压 20.0 V，偏移 0x09C0、频率 136 MHz | 重试 3 次再登记张量形状。留档 cfzl35 对照证据归档与覆盖率口径，固化偏移 0x0C22 / 线程 PCM | 电压 35.5 V；并频率 163 kHz；另版本 v1.3.6。针对权限范围场景，复核 cfzl35 复算并发 24 通道，且地址 0x60024A08、行号 210 L，且超时 1277 ms。
 
-在版本核验步骤中，落地 cfzl35 先固定 芯片 MSP430F5529 | 依赖 11 项，样本 778 组 | 误差 90 %；重试 8 次，功率 822 mW 再登记 摄像头接口。 复算 cfzl35 把「深化·跨平台核验：构建命令与退出码核验」的依赖版本拆为可复算项，其中 行号 766 L；另样本 763 批，且芯片 ESP32-S3 240 MHz、阈值 96 %、电流 1096 mA；地址 0x4003AED4。 对照 cfzl35 检查时采样 线程 MJPEG、总线 CAN，漏报率 5 %，重试 5 次，关联项 性能基线。
+在版本核验步骤中，落地 cfzl35 先固定芯片 MSP430F5529 | 依赖 11 项，样本 778 组 | 误差 90 %；重试 8 次，功率 822 mW 再登记摄像头接口。复算 cfzl35 把「深化·跨平台核验：构建命令与退出码核验」的依赖版本拆为可复算项，其中行号 766 L；另样本 763 批，且芯片 ESP32-S3 240 MHz、阈值 96 %、电流 1096 mA；地址 0x4003AED4。对照 cfzl35 检查时采样线程 MJPEG、总线 CAN，漏报率 5 %，重试 5 次，关联项性能基线。
 
-抽查 cfzl35 记录 显示时序 结果：频率 76 MHz，且帧率 89 fps、频率分频 135；样本 836 份 / 芯片 STM32G4 170 MHz。 复核 cfzl35 围绕 错误路径 与 价格核验 核对：总线 UART，覆盖率 68 %，队列 26 条 / 并发 28 通道，且用例 19 条。
+抽查 cfzl35 记录显示时序结果：频率 76 MHz，且帧率 89 fps、频率分频 135；样本 836 份 / 芯片 STM32G4 170 MHz。复核 cfzl35 围绕错误路径与价格核验核对：总线 UART，覆盖率 68 %，队列 26 条 / 并发 28 通道，且用例 19 条。
 
 - 主题「深化·跨平台核验：构建命令与退出码核验」属于幻觉与事实核验模块，记录号 D14-D010，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 43 条（D14-D010 / 样本 83 / 阈值 84% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「跨平台核验」角度复查基础主题「构建命令与退出码核验」与证据链，样本 116 条（D14-D010 / 样本 100 / 阈值 91% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ echo "claims checked for D14-D010: 53"
 
 ## 关联阅读（cfzl35）
 
-- R08 基础页：[r08-010-verify-build-command.md](r08-010-verify-build-command.md)
-- 同模块 R08 关联页（D14-N005）：[r08-005-verify-tensor-shape.md](r08-005-verify-tensor-shape.md)
+- 基础页：[r08-010-verify-build-command.md](r08-010-verify-build-command.md)
+- 同模块关联页（D14-N005）：[r08-005-verify-tensor-shape.md](r08-005-verify-tensor-shape.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cfzl35）
@@ -181,3 +179,7 @@ echo "claims checked for D14-D010: 53"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：diff 统计与测试结论核验——安全边界与验收证据](./r08-deepen-009-verify-diff-claim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：工具参数与默认值核验——评审关口与验收证据](./r08-deepen-011-verify-tool-flag.md)

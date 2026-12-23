@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：状态迁移 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：状态迁移：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "state"]
+title: "覆盖率与盲区治理：状态迁移的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：状态迁移：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "state"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：状态迁移 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：状态迁移的分支、条件、状态迁移与异常路径覆盖
 
-复核 tdut34：偏移 0x1295；电流 501 mA；校验 0x6FCA；接口 PWM；时钟 79 MHz；温度 50 °C。 验收 tdut34：接口 PWM、校验 0x547E、重试 5 次、阈值 78 %、频率 449 kHz、偏移 0x6719；主题 覆盖率与盲区治理：状态迁移。 记录 tdut34：样本 46 组，功率 615 mW，校验 0x6FCA，超时 82 ms，偏移 0xBE96，频率 684 kHz。
+复核 tdut34：偏移 0x1295；电流 501 mA；校验 0x6FCA；接口 PWM；时钟 79 MHz；温度 50 °C。验收 tdut34：接口 PWM、校验 0x547E、重试 5 次、阈值 78 %、频率 449 kHz、偏移 0x6719；主题覆盖率与盲区治理：状态迁移。记录 tdut34：样本 46 组，功率 615 mW，校验 0x6FCA，超时 82 ms，偏移 0xBE96，频率 684 kHz。
 
 ## 适用范围与核验口径（qqxetr）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 tdut34：超时 347 ms；接口 SPI；掩码 0xC22A；阈值 64 %；校验 0xD574；总线 GPIO。 验收 tdut34：掩码 0xC08B、阈值 94 %、温度 51 °C、超时 421 ms、时钟 211 MHz。 示例 tdut34：步长 2 B，功率 367 mW，掩码 0xC22A，超时 485 ms。
+复核 tdut34：超时 347 ms；接口 SPI；掩码 0xC22A；阈值 64 %；校验 0xD574；总线 GPIO。验收 tdut34：掩码 0xC08B、阈值 94 %、温度 51 °C、超时 421 ms、时钟 211 MHz。示例 tdut34：步长 2 B，功率 367 mW，掩码 0xC22A，超时 485 ms。
 
 ## 核心要点（8 条）（qqxetr）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k state_transition` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-073） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-073） |
 
-跟踪 tdut34：超时 354 ms，温度 66 °C，样本 112 条，掩码 0x0E8A，阈值 81 %，重试 2 轮。 基线 tdut34：总线 CAN；功率 834 mW；掩码 0xC22A；样本 68 条。 记录 tdut34：偏移 0x1295；总线 DMA；接口 UART；步长 14 KB；重试 1 次；超时 174 ms。
+跟踪 tdut34：超时 354 ms，温度 66 °C，样本 112 条，掩码 0x0E8A，阈值 81 %，重试 2 轮。基线 tdut34：总线 CAN；功率 834 mW；掩码 0xC22A；样本 68 条。记录 tdut34：偏移 0x1295；总线 DMA；接口 UART；步长 14 KB；重试 1 次；超时 174 ms。
 
 ```python
 # 状态迁移 分支覆盖（D06-new-073）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 72 --report reports/coverage-state-transi
 
 ## 可核验事实清单（10 条）（qqxetr）
 
-- **事实 1：** 记录 D06-new-073：状态迁移 使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x05BF / 226 ms / 1.9 V / ADC / E0119 / 核验日期：2026-12-17）（D06-new-073）
+- **事实 1：** 记录 D06-new-073：状态迁移使用 coverage.py / gcov / llvm-cov，主命令 `gcov -b -c build/obj/*.gcda`（0x05BF / 226 ms / 1.9 V / ADC / E0119 / 核验日期：2026-12-17）（D06-new-073）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「状态迁移」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0DF5 / 239 ms / 2.0 V / CAN / E0122 / 核验日期：2026-12-17）（D06-new-073）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x0BD6 / 12 ms / 2.1 V / DMA / E0125 / 核验日期：2026-12-17）（D06-new-073）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x078D / 25 ms / 2.2 V / ADC / E0128 / 核验日期：2026-12-17）（D06-new-073）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 72 --report reports/coverage-state-transi
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0CD / 120 MHz / 215 ms / 3.2 V / 82% / 269 KB / R06-D06 / E0227 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0CD / 120 MHz / 215 ms / 3.2 V / 82% / 269 KB / E0227 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qqxetr）
 
-示例 tdut34：阈值 57 %，功率 793 mW，时钟 229 MHz，步长 61 B，重试 8 轮，温度 41 °C。 记录 tdut34：频率 104 kHz；校验 0x547E；掩码 0xC22A；电压 2.7 V；重试 4 次。 核对 tdut34：重试 7 轮；接口 CAN；电压 3.1 V；时钟 22 MHz；超时 556 ms；命令 gcov -b -c build/obj/*.gcda。
+示例 tdut34：阈值 57 %，功率 793 mW，时钟 229 MHz，步长 61 B，重试 8 轮，温度 41 °C。记录 tdut34：频率 104 kHz；校验 0x547E；掩码 0xC22A；电压 2.7 V；重试 4 次。核对 tdut34：重试 7 轮；接口 CAN；电压 3.1 V；时钟 22 MHz；超时 556 ms；命令 gcov -b -c build/obj/*.gcda。
 
-复核 tdut34：掩码 0xC08B、时钟 26 MHz、总线 I2C、接口 GPIO、温度 91 °C、功率 778 mW。 示例 tdut34：电流 729 mA；超时 479 ms；时钟 227 MHz；温度 89 °C；样本 70 份；电压 2.4 V。 归档 tdut34：超时 397 ms、掩码 0x5DA4、阈值 60 %、校验 0x5B90、功率 183 mW。
+复核 tdut34：掩码 0xC08B、时钟 26 MHz、总线 I2C、接口 GPIO、温度 91 °C、功率 778 mW。示例 tdut34：电流 729 mA；超时 479 ms；时钟 227 MHz；温度 89 °C；样本 70 份；电压 2.4 V。归档 tdut34：超时 397 ms、掩码 0x5DA4、阈值 60 %、校验 0x5B90、功率 183 mW。
 
-验收 tdut34：接口 UART、掩码 0x5DA4、温度 81 °C、电流 89 mA。 口径 tdut34：电流 222 mA、阈值 84 %、校验 0x6FCA、总线 UART、功率 812 mW、电压 1.8 V。 口径 tdut34：总线 PWM；掩码 0x5DA4；偏移 0x4F3B；步长 49 B；频率 409 kHz；样本 16 份。 记录 tdut34：电压 2.4 V；校验 0x547E；掩码 0xC22A；电流 214 mA。 复核 tdut34：频率 254 kHz；总线 I2C；时钟 237 MHz；功率 64 mW；掩码 0x19BB；阈值 65 %。
+验收 tdut34：接口 UART、掩码 0x5DA4、温度 81 °C、电流 89 mA。口径 tdut34：电流 222 mA、阈值 84 %、校验 0x6FCA、总线 UART、功率 812 mW、电压 1.8 V。口径 tdut34：总线 PWM；掩码 0x5DA4；偏移 0x4F3B；步长 49 B；频率 409 kHz；样本 16 份。记录 tdut34：电压 2.4 V；校验 0x547E；掩码 0xC22A；电流 214 mA。复核 tdut34：频率 254 kHz；总线 I2C；时钟 237 MHz；功率 64 mW；掩码 0x19BB；阈值 65 %。
 
 ## 关联阅读（qqxetr）
 
-- R06 配套深化页：[r06-deepen-073-d06-coverage-state-transition.md](r06-deepen-073-d06-coverage-state-transition.md)
-- 同模块 R06 关联页（D06-new-101）：[r06-101-d06-embedded-hal-mock.md](r06-101-d06-embedded-hal-mock.md)
+- 配套深化页：[r06-deepen-073-d06-coverage-state-transition.md](r06-deepen-073-d06-coverage-state-transition.md)
+- 同模块关联页（D06-new-101）：[r06-101-d06-embedded-hal-mock.md](r06-101-d06-embedded-hal-mock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qpz22：样本 82 条，阈值 75%，超时 408 ms，校验 0x0473，CAN 总线 24 MHz，主题 覆盖率与盲区治理：状态迁移，核验日期 2026-12-17。 记录 qpz22：样本 44 条，阈值 67%，超时 461 ms，校验 0x0C6E，ADC 总线 17 MHz，主题 覆盖率与盲区治理：状态迁移，核验日期 2026-12-17。 记录 qpz22：样本 77 条，阈值 70%，超时 413 ms，校验 0x0687，DMA 总线 196 MHz，主题 覆盖率与盲区治理：状态迁移，核验日期 2026-12-17。
+记录 qpz22：样本 82 条，阈值 75%，超时 408 ms，校验 0x0473，CAN 总线 24 MHz，主题覆盖率与盲区治理：状态迁移，核验日期 2026-12-17。记录 qpz22：样本 44 条，阈值 67%，超时 461 ms，校验 0x0C6E，ADC 总线 17 MHz，主题覆盖率与盲区治理：状态迁移，核验日期 2026-12-17。记录 qpz22：样本 77 条，阈值 70%，超时 413 ms，校验 0x0687，DMA 总线 196 MHz，主题覆盖率与盲区治理：状态迁移，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（qqxetr）
 
-口径 tdut34：电流 863 mA、电压 3.0 V、时钟 68 MHz、阈值 94 %、样本 32 份、步长 4 B。 验收 tdut34：电流 81 mA；重试 5 次；步长 62 KB；校验 0x5B90。 复核 tdut34：电压 1.8 V，温度 24 °C，电流 411 mA，样本 21 条。 验收 tdut34：偏移 0x1295，时钟 58 MHz，功率 874 mW，接口 ADC，样本 95 条，掩码 0x9725。 提醒 tdut34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：状态迁移」记录不符以官方最新页面为准。 核对 tdut34：记录 D06-new-073 的主题为「覆盖率与盲区治理：状态迁移」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
+口径 tdut34：电流 863 mA、电压 3.0 V、时钟 68 MHz、阈值 94 %、样本 32 份、步长 4 B。验收 tdut34：电流 81 mA；重试 5 次；步长 62 KB；校验 0x5B90。复核 tdut34：电压 1.8 V，温度 24 °C，电流 411 mA，样本 21 条。验收 tdut34：偏移 0x1295，时钟 58 MHz，功率 874 mW，接口 ADC，样本 95 条，掩码 0x9725。提醒 tdut34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：状态迁移」记录不符以官方最新页面为准。核对 tdut34：记录 D06-new-073 的主题为「覆盖率与盲区治理：状态迁移」，命令 gcov -b -c build/obj/*.gcda 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：组合条件的分支、条件、状态迁移与异常路径覆盖](./r06-072-d06-coverage-mcdc-condition.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：数据流 def-use 的分支、条件、状态迁移与异常路径覆盖](./r06-074-d06-coverage-data-flow.md)

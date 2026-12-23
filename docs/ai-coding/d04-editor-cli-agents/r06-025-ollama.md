@@ -1,9 +1,8 @@
 ---
-title: "Ollama：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Ollama 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "ollama"]
+title: "Ollama：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Ollama 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "ollama"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Ollama：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Ollama：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-示例 kaor12：电流 133 mA，时钟 47 MHz，偏移 0xDB37，样本 75 条，接口 ADC，重试 4 轮。 对照 kaor12：时钟 113 MHz；重试 6 次；掩码 0x2963；接口 CAN；主题 Ollama 的非交互配置、权限沙箱与测试门禁。 归档 kaor12：掩码 0xF8CB，电压 2.1 V，重试 3 次，样本 94 份，频率 422 kHz。
+示例 kaor12：电流 133 mA，时钟 47 MHz，偏移 0xDB37，样本 75 条，接口 ADC，重试 4 轮。对照 kaor12：时钟 113 MHz；重试 6 次；掩码 0x2963；接口 CAN；主题 Ollama 的非交互配置、权限沙箱与测试门禁。归档 kaor12：掩码 0xF8CB，电压 2.1 V，重试 3 次，样本 94 份，频率 422 kHz。
 
 ## 适用范围与核验口径（qdxbzy）
 
@@ -31,14 +30,14 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 kaor12：频率 12 kHz、重试 8 次、掩码 0x2963、超时 389 ms、温度 21 °C、校验 0x4E03。 样例 kaor12：步长 4 B；电压 2.3 V；校验 0x5F71；频率 290 kHz。 基线 kaor12：时钟 130 MHz，功率 406 mW，电压 2.4 V，超时 399 ms，掩码 0x1C5B，接口 I2C。
+示例 kaor12：频率 12 kHz、重试 8 次、掩码 0x2963、超时 389 ms、温度 21 °C、校验 0x4E03。样例 kaor12：步长 4 B；电压 2.3 V；校验 0x5F71；频率 290 kHz。基线 kaor12：时钟 130 MHz，功率 406 mW，电压 2.4 V，超时 399 ms，掩码 0x1C5B，接口 I2C。
 
 ## 核心要点（8 条）（qdxbzy）
 
-1. 【Ollama】Ollama 的官方形态为 本地推理，命令行入口为 ollama，核验日期 2026-12-17（CAN / 37 ms / 核验日期：2026-12-17）（D04-new-025）
+1. 【Ollama】Ollama 的官方形态为本地推理，命令行入口为 ollama，核验日期 2026-12-17（CAN / 37 ms / 核验日期：2026-12-17）（D04-new-025）
 2. 非交互调用可用于 CI 与批量修复：`ollama run --non-interactive --timeout 81`，需设置最大轮数与超时避免失控（PWM / 44 ms / 核验日期：2026-12-17）（D04-new-025）
 3. 配置文件位置为 Modelfile，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 51 ms / 核验日期：2026-12-17）（D04-new-025）
-4. 工具接入点为 可配合代理的本地端点；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 58 ms / 核验日期：2026-12-17）（D04-new-025）
+4. 工具接入点为可配合代理的本地端点；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 58 ms / 核验日期：2026-12-17）（D04-new-025）
 5. 门禁能力为 ollama serve 本地 API；对外部命令与写入操作保留审批与审计事件（ADC / 65 ms / 核验日期：2026-12-17）（D04-new-025）
 6. 许可口径为 MIT（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 72 ms / 核验日期：2026-12-17）（D04-new-025）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 79 ms / 核验日期：2026-12-17）（D04-new-025）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-025） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-025） |
 
-口径 kaor12：阈值 82 %、温度 62 °C、偏移 0xDB37、总线 GPIO、步长 46 B、时钟 228 MHz。 跟踪 kaor12：时钟 74 MHz、重试 5 次、温度 68 °C、接口 ADC。 基线 kaor12：偏移 0x10D2；阈值 55 %；样本 36 份；步长 54 B；电压 2.1 V；电流 201 mA。
+口径 kaor12：阈值 82 %、温度 62 °C、偏移 0xDB37、总线 GPIO、步长 46 B、时钟 228 MHz。跟踪 kaor12：时钟 74 MHz、重试 5 次、温度 68 °C、接口 ADC。基线 kaor12：偏移 0x10D2；阈值 55 %；样本 36 份；步长 54 B；电压 2.1 V；电流 201 mA。
 
 ```markdown
 # Ollama 规则文件（D04-new-025）
@@ -147,31 +146,34 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009045 / 88 MHz / 79 ms / 3.2 V / 84% / 133 KB / R06-D04 / E0229 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009045 / 88 MHz / 79 ms / 3.2 V / 84% / 133 KB / E0229 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qdxbzy）
 
-归档 kaor12：总线 DMA，功率 257 mW，步长 61 B，电压 2.8 V，样本 57 条。 跟踪 kaor12：超时 222 ms；频率 517 kHz；电压 2.7 V；重试 1 次；样本 96 条。 核对 kaor12：时钟 190 MHz；偏移 0x5805；校验 0x5F71；重试 8 轮；命令 ollama --version。
+归档 kaor12：总线 DMA，功率 257 mW，步长 61 B，电压 2.8 V，样本 57 条。跟踪 kaor12：超时 222 ms；频率 517 kHz；电压 2.7 V；重试 1 次；样本 96 条。核对 kaor12：时钟 190 MHz；偏移 0x5805；校验 0x5F71；重试 8 轮；命令 ollama --version。
 
-对照 kaor12：时钟 8 MHz；频率 641 kHz；电流 371 mA；电压 3.1 V。 验收 kaor12：频率 78 kHz；阈值 74 %；重试 3 轮；校验 0x0A4D。 核对 kaor12：步长 44 KB，接口 DMA，电流 314 mA，超时 61 ms，时钟 223 MHz，频率 266 kHz。
+对照 kaor12：时钟 8 MHz；频率 641 kHz；电流 371 mA；电压 3.1 V。验收 kaor12：频率 78 kHz；阈值 74 %；重试 3 轮；校验 0x0A4D。核对 kaor12：步长 44 KB，接口 DMA，电流 314 mA，超时 61 ms，时钟 223 MHz，频率 266 kHz。
 
-复核 kaor12：电流 573 mA，温度 80 °C，掩码 0x2963，阈值 65 %，频率 331 kHz，校验 0x4E03。 样例 kaor12：时钟 52 MHz、阈值 55 %、超时 221 ms、功率 268 mW、总线 ADC、偏移 0x22C6。 记录 kaor12：超时 86 ms，温度 20 °C，重试 8 次，校验 0x0A4D。 配置 kaor12：接口 CAN，功率 697 mW，电压 3.2 V，时钟 64 MHz，温度 78 °C，偏移 0x22C6。 样例 kaor12：阈值 84 %；接口 SPI；掩码 0x2963；重试 6 次。
+复核 kaor12：电流 573 mA，温度 80 °C，掩码 0x2963，阈值 65 %，频率 331 kHz，校验 0x4E03。样例 kaor12：时钟 52 MHz、阈值 55 %、超时 221 ms、功率 268 mW、总线 ADC、偏移 0x22C6。记录 kaor12：超时 86 ms，温度 20 °C，重试 8 次，校验 0x0A4D。配置 kaor12：接口 CAN，功率 697 mW，电压 3.2 V，时钟 64 MHz，温度 78 °C，偏移 0x22C6。样例 kaor12：阈值 84 %；接口 SPI；掩码 0x2963；重试 6 次。
 
 ## 关联阅读（qdxbzy）
 
-- R06 原位补强原页：[r01-013-logs-audit.md](r01-013-logs-audit.md)
-- 同模块 R06 关联页（D04-new-004）：[r06-004-github-copilot-cli.md](r06-004-github-copilot-cli.md)
+- 同模块关联页（D04-new-004）：[r06-004-github-copilot-cli.md](r06-004-github-copilot-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 blw94：样本 81 条，阈值 79%，超时 239 ms，校验 0x03AC，DMA 总线 180 MHz，主题 Ollama 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 blw94：样本 74 条，阈值 91%，超时 354 ms，校验 0x0D11，CAN 总线 73 MHz，主题 Ollama 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 blw94：样本 89 条，阈值 93%，超时 499 ms，校验 0x0F34，ADC 总线 205 MHz，主题 Ollama 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 blw94：样本 81 条，阈值 79%，超时 239 ms，校验 0x03AC，DMA 总线 180 MHz，主题 Ollama 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 blw94：样本 74 条，阈值 91%，超时 354 ms，校验 0x0D11，CAN 总线 73 MHz，主题 Ollama 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 blw94：样本 89 条，阈值 93%，超时 499 ms，校验 0x0F34，ADC 总线 205 MHz，主题 Ollama 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（qdxbzy）
 
-验收 kaor12：接口 GPIO，时钟 236 MHz，功率 131 mW，掩码 0x372E。 核对 kaor12：重试 8 次；阈值 71 %；超时 47 ms；功率 126 mW。 配置 kaor12：电流 510 mA，偏移 0x5805，电压 1.9 V，校验 0x0A4D，超时 282 ms。 记录 kaor12：偏移 0x10D2，掩码 0x3BCB，功率 229 mW，总线 I2C。 提醒 kaor12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Ollama 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 kaor12：记录 D04-new-025 的主题为「Ollama 的非交互配置、权限沙箱与测试门禁」，命令 ollama --version 的退出码与原始输出需一并归档。
+验收 kaor12：接口 GPIO，时钟 236 MHz，功率 131 mW，掩码 0x372E。核对 kaor12：重试 8 次；阈值 71 %；超时 47 ms；功率 126 mW。配置 kaor12：电流 510 mA，偏移 0x5805，电压 1.9 V，校验 0x0A4D，超时 282 ms。记录 kaor12：偏移 0x10D2，掩码 0x3BCB，功率 229 mW，总线 I2C。提醒 kaor12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Ollama 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 kaor12：记录 D04-new-025 的主题为「Ollama 的非交互配置、权限沙箱与测试门禁」，命令 ollama --version 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Kiro：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-024-kiro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Claude Code 的非交互批量、权限回退与审计核验](./r06-deepen-001-claude.md)

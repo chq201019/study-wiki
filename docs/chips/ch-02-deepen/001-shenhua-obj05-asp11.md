@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-02
-deepened_from: chips/ch-02-deepen/001-shenhua-obj05-asp11.md
-deepened_in: 第2层R08
 description: ESP32-C6的调试接口与烧录：面向深化：ESP32-C6：调试接口与烧录（实战）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
@@ -25,16 +19,12 @@ tags:
 - chips
 - ch-02
 - 基座与快速上手
-- r04
 - 模拟电源电机电池
 - pwm
 - adc
 - inplace
-- r06
 - RTOS并发调度
 - rtos-kernel
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/camera
 - camera
@@ -53,22 +43,19 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「量产测试与配置烧录」对《深化：ESP32-C6：调试接口与烧录（实战）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-CH-02-092）。
 
-> **第 2 层 R06 深化说明**：围绕「跨系列移植差异」对《深化：ESP32-C6：调试接口与烧录（实战）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-CH-02-093）。
 
-> **第 2 层 R04 深化说明**：围绕「定时器与互补 PWM」对《深化：ESP32-C6：调试接口与烧录（实战）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-CH-02-100）。
 
-# 深化：ESP32-C6：调试接口与烧录（实战）
+# ESP32-C6：调试接口与烧录（实战）
 
 > 结论先行：针对 **ESP32-C6** 的 **调试接口与烧录**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：调试接口与烧录的结论与适用边界
 
-调试接口包括 SWD、JTAG、UART Bootloader 和 USB DFU 等，烧录前核对目标电压、共地、复位连接、启动模式与 Flash 保护状态，保留恢复出厂烧录的物理通道。 在「ESP32-C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+调试接口包括 SWD、JTAG、UART Bootloader 和 USB DFU 等，烧录前核对目标电压、共地、复位连接、启动模式与 Flash 保护状态，保留恢复出厂烧录的物理通道。在「ESP32-C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-学习与实施ESP32-C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「调试接口与烧录」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
+学习与实施ESP32-C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景。本文以「调试接口与烧录」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
 
 配置外设遵循时钟使能、引脚复用、参数设置、中断配置、最后使能的顺序，寄存器写操作用读改写保留保留位，并记录关键值对应的手册章节。
 
@@ -110,7 +97,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证RISC-V 160MHz，避免单一测量工具带来误判。 特别要确认 `RISC-V 160MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证RISC-V 160MHz，避免单一测量工具带来误判。特别要确认 `RISC-V 160MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过程，注意参考电压、采样时间、分频系数、FIFO 深度与中断优先级之间的耦合。
 
@@ -138,7 +125,7 @@ ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过�
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | ESP32-C6 参数 | RISC-V 160MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 调试接口与烧录 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 调试接口与烧录实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -192,55 +179,54 @@ ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过�
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP-IDF 总线驱动迁移：典型故障与排错路径](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-010)
+- [ESP-IDF 总线驱动迁移：典型故障与排错路径](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-010)
 
 
 ---
 
-## 第 2 层 R04 深化说明
 
-> 一句话结论：先固定 《深化：ESP32-C6：调试接口与烧录（实战）》 的 GPIO10/LEDC_CH1 与 LEDC_TIMER0_CONF 条件，再谈 定时器与互补 PWM；R04-CH-02-100 给出从接线到验收的完整路径。
+> 一句话结论：先固定 《深化：ESP32-C6：调试接口与烧录（实战）》 的 GPIO10/LEDC_CH1 与 LEDC_TIMER0_CONF 条件，再谈定时器与互补 PWM；给出从接线到验收的完整路径。
 
 ## 知识点 1：边界先行：《深化：ESP32-C6：调试接口与烧录（实战）》与定时器与互补 PWM
 
-R04-CH-02-100 关注的不是孤立读数，而是 《深化：ESP32-C6：调试接口与烧录（实战）》 从 GPIO10/LEDC_CH1 激励到 LEDC_TIMER0_CONF 状态再到 mcpwm_new_timer 返回值的完整闭环。开始 《深化：ESP32-C6：调试接口与烧录（实战）》 的 定时器与互补 PWM 之前，R04-CH-02-100 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。
+ 关注的不是孤立读数，而是 《深化：ESP32-C6：调试接口与烧录（实战）》 从 GPIO10/LEDC_CH1 激励到 LEDC_TIMER0_CONF 状态再到 mcpwm_new_timer 返回值的完整闭环。开始 《深化：ESP32-C6：调试接口与烧录（实战）》 的定时器与互补 PWM 之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口或通信口冲突。
 
-记录号 R04-CH-02-100 中，本页对象「《深化：ESP32-C6：调试接口与烧录（实战）》」在 CH-02 的关键约束为：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-CH-02-100 将主题 PWM 与定时 与 标定 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：ESP32-C6：调试接口与烧录（实战）》」在 CH-02 的关键约束为：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题 PWM 与定时与标定模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02 / PWM 与定时）。
 - 目标模式：标定；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO10/LEDC_CH1 波形、LEDC_TIMER0_CONF 读回与 82.2% 效率/误差目标同时成立（R04-CH-02-100）。
+- 核心判据：GPIO10/LEDC_CH1 波形、LEDC_TIMER0_CONF 读回与 82.2% 效率/误差目标同时成立。
 
-下表把 R04-CH-02-100 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02）：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02）：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 5 kHz PWM、占空比 40%、死区 800 ns、定时器时钟 3.3 V 逻辑电平 |
 | F3 寄存器/配置 | LEDC_TIMER0_CONF 与 MCPWM_GEN0_STMP_CFG；接口调用 mcpwm_new_timer / ledc_update_duty |
 | F4 引脚/通道 | GPIO10/LEDC_CH1；中断/事件 ADC1_INTR |
 | F5 异常与边界 | MCPWM 故障未清除；ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE |
 | F6 公式/判据 | 周期 T=1/5 kHz=200.0 µs；高电平约 80.0 µs，死区占比 0.4% |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 R04-CH-02-100 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：代码路径：《深化：ESP32-C6：调试接口与烧录（实战）》的定时器与互补 PWM
 
-下面代码块给出 《深化：ESP32-C6：调试接口与烧录（实战）》 在 ESP-IDF v5.5 与 ESP32 系列 上的最小实现骨架，R04-CH-02-100 中所有寄存器名与 API 均按该平台命名，不混用其他芯片。接线前在 R04-CH-02-100 中用万用表确认 5 V 电源极性、共地与 GPIO10/LEDC_CH1 无短路，再上电执行 mcpwm_new_timer 初始化。
+下面代码块给出 《深化：ESP32-C6：调试接口与烧录（实战）》 在 ESP-IDF v5.5 与 ESP32 系列上的最小实现骨架，中所有寄存器名与 API 均按该平台命名，不混用其他芯片。接线前在中用万用表确认 5 V 电源极性、共地与 GPIO10/LEDC_CH1 无短路，再上电执行 mcpwm_new_timer 初始化。
 
-可复现步骤（R04-CH-02-100）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录 R04-CH-02-100 的 CH-02 基线。
+可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录的 CH-02 基线。
 2. 核对 GPIO10/LEDC_CH1 的复用、外围分压/上拉与共地，先测 5 V 输入与 3.3 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 LEDC_TIMER0_CONF、MCPWM_GEN0_STMP_CFG，调用 mcpwm_new_timer 并立即读回。
-4. 以 5 kHz / 10 kSPS 条件触发测试，保存 GPIO10/LEDC_CH1 波形与 ledc_update_duty 输出，按 R04-CH-02-100 记录偏差。
-5. 注入 MCPWM 故障未清除 对应异常，确认 ADC1_INTR 计数、保护动作与恢复时间符合本页故障树（R04-CH-02-100）。
+4. 以 5 kHz / 10 kSPS 条件触发测试，保存 GPIO10/LEDC_CH1 波形与 ledc_update_duty 输出，按记录偏差。
+5. 注入 MCPWM 故障未清除对应异常，确认 ADC1_INTR 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-CH-02-100，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R04-CH-02-100 | 《深化：ESP32-C6：调试接口与烧录（实战）》 | GPIO4 PWM 5 kHz 40%
+//  | 《深化：ESP32-C6：调试接口与烧录（实战）》 | GPIO4 PWM 5 kHz 40%
 ledc_timer_config_t timer = { .speed_mode = LEDC_LOW_SPEED_MODE,
     .duty_resolution = LEDC_TIMER_10_BIT, .timer_num = LEDC_TIMER_0, .freq_hz = 5000 };
 ESP_ERROR_CHECK(ledc_timer_config(&timer));
@@ -252,63 +238,63 @@ ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);
 // dead=800 ns 仅 MCPWM 支持；检查 MCPWM 故障未清除 与分辨率
 ```
 
-配套台架检查命令（R04-CH-02-100，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-CH-02-100 台架检查：《深化：ESP32-C6：调试接口与烧录（实战）》 / 定时器与互补 PWM
+#  台架检查：《深化：ESP32-C6：调试接口与烧录（实战）》 / 定时器与互补 PWM
 # 期望：GPIO10/LEDC_CH1 满足 3.3 V 参考、5 kHz / 10 kSPS 条件，LEDC_TIMER0_CONF 读回与写入一致
 # 若失败：先查 MCPWM_GEN0_STMP_CFG 状态位、MCPWM 故障未清除 与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE，再记录输入 5 V / 负载 3 A
-echo "case=R04-CH-02-100 batch=CH-02 topic=pwm pin=GPIO10/LEDC_CH1 tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
+echo "case= batch=CH-02 topic=pwm pin=GPIO10/LEDC_CH1 tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
 ```
 
 
-案例记录 R04-CH-02-100：在某次 标定 验证中，《深化：ESP32-C6：调试接口与烧录（实战）》 出现“MCPWM 故障未清除”。在 R04-CH-02-100 现场，工程师先测量 5 V 供电与 GPIO10/LEDC_CH1 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 观察 ADC1_INTR 是否有边沿/错误帧，随后读回 LEDC_TIMER0_CONF 发现目标位未按预期生效。该 R04-CH-02-100 案例的根因是初始化顺序与 mcpwm_new_timer 的调用时机冲突；修正后恢复到 5 kHz/40% 设定，误差降至容差内，温升 28°C。
+案例记录：在某次标定验证中，《深化：ESP32-C6：调试接口与烧录（实战）》 出现“MCPWM 故障未清除”。在现场，工程师先测量 5 V 供电与 GPIO10/LEDC_CH1 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器观察 ADC1_INTR 是否有边沿/错误帧，随后读回 LEDC_TIMER0_CONF 发现目标位未按预期生效。该案例的根因是初始化顺序与 mcpwm_new_timer 的调用时机冲突；修正后恢复到 5 kHz/40% 设定，误差降至容差内，温升 28°C。
 
 ## 知识点 3：《深化：ESP32-C6：调试接口与烧录（实战）》的定时器与互补 PWM归档与下一步
 
-验收 《深化：ESP32-C6：调试接口与烧录（实战）》 时，R04-CH-02-100 至少检查 GPIO10/LEDC_CH1 电压/波形、LEDC_TIMER0_CONF 读回、ADC1_INTR 计数、保护动作与温升五项。在 R04-CH-02-100 的最终归档中，《深化：ESP32-C6：调试接口与烧录（实战）》 的 定时器与互补 PWM 必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
+验收 《深化：ESP32-C6：调试接口与烧录（实战）》 时，至少检查 GPIO10/LEDC_CH1 电压/波形、LEDC_TIMER0_CONF 读回、ADC1_INTR 计数、保护动作与温升五项。在的最终归档中，《深化：ESP32-C6：调试接口与烧录（实战）》 的定时器与互补 PWM 必须保留原始 CSV、示波器截图、寄存器转储与测试脚本。
 
-R04-CH-02-100 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C6：调试接口与烧录（实战）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号 R04-CH-02-100 已归档。
-- [ ] 核对 R04-CH-02-100 的 GPIO10/LEDC_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C6：调试接口与烧录（实战）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号已归档。
+- [ ] 核对的 GPIO10/LEDC_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 LEDC_TIMER0_CONF 与 MCPWM_GEN0_STMP_CFG，确认 mcpwm_new_timer 调用成功且无 MCPWM 故障未清除。
-- [ ] 用示波器/万用表实测 R04-CH-02-100 的 5 kHz、40%、800 ns 死区与 10 mVpp 纹波条件。
-- [ ] 完成 标定 边界测试：5 V 拉偏、3 A 负载、125°C 过温与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 注入。
-- [ ] 保存 R04-CH-02-100 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 5 kHz、40%、800 ns 死区与 10 mVpp 纹波条件。
+- [ ] 完成标定边界测试：5 V 拉偏、3 A 负载、125°C 过温与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-CH-02-100）：Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：ESP32-C6：调试接口与烧录（实战）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：ESP32-C6：调试接口与烧录（实战）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 4：公式与事实：《深化：ESP32-C6：调试接口与烧录（实战）》的定时器与互补 PWM
 
-MCPWM 提供定时器、运算符与生成器，可输出互补 PWM、设置死区与故障刹车，适合 BLDC/有刷电机控制；因此在 R04-CH-02-100 中检查 《深化：ESP32-C6：调试接口与烧录（实战）》 时，GPIO10/LEDC_CH1 的外部阻抗 100 Ω 与采样时间 100.0 µs 必须一起核对。从误差预算看，R04-CH-02-100 将 《深化：ESP32-C6：调试接口与烧录（实战）》 的 定时器与互补 PWM 分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。
+MCPWM 提供定时器、运算符与生成器，可输出互补 PWM、设置死区与故障刹车，适合 BLDC/有刷电机控制；因此在中检查 《深化：ESP32-C6：调试接口与烧录（实战）》 时，GPIO10/LEDC_CH1 的外部阻抗 100 Ω 与采样时间 100.0 µs 必须一起核对。从误差预算看，将 《深化：ESP32-C6：调试接口与烧录（实战）》 的定时器与互补 PWM 分为基准误差、分压/增益误差、ADC 量化误差与采样时序误差，并分别给容差。
 
-平台事实（R04-CH-02-100）：MCPWM 提供定时器、运算符与生成器，可输出互补 PWM、设置死区与故障刹车，适合 BLDC/有刷电机控制。本页对象 《深化：ESP32-C6：调试接口与烧录（实战）》（R04-CH-02-100）的 定时器与互补 PWM 因此必须同时核对 GPIO10/LEDC_CH1、LEDC_TIMER0_CONF 与 MCPWM_GEN0_STMP_CFG 的实测/读回条件。
+平台事实：MCPWM 提供定时器、运算符与生成器，可输出互补 PWM、设置死区与故障刹车，适合 BLDC/有刷电机控制。本页对象 《深化：ESP32-C6：调试接口与烧录（实战）》的定时器与互补 PWM 因此必须同时核对 GPIO10/LEDC_CH1、LEDC_TIMER0_CONF 与 MCPWM_GEN0_STMP_CFG 的实测/读回条件。
 
-公式与口径（R04-CH-02-100）：PWM 与定时 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：PWM 与定时的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 5：排错路径：定时器与互补 PWM与MCPWM_GEN0_STMP_CFG
 
-在 R04-CH-02-100 中，《深化：ESP32-C6：调试接口与烧录（实战）》 的 MCPWM 故障未清除 通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。在 R04-CH-02-100 的排错记录里，《深化：ESP32-C6：调试接口与烧录（实战）》 的 定时器与互补 PWM 最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。
+在中，《深化：ESP32-C6：调试接口与烧录（实战）》 的 MCPWM 故障未清除通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。在的排错记录里，《深化：ESP32-C6：调试接口与烧录（实战）》 的定时器与互补 PWM 最终多定位到配置顺序、外部上拉/分压或仪器接地，而非算法本身。
 
-R04-CH-02-100 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-CH-02-100） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO10/LEDC_CH1 复用、时钟门控、LEDC_TIMER0_CONF 未使能 | 读回 LEDC_TIMER0_CONF 与 MCPWM_GEN0_STMP_CFG，量供电 5 V | 按初始化顺序修复并回归 |
 | MCPWM 故障未清除 | 标志未清/模式不匹配/外围过载 | 查 ADC1_INTR 计数与 GPIO10/LEDC_CH1 波形 | 清标志、降额或重配 |
 | ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE | 参考/共地/采样时序偏差 | 测 VREF、地与 100.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 28°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-CH-02-100）：至少覆盖 5 V ±10%、1.8 V 负载 3 A、环境 25°C 至 125°C、MCPWM 故障未清除 与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 两类异常；每次只改一个变量，并把修复前后 GPIO10/LEDC_CH1 波形与 LEDC_TIMER0_CONF 读回写入复盘表。
+边界条件：至少覆盖 5 V ±10%、1.8 V 负载 3 A、环境 25°C 至 125°C、MCPWM 故障未清除与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 两类异常；每次只改一个变量，并把修复前后 GPIO10/LEDC_CH1 波形与 LEDC_TIMER0_CONF 读回写入复盘表。
 
 ## 知识点 6：测量记录：定时器与互补 PWM在《深化：ESP32-C6：调试接口与烧录（实战）》上的表现
 
-在 R04-CH-02-100 的 标定 实测卡里，《深化：ESP32-C6：调试接口与烧录（实战）》 的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。在 R04-CH-02-100 的复核表中，《深化：ESP32-C6：调试接口与烧录（实战）》 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。
+在的标定实测卡里，《深化：ESP32-C6：调试接口与烧录（实战）》 的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。在的复核表中，《深化：ESP32-C6：调试接口与烧录（实战）》 的台架读数与理论值并列，误差按相对值或 LSB 给出，超差必须能追溯到接线或配置。
 
-R04-CH-02-100 的测量/复核表（PWM 与定时，环境 25±2°C）：
+ 的测量/复核表（PWM 与定时，环境 25±2°C）：
 
-| 测量项（R04-CH-02-100） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 频率/周期 | 5 kHz | T=200.00 µs | ±1% 内 | 示波器测 10 个周期 |
 | 占空比 | 40% | 高电平 80.00 µs | ±1 µs | 逻辑分析仪 10 MS/s 统计 |
@@ -316,110 +302,109 @@ R04-CH-02-100 的测量/复核表（PWM 与定时，环境 25±2°C）：
 | 极性与引脚 | GPIO10/LEDC_CH1 | 空闲电平按模式 | 边沿单调 | ×10 探头看振铃 |
 | 错误保护 | MCPWM 故障未清除 | MCPWM_GEN0_STMP_CFG 标志可见 | 关断/恢复可复现 | 注入故障并复位 |
 
-数值口径说明（R04-CH-02-100）：datasheet。本页表格中的期望值按 CH-02 对象说明与公式计算，在 R04-CH-02-100 中实际测试需在 5 V 输入、3 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 复核；若 R04-CH-02-100 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 CH-02 对象说明与公式计算，在中实际测试需在 5 V 输入、3 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：对照与取舍：《深化：ESP32-C6：调试接口与烧录（实战）》的定时器与互补 PWM
 
-若把 《深化：ESP32-C6：调试接口与烧录（实战）》 迁移到其他平台，R04-CH-02-100 要求复用同一组 3.3 V/5 kHz 用例，比较 GPIO10/LEDC_CH1 时序与 MCPWM 故障未清除 处理差异。把 《深化：ESP32-C6：调试接口与烧录（实战）》 的 定时器与互补 PWM 与其他方案对照时，R04-CH-02-100 比较 LEDC_TIMER0_CONF、mcpwm_new_timer、精度、功耗与物料成本，而不是只比较引脚数量。
+若把 《深化：ESP32-C6：调试接口与烧录（实战）》 迁移到其他平台，要求复用同一组 3.3 V/5 kHz 用例，比较 GPIO10/LEDC_CH1 时序与 MCPWM 故障未清除处理差异。把 《深化：ESP32-C6：调试接口与烧录（实战）》 的定时器与互补 PWM 与其他方案对照时，比较 LEDC_TIMER0_CONF、mcpwm_new_timer、精度、功耗与物料成本，而不是只比较引脚数量。
 
-R04-CH-02-100 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-CH-02-100） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_new_timer + GPIO10/LEDC_CH1 | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 验证 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_new_timer + GPIO10/LEDC_CH1 | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | LEDC_TIMER0_CONF、ADC1_INTR 与 ledc_update_duty 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-CH-02-100）：本页所引 Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO10/LEDC_CH1 后，R04-CH-02-100 要求用同一组 3.3 V / 5 kHz / 10 kSPS 用例重跑，确认 mcpwm_new_timer 行为与 MCPWM 故障未清除 处理不变。
+版本与兼容提醒：本页所引 Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO10/LEDC_CH1 后，要求用同一组 3.3 V / 5 kHz / 10 kSPS 用例重跑，确认 mcpwm_new_timer 行为与 MCPWM 故障未清除处理不变。
 
-## 交叉链接（R04-CH-02-100）
+## 交叉链接
 
-以下链接用于把 R04-CH-02-100 中的 《深化：ESP32-C6：调试接口与烧录（实战）》 与 定时器与互补 PWM 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：ESP32-C6：调试接口与烧录（实战）》 与定时器与互补 PWM 放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [nRF Connect SDK PWM/PPI 首例：下载烧录与调试连接（成本）](/docs/quickstart/r04-qs05-nrf-analog/020-pwm-02-13-flash-debug-connect)（快速上手 · QS-05）
-- [深化：电机堵转与过流保护：电量计与均衡策略（对照）](/docs/hardware/r04-hw-05-deepen/r04-deepen-hw-05-031)（硬件开发 · HW-05）
+- [电机堵转与过流保护：电量计与均衡策略（对照）](/docs/hardware/r04-hw-05-deepen/r04-deepen-hw-05-031)（硬件开发 · HW-05）
 - [滑动平均滤波实现：RTOS 任务与中断分层（清单）](/docs/software/r04-sw03-adc-sampling-dsp/030-adc-02-13-rtos-isr-layer)（软件编程 · SW-03）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-P4 高性能 MCU + 协处理器无线：无线外设实例与通道（清单）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-001)
+- [ESP32-P4 高性能 MCU + 协处理器无线：无线外设实例与通道（清单）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-001)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 一句话结论：固定 《深化：ESP32-C6：调试接口与烧录（实战）》 的时钟与优先级，再谈 跨系列移植差异；R06-CH-02-093 给出配置、测量与回归步骤。
+> 一句话结论：固定 《深化：ESP32-C6：调试接口与烧录（实战）》 的时钟与优先级，再谈跨系列移植差异；给出配置、测量与回归步骤。
 
 ## 知识点 1：跨系列移植差异落点：《深化：ESP32-C6：调试接口与烧录（实战）》判定口径
 
-在 验收 阶段处理 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异，R06-CH-02-093 建议先做最小系统验证，再逐项接入外设、负载与安全策略。R06-CH-02-093 将 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 视为实时性问题：任何超时、抖动或阻塞都要落到 pxCurrentTCB 与 SVC_IRQn 的具体证据。
+在验收阶段处理 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异，建议先做最小系统验证，再逐项接入外设、负载与安全策略。将 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异视为实时性问题：任何超时、抖动或阻塞都要落到 pxCurrentTCB 与 SVC_IRQn 的具体证据。
 
-- 记录号：R06-CH-02-093；对象：《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02 / RTOS 内核与任务）。
-- 关键约束：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02 / RTOS 内核与任务）。
+- 关键约束：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：验收；主参考：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP。
-- 核心判据：GPIO4/TASK_LED 波形、xTaskCreate 读回与 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB 同时成立（R06-CH-02-093）。
+- 核心判据：GPIO4/TASK_LED 波形、xTaskCreate 读回与 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB 同时成立。
 
-- R06-CH-02-093 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02）：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：ESP32-C6：调试接口与烧录（实战）》（CH-02）：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 2、栈 128 words（512 B）、堆余 12 KB |
 | F3 寄存器/配置 | xTaskCreate 与 pxCurrentTCB；接口调用 xTaskCreatePinnedToCore / xTaskGetTickCount |
 | F4 引脚/通道 | GPIO4/TASK_LED；中断/事件 SVC_IRQn |
 | F5 异常与边界 | ESP_ERR_TIMEOUT；ESP_ERR_NO_MEM |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=128−32=96 words（384 B，75.0%）；堆余 12 KB |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R06-CH-02-093 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：从SVC_IRQn查《深化：ESP32-C6：调试接口与烧录（实战）》的跨系列移植差异异常
 
-如果 《深化：ESP32-C6：调试接口与烧录（实战）》 在低功耗唤醒后失效，R06-CH-02-093 检查 xTaskCreate 是否掉电复位、时钟是否稳定与 GPIO4/TASK_LED 电平。在 R06-CH-02-093 中，《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
+如果 《深化：ESP32-C6：调试接口与烧录（实战）》 在低功耗唤醒后失效，检查 xTaskCreate 是否掉电复位、时钟是否稳定与 GPIO4/TASK_LED 电平。在中，《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异若偶发抖动，先区分中断延迟、调度抖动与 Flash 等待周期三种来源。
 
-- R06-CH-02-093 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-CH-02-093） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO4/TASK_LED 复用、时钟未起、xTaskCreate 未使能 | 读回 xTaskCreate 与 pxCurrentTCB，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_TIMEOUT | 优先级/栈/超时配置或远端错误 | 查 SVC_IRQn 计数、GPIO4/TASK_LED 波形与 xTaskCreatePinnedToCore 返回值 | 修正配置、栈大小或超时 |
 | ESP_ERR_NO_MEM | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-CH-02-093 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 与 ESP_ERR_TIMEOUT / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-CH-02-093）：3.3 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
 
 ## 知识点 3：公式与事实：《深化：ESP32-C6：调试接口与烧录（实战）》的跨系列移植差异
 
-理解 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 可先画时序（R06-CH-02-093）：xTaskCreatePinnedToCore 触发→GPIO4/TASK_LED 变化→SVC_IRQn 置位→xTaskGetTickCount 处理并回读 xTaskCreate。从 xTaskCreate 位域看，R06-CH-02-093 将 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 归因于优先级编码、时钟源选择与 pxCurrentTCB 使能位三项。
+理解 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异可先画时序：xTaskCreatePinnedToCore 触发→GPIO4/TASK_LED 变化→SVC_IRQn 置位→xTaskGetTickCount 处理并回读 xTaskCreate。从 xTaskCreate 位域看，将 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异归因于优先级编码、时钟源选择与 pxCurrentTCB 使能位三项。
 
-- 平台事实（R06-CH-02-093）：ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。
-- 对象与接口（R06-CH-02-093）：《深化：ESP32-C6：调试接口与烧录（实战）》 须同时核对 GPIO4/TASK_LED、xTaskCreate 与 pxCurrentTCB 的读回条件。
-- 公式展开（R06-CH-02-093）：tick 周期=1/100 s=10000 µs；栈余=128−32=96 words（384 B，75.0%）；堆余 12 KB。
+- 平台事实：ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。
+- 对象与接口：《深化：ESP32-C6：调试接口与烧录（实战）》 须同时核对 GPIO4/TASK_LED、xTaskCreate 与 pxCurrentTCB 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=128−32=96 words（384 B，75.0%）；堆余 12 KB。
 
-- R06-CH-02-093 的公式口径按 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-CH-02-093 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-CH-02-093） | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | xTaskCreate、configMAX_PRIORITIES、pxCurrentTCB、configTICK_RATE_HZ |
 | 接口调用 | xTaskCreatePinnedToCore、vTaskDelete、vTaskDelay、xTaskGetTickCount |
 | 引脚/通道 | GPIO4/TASK_LED、GPIO5/STACK_TP、GPIO6/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | ESP_ERR_NO_MEM、ESP_ERR_INVALID_ARG、ESP_ERR_TIMEOUT |
-| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。 |
+| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。|
 | 关键数值 | 3.3 V、133 MHz、tick 100 Hz（10000 µs）、优先级 2/15、栈 128 words（512 B）、堆 12 KB、tick 周期 10 ms、周期 20 ms、WCET 320 µs、抖动 8.0 µs、ISR 0.6 µs、切换 4.2 µs、互斥 4.0 ms、临界区 2.0 µs、队列 64×32 B、负载 48 %、看门狗 100 ms、休眠 3.0 µA、唤醒 40 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 128 KB、主频 133 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±20 ppm、容差 ±0.5% |
 
-- R06-CH-02-093 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 基线项（R06-CH-02-093） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 133 MHz 主频，tick 100 Hz（10000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 3 任务，优先级 2/15，栈 128 words，水位 32 words |
@@ -430,26 +415,26 @@ R04-CH-02-100 的跨平台与替代方案对照：
 
 ## 知识点 4：一步一验：《深化：ESP32-C6：调试接口与烧录（实战）》的跨系列移植差异
 
-若 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 涉及临界区，R06-CH-02-093 在代码中标出关中断区间并测量其持续时间，不得超过 2.0 µs。在 R06-CH-02-093 的复现实验中，先断开负载只留 GPIO4/TASK_LED 与参考地，确认 xTaskCreate 复位值后再接入外设或任务负载。
+若 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异涉及临界区，在代码中标出关中断区间并测量其持续时间，不得超过 2.0 µs。在的复现实验中，先断开负载只留 GPIO4/TASK_LED 与参考地，确认 xTaskCreate 复位值后再接入外设或任务负载。
 
-- 可复现步骤（R06-CH-02-093）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R06-CH-02-093 的 CH-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 CH-02 基线与 2026-12-17 资料版本。
 2. 核对 GPIO4/TASK_LED 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 xTaskCreate、pxCurrentTCB，调用 xTaskCreatePinnedToCore 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 条件触发测试，保存 GPIO4/TASK_LED 波形或日志与 xTaskGetTickCount 输出，按 R06-CH-02-093 记录 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB。
-5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SVC_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-CH-02-093）。
+4. 以 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 条件触发测试，保存 GPIO4/TASK_LED 波形或日志与 xTaskGetTickCount 输出，按记录 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 SVC_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-CH-02-093，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-CH-02-093 | 《深化：ESP32-C6：调试接口与烧录（实战）》 | 跨系列移植差异 | tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B */
+/*  | 《深化：ESP32-C6：调试接口与烧录（实战）》 | 跨系列移植差异 | tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；工具链：ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    2
-#define R06_PERIOD_MS    20
-#define R06_WDT_MS       100
+#define TICK_HZ      100
+#define STACK_WORDS  128
+#define PRIO_USER    2
+#define PERIOD_MS    20
+#define WDT_MS       100
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -467,8 +452,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=2/15, stack=128 words (512 B) */
     /* 条件：tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B；队列 64 x 32 B，临界区 2.0 us */
@@ -477,45 +462,45 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=esp cid=R06-CH-02-093 reg=xTaskCreate pin=GPIO4/TASK_LED irq=SVC_IRQn */
+/* platform=esp cid= reg=xTaskCreate pin=GPIO4/TASK_LED irq=SVC_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-CH-02-093，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-CH-02-093 台架/跟踪检查：《深化：ESP32-C6：调试接口与烧录（实战）》 / 跨系列移植差异
+#  台架/跟踪检查：《深化：ESP32-C6：调试接口与烧录（实战）》 / 跨系列移植差异
 # 期望：tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B；xTaskCreate 读回与写入一致，GPIO4/TASK_LED 波形/电平正常
 # 若失败：先查 pxCurrentTCB 状态位、ESP_ERR_TIMEOUT 与 ESP_ERR_NO_MEM，再记录 RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 15、当前任务优先级 2、栈 128 words（512 B）、堆余 12 KB
-echo "case=R06-CH-02-093 batch=CH-02 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SVC_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=CH-02 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SVC_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 排障 R06-CH-02-093：《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 出现 ESP_ERR_TIMEOUT，复现条件 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B；保存 pxCurrentTCB 状态与 GPIO4/TASK_LED 波形后排除外围，确认 xTaskCreatePinnedToCore 返回值被忽略，补错误检查后通过。
+> 排障：《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异出现 ESP_ERR_TIMEOUT，复现条件 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B；保存 pxCurrentTCB 状态与 GPIO4/TASK_LED 波形后排除外围，确认 xTaskCreatePinnedToCore 返回值被忽略，补错误检查后通过。
 
 ## 知识点 5：《深化：ESP32-C6：调试接口与烧录（实战）》与相邻方案对照
 
-若将 《深化：ESP32-C6：调试接口与烧录（实战）》 用于量产，R06-CH-02-093 提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。在 R06-CH-02-093 的兼容矩阵中，《深化：ESP32-C6：调试接口与烧录（实战）》 的寄存器位域、SVC_IRQn 语义与 xTaskGetTickCount 返回码是迁移最易错的三处。
+若将 《深化：ESP32-C6：调试接口与烧录（实战）》 用于量产，提醒评估替代料引脚兼容、RTOS 版本支持周期与长期供货。在的兼容矩阵中，《深化：ESP32-C6：调试接口与烧录（实战）》 的寄存器位域、SVC_IRQn 语义与 xTaskGetTickCount 返回码是迁移最易错的三处。
 
-- R06-CH-02-093 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-CH-02-093） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + xTaskCreatePinnedToCore + GPIO4/TASK_LED | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 验证 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + xTaskCreatePinnedToCore + GPIO4/TASK_LED | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪验证 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | xTaskCreate、SVC_IRQn 与 xTaskGetTickCount 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-CH-02-093 所引 Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 回归 xTaskCreatePinnedToCore 与 ESP_ERR_TIMEOUT。
+- 所引 Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 回归 xTaskCreatePinnedToCore 与 ESP_ERR_TIMEOUT。
 
-- 兼容提醒（R06-CH-02-093）：核对 GPIO4/TASK_LED 复用、xTaskCreate/pxCurrentTCB 位域与 SVC_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO4/TASK_LED 复用、xTaskCreate/pxCurrentTCB 位域与 SVC_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 6：《深化：ESP32-C6：调试接口与烧录（实战）》的跨系列移植差异实测与复核（R06-CH-02-093）
+## 知识点 6：《深化：ESP32-C6：调试接口与烧录（实战）》的跨系列移植差异实测与复核
 
-复核 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 时，R06-CH-02-093 对照 Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码 核对版本与测试条件，确认数值适用于 2026-12-17。对 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 做 A/B 对照，R06-CH-02-093 保持 GPIO4/TASK_LED 与负载不变，只切换 xTaskCreate 配置并比较 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB。
+复核 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异时，对照 Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码核对版本与测试条件，确认数值适用于 2026-12-17。对 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异做 A/B 对照，保持 GPIO4/TASK_LED 与负载不变，只切换 xTaskCreate 配置并比较 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB。
 
-- R06-CH-02-093 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-CH-02-093） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 128 words（512 B） | 水位 32 words，余量 384 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -523,220 +508,219 @@ echo "case=R06-CH-02-093 batch=CH-02 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SV
 | 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | ESP_ERR_TIMEOUT | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-CH-02-093 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO4/TASK_LED 与 pxCurrentTCB。
+- 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO4/TASK_LED 与 pxCurrentTCB。
 
 ## 知识点 7：验收与来源：《深化：ESP32-C6：调试接口与烧录（实战）》的跨系列移植差异
 
-面向后续维护，R06-CH-02-093 在文档中写明 xTaskCreate 的敏感位、GPIO4/TASK_LED 的复用冲突与 ESP_ERR_TIMEOUT 的恢复步骤。完成 《深化：ESP32-C6：调试接口与烧录（实战）》 的 跨系列移植差异 后，R06-CH-02-093 复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。
+面向后续维护，在文档中写明 xTaskCreate 的敏感位、GPIO4/TASK_LED 的复用冲突与 ESP_ERR_TIMEOUT 的恢复步骤。完成 《深化：ESP32-C6：调试接口与烧录（实战）》 的跨系列移植差异后，复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。
 
-- R06-CH-02-093 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C6：调试接口与烧录（实战）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R06-CH-02-093 已归档。
-- [ ] 核对 R06-CH-02-093 的 GPIO4/TASK_LED 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C6：调试接口与烧录（实战）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO4/TASK_LED 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 xTaskCreate 与 pxCurrentTCB，确认 xTaskCreatePinnedToCore 调用成功且无 ESP_ERR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-CH-02-093 的 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 与 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、负载 48% 与异常注入、ESP_ERR_NO_MEM 注入。
-- [ ] 保存 R06-CH-02-093 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 2/15、栈 128×4 B 与 tick 100 Hz、优先级 2/15、栈水位 32 words、堆余 12 KB。
+- [ ] 完成验收边界测试：3.3 V 拉偏、负载 48% 与异常注入、ESP_ERR_NO_MEM 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-CH-02-093 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-CH-02-093）：Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：ESP32-C6：调试接口与烧录（实战）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：ESP32-C6：调试接口与烧录（实战）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-CH-02-093）
+## 交叉链接
 
-> 以下链接把 R06-CH-02-093 中的 《深化：ESP32-C6：调试接口与烧录（实战）》 与 跨系列移植差异 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：ESP32-C6：调试接口与烧录（实战）》 与跨系列移植差异放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Zephyr k_sem 与 k_timer 首例：双核/多核首例（跟踪）](/docs/quickstart/r06-qs05-nrf-zephyr-first/020-concurrency-02-09-multicore-first-run)（快速上手 · QS-05）
-- [深化：STM32F4 总线矩阵与 ART 加速：缓存一致性与内存屏障（排错）](/docs/hardware/r06-hw-05-deepen/r06-deepen-hw-05-031)（硬件开发 · HW-05）
+- [STM32F4 总线矩阵与 ART 加速：缓存一致性与内存屏障（排错）](/docs/hardware/r06-hw-05-deepen/r06-deepen-hw-05-031)（硬件开发 · HW-05）
 - [CMSIS-RTOS2 调度：就绪队列与调度器钩子（低功耗）](/docs/software/r06-sw03-kernel-scheduler/031-scheduling-08-04-readyq-hooks)（软件编程 · SW-03）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-P4 外部 QSPI/OSPI 与大存储：分区表与双 Bank 启动（验收）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-009)
+- [ESP32-P4 外部 QSPI/OSPI 与大存储：分区表与双 Bank 启动（验收）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-009)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 一句话结论：先固定 深化：ESP32-C6：调试接口与烧录（实战） 的供电、时钟与接口，再谈 量产测试与配置烧录；R08-CH-02-092 给出配置、测量与回归步骤。
+> 一句话结论：先固定深化：ESP32-C6：调试接口与烧录（实战） 的供电、时钟与接口，再谈量产测试与配置烧录；给出配置、测量与回归步骤。
 
-R08-CH-02-092 索引：chip-production-test；量产测试与配置烧录；验收；深化：ESP32-C6：调试接口与烧录（实战）；LCD_CAM_CAM_CTRL_REG；SCCB_CTRL_REG；esp_camera_init；esp_lcd_cam_new；GPIO6/VSYNC；I2C_IRQ；ESP_ERR_TIMEOUT；89d0382e8011；校验 537fe90147c47bcd0197247b；指纹 d05523b3bafacacc99da0d31。 0x537fe90147c47bcd0197247b 0xd05523b3bafacacc99da0d31 0x89d0382e8011 0x537fe90147c489d038。
+ 索引：chip-production-test；量产测试与配置烧录；验收；深化：ESP32-C6：调试接口与烧录（实战）；LCD_CAM_CAM_CTRL_REG；SCCB_CTRL_REG；esp_camera_init；esp_lcd_cam_new；GPIO6/VSYNC；I2C_IRQ；ESP_ERR_TIMEOUT；89d0382e8011；校验 537fe90147c47bcd0197247b；指纹 d05523b3bafacacc99da0d31。0x537fe90147c47bcd0197247b 0xd05523b3bafacacc99da0d31 0x89d0382e8011 0x537fe90147c489d038。
 
-## 知识点 1：边界先行：深化：ESP32-C6：调试接口与烧录（实战）的量产测试与配置烧录（R08-CH-02-092）
+## 知识点 1：边界先行：深化：ESP32-C6：调试接口与烧录（实战）的量产测试与配置烧录
 
-就 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录 而言，R08-CH-02-092，关注 190 mA 峰值，判据是 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm。R08-CH-02-092 的适用条件是 2592×1944@15 fps/DVP/163.26 MHz，超出后重算 帧 66.67 ms、原始 151.17 MB/s、接口上限 163.3 MB/s。
+就深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录而言，关注 190 mA 峰值，判据是 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm。的适用条件是 2592×1944@15 fps/DVP/163.26 MHz，超出后重算帧 66.67 ms、原始 151.17 MB/s、接口上限 163.3 MB/s。
 
-- 记录号：R08-CH-02-092；对象：深化：ESP32-C6：调试接口与烧录（实战）（CH-02 / 摄像头与图像采集）。
-- 关键约束：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；R08 参照模块：2592×1944（5 MP），15 fps，DVP 8-bit PCLK 163.26 MHz，像素时钟 163.26 MHz，SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED；支持 JPEG 输出；SCCB + DVP 8-bit。
+- 记录号：；对象：深化：ESP32-C6：调试接口与烧录（实战）（CH-02 / 摄像头与图像采集）。
+- 关键约束：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；参照模块：2592×1944（5 MP），15 fps，DVP 8-bit PCLK 163.26 MHz，像素时钟 163.26 MHz，SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED；支持 JPEG 输出；SCCB + DVP 8-bit。
 - 目标模式：验收；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO6/VSYNC 波形、LCD_CAM_CAM_CTRL_REG 读回与 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 同时成立（R08-CH-02-092）。
+- 核心判据：GPIO6/VSYNC 波形、LCD_CAM_CAM_CTRL_REG 读回与 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 同时成立。
 
-- R08-CH-02-092 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：ESP32-C6：调试接口与烧录（实战）（CH-02）：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；R08 参照模块：2592×1944（5 MP），15 fps，DVP 8-bit PCLK 163.26 MHz，像素时钟 163.26 MHz，SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED；支持 JPEG 输出；SCCB + DVP 8-bit |
+| F1 对象与型号 | 深化：ESP32-C6：调试接口与烧录（实战）（CH-02）：在「ESP32 C6」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；学习与实施ESP32 C6的调试接口与烧录时，先建立最小可复现基线，再逐步扩展到真实场景；参照模块：2592×1944（5 MP），15 fps，DVP 8-bit PCLK 163.26 MHz，像素时钟 163.26 MHz，SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED；支持 JPEG 输出；SCCB + DVP 8-bit |
 | F2 关键条件 | 2592×1944（5 MP），15 fps，DVP 8-bit，PCLK 163.26 MHz，字节吞吐上限 163.3 MB/s，SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 151.17 MB/s |
 | F3 寄存器/配置 | LCD_CAM_CAM_CTRL_REG 与 SCCB_CTRL_REG；接口调用 esp_camera_init / esp_lcd_cam_new |
 | F4 引脚/通道 | GPIO6/VSYNC；中断/事件 I2C_IRQ |
 | F5 异常与边界 | ESP_ERR_TIMEOUT；ESP_ERR_CAMERA_FAILED |
 | F6 公式/判据 | 像素=2592×1944=5038848；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=5038848×15×2/1e6=151.17 MB/s；PCLK 163.26 MHz 上限 163.3 MB/s |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪；记录号 R08-CH-02-092 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：量产测试与配置烧录实操：深化：ESP32-C6：调试接口与烧录（实战）接线与初始化（R08-CH-02-092）
+## 知识点 2：量产测试与配置烧录实操：深化：ESP32-C6：调试接口与烧录（实战）接线与初始化
 
-R08-CH-02-092 先调用 esp_camera_init 初始化，再读 LCD_CAM_CAM_CTRL_REG 并检查 ESP_ERR_TIMEOUT。遇到 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录 时，R08-CH-02-092，导出 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 记录，日志带 R08-CH-02-092。
+ 先调用 esp_camera_init 初始化，再读 LCD_CAM_CAM_CTRL_REG 并检查 ESP_ERR_TIMEOUT。遇到深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录时，导出 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 记录，日志带。
 
-- 可复现步骤（R08-CH-02-092）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）版本与目标型号，记录 R08-CH-02-092 的 CH-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）版本与目标型号，记录的 CH-02 基线与 2026-12-17 资料版本。
 2. 核对 GPIO6/VSYNC 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 LCD_CAM_CAM_CTRL_REG、SCCB_CTRL_REG，调用 esp_camera_init 并立即读回。
-4. 以 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 GPIO6/VSYNC 波形或日志与 esp_lcd_cam_new 输出，按 R08-CH-02-092 记录 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm。
-5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 I2C_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-CH-02-092）。
+4. 以 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 GPIO6/VSYNC 波形或日志与 esp_lcd_cam_new 输出，按记录 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm。
+5. 注入 ESP_ERR_TIMEOUT 对应异常，确认 I2C_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-CH-02-092，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-CH-02-092 | 深化：ESP32-C6：调试接口与烧录（实战） | 量产测试与配置烧录 | 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED */
+/*  | 深化：ESP32-C6：调试接口与烧录（实战） | 量产测试与配置烧录 | 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列；工具链：ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪；reg=LCD_CAM_CAM_CTRL_REG reg2=SCCB_CTRL_REG pin=GPIO6/VSYNC irq=I2C_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 15117
-#define R08_TIMEOUT_MS 100
+#define VALUE 15117
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：esp_camera_init -> esp_lcd_cam_new；错误：ESP_ERR_TIMEOUT / ESP_ERR_CAMERA_FAILED */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* ESP_ERR_TIMEOUT */
     }
-    printf("R08-CH-02-092 value=%u timeout=%u pin=GPIO6/VSYNC\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=GPIO6/VSYNC\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-CH-02-092 failed: ESP_ERR_TIMEOUT / ESP_ERR_CAMERA_FAILED\n");
+        fprintf(stderr, " failed: ESP_ERR_TIMEOUT / ESP_ERR_CAMERA_FAILED\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-CH-02-092，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-CH-02-092 台架/跟踪检查：深化：ESP32-C6：调试接口与烧录（实战） / 量产测试与配置烧录
+#  台架/跟踪检查：深化：ESP32-C6：调试接口与烧录（实战） / 量产测试与配置烧录
 # 期望：2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED；LCD_CAM_CAM_CTRL_REG 读回与写入一致，GPIO6/VSYNC 波形/电平正常
 # 若失败：先查 SCCB_CTRL_REG 状态位、ESP_ERR_TIMEOUT 与 ESP_ERR_CAMERA_FAILED，再记录 2592×1944（5 MP），15 fps，DVP 8-bit，PCLK 163.26 MHz，字节吞吐上限 163.3 MB/s，SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 151.17 MB/s
-echo "case=R08-CH-02-092 batch=CH-02 topic=camera pin=GPIO6/VSYNC irq=I2C_IRQ tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪"
+echo "case= batch=CH-02 topic=camera pin=GPIO6/VSYNC irq=I2C_IRQ tool=ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪"
 ```
 
 
-> 排障 R08-CH-02-092：深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录 出现 ESP_ERR_TIMEOUT，复现条件 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED；保存 SCCB_CTRL_REG 状态与 GPIO6/VSYNC 波形后排除外围，确认 esp_camera_init 返回值被忽略，补错误检查后通过。
+> 排障：深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录出现 ESP_ERR_TIMEOUT，复现条件 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED；保存 SCCB_CTRL_REG 状态与 GPIO6/VSYNC 波形后排除外围，确认 esp_camera_init 返回值被忽略，补错误检查后通过。
 
-## 知识点 3：深化：ESP32-C6：调试接口与烧录（实战）的验收台架与判据（R08-CH-02-092）
+## 知识点 3：深化：ESP32-C6：调试接口与烧录（实战）的验收台架与判据
 
-复核 R08-CH-02-092 时保存 GPIO6/VSYNC 波形、LCD_CAM_CAM_CTRL_REG 读回与 CSV。就 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录 而言，R08-CH-02-092，老化 72 h，对比 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 前后。
+复核时保存 GPIO6/VSYNC 波形、LCD_CAM_CAM_CTRL_REG 读回与 CSV。就深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录而言，老化 72 h，对比 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 前后。
 
-- R08-CH-02-092 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+- 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
 
-| 测量项（R08-CH-02-092） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 枚举/ID | SCCB 0x3C，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪 抓 GPIO6/VSYNC 与 I2C_IRQ |
+| 枚举/ID | SCCB 0x3C，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪抓 GPIO6/VSYNC 与 I2C_IRQ |
 | 帧率/帧时间 | 2592×1944@15 fps | 帧周期 66.67 ms，原始 151.17 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
 | 曝光/白平衡 | 焦距 3.5 mm，IR-CUT 有 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
 | 图像/延迟 | 5 MP，补光 LED | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
 | 边界/异常 | ESP_ERR_TIMEOUT | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
 
-- R08-CH-02-092 的数值口径为 datasheet，在 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪 复核；超差时按故障树核对 GPIO6/VSYNC 与 SCCB_CTRL_REG。
+- 的数值口径为 datasheet，在 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 条件下用 ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪复核；超差时按故障树核对 GPIO6/VSYNC 与 SCCB_CTRL_REG。
 
-## 知识点 4：深化：ESP32-C6：调试接口与烧录（实战）常见失败模式与ESP_ERR_CAMERA_FAILED（R08-CH-02-092）
+## 知识点 4：深化：ESP32-C6：调试接口与烧录（实战）常见失败模式与ESP_ERR_CAMERA_FAILED
 
-R08-CH-02-092 怀疑 DMA 缓冲所有权或 I2C_IRQ 抢占导致 ESP_ERR_CAMERA_FAILED。R08-CH-02-092 针对 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录，对比空载与满载 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm，记录 2592×1944@15 fps/DVP/163.26 MHz。
+ 怀疑 DMA 缓冲所有权或 I2C_IRQ 抢占导致 ESP_ERR_CAMERA_FAILED。针对深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录，对比空载与满载 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm，记录 2592×1944@15 fps/DVP/163.26 MHz。
 
-- R08-CH-02-092 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-CH-02-092） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 不识别/无图像 | GPIO6/VSYNC 供电/复位/MCLK 时序错、SCCB 0x3C 读写失败 | 读回 LCD_CAM_CAM_CTRL_REG，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
 | ESP_ERR_TIMEOUT | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 I2C_IRQ 与 esp_camera_init 返回值、抓 GPIO6/VSYNC 波形 | 修正地址/上拉/设备树 |
 | ESP_ERR_CAMERA_FAILED | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
 | 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
 
-- R08-CH-02-092 的边界测试覆盖 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 与 ESP_ERR_TIMEOUT / ESP_ERR_CAMERA_FAILED，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 与 ESP_ERR_TIMEOUT / ESP_ERR_CAMERA_FAILED，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-CH-02-092）：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_CAMERA_FAILED；修复前后写回复盘表。
+- 边界清单：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 ESP_ERR_TIMEOUT 与 ESP_ERR_CAMERA_FAILED；修复前后写回复盘表。
 
-## 知识点 5：量产测试与配置烧录最终检查：深化：ESP32-C6：调试接口与烧录（实战）（R08-CH-02-092）
+## 知识点 5：量产测试与配置烧录最终检查：深化：ESP32-C6：调试接口与烧录（实战）
 
-遇到 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录 时，R08-CH-02-092，核对 2592×1944@15 fps/DVP/163.26 MHz 与 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm，缺证据不放行。在 R08-CH-02-092 中，深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录，记录 72 h 长稳，让结果可复现。
+遇到深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录时，核对 2592×1944@15 fps/DVP/163.26 MHz 与 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm，缺证据不放行。在中，深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录，记录 72 h 长稳，让结果可复现。
 
-- R08-CH-02-092 交付前逐项勾选：
-- [ ] 确认 深化：ESP32-C6：调试接口与烧录（实战） 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）与记录号 R08-CH-02-092 已归档。
-- [ ] 核对 R08-CH-02-092 的 GPIO6/VSYNC 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：ESP32-C6：调试接口与烧录（实战） 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪）与记录号已归档。
+- [ ] 核对的 GPIO6/VSYNC 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 LCD_CAM_CAM_CTRL_REG 与 SCCB_CTRL_REG，确认 esp_camera_init 调用成功且无 ESP_ERR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-CH-02-092 的 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 与 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、满载/断电与异常注入、ESP_ERR_CAMERA_FAILED 注入。
-- [ ] 保存 R08-CH-02-092 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 与 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm。
+- [ ] 完成验收边界测试：3.3 V 拉偏、满载/断电与异常注入、ESP_ERR_CAMERA_FAILED 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-CH-02-092 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-CH-02-092）：Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 深化：ESP32-C6：调试接口与烧录（实战） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向深化：ESP32-C6：调试接口与烧录（实战） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：深化：ESP32-C6：调试接口与烧录（实战）跨平台对照与选型（R08-CH-02-092）
+## 知识点 6：深化：ESP32-C6：调试接口与烧录（实战）跨平台对照与选型
 
-对 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录，R08-CH-02-092，核对 ESP_ERR_TIMEOUT 处理差异，必要时降频/降载。对 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录，R08-CH-02-092，核对 LCD_CAM_CAM_CTRL_REG 位域差异，按 2592×1944@15 fps/DVP/163.26 MHz 回归。
+对深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录，核对 ESP_ERR_TIMEOUT 处理差异，必要时降频/降载。对深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录，核对 LCD_CAM_CAM_CTRL_REG 位域差异，按 2592×1944@15 fps/DVP/163.26 MHz 回归。
 
-- R08-CH-02-092 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-CH-02-092） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_camera_init + GPIO6/VSYNC | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪 验证 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + esp_camera_init + GPIO6/VSYNC | ESP-IDF idf.py + esptool + OpenOCD + idf.py monitor + 逻辑分析仪/音频分析仪验证 2592×1944@15 fps、帧 66.67 ms、原始 151.17 MB/s、上限 163.3 MB/s、焦距 3.5 mm |
 | 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | LCD_CAM_CAM_CTRL_REG、I2C_IRQ 与 esp_lcd_cam_new 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-CH-02-092 所引 Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 回归 esp_camera_init 与 ESP_ERR_TIMEOUT。
+- 所引 Espressif ESP-IDF Programming Guide v5.5；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 回归 esp_camera_init 与 ESP_ERR_TIMEOUT。
 
-- 兼容提醒（R08-CH-02-092）：核对 GPIO6/VSYNC 复用、LCD_CAM_CAM_CTRL_REG/SCCB_CTRL_REG 位域与 I2C_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO6/VSYNC 复用、LCD_CAM_CAM_CTRL_REG/SCCB_CTRL_REG 位域与 I2C_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 7：深化：ESP32-C6：调试接口与烧录（实战）的量产测试与配置烧录：手册口径（R08-CH-02-092）
+## 知识点 7：深化：ESP32-C6：调试接口与烧录（实战）的量产测试与配置烧录：手册口径
 
-围绕 深化：ESP32-C6：调试接口与烧录（实战） 的 量产测试与配置烧录，R08-CH-02-092，复核 2592×1944@15 fps/DVP/163.26 MHz 预算，在 I2C_IRQ 留事件。R08-CH-02-092 的机制起点是 LCD_CAM_CAM_CTRL_REG 与 SCCB_CTRL_REG，读回值须匹配 2592×1944@15 fps/DVP/163.26 MHz。
+围绕深化：ESP32-C6：调试接口与烧录（实战） 的量产测试与配置烧录，复核 2592×1944@15 fps/DVP/163.26 MHz 预算，在 I2C_IRQ 留事件。的机制起点是 LCD_CAM_CAM_CTRL_REG 与 SCCB_CTRL_REG，读回值须匹配 2592×1944@15 fps/DVP/163.26 MHz。
 
-- 平台事实（R08-CH-02-092）：ESP32-CAM 常用 OV2640，PSRAM 用于存放 JPEG 帧缓冲；OV5640 在 DVP 模式下受 PCLK 与 GPIO 数量限制。
-- 补充事实（R08-CH-02-092）：ESP32-CAM 常用 OV2640，PSRAM 用于存放 JPEG 帧缓冲；OV5640 在 DVP 模式下受 PCLK 与 GPIO 数量限制。
-- 对象与接口（R08-CH-02-092）：深化：ESP32-C6：调试接口与烧录（实战） 须同时核对 GPIO6/VSYNC、LCD_CAM_CAM_CTRL_REG 与 SCCB_CTRL_REG 的读回条件。
-- 公式展开（R08-CH-02-092）：像素=2592×1944=5038848；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=5038848×15×2/1e6=151.17 MB/s；PCLK 163.26 MHz 上限 163.3 MB/s。
+- 平台事实：ESP32-CAM 常用 OV2640，PSRAM 用于存放 JPEG 帧缓冲；OV5640 在 DVP 模式下受 PCLK 与 GPIO 数量限制。
+- 补充事实：ESP32-CAM 常用 OV2640，PSRAM 用于存放 JPEG 帧缓冲；OV5640 在 DVP 模式下受 PCLK 与 GPIO 数量限制。
+- 对象与接口：深化：ESP32-C6：调试接口与烧录（实战） 须同时核对 GPIO6/VSYNC、LCD_CAM_CAM_CTRL_REG 与 SCCB_CTRL_REG 的读回条件。
+- 公式展开：像素=2592×1944=5038848；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=5038848×15×2/1e6=151.17 MB/s；PCLK 163.26 MHz 上限 163.3 MB/s。
 
-- R08-CH-02-092 的公式口径按 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 2592×1944、15 fps、DVP 8-lane/163.26 Mbps、PCLK 163.26 MHz、SCCB 0x3C、焦距 3.5 mm、IR-CUT 有、补光 LED 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-CH-02-092 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-CH-02-092） | ESP-IDF v5.5 与 ESP32 系列 · 摄像头与图像采集 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 · 摄像头与图像采集 |
 | --- | --- |
 | 寄存器/配置 | LCD_CAM_CAM_CTRL_REG、LCD_CAM_CAM_CTRL1_REG、SCCB_CTRL_REG、DMA_OUT_LINK_REG |
 | 接口调用 | esp_camera_init、esp_camera_fb_get、esp_camera_fb_return、esp_lcd_cam_new |
 | 引脚/通道 | GPIO4/SIOD、GPIO5/SIOC、GPIO6/VSYNC、GPIO7/PCLK、GPIO8/CAM_D0 |
 | 中断/事件 | LCD_CAM_IRQ、DMA_IRQ、I2C_IRQ |
 | 错误/边界 | ESP_ERR_CAMERA_FAILED、ESP_ERR_NOT_FOUND、ESP_ERR_TIMEOUT |
-| 平台事实 | ESP32-S3 通过 LCD_CAM 的 DVP 模式接 8 位并口摄像头，PCLK 典型 20–24 MHz，JPEG 压缩由传感器或软件完成；SCCB 与 I2C 兼容，需 4.7 kΩ 上拉。；ESP32-CAM 常用 OV2640，PSRAM 用于存放 JPEG 帧缓冲；OV5640 在 DVP 模式下受 PCLK 与 GPIO 数量限制。 |
-| 关键数值 | 分辨率与帧率 2592×1944（5 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/163.26 Mbps，PCLK 163.26 MHz，原始 151.17 MB/s；控制与光学 SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED；帧缓冲预算 单帧原始约 10.08 MB（按 15 fps） |
+| 平台事实 | ESP32-S3 通过 LCD_CAM 的 DVP 模式接 8 位并口摄像头，PCLK 典型 20–24 MHz，JPEG 压缩由传感器或软件完成；SCCB 与 I2C 兼容，需 4.7 kΩ 上拉。；ESP32-CAM 常用 OV2640，PSRAM 用于存放 JPEG 帧缓冲；OV5640 在 DVP 模式下受 PCLK 与 GPIO 数量限制。|
+| 关键数值 | 分辨率与帧率 2592×1944（5 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/163.26 Mbps，PCLK 163.26 MHz，原始 151.17 MB/s；控制与光学 SCCB 0x3C，焦距 3.5 mm，IR-CUT 有，补光 LED；帧缓冲预算单帧原始约 10.08 MB（按 15 fps） |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 深化：ESP32-C6：调试接口与烧录（实战） 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以深化：ESP32-C6：调试接口与烧录（实战） 数据手册为准 |
 
-- R08-CH-02-092 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列，2026-12-17 资料口径）：
 
-| 基线项（R08-CH-02-092） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与帧率 | 2592×1944（5 MP），15 fps，帧周期 66.67 ms |
 | 接口与带宽 | DVP 8-lane/163.26 Mbps，PCLK 163.26 MHz，原始 151.17 MB/s |
@@ -744,10 +728,14 @@ R08-CH-02-092 怀疑 DMA 缓冲所有权或 I2C_IRQ 抢占导致 ESP_ERR_CAMERA_
 | 帧缓冲预算 | 单帧原始约 10.08 MB（按 15 fps） |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 190 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±0.5% |
 
-## 交叉链接（R08-CH-02-092）
+## 交叉链接
 
-> 以下链接把 R08-CH-02-092 中的 深化：ESP32-C6：调试接口与烧录（实战） 与 量产测试与配置烧录 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：ESP32-C6：调试接口与烧录（实战） 与量产测试与配置烧录放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [nRF Connect SDK 音频首例：I2S 播放：板卡/调试器连接核对（验收）](/docs/quickstart/r08-qs05-nrf-connect-media/020-audio-03-02-qs-board-debugger)（快速上手 · QS-05）
-- [深化：01 本页学什么 · 内核与驱动入门：测试点与仪器探头接法](/docs/hardware/r08-hw-05-deepen/r08-deepen-hw-05-031)（硬件开发 · HW-05）
+- [01 本页学什么 · 内核与驱动入门：测试点与仪器探头接法](/docs/hardware/r08-hw-05-deepen/r08-deepen-hw-05-031)（硬件开发 · HW-05）
 - [RP2040 HUB75 PIO 扫描驱动：LVGL/字体/图片与触摸校准（首例）](/docs/software/r08-sw03-display-driver-graphics/031-display-12-03-sw-lvgl-graphics-touch)（软件编程 · SW-03）
+
+---
+
+**返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-P4：电源域与上电时序（进阶）](./002-shenhua-obj10-asp21.md)

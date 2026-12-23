@@ -1,18 +1,16 @@
 ---
-title: "nRF52 模块接线速查表：CAN 分支拓扑与终端电阻测量（Adafruit Feather nRF52840 · R03-006）"
-description: "nRF52 模块接线速查表：CAN 分支拓扑与终端电阻测量；适用 Adafruit Feather nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 模块接线速查表：CAN 分支拓扑与终端电阻测量（Adafruit Feather nRF52840）"
+description: "nRF52 模块接线速查表：CAN 分支拓扑与终端电阻测量；适用 Adafruit Feather nRF52840 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
   - "series/nrf52"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / Adafruit Feather nRF52840 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 模块接线速查表：CAN 分支拓扑与终端电阻测量（Adafruit Feather nRF52840 · R03-006）
+# nRF52 模块接线速查表：CAN 分支拓扑与终端电阻测量（Adafruit Feather nRF52840）
 
-> **适用型号/版本**：nRF52（代表：Adafruit Feather nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：nRF52（代表：Adafruit Feather nRF52840）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **CAN 分支拓扑与终端电阻测量｜电平转换与保护**：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **CAN 分支拓扑与终端电阻测量｜四类总线接线交叉排查**：同页还需排查 I2C：P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）；SPI：P0.22–P0.27（SPI/I2C/TWIM 常用）；UART：P0.06 TX / P0.08 RX（UARTE0，DK 虚拟串口常用）；以免同一排针/跳帽并占用或电平冲突。
 7. **CAN 分支拓扑与终端电阻测量｜典型模块接线示例**：超声波 HC-SR04（P0.05 TRIG/P0.06 ECHO 分压）、SAADC 光敏（AIN0/P0.02）、低功耗唤醒按键（SENSE + System OFF）；按模块数据手册比对引脚顺序与电平，先空载量电压再插模块。
-8. **CAN 分支拓扑与终端电阻测量｜驱动设置与软件配合**：mcp2515_reset()（外置驱动） 与 CNF2 配合设置引脚方向/开漏/上下拉/波特率/模式；MCP2515 CANINTF.TX0IF/RX0IF 未清 出现时先断线量电平，再查寄存器与日志。
+8. **CAN 分支拓扑与终端电阻测量｜驱动设置与软件配合**：mcp2515_reset（外置驱动） 与 CNF2 配合设置引脚方向/开漏/上下拉/波特率/模式；MCP2515 CANINTF.TX0IF/RX0IF 未清出现时先断线量电平，再查寄存器与日志。
 9. **CAN 分支拓扑与终端电阻测量｜时钟/终端/走线约束**：经 3.3V CAN 收发器接入总线，两端 120Ω 终端；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **CAN 分支拓扑与终端电阻测量｜多模块冲突规划**：并且使用 继电器模块（P0.17 + 三极管） 与 按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 时列出各自占用引脚/地址/片选/总线实例；复核 CNF3 冲突并分配独立 CS/中断/电源使能。
+10. **CAN 分支拓扑与终端电阻测量｜多模块冲突规划**：并且使用继电器模块（P0.17 + 三极管） 与按键（P0.11 上拉 + GPIOTE PORT/IN 事件） 时列出各自占用引脚/地址/片选/总线实例；复核 CNF3 冲突并分配独立 CS/中断/电源使能。
 11. **CAN 分支拓扑与终端电阻测量｜测量、抓包与复用复核**：用 west --version 查明设定，用示波器/逻辑分析仪看 P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN 分支拓扑与终端电阻测量｜来源与核验边界**：核验日期 2026-12-16；依据 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · R03-006
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · 
  * 主题: CAN 分支拓扑与终端电阻测量 | 适用: Adafruit Feather nRF52840 | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -81,7 +79,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（Adafruit Feather nRF52840）的「CAN 分支拓扑与终端电阻测量」场景，先锁定焦点资源 P0.22–P0.27（SPI/I2C/TWIM 常用） 与 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（Adafruit Feather nRF52840）的「CAN 分支拓扑与终端电阻测量」场景，先锁定焦点资源 P0.22–P0.27（SPI/I2C/TWIM 常用） 与 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_mcp2515_cfg(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN 分支拓扑与终端电阻测量」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（Adafruit Feather nRF52840）：围绕「CAN 分支拓扑与终端电阻测量」在 P0.22–P0.27（SPI/I2C/TWIM 常用） 上搭建最小复验，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并复核 `CNF2` 的读回值。
-- 任务 B：以 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 作交叉查验，对照 `CNF3` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 作交叉查验，对照 `CNF3` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Adafruit Feather nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 Adafruit Feather nRF52840｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | nRF52 | Adafruit Feather nRF52840
+#  复核命令单 | nRF52 | Adafruit Feather nRF52840
 # 主题: CAN 分支拓扑与终端电阻测量 | 总线: CAN | 焦点: P0.22–P0.27（SPI/I2C/TWIM 常用）
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | P0.22–P0.27（SPI/I2C/TWIM 常用） / SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 复用与电平核对 | R03-006-P994 |
-| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x1E；按 nRF52840 Product Specification v1.11 读回 | R03-006-R042 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T034 |
-| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 42 ms；清标志后重试并记录波形 | R03-006-E663 |
-| 复核命令与证据 | `nrfjprog --ids` | Adafruit Feather nRF52840；保留日志/抓包/寄存器读回 | R03-006-C397 |
+| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | P0.22–P0.27（SPI/I2C/TWIM 常用） / SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 复用与电平核对 | |
+| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x1E；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 42 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | Adafruit Feather nRF52840；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：P0.22–P0.27（SPI/I2C/TWIM 常用） → CNF2 → MCP2515 CANINTF.TX0IF/RX0IF 未清 → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-nrf52-can-0872；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x32C DLC=2 E9 29 42 F3 AD` | CAN 2.0B 收发抓包比对 | R03-006-V564 |
-| V2 | `ID 0x428 DLC=8 67 D7 11 99 DA` | CAN 2.0B 收发抓包比对 | R03-006-V321 |
-| V3 | `ID 0x6EE DLC=7 81 F1 BB 7E 7B` | CAN 2.0B 收发抓包比对 | R03-006-V612 |
-| V4 | `ID 0x477 DLC=5 71 18 D3 3D C6` | CAN 2.0B 收发抓包比对 | R03-006-V746 |
-| V5 | `ID 0x3FD DLC=8 D8 35 00 FA 11` | CAN 2.0B 收发抓包比对 | R03-006-V520 |
-| V6 | `ID 0x559 DLC=3 22 0F 07 85 67` | CAN 2.0B 收发抓包比对 | R03-006-V891 |
-| V7 | `ID 0x1AA DLC=7 79 39 D4 A9 78` | CAN 2.0B 收发抓包比对 | R03-006-V386 |
-| V8 | `ID 0x56B DLC=1 CC 4D DF 40 BA` | CAN 2.0B 收发抓包比对 | R03-006-V327 |
+| V1 | `ID 0x32C DLC=2 E9 29 42 F3 AD` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x428 DLC=8 67 D7 11 99 DA` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x6EE DLC=7 81 F1 BB 7E 7B` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x477 DLC=5 71 18 D3 3D C6` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x3FD DLC=8 D8 35 00 FA 11` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x559 DLC=3 22 0F 07 85 67` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x1AA DLC=7 79 39 D4 A9 78` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x56B DLC=1 CC 4D DF 40 BA` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1E; SPEED=200000; BITRATE=500k; SAMPLE=79; TIMEOUT_MS=42
-echo 'R03-006 can nrf52 478152'
+echo ' can nrf52 478152'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-006 can nrf52 478152'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-nrf52-wiring-007.md)
-- [上一轮同类速查表 R02](./r02-nrf52-wiring-006.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-wiring-007.md)
+- [上一轮同类速查表](./r02-nrf52-wiring-006.md)
+
+---
+
+**上一篇**：[nRF52 模块接线速查表：CAN 逻辑分析仪/分析仪抓包接线（Seeed XIAO nRF52](./r03-nrf52-wiring-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 模块接线速查表：CAN 与 MCU 共地/浪涌保护（nRF52840-DK · R0](./r03-nrf52-wiring-007.md)

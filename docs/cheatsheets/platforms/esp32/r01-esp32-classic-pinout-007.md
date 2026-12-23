@@ -1,15 +1,13 @@
 ---
-title: "ESP32 classic 引脚映射速查表：引脚分配与 strapping 检查（ESP32 classic）（ESP32-DevKitC V4 · R01-007）"
-description: "ESP32 classic 引脚映射速查表：引脚分配与 strapping 检查（ESP32 classic）；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32 classic 引脚映射速查表：引脚分配与 strapping 检查（ESP32 classic）（ESP32-DevKitC V4）"
+description: "ESP32 classic 引脚映射速查表：引脚分配与 strapping 检查（ESP32 classic）；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-DevKitC V4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32 classic Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32 classic 引脚映射速查表：引脚分配与 strapping 检查（ESP32 classic）（ESP32-DevKitC V4 · R01-007）
+# ESP32 classic 引脚映射速查表：引脚分配与 strapping 检查（ESP32 classic）（ESP32-DevKitC V4）
 
-> **适用型号/版本**：ESP32 classic（代表型号：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32 classic（代表型号：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **引脚分配与 strapping 检查（ESP32 classic）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ESP32-WROOM-32E；3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；按 Espressif ESP32 Technical Reference Manual v4.6, Ch.4 GPIO / Ch.5 LEDC / Ch.7 RMT 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **引脚分配与 strapping 检查（ESP32 classic）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ESP32-WROOM-32E；3.3V 逻辑，GPIO 非 5V 容忍；VDD33 3.0–3.6V；按 Espressif ESP32 Technical Reference Manual v4.6, Ch.4 GPIO / Ch.5 LEDC / Ch.7 RMT 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **GPIO6–GPIO11**（SPI Flash（SCK/SDI/SDO/CS/CLK 等，模组内部））：WROOM/WROVER 上被 Flash/PSRAM 占用，禁止外接；具体以模组数据手册为准；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **GPIO23** 支持 VSPI MOSI / HSPI MOSI；边界条件：SPI 主出从入；注意和 Flash 引脚 GPIO6–11 区分；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **GPIO35**：复用/功能为 ADC1_CH7 / RTC GPIO（仅输入）；电气与使用约束：仅输入且无内部上下拉；WROOM 模组上部分引脚被占用需核原理图。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32 classic GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-classic-pinout-011](./r01-esp32-classic-pinout-011.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：GPIO21（ESP32-WROVER-E · R0](./r01-esp32-classic-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 引脚映射速查表：GPIO32（ESP32-PICO-D4](./r01-esp32-classic-pinout-008.md)

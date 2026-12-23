@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：组合条件 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：组合条件：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "mcdc"]
+title: "覆盖率与盲区治理：组合条件的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：组合条件：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "mcdc"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：组合条件 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：组合条件的分支、条件、状态迁移与异常路径覆盖
 
-核对 fzav33：步长 55 KB；温度 37 °C；样本 28 组；频率 752 kHz；功率 369 mW。 示例 fzav33：步长 55 B，掩码 0xE973，温度 56 °C，阈值 72 %，偏移 0xE214，电压 3.4 V；主题 覆盖率与盲区治理：组合条件。 归档 fzav33：阈值 81 %；电流 601 mA；掩码 0x75AE；电压 3.6 V；时钟 199 MHz。
+核对 fzav33：步长 55 KB；温度 37 °C；样本 28 组；频率 752 kHz；功率 369 mW。示例 fzav33：步长 55 B，掩码 0xE973，温度 56 °C，阈值 72 %，偏移 0xE214，电压 3.4 V；主题覆盖率与盲区治理：组合条件。归档 fzav33：阈值 81 %；电流 601 mA；掩码 0x75AE；电压 3.6 V；时钟 199 MHz。
 
 ## 适用范围与核验口径（sftkdy）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 fzav33：总线 SPI；重试 2 次；偏移 0x115E；电流 497 mA；接口 ADC；校验 0xA513。 对照 fzav33：超时 109 ms；重试 5 轮；掩码 0x75AE；功率 55 mW；偏移 0xE214。 记录 fzav33：掩码 0xEEC9，偏移 0xE888，校验 0x22DA，阈值 90 %。
+跟踪 fzav33：总线 SPI；重试 2 次；偏移 0x115E；电流 497 mA；接口 ADC；校验 0xA513。对照 fzav33：超时 109 ms；重试 5 轮；掩码 0x75AE；功率 55 mW；偏移 0xE214。记录 fzav33：掩码 0xEEC9，偏移 0xE888，校验 0x22DA，阈值 90 %。
 
 ## 核心要点（8 条）（sftkdy）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k mcdc_condition` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-072） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-072） |
 
-样例 fzav33：超时 580 ms，频率 299 kHz，步长 44 B，总线 UART，阈值 57 %，样本 119 份。 配置 fzav33：阈值 78 %；电压 2.7 V；步长 3 KB；电流 470 mA；频率 506 kHz。 复核 fzav33：阈值 74 %；超时 137 ms；接口 I2C；电压 2.1 V；总线 I2C。
+样例 fzav33：超时 580 ms，频率 299 kHz，步长 44 B，总线 UART，阈值 57 %，样本 119 份。配置 fzav33：阈值 78 %；电压 2.7 V；步长 3 KB；电流 470 mA；频率 506 kHz。复核 fzav33：阈值 74 %；超时 137 ms；接口 I2C；电压 2.1 V；总线 I2C。
 
 ```python
 # 组合条件 分支覆盖（D06-new-072）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 82 --report reports/coverage-mcdc-conditi
 
 ## 可核验事实清单（10 条）（sftkdy）
 
-- **事实 1：** 记录 D06-new-072：组合条件 使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x04C1 / 169 ms / 1.8 V / ADC / E0136 / 核验日期：2026-12-17）（D06-new-072）
+- **事实 1：** 记录 D06-new-072：组合条件使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x04C1 / 169 ms / 1.8 V / ADC / E0136 / 核验日期：2026-12-17）（D06-new-072）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「组合条件」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0347 / 182 ms / 1.9 V / UART / E0139 / 核验日期：2026-12-17）（D06-new-072）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x0672 / 195 ms / 2.0 V / CAN / E0142 / 核验日期：2026-12-17）（D06-new-072）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0D2C / 208 ms / 2.1 V / DMA / E0145 / 核验日期：2026-12-17）（D06-new-072）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 82 --report reports/coverage-mcdc-conditi
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000205A / 32 MHz / 100 ms / 3.3 V / 71% / 154 KB / R06-D06 / E0321 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000205A / 32 MHz / 100 ms / 3.3 V / 71% / 154 KB / E0321 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sftkdy）
 
-记录 fzav33：超时 311 ms；偏移 0xE888；掩码 0x75AE；样本 78 条。 对照 fzav33：时钟 175 MHz；超时 500 ms；电流 40 mA；校验 0x3931；功率 552 mW；阈值 83 %。 归档 fzav33：阈值 92 %、电压 2.7 V、电流 661 mA、重试 1 轮、接口 PWM、样本 84 份；命令 coverage run -m pytest && coverage report -m。
+记录 fzav33：超时 311 ms；偏移 0xE888；掩码 0x75AE；样本 78 条。对照 fzav33：时钟 175 MHz；超时 500 ms；电流 40 mA；校验 0x3931；功率 552 mW；阈值 83 %。归档 fzav33：阈值 92 %、电压 2.7 V、电流 661 mA、重试 1 轮、接口 PWM、样本 84 份；命令 coverage run -m pytest && coverage report -m。
 
-示例 fzav33：步长 55 KB，样本 88 份，掩码 0x75AE，重试 8 次，电压 3.4 V，功率 386 mW。 配置 fzav33：功率 317 mW、电压 3.3 V、样本 67 份、总线 SPI。 配置 fzav33：校验 0xFADE，超时 72 ms，重试 1 次，频率 568 kHz，样本 110 份。
+示例 fzav33：步长 55 KB，样本 88 份，掩码 0x75AE，重试 8 次，电压 3.4 V，功率 386 mW。配置 fzav33：功率 317 mW、电压 3.3 V、样本 67 份、总线 SPI。配置 fzav33：校验 0xFADE，超时 72 ms，重试 1 次，频率 568 kHz，样本 110 份。
 
-配置 fzav33：温度 58 °C；接口 UART；重试 6 轮；样本 72 份；电压 2.8 V。 核对 fzav33：功率 492 mW；接口 GPIO；总线 I2C；电压 2.5 V；偏移 0xE214。 跟踪 fzav33：样本 23 份；总线 CAN；阈值 80 %；偏移 0x0F75。 验收 fzav33：温度 72 °C；电压 3.1 V；超时 113 ms；重试 1 轮。 基线 fzav33：超时 539 ms，重试 4 轮，频率 371 kHz，步长 20 KB。
+配置 fzav33：温度 58 °C；接口 UART；重试 6 轮；样本 72 份；电压 2.8 V。核对 fzav33：功率 492 mW；接口 GPIO；总线 I2C；电压 2.5 V；偏移 0xE214。跟踪 fzav33：样本 23 份；总线 CAN；阈值 80 %；偏移 0x0F75。验收 fzav33：温度 72 °C；电压 3.1 V；超时 113 ms；重试 1 轮。基线 fzav33：超时 539 ms，重试 4 轮，频率 371 kHz，步长 20 KB。
 
 ## 关联阅读（sftkdy）
 
-- R06 配套深化页：[r06-deepen-072-d06-coverage-mcdc-condition.md](r06-deepen-072-d06-coverage-mcdc-condition.md)
-- 同模块 R06 关联页（D06-new-008）：[r06-008-d06-unit-checksum8.md](r06-008-d06-unit-checksum8.md)
+- 配套深化页：[r06-deepen-072-d06-coverage-mcdc-condition.md](r06-deepen-072-d06-coverage-mcdc-condition.md)
+- 同模块关联页（D06-new-008）：[r06-008-d06-unit-checksum8.md](r06-008-d06-unit-checksum8.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qrr76：样本 76 条，阈值 78%，超时 166 ms，校验 0x0FAA，ADC 总线 175 MHz，主题 覆盖率与盲区治理：组合条件，核验日期 2026-12-17。 记录 qrr76：样本 16 条，阈值 76%，超时 426 ms，校验 0x071B，GPIO 总线 194 MHz，主题 覆盖率与盲区治理：组合条件，核验日期 2026-12-17。 记录 qrr76：样本 32 条，阈值 78%，超时 43 ms，校验 0x0B58，SPI 总线 31 MHz，主题 覆盖率与盲区治理：组合条件，核验日期 2026-12-17。 记录 qrr76：样本 65 条，阈值 68%，超时 496 ms，校验 0x0D02，DMA 总线 201 MHz，主题 覆盖率与盲区治理：组合条件，核验日期 2026-12-17。
+记录 qrr76：样本 76 条，阈值 78%，超时 166 ms，校验 0x0FAA，ADC 总线 175 MHz，主题覆盖率与盲区治理：组合条件，核验日期 2026-12-17。记录 qrr76：样本 16 条，阈值 76%，超时 426 ms，校验 0x071B，GPIO 总线 194 MHz，主题覆盖率与盲区治理：组合条件，核验日期 2026-12-17。记录 qrr76：样本 32 条，阈值 78%，超时 43 ms，校验 0x0B58，SPI 总线 31 MHz，主题覆盖率与盲区治理：组合条件，核验日期 2026-12-17。记录 qrr76：样本 65 条，阈值 68%，超时 496 ms，校验 0x0D02，DMA 总线 201 MHz，主题覆盖率与盲区治理：组合条件，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（sftkdy）
 
-配置 fzav33：电压 2.9 V、时钟 168 MHz、温度 82 °C、掩码 0xCFC7。 复核 fzav33：电压 2.2 V、偏移 0xE888、步长 51 B、频率 158 kHz、时钟 187 MHz、样本 94 份。 基线 fzav33：时钟 63 MHz，掩码 0xE973，样本 62 条，阈值 58 %。 基线 fzav33：样本 60 条；校验 0xB29F；电压 3.5 V；频率 690 kHz；步长 49 KB；接口 GPIO。 提醒 fzav33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：组合条件」记录不符以官方最新页面为准。 核对 fzav33：记录 D06-new-072 的主题为「覆盖率与盲区治理：组合条件」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
+配置 fzav33：电压 2.9 V、时钟 168 MHz、温度 82 °C、掩码 0xCFC7。复核 fzav33：电压 2.2 V、偏移 0xE888、步长 51 B、频率 158 kHz、时钟 187 MHz、样本 94 份。基线 fzav33：时钟 63 MHz，掩码 0xE973，样本 62 条，阈值 58 %。基线 fzav33：样本 60 条；校验 0xB29F；电压 3.5 V；频率 690 kHz；步长 49 KB；接口 GPIO。提醒 fzav33：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：组合条件」记录不符以官方最新页面为准。核对 fzav33：记录 D06-new-072 的主题为「覆盖率与盲区治理：组合条件」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：else 分支的分支、条件、状态迁移与异常路径覆盖](./r06-071-d06-coverage-branch-else.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：状态迁移的分支、条件、状态迁移与异常路径覆盖](./r06-073-d06-coverage-state-transition.md)

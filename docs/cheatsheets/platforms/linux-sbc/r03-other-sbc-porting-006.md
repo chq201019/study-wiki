@@ -1,18 +1,16 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证速查表：从 RK3568/RK3566/RK3588 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson——UART 低功耗/唤醒迁移（RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · R03-006）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证速查表：UART 低功耗/唤醒迁移；适用 RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证速查表：从 RK3568/RK3566/RK3588 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson——UART 低功耗/唤醒迁移（RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证速查表：UART 低功耗/唤醒迁移；适用 RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/移植/验证"
   - "series/other-sbc"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "移植/验证"
 series: "other-sbc"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证速查表：从 RK3568/RK3566/RK3588 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson——UART 低功耗/唤醒迁移（RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · R03-006）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证速查表：从 RK3568/RK3566/RK3588 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson——UART 低功耗/唤醒迁移（RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用） | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：Jetson 调试串口与 40-pin UART（按 JetPack pinmux） | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-006 |
-| 控制器实例/寄存器 | RK3568/RK3566/RK3588：tty/serial | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：tty/serial | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-006 |
-| API/驱动调用 | RK3568/RK3566/RK3588：stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-006 |
-| 中断/DMA/错误处理 | RK3568/RK3566/RK3588：console 占用导致登录/业务冲突 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：console 占用导致登录/业务冲突 | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-006 |
-| 工具链/测试/验证 | RK3568/RK3566/RK3588：gpioget -c gpiochip0 42 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：gpioget -c gpiochip0 17 | 按「UART 低功耗/唤醒迁移」逐项改写并回归；R03-006 |
+| 引脚/电平/上拉终端 | RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用） | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：Jetson 调试串口与 40-pin UART（按 JetPack pinmux） | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | RK3568/RK3566/RK3588：tty/serial | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：tty/serial | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| API/驱动调用 | RK3568/RK3566/RK3588：stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | RK3568/RK3566/RK3588：console 占用导致登录/业务冲突 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：console 占用导致登录/业务冲突 | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
+| 工具链/测试/验证 | RK3568/RK3566/RK3588：gpioget -c gpiochip0 42 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson：gpioget -c gpiochip0 17 | 按「UART 低功耗/唤醒迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-006 · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · UART · RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson
+#  · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · UART · RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson
 # 主题: UART 低功耗/唤醒迁移
 stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb
 minicom -D /dev/ttyS0 -b 115200
@@ -74,12 +72,12 @@ gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-006'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「UART 低功耗/唤醒迁移」查验清单查验 DT aliases/serial 与 BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*），防止把其他系列或旧版本的设置套用到本篇对象。 宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的「UART 低功耗/唤醒迁移」查验清单查验 DT aliases/serial 与 BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*），防止把其他系列或旧版本的设置套用到本篇对象。宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,58 +91,58 @@ echo 'verify R03-006'
 
 - 步骤 1（引脚与电气）：复核 RK3568/RK3566/RK3588 与 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 的 UART 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 DT aliases/serial 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 tty/serial 改写为目标侧 tty/serial，重排时钟/复位与引脚复用初始化并回读查明。
-- 步骤 3（API/中断/DMA/错误）：把源侧 stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb 改写为目标侧 stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb，按目标平台重写中断/DMA/过滤器与 console 占用导致登录/业务冲突 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb 改写为目标侧 stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb，按目标平台重写中断/DMA/过滤器与 console 占用导致登录/业务冲突的错误恢复。
 - 步骤 4（工具链与实测）：按 gpioget -c gpiochip0 17 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
 - 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 BeagleBone Black SRM / Jetson Developer Guide / 各板官方用户手册（2026-12 核验） 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson）：围绕「UART 低功耗/唤醒迁移」在 DT aliases/serial 上搭建最小测试，记录 `gpioset -c gpiochip0 17=1` 的输出，并比对 `DT aliases/serial` 的读回值。
-- 任务 B：以 BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） 作交叉排查，对照 `RS485 属性` 与 `Jetson 调试串口与 40-pin UART（按 JetPack pinmux）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） 作交叉排查，对照 `RS485 属性` 与 `Jetson 调试串口与 40-pin UART（按 JetPack pinmux）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「串口设备不存在（DT alias/驱动未加载）」边界场景，按本篇定位步骤排查并用 `config-pin -q P9.12（BeagleBone）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson
 # 主题: UART 低功耗/唤醒迁移 | 总线: UART | 焦点: DT aliases/serial
 sudo /opt/nvidia/jetson-io/jetson-io.py（Jetson）
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） | DT aliases/serial / BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） 复用与电平核对 | R03-006-P384 |
-| 寄存器与标志 | termios / RS485 属性 | 示例地址 0x1B；按 BeagleBone Black SRM 读回 | R03-006-R755 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T862 |
-| 错误注入与恢复 | Permission denied（tty/dialout 组权限） | 轮询超时 32 ms；清标志后重试并记录波形 | R03-006-E327 |
-| 复核命令与证据 | `config-pin -q P9.12（BeagleBone）` | RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson；保留日志/抓包/寄存器读回 | R03-006-C794 |
+| 本页引脚组合 | Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM）；BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） | DT aliases/serial / BeagleBone P9 排针 UART（按 SRM；调试串口 ttyO*/ttyS*） 复用与电平核对 | |
+| 寄存器与标志 | termios / RS485 属性 | 示例地址 0x1B；按 BeagleBone Black SRM 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | Permission denied（tty/dialout 组权限） | 轮询超时 32 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `config-pin -q P9.12（BeagleBone）` | RK3568/RK3566/RK3588 → BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：Jetson 40-pin 排针（3.3V/5V/GND/GPIO/I2C/SPI/UART/PWM） → termios → Permission denied（tty/dialout 组权限） → `config-pin -q P9.12（BeagleBone）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-other-sbc-uart-5090；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xEF 0x73 0xEB 0xBF 41` | UART 回显/帧解析比对 | R03-006-V487 |
-| V2 | `3F 0D 0A 0xC7 0x82 0x34 0x58 41` | UART 回显/帧解析比对 | R03-006-V783 |
-| V3 | `3F 0D 0A 0x24 0xA4 0xE9 0x18 41` | UART 回显/帧解析比对 | R03-006-V045 |
-| V4 | `3F 0D 0A 0x6B 0x1E 0xE1 0x06 41` | UART 回显/帧解析比对 | R03-006-V188 |
-| V5 | `3F 0D 0A 0x21 0x28 0xBC 0x00 41` | UART 回显/帧解析比对 | R03-006-V742 |
-| V6 | `3F 0D 0A 0x6B 0x75 0x20 0xBB 41` | UART 回显/帧解析比对 | R03-006-V547 |
-| V7 | `3F 0D 0A 0xDB 0xC4 0x4A 0x18 41` | UART 回显/帧解析比对 | R03-006-V721 |
-| V8 | `3F 0D 0A 0x5B 0xFE 0xEA 0x79 41` | UART 回显/帧解析比对 | R03-006-V236 |
+| V1 | `3F 0D 0A 0xEF 0x73 0xEB 0xBF 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xC7 0x82 0x34 0x58 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x24 0xA4 0xE9 0x18 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x6B 0x1E 0xE1 0x06 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x21 0x28 0xBC 0x00 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x6B 0x75 0x20 0xBB 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xDB 0xC4 0x4A 0x18 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x5B 0xFE 0xEA 0x79 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1B; SPEED=400000; BITRATE=125k; SAMPLE=81; TIMEOUT_MS=32
-echo 'R03-006 uart other-sbc 664314'
+echo ' uart other-sbc 664314'
 ```
 
 ## 来源与口径
@@ -163,5 +161,9 @@ echo 'R03-006 uart other-sbc 664314'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-other-sbc-porting-007.md)
-- [上一轮同类速查表 R02](./r02-other-sbc-porting-006.md)
+- [相关速查表：（同系列同表型）](./r03-other-sbc-porting-007.md)
+- [上一轮同类速查表](./r02-other-sbc-porting-006.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证](./r03-other-sbc-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 移植/验证](./r03-other-sbc-porting-007.md)

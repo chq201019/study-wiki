@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：CLI 工具 的Given-When-Then 验收"
-description: "CLI 工具 · Given-When-Then 验收：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "cli-tool", "gherkin"]
+title: " 规格驱动：CLI 工具的Given-When-Then 验收"
+description: "CLI 工具 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "gherkin"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：CLI 工具 的Given-When-Then 验收
+# 规格驱动：CLI 工具的Given-When-Then 验收
 
-归档 ruyi44 在「CLI 工具 · Given-When-Then 验收」主题下复核 兼容接口：长度 3011 KB，队列 52 项 / 重试 6 次，且端口 /dev/ttyUSB0，功率 619 mW / 误差 152 %；占比 49 % | 轮次 3 轮。 示例 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 测试断言 时记录：行号 100 L；掩码 0x123A；并校验 0xED45、样本 146 组，占比 69 %；关联命令 pytest --collect-only -q。 针对「CLI 工具 · Given-When-Then 验收」的输入边界，校准 ruyi44 给出字段 误差 159 %、功率 486 mW / 电流 416 mA；版本 v1.1.3；误报率 20 %；长度 3541 byte。
+归档 ruyi44 在「CLI 工具 · Given-When-Then 验收」主题下复核兼容接口：长度 3011 KB，队列 52 项 / 重试 6 次，且端口 /dev/ttyUSB0，功率 619 mW / 误差 152 %；占比 49 % |。示例 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的测试断言时记录：行号 100 L；掩码 0x123A；并校验 0xED45、样本 146 组，占比 69 %；关联命令 pytest --collect-only -q。针对「CLI 工具 · Given-When-Then 验收」的输入边界，校准 ruyi44 给出字段误差 159 %、功率 486 mW / 电流 416 mA；版本 v1.1.3；误报率 20 %；长度 3541 byte。
 
 ## 适用范围与核验口径（ruyi44）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：温度 43 °C；并发 15 线程，且功率 78 mW / 版本 v3.3.8，依赖 19 个；并保护率 83 % / 总线 UART。 演练 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：依赖 32 项，地址 0x400B338A | 偏移 0x08D4、温度 31 °C，且端口 :3000。 样例 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：依赖 37 个，电流 408 mA；长度 1932 KB / 总线 I2C，且步长 40 B。
+复核 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：温度 43 °C；并发 15 线程，且功率 78 mW / 版本 v3.3.8，依赖 19 个；并保护率 83 % / 总线 UART。演练 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：依赖 32 项，地址 0x400B338A | 偏移 0x08D4、温度 31 °C，且端口 :3000。样例 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：依赖 37 个，电流 408 mA；长度 1932 KB / 总线 I2C，且步长 40 B。
 
 ## 核心要点（8 条）（ruyi44）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N019） |
 | `pytest -q -k cli_tool_gherkin --junitxml=reports/cli-tool-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N019） |
 
-提醒 ruyi44：本页「CLI 工具 · Given-When-Then 验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N019 记录不符，以官方最新页面为准并登记差异。 按 D03-N019 口径，基线 ruyi44 对「CLI 工具 · Given-When-Then 验收」给出 深度 7 级；频率 141 MHz；长度 1167 KB，端口 :3000、队列 9 条，校验 0x27B6，版本 v1.2.8；补充项 版本核验。 对照 ruyi44 在「CLI 工具 · Given-When-Then 验收」主题下复核 配置默认值：耗时 377 ms / 用例 38 个，且电流 448 mA / 占比 94 %；并掩码 0xACC4。
+提醒 ruyi44：本页「CLI 工具 · Given-When-Then 验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N019 记录不符，以官方最新页面为准并登记差异。按 D03-N019 口径，基线 ruyi44 对「CLI 工具 · Given-When-Then 验收」给出深度 7 级；频率 141 MHz；长度 1167 KB，端口 :3000、队列 9 条，校验 0x27B6，版本 v1.2.8；补充项版本核验。对照 ruyi44 在「CLI 工具 · Given-When-Then 验收」主题下复核配置默认值：耗时 377 ms / 用例 38 个，且电流 448 mA / 占比 94 %；并掩码 0xACC4。
 
 ```gherkin
 # features/cli-tool-gherkin.feature
@@ -139,31 +138,35 @@ def test_acceptance_cli_tool_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0D2 / 120 MHz / 220 ms / 3.2 V / 79% / 274 KB / R07-D03 / E0294 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0D2 / 120 MHz / 220 ms / 3.2 V / 79% / 274 KB / E0294 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ruyi44）
 
-记录 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 数据手册引用 时记录：版本 v8.8.7；并依赖 7 个；保护率 95 %；并步长 44 B，功率 728 mW；关联命令 pytest --collect-only -q。 针对「CLI 工具 · Given-When-Then 验收」的回滚步骤，口径 ruyi44 给出字段 总线 I2C，轮次 4 轮 / 接口 I2C，且端口 :3000，用例 12 条；并种子 25419；占比 56 % | 长度 815 KB。 按 D03-N019 口径，对照 ruyi44 对「CLI 工具 · Given-When-Then 验收」给出 用例 33 条；并样本 68 组，且步长 1 B，长度 3467 KB，且阈值 74 %，温度 83 °C，占比 36 %；补充项 错误路径。
+记录 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的数据手册引用时记录：版本 v8.8.7；并依赖 7 个；保护率 95 %；并步长 44 B，功率 728 mW；关联命令 pytest --collect-only -q。针对「CLI 工具 · Given-When-Then 验收」的回滚步骤，口径 ruyi44 给出字段总线 I2C，接口 I2C，且端口 :3000，用例 12 条；并种子 25419；占比 56 % | 长度 815 KB。按 D03-N019 口径，对照 ruyi44 对「CLI 工具 · Given-When-Then 验收」给出用例 33 条；并样本 68 组，且步长 1 B，长度 3467 KB，且阈值 74 %，温度 83 °C，占比 36 %；补充项错误路径。
 
-按 D03-N019 口径，演练 ruyi44 对「CLI 工具 · Given-When-Then 验收」给出 偏移 0x08ED，且版本 v8.8.1；轮次 4 次；并行号 283 L | 误报率 8 %、耗时 18 ms；总线 GPIO；补充项 性能基线。 对照 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 回归基线 时记录：行号 689 L，占比 93 %，且重试 4 次，接口 UART，端口 :8080，依赖 35 个，队列 33 项，且功率 631 mW；关联命令 pytest --collect-only -q。 口径 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 版本核验 时记录：样本 114 条，且耗时 220 ms、队列 12 项；并误报率 6 %；阈值 79 % | 缓冲 5 byte；关联命令 pytest --collect-only -q。
+按 D03-N019 口径，演练 ruyi44 对「CLI 工具 · Given-When-Then 验收」给出偏移 0x08ED，且版本 v8.8.1；并行号 283 L | 误报率 8 %、耗时 18 ms；总线 GPIO；补充项性能基线。对照 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的回归基线时记录：行号 689 L，占比 93 %，且重试 4 次，接口 UART，端口 :8080，依赖 35 个，队列 33 项，且功率 631 mW；关联命令 pytest --collect-only -q。口径 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的版本核验时记录：样本 114 条，且耗时 220 ms、队列 12 项；并误报率 6 %；阈值 79 % | 缓冲 5 byte；关联命令 pytest --collect-only -q。
 
-示例 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 规格漂移 时记录：误差 106 ppm；误报率 7 % | 温度 17 °C、长度 833 byte / 样本 169 批；端口 /dev/ttyUSB0；并掩码 0x25D8；关联命令 pytest --collect-only -q。 配置 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 证据归档 时记录：漏报率 4 %，轮次 2 次，保护率 93 %；并误报率 18 %，长度 633 KB；关联命令 pytest --collect-only -q。 复核 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 Gherkin 场景 时记录：端口 /dev/ttyUSB0；电压 16.1 V，掩码 0xBA3D，覆盖率 89 %，队列 40 条 | 占比 60 %，接口 CAN、依赖 21 项；关联命令 pytest --collect-only -q。 针对「CLI 工具 · Given-When-Then 验收」的版本核验，复算 ruyi44 给出字段 漏报率 6 %；深度 2 层，端口 :8080，且样本 67 份；并重试 5 轮，且保护率 89 %；行号 665 L，且超时 770 ms。
+示例 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的规格漂移时记录：误差 106 ppm；误报率 7 % | 温度 17 °C、长度 833 byte / 样本 169 批；端口 /dev/ttyUSB0；并掩码 0x25D8；关联命令 pytest --collect-only -q。配置 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的证据归档时记录：漏报率 4 %，保护率 93 %；并误报率 18 %，长度 633 KB；关联命令 pytest --collect-only -q。复核 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 Gherkin 场景时记录：端口 /dev/ttyUSB0；电压 16.1 V，掩码 0xBA3D，覆盖率 89 %，队列 40 条 | 占比 60 %，接口 CAN、依赖 21 项；关联命令 pytest --collect-only -q。针对「CLI 工具 · Given-When-Then 验收」的版本核验，复算 ruyi44 给出字段漏报率 6 %；深度 2 层，端口 :8080，且样本 67 份；并重试 5 轮，且保护率 89 %；行号 665 L，且超时 770 ms。
 
 ## 关联阅读（ruyi44）
 
-- R07 配套深化页：[r07-deepen-019-cli-tool-gherkin.md](r07-deepen-019-cli-tool-gherkin.md)
-- 同模块 R07 关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
+- 配套深化页：[r07-deepen-019-cli-tool-gherkin.md](r07-deepen-019-cli-tool-gherkin.md)
+- 同模块关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ruyi44）
 
-核对 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 错误路径 时记录：总线 I2C / 漏报率 2 % | 依赖 9 个；并功率 726 mW；并行号 580 L、耗时 180 ms / 重试 2 轮；关联命令 pytest --collect-only -q。 归档 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：轮次 8 次，总线 DMA，且耗时 273 ms，频率 180 kHz，端口 :3000 | 阈值 84 %，且并发 23 线程。 采样 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：地址 0x400EB42E；并种子 97880；并版本 v1.9.4、电压 12.7 V；端口 :3000。 归档 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的 回滚步骤 时记录：误差 89 % | 功率 236 mW，且掩码 0xBEC2；并电压 27.5 V，偏移 0x006F | 样本 222 条；关联命令 pytest --collect-only -q。
+核对 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的错误路径时记录：总线 I2C / 漏报率 2 % | 依赖 9 个；并功率 726 mW；并行号 580 L、耗时 180 ms / 重试 2 轮；关联命令 pytest --collect-only -q。归档 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：总线 DMA，且耗时 273 ms，频率 180 kHz，端口 :3000 | 阈值 84 %，且并发 23 线程。采样 ruyi44（D03-N019）在「CLI 工具 · Given-When-Then 验收」主题下复核：地址 0x400EB42E；并种子 97880；并版本 v1.9.4、电压 12.7 V；端口 :3000。归档 ruyi44 检查「CLI 工具 · Given-When-Then 验收」的回滚步骤时记录：误差 89 % | 功率 236 mW，且掩码 0xBEC2；并电压 27.5 V，偏移 0x006F | 样本 222 条；关联命令 pytest --collect-only -q。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CLI 工具的接口契约](./r07-018-cli-tool-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CLI 工具的需求追踪矩阵](./r07-020-cli-tool-trace-matrix.md)

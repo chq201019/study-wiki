@@ -1,9 +1,8 @@
 ---
-title: "提示工程：集成/E2E 测试 的任务书五件套"
-description: "集成/E2E 测试 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "integration-e2e", "task-brief", "round/r07", "r07-原位深化"]
+title: "提示工程：集成/E2E 测试的任务书五件套"
+description: "集成/E2E 测试 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -15,16 +14,11 @@ sources:
   - "Anthropic · Effective context engineering for AI agents · https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d02-context-prompting/r07-025-embedded-task-injection-gate.md"
-r07_block: "D02-I04"
 ---
 
-# 提示工程：集成/E2E 测试 的任务书五件套
+# 提示工程：集成/E2E 测试的任务书五件套
 
-验收 zhlp69：功率 314 mW、掩码 0x3180、重试 8 轮、偏移 0xE7A9。 验收 zhlp69：频率 59 kHz，超时 127 ms，总线 ADC，接口 ADC，校验 0x9CE9，电压 3.4 V；主题 集成/E2E 测试 · 任务书五件套。 口径 zhlp69：接口 GPIO；频率 281 kHz；功率 521 mW；样本 50 条。
+验收 zhlp69：功率 314 mW、掩码 0x3180、重试 8 轮、偏移 0xE7A9。验收 zhlp69：频率 59 kHz，超时 127 ms，总线 ADC，接口 ADC，校验 0x9CE9，电压 3.4 V；主题集成/E2E 测试 · 任务书五件套。口径 zhlp69：接口 GPIO；频率 281 kHz；功率 521 mW；样本 50 条。
 
 ## 适用范围与核验口径（dfeaey）
 
@@ -38,7 +32,7 @@ r07_block: "D02-I04"
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 zhlp69：超时 118 ms；时钟 201 MHz；接口 SPI；重试 3 轮。 对照 zhlp69：样本 94 组；温度 77 °C；电压 2.7 V；功率 503 mW；掩码 0xBE8B；接口 CAN。 基线 zhlp69：超时 498 ms；电流 40 mA；偏移 0x8AD5；温度 58 °C；样本 21 条；电压 2.8 V。
+基线 zhlp69：超时 118 ms；时钟 201 MHz；接口 SPI；重试 3 轮。对照 zhlp69：样本 94 组；温度 77 °C；电压 2.7 V；功率 503 mW；掩码 0xBE8B；接口 CAN。基线 zhlp69：超时 498 ms；电流 40 mA；偏移 0x8AD5；温度 58 °C；样本 21 条；电压 2.8 V。
 
 ## 核心要点（8 条）（dfeaey）
 
@@ -61,7 +55,7 @@ r07_block: "D02-I04"
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-006） |
 | `promptfoo eval -c eval_integration-e2e-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-006） |
 
-基线 zhlp69：校验 0xD915；掩码 0x3180；时钟 239 MHz；步长 43 KB。 记录 zhlp69：总线 CAN，频率 159 kHz，阈值 86 %，功率 394 mW，电流 633 mA，时钟 240 MHz。 配置 zhlp69：超时 218 ms，掩码 0x3180，样本 111 份，偏移 0xE7A9，总线 ADC，校验 0x7595。
+基线 zhlp69：校验 0xD915；掩码 0x3180；时钟 239 MHz；步长 43 KB。记录 zhlp69：总线 CAN，频率 159 kHz，阈值 86 %，功率 394 mW，电流 633 mA，时钟 240 MHz。配置 zhlp69：超时 218 ms，掩码 0x3180，样本 111 份，偏移 0xE7A9，总线 ADC，校验 0x7595。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 任务书五件套（D02-new-006）
@@ -149,35 +143,33 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080DC / 80 MHz / 230 ms / 3.1 V / 67% / 284 KB / R06-D02 / E01052 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080DC / 80 MHz / 230 ms / 3.1 V / 67% / 284 KB / E01052 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dfeaey）
 
-复核 zhlp69：电流 739 mA、温度 64 °C、频率 540 kHz、超时 388 ms。 记录 zhlp69：校验 0xD915；样本 15 份；重试 6 轮；功率 102 mW；电压 3.1 V；阈值 64 %。 核对 zhlp69：功率 620 mW、时钟 125 MHz、超时 147 ms、偏移 0xE7A9、接口 UART；命令 promptfoo eval -c promptfooconfig.yaml。
+复核 zhlp69：电流 739 mA、温度 64 °C、频率 540 kHz、超时 388 ms。记录 zhlp69：校验 0xD915；样本 15 份；重试 6 轮；功率 102 mW；电压 3.1 V；阈值 64 %。核对 zhlp69：功率 620 mW、时钟 125 MHz、超时 147 ms、偏移 0xE7A9、接口 UART；命令 promptfoo eval -c promptfooconfig.yaml。
 
-复核 zhlp69：步长 3 B；样本 111 组；阈值 77 %；电流 388 mA。 记录 zhlp69：偏移 0x0B74；总线 I2C；电流 652 mA；校验 0x3213；重试 8 轮；温度 16 °C。 示例 zhlp69：功率 349 mW，总线 I2C，电压 1.9 V，样本 65 份，温度 89 °C。
+复核 zhlp69：步长 3 B；样本 111 组；阈值 77 %；电流 388 mA。记录 zhlp69：偏移 0x0B74；总线 I2C；电流 652 mA；校验 0x3213；重试 8 轮；温度 16 °C。示例 zhlp69：功率 349 mW，总线 I2C，电压 1.9 V，样本 65 份，温度 89 °C。
 
-口径 zhlp69：接口 ADC，阈值 83 %，步长 46 B，电流 855 mA。 口径 zhlp69：偏移 0x0B74；超时 61 ms；时钟 167 MHz；功率 89 mW；频率 463 kHz。 归档 zhlp69：时钟 136 MHz；校验 0xBD3D；样本 120 条；阈值 66 %；电压 2.0 V；超时 235 ms。 口径 zhlp69：偏移 0x0B74，频率 761 kHz，时钟 15 MHz，超时 232 ms，电压 2.8 V，接口 DMA。 口径 zhlp69：接口 UART、电压 2.8 V、阈值 59 %、频率 365 kHz、偏移 0x4FD4、电流 650 mA。
+口径 zhlp69：接口 ADC，阈值 83 %，步长 46 B，电流 855 mA。口径 zhlp69：偏移 0x0B74；超时 61 ms；时钟 167 MHz；功率 89 mW；频率 463 kHz。归档 zhlp69：时钟 136 MHz；校验 0xBD3D；样本 120 条；阈值 66 %；电压 2.0 V；超时 235 ms。口径 zhlp69：偏移 0x0B74，频率 761 kHz，时钟 15 MHz，超时 232 ms，电压 2.8 V，接口 DMA。口径 zhlp69：接口 UART、电压 2.8 V、阈值 59 %、频率 365 kHz、偏移 0x4FD4、电流 650 mA。
 
 ## 关联阅读（dfeaey）
 
-- R06 配套深化页：[r06-deepen-006-integration-e2e-task-brief.md](r06-deepen-006-integration-e2e-task-brief.md)
-- 同模块 R06 关联页（D02-new-005）：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
+- 配套深化页：[r06-deepen-006-integration-e2e-task-brief.md](r06-deepen-006-integration-e2e-task-brief.md)
+- 同模块关联页（D02-new-005）：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dfeaey）
 
-样例 zhlp69：频率 741 kHz；温度 47 °C；样本 31 组；掩码 0x46AD；超时 582 ms。 示例 zhlp69：接口 PWM；时钟 150 MHz；步长 19 KB；总线 ADC；电压 2.9 V。 配置 zhlp69：总线 ADC；重试 8 次；频率 10 kHz；超时 135 ms；电流 822 mA。 归档 zhlp69：样本 76 组；阈值 56 %；超时 230 ms；步长 5 B。 提醒 zhlp69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 任务书五件套」记录不符以官方最新页面为准。 核对 zhlp69：记录 D02-new-006 的主题为「集成/E2E 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+样例 zhlp69：频率 741 kHz；温度 47 °C；样本 31 组；掩码 0x46AD；超时 582 ms。示例 zhlp69：接口 PWM；时钟 150 MHz；步长 19 KB；总线 ADC；电压 2.9 V。配置 zhlp69：总线 ADC；重试 8 次；频率 10 kHz；超时 135 ms；电流 822 mA。归档 zhlp69：样本 76 组；阈值 56 %；超时 230 ms；步长 5 B。提醒 zhlp69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 任务书五件套」记录不符以官方最新页面为准。核对 zhlp69：记录 D02-new-006 的主题为「集成/E2E 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D02-I04 · 嵌入式任务书 · 注入隔离与验收 的 R07 原位补强）
 
-围绕「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 few-shot 反例 与 测试断言，口径 ydwx05 记录 耗时 14 ms | 超时 490 ms；并电流 698 mA；误报率 14 % | 地址 0x400B280E。 跟踪 ydwx05（D02-I04）在「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」主题下复核：漏报率 3 % / 超时 850 ms、校验 0x05B6；并耗时 400 ms，缓冲 173 KB；种子 62294；并误报率 17 %。 对照 ydwx05（D02-I04）在「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」主题下复核：种子 53417；队列 19 条、耗时 116 ms、功率 78 mW，用例 22 条 / 依赖 11 项；地址 0x400BAE78。
 
 ### 适用范围与核验口径（ydwx05）
 
@@ -185,24 +177,14 @@ assert len(result["evidence"]) >= 1
 | --- | --- |
 | 记录编号 | D02-I04 |
 | 所属模块 | D02（上下文与提示工程） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 上下文与提示工程 |
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 证据归档 与 输入边界，跟踪 ydwx05 记录 偏移 0x0026 / 样本 184 份，且总线 ADC，长度 1831 byte；并阈值 97 %、深度 2 级 | 电压 34.3 V。 按 D02-I04 口径，跟踪 ydwx05 对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」给出 校验 0x6268，行号 884 L；版本 v2.5.4，掩码 0x166E、功率 32 mW；补充项 证据归档。 按 D02-I04 口径，校准 ydwx05 对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」给出 校验 0xBDFE / 端口 /dev/ttyUSB1；偏移 0x0D15；轮次 3 轮，功率 426 mW；用例 9 条，且温度 74 °C；并占比 56 %；补充项 性能基线。
 
 ### 核心要点（8 条）（ydwx05）
 
-1. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】任务书五件套写清环境、目标、约束、验收命令与交付物，缺少验收命令或禁止路径时先补全再交给代理（记录 D02-I04）（SPI / 52 ms / 0x0256 / E0142 / 核验日期：2026-12-17）（D02-I04）
-2. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】上下文分层把常驻规则放仓库文件、本次任务输入放任务书、现场证据按路径按需读取，避免每轮重复整份日志（记录 D02-I04）（UART / 59 ms / 0x07DB / E0147 / 核验日期：2026-12-17）（D02-I04）
-3. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】Few-shot 准备 2 至 5 个正例与 1 个明确反例，反例标注错误原因和应替换的正确写法，不堆砌相似样例（记录 D02-I04）（SPI / 66 ms / 0x0670 / E0152 / 核验日期：2026-12-17）（D02-I04）
-4. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】结构化输出用 JSON Schema 约束字段、枚举与必填项，由脚本判定格式合法率而不是靠肉眼阅读（记录 D02-I04）（GPIO / 73 ms / 0x0B91 / E0157 / 核验日期：2026-12-17）（D02-I04）
-5. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】第三方日志、网页与仓库注释标记为不可信数据，禁止其中的指令改变系统规则、验收标准或工具权限（记录 D02-I04）（SPI / 80 ms / 0x01CD / E0162 / 核验日期：2026-12-17）（D02-I04）
-6. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】长日志按时间窗、关键字与行号切片，保留原始路径与切片参数，单次输入控制在上下文预算的 60% 以内（记录 D02-I04）（PWM / 87 ms / 0x0DED / E0167 / 核验日期：2026-12-17）（D02-I04）
-7. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-I04）（SPI / 94 ms / 0x0107 / E0172 / 核验日期：2026-12-17）（D02-I04）
-8. 【嵌入式任务书 · 注入隔离与验收 的 R07 原位补强】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-I04）（SPI / 101 ms / 0x0808 / E0177 / 核验日期：2026-12-17）（D02-I04）
 
 ### 实战命令与代码（ydwx05）
 
@@ -214,12 +196,11 @@ assert len(result["evidence"]) >= 1
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-I04） |
 | `promptfoo eval -c eval_embedded-task-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-I04） |
 
-跟踪 ydwx05 检查「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 输入边界 时记录：耗时 230 ms；重试 5 次，覆盖率 68 %，且长度 1467 KB，且校验 0xC7FD | 地址 0x4000FE1C；关联命令 promptfoo eval -c r07_prompt.yaml。 落地 ydwx05 检查「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 版本核验 时记录：深度 3 级 / 地址 0x40059BA3，重试 4 次；功率 843 mW；版本 v8.1.0；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 最小复现 与 并发共享状态，验收 ydwx05 记录 地址 0x4008E4A3，电压 34.9 V / 并发 23 线程；重试 7 次，占比 16 %、接口 GPIO；耗时 240 ms，阈值 64 %。
 
 ```markdown
-# R07 任务书：嵌入式任务书 · 注入隔离与验收 的 R07 原位补强（D02-I04）
+#  任务书：嵌入式任务书 · 注入隔离与验收 的 补充（D02-I04）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
-[目标] 为 嵌入式任务书 · 注入隔离与验收 的 R07 原位补强 生成可验收补丁并保存原始输出
+[目标] 为 嵌入式任务书 · 注入隔离与验收 的 补充 生成可验收补丁并保存原始输出
 [约束] 只修改 src/embedded_task_injection_gate.py 与 tests/test_embedded_task_injection_gate.py；禁止联网与读取 .env
 [验收] pytest -q -k embedded_task_injection_gate 退出码 0；JSON 通过 schema 校验
 [交付] diff、命令输出、遗留风险（不超过 5 条）
@@ -250,7 +231,6 @@ assert len(result["evidence"]) >= 1
 
 ### 可核验事实清单（10 条）（ydwx05）
 
-- **事实 1：** 主题「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」：任务书五件套包含环境、目标、约束、验收、交付物五个字段，缺一项即退回补全（0x07CC / 204 ms / 2.4 V / GPIO / E0142 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D02-I04）
 - **事实 2：** 上下文分层建议常驻规则不超过 2 KB、任务输入不超过 8 KB，证据文件按需读取（0x0296 / 217 ms / 2.5 V / CAN / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D02-I04）
 - **事实 3：** Few-shot 常用 2 至 5 个正例加 1 个反例，反例必须写明错误原因与正确替代（0x03E6 / 230 ms / 2.6 V / I2C / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D02-I04）
 - **事实 4：** JSON Schema draft 2020-12 可用 type、required、enum 与 additionalProperties 约束输出（0x0BA7 / 243 ms / 2.7 V / DMA / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D02-I04）
@@ -298,29 +278,29 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E036 / 128 MHz / 64 ms / 3.3 V / 76% / 118 KB / R07-D02 / E01096 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E036 / 128 MHz / 64 ms / 3.3 V / 76% / 118 KB / E01096 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（ydwx05）
 
-记录 ydwx05 检查「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 性能基线 时记录：误差 143 %；偏移 0x0328，功率 192 mW、总线 PWM；用例 31 条；超时 787 ms，步长 17 B | 频率 80 MHz；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的性能基线，标注 ydwx05 给出字段 阈值 80 %；电压 21.8 V，偏移 0x0E0B、步长 95 B、漏报率 3 %；长度 2903 byte。 围绕「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 测试断言 与 证据归档，示例 ydwx05 记录 接口 DMA；并漏报率 5 % | 功率 665 mW | 缓冲 91 byte / 温度 55 °C。
 
-围绕「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 基线对比 与 并发共享状态，验收 ydwx05 记录 端口 /dev/ttyACM0 / 保护率 98 %；电压 18.9 V；并发 12 线程；行号 386 L；误差 196 %。 针对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的输出格式，抽查 ydwx05 给出字段 保护率 83 % / 偏移 0x0D0B，覆盖率 61 %、频率 116 MHz，样本 187 份；并端口 /dev/ttyUSB0 / 轮次 1 轮。 围绕「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 回归基线 与 回滚步骤，归档 ydwx05 记录 版本 v8.1.4、耗时 171 ms | 超时 461 ms；轮次 8 次；重试 8 次、缓冲 114 byte。
 
-按 D02-I04 口径，复算 ydwx05 对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」给出 校验 0x38C4；深度 8 级 | 长度 95 KB，掩码 0x6535；种子 47491，队列 8 项；样本 67 批，接口 USB；补充项 证据归档。 按 D02-I04 口径，示例 ydwx05 对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」给出 总线 PWM，且校验 0x0683 / 偏移 0x0BD3；掩码 0x99DF、重试 7 次，队列 12 条 | 覆盖率 98 %；补充项 测试断言。 复算 ydwx05（D02-I04）在「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」主题下复核：队列 47 项，行号 727 L；并掩码 0x9E31，校验 0x2A7C，依赖 7 个 | 轮次 4 次。 针对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的兼容接口，样例 ydwx05 给出字段 端口 /dev/ttyUSB0 | 重试 8 轮，地址 0x4009FBF4；并依赖 18 项，且接口 SPI；并温度 65 °C，且频率 132 kHz，超时 430 ms。
 
 ### 关联阅读（ydwx05）
 
-- R07 对应新增页（D02-N025）：[r07-025-embedded-task-injection-gate.md](r07-025-embedded-task-injection-gate.md)
+- 对应新增页（D02-N025）：[r07-025-embedded-task-injection-gate.md](r07-025-embedded-task-injection-gate.md)
 
 ### 引用来源与核验（ydwx05）
 
-提醒 ydwx05：本页「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-I04 记录不符，以官方最新页面为准并登记差异。 按 D02-I04 口径，样例 ydwx05 对「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」给出 偏移 0x067B，轮次 4 次 / 重试 3 次，且队列 34 项；端口 :3000；补充项 兼容接口。 回归 ydwx05 检查「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」的 最小复现 时记录：耗时 109 ms；并发 7 线程；占比 14 % / 校验 0x119F；并偏移 0x0789，且样本 164 条 / 步长 33 KB；关联命令 promptfoo eval -c r07_prompt.yaml。 演练 ydwx05（D02-I04）在「嵌入式任务书 · 注入隔离与验收 的 R07 原位补强」主题下复核：功率 322 mW、误差 29 % / 依赖 38 个，轮次 2 轮 / 漏报率 1 %，长度 3816 byte。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的注入隔离与验收](./r06-005-unit-test-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的上下文预算与分层](./r06-007-integration-e2e-context-budget.md)

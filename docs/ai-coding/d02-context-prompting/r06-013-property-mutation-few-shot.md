@@ -1,9 +1,8 @@
 ---
-title: "提示工程：属性与变异测试 的Few-shot 与反例"
-description: "属性与变异测试 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "property-mutation", "few-shot"]
+title: "提示工程：属性与变异测试的Few-shot 与反例"
+description: "属性与变异测试 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OWASP LLM01 Prompt Injection · https://genai.owasp.org/llmrisk/llm01-prompt-injection/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：属性与变异测试 的Few-shot 与反例
+# 提示工程：属性与变异测试的Few-shot 与反例
 
-跟踪 pxkk27：重试 5 轮；电压 2.9 V；温度 52 °C；时钟 132 MHz；总线 PWM；阈值 90 %。 验收 pxkk27：电压 2.9 V，步长 62 KB，总线 DMA，掩码 0xE69D，阈值 72 %；主题 属性与变异测试 · Few-shot 与反例。 对照 pxkk27：校验 0x1233；接口 SPI；电压 3.5 V；电流 648 mA；偏移 0xDB55；超时 272 ms。
+跟踪 pxkk27：重试 5 轮；电压 2.9 V；温度 52 °C；时钟 132 MHz；总线 PWM；阈值 90 %。验收 pxkk27：电压 2.9 V，步长 62 KB，总线 DMA，掩码 0xE69D，阈值 72 %；主题属性与变异测试 · Few-shot 与反例。对照 pxkk27：校验 0x1233；接口 SPI；电压 3.5 V；电流 648 mA；偏移 0xDB55；超时 272 ms。
 
 ## 适用范围与核验口径（ollczj）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 pxkk27：电压 2.3 V，功率 682 mW，偏移 0x1A87，时钟 20 MHz，阈值 71 %，超时 135 ms。 记录 pxkk27：频率 63 kHz、电流 85 mA、样本 76 份、温度 54 °C、偏移 0xDB55。 口径 pxkk27：频率 95 kHz；功率 85 mW；校验 0x2B57；重试 6 轮。
+示例 pxkk27：电压 2.3 V，功率 682 mW，偏移 0x1A87，时钟 20 MHz，阈值 71 %，超时 135 ms。记录 pxkk27：频率 63 kHz、电流 85 mA、样本 76 份、温度 54 °C、偏移 0xDB55。口径 pxkk27：频率 95 kHz；功率 85 mW；校验 0x2B57；重试 6 轮。
 
 ## 核心要点（8 条）（ollczj）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-013） |
 | `promptfoo eval -c eval_property-mutation-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-013） |
 
-口径 pxkk27：时钟 136 MHz；功率 397 mW；校验 0x2B57；频率 613 kHz；重试 4 次。 示例 pxkk27：功率 704 mW，掩码 0xA55F，电压 2.1 V，偏移 0x8CE6。 记录 pxkk27：步长 61 B、重试 3 次、电流 519 mA、超时 94 ms、频率 679 kHz。
+口径 pxkk27：时钟 136 MHz；功率 397 mW；校验 0x2B57；频率 613 kHz；重试 4 次。示例 pxkk27：功率 704 mW，掩码 0xA55F，电压 2.1 V，偏移 0x8CE6。记录 pxkk27：步长 61 B、重试 3 次、电流 519 mA、超时 94 ms、频率 679 kHz。
 
 ```markdown
 # 任务书模板：属性与变异测试 · Few-shot 与反例（D02-new-013）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D038 / 120 MHz / 66 ms / 3.2 V / 90% / 120 KB / R06-D02 / E01040 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D038 / 120 MHz / 66 ms / 3.2 V / 90% / 120 KB / E01040 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ollczj）
 
-归档 pxkk27：重试 7 轮，时钟 130 MHz，偏移 0x1A87，总线 SPI，频率 777 kHz，掩码 0xB41D。 示例 pxkk27：温度 26 °C，频率 210 kHz，步长 9 B，电压 2.4 V，时钟 173 MHz。 对照 pxkk27：电流 66 mA，超时 41 ms，时钟 202 MHz，偏移 0x8CE6，总线 DMA；命令 promptfoo eval -c promptfooconfig.yaml。
+归档 pxkk27：重试 7 轮，时钟 130 MHz，偏移 0x1A87，总线 SPI，频率 777 kHz，掩码 0xB41D。示例 pxkk27：温度 26 °C，频率 210 kHz，步长 9 B，电压 2.4 V，时钟 173 MHz。对照 pxkk27：电流 66 mA，超时 41 ms，时钟 202 MHz，偏移 0x8CE6，总线 DMA；命令 promptfoo eval -c promptfooconfig.yaml。
 
-核对 pxkk27：偏移 0x6793；阈值 88 %；超时 54 ms；电压 3.3 V。 对照 pxkk27：接口 PWM，频率 342 kHz，电压 3.0 V，超时 516 ms。 核对 pxkk27：超时 194 ms；偏移 0xFAEF；校验 0x2B57；步长 63 B；频率 756 kHz；样本 110 组。
+核对 pxkk27：偏移 0x6793；阈值 88 %；超时 54 ms；电压 3.3 V。对照 pxkk27：接口 PWM，频率 342 kHz，电压 3.0 V，超时 516 ms。核对 pxkk27：超时 194 ms；偏移 0xFAEF；校验 0x2B57；步长 63 B；频率 756 kHz；样本 110 组。
 
-示例 pxkk27：接口 PWM；阈值 92 %；校验 0x2B57；电压 2.8 V。 复核 pxkk27：接口 SPI，偏移 0xFAEF，功率 270 mW，样本 62 组。 跟踪 pxkk27：电流 888 mA；阈值 64 %；功率 495 mW；时钟 214 MHz；电压 1.8 V。 记录 pxkk27：校验 0x1233、掩码 0xA55F、偏移 0x1A87、电压 3.1 V。 复核 pxkk27：重试 3 次；温度 39 °C；功率 437 mW；电流 808 mA。
+示例 pxkk27：接口 PWM；阈值 92 %；校验 0x2B57；电压 2.8 V。复核 pxkk27：接口 SPI，偏移 0xFAEF，功率 270 mW，样本 62 组。跟踪 pxkk27：电流 888 mA；阈值 64 %；功率 495 mW；时钟 214 MHz；电压 1.8 V。记录 pxkk27：校验 0x1233、掩码 0xA55F、偏移 0x1A87、电压 3.1 V。复核 pxkk27：重试 3 次；温度 39 °C；功率 437 mW；电流 808 mA。
 
 ## 关联阅读（ollczj）
 
-- R06 配套深化页：[r06-deepen-013-property-mutation-few-shot.md](r06-deepen-013-property-mutation-few-shot.md)
-- 同模块 R06 关联页（D02-new-020）：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
+- 配套深化页：[r06-deepen-013-property-mutation-few-shot.md](r06-deepen-013-property-mutation-few-shot.md)
+- 同模块关联页（D02-new-020）：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ollczj）
 
-配置 pxkk27：偏移 0x6793、时钟 232 MHz、超时 56 ms、掩码 0xE69D。 验收 pxkk27：电流 749 mA，偏移 0xFAEF，频率 584 kHz，校验 0x510A，阈值 76 %，时钟 148 MHz。 样例 pxkk27：电压 2.3 V；阈值 91 %；重试 8 次；掩码 0xE69D；温度 55 °C；接口 UART。 对照 pxkk27：偏移 0x6793；时钟 118 MHz；接口 CAN；掩码 0xE69D。 提醒 pxkk27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 pxkk27：记录 D02-new-013 的主题为「属性与变异测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 pxkk27：偏移 0x6793、时钟 232 MHz、超时 56 ms、掩码 0xE69D。验收 pxkk27：电流 749 mA，偏移 0xFAEF，频率 584 kHz，校验 0x510A，阈值 76 %，时钟 148 MHz。样例 pxkk27：电压 2.3 V；阈值 91 %；重试 8 次；掩码 0xE69D；温度 55 °C；接口 UART。对照 pxkk27：偏移 0x6793；时钟 118 MHz；接口 CAN；掩码 0xE69D。提醒 pxkk27：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · Few-shot 与反例」记录不符以官方最新页面为准。核对 pxkk27：记录 D02-new-013 的主题为「属性与变异测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的上下文预算与分层](./r06-012-property-mutation-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的结构化输出 Schema](./r06-014-property-mutation-output-schema.md)

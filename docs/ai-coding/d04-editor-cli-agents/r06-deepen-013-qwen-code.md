@@ -1,12 +1,10 @@
 ---
 title: "深化：Qwen Code 的非交互批量、权限回退与审计核验"
-description: "Qwen Code 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "qwen-code", "deepen"]
+description: "Qwen Code 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-013-qwen-code.md"
 fact_card: true
 official_page: "https://qwenlm.github.io/qwen-code-docs/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Qwen Code 的非交互批量、权限回退与审计核验
+# Qwen Code 的非交互批量、权限回退与审计核验
 
-口径 liuy23：接口 I2C、重试 7 次、阈值 95 %、电流 245 mA、偏移 0xA89D。 复核 liuy23：频率 638 kHz；偏移 0x769D；掩码 0x56FE；功率 351 mW；主题 Qwen Code 的非交互批量、权限回退与审计核验。 跟踪 liuy23：时钟 218 MHz，频率 551 kHz，阈值 88 %，电压 2.9 V，电流 533 mA。
+口径 liuy23：接口 I2C、重试 7 次、阈值 95 %、电流 245 mA、偏移 0xA89D。复核 liuy23：频率 638 kHz；偏移 0x769D；掩码 0x56FE；功率 351 mW；主题 Qwen Code 的非交互批量、权限回退与审计核验。跟踪 liuy23：时钟 218 MHz，频率 551 kHz，阈值 88 %，电压 2.9 V，电流 533 mA。
 
 ## 适用范围与核验口径（rmnlvl）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 liuy23：掩码 0x1079，电流 409 mA，时钟 203 MHz，重试 7 次，校验 0x428F。 示例 liuy23：偏移 0x4340，频率 415 kHz，电压 2.2 V，掩码 0x4A1F，时钟 222 MHz，步长 29 B。 归档 liuy23：超时 434 ms、温度 22 °C、偏移 0x79FB、电压 2.1 V、接口 UART。
+复核 liuy23：掩码 0x1079，电流 409 mA，时钟 203 MHz，重试 7 次，校验 0x428F。示例 liuy23：偏移 0x4340，频率 415 kHz，电压 2.2 V，掩码 0x4A1F，时钟 222 MHz，步长 29 B。归档 liuy23：超时 434 ms、温度 22 °C、偏移 0x79FB、电压 2.1 V、接口 UART。
 
 ## 核心要点（8 条）（rmnlvl）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（CAN / 100 ms / 核验日期：2026-12-17）（D04-deepen-013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（CAN / 100 ms / 核验日期：2026-12-17）（D04-deepen-013）
 2. 非交互调用可用于 CI 与批量修复：`qwen -p "修复失败测试并运行 pytest -q" --max-turns 7`，需设置最大轮数与超时避免失控（ADC / 107 ms / 核验日期：2026-12-17）（D04-deepen-013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 114 ms / 核验日期：2026-12-17）（D04-deepen-013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 121 ms / 核验日期：2026-12-17）（D04-deepen-013）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-013） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-013） |
 
-复核 liuy23：掩码 0x1079、偏移 0x769D、总线 GPIO、重试 6 轮、阈值 75 %。 复核 liuy23：超时 263 ms；阈值 85 %；重试 2 次；接口 DMA。 归档 liuy23：重试 3 次、阈值 65 %、电流 54 mA、功率 530 mW、总线 ADC、偏移 0xF12E。
+复核 liuy23：掩码 0x1079、偏移 0x769D、总线 GPIO、重试 6 轮、阈值 75 %。复核 liuy23：超时 263 ms；阈值 85 %；重试 2 次；接口 DMA。归档 liuy23：重试 3 次、阈值 65 %、电流 54 mA、功率 530 mW、总线 ADC、偏移 0xF12E。
 
 ```json
 {
@@ -150,31 +148,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A026 / 96 MHz / 48 ms / 3.3 V / 70% / 102 KB / R06-D04 / E0425 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A026 / 96 MHz / 48 ms / 3.3 V / 70% / 102 KB / E0425 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rmnlvl）
 
-归档 liuy23：接口 UART；阈值 80 %；校验 0xE527；功率 195 mW。 核对 liuy23：频率 725 kHz、电流 188 mA、重试 1 轮、阈值 81 %、偏移 0xA89D、接口 UART。 跟踪 liuy23：接口 I2C，阈值 65 %，频率 276 kHz，总线 PWM；命令 qwen --version。
+归档 liuy23：接口 UART；阈值 80 %；校验 0xE527；功率 195 mW。核对 liuy23：频率 725 kHz、电流 188 mA、重试 1 轮、阈值 81 %、偏移 0xA89D、接口 UART。跟踪 liuy23：接口 I2C，阈值 65 %，频率 276 kHz，总线 PWM；命令 qwen --version。
 
-样例 liuy23：步长 18 KB；重试 4 轮；频率 228 kHz；偏移 0x05E7；电压 2.3 V。 口径 liuy23：超时 443 ms，步长 9 KB，电流 854 mA，样本 39 份，温度 33 °C，重试 6 轮。 对照 liuy23：偏移 0x4340，校验 0xE845，总线 ADC，温度 90 °C，重试 6 轮，功率 698 mW。
+样例 liuy23：步长 18 KB；重试 4 轮；频率 228 kHz；偏移 0x05E7；电压 2.3 V。口径 liuy23：超时 443 ms，步长 9 KB，电流 854 mA，样本 39 份，温度 33 °C，重试 6 轮。对照 liuy23：偏移 0x4340，校验 0xE845，总线 ADC，温度 90 °C，重试 6 轮，功率 698 mW。
 
-跟踪 liuy23：电压 3.2 V、步长 24 B、偏移 0x79FB、总线 GPIO、超时 426 ms、时钟 184 MHz。 记录 liuy23：电压 1.9 V；时钟 75 MHz；偏移 0x79FB；样本 111 条；接口 CAN；功率 770 mW。 示例 liuy23：接口 CAN；电流 840 mA；阈值 94 %；温度 41 °C；频率 19 kHz；电压 3.5 V。 验收 liuy23：偏移 0x4340，超时 575 ms，掩码 0x56FE，电流 284 mA，样本 47 组。 对照 liuy23：电流 730 mA，频率 579 kHz，步长 27 KB，掩码 0x4A1F。
+跟踪 liuy23：电压 3.2 V、步长 24 B、偏移 0x79FB、总线 GPIO、超时 426 ms、时钟 184 MHz。记录 liuy23：电压 1.9 V；时钟 75 MHz；偏移 0x79FB；样本 111 条；接口 CAN；功率 770 mW。示例 liuy23：接口 CAN；电流 840 mA；阈值 94 %；温度 41 °C；频率 19 kHz；电压 3.5 V。验收 liuy23：偏移 0x4340，超时 575 ms，掩码 0x56FE，电流 284 mA，样本 47 组。对照 liuy23：电流 730 mA，频率 579 kHz，步长 27 KB，掩码 0x4A1F。
 
 ## 关联阅读（rmnlvl）
 
-- R06 基础页：[r06-013-qwen-code.md](r06-013-qwen-code.md)
-- 同模块 R06 关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
+- 基础页：[r06-013-qwen-code.md](r06-013-qwen-code.md)
+- 同模块关联页（D04-new-023）：[r06-023-trae.md](r06-023-trae.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mrq66：样本 34 条，阈值 91%，超时 253 ms，校验 0x08B4，PWM 总线 141 MHz，主题 Qwen Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 mrq66：样本 75 条，阈值 79%，超时 340 ms，校验 0x0D8A，DMA 总线 187 MHz，主题 Qwen Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 mrq66：样本 84 条，阈值 67%，超时 309 ms，校验 0x0F18，I2C 总线 193 MHz，主题 Qwen Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 mrq66：样本 34 条，阈值 91%，超时 253 ms，校验 0x08B4，PWM 总线 141 MHz，主题 Qwen Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 mrq66：样本 75 条，阈值 79%，超时 340 ms，校验 0x0D8A，DMA 总线 187 MHz，主题 Qwen Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 mrq66：样本 84 条，阈值 67%，超时 309 ms，校验 0x0F18，I2C 总线 193 MHz，主题 Qwen Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rmnlvl）
 
-示例 liuy23：总线 PWM；电流 746 mA；接口 ADC；偏移 0x05E7；功率 416 mW；步长 56 B。 跟踪 liuy23：接口 SPI、时钟 26 MHz、样本 81 份、电流 204 mA、总线 UART。 基线 liuy23：频率 522 kHz；步长 53 B；重试 2 次；阈值 59 %；功率 623 mW；掩码 0xBD83。 配置 liuy23：掩码 0x1079，超时 188 ms，接口 GPIO，偏移 0x05E7。 提醒 liuy23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Qwen Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 liuy23：记录 D04-deepen-013 的主题为「Qwen Code 的非交互批量、权限回退与审计核验」，命令 qwen --version 的退出码与原始输出需一并归档。
+示例 liuy23：总线 PWM；电流 746 mA；接口 ADC；偏移 0x05E7；功率 416 mW；步长 56 B。跟踪 liuy23：接口 SPI、时钟 26 MHz、样本 81 份、电流 204 mA、总线 UART。基线 liuy23：频率 522 kHz；步长 53 B；重试 2 次；阈值 59 %；功率 623 mW；掩码 0xBD83。配置 liuy23：掩码 0x1079，超时 188 ms，接口 GPIO，偏移 0x05E7。提醒 liuy23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Qwen Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 liuy23：记录 D04-deepen-013 的主题为「Qwen Code 的非交互批量、权限回退与审计核验」，命令 qwen --version 的退出码与原始输出需一并归档。
 
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[opencode 的非交互批量、权限回退与审计核验](./r06-deepen-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Goose 的非交互批量、权限回退与审计核验](./r06-deepen-014-goose.md)

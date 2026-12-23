@@ -1,12 +1,10 @@
 ---
 title: "深化：Aider 的非交互批量、权限回退与审计核验"
-description: "Aider 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "aider", "deepen"]
+description: "Aider 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "aider"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-010-aider.md"
 fact_card: true
 official_page: "https://aider.chat/docs/"
@@ -17,9 +15,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Aider 的非交互批量、权限回退与审计核验
+# Aider 的非交互批量、权限回退与审计核验
 
-记录 fjgm08：接口 ADC；功率 74 mW；样本 78 份；重试 6 次。 复核 fjgm08：超时 306 ms，时钟 28 MHz，阈值 57 %，样本 110 组，电流 397 mA；主题 Aider 的非交互批量、权限回退与审计核验。 基线 fjgm08：掩码 0xBA03；电压 3.3 V；电流 351 mA；频率 595 kHz。
+记录 fjgm08：接口 ADC；功率 74 mW；样本 78 份；重试 6 次。复核 fjgm08：超时 306 ms，时钟 28 MHz，阈值 57 %，样本 110 组，电流 397 mA；主题 Aider 的非交互批量、权限回退与审计核验。基线 fjgm08：掩码 0xBA03；电压 3.3 V；电流 351 mA；频率 595 kHz。
 
 ## 适用范围与核验口径（ssjubv）
 
@@ -33,14 +31,14 @@ sources:
 | 官方页面 | https://aider.chat/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 fjgm08：重试 7 轮，频率 745 kHz，温度 64 °C，偏移 0x8194。 基线 fjgm08：电流 750 mA、样本 23 组、步长 23 KB、温度 43 °C、偏移 0xDB05、超时 186 ms。 验收 fjgm08：重试 1 次；步长 18 KB；频率 563 kHz；时钟 224 MHz；偏移 0xDB05；超时 463 ms。
+配置 fjgm08：重试 7 轮，频率 745 kHz，温度 64 °C，偏移 0x8194。基线 fjgm08：电流 750 mA、样本 23 组、步长 23 KB、温度 43 °C、偏移 0xDB05、超时 186 ms。验收 fjgm08：重试 1 次；步长 18 KB；频率 563 kHz；时钟 224 MHz；偏移 0xDB05；超时 463 ms。
 
 ## 核心要点（8 条）（ssjubv）
 
-1. 【Aider】Aider 的官方形态为 终端代理，命令行入口为 aider，核验日期 2026-12-17（ADC / 28 ms / 核验日期：2026-12-17）（D04-deepen-010）
+1. 【Aider】Aider 的官方形态为终端代理，命令行入口为 aider，核验日期 2026-12-17（ADC / 28 ms / 核验日期：2026-12-17）（D04-deepen-010）
 2. 非交互调用可用于 CI 与批量修复：`aider -p "修复失败测试并运行 pytest -q" --max-turns 6`，需设置最大轮数与超时避免失控（I2C / 35 ms / 核验日期：2026-12-17）（D04-deepen-010）
 3. 配置文件位置为 .aider.conf.yml，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 42 ms / 核验日期：2026-12-17）（D04-deepen-010）
-4. 工具接入点为 不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 49 ms / 核验日期：2026-12-17）（D04-deepen-010）
+4. 工具接入点为不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（UART / 49 ms / 核验日期：2026-12-17）（D04-deepen-010）
 5. 门禁能力为 --test-cmd / --auto-test；对外部命令与写入操作保留审批与审计事件（ADC / 56 ms / 核验日期：2026-12-17）（D04-deepen-010）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 63 ms / 核验日期：2026-12-17）（D04-deepen-010）
 7. 自动化测试任务将输入上下文控制在 28000 tokens 内，输出保留 20% 余量并记录费用口径（ADC / 70 ms / 核验日期：2026-12-17）（D04-deepen-010）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-010） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-010） |
 
-归档 fjgm08：频率 685 kHz、掩码 0x096B、接口 GPIO、重试 6 轮、超时 110 ms。 基线 fjgm08：接口 DMA、时钟 118 MHz、重试 2 次、阈值 60 %。 验收 fjgm08：校验 0xC4CB、步长 50 KB、偏移 0x9426、时钟 90 MHz、重试 3 次、温度 87 °C。
+归档 fjgm08：频率 685 kHz、掩码 0x096B、接口 GPIO、重试 6 轮、超时 110 ms。基线 fjgm08：接口 DMA、时钟 118 MHz、重试 2 次、阈值 60 %。验收 fjgm08：校验 0xC4CB、步长 50 KB、偏移 0x9426、时钟 90 MHz、重试 3 次、温度 87 °C。
 
 ```yaml
 model: provider/model-id
@@ -153,31 +151,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040A2 / 48 MHz / 172 ms / 3.1 V / 67% / 226 KB / R06-D04 / E0807 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040A2 / 48 MHz / 172 ms / 3.1 V / 67% / 226 KB / E0807 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ssjubv）
 
-核对 fjgm08：温度 53 °C；步长 20 B；掩码 0x5080；重试 8 次；校验 0x4E46。 对照 fjgm08：频率 269 kHz；温度 31 °C；电压 2.9 V；步长 6 KB；校验 0x4E46。 口径 fjgm08：掩码 0xBA03；校验 0xAA19；偏移 0x9426；重试 1 轮；超时 489 ms；命令 aider --version。
+核对 fjgm08：温度 53 °C；步长 20 B；掩码 0x5080；重试 8 次；校验 0x4E46。对照 fjgm08：频率 269 kHz；温度 31 °C；电压 2.9 V；步长 6 KB；校验 0x4E46。口径 fjgm08：掩码 0xBA03；校验 0xAA19；偏移 0x9426；重试 1 轮；超时 489 ms；命令 aider --version。
 
-配置 fjgm08：偏移 0xF0E2、温度 49 °C、总线 DMA、样本 74 份、步长 13 B。 口径 fjgm08：超时 555 ms，校验 0xAA19，总线 GPIO，电压 2.9 V，功率 194 mW，偏移 0x7B2A。 基线 fjgm08：功率 450 mW；重试 2 轮；样本 82 条；接口 DMA。
+配置 fjgm08：偏移 0xF0E2、温度 49 °C、总线 DMA、样本 74 份、步长 13 B。口径 fjgm08：超时 555 ms，校验 0xAA19，总线 GPIO，电压 2.9 V，功率 194 mW，偏移 0x7B2A。基线 fjgm08：功率 450 mW；重试 2 轮；样本 82 条；接口 DMA。
 
-复核 fjgm08：掩码 0xBA03；电流 219 mA；温度 15 °C；功率 433 mW；偏移 0xDB05。 基线 fjgm08：功率 325 mW；阈值 77 %；温度 16 °C；频率 715 kHz；步长 59 KB。 对照 fjgm08：电流 79 mA，样本 103 份，重试 2 轮，校验 0x5B19，功率 503 mW，超时 372 ms。 核对 fjgm08：接口 UART；样本 113 条；总线 SPI；阈值 59 %；偏移 0xDB05。 示例 fjgm08：功率 411 mW；电压 3.3 V；电流 680 mA；样本 59 条。
+复核 fjgm08：掩码 0xBA03；电流 219 mA；温度 15 °C；功率 433 mW；偏移 0xDB05。基线 fjgm08：功率 325 mW；阈值 77 %；温度 16 °C；频率 715 kHz；步长 59 KB。对照 fjgm08：电流 79 mA，样本 103 份，重试 2 轮，校验 0x5B19，功率 503 mW，超时 372 ms。核对 fjgm08：接口 UART；样本 113 条；总线 SPI；阈值 59 %；偏移 0xDB05。示例 fjgm08：功率 411 mW；电压 3.3 V；电流 680 mA；样本 59 条。
 
 ## 关联阅读（ssjubv）
 
-- R06 基础页：[r06-010-aider.md](r06-010-aider.md)
-- 同模块 R06 关联页（D04-new-003）：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
+- 基础页：[r06-010-aider.md](r06-010-aider.md)
+- 同模块关联页（D04-new-003）：[r06-003-gemini-cli.md](r06-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mvn65：样本 86 条，阈值 60%，超时 439 ms，校验 0x0D01，CAN 总线 9 MHz，主题 Aider 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 mvn65：样本 37 条，阈值 69%，超时 303 ms，校验 0x0F43，UART 总线 175 MHz，主题 Aider 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 mvn65：样本 84 条，阈值 83%，超时 229 ms，校验 0x06B4，ADC 总线 61 MHz，主题 Aider 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 mvn65：样本 86 条，阈值 60%，超时 439 ms，校验 0x0D01，CAN 总线 9 MHz，主题 Aider 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 mvn65：样本 37 条，阈值 69%，超时 303 ms，校验 0x0F43，UART 总线 175 MHz，主题 Aider 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 mvn65：样本 84 条，阈值 83%，超时 229 ms，校验 0x06B4，ADC 总线 61 MHz，主题 Aider 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ssjubv）
 
-配置 fjgm08：阈值 67 %，步长 43 B，偏移 0x9426，掩码 0xF646。 口径 fjgm08：偏移 0xF0E2；接口 ADC；阈值 58 %；总线 SPI。 记录 fjgm08：超时 473 ms，重试 7 轮，功率 444 mW，时钟 46 MHz。 口径 fjgm08：校验 0xC4CB；步长 18 KB；电压 2.7 V；功率 249 mW；重试 7 轮。 提醒 fjgm08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 fjgm08：记录 D04-deepen-010 的主题为「Aider 的非交互批量、权限回退与审计核验」，命令 aider --version 的退出码与原始输出需一并归档。
+配置 fjgm08：阈值 67 %，步长 43 B，偏移 0x9426，掩码 0xF646。口径 fjgm08：偏移 0xF0E2；接口 ADC；阈值 58 %；总线 SPI。记录 fjgm08：超时 473 ms，重试 7 轮，功率 444 mW，时钟 46 MHz。口径 fjgm08：校验 0xC4CB；步长 18 KB；电压 2.7 V；功率 249 mW；重试 7 轮。提醒 fjgm08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 fjgm08：记录 D04-deepen-010 的主题为「Aider 的非交互批量、权限回退与审计核验」，命令 aider --version 的退出码与原始输出需一并归档。
 
 - Aider 文档：[https://aider.chat/docs/](https://aider.chat/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Kilo Code 的非交互批量、权限回退与审计核验](./r06-deepen-009-kilo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Continue 的非交互批量、权限回退与审计核验](./r06-deepen-011-continue.md)

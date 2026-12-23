@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：修复成功率——R06 失败案例、复现验证与清单"
-description: "修复成功率：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "repair", "deepen"]
+title: "深化：评测与持续改进：修复成功率—— 失败案例、复现验证与清单"
+description: "修复成功率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "repair"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-003-repair-success-rate.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：修复成功率——R06 失败案例、复现验证与清单
+# 评测与持续改进：修复成功率—— 失败案例、复现验证与清单
 
-验收 gwng79：电压 2.4 V；功率 203 mW；阈值 76 %；偏移 0x07FF。 记录 gwng79：掩码 0xD202、电压 2.8 V、功率 827 mW、温度 26 °C；主题 修复成功率。 记录 gwng79：频率 455 kHz，样本 19 条，时钟 198 MHz，电压 3.5 V，电流 754 mA，重试 1 次。
+验收 gwng79：电压 2.4 V；功率 203 mW；阈值 76 %；偏移 0x07FF。记录 gwng79：掩码 0xD202、电压 2.8 V、功率 827 mW、温度 26 °C；主题修复成功率。记录 gwng79：频率 455 kHz，样本 19 条，时钟 198 MHz，电压 3.5 V，电流 754 mA，重试 1 次。
 
 ## 适用范围与核验口径（ukckls）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 gwng79：超时 197 ms；样本 113 条；步长 11 KB；电压 1.9 V。 核对 gwng79：重试 7 次、温度 22 °C、掩码 0xC64A、总线 ADC、接口 ADC、电压 2.9 V。 核对 gwng79：电压 3.2 V、步长 50 KB、掩码 0xC64A、校验 0x0462、偏移 0x5302、接口 UART。
+复核 gwng79：超时 197 ms；样本 113 条；步长 11 KB；电压 1.9 V。核对 gwng79：重试 7 次、温度 22 °C、掩码 0xC64A、总线 ADC、接口 ADC、电压 2.9 V。核对 gwng79：电压 3.2 V、步长 50 KB、掩码 0xC64A、校验 0x0462、偏移 0x5302、接口 UART。
 
 ## 核心要点（8 条）（ukckls）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-003） |
 | `promptfoo eval -c eval_repair-success-rate.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-003） |
 
-配置 gwng79：样本 36 条；电压 2.0 V；功率 875 mW；电流 624 mA。 记录 gwng79：温度 39 °C；校验 0x1FA8；电流 577 mA；掩码 0x24B4；偏移 0x5302；接口 UART。 复核 gwng79：时钟 207 MHz；超时 134 ms；校验 0x91B9；接口 SPI。
+配置 gwng79：样本 36 条；电压 2.0 V；功率 875 mW；电流 624 mA。记录 gwng79：温度 39 °C；校验 0x1FA8；电流 577 mA；掩码 0x24B4；偏移 0x5302；接口 UART。复核 gwng79：时钟 207 MHz；超时 134 ms；校验 0x91B9；接口 SPI。
 
 ```yaml
 # 评测配置：修复成功率（D19-deepen-003）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001068 / 24 MHz / 114 ms / 3.2 V / 67% / 168 KB / R06-D19 / E0212 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001068 / 24 MHz / 114 ms / 3.2 V / 67% / 168 KB / E0212 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ukckls）
 
-复核 gwng79：超时 99 ms，样本 103 组，时钟 94 MHz，温度 73 °C，掩码 0x4EE0，电压 2.5 V。 跟踪 gwng79：接口 SPI、样本 14 份、总线 DMA、阈值 71 %、校验 0xD9E7。 跟踪 gwng79：频率 741 kHz，时钟 219 MHz，校验 0x91B9，超时 175 ms，电流 729 mA；命令 promptfoo eval -c eval.yaml。
+复核 gwng79：超时 99 ms，样本 103 组，时钟 94 MHz，温度 73 °C，掩码 0x4EE0，电压 2.5 V。跟踪 gwng79：接口 SPI、样本 14 份、总线 DMA、阈值 71 %、校验 0xD9E7。跟踪 gwng79：频率 741 kHz，时钟 219 MHz，校验 0x91B9，超时 175 ms，电流 729 mA；命令 promptfoo eval -c eval.yaml。
 
-配置 gwng79：掩码 0xD202；功率 577 mW；接口 GPIO；温度 80 °C；阈值 83 %；电流 71 mA。 复核 gwng79：步长 21 B，电流 167 mA，超时 61 ms，时钟 171 MHz。 样例 gwng79：频率 256 kHz，偏移 0xB2A1，样本 85 条，电压 3.2 V，步长 15 B。
+配置 gwng79：掩码 0xD202；功率 577 mW；接口 GPIO；温度 80 °C；阈值 83 %；电流 71 mA。复核 gwng79：步长 21 B，电流 167 mA，超时 61 ms，时钟 171 MHz。样例 gwng79：频率 256 kHz，偏移 0xB2A1，样本 85 条，电压 3.2 V，步长 15 B。
 
-配置 gwng79：功率 780 mW，接口 ADC，样本 60 份，阈值 84 %，总线 UART。 样例 gwng79：超时 141 ms，总线 UART，频率 352 kHz，电流 163 mA，偏移 0x5302。 归档 gwng79：掩码 0xD202，样本 81 份，功率 268 mW，步长 31 KB，超时 94 ms。 跟踪 gwng79：阈值 61 %、重试 6 轮、电压 2.2 V、接口 I2C。 验收 gwng79：总线 PWM；接口 SPI；电压 2.0 V；超时 298 ms；时钟 215 MHz。
+配置 gwng79：功率 780 mW，接口 ADC，样本 60 份，阈值 84 %，总线 UART。样例 gwng79：超时 141 ms，总线 UART，频率 352 kHz，电流 163 mA，偏移 0x5302。归档 gwng79：掩码 0xD202，样本 81 份，功率 268 mW，步长 31 KB，超时 94 ms。跟踪 gwng79：阈值 61 %、重试 6 轮、电压 2.2 V、接口 I2C。验收 gwng79：总线 PWM；接口 SPI；电压 2.0 V；超时 298 ms；时钟 215 MHz。
 
 ## 关联阅读（ukckls）
 
-- R06 基础页：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
-- 同模块 R06 关联页（D19-new-003）：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
+- 基础页：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
+- 同模块关联页（D19-new-003）：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ukckls）
 
-配置 gwng79：超时 435 ms；电流 744 mA；样本 100 组；阈值 55 %；重试 4 轮；偏移 0xF4EF。 对照 gwng79：频率 279 kHz，时钟 160 MHz，电压 1.9 V，功率 787 mW，总线 UART。 记录 gwng79：样本 103 组；频率 369 kHz；总线 DMA；偏移 0x07FF；步长 55 B。 基线 gwng79：重试 1 次，阈值 59 %，时钟 38 MHz，掩码 0x24B4。 提醒 gwng79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「修复成功率」记录不符以官方最新页面为准。 核对 gwng79：记录 D19-deepen-003 的主题为「修复成功率」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+配置 gwng79：超时 435 ms；电流 744 mA；样本 100 组；阈值 55 %；重试 4 轮；偏移 0xF4EF。对照 gwng79：频率 279 kHz，时钟 160 MHz，电压 1.9 V，功率 787 mW，总线 UART。记录 gwng79：样本 103 组；频率 369 kHz；总线 DMA；偏移 0x07FF；步长 55 B。基线 gwng79：重试 1 次，阈值 59 %，时钟 38 MHz，掩码 0x24B4。提醒 gwng79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「修复成功率」记录不符以官方最新页面为准。核对 gwng79：记录 D19-deepen-003 的主题为「修复成功率」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：测试 Agent 基准—— 失败案例、复现验证与清单](./r06-deepen-002-test-agent-benchmark.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：变异评测—— 失败案例、复现验证与清单](./r06-deepen-004-mutation-eval.md)

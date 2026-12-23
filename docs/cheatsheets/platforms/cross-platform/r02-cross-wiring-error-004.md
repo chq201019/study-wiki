@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2040 · R02-004）"
-description: "STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出；适用 STM32F4 ↔ RP2040 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2040）"
+description: "STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出；适用 STM32F4 ↔ RP2040 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-wiring"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ RP2040 / STM32F4 ↔ RP2040 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台模块接线｜STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2040 · R02-004）
+# 跨平台模块接线｜STM32F4 ↔ RP2040 错误码速查表：定时器/PWM 无输出（STM32F4 ↔ RP2040）
 
-> **适用型号/版本**：STM32F4 ↔ RP2040（代表：STM32F4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32F4 ↔ RP2040（代表：STM32F4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；唤醒失败复核唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 picotool reboot -u 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本表为跨平台对照，涉及 STM32F4 与 RP2040 两侧； SDK/芯片升级后重新复验 TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） 是否仍存在、openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本表为跨平台对照，涉及 STM32F4 与 RP2040 两侧；SDK/芯片升级后重新复验 TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） 是否仍存在、openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；基于 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 定时器/PWM 无输出 相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；EXTI9_5 | 先复核时钟/复位；参考 picotool info -a build/blink.uf2 |
-| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 定时器/PWM 无输出 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI15_10 | 回读状态寄存器；参考 picotool load -x build/blink.uf2 |
-| RCC 外设时钟未使能，寄存器写入无效 | 定时器/PWM 无输出 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMx_UP | 复核引脚复用；参考 picotool reboot -u |
-| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 定时器/PWM 无输出 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMx_CCx | 清标志后重测；参考 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg |
-| HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 定时器/PWM 无输出 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 对照勘误表；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
+| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 定时器/PWM 无输出相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；EXTI9_5 | 先复核时钟/复位；参考 picotool info -a build/blink.uf2 |
+| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 定时器/PWM 无输出相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI15_10 | 回读状态寄存器；参考 picotool load -x build/blink.uf2 |
+| RCC 外设时钟未使能，寄存器写入无效 | 定时器/PWM 无输出相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMx_UP | 复核引脚复用；参考 picotool reboot -u |
+| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 定时器/PWM 无输出相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMx_CCx | 清标志后重测；参考 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg |
+| HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 定时器/PWM 无输出相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 对照勘误表；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2040 · R02-004
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2040 · 
  * 主题: 定时器/PWM 无输出 | 焦点: GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · STM32F4 ↔ RP2040 · R02-004
+// pico-sdk 2.1.x · RP2040 · STM32F4 ↔ RP2040 · 
 // 主题: 定时器/PWM 无输出 | 焦点: GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
@@ -99,7 +97,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）的「定时器/PWM 无输出」场景，先锁定焦点资源 GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 与 XOSC_STARTUP_TIMEOUT（外部晶振未起振），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）的「定时器/PWM 无输出」场景，先锁定焦点资源 GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 与 XOSC_STARTUP_TIMEOUT（外部晶振未起振），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,21 +111,21 @@ int main(void) {
 
 - 本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；迁移前先查验本篇「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ RP2040）：围绕「定时器/PWM 无输出」在 GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 上搭建最小复验，记录 `cmake --build build --target firmware` 的输出，并比对 `ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX` 的读回值。
-- 任务 B：以 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 作交叉查验，对照 `TIM1_PSC` 与 `TIMER_IRQ_0` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 作交叉查验，对照 `TIM1_PSC` 与 `TIMER_IRQ_0` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Flash latency 与主频不匹配导致取指 HardFault」边界场景，按本篇定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32f4x.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ RP2040｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ RP2040｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32F4 ↔ RP2040 | STM32F4 ↔ RP2040
+#  复核命令单 | STM32F4 ↔ RP2040 | STM32F4 ↔ RP2040
 # 主题: 定时器/PWM 无输出 | 焦点: GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE）
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -146,4 +144,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-wiring-error-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-error-005.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：中断不进与中断风暴（S](./r02-cross-wiring-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜STM32F4 ↔ RP2350 错误码速查表：时钟/波特率偏差（STM32F4](./r02-cross-wiring-error-005.md)

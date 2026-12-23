@@ -1,18 +1,14 @@
 ---
-title: "C10 错误处理 r05-s24：unwrap expect 使用边界审查"
-description: "C10 错误处理 r05-s24：unwrap expect 使用边界审查：unwrap expect 使用边界审查（R05 第 2 层，智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C10 错误处理 unwrap expect 使用边界审查"
+description: "C10 错误处理 r05-s24：unwrap expect 使用边界审查：unwrap expect 使用边界审查（智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r05"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r05"
   - "chapter/c10"
   - "main-section"
   - "topic/error"
   - "topic/result"
 category: "Rust 教程"
-round: "R05"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -26,7 +22,7 @@ sources:
   - "Rust 1.85.0 标准库文档：std::sync、std::cell、std::error、std::net（doc.rust-lang.org/1.85.0/std/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C10 错误处理 r05-s24：unwrap expect 使用边界审查
+# C10 错误处理 unwrap expect 使用边界审查
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C10 错误处理｜类型：主章节｜节号：r05-s24｜主题：unwrap expect 使用边界审查
 
@@ -42,33 +38,33 @@ verified_at: "2026-12-16"
 
 ## 原理说明
 
-「unwrap expect 使用边界审查」的结论不依赖特定硬件，复盘「unwrap expect 使用边界审查」时，但会明确标注需要目标板确认的边界。「unwrap expect 使用边界审查」看似局部技巧，检查「unwrap expect 使用边界审查」前，实际牵动错误处理 的「unwrap expect 使用边界审查」相关规则中的类型关系与错误处理策略。把「unwrap expect 使用边界审查」的结论写成检查表并请同伴复跑，提示「unwrap expect 使用边界审查」的实现，可以发现遗漏的边界输入与平台假设。在「unwrap expect 使用边界审查」的实验记录中保留失败复现与修复差异，定位「unwrap expect 使用边界审查」诊断时，复习时比只看最终代码更有效。围绕「unwrap expect 使用边界审查」做笔记，结合「unwrap expect 使用边界审查」，把最小复现、实际命令、预期输出与诊断原文放在同一段。
+「unwrap expect 使用边界审查」的结论不依赖特定硬件，复盘「unwrap expect 使用边界审查」时，但会明确标注需要目标板确认的边界。「unwrap expect 使用边界审查」看似局部技巧，检查「unwrap expect 使用边界审查」前，实际牵动错误处理的「unwrap expect 使用边界审查」相关规则中的类型关系与错误处理策略。把「unwrap expect 使用边界审查」的结论写成检查表并请同伴复跑，提示「unwrap expect 使用边界审查」的实现，可以发现遗漏的边界输入与平台假设。在「unwrap expect 使用边界审查」的实验记录中保留失败复现与修复差异，定位「unwrap expect 使用边界审查」诊断时，复习时比只看最终代码更有效。围绕「unwrap expect 使用边界审查」做笔记，结合「unwrap expect 使用边界审查」，把最小复现、实际命令、预期输出与诊断原文放在同一段。
 
-#### 概念地图：unwrap expect 使用边界审查 的输入、约束与输出
+#### 概念地图：unwrap expect 使用边界审查的输入、约束与输出
 
-### 要点 1：unwrap expect 使用边界审查 的约束传递
+### 要点 1：unwrap expect 使用边界审查的约束传递
 
-「unwrap expect 使用边界审查 的约束传递」决定「unwrap expect 使用边界审查」能否安全复用，复现「unwrap expect 使用边界审查」失败时，也决定测试需要覆盖哪些路径。从类型系统角度看「unwrap expect 使用边界审查」，就「unwrap expect 使用边界审查」而言，需要掌握：重试策略需要幂等前提与上限，指数退避加入抖动避免同时重连风暴，最终失败要保留最后一次错误作为根因。在「unwrap expect 使用边界审查」的实验中记录失败输入与修复 diff，在「unwrap expect 使用边界审查」场景里，比只保留最终代码更有复习价值。记录「unwrap expect 使用边界审查」的结论时区分语言规则、库行为与业务选择三类原因，迁移「unwrap expect 使用边界审查」到项目时，复盘更清晰。
+「unwrap expect 使用边界审查的约束传递」决定「unwrap expect 使用边界审查」能否安全复用，复现「unwrap expect 使用边界审查」失败时，也决定测试需要覆盖哪些路径。从类型系统角度看「unwrap expect 使用边界审查」，就「unwrap expect 使用边界审查」而言，需要掌握：重试策略需要幂等前提与上限，指数退避加入抖动避免同时重连风暴，最终失败要保留最后一次错误作为根因。在「unwrap expect 使用边界审查」的实验中记录失败输入与修复 diff，在「unwrap expect 使用边界审查」场景里，比只保留最终代码更有复习价值。记录「unwrap expect 使用边界审查」的结论时区分语言规则、库行为与业务选择三类原因，迁移「unwrap expect 使用边界审查」到项目时，复盘更清晰。
 
-### 要点 2：unwrap expect 使用边界审查 的工程落点
+### 要点 2：unwrap expect 使用边界审查的工程落点
 
-研究「unwrap expect 使用边界审查 的工程落点」时，从「unwrap expect 使用边界审查」出发，可把「unwrap expect 使用边界审查」示例故意改错一处，观察第一条编译诊断。在实际编码「unwrap expect 使用边界审查」时，理解「unwrap expect 使用边界审查」后，务必核对：CAN 控制器具有错误主动、被动与总线关闭状态，驱动错误类型应能表达错误帧与状态迁移。把「unwrap expect 使用边界审查」的结论放回真实输入规模再检查一次，从「unwrap expect 使用边界审查」出发，避免只在小样例上成立。在「unwrap expect 使用边界审查」的提交说明里写清修改动机、边界影响与验证命令，观察「unwrap expect 使用边界审查」的行为，评审会更快。
+研究「unwrap expect 使用边界审查的工程落点」时，从「unwrap expect 使用边界审查」出发，可把「unwrap expect 使用边界审查」示例故意改错一处，观察第一条编译诊断。在实际编码「unwrap expect 使用边界审查」时，理解「unwrap expect 使用边界审查」后，务必核对：CAN 控制器具有错误主动、被动与总线关闭状态，驱动错误类型应能表达错误帧与状态迁移。把「unwrap expect 使用边界审查」的结论放回真实输入规模再检查一次，从「unwrap expect 使用边界审查」出发，避免只在小样例上成立。在「unwrap expect 使用边界审查」的提交说明里写清修改动机、边界影响与验证命令，观察「unwrap expect 使用边界审查」的行为，评审会更快。
 
-### 要点 3：unwrap expect 使用边界审查 的迁移要点
+### 要点 3：unwrap expect 使用边界审查的迁移要点
 
-理解「unwrap expect 使用边界审查」的「unwrap expect 使用边界审查 的迁移要点」需要同时看类型签名与数据流，复现「unwrap expect 使用边界审查」失败时，而不是只记结论。「unwrap expect 使用边界审查」的很多坑都可回溯到这条规则，整理「unwrap expect 使用边界审查」笔记时，实现 std::error::Error 时正确返回 source 链能让调用方逐层打印根因，而不是丢失底层原因。把「unwrap expect 使用边界审查」与错误处理 的「unwrap expect 使用边界审查」相关规则中的相邻知识点对照，迁移「unwrap expect 使用边界审查」到项目时，可更清楚看到适用场景与替代方案。对「unwrap expect 使用边界审查」做代码走查时，评估「unwrap expect 使用边界审查」边界时，检查是否存在未处理的 None、Err 或截断分支。
+理解「unwrap expect 使用边界审查」的「unwrap expect 使用边界审查的迁移要点」需要同时看类型签名与数据流，复现「unwrap expect 使用边界审查」失败时，而不是只记结论。「unwrap expect 使用边界审查」的很多坑都可回溯到这条规则，整理「unwrap expect 使用边界审查」笔记时，实现 std::error::Error 时正确返回 source 链能让调用方逐层打印根因，而不是丢失底层原因。把「unwrap expect 使用边界审查」与错误处理的「unwrap expect 使用边界审查」相关规则中的相邻知识点对照，迁移「unwrap expect 使用边界审查」到项目时，可更清楚看到适用场景与替代方案。对「unwrap expect 使用边界审查」做代码走查时，评估「unwrap expect 使用边界审查」边界时，检查是否存在未处理的 None、Err 或截断分支。
 
-### 要点 4：unwrap expect 使用边界审查 的规则边界
+### 要点 4：unwrap expect 使用边界审查的规则边界
 
-在「unwrap expect 使用边界审查」的「unwrap expect 使用边界审查 的规则边界」中寻找一个最小反例，测试「unwrap expect 使用边界审查」边界时，往往比阅读整章文档更快建立直觉。对「unwrap expect 使用边界审查」的边界测试，从「unwrap expect 使用边界审查」出发，应以这条事实为基准：panic感叹号 在默认 panic=unwind 下展开栈，在 panic=abort 或 no_std 下通常直接陷入陷阱或复位。围绕「unwrap expect 使用边界审查」做性能评估前，评估「unwrap expect 使用边界审查」边界时，先固定编译器配置与输入规模，避免把噪声当成收益。在「unwrap expect 使用边界审查」的练习记录里，验证「unwrap expect 使用边界审查」输出时，至少写下一条失败输入与对应编译器或运行结果。
+在「unwrap expect 使用边界审查」的「unwrap expect 使用边界审查的规则边界」中寻找一个最小反例，测试「unwrap expect 使用边界审查」边界时，往往比阅读整章文档更快建立直觉。对「unwrap expect 使用边界审查」的边界测试，从「unwrap expect 使用边界审查」出发，应以这条事实为基准：panic感叹号在默认 panic=unwind 下展开栈，在 panic=abort 或 no_std 下通常直接陷入陷阱或复位。围绕「unwrap expect 使用边界审查」做性能评估前，评估「unwrap expect 使用边界审查」边界时，先固定编译器配置与输入规模，避免把噪声当成收益。在「unwrap expect 使用边界审查」的练习记录里，验证「unwrap expect 使用边界审查」输出时，至少写下一条失败输入与对应编译器或运行结果。
 
-### 要点 5：unwrap expect 使用边界审查 的验收方法
+### 要点 5：unwrap expect 使用边界审查的验收方法
 
-「unwrap expect 使用边界审查 的验收方法」是掌握「unwrap expect 使用边界审查」的入口，迁移「unwrap expect 使用边界审查」到项目时，先确认输入合法，再观察输出类型与值。「unwrap expect 使用边界审查」示例之所以这样写，评审「unwrap expect 使用边界审查」改动时，是因为：thiserror 的 #[error("...")] 与 #[from] 属性在编译期生成 Display 与 From 实现，适合库错误定义。把「unwrap expect 使用边界审查」的规则写进测试后，对「unwrap expect 使用边界审查」来说，后续重构就能自动发现对约束的破坏。复习「unwrap expect 使用边界审查」时尝试不看示例重写核心函数，检查「unwrap expect 使用边界审查」前，再运行测试确认行为一致。
+「unwrap expect 使用边界审查的验收方法」是掌握「unwrap expect 使用边界审查」的入口，迁移「unwrap expect 使用边界审查」到项目时，先确认输入合法，再观察输出类型与值。「unwrap expect 使用边界审查」示例之所以这样写，评审「unwrap expect 使用边界审查」改动时，是因为：thiserror 的 #[error("...")] 与 #[from] 属性在编译期生成 Display 与 From 实现，适合库错误定义。把「unwrap expect 使用边界审查」的规则写进测试后，对「unwrap expect 使用边界审查」来说，后续重构就能自动发现对约束的破坏。复习「unwrap expect 使用边界审查」时尝试不看示例重写核心函数，检查「unwrap expect 使用边界审查」前，再运行测试确认行为一致。
 
-### 要点 6：unwrap expect 使用边界审查 的状态表达
+### 要点 6：unwrap expect 使用边界审查的状态表达
 
-「unwrap expect 使用边界审查 的状态表达」把「unwrap expect 使用边界审查」与本章主题错误处理 的「unwrap expect 使用边界审查」相关规则连接在一起。实现「unwrap expect 使用边界审查」时若发现行为异常，就「unwrap expect 使用边界审查」而言，先对照这条事实：Box&lt;dyn Error> 依赖 'static 与 Debug 约束，可把不同错误统一装箱，但在库公开 API 中通常保留具体错误枚举。把「unwrap expect 使用边界审查」与相邻章节知识点对照，验证「unwrap expect 使用边界审查」输出时，能看出哪些约束由类型系统承担。遇到「unwrap expect 使用边界审查」的疑问时，对「unwrap expect 使用边界审查」来说，先对照本页要点与官方文档，再缩小到最小复现。
+「unwrap expect 使用边界审查的状态表达」把「unwrap expect 使用边界审查」与本章主题错误处理的「unwrap expect 使用边界审查」相关规则连接在一起。实现「unwrap expect 使用边界审查」时若发现行为异常，就「unwrap expect 使用边界审查」而言，先对照这条事实：Box&lt;dyn Error> 依赖 'static 与 Debug 约束，可把不同错误统一装箱，但在库公开 API 中通常保留具体错误枚举。把「unwrap expect 使用边界审查」与相邻章节知识点对照，验证「unwrap expect 使用边界审查」输出时，能看出哪些约束由类型系统承担。遇到「unwrap expect 使用边界审查」的疑问时，对「unwrap expect 使用边界审查」来说，先对照本页要点与官方文档，再缩小到最小复现。
 
 ### 本节关键事实核对（unwrap expect 使用边界审查）
 
@@ -79,7 +75,7 @@ verified_at: "2026-12-16"
 
 ## 代码与输出
 
-#### 代码 1：unwrap expect 使用边界审查 的主机程序验证
+#### 代码 1：unwrap expect 使用边界审查的主机程序验证
 
 ```rust
 // 主题：unwrap expect 使用边界审查（r05-064 示例 · edition 2024 · rustc 1.85）
@@ -111,7 +107,7 @@ fn main() {
 
 示例 1 聚焦「unwrap expect 使用边界审查」在主机侧的行为模型，目标板相关步骤另见后续说明。「unwrap expect 使用边界审查」预期输出：`tag=r05-064 d=16 l=r05-064-4`。
 
-#### 代码 2：unwrap expect 使用边界审查 的主机程序验证
+#### 代码 2：unwrap expect 使用边界审查的主机程序验证
 
 ```rust
 // 主题：unwrap expect 使用边界审查（r05-064 示例 · edition 2024 · rustc 1.85）
@@ -150,7 +146,7 @@ fn main() {
 
 示例 2 演示如何把「unwrap expect 使用边界审查」写成自包含程序，便于实验课后快速复跑。「unwrap expect 使用边界审查」的运行结果应为：`tag=r05-064 kinds=mem+flash total=12`。
 
-#### 实作 3：unwrap expect 使用边界审查 的命令核验记录
+#### 实作 3：unwrap expect 使用边界审查的命令核验记录
 
 ```bash
 # 核验命令（r05-064 · unwrap expect 使用边界审查 · edition 2024 / rustc 1.85）
@@ -164,13 +160,13 @@ cargo test --all-targets
 
 ## 坑点与报错
 
-1. 对「unwrap expect 使用边界审查」做回归检查时，关注这一条：自定义错误类型只保存字符串而丢失底层错误码与 source 链，日志无法定位根因 避免在重构中重新引入。
+1. 对「unwrap expect 使用边界审查」做回归检查时，关注这一条：自定义错误类型只保存字符串而丢失底层错误码与 source 链，日志无法定位根因避免在重构中重新引入。
 
-2. 「unwrap expect 使用边界审查」里常见的问题是：在库公开 API 中返回 Box dyn Error 或 anyhow 风格错误，让调用方无法按错误分类做匹配与重试 排查时先写最小复现并核对第一条诊断。
+2. 「unwrap expect 使用边界审查」里常见的问题是：在库公开 API 中返回 Box dyn Error 或 anyhow 风格错误，让调用方无法按错误分类做匹配与重试排查时先写最小复现并核对第一条诊断。
 
-3. 围绕「unwrap expect 使用边界审查」做代码审查时，把这一条列为检查项：在 panic=abort 的固件目标依赖 catch_unwind 恢复错误，或捕获 panic 后继续使用可能已损坏的共享状态 必要时用断言固定约束。
+3. 围绕「unwrap expect 使用边界审查」做代码审查时，把这一条列为检查项：在 panic=abort 的固件目标依赖 catch_unwind 恢复错误，或捕获 panic 后继续使用可能已损坏的共享状态必要时用断言固定约束。
 
-4. 在「unwrap expect 使用边界审查」的评审中，出现：在 Drop 或 panic 展开期间再次触发 panic，导致进程或固件直接中止 通常说明实现者没有核对类型签名或运行期前提。
+4. 在「unwrap expect 使用边界审查」的评审中，出现：在 Drop 或 panic 展开期间再次触发 panic，导致进程或固件直接中止通常说明实现者没有核对类型签名或运行期前提。
 
 围绕「unwrap expect 使用边界审查」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -178,7 +174,7 @@ cargo test --all-targets
 
 ## 练习任务
 
-### 评分提示：unwrap expect 使用边界审查 的验收关注点
+### 评分提示：unwrap expect 使用边界审查的验收关注点
 
 批改「unwrap expect 使用边界审查」相关练习时，重点查看结论是否有规则依据、示例是否可以复跑、错误分支是否有测试覆盖。「unwrap expect 使用边界审查」的作答应能区分编译期约束与运行期行为，避免只给出口头结论。
 
@@ -200,13 +196,13 @@ cargo test --all-targets
 
 参考答案：为「unwrap expect 使用边界审查」设计数据结构时先确定所有权与生命周期，再选择借用、智能指针或内部可变性方案。记录「unwrap expect 使用边界审查」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：unwrap expect 使用边界审查 的代码审查
+### 练习 4（代码阅读与找错）：unwrap expect 使用边界审查的代码审查
 
 找错题：若「unwrap expect 使用边界审查」的示例改成 release 构建或更换目标三元组，哪些断言可能失效，请解释原因。
 
 参考答案：逐条解释「unwrap expect 使用边界审查」命令块中的版本检查、构建检查与运行命令，编译期约束优先由 cargo check 验证。
 
-### 练习 5（编程与调试）：unwrap expect 使用边界审查 的落地任务
+### 练习 5（编程与调试）：unwrap expect 使用边界审查的落地任务
 
 重构任务：找出「unwrap expect 使用边界审查」示例中可以简化的克隆、临时变量或重复匹配，重构后保证输出不变并补充一条回归测试。
 
@@ -220,7 +216,7 @@ cargo test --all-targets
 
 复盘「unwrap expect 使用边界审查」时，先把本节要点与实际代码逐条对应，再检查是否遗漏了错误路径与边界输入。把「unwrap expect 使用边界审查」的检查结论写进评审模板，可让后续改动直接复用本节经验。
 
-#### 复盘要点：unwrap expect 使用边界审查 的检查清单
+#### 复盘要点：unwrap expect 使用边界审查的检查清单
 
 - 把「unwrap expect 使用边界审查」写进团队知识库时，附上最小复现、诊断原文、修复前后差异与所用 edition。
 - 遇到「unwrap expect 使用边界审查」与文档不一致时，记录 rustc 版本与目标三元组，再对照官方文档或变更日志确认。
@@ -229,7 +225,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 下一步：unwrap expect 使用边界审查 与相邻主题
+#### 下一步：unwrap expect 使用边界审查与相邻主题
 
 想把「unwrap expect 使用边界审查」学得更扎实，可以继续追问它在更大项目中的边界、性能与错误处理方式。把「unwrap expect 使用边界审查」的结论与下一节主题联系起来，能够形成更完整的知识网络。
 
@@ -240,3 +236,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：围绕「unwrap expect 使用边界审查」，本节参考页首 sources 所列的官方文档与标准库说明（核验日期 2026-12-16）。「unwrap expect 使用边界审查」的命令以 rustc 1.85 与 edition 2024 为准，涉及「unwrap expect 使用边界审查」目标板寄存器、引脚或时钟时，请另核对「unwrap expect 使用边界审查」对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C10 错误处理用户可读诊断与开发者详情分层](./r05-s23-user-diag-dev-detail-split.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C10 错误处理 catch_unwind 与线程边界 panic](./r05-s25-catch-unwind-thread-boundary.md)

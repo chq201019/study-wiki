@@ -1,12 +1,10 @@
 ---
 title: "深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀"
-description: "团队交接与知识沉淀：围绕「BLE GATT/GAP 连接与通知场景下的寄存器手册索引」补充 BLE GATT/GAP 连接与通知 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r05", "知识库与 RAG", "深化", "r05-独立深化", "ble-gatt", "topic/ble"]
+description: "团队交接与知识沉淀：围绕「BLE GATT/GAP 连接与通知场景下的寄存器手册索引」补充 BLE GATT/GAP 连接与通知场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d10-knowledge-rag/r05-002-rag-register-manual-index.md"
 sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF ESP32-C6 蓝牙文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀
+# BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀
 
-「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-deepen-002）。 本页按 团队交接与知识沉淀 组织：验收命令为 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`，通过标准为「型号过滤生效」，核验日期 2026-12-16；算例口径 种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）。
+「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-deepen-002）。本页按团队交接与知识沉淀组织：验收命令为 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`，通过标准为「型号过滤生效」，核验日期 2026-12-16；算例口径种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）。
 
 ## 输入与约束锚点：深化：BLE GATT/GAP…（D10-deepen-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | BLE GATT/GAP 连接与通知 · 记录 D10-deepen-002 |
-| 主题焦点 | 团队交接与知识沉淀：围绕「BLE GATT/GAP 连接与通知场景下的寄存器手册索引」补充 BLE GATT/GAP 连接与通知 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D10-deepen-002 |
+| 主题焦点 | 团队交接与知识沉淀：围绕「BLE GATT/GAP 连接与通知场景下的寄存器手册索引」补充 BLE GATT/GAP 连接与通知场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D10-deepen-002 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D10-deepen-002 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D10-deepen-002 |
 | 主验证命令 | `pdftotext -layout stm32g4_rm0440.pdf - \| grep -n 'ADC_CR' \| head` · 记录 D10-deepen-002 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** BLE 经典广播 PDU 载荷 37 字节 = AdvA 6 字节 + AdvData 31 字节；扩展广播由 BLE 5 扩展链路支持。（D10-deepen-002）
 - **事实 7：** CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D10-deepen-002）
 - **事实 8：** 连接参数必须满足 supervision_timeout > (1 + slave_latency) × connection_interval × 2，例如 interval=30 ms、latency=4 时 timeout 应 >300 ms。（D10-deepen-002）
-- **事实 9：** 索引数据手册/参考手册中的寄存器表、位域与复位值，按型号隔离：本页采用 BLE GATT/GAP 连接与通知 作为落地对象，示例值均标注条件（D10-deepen-002）
+- **事实 9：** 索引数据手册/参考手册中的寄存器表、位域与复位值，按型号隔离：本页采用 BLE GATT/GAP 连接与通知作为落地对象，示例值均标注条件（D10-deepen-002）
 - **事实 10：** 种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）（D10-deepen-002）
 
 ## 对象拆解与边界：深化：BLE GATT/GAP…（D10-deepen-002）
 
-阅读「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」（D10-deepen-002）前先确认 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，再按 团队交接与知识沉淀 收集证据并运行 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`。（记录 S0324-5084/1） 如果 Bluetooth SIG 规范页 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S0324-5084/2）
+阅读「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」（D10-deepen-002）前先确认 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，再按团队交接与知识沉淀收集证据并运行 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`。（记录 S0324-5084/1） 如果 Bluetooth SIG 规范页的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S0324-5084/2）
 
-记录 D10-deepen-002 的关键前提：不同型号手册分开索引，检索时强制过滤型号，防止地址串用。（D10-deepen-002）；对应 S0324-5084 的证据文件。 复核清单第 D10-deepen-002 项：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D10-deepen-002）（编号 S0324-5084）。 工作底稿里应保留这一条：CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D10-deepen-002）（D10-deepen-002 / S0324-5084）。
+记录 D10-deepen-002 的关键前提：不同型号手册分开索引，检索时强制过滤型号，防止地址串用。（D10-deepen-002）；对应 S0324-5084 的证据文件。复核清单第 D10-deepen-002 项：ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D10-deepen-002）（编号 S0324-5084）。工作底稿里应保留这一条：CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D10-deepen-002）（D10-deepen-002 / S0324-5084）。
 
-面向 BLE GATT/GAP 连接与通知 的交叉验证：连接参数必须满足 supervision_timeout > (1 + slave_latency) × connection_interval × 2，例如 interval=30 ms、latency=4 时 timeout 应 >300 ms（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。（D10-deepen-002），与 S0324-5084 对应的日志/抓包时间窗一并归档（D10-deepen-002）。 面向 BLE GATT/GAP 连接与通知 的交叉验证：种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）（D10-deepen-002），与 S0324-5084 对应的日志/抓包时间窗一并归档（D10-deepen-002）。 编号 S0324-5084（D10-deepen-002）的算例条件：CRC16=0x0404，帧长 92 B，信号 -89 dBm，重试退避 16 s，预算 644+444 token（USD 0.000726）。
+面向 BLE GATT/GAP 连接与通知的交叉验证：连接参数必须满足 supervision_timeout > (1 + slave_latency) × connection_interval × 2，例如 interval=30 ms、latency=4 时 timeout 应 >300 ms（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。（D10-deepen-002），与 S0324-5084 对应的日志/抓包时间窗一并归档（D10-deepen-002）。面向 BLE GATT/GAP 连接与通知的交叉验证：种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）（D10-deepen-002），与 S0324-5084 对应的日志/抓包时间窗一并归档（D10-deepen-002）。编号 S0324-5084（D10-deepen-002）的算例条件：CRC16=0x0404，帧长 92 B，信号 -89 dBm，重试退避 16 s，预算 644+444 token（USD 0.000726）。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。（记录 S0324-5084/3） 完成后把本页 D10-deepen-002 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S0324-5084/4）
 
-围绕 D10-deepen-002，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；该条对应记录编号 S0324-5084。 另一条可核验信息：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流；它决定 BLE GATT/GAP 连接与通知 的排错顺序与回退点（D10-deepen-002 / S0324-5084）（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。 把以下内容写入 D10-deepen-002 的复现记录：典型故障现象：写特征返回 ATT 0x0D（S0324-5084）。 本页 S0324-5084 复算样例：0x0404（CRC16）、92 B 载荷、-89 dBm、16 s、644/444 token、USD 0.000726，记录于 D10-deepen-002。
+围绕 D10-deepen-002，GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03/0x05/0x06/0x07/0x08/0x0C/0x0D/0x0E/0x0F；该条对应记录编号 S0324-5084。另一条可核验信息：nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流；它决定 BLE GATT/GAP 连接与通知的排错顺序与回退点（D10-deepen-002 / S0324-5084）（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。把以下内容写入 D10-deepen-002 的复现记录：典型故障现象：写特征返回 ATT 0x0D（S0324-5084）。本页 S0324-5084 复算样例：0x0404（CRC16）、92 B 载荷、-89 dBm、16 s、644/444 token、USD 0.000726，记录于 D10-deepen-002。
 
-页面 D10-deepen-002 以 BLE GATT/GAP 连接与通知 为中心，不做范围外改动；主线 团队交接与知识沉淀，种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）。（记录 S0324-5084/5） 记录 D10-deepen-002/S0324-5084 的示例参数：92 B 帧、0x0404 校验、-89 dBm、16 s 退避、644/444 token（USD 0.000726）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。（记录 S0324-5084/6）
+页面 D10-deepen-002 以 BLE GATT/GAP 连接与通知为中心，不做范围外改动；主线团队交接与知识沉淀，种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）。（记录 S0324-5084/5） 记录 D10-deepen-002/S0324-5084 的示例参数：92 B 帧、0x0404 校验、-89 dBm、16 s 退避、644/444 token（USD 0.000726）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。（记录 S0324-5084/6）
 
-检查 D10-deepen-002 时不要漏掉：日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms；把它对应到编号 S0324-5084 的命令输出。 从 BLE GATT/GAP 连接与通知 的观测点出发，日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024；D10-deepen-002 的复跑结果记入 S0324-5084。 复核清单第 D10-deepen-002 项：建结构化寄存器库+全文索引（编号 S0324-5084）。
+检查 D10-deepen-002 时不要漏掉：日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms；把它对应到编号 S0324-5084 的命令输出。从 BLE GATT/GAP 连接与通知的观测点出发，日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024；D10-deepen-002 的复跑结果记入 S0324-5084。复核清单第 D10-deepen-002 项：建结构化寄存器库+全文索引（编号 S0324-5084）。
 
 ## 交付要点（8 条）（D10-deepen-002）
 
-1. **范围与完成定义。** 处理「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」时先固定完成定义：以 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 复跑并满足「型号过滤生效」，改动范围限定在 BLE GATT/GAP 连接与通知，不顺手修改无关模块。 记录 D10-deepen-002：对象 BLE GATT/GAP 连接与通知，方法 团队交接与知识沉淀，验收命令 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 rag-register-manual-index-handoff，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726） 仅用于说明计算口径。 核验口径 D10-deepen-002：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D10-deepen-002：先执行 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 型号过滤生效 与异常路径；保留 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D10-deepen-002）：型号过滤生效；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D10-deepen-002）：型号混用返回错误地址；次级风险 位域表解析错位。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D10-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D10-deepen-002）：下次重跑 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」时先固定完成定义：以 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 复跑并满足「型号过滤生效」，改动范围限定在 BLE GATT/GAP 连接与通知，不顺手修改无关模块。记录 D10-deepen-002：对象 BLE GATT/GAP 连接与通知，方法团队交接与知识沉淀，验收命令 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 rag-register-manual-index-handoff，来源锚点 Bluetooth SIG 规范页，算例/预算种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726） 仅用于说明计算口径。核验口径 D10-deepen-002：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D10-deepen-002：先执行 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖型号过滤生效与异常路径；保留 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D10-deepen-002）：型号过滤生效；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D10-deepen-002）：型号混用返回错误地址；次级风险位域表解析错位。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D10-deepen-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D10-deepen-002）：下次重跑 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D10-deepen-002）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 团队交接与知识沉淀 的路径改写后执行，输出与版本需保存到证据目录（记录 D10-deepen-002）（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。
+以下命令按 BLE GATT/GAP 连接与通知与团队交接与知识沉淀的路径改写后执行，输出与版本需保存到证据目录（记录 D10-deepen-002）（补充：见「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引——团队交接与知识沉淀」）。
 
 ```bash
 pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 反例与修正（D10-deepen-002）
 
-- **误区 1：** 把「型号混用返回错误地址」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-deepen-002）。 纠正：位域表解析错位（记录 D10-deepen-002）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D10-deepen-002）。 纠正：旧手册版本未标注（记录 D10-deepen-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 位域表解析错位，必须保留失败输出与 diff（D10-deepen-002）。 纠正：没有结果时编造寄存器（记录 D10-deepen-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726） 仅作口径说明，上板需仪器与环境记录（D10-deepen-002）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D10-deepen-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-deepen-002）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D10-deepen-002）。
+- **误区 1：** 把「型号混用返回错误地址」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-deepen-002）。纠正：位域表解析错位（记录 D10-deepen-002）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D10-deepen-002）。纠正：旧手册版本未标注（记录 D10-deepen-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖位域表解析错位，必须保留失败输出与 diff（D10-deepen-002）。纠正：没有结果时编造寄存器（记录 D10-deepen-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 324 示例：帧长 92 B、CRC16=0x0404、RSSI -89 dBm、退避 16 s、输入约 644 token/输出约 444 token（示例单价折算 USD 0.000726） 仅作口径说明，上板需仪器与环境记录（D10-deepen-002）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D10-deepen-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-deepen-002）。纠正：CCCD 没有写入或写入了错误句柄（记录 D10-deepen-002）。
 
 ## 验收检查清单（D10-deepen-002）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 连接保持 10 min 无断开（D10-deepen-002）
 - [ ] ATT 错误码在异常注入时稳定返回 0x0D（D10-deepen-002）
 - [ ] 已保存 `pdftotext -layout stm32g4_rm0440.pdf - | grep -n 'ADC_CR' | head` 的原始输出、退出码与版本/日期…（D10-deepen-002）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D10-deepen-002）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D10-deepen-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D10-deepen-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D10-deepen-002）
 
 ## 参考与互链（D10-deepen-002）
 
-- R05 基础页：[r05-002-rag-register-manual-index.md](r05-002-rag-register-manual-index.md)
+- 基础页：[r05-002-rag-register-manual-index.md](r05-002-rag-register-manual-index.md)
 - 同模块关联：[r05-deepen-009-rag-rerank-upgrade-regression.md](r05-deepen-009-rag-rerank-upgrade-regression.md)
 - 跨模块阅读 D13：[r05-001-secret-leak-triage.md](../d13-security-compliance/r05-001-secret-leak-triage.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D10-deepen-002）
 
-以下来源用于「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引…」R05 口径核对（记录 D10-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：BLE GATT/GAP 连接与通知场景下的寄存器手册索引…」 口径核对（记录 D10-deepen-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-002）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-002）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-002）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-002）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-002）
+
+---
+
+**上一篇**：[协议规范切块策略：RTOS 网络崩溃实战——自动化脚本与批处理](./r05-deepen-001-rag-protocol-spec-chunking-automation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[抓包与日志检索——面向LoRaWAN的操作与验收——网络出口、代理与离线回退](./r05-deepen-003-rag-pcap-log-retrieval-egress-offline.md)

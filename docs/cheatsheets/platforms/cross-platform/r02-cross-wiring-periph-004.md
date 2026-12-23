@@ -1,18 +1,16 @@
 ---
-title: "跨平台模块接线｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F4 · R02-004）"
-description: "ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗寄存器对照；适用 ESP32 classic ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台模块接线｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F4）"
+description: "ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗寄存器对照；适用 ESP32 classic ↔ STM32F4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-wiring"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32F4 / ESP32 classic ↔ STM32F4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台模块接线｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F4 · R02-004）
+# 跨平台模块接线｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台看门狗寄存器对照（ESP32 classic ↔ STM32F4）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F4（代表：ESP32 classic ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32 classic ↔ STM32F4（代表：ESP32 classic ↔ STM32F4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（跨平台看门狗寄存器对照）**：TIMx_UP 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **跨平台看门狗寄存器对照｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F4；ESP_ERR_INVALID_ARG（gpio_config 参数越界） 是「跨平台看门狗寄存器对照」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **跨平台看门狗寄存器对照 / 调试观测与读回**：运用 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler、arm-none-eabi-size build/firmware.elf 或调试器读回 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与外设状态寄存器；结合 PE0–PE15（FSMC/定时器复用，按封装） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性查验 · 跨平台看门狗寄存器对照**：本表为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：IO_MUX_GPIOx_REG 等目标寄存器逐项测试。
+11. **迁移与兼容性查验 · 跨平台看门狗寄存器对照**：本表为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：IO_MUX_GPIOx_REG 等目标寄存器逐项测试。
 12. **来源与边界说明（跨平台看门狗寄存器对照）**：核验日期 2026-12-16；参照 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ STM32F4 · R02-004
+// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ STM32F4 · 
 // 主题: 跨平台看门狗寄存器对照 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX | 参考: GPIO21/22（I2C 常用 SDA/SCL）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · ESP32 classic ↔ STM32F4 · R02-004
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · ESP32 classic ↔ STM32F4 · 
  * 主题: 跨平台看门狗寄存器对照 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -104,7 +102,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic ↔ STM32F4（ESP32 classic ↔ STM32F4）的「跨平台看门狗寄存器对照」场景，先锁定焦点资源 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO，再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic ↔ STM32F4（ESP32 classic ↔ STM32F4）的「跨平台看门狗寄存器对照」场景，先锁定焦点资源 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO，再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -118,21 +116,21 @@ void r02_gpio_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 STM32F4 两侧；迁移前先比对本表「跨平台看门狗寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32F4）：围绕「跨平台看门狗寄存器对照」在 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 上搭建最小复验，记录 `esptool.py --chip esp32 read_mac` 的输出，并比对 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉比对，对照 `TIMG_RTCCALICFG_REG` 与 `GPIO_INTR_POSEDGE` 比对周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉比对，对照 `TIMG_RTCCALICFG_REG` 与 `GPIO_INTR_POSEDGE` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「rst:0x1 (POWERON_RESET), boot:0x8 (SPI_FAST_FLASH_BOOT) strapping 异常」边界场景，按本篇定位步骤排查并用 `xtensa-esp32-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32F4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32 classic ↔ STM32F4 | ESP32 classic ↔ STM32F4
+#  复核命令单 | ESP32 classic ↔ STM32F4 | ESP32 classic ↔ STM32F4
 # 主题: 跨平台看门狗寄存器对照 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -151,4 +149,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-wiring-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-wiring-periph-005.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：低功耗模式](./r02-cross-wiring-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：外设时钟使能](./r02-cross-wiring-periph-005.md)

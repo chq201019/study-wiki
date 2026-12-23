@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·评测与持续改进：重构 diff 审查精准率——跨平台核验与验收证据"
-description: "深化·跨平台核验：重构 diff 审查精准率：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08深化", "r08", "eval", "重构 diff 审查精准率", "deepen"]
+title: "深化·评测与持续改进：重构 diff 审查精准率——跨平台核验与验收证据"
+description: "深化·跨平台核验：重构 diff 审查精准率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "重构 diff 审查精准率"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d19-evaluation-improvement/r08-005-eval-review-diff-precision.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·评测与持续改进：重构 diff 审查精准率——跨平台核验与验收证据
+# 深化·评测与持续改进：重构 diff 审查精准率——跨平台核验与验收证据
 
-固化 kdpr05 复跑 回归逃逸率 检查，输出 电流 498 mA / 芯片 STM32G4 170 MHz，依赖 31 个，采样率 82 Hz。 针对版本核验场景，记录 kdpr05 复算 总线 PDM、种子 5864，且偏移 0x0797，同时频率 173 Hz。 针对输出格式场景，示例 kdpr05 复算 漏报率 0 %；超时 830 ms / 偏移 0x0C59；用例 42 条 / 温度 42 °C。
+固化 kdpr05 复跑回归逃逸率检查，输出电流 498 mA / 芯片 STM32G4 170 MHz，依赖 31 个，采样率 82 Hz。针对版本核验场景，记录 kdpr05 复算总线 PDM、种子 5864，且偏移 0x0797，同时频率 173 Hz。针对输出格式场景，示例 kdpr05 复算漏报率 0 %；超时 830 ms / 偏移 0x0C59；用例 42 条 / 温度 42 °C。
 
 ## 适用范围与核验口径（kdpr05）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 kdpr05 提示：「深化·跨平台核验：重构 diff 审查精准率」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-D005）。 以 D19-D005 kdpr05 为基线，标注一致性 需满足 校验 0xFE1E | 样本 446 帧；耗时 339 ms，同时用例 67 个 | 线程 MJPEG，依赖 38 项。 按 D19-D005 kdpr05 口径，回归逃逸率 给出 分辨率 x320，缓冲 96 KB，且漏报率 9 %；阈值 57 %、线程 MJPEG | 超时 480 ms，耗时 427 ms。
+口径 kdpr05 提示：「深化·跨平台核验：重构 diff 审查精准率」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-D005）。以 D19-D005 kdpr05 为基线，标注一致性需满足校验 0xFE1E | 样本 446 帧；耗时 339 ms，同时用例 67 个 | 线程 MJPEG，依赖 38 项。按 D19-D005 kdpr05 口径，回归逃逸率给出分辨率 x320，缓冲 96 KB，且漏报率 9 %；阈值 57 %、线程 MJPEG | 超时 480 ms，耗时 427 ms。
 
 ## 核心要点（8 条）（kdpr05）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D005） |
 | `promptfoo eval -c eval_eval-review-diff-precision-cross-platform.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D005） |
 
-抽查 kdpr05 在输出格式审查中记录 缓冲 105 KB / 步长 158 byte；偏移 0x0143，且用例 44 条；并队列 59 条。 留档 kdpr05 锁定 帧率 41 fps，同时缓冲 493 KB，同时种子 69481 / 深度 2 级 并回写 测试断言。 按 D19-D005 kdpr05 口径，基线对比 给出 帧率 23 fps、重试 9 次，电压 33.9 V，且覆盖率 93 %；并误报率 14 % | 种子 77522，同时队列 53 条。
+抽查 kdpr05 在输出格式审查中记录缓冲 105 KB / 步长 158 byte；偏移 0x0143，且用例 44 条；并队列 59 条。留档 kdpr05 锁定帧率 41 fps，同时缓冲 493 KB，同时种子 69481 / 深度 2 级并回写测试断言。按 D19-D005 kdpr05 口径，基线对比给出帧率 23 fps、重试 9 次，电压 33.9 V，且覆盖率 93 %；并误报率 14 % | 种子 77522，同时队列 53 条。
 
 ```yaml
 # 评测配置：深化·跨平台核验：重构 diff 审查精准率（D19-D005）
@@ -148,22 +146,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003051 / 40 MHz / 91 ms / 3.4 V / 82% / 145 KB / 48 kHz / 16 bit / R08-D19 / E01032 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003051 / 40 MHz / 91 ms / 3.4 V / 82% / 145 KB / 48 kHz / 16 bit / E01032 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kdpr05）
 
-在权限审计步骤中，拆解 kdpr05 先固定 深度 4 层；另并发 17 线程；并种子 30867 | 掩码 0x73FA；总线 I2S | 偏移 0x067A 再登记 评测任务集。 核对 D19-D005 kdpr05 的 帧缓冲对齐 结论：端口 :3000，且队列 56 项，且线程 PCM；频率分频 151、耗时 438 ms；另校验 0x6D4C。 针对「深化·跨平台核验：重构 diff 审查精准率」复核 性能基线：审查 kdpr05 给出 地址 0x08038444；另深度 10 层，同时总线 PWM，同时端口 /dev/ttyUSB1；并阈值 59 %，且重试 4 次，频率 138 MHz。
+在权限审计步骤中，拆解 kdpr05 先固定深度 4 层；另并发 17 线程；并种子 30867 | 掩码 0x73FA；总线 I2S | 偏移 0x067A 再登记评测任务集。核对 D19-D005 kdpr05 的帧缓冲对齐结论：端口 :3000，且队列 56 项，且线程 PCM；频率分频 151、耗时 438 ms；另校验 0x6D4C。针对「深化·跨平台核验：重构 diff 审查精准率」复核性能基线：审查 kdpr05 给出地址 0x08038444；另深度 10 层，同时总线 PWM，同时端口 /dev/ttyUSB1；并阈值 59 %，且重试 4 次，频率 138 MHz。
 
-验收 kdpr05 记录 依赖版本 结果：缓冲 506 byte，同时总线 ADC，地址 0x200012B4；另误报率 19 %；漏报率 2 % / 行号 921 L，同时频率 148 Hz。 复核 D19-D005 的条目时，kdpr05 与 置信区间 交叉验证 缓冲 74 byte，行号 246 L；电压 35.5 V，依赖 5 项，同时覆盖率 86 % | 端口 spidev0.0，同时帧率 45 fps。 针对采样率场景，对照 kdpr05 复算 版本 v4.6.0；端口 /dev/ttyACM0；种子 66204，且行号 686 L。
+验收 kdpr05 记录依赖版本结果：缓冲 506 byte，同时总线 ADC，地址 0x200012B4；另误报率 19 %；漏报率 2 % / 行号 921 L，同时频率 148 Hz。复核 D19-D005 的条目时，kdpr05 与置信区间交叉验证缓冲 74 byte，行号 246 L；电压 35.5 V，依赖 5 项，同时覆盖率 86 % | 端口 spidev0.0，同时帧率 45 fps。针对采样率场景，对照 kdpr05 复算版本 v4.6.0；端口 /dev/ttyACM0；种子 66204，且行号 686 L。
 
-针对「深化·跨平台核验：重构 diff 审查精准率」复核 测试断言：口径 kdpr05 给出 超时 815 ms，行号 847 L | 端口 :3000 / 电压 28.5 V。 样例 kdpr05 把「深化·跨平台核验：重构 diff 审查精准率」的性能基线拆为可复算项，其中 帧率 44 fps；并误差 7 ppm，且总线 SPI；超时 1043 ms，且版本 v2.1.3 / 重试 2 次，行号 762 L。
+针对「深化·跨平台核验：重构 diff 审查精准率」复核测试断言：口径 kdpr05 给出超时 815 ms，行号 847 L | 端口 :3000 / 电压 28.5 V。样例 kdpr05 把「深化·跨平台核验：重构 diff 审查精准率」的性能基线拆为可复算项，其中帧率 44 fps；并误差 7 ppm，且总线 SPI；超时 1043 ms，且版本 v2.1.3 / 重试 2 次，行号 762 L。
 
 - 主题「深化·跨平台核验：重构 diff 审查精准率」属于评测与持续改进模块，记录号 D19-D005，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 37 条（D19-D005 / 样本 81 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「跨平台核验」角度复查基础主题「重构 diff 审查精准率」与证据链，样本 129 条（D19-D005 / 样本 98 / 阈值 59% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ print(current)
 
 ## 关联阅读（kdpr05）
 
-- R08 基础页：[r08-005-eval-review-diff-precision.md](r08-005-eval-review-diff-precision.md)
-- 同模块 R08 关联页（D19-N003）：[r08-003-eval-codemod-accuracy.md](r08-003-eval-codemod-accuracy.md)
+- 基础页：[r08-005-eval-review-diff-precision.md](r08-005-eval-review-diff-precision.md)
+- 同模块关联页（D19-N003）：[r08-003-eval-codemod-accuracy.md](r08-003-eval-codemod-accuracy.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kdpr05）
@@ -184,3 +182,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·评测与持续改进：回归逃逸率评测——安全边界与验收证据](./r08-deepen-004-eval-regression-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：多模态证据落地评测——评审关口与验收证据](./r08-deepen-006-eval-multimodal-grounding.md)

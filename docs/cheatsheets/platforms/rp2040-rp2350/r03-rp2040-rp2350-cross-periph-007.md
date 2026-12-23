@@ -1,18 +1,16 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：UART DMA 与 IDLE 断帧寄存器（RP2040 ↔ RP2350 · R03-007）"
-description: "RP2040 ↔ RP2350 外设/寄存器速查表：UART DMA 与 IDLE 断帧寄存器；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：UART DMA 与 IDLE 断帧寄存器（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 外设/寄存器速查表：UART DMA 与 IDLE 断帧寄存器；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/外设/寄存器"
   - "series/rp2040-rp2350-cross"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
 series: "rp2040-rp2350-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：UART DMA 与 IDLE 断帧寄存器（RP2040 ↔ RP2350 · R03-007）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：UART DMA 与 IDLE 断帧寄存器（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **UART DMA 与 IDLE 断帧寄存器｜控制与命令寄存器**：RP2040：UART_UARTLCR_H、RP2040：UART_UARTCR；先比对 RP2350：UART_UARTDR 的启停位、模式位与时钟使能；外接串口模块时 TX/RX 交叉、共地，3.3V 电平。
 4. **UART DMA 与 IDLE 断帧寄存器｜状态与错误标志**：RP2350：UART_UARTDR、RP2350：UART_UARTFR；RP2350：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **UART DMA 与 IDLE 断帧寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；接收用中断/轮询或 PIO 扩展；RP2040：GPIO6–GPIO9（SPI0 常用） 与 RP2040：GPIO10–GPIO13（SPI1） 的复用编号要在初始化前锁定。
-6. **UART DMA 与 IDLE 断帧寄存器｜中断/DMA/过滤器设置**：RP2350：UART_UARTIBRD、RP2350：UART_UARTFBRD 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；RP2040：uart_getc() 与 RP2040：uart_is_readable() 配合运用时注意缓冲生命周期与错误回调。
+6. **UART DMA 与 IDLE 断帧寄存器｜中断/DMA/过滤器设置**：RP2350：UART_UARTIBRD、RP2350：UART_UARTFBRD 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；RP2040：uart_getc 与 RP2040：uart_is_readable 配合运用时注意缓冲生命周期与错误回调。
 7. **UART DMA 与 IDLE 断帧寄存器｜四类总线寄存器交叉比对**：同页还需比对 I2C：RP2040：I2C_IC_ENABLE；SPI：RP2350：SPI_SSPDR；CAN：RP2040：CANCTRL；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **UART DMA 与 IDLE 断帧寄存器｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 RP2350：UART_UARTDR 与 RP2350：UART_UARTIBRD 查明写入生效。
 9. **UART DMA 与 IDLE 断帧寄存器｜寄存器读回与排错**：用调试器或 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 读回关键寄存器；RP2350：波特率误差（uart_set_baudrate 运用 48 MHz 外设时钟计算） 是「UART DMA 与 IDLE 断帧寄存器」高发故障；对照 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的复位值与勘误表排查。
@@ -60,14 +58,14 @@ sources:
 | RP2040：UART_UARTCR | 状态/错误标志（UART DMA 与 IDLE 断帧寄存器） | 外接串口模块时 TX/RX 交叉、共地，3.3V 电平 | 先时钟/复位再配置；查 RP2350：UART_UARTDR 与 RP2350：波特率误差（uart_set_baudrate 使用 48 MHz 外设时钟计算） |
 | RP2350：UART_UARTDR | 数据/FIFO 寄存器（UART DMA 与 IDLE 断帧寄存器） | 接收用中断/轮询或 PIO 扩展 | 先时钟/复位再配置；查 RP2350：UART_UARTFR 与 RP2350：TX/RX 未交叉或未共地导致无日志/乱码 |
 | RP2350：UART_UARTFR | 时钟/引脚复用配置（UART DMA 与 IDLE 断帧寄存器） | RP2040：pico-sdk 默认 UART0 通过 USB CDC 输出日志时需保留 stdio USB | 先时钟/复位再配置；查 RP2350：UART_UARTIBRD 与 RP2350：UART0 默认用于 BOOTSEL/日志，外设优先 UART1 |
-| RP2350：UART_UARTIBRD | 中断/DMA/过滤器（UART DMA 与 IDLE 断帧寄存器） | 外接串口模块时 TX/RX 交叉、共地，3.3V 电平 | 先时钟/复位再配置；查 RP2350：UART_UARTFBRD 与 RP2040：uart_init() 前未设置 GPIO_FUNC_UART 导致引脚无输出 |
+| RP2350：UART_UARTIBRD | 中断/DMA/过滤器（UART DMA 与 IDLE 断帧寄存器） | 外接串口模块时 TX/RX 交叉、共地，3.3V 电平 | 先时钟/复位再配置；查 RP2350：UART_UARTFBRD 与 RP2040：uart_init 前未设置 GPIO_FUNC_UART 导致引脚无输出 |
 
 ## 命令 / 代码片段
 
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-007
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: UART DMA 与 IDLE 断帧寄存器 | 适用: RP2040 ↔ RP2350 | TX=GPIO0 RX=GPIO1
 #include "pico/stdlib.h"
 #include "hardware/uart.h"
@@ -83,7 +81,7 @@ void r03_uart_tx(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · R03-007
+// pico-sdk 2.1.x · RP2350 · 
 // 主题: UART DMA 与 IDLE 断帧寄存器 | 适用: RP2040 ↔ RP2350 | TX=GPIO0 RX=GPIO1
 #include "pico/stdlib.h"
 #include "hardware/uart.h"
@@ -98,7 +96,7 @@ void r03_uart_tx(void) {
 
 ## 使用与核验建议
 
-本篇面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「UART DMA 与 IDLE 断帧寄存器」场景，先锁定焦点资源 RP2350：UART_UARTDR 与 RP2350：UART_UARTIBRD，再用对照表规划引脚/电平/寄存器/命令。 本表为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「UART DMA 与 IDLE 断帧寄存器」场景，先锁定焦点资源 RP2350：UART_UARTDR 与 RP2350：UART_UARTIBRD，再用对照表规划引脚/电平/寄存器/命令。本表为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -112,54 +110,54 @@ void r03_uart_tx(void) {
 
 - 本页为跨平台对照，涉及 RP2040 与 RP2350；迁移前先复核本篇「UART DMA 与 IDLE 断帧寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「UART DMA 与 IDLE 断帧寄存器」在 RP2350：UART_UARTDR 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 的输出，并复核 `RP2350：UART_UARTCR` 的读回值。
-- 任务 B：以 RP2350：UART_UARTIBRD 作交叉查验，对照 `RP2040：UART_UARTDR` 与 `RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）` 查验波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 RP2350：UART_UARTIBRD 作交叉查验，对照 `RP2040：UART_UARTDR` 与 `RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：波特率误差（uart_set_baudrate 运用 48 MHz 外设时钟计算）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: UART DMA 与 IDLE 断帧寄存器 | 总线: UART | 焦点: RP2350：UART_UARTDR
 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）；RP2350：HSTX 数字视频输出（GPIO12–19 复用，按板级） | RP2350：UART_UARTDR / RP2350：UART_UARTIBRD 复用与电平核对 | R03-007-P915 |
-| 寄存器与标志 | RP2040：UART_UARTFR / RP2040：UART_UARTFBRD | 示例地址 0x5A；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R03-007-R715 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T588 |
-| 错误注入与恢复 | RP2040：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节 | 轮询超时 29 ms；清标志后重试并记录波形 | R03-007-E414 |
-| 复核命令与证据 | `picotool load -x build/blink.uf2` | RP2040 ↔ RP2350；保留日志/抓包/寄存器读回 | R03-007-C437 |
+| 本页引脚组合 | RP2350：GPIO10–GPIO13（SPI1/HSTX 复用）；RP2350：HSTX 数字视频输出（GPIO12–19 复用，按板级） | RP2350：UART_UARTDR / RP2350：UART_UARTIBRD 复用与电平核对 | |
+| 寄存器与标志 | RP2040：UART_UARTFR / RP2040：UART_UARTFBRD | 示例地址 0x5A；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RP2040：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节 | 轮询超时 29 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `picotool load -x build/blink.uf2` | RP2040 ↔ RP2350；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） → RP2040：UART_UARTFR → RP2040：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节 → `picotool load -x build/blink.uf2`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-007-rp2040-rp2350-cross-uart-1505；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xAD 0xD6 0x84 0x30 41` | UART 回显/帧解析比对 | R03-007-V349 |
-| V2 | `3F 0D 0A 0x7D 0xE9 0x64 0x96 41` | UART 回显/帧解析比对 | R03-007-V516 |
-| V3 | `3F 0D 0A 0x4B 0x19 0xDE 0xB2 41` | UART 回显/帧解析比对 | R03-007-V164 |
-| V4 | `3F 0D 0A 0x42 0x54 0x33 0x42 41` | UART 回显/帧解析比对 | R03-007-V305 |
-| V5 | `3F 0D 0A 0x22 0xF1 0x8B 0x56 41` | UART 回显/帧解析比对 | R03-007-V747 |
-| V6 | `3F 0D 0A 0x7F 0x34 0xBC 0xE0 41` | UART 回显/帧解析比对 | R03-007-V516 |
-| V7 | `3F 0D 0A 0xB9 0x2C 0x92 0xC0 41` | UART 回显/帧解析比对 | R03-007-V490 |
-| V8 | `3F 0D 0A 0xCB 0xD5 0x3A 0x49 41` | UART 回显/帧解析比对 | R03-007-V995 |
+| V1 | `3F 0D 0A 0xAD 0xD6 0x84 0x30 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x7D 0xE9 0x64 0x96 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x4B 0x19 0xDE 0xB2 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x42 0x54 0x33 0x42 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x22 0xF1 0x8B 0x56 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x7F 0x34 0xBC 0xE0 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0xB9 0x2C 0x92 0xC0 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xCB 0xD5 0x3A 0x49 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x5A; SPEED=200000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=29
-echo 'R03-007 uart rp2040-rp2350-cross 555955'
+echo ' uart rp2040-rp2350-cross 555955'
 ```
 
 ## 来源与口径
@@ -178,5 +176,9 @@ echo 'R03-007 uart rp2040-rp2350-cross 555955'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-rp2040-rp2350-cross-periph-001.md)
-- [上一轮同类速查表 R02](./r02-rp2040-rp2350-cross-periph-007.md)
+- [相关速查表：（同系列同表型）](./r03-rp2040-rp2350-cross-periph-001.md)
+- [上一轮同类速查表](./r02-rp2040-rp2350-cross-periph-007.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：UART](./r03-rp2040-rp2350-cross-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 引脚映射速查表：I2C 总线电](./r03-rp2040-rp2350-cross-pinout-001.md)

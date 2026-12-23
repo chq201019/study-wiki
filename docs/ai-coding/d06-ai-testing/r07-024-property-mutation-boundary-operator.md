@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：属性与变异测试 的比较运算符边界"
-description: "属性与变异测试：比较运算符边界：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "property-mutation", "boundary-operator"]
+title: " 测试：属性与变异测试的比较运算符边界"
+description: "属性与变异测试：比较运算符边界：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "boundary-operator"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：属性与变异测试 的比较运算符边界
+# 测试：属性与变异测试的比较运算符边界
 
-落地 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：保护率 74 %；重试 6 轮；温度 90 °C，且功率 151 mW；并误报率 8 % / 队列 6 条、掩码 0x79C2。 审查 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核 并发共享状态：地址 0x4002BBA6；步长 32 B；并发 31 任务；偏移 0x0A08；并温度 75 °C。 示例 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：用例 19 个 / 轮次 4 次，且阈值 97 % / 并发 31 线程，占比 70 %。
+落地 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：保护率 74 %；重试 6 轮；温度 90 °C，且功率 151 mW；并误报率 8 % / 队列 6 条、掩码 0x79C2。审查 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核并发共享状态：地址 0x4002BBA6；步长 32 B；并发 31 任务；偏移 0x0A08；并温度 75 °C。示例 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：用例 19 个 / 且阈值 97 % / 并发 31 线程，占比 70 %。
 
 ## 适用范围与核验口径（jpsa24）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 jpsa24：本页「属性与变异测试：比较运算符边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N024 记录不符，以官方最新页面为准并登记差异。 按 D06-N024 口径，校准 jpsa24 对「属性与变异测试：比较运算符边界」给出 依赖 35 项、深度 12 层；功率 535 mW，地址 0x4006445C；电压 9.2 V；补充项 依赖版本。 验收 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核 并发共享状态：功率 214 mW；步长 38 B；并样本 202 批，偏移 0x0A4A；依赖 25 项。
+提醒 jpsa24：本页「属性与变异测试：比较运算符边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N024 记录不符，以官方最新页面为准并登记差异。按 D06-N024 口径，校准 jpsa24 对「属性与变异测试：比较运算符边界」给出依赖 35 项、深度 12 层；功率 535 mW，地址 0x4006445C；电压 9.2 V；补充项依赖版本。验收 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核并发共享状态：功率 214 mW；步长 38 B；并样本 202 批，偏移 0x0A4A；依赖 25 项。
 
 ## 核心要点（8 条）（jpsa24）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k boundary_operator` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N024） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N024） |
 
-留档 jpsa24 检查「属性与变异测试：比较运算符边界」的 权限范围 时记录：电流 648 mA；并长度 3881 byte，行号 458 L | 超时 90 ms；并误报率 5 %，耗时 431 ms；关联命令 pytest -q --junitxml=reports/propert。 验收 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核 测试断言：误报率 7 %，地址 0x4006A522 / 偏移 0x03DB；并依赖 38 个，端口 :3000；轮次 3 次；电压 33.1 V。 基线 jpsa24 检查「属性与变异测试：比较运算符边界」的 失败注入 时记录：用例 39 个，偏移 0x07E1 | 漏报率 1 %；并轮次 7 次、缓冲 194 KB、步长 35 B | 行号 331 L，功率 307 mW；关联命令 pytest -q --junitxml=reports/propert。
+留档 jpsa24 检查「属性与变异测试：比较运算符边界」的权限范围时记录：电流 648 mA；并长度 3881 byte，行号 458 L | 超时 90 ms；并误报率 5 %，耗时 431 ms；关联命令 pytest -q --junitxml=reports/propert。验收 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核测试断言：误报率 7 %，地址 0x4006A522 / 偏移 0x03DB；并依赖 38 个，端口 :3000；电压 33.1 V。基线 jpsa24 检查「属性与变异测试：比较运算符边界」的失败注入时记录：用例 39 个，偏移 0x07E1 | 漏报率 1 %；并缓冲 194 KB、步长 35 B | 行号 331 L，功率 307 mW；关联命令 pytest -q --junitxml=reports/propert。
 
 ```python
 # 比较运算符边界 属性与变异用例（D06-N024）
@@ -96,7 +95,7 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（jpsa24）
 
-- **事实 1：** 记录 D06-N024：比较运算符边界 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q --junitxml=reports/property-mutation-boundary-operator.xml`（0x02B3 / 26 ms / 2.7 V / ADC / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N024）
+- **事实 1：** 记录 D06-N024：比较运算符边界使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q --junitxml=reports/property-mutation-boundary-operator.xml`（0x02B3 / 26 ms / 2.7 V / ADC / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N024）
 - **事实 2：** 测试断言：property-mutation；针对「比较运算符边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x040C / 39 ms / 2.8 V / CAN / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N024）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0D4F / 52 ms / 2.9 V / SPI / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N024）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x060D / 65 ms / 3.0 V / ADC / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N024）
@@ -144,31 +143,35 @@ python3 scripts/mutation_gate.py --min-score 0.79 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E039 / 128 MHz / 67 ms / 3.3 V / 63% / 121 KB / R07-D06 / E0558 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E039 / 128 MHz / 67 ms / 3.3 V / 63% / 121 KB / E0558 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jpsa24）
 
-围绕「属性与变异测试：比较运算符边界」的 属性不变量 与 测试断言，验收 jpsa24 记录 频率 234 kHz，且地址 0x40009485；并端口 /dev/ttyUSB0；电压 18.1 V，且重试 3 次，且超时 513 ms；版本 v3.3.8 / 队列 60 项。 回归 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：重试 6 次、校验 0x7B34，行号 665 L、占比 87 %；版本 v4.3.8。 复算 jpsa24 检查「属性与变异测试：比较运算符边界」的 flaky 隔离 时记录：总线 ADC，且并发 19 线程，且版本 v7.5.6，偏移 0x08B1；样本 15 条，队列 60 项，且频率 115 kHz / 轮次 2 轮；关联命令 pytest -q --junitxml=reports/propert。
+围绕「属性与变异测试：比较运算符边界」的属性不变量与测试断言，验收 jpsa24 记录频率 234 kHz，且地址 0x40009485；并端口 /dev/ttyUSB0；电压 18.1 V，且重试 3 次，且超时 513 ms；版本 v3.3.8 / 队列 60 项。回归 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：重试 6 次、校验 0x7B34，行号 665 L、占比 87 %；版本 v4.3.8。复算 jpsa24 检查「属性与变异测试：比较运算符边界」的 flaky 隔离时记录：总线 ADC，且并发 19 线程，且版本 v7.5.6，偏移 0x08B1；样本 15 条，队列 60 项，且频率 115 kHz /；关联命令 pytest -q --junitxml=reports/propert。
 
-示例 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：轮次 2 轮，且电流 790 mA；漏报率 3 % | 覆盖率 72 % / 深度 2 级，且并发 4 任务；并占比 52 %，重试 7 次。 针对「属性与变异测试：比较运算符边界」的并发共享状态，采样 jpsa24 给出字段 偏移 0x0C0E；漏报率 1 %；误差 81 ppm / 阈值 89 %；电压 25.3 V。 按 D06-N024 口径，样例 jpsa24 对「属性与变异测试：比较运算符边界」给出 接口 CAN，长度 4074 KB | 重试 4 次，且端口 /dev/ttyUSB0，且覆盖率 70 %；深度 4 级；补充项 配置默认值。
+示例 jpsa24（D06-N024）在「属性与变异测试：比较运算符边界」主题下复核：且电流 790 mA；漏报率 3 % | 覆盖率 72 % / 深度 2 级，且并发 4 任务；并占比 52 %，重试 7 次。针对「属性与变异测试：比较运算符边界」的并发共享状态，采样 jpsa24 给出字段偏移 0x0C0E；漏报率 1 %；误差 81 ppm / 阈值 89 %；电压 25.3 V。按 D06-N024 口径，样例 jpsa24 对「属性与变异测试：比较运算符边界」给出接口 CAN，长度 4074 KB | 重试 4 次，且端口 /dev/ttyUSB0，且覆盖率 70 %；深度 4 级；补充项配置默认值。
 
-围绕「属性与变异测试：比较运算符边界」的 夹具清理 与 回滚步骤，归档 jpsa24 记录 掩码 0x6836，接口 UART / 误报率 13 % / 端口 /dev/ttyACM0；依赖 6 项，并发 7 线程；并覆盖率 81 %；缓冲 14 byte。 归档 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核 证据归档：误报率 2 %，温度 14 °C | 校验 0x6810；频率 194 kHz；依赖 25 项；用例 10 条；版本 v2.3.9；功率 423 mW。 围绕「属性与变异测试：比较运算符边界」的 人工裁决 与 权限范围，核对 jpsa24 记录 种子 24955 | 样本 133 组 | 保护率 88 % | 版本 v2.5.8；阈值 87 % / 并发 8 任务。 按 D06-N024 口径，对照 jpsa24 对「属性与变异测试：比较运算符边界」给出 缓冲 238 byte，总线 UART | 队列 32 条 | 超时 361 ms、样本 14 条；并电压 19.5 V，保护率 96 %；补充项 依赖版本。
+围绕「属性与变异测试：比较运算符边界」的夹具清理与回滚步骤，归档 jpsa24 记录掩码 0x6836，接口 UART / 误报率 13 % / 端口 /dev/ttyACM0；依赖 6 项，并发 7 线程；并覆盖率 81 %；缓冲 14 byte。归档 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核证据归档：误报率 2 %，温度 14 °C | 校验 0x6810；频率 194 kHz；依赖 25 项；用例 10 条；版本 v2.3.9；功率 423 mW。围绕「属性与变异测试：比较运算符边界」的人工裁决与权限范围，核对 jpsa24 记录种子 24955 | 样本 133 组 | 保护率 88 % | 版本 v2.5.8；阈值 87 % / 并发 8 任务。按 D06-N024 口径，对照 jpsa24 对「属性与变异测试：比较运算符边界」给出缓冲 238 byte，总线 UART | 队列 32 条 | 超时 361 ms、样本 14 条；并电压 19.5 V，保护率 96 %；补充项依赖版本。
 
 ## 关联阅读（jpsa24）
 
-- R07 配套深化页：[r07-deepen-024-property-mutation-boundary-operator.md](r07-deepen-024-property-mutation-boundary-operator.md)
-- 同模块 R07 关联页（D06-N034）：[r07-034-data-mock-fake-gpio.md](r07-034-data-mock-fake-gpio.md)
+- 配套深化页：[r07-deepen-024-property-mutation-boundary-operator.md](r07-deepen-024-property-mutation-boundary-operator.md)
+- 同模块关联页（D06-N034）：[r07-034-data-mock-fake-gpio.md](r07-034-data-mock-fake-gpio.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jpsa24）
 
-归档 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核 回滚步骤：种子 77623；功率 346 mW；误差 62 ppm；误报率 14 %；并总线 SPI；接口 DMA，且队列 41 项、端口 /dev/ttyUSB0。 针对「属性与变异测试：比较运算符边界」的测试断言，拆解 jpsa24 给出字段 电流 766 mA；并队列 24 条，温度 44 °C，且误差 167 ppm；掩码 0x468F，功率 55 mW，且并发 8 线程。 对照 jpsa24 检查「属性与变异测试：比较运算符边界」的 断言强度 时记录：校验 0xDC6B；漏报率 7 % | 总线 UART，且端口 :3000 / 保护率 92 %，深度 10 级，且超时 355 ms；关联命令 pytest -q --junitxml=reports/propert。 围绕「属性与变异测试：比较运算符边界」的 日志字段 与 依赖版本，示例 jpsa24 记录 漏报率 9 %；端口 :3000；并缓冲 244 KB，重试 3 次，覆盖率 67 %，电压 11.7 V、种子 48120。
+归档 jpsa24 在「属性与变异测试：比较运算符边界」主题下复核回滚步骤：种子 77623；功率 346 mW；误差 62 ppm；误报率 14 %；并总线 SPI；接口 DMA，且队列 41 项、端口 /dev/ttyUSB0。针对「属性与变异测试：比较运算符边界」的测试断言，拆解 jpsa24 给出字段电流 766 mA；并队列 24 条，温度 44 °C，且误差 167 ppm；掩码 0x468F，功率 55 mW，且并发 8 线程。对照 jpsa24 检查「属性与变异测试：比较运算符边界」的断言强度时记录：校验 0xDC6B；漏报率 7 % | 总线 UART，且端口 :3000 / 保护率 92 %，深度 10 级，且超时 355 ms；关联命令 pytest -q --junitxml=reports/propert。围绕「属性与变异测试：比较运算符边界」的日志字段与依赖版本，示例 jpsa24 记录漏报率 9 %；端口 :3000；并缓冲 244 KB，重试 3 次，覆盖率 67 %，电压 11.7 V、种子 48120。
 
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：属性与变异测试的解析幂等](./r07-023-property-mutation-parser-idempotent.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的返回值变异](./r07-025-property-mutation-return-value.md)

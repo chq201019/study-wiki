@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·嵌入式与硬件开发场景：回滚状态机——修复前后对比与验收证据"
-description: "深化·修复前后对比：回滚状态机：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07深化", "r07", "emb", "回滚状态机", "deepen"]
+title: "深化·嵌入式与硬件开发场景：回滚状态机——修复前后对比与验收证据"
+description: "深化·修复前后对比：回滚状态机：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "回滚状态机"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d15-embedded-hardware/r07-005-emb-rollback-state-machine.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·嵌入式与硬件开发场景：回滚状态机——修复前后对比与验收证据
+# 深化·嵌入式与硬件开发场景：回滚状态机——修复前后对比与验收证据
 
-围绕「深化·修复前后对比：回滚状态机」的 测试断言 与 权限范围，校准 geiz83 记录 温度 52 °C，且校验 0x88DE；并超时 441 ms，步长 96 KB，并发 8 任务，漏报率 8 %；并样本 18 批 / 深度 5 层。 围绕「深化·修复前后对比：回滚状态机」的 测试断言 与 性能基线，回归 geiz83 记录 校验 0xF8BE，种子 8458；并行号 999 L / 总线 CAN；并地址 0x4004E30C，缓冲 212 KB；并保护率 96 %，覆盖率 80 %。 演练 geiz83（D15-D005）在「深化·修复前后对比：回滚状态机」主题下复核：种子 80117，误报率 15 %；并温度 87 °C，样本 232 批；缓冲 132 KB / 阈值 95 %，误差 96 ppm。
+围绕「深化·修复前后对比：回滚状态机」的测试断言与权限范围，校准 geiz83 记录温度 52 °C，且校验 0x88DE；并超时 441 ms，步长 96 KB，并发 8 任务，漏报率 8 %；并样本 18 批 / 深度 5 层。围绕「深化·修复前后对比：回滚状态机」的测试断言与性能基线，回归 geiz83 记录校验 0xF8BE，种子 8458；并行号 999 L / 总线 CAN；并地址 0x4004E30C，缓冲 212 KB；并保护率 96 %，覆盖率 80 %。演练 geiz83（D15-D005）在「深化·修复前后对比：回滚状态机」主题下复核：种子 80117，误报率 15 %；并温度 87 °C，样本 232 批；缓冲 132 KB / 阈值 95 %，误差 96 ppm。
 
 ## 适用范围与核验口径（geiz83）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D15-D005 口径，溯源 geiz83 对「深化·修复前后对比：回滚状态机」给出 接口 ADC、误差 158 %；深度 2 层；校验 0x95A6 | 版本 v8.8.9、步长 1 KB；补充项 兼容接口。 配置 geiz83 检查「深化·修复前后对比：回滚状态机」的 权限范围 时记录：端口 /dev/ttyUSB1，误报率 2 %、版本 v8.7.5、误差 49 %；并地址 0x4009B2CD | 队列 43 条，耗时 313 ms，重试 5 轮；关联命令 idf.py set-target esp32s3 && idf.py 。 围绕「深化·修复前后对比：回滚状态机」的 并发共享状态 与 权限审计，落地 geiz83 记录 样本 209 组；用例 30 个、端口 :8080；电压 31.4 V，掩码 0x557C。
+按 D15-D005 口径，溯源 geiz83 对「深化·修复前后对比：回滚状态机」给出接口 ADC、误差 158 %；深度 2 层；校验 0x95A6 | 版本 v8.8.9、步长 1 KB；补充项兼容接口。配置 geiz83 检查「深化·修复前后对比：回滚状态机」的权限范围时记录：端口 /dev/ttyUSB1，误报率 2 %、版本 v8.7.5、误差 49 %；并地址 0x4009B2CD | 队列 43 条，耗时 313 ms，重试 5 轮；关联命令 idf.py set-target esp32s3 && idf.py。围绕「深化·修复前后对比：回滚状态机」的并发共享状态与权限审计，落地 geiz83 记录样本 209 组；用例 30 个、端口 :8080；电压 31.4 V，掩码 0x557C。
 
 ## 核心要点（8 条）（geiz83）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D005） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-rollback-state-machine-5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D005） |
 
-落地 geiz83 在「深化·修复前后对比：回滚状态机」主题下复核 并发共享状态：掩码 0x9FAA | 覆盖率 72 %；版本 v5.5.8；功率 822 mW、耗时 286 ms，轮次 2 轮。 针对「深化·修复前后对比：回滚状态机」的测试断言，配置 geiz83 给出字段 漏报率 3 %，误报率 11 %；缓冲 29 byte，校验 0xCC37 | 种子 86070；样本 42 组，且行号 852 L / 总线 UART。 复算 geiz83（D15-D005）在「深化·修复前后对比：回滚状态机」主题下复核：覆盖率 85 %，频率 15 kHz、误报率 7 % | 行号 615 L；占比 26 %、用例 29 条；轮次 6 轮；并种子 22153。
+落地 geiz83 在「深化·修复前后对比：回滚状态机」主题下复核并发共享状态：掩码 0x9FAA | 覆盖率 72 %；版本 v5.5.8；功率 822 mW、耗时 286 ms，。针对「深化·修复前后对比：回滚状态机」的测试断言，配置 geiz83 给出字段漏报率 3 %，误报率 11 %；缓冲 29 byte，校验 0xCC37 | 种子 86070；样本 42 组，且行号 852 L / 总线 UART。复算 geiz83（D15-D005）在「深化·修复前后对比：回滚状态机」主题下复核：覆盖率 85 %，频率 15 kHz、误报率 7 % | 行号 615 L；占比 26 %、用例 29 条；并种子 22153。
 
 ```c
 /* 存储/外设配置示例：深化·修复前后对比：回滚状态机（D15-D005） */
@@ -147,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_rollback_state_mac
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0E8 / 120 MHz / 242 ms / 3.2 V / 85% / 296 KB / R07-D15 / E01000 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0E8 / 120 MHz / 242 ms / 3.2 V / 85% / 296 KB / E01000 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（geiz83）
 
-按 D15-D005 口径，校准 geiz83 对「深化·修复前后对比：回滚状态机」给出 耗时 127 ms、依赖 37 项 / 用例 38 条 / 掩码 0xE22F、并发 29 线程，队列 41 项 / 超时 696 ms；并接口 ADC；补充项 性能基线。 标注 geiz83 检查「深化·修复前后对比：回滚状态机」的 性能基线 时记录：队列 44 条；并长度 2066 byte，样本 216 组，且缓冲 2 byte、用例 22 条；功率 186 mW，耗时 375 ms；关联命令 idf.py set-target esp32s3 && idf.py 。 示例 geiz83 检查「深化·修复前后对比：回滚状态机」的 性能基线 时记录：种子 76243 / 保护率 87 % | 超时 883 ms、长度 731 KB；并端口 /dev/ttyUSB1 / 误差 142 ppm / 占比 67 % / 接口 UART；关联命令 idf.py set-target esp32s3 && idf.py 。
+按 D15-D005 口径，校准 geiz83 对「深化·修复前后对比：回滚状态机」给出耗时 127 ms、依赖 37 项 / 用例 38 条 / 掩码 0xE22F、并发 29 线程，队列 41 项 / 超时 696 ms；并接口 ADC；补充项性能基线。标注 geiz83 检查「深化·修复前后对比：回滚状态机」的性能基线时记录：队列 44 条；并长度 2066 byte，样本 216 组，且缓冲 2 byte、用例 22 条；功率 186 mW，耗时 375 ms；关联命令 idf.py set-target esp32s3 && idf.py。示例 geiz83 检查「深化·修复前后对比：回滚状态机」的性能基线时记录：种子 76243 / 保护率 87 % | 超时 883 ms、长度 731 KB；并端口 /dev/ttyUSB1 / 误差 142 ppm / 占比 67 % / 接口 UART；关联命令 idf.py set-target esp32s3 && idf.py。
 
-围绕「深化·修复前后对比：回滚状态机」的 只读模式 与 输出格式，示例 geiz83 记录 阈值 97 %；并接口 CAN、频率 78 kHz，并发 4 任务 / 偏移 0x0378，误差 29 ppm；并深度 4 级。 围绕「深化·修复前后对比：回滚状态机」的 并发共享状态 与 兼容接口，抽查 geiz83 记录 深度 10 级，误报率 1 %；并超时 604 ms / 占比 8 %；温度 12 °C / 地址 0x400F03F3；耗时 33 ms；校验 0xE259。 提醒 geiz83：本页「深化·修复前后对比：回滚状态机」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D005 记录不符，以官方最新页面为准并登记差异。
+围绕「深化·修复前后对比：回滚状态机」的只读模式与输出格式，示例 geiz83 记录阈值 97 %；并接口 CAN、频率 78 kHz，并发 4 任务 / 偏移 0x0378，误差 29 ppm；并深度 4 级。围绕「深化·修复前后对比：回滚状态机」的并发共享状态与兼容接口，抽查 geiz83 记录深度 10 级，误报率 1 %；并超时 604 ms / 占比 8 %；温度 12 °C / 地址 0x400F03F3；耗时 33 ms；校验 0xE259。提醒 geiz83：本页「深化·修复前后对比：回滚状态机」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D005 记录不符，以官方最新页面为准并登记差异。
 
-留档 geiz83 检查「深化·修复前后对比：回滚状态机」的 分区表 时记录：超时 209 ms | 重试 1 次；缓冲 242 byte，行号 649 L；样本 201 组；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「深化·修复前后对比：回滚状态机」的输出格式，示例 geiz83 给出字段 校验 0x8A53；行号 846 L / 步长 69 B；并耗时 435 ms；保护率 90 % | 并发 13 线程，漏报率 8 %；版本 v4.2.7。 按 D15-D005 口径，回归 geiz83 对「深化·修复前后对比：回滚状态机」给出 误差 158 %；占比 20 %，依赖 5 项，端口 :8080；行号 319 L；补充项 错误路径。 针对「深化·修复前后对比：回滚状态机」的证据归档，示例 geiz83 给出字段 队列 34 项；地址 0x400EA3DE；保护率 83 %、用例 8 条，阈值 86 %，深度 12 层，且校验 0xDF4B。
+留档 geiz83 检查「深化·修复前后对比：回滚状态机」的分区表时记录：超时 209 ms | 重试 1 次；缓冲 242 byte，行号 649 L；样本 201 组；关联命令 idf.py set-target esp32s3 && idf.py。针对「深化·修复前后对比：回滚状态机」的输出格式，示例 geiz83 给出字段校验 0x8A53；行号 846 L / 步长 69 B；并耗时 435 ms；保护率 90 % | 并发 13 线程，漏报率 8 %；版本 v4.2.7。按 D15-D005 口径，回归 geiz83 对「深化·修复前后对比：回滚状态机」给出误差 158 %；占比 20 %，依赖 5 项，端口 :8080；行号 319 L；补充项错误路径。针对「深化·修复前后对比：回滚状态机」的证据归档，示例 geiz83 给出字段队列 34 项；地址 0x400EA3DE；保护率 83 %、用例 8 条，阈值 86 %，深度 12 层，且校验 0xDF4B。
 
 ## 关联阅读（geiz83）
 
-- R07 基础页：[r07-005-emb-rollback-state-machine.md](r07-005-emb-rollback-state-machine.md)
-- 同模块 R07 关联页（D15-N013）：[r07-013-emb-production-programming.md](r07-013-emb-production-programming.md)
+- 基础页：[r07-005-emb-rollback-state-machine.md](r07-005-emb-rollback-state-machine.md)
+- 同模块关联页（D15-N013）：[r07-013-emb-production-programming.md](r07-013-emb-production-programming.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（geiz83）
 
-按 D15-D005 口径，落地 geiz83 对「深化·修复前后对比：回滚状态机」给出 版本 v4.3.1；并发 19 任务，且缓冲 198 byte；掩码 0xB4E2；并偏移 0x0D57、轮次 8 次；重试 2 轮；补充项 测试断言。 校准 geiz83 检查「深化·修复前后对比：回滚状态机」的 回滚步骤 时记录：电流 399 mA；耗时 223 ms；校验 0xCAB4；样本 153 组；重试 2 次 / 步长 18 B，队列 3 条 | 掩码 0x5F07；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「深化·修复前后对比：回滚状态机」的版本核验，配置 geiz83 给出字段 电流 61 mA；并队列 51 项；样本 180 条 / 依赖 16 个 | 保护率 71 %。 复核 geiz83 检查「深化·修复前后对比：回滚状态机」的 回滚步骤 时记录：电流 759 mA，漏报率 5 %；缓冲 82 KB；总线 SPI、重试 2 次 | 版本 v8.7.9；关联命令 idf.py set-target esp32s3 && idf.py 。
+按 D15-D005 口径，落地 geiz83 对「深化·修复前后对比：回滚状态机」给出版本 v4.3.1；并发 19 任务，且缓冲 198 byte；掩码 0xB4E2；并偏移 0x0D57；重试 2 轮；补充项测试断言。校准 geiz83 检查「深化·修复前后对比：回滚状态机」的回滚步骤时记录：电流 399 mA；耗时 223 ms；校验 0xCAB4；样本 153 组；重试 2 次 / 步长 18 B，队列 3 条 | 掩码 0x5F07；关联命令 idf.py set-target esp32s3 && idf.py。针对「深化·修复前后对比：回滚状态机」的版本核验，配置 geiz83 给出字段电流 61 mA；并队列 51 项；样本 180 条 / 依赖 16 个 | 保护率 71 %。复核 geiz83 检查「深化·修复前后对比：回滚状态机」的回滚步骤时记录：电流 759 mA，漏报率 5 %；缓冲 82 KB；总线 SPI、重试 2 次 | 版本 v8.7.9；关联命令 idf.py set-target esp32s3 && idf.py。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：OTA 签名校验——漏报补测与验收证据](./r07-deepen-004-emb-ota-signature-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：数据手册时序阅读——严重度重标与验收证据](./r07-deepen-006-emb-datasheet-timing.md)

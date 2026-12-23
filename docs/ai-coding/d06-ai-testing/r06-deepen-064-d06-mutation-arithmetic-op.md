@@ -1,12 +1,10 @@
 ---
-title: "深化：覆盖率与盲区治理·算术运算符 的 AI 生成测试审查与失败修复——忽略平台条件"
-description: "覆盖率与盲区治理·算术运算符 的测试审查与失败修复（忽略平台条件）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "coverage", "review", "failure-fix"]
+title: "深化：覆盖率与盲区治理·算术运算符的 AI 生成测试审查与失败修复——忽略平台条件"
+description: "覆盖率与盲区治理·算术运算符的测试审查与失败修复（忽略平台条件）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-064-d06-mutation-arithmetic-op.md"
 test_framework: "coverage.py / gcov / llvm-cov"
 test_command: "coverage run -m pytest && coverage report -m"
@@ -20,9 +18,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：覆盖率与盲区治理·算术运算符 的 AI 生成测试审查与失败修复——忽略平台条件
+# 覆盖率与盲区治理·算术运算符的 AI 生成测试审查与失败修复——忽略平台条件
 
-基线 qnal73：电压 2.8 V，超时 95 ms，重试 1 次，阈值 57 %。 对照 qnal73：校验 0x9013，电流 884 mA，接口 DMA，频率 489 kHz，掩码 0xBDC9；主题 覆盖率与盲区治理·算术运算符 的测试审查与失败修复忽略平台条件。 示例 qnal73：样本 97 组、重试 5 次、接口 CAN、掩码 0xAF98。
+基线 qnal73：电压 2.8 V，超时 95 ms，重试 1 次，阈值 57 %。对照 qnal73：校验 0x9013，电流 884 mA，接口 DMA，频率 489 kHz，掩码 0xBDC9；主题覆盖率与盲区治理·算术运算符的测试审查与失败修复忽略平台条件。示例 qnal73：样本 97 组、重试 5 次、接口 CAN、掩码 0xAF98。
 
 ## 适用范围与核验口径（bjmrdt）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 qnal73：校验 0x9013；时钟 23 MHz；频率 578 kHz；超时 179 ms；温度 55 °C；接口 CAN。 核对 qnal73：阈值 60 %，频率 202 kHz，接口 ADC，重试 6 轮，总线 UART。 核对 qnal73：校验 0x9013；阈值 62 %；电流 312 mA；功率 455 mW。
+示例 qnal73：校验 0x9013；时钟 23 MHz；频率 578 kHz；超时 179 ms；温度 55 °C；接口 CAN。核对 qnal73：阈值 60 %，频率 202 kHz，接口 ADC，重试 6 轮，总线 UART。核对 qnal73：校验 0x9013；阈值 62 %；电流 312 mA；功率 455 mW。
 
 ## 核心要点（8 条）（bjmrdt）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-064） |
 | `pytest -q -k arithmetic_op --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-064） |
 
-归档 qnal73：超时 231 ms，温度 15 °C，时钟 150 MHz，总线 SPI，阈值 80 %。 复核 qnal73：样本 118 份；温度 73 °C；偏移 0x3AF6；电压 2.7 V；时钟 64 MHz。 口径 qnal73：步长 4 KB；频率 280 kHz；总线 I2C；时钟 170 MHz；样本 73 组；电流 148 mA。
+归档 qnal73：超时 231 ms，温度 15 °C，时钟 150 MHz，总线 SPI，阈值 80 %。复核 qnal73：样本 118 份；温度 73 °C；偏移 0x3AF6；电压 2.7 V；时钟 64 MHz。口径 qnal73：步长 4 KB；频率 280 kHz；总线 I2C；时钟 170 MHz；样本 73 组；电流 148 mA。
 
 ```python
 # AI 生成测试审查与修复（算术运算符，问题：忽略平台条件）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=83%, record=D06-deepen-064"
 
 ## 可核验事实清单（10 条）（bjmrdt）
 
-- **事实 1：** 记录 D06-deepen-064：算术运算符 使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0E98 / 130 ms / 2.8 V / CAN / E0182 / 核验日期：2026-12-17）（D06-deepen-064）
+- **事实 1：** 记录 D06-deepen-064：算术运算符使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0E98 / 130 ms / 2.8 V / CAN / E0182 / 核验日期：2026-12-17）（D06-deepen-064）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「算术运算符」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0F7B / 143 ms / 2.9 V / CAN / E0185 / 核验日期：2026-12-17）（D06-deepen-064）
 - **事实 3：** 失败模式：AI 生成测试出现「忽略平台条件」：总覆盖率 82% 但本次新增分支一行未测（0x0E57 / 156 ms / 3.0 V / PWM / E0188 / 核验日期：2026-12-17）（D06-deepen-064）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0B3F / 169 ms / 3.1 V / DMA / E0191 / 核验日期：2026-12-17）（D06-deepen-064）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=83%, record=D06-deepen-064"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0DD / 104 MHz / 231 ms / 3.4 V / 73% / 285 KB / R06-D06 / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0DD / 104 MHz / 231 ms / 3.4 V / 73% / 285 KB / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bjmrdt）
 
-基线 qnal73：超时 502 ms，时钟 73 MHz，步长 39 KB，总线 CAN。 跟踪 qnal73：电压 2.3 V；重试 2 轮；频率 298 kHz；样本 117 条；接口 SPI。 记录 qnal73：电压 2.5 V，超时 284 ms，重试 2 轮，偏移 0x2C7E；命令 coverage run -m pytest && coverage report -m。
+基线 qnal73：超时 502 ms，时钟 73 MHz，步长 39 KB，总线 CAN。跟踪 qnal73：电压 2.3 V；重试 2 轮；频率 298 kHz；样本 117 条；接口 SPI。记录 qnal73：电压 2.5 V，超时 284 ms，重试 2 轮，偏移 0x2C7E；命令 coverage run -m pytest && coverage report -m。
 
-基线 qnal73：总线 SPI；阈值 55 %；超时 52 ms；时钟 240 MHz；功率 582 mW；掩码 0xF9D1。 记录 qnal73：超时 557 ms；校验 0x3FAF；阈值 69 %；时钟 81 MHz。 验收 qnal73：电流 200 mA、功率 706 mW、偏移 0x3AF6、频率 93 kHz、掩码 0xBDC9。
+基线 qnal73：总线 SPI；阈值 55 %；超时 52 ms；时钟 240 MHz；功率 582 mW；掩码 0xF9D1。记录 qnal73：超时 557 ms；校验 0x3FAF；阈值 69 %；时钟 81 MHz。验收 qnal73：电流 200 mA、功率 706 mW、偏移 0x3AF6、频率 93 kHz、掩码 0xBDC9。
 
-基线 qnal73：时钟 94 MHz、接口 SPI、校验 0x315E、掩码 0xAF98、超时 256 ms、电压 3.3 V。 对照 qnal73：步长 5 B；样本 99 份；阈值 83 %；电流 402 mA。 示例 qnal73：超时 333 ms；样本 57 条；功率 868 mW；电流 136 mA；接口 GPIO。 记录 qnal73：校验 0x9013、电流 414 mA、电压 3.6 V、时钟 139 MHz、温度 48 °C、偏移 0x28A1。 归档 qnal73：频率 637 kHz；掩码 0x321B；超时 148 ms；步长 30 B；样本 105 组；时钟 187 MHz。
+基线 qnal73：时钟 94 MHz、接口 SPI、校验 0x315E、掩码 0xAF98、超时 256 ms、电压 3.3 V。对照 qnal73：步长 5 B；样本 99 份；阈值 83 %；电流 402 mA。示例 qnal73：超时 333 ms；样本 57 条；功率 868 mW；电流 136 mA；接口 GPIO。记录 qnal73：校验 0x9013、电流 414 mA、电压 3.6 V、时钟 139 MHz、温度 48 °C、偏移 0x28A1。归档 qnal73：频率 637 kHz；掩码 0x321B；超时 148 ms；步长 30 B；样本 105 组；时钟 187 MHz。
 
 ## 关联阅读（bjmrdt）
 
-- R06 基础页：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
-- 同模块 R06 关联页（D06-new-072）：[r06-072-d06-coverage-mcdc-condition.md](r06-072-d06-coverage-mcdc-condition.md)
+- 基础页：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
+- 同模块关联页（D06-new-072）：[r06-072-d06-coverage-mcdc-condition.md](r06-072-d06-coverage-mcdc-condition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bjmrdt）
 
-样例 qnal73：功率 168 mW；接口 GPIO；时钟 168 MHz；温度 69 °C；步长 18 KB；偏移 0x28A1。 对照 qnal73：步长 18 KB，接口 PWM，掩码 0x7737，频率 93 kHz，温度 37 °C。 示例 qnal73：超时 131 ms，频率 460 kHz，功率 812 mW，掩码 0xAF98，样本 16 份，电流 850 mA。 示例 qnal73：偏移 0xFA9D；总线 CAN；阈值 69 %；样本 72 条；步长 44 KB；掩码 0xF9D1。 提醒 qnal73：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·算术运算符 的测试审查与失败修复忽略平台条件」记录不符以官方最新页面为准。 核对 qnal73：记录 D06-deepen-064 的主题为「覆盖率与盲区治理·算术运算符 的测试审查与失败修复忽略平台条件」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
+样例 qnal73：功率 168 mW；接口 GPIO；时钟 168 MHz；温度 69 °C；步长 18 KB；偏移 0x28A1。对照 qnal73：步长 18 KB，接口 PWM，掩码 0x7737，频率 93 kHz，温度 37 °C。示例 qnal73：超时 131 ms，频率 460 kHz，功率 812 mW，掩码 0xAF98，样本 16 份，电流 850 mA。示例 qnal73：偏移 0xFA9D；总线 CAN；阈值 69 %；样本 72 条；步长 44 KB；掩码 0xF9D1。提醒 qnal73：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理·算术运算符的测试审查与失败修复忽略平台条件」记录不符以官方最新页面为准。核对 qnal73：记录 D06-deepen-064 的主题为「覆盖率与盲区治理·算术运算符的测试审查与失败修复忽略平台条件」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理·返回值替换的 AI 生成测试审查与失败修复——忽略异常](./r06-deepen-063-d06-mutation-return-value.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理·常量置零的 AI 生成测试审查与失败修复——忽略变更行](./r06-deepen-065-d06-mutation-constant-zero.md)

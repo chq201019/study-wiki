@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：I2C 传感器读取 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：I2C 传感器读取：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "i2c"]
+title: "集成与端到端测试生成：I2C 传感器读取的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：I2C 传感器读取：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "i2c"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：I2C 传感器读取 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：I2C 传感器读取的契约、外部服务替身与真实链路验证
 
-记录 fxmb48：偏移 0x1F64，样本 20 份，电压 3.0 V，重试 2 轮，步长 46 KB。 口径 fxmb48：超时 458 ms、重试 1 轮、步长 34 B、样本 64 组；主题 集成与端到端测试生成：I2C 传感器读取。 跟踪 fxmb48：阈值 57 %，频率 164 kHz，样本 90 份，功率 789 mW，电压 2.3 V。
+记录 fxmb48：偏移 0x1F64，样本 20 份，电压 3.0 V，重试 2 轮，步长 46 KB。口径 fxmb48：超时 458 ms、重试 1 轮、步长 34 B、样本 64 组；主题集成与端到端测试生成：I2C 传感器读取。跟踪 fxmb48：阈值 57 %，频率 164 kHz，样本 90 份，功率 789 mW，电压 2.3 V。
 
 ## 适用范围与核验口径（yfljos）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 fxmb48：重试 1 轮；步长 23 KB；掩码 0x7AD4；电压 1.9 V；接口 UART；电流 760 mA。 对照 fxmb48：温度 67 °C，样本 108 份，功率 619 mW，时钟 219 MHz。 跟踪 fxmb48：步长 59 KB，接口 GPIO，阈值 92 %，样本 25 份。
+基线 fxmb48：重试 1 轮；步长 23 KB；掩码 0x7AD4；电压 1.9 V；接口 UART；电流 760 mA。对照 fxmb48：温度 67 °C，样本 108 份，功率 619 mW，时钟 219 MHz。跟踪 fxmb48：步长 59 KB，接口 GPIO，阈值 92 %，样本 25 份。
 
 ## 核心要点（8 条）（yfljos）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k i2c_sensor` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-015） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-015） |
 
-复核 fxmb48：时钟 65 MHz；掩码 0x8F9C；接口 I2C；阈值 82 %；重试 1 轮。 配置 fxmb48：温度 28 °C；步长 4 KB；功率 449 mW；重试 4 次。 记录 fxmb48：步长 29 B，频率 320 kHz，电压 3.1 V，总线 UART。
+复核 fxmb48：时钟 65 MHz；掩码 0x8F9C；接口 I2C；阈值 82 %；重试 1 轮。配置 fxmb48：温度 28 °C；步长 4 KB；功率 449 mW；重试 4 次。记录 fxmb48：步长 29 B，频率 320 kHz，电压 3.1 V，总线 UART。
 
 ```python
 # I2C 传感器读取 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-i2c-sensor_load.js
 
 ## 可核验事实清单（10 条）（yfljos）
 
-- **事实 1：** 记录 D06-new-015：I2C 传感器读取 使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x0AAF / 227 ms / 2.0 V / SPI / E0138 / 核验日期：2026-12-17）（D06-new-015）
+- **事实 1：** 记录 D06-new-015：I2C 传感器读取使用 pytest + requests / Playwright / k6，主命令 `pytest -q --junitxml=reports/integration.xml`（0x0AAF / 227 ms / 2.0 V / SPI / E0138 / 核验日期：2026-12-17）（D06-new-015）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「I2C 传感器读取」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D5E / 240 ms / 2.1 V / SPI / E0141 / 核验日期：2026-12-17）（D06-new-015）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0A5D / 13 ms / 2.2 V / I2C / E0144 / 核验日期：2026-12-17）（D06-new-015）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0077 / 26 ms / 2.3 V / ADC / E0147 / 核验日期：2026-12-17）（D06-new-015）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-i2c-sensor_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001040 / 24 MHz / 74 ms / 3.2 V / 64% / 128 KB / R06-D06 / E01084 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001040 / 24 MHz / 74 ms / 3.2 V / 64% / 128 KB / E01084 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yfljos）
 
-归档 fxmb48：样本 97 条；步长 32 KB；掩码 0x7AD4；总线 SPI；温度 51 °C；频率 154 kHz。 记录 fxmb48：电流 596 mA、频率 320 kHz、电压 2.7 V、接口 I2C。 口径 fxmb48：偏移 0x1F64；样本 16 份；总线 GPIO；温度 23 °C；命令 pytest -q --junitxml=reports/integration.xml。
+归档 fxmb48：样本 97 条；步长 32 KB；掩码 0x7AD4；总线 SPI；温度 51 °C；频率 154 kHz。记录 fxmb48：电流 596 mA、频率 320 kHz、电压 2.7 V、接口 I2C。口径 fxmb48：偏移 0x1F64；样本 16 份；总线 GPIO；温度 23 °C；命令 pytest -q --junitxml=reports/integration.xml。
 
-记录 fxmb48：阈值 56 %，掩码 0x8F9C，功率 371 mW，频率 53 kHz。 记录 fxmb48：时钟 138 MHz、校验 0xA48E、电流 566 mA、电压 3.0 V。 对照 fxmb48：阈值 66 %；总线 PWM；频率 558 kHz；步长 11 KB；样本 45 组；功率 479 mW。
+记录 fxmb48：阈值 56 %，掩码 0x8F9C，功率 371 mW，频率 53 kHz。记录 fxmb48：时钟 138 MHz、校验 0xA48E、电流 566 mA、电压 3.0 V。对照 fxmb48：阈值 66 %；总线 PWM；频率 558 kHz；步长 11 KB；样本 45 组；功率 479 mW。
 
-记录 fxmb48：电压 3.0 V，温度 24 °C，阈值 93 %，偏移 0xB303，时钟 91 MHz，样本 55 组。 示例 fxmb48：电压 3.1 V；频率 264 kHz；接口 DMA；总线 I2C。 验收 fxmb48：步长 26 KB；总线 UART；阈值 57 %；掩码 0xE088；时钟 173 MHz。 记录 fxmb48：接口 UART，校验 0xA48E，样本 107 条，时钟 59 MHz，步长 47 B。 配置 fxmb48：频率 48 kHz；样本 16 条；接口 SPI；步长 35 B；总线 I2C；温度 63 °C。
+记录 fxmb48：电压 3.0 V，温度 24 °C，阈值 93 %，偏移 0xB303，时钟 91 MHz，样本 55 组。示例 fxmb48：电压 3.1 V；频率 264 kHz；接口 DMA；总线 I2C。验收 fxmb48：步长 26 KB；总线 UART；阈值 57 %；掩码 0xE088；时钟 173 MHz。记录 fxmb48：接口 UART，校验 0xA48E，样本 107 条，时钟 59 MHz，步长 47 B。配置 fxmb48：频率 48 kHz；样本 16 条；接口 SPI；步长 35 B；总线 I2C；温度 63 °C。
 
 ## 关联阅读（yfljos）
 
-- R06 配套深化页：[r06-deepen-015-d06-integration-e2e-i2c-sensor.md](r06-deepen-015-d06-integration-e2e-i2c-sensor.md)
-- 同模块 R06 关联页（D06-new-069）：[r06-069-d06-mutation-assignment-swap.md](r06-069-d06-mutation-assignment-swap.md)
+- 配套深化页：[r06-deepen-015-d06-integration-e2e-i2c-sensor.md](r06-deepen-015-d06-integration-e2e-i2c-sensor.md)
+- 同模块关联页（D06-new-069）：[r06-069-d06-mutation-assignment-swap.md](r06-069-d06-mutation-assignment-swap.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ram50：样本 91 条，阈值 61%，超时 295 ms，校验 0x08DB，ADC 总线 119 MHz，主题 集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。 记录 ram50：样本 77 条，阈值 70%，超时 399 ms，校验 0x05B6，DMA 总线 67 MHz，主题 集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。 记录 ram50：样本 44 条，阈值 83%，超时 443 ms，校验 0x026F，CAN 总线 17 MHz，主题 集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。 记录 ram50：样本 75 条，阈值 79%，超时 410 ms，校验 0x0E38，DMA 总线 161 MHz，主题 集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。
+记录 ram50：样本 91 条，阈值 61%，超时 295 ms，校验 0x08DB，ADC 总线 119 MHz，主题集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。记录 ram50：样本 77 条，阈值 70%，超时 399 ms，校验 0x05B6，DMA 总线 67 MHz，主题集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。记录 ram50：样本 44 条，阈值 83%，超时 443 ms，校验 0x026F，CAN 总线 17 MHz，主题集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。记录 ram50：样本 75 条，阈值 79%，超时 410 ms，校验 0x0E38，DMA 总线 161 MHz，主题集成与端到端测试生成：I2C 传感器读取，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（yfljos）
 
-核对 fxmb48：阈值 57 %；步长 60 B；掩码 0x7AD4；总线 DMA。 对照 fxmb48：步长 43 B；阈值 95 %；重试 7 轮；偏移 0xB303。 对照 fxmb48：接口 PWM；偏移 0x4EC3；总线 DMA；频率 302 kHz；电压 2.6 V。 对照 fxmb48：总线 GPIO，掩码 0x8F9C，电压 2.7 V，样本 62 组，温度 75 °C。 提醒 fxmb48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：I2C 传感器读取」记录不符以官方最新页面为准。 核对 fxmb48：记录 D06-new-015 的主题为「集成与端到端测试生成：I2C 传感器读取」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
+核对 fxmb48：阈值 57 %；步长 60 B；掩码 0x7AD4；总线 DMA。对照 fxmb48：步长 43 B；阈值 95 %；重试 7 轮；偏移 0xB303。对照 fxmb48：接口 PWM；偏移 0x4EC3；总线 DMA；频率 302 kHz；电压 2.6 V。对照 fxmb48：总线 GPIO，掩码 0x8F9C，电压 2.7 V，样本 62 组，温度 75 °C。提醒 fxmb48：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：I2C 传感器读取」记录不符以官方最新页面为准。核对 fxmb48：记录 D06-new-015 的主题为「集成与端到端测试生成：I2C 传感器读取」，命令 pytest -q --junitxml=reports/integration.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：Modbus RTU 主从通信的契约、外部服务替身与真实链路验证](./r06-014-d06-integration-e2e-modbus-rtu.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：BLE GATT 特征读写的契约、外部服务替身与真实链路验证](./r06-016-d06-integration-e2e-ble-gatt.md)

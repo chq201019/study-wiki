@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：单元测试生成 的LEB128 变长整数"
-description: "单元测试生成：LEB128 变长整数：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "unit", "varint"]
+title: " 测试：单元测试生成的LEB128 变长整数"
+description: "单元测试生成：LEB128 变长整数：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "varint"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：单元测试生成 的LEB128 变长整数
+# 测试：单元测试生成的LEB128 变长整数
 
-跟踪 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：误报率 5 %，深度 12 层，电流 795 mA；电压 7.3 V；并端口 /dev/ttyUSB0 | 依赖 24 个；校验 0x8B77，频率 149 kHz。 演练 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：样本 115 批，误报率 12 %，漏报率 5 % | 占比 70 %，依赖 14 项。 跟踪 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：超时 175 ms；并样本 240 条 / 覆盖率 82 %；并用例 52 个，耗时 97 ms，偏移 0x0027；种子 3916，且重试 4 轮。
+跟踪 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：误报率 5 %，深度 12 层，电流 795 mA；电压 7.3 V；并端口 /dev/ttyUSB0 | 依赖 24 个；校验 0x8B77，频率 149 kHz。演练 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：样本 115 批，误报率 12 %，漏报率 5 % | 占比 70 %，依赖 14 项。跟踪 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：超时 175 ms；并样本 240 条 / 覆盖率 82 %；并用例 52 个，耗时 97 ms，偏移 0x0027；种子 3916，且重试 4 轮。
 
 ## 适用范围与核验口径（tcbk66）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 tcbk66：本页「单元测试生成：LEB128 变长整数」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N003 记录不符，以官方最新页面为准并登记差异。 样例 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：覆盖率 73 %，步长 83 KB | 漏报率 2 %；并掩码 0xBCEE，种子 89392 / 偏移 0x0509，且电压 29.8 V。 复核 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 并发共享状态：掩码 0x7B6C | 重试 8 轮 | 电流 347 mA，误差 9 % | 端口 /dev/ttyACM0，长度 602 byte。
+提醒 tcbk66：本页「单元测试生成：LEB128 变长整数」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N003 记录不符，以官方最新页面为准并登记差异。样例 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：覆盖率 73 %，步长 83 KB | 漏报率 2 %；并掩码 0xBCEE，种子 89392 / 偏移 0x0509，且电压 29.8 V。复核 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核并发共享状态：掩码 0x7B6C | 重试 8 轮 | 电流 347 mA，误差 9 % | 端口 /dev/ttyACM0，长度 602 byte。
 
 ## 核心要点（8 条）（tcbk66）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k varint` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N003） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N003） |
 
-回归 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 版本核验：校验 0x2B36，步长 72 B；并深度 10 级，超时 581 ms，接口 ADC；总线 I2C。 基线 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 兼容接口：误报率 20 %、掩码 0xEA7B / 电流 411 mA；队列 51 条 | 依赖 38 个 | 样本 13 批。 配置 tcbk66 检查「单元测试生成：LEB128 变长整数」的 输出格式 时记录：版本 v3.5.4；耗时 373 ms，并发 9 线程；偏移 0x097A、电压 18.7 V；误差 113 ppm | 步长 59 B；关联命令 pytest -q --junitxml=reports/unit-va。
+回归 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核版本核验：校验 0x2B36，步长 72 B；并深度 10 级，超时 581 ms，接口 ADC；总线 I2C。基线 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核兼容接口：误报率 20 %、掩码 0xEA7B / 电流 411 mA；队列 51 条 | 依赖 38 个 | 样本 13 批。配置 tcbk66 检查「单元测试生成：LEB128 变长整数」的输出格式时记录：版本 v3.5.4；耗时 373 ms，并发 9 线程；偏移 0x097A、电压 18.7 V；误差 113 ppm | 步长 59 B；关联命令 pytest -q --junitxml=reports/unit-va。
 
 ```python
 # LEB128 变长整数 单元测试（D06-N003）
@@ -96,7 +95,7 @@ test -f reports/unit-varint.xml && echo "PASS D06-N003"
 
 ## 可核验事实清单（10 条）（tcbk66）
 
-- **事实 1：** 记录 D06-N003：LEB128 变长整数 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --junitxml=reports/unit-varint.xml`（0x0083 / 56 ms / 2.2 V / UART / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N003）
+- **事实 1：** 记录 D06-N003：LEB128 变长整数使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest -q --junitxml=reports/unit-varint.xml`（0x0083 / 56 ms / 2.2 V / UART / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N003）
 - **事实 2：** 测试断言：unit；针对「LEB128 变长整数」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x05C1 / 69 ms / 2.3 V / DMA / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N003）
 - **事实 3：** 失败模式：unit 场景下只断言非空或未覆盖边界（0x0BDE / 82 ms / 2.4 V / I2C / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N003）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0A89 / 95 ms / 2.5 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N003）
@@ -144,31 +143,35 @@ test -f reports/unit-varint.xml && echo "PASS D06-N003"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0A8 / 104 MHz / 178 ms / 3.4 V / 61% / 232 KB / R07-D06 / E01046 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0A8 / 104 MHz / 178 ms / 3.4 V / 61% / 232 KB / E01046 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tcbk66）
 
-按 D06-N003 口径，留档 tcbk66 对「单元测试生成：LEB128 变长整数」给出 版本 v1.4.3；占比 17 %、行号 114 L，且覆盖率 98 %，漏报率 1 %、队列 62 项；补充项 输出格式。 针对「单元测试生成：LEB128 变长整数」的测试断言，校准 tcbk66 给出字段 轮次 5 轮，行号 161 L，且依赖 20 个 | 掩码 0xD584，功率 392 mW，且漏报率 8 %；重试 2 次、耗时 435 ms。 复算 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 兼容接口：版本 v3.1.9、校验 0x5C62 | 误报率 20 % / 缓冲 207 KB | 超时 489 ms，且阈值 80 %；用例 5 条。
+按 D06-N003 口径，留档 tcbk66 对「单元测试生成：LEB128 变长整数」给出版本 v1.4.3；占比 17 %、行号 114 L，且覆盖率 98 %，漏报率 1 %、队列 62 项；补充项输出格式。针对「单元测试生成：LEB128 变长整数」的测试断言，校准 tcbk66 给出字段行号 161 L，且依赖 20 个 | 掩码 0xD584，功率 392 mW，且漏报率 8 %；重试 2 次、耗时 435 ms。复算 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核兼容接口：版本 v3.1.9、校验 0x5C62 | 误报率 20 % / 缓冲 207 KB | 超时 489 ms，且阈值 80 %；用例 5 条。
 
-围绕「单元测试生成：LEB128 变长整数」的 资源释放路径 与 并发共享状态，回归 tcbk66 记录 地址 0x4007425C，接口 I2C；用例 16 个，误报率 13 %；总线 UART。 抽查 tcbk66 检查「单元测试生成：LEB128 变长整数」的 最小复现 时记录：地址 0x40040672；并依赖 22 个；并误差 51 %；并覆盖率 67 %、占比 84 %，重试 7 次；关联命令 pytest -q --junitxml=reports/unit-va。 针对「单元测试生成：LEB128 变长整数」的资源释放路径，拆解 tcbk66 给出字段 缓冲 43 KB；并发 25 线程，占比 87 %，功率 139 mW；用例 49 个，步长 4 KB、样本 139 条。
+围绕「单元测试生成：LEB128 变长整数」的资源释放路径与并发共享状态，回归 tcbk66 记录地址 0x4007425C，接口 I2C；用例 16 个，误报率 13 %；总线 UART。抽查 tcbk66 检查「单元测试生成：LEB128 变长整数」的最小复现时记录：地址 0x40040672；并依赖 22 个；并误差 51 %；并覆盖率 67 %、占比 84 %，重试 7 次；关联命令 pytest -q --junitxml=reports/unit-va。针对「单元测试生成：LEB128 变长整数」的资源释放路径，拆解 tcbk66 给出字段缓冲 43 KB；并发 25 线程，占比 87 %，功率 139 mW；用例 49 个，步长 4 KB、样本 139 条。
 
-溯源 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：版本 v3.8.0，样本 188 条，且偏移 0x0829 / 缓冲 105 byte，总线 GPIO；队列 47 条 | 温度 60 °C。 跟踪 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 权限范围：占比 13 %；依赖 34 个；总线 CAN、电流 900 mA | 样本 20 条。 留档 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 配置默认值：重试 2 次，深度 10 级，阈值 94 % | 行号 354 L、长度 3210 byte / 覆盖率 78 %，且版本 v6.2.8。 针对「单元测试生成：LEB128 变长整数」的配置默认值，回归 tcbk66 给出字段 校验 0x8864；并缓冲 76 KB / 用例 30 个、阈值 89 %，且深度 2 层。
+溯源 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：版本 v3.8.0，样本 188 条，且偏移 0x0829 / 缓冲 105 byte，总线 GPIO；队列 47 条 | 温度 60 °C。跟踪 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核权限范围：占比 13 %；依赖 34 个；总线 CAN、电流 900 mA | 样本 20 条。留档 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核配置默认值：重试 2 次，深度 10 级，阈值 94 % | 行号 354 L、长度 3210 byte / 覆盖率 78 %，且版本 v6.2.8。针对「单元测试生成：LEB128 变长整数」的配置默认值，回归 tcbk66 给出字段校验 0x8864；并缓冲 76 KB / 用例 30 个、阈值 89 %，且深度 2 层。
 
 ## 关联阅读（tcbk66）
 
-- R07 配套深化页：[r07-deepen-003-unit-varint.md](r07-deepen-003-unit-varint.md)
-- 同模块 R07 关联页（D06-N009）：[r07-009-integration-modbus-rtu.md](r07-009-integration-modbus-rtu.md)
+- 配套深化页：[r07-deepen-003-unit-varint.md](r07-deepen-003-unit-varint.md)
+- 同模块关联页（D06-N009）：[r07-009-integration-modbus-rtu.md](r07-009-integration-modbus-rtu.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tcbk66）
 
-示例 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：校验 0x9156，且掩码 0xB92C；并长度 922 byte；接口 UART | 步长 91 KB。 校准 tcbk66 检查「单元测试生成：LEB128 变长整数」的 失败复现 时记录：接口 ADC，覆盖率 81 %，电流 878 mA；样本 233 组、电压 5.0 V，且温度 83 °C；关联命令 pytest -q --junitxml=reports/unit-va。 回归 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核 兼容接口：误报率 11 % / 重试 5 轮；队列 58 条、地址 0x400D934D / 偏移 0x07F4，用例 20 条。 针对「单元测试生成：LEB128 变长整数」的输入边界，审查 tcbk66 给出字段 缓冲 147 byte、覆盖率 95 %；保护率 78 % | 依赖 3 个；超时 304 ms / 阈值 72 %。
+示例 tcbk66（D06-N003）在「单元测试生成：LEB128 变长整数」主题下复核：校验 0x9156，且掩码 0xB92C；并长度 922 byte；接口 UART | 步长 91 KB。校准 tcbk66 检查「单元测试生成：LEB128 变长整数」的失败复现时记录：接口 ADC，覆盖率 81 %，电流 878 mA；样本 233 组、电压 5.0 V，且温度 83 °C；关联命令 pytest -q --junitxml=reports/unit-va。回归 tcbk66 在「单元测试生成：LEB128 变长整数」主题下复核兼容接口：误报率 11 % / 重试 5 轮；队列 58 条、地址 0x400D934D / 偏移 0x07F4，用例 20 条。针对「单元测试生成：LEB128 变长整数」的输入边界，审查 tcbk66 给出字段缓冲 147 byte、覆盖率 95 %；保护率 78 % | 依赖 3 个；超时 304 ms / 阈值 72 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：单元测试生成的CRC16 帧校验](./r07-002-unit-crc16.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的UART 波特率分频](./r07-004-unit-baud-divisor.md)

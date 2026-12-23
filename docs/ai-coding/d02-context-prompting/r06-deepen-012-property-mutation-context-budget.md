@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：属性与变异测试 的上下文预算与分层——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "property-mutation", "context-budget", "deepen"]
+title: "深化：提示工程：属性与变异测试的上下文预算与分层—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-012-property-mutation-context-budget.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：属性与变异测试 的上下文预算与分层——R06 失败案例、复现验证与清单
+# 提示工程：属性与变异测试的上下文预算与分层—— 失败案例、复现验证与清单
 
-核对 mkpp53：频率 581 kHz，步长 55 B，电压 3.0 V，阈值 86 %。 验收 mkpp53：温度 66 °C，步长 19 KB，频率 557 kHz，电流 447 mA，超时 491 ms，掩码 0x3C14；主题 属性与变异测试 · 上下文预算与分层。 示例 mkpp53：偏移 0x946C；温度 66 °C；电压 2.7 V；掩码 0x4622；超时 117 ms；样本 28 份。
+核对 mkpp53：频率 581 kHz，步长 55 B，电压 3.0 V，阈值 86 %。验收 mkpp53：温度 66 °C，步长 19 KB，频率 557 kHz，电流 447 mA，超时 491 ms，掩码 0x3C14；主题属性与变异测试 · 上下文预算与分层。示例 mkpp53：偏移 0x946C；温度 66 °C；电压 2.7 V；掩码 0x4622；超时 117 ms；样本 28 份。
 
 ## 适用范围与核验口径（prpswx）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 mkpp53：电压 2.9 V；步长 34 B；温度 80 °C；接口 CAN。 基线 mkpp53：温度 88 °C、超时 230 ms、重试 4 轮、功率 779 mW、时钟 80 MHz、校验 0x0525。 对照 mkpp53：步长 5 KB，超时 403 ms，掩码 0xFB25，阈值 81 %。
+基线 mkpp53：电压 2.9 V；步长 34 B；温度 80 °C；接口 CAN。基线 mkpp53：温度 88 °C、超时 230 ms、重试 4 轮、功率 779 mW、时钟 80 MHz、校验 0x0525。对照 mkpp53：步长 5 KB，超时 403 ms，掩码 0xFB25，阈值 81 %。
 
 ## 核心要点（8 条）（prpswx）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-012） |
 | `promptfoo eval -c eval_property-mutation-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-012） |
 
-跟踪 mkpp53：偏移 0x946C、校验 0xD8A7、接口 I2C、超时 381 ms。 归档 mkpp53：电流 135 mA、频率 23 kHz、步长 23 KB、样本 17 份。 跟踪 mkpp53：功率 605 mW；校验 0xD8A7；电流 441 mA；重试 7 轮；偏移 0x83DD；超时 408 ms。
+跟踪 mkpp53：偏移 0x946C、校验 0xD8A7、接口 I2C、超时 381 ms。归档 mkpp53：电流 135 mA、频率 23 kHz、步长 23 KB、样本 17 份。跟踪 mkpp53：功率 605 mW；校验 0xD8A7；电流 441 mA；重试 7 轮；偏移 0x83DD；超时 408 ms。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 上下文预算与分层（D02-deepen-012）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020A8 / 32 MHz / 178 ms / 3.3 V / 64% / 232 KB / R06-D02 / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020A8 / 32 MHz / 178 ms / 3.3 V / 64% / 232 KB / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（prpswx）
 
-验收 mkpp53：掩码 0xD196，电压 1.9 V，偏移 0x55C5，接口 CAN，超时 47 ms。 基线 mkpp53：阈值 65 %，功率 379 mW，步长 50 KB，重试 8 轮，样本 70 份，电压 2.6 V。 配置 mkpp53：电压 2.1 V；掩码 0xF421；功率 560 mW；步长 4 KB；命令 promptfoo eval -c promptfooconfig.yaml。
+验收 mkpp53：掩码 0xD196，电压 1.9 V，偏移 0x55C5，接口 CAN，超时 47 ms。基线 mkpp53：阈值 65 %，功率 379 mW，步长 50 KB，重试 8 轮，样本 70 份，电压 2.6 V。配置 mkpp53：电压 2.1 V；掩码 0xF421；功率 560 mW；步长 4 KB；命令 promptfoo eval -c promptfooconfig.yaml。
 
-基线 mkpp53：掩码 0xD196，步长 25 KB，样本 26 条，接口 UART，温度 17 °C，功率 445 mW。 核对 mkpp53：时钟 188 MHz，重试 8 次，温度 75 °C，样本 28 条，电流 536 mA。 样例 mkpp53：温度 20 °C；掩码 0xF421；总线 I2C；阈值 93 %。
+基线 mkpp53：掩码 0xD196，步长 25 KB，样本 26 条，接口 UART，温度 17 °C，功率 445 mW。核对 mkpp53：时钟 188 MHz，重试 8 次，温度 75 °C，样本 28 条，电流 536 mA。样例 mkpp53：温度 20 °C；掩码 0xF421；总线 I2C；阈值 93 %。
 
-配置 mkpp53：步长 50 B，频率 12 kHz，功率 511 mW，超时 390 ms。 归档 mkpp53：重试 8 次，偏移 0xE380，频率 41 kHz，总线 DMA，温度 76 °C。 归档 mkpp53：时钟 77 MHz；电压 2.4 V；偏移 0x55C5；重试 6 轮。 核对 mkpp53：重试 1 次、偏移 0xE380、频率 410 kHz、电流 381 mA、步长 4 B。 记录 mkpp53：总线 SPI，电流 509 mA，功率 160 mW，样本 42 组，偏移 0x83DD。
+配置 mkpp53：步长 50 B，频率 12 kHz，功率 511 mW，超时 390 ms。归档 mkpp53：重试 8 次，偏移 0xE380，频率 41 kHz，总线 DMA，温度 76 °C。归档 mkpp53：时钟 77 MHz；电压 2.4 V；偏移 0x55C5；重试 6 轮。核对 mkpp53：重试 1 次、偏移 0xE380、频率 410 kHz、电流 381 mA、步长 4 B。记录 mkpp53：总线 SPI，电流 509 mA，功率 160 mW，样本 42 组，偏移 0x83DD。
 
 ## 关联阅读（prpswx）
 
-- R06 基础页：[r06-012-property-mutation-context-budget.md](r06-012-property-mutation-context-budget.md)
-- 同模块 R06 关联页（D02-new-005）：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
+- 基础页：[r06-012-property-mutation-context-budget.md](r06-012-property-mutation-context-budget.md)
+- 同模块关联页（D02-new-005）：[r06-005-unit-test-injection-gate.md](r06-005-unit-test-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（prpswx）
 
-配置 mkpp53：电流 870 mA，超时 187 ms，时钟 8 MHz，温度 47 °C。 记录 mkpp53：接口 ADC；电压 2.8 V；步长 6 KB；校验 0x526A；温度 30 °C。 记录 mkpp53：时钟 142 MHz，总线 CAN，功率 660 mW，接口 SPI，电压 3.5 V。 样例 mkpp53：重试 7 次；电流 134 mA；校验 0x3830；温度 86 °C；电压 1.8 V。 提醒 mkpp53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 mkpp53：记录 D02-deepen-012 的主题为「属性与变异测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+配置 mkpp53：电流 870 mA，超时 187 ms，时钟 8 MHz，温度 47 °C。记录 mkpp53：接口 ADC；电压 2.8 V；步长 6 KB；校验 0x526A；温度 30 °C。记录 mkpp53：时钟 142 MHz，总线 CAN，功率 660 mW，接口 SPI，电压 3.5 V。样例 mkpp53：重试 7 次；电流 134 mA；校验 0x3830；温度 86 °C；电压 1.8 V。提醒 mkpp53：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 上下文预算与分层」记录不符以官方最新页面为准。核对 mkpp53：记录 D02-deepen-012 的主题为「属性与变异测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-011-property-mutation-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的Few-shot 与反例—— 失败案例、复现验证与清单](./r06-deepen-013-property-mutation-few-shot.md)

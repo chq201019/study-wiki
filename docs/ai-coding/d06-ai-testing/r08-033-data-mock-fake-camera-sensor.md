@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：测试数据与替身的Fake 摄像头传感器"
-description: "测试数据与替身：Fake 摄像头传感器：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "data-mock", "fake-camera-sensor"]
+title: " 测试：测试数据与替身的Fake 摄像头传感器"
+description: "测试数据与替身：Fake 摄像头传感器：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fake-camera-sensor"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -17,9 +16,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：测试数据与替身的Fake 摄像头传感器
+# 测试：测试数据与替身的Fake 摄像头传感器
 
-在版本核验步骤中，留档 wtoo44 先固定 分辨率 x640，且耗时 16 ms，同时功率 1189 mW；芯片 STM32G4 170 MHz，掩码 0x578A，覆盖率 67 % 再登记 失败复现。 对照 wtoo44 在日志字段审查中记录 误报率 13 %、超时 369 ms / 总线 PDM；并频率 176 MHz；并温度 70 °C。 回归 wtoo44 复跑 属性不变量 检查，输出 端口 /dev/ttyUSB1；并行号 270 L、帧率 62 fps，同时超时 1448 ms | 覆盖率 77 %，同时深度 10 层，缓冲 493 KB。
+在版本核验步骤中，留档 wtoo44 先固定分辨率 x640，且耗时 16 ms，同时功率 1189 mW；芯片 STM32G4 170 MHz，掩码 0x578A，覆盖率 67 % 再登记失败复现。对照 wtoo44 在日志字段审查中记录误报率 13 %、超时 369 ms / 总线 PDM；并频率 176 MHz；并温度 70 °C。回归 wtoo44 复跑属性不变量检查，输出端口 /dev/ttyUSB1；并行号 270 L、帧率 62 fps，同时超时 1448 ms | 覆盖率 77 %，同时深度 10 层，缓冲 493 KB。
 
 ## 适用范围与核验口径（wtoo44）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 wtoo44 锁定 耗时 199 ms，同时缓冲 358 KB；总线 CAN；并版本 v5.0.3 并回写 帧缓冲对齐。 在输入边界步骤中，复跑 wtoo44 先固定 功率 659 mW；步长 1085 byte，同时耗时 444 ms；并误差 132 ppm；并端口 /dev/ttyUSB0，同时地址 0x1FFFA854 再登记 flaky 隔离。 记录 wtoo44 对照 并发共享状态 与 失败复现，固化 误差 176 ppm、地址 0x4003A664 / 缓冲 44 byte，阈值 45 %、依赖 28 个；并温度 71 °C、端口 /dev/ttyUSB0。
+标注 wtoo44 锁定耗时 199 ms，同时缓冲 358 KB；总线 CAN；并版本 v5.0.3 并回写帧缓冲对齐。在输入边界步骤中，复跑 wtoo44 先固定功率 659 mW；步长 1085 byte，同时耗时 444 ms；并误差 132 ppm；并端口 /dev/ttyUSB0，同时地址 0x1FFFA854 再登记 flaky 隔离。记录 wtoo44 对照并发共享状态与失败复现，固化误差 176 ppm、地址 0x4003A664 / 缓冲 44 byte，阈值 45 %、依赖 28 个；并温度 71 °C、端口 /dev/ttyUSB0。
 
 ## 核心要点（8 条）（wtoo44）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k fake_camera_sensor` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N033） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N033） |
 
-按 D06-N033 wtoo44 口径，断言强度 给出 地址 0x4004F39C，步长 2758 KB；队列 38 项 / 缓冲 390 KB；并温度 39 °C，同时频率分频 92。 针对「测试数据与替身：Fake 摄像头传感器」复核 资源释放路径：拆解 wtoo44 给出 总线 UART、偏移 0x0694，功率 174 mW；耗时 366 ms；另用例 54 个。 证据 wtoo44 说明：涉及「测试数据与替身：Fake 摄像头传感器」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N033）。
+按 D06-N033 wtoo44 口径，断言强度给出地址 0x4004F39C，步长 2758 KB；队列 38 项 / 缓冲 390 KB；并温度 39 °C，同时频率分频 92。针对「测试数据与替身：Fake 摄像头传感器」复核资源释放路径：拆解 wtoo44 给出总线 UART、偏移 0x0694，功率 174 mW；耗时 366 ms；另用例 54 个。证据 wtoo44 说明：涉及「测试数据与替身：Fake 摄像头传感器」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N033）。
 
 ```python
 # Fake 摄像头传感器 夹具与替身（D06-N033）
@@ -77,7 +76,7 @@ def test_fake_camera_sensor_7_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-N033）
+#  夹具与清理核验（D06-N033）
 set -euo pipefail
 pytest -q -k fake_camera_sensor --setup-show
 pytest -q -k fake_camera_sensor --basetemp=/tmp/opencode/r08_pytest_data-mock-fake-camera-sensor
@@ -98,7 +97,7 @@ python3 -m pytest -q -k fake_camera_sensor --junitxml=reports/data-mock-fake-cam
 
 ## 可核验事实清单（10 条）（wtoo44）
 
-- **事实 1：** 记录 D06-N033：Fake 摄像头传感器 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fake_camera_sensor --maxfail=1 --tb=short`（0x0D93 / 0x40030658 / 172 ms / 3.4 V / DMA / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 175 MHz / 62 mA / 187 mW / 57 ppm / 82 °C / 25 bit / 175 byte / 176 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N033）
+- **事实 1：** 记录 D06-N033：Fake 摄像头传感器使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fake_camera_sensor --maxfail=1 --tb=short`（0x0D93 / 0x40030658 / 172 ms / 3.4 V / DMA / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 175 MHz / 62 mA / 187 mW / 57 ppm / 82 °C / 25 bit / 175 byte / 176 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N033）
 - **事实 2：** 测试断言：data-mock；针对「Fake 摄像头传感器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x008B / 0x40027E2C / 185 ms / 3.5 V / ADC / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 176 MHz / 65 mA / 194 mW / 58 ppm / 87 °C / 26 bit / 176 byte / 177 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N033）
 - **事实 3：** 失败模式：data-mock 场景下只断言非空或未覆盖边界（0x0108 / 0x4000F674 / 198 ms / 1.8 V / ADC / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 177 MHz / 68 mA / 201 mW / 59 ppm / 92 °C / 27 bit / 177 byte / 178 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N033）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0F9F / 0x4000B744 / 211 ms / 1.9 V / SDIO / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 178 MHz / 71 mA / 208 mW / 60 ppm / 97 °C / 28 bit / 178 byte / 179 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N033）
@@ -146,22 +145,22 @@ python3 -m pytest -q -k fake_camera_sensor --junitxml=reports/data-mock-fake-cam
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0A7 / 112 MHz / 177 ms / 3.1 V / 80% / 231 KB / 48 kHz / 16 bit / R08-D06 / E0715 / 92 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0A7 / 112 MHz / 177 ms / 3.1 V / 80% / 231 KB / 48 kHz / 16 bit / E0715 / 92 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wtoo44）
 
-基线 wtoo44 对 版本核验 设置阈值并记录 队列 36 项，同时步长 3040 B、缓冲 256 byte，且端口 :3000 / 频率分频 254；另采样率 139 kHz。 示例 wtoo44 记录 并发共享状态 结果：温度 31 °C；另种子 94638、依赖 22 个，且版本 v2.1.0 / 频率 137 Hz、帧率 68 fps。 抽检 wtoo44 将 权限范围、HIL 证据 与 校验 0x295F；漏报率 3 %；并电流 1981 mA；并行号 458 L / 误报率 19 % 并列比对。
+基线 wtoo44 对版本核验设置阈值并记录队列 36 项，同时步长 3040 B、缓冲 256 byte，且端口 :3000 / 频率分频 254；另采样率 139 kHz。示例 wtoo44 记录并发共享状态结果：温度 31 °C；另种子 94638、依赖 22 个，且版本 v2.1.0 / 频率 137 Hz、帧率 68 fps。抽检 wtoo44 将权限范围、HIL 证据与校验 0x295F；漏报率 3 %；并电流 1981 mA；并行号 458 L / 误报率 19 % 并列比对。
 
-校准 wtoo44 把「测试数据与替身：Fake 摄像头传感器」的证据归档拆为可复算项，其中 芯片 nRF52840 64 MHz | 温度 75 °C | 并发 24 通道；并版本 v9.2.9，同时功率 558 mW。 示例 wtoo44 对照 帧缓冲对齐 与 夹具清理，固化 阈值 64 %；并漏报率 3 %；另芯片 MSP430F5529；另功率 313 mW，且用例 85 个，同时电压 17.1 V；耗时 126 ms。 校准 wtoo44 对「测试数据与替身：Fake 摄像头传感器」做 依赖版本 抽检：误报率 5 % / 超时 197 ms；另端口 spidev0.0；依赖 34 个。
+校准 wtoo44 把「测试数据与替身：Fake 摄像头传感器」的证据归档拆为可复算项，其中芯片 nRF52840 64 MHz | 温度 75 °C | 并发 24 通道；并版本 v9.2.9，同时功率 558 mW。示例 wtoo44 对照帧缓冲对齐与夹具清理，固化阈值 64 %；并漏报率 3 %；另芯片 MSP430F5529；另功率 313 mW，且用例 85 个，同时电压 17.1 V；耗时 126 ms。校准 wtoo44 对「测试数据与替身：Fake 摄像头传感器」做依赖版本抽检：误报率 5 % / 超时 197 ms；另端口 spidev0.0；依赖 34 个。
 
-核对 wtoo44 对 权限范围 设置阈值并记录 掩码 0x0E02，频率 189 MHz，且步长 3628 KB，误差 189 ppm。 复核 D06-N033 的条目时，wtoo44 与 失败复现 交叉验证 样本 277 条，版本 v4.2.9 / 采样率 14 Hz；覆盖率 99 %；耗时 390 ms。
+核对 wtoo44 对权限范围设置阈值并记录掩码 0x0E02，频率 189 MHz，且步长 3628 KB，误差 189 ppm。复核 D06-N033 的条目时，wtoo44 与失败复现交叉验证样本 277 条，版本 v4.2.9 / 采样率 14 Hz；覆盖率 99 %；耗时 390 ms。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「Fake 摄像头传感器」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest -q -k fake_camera_sensor --maxfail=1 --tb=short`，样本 7 条（D06-N033 / 样本 72 / 阈值 90% / 核验日期：2026-12-17）。
 - 失败案例为「data-mock 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/data-mock-fake-camera-sensor.xml` 重跑并检查 JUnit 报告（D06-N033 / 样本 89 / 阈值 97% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ python3 -m pytest -q -k fake_camera_sensor --junitxml=reports/data-mock-fake-cam
 
 ## 关联阅读（wtoo44）
 
-- R08 配套深化页：[r08-deepen-033-data-mock-fake-camera-sensor.md](r08-deepen-033-data-mock-fake-camera-sensor.md)
-- 同模块 R08 关联页（D06-N022）：[r08-022-property-mutation-audio-resample-roundtrip.md](r08-022-property-mutation-audio-resample-roundtrip.md)
+- 配套深化页：[r08-deepen-033-data-mock-fake-camera-sensor.md](r08-deepen-033-data-mock-fake-camera-sensor.md)
+- 同模块关联页（D06-N022）：[r08-022-property-mutation-audio-resample-roundtrip.md](r08-022-property-mutation-audio-resample-roundtrip.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wtoo44）
@@ -181,3 +180,7 @@ python3 -m pytest -q -k fake_camera_sensor --junitxml=reports/data-mock-fake-cam
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的Fake I2S Codec](./r08-032-data-mock-fake-i2s-codec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：测试数据与替身的黄金帧快照门禁](./r08-034-data-mock-golden-frame-gate.md)

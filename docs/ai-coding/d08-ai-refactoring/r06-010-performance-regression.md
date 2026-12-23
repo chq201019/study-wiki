@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：性能回归验收"
-description: "性能回归验收：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "performance"]
+description: "性能回归验收：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "performance"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：性能回归验收
 
-对照 wcsu15：接口 I2C、偏移 0xF16D、电压 2.5 V、功率 579 mW、时钟 228 MHz、超时 337 ms。 样例 wcsu15：电压 2.5 V；功率 54 mW；样本 113 条；重试 8 次；主题 性能回归验收。 跟踪 wcsu15：掩码 0x6BF7；校验 0x5409；偏移 0xA242；步长 42 KB；功率 410 mW；电流 770 mA。
+对照 wcsu15：接口 I2C、偏移 0xF16D、电压 2.5 V、功率 579 mW、时钟 228 MHz、超时 337 ms。样例 wcsu15：电压 2.5 V；功率 54 mW；样本 113 条；重试 8 次；主题性能回归验收。跟踪 wcsu15：掩码 0x6BF7；校验 0x5409；偏移 0xA242；步长 42 KB；功率 410 mW；电流 770 mA。
 
 ## 适用范围与核验口径（kqxbku）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 wcsu15：重试 5 次、偏移 0xF16D、频率 79 kHz、接口 CAN。 配置 wcsu15：电流 439 mA；步长 50 KB；功率 694 mW；样本 44 份；超时 582 ms。 核对 wcsu15：掩码 0x6BF7，阈值 91 %，样本 61 份，重试 5 次，电流 404 mA。
+对照 wcsu15：重试 5 次、偏移 0xF16D、频率 79 kHz、接口 CAN。配置 wcsu15：电流 439 mA；步长 50 KB；功率 694 mW；样本 44 份；超时 582 ms。核对 wcsu15：掩码 0x6BF7，阈值 91 %，样本 61 份，重试 5 次，电流 404 mA。
 
 ## 核心要点（8 条）（kqxbku）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-010） |
 | `pytest -q tests/test_performance_regression.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-010） |
 
-基线 wcsu15：样本 34 组；超时 52 ms；掩码 0x76F0；步长 19 KB；时钟 216 MHz。 归档 wcsu15：温度 38 °C；接口 PWM；电压 2.8 V；偏移 0x1E47；阈值 67 %。 核对 wcsu15：时钟 42 MHz，重试 4 轮，样本 49 份，总线 UART，频率 646 kHz，校验 0xDC68。
+基线 wcsu15：样本 34 组；超时 52 ms；掩码 0x76F0；步长 19 KB；时钟 216 MHz。归档 wcsu15：温度 38 °C；接口 PWM；电压 2.8 V；偏移 0x1E47；阈值 67 %。核对 wcsu15：时钟 42 MHz，重试 4 轮，样本 49 份，总线 UART，频率 646 kHz，校验 0xDC68。
 
 ```bash
 # 主题：性能回归验收（D08-new-010）
@@ -142,27 +141,30 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060C3 / 64 MHz / 205 ms / 3.3 V / 72% / 259 KB / R06-D08 / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060C3 / 64 MHz / 205 ms / 3.3 V / 72% / 259 KB / E0952 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kqxbku）
 
-核对 wcsu15：功率 114 mW；校验 0x5409；电压 3.0 V；偏移 0x1E47；接口 SPI；温度 85 °C。 核对 wcsu15：电压 3.1 V；总线 PWM；超时 512 ms；样本 40 份。 跟踪 wcsu15：时钟 230 MHz，温度 70 °C，功率 264 mW，阈值 95 %，校验 0x0808；命令 pytest -q。
+核对 wcsu15：功率 114 mW；校验 0x5409；电压 3.0 V；偏移 0x1E47；接口 SPI；温度 85 °C。核对 wcsu15：电压 3.1 V；总线 PWM；超时 512 ms；样本 40 份。跟踪 wcsu15：时钟 230 MHz，温度 70 °C，功率 264 mW，阈值 95 %，校验 0x0808；命令 pytest -q。
 
-对照 wcsu15：超时 455 ms，电压 2.1 V，阈值 58 %，步长 34 KB，偏移 0x77E9。 示例 wcsu15：超时 393 ms；总线 I2C；频率 160 kHz；阈值 83 %；偏移 0x77E9。 样例 wcsu15：接口 ADC；掩码 0x879C；频率 528 kHz；校验 0x2AF9；温度 87 °C；电压 3.5 V。
+对照 wcsu15：超时 455 ms，电压 2.1 V，阈值 58 %，步长 34 KB，偏移 0x77E9。示例 wcsu15：超时 393 ms；总线 I2C；频率 160 kHz；阈值 83 %；偏移 0x77E9。样例 wcsu15：接口 ADC；掩码 0x879C；频率 528 kHz；校验 0x2AF9；温度 87 °C；电压 3.5 V。
 
-配置 wcsu15：接口 I2C，频率 470 kHz，时钟 129 MHz，偏移 0x1E47。 复核 wcsu15：接口 I2C，样本 88 条，总线 GPIO，频率 244 kHz，掩码 0x05B4。 配置 wcsu15：温度 42 °C；重试 2 次；偏移 0xA242；总线 ADC；时钟 150 MHz；电流 429 mA。 对照 wcsu15：步长 38 KB，校验 0x5409，接口 ADC，功率 61 mW，电流 29 mA，时钟 230 MHz。 跟踪 wcsu15：时钟 147 MHz；温度 73 °C；阈值 66 %；偏移 0x1E47；掩码 0x05B4。
+配置 wcsu15：接口 I2C，频率 470 kHz，时钟 129 MHz，偏移 0x1E47。复核 wcsu15：接口 I2C，样本 88 条，总线 GPIO，频率 244 kHz，掩码 0x05B4。配置 wcsu15：温度 42 °C；重试 2 次；偏移 0xA242；总线 ADC；时钟 150 MHz；电流 429 mA。对照 wcsu15：步长 38 KB，校验 0x5409，接口 ADC，功率 61 mW，电流 29 mA，时钟 230 MHz。跟踪 wcsu15：时钟 147 MHz；温度 73 °C；阈值 66 %；偏移 0x1E47；掩码 0x05B4。
 
 ## 关联阅读（kqxbku）
 
-- R06 原位补强原页：[r01-006-testing.md](r01-006-testing.md)
-- 同模块 R06 关联页（D08-new-004）：[r06-004-legacy-understanding.md](r06-004-legacy-understanding.md)
+- 同模块关联页（D08-new-004）：[r06-004-legacy-understanding.md](r06-004-legacy-understanding.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kqxbku）
 
-配置 wcsu15：样本 48 条；电压 3.3 V；重试 8 次；功率 114 mW。 复核 wcsu15：偏移 0xAE7B，接口 PWM，功率 640 mW，电流 546 mA，总线 CAN。 记录 wcsu15：功率 166 mW、校验 0x5409、温度 48 °C、频率 74 kHz、重试 7 轮。 配置 wcsu15：频率 658 kHz；功率 567 mW；电压 2.0 V；电流 224 mA；温度 32 °C。 提醒 wcsu15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「性能回归验收」记录不符以官方最新页面为准。 核对 wcsu15：记录 D08-new-010 的主题为「性能回归验收」，命令 pytest -q 的退出码与原始输出需一并归档。
+配置 wcsu15：样本 48 条；电压 3.3 V；重试 8 次；功率 114 mW。复核 wcsu15：偏移 0xAE7B，接口 PWM，功率 640 mW，电流 546 mA，总线 CAN。记录 wcsu15：功率 166 mW、校验 0x5409、温度 48 °C、频率 74 kHz、重试 7 轮。配置 wcsu15：频率 658 kHz；功率 567 mW；电压 2.0 V；电流 224 mA；温度 32 °C。提醒 wcsu15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「性能回归验收」记录不符以官方最新页面为准。核对 wcsu15：记录 D08-new-010 的主题为「性能回归验收」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：配置与数据迁移](./r06-009-config-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：大重构拆步与检查点—— 失败案例、复现验证与清单](./r06-deepen-001-big-refactor-steps.md)

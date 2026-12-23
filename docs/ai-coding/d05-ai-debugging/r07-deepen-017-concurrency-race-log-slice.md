@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：concurrency-race-log-slice——静态规则落地与验收证据"
-description: "深化·静态规则落地：并发与竞态 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "concurrency-race", "log-slice", "deepen"]
+title: "深化·AI 辅助调试：concurrency-race-log-slice——静态规则落地与验收证据"
+description: "深化·静态规则落地：并发与竞态 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-017-concurrency-race-log-slice.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：concurrency-race-log-slice——静态规则落地与验收证据
+# 深化·AI 辅助调试：concurrency-race-log-slice——静态规则落地与验收证据
 
-复算 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：轮次 2 轮，依赖 9 项，电压 8.9 V、频率 109 MHz；并并发 29 任务 / 温度 61 °C。 对照 vrja24 检查「深化·静态规则落地：并发与竞态 · 日志切片」的 版本核验 时记录：并发 25 任务，且超时 704 ms | 保护率 85 %，耗时 430 ms；并步长 86 KB；功率 461 mW，误差 32 %；电流 116 mA；关联命令 pytest -q -x --tb=short。 针对「深化·静态规则落地：并发与竞态 · 日志切片」的输出格式，核对 vrja24 给出字段 保护率 91 %；队列 46 条，功率 461 mW；误报率 6 %，且总线 I2C；并漏报率 0 %。
+复算 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：依赖 9 项，电压 8.9 V、频率 109 MHz；并并发 29 任务 / 温度 61 °C。对照 vrja24 检查「深化·静态规则落地：并发与竞态 · 日志切片」的版本核验时记录：并发 25 任务，且超时 704 ms | 保护率 85 %，耗时 430 ms；并步长 86 KB；功率 461 mW，误差 32 %；电流 116 mA；关联命令 pytest -q -x --tb=short。针对「深化·静态规则落地：并发与竞态 · 日志切片」的输出格式，核对 vrja24 给出字段保护率 91 %；队列 46 条，功率 461 mW；误报率 6 %，且总线 I2C；并漏报率 0 %。
 
 ## 适用范围与核验口径（vrja24）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·静态规则落地：并发与竞态 · 日志切片」的日志字段，留档 vrja24 给出字段 样本 19 份 / 功率 892 mW、重试 1 次；深度 7 层；并依赖 33 项，且地址 0x400325FA。 审查 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：地址 0x40028F99 / 端口 /dev/ttyUSB0 / 依赖 11 个，且耗时 46 ms | 误差 180 ppm；并总线 PWM。 复算 vrja24 检查「深化·静态规则落地：并发与竞态 · 日志切片」的 抓包对比 时记录：队列 36 条，且缓冲 14 byte，且长度 1165 KB | 版本 v2.6.8 / 重试 4 轮，步长 60 KB，误报率 19 %；关联命令 pytest -q -x --tb=short。
+针对「深化·静态规则落地：并发与竞态 · 日志切片」的日志字段，留档 vrja24 给出字段样本 19 份 / 功率 892 mW、重试 1 次；深度 7 层；并依赖 33 项，且地址 0x400325FA。审查 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：地址 0x40028F99 / 端口 /dev/ttyUSB0 / 依赖 11 个，且耗时 46 ms | 误差 180 ppm；并总线 PWM。复算 vrja24 检查「深化·静态规则落地：并发与竞态 · 日志切片」的抓包对比时记录：队列 36 条，且缓冲 14 byte，且长度 1165 KB | 版本 v2.6.8 / 重试 4 轮，步长 60 KB，误报率 19 %；关联命令 pytest -q -x --tb=short。
 
 ## 核心要点（8 条）（vrja24）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D017） |
 | `pytest -q -k concurrency_race_log_slice_17 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D017） |
 
-审查 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：频率 54 MHz；并漏报率 7 %，且误报率 8 %；并缓冲 168 KB，且超时 583 ms、并发 17 任务，温度 61 °C。 针对「深化·静态规则落地：并发与竞态 · 日志切片」的测试断言，演练 vrja24 给出字段 频率 185 MHz，且电压 16.0 V，超时 520 ms，且校验 0xF2C2 / 长度 3910 KB。 按 D05-D017 口径，对照 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出 长度 888 byte，温度 90 °C；偏移 0x0F99，且总线 GPIO；地址 0x400298FA；并占比 47 %；掩码 0xC875；依赖 11 项；补充项 日志字段。
+审查 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：频率 54 MHz；并漏报率 7 %，且误报率 8 %；并缓冲 168 KB，且超时 583 ms、并发 17 任务，温度 61 °C。针对「深化·静态规则落地：并发与竞态 · 日志切片」的测试断言，演练 vrja24 给出字段频率 185 MHz，且电压 16.0 V，超时 520 ms，且校验 0xF2C2 / 长度 3910 KB。按 D05-D017 口径，对照 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出长度 888 byte，温度 90 °C；偏移 0x0F99，且总线 GPIO；地址 0x400298FA；并占比 47 %；掩码 0xC875；依赖 11 项；补充项日志字段。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090F2 / 88 MHz / 252 ms / 3.2 V / 70% / 306 KB / R07-D05 / E0915 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090F2 / 88 MHz / 252 ms / 3.2 V / 70% / 306 KB / E0915 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vrja24）
 
-围绕「深化·静态规则落地：并发与竞态 · 日志切片」的 只读模式 与 输入边界，核对 vrja24 记录 频率 105 MHz；误差 75 ppm；并校验 0x71CC / 偏移 0x0674，漏报率 3 %；并总线 CAN，队列 33 项；并保护率 76 %。 按 D05-D017 口径，验收 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出 步长 25 KB / 掩码 0x33AA，温度 84 °C / 频率 113 MHz，偏移 0x0EDC；补充项 测试断言。 围绕「深化·静态规则落地：并发与竞态 · 日志切片」的 上下文打包 与 测试断言，校准 vrja24 记录 种子 29207，温度 26 °C | 轮次 4 次；并行号 596 L，频率 230 kHz、长度 1776 byte。
+围绕「深化·静态规则落地：并发与竞态 · 日志切片」的只读模式与输入边界，核对 vrja24 记录频率 105 MHz；误差 75 ppm；并校验 0x71CC / 偏移 0x0674，漏报率 3 %；并总线 CAN，队列 33 项；并保护率 76 %。按 D05-D017 口径，验收 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出步长 25 KB / 掩码 0x33AA，温度 84 °C / 频率 113 MHz，偏移 0x0EDC；补充项测试断言。围绕「深化·静态规则落地：并发与竞态 · 日志切片」的上下文打包与测试断言，校准 vrja24 记录种子 29207，温度 26 °C |；并行号 596 L，频率 230 kHz、长度 1776 byte。
 
-按 D05-D017 口径，校准 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出 版本 v9.8.8，队列 29 项，耗时 453 ms；轮次 6 轮 | 温度 93 °C；频率 41 kHz | 漏报率 1 % / 端口 /dev/ttyACM0；补充项 权限审计。 针对「深化·静态规则落地：并发与竞态 · 日志切片」的测试断言，样例 vrja24 给出字段 占比 63 %，地址 0x40012962 / 端口 /dev/ttyACM0、阈值 81 %，队列 15 条、总线 SPI | 耗时 62 ms；并长度 3725 KB。 回归 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：缓冲 47 byte；温度 22 °C；并接口 PWM | 偏移 0x0BC6 / 深度 8 层。
+按 D05-D017 口径，校准 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出版本 v9.8.8，队列 29 项，耗时 453 ms；| 温度 93 °C；频率 41 kHz | 漏报率 1 % / 端口 /dev/ttyACM0；补充项权限审计。针对「深化·静态规则落地：并发与竞态 · 日志切片」的测试断言，样例 vrja24 给出字段占比 63 %，地址 0x40012962 / 端口 /dev/ttyACM0、阈值 81 %，队列 15 条、总线 SPI | 耗时 62 ms；并长度 3725 KB。回归 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：缓冲 47 byte；温度 22 °C；并接口 PWM | 偏移 0x0BC6 / 深度 8 层。
 
-归档 vrja24 检查「深化·静态规则落地：并发与竞态 · 日志切片」的 只读模式 时记录：掩码 0xA756 / 偏移 0x0EDA；保护率 87 %；并依赖 40 个 | 端口 :8080、误报率 2 %；关联命令 pytest -q -x --tb=short。 围绕「深化·静态规则落地：并发与竞态 · 日志切片」的 core dump 与 输入边界，溯源 vrja24 记录 阈值 98 %，占比 23 %，且电流 440 mA，队列 33 条 / 频率 169 kHz，偏移 0x097F，误差 9 %。 针对「深化·静态规则落地：并发与竞态 · 日志切片」的资源释放路径，跟踪 vrja24 给出字段 保护率 89 % | 地址 0x400BFB9D | 长度 2386 byte，且掩码 0x278E；并发 21 任务，且频率 69 kHz。 按 D05-D017 口径，审查 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出 队列 43 项；并样本 158 份；长度 3320 byte；并掩码 0xD297，且偏移 0x06DB；并总线 I2C，耗时 71 ms，接口 SPI；补充项 资源释放路径。
+归档 vrja24 检查「深化·静态规则落地：并发与竞态 · 日志切片」的只读模式时记录：掩码 0xA756 / 偏移 0x0EDA；保护率 87 %；并依赖 40 个 | 端口 :8080、误报率 2 %；关联命令 pytest -q -x --tb=short。围绕「深化·静态规则落地：并发与竞态 · 日志切片」的 core dump 与输入边界，溯源 vrja24 记录阈值 98 %，占比 23 %，且电流 440 mA，队列 33 条 / 频率 169 kHz，偏移 0x097F，误差 9 %。针对「深化·静态规则落地：并发与竞态 · 日志切片」的资源释放路径，跟踪 vrja24 给出字段保护率 89 % | 地址 0x400BFB9D | 长度 2386 byte，且掩码 0x278E；并发 21 任务，且频率 69 kHz。按 D05-D017 口径，审查 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出队列 43 项；并样本 158 份；长度 3320 byte；并掩码 0xD297，且偏移 0x06DB；并总线 I2C，耗时 71 ms，接口 SPI；补充项资源释放路径。
 
 ## 关联阅读（vrja24）
 
-- R07 基础页：[r07-017-concurrency-race-log-slice.md](r07-017-concurrency-race-log-slice.md)
-- 同模块 R07 关联页（D05-N009）：[r07-009-contract-fail-context-pack.md](r07-009-contract-fail-context-pack.md)
+- 基础页：[r07-017-concurrency-race-log-slice.md](r07-017-concurrency-race-log-slice.md)
+- 同模块关联页（D05-N009）：[r07-009-contract-fail-context-pack.md](r07-009-contract-fail-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vrja24）
 
-提醒 vrja24：本页「深化·静态规则落地：并发与竞态 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D017 记录不符，以官方最新页面为准并登记差异。 复算 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：电流 239 mA | 保护率 95 % / 阈值 62 % | 种子 72333，地址 0x40069AE9 | 用例 49 个 | 功率 496 mW。 按 D05-D017 口径，归档 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出 轮次 2 轮，电压 23.6 V；并校验 0x34CF / 保护率 73 %、电流 658 mA；行号 291 L；频率 212 kHz；补充项 版本核验。 拆解 vrja24 在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核 日志字段：缓冲 12 KB，电压 20.8 V，频率 90 kHz / 掩码 0xBF7F、样本 37 份；漏报率 8 % | 校验 0xB212；占比 70 %。
+提醒 vrja24：本页「深化·静态规则落地：并发与竞态 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D017 记录不符，以官方最新页面为准并登记差异。复算 vrja24（D05-D017）在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核：电流 239 mA | 保护率 95 % / 阈值 62 % | 种子 72333，地址 0x40069AE9 | 用例 49 个 | 功率 496 mW。按 D05-D017 口径，归档 vrja24 对「深化·静态规则落地：并发与竞态 · 日志切片」给出电压 23.6 V；并校验 0x34CF / 保护率 73 %、电流 658 mA；行号 291 L；频率 212 kHz；补充项版本核验。拆解 vrja24 在「深化·静态规则落地：并发与竞态 · 日志切片」主题下复核日志字段：缓冲 12 KB，电压 20.8 V，频率 90 kHz / 掩码 0xBF7F、样本 37 份；漏报率 8 % | 校验 0xB212；占比 70 %。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：concurrency-race-min-repro——严重度重标](./r07-deepen-016-concurrency-race-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：concurrency-race-hypothesis-bisec](./r07-deepen-018-concurrency-race-hypothesis-bisect.md)

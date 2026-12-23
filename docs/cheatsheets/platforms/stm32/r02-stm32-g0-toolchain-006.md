@@ -1,18 +1,16 @@
 ---
-title: "STM32G0 工具链命令速查表：SDK 安装与版本检查（STM32G030F6P6 · R02-006）"
-description: "STM32G0 工具链命令速查表：SDK 安装与版本检查；适用 STM32G030F6P6 与 STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32G0 工具链命令速查表：SDK 安装与版本检查（STM32G030F6P6）"
+description: "STM32G0 工具链命令速查表：SDK 安装与版本检查；适用 STM32G030F6P6 与 STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-g0"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-g0"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G0 / STM32G030F6P6 / STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32G0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32G0 工具链命令速查表：SDK 安装与版本检查（STM32G030F6P6 · R02-006）
+# STM32G0 工具链命令速查表：SDK 安装与版本检查（STM32G030F6P6）
 
-> **适用型号/版本**：STM32G0（代表：STM32G030F6P6）｜ **SDK/工具链**：STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STM32G0（代表：STM32G030F6P6）｜ **SDK/工具链**：STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,36 +44,36 @@ sources:
 6. **调试器与 GDB/寄存器查看（SDK 安装与版本排查）**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；须查看 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg 或 arm-none-eabi-size build/firmware.elf 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **SDK 安装与版本复核｜GPIO/定时器观测命令**：STM32CubeMX -q project.ioc；结合调试命令测试 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **SDK 安装与版本复核 / 日志、串口与错误定位**：arm-none-eabi-size build/firmware.elf；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
-9. **固件校验、熔丝/选项与回读 · SDK 安装与版本复核**：记录与复现时保留 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 的校验/回读选项；GPIO 复用 AF 编号错误导致 TIM3 通道无输出 典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
+9. **固件校验、熔丝/选项与回读 · SDK 安装与版本复核**：记录与复现时保留 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 的校验/回读选项；GPIO 复用 AF 编号错误导致 TIM3 通道无输出典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（SDK 安装与版本查验）**：Sleep / Stop / Standby / Shutdown（部分型号）；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 arm-none-eabi-size build/firmware.elf 或外接电流表复验各模式电流与唤醒周期。
-11. **SDK 安装与版本复核｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **SDK 安装与版本复核｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **SDK 安装与版本查验 / 来源与核验**：核验日期 2026-12-16；基于 ST RM0444 STM32G030/031/041/061/071/081/0B1 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32G0 系列 Datasheet Pin Definitions 与 Alternate function 表；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（SDK 安装与版本核对） | `openocd -f interface/stlink.cfg -f target/stm32g0x.cfg` | STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x | R02-006 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
-| 构建/编译（SDK 安装与版本排查） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler` | STM32CubeG0 v1.6.x（按本篇版本） | R02-006 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
-| 烧录/下载（SDK 安装与版本核对） | `arm-none-eabi-size build/firmware.elf` | STM32CubeG0 v1.6.x（按本表版本） | R02-006 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
-| 调试/寄存器查看（SDK 安装与版本核对） | `STM32CubeMX -q project.ioc` | STM32CubeG0 v1.6.x（按本篇版本） | R02-006 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
-| 日志/产物核验（SDK 安装与版本排查） | `arm-none-eabi-gcc --version` | STM32CubeG0 v1.6.x（按本表版本） | R02-006 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
+| 版本/环境核对（SDK 安装与版本核对） | `openocd -f interface/stlink.cfg -f target/stm32g0x.cfg` | STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x | 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
+| 构建/编译（SDK 安装与版本排查） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler` | STM32CubeG0 v1.6.x（按本篇版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
+| 烧录/下载（SDK 安装与版本核对） | `arm-none-eabi-size build/firmware.elf` | STM32CubeG0 v1.6.x（按本表版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
+| 调试/寄存器查看（SDK 安装与版本核对） | `STM32CubeMX -q project.ioc` | STM32CubeG0 v1.6.x（按本篇版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
+| 日志/产物核验（SDK 安装与版本排查） | `arm-none-eabi-gcc --version` | STM32CubeG0 v1.6.x（按本表版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32G0 · 工具链命令 · SDK 安装与版本检查（R02-006）
+# STM32G0 · 工具链命令 · SDK 安装与版本检查（）
 # 适用: STM32G030F6P6 | SDK: STM32CubeG0 v1.6.x / HAL v1.6.x / LL v1.6.x | 核验: 2026-12-16
 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'R02-006 | SDK 安装与版本检查 | openocd -f interface/stlink.cf'
+echo ' | SDK 安装与版本检查 | openocd -f interface/stlink.cf'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32G030F6P6 的「SDK 安装与版本复核」复核清单复核 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg 与 arm-none-eabi-size build/firmware.elf，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32G030F6P6 的「SDK 安装与版本复核」复核清单复核 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg 与 arm-none-eabi-size build/firmware.elf，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-006 | SDK 安装与版本检查 | openocd -f interface/stlink.cf'
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「SDK 安装与版本排查」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STM32G030F6P6）：围绕「SDK 安装与版本查验」在 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_1_IRQHandler` 的输出，并复核 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 arm-none-eabi-size build/firmware.elf 作交叉比对，对照 `TIM3_ARR` 与 `EXTI2` 比对周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 arm-none-eabi-size build/firmware.elf 作交叉比对，对照 `TIM3_ARR` 与 `EXTI2` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1 PWM 无输出（BDTR.MOE=0）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32G030F6P6｜SDK STM32CubeG0 v1.6.x｜文档 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STM32G030F6P6｜SDK STM32CubeG0 v1.6.x｜文档 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STM32G0 | STM32G030F6P6
+#  复核命令单 | STM32G0 | STM32G030F6P6
 # 主题: SDK 安装与版本检查 | 焦点: openocd -f interface/stlink.cfg -f target/stm32g0x.cfg
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32g0x.cfg
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-g0-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-g0-toolchain-001.md)
+
+---
+
+**上一篇**：[STM32G0 工具链命令速查表：迁移后的工具链切换（STM32G031K8T6](./r02-stm32-g0-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G0 模块接线速查表：光敏/LDR 与 ADC 分压（STM32G030F6P6](./r02-stm32-g0-wiring-001.md)

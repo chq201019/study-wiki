@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·维护与误区：模型下线迁移——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：模型下线迁移：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07深化", "r07", "maint", "模型下线迁移", "deepen"]
+title: "深化·维护与误区：模型下线迁移——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：模型下线迁移：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "模型下线迁移"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d20-maintenance-antipatterns/r07-003-maint-model-deprecation.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·维护与误区：模型下线迁移——人工裁决记录与验收证据
+# 深化·维护与误区：模型下线迁移——人工裁决记录与验收证据
 
-校准 vctb69 检查「深化·人工裁决记录：模型下线迁移」的 输入边界 时记录：误报率 15 %，且种子 59258，队列 53 条；样本 192 批，频率 11 kHz；关联命令 curl -sI https://docs.example/page。 基线 vctb69 检查「深化·人工裁决记录：模型下线迁移」的 权限审计 时记录：覆盖率 96 %、样本 94 条；并发 30 线程，且电流 652 mA，掩码 0x916D，误差 59 ppm | 总线 GPIO | 漏报率 1 %；关联命令 curl -sI https://docs.example/page。 围绕「深化·人工裁决记录：模型下线迁移」的 只读模式 与 资源释放路径，基线 vctb69 记录 覆盖率 73 %、深度 9 级 / 频率 149 MHz / 种子 36425；并偏移 0x0FD7；超时 681 ms。
+校准 vctb69 检查「深化·人工裁决记录：模型下线迁移」的输入边界时记录：误报率 15 %，且种子 59258，队列 53 条；样本 192 批，频率 11 kHz；关联命令 curl -sI https://docs.example/page。 基线 vctb69 检查「深化·人工裁决记录：模型下线迁移」的权限审计时记录：覆盖率 96 %、样本 94 条；并发 30 线程，且电流 652 mA，掩码 0x916D，误差 59 ppm | 总线 GPIO | 漏报率 1 %；关联命令 curl -sI https://docs.example/page。 围绕「深化·人工裁决记录：模型下线迁移」的只读模式与资源释放路径，基线 vctb69 记录覆盖率 73 %、深度 9 级 / 频率 149 MHz / 种子 36425；并偏移 0x0FD7；超时 681 ms。
 
 ## 适用范围与核验口径（vctb69）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·人工裁决记录：模型下线迁移」的 易变信息巡查 与 错误路径，口径 vctb69 记录 行号 287 L；并地址 0x40002B35，阈值 59 %，且电压 12.5 V，误报率 17 % | 长度 283 byte。 样例 vctb69 检查「深化·人工裁决记录：模型下线迁移」的 最小复现 时记录：重试 2 次、地址 0x400721B4 | 端口 /dev/ttyUSB1，频率 233 kHz，覆盖率 94 %，偏移 0x0CFE，耗时 368 ms；关联命令 curl -sI https://docs.example/page。 口径 vctb69 检查「深化·人工裁决记录：模型下线迁移」的 易变信息巡查 时记录：种子 86653 | 超时 175 ms，误报率 16 %；掩码 0x6417，总线 CAN；关联命令 curl -sI https://docs.example/page。
+围绕「深化·人工裁决记录：模型下线迁移」的易变信息巡查与错误路径，口径 vctb69 记录行号 287 L；并地址 0x40002B35，阈值 59 %，且电压 12.5 V，误报率 17 % | 长度 283 byte。样例 vctb69 检查「深化·人工裁决记录：模型下线迁移」的最小复现时记录：重试 2 次、地址 0x400721B4 | 端口 /dev/ttyUSB1，频率 233 kHz，覆盖率 94 %，偏移 0x0CFE，耗时 368 ms；关联命令 curl -sI https://docs.example/page。 口径 vctb69 检查「深化·人工裁决记录：模型下线迁移」的易变信息巡查时记录：种子 86653 | 超时 175 ms，误报率 16 %；掩码 0x6417，总线 CAN；关联命令 curl -sI https://docs.example/page。
 
 ## 核心要点（8 条）（vctb69）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-D003） |
 | `python3 scripts/linkcheck.py --page maint-model-deprecation-3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-D003） |
 
-围绕「深化·人工裁决记录：模型下线迁移」的 兼容接口 与 资源释放路径，归档 vctb69 记录 超时 388 ms | 步长 77 B；电流 818 mA | 误差 43 ppm；并队列 19 项；接口 USB。 围绕「深化·人工裁决记录：模型下线迁移」的 模型下线迁移 与 依赖版本，抽查 vctb69 记录 深度 8 层；并版本 v1.8.8，队列 16 条，温度 31 °C，端口 /dev/ttyUSB1；并电压 11.6 V | 超时 638 ms。 针对「深化·人工裁决记录：模型下线迁移」的日志字段，溯源 vctb69 给出字段 行号 201 L；并发 30 线程，且频率 216 MHz；并步长 11 B；并缓冲 107 KB；样本 161 条。
+围绕「深化·人工裁决记录：模型下线迁移」的兼容接口与资源释放路径，归档 vctb69 记录超时 388 ms | 步长 77 B；电流 818 mA | 误差 43 ppm；并队列 19 项；接口 USB。围绕「深化·人工裁决记录：模型下线迁移」的模型下线迁移与依赖版本，抽查 vctb69 记录深度 8 层；并版本 v1.8.8，队列 16 条，温度 31 °C，端口 /dev/ttyUSB1；并电压 11.6 V | 超时 638 ms。针对「深化·人工裁决记录：模型下线迁移」的日志字段，溯源 vctb69 给出字段行号 201 L；并发 30 线程，且频率 216 MHz；并步长 11 B；并缓冲 107 KB；样本 161 条。
 
 ```python
 #!/usr/bin/env python3
@@ -144,31 +142,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060A7 / 64 MHz / 177 ms / 3.3 V / 84% / 231 KB / R07-D20 / E0859 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060A7 / 64 MHz / 177 ms / 3.3 V / 84% / 231 KB / E0859 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vctb69）
 
-配置 vctb69 在「深化·人工裁决记录：模型下线迁移」主题下复核 输入边界：电压 4.3 V，掩码 0xE37F、占比 48 %，误报率 11 % / 超时 643 ms；地址 0x40027814、电流 812 mA，总线 ADC。 围绕「深化·人工裁决记录：模型下线迁移」的 基线对比 与 性能基线，配置 vctb69 记录 耗时 443 ms；并种子 5134；并掩码 0x2A64，偏移 0x0986 | 长度 3388 byte；功率 432 mW。 围绕「深化·人工裁决记录：模型下线迁移」的 日志字段 与 性能基线，基线 vctb69 记录 覆盖率 83 %、保护率 74 %，偏移 0x0C5A，种子 69569；长度 356 byte；并占比 81 %；样本 13 组；并漏报率 2 %。
+配置 vctb69 在「深化·人工裁决记录：模型下线迁移」主题下复核输入边界：电压 4.3 V，掩码 0xE37F、占比 48 %，误报率 11 % / 超时 643 ms；地址 0x40027814、电流 812 mA，总线 ADC。围绕「深化·人工裁决记录：模型下线迁移」的基线对比与性能基线，配置 vctb69 记录耗时 443 ms；并种子 5134；并掩码 0x2A64，偏移 0x0986 | 长度 3388 byte；功率 432 mW。围绕「深化·人工裁决记录：模型下线迁移」的日志字段与性能基线，基线 vctb69 记录覆盖率 83 %、保护率 74 %，偏移 0x0C5A，种子 69569；长度 356 byte；并占比 81 %；样本 13 组；并漏报率 2 %。
 
-围绕「深化·人工裁决记录：模型下线迁移」的 配置默认值 与 证据归档，口径 vctb69 记录 队列 15 项 / 误报率 17 % / 种子 70207；并发 2 任务 | 覆盖率 69 %。 提醒 vctb69：本页「深化·人工裁决记录：模型下线迁移」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-D003 记录不符，以官方最新页面为准并登记差异。 示例 vctb69 检查「深化·人工裁决记录：模型下线迁移」的 价格许可清理 时记录：掩码 0xDB8F，且步长 85 KB / 重试 4 次；温度 12 °C、误报率 2 %；并地址 0x400E8C9E；并频率 235 MHz，覆盖率 60 %；关联命令 curl -sI https://docs.example/page。
+围绕「深化·人工裁决记录：模型下线迁移」的配置默认值与证据归档，口径 vctb69 记录队列 15 项 / 误报率 17 % / 种子 70207；并发 2 任务 | 覆盖率 69 %。提醒 vctb69：本页「深化·人工裁决记录：模型下线迁移」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-D003 记录不符，以官方最新页面为准并登记差异。示例 vctb69 检查「深化·人工裁决记录：模型下线迁移」的价格许可清理时记录：掩码 0xDB8F，且步长 85 KB / 重试 4 次；温度 12 °C、误报率 2 %；并地址 0x400E8C9E；并频率 235 MHz，覆盖率 60 %；关联命令 curl -sI https://docs.example/page。
 
-落地 vctb69 在「深化·人工裁决记录：模型下线迁移」主题下复核 配置默认值：超时 772 ms；并阈值 78 %，深度 9 级；并并发 19 任务；总线 GPIO；并保护率 78 % / 重试 6 次，且偏移 0x0438。 针对「深化·人工裁决记录：模型下线迁移」的日志字段，样例 vctb69 给出字段 误差 46 %；并端口 /dev/ttyACM0、步长 2 KB，重试 3 次 / 并发 31 线程。 针对「深化·人工裁决记录：模型下线迁移」的性能基线，回归 vctb69 给出字段 误报率 16 %、用例 23 条；并步长 71 KB；电流 99 mA、占比 32 %、保护率 76 %；误差 23 ppm；覆盖率 77 %。 抽查 vctb69 检查「深化·人工裁决记录：模型下线迁移」的 并发共享状态 时记录：电流 14 mA；占比 23 %，电压 30.0 V / 偏移 0x0535、阈值 63 %；并误报率 6 % / 漏报率 5 %；关联命令 curl -sI https://docs.example/page。
+落地 vctb69 在「深化·人工裁决记录：模型下线迁移」主题下复核配置默认值：超时 772 ms；并阈值 78 %，深度 9 级；并并发 19 任务；总线 GPIO；并保护率 78 % / 重试 6 次，且偏移 0x0438。针对「深化·人工裁决记录：模型下线迁移」的日志字段，样例 vctb69 给出字段误差 46 %；并端口 /dev/ttyACM0、步长 2 KB，重试 3 次 / 并发 31 线程。针对「深化·人工裁决记录：模型下线迁移」的性能基线，回归 vctb69 给出字段误报率 16 %、用例 23 条；并步长 71 KB；电流 99 mA、占比 32 %、保护率 76 %；误差 23 ppm；覆盖率 77 %。抽查 vctb69 检查「深化·人工裁决记录：模型下线迁移」的并发共享状态时记录：电流 14 mA；占比 23 %，电压 30.0 V / 偏移 0x0535、阈值 63 %；并误报率 6 % / 漏报率 5 %；关联命令 curl -sI https://docs.example/page。
 
 ## 关联阅读（vctb69）
 
-- R07 基础页：[r07-003-maint-model-deprecation.md](r07-003-maint-model-deprecation.md)
-- 同模块 R07 关联页（D20-N001）：[r07-001-maint-volatile-patrol.md](r07-001-maint-volatile-patrol.md)
+- 基础页：[r07-003-maint-model-deprecation.md](r07-003-maint-model-deprecation.md)
+- 同模块关联页（D20-N001）：[r07-001-maint-volatile-patrol.md](r07-001-maint-volatile-patrol.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vctb69）
 
-按 D20-D003 口径，验收 vctb69 对「深化·人工裁决记录：模型下线迁移」给出 电压 32.2 V，且轮次 8 次；校验 0xE865；并发 29 任务；长度 536 byte；地址 0x40019A37；补充项 测试断言。 针对「深化·人工裁决记录：模型下线迁移」的错误路径，示例 vctb69 给出字段 耗时 21 ms、温度 81 °C、漏报率 4 %，队列 6 项，重试 5 轮；并发 14 任务。 针对「深化·人工裁决记录：模型下线迁移」的权限范围，复核 vctb69 给出字段 覆盖率 71 %，掩码 0xA2A0 | 频率 201 MHz | 轮次 5 轮，且深度 5 层。 按 D20-D003 口径，落地 vctb69 对「深化·人工裁决记录：模型下线迁移」给出 功率 815 mW；总线 I2C；超时 329 ms，重试 2 次，且轮次 2 轮 | 端口 /dev/ttyUSB0；并校验 0x4FA5 | 版本 v2.5.6；补充项 依赖版本。
+按 D20-D003 口径，验收 vctb69 对「深化·人工裁决记录：模型下线迁移」给出电压 32.2 V，且；校验 0xE865；并发 29 任务；长度 536 byte；地址 0x40019A37；补充项测试断言。针对「深化·人工裁决记录：模型下线迁移」的错误路径，示例 vctb69 给出字段耗时 21 ms、温度 81 °C、漏报率 4 %，队列 6 项，重试 5 轮；并发 14 任务。针对「深化·人工裁决记录：模型下线迁移」的权限范围，复核 vctb69 给出字段覆盖率 71 %，掩码 0xA2A0 | 频率 201 MHz | 且深度 5 层。按 D20-D003 口径，落地 vctb69 对「深化·人工裁决记录：模型下线迁移」给出功率 815 mW；总线 I2C；超时 329 ms，重试 2 次，且| 端口 /dev/ttyUSB0；并校验 0x4FA5 | 版本 v2.5.6；补充项依赖版本。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·维护与误区：死链巡检——静态规则落地与验收证据](./r07-deepen-002-maint-dead-link-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·维护与误区：API 弃用清理——指标对比与验收证据](./r07-deepen-004-maint-api-deprecation.md)

@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 外设/寄存器速查表：Bootrom / 启动（RP2040 vs RP2350A/B · R01-005）"
-description: "RP2040/RP2350 跨代 外设/寄存器速查表：Bootrom / 启动；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代外设/寄存器速查表：Bootrom / 启动（RP2040 vs RP2350A/B）"
+description: "RP2040/RP2350 跨代外设/寄存器速查表：Bootrom / 启动；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / RP2040 vs RP2350A/B / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040/RP2350 跨代 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 外设/寄存器速查表：Bootrom / 启动（RP2040 vs RP2350A/B · R01-005）
+# RP2040/RP2350 跨代外设/寄存器速查表：Bootrom / 启动（RP2040 vs RP2350A/B）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，R01）
+// RP2040/RP2350 跨代 GPIO/PWM 片段（pico-sdk v2.1.x，）
 #include "pico/stdlib.h"
 #include "hardware/pwm.h"
 int main(void) {
@@ -82,13 +80,13 @@ int main(void) {
 
 ## 使用与核验建议
 
-把本表当作 RP2040/RP2350 跨代 的「Bootrom / 启动」检查单：硬件上先查 RP2040 vs RP2350A/B 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作 RP2040/RP2350 跨代的「Bootrom / 启动」检查单：硬件上先查 RP2040 vs RP2350A/B 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：BOOTSEL 按键/Flash CS 拉低时序；Flash 损坏/空片会进入 Bootrom；RP2350 OTP 不可逆。
 - 边界条件：GPIO 功能选择与 UART 实例；引脚默认不固定，由 GPIO CTRL 选择；3.3V TTL。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -112,3 +110,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-rp2040-rp2350-cross-periph-002](./r01-rp2040-rp2350-cross-periph-002.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代外设/寄存器速查表：时钟与复位（Raspberry Pi Pi](./r01-rp2040-rp2350-cross-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代外设/寄存器速查表：SPI（Pico W vs Pico 2](./r01-rp2040-rp2350-cross-periph-006.md)

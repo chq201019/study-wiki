@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：边界与等价类测试 的Flash 分区边界"
-description: "边界与等价类测试：Flash 分区边界：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "boundary", "flash-boundary"]
+title: " 测试：边界与等价类测试的Flash 分区边界"
+description: "边界与等价类测试：Flash 分区边界：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "flash-boundary"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：边界与等价类测试 的Flash 分区边界
+# 测试：边界与等价类测试的Flash 分区边界
 
-针对「边界与等价类测试：Flash 分区边界」的配置默认值，记录 cvld25 给出字段 漏报率 1 %、版本 v5.7.7；耗时 31 ms，且保护率 76 %，功率 428 mW，且接口 GPIO。 采样 cvld25 在「边界与等价类测试：Flash 分区边界」主题下复核 错误路径：样本 43 份；缓冲 172 byte、超时 85 ms，且误报率 19 %、种子 86459，地址 0x400B93BA。 示例 cvld25（D06-N020）在「边界与等价类测试：Flash 分区边界」主题下复核：长度 2775 byte；并总线 SPI，误报率 7 %；并漏报率 1 %、阈值 68 %。
+针对「边界与等价类测试：Flash 分区边界」的配置默认值，记录 cvld25 给出字段漏报率 1 %、版本 v5.7.7；耗时 31 ms，且保护率 76 %，功率 428 mW，且接口 GPIO。采样 cvld25 在「边界与等价类测试：Flash 分区边界」主题下复核错误路径：样本 43 份；缓冲 172 byte、超时 85 ms，且误报率 19 %、种子 86459，地址 0x400B93BA。示例 cvld25（D06-N020）在「边界与等价类测试：Flash 分区边界」主题下复核：长度 2775 byte；并总线 SPI，误报率 7 %；并漏报率 1 %、阈值 68 %。
 
 ## 适用范围与核验口径（cvld25）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-N020 口径，复核 cvld25 对「边界与等价类测试：Flash 分区边界」给出 电流 847 mA；并长度 95 KB，且偏移 0x0206，接口 DMA / 重试 5 次 | 误差 103 %；超时 543 ms；补充项 权限审计。 针对「边界与等价类测试：Flash 分区边界」的版本核验，回归 cvld25 给出字段 种子 86182，深度 2 层；掩码 0x65C0；长度 2732 byte；并偏移 0x0652，超时 87 ms。 提醒 cvld25：本页「边界与等价类测试：Flash 分区边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N020 记录不符，以官方最新页面为准并登记差异。
+按 D06-N020 口径，复核 cvld25 对「边界与等价类测试：Flash 分区边界」给出电流 847 mA；并长度 95 KB，且偏移 0x0206，接口 DMA / 重试 5 次 | 误差 103 %；超时 543 ms；补充项权限审计。针对「边界与等价类测试：Flash 分区边界」的版本核验，回归 cvld25 给出字段种子 86182，深度 2 层；掩码 0x65C0；长度 2732 byte；并偏移 0x0652，超时 87 ms。提醒 cvld25：本页「边界与等价类测试：Flash 分区边界」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N020 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（cvld25）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k flash_boundary` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N020） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N020） |
 
-拆解 cvld25 检查「边界与等价类测试：Flash 分区边界」的 基线对比 时记录：缓冲 134 byte；用例 10 条，种子 69474 | 耗时 442 ms；并深度 11 级；并地址 0x4000A75B / 总线 ADC；关联命令 pytest -q -k flash_boundary --maxfai。 针对「边界与等价类测试：Flash 分区边界」的错误路径，示例 cvld25 给出字段 覆盖率 98 %；掩码 0xF172，频率 133 kHz / 接口 CAN；并误差 39 %。 校准 cvld25 在「边界与等价类测试：Flash 分区边界」主题下复核 证据归档：版本 v7.4.9、种子 23343，队列 36 条，且校验 0x4E48 | 缓冲 163 KB；并误报率 13 %；步长 84 B；并依赖 7 项。
+拆解 cvld25 检查「边界与等价类测试：Flash 分区边界」的基线对比时记录：缓冲 134 byte；用例 10 条，种子 69474 | 耗时 442 ms；并深度 11 级；并地址 0x4000A75B / 总线 ADC；关联命令 pytest -q -k flash_boundary --maxfai。针对「边界与等价类测试：Flash 分区边界」的错误路径，示例 cvld25 给出字段覆盖率 98 %；掩码 0xF172，频率 133 kHz / 接口 CAN；并误差 39 %。校准 cvld25 在「边界与等价类测试：Flash 分区边界」主题下复核证据归档：版本 v7.4.9、种子 23343，队列 36 条，且校验 0x4E48 | 缓冲 163 KB；并误报率 13 %；步长 84 B；并依赖 7 项。
 
 ```python
 # Flash 分区边界 边界值参数化（D06-N020）
@@ -92,7 +91,7 @@ pytest -q -k flash_boundary -o junit_family=xunit2 --junitxml=reports/boundary-f
 
 ## 可核验事实清单（10 条）（cvld25）
 
-- **事实 1：** 记录 D06-N020：Flash 分区边界 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k flash_boundary --maxfail=1 --tb=short`（0x05E2 / 186 ms / 3.0 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N020）
+- **事实 1：** 记录 D06-N020：Flash 分区边界使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q -k flash_boundary --maxfail=1 --tb=short`（0x05E2 / 186 ms / 3.0 V / PWM / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N020）
 - **事实 2：** 测试断言：boundary；针对「Flash 分区边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x091A / 199 ms / 3.1 V / GPIO / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N020）
 - **事实 3：** 失败模式：boundary 场景下只断言非空或未覆盖边界（0x0FE6 / 212 ms / 3.2 V / I2C / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N020）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0EF1 / 225 ms / 3.3 V / CAN / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N020）
@@ -140,31 +139,35 @@ pytest -q -k flash_boundary -o junit_family=xunit2 --junitxml=reports/boundary-f
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C07C / 112 MHz / 134 ms / 3.1 V / 80% / 188 KB / R07-D06 / E0960 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C07C / 112 MHz / 134 ms / 3.1 V / 80% / 188 KB / E0960 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cvld25）
 
-按 D06-N020 口径，示例 cvld25 对「边界与等价类测试：Flash 分区边界」给出 频率 104 MHz；并发 22 线程，队列 63 项；样本 12 组，地址 0x4002C67E；补充项 并发共享状态。 验收 cvld25（D06-N020）在「边界与等价类测试：Flash 分区边界」主题下复核：缓冲 198 byte；轮次 3 轮，偏移 0x0B11、接口 CAN / 长度 3199 byte、种子 93868 / 耗时 88 ms；并重试 2 次。 标注 cvld25 检查「边界与等价类测试：Flash 分区边界」的 回归基线 时记录：阈值 63 %；并占比 29 %，轮次 6 次；漏报率 0 % / 保护率 97 %，覆盖率 93 %；误报率 3 %，且并发 25 任务；关联命令 pytest -q -k flash_boundary --maxfai。
+按 D06-N020 口径，示例 cvld25 对「边界与等价类测试：Flash 分区边界」给出频率 104 MHz；并发 22 线程，队列 63 项；样本 12 组，地址 0x4002C67E；补充项并发共享状态。验收 cvld25（D06-N020）在「边界与等价类测试：Flash 分区边界」主题下复核：缓冲 198 byte；偏移 0x0B11、接口 CAN / 长度 3199 byte、种子 93868 / 耗时 88 ms；并重试 2 次。标注 cvld25 检查「边界与等价类测试：Flash 分区边界」的回归基线时记录：阈值 63 %；并占比 29 %，；漏报率 0 % / 保护率 97 %，覆盖率 93 %；误报率 3 %，且并发 25 任务；关联命令 pytest -q -k flash_boundary --maxfai。
 
-围绕「边界与等价类测试：Flash 分区边界」的 回滚步骤 与 配置默认值，拆解 cvld25 记录 地址 0x4009226E；版本 v4.9.2，电流 541 mA；并功率 682 mW / 掩码 0x6290、超时 45 ms。 按 D06-N020 口径，对照 cvld25 对「边界与等价类测试：Flash 分区边界」给出 接口 SDIO / 缓冲 218 byte，占比 81 %，且电压 17.1 V，用例 15 条；误差 129 ppm；并地址 0x40006D8F；补充项 依赖版本。 按 D06-N020 口径，配置 cvld25 对「边界与等价类测试：Flash 分区边界」给出 地址 0x400FF537，步长 92 B；并种子 27948；电压 19.3 V / 超时 500 ms | 缓冲 183 KB / 轮次 2 次；补充项 测试断言。
+围绕「边界与等价类测试：Flash 分区边界」的回滚步骤与配置默认值，拆解 cvld25 记录地址 0x4009226E；版本 v4.9.2，电流 541 mA；并功率 682 mW / 掩码 0x6290、超时 45 ms。按 D06-N020 口径，对照 cvld25 对「边界与等价类测试：Flash 分区边界」给出接口 SDIO / 缓冲 218 byte，占比 81 %，且电压 17.1 V，用例 15 条；误差 129 ppm；并地址 0x40006D8F；补充项依赖版本。按 D06-N020 口径，配置 cvld25 对「边界与等价类测试：Flash 分区边界」给出地址 0x400FF537，步长 92 B；并种子 27948；电压 19.3 V / 超时 500 ms | 缓冲 183 KB /；补充项测试断言。
 
-围绕「边界与等价类测试：Flash 分区边界」的 并发共享状态 与 版本核验，口径 cvld25 记录 阈值 88 % | 温度 62 °C；版本 v3.4.5，且用例 4 个，步长 49 KB、保护率 82 %，且耗时 445 ms；并总线 DMA。 针对「边界与等价类测试：Flash 分区边界」的日志字段，跟踪 cvld25 给出字段 深度 10 级；总线 PWM，队列 16 条，依赖 34 项；种子 26646、样本 77 份。 校准 cvld25（D06-N020）在「边界与等价类测试：Flash 分区边界」主题下复核：误报率 19 % / 超时 786 ms / 电压 28.4 V；并用例 16 条；依赖 17 个，温度 83 °C。 按 D06-N020 口径，验收 cvld25 对「边界与等价类测试：Flash 分区边界」给出 地址 0x400856F9；并总线 DMA，校验 0xDC6F；步长 32 B；耗时 313 ms；补充项 版本核验。
+围绕「边界与等价类测试：Flash 分区边界」的并发共享状态与版本核验，口径 cvld25 记录阈值 88 % | 温度 62 °C；版本 v3.4.5，且用例 4 个，步长 49 KB、保护率 82 %，且耗时 445 ms；并总线 DMA。针对「边界与等价类测试：Flash 分区边界」的日志字段，跟踪 cvld25 给出字段深度 10 级；总线 PWM，队列 16 条，依赖 34 项；种子 26646、样本 77 份。校准 cvld25（D06-N020）在「边界与等价类测试：Flash 分区边界」主题下复核：误报率 19 % / 超时 786 ms / 电压 28.4 V；并用例 16 条；依赖 17 个，温度 83 °C。按 D06-N020 口径，验收 cvld25 对「边界与等价类测试：Flash 分区边界」给出地址 0x400856F9；并总线 DMA，校验 0xDC6F；步长 32 B；耗时 313 ms；补充项版本核验。
 
 ## 关联阅读（cvld25）
 
-- R07 配套深化页：[r07-deepen-020-boundary-flash-boundary.md](r07-deepen-020-boundary-flash-boundary.md)
-- 同模块 R07 关联页（D06-N003）：[r07-003-unit-varint.md](r07-003-unit-varint.md)
+- 配套深化页：[r07-deepen-020-boundary-flash-boundary.md](r07-deepen-020-boundary-flash-boundary.md)
+- 同模块关联页（D06-N003）：[r07-003-unit-varint.md](r07-003-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cvld25）
 
-验收 cvld25 在「边界与等价类测试：Flash 分区边界」主题下复核 测试断言：覆盖率 95 %、样本 16 份、总线 ADC / 并发 11 线程 | 步长 66 KB。 围绕「边界与等价类测试：Flash 分区边界」的 失败注入 与 权限审计，核对 cvld25 记录 频率 73 MHz；深度 9 级；误差 124 %，电压 29.3 V | 行号 384 L，依赖 15 个 | 步长 4 KB。 围绕「边界与等价类测试：Flash 分区边界」的 失败复现 与 输出格式，归档 cvld25 记录 误差 120 % | 电压 21.4 V；样本 172 份；并保护率 81 %、掩码 0x5486，总线 GPIO。 按 D06-N020 口径，验收 cvld25 对「边界与等价类测试：Flash 分区边界」给出 频率 150 kHz / 覆盖率 95 %，样本 76 条；并重试 1 次、轮次 2 次；并地址 0x40077EC0；电压 6.6 V；补充项 日志字段。
+验收 cvld25 在「边界与等价类测试：Flash 分区边界」主题下复核测试断言：覆盖率 95 %、样本 16 份、总线 ADC / 并发 11 线程 | 步长 66 KB。围绕「边界与等价类测试：Flash 分区边界」的失败注入与权限审计，核对 cvld25 记录频率 73 MHz；深度 9 级；误差 124 %，电压 29.3 V | 行号 384 L，依赖 15 个 | 步长 4 KB。围绕「边界与等价类测试：Flash 分区边界」的失败复现与输出格式，归档 cvld25 记录误差 120 % | 电压 21.4 V；样本 172 份；并保护率 81 %、掩码 0x5486，总线 GPIO。按 D06-N020 口径，验收 cvld25 对「边界与等价类测试：Flash 分区边界」给出频率 150 kHz / 覆盖率 95 %，样本 76 条；并重试 1 次；并地址 0x40077EC0；电压 6.6 V；补充项日志字段。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的MTU 尺寸](./r07-019-boundary-mtu-size.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的编解码往返](./r07-021-property-mutation-roundtrip-codec.md)

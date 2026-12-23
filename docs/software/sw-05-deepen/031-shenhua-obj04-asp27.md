@@ -1,12 +1,6 @@
 ---
 category: software
-deepened_batch: SW-05
-deepened_from: software/sw-05-deepen/031-shenhua-obj04-asp27.md
-deepened_in: 第2层R08
 description: Make 依赖规则的数据处理与持久化：面向深化：Make 依赖规则：数据处理与持久化（复盘）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sources:
 - ISO/IEC 9899 C Standard and GCC Manual
 - Pro Git (2nd Edition) and Git Official Documentation
@@ -26,13 +20,10 @@ tags:
 - software
 - sw-05
 - 基座与快速上手
-- r06
 - RTOS并发调度
 - scheduling
 - lowpower
 - inplace
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/camera
 - camera
@@ -49,20 +40,18 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「RTOS 任务/中断/DMA 并发」对《深化：Make 依赖规则：数据处理与持久化（复盘）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-05-198）。
 
-> **第 2 层 R06 深化说明**：围绕「任务创建与状态机」对《深化：Make 依赖规则：数据处理与持久化（复盘）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-05-193）。
 
-# 深化：Make 依赖规则：数据处理与持久化（复盘）
+# Make 依赖规则：数据处理与持久化（复盘）
 
 > 结论先行：针对 **Make 依赖规则** 的 **数据处理与持久化**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「编译链接、CMake/Make、Git 与工程化」（SW-05，基座与快速上手），平台前提为 C/C++ 主机工具链；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：数据处理与持久化的结论与适用边界
 
-数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性。 在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性。在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-学习与实施Make 依赖规则的数据处理与持久化时，先建立最小可复现基线，再逐步扩展到真实场景。 本文以「数据处理与持久化」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
+学习与实施Make 依赖规则的数据处理与持久化时，先建立最小可复现基线，再逐步扩展到真实场景。本文以「数据处理与持久化」为主线，结合 SW-05 的主题「编译链接、CMake/Make、Git 与工程化」给出可复现步骤、参数对照表和常见误区。
 
 编写与Make 依赖规则相关的代码时，先明确输入、输出、错误码与资源上限，使用 -Wall -Wextra 等编译警告并开启调试符号，避免依赖未定义行为。
 
@@ -107,7 +96,7 @@ int main(void) {
 }
 ```
 
-遇到不一致时不要急于更换器件，先核对目标依赖变化才重新构建是否与当前板卡版本和软件配置匹配。 特别要确认 `目标依赖变化才重新构建` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+遇到不一致时不要急于更换器件，先核对目标依赖变化才重新构建是否与当前板卡版本和软件配置匹配。特别要确认 `目标依赖变化才重新构建` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 代码评审关注正确性、边界条件、并发安全、资源释放与可维护性，命名与格式交给自动格式化工具，评审意见要落到提交或任务记录。
 
@@ -134,8 +123,8 @@ int main(void) {
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| Make 依赖规则 参数 | 目标依赖变化才重新构建 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 数据处理与持久化 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| Make 依赖规则参数 | 目标依赖变化才重新构建在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 数据处理与持久化实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -184,69 +173,68 @@ int main(void) {
 
 - [传导射频测试：测量与验证方法（验收）](/docs/hardware/r01-hw07-rf-antenna/152-obj15-asp14)（硬件开发·HW-07）
 - [ESP32-S2：复位源与启动模式（实战）](/docs/chips/r01-ch02-esp-family/046-obj02-asp05)（芯片专栏·CH-02）
-- [深化：ESP-IDF 安装：工具安装与版本确认（实战）](/docs/quickstart/qs-01-deepen/012-shenhua-obj01-asp02)（快速上手·QS-01）
+- [ESP-IDF 安装：工具安装与版本确认（实战）](/docs/quickstart/qs-01-deepen/012-shenhua-obj01-asp02)（快速上手·QS-01）
 - 原页互链：[Thread 与 802.15.4：角色、路由与边界路由器](/docs/software/matter-thread/01-thread)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP-IDF gpio_config：RTOS任务与中断协作（复盘）](/docs/software/r02-sw-01-deepen/r02-deepen-sw-01-009)
-
----
-
-### R03 独立深化页互链
-
-- [深化：Modbus RTU 主机轮询：流控与时钟拉伸处理（实战）](/docs/software/r03-sw-05-deepen/r03-deepen-sw-05-006)
+- [ESP-IDF gpio_config：RTOS任务与中断协作（复盘）](/docs/software/r02-sw-01-deepen/r02-deepen-sw-01-009)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：电源路径管理：CAN/Modbus 驱动通信（热设计）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-022)
-
----
-
-### R05 独立深化页互链
-
-- [深化：BLE 配网 GATT 服务设计：重连退避与超时预算（低功耗）](/docs/software/r05-sw-05-deepen/r05-deepen-sw-05-016)
-
+- [Modbus RTU 主机轮询：流控与时钟拉伸处理（实战）](/docs/software/r03-sw-05-deepen/r03-deepen-sw-05-006)
 
 ---
 
-## 第 2 层 R06 深化说明
+### 延伸阅读
 
-> 先看结论：《深化：Make 依赖规则：数据处理与持久化（复盘）》 做 任务创建与状态机 时，先量 IDLE_TP 与 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs，再读 configUSE_TIME_SLICING 与 xTickCount（R06-SW-05-193）确认配置生效。
+- [电源路径管理：CAN/Modbus 驱动通信（热设计）](/docs/software/r04-sw-05-deepen/r04-deepen-sw-05-022)
+
+---
+
+### 延伸阅读
+
+- [BLE 配网 GATT 服务设计：重连退避与超时预算（低功耗）](/docs/software/r05-sw-05-deepen/r05-deepen-sw-05-016)
+
+
+---
+
+
+> 先看结论：《深化：Make 依赖规则：数据处理与持久化（复盘）》 做任务创建与状态机时，先量 IDLE_TP 与 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs，再读 configUSE_TIME_SLICING 与 xTickCount确认配置生效。
 
 ## 知识点 1：《深化：Make 依赖规则：数据处理与持久化（复盘）》的任务创建与状态机：缓存适用条件
 
-开始 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的 任务创建与状态机 之前，R06-SW-05-193 先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口冲突。《深化：Make 依赖规则：数据处理与持久化（复盘）》 在 R06-SW-05-193 里的关键约束是 数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；该约束决定了 任务创建与状态机 的可行边界与测量方法。
+开始 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的任务创建与状态机之前，先列出会被误占用的引脚、时钟门控与外设实例，避免与调试口冲突。《深化：Make 依赖规则：数据处理与持久化（复盘）》 在里的关键约束是数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；该约束决定了任务创建与状态机的可行边界与测量方法。
 
-- 记录号：R06-SW-05-193；对象：《深化：Make 依赖规则：数据处理与持久化（复盘）》（SW-05 / 调度与实时性）。
-- 关键约束：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：Make 依赖规则：数据处理与持久化（复盘）》（SW-05 / 调度与实时性）。
+- 关键约束：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：缓存；主参考：C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）。
-- 核心判据：IDLE_TP 波形、configUSE_TIME_SLICING 读回与 周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs 同时成立（R06-SW-05-193）。
+- 核心判据：IDLE_TP 波形、configUSE_TIME_SLICING 读回与周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs 同时成立。
 
-- R06-SW-05-193 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：Make 依赖规则：数据处理与持久化（复盘）》（SW-05）：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：Make 依赖规则：数据处理与持久化（复盘）》（SW-05）：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | 抢占式调度，tick 1000 Hz（1 ms）、优先级 11/15、周期 20 ms、WCET 420 µs、CPU 负载 48%、3 任务 |
 | F3 寄存器/配置 | configUSE_TIME_SLICING 与 xTickCount；接口调用 vTaskSuspendAll / vTaskDelayUntil |
 | F4 引脚/通道 | IDLE_TP；中断/事件 PendSV_Handler |
 | F5 异常与边界 | STACK_OVERFLOW；pdFAIL |
 | F6 公式/判据 | RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.42+0.00+0.00=0.43 ms；切换开销 3.5 µs |
-| F7 工具链/平台 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪；记录号 R06-SW-05-193 |
+| F7 工具链/平台 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：《深化：Make 依赖规则：数据处理与持久化（复盘）》的任务创建与状态机实测与复核（R06-SW-05-193）
+## 知识点 2：《深化：Make 依赖规则：数据处理与持久化（复盘）》的任务创建与状态机实测与复核
 
-测量 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的 任务创建与状态机 前，R06-SW-05-193 先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。为了让第二个人复现 R06-SW-05-193，每次调整只改一个变量，并保存调整前后 IDLE_TP 波形、configUSE_TIME_SLICING 读回与日志。
+测量 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的任务创建与状态机前，先在台架上校准时基与触发电平，并记录仪器序列号与固件版本。为了让第二个人复现，每次调整只改一个变量，并保存调整前后 IDLE_TP 波形、configUSE_TIME_SLICING 读回与日志。
 
-- R06-SW-05-193 的测量/复核表（调度与实时性，环境 25±2°C）：
+- 的测量/复核表（调度与实时性，环境 25±2°C）：
 
-| 测量项（R06-SW-05-193） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 周期与抖动 | 周期 20 ms | 抖动 ±3.5 µs | 超差 ＜0.5% | GPIO + 逻辑分析仪 |
 | WCET/响应 | WCET 420 µs | R=0.43 ms（含切换 3.5 µs） | R ≤ 截止期 | DWT CYCCNT / Ozone |
@@ -254,64 +242,64 @@ int main(void) {
 | 抢占与切换 | 3 任务 | 切换 3.5 µs | 切换 ＜10 µs | GPIO/OS 跟踪打点示波器 |
 | 边界/异常 | STACK_OVERFLOW | 优先级反转/饥饿可复现 | 恢复后指标回容差 | 注入高负载 + Trace |
 
-- R06-SW-05-193 的数值口径为 calculated，在 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 条件下用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 复核；超差时按故障树核对 IDLE_TP 与 xTickCount。
+- 的数值口径为 calculated，在 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 条件下用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪复核；超差时按故障树核对 IDLE_TP 与 xTickCount。
 
 ## 知识点 3：任务创建与状态机选型：《深化：Make 依赖规则：数据处理与持久化（复盘）》的替代与边界
 
-在 R06-SW-05-193 的对照表中，《深化：Make 依赖规则：数据处理与持久化（复盘）》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。在 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 与相邻平台之间移植 《深化：Make 依赖规则：数据处理与持久化（复盘）》 时，R06-SW-05-193 先对齐时钟/优先级与接口电平，再迁移 vTaskSuspendAll 调用。
+在的对照表中，《深化：Make 依赖规则：数据处理与持久化（复盘）》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。在 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 与相邻平台之间移植 《深化：Make 依赖规则：数据处理与持久化（复盘）》 时，先对齐时钟/优先级与接口电平，再迁移 vTaskSuspendAll 调用。
 
-- R06-SW-05-193 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-05-193） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） + vTaskSuspendAll + IDLE_TP | GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 验证 周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs |
+| 本页方案 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） + vTaskSuspendAll + IDLE_TP | GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪验证周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | configUSE_TIME_SLICING、PendSV_Handler 与 vTaskDelayUntil 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-05-193 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 回归 vTaskSuspendAll 与 STACK_OVERFLOW。
+- 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 回归 vTaskSuspendAll 与 STACK_OVERFLOW。
 
-- 兼容提醒（R06-SW-05-193）：核对 IDLE_TP 复用、configUSE_TIME_SLICING/xTickCount 位域与 PendSV_Handler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 IDLE_TP 复用、configUSE_TIME_SLICING/xTickCount 位域与 PendSV_Handler 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：《深化：Make 依赖规则：数据处理与持久化（复盘）》故障树与任务创建与状态机错误码
 
-排查 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的 任务创建与状态机 死锁时，R06-SW-05-193 记录任务等待链与持锁任务，并检查超时返回值 pdFAIL。对 《深化：Make 依赖规则：数据处理与持久化（复盘）》 做边界注入，R06-SW-05-193 覆盖断线、满载、错配置、过温与 PendSV_Handler 抢占，记录检测时间与恢复动作。
+排查 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的任务创建与状态机死锁时，记录任务等待链与持锁任务，并检查超时返回值 pdFAIL。对 《深化：Make 依赖规则：数据处理与持久化（复盘）》 做边界注入，覆盖断线、满载、错配置、过温与 PendSV_Handler 抢占，记录检测时间与恢复动作。
 
-- R06-SW-05-193 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-05-193） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | IDLE_TP 复用、时钟未起、configUSE_TIME_SLICING 未使能 | 读回 configUSE_TIME_SLICING 与 xTickCount，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | STACK_OVERFLOW | 优先级/栈/超时配置或远端错误 | 查 PendSV_Handler 计数、IDLE_TP 波形与 vTaskSuspendAll 返回值 | 修正配置、栈大小或超时 |
 | pdFAIL | 负载过高/互斥竞争/时序抖动 | 记录 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-05-193 的边界测试覆盖 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 与 STACK_OVERFLOW / pdFAIL，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 与 STACK_OVERFLOW / pdFAIL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-05-193）：5.0 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 STACK_OVERFLOW 与 pdFAIL；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、负载 48% 与脉冲过载、异常 STACK_OVERFLOW 与 pdFAIL；修复前后写回复盘表。
 
 ## 知识点 5：《深化：Make 依赖规则：数据处理与持久化（复盘）》接线、配置与代码
 
-面向 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的 任务创建与状态机，R06-SW-05-193 按下面 缓存 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。代码按 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 的 vTaskSuspendAll 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑（R06-SW-05-193）。
+面向 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的任务创建与状态机，按下面缓存步骤执行；顺序可按板卡调整，但读回与验证不得跳过。代码按 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 的 vTaskSuspendAll 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑。
 
-- 可复现步骤（R06-SW-05-193）：
-1. 确认 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）版本与目标型号，记录 R06-SW-05-193 的 SW-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）版本与目标型号，记录的 SW-05 基线与 2026-12-17 资料版本。
 2. 核对 IDLE_TP 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 configUSE_TIME_SLICING、xTickCount，调用 vTaskSuspendAll 并立即读回。
-4. 以 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 条件触发测试，保存 IDLE_TP 波形或日志与 vTaskDelayUntil 输出，按 R06-SW-05-193 记录 周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs。
-5. 注入 STACK_OVERFLOW 对应异常，确认 PendSV_Handler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-05-193）。
+4. 以 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 条件触发测试，保存 IDLE_TP 波形或日志与 vTaskDelayUntil 输出，按记录周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs。
+5. 注入 STACK_OVERFLOW 对应异常，确认 PendSV_Handler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-05-193，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-05-193 | 《深化：Make 依赖规则：数据处理与持久化（复盘）》 | 任务创建与状态机 | tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs */
+/*  | 《深化：Make 依赖规则：数据处理与持久化（复盘）》 | 任务创建与状态机 | tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs */
 /* 平台：C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；工具链：GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      1000
-#define R06_STACK_WORDS  512
-#define R06_PRIO_USER    11
-#define R06_PERIOD_MS    20
-#define R06_WDT_MS       100
+#define TICK_HZ      1000
+#define STACK_WORDS  512
+#define PRIO_USER    11
+#define PERIOD_MS    20
+#define WDT_MS       100
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -329,8 +317,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=1000 Hz (1000 us), prio=11/15, stack=512 words (2048 B) */
     /* 条件：tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs；队列 8 x 4 B，临界区 3.5 us */
@@ -339,66 +327,66 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=c cid=R06-SW-05-193 reg=configUSE_TIME_SLICING pin=IDLE_TP irq=PendSV_Handler */
+/* platform=c cid= reg=configUSE_TIME_SLICING pin=IDLE_TP irq=PendSV_Handler */
 /* 周期唤醒：vTaskDelayUntil / k_sleep 周期 20 ms，优先级 11 */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-05-193，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-05-193 台架/跟踪检查：《深化：Make 依赖规则：数据处理与持久化（复盘）》 / 任务创建与状态机
+#  台架/跟踪检查：《深化：Make 依赖规则：数据处理与持久化（复盘）》 / 任务创建与状态机
 # 期望：tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs；configUSE_TIME_SLICING 读回与写入一致，IDLE_TP 波形/电平正常
 # 若失败：先查 xTickCount 状态位、STACK_OVERFLOW 与 pdFAIL，再记录 抢占式调度，tick 1000 Hz（1 ms）、优先级 11/15、周期 20 ms、WCET 420 µs、CPU 负载 48%、3 任务
-echo "case=R06-SW-05-193 batch=SW-05 topic=scheduling pin=IDLE_TP irq=PendSV_Handler tool=GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪"
+echo "case= batch=SW-05 topic=scheduling pin=IDLE_TP irq=PendSV_Handler tool=GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪"
 ```
 
 
-> 复盘 R06-SW-05-193：《深化：Make 依赖规则：数据处理与持久化（复盘）》 在 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 下偶发失败，错误 STACK_OVERFLOW；日志对齐定位到 xTickCount 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《深化：Make 依赖规则：数据处理与持久化（复盘）》 在 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 下偶发失败，错误 STACK_OVERFLOW；日志对齐定位到 xTickCount 状态位未清，清理后重试 1 s 恢复。
 
 ## 知识点 6：《深化：Make 依赖规则：数据处理与持久化（复盘）》放行清单与维护要点
 
-在 R06-SW-05-193 的 sign-off 清单里，任何未解释的 pdFAIL 日志、未关闭的警告或临时跳线都不得进入下一阶段。放行前（R06-SW-05-193）确认 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的 任务创建与状态机 在冷启动 100 次中无失败，且看门狗与栈水位记录完整。
+在的 sign-off 清单里，任何未解释的 pdFAIL 日志、未关闭的警告或临时跳线都不得进入下一阶段。放行前确认 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的任务创建与状态机在冷启动 100 次中无失败，且看门狗与栈水位记录完整。
 
-- R06-SW-05-193 交付前逐项勾选：
-- [ ] 确认 《深化：Make 依赖规则：数据处理与持久化（复盘）》 型号/修订版、C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链版本（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）与记录号 R06-SW-05-193 已归档。
-- [ ] 核对 R06-SW-05-193 的 IDLE_TP 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：Make 依赖规则：数据处理与持久化（复盘）》 型号/修订版、C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链版本（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 IDLE_TP 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 configUSE_TIME_SLICING 与 xTickCount，确认 vTaskSuspendAll 调用成功且无 STACK_OVERFLOW。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-05-193 的 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 与 周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs。
-- [ ] 完成 缓存 边界测试：5.0 V 拉偏、负载 48% 与异常注入、pdFAIL 注入。
-- [ ] 保存 R06-SW-05-193 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 与周期 20 ms、抖动 ±3.5 µs、CPU 负载 48%、切换 3.5 µs。
+- [ ] 完成缓存边界测试：5.0 V 拉偏、负载 48% 与异常注入、pdFAIL 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-05-193 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-05-193）：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 7：机制拆解：任务创建与状态机如何作用于《深化：Make 依赖规则：数据处理与持久化（复盘）》
 
-理解 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的 任务创建与状态机 可先画时序（R06-SW-05-193）：vTaskSuspendAll 触发→IDLE_TP 变化→PendSV_Handler 置位→vTaskDelayUntil 处理并回读 configUSE_TIME_SLICING。在 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 上配置 《深化：Make 依赖规则：数据处理与持久化（复盘）》，R06-SW-05-193 先经 vTaskSuspendAll 初始化，再读回 configUSE_TIME_SLICING 确认时钟与优先级设置生效。
+理解 《深化：Make 依赖规则：数据处理与持久化（复盘）》 的任务创建与状态机可先画时序：vTaskSuspendAll 触发→IDLE_TP 变化→PendSV_Handler 置位→vTaskDelayUntil 处理并回读 configUSE_TIME_SLICING。在 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 上配置 《深化：Make 依赖规则：数据处理与持久化（复盘）》，先经 vTaskSuspendAll 初始化，再读回 configUSE_TIME_SLICING 确认时钟与优先级设置生效。
 
-- 平台事实（R06-SW-05-193）：RMS 利用率上界 n(2^(1/n)−1)：n=3 时约 0.78，3 任务 U=0.57 可调度，超过上界需 EDF 或降载。
-- 对象与接口（R06-SW-05-193）：《深化：Make 依赖规则：数据处理与持久化（复盘）》 须同时核对 IDLE_TP、configUSE_TIME_SLICING 与 xTickCount 的读回条件。
-- 公式展开（R06-SW-05-193）：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.42+0.00+0.00=0.43 ms；切换开销 3.5 µs。
+- 平台事实：RMS 利用率上界 n(2^(1/n)−1)：n=3 时约 0.78，3 任务 U=0.57 可调度，超过上界需 EDF 或降载。
+- 对象与接口：《深化：Make 依赖规则：数据处理与持久化（复盘）》 须同时核对 IDLE_TP、configUSE_TIME_SLICING 与 xTickCount 的读回条件。
+- 公式展开：RMS 利用率 U=ΣCi/Ti=0.48，3 任务上界 0.78；响应 R=WCET+抖动+切换=0.42+0.00+0.00=0.43 ms；切换开销 3.5 µs。
 
-- R06-SW-05-193 的公式口径按 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 1 ms、优先级 11/15、周期 20 ms、WCET 420 µs 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-05-193 的平台参数速查（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
+- 的平台参数速查（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-05-193） | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） · 调度与实时性 |
+| 平台参数速查 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） · 调度与实时性 |
 | --- | --- |
 | 寄存器/配置 | configMAX_PRIORITIES、xTickCount、configUSE_TIME_SLICING、uxTopReadyPriority |
 | 接口调用 | vTaskDelayUntil、vTaskPrioritySet、taskYIELD、vTaskSuspendAll |
 | 引脚/通道 | CTX_TP、SCHED_TP、IDLE_TP |
 | 中断/事件 | SysTick_Handler、PendSV_Handler、Timer_ISR |
 | 错误/边界 | pdFAIL、errQUEUE_EMPTY、STACK_OVERFLOW |
-| 平台事实 | FreeRTOS 就绪列表按优先级数组组织，configMAX_PRIORITIES 默认 5，同优先级任务用时间片轮转。；RMS 利用率上界 n(2^(1/n)−1)：n=3 时约 0.78，3 任务 U=0.57 可调度，超过上界需 EDF 或降载。 |
+| 平台事实 | FreeRTOS 就绪列表按优先级数组组织，configMAX_PRIORITIES 默认 5，同优先级任务用时间片轮转。；RMS 利用率上界 n(2^(1/n)−1)：n=3 时约 0.78，3 任务 U=0.57 可调度，超过上界需 EDF 或降载。|
 | 关键数值 | 5.0 V、64 MHz、tick 1000 Hz（1000 µs）、优先级 11/15、栈 512 words（2048 B）、堆 16 KB、tick 周期 1 ms、周期 20 ms、WCET 420 µs、抖动 3.5 µs、ISR 1.2 µs、切换 3.5 µs、互斥 1.2 ms、临界区 3.5 µs、队列 8×4 B、负载 48 %、看门狗 100 ms、休眠 25.0 µA、唤醒 25 µs、续航天数 367 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 32 KB、主频 64 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±50 ppm、容差 ±1% |
 
-- R06-SW-05-193 的核对基线（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
+- 的核对基线（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
 
-| 基线项（R06-SW-05-193） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 64 MHz 主频，tick 1000 Hz（1000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 3 任务，优先级 11/15，栈 512 words，水位 96 words |
@@ -407,9 +395,9 @@ echo "case=R06-SW-05-193 batch=SW-05 topic=scheduling pin=IDLE_TP irq=PendSV_Han
 | 供电/低功耗 | 5.0 V ±5%，峰值 50 mA，休眠 25.0 µA，唤醒 25 µs，看门狗 100 ms |
 | 存储/环境/验收 | Flash 1024 KB，RAM 32 KB，25±2°C，连续采样 1000 次误差 ≤1%，老化 72 h |
 
-## 交叉链接（R06-SW-05-193）
+## 交叉链接
 
-> 以下链接把 R06-SW-05-193 中的 《深化：Make 依赖规则：数据处理与持久化（复盘）》 与 任务创建与状态机 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：Make 依赖规则：数据处理与持久化（复盘）》 与任务创建与状态机放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [示波器测中断延迟：引脚复用与中断引脚分配（栈分析）](/docs/hardware/r06-hw08-debug-trace/047-isr-priority-07-11-pinmux-irq-map)（硬件开发 · HW-08）
 - [Rust Embassy 嵌入式路线：优先级反转复现](/docs/course/r06-cr06-rust-concurrency-route/018-rtos-kernel-03-10-prio-inversion-lab)（课程路线 · CR-06）
@@ -417,158 +405,157 @@ echo "case=R06-SW-05-193 batch=SW-05 topic=scheduling pin=IDLE_TP irq=PendSV_Han
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：OTA 包格式与头部设计：CRC/ECC/校验和与数据恢复（加密）](/docs/software/r07-sw-05-deepen/r07-deepen-sw-05-025)
+- [OTA 包格式与头部设计：CRC/ECC/校验和与数据恢复（加密）](/docs/software/r07-sw-05-deepen/r07-deepen-sw-05-025)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 先看结论：深化：Make 依赖规则：数据处理与持久化（复盘） 做 RTOS 任务/中断/DMA 并发 时，先量 CAM_PCLK 与 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED，再读 DMA_NDTR/DVP_SR 确认配置已生效（R08-SW-05-198）。
+> 先看结论：深化：Make 依赖规则：数据处理与持久化（复盘） 做 RTOS 任务/中断/DMA 并发时，先量 CAM_PCLK 与 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED，再读 DMA_NDTR/DVP_SR 确认配置已生效。
 
-R08-SW-05-198 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发；标定；深化：Make 依赖规则：数据处理与持久化（复盘）；DMA_NDTR；DVP_SR；dvp_start；ioctl(VIDIOC_QBUF)；CAM_PCLK；DMA_IRQHandler；EIO；339963c400e2；校验 7b2e9dc4014c251886668d9f；指纹 2f2adbccfce1b7f7b803879f。 0x7b2e9dc4014c251886668d9f 0x2f2adbccfce1b7f7b803879f 0x339963c400e2 0x7b2e9dc4014c339963。
+ 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发；标定；深化：Make 依赖规则：数据处理与持久化（复盘）；DMA_NDTR；DVP_SR；dvp_start；ioctl(VIDIOC_QBUF)；CAM_PCLK；DMA_IRQHandler；EIO；339963c400e2；校验 7b2e9dc4014c251886668d9f；指纹 2f2adbccfce1b7f7b803879f。0x7b2e9dc4014c251886668d9f 0x2f2adbccfce1b7f7b803879f 0x339963c400e2 0x7b2e9dc4014c339963。
 
-## 知识点 1：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发：标定适用条件（R08-SW-05-198）
+## 知识点 1：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发：标定适用条件
 
-R08-SW-05-198 针对 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，把 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 作为判据，对 数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性 复核。R08-SW-05-198 处理 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发 时，核对 dvp_start 返回，关注 190 mA。
+ 针对深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，把 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 作为判据，对数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性复核。处理深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发时，核对 dvp_start 返回，关注 190 mA。
 
-- 记录号：R08-SW-05-198；对象：深化：Make 依赖规则：数据处理与持久化（复盘）（SW-05 / 摄像头与图像采集）。
-- 关键约束：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；SCCB 初始化 + VSYNC/HREF。
+- 记录号：；对象：深化：Make 依赖规则：数据处理与持久化（复盘）（SW-05 / 摄像头与图像采集）。
+- 关键约束：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；SCCB 初始化 + VSYNC/HREF。
 - 目标模式：标定；主参考：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）。
-- 核心判据：CAM_PCLK 波形、DMA_NDTR 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 同时成立（R08-SW-05-198）。
+- 核心判据：CAM_PCLK 波形、DMA_NDTR 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 同时成立。
 
-- R08-SW-05-198 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：Make 依赖规则：数据处理与持久化（复盘）（SW-05）：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；SCCB 初始化 + VSYNC/HREF |
+| F1 对象与型号 | 深化：Make 依赖规则：数据处理与持久化（复盘）（SW-05）：数据处理要明确采集频率、精度、时序对齐与存储周期，清洗与聚合规则可追溯，持久化采用事务或批量提交并定期校验数据完整性；在「Make 依赖规则」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；SCCB 初始化 + VSYNC/HREF |
 | F2 关键条件 | 1600×1200（2 MP），15 fps，DVP 8-bit，PCLK 62.21 MHz，字节吞吐上限 62.2 MB/s，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 57.60 MB/s |
 | F3 寄存器/配置 | DMA_NDTR 与 DVP_SR；接口调用 dvp_start / ioctl(VIDIOC_QBUF) |
 | F4 引脚/通道 | CAM_PCLK；中断/事件 DMA_IRQHandler |
 | F5 异常与边界 | EIO；EAGAIN |
 | F6 公式/判据 | 像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s |
-| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 R08-SW-05-198 |
+| F7 工具链/平台 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；记录号 |
 | F8 资料与版本 | OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：验收与来源：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发（R08-SW-05-198）
+## 知识点 2：验收与来源：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发
 
-R08-SW-05-198 归档 GCC 13 配置、固件版本与 2026-12-17 日期。复盘 R08-SW-05-198 时保存失败版本、EIO 现场与前后波形。
+ 归档 GCC 13 配置、固件版本与 2026-12-17 日期。复盘时保存失败版本、EIO 现场与前后波形。
 
-- R08-SW-05-198 交付前逐项勾选：
-- [ ] 确认 深化：Make 依赖规则：数据处理与持久化（复盘） 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号 R08-SW-05-198 已归档。
-- [ ] 核对 R08-SW-05-198 的 CAM_PCLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：Make 依赖规则：数据处理与持久化（复盘） 型号/修订版、C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链版本（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 CAM_PCLK 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 DMA_NDTR 与 DVP_SR，确认 dvp_start 调用成功且无 EIO。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-05-198 的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
-- [ ] 完成 标定 边界测试：3.3 V 拉偏、满载/断电与异常注入、EAGAIN 注入。
-- [ ] 保存 R08-SW-05-198 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+- [ ] 完成标定边界测试：3.3 V 拉偏、满载/断电与异常注入、EAGAIN 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-SW-05-198 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-SW-05-198）：OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 深化：Make 依赖规则：数据处理与持久化（复盘） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向深化：Make 依赖规则：数据处理与持久化（复盘） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：深化：Make 依赖规则：数据处理与持久化（复盘）的标定实现与代码（R08-SW-05-198）
+## 知识点 3：深化：Make 依赖规则：数据处理与持久化（复盘）的标定实现与代码
 
-执行 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发 时，R08-SW-05-198 检查 dvp_start 返回值与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。对 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，R08-SW-05-198，控制临界区 3.5 µs，条件固定 1600×1200@15 fps/DVP/62.21 MHz。
+执行深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发时，检查 dvp_start 返回值与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。对深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，控制临界区 3.5 µs，条件固定 1600×1200@15 fps/DVP/62.21 MHz。
 
-- 可复现步骤（R08-SW-05-198）：
-1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录 R08-SW-05-198 的 SW-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） 工具链（GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪）版本与目标型号，记录的 SW-05 基线与 2026-12-17 资料版本。
 2. 核对 CAM_PCLK 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 DMA_NDTR、DVP_SR，调用 dvp_start 并立即读回。
-4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 CAM_PCLK 波形或日志与 ioctl(VIDIOC_QBUF) 输出，按 R08-SW-05-198 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
-5. 注入 EIO 对应异常，确认 DMA_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R08-SW-05-198）。
+4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 CAM_PCLK 波形或日志与 ioctl(VIDIOC_QBUF) 输出，按记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm。
+5. 注入 EIO 对应异常，确认 DMA_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-SW-05-198，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R08-SW-05-198 | 深化：Make 依赖规则：数据处理与持久化（复盘） | RTOS 任务/中断/DMA 并发 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED */
+/*  | 深化：Make 依赖规则：数据处理与持久化（复盘） | RTOS 任务/中断/DMA 并发 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED */
 /* 平台：C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境）；工具链：GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪；reg=DMA_NDTR reg2=DVP_SR pin=CAM_PCLK irq=DMA_IRQHandler */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 5760
-#define R08_TIMEOUT_MS 100
+#define VALUE 5760
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：dvp_start -> ioctl(VIDIOC_QBUF)；错误：EIO / EAGAIN */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* EIO */
     }
-    printf("R08-SW-05-198 value=%u timeout=%u pin=CAM_PCLK\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=CAM_PCLK\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-SW-05-198 failed: EIO / EAGAIN\n");
+        fprintf(stderr, " failed: EIO / EAGAIN\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-SW-05-198，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-SW-05-198 台架/跟踪检查：深化：Make 依赖规则：数据处理与持久化（复盘） / RTOS 任务/中断/DMA 并发
+#  台架/跟踪检查：深化：Make 依赖规则：数据处理与持久化（复盘） / RTOS 任务/中断/DMA 并发
 # 期望：1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED；DMA_NDTR 读回与写入一致，CAM_PCLK 波形/电平正常
 # 若失败：先查 DVP_SR 状态位、EIO 与 EAGAIN，再记录 1600×1200（2 MP），15 fps，DVP 8-bit，PCLK 62.21 MHz，字节吞吐上限 62.2 MB/s，SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 57.60 MB/s
-echo "case=R08-SW-05-198 batch=SW-05 topic=camera pin=CAM_PCLK irq=DMA_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
+echo "case= batch=SW-05 topic=camera pin=CAM_PCLK irq=DMA_IRQHandler tool=GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪"
 ```
 
 
-> 复盘 R08-SW-05-198：深化：Make 依赖规则：数据处理与持久化（复盘） 在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 下偶发失败，错误 EIO；日志对齐定位到 DVP_SR 状态位未清，清理后重试 1 s 恢复。
+> 复盘：深化：Make 依赖规则：数据处理与持久化（复盘） 在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 下偶发失败，错误 EIO；日志对齐定位到 DVP_SR 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 4：深化：Make 依赖规则：数据处理与持久化（复盘）在带宽、功耗与成本间的权衡（R08-SW-05-198）
+## 知识点 4：深化：Make 依赖规则：数据处理与持久化（复盘）在带宽、功耗与成本间的权衡
 
-R08-SW-05-198 处理 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发 时，评估替代料与供货，以 2026-12-17 为准。围绕 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，R08-SW-05-198，比较 C 语言 能力，记录 EAGAIN 处理。
+ 处理深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发时，评估替代料与供货，以 2026-12-17 为准。围绕深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，比较 C 语言能力，记录 EAGAIN 处理。
 
-- R08-SW-05-198 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-SW-05-198） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + dvp_start + CAM_PCLK | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm |
+| 本页方案 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） + dvp_start + CAM_PCLK | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm |
 | 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | DMA_NDTR、DMA_IRQHandler 与 ioctl(VIDIOC_QBUF) 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-SW-05-198 所引 OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 回归 dvp_start 与 EIO。
+- 所引 OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 回归 dvp_start 与 EIO。
 
-- 兼容提醒（R08-SW-05-198）：核对 CAM_PCLK 复用、DMA_NDTR/DVP_SR 位域与 DMA_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CAM_PCLK 复用、DMA_NDTR/DVP_SR 位域与 DMA_IRQHandler 语义，升级后按同一组用例重跑。
 
-## 知识点 5：深化：Make 依赖规则：数据处理与持久化（复盘）原理与RTOS 任务/中断/DMA 并发机制（R08-SW-05-198）
+## 知识点 5：深化：Make 依赖规则：数据处理与持久化（复盘）原理与RTOS 任务/中断/DMA 并发机制
 
-R08-SW-05-198 的事实依据：DVP 采集可用 FIFO/DMA ，对应 DVP_SR 与 CAM_PCLK。围绕 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，R08-SW-05-198，确认 EIO 触发条件，保留 1% 余量。
+ 的事实依据：DVP 采集可用 FIFO/DMA，对应 DVP_SR 与 CAM_PCLK。围绕深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，确认 EIO 触发条件，保留 1% 余量。
 
-- 平台事实（R08-SW-05-198）：DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。
-- 补充事实（R08-SW-05-198）：V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。
-- 对象与接口（R08-SW-05-198）：深化：Make 依赖规则：数据处理与持久化（复盘） 须同时核对 CAM_PCLK、DMA_NDTR 与 DVP_SR 的读回条件。
-- 公式展开（R08-SW-05-198）：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
+- 平台事实：DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。
+- 补充事实：V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。
+- 对象与接口：深化：Make 依赖规则：数据处理与持久化（复盘） 须同时核对 CAM_PCLK、DMA_NDTR 与 DVP_SR 的读回条件。
+- 公式展开：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
 
-- R08-SW-05-198 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-SW-05-198 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+- 的平台参数速查（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-SW-05-198） | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 摄像头与图像采集 |
+| 平台参数速查 | C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境） · 摄像头与图像采集 |
 | --- | --- |
 | 寄存器/配置 | CSI_CTRL、DVP_SR、DMA_NDTR、V4L2_BUF_CFG |
 | 接口调用 | ioctl(VIDIOC_QBUF)、ioctl(VIDIOC_DQBUF)、select、dvp_start |
 | 引脚/通道 | /dev/video0、CAM_VSYNC、CAM_PCLK |
 | 中断/事件 | DCMI_IRQHandler、DMA_IRQHandler、TIM2_IRQHandler |
 | 错误/边界 | EAGAIN、EINVAL、EIO |
-| 平台事实 | V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。；DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。 |
-| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；帧缓冲预算 单帧原始约 3.84 MB（按 15 fps） |
+| 平台事实 | V4L2 采集循环需至少 3 个 MMAP 缓冲，select/poll 等待后 DQBUF 取帧、处理完再 QBUF 归还；队列为空时返回 EAGAIN。；DVP 采集可用 FIFO/DMA 双缓冲，帧完成中断里切换缓冲并记录溢出计数；处理任务不得长时间关中断。|
+| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.6 mm，IR-CUT 有，补光 LED；帧缓冲预算单帧原始约 3.84 MB（按 15 fps） |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 深化：Make 依赖规则：数据处理与持久化（复盘） 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以深化：Make 依赖规则：数据处理与持久化（复盘） 数据手册为准 |
 
-- R08-SW-05-198 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
+- 的核对基线（C 语言（LVGL/ALSA/V4L2/TFLite Micro 双环境），2026-12-17 资料口径）：
 
-| 基线项（R08-SW-05-198） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与帧率 | 1600×1200（2 MP），15 fps，帧周期 66.67 ms |
 | 接口与带宽 | DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s |
@@ -576,43 +563,47 @@ R08-SW-05-198 的事实依据：DVP 采集可用 FIFO/DMA ，对应 DVP_SR 与 C
 | 帧缓冲预算 | 单帧原始约 3.84 MB（按 15 fps） |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 190 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±1% |
 
-## 知识点 6：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发边界与恢复（R08-SW-05-198）
+## 知识点 6：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发边界与恢复
 
-R08-SW-05-198 面向 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，设 1 s 重试退避，补测 EAGAIN 回归。R08-SW-05-198 处理 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发 时，按供电→CAM_PCLK→DMA_NDTR 排查，核对 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 偏差。
+ 面向深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，设 1 s 重试退避，补测 EAGAIN 回归。处理深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发时，按供电→CAM_PCLK→DMA_NDTR 排查，核对 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 偏差。
 
-- R08-SW-05-198 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-SW-05-198） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 不识别/无图像 | CAM_PCLK 供电/复位/MCLK 时序错、SCCB 0x30 读写失败 | 读回 DMA_NDTR，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
 | EIO | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 DMA_IRQHandler 与 dvp_start 返回值、抓 CAM_PCLK 波形 | 修正地址/上拉/设备树 |
 | EAGAIN | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
 | 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
 
-- R08-SW-05-198 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 EIO / EAGAIN，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 与 EIO / EAGAIN，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-SW-05-198）：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 EIO 与 EAGAIN；修复前后写回复盘表。
+- 边界清单：3.3 V ±1%、25°C 至高温、满载/满缓冲与断电注入、异常 EIO 与 EAGAIN；修复前后写回复盘表。
 
-## 知识点 7：台架复核：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发（R08-SW-05-198）
+## 知识点 7：台架复核：深化：Make 依赖规则：数据处理与持久化（复盘）的RTOS 任务/中断/DMA 并发
 
-深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发 在 R08-SW-05-198 里，导出 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 数据，记录 72 h 老化。围绕 深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，R08-SW-05-198，核对 数据手册/官方文档 版本，保留原始 CSV。
+深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发在里，导出 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.6 mm 数据，记录 72 h 老化。围绕深化：Make 依赖规则：数据处理与持久化（复盘） 的 RTOS 任务/中断/DMA 并发，核对数据手册/官方文档版本，保留原始 CSV。
 
-- R08-SW-05-198 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+- 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
 
-| 测量项（R08-SW-05-198） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 抓 CAM_PCLK 与 DMA_IRQHandler |
+| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪抓 CAM_PCLK 与 DMA_IRQHandler |
 | 帧率/帧时间 | 1600×1200@15 fps | 帧周期 66.67 ms，原始 57.60 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
 | 曝光/白平衡 | 焦距 3.6 mm，IR-CUT 有 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
 | 图像/延迟 | 2 MP，补光 LED | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
 | 边界/异常 | EIO | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
 
-- R08-SW-05-198 的数值口径为 calculated，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪 复核；超差时按故障树核对 CAM_PCLK 与 DVP_SR。
+- 的数值口径为 calculated，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.6 mm、IR-CUT 有、补光 LED 条件下用 GCC 13 + CMake + LVGL 9.2 + V4L2/ALSA + TFLite Micro + 逻辑分析仪复核；超差时按故障树核对 CAM_PCLK 与 DVP_SR。
 
-## 交叉链接（R08-SW-05-198）
+## 交叉链接
 
-> 以下链接把 R08-SW-05-198 中的 深化：Make 依赖规则：数据处理与持久化（复盘） 与 RTOS 任务/中断/DMA 并发 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：Make 依赖规则：数据处理与持久化（复盘） 与 RTOS 任务/中断/DMA 并发放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [PAM8403 3 W D 类功放模块：屏幕/功放/摄像头供电时序与散热（验收）](/docs/hardware/r08-hw08-wiring-test/047-audio-08-13-hw-power-seq-thermal)（硬件开发 · HW-08）
 - [Rust 路线·PDM 抽取与滤波：边缘 AI 首例与量化实验（双缓冲）](/docs/course/r08-cr06-rust-media-route/018-audio-05-10-course-edge-ai-lab)（课程路线 · CR-06）
 - [RK3588 + IMX477 MIPI CSI + ISP：引脚复用与排针冲突（验收）](/docs/chips/r08-ch07-linux-soc-media/020-camera-07-08-chip-pinmux-conflict)（芯片专栏 · CH-07）
+
+---
+
+**上一篇**：[030-shenhua-obj07-asp26](./030-shenhua-obj07-asp26.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[032-shenhua-obj02-asp17](./032-shenhua-obj02-asp17.md)

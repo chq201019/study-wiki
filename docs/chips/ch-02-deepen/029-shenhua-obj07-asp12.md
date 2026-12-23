@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-02
-deepened_from: chips/ch-02-deepen/029-shenhua-obj07-asp12.md
-deepened_in: 第2层R06
 description: ESP32-C5的最小系统与硬件设计：面向深化：ESP32-C5：最小系统与硬件设计（对照）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R04
-previous_round: R04
-round: R06
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
@@ -17,12 +11,9 @@ sources:
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 - Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
 tags:
-- round/r01
 - chips
 - ch-02
 - 基座与快速上手
-- round/r04
-- r04
 - 模拟电源电机电池
 - topic/power
 - power
@@ -32,8 +23,6 @@ tags:
 - adc
 - platform/esp
 - inplace
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -43,20 +32,18 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「中断优先级与分配位」对《深化：ESP32-C5：最小系统与硬件设计（对照）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-CH-02-099）。
 
-> **第 2 层 R04 深化说明**：围绕「寄存器位域与初始化」对《深化：ESP32-C5：最小系统与硬件设计（对照）》进行原位深化，补充 7 个模拟/电源/电机/电池知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R03 深化块与原正文全部保留（记录号 R04-CH-02-091）。
 
-# 深化：ESP32-C5：最小系统与硬件设计（对照）
+# ESP32-C5：最小系统与硬件设计（对照）
 
 > 结论先行：针对 **ESP32-C5** 的 **最小系统与硬件设计**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「ESP 家族芯片导览」（CH-02，基座与快速上手），平台前提为 ESP-IDF / ESP32 系列；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：最小系统与硬件设计的结论与适用边界
 
-最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式。 在「ESP32-C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式。在「ESP32-C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理ESP32-C5的最小系统与硬件设计问题，最忌讳的是只背结论不看适用条件。 本文以「最小系统与硬件设计」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
+工程上处理ESP32-C5的最小系统与硬件设计问题，最忌讳的是只背结论不看适用条件。本文以「最小系统与硬件设计」为主线，结合 CH-02 的主题「ESP 家族芯片导览」给出可复现步骤、参数对照表和常见误区。
 
 配置外设遵循时钟使能、引脚复用、参数设置、中断配置、最后使能的顺序，寄存器写操作用读改写保留保留位，并记录关键值对应的手册章节。
 
@@ -98,7 +85,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 ```
 
-把RISC-V 240MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。 特别要确认 `RISC-V 240MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+把RISC-V 240MHz写入项目基线后，后续每次修改都要回归同一组测试，确保没有引入新的偏差。特别要确认 `RISC-V 240MHz` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 启动与烧录前核对 BOOT 引脚、复位电路、调试口连接与 Flash 保护状态，先烧录官方最小例程验证工具链和硬件，再逐步加入业务代码。
 
@@ -126,7 +113,7 @@ idf.py -p /dev/ttyUSB0 flash monitor
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
 | ESP32-C5 参数 | RISC-V 240MHz 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 最小系统与硬件设计 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 最小系统与硬件设计实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -175,66 +162,65 @@ idf.py -p /dev/ttyUSB0 flash monitor
 
 - [MQTT 连接失败：维护更新与版本记录（验收）](/docs/reference/r01-rf05-error-codes/047-obj17-asp15)（参考速查·RF-05）
 - [BMS 电池管理系统：数据手册与资料阅读（复盘）](/docs/hardware/r01-hw03-power/073-obj07-asp24)（硬件开发·HW-03）
-- [深化：l5 无线阶段：学习目标与能力定位（复盘）](/docs/course/cr-01-deepen/116-shenhua-obj06-asp01)（课程路线·CR-01）
+- [l5 无线阶段：学习目标与能力定位（复盘）](/docs/course/cr-01-deepen/116-shenhua-obj06-asp01)（课程路线·CR-01）
 - 原页互链：[11 Flash 读写与 EEPROM 模拟](/docs/chips/stm32/flash-eeprom)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-S2 GPIO 与 RTC：功耗预算与实测方法（清单）](/docs/chips/r02-ch-02-deepen/r02-deepen-ch-02-005)
-
----
-
-### R03 独立深化页互链
-
-- [深化：ESP32 RS485 模式：HAL/LL/SDK映射（复盘）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-009)
-
+- [ESP32-S2 GPIO 与 RTC：功耗预算与实测方法（清单）](/docs/chips/r02-ch-02-deepen/r02-deepen-ch-02-005)
 
 ---
 
-## 第 2 层 R04 深化说明
+### 延伸阅读
 
-> 结论先行：R04-CH-02-091 面向 **《深化：ESP32-C5：最小系统与硬件设计（对照）》** 的 **寄存器位域与初始化**，在 ESP-IDF v5.5 与 ESP32 系列 下给出 电源与保护 的原理边界、可复现步骤、台架记录与故障树。
+- [ESP32 RS485 模式：HAL/LL/SDK映射（复盘）](/docs/chips/r03-ch-02-deepen/r03-deepen-ch-02-009)
+
+
+---
+
+
+> 结论先行：面向 **《深化：ESP32-C5：最小系统与硬件设计（对照）》** 的 **寄存器位域与初始化**，在 ESP-IDF v5.5 与 ESP32 系列下给出电源与保护的原理边界、可复现步骤、台架记录与故障树。
 
 ## 知识点 1：《深化：ESP32-C5：最小系统与硬件设计（对照）》：热设计场景下的寄存器位域与初始化结论
 
-R04-CH-02-091 关注的不是孤立读数，而是 《深化：ESP32-C5：最小系统与硬件设计（对照）》 从 GPIO2/ADC1_CH1 激励到 SENS_TSENS 状态再到 mcpwm_fault_register_callbacks 返回值的完整闭环。把 《深化：ESP32-C5：最小系统与硬件设计（对照）》 用于 热设计 场景前，R04-CH-02-091 先界定安全边界：供电不得超过 ESP-IDF v5.5 与 ESP32 系列 允许上限，模拟输入不得高于参考电压域。
+ 关注的不是孤立读数，而是 《深化：ESP32-C5：最小系统与硬件设计（对照）》 从 GPIO2/ADC1_CH1 激励到 SENS_TSENS 状态再到 mcpwm_fault_register_callbacks 返回值的完整闭环。把 《深化：ESP32-C5：最小系统与硬件设计（对照）》 用于热设计场景前，先界定安全边界：供电不得超过 ESP-IDF v5.5 与 ESP32 系列允许上限，模拟输入不得高于参考电压域。
 
-记录号 R04-CH-02-091 中，本页对象「《深化：ESP32-C5：最小系统与硬件设计（对照）》」在 CH-02 的关键约束为：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。R04-CH-02-091 将主题 电源与保护 与 热设计 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「《深化：ESP32-C5：最小系统与硬件设计（对照）》」在 CH-02 的关键约束为：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件。将主题电源与保护与热设计模式绑定，所有结论都带适用条件。
 
 - 适用对象：《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02 / 电源与保护）。
 - 目标模式：热设计；主参考：ESP-IDF v5.5 与 ESP32 系列。
-- 核心判据：GPIO2/ADC1_CH1 波形、SENS_TSENS 读回与 83.8% 效率/误差目标同时成立（R04-CH-02-091）。
+- 核心判据：GPIO2/ADC1_CH1 波形、SENS_TSENS 读回与 83.8% 效率/误差目标同时成立。
 
-下表把 R04-CH-02-091 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02）：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R04 围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
+| F1 对象与型号 | 《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02）：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕模拟/电源/电机/电池深化接口、驱动、测量、保护与复核条件 |
 | F2 关键条件 | 24 V 输入转 3.3 V/0.5 A，开关 150 kHz，纹波 20 mVpp，目标效率 83.8% |
 | F3 寄存器/配置 | SENS_TSENS 与 MCPWM_GEN0_STMP_CFG；接口调用 mcpwm_fault_register_callbacks / mcpwm_generator_set_action_on_timer_event |
 | F4 引脚/通道 | GPIO2/ADC1_CH1；中断/事件 ADC1_INTR |
 | F5 异常与边界 | ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE；LEDC 分辨率与频率超限 |
 | F6 公式/判据 | η=Pout/Pin，输出 1.6 W；若效率 83.8%，输入约 2.0 W，损耗 0.3 W |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 R04-CH-02-091 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列；ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：公式与事实：《深化：ESP32-C5：最小系统与硬件设计（对照）》的寄存器位域与初始化
 
-R04-CH-02-091 给出的 《深化：ESP32-C5：最小系统与硬件设计（对照）》 关键参数是：3.3 V 参考、10 位分辨率、LSB 约 3.226 mV，采样/控制节奏按 5 kSPS 与 25 kHz 核算。从数据手册视角，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 寄存器位域与初始化 对应 SENS_TSENS、MCPWM_GEN0_STMP_CFG 与 ADC1_INTR 三组资源，R04-CH-02-091 逐项列出位域、复位值与写入条件。
+ 给出的 《深化：ESP32-C5：最小系统与硬件设计（对照）》 关键参数是：3.3 V 参考、10 位分辨率、LSB 约 3.226 mV，采样/控制节奏按 5 kSPS 与 25 kHz 核算。从数据手册视角，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的寄存器位域与初始化对应 SENS_TSENS、MCPWM_GEN0_STMP_CFG 与 ADC1_INTR 三组资源，逐项列出位域、复位值与写入条件。
 
-平台事实（R04-CH-02-091）：ESP32-S3 集成 2 个 12 位 SAR ADC，ADC1 可用 GPIO1–GPIO10、ADC2 可用 GPIO11–GPIO20，ADC2 在 Wi-Fi 工作时不可用。本页对象 《深化：ESP32-C5：最小系统与硬件设计（对照）》（R04-CH-02-091）的 寄存器位域与初始化 因此必须同时核对 GPIO2/ADC1_CH1、SENS_TSENS 与 MCPWM_GEN0_STMP_CFG 的实测/读回条件。
+平台事实：ESP32-S3 集成 2 个 12 位 SAR ADC，ADC1 可用 GPIO1–GPIO10、ADC2 可用 GPIO11–GPIO20，ADC2 在 Wi-Fi 工作时不可用。本页对象 《深化：ESP32-C5：最小系统与硬件设计（对照）》的寄存器位域与初始化因此必须同时核对 GPIO2/ADC1_CH1、SENS_TSENS 与 MCPWM_GEN0_STMP_CFG 的实测/读回条件。
 
-公式与口径（R04-CH-02-091）：电源与保护 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电源与保护的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 3：台架复核：《深化：ESP32-C5：最小系统与硬件设计（对照）》的寄存器位域与初始化
 
-在 R04-CH-02-091 中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测量与仪器预热 10 分钟后再读数。对 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 寄存器位域与初始化 做温升测试，R04-CH-02-091 记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。
+在中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的测量条件固定为环境 25±2°C、相对湿度 45±5%，被测量与仪器预热 10 分钟后再读数。对 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的寄存器位域与初始化做温升测试，记录功率器件壳温、环境温度与稳定判据（10 分钟变化小于 1°C）。
 
-R04-CH-02-091 的测量/复核表（电源与保护，环境 25±2°C）：
+ 的测量/复核表（电源与保护，环境 25±2°C）：
 
-| 测量项（R04-CH-02-091） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 输入/输出 | 24 V → 3.3 V/0.5 A | Pout=1.6 W | 负载调整率 ＜2% | 四线测输出端电压 |
 | 效率/损耗 | 目标 83.8% | Pin≈2.0 W，损耗≈0.3 W | 效率不低于目标 -2% | 输入输出同时采样 |
@@ -242,176 +228,175 @@ R04-CH-02-091 的测量/复核表（电源与保护，环境 25±2°C）：
 | 启动/时序 | EN 阈值约 1.2 V | 软启动 10 ms | 无过冲 >10% | 示波器抓 VIN/VOUT/EN |
 | 温升/保护 | 环境 25°C | 温升目标 ≤21°C | 过温 100°C 降额 | 热像仪 + 热电偶交叉 |
 
-数值口径说明（R04-CH-02-091）：datasheet。本页表格中的期望值按 CH-02 对象说明与公式计算，在 R04-CH-02-091 中实际测试需在 24 V 输入、0.5 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 复核；若 R04-CH-02-091 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 CH-02 对象说明与公式计算，在中实际测试需在 24 V 输入、0.5 A 负载、25±2°C 环境下用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 4：《深化：ESP32-C5：最小系统与硬件设计（对照）》验收清单与归档
 
-如果 《深化：ESP32-C5：最小系统与硬件设计（对照）》 涉及电池或电机，R04-CH-02-091 放行前额外确认保护板、急停、保险丝与温升测试记录齐全。面向后续维护，R04-CH-02-091 在文档中写明 SENS_TSENS 的敏感位、GPIO2/ADC1_CH1 的复用冲突与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 的恢复步骤，避免误改。
+如果 《深化：ESP32-C5：最小系统与硬件设计（对照）》 涉及电池或电机，放行前额外确认保护板、急停、保险丝与温升测试记录齐全。面向后续维护，在文档中写明 SENS_TSENS 的敏感位、GPIO2/ADC1_CH1 的复用冲突与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 的恢复步骤，避免误改。
 
-R04-CH-02-091 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C5：最小系统与硬件设计（对照）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号 R04-CH-02-091 已归档。
-- [ ] 核对 R04-CH-02-091 的 GPIO2/ADC1_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C5：最小系统与硬件设计（对照）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列工具链版本（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）与记录号已归档。
+- [ ] 核对的 GPIO2/ADC1_CH1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 SENS_TSENS 与 MCPWM_GEN0_STMP_CFG，确认 mcpwm_fault_register_callbacks 调用成功且无 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE。
-- [ ] 用示波器/万用表实测 R04-CH-02-091 的 25 kHz、80%、1000 ns 死区与 20 mVpp 纹波条件。
-- [ ] 完成 热设计 边界测试：24 V 拉偏、0.5 A 负载、100°C 过温与 LEDC 分辨率与频率超限 注入。
-- [ ] 保存 R04-CH-02-091 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 25 kHz、80%、1000 ns 死区与 20 mVpp 纹波条件。
+- [ ] 完成热设计边界测试：24 V 拉偏、0.5 A 负载、100°C 过温与 LEDC 分辨率与频率超限注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-CH-02-091）：Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 5：《深化：ESP32-C5：最小系统与硬件设计（对照）》接线、配置与代码
 
-执行 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 寄存器位域与初始化 时，R04-CH-02-091 要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。代码层面按 ESP-IDF v5.5 与 ESP32 系列 的 mcpwm_fault_register_callbacks 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑（R04-CH-02-091）。
+执行 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的寄存器位域与初始化时，要求每条命令都留下可回放的日志或波形，至少包含时间戳、设定值与读数。代码层面按 ESP-IDF v5.5 与 ESP32 系列的 mcpwm_fault_register_callbacks 组织：初始化只用最小配置，主循环再逐项增加采样、PWM 与保护逻辑。
 
-可复现步骤（R04-CH-02-091）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录 R04-CH-02-091 的 CH-02 基线。
+可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列工具链（ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器）版本与目标型号，记录的 CH-02 基线。
 2. 核对 GPIO2/ADC1_CH1 的复用、外围分压/上拉与共地，先测 24 V 输入与 3.3 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 SENS_TSENS、MCPWM_GEN0_STMP_CFG，调用 mcpwm_fault_register_callbacks 并立即读回。
-4. 以 25 kHz / 5 kSPS 条件触发测试，保存 GPIO2/ADC1_CH1 波形与 mcpwm_generator_set_action_on_timer_event 输出，按 R04-CH-02-091 记录偏差。
-5. 注入 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 对应异常，确认 ADC1_INTR 计数、保护动作与恢复时间符合本页故障树（R04-CH-02-091）。
+4. 以 25 kHz / 5 kSPS 条件触发测试，保存 GPIO2/ADC1_CH1 波形与 mcpwm_generator_set_action_on_timer_event 输出，按记录偏差。
+5. 注入 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 对应异常，确认 ADC1_INTR 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-CH-02-091，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R04-CH-02-091 | 《深化：ESP32-C5：最小系统与硬件设计（对照）》 | 24V->3.3V/0.5A | 150 kHz
+//  | 《深化：ESP32-C5：最小系统与硬件设计（对照）》 | 24V->3.3V/0.5A | 150 kHz
 typedef struct { float vin, vout, iin, iout; } pwr_t;
 static float pwr_eff(const pwr_t *p) { return (p->vin * p->iin > 0) ? p->vout * p->iout / (p->vin * p->iin) * 100.0f : 0.0f; }
 void app_main(void) {
     pwr_t p = { .vin = 24, .vout = 3.3, .iin = 0.08, .iout = 0.5 };
-    printf("R04-CH-02-091 efficiency=%.1f%% ripple=20mVpp\n", pwr_eff(&p));
+    printf(" efficiency=%.1f%% ripple=20mVpp\n", pwr_eff(&p));
     // ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE: 同时读 SENS_TSENS 电源状态与 MCPWM_GEN0_STMP_CFG
 }
 ```
 
-配套台架检查命令（R04-CH-02-091，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-CH-02-091 台架检查：《深化：ESP32-C5：最小系统与硬件设计（对照）》 / 寄存器位域与初始化
+#  台架检查：《深化：ESP32-C5：最小系统与硬件设计（对照）》 / 寄存器位域与初始化
 # 期望：GPIO2/ADC1_CH1 满足 3.3 V 参考、25 kHz / 5 kSPS 条件，SENS_TSENS 读回与写入一致
 # 若失败：先查 MCPWM_GEN0_STMP_CFG 状态位、ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 与 LEDC 分辨率与频率超限，再记录输入 24 V / 负载 0.5 A
-echo "case=R04-CH-02-091 batch=CH-02 topic=power pin=GPIO2/ADC1_CH1 tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
+echo "case= batch=CH-02 topic=power pin=GPIO2/ADC1_CH1 tool=ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器"
 ```
 
 
-案例记录 R04-CH-02-091：在某次 热设计 验证中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 出现“ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE”。在 R04-CH-02-091 现场，工程师先测量 24 V 供电与 GPIO2/ADC1_CH1 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 观察 ADC1_INTR 是否有边沿/错误帧，随后读回 SENS_TSENS 发现目标位未按预期生效。该 R04-CH-02-091 案例的根因是初始化顺序与 mcpwm_fault_register_callbacks 的调用时机冲突；修正后恢复到 25 kHz/80% 设定，误差降至容差内，温升 21°C。
+案例记录：在某次热设计验证中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 出现“ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE”。在现场，工程师先测量 24 V 供电与 GPIO2/ADC1_CH1 对地阻抗，再用 ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器观察 ADC1_INTR 是否有边沿/错误帧，随后读回 SENS_TSENS 发现目标位未按预期生效。该案例的根因是初始化顺序与 mcpwm_fault_register_callbacks 的调用时机冲突；修正后恢复到 25 kHz/80% 设定，误差降至容差内，温升 21°C。
 
 ## 知识点 6：寄存器位域与初始化选型：《深化：ESP32-C5：最小系统与硬件设计（对照）》的替代与边界
 
-与纯软件滤波相比，R04-CH-02-091 指出 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 200.0 µs 采样窗口与 DMA 带宽。在 R04-CH-02-091 的对照表中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
+与纯软件滤波相比，指出 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 200.0 µs 采样窗口与 DMA 带宽。在的对照表中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的静态功耗、保护阈值与封装散热是选型三要素，典型值仅作初选依据。
 
-R04-CH-02-091 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-CH-02-091） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_fault_register_callbacks + GPIO2/ADC1_CH1 | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器 验证 |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 + mcpwm_fault_register_callbacks + GPIO2/ADC1_CH1 | ESP-IDF idf.py + esptool.py + 逻辑分析仪/示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | SENS_TSENS、ADC1_INTR 与 mcpwm_generator_set_action_on_timer_event 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-CH-02-091）：本页所引 Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO2/ADC1_CH1 后，R04-CH-02-091 要求用同一组 3.3 V / 25 kHz / 5 kSPS 用例重跑，确认 mcpwm_fault_register_callbacks 行为与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 处理不变。
+版本与兼容提醒：本页所引 Espressif ESP-IDF Programming Guide v5.5；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO2/ADC1_CH1 后，要求用同一组 3.3 V / 25 kHz / 5 kSPS 用例重跑，确认 mcpwm_fault_register_callbacks 行为与 ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 处理不变。
 
 ## 知识点 7：异常定位：《深化：ESP32-C5：最小系统与硬件设计（对照）》的ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE
 
-面对 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的异常，R04-CH-02-091 按“供电 24 V→共地→参考/引脚复用→SENS_TSENS 配置→ADC1_INTR 计数→保护动作”六层排查。处理 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 寄存器位域与初始化 故障时，R04-CH-02-091 要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。
+面对 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的异常，按“供电 24 V→共地→参考/引脚复用→SENS_TSENS 配置→ADC1_INTR 计数→保护动作”六层排查。处理 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的寄存器位域与初始化故障时，要求先把保护阈值与恢复迟滞留出，避免反复重启掩盖真实问题。
 
-R04-CH-02-091 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-CH-02-091） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO2/ADC1_CH1 复用、时钟门控、SENS_TSENS 未使能 | 读回 SENS_TSENS 与 MCPWM_GEN0_STMP_CFG，量供电 24 V | 按初始化顺序修复并回归 |
 | ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE | 标志未清/模式不匹配/外围过载 | 查 ADC1_INTR 计数与 GPIO2/ADC1_CH1 波形 | 清标志、降额或重配 |
 | LEDC 分辨率与频率超限 | 参考/共地/采样时序偏差 | 测 VREF、地与 200.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 21°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-CH-02-091）：至少覆盖 24 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 100°C、ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 与 LEDC 分辨率与频率超限 两类异常；每次只改一个变量，并把修复前后 GPIO2/ADC1_CH1 波形与 SENS_TSENS 读回写入复盘表。
+边界条件：至少覆盖 24 V ±10%、3.3 V 负载 0.5 A、环境 25°C 至 100°C、ADC2 与 Wi-Fi 冲突返回 ESP_ERR_INVALID_STATE 与 LEDC 分辨率与频率超限两类异常；每次只改一个变量，并把修复前后 GPIO2/ADC1_CH1 波形与 SENS_TSENS 读回写入复盘表。
 
-## 交叉链接（R04-CH-02-091）
+## 交叉链接
 
-以下链接用于把 R04-CH-02-091 中的 《深化：ESP32-C5：最小系统与硬件设计（对照）》 与 寄存器位域与初始化 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 《深化：ESP32-C5：最小系统与硬件设计（对照）》 与寄存器位域与初始化放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [ESP-IDF v5.5 ADC oneshot 首例：效率/纹波/温升测量（热设计）](/docs/quickstart/r04-qs01-esp-idf-analog/069-power-01-15-efficiency-ripple-temp)（快速上手 · QS-01）
-- [深化：光电二极管跨阻放大：引脚复用与模拟通道映射（进阶）](/docs/hardware/r04-hw-06-deepen/r04-deepen-hw-06-017)（硬件开发 · HW-06）
+- [光电二极管跨阻放大：引脚复用与模拟通道映射（进阶）](/docs/hardware/r04-hw-06-deepen/r04-deepen-hw-06-017)（硬件开发 · HW-06）
 - [Embassy 互补 PWM 与死区：电量计与 OCV 查表](/docs/software/r04-sw02-rust-analog-pwm/162-battery-05-11-ocv-fuel-gauge)（软件编程 · SW-02）
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C2/C61 低成本 Wi-Fi/BLE：BLE/802.15.4 共存（抓包）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-015)
+- [ESP32-C2/C61 低成本 Wi-Fi/BLE：BLE/802.15.4 共存（抓包）](/docs/chips/r05-ch-02-deepen/r05-deepen-ch-02-015)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 实测导向（R06-CH-02-099）：《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 采用 datasheet 口径，数值条件为 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B，禁止把计算值当实测。
+> 实测导向：《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位采用 datasheet 口径，数值条件为 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B，禁止把计算值当实测。
 
 ## 知识点 1：《深化：ESP32-C5：最小系统与硬件设计（对照）》：优先级场景下的中断优先级与分配位结论
 
-R06-CH-02-099 将 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 视为实时性问题：任何超时、抖动或阻塞都要落到 xTaskCreate 与 SysTick_IRQn 的具体证据。在 R06-CH-02-099 中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 被量化为 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB，并按 datasheet 口径分开记录。
+ 将 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位视为实时性问题：任何超时、抖动或阻塞都要落到 xTaskCreate 与 SysTick_IRQn 的具体证据。在中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位被量化为 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB，并按 datasheet 口径分开记录。
 
-- 记录号：R06-CH-02-099；对象：《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02 / RTOS 内核与任务）。
-- 关键约束：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02 / RTOS 内核与任务）。
+- 关键约束：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：优先级；主参考：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP。
-- 核心判据：GPIO4/TASK_LED 波形、configTICK_RATE_HZ 读回与 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB 同时成立（R06-CH-02-099）。
+- 核心判据：GPIO4/TASK_LED 波形、configTICK_RATE_HZ 读回与 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB 同时成立。
 
-- R06-CH-02-099 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02）：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：ESP32-C5：最小系统与硬件设计（对照）》（CH-02）：最小系统硬件包括电源与去耦、时钟、复位、启动配置、调试下载接口和必要的上下拉，原理图阶段要对照官方评估板核对每个引脚的处理方式；在「ESP32 C5」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 31、当前任务优先级 3、栈 128 words（512 B）、堆余 32 KB |
 | F3 寄存器/配置 | configTICK_RATE_HZ 与 xTaskCreate；接口调用 vTaskDelete / vTaskDelay |
 | F4 引脚/通道 | GPIO4/TASK_LED；中断/事件 SysTick_IRQn |
 | F5 异常与边界 | ESP_ERR_INVALID_ARG；ESP_ERR_NO_MEM |
 | F6 公式/判据 | tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 32 KB |
-| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 R06-CH-02-099 |
+| F7 工具链/平台 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：《深化：ESP32-C5：最小系统与硬件设计（对照）》在延迟、功耗与负载间的权衡
 
-在 R06-CH-02-099 的资源预算中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。在 R06-CH-02-099 的 API 对照中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 vTaskDelete 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。
+在的资源预算中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。在的 API 对照中，《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 vTaskDelete 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。
 
-- R06-CH-02-099 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-CH-02-099） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + vTaskDelete + GPIO4/TASK_LED | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 验证 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB |
+| 本页方案 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP + vTaskDelete + GPIO4/TASK_LED | ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪验证 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | configTICK_RATE_HZ、SysTick_IRQn 与 vTaskDelay 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-CH-02-099 所引 Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 回归 vTaskDelete 与 ESP_ERR_INVALID_ARG。
+- 所引 Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 回归 vTaskDelete 与 ESP_ERR_INVALID_ARG。
 
-- 兼容提醒（R06-CH-02-099）：核对 GPIO4/TASK_LED 复用、configTICK_RATE_HZ/xTaskCreate 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GPIO4/TASK_LED 复用、configTICK_RATE_HZ/xTaskCreate 位域与 SysTick_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：从configTICK_RATE_HZ看《深化：ESP32-C5：最小系统与硬件设计（对照）》的中断优先级与分配位
 
-从 configTICK_RATE_HZ 位域看，R06-CH-02-099 将 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 归因于优先级编码、时钟源选择与 xTaskCreate 使能位三项。理解 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 可先画时序（R06-CH-02-099）：vTaskDelete 触发→GPIO4/TASK_LED 变化→SysTick_IRQn 置位→vTaskDelay 处理并回读 configTICK_RATE_HZ。
+从 configTICK_RATE_HZ 位域看，将 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位归因于优先级编码、时钟源选择与 xTaskCreate 使能位三项。理解 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位可先画时序：vTaskDelete 触发→GPIO4/TASK_LED 变化→SysTick_IRQn 置位→vTaskDelay 处理并回读 configTICK_RATE_HZ。
 
-- 平台事实（R06-CH-02-099）：ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。
-- 对象与接口（R06-CH-02-099）：《深化：ESP32-C5：最小系统与硬件设计（对照）》 须同时核对 GPIO4/TASK_LED、configTICK_RATE_HZ 与 xTaskCreate 的读回条件。
-- 公式展开（R06-CH-02-099）：tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 32 KB。
+- 平台事实：ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。
+- 对象与接口：《深化：ESP32-C5：最小系统与硬件设计（对照）》 须同时核对 GPIO4/TASK_LED、configTICK_RATE_HZ 与 xTaskCreate 的读回条件。
+- 公式展开：tick 周期=1/100 s=10000 µs；栈余=128−64=64 words（256 B，50.0%）；堆余 32 KB。
 
-- R06-CH-02-099 的公式口径按 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-CH-02-099 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的平台参数速查（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-CH-02-099） | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
+| 平台参数速查 | ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | xTaskCreate、configMAX_PRIORITIES、pxCurrentTCB、configTICK_RATE_HZ |
 | 接口调用 | xTaskCreatePinnedToCore、vTaskDelete、vTaskDelay、xTaskGetTickCount |
 | 引脚/通道 | GPIO4/TASK_LED、GPIO5/STACK_TP、GPIO6/IDLE_TP |
 | 中断/事件 | SysTick_IRQn、PendSV_IRQn、SVC_IRQn |
 | 错误/边界 | ESP_ERR_NO_MEM、ESP_ERR_INVALID_ARG、ESP_ERR_TIMEOUT |
-| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。 |
+| 平台事实 | ESP-IDF FreeRTOS 默认 configTICK_RATE_HZ=100 可配 1000，configMAX_PRIORITIES=25，任务栈以字节计。；ESP32 双核 SMP 由两个核心共享就绪列表，xTaskCreatePinnedToCore 可绑定 core 0 或 core 1。|
 | 关键数值 | 3.3 V、72 MHz、tick 100 Hz（10000 µs）、优先级 3/31、栈 128 words（512 B）、堆 32 KB、tick 周期 10 ms、周期 10 ms、WCET 80 µs、抖动 2.0 µs、ISR 5.2 µs、切换 8.4 µs、互斥 18.0 ms、临界区 2.0 µs、队列 8×4 B、负载 63 %、看门狗 200 ms、休眠 5.0 µA、唤醒 5 µs、续航天数 1833 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 128 KB、RAM 16 KB、主频 72 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 48 h、晶振 ±50 ppm、容差 ±0.5% |
 
-- R06-CH-02-099 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
+- 的核对基线（ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，2026-12-17 资料口径）：
 
-| 基线项（R06-CH-02-099） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 72 MHz 主频，tick 100 Hz（10000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 4 任务，优先级 3/31，栈 128 words，水位 64 words |
@@ -422,28 +407,28 @@ R06-CH-02-099 将 《深化：ESP32-C5：最小系统与硬件设计（对照）
 
 ## 知识点 4：异常定位：《深化：ESP32-C5：最小系统与硬件设计（对照）》的ESP_ERR_INVALID_ARG
 
-R06-CH-02-099 提醒：错误码 ESP_ERR_INVALID_ARG 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。若 《深化：ESP32-C5：最小系统与硬件设计（对照）》 出现 ESP_ERR_INVALID_ARG，R06-CH-02-099 先保存 xTaskCreate 状态与 GPIO4/TASK_LED 波形或日志，再用最小配置隔离外围。
+ 提醒：错误码 ESP_ERR_INVALID_ARG 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。若 《深化：ESP32-C5：最小系统与硬件设计（对照）》 出现 ESP_ERR_INVALID_ARG，先保存 xTaskCreate 状态与 GPIO4/TASK_LED 波形或日志，再用最小配置隔离外围。
 
-- R06-CH-02-099 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-CH-02-099） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | GPIO4/TASK_LED 复用、时钟未起、configTICK_RATE_HZ 未使能 | 读回 configTICK_RATE_HZ 与 xTaskCreate，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | ESP_ERR_INVALID_ARG | 优先级/栈/超时配置或远端错误 | 查 SysTick_IRQn 计数、GPIO4/TASK_LED 波形与 vTaskDelete 返回值 | 修正配置、栈大小或超时 |
 | ESP_ERR_NO_MEM | 负载过高/互斥竞争/时序抖动 | 记录 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-CH-02-099 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 与 ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 与 ESP_ERR_INVALID_ARG / ESP_ERR_NO_MEM，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-CH-02-099）：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM；修复前后写回复盘表。
 
 ## 知识点 5：示波器/逻辑分析仪下的《深化：ESP32-C5：最小系统与硬件设计（对照）》
 
-对 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 做 A/B 对照，R06-CH-02-099 保持 GPIO4/TASK_LED 与负载不变，只切换 configTICK_RATE_HZ 配置并比较 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB。为了让第二个人复现 R06-CH-02-099，每次调整只改一个变量，并保存调整前后 GPIO4/TASK_LED 波形、configTICK_RATE_HZ 读回与日志。
+对 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位做 A/B 对照，保持 GPIO4/TASK_LED 与负载不变，只切换 configTICK_RATE_HZ 配置并比较 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB。为了让第二个人复现，每次调整只改一个变量，并保存调整前后 GPIO4/TASK_LED 波形、configTICK_RATE_HZ 读回与日志。
 
-- R06-CH-02-099 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-CH-02-099） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 100 Hz / 10000 µs | tick 10 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 128 words（512 B） | 水位 64 words，余量 256 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -451,30 +436,30 @@ R06-CH-02-099 提醒：错误码 ESP_ERR_INVALID_ARG 在不同 SDK/固件版本�
 | 堆与分配 | 32 KB | 最低水位 ≥8 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | ESP_ERR_INVALID_ARG | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-CH-02-099 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 复核；超差时按故障树核对 GPIO4/TASK_LED 与 xTaskCreate。
+- 的数值口径为 datasheet，在 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 条件下用 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪复核；超差时按故障树核对 GPIO4/TASK_LED 与 xTaskCreate。
 
 ## 知识点 6：从configTICK_RATE_HZ到vTaskDelete：《深化：ESP32-C5：最小系统与硬件设计（对照）》配置
 
-代码按 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 的 vTaskDelete 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑（R06-CH-02-099）。R06-CH-02-099 提供的命令仅用于教学台架，运行前核对 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 版本、目标型号与接线图，避免地址误用。
+代码按 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 的 vTaskDelete 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑。提供的命令仅用于教学台架，运行前核对 ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪版本、目标型号与接线图，避免地址误用。
 
-- 可复现步骤（R06-CH-02-099）：
-1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录 R06-CH-02-099 的 CH-02 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）版本与目标型号，记录的 CH-02 基线与 2026-12-17 资料版本。
 2. 核对 GPIO4/TASK_LED 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 configTICK_RATE_HZ、xTaskCreate，调用 vTaskDelete 并立即读回。
-4. 以 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 条件触发测试，保存 GPIO4/TASK_LED 波形或日志与 vTaskDelay 输出，按 R06-CH-02-099 记录 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB。
-5. 注入 ESP_ERR_INVALID_ARG 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树（R06-CH-02-099）。
+4. 以 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 条件触发测试，保存 GPIO4/TASK_LED 波形或日志与 vTaskDelay 输出，按记录 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB。
+5. 注入 ESP_ERR_INVALID_ARG 对应异常，确认 SysTick_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-CH-02-099，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-CH-02-099 | 《深化：ESP32-C5：最小系统与硬件设计（对照）》 | 中断优先级与分配位 | tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B */
+/*  | 《深化：ESP32-C5：最小系统与硬件设计（对照）》 | 中断优先级与分配位 | tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B */
 /* 平台：ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP；工具链：ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    3
-#define R06_PERIOD_MS    10
-#define R06_WDT_MS       200
+#define TICK_HZ      100
+#define STACK_WORDS  128
+#define PRIO_USER    3
+#define PERIOD_MS    10
+#define WDT_MS       200
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -492,8 +477,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=3/31, stack=128 words (512 B) */
     /* 条件：tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B；队列 8 x 4 B，临界区 2.0 us */
@@ -502,54 +487,58 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=esp cid=R06-CH-02-099 reg=configTICK_RATE_HZ pin=GPIO4/TASK_LED irq=SysTick_IRQn */
+/* platform=esp cid= reg=configTICK_RATE_HZ pin=GPIO4/TASK_LED irq=SysTick_IRQn */
 ```
 
-- 配套台架/跟踪检查命令（R06-CH-02-099，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-CH-02-099 台架/跟踪检查：《深化：ESP32-C5：最小系统与硬件设计（对照）》 / 中断优先级与分配位
+#  台架/跟踪检查：《深化：ESP32-C5：最小系统与硬件设计（对照）》 / 中断优先级与分配位
 # 期望：tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B；configTICK_RATE_HZ 读回与写入一致，GPIO4/TASK_LED 波形/电平正常
 # 若失败：先查 xTaskCreate 状态位、ESP_ERR_INVALID_ARG 与 ESP_ERR_NO_MEM，再记录 RTOS 内核 ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP，tick 100 Hz（10 ms）、最大优先级 31、当前任务优先级 3、栈 128 words（512 B）、堆余 32 KB
-echo "case=R06-CH-02-099 batch=CH-02 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SysTick_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
+echo "case= batch=CH-02 topic=rtos-kernel pin=GPIO4/TASK_LED irq=SysTick_IRQn tool=ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪"
 ```
 
 
-> 排障 R06-CH-02-099：《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 出现 ESP_ERR_INVALID_ARG，复现条件 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B；保存 xTaskCreate 状态与 GPIO4/TASK_LED 波形后排除外围，确认 vTaskDelete 返回值被忽略，补错误检查后通过。
+> 排障：《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位出现 ESP_ERR_INVALID_ARG，复现条件 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B；保存 xTaskCreate 状态与 GPIO4/TASK_LED 波形后排除外围，确认 vTaskDelete 返回值被忽略，补错误检查后通过。
 
 ## 知识点 7：《深化：ESP32-C5：最小系统与硬件设计（对照）》验收清单与归档
 
-如果 《深化：ESP32-C5：最小系统与硬件设计（对照）》 涉及低功耗或故障安全，R06-CH-02-099 放行前额外确认唤醒源、看门狗超时与调试口锁定。完成 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的 中断优先级与分配位 后，R06-CH-02-099 复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。
+如果 《深化：ESP32-C5：最小系统与硬件设计（对照）》 涉及低功耗或故障安全，放行前额外确认唤醒源、看门狗超时与调试口锁定。完成 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的中断优先级与分配位后，复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。
 
-- R06-CH-02-099 交付前逐项勾选：
-- [ ] 确认 《深化：ESP32-C5：最小系统与硬件设计（对照）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号 R06-CH-02-099 已归档。
-- [ ] 核对 R06-CH-02-099 的 GPIO4/TASK_LED 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：ESP32-C5：最小系统与硬件设计（对照）》 型号/修订版、ESP-IDF v5.5 与 ESP32 系列 FreeRTOS SMP 工具链版本（ESP-IDF idf.py + OpenOCD + idf.py monitor/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 GPIO4/TASK_LED 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 configTICK_RATE_HZ 与 xTaskCreate，确认 vTaskDelete 调用成功且无 ESP_ERR_INVALID_ARG。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-CH-02-099 的 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 与 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB。
-- [ ] 完成 优先级 边界测试：3.3 V 拉偏、负载 63% 与异常注入、ESP_ERR_NO_MEM 注入。
-- [ ] 保存 R06-CH-02-099 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 100 Hz（10 ms）、优先级 3/31、栈 128×4 B 与 tick 100 Hz、优先级 3/31、栈水位 64 words、堆余 32 KB。
+- [ ] 完成优先级边界测试：3.3 V 拉偏、负载 63% 与异常注入、ESP_ERR_NO_MEM 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-CH-02-099 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-CH-02-099）：Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 《深化：ESP32-C5：最小系统与硬件设计（对照）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-CH-02-099）
+## 交叉链接
 
-> 以下链接把 R06-CH-02-099 中的 《深化：ESP32-C5：最小系统与硬件设计（对照）》 与 中断优先级与分配位 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：ESP32-C5：最小系统与硬件设计（对照）》 与中断优先级与分配位放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [ESP-IDF 队列与信号量首例：验收自测与复盘（低功耗）](/docs/quickstart/r06-qs01-esp-idf-freertos/069-concurrency-02-20-acceptance-review)（快速上手 · QS-01）
-- [深化：看门狗复位诊断：低功耗模式与唤醒延迟（量产）](/docs/hardware/r06-hw-06-deepen/r06-deepen-hw-06-017)（硬件开发 · HW-06）
+- [看门狗复位诊断：低功耗模式与唤醒延迟（量产）](/docs/hardware/r06-hw-06-deepen/r06-deepen-hw-06-017)（硬件开发 · HW-06）
 - [Cortex-M 临界区：优先级与抢占配置（压测）](/docs/software/r06-sw02-rust-concurrency-rtos/163-isr-priority-13-02-priority-preempt-cfg)（软件编程 · SW-02）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-H2 BLE OTA 与 NVS：分区表与双 Bank 启动（满盘）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-011)
+- [ESP32-H2 BLE OTA 与 NVS：分区表与双 Bank 启动（满盘）](/docs/chips/r07-ch-02-deepen/r07-deepen-ch-02-011)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：ESP32-C5：最小系统与硬件设计（对照）：GPU/DMA2D/2D 图形加速（散热）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-004)
+- [ESP32-C5：最小系统与硬件设计（对照）：GPU/DMA2D/2D 图形加速（散热）](/docs/chips/r08-ch-02-deepen/r08-deepen-ch-02-004)
+
+---
+
+**上一篇**：[028-shenhua-obj06-asp28](./028-shenhua-obj06-asp28.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6：勘误与版本差异（对照）](./030-shenhua-obj05-asp17.md)

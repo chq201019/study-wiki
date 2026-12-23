@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 工具链命令速查表：CAN 固件烧录与回环测试命令（Raspberry Pi Zero 2 W · R03-014）"
-description: "树莓派 3/4/5/Zero 工具链命令速查表：CAN 固件烧录与回环测试命令；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 工具链命令速查表：CAN 固件烧录与回环测试命令（Raspberry Pi Zero 2 W）"
+description: "树莓派 3/4/5/Zero 工具链命令速查表：CAN 固件烧录与回环测试命令；适用 Raspberry Pi Zero 2 W 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/rpi"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rpi"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi Zero 2 W / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 工具链命令速查表：CAN 固件烧录与回环测试命令（Raspberry Pi Zero 2 W · R03-014）
+# 树莓派 3/4/5/Zero 工具链命令速查表：CAN 固件烧录与回环测试命令（Raspberry Pi Zero 2 W）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-014
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi Zero 2 W）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 4. **CAN 固件烧录与回环测试命令｜目标/总线设定**：写代码前先锁定 gpiomon -c gpiochip0 17 相应的 CAN 外设启用、引脚与时钟设定；SocketCAN can_raw、can_bcm 在菜单/设备树/初始化代码中查明。
 5. **CAN 固件烧录与回环测试命令｜构建与烧录命令**：pinctrl get 12（Pi 5/Bookworm raspi-utils）；raspi-gpio get 18（旧 Pi）。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **CAN 固件烧录与回环测试命令｜调试与寄存器查看**：gpiodetect；用调试器 halt 后读 SocketCAN can_raw 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **CAN 固件烧录与回环测试命令｜抓包与波形复验**：树莓派无内置 CAN，运用 MCP2515 SPI overlay（8/16 MHz 晶振参数与实际模块一致，interrupt 用 BCM 编号）生成 can0；用示波器/逻辑分析仪/SDK 监视器复核 SPI0（GPIO9/10/11 + CE0 GPIO8）外接 MCP2515，INT 接 GPIO25（overlay 设定） 与 物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0） 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **CAN 固件烧录与回环测试命令｜抓包与波形复验**：树莓派无内置 CAN，运用 MCP2515 SPI overlay（8/16 MHz 晶振参数与实际模块一致，interrupt 用 BCM 编号）生成 can0；用示波器/逻辑分析仪/SDK 监视器复核 SPI0（GPIO9/10/11 + CE0 GPIO8）外接 MCP2515，INT 接 GPIO25（overlay 设定） 与物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **CAN 固件烧录与回环测试命令｜日志与错误定位**：can0 不存在（mcp2515 overlay 未生效或晶振参数错）；ip link set can0 up 失败（收发器/中断引脚/SPI 设置错）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **CAN 固件烧录与回环测试命令｜四类总线命令交叉查验**：同页还需比对 I2C：gpiomon -c gpiochip0 17；SPI：gpionotify -c gpiochip0 17；UART：pinctrl get 12（Pi 5/Bookworm raspi-utils）；切换总线时校验引脚复用、时钟与电源域无冲突。
 10. **CAN 固件烧录与回环测试命令｜批量复现与回归**：把 pinctrl get 12（Pi 5/Bookworm raspi-utils） 与设置版本写入脚本/CI，保存 gpiomon -c gpiochip0 17 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 固件烧录与回环测试命令） | `gpiomon -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-014 焦点: SPI0（GPIO9/10/11 + CE0 GPIO8）外接 MCP2515，INT 接 GPIO25（overlay 配置）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 固件烧录与回环测试命令） | `gpionotify -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-014 焦点: 物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0）；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 固件烧录与回环测试命令） | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-014 焦点: 物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 固件烧录与回环测试命令） | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-014 焦点: SPI TFT（GPIO10/9/11/8/7）；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 固件烧录与回环测试命令） | `gpiodetect` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | R03-014 焦点: 光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 固件烧录与回环测试命令） | `gpiomon -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: SPI0（GPIO9/10/11 + CE0 GPIO8）外接 MCP2515，INT 接 GPIO25（overlay 配置）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 固件烧录与回环测试命令） | `gpionotify -c gpiochip0 17` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 19/21/23/24/26：GPIO10/9/11/8/7（SPI0）；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 固件烧录与回环测试命令） | `pinctrl get 12（Pi 5/Bookworm raspi-utils）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 固件烧录与回环测试命令） | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: SPI TFT（GPIO10/9/11/8/7）；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 固件烧录与回环测试命令） | `gpiodetect` | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 焦点: 光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-014 · 树莓派 3/4/5/Zero · CAN 工具链 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
@@ -73,12 +71,12 @@ gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
 raspi-gpio get 18（旧 Pi）
-echo 'verify R03-014 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-本页面向 树莓派 3/4/5/Zero（Raspberry Pi Zero 2 W）的「CAN 固件烧录与回环测试命令」场景，先锁定焦点资源 gpiomon -c gpiochip0 17 与 pinctrl get 12（Pi 5/Bookworm raspi-utils），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向树莓派 3/4/5/Zero（Raspberry Pi Zero 2 W）的「CAN 固件烧录与回环测试命令」场景，先锁定焦点资源 gpiomon -c gpiochip0 17 与 pinctrl get 12（Pi 5/Bookworm raspi-utils），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-014 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「CAN 固件烧录与回环测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-014）
+## 总线实作任务单
 
 - 任务 A（Raspberry Pi Zero 2 W）：围绕「CAN 固件烧录与回环测试命令」在 gpiomon -c gpiochip0 17 上搭建最小测试，记录 `gpionotify -c gpiochip0 17` 的输出，并比对 `DT can 节点` 的读回值。
-- 任务 B：以 pinctrl get 12（Pi 5/Bookworm raspi-utils） 作交叉查验，对照 `MCP2515 spi-can 驱动` 与 `SPI0（GPIO9/10/11 + CE0 GPIO8）外接 MCP2515，INT 接 GPIO25（overlay 设置）` 查验波形、电平与状态标志，记录 R03-014 实测数据。
+- 任务 B：以 pinctrl get 12（Pi 5/Bookworm raspi-utils） 作交叉查验，对照 `MCP2515 spi-can 驱动` 与 `SPI0（GPIO9/10/11 + CE0 GPIO8）外接 MCP2515，INT 接 GPIO25（overlay 设置）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「candump 无数据或 bus-off（终端缺失/波特率不匹配/无 ACK）」边界场景，按本篇定位步骤排查并用 `raspi-gpio get 18（旧 Pi）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Raspberry Pi Zero 2 W｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-014｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi Zero 2 W｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-014 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi Zero 2 W
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi Zero 2 W
 # 主题: CAN 固件烧录与回环测试命令 | 总线: CAN | 焦点: gpiomon -c gpiochip0 17
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
-echo 'verify R03-014 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1）；光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C） | gpiomon -c gpiochip0 17 / pinctrl get 12（Pi 5/Bookworm raspi-utils） 复用与电平核对 | R03-014-P487 |
-| 寄存器与标志 | can_bcm / MCP2515 spi-can 驱动 | 示例地址 0x1D；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R03-014-R006 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-014-T164 |
-| 错误注入与恢复 | ip link set can0 up 失败（收发器/中断引脚/SPI 配置错） | 轮询超时 41 ms；清标志后重试并记录波形 | R03-014-E087 |
-| 复核命令与证据 | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi Zero 2 W；保留日志/抓包/寄存器读回 | R03-014-C150 |
+| 本页引脚组合 | 物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1）；光敏/ADC（树莓派无内置 ADC，需 MCP3008 SPI 或 ADS1115 I2C） | gpiomon -c gpiochip0 17 / pinctrl get 12（Pi 5/Bookworm raspi-utils） 复用与电平核对 | |
+| 寄存器与标志 | can_bcm / MCP2515 spi-can 驱动 | 示例地址 0x1D；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ip link set can0 up 失败（收发器/中断引脚/SPI 配置错） | 轮询超时 41 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `raspi-gpio get 18（旧 Pi）` | Raspberry Pi Zero 2 W；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：物理 35/38/40：GPIO19/20/21（I2S/PCM/SPI1） → can_bcm → ip link set can0 up 失败（收发器/中断引脚/SPI 设置错） → `raspi-gpio get 18（旧 Pi）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-014-rpi-can-9319；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x7F9 DLC=1 91 A9 F5 E1 86` | CAN/CAN FD 收发抓包比对 | R03-014-V475 |
-| V2 | `ID 0x1FF DLC=1 2E F7 0C 5C 9B` | CAN/CAN FD 收发抓包比对 | R03-014-V576 |
-| V3 | `ID 0x582 DLC=8 A0 B3 19 22 52` | CAN/CAN FD 收发抓包比对 | R03-014-V361 |
-| V4 | `ID 0x4BA DLC=6 97 5E FF C6 19` | CAN/CAN FD 收发抓包比对 | R03-014-V838 |
-| V5 | `ID 0x24F DLC=8 DC 8D A3 F2 75` | CAN/CAN FD 收发抓包比对 | R03-014-V708 |
-| V6 | `ID 0x5D4 DLC=2 B1 86 AD D8 1C` | CAN/CAN FD 收发抓包比对 | R03-014-V611 |
-| V7 | `ID 0x3E0 DLC=4 21 A8 61 77 2E` | CAN/CAN FD 收发抓包比对 | R03-014-V393 |
-| V8 | `ID 0x4B2 DLC=8 74 DF 35 71 6E` | CAN/CAN FD 收发抓包比对 | R03-014-V644 |
+| V1 | `ID 0x7F9 DLC=1 91 A9 F5 E1 86` | CAN/CAN FD 收发抓包比对 | |
+| V2 | `ID 0x1FF DLC=1 2E F7 0C 5C 9B` | CAN/CAN FD 收发抓包比对 | |
+| V3 | `ID 0x582 DLC=8 A0 B3 19 22 52` | CAN/CAN FD 收发抓包比对 | |
+| V4 | `ID 0x4BA DLC=6 97 5E FF C6 19` | CAN/CAN FD 收发抓包比对 | |
+| V5 | `ID 0x24F DLC=8 DC 8D A3 F2 75` | CAN/CAN FD 收发抓包比对 | |
+| V6 | `ID 0x5D4 DLC=2 B1 86 AD D8 1C` | CAN/CAN FD 收发抓包比对 | |
+| V7 | `ID 0x3E0 DLC=4 21 A8 61 77 2E` | CAN/CAN FD 收发抓包比对 | |
+| V8 | `ID 0x4B2 DLC=8 74 DF 35 71 6E` | CAN/CAN FD 收发抓包比对 | |
 
 ```bash
-# R03-014 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x1D; SPEED=200000; BITRATE=250k; SAMPLE=80; TIMEOUT_MS=41
-echo 'R03-014 can rpi 073941'
+echo ' can rpi 073941'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-014 can rpi 073941'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-015（同系列同表型）](./r03-rpi-toolchain-015.md)
-- [上一轮同类速查表 R02](./r02-rpi-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r03-rpi-toolchain-015.md)
+- [上一轮同类速查表](./r02-rpi-toolchain-014.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：CAN 日志回放与总线负载测试（Raspberr](./r03-rpi-toolchain-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：I2C 扫描与寄存器读写命令（Raspberry](./r03-rpi-toolchain-015.md)

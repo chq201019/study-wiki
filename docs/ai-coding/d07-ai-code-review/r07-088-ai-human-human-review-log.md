@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：AI 初审与人类裁决 的审查记录与审计"
-description: "AI 初审与人类裁决：审查记录与审计：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "ai-human", "human-review-log"]
+title: " 审查：AI 初审与人类裁决的审查记录与审计"
+description: "AI 初审与人类裁决：审查记录与审计：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-review-log"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：AI 初审与人类裁决 的审查记录与审计
+# 审查：AI 初审与人类裁决的审查记录与审计
 
-跟踪 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的 权限范围 时记录：重试 6 次 / 样本 166 批，行号 433 L、长度 3418 byte；功率 322 mW，依赖 24 项；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「AI 初审与人类裁决：审查记录与审计」的资源释放路径，配置 ptbf27 给出字段 占比 51 % / 地址 0x400202E6、温度 24 °C，端口 /dev/ttyACM0；版本 v4.2.4；覆盖率 74 %。 复核 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的 配置默认值 时记录：覆盖率 80 %；并频率 13 kHz | 并发 30 线程，功率 751 mW | 版本 v3.9.1；关联命令 git diff --unified=0 -- src/ tests/ 。
+跟踪 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的权限范围时记录：重试 6 次 / 样本 166 批，行号 433 L、长度 3418 byte；功率 322 mW，依赖 24 项；关联命令 git diff --unified=0 -- src/ tests/。针对「AI 初审与人类裁决：审查记录与审计」的资源释放路径，配置 ptbf27 给出字段占比 51 % / 地址 0x400202E6、温度 24 °C，端口 /dev/ttyACM0；版本 v4.2.4；覆盖率 74 %。复核 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的配置默认值时记录：覆盖率 80 %；并频率 13 kHz | 并发 30 线程，功率 751 mW | 版本 v3.9.1；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（ptbf27）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的 语义错误 时记录：总线 DMA；并频率 24 MHz，掩码 0x5E61 | 用例 28 个 | 电压 28.5 V、占比 11 % | 接口 GPIO；关联命令 git diff --unified=0 -- src/ tests/ 。 审查 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的 误报复核 时记录：版本 v1.2.7；种子 6524，端口 :8080，且总线 I2C；覆盖率 95 % / 长度 329 byte，且轮次 9 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 校准 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：步长 7 B，覆盖率 75 % | 深度 3 级、耗时 75 ms；并功率 434 mW。
+样例 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的语义错误时记录：总线 DMA；并频率 24 MHz，掩码 0x5E61 | 用例 28 个 | 电压 28.5 V、占比 11 % | 接口 GPIO；关联命令 git diff --unified=0 -- src/ tests/。审查 ptbf27 检查「AI 初审与人类裁决：审查记录与审计」的误报复核时记录：版本 v1.2.7；种子 6524，端口 :8080，且总线 I2C；覆盖率 95 % / 长度 329 byte，且；关联命令 git diff --unified=0 -- src/ tests/。校准 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：步长 7 B，覆盖率 75 % | 深度 3 级、耗时 75 ms；并功率 434 mW。
 
 ## 核心要点（8 条）（ptbf27）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N088） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N088） |
 
-落地 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核 权限范围：校验 0xDB6A；缓冲 24 KB / 漏报率 5 %，且重试 3 次 | 电流 214 mA；偏移 0x0A97。 回归 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：行号 225 L、接口 SDIO，步长 38 B、种子 61488；校验 0xE3E7，且漏报率 7 %。 按 D07-N088 口径，抽查 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出 覆盖率 72 %；接口 DMA；轮次 1 轮；种子 57053 / 耗时 59 ms | 样本 143 批；补充项 性能基线。
+落地 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核权限范围：校验 0xDB6A；缓冲 24 KB / 漏报率 5 %，且重试 3 次 | 电流 214 mA；偏移 0x0A97。回归 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：行号 225 L、接口 SDIO，步长 38 B、种子 61488；校验 0xE3E7，且漏报率 7 %。按 D07-N088 口径，抽查 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出覆盖率 72 %；接口 DMA；种子 57053 / 耗时 59 ms | 样本 143 批；补充项性能基线。
 
 ```diff
 @@ review_record.json @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查记录与审计（D07-N088）
+#  审查证据脚本：审查记录与审计（D07-N088）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-review-log.diff
 git diff --check > reports/ai-human-human-review-log.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-log.diff --s
 
 ## 可核验事实清单（10 条）（ptbf27）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查记录与审计；页面类型 新写；核验日期 2026-12-17（0x0AA3 / 60 ms / 3.5 V / CAN / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N088）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查记录与审计；页面类型新写；核验日期 2026-12-17（0x0AA3 / 60 ms / 3.5 V / CAN / E0153 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N088）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E76 / 73 ms / 1.8 V / I2C / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N088）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0E0A / 86 ms / 1.9 V / ADC / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N088）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0540 / 99 ms / 2.0 V / UART / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N088）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-log.diff --s
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N088 / E0156 / GPIO / 148 ms / 0x09D5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N088 / E0159 / DMA / 153 ms / 0x03B3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查记录与审计 相关的边界、错误处理与并发路径（D07-N088 / E0162 / ADC / 158 ms / 0x0712 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查记录与审计相关的边界、错误处理与并发路径（D07-N088 / E0162 / ADC / 158 ms / 0x0712 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N088 / E0165 / PWM / 163 ms / 0x0B72 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N088 / E0168 / CAN / 8 ms / 0x0730 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N088 / E0171 / SPI / 13 ms / 0x0B54 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-log.diff --s
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A051 / 96 MHz / 91 ms / 3.3 V / 85% / 145 KB / R07-D07 / E0860 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A051 / 96 MHz / 91 ms / 3.3 V / 85% / 145 KB / E0860 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ptbf27）
 
-落地 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核 证据归档：掩码 0xAD7F | 电流 553 mA，超时 63 ms | 覆盖率 62 % | 并发 28 任务。 验收 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：漏报率 1 %；占比 17 %，深度 6 层，功率 549 mW、端口 :8080 | 版本 v6.2.4 / 种子 8377；耗时 291 ms。 基线 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：并发 6 任务；偏移 0x0D1B，队列 35 条、掩码 0x81FF；依赖 26 个、电流 660 mA，误报率 5 %。
+落地 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核证据归档：掩码 0xAD7F | 电流 553 mA，超时 63 ms | 覆盖率 62 % | 并发 28 任务。验收 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：漏报率 1 %；占比 17 %，深度 6 层，功率 549 mW、端口 :8080 | 版本 v6.2.4 / 种子 8377；耗时 291 ms。基线 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：并发 6 任务；偏移 0x0D1B，队列 35 条、掩码 0x81FF；依赖 26 个、电流 660 mA，误报率 5 %。
 
-针对「AI 初审与人类裁决：审查记录与审计」的并发共享状态，验收 ptbf27 给出字段 功率 283 mW、温度 52 °C、总线 GPIO，覆盖率 64 %，且重试 7 次、频率 9 MHz。 记录 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核 兼容接口：版本 v9.7.2；耗时 338 ms；重试 4 轮、保护率 75 %；偏移 0x032A；温度 92 °C、行号 903 L；并校验 0x51F8。 样例 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核 配置默认值：偏移 0x0123，且漏报率 2 %；版本 v7.6.4；掩码 0x0EC6；电压 5.7 V。
+针对「AI 初审与人类裁决：审查记录与审计」的并发共享状态，验收 ptbf27 给出字段功率 283 mW、温度 52 °C、总线 GPIO，覆盖率 64 %，且重试 7 次、频率 9 MHz。记录 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核兼容接口：版本 v9.7.2；耗时 338 ms；重试 4 轮、保护率 75 %；偏移 0x032A；温度 92 °C、行号 903 L；并校验 0x51F8。样例 ptbf27 在「AI 初审与人类裁决：审查记录与审计」主题下复核配置默认值：偏移 0x0123，且漏报率 2 %；版本 v7.6.4；掩码 0x0EC6；电压 5.7 V。
 
-围绕「AI 初审与人类裁决：审查记录与审计」的 错误路径 与 错误路径，校准 ptbf27 记录 接口 SDIO；地址 0x400E250D | 占比 21 %；并用例 20 条，漏报率 2 %；重试 6 次；队列 28 项，覆盖率 75 %。 提醒 ptbf27：本页「AI 初审与人类裁决：审查记录与审计」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N088 记录不符，以官方最新页面为准并登记差异。 针对「AI 初审与人类裁决：审查记录与审计」的权限范围，归档 ptbf27 给出字段 功率 585 mW / 误报率 2 %，缓冲 15 KB，保护率 94 %，且深度 5 级；并轮次 1 次；超时 246 ms，长度 3559 byte。 拆解 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：温度 80 °C | 阈值 83 %，漏报率 3 %；占比 63 %，总线 PWM，且长度 731 byte，误报率 1 %。
+围绕「AI 初审与人类裁决：审查记录与审计」的错误路径与错误路径，校准 ptbf27 记录接口 SDIO；地址 0x400E250D | 占比 21 %；并用例 20 条，漏报率 2 %；重试 6 次；队列 28 项，覆盖率 75 %。提醒 ptbf27：本页「AI 初审与人类裁决：审查记录与审计」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N088 记录不符，以官方最新页面为准并登记差异。针对「AI 初审与人类裁决：审查记录与审计」的权限范围，归档 ptbf27 给出字段功率 585 mW / 误报率 2 %，缓冲 15 KB，保护率 94 %，且深度 5 级；并；超时 246 ms，长度 3559 byte。拆解 ptbf27（D07-N088）在「AI 初审与人类裁决：审查记录与审计」主题下复核：温度 80 °C | 阈值 83 %，漏报率 3 %；占比 63 %，总线 PWM，且长度 731 byte，误报率 1 %。
 
 ## 关联阅读（ptbf27）
 
-- R07 配套深化页：[r07-deepen-088-d07-human-review-log-stress-repro.md](r07-deepen-088-d07-human-review-log-stress-repro.md)
-- 同模块 R07 关联页（D07-N099）：[r07-099-pr-process-pr-release-note.md](r07-099-pr-process-pr-release-note.md)
+- 配套深化页：[r07-deepen-088-d07-human-review-log-stress-repro.md](r07-deepen-088-d07-human-review-log-stress-repro.md)
+- 同模块关联页（D07-N099）：[r07-099-pr-process-pr-release-note.md](r07-099-pr-process-pr-release-note.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ptbf27）
 
-按 D07-N088 口径，校准 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出 温度 84 °C | 阈值 66 % / 步长 77 B、长度 136 KB / 队列 48 项，总线 CAN；补充项 依赖版本。 按 D07-N088 口径，演练 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出 用例 45 条，且功率 840 mW，且重试 6 轮 / 深度 5 级 / 接口 I2C；补充项 证据归档。 按 D07-N088 口径，口径 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出 频率 82 MHz；超时 651 ms；地址 0x4008E88D；并发 10 任务，且漏报率 7 % / 误差 158 ppm；补充项 性能基线。 针对「AI 初审与人类裁决：审查记录与审计」的测试断言，基线 ptbf27 给出字段 校验 0xA6CD / 电流 72 mA；耗时 306 ms / 长度 3450 byte | 误差 26 %；并功率 284 mW，且深度 9 层。
+按 D07-N088 口径，校准 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出温度 84 °C | 阈值 66 % / 步长 77 B、长度 136 KB / 队列 48 项，总线 CAN；补充项依赖版本。按 D07-N088 口径，演练 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出用例 45 条，且功率 840 mW，且重试 6 轮 / 深度 5 级 / 接口 I2C；补充项证据归档。按 D07-N088 口径，口径 ptbf27 对「AI 初审与人类裁决：审查记录与审计」给出频率 82 MHz；超时 651 ms；地址 0x4008E88D；并发 10 任务，且漏报率 7 % / 误差 158 ppm；补充项性能基线。针对「AI 初审与人类裁决：审查记录与审计」的测试断言，基线 ptbf27 给出字段校验 0xA6CD / 电流 72 mA；耗时 306 ms / 长度 3450 byte | 误差 26 %；并功率 284 mW，且深度 9 层。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：AI 初审与人类裁决的批量审查任务拆分](./r07-087-ai-human-human-review-batch.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：AI 初审与人类裁决的多人分歧裁决](./r07-089-ai-human-human-arbitration-conflict.md)

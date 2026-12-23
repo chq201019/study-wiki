@@ -1,7 +1,6 @@
 ---
 category: reference
-description: 图像质量/色彩/帧率验证清单的量产校准与检查表：面向 RF-08 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-RF-08-053）。
-round: R08
+description: 图像质量/色彩/帧率验证清单的量产校准与检查表：面向 RF-08 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
 - Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 - Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - reference
 - rf-08
 - 显示音频摄像头边缘AI
@@ -38,177 +35,181 @@ verified_at: '2026-12-17'
 
 # 图像质量/色彩/帧率验证清单：量产校准与检查表（验收）
 
-> 核心结论：图像质量/色彩/帧率验证清单 的 量产校准与检查表 必须同时核对 CH4/D0 波形、tb_test_chart 读回与 tb_lightbox 状态（R08-RF-08-053），缺一不可。
+> 核心结论：图像质量/色彩/帧率验证清单的量产校准与检查表必须同时核对 CH4/D0 波形、tb_test_chart 读回与 tb_lightbox 状态，缺一不可。
 
-R08-RF-08-053 索引：ref-production-calibration；量产校准与检查表；验收；图像质量/色彩/帧率验证清单；tb_test_chart；tb_lightbox；measure_latency；measure_fps；CH4/D0；CH1_rising；probe_ground_loop；78cca70668bc；校验 813fc3747615517ce1d6a6a6；指纹 b444af81f7850c4c29c9887d。 0x813fc3747615517ce1d6a6a6 0xb444af81f7850c4c29c9887d 0x78cca70668bc 0x813fc374761578cca7。
+ 索引：ref-production-calibration；量产校准与检查表；验收；图像质量/色彩/帧率验证清单；tb_test_chart；tb_lightbox；measure_latency；measure_fps；CH4/D0；CH1_rising；probe_ground_loop；78cca70668bc；校验 813fc3747615517ce1d6a6a6；指纹 b444af81f7850c4c29c9887d。0x813fc3747615517ce1d6a6a6 0xb444af81f7850c4c29c9887d 0x78cca70668bc 0x813fc374761578cca7。
 
-## 知识点 1：边界先行：图像质量/色彩/帧率验证清单的量产校准与检查表（R08-RF-08-053）
+## 知识点 1：边界先行：图像质量/色彩/帧率验证清单的量产校准与检查表
 
-就 图像质量/色彩/帧率验证清单 的 量产校准与检查表 而言，R08-RF-08-053，区分手册值与台架值，满足 ±0.5% 容差。按 R08-RF-08-053 的复核，图像质量/色彩/帧率验证清单 的 量产校准与检查表，固定 1920×1080@60 fps/CSI/152.45 MHz 边界，留 168 h 余量。
+就图像质量/色彩/帧率验证清单的量产校准与检查表而言，区分手册值与台架值，满足 ±0.5% 容差。按的复核，图像质量/色彩/帧率验证清单的量产校准与检查表，固定 1920×1080@60 fps/CSI/152.45 MHz 边界，留 168 h 余量。
 
-- 记录号：R08-RF-08-053；对象：图像质量/色彩/帧率验证清单（RF-08 / 摄像头与图像采集）。
-- 关键约束：1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane 1015 Mbps/lane，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光 无；Raspberry Pi HQ Camera；灯箱/色卡/延迟。
+- 记录号：；对象：图像质量/色彩/帧率验证清单（RF-08 / 摄像头与图像采集）。
+- 关键约束：1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane 1015 Mbps/lane，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光无；Raspberry Pi HQ Camera；灯箱/色卡/延迟。
 - 目标模式：验收；主参考：多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）。
-- 核心判据：CH4/D0 波形、tb_test_chart 读回与 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 同时成立（R08-RF-08-053）。
+- 核心判据：CH4/D0 波形、tb_test_chart 读回与 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 同时成立。
 
-- R08-RF-08-053 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 图像质量/色彩/帧率验证清单（RF-08）：1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane 1015 Mbps/lane，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光 无；Raspberry Pi HQ Camera；灯箱/色卡/延迟 |
-| F2 关键条件 | 1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane×1015 Mbps，80% 有效带宽 203.0 MB/s，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光 无，帧周期 16.67 ms，原始数据率 155.52 MB/s |
+| F1 对象与型号 | 图像质量/色彩/帧率验证清单（RF-08）：1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane 1015 Mbps/lane，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光无；Raspberry Pi HQ Camera；灯箱/色卡/延迟 |
+| F2 关键条件 | 1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane×1015 Mbps，80% 有效带宽 203.0 MB/s，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光无，帧周期 16.67 ms，原始数据率 155.52 MB/s |
 | F3 寄存器/配置 | tb_test_chart 与 tb_lightbox；接口调用 measure_latency / measure_fps |
 | F4 引脚/通道 | CH4/D0；中断/事件 CH1_rising |
 | F5 异常与边界 | probe_ground_loop；trigger_missed |
 | F6 公式/判据 | 像素=1920×1080=2073600；帧周期=1000/60=16.67 ms；RAW10 原始率=2073600×60×10/8/1e6=155.52 MB/s；CSI 有效带宽=2×1015×0.8/8=203.0 MB/s |
-| F7 工具链/平台 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；记录号 R08-RF-08-053 |
+| F7 工具链/平台 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；记录号 |
 | F8 资料与版本 | Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX9；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：交付前检查：图像质量/色彩/帧率验证清单的量产校准与检查表（R08-RF-08-053）
+## 知识点 2：交付前检查：图像质量/色彩/帧率验证清单的量产校准与检查表
 
-就 图像质量/色彩/帧率验证清单 的 量产校准与检查表 而言，R08-RF-08-053，写明 tb_test_chart 敏感位，附 probe_ground_loop 失败现场。围绕 图像质量/色彩/帧率验证清单 的 量产校准与检查表，R08-RF-08-053，检查 CH4/D0 波形与 tb_test_chart，确认 CH4/D0 无冲突。
+就图像质量/色彩/帧率验证清单的量产校准与检查表而言，写明 tb_test_chart 敏感位，附 probe_ground_loop 失败现场。围绕图像质量/色彩/帧率验证清单的量产校准与检查表，检查 CH4/D0 波形与 tb_test_chart，确认 CH4/D0 无冲突。
 
-- R08-RF-08-053 交付前逐项勾选：
-- [ ] 确认 图像质量/色彩/帧率验证清单 型号/修订版、多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）与记录号 R08-RF-08-053 已归档。
-- [ ] 核对 R08-RF-08-053 的 CH4/D0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认图像质量/色彩/帧率验证清单型号/修订版、多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）与记录号已归档。
+- [ ] 核对的 CH4/D0 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 tb_test_chart 与 tb_lightbox，确认 measure_latency 调用成功且无 probe_ground_loop。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-RF-08-053 的 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 与 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm。
-- [ ] 完成 验收 边界测试：3.3 V 拉偏、满载/断电与异常注入、trigger_missed 注入。
-- [ ] 保存 R08-RF-08-053 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无与 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm。
+- [ ] 完成验收边界测试：3.3 V 拉偏、满载/断电与异常注入、trigger_missed 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-RF-08-053 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-RF-08-053）：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；寄存器、引脚、多媒体参数均为面向 图像质量/色彩/帧率验证清单 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；寄存器、引脚、多媒体参数均为面向图像质量/色彩/帧率验证清单的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：图像质量/色彩/帧率验证清单跨平台对照与选型（R08-RF-08-053）
+## 知识点 3：图像质量/色彩/帧率验证清单跨平台对照与选型
 
-在 R08-RF-08-053 中，图像质量/色彩/帧率验证清单 的 量产校准与检查表，评估替代料与供货，按 1920×1080@60 fps/CSI/152.45 MHz 回归。R08-RF-08-053 面向 图像质量/色彩/帧率验证清单 的 量产校准与检查表，核对 probe_ground_loop 处理差异，检查 tb_lightbox 位域。
+在中，图像质量/色彩/帧率验证清单的量产校准与检查表，评估替代料与供货，按 1920×1080@60 fps/CSI/152.45 MHz 回归。面向图像质量/色彩/帧率验证清单的量产校准与检查表，核对 probe_ground_loop 处理差异，检查 tb_lightbox 位域。
 
-- R08-RF-08-053 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-RF-08-053） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） + measure_latency + CH4/D0 | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 验证 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm |
+| 本页方案 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） + measure_latency + CH4/D0 | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源验证 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm |
 | 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | tb_test_chart、CH1_rising 与 measure_fps 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-RF-08-053 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 回归 measure_latency 与 probe_ground_loop。
+- 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无回归 measure_latency 与 probe_ground_loop。
 
-- 兼容提醒（R08-RF-08-053）：核对 CH4/D0 复用、tb_test_chart/tb_lightbox 位域与 CH1_rising 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CH4/D0 复用、tb_test_chart/tb_lightbox 位域与 CH1_rising 语义，升级后按同一组用例重跑。
 
-## 知识点 4：图像质量/色彩/帧率验证清单接线、配置与代码（R08-RF-08-053）
+## 知识点 4：图像质量/色彩/帧率验证清单接线、配置与代码
 
-在 R08-RF-08-053 中，图像质量/色彩/帧率验证清单 的 量产校准与检查表，按 measure_latency 顺序初始化，对照 帧 16.67 ms、原始 155.52 MB/s、接口上限 203.0 MB/s。对 图像质量/色彩/帧率验证清单 的 量产校准与检查表，R08-RF-08-053，检查 3.3 V 与极性，输出 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 比对。
+在中，图像质量/色彩/帧率验证清单的量产校准与检查表，按 measure_latency 顺序初始化，对照帧 16.67 ms、原始 155.52 MB/s、接口上限 203.0 MB/s。对图像质量/色彩/帧率验证清单的量产校准与检查表，检查 3.3 V 与极性，输出 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 比对。
 
-- 可复现步骤（R08-RF-08-053）：
-1. 确认 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）版本与目标型号，记录 R08-RF-08-053 的 RF-08 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）版本与目标型号，记录的 RF-08 基线与 2026-12-17 资料版本。
 2. 核对 CH4/D0 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 tb_test_chart、tb_lightbox，调用 measure_latency 并立即读回。
-4. 以 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 条件触发数据流/采集/推理测试，保存 CH4/D0 波形或日志与 measure_fps 输出，按 R08-RF-08-053 记录 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm。
-5. 注入 probe_ground_loop 对应异常，确认 CH1_rising 计数、恢复动作与恢复时间符合本页故障树（R08-RF-08-053）。
+4. 以 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无条件触发数据流/采集/推理测试，保存 CH4/D0 波形或日志与 measure_fps 输出，按记录 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm。
+5. 注入 probe_ground_loop 对应异常，确认 CH1_rising 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-RF-08-053，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-RF-08-053 | 图像质量/色彩/帧率验证清单 | 量产校准与检查表 | 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无
+#  | 图像质量/色彩/帧率验证清单 | 量产校准与检查表 | 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无
 # 台架：多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；工具链：示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；reg=tb_test_chart reg2=tb_lightbox pin=CH4/D0 irq=CH1_rising
 set -uo pipefail
 # 触发/采集：measure_latency / measure_fps；错误：probe_ground_loop / trigger_missed
-echo "case=R08-RF-08-053 bench value=15552 pin=CH4/D0 timeout_ms=100"
+echo "case= bench value=15552 pin=CH4/D0 timeout_ms=100"
 python3 - <<'PY'
-print("R08-RF-08-053", "metric", "1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm")
+print("", "metric", "1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm")
 print("errors", "probe_ground_loop", "trigger_missed")
 PY
 ```
 
-- 配套台架/跟踪检查命令（R08-RF-08-053，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-RF-08-053 台架/跟踪检查：图像质量/色彩/帧率验证清单 / 量产校准与检查表
+#  台架/跟踪检查：图像质量/色彩/帧率验证清单 / 量产校准与检查表
 # 期望：1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无；tb_test_chart 读回与写入一致，CH4/D0 波形/电平正常
 # 若失败：先查 tb_lightbox 状态位、probe_ground_loop 与 trigger_missed，再记录 1920×1080（12.3 MP），60 fps，MIPI CSI-2 2-lane×1015 Mbps，80% 有效带宽 203.0 MB/s，像素时钟 152.45 MHz，I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光 无，帧周期 16.67 ms，原始数据率 155.52 MB/s
-echo "case=R08-RF-08-053 batch=RF-08 topic=camera pin=CH4/D0 irq=CH1_rising tool=示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源"
+echo "case= batch=RF-08 topic=camera pin=CH4/D0 irq=CH1_rising tool=示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源"
 ```
 
 
-> 案例 R08-RF-08-053：验收 验证中 图像质量/色彩/帧率验证清单 触发“probe_ground_loop”；现场先量 3.3 V 与 CH4/D0，再用 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 观察 CH1_rising 与日志，读回 tb_test_chart 发现配置位未生效，修正后恢复 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无。
+> 案例：验收验证中图像质量/色彩/帧率验证清单触发“probe_ground_loop”；现场先量 3.3 V 与 CH4/D0，再用示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源观察 CH1_rising 与日志，读回 tb_test_chart 发现配置位未生效，修正后恢复 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无。
 
-## 知识点 5：图像质量/色彩/帧率验证清单的量产校准与检查表：期望值、容差与读数（R08-RF-08-053）
+## 知识点 5：图像质量/色彩/帧率验证清单的量产校准与检查表：期望值、容差与读数
 
-R08-RF-08-053 针对 图像质量/色彩/帧率验证清单 的 量产校准与检查表，记录 25±2°C 环境，记录 示波器 设置。R08-RF-08-053 针对 图像质量/色彩/帧率验证清单 的 量产校准与检查表，保存 CH4/D0 波形与 CSV，对比 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 前后。
+ 针对图像质量/色彩/帧率验证清单的量产校准与检查表，记录 25±2°C 环境，记录示波器设置。针对图像质量/色彩/帧率验证清单的量产校准与检查表，保存 CH4/D0 波形与 CSV，对比 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 前后。
 
-- R08-RF-08-053 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+- 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
 
-| 测量项（R08-RF-08-053） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 枚举/ID | I2C 0x1A，CSI 2 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 抓 CH4/D0 与 CH1_rising |
+| 枚举/ID | I2C 0x1A，CSI 2 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源抓 CH4/D0 与 CH1_rising |
 | 帧率/帧时间 | 1920×1080@60 fps | 帧周期 16.67 ms，原始 155.52 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
 | 曝光/白平衡 | 焦距 5.8 mm，IR-CUT 有 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
-| 图像/延迟 | 12.3 MP，补光 无 | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
+| 图像/延迟 | 12.3 MP，补光无 | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
 | 边界/异常 | probe_ground_loop | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
 
-- R08-RF-08-053 的数值口径为 datasheet，在 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 条件下用 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 复核；超差时按故障树核对 CH4/D0 与 tb_lightbox。
+- 的数值口径为 datasheet，在 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无条件下用示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源复核；超差时按故障树核对 CH4/D0 与 tb_lightbox。
 
-## 知识点 6：图像质量/色彩/帧率验证清单：故障定位与保护动作（R08-RF-08-053）
+## 知识点 6：图像质量/色彩/帧率验证清单：故障定位与保护动作
 
-R08-RF-08-053 处理 图像质量/色彩/帧率验证清单 的 量产校准与检查表 时，查 tb_lightbox 状态位，对照 多媒体测量台架 勘误。R08-RF-08-053 针对 图像质量/色彩/帧率验证清单 的 量产校准与检查表，对比空载与满载 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm，检查 DMA 缓冲。
+ 处理图像质量/色彩/帧率验证清单的量产校准与检查表时，查 tb_lightbox 状态位，对照多媒体测量台架勘误。针对图像质量/色彩/帧率验证清单的量产校准与检查表，对比空载与满载 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm，检查 DMA 缓冲。
 
-- R08-RF-08-053 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-RF-08-053） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 不识别/无图像 | CH4/D0 供电/复位/MCLK 时序错、I2C 0x1A 读写失败 | 读回 tb_test_chart，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
 | probe_ground_loop | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 CH1_rising 与 measure_latency 返回值、抓 CH4/D0 波形 | 修正地址/上拉/设备树 |
 | trigger_missed | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1920×1080@60 fps、帧 16.67 ms、原始 155.52 MB/s、上限 203.0 MB/s、焦距 5.8 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
-| 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
+| 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
 
-- R08-RF-08-053 的边界测试覆盖 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 与 probe_ground_loop / trigger_missed，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无与 probe_ground_loop / trigger_missed，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-RF-08-053）：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 probe_ground_loop 与 trigger_missed；修复前后写回复盘表。
+- 边界清单：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 probe_ground_loop 与 trigger_missed；修复前后写回复盘表。
 
-## 知识点 7：机制拆解：量产校准与检查表如何作用于图像质量/色彩/帧率验证清单（R08-RF-08-053）
+## 知识点 7：机制拆解：量产校准与检查表如何作用于图像质量/色彩/帧率验证清单
 
-R08-RF-08-053 用 像素=1920×1080=2073600；帧周期=1000/60=16.67 ms；RAW10 原始率=2073600×60×10/8/1e6=155.52 MB/s；CSI 有效带宽=2×1015×0.8/8=203.0 MB/s 核对 图像质量/色彩/帧率验证清单 的 量产校准与检查表 是否超出预算。图像质量/色彩/帧率验证清单 的 量产校准与检查表 在 R08-RF-08-053 里，检查共享资源竞争，口径为 2026-12-17。
+ 用像素=1920×1080=2073600；帧周期=1000/60=16.67 ms；RAW10 原始率=2073600×60×10/8/1e6=155.52 MB/s；CSI 有效带宽=2×1015×0.8/8=203.0 MB/s 核对图像质量/色彩/帧率验证清单的量产校准与检查表是否超出预算。图像质量/色彩/帧率验证清单的量产校准与检查表在里，检查共享资源竞争，口径为 2026-12-17。
 
-- 平台事实（R08-RF-08-053）：MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。
-- 补充事实（R08-RF-08-053）：摄像头图像质量用标准灯箱与 24 色卡/分辨率卡测量，记录照度（lux）、色温、镜头焦距与增益/曝光设置，避免只报分辨率。
-- 对象与接口（R08-RF-08-053）：图像质量/色彩/帧率验证清单 须同时核对 CH4/D0、tb_test_chart 与 tb_lightbox 的读回条件。
-- 公式展开（R08-RF-08-053）：像素=1920×1080=2073600；帧周期=1000/60=16.67 ms；RAW10 原始率=2073600×60×10/8/1e6=155.52 MB/s；CSI 有效带宽=2×1015×0.8/8=203.0 MB/s。
+- 平台事实：MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。
+- 补充事实：摄像头图像质量用标准灯箱与 24 色卡/分辨率卡测量，记录照度（lux）、色温、镜头焦距与增益/曝光设置，避免只报分辨率。
+- 对象与接口：图像质量/色彩/帧率验证清单须同时核对 CH4/D0、tb_test_chart 与 tb_lightbox 的读回条件。
+- 公式展开：像素=1920×1080=2073600；帧周期=1000/60=16.67 ms；RAW10 原始率=2073600×60×10/8/1e6=155.52 MB/s；CSI 有效带宽=2×1015×0.8/8=203.0 MB/s。
 
-- R08-RF-08-053 的公式口径按 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光 无 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 1920×1080、60 fps、CSI 2-lane/1015 Mbps、PCLK 152.45 MHz、I2C 0x1A、焦距 5.8 mm、IR-CUT 有、补光无记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-RF-08-053 的平台参数速查（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
+- 的平台参数速查（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-RF-08-053） | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） · 摄像头与图像采集 |
+| 平台参数速查 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） · 摄像头与图像采集 |
 | --- | --- |
 | 寄存器/配置 | tb_scope_bw、tb_la_sample_rate、tb_test_chart、tb_lightbox |
 | 接口调用 | capture_mipi_lane、decode_dvp、measure_fps、measure_latency |
 | 引脚/通道 | CH1/PCLK、CH2/VSYNC、CH3/HREF、CH4/D0 |
 | 中断/事件 | ext_trig、CH1_rising、CH3_falling |
 | 错误/边界 | trigger_missed、probe_ground_loop、sample_rate_overflow |
-| 平台事实 | MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。；摄像头图像质量用标准灯箱与 24 色卡/分辨率卡测量，记录照度（lux）、色温、镜头焦距与增益/曝光设置，避免只报分辨率。 |
-| 关键数值 | 分辨率与帧率 1920×1080（12.3 MP），60 fps，帧周期 16.67 ms；接口与带宽 CSI 2-lane/1015 Mbps，PCLK 152.45 MHz，原始 155.52 MB/s；控制与光学 I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光 无；帧缓冲预算 单帧原始约 2.59 MB（按 60 fps） |
+| 平台事实 | MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。；摄像头图像质量用标准灯箱与 24 色卡/分辨率卡测量，记录照度（lux）、色温、镜头焦距与增益/曝光设置，避免只报分辨率。|
+| 关键数值 | 分辨率与帧率 1920×1080（12.3 MP），60 fps，帧周期 16.67 ms；接口与带宽 CSI 2-lane/1015 Mbps，PCLK 152.45 MHz，原始 155.52 MB/s；控制与光学 I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光无；帧缓冲预算单帧原始约 2.59 MB（按 60 fps） |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 150 mA；具体资源以 图像质量/色彩/帧率验证清单 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 150 mA；具体资源以图像质量/色彩/帧率验证清单数据手册为准 |
 
-- R08-RF-08-053 的核对基线（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
+- 的核对基线（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
 
-| 基线项（R08-RF-08-053） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与帧率 | 1920×1080（12.3 MP），60 fps，帧周期 16.67 ms |
 | 接口与带宽 | CSI 2-lane/1015 Mbps，PCLK 152.45 MHz，原始 155.52 MB/s |
-| 控制与光学 | I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光 无 |
+| 控制与光学 | I2C 0x1A，焦距 5.8 mm，IR-CUT 有，补光无 |
 | 帧缓冲预算 | 单帧原始约 2.59 MB（按 60 fps） |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 150 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±0.5% |
 
-## 交叉链接（R08-RF-08-053）
+## 交叉链接
 
-> 以下链接把 R08-RF-08-053 中的 图像质量/色彩/帧率验证清单 与 量产校准与检查表 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的图像质量/色彩/帧率验证清单与量产校准与检查表放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [1080p30 USB UVC 摄像头：接口引脚与供电电平（对照）](/docs/hardware/r08-hw04-camera-hardware/013-camera-12-01-hw-iface-pin-power)（硬件开发 · HW-04）
 - [Rust MIPI CSI 摄像头 I2C 配置：RTOS 任务/中断/DMA 并发（量产）](/docs/software/r08-sw02-rust-media-embedded/018-camera-10-13-sw-rtos-dma-concurrency)（软件编程 · SW-02）
 - [l6·RK3588 三核 NPU 边缘盒子：学习计划与复盘节奏（接线）](/docs/course/r08-cr03-level-guides/010-edge-ai-28-17-course-study-plan-review)（课程路线 · CR-03）
+
+---
+
+**上一篇**：[046-audio-03-14-ref-compat-selection](./046-audio-03-14-ref-compat-selection.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[048-display-02-01-ref-index-nav](./048-display-02-01-ref-index-nav.md)

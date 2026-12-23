@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 工具链命令速查表：烧录与下载命令（ATmega328P-AU（TQFP-32） · R02-009）"
-description: "ATmega328P 工具链命令速查表：烧录与下载命令；适用 ATmega328P-AU（TQFP-32） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 工具链命令速查表：烧录与下载命令（ATmega328P-AU（TQFP-32））"
+description: "ATmega328P 工具链命令速查表：烧录与下载命令；适用 ATmega328P-AU（TQFP-32） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega328p"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega328p"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-AU（TQFP-32） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 工具链命令速查表：烧录与下载命令（ATmega328P-AU（TQFP-32） · R02-009）
+# ATmega328P 工具链命令速查表：烧录与下载命令（ATmega328P-AU（TQFP-32））
 
-> **适用型号/版本**：ATmega328P（代表：ATmega328P-AU（TQFP-32））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ATmega328P（代表：ATmega328P-AU（TQFP-32））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,36 +44,36 @@ sources:
 6. **烧录与下载命令｜调试器与 GDB/寄存器查看**：avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i；须查看 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 或 arduino-cli compile --fqbn arduino:avr:uno 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **烧录与下载命令 / GPIO/定时器观测命令**：avr-objdump -d firmware.elf | grep -A15 __vector_1；结合调试命令测试 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **日志、串口与错误定位 · 烧录与下载命令**：arduino-cli compile --fqbn arduino:avr:uno；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
-9. **固件校验、熔丝/选项与回读（烧录与下载命令）**：设置前查验 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 的校验/回读选项；外部晶振 fuse 写错导致 ISP 时钟失效/无法再下载 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并校验恢复方法。
+9. **固件校验、熔丝/选项与回读（烧录与下载命令）**：设置前查验 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 的校验/回读选项；外部晶振 fuse 写错导致 ISP 时钟失效/无法再下载典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并校验恢复方法。
 10. **烧录与下载命令｜低功耗与功耗测量命令**：Idle / ADC Noise Reduction / Power-down / Power-save / Standby / Extended Standby；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 arduino-cli compile --fqbn arduino:avr:uno 或外接电流表测试各模式电流与唤醒周期。
-11. **烧录与下载命令 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **烧录与下载命令 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 烧录与下载命令**：核验日期 2026-12-16；基于 Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep） 与 Arduino Uno Rev3 Schematic 与 Arduino Pin Mapping（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（烧录与下载命令） | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO | R02-009 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 构建/编译（烧录与下载命令） | `avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-009 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 烧录/下载（烧录与下载命令） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-009 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 调试/寄存器查看（烧录与下载命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-009 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
-| 日志/产物核验（烧录与下载命令） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-009 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 版本/环境核对（烧录与下载命令） | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO | 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 构建/编译（烧录与下载命令） | `avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 烧录/下载（烧录与下载命令） | `arduino-cli compile --fqbn arduino:avr:uno` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 调试/寄存器查看（烧录与下载命令） | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
+| 日志/产物核验（烧录与下载命令） | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ATmega328P · 工具链命令 · 烧录与下载命令（R02-009）
+# ATmega328P · 工具链命令 · 烧录与下载命令（）
 # 适用: ATmega328P-AU（TQFP-32） | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO | 核验: 2026-12-16
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
-echo 'R02-009 | 烧录与下载命令 | avrdude -c usbasp -p m328p -U '
+echo ' | 烧录与下载命令 | avrdude -c usbasp -p m328p -U '
 ```
 
 ## 使用与核验建议
 
-处理 ATmega328P（ATmega328P-AU（TQFP-32））的「烧录与下载命令」时，把 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 作为入口、arduino-cli compile --fqbn arduino:avr:uno 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（ATmega328P-AU（TQFP-32））的「烧录与下载命令」时，把 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 作为入口、arduino-cli compile --fqbn arduino:avr:uno 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-009 | 烧录与下载命令 | avrdude -c usbasp -p m328p -U '
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「烧录与下载命令」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ATmega328P-AU（TQFP-32））：围绕「烧录与下载命令」在 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i 上搭建最小测试，记录 `avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 的输出，并复核 `PCICR（PCINT 使能）` 的读回值。
-- 任务 B：以 arduino-cli compile --fqbn arduino:avr:uno 作交叉比对，对照 `TCCR2A/TCCR2B` 与 `TIMER0_COMPA_vect` 比对周期、触发沿与标志清除，记录 R02-009 实测波形。
-- 任务 C：构造「avrdude: stk500_getsync(): not in sync: resp=0x00（串口/波特率/复位故障）」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega328P-AU（TQFP-32）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 任务 B：以 arduino-cli compile --fqbn arduino:avr:uno 作交叉比对，对照 `TCCR2A/TCCR2B` 与 `TIMER0_COMPA_vect` 比对周期、触发沿与标志清除，记录实测波形。
+- 任务 C：构造「avrdude: stk500_getsync: not in sync: resp=0x00（串口/波特率/复位故障）」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 ATmega328P-AU（TQFP-32）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ATmega328P | ATmega328P-AU（TQFP-32）
+#  复核命令单 | ATmega328P | ATmega328P-AU（TQFP-32）
 # 主题: 烧录与下载命令 | 焦点: avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-010（同系列同表型）](./r02-atmega328p-toolchain-010.md)
+- [相关速查表：（同系列同表型）](./r02-atmega328p-toolchain-010.md)
+
+---
+
+**上一篇**：[ATmega328P 工具链命令速查表：构建与编译命令（ATmega328P-PU（DIP-28](./r02-atmega328p-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 工具链命令速查表：调试器连接与 GDB（Pro Mini 3.3V/5V](./r02-atmega328p-toolchain-010.md)

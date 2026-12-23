@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 移植/验证速查表：从 MSP430F6xx 迁到 MSP430G2 LaunchPad——调试引脚与烧录接口迁移（MSP430F6xx → MSP430G2 LaunchPad · R02-003）"
-description: "MSP430G2 LaunchPad 移植/验证速查表：调试引脚与烧录接口迁移；适用 MSP430F6xx → MSP430G2 LaunchPad 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 移植/验证速查表：从 MSP430F6xx 迁到 MSP430G2 LaunchPad——调试引脚与烧录接口迁移（MSP430F6xx → MSP430G2 LaunchPad）"
+description: "MSP430G2 LaunchPad 移植/验证速查表：调试引脚与烧录接口迁移；适用 MSP430F6xx → MSP430G2 LaunchPad 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
   - "series/msp430g2"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
 series: "msp430g2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430F6xx → MSP430G2 LaunchPad / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 移植/验证速查表：从 MSP430F6xx 迁到 MSP430G2 LaunchPad——调试引脚与烧录接口迁移（MSP430F6xx → MSP430G2 LaunchPad · R02-003）
+# MSP430G2 LaunchPad 移植/验证速查表：从 MSP430F6xx 迁到 MSP430G2 LaunchPad——调试引脚与烧录接口迁移（MSP430F6xx → MSP430G2 LaunchPad）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430F6xx → MSP430G2 LaunchPad）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430F6xx → MSP430G2 LaunchPad）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | P1DIR/P1OUT/P1IN/P1REN/P1SEL | P1DIR/P1OUT/P1IN/P1REN/P1SEL/P1SEL2 | 按 调试引脚与烧录接口迁移 改写并回归测试；R02-003 目标 MSP430G2 LaunchPad |
-| 中断与回调 | TIMER2_A0/A1_VECTOR | TIMER0_A1_VECTOR（CCR1/2/TAIFG） | 按 调试引脚与烧录接口迁移 改写并回归复验；R02-003 目标 MSP430G2 LaunchPad |
-| 定时器/PWM | RTCCTL01/RTCCTL23 | TA0CTL（TASSEL/ID/ MC/TACLR/TAIE） | 按 调试引脚与烧录接口迁移 改写并回归复验；R02-003 目标 MSP430G2 LaunchPad |
-| 低功耗/唤醒 | RTCCTL01 | SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） | 按 调试引脚与烧录接口迁移 改写并回归复验；R02-003 目标 MSP430G2 LaunchPad |
-| 工具链/烧录 | mspdebug tilib 'erase' | mspdebug rf2500 'erase' | 按 调试引脚与烧录接口迁移 改写并回归复验；R02-003 目标 MSP430G2 LaunchPad |
+| GPIO 引脚/复用 | P1DIR/P1OUT/P1IN/P1REN/P1SEL | P1DIR/P1OUT/P1IN/P1REN/P1SEL/P1SEL2 | 按调试引脚与烧录接口迁移改写并回归测试；目标 MSP430G2 LaunchPad |
+| 中断与回调 | TIMER2_A0/A1_VECTOR | TIMER0_A1_VECTOR（CCR1/2/TAIFG） | 按调试引脚与烧录接口迁移改写并回归复验；目标 MSP430G2 LaunchPad |
+| 定时器/PWM | RTCCTL01/RTCCTL23 | TA0CTL（TASSEL/ID/ MC/TACLR/TAIE） | 按调试引脚与烧录接口迁移改写并回归复验；目标 MSP430G2 LaunchPad |
+| 低功耗/唤醒 | RTCCTL01 | SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） | 按调试引脚与烧录接口迁移改写并回归复验；目标 MSP430G2 LaunchPad |
+| 工具链/烧录 | mspdebug tilib 'erase' | mspdebug rf2500 'erase' | 按调试引脚与烧录接口迁移改写并回归复验；目标 MSP430G2 LaunchPad |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware LPM · MSP430G2 LaunchPad · MSP430F6xx → MSP430G2 LaunchPad · R02-003
+/* TI MSP430 GCC 14.2 / MSP430Ware LPM · MSP430G2 LaunchPad · MSP430F6xx → MSP430G2 LaunchPad · 
  * 主题: 调试引脚与烧录接口迁移 | 焦点: P1.3（按键 S2/TA0.2/A3/PORT1 中断） */
 #include <msp430.h>
 void r02_lowpower(void) {
@@ -78,14 +76,14 @@ void r02_lowpower(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430G2 LaunchPad 的「调试引脚与烧录接口迁移」，先在实板或仿真中测试 P1.3（按键 S2/TA0.2/A3/PORT1 中断），再对照 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 与下方表格完成设置复核。 推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430G2 LaunchPad 的「调试引脚与烧录接口迁移」，先在实板或仿真中测试 P1.3（按键 S2/TA0.2/A3/PORT1 中断），再对照 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 与下方表格完成设置复核。推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - USCI 波特率不准（SMCLK/ACLK 时钟源与分频设定错）。
 - ADC10 转换不结束（未开 ADC10ON/ENC/参考源）。
 - mspdebug: Could not find device（eZ430/SBW 接线或驱动，LaunchPad 跳线帽）。
-- 复现边界：R02-003 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 从 MSP430F6xx 平台迁到 MSP430G2 LaunchPad 平台（5 步）
@@ -96,21 +94,21 @@ void r02_lowpower(void) {
 - 步骤 4（低功耗与工具链）：按目标 SR（CPUOFF/OSCOFF/SCG0/SCG1/GIE） 设置低功耗与唤醒，按 mspdebug rf2500 'erase' 构建/烧录/调试，复核看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 MSP430G2553 Datasheet SLAS735 / MSP430G2 LaunchPad User's Guide SLAU772 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（MSP430F6xx → MSP430G2 LaunchPad）：围绕「调试引脚与烧录接口迁移」在 P1.3（按键 S2/TA0.2/A3/PORT1 中断） 上搭建最小复验，记录 `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` 的输出，并复核 `P1DIR/P1OUT/P1IN/P1REN/P1SEL/P1SEL2` 的读回值。
-- 任务 B：以 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 作交叉查验，对照 `TA0CCTL0–2（OUTMOD/CAP/CCIE）` 与 `USCIAB0TX_VECTOR` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 P1.5（TA0.0/UCA0TXD/UCA0SIMO/A5） 作交叉查验，对照 `TA0CCTL0–2（OUTMOD/CAP/CCIE）` 与 `USCIAB0TX_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「DCO 频率偏差大（未运用 CALDCO/CALBC1 校准值）」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'prog firmware.elf'（MSP-FET）` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6xx → MSP430G2 LaunchPad｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 MSP430F6xx → MSP430G2 LaunchPad｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | MSP430G2 LaunchPad | MSP430F6xx → MSP430G2 LaunchPad
+#  复核命令单 | MSP430G2 LaunchPad | MSP430F6xx → MSP430G2 LaunchPad
 # 主题: 调试引脚与烧录接口迁移 | 焦点: P1.3（按键 S2/TA0.2/A3/PORT1 中断）
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
 mspdebug rf2500 'erase'
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-msp430g2-porting-004.md)
+- [相关速查表：（同系列同表型）](./r02-msp430g2-porting-004.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 移植/验证速查表：从 STM32L4/L4+ 迁到 MSP](./r02-msp430g2-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 移植/验证速查表：从 ATmega328P 迁到 MSP4](./r02-msp430g2-porting-004.md)

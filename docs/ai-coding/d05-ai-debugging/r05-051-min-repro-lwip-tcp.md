@@ -1,9 +1,8 @@
 ---
 title: "最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收"
-description: "LwIP/TCP 协议栈与 Socket 排错 场景下的最小可复现构建：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "LwIP/TCP 协议栈与 Socket 排错场景下的最小可复现构建：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,18 +16,18 @@ sources:
 
 # 最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收
 
-「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-051）。 本页按 最小可复现构建 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志（补充：见「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」）。」，核验日期 2026-12-16；算例口径 种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。
+「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-051）。本页按最小可复现构建组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志（补充：见「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」）。」，核验日期 2026-12-16；算例口径种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。
 
 ## 工程锚点表：最小可复现构建：LwIP/TCP…（D05-new-051）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LwIP/TCP 协议栈与 Socket 排错 · 记录 D05-new-051 |
-| 主题焦点 | LwIP/TCP 协议栈与 Socket 排错 场景下的最小可复现构建：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-051 |
+| 主题焦点 | LwIP/TCP 协议栈与 Socket 排错场景下的最小可复现构建：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-051 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D05-new-051 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D05-new-051 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D05-new-051 |
-| 验收指标 | 列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。 · 记录 D05-new-051 |
+| 验收指标 | 列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。· 记录 D05-new-051 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D05-new-051 |
 
 ## 硬件/网络参数速查：最小可复现构建：LwIP/TCP 协议栈与…（D05-new-051）
@@ -50,7 +49,7 @@ sources:
 
 - **事实 1：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D05-new-051）
 - **事实 2：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D05-new-051）
-- **事实 3：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-051）
+- **事实 3：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-051）
 - **事实 4：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D05-new-051）
 - **事实 5：** TCP_NODELAY 禁用 Nagle 算法可降低小包延迟；SO_RCVTIMEO 使用 struct timeval 设置接收超时。（D05-new-051）
 - **事实 6：** 最小复现应同时固定硬件版本、固件 commit、SDK 版本、配置项、网络环境与输入数据五要素。（D05-new-051）
@@ -61,34 +60,34 @@ sources:
 
 ## 对象拆解与边界：最小可复现构建：LwIP/TCP…（D05-new-051）
 
-本页 D05-new-051 的讨论边界限定在 LwIP/TCP 协议栈与 Socket 排错：不做无关 refactor，只围绕 最小可复现构建 收集可验证证据，种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。（记录 S0019-2554/1） 操作时先读 lwIP 2.1.x 官方文档 的版本与章节，再对照本地 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出；若结果不符，回到 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 检查配置差异。（记录 S0019-2554/2）
+本页 D05-new-051 的讨论边界限定在 LwIP/TCP 协议栈与 Socket 排错：不做无关 refactor，只围绕最小可复现构建收集可验证证据，种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。（记录 S0019-2554/1） 操作时先读 lwIP 2.1.x 官方文档的版本与章节，再对照本地 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出；若结果不符，回到 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 检查配置差异。（记录 S0019-2554/2）
 
-在 D05-new-051 的证据表中补一行：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（编号 S0019-2554）。 把以下内容写入 D05-new-051 的复现记录：LwIP pbuf/socket 池配置过小或泄漏（S0019-2554）。 将 复现依赖手工步骤或特定手机/路由器环境，换人即失效 列为 D05-new-051 的必填证据（编号 S0019-2554）。
+在 D05-new-051 的证据表中补一行：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（编号 S0019-2554）。把以下内容写入 D05-new-051 的复现记录：LwIP pbuf/socket 池配置过小或泄漏（S0019-2554）。将复现依赖手工步骤或特定手机/路由器环境，换人即失效列为 D05-new-051 的必填证据（编号 S0019-2554）。
 
-面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志，与 S0019-2554 对应的日志/抓包时间窗一并归档（D05-new-051）。 把上述事实落到 LwIP/TCP 协议栈与 Socket 排错 场景：连续运行 ≥10 次统计复现率，低于 80% 时继续收敛变量，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D05-new-051 / S0019-2554）。 记录 D05-new-051/S0019-2554 的示例参数：27 B 帧、0x0823 校验、-59 dBm、16 s 退避、339/139 token（USD 0.000268）。
+面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志，与 S0019-2554 对应的日志/抓包时间窗一并归档（D05-new-051）。把上述事实落到 LwIP/TCP 协议栈与 Socket 排错场景：连续运行 ≥10 次统计复现率，低于 80% 时继续收敛变量，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D05-new-051 / S0019-2554）。记录 D05-new-051/S0019-2554 的示例参数：27 B 帧、0x0823 校验、-59 dBm、16 s 退避、339/139 token（USD 0.000268）。
 
 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」）。（记录 S0019-2554/3） 本页算例/预算口径：种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0019-2554/4）
 
-具体到 D05-new-051：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D05-new-051）。 结合 最小可复现构建，recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-051）；若与预期不符，按 S0019-2554 回到原始证据定位（D05-new-051）。 对 D05-new-051 而言，TCP_NODELAY 禁用 Nagle 算法可降低小包延迟；SO_RCVTIMEO 使用 struct timeval 设置接收超时。（D05-new-051），这是后续判定与回归的依据（S0019-2554）。 对 D05-new-051 的预算口径（S0019-2554）：输入 339 token、输出 139 token、折算 USD 0.000268；伴随 0x0823/27 B/-59 dBm/16 s 的复算参数。
+具体到 D05-new-051：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D05-new-051）。结合最小可复现构建，recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D05-new-051）；若与预期不符，按 S0019-2554 回到原始证据定位（D05-new-051）。对 D05-new-051 而言，TCP_NODELAY 禁用 Nagle 算法可降低小包延迟；SO_RCVTIMEO 使用 struct timeval 设置接收超时。（D05-new-051），这是后续判定与回归的依据（S0019-2554）。对 D05-new-051 的预算口径（S0019-2554）：输入 339 token、输出 139 token、折算 USD 0.000268；伴随 0x0823/27 B/-59 dBm/16 s 的复算参数。
 
-「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」是 D05-new-051 的核心记录：对象 LwIP/TCP 协议栈与 Socket 排错，方法 最小可复现构建，所有数值均标注来源/测试条件，种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。（记录 S0019-2554/5） 本页 D05-new-051 的种子算例（S0019-2554）：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（USD 0.000268）。 本页 D05-new-051 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S0019-2554/6）
+「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」是 D05-new-051 的核心记录：对象 LwIP/TCP 协议栈与 Socket 排错，方法最小可复现构建，所有数值均标注来源/测试条件，种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。（记录 S0019-2554/5） 本页 D05-new-051 的种子算例（S0019-2554）：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（USD 0.000268）。本页 D05-new-051 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S0019-2554/6）
 
-将 把复现步骤压缩成单条可执行命令或脚本，任何人工前置步骤都会降低复现率。（D05-new-051） 列为 D05-new-051 的必填证据（编号 S0019-2554）。 把上述事实落到 LwIP/TCP 协议栈与 Socket 排错 场景：记录复现率（如 10 次中 7 次）比「有时出现」更可验收，目标 ≥80%。（D05-new-051），最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D05-new-051 / S0019-2554）。 在 D05-new-051 的证据表中补一行：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B（编号 S0019-2554）。
+将把复现步骤压缩成单条可执行命令或脚本，任何人工前置步骤都会降低复现率。（D05-new-051） 列为 D05-new-051 的必填证据（编号 S0019-2554）。把上述事实落到 LwIP/TCP 协议栈与 Socket 排错场景：记录复现率（如 10 次中 7 次）比「有时出现」更可验收，目标 ≥80%。（D05-new-051），最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D05-new-051 / S0019-2554）。在 D05-new-051 的证据表中补一行：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B（编号 S0019-2554）。
 
 ## 关键要点（8 条）（D05-new-051）
 
-1. **范围与完成定义。** 处理「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」时先固定完成定义：以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并满足「列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。 记录 D05-new-051：对象 LwIP/TCP 协议栈与 Socket 排错，方法 最小可复现构建，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 把 lwIP 2.1.x 官方文档 的适用版本、章节与本地 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 min-repro-lwip-tcp，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。
-3. **事实参数与口径。** 参数与寄存器以 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 为准，写清单位、位宽与条件（如 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-new-051：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-new-051：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D05-new-051）：列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：未设置 recv/send 超时导致任务永久阻塞；次级风险：LwIP pbuf/socket 池配置过小或泄漏。两者都应写成反例/失败注入并加入回归集。 反例记录（D05-new-051）：未设置 recv/send 超时导致任务永久阻塞；次级风险 LwIP pbuf/socket 池配置过小或泄漏。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268） 记录。 边界记录（D05-new-051）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D05-new-051）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」时先固定完成定义：以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并满足「列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。」，改动范围限定在 LwIP/TCP 协议栈与 Socket 排错，不顺手修改无关模块。记录 D05-new-051：对象 LwIP/TCP 协议栈与 Socket 排错，方法最小可复现构建，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 把 lwIP 2.1.x 官方文档的适用版本、章节与本地 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 min-repro-lwip-tcp，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268）。
+3. **事实参数与口径。** 参数与寄存器以 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 为准，写清单位、位宽与条件（如 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…）；涉及写 1 清除/只读位需回读确认。核验口径 D05-new-051：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-new-051：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D05-new-051）：列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：未设置 recv/send 超时导致任务永久阻塞；次级风险：LwIP pbuf/socket 池配置过小或泄漏。两者都应写成反例/失败注入并加入回归集。反例记录（D05-new-051）：未设置 recv/send 超时导致任务永久阻塞；次级风险 LwIP pbuf/socket 池配置过小或泄漏。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268） 记录。边界记录（D05-new-051）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D05-new-051）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D05-new-051）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 最小可复现构建 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-051）（补充：见「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与最小可复现构建的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-051）（补充：见「最小可复现构建：LwIP/TCP 协议栈与 Socket 排错场景的操作与验收」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -122,7 +121,7 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「最小可复现构建：LwIP/TCP 协议栈与…」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
 | 检查维度 2 | 「最小可复现构建：LwIP/TCP 协议栈与…」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
 | 检查维度 3 | 「最小可复现构建：LwIP/TCP 协议栈与…」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
-| 检查维度 4 | 「最小可复现构建：LwIP/TCP 协议栈与…」核对：列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。 | 是否满足「列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-051） |
+| 检查维度 4 | 「最小可复现构建：LwIP/TCP 协议栈与…」核对：列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。| 是否满足「列出故障现象、时间窗口与触发条件，裁剪无关任务/外设/日志。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-051） |
 | 检查维度 5 | 「最小可复现构建：LwIP/TCP 协议栈与…」核对：写 run.sh：烧录指定 commit → 按固定顺序上电 →… | 是否满足「写 run.sh：烧录指定 commit → 按固定顺序上电 → 等待固定秒数 →… | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D05-new-051） |
 
 ## 预算、重试与时间口径（D05-new-051）
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D05-new-051）
 
-- **误区 1：** 把「未设置 recv/send 超时导致任务永久阻塞」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-051）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-051）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D05-new-051）。 纠正：TCP 未处理部分读/写与 EAGAIN（记录 D05-new-051）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 LwIP pbuf/socket 池配置过小或泄漏，必须保留失败输出与 diff（D05-new-051）。 纠正：复现依赖手工步骤或特定手机/路由器环境，换人即失效（记录 D05-new-051）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268） 仅作口径说明，上板需仪器与环境记录（D05-new-051）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D05-new-051）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-051）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-051）。
+- **误区 1：** 把「未设置 recv/send 超时导致任务永久阻塞」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-051）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-051）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D05-new-051）。纠正：TCP 未处理部分读/写与 EAGAIN（记录 D05-new-051）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 LwIP pbuf/socket 池配置过小或泄漏，必须保留失败输出与 diff（D05-new-051）。纠正：复现依赖手工步骤或特定手机/路由器环境，换人即失效（记录 D05-new-051）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 19 示例：帧长 27 B、CRC16=0x0823、RSSI -59 dBm、退避 16 s、输入约 339 token/输出约 139 token（示例单价折算 USD 0.000268） 仅作口径说明，上板需仪器与环境记录（D05-new-051）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D05-new-051）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-051）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D05-new-051）。
 
 ## 验收核对表（D05-new-051）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 10% 丢包下重连/重试成功（D05-new-051）
 - [ ] 任意分片下协议解析 100% 通过（D05-new-051）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D05-new-051）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D05-new-051）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D05-new-051）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-051）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-051）
 
 ## 关联阅读（D05-new-051）
 
-- R05 配套深化页：[r05-deepen-051-min-repro-lwip-tcp-team-seat.md](r05-deepen-051-min-repro-lwip-tcp-team-seat.md)
+- 配套深化页：[r05-deepen-051-min-repro-lwip-tcp-team-seat.md](r05-deepen-051-min-repro-lwip-tcp-team-seat.md)
 - 同模块关联：[r05-004-git-bisect-wifi-provision.md](r05-004-git-bisect-wifi-provision.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,7 +166,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D05-new-051）
 
-以下来源用于「最小可复现构建：LwIP/TCP 协议栈与 Socket…」R05 口径核对（记录 D05-new-051），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「最小可复现构建：LwIP/TCP 协议栈与 Socket…」 口径核对（记录 D05-new-051），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-051）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-051）
@@ -175,3 +174,7 @@ git diff --stat && git diff --check
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-051）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-051）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-051）
+
+---
+
+**上一篇**：[LoRa/LoRaWAN 入网与距离排错：修复验证与回归防复发排错手册](./r05-050-fix-regression-lorawan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试——LwIP/TCP 协议栈与 Socket 排错×日志分级与断点调试](./r05-052-logs-breakpoints-lwip-tcp.md)

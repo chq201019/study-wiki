@@ -1,9 +1,8 @@
 ---
-title: "CoAP/Thread项目 测试计划 字段与判定表"
-description: "为 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840 (Thread+BLE) / nRF52833）编写 测试计划…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "coap-thread", "topic/coap", "topic/thread"]
+title: "CoAP/Thread项目测试计划字段与判定表"
+description: "为 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840 (Thread+BLE) / nRF52833）编写测试计划…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
@@ -16,11 +15,11 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# CoAP/Thread项目 测试计划 字段与判定表
+# CoAP/Thread项目测试计划字段与判定表
 
-「CoAP/Thread项目 测试计划 字段与判定表」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-020）。 本页按 测试计划 组织：验收命令为 `ot-ctl state`，通过标准为「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值（补充：见「CoAP/Thread项目 测试计划 字段与判定表」）。」，核验日期 2026-12-16；算例口径 种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。
+「CoAP/Thread项目测试计划字段与判定表」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-020）。本页按测试计划组织：验收命令为 `ot-ctl state`，通过标准为「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值（补充：见「CoAP/Thread项目测试计划字段与判定表」）。」，核验日期 2026-12-16；算例口径种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。
 
-## 场景事实卡：CoAP/Thread项目 测试计划…（D03-new-020）
+## 场景事实卡：CoAP/Thread项目测试计划…（D03-new-020）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
@@ -29,10 +28,10 @@ sources:
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D03-new-020 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D03-new-020 |
 | 主验证命令 | `ot-ctl state` · 记录 D03-new-020 |
-| 验收指标 | 测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。 · 记录 D03-new-020 |
+| 验收指标 | 测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。· 记录 D03-new-020 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D03-new-020 |
 
-## 关键字段与命令速查表：CoAP/Thread项目 测试计划…（D03-new-020）
+## 关键字段与命令速查表：CoAP/Thread项目测试计划…（D03-new-020）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
@@ -60,36 +59,36 @@ sources:
 - **事实 9：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-new-020）
 - **事实 10：** 种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）（D03-new-020）
 
-## 适用场景与风险边界：CoAP/Thread项目 测试计划…（D03-new-020）
+## 适用场景与风险边界：CoAP/Thread项目测试计划…（D03-new-020）
 
-围绕「CoAP/Thread项目 测试计划 字段与判定表」（记录 D03-new-020），工程对象是 CoAP 与 Thread/Matter 入网，本轮用 测试计划 把现象、证据与验收拆成可复跑步骤，种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。（记录 S4967-3682/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S4967-3682/2）
+围绕「CoAP/Thread项目测试计划字段与判定表」（记录 D03-new-020），工程对象是 CoAP 与 Thread/Matter 入网，本轮用测试计划把现象、证据与验收拆成可复跑步骤，种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。（记录 S4967-3682/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S4967-3682/2）
 
-本页证据要求写明：CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D03-new-020），并据此记录 S4967-3682。 复核清单第 D03-new-020 项：种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）（D03-new-020）（编号 S4967-3682）。 围绕 D03-new-020，CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；该条对应记录编号 S4967-3682。
+本页证据要求写明：CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D03-new-020），并据此记录 S4967-3682。复核清单第 D03-new-020 项：种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）（D03-new-020）（编号 S4967-3682）。围绕 D03-new-020，CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26；该条对应记录编号 S4967-3682。
 
-结合 测试计划，CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；若与预期不符，按 S4967-3682 回到原始证据定位（D03-new-020）。 执行 测试计划 时注意：典型故障现象：ot-ctl state 一直是 detached；最终由 D03-new-020 的清单核验（S4967-3682）。 编号 S4967-3682（D03-new-020）的算例条件：CRC16=0x1937，帧长 55 B，信号 -57 dBm，重试退避 4 s，预算 1087+287 token（USD 0.00067）。
+结合测试计划，CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；若与预期不符，按 S4967-3682 回到原始证据定位（D03-new-020）。执行测试计划时注意：典型故障现象：ot-ctl state 一直是 detached；最终由 D03-new-020 的清单核验（S4967-3682）。编号 S4967-3682（D03-new-020）的算例条件：CRC16=0x1937，帧长 55 B，信号 -57 dBm，重试退避 4 s，预算 1087+287 token（USD 0.00067）。
 
-若日志或抓包与预期不符，先复核 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 与版本信息，再调整假设（D03-new-020）（补充：见「CoAP/Thread项目 测试计划 字段与判定表」）。（记录 S4967-3682/3） 记录 D03-new-020 的下一步：按 `ot-ctl state` 复跑并保存输出；若仍失败，把 测试计划 缺少可测字段或版本引用 写成最小反例。（记录 S4967-3682/4）
+若日志或抓包与预期不符，先复核 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 与版本信息，再调整假设（D03-new-020）（补充：见「CoAP/Thread项目测试计划字段与判定表」）。（记录 S4967-3682/3） 记录 D03-new-020 的下一步：按 `ot-ctl state` 复跑并保存输出；若仍失败，把测试计划缺少可测字段或版本引用写成最小反例。（记录 S4967-3682/4）
 
-现场核对项（D03-new-020）：典型故障现象：节点加入后 1 min 内掉线，同时保留 S4967-3682 的原始输出。 针对 测试计划 的落地：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b；把 D03-new-020 的判定结果写入 S4967-3682。 对 D03-new-020 的验收而言，测试计划 缺少可测字段或版本引用；核对通过后登记 S4967-3682。 本页 S4967-3682 复算样例：0x1937（CRC16）、55 B 载荷、-57 dBm、4 s、1087/287 token、USD 0.00067，记录于 D03-new-020。
+现场核对项（D03-new-020）：典型故障现象：节点加入后 1 min 内掉线，同时保留 S4967-3682 的原始输出。针对测试计划的落地：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b；把 D03-new-020 的判定结果写入 S4967-3682。对 D03-new-020 的验收而言，测试计划缺少可测字段或版本引用；核对通过后登记 S4967-3682。本页 S4967-3682 复算样例：0x1937（CRC16）、55 B 载荷、-57 dBm、4 s、1087/287 token、USD 0.00067，记录于 D03-new-020。
 
-「CoAP/Thread项目 测试计划 字段与判定表」是 D03-new-020 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 测试计划，所有数值均标注来源/测试条件，种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。（记录 S4967-3682/5） 本页 D03-new-020 的种子算例（S4967-3682）：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（USD 0.00067）。 验收以「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值（补充：见「CoAP/Thread项目 测试计划 字段与判定表」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「CoAP/Thread项目 测试计划 字段与判定表」）。（记录 S4967-3682/6）
+「CoAP/Thread项目测试计划字段与判定表」是 D03-new-020 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法测试计划，所有数值均标注来源/测试条件，种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。（记录 S4967-3682/5） 本页 D03-new-020 的种子算例（S4967-3682）：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（USD 0.00067）。验收以「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值（补充：见「CoAP/Thread项目测试计划字段与判定表」）。」为硬条件，未通过不得标记完成；遗留项写清负责人、复查日期与回退路径（补充：见「CoAP/Thread项目测试计划字段与判定表」）。（记录 S4967-3682/6）
 
-复核清单第 D03-new-020 项：Thread 数据集（信道/PAN ID/网络密钥）不一致（编号 S4967-3682）。 另一条可核验信息：测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值；它决定 CoAP 与 Thread/Matter 入网 的排错顺序与回退点（D03-new-020 / S4967-3682）。 现场记录要点：网络协议测试需包含抓包断言（如四步握手完整、无 SYN 重传风暴、CoAP ACK 匹配 Message ID）；填写时附上 D03-new-020 与编号 S4967-3682。
+复核清单第 D03-new-020 项：Thread 数据集（信道/PAN ID/网络密钥）不一致（编号 S4967-3682）。另一条可核验信息：测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值；它决定 CoAP 与 Thread/Matter 入网的排错顺序与回退点（D03-new-020 / S4967-3682）。现场记录要点：网络协议测试需包含抓包断言（如四步握手完整、无 SYN 重传风暴、CoAP ACK 匹配 Message ID）；填写时附上 D03-new-020 与编号 S4967-3682。
 
 ## 关键要点（8 条）（D03-new-020）
 
-1. **范围与完成定义。** 处理「CoAP/Thread项目 测试计划 字段与判定表」时先固定完成定义：以 `ot-ctl state` 复跑并满足「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D03-new-020：对象 CoAP 与 Thread/Matter 入网，方法 测试计划，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。 本页输入标识 coap-thread-testplan，来源锚点 RFC 7252 CoAP，算例/预算 种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。
-3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D03-new-020：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D03-new-020：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。 与异常路径；保留 `ot-ctl state` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D03-new-020）：测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：测试计划 缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。 反例记录（D03-new-020）：测试计划 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D03-new-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D03-new-020）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「CoAP/Thread项目测试计划字段与判定表」时先固定完成定义：以 `ot-ctl state` 复跑并满足「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D03-new-020：对象 CoAP 与 Thread/Matter 入网，方法测试计划，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。本页输入标识 coap-thread-testplan，来源锚点 RFC 7252 CoAP，算例/预算种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067）。
+3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D03-new-020：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D03-new-020：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。与异常路径；保留 `ot-ctl state` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D03-new-020）：测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：测试计划缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。反例记录（D03-new-020）：测试计划缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D03-new-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D03-new-020）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D03-new-020）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 测试计划 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-020）（补充：见「CoAP/Thread项目 测试计划 字段与判定表」）。
+以下命令按 CoAP 与 Thread/Matter 入网与测试计划的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-020）（补充：见「CoAP/Thread项目测试计划字段与判定表」）。
 
 ```bash
 ot-ctl state
@@ -103,7 +102,7 @@ sha256sum evidence_D03-new-020.log 2>/dev/null || true
 git diff --stat && git diff --check
 ```
 
-### 测试计划 字段模板（D03-new-020）
+### 测试计划字段模板（D03-new-020）
 
 ```yaml
 - field: "测试范围与不在范围"
@@ -121,11 +120,11 @@ git diff --stat && git diff --check
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「CoAP/Thread项目 测试计划 字段与判定表」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
-| 检查维度 2 | 「CoAP/Thread项目 测试计划 字段与判定表」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
-| 检查维度 3 | 「CoAP/Thread项目 测试计划 字段与判定表」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
-| 检查维度 4 | 「CoAP/Thread项目 测试计划 字段与判定表」核对：测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈… | 是否满足「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D03-new-020） |
-| 检查维度 5 | 「CoAP/Thread项目 测试计划 字段与判定表」核对：弱网测试用 tc netem 或衰减器设定明确参数：delay… | 是否满足「弱网测试用 tc netem 或衰减器设定明确参数：delay 200 ms、loss… | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D03-new-020） |
+| 检查维度 1 | 「CoAP/Thread项目测试计划字段与判定表」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
+| 检查维度 2 | 「CoAP/Thread项目测试计划字段与判定表」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
+| 检查维度 3 | 「CoAP/Thread项目测试计划字段与判定表」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
+| 检查维度 4 | 「CoAP/Thread项目测试计划字段与判定表」核对：测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈… | 是否满足「测试计划覆盖正常路径、边界、异常与弱网四类，每类给出用例数量与通过阈值。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D03-new-020） |
+| 检查维度 5 | 「CoAP/Thread项目测试计划字段与判定表」核对：弱网测试用 tc netem 或衰减器设定明确参数：delay… | 是否满足「弱网测试用 tc netem 或衰减器设定明确参数：delay 200 ms、loss… | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D03-new-020） |
 
 ## 预算、重试与时间口径（D03-new-020）
 
@@ -139,11 +138,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D03-new-020）
 
-- **误区 1：** 把「测试计划 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-020）。 纠正：规格与测试/接口契约不一致（记录 D03-new-020）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D03-new-020）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-new-020）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-020）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-new-020）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067） 仅作口径说明，上板需仪器与环境记录（D03-new-020）。 纠正：测试计划 缺少可测字段或版本引用（记录 D03-new-020）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-020）。 纠正：规格与测试/接口契约不一致（记录 D03-new-020）。
+- **误区 1：** 把「测试计划缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-020）。纠正：规格与测试/接口契约不一致（记录 D03-new-020）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D03-new-020）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-new-020）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-020）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-new-020）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4967 示例：帧长 55 B、CRC16=0x1937、RSSI -57 dBm、退避 4 s、输入约 1087 token/输出约 287 token（示例单价折算 USD 0.00067） 仅作口径说明，上板需仪器与环境记录（D03-new-020）。纠正：测试计划缺少可测字段或版本引用（记录 D03-new-020）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-020）。纠正：规格与测试/接口契约不一致（记录 D03-new-020）。
 
 ## 核对清单（D03-new-020）
 
@@ -160,7 +159,7 @@ git diff --stat && git diff --check
 
 ## 关联阅读（D03-new-020）
 
-- R05 配套深化页：[r05-deepen-020-coap-thread-testplan-mcp-perm.md](r05-deepen-020-coap-thread-testplan-mcp-perm.md)
+- 配套深化页：[r05-deepen-020-coap-thread-testplan-mcp-perm.md](r05-deepen-020-coap-thread-testplan-mcp-perm.md)
 - 同模块关联：[r05-011-mqtt-tls-prd.md](r05-011-mqtt-tls-prd.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D03-new-020）
 
-以下来源用于「CoAP/Thread项目 测试计划 字段与判定表」R05 口径核对（记录 D03-new-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「CoAP/Thread项目测试计划字段与判定表」 口径核对（记录 D03-new-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-020）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-020）
@@ -177,3 +176,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-020）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-020）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-020）
+
+---
+
+**上一篇**：[从需求到证据：CoAP/Thread 验收标准](./r05-019-coap-thread-acceptance.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[LwIP/TCP 协议栈与 Socket 排错产品需求文档 PRD：规格与验收](./r05-021-lwip-tcp-prd.md)

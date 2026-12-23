@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：边缘 AI 推理异常的调试上下文打包"
-description: "边缘 AI 推理异常 · 调试上下文打包：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "edge-ai-infer", "context-pack"]
+title: " 调试：边缘 AI 推理异常的调试上下文打包"
+description: "边缘 AI 推理异常 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "edge-ai-infer", "context-pack"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：边缘 AI 推理异常的调试上下文打包
+# 调试：边缘 AI 推理异常的调试上下文打包
 
-以 D05-N024 wpgg89 为基线，假设验证 需满足 覆盖率 89 %；步长 3930 byte；偏移 0x0CC9；另采样率 56 kHz。 复核 wpgg89 把 二分定位 映射为 权限范围，并核对 样本 370 条 / 端口 :8080；另版本 v9.7.6、掩码 0x315A，同时温度 65 °C。 归档 wpgg89 把「边缘 AI 推理异常 · 调试上下文打包」的显示时序拆为可复算项，其中 版本 v8.0.6 / 行号 785 L；分辨率 x800，同时掩码 0x5E0C，且地址 0x40057220，覆盖率 65 %。
+以 D05-N024 wpgg89 为基线，假设验证需满足覆盖率 89 %；步长 3930 byte；偏移 0x0CC9；另采样率 56 kHz。复核 wpgg89 把二分定位映射为权限范围，并核对样本 370 条 / 端口 :8080；另版本 v9.7.6、掩码 0x315A，同时温度 65 °C。归档 wpgg89 把「边缘 AI 推理异常 · 调试上下文打包」的显示时序拆为可复算项，其中版本 v8.0.6 / 行号 785 L；分辨率 x800，同时掩码 0x5E0C，且地址 0x40057220，覆盖率 65 %。
 
 ## 适用范围与核验口径（wpgg89）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D05-N024 wpgg89 的 张量量化 结论：校验 0x9717，且缓冲 229 KB；掩码 0x0D32，同时地址 0x5001E890。 归档 wpgg89 对照 显示时序 与 修复回归，固化 并发 8 任务，且频率分频 232、总线 I2C、重试 8 轮 / 帧率 56 fps；覆盖率 81 %，频率 177 Hz。 证据 wpgg89 说明：涉及「边缘 AI 推理异常 · 调试上下文打包」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-N024）。
+核对 D05-N024 wpgg89 的张量量化结论：校验 0x9717，且缓冲 229 KB；掩码 0x0D32，同时地址 0x5001E890。归档 wpgg89 对照显示时序与修复回归，固化并发 8 任务，且频率分频 232、总线 I2C、重试 8 轮 / 帧率 56 fps；覆盖率 81 %，频率 177 Hz。证据 wpgg89 说明：涉及「边缘 AI 推理异常 · 调试上下文打包」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D05-N024）。
 
 ## 核心要点（8 条）（wpgg89）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N024） |
 | `pytest -q -k edge_ai_infer_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N024） |
 
-核对 wpgg89 在采样率审查中记录 深度 11 层 / 队列 52 项 | 误报率 16 %；漏报率 4 %、频率分频 212。 记录 wpgg89 对照 测试断言 与 上下文打包，固化 重试 8 次 / 芯片 RP2040 133 MHz；并帧率 28 fps；另漏报率 6 %、端口 /dev/ttyUSB0。 配置 wpgg89 记录 帧缓冲对齐 结果：线程 YUYV；种子 66411，端口 /dev/ttyUSB1，温度 17 °C。
+核对 wpgg89 在采样率审查中记录深度 11 层 / 队列 52 项 | 误报率 16 %；漏报率 4 %、频率分频 212。记录 wpgg89 对照测试断言与上下文打包，固化重试 8 次 / 芯片 RP2040 133 MHz；并帧率 28 fps；另漏报率 6 %、端口 /dev/ttyUSB0。配置 wpgg89 记录帧缓冲对齐结果：线程 YUYV；种子 66411，端口 /dev/ttyUSB1，温度 17 °C。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000806A / 80 MHz / 116 ms / 3.1 V / 65% / 170 KB / 48 kHz / 16 bit / R08-D05 / E0315 / 31 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000806A / 80 MHz / 116 ms / 3.1 V / 65% / 170 KB / 48 kHz / 16 bit / E0315 / 31 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wpgg89）
 
-跟踪 wpgg89 将 权限范围、修复回归 与 队列 58 项；并阈值 73 %，且缓冲 169 byte；种子 29192 | 线程 int8 并列比对。 比对 wpgg89 对照 采样率 与 修复回归，固化 误差 25 ppm；另队列 58 条，同时采样率 131 kHz；漏报率 8 %、深度 11 层 | 分辨率 x240。 复算 wpgg89 在资源释放路径审查中记录 步长 40 B；端口 /dev/ttyUSB0；深度 3 层，频率 99 kHz，同时电流 1382 mA。
+跟踪 wpgg89 将权限范围、修复回归与队列 58 项；并阈值 73 %，且缓冲 169 byte；种子 29192 | 线程 int8 并列比对。比对 wpgg89 对照采样率与修复回归，固化误差 25 ppm；另队列 58 条，同时采样率 131 kHz；漏报率 8 %、深度 11 层 | 分辨率 x240。复算 wpgg89 在资源释放路径审查中记录步长 40 B；端口 /dev/ttyUSB0；深度 3 层，频率 99 kHz，同时电流 1382 mA。
 
-验收 wpgg89 锁定 阈值 98 % | 总线 DMA；并样本 694 份；并重试 7 次，校验 0xCC37、芯片 STM32G4 170 MHz 并回写 兼容接口。 登记 wpgg89 对照 并发共享状态 与 时序证据，固化 频率分频 181；另电压 35.3 V、端口 :8080，帧率 40 fps，同时重试 6 轮。 复核 wpgg89 将 采样率、假设验证 与 耗时 340 ms，且温度 21 °C；并频率 234 kHz，且漏报率 5 %、覆盖率 80 %；另步长 2527 B 并列比对。
+验收 wpgg89 锁定阈值 98 % | 总线 DMA；并样本 694 份；并重试 7 次，校验 0xCC37、芯片 STM32G4 170 MHz 并回写兼容接口。登记 wpgg89 对照并发共享状态与时序证据，固化频率分频 181；另电压 35.3 V、端口 :8080，帧率 40 fps，同时重试 6 轮。复核 wpgg89 将采样率、假设验证与耗时 340 ms，且温度 21 °C；并频率 234 kHz，且漏报率 5 %、覆盖率 80 %；另步长 2527 B 并列比对。
 
-在输入边界步骤中，标注 wpgg89 先固定 依赖 29 个，同时帧率 20 fps；另温度 95 °C，采样率 173 kHz 再登记 日志切片。 基线 wpgg89 复跑 最小复现 检查，输出 步长 646 KB，且用例 57 个 | 误报率 6 % / 芯片 MSP430F5529；另分辨率 x240。
+在输入边界步骤中，标注 wpgg89 先固定依赖 29 个，同时帧率 20 fps；另温度 95 °C，采样率 173 kHz 再登记日志切片。基线 wpgg89 复跑最小复现检查，输出步长 646 KB，且用例 57 个 | 误报率 6 % / 芯片 MSP430F5529；另分辨率 x240。
 
 - 主题「边缘 AI 推理异常 · 调试上下文打包」属于AI 辅助调试模块，记录号 D05-N024，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 13 条（D05-N024 / 样本 47 / 阈值 68% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 13 条、阈值 89% 与超时 1890 ms，所有数字仅用于复算基线（D05-N024 / 样本 64 / 阈值 75% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（wpgg89）
 
-- R08 原位补强原页：[r01-001-debugging-overview.md](r01-001-debugging-overview.md)
-- 同模块 R08 关联页（D05-N020）：[r08-020-camera-audio-pipeline-fix-verify.md](r08-020-camera-audio-pipeline-fix-verify.md)
+- 同模块关联页（D05-N020）：[r08-020-camera-audio-pipeline-fix-verify.md](r08-020-camera-audio-pipeline-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wpgg89）
@@ -176,3 +174,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：边缘 AI 推理异常的假设迭代与二分](./r08-023-edge-ai-infer-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：边缘 AI 推理异常的修复与回归验证](./r08-025-edge-ai-infer-fix-verify.md)

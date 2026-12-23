@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD（ATmega4809 (megaAVR 0-series) · R01-003）"
-description: "其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD；适用 ATmega4809 (megaAVR 0-series) 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD（ATmega4809 (megaAVR 0-series)）"
+description: "其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD；适用 ATmega4809 (megaAVR 0-series) 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega4809 (megaAVR 0-series) / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD（ATmega4809 (megaAVR 0-series) · R01-003）
+# 其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD（ATmega4809 (megaAVR 0-series)）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega4809 (megaAVR 0-series)）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega4809 (megaAVR 0-series)）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **ATmega4809 定时器 TCA/TCB/TCD**：复用/功能为 TCA0 分频/PWM；TCB 定时/捕获；TCD 高分辨率 PWM；电气与使用约束：与经典 AVR Timer0/1/2 寄存器不同；Arduino core 抽象；查 megaAVR 手册。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **电源与去耦（其他 AVR）**（VDD/GND/VDDA/IO 电压域与去耦）：5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **ATmega4809 事件系统** 支持 EVSYS 事件路由（无需 CPU 触发外设）；边界条件：megaAVR 0 系列事件系统配置复杂；可定时器触发 ADC；查 datasheet 章节；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **UPDI / PDI / ISP**：复用/功能为 编程接口按系列不同；电气与使用约束：megaAVR 0 系列 UPDI 不能用传统 ISP 下载；工具与接线需匹配。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **UPDI / PDI / ISP**：复用/功能为编程接口按系列不同；电气与使用约束：megaAVR 0 系列 UPDI 不能用传统 ISP 下载；工具与接线需匹配。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **Fuse / 配置位**（按型号：CKDIV8、BOOTRST、BODLEVEL、OSCCFG、UPDI 等）：不同系列 fuse 定义不同；改之前备份并核对 datasheet；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **PE0–PE7** 支持 GPIO / SPI / USART / PWM（按型号）；边界条件：ATmega4809 默认 USART0/SPI0 分布在 PE/PB 端口，查引脚图；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **ATmega4809 UPDI**：复用/功能为 UPDI 单线编程/调试（PF7 按封装）；电气与使用约束：UPDI 与 ISP 不同；SerialUPDI 需串联电阻/二极管；pymcuprog/Atmel-ICE 支持。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| ATmega4809 定时器 TCA/TCB/TCD | TCA0 分频/PWM；TCB 定时/捕获；TCD 高分辨率 PWM | 与经典 AVR Timer0/1/2 寄存器不同；Arduino core 抽象；查 megaAVR 手册 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| 电源与去耦（其他 AVR） | VDD/GND/VDDA/IO 电压域与去耦 | 5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| ATmega4809 事件系统 | EVSYS 事件路由（无需 CPU 触发外设） | megaAVR 0 系列事件系统配置复杂；可定时器触发 ADC；查 datasheet 章节 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| UPDI / PDI / ISP | 编程接口按系列不同 | megaAVR 0 系列 UPDI 不能用传统 ISP 下载；工具与接线需匹配 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| Fuse / 配置位 | 按型号：CKDIV8、BOOTRST、BODLEVEL、OSCCFG、UPDI 等 | 不同系列 fuse 定义不同；改之前备份并核对 datasheet | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| PE0–PE7 | GPIO / SPI / USART / PWM（按型号） | ATmega4809 默认 USART0/SPI0 分布在 PE/PB 端口，查引脚图 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| ATmega4809 定时器 TCA/TCB/TCD | TCA0 分频/PWM；TCB 定时/捕获；TCD 高分辨率 PWM | 与经典 AVR Timer0/1/2 寄存器不同；Arduino core 抽象；查 megaAVR 手册 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| 电源与去耦（其他 AVR） | VDD/GND/VDDA/IO 电压域与去耦 | 5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| ATmega4809 事件系统 | EVSYS 事件路由（无需 CPU 触发外设） | megaAVR 0 系列事件系统配置复杂；可定时器触发 ADC；查 datasheet 章节 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| UPDI / PDI / ISP | 编程接口按系列不同 | megaAVR 0 系列 UPDI 不能用传统 ISP 下载；工具与接线需匹配 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| Fuse / 配置位 | 按型号：CKDIV8、BOOTRST、BODLEVEL、OSCCFG、UPDI 等 | 不同系列 fuse 定义不同；改之前备份并核对 datasheet | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PE0–PE7 | GPIO / SPI / USART / PWM（按型号） | ATmega4809 默认 USART0/SPI0 分布在 PE/PB 端口，查引脚图 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -84,7 +82,7 @@ int main(void) {
 
 - 易错点：与经典 AVR Timer0/1/2 寄存器不同；Arduino core 抽象；查 megaAVR 手册。
 - 边界条件：5V 逻辑（3.3V 型号 8 MHz）；GPIO 非 1.8V 容忍；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-avr-other-pinout-010](./r01-avr-other-pinout-010.md)
+
+---
+
+**上一篇**：[其他 AVR 引脚映射速查表：UPDI / PDI / ISP（ATmega1284P · R0](./r01-avr-other-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 引脚映射速查表：PG0–PG7（ATmega32A）](./r01-avr-other-pinout-004.md)

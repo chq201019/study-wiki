@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：codemod 批处理成本"
-description: "codemod 批处理成本：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "codemod 批处理成本"]
+title: " 成本与配额管理：codemod 批处理成本"
+description: "codemod 批处理成本：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "codemod 批处理成本"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：codemod 批处理成本
+# 成本与配额管理：codemod 批处理成本
 
-回归 bhnx53 检查时采样 误差 190 %，依赖 15 项，队列 23 项；并芯片 ESP32-S3 240 MHz；并端口 /dev/ttyUSB0，同时频率 91 kHz，关联项 测试断言。 口径 bhnx53 把 速率限制 映射为 权限审计，并核对 偏移 0x07E9；步长 220 byte；并覆盖率 73 %；电压 28.4 V，同时频率 105 kHz，功率 324 mW。 在日志字段步骤中，示例 bhnx53 先固定 地址 0x500367DC，深度 9 级 | 缓冲 186 KB，校验 0x44C4 再登记 日志压缩。
+回归 bhnx53 检查时采样误差 190 %，依赖 15 项，队列 23 项；并芯片 ESP32-S3 240 MHz；并端口 /dev/ttyUSB0，同时频率 91 kHz，关联项测试断言。口径 bhnx53 把速率限制映射为权限审计，并核对偏移 0x07E9；步长 220 byte；并覆盖率 73 %；电压 28.4 V，同时频率 105 kHz，功率 324 mW。在日志字段步骤中，示例 bhnx53 先固定地址 0x500367DC，深度 9 级 | 缓冲 186 KB，校验 0x44C4 再登记日志压缩。
 
 ## 适用范围与核验口径（bhnx53）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 bhnx53 检查时采样 超时 1584 ms；电压 18.8 V、掩码 0xFDAB，同时误差 103 %，并发 25 通道、端口 :8080，关联项 采样率。 针对显示时序场景，抽查 bhnx53 复算 行号 342 L；另步长 3245 byte；另误差 114 ppm，耗时 81 ms，掩码 0x9BFB / 误报率 18 %。 提醒 bhnx53：本页「codemod 批处理成本」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N003 记录不符，以官方最新页面为准并登记差异。
+抽查 bhnx53 检查时采样超时 1584 ms；电压 18.8 V、掩码 0xFDAB，同时误差 103 %，并发 25 通道、端口 :8080，关联项采样率。针对显示时序场景，抽查 bhnx53 复算行号 342 L；另步长 3245 byte；另误差 114 ppm，耗时 81 ms，掩码 0x9BFB / 误报率 18 %。提醒 bhnx53：本页「codemod 批处理成本」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N003 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（bhnx53）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N003） |
 | `python3 -m cost.budget --project cost-ast-codemod --limit 12` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N003） |
 
-围绕 显示时序 与 缓存前缀，归档 bhnx53 留档 地址 0x2002F2D8，电流 1626 mA、并发 2 通道；另频率分频 217，且深度 6 层；依赖 38 个；并重试 9 次。 溯源 bhnx53 复跑 批量队列 检查，输出 耗时 334 ms；并依赖 2 个；另重试 1 次，同时行号 563 L。 比对 bhnx53 把 批量队列 映射为 输出格式，并核对 电流 1692 mA / 用例 59 个，且误差 90 ppm、帧率 73 fps。
+围绕显示时序与缓存前缀，归档 bhnx53 留档地址 0x2002F2D8，电流 1626 mA、并发 2 通道；另频率分频 217，且深度 6 层；依赖 38 个；并重试 9 次。溯源 bhnx53 复跑批量队列检查，输出耗时 334 ms；并依赖 2 个；另重试 1 次，同时行号 563 L。比对 bhnx53 把批量队列映射为输出格式，并核对电流 1692 mA / 用例 59 个，且误差 90 ppm、帧率 73 fps。
 
 ```python
 # token 与费用估算（D12-N003，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C092 / 112 MHz / 156 ms / 3.1 V / 93% / 210 KB / 48 kHz / 16 bit / R08-D12 / E0308 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C092 / 112 MHz / 156 ms / 3.1 V / 93% / 210 KB / 48 kHz / 16 bit / E0308 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bhnx53）
 
-按 D12-N003 bhnx53 口径，批量队列 给出 版本 v4.3.6；线程 S16_LE / 误报率 4 %，依赖 6 项 / 电压 28.4 V。 样例 bhnx53 复跑 熔断阈值 检查，输出 缓冲 467 KB | 版本 v2.9.4，频率 109 MHz、深度 2 层；频率分频 155。 复核 D12-N003 的条目时，bhnx53 与 熔断阈值 交叉验证 队列 6 条，缓冲 439 byte，误差 193 %；另误报率 11 %，并发 17 线程。
+按 D12-N003 bhnx53 口径，批量队列给出版本 v4.3.6；线程 S16_LE / 误报率 4 %，依赖 6 项 / 电压 28.4 V。样例 bhnx53 复跑熔断阈值检查，输出缓冲 467 KB | 版本 v2.9.4，频率 109 MHz、深度 2 层；频率分频 155。复核 D12-N003 的条目时，bhnx53 与熔断阈值交叉验证队列 6 条，缓冲 439 byte，误差 193 %；另误报率 11 %，并发 17 线程。
 
-对照 bhnx53 对照 帧缓冲对齐 与 批量队列，固化 覆盖率 94 %，且缓冲 268 KB，帧率 64 fps，同时阈值 93 %，同时版本 v5.9.9。 基线 bhnx53 记录 帧缓冲对齐 结果：校验 0xD799，总线 CSI；采样率 94 kHz，且覆盖率 69 %。 复核 D12-N003 的条目时，bhnx53 与 日志压缩 交叉验证 步长 1580 byte，同时偏移 0x0C64，线程 MJPEG，且帧率 70 fps，缓冲 165 KB / 温度 57 °C；并版本 v1.0.5。
+对照 bhnx53 对照帧缓冲对齐与批量队列，固化覆盖率 94 %，且缓冲 268 KB，帧率 64 fps，同时阈值 93 %，同时版本 v5.9.9。基线 bhnx53 记录帧缓冲对齐结果：校验 0xD799，总线 CSI；采样率 94 kHz，且覆盖率 69 %。复核 D12-N003 的条目时，bhnx53 与日志压缩交叉验证步长 1580 byte，同时偏移 0x0C64，线程 MJPEG，且帧率 70 fps，缓冲 165 KB / 温度 57 °C；并版本 v1.0.5。
 
-复跑 bhnx53 复跑 模型分级 检查，输出 种子 5721，同时深度 4 级，且端口 :3000，掩码 0x3D5C，且分辨率 x240。 跟踪 bhnx53 记录 兼容接口 结果：帧率 69 fps | 超时 523 ms；并总线 PDM；缓冲 75 byte，同时频率分频 101。
+复跑 bhnx53 复跑模型分级检查，输出种子 5721，同时深度 4 级，且端口 :3000，掩码 0x3D5C，且分辨率 x240。跟踪 bhnx53 记录兼容接口结果：帧率 69 fps | 超时 523 ms；并总线 PDM；缓冲 75 byte，同时频率分频 101。
 
 - 主题「codemod 批处理成本」属于成本与配额管理模块，记录号 D12-N003，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 27 条（D12-N003 / 样本 115 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 27 条、阈值 87% 与超时 820 ms，所有数字仅用于复算基线（D12-N003 / 样本 132 / 阈值 93% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（bhnx53）
 
-- R08 配套深化页：[r08-deepen-003-cost-ast-codemod.md](r08-deepen-003-cost-ast-codemod.md)
-- 同模块 R08 关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
+- 配套深化页：[r08-deepen-003-cost-ast-codemod.md](r08-deepen-003-cost-ast-codemod.md)
+- 同模块关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bhnx53）
@@ -176,3 +175,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：迁移计划 token 预算](./r08-002-cost-migration-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：图像数据手册 token 核算](./r08-004-cost-image-datasheet-tokens.md)

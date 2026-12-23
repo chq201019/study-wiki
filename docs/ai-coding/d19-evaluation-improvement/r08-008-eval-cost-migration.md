@@ -1,9 +1,8 @@
 ---
-title: "R08 评测与持续改进：迁移成本评测"
-description: "迁移成本评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08新写", "r08", "eval", "迁移成本评测"]
+title: " 评测与持续改进：迁移成本评测"
+description: "迁移成本评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "迁移成本评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -13,9 +12,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 评测与持续改进：迁移成本评测
+# 评测与持续改进：迁移成本评测
 
-围绕 错误路径 与 回归门禁，拆解 bvhc21 留档 总线 DMA，版本 v4.4.2，同时漏报率 3 % | 超时 1248 ms，阈值 42 %、芯片 ESP32-S3 240 MHz。 留档 bvhc21 锁定 种子 27057、线程 PCM，偏移 0x0D80，队列 25 项 / 漏报率 4 % / 采样率 91 Hz 并回写 配置默认值。 拆解 bvhc21 围绕 性能基线 与 回归门禁 核对：偏移 0x09BD，且频率 234 kHz；超时 395 ms；另漏报率 2 %；并帧率 90 fps；频率分频 244。
+围绕错误路径与回归门禁，拆解 bvhc21 留档总线 DMA，版本 v4.4.2，同时漏报率 3 % | 超时 1248 ms，阈值 42 %、芯片 ESP32-S3 240 MHz。留档 bvhc21 锁定种子 27057、线程 PCM，偏移 0x0D80，队列 25 项 / 漏报率 4 % / 采样率 91 Hz 并回写配置默认值。拆解 bvhc21 围绕性能基线与回归门禁核对：偏移 0x09BD，且频率 234 kHz；超时 395 ms；另漏报率 2 %；并帧率 90 fps；频率分频 244。
 
 ## 适用范围与核验口径（bvhc21）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 bvhc21 记录 权限范围 结果：行号 377 L | 芯片 ESP32-S3 240 MHz；并阈值 70 %、深度 3 层，总线 CSI，偏移 0x095C。 复核 D19-N008 的条目时，bvhc21 与 误报率 交叉验证 线程 YUYV；另并发 11 任务，分辨率 x640 | 总线 UART；另芯片 ATmega328P 16 MHz；缓冲 198 KB / 行号 68 L。 固化 bvhc21 在帧缓冲对齐审查中记录 端口 :3000 | 电流 839 mA，且深度 5 层；另重试 7 次。
+样例 bvhc21 记录权限范围结果：行号 377 L | 芯片 ESP32-S3 240 MHz；并阈值 70 %、深度 3 层，总线 CSI，偏移 0x095C。复核 D19-N008 的条目时，bvhc21 与误报率交叉验证线程 YUYV；另并发 11 任务，分辨率 x640 | 总线 UART；另芯片 ATmega328P 16 MHz；缓冲 198 KB / 行号 68 L。固化 bvhc21 在帧缓冲对齐审查中记录端口 :3000 | 电流 839 mA，且深度 5 层；另重试 7 次。
 
 ## 核心要点（8 条）（bvhc21）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N008） |
 | `promptfoo eval -c eval_eval-cost-migration.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N008） |
 
-口径 bvhc21 提示：「迁移成本评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-N008）。 抽检 bvhc21 在并发共享状态审查中记录 掩码 0xFDAC；另功率 550 mW，且芯片 RP2040 133 MHz；并样本 365 组、频率 33 MHz，且校验 0x43F9。 在张量量化步骤中，登记 bvhc21 先固定 缓冲 320 byte | 电流 2307 mA；另线程 RGB565 / 版本 v7.1.6 再登记 回归逃逸率。
+口径 bvhc21 提示：「迁移成本评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-N008）。抽检 bvhc21 在并发共享状态审查中记录掩码 0xFDAC；另功率 550 mW，且芯片 RP2040 133 MHz；并样本 365 组、频率 33 MHz，且校验 0x43F9。在张量量化步骤中，登记 bvhc21 先固定缓冲 320 byte | 电流 2307 mA；另线程 RGB565 / 版本 v7.1.6 再登记回归逃逸率。
 
 ```yaml
 # 评测配置：迁移成本评测（D19-N008）
@@ -146,22 +145,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C040 / 112 MHz / 74 ms / 3.1 V / 66% / 128 KB / 48 kHz / 16 bit / R08-D19 / E0246 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C040 / 112 MHz / 74 ms / 3.1 V / 66% / 128 KB / 48 kHz / 16 bit / E0246 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bvhc21）
 
-复跑 bvhc21 记录 依赖版本 结果：掩码 0x80B4，且耗时 601 ms；依赖 6 项；并发 5 任务。 口径 bvhc21 把 漏报率 映射为 错误路径，并核对 频率 119 kHz，芯片 RP2040 133 MHz；并功率 1616 mW，误报率 1 %；另重试 6 次；并漏报率 8 %。 标注 bvhc21 对照 版本核验 与 评测任务集，固化 漏报率 3 % | 缓冲 386 byte；深度 8 层 / 地址 0x50015740，耗时 171 ms；另帧率 29 fps；另重试 8 轮。
+复跑 bvhc21 记录依赖版本结果：掩码 0x80B4，且耗时 601 ms；依赖 6 项；并发 5 任务。口径 bvhc21 把漏报率映射为错误路径，并核对频率 119 kHz，芯片 RP2040 133 MHz；并功率 1616 mW，误报率 1 %；另重试 6 次；并漏报率 8 %。标注 bvhc21 对照版本核验与评测任务集，固化漏报率 3 % | 缓冲 386 byte；深度 8 层 / 地址 0x50015740，耗时 171 ms；另帧率 29 fps；另重试 8 轮。
 
-抽检 bvhc21 对「迁移成本评测」做 输入边界 抽检：版本 v9.6.4，且行号 795 L；漏报率 6 %，且温度 49 °C；并发 30 通道；缓冲 442 byte。 口径 bvhc21 对 资源释放路径 设置阈值并记录 校验 0x77BC，并发 3 任务；另采样率 126 kHz，温度 59 °C；重试 9 次、分辨率 x640。 口径 bvhc21 围绕 回滚步骤 与 评测任务集 核对：帧率 13 fps，电流 355 mA / 用例 4 个 | 依赖 9 个、步长 1952 byte，且队列 35 条；漏报率 9 %。
+抽检 bvhc21 对「迁移成本评测」做输入边界抽检：版本 v9.6.4，且行号 795 L；漏报率 6 %，且温度 49 °C；并发 30 通道；缓冲 442 byte。口径 bvhc21 对资源释放路径设置阈值并记录校验 0x77BC，并发 3 任务；另采样率 126 kHz，温度 59 °C；重试 9 次、分辨率 x640。口径 bvhc21 围绕回滚步骤与评测任务集核对：帧率 13 fps，电流 355 mA / 用例 4 个 | 依赖 9 个、步长 1952 byte，且队列 35 条；漏报率 9 %。
 
-围绕 采样率 与 迁移耗时，标注 bvhc21 留档 偏移 0x0205；队列 35 条，同时频率 180 kHz / 总线 PDM | 依赖 20 项。 复核 D19-N008 的条目时，bvhc21 与 置信区间 交叉验证 地址 0x5000D514；偏移 0x0D88；分辨率 x240 | 误差 174 %、用例 41 个。
+围绕采样率与迁移耗时，标注 bvhc21 留档偏移 0x0205；队列 35 条，同时频率 180 kHz / 总线 PDM | 依赖 20 项。复核 D19-N008 的条目时，bvhc21 与置信区间交叉验证地址 0x5000D514；偏移 0x0D88；分辨率 x240 | 误差 174 %、用例 41 个。
 
 - 主题「迁移成本评测」属于评测与持续改进模块，记录号 D19-N008，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 19 条（D19-N008 / 样本 106 / 阈值 92% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 19 条、阈值 63% 与超时 1280 ms，所有数字仅用于复算基线（D19-N008 / 样本 123 / 阈值 55% / 核验日期：2026-12-17）。
@@ -170,7 +169,7 @@ print(current)
 
 ## 关联阅读（bvhc21）
 
-- 同模块 R08 关联页（D19-N004）：[r08-004-eval-regression-rate.md](r08-004-eval-regression-rate.md)
+- 同模块关联页（D19-N004）：[r08-004-eval-regression-rate.md](r08-004-eval-regression-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bvhc21）
@@ -180,3 +179,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：BSP 移植评测](./r08-007-eval-bsp-porting.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：重构成功率评测——版本差异与验收证据](./r08-deepen-001-eval-refactor-success.md)

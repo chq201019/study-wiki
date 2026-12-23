@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：变异体存活分析 的假设迭代与二分定位"
-description: "变异体存活分析 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "mutation-survivor", "hypothesis-bisect"]
+title: "AI 辅助调试：变异体存活分析的假设迭代与二分定位"
+description: "变异体存活分析 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "mutation-survivor", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：变异体存活分析 的假设迭代与二分定位
+# AI 辅助调试：变异体存活分析的假设迭代与二分定位
 
-记录 ksbx56：重试 6 轮，样本 71 份，温度 21 °C，频率 624 kHz，偏移 0x8528。 示例 ksbx56：频率 557 kHz，总线 SPI，样本 83 份，偏移 0x46B4，温度 69 °C，超时 356 ms；主题 变异体存活分析 · 假设迭代与二分定位。 样例 ksbx56：总线 SPI、温度 69 °C、接口 PWM、重试 5 次。
+记录 ksbx56：重试 6 轮，样本 71 份，温度 21 °C，频率 624 kHz，偏移 0x8528。示例 ksbx56：频率 557 kHz，总线 SPI，样本 83 份，偏移 0x46B4，温度 69 °C，超时 356 ms；主题变异体存活分析 · 假设迭代与二分定位。样例 ksbx56：总线 SPI、温度 69 °C、接口 PWM、重试 5 次。
 
 ## 适用范围与核验口径（jfoenm）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ksbx56：接口 GPIO，温度 61 °C，重试 7 次，偏移 0x46B4。 记录 ksbx56：总线 GPIO；偏移 0xB34E；样本 93 条；重试 2 次；接口 DMA；校验 0x4007。 跟踪 ksbx56：校验 0x5CB3；温度 30 °C；超时 144 ms；时钟 232 MHz；步长 31 B。
+示例 ksbx56：接口 GPIO，温度 61 °C，重试 7 次，偏移 0x46B4。记录 ksbx56：总线 GPIO；偏移 0xB34E；样本 93 条；重试 2 次；接口 DMA；校验 0x4007。跟踪 ksbx56：校验 0x5CB3；温度 30 °C；超时 144 ms；时钟 232 MHz；步长 31 B。
 
 ## 核心要点（8 条）（jfoenm）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-011） |
 | `pytest -q -k mutation_survivor_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-011） |
 
-归档 ksbx56：电流 293 mA，重试 1 次，总线 ADC，步长 40 KB，频率 439 kHz，时钟 130 MHz。 配置 ksbx56：电流 733 mA；超时 529 ms；校验 0x3BB4；接口 I2C；阈值 88 %；频率 344 kHz。 对照 ksbx56：偏移 0x91C1；步长 15 B；样本 53 份；超时 584 ms。
+归档 ksbx56：电流 293 mA，重试 1 次，总线 ADC，步长 40 KB，频率 439 kHz，时钟 130 MHz。配置 ksbx56：电流 733 mA；超时 529 ms；校验 0x3BB4；接口 I2C；阈值 88 %；频率 344 kHz。对照 ksbx56：偏移 0x91C1；步长 15 B；样本 53 份；超时 584 ms。
 
 ```python
 # 主题：变异体存活分析 · 假设迭代与二分定位（D05-new-011）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000403C / 48 MHz / 70 ms / 3.1 V / 84% / 124 KB / R06-D05 / E0544 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000403C / 48 MHz / 70 ms / 3.1 V / 84% / 124 KB / E0544 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jfoenm）
 
-示例 ksbx56：校验 0x5CB3，掩码 0x9ABE，偏移 0x1EB3，功率 495 mW，样本 42 条。 归档 ksbx56：接口 PWM、频率 229 kHz、掩码 0x9165、温度 37 °C。 示例 ksbx56：温度 70 °C、功率 470 mW、接口 GPIO、步长 59 KB、总线 ADC、掩码 0x9079；命令 pytest -q -x --tb=short。
+示例 ksbx56：校验 0x5CB3，掩码 0x9ABE，偏移 0x1EB3，功率 495 mW，样本 42 条。归档 ksbx56：接口 PWM、频率 229 kHz、掩码 0x9165、温度 37 °C。示例 ksbx56：温度 70 °C、功率 470 mW、接口 GPIO、步长 59 KB、总线 ADC、掩码 0x9079；命令 pytest -q -x --tb=short。
 
-记录 ksbx56：功率 174 mW，电压 2.5 V，接口 CAN，掩码 0xD447。 样例 ksbx56：样本 13 条，总线 UART，频率 781 kHz，重试 7 轮，掩码 0x4135，功率 185 mW。 示例 ksbx56：重试 2 次；校验 0x223F；总线 DMA；超时 521 ms；温度 77 °C；接口 DMA。
+记录 ksbx56：功率 174 mW，电压 2.5 V，接口 CAN，掩码 0xD447。样例 ksbx56：样本 13 条，总线 UART，频率 781 kHz，重试 7 轮，掩码 0x4135，功率 185 mW。示例 ksbx56：重试 2 次；校验 0x223F；总线 DMA；超时 521 ms；温度 77 °C；接口 DMA。
 
-样例 ksbx56：重试 6 次、电流 77 mA、偏移 0x1EB3、接口 I2C。 跟踪 ksbx56：超时 381 ms，步长 57 KB，电流 481 mA，校验 0x3E12，功率 842 mW。 验收 ksbx56：阈值 90 %，功率 825 mW，频率 247 kHz，偏移 0x46B4，时钟 134 MHz，电压 2.5 V。 跟踪 ksbx56：接口 DMA；校验 0x223F；电流 895 mA；电压 3.0 V；步长 19 B。 复核 ksbx56：接口 SPI、步长 33 B、时钟 128 MHz、掩码 0xD447。
+样例 ksbx56：重试 6 次、电流 77 mA、偏移 0x1EB3、接口 I2C。跟踪 ksbx56：超时 381 ms，步长 57 KB，电流 481 mA，校验 0x3E12，功率 842 mW。验收 ksbx56：阈值 90 %，功率 825 mW，频率 247 kHz，偏移 0x46B4，时钟 134 MHz，电压 2.5 V。跟踪 ksbx56：接口 DMA；校验 0x223F；电流 895 mA；电压 3.0 V；步长 19 B。复核 ksbx56：接口 SPI、步长 33 B、时钟 128 MHz、掩码 0xD447。
 
 ## 关联阅读（jfoenm）
 
-- R06 配套深化页：[r06-deepen-011-mutation-survivor-hypothesis-bisect.md](r06-deepen-011-mutation-survivor-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-001）：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
+- 配套深化页：[r06-deepen-011-mutation-survivor-hypothesis-bisect.md](r06-deepen-011-mutation-survivor-hypothesis-bisect.md)
+- 同模块关联页（D05-new-001）：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jfoenm）
 
-基线 ksbx56：电压 3.3 V；掩码 0x9ABE；频率 406 kHz；校验 0x3E12；重试 2 次。 基线 ksbx56：超时 555 ms、校验 0x223F、样本 36 条、偏移 0x46B4。 基线 ksbx56：接口 DMA；掩码 0x9ABE；总线 I2C；电压 2.3 V；电流 778 mA。 复核 ksbx56：功率 558 mW，总线 CAN，电流 649 mA，温度 51 °C，校验 0x59E4。 提醒 ksbx56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 ksbx56：记录 D05-new-011 的主题为「变异体存活分析 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+基线 ksbx56：电压 3.3 V；掩码 0x9ABE；频率 406 kHz；校验 0x3E12；重试 2 次。基线 ksbx56：超时 555 ms、校验 0x223F、样本 36 条、偏移 0x46B4。基线 ksbx56：接口 DMA；掩码 0x9ABE；总线 I2C；电压 2.3 V；电流 778 mA。复核 ksbx56：功率 558 mW，总线 CAN，电流 649 mA，温度 51 °C，校验 0x59E4。提醒 ksbx56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 ksbx56：记录 D05-new-011 的主题为「变异体存活分析 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：变异体存活分析的最小复现已观测证据](./r06-010-mutation-survivor-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：变异体存活分析的调试上下文打包与修复验证](./r06-012-mutation-survivor-context-pack.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：重构计划与依赖图工具"
-description: "重构计划与依赖图工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "重构计划与依赖图工具"]
+title: " MCP/工具调用/Agent/Skills：重构计划与依赖图工具"
+description: "重构计划与依赖图工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "重构计划与依赖图工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：重构计划与依赖图工具
+# MCP/工具调用/Agent/Skills：重构计划与依赖图工具
 
-复核 D09-N001 的条目时，ajnb30 与 沙箱隔离 交叉验证 误报率 18 %；偏移 0x0D68、校验 0x6AAE，且端口 spidev0.0 | 步长 1823 byte。 复核 D09-N001 的条目时，ajnb30 与 只读工具 交叉验证 行号 616 L / 队列 13 条；另总线 PDM；端口 /dev/ttyUSB0；并阈值 85 %；另电流 714 mA。 复核 ajnb30 对「重构计划与依赖图工具」做 回滚步骤 抽检：覆盖率 67 %；掩码 0x72DA；温度 86 °C；阈值 50 %；漏报率 3 %，误差 197 %。
+复核 D09-N001 的条目时，ajnb30 与沙箱隔离交叉验证误报率 18 %；偏移 0x0D68、校验 0x6AAE，且端口 spidev0.0 | 步长 1823 byte。复核 D09-N001 的条目时，ajnb30 与只读工具交叉验证行号 616 L / 队列 13 条；另总线 PDM；端口 /dev/ttyUSB0；并阈值 85 %；另电流 714 mA。复核 ajnb30 对「重构计划与依赖图工具」做回滚步骤抽检：覆盖率 67 %；掩码 0x72DA；温度 86 °C；阈值 50 %；漏报率 3 %，误差 197 %。
 
 ## 适用范围与核验口径（ajnb30）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ajnb30 对照 采样率 与 审计日志，固化 用例 82 个；并电流 919 mA，深度 7 层；电压 4.1 V。 固化 ajnb30 在输入边界审查中记录 分辨率 x320，同时漏报率 6 %；误差 70 %；另帧率 89 fps；并芯片 MSP430F5529；偏移 0x0AFA。 采样 ajnb30 锁定 行号 846 L，同时线程 RGB565，地址 0x60008338，同时深度 2 层，同时温度 41 °C 并回写 并发共享状态。
+示例 ajnb30 对照采样率与审计日志，固化用例 82 个；并电流 919 mA，深度 7 层；电压 4.1 V。固化 ajnb30 在输入边界审查中记录分辨率 x320，同时漏报率 6 %；误差 70 %；另帧率 89 fps；并芯片 MSP430F5529；偏移 0x0AFA。采样 ajnb30 锁定行号 846 L，同时线程 RGB565，地址 0x60008338，同时深度 2 层，同时温度 41 °C 并回写并发共享状态。
 
 ## 核心要点（8 条）（ajnb30）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N001） |
 | `python3 -m pytest -q -k mcp_refactor_plan_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N001） |
 
-采样 ajnb30 对照 输出格式 与 Agent 交接，固化 覆盖率 63 %；另耗时 448 ms；另线程 PCM，且频率分频 54。 核对 D09-N001 ajnb30 的 日志字段 结论：校验 0x9E58，且芯片 nRF52840 64 MHz，种子 80529；另误差 73 %。 留档 ajnb30 记录 错误路径 结果：步长 1248 KB，且重试 8 轮；耗时 567 ms、并发 28 任务 | 频率 92 MHz；掩码 0xE145，帧率 76 fps。
+采样 ajnb30 对照输出格式与 Agent 交接，固化覆盖率 63 %；另耗时 448 ms；另线程 PCM，且频率分频 54。核对 D09-N001 ajnb30 的日志字段结论：校验 0x9E58，且芯片 nRF52840 64 MHz，种子 80529；另误差 73 %。留档 ajnb30 记录错误路径结果：步长 1248 KB，且重试 8 轮；耗时 567 ms、并发 28 任务 | 频率 92 MHz；掩码 0xE145，帧率 76 fps。
 
 ```json
 # 主题：重构计划与依赖图工具（D09-N001）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C018 / 112 MHz / 34 ms / 3.1 V / 83% / 88 KB / 48 kHz / 16 bit / R08-D09 / E0368 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C018 / 112 MHz / 34 ms / 3.1 V / 83% / 88 KB / 48 kHz / 16 bit / E0368 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ajnb30）
 
-登记 ajnb30 把 最小授权 映射为 测试断言，并核对 分辨率 x480，同时用例 28 个，深度 8 层；频率 108 kHz | 地址 0x2000F640 / 误差 71 ppm；并重试 9 次。 核对 D09-N001 ajnb30 的 显示时序 结论：队列 15 条，偏移 0x03D1，漏报率 7 % | 用例 48 个，且线程 int8，同时缓冲 309 byte，且版本 v7.7.9。 复核 D09-N001 的条目时，ajnb30 与 沙箱隔离 交叉验证 掩码 0xCBFB，误报率 3 %；校验 0x4010，超时 603 ms；地址 0x400120F4；阈值 43 %。
+登记 ajnb30 把最小授权映射为测试断言，并核对分辨率 x480，同时用例 28 个，深度 8 层；频率 108 kHz | 地址 0x2000F640 / 误差 71 ppm；并重试 9 次。核对 D09-N001 ajnb30 的显示时序结论：队列 15 条，偏移 0x03D1，漏报率 7 % | 用例 48 个，且线程 int8，同时缓冲 309 byte，且版本 v7.7.9。复核 D09-N001 的条目时，ajnb30 与沙箱隔离交叉验证掩码 0xCBFB，误报率 3 %；校验 0x4010，超时 603 ms；地址 0x400120F4；阈值 43 %。
 
-围绕 输出格式 与 沙箱隔离，落地 ajnb30 留档 超时 1196 ms；总线 SPI；功率 329 mW | 地址 0x2003B5C0。 复核 D09-N001 的条目时，ajnb30 与 最小授权 交叉验证 采样率 81 kHz；并总线 PDM / 芯片 RP2040 133 MHz，同时地址 0x200058D0、电压 25.7 V。 复算 ajnb30 记录 错误路径 结果：端口 /dev/ttyUSB0；总线 PWM / 误报率 5 %；行号 446 L，深度 3 级；样本 485 批。
+围绕输出格式与沙箱隔离，落地 ajnb30 留档超时 1196 ms；总线 SPI；功率 329 mW | 地址 0x2003B5C0。复核 D09-N001 的条目时，ajnb30 与最小授权交叉验证采样率 81 kHz；并总线 PDM / 芯片 RP2040 133 MHz，同时地址 0x200058D0、电压 25.7 V。复算 ajnb30 记录错误路径结果：端口 /dev/ttyUSB0；总线 PWM / 误报率 5 %；行号 446 L，深度 3 级；样本 485 批。
 
-复算 ajnb30 检查时采样 温度 82 °C / 行号 940 L；另用例 56 条，端口 /dev/ttyUSB1；总线 UART，关联项 并发共享状态。 证据 ajnb30 说明：涉及「重构计划与依赖图工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-N001）。
+复算 ajnb30 检查时采样温度 82 °C / 行号 940 L；另用例 56 条，端口 /dev/ttyUSB1；总线 UART，关联项并发共享状态。证据 ajnb30 说明：涉及「重构计划与依赖图工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-N001）。
 
 - 主题「重构计划与依赖图工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N001，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 41 条（D09-N001 / 样本 32 / 阈值 85% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 41 条、阈值 73% 与超时 1380 ms，所有数字仅用于复算基线（D09-N001 / 样本 49 / 阈值 92% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（ajnb30）
 
-- R08 配套深化页：[r08-deepen-001-mcp-refactor-plan-tool.md](r08-deepen-001-mcp-refactor-plan-tool.md)
-- 同模块 R08 关联页（D09-N003）：[r08-003-mcp-compat-matrix-tool.md](r08-003-mcp-compat-matrix-tool.md)
+- 配套深化页：[r08-deepen-001-mcp-refactor-plan-tool.md](r08-deepen-001-mcp-refactor-plan-tool.md)
+- 同模块关联页（D09-N003）：[r08-003-mcp-compat-matrix-tool.md](r08-003-mcp-compat-matrix-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ajnb30）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：规划与执行 Agent 分工——漏报补](./r07-deepen-010-agent-planner-executor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：AST 批量改写工具](./r08-002-mcp-ast-rewrite-tool.md)

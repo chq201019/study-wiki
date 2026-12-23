@@ -1,10 +1,6 @@
 ---
 category: software
-deepened_batch: SW-01
-deepened_from: software/algorithms/02-array-string.mdx
-deepened_in: 第2层R07
-description: C++ std::filesystem 原子替换的写入放大与空间回收/GC：面向 SW-01 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-SW-01-037）。
-round: R07
+description: C++ std::filesystem 原子替换的写入放大与空间回收/GC：面向 SW-01 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
 - Python 3.11 官方文档（os/io/mmap/struct/csv/json/hashlib）、pyserial 3.5、PyQt6 与 pytest 8 文档（核验日期 2026-12-17）
@@ -12,8 +8,6 @@ sources:
 - LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
 - ISO/IEC 14882:2020 C++ 标准（filesystem/fstream/span）、cppreference.com 与 Qt 6 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - software
 - sw-01
 - 存储文件系统OTA
@@ -31,83 +25,83 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-# 深化：C++ std::filesystem 原子替换：写入放大与空间回收/GC（坏块）
+# C++ std::filesystem 原子替换：写入放大与空间回收/GC（坏块）
 
-> 一句话结论：先固定 C++ std::filesystem 原子替换 的供电、时钟与接口，再谈 写入放大与空间回收/GC；R07-SW-01-037 给出配置、测量与回归步骤。
+> 一句话结论：先固定 C++ std::filesystem 原子替换的供电、时钟与接口，再谈写入放大与空间回收/GC；给出配置、测量与回归步骤。
 
-R07-SW-01-037 索引：write-amplification-gc；写入放大与空间回收/GC；坏块；C++ std::filesystem 原子替换；std::fstream::rdbuf；SPI_SR；std::ofstream::flush；std::fstream::seekp；SPI_MOSI；futex_wake；std::ios_base::failure；030338d05469；校验 f5022bdb087db6adfbf22883；指纹 ed4790f83beb9aaa548a3e1a。 0xf5022bdb087db6adfbf22883 0xed4790f83beb9aaa548a3e1a 0x030338d05469 0xf5022bdb087d030338。
+ 索引：write-amplification-gc；写入放大与空间回收/GC；坏块；C++ std::filesystem 原子替换；std::fstream::rdbuf；SPI_SR；std::ofstream::flush；std::fstream::seekp；SPI_MOSI；futex_wake；std::ios_base::failure；030338d05469；校验 f5022bdb087db6adfbf22883；指纹 ed4790f83beb9aaa548a3e1a。0xf5022bdb087db6adfbf22883 0xed4790f83beb9aaa548a3e1a 0x030338d05469 0xf5022bdb087d030338。
 
-## 知识点 1：写入放大与空间回收/GC落点：C++ std::filesystem 原子替换判定口径（R07-SW-01-037）
+## 知识点 1：写入放大与空间回收/GC落点：C++ std::filesystem 原子替换判定口径
 
-在 坏块 阶段处理 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC，R07-SW-01-037 建议先做最小读 ID 与擦写验证，再逐项接入文件系统与保护策略。按 R07-SW-01-037 的记录，C++ std::filesystem 原子替换 的 写入放大与空间回收/GC，把 C++ std::filesystem 原子替换 放进 存储/文件系统/OTA 的可靠性预算，所有读数保存原始 CSV 与截图。
+在坏块阶段处理 C++ std::filesystem 原子替换的写入放大与空间回收/GC，建议先做最小读 ID 与擦写验证，再逐项接入文件系统与保护策略。按的记录，C++ std::filesystem 原子替换的写入放大与空间回收/GC，把 C++ std::filesystem 原子替换放进存储/文件系统/OTA 的可靠性预算，所有读数保存原始 CSV 与截图。
 
-- 记录号：R07-SW-01-037；对象：C++ std::filesystem 原子替换（SW-01 / 文件系统与掉电一致性）。
-- 关键约束：std::filesystem::rename 同挂载点原子，temp_directory_path，space() 检查剩余空间，error_code 不抛异常。
+- 记录号：；对象：C++ std::filesystem 原子替换（SW-01 / 文件系统与掉电一致性）。
+- 关键约束：std::filesystem::rename 同挂载点原子，temp_directory_path，space 检查剩余空间，error_code 不抛异常。
 - 目标模式：坏块；主参考：C++20 文件系统封装与上位机/工具。
-- 核心判据：SPI_MOSI 波形、std::fstream::rdbuf 读回与 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 同时成立（R07-SW-01-037）。
+- 核心判据：SPI_MOSI 波形、std::fstream::rdbuf 读回与块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 同时成立。
 
-- R07-SW-01-037 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | C++ std::filesystem 原子替换（SW-01）：std::filesystem::rename 同挂载点原子，temp_directory_path，space() 检查剩余空间，error_code 不抛异常 |
+| F1 对象与型号 | C++ std::filesystem 原子替换（SW-01）：std::filesystem::rename 同挂载点原子，temp_directory_path，space 检查剩余空间，error_code 不抛异常 |
 | F2 关键条件 | 块 512 B×128 块，挂载 12 ms，fsync/commit 5.0 ms，掉电测试 500 次，CRC16 |
 | F3 寄存器/配置 | std::fstream::rdbuf 与 SPI_SR；接口调用 std::ofstream::flush / std::fstream::seekp |
 | F4 引脚/通道 | SPI_MOSI；中断/事件 futex_wake |
 | F5 异常与边界 | std::ios_base::failure；ENOSPC |
 | F6 公式/判据 | 容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 5.0 ms 得 0.10 MB/s |
-| F7 工具链/平台 | C++20 文件系统封装与上位机/工具；G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪；记录号 R07-SW-01-037 |
+| F7 工具链/平台 | C++20 文件系统封装与上位机/工具；G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；Python 3.11 官方文档；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：验收与来源：C++ std::filesystem 原子替换的写入放大与空间回收/GC（R07-SW-01-037）
+## 知识点 2：验收与来源：C++ std::filesystem 原子替换的写入放大与空间回收/GC
 
-R07-SW-01-037 处理 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 时，确认冷启动 100 次无失败，把失败用例与恢复时间附在报告后。对 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 做复盘，R07-SW-01-037 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
+ 处理 C++ std::filesystem 原子替换的写入放大与空间回收/GC 时，确认冷启动 100 次无失败，把失败用例与恢复时间附在报告后。对 C++ std::filesystem 原子替换的写入放大与空间回收/GC 做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
 
-- R07-SW-01-037 交付前逐项勾选：
-- [ ] 确认 C++ std::filesystem 原子替换 型号/修订版、C++20 文件系统封装与上位机/工具 工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）与记录号 R07-SW-01-037 已归档。
-- [ ] 核对 R07-SW-01-037 的 SPI_MOSI 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 C++ std::filesystem 原子替换型号/修订版、C++20 文件系统封装与上位机/工具工具链版本（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 SPI_MOSI 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 std::fstream::rdbuf 与 SPI_SR，确认 std::ofstream::flush 调用成功且无 std::ios_base::failure。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-01-037 的 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16。
-- [ ] 完成 坏块 边界测试：3.3 V 拉偏、满盘/断电与异常注入、ENOSPC 注入。
-- [ ] 保存 R07-SW-01-037 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16。
+- [ ] 完成坏块边界测试：3.3 V 拉偏、满盘/断电与异常注入、ENOSPC 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-SW-01-037 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-SW-01-037）：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；Python 3.11 官方文档；寄存器、引脚、存储参数均为面向 C++ std::filesystem 原子替换 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；Python 3.11 官方文档；寄存器、引脚、存储参数均为面向 C++ std::filesystem 原子替换的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：C++ std::filesystem 原子替换跨平台对照与选型（R07-SW-01-037）
+## 知识点 3：C++ std::filesystem 原子替换跨平台对照与选型
 
-对 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC，R07-SW-01-037 对比中断/DMA 驱动与轮询方案：前者吞吐高但并发复杂，后者简单但 CPU 占用高。R07-SW-01-037 处理 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 时，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。
+对 C++ std::filesystem 原子替换的写入放大与空间回收/GC，对比中断/DMA 驱动与轮询方案：前者吞吐高但并发复杂，后者简单但 CPU 占用高。处理 C++ std::filesystem 原子替换的写入放大与空间回收/GC 时，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。
 
-- R07-SW-01-037 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-SW-01-037） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C++20 文件系统封装与上位机/工具 + std::ofstream::flush + SPI_MOSI | G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 验证 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 |
+| 本页方案 | C++20 文件系统封装与上位机/工具 + std::ofstream::flush + SPI_MOSI | G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪验证块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | std::fstream::rdbuf、futex_wake 与 std::fstream::seekp 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-SW-01-037 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；Python 3.11 官方文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 回归 std::ofstream::flush 与 std::ios_base::failure。
+- 所引 ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现；Python 3.11 官方文档以 2026-12-17 核验；升级 SDK 或更换修订版后用块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 回归 std::ofstream::flush 与 std::ios_base::failure。
 
-- 兼容提醒（R07-SW-01-037）：核对 SPI_MOSI 复用、std::fstream::rdbuf/SPI_SR 位域与 futex_wake 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 SPI_MOSI 复用、std::fstream::rdbuf/SPI_SR 位域与 futex_wake 语义，升级后按同一组用例重跑。
 
-## 知识点 4：从std::fstream::rdbuf到std::ofstream::flush：C++ std::filesystem 原子替换配置（R07-SW-01-037）
+## 知识点 4：从std::fstream::rdbuf到std::ofstream::flush：C++ std::filesystem 原子替换配置
 
-C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 在 R07-SW-01-037 里，检查 SPI_MOSI 复用与 3.3 V 供电后接入介质，过程中不得跳过读回校验。R07-SW-01-037 面向 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC，按 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 写入 std::fstream::rdbuf 与 SPI_SR，将结果写入验收记录与归档。
+C++ std::filesystem 原子替换的写入放大与空间回收/GC 在里，检查 SPI_MOSI 复用与 3.3 V 供电后接入介质，过程中不得跳过读回校验。面向 C++ std::filesystem 原子替换的写入放大与空间回收/GC，按块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 写入 std::fstream::rdbuf 与 SPI_SR，将结果写入验收记录与归档。
 
-- 可复现步骤（R07-SW-01-037）：
-1. 确认 C++20 文件系统封装与上位机/工具 工具链（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）版本与目标型号，记录 R07-SW-01-037 的 SW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C++20 文件系统封装与上位机/工具工具链（G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪）版本与目标型号，记录的 SW-01 基线与 2026-12-17 资料版本。
 2. 核对 SPI_MOSI 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 std::fstream::rdbuf、SPI_SR，调用 std::ofstream::flush 并立即读回。
-4. 以 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 SPI_MOSI 波形或日志与 std::fstream::seekp 输出，按 R07-SW-01-037 记录 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16。
-5. 注入 std::ios_base::failure 对应异常，确认 futex_wake 计数、恢复动作与恢复时间符合本页故障树（R07-SW-01-037）。
+4. 以块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 SPI_MOSI 波形或日志与 std::fstream::seekp 输出，按记录块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16。
+5. 注入 std::ios_base::failure 对应异常，确认 futex_wake 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-SW-01-037，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```cpp
-// R07-SW-01-037 | C++ std::filesystem 原子替换 | 写入放大与空间回收/GC | 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16（C++20）
+//  | C++ std::filesystem 原子替换 | 写入放大与空间回收/GC | 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16（C++20）
 // 平台：C++20 文件系统封装与上位机/工具；工具链：G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪
 #include <atomic>
 #include <cstdint>
@@ -120,55 +114,55 @@ static std::atomic<std::uint32_t> event_count{0};
 int main() {
     // reg=std::fstream::rdbuf reg2=SPI_SR pin=SPI_MOSI irq=futex_wake；std::ofstream::flush / std::fstream::seekp
     const std::uint32_t pages = (static_cast<std::uint32_t>(64) * 1024u) / 512;
-    std::ofstream out("r07-R07-SW-01-037.bin", std::ios::binary | std::ios::trunc);
+    std::ofstream out("r07-.bin", std::ios::binary | std::ios::trunc);
     out.write(reinterpret_cast<const char*>(&pages), sizeof(pages));
     out.flush();
     if (!out) {
-        std::cerr << "R07-SW-01-037 std::ios_base::failure / ENOSPC" << std::endl;
+        std::cerr << " std::ios_base::failure / ENOSPC" << std::endl;
         return 1;
     }
     event_count.fetch_add(1);
-    std::cout << "R07-SW-01-037 pages=" << pages << " block=512" << std::endl; // SPI_MOSI
+    std::cout << " pages=" << pages << " block=512" << std::endl; // SPI_MOSI
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R07-SW-01-037，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-SW-01-037 台架/跟踪检查：C++ std::filesystem 原子替换 / 写入放大与空间回收/GC
+#  台架/跟踪检查：C++ std::filesystem 原子替换 / 写入放大与空间回收/GC
 # 期望：块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16；std::fstream::rdbuf 读回与写入一致，SPI_MOSI 波形/电平正常
 # 若失败：先查 SPI_SR 状态位、std::ios_base::failure 与 ENOSPC，再记录 块 512 B×128 块，挂载 12 ms，fsync/commit 5.0 ms，掉电测试 500 次，CRC16
-echo "case=R07-SW-01-037 batch=SW-01 topic=filesystem pin=SPI_MOSI irq=futex_wake tool=G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪"
+echo "case= batch=SW-01 topic=filesystem pin=SPI_MOSI irq=futex_wake tool=G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪"
 ```
 
 
-> 复盘 R07-SW-01-037：C++ std::filesystem 原子替换 在 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 下偶发失败，错误 std::ios_base::failure；日志对齐定位到 SPI_SR 状态位未清，清理后重试 1 s 恢复。
+> 复盘：C++ std::filesystem 原子替换在块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 下偶发失败，错误 std::ios_base::failure；日志对齐定位到 SPI_SR 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 5：C++ std::filesystem 原子替换故障树与写入放大与空间回收/GC错误码（R07-SW-01-037）
+## 知识点 5：C++ std::filesystem 原子替换故障树与写入放大与空间回收/GC错误码
 
-对 C++ std::filesystem 原子替换 做边界注入，R07-SW-01-037 覆盖断线、满载、错配置、掉电与 futex_wake 抢占，记录检测时间与恢复动作。R07-SW-01-037 处理 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 时，先量 3.3 V 供电、共地与 SPI_MOSI 电平，恢复后按同一组用例回归。
+对 C++ std::filesystem 原子替换做边界注入，覆盖断线、满载、错配置、掉电与 futex_wake 抢占，记录检测时间与恢复动作。处理 C++ std::filesystem 原子替换的写入放大与空间回收/GC 时，先量 3.3 V 供电、共地与 SPI_MOSI 电平，恢复后按同一组用例回归。
 
-- R07-SW-01-037 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-SW-01-037） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | SPI_MOSI 复用、供电未起、std::fstream::rdbuf 未使能 | 读回 std::fstream::rdbuf 与 SPI_SR，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | std::ios_base::failure | 页边界/写保护/超时配置或介质错误 | 查 futex_wake 事件计数、SPI_MOSI 波形与 std::ofstream::flush 返回值 | 修正配置、擦除对齐或超时 |
-| ENOSPC | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| ENOSPC | 空间不足/校验失败/负载过高 | 记录块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-SW-01-037 的边界测试覆盖 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与 std::ios_base::failure / ENOSPC，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 与 std::ios_base::failure / ENOSPC，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-SW-01-037）：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 std::ios_base::failure 与 ENOSPC；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 std::ios_base::failure 与 ENOSPC；修复前后写回复盘表。
 
-## 知识点 6：C++ std::filesystem 原子替换的写入放大与空间回收/GC实测与复核（R07-SW-01-037）
+## 知识点 6：C++ std::filesystem 原子替换的写入放大与空间回收/GC实测与复核
 
-对 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC，R07-SW-01-037，同时记录 SPI_MOSI 波形与 std::fstream::rdbuf 读回，确保第二个人能按记录复现。针对 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC，R07-SW-01-037 建议保存失败现场的波形与日志，因为成功路径常掩盖掉电边界条件。
+对 C++ std::filesystem 原子替换的写入放大与空间回收/GC，同时记录 SPI_MOSI 波形与 std::fstream::rdbuf 读回，确保第二个人能按记录复现。针对 C++ std::filesystem 原子替换的写入放大与空间回收/GC，建议保存失败现场的波形与日志，因为成功路径常掩盖掉电边界条件。
 
-- R07-SW-01-037 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-SW-01-037） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 512 B×128 | 容量 0.06 MB，挂载 12 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 5.0 ms | CRC16 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -176,47 +170,51 @@ echo "case=R07-SW-01-037 batch=SW-01 topic=filesystem pin=SPI_MOSI irq=futex_wak
 | 空间与 GC | 128 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | std::ios_base::failure | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-SW-01-037 的数值口径为 calculated，在 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪 复核；超差时按故障树核对 SPI_MOSI 与 SPI_SR。
+- 的数值口径为 calculated，在块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 条件下用 G++ 14/Clang 18 + CMake + Qt 6 + 逻辑分析仪复核；超差时按故障树核对 SPI_MOSI 与 SPI_SR。
 
-## 知识点 7：从std::fstream::rdbuf看C++ std::filesystem 原子替换的写入放大与空间回收/GC（R07-SW-01-037）
+## 知识点 7：从std::fstream::rdbuf看C++ std::filesystem 原子替换的写入放大与空间回收/GC
 
-R07-SW-01-037 处理 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 时，结合 容量 0.06 MB、fsync 5.0 ms、掉电 500 次 理解介质行为，这样能解释 std::ios_base::failure 的出现条件。从 std::fstream::rdbuf 位域看，R07-SW-01-037 将 C++ std::filesystem 原子替换 的 写入放大与空间回收/GC 归因于接口模式、块保护位与 SPI_SR 使能位三项。
+ 处理 C++ std::filesystem 原子替换的写入放大与空间回收/GC 时，结合容量 0.06 MB、fsync 5.0 ms、掉电 500 次理解介质行为，这样能解释 std::ios_base::failure 的出现条件。从 std::fstream::rdbuf 位域看，将 C++ std::filesystem 原子替换的写入放大与空间回收/GC 归因于接口模式、块保护位与 SPI_SR 使能位三项。
 
-- 平台事实（R07-SW-01-037）：C++20 std::filesystem::rename 同挂载点原子替换，std::ofstream flush 后仍应 fsync 才保证掉电落盘。
-- 对象与接口（R07-SW-01-037）：C++ std::filesystem 原子替换 须同时核对 SPI_MOSI、std::fstream::rdbuf 与 SPI_SR 的读回条件。
-- 公式展开（R07-SW-01-037）：容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 5.0 ms 得 0.10 MB/s。
+- 平台事实：C++20 std::filesystem::rename 同挂载点原子替换，std::ofstream flush 后仍应 fsync 才保证掉电落盘。
+- 对象与接口：C++ std::filesystem 原子替换须同时核对 SPI_MOSI、std::fstream::rdbuf 与 SPI_SR 的读回条件。
+- 公式展开：容量=512×128/1048576.00 MB；元数据开销 5%≈0.00 MB；掉电一致性 500 次 0 损坏；fsync 每次 5.0 ms 得 0.10 MB/s。
 
-- R07-SW-01-037 的公式口径按 块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按块 512 B、挂载 12 ms、fsync 5.0 ms、掉电 500 次、CRC16 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-SW-01-037 的平台参数速查（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
+- 的平台参数速查（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-SW-01-037） | C++20 文件系统封装与上位机/工具 · 文件系统与掉电一致性 |
+| 平台参数速查 | C++20 文件系统封装与上位机/工具 · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | std::fstream::rdbuf、std::filesystem::path、SPI_SR、FLASH_CR |
 | 接口调用 | std::filesystem::rename、std::ofstream::flush、std::ofstream::write、std::fstream::seekp |
 | 引脚/通道 | SPI_CS、SPI_MOSI、SPI_SCK |
 | 中断/事件 | std::thread、futex_wake、timerfd |
 | 错误/边界 | std::filesystem::filesystem_error、std::ios_base::failure、ENOSPC |
-| 平台事实 | C++20 std::filesystem::rename 同挂载点原子替换，std::ofstream flush 后仍应 fsync 才保证掉电落盘。；Qt/PyQt 上位机配置导出 JSON 64 项加 CRC32，写设备 EEPROM 双槽 A/B 校验后提交。 |
-| 关键数值 | 容量与块 块 512 B×128，容量 0.06 MB；挂载与同步 挂载 12 ms，fsync/commit 5.0 ms，CRC16；掉电测试 随机掉电 500 次 |
+| 平台事实 | C++20 std::filesystem::rename 同挂载点原子替换，std::ofstream flush 后仍应 fsync 才保证掉电落盘。；Qt/PyQt 上位机配置导出 JSON 64 项加 CRC32，写设备 EEPROM 双槽 A/B 校验后提交。|
+| 关键数值 | 容量与块块 512 B×128，容量 0.06 MB；挂载与同步挂载 12 ms，fsync/commit 5.0 ms，CRC16；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 C++ std::filesystem 原子替换 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 C++ std::filesystem 原子替换数据手册为准 |
 
-- R07-SW-01-037 的核对基线（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
+- 的核对基线（C++20 文件系统封装与上位机/工具，2026-12-17 资料口径）：
 
-| 基线项（R07-SW-01-037） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 512 B×128，容量 0.06 MB |
 | 挂载与同步 | 挂载 12 ms，fsync/commit 5.0 ms，CRC16 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±5% |
 
-## 交叉链接（R07-SW-01-037）
+## 交叉链接
 
-> 以下链接把 R07-SW-01-037 中的 C++ std::filesystem 原子替换 与 写入放大与空间回收/GC 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 C++ std::filesystem 原子替换与写入放大与空间回收/GC 放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [测试策略与分层](/docs/hardware/linux/testing-strategy)（硬件开发 · HW-06）
 - [Rust 路线 Cargo 与工具链：验收标准与自测（坏块）](/docs/course/r07-cr06-rust-storage-roadmap/048-spi-flash-09-15-storage-acceptance-check)（课程路线 · CR-06）
 - [ESP32-C3 OTA 与回滚：MCUboot/Bootloader 与回滚（压测）](/docs/chips/r07-ch02-esp-storage/002-ota-04-09-mcuboot-rollback-map)（芯片专栏 · CH-02）
-- 原页互链：[数组与字符串：连续内存的代价与红利](/docs/software/algorithms/02-array-string)（同栏目基础页，R07 独立深化对应原页）
+- 原页互链：[数组与字符串：连续内存的代价与红利](/docs/software/algorithms/02-array-string)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[Python 固件打包与签名工具：镜像制作与烧录/日志读取（清单）](./r07-deepen-sw-01-036.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Python 文件/CSV/JSON 落盘：上位机/串口/USB DFU 升级工具（双分区](./r07-deepen-sw-01-038.md)

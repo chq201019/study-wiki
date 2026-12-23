@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式 HAL mock、HIL 与协议测试·假时钟 的 AI 生成测试审查与失败修复——跳过算通过"
-description: "嵌入式 HAL mock、HIL 与协议测试·假时钟 的测试审查与失败修复（跳过算通过）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+title: "深化：嵌入式 HAL mock、HIL 与协议测试·假时钟的 AI 生成测试审查与失败修复——跳过算通过"
+description: "嵌入式 HAL mock、HIL 与协议测试·假时钟的测试审查与失败修复（跳过算通过）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-093-d06-data-fake-clock.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "pytest --embedded-services esp,idf --target esp32s3 -q"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·假时钟 的 AI 生成测试审查与失败修复——跳过算通过
+# 嵌入式 HAL mock、HIL 与协议测试·假时钟的 AI 生成测试审查与失败修复——跳过算通过
 
-样例 kxrp32：超时 449 ms，偏移 0x86B0，接口 DMA，总线 I2C，时钟 217 MHz。 验收 kxrp32：电流 230 mA；掩码 0xE406；重试 7 次；总线 GPIO；主题 嵌入式 HAL mock、HIL 与协议测试·假时钟 的测试审查与失败修复跳过算通过。 基线 kxrp32：重试 8 次、阈值 88 %、功率 358 mW、步长 32 KB、电压 2.3 V。
+样例 kxrp32：超时 449 ms，偏移 0x86B0，接口 DMA，总线 I2C，时钟 217 MHz。验收 kxrp32：电流 230 mA；掩码 0xE406；重试 7 次；总线 GPIO；主题嵌入式 HAL mock、HIL 与协议测试·假时钟的测试审查与失败修复跳过算通过。基线 kxrp32：重试 8 次、阈值 88 %、功率 358 mW、步长 32 KB、电压 2.3 V。
 
 ## 适用范围与核验口径（zprcai）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 kxrp32：功率 439 mW、总线 I2C、偏移 0x5E16、超时 187 ms。 记录 kxrp32：掩码 0x2B7D；频率 392 kHz；超时 47 ms；温度 77 °C；偏移 0xC4AE。 对照 kxrp32：偏移 0xE578，接口 I2C，样本 35 份，校验 0x298A，电流 70 mA。
+配置 kxrp32：功率 439 mW、总线 I2C、偏移 0x5E16、超时 187 ms。记录 kxrp32：掩码 0x2B7D；频率 392 kHz；超时 47 ms；温度 77 °C；偏移 0xC4AE。对照 kxrp32：偏移 0xE578，接口 I2C，样本 35 份，校验 0x298A，电流 70 mA。
 
 ## 核心要点（8 条）（zprcai）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-093） |
 | `pytest -q -k fake_clock --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-093） |
 
-验收 kxrp32：超时 74 ms；总线 I2C；样本 58 组；掩码 0x580A；频率 787 kHz。 示例 kxrp32：时钟 55 MHz；电压 3.6 V；样本 23 份；偏移 0x9A0D；接口 UART。 记录 kxrp32：总线 SPI，时钟 30 MHz，偏移 0x5E16，频率 155 kHz，步长 38 B。
+验收 kxrp32：超时 74 ms；总线 I2C；样本 58 组；掩码 0x580A；频率 787 kHz。示例 kxrp32：时钟 55 MHz；电压 3.6 V；样本 23 份；偏移 0x9A0D；接口 UART。记录 kxrp32：总线 SPI，时钟 30 MHz，偏移 0x5E16，频率 155 kHz，步长 38 B。
 
 ```python
 # AI 生成测试审查与修复（假时钟，问题：跳过算通过）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=80%, record=D06-deepen-093"
 
 ## 可核验事实清单（10 条）（zprcai）
 
-- **事实 1：** 记录 D06-deepen-093：假时钟 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --embedded-services esp,idf --target esp32s3 -q`（0x0F1D / 164 ms / 2.6 V / I2C / E0126 / 核验日期：2026-12-17）（D06-deepen-093）
+- **事实 1：** 记录 D06-deepen-093：假时钟使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --embedded-services esp,idf --target esp32s3 -q`（0x0F1D / 164 ms / 2.6 V / I2C / E0126 / 核验日期：2026-12-17）（D06-deepen-093）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「假时钟」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0CAA / 177 ms / 2.7 V / I2C / E0129 / 核验日期：2026-12-17）（D06-deepen-093）
 - **事实 3：** 失败模式：AI 生成测试出现「跳过算通过」：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x00AF / 190 ms / 2.8 V / SPI / E0132 / 核验日期：2026-12-17）（D06-deepen-093）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x062F / 203 ms / 2.9 V / SPI / E0135 / 核验日期：2026-12-17）（D06-deepen-093）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=80%, record=D06-deepen-093"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005054 / 56 MHz / 94 ms / 3.2 V / 77% / 148 KB / R06-D06 / E0362 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005054 / 56 MHz / 94 ms / 3.2 V / 77% / 148 KB / E0362 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zprcai）
 
-口径 kxrp32：功率 468 mW，频率 543 kHz，掩码 0x5598，重试 1 次，电流 99 mA，样本 55 组。 记录 kxrp32：时钟 91 MHz；校验 0xECE5；电流 788 mA；功率 144 mW；掩码 0x50F6；样本 37 组。 复核 kxrp32：时钟 203 MHz、步长 41 B、功率 760 mW、接口 I2C、电流 835 mA；命令 pytest --embedded-services esp,idf --target esp32s。
+口径 kxrp32：功率 468 mW，频率 543 kHz，掩码 0x5598，重试 1 次，电流 99 mA，样本 55 组。记录 kxrp32：时钟 91 MHz；校验 0xECE5；电流 788 mA；功率 144 mW；掩码 0x50F6；样本 37 组。复核 kxrp32：时钟 203 MHz、步长 41 B、功率 760 mW、接口 I2C、电流 835 mA；命令 pytest --embedded-services esp,idf --target esp32s。
 
-归档 kxrp32：校验 0xE7B2、总线 DMA、偏移 0x5E16、功率 850 mW。 归档 kxrp32：掩码 0x2B7D，时钟 223 MHz，超时 439 ms，校验 0x298A。 配置 kxrp32：电流 83 mA，接口 DMA，掩码 0x5598，样本 92 组，功率 354 mW，电压 2.7 V。
+归档 kxrp32：校验 0xE7B2、总线 DMA、偏移 0x5E16、功率 850 mW。归档 kxrp32：掩码 0x2B7D，时钟 223 MHz，超时 439 ms，校验 0x298A。配置 kxrp32：电流 83 mA，接口 DMA，掩码 0x5598，样本 92 组，功率 354 mW，电压 2.7 V。
 
-口径 kxrp32：偏移 0xE578；功率 331 mW；样本 92 组；重试 1 次；电流 844 mA；步长 19 KB。 样例 kxrp32：接口 PWM；超时 531 ms；校验 0xF290；重试 6 次。 记录 kxrp32：校验 0xE7B2，超时 512 ms，掩码 0x5598，重试 7 轮，频率 725 kHz。 对照 kxrp32：总线 UART；重试 4 次；接口 PWM；功率 401 mW。 核对 kxrp32：时钟 227 MHz；超时 475 ms；重试 8 次；步长 51 B；电流 738 mA。
+口径 kxrp32：偏移 0xE578；功率 331 mW；样本 92 组；重试 1 次；电流 844 mA；步长 19 KB。样例 kxrp32：接口 PWM；超时 531 ms；校验 0xF290；重试 6 次。记录 kxrp32：校验 0xE7B2，超时 512 ms，掩码 0x5598，重试 7 轮，频率 725 kHz。对照 kxrp32：总线 UART；重试 4 次；接口 PWM；功率 401 mW。核对 kxrp32：时钟 227 MHz；超时 475 ms；重试 8 次；步长 51 B；电流 738 mA。
 
 ## 关联阅读（zprcai）
 
-- R06 基础页：[r06-093-d06-data-fake-clock.md](r06-093-d06-data-fake-clock.md)
-- 同模块 R06 关联页（D06-new-058）：[r06-058-d06-property-monotonic-clock.md](r06-058-d06-property-monotonic-clock.md)
+- 基础页：[r06-093-d06-data-fake-clock.md](r06-093-d06-data-fake-clock.md)
+- 同模块关联页（D06-new-058）：[r06-058-d06-property-monotonic-clock.md](r06-058-d06-property-monotonic-clock.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zprcai）
 
-口径 kxrp32：功率 490 mW，电压 2.5 V，掩码 0x5598，偏移 0x9A0D。 核对 kxrp32：电压 2.0 V，步长 7 B，样本 103 条，温度 68 °C，校验 0x7C5D。 样例 kxrp32：阈值 67 %，样本 82 条，时钟 49 MHz，重试 6 次，接口 UART。 验收 kxrp32：校验 0xE7B2、总线 UART、电流 491 mA、接口 UART、超时 258 ms。 提醒 kxrp32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·假时钟 的测试审查与失败修复跳过算」记录不符以官方最新页面为准。 核对 kxrp32：记录 D06-deepen-093 的主题为「嵌入式 HAL mock、HIL 与协议测试·假时钟 的测试审查与失败修复跳过算」，命令 pytest --embedded-services esp,idf --target esp32s3 -q 的退出码与原始输出需一并归档。
+口径 kxrp32：功率 490 mW，电压 2.5 V，掩码 0x5598，偏移 0x9A0D。核对 kxrp32：电压 2.0 V，步长 7 B，样本 103 条，温度 68 °C，校验 0x7C5D。样例 kxrp32：阈值 67 %，样本 82 条，时钟 49 MHz，重试 6 次，接口 UART。验收 kxrp32：校验 0xE7B2、总线 UART、电流 491 mA、接口 UART、超时 258 ms。提醒 kxrp32：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·假时钟的测试审查与失败修复跳过算」记录不符以官方最新页面为准。核对 kxrp32：记录 D06-deepen-093 的主题为「嵌入式 HAL mock、HIL 与协议测试·假时钟的测试审查与失败修复跳过算」，命令 pytest --embedded-services esp,idf --target esp32s3 -q 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·夹具清理的 AI 生成测试审查与失败修复](./r06-deepen-092-d06-data-fixture-teardown.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的 AI 生成测](./r06-deepen-094-d06-data-fake-gpio.md)

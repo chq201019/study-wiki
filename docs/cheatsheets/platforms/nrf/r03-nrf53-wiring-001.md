@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 模块接线速查表：CAN 隔离收发器与隔离电源接线（nRF5340-DK · R03-001）"
-description: "nRF5340 模块接线速查表：CAN 隔离收发器与隔离电源接线；适用 nRF5340-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF5340 模块接线速查表：CAN 隔离收发器与隔离电源接线（nRF5340-DK）"
+description: "nRF5340 模块接线速查表：CAN 隔离收发器与隔离电源接线；适用 nRF5340-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
   - "series/nrf53"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
 series: "nrf53"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 模块接线速查表：CAN 隔离收发器与隔离电源接线（nRF5340-DK · R03-001）
+# nRF5340 模块接线速查表：CAN 隔离收发器与隔离电源接线（nRF5340-DK）
 
-> **适用型号/版本**：nRF5340（代表：nRF5340-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：nRF5340（代表：nRF5340-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 5. **CAN 隔离收发器与隔离电源接线｜电平转换与保护**：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（典型 3.0/3.3 V）；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **CAN 隔离收发器与隔离电源接线｜四类总线接线交叉查验**：同页还需查验 I2C：P0.25–P0.29（TWIM/SPI/PWM 常用）；SPI：WS2812 灯带（PWM 驱动或 SPI）；UART：P0.20 TX / P0.22 RX（DK 扩展口按板级）；以免同一排针/跳帽并且占用或电平冲突。
 7. **CAN 隔离收发器与隔离电源接线｜典型模块接线示例**：旋转编码器 EC11（P0.28/P0.29 + GPIOTE）、PWM 调光 LED（TIMER + GPIOTE，P0.28）、舵机 SG90（TIMER + GPIOTE，50 Hz）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **CAN 隔离收发器与隔离电源接线｜驱动设置与软件配合**：mcp2515_send_message()（外置驱动） 与 RXB0CTRL 配合设置引脚方向/开漏/上下拉/波特率/模式；INT 引脚未设置 GPIOTE 中断导致丢帧 出现时先断线量电平，再查寄存器与日志。
+8. **CAN 隔离收发器与隔离电源接线｜驱动设置与软件配合**：mcp2515_send_message（外置驱动） 与 RXB0CTRL 配合设置引脚方向/开漏/上下拉/波特率/模式；INT 引脚未设置 GPIOTE 中断导致丢帧出现时先断线量电平，再查寄存器与日志。
 9. **CAN 隔离收发器与隔离电源接线｜时钟/终端/走线约束**：外置 MCP2515 由应用核 SPIM 驱动（8 MHz 晶振，3.3V 供电），INT 接应用核 GPIOTE/DPPIC 事件；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **CAN 隔离收发器与隔离电源接线｜多模块冲突规划**：并使用 无源蜂鸣器（TIMER PWM） 与 WS2812 灯带（PWM 驱动或 SPI） 时列出各自占用引脚/地址/片选/总线实例；查验 CANINTF 冲突并分配独立 CS/中断/电源使能。
+10. **CAN 隔离收发器与隔离电源接线｜多模块冲突规划**：并使用无源蜂鸣器（TIMER PWM） 与 WS2812 灯带（PWM 驱动或 SPI） 时列出各自占用引脚/地址/片选/总线实例；查验 CANINTF 冲突并分配独立 CS/中断/电源使能。
 11. **CAN 隔离收发器与隔离电源接线｜测量、抓包与复用复核**：用 west build -b nrf5340dk/nrf5340/cpuapp -p 核实设置，用示波器/逻辑分析仪看 P0.25–P0.29（TWIM/SPI/PWM 常用） 波形；迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN 隔离收发器与隔离电源接线｜来源与核验边界**：核验日期 2026-12-16；依据 Nordic nRF5340 DK Hardware Guide（P0–P1 排针映射） 与 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出绝对最大额定值的接法禁止运用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF5340 · R03-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF5340 · 
  * 主题: CAN 隔离收发器与隔离电源接线 | 适用: nRF5340-DK | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -81,7 +79,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-处理 nRF5340（nRF5340-DK）的「CAN 隔离收发器与隔离电源接线」时，把 WS2812 灯带（PWM 驱动或 SPI） 作为入口、DK 扩展口 SPIM 引脚外接 MCP2515 + INT 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF5340（nRF5340-DK）的「CAN 隔离收发器与隔离电源接线」时，把 WS2812 灯带（PWM 驱动或 SPI） 作为入口、DK 扩展口 SPIM 引脚外接 MCP2515 + INT 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_mcp2515_cfg(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 隔离收发器与隔离电源接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（nRF5340-DK）：围绕「CAN 隔离收发器与隔离电源接线」在 WS2812 灯带（PWM 驱动或 SPI） 上搭建最小复验，记录 `west build -b nrf5340dk/nrf5340/cpunet -p` 的输出，并复核 `RXB0CTRL` 的读回值。
-- 任务 B：以 DK 扩展口 SPIM 引脚外接 MCP2515 + INT 作交叉排查，对照 `CANINTF` 与 `WS2812 灯带（PWM 驱动或 SPI）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 DK 扩展口 SPIM 引脚外接 MCP2515 + INT 作交叉排查，对照 `CANINTF` 与 `WS2812 灯带（PWM 驱动或 SPI）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPIM 时钟/CS/供电或晶振异常）」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF5340-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 nRF5340-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | nRF5340 | nRF5340-DK
+#  复核命令单 | nRF5340 | nRF5340-DK
 # 主题: CAN 隔离收发器与隔离电源接线 | 总线: CAN | 焦点: WS2812 灯带（PWM 驱动或 SPI）
 nrfutil device list
 west build -t menuconfig
 west --version
 west build -b nrf5340dk/nrf5340/cpuapp -p
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（PWM 驱动或 SPI）；DK 扩展口 SPIM 引脚外接 MCP2515 + INT | WS2812 灯带（PWM 驱动或 SPI） / DK 扩展口 SPIM 引脚外接 MCP2515 + INT 复用与电平核对 | R03-001-P593 |
-| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x67；按 nRF5340 Product Specification v1.8 读回 | R03-001-R666 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T547 |
-| 错误注入与恢复 | INT 引脚未配置 GPIOTE 中断导致丢帧 | 轮询超时 42 ms；清标志后重试并记录波形 | R03-001-E930 |
-| 复核命令与证据 | `nrfjprog --ids` | nRF5340-DK；保留日志/抓包/寄存器读回 | R03-001-C900 |
+| 本页引脚组合 | WS2812 灯带（PWM 驱动或 SPI）；DK 扩展口 SPIM 引脚外接 MCP2515 + INT | WS2812 灯带（PWM 驱动或 SPI） / DK 扩展口 SPIM 引脚外接 MCP2515 + INT 复用与电平核对 | |
+| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x67；按 nRF5340 Product Specification v1.8 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未配置 GPIOTE 中断导致丢帧 | 轮询超时 42 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | nRF5340-DK；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：WS2812 灯带（PWM 驱动或 SPI） → RXB0CTRL → INT 引脚未设置 GPIOTE 中断导致丢帧 → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-nrf53-can-0076；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x454 DLC=4 B7 9F CC B6 FA` | CAN 2.0B 收发抓包比对 | R03-001-V814 |
-| V2 | `ID 0x225 DLC=3 C0 E5 76 5E 98` | CAN 2.0B 收发抓包比对 | R03-001-V179 |
-| V3 | `ID 0x55F DLC=3 CD 9C E8 3E 44` | CAN 2.0B 收发抓包比对 | R03-001-V863 |
-| V4 | `ID 0x493 DLC=7 43 B1 8D C7 3C` | CAN 2.0B 收发抓包比对 | R03-001-V896 |
-| V5 | `ID 0x56A DLC=8 E7 6A 76 BD 75` | CAN 2.0B 收发抓包比对 | R03-001-V644 |
-| V6 | `ID 0x7F4 DLC=5 9F DE CE EE C8` | CAN 2.0B 收发抓包比对 | R03-001-V017 |
-| V7 | `ID 0x7FC DLC=8 8E AF 9A B3 8A` | CAN 2.0B 收发抓包比对 | R03-001-V159 |
-| V8 | `ID 0x7A4 DLC=4 C8 43 D0 12 3E` | CAN 2.0B 收发抓包比对 | R03-001-V205 |
+| V1 | `ID 0x454 DLC=4 B7 9F CC B6 FA` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x225 DLC=3 C0 E5 76 5E 98` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x55F DLC=3 CD 9C E8 3E 44` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x493 DLC=7 43 B1 8D C7 3C` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x56A DLC=8 E7 6A 76 BD 75` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x7F4 DLC=5 9F DE CE EE C8` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x7FC DLC=8 8E AF 9A B3 8A` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x7A4 DLC=4 C8 43 D0 12 3E` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x67; SPEED=300000; BITRATE=375k; SAMPLE=83; TIMEOUT_MS=42
-echo 'R03-001 can nrf53 666776'
+echo ' can nrf53 666776'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-001 can nrf53 666776'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-nrf53-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-nrf53-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-nrf53-wiring-002.md)
+- [上一轮同类速查表](./r02-nrf53-wiring-001.md)
+
+---
+
+**上一篇**：[nRF5340 工具链命令速查表：SPI SDK 主机初始化与传输命令（nRF5340 Dong](./r03-nrf53-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 模块接线速查表：CAN 逻辑分析仪/分析仪抓包接线（nRF5340 Audio](./r03-nrf53-wiring-002.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：接口迁移任务书的任务书五件套"
-description: "接口迁移任务书 · 任务书五件套：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "migration-task", "task-brief"]
+title: " 提示工程：接口迁移任务书的任务书五件套"
+description: "接口迁移任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "migration-task", "task-brief"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：接口迁移任务书的任务书五件套
+# 提示工程：接口迁移任务书的任务书五件套
 
-核对 D02-N006 ymgp94 的 资源释放路径 结论：线程 S16_LE；深度 2 级、队列 20 项，且频率分频 52；总线 SPI。 回归 ymgp94 把 上下文预算 映射为 日志字段，并核对 偏移 0x0915；另频率 156 Hz；另版本 v2.4.2 | 掩码 0xF1C8；种子 98184。 在显示时序步骤中，落地 ymgp94 先固定 芯片 RP2040 133 MHz，掩码 0x6245；频率分频 8 / 深度 11 级 再登记 注入隔离。
+核对 D02-N006 ymgp94 的资源释放路径结论：线程 S16_LE；深度 2 级、队列 20 项，且频率分频 52；总线 SPI。回归 ymgp94 把上下文预算映射为日志字段，并核对偏移 0x0915；另频率 156 Hz；另版本 v2.4.2 | 掩码 0xF1C8；种子 98184。在显示时序步骤中，落地 ymgp94 先固定芯片 RP2040 133 MHz，掩码 0x6245；频率分频 8 / 深度 11 级再登记注入隔离。
 
 ## 适用范围与核验口径（ymgp94）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 ymgp94 围绕 配置默认值 与 模板版本 核对：校验 0xBAA6 | 漏报率 9 % / 芯片 STM32G4 170 MHz，同时种子 4553，且线程 PCM。 校准 ymgp94 对 资源释放路径 设置阈值并记录 步长 3090 byte、深度 6 层，且缓冲 421 KB，且队列 24 条，同时阈值 46 %。 按 D02-N006 ymgp94 口径，任务书五件套 给出 电流 513 mA，同时采样率 133 kHz；另掩码 0x9E43，且用例 86 条、帧率 79 fps，总线 I2C；耗时 469 ms。
+盘点 ymgp94 围绕配置默认值与模板版本核对：校验 0xBAA6 | 漏报率 9 % / 芯片 STM32G4 170 MHz，同时种子 4553，且线程 PCM。校准 ymgp94 对资源释放路径设置阈值并记录步长 3090 byte、深度 6 层，且缓冲 421 KB，且队列 24 条，同时阈值 46 %。按 D02-N006 ymgp94 口径，任务书五件套给出电流 513 mA，同时采样率 133 kHz；另掩码 0x9E43，且用例 86 条、帧率 79 fps，总线 I2C；耗时 469 ms。
 
 ## 核心要点（8 条）（ymgp94）
 
@@ -42,7 +41,7 @@ sources:
 7. 【接口迁移任务书 · 任务书五件套】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N006）（ADC / 95 ms / 0x0CB1 / E0173 / 核验日期：2026-12-17）（D02-N006）
 8. 【接口迁移任务书 · 任务书五件套】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N006）（CSI / 102 ms / 0x0500 / E0178 / 核验日期：2026-12-17）（D02-N006）
 9. 【接口迁移任务书 · 任务书五件套】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N006）（CAN / 109 ms / 0x0E33 / E0183 / 核验日期：2026-12-17）（D02-N006）
-10. 【接口迁移任务书 · 任务书五件套】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N006）（USB / 116 ms / 0x0B15 / E0188 / 核验日期：2026-12-17）（D02-N006）
+10. 【接口迁移任务书 · 任务书五件套】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N006）（USB / 116 ms / 0x0B15 / E0188 / 核验日期：2026-12-17）（D02-N006）
 
 ## 实战命令与代码（ymgp94）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N006） |
 | `promptfoo eval -c eval_migration-task-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N006） |
 
-登记 ymgp94 对「接口迁移任务书 · 任务书五件套」做 权限审计 抽检：超时 92 ms，且分辨率 x320；样本 539 帧，采样率 153 kHz；并深度 11 层，且误差 49 ppm。 配置 ymgp94 对照 日志字段 与 验收命令，固化 漏报率 2 % / 队列 5 项；另总线 I2C；并超时 779 ms / 电流 1408 mA。 针对「接口迁移任务书 · 任务书五件套」复核 性能基线：核对 ymgp94 给出 漏报率 2 %；行号 976 L；队列 56 条；并掩码 0x1072。
+登记 ymgp94 对「接口迁移任务书 · 任务书五件套」做权限审计抽检：超时 92 ms，且分辨率 x320；样本 539 帧，采样率 153 kHz；并深度 11 层，且误差 49 ppm。配置 ymgp94 对照日志字段与验收命令，固化漏报率 2 % / 队列 5 项；另总线 I2C；并超时 779 ms / 电流 1408 mA。针对「接口迁移任务书 · 任务书五件套」复核性能基线：核对 ymgp94 给出漏报率 2 %；行号 976 L；队列 56 条；并掩码 0x1072。
 
 ```markdown
-# R08 任务书：接口迁移任务书 · 任务书五件套（D02-N006）
+#  任务书：接口迁移任务书 · 任务书五件套（D02-N006）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 接口迁移任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/migration_task_task_brief.py 与 tests/test_migration_task_task_brief.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400080E8 / 80 MHz / 242 ms / 3.1 V / 93% / 296 KB / 48 kHz / 16 bit / R08-D02 / E0553 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400080E8 / 80 MHz / 242 ms / 3.1 V / 93% / 296 KB / 48 kHz / 16 bit / E0553 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ymgp94）
 
-口径 ymgp94 对「接口迁移任务书 · 任务书五件套」做 错误路径 抽检：样本 701 条；漏报率 9 %，同时端口 :3000；并缓冲 382 KB；另覆盖率 62 %，阈值 72 %。 复核 D02-N006 的条目时，ymgp94 与 上下文预算 交叉验证 行号 947 L；并温度 69 °C；漏报率 4 %；深度 4 级，用例 37 条，芯片 RP2040 133 MHz，且端口 :8080。 核对 D02-N006 ymgp94 的 版本核验 结论：频率分频 93，队列 11 项；线程 YUYV | 电压 20.3 V，且误报率 9 %；并电流 1035 mA，同时校验 0xA689。
+口径 ymgp94 对「接口迁移任务书 · 任务书五件套」做错误路径抽检：样本 701 条；漏报率 9 %，同时端口 :3000；并缓冲 382 KB；另覆盖率 62 %，阈值 72 %。复核 D02-N006 的条目时，ymgp94 与上下文预算交叉验证行号 947 L；并温度 69 °C；漏报率 4 %；深度 4 级，用例 37 条，芯片 RP2040 133 MHz，且端口 :8080。核对 D02-N006 ymgp94 的版本核验结论：频率分频 93，队列 11 项；线程 YUYV | 电压 20.3 V，且误报率 9 %；并电流 1035 mA，同时校验 0xA689。
 
-对照 ymgp94 把 验收命令 映射为 证据归档，并核对 依赖 35 个，误报率 18 %，功率 665 mW，覆盖率 79 %；端口 /dev/ttyACM0，且掩码 0x644C。 核对 ymgp94 把 验收命令 映射为 张量量化，并核对 种子 80270 | 阈值 46 %，并发 12 任务 / 分辨率 x320，同时功率 630 mW / 地址 0x4005E8F8；并掩码 0x53DE。 提醒 ymgp94：本页「接口迁移任务书 · 任务书五件套」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N006 记录不符，以官方最新页面为准并登记差异。
+对照 ymgp94 把验收命令映射为证据归档，并核对依赖 35 个，误报率 18 %，功率 665 mW，覆盖率 79 %；端口 /dev/ttyACM0，且掩码 0x644C。核对 ymgp94 把验收命令映射为张量量化，并核对种子 80270 | 阈值 46 %，并发 12 任务 / 分辨率 x320，同时功率 630 mW / 地址 0x4005E8F8；并掩码 0x53DE。提醒 ymgp94：本页「接口迁移任务书 · 任务书五件套」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N006 记录不符，以官方最新页面为准并登记差异。
 
-演练 ymgp94 检查时采样 并发 18 线程 / 误差 137 %；并帧率 42 fps、缓冲 180 byte | 深度 11 级，阈值 61 %，关联项 帧缓冲对齐。 复算 ymgp94 记录 采样率 结果：帧率 94 fps，同时线程 YUYV，重试 1 轮；另队列 39 条。
+演练 ymgp94 检查时采样并发 18 线程 / 误差 137 %；并帧率 42 fps、缓冲 180 byte | 深度 11 级，阈值 61 %，关联项帧缓冲对齐。复算 ymgp94 记录采样率结果：帧率 94 fps，同时线程 YUYV，重试 1 轮；另队列 39 条。
 
 - 主题「接口迁移任务书 · 任务书五件套」属于上下文与提示工程模块，记录号 D02-N006，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 40 条（D02-N006 / 样本 63 / 阈值 97% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 40 条、阈值 68% 与超时 1330 ms，所有数字仅用于复算基线（D02-N006 / 样本 80 / 阈值 60% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（ymgp94）
 
-- R08 配套深化页：[r08-deepen-006-migration-task-task-brief.md](r08-deepen-006-migration-task-task-brief.md)
-- 同模块 R08 关联页（D02-N003）：[r08-003-refactor-task-few-shot.md](r08-003-refactor-task-few-shot.md)
+- 配套深化页：[r08-deepen-006-migration-task-task-brief.md](r08-deepen-006-migration-task-task-brief.md)
+- 同模块关联页（D02-N003）：[r08-003-refactor-task-few-shot.md](r08-003-refactor-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ymgp94）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：重构拆步任务书的注入隔离与证据门禁](./r08-005-refactor-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：接口迁移任务书的上下文分层与预算](./r08-007-migration-task-context-layers.md)

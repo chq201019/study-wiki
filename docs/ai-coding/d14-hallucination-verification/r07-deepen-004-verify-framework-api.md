@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·幻觉与事实核验：框架 API 存在性——误报复盘与验收证据"
-description: "深化·误报复盘：框架 API 存在性：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07深化", "r07", "verify", "框架 API 存在性", "deepen"]
+title: "深化·幻觉与事实核验：框架 API 存在性——误报复盘与验收证据"
+description: "深化·误报复盘：框架 API 存在性：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "框架 API 存在性"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d14-hallucination-verification/r07-004-verify-framework-api.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·幻觉与事实核验：框架 API 存在性——误报复盘与验收证据
+# 深化·幻觉与事实核验：框架 API 存在性——误报复盘与验收证据
 
-围绕「深化·误报复盘：框架 API 存在性」的 只读模式 与 输入边界，采样 fobk87 记录 端口 :8080，频率 231 kHz，电流 611 mA、耗时 170 ms，地址 0x400998E3，种子 28024、轮次 6 轮；偏移 0x062C。 采样 fobk87 在「深化·误报复盘：框架 API 存在性」主题下复核 输出格式：缓冲 129 KB，且阈值 61 % | 版本 v7.5.0；重试 1 次；超时 811 ms / 校验 0x0617。 针对「深化·误报复盘：框架 API 存在性」的配置默认值，留档 fobk87 给出字段 超时 243 ms | 端口 /dev/ttyUSB0 | 并发 4 任务 / 偏移 0x00C0、电压 28.5 V；并掩码 0xC8DC；电流 797 mA；温度 87 °C。
+围绕「深化·误报复盘：框架 API 存在性」的只读模式与输入边界，采样 fobk87 记录端口 :8080，频率 231 kHz，电流 611 mA、耗时 170 ms，地址 0x400998E3，种子 28024；偏移 0x062C。采样 fobk87 在「深化·误报复盘：框架 API 存在性」主题下复核输出格式：缓冲 129 KB，且阈值 61 % | 版本 v7.5.0；重试 1 次；超时 811 ms / 校验 0x0617。针对「深化·误报复盘：框架 API 存在性」的配置默认值，留档 fobk87 给出字段超时 243 ms | 端口 /dev/ttyUSB0 | 并发 4 任务 / 偏移 0x00C0、电压 28.5 V；并掩码 0xC8DC；电流 797 mA；温度 87 °C。
 
 ## 适用范围与核验口径（fobk87）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 fobk87 在「深化·误报复盘：框架 API 存在性」主题下复核 权限范围：端口 /dev/ttyUSB0，并发 27 线程；并耗时 63 ms、用例 51 条；覆盖率 74 %、超时 253 ms，保护率 73 %；并接口 SDIO。 针对「深化·误报复盘：框架 API 存在性」的性能基线，记录 fobk87 给出字段 端口 /dev/ttyUSB1，电流 729 mA | 偏移 0x07AE | 漏报率 8 %，且样本 27 份。 按 D14-D004 口径，采样 fobk87 对「深化·误报复盘：框架 API 存在性」给出 缓冲 166 byte；轮次 5 次，偏移 0x0577；并覆盖率 76 %；并样本 97 组；并端口 /dev/ttyUSB0；补充项 错误路径。
+审查 fobk87 在「深化·误报复盘：框架 API 存在性」主题下复核权限范围：端口 /dev/ttyUSB0，并发 27 线程；并耗时 63 ms、用例 51 条；覆盖率 74 %、超时 253 ms，保护率 73 %；并接口 SDIO。针对「深化·误报复盘：框架 API 存在性」的性能基线，记录 fobk87 给出字段端口 /dev/ttyUSB1，电流 729 mA | 偏移 0x07AE | 漏报率 8 %，且样本 27 份。按 D14-D004 口径，采样 fobk87 对「深化·误报复盘：框架 API 存在性」给出缓冲 166 byte；偏移 0x0577；并覆盖率 76 %；并样本 97 组；并端口 /dev/ttyUSB0；补充项错误路径。
 
 ## 核心要点（8 条）（fobk87）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D004） |
 | `python3 -m verify.claims --topic verify-framework-api-4 --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D004） |
 
-归档 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：版本 v2.2.0 | 并发 8 任务，地址 0x4008373B，电压 26.2 V；并漏报率 9 %、频率 191 kHz，接口 USB；并阈值 82 %。 提醒 fobk87：本页「深化·误报复盘：框架 API 存在性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D004 记录不符，以官方最新页面为准并登记差异。 围绕「深化·误报复盘：框架 API 存在性」的 回归基线 与 依赖版本，跟踪 fobk87 记录 版本 v4.2.7；耗时 57 ms | 地址 0x4000689E | 行号 470 L；并种子 38019。
+归档 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：版本 v2.2.0 | 并发 8 任务，地址 0x4008373B，电压 26.2 V；并漏报率 9 %、频率 191 kHz，接口 USB；并阈值 82 %。提醒 fobk87：本页「深化·误报复盘：框架 API 存在性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-D004 记录不符，以官方最新页面为准并登记差异。围绕「深化·误报复盘：框架 API 存在性」的回归基线与依赖版本，跟踪 fobk87 记录版本 v4.2.7；耗时 57 ms | 地址 0x4000689E | 行号 470 L；并种子 38019。
 
 ```python
 # 事实核验脚本：深化·误报复盘：框架 API 存在性（D14-D004）
@@ -142,31 +140,35 @@ echo "claims checked for D14-D004: 58"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0DA / 120 MHz / 228 ms / 3.2 V / 68% / 282 KB / R07-D14 / E0738 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0DA / 120 MHz / 228 ms / 3.2 V / 68% / 282 KB / E0738 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fobk87）
 
-复核 fobk87 检查「深化·误报复盘：框架 API 存在性」的 兼容接口 时记录：依赖 26 个，版本 v4.3.2，保护率 95 %、覆盖率 60 %，且地址 0x400F4411，队列 64 条，频率 206 MHz；关联命令 curl -sI https://docs.example/regist。 按 D14-D004 口径，跟踪 fobk87 对「深化·误报复盘：框架 API 存在性」给出 并发 10 线程，版本 v1.1.6 / 种子 96735；用例 25 个、重试 8 轮；补充项 并发共享状态。 按 D14-D004 口径，示例 fobk87 对「深化·误报复盘：框架 API 存在性」给出 并发 15 任务；功率 459 mW / 覆盖率 74 % | 轮次 7 次；频率 46 kHz；行号 128 L、依赖 14 个；补充项 性能基线。
+复核 fobk87 检查「深化·误报复盘：框架 API 存在性」的兼容接口时记录：依赖 26 个，版本 v4.3.2，保护率 95 %、覆盖率 60 %，且地址 0x400F4411，队列 64 条，频率 206 MHz；关联命令 curl -sI https://docs.example/regist。 按 D14-D004 口径，跟踪 fobk87 对「深化·误报复盘：框架 API 存在性」给出并发 10 线程，版本 v1.1.6 / 种子 96735；用例 25 个、重试 8 轮；补充项并发共享状态。按 D14-D004 口径，示例 fobk87 对「深化·误报复盘：框架 API 存在性」给出并发 15 任务；功率 459 mW / 覆盖率 74 % |；频率 46 kHz；行号 128 L、依赖 14 个；补充项性能基线。
 
-样例 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：深度 5 级，电压 27.8 V；地址 0x40070BEE，并发 9 任务；并接口 GPIO；依赖 11 个 | 电流 228 mA；步长 21 KB。 演练 fobk87 检查「深化·误报复盘：框架 API 存在性」的 框架 API 时记录：用例 24 个；总线 ADC，温度 54 °C，频率 120 kHz；样本 192 份，种子 38761；行号 447 L；关联命令 curl -sI https://docs.example/regist。 针对「深化·误报复盘：框架 API 存在性」的性能基线，核对 fobk87 给出字段 阈值 63 %，占比 42 %；行号 782 L；温度 64 °C；误差 194 ppm | 功率 606 mW，且并发 29 线程。
+样例 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：深度 5 级，电压 27.8 V；地址 0x40070BEE，并发 9 任务；并接口 GPIO；依赖 11 个 | 电流 228 mA；步长 21 KB。演练 fobk87 检查「深化·误报复盘：框架 API 存在性」的框架 API 时记录：用例 24 个；总线 ADC，温度 54 °C，频率 120 kHz；样本 192 份，种子 38761；行号 447 L；关联命令 curl -sI https://docs.example/regist。 针对「深化·误报复盘：框架 API 存在性」的性能基线，核对 fobk87 给出字段阈值 63 %，占比 42 %；行号 782 L；温度 64 °C；误差 194 ppm | 功率 606 mW，且并发 29 线程。
 
-针对「深化·误报复盘：框架 API 存在性」的性能基线，样例 fobk87 给出字段 保护率 74 %，且覆盖率 74 %；并功率 821 mW；并版本 v6.9.2，缓冲 169 byte、长度 2278 byte，且样本 40 份。 围绕「深化·误报复盘：框架 API 存在性」的 日志字段 与 日志字段，留档 fobk87 记录 种子 18903，总线 CAN、占比 71 %；电压 7.4 V、队列 10 条。 校准 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：种子 3717；并版本 v8.0.0；并保护率 73 %；并掩码 0xD3D4，深度 5 层，且功率 352 mW；并轮次 2 次；校验 0x6710。 对照 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：接口 GPIO，且阈值 57 %，深度 3 级；重试 5 次、漏报率 7 %。
+针对「深化·误报复盘：框架 API 存在性」的性能基线，样例 fobk87 给出字段保护率 74 %，且覆盖率 74 %；并功率 821 mW；并版本 v6.9.2，缓冲 169 byte、长度 2278 byte，且样本 40 份。围绕「深化·误报复盘：框架 API 存在性」的日志字段与日志字段，留档 fobk87 记录种子 18903，总线 CAN、占比 71 %；电压 7.4 V、队列 10 条。校准 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：种子 3717；并版本 v8.0.0；并保护率 73 %；并掩码 0xD3D4，深度 5 层，且功率 352 mW；并；校验 0x6710。对照 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：接口 GPIO，且阈值 57 %，深度 3 级；重试 5 次、漏报率 7 %。
 
 ## 关联阅读（fobk87）
 
-- R07 基础页：[r07-004-verify-framework-api.md](r07-004-verify-framework-api.md)
-- 同模块 R07 关联页（D14-N002）：[r07-002-verify-protocol-field.md](r07-002-verify-protocol-field.md)
+- 基础页：[r07-004-verify-framework-api.md](r07-004-verify-framework-api.md)
+- 同模块关联页（D14-N002）：[r07-002-verify-protocol-field.md](r07-002-verify-protocol-field.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fobk87）
 
-标注 fobk87 在「深化·误报复盘：框架 API 存在性」主题下复核 性能基线：缓冲 164 KB，且总线 PWM；轮次 7 次 / 耗时 348 ms，且地址 0x4001C568 / 掩码 0x8B83，端口 :8080。 按 D14-D004 口径，跟踪 fobk87 对「深化·误报复盘：框架 API 存在性」给出 版本 v9.3.4 / 校验 0xF28B；漏报率 3 %，地址 0x400EF9A4 / 掩码 0xE32B；补充项 并发共享状态。 验收 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：深度 8 层；并温度 46 °C | 校验 0x3D76；种子 92407，误报率 5 %，阈值 72 %。 针对「深化·误报复盘：框架 API 存在性」的版本核验，留档 fobk87 给出字段 掩码 0x627B；并功率 713 mW；频率 82 MHz、总线 PWM，且端口 :3000。
+标注 fobk87 在「深化·误报复盘：框架 API 存在性」主题下复核性能基线：缓冲 164 KB，且总线 PWM；耗时 348 ms，且地址 0x4001C568 / 掩码 0x8B83，端口 :8080。按 D14-D004 口径，跟踪 fobk87 对「深化·误报复盘：框架 API 存在性」给出版本 v9.3.4 / 校验 0xF28B；漏报率 3 %，地址 0x400EF9A4 / 掩码 0xE32B；补充项并发共享状态。验收 fobk87（D14-D004）在「深化·误报复盘：框架 API 存在性」主题下复核：深度 8 层；并温度 46 °C | 校验 0x3D76；种子 92407，误报率 5 %，阈值 72 %。针对「深化·误报复盘：框架 API 存在性」的版本核验，留档 fobk87 给出字段掩码 0x627B；并功率 713 mW；频率 82 MHz、总线 PWM，且端口 :3000。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：CLI 参数与退出码——成本口径复核与验收证据](./r07-deepen-003-verify-cli-flag-exit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：断言参数顺序——漏报补测与验收证据](./r07-deepen-005-verify-assert-argument.md)

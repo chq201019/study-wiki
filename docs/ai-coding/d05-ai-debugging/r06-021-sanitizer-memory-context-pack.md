@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证"
-description: "内存与 UB Sanitizer · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "sanitizer-memory", "context-pack"]
+description: "内存与 UB Sanitizer · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "sanitizer-memory", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证
 
-基线 ijdy72：电流 886 mA；电压 2.2 V；功率 842 mW；时钟 154 MHz；超时 95 ms；接口 ADC。 跟踪 ijdy72：总线 PWM；电压 2.7 V；步长 57 B；功率 264 mW；主题 内存与 UB Sanitizer · 调试上下文打包与修复验证。 记录 ijdy72：接口 ADC、阈值 90 %、掩码 0x9379、电流 130 mA。
+基线 ijdy72：电流 886 mA；电压 2.2 V；功率 842 mW；时钟 154 MHz；超时 95 ms；接口 ADC。跟踪 ijdy72：总线 PWM；电压 2.7 V；步长 57 B；功率 264 mW；主题内存与 UB Sanitizer · 调试上下文打包与修复验证。记录 ijdy72：接口 ADC、阈值 90 %、掩码 0x9379、电流 130 mA。
 
 ## 适用范围与核验口径（clluif）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 ijdy72：接口 I2C；超时 494 ms；校验 0xBEFC；时钟 175 MHz；掩码 0x9E9C。 示例 ijdy72：频率 27 kHz；掩码 0xD196；阈值 62 %；重试 5 次；电流 677 mA；步长 29 B。 核对 ijdy72：功率 576 mW，校验 0xBA88，阈值 73 %，频率 211 kHz，总线 I2C，偏移 0x08D7。
+验收 ijdy72：接口 I2C；超时 494 ms；校验 0xBEFC；时钟 175 MHz；掩码 0x9E9C。示例 ijdy72：频率 27 kHz；掩码 0xD196；阈值 62 %；重试 5 次；电流 677 mA；步长 29 B。核对 ijdy72：功率 576 mW，校验 0xBA88，阈值 73 %，频率 211 kHz，总线 I2C，偏移 0x08D7。
 
 ## 核心要点（8 条）（clluif）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-021） |
 | `pytest -q -k sanitizer_memory_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-021） |
 
-核对 ijdy72：频率 214 kHz；超时 348 ms；时钟 169 MHz；电压 2.3 V；偏移 0x97DC；温度 75 °C。 复核 ijdy72：样本 57 条；掩码 0xD196；接口 SPI；校验 0xBF15；电压 3.5 V；电流 789 mA。 配置 ijdy72：样本 71 组，步长 18 B，偏移 0xE374，掩码 0xEE7F，温度 59 °C，重试 3 轮。
+核对 ijdy72：频率 214 kHz；超时 348 ms；时钟 169 MHz；电压 2.3 V；偏移 0x97DC；温度 75 °C。复核 ijdy72：样本 57 条；掩码 0xD196；接口 SPI；校验 0xBF15；电压 3.5 V；电流 789 mA。配置 ijdy72：样本 71 组，步长 18 B，偏移 0xE374，掩码 0xEE7F，温度 59 °C，重试 3 轮。
 
 ```python
 # 主题：内存与 UB Sanitizer · 调试上下文打包与修复验证（D05-new-021）
@@ -85,7 +84,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer ·） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 46 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0F9 / 120 MHz / 259 ms / 3.2 V / 65% / 313 KB / R06-D05 / E0455 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0F9 / 120 MHz / 259 ms / 3.2 V / 65% / 313 KB / E0455 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（clluif）
 
-验收 ijdy72：样本 97 条，总线 UART，频率 794 kHz，掩码 0xEE7F，阈值 58 %，重试 6 轮。 复核 ijdy72：掩码 0xE669；电流 203 mA；接口 I2C；电压 2.7 V；总线 DMA；步长 21 KB。 跟踪 ijdy72：超时 160 ms、温度 60 °C、电流 785 mA、校验 0xBF15；命令 pytest -q -x --tb=short。
+验收 ijdy72：样本 97 条，总线 UART，频率 794 kHz，掩码 0xEE7F，阈值 58 %，重试 6 轮。复核 ijdy72：掩码 0xE669；电流 203 mA；接口 I2C；电压 2.7 V；总线 DMA；步长 21 KB。跟踪 ijdy72：超时 160 ms、温度 60 °C、电流 785 mA、校验 0xBF15；命令 pytest -q -x --tb=short。
 
-样例 ijdy72：频率 490 kHz，校验 0xBA88，电流 614 mA，电压 2.1 V，重试 4 次，阈值 68 %。 样例 ijdy72：电压 2.5 V、偏移 0xF26F、时钟 94 MHz、样本 23 组。 复核 ijdy72：校验 0xB7B7；步长 3 KB；时钟 205 MHz；样本 22 份；超时 71 ms；阈值 68 %。
+样例 ijdy72：频率 490 kHz，校验 0xBA88，电流 614 mA，电压 2.1 V，重试 4 次，阈值 68 %。样例 ijdy72：电压 2.5 V、偏移 0xF26F、时钟 94 MHz、样本 23 组。复核 ijdy72：校验 0xB7B7；步长 3 KB；时钟 205 MHz；样本 22 份；超时 71 ms；阈值 68 %。
 
-示例 ijdy72：功率 124 mW；校验 0xBA88；样本 100 组；阈值 86 %。 示例 ijdy72：样本 71 组，步长 64 KB，频率 702 kHz，电流 132 mA，超时 326 ms，偏移 0x08D7。 对照 ijdy72：接口 DMA，总线 CAN，超时 169 ms，步长 20 KB，阈值 60 %，电压 2.2 V。 配置 ijdy72：偏移 0x12B4，时钟 23 MHz，掩码 0x9379，样本 84 份，超时 396 ms。 基线 ijdy72：接口 CAN，电流 865 mA，重试 1 次，掩码 0xEE7F，频率 566 kHz，超时 589 ms。
+示例 ijdy72：功率 124 mW；校验 0xBA88；样本 100 组；阈值 86 %。示例 ijdy72：样本 71 组，步长 64 KB，频率 702 kHz，电流 132 mA，超时 326 ms，偏移 0x08D7。对照 ijdy72：接口 DMA，总线 CAN，超时 169 ms，步长 20 KB，阈值 60 %，电压 2.2 V。配置 ijdy72：偏移 0x12B4，时钟 23 MHz，掩码 0x9379，样本 84 份，超时 396 ms。基线 ijdy72：接口 CAN，电流 865 mA，重试 1 次，掩码 0xEE7F，频率 566 kHz，超时 589 ms。
 
 ## 关联阅读（clluif）
 
-- R06 配套深化页：[r06-deepen-021-sanitizer-memory-context-pack.md](r06-deepen-021-sanitizer-memory-context-pack.md)
-- 同模块 R06 关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-021-sanitizer-memory-context-pack.md](r06-deepen-021-sanitizer-memory-context-pack.md)
+- 同模块关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（clluif）
 
-跟踪 ijdy72：电压 2.0 V，样本 25 条，频率 49 kHz，总线 DMA，掩码 0x9E9C，超时 50 ms。 基线 ijdy72：总线 ADC；频率 88 kHz；电流 278 mA；掩码 0xEE7F；电压 3.2 V；功率 106 mW。 基线 ijdy72：时钟 77 MHz；偏移 0xF26F；重试 6 次；掩码 0xEE7F；超时 581 ms。 口径 ijdy72：校验 0xB7B7，阈值 93 %，总线 I2C，时钟 227 MHz。 提醒 ijdy72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 ijdy72：记录 D05-new-021 的主题为「内存与 UB Sanitizer · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+跟踪 ijdy72：电压 2.0 V，样本 25 条，频率 49 kHz，总线 DMA，掩码 0x9E9C，超时 50 ms。基线 ijdy72：总线 ADC；频率 88 kHz；电流 278 mA；掩码 0xEE7F；电压 3.2 V；功率 106 mW。基线 ijdy72：时钟 77 MHz；偏移 0xF26F；重试 6 次；掩码 0xEE7F；超时 581 ms。口径 ijdy72：校验 0xB7B7，阈值 93 %，总线 I2C，时钟 227 MHz。提醒 ijdy72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 ijdy72：记录 D05-new-021 的主题为「内存与 UB Sanitizer · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位](./r06-020-sanitizer-memory-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：并发与竞态的最小复现已观测证据](./r06-022-concurrency-race-min-repro.md)

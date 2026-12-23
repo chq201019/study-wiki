@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·知识库与 RAG：引用核验与拒答——证据链归档与验收证据"
-description: "深化·证据链归档：引用核验与拒答：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07深化", "r07", "rag", "引用核验与拒答", "deepen"]
+title: "深化·知识库与 RAG：引用核验与拒答——证据链归档与验收证据"
+description: "深化·证据链归档：引用核验与拒答：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "引用核验与拒答"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d10-knowledge-rag/r07-004-rag-citation-verification.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·知识库与 RAG：引用核验与拒答——证据链归档与验收证据
+# 深化·知识库与 RAG：引用核验与拒答——证据链归档与验收证据
 
-复算 drmu12 检查「深化·证据链归档：引用核验与拒答」的 重排 时记录：电流 158 mA | 轮次 7 次 / 缓冲 86 KB，且阈值 57 %，地址 0x4006D5A9 / 偏移 0x0AA0、超时 636 ms；关联命令 python3 -m rag.index --incremental。 针对「深化·证据链归档：引用核验与拒答」的证据归档，核对 drmu12 给出字段 步长 89 KB；轮次 3 次 / 掩码 0x9934；占比 81 % / 功率 75 mW；行号 343 L、校验 0xF55E、电压 11.9 V。 跟踪 drmu12 检查「深化·证据链归档：引用核验与拒答」的 召回率 时记录：地址 0x400721DE / 电流 605 mA，且掩码 0x7847；并误差 157 ppm | 保护率 71 %；并电压 10.2 V；依赖 15 项；关联命令 python3 -m rag.index --incremental。
+复算 drmu12 检查「深化·证据链归档：引用核验与拒答」的重排时记录：电流 158 mA | 缓冲 86 KB，且阈值 57 %，地址 0x4006D5A9 / 偏移 0x0AA0、超时 636 ms；关联命令 python3 -m rag.index --incremental。针对「深化·证据链归档：引用核验与拒答」的证据归档，核对 drmu12 给出字段步长 89 KB；掩码 0x9934；占比 81 % / 功率 75 mW；行号 343 L、校验 0xF55E、电压 11.9 V。跟踪 drmu12 检查「深化·证据链归档：引用核验与拒答」的召回率时记录：地址 0x400721DE / 电流 605 mA，且掩码 0x7847；并误差 157 ppm | 保护率 71 %；并电压 10.2 V；依赖 15 项；关联命令 python3 -m rag.index --incremental。
 
 ## 适用范围与核验口径（drmu12）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 drmu12 检查「深化·证据链归档：引用核验与拒答」的 引用溯源 时记录：种子 48653；用例 45 条 / 校验 0x9C1C | 缓冲 91 KB、耗时 374 ms，依赖 10 个；并版本 v9.3.9；关联命令 python3 -m rag.index --incremental。 按 D10-D004 口径，拆解 drmu12 对「深化·证据链归档：引用核验与拒答」给出 掩码 0x8068；占比 60 %，且频率 176 MHz，行号 920 L / 温度 80 °C，缓冲 201 KB；依赖 14 项，队列 6 条；补充项 错误路径。 按 D10-D004 口径，归档 drmu12 对「深化·证据链归档：引用核验与拒答」给出 接口 I2C，占比 89 %、耗时 247 ms；并样本 45 组，且版本 v2.5.2；补充项 资源释放路径。
+验收 drmu12 检查「深化·证据链归档：引用核验与拒答」的引用溯源时记录：种子 48653；用例 45 条 / 校验 0x9C1C | 缓冲 91 KB、耗时 374 ms，依赖 10 个；并版本 v9.3.9；关联命令 python3 -m rag.index --incremental。按 D10-D004 口径，拆解 drmu12 对「深化·证据链归档：引用核验与拒答」给出掩码 0x8068；占比 60 %，且频率 176 MHz，行号 920 L / 温度 80 °C，缓冲 201 KB；依赖 14 项，队列 6 条；补充项错误路径。按 D10-D004 口径，归档 drmu12 对「深化·证据链归档：引用核验与拒答」给出接口 I2C，占比 89 %、耗时 247 ms；并样本 45 组，且版本 v2.5.2；补充项资源释放路径。
 
 ## 核心要点（8 条）（drmu12）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-D004） |
 | `python3 -m rag.query --question '深化·证据链归档：引用核验与拒答' --top-k 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-D004） |
 
-基线 drmu12 检查「深化·证据链归档：引用核验与拒答」的 人工裁决 时记录：误报率 18 %，且漏报率 7 % / 端口 :8080，且深度 11 层；地址 0x400C428B | 缓冲 217 KB；并队列 40 条、重试 4 次；关联命令 python3 -m rag.index --incremental。 按 D10-D004 口径，回归 drmu12 对「深化·证据链归档：引用核验与拒答」给出 版本 v9.1.3、功率 564 mW；耗时 142 ms；占比 45 % | 阈值 97 % / 队列 33 条；补充项 资源释放路径。 围绕「深化·证据链归档：引用核验与拒答」的 错误路径 与 输出格式，示例 drmu12 记录 版本 v1.3.1、覆盖率 90 %；功率 461 mW，步长 68 KB，用例 46 个。
+基线 drmu12 检查「深化·证据链归档：引用核验与拒答」的人工裁决时记录：误报率 18 %，且漏报率 7 % / 端口 :8080，且深度 11 层；地址 0x400C428B | 缓冲 217 KB；并队列 40 条、重试 4 次；关联命令 python3 -m rag.index --incremental。按 D10-D004 口径，回归 drmu12 对「深化·证据链归档：引用核验与拒答」给出版本 v9.1.3、功率 564 mW；耗时 142 ms；占比 45 % | 阈值 97 % / 队列 33 条；补充项资源释放路径。围绕「深化·证据链归档：引用核验与拒答」的错误路径与输出格式，示例 drmu12 记录版本 v1.3.1、覆盖率 90 %；功率 461 mW，步长 68 KB，用例 46 个。
 
 ```python
 # 切块与引用元数据：深化·证据链归档：引用核验与拒答（D10-D004）
@@ -142,31 +140,35 @@ retrieval: {bm25_k: 9, vector_k: 10, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009058 / 88 MHz / 98 ms / 3.2 V / 90% / 152 KB / R07-D10 / E0305 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009058 / 88 MHz / 98 ms / 3.2 V / 90% / 152 KB / E0305 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（drmu12）
 
-溯源 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：偏移 0x0DAA；并频率 231 kHz；并漏报率 6 %；并用例 46 条，且版本 v4.6.2。 按 D10-D004 口径，校准 drmu12 对「深化·证据链归档：引用核验与拒答」给出 电流 841 mA；并误差 115 ppm、并发 15 线程；误报率 15 % | 接口 ADC；补充项 权限范围。 按 D10-D004 口径，留档 drmu12 对「深化·证据链归档：引用核验与拒答」给出 地址 0x4003FBD9，依赖 23 个、深度 6 级 / 校验 0x086A，频率 13 kHz；补充项 性能基线。
+溯源 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：偏移 0x0DAA；并频率 231 kHz；并漏报率 6 %；并用例 46 条，且版本 v4.6.2。按 D10-D004 口径，校准 drmu12 对「深化·证据链归档：引用核验与拒答」给出电流 841 mA；并误差 115 ppm、并发 15 线程；误报率 15 % | 接口 ADC；补充项权限范围。按 D10-D004 口径，留档 drmu12 对「深化·证据链归档：引用核验与拒答」给出地址 0x4003FBD9，依赖 23 个、深度 6 级 / 校验 0x086A，频率 13 kHz；补充项性能基线。
 
-演练 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：超时 94 ms，且缓冲 102 KB，掩码 0xCDB4，种子 48737；用例 26 条、步长 85 KB。 样例 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：功率 54 mW；误差 77 %，依赖 15 项，偏移 0x0DD7；并轮次 2 轮。 跟踪 drmu12 在「深化·证据链归档：引用核验与拒答」主题下复核 权限范围：校验 0x8F58，长度 211 KB；电流 838 mA | 并发 19 线程；并样本 166 份；误差 110 ppm，缓冲 253 byte，地址 0x400562F8。
+演练 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：超时 94 ms，且缓冲 102 KB，掩码 0xCDB4，种子 48737；用例 26 条、步长 85 KB。样例 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：功率 54 mW；误差 77 %，依赖 15 项，偏移 0x0DD7；并。跟踪 drmu12 在「深化·证据链归档：引用核验与拒答」主题下复核权限范围：校验 0x8F58，长度 211 KB；电流 838 mA | 并发 19 线程；并样本 166 份；误差 110 ppm，缓冲 253 byte，地址 0x400562F8。
 
-按 D10-D004 口径，验收 drmu12 对「深化·证据链归档：引用核验与拒答」给出 样本 214 份，阈值 56 %，深度 4 层；端口 /dev/ttyACM0 | 并发 3 线程；功率 44 mW；补充项 错误路径。 提醒 drmu12：本页「深化·证据链归档：引用核验与拒答」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D004 记录不符，以官方最新页面为准并登记差异。 针对「深化·证据链归档：引用核验与拒答」的配置默认值，核对 drmu12 给出字段 误差 168 %、行号 972 L，且漏报率 8 %；覆盖率 89 %；超时 140 ms，且耗时 125 ms、误报率 18 %、接口 USB。 按 D10-D004 口径，审查 drmu12 对「深化·证据链归档：引用核验与拒答」给出 漏报率 0 %；深度 9 层；并并发 2 任务；并电压 9.3 V、行号 595 L；补充项 证据归档。
+按 D10-D004 口径，验收 drmu12 对「深化·证据链归档：引用核验与拒答」给出样本 214 份，阈值 56 %，深度 4 层；端口 /dev/ttyACM0 | 并发 3 线程；功率 44 mW；补充项错误路径。提醒 drmu12：本页「深化·证据链归档：引用核验与拒答」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D004 记录不符，以官方最新页面为准并登记差异。针对「深化·证据链归档：引用核验与拒答」的配置默认值，核对 drmu12 给出字段误差 168 %、行号 972 L，且漏报率 8 %；覆盖率 89 %；超时 140 ms，且耗时 125 ms、误报率 18 %、接口 USB。按 D10-D004 口径，审查 drmu12 对「深化·证据链归档：引用核验与拒答」给出漏报率 0 %；深度 9 层；并并发 2 任务；并电压 9.3 V、行号 595 L；补充项证据归档。
 
 ## 关联阅读（drmu12）
 
-- R07 基础页：[r07-004-rag-citation-verification.md](r07-004-rag-citation-verification.md)
-- 同模块 R07 关联页（D10-N001）：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
+- 基础页：[r07-004-rag-citation-verification.md](r07-004-rag-citation-verification.md)
+- 同模块关联页（D10-N001）：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（drmu12）
 
-按 D10-D004 口径，口径 drmu12 对「深化·证据链归档：引用核验与拒答」给出 误差 40 %，频率 123 MHz；保护率 72 % / 占比 64 % | 耗时 72 ms，长度 3829 byte / 覆盖率 67 %；并版本 v5.6.7；补充项 输出格式。 标注 drmu12 检查「深化·证据链归档：引用核验与拒答」的 性能基线 时记录：电流 786 mA | 接口 SDIO；长度 835 byte | 依赖 10 项、耗时 92 ms；关联命令 python3 -m rag.index --incremental。 落地 drmu12 检查「深化·证据链归档：引用核验与拒答」的 重排 时记录：步长 9 B，且耗时 48 ms，掩码 0x6791、校验 0xE92A，重试 3 次，偏移 0x0FEC；并温度 92 °C / 地址 0x4005D69A；关联命令 python3 -m rag.index --incremental。 对照 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：深度 5 层；并队列 41 项 | 长度 3735 byte、并发 26 任务、样本 62 条。
+按 D10-D004 口径，口径 drmu12 对「深化·证据链归档：引用核验与拒答」给出误差 40 %，频率 123 MHz；保护率 72 % / 占比 64 % | 耗时 72 ms，长度 3829 byte / 覆盖率 67 %；并版本 v5.6.7；补充项输出格式。标注 drmu12 检查「深化·证据链归档：引用核验与拒答」的性能基线时记录：电流 786 mA | 接口 SDIO；长度 835 byte | 依赖 10 项、耗时 92 ms；关联命令 python3 -m rag.index --incremental。落地 drmu12 检查「深化·证据链归档：引用核验与拒答」的重排时记录：步长 9 B，且耗时 48 ms，掩码 0x6791、校验 0xE92A，重试 3 次，偏移 0x0FEC；并温度 92 °C / 地址 0x4005D69A；关联命令 python3 -m rag.index --incremental。对照 drmu12（D10-D004）在「深化·证据链归档：引用核验与拒答」主题下复核：深度 5 层；并队列 41 项 | 长度 3735 byte、并发 26 任务、样本 62 条。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·知识库与 RAG：OTA 故障问答检索——流程演练与验收证据](./r07-deepen-003-rag-ota-faq-retrieval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：版本差异索引——失败案例拆解与验收证据](./r07-deepen-005-rag-version-diff-index.md)

@@ -1,6 +1,6 @@
 ---
-title: "ATmega2560 引脚映射速查表：主电源输入与稳压（引脚与电气）（ATmega2560-16CU · R04-004）"
-description: "ATmega2560 引脚映射速查表：主电源输入与稳压（引脚与电气）；适用 ATmega2560-16CU 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ATmega2560 引脚映射速查表：主电源输入与稳压（引脚与电气）（ATmega2560-16CU）"
+description: "ATmega2560 引脚映射速查表：主电源输入与稳压（引脚与电气）；适用 ATmega2560-16CU 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
@@ -8,12 +8,10 @@ tags:
   - "series/atmega2560"
   - "topic/power"
   - "power"
-  - "round/r04"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega2560"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / ATmega2560-16CU / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -24,9 +22,9 @@ sources:
   - "Microchip ATmega2560 Errata（2026-12 核验）"
 ---
 
-# ATmega2560 引脚映射速查表：主电源输入与稳压（引脚与电气）（ATmega2560-16CU · R04-004）
+# ATmega2560 引脚映射速查表：主电源输入与稳压（引脚与电气）（ATmega2560-16CU）
 
-> **适用型号/版本**：ATmega2560（代表：ATmega2560-16CU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-004 ｜ **本页**：R04-004-atmega2560-pinout-power
+> **适用型号/版本**：ATmega2560（代表：ATmega2560-16CU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,22 +32,22 @@ sources:
 - 芯片/内核：8-bit AVR
 - 存储与 SDK：256 KB Flash（Bootloader 占 8 KB）、8 KB SRAM、4 KB EEPROM；avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x
 - 文档版本：Microchip ATmega2560 Datasheet DS40002200 / Arduino Mega 2560 Rev3 原理图
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电源/低功耗：ATmega2560 电源与低功耗：VCC/AVCC/AREF 去耦、复位、睡眠模式与掉电检测
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电源/低功耗：ATmega2560 电源与低功耗：VCC/AVCC/AREF 去耦、复位、睡眠模式与掉电检测
 - 表型/平台组：引脚映射（avr / atmega2560）
 - 核验日期：2026-12-16
-- 本篇编号：R04-004-atmega2560-pinout-power
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜主电源输入与稳压（引脚与电气）**：ATmega2560（适用 ATmega2560-16CU）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「主电源输入与稳压（引脚与电气）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-004-atmega2560-pinout-power。
-2. **电源/低功耗 实例与引脚总览**：ATmega2560 电源与低功耗：VCC/AVCC/AREF 去耦、复位、睡眠模式与掉电检测；焦点资源 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡），备用/交叉资源 GND（数字/模拟地单点汇接）。先按 Microchip ATmega2560 Datasheet DS40002200 查明封装与引脚复用编号，再改原理图或板级连线。
+1. **主题定位与适用范围｜主电源输入与稳压（引脚与电气）**：ATmega2560（适用 ATmega2560-16CU）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「主电源输入与稳压（引脚与电气）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
+2. **电源/低功耗实例与引脚总览**：ATmega2560 电源与低功耗：VCC/AVCC/AREF 去耦、复位、睡眠模式与掉电检测；焦点资源 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡），备用/交叉资源 GND（数字/模拟地单点汇接）。先按 Microchip ATmega2560 Datasheet DS40002200 查明封装与引脚复用编号，再改原理图或板级连线。
 3. **主电源输入与稳压（引脚与电气）｜信号分组与方向**：VCC（2.7–5.5V 按型号，5V 典型）；GND（数字/模拟地单点汇接）。比对每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **主电源输入与稳压（引脚与电气）｜电平、量程与去耦**：低功耗可用 idle/power-down + 关闭 ADC/定时器/看门狗；5 V；GPIO 5 V 电平，接 3.3V 模块需转换。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **主电源输入与稳压（引脚与电气）｜时钟与引脚复用约束**：记录与复现时保留 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 的外设时钟源与复用选择；MCUCR 与 SMCR 决定分频/模式；ATmega2560 电源与低功耗：VCC/AVCC/AREF 去耦、复位、睡眠模式与掉电检测。
 6. **主电源输入与稳压（引脚与电气）｜启动、调试与下载避让**：ICSP（MOSI/MISO/SCK/RESET）、D0/D1（PE0/PE1，UART0 下载） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 arduino-cli compile --fqbn arduino:avr:mega。
 7. **主电源输入与稳压（引脚与电气）｜五类主题交叉查验**：同页还需查验 ADC/模拟采样：ADC0–ADC15（A0–A15，PF0–PF7、PK0–PK7），10 位 SAR；PWM/定时输出：Timer1/3/4/5 为 16 位，适合舵机/电机；电机/执行器：ATmega2560 电机/执行器驱动：定时器 PWM + 三极管/MOSFET/H 桥（L298N/TB6612/DRV8833）；电池/充电管理：ATmega2560 电池供电与充电管理：5V/3.3V 系统、ADC 分压测压与低功耗采样；以免同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **主电源输入与稳压（引脚与电气）｜典型模块引脚选择**：I2C OLED（D20/SDA，D21/SCL）、SPI TFT（D50–D53） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **主电源输入与稳压（引脚与电气）｜中断/DMA/触发引脚限制**：wdt_enable() 与 PRR0/PRR1 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。
+9. **主电源输入与稳压（引脚与电气）｜中断/DMA/触发引脚限制**：wdt_enable 与 PRR0/PRR1 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。
 10. **主电源输入与稳压（引脚与电气）｜封装/板卡差异**：同系列不同封装或板卡（Arduino Mega 2560 Pro 等）排针引出不同；以板级原理图和 Microchip ATmega2560 Datasheet DS40002200 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **主电源输入与稳压（引脚与电气）｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—量程/去耦—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **主电源输入与稳压（引脚与电气）｜来源与核验边界**：核验日期 2026-12-16；依据 avr-libc 2.2.0 User Manual 与 Microchip ATmega2560 Errata（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · R04-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · 
  * 主题: 主电源输入与稳压（引脚与电气） | 适用: ATmega2560-16CU */
 #include <avr/io.h>
 #include <avr/sleep.h>
@@ -84,80 +82,80 @@ void r04_power_down(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ATmega2560-16CU 的「主电源输入与稳压（引脚与电气）」排查清单查验 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 与 GND（数字/模拟地单点汇接），防止把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-004-atmega2560-pinout-power）。
+阅读本页后可直接按 ATmega2560-16CU 的「主电源输入与稳压（引脚与电气）」排查清单查验 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 与 GND（数字/模拟地单点汇接），防止把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- Brownout/复位（电源跌落或电机/继电器瞬态电流大）（本篇 R04-004-atmega2560-pinout-power 观察项）。
-- AVCC/AREF 去耦不足导致 ADC 噪声大（本篇 R04-004-atmega2560-pinout-power 观察项）。
-- 睡眠模式电流偏高（未关闭 ADC/定时器/看门狗或引脚悬空）（本篇 R04-004-atmega2560-pinout-power 观察项）。
-- 设置边界：XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 与 GND（数字/模拟地单点汇接） 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 Microchip ATmega2560 Datasheet DS40002200 对照复位值与保留位。（本页 R04-004-atmega2560-pinout-power）
-- 版本边界：R04-004-atmega2560-pinout-power 以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- Brownout/复位（电源跌落或电机/继电器瞬态电流大）（本篇观察项）。
+- AVCC/AREF 去耦不足导致 ADC 噪声大（本篇观察项）。
+- 睡眠模式电流偏高（未关闭 ADC/定时器/看门狗或引脚悬空）（本篇观察项）。
+- 设置边界：XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 与 GND（数字/模拟地单点汇接） 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 Microchip ATmega2560 Datasheet DS40002200 对照复位值与保留位。（本页）
+- 版本边界：以 avr-gcc 14.2 + avr-libc 2.2.0 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-004-atmega2560-pinout-power 迁移前先复核「主电源输入与稳压（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 与 GND（数字/模拟地单点汇接）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先复核「主电源输入与稳压（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 与 GND（数字/模拟地单点汇接）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-004）
+## 模拟/功率实作任务单
 
 - 任务 A（ATmega2560-16CU）：围绕「主电源输入与稳压（引脚与电气）」在 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） 上搭建最小测试，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并复核 `SMCR` 的读回值。
-- 任务 B：以 GND（数字/模拟地单点汇接） 作交叉复核，对照 `PRR0/PRR1` 与 `XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）` 复核波形、电平与状态标志，记录 R04-004 实测数据。
+- 任务 B：以 GND（数字/模拟地单点汇接） 作交叉复核，对照 `PRR0/PRR1` 与 `XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「Brownout/复位（电源跌落或电机/继电器瞬态电流大）」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ATmega2560-16CU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜R04-004｜本篇 R04-004-atmega2560-pinout-power｜核验人/日期：______。
+- 验收记录：型号 ATmega2560-16CU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-004 复核命令单 | ATmega2560 | ATmega2560-16CU
+#  复核命令单 | ATmega2560 | ATmega2560-16CU
 # 主题: 主电源输入与稳压（引脚与电气） | 域: 电源/低功耗 | 焦点: XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）
 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:mega
-echo 'verify R04-004 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）；GND（数字/模拟地单点汇接） | XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） / GND（数字/模拟地单点汇接） 复用与电平/量程核对 | R04-004-P162 |
-| 寄存器与标志 | WDTCSR / ADCSRA | 示例配置值 0x58；按 Microchip ATmega2560 Datasheet DS40002200 读回 | R04-004-R138 |
-| 时序/功率参数（示例） | PWM 示例 1250 Hz；占空比 61%；采样周期 14 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-004-T830 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3269 mV；AVCC/AREF 去耦不足导致 ADC 噪声大 | 断电检查接线与极性后重试并记录波形 | R04-004-E675 |
-| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | ATmega2560-16CU；保留日志/波形/寄存器读回 | R04-004-C734 |
+| 本页引脚组合 | XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）；GND（数字/模拟地单点汇接） | XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） / GND（数字/模拟地单点汇接） 复用与电平/量程核对 | |
+| 寄存器与标志 | WDTCSR / ADCSRA | 示例配置值 0x58；按 Microchip ATmega2560 Datasheet DS40002200 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1250 Hz；占空比 61%；采样周期 14 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3269 mV；AVCC/AREF 去耦不足导致 ADC 噪声大 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | ATmega2560-16CU；保留日志/波形/寄存器读回 | |
 
 - 本篇比对顺序：XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） → WDTCSR → AVCC/AREF 去耦不足导致 ADC 噪声大 → `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-004-atmega2560-power-8713；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-004-atmega2560-pinout-power）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电源/低功耗） | GND（数字/模拟地单点汇接） | WDTCSR | sleep_enable() | AVCC/AREF 去耦不足导致 ADC 噪声大 | R04-004-atmega2560-pinout-power-S1-3058 |
-| 快照 2（电源/低功耗） | AVCC（ADC 模拟电源，与 VCC 同电位经 LC/磁珠滤波） | BODCR（按型号） | sleep_cpu() | 睡眠模式电流偏高（未关闭 ADC/定时器/看门狗或引脚悬空） | R04-004-atmega2560-pinout-power-S2-3746 |
-| 快照 3（电源/低功耗） | AREF（模拟参考，加 100nF 对地，不接 VCC 时外部基准） | ADCSRA | sleep_disable() | 看门狗复位（未喂狗或熔丝使能 WDTON） | R04-004-atmega2560-pinout-power-S3-4816 |
-| 快照 4（电源/低功耗） | RESET（10k 上拉到 VCC，可加 100nF 对地） | MCUCR | power_all_disable() | 5V 与 3.3V 模块混接损坏/电平不匹配 | R04-004-atmega2560-pinout-power-S4-8057 |
-| 快照 5（电源/低功耗） | XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） | SMCR | power_all_enable() | 复位引脚被外部强拉或电容过大导致无法启动 | R04-004-atmega2560-pinout-power-S5-7437 |
-| 快照 6（电源/低功耗） | VCC（2.7–5.5V 按型号，5V 典型） | PRR0/PRR1 | wdt_enable() | Brownout/复位（电源跌落或电机/继电器瞬态电流大） | R04-004-atmega2560-pinout-power-S6-7235 |
-| 快照 7（电源/低功耗） | GND（数字/模拟地单点汇接） | WDTCSR | wdt_reset() | AVCC/AREF 去耦不足导致 ADC 噪声大 | R04-004-atmega2560-pinout-power-S7-5630 |
-| 快照 8（电源/低功耗） | AVCC（ADC 模拟电源，与 VCC 同电位经 LC/磁珠滤波） | BODCR（按型号） | set_sleep_mode() | 睡眠模式电流偏高（未关闭 ADC/定时器/看门狗或引脚悬空） | R04-004-atmega2560-pinout-power-S8-5932 |
-| 快照 9（电源/低功耗） | AREF（模拟参考，加 100nF 对地，不接 VCC 时外部基准） | ADCSRA | sleep_enable() | 看门狗复位（未喂狗或熔丝使能 WDTON） | R04-004-atmega2560-pinout-power-S9-9186 |
-| 快照 10（电源/低功耗） | RESET（10k 上拉到 VCC，可加 100nF 对地） | MCUCR | sleep_cpu() | 5V 与 3.3V 模块混接损坏/电平不匹配 | R04-004-atmega2560-pinout-power-S10-7387 |
+| 快照 1（电源/低功耗） | GND（数字/模拟地单点汇接） | WDTCSR | sleep_enable | AVCC/AREF 去耦不足导致 ADC 噪声大 | |
+| 快照 2（电源/低功耗） | AVCC（ADC 模拟电源，与 VCC 同电位经 LC/磁珠滤波） | BODCR（按型号） | sleep_cpu | 睡眠模式电流偏高（未关闭 ADC/定时器/看门狗或引脚悬空） | |
+| 快照 3（电源/低功耗） | AREF（模拟参考，加 100nF 对地，不接 VCC 时外部基准） | ADCSRA | sleep_disable | 看门狗复位（未喂狗或熔丝使能 WDTON） | |
+| 快照 4（电源/低功耗） | RESET（10k 上拉到 VCC，可加 100nF 对地） | MCUCR | power_all_disable | 5V 与 3.3V 模块混接损坏/电平不匹配 | |
+| 快照 5（电源/低功耗） | XTAL1/XTAL2（16MHz 晶振 + 22pF 负载电容，按板卡） | SMCR | power_all_enable | 复位引脚被外部强拉或电容过大导致无法启动 | |
+| 快照 6（电源/低功耗） | VCC（2.7–5.5V 按型号，5V 典型） | PRR0/PRR1 | wdt_enable | Brownout/复位（电源跌落或电机/继电器瞬态电流大） | |
+| 快照 7（电源/低功耗） | GND（数字/模拟地单点汇接） | WDTCSR | wdt_reset | AVCC/AREF 去耦不足导致 ADC 噪声大 | |
+| 快照 8（电源/低功耗） | AVCC（ADC 模拟电源，与 VCC 同电位经 LC/磁珠滤波） | BODCR（按型号） | set_sleep_mode | 睡眠模式电流偏高（未关闭 ADC/定时器/看门狗或引脚悬空） | |
+| 快照 9（电源/低功耗） | AREF（模拟参考，加 100nF 对地，不接 VCC 时外部基准） | ADCSRA | sleep_enable | 看门狗复位（未喂狗或熔丝使能 WDTON） | |
+| 快照 10（电源/低功耗） | RESET（10k 上拉到 VCC，可加 100nF 对地） | MCUCR | sleep_cpu | 5V 与 3.3V 模块混接损坏/电平不匹配 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `RAIL 80 2168mV 73mA 0x35 0x27` | 电源轨/电流/低功耗记录模板 | R04-004-V080 |
-| V2 | `RAIL 51 2273mV 21mA 0x25 0xF6` | 电源轨/电流/低功耗记录模板 | R04-004-V956 |
-| V3 | `RAIL 80 2161mV 234mA 0x5A 0xE2` | 电源轨/电流/低功耗记录模板 | R04-004-V097 |
-| V4 | `RAIL 51 2314mV 189mA 0xA1 0xBF` | 电源轨/电流/低功耗记录模板 | R04-004-V324 |
-| V5 | `RAIL 80 3109mV 401mA 0x67 0x4B` | 电源轨/电流/低功耗记录模板 | R04-004-V354 |
-| V6 | `RAIL 51 2841mV 359mA 0x1E 0xF5` | 电源轨/电流/低功耗记录模板 | R04-004-V377 |
-| V7 | `RAIL 80 2379mV 353mA 0x2E 0xD0` | 电源轨/电流/低功耗记录模板 | R04-004-V914 |
-| V8 | `RAIL 51 2853mV 28mA 0xD9 0x85` | 电源轨/电流/低功耗记录模板 | R04-004-V504 |
-| V9 | `RAIL 80 2408mV 24mA 0xA0 0x06` | 电源轨/电流/低功耗记录模板 | R04-004-V017 |
-| V10 | `RAIL 51 2884mV 367mA 0x68 0x4B` | 电源轨/电流/低功耗记录模板 | R04-004-V057 |
+| V1 | `RAIL 80 2168mV 73mA 0x35 0x27` | 电源轨/电流/低功耗记录模板 | |
+| V2 | `RAIL 51 2273mV 21mA 0x25 0xF6` | 电源轨/电流/低功耗记录模板 | |
+| V3 | `RAIL 80 2161mV 234mA 0x5A 0xE2` | 电源轨/电流/低功耗记录模板 | |
+| V4 | `RAIL 51 2314mV 189mA 0xA1 0xBF` | 电源轨/电流/低功耗记录模板 | |
+| V5 | `RAIL 80 3109mV 401mA 0x67 0x4B` | 电源轨/电流/低功耗记录模板 | |
+| V6 | `RAIL 51 2841mV 359mA 0x1E 0xF5` | 电源轨/电流/低功耗记录模板 | |
+| V7 | `RAIL 80 2379mV 353mA 0x2E 0xD0` | 电源轨/电流/低功耗记录模板 | |
+| V8 | `RAIL 51 2853mV 28mA 0xD9 0x85` | 电源轨/电流/低功耗记录模板 | |
+| V9 | `RAIL 80 2408mV 24mA 0xA0 0x06` | 电源轨/电流/低功耗记录模板 | |
+| V10 | `RAIL 51 2884mV 367mA 0x68 0x4B` | 电源轨/电流/低功耗记录模板 | |
 
 ## 来源与口径
 
@@ -166,7 +164,7 @@ echo 'verify R04-004 done'
 - avr-libc 2.2.0 User Manual
 - Microchip ATmega2560 Errata（2026-12 核验）
 
-- 口径说明（R04-004-atmega2560-pinout-power）：适用 ATmega2560-16CU，主题「主电源输入与稳压（引脚与电气）」，域 电源/低功耗 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ATmega2560-16CU，主题「主电源输入与稳压（引脚与电气）」，域电源/低功耗与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -175,5 +173,9 @@ echo 'verify R04-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-005（同系列同表型）](./r04-atmega2560-pinout-005.md)
-- [上一轮同类速查表 R03](./r03-atmega2560-pinout-004.md)
+- [相关速查表：（同系列同表型）](./r04-atmega2560-pinout-005.md)
+- [上一轮同类速查表](./r03-atmega2560-pinout-004.md)
+
+---
+
+**上一篇**：[ATmega2560 引脚映射速查表：PWM 高频驱动与走线（引脚与电气）（ATmega2560](./r04-atmega2560-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 引脚映射速查表：电源去耦与地回流（引脚与电气）（RAMPS 1.4 控制板](./r04-atmega2560-pinout-005.md)

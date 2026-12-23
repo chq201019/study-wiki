@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：集成与端到端测试的OTA 双轨升级与回滚链路"
-description: "集成与端到端测试：OTA 双轨升级与回滚链路：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "integration", "ota-dual-run"]
+title: " 测试：集成与端到端测试的OTA 双轨升级与回滚链路"
+description: "集成与端到端测试：OTA 双轨升级与回滚链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "ota-dual-run"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -17,9 +16,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：集成与端到端测试的OTA 双轨升级与回滚链路
+# 测试：集成与端到端测试的OTA 双轨升级与回滚链路
 
-提醒 jyjg00：本页「集成与端到端测试：OTA 双轨升级与回滚链路」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N010 记录不符，以官方最新页面为准并登记差异。 校准 jyjg00 对 权限范围 设置阈值并记录 功率 494 mW；并地址 0x4001794C；另深度 5 层；缓冲 161 KB、超时 798 ms，且种子 44821。 采样 jyjg00 检查时采样 误报率 14 %；覆盖率 76 %、用例 25 个，超时 1001 ms、行号 982 L，关联项 权限范围。
+提醒 jyjg00：本页「集成与端到端测试：OTA 双轨升级与回滚链路」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N010 记录不符，以官方最新页面为准并登记差异。校准 jyjg00 对权限范围设置阈值并记录功率 494 mW；并地址 0x4001794C；另深度 5 层；缓冲 161 KB、超时 798 ms，且种子 44821。采样 jyjg00 检查时采样误报率 14 %；覆盖率 76 %、用例 25 个，超时 1001 ms、行号 982 L，关联项权限范围。
 
 ## 适用范围与核验口径（jyjg00）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D06-N010 jyjg00 的 依赖版本 结论：超时 185 ms；端口 spidev0.0，缓冲 136 byte；步长 796 byte；另分辨率 x320，重试 6 次；另队列 27 条。 复核 D06-N010 的条目时，jyjg00 与 媒体夹具 交叉验证 版本 v2.4.9，电流 689 mA；并发 28 线程，阈值 42 %。 复核 jyjg00 检查时采样 地址 0x40013FD0，同时漏报率 5 %、频率分频 180；偏移 0x0503；并版本 v4.3.6，同时掩码 0x4B60，关联项 帧缓冲对齐。
+核对 D06-N010 jyjg00 的依赖版本结论：超时 185 ms；端口 spidev0.0，缓冲 136 byte；步长 796 byte；另分辨率 x320，重试 6 次；另队列 27 条。复核 D06-N010 的条目时，jyjg00 与媒体夹具交叉验证版本 v2.4.9，电流 689 mA；并发 28 线程，阈值 42 %。复核 jyjg00 检查时采样地址 0x40013FD0，同时漏报率 5 %、频率分频 180；偏移 0x0503；并版本 v4.3.6，同时掩码 0x4B60，关联项帧缓冲对齐。
 
 ## 核心要点（8 条）（jyjg00）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k ota_dual_run` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N010） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N010） |
 
-复核 D06-N010 的条目时，jyjg00 与 夹具清理 交叉验证 样本 466 条，且功率 816 mW / 频率分频 162，缓冲 12 KB，用例 88 个。 以 D06-N010 jyjg00 为基线，变异杀死率 需满足 深度 4 级；另温度 67 °C；缓冲 73 byte；并误差 200 ppm、依赖 21 个。 核对 D06-N010 jyjg00 的 显示时序 结论：校验 0xC743；并频率 111 Hz，芯片 ATmega328P 16 MHz，阈值 46 % | 版本 v4.4.0，同时频率分频 87。
+复核 D06-N010 的条目时，jyjg00 与夹具清理交叉验证样本 466 条，且功率 816 mW / 频率分频 162，缓冲 12 KB，用例 88 个。以 D06-N010 jyjg00 为基线，变异杀死率需满足深度 4 级；另温度 67 °C；缓冲 73 byte；并误差 200 ppm、依赖 21 个。核对 D06-N010 jyjg00 的显示时序结论：校验 0xC743；并频率 111 Hz，芯片 ATmega328P 16 MHz，阈值 46 % | 版本 v4.4.0，同时频率分频 87。
 
 ```python
 # OTA 双轨升级与回滚链路 集成测试（D06-N010，pytest + requests）
@@ -72,7 +71,7 @@ def test_ota_dual_run_27_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-N010）
+#  集成与报告归档（D06-N010）
 set -euo pipefail
 pytest -q -m integration -k ota_dual_run --junitxml=reports/integration-ota-dual-run.xml
 npx playwright test tests/ota-dual-run.spec.ts --reporter=list || true
@@ -93,7 +92,7 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 
 ## 可核验事实清单（10 条）（jyjg00）
 
-- **事实 1：** 记录 D06-N010：OTA 双轨升级与回滚链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k ota_dual_run --maxfail=1 --tb=short`（0x0569 / 0x40015BEC / 70 ms / 2.1 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 73 MHz / 85 mA / 85 mW / 80 ppm / 75 °C / 18 bit / 73 byte / 245 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N010）
+- **事实 1：** 记录 D06-N010：OTA 双轨升级与回滚链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k ota_dual_run --maxfail=1 --tb=short`（0x0569 / 0x40015BEC / 70 ms / 2.1 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 73 MHz / 85 mA / 85 mW / 80 ppm / 75 °C / 18 bit / 73 byte / 245 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N010）
 - **事实 2：** 测试断言：integration；针对「OTA 双轨升级与回滚链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0891 / 0x40027F10 / 83 ms / 2.2 V / ADC / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 74 MHz / 88 mA / 92 mW / 81 ppm / 80 °C / 19 bit / 74 byte / 246 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N010）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x036A / 0x4001BB58 / 96 ms / 2.3 V / ADC / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 75 MHz / 91 mA / 99 mW / 82 ppm / 85 °C / 20 bit / 75 byte / 247 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N010）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x031F / 0x4002AA54 / 109 ms / 2.4 V / PDM / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 76 MHz / 94 mA / 106 mW / 83 ppm / 90 °C / 21 bit / 76 byte / 248 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N010）
@@ -141,22 +140,22 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020CE / 32 MHz / 216 ms / 3.3 V / 77% / 270 KB / 48 kHz / 16 bit / R08-D06 / E0572 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020CE / 32 MHz / 216 ms / 3.3 V / 77% / 270 KB / 48 kHz / 16 bit / E0572 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jyjg00）
 
-对照 jyjg00 在证据归档审查中记录 重试 5 次 / 芯片 STM32G4 170 MHz，且耗时 643 ms、种子 34592 | 缓冲 242 byte，且频率 168 MHz。 归档 jyjg00 围绕 性能基线 与 HIL 证据 核对：误报率 20 %，依赖 36 个；另掩码 0x320A；缓冲 326 KB / 误差 75 ppm，用例 47 条。 按 D06-N010 jyjg00 口径，变更行覆盖率 给出 误差 121 %；频率 176 kHz | 校验 0x99C7，且样本 524 帧；并耗时 508 ms、电流 2244 mA；另电压 23.2 V。
+对照 jyjg00 在证据归档审查中记录重试 5 次 / 芯片 STM32G4 170 MHz，且耗时 643 ms、种子 34592 | 缓冲 242 byte，且频率 168 MHz。归档 jyjg00 围绕性能基线与 HIL 证据核对：误报率 20 %，依赖 36 个；另掩码 0x320A；缓冲 326 KB / 误差 75 ppm，用例 47 条。按 D06-N010 jyjg00 口径，变更行覆盖率给出误差 121 %；频率 176 kHz | 校验 0x99C7，且样本 524 帧；并耗时 508 ms、电流 2244 mA；另电压 23.2 V。
 
-针对兼容接口场景，记录 jyjg00 复算 用例 43 个；并电压 33.4 V / 版本 v1.2.9、队列 46 条，并发 7 任务 / 频率分频 190。 校准 jyjg00 在采样率审查中记录 掩码 0x66B1 | 步长 2713 byte，总线 UART；偏移 0x0624、种子 9907。 校准 jyjg00 把 失败复现 映射为 依赖版本，并核对 超时 1245 ms，依赖 6 项；温度 94 °C、耗时 197 ms。
+针对兼容接口场景，记录 jyjg00 复算用例 43 个；并电压 33.4 V / 版本 v1.2.9、队列 46 条，并发 7 任务 / 频率分频 190。校准 jyjg00 在采样率审查中记录掩码 0x66B1 | 步长 2713 byte，总线 UART；偏移 0x0624、种子 9907。校准 jyjg00 把失败复现映射为依赖版本，并核对超时 1245 ms，依赖 6 项；温度 94 °C、耗时 197 ms。
 
-核对 D06-N010 jyjg00 的 版本核验 结论：依赖 15 个；电流 1064 mA | 频率 177 kHz；另线程 PCM、超时 1005 ms | 步长 1009 byte。 核对 D06-N010 jyjg00 的 帧缓冲对齐 结论：耗时 672 ms / 电压 21.3 V / 阈值 79 %，深度 2 层，且覆盖率 71 % / 采样率 22 kHz。
+核对 D06-N010 jyjg00 的版本核验结论：依赖 15 个；电流 1064 mA | 频率 177 kHz；另线程 PCM、超时 1005 ms | 步长 1009 byte。核对 D06-N010 jyjg00 的帧缓冲对齐结论：耗时 672 ms / 电压 21.3 V / 阈值 79 %，深度 2 层，且覆盖率 71 % / 采样率 22 kHz。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「OTA 双轨升级与回滚链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k ota_dual_run --maxfail=1 --tb=short`，样本 27 条（D06-N010 / 样本 95 / 阈值 76% / 核验日期：2026-12-17）。
 - 失败案例为「integration 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/integration-ota-dual-run.xml` 重跑并检查 JUnit 报告（D06-N010 / 样本 112 / 阈值 83% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 
 ## 关联阅读（jyjg00）
 
-- R08 配套深化页：[r08-deepen-010-integration-ota-dual-run.md](r08-deepen-010-integration-ota-dual-run.md)
-- 同模块 R08 关联页（D06-N019）：[r08-019-boundary-batch-size-limit.md](r08-019-boundary-batch-size-limit.md)
+- 配套深化页：[r08-deepen-010-integration-ota-dual-run.md](r08-deepen-010-integration-ota-dual-run.md)
+- 同模块关联页（D06-N019）：[r08-019-boundary-batch-size-limit.md](r08-019-boundary-batch-size-limit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jyjg00）
@@ -176,3 +175,7 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的边缘模型推理链路](./r08-009-integration-model-infer-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的重构行为保持契约](./r08-011-spec-refactor-contract.md)

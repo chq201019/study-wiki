@@ -1,6 +1,6 @@
 ---
-title: "RK3568/RK3566/RK3588 API 对照速查表：复位与上电时序（API 与寄存器）（RK3568 EVB · R04-010）"
-description: "RK3568/RK3566/RK3588 API 对照速查表：复位与上电时序（API 与寄存器）；适用 RK3568 EVB 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 API 对照速查表：复位与上电时序（API 与寄存器）（RK3568 EVB）"
+description: "RK3568/RK3566/RK3588 API 对照速查表：复位与上电时序（API 与寄存器）；适用 RK3568 EVB 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rockchip"
   - "topic/power"
   - "power"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "API 对照"
 series: "rockchip"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3568 EVB / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -24,9 +22,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 API 对照速查表：复位与上电时序（API 与寄存器）（RK3568 EVB · R04-010）
+# RK3568/RK3566/RK3588 API 对照速查表：复位与上电时序（API 与寄存器）（RK3568 EVB）
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568 EVB）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-010 ｜ **本页**：R04-010-rockchip-api-power
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568 EVB）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,14 +32,14 @@ sources:
 - 芯片/内核：ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm）
 - 存储与 SDK：RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5；Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x
 - 文档版本：Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电源/低功耗：RK3568/RK3566/RK3588 电源/热管理/低功耗
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电源/低功耗：RK3568/RK3566/RK3588 电源/热管理/低功耗
 - 表型/平台组：API 对照（linux-sbc / rockchip）
 - 核验日期：2026-12-16
-- 本表编号：R04-010-rockchip-api-power
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜复位与上电时序（API 与寄存器）**：RK3568/RK3566/RK3588（适用 RK3568 EVB）以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「复位与上电时序（API 与寄存器）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-010-rockchip-api-power。
+1. **主题定位与适用范围｜复位与上电时序（API 与寄存器）**：RK3568/RK3566/RK3588（适用 RK3568 EVB）以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「复位与上电时序（API 与寄存器）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **复位与上电时序（API 与寄存器）｜API 体系与版本**：RK3568/RK3566/RK3588（RK3568 EVB）运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree。本篇聚焦「复位与上电时序（API 与寄存器）」，对比初始化、采样/输出、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
 3. **复位与上电时序（API 与寄存器）｜初始化与引脚设定 API**：dmesg | grep -i -E 'thermal|regulator|brownout'、rtcwake -m mem -s 60；配合 /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 理解底层；先时钟/复位，再引脚复用与模拟/上下拉/开漏设定，再外设模式与速率/量程。
 4. **复位与上电时序（API 与寄存器）｜采样/输出/读写 API**：cat /sys/class/thermal/thermal_zone0/temp、cat /sys/class/regulator/regulator.*/name；先查验 cat /sys/class/thermal/thermal_zone0/temp 的通道/参考/分频/占空比；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
@@ -58,7 +56,7 @@ sources:
 
 | 功能 | API A | API B/寄存器对照 | 注意 |
 | --- | --- | --- | --- |
-| 复位与上电时序（API 与寄存器） 功能 1 | `dmesg / grep -i -E 'thermal/regulator/brownout'` | `rtcwake -m mem -s 60`（错误：RTC 时间丢失（RTC 电池未装/未使能）） | SDK: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；注意初始化顺序与返回码；焦点 散热片/风扇（高负载 SoC 需散热，按板卡） |
+| 复位与上电时序（API 与寄存器） 功能 1 | `dmesg / grep -i -E 'thermal/regulator/brownout'` | `rtcwake -m mem -s 60`（错误：RTC 时间丢失（RTC 电池未装/未使能）） | SDK: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；注意初始化顺序与返回码；焦点散热片/风扇（高负载 SoC 需散热，按板卡） |
 | 复位与上电时序（API 与寄存器） 功能 2 | `rtcwake -m mem -s 60` | `/sys/class/thermal/thermal_zone0/temp`（错误：PMIC/regulator 配置冲突（设备树节点错误）） | SDK: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；注意初始化顺序与返回码；焦点 RTC 电池/唤醒引脚（按板卡） |
 | 复位与上电时序（API 与寄存器） 功能 3 | `cat /sys/class/thermal/thermal_zone0/temp` | `/sys/class/regulator/regulator.*/name`（错误：过热降频/关机（散热不足或环境温度高）） | SDK: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；注意初始化顺序与返回码；焦点 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） |
 | 复位与上电时序（API 与寄存器） 功能 4 | `cat /sys/class/regulator/regulator.*/name` | `/sys/class/hwmon/`（错误：欠压告警/复位（电源适配器电流不足或线缆压降大）） | SDK: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；注意初始化顺序与返回码；焦点 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） |
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R04-010 · RK3568/RK3566/RK3588 · 电源/热/低功耗 | 核验日期 2026-12-16
+#  · RK3568/RK3566/RK3588 · 电源/热/低功耗 | 核验日期 2026-12-16
 # 主题: 复位与上电时序（API 与寄存器） | 适用: RK3568 EVB
 cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null || true
 ls /sys/class/regulator/ 2>/dev/null | head -10
@@ -79,80 +77,80 @@ dmesg | grep -i -E 'thermal|regulator|brownout|undervoltage' | tail -5
 
 ## 使用与核验建议
 
-本篇面向 RK3568/RK3566/RK3588（RK3568 EVB）的「复位与上电时序（API 与寄存器）」场景，先锁定焦点资源 cat /sys/class/thermal/thermal_zone0/temp 与 cat /sys/power/state，再用对照表规划引脚、电平、寄存器与命令。 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-010-rockchip-api-power）。
+本篇面向 RK3568/RK3566/RK3588（RK3568 EVB）的「复位与上电时序（API 与寄存器）」场景，先锁定焦点资源 cat /sys/class/thermal/thermal_zone0/temp 与 cat /sys/power/state，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- RTC 时间丢失（RTC 电池未装/未使能）（本篇 R04-010-rockchip-api-power 观察项）。
-- PMIC/regulator 设定冲突（设备树节点错误）（本篇 R04-010-rockchip-api-power 观察项）。
-- 过热降频/关机（散热不足或环境温度高）（本页 R04-010-rockchip-api-power 观察项）。
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「复位与上电时序（API 与寄存器）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇 R04-010-rockchip-api-power）
-- 版本边界：R04-010-rockchip-api-power 以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- RTC 时间丢失（RTC 电池未装/未使能）（本篇观察项）。
+- PMIC/regulator 设定冲突（设备树节点错误）（本篇观察项）。
+- 过热降频/关机（散热不足或环境温度高）（本页观察项）。
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「复位与上电时序（API 与寄存器）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇）
+- 版本边界：以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-010-rockchip-api-power 迁移前先比对「复位与上电时序（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cat /sys/class/thermal/thermal_zone0/temp 与 cat /sys/power/state），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「复位与上电时序（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cat /sys/class/thermal/thermal_zone0/temp 与 cat /sys/power/state），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-010）
+## 模拟/功率实作任务单
 
 - 任务 A（RK3568 EVB）：围绕「复位与上电时序（API 与寄存器）」在 cat /sys/class/thermal/thermal_zone0/temp 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并复核 `rtcwake -m mem -s 60` 的读回值。
-- 任务 B：以 cat /sys/power/state 作交叉查验，对照 `/sys/class/thermal/thermal_zone0/temp` 与 `板载 PMIC/稳压器与电源指示（按板卡）` 查验波形、电平与状态标志，记录 R04-010 实测数据。
+- 任务 B：以 cat /sys/power/state 作交叉查验，对照 `/sys/class/thermal/thermal_zone0/temp` 与 `板载 PMIC/稳压器与电源指示（按板卡）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RTC 时间丢失（RTC 电池未装/未使能）」边界场景，按本篇定位步骤排查并用 `echo 0 > /sys/class/pwm/pwmchip0/export` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜R04-010｜本篇 R04-010-rockchip-api-power｜核验人/日期：______。
+- 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-010 复核命令单 | RK3568/RK3566/RK3588 | RK3568 EVB
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3568 EVB
 # 主题: 复位与上电时序（API 与寄存器） | 域: 电源/低功耗 | 焦点: cat /sys/class/thermal/thermal_zone0/temp
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
-echo 'verify R04-010 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 板载 PMIC/稳压器与电源指示（按板卡）；RTC 电池/唤醒引脚（按板卡） | cat /sys/class/thermal/thermal_zone0/temp / cat /sys/power/state 复用与电平/量程核对 | R04-010-P599 |
-| 寄存器与标志 | /sys/class/regulator/regulator.*/name / /sys/power/state | 示例配置值 0x49；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R04-010-R985 |
-| 时序/功率参数（示例） | PWM 示例 650 Hz；占空比 54%；采样周期 28 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-010-T721 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3205 mV；PMIC/regulator 配置冲突（设备树节点错误） | 断电检查接线与极性后重试并记录波形 | R04-010-E089 |
-| 复核命令与证据 | `gpiomon -c gpiochip0 42` | RK3568 EVB；保留日志/波形/寄存器读回 | R04-010-C462 |
+| 本页引脚组合 | 板载 PMIC/稳压器与电源指示（按板卡）；RTC 电池/唤醒引脚（按板卡） | cat /sys/class/thermal/thermal_zone0/temp / cat /sys/power/state 复用与电平/量程核对 | |
+| 寄存器与标志 | /sys/class/regulator/regulator.*/name / sys/power/state | 示例配置值 0x49；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序/功率参数（示例） | PWM 示例 650 Hz；占空比 54%；采样周期 28 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3205 mV；PMIC/regulator 配置冲突（设备树节点错误） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `gpiomon -c gpiochip0 42` | RK3568 EVB；保留日志/波形/寄存器读回 | |
 
 - 本表查验顺序：板载 PMIC/稳压器与电源指示（按板卡） → /sys/class/regulator/regulator.*/name → PMIC/regulator 设置冲突（设备树节点错误） → `gpiomon -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-010-rockchip-power-7134；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-010-rockchip-api-power）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 cat /sys/class/thermal/thermal_zone0/temp。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 cat /sys/class/thermal/thermal_zone0/temp。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | PMIC/regulator 配置冲突（设备树节点错误） | R04-010-rockchip-api-power-S1-9918 |
-| 快照 2（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | R04-010-rockchip-api-power-S2-4023 |
-| 快照 3（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | R04-010-rockchip-api-power-S3-7873 |
-| 快照 4（电源/低功耗） | GND（多排针共地，电机/大电流独立回路单点汇接） | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | cat /sys/class/thermal/thermal_zone0/temp | 5V 排针带大负载导致板卡重启/掉压 | R04-010-rockchip-api-power-S4-3164 |
-| 快照 5（电源/低功耗） | 板载 PMIC/稳压器与电源指示（按板卡） | rtcwake -m mem -s 60 | cat /sys/class/regulator/regulator.*/name | 低功耗唤醒失败（唤醒源未配置/固件不支持） | R04-010-rockchip-api-power-S5-0491 |
-| 快照 6（电源/低功耗） | 散热片/风扇（高负载 SoC 需散热，按板卡） | /sys/class/thermal/thermal_zone0/temp | cat /sys/power/state | RTC 时间丢失（RTC 电池未装/未使能） | R04-010-rockchip-api-power-S6-8244 |
-| 快照 7（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | PMIC/regulator 配置冲突（设备树节点错误） | R04-010-rockchip-api-power-S7-3271 |
-| 快照 8（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | R04-010-rockchip-api-power-S8-3897 |
-| 快照 9（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | R04-010-rockchip-api-power-S9-3594 |
-| 快照 10（电源/低功耗） | GND（多排针共地，电机/大电流独立回路单点汇接） | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | cat /sys/class/thermal/thermal_zone0/temp | 5V 排针带大负载导致板卡重启/掉压 | R04-010-rockchip-api-power-S10-6517 |
+| 快照 1（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | PMIC/regulator 配置冲突（设备树节点错误） | |
+| 快照 2（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | |
+| 快照 3（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | |
+| 快照 4（电源/低功耗） | GND（多排针共地，电机/大电流独立回路单点汇接） | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | cat /sys/class/thermal/thermal_zone0/temp | 5V 排针带大负载导致板卡重启/掉压 | |
+| 快照 5（电源/低功耗） | 板载 PMIC/稳压器与电源指示（按板卡） | rtcwake -m mem -s 60 | cat /sys/class/regulator/regulator.*/name | 低功耗唤醒失败（唤醒源未配置/固件不支持） | |
+| 快照 6（电源/低功耗） | 散热片/风扇（高负载 SoC 需散热，按板卡） | /sys/class/thermal/thermal_zone0/temp | cat /sys/power/state | RTC 时间丢失（RTC 电池未装/未使能） | |
+| 快照 7（电源/低功耗） | RTC 电池/唤醒引脚（按板卡） | /sys/class/regulator/regulator.*/name | cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | PMIC/regulator 配置冲突（设备树节点错误） | |
+| 快照 8（电源/低功耗） | 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） | /sys/class/hwmon/ | dmesg / grep -i -E 'thermal/regulator/brownout' | 过热降频/关机（散热不足或环境温度高） | |
+| 快照 9（电源/低功耗） | 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | /sys/power/state | rtcwake -m mem -s 60 | 欠压告警/复位（电源适配器电流不足或线缆压降大） | |
+| 快照 10（电源/低功耗） | GND（多排针共地，电机/大电流独立回路单点汇接） | /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor | cat /sys/class/thermal/thermal_zone0/temp | 5V 排针带大负载导致板卡重启/掉压 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `RAIL 80 2697mV 404mA 0xA6 0x3E` | 电源轨/电流/低功耗记录模板 | R04-010-V048 |
-| V2 | `RAIL 51 2544mV 415mA 0xB0 0x15` | 电源轨/电流/低功耗记录模板 | R04-010-V152 |
-| V3 | `RAIL 80 2675mV 289mA 0x80 0xDF` | 电源轨/电流/低功耗记录模板 | R04-010-V369 |
-| V4 | `RAIL 51 2189mV 188mA 0xD3 0xE1` | 电源轨/电流/低功耗记录模板 | R04-010-V902 |
-| V5 | `RAIL 80 3108mV 243mA 0x2B 0x03` | 电源轨/电流/低功耗记录模板 | R04-010-V146 |
-| V6 | `RAIL 51 2023mV 240mA 0x92 0x9B` | 电源轨/电流/低功耗记录模板 | R04-010-V349 |
-| V7 | `RAIL 80 2980mV 421mA 0x03 0x5B` | 电源轨/电流/低功耗记录模板 | R04-010-V348 |
-| V8 | `RAIL 51 2081mV 167mA 0xF3 0x94` | 电源轨/电流/低功耗记录模板 | R04-010-V560 |
-| V9 | `RAIL 80 3207mV 447mA 0xE1 0xA8` | 电源轨/电流/低功耗记录模板 | R04-010-V387 |
-| V10 | `RAIL 51 2887mV 479mA 0x75 0xF9` | 电源轨/电流/低功耗记录模板 | R04-010-V945 |
+| V1 | `RAIL 80 2697mV 404mA 0xA6 0x3E` | 电源轨/电流/低功耗记录模板 | |
+| V2 | `RAIL 51 2544mV 415mA 0xB0 0x15` | 电源轨/电流/低功耗记录模板 | |
+| V3 | `RAIL 80 2675mV 289mA 0x80 0xDF` | 电源轨/电流/低功耗记录模板 | |
+| V4 | `RAIL 51 2189mV 188mA 0xD3 0xE1` | 电源轨/电流/低功耗记录模板 | |
+| V5 | `RAIL 80 3108mV 243mA 0x2B 0x03` | 电源轨/电流/低功耗记录模板 | |
+| V6 | `RAIL 51 2023mV 240mA 0x92 0x9B` | 电源轨/电流/低功耗记录模板 | |
+| V7 | `RAIL 80 2980mV 421mA 0x03 0x5B` | 电源轨/电流/低功耗记录模板 | |
+| V8 | `RAIL 51 2081mV 167mA 0xF3 0x94` | 电源轨/电流/低功耗记录模板 | |
+| V9 | `RAIL 80 3207mV 447mA 0xE1 0xA8` | 电源轨/电流/低功耗记录模板 | |
+| V10 | `RAIL 51 2887mV 479mA 0x75 0xF9` | 电源轨/电流/低功耗记录模板 | |
 
 ## 来源与口径
 
@@ -161,7 +159,7 @@ echo 'verify R04-010 done'
 - Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图
 - libgpiod 2.1.x / Linux gpio+pwm 子系统文档
 
-- 口径说明（R04-010-rockchip-api-power）：适用 RK3568 EVB，主题「复位与上电时序（API 与寄存器）」，域 电源/低功耗 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 RK3568 EVB，主题「复位与上电时序（API 与寄存器）」，域电源/低功耗与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -170,5 +168,9 @@ echo 'verify R04-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-011（同系列同表型）](./r04-rockchip-api-011.md)
-- [上一轮同类速查表 R03](./r03-rockchip-api-010.md)
+- [相关速查表：（同系列同表型）](./r04-rockchip-api-011.md)
+- [上一轮同类速查表](./r03-rockchip-api-010.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 API 对照速查表：电源去耦与地回流（API 与寄存器](./r04-rockchip-api-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 API 对照速查表：模拟电源 AVCC/VDDA 与参](./r04-rockchip-api-011.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界（nRF52840 Dongle · R02-002）"
-description: "nRF52 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界（nRF52840 Dongle）"
+description: "nRF52 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界（nRF52840 Dongle · R02-002）
+# nRF52 外设/寄存器速查表：TIMER/GPIOTE 同步与停止边界（nRF52840 Dongle）
 
-> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **时钟使能、复位与访问前提（TIMER/GPIOTE 同步与停止边界）**：调试时优先查明 GPIO_DETECT 的外设时钟/复位是否已使能；nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **TIMER/GPIOTE 同步与停止边界｜寄存器设置顺序（焦点 GPIO_DETECT）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 GPIO_DETECT 与 GPIOTE_INTENSET/EVENTS_IN[n] 查明写入生效。
 8. **TIMER/GPIOTE 同步与停止边界 / 中断优先级与并发**：TIMER2_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误 · TIMER/GPIOTE 同步与停止边界**：禁止把其他系列寄存器/位域套用到 nRF52；APP_ERROR_CHECK 触发断言/死循环 是「TIMER/GPIOTE 同步与停止边界」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **高发寄存器误配与勘误 · TIMER/GPIOTE 同步与停止边界**：禁止把其他系列寄存器/位域套用到 nRF52；APP_ERROR_CHECK 触发断言/死循环是「TIMER/GPIOTE 同步与停止边界」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（TIMER/GPIOTE 同步与停止边界）**：运用 nrfutil device list、arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 或调试器读回 GPIO_DETECT 与外设状态寄存器；结合 P0.09/P0.10（NFC1/NFC2，默认 NFC 复用，需 UICR 关闭） 的实测波形/电平判断是设置故障还是电气故障。
-11. **TIMER/GPIOTE 同步与停止边界｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUTCLR 等目标寄存器逐项测试。
+11. **TIMER/GPIOTE 同步与停止边界｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUTCLR 等目标寄存器逐项测试。
 12. **TIMER/GPIOTE 同步与停止边界 / 来源与边界说明**：核验日期 2026-12-16；基于 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · nRF52840 Dongle · R02-002
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · nRF52840 Dongle · 
  * 主题: TIMER/GPIOTE 同步与停止边界 | 焦点: GPIO_DETECT */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -79,7 +77,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 nRF52840 Dongle 的「TIMER/GPIOTE 同步与停止边界」比对清单查验 GPIO_DETECT 与 GPIOTE_INTENSET/EVENTS_IN[n]，以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 nRF52840 Dongle 的「TIMER/GPIOTE 同步与停止边界」比对清单查验 GPIO_DETECT 与 GPIOTE_INTENSET/EVENTS_IN[n]，以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「TIMER/GPIOTE 同步与停止边界」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（nRF52840 Dongle）：围绕「TIMER/GPIOTE 同步与停止边界」在 GPIO_DETECT 上搭建最小复验，记录 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 的输出，并复核 `GPIO_OUTSET` 的读回值。
-- 任务 B：以 GPIOTE_INTENSET/EVENTS_IN[n] 作交叉查验，对照 `RTC_TASKS_START/STOP/CLEAR` 与 `SAADC_IRQn` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 GPIOTE_INTENSET/EVENTS_IN[n] 作交叉查验，对照 `RTC_TASKS_START/STOP/CLEAR` 与 `SAADC_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NO_MEM（GPIOTE 通道耗尽）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | nRF52 | nRF52840 Dongle
+#  复核命令单 | nRF52 | nRF52840 Dongle
 # 主题: TIMER/GPIOTE 同步与停止边界 | 焦点: GPIO_DETECT
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-nrf52-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-periph-003.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：TIMER CC 与 GPIOTE 输出事件（nRF52840](./r02-nrf52-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF52832-DK](./r02-nrf52-periph-003.md)

@@ -1,9 +1,8 @@
 ---
 title: "任务书五件套——面向抓包分析的上下文与提示设计"
-description: "任务书五件套在 Wireshark/tcpdump 抓包与空口分析（Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志）场景的落地…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r05", "上下文与提示工程", "新写", "packet-capture", "topic/network", "topic/capture"]
+description: "任务书五件套在 Wireshark/tcpdump 抓包与空口分析（Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志）场景的落地…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "packet-capture", "topic/network", "topic/capture"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # 任务书五件套——面向抓包分析的上下文与提示设计
 
-「任务书五件套——面向抓包分析的上下文与提示设计」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-new-005）。 本页按 任务书五件套 组织：验收命令为 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，通过标准为「写目标与完成定义（一条可执行验收命令）（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。」，核验日期 2026-12-16；算例口径 种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）。
+「任务书五件套——面向抓包分析的上下文与提示设计」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-new-005）。本页按任务书五件套组织：验收命令为 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，通过标准为「写目标与完成定义（一条可执行验收命令）（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。」，核验日期 2026-12-16；算例口径种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）。
 
 ## 事实与参数锚点：任务书五件套——面向抓包分析的上下文与提…（D02-new-005）
 
@@ -27,14 +26,14 @@ sources:
 | 关键参数/锚点 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… · 记录 D02-new-005 |
 | 寄存器/环境/约束 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… · 记录 D02-new-005 |
 | 主验证命令 | `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` · 记录 D02-new-005 |
-| 验收指标 | 写目标与完成定义（一条可执行验收命令）。 · 记录 D02-new-005 |
+| 验收指标 | 写目标与完成定义（一条可执行验收命令）。· 记录 D02-new-005 |
 | 适用版本/核验日期 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 /…；核验日期：2026-12-16 · 记录 D02-new-005 |
 
 ## 故障现象与参数对照：任务书五件套——面向抓包分析的上下文与提示设…（D02-new-005）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D02-new-005） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D02-new-005） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -60,34 +59,34 @@ sources:
 
 ## 场景拆解与工程边界：任务书五件套——面向抓包分析的上下文与提…（D02-new-005）
 
-本页 D02-new-005 处理「任务书五件套——面向抓包分析的上下文与提示设计」，对象锁定为 Wireshark/tcpdump 抓包与空口分析，方法以 任务书五件套 为主线，先固定 种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）。（记录 S2503-7959/1） 事实依据来自 tcpdump 手册页 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…。（记录 S2503-7959/2）
+本页 D02-new-005 处理「任务书五件套——面向抓包分析的上下文与提示设计」，对象锁定为 Wireshark/tcpdump 抓包与空口分析，方法以任务书五件套为主线，先固定种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）。（记录 S2503-7959/1） 事实依据来自 tcpdump 手册页与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…。（记录 S2503-7959/2）
 
-具体到 D02-new-005：日志样例：tshark: 1234 packets captured。 具体到 D02-new-005：未切换到 monitor mode 或信道不匹配。 对 D02-new-005 而言，snaplen 截断导致应用层字段缺失，这是后续判定与回归的依据（S2503-7959）。
+具体到 D02-new-005：日志样例：tshark: 1234 packets captured。具体到 D02-new-005：未切换到 monitor mode 或信道不匹配。对 D02-new-005 而言，snaplen 截断导致应用层字段缺失，这是后续判定与回归的依据（S2503-7959）。
 
-在执行记录中补充：写目标与完成定义（一条可执行验收命令），并由 D02-new-005 的验收清单核对（S2503-7959）。 在执行记录中补充：写清允许修改范围与验收/回滚标准，并由 D02-new-005 的验收清单核对（S2503-7959）。 对 D02-new-005 的预算口径（S2503-7959）：输入 1423 token、输出 223 token、折算 USD 0.000695；伴随 0xD197/111 B/-68 dBm/8 s 的复算参数。
+在执行记录中补充：写目标与完成定义（一条可执行验收命令），并由 D02-new-005 的验收清单核对（S2503-7959）。在执行记录中补充：写清允许修改范围与验收/回滚标准，并由 D02-new-005 的验收清单核对（S2503-7959）。对 D02-new-005 的预算口径（S2503-7959）：输入 1423 token、输出 223 token、折算 USD 0.000695；伴随 0xD197/111 B/-68 dBm/8 s 的复算参数。
 
-风险前置检查：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；同时避免 未切换到 monitor mode 或信道不匹配。两项都要写成失败注入或回归用例（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。（记录 S2503-7959/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wireshark/tcpdump 抓包与空口分析 故障先读本页清单避免重复踩坑。（记录 S2503-7959/4）
+风险前置检查：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；同时避免未切换到 monitor mode 或信道不匹配。两项都要写成失败注入或回归用例（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。（记录 S2503-7959/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wireshark/tcpdump 抓包与空口分析故障先读本页清单避免重复踩坑。（记录 S2503-7959/4）
 
-在 D02-new-005 的核查（编号 S2503-7959）中，目标必须写成可验证结果（测试通过/日志无错误/时延达标），禁止写「优化一下」这类不可验收目标。（D02-new-005）。 在执行记录中补充：事实参数写清单位、位宽、协议版本与来源章节，例如 MQTT 3.1.1 Keep Alive 60 s、2.4 GHz 信道 6。（D02-new-005），并由 D02-new-005 的验收清单核对（S2503-7959）。 记录 D02-new-005 的关键前提：tcpdump 使用 -i 指定接口、-nn 禁止解析、-s0 抓完整包、-w 写 pcap、-C 32 -W 8 做约 32 MB×8 的滚动文件。（D02-new-005）；对应 S2503-7959 的证据文件。 记录 D02-new-005/S2503-7959 的示例参数：111 B 帧、0xD197 校验、-68 dBm、8 s 退避、1423/223 token（USD 0.000695）。
+在 D02-new-005 的核查（编号 S2503-7959）中，目标必须写成可验证结果（测试通过/日志无错误/时延达标），禁止写「优化一下」这类不可验收目标。（D02-new-005）。在执行记录中补充：事实参数写清单位、位宽、协议版本与来源章节，例如 MQTT 3.1.1 Keep Alive 60 s、2.4 GHz 信道 6。（D02-new-005），并由 D02-new-005 的验收清单核对（S2503-7959）。记录 D02-new-005 的关键前提：tcpdump 使用 -i 指定接口、-nn 禁止解析、-s0 抓完整包、-w 写 pcap、-C 32 -W 8 做约 32 MB×8 的滚动文件。（D02-new-005）；对应 S2503-7959 的证据文件。记录 D02-new-005/S2503-7959 的示例参数：111 B 帧、0xD197 校验、-68 dBm、8 s 退避、1423/223 token（USD 0.000695）。
 
-面向 Wireshark/tcpdump 抓包与空口分析 的「任务书五件套——面向抓包分析的上下文与提示设计」（D02-new-005）：先列 任务书五件套 的输入/输出与判定阈值，再运行 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 对照结果。（记录 S2503-7959/5） 编号 S2503-7959（D02-new-005）的算例条件：CRC16=0xD197，帧长 111 B，信号 -68 dBm，重试退避 8 s，预算 1423+223 token（USD 0.000695）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。（记录 S2503-7959/6）
+面向 Wireshark/tcpdump 抓包与空口分析的「任务书五件套——面向抓包分析的上下文与提示设计」（D02-new-005）：先列任务书五件套的输入/输出与判定阈值，再运行 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 对照结果。（记录 S2503-7959/5） 编号 S2503-7959（D02-new-005）的算例条件：CRC16=0xD197，帧长 111 B，信号 -68 dBm，重试退避 8 s，预算 1423+223 token（USD 0.000695）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。（记录 S2503-7959/6）
 
-在 D02-new-005 的证据表中补一行：802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D02-new-005）（编号 S2503-7959）。 执行 任务书五件套 时注意：种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）（D02-new-005）；最终由 D02-new-005 的清单核验（S2503-7959）。 在 D02-new-005 的证据表中补一行：802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13 PINGRESP/14 DISCONNECT；TLS ContentType 22 Handshake/23 Application Data（编号 S2503-7959）。
+在 D02-new-005 的证据表中补一行：802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D02-new-005）（编号 S2503-7959）。执行任务书五件套时注意：种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）（D02-new-005）；最终由 D02-new-005 的清单核验（S2503-7959）。在 D02-new-005 的证据表中补一行：802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13 PINGRESP/14 DISCONNECT；TLS ContentType 22 Handshake/23 Application Data（编号 S2503-7959）。
 
 ## 操作要点（8 条）（D02-new-005）
 
-1. **范围与完成定义。** 处理「任务书五件套——面向抓包分析的上下文与提示设计」时先固定完成定义：以 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 复跑并满足「写目标与完成定义（一条可执行验收命令）。」，改动范围限定在 Wireshark/tcpdump 抓包与空口分析，不顺手修改无关模块。 记录 D02-new-005：对象 Wireshark/tcpdump 抓包与空口分析，方法 任务书五件套，验收命令 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 task-brief-packet-capture，来源锚点 tcpdump 手册页，算例/预算 种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695） 仅用于说明计算口径。 核验口径 D02-new-005：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D02-new-005：先执行 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D02-new-005）：写目标与完成定义（一条可执行验收命令）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险：未切换到 monitor mode 或信道不匹配。两者都应写成反例/失败注入并加入回归集。 反例记录（D02-new-005）：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险 未切换到 monitor mode 或信道不匹配。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695） 记录。 边界记录（D02-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D02-new-005）：下次重跑 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「任务书五件套——面向抓包分析的上下文与提示设计」时先固定完成定义：以 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 复跑并满足「写目标与完成定义（一条可执行验收命令）。」，改动范围限定在 Wireshark/tcpdump 抓包与空口分析，不顺手修改无关模块。记录 D02-new-005：对象 Wireshark/tcpdump 抓包与空口分析，方法任务书五件套，验收命令 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 task-brief-packet-capture，来源锚点 tcpdump 手册页，算例/预算种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695） 仅用于说明计算口径。核验口径 D02-new-005：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D02-new-005：先执行 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D02-new-005）：写目标与完成定义（一条可执行验收命令）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险：未切换到 monitor mode 或信道不匹配。两者都应写成反例/失败注入并加入回归集。反例记录（D02-new-005）：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改；次级风险未切换到 monitor mode 或信道不匹配。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695） 记录。边界记录（D02-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D02-new-005）：下次重跑 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D02-new-005）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 任务书五件套 的路径改写后执行，输出与版本需保存到证据目录（记录 D02-new-005）（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与任务书五件套的路径改写后执行，输出与版本需保存到证据目录（记录 D02-new-005）（补充：见「任务书五件套——面向抓包分析的上下文与提示设计」）。
 
 ```bash
 sudo ip link set wlan0 down && sudo iw dev wlan0 set type monitor && sudo ip link set wlan0 up
@@ -122,8 +121,8 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 | 检查维度 1 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：抓不到包 | 接口选错、过滤表达式有误或流量已加密 | tcpdump -D + 无过滤试抓 | 在目标接口看到至少 1 个期望报文 |
 | 检查维度 2 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：802.11 管理帧缺失 | 网卡未进入 monitor mode 或信道未固定 | iw dev wlan0 info + radiotap 头 | link-type IEEE802_11_RADIO 且信标每 100 ms 一次 |
 | 检查维度 3 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：抓包丢包 | snaplen 截断/内核缓冲小/磁盘慢 | tcpdump -vv 统计 dropped by kernel | dropped=0 且报文长度完整 |
-| 检查维度 4 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：写目标与完成定义（一条可执行验收命令）。 | 是否满足「写目标与完成定义（一条可执行验收命令）。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D02-new-005） |
-| 检查维度 5 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：列出输入证据路径与版本。 | 是否满足「列出输入证据路径与版本。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D02-new-005） |
+| 检查维度 4 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：写目标与完成定义（一条可执行验收命令）。| 是否满足「写目标与完成定义（一条可执行验收命令）。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D02-new-005） |
+| 检查维度 5 | 「任务书五件套——面向抓包分析的上下文与提示设计」核对：列出输入证据路径与版本。| 是否满足「列出输入证据路径与版本。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D02-new-005） |
 
 ## 资源与成本口径（D02-new-005）
 
@@ -137,11 +136,11 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 反例与修正（D02-new-005）
 
-- **误区 1：** 把「任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-new-005）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D02-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D02-new-005）。 纠正：过滤表达式把关键握手过滤掉（记录 D02-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未切换到 monitor mode 或信道不匹配，必须保留失败输出与 diff（D02-new-005）。 纠正：snaplen 截断导致应用层字段缺失（记录 D02-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695） 仅作口径说明，上板需仪器与环境记录（D02-new-005）。 纠正：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改（记录 D02-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-new-005）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D02-new-005）。
+- **误区 1：** 把「任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-new-005）。纠正：未切换到 monitor mode 或信道不匹配（记录 D02-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D02-new-005）。纠正：过滤表达式把关键握手过滤掉（记录 D02-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未切换到 monitor mode 或信道不匹配，必须保留失败输出与 diff（D02-new-005）。纠正：snaplen 截断导致应用层字段缺失（记录 D02-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2503 示例：帧长 111 B、CRC16=0xD197、RSSI -68 dBm、退避 8 s、输入约 1423 token/输出约 223 token（示例单价折算 USD 0.000695） 仅作口径说明，上板需仪器与环境记录（D02-new-005）。纠正：任务书缺验收命令导致「看起来完成」；未写禁止项导致越界修改（记录 D02-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-new-005）。纠正：未切换到 monitor mode 或信道不匹配（记录 D02-new-005）。
 
 ## 核对清单（D02-new-005）
 
@@ -152,13 +151,13 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - [ ] 任务书含验收命令与禁止项（D02-new-005）
 - [ ] 上下文先给路径/时间窗再看全文（D02-new-005）
 - [ ] 已保存 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 的原始输出、退出码与版本/日期（2026-12-16…（D02-new-005）
-- [ ] 已核对 tcpdump 手册页 的适用版本/章节并标注来源（D02-new-005）
+- [ ] 已核对 tcpdump 手册页的适用版本/章节并标注来源（D02-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D02-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D02-new-005）
 
 ## 关联页面（D02-new-005）
 
-- R05 配套深化页：[r05-deepen-005-task-brief-packet-capture-weaknet-stress.md](r05-deepen-005-task-brief-packet-capture-weaknet-stress.md)
+- 配套深化页：[r05-deepen-005-task-brief-packet-capture-weaknet-stress.md](r05-deepen-005-task-brief-packet-capture-weaknet-stress.md)
 - 同模块关联：[r05-009-context-budget-lwip-tcp.md](r05-009-context-budget-lwip-tcp.md)
 - 跨模块阅读 D05：[r05-001-min-repro-wifi-provision.md](../d05-ai-debugging/r05-001-min-repro-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,10 +166,14 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 引用来源与核验（D02-new-005）
 
-以下来源用于「任务书五件套——面向抓包分析的上下文与提示设计」R05 口径核对（记录 D02-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「任务书五件套——面向抓包分析的上下文与提示设计」 口径核对（记录 D02-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-005）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-005）
 - RFC 9112 HTTP/1.1：[https://www.rfc-editor.org/rfc/rfc9112.html](https://www.rfc-editor.org/rfc/rfc9112.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-005）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-005）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-005）
+
+---
+
+**上一篇**：[LwIP/TCP 协议栈与 Socket 排错项目如何做任务书五件套](./r05-004-task-brief-lwip-tcp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wi-Fi STA/AP 配网与断连场景的上下文分层与预算核对表](./r05-006-context-budget-wifi-provision.md)

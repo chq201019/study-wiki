@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega32U4 (Arduino Leonardo) · R01-001）"
-description: "ATmega32U4 外设/寄存器速查表：引脚变化中断/引脚复用；适用 ATmega32U4 (Arduino Leonardo) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega32U4 (Arduino Leonardo)）"
+description: "ATmega32U4 外设/寄存器速查表：引脚变化中断/引脚复用；适用 ATmega32U4 (Arduino Leonardo) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / ATmega32U4 (Arduino Leonardo) / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# ATmega32U4 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega32U4 (Arduino Leonardo) · R01-001）
+# ATmega32U4 外设/寄存器速查表：引脚变化中断/引脚复用（ATmega32U4 (Arduino Leonardo)）
 
-> **适用型号/版本**：ATmega32U4（代表型号：ATmega32U4 (Arduino Leonardo)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：ATmega32U4 (Arduino Leonardo)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-atmega32u4-periph-007](./r01-atmega32u4-periph-007.md)
+
+---
+
+**上一篇**：[ATmega32U4 错误码速查表：avrdude: stk500_getsync atte](./r01-atmega32u4-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 外设/寄存器速查表：睡眠模式（Arduino Micro](./r01-atmega32u4-periph-002.md)

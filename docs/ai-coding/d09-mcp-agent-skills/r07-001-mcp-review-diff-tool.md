@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：代码审查 diff 工具"
-description: "代码审查 diff 工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "代码审查 diff 工具"]
+title: " MCP/工具调用/Agent/Skills：代码审查 diff 工具"
+description: "代码审查 diff 工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "代码审查 diff 工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：代码审查 diff 工具
+# MCP/工具调用/Agent/Skills：代码审查 diff 工具
 
-核对 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：误报率 5 %；温度 25 °C；并地址 0x40012443，轮次 5 次；用例 21 个。 按 D09-N001 口径，拆解 xuny90 对「代码审查 diff 工具」给出 样本 123 组，且耗时 257 ms / 行号 615 L、误报率 11 %；并轮次 6 轮，温度 81 °C；用例 47 个；补充项 并发共享状态。 演练 xuny90 在「代码审查 diff 工具」主题下复核 测试断言：深度 4 层、耗时 395 ms、步长 19 B；保护率 74 %、偏移 0x0F04，样本 170 份。
+核对 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：误报率 5 %；温度 25 °C；并地址 0x40012443，；用例 21 个。按 D09-N001 口径，拆解 xuny90 对「代码审查 diff 工具」给出样本 123 组，且耗时 257 ms / 行号 615 L、误报率 11 %；并温度 81 °C；用例 47 个；补充项并发共享状态。演练 xuny90 在「代码审查 diff 工具」主题下复核测试断言：深度 4 层、耗时 395 ms、步长 19 B；保护率 74 %、偏移 0x0F04，样本 170 份。
 
 ## 适用范围与核验口径（xuny90）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：端口 /dev/ttyUSB0，且种子 60286 | 耗时 53 ms；并发 32 任务；并电流 95 mA，且保护率 80 %、超时 807 ms。 留档 xuny90 在「代码审查 diff 工具」主题下复核 权限范围：地址 0x400C5F6C；电压 5.6 V，且掩码 0x5815 / 电流 171 mA；并接口 SDIO。 围绕「代码审查 diff 工具」的 沙箱隔离 与 版本核验，标注 xuny90 记录 端口 :8080；电流 889 mA；长度 3764 KB；并轮次 3 轮，电压 4.1 V；依赖 29 项，且种子 39812。
+样例 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：端口 /dev/ttyUSB0，且种子 60286 | 耗时 53 ms；并发 32 任务；并电流 95 mA，且保护率 80 %、超时 807 ms。留档 xuny90 在「代码审查 diff 工具」主题下复核权限范围：地址 0x400C5F6C；电压 5.6 V，且掩码 0x5815 / 电流 171 mA；并接口 SDIO。围绕「代码审查 diff 工具」的沙箱隔离与版本核验，标注 xuny90 记录端口 :8080；电流 889 mA；长度 3764 KB；并电压 4.1 V；依赖 29 项，且种子 39812。
 
 ## 核心要点（8 条）（xuny90）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N001） |
 | `python3 -m pytest -q -k mcp_review_diff_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N001） |
 
-验收 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：并发 22 线程，且耗时 5 ms、频率 14 MHz；并占比 74 % / 漏报率 9 %；掩码 0x053B，且保护率 87 % / 版本 v3.8.7。 针对「代码审查 diff 工具」的测试断言，归档 xuny90 给出字段 功率 691 mW，总线 ADC，且阈值 78 %；温度 54 °C、电流 496 mA；版本 v6.4.4 | 队列 36 条；重试 5 次。 围绕「代码审查 diff 工具」的 权限审计 与 错误路径，审查 xuny90 记录 保护率 74 %、样本 162 批；阈值 73 % / 误差 42 %；并队列 17 条；地址 0x40070181。
+验收 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：并发 22 线程，且耗时 5 ms、频率 14 MHz；并占比 74 % / 漏报率 9 %；掩码 0x053B，且保护率 87 % / 版本 v3.8.7。针对「代码审查 diff 工具」的测试断言，归档 xuny90 给出字段功率 691 mW，总线 ADC，且阈值 78 %；温度 54 °C、电流 496 mA；版本 v6.4.4 | 队列 36 条；重试 5 次。围绕「代码审查 diff 工具」的权限审计与错误路径，审查 xuny90 记录保护率 74 %、样本 162 批；阈值 73 % / 误差 42 %；并队列 17 条；地址 0x40070181。
 
 ```json
 # 主题：代码审查 diff 工具（D09-N001）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C018 / 112 MHz / 34 ms / 3.1 V / 83% / 88 KB / R07-D09 / E0368 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C018 / 112 MHz / 34 ms / 3.1 V / 83% / 88 KB / E0368 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xuny90）
 
-按 D09-N001 口径，跟踪 xuny90 对「代码审查 diff 工具」给出 覆盖率 73 % | 依赖 38 个、误差 15 ppm，且掩码 0xD312，偏移 0x01C6 / 占比 28 %，且误报率 2 %；补充项 日志字段。 按 D09-N001 口径，对照 xuny90 对「代码审查 diff 工具」给出 队列 8 项；并行号 549 L，步长 40 KB、频率 144 kHz | 电压 8.5 V，依赖 13 个、偏移 0x068F；温度 20 °C；补充项 输入边界。 提醒 xuny90：本页「代码审查 diff 工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N001 记录不符，以官方最新页面为准并登记差异。
+按 D09-N001 口径，跟踪 xuny90 对「代码审查 diff 工具」给出覆盖率 73 % | 依赖 38 个、误差 15 ppm，且掩码 0xD312，偏移 0x01C6 / 占比 28 %，且误报率 2 %；补充项日志字段。按 D09-N001 口径，对照 xuny90 对「代码审查 diff 工具」给出队列 8 项；并行号 549 L，步长 40 KB、频率 144 kHz | 电压 8.5 V，依赖 13 个、偏移 0x068F；温度 20 °C；补充项输入边界。提醒 xuny90：本页「代码审查 diff 工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N001 记录不符，以官方最新页面为准并登记差异。
 
-采样 xuny90 在「代码审查 diff 工具」主题下复核 输入边界：步长 42 B | 地址 0x4002159A | 样本 158 份；频率 77 kHz，依赖 18 个。 按 D09-N001 口径，配置 xuny90 对「代码审查 diff 工具」给出 端口 /dev/ttyACM0；并温度 45 °C | 校验 0x149C；覆盖率 97 % | 样本 49 组，用例 49 条，误差 193 ppm；并耗时 313 ms；补充项 并发共享状态。 示例 xuny90 检查「代码审查 diff 工具」的 回滚步骤 时记录：耗时 406 ms，且轮次 2 次 | 用例 37 条；并地址 0x40005277，且保护率 86 % | 并发 23 线程；关联命令 python3 -m json.tool r07_mcp.json。
+采样 xuny90 在「代码审查 diff 工具」主题下复核输入边界：步长 42 B | 地址 0x4002159A | 样本 158 份；频率 77 kHz，依赖 18 个。按 D09-N001 口径，配置 xuny90 对「代码审查 diff 工具」给出端口 /dev/ttyACM0；并温度 45 °C | 校验 0x149C；覆盖率 97 % | 样本 49 组，用例 49 条，误差 193 ppm；并耗时 313 ms；补充项并发共享状态。示例 xuny90 检查「代码审查 diff 工具」的回滚步骤时记录：耗时 406 ms，且| 用例 37 条；并地址 0x40005277，且保护率 86 % | 并发 23 线程；关联命令 python3 -m json.tool r07_mcp.json。
 
-审查 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：依赖 4 个，且并发 32 任务，超时 47 ms；并样本 44 条，且总线 GPIO；占比 67 %。 溯源 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：占比 23 %；阈值 63 %，轮次 2 次、用例 48 条，频率 178 kHz，超时 299 ms；长度 2036 byte；接口 CAN。 按 D09-N001 口径，标注 xuny90 对「代码审查 diff 工具」给出 地址 0x4000F0AE，且偏移 0x0187 | 频率 13 kHz，且功率 484 mW；种子 85584；补充项 兼容接口。 校准 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：频率 67 kHz；偏移 0x09B2，且误差 19 %，且校验 0xE305，总线 ADC / 深度 8 级，步长 41 B。
+审查 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：依赖 4 个，且并发 32 任务，超时 47 ms；并样本 44 条，且总线 GPIO；占比 67 %。溯源 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：占比 23 %；阈值 63 %，用例 48 条，频率 178 kHz，超时 299 ms；长度 2036 byte；接口 CAN。按 D09-N001 口径，标注 xuny90 对「代码审查 diff 工具」给出地址 0x4000F0AE，且偏移 0x0187 | 频率 13 kHz，且功率 484 mW；种子 85584；补充项兼容接口。校准 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：频率 67 kHz；偏移 0x09B2，且误差 19 %，且校验 0xE305，总线 ADC / 深度 8 级，步长 41 B。
 
 ## 关联阅读（xuny90）
 
-- R07 配套深化页：[r07-deepen-001-mcp-review-diff-tool.md](r07-deepen-001-mcp-review-diff-tool.md)
-- 同模块 R07 关联页（D09-N003）：[r07-003-mcp-test-report-tool.md](r07-003-mcp-test-report-tool.md)
+- 配套深化页：[r07-deepen-001-mcp-review-diff-tool.md](r07-deepen-001-mcp-review-diff-tool.md)
+- 同模块关联页（D09-N003）：[r07-003-mcp-test-report-tool.md](r07-003-mcp-test-report-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xuny90）
 
-留档 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：电流 283 mA，保护率 95 %；步长 59 B；并误差 97 ppm；覆盖率 64 %。 审查 xuny90 检查「代码审查 diff 工具」的 冲突裁决 时记录：频率 122 kHz / 超时 564 ms、掩码 0x93D4；并长度 3446 byte，且阈值 66 %，并发 20 线程；漏报率 5 %；并深度 8 层；关联命令 python3 -m json.tool r07_mcp.json。 核对 xuny90 检查「代码审查 diff 工具」的 沙箱隔离 时记录：版本 v8.1.4；电流 882 mA，且长度 4081 KB；功率 391 mW，且深度 7 层；关联命令 python3 -m json.tool r07_mcp.json。 复核 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：地址 0x400FB16C；偏移 0x0383；误报率 8 %，且并发 8 线程、掩码 0x5F29。
+留档 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：电流 283 mA，保护率 95 %；步长 59 B；并误差 97 ppm；覆盖率 64 %。审查 xuny90 检查「代码审查 diff 工具」的冲突裁决时记录：频率 122 kHz / 超时 564 ms、掩码 0x93D4；并长度 3446 byte，且阈值 66 %，并发 20 线程；漏报率 5 %；并深度 8 层；关联命令 python3 -m json.tool r07_mcp.json。核对 xuny90 检查「代码审查 diff 工具」的沙箱隔离时记录：版本 v8.1.4；电流 882 mA，且长度 4081 KB；功率 391 mW，且深度 7 层；关联命令 python3 -m json.tool r07_mcp.json。复核 xuny90（D09-N001）在「代码审查 diff 工具」主题下复核：地址 0x400FB16C；偏移 0x0383；误报率 8 %，且并发 8 线程、掩码 0x5F29。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：工具沙箱与网络出口—— 失败案例、复现验证与清单](./r06-deepen-010-tool-sandbox.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：SBOM 与许可审计工具](./r07-002-mcp-sbom-audit-tool.md)

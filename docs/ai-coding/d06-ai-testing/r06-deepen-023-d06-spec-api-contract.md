@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·接口契约 的 AI 生成测试审查与失败修复——重复用例"
-description: "规格驱动测试设计·接口契约 的测试审查与失败修复（重复用例）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·接口契约的 AI 生成测试审查与失败修复——重复用例"
+description: "规格驱动测试设计·接口契约的测试审查与失败修复（重复用例）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-023-d06-spec-api-contract.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest --junitxml=reports/spec.xml"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·接口契约 的 AI 生成测试审查与失败修复——重复用例
+# 规格驱动测试设计·接口契约的 AI 生成测试审查与失败修复——重复用例
 
-示例 iojy15：超时 298 ms；频率 612 kHz；校验 0xF387；电压 3.2 V。 对照 iojy15：接口 DMA、功率 894 mW、超时 555 ms、校验 0x7728、电压 2.7 V、电流 363 mA；主题 规格驱动测试设计·接口契约 的测试审查与失败修复重复用例。 对照 iojy15：功率 419 mW、接口 I2C、超时 266 ms、总线 CAN、电流 71 mA、重试 8 次。
+示例 iojy15：超时 298 ms；频率 612 kHz；校验 0xF387；电压 3.2 V。对照 iojy15：接口 DMA、功率 894 mW、超时 555 ms、校验 0x7728、电压 2.7 V、电流 363 mA；主题规格驱动测试设计·接口契约的测试审查与失败修复重复用例。对照 iojy15：功率 419 mW、接口 I2C、超时 266 ms、总线 CAN、电流 71 mA、重试 8 次。
 
 ## 适用范围与核验口径（uhlekp）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 iojy15：超时 410 ms；样本 40 组；掩码 0x8DE6；功率 415 mW；频率 88 kHz；重试 1 次。 记录 iojy15：阈值 56 %，温度 89 °C，超时 542 ms，样本 103 条。 归档 iojy15：校验 0x0D06；电流 660 mA；重试 4 轮；步长 23 B；时钟 151 MHz；超时 127 ms。
+复核 iojy15：超时 410 ms；样本 40 组；掩码 0x8DE6；功率 415 mW；频率 88 kHz；重试 1 次。记录 iojy15：阈值 56 %，温度 89 °C，超时 542 ms，样本 103 条。归档 iojy15：校验 0x0D06；电流 660 mA；重试 4 轮；步长 23 B；时钟 151 MHz；超时 127 ms。
 
 ## 核心要点（8 条）（uhlekp）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-023） |
 | `pytest -q -k api_contract --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-023） |
 
-记录 iojy15：电流 445 mA；偏移 0x0E90；步长 34 B；频率 778 kHz；电压 3.0 V；温度 37 °C。 口径 iojy15：步长 32 B；超时 51 ms；接口 SPI；偏移 0xAD23；功率 95 mW；频率 114 kHz。 核对 iojy15：重试 7 轮；校验 0x6173；偏移 0x324B；总线 PWM；功率 838 mW。
+记录 iojy15：电流 445 mA；偏移 0x0E90；步长 34 B；频率 778 kHz；电压 3.0 V；温度 37 °C。口径 iojy15：步长 32 B；超时 51 ms；接口 SPI；偏移 0xAD23；功率 95 mW；频率 114 kHz。核对 iojy15：重试 7 轮；校验 0x6173；偏移 0x324B；总线 PWM；功率 838 mW。
 
 ```python
 # AI 生成测试审查与修复（接口契约，问题：重复用例）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-023"
 
 ## 可核验事实清单（10 条）（uhlekp）
 
-- **事实 1：** 记录 D06-deepen-023：接口契约 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --junitxml=reports/spec.xml`（0x0650 / 23 ms / 2.4 V / CAN / E0124 / 核验日期：2026-12-17）（D06-deepen-023）
+- **事实 1：** 记录 D06-deepen-023：接口契约使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --junitxml=reports/spec.xml`（0x0650 / 23 ms / 2.4 V / CAN / E0124 / 核验日期：2026-12-17）（D06-deepen-023）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「接口契约」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B61 / 36 ms / 2.5 V / UART / E0127 / 核验日期：2026-12-17）（D06-deepen-023）
 - **事实 3：** 失败模式：AI 生成测试出现「重复用例」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0271 / 49 ms / 2.6 V / SPI / E0130 / 核验日期：2026-12-17）（D06-deepen-023）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0FAD / 62 ms / 2.7 V / PWM / E0133 / 核验日期：2026-12-17）（D06-deepen-023）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-023"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030D7 / 40 MHz / 225 ms / 3.4 V / 70% / 279 KB / R06-D06 / E01055 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030D7 / 40 MHz / 225 ms / 3.4 V / 70% / 279 KB / E01055 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uhlekp）
 
-跟踪 iojy15：电压 1.9 V、超时 153 ms、阈值 69 %、总线 DMA。 验收 iojy15：阈值 67 %，电流 370 mA，接口 ADC，电压 2.7 V，频率 236 kHz。 归档 iojy15：样本 15 份，掩码 0xEBE5，校验 0xF387，电压 2.8 V；命令 pytest --junitxml=reports/spec.xml。
+跟踪 iojy15：电压 1.9 V、超时 153 ms、阈值 69 %、总线 DMA。验收 iojy15：阈值 67 %，电流 370 mA，接口 ADC，电压 2.7 V，频率 236 kHz。归档 iojy15：样本 15 份，掩码 0xEBE5，校验 0xF387，电压 2.8 V；命令 pytest --junitxml=reports/spec.xml。
 
-示例 iojy15：接口 UART；校验 0x6173；时钟 154 MHz；重试 8 轮；电流 742 mA。 核对 iojy15：总线 I2C；接口 UART；温度 53 °C；时钟 196 MHz。 验收 iojy15：温度 19 °C；重试 1 轮；超时 392 ms；总线 ADC；频率 657 kHz。
+示例 iojy15：接口 UART；校验 0x6173；时钟 154 MHz；重试 8 轮；电流 742 mA。核对 iojy15：总线 I2C；接口 UART；温度 53 °C；时钟 196 MHz。验收 iojy15：温度 19 °C；重试 1 轮；超时 392 ms；总线 ADC；频率 657 kHz。
 
-口径 iojy15：样本 105 条、重试 7 轮、掩码 0x8DE6、温度 50 °C、阈值 74 %、接口 ADC。 跟踪 iojy15：功率 494 mW，温度 70 °C，偏移 0x324B，接口 DMA。 配置 iojy15：总线 UART；掩码 0xEBE5；功率 540 mW；时钟 193 MHz；校验 0x442C；电流 285 mA。 基线 iojy15：校验 0x0D06，步长 32 B，频率 114 kHz，重试 1 次。 复核 iojy15：偏移 0xEBA5；步长 40 B；温度 82 °C；掩码 0x70A4；时钟 212 MHz；超时 66 ms。
+口径 iojy15：样本 105 条、重试 7 轮、掩码 0x8DE6、温度 50 °C、阈值 74 %、接口 ADC。跟踪 iojy15：功率 494 mW，温度 70 °C，偏移 0x324B，接口 DMA。配置 iojy15：总线 UART；掩码 0xEBE5；功率 540 mW；时钟 193 MHz；校验 0x442C；电流 285 mA。基线 iojy15：校验 0x0D06，步长 32 B，频率 114 kHz，重试 1 次。复核 iojy15：偏移 0xEBA5；步长 40 B；温度 82 °C；掩码 0x70A4；时钟 212 MHz；超时 66 ms。
 
 ## 关联阅读（uhlekp）
 
-- R06 基础页：[r06-023-d06-spec-api-contract.md](r06-023-d06-spec-api-contract.md)
-- 同模块 R06 关联页（D06-new-084）：[r06-084-d06-flaky-temp-dir.md](r06-084-d06-flaky-temp-dir.md)
+- 基础页：[r06-023-d06-spec-api-contract.md](r06-023-d06-spec-api-contract.md)
+- 同模块关联页（D06-new-084）：[r06-084-d06-flaky-temp-dir.md](r06-084-d06-flaky-temp-dir.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uhlekp）
 
-复核 iojy15：接口 ADC，偏移 0x0E90，样本 63 组，电流 433 mA，频率 390 kHz。 对照 iojy15：重试 5 轮、温度 35 °C、时钟 104 MHz、超时 543 ms。 验收 iojy15：总线 SPI；重试 6 轮；样本 57 条；超时 352 ms；掩码 0x3F73；电压 2.1 V。 记录 iojy15：接口 UART、频率 161 kHz、功率 808 mW、重试 4 轮、超时 507 ms、偏移 0x8A82。 提醒 iojy15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·接口契约 的测试审查与失败修复重复用例」记录不符以官方最新页面为准。 核对 iojy15：记录 D06-deepen-023 的主题为「规格驱动测试设计·接口契约 的测试审查与失败修复重复用例」，命令 pytest --junitxml=reports/spec.xml 的退出码与原始输出需一并归档。
+复核 iojy15：接口 ADC，偏移 0x0E90，样本 63 组，电流 433 mA，频率 390 kHz。对照 iojy15：重试 5 轮、温度 35 °C、时钟 104 MHz、超时 543 ms。验收 iojy15：总线 SPI；重试 6 轮；样本 57 条；超时 352 ms；掩码 0x3F73；电压 2.1 V。记录 iojy15：接口 UART、频率 161 kHz、功率 808 mW、重试 4 轮、超时 507 ms、偏移 0x8A82。提醒 iojy15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·接口契约的测试审查与失败修复重复用例」记录不符以官方最新页面为准。核对 iojy15：记录 D06-deepen-023 的主题为「规格驱动测试设计·接口契约的测试审查与失败修复重复用例」，命令 pytest --junitxml=reports/spec.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·验收场景的 AI 生成测试审查与失败修复——验收模糊](./r06-deepen-022-d06-spec-acceptance-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·寄存器映射的 AI 生成测试审查与失败修复——需求漂移](./r06-deepen-024-d06-spec-register-map.md)

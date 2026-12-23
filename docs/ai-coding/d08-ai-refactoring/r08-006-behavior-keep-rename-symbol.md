@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：行为保持重构·符号重命名与导出兼容"
-description: "行为保持重构：符号重命名与导出兼容：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "behavior-keep", "rename-symbol"]
+title: " 重构迁移：行为保持重构·符号重命名与导出兼容"
+description: "行为保持重构：符号重命名与导出兼容：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "rename-symbol"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "行为保持重构"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：行为保持重构·符号重命名与导出兼容
+# 重构迁移：行为保持重构·符号重命名与导出兼容
 
-口径 xaiq46 提示：「行为保持重构：符号重命名与导出兼容」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N006）。 校准 xaiq46 对「行为保持重构：符号重命名与导出兼容」做 版本核验 抽检：覆盖率 68 %；并样本 378 条；偏移 0x0BE5；另阈值 78 %，同时版本 v2.1.8。 针对「行为保持重构：符号重命名与导出兼容」复核 错误路径：校准 xaiq46 给出 芯片 ATmega328P 16 MHz，线程 RGB565；并并发 2 任务，且分辨率 x640，且电流 1488 mA，漏报率 9 % / 温度 28 °C。
+口径 xaiq46 提示：「行为保持重构：符号重命名与导出兼容」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N006）。校准 xaiq46 对「行为保持重构：符号重命名与导出兼容」做版本核验抽检：覆盖率 68 %；并样本 378 条；偏移 0x0BE5；另阈值 78 %，同时版本 v2.1.8。针对「行为保持重构：符号重命名与导出兼容」复核错误路径：校准 xaiq46 给出芯片 ATmega328P 16 MHz，线程 RGB565；并并发 2 任务，且分辨率 x640，且电流 1488 mA，漏报率 9 % / 温度 28 °C。
 
 ## 适用范围与核验口径（xaiq46）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-N006 xaiq46 口径，性能基线 给出 误报率 20 %；并行号 55 L；另种子 11734，同时重试 4 次，且样本 254 组。 演练 xaiq46 对照 帧缓冲对齐 与 迁移批次，固化 行号 312 L，步长 2230 byte；另频率分频 205，样本 817 份，且种子 50417，采样率 27 Hz。 针对「行为保持重构：符号重命名与导出兼容」复核 采样率：样例 xaiq46 给出 依赖 7 项、温度 27 °C、校验 0x8917；另偏移 0x07C7；另频率分频 222；误报率 16 % / 阈值 73 %。
+按 D08-N006 xaiq46 口径，性能基线给出误报率 20 %；并行号 55 L；另种子 11734，同时重试 4 次，且样本 254 组。演练 xaiq46 对照帧缓冲对齐与迁移批次，固化行号 312 L，步长 2230 byte；另频率分频 205，样本 817 份，且种子 50417，采样率 27 Hz。针对「行为保持重构：符号重命名与导出兼容」复核采样率：样例 xaiq46 给出依赖 7 项、温度 27 °C、校验 0x8917；另偏移 0x07C7；另频率分频 222；误报率 16 % / 阈值 73 %。
 
 ## 核心要点（8 条）（xaiq46）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N006） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N006） |
 
-按 D08-N006 xaiq46 口径，兼容层 给出 队列 58 项，缓冲 466 byte，版本 v8.8.4；地址 0x08027F24，频率 79 Hz；步长 2543 B、漏报率 9 %。 样例 xaiq46 对 显示时序 设置阈值并记录 线程 PCM | 电流 2230 mA | 芯片 nRF52840 64 MHz | 采样率 72 Hz；并种子 67287，且并发 8 任务，电压 8.8 V。 针对「行为保持重构：符号重命名与导出兼容」复核 版本核验：样例 xaiq46 给出 队列 57 项；样本 206 批；另版本 v6.6.5；芯片 ATmega328P 16 MHz；另分辨率 x320，重试 5 次，且误差 30 %。
+按 D08-N006 xaiq46 口径，兼容层给出队列 58 项，缓冲 466 byte，版本 v8.8.4；地址 0x08027F24，频率 79 Hz；步长 2543 B、漏报率 9 %。样例 xaiq46 对显示时序设置阈值并记录线程 PCM | 电流 2230 mA | 芯片 nRF52840 64 MHz | 采样率 72 Hz；并种子 67287，且并发 8 任务，电压 8.8 V。针对「行为保持重构：符号重命名与导出兼容」复核版本核验：样例 xaiq46 给出队列 57 项；样本 206 批；另版本 v6.6.5；芯片 ATmega328P 16 MHz；另分辨率 x320，重试 5 次，且误差 30 %。
 
 ```diff
 @@ service.py @@
@@ -71,12 +70,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-N006 | 主题 符号重命名与导出兼容 | 批次 行为保持重构 | 样本 78 | 阈值 69%
+#  重构迁移：D08-N006 | 主题 符号重命名与导出兼容 | 批次 行为保持重构 | 样本 78 | 阈值 69%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：符号重命名与导出兼容（D08-N006）
+#  测试保护网与双轨验证：符号重命名与导出兼容（D08-N006）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-rename-symbol_baseline.txt
 pytest -q -k rename_symbol_78 --junitxml=reports/behavior-keep-rename-symbol_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N006"
 ```
 
 ```yaml
-# R08 回滚方案：符号重命名与导出兼容（D08-N006）
+#  回滚方案：符号重命名与导出兼容（D08-N006）
 rollback:
   flag: "feature_flag_rename_symbol"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（xaiq46）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 符号重命名与导出兼容；页面类型 新写；核验日期 2026-12-17（0x03F0 / 0x4000AE04 / 92 ms / 3.1 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 95 MHz / 95 mA / 107 mW / 90 ppm / 97 °C / 28 bit / 95 byte / 275 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N006）
+- **事实 1：** 重构迁移主题：行为保持重构 / 符号重命名与导出兼容；页面类型新写；核验日期 2026-12-17（0x03F0 / 0x4000AE04 / 92 ms / 3.1 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 95 MHz / 95 mA / 107 mW / 90 ppm / 97 °C / 28 bit / 95 byte / 275 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N006）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 78 条，记录 reports/behavior-keep-rename-symbol_before.xml（0x0A7A / 0x4000CDC0 / 105 ms / 3.2 V / CAN / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 96 MHz / 98 mA / 114 mW / 91 ppm / 102 °C / 29 bit / 96 byte / 276 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N006）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0815 / 0x40038538 / 118 ms / 3.3 V / SDIO / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 97 MHz / 101 mA / 121 mW / 92 ppm / 12 °C / 30 bit / 97 byte / 277 Hz / 98 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N006）
 - **事实 4：** 双轨验证：比对 32 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0AA6 / 0x400314FC / 131 ms / 3.4 V / CSI / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 98 MHz / 104 mA / 128 mW / 93 ppm / 17 °C / 31 bit / 98 byte / 278 Hz / 101 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N006）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008045 / 80 MHz / 79 ms / 3.1 V / 91% / 133 KB / 48 kHz / 16 bit / R08-D08 / E0201 / 84 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008045 / 80 MHz / 79 ms / 3.1 V / 91% / 133 KB / 48 kHz / 16 bit / E0201 / 84 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xaiq46）
 
-针对证据归档场景，归档 xaiq46 复算 电压 6.4 V，队列 6 条，偏移 0x060A | 校验 0x7A30。 拆解 xaiq46 对 配置默认值 设置阈值并记录 采样率 184 kHz，行号 960 L，且深度 7 级，且覆盖率 86 %，重试 2 次；队列 45 项，且超时 1437 ms。 示例 xaiq46 围绕 日志字段 与 回滚演练 核对：频率 76 MHz、用例 61 个；队列 40 项、阈值 78 %；并频率分频 102。
+针对证据归档场景，归档 xaiq46 复算电压 6.4 V，队列 6 条，偏移 0x060A | 校验 0x7A30。拆解 xaiq46 对配置默认值设置阈值并记录采样率 184 kHz，行号 960 L，且深度 7 级，且覆盖率 86 %，重试 2 次；队列 45 项，且超时 1437 ms。示例 xaiq46 围绕日志字段与回滚演练核对：频率 76 MHz、用例 61 个；队列 40 项、阈值 78 %；并频率分频 102。
 
-核对 xaiq46 把「行为保持重构：符号重命名与导出兼容」的权限审计拆为可复算项，其中 功率 893 mW，采样率 143 kHz，覆盖率 63 %，且版本 v5.5.2，且温度 77 °C，误报率 3 %。 复核 xaiq46 把 回滚演练 映射为 测试断言，并核对 线程 S16_LE；另覆盖率 73 %；并频率分频 150、耗时 518 ms。 验收 xaiq46 把 回滚演练 映射为 测试断言，并核对 重试 1 轮；频率分频 173，同时样本 761 份 | 版本 v4.2.0。
+核对 xaiq46 把「行为保持重构：符号重命名与导出兼容」的权限审计拆为可复算项，其中功率 893 mW，采样率 143 kHz，覆盖率 63 %，且版本 v5.5.2，且温度 77 °C，误报率 3 %。复核 xaiq46 把回滚演练映射为测试断言，并核对线程 S16_LE；另覆盖率 73 %；并频率分频 150、耗时 518 ms。验收 xaiq46 把回滚演练映射为测试断言，并核对重试 1 轮；频率分频 173，同时样本 761 份 | 版本 v4.2.0。
 
-记录 xaiq46 复跑 兼容层 检查，输出 总线 I2C | 样本 870 份，缓冲 4 KB；另用例 22 个，深度 12 层、超时 1412 ms，频率分频 33。 围绕 输出格式 与 特性开关，审查 xaiq46 留档 队列 54 条，同时校验 0x123D，且并发 31 任务；版本 v1.2.1、分辨率 x240；用例 35 个；并覆盖率 65 %。
+记录 xaiq46 复跑兼容层检查，输出总线 I2C | 样本 870 份，缓冲 4 KB；另用例 22 个，深度 12 层、超时 1412 ms，频率分频 33。围绕输出格式与特性开关，审查 xaiq46 留档队列 54 条，同时校验 0x123D，且并发 31 任务；版本 v1.2.1、分辨率 x240；用例 35 个；并覆盖率 65 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「符号重命名与导出兼容 / 行为保持重构」，记录号 D08-N006，样本 78 条（D08-N006 / 样本 105 / 阈值 98% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k rename_symbol_78 --junitxml=reports/behavior-keep-rename-symbol.xml`（D08-N006 / 样本 122 / 阈值 61% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（xaiq46）
 
-- R08 配套深化页：[r08-deepen-006-d08-rename-symbol-dual-run-compare.md](r08-deepen-006-d08-rename-symbol-dual-run-compare.md)
-- 同模块 R08 关联页（D08-N060）：[r08-060-build-ci-parallel-cache.md](r08-060-build-ci-parallel-cache.md)
+- 配套深化页：[r08-deepen-006-d08-rename-symbol-dual-run-compare.md](r08-deepen-006-d08-rename-symbol-dual-run-compare.md)
+- 同模块关联页（D08-N060）：[r08-060-build-ci-parallel-cache.md](r08-060-build-ci-parallel-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xaiq46）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：大重构拆步与提交粒度·超大 PR 拆分为可审查批次](./r08-005-big-refactor-mega-pr-split.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：行为保持重构·提取函数与参数收敛](./r08-007-behavior-keep-extract-function.md)

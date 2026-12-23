@@ -1,15 +1,13 @@
 ---
-title: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时（nRF54L15 · R01-002）"
-description: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时；适用 nRF54L15 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时（nRF54L15）"
+description: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时；适用 nRF54L15 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L15 / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时（nRF54L15 · R01-002）
+# nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时（nRF54L15）
 
-> **适用型号/版本**：nRF54（代表型号：nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF54（代表型号：nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ west build -b nrf5340dk/nrf5340/cpunet app -- -DCONF_FILE=prj.conf
 
 ## 易错点与边界条件
 
-- 易错点：**回归验证与验收**：源（nRF5340）源平台基线：nRF5340；目标（nRF54）目标平台：nRF54；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。。
+- 易错点：**回归验证与验收**：源（nRF5340）源平台基线：nRF5340；目标（nRF54）目标平台：nRF54；迁移动作/验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF54 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ west build -b nrf5340dk/nrf5340/cpunet app -- -DCONF_FILE=prj.conf
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-nrf54-porting-004](./r01-nrf54-porting-004.md)
+
+---
+
+**上一篇**：[nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射（nRF](./r01-nrf54-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 移植/验证速查表：从 nRF52 迁到 nRF54：UART/I2C/SPI 外设（](./r01-nrf54-porting-003.md)

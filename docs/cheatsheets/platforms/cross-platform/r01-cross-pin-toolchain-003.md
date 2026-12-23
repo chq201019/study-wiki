@@ -1,15 +1,13 @@
 ---
-title: "跨平台引脚复用与电气 工具链命令速查表：通用反汇编/尺寸（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 · R01-003）"
-description: "跨平台引脚复用与电气 工具链命令速查表：通用反汇编/尺寸；适用 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 与 各平台数据手册 Pin Definitions 章节。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台引脚复用与电气工具链命令速查表：通用反汇编/尺寸（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）"
+description: "跨平台引脚复用与电气工具链命令速查表：通用反汇编/尺寸；适用 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 与各平台数据手册 Pin Definitions 章节。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台引脚复用与电气 / ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 / 各平台数据手册 Pin Definitions 章节"
@@ -20,9 +18,9 @@ sources:
   - "跨平台引脚复用与电气 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台引脚复用与电气 工具链命令速查表：通用反汇编/尺寸（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 · R01-003）
+# 跨平台引脚复用与电气工具链命令速查表：通用反汇编/尺寸（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）
 
-> **适用型号/版本**：跨平台引脚复用与电气（代表型号：ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）｜ **SDK/工具链**：各平台数据手册 Pin Definitions 章节 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台引脚复用与电气（代表型号：ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）｜ **SDK/工具链**：各平台数据手册 Pin Definitions 章节 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -83,7 +81,7 @@ msp430-elf-gcc -mmcu=msp430g2553 -O2 main.c -o main.elf && mspdebug tilib "prog 
 
 - 易错点：各平台交叉工具前缀不同；查看 Flash/RAM/符号/崩溃地址。
 - 边界条件：Zephyr/devicetree；板名格式；APPROTECT/recover；nRF53 双核。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台引脚复用与电气 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台引脚复用与电气对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ msp430-elf-gcc -mmcu=msp430g2553 -O2 main.c -o main.elf && mspdebug tilib "prog 
 - 各平台 Datasheet Pin Definitions / Pinout 章节（2026-12 核验）
 - ESP32-S3 Datasheet v1.7 / STM32F4 DS8626 / RP2040 Datasheet
 - ATmega328P DS40002061B / STC89/STC8 Datasheet / MSP430G2x53 SLAS735J
-- 跨平台引脚复用与电气 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台引脚复用与电气官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ msp430-elf-gcc -mmcu=msp430g2553 -O2 main.c -o main.elf && mspdebug tilib "prog 
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-pin-toolchain-006](./r01-cross-pin-toolchain-006.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气工具链命令速查表：STM32 构建/烧录（ESP32-S3 / STM32](./r01-cross-pin-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气工具链命令速查表：MSP430 构建/烧录（ESP32-S3 / STM3](./r01-cross-pin-toolchain-004.md)

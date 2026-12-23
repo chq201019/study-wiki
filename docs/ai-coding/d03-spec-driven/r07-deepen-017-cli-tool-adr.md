@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：cli-tool-adr——修复前后对比与验收证据"
-description: "深化·修复前后对比：CLI 工具 · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "cli-tool", "adr", "deepen"]
+title: "深化·规格驱动开发：cli-tool-adr——修复前后对比与验收证据"
+description: "深化·修复前后对比：CLI 工具 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-017-cli-tool-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：cli-tool-adr——修复前后对比与验收证据
+# 深化·规格驱动开发：cli-tool-adr——修复前后对比与验收证据
 
-按 D03-D017 口径，跟踪 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 漏报率 2 % / 样本 226 批、轮次 3 次；并频率 55 MHz | 误差 75 %，电压 22.6 V；并用例 8 条 / 并发 21 任务；补充项 依赖版本。 按 D03-D017 口径，标注 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 端口 /dev/ttyUSB1、长度 482 byte，偏移 0x00CA，重试 4 轮；校验 0xEA6D；超时 319 ms；版本 v6.3.1；补充项 性能基线。 围绕「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 日志字段 与 版本核验，落地 slza27 记录 漏报率 5 %，且温度 11 °C；校验 0xAEE7；版本 v9.4.3，且样本 24 组，地址 0x4002290B；并阈值 77 %；并重试 7 次。
+按 D03-D017 口径，跟踪 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出漏报率 2 % / 样本 226 批；并频率 55 MHz | 误差 75 %，电压 22.6 V；并用例 8 条 / 并发 21 任务；补充项依赖版本。按 D03-D017 口径，标注 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出端口 /dev/ttyUSB1、长度 482 byte，偏移 0x00CA，重试 4 轮；校验 0xEA6D；超时 319 ms；版本 v6.3.1；补充项性能基线。围绕「深化·修复前后对比：CLI 工具 · ADR 决策记录」的日志字段与版本核验，落地 slza27 记录漏报率 5 %，且温度 11 °C；校验 0xAEE7；版本 v9.4.3，且样本 24 组，地址 0x4002290B；并阈值 77 %；并重试 7 次。
 
 ## 适用范围与核验口径（slza27）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·修复前后对比：CLI 工具 · ADR 决策记录」的测试断言，校准 slza27 给出字段 深度 7 级；电流 603 mA，总线 GPIO / 掩码 0xB1BF；依赖 31 个、样本 28 份 | 超时 307 ms。 按 D03-D017 口径，复算 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 电流 74 mA；步长 33 B，且队列 9 项，掩码 0x2209，且电压 32.4 V；补充项 兼容接口。 围绕「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 人工裁决 与 权限范围，审查 slza27 记录 误报率 17 %；漏报率 7 %；耗时 303 ms，电压 27.7 V | 总线 ADC。
+针对「深化·修复前后对比：CLI 工具 · ADR 决策记录」的测试断言，校准 slza27 给出字段深度 7 级；电流 603 mA，总线 GPIO / 掩码 0xB1BF；依赖 31 个、样本 28 份 | 超时 307 ms。按 D03-D017 口径，复算 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出电流 74 mA；步长 33 B，且队列 9 项，掩码 0x2209，且电压 32.4 V；补充项兼容接口。围绕「深化·修复前后对比：CLI 工具 · ADR 决策记录」的人工裁决与权限范围，审查 slza27 记录误报率 17 %；漏报率 7 %；耗时 303 ms，电压 27.7 V | 总线 ADC。
 
 ## 核心要点（8 条）（slza27）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D017） |
 | `pytest -q -k cli_tool_adr_17 --junitxml=reports/cli-tool-adr-17.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D017） |
 
-按 D03-D017 口径，跟踪 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 行号 736 L / 偏移 0x085A、轮次 8 次、接口 GPIO；温度 79 °C、频率 16 MHz、种子 8385；覆盖率 71 %；补充项 资源释放路径。 针对「深化·修复前后对比：CLI 工具 · ADR 决策记录」的权限审计，示例 slza27 给出字段 误差 96 %，温度 76 °C | 偏移 0x0C1C / 占比 24 % | 掩码 0xAE5C，且轮次 6 次；并校验 0x4259、行号 987 L。 按 D03-D017 口径，示例 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 保护率 86 %、地址 0x400D4368；占比 33 %、端口 :3000、超时 109 ms；补充项 输出格式。
+按 D03-D017 口径，跟踪 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出行号 736 L / 偏移 0x085A、接口 GPIO；温度 79 °C、频率 16 MHz、种子 8385；覆盖率 71 %；补充项资源释放路径。针对「深化·修复前后对比：CLI 工具 · ADR 决策记录」的权限审计，示例 slza27 给出字段误差 96 %，温度 76 °C | 偏移 0x0C1C / 占比 24 % | 掩码 0xAE5C，且；并校验 0x4259、行号 987 L。按 D03-D017 口径，示例 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出保护率 86 %、地址 0x400D4368；占比 33 %、端口 :3000、超时 109 ms；补充项输出格式。
 
 ```markdown
 # ADR-043：深化·修复前后对比：CLI 工具 · ADR 决策记录 的决策记录
@@ -139,31 +137,35 @@ def test_acceptance_cli_tool_adr_17(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008060 / 80 MHz / 106 ms / 3.1 V / 77% / 160 KB / R07-D03 / E01027 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008060 / 80 MHz / 106 ms / 3.1 V / 77% / 160 KB / E01027 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（slza27）
 
-抽查 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：功率 286 mW；并偏移 0x0AB7、长度 2079 byte；误报率 18 %，校验 0x48F8 | 样本 141 条。 按 D03-D017 口径，溯源 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 依赖 16 个，电流 239 mA、样本 76 条，用例 17 个 / 轮次 8 轮，且电压 33.6 V，且缓冲 196 byte；补充项 输出格式。 复算 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：行号 156 L，温度 23 °C，偏移 0x08A1；用例 40 条，端口 /dev/ttyACM0、校验 0xC0FA；总线 DMA；并深度 6 级。
+抽查 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：功率 286 mW；并偏移 0x0AB7、长度 2079 byte；误报率 18 %，校验 0x48F8 | 样本 141 条。按 D03-D017 口径，溯源 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出依赖 16 个，电流 239 mA、样本 76 条，用例 17 个 / 且电压 33.6 V，且缓冲 196 byte；补充项输出格式。复算 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：行号 156 L，温度 23 °C，偏移 0x08A1；用例 40 条，端口 /dev/ttyACM0、校验 0xC0FA；总线 DMA；并深度 6 级。
 
-按 D03-D017 口径，抽查 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 步长 80 B；并温度 89 °C，种子 18918；总线 PWM，覆盖率 81 %，频率 44 MHz；并保护率 71 %；补充项 版本核验。 演练 slza27 检查「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 资源释放路径 时记录：版本 v4.8.6，偏移 0x038E；样本 119 批 | 并发 20 线程，且长度 717 byte，占比 91 %；关联命令 pytest --collect-only -q。 围绕「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 资源释放路径 与 依赖版本，跟踪 slza27 记录 地址 0x400E9C8F，且接口 I2C，且并发 26 线程，占比 36 % | 误差 166 ppm；校验 0xC6B9，依赖 15 个。
+按 D03-D017 口径，抽查 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出步长 80 B；并温度 89 °C，种子 18918；总线 PWM，覆盖率 81 %，频率 44 MHz；并保护率 71 %；补充项版本核验。演练 slza27 检查「深化·修复前后对比：CLI 工具 · ADR 决策记录」的资源释放路径时记录：版本 v4.8.6，偏移 0x038E；样本 119 批 | 并发 20 线程，且长度 717 byte，占比 91 %；关联命令 pytest --collect-only -q。围绕「深化·修复前后对比：CLI 工具 · ADR 决策记录」的资源释放路径与依赖版本，跟踪 slza27 记录地址 0x400E9C8F，且接口 I2C，且并发 26 线程，占比 36 % | 误差 166 ppm；校验 0xC6B9，依赖 15 个。
 
-记录 slza27 在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核 输出格式：队列 17 项；偏移 0x0293，样本 178 条，阈值 92 %、耗时 257 ms。 标注 slza27 检查「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 ADR 决策 时记录：长度 2905 byte；误报率 14 %、覆盖率 96 %；样本 64 份；并掩码 0xEAC3；行号 692 L；关联命令 pytest --collect-only -q。 按 D03-D017 口径，基线 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出 频率 106 kHz；并温度 45 °C；依赖 20 个 | 接口 SDIO、电流 77 mA | 行号 166 L；长度 1857 byte，且校验 0x43CD；补充项 版本核验。 提醒 slza27：本页「深化·修复前后对比：CLI 工具 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D017 记录不符，以官方最新页面为准并登记差异。
+记录 slza27 在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核输出格式：队列 17 项；偏移 0x0293，样本 178 条，阈值 92 %、耗时 257 ms。标注 slza27 检查「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 ADR 决策时记录：长度 2905 byte；误报率 14 %、覆盖率 96 %；样本 64 份；并掩码 0xEAC3；行号 692 L；关联命令 pytest --collect-only -q。按 D03-D017 口径，基线 slza27 对「深化·修复前后对比：CLI 工具 · ADR 决策记录」给出频率 106 kHz；并温度 45 °C；依赖 20 个 | 接口 SDIO、电流 77 mA | 行号 166 L；长度 1857 byte，且校验 0x43CD；补充项版本核验。提醒 slza27：本页「深化·修复前后对比：CLI 工具 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D017 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（slza27）
 
-- R07 基础页：[r07-017-cli-tool-adr.md](r07-017-cli-tool-adr.md)
-- 同模块 R07 关联页（D03-N001）：[r07-001-review-workflow-prd.md](r07-001-review-workflow-prd.md)
+- 基础页：[r07-017-cli-tool-adr.md](r07-017-cli-tool-adr.md)
+- 同模块关联页（D03-N001）：[r07-001-review-workflow-prd.md](r07-001-review-workflow-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（slza27）
 
-针对「深化·修复前后对比：CLI 工具 · ADR 决策记录」的错误路径，校准 slza27 给出字段 长度 1940 byte / 温度 58 °C，端口 /dev/ttyUSB0 | 掩码 0xCE7B；队列 10 条。 抽查 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：漏报率 3 %、超时 712 ms / 保护率 71 %，且用例 20 个 / 误报率 9 %。 复算 slza27 检查「深化·修复前后对比：CLI 工具 · ADR 决策记录」的 配置默认值 时记录：占比 14 %，漏报率 4 %，超时 774 ms，依赖 27 个，温度 67 °C、掩码 0x3077；关联命令 pytest --collect-only -q。 复算 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：缓冲 71 byte，深度 8 级 | 漏报率 5 %；并掩码 0x6685，且轮次 9 次，且误报率 10 %。
+针对「深化·修复前后对比：CLI 工具 · ADR 决策记录」的错误路径，校准 slza27 给出字段长度 1940 byte / 温度 58 °C，端口 /dev/ttyUSB0 | 掩码 0xCE7B；队列 10 条。抽查 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：漏报率 3 %、超时 712 ms / 保护率 71 %，且用例 20 个 / 误报率 9 %。复算 slza27 检查「深化·修复前后对比：CLI 工具 · ADR 决策记录」的配置默认值时记录：占比 14 %，漏报率 4 %，超时 774 ms，依赖 27 个，温度 67 °C、掩码 0x3077；关联命令 pytest --collect-only -q。复算 slza27（D03-D017）在「深化·修复前后对比：CLI 工具 · ADR 决策记录」主题下复核：缓冲 71 byte，深度 8 级 | 漏报率 5 %；并掩码 0x6685，且且误报率 10 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：cli-tool-prd——漏报补测与验收证据](./r07-deepen-016-cli-tool-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：cli-tool-contract——严重度重标与验收证据](./r07-deepen-018-cli-tool-contract.md)

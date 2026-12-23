@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s19：tokio broadcast 慢订阅者 Lagged"
-description: "C14 异步编程 r07-s19：tokio broadcast 慢订阅者 Lagged：tokio broadcast 慢订阅者 Lagged（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 tokio broadcast 慢订阅者 Lagged"
+description: "C14 异步编程 r07-s19：tokio broadcast 慢订阅者 Lagged：tokio broadcast 慢订阅者 Lagged（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s19：tokio broadcast 慢订阅者 Lagged
+# C14 异步编程 tokio broadcast 慢订阅者 Lagged
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s19｜主题：tokio broadcast 慢订阅者 Lagged
 
@@ -41,17 +37,17 @@ verified_at: "2026-12-17"
 
 ## 概念拆解
 
-将「tokio broadcast 慢订阅者 Lagged」，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，与异步编程 的「tokio broadcast 慢订阅者 Lagged」相关规则的相邻知识对照，针对「tokio broadcast 慢订阅者 Lagged」，可以更快看出适用与不适用场景。把「tokio broadcast 慢订阅者 Lagged」与常见错误码对照，核对「tokio broadcast 慢订阅者 Lagged」时，可以把编译器提示，与「tokio broadcast 慢订阅者 Lagged」的规则对照，转化为具体修复动作。围绕「tokio broadcast 慢订阅者 Lagged」做代码评审时，回到「tokio broadcast 慢订阅者 Lagged」，把类型签名、错误分支，与「tokio broadcast 慢订阅者 Lagged」的规则对照，与资源释放列为三项固定检查。本页「tokio broadcast 慢订阅者 Lagged」示例，对「tokio broadcast 慢订阅者 Lagged」的测试同样适用，保持自包含与确定性，梳理「tokio broadcast 慢订阅者 Lagged」的约束，不依赖随机数、时间或外部服务。记录「tokio broadcast 慢订阅者 Lagged」的失败输入与最小修复，迁移「tokio broadcast 慢订阅者 Lagged」到项目时，比只保留最终代码更有复习，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，与评审价值。
+将「tokio broadcast 慢订阅者 Lagged」，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，与异步编程的「tokio broadcast 慢订阅者 Lagged」相关规则的相邻知识对照，针对「tokio broadcast 慢订阅者 Lagged」，可以更快看出适用与不适用场景。把「tokio broadcast 慢订阅者 Lagged」与常见错误码对照，核对「tokio broadcast 慢订阅者 Lagged」时，可以把编译器提示，与「tokio broadcast 慢订阅者 Lagged」的规则对照，转化为具体修复动作。围绕「tokio broadcast 慢订阅者 Lagged」做代码评审时，回到「tokio broadcast 慢订阅者 Lagged」，把类型签名、错误分支，与「tokio broadcast 慢订阅者 Lagged」的规则对照，与资源释放列为三项固定检查。本页「tokio broadcast 慢订阅者 Lagged」示例，对「tokio broadcast 慢订阅者 Lagged」的测试同样适用，保持自包含与确定性，梳理「tokio broadcast 慢订阅者 Lagged」的约束，不依赖随机数、时间或外部服务。记录「tokio broadcast 慢订阅者 Lagged」的失败输入与最小修复，迁移「tokio broadcast 慢订阅者 Lagged」到项目时，比只保留最终代码更有复习，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，与评审价值。
 
 #### 概念地图：tokio broadcast 慢订阅者 Lagged 的输入、约束与输出
 
 ### 要点 1：tokio broadcast 慢订阅者 Lagged 的可读性取舍
 
-「tokio broadcast 慢订阅者 Lagged 的可读性取舍」把「tokio broadcast 慢订阅者 Lagged」，在「tokio broadcast 慢订阅者 Lagged」中也要按此检查，与本章主题异步编程 的「tokio broadcast 慢订阅者 Lagged」相关规则连接在一起。理解「tokio broadcast 慢订阅者 Lagged」时不能忽略，回到「tokio broadcast 慢订阅者 Lagged」，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，定位「tokio broadcast 慢订阅者 Lagged」诊断时，在「tokio broadcast 慢订阅者 Lagged」中也要按此检查，运行「tokio broadcast 慢订阅者 Lagged」示例时，避免占用异步工作线程，整理「tokio broadcast 慢订阅者 Lagged」笔记时，与「tokio broadcast 慢订阅者 Lagged」的规，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，则对照，返回 JoinHandle 需处理 JoinError。围绕「tokio broadcast 慢订阅者 Lagged」重构时，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，先补测试再调整实现，梳理「tokio broadcast 慢订阅者 Lagged」的约束，能避免引入新的边界问题。把「tokio broadcast 慢订阅者 Lagged」的失败日志保留原始字段，验证「tokio broadcast 慢订阅者 Lagged」输出时，二次加工时不，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，要覆盖错误分类与错误码。
+「tokio broadcast 慢订阅者 Lagged 的可读性取舍」把「tokio broadcast 慢订阅者 Lagged」，在「tokio broadcast 慢订阅者 Lagged」中也要按此检查，与本章主题异步编程的「tokio broadcast 慢订阅者 Lagged」相关规则连接在一起。理解「tokio broadcast 慢订阅者 Lagged」时不能忽略，回到「tokio broadcast 慢订阅者 Lagged」，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，定位「tokio broadcast 慢订阅者 Lagged」诊断时，在「tokio broadcast 慢订阅者 Lagged」中也要按此检查，运行「tokio broadcast 慢订阅者 Lagged」示例时，避免占用异步工作线程，整理「tokio broadcast 慢订阅者 Lagged」笔记时，与「tokio broadcast 慢订阅者 Lagged」的规，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，则对照，返回 JoinHandle 需处理 JoinError。围绕「tokio broadcast 慢订阅者 Lagged」重构时，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，先补测试再调整实现，梳理「tokio broadcast 慢订阅者 Lagged」的约束，能避免引入新的边界问题。把「tokio broadcast 慢订阅者 Lagged」的失败日志保留原始字段，验证「tokio broadcast 慢订阅者 Lagged」输出时，二次加工时不，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，要覆盖错误分类与错误码。
 
 ### 要点 2：tokio broadcast 慢订阅者 Lagged 的规则边界
 
-「tokio broadcast 慢订阅者 Lagged」，这也是「tokio broadcast 慢订阅者 Lagged」要守住的边界，在「tokio broadcast 慢订阅者 Lagged 的规则边界」上的表现可通过最小输入快速观察，定位「tokio broadcast 慢订阅者 Lagged」诊断时，无需完整项目。「tokio broadcast 慢订阅者 Lagged」相关的常见疑问，观察「tokio broadcast 慢订阅者 Lagged」的行为，大多可回到这条事实，评估「tokio broadcast 慢订阅者 Lagged」边界时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，核对「tokio broadcast 慢订阅者 Lagged」时，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，就「tokio broadcast 慢订阅者 Lagged」而言，自引用 Future 必须固定后才能安全轮询，回到「tokio broadcast 慢订阅者 Lagged」的验收清单，Box::pin ，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，与 std::future::pin 宏 是常见固定方式。「tokio broadcast 慢订阅者 Lagged」的结论，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，应能在另一台安装相同工具链的机器复现，从「tokio broadcast 慢订阅者 Lagged」出发，命令与版本都要写进笔记。在「tokio broadcast 慢订阅者 Lagged」的示例旁，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，标注数据所有权变化，检查「tokio broadcast 慢订阅者 Lagged」前，比只画控制流图更能避免误解。
+「tokio broadcast 慢订阅者 Lagged」，这也是「tokio broadcast 慢订阅者 Lagged」要守住的边界，在「tokio broadcast 慢订阅者 Lagged 的规则边界」上的表现可通过最小输入快速观察，定位「tokio broadcast 慢订阅者 Lagged」诊断时，无需完整项目。「tokio broadcast 慢订阅者 Lagged」相关的常见疑问，观察「tokio broadcast 慢订阅者 Lagged」的行为，大多可回到这条事实，评估「tokio broadcast 慢订阅者 Lagged」边界时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，核对「tokio broadcast 慢订阅者 Lagged」时，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，就「tokio broadcast 慢订阅者 Lagged」而言，自引用 Future 必须固定后才能安全轮询，回到「tokio broadcast 慢订阅者 Lagged」的验收清单，Box::pin，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，与 std::future::pin 宏是常见固定方式。「tokio broadcast 慢订阅者 Lagged」的结论，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，应能在另一台安装相同工具链的机器复现，从「tokio broadcast 慢订阅者 Lagged」出发，命令与版本都要写进笔记。在「tokio broadcast 慢订阅者 Lagged」的示例旁，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，标注数据所有权变化，检查「tokio broadcast 慢订阅者 Lagged」前，比只画控制流图更能避免误解。
 
 ### 要点 3：tokio broadcast 慢订阅者 Lagged 的验收方法
 
@@ -63,7 +59,7 @@ verified_at: "2026-12-17"
 
 ### 要点 5：tokio broadcast 慢订阅者 Lagged 的输入前提
 
-面对「tokio broadcast 慢订阅者 Lagged 的输入前提」，梳理「tokio broadcast 慢订阅者 Lagged」的约束，不要只背「tokio broadcast 慢订阅者 Lagged」的结论，在「tokio broadcast 慢订阅者 Lagged」场景里，要追问规则来源与编译器提示。「tokio broadcast 慢订阅者 Lagged」的关键规则之一是，评估「tokio broadcast 慢订阅者 Lagged」边界时，tokio::test 配合 start_paused = true 暂停时钟，回到「tokio broadcast 慢订阅者 Lagged」，在「tokio broadcast 慢订阅者 Lagged」中也要按此检查，检查「tokio broadcast 慢订阅者 Lagged」前，任务空闲时自动推进虚拟时间，整理「tokio broadcast 慢订阅者 Lagged」笔记时，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，，对「tokio broadcast 慢订阅者 Lagged」的测试同样适用，可用 tokio::time::advance 精确测试超时与退避。把「tokio broadcast 慢订阅者 Lagged」的结论放回，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，真实输入规模再检查一次，分析「tokio broadcast 慢订阅者 Lagged」数据流时，避免只在小样例上成立。遇到「tokio broadcast 慢订阅者 Lagged」的疑问时，就「tokio broadcast 慢订阅者 Lagged」而言，先对照本页要点与官方文档，评审「tokio broadcast 慢订阅者 Lagged」改动时，再缩小到最小复现。
+面对「tokio broadcast 慢订阅者 Lagged 的输入前提」，梳理「tokio broadcast 慢订阅者 Lagged」的约束，不要只背「tokio broadcast 慢订阅者 Lagged」的结论，在「tokio broadcast 慢订阅者 Lagged」场景里，要追问规则来源与编译器提示。「tokio broadcast 慢订阅者 Lagged」的关键规则之一是，评估「tokio broadcast 慢订阅者 Lagged」边界时，tokio::test 配合 start_paused = true 暂停时钟，回到「tokio broadcast 慢订阅者 Lagged」，在「tokio broadcast 慢订阅者 Lagged」中也要按此检查，检查「tokio broadcast 慢订阅者 Lagged」前，任务空闲时自动推进虚拟时间，整理「tokio broadcast 慢订阅者 Lagged」笔记时，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，对「tokio broadcast 慢订阅者 Lagged」的测试同样适用，可用 tokio::time::advance 精确测试超时与退避。把「tokio broadcast 慢订阅者 Lagged」的结论放回，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，真实输入规模再检查一次，分析「tokio broadcast 慢订阅者 Lagged」数据流时，避免只在小样例上成立。遇到「tokio broadcast 慢订阅者 Lagged」的疑问时，就「tokio broadcast 慢订阅者 Lagged」而言，先对照本页要点与官方文档，评审「tokio broadcast 慢订阅者 Lagged」改动时，再缩小到最小复现。
 
 ### 要点 6：tokio broadcast 慢订阅者 Lagged 的数据流
 
@@ -71,10 +67,10 @@ verified_at: "2026-12-17"
 
 ### 本节关键事实核对（tokio broadcast 慢订阅者 Lagged）
 
-1. 复核记录：围绕「tokio broadcast 慢订阅者 Lagged」，tokio::select 宏 同时轮询多个分支，对「tokio broadcast 慢订阅者 Lagged」的测试同样适用，默认随机选择就绪分支，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，未选中分支的 Future 会被丢弃，与「tokio broadcast 慢订阅者 Lagged」的规则对照，因此分支必须满足取消安全，记录实际输出与核验日期后可作为团队基线。
-2. 规则摘要：在「tokio broadcast 慢订阅者 Lagged」的练习中，tokio::sync::watch 只保留最新值，与「tokio broadcast 慢订阅者 Lagged」的规则对照，changed().await 等待版本变化，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，borrow() 读取当前共享值，回到「tokio broadcast 慢订阅者 Lagged」的验收清单，适合配置热更新，这条事实可直接用于代码评审与测试设计。
+1. 复核记录：围绕「tokio broadcast 慢订阅者 Lagged」，tokio::select 宏同时轮询多个分支，对「tokio broadcast 慢订阅者 Lagged」的测试同样适用，默认随机选择就绪分支，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，未选中分支的 Future 会被丢弃，与「tokio broadcast 慢订阅者 Lagged」的规则对照，因此分支必须满足取消安全，记录实际输出与核验日期后可作为团队基线。
+2. 规则摘要：在「tokio broadcast 慢订阅者 Lagged」的练习中，tokio::sync::watch 只保留最新值，与「tokio broadcast 慢订阅者 Lagged」的规则对照，changed.await 等待版本变化，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，borrow 读取当前共享值，回到「tokio broadcast 慢订阅者 Lagged」的验收清单，适合配置热更新，这条事实可直接用于代码评审与测试设计。
 3. 源码视角：查看「tokio broadcast 慢订阅者 Lagged」相关标准库或示例时注意Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，返回 Pending 时必须注册 Waker，不要凭记忆假设行为。
-4. 文档对照：针对「tokio broadcast 慢订阅者 Lagged」，官方文档与示例共同确认std 标准库不提供内置 block_on 执行器，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，最小执行器可用自定义 Waker ，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，与循环 poll 实现，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，适合实验与理解 Future 契约，迁移到项目前需再次核对版本。
+4. 文档对照：针对「tokio broadcast 慢订阅者 Lagged」，官方文档与示例共同确认std 标准库不提供内置 block_on 执行器，把「tokio broadcast 慢订阅者 Lagged」代入场景再确认，最小执行器可用自定义 Waker，这一点对「tokio broadcast 慢订阅者 Lagged」同样关键，与循环 poll 实现，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，适合实验与理解 Future 契约，迁移到项目前需再次核对版本。
 
 ## 可执行示例
 
@@ -156,13 +152,13 @@ fn main() {
 
 ## 常见坑与编译错误清单
 
-1. 如果「tokio broadcast 慢订阅者 Lagged」的实验结果异常，先检查是否踩中：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂 记录完整报错再决定修复方式。
+1. 如果「tokio broadcast 慢订阅者 Lagged」的实验结果异常，先检查是否踩中：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂记录完整报错再决定修复方式。
 
-2. 「tokio broadcast 慢订阅者 Lagged」的示例一旦改动输入，就要检查是否触发：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理 别只验证原有成功路径。
+2. 「tokio broadcast 慢订阅者 Lagged」的示例一旦改动输入，就要检查是否触发：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理别只验证原有成功路径。
 
-3. 与「tokio broadcast 慢订阅者 Lagged」相关的易错点是：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成 非 Send 并导致 tokio::spawn 编译失败 修复后补一条测试，避免相近写法再次触发。
+3. 与「tokio broadcast 慢订阅者 Lagged」相关的易错点是：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成非 Send 并导致 tokio::spawn 编译失败修复后补一条测试，避免相近写法再次触发。
 
-4. 「tokio broadcast 慢订阅者 Lagged」的调试经验表明：在 tokio::select 宏 分支中执行取消不安全的写操作，分支被丢弃时数据只写一半 先缩小复现范围，再判断是规则误用还是逻辑错误。
+4. 「tokio broadcast 慢订阅者 Lagged」的调试经验表明：在 tokio::select 宏分支中执行取消不安全的写操作，分支被丢弃时数据只写一半先缩小复现范围，再判断是规则误用还是逻辑错误。
 
 围绕「tokio broadcast 慢订阅者 Lagged」的常见坑与编译错误，复盘「tokio broadcast 慢订阅者 Lagged」时，先核对「tokio broadcast 慢订阅者 Lagged」的诊断线索，回归「tokio broadcast 慢订阅者 Lagged」用例时，再回到「tokio broadcast 慢订阅者 Lagged」的构建，放到「tokio broadcast 慢订阅者 Lagged」里也要核对，与运行结果逐项排查。
 
@@ -228,3 +224,7 @@ fn main() {
 ---
 
 **资料来源与核验**，结合「tokio broadcast 慢订阅者 Lagged」，关于「tokio broadcast 慢订阅者 Lagged」，梳理「tokio broadcast 慢订阅者 Lagged」的约束，页首 sources 列出官方文档，回到「tokio broadcast 慢订阅者 Lagged」的验收清单，与标准库说明（核验日期 2026-12-17）；「tokio broadcast 慢订阅者 Lagged」命令以 rustc 1.85 与 edition 2024 为准，测试「tokio broadcast 慢订阅者 Lagged」边界时，核对「tokio broadcast 慢订阅者 Lagged」的寄存器、引脚或时钟时，核对「tokio broadcast 慢订阅者 Lagged」时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程 tokio mpsc 异步通道与背压](./r07-s18-tokio-mpsc-channel.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程 tokio watch 配置热更新](./r07-s20-tokio-watch-hot-config.md)

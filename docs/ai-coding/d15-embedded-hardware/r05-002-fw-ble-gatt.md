@@ -1,9 +1,8 @@
 ---
 title: "Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现"
-description: "设计并审查 BLE GATT 服务表、连接参数与通知/写入处理；结合 Wireshark/tcpdump 抓包与空口分析（Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r05", "嵌入式与硬件开发场景", "新写", "packet-capture", "topic/network", "topic/capture"]
+description: "设计并审查 BLE GATT 服务表、连接参数与通知/写入处理；结合 Wireshark/tcpdump 抓包与空口分析（Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "packet-capture", "topic/network", "topic/capture"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13 PINGRESP/14 DISCONNECT；TLS ContentType 22 Handshake/23 Application Data"
@@ -17,7 +16,7 @@ sources:
 
 # Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现
 
-「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-new-002）。 本页按 固件 BLE GATT 服务实现 组织：验收命令为 `btmon -w ble.btsnoop`，通过标准为「GATT 表声明一致」，核验日期 2026-12-16；算例口径 种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）。
+「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D15-new-002）。本页按固件 BLE GATT 服务实现组织：验收命令为 `btmon -w ble.btsnoop`，通过标准为「GATT 表声明一致」，核验日期 2026-12-16；算例口径种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）。
 
 ## 事实与参数锚点：Wireshark/tcpdump…（D15-new-002）
 
@@ -35,7 +34,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D15-new-002） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D15-new-002） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D15-new-002）
 - **事实 7：** 802.11 管理帧子类型：0x08 Beacon、0x04 Probe Request、0x05 Probe Response、0x0B Authentication、0x00 Association Request、0x01 Association Response、0x0C Deauthentication。（D15-new-002）
 - **事实 8：** Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D15-new-002）
-- **事实 9：** 设计并审查 BLE GATT 服务表、连接参数与通知/写入处理：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D15-new-002）
+- **事实 9：** 设计并审查 BLE GATT 服务表、连接参数与通知/写入处理：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D15-new-002）
 - **事实 10：** 种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）（D15-new-002）
 
 ## 适用场景与风险边界：Wireshark/tcpdump…（D15-new-002）
 
-本页 D15-new-002 的讨论边界限定在 Wireshark/tcpdump 抓包与空口分析：不做无关 refactor，只围绕 固件 BLE GATT 服务实现 收集可验证证据，种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）。（记录 S5356-4926/1） 每条结论都对应 tcpdump 手册页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-new-002）。（记录 S5356-4926/2）
+本页 D15-new-002 的讨论边界限定在 Wireshark/tcpdump 抓包与空口分析：不做无关 refactor，只围绕固件 BLE GATT 服务实现收集可验证证据，种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）。（记录 S5356-4926/1） 每条结论都对应 tcpdump 手册页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-new-002）。（记录 S5356-4926/2）
 
-现场记录要点：设计并审查 BLE GATT 服务表、连接参数与通知/写入处理：本页采用 Wireshark/tcpdump 抓包与空口分析 作为落地对象，示例值均标注条件（D15-new-002）；填写时附上 D15-new-002 与编号 S5356-4926。 现场核对项（D15-new-002）：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式，同时保留 S5356-4926 的原始输出。 具体到 D15-new-002：抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s。
+现场记录要点：设计并审查 BLE GATT 服务表、连接参数与通知/写入处理：本页采用 Wireshark/tcpdump 抓包与空口分析作为落地对象，示例值均标注条件（D15-new-002）；填写时附上 D15-new-002 与编号 S5356-4926。现场核对项（D15-new-002）：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式，同时保留 S5356-4926 的原始输出。具体到 D15-new-002：抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s。
 
-在 Wireshark/tcpdump 抓包与空口分析 任务里，tcpdump/tshark + Wireshark GUI + 可调衰减 + 测试 AP/broker + 固定信道固定频点 + NTP 时钟对齐，随后用 D15-new-002/S5356-4926 的记录对照预期。 结合 固件 BLE GATT 服务实现，典型故障现象：802.11 管理帧缺失（未开 monitor）；若与预期不符，按 S5356-4926 回到原始证据定位（D15-new-002）。 编号 S5356-4926（D15-new-002）的算例条件：CRC16=0x032C，帧长 84 B，信号 -61 dBm，重试退避 2 s，预算 1476+196 token（USD 0.000678）。
+在 Wireshark/tcpdump 抓包与空口分析任务里，tcpdump/tshark + Wireshark GUI + 可调衰减 + 测试 AP/broker + 固定信道固定频点 + NTP 时钟对齐，随后用 D15-new-002/S5356-4926 的记录对照预期。结合固件 BLE GATT 服务实现，典型故障现象：802.11 管理帧缺失（未开 monitor）；若与预期不符，按 S5356-4926 回到原始证据定位（D15-new-002）。编号 S5356-4926（D15-new-002）的算例条件：CRC16=0x032C，帧长 84 B，信号 -61 dBm，重试退避 2 s，预算 1476+196 token（USD 0.000678）。
 
-每条结论都对应 tcpdump 手册页 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-new-002）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」）。（记录 S5356-4926/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S5356-4926/4）
+每条结论都对应 tcpdump 手册页的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D15-new-002）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」）。（记录 S5356-4926/3） 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新。（记录 S5356-4926/4）
 
-本页证据要求写明：日志样例：tcpdump: verbose output suppressed, use -v or -vv for full protocol decode，并据此记录 S5356-4926。 针对 固件 BLE GATT 服务实现 的落地：日志样例：tshark: 1234 packets captured；把 D15-new-002 的判定结果写入 S5356-4926。 把以下内容写入 D15-new-002 的复现记录：MTU 为 23 时发送超长包（S5356-4926）。 示例值核对行（D15-new-002 / S5356-4926）：84 B、CRC16=0x032C、-61 dBm、退避 2 s、token 1476/196、费用 USD 0.000678。
+本页证据要求写明：日志样例：tcpdump: verbose output suppressed, use -v or -vv for full protocol decode，并据此记录 S5356-4926。针对固件 BLE GATT 服务实现的落地：日志样例：tshark: 1234 packets captured；把 D15-new-002 的判定结果写入 S5356-4926。把以下内容写入 D15-new-002 的复现记录：MTU 为 23 时发送超长包（S5356-4926）。示例值核对行（D15-new-002 / S5356-4926）：84 B、CRC16=0x032C、-61 dBm、退避 2 s、token 1476/196、费用 USD 0.000678。
 
-对「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」而言（D15-new-002），最省时间的顺序是先核对 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，再按 固件 BLE GATT 服务实现 执行并保留 `btmon -w ble.btsnoop` 的原始输出。（记录 S5356-4926/5） 本页 S5356-4926 复算样例：0x032C（CRC16）、84 B 载荷、-61 dBm、2 s、1476/196 token、USD 0.000678，记录于 D15-new-002。 本页算例/预算口径：种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S5356-4926/6）
+对「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」而言（D15-new-002），最省时间的顺序是先核对 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，再按固件 BLE GATT 服务实现执行并保留 `btmon -w ble.btsnoop` 的原始输出。（记录 S5356-4926/5） 本页 S5356-4926 复算样例：0x032C（CRC16）、84 B 载荷、-61 dBm、2 s、1476/196 token、USD 0.000678，记录于 D15-new-002。本页算例/预算口径：种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S5356-4926/6）
 
-本页证据要求写明：notify 100 次收到 ≥99，并据此记录 S5356-4926。 执行 固件 BLE GATT 服务实现 时注意：定义 GATT 服务表与回调；最终由 D15-new-002 的清单核验（S5356-4926）。 复核清单第 D15-new-002 项：用 nRF Connect/btmon 验证连接参数与读写通知（编号 S5356-4926）。
+本页证据要求写明：notify 100 次收到 ≥99，并据此记录 S5356-4926。执行固件 BLE GATT 服务实现时注意：定义 GATT 服务表与回调；最终由 D15-new-002 的清单核验（S5356-4926）。复核清单第 D15-new-002 项：用 nRF Connect/btmon 验证连接参数与读写通知（编号 S5356-4926）。
 
 ## 实践要点速览（8 条）（D15-new-002）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `btmon -w ble.btsnoop` 的退出码/摘要，再决定是否修改配置或代码。 记录 D15-new-002：对象 Wireshark/tcpdump 抓包与空口分析，方法 固件 BLE GATT 服务实现，验收命令 `btmon -w ble.btsnoop`。
-2. **输入证据与上下文。** 把 tcpdump 手册页 的适用版本、章节与本地 `btmon -w ble.btsnoop` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 fw-ble-gatt，来源锚点 tcpdump 手册页，算例/预算 种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678） 仅用于说明计算口径。 核验口径 D15-new-002：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D15-new-002：先执行 `btmon -w ble.btsnoop` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 GATT 表声明一致 与异常路径；保留 `btmon -w ble.btsnoop` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D15-new-002）：GATT 表声明一致；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D15-new-002）：特征长度声明与实现不一致；次级风险 断开后未重新广播。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D15-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D15-new-002）：下次重跑 `btmon -w ble.btsnoop`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `btmon -w ble.btsnoop` 的退出码/摘要，再决定是否修改配置或代码。记录 D15-new-002：对象 Wireshark/tcpdump 抓包与空口分析，方法固件 BLE GATT 服务实现，验收命令 `btmon -w ble.btsnoop`。
+2. **输入证据与上下文。** 把 tcpdump 手册页的适用版本、章节与本地 `btmon -w ble.btsnoop` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 fw-ble-gatt，来源锚点 tcpdump 手册页，算例/预算种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678） 仅用于说明计算口径。核验口径 D15-new-002：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D15-new-002：先执行 `btmon -w ble.btsnoop` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖 GATT 表声明一致与异常路径；保留 `btmon -w ble.btsnoop` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D15-new-002）：GATT 表声明一致；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D15-new-002）：特征长度声明与实现不一致；次级风险断开后未重新广播。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D15-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D15-new-002）：下次重跑 `btmon -w ble.btsnoop`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D15-new-002）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 固件 BLE GATT 服务实现 的路径改写后执行，输出与版本需保存到证据目录（记录 D15-new-002）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与固件 BLE GATT 服务实现的路径改写后执行，输出与版本需保存到证据目录（记录 D15-new-002）（补充：见「Wireshark/tcpdump 抓包与空口分析场景下的固件 BLE GATT 服务实现」）。
 
 ```bash
 btmon -w ble.btsnoop
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D15-new-002）
 
-- **误区 1：** 把「特征长度声明与实现不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-new-002）。 纠正：断开后未重新广播（记录 D15-new-002）。
-- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D15-new-002）。 纠正：通知在回调中直接阻塞（记录 D15-new-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 断开后未重新广播，必须保留失败输出与 diff（D15-new-002）。 纠正：MTU 为 23 时发送超长包（记录 D15-new-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678） 仅作口径说明，上板需仪器与环境记录（D15-new-002）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D15-new-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-new-002）。 纠正：过滤表达式把关键握手过滤掉（记录 D15-new-002）。
+- **误区 1：** 把「特征长度声明与实现不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-new-002）。纠正：断开后未重新广播（记录 D15-new-002）。
+- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D15-new-002）。纠正：通知在回调中直接阻塞（记录 D15-new-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖断开后未重新广播，必须保留失败输出与 diff（D15-new-002）。纠正：MTU 为 23 时发送超长包（记录 D15-new-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5356 示例：帧长 84 B、CRC16=0x032C、RSSI -61 dBm、退避 2 s、输入约 1476 token/输出约 196 token（示例单价折算 USD 0.000678） 仅作口径说明，上板需仪器与环境记录（D15-new-002）。纠正：未切换到 monitor mode 或信道不匹配（记录 D15-new-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D15-new-002）。纠正：过滤表达式把关键握手过滤掉（记录 D15-new-002）。
 
 ## 放行检查（D15-new-002）
 
@@ -158,14 +157,13 @@ git diff --stat && git diff --check
 - [ ] 抓包文件可被 tshark 解析且无丢包提示（D15-new-002）
 - [ ] 关键握手/重连序列完整呈现（D15-new-002）
 - [ ] 已保存 `btmon -w ble.btsnoop` 的原始输出、退出码与版本/日期（2026-12-16）（D15-new-002）
-- [ ] 已核对 tcpdump 手册页 的适用版本/章节并标注来源（D15-new-002）
+- [ ] 已核对 tcpdump 手册页的适用版本/章节并标注来源（D15-new-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D15-new-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D15-new-002）
 
 ## 延伸阅读（D15-new-002）
 
-- R05 配套深化页：[r05-deepen-002-fw-ble-gatt-team-seat.md](r05-deepen-002-fw-ble-gatt-team-seat.md)
-- R05 原位补强原页：[r01-008-review-schematic-emc.md](r01-008-review-schematic-emc.md)
+- 配套深化页：[r05-deepen-002-fw-ble-gatt-team-seat.md](r05-deepen-002-fw-ble-gatt-team-seat.md)
 - 同模块关联：[r05-003-fw-mqtt-client.md](r05-003-fw-mqtt-client.md)
 - 跨模块阅读 D18：[r05-001-checklist-wifi-provision.md](../d18-checklists-templates/r05-001-checklist-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D15-new-002）
 
-以下来源用于「Wireshark/tcpdump 抓包与空口分析场景下的固件…」R05 口径核对（记录 D15-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Wireshark/tcpdump 抓包与空口分析场景下的固件…」 口径核对（记录 D15-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-002）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-002）
 - RFC 9112 HTTP/1.1：[https://www.rfc-editor.org/rfc/rfc9112.html](https://www.rfc-editor.org/rfc/rfc9112.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-002）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-002）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D15-new-002）
+
+---
+
+**上一篇**：[固件 Wi-Fi 配网实现：CoAP/Thread 实战](./r05-001-fw-wifi-provision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[固件 MQTT 客户端实现——面向AT/UART的操作与验收](./r05-003-fw-mqtt-client.md)

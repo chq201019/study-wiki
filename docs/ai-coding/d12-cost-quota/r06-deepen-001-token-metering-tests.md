@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：测试任务 token 计量——R06 失败案例、复现验证与清单"
-description: "测试任务 token 计量：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "token", "deepen"]
+title: "深化：成本与配额：测试任务 token 计量—— 失败案例、复现验证与清单"
+description: "测试任务 token 计量：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "token"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-001-token-metering-tests.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：测试任务 token 计量——R06 失败案例、复现验证与清单
+# 成本与配额：测试任务 token 计量—— 失败案例、复现验证与清单
 
-对照 yhhg83：校验 0xF6C6，超时 487 ms，电流 899 mA，阈值 79 %，掩码 0x92D5，偏移 0x72A7。 对照 yhhg83：步长 52 B；电压 2.9 V；功率 633 mW；总线 CAN；主题 测试任务 token 计量。 对照 yhhg83：掩码 0x3DE8；重试 2 次；超时 340 ms；电压 3.5 V。
+对照 yhhg83：校验 0xF6C6，超时 487 ms，电流 899 mA，阈值 79 %，掩码 0x92D5，偏移 0x72A7。对照 yhhg83：步长 52 B；电压 2.9 V；功率 633 mW；总线 CAN；主题测试任务 token 计量。对照 yhhg83：掩码 0x3DE8；重试 2 次；超时 340 ms；电压 3.5 V。
 
 ## 适用范围与核验口径（gogdep）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 yhhg83：频率 675 kHz，电压 2.3 V，温度 63 °C，总线 UART，功率 757 mW。 配置 yhhg83：超时 245 ms、总线 DMA、时钟 81 MHz、步长 46 B、温度 72 °C、偏移 0x72A7。 配置 yhhg83：阈值 84 %，电流 379 mA，校验 0x6615，温度 18 °C，功率 733 mW。
+对照 yhhg83：频率 675 kHz，电压 2.3 V，温度 63 °C，总线 UART，功率 757 mW。配置 yhhg83：超时 245 ms、总线 DMA、时钟 81 MHz、步长 46 B、温度 72 °C、偏移 0x72A7。配置 yhhg83：阈值 84 %，电流 379 mA，校验 0x6615，温度 18 °C，功率 733 mW。
 
 ## 核心要点（8 条）（gogdep）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-001） |
 | `python3 -m cost.budget --project token-metering-tests --limit 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-001） |
 
-口径 yhhg83：掩码 0x3DE8；电流 425 mA；电压 2.1 V；超时 342 ms；偏移 0xFDDE；阈值 71 %。 示例 yhhg83：掩码 0x3DE8，功率 204 mW，温度 21 °C，偏移 0xDD75，总线 ADC，样本 60 组。 核对 yhhg83：总线 PWM，频率 123 kHz，功率 535 mW，电压 3.2 V。
+口径 yhhg83：掩码 0x3DE8；电流 425 mA；电压 2.1 V；超时 342 ms；偏移 0xFDDE；阈值 71 %。示例 yhhg83：掩码 0x3DE8，功率 204 mW，温度 21 °C，偏移 0xDD75，总线 ADC，样本 60 组。核对 yhhg83：总线 PWM，频率 123 kHz，功率 535 mW，电压 3.2 V。
 
 ```python
 # 主题：测试任务 token 计量（D12-deepen-001）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A02B / 96 MHz / 53 ms / 3.3 V / 68% / 107 KB / R06-D12 / E0633 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A02B / 96 MHz / 53 ms / 3.3 V / 68% / 107 KB / E0633 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gogdep）
 
-配置 yhhg83：时钟 91 MHz、样本 49 条、频率 97 kHz、总线 I2C、电压 2.2 V、超时 543 ms。 归档 yhhg83：电流 276 mA，校验 0xF7B9，功率 701 mW，重试 6 次。 归档 yhhg83：电压 3.4 V、时钟 60 MHz、阈值 56 %、总线 I2C；命令 python3 -m token.budget --input 12000 --output 150。
+配置 yhhg83：时钟 91 MHz、样本 49 条、频率 97 kHz、总线 I2C、电压 2.2 V、超时 543 ms。归档 yhhg83：电流 276 mA，校验 0xF7B9，功率 701 mW，重试 6 次。归档 yhhg83：电压 3.4 V、时钟 60 MHz、阈值 56 %、总线 I2C；命令 python3 -m token.budget --input 12000 --output 150。
 
-验收 yhhg83：频率 396 kHz；电流 547 mA；温度 94 °C；电压 3.3 V；校验 0xBA7A。 口径 yhhg83：掩码 0x3DE8；总线 I2C；阈值 68 %；接口 GPIO；电流 755 mA；功率 255 mW。 核对 yhhg83：电压 3.0 V，超时 47 ms，总线 DMA，偏移 0xDD75。
+验收 yhhg83：频率 396 kHz；电流 547 mA；温度 94 °C；电压 3.3 V；校验 0xBA7A。口径 yhhg83：掩码 0x3DE8；总线 I2C；阈值 68 %；接口 GPIO；电流 755 mA；功率 255 mW。核对 yhhg83：电压 3.0 V，超时 47 ms，总线 DMA，偏移 0xDD75。
 
-示例 yhhg83：频率 769 kHz、校验 0xF7B9、阈值 82 %、接口 SPI、样本 64 条。 复核 yhhg83：阈值 68 %，超时 382 ms，重试 8 次，掩码 0xB3AB，偏移 0xFDDE。 示例 yhhg83：重试 4 次；电流 90 mA；功率 290 mW；步长 9 KB；掩码 0x92D5。 基线 yhhg83：时钟 43 MHz，校验 0xF7B9，阈值 56 %，电压 2.9 V，偏移 0xFDDE。 样例 yhhg83：重试 3 次；温度 47 °C；总线 UART；接口 PWM。
+示例 yhhg83：频率 769 kHz、校验 0xF7B9、阈值 82 %、接口 SPI、样本 64 条。复核 yhhg83：阈值 68 %，超时 382 ms，重试 8 次，掩码 0xB3AB，偏移 0xFDDE。示例 yhhg83：重试 4 次；电流 90 mA；功率 290 mW；步长 9 KB；掩码 0x92D5。基线 yhhg83：时钟 43 MHz，校验 0xF7B9，阈值 56 %，电压 2.9 V，偏移 0xFDDE。样例 yhhg83：重试 3 次；温度 47 °C；总线 UART；接口 PWM。
 
 ## 关联阅读（gogdep）
 
-- R06 基础页：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
-- 同模块 R06 关联页（D12-new-001）：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
+- 基础页：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
+- 同模块关联页（D12-new-001）：[r06-001-token-metering-tests.md](r06-001-token-metering-tests.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gogdep）
 
-基线 yhhg83：阈值 83 %，重试 7 次，偏移 0x7AE9，功率 707 mW。 跟踪 yhhg83：步长 4 B；功率 742 mW；阈值 89 %；电压 2.1 V；接口 PWM；掩码 0xC292。 样例 yhhg83：功率 713 mW，电压 2.9 V，接口 GPIO，阈值 66 %，超时 276 ms，偏移 0x72A7。 验收 yhhg83：频率 419 kHz，校验 0xF7B9，电压 2.2 V，功率 467 mW。 提醒 yhhg83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务 token 计量」记录不符以官方最新页面为准。 核对 yhhg83：记录 D12-deepen-001 的主题为「测试任务 token 计量」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+基线 yhhg83：阈值 83 %，重试 7 次，偏移 0x7AE9，功率 707 mW。跟踪 yhhg83：步长 4 B；功率 742 mW；阈值 89 %；电压 2.1 V；接口 PWM；掩码 0xC292。样例 yhhg83：功率 713 mW，电压 2.9 V，接口 GPIO，阈值 66 %，超时 276 ms，偏移 0x72A7。验收 yhhg83：频率 419 kHz，校验 0xF7B9，电压 2.2 V，功率 467 mW。提醒 yhhg83：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务 token 计量」记录不符以官方最新页面为准。核对 yhhg83：记录 D12-deepen-001 的主题为「测试任务 token 计量」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：订阅与 API 成本对照](./r06-010-subscription-vs-api.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：长日志压缩预算—— 失败案例、复现验证与清单](./r06-deepen-002-log-compression-budget.md)

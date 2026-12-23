@@ -1,9 +1,8 @@
 ---
-title: "MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战"
-description: "审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r05", "AI 辅助代码审查", "新写", "eth-phy", "topic/ethernet"]
+title: "MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战"
+description: "审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -14,16 +13,16 @@ sources:
   - "Linux 内核网络文档 · https://docs.kernel.org/networking/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战
+# MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战
 
-「MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-001）。 本页按 MQTT QoS/遗嘱/重连代码审查 组织：验收命令为 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，通过标准为「断线重连退避可测且不刷屏」，核验日期 2026-12-16；算例口径 种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。
+「MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-001）。本页按 MQTT QoS/遗嘱/重连代码审查组织：验收命令为 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，通过标准为「断线重连退避可测且不刷屏」，核验日期 2026-12-16；算例口径种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。
 
 ## 输入与约束锚点：MQTT QoS/遗嘱/重连代码审查…（D07-new-001）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 以太网 PHY/RJ45 链路与 RMII · 记录 D07-new-001 |
-| 主题焦点 | 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500… · 记录 D07-new-001 |
+| 主题焦点 | 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500… · 记录 D07-new-001 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D07-new-001 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D07-new-001 |
 | 主验证命令 | `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` · 记录 D07-new-001 |
@@ -34,7 +33,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D07-new-001） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D07-new-001） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-001）
 - **事实 7：** PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D07-new-001）
 - **事实 8：** 以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-new-001）
-- **事实 9：** 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-001）
+- **事实 9：** 审查 MQTT 客户端 QoS 幂等、遗嘱、keepalive 与重连退避实现：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-001）
 - **事实 10：** 种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）（D07-new-001）
 
 ## 工程场景与边界条件：MQTT QoS/遗嘱/重连代码审查…（D07-new-001）
 
-本页 D07-new-001 处理「MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战」，对象锁定为 以太网 PHY/RJ45 链路与 RMII，方法以 MQTT QoS/遗嘱/重连代码审查 为主线，先固定 种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。（记录 S7160-6618/1） 团队复用时把本页的检查清单和模板放入 以太网 PHY/RJ45 链路与 RMII 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7160-6618/2）
+本页 D07-new-001 处理「MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战」，对象锁定为以太网 PHY/RJ45 链路与 RMII，方法以 MQTT QoS/遗嘱/重连代码审查为主线，先固定种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。（记录 S7160-6618/1） 团队复用时把本页的检查清单和模板放入以太网 PHY/RJ45 链路与 RMII 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S7160-6618/2）
 
-对 D07-new-001 的验收而言，QoS1 未幂等导致重复执行控制命令；核对通过后登记 S7160-6618。 现场记录要点：TLS 校验被关闭以图省事；填写时附上 D07-new-001 与编号 S7160-6618。 复核清单第 D07-new-001 项：断线重连退避可测且不刷屏（编号 S7160-6618）。
+对 D07-new-001 的验收而言，QoS1 未幂等导致重复执行控制命令；核对通过后登记 S7160-6618。现场记录要点：TLS 校验被关闭以图省事；填写时附上 D07-new-001 与编号 S7160-6618。复核清单第 D07-new-001 项：断线重连退避可测且不刷屏（编号 S7160-6618）。
 
-把上述事实落到 以太网 PHY/RJ45 链路与 RMII 场景：QoS1 重复投递业务只处理一次，最终以 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 输出复核（D07-new-001 / S7160-6618）。 执行 MQTT QoS/遗嘱/重连代码审查 时注意：读取 MQTT 事件回调与 publish/subscribe 路径，列出状态机与锁；最终由 D07-new-001 的清单核验（S7160-6618）。 本页 S7160-6618 复算样例：0x8E78（CRC16）、88 B 载荷、-50 dBm、1 s、480/560 token、USD 0.000816，记录于 D07-new-001。
+把上述事实落到以太网 PHY/RJ45 链路与 RMII 场景：QoS1 重复投递业务只处理一次，最终以 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 输出复核（D07-new-001 / S7160-6618）。执行 MQTT QoS/遗嘱/重连代码审查时注意：读取 MQTT 事件回调与 publish/subscribe 路径，列出状态机与锁；最终由 D07-new-001 的清单核验（S7160-6618）。本页 S7160-6618 复算样例：0x8E78（CRC16）、88 B 载荷、-50 dBm、1 s、480/560 token、USD 0.000816，记录于 D07-new-001。
 
-团队复用时把本页的检查清单和模板放入 以太网 PHY/RJ45 链路与 RMII 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战」）。（记录 S7160-6618/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S7160-6618/4）
+团队复用时把本页的检查清单和模板放入以太网 PHY/RJ45 链路与 RMII 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战」）。（记录 S7160-6618/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S7160-6618/4）
 
-现场核对项（D07-new-001）：检查 TLS 配置、证书校验与 SNI 是否开启，同时保留 S7160-6618 的原始输出。 面向 以太网 PHY/RJ45 链路与 RMII，PUBLISH QoS1 必须处理 PUBACK 丢失后的 DUP 重传，业务层用 msg_id 或业务键幂等。（D07-new-001）；若偏差超阈值，按 D07-new-001 的步骤回退（S7160-6618）。 本页证据要求写明：检查在 MQTT 事件回调中调用阻塞 API 或直接 publish，推荐 enqueue 到队列或 esp_mqtt_client_enqueue。（D07-new-001），并据此记录 S7160-6618。 记录 D07-new-001/S7160-6618 的示例参数：88 B 帧、0x8E78 校验、-50 dBm、1 s 退避、480/560 token（USD 0.000816）。
+现场核对项（D07-new-001）：检查 TLS 配置、证书校验与 SNI 是否开启，同时保留 S7160-6618 的原始输出。面向以太网 PHY/RJ45 链路与 RMII，PUBLISH QoS1 必须处理 PUBACK 丢失后的 DUP 重传，业务层用 msg_id 或业务键幂等。（D07-new-001）；若偏差超阈值，按 D07-new-001 的步骤回退（S7160-6618）。本页证据要求写明：检查在 MQTT 事件回调中调用阻塞 API 或直接 publish，推荐 enqueue 到队列或 esp_mqtt_client_enqueue。（D07-new-001），并据此记录 S7160-6618。记录 D07-new-001/S7160-6618 的示例参数：88 B 帧、0x8E78 校验、-50 dBm、1 s 退避、480/560 token（USD 0.000816）。
 
-页面 D07-new-001 面向需要交付结果的读者：核心是 以太网 PHY/RJ45 链路与 RMII 的 MQTT QoS/遗嘱/重连代码审查，参数按 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522… 核对，种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。（记录 S7160-6618/5） 示例值核对行（D07-new-001 / S7160-6618）：88 B、CRC16=0x8E78、-50 dBm、退避 1 s、token 480/560、费用 USD 0.000816。 遗留项须写清影响范围、临时绕过方式与到期复查日；D07-new-001 记录不得只留结论。（记录 S7160-6618/6）
+页面 D07-new-001 面向需要交付结果的读者：核心是以太网 PHY/RJ45 链路与 RMII 的 MQTT QoS/遗嘱/重连代码审查，参数按 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522… 核对，种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。（记录 S7160-6618/5） 示例值核对行（D07-new-001 / S7160-6618）：88 B、CRC16=0x8E78、-50 dBm、退避 1 s、token 480/560、费用 USD 0.000816。遗留项须写清影响范围、临时绕过方式与到期复查日；D07-new-001 记录不得只留结论。（记录 S7160-6618/6）
 
-检查 D07-new-001 时不要漏掉：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-001）；把它对应到编号 S7160-6618 的命令输出。 结合 以太网 PHY/RJ45 链路与 RMII 的现场条件，以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节（补充：见「MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战」）。（D07-new-001）；在 D07-new-001 中以 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 复验并登记 S7160-6618。 工作底稿里应保留这一条：种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）（D07-new-001）（D07-new-001 / S7160-6618）。
+检查 D07-new-001 时不要漏掉：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-001）；把它对应到编号 S7160-6618 的命令输出。结合以太网 PHY/RJ45 链路与 RMII 的现场条件，以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节（补充：见「MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战」）。（D07-new-001）；在 D07-new-001 中以 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 复验并登记 S7160-6618。工作底稿里应保留这一条：种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）（D07-new-001）（D07-new-001 / S7160-6618）。
 
 ## 实践要点速览（8 条）（D07-new-001）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D07-new-001：对象 以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，验收命令 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`。
-2. **输入证据与上下文。** 把 ESP-IDF Ethernet 文档 的适用版本、章节与本地 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 review-mqtt-qos，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。
-3. **事实参数与口径。** 参数与寄存器以 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN… 为准，写清单位、位宽与条件（如 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…）；涉及写 1 清除/只读位需回读确认。 核验口径 D07-new-001：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D07-new-001：先执行 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D07-new-001）：断线重连退避可测且不刷屏；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D07-new-001）：QoS1 未幂等导致重复执行控制命令；次级风险 keepalive 期间无 PINGREQ 被 broker 断开。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816） 记录。 边界记录（D07-new-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D07-new-001）：下次重跑 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 的退出码/摘要，再决定是否修改配置或代码。记录 D07-new-001：对象以太网 PHY/RJ45 链路与 RMII，方法 MQTT QoS/遗嘱/重连代码审查，验收命令 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`。
+2. **输入证据与上下文。** 把 ESP-IDF Ethernet 文档的适用版本、章节与本地 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 review-mqtt-qos，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816）。
+3. **事实参数与口径。** 参数与寄存器以 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN… 为准，写清单位、位宽与条件（如 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…）；涉及写 1 清除/只读位需回读确认。核验口径 D07-new-001：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D07-new-001：先执行 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D07-new-001）：断线重连退避可测且不刷屏；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D07-new-001）：QoS1 未幂等导致重复执行控制命令；次级风险 keepalive 期间无 PINGREQ 被 broker 断开。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816） 记录。边界记录（D07-new-001）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D07-new-001）：下次重跑 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D07-new-001）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 MQTT QoS/遗嘱/重连代码审查 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-001）（补充：见「MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05 实战」）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与 MQTT QoS/遗嘱/重连代码审查的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-001）（补充：见「MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战」）。
 
 ```bash
 tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.topic -e mqtt.qos -e mqtt.dup
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D07-new-001）
 
-- **误区 1：** 把「QoS1 未幂等导致重复执行控制命令」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-001）。 纠正：keepalive 期间无 PINGREQ 被 broker 断开（记录 D07-new-001）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D07-new-001）。 纠正：TLS 校验被关闭以图省事（记录 D07-new-001）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 keepalive 期间无 PINGREQ 被 broker 断开，必须保留失败输出与 diff（D07-new-001）。 纠正：事件回调内阻塞导致看门狗复位（记录 D07-new-001）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816） 仅作口径说明，上板需仪器与环境记录（D07-new-001）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-new-001）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-001）。 纠正：PHY 地址 strap 冲突（记录 D07-new-001）。
+- **误区 1：** 把「QoS1 未幂等导致重复执行控制命令」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-001）。纠正：keepalive 期间无 PINGREQ 被 broker 断开（记录 D07-new-001）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D07-new-001）。纠正：TLS 校验被关闭以图省事（记录 D07-new-001）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 keepalive 期间无 PINGREQ 被 broker 断开，必须保留失败输出与 diff（D07-new-001）。纠正：事件回调内阻塞导致看门狗复位（记录 D07-new-001）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7160 示例：帧长 88 B、CRC16=0x8E78、RSSI -50 dBm、退避 1 s、输入约 480 token/输出约 560 token（示例单价折算 USD 0.000816） 仅作口径说明，上板需仪器与环境记录（D07-new-001）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-new-001）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-001）。纠正：PHY 地址 strap 冲突（记录 D07-new-001）。
 
 ## 验收核对表（D07-new-001）
 
@@ -157,14 +156,13 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D07-new-001）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D07-new-001）
 - [ ] 已保存 `tshark -r mqtt.pcap -Y 'mqtt.msgtype == 3' -T fields -e mqtt.t…` 的原始输出、退出码与版本/日期（2026-12-16…（D07-new-001）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D07-new-001）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D07-new-001）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-new-001）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-new-001）
 
 ## 延伸阅读（D07-new-001）
 
-- R05 配套深化页：[r05-deepen-001-review-mqtt-qos-cross-tool.md](r05-deepen-001-review-mqtt-qos-cross-tool.md)
-- R05 原位补强原页：[r01-004-security-review-permissions.md](r01-004-security-review-permissions.md)
+- 配套深化页：[r05-deepen-001-review-mqtt-qos-cross-tool.md](r05-deepen-001-review-mqtt-qos-cross-tool.md)
 - 同模块关联：[r05-012-review-test-coverage.md](r05-012-review-test-coverage.md)
 - 跨模块阅读 D10：[r05-001-rag-protocol-spec-chunking.md](../d10-knowledge-rag/r05-001-rag-protocol-spec-chunking.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D07-new-001）
 
-以下来源用于「MQTT QoS/遗嘱/重连代码审查：以太网 PHY R05…」R05 口径核对（记录 D07-new-001），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「MQTT QoS/遗嘱/重连代码审查：以太网 PHY …」 口径核对（记录 D07-new-001），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-001）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-001）
 - RFC 894 IP over Ethernet：[https://www.rfc-editor.org/rfc/rfc894.html](https://www.rfc-editor.org/rfc/rfc894.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-001）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-001）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-001）
+
+---
+
+**上一篇**：[电源状态机与低功耗审查：电源保护实战——边界条件与故障注入](./r04-deepen-011-power-state-review-boundary.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[联网任务 HardFault/竞态/栈溢出场景下的TLS 证书校验与 SNI 审查](./r05-002-review-tls-config.md)

@@ -1,9 +1,8 @@
 ---
-title: "Aider：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Aider 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "aider"]
+title: "Aider：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Aider 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "aider"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Aider-AI/aider 仓库 · https://github.com/Aider-AI/aider · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Aider：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Aider：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-验收 lqcz36：频率 753 kHz，校验 0x102F，阈值 94 %，步长 37 KB，样本 22 条。 跟踪 lqcz36：功率 140 mW，时钟 138 MHz，步长 42 B，超时 586 ms，接口 CAN；主题 Aider 的非交互配置、权限沙箱与测试门禁。 口径 lqcz36：样本 68 份；步长 10 B；时钟 53 MHz；功率 589 mW；阈值 91 %；总线 PWM。
+验收 lqcz36：频率 753 kHz，校验 0x102F，阈值 94 %，步长 37 KB，样本 22 条。跟踪 lqcz36：功率 140 mW，时钟 138 MHz，步长 42 B，超时 586 ms，接口 CAN；主题 Aider 的非交互配置、权限沙箱与测试门禁。口径 lqcz36：样本 68 份；步长 10 B；时钟 53 MHz；功率 589 mW；阈值 91 %；总线 PWM。
 
 ## 适用范围与核验口径（xaibxe）
 
@@ -31,14 +30,14 @@ sources:
 | 官方页面 | https://aider.chat/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 lqcz36：重试 8 次、温度 82 °C、样本 66 份、掩码 0x78FF、时钟 37 MHz、接口 CAN。 对照 lqcz36：步长 48 B、电压 2.6 V、重试 5 轮、校验 0x8441。 基线 lqcz36：重试 6 轮，功率 590 mW，电流 295 mA，样本 107 条，时钟 186 MHz，电压 1.9 V。
+复核 lqcz36：重试 8 次、温度 82 °C、样本 66 份、掩码 0x78FF、时钟 37 MHz、接口 CAN。对照 lqcz36：步长 48 B、电压 2.6 V、重试 5 轮、校验 0x8441。基线 lqcz36：重试 6 轮，功率 590 mW，电流 295 mA，样本 107 条，时钟 186 MHz，电压 1.9 V。
 
 ## 核心要点（8 条）（xaibxe）
 
-1. 【Aider】Aider 的官方形态为 终端代理，命令行入口为 aider，核验日期 2026-12-17（UART / 22 ms / 核验日期：2026-12-17）（D04-new-010）
+1. 【Aider】Aider 的官方形态为终端代理，命令行入口为 aider，核验日期 2026-12-17（UART / 22 ms / 核验日期：2026-12-17）（D04-new-010）
 2. 非交互调用可用于 CI 与批量修复：`aider -p "修复失败测试并运行 pytest -q" --max-turns 3`，需设置最大轮数与超时避免失控（ADC / 29 ms / 核验日期：2026-12-17）（D04-new-010）
 3. 配置文件位置为 .aider.conf.yml，权限白名单只放开 pytest、git diff 与必要读取路径（ADC / 36 ms / 核验日期：2026-12-17）（D04-new-010）
-4. 工具接入点为 不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 43 ms / 核验日期：2026-12-17）（D04-new-010）
+4. 工具接入点为不支持原生 MCP 时可脚本桥接；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 43 ms / 核验日期：2026-12-17）（D04-new-010）
 5. 门禁能力为 --test-cmd / --auto-test；对外部命令与写入操作保留审批与审计事件（I2C / 50 ms / 核验日期：2026-12-17）（D04-new-010）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 57 ms / 核验日期：2026-12-17）（D04-new-010）
 7. 自动化测试任务将输入上下文控制在 24000 tokens 内，输出保留 20% 余量并记录费用口径（GPIO / 64 ms / 核验日期：2026-12-17）（D04-new-010）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-010） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-010） |
 
-归档 lqcz36：温度 63 °C，时钟 135 MHz，重试 6 轮，频率 720 kHz，阈值 64 %。 口径 lqcz36：功率 406 mW；重试 1 次；阈值 66 %；电流 807 mA。 复核 lqcz36：温度 34 °C；样本 39 条；频率 470 kHz；时钟 131 MHz；偏移 0xBF13。
+归档 lqcz36：温度 63 °C，时钟 135 MHz，重试 6 轮，频率 720 kHz，阈值 64 %。口径 lqcz36：功率 406 mW；重试 1 次；阈值 66 %；电流 807 mA。复核 lqcz36：温度 34 °C；样本 39 条；频率 470 kHz；时钟 131 MHz；偏移 0xBF13。
 
 ```yaml
 model: provider/model-id
@@ -151,31 +150,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000809C / 80 MHz / 166 ms / 3.1 V / 81% / 220 KB / R06-D04 / E0401 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000809C / 80 MHz / 166 ms / 3.1 V / 81% / 220 KB / E0401 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xaibxe）
 
-跟踪 lqcz36：校验 0xCE60，接口 PWM，样本 43 组，电压 1.8 V，阈值 92 %。 跟踪 lqcz36：偏移 0x61CE，掩码 0x67EA，步长 45 KB，电流 865 mA。 样例 lqcz36：功率 803 mW，超时 181 ms，步长 62 B，偏移 0x69E0；命令 aider --version。
+跟踪 lqcz36：校验 0xCE60，接口 PWM，样本 43 组，电压 1.8 V，阈值 92 %。跟踪 lqcz36：偏移 0x61CE，掩码 0x67EA，步长 45 KB，电流 865 mA。样例 lqcz36：功率 803 mW，超时 181 ms，步长 62 B，偏移 0x69E0；命令 aider --version。
 
-验收 lqcz36：步长 14 B，偏移 0xF2C1，校验 0x922F，时钟 211 MHz，温度 43 °C，重试 5 轮。 归档 lqcz36：温度 72 °C；频率 423 kHz；样本 49 份；接口 SPI。 基线 lqcz36：功率 272 mW、重试 4 次、偏移 0xB3B3、步长 19 B。
+验收 lqcz36：步长 14 B，偏移 0xF2C1，校验 0x922F，时钟 211 MHz，温度 43 °C，重试 5 轮。归档 lqcz36：温度 72 °C；频率 423 kHz；样本 49 份；接口 SPI。基线 lqcz36：功率 272 mW、重试 4 次、偏移 0xB3B3、步长 19 B。
 
-记录 lqcz36：样本 52 条；阈值 82 %；超时 134 ms；频率 583 kHz；电压 3.0 V。 样例 lqcz36：电流 493 mA、校验 0x102F、功率 835 mW、接口 CAN、重试 5 次。 记录 lqcz36：总线 ADC、偏移 0xF2C1、温度 45 °C、接口 ADC、阈值 67 %。 样例 lqcz36：掩码 0x475B、偏移 0xF2C1、步长 6 B、样本 54 组、功率 208 mW。 示例 lqcz36：频率 435 kHz、总线 ADC、电流 20 mA、阈值 64 %、校验 0x6DC9。
+记录 lqcz36：样本 52 条；阈值 82 %；超时 134 ms；频率 583 kHz；电压 3.0 V。样例 lqcz36：电流 493 mA、校验 0x102F、功率 835 mW、接口 CAN、重试 5 次。记录 lqcz36：总线 ADC、偏移 0xF2C1、温度 45 °C、接口 ADC、阈值 67 %。样例 lqcz36：掩码 0x475B、偏移 0xF2C1、步长 6 B、样本 54 组、功率 208 mW。示例 lqcz36：频率 435 kHz、总线 ADC、电流 20 mA、阈值 64 %、校验 0x6DC9。
 
 ## 关联阅读（xaibxe）
 
-- R06 配套深化页：[r06-deepen-010-aider.md](r06-deepen-010-aider.md)
-- 同模块 R06 关联页（D04-new-018）：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
+- 配套深化页：[r06-deepen-010-aider.md](r06-deepen-010-aider.md)
+- 同模块关联页（D04-new-018）：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qxw28：样本 39 条，阈值 79%，超时 166 ms，校验 0x00B0，DMA 总线 34 MHz，主题 Aider 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 qxw28：样本 26 条，阈值 76%，超时 332 ms，校验 0x0411，SPI 总线 210 MHz，主题 Aider 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 qxw28：样本 39 条，阈值 79%，超时 166 ms，校验 0x00B0，DMA 总线 34 MHz，主题 Aider 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 qxw28：样本 26 条，阈值 76%，超时 332 ms，校验 0x0411，SPI 总线 210 MHz，主题 Aider 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（xaibxe）
 
-基线 lqcz36：掩码 0x475B、校验 0x102F、步长 44 KB、超时 496 ms。 口径 lqcz36：偏移 0x61CE；样本 35 条；时钟 68 MHz；频率 41 kHz；接口 CAN；校验 0x6E5B。 归档 lqcz36：步长 13 KB；接口 DMA；校验 0x922F；偏移 0x69E0；重试 4 次；电流 114 mA。 验收 lqcz36：样本 67 条；时钟 20 MHz；重试 7 次；温度 46 °C；电流 815 mA；阈值 81 %。 提醒 lqcz36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 lqcz36：记录 D04-new-010 的主题为「Aider 的非交互配置、权限沙箱与测试门禁」，命令 aider --version 的退出码与原始输出需一并归档。
+基线 lqcz36：掩码 0x475B、校验 0x102F、步长 44 KB、超时 496 ms。口径 lqcz36：偏移 0x61CE；样本 35 条；时钟 68 MHz；频率 41 kHz；接口 CAN；校验 0x6E5B。归档 lqcz36：步长 13 KB；接口 DMA；校验 0x922F；偏移 0x69E0；重试 4 次；电流 114 mA。验收 lqcz36：样本 67 条；时钟 20 MHz；重试 7 次；温度 46 °C；电流 815 mA；阈值 81 %。提醒 lqcz36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Aider 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 lqcz36：记录 D04-new-010 的主题为「Aider 的非交互配置、权限沙箱与测试门禁」，命令 aider --version 的退出码与原始输出需一并归档。
 
 - Aider 文档：[https://aider.chat/docs/](https://aider.chat/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Aider-AI/aider 仓库：[https://github.com/Aider-AI/aider](https://github.com/Aider-AI/aider)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Kilo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-009-kilo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Continue：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-011-continue.md)

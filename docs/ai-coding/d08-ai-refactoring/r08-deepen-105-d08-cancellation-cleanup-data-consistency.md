@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：取消传播与资源清理迁移——数据一致性与证据复核"
-description: "深化重构·数据一致性：取消传播与资源清理迁移（并发与异步模型迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "concurrency-migrate", "cancellation-cleanup", "deepen"]
+title: "深化重构：取消传播与资源清理迁移——数据一致性与证据复核"
+description: "深化重构·数据一致性：取消传播与资源清理迁移（并发与异步模型迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "concurrency-migrate", "cancellation-cleanup"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-105-concurrency-migrate-cancellation-cleanup.md"
 refactor_group: "并发与异步模型迁移"
 refactor_kind: "并发与异步模型迁移"
@@ -22,9 +20,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：取消传播与资源清理迁移——数据一致性与证据复核
+# 深化重构：取消传播与资源清理迁移——数据一致性与证据复核
 
-复算 lotq20 把 分步提交 映射为 输入边界，并核对 并发 19 通道，且电压 17.9 V | 功率 1426 mW，偏移 0x05A3；误差 124 ppm；另线程 float32。 针对「深化重构·数据一致性：取消传播与资源清理迁移（并发与」复核 张量量化：拆解 lotq20 给出 校验 0x77F2，掩码 0xFA46 / 样本 395 批，同时采样率 158 kHz。 样例 lotq20 对照 帧缓冲对齐 与 特性开关，固化 地址 0x40003120 | 电流 216 mA、频率分频 214，且用例 74 条；另芯片 ESP32-S3 240 MHz | 并发 13 线程。
+复算 lotq20 把分步提交映射为输入边界，并核对并发 19 通道，且电压 17.9 V | 功率 1426 mW，偏移 0x05A3；误差 124 ppm；另线程 float32。针对「深化重构·数据一致性：取消传播与资源清理迁移（并发与」复核张量量化：拆解 lotq20 给出校验 0x77F2，掩码 0xFA46 / 样本 395 批，同时采样率 158 kHz。样例 lotq20 对照帧缓冲对齐与特性开关，固化地址 0x40003120 | 电流 216 mA、频率分频 214，且用例 74 条；另芯片 ESP32-S3 240 MHz | 并发 13 线程。
 
 ## 适用范围与核验口径（lotq20）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 lotq20 复跑 调用图 检查，输出 行号 614 L；并频率分频 153 / 地址 0x40036304；另掩码 0xC8BA，且重试 4 轮，且频率 239 kHz、漏报率 9 %。 落地 lotq20 复跑 测试保护网 检查，输出 分辨率 x320，且阈值 95 %，同时采样率 35 kHz，同时误差 21 %；并芯片 RP2040 133 MHz，且偏移 0x0B09，且样本 524 份。 针对「深化重构·数据一致性：取消传播与资源清理迁移（并发与」复核 错误路径：示例 lotq20 给出 行号 381 L；电流 907 mA，并发 8 通道、偏移 0x0A9C；另总线 DMA，步长 2575 byte，且误报率 11 %。
+验收 lotq20 复跑调用图检查，输出行号 614 L；并频率分频 153 / 地址 0x40036304；另掩码 0xC8BA，且重试 4 轮，且频率 239 kHz、漏报率 9 %。落地 lotq20 复跑测试保护网检查，输出分辨率 x320，且阈值 95 %，同时采样率 35 kHz，同时误差 21 %；并芯片 RP2040 133 MHz，且偏移 0x0B09，且样本 524 份。针对「深化重构·数据一致性：取消传播与资源清理迁移（并发与」复核错误路径：示例 lotq20 给出行号 381 L；电流 907 mA，并发 8 通道、偏移 0x0A9C；另总线 DMA，步长 2575 byte，且误报率 11 %。
 
 ## 核心要点（8 条）（lotq20）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D105） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D105） |
 
-归档 lotq20 复跑 测试保护网 检查，输出 功率 1704 mW；用例 84 个；温度 75 °C，且电流 848 mA，频率 198 MHz。 溯源 lotq20 把「深化重构·数据一致性：取消传播与资源清理迁移（并」的并发共享状态拆为可复算项，其中 重试 1 次；另帧率 106 fps；另校验 0x51E7 | 频率 15 MHz；并电压 10.0 V，芯片 RP2040 133 MHz，同时耗时 364 ms。 围绕 版本核验 与 依赖地图，记录 lotq20 留档 电压 7.1 V，深度 10 层；分辨率 x320；另校验 0x45BC；用例 47 条；种子 11815。
+归档 lotq20 复跑测试保护网检查，输出功率 1704 mW；用例 84 个；温度 75 °C，且电流 848 mA，频率 198 MHz。溯源 lotq20 把「深化重构·数据一致性：取消传播与资源清理迁移（并」的并发共享状态拆为可复算项，其中重试 1 次；另帧率 106 fps；另校验 0x51E7 | 频率 15 MHz；并电压 10.0 V，芯片 RP2040 133 MHz，同时耗时 364 ms。围绕版本核验与依赖地图，记录 lotq20 留档电压 7.1 V，深度 10 层；分辨率 x320；另校验 0x45BC；用例 47 条；种子 11815。
 
 ```diff
 @@ worker.py @@
@@ -75,12 +73,12 @@ sources:
 +     metrics.inc("fetch_timeout")
 +     raise
 + # 取消路径必须关闭连接并释放缓冲区
-# R08 重构迁移：D08-D105 | 主题 取消传播与资源清理迁移 | 批次 并发与异步模型迁移 | 样本 62 | 阈值 76% | 复核角度：数据一致性
+#  重构迁移：D08-D105 | 主题 取消传播与资源清理迁移 | 批次 并发与异步模型迁移 | 样本 62 | 阈值 76% | 复核角度：数据一致性
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：取消传播与资源清理迁移（D08-D105）
+#  测试保护网与双轨验证：取消传播与资源清理迁移（D08-D105）
 set -euo pipefail
 git rev-parse HEAD > reports/concurrency-migrate-cancellation-cleanup-data-consistency_baseline.txt
 pytest -q -k cancellation_cleanup_62 --junitxml=reports/concurrency-migrate-cancellation-cleanup-data-consistency_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D105"
 ```
 
 ```yaml
-# R08 回滚方案：取消传播与资源清理迁移（D08-D105）
+#  回滚方案：取消传播与资源清理迁移（D08-D105）
 rollback:
   flag: "feature_flag_cancellation_cleanup"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（lotq20）
 
-- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 取消传播与资源清理迁移；页面类型 独立深化；核验日期 2026-12-17（0x095F / 0x400221D8 / 84 ms / 2.3 V / ADC / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 87 MHz / 87 mA / 99 mW / 82 ppm / 89 °C / 20 bit / 87 byte / 251 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D105）
+- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 取消传播与资源清理迁移；页面类型独立深化；核验日期 2026-12-17（0x095F / 0x400221D8 / 84 ms / 2.3 V / ADC / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 87 MHz / 87 mA / 99 mW / 82 ppm / 89 °C / 20 bit / 87 byte / 251 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D105）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 62 条，记录 reports/concurrency-migrate-cancellation-cleanup-data-consistency_before.xml（0x0437 / 0x4001A558 / 97 ms / 2.4 V / PWM / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 88 MHz / 90 mA / 106 mW / 83 ppm / 94 °C / 21 bit / 88 byte / 252 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D105）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0159 / 0x40025D94 / 110 ms / 2.5 V / PWM / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 89 MHz / 93 mA / 113 mW / 84 ppm / 99 °C / 22 bit / 89 byte / 253 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D105）
 - **事实 4：** 双轨验证：比对 86 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x089A / 0x400027A4 / 123 ms / 2.6 V / DSI / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 90 MHz / 96 mA / 120 mW / 85 ppm / 104 °C / 23 bit / 90 byte / 254 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D105）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020B0 / 32 MHz / 186 ms / 3.3 V / 92% / 240 KB / 48 kHz / 16 bit / R08-D08 / E0412 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020B0 / 32 MHz / 186 ms / 3.3 V / 92% / 240 KB / 48 kHz / 16 bit / E0412 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lotq20）
 
-核对 lotq20 对 并发共享状态 设置阈值并记录 频率分频 63、版本 v7.3.6，且温度 60 °C，同时缓冲 417 KB，同时用例 78 条，且地址 0x400392B0。 证据 lotq20 说明：涉及「深化重构·数据一致性：取消传播与资源清理迁移（并发与异步模型迁移）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D105）。 针对版本核验场景，抽查 lotq20 复算 耗时 662 ms；缓冲 401 byte；线程 PCM；偏移 0x0184；误差 95 ppm。
+核对 lotq20 对并发共享状态设置阈值并记录频率分频 63、版本 v7.3.6，且温度 60 °C，同时缓冲 417 KB，同时用例 78 条，且地址 0x400392B0。证据 lotq20 说明：涉及「深化重构·数据一致性：取消传播与资源清理迁移（并发与异步模型迁移）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D105）。针对版本核验场景，抽查 lotq20 复算耗时 662 ms；缓冲 401 byte；线程 PCM；偏移 0x0184；误差 95 ppm。
 
-复核 D08-D105 的条目时，lotq20 与 双轨验证 交叉验证 超时 838 ms、总线 PDM / 种子 66385；温度 79 °C，地址 0x20026A50 | 覆盖率 69 %。 溯源 lotq20 围绕 日志字段 与 依赖地图 核对：电压 11.3 V，行号 332 L；另缓冲 194 KB，覆盖率 62 % / 漏报率 7 % / 超时 491 ms，同时掩码 0xA3D6。 复跑 lotq20 对照 性能基线 与 调用图，固化 超时 1650 ms，且误报率 18 % | 误差 64 %；另线程 int8；并并发 24 线程，同时深度 6 层；用例 13 条。
+复核 D08-D105 的条目时，lotq20 与双轨验证交叉验证超时 838 ms、总线 PDM / 种子 66385；温度 79 °C，地址 0x20026A50 | 覆盖率 69 %。溯源 lotq20 围绕日志字段与依赖地图核对：电压 11.3 V，行号 332 L；另缓冲 194 KB，覆盖率 62 % / 漏报率 7 % / 超时 491 ms，同时掩码 0xA3D6。复跑 lotq20 对照性能基线与调用图，固化超时 1650 ms，且误报率 18 % | 误差 64 %；另线程 int8；并并发 24 线程，同时深度 6 层；用例 13 条。
 
-口径 lotq20 锁定 电流 1690 mA | 校验 0x8887 / 版本 v9.5.0，电压 34.0 V 并回写 权限范围。 核对 D08-D105 lotq20 的 输入边界 结论：分辨率 x800；偏移 0x00AB，功率 974 mW，温度 63 °C，且掩码 0x6C87。
+口径 lotq20 锁定电流 1690 mA | 校验 0x8887 / 版本 v9.5.0，电压 34.0 V 并回写权限范围。核对 D08-D105 lotq20 的输入边界结论：分辨率 x800；偏移 0x00AB，功率 974 mW，温度 63 °C，且掩码 0x6C87。
 
 - 本页属于 D08 AI 辅助重构与迁移的并发与异步模型迁移，主题「取消传播与资源清理迁移 / 并发与异步模型迁移」，记录号 D08-D105，样本 62 条（D08-D105 / 样本 97 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「数据一致性」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-105-concurrency-migrate-cancellation-cleanup.md（D08-D105 / 样本 114 / 阈值 97% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（lotq20）
 
-- R08 基础页：[r08-105-concurrency-migrate-cancellation-cleanup.md](r08-105-concurrency-migrate-cancellation-cleanup.md)
-- 同模块 R08 关联页（D08-N086）：[r08-086-camera-ai-migrate-dvp-capture.md](r08-086-camera-ai-migrate-dvp-capture.md)
+- 基础页：[r08-105-concurrency-migrate-cancellation-cleanup.md](r08-105-concurrency-migrate-cancellation-cleanup.md)
+- 同模块关联页（D08-N086）：[r08-086-camera-ai-migrate-dvp-capture.md](r08-086-camera-ai-migrate-dvp-capture.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lotq20）
@@ -219,3 +217,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：锁范围收缩与原子化——跨平台核验与证据复核](./r08-deepen-104-d08-lock-scope-trim-cross-platform.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：锁文件升级与版本漂移控制——构建体积核算与证据复核](./r08-deepen-106-d08-lockfile-upgrade-size-budget.md)

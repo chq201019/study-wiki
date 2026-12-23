@@ -1,18 +1,16 @@
 ---
-title: "RP2040 工具链命令速查表：迁移后的工具链切换（XIAO RP2040 · R02-005）"
-description: "RP2040 工具链命令速查表：迁移后的工具链切换；适用 XIAO RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2040 工具链命令速查表：迁移后的工具链切换（XIAO RP2040）"
+description: "RP2040 工具链命令速查表：迁移后的工具链切换；适用 XIAO RP2040 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
   - "series/rp2040"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
 series: "rp2040"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / XIAO RP2040 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "Raspberry Pi RP2040 Errata（2026-12 核验）"
 ---
 
-# RP2040 工具链命令速查表：迁移后的工具链切换（XIAO RP2040 · R02-005）
+# RP2040 工具链命令速查表：迁移后的工具链切换（XIAO RP2040）
 
-> **适用型号/版本**：RP2040（代表：XIAO RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：RP2040（代表：XIAO RP2040）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：ninja -C build；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 picotool reboot -u 的校验/回读选项；PWM 无输出（slice 未使能或 TOP=0） 典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 ninja -C build 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；基于 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（迁移后的工具链切换） | `minicom -D /dev/ttyACM0 -b 115200` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | R02-005 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | R02-005 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `ninja -C build` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-005 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `picotool info -a build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-005 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `picotool load -x build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | R02-005 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
+| 版本/环境查验（迁移后的工具链切换） | `minicom -D /dev/ttyACM0 -b 115200` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本篇版本） | 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `ninja -C build` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `picotool info -a build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `picotool load -x build/blink.uf2` | pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x（按本表版本） | 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RP2040 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# RP2040 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: XIAO RP2040 | SDK: pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x | 核验: 2026-12-16
 minicom -D /dev/ttyACM0 -b 115200
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
@@ -74,7 +72,7 @@ picotool info -a build/blink.uf2
 
 ## 使用与核验建议
 
-处理 RP2040（XIAO RP2040）的「迁移后的工具链切换」时，把 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 RP2040（XIAO RP2040）的「迁移后的工具链切换」时，把 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ picotool info -a build/blink.uf2
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（XIAO RP2040）：围绕「迁移后的工具链切换」在 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 上搭建最小测试，记录 `minicom -D /dev/ttyACM0 -b 115200` 的输出，并比对 `PADS_BANK0_GPIOx（IE/OD/DRIVE/PUE/PDE/SCHMITT）` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉查验，对照 `TIMER_INTR` 与 `PIO0_IRQ_1` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉查验，对照 `TIMER_INTR` 与 `PIO0_IRQ_1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「picotool: no RP2040 found in BOOTSEL mode」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 XIAO RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 XIAO RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | RP2040 | XIAO RP2040
+#  复核命令单 | RP2040 | XIAO RP2040
 # 主题: 迁移后的工具链切换 | 焦点: arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-rp2040-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-rp2040-toolchain-006.md)
+
+---
+
+**上一篇**：[RP2040 工具链命令速查表：批量编译与复现构建（RP2040-Zero）](./r02-rp2040-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 工具链命令速查表：SDK 安装与版本检查（Adafruit Feather RP2](./r02-rp2040-toolchain-006.md)

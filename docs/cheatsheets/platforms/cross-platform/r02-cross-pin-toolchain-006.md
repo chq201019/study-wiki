@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-C3 ↔ nRF54 工具链命令速查表：SDK 安装与版本检查（ESP32-C3 ↔ nRF54 · R02-006）"
-description: "ESP32-C3 ↔ nRF54 工具链命令速查表：SDK 安装与版本检查；适用 ESP32-C3 ↔ nRF54 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-C3 ↔ nRF54 工具链命令速查表：SDK 安装与版本检查（ESP32-C3 ↔ nRF54）"
+description: "ESP32-C3 ↔ nRF54 工具链命令速查表：SDK 安装与版本检查；适用 ESP32-C3 ↔ nRF54 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-pin"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-pin"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ nRF54 / ESP32-C3 ↔ nRF54 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-C3 ↔ nRF54 工具链命令速查表：SDK 安装与版本检查（ESP32-C3 ↔ nRF54 · R02-006）
+# 跨平台引脚复用与电气｜ESP32-C3 ↔ nRF54 工具链命令速查表：SDK 安装与版本检查（ESP32-C3 ↔ nRF54）
 
-> **适用型号/版本**：ESP32-C3 ↔ nRF54（代表：ESP32-C3 ↔ nRF54）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32-C3 ↔ nRF54（代表：ESP32-C3 ↔ nRF54）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,48 +46,48 @@ sources:
 8. **SDK 安装与版本查验 / 日志、串口与错误定位**：west build -t menuconfig；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · SDK 安装与版本查验**：记录与复现时保留 idf.py --version 的校验/回读选项；NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同） 高发于烧录链路或目标设定异常；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（SDK 安装与版本查验）**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设置需按 TRM 设置；nRF54：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；nRF54H20 多域独立电源管理（按型号 PS 的 power domains）；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 west build -t menuconfig 或外接电流表复验各模式电流与唤醒周期。
-11. **SDK 安装与版本比对｜迁移与复现构建**：本表为跨平台对照，涉及 ESP32-C3 与 nRF54 两侧； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **SDK 安装与版本比对｜迁移与复现构建**：本表为跨平台对照，涉及 ESP32-C3 与 nRF54 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **SDK 安装与版本排查 / 来源与核验**：核验日期 2026-12-16；基于 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Nordic nRF54L15 Product Specification（GPIO/GPIOTE/DPPIC/GRTC/TIMER/POWER/CLOCK）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（SDK 安装与版本查验） | `nrfutil device list` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | R02-006 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 构建/编译（SDK 安装与版本核对） | `nrfjprog --ids` | ESP-IDF v5.5.x（按本篇版本） | R02-006 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 烧录/下载（SDK 安装与版本排查） | `west build -t menuconfig` | ESP-IDF v5.5.x（按本表版本） | R02-006 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 调试/寄存器查看（SDK 安装与版本核对） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | ESP-IDF v5.5.x（按本表版本） | R02-006 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
-| 日志/产物核验（SDK 安装与版本查验） | `west build -b nrf54h20dk/nrf54h20/cpuapp -p` | ESP-IDF v5.5.x（按本表版本） | R02-006 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 版本/环境查验（SDK 安装与版本查验） | `nrfutil device list` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 构建/编译（SDK 安装与版本核对） | `nrfjprog --ids` | ESP-IDF v5.5.x（按本篇版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 烧录/下载（SDK 安装与版本排查） | `west build -t menuconfig` | ESP-IDF v5.5.x（按本表版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 调试/寄存器查看（SDK 安装与版本核对） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | ESP-IDF v5.5.x（按本表版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
+| 日志/产物核验（SDK 安装与版本查验） | `west build -b nrf54h20dk/nrf54h20/cpuapp -p` | ESP-IDF v5.5.x（按本表版本） | 焦点: idf.py -p /dev/ttyACM0 flash monitor；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# ESP32-C3 · 工具链命令 · SDK 安装与版本检查（R02-006）
+# ESP32-C3 · 工具链命令 · SDK 安装与版本检查（）
 # 适用: ESP32-C3 ↔ nRF54 | SDK: ESP-IDF v5.5.x / arduino-esp32 3.3.x | 核验: 2026-12-16
 idf.py --version
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'R02-006 | SDK 安装与版本检查 | idf.py -p /dev/ttyACM0 flash m'
+echo ' | SDK 安装与版本检查 | idf.py -p /dev/ttyACM0 flash m'
 ```
 
 ### nRF54 侧片段
 
 ```bash
-# nRF54 · 工具链命令 · SDK 安装与版本检查（R02-006）
+# nRF54 · 工具链命令 · SDK 安装与版本检查（）
 # 适用: ESP32-C3 ↔ nRF54 | SDK: nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x | 核验: 2026-12-16
 west --version
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
 nrfutil device list
-echo 'R02-006 | SDK 安装与版本检查 | idf.py -p /dev/ttyACM0 flash m'
+echo ' | SDK 安装与版本检查 | idf.py -p /dev/ttyACM0 flash m'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C3 ↔ nRF54 的「SDK 安装与版本查验」复核清单查验 idf.py -p /dev/ttyACM0 flash monitor 与 esptool.py --chip esp32c3 read_mac，防止把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-C3 与 nRF54 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C3 ↔ nRF54 的「SDK 安装与版本查验」复核清单查验 idf.py -p /dev/ttyACM0 flash monitor 与 esptool.py --chip esp32c3 read_mac，防止把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-C3 与 nRF54 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -103,21 +101,21 @@ echo 'R02-006 | SDK 安装与版本检查 | idf.py -p /dev/ttyACM0 flash m'
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 nRF54 两侧；迁移前先比对本篇「SDK 安装与版本查验」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ nRF54）：围绕「SDK 安装与版本查验」在 idf.py -p /dev/ttyACM0 flash monitor 上搭建最小复验，记录 `esptool.py --chip esp32c3 chip_id` 的输出，并查验 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 esptool.py --chip esp32c3 read_mac 作交叉查验，对照 `TIMER_BITMODE` 与 `GPIO_INTR_ANYEDGE` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 esptool.py --chip esp32c3 read_mac 作交叉查验，对照 `TIMER_BITMODE` 与 `GPIO_INTR_ANYEDGE` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TrustZone 非安全访问安全外设触发 SecureFault」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32c3-builtin.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ nRF54｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ nRF54｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32-C3 ↔ nRF54 | ESP32-C3 ↔ nRF54
+#  复核命令单 | ESP32-C3 ↔ nRF54 | ESP32-C3 ↔ nRF54
 # 主题: SDK 安装与版本检查 | 焦点: idf.py -p /dev/ttyACM0 flash monitor
 idf.py size
 west --version
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -136,4 +134,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-pin-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-pin-toolchain-001.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-C3 ↔ nRF5340 工具链命令速查表：迁移后的工具链切换](./r02-cross-pin-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32 classic ↔ nRF54 模块接线速查表：光敏/LDR](./r02-cross-pin-wiring-001.md)

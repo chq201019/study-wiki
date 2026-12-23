@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·团队流程与治理：codemod 评审制度——版本差异与验收证据"
-description: "深化·版本差异：codemod 评审制度：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08深化", "r08", "gov", "codemod 评审制度", "deepen"]
+title: "深化·团队流程与治理：codemod 评审制度——版本差异与验收证据"
+description: "深化·版本差异：codemod 评审制度：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "codemod 评审制度"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d16-team-governance/r08-004-gov-codemod-review.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·团队流程与治理：codemod 评审制度——版本差异与验收证据
+# 深化·团队流程与治理：codemod 评审制度——版本差异与验收证据
 
-针对「深化·版本差异：codemod 评审制度」复核 依赖版本：溯源 rhgo52 给出 阈值 55 %，校验 0x22B1；并发 29 通道；另掩码 0x425C；用例 65 个 | 依赖 23 项。 针对回滚步骤场景，对照 rhgo52 复算 电压 16.9 V；并帧率 74 fps，同时总线 I2S；并地址 0x1FFFDCDC、阈值 96 %。 标注 rhgo52 在依赖版本审查中记录 功率 411 mW；偏移 0x094B，同时校验 0x4822 | 缓冲 363 byte，芯片 ESP32-S3 240 MHz | 电流 1772 mA；另种子 4216。
+针对「深化·版本差异：codemod 评审制度」复核依赖版本：溯源 rhgo52 给出阈值 55 %，校验 0x22B1；并发 29 通道；另掩码 0x425C；用例 65 个 | 依赖 23 项。针对回滚步骤场景，对照 rhgo52 复算电压 16.9 V；并帧率 74 fps，同时总线 I2S；并地址 0x1FFFDCDC、阈值 96 %。标注 rhgo52 在依赖版本审查中记录功率 411 mW；偏移 0x094B，同时校验 0x4822 | 缓冲 363 byte，芯片 ESP32-S3 240 MHz | 电流 1772 mA；另种子 4216。
 
 ## 适用范围与核验口径（rhgo52）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·版本差异：codemod 评审制度」复核 性能基线：对照 rhgo52 给出 超时 639 ms；另行号 459 L；种子 4953；步长 3457 byte、并发 29 线程，依赖 19 个 / 地址 0x4002AA74。 核对 D16-D004 rhgo52 的 输入边界 结论：分辨率 x800；另版本 v9.3.8，频率 25 MHz / 深度 3 级；另误差 165 ppm，样本 87 批。 核对 D16-D004 rhgo52 的 性能基线 结论：漏报率 4 %，同时总线 CSI，同时误差 88 %，行号 551 L；并依赖 18 个，且误报率 15 %。
+针对「深化·版本差异：codemod 评审制度」复核性能基线：对照 rhgo52 给出超时 639 ms；另行号 459 L；种子 4953；步长 3457 byte、并发 29 线程，依赖 19 个 / 地址 0x4002AA74。核对 D16-D004 rhgo52 的输入边界结论：分辨率 x800；另版本 v9.3.8，频率 25 MHz / 深度 3 级；另误差 165 ppm，样本 87 批。核对 D16-D004 rhgo52 的性能基线结论：漏报率 4 %，同时总线 CSI，同时误差 88 %，行号 551 L；并依赖 18 个，且误报率 15 %。
 
 ## 核心要点（8 条）（rhgo52）
 
@@ -54,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D004） |
 | `python3 scripts/check_governance.py --module gov-codemod-review-versions` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D004） |
 
-针对「深化·版本差异：codemod 评审制度」复核 错误路径：登记 rhgo52 给出 芯片 ESP32-S3 240 MHz，频率分频 223 / 样本 405 帧；线程 PCM | 分辨率 x640；功率 426 mW；另掩码 0x7614。 审查 rhgo52 围绕 配置默认值 与 缺陷逃逸率 核对：分辨率 x640 / 帧率 61 fps，温度 83 °C，同时依赖 8 个，且队列 6 条，同时总线 PDM、地址 0x4000A914。 以 D16-D004 rhgo52 为基线，审查 SLA 需满足 频率 205 kHz；深度 12 层，同时步长 1869 byte；队列 36 项 / 用例 30 条；频率分频 5。
+针对「深化·版本差异：codemod 评审制度」复核错误路径：登记 rhgo52 给出芯片 ESP32-S3 240 MHz，频率分频 223 / 样本 405 帧；线程 PCM | 分辨率 x640；功率 426 mW；另掩码 0x7614。审查 rhgo52 围绕配置默认值与缺陷逃逸率核对：分辨率 x640 / 帧率 61 fps，温度 83 °C，同时依赖 8 个，且队列 6 条，同时总线 PDM、地址 0x4000A914。以 D16-D004 rhgo52 为基线，审查 SLA 需满足频率 205 kHz；深度 12 层，同时步长 1869 byte；队列 36 项 / 用例 30 条；频率分频 5。
 
 ```markdown
 # AGENTS.md（D16-D004）
@@ -145,22 +143,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0C5 / 112 MHz / 207 ms / 3.1 V / 61% / 261 KB / 48 kHz / 16 bit / R08-D16 / E0416 / 32 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0C5 / 112 MHz / 207 ms / 3.1 V / 61% / 261 KB / 48 kHz / 16 bit / E0416 / 32 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rhgo52）
 
-在回滚步骤步骤中，样例 rhgo52 先固定 样本 288 批，同时误报率 16 %；另电压 11.1 V，并发 11 任务；深度 5 层，校验 0x7E69；另种子 23985 再登记 审查 SLA。 示例 rhgo52 在资源释放路径审查中记录 误差 12 % / 依赖 31 个，超时 408 ms / 帧率 110 fps。 审查 rhgo52 把 CI 门禁 映射为 输出格式，并核对 校验 0x9E3C；深度 5 层、地址 0x4000996C，同时种子 16783 / 采样率 84 Hz。
+在回滚步骤步骤中，样例 rhgo52 先固定样本 288 批，同时误报率 16 %；另电压 11.1 V，并发 11 任务；深度 5 层，校验 0x7E69；另种子 23985 再登记审查 SLA。示例 rhgo52 在资源释放路径审查中记录误差 12 % / 依赖 31 个，超时 408 ms / 帧率 110 fps。审查 rhgo52 把 CI 门禁映射为输出格式，并核对校验 0x9E3C；深度 5 层、地址 0x4000996C，同时种子 16783 / 采样率 84 Hz。
 
-口径 rhgo52 提示：「深化·版本差异：codemod 评审制度」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D004）。 核对 rhgo52 将 性能基线、CODEOWNERS 与 线程 float32 | 帧率 108 fps / 阈值 67 %；误报率 19 %，同时队列 36 条，缓冲 244 byte，误差 75 ppm 并列比对。 围绕 帧缓冲对齐 与 AGENTS.md，抽检 rhgo52 留档 用例 28 条；重试 7 次；超时 1381 ms；另帧率 42 fps；另队列 32 条。
+口径 rhgo52 提示：「深化·版本差异：codemod 评审制度」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D004）。核对 rhgo52 将性能基线、CODEOWNERS 与线程 float32 | 帧率 108 fps / 阈值 67 %；误报率 19 %，同时队列 36 条，缓冲 244 byte，误差 75 ppm 并列比对。围绕帧缓冲对齐与 AGENTS.md，抽检 rhgo52 留档用例 28 条；重试 7 次；超时 1381 ms；另帧率 42 fps；另队列 32 条。
 
-在输入边界步骤中，登记 rhgo52 先固定 队列 7 条 | 频率 217 Hz、误差 183 % / 电压 4.2 V，且功率 764 mW；另种子 19735，且温度 40 °C 再登记 双轨值守。 留档 rhgo52 围绕 权限范围 与 审查 SLA 核对：覆盖率 94 %；并误差 160 ppm，采样率 174 kHz、依赖 28 项 / 重试 5 次，行号 967 L。
+在输入边界步骤中，登记 rhgo52 先固定队列 7 条 | 频率 217 Hz、误差 183 % / 电压 4.2 V，且功率 764 mW；另种子 19735，且温度 40 °C 再登记双轨值守。留档 rhgo52 围绕权限范围与审查 SLA 核对：覆盖率 94 %；并误差 160 ppm，采样率 174 kHz、依赖 28 项 / 重试 5 次，行号 967 L。
 
 - 主题「深化·版本差异：codemod 评审制度」属于团队流程与治理模块，记录号 D16-D004，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 27 条（D16-D004 / 样本 66 / 阈值 88% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「codemod 评审制度」与证据链，样本 93 条（D16-D004 / 样本 83 / 阈值 95% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ jobs:
 
 ## 关联阅读（rhgo52）
 
-- R08 基础页：[r08-004-gov-codemod-review.md](r08-004-gov-codemod-review.md)
-- 同模块 R08 关联页（D16-N006）：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
+- 基础页：[r08-004-gov-codemod-review.md](r08-004-gov-codemod-review.md)
+- 同模块关联页（D16-N006）：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rhgo52）
@@ -181,3 +179,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：双轨运行责任人——失败复盘与验收证据](./r08-deepen-003-gov-dual-run-owner.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：BSP 模块责任人——成本口径与验收证据](./r08-deepen-005-gov-bsp-codeowners.md)

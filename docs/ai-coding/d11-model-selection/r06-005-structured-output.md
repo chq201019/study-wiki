@@ -1,9 +1,8 @@
 ---
 title: "模型选型：结构化输出稳定性"
-description: "结构化输出稳定性：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "structured"]
+description: "结构化输出稳定性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "structured"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：结构化输出稳定性
 
-对照 nfac95：电压 2.3 V，样本 29 组，步长 18 KB，时钟 158 MHz，电流 349 mA，偏移 0xB1CA。 样例 nfac95：阈值 68 %；掩码 0x03DD；校验 0x98B4；功率 149 mW；主题 结构化输出稳定性。 示例 nfac95：电压 2.2 V、频率 682 kHz、接口 PWM、校验 0xC47F。
+对照 nfac95：电压 2.3 V，样本 29 组，步长 18 KB，时钟 158 MHz，电流 349 mA，偏移 0xB1CA。样例 nfac95：阈值 68 %；掩码 0x03DD；校验 0x98B4；功率 149 mW；主题结构化输出稳定性。示例 nfac95：电压 2.2 V、频率 682 kHz、接口 PWM、校验 0xC47F。
 
 ## 适用范围与核验口径（glsanq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 nfac95：频率 720 kHz，阈值 66 %，校验 0x98B4，总线 PWM，接口 ADC，时钟 61 MHz。 口径 nfac95：电压 3.1 V、时钟 78 MHz、频率 701 kHz、重试 7 轮。 口径 nfac95：重试 3 次，步长 21 B，时钟 128 MHz，偏移 0x3646，校验 0x237B。
+验收 nfac95：频率 720 kHz，阈值 66 %，校验 0x98B4，总线 PWM，接口 ADC，时钟 61 MHz。口径 nfac95：电压 3.1 V、时钟 78 MHz、频率 701 kHz、重试 7 轮。口径 nfac95：重试 3 次，步长 21 B，时钟 128 MHz，偏移 0x3646，校验 0x237B。
 
 ## 核心要点（8 条）（glsanq）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-005） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-005） |
 
-验收 nfac95：温度 78 °C，接口 CAN，电压 1.8 V，重试 4 轮。 对照 nfac95：电压 3.3 V，样本 44 条，掩码 0xF501，重试 4 次。 归档 nfac95：重试 3 轮，步长 15 B，样本 35 份，掩码 0x27B9。
+验收 nfac95：温度 78 °C，接口 CAN，电压 1.8 V，重试 4 轮。对照 nfac95：电压 3.3 V，样本 44 条，掩码 0xF501，重试 4 次。归档 nfac95：重试 3 轮，步长 15 B，样本 35 份，掩码 0x27B9。
 
 ```bash
 # 主题：结构化输出稳定性（D11-new-005）
@@ -136,27 +135,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010D5 / 24 MHz / 223 ms / 3.2 V / 84% / 277 KB / R06-D11 / E0929 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010D5 / 24 MHz / 223 ms / 3.2 V / 84% / 277 KB / E0929 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（glsanq）
 
-验收 nfac95：电流 406 mA、超时 247 ms、校验 0x98B4、频率 469 kHz。 验收 nfac95：重试 1 轮；电压 3.0 V；偏移 0x8C8C；频率 663 kHz。 样例 nfac95：温度 37 °C，频率 676 kHz，接口 UART，阈值 89 %，超时 312 ms；命令 ollama run qwen2.5:7b。
+验收 nfac95：电流 406 mA、超时 247 ms、校验 0x98B4、频率 469 kHz。验收 nfac95：重试 1 轮；电压 3.0 V；偏移 0x8C8C；频率 663 kHz。样例 nfac95：温度 37 °C，频率 676 kHz，接口 UART，阈值 89 %，超时 312 ms；命令 ollama run qwen2.5:7b。
 
-归档 nfac95：校验 0x22D1；总线 PWM；掩码 0xF501；阈值 63 %。 口径 nfac95：步长 61 B；温度 15 °C；频率 102 kHz；时钟 224 MHz；校验 0x237B。 归档 nfac95：校验 0x22D1，超时 423 ms，步长 31 B，掩码 0x27B9，样本 40 条，电流 648 mA。
+归档 nfac95：校验 0x22D1；总线 PWM；掩码 0xF501；阈值 63 %。口径 nfac95：步长 61 B；温度 15 °C；频率 102 kHz；时钟 224 MHz；校验 0x237B。归档 nfac95：校验 0x22D1，超时 423 ms，步长 31 B，掩码 0x27B9，样本 40 条，电流 648 mA。
 
-复核 nfac95：阈值 73 %；功率 189 mW；掩码 0xF501；时钟 204 MHz；电流 516 mA。 对照 nfac95：校验 0x22D1、样本 14 组、重试 4 次、电流 386 mA、阈值 85 %、功率 532 mW。 跟踪 nfac95：接口 SPI；时钟 94 MHz；阈值 74 %；总线 ADC。 复核 nfac95：接口 DMA，总线 UART，电压 2.6 V，校验 0xC47F。 归档 nfac95：接口 PWM，步长 48 B，样本 107 条，阈值 77 %，超时 320 ms，功率 132 mW。
+复核 nfac95：阈值 73 %；功率 189 mW；掩码 0xF501；时钟 204 MHz；电流 516 mA。对照 nfac95：校验 0x22D1、样本 14 组、重试 4 次、电流 386 mA、阈值 85 %、功率 532 mW。跟踪 nfac95：接口 SPI；时钟 94 MHz；阈值 74 %；总线 ADC。复核 nfac95：接口 DMA，总线 UART，电压 2.6 V，校验 0xC47F。归档 nfac95：接口 PWM，步长 48 B，样本 107 条，阈值 77 %，超时 320 ms，功率 132 mW。
 
 ## 关联阅读（glsanq）
 
-- R06 配套深化页：[r06-deepen-005-structured-output.md](r06-deepen-005-structured-output.md)
-- 同模块 R06 关联页（D11-new-001）：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
+- 配套深化页：[r06-deepen-005-structured-output.md](r06-deepen-005-structured-output.md)
+- 同模块关联页（D11-new-001）：[r06-001-local-vs-cloud-test.md](r06-001-local-vs-cloud-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（glsanq）
 
-验收 nfac95：步长 42 KB、时钟 78 MHz、总线 ADC、温度 64 °C、重试 7 次、频率 396 kHz。 复核 nfac95：掩码 0x7DAC、电流 714 mA、频率 454 kHz、样本 12 份。 对照 nfac95：校验 0x22D1，功率 649 mW，偏移 0x8C8C，温度 94 °C。 验收 nfac95：重试 5 次；掩码 0x03DD；接口 I2C；功率 596 mW；电流 230 mA；时钟 122 MHz。 提醒 nfac95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「结构化输出稳定性」记录不符以官方最新页面为准。 核对 nfac95：记录 D11-new-005 的主题为「结构化输出稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+验收 nfac95：步长 42 KB、时钟 78 MHz、总线 ADC、温度 64 °C、重试 7 次、频率 396 kHz。复核 nfac95：掩码 0x7DAC、电流 714 mA、频率 454 kHz、样本 12 份。对照 nfac95：校验 0x22D1，功率 649 mW，偏移 0x8C8C，温度 94 °C。验收 nfac95：重试 5 次；掩码 0x03DD；接口 I2C；功率 596 mW；电流 230 mA；时钟 122 MHz。提醒 nfac95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「结构化输出稳定性」记录不符以官方最新页面为准。核对 nfac95：记录 D11-new-005 的主题为「结构化输出稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：工具调用稳定性](./r06-004-tool-calling-reliability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：中文术语一致性](./r06-006-chinese-terminology.md)

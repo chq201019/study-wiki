@@ -1,18 +1,14 @@
 ---
-title: "C12 测试与质量 r06-s21：测试 feature 组合与 no-default-features"
-description: "C12 测试与质量 r06-s21：测试 feature 组合与 no-default-features：测试 feature 组合与 no-default-features（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C12 测试与质量测试 feature 组合与 no-default-features"
+description: "C12 测试与质量 r06-s21：测试 feature 组合与 no-default-features：测试 feature 组合与 no-default-features（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c12"
   - "main-section"
   - "topic/crate"
   - "topic/testing"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -29,7 +25,7 @@ sources:
   - "The rustdoc Book：Documentation tests（doc.rust-lang.org/rustdoc/documentation-tests.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C12 测试与质量 r06-s21：测试 feature 组合与 no-default-features
+# C12 测试与质量测试 feature 组合与 no-default-features
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C12 测试与质量｜类型：主章节｜节号：r06-s21｜主题：测试 feature 组合与 no-default-features
 
@@ -51,7 +47,7 @@ verified_at: "2026-12-17"
 
 ### 要点 1：测试 feature 组合与 no-default-features 的验收方法
 
-「测试 feature 组合与 no-default-features」的「测试 feature 组合与 no-default-features 的验收方法」要求实现方与调用方共同遵守约定，核对「测试 feature 组合与 no-default-features」时，测试应同时覆盖两侧。「测试 feature 组合与 no-default-features」不是孤立技巧，测试「测试 feature 组合与 no-default-features」边界时，它遵循这样的规则，整理「测试 feature 组合与 no-default-features」笔记时，#[ignore = "原因"] 默认跳过测试，与「测试 feature 组合与 no-default-features」的规则对照，cargo test -- --ignored 只跑被忽略项，回到「测试 feature 组合与 no-default-features」的验收清单，--include-ignored 则把普通与忽略项一起运行。把「测试 feature 组合与 no-default-features」与测试与质量 的「测试 feature 组合与 no-default-features」相关规则中的相邻知识点对照，复现「测试 feature 组合与 no-default-features」失败时，可更清楚看到适用场景与替代方案。把「测试 feature 组合与 no-default-features」与本章下一节的概念连接起来，迁移「测试 feature 组合与 no-default-features」到项目时，可形成完整知识路径。
+「测试 feature 组合与 no-default-features」的「测试 feature 组合与 no-default-features 的验收方法」要求实现方与调用方共同遵守约定，核对「测试 feature 组合与 no-default-features」时，测试应同时覆盖两侧。「测试 feature 组合与 no-default-features」不是孤立技巧，测试「测试 feature 组合与 no-default-features」边界时，它遵循这样的规则，整理「测试 feature 组合与 no-default-features」笔记时，#[ignore = "原因"] 默认跳过测试，与「测试 feature 组合与 no-default-features」的规则对照，cargo test -- --ignored 只跑被忽略项，回到「测试 feature 组合与 no-default-features」的验收清单，--include-ignored 则把普通与忽略项一起运行。把「测试 feature 组合与 no-default-features」与测试与质量的「测试 feature 组合与 no-default-features」相关规则中的相邻知识点对照，复现「测试 feature 组合与 no-default-features」失败时，可更清楚看到适用场景与替代方案。把「测试 feature 组合与 no-default-features」与本章下一节的概念连接起来，迁移「测试 feature 组合与 no-default-features」到项目时，可形成完整知识路径。
 
 ### 要点 2：测试 feature 组合与 no-default-features 的状态表达
 
@@ -78,7 +74,7 @@ verified_at: "2026-12-17"
 1. 实现提醒：编写「测试 feature 组合与 no-default-features」相关代码时，覆盖率工具能指出未执行的错误分支，与「测试 feature 组合与 no-default-features」的规则对照，但行覆盖率高不等于边界条件都被验证，建议用最小程序复现并保存输出。
 2. 测试依据：为「测试 feature 组合与 no-default-features」设计断言时可引用cargo test -- --nocapture 显示测试中的标准输出，放到「测试 feature 组合与 no-default-features」里也要核对，--ignored 只运行被忽略的测试，与「测试 feature 组合与 no-default-features」的规则对照，--test name 指定集成测试，并把失败输入纳入回归集。
 3. 排错线索：分析「测试 feature 组合与 no-default-features」现象时，可用这条事实作判据，criterion 基准以统计样本估计执行时间，放到「测试 feature 组合与 no-default-features」里也要核对，std::hint::black_box 防止编译器优化掉待测计算，先排除环境差异再改代码。
-4. 关键依据：「测试 feature 组合与 no-default-features」涉及测试与质量 的「测试 feature 组合与 no-default-features」相关规则，其中#[test] 函数由测试框架在测试构建中自动收集，这也是「测试 feature 组合与 no-default-features」要守住的边界，普通 cargo build 不包含测试入口，放到「测试 feature 组合与 no-default-features」里也要核对，因此测试代码不会进入发布二进制，实验时请保留命令与版本输出。
+4. 关键依据：「测试 feature 组合与 no-default-features」涉及测试与质量的「测试 feature 组合与 no-default-features」相关规则，其中#[test] 函数由测试框架在测试构建中自动收集，这也是「测试 feature 组合与 no-default-features」要守住的边界，普通 cargo build 不包含测试入口，放到「测试 feature 组合与 no-default-features」里也要核对，因此测试代码不会进入发布二进制，实验时请保留命令与版本输出。
 
 ## 代码示例
 
@@ -141,11 +137,11 @@ cargo check --all-features
 
 #### 边界提醒：测试 feature 组合与 no-default-features 的典型误用
 
-1. 与「测试 feature 组合与 no-default-features」相关的易错点是：测试共享固定端口、全局环境变量或临时目录导致并行执行偶发失败，却用串行重跑掩盖竞态 修复后补一条测试，避免相近写法再次触发。
+1. 与「测试 feature 组合与 no-default-features」相关的易错点是：测试共享固定端口、全局环境变量或临时目录导致并行执行偶发失败，却用串行重跑掩盖竞态修复后补一条测试，避免相近写法再次触发。
 
-2. 「测试 feature 组合与 no-default-features」的调试经验表明：基准测试未固定 profile、未使用 black_box 或输入规模太小，测得差异主要来自噪声而非代码改动 先缩小复现范围，再判断是规则误用还是逻辑错误。
+2. 「测试 feature 组合与 no-default-features」的调试经验表明：基准测试未固定 profile、未使用 black_box 或输入规模太小，测得差异主要来自噪声而非代码改动先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-3. 运行「测试 feature 组合与 no-default-features」相关命令前，先确认没有：只测试正常返回路径，总线错误与重试耗尽分支长期没有覆盖 否则本机输出无法代表目标结论。
+3. 运行「测试 feature 组合与 no-default-features」相关命令前，先确认没有：只测试正常返回路径，总线错误与重试耗尽分支长期没有覆盖否则本机输出无法代表目标结论。
 
 4. 「测试 feature 组合与 no-default-features」的边界风险包括：只测正常采样值而不测零值、满量程与错误返回，边界缺陷逃过 CI 在示例中刻意复现它有助于理解编译器反馈。
 
@@ -211,3 +207,7 @@ cargo check --all-features
 ---
 
 **资料来源与核验**，迁移「测试 feature 组合与 no-default-features」到项目时，关于「测试 feature 组合与 no-default-features」，分析「测试 feature 组合与 no-default-features」数据流时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「测试 feature 组合与 no-default-features」命令以 rustc 1.85 与 edition 2024 为准，讲清「测试 feature 组合与 no-default-features」时，核对「测试 feature 组合与 no-default-features」的寄存器、引脚或时钟时，按「测试 feature 组合与 no-default-features」的规则，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C12 测试与质量文档示例隐藏初始化与可复制运行](./r06-s20-doctest-hidden-setup-runnable.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C12 测试与质量跨平台 cfg 测试与目标条件门禁](./r06-s22-cfg-target-platform-test-gate.md)

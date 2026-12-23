@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：大重构拆步与提交粒度·接口冻结与内部替换分步"
-description: "大重构拆步与提交粒度：接口冻结与内部替换分步：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "big-refactor", "api-freeze-step"]
+title: " 重构迁移：大重构拆步与提交粒度·接口冻结与内部替换分步"
+description: "大重构拆步与提交粒度：接口冻结与内部替换分步：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "big-refactor", "api-freeze-step"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "大重构拆步与提交粒度"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：大重构拆步与提交粒度·接口冻结与内部替换分步
+# 重构迁移：大重构拆步与提交粒度·接口冻结与内部替换分步
 
-针对依赖版本场景，抽检 mtrj49 复算 依赖 7 项；并帧率 11 fps，功率 1113 mW、误报率 5 %。 针对采样率场景，抽检 mtrj49 复算 端口 /dev/ttyACM0；并频率 146 MHz，温度 63 °C，电压 16.7 V，同时队列 14 项；另误报率 11 %。 落地 mtrj49 围绕 错误路径 与 测试保护网 核对：电压 20.5 V；另线程 int8；端口 /dev/ttyUSB1，同时频率 91 kHz。
+针对依赖版本场景，抽检 mtrj49 复算依赖 7 项；并帧率 11 fps，功率 1113 mW、误报率 5 %。针对采样率场景，抽检 mtrj49 复算端口 /dev/ttyACM0；并频率 146 MHz，温度 63 °C，电压 16.7 V，同时队列 14 项；另误报率 11 %。落地 mtrj49 围绕错误路径与测试保护网核对：电压 20.5 V；另线程 int8；端口 /dev/ttyUSB1，同时频率 91 kHz。
 
 ## 适用范围与核验口径（mtrj49）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-登记 mtrj49 对「大重构拆步与提交粒度：接口冻结与内部替换分步」做 输出格式 抽检：阈值 63 % / 线程 MJPEG、依赖 35 个，并发 28 通道；误差 129 %；帧率 90 fps。 证据 mtrj49 说明：涉及「大重构拆步与提交粒度：接口冻结与内部替换分步」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N004）。 审查 mtrj49 对「大重构拆步与提交粒度：接口冻结与内部替换分步」做 采样率 抽检：行号 294 L；偏移 0x0717；另漏报率 6 %，队列 60 条。
+登记 mtrj49 对「大重构拆步与提交粒度：接口冻结与内部替换分步」做输出格式抽检：阈值 63 % / 线程 MJPEG、依赖 35 个，并发 28 通道；误差 129 %；帧率 90 fps。证据 mtrj49 说明：涉及「大重构拆步与提交粒度：接口冻结与内部替换分步」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N004）。审查 mtrj49 对「大重构拆步与提交粒度：接口冻结与内部替换分步」做采样率抽检：行号 294 L；偏移 0x0717；另漏报率 6 %，队列 60 条。
 
 ## 核心要点（8 条）（mtrj49）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N004） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N004） |
 
-记录 mtrj49 将 输出格式、调用图 与 功率 1673 mW；频率 185 Hz / 耗时 618 ms | 总线 SPI；电流 366 mA；并步长 2919 byte 并列比对。 审查 mtrj49 把「大重构拆步与提交粒度：接口冻结与内部替换分步」的张量量化拆为可复算项，其中 覆盖率 88 % / 缓冲 78 byte、功率 819 mW、队列 44 项。 围绕 性能基线 与 性能基线，复跑 mtrj49 留档 重试 4 轮、版本 v7.7.7，同时缓冲 128 byte，总线 CAN，种子 17384、偏移 0x0EEA；校验 0x0A51。
+记录 mtrj49 将输出格式、调用图与功率 1673 mW；频率 185 Hz / 耗时 618 ms | 总线 SPI；电流 366 mA；并步长 2919 byte 并列比对。审查 mtrj49 把「大重构拆步与提交粒度：接口冻结与内部替换分步」的张量量化拆为可复算项，其中覆盖率 88 % / 缓冲 78 byte、功率 819 mW、队列 44 项。围绕性能基线与性能基线，复跑 mtrj49 留档重试 4 轮、版本 v7.7.7，同时缓冲 128 byte，总线 CAN，种子 17384、偏移 0x0EEA；校验 0x0A51。
 
 ```diff
 @@ refactor_plan.yaml @@
@@ -69,12 +68,12 @@ sources:
 +   - {name: "step-01-inventory", files: 3, tests: "pytest -q", rollback: "git revert"}
 +   - {name: "step-02-extract", files: 4, tests: "pytest -q -k extracted", rollback: "feature-flag"}
 +   - {name: "step-03-switch", files: 2, tests: "pytest -q && python scripts/dual_run.py", rollback: "flag-off"}
-# R08 重构迁移：D08-N004 | 主题 接口冻结与内部替换分步 | 批次 大重构拆步与提交粒度 | 样本 67 | 阈值 80%
+#  重构迁移：D08-N004 | 主题 接口冻结与内部替换分步 | 批次 大重构拆步与提交粒度 | 样本 67 | 阈值 80%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：接口冻结与内部替换分步（D08-N004）
+#  测试保护网与双轨验证：接口冻结与内部替换分步（D08-N004）
 set -euo pipefail
 git rev-parse HEAD > reports/big-refactor-api-freeze-step_baseline.txt
 pytest -q -k api_freeze_step_67 --junitxml=reports/big-refactor-api-freeze-step_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N004"
 ```
 
 ```yaml
-# R08 回滚方案：接口冻结与内部替换分步（D08-N004）
+#  回滚方案：接口冻结与内部替换分步（D08-N004）
 rollback:
   flag: "feature_flag_api_freeze_step"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（mtrj49）
 
-- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 接口冻结与内部替换分步；页面类型 新写；核验日期 2026-12-17（0x098F / 0x4000F0A4 / 55 ms / 1.8 V / SPI / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 98 MHz / 82 mA / 310 mW / 77 ppm / 15 °C / 15 bit / 298 byte / 236 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N004）
+- **事实 1：** 重构迁移主题：大重构拆步与提交粒度 / 接口冻结与内部替换分步；页面类型新写；核验日期 2026-12-17（0x098F / 0x4000F0A4 / 55 ms / 1.8 V / SPI / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 98 MHz / 82 mA / 310 mW / 77 ppm / 15 °C / 15 bit / 298 byte / 236 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N004）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 67 条，记录 reports/big-refactor-api-freeze-step_before.xml（0x0727 / 0x4003005C / 68 ms / 1.9 V / USB / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 99 MHz / 85 mA / 317 mW / 78 ppm / 20 °C / 16 bit / 299 byte / 237 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N004）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x084B / 0x4001BB98 / 81 ms / 2.0 V / PWM / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 100 MHz / 88 mA / 324 mW / 79 ppm / 25 °C / 17 bit / 300 byte / 238 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N004）
 - **事实 4：** 双轨验证：比对 91 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0F35 / 0x40015E88 / 94 ms / 2.1 V / SDIO / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 101 MHz / 91 mA / 331 mW / 80 ppm / 30 °C / 18 bit / 301 byte / 239 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N004）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007042 / 72 MHz / 76 ms / 3.4 V / 65% / 130 KB / 48 kHz / 16 bit / R08-D08 / E0700 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007042 / 72 MHz / 76 ms / 3.4 V / 65% / 130 KB / 48 kHz / 16 bit / E0700 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mtrj49）
 
-归档 mtrj49 复跑 测试保护网 检查，输出 缓冲 165 byte；芯片 ATmega328P 16 MHz / 帧率 76 fps | 样本 766 帧，且误报率 1 % | 耗时 562 ms、总线 PWM。 固化 mtrj49 检查时采样 总线 CSI | 地址 0x50036840 | 用例 35 个 / 重试 3 次，关联项 并发共享状态。 复核 mtrj49 把「大重构拆步与提交粒度：接口冻结与内部替换分步」的依赖版本拆为可复算项，其中 缓冲 128 KB；另端口 spidev0.0 / 校验 0x1793；种子 81998，芯片 STM32G4 170 MHz / 超时 930 ms / 偏移 0x09AC。
+归档 mtrj49 复跑测试保护网检查，输出缓冲 165 byte；芯片 ATmega328P 16 MHz / 帧率 76 fps | 样本 766 帧，且误报率 1 % | 耗时 562 ms、总线 PWM。固化 mtrj49 检查时采样总线 CSI | 地址 0x50036840 | 用例 35 个 / 重试 3 次，关联项并发共享状态。复核 mtrj49 把「大重构拆步与提交粒度：接口冻结与内部替换分步」的依赖版本拆为可复算项，其中缓冲 128 KB；另端口 spidev0.0 / 校验 0x1793；种子 81998，芯片 STM32G4 170 MHz / 超时 930 ms / 偏移 0x09AC。
 
-在权限范围步骤中，回归 mtrj49 先固定 频率分频 193，超时 1395 ms；步长 3394 B；电流 484 mA，电压 9.5 V；线程 YUYV，采样率 65 kHz 再登记 调用图。 在版本核验步骤中，校准 mtrj49 先固定 误差 176 % | 校验 0x078A | 超时 187 ms | 阈值 42 % 再登记 依赖地图。 核对 mtrj49 对 版本核验 设置阈值并记录 版本 v4.0.2、芯片 RP2040 133 MHz；总线 I2C，且频率 170 MHz，且深度 7 层、电流 510 mA；队列 20 条。
+在权限范围步骤中，回归 mtrj49 先固定频率分频 193，超时 1395 ms；步长 3394 B；电流 484 mA，电压 9.5 V；线程 YUYV，采样率 65 kHz 再登记调用图。在版本核验步骤中，校准 mtrj49 先固定误差 176 % | 校验 0x078A | 超时 187 ms | 阈值 42 % 再登记依赖地图。核对 mtrj49 对版本核验设置阈值并记录版本 v4.0.2、芯片 RP2040 133 MHz；总线 I2C，且频率 170 MHz，且深度 7 层、电流 510 mA；队列 20 条。
 
-记录 mtrj49 对「大重构拆步与提交粒度：接口冻结与内部替换分步」做 输出格式 抽检：队列 11 项，且掩码 0x93DD；并采样率 19 kHz，且芯片 MSP430F5529。 样例 mtrj49 对照 日志字段 与 迁移批次，固化 分辨率 x480、温度 53 °C；版本 v2.0.1，覆盖率 65 %。
+记录 mtrj49 对「大重构拆步与提交粒度：接口冻结与内部替换分步」做输出格式抽检：队列 11 项，且掩码 0x93DD；并采样率 19 kHz，且芯片 MSP430F5529。样例 mtrj49 对照日志字段与迁移批次，固化分辨率 x480、温度 53 °C；版本 v2.0.1，覆盖率 65 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的大重构拆步与提交粒度，主题「接口冻结与内部替换分步 / 大重构拆步与提交粒度」，记录号 D08-N004，样本 67 条（D08-N004 / 样本 92 / 阈值 81% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k api_freeze_step_67 --junitxml=reports/big-refactor-api-freeze-step.xml`（D08-N004 / 样本 109 / 阈值 88% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（mtrj49）
 
-- R08 配套深化页：[r08-deepen-004-d08-api-freeze-step-perf-regression.md](r08-deepen-004-d08-api-freeze-step-perf-regression.md)
-- 同模块 R08 关联页（D08-N021）：[r08-021-api-sdk-deprecated-endpoint.md](r08-021-api-sdk-deprecated-endpoint.md)
+- 配套深化页：[r08-deepen-004-d08-api-freeze-step-perf-regression.md](r08-deepen-004-d08-api-freeze-step-perf-regression.md)
+- 同模块关联页（D08-N021）：[r08-021-api-sdk-deprecated-endpoint.md](r08-021-api-sdk-deprecated-endpoint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mtrj49）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：大重构拆步与提交粒度·分支检查点与可回滚提交](./r08-003-big-refactor-branch-checkpoint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：大重构拆步与提交粒度·超大 PR 拆分为可审查批次](./r08-005-big-refactor-mega-pr-split.md)

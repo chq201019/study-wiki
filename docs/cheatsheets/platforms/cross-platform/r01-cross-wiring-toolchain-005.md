@@ -1,15 +1,13 @@
 ---
-title: "跨平台模块接线 工具链命令速查表：nRF Connect SDK 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 · R01-005）"
-description: "跨平台模块接线 工具链命令速查表：nRF Connect SDK 构建/烧录；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 与 各平台 SDK I2C/SPI/UART/ADC API。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台模块接线工具链命令速查表：nRF Connect SDK 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）"
+description: "跨平台模块接线工具链命令速查表：nRF Connect SDK 构建/烧录；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派与各平台 SDK I2C/SPI/UART/ADC API。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台模块接线 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 / 各平台 SDK I2C/SPI/UART/ADC API"
@@ -20,9 +18,9 @@ sources:
   - "跨平台模块接线 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 跨平台模块接线 工具链命令速查表：nRF Connect SDK 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 · R01-005）
+# 跨平台模块接线工具链命令速查表：nRF Connect SDK 构建/烧录（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）
 
-> **适用型号/版本**：跨平台模块接线（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）｜ **SDK/工具链**：各平台 SDK I2C/SPI/UART/ADC API ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台模块接线（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派）｜ **SDK/工具链**：各平台 SDK I2C/SPI/UART/ADC API ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ clang-tidy/clang-format/cppcheck / cargo clippy / python ruff / shellcheck
 
 ## 使用与核验建议
 
-排查 跨平台模块接线 的「nRF Connect SDK 构建/烧录」问题时，先对照本表确认 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查跨平台模块接线的「nRF Connect SDK 构建/烧录」问题时，先对照本表确认 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / MSP430 / 树莓派的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：Zephyr/devicetree；板名格式；APPROTECT/recover；nRF53 双核。
 - 边界条件：target/串口/BOOT/权限；USB Serial-JTAG vs UART0。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台模块接线 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台模块接线对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ clang-tidy/clang-format/cppcheck / cargo clippy / python ruff / shellcheck
 - 模块数据手册（SSD1306 / BME280 / MPU6050 / ST7789 / SX1278 等）
 - 各平台官方 I2C/SPI/UART/GPIO 文档（2026-12 核验）
 - SparkFun / Adafruit 模块 Hookup Guide 与开源硬件原理图
-- 跨平台模块接线 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 跨平台模块接线官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ clang-tidy/clang-format/cppcheck / cargo clippy / python ruff / shellcheck
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-cross-wiring-toolchain-004](./r01-cross-wiring-toolchain-004.md)
+
+---
+
+**上一篇**：[跨平台模块接线工具链命令速查表：库管理/离线构建（ESP32-S3 / STM32F4 / R](./r01-cross-wiring-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线模块接线速查表：电源模块（Buck/Boost/LDO/USB PD）（跨平台）](./r01-cross-wiring-wiring-001.md)

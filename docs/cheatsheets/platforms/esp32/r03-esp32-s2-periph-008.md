@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 外设/寄存器速查表：CAN 2.0B 位定时与帧格式（ESP32-S2-DevKitM-1 · R03-008）"
-description: "ESP32-S2 外设/寄存器速查表：CAN 2.0B 位定时与帧格式；适用 ESP32-S2-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 外设/寄存器速查表：CAN 2.0B 位定时与帧格式（ESP32-S2-DevKitM-1）"
+description: "ESP32-S2 外设/寄存器速查表：CAN 2.0B 位定时与帧格式；适用 ESP32-S2-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s2"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 外设/寄存器速查表：CAN 2.0B 位定时与帧格式（ESP32-S2-DevKitM-1 · R03-008）
+# ESP32-S2 外设/寄存器速查表：CAN 2.0B 位定时与帧格式（ESP32-S2-DevKitM-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,10 +42,10 @@ sources:
 3. **CAN 2.0B 位定时与帧格式｜控制与命令寄存器**：CNF2、CNF3；量产签核前复核 TXB0CTRL 的启停位、模式位与时钟使能；两端 120Ω 终端不可省。
 4. **CAN 2.0B 位定时与帧格式｜状态与错误标志**：TXB0CTRL、RXB0CTRL；CANINTF.TX0IF/RX0IF 未清导致中断重复；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
 5. **CAN 2.0B 位定时与帧格式｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；S2 的 CAN 方案需按 ESP-IDF v5.5.x 目标支持表复核内置控制器，若无则用 SPI2 外接 MCP2515 与 3.3V CAN 收发器；GPIO9/GPIO10（ADC1_CH6/CH7） 与 GPIO12–GPIO17（Touch/ADC，按模组校验） 的复用编号要在初始化前锁定。
-6. **CAN 2.0B 位定时与帧格式｜中断/DMA/过滤器设定**：CANINTF、CANCTRL 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_read_message() 与 spi_bus_initialize() 配合使用时注意缓冲生命周期与错误回调。
+6. **CAN 2.0B 位定时与帧格式｜中断/DMA/过滤器设定**：CANINTF、CANCTRL 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_read_message 与 spi_bus_initialize 配合使用时注意缓冲生命周期与错误回调。
 7. **CAN 2.0B 位定时与帧格式｜四类总线寄存器交叉查验**：同页还需查验 I2C：I2C_FIFO_CONF_REG；SPI：SPI_CMD_REG；UART：UART_CONF1_REG；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 2.0B 位定时与帧格式｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 TXB0CTRL 与 CANINTF 查明写入生效。
-9. **CAN 2.0B 位定时与帧格式｜寄存器读回与排错**：用调试器或 xtensa-esp32s2-elf-gdb build/app.elf 读回关键寄存器；EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动 是「CAN 2.0B 位定时与帧格式」高发异常；对照 ESP32-S2 Technical Reference Manual v1.5 的复位值与勘误表排查。
+9. **CAN 2.0B 位定时与帧格式｜寄存器读回与排错**：用调试器或 xtensa-esp32s2-elf-gdb build/app.elf 读回关键寄存器；EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动是「CAN 2.0B 位定时与帧格式」高发异常；对照 ESP32-S2 Technical Reference Manual v1.5 的复位值与勘误表排查。
 10. **CAN 2.0B 位定时与帧格式｜中断优先级与并发保护**：SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败；ISR 中清标志、防止阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **CAN 2.0B 位定时与帧格式｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 CNF2 等目标寄存器逐项测试；切勿直接复制其他系列初始化代码。
 12. **CAN 2.0B 位定时与帧格式｜来源与边界说明**：核验日期 2026-12-16；根据 Espressif ESP32-S2 Errata List（2026-12 核验） 与 Espressif ESP32-S2 Technical Reference Manual v1.5（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · SPI + MCP2515 · ESP32-S2 · R03-008
+// ESP-IDF v5.5.x · SPI + MCP2515 · ESP32-S2 · 
 // 主题: CAN 2.0B 位定时与帧格式 | 适用: ESP32-S2-DevKitM-1 | 外置 CAN 控制器方案
 #include "driver/spi_master.h"
 void r03_mcp2515_spi(void) {
@@ -84,68 +82,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-S2 的「CAN 2.0B 位定时与帧格式」，先在实板或仿真中测试 TXB0CTRL，再对照 CANINTF 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S2 的「CAN 2.0B 位定时与帧格式」，先在实板或仿真中测试 TXB0CTRL，再对照 CANINTF 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - CANINTF.TX0IF/RX0IF 未清导致中断重复。
 - EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动。
 - SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败。
-- 复现边界：R03-008 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 2.0B 位定时与帧格式」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ESP32-S2-DevKitM-1）：围绕「CAN 2.0B 位定时与帧格式」在 TXB0CTRL 上搭建最小复验，记录 `idf.py --version` 的输出，并比对 `CNF2` 的读回值。
-- 任务 B：以 CANINTF 作交叉比对，对照 `CNF3` 与 `GPIO4 TX / GPIO5 RX（外接 CAN 收发器）` 比对波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 CANINTF 作交叉比对，对照 `CNF3` 与 `GPIO4 TX / GPIO5 RX（外接 CAN 收发器）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S2-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ESP32-S2 | ESP32-S2-DevKitM-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-DevKitM-1
 # 主题: CAN 2.0B 位定时与帧格式 | 总线: CAN | 焦点: TXB0CTRL
 esptool.py --chip esp32s2 chip_id
 esptool.py --chip esp32s2 read_mac
 openocd -f board/esp32s2-kaluga-1.cfg
 xtensa-esp32s2-elf-gdb build/app.elf
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO4 TX / GPIO5 RX（外接 CAN 收发器）；GPIO4 TX / GPIO5 RX（外接 CAN 收发器） | TXB0CTRL / CANINTF 复用与电平核对 | R03-008-P121 |
-| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x18；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R03-008-R711 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T742 |
-| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致中断重复 | 轮询超时 22 ms；清标志后重试并记录波形 | R03-008-E460 |
-| 复核命令与证据 | `idf.py build` | ESP32-S2-DevKitM-1；保留日志/抓包/寄存器读回 | R03-008-C255 |
+| 本页引脚组合 | GPIO4 TX / GPIO5 RX（外接 CAN 收发器）；GPIO4 TX / GPIO5 RX（外接 CAN 收发器） | TXB0CTRL / CANINTF 复用与电平核对 | |
+| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x18；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | CANINTF.TX0IF/RX0IF 未清导致中断重复 | 轮询超时 22 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32-S2-DevKitM-1；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：GPIO4 TX / GPIO5 RX（外接 CAN 收发器） → CNF2 → CANINTF.TX0IF/RX0IF 未清导致中断重复 → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-esp32-s2-can-0239；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x223 DLC=5 40 B0 3F 53 3C` | CAN 2.0B 收发抓包比对 | R03-008-V643 |
-| V2 | `ID 0x291 DLC=4 5F AA 3B F0 F2` | CAN 2.0B 收发抓包比对 | R03-008-V350 |
-| V3 | `ID 0x529 DLC=6 94 2F 3F 34 FC` | CAN 2.0B 收发抓包比对 | R03-008-V496 |
-| V4 | `ID 0x3E8 DLC=4 46 11 59 D3 6E` | CAN 2.0B 收发抓包比对 | R03-008-V707 |
-| V5 | `ID 0x787 DLC=1 8E E6 84 A0 E5` | CAN 2.0B 收发抓包比对 | R03-008-V118 |
-| V6 | `ID 0x794 DLC=5 2C 60 C8 E5 C8` | CAN 2.0B 收发抓包比对 | R03-008-V870 |
-| V7 | `ID 0x2EF DLC=4 23 21 D7 1F 87` | CAN 2.0B 收发抓包比对 | R03-008-V825 |
-| V8 | `ID 0x5B2 DLC=4 2F 2D 1A AD 8E` | CAN 2.0B 收发抓包比对 | R03-008-V755 |
+| V1 | `ID 0x223 DLC=5 40 B0 3F 53 3C` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x291 DLC=4 5F AA 3B F0 F2` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x529 DLC=6 94 2F 3F 34 FC` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x3E8 DLC=4 46 11 59 D3 6E` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x787 DLC=1 8E E6 84 A0 E5` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x794 DLC=5 2C 60 C8 E5 C8` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x2EF DLC=4 23 21 D7 1F 87` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x5B2 DLC=4 2F 2D 1A AD 8E` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x18; SPEED=400000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=22
-echo 'R03-008 can esp32-s2 576447'
+echo ' can esp32-s2 576447'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-008 can esp32-s2 576447'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-esp32-s2-periph-009.md)
-- [上一轮同类速查表 R02](./r02-esp32-s2-periph-008.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-s2-periph-009.md)
+- [上一轮同类速查表](./r02-esp32-s2-periph-008.md)
+
+---
+
+**上一篇**：[ESP32-S2 外设/寄存器速查表：CAN 错误计数与 BUS_OFF 恢复寄存器（ESP32](./r03-esp32-s2-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 外设/寄存器速查表：CAN 收发器待机/使能与唤醒寄存器（ESP32-S2-M](./r03-esp32-s2-periph-009.md)

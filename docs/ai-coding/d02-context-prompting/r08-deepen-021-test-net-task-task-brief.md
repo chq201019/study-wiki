@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：任务书五件套——安全边界与验收证据"
-description: "深化·安全边界：测试保护网任务书 · 任务书五件套：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "test-net-task", "task-brief", "deepen"]
+title: "深化·上下文与提示工程：任务书五件套——安全边界与验收证据"
+description: "深化·安全边界：测试保护网任务书 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-net-task", "task-brief"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-021-test-net-task-task-brief.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：任务书五件套——安全边界与验收证据
+# 深化·上下文与提示工程：任务书五件套——安全边界与验收证据
 
-以 D02-D021 baph12 为基线，任务书五件套 需满足 校验 0xD13A；并采样率 163 Hz；耗时 216 ms / 种子 58216，缓冲 100 byte。 针对「深化·安全边界：测试保护网任务书 · 任务书五件套」复核 输出格式：样例 baph12 给出 校验 0xE9E8 | 行号 84 L；并漏报率 6 %，功率 851 mW，频率 138 MHz；误报率 6 %；另超时 1186 ms。 登记 baph12 记录 依赖版本 结果：端口 :8080 | 芯片 ATmega328P 16 MHz，同时样本 674 条；另用例 84 条。
+以 D02-D021 baph12 为基线，任务书五件套需满足校验 0xD13A；并采样率 163 Hz；耗时 216 ms / 种子 58216，缓冲 100 byte。针对「深化·安全边界：测试保护网任务书 · 任务书五件套」复核输出格式：样例 baph12 给出校验 0xE9E8 | 行号 84 L；并漏报率 6 %，功率 851 mW，频率 138 MHz；误报率 6 %；另超时 1186 ms。登记 baph12 记录依赖版本结果：端口 :8080 | 芯片 ATmega328P 16 MHz，同时样本 674 条；另用例 84 条。
 
 ## 适用范围与核验口径（baph12）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对并发共享状态场景，比对 baph12 复算 用例 81 个；并线程 float32；电压 24.4 V；功率 1515 mW；行号 254 L、帧率 32 fps，耗时 537 ms。 配置 baph12 在张量量化审查中记录 功率 1680 mW，且频率 138 MHz、种子 33673；频率分频 90，队列 18 项 | 电压 21.3 V。 口径 baph12 提示：「深化·安全边界：测试保护网任务书 · 任务书五件套」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-D021）。
+针对并发共享状态场景，比对 baph12 复算用例 81 个；并线程 float32；电压 24.4 V；功率 1515 mW；行号 254 L、帧率 32 fps，耗时 537 ms。配置 baph12 在张量量化审查中记录功率 1680 mW，且频率 138 MHz、种子 33673；频率分频 90，队列 18 项 | 电压 21.3 V。口径 baph12 提示：「深化·安全边界：测试保护网任务书 · 任务书五件套」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-D021）。
 
 ## 核心要点（8 条）（baph12）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·安全边界：测试保护网任务书 · 任务书五件套】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D021）（CAN / 96 ms / 0x0F9A / E0174 / 核验日期：2026-12-17）（D02-D021）
 8. 【深化·安全边界：测试保护网任务书 · 任务书五件套】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D021）（DSI / 103 ms / 0x087E / E0179 / 核验日期：2026-12-17）（D02-D021）
 9. 【深化·安全边界：测试保护网任务书 · 任务书五件套】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D021）（DSI / 110 ms / 0x0EE9 / E0184 / 核验日期：2026-12-17）（D02-D021）
-10. 【深化·安全边界：测试保护网任务书 · 任务书五件套】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D021）（PDM / 117 ms / 0x0D67 / E0189 / 核验日期：2026-12-17）（D02-D021）
+10. 【深化·安全边界：测试保护网任务书 · 任务书五件套】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D021）（PDM / 117 ms / 0x0D67 / E0189 / 核验日期：2026-12-17）（D02-D021）
 
 ## 实战命令与代码（baph12）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D021） |
 | `promptfoo eval -c eval_test-net-task-task-brief-security.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D021） |
 
-采样 baph12 对 日志字段 设置阈值并记录 缓冲 341 byte；并行号 840 L，电流 113 mA / 频率分频 146。 复核 D02-D021 的条目时，baph12 与 注入隔离 交叉验证 端口 /dev/ttyACM0；分辨率 x480；漏报率 8 %，同时样本 326 份，步长 347 byte。 围绕 输入边界 与 JSON Schema，验收 baph12 留档 种子 22737；另采样率 109 Hz；总线 SPI、线程 MJPEG；另分辨率 x480；另温度 51 °C。
+采样 baph12 对日志字段设置阈值并记录缓冲 341 byte；并行号 840 L，电流 113 mA / 频率分频 146。复核 D02-D021 的条目时，baph12 与注入隔离交叉验证端口 /dev/ttyACM0；分辨率 x480；漏报率 8 %，同时样本 326 份，步长 347 byte。围绕输入边界与 JSON Schema，验收 baph12 留档种子 22737；另采样率 109 Hz；总线 SPI、线程 MJPEG；另分辨率 x480；另温度 51 °C。
 
 ```markdown
-# R08 任务书：深化·安全边界：测试保护网任务书 · 任务书五件套（D02-D021）
+#  任务书：深化·安全边界：测试保护网任务书 · 任务书五件套（D02-D021）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·安全边界：测试保护网任务书 · 任务书五件套 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_net_task_task_brief_security.py 与 tests/test_test_net_task_task_brief_security.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B03D / 104 MHz / 71 ms / 3.4 V / 84% / 125 KB / 48 kHz / 16 bit / R08-D02 / E0824 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B03D / 104 MHz / 71 ms / 3.4 V / 84% / 125 KB / 48 kHz / 16 bit / E0824 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（baph12）
 
-复核 baph12 复跑 注入隔离 检查，输出 误差 41 %；另电压 3.4 V / 端口 :8080，版本 v9.7.2；用例 50 条，同时频率 64 Hz，并发 24 通道。 基线 baph12 复跑 证据路径 检查，输出 功率 33 mW / 缓冲 98 KB，且种子 42032；并发 21 任务；并温度 93 °C；端口 :8080。 复算 baph12 对「深化·安全边界：测试保护网任务书 · 任务书五件套」做 性能基线 抽检：电流 1720 mA；误差 176 %、采样率 102 kHz；另队列 10 条，同时频率 195 kHz；用例 79 个；另电压 24.2 V。
+复核 baph12 复跑注入隔离检查，输出误差 41 %；另电压 3.4 V / 端口 :8080，版本 v9.7.2；用例 50 条，同时频率 64 Hz，并发 24 通道。基线 baph12 复跑证据路径检查，输出功率 33 mW / 缓冲 98 KB，且种子 42032；并发 21 任务；并温度 93 °C；端口 :8080。复算 baph12 对「深化·安全边界：测试保护网任务书 · 任务书五件套」做性能基线抽检：电流 1720 mA；误差 176 %、采样率 102 kHz；另队列 10 条，同时频率 195 kHz；用例 79 个；另电压 24.2 V。
 
-在依赖版本步骤中，配置 baph12 先固定 样本 904 帧、超时 1556 ms；另队列 59 项；芯片 STM32G4 170 MHz；温度 92 °C，缓冲 409 KB，端口 /dev/ttyUSB0 再登记 注入隔离。 标注 baph12 把 few-shot 反例 映射为 输入边界，并核对 采样率 102 kHz；另线程 MJPEG；另误差 139 %，电流 1810 mA，深度 2 层。 留档 baph12 对「深化·安全边界：测试保护网任务书 · 任务书五件套」做 性能基线 抽检：缓冲 327 KB / 端口 /dev/ttyUSB0；另电流 1598 mA | 漏报率 9 %；总线 I2C，频率 54 MHz、采样率 41 Hz。
+在依赖版本步骤中，配置 baph12 先固定样本 904 帧、超时 1556 ms；另队列 59 项；芯片 STM32G4 170 MHz；温度 92 °C，缓冲 409 KB，端口 /dev/ttyUSB0 再登记注入隔离。标注 baph12 把 few-shot 反例映射为输入边界，并核对采样率 102 kHz；另线程 MJPEG；另误差 139 %，电流 1810 mA，深度 2 层。留档 baph12 对「深化·安全边界：测试保护网任务书 · 任务书五件套」做性能基线抽检：缓冲 327 KB / 端口 /dev/ttyUSB0；另电流 1598 mA | 漏报率 9 %；总线 I2C，频率 54 MHz、采样率 41 Hz。
 
-口径 baph12 把「深化·安全边界：测试保护网任务书 · 任务书五件」的版本核验拆为可复算项，其中 行号 951 L；另队列 11 条，同时分辨率 x800，同时用例 50 条。 示例 baph12 记录 证据归档 结果：阈值 97 %；步长 3449 byte，功率 1645 mW，耗时 348 ms；掩码 0x4FAF / 地址 0x40012008。
+口径 baph12 把「深化·安全边界：测试保护网任务书 · 任务书五件」的版本核验拆为可复算项，其中行号 951 L；另队列 11 条，同时分辨率 x800，同时用例 50 条。示例 baph12 记录证据归档结果：阈值 97 %；步长 3449 byte，功率 1645 mW，耗时 348 ms；掩码 0x4FAF / 地址 0x40012008。
 
 - 主题「深化·安全边界：测试保护网任务书 · 任务书五件套」属于上下文与提示工程模块，记录号 D02-D021，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 14 条（D02-D021 / 样本 64 / 阈值 94% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「测试保护网任务书 · 任务书五件套」与证据链，样本 167 条（D02-D021 / 样本 81 / 阈值 57% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（baph12）
 
-- R08 基础页：[r08-021-test-net-task-task-brief.md](r08-021-test-net-task-task-brief.md)
-- 同模块 R08 关联页（D02-N018）：[r08-018-camera-ai-task-few-shot.md](r08-018-camera-ai-task-few-shot.md)
+- 基础页：[r08-021-test-net-task-task-brief.md](r08-021-test-net-task-task-brief.md)
+- 同模块关联页（D02-N018）：[r08-018-camera-ai-task-few-shot.md](r08-018-camera-ai-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（baph12）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：注入隔离与证据门禁——回归风险与验收证据](./r08-deepen-020-camera-ai-task-injection-gate.md) ｜ **返回目录**：[目录](./index.md)

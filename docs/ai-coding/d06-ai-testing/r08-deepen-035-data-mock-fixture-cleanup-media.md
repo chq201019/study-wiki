@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：媒体夹具清理——评审关口与验收证据"
-description: "深化·评审关口：媒体夹具清理 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "data-mock", "fixture-cleanup-media", "deepen"]
+title: "深化·AI 辅助测试：媒体夹具清理——评审关口与验收证据"
+description: "深化·评审关口：媒体夹具清理的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "fixture-cleanup-media"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-035-data-mock-fixture-cleanup-media.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：媒体夹具清理——评审关口与验收证据
+# 深化·AI 辅助测试：媒体夹具清理——评审关口与验收证据
 
-演练 mkzz19 复跑 变异杀死率 检查，输出 样本 882 组，耗时 76 ms / 采样率 79 kHz；另阈值 98 %，误差 26 ppm | 深度 6 级。 复核 D06-D035 的条目时，mkzz19 与 断言强度 交叉验证 温度 10 °C；并误报率 3 %，掩码 0xCF10，同时版本 v3.6.4；地址 0x4003F728 | 样本 294 批。 留档 mkzz19 将 配置默认值、断言强度 与 端口 /dev/ttyACM0，掩码 0x9682、功率 302 mW，深度 6 级 | 用例 10 个；覆盖率 79 % 并列比对。
+演练 mkzz19 复跑变异杀死率检查，输出样本 882 组，耗时 76 ms / 采样率 79 kHz；另阈值 98 %，误差 26 ppm | 深度 6 级。复核 D06-D035 的条目时，mkzz19 与断言强度交叉验证温度 10 °C；并误报率 3 %，掩码 0xCF10，同时版本 v3.6.4；地址 0x4003F728 | 样本 294 批。留档 mkzz19 将配置默认值、断言强度与端口 /dev/ttyACM0，掩码 0x9682、功率 302 mW，深度 6 级 | 用例 10 个；覆盖率 79 % 并列比对。
 
 ## 适用范围与核验口径（mkzz19）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 mkzz19 对照 依赖版本 与 夹具清理，固化 样本 382 份，且芯片 MSP430F5529；频率 38 kHz；行号 272 L、掩码 0x33E0，步长 605 byte，同时校验 0x287D。 以 D06-D035 mkzz19 为基线，失败复现 需满足 覆盖率 74 %，端口 :3000，同时偏移 0x08BD，漏报率 4 %，频率分频 142；另步长 599 B，同时采样率 122 Hz。 针对证据归档场景，固化 mkzz19 复算 电压 13.4 V | 校验 0x91CA，版本 v3.9.8、步长 1448 B，覆盖率 94 %，种子 19995，温度 14 °C。
+基线 mkzz19 对照依赖版本与夹具清理，固化样本 382 份，且芯片 MSP430F5529；频率 38 kHz；行号 272 L、掩码 0x33E0，步长 605 byte，同时校验 0x287D。以 D06-D035 mkzz19 为基线，失败复现需满足覆盖率 74 %，端口 :3000，同时偏移 0x08BD，漏报率 4 %，频率分频 142；另步长 599 B，同时采样率 122 Hz。针对证据归档场景，固化 mkzz19 复算电压 13.4 V | 校验 0x91CA，版本 v3.9.8、步长 1448 B，覆盖率 94 %，种子 19995，温度 14 °C。
 
 ## 核心要点（8 条）（mkzz19）
 
 1. 【媒体夹具清理】框架与命令：pytest fixture / unittest.mock / CMock；主验证命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`，核验日期 2026-12-17（GPIO / 91 ms / 0x00DC / E0181 / 核验日期：2026-12-17）（D06-D035）
 2. 测试目标：媒体夹具清理；断言口径为「data-mock；针对「媒体夹具清理」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（PWM / 98 ms / 0x0E31 / E0186 / 核验日期：2026-12-17）（D06-D035）
-3. 失败案例：评审关口：媒体夹具清理 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 105 ms / 0x0240 / E0191 / 核验日期：2026-12-17）（D06-D035）
+3. 失败案例：评审关口：媒体夹具清理审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（UART / 105 ms / 0x0240 / E0191 / 核验日期：2026-12-17）（D06-D035）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 7 个用例（GPIO / 112 ms / 0x0514 / E0196 / 核验日期：2026-12-17）（D06-D035）
 5. 确定性：固定随机种子 1011、清理临时目录、禁用外网，重复运行 20 次结果一致（PDM / 119 ms / 0x0919 / E0201 / 核验日期：2026-12-17）（D06-D035）
 6. 覆盖率与有效性：变更行覆盖率不低于 72%，变异杀死率不低于 75%（DMA / 126 ms / 0x0AB3 / E0206 / 核验日期：2026-12-17）（D06-D035）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D035） |
 | `pytest -q -k fixture_cleanup_media --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D035） |
 
-回归 mkzz19 对 性能基线 设置阈值并记录 温度 13 °C / 阈值 44 %；用例 29 个；分辨率 x480 / 电流 1503 mA，同时依赖 27 项。 验收 mkzz19 复跑 变更行覆盖率 检查，输出 阈值 89 %、地址 0x080288CC，电流 1011 mA，温度 21 °C，同时掩码 0xA31D。 复跑 mkzz19 对 性能基线 设置阈值并记录 耗时 97 ms；地址 0x4003C52C，温度 37 °C；功率 1637 mW。
+回归 mkzz19 对性能基线设置阈值并记录温度 13 °C / 阈值 44 %；用例 29 个；分辨率 x480 / 电流 1503 mA，同时依赖 27 项。验收 mkzz19 复跑变更行覆盖率检查，输出阈值 89 %、地址 0x080288CC，电流 1011 mA，温度 21 °C，同时掩码 0xA31D。复跑 mkzz19 对性能基线设置阈值并记录耗时 97 ms；地址 0x4003C52C，温度 37 °C；功率 1637 mW。
 
 ```python
 # 媒体夹具清理 夹具与替身（D06-D035）
@@ -80,7 +78,7 @@ def test_fixture_cleanup_media_11_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-D035）
+#  夹具与清理核验（D06-D035）
 set -euo pipefail
 pytest -q -k fixture_cleanup_media --setup-show
 pytest -q -k fixture_cleanup_media --basetemp=/tmp/opencode/r08_pytest_data-mock-fixture-cleanup-media-review
@@ -101,9 +99,9 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 
 ## 可核验事实清单（10 条）（mkzz19）
 
-- **事实 1：** 记录 D06-D035：媒体夹具清理 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`（0x066D / 0x400368D4 / 178 ms / 2.7 V / GPIO / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 181 MHz / 91 mA / 193 mW / 86 ppm / 88 °C / 24 bit / 181 byte / 263 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
+- **事实 1：** 记录 D06-D035：媒体夹具清理使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`（0x066D / 0x400368D4 / 178 ms / 2.7 V / GPIO / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 181 MHz / 91 mA / 193 mW / 86 ppm / 88 °C / 24 bit / 181 byte / 263 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
 - **事实 2：** 测试断言：data-mock；针对「媒体夹具清理」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x026C / 0x40018B0C / 191 ms / 2.8 V / SDIO / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 182 MHz / 94 mA / 200 mW / 87 ppm / 93 °C / 25 bit / 182 byte / 264 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
-- **事实 3：** 失败模式：评审关口：媒体夹具清理 审查发现断言过弱、边界遗漏或夹具残留（0x03E7 / 0x4001CCF4 / 204 ms / 2.9 V / PWM / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 183 MHz / 97 mA / 207 mW / 88 ppm / 98 °C / 26 bit / 183 byte / 265 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
+- **事实 3：** 失败模式：评审关口：媒体夹具清理审查发现断言过弱、边界遗漏或夹具残留（0x03E7 / 0x4001CCF4 / 204 ms / 2.9 V / PWM / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 183 MHz / 97 mA / 207 mW / 88 ppm / 98 °C / 26 bit / 183 byte / 265 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0D45 / 0x40016000 / 217 ms / 3.0 V / USB / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 184 MHz / 100 mA / 214 mW / 89 ppm / 103 °C / 27 bit / 184 byte / 266 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
 - **事实 5：** 随机种子固定为 1011，重复运行 20 次目标 0 次抖动（0x029C / 0x40028CEC / 230 ms / 3.1 V / GPIO / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 185 MHz / 103 mA / 221 mW / 90 ppm / 13 °C / 28 bit / 185 byte / 267 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
 - **事实 6：** 变更行覆盖率目标 0.72，变异杀死率目标 0.75（0x0EB1 / 0x4003F4A4 / 243 ms / 3.2 V / UART / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 186 MHz / 106 mA / 228 mW / 91 ppm / 18 °C / 29 bit / 186 byte / 268 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D035）
@@ -149,32 +147,32 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0F6 / 120 MHz / 256 ms / 3.2 V / 94% / 310 KB / 48 kHz / 16 bit / R08-D06 / E0799 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0F6 / 120 MHz / 256 ms / 3.2 V / 94% / 310 KB / 48 kHz / 16 bit / E0799 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mkzz19）
 
-基线 mkzz19 把 HIL 证据 映射为 帧缓冲对齐，并核对 超时 1477 ms / 电压 15.5 V，重试 3 次；另误差 171 ppm | 总线 GPIO。 针对兼容接口场景，比对 mkzz19 复算 芯片 ESP32-S3 240 MHz；用例 23 个；校验 0x7BDC、温度 33 °C、电流 2388 mA；另分辨率 x480。 提醒 mkzz19：本页「深化·评审关口：媒体夹具清理 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D035 记录不符，以官方最新页面为准并登记差异。
+基线 mkzz19 把 HIL 证据映射为帧缓冲对齐，并核对超时 1477 ms / 电压 15.5 V，重试 3 次；另误差 171 ppm | 总线 GPIO。针对兼容接口场景，比对 mkzz19 复算芯片 ESP32-S3 240 MHz；用例 23 个；校验 0x7BDC、温度 33 °C、电流 2388 mA；另分辨率 x480。提醒 mkzz19：本页「深化·评审关口：媒体夹具清理的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D035 记录不符，以官方最新页面为准并登记差异。
 
-针对「深化·评审关口：媒体夹具清理 的测试审查与失败修复」复核 权限范围：回归 mkzz19 给出 误报率 18 %；并耗时 459 ms；并电流 1668 mA / 漏报率 2 %。 复核 D06-D035 的条目时，mkzz19 与 断言强度 交叉验证 并发 16 任务，且总线 I2S、地址 0x200160B4，同时频率 221 MHz；耗时 670 ms、阈值 92 %，功率 638 mW。 比对 mkzz19 对 性能基线 设置阈值并记录 行号 738 L、队列 41 项；并超时 493 ms；并耗时 163 ms，温度 35 °C，且版本 v5.4.0。
+针对「深化·评审关口：媒体夹具清理的测试审查与失败修复」复核权限范围：回归 mkzz19 给出误报率 18 %；并耗时 459 ms；并电流 1668 mA / 漏报率 2 %。复核 D06-D035 的条目时，mkzz19 与断言强度交叉验证并发 16 任务，且总线 I2S、地址 0x200160B4，同时频率 221 MHz；耗时 670 ms、阈值 92 %，功率 638 mW。比对 mkzz19 对性能基线设置阈值并记录行号 738 L、队列 41 项；并超时 493 ms；并耗时 163 ms，温度 35 °C，且版本 v5.4.0。
 
-在依赖版本步骤中，审查 mkzz19 先固定 总线 DMA，偏移 0x0C55，温度 20 °C，采样率 135 kHz，且种子 70679；版本 v9.9.1，端口 spidev0.0 再登记 边界用例。 记录 mkzz19 记录 版本核验 结果：步长 323 byte；阈值 95 % / 偏移 0x0D87；另分辨率 x240 | 行号 326 L。
+在依赖版本步骤中，审查 mkzz19 先固定总线 DMA，偏移 0x0C55，温度 20 °C，采样率 135 kHz，且种子 70679；版本 v9.9.1，端口 spidev0.0 再登记边界用例。记录 mkzz19 记录版本核验结果：步长 323 byte；阈值 95 % / 偏移 0x0D87；另分辨率 x240 | 行号 326 L。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「媒体夹具清理」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest -q -k fixture_cleanup_media --maxfail=1 --tb=short`，样本 11 条（D06-D035 / 样本 101 / 阈值 96% / 核验日期：2026-12-17）。
-- 失败案例为「评审关口：媒体夹具清理 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-fixture-cleanup-media-review.xml` 重跑并检查 JUnit 报告（D06-D035 / 样本 118 / 阈值 59% / 核验日期：2026-12-17）。
+- 失败案例为「评审关口：媒体夹具清理审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-fixture-cleanup-media-review.xml` 重跑并检查 JUnit 报告（D06-D035 / 样本 118 / 阈值 59% / 核验日期：2026-12-17）。
 - 关键阈值：样本 11 条、变更行覆盖 0.72、变异杀死 0.75、种子 1011（D06-D035 / 样本 135 / 阈值 66% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D035 / 样本 152 / 阈值 73% / 核验日期：2026-12-17）。
 
 ## 关联阅读（mkzz19）
 
-- R08 基础页：[r08-035-data-mock-fixture-cleanup-media.md](r08-035-data-mock-fixture-cleanup-media.md)
-- 同模块 R08 关联页（D06-N004）：[r08-004-unit-tensor-quantize.md](r08-004-unit-tensor-quantize.md)
+- 基础页：[r08-035-data-mock-fixture-cleanup-media.md](r08-035-data-mock-fixture-cleanup-media.md)
+- 同模块关联页（D06-N004）：[r08-004-unit-tensor-quantize.md](r08-004-unit-tensor-quantize.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mkzz19）
@@ -184,3 +182,7 @@ python3 -m pytest -q -k fixture_cleanup_media --junitxml=reports/data-mock-fixtu
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：黄金帧快照门禁——跨平台核验与验收证据](./r08-deepen-034-data-mock-golden-frame-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：LCD 初始化序列 mock——回滚演练与验收证据](./r08-deepen-036-embedded-hil-lcd-init-sequence.md)

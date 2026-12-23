@@ -1,12 +1,10 @@
 ---
 title: "深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘"
-description: "失败案例复盘：围绕「Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战」补充 Wireshark/tcpdump 抓包与空口分析 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "深化", "r05-独立深化", "AI辅助调试", "packet-capture", "topic/network", "topic/capture"]
+description: "失败案例复盘：围绕「Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战」补充 Wireshark/tcpdump 抓包与空口分析的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "packet-capture", "topic/network", "topic/capture"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d05-ai-debugging/r05-067-instrument-capture-packet-capture.md"
 sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,27 +14,27 @@ sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘
+# Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘
 
-「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-067）。 本页按 抓包与仪器协作取证 组织：验收命令为 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，通过标准为「确定观测点与触发条件，固定信道/波特率/采样率（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。」，核验日期 2026-12-16；算例口径 种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。
+「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」不假设读者已记住手册细节，因此把对象「Wireshark/tcpdump 抓包与空口分析」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-067）。本页按抓包与仪器协作取证组织：验收命令为 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，通过标准为「确定观测点与触发条件，固定信道/波特率/采样率（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。」，核验日期 2026-12-16；算例口径种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。
 
 ## 本页信息卡：深化：Wireshark/tcpdump…（D05-deepen-067）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wireshark/tcpdump 抓包与空口分析 · 记录 D05-deepen-067 |
-| 主题焦点 | 失败案例复盘：围绕「Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战」补充 Wireshark/tcpdump 抓包与空口分析 的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-067 |
+| 主题焦点 | 失败案例复盘：围绕「Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战」补充 Wireshark/tcpdump 抓包与空口分析的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-067 |
 | 关键参数/锚点 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… · 记录 D05-deepen-067 |
 | 寄存器/环境/约束 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… · 记录 D05-deepen-067 |
 | 主验证命令 | `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` · 记录 D05-deepen-067 |
-| 验收指标 | 确定观测点与触发条件，固定信道/波特率/采样率。 · 记录 D05-deepen-067 |
+| 验收指标 | 确定观测点与触发条件，固定信道/波特率/采样率。· 记录 D05-deepen-067 |
 | 适用版本/核验日期 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 /…；核验日期：2026-12-16 · 记录 D05-deepen-067 |
 
 ## 现场速查卡：深化：Wireshark/tcpdump…（D05-deepen-067）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象 抓包分析（D05-deepen-067） |
+| 协议/芯片对象 | Linux 抓包主机 + monitor mode 网卡（mt76/ath9k/iwlwifi）/ nRF52840 Sniffer / 以太网镜像口 / ESP32 串口日志 | 页面对象抓包分析（D05-deepen-067） |
 | 关键参数与范围 | snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05/0x08/0x0B/0x00/0x01/0x0C；过滤表达式 | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8 SUBSCRIBE/9 SUBACK/12 PINGREQ/13… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | 抓包时间戳精度 µs/ns；RTT、重传间隔；Wi-Fi beacon 100 ms、DTIM 1–3；BLE 连接事件 interval；tshark 统计 io,stat 1 s | 记录测量条件、时钟与误差 |
@@ -62,34 +60,34 @@ sources:
 
 ## 场景说明与限制条件：深化：Wireshark/tcpdump…（D05-deepen-067）
 
-页面 D05-deepen-067 面向需要交付结果的读者：核心是 Wireshark/tcpdump 抓包与空口分析 的 抓包与仪器协作取证，参数按 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… 核对，种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。（记录 S1584-4455/1） 关键参数包括 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，寄存器/协议字段涉及 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S1584-4455/2）
+页面 D05-deepen-067 面向需要交付结果的读者：核心是 Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证，参数按 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05… 核对，种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。（记录 S1584-4455/1） 关键参数包括 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，寄存器/协议字段涉及 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S1584-4455/2）
 
-对 D05-deepen-067 而言，典型故障现象：pcap 丢包（ring buffer 不足），这是后续判定与回归的依据（S1584-4455）。 对 D05-deepen-067 而言，日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)，这是后续判定与回归的依据（S1584-4455）。 现场记录要点：未切换到 monitor mode 或信道不匹配；填写时附上 D05-deepen-067 与编号 S1584-4455。
+对 D05-deepen-067 而言，典型故障现象：pcap 丢包（ring buffer 不足），这是后续判定与回归的依据（S1584-4455）。对 D05-deepen-067 而言，日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)，这是后续判定与回归的依据（S1584-4455）。现场记录要点：未切换到 monitor mode 或信道不匹配；填写时附上 D05-deepen-067 与编号 S1584-4455。
 
-结合 抓包与仪器协作取证，过滤表达式把关键握手过滤掉；若与预期不符，按 S1584-4455 回到原始证据定位（D05-deepen-067）。 针对 抓包与仪器协作取证 的落地：抓包未开 monitor/选错接口；示波器地线过长引入噪声；大文件未裁剪导致无法复查；把 D05-deepen-067 的判定结果写入 S1584-4455。 本页 D05-deepen-067 的种子算例（S1584-4455）：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（USD 0.000468）。
+结合抓包与仪器协作取证，过滤表达式把关键握手过滤掉；若与预期不符，按 S1584-4455 回到原始证据定位（D05-deepen-067）。针对抓包与仪器协作取证的落地：抓包未开 monitor/选错接口；示波器地线过长引入噪声；大文件未裁剪导致无法复查；把 D05-deepen-067 的判定结果写入 S1584-4455。本页 D05-deepen-067 的种子算例（S1584-4455）：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（USD 0.000468）。
 
-复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。（记录 S1584-4455/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wireshark/tcpdump 抓包与空口分析 故障先读本页清单避免重复踩坑。（记录 S1584-4455/4）
+复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。（记录 S1584-4455/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wireshark/tcpdump 抓包与空口分析故障先读本页清单避免重复踩坑。（记录 S1584-4455/4）
 
-工作底稿里应保留这一条：先验证抓包可见性，再执行故障激励并保存原始文件（D05-deepen-067 / S1584-4455）。 执行 抓包与仪器协作取证 时注意：证据与日志对齐，标注时间偏差与丢包/截断情况；最终由 D05-deepen-067 的清单核验（S1584-4455）。 具体到 D05-deepen-067：Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D05-deepen-067）。 记录 D05-deepen-067/S1584-4455 的示例参数：32 B 帧、0xF730 校验、-84 dBm、16 s 退避、504/264 token（USD 0.000468）。
+工作底稿里应保留这一条：先验证抓包可见性，再执行故障激励并保存原始文件（D05-deepen-067 / S1584-4455）。执行抓包与仪器协作取证时注意：证据与日志对齐，标注时间偏差与丢包/截断情况；最终由 D05-deepen-067 的清单核验（S1584-4455）。具体到 D05-deepen-067：Linux 上抓 802.11 管理帧需先将网卡设为 monitor mode（iw dev wlan0 set type monitor）并固定信道（iw dev wlan0 set channel 6 HT20）。（D05-deepen-067）。记录 D05-deepen-067/S1584-4455 的示例参数：32 B 帧、0xF730 校验、-84 dBm、16 s 退避、504/264 token（USD 0.000468）。
 
-D05-deepen-067 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主验证命令 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`；本文用 抓包与仪器协作取证 组织事实、操作与反例，种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。（记录 S1584-4455/5） 编号 S1584-4455（D05-deepen-067）的算例条件：CRC16=0xF730，帧长 32 B，信号 -84 dBm，重试退避 16 s，预算 504+264 token（USD 0.000468）。 遗留项须写清影响范围、临时绕过方式与到期复查日；D05-deepen-067 记录不得只留结论。（记录 S1584-4455/6）
+D05-deepen-067 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主验证命令 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`；本文用抓包与仪器协作取证组织事实、操作与反例，种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。（记录 S1584-4455/5） 编号 S1584-4455（D05-deepen-067）的算例条件：CRC16=0xF730，帧长 32 B，信号 -84 dBm，重试退避 16 s，预算 504+264 token（USD 0.000468）。遗留项须写清影响范围、临时绕过方式与到期复查日；D05-deepen-067 记录不得只留结论。（记录 S1584-4455/6）
 
-把以下内容写入 D05-deepen-067 的复现记录：Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D05-deepen-067）（S1584-4455）。 另一条可核验信息：抓包点覆盖空口、以太网/回环与串口三处，时间基准统一到同一主机或 NTP（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。（D05-deepen-067）；它决定 Wireshark/tcpdump 抓包与空口分析 的排错顺序与回退点（D05-deepen-067 / S1584-4455）（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。 复核 D05-deepen-067 时逐字确认：逻辑分析仪用于 SPI/UART/I2C 时序与片选帧边界，示波器用于电源纹波与射频使能时序。（D05-deepen-067）（S1584-4455）。
+把以下内容写入 D05-deepen-067 的复现记录：Wireshark 显示过滤器示例：wlan.fc.type_subtype == 0x08、eapol、tcp.analysis.retransmission、tcp.analysis.zero_window、mqtt.msgtype == 3。（D05-deepen-067）（S1584-4455）。另一条可核验信息：抓包点覆盖空口、以太网/回环与串口三处，时间基准统一到同一主机或 NTP（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。（D05-deepen-067）；它决定 Wireshark/tcpdump 抓包与空口分析的排错顺序与回退点（D05-deepen-067 / S1584-4455）（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。复核 D05-deepen-067 时逐字确认：逻辑分析仪用于 SPI/UART/I2C 时序与片选帧边界，示波器用于电源纹波与射频使能时序。（D05-deepen-067）（S1584-4455）。
 
 ## 落地步骤要点（8 条）（D05-deepen-067）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D05-deepen-067：对象 Wireshark/tcpdump 抓包与空口分析，方法 抓包与仪器协作取证，验收命令 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 tcpdump 手册页，噪声日志先裁剪并保留行号。 本页输入标识 instrument-capture-packet-capture-failure-postmortem，来源锚点 tcpdump 手册页，算例/预算 种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。
-3. **事实参数与口径。** 引用官方来源 tcpdump 手册页 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D05-deepen-067：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-deepen-067：先执行 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 确定观测点与触发条件，固定信道/波特率/采样率。 与异常路径；保留 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-deepen-067）：确定观测点与触发条件，固定信道/波特率/采样率。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D05-deepen-067）：未切换到 monitor mode 或信道不匹配；次级风险 过滤表达式把关键握手过滤掉。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468） 记录。 边界记录（D05-deepen-067）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D05-deepen-067）：下次重跑 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 的退出码/摘要，再决定是否修改配置或代码。记录 D05-deepen-067：对象 Wireshark/tcpdump 抓包与空口分析，方法抓包与仪器协作取证，验收命令 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 tcpdump 手册页，噪声日志先裁剪并保留行号。本页输入标识 instrument-capture-packet-capture-failure-postmortem，来源锚点 tcpdump 手册页，算例/预算种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468）。
+3. **事实参数与口径。** 引用官方来源 tcpdump 手册页时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D05-deepen-067：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-deepen-067：先执行 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖确定观测点与触发条件，固定信道/波特率/采样率。与异常路径；保留 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-deepen-067）：确定观测点与触发条件，固定信道/波特率/采样率。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D05-deepen-067）：未切换到 monitor mode 或信道不匹配；次级风险过滤表达式把关键握手过滤掉。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468） 记录。边界记录（D05-deepen-067）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D05-deepen-067）：下次重跑 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D05-deepen-067）
 
-以下命令按 Wireshark/tcpdump 抓包与空口分析 与 抓包与仪器协作取证 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-067）（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。
+以下命令按 Wireshark/tcpdump 抓包与空口分析与抓包与仪器协作取证的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-067）（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。
 
 ```bash
 sudo ip link set wlan0 down && sudo iw dev wlan0 set type monitor && sudo ip link set wlan0 up
@@ -123,8 +121,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：Wireshark/tcpdump…」核对：抓不到包 | 接口选错、过滤表达式有误或流量已加密 | tcpdump -D + 无过滤试抓 | 在目标接口看到至少 1 个期望报文 |
 | 检查维度 2 | 「深化：Wireshark/tcpdump…」核对：802.11 管理帧缺失 | 网卡未进入 monitor mode 或信道未固定 | iw dev wlan0 info + radiotap 头 | link-type IEEE802_11_RADIO 且信标每 100 ms 一次 |
 | 检查维度 3 | 「深化：Wireshark/tcpdump…」核对：抓包丢包 | snaplen 截断/内核缓冲小/磁盘慢 | tcpdump -vv 统计 dropped by kernel | dropped=0 且报文长度完整 |
-| 检查维度 4 | 「深化：Wireshark/tcpdump…」核对：确定观测点与触发条件，固定信道/波特率/采样率。 | 是否满足「确定观测点与触发条件，固定信道/波特率/采样率。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D05-deepen-067） |
-| 检查维度 5 | 「深化：Wireshark/tcpdump…」核对：先验证抓包可见性，再执行故障激励并保存原始文件。 | 是否满足「先验证抓包可见性，再执行故障激励并保存原始文件。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D05-deepen-067） |
+| 检查维度 4 | 「深化：Wireshark/tcpdump…」核对：确定观测点与触发条件，固定信道/波特率/采样率。| 是否满足「确定观测点与触发条件，固定信道/波特率/采样率。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D05-deepen-067） |
+| 检查维度 5 | 「深化：Wireshark/tcpdump…」核对：先验证抓包可见性，再执行故障激励并保存原始文件。| 是否满足「先验证抓包可见性，再执行故障激励并保存原始文件。」 | 命令 `sudo ip link set wlan0 down && sudo iw dev… | 通过 / 需复核（D05-deepen-067） |
 
 ## 成本与时间口径（D05-deepen-067）
 
@@ -138,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D05-deepen-067）
 
-- **误区 1：** 把「未切换到 monitor mode 或信道不匹配」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-067）。 纠正：过滤表达式把关键握手过滤掉（记录 D05-deepen-067）。
-- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页 的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析 匹配（D05-deepen-067）。 纠正：snaplen 截断导致应用层字段缺失（记录 D05-deepen-067）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 过滤表达式把关键握手过滤掉，必须保留失败输出与 diff（D05-deepen-067）。 纠正：抓包未开 monitor/选错接口；示波器地线过长引入噪声；大文件未裁剪导致无法复查（记录 D05-deepen-067）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468） 仅作口径说明，上板需仪器与环境记录（D05-deepen-067）。 纠正：未切换到 monitor mode 或信道不匹配（记录 D05-deepen-067）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-067）。 纠正：过滤表达式把关键握手过滤掉（记录 D05-deepen-067）。
+- **误区 1：** 把「未切换到 monitor mode 或信道不匹配」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-067）。纠正：过滤表达式把关键握手过滤掉（记录 D05-deepen-067）。
+- **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D05-deepen-067）。纠正：snaplen 截断导致应用层字段缺失（记录 D05-deepen-067）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖过滤表达式把关键握手过滤掉，必须保留失败输出与 diff（D05-deepen-067）。纠正：抓包未开 monitor/选错接口；示波器地线过长引入噪声；大文件未裁剪导致无法复查（记录 D05-deepen-067）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1584 示例：帧长 32 B、CRC16=0xF730、RSSI -84 dBm、退避 16 s、输入约 504 token/输出约 264 token（示例单价折算 USD 0.000468） 仅作口径说明，上板需仪器与环境记录（D05-deepen-067）。纠正：未切换到 monitor mode 或信道不匹配（记录 D05-deepen-067）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-067）。纠正：过滤表达式把关键握手过滤掉（记录 D05-deepen-067）。
 
 ## 验收核对表（D05-deepen-067）
 
@@ -153,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 抓包文件可被 tshark 解析且无丢包提示（D05-deepen-067）
 - [ ] 关键握手/重连序列完整呈现（D05-deepen-067）
 - [ ] 已保存 `sudo ip link set wlan0 down && sudo iw dev wlan0 set type moni…` 的原始输出、退出码与版本/日期（2026-12-16…（D05-deepen-067）
-- [ ] 已核对 tcpdump 手册页 的适用版本/章节并标注来源（D05-deepen-067）
+- [ ] 已核对 tcpdump 手册页的适用版本/章节并标注来源（D05-deepen-067）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-deepen-067）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-deepen-067）
 
 ## 参考与互链（D05-deepen-067）
 
-- R05 基础页：[r05-067-instrument-capture-packet-capture.md](r05-067-instrument-capture-packet-capture.md)
+- 基础页：[r05-067-instrument-capture-packet-capture.md](r05-067-instrument-capture-packet-capture.md)
 - 同模块关联：[r05-deepen-056-context-pack-lwip-tcp-weaknet-stress.md](r05-deepen-056-context-pack-lwip-tcp-weaknet-stress.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -168,10 +166,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D05-deepen-067）
 
-以下来源用于「深化：Wireshark/tcpdump…」R05 口径核对（记录 D05-deepen-067），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。
+以下来源用于「深化：Wireshark/tcpdump…」 口径核对（记录 D05-deepen-067），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认（补充：见「深化：Wireshark/tcpdump 抓包与空口分析的抓包与仪器协作取证：AI 辅助调试实战——失败案例复盘」）。
 
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-067）
 - Wireshark 显示过滤器参考：[https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-067）
 - RFC 9112 HTTP/1.1：[https://www.rfc-editor.org/rfc/rfc9112.html](https://www.rfc-editor.org/rfc/rfc9112.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-067）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-067）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-067）
+
+---
+
+**上一篇**：[面向抓包分析的调试上下文打包与脱敏全流程——跨工具同任务对照](./r05-deepen-066-context-pack-packet-capture-cross-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wireshark/tcpdump 抓包与空口分析：故障注入与边界复现排错手册——弱网与并](./r05-deepen-068-fault-inject-packet-capture-weaknet-stress.md)

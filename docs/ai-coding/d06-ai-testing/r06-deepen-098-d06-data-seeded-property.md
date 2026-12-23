@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式 HAL mock、HIL 与协议测试·带种子属性数据 的 AI 生成测试审查与失败修复——阈值随意调整"
-description: "嵌入式 HAL mock、HIL 与协议测试·带种子属性数据 的测试审查与失败修复（阈值随意调整）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+title: "深化：嵌入式 HAL mock、HIL 与协议测试·带种子属性数据的 AI 生成测试审查与失败修复——阈值随意调整"
+description: "嵌入式 HAL mock、HIL 与协议测试·带种子属性数据的测试审查与失败修复（阈值随意调整）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-098-d06-data-seeded-property.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "renode --execute tests/hil.resc"
@@ -20,9 +18,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·带种子属性数据 的 AI 生成测试审查与失败修复——阈值随意调整
+# 嵌入式 HAL mock、HIL 与协议测试·带种子属性数据的 AI 生成测试审查与失败修复——阈值随意调整
 
-示例 qnou10：功率 513 mW、超时 290 ms、时钟 41 MHz、样本 16 条、电流 340 mA、频率 453 kHz。 样例 qnou10：超时 516 ms，掩码 0x86C8，校验 0x48B4，电流 900 mA，时钟 146 MHz，电压 2.0 V；主题 嵌入式 HAL mock、HIL 与协议测试·带种子属性数据 的测试审查与失败修复阈。 核对 qnou10：样本 103 份；偏移 0xC129；总线 GPIO；超时 417 ms；重试 1 轮。
+示例 qnou10：功率 513 mW、超时 290 ms、时钟 41 MHz、样本 16 条、电流 340 mA、频率 453 kHz。样例 qnou10：超时 516 ms，掩码 0x86C8，校验 0x48B4，电流 900 mA，时钟 146 MHz，电压 2.0 V；主题嵌入式 HAL mock、HIL 与协议测试·带种子属性数据的测试审查与失败修复阈。核对 qnou10：样本 103 份；偏移 0xC129；总线 GPIO；超时 417 ms；重试 1 轮。
 
 ## 适用范围与核验口径（jtxpqb）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 qnou10：掩码 0xC7A9，接口 UART，总线 GPIO，阈值 91 %，电压 3.1 V，功率 403 mW。 对照 qnou10：电流 20 mA，步长 3 KB，样本 12 份，超时 131 ms，电压 2.8 V。 对照 qnou10：超时 94 ms、接口 PWM、阈值 93 %、样本 30 条。
+验收 qnou10：掩码 0xC7A9，接口 UART，总线 GPIO，阈值 91 %，电压 3.1 V，功率 403 mW。对照 qnou10：电流 20 mA，步长 3 KB，样本 12 份，超时 131 ms，电压 2.8 V。对照 qnou10：超时 94 ms、接口 PWM、阈值 93 %、样本 30 条。
 
 ## 核心要点（8 条）（jtxpqb）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-098） |
 | `pytest -q -k seeded_property --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-098） |
 
-口径 qnou10：电压 2.4 V，功率 234 mW，掩码 0x27AB，温度 15 °C，超时 193 ms。 示例 qnou10：电压 3.5 V；样本 79 条；步长 54 KB；时钟 182 MHz；偏移 0xF08C；超时 86 ms。 基线 qnou10：总线 UART、温度 93 °C、接口 CAN、校验 0xBA74、功率 139 mW。
+口径 qnou10：电压 2.4 V，功率 234 mW，掩码 0x27AB，温度 15 °C，超时 193 ms。示例 qnou10：电压 3.5 V；样本 79 条；步长 54 KB；时钟 182 MHz；偏移 0xF08C；超时 86 ms。基线 qnou10：总线 UART、温度 93 °C、接口 CAN、校验 0xBA74、功率 139 mW。
 
 ```python
 # AI 生成测试审查与修复（带种子属性数据，问题：阈值随意调整）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-098"
 
 ## 可核验事实清单（10 条）（jtxpqb）
 
-- **事实 1：** 记录 D06-deepen-098：带种子属性数据 使用 Unity + CMock / pytest-embedded / Renode，主命令 `renode --execute tests/hil.resc`（0x0CA9 / 54 ms / 2.4 V / GPIO / E0178 / 核验日期：2026-12-17）（D06-deepen-098）
+- **事实 1：** 记录 D06-deepen-098：带种子属性数据使用 Unity + CMock / pytest-embedded / Renode，主命令 `renode --execute tests/hil.resc`（0x0CA9 / 54 ms / 2.4 V / GPIO / E0178 / 核验日期：2026-12-17）（D06-deepen-098）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「带种子属性数据」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0422 / 67 ms / 2.5 V / CAN / E0181 / 核验日期：2026-12-17）（D06-deepen-098）
 - **事实 3：** 失败模式：AI 生成测试出现「阈值随意调整」：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x04ED / 80 ms / 2.6 V / DMA / E0184 / 核验日期：2026-12-17）（D06-deepen-098）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0E1B / 93 ms / 2.7 V / SPI / E0187 / 核验日期：2026-12-17）（D06-deepen-098）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-098"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002093 / 32 MHz / 157 ms / 3.3 V / 93% / 211 KB / R06-D06 / E01078 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002093 / 32 MHz / 157 ms / 3.3 V / 93% / 211 KB / E01078 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jtxpqb）
 
-对照 qnou10：温度 36 °C；接口 PWM；频率 550 kHz；偏移 0x6F81；超时 277 ms。 验收 qnou10：校验 0xFA42；掩码 0x86C8；电流 346 mA；超时 346 ms；总线 SPI；重试 8 次。 对照 qnou10：功率 533 mW，样本 23 条，接口 PWM，偏移 0x6F81；命令 renode --execute tests/hil.resc。
+对照 qnou10：温度 36 °C；接口 PWM；频率 550 kHz；偏移 0x6F81；超时 277 ms。验收 qnou10：校验 0xFA42；掩码 0x86C8；电流 346 mA；超时 346 ms；总线 SPI；重试 8 次。对照 qnou10：功率 533 mW，样本 23 条，接口 PWM，偏移 0x6F81；命令 renode --execute tests/hil.resc。
 
-对照 qnou10：超时 292 ms，阈值 60 %，时钟 147 MHz，重试 1 轮，功率 482 mW，频率 356 kHz。 记录 qnou10：校验 0xFA42，总线 I2C，超时 450 ms，掩码 0xC0CE，重试 5 次。 复核 qnou10：偏移 0x7E65，频率 780 kHz，电流 159 mA，电压 1.9 V，接口 DMA。
+对照 qnou10：超时 292 ms，阈值 60 %，时钟 147 MHz，重试 1 轮，功率 482 mW，频率 356 kHz。记录 qnou10：校验 0xFA42，总线 I2C，超时 450 ms，掩码 0xC0CE，重试 5 次。复核 qnou10：偏移 0x7E65，频率 780 kHz，电流 159 mA，电压 1.9 V，接口 DMA。
 
-口径 qnou10：校验 0xFA42；重试 2 轮；样本 50 份；步长 59 KB；总线 CAN；超时 69 ms。 跟踪 qnou10：电压 3.6 V；阈值 67 %；频率 38 kHz；掩码 0xC0CE；时钟 50 MHz。 对照 qnou10：超时 88 ms；掩码 0x86C8；功率 273 mW；时钟 51 MHz；偏移 0xF08C。 记录 qnou10：阈值 76 %，温度 58 °C，重试 3 次，校验 0xBA74，掩码 0x92C3。 记录 qnou10：功率 741 mW；频率 485 kHz；电压 1.9 V；偏移 0x6F81；掩码 0x92C3。
+口径 qnou10：校验 0xFA42；重试 2 轮；样本 50 份；步长 59 KB；总线 CAN；超时 69 ms。跟踪 qnou10：电压 3.6 V；阈值 67 %；频率 38 kHz；掩码 0xC0CE；时钟 50 MHz。对照 qnou10：超时 88 ms；掩码 0x86C8；功率 273 mW；时钟 51 MHz；偏移 0xF08C。记录 qnou10：阈值 76 %，温度 58 °C，重试 3 次，校验 0xBA74，掩码 0x92C3。记录 qnou10：功率 741 mW；频率 485 kHz；电压 1.9 V；偏移 0x6F81；掩码 0x92C3。
 
 ## 关联阅读（jtxpqb）
 
-- R06 基础页：[r06-098-d06-data-seeded-property.md](r06-098-d06-data-seeded-property.md)
-- 同模块 R06 关联页（D06-new-051）：[r06-051-d06-property-roundtrip-codec.md](r06-051-d06-property-roundtrip-codec.md)
+- 基础页：[r06-098-d06-data-seeded-property.md](r06-098-d06-data-seeded-property.md)
+- 同模块关联页（D06-new-051）：[r06-051-d06-property-roundtrip-codec.md](r06-051-d06-property-roundtrip-codec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jtxpqb）
 
-记录 qnou10：偏移 0x7E65，接口 PWM，频率 184 kHz，温度 91 °C，样本 49 条。 跟踪 qnou10：功率 225 mW、偏移 0xC129、样本 38 组、总线 DMA、频率 248 kHz、电压 2.6 V。 口径 qnou10：电流 575 mA、超时 102 ms、阈值 77 %、接口 SPI、总线 UART、温度 82 °C。 记录 qnou10：超时 466 ms；电流 800 mA；时钟 214 MHz；校验 0xBA74；接口 CAN；总线 GPIO。 提醒 qnou10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·带种子属性数据 的测试审查与失败修」记录不符以官方最新页面为准。 核对 qnou10：记录 D06-deepen-098 的主题为「嵌入式 HAL mock、HIL 与协议测试·带种子属性数据 的测试审查与失败修」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
+记录 qnou10：偏移 0x7E65，接口 PWM，频率 184 kHz，温度 91 °C，样本 49 条。跟踪 qnou10：功率 225 mW、偏移 0xC129、样本 38 组、总线 DMA、频率 248 kHz、电压 2.6 V。口径 qnou10：电流 575 mA、超时 102 ms、阈值 77 %、接口 SPI、总线 UART、温度 82 °C。记录 qnou10：超时 466 ms；电流 800 mA；时钟 214 MHz；校验 0xBA74；接口 CAN；总线 GPIO。提醒 qnou10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·带种子属性数据的测试审查与失败修」记录不符以官方最新页面为准。核对 qnou10：记录 D06-deepen-098 的主题为「嵌入式 HAL mock、HIL 与协议测试·带种子属性数据的测试审查与失败修」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·黄金快照的 AI 生成测试审查与失败修复](./r06-deepen-097-d06-data-golden-snapshot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·临时工作区的 AI 生成测试审查与失败修复](./r06-deepen-099-d06-data-tmp-workspace.md)

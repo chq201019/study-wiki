@@ -171,13 +171,8 @@ const config: Config = {
             {type: 'docSidebar', sidebarId: 'pythonSidebar', label: 'Python'},
             {type: 'docSidebar', sidebarId: 'cSidebar', label: 'C 语言'},
             {type: 'docSidebar', sidebarId: 'cppSidebar', label: 'C++'},
-            {to: '/docs/software/rust/', label: 'Rust 教程（R01+R02+R03+R04+R05+R06+R07+R08 · 6,560 节）'},
+            {type: 'docSidebar', sidebarId: 'rustTutorialSidebar', label: 'Rust 教程专栏（1,730 节）'},
           ],
-        },
-        {
-          to: '/docs/software/rust/',
-          label: 'Rust 教程（R01+R02+R03+R04+R05+R06+R07+R08 · 6,560 节）',
-          position: 'left',
         },
         {
           type: 'dropdown',
@@ -207,13 +202,6 @@ const config: Config = {
             ...(d02QuickDoc
               ? [{type: 'doc' as const, docId: d02QuickDoc, label: 'D02 提示工程'}]
               : [{to: '/docs/ai-coding/', label: 'D02 提示工程'}]),
-            {to: '/docs/ai-coding/', label: r02AiPages ? `R02 新增（${r02AiPages} 页）` : 'R02 专题（嵌入式与硬件场景）'},
-            {to: '/docs/ai-coding/', label: r03AiPages ? `R03 新增（${r03AiPages} 页）` : 'R03 专题（通信总线与代理实战）'},
-            {to: '/docs/ai-coding/', label: r04AiPages ? `R04 新增（${r04AiPages} 页）` : 'R04 专题（模拟/电源/电机/电池）'},
-            {to: '/docs/ai-coding/', label: r05AiPages ? `R05 新增（${r05AiPages} 页）` : 'R05 专题（无线/网络/协议与 AI 调试）'},
-            {to: '/docs/ai-coding/', label: r06AiPages ? `R06 新增（${r06AiPages} 页）` : 'R06 专题（AI 辅助测试与 RTOS/并发）'},
-            {to: '/docs/ai-coding/', label: r07AiPages ? `R07 新增（${r07AiPages} 页）` : 'R07 专题（AI 辅助代码审查与存储/OTA）'},
-            {to: '/docs/ai-coding/', label: r08AiPages ? `R08 新增（${r08AiPages} 页）` : 'R08 专题（AI 辅助重构迁移与多媒体）'},
             {type: 'docSidebar', sidebarId: 'aiSidebar', label: '全部 AI 模块（D01–D20）'},
           ],
         },
@@ -226,30 +214,30 @@ const config: Config = {
             {type: 'doc', docId: 'reference/pinout', label: '引脚映射'},
             {type: 'doc', docId: 'reference/error-codes', label: '错误码速查'},
             ...(r02ReferenceDoc
-              ? [{type: 'doc' as const, docId: r02ReferenceDoc, label: 'R02 GPIO/中断/定时器速查'}]
-              : [{to: r02ReferenceRoute, label: 'R02 GPIO/中断/定时器速查'}]),
+              ? [{type: 'doc' as const, docId: r02ReferenceDoc, label: 'GPIO/中断/定时器速查'}]
+              : [{to: r02ReferenceRoute, label: 'GPIO/中断/定时器速查'}]),
             ...(r03ReferenceDoc
-              ? [{type: 'doc' as const, docId: r03ReferenceDoc, label: 'R03 通信总线 I2C/SPI/UART/CAN 速查'}]
-              : [{to: r03ReferenceRoute, label: 'R03 通信总线速查'}]),
+              ? [{type: 'doc' as const, docId: r03ReferenceDoc, label: '通信总线 I2C/SPI/UART/CAN 速查'}]
+              : [{to: r03ReferenceRoute, label: '通信总线速查'}]),
             ...(r04ReferenceDoc
-              ? [{type: 'doc' as const, docId: r04ReferenceDoc, label: 'R04 模拟/电源/电机/电池速查'}]
-              : [{to: r04ReferenceRoute, label: 'R04 模拟/电源/电机/电池速查'}]),
+              ? [{type: 'doc' as const, docId: r04ReferenceDoc, label: '模拟/电源/电机/电池速查'}]
+              : [{to: r04ReferenceRoute, label: '模拟/电源/电机/电池速查'}]),
             ...(r05ReferenceDoc
-              ? [{type: 'doc' as const, docId: r05ReferenceDoc, label: 'R05 无线/网络/协议速查'}]
-              : [{to: r05ReferenceRoute, label: 'R05 无线/网络/协议速查'}]),
+              ? [{type: 'doc' as const, docId: r05ReferenceDoc, label: '无线/网络/协议速查'}]
+              : [{to: r05ReferenceRoute, label: '无线/网络/协议速查'}]),
             ...(r06ReferenceDoc
-              ? [{type: 'doc' as const, docId: r06ReferenceDoc, label: 'R06 RTOS/并发/调度速查'}]
-              : [{to: r06ReferenceRoute, label: 'R06 RTOS/并发/调度速查'}]),
+              ? [{type: 'doc' as const, docId: r06ReferenceDoc, label: 'RTOS/并发/调度速查'}]
+              : [{to: r06ReferenceRoute, label: 'RTOS/并发/调度速查'}]),
             ...(r07ReferenceDoc
-              ? [{type: 'doc' as const, docId: r07ReferenceDoc, label: 'R07 存储/文件系统/OTA 速查'}]
-              : [{to: r07ReferenceRoute, label: 'R07 存储/文件系统/OTA 速查'}]),
+              ? [{type: 'doc' as const, docId: r07ReferenceDoc, label: '存储/文件系统/OTA 速查'}]
+              : [{to: r07ReferenceRoute, label: '存储/文件系统/OTA 速查'}]),
             ...(r08ReferenceDoc
-              ? [{type: 'doc' as const, docId: r08ReferenceDoc, label: 'R08 显示/音频/摄像头/边缘 AI 速查'}]
-              : [{to: r08ReferenceRoute, label: 'R08 显示/音频/摄像头/边缘 AI 速查'}]),
+              ? [{type: 'doc' as const, docId: r08ReferenceDoc, label: '显示/音频/摄像头/边缘 AI 速查'}]
+              : [{to: r08ReferenceRoute, label: '显示/音频/摄像头/边缘 AI 速查'}]),
             ...(platformIndexDoc
-              ? [{type: 'doc' as const, docId: platformIndexDoc, label: '多平台硬件速查表（R01+R02+R03+R04+R05+R06+R07+R08 · 26,640 张）'}]
+              ? [{type: 'doc' as const, docId: platformIndexDoc, label: '多平台硬件速查表（26,640 张）'}]
               : r01ReferenceEntry
-                ? [{type: 'doc' as const, docId: r01ReferenceEntry, label: 'R01 速查表入口'}]
+                ? [{type: 'doc' as const, docId: r01ReferenceEntry, label: '速查表入口'}]
                 : []),
             {type: 'docSidebar', sidebarId: 'referenceSidebar', label: '全部速查表'},
           ],
@@ -284,7 +272,7 @@ const config: Config = {
             {label: 'Python', to: '/docs/software/python/'},
             {label: 'C 语言', to: '/docs/software/c/'},
             {label: 'C++', to: '/docs/software/cpp/'},
-            {label: 'Rust 教程（R01+R02+R03+R04+R05+R06+R07+R08 · 6,560 节）', to: '/docs/software/rust/'},
+            {label: 'Rust 教程专栏（1,730 节）', to: '/docs/software/rust/'},
           ],
         },
         {
@@ -308,7 +296,7 @@ const config: Config = {
           title: '其他专栏',
           items: [
             {label: '其他芯片', to: '/docs/chips/'},
-            {label: 'AI 辅助开发（R01+R02+R03+R04+R05+R06+R07+R08 动态模块）', to: '/docs/ai-coding/'},
+            {label: 'AI 辅助开发', to: '/docs/ai-coding/'},
             {label: '完整教程', to: '/docs/course/'},
             {label: '快速上手', to: '/docs/quickstart/'},
           ],
@@ -319,17 +307,17 @@ const config: Config = {
             {label: '参考示例库', to: '/docs/reference/examples'},
             {label: '错误码速查', to: '/docs/reference/error-codes'},
             {label: '引脚映射', to: '/docs/reference/pinout'},
-            {label: 'R02 GPIO/中断/定时器速查', to: r02ReferenceRoute},
-            {label: 'R03 通信总线 I2C/SPI/UART/CAN 速查', to: r03ReferenceRoute},
-            {label: 'R04 模拟/电源/电机/电池速查', to: r04ReferenceRoute},
-            {label: 'R05 无线/网络/协议速查', to: r05ReferenceRoute},
-            {label: 'R06 RTOS/并发/调度速查', to: r06ReferenceRoute},
-            {label: 'R07 存储/文件系统/OTA 速查', to: r07ReferenceRoute},
-            {label: 'R08 显示/音频/摄像头/边缘 AI 速查', to: r08ReferenceRoute},
+            {label: 'GPIO/中断/定时器速查', to: r02ReferenceRoute},
+            {label: '通信总线 I2C/SPI/UART/CAN 速查', to: r03ReferenceRoute},
+            {label: '模拟/电源/电机/电池速查', to: r04ReferenceRoute},
+            {label: '无线/网络/协议速查', to: r05ReferenceRoute},
+            {label: 'RTOS/并发/调度速查', to: r06ReferenceRoute},
+            {label: '存储/文件系统/OTA 速查', to: r07ReferenceRoute},
+            {label: '显示/音频/摄像头/边缘 AI 速查', to: r08ReferenceRoute},
             ...(platformIndexDoc
-              ? [{label: '多平台硬件速查表（R01+R02+R03+R04+R05+R06+R07+R08）', to: '/docs/cheatsheets/platforms/'}]
+              ? [{label: '多平台硬件速查表', to: '/docs/cheatsheets/platforms/'}]
               : r01ReferenceEntry
-                ? [{label: 'R01 速查表入口', to: '/docs/reference/'}]
+                ? [{label: '速查表入口', to: '/docs/reference/'}]
                 : []),
           ],
         },

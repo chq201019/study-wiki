@@ -1,9 +1,8 @@
 ---
 title: "串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单"
-description: "BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单；结合 串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux ttyUSB0…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r05", "清单与模板库", "新写", "at-uart", "topic/uart"]
+description: "BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单；结合串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux ttyUSB0…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,14 +15,14 @@ sources:
 
 # 串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单
 
-「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-new-002）。 本页按 BLE 连接与 GATT 验收清单 组织：验收命令为 `btmon -w ble.btsnoop`，通过标准为「广播/连接参数达标」，核验日期 2026-12-16；算例口径 种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）。
+「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-new-002）。本页按 BLE 连接与 GATT 验收清单组织：验收命令为 `btmon -w ble.btsnoop`，通过标准为「广播/连接参数达标」，核验日期 2026-12-16；算例口径种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）。
 
 ## 场景锚点与输入事实：串口 AT 模组与 UART…（D18-new-002）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 串口 AT 模组与 UART 日志排错 · 记录 D18-new-002 |
-| 主题焦点 | BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单；结合 串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 +… · 记录 D18-new-002 |
+| 主题焦点 | BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单；结合串口 AT 模组与 UART 日志排错（ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 +… · 记录 D18-new-002 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D18-new-002 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D18-new-002 |
 | 主验证命令 | `btmon -w ble.btsnoop` · 记录 D18-new-002 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** ESP-AT 基础命令：AT（测试）、AT+GMR（版本）、AT+RST（重启）、AT+RESTORE（恢复出厂）、AT+CWMODE、AT+CWJAP、AT+CIFSR。（D18-new-002）
 - **事实 7：** AT+CWMODE=1 为 Station、2 为 SoftAP、3 为 SoftAP+Station；AT+CWJAP="ssid","password" 连接 AP。（D18-new-002）
 - **事实 8：** TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D18-new-002）
-- **事实 9：** BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D18-new-002）
+- **事实 9：** BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D18-new-002）
 - **事实 10：** 种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）（D18-new-002）
 
 ## 场景拆解与工程边界：串口 AT 模组与 UART…（D18-new-002）
 
-「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」是 D18-new-002 的核心记录：对象 串口 AT 模组与 UART 日志排错，方法 BLE 连接与 GATT 验收清单，所有数值均标注来源/测试条件，种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）。（记录 S8383-5682/1） 关键参数包括 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，寄存器/协议字段涉及 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S8383-5682/2）
+「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」是 D18-new-002 的核心记录：对象串口 AT 模组与 UART 日志排错，方法 BLE 连接与 GATT 验收清单，所有数值均标注来源/测试条件，种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）。（记录 S8383-5682/1） 关键参数包括 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，寄存器/协议字段涉及 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S8383-5682/2）
 
-具体到 D18-new-002：BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单：本页采用 串口 AT 模组与 UART 日志排错 作为落地对象，示例值均标注条件（D18-new-002）。 现场记录要点：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节；填写时附上 D18-new-002 与编号 S8383-5682。 现场核对项（D18-new-002）：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入，同时保留 S8383-5682 的原始输出。
+具体到 D18-new-002：BLE 广播/连接/MTU/GATT 读写通知/重连的验收清单：本页采用串口 AT 模组与 UART 日志排错作为落地对象，示例值均标注条件（D18-new-002）。现场记录要点：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节；填写时附上 D18-new-002 与编号 S8383-5682。现场核对项（D18-new-002）：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入，同时保留 S8383-5682 的原始输出。
 
-面向 串口 AT 模组与 UART 日志排错 的交叉验证：USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量，与 S8383-5682 对应的日志/抓包时间窗一并归档（D18-new-002）。 从风险控制角度，典型故障现象：AT+CWJAP 返回 ERROR；在 D18-new-002 中把它写成失败注入或回归用例（S8383-5682）。 本页 S8383-5682 复算样例：0xEB0F（CRC16）、111 B 载荷、-63 dBm、8 s、1703/343 token、USD 0.000922，记录于 D18-new-002。
+面向串口 AT 模组与 UART 日志排错的交叉验证：USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量，与 S8383-5682 对应的日志/抓包时间窗一并归档（D18-new-002）。从风险控制角度，典型故障现象：AT+CWJAP 返回 ERROR；在 D18-new-002 中把它写成失败注入或回归用例（S8383-5682）。本页 S8383-5682 复算样例：0xEB0F（CRC16）、111 B 载荷、-63 dBm、8 s、1703/343 token、USD 0.000922，记录于 D18-new-002。
 
 执行顺序采用单变量：先记录基线 `btmon -w ble.btsnoop`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录（补充：见「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」）。（记录 S8383-5682/3） 本页 D18-new-002 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8383-5682/4）
 
-本页证据要求写明：日志样例：AT+CWMODE=1 OK，并据此记录 S8383-5682。 面向 串口 AT 模组与 UART 日志排错，日志样例：AT+CIPSEND=5 OK > hello SEND OK；若偏差超阈值，按 D18-new-002 的步骤回退（S8383-5682）。 检查 D18-new-002 时不要漏掉：长包/MTU 23 未覆盖；把它对应到编号 S8383-5682 的命令输出。 编号 S8383-5682（D18-new-002）的算例条件：CRC16=0xEB0F，帧长 111 B，信号 -63 dBm，重试退避 8 s，预算 1703+343 token（USD 0.000922）。
+本页证据要求写明：日志样例：AT+CWMODE=1 OK，并据此记录 S8383-5682。面向串口 AT 模组与 UART 日志排错，日志样例：AT+CIPSEND=5 OK > hello SEND OK；若偏差超阈值，按 D18-new-002 的步骤回退（S8383-5682）。检查 D18-new-002 时不要漏掉：长包/MTU 23 未覆盖；把它对应到编号 S8383-5682 的命令输出。编号 S8383-5682（D18-new-002）的算例条件：CRC16=0xEB0F，帧长 111 B，信号 -63 dBm，重试退避 8 s，预算 1703+343 token（USD 0.000922）。
 
-「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」（D18-new-002）不假设读者记住手册细节，先把 串口 AT 模组与 UART 日志排错 的寄存器/协议字段与 BLE 连接与 GATT 验收清单 的观测点放到同一证据目录。（记录 S8383-5682/5） 本页 D18-new-002 的种子算例（S8383-5682）：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（USD 0.000922）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」）。（记录 S8383-5682/6）
+「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」（D18-new-002）不假设读者记住手册细节，先把串口 AT 模组与 UART 日志排错的寄存器/协议字段与 BLE 连接与 GATT 验收清单的观测点放到同一证据目录。（记录 S8383-5682/5） 本页 D18-new-002 的种子算例（S8383-5682）：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（USD 0.000922）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」）。（记录 S8383-5682/6）
 
-本页证据要求写明：GATT 读写与错误码正确，并据此记录 S8383-5682。 在执行记录中补充：覆盖：广播间隔与数据 ≤31 B、连接参数、MTU 协商、服务/特性读写、CCCD 通知、断开重连、越界错误码。（D18-new-002），并由 D18-new-002 的验收清单核对（S8383-5682）。 将 每条记录 btmon/日志证据与判定阈值。（D18-new-002） 列为 D18-new-002 的必填证据（编号 S8383-5682）。
+本页证据要求写明：GATT 读写与错误码正确，并据此记录 S8383-5682。在执行记录中补充：覆盖：广播间隔与数据 ≤31 B、连接参数、MTU 协商、服务/特性读写、CCCD 通知、断开重连、越界错误码。（D18-new-002），并由 D18-new-002 的验收清单核对（S8383-5682）。将每条记录 btmon/日志证据与判定阈值。（D18-new-002） 列为 D18-new-002 的必填证据（编号 S8383-5682）。
 
 ## 实践要点速览（8 条）（D18-new-002）
 
-1. **范围与完成定义。** 处理「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」时先固定完成定义：以 `btmon -w ble.btsnoop` 复跑并满足「广播/连接参数达标」，改动范围限定在 串口 AT 模组与 UART 日志排错，不顺手修改无关模块。 记录 D18-new-002：对象 串口 AT 模组与 UART 日志排错，方法 BLE 连接与 GATT 验收清单，验收命令 `btmon -w ble.btsnoop`。
-2. **输入证据与上下文。** 把 ESP-AT 文档 的适用版本、章节与本地 `btmon -w ble.btsnoop` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 checklist-ble-connect，来源锚点 ESP-AT 文档，算例/预算 种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）。
-3. **事实参数与口径。** 引用官方来源 ESP-AT 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D18-new-002：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D18-new-002：先执行 `btmon -w ble.btsnoop` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 广播/连接参数达标 与异常路径；保留 `btmon -w ble.btsnoop` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D18-new-002）：广播/连接参数达标；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D18-new-002）：未测 CCCD 未使能场景；次级风险 长包/MTU 23 未覆盖。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D18-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D18-new-002）：下次重跑 `btmon -w ble.btsnoop`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」时先固定完成定义：以 `btmon -w ble.btsnoop` 复跑并满足「广播/连接参数达标」，改动范围限定在串口 AT 模组与 UART 日志排错，不顺手修改无关模块。记录 D18-new-002：对象串口 AT 模组与 UART 日志排错，方法 BLE 连接与 GATT 验收清单，验收命令 `btmon -w ble.btsnoop`。
+2. **输入证据与上下文。** 把 ESP-AT 文档的适用版本、章节与本地 `btmon -w ble.btsnoop` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 checklist-ble-connect，来源锚点 ESP-AT 文档，算例/预算种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922）。
+3. **事实参数与口径。** 引用官方来源 ESP-AT 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D18-new-002：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D18-new-002：先执行 `btmon -w ble.btsnoop` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖广播/连接参数达标与异常路径；保留 `btmon -w ble.btsnoop` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D18-new-002）：广播/连接参数达标；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D18-new-002）：未测 CCCD 未使能场景；次级风险长包/MTU 23 未覆盖。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D18-new-002）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D18-new-002）：下次重跑 `btmon -w ble.btsnoop`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D18-new-002）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 BLE 连接与 GATT 验收清单 的路径改写后执行，输出与版本需保存到证据目录（记录 D18-new-002）（补充：见「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」）。
+以下命令按串口 AT 模组与 UART 日志排错与 BLE 连接与 GATT 验收清单的路径改写后执行，输出与版本需保存到证据目录（记录 D18-new-002）（补充：见「串口 AT 模组与 UART 日志排错场景下的BLE 连接与 GATT 验收清单」）。
 
 ```bash
 btmon -w ble.btsnoop
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D18-new-002）
 
-- **误区 1：** 把「未测 CCCD 未使能场景」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-new-002）。 纠正：长包/MTU 23 未覆盖（记录 D18-new-002）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D18-new-002）。 纠正：断开后不重广播（记录 D18-new-002）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 长包/MTU 23 未覆盖，必须保留失败输出与 diff（D18-new-002）。 纠正：ATT 错误码与预期不符（记录 D18-new-002）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922） 仅作口径说明，上板需仪器与环境记录（D18-new-002）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D18-new-002）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-new-002）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D18-new-002）。
+- **误区 1：** 把「未测 CCCD 未使能场景」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-new-002）。纠正：长包/MTU 23 未覆盖（记录 D18-new-002）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D18-new-002）。纠正：断开后不重广播（记录 D18-new-002）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖长包/MTU 23 未覆盖，必须保留失败输出与 diff（D18-new-002）。纠正：ATT 错误码与预期不符（记录 D18-new-002）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8383 示例：帧长 111 B、CRC16=0xEB0F、RSSI -63 dBm、退避 8 s、输入约 1703 token/输出约 343 token（示例单价折算 USD 0.000922） 仅作口径说明，上板需仪器与环境记录（D18-new-002）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D18-new-002）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-new-002）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D18-new-002）。
 
 ## 放行检查（D18-new-002）
 
@@ -157,14 +156,13 @@ git diff --stat && git diff --check
 - [ ] 上电 2 s 内 AT 返回 OK（D18-new-002）
 - [ ] AT+GMR 返回版本信息（D18-new-002）
 - [ ] 已保存 `btmon -w ble.btsnoop` 的原始输出、退出码与版本/日期（2026-12-16）（D18-new-002）
-- [ ] 已核对 ESP-AT 文档 的适用版本/章节并标注来源（D18-new-002）
+- [ ] 已核对 ESP-AT 文档的适用版本/章节并标注来源（D18-new-002）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D18-new-002）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D18-new-002）
 
 ## 参考与互链（D18-new-002）
 
-- R05 配套深化页：[r05-deepen-002-checklist-ble-connect-cross-tool.md](r05-deepen-002-checklist-ble-connect-cross-tool.md)
-- R05 原位补强原页：[r01-008-security-license-checklist.md](r01-008-security-license-checklist.md)
+- 配套深化页：[r05-deepen-002-checklist-ble-connect-cross-tool.md](r05-deepen-002-checklist-ble-connect-cross-tool.md)
 - 同模块关联：[r05-003-checklist-mqtt-tls.md](r05-003-checklist-mqtt-tls.md)
 - 跨模块阅读 D01：[r05-001-tool-01-egress-offline.md](../d01-overview-tools/r05-001-tool-01-egress-offline.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D18-new-002）
 
-以下来源用于「串口 AT 模组与 UART 日志排错场景下的BLE 连接与…」R05 口径核对（记录 D18-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「串口 AT 模组与 UART 日志排错场景下的BLE 连接与…」 口径核对（记录 D18-new-002），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-002）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-002）
 - ESP-IDF GPIO 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-002）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-002）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-new-002）
+
+---
+
+**上一篇**：[Wi-Fi 配网验收清单：抓包分析实战](./r05-001-checklist-wifi-provision.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT/TLS 联网验收清单——面向Wi-Fi 配网的操作与验收](./r05-003-checklist-mqtt-tls.md)

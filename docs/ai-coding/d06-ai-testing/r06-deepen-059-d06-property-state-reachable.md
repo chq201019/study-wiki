@@ -1,12 +1,10 @@
 ---
-title: "深化：属性测试与不变量·状态可达性 的 AI 生成测试审查与失败修复——状态机未建模"
-description: "属性测试与不变量·状态可达性 的测试审查与失败修复（状态机未建模）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "property", "review", "failure-fix"]
+title: "深化：属性测试与不变量·状态可达性的 AI 生成测试审查与失败修复——状态机未建模"
+description: "属性测试与不变量·状态可达性的测试审查与失败修复（状态机未建模）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-059-d06-property-state-reachable.md"
 test_framework: "Hypothesis 6.x / fast-check / proptest"
 test_command: "cargo test property_"
@@ -20,9 +18,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：属性测试与不变量·状态可达性 的 AI 生成测试审查与失败修复——状态机未建模
+# 属性测试与不变量·状态可达性的 AI 生成测试审查与失败修复——状态机未建模
 
-示例 mybm58：频率 230 kHz、样本 31 份、掩码 0x1A45、总线 UART。 对照 mybm58：样本 44 份，电流 798 mA，校验 0xA133，阈值 81 %，步长 52 B，电压 3.0 V；主题 属性测试与不变量·状态可达性 的测试审查与失败修复状态机未建模。 基线 mybm58：电流 316 mA；总线 I2C；样本 33 条；阈值 66 %。
+示例 mybm58：频率 230 kHz、样本 31 份、掩码 0x1A45、总线 UART。对照 mybm58：样本 44 份，电流 798 mA，校验 0xA133，阈值 81 %，步长 52 B，电压 3.0 V；主题属性测试与不变量·状态可达性的测试审查与失败修复状态机未建模。基线 mybm58：电流 316 mA；总线 I2C；样本 33 条；阈值 66 %。
 
 ## 适用范围与核验口径（ondgnk）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 mybm58：校验 0x9EAE；接口 DMA；样本 29 组；频率 792 kHz；功率 628 mW。 示例 mybm58：阈值 81 %；总线 GPIO；电压 1.8 V；超时 273 ms；偏移 0x0E36；功率 833 mW。 配置 mybm58：重试 3 次；总线 ADC；校验 0xA133；频率 797 kHz。
+口径 mybm58：校验 0x9EAE；接口 DMA；样本 29 组；频率 792 kHz；功率 628 mW。示例 mybm58：阈值 81 %；总线 GPIO；电压 1.8 V；超时 273 ms；偏移 0x0E36；功率 833 mW。配置 mybm58：重试 3 次；总线 ADC；校验 0xA133；频率 797 kHz。
 
 ## 核心要点（8 条）（ondgnk）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-059） |
 | `pytest -q -k state_reachable --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-059） |
 
-样例 mybm58：接口 CAN、阈值 73 %、偏移 0xA3C0、电压 2.1 V、步长 58 KB、电流 328 mA。 配置 mybm58：重试 2 轮，步长 58 B，接口 PWM，时钟 38 MHz，样本 19 组。 验收 mybm58：校验 0x9EAE；时钟 169 MHz；总线 CAN；超时 230 ms。
+样例 mybm58：接口 CAN、阈值 73 %、偏移 0xA3C0、电压 2.1 V、步长 58 KB、电流 328 mA。配置 mybm58：重试 2 轮，步长 58 B，接口 PWM，时钟 38 MHz，样本 19 组。验收 mybm58：校验 0x9EAE；时钟 169 MHz；总线 CAN；超时 230 ms。
 
 ```python
 # AI 生成测试审查与修复（状态可达性，问题：状态机未建模）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-059"
 
 ## 可核验事实清单（10 条）（ondgnk）
 
-- **事实 1：** 记录 D06-deepen-059：状态可达性 使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x0560 / 162 ms / 3.1 V / PWM / E0131 / 核验日期：2026-12-17）（D06-deepen-059）
+- **事实 1：** 记录 D06-deepen-059：状态可达性使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x0560 / 162 ms / 3.1 V / PWM / E0131 / 核验日期：2026-12-17）（D06-deepen-059）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「状态可达性」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BD9 / 175 ms / 3.2 V / PWM / E0134 / 核验日期：2026-12-17）（D06-deepen-059）
 - **事实 3：** 失败模式：AI 生成测试出现「状态机未建模」：随机种子未固定且失败用例不可复现（0x0768 / 188 ms / 3.3 V / UART / E0137 / 核验日期：2026-12-17）（D06-deepen-059）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x04AD / 201 ms / 3.4 V / UART / E0140 / 核验日期：2026-12-17）（D06-deepen-059）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-059"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070AB / 72 MHz / 181 ms / 3.4 V / 81% / 235 KB / R06-D06 / E0576 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070AB / 72 MHz / 181 ms / 3.4 V / 81% / 235 KB / E0576 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ondgnk）
 
-复核 mybm58：总线 UART；时钟 115 MHz；掩码 0x1A45；样本 103 份；超时 361 ms。 核对 mybm58：电流 735 mA，偏移 0x4AF9，掩码 0x1A45，电压 3.0 V，步长 2 B，重试 8 次。 复核 mybm58：功率 722 mW，电压 2.8 V，温度 72 °C，总线 UART，时钟 126 MHz，掩码 0x94D9；命令 cargo test property_。
+复核 mybm58：总线 UART；时钟 115 MHz；掩码 0x1A45；样本 103 份；超时 361 ms。核对 mybm58：电流 735 mA，偏移 0x4AF9，掩码 0x1A45，电压 3.0 V，步长 2 B，重试 8 次。复核 mybm58：功率 722 mW，电压 2.8 V，温度 72 °C，总线 UART，时钟 126 MHz，掩码 0x94D9；命令 cargo test property_。
 
-核对 mybm58：接口 ADC，时钟 118 MHz，阈值 80 %，频率 392 kHz，样本 77 份。 验收 mybm58：超时 534 ms；掩码 0x94E1；接口 UART；样本 104 组；电压 2.6 V。 对照 mybm58：功率 840 mW；偏移 0x4AF9；样本 29 份；总线 CAN。
+核对 mybm58：接口 ADC，时钟 118 MHz，阈值 80 %，频率 392 kHz，样本 77 份。验收 mybm58：超时 534 ms；掩码 0x94E1；接口 UART；样本 104 组；电压 2.6 V。对照 mybm58：功率 840 mW；偏移 0x4AF9；样本 29 份；总线 CAN。
 
-核对 mybm58：阈值 86 %，样本 84 组，频率 568 kHz，掩码 0xF966，超时 136 ms，总线 UART。 归档 mybm58：功率 816 mW，时钟 24 MHz，偏移 0xA3C0，步长 59 B，校验 0x4974，总线 DMA。 归档 mybm58：温度 50 °C；时钟 98 MHz；重试 8 次；电流 407 mA。 记录 mybm58：超时 397 ms、接口 PWM、频率 772 kHz、样本 74 份、校验 0x4974。 配置 mybm58：超时 383 ms、总线 DMA、步长 35 B、偏移 0xB57C。
+核对 mybm58：阈值 86 %，样本 84 组，频率 568 kHz，掩码 0xF966，超时 136 ms，总线 UART。归档 mybm58：功率 816 mW，时钟 24 MHz，偏移 0xA3C0，步长 59 B，校验 0x4974，总线 DMA。归档 mybm58：温度 50 °C；时钟 98 MHz；重试 8 次；电流 407 mA。记录 mybm58：超时 397 ms、接口 PWM、频率 772 kHz、样本 74 份、校验 0x4974。配置 mybm58：超时 383 ms、总线 DMA、步长 35 B、偏移 0xB57C。
 
 ## 关联阅读（ondgnk）
 
-- R06 基础页：[r06-059-d06-property-state-reachable.md](r06-059-d06-property-state-reachable.md)
-- 同模块 R06 关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
+- 基础页：[r06-059-d06-property-state-reachable.md](r06-059-d06-property-state-reachable.md)
+- 同模块关联页（D06-new-080）：[r06-080-d06-coverage-recovery-path.md](r06-080-d06-coverage-recovery-path.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ondgnk）
 
-跟踪 mybm58：电压 2.9 V、接口 ADC、总线 SPI、重试 4 次。 核对 mybm58：偏移 0x7092；样本 111 条；校验 0xA133；总线 DMA；功率 116 mW。 核对 mybm58：步长 24 B；样本 15 份；超时 125 ms；掩码 0xF966。 对照 mybm58：频率 713 kHz；超时 168 ms；总线 I2C；步长 55 KB；重试 3 轮。 提醒 mybm58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·状态可达性 的测试审查与失败修复状态机未建模」记录不符以官方最新页面为准。 核对 mybm58：记录 D06-deepen-059 的主题为「属性测试与不变量·状态可达性 的测试审查与失败修复状态机未建模」，命令 cargo test property_ 的退出码与原始输出需一并归档。
+跟踪 mybm58：电压 2.9 V、接口 ADC、总线 SPI、重试 4 次。核对 mybm58：偏移 0x7092；样本 111 条；校验 0xA133；总线 DMA；功率 116 mW。核对 mybm58：步长 24 B；样本 15 份；超时 125 ms；掩码 0xF966。对照 mybm58：频率 713 kHz；超时 168 ms；总线 I2C；步长 55 KB；重试 3 轮。提醒 mybm58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量·状态可达性的测试审查与失败修复状态机未建模」记录不符以官方最新页面为准。核对 mybm58：记录 D06-deepen-059 的主题为「属性测试与不变量·状态可达性的测试审查与失败修复状态机未建模」，命令 cargo test property_ 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量·单调时钟的 AI 生成测试审查与失败修复——只测纯函数](./r06-deepen-058-d06-property-monotonic-clock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量·无别名副作用的 AI 生成测试审查与失败修复——随机测试不稳定](./r06-deepen-060-d06-property-no-aliasing.md)

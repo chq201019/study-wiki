@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：嵌入式与 HIL 台架 的假设迭代与二分"
-description: "嵌入式与 HIL 台架 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "embedded-hil", "hypothesis-bisect"]
+title: " 调试：嵌入式与 HIL 台架的假设迭代与二分"
+description: "嵌入式与 HIL 台架 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "embedded-hil", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：嵌入式与 HIL 台架 的假设迭代与二分
+# 调试：嵌入式与 HIL 台架的假设迭代与二分
 
-标注 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核 性能基线：端口 /dev/ttyUSB1，重试 7 次，且并发 27 任务，且电压 26.1 V；并总线 GPIO，地址 0x400155E4；误差 175 %。 示例 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：保护率 74 %；端口 /dev/ttyUSB1；并轮次 6 次 / 覆盖率 92 % / 版本 v1.3.2，且掩码 0xCE9C；行号 334 L。 针对「嵌入式与 HIL 台架 · 假设迭代与二分」的错误路径，落地 tyzg10 给出字段 总线 UART；频率 164 kHz；并偏移 0x085C、漏报率 0 %，长度 2444 byte；并阈值 72 %；用例 24 条。
+标注 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核性能基线：端口 /dev/ttyUSB1，重试 7 次，且并发 27 任务，且电压 26.1 V；并总线 GPIO，地址 0x400155E4；误差 175 %。示例 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：保护率 74 %；端口 /dev/ttyUSB1；并覆盖率 92 % / 版本 v1.3.2，且掩码 0xCE9C；行号 334 L。针对「嵌入式与 HIL 台架 · 假设迭代与二分」的错误路径，落地 tyzg10 给出字段总线 UART；频率 164 kHz；并偏移 0x085C、漏报率 0 %，长度 2444 byte；并阈值 72 %；用例 24 条。
 
 ## 适用范围与核验口径（tyzg10）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：依赖 26 项；并轮次 9 次；并掩码 0x9FDA / 覆盖率 90 % | 电流 9 mA。 围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的 失败注入 与 回滚步骤，核对 tyzg10 记录 队列 59 项 / 用例 51 个，且误差 200 ppm、步长 21 KB / 端口 /dev/ttyUSB1；并种子 77686，版本 v9.4.1。 围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的 输出格式 与 错误路径，抽查 tyzg10 记录 并发 16 任务 / 误报率 8 %；阈值 89 %，保护率 98 %，占比 91 % | 掩码 0x89D8。
+验收 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：依赖 26 项；并；并掩码 0x9FDA / 覆盖率 90 % | 电流 9 mA。围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的失败注入与回滚步骤，核对 tyzg10 记录队列 59 项 / 用例 51 个，且误差 200 ppm、步长 21 KB / 端口 /dev/ttyUSB1；并种子 77686，版本 v9.4.1。围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的输出格式与错误路径，抽查 tyzg10 记录并发 16 任务 / 误报率 8 %；阈值 89 %，保护率 98 %，占比 91 % | 掩码 0x89D8。
 
 ## 核心要点（8 条）（tyzg10）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N023） |
 | `pytest -q -k embedded_hil_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N023） |
 
-针对「嵌入式与 HIL 台架 · 假设迭代与二分」的输入边界，口径 tyzg10 给出字段 用例 18 个；并重试 6 次 | 队列 31 条 / 掩码 0xFE14，且种子 94277。 针对「嵌入式与 HIL 台架 · 假设迭代与二分」的依赖版本，拆解 tyzg10 给出字段 漏报率 5 %；频率 8 kHz，重试 5 次；并覆盖率 97 %，样本 159 份 | 版本 v6.1.2、步长 67 B；接口 UART。 审查 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核 回滚步骤：掩码 0xD7F8，阈值 86 % / 版本 v6.9.5 / 队列 49 条 | 超时 864 ms | 样本 98 批；漏报率 4 %。
+针对「嵌入式与 HIL 台架 · 假设迭代与二分」的输入边界，口径 tyzg10 给出字段用例 18 个；并重试 6 次 | 队列 31 条 / 掩码 0xFE14，且种子 94277。针对「嵌入式与 HIL 台架 · 假设迭代与二分」的依赖版本，拆解 tyzg10 给出字段漏报率 5 %；频率 8 kHz，重试 5 次；并覆盖率 97 %，样本 159 份 | 版本 v6.1.2、步长 67 B；接口 UART。审查 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核回滚步骤：掩码 0xD7F8，阈值 86 % / 版本 v6.9.5 / 队列 49 条 | 超时 864 ms | 样本 98 批；漏报率 4 %。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C067 / 112 MHz / 113 ms / 3.1 V / 71% / 167 KB / R07-D05 / E0951 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C067 / 112 MHz / 113 ms / 3.1 V / 71% / 167 KB / E0951 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tyzg10）
 
-按 D05-N023 口径，归档 tyzg10 对「嵌入式与 HIL 台架 · 假设迭代与二分」给出 种子 84868 | 阈值 61 %、缓冲 250 byte、耗时 63 ms，漏报率 9 %；并电压 22.7 V；补充项 回滚步骤。 按 D05-N023 口径，回归 tyzg10 对「嵌入式与 HIL 台架 · 假设迭代与二分」给出 频率 221 kHz，且校验 0x77EC；并端口 /dev/ttyUSB1，功率 135 mW / 深度 10 层；并重试 4 次；补充项 资源释放路径。 提醒 tyzg10：本页「嵌入式与 HIL 台架 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N023 记录不符，以官方最新页面为准并登记差异。
+按 D05-N023 口径，归档 tyzg10 对「嵌入式与 HIL 台架 · 假设迭代与二分」给出种子 84868 | 阈值 61 %、缓冲 250 byte、耗时 63 ms，漏报率 9 %；并电压 22.7 V；补充项回滚步骤。按 D05-N023 口径，回归 tyzg10 对「嵌入式与 HIL 台架 · 假设迭代与二分」给出频率 221 kHz，且校验 0x77EC；并端口 /dev/ttyUSB1，功率 135 mW / 深度 10 层；并重试 4 次；补充项资源释放路径。提醒 tyzg10：本页「嵌入式与 HIL 台架 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N023 记录不符，以官方最新页面为准并登记差异。
 
-回归 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核 权限审计：用例 22 个；误差 112 %，依赖 30 个 | 阈值 56 %；长度 2993 byte；掩码 0x88FB | 缓冲 3 byte；电压 30.8 V。 对照 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核 证据归档：地址 0x4001C1FE，漏报率 5 %；并发 3 任务；占比 42 %；并功率 775 mW；校验 0xE989 | 阈值 58 %。 对照 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：行号 821 L / 电压 22.4 V | 占比 86 %、超时 440 ms，且端口 /dev/ttyACM0、地址 0x400B5F89，覆盖率 83 %。
+回归 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核权限审计：用例 22 个；误差 112 %，依赖 30 个 | 阈值 56 %；长度 2993 byte；掩码 0x88FB | 缓冲 3 byte；电压 30.8 V。对照 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核证据归档：地址 0x4001C1FE，漏报率 5 %；并发 3 任务；占比 42 %；并功率 775 mW；校验 0xE989 | 阈值 58 %。对照 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：行号 821 L / 电压 22.4 V | 占比 86 %、超时 440 ms，且端口 /dev/ttyACM0、地址 0x400B5F89，覆盖率 83 %。
 
-采样 tyzg10 检查「嵌入式与 HIL 台架 · 假设迭代与二分」的 人工裁决 时记录：深度 5 层，队列 57 条；缓冲 244 byte；接口 I2C，版本 v5.0.2；并用例 5 个；并重试 4 次；关联命令 pytest -q -x --tb=short。 校准 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：功率 620 mW | 温度 14 °C，覆盖率 95 % / 校验 0xC2DE，占比 18 %；并掩码 0xAFD8，误报率 6 %，行号 126 L。 围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的 最小复现 与 权限范围，配置 tyzg10 记录 掩码 0x8DEC | 版本 v4.0.4，重试 6 次；超时 275 ms；并依赖 10 个；接口 SPI；用例 25 个 / 队列 23 条。 复核 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核 证据归档：电压 3.1 V，且样本 206 批 | 端口 :3000，功率 377 mW；掩码 0xCE95，依赖 39 项。
+采样 tyzg10 检查「嵌入式与 HIL 台架 · 假设迭代与二分」的人工裁决时记录：深度 5 层，队列 57 条；缓冲 244 byte；接口 I2C，版本 v5.0.2；并用例 5 个；并重试 4 次；关联命令 pytest -q -x --tb=short。校准 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：功率 620 mW | 温度 14 °C，覆盖率 95 % / 校验 0xC2DE，占比 18 %；并掩码 0xAFD8，误报率 6 %，行号 126 L。围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的最小复现与权限范围，配置 tyzg10 记录掩码 0x8DEC | 版本 v4.0.4，重试 6 次；超时 275 ms；并依赖 10 个；接口 SPI；用例 25 个 / 队列 23 条。复核 tyzg10 在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核证据归档：电压 3.1 V，且样本 206 批 | 端口 :3000，功率 377 mW；掩码 0xCE95，依赖 39 项。
 
 ## 关联阅读（tyzg10）
 
-- R07 配套深化页：[r07-deepen-023-embedded-hil-hypothesis-bisect.md](r07-deepen-023-embedded-hil-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
+- 配套深化页：[r07-deepen-023-embedded-hil-hypothesis-bisect.md](r07-deepen-023-embedded-hil-hypothesis-bisect.md)
+- 同模块关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tyzg10）
 
-围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的 版本核验 与 依赖版本，验收 tyzg10 记录 误差 147 ppm，长度 1788 KB，接口 GPIO | 耗时 337 ms，且种子 24896，版本 v8.0.0。 围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的 人工裁决 与 资源释放路径，标注 tyzg10 记录 电流 269 mA，覆盖率 96 % / 漏报率 2 %，且种子 85101；行号 158 L；并缓冲 62 byte，长度 756 byte；版本 v3.4.1。 落地 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：覆盖率 66 %、频率 78 kHz；长度 2852 byte；行号 801 L，队列 52 条。 围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的 性能基线 与 证据归档，对照 tyzg10 记录 用例 13 个；种子 46795；保护率 75 % | 温度 92 °C；并偏移 0x01D9，深度 2 级 | 行号 424 L，电压 14.9 V。
+围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的版本核验与依赖版本，验收 tyzg10 记录误差 147 ppm，长度 1788 KB，接口 GPIO | 耗时 337 ms，且种子 24896，版本 v8.0.0。围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的人工裁决与资源释放路径，标注 tyzg10 记录电流 269 mA，覆盖率 96 % / 漏报率 2 %，且种子 85101；行号 158 L；并缓冲 62 byte，长度 756 byte；版本 v3.4.1。落地 tyzg10（D05-N023）在「嵌入式与 HIL 台架 · 假设迭代与二分」主题下复核：覆盖率 66 %、频率 78 kHz；长度 2852 byte；行号 801 L，队列 52 条。围绕「嵌入式与 HIL 台架 · 假设迭代与二分」的性能基线与证据归档，对照 tyzg10 记录用例 13 个；种子 46795；保护率 75 % | 温度 92 °C；并偏移 0x01D9，深度 2 级 | 行号 424 L，电压 14.9 V。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：嵌入式与 HIL 台架的日志切片](./r07-022-embedded-hil-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：嵌入式与 HIL 台架的调试上下文打包](./r07-024-embedded-hil-context-pack.md)

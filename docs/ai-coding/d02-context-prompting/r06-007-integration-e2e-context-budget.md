@@ -1,9 +1,8 @@
 ---
-title: "提示工程：集成/E2E 测试 的上下文预算与分层"
-description: "集成/E2E 测试 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "integration-e2e", "context-budget"]
+title: "提示工程：集成/E2E 测试的上下文预算与分层"
+description: "集成/E2E 测试 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：集成/E2E 测试 的上下文预算与分层
+# 提示工程：集成/E2E 测试的上下文预算与分层
 
-复核 fqcw38：功率 246 mW、掩码 0xE187、电流 280 mA、阈值 75 %。 核对 fqcw38：功率 456 mW；接口 PWM；校验 0x903A；温度 90 °C；频率 561 kHz；主题 集成/E2E 测试 · 上下文预算与分层。 口径 fqcw38：样本 51 组；掩码 0xE187；时钟 206 MHz；功率 760 mW；频率 95 kHz；温度 87 °C。
+复核 fqcw38：功率 246 mW、掩码 0xE187、电流 280 mA、阈值 75 %。核对 fqcw38：功率 456 mW；接口 PWM；校验 0x903A；温度 90 °C；频率 561 kHz；主题集成/E2E 测试 · 上下文预算与分层。口径 fqcw38：样本 51 组；掩码 0xE187；时钟 206 MHz；功率 760 mW；频率 95 kHz；温度 87 °C。
 
 ## 适用范围与核验口径（sbclfp）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 fqcw38：掩码 0x3728；偏移 0xB28B；阈值 84 %；电流 229 mA；步长 61 KB；频率 389 kHz。 核对 fqcw38：校验 0x4383；重试 4 轮；电流 604 mA；接口 DMA。 口径 fqcw38：电压 3.3 V；接口 UART；电流 36 mA；校验 0x7828。
+示例 fqcw38：掩码 0x3728；偏移 0xB28B；阈值 84 %；电流 229 mA；步长 61 KB；频率 389 kHz。核对 fqcw38：校验 0x4383；重试 4 轮；电流 604 mA；接口 DMA。口径 fqcw38：电压 3.3 V；接口 UART；电流 36 mA；校验 0x7828。
 
 ## 核心要点（8 条）（sbclfp）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-007） |
 | `promptfoo eval -c eval_integration-e2e-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-007） |
 
-记录 fqcw38：频率 701 kHz，掩码 0xE187，校验 0x903A，温度 94 °C。 示例 fqcw38：接口 PWM、偏移 0xB28B、功率 239 mW、电压 2.6 V、超时 549 ms、掩码 0xE923。 记录 fqcw38：电压 2.5 V；时钟 175 MHz；掩码 0x53FA；重试 2 轮；步长 57 KB。
+记录 fqcw38：频率 701 kHz，掩码 0xE187，校验 0x903A，温度 94 °C。示例 fqcw38：接口 PWM、偏移 0xB28B、功率 239 mW、电压 2.6 V、超时 549 ms、掩码 0xE923。记录 fqcw38：电压 2.5 V；时钟 175 MHz；掩码 0x53FA；重试 2 轮；步长 57 KB。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · 上下文预算与分层（D02-new-007）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003039 / 40 MHz / 67 ms / 3.4 V / 62% / 121 KB / R06-D02 / E0452 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003039 / 40 MHz / 67 ms / 3.4 V / 62% / 121 KB / E0452 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sbclfp）
 
-样例 fqcw38：掩码 0x3728、阈值 56 %、时钟 88 MHz、步长 58 KB、温度 55 °C。 核对 fqcw38：接口 CAN；掩码 0xE187；功率 277 mW；重试 1 次。 基线 fqcw38：总线 CAN；电压 3.4 V；步长 62 KB；阈值 69 %；重试 7 轮；样本 31 条；命令 promptfoo eval -c promptfooconfig.yaml。
+样例 fqcw38：掩码 0x3728、阈值 56 %、时钟 88 MHz、步长 58 KB、温度 55 °C。核对 fqcw38：接口 CAN；掩码 0xE187；功率 277 mW；重试 1 次。基线 fqcw38：总线 CAN；电压 3.4 V；步长 62 KB；阈值 69 %；重试 7 轮；样本 31 条；命令 promptfoo eval -c promptfooconfig.yaml。
 
-跟踪 fqcw38：步长 23 B、频率 422 kHz、电压 3.4 V、偏移 0x501B、总线 ADC。 基线 fqcw38：频率 385 kHz，电流 824 mA，样本 39 份，温度 21 °C，电压 2.5 V，超时 595 ms。 跟踪 fqcw38：偏移 0x022B，阈值 79 %，掩码 0x53FA，超时 589 ms。
+跟踪 fqcw38：步长 23 B、频率 422 kHz、电压 3.4 V、偏移 0x501B、总线 ADC。基线 fqcw38：频率 385 kHz，电流 824 mA，样本 39 份，温度 21 °C，电压 2.5 V，超时 595 ms。跟踪 fqcw38：偏移 0x022B，阈值 79 %，掩码 0x53FA，超时 589 ms。
 
-归档 fqcw38：阈值 71 %，时钟 191 MHz，接口 DMA，偏移 0x501B，电压 2.5 V，校验 0x3C12。 核对 fqcw38：频率 788 kHz，时钟 54 MHz，电流 108 mA，电压 2.1 V，校验 0x485C，接口 GPIO。 核对 fqcw38：接口 UART，校验 0x2F2D，掩码 0x53FA，重试 4 次，总线 DMA。 示例 fqcw38：功率 760 mW，校验 0x2F2D，阈值 62 %，超时 433 ms，温度 27 °C，接口 CAN。 口径 fqcw38：电流 799 mA；偏移 0xB28B；温度 54 °C；步长 63 B；总线 PWM；功率 548 mW。
+归档 fqcw38：阈值 71 %，时钟 191 MHz，接口 DMA，偏移 0x501B，电压 2.5 V，校验 0x3C12。核对 fqcw38：频率 788 kHz，时钟 54 MHz，电流 108 mA，电压 2.1 V，校验 0x485C，接口 GPIO。核对 fqcw38：接口 UART，校验 0x2F2D，掩码 0x53FA，重试 4 次，总线 DMA。示例 fqcw38：功率 760 mW，校验 0x2F2D，阈值 62 %，超时 433 ms，温度 27 °C，接口 CAN。口径 fqcw38：电流 799 mA；偏移 0xB28B；温度 54 °C；步长 63 B；总线 PWM；功率 548 mW。
 
 ## 关联阅读（sbclfp）
 
-- R06 配套深化页：[r06-deepen-007-integration-e2e-context-budget.md](r06-deepen-007-integration-e2e-context-budget.md)
-- 同模块 R06 关联页（D02-new-011）：[r06-011-property-mutation-task-brief.md](r06-011-property-mutation-task-brief.md)
+- 配套深化页：[r06-deepen-007-integration-e2e-context-budget.md](r06-deepen-007-integration-e2e-context-budget.md)
+- 同模块关联页（D02-new-011）：[r06-011-property-mutation-task-brief.md](r06-011-property-mutation-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sbclfp）
 
-口径 fqcw38：频率 403 kHz，样本 17 条，温度 63 °C，超时 551 ms。 对照 fqcw38：样本 16 组；总线 UART；步长 25 KB；时钟 224 MHz；电压 3.6 V；掩码 0xE923。 复核 fqcw38：接口 DMA、重试 4 次、阈值 64 %、时钟 149 MHz、电流 798 mA、掩码 0xE923。 口径 fqcw38：频率 419 kHz；电压 2.9 V；重试 5 次；样本 73 组。 提醒 fqcw38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 fqcw38：记录 D02-new-007 的主题为「集成/E2E 测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+口径 fqcw38：频率 403 kHz，样本 17 条，温度 63 °C，超时 551 ms。对照 fqcw38：样本 16 组；总线 UART；步长 25 KB；时钟 224 MHz；电压 3.6 V；掩码 0xE923。复核 fqcw38：接口 DMA、重试 4 次、阈值 64 %、时钟 149 MHz、电流 798 mA、掩码 0xE923。口径 fqcw38：频率 419 kHz；电压 2.9 V；重试 5 次；样本 73 组。提醒 fqcw38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · 上下文预算与分层」记录不符以官方最新页面为准。核对 fqcw38：记录 D02-new-007 的主题为「集成/E2E 测试 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-006-integration-e2e-task-brief](./r06-006-integration-e2e-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的Few-shot 与反例](./r06-008-integration-e2e-few-shot.md)

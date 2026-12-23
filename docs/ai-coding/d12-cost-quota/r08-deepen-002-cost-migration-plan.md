@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·成本与配额管理：迁移计划 token 预算——性能复核与验收证据"
-description: "深化·性能复核：迁移计划 token 预算：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08深化", "r08", "cost", "迁移计划 token 预算", "deepen"]
+title: "深化·成本与配额管理：迁移计划 token 预算——性能复核与验收证据"
+description: "深化·性能复核：迁移计划 token 预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "迁移计划 token 预算"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d12-cost-quota/r08-002-cost-migration-plan.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·成本与配额管理：迁移计划 token 预算——性能复核与验收证据
+# 深化·成本与配额管理：迁移计划 token 预算——性能复核与验收证据
 
-口径 qisa30 提示：「深化·性能复核：迁移计划 token 预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D12-D002）。 跟踪 qisa30 对照 测试断言 与 批量队列，固化 偏移 0x0EA6，误差 186 ppm，且深度 3 层、行号 285 L；样本 577 帧；种子 14628 | 功率 1386 mW。 采样 qisa30 复跑 速率限制 检查，输出 深度 12 级，且误差 160 ppm | 掩码 0xBA2C | 重试 7 轮，电流 1305 mA；偏移 0x07FF；阈值 87 %。
+口径 qisa30 提示：「深化·性能复核：迁移计划 token 预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D12-D002）。跟踪 qisa30 对照测试断言与批量队列，固化偏移 0x0EA6，误差 186 ppm，且深度 3 层、行号 285 L；样本 577 帧；种子 14628 | 功率 1386 mW。采样 qisa30 复跑速率限制检查，输出深度 12 级，且误差 160 ppm | 掩码 0xBA2C | 重试 7 轮，电流 1305 mA；偏移 0x07FF；阈值 87 %。
 
 ## 适用范围与核验口径（qisa30）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qisa30 复跑 日志压缩 检查，输出 队列 23 项；另频率 69 MHz；并发 8 任务，同时缓冲 447 byte。 针对「深化·性能复核：迁移计划 token 预算」复核 回滚步骤：溯源 qisa30 给出 校验 0x7F81；地址 0x60021374 | 采样率 157 kHz；另误报率 8 %。 复核 qisa30 把「深化·性能复核：迁移计划 token 预算」的版本核验拆为可复算项，其中 偏移 0x0103 / 功率 485 mW；并发 28 通道，误差 129 ppm、误报率 16 %。
+口径 qisa30 复跑日志压缩检查，输出队列 23 项；另频率 69 MHz；并发 8 任务，同时缓冲 447 byte。针对「深化·性能复核：迁移计划 token 预算」复核回滚步骤：溯源 qisa30 给出校验 0x7F81；地址 0x60021374 | 采样率 157 kHz；另误报率 8 %。复核 qisa30 把「深化·性能复核：迁移计划 token 预算」的版本核验拆为可复算项，其中偏移 0x0103 / 功率 485 mW；并发 28 通道，误差 129 ppm、误报率 16 %。
 
 ## 核心要点（8 条）（qisa30）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-D002） |
 | `python3 -m cost.budget --project cost-migration-plan-perf --limit 11` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-D002） |
 
-基线 qisa30 对「深化·性能复核：迁移计划 token 预算」做 张量量化 抽检：覆盖率 97 %；用例 55 个；缓冲 281 KB；依赖 4 个。 在配置默认值步骤中，复核 qisa30 先固定 阈值 47 %；并深度 11 级；队列 25 条，分辨率 x640；误报率 2 %，同时缓冲 17 byte 再登记 模型分级。 核对 D12-D002 qisa30 的 权限审计 结论：漏报率 7 %，同时用例 7 条、电流 1362 mA；队列 28 条；端口 :8080，且地址 0x0802503C。
+基线 qisa30 对「深化·性能复核：迁移计划 token 预算」做张量量化抽检：覆盖率 97 %；用例 55 个；缓冲 281 KB；依赖 4 个。在配置默认值步骤中，复核 qisa30 先固定阈值 47 %；并深度 11 级；队列 25 条，分辨率 x640；误报率 2 %，同时缓冲 17 byte 再登记模型分级。核对 D12-D002 qisa30 的权限审计结论：漏报率 7 %，同时用例 7 条、电流 1362 mA；队列 28 条；端口 :8080，且地址 0x0802503C。
 
 ```python
 # token 与费用估算（D12-D002，示例单价口径）
@@ -143,22 +141,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0C0 / 136 MHz / 202 ms / 3.4 V / 60% / 256 KB / 48 kHz / 16 bit / R08-D12 / E0800 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0C0 / 136 MHz / 202 ms / 3.4 V / 60% / 256 KB / 48 kHz / 16 bit / E0800 / 27 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qisa30）
 
-围绕 权限审计 与 视觉裁剪，基线 qisa30 留档 误报率 5 %；另电流 2028 mA，且频率分频 161 | 误差 155 ppm、阈值 91 %，同时耗时 89 ms。 归档 qisa30 检查时采样 种子 28338，并发 16 通道、重试 7 轮 | 耗时 518 ms，同时深度 3 层 / 温度 31 °C / 掩码 0x3013，关联项 权限范围。 复跑 qisa30 把「深化·性能复核：迁移计划 token 预算」的采样率拆为可复算项，其中 总线 ADC，频率分频 163；偏移 0x0C2C，深度 2 层 | 线程 MJPEG / 校验 0xC9C6。
+围绕权限审计与视觉裁剪，基线 qisa30 留档误报率 5 %；另电流 2028 mA，且频率分频 161 | 误差 155 ppm、阈值 91 %，同时耗时 89 ms。归档 qisa30 检查时采样种子 28338，并发 16 通道、重试 7 轮 | 耗时 518 ms，同时深度 3 层 / 温度 31 °C / 掩码 0x3013，关联项权限范围。复跑 qisa30 把「深化·性能复核：迁移计划 token 预算」的采样率拆为可复算项，其中总线 ADC，频率分频 163；偏移 0x0C2C，深度 2 层 | 线程 MJPEG / 校验 0xC9C6。
 
-针对配置默认值场景，标注 qisa30 复算 漏报率 5 %，同时样本 653 条 / 电压 6.9 V，且掩码 0xA6A6，缓冲 443 byte。 在权限审计步骤中，复跑 qisa30 先固定 线程 float32 | 漏报率 9 %；频率分频 121；并步长 1328 KB 再登记 账单归因。 以 D12-D002 qisa30 为基线，批量队列 需满足 漏报率 8 %；用例 73 个，队列 3 条；总线 I2S；芯片 nRF52840 64 MHz，深度 2 层，分辨率 x800。
+针对配置默认值场景，标注 qisa30 复算漏报率 5 %，同时样本 653 条 / 电压 6.9 V，且掩码 0xA6A6，缓冲 443 byte。在权限审计步骤中，复跑 qisa30 先固定线程 float32 | 漏报率 9 %；频率分频 121；并步长 1328 KB 再登记账单归因。以 D12-D002 qisa30 为基线，批量队列需满足漏报率 8 %；用例 73 个，队列 3 条；总线 I2S；芯片 nRF52840 64 MHz，深度 2 层，分辨率 x800。
 
-盘点 qisa30 围绕 帧缓冲对齐 与 token 预算 核对：功率 670 mW，偏移 0x0228、误报率 6 %，采样率 19 kHz。 核对 D12-D002 qisa30 的 测试断言 结论：超时 1774 ms，误报率 19 %，同时温度 27 °C，用例 48 个。
+盘点 qisa30 围绕帧缓冲对齐与 token 预算核对：功率 670 mW，偏移 0x0228、误报率 6 %，采样率 19 kHz。核对 D12-D002 qisa30 的测试断言结论：超时 1774 ms，误报率 19 %，同时温度 27 °C，用例 48 个。
 
 - 主题「深化·性能复核：迁移计划 token 预算」属于成本与配额管理模块，记录号 D12-D002，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 46 条（D12-D002 / 样本 60 / 阈值 88% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「性能复核」角度复查基础主题「迁移计划 token 预算」与证据链，样本 203 条（D12-D002 / 样本 77 / 阈值 95% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（qisa30）
 
-- R08 基础页：[r08-002-cost-migration-plan.md](r08-002-cost-migration-plan.md)
-- 同模块 R08 关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
+- 基础页：[r08-002-cost-migration-plan.md](r08-002-cost-migration-plan.md)
+- 同模块关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qisa30）
@@ -179,3 +177,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·成本与配额管理：批量重构成本预算——能力边界与验收证据](./r08-deepen-001-cost-refactor-batch.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·成本与配额管理：codemod 批处理成本——数据一致性与验收证据](./r08-deepen-003-cost-ast-codemod.md)

@@ -1,6 +1,6 @@
 ---
-title: "跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗与散热（STM32F4 ↔ MSP430F5529 · R08-005）"
-description: "STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗与散热；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、双平台对照表与媒体差异表、双侧代码、易错边界与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗与散热（STM32F4 ↔ MSP430F5529）"
+description: "STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗与散热；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、双平台对照表与媒体差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-peripheral"
   - "edge-ai"
   - "topic/edge-ai"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -18,10 +17,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-peripheral"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "STM32F4 (STM32F407VGT6) ↔ MSP430F5529 (MSP-EXP430F5529LP LaunchPad) / R08 跨平台"
+applies_to: "STM32F4 (STM32F407VGT6) ↔ MSP430F5529 (MSP-EXP430F5529LP LaunchPad) / 跨平台"
 sources:
   - "STM32F4 官方数据手册与参考手册（ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册，2026-12-17 核验）"
   - "MSP430F5529 官方数据手册与参考手册（MSP430F5529 Datasheet SLAS590 / MSP-EXP430F5529LP User's Guide SLAU533 / MSP430x5xx/6xx Family User's Guide SLAU208，2026-12-17 核验）"
@@ -29,64 +27,64 @@ sources:
   - "MSP430F5529 官方 SDK 与驱动文档（TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x，显示/音频/摄像头/边缘 AI 章节）"
 ---
 
-# 跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗与散热（STM32F4 ↔ MSP430F5529 · R08-005）
+# 跨平台外设/寄存器对照｜STM32F4 ↔ MSP430F5529 API 对照速查表：推理功耗与散热（STM32F4 ↔ MSP430F5529）
 
-> **适用型号/版本**：STM32F4 ↔ MSP430F5529（代表：STM32F4 ↔ MSP430F5529）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-005 ｜ **本页**：R08-005-cross-peripheral-api-edge-ai
+> **适用型号/版本**：STM32F4 ↔ MSP430F5529（代表：STM32F4 ↔ MSP430F5529）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：STM32F4 ↔ MSP430F5529（本页 R08-005-cross-peripheral-api-edge-ai）
-- 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz） / 16-bit RISC MSP430（5xx 系列，含 USB 2.0 全速控制器）（本页 R08-005-cross-peripheral-api-edge-ai）
-- 内存与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） / 128 KB Flash，8 KB RAM（F5529）；F5528 为 128 KB/8 KB（USB 引脚数不同）；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x（本页 R08-005-cross-peripheral-api-edge-ai）
-- 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册 / MSP430F5529 Datasheet SLAS590 / MSP-EXP430F5529LP User's Guide SLAU533 / MSP430x5xx/6xx Family User's Guide SLAU208（本页 R08-005-cross-peripheral-api-edge-ai）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 边缘 AI 推理与加速：推理功耗与散热（本页 R08-005-cross-peripheral-api-edge-ai）
-- 能力口径 A：STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时（本页 R08-005-cross-peripheral-api-edge-ai）
-- 能力口径 B：MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理（本页 R08-005-cross-peripheral-api-edge-ai）
-- 表型/平台组：API 对照（cross-platform / cross-peripheral）（本页 R08-005-cross-peripheral-api-edge-ai）
-- 核验日期：2026-12-17（本页 R08-005-cross-peripheral-api-edge-ai）
-- 本页编号：R08-005-cross-peripheral-api-edge-ai
+- 适用型号：STM32F4 ↔ MSP430F5529（本页）
+- 芯片/内核：Cortex-M4F 84–180 MHz（F407 168 MHz） / 16-bit RISC MSP430（5xx 系列，含 USB 2.0 全速控制器）（本页）
+- 内存与 SDK：128 KB–2 MB Flash，64–256 KB SRAM（含 CCM） / 128 KB Flash，8 KB RAM（F5529）；F5528 为 128 KB/8 KB（USB 引脚数不同）；STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x（本页）
+- 文档版本：ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册 / MSP430F5529 Datasheet SLAS590 / MSP-EXP430F5529LP User's Guide SLAU533 / MSP430x5xx/6xx Family User's Guide SLAU208（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦边缘 AI 推理与加速：推理功耗与散热（本页）
+- 能力口径 A：STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时（本页）
+- 能力口径 B：MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理（本页）
+- 表型/平台组：API 对照（cross-platform / cross-peripheral）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「推理功耗与散热」，本表对照 STM32F4 与 MSP430F5529 的 边缘 AI 推理与加速 差异：STM32F4 侧重 更高算力场景经 UART/SPI 外接模块，MSP430F5529 侧重 MSP430F5529 边缘 AI 运用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；首先锁定焦点 ADC1_DR 与 SR（本表 R08-005-cross-peripheral-api-edge-ai）。
-2. SPI 屏/触摸对照：STM32F4 为 I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI；MSP430F5529 为 低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；查验分辨率、触摸 I2C 地址与刷新缓冲（本表 R08-005-cross-peripheral-api-edge-ai）。
-3. 音频对照：STM32F4 为 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；MSP430F5529 为 MSP430F5529 无 PWM/ADC 音频 外设，音频运用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK；复核采样率、位深、时钟与缓冲区（本表 R08-005-cross-peripheral-api-edge-ai）。
-4. 摄像头对照：STM32F4 为 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 设置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节设置；MSP430F5529 为 MSP430F5529 无并行摄像头接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读出并在小屏显示；复核接口时序、I2C 设置与帧缓冲（本篇 R08-005-cross-peripheral-api-edge-ai） 复现向量：SPI 时钟 5993 kHz，I2C 地址 0x14。（本页 R08-005-cross-peripheral-api-edge-ai）。
-5. 显示对照：STM32F4 为 小尺寸屏仍可用 SPI/I2C；MSP430F5529 为 低功耗下关闭显示电源或降低刷新频率；比对显示控制器/SPI 屏刷新与背光控制（本篇 R08-005-cross-peripheral-api-edge-ai）。
-6. 边缘 AI 对照：STM32F4 为 更高算力场景经 UART/SPI 外接模块；MSP430F5529 为 MSP430F5529 边缘 AI 运用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；查验模型格式、量化、张量池与推理时延（本表 R08-005-cross-peripheral-api-edge-ai）。
-7. 寄存器与状态回读：STM32F4 首先查 SPI1_CR1，MSP430F5529 首先查 UCB0CTL0；对照 HAL_SPI_Transmit() 与 USCI SPI 初始化 的返回值（本篇 R08-005-cross-peripheral-api-edge-ai） 复现向量：分辨率 128×256，帧率目标 29 fps。（本页 R08-005-cross-peripheral-api-edge-ai）。
-8. 可复现命令对照：STM32F4 执行 `arm-none-eabi-size build/firmware.elf`；MSP430F5529 执行 `mspdebug tilib 'erase'`；记下两侧输出与版本号（本表 R08-005-cross-peripheral-api-edge-ai） 复现向量：音频采样 48000 Hz，重试 4 次。（本页 R08-005-cross-peripheral-api-edge-ai）。
-9. 错误码对照：STM32F4 关注 花屏（SPI 时钟或颜色字节序）；MSP430F5529 关注 LPM 下刷新停止（时钟被关）；优先断电测电平/接线，再按日志或寄存器定位（本表 R08-005-cross-peripheral-api-edge-ai）。
-10. 接线与引脚对照：STM32F4 查验 PD12–PD15（TIM4_CH1–4，LED）；MSP430F5529 查验 RST/NMI（SBW 调试数据）；注意电平、上拉与共地差异（本篇 R08-005-cross-peripheral-api-edge-ai） 复现向量：张量池 32 KB，超时 554 ms，标签 5500DC。（本页 R08-005-cross-peripheral-api-edge-ai）。
-11. 迁移动作：把 STM32F4 的 tflite::MicroInterpreter 改写为 MSP430F5529 的 CRC 校验模型块，保留最小回归用例（本表 R08-005-cross-peripheral-api-edge-ai）。
-12. 验收：在 MSP430F5529 侧按「推理功耗与散热」完成 SPI 屏/音频/摄像头/显示/边缘 AI 最小用例，并与 STM32F4 实测对比，记下 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 版本与波形/图像/日志（本表 R08-005-cross-peripheral-api-edge-ai）。
+1. 围绕「推理功耗与散热」，本表对照 STM32F4 与 MSP430F5529 的边缘 AI 推理与加速差异：STM32F4 侧重更高算力场景经 UART/SPI 外接模块，MSP430F5529 侧重 MSP430F5529 边缘 AI 运用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；首先锁定焦点 ADC1_DR 与 SR（本表）。
+2. SPI 屏/触摸对照：STM32F4 为 I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI；MSP430F5529 为低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；查验分辨率、触摸 I2C 地址与刷新缓冲（本表）。
+3. 音频对照：STM32F4 为 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；MSP430F5529 为 MSP430F5529 无 PWM/ADC 音频外设，音频运用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK；复核采样率、位深、时钟与缓冲区（本表）。
+4. 摄像头对照：STM32F4 为 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 设置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节设置；MSP430F5529 为 MSP430F5529 无并行摄像头接口，视觉方案采用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读出并在小屏显示；复核接口时序、I2C 设置与帧缓冲（本篇） 复现向量：SPI 时钟 5993 kHz，I2C 地址 0x14。（本页）。
+5. 显示对照：STM32F4 为小尺寸屏仍可用 SPI/I2C；MSP430F5529 为低功耗下关闭显示电源或降低刷新频率；比对显示控制器/SPI 屏刷新与背光控制（本篇）。
+6. 边缘 AI 对照：STM32F4 为更高算力场景经 UART/SPI 外接模块；MSP430F5529 为 MSP430F5529 边缘 AI 运用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；查验模型格式、量化、张量池与推理时延（本表）。
+7. 寄存器与状态回读：STM32F4 首先查 SPI1_CR1，MSP430F5529 首先查 UCB0CTL0；对照 HAL_SPI_Transmit 与 USCI SPI 初始化的返回值（本篇） 复现向量：分辨率 128×256，帧率目标 29 fps。（本页）。
+8. 可复现命令对照：STM32F4 执行 `arm-none-eabi-size build/firmware.elf`；MSP430F5529 执行 `mspdebug tilib 'erase'`；记下两侧输出与版本号（本表） 复现向量：音频采样 48000 Hz，重试 4 次。（本页）。
+9. 错误码对照：STM32F4 关注花屏（SPI 时钟或颜色字节序）；MSP430F5529 关注 LPM 下刷新停止（时钟被关）；优先断电测电平/接线，再按日志或寄存器定位（本表）。
+10. 接线与引脚对照：STM32F4 查验 PD12–PD15（TIM4_CH1–4，LED）；MSP430F5529 查验 RST/NMI（SBW 调试数据）；注意电平、上拉与共地差异（本篇） 复现向量：张量池 32 KB，超时 554 ms，标签 5500DC。（本页）。
+11. 迁移动作：把 STM32F4 的 tflite::MicroInterpreter 改写为 MSP430F5529 的 CRC 校验模型块，保留最小回归用例（本表）。
+12. 验收：在 MSP430F5529 侧按「推理功耗与散热」完成 SPI 屏/音频/摄像头/显示/边缘 AI 最小用例，并与 STM32F4 实测对比，记下 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 版本与波形/图像/日志（本表）。
 
 ## 对照表
 
 | 对照维度 | STM32F4 做法/事实 | MSP430F5529 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SPI 屏/触摸 API | STM32F4：__HAL_TIM_SET_COMPARE() | MSP430F5529：__delay_cycles() | STM32F4 侧重 I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI；MSP430F5529 侧重 低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
-| 音频采样/播放 API | STM32F4：HAL_I2S_Transmit() | MSP430F5529：LPM3 + GIE 等待采样完成 | STM32F4 侧重 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；MSP430F5529 侧重 MSP430F5529 无 PWM/ADC 音频 外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
-| 摄像头采集 API | STM32F4：HAL_DCMI_Start_DMA() | MSP430F5529：USCI 串口/SPI 初始化 | STM32F4 侧重 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置；MSP430F5529 侧重 MSP430F5529 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
-| 显示刷新/背光 API | STM32F4：HAL_LTDC_SetAddress() | MSP430F5529：USCI SPI 写屏 | STM32F4 侧重 STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序配置 HSYNC/VSYNC/DE/PCLK 与图层；MSP430F5529 侧重 MSP430F5529 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
-| 边缘 AI 推理/张量 API | STM32F4：arm_fully_connected_s8() | MSP430F5529：串口发送推理结果 | STM32F4 侧重 更高算力场景经 UART/SPI 外接模块；MSP430F5529 侧重 MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
+| SPI 屏/触摸 API | STM32F4：__HAL_TIM_SET_COMPARE | MSP430F5529：__delay_cycles | STM32F4 侧重 I2C 屏/触摸走 I2C1 4.7k 上拉，触摸中断接 EXTI；MSP430F5529 侧重低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
+| 音频采样/播放 API | STM32F4：HAL_I2S_Transmit | MSP430F5529：LPM3 + GIE 等待采样完成 | STM32F4 侧重 STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec；MSP430F5529 侧重 MSP430F5529 无 PWM/ADC 音频外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
+| 摄像头采集 API | STM32F4：HAL_DCMI_Start_DMA | MSP430F5529：USCI 串口/SPI 初始化 | STM32F4 侧重 STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置；MSP430F5529 侧重 MSP430F5529 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
+| 显示刷新/背光 API | STM32F4：HAL_LTDC_SetAddress | MSP430F5529：USCI SPI 写屏 | STM32F4 侧重 STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序配置 HSYNC/VSYNC/DE/PCLK 与图层；MSP430F5529 侧重 MSP430F5529 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
+| 边缘 AI 推理/张量 API | STM32F4：arm_fully_connected_s8 | MSP430F5529：串口发送推理结果 | STM32F4 侧重更高算力场景经 UART/SPI 外接模块；MSP430F5529 侧重 MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理；对照两侧寄存器/命令后再在 MSP430F5529 侧跑最小验证（推理功耗与散热） |
 
 ## 显示/音频/摄像头/边缘 AI 差异对照
 
 | 显示/音频/摄像头/边缘 AI 主题维度 | STM32F4 事实 | MSP430F5529 事实 | 差异与验证动作 |
 | --- | --- | --- | --- |
-| SPI 屏与触摸 | STM32F4：STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | MSP430F5529：MSP430F5529 的 SPI/I2C 小屏由 USCI_A/B（或 USI，按型号）驱动，CS/DC/RST 用普通 GPIO，背光用 Timer_A PWM | 对照 SPI/I2C 屏总线、分辨率、触摸与驱动初始化迁移并回读显示（推理功耗与散热，R08-005） |
-| 音频接口与采样 | STM32F4：STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec | MSP430F5529：MSP430F5529 无 PWM/ADC 音频 外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK | 核对音频时钟、采样率、位深与 DMA 缓冲配置并做回环测试（推理功耗与散热，R08-005） |
-| 摄像头采集 | STM32F4：STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置 | MSP430F5529：MSP430F5529 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示 | 对照摄像头接口、I2C 配置、帧缓冲与帧率验证（推理功耗与散热，R08-005） |
-| 显示输出与图形 | STM32F4：STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序配置 HSYNC/VSYNC/DE/PCLK 与图层 | MSP430F5529：MSP430F5529 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM | 比较显示刷新、帧缓冲、背光与图形加速能力（推理功耗与散热，R08-005） |
-| 边缘 AI 推理 | STM32F4：STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | MSP430F5529：MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理 | 对照模型格式、量化、运行时与推理时延/内存（推理功耗与散热，R08-005） |
+| SPI 屏与触摸 | STM32F4：STM32F4 的 SPI 屏使用 SPI1/SPI2 主模式 + HAL_SPI/DMA 发送，CS/DC/RST 用普通 GPIO，背光由 TIM PWM 控制 | MSP430F5529：MSP430F5529 的 SPI/I2C 小屏由 USCI_A/B（或 USI，按型号）驱动，CS/DC/RST 用普通 GPIO，背光用 Timer_A PWM | 对照 SPI/I2C 屏总线、分辨率、触摸与驱动初始化迁移并回读显示（推理功耗与散热） |
+| 音频接口与采样 | STM32F4：STM32F4 音频接口支持 SAI 与 I2S/SPI-I2S，SAI 支持异步时钟与多时隙 TDM，I2S 适合标准立体声，采样率由 PLLSAI/PLLI2S 分频得到，DMA 循环缓冲送 DAC/Codec | MSP430F5529：MSP430F5529 无 PWM/ADC 音频外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK | 核对音频时钟、采样率、位深与 DMA 缓冲配置并做回环测试（推理功耗与散热） |
+| 摄像头采集 | STM32F4：STM32F4 摄像头接口为 DCMI 并口采集（8/10/12 位），配合 I2C/SCCB 配置传感器，PIXCLK/HSYNC/VSYNC 与 DMA 双缓冲需按参考手册 DCMI 章节配置 | MSP430F5529：MSP430F5529 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示 | 对照摄像头接口、I2C 配置、帧缓冲与帧率验证（推理功耗与散热） |
+| 显示输出与图形 | STM32F4：STM32F4 配备 LTDC 并口 RGB 显示控制器与 DMA2D 图形加速、FMC 外挂 SDRAM 帧缓冲，按面板时序配置 HSYNC/VSYNC/DE/PCLK 与图层 | MSP430F5529：MSP430F5529 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM | 比较显示刷新、帧缓冲、背光与图形加速能力（推理功耗与散热） |
+| 边缘 AI 推理 | STM32F4：STM32F4 边缘 AI 采用 CMSIS-NN/CMSIS-DSP 与 TFLite Micro int8 推理，模型与张量池放内部 SRAM/SDRAM，使用定时器/PITM 或 DWT 计数器测量推理耗时 | MSP430F5529：MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理 | 对照模型格式、量化、运行时与推理时延/内存（推理功耗与散热） |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* R08-005-stm32-f4-api-edge-ai | 推理功耗与散热 */
+/*  | 推理功耗与散热 */
 #include "stm32f4xx_hal.h"
 #include "tensorflow/lite/micro/micro_interpreter.h"
 static uint8_t arena[32768];
@@ -101,17 +99,17 @@ void r08_infer_step(void) {
 ### STM32F4 侧片段
 
 ```bash
-# R08-005 | STM32F4 | edge-ai | 推理功耗与散热
+#  | STM32F4 | edge-ai | 推理功耗与散热
 arm-none-eabi-size build/firmware.elf
 arm-none-eabi-gcc --version
-echo "R08-005 verify done"
+echo " verify done"
 
 ```
 
 ### MSP430F5529 侧片段
 
 ```c
-/* R08-005-msp430f5529-api-edge-ai | 推理功耗与散热 */
+/*  | 推理功耗与散热 */
 #include <msp430.h>
 void r08_infer_step(void) {
   unsigned int v = (unsigned int)(5 & 0xFF);
@@ -124,53 +122,53 @@ void r08_infer_step(void) {
 ### MSP430F5529 侧片段
 
 ```bash
-# R08-005 | MSP430F5529 | edge-ai | 推理功耗与散热
+#  | MSP430F5529 | edge-ai | 推理功耗与散热
 mspdebug tilib 'erase'
 msp430-gcc --version
-echo "R08-005 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-围绕 STM32F4 ↔ MSP430F5529 的「推理功耗与散热」，首先在实板或仿真中复验 USB D+/D-（按 DS 引脚表），再对照 CRC 校验模型块 与下方表格完成 SPI 屏、音频、摄像头、显示与边缘 AI 复核（本表 R08-005-cross-peripheral-api-edge-ai）。 本表为跨平台对照，涉及 STM32F4 与 MSP430F5529；迁移前首先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步复验；宜首先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R08-005 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R08-005-cross-peripheral-api-edge-ai）。
+围绕 STM32F4 ↔ MSP430F5529 的「推理功耗与散热」，首先在实板或仿真中复验 USB D+/D-（按 DS 引脚表），再对照 CRC 校验模型块与下方表格完成 SPI 屏、音频、摄像头、显示与边缘 AI 复核（本表）。本表为跨平台对照，涉及 STM32F4 与 MSP430F5529；迁移前首先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步复验；宜首先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- 串口推理模块无响应（本表 R08-005-cross-peripheral-api-edge-ai 观察项）
-- LPM 唤醒后状态未恢复（本篇 R08-005-cross-peripheral-api-edge-ai 观察项）
-- 模型过大（Flash/RAM 超限）（本表 R08-005-cross-peripheral-api-edge-ai 观察项）
-- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；MSP430F5529：1.8–3.6 V（LaunchPad 3.3 V），焦点 USB D+/D-（按 DS 引脚表） 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册查验，实板异常优先断电量测再上电（本表 R08-005-cross-peripheral-api-edge-ai）
-- 版本边界：R08-005-cross-peripheral-api-edge-ai 以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表 R08-005-cross-peripheral-api-edge-ai）
+- 串口推理模块无响应（本表观察项）
+- LPM 唤醒后状态未恢复（本篇观察项）
+- 模型过大（Flash/RAM 超限）（本表观察项）
+- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；MSP430F5529：1.8–3.6 V（LaunchPad 3.3 V），焦点 USB D+/D-（按 DS 引脚表） 的驱动能力、上拉、耐压与复位/启动约束按本表数据手册查验，实板异常优先断电量测再上电（本表）
+- 版本边界：以 STM32CubeF4 v1.28.x 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本表）
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 STM32F4 与 MSP430F5529；迁移前先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步验证；本页 R08-005-cross-peripheral-api-edge-ai 先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
+- 本表为跨平台对照，涉及 STM32F4 与 MSP430F5529；迁移前先比较两侧 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与电平，再按 5 步验证；本页先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
 
 ## 从 STM32F4 平台迁到 MSP430F5529 平台（5 步）
 
-- 步骤 1（引脚/调试/电平/供电）：核对 STM32F4 与 MSP430F5529 的引脚/调试接口/电平/供电，建立引脚对照表，标出 USB D+/D-（按 DS 引脚表） 与 CRC 校验模型块 的目标接口差异（R08-005-cross-peripheral-api-edge-ai）。
-- 步骤 2（显示/音频/摄像头控制器与寄存器）：把源侧 SR 改写为目标侧对应寄存器，重排 SPI 屏/音频/摄像头时钟、分辨率与采样率并回读验证（R08-005-cross-peripheral-api-edge-ai）。
-- 步骤 3（SPI 屏/音频/摄像头 API 与命令）：把源侧 LPM3 定时唤醒 改写为目标侧 CRC 校验模型块，重写屏/音频/摄像头初始化与错误恢复（R08-005-cross-peripheral-api-edge-ai）。
-- 步骤 4（工具链/实测/定位）：按目标侧 `mspdebug tilib 'erase'` 构建/烧录/运行，用串口日志/逻辑分析仪/示波器/测试图验证显示、音频与摄像头（R08-005-cross-peripheral-api-edge-ai）。
-- 步骤 5（回归验收）：依次验证 SPI 屏刷新与触摸、音频回环、摄像头帧率、显示输出与边缘 AI 推理时延/内存，记录 MSP430F5529 版本、实测数据与遗留差异（R08-005-cross-peripheral-api-edge-ai）。
+- 步骤 1（引脚/调试/电平/供电）：核对 STM32F4 与 MSP430F5529 的引脚/调试接口/电平/供电，建立引脚对照表，标出 USB D+/D-（按 DS 引脚表） 与 CRC 校验模型块的目标接口差异。
+- 步骤 2（显示/音频/摄像头控制器与寄存器）：把源侧 SR 改写为目标侧对应寄存器，重排 SPI 屏/音频/摄像头时钟、分辨率与采样率并回读验证。
+- 步骤 3（SPI 屏/音频/摄像头 API 与命令）：把源侧 LPM3 定时唤醒改写为目标侧 CRC 校验模型块，重写屏/音频/摄像头初始化与错误恢复。
+- 步骤 4（工具链/实测/定位）：按目标侧 `mspdebug tilib 'erase'` 构建/烧录/运行，用串口日志/逻辑分析仪/示波器/测试图验证显示、音频与摄像头。
+- 步骤 5（回归验收）：依次验证 SPI 屏刷新与触摸、音频回环、摄像头帧率、显示输出与边缘 AI 推理时延/内存，记录 MSP430F5529 版本、实测数据与遗留差异。
 
-## R08 媒体实作任务单（R08-005）
+## 媒体实作任务单
 
-- 任务 A（STM32F4 ↔ MSP430F5529）：围绕「推理功耗与散热」在 USB D+/D-（按 DS 引脚表） 上搭建最小复验，记下 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并回读 `DCOCTL`（R08-005-cross-peripheral-api-edge-ai）。
-- 任务 B：以 CRC 校验模型块 作交叉排查，对照 `BCSCTL1` 与 `P1.0–P1.7（PORT1 中断/GPIO/外设）` 排查电平/上拉/时钟/分辨率/采样率，记下 R08-005 实测数据与日志（R08-005-cross-peripheral-api-edge-ai）。
-- 任务 C：构造「LPM 唤醒后状态未恢复」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-005-cross-peripheral-api-edge-ai）。
-- 验收记下：型号 STM32F4 ↔ MSP430F5529｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：边缘 AI 推理与加速（交叉五类媒体主题）｜R08-005｜本篇 R08-005-cross-peripheral-api-edge-ai｜核验人/日期：______。
+- 任务 A（STM32F4 ↔ MSP430F5529）：围绕「推理功耗与散热」在 USB D+/D-（按 DS 引脚表） 上搭建最小复验，记下 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并回读 `DCOCTL`。
+- 任务 B：以 CRC 校验模型块作交叉排查，对照 `BCSCTL1` 与 `P1.0–P1.7（PORT1 中断/GPIO/外设）` 排查电平/上拉/时钟/分辨率/采样率，记下实测数据与日志。
+- 任务 C：构造「LPM 唤醒后状态未恢复」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收记下：型号 STM32F4 ↔ MSP430F5529｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜主题：边缘 AI 推理与加速（交叉五类媒体主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R08-005 复核命令单 | STM32F4 ↔ MSP430F5529 | STM32F4 ↔ MSP430F5529
+#  复核命令单 | STM32F4 ↔ MSP430F5529 | STM32F4 ↔ MSP430F5529
 # 主题: 推理功耗与散热 | 域: 边缘 AI 推理与加速 | 焦点: USB D+/D-（按 DS 引脚表）
 # 复现向量: sclk=5993kHz addr=0x14 128x256 fps=29 rate=48000Hz arena=32KB tag=5500DC
 msp430-gcc --version
 msp430-gcc -mmcu=msp430f5529 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R08-005 5500DC done'
+echo 'verify  5500DC done'
 ```
 
 ## 媒体核对卡与快照
@@ -178,19 +176,19 @@ echo 'verify R08-005 5500DC done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | STM32F4 ↔ MSP430F5529 | 按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 核对 |
-| 主题焦点 | 边缘 AI 推理与加速：推理功耗与散热 | 页编号 R08-005-cross-peripheral-api-edge-ai |
+| 主题焦点 | 边缘 AI 推理与加速：推理功耗与散热 | 页编号 |
 | 关键寄存器/接口 | SR | 读回 DCOCTL |
 | 关键 API/命令 | LPM3 定时唤醒 | 对应命令 mspdebug tilib 'erase' |
 | 错误码/边界 | 串口推理模块无响应 | 复核 LPM 唤醒后状态未恢复 |
-| 来源版本 | STM32CubeF4 v1.28.x | 核验日期 2026-12-17（R08-005-cross-peripheral-api-edge-ai） |
+| 来源版本 | STM32CubeF4 v1.28.x | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | 低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏 | R08-005 快照 1｜R08-005-cross-peripheral-api-edge-ai |
-| 音频接口与采集 | MSP430F5529 无 PWM/ADC 音频 外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK | R08-005 快照 2｜R08-005-cross-peripheral-api-edge-ai |
-| 摄像头采集与接口 | MSP430F5529 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示 | R08-005 快照 3｜R08-005-cross-peripheral-api-edge-ai |
-| 显示接口与图形 | MSP430F5529 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM | R08-005 快照 4｜R08-005-cross-peripheral-api-edge-ai |
-| 边缘 AI 推理与加速 | MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理 | R08-005 快照 5｜R08-005-cross-peripheral-api-edge-ai |
+| SPI/I2C 屏与触摸 | 低功耗仪表常用段码 LCD（F6xx 带 LCD 控制器）或电子纸小屏 | 快照 1｜ |
+| 音频接口与采集 | MSP430F5529 无 PWM/ADC 音频外设，音频采用 Timer_A/Timer_B PWM + 滤波驱动蜂鸣器或经 USCI SPI/I2C 外接 Codec，录音用 ADC10/ADC12 采样麦克风，低功耗下可停 MCLK 仅留 ACLK | 快照 2｜ |
+| 摄像头采集与接口 | MSP430F5529 无并行摄像头接口，视觉方案使用 SPI/UART 图像模块或外接采集芯片，帧缓冲受 RAM 限制，JPEG 流式读取并在小屏显示 | 快照 3｜ |
+| 显示接口与图形 | MSP430F5529 显示以 USCI SPI/I2C 小屏、段码 LCD 或电子纸为主，图形帧缓冲需按 RAM 分页，背光用 Timer_A PWM | 快照 4｜ |
+| 边缘 AI 推理与加速 | MSP430F5529 边缘 AI 采用 MSP430 上的极轻量 TinyML/特征分类或经 UART 外接推理模块，16-bit 主频与 RAM 限制模型规模，通常做传感器特征（振动/声音包络）阈值与小型神经网络推理 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -202,11 +200,11 @@ echo 'verify R08-005 5500DC done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | d2a957c52bf2bedd30ea2e3082a424ed2c9debf12d75bfb848c0203c1a1bb525 | 校验 R08-005-cross-peripheral-api-edge-ai 的页面指纹与 R08-005 记录 |
-| 向量指纹 | a1b72e32552c8db235168fe9811e3bfe12bf034d507c2e33c3f68e1b3fa5c454 | 校验 R08-005-cross-peripheral-api-edge-ai 的向量指纹与 R08-005 记录 |
-| 参数指纹 | 6587f126e41b2cbc14ee159ed19fe2ede18aa356f18c9064facf083ac811fe68 | 校验 R08-005-cross-peripheral-api-edge-ai 的参数指纹与 R08-005 记录 |
-| 命令指纹 | f18e40166dd27d2a5d34352b11f7011618eef7a00bfd30b3345a75fbb48d7110 | 校验 R08-005-cross-peripheral-api-edge-ai 的命令指纹与 R08-005 记录 |
-| 来源指纹 | ae3f5cf426cbdd13b63ab37bb2d45961824362a04bfbf44815025c6d3f5bcd08 | 校验 R08-005-cross-peripheral-api-edge-ai 的来源指纹与 R08-005 记录 |
+| 页面指纹 | d2a957c52bf2bedd30ea2e3082a424ed2c9debf12d75bfb848c0203c1a1bb525 | 校验的页面指纹与记录 |
+| 向量指纹 | a1b72e32552c8db235168fe9811e3bfe12bf034d507c2e33c3f68e1b3fa5c454 | 校验的向量指纹与记录 |
+| 参数指纹 | 6587f126e41b2cbc14ee159ed19fe2ede18aa356f18c9064facf083ac811fe68 | 校验的参数指纹与记录 |
+| 命令指纹 | f18e40166dd27d2a5d34352b11f7011618eef7a00bfd30b3345a75fbb48d7110 | 校验的命令指纹与记录 |
+| 来源指纹 | ae3f5cf426cbdd13b63ab37bb2d45961824362a04bfbf44815025c6d3f5bcd08 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -215,7 +213,7 @@ echo 'verify R08-005 5500DC done'
 - STM32F4 官方 SDK 与驱动文档（STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x，显示/音频/摄像头/边缘 AI 章节）
 - MSP430F5529 官方 SDK 与驱动文档（TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x，显示/音频/摄像头/边缘 AI 章节）
 
-- 口径说明（R08-005-cross-peripheral-api-edge-ai）：适用 STM32F4 ↔ MSP430F5529，主题「推理功耗与散热」，域 边缘 AI 推理与加速 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32F4 ↔ MSP430F5529，主题「推理功耗与散热」，域边缘 AI 推理与加速与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -224,5 +222,9 @@ echo 'verify R08-005 5500DC done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-006（同系列同表型）](./r08-cross-peripheral-api-006.md)
-- [上一轮同类速查表 R07](./r07-cross-peripheral-api-005.md)
+- [相关速查表：（同系列同表型）](./r08-cross-peripheral-api-006.md)
+- [上一轮同类速查表](./r07-cross-peripheral-api-005.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速](./r08-cross-peripheral-api-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照｜STM32F4 ↔ 树莓派 5 API 对照速查表：TFT 复位与上电时](./r08-cross-peripheral-api-006.md)

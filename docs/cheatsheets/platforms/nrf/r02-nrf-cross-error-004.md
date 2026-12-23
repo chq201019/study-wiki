@@ -1,18 +1,16 @@
 ---
-title: "nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 错误码速查表：定时器/PWM 无输出（nRF5340 ↔ nRF54 · R02-004）"
-description: "nRF5340 ↔ nRF54 错误码速查表：定时器/PWM 无输出；适用 nRF5340 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 错误码速查表：定时器/PWM 无输出（nRF5340 ↔ nRF54）"
+description: "nRF5340 ↔ nRF54 错误码速查表：定时器/PWM 无输出；适用 nRF5340 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf-cross"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 ↔ nRF54 / nRF5340 ↔ nRF54 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 错误码速查表：定时器/PWM 无输出（nRF5340 ↔ nRF54 · R02-004）
+# nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 错误码速查表：定时器/PWM 无输出（nRF5340 ↔ nRF54）
 
-> **适用型号/版本**：nRF5340 ↔ nRF54（代表：nRF5340 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：nRF5340 ↔ nRF54（代表：nRF5340 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：nRF5340：应用核 System ON/Idle/System OFF；网络核独立 RUN/IDLE/SLEEP/SYSTEM OFF 状态；借助 DPPIC/唤醒控制器协同；System OFF 唤醒源含 GPIO SENSE、NFC、网络核事件；nRF54：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；nRF54H20 多域独立电源管理（按型号 PS 的 power domains）；唤醒失败查验唤醒源设定与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发复核清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 west build -b nrf54h20dk/nrf54h20/cpuapp -p 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本篇为跨平台对照，涉及 nRF5340 与 nRF54 两侧； SDK/芯片升级后重新测试 DPPIC 通道未使能导致事件不触发任务 是否仍存在、west --version 工具参数是否变化，并对比修改前后寄存器读值。
-12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；参照 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定 与 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本篇为跨平台对照，涉及 nRF5340 与 nRF54 两侧；SDK/芯片升级后重新测试 DPPIC 通道未使能导致事件不触发任务是否仍存在、west --version 工具参数是否变化，并对比修改前后寄存器读值。
+12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；参照 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定与 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） | 定时器/PWM 无输出 相关现象/触发条件 | 查 nRF54：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；RTC1_IRQn | 先复核时钟/复位；参考 west build -t menuconfig |
-| DPPIC 通道未使能导致事件不触发任务 | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIO_PIN_CNF[n]（52/53） 与日志；DPPIC_IRQn | 回读状态寄存器；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
-| TrustZone 非安全代码访问安全外设触发 SecureFault | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIO_OUT/OUTSET/OUTCLR/IN 与日志；CLOCK_IRQn | 比对引脚复用；参考 west build -b nrf54h20dk/nrf54h20/cpuapp -p |
-| HardFault_Handler（双核栈溢出/SPU 设置错） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；POWER_CLK_IRQn | 清标志后重测；参考 west --version |
-| 低功耗电流偏高（网络核未进入 idle/调试器连接） | 定时器/PWM 无输出 相关现象/触发条件 | 查 GPIOTE_CONFIG[n] 与日志；GPIOTE20_IRQn（按型号实例） | 对照勘误表；参考 west build -b nrf5340dk/nrf5340/cpuapp -p |
+| west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） | 定时器/PWM 无输出相关现象/触发条件 | 查 nRF54：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；RTC1_IRQn | 先复核时钟/复位；参考 west build -t menuconfig |
+| DPPIC 通道未使能导致事件不触发任务 | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_PIN_CNF[n]（52/53） 与日志；DPPIC_IRQn | 回读状态寄存器；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
+| TrustZone 非安全代码访问安全外设触发 SecureFault | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_OUT/OUTSET/OUTCLR/IN 与日志；CLOCK_IRQn | 比对引脚复用；参考 west build -b nrf54h20dk/nrf54h20/cpuapp -p |
+| HardFault_Handler（双核栈溢出/SPU 设置错） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 与日志；POWER_CLK_IRQn | 清标志后重测；参考 west --version |
+| 低功耗电流偏高（网络核未进入 idle/调试器连接） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIOTE_CONFIG[n] 与日志；GPIOTE20_IRQn（按型号实例） | 对照勘误表；参考 west build -b nrf5340dk/nrf5340/cpuapp -p |
 
 ## 命令 / 代码片段
 
 ### nRF5340 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 ↔ nRF54 · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF5340 ↔ nRF54 · 
  * 主题: 定时器/PWM 无输出 | 焦点: TrustZone 非安全访问安全外设触发 SecureFault */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -81,7 +79,7 @@ void r02_gpio_init(void) {
 ### nRF54 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF5340 ↔ nRF54 · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF5340 ↔ nRF54 · 
  * 主题: 定时器/PWM 无输出 | 焦点: TrustZone 非安全访问安全外设触发 SecureFault */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -95,7 +93,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF5340 ↔ nRF54（nRF5340 ↔ nRF54）的「定时器/PWM 无输出」场景，先锁定焦点资源 TrustZone 非安全访问安全外设触发 SecureFault 与 NRF_ERROR_INVALID_PARAM（应用核/网络核引脚与通道范围不同），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 nRF5340 与 nRF54 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF5340 ↔ nRF54（nRF5340 ↔ nRF54）的「定时器/PWM 无输出」场景，先锁定焦点资源 TrustZone 非安全访问安全外设触发 SecureFault 与 NRF_ERROR_INVALID_PARAM（应用核/网络核引脚与通道范围不同），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 nRF5340 与 nRF54 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -109,21 +107,21 @@ void r02_gpio_init(void) {
 
 - 本页为跨平台对照，涉及 nRF5340 与 nRF54 两侧；迁移前先比对本篇「定时器/PWM 无输出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（nRF5340 ↔ nRF54）：围绕「定时器/PWM 无输出」在 TrustZone 非安全访问安全外设触发 SecureFault 上搭建最小复验，记录 `nrfutil device list` 的输出，并比对 `GPIO_PIN_CNF[n]（52/53）` 的读回值。
-- 任务 B：以 NRF_ERROR_INVALID_PARAM（应用核/网络核引脚与通道范围不同） 作交叉排查，对照 `TIMER_MODE` 与 `GRTC_IRQn` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 NRF_ERROR_INVALID_PARAM（应用核/网络核引脚与通道范围不同） 作交叉排查，对照 `TIMER_MODE` 与 `GRTC_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NOT_SUPPORTED（nrfx 版本不支持 nRF54 外设）」边界场景，按本页定位步骤排查并用 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF5340 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 nRF5340 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | nRF5340 ↔ nRF54 | nRF5340 ↔ nRF54
+#  复核命令单 | nRF5340 ↔ nRF54 | nRF5340 ↔ nRF54
 # 主题: 定时器/PWM 无输出 | 焦点: TrustZone 非安全访问安全外设触发 SecureFault
 west build -b nrf54l15dk/nrf54l15/cpuapp -p
 west flash --runner nrfjprog
 nrfutil device list
 nrfjprog --ids
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -142,4 +140,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-nrf-cross-error-001.md)
+- [相关速查表：（同系列同表型）](./r02-nrf-cross-error-001.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF54 错误码速查表：中断不进与中断风暴（n](./r02-nrf-cross-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 外设/寄存器速查表：TIMER](./r02-nrf-cross-periph-001.md)

@@ -1,9 +1,8 @@
 ---
 title: "规格驱动：嵌入式 HIL 的测试计划与追踪"
-description: "嵌入式 HIL · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "hil", "test-plan"]
+description: "嵌入式 HIL · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 规格驱动：嵌入式 HIL 的测试计划与追踪
 
-复核 jkkr37：超时 293 ms；总线 SPI；电流 828 mA；校验 0x3320。 示例 jkkr37：校验 0x9532；时钟 37 MHz；总线 GPIO；样本 24 组；阈值 70 %；功率 598 mW；主题 嵌入式 HIL · 测试计划与追踪。 配置 jkkr37：超时 246 ms，时钟 15 MHz，功率 410 mW，温度 25 °C，校验 0x9423。
+复核 jkkr37：超时 293 ms；总线 SPI；电流 828 mA；校验 0x3320。示例 jkkr37：校验 0x9532；时钟 37 MHz；总线 GPIO；样本 24 组；阈值 70 %；功率 598 mW；主题嵌入式 HIL · 测试计划与追踪。配置 jkkr37：超时 246 ms，时钟 15 MHz，功率 410 mW，温度 25 °C，校验 0x9423。
 
 ## 适用范围与核验口径（pskpzs）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 jkkr37：时钟 177 MHz，功率 517 mW，超时 543 ms，频率 241 kHz，重试 3 轮。 示例 jkkr37：重试 6 轮，步长 49 KB，总线 PWM，功率 604 mW。 验收 jkkr37：重试 8 轮，超时 160 ms，频率 796 kHz，总线 SPI，电压 2.4 V，校验 0xFF26。
+核对 jkkr37：时钟 177 MHz，功率 517 mW，超时 543 ms，频率 241 kHz，重试 3 轮。示例 jkkr37：重试 6 轮，步长 49 KB，总线 PWM，功率 604 mW。验收 jkkr37：重试 8 轮，超时 160 ms，频率 796 kHz，总线 SPI，电压 2.4 V，校验 0xFF26。
 
 ## 核心要点（8 条）（pskpzs）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-020） |
 | `pytest -q -k hil_test_plan --junitxml=reports/hil-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-020） |
 
-基线 jkkr37：频率 727 kHz，超时 59 ms，样本 72 组，掩码 0x97E6。 复核 jkkr37：步长 6 KB，频率 400 kHz，时钟 207 MHz，阈值 79 %。 核对 jkkr37：频率 757 kHz；偏移 0x0C93；接口 SPI；温度 71 °C；掩码 0x0655；功率 835 mW。
+基线 jkkr37：频率 727 kHz，超时 59 ms，样本 72 组，掩码 0x97E6。复核 jkkr37：步长 6 KB，频率 400 kHz，时钟 207 MHz，阈值 79 %。核对 jkkr37：频率 757 kHz；偏移 0x0C93；接口 SPI；温度 71 °C；掩码 0x0655；功率 835 mW。
 
 ```markdown
 # 测试计划：嵌入式 HIL · 测试计划与追踪（D03-new-020）
@@ -139,27 +138,31 @@ def test_acceptance_hil_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040A1 / 48 MHz / 171 ms / 3.1 V / 66% / 225 KB / R06-D03 / E0316 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040A1 / 48 MHz / 171 ms / 3.1 V / 66% / 225 KB / E0316 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pskpzs）
 
-归档 jkkr37：步长 17 KB；偏移 0x0C93；掩码 0x2A93；重试 7 次；功率 572 mW；超时 159 ms。 对照 jkkr37：时钟 68 MHz，偏移 0x0C93，校验 0x2CEE，电流 517 mA。 复核 jkkr37：校验 0x9532，掩码 0xC7F8，频率 705 kHz，阈值 57 %，电流 103 mA；命令 pytest --collect-only -q。
+归档 jkkr37：步长 17 KB；偏移 0x0C93；掩码 0x2A93；重试 7 次；功率 572 mW；超时 159 ms。对照 jkkr37：时钟 68 MHz，偏移 0x0C93，校验 0x2CEE，电流 517 mA。复核 jkkr37：校验 0x9532，掩码 0xC7F8，频率 705 kHz，阈值 57 %，电流 103 mA；命令 pytest --collect-only -q。
 
-记录 jkkr37：温度 93 °C；偏移 0x0C93；电流 512 mA；功率 551 mW；时钟 126 MHz；超时 497 ms。 验收 jkkr37：偏移 0x531A；重试 2 次；超时 337 ms；电流 414 mA。 核对 jkkr37：接口 GPIO，电流 823 mA，校验 0x2CEE，温度 55 °C，功率 158 mW，频率 555 kHz。
+记录 jkkr37：温度 93 °C；偏移 0x0C93；电流 512 mA；功率 551 mW；时钟 126 MHz；超时 497 ms。验收 jkkr37：偏移 0x531A；重试 2 次；超时 337 ms；电流 414 mA。核对 jkkr37：接口 GPIO，电流 823 mA，校验 0x2CEE，温度 55 °C，功率 158 mW，频率 555 kHz。
 
-示例 jkkr37：超时 119 ms；接口 I2C；总线 SPI；阈值 64 %。 复核 jkkr37：频率 660 kHz，时钟 131 MHz，重试 5 次，接口 PWM，超时 40 ms。 复核 jkkr37：频率 207 kHz，样本 102 份，超时 279 ms，接口 CAN。 对照 jkkr37：步长 24 B、掩码 0xC7F8、校验 0x2CEE、接口 GPIO、总线 I2C、样本 13 份。 跟踪 jkkr37：掩码 0x0738；时钟 70 MHz；总线 UART；接口 UART；偏移 0x5493；功率 293 mW。
+示例 jkkr37：超时 119 ms；接口 I2C；总线 SPI；阈值 64 %。复核 jkkr37：频率 660 kHz，时钟 131 MHz，重试 5 次，接口 PWM，超时 40 ms。复核 jkkr37：频率 207 kHz，样本 102 份，超时 279 ms，接口 CAN。对照 jkkr37：步长 24 B、掩码 0xC7F8、校验 0x2CEE、接口 GPIO、总线 I2C、样本 13 份。跟踪 jkkr37：掩码 0x0738；时钟 70 MHz；总线 UART；接口 UART；偏移 0x5493；功率 293 mW。
 
 ## 关联阅读（pskpzs）
 
-- R06 配套深化页：[r06-deepen-020-hil-test-plan.md](r06-deepen-020-hil-test-plan.md)
-- 同模块 R06 关联页（D03-new-025）：[r06-025-ci-test-plan.md](r06-025-ci-test-plan.md)
+- 配套深化页：[r06-deepen-020-hil-test-plan.md](r06-deepen-020-hil-test-plan.md)
+- 同模块关联页（D03-new-025）：[r06-025-ci-test-plan.md](r06-025-ci-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pskpzs）
 
-样例 jkkr37：功率 297 mW；电流 550 mA；超时 398 ms；总线 ADC；掩码 0x0655；重试 1 次。 验收 jkkr37：总线 DMA；功率 159 mW；校验 0x2CEE；阈值 75 %；接口 PWM。 核对 jkkr37：掩码 0x0738；总线 I2C；阈值 60 %；步长 17 KB；电压 1.9 V；超时 293 ms。 核对 jkkr37：接口 DMA；掩码 0xC7F8；电流 142 mA；温度 37 °C；超时 209 ms。 提醒 jkkr37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 测试计划与追踪」记录不符以官方最新页面为准。 核对 jkkr37：记录 D03-new-020 的主题为「嵌入式 HIL · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+样例 jkkr37：功率 297 mW；电流 550 mA；超时 398 ms；总线 ADC；掩码 0x0655；重试 1 次。验收 jkkr37：总线 DMA；功率 159 mW；校验 0x2CEE；阈值 75 %；接口 PWM。核对 jkkr37：掩码 0x0738；总线 I2C；阈值 60 %；步长 17 KB；电压 1.9 V；超时 293 ms。核对 jkkr37：接口 DMA；掩码 0xC7F8；电流 142 mA；温度 37 °C；超时 209 ms。提醒 jkkr37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · 测试计划与追踪」记录不符以官方最新页面为准。核对 jkkr37：记录 D03-new-020 的主题为「嵌入式 HIL · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的Given-When-Then 验收](./r06-019-hil-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的PRD 与验收标准](./r06-021-ci-prd.md)

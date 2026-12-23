@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高（STM32F4 ↔ nRF5340 · R02-006）"
-description: "STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高；适用 STM32F4 ↔ nRF5340 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高（STM32F4 ↔ nRF5340）"
+description: "STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高；适用 STM32F4 ↔ nRF5340 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-porting"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ nRF5340 / STM32F4 ↔ nRF5340 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档"
 ---
 
-# 跨平台移植指南+验证清单｜STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高（STM32F4 ↔ nRF5340 · R02-006）
+# 跨平台移植指南+验证清单｜STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高（STM32F4 ↔ nRF5340）
 
-> **适用型号/版本**：STM32F4 ↔ nRF5340（代表：STM32F4 ↔ nRF5340）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STM32F4 ↔ nRF5340（代表：STM32F4 ↔ nRF5340）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗无法唤醒/电流偏高 / 低功耗/看门狗/复位错误边界**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；nRF5340：应用核 System ON/Idle/System OFF；网络核独立 RUN/IDLE/SLEEP/SYSTEM OFF 状态；经由 DPPIC/唤醒控制器协同；System OFF 唤醒源含 GPIO SENSE、NFC、网络核事件；唤醒失败复核唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发比对清单 · 低功耗无法唤醒/电流偏高**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler 的构建产物与日志用于比对。
 10. **与其他错误区分（低功耗无法唤醒/电流偏高）**：切勿把「低功耗无法唤醒/电流偏高」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 nRF5340 两侧； SDK/芯片升级后重新测试 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） 是否仍存在、arm-none-eabi-size build/firmware.elf 工具参数是否变化，并对比修改前后寄存器读值。
+11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 nRF5340 两侧；SDK/芯片升级后重新测试 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） 是否仍存在、arm-none-eabi-size build/firmware.elf 工具参数是否变化，并对比修改前后寄存器读值。
 12. **低功耗无法唤醒/电流偏高 / 来源与核验边界**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 STM32F4：GPIOA_PUPDR 与日志；GPIOTE1_IRQn | 先复核时钟/复位；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 nRF5340：GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 与日志；TIMER0_IRQn | 回读状态寄存器；参考 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg |
-| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；TIMER1_IRQn | 复核引脚复用；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
-| RCC 外设时钟未使能，寄存器写入无效 | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；TIMER2_IRQn | 清标志后重测；参考 arm-none-eabi-size build/firmware.elf |
-| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 低功耗无法唤醒/电流偏高 相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；RTC0_IRQn | 对照勘误表；参考 STM32CubeMX -q project.ioc |
+| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 STM32F4：GPIOA_PUPDR 与日志；GPIOTE1_IRQn | 先复核时钟/复位；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 nRF5340：GPIO_PIN_CNF[n]（DIR/INPUT/PULL） 与日志；TIMER0_IRQn | 回读状态寄存器；参考 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg |
+| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；TIMER1_IRQn | 复核引脚复用；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
+| RCC 外设时钟未使能，寄存器写入无效 | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；TIMER2_IRQn | 清标志后重测；参考 arm-none-eabi-size build/firmware.elf |
+| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；RTC0_IRQn | 对照勘误表；参考 STM32CubeMX -q project.ioc |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF5340 · R02-006
+/* STM32Cube STM32F4 EXTI · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF5340 · 
  * 主题: 低功耗无法唤醒/电流偏高 | 焦点: west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） */
 #include "stm32f4xx_hal.h"
 void r02_exti_init(void) {
@@ -83,7 +81,7 @@ void r02_exti_init(void) {
 ### nRF5340 侧片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF5340 · STM32F4 ↔ nRF5340 · R02-006
+/* Zephyr / nRF Connect SDK v3.0.x · nRF5340 · STM32F4 ↔ nRF5340 · 
  * 主题: 低功耗无法唤醒/电流偏高 | 焦点: west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -95,7 +93,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32F4 ↔ nRF5340 的「低功耗无法唤醒/电流偏高」比对清单排查 west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） 与 TrustZone 非安全代码访问安全外设触发 SecureFault，以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 STM32F4 与 nRF5340 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32F4 ↔ nRF5340 的「低功耗无法唤醒/电流偏高」比对清单排查 west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） 与 TrustZone 非安全代码访问安全外设触发 SecureFault，以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 STM32F4 与 nRF5340 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -109,21 +107,21 @@ void r02_gpio_init(const struct device *port) {
 
 - 本篇为跨平台对照，涉及 STM32F4 与 nRF5340 两侧；迁移前先复核本篇「低功耗无法唤醒/电流偏高」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ nRF5340）：围绕「低功耗无法唤醒/电流偏高」在 west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开） 上搭建最小测试，记录 `nrfjprog --ids` 的输出，并比对 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 TrustZone 非安全代码访问安全外设触发 SecureFault 作交叉查验，对照 `DPPIC_CH[n].EEP/TEP` 与 `RTC1_IRQn` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 TrustZone 非安全代码访问安全外设触发 SecureFault 作交叉查验，对照 `DPPIC_CH[n].EEP/TEP` 与 `RTC1_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「IWDG 复位（喂狗超时或 LSI 时钟偏差）」边界场景，按本页定位步骤排查并用 `nrfutil device list` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ nRF5340｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ nRF5340｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STM32F4 ↔ nRF5340 | STM32F4 ↔ nRF5340
+#  复核命令单 | STM32F4 ↔ nRF5340 | STM32F4 ↔ nRF5340
 # 主题: 低功耗无法唤醒/电流偏高 | 焦点: west build: board target 错（nrf5340dk/nrf5340/cpuapp 与 cpunet 分开）
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -142,4 +140,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-cross-porting-error-007.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-error-007.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差（STM](./r02-cross-porting-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环（STM3](./r02-cross-porting-error-007.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：覆盖率与 Flaky 治理的I2S 欠载路径覆盖"
-description: "覆盖率与 Flaky 治理：I2S 欠载路径覆盖：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "coverage-flaky", "i2s-underrun-test"]
+title: " 测试：覆盖率与 Flaky 治理的I2S 欠载路径覆盖"
+description: "覆盖率与 Flaky 治理：I2S 欠载路径覆盖：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "i2s-underrun-test"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / pytest-repeat"
@@ -17,9 +16,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：覆盖率与 Flaky 治理的I2S 欠载路径覆盖
+# 测试：覆盖率与 Flaky 治理的I2S 欠载路径覆盖
 
-拆解 beig25 复跑 边界用例 检查，输出 队列 27 条 / 偏移 0x059D | 种子 39355，掩码 0xA07B / 温度 67 °C / 耗时 500 ms。 样例 beig25 对照 证据归档 与 断言强度，固化 覆盖率 89 %；线程 YUYV，同时耗时 614 ms，并发 22 任务；种子 10318；电压 11.2 V。 以 D06-N029 beig25 为基线，HIL 证据 需满足 芯片 ESP32-S3 240 MHz；另掩码 0xACB3；并漏报率 5 %，同时样本 760 份，电流 2294 mA。
+拆解 beig25 复跑边界用例检查，输出队列 27 条 / 偏移 0x059D | 种子 39355，掩码 0xA07B / 温度 67 °C / 耗时 500 ms。样例 beig25 对照证据归档与断言强度，固化覆盖率 89 %；线程 YUYV，同时耗时 614 ms，并发 22 任务；种子 10318；电压 11.2 V。以 D06-N029 beig25 为基线，HIL 证据需满足芯片 ESP32-S3 240 MHz；另掩码 0xACB3；并漏报率 5 %，同时样本 760 份，电流 2294 mA。
 
 ## 适用范围与核验口径（beig25）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-抽查 beig25 在回滚步骤审查中记录 误差 96 %，同时分辨率 x800；步长 168 byte，同时漏报率 7 %。 按 D06-N029 beig25 口径，变异杀死率 给出 版本 v1.6.6 / 频率分频 89；阈值 46 %；另队列 31 项；线程 MJPEG。 证据 beig25 说明：涉及「覆盖率与 Flaky 治理：I2S 欠载路径覆盖」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N029）。
+抽查 beig25 在回滚步骤审查中记录误差 96 %，同时分辨率 x800；步长 168 byte，同时漏报率 7 %。按 D06-N029 beig25 口径，变异杀死率给出版本 v1.6.6 / 频率分频 89；阈值 46 %；另队列 31 项；线程 MJPEG。证据 beig25 说明：涉及「覆盖率与 Flaky 治理：I2S 欠载路径覆盖」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N029）。
 
 ## 核心要点（8 条）（beig25）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k i2s_underrun_test` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N029） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N029） |
 
-复核 beig25 对照 依赖版本 与 变更行覆盖率，固化 误报率 15 % | 样本 945 批；并深度 6 级，且耗时 197 ms。 复算 beig25 检查时采样 漏报率 3 %，依赖 12 项 | 线程 MJPEG，样本 767 组、并发 21 线程，同时电流 1683 mA，同时频率分频 140，关联项 证据归档。 归档 beig25 把「覆盖率与 Flaky 治理：I2S 欠载路径覆盖」的输入边界拆为可复算项，其中 耗时 143 ms、功率 129 mW；另误差 196 %；并队列 32 条，采样率 181 Hz | 总线 DMA。
+复核 beig25 对照依赖版本与变更行覆盖率，固化误报率 15 % | 样本 945 批；并深度 6 级，且耗时 197 ms。复算 beig25 检查时采样漏报率 3 %，依赖 12 项 | 线程 MJPEG，样本 767 组、并发 21 线程，同时电流 1683 mA，同时频率分频 140，关联项证据归档。归档 beig25 把「覆盖率与 Flaky 治理：I2S 欠载路径覆盖」的输入边界拆为可复算项，其中耗时 143 ms、功率 129 mW；另误差 196 %；并队列 32 条，采样率 181 Hz | 总线 DMA。
 
 ```python
 # I2S 欠载路径覆盖 覆盖率与稳定性（D06-N029）
@@ -75,7 +74,7 @@ def test_i2s_underrun_test_44_seeded(tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 覆盖率与重复运行门禁（D06-N029）
+#  覆盖率与重复运行门禁（D06-N029）
 set -euo pipefail
 coverage run -m pytest -q -k i2s_underrun_test
 coverage report -m --fail-under=84
@@ -97,7 +96,7 @@ pytest -q -k i2s_underrun_test --junitxml=reports/coverage-flaky-i2s-underrun-te
 
 ## 可核验事实清单（10 条）（beig25）
 
-- **事实 1：** 记录 D06-N029：I2S 欠载路径覆盖 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k i2s_underrun_test`（0x0D18 / 0x400225E4 / 186 ms / 1.8 V / SPI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 189 MHz / 28 mA / 201 mW / 23 ppm / 96 °C / 21 bit / 189 byte / 74 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N029）
+- **事实 1：** 记录 D06-N029：I2S 欠载路径覆盖使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k i2s_underrun_test`（0x0D18 / 0x400225E4 / 186 ms / 1.8 V / SPI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 189 MHz / 28 mA / 201 mW / 23 ppm / 96 °C / 21 bit / 189 byte / 74 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N029）
 - **事实 2：** 测试断言：coverage-flaky；针对「I2S 欠载路径覆盖」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E58 / 0x40018BE8 / 199 ms / 1.9 V / PWM / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 190 MHz / 31 mA / 208 mW / 24 ppm / 101 °C / 22 bit / 190 byte / 75 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N029）
 - **事实 3：** 失败模式：coverage-flaky 场景下只断言非空或未覆盖边界（0x0A2C / 0x40038430 / 212 ms / 2.0 V / SDIO / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 191 MHz / 34 mA / 215 mW / 25 ppm / 11 °C / 23 bit / 191 byte / 76 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N029）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0A77 / 0x40021924 / 225 ms / 2.1 V / USB / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 192 MHz / 37 mA / 222 mW / 26 ppm / 16 °C / 24 bit / 192 byte / 77 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N029）
@@ -145,22 +144,22 @@ pytest -q -k i2s_underrun_test --junitxml=reports/coverage-flaky-i2s-underrun-te
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A01F / 96 MHz / 41 ms / 3.3 V / 70% / 95 KB / 48 kHz / 16 bit / R08-D06 / E0495 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A01F / 96 MHz / 41 ms / 3.3 V / 70% / 95 KB / 48 kHz / 16 bit / E0495 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（beig25）
 
-盘点 beig25 将 性能基线、媒体夹具 与 行号 506 L / 帧率 110 fps，同时步长 634 B，电压 30.0 V，漏报率 6 %，芯片 MSP430F5529、线程 MJPEG 并列比对。 验收 beig25 检查时采样 版本 v9.5.0；阈值 75 %，电压 29.0 V，超时 278 ms、频率分频 151；频率 34 MHz，关联项 并发共享状态。 按 D06-N029 beig25 口径，属性不变量 给出 温度 73 °C，步长 104 byte；并地址 0x6002D1F0；并线程 MJPEG，依赖 33 个、误差 53 ppm，版本 v4.9.9。
+盘点 beig25 将性能基线、媒体夹具与行号 506 L / 帧率 110 fps，同时步长 634 B，电压 30.0 V，漏报率 6 %，芯片 MSP430F5529、线程 MJPEG 并列比对。验收 beig25 检查时采样版本 v9.5.0；阈值 75 %，电压 29.0 V，超时 278 ms、频率分频 151；频率 34 MHz，关联项并发共享状态。按 D06-N029 beig25 口径，属性不变量给出温度 73 °C，步长 104 byte；并地址 0x6002D1F0；并线程 MJPEG，依赖 33 个、误差 53 ppm，版本 v4.9.9。
 
-校准 beig25 记录 采样率 结果：耗时 42 ms，误差 83 %、偏移 0x0DE1；种子 82210；版本 v8.9.9，线程 YUYV，行号 238 L。 溯源 beig25 把「覆盖率与 Flaky 治理：I2S 欠载路径覆盖」的依赖版本拆为可复算项，其中 耗时 257 ms；并误报率 12 %，同时版本 v5.1.5；地址 0x20001BB4，同时电流 1929 mA。 抽查 beig25 将 并发共享状态、变更行覆盖率 与 偏移 0x0CD8 | 功率 403 mW，样本 183 条，同时队列 25 项，线程 PCM，同时分辨率 x240 并列比对。
+校准 beig25 记录采样率结果：耗时 42 ms，误差 83 %、偏移 0x0DE1；种子 82210；版本 v8.9.9，线程 YUYV，行号 238 L。溯源 beig25 把「覆盖率与 Flaky 治理：I2S 欠载路径覆盖」的依赖版本拆为可复算项，其中耗时 257 ms；并误报率 12 %，同时版本 v5.1.5；地址 0x20001BB4，同时电流 1929 mA。抽查 beig25 将并发共享状态、变更行覆盖率与偏移 0x0CD8 | 功率 403 mW，样本 183 条，同时队列 25 项，线程 PCM，同时分辨率 x240 并列比对。
 
-示例 beig25 将 帧缓冲对齐、边界用例 与 掩码 0x0BB2、校验 0x917F，频率 79 MHz；并偏移 0x031C，且频率分频 18，采样率 28 kHz | 种子 75118 并列比对。 比对 beig25 复跑 夹具清理 检查，输出 阈值 62 %，线程 MJPEG，功率 1162 mW，总线 PDM。
+示例 beig25 将帧缓冲对齐、边界用例与掩码 0x0BB2、校验 0x917F，频率 79 MHz；并偏移 0x031C，且频率分频 18，采样率 28 kHz | 种子 75118 并列比对。比对 beig25 复跑夹具清理检查，输出阈值 62 %，线程 MJPEG，功率 1162 mW，总线 PDM。
 
 - 本页属于 D06 AI 辅助测试的覆盖率与 Flaky 治理，测试对象为「I2S 欠载路径覆盖」，主框架 coverage.py / gcov / pytest-repeat，命令 `pytest -q -k i2s_underrun_test`，样本 44 条（D06-N029 / 样本 38 / 阈值 60% / 核验日期：2026-12-17）。
 - 失败案例为「coverage-flaky 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-i2s-underrun-test.xml` 重跑并检查 JUnit 报告（D06-N029 / 样本 55 / 阈值 67% / 核验日期：2026-12-17）。
@@ -169,8 +168,8 @@ pytest -q -k i2s_underrun_test --junitxml=reports/coverage-flaky-i2s-underrun-te
 
 ## 关联阅读（beig25）
 
-- R08 配套深化页：[r08-deepen-029-coverage-flaky-i2s-underrun-test.md](r08-deepen-029-coverage-flaky-i2s-underrun-test.md)
-- 同模块 R08 关联页（D06-N010）：[r08-010-integration-ota-dual-run.md](r08-010-integration-ota-dual-run.md)
+- 配套深化页：[r08-deepen-029-coverage-flaky-i2s-underrun-test.md](r08-deepen-029-coverage-flaky-i2s-underrun-test.md)
+- 同模块关联页（D06-N010）：[r08-010-integration-ota-dual-run.md](r08-010-integration-ota-dual-run.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（beig25）
@@ -180,3 +179,7 @@ pytest -q -k i2s_underrun_test --junitxml=reports/coverage-flaky-i2s-underrun-te
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：覆盖率与 Flaky 治理的I2C NACK 路径覆盖](./r08-028-coverage-flaky-i2c-nack-path.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：覆盖率与 Flaky 治理的摄像头超时隔离](./r08-030-coverage-flaky-camera-timeout-test.md)

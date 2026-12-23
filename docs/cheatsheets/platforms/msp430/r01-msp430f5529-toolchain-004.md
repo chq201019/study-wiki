@@ -1,15 +1,13 @@
 ---
-title: "MSP430F5529 工具链命令速查表：UniFlash 烧录（MSP430F5528 · R01-004）"
-description: "MSP430F5529 工具链命令速查表：UniFlash 烧录；适用 MSP430F5528 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F5529 工具链命令速查表：UniFlash 烧录（MSP430F5528）"
+description: "MSP430F5529 工具链命令速查表：UniFlash 烧录；适用 MSP430F5528 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F5529 / MSP430F5528 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
@@ -20,9 +18,9 @@ sources:
   - "MSP430F5529 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# MSP430F5529 工具链命令速查表：UniFlash 烧录（MSP430F5528 · R01-004）
+# MSP430F5529 工具链命令速查表：UniFlash 烧录（MSP430F5528）
 
-> **适用型号/版本**：MSP430F5529（代表型号：MSP430F5528）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F5529（代表型号：MSP430F5528）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ minicom -D /dev/ttyACM0 -b 9600
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-msp430f5529-toolchain-002](./r01-msp430f5529-toolchain-002.md)
+
+---
+
+**上一篇**：[MSP430F5529 工具链命令速查表：MSP430Flasher（MSP430F5529](./r01-msp430f5529-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F5529 工具链命令速查表：生成 HEX（MSP-EXP430F5529LP](./r01-msp430f5529-toolchain-005.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32F0 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（Nucleo-F030R8 · R02-004）"
-description: "STM32F0 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器；适用 Nucleo-F030R8 与 STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F0 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（Nucleo-F030R8）"
+description: "STM32F0 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器；适用 Nucleo-F030R8 与 STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f0"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f0"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F0 / Nucleo-F030R8 / STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F0 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（Nucleo-F030R8 · R02-004）
+# STM32F0 外设/寄存器速查表：IWDG/WWDG 看门狗寄存器（Nucleo-F030R8）
 
-> **适用型号/版本**：STM32F0（代表：Nucleo-F030R8）｜ **SDK/工具链**：STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：STM32F0（代表：Nucleo-F030R8）｜ **SDK/工具链**：STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **IWDG/WWDG 看门狗寄存器 / 时钟使能、复位与访问前提**：写代码前先锁定 GPIOA_MODER 复用 AF0–AF7 的外设时钟/复位是否已使能；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设定顺序（焦点 GPIOA_MODER 复用 AF0–AF7） · IWDG/WWDG 看门狗寄存器**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIOA_MODER 复用 AF0–AF7 与 GPIOA_OTYPER 查明写入生效。
 8. **中断优先级与并发（IWDG/WWDG 看门狗寄存器）**：EXTI1 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **IWDG/WWDG 看门狗寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32F0；Stop 唤醒后未重新设定时钟导致 UART 波特率错误 是「IWDG/WWDG 看门狗寄存器」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
+9. **IWDG/WWDG 看门狗寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 STM32F0；Stop 唤醒后未重新设定时钟导致 UART 波特率错误是「IWDG/WWDG 看门狗寄存器」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **IWDG/WWDG 看门狗寄存器 / 调试观测与读回**：运用 arm-none-eabi-size build/firmware.elf、STM32CubeMX -q project.ioc 或调试器读回 GPIOA_MODER 复用 AF0–AF7 与外设状态寄存器；结合 PB13/PB14/PB15（SPI2 SCK/MISO/MOSI） 的实测波形/电平判断是设置异常还是电气异常。
-11. **迁移与兼容性比对 · IWDG/WWDG 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_BSRR/BRR 等目标寄存器逐项测试。
+11. **迁移与兼容性比对 · IWDG/WWDG 看门狗寄存器**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_BSRR/BRR 等目标寄存器逐项测试。
 12. **来源与边界说明（IWDG/WWDG 看门狗寄存器）**：核验日期 2026-12-16；基于 ST STM32F0 系列 Datasheet Pin Definitions（相应封装） 与 ST STM32CubeF0 v1.11.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F0 HAL · STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x · Nucleo-F030R8 · R02-004
+/* STM32Cube STM32F0 HAL · STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x · Nucleo-F030R8 · 
  * 主题: IWDG/WWDG 看门狗寄存器 | 焦点: GPIOA_MODER 复用 AF0–AF7 */
 #include "stm32f0xx_hal.h"
 void r02_gpio_init(void) {
@@ -81,7 +79,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F0（Nucleo-F030R8）的「IWDG/WWDG 看门狗寄存器」场景，先锁定焦点资源 GPIOA_MODER 复用 AF0–AF7 与 GPIOA_OTYPER，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F0（Nucleo-F030R8）的「IWDG/WWDG 看门狗寄存器」场景，先锁定焦点资源 GPIOA_MODER 复用 AF0–AF7 与 GPIOA_OTYPER，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「IWDG/WWDG 看门狗寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（Nucleo-F030R8）：围绕「IWDG/WWDG 看门狗寄存器」在 GPIOA_MODER 复用 AF0–AF7 上搭建最小复验，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并比对 `GPIOA_IDR/ODR` 的读回值。
-- 任务 B：以 GPIOA_OTYPER 作交叉复核，对照 `TIM14_CCMR1` 与 `EXTI4` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIOA_OTYPER 作交叉复核，对照 `TIM14_CCMR1` 与 `EXTI4` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1 PWM 无输出（BDTR.MOE=0）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Nucleo-F030R8｜SDK STM32CubeF0 v1.11.x｜文档 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-F030R8｜SDK STM32CubeF0 v1.11.x｜文档 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | STM32F0 | Nucleo-F030R8
+#  复核命令单 | STM32F0 | Nucleo-F030R8
 # 主题: IWDG/WWDG 看门狗寄存器 | 焦点: GPIOA_MODER 复用 AF0–AF7
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f0x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-stm32-f0-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f0-periph-005.md)
+
+---
+
+**上一篇**：[STM32F0 外设/寄存器速查表：低功耗模式与唤醒寄存器（STM32F072CBT6 · R0](./r02-stm32-f0-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F0 外设/寄存器速查表：外设时钟使能与复位（STM32F070F6P6 ·](./r02-stm32-f0-periph-005.md)

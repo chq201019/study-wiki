@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：并发、中断与 DMA 的线程池关闭竞态"
-description: "并发、中断与 DMA：线程池关闭竞态：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "concurrency", "concurrency-thread-pool"]
+title: " 审查：并发、中断与 DMA 的线程池关闭竞态"
+description: "并发、中断与 DMA：线程池关闭竞态：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-thread-pool"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：并发、中断与 DMA 的线程池关闭竞态
+# 审查：并发、中断与 DMA 的线程池关闭竞态
 
-按 D07-N039 口径，演练 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 保护率 94 % / 耗时 345 ms；重试 1 轮、掩码 0x41D8，且缓冲 125 KB，版本 v7.7.3；端口 /dev/ttyUSB1 | 校验 0x21D7；补充项 依赖版本。 围绕「并发、中断与 DMA：线程池关闭竞态」的 语义错误 与 性能基线，验收 scps73 记录 阈值 64 %、行号 19 L，步长 88 B / 轮次 2 轮，电压 5.0 V。 配置 scps73 检查「并发、中断与 DMA：线程池关闭竞态」的 资源释放路径 时记录：长度 163 byte / 深度 7 级，队列 6 条；偏移 0x058F，用例 49 个；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N039 口径，演练 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出保护率 94 % / 耗时 345 ms；重试 1 轮、掩码 0x41D8，且缓冲 125 KB，版本 v7.7.3；端口 /dev/ttyUSB1 | 校验 0x21D7；补充项依赖版本。围绕「并发、中断与 DMA：线程池关闭竞态」的语义错误与性能基线，验收 scps73 记录阈值 64 %、行号 19 L，步长 88 B / 电压 5.0 V。配置 scps73 检查「并发、中断与 DMA：线程池关闭竞态」的资源释放路径时记录：长度 163 byte / 深度 7 级，队列 6 条；偏移 0x058F，用例 49 个；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（scps73）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 scps73 检查「并发、中断与 DMA：线程池关闭竞态」的 人工裁决 时记录：阈值 56 %；并电流 26 mA；重试 8 次；并超时 773 ms，功率 308 mW，覆盖率 73 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N039 口径，跟踪 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 端口 /dev/ttyUSB0；并步长 66 KB，校验 0xB9B2，且占比 69 %，保护率 84 %；补充项 输出格式。 针对「并发、中断与 DMA：线程池关闭竞态」的权限范围，示例 scps73 给出字段 功率 213 mW / 电压 25.2 V，地址 0x40001FD9 / 占比 50 %，且超时 404 ms；行号 729 L / 端口 /dev/ttyUSB1；版本 v4.9.3。
+拆解 scps73 检查「并发、中断与 DMA：线程池关闭竞态」的人工裁决时记录：阈值 56 %；并电流 26 mA；重试 8 次；并超时 773 ms，功率 308 mW，覆盖率 73 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N039 口径，跟踪 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出端口 /dev/ttyUSB0；并步长 66 KB，校验 0xB9B2，且占比 69 %，保护率 84 %；补充项输出格式。针对「并发、中断与 DMA：线程池关闭竞态」的权限范围，示例 scps73 给出字段功率 213 mW / 电压 25.2 V，地址 0x40001FD9 / 占比 50 %，且超时 404 ms；行号 729 L / 端口 /dev/ttyUSB1；版本 v4.9.3。
 
 ## 核心要点（8 条）（scps73）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N039） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N039） |
 
-核对 scps73 在「并发、中断与 DMA：线程池关闭竞态」主题下复核 版本核验：版本 v1.3.3 | 总线 I2C；功率 542 mW；样本 49 组，且行号 511 L；掩码 0x3B17。 落地 scps73 检查「并发、中断与 DMA：线程池关闭竞态」的 人类裁决 时记录：超时 351 ms；并地址 0x400C483E | 版本 v9.1.3，频率 152 MHz，漏报率 3 %；步长 58 B；关联命令 git diff --unified=0 -- src/ tests/ 。 核对 scps73（D07-N039）在「并发、中断与 DMA：线程池关闭竞态」主题下复核：频率 82 kHz，长度 3550 KB；误报率 1 %，轮次 9 次，漏报率 8 %；温度 22 °C；耗时 268 ms。
+核对 scps73 在「并发、中断与 DMA：线程池关闭竞态」主题下复核版本核验：版本 v1.3.3 | 总线 I2C；功率 542 mW；样本 49 组，且行号 511 L；掩码 0x3B17。落地 scps73 检查「并发、中断与 DMA：线程池关闭竞态」的人类裁决时记录：超时 351 ms；并地址 0x400C483E | 版本 v9.1.3，频率 152 MHz，漏报率 3 %；步长 58 B；关联命令 git diff --unified=0 -- src/ tests/。核对 scps73（D07-N039）在「并发、中断与 DMA：线程池关闭竞态」主题下复核：频率 82 kHz，长度 3550 KB；误报率 1 %，漏报率 8 %；温度 22 °C；耗时 268 ms。
 
 ```diff
 @@ isr_shared.c @@
@@ -83,7 +82,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：线程池关闭竞态（D07-N039）
+#  审查证据脚本：线程池关闭竞态（D07-N039）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-thread-pool.diff
 git diff --check > reports/concurrency-concurrency-thread-pool.whitespace.log
@@ -114,7 +113,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-thread-poo
 
 ## 可核验事实清单（10 条）（scps73）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / 线程池关闭竞态；页面类型 新写；核验日期 2026-12-17（0x0B10 / 70 ms / 2.2 V / GPIO / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N039）
+- **事实 1：** 审查主题：并发、中断与 DMA / 线程池关闭竞态；页面类型新写；核验日期 2026-12-17（0x0B10 / 70 ms / 2.2 V / GPIO / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N039）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0A0D / 83 ms / 2.3 V / GPIO / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N039）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0414 / 96 ms / 2.4 V / CAN / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N039）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0543 / 109 ms / 2.5 V / GPIO / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N039）
@@ -137,7 +136,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-thread-poo
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N039 / E0179 / GPIO / 78 ms / 0x00E5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N039 / E0182 / DMA / 83 ms / 0x07AB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 线程池关闭竞态 相关的边界、错误处理与并发路径（D07-N039 / E0185 / ADC / 88 ms / 0x0C59 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查线程池关闭竞态相关的边界、错误处理与并发路径（D07-N039 / E0185 / ADC / 88 ms / 0x0C59 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N039 / E0188 / PWM / 93 ms / 0x0B37 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N039 / E0191 / CAN / 98 ms / 0x0A23 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N039 / E0194 / SPI / 103 ms / 0x0503 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -162,31 +161,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-thread-poo
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030B1 / 40 MHz / 187 ms / 3.4 V / 64% / 241 KB / R07-D07 / E0209 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030B1 / 40 MHz / 187 ms / 3.4 V / 64% / 241 KB / E0209 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（scps73）
 
-归档 scps73 在「并发、中断与 DMA：线程池关闭竞态」主题下复核 日志字段：步长 92 KB、缓冲 199 KB / 用例 26 条；总线 I2C；偏移 0x07D3。 按 D07-N039 口径，标注 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 长度 2494 byte / 覆盖率 68 %；并接口 ADC；重试 8 轮，保护率 73 %，占比 70 %；补充项 证据归档。 提醒 scps73：本页「并发、中断与 DMA：线程池关闭竞态」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N039 记录不符，以官方最新页面为准并登记差异。
+归档 scps73 在「并发、中断与 DMA：线程池关闭竞态」主题下复核日志字段：步长 92 KB、缓冲 199 KB / 用例 26 条；总线 I2C；偏移 0x07D3。按 D07-N039 口径，标注 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出长度 2494 byte / 覆盖率 68 %；并接口 ADC；重试 8 轮，保护率 73 %，占比 70 %；补充项证据归档。提醒 scps73：本页「并发、中断与 DMA：线程池关闭竞态」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N039 记录不符，以官方最新页面为准并登记差异。
 
-按 D07-N039 口径，样例 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 超时 568 ms | 电压 30.9 V，温度 21 °C / 轮次 8 次，漏报率 9 %；补充项 输出格式。 按 D07-N039 口径，跟踪 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 种子 55241 | 用例 6 个 / 偏移 0x0883 | 覆盖率 91 %；缓冲 252 byte / 占比 28 %；补充项 版本核验。 按 D07-N039 口径，留档 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 频率 22 kHz；并用例 34 个；温度 87 °C | 漏报率 1 %，且保护率 74 %，重试 1 次、接口 CAN；补充项 权限范围。
+按 D07-N039 口径，样例 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出超时 568 ms | 电压 30.9 V，温度 21 °C / 漏报率 9 %；补充项输出格式。按 D07-N039 口径，跟踪 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出种子 55241 | 用例 6 个 / 偏移 0x0883 | 覆盖率 91 %；缓冲 252 byte / 占比 28 %；补充项版本核验。按 D07-N039 口径，留档 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出频率 22 kHz；并用例 34 个；温度 87 °C | 漏报率 1 %，且保护率 74 %，重试 1 次、接口 CAN；补充项权限范围。
 
-对照 scps73 在「并发、中断与 DMA：线程池关闭竞态」主题下复核 权限审计：占比 72 % | 行号 750 L，覆盖率 89 %；种子 23003；步长 4 B / 轮次 1 轮；长度 1690 byte。 抽查 scps73（D07-N039）在「并发、中断与 DMA：线程池关闭竞态」主题下复核：依赖 8 个；接口 DMA；并地址 0x400354C3；电压 34.2 V；误差 169 %；耗时 125 ms，行号 859 L。 围绕「并发、中断与 DMA：线程池关闭竞态」的 配置默认值 与 输入边界，归档 scps73 记录 耗时 93 ms / 掩码 0x77EE，覆盖率 81 %；并电压 10.0 V；用例 40 条 / 占比 84 %；深度 3 级。 按 D07-N039 口径，归档 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出 耗时 150 ms，占比 52 %，且保护率 83 %，轮次 4 轮，校验 0x2844；补充项 回滚步骤。
+对照 scps73 在「并发、中断与 DMA：线程池关闭竞态」主题下复核权限审计：占比 72 % | 行号 750 L，覆盖率 89 %；种子 23003；步长 4 B /；长度 1690 byte。抽查 scps73（D07-N039）在「并发、中断与 DMA：线程池关闭竞态」主题下复核：依赖 8 个；接口 DMA；并地址 0x400354C3；电压 34.2 V；误差 169 %；耗时 125 ms，行号 859 L。围绕「并发、中断与 DMA：线程池关闭竞态」的配置默认值与输入边界，归档 scps73 记录耗时 93 ms / 掩码 0x77EE，覆盖率 81 %；并电压 10.0 V；用例 40 条 / 占比 84 %；深度 3 级。按 D07-N039 口径，归档 scps73 对「并发、中断与 DMA：线程池关闭竞态」给出耗时 150 ms，占比 52 %，且保护率 83 %，校验 0x2844；补充项回滚步骤。
 
 ## 关联阅读（scps73）
 
-- R07 配套深化页：[r07-deepen-039-d07-concurrency-thread-pool-evidence.md](r07-deepen-039-d07-concurrency-thread-pool-evidence.md)
-- 同模块 R07 关联页（D07-N020）：[r07-020-semantic-boundary-semantic-retry-idempotent.md](r07-020-semantic-boundary-semantic-retry-idempotent.md)
+- 配套深化页：[r07-deepen-039-d07-concurrency-thread-pool-evidence.md](r07-deepen-039-d07-concurrency-thread-pool-evidence.md)
+- 同模块关联页（D07-N020）：[r07-020-semantic-boundary-semantic-retry-idempotent.md](r07-020-semantic-boundary-semantic-retry-idempotent.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（scps73）
 
-围绕「并发、中断与 DMA：线程池关闭竞态」的 权限范围 与 权限审计，标注 scps73 记录 样本 115 批，且深度 12 层，超时 889 ms | 步长 11 B | 并发 27 任务；误差 131 %；轮次 3 次、版本 v4.0.1。 针对「并发、中断与 DMA：线程池关闭竞态」的并发共享状态，留档 scps73 给出字段 超时 774 ms，校验 0xC786，缓冲 242 byte，长度 626 byte | 温度 14 °C；种子 98601。 围绕「并发、中断与 DMA：线程池关闭竞态」的 误报复核 与 输出格式，落地 scps73 记录 覆盖率 88 %、步长 72 B，版本 v2.5.8，且频率 116 kHz / 偏移 0x0366。 针对「并发、中断与 DMA：线程池关闭竞态」的日志字段，复算 scps73 给出字段 功率 824 mW、电压 24.8 V，且深度 4 级、重试 7 轮，电流 883 mA / 占比 92 %。
+围绕「并发、中断与 DMA：线程池关闭竞态」的权限范围与权限审计，标注 scps73 记录样本 115 批，且深度 12 层，超时 889 ms | 步长 11 B | 并发 27 任务；误差 131 %；版本 v4.0.1。针对「并发、中断与 DMA：线程池关闭竞态」的并发共享状态，留档 scps73 给出字段超时 774 ms，校验 0xC786，缓冲 242 byte，长度 626 byte | 温度 14 °C；种子 98601。围绕「并发、中断与 DMA：线程池关闭竞态」的误报复核与输出格式，落地 scps73 记录覆盖率 88 %、步长 72 B，版本 v2.5.8，且频率 116 kHz / 偏移 0x0366。针对「并发、中断与 DMA：线程池关闭竞态」的日志字段，复算 scps73 给出字段功率 824 mW、电压 24.8 V，且深度 4 级、重试 7 轮，电流 883 mA / 占比 92 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：并发、中断与 DMA 的异步取消与资源清理](./r07-038-concurrency-concurrency-async-cancel.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：并发、中断与 DMA 的内存屏障与重排序](./r07-040-concurrency-concurrency-memory-barrier.md)

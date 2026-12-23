@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：构建与编译命令（Allwinner A64（Pine64/Orange Pi Win） · R02-008）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：构建与编译命令；适用 Allwinner A64（Pine64/Orange Pi Win） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：构建与编译命令（Allwinner A64（Pine64/Orange Pi Win））"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：构建与编译命令；适用 Allwinner A64（Pine64/Orange Pi Win） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/allwinner"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner A64（Pine64/Orange Pi Win） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：构建与编译命令（Allwinner A64（Pine64/Orange Pi Win） · R02-008）
+# 全志 H3/H6/A64/D1 工具链命令速查表：构建与编译命令（Allwinner A64（Pine64/Orange Pi Win））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner A64（Pine64/Orange Pi Win））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner A64（Pine64/Orange Pi Win））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位（构建与编译命令）**：gpiodetect；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **构建与编译命令｜固件校验、熔丝/选项与回读**：先比对 gpioset -c gpiochip0 6=1 的校验/回读选项；D1 运用 H3/H6 的设备树/引脚功能错误（SoC 差异） 高发于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **构建与编译命令 / 低功耗与功耗测量命令**：Linux SBC：`poweroff`/`reboot`、关闭外设（HDMI/USB/以太网/Wi-Fi）、CPU 调频、温控；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 gpiodetect 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移与复现构建 · 构建与编译命令**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移与复现构建 · 构建与编译命令**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验（构建与编译命令）**：核验日期 2026-12-16；基于 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree 与 xfel / sunxi-fel 工具与 Linux 6.6 文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（构建与编译命令） | `dmesg / grep -i sunxi` | Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | R02-008 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
-| 构建/编译（构建与编译命令） | `xfel version（D1 HID/FEL 工具）` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-008 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
-| 烧录/下载（构建与编译命令） | `gpiodetect` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | R02-008 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
-| 调试/寄存器查看（构建与编译命令） | `gpioinfo` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | R02-008 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
-| 日志/产物核验（构建与编译命令） | `gpioget -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | R02-008 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
+| 版本/环境排查（构建与编译命令） | `dmesg / grep -i sunxi` | Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
+| 构建/编译（构建与编译命令） | `xfel version（D1 HID/FEL 工具）` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
+| 烧录/下载（构建与编译命令） | `gpiodetect` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
+| 调试/寄存器查看（构建与编译命令） | `gpioinfo` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本篇版本） | 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
+| 日志/产物核验（构建与编译命令） | `gpioget -c gpiochip0 6` | Linux 6.1/6.6 mainline（pinctrl-sunxi（按本表版本） | 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · 工具链命令 · 构建与编译命令（R02-008）
+# 全志 H3/H6/A64/D1 · 工具链命令 · 构建与编译命令（）
 # 适用: Allwinner A64（Pine64/Orange Pi Win） | SDK: Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x | 核验: 2026-12-16
 dmesg | grep -i sunxi
 xfel version（D1 HID/FEL 工具）
 gpiodetect
 gpioinfo
-echo 'R02-008 | 构建与编译命令 | cat /sys/kernel/debug/pinctrl/'
+echo ' | 构建与编译命令 | cat /sys/kernel/debug/pinctrl/'
 ```
 
 ## 使用与核验建议
 
-本篇面向 全志 H3/H6/A64/D1（Allwinner A64（Pine64/Orange Pi Win））的「构建与编译命令」场景，先锁定焦点资源 cat /sys/kernel/debug/pinctrl/*/pinmux-pins 与 echo 0 > /sys/class/pwm/pwmchip0/export，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向全志 H3/H6/A64/D1（Allwinner A64（Pine64/Orange Pi Win））的「构建与编译命令」场景，先锁定焦点资源 cat /sys/kernel/debug/pinctrl/*/pinmux-pins 与 echo 0 > /sys/class/pwm/pwmchip0/export，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-008 | 构建与编译命令 | cat /sys/kernel/debug/pinctrl/'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「构建与编译命令」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（Allwinner A64（Pine64/Orange Pi Win））：围绕「构建与编译命令」在 cat /sys/kernel/debug/pinctrl/*/pinmux-pins 上搭建最小复验，记录 `ls /sys/class/pwm/` 的输出，并查验 `PWM 寄存器（PWM_CTRL/PWM_CH0_PERIOD 等，按 SoC）` 的读回值。
-- 任务 B：以 echo 0 > /sys/class/pwm/pwmchip0/export 作交叉排查，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `AXP PMIC 中断（H3/H6/A64 板）` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 echo 0 > /sys/class/pwm/pwmchip0/export 作交叉排查，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `AXP PMIC 中断（H3/H6/A64 板）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「gpioset EBUSY（引脚被 gpio-keys/leds/外设驱动占用）」边界场景，按本篇定位步骤排查并用 `cat /sys/class/thermal/thermal_zone0/temp` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner A64（Pine64/Orange Pi Win）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 Allwinner A64（Pine64/Orange Pi Win）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner A64（Pine64/Orange Pi Win）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner A64（Pine64/Orange Pi Win）
 # 主题: 构建与编译命令 | 焦点: cat /sys/kernel/debug/pinctrl/*/pinmux-pins
 xfel version（D1 HID/FEL 工具）
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 6
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-allwinner-toolchain-009.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-toolchain-009.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：目标芯片/板级选择（Allwinner H6（](./r02-allwinner-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：烧录与下载命令（Allwinner D1（Ma](./r02-allwinner-toolchain-009.md)

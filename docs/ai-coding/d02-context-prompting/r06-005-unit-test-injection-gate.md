@@ -1,9 +1,8 @@
 ---
-title: "提示工程：单元测试任务书 的注入隔离与验收"
-description: "单元测试任务书 · 注入隔离与验收：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "unit-test", "injection-gate"]
+title: "提示工程：单元测试任务书的注入隔离与验收"
+description: "单元测试任务书 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "injection-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：单元测试任务书 的注入隔离与验收
+# 提示工程：单元测试任务书的注入隔离与验收
 
-配置 emuu61：电流 608 mA，校验 0xCC09，阈值 78 %，步长 58 B，时钟 145 MHz。 对照 emuu61：重试 7 次；接口 CAN；频率 84 kHz；掩码 0x0729；主题 单元测试任务书 · 注入隔离与验收。 基线 emuu61：温度 15 °C；步长 24 B；偏移 0xA9D1；超时 392 ms；总线 CAN；频率 656 kHz。
+配置 emuu61：电流 608 mA，校验 0xCC09，阈值 78 %，步长 58 B，时钟 145 MHz。对照 emuu61：重试 7 次；接口 CAN；频率 84 kHz；掩码 0x0729；主题单元测试任务书 · 注入隔离与验收。基线 emuu61：温度 15 °C；步长 24 B；偏移 0xA9D1；超时 392 ms；总线 CAN；频率 656 kHz。
 
 ## 适用范围与核验口径（okdnwg）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 emuu61：超时 54 ms；校验 0xCC09；温度 58 °C；接口 PWM。 记录 emuu61：时钟 92 MHz；重试 3 轮；电压 3.6 V；总线 ADC。 记录 emuu61：步长 13 B，样本 84 组，总线 SPI，温度 31 °C，频率 478 kHz。
+归档 emuu61：超时 54 ms；校验 0xCC09；温度 58 °C；接口 PWM。记录 emuu61：时钟 92 MHz；重试 3 轮；电压 3.6 V；总线 ADC。记录 emuu61：步长 13 B，样本 84 组，总线 SPI，温度 31 °C，频率 478 kHz。
 
 ## 核心要点（8 条）（okdnwg）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-005） |
 | `promptfoo eval -c eval_unit-test-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-005） |
 
-记录 emuu61：重试 1 次、样本 45 份、电压 2.2 V、步长 61 B、阈值 57 %、电流 791 mA。 示例 emuu61：总线 CAN，重试 7 轮，校验 0xDDA9，超时 243 ms，偏移 0x2D09。 记录 emuu61：校验 0xE7A0；重试 5 轮；温度 37 °C；掩码 0x0729；样本 75 份。
+记录 emuu61：重试 1 次、样本 45 份、电压 2.2 V、步长 61 B、阈值 57 %、电流 791 mA。示例 emuu61：总线 CAN，重试 7 轮，校验 0xDDA9，超时 243 ms，偏移 0x2D09。记录 emuu61：校验 0xE7A0；重试 5 轮；温度 37 °C；掩码 0x0729；样本 75 份。
 
 ```markdown
 # 任务书模板：单元测试任务书 · 注入隔离与验收（D02-new-005）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E06A / 128 MHz / 116 ms / 3.3 V / 85% / 170 KB / R06-D02 / E0475 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E06A / 128 MHz / 116 ms / 3.3 V / 85% / 170 KB / E0475 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（okdnwg）
 
-跟踪 emuu61：偏移 0xFB2E；频率 113 kHz；校验 0xDDA9；掩码 0x0729。 样例 emuu61：样本 48 份；功率 184 mW；电流 846 mA；超时 250 ms；时钟 208 MHz；掩码 0x500E。 跟踪 emuu61：温度 40 °C，偏移 0x2FEE，重试 7 轮，阈值 76 %；命令 promptfoo eval -c promptfooconfig.yaml。
+跟踪 emuu61：偏移 0xFB2E；频率 113 kHz；校验 0xDDA9；掩码 0x0729。样例 emuu61：样本 48 份；功率 184 mW；电流 846 mA；超时 250 ms；时钟 208 MHz；掩码 0x500E。跟踪 emuu61：温度 40 °C，偏移 0x2FEE，重试 7 轮，阈值 76 %；命令 promptfoo eval -c promptfooconfig.yaml。
 
-样例 emuu61：接口 SPI；总线 DMA；校验 0xDDA9；样本 52 份；温度 34 °C。 归档 emuu61：电压 2.6 V，接口 ADC，功率 56 mW，时钟 205 MHz，校验 0x256D。 对照 emuu61：步长 10 KB；阈值 64 %；电流 762 mA；频率 20 kHz；掩码 0x3166；重试 1 轮。
+样例 emuu61：接口 SPI；总线 DMA；校验 0xDDA9；样本 52 份；温度 34 °C。归档 emuu61：电压 2.6 V，接口 ADC，功率 56 mW，时钟 205 MHz，校验 0x256D。对照 emuu61：步长 10 KB；阈值 64 %；电流 762 mA；频率 20 kHz；掩码 0x3166；重试 1 轮。
 
-验收 emuu61：偏移 0xFB2E、校验 0xCC09、功率 729 mW、时钟 174 MHz、总线 PWM、掩码 0x500E。 口径 emuu61：样本 48 份，温度 82 °C，电流 401 mA，重试 7 次，掩码 0x3166。 跟踪 emuu61：电流 701 mA；接口 CAN；总线 CAN；功率 650 mW；超时 108 ms。 基线 emuu61：总线 ADC，重试 3 次，时钟 120 MHz，电压 3.1 V。 基线 emuu61：阈值 67 %；时钟 102 MHz；总线 PWM；频率 301 kHz；超时 88 ms。
+验收 emuu61：偏移 0xFB2E、校验 0xCC09、功率 729 mW、时钟 174 MHz、总线 PWM、掩码 0x500E。口径 emuu61：样本 48 份，温度 82 °C，电流 401 mA，重试 7 次，掩码 0x3166。跟踪 emuu61：电流 701 mA；接口 CAN；总线 CAN；功率 650 mW；超时 108 ms。基线 emuu61：总线 ADC，重试 3 次，时钟 120 MHz，电压 3.1 V。基线 emuu61：阈值 67 %；时钟 102 MHz；总线 PWM；频率 301 kHz；超时 88 ms。
 
 ## 关联阅读（okdnwg）
 
-- R06 配套深化页：[r06-deepen-005-unit-test-injection-gate.md](r06-deepen-005-unit-test-injection-gate.md)
-- 同模块 R06 关联页（D02-new-020）：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
+- 配套深化页：[r06-deepen-005-unit-test-injection-gate.md](r06-deepen-005-unit-test-injection-gate.md)
+- 同模块关联页（D02-new-020）：[r06-020-embedded-hil-injection-gate.md](r06-020-embedded-hil-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（okdnwg）
 
-核对 emuu61：电流 882 mA，频率 585 kHz，掩码 0xEBCD，接口 PWM，步长 22 B，超时 455 ms。 验收 emuu61：样本 64 条，掩码 0xCB67，电流 690 mA，频率 44 kHz，阈值 83 %。 复核 emuu61：接口 GPIO，功率 231 mW，电流 342 mA，偏移 0x92B2。 归档 emuu61：电压 3.3 V；校验 0xCC09；阈值 64 %；电流 413 mA。 提醒 emuu61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 注入隔离与验收」记录不符以官方最新页面为准。 核对 emuu61：记录 D02-new-005 的主题为「单元测试任务书 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+核对 emuu61：电流 882 mA，频率 585 kHz，掩码 0xEBCD，接口 PWM，步长 22 B，超时 455 ms。验收 emuu61：样本 64 条，掩码 0xCB67，电流 690 mA，频率 44 kHz，阈值 83 %。复核 emuu61：接口 GPIO，功率 231 mW，电流 342 mA，偏移 0x92B2。归档 emuu61：电压 3.3 V；校验 0xCC09；阈值 64 %；电流 413 mA。提醒 emuu61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 注入隔离与验收」记录不符以官方最新页面为准。核对 emuu61：记录 D02-new-005 的主题为「单元测试任务书 · 注入隔离与验收」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的结构化输出 Schema](./r06-004-unit-test-output-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-006-integration-e2e-task-brief](./r06-006-integration-e2e-task-brief.md)

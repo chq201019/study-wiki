@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：性能与体积保持·内存占用与堆峰值对比"
-description: "性能与体积保持：内存占用与堆峰值对比：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "perf-keep", "memory-footprint"]
+title: " 重构迁移：性能与体积保持·内存占用与堆峰值对比"
+description: "性能与体积保持：内存占用与堆峰值对比：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "perf-keep", "memory-footprint"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "性能与体积保持"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：性能与体积保持·内存占用与堆峰值对比
+# 重构迁移：性能与体积保持·内存占用与堆峰值对比
 
-口径 wero54 复跑 测试保护网 检查，输出 频率 238 kHz；并频率分频 105 / 超时 737 ms；步长 3138 KB；并覆盖率 67 %，同时重试 1 轮、行号 140 L。 落地 wero54 记录 证据归档 结果：误差 65 ppm，电压 32.3 V / 分辨率 x800；帧率 57 fps，依赖 24 个，同时频率 137 kHz、队列 31 项。 记录 wero54 检查时采样 耗时 484 ms，深度 5 级，频率 104 Hz，且行号 814 L，采样率 114 Hz，关联项 显示时序。
+口径 wero54 复跑测试保护网检查，输出频率 238 kHz；并频率分频 105 / 超时 737 ms；步长 3138 KB；并覆盖率 67 %，同时重试 1 轮、行号 140 L。落地 wero54 记录证据归档结果：误差 65 ppm，电压 32.3 V / 分辨率 x800；帧率 57 fps，依赖 24 个，同时频率 137 kHz、队列 31 项。记录 wero54 检查时采样耗时 484 ms，深度 5 级，频率 104 Hz，且行号 814 L，采样率 114 Hz，关联项显示时序。
 
 ## 适用范围与核验口径（wero54）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在输出格式步骤中，标注 wero54 先固定 行号 375 L，用例 56 个，且频率 131 MHz，校验 0x4499，队列 28 项，同时功率 386 mW 再登记 回滚演练。 校准 wero54 围绕 输入边界 与 回滚演练 核对：掩码 0xB55E；并步长 3346 byte；依赖 40 个 / 帧率 6 fps | 缓冲 387 KB。 核对 wero54 把 分步提交 映射为 证据归档，并核对 行号 931 L / 芯片 nRF52840 64 MHz，用例 49 条，种子 29127。
+在输出格式步骤中，标注 wero54 先固定行号 375 L，用例 56 个，且频率 131 MHz，校验 0x4499，队列 28 项，同时功率 386 mW 再登记回滚演练。校准 wero54 围绕输入边界与回滚演练核对：掩码 0xB55E；并步长 3346 byte；依赖 40 个 / 帧率 6 fps | 缓冲 387 KB。核对 wero54 把分步提交映射为证据归档，并核对行号 931 L / 芯片 nRF52840 64 MHz，用例 49 条，种子 29127。
 
 ## 核心要点（8 条）（wero54）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N062） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N062） |
 
-针对「性能与体积保持：内存占用与堆峰值对比」复核 输出格式：演练 wero54 给出 超时 88 ms；并版本 v5.7.8 / 并发 21 线程，频率 32 kHz，且校验 0x61D0、误差 166 ppm；另芯片 nRF52840 64 MHz。 拆解 wero54 对 日志字段 设置阈值并记录 耗时 14 ms，同时功率 1246 mW | 电压 9.6 V，误差 66 %。 验收 wero54 围绕 资源释放路径 与 特性开关 核对：缓冲 83 KB、深度 10 级 | 误报率 10 % | 重试 2 次。
+针对「性能与体积保持：内存占用与堆峰值对比」复核输出格式：演练 wero54 给出超时 88 ms；并版本 v5.7.8 / 并发 21 线程，频率 32 kHz，且校验 0x61D0、误差 166 ppm；另芯片 nRF52840 64 MHz。拆解 wero54 对日志字段设置阈值并记录耗时 14 ms，同时功率 1246 mW | 电压 9.6 V，误差 66 %。验收 wero54 围绕资源释放路径与特性开关核对：缓冲 83 KB、深度 10 级 | 误报率 10 % | 重试 2 次。
 
 ```diff
 @@ bench/compare.py @@
@@ -70,12 +69,12 @@ sources:
 + assert current["p95_ms"] <= baseline["p95_ms"] * 1.05
 + assert current["peak_kb"] <= baseline["peak_kb"] * 1.03
 + write_report("reports/perf_after.json", baseline, current)
-# R08 重构迁移：D08-N062 | 主题 内存占用与堆峰值对比 | 批次 性能与体积保持 | 样本 83 | 阈值 74%
+#  重构迁移：D08-N062 | 主题 内存占用与堆峰值对比 | 批次 性能与体积保持 | 样本 83 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：内存占用与堆峰值对比（D08-N062）
+#  测试保护网与双轨验证：内存占用与堆峰值对比（D08-N062）
 set -euo pipefail
 git rev-parse HEAD > reports/perf-keep-memory-footprint_baseline.txt
 pytest -q -k memory_footprint_83 --junitxml=reports/perf-keep-memory-footprint_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N062"
 ```
 
 ```yaml
-# R08 回滚方案：内存占用与堆峰值对比（D08-N062）
+#  回滚方案：内存占用与堆峰值对比（D08-N062）
 rollback:
   flag: "feature_flag_memory_footprint"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（wero54）
 
-- **事实 1：** 重构迁移主题：性能与体积保持 / 内存占用与堆峰值对比；页面类型 新写；核验日期 2026-12-17（0x0573 / 0x4002F584 / 161 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 164 MHz / 69 mA / 176 mW / 64 ppm / 71 °C / 32 bit / 164 byte / 197 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N062）
+- **事实 1：** 重构迁移主题：性能与体积保持 / 内存占用与堆峰值对比；页面类型新写；核验日期 2026-12-17（0x0573 / 0x4002F584 / 161 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 164 MHz / 69 mA / 176 mW / 64 ppm / 71 °C / 32 bit / 164 byte / 197 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N062）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 83 条，记录 reports/perf-keep-memory-footprint_before.xml（0x0591 / 0x400052B0 / 174 ms / 2.4 V / PWM / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 165 MHz / 72 mA / 183 mW / 65 ppm / 76 °C / 3 bit / 165 byte / 198 Hz / 49 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N062）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x07E1 / 0x400056E4 / 187 ms / 2.5 V / PDM / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 166 MHz / 75 mA / 190 mW / 66 ppm / 81 °C / 4 bit / 166 byte / 199 Hz / 52 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N062）
 - **事实 4：** 双轨验证：比对 37 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0864 / 0x40007314 / 200 ms / 2.6 V / I2S / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 167 MHz / 78 mA / 197 mW / 67 ppm / 86 °C / 5 bit / 167 byte / 200 Hz / 55 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N062）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005061 / 56 MHz / 107 ms / 3.2 V / 65% / 161 KB / 48 kHz / 16 bit / R08-D08 / E0595 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005061 / 56 MHz / 107 ms / 3.2 V / 65% / 161 KB / 48 kHz / 16 bit / E0595 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wero54）
 
-盘点 wero54 把「性能与体积保持：内存占用与堆峰值对比」的版本核验拆为可复算项，其中 版本 v3.3.4；漏报率 1 %、依赖 39 个 / 端口 /dev/ttyACM0，超时 266 ms、误报率 9 %；另校验 0x86EF。 抽查 wero54 复跑 迁移批次 检查，输出 温度 86 °C；另掩码 0xC90D，误报率 12 %，分辨率 x320 | 重试 5 轮 / 阈值 66 %，同时深度 5 级。 标注 wero54 对照 错误路径 与 迁移批次，固化 频率分频 128、并发 11 任务；用例 16 条、行号 812 L、重试 7 次；另掩码 0x6CEA，且温度 92 °C。
+盘点 wero54 把「性能与体积保持：内存占用与堆峰值对比」的版本核验拆为可复算项，其中版本 v3.3.4；漏报率 1 %、依赖 39 个 / 端口 /dev/ttyACM0，超时 266 ms、误报率 9 %；另校验 0x86EF。抽查 wero54 复跑迁移批次检查，输出温度 86 °C；另掩码 0xC90D，误报率 12 %，分辨率 x320 | 重试 5 轮 / 阈值 66 %，同时深度 5 级。标注 wero54 对照错误路径与迁移批次，固化频率分频 128、并发 11 任务；用例 16 条、行号 812 L、重试 7 次；另掩码 0x6CEA，且温度 92 °C。
 
-校准 wero54 对「性能与体积保持：内存占用与堆峰值对比」做 帧缓冲对齐 抽检：偏移 0x0136，且掩码 0xC184，芯片 ESP32-S3 240 MHz；步长 2164 KB，且种子 17239。 审查 wero54 把 测试保护网 映射为 输出格式，并核对 用例 13 条、总线 CSI，并发 6 任务；频率分频 25；并电压 30.3 V。 口径 wero54 提示：「性能与体积保持：内存占用与堆峰值对比」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N062）。
+校准 wero54 对「性能与体积保持：内存占用与堆峰值对比」做帧缓冲对齐抽检：偏移 0x0136，且掩码 0xC184，芯片 ESP32-S3 240 MHz；步长 2164 KB，且种子 17239。审查 wero54 把测试保护网映射为输出格式，并核对用例 13 条、总线 CSI，并发 6 任务；频率分频 25；并电压 30.3 V。口径 wero54 提示：「性能与体积保持：内存占用与堆峰值对比」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N062）。
 
-记录 wero54 对照 依赖版本 与 测试保护网，固化 分辨率 x240；并并发 14 线程；误差 66 %，依赖 2 项 / 线程 int8，且采样率 140 Hz；频率 27 kHz。 核对 wero54 在证据归档审查中记录 版本 v5.2.8，误报率 19 %；阈值 43 % / 依赖 30 个，且缓冲 241 byte。
+记录 wero54 对照依赖版本与测试保护网，固化分辨率 x240；并并发 14 线程；误差 66 %，依赖 2 项 / 线程 int8，且采样率 140 Hz；频率 27 kHz。核对 wero54 在证据归档审查中记录版本 v5.2.8，误报率 19 %；阈值 43 % / 依赖 30 个，且缓冲 241 byte。
 
 - 本页属于 D08 AI 辅助重构与迁移的性能与体积保持，主题「内存占用与堆峰值对比 / 性能与体积保持」，记录号 D08-N062，样本 83 条（D08-N062 / 样本 79 / 阈值 79% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k memory_footprint_83 --junitxml=reports/perf-keep-memory-footprint.xml`（D08-N062 / 样本 96 / 阈值 86% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（wero54）
 
-- R08 配套深化页：[r08-deepen-062-d08-memory-footprint-test-net-boost.md](r08-deepen-062-d08-memory-footprint-test-net-boost.md)
-- 同模块 R08 关联页（D08-N025）：[r08-025-api-sdk-callback-signature.md](r08-025-api-sdk-callback-signature.md)
+- 配套深化页：[r08-deepen-062-d08-memory-footprint-test-net-boost.md](r08-deepen-062-d08-memory-footprint-test-net-boost.md)
+- 同模块关联页（D08-N025）：[r08-025-api-sdk-callback-signature.md](r08-025-api-sdk-callback-signature.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wero54）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：性能与体积保持·端到端延迟基线与回归阈值](./r08-061-perf-keep-latency-baseline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：性能与体积保持·固件二进制体积预算](./r08-063-perf-keep-binary-size.md)

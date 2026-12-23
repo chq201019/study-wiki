@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 工具链命令速查表：迁移后的工具链切换（ATtiny3216 / ATtiny412（tinyAVR 2-series） · R02-005）"
-description: "ATtiny 工具链命令速查表：迁移后的工具链切换；适用 ATtiny3216 / ATtiny412（tinyAVR 2-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATtiny 工具链命令速查表：迁移后的工具链切换（ATtiny3216 / ATtiny412（tinyAVR 2-series））"
+description: "ATtiny 工具链命令速查表：迁移后的工具链切换；适用 ATtiny3216 / ATtiny412（tinyAVR 2-series） 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/attiny"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "attiny"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny3216 / ATtiny412（tinyAVR 2-series） / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 工具链命令速查表：迁移后的工具链切换（ATtiny3216 / ATtiny412（tinyAVR 2-series） · R02-005）
+# ATtiny 工具链命令速查表：迁移后的工具链切换（ATtiny3216 / ATtiny412（tinyAVR 2-series））
 
-> **适用型号/版本**：ATtiny（代表：ATtiny3216 / ATtiny412（tinyAVR 2-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：ATtiny（代表：ATtiny3216 / ATtiny412（tinyAVR 2-series））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,24 +45,24 @@ sources:
 7. **迁移后的工具链切换 / GPIO/定时器观测命令**：avr-size --format=avr --mcu=attiny85 firmware.elf；结合调试命令测试 avr-objdump -d firmware.elf | grep -A12 __vector_1 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 的校验/回读选项；SRAM 极小导致栈溢出（ATtiny85 仅 512 B） 典型于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
-10. **迁移后的工具链切换｜低功耗与功耗测量命令**：SMCR 控制 sleep_cpu()；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+10. **迁移后的工具链切换｜低功耗与功耗测量命令**：SMCR 控制 sleep_cpu；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 或外接电流表测试各模式电流与唤醒周期。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；参照 Microchip ATtiny Silicon Errata（2026-12 核验） 与 Microchip ATtiny25/45/85 Datasheet DS40001770（Ports/Interrupts/Timer0,1/WDT/Sleep）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（迁移后的工具链切换） | `avr-objdump -d firmware.elf / grep -A12 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） | R02-005 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-005 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-005 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `avr-size --format=avr --mcu=attiny85 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-005 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-005 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
+| 版本/环境排查（迁移后的工具链切换） | `avr-objdump -d firmware.elf / grep -A12 __vector_1` | avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） | 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `avr-size --format=avr --mcu=attiny85 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ATtiny · 工具链命令 · 迁移后的工具链切换（R02-005）
+# ATtiny · 工具链命令 · 迁移后的工具链切换（）
 # 适用: ATtiny3216 / ATtiny412（tinyAVR 2-series） | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） | 核验: 2026-12-16
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
@@ -74,7 +72,7 @@ avr-size --format=avr --mcu=attiny85 firmware.elf
 
 ## 使用与核验建议
 
-处理 ATtiny（ATtiny3216 / ATtiny412（tinyAVR 2-series））的「迁移后的工具链切换」时，把 avr-objdump -d firmware.elf / grep -A12 __vector_1 作为入口、avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATtiny（ATtiny3216 / ATtiny412（tinyAVR 2-series））的「迁移后的工具链切换」时，把 avr-objdump -d firmware.elf / grep -A12 __vector_1 作为入口、avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ avr-size --format=avr --mcu=attiny85 firmware.elf
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（ATtiny3216 / ATtiny412（tinyAVR 2-series））：围绕「迁移后的工具链切换」在 avr-objdump -d firmware.elf / grep -A12 __vector_1 上搭建最小测试，记录 `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` 的输出，并比对 `DDRB/PORTB/PINB（经典 tiny）` 的读回值。
-- 任务 B：以 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作交叉查验，对照 `OCR0A/OCR0B` 与 `PCINT0_vect` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作交叉查验，对照 `OCR0A/OCR0B` 与 `PCINT0_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「WDT 复位循环（未喂狗）」边界场景，按本页定位步骤排查并用 `avr-size --format=avr --mcu=attiny85 firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATtiny3216 / ATtiny412（tinyAVR 2-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 ATtiny3216 / ATtiny412（tinyAVR 2-series）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | ATtiny | ATtiny3216 / ATtiny412（tinyAVR 2-series）
+#  复核命令单 | ATtiny | ATtiny3216 / ATtiny412（tinyAVR 2-series）
 # 主题: 迁移后的工具链切换 | 焦点: avr-objdump -d firmware.elf / grep -A12 __vector_1
 avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
 avr-objdump -d firmware.elf | grep -A12 __vector_1
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-attiny-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-attiny-toolchain-006.md)
+
+---
+
+**上一篇**：[ATtiny 工具链命令速查表：批量编译与复现构建（ATtiny1616（tinyAVR 1-s](./r02-attiny-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 工具链命令速查表：SDK 安装与版本检查（ATtiny85-20PU ·](./r02-attiny-toolchain-006.md)

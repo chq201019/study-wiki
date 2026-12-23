@@ -1,18 +1,16 @@
 ---
-title: "8051 工具链与下载 错误码速查表：I2C 时钟拉伸超时与恢复失败（Keil C51 + STC-ISP · R03-002）"
-description: "8051 工具链与下载 错误码速查表：I2C 时钟拉伸超时与恢复失败；适用 Keil C51 + STC-ISP 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "8051 工具链与下载错误码速查表：I2C 时钟拉伸超时与恢复失败（Keil C51 + STC-ISP）"
+description: "8051 工具链与下载错误码速查表：I2C 时钟拉伸超时与恢复失败；适用 Keil C51 + STC-ISP 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/错误码"
   - "series/mcs51-toolchain"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "错误码"
 series: "mcs51-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / Keil C51 + STC-ISP / SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）"
 ---
 
-# 8051 工具链与下载 错误码速查表：I2C 时钟拉伸超时与恢复失败（Keil C51 + STC-ISP · R03-002）
+# 8051 工具链与下载错误码速查表：I2C 时钟拉伸超时与恢复失败（Keil C51 + STC-ISP）
 
-> **适用型号/版本**：8051 工具链与下载（代表：Keil C51 + STC-ISP）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：8051 工具链与下载（代表：Keil C51 + STC-ISP）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,9 +40,9 @@ sources:
 1. **总线定位与适用范围｜I2C 时钟拉伸超时与恢复失败**：8051 工具链与下载（适用 Keil C51 + STC-ISP）以 SDCC 4.4.0 为工具链，本篇聚焦「I2C 时钟拉伸超时与恢复失败」（I2C）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C 时钟拉伸超时与恢复失败｜错误域与排查总览**：8051 工具链与下载（Keil C51 + STC-ISP）在 SDCC 4.4.0 下排查「I2C 时钟拉伸超时与恢复失败」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；工具链不绑定单一控制器：软件模拟或 STC8 硬件 I2C 按目标型号；入口错误：stcgal: Failed to communicate with the MCU（波特率过高或冷启动时机）。
 3. **I2C 时钟拉伸超时与恢复失败｜典型错误与触发条件**：stcgal: Failed to communicate with the MCU（波特率过高或冷启动时机）；软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错）。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
-4. **I2C 时钟拉伸超时与恢复失败｜状态与寄存器定位**：设定前比对 STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） 与 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 的状态/错误标志；P2/P3（备用软件口）、STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD 需回读；SDCC/Keil SFR 头文件与目标型号不一致。
+4. **I2C 时钟拉伸超时与恢复失败｜状态与寄存器定位**：设定前比对 STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） 与软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 的状态/错误标志；P2/P3（备用软件口）、STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD 需回读；SDCC/Keil SFR 头文件与目标型号不一致。
 5. **I2C 时钟拉伸超时与恢复失败｜电气与接线排查**：下载器电平 5 V 或 3.3 V 与目标板一致（TX/RX 交叉，共地）；8051 开发先用工具链编译最小 I2C 扫描固件并经串口/USB 下载，再用逻辑分析仪/串口核实波形。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **I2C 时钟拉伸超时与恢复失败｜时钟/波特率/位定时复核**：P1（软件位操作） 与 sdcc -mmcs51 --model-large 相应的时钟源/分频/采样点按数据手册重算；SDCC/Keil SFR 头文件与目标型号不一致 常由时钟误差、预分频或晶振负载电容引起。
+6. **I2C 时钟拉伸超时与恢复失败｜时钟/波特率/位定时复核**：P1（软件位操作） 与 sdcc -mmcs51 --model-large 相应的时钟源/分频/采样点按数据手册重算；SDCC/Keil SFR 头文件与目标型号不一致常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C 时钟拉伸超时与恢复失败｜中断/DMA/标志清除边界**：STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C 时钟拉伸超时与恢复失败｜四类总线错误交叉区分**：同页还需区分 SPI：STC-ISP 下载校验失败（降低波特率/换 USB-TTL）；UART：串口乱码（定时器重装值/时钟频率错）；CAN：stcgal 下载失败与 CAN 无关但需先保证固件烧录成功；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 时钟拉伸超时与恢复失败｜定位命令与日志**：sdcc -mmcs51 --model-large -o firmware.ihx main.c；packihx firmware.ihx > firmware.hex；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · 8051 工具链与下载 · I2C 工具链 | 核验日期 2026-12-16
+#  · 8051 工具链与下载 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
@@ -73,12 +71,12 @@ makebin -p firmware.ihx firmware.bin
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
 stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
-echo 'verify R03-002 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-处理 8051 工具链与下载（Keil C51 + STC-ISP）的「I2C 时钟拉伸超时与恢复失败」时，把 STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） 作为入口、软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 8051 工具链与下载（Keil C51 + STC-ISP）的「I2C 时钟拉伸超时与恢复失败」时，把 STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） 作为入口、软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 时钟拉伸超时与恢复失败」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（Keil C51 + STC-ISP）：围绕「I2C 时钟拉伸超时与恢复失败」在 STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） 上搭建最小测试，记录 `packihx firmware.ihx > firmware.hex` 的输出，并比对 `STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD` 的读回值。
-- 任务 B：以 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 作交叉查验，对照 `P1（软件位操作）` 与 `软件 I2C：任意两组 GPIO（常用 P1.5/P1.6）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 作交叉查验，对照 `P1（软件位操作）` 与 `软件 I2C：任意两组 GPIO（常用 P1.5/P1.6）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SDCC/Keil SFR 头文件与目标型号不一致」边界场景，按本篇定位步骤排查并用 `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Keil C51 + STC-ISP｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 Keil C51 + STC-ISP｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | 8051 工具链与下载 | Keil C51 + STC-ISP
+#  复核命令单 | 8051 工具链与下载 | Keil C51 + STC-ISP
 # 主题: I2C 时钟拉伸超时与恢复失败 | 总线: I2C | 焦点: STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错）
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
 uv4 -b project.uvproj -o build.log（Keil C51）
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 软件 I2C：任意两组 GPIO（常用 P1.5/P1.6）；软件 I2C：任意两组 GPIO（常用 P1.5/P1.6） | STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） / 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 复用与电平核对 | R03-002-P484 |
-| 寄存器与标志 | P2/P3（备用软件口） / P1（软件位操作） | 示例地址 0x66；按 SDCC 4.4.0 User Manual 读回 | R03-002-R339 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T746 |
-| 错误注入与恢复 | 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） | 轮询超时 37 ms；清标志后重试并记录波形 | R03-002-E801 |
-| 复核命令与证据 | `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex` | Keil C51 + STC-ISP；保留日志/抓包/寄存器读回 | R03-002-C556 |
+| 本页引脚组合 | 软件 I2C：任意两组 GPIO（常用 P1.5/P1.6）；软件 I2C：任意两组 GPIO（常用 P1.5/P1.6） | STC-ISP 检测不到目标（未冷启动/TX/RX 未交叉/COM 口错） / 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） 复用与电平核对 | |
+| 寄存器与标志 | P2/P3（备用软件口） / P1（软件位操作） | 示例地址 0x66；按 SDCC 4.4.0 User Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） | 轮询超时 37 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex` | Keil C51 + STC-ISP；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：软件 I2C：任意两组 GPIO（常用 P1.5/P1.6） → P2/P3（备用软件口） → 软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错） → `stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-mcs51-toolchain-i2c-4651；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x3C 0x66 0x0A 0x4A [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V222 |
-| V2 | `[S] 0x24 0x39 0xAF 0x9A [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V873 |
-| V3 | `[S] 0x46 0x49 0xEE 0x12 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V477 |
-| V4 | `[S] 0x51 0x93 0x29 0xE8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V269 |
-| V5 | `[S] 0x4C 0x5C 0x9C 0xF8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V139 |
-| V6 | `[S] 0x1D 0xC5 0xB2 0xD8 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V393 |
-| V7 | `[S] 0x5F 0xEB 0xDE 0x1E [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V318 |
-| V8 | `[S] 0x61 0xD6 0xCB 0xE4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V053 |
+| V1 | `[S] 0x3C 0x66 0x0A 0x4A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x24 0x39 0xAF 0x9A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x46 0x49 0xEE 0x12 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x51 0x93 0x29 0xE8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x4C 0x5C 0x9C 0xF8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x1D 0xC5 0xB2 0xD8 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x5F 0xEB 0xDE 0x1E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x61 0xD6 0xCB 0xE4 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x66; SPEED=400000; BITRATE=375k; SAMPLE=79; TIMEOUT_MS=37
-echo 'R03-002 i2c mcs51-toolchain 009905'
+echo ' i2c mcs51-toolchain 009905'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 i2c mcs51-toolchain 009905'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-mcs51-toolchain-error-003.md)
-- [上一轮同类速查表 R02](./r02-mcs51-toolchain-error-002.md)
+- [相关速查表：（同系列同表型）](./r03-mcs51-toolchain-error-003.md)
+- [上一轮同类速查表](./r02-mcs51-toolchain-error-002.md)
+
+---
+
+**上一篇**：[8051 工具链与下载错误码速查表：I2C 总线忙/SCL 被拉低超时（SDCC 4.4.0](./r03-mcs51-toolchain-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载错误码速查表：I2C FIFO 溢出/接收丢失（STC-ISP v6.9](./r03-mcs51-toolchain-error-003.md)

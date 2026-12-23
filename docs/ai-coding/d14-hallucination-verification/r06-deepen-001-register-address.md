@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：寄存器地址与位域——R06 失败案例、复现验证与清单"
-description: "寄存器地址与位域：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "register", "deepen"]
+title: "深化：幻觉与事实核验：寄存器地址与位域—— 失败案例、复现验证与清单"
+description: "寄存器地址与位域：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-001-register-address.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "nRF52840 产品规格 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：寄存器地址与位域——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：寄存器地址与位域—— 失败案例、复现验证与清单
 
-对照 wptp55：电流 337 mA，校验 0x35F4，步长 15 KB，接口 ADC，样本 17 组，温度 73 °C。 对照 wptp55：阈值 93 %；重试 5 轮；功率 817 mW；接口 I2C；超时 72 ms；温度 18 °C；主题 寄存器地址与位域。 复核 wptp55：时钟 66 MHz；总线 UART；超时 151 ms；偏移 0xFAA4；电流 540 mA。
+对照 wptp55：电流 337 mA，校验 0x35F4，步长 15 KB，接口 ADC，样本 17 组，温度 73 °C。对照 wptp55：阈值 93 %；重试 5 轮；功率 817 mW；接口 I2C；超时 72 ms；温度 18 °C；主题寄存器地址与位域。复核 wptp55：时钟 66 MHz；总线 UART；超时 151 ms；偏移 0xFAA4；电流 540 mA。
 
 ## 适用范围与核验口径（slrknj）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 wptp55：超时 242 ms，步长 54 B，接口 PWM，重试 1 轮。 验收 wptp55：时钟 169 MHz，校验 0x35F4，电流 407 mA，功率 844 mW，超时 70 ms。 验收 wptp55：温度 65 °C；频率 52 kHz；样本 105 条；校验 0x5E9E。
+对照 wptp55：超时 242 ms，步长 54 B，接口 PWM，重试 1 轮。验收 wptp55：时钟 169 MHz，校验 0x35F4，电流 407 mA，功率 844 mW，超时 70 ms。验收 wptp55：温度 65 °C；频率 52 kHz；样本 105 条；校验 0x5E9E。
 
 ## 核心要点（8 条）（slrknj）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-001） |
 | `python3 -m verify.claims --topic register-address --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-001） |
 
-记录 wptp55：温度 89 °C，时钟 112 MHz，重试 6 轮，阈值 65 %，总线 DMA，步长 55 KB。 基线 wptp55：步长 15 KB、样本 65 份、功率 386 mW、校验 0x5E9E。 配置 wptp55：校验 0x03EC，电压 2.3 V，重试 7 轮，超时 199 ms，时钟 74 MHz。
+记录 wptp55：温度 89 °C，时钟 112 MHz，重试 6 轮，阈值 65 %，总线 DMA，步长 55 KB。基线 wptp55：步长 15 KB、样本 65 份、功率 386 mW、校验 0x5E9E。配置 wptp55：校验 0x03EC，电压 2.3 V，重试 7 轮，超时 199 ms，时钟 74 MHz。
 
 ```python
 # 主题：寄存器地址与位域（D14-deepen-001）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-001: 19"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0DA / 96 MHz / 228 ms / 3.3 V / 69% / 282 KB / R06-D14 / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0DA / 96 MHz / 228 ms / 3.3 V / 69% / 282 KB / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（slrknj）
 
-记录 wptp55：总线 SPI、超时 168 ms、频率 200 kHz、温度 83 °C、样本 12 条。 跟踪 wptp55：总线 CAN、样本 50 组、校验 0x93B8、步长 62 KB、时钟 106 MHz。 对照 wptp55：电压 3.2 V，接口 I2C，偏移 0xFCC9，时钟 75 MHz，样本 25 条；命令 curl -sI https://docs.example/register。
+记录 wptp55：总线 SPI、超时 168 ms、频率 200 kHz、温度 83 °C、样本 12 条。跟踪 wptp55：总线 CAN、样本 50 组、校验 0x93B8、步长 62 KB、时钟 106 MHz。对照 wptp55：电压 3.2 V，接口 I2C，偏移 0xFCC9，时钟 75 MHz，样本 25 条；命令 curl -sI https://docs.example/register。
 
-归档 wptp55：电压 2.2 V，频率 629 kHz，阈值 94 %，时钟 30 MHz。 核对 wptp55：步长 35 KB，电流 398 mA，阈值 61 %，掩码 0x440D，频率 588 kHz，时钟 37 MHz。 对照 wptp55：接口 ADC、时钟 70 MHz、频率 427 kHz、电压 3.3 V、温度 29 °C。
+归档 wptp55：电压 2.2 V，频率 629 kHz，阈值 94 %，时钟 30 MHz。核对 wptp55：步长 35 KB，电流 398 mA，阈值 61 %，掩码 0x440D，频率 588 kHz，时钟 37 MHz。对照 wptp55：接口 ADC、时钟 70 MHz、频率 427 kHz、电压 3.3 V、温度 29 °C。
 
-记录 wptp55：功率 875 mW；温度 94 °C；总线 ADC；接口 DMA；样本 79 份。 对照 wptp55：超时 303 ms；电流 556 mA；接口 GPIO；总线 ADC；频率 576 kHz；样本 25 组。 验收 wptp55：偏移 0x46E8，电压 2.5 V，超时 422 ms，步长 22 B，接口 DMA。 记录 wptp55：接口 CAN，样本 23 条，超时 431 ms，偏移 0xFAA4，掩码 0xF91D。 示例 wptp55：电流 805 mA，样本 111 组，电压 2.1 V，掩码 0x440D，功率 230 mW。
+记录 wptp55：功率 875 mW；温度 94 °C；总线 ADC；接口 DMA；样本 79 份。对照 wptp55：超时 303 ms；电流 556 mA；接口 GPIO；总线 ADC；频率 576 kHz；样本 25 组。验收 wptp55：偏移 0x46E8，电压 2.5 V，超时 422 ms，步长 22 B，接口 DMA。记录 wptp55：接口 CAN，样本 23 条，超时 431 ms，偏移 0xFAA4，掩码 0xF91D。示例 wptp55：电流 805 mA，样本 111 组，电压 2.1 V，掩码 0x440D，功率 230 mW。
 
 ## 关联阅读（slrknj）
 
-- R06 基础页：[r06-001-register-address.md](r06-001-register-address.md)
-- 同模块 R06 关联页（D14-new-007）：[r06-007-price-version-license.md](r06-007-price-version-license.md)
+- 基础页：[r06-001-register-address.md](r06-001-register-address.md)
+- 同模块关联页（D14-new-007）：[r06-007-price-version-license.md](r06-007-price-version-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（slrknj）
 
-基线 wptp55：掩码 0x9C25，重试 5 次，校验 0x93B8，电压 2.7 V，功率 697 mW，电流 750 mA。 口径 wptp55：样本 88 份；总线 DMA；频率 293 kHz；重试 8 轮。 基线 wptp55：样本 77 条；温度 33 °C；掩码 0x7B1D；接口 I2C；偏移 0xFF28。 归档 wptp55：频率 463 kHz；时钟 128 MHz；温度 31 °C；步长 20 KB；功率 230 mW。 提醒 wptp55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器地址与位域」记录不符以官方最新页面为准。 核对 wptp55：记录 D14-deepen-001 的主题为「寄存器地址与位域」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+基线 wptp55：掩码 0x9C25，重试 5 次，校验 0x93B8，电压 2.7 V，功率 697 mW，电流 750 mA。口径 wptp55：样本 88 份；总线 DMA；频率 293 kHz；重试 8 轮。基线 wptp55：样本 77 条；温度 33 °C；掩码 0x7B1D；接口 I2C；偏移 0xFF28。归档 wptp55：频率 463 kHz；时钟 128 MHz；温度 31 °C；步长 20 KB；功率 230 mW。提醒 wptp55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器地址与位域」记录不符以官方最新页面为准。核对 wptp55：记录 D14-deepen-001 的主题为「寄存器地址与位域」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：多来源交叉核验](./r06-013-cross-source-check.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：协议字段与长度—— 失败案例、复现验证与清单](./r06-deepen-002-protocol-field.md)

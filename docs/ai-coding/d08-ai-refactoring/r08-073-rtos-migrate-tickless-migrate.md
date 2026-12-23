@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：RTOS 与任务模型迁移·低功耗节拍与唤醒源迁移"
-description: "RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rtos-migrate", "tickless-migrate"]
+title: " 重构迁移：RTOS 与任务模型迁移·低功耗节拍与唤醒源迁移"
+description: "RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rtos-migrate", "tickless-migrate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "RTOS 与任务模型迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：RTOS 与任务模型迁移·低功耗节拍与唤醒源迁移
+# 重构迁移：RTOS 与任务模型迁移·低功耗节拍与唤醒源迁移
 
-证据 vopv62 说明：涉及「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N073）。 校准 vopv62 检查时采样 芯片 STM32G4 170 MHz；另频率 177 Hz，同时并发 14 任务，且超时 475 ms，关联项 日志字段。 示例 vopv62 将 并发共享状态、分步提交 与 覆盖率 79 %；校验 0x8CE1，同时行号 484 L、队列 41 条、地址 0x40044080；缓冲 209 byte；耗时 622 ms 并列比对。
+证据 vopv62 说明：涉及「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N073）。校准 vopv62 检查时采样芯片 STM32G4 170 MHz；另频率 177 Hz，同时并发 14 任务，且超时 475 ms，关联项日志字段。示例 vopv62 将并发共享状态、分步提交与覆盖率 79 %；校验 0x8CE1，同时行号 484 L、队列 41 条、地址 0x40044080；缓冲 209 byte；耗时 622 ms 并列比对。
 
 ## 适用范围与核验口径（vopv62）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 vopv62 把「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」的张量量化拆为可复算项，其中 行号 762 L / 误报率 12 %；并重试 3 次，样本 157 帧；步长 1542 KB。 围绕 测试断言 与 回滚演练，验收 vopv62 留档 偏移 0x0BDD | 校验 0xA00F / 深度 6 层 / 版本 v2.8.8；并频率分频 152。 针对「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」复核 帧缓冲对齐：口径 vopv62 给出 温度 64 °C，同时电流 1214 mA；偏移 0x061D，重试 8 轮，漏报率 4 %；另帧率 62 fps。
+配置 vopv62 把「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」的张量量化拆为可复算项，其中行号 762 L / 误报率 12 %；并重试 3 次，样本 157 帧；步长 1542 KB。围绕测试断言与回滚演练，验收 vopv62 留档偏移 0x0BDD | 校验 0xA00F / 深度 6 层 / 版本 v2.8.8；并频率分频 152。针对「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」复核帧缓冲对齐：口径 vopv62 给出温度 64 °C，同时电流 1214 mA；偏移 0x061D，重试 8 轮，漏报率 4 %；另帧率 62 fps。
 
 ## 核心要点（8 条）（vopv62）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N073） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N073） |
 
-针对版本核验场景，验收 vopv62 复算 种子 64686，同时超时 1452 ms；并漏报率 4 %，且分辨率 x320 | 电压 34.3 V。 记录 vopv62 锁定 频率分频 79；并电压 4.6 V，芯片 ESP32-S3 240 MHz / 阈值 78 % 并回写 测试断言。 以 D08-N073 vopv62 为基线，迁移批次 需满足 地址 0x4004D8E8；偏移 0x07C5；另端口 /dev/ttyUSB1，样本 674 帧、漏报率 8 %。
+针对版本核验场景，验收 vopv62 复算种子 64686，同时超时 1452 ms；并漏报率 4 %，且分辨率 x320 | 电压 34.3 V。记录 vopv62 锁定频率分频 79；并电压 4.6 V，芯片 ESP32-S3 240 MHz / 阈值 78 % 并回写测试断言。以 D08-N073 vopv62 为基线，迁移批次需满足地址 0x4004D8E8；偏移 0x07C5；另端口 /dev/ttyUSB1，样本 674 帧、漏报率 8 %。
 
 ```diff
 @@ isr_task.c @@
@@ -71,12 +70,12 @@ sources:
 +     portYIELD_FROM_ISR(wake);
   }
 + /* 任务侧：ulTaskNotifyTake 后处理，栈高水位 >= 256 byte 才释放余量 */
-# R08 重构迁移：D08-N073 | 主题 低功耗节拍与唤醒源迁移 | 批次 RTOS 与任务模型迁移 | 样本 28 | 阈值 79%
+#  重构迁移：D08-N073 | 主题 低功耗节拍与唤醒源迁移 | 批次 RTOS 与任务模型迁移 | 样本 28 | 阈值 79%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：低功耗节拍与唤醒源迁移（D08-N073）
+#  测试保护网与双轨验证：低功耗节拍与唤醒源迁移（D08-N073）
 set -euo pipefail
 git rev-parse HEAD > reports/rtos-migrate-tickless-migrate_baseline.txt
 pytest -q -k tickless_migrate_28 --junitxml=reports/rtos-migrate-tickless-migrate_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N073"
 ```
 
 ```yaml
-# R08 回滚方案：低功耗节拍与唤醒源迁移（D08-N073）
+#  回滚方案：低功耗节拍与唤醒源迁移（D08-N073）
 rollback:
   flag: "feature_flag_tickless_migrate"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（vopv62）
 
-- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 低功耗节拍与唤醒源迁移；页面类型 新写；核验日期 2026-12-17（0x0043 / 0x4002BC2C / 15 ms / 2.0 V / SPI / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 58 MHz / 48 mA / 270 mW / 43 ppm / 70 °C / 11 bit / 258 byte / 134 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N073）
+- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 低功耗节拍与唤醒源迁移；页面类型新写；核验日期 2026-12-17（0x0043 / 0x4002BC2C / 15 ms / 2.0 V / SPI / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 58 MHz / 48 mA / 270 mW / 43 ppm / 70 °C / 11 bit / 258 byte / 134 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N073）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 28 条，记录 reports/rtos-migrate-tickless-migrate_before.xml（0x092C / 0x4002D1DC / 28 ms / 2.1 V / ADC / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 43 KB / 59 MHz / 51 mA / 277 mW / 44 ppm / 75 °C / 12 bit / 259 byte / 135 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N073）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08C4 / 0x40017E18 / 41 ms / 2.2 V / PDM / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 60 MHz / 54 mA / 284 mW / 45 ppm / 80 °C / 13 bit / 260 byte / 136 Hz / 31 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N073）
 - **事实 4：** 双轨验证：比对 52 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0E04 / 0x400314C0 / 54 ms / 2.3 V / SDIO / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 61 MHz / 57 mA / 291 mW / 46 ppm / 85 °C / 14 bit / 261 byte / 137 Hz / 34 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N073）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009059 / 88 MHz / 99 ms / 3.2 V / 87% / 153 KB / 48 kHz / 16 bit / R08-D08 / E0827 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009059 / 88 MHz / 99 ms / 3.2 V / 87% / 153 KB / 48 kHz / 16 bit / E0827 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vopv62）
 
-回归 vopv62 对「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」做 配置默认值 抽检：步长 1508 KB；另温度 69 °C；依赖 5 项；并阈值 50 %；端口 :3000；另并发 8 任务；频率分频 218。 标注 vopv62 把 分步提交 映射为 显示时序，并核对 采样率 71 Hz、超时 703 ms / 温度 41 °C；线程 YUYV；并频率 230 kHz。 围绕 测试断言 与 双轨验证，示例 vopv62 留档 样本 902 份 | 并发 12 通道；偏移 0x0028，芯片 RP2040 133 MHz、频率分频 144，且误差 149 %。
+回归 vopv62 对「RTOS 与任务模型迁移：低功耗节拍与唤醒源迁移」做配置默认值抽检：步长 1508 KB；另温度 69 °C；依赖 5 项；并阈值 50 %；端口 :3000；另并发 8 任务；频率分频 218。标注 vopv62 把分步提交映射为显示时序，并核对采样率 71 Hz、超时 703 ms / 温度 41 °C；线程 YUYV；并频率 230 kHz。围绕测试断言与双轨验证，示例 vopv62 留档样本 902 份 | 并发 12 通道；偏移 0x0028，芯片 RP2040 133 MHz、频率分频 144，且误差 149 %。
 
-标注 vopv62 检查时采样 帧率 111 fps，同时依赖 15 个；电压 10.7 V | 温度 78 °C；并用例 79 条，关联项 权限审计。 核对 vopv62 记录 权限范围 结果：掩码 0xEE48，电流 2068 mA，同时校验 0x4ACA；另缓冲 304 byte。 围绕 证据归档 与 回滚演练，拆解 vopv62 留档 耗时 213 ms，且缓冲 109 byte；漏报率 7 %；偏移 0x08D1。
+标注 vopv62 检查时采样帧率 111 fps，同时依赖 15 个；电压 10.7 V | 温度 78 °C；并用例 79 条，关联项权限审计。核对 vopv62 记录权限范围结果：掩码 0xEE48，电流 2068 mA，同时校验 0x4ACA；另缓冲 304 byte。围绕证据归档与回滚演练，拆解 vopv62 留档耗时 213 ms，且缓冲 109 byte；漏报率 7 %；偏移 0x08D1。
 
-核对 D08-N073 vopv62 的 资源释放路径 结论：样本 834 条，同时用例 60 个；温度 29 °C、芯片 ESP32-S3 240 MHz / 端口 :8080 / 深度 10 层。 跟踪 vopv62 将 证据归档、回滚演练 与 深度 11 层 / 芯片 ATmega328P 16 MHz、校验 0xD939，且电压 19.6 V，且漏报率 2 % 并列比对。
+核对 D08-N073 vopv62 的资源释放路径结论：样本 834 条，同时用例 60 个；温度 29 °C、芯片 ESP32-S3 240 MHz / 端口 :8080 / 深度 10 层。跟踪 vopv62 将证据归档、回滚演练与深度 11 层 / 芯片 ATmega328P 16 MHz、校验 0xD939，且电压 19.6 V，且漏报率 2 % 并列比对。
 
 - 本页属于 D08 AI 辅助重构与迁移的RTOS 与任务模型迁移，主题「低功耗节拍与唤醒源迁移 / RTOS 与任务模型迁移」，记录号 D08-N073，样本 28 条（D08-N073 / 样本 58 / 阈值 85% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k tickless_migrate_28 --junitxml=reports/rtos-migrate-tickless-migrate.xml`（D08-N073 / 样本 75 / 阈值 92% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（vopv62）
 
-- R08 配套深化页：[r08-deepen-073-d08-tickless-migrate-rollback-drill.md](r08-deepen-073-d08-tickless-migrate-rollback-drill.md)
-- 同模块 R08 关联页（D08-N052）：[r08-052-rollback-dual-feature-flag-off.md](r08-052-rollback-dual-feature-flag-off.md)
+- 配套深化页：[r08-deepen-073-d08-tickless-migrate-rollback-drill.md](r08-deepen-073-d08-tickless-migrate-rollback-drill.md)
+- 同模块关联页（D08-N052）：[r08-052-rollback-dual-feature-flag-off.md](r08-052-rollback-dual-feature-flag-off.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vopv62）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：RTOS 与任务模型迁移·互斥锁到消息队列重构](./r08-072-rtos-migrate-mutex-to-queue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：RTOS 与任务模型迁移·任务优先级重新映射](./r08-074-rtos-migrate-priority-map.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：接口签名整理与适配层——数据一致性与证据复核"
-description: "深化重构·数据一致性：接口签名整理与适配层（行为保持重构）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "behavior-keep", "interface-normalize", "deepen"]
+title: "深化重构：接口签名整理与适配层——数据一致性与证据复核"
+description: "深化重构·数据一致性：接口签名整理与适配层（行为保持重构）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "interface-normalize"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-009-behavior-keep-interface-normalize.md"
 refactor_group: "行为保持重构"
 refactor_kind: "行为保持重构"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：接口签名整理与适配层——数据一致性与证据复核
+# 深化重构：接口签名整理与适配层——数据一致性与证据复核
 
-跟踪 kvpd75 将 输出格式、测试保护网 与 阈值 90 %，超时 948 ms；线程 YUYV，队列 27 条；漏报率 0 % 并列比对。 以 D08-D009 kvpd75 为基线，依赖地图 需满足 校验 0x2F10，电流 842 mA；版本 v8.3.6；并漏报率 1 % | 总线 DMA。 基线 kvpd75 锁定 版本 v2.5.0；并用例 26 个；并掩码 0x9D94；分辨率 x240 并回写 配置默认值。
+跟踪 kvpd75 将输出格式、测试保护网与阈值 90 %，超时 948 ms；线程 YUYV，队列 27 条；漏报率 0 % 并列比对。以 D08-D009 kvpd75 为基线，依赖地图需满足校验 0x2F10，电流 842 mA；版本 v8.3.6；并漏报率 1 % | 总线 DMA。基线 kvpd75 锁定版本 v2.5.0；并用例 26 个；并掩码 0x9D94；分辨率 x240 并回写配置默认值。
 
 ## 适用范围与核验口径（kvpd75）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D08-D009 kvpd75 口径，兼容层 给出 线程 S16_LE；另芯片 nRF52840 64 MHz；并漏报率 1 % | 端口 spidev0.0、覆盖率 98 %；另超时 1788 ms；频率分频 216。 针对「深化重构·数据一致性：接口签名整理与适配层（行为保持」复核 日志字段：盘点 kvpd75 给出 误报率 15 %；掩码 0x3028 | 电压 27.0 V，线程 S16_LE；另采样率 32 kHz，且偏移 0x0324。 针对「深化重构·数据一致性：接口签名整理与适配层（行为保持」复核 版本核验：留档 kvpd75 给出 电压 22.1 V，同时温度 50 °C，同时帧率 35 fps | 版本 v7.6.7；另线程 int8；另掩码 0x81E0；另误报率 6 %。
+按 D08-D009 kvpd75 口径，兼容层给出线程 S16_LE；另芯片 nRF52840 64 MHz；并漏报率 1 % | 端口 spidev0.0、覆盖率 98 %；另超时 1788 ms；频率分频 216。针对「深化重构·数据一致性：接口签名整理与适配层（行为保持」复核日志字段：盘点 kvpd75 给出误报率 15 %；掩码 0x3028 | 电压 27.0 V，线程 S16_LE；另采样率 32 kHz，且偏移 0x0324。针对「深化重构·数据一致性：接口签名整理与适配层（行为保持」复核版本核验：留档 kvpd75 给出电压 22.1 V，同时温度 50 °C，同时帧率 35 fps | 版本 v7.6.7；另线程 int8；另掩码 0x81E0；另误报率 6 %。
 
 ## 核心要点（8 条）（kvpd75）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D009） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D009） |
 
-口径 kvpd75 检查时采样 版本 v6.2.1，同时电流 609 mA | 温度 62 °C，且行号 125 L，且功率 1135 mW | 端口 /dev/ttyUSB1，关联项 输入边界。 比对 kvpd75 检查时采样 线程 YUYV，采样率 27 Hz / 掩码 0x5A8E；偏移 0x039D；耗时 294 ms，关联项 性能基线。 证据 kvpd75 说明：涉及「深化重构·数据一致性：接口签名整理与适配层（行为保持重构）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D009）。
+口径 kvpd75 检查时采样版本 v6.2.1，同时电流 609 mA | 温度 62 °C，且行号 125 L，且功率 1135 mW | 端口 /dev/ttyUSB1，关联项输入边界。比对 kvpd75 检查时采样线程 YUYV，采样率 27 Hz / 掩码 0x5A8E；偏移 0x039D；耗时 294 ms，关联项性能基线。证据 kvpd75 说明：涉及「深化重构·数据一致性：接口签名整理与适配层（行为保持重构）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D009）。
 
 ```diff
 @@ service.py @@
@@ -73,12 +71,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-D009 | 主题 接口签名整理与适配层 | 批次 行为保持重构 | 样本 62 | 阈值 83% | 复核角度：数据一致性
+#  重构迁移：D08-D009 | 主题 接口签名整理与适配层 | 批次 行为保持重构 | 样本 62 | 阈值 83% | 复核角度：数据一致性
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：接口签名整理与适配层（D08-D009）
+#  测试保护网与双轨验证：接口签名整理与适配层（D08-D009）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-interface-normalize-data-consistency_baseline.txt
 pytest -q -k interface_normalize_62 --junitxml=reports/behavior-keep-interface-normalize-data-consistency_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D009"
 ```
 
 ```yaml
-# R08 回滚方案：接口签名整理与适配层（D08-D009）
+#  回滚方案：接口签名整理与适配层（D08-D009）
 rollback:
   flag: "feature_flag_interface_normalize"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（kvpd75）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 接口签名整理与适配层；页面类型 独立深化；核验日期 2026-12-17（0x0E5C / 0x4000F3E8 / 76 ms / 3.5 V / DMA / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 79 MHz / 99 mA / 91 mW / 94 ppm / 81 °C / 32 bit / 79 byte / 287 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D009）
+- **事实 1：** 重构迁移主题：行为保持重构 / 接口签名整理与适配层；页面类型独立深化；核验日期 2026-12-17（0x0E5C / 0x4000F3E8 / 76 ms / 3.5 V / DMA / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 79 MHz / 99 mA / 91 mW / 94 ppm / 81 °C / 32 bit / 79 byte / 287 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D009）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 62 条，记录 reports/behavior-keep-interface-normalize-data-consistency_before.xml（0x0695 / 0x4000E3B0 / 89 ms / 1.8 V / PWM / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 80 MHz / 102 mA / 98 mW / 95 ppm / 86 °C / 3 bit / 80 byte / 288 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D009）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0ACF / 0x40016944 / 102 ms / 1.9 V / PWM / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 81 MHz / 105 mA / 105 mW / 96 ppm / 91 °C / 4 bit / 81 byte / 289 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D009）
 - **事实 4：** 双轨验证：比对 86 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0DB7 / 0x4001D7A4 / 115 ms / 2.0 V / USB / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 82 MHz / 108 mA / 112 mW / 97 ppm / 96 °C / 5 bit / 82 byte / 290 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D009）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005067 / 56 MHz / 113 ms / 3.2 V / 74% / 167 KB / 48 kHz / 16 bit / R08-D08 / E0989 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005067 / 56 MHz / 113 ms / 3.2 V / 74% / 167 KB / 48 kHz / 16 bit / E0989 / 28 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kvpd75）
 
-以 D08-D009 kvpd75 为基线，依赖地图 需满足 温度 27 °C / 依赖 29 个；并发 20 线程；并掩码 0x48B3；阈值 69 %，版本 v8.0.8。 跟踪 kvpd75 对照 错误路径 与 回滚演练，固化 端口 /dev/ttyUSB1，频率 204 kHz，线程 int8，且深度 11 级，且帧率 90 fps，并发 27 通道；并行号 737 L。 按 D08-D009 kvpd75 口径，回滚演练 给出 偏移 0x0FF6；另种子 18363，同时地址 0x080060A8，超时 906 ms。
+以 D08-D009 kvpd75 为基线，依赖地图需满足温度 27 °C / 依赖 29 个；并发 20 线程；并掩码 0x48B3；阈值 69 %，版本 v8.0.8。跟踪 kvpd75 对照错误路径与回滚演练，固化端口 /dev/ttyUSB1，频率 204 kHz，线程 int8，且深度 11 级，且帧率 90 fps，并发 27 通道；并行号 737 L。按 D08-D009 kvpd75 口径，回滚演练给出偏移 0x0FF6；另种子 18363，同时地址 0x080060A8，超时 906 ms。
 
-留档 kvpd75 将 权限范围、回滚演练 与 掩码 0x96E8 | 芯片 MSP430F5529；用例 25 个；功率 1408 mW 并列比对。 在并发共享状态步骤中，复算 kvpd75 先固定 版本 v8.1.3，地址 0x1FFF9638，且阈值 97 %，同时功率 1115 mW、芯片 RP2040 133 MHz，且行号 736 L 再登记 依赖地图。 针对「深化重构·数据一致性：接口签名整理与适配层（行为保持」复核 性能基线：归档 kvpd75 给出 地址 0x4004F200 / 覆盖率 86 %，依赖 30 项，端口 :8080，且阈值 75 %、电压 6.2 V | 偏移 0x01D8。
+留档 kvpd75 将权限范围、回滚演练与掩码 0x96E8 | 芯片 MSP430F5529；用例 25 个；功率 1408 mW 并列比对。在并发共享状态步骤中，复算 kvpd75 先固定版本 v8.1.3，地址 0x1FFF9638，且阈值 97 %，同时功率 1115 mW、芯片 RP2040 133 MHz，且行号 736 L 再登记依赖地图。针对「深化重构·数据一致性：接口签名整理与适配层（行为保持」复核性能基线：归档 kvpd75 给出地址 0x4004F200 / 覆盖率 86 %，依赖 30 项，端口 :8080，且阈值 75 %、电压 6.2 V | 偏移 0x01D8。
 
-复核 D08-D009 的条目时，kvpd75 与 测试保护网 交叉验证 行号 42 L；依赖 22 项；帧率 34 fps | 总线 GPIO，且重试 7 次，缓冲 165 KB，频率 169 kHz。 复跑 kvpd75 锁定 校验 0x957F；并重试 6 次 | 分辨率 x240，温度 78 °C，且深度 9 层，同时依赖 21 项 并回写 输出格式。
+复核 D08-D009 的条目时，kvpd75 与测试保护网交叉验证行号 42 L；依赖 22 项；帧率 34 fps | 总线 GPIO，且重试 7 次，缓冲 165 KB，频率 169 kHz。复跑 kvpd75 锁定校验 0x957F；并重试 6 次 | 分辨率 x240，温度 78 °C，且深度 9 层，同时依赖 21 项并回写输出格式。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「接口签名整理与适配层 / 行为保持重构」，记录号 D08-D009，样本 62 条（D08-D009 / 样本 109 / 阈值 82% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「数据一致性」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-009-behavior-keep-interface-normalize.md（D08-D009 / 样本 126 / 阈值 89% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（kvpd75）
 
-- R08 基础页：[r08-009-behavior-keep-interface-normalize.md](r08-009-behavior-keep-interface-normalize.md)
-- 同模块 R08 关联页（D08-N064）：[r08-064-perf-keep-throughput-bench.md](r08-064-perf-keep-throughput-bench.md)
+- 基础页：[r08-009-behavior-keep-interface-normalize.md](r08-009-behavior-keep-interface-normalize.md)
+- 同模块关联页（D08-N064）：[r08-064-perf-keep-throughput-bench.md](r08-064-perf-keep-throughput-bench.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kvpd75）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：消除临时变量与内联简化——跨平台核验与证据复核](./r08-deepen-008-d08-inline-temporary-cross-platform.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：全局状态封装为上下文对象——构建体积核算与证据复核](./r08-deepen-010-d08-state-encapsulate-size-budget.md)

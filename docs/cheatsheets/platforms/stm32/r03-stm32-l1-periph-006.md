@@ -1,18 +1,16 @@
 ---
-title: "STM32L1 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32L151C8T6 · R03-006）"
-description: "STM32L1 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32L151C8T6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L1 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32L151C8T6）"
+description: "STM32L1 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32L151C8T6 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-l1"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l1"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / STM32L151C8T6 / STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L1 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L1 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32L151C8T6 · R03-006）
+# STM32L1 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32L151C8T6）
 
-> **适用型号/版本**：STM32L1（代表：STM32L151C8T6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：STM32L1（代表：STM32L151C8T6）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI DMA 发送/接收与中断标志｜控制与命令寄存器**：SPI_CR1、SPI_CR2；先查验 SPI_SR 的启停位、模式位与时钟使能；长线/高频加串联电阻并查信号完整性。
 4. **SPI DMA 发送/接收与中断标志｜状态与错误标志**：SPI_SR、SPI_DR；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **SPI DMA 发送/接收与中断标志｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；SPI 需按从机手册设置 CPOL/CPHA（模式 0–3）、数据宽度与波特率预分频；PA0（WKUP/EXTI0/TIM2_CH1/ADC_IN0） 与 PA1/PA2/PA3（TIM2_CH2/3/4/USART2） 的复用编号要在初始化前锁定。
-6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：SPI_CR1、SPI_CR2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_TransmitReceive() 与 HAL_SPI_Transmit_DMA() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：SPI_CR1、SPI_CR2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_TransmitReceive 与 HAL_SPI_Transmit_DMA 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI DMA 发送/接收与中断标志｜四类总线寄存器交叉比对**：同页还需比对 I2C：I2C_CR1；UART：USART_CR1；CAN：CNF2；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI DMA 发送/接收与中断标志｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_SR 与 SPI_CR1 查明写入生效。
 9. **SPI DMA 发送/接收与中断标志｜寄存器读回与排错**：用调试器或 arm-none-eabi-gcc --version 读回关键寄存器；HAL_SPI_ERROR_CRC（CRC 校验失败） 是「SPI DMA 发送/接收与中断标志」高发异常；对照 ST RM0038 STM32L151xx/152xx Reference Manual 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L1 HAL · STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x · R03-006
+/* STM32Cube STM32L1 HAL · STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x · 
  * 主题: SPI DMA 发送/接收与中断标志 | 适用: STM32L151C8T6 | SPI 模式 0 */
 #include "stm32l1xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32L1（STM32L151C8T6）的「SPI DMA 发送/接收与中断标志」场景，先锁定焦点资源 SPI_SR 与 SPI_CR1，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32L1（STM32L151C8T6）的「SPI DMA 发送/接收与中断标志」场景，先锁定焦点资源 SPI_SR 与 SPI_CR1，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「SPI DMA 发送/接收与中断标志」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（STM32L151C8T6）：围绕「SPI DMA 发送/接收与中断标志」在 SPI_SR 上搭建最小复验，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并查验 `SPI_DR` 的读回值。
-- 任务 B：以 SPI_CR1 作交叉复核，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）` 复核波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 SPI_CR1 作交叉复核，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_CRC（CRC 校验失败）」边界场景，按本页定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L151C8T6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 STM32L151C8T6｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | STM32L1 | STM32L151C8T6
+#  复核命令单 | STM32L1 | STM32L151C8T6
 # 主题: SPI DMA 发送/接收与中断标志 | 总线: SPI | 焦点: SPI_SR
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）；SPI TFT（PA5/PA6/PA7） | SPI_SR / SPI_CR1 复用与电平核对 | R03-006-P457 |
-| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x60；按 ST RM0038 STM32L151xx/152xx Reference Manual 读回 | R03-006-R939 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T880 |
-| 错误注入与恢复 | HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 轮询超时 35 ms；清标志后重试并记录波形 | R03-006-E810 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32L151C8T6；保留日志/抓包/寄存器读回 | R03-006-C940 |
+| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2）；SPI TFT（PA5/PA6/PA7） | SPI_SR / SPI_CR1 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x60；按 ST RM0038 STM32L151xx/152xx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32L151C8T6；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：PA5/PA6/PA7（SPI1/TIM3_CH1/CH2） → SPI_CR2 → HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-stm32-l1-spi-5366；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x8C 0x8F 0xFB 0x40` | SPI 命令/回读字节比对 | R03-006-V701 |
-| V2 | `0x9F 0x74 0x38 0x79 0x97` | SPI 命令/回读字节比对 | R03-006-V345 |
-| V3 | `0x9F 0x66 0x19 0xEA 0xFC` | SPI 命令/回读字节比对 | R03-006-V377 |
-| V4 | `0x9F 0x5F 0x47 0x3D 0x5A` | SPI 命令/回读字节比对 | R03-006-V527 |
-| V5 | `0x9F 0x97 0xBD 0xF4 0x4F` | SPI 命令/回读字节比对 | R03-006-V264 |
-| V6 | `0x9F 0x85 0xEC 0x15 0x8B` | SPI 命令/回读字节比对 | R03-006-V063 |
-| V7 | `0x9F 0xDC 0x9E 0x54 0x07` | SPI 命令/回读字节比对 | R03-006-V599 |
-| V8 | `0x9F 0x9B 0xE8 0x6B 0xAA` | SPI 命令/回读字节比对 | R03-006-V004 |
+| V1 | `0x9F 0x8C 0x8F 0xFB 0x40` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x74 0x38 0x79 0x97` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x66 0x19 0xEA 0xFC` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x5F 0x47 0x3D 0x5A` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x97 0xBD 0xF4 0x4F` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x85 0xEC 0x15 0x8B` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xDC 0x9E 0x54 0x07` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x9B 0xE8 0x6B 0xAA` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x60; SPEED=100000; BITRATE=125k; SAMPLE=77; TIMEOUT_MS=35
-echo 'R03-006 spi stm32-l1 526391'
+echo ' spi stm32-l1 526391'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-006 spi stm32-l1 526391'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-stm32-l1-periph-007.md)
-- [上一轮同类速查表 R02](./r02-stm32-l1-periph-006.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l1-periph-007.md)
+- [上一轮同类速查表](./r02-stm32-l1-periph-006.md)
+
+---
+
+**上一篇**：[STM32L1 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（STM32L151RC](./r03-stm32-l1-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（STM32L152R](./r03-stm32-l1-periph-007.md)

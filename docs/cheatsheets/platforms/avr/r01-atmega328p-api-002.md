@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P API 对照速查表：定时器输出比较/PWM（ATmega328P-AU (Arduino Nano) · R01-002）"
-description: "ATmega328P API 对照速查表：定时器输出比较/PWM；适用 ATmega328P-AU (Arduino Nano) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P API 对照速查表：定时器输出比较/PWM（ATmega328P-AU (Arduino Nano)）"
+description: "ATmega328P API 对照速查表：定时器输出比较/PWM；适用 ATmega328P-AU (Arduino Nano) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-AU (Arduino Nano) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# ATmega328P API 对照速查表：定时器输出比较/PWM（ATmega328P-AU (Arduino Nano) · R01-002）
+# ATmega328P API 对照速查表：定时器输出比较/PWM（ATmega328P-AU (Arduino Nano)）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-AU (Arduino Nano)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-AU (Arduino Nano)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,10 +35,10 @@ sources:
 
 1. **定时器输出比较/PWM**：Arduino AVR：`Arduino: analogWrite(pin, value)；Servo/Tone 库`；AVR 寄存器/avr-libc：`寄存器: TCCR0A/B、OCR0A/B、TCCR1A/B、ICR1、OCR1A/B、TCCR2A/B`；差异/注意：Timer0 被 millis/Serial 占用；改频率影响 delay；引脚 PWM 映射查 UNO 引脚图。
 2. **模拟比较器** — Arduino AVR 写法：Arduino: 无标准 API，直接寄存器；AVR 寄存器/avr-libc 写法：寄存器: ACSR（ACD/ACBG/ACO/ACI/ACIE/ACIC）；ISR(ANALOG_COMP_vect)；迁移边界：比较 AIN0/AIN1 或内部参考；可触发定时器捕获；低功耗可用作阈值唤醒；注意初始化顺序/时钟与错误返回。
-3. **EEPROM 读写**：Arduino AVR → Arduino: EEPROM.read/write/update()；AVR 寄存器/avr-libc → 寄存器: EEAR/EEDR/EECR（EEMPE/EEPE）；等待 EEPE；关键差异：写周期约 3.3ms；寿命 10 万次；掉电保护；AVR libc eeprom_read/write；封装时保留统一错误码与超时。
+3. **EEPROM 读写**：Arduino AVR → Arduino: EEPROM.read/write/update；AVR 寄存器/avr-libc → 寄存器: EEAR/EEDR/EECR（EEMPE/EEPE）；等待 EEPE；关键差异：写周期约 3.3ms；寿命 10 万次；掉电保护；AVR libc eeprom_read/write；封装时保留统一错误码与超时。
 4. **定时器中断**：Arduino AVR：`Arduino: TimerOne/Timer 库；或手动配置 ISR(TIMER1_COMPA_vect)`；AVR 寄存器/avr-libc：`寄存器: TCCR1B 预分频/WGM；OCR1A 比较值；TIMSK1 |= (1<<OCIE1A); ISR(TIMER1_COMPA_vect)`；差异/注意：Timer1 16-bit 适合舵机；Timer0 被 Arduino 占用；ISR 标志/计数器自动清除；中断向量名。
 5. **GPIO 方向/输出** — Arduino AVR 写法：Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH)；AVR 寄存器/avr-libc 写法：寄存器: DDRB |= (1<<DDB5); PORTB |= (1<<PB5)；迁移边界：Arduino 引脚号→端口映射查引脚图；写 1 到 PINx 翻转输出；UNO D13=PB5；注意初始化顺序/时钟与错误返回。
-6. **睡眠模式**：Arduino AVR → Arduino: 低功耗库/手动 SMCR + sleep_cpu()；AVR 寄存器/avr-libc → 寄存器: SMCR = (1<<SM1)|(1<<SE); sleep_cpu(); / 配 BOD 关闭省电；关键差异：Power-down 最低功耗；唤醒源（外部中断/WDT/PCINT）需配置并清标志；调试前确认唤醒源；封装时保留统一错误码与超时。
+6. **睡眠模式**：Arduino AVR → Arduino: 低功耗库/手动 SMCR + sleep_cpu；AVR 寄存器/avr-libc → 寄存器: SMCR = (1<<SM1)|(1<<SE); sleep_cpu; / 配 BOD 关闭省电；关键差异：Power-down 最低功耗；唤醒源（外部中断/WDT/PCINT）需配置并清标志；调试前确认唤醒源；封装时保留统一错误码与超时。
 7. **SPI 收发**：Arduino AVR：`Arduino: SPI.begin(); SPI.beginTransaction(SPISettings(freq, MSBFIRST, SPI_MODE0)); SPI.transfer(data)`；AVR 寄存器/avr-libc：`寄存器: SPCR = (1<<SPE)|(1<<MSTR)|(1<<SPR0); SPSR; SPDR = data; while(!(SPSR & (1<<SPIF))); rx=SPDR`；差异/注意：UNO SPI D11-13；Mega D50-53；SS 引脚管理；从机模式/片选；ISP 共用引脚。
 8. **Wire/OneWire/SPI 库** — Arduino AVR 写法：Arduino: Wire/SPI/OneWire/DallasTemperature 等库；AVR 寄存器/avr-libc 写法：库底层调用 TWI/SPI 寄存器/引脚；源码可读；迁移边界：库版本/引脚适配；UNO/Mega 引脚号不同；ISR 冲突/定时器占用检查；注意初始化顺序/时钟与错误返回。
 9. **定时器 PWM（舵机）**：Arduino AVR → Arduino: Servo 库（Timer1）；或 LED 库；AVR 寄存器/avr-libc → 寄存器: TCCR1A/B；ICR1/OCR1A/OCR1B 50Hz 舵机脉宽 1000–2000us；关键差异：Servo 库占用 Timer1 影响 analogWrite D9/D10；舵机电源独立；信号 5V/3.3V 兼容注意；封装时保留统一错误码与超时。
@@ -54,15 +52,15 @@ sources:
 | --- | --- | --- | --- |
 | 定时器输出比较/PWM | Arduino: analogWrite(pin, value)；Servo/Tone 库 | 寄存器: TCCR0A/B、OCR0A/B、TCCR1A/B、ICR1、OCR1A/B、TCCR2A/B | Timer0 被 millis/Serial 占用；改频率影响 delay；引脚 PWM 映射查 UNO 引脚图 |
 | 模拟比较器 | Arduino: 无标准 API，直接寄存器 | 寄存器: ACSR（ACD/ACBG/ACO/ACI/ACIE/ACIC）；ISR(ANALOG_COMP_vect) | 比较 AIN0/AIN1 或内部参考；可触发定时器捕获；低功耗可用作阈值唤醒 |
-| EEPROM 读写 | Arduino: EEPROM.read/write/update() | 寄存器: EEAR/EEDR/EECR（EEMPE/EEPE）；等待 EEPE | 写周期约 3.3ms；寿命 10 万次；掉电保护；AVR libc eeprom_read/write |
+| EEPROM 读写 | Arduino: EEPROM.read/write/update | 寄存器: EEAR/EEDR/EECR（EEMPE/EEPE）；等待 EEPE | 写周期约 3.3ms；寿命 10 万次；掉电保护；AVR libc eeprom_read/write |
 | 定时器中断 | Arduino: TimerOne/Timer 库；或手动配置 ISR(TIMER1_COMPA_vect) | 寄存器: TCCR1B 预分频/WGM；OCR1A 比较值；TIMSK1 \|= (1<<OCIE1A); ISR(TIMER1_COMPA_vect) | Timer1 16-bit 适合舵机；Timer0 被 Arduino 占用；ISR 标志/计数器自动清除；中断向量名 |
 | GPIO 方向/输出 | Arduino: pinMode(pin, OUTPUT); digitalWrite(pin, HIGH) | 寄存器: DDRB \|= (1<<DDB5); PORTB \|= (1<<PB5) | Arduino 引脚号→端口映射查引脚图；写 1 到 PINx 翻转输出；UNO D13=PB5 |
-| 睡眠模式 | Arduino: 低功耗库/手动 SMCR + sleep_cpu() | 寄存器: SMCR = (1<<SM1)\|(1<<SE); sleep_cpu(); / 配 BOD 关闭省电 | Power-down 最低功耗；唤醒源（外部中断/WDT/PCINT）需配置并清标志；调试前确认唤醒源 |
+| 睡眠模式 | Arduino: 低功耗库/手动 SMCR + sleep_cpu | 寄存器: SMCR = (1<<SM1)\|(1<<SE); sleep_cpu; / 配 BOD 关闭省电 | Power-down 最低功耗；唤醒源（外部中断/WDT/PCINT）需配置并清标志；调试前确认唤醒源 |
 
 ## 命令 / 代码片段
 
 ```c
-/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-atmega328p-api-001](./r01-atmega328p-api-001.md)
+
+---
+
+**上一篇**：[ATmega328P API 对照速查表：GPIO 方向/输出（ATmega328P-PU (A](./r01-atmega328p-api-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P API 对照速查表：外部中断（Pro Mini 3.3V/5V](./r01-atmega328p-api-003.md)

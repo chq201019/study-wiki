@@ -1,15 +1,13 @@
 ---
-title: "MSP430 工具与低功耗 模块接线速查表：MAX485 RS485（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R01-002）"
-description: "MSP430 工具与低功耗 模块接线速查表：MAX485 RS485；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430 工具与低功耗模块接线速查表：MAX485 RS485（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）"
+description: "MSP430 工具与低功耗模块接线速查表：MAX485 RS485；适用 MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430 工具与低功耗 / MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad / TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3"
@@ -20,9 +18,9 @@ sources:
   - "MSP430 工具与低功耗 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# MSP430 工具与低功耗 模块接线速查表：MAX485 RS485（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad · R01-002）
+# MSP430 工具与低功耗模块接线速查表：MAX485 RS485（MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）
 
-> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430 工具与低功耗（代表型号：MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / mspdebug 0.25 / MSP430Flasher 1.3 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **MAX485 RS485**：推荐接线 VCC→5V/3.3V（选 MAX3485），GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电气要求：MSP430 3.3V 逻辑，建议用 MAX3485 或电平转换；施工提示：UART 波特率与 SMCLK 精度；120Ω 终端；DE 时序。
 2. **I2C OLED SSD1306** 接线：VCC→3V3，GND→GND，SDA→P1.7，SCL→P1.6；电平/上拉/供电约束：3.3V；4.7kΩ 上拉；MSP430 3.3V 逻辑；注意：G2/F5529/FR5969 均可用；软件或 USCI/eUSCI I2C；地址 0x3C；上电前用万用表核对 VCC-GND 不短路。
 3. **SX1278 LoRa** — VCC→3V3，GND→GND，NSS→P2.0，SCK→P1.7，MOSI→P1.5，MISO→P1.6，DIO0/RESET→GPIO；边界条件：3.3V；发射峰值电流大加储能电容；易错点：FR59/F5529 SPI；超低功耗传感节点常用；天线/法规；首次接线先只接电源与地，确认无发热再接入信号线。
-4. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声隔离；3.3V 逻辑兼容 TB6612；施工提示：Timer PWM；电池供电电流预算；反电动势保护。
+4. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声隔离；3.3V 逻辑兼容 TB6612；施工提示：Timer PWM；电池供电电流预算；反电动势保护。
 5. **MPU6050** 接线：VCC→3V3，GND→GND，SDA→P1.7，SCL→P1.6；INT→GPIO；电平/上拉/供电约束：3.3V；地址 0x68/0x69；注意：F5529/FR5969 I2C；中断唤醒低功耗；模块上拉电平确认；上电前用万用表核对 VCC-GND 不短路。
 6. **WS2812B 灯带** — VDD→5V 独立电源，GND→GND（共地），DIN→GPIO（经 330Ω/电平转换）；边界条件：5V 数据高电平≥3.5V，3.3V MSP430 可能需电平转换；大电流独立供电；易错点：定时器/PWM+中断生成时序；MSP430 低功耗不适合大灯带常亮；首次接线先只接电源与地，确认无发热再接入信号线。
 7. **旋转编码器/按键**：推荐接线 A/B/按键→GPIO + 上拉，公共端→GND；电气要求：3.3V 上拉；RC 消抖；施工提示：P1/P2 端口中断（G2）；F5xx 端口中断；低功耗唤醒。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430 工具与低功耗 MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -80,13 +78,13 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 
 ## 使用与核验建议
 
-把本表与相邻的引脚映射/外设/错误码表配合使用：MSP430 工具与低功耗 的「MAX485 RS485」往往牵涉时钟、复用与电平三处约束，MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 上板前请逐项核对并保存测量截图/日志摘要。
+把本表与相邻的引脚映射/外设/错误码表配合使用：MSP430 工具与低功耗的「MAX485 RS485」往往牵涉时钟、复用与电平三处约束，MSP-EXP430G2ET / F5529LP / FR5969 LaunchPad 上板前请逐项核对并保存测量截图/日志摘要。
 
 ## 易错点与边界条件
 
 - 易错点：UART 波特率与 SMCLK 精度；120Ω 终端；DE 时序。
 - 边界条件：3.3V；4.7kΩ 上拉；MSP430 3.3V 逻辑。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430 工具与低功耗对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -98,7 +96,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - TI MSP430 Hardware Tools User's Guide SLAU278AF
 - TI MSP430x2xx / F5xx / FR58xx User's Guides（SLAU144J / SLAU208Q / SLAU367P）
 - TI MSP430-GCC 9.3.1.11 & mspdebug 0.25 Documentation
-- MSP430 工具与低功耗 硬件设计指南与模块数据手册（2026-12 核验）
+- MSP430 工具与低功耗硬件设计指南与模块数据手册（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-msp430-tools-wiring-001](./r01-msp430-tools-wiring-001.md)
+
+---
+
+**上一篇**：[MSP430 工具与低功耗模块接线速查表：GPS NEO-6M（MSP430G2553 / F](./r01-msp430-tools-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430 工具与低功耗模块接线速查表：继电器模块（MSP430G2553 / F5529](./r01-msp430-tools-wiring-003.md)

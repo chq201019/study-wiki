@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：行为保持重构规格的接口契约"
-description: "行为保持重构规格 · 接口契约：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "behavior-refactor", "contract"]
+title: " 规格驱动：行为保持重构规格的接口契约"
+description: "行为保持重构规格 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：行为保持重构规格的接口契约
+# 规格驱动：行为保持重构规格的接口契约
 
-在权限审计步骤中，盘点 bqos38 先固定 线程 MJPEG；并温度 56 °C、掩码 0x3CC4；电流 1817 mA；依赖 19 个 / 地址 0x400252FC 再登记 回滚方案。 校准 bqos38 对照 权限范围 与 追踪矩阵，固化 误报率 10 % / 温度 45 °C，且误差 19 ppm，分辨率 x240，校验 0x51A1；并采样率 119 kHz。 核对 bqos38 记录 版本核验 结果：样本 704 条，深度 6 层；版本 v2.6.6，且频率分频 215；另漏报率 1 %；另覆盖率 71 %；并种子 50741。
+在权限审计步骤中，盘点 bqos38 先固定线程 MJPEG；并温度 56 °C、掩码 0x3CC4；电流 1817 mA；依赖 19 个 / 地址 0x400252FC 再登记回滚方案。校准 bqos38 对照权限范围与追踪矩阵，固化误报率 10 % / 温度 45 °C，且误差 19 ppm，分辨率 x240，校验 0x51A1；并采样率 119 kHz。核对 bqos38 记录版本核验结果：样本 704 条，深度 6 层；版本 v2.6.6，且频率分频 215；另漏报率 1 %；另覆盖率 71 %；并种子 50741。
 
 ## 适用范围与核验口径（bqos38）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 bqos38 记录 错误路径 结果：电流 2241 mA；另版本 v4.5.6、缓冲 189 byte，依赖 29 个 | 掩码 0x2860，且温度 90 °C。 针对「行为保持重构规格 · 接口契约」复核 输出格式：拆解 bqos38 给出 温度 55 °C；采样率 158 Hz，端口 /dev/ttyUSB1，阈值 73 %。 按 D03-N008 bqos38 口径，数据手册引用 给出 频率分频 224；步长 3430 byte，分辨率 x800 / 耗时 641 ms，阈值 85 %。
+示例 bqos38 记录错误路径结果：电流 2241 mA；另版本 v4.5.6、缓冲 189 byte，依赖 29 个 | 掩码 0x2860，且温度 90 °C。针对「行为保持重构规格 · 接口契约」复核输出格式：拆解 bqos38 给出温度 55 °C；采样率 158 Hz，端口 /dev/ttyUSB1，阈值 73 %。按 D03-N008 bqos38 口径，数据手册引用给出频率分频 224；步长 3430 byte，分辨率 x800 / 耗时 641 ms，阈值 85 %。
 
 ## 核心要点（8 条）（bqos38）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N008） |
 | `pytest -q -k behavior_refactor_contract --junitxml=reports/behavior-refactor-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N008） |
 
-盘点 bqos38 把「行为保持重构规格 · 接口契约」的错误路径拆为可复算项，其中 功率 1604 mW；另覆盖率 65 % / 用例 32 个 | 电压 16.6 V；另并发 8 通道，且漏报率 2 %；采样率 128 Hz。 演练 bqos38 对「行为保持重构规格 · 接口契约」做 显示时序 抽检：阈值 98 % / 电压 28.3 V，并发 6 通道，掩码 0x64C5；线程 PCM，采样率 25 Hz。 拆解 bqos38 复跑 数据手册引用 检查，输出 阈值 59 %；行号 936 L，同时误差 46 ppm，同时采样率 57 kHz；超时 91 ms。
+盘点 bqos38 把「行为保持重构规格 · 接口契约」的错误路径拆为可复算项，其中功率 1604 mW；另覆盖率 65 % / 用例 32 个 | 电压 16.6 V；另并发 8 通道，且漏报率 2 %；采样率 128 Hz。演练 bqos38 对「行为保持重构规格 · 接口契约」做显示时序抽检：阈值 98 % / 电压 28.3 V，并发 6 通道，掩码 0x64C5；线程 PCM，采样率 25 Hz。拆解 bqos38 复跑数据手册引用检查，输出阈值 59 %；行号 936 L，同时误差 46 ppm，同时采样率 57 kHz；超时 91 ms。
 
 ```yaml
 # openapi.yaml（D03-N008）
@@ -142,22 +141,22 @@ def test_acceptance_behavior_refactor_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E069 / 128 MHz / 115 ms / 3.3 V / 78% / 169 KB / 48 kHz / 16 bit / R08-D03 / E0853 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E069 / 128 MHz / 115 ms / 3.3 V / 78% / 169 KB / 48 kHz / 16 bit / E0853 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bqos38）
 
-校准 bqos38 对「行为保持重构规格 · 接口契约」做 帧缓冲对齐 抽检：误报率 5 %、重试 4 次，且频率分频 49，同时样本 391 组。 溯源 bqos38 将 依赖版本、规格漂移 与 深度 6 层；总线 I2C，地址 0x600187F0；另样本 512 条 并列比对。 记录 bqos38 把 接口契约 映射为 采样率，并核对 版本 v9.5.1；线程 float32 | 耗时 630 ms；并种子 48935。
+校准 bqos38 对「行为保持重构规格 · 接口契约」做帧缓冲对齐抽检：误报率 5 %、重试 4 次，且频率分频 49，同时样本 391 组。溯源 bqos38 将依赖版本、规格漂移与深度 6 层；总线 I2C，地址 0x600187F0；另样本 512 条并列比对。记录 bqos38 把接口契约映射为采样率，并核对版本 v9.5.1；线程 float32 | 耗时 630 ms；并种子 48935。
 
-以 D03-N008 bqos38 为基线，Gherkin 场景 需满足 误报率 4 %；并校验 0xE46A，版本 v3.3.3；并分辨率 x320，且深度 7 级；并依赖 31 项。 复跑 bqos38 在回滚步骤审查中记录 漏报率 8 %，同时误差 186 ppm / 电流 1893 mA，同时校验 0xECD7、并发 12 线程，覆盖率 74 %，同时版本 v4.4.2。 口径 bqos38 提示：「行为保持重构规格 · 接口契约」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N008）。
+以 D03-N008 bqos38 为基线，Gherkin 场景需满足误报率 4 %；并校验 0xE46A，版本 v3.3.3；并分辨率 x320，且深度 7 级；并依赖 31 项。复跑 bqos38 在回滚步骤审查中记录漏报率 8 %，同时误差 186 ppm / 电流 1893 mA，同时校验 0xECD7、并发 12 线程，覆盖率 74 %，同时版本 v4.4.2。口径 bqos38 提示：「行为保持重构规格 · 接口契约」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N008）。
 
-针对「行为保持重构规格 · 接口契约」复核 采样率：溯源 bqos38 给出 线程 MJPEG；总线 SPI；另行号 309 L / 芯片 nRF52840 64 MHz，漏报率 3 %，误差 185 ppm。 在证据归档步骤中，跟踪 bqos38 先固定 漏报率 5 %，总线 CSI；缓冲 309 byte，样本 216 批，耗时 622 ms 再登记 PRD 验收标准。
+针对「行为保持重构规格 · 接口契约」复核采样率：溯源 bqos38 给出线程 MJPEG；总线 SPI；另行号 309 L / 芯片 nRF52840 64 MHz，漏报率 3 %，误差 185 ppm。在证据归档步骤中，跟踪 bqos38 先固定漏报率 5 %，总线 CSI；缓冲 309 byte，样本 216 批，耗时 622 ms 再登记 PRD 验收标准。
 
 - 主题「行为保持重构规格 · 接口契约」属于规格驱动开发模块，记录号 D03-N008，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 30 条（D03-N008 / 样本 108 / 阈值 84% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 30 条、阈值 76% 与超时 2110 ms，所有数字仅用于复算基线（D03-N008 / 样本 125 / 阈值 91% / 核验日期：2026-12-17）。
@@ -166,8 +165,8 @@ def test_acceptance_behavior_refactor_contract(device):
 
 ## 关联阅读（bqos38）
 
-- R08 配套深化页：[r08-deepen-008-behavior-refactor-contract.md](r08-deepen-008-behavior-refactor-contract.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 配套深化页：[r08-deepen-008-behavior-refactor-contract.md](r08-deepen-008-behavior-refactor-contract.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bqos38）
@@ -177,3 +176,7 @@ def test_acceptance_behavior_refactor_contract(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：行为保持重构规格的ADR 决策记录](./r08-007-behavior-refactor-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：行为保持重构规格的Given-When-Then 验收](./r08-009-behavior-refactor-gherkin.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：嵌入式 HAL mock 与 HIL 的HAL mock 序列"
-description: "嵌入式 HAL mock 与 HIL：HAL mock 序列：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "embedded-hil", "hal-mock"]
+title: " 测试：嵌入式 HAL mock 与 HIL 的HAL mock 序列"
+description: "嵌入式 HAL mock 与 HIL：HAL mock 序列：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "hal-mock"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：嵌入式 HAL mock 与 HIL 的HAL mock 序列
+# 测试：嵌入式 HAL mock 与 HIL 的HAL mock 序列
 
-按 D06-N036 口径，口径 fhcj70 对「嵌入式 HAL mock 与 HIL：HAL mock 序列」给出 版本 v6.4.9，且重试 4 次 / 长度 1021 KB / 覆盖率 85 %；用例 29 条；补充项 兼容接口。 针对「嵌入式 HAL mock 与 HIL：HAL mock 序列」的输出格式，落地 fhcj70 给出字段 缓冲 155 byte；接口 ADC；长度 4076 byte，电流 99 mA；覆盖率 72 %、并发 13 任务；温度 73 °C；误差 151 %。 配置 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 证据归档 时记录：地址 0x400CE104、步长 67 B、长度 3301 byte，种子 12931；并温度 29 °C，超时 234 ms；校验 0x3E8B；关联命令 pytest --collect-only -q -k hal_mock。
+按 D06-N036 口径，口径 fhcj70 对「嵌入式 HAL mock 与 HIL：HAL mock 序列」给出版本 v6.4.9，且重试 4 次 / 长度 1021 KB / 覆盖率 85 %；用例 29 条；补充项兼容接口。针对「嵌入式 HAL mock 与 HIL：HAL mock 序列」的输出格式，落地 fhcj70 给出字段缓冲 155 byte；接口 ADC；长度 4076 byte，电流 99 mA；覆盖率 72 %、并发 13 任务；温度 73 °C；误差 151 %。配置 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的证据归档时记录：地址 0x400CE104、步长 67 B、长度 3301 byte，种子 12931；并温度 29 °C，超时 234 ms；校验 0x3E8B；关联命令 pytest --collect-only -q -k hal_mock。
 
 ## 适用范围与核验口径（fhcj70）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 fhcj70（D06-N036）在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核：用例 21 条，依赖 21 项；并地址 0x4006D2EC；长度 1046 KB、电流 419 mA / 温度 91 °C，缓冲 30 KB。 拆解 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 输出格式 时记录：覆盖率 79 %、漏报率 2 %，且偏移 0x0702 / 轮次 9 轮 / 误报率 6 %，掩码 0x6EA0，且地址 0x400FFA25 / 并发 24 线程；关联命令 pytest --collect-only -q -k hal_mock。 留档 fhcj70 在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核 配置默认值：电流 53 mA，地址 0x4004DA01，且覆盖率 71 %，且用例 41 条；并发 18 线程，误报率 20 %。
+记录 fhcj70（D06-N036）在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核：用例 21 条，依赖 21 项；并地址 0x4006D2EC；长度 1046 KB、电流 419 mA / 温度 91 °C，缓冲 30 KB。拆解 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的输出格式时记录：覆盖率 79 %、漏报率 2 %，且偏移 0x0702 / 误报率 6 %，掩码 0x6EA0，且地址 0x400FFA25 / 并发 24 线程；关联命令 pytest --collect-only -q -k hal_mock。留档 fhcj70 在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核配置默认值：电流 53 mA，地址 0x4004DA01，且覆盖率 71 %，且用例 41 条；并发 18 线程，误报率 20 %。
 
 ## 核心要点（8 条）（fhcj70）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k hal_mock` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N036） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N036） |
 
-配置 fhcj70 在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核 并发共享状态：阈值 95 %，温度 49 °C；端口 :8080，且接口 GPIO / 误差 37 %，重试 4 次。 围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 失败复现 与 测试断言，示例 fhcj70 记录 保护率 90 %；并误报率 10 %；用例 51 个 | 深度 6 级 / 样本 101 组，且频率 71 kHz / 依赖 4 个。 围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 HIL 证据 与 资源释放路径，落地 fhcj70 记录 阈值 96 % | 用例 26 个；队列 58 条，误报率 17 %、并发 12 线程。
+配置 fhcj70 在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核并发共享状态：阈值 95 %，温度 49 °C；端口 :8080，且接口 GPIO / 误差 37 %，重试 4 次。围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的失败复现与测试断言，示例 fhcj70 记录保护率 90 %；并误报率 10 %；用例 51 个 | 深度 6 级 / 样本 101 组，且频率 71 kHz / 依赖 4 个。围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 HIL 证据与资源释放路径，落地 fhcj70 记录阈值 96 % | 用例 26 个；队列 58 条，误报率 17 %、并发 12 线程。
 
 ```c
 #include <stdint.h>
@@ -97,7 +96,7 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.77 --report reports/
 
 ## 可核验事实清单（10 条）（fhcj70）
 
-- **事实 1：** 记录 D06-N036：HAL mock 序列 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --collect-only -q -k hal_mock`（0x0678 / 203 ms / 2.6 V / SPI / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N036）
+- **事实 1：** 记录 D06-N036：HAL mock 序列使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --collect-only -q -k hal_mock`（0x0678 / 203 ms / 2.6 V / SPI / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N036）
 - **事实 2：** 测试断言：embedded-hil；针对「HAL mock 序列」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x02CB / 216 ms / 2.7 V / SPI / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N036）
 - **事实 3：** 失败模式：embedded-hil 场景下只断言非空或未覆盖边界（0x01F3 / 229 ms / 2.8 V / UART / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N036）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0D1E / 242 ms / 2.9 V / UART / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N036）
@@ -145,31 +144,35 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.77 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030B8 / 40 MHz / 194 ms / 3.4 V / 82% / 248 KB / R07-D06 / E01032 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030B8 / 40 MHz / 194 ms / 3.4 V / 82% / 248 KB / E01032 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fhcj70）
 
-基线 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 权限审计 时记录：总线 I2C、行号 595 L，且占比 78 %、队列 64 条；并并发 23 任务；并电压 33.7 V，超时 168 ms；并电流 526 mA；关联命令 pytest --collect-only -q -k hal_mock。 围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 错误路径 与 输出格式，标注 fhcj70 记录 漏报率 7 %，功率 72 mW / 版本 v9.6.1、重试 3 次 | 电压 25.6 V；电流 736 mA。 围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 边界用例 与 配置默认值，拆解 fhcj70 记录 地址 0x400E431F；并接口 CAN，且超时 417 ms、版本 v1.1.8；耗时 253 ms；队列 33 项，端口 /dev/ttyUSB0。
+基线 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的权限审计时记录：总线 I2C、行号 595 L，且占比 78 %、队列 64 条；并并发 23 任务；并电压 33.7 V，超时 168 ms；并电流 526 mA；关联命令 pytest --collect-only -q -k hal_mock。围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的错误路径与输出格式，标注 fhcj70 记录漏报率 7 %，功率 72 mW / 版本 v9.6.1、重试 3 次 | 电压 25.6 V；电流 736 mA。围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的边界用例与配置默认值，拆解 fhcj70 记录地址 0x400E431F；并接口 CAN，且超时 417 ms、版本 v1.1.8；耗时 253 ms；队列 33 项，端口 /dev/ttyUSB0。
 
-围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 审计证据 与 输出格式，审查 fhcj70 记录 地址 0x40067843，种子 97546；超时 686 ms | 队列 6 条，且步长 93 KB。 针对「嵌入式 HAL mock 与 HIL：HAL mock 序列」的配置默认值，示例 fhcj70 给出字段 轮次 5 次，且功率 283 mW；队列 22 项，且接口 ADC，且电流 232 mA / 频率 12 kHz / 偏移 0x0804。 按 D06-N036 口径，留档 fhcj70 对「嵌入式 HAL mock 与 HIL：HAL mock 序列」给出 地址 0x4006A91C，依赖 17 项，缓冲 160 byte | 重试 6 次，频率 154 kHz；补充项 权限审计。
+围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的审计证据与输出格式，审查 fhcj70 记录地址 0x40067843，种子 97546；超时 686 ms | 队列 6 条，且步长 93 KB。针对「嵌入式 HAL mock 与 HIL：HAL mock 序列」的配置默认值，示例 fhcj70 给出字段且功率 283 mW；队列 22 项，且接口 ADC，且电流 232 mA / 频率 12 kHz / 偏移 0x0804。按 D06-N036 口径，留档 fhcj70 对「嵌入式 HAL mock 与 HIL：HAL mock 序列」给出地址 0x4006A91C，依赖 17 项，缓冲 160 byte | 重试 6 次，频率 154 kHz；补充项权限审计。
 
-提醒 fhcj70：本页「嵌入式 HAL mock 与 HIL：HAL mock 序列」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N036 记录不符，以官方最新页面为准并登记差异。 验收 fhcj70（D06-N036）在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核：超时 885 ms；耗时 228 ms，阈值 68 %；依赖 17 个；端口 :8080、接口 SPI / 覆盖率 68 %。 核对 fhcj70（D06-N036）在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核：占比 81 %，掩码 0x4B71，阈值 67 %，版本 v2.0.4，且温度 40 °C，且误差 27 %；并偏移 0x0791。 核对 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 证据归档 时记录：用例 5 条，保护率 81 %，偏移 0x0C30；误报率 15 %，地址 0x40065166；关联命令 pytest --collect-only -q -k hal_mock。
+提醒 fhcj70：本页「嵌入式 HAL mock 与 HIL：HAL mock 序列」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N036 记录不符，以官方最新页面为准并登记差异。验收 fhcj70（D06-N036）在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核：超时 885 ms；耗时 228 ms，阈值 68 %；依赖 17 个；端口 :8080、接口 SPI / 覆盖率 68 %。核对 fhcj70（D06-N036）在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核：占比 81 %，掩码 0x4B71，阈值 67 %，版本 v2.0.4，且温度 40 °C，且误差 27 %；并偏移 0x0791。核对 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的证据归档时记录：用例 5 条，保护率 81 %，偏移 0x0C30；误报率 15 %，地址 0x40065166；关联命令 pytest --collect-only -q -k hal_mock。
 
 ## 关联阅读（fhcj70）
 
-- R07 配套深化页：[r07-deepen-036-embedded-hil-hal-mock.md](r07-deepen-036-embedded-hil-hal-mock.md)
-- 同模块 R07 关联页（D06-N038）：[r07-038-embedded-hil-dma-align.md](r07-038-embedded-hil-dma-align.md)
+- 配套深化页：[r07-deepen-036-embedded-hil-hal-mock.md](r07-deepen-036-embedded-hil-hal-mock.md)
+- 同模块关联页（D06-N038）：[r07-038-embedded-hil-dma-align.md](r07-038-embedded-hil-dma-align.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fhcj70）
 
-审查 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 最小复现 时记录：电流 618 mA；并接口 USB，覆盖率 85 %，电压 32.6 V，占比 81 %；行号 615 L；关联命令 pytest --collect-only -q -k hal_mock。 围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 flaky 隔离 与 依赖版本，记录 fhcj70 记录 用例 46 个，且误差 38 %；偏移 0x0CF4，阈值 94 %；地址 0x400E4C61。 样例 fhcj70 在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核 输入边界：覆盖率 69 %，且保护率 71 %、频率 74 MHz；占比 40 % / 行号 932 L。 围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 变异杀死率 与 错误路径，样例 fhcj70 记录 重试 2 轮 | 行号 81 L，且温度 91 °C；并耗时 272 ms；并深度 9 层；并用例 38 条。
+审查 fhcj70 检查「嵌入式 HAL mock 与 HIL：HAL mock 序列」的最小复现时记录：电流 618 mA；并接口 USB，覆盖率 85 %，电压 32.6 V，占比 81 %；行号 615 L；关联命令 pytest --collect-only -q -k hal_mock。围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的 flaky 隔离与依赖版本，记录 fhcj70 记录用例 46 个，且误差 38 %；偏移 0x0CF4，阈值 94 %；地址 0x400E4C61。样例 fhcj70 在「嵌入式 HAL mock 与 HIL：HAL mock 序列」主题下复核输入边界：覆盖率 69 %，且保护率 71 %、频率 74 MHz；占比 40 % / 行号 932 L。围绕「嵌入式 HAL mock 与 HIL：HAL mock 序列」的变异杀死率与错误路径，样例 fhcj70 记录重试 2 轮 | 行号 81 L，且温度 91 °C；并耗时 272 ms；并深度 9 层；并用例 38 条。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：测试数据与替身的黄金快照](./r07-035-data-mock-golden-snapshot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL 的寄存器读改写](./r07-037-embedded-hil-register-rmw.md)

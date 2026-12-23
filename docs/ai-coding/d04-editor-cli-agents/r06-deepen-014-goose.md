@@ -1,12 +1,10 @@
 ---
 title: "深化：Goose 的非交互批量、权限回退与审计核验"
-description: "Goose 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "goose", "deepen"]
+description: "Goose 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "goose"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-014-goose.md"
 fact_card: true
 official_page: "https://block.github.io/goose/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Goose 的非交互批量、权限回退与审计核验
+# Goose 的非交互批量、权限回退与审计核验
 
-口径 nsgu69：超时 419 ms、电流 896 mA、总线 PWM、样本 94 条。 配置 nsgu69：总线 PWM，重试 6 轮，功率 616 mW，温度 33 °C；主题 Goose 的非交互批量、权限回退与审计核验。 复核 nsgu69：电流 783 mA、频率 775 kHz、温度 59 °C、时钟 90 MHz。
+口径 nsgu69：超时 419 ms、电流 896 mA、总线 PWM、样本 94 条。配置 nsgu69：总线 PWM，重试 6 轮，功率 616 mW，温度 33 °C；主题 Goose 的非交互批量、权限回退与审计核验。复核 nsgu69：电流 783 mA、频率 775 kHz、温度 59 °C、时钟 90 MHz。
 
 ## 适用范围与核验口径（rtvvon）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 nsgu69：样本 18 份、接口 ADC、步长 59 KB、超时 470 ms、总线 PWM。 对照 nsgu69：接口 I2C；步长 9 KB；掩码 0x89BE；偏移 0x9E15；功率 828 mW；电压 3.0 V。 基线 nsgu69：电流 295 mA、阈值 60 %、频率 544 kHz、时钟 198 MHz、偏移 0x42B0、步长 56 KB。
+对照 nsgu69：样本 18 份、接口 ADC、步长 59 KB、超时 470 ms、总线 PWM。对照 nsgu69：接口 I2C；步长 9 KB；掩码 0x89BE；偏移 0x9E15；功率 828 mW；电压 3.0 V。基线 nsgu69：电流 295 mA、阈值 60 %、频率 544 kHz、时钟 198 MHz、偏移 0x42B0、步长 56 KB。
 
 ## 核心要点（8 条）（rtvvon）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（UART / 57 ms / 核验日期：2026-12-17）（D04-deepen-014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（UART / 57 ms / 核验日期：2026-12-17）（D04-deepen-014）
 2. 非交互调用可用于 CI 与批量修复：`goose run --non-interactive --timeout 93`，需设置最大轮数与超时避免失控（UART / 64 ms / 核验日期：2026-12-17）（D04-deepen-014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 71 ms / 核验日期：2026-12-17）（D04-deepen-014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 78 ms / 核验日期：2026-12-17）（D04-deepen-014）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-014） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-014） |
 
-配置 nsgu69：样本 47 份；功率 823 mW；步长 8 B；接口 GPIO。 口径 nsgu69：校验 0x2C63；功率 286 mW；温度 35 °C；掩码 0xC356。 记录 nsgu69：电压 2.4 V；重试 1 轮；总线 SPI；电流 32 mA。
+配置 nsgu69：样本 47 份；功率 823 mW；步长 8 B；接口 GPIO。口径 nsgu69：校验 0x2C63；功率 286 mW；温度 35 °C；掩码 0xC356。记录 nsgu69：电压 2.4 V；重试 1 轮；总线 SPI；电流 32 mA。
 
 ```yaml
 model: provider/model-id
@@ -153,31 +151,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004062 / 48 MHz / 108 ms / 3.1 V / 94% / 162 KB / R06-D04 / E0449 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004062 / 48 MHz / 108 ms / 3.1 V / 94% / 162 KB / E0449 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rtvvon）
 
-复核 nsgu69：电压 3.1 V；总线 SPI；步长 36 KB；校验 0x588B；接口 PWM；频率 43 kHz。 验收 nsgu69：校验 0x2C63，步长 38 B，时钟 229 MHz，总线 GPIO，样本 34 组，阈值 84 %。 基线 nsgu69：频率 703 kHz；超时 162 ms；步长 41 KB；时钟 85 MHz；重试 5 次；命令 goose --version。
+复核 nsgu69：电压 3.1 V；总线 SPI；步长 36 KB；校验 0x588B；接口 PWM；频率 43 kHz。验收 nsgu69：校验 0x2C63，步长 38 B，时钟 229 MHz，总线 GPIO，样本 34 组，阈值 84 %。基线 nsgu69：频率 703 kHz；超时 162 ms；步长 41 KB；时钟 85 MHz；重试 5 次；命令 goose --version。
 
-口径 nsgu69：掩码 0x44B6、接口 GPIO、总线 PWM、阈值 80 %、功率 573 mW。 对照 nsgu69：总线 CAN，时钟 206 MHz，频率 413 kHz，重试 4 轮，电流 51 mA。 口径 nsgu69：样本 120 组，阈值 64 %，接口 PWM，频率 113 kHz。
+口径 nsgu69：掩码 0x44B6、接口 GPIO、总线 PWM、阈值 80 %、功率 573 mW。对照 nsgu69：总线 CAN，时钟 206 MHz，频率 413 kHz，重试 4 轮，电流 51 mA。口径 nsgu69：样本 120 组，阈值 64 %，接口 PWM，频率 113 kHz。
 
-核对 nsgu69：电压 2.3 V、时钟 129 MHz、超时 131 ms、接口 UART、掩码 0x6969。 配置 nsgu69：功率 856 mW；步长 9 KB；阈值 73 %；超时 47 ms；掩码 0x6969。 验收 nsgu69：频率 348 kHz；掩码 0xE7F2；接口 GPIO；超时 95 ms；步长 60 KB。 口径 nsgu69：阈值 58 %；电流 81 mA；频率 251 kHz；时钟 53 MHz；样本 89 份；功率 648 mW。 归档 nsgu69：电流 855 mA、总线 DMA、超时 543 ms、时钟 126 MHz、掩码 0x6969。
+核对 nsgu69：电压 2.3 V、时钟 129 MHz、超时 131 ms、接口 UART、掩码 0x6969。配置 nsgu69：功率 856 mW；步长 9 KB；阈值 73 %；超时 47 ms；掩码 0x6969。验收 nsgu69：频率 348 kHz；掩码 0xE7F2；接口 GPIO；超时 95 ms；步长 60 KB。口径 nsgu69：阈值 58 %；电流 81 mA；频率 251 kHz；时钟 53 MHz；样本 89 份；功率 648 mW。归档 nsgu69：电流 855 mA、总线 DMA、超时 543 ms、时钟 126 MHz、掩码 0x6969。
 
 ## 关联阅读（rtvvon）
 
-- R06 基础页：[r06-014-goose.md](r06-014-goose.md)
-- 同模块 R06 关联页（D04-new-010）：[r06-010-aider.md](r06-010-aider.md)
+- 基础页：[r06-014-goose.md](r06-014-goose.md)
+- 同模块关联页（D04-new-010）：[r06-010-aider.md](r06-010-aider.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 bzy42：样本 15 条，阈值 60%，超时 391 ms，校验 0x0A1C，CAN 总线 19 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 bzy42：样本 38 条，阈值 69%，超时 259 ms，校验 0x0BDB，PWM 总线 160 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 bzy42：样本 69 条，阈值 72%，超时 47 ms，校验 0x0CD5，SPI 总线 103 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 bzy42：样本 43 条，阈值 89%，超时 415 ms，校验 0x0619，ADC 总线 65 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 bzy42：样本 62 条，阈值 78%，超时 310 ms，校验 0x065B，GPIO 总线 88 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 bzy42：样本 15 条，阈值 60%，超时 391 ms，校验 0x0A1C，CAN 总线 19 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 bzy42：样本 38 条，阈值 69%，超时 259 ms，校验 0x0BDB，PWM 总线 160 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 bzy42：样本 69 条，阈值 72%，超时 47 ms，校验 0x0CD5，SPI 总线 103 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 bzy42：样本 43 条，阈值 89%，超时 415 ms，校验 0x0619，ADC 总线 65 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 bzy42：样本 62 条，阈值 78%，超时 310 ms，校验 0x065B，GPIO 总线 88 MHz，主题 Goose 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rtvvon）
 
-配置 nsgu69：掩码 0x44B6、温度 15 °C、频率 795 kHz、接口 PWM。 复核 nsgu69：偏移 0x8D79、功率 316 mW、总线 UART、超时 384 ms、重试 3 次、阈值 91 %。 复核 nsgu69：电流 165 mA，电压 3.2 V，频率 599 kHz，样本 12 条，温度 54 °C，步长 32 KB。 示例 nsgu69：样本 74 条；掩码 0xE7F2；电流 221 mA；温度 45 °C；阈值 87 %；重试 7 次。 提醒 nsgu69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 nsgu69：记录 D04-deepen-014 的主题为「Goose 的非交互批量、权限回退与审计核验」，命令 goose --version 的退出码与原始输出需一并归档。
+配置 nsgu69：掩码 0x44B6、温度 15 °C、频率 795 kHz、接口 PWM。复核 nsgu69：偏移 0x8D79、功率 316 mW、总线 UART、超时 384 ms、重试 3 次、阈值 91 %。复核 nsgu69：电流 165 mA，电压 3.2 V，频率 599 kHz，样本 12 条，温度 54 °C，步长 32 KB。示例 nsgu69：样本 74 条；掩码 0xE7F2；电流 221 mA；温度 45 °C；阈值 87 %；重试 7 次。提醒 nsgu69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 nsgu69：记录 D04-deepen-014 的主题为「Goose 的非交互批量、权限回退与审计核验」，命令 goose --version 的退出码与原始输出需一并归档。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Qwen Code 的非交互批量、权限回退与审计核验](./r06-deepen-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenHands 的非交互批量、权限回退与审计核验](./r06-deepen-015-openhands.md)

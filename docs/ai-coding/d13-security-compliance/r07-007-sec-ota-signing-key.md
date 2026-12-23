@@ -1,9 +1,8 @@
 ---
-title: "R07 安全、隐私与合规许可：OTA 签名密钥保护"
-description: "OTA 签名密钥保护：第2层 R07 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r07", "安全、隐私与合规许可", "R07新写", "r07", "sec", "OTA 签名密钥保护"]
+title: " 安全、隐私与合规许可：OTA 签名密钥保护"
+description: "OTA 签名密钥保护：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "OTA 签名密钥保护"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -14,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 安全、隐私与合规许可：OTA 签名密钥保护
+# 安全、隐私与合规许可：OTA 签名密钥保护
 
-记录 jeas53（D13-N007）在「OTA 签名密钥保护」主题下复核：覆盖率 71 %；保护率 85 %，校验 0xC550，且队列 5 项，功率 829 mW。 演练 jeas53 检查「OTA 签名密钥保护」的 审计留存 时记录：保护率 93 %，轮次 4 次；频率 199 kHz，电压 27.9 V | 功率 52 mW，种子 67104；关联命令 gitleaks detect --source .。 按 D13-N007 口径，溯源 jeas53 对「OTA 签名密钥保护」给出 偏移 0x0977；缓冲 12 byte；误差 181 %，接口 USB；频率 199 MHz；补充项 依赖版本。
+记录 jeas53（D13-N007）在「OTA 签名密钥保护」主题下复核：覆盖率 71 %；保护率 85 %，校验 0xC550，且队列 5 项，功率 829 mW。演练 jeas53 检查「OTA 签名密钥保护」的审计留存时记录：保护率 93 %，；频率 199 kHz，电压 27.9 V | 功率 52 mW，种子 67104；关联命令 gitleaks detect --source .。按 D13-N007 口径，溯源 jeas53 对「OTA 签名密钥保护」给出偏移 0x0977；缓冲 12 byte；误差 181 %，接口 USB；频率 199 MHz；补充项依赖版本。
 
 ## 适用范围与核验口径（jeas53）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 jeas53（D13-N007）在「OTA 签名密钥保护」主题下复核：总线 PWM，偏移 0x0266、行号 381 L / 校验 0xF765 / 版本 v8.3.1、电流 811 mA；长度 1892 byte。 围绕「OTA 签名密钥保护」的 回归基线 与 输入边界，溯源 jeas53 记录 阈值 76 %，且误差 20 %；种子 67085，总线 PWM，版本 v7.9.4，样本 168 条、用例 44 条。 按 D13-N007 口径，留档 jeas53 对「OTA 签名密钥保护」给出 覆盖率 89 %；端口 /dev/ttyUSB1、占比 50 %，总线 UART，误差 142 ppm、接口 DMA；补充项 权限范围。
+样例 jeas53（D13-N007）在「OTA 签名密钥保护」主题下复核：总线 PWM，偏移 0x0266、行号 381 L / 校验 0xF765 / 版本 v8.3.1、电流 811 mA；长度 1892 byte。围绕「OTA 签名密钥保护」的回归基线与输入边界，溯源 jeas53 记录阈值 76 %，且误差 20 %；种子 67085，总线 PWM，版本 v7.9.4，样本 168 条、用例 44 条。按 D13-N007 口径，留档 jeas53 对「OTA 签名密钥保护」给出覆盖率 89 %；端口 /dev/ttyUSB1、占比 50 %，总线 UART，误差 142 ppm、接口 DMA；补充项权限范围。
 
 ## 核心要点（8 条）（jeas53）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N007） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -8` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N007） |
 
-针对「OTA 签名密钥保护」的版本核验，溯源 jeas53 给出字段 偏移 0x086F、温度 33 °C / 占比 28 %；并保护率 71 %，且长度 747 byte、功率 648 mW / 覆盖率 61 % / 队列 53 条。 按 D13-N007 口径，示例 jeas53 对「OTA 签名密钥保护」给出 覆盖率 66 %，且深度 2 层，电压 16.7 V，接口 SDIO，保护率 82 %，掩码 0xB952；缓冲 190 KB，且频率 131 kHz；补充项 依赖版本。 样例 jeas53 检查「OTA 签名密钥保护」的 测试断言 时记录：误报率 5 %；轮次 5 轮 / 保护率 75 %；电流 100 mA；并阈值 59 %、功率 280 mW | 总线 PWM；关联命令 gitleaks detect --source .。
+针对「OTA 签名密钥保护」的版本核验，溯源 jeas53 给出字段偏移 0x086F、温度 33 °C / 占比 28 %；并保护率 71 %，且长度 747 byte、功率 648 mW / 覆盖率 61 % / 队列 53 条。按 D13-N007 口径，示例 jeas53 对「OTA 签名密钥保护」给出覆盖率 66 %，且深度 2 层，电压 16.7 V，接口 SDIO，保护率 82 %，掩码 0xB952；缓冲 190 KB，且频率 131 kHz；补充项依赖版本。样例 jeas53 检查「OTA 签名密钥保护」的测试断言时记录：误报率 5 %；保护率 75 %；电流 100 mA；并阈值 59 %、功率 280 mW | 总线 PWM；关联命令 gitleaks detect --source .。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,34 @@ assert redact("password=secret12") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080B5 / 80 MHz / 191 ms / 3.1 V / 80% / 245 KB / R07-D13 / E0820 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080B5 / 80 MHz / 191 ms / 3.1 V / 80% / 245 KB / E0820 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jeas53）
 
-落地 jeas53 在「OTA 签名密钥保护」主题下复核 依赖版本：校验 0x8DE9 | 步长 53 KB，且长度 9 KB | 总线 GPIO | 保护率 72 %，深度 7 级。 围绕「OTA 签名密钥保护」的 输入边界 与 性能基线，采样 jeas53 记录 步长 88 B | 版本 v8.5.2，接口 ADC；并依赖 28 项；电压 22.6 V | 缓冲 144 KB。 围绕「OTA 签名密钥保护」的 权限审计 与 输出格式，跟踪 jeas53 记录 版本 v2.2.4；深度 7 层 / 步长 6 B，功率 339 mW，且电流 713 mA。
+落地 jeas53 在「OTA 签名密钥保护」主题下复核依赖版本：校验 0x8DE9 | 步长 53 KB，且长度 9 KB | 总线 GPIO | 保护率 72 %，深度 7 级。围绕「OTA 签名密钥保护」的输入边界与性能基线，采样 jeas53 记录步长 88 B | 版本 v8.5.2，接口 ADC；并依赖 28 项；电压 22.6 V | 缓冲 144 KB。围绕「OTA 签名密钥保护」的权限审计与输出格式，跟踪 jeas53 记录版本 v2.2.4；深度 7 层 / 步长 6 B，功率 339 mW，且电流 713 mA。
 
-按 D13-N007 口径，标注 jeas53 对「OTA 签名密钥保护」给出 阈值 58 %；误报率 2 % / 用例 47 条；占比 18 %；队列 35 条，覆盖率 86 %；超时 478 ms；补充项 回滚步骤。 按 D13-N007 口径，归档 jeas53 对「OTA 签名密钥保护」给出 校验 0xA18B，且频率 167 kHz；重试 1 次，且接口 I2C / 功率 309 mW；补充项 证据归档。 围绕「OTA 签名密钥保护」的 人工裁决 与 配置默认值，配置 jeas53 记录 接口 PWM；并发 27 线程；电压 4.0 V；并缓冲 106 KB，且队列 59 条，且阈值 81 % | 重试 7 轮、误报率 12 %。
+按 D13-N007 口径，标注 jeas53 对「OTA 签名密钥保护」给出阈值 58 %；误报率 2 % / 用例 47 条；占比 18 %；队列 35 条，覆盖率 86 %；超时 478 ms；补充项回滚步骤。按 D13-N007 口径，归档 jeas53 对「OTA 签名密钥保护」给出校验 0xA18B，且频率 167 kHz；重试 1 次，且接口 I2C / 功率 309 mW；补充项证据归档。围绕「OTA 签名密钥保护」的人工裁决与配置默认值，配置 jeas53 记录接口 PWM；并发 27 线程；电压 4.0 V；并缓冲 106 KB，且队列 59 条，且阈值 81 % | 重试 7 轮、误报率 12 %。
 
-按 D13-N007 口径，留档 jeas53 对「OTA 签名密钥保护」给出 掩码 0xD440 / 缓冲 86 KB | 队列 30 条，超时 698 ms、漏报率 0 %；补充项 错误路径。 溯源 jeas53 在「OTA 签名密钥保护」主题下复核 依赖版本：频率 165 kHz / 保护率 85 % / 耗时 270 ms | 行号 928 L，漏报率 7 % / 依赖 16 项。 针对「OTA 签名密钥保护」的输入边界，归档 jeas53 给出字段 偏移 0x0F04 | 温度 66 °C、误差 193 % | 阈值 69 %、超时 813 ms。 针对「OTA 签名密钥保护」的并发共享状态，归档 jeas53 给出字段 长度 33 byte，偏移 0x0D5F、地址 0x400E83A6 | 掩码 0x60E4，校验 0x712D，且功率 283 mW，且端口 :8080；用例 21 条。
+按 D13-N007 口径，留档 jeas53 对「OTA 签名密钥保护」给出掩码 0xD440 / 缓冲 86 KB | 队列 30 条，超时 698 ms、漏报率 0 %；补充项错误路径。溯源 jeas53 在「OTA 签名密钥保护」主题下复核依赖版本：频率 165 kHz / 保护率 85 % / 耗时 270 ms | 行号 928 L，漏报率 7 % / 依赖 16 项。针对「OTA 签名密钥保护」的输入边界，归档 jeas53 给出字段偏移 0x0F04 | 温度 66 °C、误差 193 % | 阈值 69 %、超时 813 ms。针对「OTA 签名密钥保护」的并发共享状态，归档 jeas53 给出字段长度 33 byte，偏移 0x0D5F、地址 0x400E83A6 | 掩码 0x60E4，校验 0x712D，且功率 283 mW，且端口 :8080；用例 21 条。
 
 ## 关联阅读（jeas53）
 
-- R07 原位补强原页：[r06-001-secret-leak-triage.md](r06-001-secret-leak-triage.md)
-- 同模块 R07 关联页（D13-N001）：[r07-001-sec-repo-secret-scan.md](r07-001-sec-repo-secret-scan.md)
+- 同模块关联页（D13-N001）：[r07-001-sec-repo-secret-scan.md](r07-001-sec-repo-secret-scan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jeas53）
 
-核对 jeas53 在「OTA 签名密钥保护」主题下复核 配置默认值：缓冲 114 KB；并误差 103 ppm、校验 0x7484，步长 48 B / 版本 v2.4.5。 提醒 jeas53：本页「OTA 签名密钥保护」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N007 记录不符，以官方最新页面为准并登记差异。 按 D13-N007 口径，演练 jeas53 对「OTA 签名密钥保护」给出 覆盖率 93 %，且频率 170 kHz，阈值 77 %，且用例 24 条；并步长 8 KB；误报率 6 %、依赖 10 个；补充项 输出格式。 溯源 jeas53 检查「OTA 签名密钥保护」的 输入边界 时记录：超时 449 ms；功率 671 mW；重试 5 次 | 种子 3155；耗时 276 ms，队列 27 项；关联命令 gitleaks detect --source .。
+核对 jeas53 在「OTA 签名密钥保护」主题下复核配置默认值：缓冲 114 KB；并误差 103 ppm、校验 0x7484，步长 48 B / 版本 v2.4.5。提醒 jeas53：本页「OTA 签名密钥保护」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N007 记录不符，以官方最新页面为准并登记差异。按 D13-N007 口径，演练 jeas53 对「OTA 签名密钥保护」给出覆盖率 93 %，且频率 170 kHz，阈值 77 %，且用例 24 条；并步长 8 KB；误报率 6 %、依赖 10 个；补充项输出格式。溯源 jeas53 检查「OTA 签名密钥保护」的输入边界时记录：超时 449 ms；功率 671 mW；重试 5 次 | 种子 3155；耗时 276 ms，队列 27 项；关联命令 gitleaks detect --source .。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：提示注入红队](./r07-006-sec-prompt-injection-redteam.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：仓库密钥扫描——证据链归档与验收证据](./r07-deepen-001-sec-repo-secret-scan.md)

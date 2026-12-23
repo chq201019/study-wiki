@@ -1,12 +1,10 @@
 ---
 title: "深化：嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的 AI 生成测试审查与失败修复——超时无上限"
-description: "嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试审查与失败修复（超时无上限）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+description: "嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试审查与失败修复（超时无上限）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-094-d06-data-fake-gpio.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "renode --execute tests/hil.resc"
@@ -20,9 +18,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的 AI 生成测试审查与失败修复——超时无上限
+# 嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的 AI 生成测试审查与失败修复——超时无上限
 
-复核 uwml62：偏移 0x06A5；超时 353 ms；温度 72 °C；时钟 62 MHz。 示例 uwml62：掩码 0xE7F6、阈值 75 %、总线 SPI、电压 3.5 V、电流 624 mA、接口 ADC；主题 嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试审查。 基线 uwml62：时钟 13 MHz；步长 60 KB；温度 43 °C；频率 75 kHz；偏移 0xA97C。
+复核 uwml62：偏移 0x06A5；超时 353 ms；温度 72 °C；时钟 62 MHz。示例 uwml62：掩码 0xE7F6、阈值 75 %、总线 SPI、电压 3.5 V、电流 624 mA、接口 ADC；主题嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试审查。基线 uwml62：时钟 13 MHz；步长 60 KB；温度 43 °C；频率 75 kHz；偏移 0xA97C。
 
 ## 适用范围与核验口径（cybgaq）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 uwml62：步长 54 KB，时钟 121 MHz，阈值 57 %，电压 2.5 V，功率 793 mW，重试 5 轮。 跟踪 uwml62：样本 75 份；接口 CAN；功率 300 mW；总线 CAN。 验收 uwml62：偏移 0x06A5，样本 27 组，超时 42 ms，电流 480 mA，接口 CAN。
+归档 uwml62：步长 54 KB，时钟 121 MHz，阈值 57 %，电压 2.5 V，功率 793 mW，重试 5 轮。跟踪 uwml62：样本 75 份；接口 CAN；功率 300 mW；总线 CAN。验收 uwml62：偏移 0x06A5，样本 27 组，超时 42 ms，电流 480 mA，接口 CAN。
 
 ## 核心要点（8 条）（cybgaq）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-094） |
 | `pytest -q -k fake_gpio --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-094） |
 
-归档 uwml62：掩码 0xE7F6，功率 767 mW，偏移 0xDDEA，步长 50 B，重试 5 次。 基线 uwml62：阈值 90 %，温度 86 °C，掩码 0x1856，校验 0x2E25，步长 28 KB，偏移 0x4C34。 基线 uwml62：电压 1.9 V；温度 16 °C；样本 64 组；时钟 94 MHz；电流 801 mA；总线 I2C。
+归档 uwml62：掩码 0xE7F6，功率 767 mW，偏移 0xDDEA，步长 50 B，重试 5 次。基线 uwml62：阈值 90 %，温度 86 °C，掩码 0x1856，校验 0x2E25，步长 28 KB，偏移 0x4C34。基线 uwml62：电压 1.9 V；温度 16 °C；样本 64 组；时钟 94 MHz；电流 801 mA；总线 I2C。
 
 ```python
 # AI 生成测试审查与修复（Fake GPIO HAL，问题：超时无上限）
@@ -147,31 +145,35 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-094"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004051 / 48 MHz / 91 ms / 3.1 V / 88% / 145 KB / R06-D06 / E0513 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004051 / 48 MHz / 91 ms / 3.1 V / 88% / 145 KB / E0513 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cybgaq）
 
-样例 uwml62：频率 579 kHz、电压 1.8 V、偏移 0xDDEA、功率 568 mW、阈值 74 %、电流 511 mA。 对照 uwml62：功率 160 mW，总线 GPIO，频率 583 kHz，接口 DMA。 复核 uwml62：步长 48 B、超时 569 ms、重试 5 轮、温度 92 °C；命令 renode --execute tests/hil.resc。
+样例 uwml62：频率 579 kHz、电压 1.8 V、偏移 0xDDEA、功率 568 mW、阈值 74 %、电流 511 mA。对照 uwml62：功率 160 mW，总线 GPIO，频率 583 kHz，接口 DMA。复核 uwml62：步长 48 B、超时 569 ms、重试 5 轮、温度 92 °C；命令 renode --execute tests/hil.resc。
 
-基线 uwml62：总线 I2C，接口 I2C，校验 0xC646，时钟 162 MHz，样本 22 份。 验收 uwml62：步长 26 KB，掩码 0x1958，频率 290 kHz，电压 2.0 V，重试 7 次，偏移 0x4C34。 复核 uwml62：功率 234 mW；步长 4 B；阈值 58 %；接口 UART；超时 292 ms。
+基线 uwml62：总线 I2C，接口 I2C，校验 0xC646，时钟 162 MHz，样本 22 份。验收 uwml62：步长 26 KB，掩码 0x1958，频率 290 kHz，电压 2.0 V，重试 7 次，偏移 0x4C34。复核 uwml62：功率 234 mW；步长 4 B；阈值 58 %；接口 UART；超时 292 ms。
 
-复核 uwml62：功率 570 mW；样本 105 组；偏移 0xDDEA；步长 59 KB。 验收 uwml62：电压 3.4 V，掩码 0x1958，时钟 156 MHz，校验 0x2E25，功率 278 mW，频率 58 kHz。 口径 uwml62：温度 39 °C，总线 I2C，功率 97 mW，掩码 0x20F6，电流 656 mA，偏移 0x4C34。 记录 uwml62：偏移 0x06A5、接口 PWM、功率 73 mW、电压 2.7 V、超时 447 ms。 样例 uwml62：超时 241 ms；温度 73 °C；电压 3.0 V；时钟 155 MHz；步长 53 B。
+复核 uwml62：功率 570 mW；样本 105 组；偏移 0xDDEA；步长 59 KB。验收 uwml62：电压 3.4 V，掩码 0x1958，时钟 156 MHz，校验 0x2E25，功率 278 mW，频率 58 kHz。口径 uwml62：温度 39 °C，总线 I2C，功率 97 mW，掩码 0x20F6，电流 656 mA，偏移 0x4C34。记录 uwml62：偏移 0x06A5、接口 PWM、功率 73 mW、电压 2.7 V、超时 447 ms。样例 uwml62：超时 241 ms；温度 73 °C；电压 3.0 V；时钟 155 MHz；步长 53 B。
 
 ## 关联阅读（cybgaq）
 
-- R06 基础页：[r06-094-d06-data-fake-gpio.md](r06-094-d06-data-fake-gpio.md)
-- 同模块 R06 关联页（D06-new-060）：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
+- 基础页：[r06-094-d06-data-fake-gpio.md](r06-094-d06-data-fake-gpio.md)
+- 同模块关联页（D06-new-060）：[r06-060-d06-property-no-aliasing.md](r06-060-d06-property-no-aliasing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ybp70：样本 54 条，阈值 80%，超时 142 ms，校验 0x013B，SPI 总线 223 MHz，主题 嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL，核验日期 2026-12-17。 记录 ybp70：样本 67 条，阈值 66%，超时 175 ms，校验 0x076D，GPIO 总线 137 MHz，主题 嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL，核验日期 2026-12-17。
+记录 ybp70：样本 54 条，阈值 80%，超时 142 ms，校验 0x013B，SPI 总线 223 MHz，主题嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL，核验日期 2026-12-17。记录 ybp70：样本 67 条，阈值 66%，超时 175 ms，校验 0x076D，GPIO 总线 137 MHz，主题嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（cybgaq）
 
-核对 uwml62：接口 GPIO，电压 2.7 V，样本 94 份，掩码 0x20F6，时钟 136 MHz，偏移 0x4C34。 示例 uwml62：阈值 72 %，功率 885 mW，接口 PWM，电流 643 mA。 归档 uwml62：重试 2 轮；接口 SPI；温度 21 °C；掩码 0x20F6；总线 I2C。 样例 uwml62：超时 253 ms；电流 209 mA；偏移 0xDDEA；校验 0x2E25。 提醒 uwml62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试」记录不符以官方最新页面为准。 核对 uwml62：记录 D06-deepen-094 的主题为「嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
+核对 uwml62：接口 GPIO，电压 2.7 V，样本 94 份，掩码 0x20F6，时钟 136 MHz，偏移 0x4C34。示例 uwml62：阈值 72 %，功率 885 mW，接口 PWM，电流 643 mA。归档 uwml62：重试 2 轮；接口 SPI；温度 21 °C；掩码 0x20F6；总线 I2C。样例 uwml62：超时 253 ms；电流 209 mA；偏移 0xDDEA；校验 0x2E25。提醒 uwml62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试」记录不符以官方最新页面为准。核对 uwml62：记录 D06-deepen-094 的主题为「嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的测试」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·假时钟的 AI 生成测试审查与失败修复—](./r06-deepen-093-d06-data-fake-clock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的 AI 生成测试审查与失败](./r06-deepen-095-d06-data-stub-network.md)

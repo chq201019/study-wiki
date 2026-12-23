@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：AI 生成测试审查——R06 失败案例、复现验证与清单"
-description: "AI 生成测试审查：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "ai", "deepen"]
+title: "深化：AI 辅助代码审查：AI 生成测试审查—— 失败案例、复现验证与清单"
+description: "AI 生成测试审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "ai"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-009-ai-generated-test-review.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CodeQL 文档 · https://codeql.github.com/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：AI 生成测试审查——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：AI 生成测试审查—— 失败案例、复现验证与清单
 
-记录 ekvo25：样本 72 条，超时 503 ms，功率 282 mW，阈值 61 %。 验收 ekvo25：接口 UART，时钟 108 MHz，步长 33 B，样本 55 组，重试 7 轮；主题 AI 生成测试审查。 示例 ekvo25：频率 169 kHz；步长 13 KB；偏移 0xDAF1；电流 665 mA；阈值 89 %。
+记录 ekvo25：样本 72 条，超时 503 ms，功率 282 mW，阈值 61 %。验收 ekvo25：接口 UART，时钟 108 MHz，步长 33 B，样本 55 组，重试 7 轮；主题 AI 生成测试审查。示例 ekvo25：频率 169 kHz；步长 13 KB；偏移 0xDAF1；电流 665 mA；阈值 89 %。
 
 ## 适用范围与核验口径（iisklp）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 ekvo25：掩码 0xD6A4，功率 793 mW，频率 432 kHz，总线 DMA，温度 93 °C，重试 7 轮。 验收 ekvo25：阈值 90 %；步长 40 KB；频率 739 kHz；功率 380 mW。 记录 ekvo25：时钟 138 MHz，温度 57 °C，电压 2.0 V，电流 724 mA。
+归档 ekvo25：掩码 0xD6A4，功率 793 mW，频率 432 kHz，总线 DMA，温度 93 °C，重试 7 轮。验收 ekvo25：阈值 90 %；步长 40 KB；频率 739 kHz；功率 380 mW。记录 ekvo25：时钟 138 MHz，温度 57 °C，电压 2.0 V，电流 724 mA。
 
 ## 核心要点（8 条）（iisklp）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-009） |
 | `git diff --unified=0 -- src/ \| head -95` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-009） |
 
-配置 ekvo25：阈值 76 %，时钟 193 MHz，电压 3.3 V，偏移 0xBFAC，校验 0x96D2，电流 490 mA。 核对 ekvo25：超时 139 ms；温度 64 °C；功率 874 mW；样本 86 份；校验 0x96D2。 样例 ekvo25：校验 0xEC8C；超时 108 ms；阈值 55 %；时钟 54 MHz；偏移 0xDFCA。
+配置 ekvo25：阈值 76 %，时钟 193 MHz，电压 3.3 V，偏移 0xBFAC，校验 0x96D2，电流 490 mA。核对 ekvo25：超时 139 ms；温度 64 °C；功率 874 mW；样本 86 份；校验 0x96D2。样例 ekvo25：校验 0xEC8C；超时 108 ms；阈值 55 %；时钟 54 MHz；偏移 0xDFCA。
 
 ```python
 # 主题：AI 生成测试审查（D07-deepen-009）
@@ -141,27 +139,31 @@ def test_review_ai_generated_test_review(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D019 / 120 MHz / 35 ms / 3.2 V / 92% / 89 KB / R06-D07 / E0202 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D019 / 120 MHz / 35 ms / 3.2 V / 92% / 89 KB / E0202 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iisklp）
 
-口径 ekvo25：电流 181 mA、时钟 215 MHz、电压 3.3 V、校验 0xA9AB。 对照 ekvo25：总线 ADC；样本 104 份；校验 0x16DC；电流 465 mA。 配置 ekvo25：电流 743 mA；电压 2.1 V；频率 611 kHz；阈值 83 %；时钟 118 MHz；命令 git diff --unified=0。
+口径 ekvo25：电流 181 mA、时钟 215 MHz、电压 3.3 V、校验 0xA9AB。对照 ekvo25：总线 ADC；样本 104 份；校验 0x16DC；电流 465 mA。配置 ekvo25：电流 743 mA；电压 2.1 V；频率 611 kHz；阈值 83 %；时钟 118 MHz；命令 git diff --unified=0。
 
-样例 ekvo25：超时 371 ms；接口 DMA；样本 33 条；校验 0xA9AB。 配置 ekvo25：重试 8 次，接口 UART，时钟 9 MHz，阈值 77 %，掩码 0x6A4A，样本 36 条。 配置 ekvo25：接口 UART；样本 72 份；总线 CAN；校验 0xA9AB；功率 762 mW。
+样例 ekvo25：超时 371 ms；接口 DMA；样本 33 条；校验 0xA9AB。配置 ekvo25：重试 8 次，接口 UART，时钟 9 MHz，阈值 77 %，掩码 0x6A4A，样本 36 条。配置 ekvo25：接口 UART；样本 72 份；总线 CAN；校验 0xA9AB；功率 762 mW。
 
-记录 ekvo25：频率 482 kHz，偏移 0x1BF2，超时 505 ms，功率 773 mW，校验 0x96D2，温度 56 °C。 归档 ekvo25：电流 657 mA，频率 402 kHz，样本 77 条，电压 2.2 V。 基线 ekvo25：步长 9 KB；掩码 0x3C74；样本 48 组；偏移 0xBFAC；电流 271 mA。 对照 ekvo25：掩码 0xD6A4；总线 I2C；频率 170 kHz；步长 45 B；接口 CAN；电压 3.1 V。 示例 ekvo25：时钟 55 MHz；总线 ADC；功率 765 mW；阈值 79 %；掩码 0x6A4A。
+记录 ekvo25：频率 482 kHz，偏移 0x1BF2，超时 505 ms，功率 773 mW，校验 0x96D2，温度 56 °C。归档 ekvo25：电流 657 mA，频率 402 kHz，样本 77 条，电压 2.2 V。基线 ekvo25：步长 9 KB；掩码 0x3C74；样本 48 组；偏移 0xBFAC；电流 271 mA。对照 ekvo25：掩码 0xD6A4；总线 I2C；频率 170 kHz；步长 45 B；接口 CAN；电压 3.1 V。示例 ekvo25：时钟 55 MHz；总线 ADC；功率 765 mW；阈值 79 %；掩码 0x6A4A。
 
 ## 关联阅读（iisklp）
 
-- R06 基础页：[r06-009-ai-generated-test-review.md](r06-009-ai-generated-test-review.md)
-- 同模块 R06 关联页（D07-new-003）：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
+- 基础页：[r06-009-ai-generated-test-review.md](r06-009-ai-generated-test-review.md)
+- 同模块关联页（D07-new-003）：[r06-003-boundary-miss.md](r06-003-boundary-miss.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iisklp）
 
-样例 ekvo25：样本 23 组、偏移 0x1BF2、总线 CAN、重试 1 次、频率 128 kHz。 示例 ekvo25：总线 SPI，功率 554 mW，样本 34 组，电流 202 mA，频率 580 kHz。 归档 ekvo25：掩码 0xD6A4；接口 SPI；阈值 69 %；校验 0xA9AB。 复核 ekvo25：功率 61 mW；阈值 56 %；总线 I2C；接口 PWM；步长 18 KB；偏移 0x9741。 提醒 ekvo25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 生成测试审查」记录不符以官方最新页面为准。 核对 ekvo25：记录 D07-deepen-009 的主题为「AI 生成测试审查」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+样例 ekvo25：样本 23 组、偏移 0x1BF2、总线 CAN、重试 1 次、频率 128 kHz。示例 ekvo25：总线 SPI，功率 554 mW，样本 34 组，电流 202 mA，频率 580 kHz。归档 ekvo25：掩码 0xD6A4；接口 SPI；阈值 69 %；校验 0xA9AB。复核 ekvo25：功率 61 mW；阈值 56 %；总线 I2C；接口 PWM；步长 18 KB；偏移 0x9741。提醒 ekvo25：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 生成测试审查」记录不符以官方最新页面为准。核对 ekvo25：记录 D07-deepen-009 的主题为「AI 生成测试审查」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：测试断言质量—— 失败案例、复现验证与清单](./r06-deepen-008-test-quality-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：错误码与降级—— 失败案例、复现验证与清单](./r06-deepen-010-error-handling.md)

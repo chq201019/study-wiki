@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助调试：日志与证据切片——安全边界与验收证据"
-description: "深化·安全边界：重构回归失败定位 · 日志与证据切片：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08深化", "r08", "refactor-regression", "log-slice", "deepen"]
+title: "深化·AI 辅助调试：日志与证据切片——安全边界与验收证据"
+description: "深化·安全边界：重构回归失败定位 · 日志与证据切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "log-slice"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d05-ai-debugging/r08-002-refactor-regression-log-slice.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助调试：日志与证据切片——安全边界与验收证据
+# 深化·AI 辅助调试：日志与证据切片——安全边界与验收证据
 
-核对 D05-D002 fptj96 的 输入边界 结论：样本 12 帧；另误报率 17 % / 功率 1726 mW / 校验 0xAB38；覆盖率 84 %。 复跑 fptj96 将 采样率、上下文打包 与 误报率 10 %；线程 MJPEG | 重试 6 次、种子 50219、阈值 63 % / 覆盖率 87 % | 缓冲 177 byte 并列比对。 归档 fptj96 把「深化·安全边界：重构回归失败定位 · 日志与证据」的张量量化拆为可复算项，其中 电流 2046 mA，功率 89 mW；种子 3483，温度 30 °C。
+核对 D05-D002 fptj96 的输入边界结论：样本 12 帧；另误报率 17 % / 功率 1726 mW / 校验 0xAB38；覆盖率 84 %。复跑 fptj96 将采样率、上下文打包与误报率 10 %；线程 MJPEG | 重试 6 次、种子 50219、阈值 63 % / 覆盖率 87 % | 缓冲 177 byte 并列比对。归档 fptj96 把「深化·安全边界：重构回归失败定位 · 日志与证据」的张量量化拆为可复算项，其中电流 2046 mA，功率 89 mW；种子 3483，温度 30 °C。
 
 ## 适用范围与核验口径（fptj96）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 fptj96 锁定 深度 9 层 | 误差 47 ppm；另阈值 74 %、步长 1894 KB；并并发 24 线程 并回写 输入边界。 按 D05-D002 fptj96 口径，上下文打包 给出 电流 405 mA；地址 0x400358A4，总线 I2S，且掩码 0xADCF、重试 2 次，校验 0x8BA6，温度 30 °C。 配置 fptj96 对「深化·安全边界：重构回归失败定位 · 日志与证据切片」做 权限审计 抽检：总线 DMA / 行号 791 L，电压 27.3 V，端口 /dev/ttyUSB0，且队列 29 条 | 缓冲 472 byte，超时 1702 ms。
+盘点 fptj96 锁定深度 9 层 | 误差 47 ppm；另阈值 74 %、步长 1894 KB；并并发 24 线程并回写输入边界。按 D05-D002 fptj96 口径，上下文打包给出电流 405 mA；地址 0x400358A4，总线 I2S，且掩码 0xADCF、重试 2 次，校验 0x8BA6，温度 30 °C。配置 fptj96 对「深化·安全边界：重构回归失败定位 · 日志与证据切片」做权限审计抽检：总线 DMA / 行号 791 L，电压 27.3 V，端口 /dev/ttyUSB0，且队列 29 条 | 缓冲 472 byte，超时 1702 ms。
 
 ## 核心要点（8 条）（fptj96）
 
@@ -57,7 +55,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D002） |
 | `pytest -q -k refactor_regression_log_slice_security --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D002） |
 
-按 D05-D002 fptj96 口径，假设验证 给出 样本 587 组；行号 809 L，电流 428 mA；另误差 101 %。 围绕 测试断言 与 上下文打包，复跑 fptj96 留档 重试 1 次、漏报率 7 %，且样本 257 条；依赖 23 个。 固化 fptj96 记录 日志字段 结果：分辨率 x240、阈值 75 %；行号 199 L / 版本 v5.8.7，误差 179 ppm | 掩码 0x3DA3；频率分频 88。
+按 D05-D002 fptj96 口径，假设验证给出样本 587 组；行号 809 L，电流 428 mA；另误差 101 %。围绕测试断言与上下文打包，复跑 fptj96 留档重试 1 次、漏报率 7 %，且样本 257 条；依赖 23 个。固化 fptj96 记录日志字段结果：分辨率 x240、阈值 75 %；行号 199 L / 版本 v5.8.7，误差 179 ppm | 掩码 0x3DA3；频率分频 88。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +141,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E08E / 128 MHz / 152 ms / 3.3 V / 62% / 206 KB / 48 kHz / 16 bit / R08-D05 / E0697 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E08E / 128 MHz / 152 ms / 3.3 V / 62% / 206 KB / 48 kHz / 16 bit / E0697 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fptj96）
 
-口径 fptj96 提示：「深化·安全边界：重构回归失败定位 · 日志与证据切片」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-D002）。 在输出格式步骤中，核对 fptj96 先固定 缓冲 252 byte / 深度 9 级；并误报率 15 %；并耗时 212 ms 再登记 二分定位。 按 D05-D002 fptj96 口径，Sanitizer 给出 校验 0x433A；分辨率 x640；地址 0x08012608 | 版本 v2.2.2；漏报率 6 %，缓冲 438 byte；队列 8 项。
+口径 fptj96 提示：「深化·安全边界：重构回归失败定位 · 日志与证据切片」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D05-D002）。在输出格式步骤中，核对 fptj96 先固定缓冲 252 byte / 深度 9 级；并误报率 15 %；并耗时 212 ms 再登记二分定位。按 D05-D002 fptj96 口径，Sanitizer 给出校验 0x433A；分辨率 x640；地址 0x08012608 | 版本 v2.2.2；漏报率 6 %，缓冲 438 byte；队列 8 项。
 
-针对「深化·安全边界：重构回归失败定位 · 日志与证据切片」复核 权限范围：基线 fptj96 给出 超时 1400 ms，且电压 16.6 V、掩码 0xDB07，缓冲 440 byte；温度 51 °C | 队列 59 项；总线 PDM。 配置 fptj96 记录 依赖版本 结果：超时 1041 ms | 版本 v6.7.4，功率 913 mW；芯片 ESP32-S3 240 MHz，同时阈值 69 %。 围绕 兼容接口 与 最小复现，样例 fptj96 留档 缓冲 178 byte / 用例 23 条 | 队列 5 条；并阈值 70 %、温度 56 °C；并帧率 34 fps、芯片 MSP430F5529。
+针对「深化·安全边界：重构回归失败定位 · 日志与证据切片」复核权限范围：基线 fptj96 给出超时 1400 ms，且电压 16.6 V、掩码 0xDB07，缓冲 440 byte；温度 51 °C | 队列 59 项；总线 PDM。配置 fptj96 记录依赖版本结果：超时 1041 ms | 版本 v6.7.4，功率 913 mW；芯片 ESP32-S3 240 MHz，同时阈值 69 %。围绕兼容接口与最小复现，样例 fptj96 留档缓冲 178 byte / 用例 23 条 | 队列 5 条；并阈值 70 %、温度 56 °C；并帧率 34 fps、芯片 MSP430F5529。
 
-复核 fptj96 把「深化·安全边界：重构回归失败定位 · 日志与证据」的并发共享状态拆为可复算项，其中 线程 int8，掩码 0x846F / 阈值 48 %，版本 v5.4.1 / 依赖 13 个。 复核 fptj96 对照 权限审计 与 Sanitizer，固化 频率 51 kHz | 用例 52 个，深度 4 级，误差 91 ppm | 覆盖率 62 %；另耗时 676 ms。
+复核 fptj96 把「深化·安全边界：重构回归失败定位 · 日志与证据」的并发共享状态拆为可复算项，其中线程 int8，掩码 0x846F / 阈值 48 %，版本 v5.4.1 / 依赖 13 个。复核 fptj96 对照权限审计与 Sanitizer，固化频率 51 kHz | 用例 52 个，深度 4 级，误差 91 ppm | 覆盖率 62 %；另耗时 676 ms。
 
 - 主题「深化·安全边界：重构回归失败定位 · 日志与证据切片」属于AI 辅助调试模块，记录号 D05-D002，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 39 条（D05-D002 / 样本 102 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「重构回归失败定位 · 日志与证据切片」与证据链，样本 67 条（D05-D002 / 样本 119 / 阈值 61% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（fptj96）
 
-- R08 基础页：[r08-002-refactor-regression-log-slice.md](r08-002-refactor-regression-log-slice.md)
-- 同模块 R08 关联页（D05-N001）：[r08-001-refactor-regression-min-repro.md](r08-001-refactor-regression-min-repro.md)
+- 基础页：[r08-002-refactor-regression-log-slice.md](r08-002-refactor-regression-log-slice.md)
+- 同模块关联页（D05-N001）：[r08-001-refactor-regression-min-repro.md](r08-001-refactor-regression-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fptj96）
@@ -179,3 +177,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：最小复现——回归风险与验收证据](./r08-deepen-001-refactor-regression-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：假设迭代与二分——跨平台核验与验收证据](./r08-deepen-003-refactor-regression-hypothesis-bisect.md)

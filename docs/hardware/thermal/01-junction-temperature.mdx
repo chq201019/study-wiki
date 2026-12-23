@@ -1,13 +1,7 @@
 ---
 category: hardware
-deepened_batch: HW-10
-deepened_from: hardware/thermal/01-junction-temperature.mdx
-deepened_in: 第2层R06
 description: 把数据手册的热阻数字变成可用的结温：θJA/θJC/θJB/ψJT 的定义与测试条件、功耗的四种算法、AMS1117/F103/S3 三个算例，以及瞬态与降额判断。
 id: 01-junction-temperature
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R06
 sidebar_position: 1
 sources:
 - Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
@@ -20,12 +14,9 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
 - Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-10
 - 基座与快速上手
-- round/r06
-- r06
 - RTOS并发调度
 - topic/rtos-kernel
 - rtos-kernel
@@ -37,9 +28,7 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R06 深化说明**：围绕「实时测量测试点与探头」对《结温与热阻：θJA、θJC 与 Tj 怎么算》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-HW-10-082）。
 
-> **第 2 层 R01 深化说明**：围绕「驱动配置与寄存器」对《结温与热阻：θJA、θJC 与 Tj 怎么算》进行原位深化，补充 7 个知识点、参数对照、可复现步骤与排错清单，原有内容全部保留。
 
 # 结温与热阻：θJA、θJC 与 Tj 怎么算
 
@@ -482,16 +471,15 @@ float ts_read_celsius(void)
 
 ---
 
-## 第 2 层 R01 深化说明
 
 > 结论先行：针对 **《结温与热阻：θJA、θJC 与 Tj 怎么算》** 的 **驱动配置与寄存器**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「调试与 trace、嵌入式 Linux 硬件基础与首件案例」（HW-10，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「调试与 trace、嵌入式 Linux 硬件基础与首件案例」（HW-10，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：驱动配置与寄存器的结论与适用边界
 
-驱动配置要遵循先时钟、再引脚复用、后外设参数的最后使能顺序，寄存器修改采用读改写方式保留保留位，并把关键配置值与手册章节号记录在案。 在「《结温与热阻：θJA、θJC 与 Tj 怎么算》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+驱动配置要遵循先时钟、再引脚复用、后外设参数的最后使能顺序，寄存器修改采用读改写方式保留保留位，并把关键配置值与手册章节号记录在案。在「《结温与热阻：θJA、θJC 与 Tj 怎么算》」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理《结温与热阻：θJA、θJC 与 Tj 怎么算》的驱动配置与寄存器问题，最忌讳的是只背结论不看适用条件。 本文以「驱动配置与寄存器」为主线，结合 HW-10 的主题「调试与 trace、嵌入式 Linux 硬件基础与首件案例」给出可复现步骤、参数对照表和常见误区。
+工程上处理《结温与热阻：θJA、θJC 与 Tj 怎么算》的驱动配置与寄存器问题，最忌讳的是只背结论不看适用条件。本文以「驱动配置与寄存器」为主线，结合 HW-10 的主题「调试与 trace、嵌入式 Linux 硬件基础与首件案例」给出可复现步骤、参数对照表和常见误区。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -499,7 +487,7 @@ float ts_read_celsius(void)
 
 驱动配置要遵循先时钟、再引脚复用、后外设参数的最后使能顺序，寄存器修改采用读改写方式保留保留位，并把关键配置值与手册章节号记录在案。
 
-从《结温与热阻：θJA、θJC 与 Tj 怎么算》的规格来看，关键事实包括：一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常；换成密闭外壳、夏天 45 ℃ 的现场，同一块板子开始随机复位；你去查数据手册，看到 θJA = 90 °C/W，却不知道这个数该乘哪个功率、量的是壳温还是结温，也不知道为什么有人用 θJC、有人用 ψJT；这一页只做一件事： 把“烫不烫”变成“结温多少、离上限还有多少度”。这些参数在「驱动配置与寄存器」场景下要分别记录测试条件，不能只摘抄一个典型数字。
+从《结温与热阻：θJA、θJC 与 Tj 怎么算》的规格来看，关键事实包括：一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常；换成密闭外壳、夏天 45 ℃ 的现场，同一块板子开始随机复位；你去查数据手册，看到 θJA = 90 °C/W，却不知道这个数该乘哪个功率、量的是壳温还是结温，也不知道为什么有人用 θJC、有人用 ψJT；这一页只做一件事：把“烫不烫”变成“结温多少、离上限还有多少度”。这些参数在「驱动配置与寄存器」场景下要分别记录测试条件，不能只摘抄一个典型数字。
 
 在《结温与热阻：θJA、θJC 与 Tj 怎么算》上处理驱动配置与寄存器时，先把电源、地、信号和机械固定四条路径画清楚，任何悬空引脚、反接风险或未共地模块都要在接线图上显式标注。
 
@@ -535,7 +523,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-记录时至少保留正常样本与异常样本各一组，注明一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常对应的引脚、寄存器或配置项。 特别要确认 `一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+记录时至少保留正常样本与异常样本各一组，注明一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常对应的引脚、寄存器或配置项。特别要确认 `一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且回路面积最小，晶振、射频和复位等敏感信号远离电机、继电器和开关电源节点。
 
@@ -562,8 +550,8 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 《结温与热阻：θJA、θJC 与 Tj 怎么算》 参数 | 一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 驱动配置与寄存器 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 《结温与热阻：θJA、θJC 与 Tj 怎么算》 参数 | 一块 3.3 V 的板子跑十分钟，AMS1117 的外壳已经烫到不敢摸，系统还正常在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 驱动配置与寄存器实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -612,89 +600,88 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 
 - [全志镜像制作与烧录：常见报错与修复对照（对照）](/docs/quickstart/r01-qs06-linux-board-sdk/030-obj06-asp16)（快速上手·QS-06）
 - [交叉编译与内核构建：资料阅读与手册使用（对照）](/docs/course/r01-cr07-linux-driver-roadmap/011-obj02-asp27)（课程路线·CR-07）
-- [深化：STM32 系列索引：资料来源与口径说明（复盘）](/docs/reference/rf-01-deepen/019-shenhua-obj02-asp10)（参考速查·RF-01）
+- [STM32 系列索引：资料来源与口径说明（复盘）](/docs/reference/rf-01-deepen/019-shenhua-obj02-asp10)（参考速查·RF-01）
 
-### R01 独立深化页互链
+### 延伸阅读
 
-- [深化：TFTP 与 NFS 启动：安全与可靠性（实战）](/docs/hardware/hw-10-deepen/006-shenhua-obj14-asp20)
-
----
-
-### R02 独立深化页互链
-
-- [深化：I2C 事件与错误中断：中断源与触发边沿（对照）](/docs/hardware/r02-hw-06-deepen/r02-deepen-hw-06-044)
+- [TFTP 与 NFS 启动：安全与可靠性（实战）](/docs/hardware/hw-10-deepen/006-shenhua-obj14-asp20)
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：CAN 错误帧与 Bus-Off：电平匹配与阈值核算（复盘）](/docs/hardware/r03-hw-10-deepen/r03-deepen-hw-10-003)
-
----
-
-### R04 独立深化页互链
-
-- [深化：BLDC 启动失败排查：分压/分流与功耗核算（热设计）](/docs/hardware/r04-hw-10-deepen/r04-deepen-hw-10-009)
+- [I2C 事件与错误中断：中断源与触发边沿（对照）](/docs/hardware/r02-hw-06-deepen/r02-deepen-hw-06-044)
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：ESD 打网口死机案例：EMC 预测试与认证项（安全）](/docs/hardware/r05-hw-10-deepen/r05-deepen-hw-10-014)
+- [CAN 错误帧与 Bus-Off：电平匹配与阈值核算（复盘）](/docs/hardware/r03-hw-10-deepen/r03-deepen-hw-10-003)
+
+---
+
+### 延伸阅读
+
+- [BLDC 启动失败排查：分压/分流与功耗核算（热设计）](/docs/hardware/r04-hw-10-deepen/r04-deepen-hw-10-009)
+
+---
+
+### 延伸阅读
+
+- [ESD 打网口死机案例：EMC 预测试与认证项（安全）](/docs/hardware/r05-hw-10-deepen/r05-deepen-hw-10-014)
 
 
 ---
 
-## 第 2 层 R06 深化说明
 
-> 一句话结论：固定 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的时钟与优先级，再谈 实时测量测试点与探头；R06-HW-10-082 给出配置、测量与回归步骤。
+> 一句话结论：固定 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的时钟与优先级，再谈实时测量测试点与探头；给出配置、测量与回归步骤。
 
 ## 知识点 1：《结温与热阻：θJA、θJC 与 Tj 怎么算》：双核场景下的实时测量测试点与探头结论
 
-把 《结温与热阻：θJA、θJC 与 Tj 怎么算》 用于 双核 场景前，R06-HW-10-082 先界定边界：tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B，且 这一页只做一件事： 把“烫不烫”变成“结温多少、离上限还有多少度”。在 R06-HW-10-082 中，《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 被量化为 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB，并按 datasheet 口径分开记录。
+把 《结温与热阻：θJA、θJC 与 Tj 怎么算》 用于双核场景前，先界定边界：tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B，且这一页只做一件事：把“烫不烫”变成“结温多少、离上限还有多少度”。在中，《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头被量化为 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB，并按 datasheet 口径分开记录。
 
-- 记录号：R06-HW-10-082；对象：《结温与热阻：θJA、θJC 与 Tj 怎么算》（HW-10 / RTOS 内核与任务）。
-- 关键约束：这一页只做一件事： 把“烫不烫”变成“结温多少、离上限还有多少度”；算完你会知道该换封装、加铜箔、加散热器，还是根本不用管；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《结温与热阻：θJA、θJC 与 Tj 怎么算》（HW-10 / RTOS 内核与任务）。
+- 关键约束：这一页只做一件事：把“烫不烫”变成“结温多少、离上限还有多少度”；算完你会知道该换封装、加铜箔、加散热器，还是根本不用管；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：双核；主参考：通用 RTOS 硬件/板级与实时设计。
-- 核心判据：TASK_TP 波形、RTOS_CFG_REG 读回与 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB 同时成立（R06-HW-10-082）。
+- 核心判据：TASK_TP 波形、RTOS_CFG_REG 读回与 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB 同时成立。
 
-- R06-HW-10-082 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《结温与热阻：θJA、θJC 与 Tj 怎么算》（HW-10）：这一页只做一件事： 把“烫不烫”变成“结温多少、离上限还有多少度”；算完你会知道该换封装、加铜箔、加散热器，还是根本不用管；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
-| F2 关键条件 | RTOS 内核 通用 RTOS 硬件/板级与实时设计，tick 500 Hz（2 ms）、最大优先级 32、当前任务优先级 4、栈 256 words（1024 B）、堆余 12 KB |
+| F1 对象与型号 | 《结温与热阻：θJA、θJC 与 Tj 怎么算》（HW-10）：这一页只做一件事：把“烫不烫”变成“结温多少、离上限还有多少度”；算完你会知道该换封装、加铜箔、加散热器，还是根本不用管；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F2 关键条件 | RTOS 内核通用 RTOS 硬件/板级与实时设计，tick 500 Hz（2 ms）、最大优先级 32、当前任务优先级 4、栈 256 words（1024 B）、堆余 12 KB |
 | F3 寄存器/配置 | RTOS_CFG_REG 与 TICK_TIMER_CFG；接口调用 tick_timer_start / task_stack_alloc |
 | F4 引脚/通道 | TASK_TP；中断/事件 Tick_Timer_IRQ |
 | F5 异常与边界 | TICK_TIMER_ERR；STACK_OVERFLOW |
 | F6 公式/判据 | tick 周期=1/500 s=2000 µs；栈余=256−32=224 words（896 B，87.5%）；堆余 12 KB |
-| F7 工具链/平台 | 通用 RTOS 硬件/板级与实时设计；板级调试 + 示波器/逻辑分析仪 + 手册复核；记录号 R06-HW-10-082 |
+| F7 工具链/平台 | 通用 RTOS 硬件/板级与实时设计；板级调试 + 示波器/逻辑分析仪 + 手册复核；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：实时测量测试点与探头选型：《结温与热阻：θJA、θJC 与 Tj 怎么算》的替代与边界
 
-从维护角度，R06-HW-10-082 建议把 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的关键参数集中到配置表，换料或换平台时只改板级适配层。在 R06-HW-10-082 的对照表中，《结温与热阻：θJA、θJC 与 Tj 怎么算》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。
+从维护角度，建议把 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的关键参数集中到配置表，换料或换平台时只改板级适配层。在的对照表中，《结温与热阻：θJA、θJC 与 Tj 怎么算》 的中断延迟、功耗与 RTOS 支持是选型三要素，典型值仅作初选依据。
 
-- R06-HW-10-082 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-HW-10-082） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用 RTOS 硬件/板级与实时设计 + tick_timer_start + TASK_TP | 板级调试 + 示波器/逻辑分析仪 + 手册复核 验证 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB |
+| 本页方案 | 通用 RTOS 硬件/板级与实时设计 + tick_timer_start + TASK_TP | 板级调试 + 示波器/逻辑分析仪 + 手册复核验证 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | RTOS_CFG_REG、Tick_Timer_IRQ 与 task_stack_alloc 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-HW-10-082 所引 FreeRTOS Kernel V11.1 Reference Manual；Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 回归 tick_timer_start 与 TICK_TIMER_ERR。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 回归 tick_timer_start 与 TICK_TIMER_ERR。
 
-- 兼容提醒（R06-HW-10-082）：核对 TASK_TP 复用、RTOS_CFG_REG/TICK_TIMER_CFG 位域与 Tick_Timer_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 TASK_TP 复用、RTOS_CFG_REG/TICK_TIMER_CFG 位域与 Tick_Timer_IRQ 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：测量记录：实时测量测试点与探头在《结温与热阻：θJA、θJC 与 Tj 怎么算》上的表现
 
-验收 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 时，R06-HW-10-082 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。测 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 时，R06-HW-10-082 记录示波器带宽、探头倍率、逻辑分析仪采样率与触发电平。
+验收 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据归档。测 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头时，记录示波器带宽、探头倍率、逻辑分析仪采样率与触发电平。
 
-- R06-HW-10-082 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-HW-10-082） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 500 Hz / 2000 µs | tick 2 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 256 words（1024 B） | 水位 32 words，余量 896 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -702,30 +689,30 @@ PCB 布局优先保证参考地平面连续，去耦电容靠近电源引脚且�
 | 堆与分配 | 12 KB | 最低水位 ≥3 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | TICK_TIMER_ERR | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-HW-10-082 的数值口径为 datasheet，在 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 条件下用 板级调试 + 示波器/逻辑分析仪 + 手册复核 复核；超差时按故障树核对 TASK_TP 与 TICK_TIMER_CFG。
+- 的数值口径为 datasheet，在 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 条件下用板级调试 + 示波器/逻辑分析仪 + 手册复核复核；超差时按故障树核对 TASK_TP 与 TICK_TIMER_CFG。
 
 ## 知识点 4：代码路径：《结温与热阻：θJA、θJC 与 Tj 怎么算》的实时测量测试点与探头
 
-复现 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 时，R06-HW-10-082 先在本机或最小板验证状态机，再切换外部负载与真实周期。对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头，R06-HW-10-082 把流程拆成配置、触发、读回、保护四段，每段都有超时与错误返回。
+复现 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头时，先在本机或最小板验证状态机，再切换外部负载与真实周期。对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头，把流程拆成配置、触发、读回、保护四段，每段都有超时与错误返回。
 
-- 可复现步骤（R06-HW-10-082）：
-1. 确认 通用 RTOS 硬件/板级与实时设计 工具链（板级调试 + 示波器/逻辑分析仪 + 手册复核）版本与目标型号，记录 R06-HW-10-082 的 HW-10 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认通用 RTOS 硬件/板级与实时设计工具链（板级调试 + 示波器/逻辑分析仪 + 手册复核）版本与目标型号，记录的 HW-10 基线与 2026-12-17 资料版本。
 2. 核对 TASK_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 RTOS_CFG_REG、TICK_TIMER_CFG，调用 tick_timer_start 并立即读回。
-4. 以 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 条件触发测试，保存 TASK_TP 波形或日志与 task_stack_alloc 输出，按 R06-HW-10-082 记录 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB。
-5. 注入 TICK_TIMER_ERR 对应异常，确认 Tick_Timer_IRQ 计数、恢复动作与恢复时间符合本页故障树（R06-HW-10-082）。
+4. 以 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 条件触发测试，保存 TASK_TP 波形或日志与 task_stack_alloc 输出，按记录 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB。
+5. 注入 TICK_TIMER_ERR 对应异常，确认 Tick_Timer_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-HW-10-082，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-HW-10-082 | 《结温与热阻：θJA、θJC 与 Tj 怎么算》 | 实时测量测试点与探头 | tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B */
+/*  | 《结温与热阻：θJA、θJC 与 Tj 怎么算》 | 实时测量测试点与探头 | tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B */
 /* 平台：通用 RTOS 硬件/板级与实时设计；工具链：板级调试 + 示波器/逻辑分析仪 + 手册复核 */
 #include <stdint.h>
-#define R06_TICK_HZ      500
-#define R06_STACK_WORDS  256
-#define R06_PRIO_USER    4
-#define R06_PERIOD_MS    50
-#define R06_WDT_MS       100
+#define TICK_HZ      500
+#define STACK_WORDS  256
+#define PRIO_USER    4
+#define PERIOD_MS    50
+#define WDT_MS       100
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -743,8 +730,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=500 Hz (2000 us), prio=4/32, stack=256 words (1024 B) */
     /* 条件：tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B；队列 16 x 32 B，临界区 5.0 us */
@@ -753,82 +740,82 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=hwgen cid=R06-HW-10-082 reg=RTOS_CFG_REG pin=TASK_TP irq=Tick_Timer_IRQ */
+/* platform=hwgen cid= reg=RTOS_CFG_REG pin=TASK_TP irq=Tick_Timer_IRQ */
 ```
 
-- 配套台架/跟踪检查命令（R06-HW-10-082，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-HW-10-082 台架/跟踪检查：《结温与热阻：θJA、θJC 与 Tj 怎么算》 / 实时测量测试点与探头
+#  台架/跟踪检查：《结温与热阻：θJA、θJC 与 Tj 怎么算》 / 实时测量测试点与探头
 # 期望：tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B；RTOS_CFG_REG 读回与写入一致，TASK_TP 波形/电平正常
 # 若失败：先查 TICK_TIMER_CFG 状态位、TICK_TIMER_ERR 与 STACK_OVERFLOW，再记录 RTOS 内核 通用 RTOS 硬件/板级与实时设计，tick 500 Hz（2 ms）、最大优先级 32、当前任务优先级 4、栈 256 words（1024 B）、堆余 12 KB
-echo "case=R06-HW-10-082 batch=HW-10 topic=rtos-kernel pin=TASK_TP irq=Tick_Timer_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 手册复核"
+echo "case= batch=HW-10 topic=rtos-kernel pin=TASK_TP irq=Tick_Timer_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 手册复核"
 ```
 
 
-> 排障 R06-HW-10-082：《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 出现 TICK_TIMER_ERR，复现条件 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B；保存 TICK_TIMER_CFG 状态与 TASK_TP 波形后排除外围，确认 tick_timer_start 返回值被忽略，补错误检查后通过。
+> 排障：《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头出现 TICK_TIMER_ERR，复现条件 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B；保存 TICK_TIMER_CFG 状态与 TASK_TP 波形后排除外围，确认 tick_timer_start 返回值被忽略，补错误检查后通过。
 
 ## 知识点 5：《结温与热阻：θJA、θJC 与 Tj 怎么算》的实时测量测试点与探头归档与下一步
 
-验收 《结温与热阻：θJA、θJC 与 Tj 怎么算》 时，R06-HW-10-082 至少检查 TASK_TP 波形、RTOS_CFG_REG 读回、Tick_Timer_IRQ 计数、任务状态与日志五类证据。维护建议（R06-HW-10-082）：为 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 建立月度回归，覆盖 TICK_TIMER_ERR、STACK_OVERFLOW 与 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB 三类回归项。
+验收 《结温与热阻：θJA、θJC 与 Tj 怎么算》 时，至少检查 TASK_TP 波形、RTOS_CFG_REG 读回、Tick_Timer_IRQ 计数、任务状态与日志五类证据。维护建议：为 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头建立月度回归，覆盖 TICK_TIMER_ERR、STACK_OVERFLOW 与 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB 三类回归项。
 
-- R06-HW-10-082 交付前逐项勾选：
-- [ ] 确认 《结温与热阻：θJA、θJC 与 Tj 怎么算》 型号/修订版、通用 RTOS 硬件/板级与实时设计 工具链版本（板级调试 + 示波器/逻辑分析仪 + 手册复核）与记录号 R06-HW-10-082 已归档。
-- [ ] 核对 R06-HW-10-082 的 TASK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《结温与热阻：θJA、θJC 与 Tj 怎么算》 型号/修订版、通用 RTOS 硬件/板级与实时设计工具链版本（板级调试 + 示波器/逻辑分析仪 + 手册复核）与记录号已归档。
+- [ ] 核对的 TASK_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 RTOS_CFG_REG 与 TICK_TIMER_CFG，确认 tick_timer_start 调用成功且无 TICK_TIMER_ERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-HW-10-082 的 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 与 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB。
-- [ ] 完成 双核 边界测试：3.3 V 拉偏、负载 71% 与异常注入、STACK_OVERFLOW 注入。
-- [ ] 保存 R06-HW-10-082 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 与 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB。
+- [ ] 完成双核边界测试：3.3 V 拉偏、负载 71% 与异常注入、STACK_OVERFLOW 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-HW-10-082 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-HW-10-082）：FreeRTOS Kernel V11.1 Reference Manual；Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档；寄存器、引脚、RTOS 参数均为面向 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档；寄存器、引脚、RTOS 参数均为面向 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 6：《结温与热阻：θJA、θJC 与 Tj 怎么算》常见失败模式与STACK_OVERFLOW
 
-对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的偶发失败，R06-HW-10-082 建议抓取设备日志与仪器波形并做时间对齐，再比对失败时刻。对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 看门狗复位，R06-HW-10-082 保存复位源寄存器与心跳位图，定位未喂狗的任务。
+对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的偶发失败，建议抓取设备日志与仪器波形并做时间对齐，再比对失败时刻。对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头看门狗复位，保存复位源寄存器与心跳位图，定位未喂狗的任务。
 
-- R06-HW-10-082 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-HW-10-082） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | TASK_TP 复用、时钟未起、RTOS_CFG_REG 未使能 | 读回 RTOS_CFG_REG 与 TICK_TIMER_CFG，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | TICK_TIMER_ERR | 优先级/栈/超时配置或远端错误 | 查 Tick_Timer_IRQ 计数、TASK_TP 波形与 tick_timer_start 返回值 | 修正配置、栈大小或超时 |
 | STACK_OVERFLOW | 负载过高/互斥竞争/时序抖动 | 记录 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 500 Hz、优先级 4/32、栈水位 32 words、堆余 12 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-HW-10-082 的边界测试覆盖 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 与 TICK_TIMER_ERR / STACK_OVERFLOW，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 与 TICK_TIMER_ERR / STACK_OVERFLOW，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-HW-10-082）：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 TICK_TIMER_ERR 与 STACK_OVERFLOW；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 TICK_TIMER_ERR 与 STACK_OVERFLOW；修复前后写回复盘表。
 
 ## 知识点 7：机制拆解：实时测量测试点与探头如何作用于《结温与热阻：θJA、θJC 与 Tj 怎么算》
 
-若把 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头 写成初始化序列，R06-HW-10-082 的顺序是：开时钟→配引脚→设优先级→使能中断→启动调度。对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的 实时测量测试点与探头，R06-HW-10-082 把执行链拆成时钟、RTOS_CFG_REG 配置、task_stack_alloc 任务逻辑与 Tick_Timer_IRQ 通知四段。
+若把 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头写成初始化序列，的顺序是：开时钟→配引脚→设优先级→使能中断→启动调度。对 《结温与热阻：θJA、θJC 与 Tj 怎么算》 的实时测量测试点与探头，把执行链拆成时钟、RTOS_CFG_REG 配置、task_stack_alloc 任务逻辑与 Tick_Timer_IRQ 通知四段。
 
-- 平台事实（R06-HW-10-082）：tick 定时器由 32.768 kHz 或 1 MHz 时钟分频，50 ppm 频偏每日累积 4.3 s，RTC 校准可补偿。
-- 对象与接口（R06-HW-10-082）：《结温与热阻：θJA、θJC 与 Tj 怎么算》 须同时核对 TASK_TP、RTOS_CFG_REG 与 TICK_TIMER_CFG 的读回条件。
-- 公式展开（R06-HW-10-082）：tick 周期=1/500 s=2000 µs；栈余=256−32=224 words（896 B，87.5%）；堆余 12 KB。
+- 平台事实：tick 定时器由 32.768 kHz 或 1 MHz 时钟分频，50 ppm 频偏每日累积 4.3 s，RTC 校准可补偿。
+- 对象与接口：《结温与热阻：θJA、θJC 与 Tj 怎么算》 须同时核对 TASK_TP、RTOS_CFG_REG 与 TICK_TIMER_CFG 的读回条件。
+- 公式展开：tick 周期=1/500 s=2000 µs；栈余=256−32=224 words（896 B，87.5%）；堆余 12 KB。
 
-- R06-HW-10-082 的公式口径按 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 tick 500 Hz（2 ms）、优先级 4/32、栈 256×4 B 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-HW-10-082 的平台参数速查（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
+- 的平台参数速查（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-HW-10-082） | 通用 RTOS 硬件/板级与实时设计 · RTOS 内核与任务 |
+| 平台参数速查 | 通用 RTOS 硬件/板级与实时设计 · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | RTOS_CFG_REG、TICK_TIMER_CFG、TASK_STACK_BASE、IDLE_HOOK_REG |
 | 接口调用 | rtos_board_init、tick_timer_start、task_stack_alloc、idle_hook_register |
 | 引脚/通道 | TASK_TP、STACK_TP、IDLE_TP |
 | 中断/事件 | SysTick、Tick_Timer_IRQ、PendSV |
 | 错误/边界 | RTOS_INIT_ERR、STACK_OVERFLOW、TICK_TIMER_ERR |
-| 平台事实 | 板级 RTOS 启动顺序：供电稳定→时钟配置→tick 定时器 1 ms→堆与栈初始化→创建任务→启动调度器。；tick 定时器由 32.768 kHz 或 1 MHz 时钟分频，50 ppm 频偏每日累积 4.3 s，RTC 校准可补偿。 |
+| 平台事实 | 板级 RTOS 启动顺序：供电稳定→时钟配置→tick 定时器 1 ms→堆与栈初始化→创建任务→启动调度器。；tick 定时器由 32.768 kHz 或 1 MHz 时钟分频，50 ppm 频偏每日累积 4.3 s，RTC 校准可补偿。|
 | 关键数值 | 3.3 V、120 MHz、tick 500 Hz（2000 µs）、优先级 4/32、栈 256 words（1024 B）、堆 12 KB、tick 周期 2 ms、周期 50 ms、WCET 250 µs、抖动 3.5 µs、ISR 1.2 µs、切换 10.2 µs、互斥 6.5 ms、临界区 5.0 µs、队列 16×32 B、负载 71 %、看门狗 100 ms、休眠 1.2 µA、唤醒 5 µs、续航天数 7639 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 1024 KB、RAM 32 KB、主频 120 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 168 h、晶振 ±50 ppm、容差 ±1% |
 
-- R06-HW-10-082 的核对基线（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
+- 的核对基线（通用 RTOS 硬件/板级与实时设计，2026-12-17 资料口径）：
 
-| 基线项（R06-HW-10-082） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 120 MHz 主频，tick 500 Hz（2000 µs），晶振 ±50 ppm |
 | 任务与优先级 | 4 任务，优先级 4/32，栈 256 words，水位 32 words |
@@ -837,22 +824,26 @@ echo "case=R06-HW-10-082 batch=HW-10 topic=rtos-kernel pin=TASK_TP irq=Tick_Time
 | 供电/低功耗 | 3.3 V ±5%，峰值 250 mA，休眠 1.2 µA，唤醒 5 µs，看门狗 100 ms |
 | 存储/环境/验收 | Flash 1024 KB，RAM 32 KB，25±2°C，连续采样 1000 次误差 ≤1%，老化 168 h |
 
-## 交叉链接（R06-HW-10-082）
+## 交叉链接
 
-> 以下链接把 R06-HW-10-082 中的 《结温与热阻：θJA、θJC 与 Tj 怎么算》 与 实时测量测试点与探头 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《结温与热阻：θJA、θJC 与 Tj 怎么算》 与实时测量测试点与探头放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：Cortex-M 临界区：堆/内存池与静态分配（优先级）](/docs/software/r06-sw-02-deepen/r06-deepen-sw-02-017)（软件编程 · SW-02）
+- [Cortex-M 临界区：堆/内存池与静态分配（优先级）](/docs/software/r06-sw-02-deepen/r06-deepen-sw-02-017)（软件编程 · SW-02）
 - [RTOS 内核面试题集：任务状态图解（低功耗）](/docs/course/r06-cr10-rtos-interview-map/018-rtos-kernel-01-03-task-state-diagram)（课程路线 · CR-10）
 - [STM32G4 实时控制中断：多核/协核与 IPC（双核）](/docs/chips/r06-ch01-stm32-rtos/076-isr-priority-04-07-multicore-ipc-map)（芯片专栏 · CH-01）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：Flash JEDEC ID 读成 0xFFFFFF：存储接口引脚与供电（验收）](/docs/hardware/r07-hw-10-deepen/r07-deepen-hw-10-015)
+- [Flash JEDEC ID 读成 0xFFFFFF：存储接口引脚与供电（验收）](/docs/hardware/r07-hw-10-deepen/r07-deepen-hw-10-015)
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：结温与热阻：θJA、θJC 与 Tj 怎么算：跨平台接口选型与替代（时序）](/docs/hardware/r08-hw-10-deepen/r08-deepen-hw-10-008)
+- [结温与热阻：θJA、θJC 与 Tj 怎么算：跨平台接口选型与替代（时序）](/docs/hardware/r08-hw-10-deepen/r08-deepen-hw-10-008)
+
+---
+
+**返回目录**：[目录](./index.mdx) ｜ **下一篇**：[02-cooling-and-measurement](./02-cooling-and-measurement.mdx)

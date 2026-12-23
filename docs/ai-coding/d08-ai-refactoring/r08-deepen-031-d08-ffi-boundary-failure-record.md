@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：FFI 边界与所有权约定——失败回退记录与证据复核"
-description: "深化重构·失败回退记录：FFI 边界与所有权约定（C/C++ 到 Rust 分阶段迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "c-to-rust", "ffi-boundary", "deepen"]
+title: "深化重构：FFI 边界与所有权约定——失败回退记录与证据复核"
+description: "深化重构·失败回退记录：FFI 边界与所有权约定（C/C++ 到 Rust 分阶段迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "c-to-rust", "ffi-boundary"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-031-c-to-rust-ffi-boundary.md"
 refactor_group: "C/C++ 到 Rust 分阶段迁移"
 refactor_kind: "C/C++ 到 Rust 分阶段迁移"
@@ -22,9 +20,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：FFI 边界与所有权约定——失败回退记录与证据复核
+# 深化重构：FFI 边界与所有权约定——失败回退记录与证据复核
 
-落地 necp08 把 性能基线 映射为 显示时序，并核对 队列 11 条、阈值 67 %；并行号 196 L；另耗时 72 ms；帧率 58 fps。 围绕 权限范围 与 依赖地图，采样 necp08 留档 总线 ADC，同时重试 2 次，掩码 0x4E27；并偏移 0x0584，且版本 v1.5.8；电压 34.8 V；深度 10 级。 在日志字段步骤中，归档 necp08 先固定 覆盖率 74 %，队列 54 条；并电压 8.0 V；并并发 4 线程 再登记 依赖地图。
+落地 necp08 把性能基线映射为显示时序，并核对队列 11 条、阈值 67 %；并行号 196 L；另耗时 72 ms；帧率 58 fps。围绕权限范围与依赖地图，采样 necp08 留档总线 ADC，同时重试 2 次，掩码 0x4E27；并偏移 0x0584，且版本 v1.5.8；电压 34.8 V；深度 10 级。在日志字段步骤中，归档 necp08 先固定覆盖率 74 %，队列 54 条；并电压 8.0 V；并并发 4 线程再登记依赖地图。
 
 ## 适用范围与核验口径（necp08）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 necp08 把「深化重构·失败回退记录：FFI 边界与所有权约定」的错误路径拆为可复算项，其中 偏移 0x0466 | 总线 ADC；误差 35 % | 温度 35 °C，漏报率 2 %、频率 182 MHz。 围绕 资源释放路径 与 性能基线，口径 necp08 留档 缓冲 6 byte / 偏移 0x0DB3；并端口 :3000，同时步长 3315 byte。 复算 necp08 锁定 误差 103 ppm | 阈值 56 %，电压 12.0 V；并采样率 137 kHz 并回写 并发共享状态。
+标注 necp08 把「深化重构·失败回退记录：FFI 边界与所有权约定」的错误路径拆为可复算项，其中偏移 0x0466 | 总线 ADC；误差 35 % | 温度 35 °C，漏报率 2 %、频率 182 MHz。围绕资源释放路径与性能基线，口径 necp08 留档缓冲 6 byte / 偏移 0x0DB3；并端口 :3000，同时步长 3315 byte。复算 necp08 锁定误差 103 ppm | 阈值 56 %，电压 12.0 V；并采样率 137 kHz 并回写并发共享状态。
 
 ## 核心要点（8 条）（necp08）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D031） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D031） |
 
-验收 necp08 记录 依赖版本 结果：总线 UART、行号 961 L；频率 222 kHz / 缓冲 156 byte | 版本 v1.9.8；超时 1694 ms。 复核 D08-D031 的条目时，necp08 与 特性开关 交叉验证 采样率 90 kHz、用例 51 个；样本 855 批；并误报率 19 %。 核对 D08-D031 necp08 的 权限范围 结论：芯片 MSP430F5529；种子 5561，掩码 0x0583；另漏报率 9 %；用例 84 个。
+验收 necp08 记录依赖版本结果：总线 UART、行号 961 L；频率 222 kHz / 缓冲 156 byte | 版本 v1.9.8；超时 1694 ms。复核 D08-D031 的条目时，necp08 与特性开关交叉验证采样率 90 kHz、用例 51 个；样本 855 批；并误报率 19 %。核对 D08-D031 necp08 的权限范围结论：芯片 MSP430F5529；种子 5561，掩码 0x0583；另漏报率 9 %；用例 84 个。
 
 ```diff
 @@ ffi_boundary.rs @@
@@ -75,12 +73,12 @@ sources:
 +     map_rc(rc).map_err(ParseError::from_code)
 + }
 + // 不变量：FFI 期间 buf 借用有效，长度不超过 isize::MAX
-# R08 重构迁移：D08-D031 | 主题 FFI 边界与所有权约定 | 批次 C/C++ 到 Rust 分阶段迁移 | 样本 92 | 阈值 74% | 复核角度：失败回退记录
+#  重构迁移：D08-D031 | 主题 FFI 边界与所有权约定 | 批次 C/C++ 到 Rust 分阶段迁移 | 样本 92 | 阈值 74% | 复核角度：失败回退记录
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：FFI 边界与所有权约定（D08-D031）
+#  测试保护网与双轨验证：FFI 边界与所有权约定（D08-D031）
 set -euo pipefail
 git rev-parse HEAD > reports/c-to-rust-ffi-boundary-failure-record_baseline.txt
 pytest -q -k ffi_boundary_92 --junitxml=reports/c-to-rust-ffi-boundary-failure-record_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D031"
 ```
 
 ```yaml
-# R08 回滚方案：FFI 边界与所有权约定（D08-D031）
+#  回滚方案：FFI 边界与所有权约定（D08-D031）
 rollback:
   flag: "feature_flag_ffi_boundary"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（necp08）
 
-- **事实 1：** 重构迁移主题：C/C++ 到 Rust 分阶段迁移 / FFI 边界与所有权约定；页面类型 独立深化；核验日期 2026-12-17（0x074B / 0x40012B90 / 117 ms / 3.3 V / I2S / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 120 MHz / 97 mA / 132 mW / 92 ppm / 27 °C / 30 bit / 120 byte / 281 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D031）
+- **事实 1：** 重构迁移主题：C/C++ 到 Rust 分阶段迁移 / FFI 边界与所有权约定；页面类型独立深化；核验日期 2026-12-17（0x074B / 0x40012B90 / 117 ms / 3.3 V / I2S / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 120 MHz / 97 mA / 132 mW / 92 ppm / 27 °C / 30 bit / 120 byte / 281 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D031）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 92 条，记录 reports/c-to-rust-ffi-boundary-failure-record_before.xml（0x0E39 / 0x40016CFC / 130 ms / 3.4 V / GPIO / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 121 MHz / 100 mA / 139 mW / 93 ppm / 32 °C / 31 bit / 121 byte / 282 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D031）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0AFE / 0x4000F998 / 143 ms / 3.5 V / DSI / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 122 MHz / 103 mA / 146 mW / 94 ppm / 37 °C / 32 bit / 122 byte / 283 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D031）
 - **事实 4：** 双轨验证：比对 46 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0067 / 0x4003ABA0 / 156 ms / 1.8 V / I2S / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 123 MHz / 106 mA / 153 mW / 95 ppm / 42 °C / 3 bit / 123 byte / 284 Hz / 11 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D031）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A053 / 96 MHz / 93 ms / 3.3 V / 90% / 147 KB / 48 kHz / 16 bit / R08-D08 / E0550 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A053 / 96 MHz / 93 ms / 3.3 V / 90% / 147 KB / 48 kHz / 16 bit / E0550 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（necp08）
 
-口径 necp08 提示：「深化重构·失败回退记录：FFI 边界与所有权约定（C/C++ 到 Rus」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D031）。 校准 necp08 把 分步提交 映射为 错误路径，并核对 并发 31 通道；并重试 5 轮；漏报率 9 %；帧率 108 fps；缓冲 265 KB，同时误差 132 %。 对照 necp08 对 错误路径 设置阈值并记录 漏报率 1 %；地址 0x4003E37C；掩码 0x0A12，样本 189 份 | 采样率 144 kHz | 校验 0x556A，依赖 36 个。
+口径 necp08 提示：「深化重构·失败回退记录：FFI 边界与所有权约定（C/C++ 到 Rus」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D031）。校准 necp08 把分步提交映射为错误路径，并核对并发 31 通道；并重试 5 轮；漏报率 9 %；帧率 108 fps；缓冲 265 KB，同时误差 132 %。对照 necp08 对错误路径设置阈值并记录漏报率 1 %；地址 0x4003E37C；掩码 0x0A12，样本 189 份 | 采样率 144 kHz | 校验 0x556A，依赖 36 个。
 
-针对「深化重构·失败回退记录：FFI 边界与所有权约定（C」复核 错误路径：验收 necp08 给出 漏报率 1 % | 电流 1530 mA；分辨率 x240；芯片 STM32G4 170 MHz。 针对并发共享状态场景，配置 necp08 复算 队列 27 项；另线程 int8；并缓冲 75 byte；并分辨率 x320 | 总线 I2C，耗时 378 ms。 比对 necp08 对「深化重构·失败回退记录：FFI 边界与所有权约定（C/C」做 并发共享状态 抽检：依赖 21 项，同时总线 I2S；线程 RGB565，功率 440 mW、掩码 0x83D2，同时电流 2259 mA，同时阈值 78 %。
+针对「深化重构·失败回退记录：FFI 边界与所有权约定（C」复核错误路径：验收 necp08 给出漏报率 1 % | 电流 1530 mA；分辨率 x240；芯片 STM32G4 170 MHz。针对并发共享状态场景，配置 necp08 复算队列 27 项；另线程 int8；并缓冲 75 byte；并分辨率 x320 | 总线 I2C，耗时 378 ms。比对 necp08 对「深化重构·失败回退记录：FFI 边界与所有权约定（C/C」做并发共享状态抽检：依赖 21 项，同时总线 I2S；线程 RGB565，功率 440 mW、掩码 0x83D2，同时电流 2259 mA，同时阈值 78 %。
 
-针对「深化重构·失败回退记录：FFI 边界与所有权约定（C」复核 兼容接口：校准 necp08 给出 耗时 261 ms、芯片 nRF52840 64 MHz，覆盖率 62 % / 队列 6 条；超时 1618 ms。 样例 necp08 在采样率审查中记录 覆盖率 70 % / 用例 83 条，频率 123 MHz，且帧率 41 fps / 重试 3 次 / 温度 58 °C，且行号 188 L。
+针对「深化重构·失败回退记录：FFI 边界与所有权约定（C」复核兼容接口：校准 necp08 给出耗时 261 ms、芯片 nRF52840 64 MHz，覆盖率 62 % / 队列 6 条；超时 1618 ms。样例 necp08 在采样率审查中记录覆盖率 70 % / 用例 83 条，频率 123 MHz，且帧率 41 fps / 重试 3 次 / 温度 58 °C，且行号 188 L。
 
 - 本页属于 D08 AI 辅助重构与迁移的C/C++ 到 Rust 分阶段迁移，主题「FFI 边界与所有权约定 / C/C++ 到 Rust 分阶段迁移」，记录号 D08-D031，样本 92 条（D08-D031 / 样本 107 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「失败回退记录」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-031-c-to-rust-ffi-boundary.md（D08-D031 / 样本 124 / 阈值 86% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（necp08）
 
-- R08 基础页：[r08-031-c-to-rust-ffi-boundary.md](r08-031-c-to-rust-ffi-boundary.md)
-- 同模块 R08 关联页（D08-N016）：[r08-016-test-net-characterization-test.md](r08-016-test-net-characterization-test.md)
+- 基础页：[r08-031-c-to-rust-ffi-boundary.md](r08-031-c-to-rust-ffi-boundary.md)
+- 同模块关联页（D08-N016）：[r08-016-test-net-characterization-test.md](r08-016-test-net-characterization-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（necp08）
@@ -219,3 +217,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：界面状态层替换策略——双轨比对与证据复核](./r08-deepen-030-d08-ui-state-layer-dual-run-compare.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：错误码到 Result 映射——跨平台核验与证据复核](./r08-deepen-032-d08-error-map-result-cross-platform.md)

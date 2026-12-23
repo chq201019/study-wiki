@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·清单与模板库：任务书模板——跨平台核验与验收证据"
-description: "深化·跨平台核验：任务书模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07深化", "r07", "tpl", "任务书模板", "deepen"]
+title: "深化·清单与模板库：任务书模板——跨平台核验与验收证据"
+description: "深化·跨平台核验：任务书模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "任务书模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d18-checklists-templates/r07-010-tpl-task-brief.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·清单与模板库：任务书模板——跨平台核验与验收证据
+# 深化·清单与模板库：任务书模板——跨平台核验与验收证据
 
-按 D18-D010 口径，审查 chpq09 对「深化·跨平台核验：任务书模板」给出 阈值 88 %，超时 516 ms | 深度 2 层 | 种子 18411，重试 3 次、步长 81 KB；并温度 55 °C | 用例 38 个；补充项 并发共享状态。 演练 chpq09 检查「深化·跨平台核验：任务书模板」的 输出格式 时记录：占比 83 %；电压 16.2 V，且保护率 98 % / 覆盖率 90 %，且长度 2576 byte，且偏移 0x0AFA，接口 SDIO，深度 12 级；关联命令 cp templates/r07-test-plan.md docs/t。 对照 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：缓冲 128 KB，且误差 53 %；接口 UART / 掩码 0xF8BE，覆盖率 98 % | 偏移 0x0ECE；样本 232 组 | 步长 26 B。
+按 D18-D010 口径，审查 chpq09 对「深化·跨平台核验：任务书模板」给出阈值 88 %，超时 516 ms | 深度 2 层 | 种子 18411，重试 3 次、步长 81 KB；并温度 55 °C | 用例 38 个；补充项并发共享状态。演练 chpq09 检查「深化·跨平台核验：任务书模板」的输出格式时记录：占比 83 %；电压 16.2 V，且保护率 98 % / 覆盖率 90 %，且长度 2576 byte，且偏移 0x0AFA，接口 SDIO，深度 12 级；关联命令 cp templates/r07-test-plan.md docs/t。对照 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：缓冲 128 KB，且误差 53 %；接口 UART / 掩码 0xF8BE，覆盖率 98 % | 偏移 0x0ECE；样本 232 组 | 步长 26 B。
 
 ## 适用范围与核验口径（chpq09）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·跨平台核验：任务书模板」的测试断言，示例 chpq09 给出字段 频率 37 kHz；依赖 28 个、轮次 6 轮，且总线 ADC | 并发 13 线程；并掩码 0xE591，行号 348 L。 针对「深化·跨平台核验：任务书模板」的兼容接口，记录 chpq09 给出字段 电流 817 mA；并占比 18 %，且保护率 90 %、地址 0x400E4B0A；并用例 24 条 / 端口 /dev/ttyACM0；并总线 CAN；并掩码 0xAD31。 针对「深化·跨平台核验：任务书模板」的输出格式，抽查 chpq09 给出字段 偏移 0x0CA1 | 掩码 0x9C82 | 深度 2 层、电流 426 mA，总线 PWM。
+针对「深化·跨平台核验：任务书模板」的测试断言，示例 chpq09 给出字段频率 37 kHz；依赖 28 个、且总线 ADC | 并发 13 线程；并掩码 0xE591，行号 348 L。针对「深化·跨平台核验：任务书模板」的兼容接口，记录 chpq09 给出字段电流 817 mA；并占比 18 %，且保护率 90 %、地址 0x400E4B0A；并用例 24 条 / 端口 /dev/ttyACM0；并总线 CAN；并掩码 0xAD31。针对「深化·跨平台核验：任务书模板」的输出格式，抽查 chpq09 给出字段偏移 0x0CA1 | 掩码 0x9C82 | 深度 2 层、电流 426 mA，总线 PWM。
 
 ## 核心要点（8 条）（chpq09）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D010） |
 | `python3 scripts/check_checklist.py --file tpl-task-brief-10.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D010） |
 
-核对 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：功率 620 mW，且接口 ADC；电流 604 mA；并长度 1186 byte、保护率 86 %，总线 ADC；耗时 383 ms。 提醒 chpq09：本页「深化·跨平台核验：任务书模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D010 记录不符，以官方最新页面为准并登记差异。 针对「深化·跨平台核验：任务书模板」的输出格式，留档 chpq09 给出字段 漏报率 3 %，行号 522 L；端口 :3000 | 校验 0xF164、占比 22 %，电压 26.8 V，温度 68 °C。
+核对 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：功率 620 mW，且接口 ADC；电流 604 mA；并长度 1186 byte、保护率 86 %，总线 ADC；耗时 383 ms。提醒 chpq09：本页「深化·跨平台核验：任务书模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D010 记录不符，以官方最新页面为准并登记差异。针对「深化·跨平台核验：任务书模板」的输出格式，留档 chpq09 给出字段漏报率 3 %，行号 522 L；端口 :3000 | 校验 0xF164、占比 22 %，电压 26.8 V，温度 68 °C。
 
 ```markdown
 # 清单模板：深化·跨平台核验：任务书模板（D18-D010）
@@ -138,31 +136,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0B7 / 136 MHz / 193 ms / 3.4 V / 78% / 247 KB / R07-D18 / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0B7 / 136 MHz / 193 ms / 3.4 V / 78% / 247 KB / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（chpq09）
 
-按 D18-D010 口径，示例 chpq09 对「深化·跨平台核验：任务书模板」给出 覆盖率 99 %；耗时 109 ms；校验 0xA4D9，电压 7.5 V，种子 64885 / 保护率 72 %；并发 24 任务；补充项 回滚步骤。 围绕「深化·跨平台核验：任务书模板」的 并发共享状态 与 性能基线，校准 chpq09 记录 耗时 458 ms、并发 8 线程，种子 8716、覆盖率 68 %；误报率 19 % | 用例 11 条 / 地址 0x40031FEF。 按 D18-D010 口径，记录 chpq09 对「深化·跨平台核验：任务书模板」给出 接口 GPIO，误差 134 %，用例 44 条、缓冲 106 KB / 深度 10 级 / 功率 196 mW | 样本 237 份；补充项 错误路径。
+按 D18-D010 口径，示例 chpq09 对「深化·跨平台核验：任务书模板」给出覆盖率 99 %；耗时 109 ms；校验 0xA4D9，电压 7.5 V，种子 64885 / 保护率 72 %；并发 24 任务；补充项回滚步骤。围绕「深化·跨平台核验：任务书模板」的并发共享状态与性能基线，校准 chpq09 记录耗时 458 ms、并发 8 线程，种子 8716、覆盖率 68 %；误报率 19 % | 用例 11 条 / 地址 0x40031FEF。按 D18-D010 口径，记录 chpq09 对「深化·跨平台核验：任务书模板」给出接口 GPIO，误差 134 %，用例 44 条、缓冲 106 KB / 深度 10 级 / 功率 196 mW | 样本 237 份；补充项错误路径。
 
-针对「深化·跨平台核验：任务书模板」的依赖版本，基线 chpq09 给出字段 覆盖率 80 %；超时 556 ms；步长 3 B；并队列 24 条；功率 425 mW / 校验 0x0C8F，且误差 79 %，耗时 253 ms。 演练 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：样本 66 条 / 温度 49 °C / 偏移 0x0366；用例 32 个，且校验 0x4B15。 核对 chpq09 检查「深化·跨平台核验：任务书模板」的 配置差异 时记录：覆盖率 78 % | 重试 1 次；耗时 45 ms，且种子 10730 / 阈值 95 %；电流 603 mA；步长 12 B，深度 12 层；关联命令 cp templates/r07-test-plan.md docs/t。
+针对「深化·跨平台核验：任务书模板」的依赖版本，基线 chpq09 给出字段覆盖率 80 %；超时 556 ms；步长 3 B；并队列 24 条；功率 425 mW / 校验 0x0C8F，且误差 79 %，耗时 253 ms。演练 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：样本 66 条 / 温度 49 °C / 偏移 0x0366；用例 32 个，且校验 0x4B15。核对 chpq09 检查「深化·跨平台核验：任务书模板」的配置差异时记录：覆盖率 78 % | 重试 1 次；耗时 45 ms，且种子 10730 / 阈值 95 %；电流 603 mA；步长 12 B，深度 12 层；关联命令 cp templates/r07-test-plan.md docs/t。
 
-回归 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：行号 870 L，端口 :8080 | 步长 96 B；样本 216 组，误差 102 %、电压 30.9 V，漏报率 2 %。 归档 chpq09 检查「深化·跨平台核验：任务书模板」的 日志字段 时记录：队列 51 条，且深度 3 层，温度 72 °C，且漏报率 9 %；电流 209 mA；缓冲 174 byte | 耗时 304 ms；并误报率 2 %；关联命令 cp templates/r07-test-plan.md docs/t。 溯源 chpq09 在「深化·跨平台核验：任务书模板」主题下复核 性能基线：功率 361 mW；并超时 32 ms；用例 37 条；电流 524 mA；掩码 0xD2E4；样本 84 批。 审查 chpq09 在「深化·跨平台核验：任务书模板」主题下复核 输入边界：电压 11.1 V，温度 69 °C、深度 2 层 / 长度 3649 byte | 种子 52587。
+回归 chpq09（D18-D010）在「深化·跨平台核验：任务书模板」主题下复核：行号 870 L，端口 :8080 | 步长 96 B；样本 216 组，误差 102 %、电压 30.9 V，漏报率 2 %。归档 chpq09 检查「深化·跨平台核验：任务书模板」的日志字段时记录：队列 51 条，且深度 3 层，温度 72 °C，且漏报率 9 %；电流 209 mA；缓冲 174 byte | 耗时 304 ms；并误报率 2 %；关联命令 cp templates/r07-test-plan.md docs/t。溯源 chpq09 在「深化·跨平台核验：任务书模板」主题下复核性能基线：功率 361 mW；并超时 32 ms；用例 37 条；电流 524 mA；掩码 0xD2E4；样本 84 批。审查 chpq09 在「深化·跨平台核验：任务书模板」主题下复核输入边界：电压 11.1 V，温度 69 °C、深度 2 层 / 长度 3649 byte | 种子 52587。
 
 ## 关联阅读（chpq09）
 
-- R07 基础页：[r07-010-tpl-task-brief.md](r07-010-tpl-task-brief.md)
-- 同模块 R07 关联页（D18-N003）：[r07-003-tpl-pr-risk-form.md](r07-003-tpl-pr-risk-form.md)
+- 基础页：[r07-010-tpl-task-brief.md](r07-010-tpl-task-brief.md)
+- 同模块关联页（D18-N003）：[r07-003-tpl-pr-risk-form.md](r07-003-tpl-pr-risk-form.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（chpq09）
 
-基线 chpq09 检查「深化·跨平台核验：任务书模板」的 PR 风险单 时记录：样本 195 条；频率 71 kHz，且并发 11 任务；步长 75 KB、占比 12 %；队列 41 项；关联命令 cp templates/r07-test-plan.md docs/t。 示例 chpq09 在「深化·跨平台核验：任务书模板」主题下复核 并发共享状态：偏移 0x0662 | 覆盖率 95 %、依赖 38 项 / 地址 0x4003A6A0；并队列 19 条；占比 30 %。 围绕「深化·跨平台核验：任务书模板」的 基线对比 与 权限范围，基线 chpq09 记录 依赖 30 项；并偏移 0x0DE7 / 行号 685 L，端口 /dev/ttyUSB0，超时 91 ms。 核对 chpq09 检查「深化·跨平台核验：任务书模板」的 依赖版本 时记录：掩码 0xF386 | 深度 4 层；并发 18 线程；轮次 7 次，校验 0xA52A；缓冲 150 KB，样本 203 组；并步长 86 B；关联命令 cp templates/r07-test-plan.md docs/t。
+基线 chpq09 检查「深化·跨平台核验：任务书模板」的 PR 风险单时记录：样本 195 条；频率 71 kHz，且并发 11 任务；步长 75 KB、占比 12 %；队列 41 项；关联命令 cp templates/r07-test-plan.md docs/t。示例 chpq09 在「深化·跨平台核验：任务书模板」主题下复核并发共享状态：偏移 0x0662 | 覆盖率 95 %、依赖 38 项 / 地址 0x4003A6A0；并队列 19 条；占比 30 %。围绕「深化·跨平台核验：任务书模板」的基线对比与权限范围，基线 chpq09 记录依赖 30 项；并偏移 0x0DE7 / 行号 685 L，端口 /dev/ttyUSB0，超时 91 ms。核对 chpq09 检查「深化·跨平台核验：任务书模板」的依赖版本时记录：掩码 0xF386 | 深度 4 层；并发 18 线程；校验 0xA52A；缓冲 150 KB，样本 203 组；并步长 86 B；关联命令 cp templates/r07-test-plan.md docs/t。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：安全隐私清单——压力复现与验收证据](./r07-deepen-009-tpl-security-privacy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：规则文件模板——流程演练与验收证据](./r07-deepen-011-tpl-agents-rules.md)

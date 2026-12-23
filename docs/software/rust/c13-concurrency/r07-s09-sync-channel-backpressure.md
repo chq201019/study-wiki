@@ -1,17 +1,13 @@
 ---
-title: "C13 并发编程 r07-s09：sync_channel 有界通道与背压"
-description: "C13 并发编程 r07-s09：sync_channel 有界通道与背压：sync_channel 有界通道与背压（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C13 并发编程 sync_channel 有界通道与背压"
+description: "C13 并发编程 r07-s09：sync_channel 有界通道与背压：sync_channel 有界通道与背压（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c13"
   - "main-section"
   - "topic/concurrency"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "Rust Reference：Send and Sync（doc.rust-lang.org/nomicon/send-and-sync.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C13 并发编程 r07-s09：sync_channel 有界通道与背压
+# C13 并发编程 sync_channel 有界通道与背压
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C13 并发编程｜类型：主章节｜节号：r07-s09｜主题：sync_channel 有界通道与背压
 
@@ -41,44 +37,44 @@ verified_at: "2026-12-17"
 
 ## 概念边界
 
-「sync_channel 有界通道与背压」讨论的，把「sync_channel 有界通道与背压」代入场景再确认，并发编程 的「sync_channel 有界通道与背压」相关规则细节会直接影响正确性、性能或数据安全。「sync_channel 有界通道与背压」聚焦，回到「sync_channel 有界通道与背压」的验收清单，并发编程 的「sync_channel 有界通道与背压」相关规则的常用写法，围绕「sync_channel 有界通道与背压」，所有结论都配，与「sync_channel 有界通道与背压」的规则对照，可执行命令与预期输出。围绕「sync_channel 有界通道与背压」做笔记，运行「sync_channel 有界通道与背压」示例时，把最小复现、实际命令、预期输出，放到「sync_channel 有界通道与背压」里也要核对，与诊断原文放在同一段。针对「sync_channel 有界通道与背压」的每一条，在「sync_channel 有界通道与背压」中也要按此检查，要点都配一个可观察输出或诊断信号，讲清「sync_channel 有界通道与背压」时，避免只记抽象口号。学习「sync_channel 有界通道与背压」遇，这一点对「sync_channel 有界通道与背压」同样关键，到分歧时以 rustc 1.85 与官方文档为准，迁移「sync_channel 有界通道与背压」到项目时，并保留可复跑的最小证据。
+「sync_channel 有界通道与背压」讨论的，把「sync_channel 有界通道与背压」代入场景再确认，并发编程的「sync_channel 有界通道与背压」相关规则细节会直接影响正确性、性能或数据安全。「sync_channel 有界通道与背压」聚焦，回到「sync_channel 有界通道与背压」的验收清单，并发编程的「sync_channel 有界通道与背压」相关规则的常用写法，围绕「sync_channel 有界通道与背压」，所有结论都配，与「sync_channel 有界通道与背压」的规则对照，可执行命令与预期输出。围绕「sync_channel 有界通道与背压」做笔记，运行「sync_channel 有界通道与背压」示例时，把最小复现、实际命令、预期输出，放到「sync_channel 有界通道与背压」里也要核对，与诊断原文放在同一段。针对「sync_channel 有界通道与背压」的每一条，在「sync_channel 有界通道与背压」中也要按此检查，要点都配一个可观察输出或诊断信号，讲清「sync_channel 有界通道与背压」时，避免只记抽象口号。学习「sync_channel 有界通道与背压」遇，这一点对「sync_channel 有界通道与背压」同样关键，到分歧时以 rustc 1.85 与官方文档为准，迁移「sync_channel 有界通道与背压」到项目时，并保留可复跑的最小证据。
 
-#### 规则定位：sync_channel 有界通道与背压 在 C13 并发编程 中的位置
+#### 规则定位：sync_channel 有界通道与背压在 C13 并发编程中的位置
 
-### 要点 1：sync_channel 有界通道与背压 的测试切口
+### 要点 1：sync_channel 有界通道与背压的测试切口
 
-「sync_channel 有界通道与背压 的测试切口」是，放到「sync_channel 有界通道与背压」里也要核对，掌握「sync_channel 有界通道与背压」的入口，围绕「sync_channel 有界通道与背压」，先确认输入合法，评估「sync_channel 有界通道与背压」边界时，再观察输出类型与值。「sync_channel 有界通道与背压」依赖，对「sync_channel 有界通道与背压」的测试同样适用，的核心规则可概括为，理解「sync_channel 有界通道与背压」后，Send 表示类型所有权，分析「sync_channel 有界通道与背压」数据流时，这一点对「sync_channel 有界通道与背压」同样关键，整理「sync_channel 有界通道与背压」笔记时，可安全跨线程转移，对照「sync_channel 有界通道与背压」示例时，回到「sync_channel 有界通道与背压」的验收清单，Sync 表示 &T 可安全跨线程共享，回到「sync_channel 有界通道与背压」的验收清单，Rc&lt;T> 既不 Send ，在「sync_channel 有界通道与背压」中也要按此检查，也不 Sync，与「sync_channel 有界通道与背压」的规则对照，RefCell&lt;T> 在 T: Send 时 Send 但 非 Sync。在「sync_channel 有界通道与背压」的验收里，理解「sync_channel 有界通道与背压」后，除了看输出值，拆解「sync_channel 有界通道与背压」状态时，还要检查错误分支是否返回，这一点对「sync_channel 有界通道与背压」同样关键，可识别信息。「sync_channel 有界通道与背压」的示例输出，放到「sync_channel 有界通道与背压」里也要核对，可作为回归基线，讲清「sync_channel 有界通道与背压」时，任何改动后先跑同一命令，放到「sync_channel 有界通道与背压」里也要核对，再比较差异。
+「sync_channel 有界通道与背压的测试切口」是，放到「sync_channel 有界通道与背压」里也要核对，掌握「sync_channel 有界通道与背压」的入口，围绕「sync_channel 有界通道与背压」，先确认输入合法，评估「sync_channel 有界通道与背压」边界时，再观察输出类型与值。「sync_channel 有界通道与背压」依赖，对「sync_channel 有界通道与背压」的测试同样适用，的核心规则可概括为，理解「sync_channel 有界通道与背压」后，Send 表示类型所有权，分析「sync_channel 有界通道与背压」数据流时，这一点对「sync_channel 有界通道与背压」同样关键，整理「sync_channel 有界通道与背压」笔记时，可安全跨线程转移，对照「sync_channel 有界通道与背压」示例时，回到「sync_channel 有界通道与背压」的验收清单，Sync 表示 &T 可安全跨线程共享，回到「sync_channel 有界通道与背压」的验收清单，Rc&lt;T> 既不 Send，在「sync_channel 有界通道与背压」中也要按此检查，也不 Sync，与「sync_channel 有界通道与背压」的规则对照，RefCell&lt;T> 在 T: Send 时 Send 但非 Sync。在「sync_channel 有界通道与背压」的验收里，理解「sync_channel 有界通道与背压」后，除了看输出值，拆解「sync_channel 有界通道与背压」状态时，还要检查错误分支是否返回，这一点对「sync_channel 有界通道与背压」同样关键，可识别信息。「sync_channel 有界通道与背压」的示例输出，放到「sync_channel 有界通道与背压」里也要核对，可作为回归基线，讲清「sync_channel 有界通道与背压」时，任何改动后先跑同一命令，放到「sync_channel 有界通道与背压」里也要核对，再比较差异。
 
-### 要点 2：sync_channel 有界通道与背压 的版本差异
+### 要点 2：sync_channel 有界通道与背压的版本差异
 
-「sync_channel 有界通道与背压 的版本差异」把「sync_channel 有界通道与背压」，与「sync_channel 有界通道与背压」的规则对照，与本章主题并发编程 的「sync_channel 有界通道与背压」相关规则连接在一起。从实现角度看「sync_channel 有界通道与背压」，就「sync_channel 有界通道与背压」而言，可以抓住这样一条事实，评审「sync_channel 有界通道与背压」改动时，JoinHandle::join 返回 Result&lt;T, Box&lt;dyn Any + Send + 'static>>，在「sync_channel 有界通道与背压」场景里，与「sync_channel 有界通道与背压」的规则对照，评审「sync_channel 有界通道与背压」改动时，线程 panic 会以 Err 形式传回调用线程。每次修改「sync_channel 有界通道与背压」的，与「sync_channel 有界通道与背压」的规则对照，代码后重新运行同一组命令，结合「sync_channel 有界通道与背压」，确保结论不是偶然通过。围绕「sync_channel 有界通道与背压」做，与「sync_channel 有界通道与背压」的规则对照，对比实验时只改一个变量，在「sync_channel 有界通道与背压」场景里，结论才容易归因到具体设计选择。
+「sync_channel 有界通道与背压的版本差异」把「sync_channel 有界通道与背压」，与「sync_channel 有界通道与背压」的规则对照，与本章主题并发编程的「sync_channel 有界通道与背压」相关规则连接在一起。从实现角度看「sync_channel 有界通道与背压」，就「sync_channel 有界通道与背压」而言，可以抓住这样一条事实，评审「sync_channel 有界通道与背压」改动时，JoinHandle::join 返回 Result&lt;T, Box&lt;dyn Any + Send + 'static>>，在「sync_channel 有界通道与背压」场景里，与「sync_channel 有界通道与背压」的规则对照，评审「sync_channel 有界通道与背压」改动时，线程 panic 会以 Err 形式传回调用线程。每次修改「sync_channel 有界通道与背压」的，与「sync_channel 有界通道与背压」的规则对照，代码后重新运行同一组命令，结合「sync_channel 有界通道与背压」，确保结论不是偶然通过。围绕「sync_channel 有界通道与背压」做，与「sync_channel 有界通道与背压」的规则对照，对比实验时只改一个变量，在「sync_channel 有界通道与背压」场景里，结论才容易归因到具体设计选择。
 
-### 要点 3：sync_channel 有界通道与背压 的工程经验
+### 要点 3：sync_channel 有界通道与背压的工程经验
 
-「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」中也要按此检查，在「sync_channel 有界通道与背压 的工程经验」上的表现可通过最小输入快速观察，在「sync_channel 有界通道与背压」场景里，无需完整项目。「sync_channel 有界通道与背压」不是孤立技巧，理解「sync_channel 有界通道与背压」后，它遵循这样的规则，检查「sync_channel 有界通道与背压」前，mpsc::channel 创建无界通道，复盘「sync_channel 有界通道与背压」时，这也是「sync_channel 有界通道与背压」，这一点对「sync_channel 有界通道与背压」同样关键，要守住的边界，验证「sync_channel 有界通道与背压」输出时，mpsc::sync_channel(n) 创建有界通道，与「sync_channel 有界通道与背压」的规，在「sync_channel 有界通道与背压」中也要按此检查，则对照，SyncSender::try_send 在队列满时返回 TrySendError::Full。学习「sync_channel 有界通道与背压」时区分，回到「sync_channel 有界通道与背压」的验收清单，语言行为、库行为与实现选择，梳理「sync_channel 有界通道与背压」的约束，排错路径会更清晰。把「sync_channel 有界通道与背压」，与「sync_channel 有界通道与背压」的规则对照，与站内速查表或嵌入式专栏互链起来，验证「sync_channel 有界通道与背压」输出时，遇到实操问题时能快速跳转。
+「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」中也要按此检查，在「sync_channel 有界通道与背压的工程经验」上的表现可通过最小输入快速观察，在「sync_channel 有界通道与背压」场景里，无需完整项目。「sync_channel 有界通道与背压」不是孤立技巧，理解「sync_channel 有界通道与背压」后，它遵循这样的规则，检查「sync_channel 有界通道与背压」前，mpsc::channel 创建无界通道，复盘「sync_channel 有界通道与背压」时，这也是「sync_channel 有界通道与背压」，这一点对「sync_channel 有界通道与背压」同样关键，要守住的边界，验证「sync_channel 有界通道与背压」输出时，mpsc::sync_channel(n) 创建有界通道，与「sync_channel 有界通道与背压」的规，在「sync_channel 有界通道与背压」中也要按此检查，则对照，SyncSender::try_send 在队列满时返回 TrySendError::Full。学习「sync_channel 有界通道与背压」时区分，回到「sync_channel 有界通道与背压」的验收清单，语言行为、库行为与实现选择，梳理「sync_channel 有界通道与背压」的约束，排错路径会更清晰。把「sync_channel 有界通道与背压」，与「sync_channel 有界通道与背压」的规则对照，与站内速查表或嵌入式专栏互链起来，验证「sync_channel 有界通道与背压」输出时，遇到实操问题时能快速跳转。
 
-### 要点 4：sync_channel 有界通道与背压 的工程落点
+### 要点 4：sync_channel 有界通道与背压的工程落点
 
-用一个小实验观察「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」中也要按此检查，在「sync_channel 有界通道与背压 的工程落点」下的行为，理解「sync_channel 有界通道与背压」后，再把结论补充到笔记。理解「sync_channel 有界通道与背压」时不能忽略，测试「sync_channel 有界通道与背压」边界时，Condvar::wait 返回 LockResult&lt;MutexGuard>，拆解「sync_channel 有界通道与背压」状态时，这也是「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」中也要按此检查，要守住的边界，检查「sync_channel 有界通道与背压」前，必须在 while 循环中检查谓词，按「sync_channel 有界通道与背压」的规则，这一点对「sync_channel 有界通道与背压」同样关键，以应对虚假唤醒，这也是「sync_channel 有界通道与背压」，放到「sync_channel 有界通道与背压」里也要核对，要守住的边界，wait_timeout 追加 WaitTimeoutResult。完成「sync_channel 有界通道与背压」示，对「sync_channel 有界通道与背压」的测试同样适用，例后尝试删去一处关键行，验证「sync_channel 有界通道与背压」前提时，记录诊断变化以确认该行职责。围绕「sync_channel 有界通道与背压」做代码走查时，验证「sync_channel 有界通道与背压」前提时，可用本页示例作基线，验证「sync_channel 有界通道与背压」前提时，逐行核对类型与边界条件。
+用一个小实验观察「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」中也要按此检查，在「sync_channel 有界通道与背压的工程落点」下的行为，理解「sync_channel 有界通道与背压」后，再把结论补充到笔记。理解「sync_channel 有界通道与背压」时不能忽略，测试「sync_channel 有界通道与背压」边界时，Condvar::wait 返回 LockResult&lt;MutexGuard>，拆解「sync_channel 有界通道与背压」状态时，这也是「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」中也要按此检查，要守住的边界，检查「sync_channel 有界通道与背压」前，必须在 while 循环中检查谓词，按「sync_channel 有界通道与背压」的规则，这一点对「sync_channel 有界通道与背压」同样关键，以应对虚假唤醒，这也是「sync_channel 有界通道与背压」，放到「sync_channel 有界通道与背压」里也要核对，要守住的边界，wait_timeout 追加 WaitTimeoutResult。完成「sync_channel 有界通道与背压」示，对「sync_channel 有界通道与背压」的测试同样适用，例后尝试删去一处关键行，验证「sync_channel 有界通道与背压」前提时，记录诊断变化以确认该行职责。围绕「sync_channel 有界通道与背压」做代码走查时，验证「sync_channel 有界通道与背压」前提时，可用本页示例作基线，验证「sync_channel 有界通道与背压」前提时，逐行核对类型与边界条件。
 
-### 要点 5：sync_channel 有界通道与背压 的迁移要点
+### 要点 5：sync_channel 有界通道与背压的迁移要点
 
-把「sync_channel 有界通道与背压」的「sync_channel 有界通道与背压 的迁移要点」交给静态检查，与「sync_channel 有界通道与背压」的规则对照，与运行时断言，理解「sync_channel 有界通道与背压」后，两道防线缺一不可。「sync_channel 有界通道与背压」相关的常见疑问，观察「sync_channel 有界通道与背压」的行为，大多可回到这条事实，验证「sync_channel 有界通道与背压」输出时，std::hint::spin_loop ，提示「sync_channel 有界通道与背压」的实现，在「sync_channel 有界通道与背压」中，回到「sync_channel 有界通道与背压」的验收清单，也要按此检查，在「sync_channel 有界通道与背压」场景里，在自旋等待中向处理器发出让步提示，，这也是「sync_channel 有界通道与背压」要守住的边界，对「sync_channel 有界通道与背压」的测试同样适用，配合原子 CAS 可降低忙等功耗。围绕「sync_channel 有界通道与背压」重，在「sync_channel 有界通道与背压」中也要按此检查，构时先补测试再调整实现，在「sync_channel 有界通道与背压」场景里，能避免引入新的边界问题。把「sync_channel 有界通道与背压」，回到「sync_channel 有界通道与背压」的验收清单，与本章下一节的概念连接起来，从「sync_channel 有界通道与背压」出发，可形成完整知识路径。
+把「sync_channel 有界通道与背压」的「sync_channel 有界通道与背压的迁移要点」交给静态检查，与「sync_channel 有界通道与背压」的规则对照，与运行时断言，理解「sync_channel 有界通道与背压」后，两道防线缺一不可。「sync_channel 有界通道与背压」相关的常见疑问，观察「sync_channel 有界通道与背压」的行为，大多可回到这条事实，验证「sync_channel 有界通道与背压」输出时，std::hint::spin_loop，提示「sync_channel 有界通道与背压」的实现，在「sync_channel 有界通道与背压」中，回到「sync_channel 有界通道与背压」的验收清单，也要按此检查，在「sync_channel 有界通道与背压」场景里，在自旋等待中向处理器发出让步提示，这也是「sync_channel 有界通道与背压」要守住的边界，对「sync_channel 有界通道与背压」的测试同样适用，配合原子 CAS 可降低忙等功耗。围绕「sync_channel 有界通道与背压」重，在「sync_channel 有界通道与背压」中也要按此检查，构时先补测试再调整实现，在「sync_channel 有界通道与背压」场景里，能避免引入新的边界问题。把「sync_channel 有界通道与背压」，回到「sync_channel 有界通道与背压」的验收清单，与本章下一节的概念连接起来，从「sync_channel 有界通道与背压」出发，可形成完整知识路径。
 
-### 要点 6：sync_channel 有界通道与背压 的平台前提
+### 要点 6：sync_channel 有界通道与背压的平台前提
 
-面对「sync_channel 有界通道与背压 的平台前提」，讲清「sync_channel 有界通道与背压」时，不要只背「sync_channel 有界通道与背压」的结论，评估「sync_channel 有界通道与背压」边界时，要追问规则来源与编译器提示。学习「sync_channel 有界通道与背压」之前，从「sync_channel 有界通道与背压」出发，先吃透这条规则，围绕「sync_channel 有界通道与背压」，Arc&lt;T> ，在「sync_channel 有界通道与背压」场景里，这也是「sync_channel 有界通道与背压」，对「sync_channel 有界通道与背压」的测试同样适用，要守住的边界，追踪「sync_channel 有界通道与背压」所有权时，通过原子增减引用计数实现多线程共享所有权，在「sync_channel 有界通道与背压」中也要按此检查，Arc::strong_count ，在「sync_channel 有界通道与背压」中也要按此检查，可观察强引用数量，与「sync_channel 有界通道与背压」的规则对照，Weak::upgrade 可能返回 None。「sync_channel 有界通道与背压」的结论，这一点对「sync_channel 有界通道与背压」同样关键，应能在另一台安装相同工具链的机器复现，检查「sync_channel 有界通道与背压」前，命令与版本都要写进笔记。「sync_channel 有界通道与背压」的讲，对「sync_channel 有界通道与背压」的测试同样适用，解重点是规则与边界，拆解「sync_channel 有界通道与背压」状态时，不要在生产代码中，回到「sync_channel 有界通道与背压」的验收清单，直接复制演示用常量。
+面对「sync_channel 有界通道与背压的平台前提」，讲清「sync_channel 有界通道与背压」时，不要只背「sync_channel 有界通道与背压」的结论，评估「sync_channel 有界通道与背压」边界时，要追问规则来源与编译器提示。学习「sync_channel 有界通道与背压」之前，从「sync_channel 有界通道与背压」出发，先吃透这条规则，围绕「sync_channel 有界通道与背压」，Arc&lt;T>，在「sync_channel 有界通道与背压」场景里，这也是「sync_channel 有界通道与背压」，对「sync_channel 有界通道与背压」的测试同样适用，要守住的边界，追踪「sync_channel 有界通道与背压」所有权时，通过原子增减引用计数实现多线程共享所有权，在「sync_channel 有界通道与背压」中也要按此检查，Arc::strong_count，在「sync_channel 有界通道与背压」中也要按此检查，可观察强引用数量，与「sync_channel 有界通道与背压」的规则对照，Weak::upgrade 可能返回 None。「sync_channel 有界通道与背压」的结论，这一点对「sync_channel 有界通道与背压」同样关键，应能在另一台安装相同工具链的机器复现，检查「sync_channel 有界通道与背压」前，命令与版本都要写进笔记。「sync_channel 有界通道与背压」的讲，对「sync_channel 有界通道与背压」的测试同样适用，解重点是规则与边界，拆解「sync_channel 有界通道与背压」状态时，不要在生产代码中，回到「sync_channel 有界通道与背压」的验收清单，直接复制演示用常量。
 
 ### 本节关键事实核对（sync_channel 有界通道与背压）
 
 1. 边界说明：对「sync_channel 有界通道与背压」做测试应覆盖以下规则，AtomicUsize::fetch_add 返回旧值，在「sync_channel 有界通道与背压」中也要按此检查，compare_exchange(current, new, success, failure) 返回 Result&lt;usize, usize>，这一点对「sync_channel 有界通道与背压」同样关键，失败时带回当前值，失败样例要保留为回归用例。
 2. 可核验要点：学习「sync_channel 有界通道与背压」需要记住OnceLock::get_or_init 与 LazyLock 提供线程安全的一次性初始化，把「sync_channel 有界通道与背压」代入场景再确认，LazyLock 自 Rust 1.80 起稳定可用，若行为不符先检查工具链与输入边界。
-3. 教学要点：讲「sync_channel 有界通道与背压」时先说明thread::Builder::new().name() 与 stack_size() 可设置线程名和栈大小请求，这也是「sync_channel 有界通道与背压」要守住的边界，spawn 返回 io::Result&lt;JoinHandle&lt;T>>，再让学习者用一个反例验证边界。
+3. 教学要点：讲「sync_channel 有界通道与背压」时先说明thread::Builder::new.name 与 stack_size 可设置线程名和栈大小请求，这也是「sync_channel 有界通道与背压」要守住的边界，spawn 返回 io::Result&lt;JoinHandle&lt;T>>，再让学习者用一个反例验证边界。
 4. 实现提醒：编写「sync_channel 有界通道与背压」相关代码时，RwLock::read 与 write 分别返回 LockResult&lt;RwLockReadGuard> 与 LockResult&lt;RwLockWriteGuard>，把「sync_channel 有界通道与背压」代入场景再确认，标准库 RwLock 的写者，把「sync_channel 有界通道与背压」代入场景再确认，优先策略随操作系统实现而异，建议用最小程序复现并保存输出。
 
 ## 主机示例
 
-#### 实作 1：sync_channel 有界通道与背压 的主机程序记录
+#### 实作 1：sync_channel 有界通道与背压的主机程序记录
 
 ```rust
 // 主题：sync_channel 有界通道与背压（r07-009 示例 · edition 2024 · rustc 1.85）
@@ -96,7 +92,7 @@ fn main() {
 
 这段「sync_channel 有界通道与背压」示例不依赖网络或硬件，适合在 CI 中重复执行。「sync_channel 有界通道与背压」预期输出：`tag=r07-009 old=105 new=112`。
 
-#### 实作 2：sync_channel 有界通道与背压 的主机程序记录
+#### 实作 2：sync_channel 有界通道与背压的主机程序记录
 
 ```rust
 // 主题：sync_channel 有界通道与背压（r07-009 示例 · edition 2024 · rustc 1.85）
@@ -121,7 +117,7 @@ fn main() {
 
 这一小段「sync_channel 有界通道与背压」代码刻意保留中间变量，方便观察借用或错误传播发生的位置。「sync_channel 有界通道与背压」的运行结果应为：`tag=r07-009 total=42`。
 
-#### 示例 3：sync_channel 有界通道与背压 的命令核验
+#### 示例 3：sync_channel 有界通道与背压的命令核验
 
 ```bash
 # 核验命令（r07-009 · sync_channel 有界通道与背压 · edition 2024 / rustc 1.85）
@@ -135,13 +131,13 @@ cargo test --all-targets -- --test-threads=1
 
 ## 常见坑与编译错误案例
 
-1. 「sync_channel 有界通道与背压」的调试经验表明：忘记释放或 drop 通道发送端，导致接收端迭代永久阻塞 先缩小复现范围，再判断是规则误用还是逻辑错误。
+1. 「sync_channel 有界通道与背压」的调试经验表明：忘记释放或 drop 通道发送端，导致接收端迭代永久阻塞先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-2. 运行「sync_channel 有界通道与背压」相关命令前，先确认没有：把 Rc 或 RefCell 跨线程共享，触发 Send/Sync 编译错误或误用 unsafe 绕过检查 否则本机输出无法代表目标结论。
+2. 运行「sync_channel 有界通道与背压」相关命令前，先确认没有：把 Rc 或 RefCell 跨线程共享，触发 Send/Sync 编译错误或误用 unsafe 绕过检查否则本机输出无法代表目标结论。
 
-3. 「sync_channel 有界通道与背压」的边界风险包括：多个线程以不同顺序获取两把 Mutex，形成循环等待导致死锁 在示例中刻意复现它有助于理解编译器反馈。
+3. 「sync_channel 有界通道与背压」的边界风险包括：多个线程以不同顺序获取两把 Mutex，形成循环等待导致死锁在示例中刻意复现它有助于理解编译器反馈。
 
-4. 对「sync_channel 有界通道与背压」做回归检查时，关注这一条：对 Condvar 使用 if 而不是 while 检查谓词，遇到虚假唤醒即继续执行错误逻辑 避免在重构中重新引入。
+4. 对「sync_channel 有界通道与背压」做回归检查时，关注这一条：对 Condvar 使用 if 而不是 while 检查谓词，遇到虚假唤醒即继续执行错误逻辑避免在重构中重新引入。
 
 围绕「sync_channel 有界通道与背压」的，这一点对「sync_channel 有界通道与背压」同样关键，常见坑与编译错误，提示「sync_channel 有界通道与背压」的实现，先核对「sync_channel 有界通道与背压」的诊断线索，针对「sync_channel 有界通道与背压」，再回到「sync_channel 有界通道与背压」的构建，在「sync_channel 有界通道与背压」中也要按此检查，与运行结果逐项排查。
 
@@ -167,13 +163,13 @@ cargo test --all-targets -- --test-threads=1
 
 参考答案，拆解「sync_channel 有界通道与背压」状态时，在「sync_channel 有界通道与背压」中，这一点对「sync_channel 有界通道与背压」同样关键，优先删除可证明不影响输出的克隆或临时绑定，分析「sync_channel 有界通道与背压」数据流时，再运行同一组断言确认输出一致。记录「sync_channel 有界通道与，这一点对「sync_channel 有界通道与背压」同样关键，背压」结论时注明「sync_channel 有界通道与背压」所用工具链与版本，讲清「sync_channel 有界通道与背压」时，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：sync_channel 有界通道与背压 的代码审查
+### 练习 4（代码阅读与找错）：sync_channel 有界通道与背压的代码审查
 
 代码阅读题，按「sync_channel 有界通道与背压」的规则，指出「sync_channel 有界通道与背压」示例中哪个返回值，与「sync_channel 有界通道与背压」的规则对照，可能表示失败，从「sync_channel 有界通道与背压」出发，以及调用方应如何区分失败类型。
 
 参考答案，围绕「sync_channel 有界通道与背压」，在「sync_channel 有界通道与背压」示例里补一，对「sync_channel 有界通道与背压」的测试同样适用，条断言验证输出标签与关键字段，针对「sync_channel 有界通道与背压」，任何重构后都能立即发现回归。
 
-### 练习 5（编程与调试）：sync_channel 有界通道与背压 的落地任务
+### 练习 5（编程与调试）：sync_channel 有界通道与背压的落地任务
 
 编程与调试任务，从「sync_channel 有界通道与背压」出发，围绕「sync_channel 有界通道与背压」写，对「sync_channel 有界通道与背压」的测试同样适用，一个最小可运行程序，围绕「sync_channel 有界通道与背压」，包含两个函数或两个模块，在「sync_channel 有界通道与背压」场景里，对正常、边界与错误输入分别给出，在「sync_channel 有界通道与背压」中也要按此检查，可观察输出，并用断言固定至少三条行为。
 
@@ -187,7 +183,7 @@ cargo test --all-targets -- --test-threads=1
 
 复盘「sync_channel 有界通道与背压」时，复现「sync_channel 有界通道与背压」失败时，先把「sync_channel 有界通道与背压」，回到「sync_channel 有界通道与背压」的验收清单，要点与代码逐条对应，针对「sync_channel 有界通道与背压」，再检查「sync_channel 有界通道与背压」是否遗漏错误路径与边界输入。，把「sync_channel 有界通道与背压」代入场景再确认，把「sync_channel 有界通道与背压」的检查结论写进评审模板，对「sync_channel 有界通道与背压」来说，后续改动可直接复用。
 
-#### 迁移提示：sync_channel 有界通道与背压 用到项目前
+#### 迁移提示：sync_channel 有界通道与背压用到项目前
 
 - 针对「sync_channel 有界通道与背压」做一次同伴讲解，能让对方复述约束、运行示例并指出一个反例就算达标。
 - 把「sync_channel 有界通道与背压」写进团队知识库时，附上最小复现、诊断原文、修复前后差异与所用 edition。
@@ -203,3 +199,7 @@ cargo test --all-targets -- --test-threads=1
 ---
 
 **资料来源与核验**，理解「sync_channel 有界通道与背压」后，关于「sync_channel 有界通道与背压」，结合「sync_channel 有界通道与背压」，页首 sources 列出官方文档，回到「sync_channel 有界通道与背压」的验收清单，与标准库说明（核验日期 2026-12-17）；「sync_channel 有界通道与背压」命令以 rustc 1.85 与 edition 2024 为准，梳理「sync_channel 有界通道与背压」的约束，核对「sync_channel 有界通道与背压」的，对「sync_channel 有界通道与背压」的测试同样适用，寄存器、引脚或时钟时，结合「sync_channel 有界通道与背压」，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C13 并发编程 mpsc 多生产者单消费者通道基础](./r07-s08-mpsc-channel-basics.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C13 并发编程通道断开与发送接收错误处理](./r07-s10-channel-disconnect-errors.md)

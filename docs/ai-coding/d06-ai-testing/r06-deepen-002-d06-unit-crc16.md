@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·CRC16 帧校验 的 AI 生成测试审查与失败修复——断言过弱"
-description: "单元测试生成·CRC16 帧校验 的测试审查与失败修复（断言过弱）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·CRC16 帧校验的 AI 生成测试审查与失败修复——断言过弱"
+description: "单元测试生成·CRC16 帧校验的测试审查与失败修复（断言过弱）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-002-d06-unit-crc16.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "ctest --output-on-failure"
@@ -20,9 +18,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·CRC16 帧校验 的 AI 生成测试审查与失败修复——断言过弱
+# 单元测试生成·CRC16 帧校验的 AI 生成测试审查与失败修复——断言过弱
 
-样例 zlhu77：时钟 131 MHz、偏移 0x3E0B、频率 792 kHz、超时 517 ms、阈值 88 %、总线 I2C。 配置 zlhu77：校验 0xF7C5，电压 2.2 V，偏移 0xAC34，总线 PWM，接口 CAN，时钟 127 MHz；主题 单元测试生成·CRC16 帧校验 的测试审查与失败修复断言过弱。 配置 zlhu77：掩码 0x6D33；偏移 0x3E0B；电压 3.2 V；超时 168 ms；重试 5 次。
+样例 zlhu77：时钟 131 MHz、偏移 0x3E0B、频率 792 kHz、超时 517 ms、阈值 88 %、总线 I2C。配置 zlhu77：校验 0xF7C5，电压 2.2 V，偏移 0xAC34，总线 PWM，接口 CAN，时钟 127 MHz；主题单元测试生成·CRC16 帧校验的测试审查与失败修复断言过弱。配置 zlhu77：掩码 0x6D33；偏移 0x3E0B；电压 3.2 V；超时 168 ms；重试 5 次。
 
 ## 适用范围与核验口径（dyszjl）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 zlhu77：功率 468 mW；频率 253 kHz；阈值 92 %；时钟 55 MHz；步长 22 KB。 样例 zlhu77：电压 3.1 V、总线 I2C、校验 0xD075、时钟 109 MHz、电流 173 mA、重试 8 轮。 验收 zlhu77：步长 10 B、电流 749 mA、掩码 0xDC4C、重试 7 次。
+配置 zlhu77：功率 468 mW；频率 253 kHz；阈值 92 %；时钟 55 MHz；步长 22 KB。样例 zlhu77：电压 3.1 V、总线 I2C、校验 0xD075、时钟 109 MHz、电流 173 mA、重试 8 轮。验收 zlhu77：步长 10 B、电流 749 mA、掩码 0xDC4C、重试 7 次。
 
 ## 核心要点（8 条）（dyszjl）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-002） |
 | `pytest -q -k crc16 --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-002） |
 
-样例 zlhu77：超时 437 ms，重试 1 轮，温度 80 °C，时钟 59 MHz，电压 3.5 V。 核对 zlhu77：偏移 0x1046；掩码 0x33D1；电压 3.6 V；电流 510 mA。 核对 zlhu77：偏移 0x1046，掩码 0x33D1，校验 0xD075，阈值 77 %，频率 648 kHz，电流 691 mA。
+样例 zlhu77：超时 437 ms，重试 1 轮，温度 80 °C，时钟 59 MHz，电压 3.5 V。核对 zlhu77：偏移 0x1046；掩码 0x33D1；电压 3.6 V；电流 510 mA。核对 zlhu77：偏移 0x1046，掩码 0x33D1，校验 0xD075，阈值 77 %，频率 648 kHz，电流 691 mA。
 
 ```python
 # AI 生成测试审查与修复（CRC16 帧校验，问题：断言过弱）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-002"
 
 ## 可核验事实清单（10 条）（dyszjl）
 
-- **事实 1：** 记录 D06-deepen-002：CRC16 帧校验 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ctest --output-on-failure`（0x0D97 / 218 ms / 3.0 V / ADC / E0184 / 核验日期：2026-12-17）（D06-deepen-002）
+- **事实 1：** 记录 D06-deepen-002：CRC16 帧校验使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ctest --output-on-failure`（0x0D97 / 218 ms / 3.0 V / ADC / E0184 / 核验日期：2026-12-17）（D06-deepen-002）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「CRC16 帧校验」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BC3 / 231 ms / 3.1 V / UART / E0187 / 核验日期：2026-12-17）（D06-deepen-002）
 - **事实 3：** 失败模式：AI 生成测试出现「断言过弱」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0814 / 244 ms / 3.2 V / CAN / E0190 / 核验日期：2026-12-17）（D06-deepen-002）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0979 / 17 ms / 3.3 V / DMA / E0193 / 核验日期：2026-12-17）（D06-deepen-002）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-002"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000902A / 88 MHz / 52 ms / 3.2 V / 76% / 106 KB / R06-D06 / E0641 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000902A / 88 MHz / 52 ms / 3.2 V / 76% / 106 KB / E0641 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dyszjl）
 
-核对 zlhu77：样本 14 组，超时 114 ms，掩码 0xDC4C，重试 8 轮。 验收 zlhu77：温度 36 °C；样本 28 条；频率 502 kHz；校验 0xA900；阈值 65 %；超时 571 ms。 记录 zlhu77：样本 112 份；电流 595 mA；步长 64 KB；阈值 95 %；温度 42 °C；命令 ctest --output-on-failure。
+核对 zlhu77：样本 14 组，超时 114 ms，掩码 0xDC4C，重试 8 轮。验收 zlhu77：温度 36 °C；样本 28 条；频率 502 kHz；校验 0xA900；阈值 65 %；超时 571 ms。记录 zlhu77：样本 112 份；电流 595 mA；步长 64 KB；阈值 95 %；温度 42 °C；命令 ctest --output-on-failure。
 
-归档 zlhu77：重试 4 轮，掩码 0x33D1，接口 ADC，总线 DMA。 对照 zlhu77：校验 0xF7C5；接口 UART；掩码 0xDC4C；时钟 88 MHz；重试 5 次。 复核 zlhu77：电压 2.1 V，超时 294 ms，偏移 0xAC34，时钟 175 MHz，阈值 91 %。
+归档 zlhu77：重试 4 轮，掩码 0x33D1，接口 ADC，总线 DMA。对照 zlhu77：校验 0xF7C5；接口 UART；掩码 0xDC4C；时钟 88 MHz；重试 5 次。复核 zlhu77：电压 2.1 V，超时 294 ms，偏移 0xAC34，时钟 175 MHz，阈值 91 %。
 
-跟踪 zlhu77：接口 ADC、阈值 86 %、偏移 0xAC34、总线 DMA、样本 104 组、电流 862 mA。 配置 zlhu77：时钟 26 MHz，超时 449 ms，总线 DMA，样本 27 组，电流 801 mA，阈值 94 %。 配置 zlhu77：电流 113 mA；步长 39 KB；样本 55 组；校验 0xA900。 对照 zlhu77：总线 ADC，掩码 0x33D1，电流 64 mA，阈值 76 %。 复核 zlhu77：掩码 0x6D33，电流 137 mA，总线 CAN，接口 I2C。
+跟踪 zlhu77：接口 ADC、阈值 86 %、偏移 0xAC34、总线 DMA、样本 104 组、电流 862 mA。配置 zlhu77：时钟 26 MHz，超时 449 ms，总线 DMA，样本 27 组，电流 801 mA，阈值 94 %。配置 zlhu77：电流 113 mA；步长 39 KB；样本 55 组；校验 0xA900。对照 zlhu77：总线 ADC，掩码 0x33D1，电流 64 mA，阈值 76 %。复核 zlhu77：掩码 0x6D33，电流 137 mA，总线 CAN，接口 I2C。
 
 ## 关联阅读（dyszjl）
 
-- R06 基础页：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
-- 同模块 R06 关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
+- 基础页：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
+- 同模块关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dyszjl）
 
-记录 zlhu77：超时 356 ms；掩码 0x33D1；步长 17 B；重试 3 轮；温度 73 °C；接口 CAN。 复核 zlhu77：频率 264 kHz、样本 52 份、偏移 0xAC34、功率 127 mW、步长 50 B。 配置 zlhu77：校验 0xF7C5，功率 603 mW，温度 48 °C，阈值 76 %，超时 324 ms，样本 49 份。 跟踪 zlhu77：接口 PWM；重试 1 轮；温度 55 °C；总线 DMA；掩码 0x020A；时钟 150 MHz。 提醒 zlhu77：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·CRC16 帧校验 的测试审查与失败修复断言过弱」记录不符以官方最新页面为准。 核对 zlhu77：记录 D06-deepen-002 的主题为「单元测试生成·CRC16 帧校验 的测试审查与失败修复断言过弱」，命令 ctest --output-on-failure 的退出码与原始输出需一并归档。
+记录 zlhu77：超时 356 ms；掩码 0x33D1；步长 17 B；重试 3 轮；温度 73 °C；接口 CAN。复核 zlhu77：频率 264 kHz、样本 52 份、偏移 0xAC34、功率 127 mW、步长 50 B。配置 zlhu77：校验 0xF7C5，功率 603 mW，温度 48 °C，阈值 76 %，超时 324 ms，样本 49 份。跟踪 zlhu77：接口 PWM；重试 1 轮；温度 55 °C；总线 DMA；掩码 0x020A；时钟 150 MHz。提醒 zlhu77：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·CRC16 帧校验的测试审查与失败修复断言过弱」记录不符以官方最新页面为准。核对 zlhu77：记录 D06-deepen-002 的主题为「单元测试生成·CRC16 帧校验的测试审查与失败修复断言过弱」，命令 ctest --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·环形缓冲区的 AI 生成测试审查与失败修复——mock-过度](./r06-deepen-001-d06-unit-ring-buffer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·LEB128 变长整数的 AI 生成测试审查与失败修复——参数化缺失](./r06-deepen-003-d06-unit-varint.md)

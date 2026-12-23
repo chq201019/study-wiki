@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：显示音频驱动任务书的上下文分层与预算"
-description: "显示音频驱动任务书 · 上下文分层与预算：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "media-driver-task", "context-layers"]
+title: " 提示工程：显示音频驱动任务书的上下文分层与预算"
+description: "显示音频驱动任务书 · 上下文分层与预算：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "media-driver-task", "context-layers"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：显示音频驱动任务书的上下文分层与预算
+# 提示工程：显示音频驱动任务书的上下文分层与预算
 
-登记 yppz97 围绕 权限范围 与 输出字段 核对：线程 PCM，同时校验 0x0395，超时 1392 ms，且总线 SPI；误差 93 ppm。 回归 yppz97 把 任务书五件套 映射为 并发共享状态，并核对 缓冲 390 byte，重试 7 轮；超时 1195 ms；另帧率 19 fps。 复核 D02-N012 的条目时，yppz97 与 模板版本 交叉验证 帧率 112 fps，同时版本 v4.0.9，线程 RGB565、重试 2 轮，且温度 24 °C。
+登记 yppz97 围绕权限范围与输出字段核对：线程 PCM，同时校验 0x0395，超时 1392 ms，且总线 SPI；误差 93 ppm。回归 yppz97 把任务书五件套映射为并发共享状态，并核对缓冲 390 byte，重试 7 轮；超时 1195 ms；另帧率 19 fps。复核 D02-N012 的条目时，yppz97 与模板版本交叉验证帧率 112 fps，同时版本 v4.0.9，线程 RGB565、重试 2 轮，且温度 24 °C。
 
 ## 适用范围与核验口径（yppz97）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 yppz97 在依赖版本审查中记录 校验 0x550B / 超时 215 ms，且版本 v9.8.3 | 用例 10 个、种子 50255。 示例 yppz97 对照 帧缓冲对齐 与 注入隔离，固化 缓冲 443 byte、分辨率 x640、耗时 347 ms，深度 3 层。 跟踪 yppz97 对 采样率 设置阈值并记录 重试 4 次，同时样本 427 帧，且步长 1361 byte；耗时 324 ms。
+核对 yppz97 在依赖版本审查中记录校验 0x550B / 超时 215 ms，且版本 v9.8.3 | 用例 10 个、种子 50255。示例 yppz97 对照帧缓冲对齐与注入隔离，固化缓冲 443 byte、分辨率 x640、耗时 347 ms，深度 3 层。跟踪 yppz97 对采样率设置阈值并记录重试 4 次，同时样本 427 帧，且步长 1361 byte；耗时 324 ms。
 
 ## 核心要点（8 条）（yppz97）
 
@@ -42,7 +41,7 @@ sources:
 7. 【显示音频驱动任务书 · 上下文分层与预算】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N012）（PWM / 76 ms / 0x0664 / E0154 / 核验日期：2026-12-17）（D02-N012）
 8. 【显示音频驱动任务书 · 上下文分层与预算】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N012）（USB / 83 ms / 0x02CD / E0159 / 核验日期：2026-12-17）（D02-N012）
 9. 【显示音频驱动任务书 · 上下文分层与预算】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N012）（SDIO / 90 ms / 0x07D2 / E0164 / 核验日期：2026-12-17）（D02-N012）
-10. 【显示音频驱动任务书 · 上下文分层与预算】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N012）（SPI / 97 ms / 0x0D8D / E0169 / 核验日期：2026-12-17）（D02-N012）
+10. 【显示音频驱动任务书 · 上下文分层与预算】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N012）（SPI / 97 ms / 0x0D8D / E0169 / 核验日期：2026-12-17）（D02-N012）
 
 ## 实战命令与代码（yppz97）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N012） |
 | `promptfoo eval -c eval_media-driver-task-context-layers.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N012） |
 
-针对帧缓冲对齐场景，采样 yppz97 复算 种子 54981，同时覆盖率 69 % / 深度 3 级，且步长 3992 B，且依赖 39 个、频率 141 Hz。 针对权限范围场景，口径 yppz97 复算 功率 396 mW；另版本 v6.8.7、偏移 0x0E49，电流 1552 mA / 频率 236 kHz；线程 PCM。 核对 D02-N012 yppz97 的 日志字段 结论：深度 7 级；并频率 229 MHz，同时超时 1359 ms；另重试 4 轮，电流 887 mA；阈值 67 %；另校验 0xFE4C。
+针对帧缓冲对齐场景，采样 yppz97 复算种子 54981，同时覆盖率 69 % / 深度 3 级，且步长 3992 B，且依赖 39 个、频率 141 Hz。针对权限范围场景，口径 yppz97 复算功率 396 mW；另版本 v6.8.7、偏移 0x0E49，电流 1552 mA / 频率 236 kHz；线程 PCM。核对 D02-N012 yppz97 的日志字段结论：深度 7 级；并频率 229 MHz，同时超时 1359 ms；另重试 4 轮，电流 887 mA；阈值 67 %；另校验 0xFE4C。
 
 ```markdown
-# R08 任务书：显示音频驱动任务书 · 上下文分层与预算（D02-N012）
+#  任务书：显示音频驱动任务书 · 上下文分层与预算（D02-N012）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 显示音频驱动任务书 · 上下文分层与预算 生成可验收补丁并保存原始输出
 [约束] 只修改 src/media_driver_task_context_layers.py 与 tests/test_media_driver_task_context_layers.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A037 / 96 MHz / 65 ms / 3.3 V / 63% / 119 KB / 48 kHz / 16 bit / R08-D02 / E01013 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A037 / 96 MHz / 65 ms / 3.3 V / 63% / 119 KB / 48 kHz / 16 bit / E01013 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yppz97）
 
-围绕 输出格式 与 任务书五件套，盘点 yppz97 留档 掩码 0x4266；样本 806 帧 / 误报率 12 %；端口 :3000 | 耗时 291 ms。 验收 yppz97 对 性能基线 设置阈值并记录 误报率 3 %，电流 1551 mA；依赖 18 个 | 覆盖率 89 %。 采样 yppz97 锁定 并发 18 通道 | 样本 921 条，同时采样率 85 kHz；另端口 /dev/ttyUSB1，频率 166 MHz；功率 1221 mW，且深度 2 层 并回写 并发共享状态。
+围绕输出格式与任务书五件套，盘点 yppz97 留档掩码 0x4266；样本 806 帧 / 误报率 12 %；端口 :3000 | 耗时 291 ms。验收 yppz97 对性能基线设置阈值并记录误报率 3 %，电流 1551 mA；依赖 18 个 | 覆盖率 89 %。采样 yppz97 锁定并发 18 通道 | 样本 921 条，同时采样率 85 kHz；另端口 /dev/ttyUSB1，频率 166 MHz；功率 1221 mW，且深度 2 层并回写并发共享状态。
 
-抽检 yppz97 围绕 兼容接口 与 任务书五件套 核对：缓冲 20 byte，误报率 16 %，偏移 0x02AF / 校验 0x6738，且版本 v1.5.4。 口径 yppz97 提示：「显示音频驱动任务书 · 上下文分层与预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N012）。 在显示时序步骤中，示例 yppz97 先固定 版本 v3.3.7，电压 19.9 V，耗时 635 ms / 校验 0xE9D7，误报率 14 %；另频率分频 176 再登记 日志切片。
+抽检 yppz97 围绕兼容接口与任务书五件套核对：缓冲 20 byte，误报率 16 %，偏移 0x02AF / 校验 0x6738，且版本 v1.5.4。口径 yppz97 提示：「显示音频驱动任务书 · 上下文分层与预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N012）。在显示时序步骤中，示例 yppz97 先固定版本 v3.3.7，电压 19.9 V，耗时 635 ms / 校验 0xE9D7，误报率 14 %；另频率分频 176 再登记日志切片。
 
-校准 yppz97 对「显示音频驱动任务书 · 上下文分层与预算」做 显示时序 抽检：芯片 STM32G4 170 MHz | 样本 410 帧，覆盖率 85 %、漏报率 3 %；并频率分频 139，且校验 0x3482 | 深度 9 级。 演练 yppz97 对照 兼容接口 与 日志切片，固化 误差 145 ppm；频率 138 kHz，分辨率 x240，且温度 43 °C；漏报率 9 % | 端口 :3000；另芯片 ATmega328P 16 MHz。
+校准 yppz97 对「显示音频驱动任务书 · 上下文分层与预算」做显示时序抽检：芯片 STM32G4 170 MHz | 样本 410 帧，覆盖率 85 %、漏报率 3 %；并频率分频 139，且校验 0x3482 | 深度 9 级。演练 yppz97 对照兼容接口与日志切片，固化误差 145 ppm；频率 138 kHz，分辨率 x240，且温度 43 °C；漏报率 9 % | 端口 :3000；另芯片 ATmega328P 16 MHz。
 
 - 主题「显示音频驱动任务书 · 上下文分层与预算」属于上下文与提示工程模块，记录号 D02-N012，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 26 条（D02-N012 / 样本 44 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 26 条、阈值 74% 与超时 1390 ms，所有数字仅用于复算基线（D02-N012 / 样本 61 / 阈值 90% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（yppz97）
 
-- R08 配套深化页：[r08-deepen-012-media-driver-task-context-layers.md](r08-deepen-012-media-driver-task-context-layers.md)
-- 同模块 R08 关联页（D02-N015）：[r08-015-media-driver-task-injection-gate.md](r08-015-media-driver-task-injection-gate.md)
+- 配套深化页：[r08-deepen-012-media-driver-task-context-layers.md](r08-deepen-012-media-driver-task-context-layers.md)
+- 同模块关联页（D02-N015）：[r08-015-media-driver-task-injection-gate.md](r08-015-media-driver-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yppz97）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：显示音频驱动任务书的任务书五件套](./r08-011-media-driver-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：显示音频驱动任务书的Few-shot 与反例](./r08-013-media-driver-task-few-shot.md)

@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：变异体存活分析 的调试上下文打包与修复验证"
-description: "变异体存活分析 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "mutation-survivor", "context-pack"]
+title: "AI 辅助调试：变异体存活分析的调试上下文打包与修复验证"
+description: "变异体存活分析 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "mutation-survivor", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：变异体存活分析 的调试上下文打包与修复验证
+# AI 辅助调试：变异体存活分析的调试上下文打包与修复验证
 
-对照 wjyu07：偏移 0x48E0，接口 GPIO，步长 29 KB，时钟 119 MHz。 归档 wjyu07：接口 UART，超时 421 ms，掩码 0x1239，功率 717 mW，总线 I2C，温度 54 °C；主题 变异体存活分析 · 调试上下文打包与修复验证。 验收 wjyu07：校验 0x8B9F、重试 7 次、温度 32 °C、功率 565 mW、频率 616 kHz、超时 238 ms。
+对照 wjyu07：偏移 0x48E0，接口 GPIO，步长 29 KB，时钟 119 MHz。归档 wjyu07：接口 UART，超时 421 ms，掩码 0x1239，功率 717 mW，总线 I2C，温度 54 °C；主题变异体存活分析 · 调试上下文打包与修复验证。验收 wjyu07：校验 0x8B9F、重试 7 次、温度 32 °C、功率 565 mW、频率 616 kHz、超时 238 ms。
 
 ## 适用范围与核验口径（rwwqsl）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wjyu07：偏移 0x48E0；温度 16 °C；总线 UART；时钟 113 MHz；电压 1.9 V。 复核 wjyu07：重试 5 次，校验 0xFFF6，电压 2.6 V，接口 GPIO，电流 329 mA，超时 231 ms。 记录 wjyu07：超时 421 ms；重试 3 次；时钟 161 MHz；样本 78 组；接口 PWM；总线 SPI。
+配置 wjyu07：偏移 0x48E0；温度 16 °C；总线 UART；时钟 113 MHz；电压 1.9 V。复核 wjyu07：重试 5 次，校验 0xFFF6，电压 2.6 V，接口 GPIO，电流 329 mA，超时 231 ms。记录 wjyu07：超时 421 ms；重试 3 次；时钟 161 MHz；样本 78 组；接口 PWM；总线 SPI。
 
 ## 核心要点（8 条）（rwwqsl）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-012） |
 | `pytest -q -k mutation_survivor_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-012） |
 
-归档 wjyu07：超时 495 ms，电压 2.9 V，功率 575 mW，校验 0x7B9B，总线 SPI，重试 6 次。 复核 wjyu07：偏移 0x48E0、温度 24 °C、样本 51 组、掩码 0x72ED、总线 ADC。 复核 wjyu07：电压 3.2 V，偏移 0x0EA5，时钟 172 MHz，电流 264 mA，接口 I2C，总线 SPI。
+归档 wjyu07：超时 495 ms，电压 2.9 V，功率 575 mW，校验 0x7B9B，总线 SPI，重试 6 次。复核 wjyu07：偏移 0x48E0、温度 24 °C、样本 51 组、掩码 0x72ED、总线 ADC。复核 wjyu07：电压 3.2 V，偏移 0x0EA5，时钟 172 MHz，电流 264 mA，接口 I2C，总线 SPI。
 
 ```python
 # 主题：变异体存活分析 · 调试上下文打包与修复验证（D05-new-012）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000609A / 64 MHz / 164 ms / 3.3 V / 94% / 218 KB / R06-D05 / E0869 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000609A / 64 MHz / 164 ms / 3.3 V / 94% / 218 KB / E0869 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rwwqsl）
 
-归档 wjyu07：超时 189 ms、步长 17 KB、频率 421 kHz、总线 I2C。 跟踪 wjyu07：功率 509 mW，频率 667 kHz，步长 10 KB，电流 252 mA，样本 117 份。 对照 wjyu07：电压 2.3 V，重试 2 次，阈值 73 %，校验 0x7B9B，频率 262 kHz；命令 pytest -q -x --tb=short。
+归档 wjyu07：超时 189 ms、步长 17 KB、频率 421 kHz、总线 I2C。跟踪 wjyu07：功率 509 mW，频率 667 kHz，步长 10 KB，电流 252 mA，样本 117 份。对照 wjyu07：电压 2.3 V，重试 2 次，阈值 73 %，校验 0x7B9B，频率 262 kHz；命令 pytest -q -x --tb=short。
 
-记录 wjyu07：超时 271 ms；频率 394 kHz；掩码 0x1239；时钟 214 MHz；温度 54 °C；样本 63 组。 验收 wjyu07：步长 35 B，阈值 81 %，功率 255 mW，电压 2.0 V，超时 85 ms。 复核 wjyu07：电流 142 mA，阈值 94 %，电压 2.9 V，接口 CAN，样本 63 条，偏移 0xA4B7。
+记录 wjyu07：超时 271 ms；频率 394 kHz；掩码 0x1239；时钟 214 MHz；温度 54 °C；样本 63 组。验收 wjyu07：步长 35 B，阈值 81 %，功率 255 mW，电压 2.0 V，超时 85 ms。复核 wjyu07：电流 142 mA，阈值 94 %，电压 2.9 V，接口 CAN，样本 63 条，偏移 0xA4B7。
 
-核对 wjyu07：温度 63 °C、步长 29 B、功率 717 mW、偏移 0xDB1D、校验 0xA5BA、接口 CAN。 配置 wjyu07：电压 2.3 V，功率 161 mW，校验 0x27D0，步长 3 KB，掩码 0x9E97。 样例 wjyu07：样本 71 条；电流 20 mA；电压 3.5 V；阈值 60 %。 核对 wjyu07：掩码 0x0E69，电压 3.6 V，电流 493 mA，校验 0x7B9B。 对照 wjyu07：总线 I2C，电压 2.7 V，掩码 0x1239，校验 0x7B9B，样本 102 组。
+核对 wjyu07：温度 63 °C、步长 29 B、功率 717 mW、偏移 0xDB1D、校验 0xA5BA、接口 CAN。配置 wjyu07：电压 2.3 V，功率 161 mW，校验 0x27D0，步长 3 KB，掩码 0x9E97。样例 wjyu07：样本 71 条；电流 20 mA；电压 3.5 V；阈值 60 %。核对 wjyu07：掩码 0x0E69，电压 3.6 V，电流 493 mA，校验 0x7B9B。对照 wjyu07：总线 I2C，电压 2.7 V，掩码 0x1239，校验 0x7B9B，样本 102 组。
 
 ## 关联阅读（rwwqsl）
 
-- R06 配套深化页：[r06-deepen-012-mutation-survivor-context-pack.md](r06-deepen-012-mutation-survivor-context-pack.md)
-- 同模块 R06 关联页（D05-new-022）：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
+- 配套深化页：[r06-deepen-012-mutation-survivor-context-pack.md](r06-deepen-012-mutation-survivor-context-pack.md)
+- 同模块关联页（D05-new-022）：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rwwqsl）
 
-复核 wjyu07：阈值 74 %、掩码 0xBCC7、温度 95 °C、偏移 0xDB1D、重试 4 次。 核对 wjyu07：时钟 151 MHz；掩码 0xBCC7；温度 84 °C；电流 72 mA；功率 301 mW。 跟踪 wjyu07：重试 4 轮，阈值 70 %，步长 29 KB，掩码 0x72ED，总线 DMA，偏移 0xA4B7。 复核 wjyu07：电流 420 mA，掩码 0xBCC7，接口 I2C，温度 67 °C，电压 1.8 V。 提醒 wjyu07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 wjyu07：记录 D05-new-012 的主题为「变异体存活分析 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 wjyu07：阈值 74 %、掩码 0xBCC7、温度 95 °C、偏移 0xDB1D、重试 4 次。核对 wjyu07：时钟 151 MHz；掩码 0xBCC7；温度 84 °C；电流 72 mA；功率 301 mW。跟踪 wjyu07：重试 4 轮，阈值 70 %，步长 29 KB，掩码 0x72ED，总线 DMA，偏移 0xA4B7。复核 wjyu07：电流 420 mA，掩码 0xBCC7，接口 I2C，温度 67 °C，电压 1.8 V。提醒 wjyu07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 wjyu07：记录 D05-new-012 的主题为「变异体存活分析 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：变异体存活分析的假设迭代与二分定位](./r06-011-mutation-survivor-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：覆盖率盲区定位的最小复现已观测证据](./r06-013-coverage-blindspot-min-repro.md)

@@ -1,15 +1,13 @@
 ---
-title: "树莓派 3/4/5/Zero 移植/验证速查表：从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设（Raspberry Pi Zero W · R01-015）"
-description: "树莓派 3/4/5/Zero 移植/验证速查表：从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设；适用 Raspberry Pi Zero W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 移植/验证速查表：从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设（Raspberry Pi Zero W）"
+description: "树莓派 3/4/5/Zero 移植/验证速查表：从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设；适用 Raspberry Pi Zero W 与 Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi Zero W / Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 移植/验证速查表：从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设（Raspberry Pi Zero W · R01-015）
+# 树莓派 3/4/5/Zero 移植/验证速查表：从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设（Raspberry Pi Zero W）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表型号：Raspberry Pi Zero W）｜ **SDK/工具链**：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,17 +34,17 @@ sources:
 ## 12 个核心要点
 
 1. **RTC/低功耗时钟**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero：BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5）；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588：RK3568 4×Cortex-A55 2.0GHz；RK3588 4×A76 + 4×A55；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
-2. **中断与定时器** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero：BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5） 的中断/定时器体系；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588：RK3568 4×Cortex-A55 2.0GHz；RK3588 4×A76 + 4×A55 的中断/定时器体系；从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
+2. **中断与定时器** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero：BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5） 的中断/定时器体系；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588：RK3568 4×Cortex-A55 2.0GHz；RK3588 4×A76 + 4×A55 的中断/定时器体系；从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：重排向量表/优先级/清除标志方式；重配 Timer/PWM；中断服务保持短小，RTOS 下使用 FromISR/同步原语。
 3. **中断优先级与实时性**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero 中断/RTOS：Raspberry Pi OS Bookworm/Trixie 64-bit / kernel 6.6/6.12；libgpiod v2.x / gpiozero；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588 中断/RTOS：Debian 11/12 / Armbian / Rockchip Linux 5.10/6.1；libgpiod v2.x；rkdeveloptool；迁移动作/验收：重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位。
-4. **ADC/PWM/定时器精度** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero：GPIO 3.3V 逻辑，非 5V 容忍；40-pin 排针含 5V/3V3/GND；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588：GPIO 3.3V 逻辑（非 5V 容忍）；板载 40-pin 排针按板卡原理图；从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
+4. **ADC/PWM/定时器精度** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero：GPIO 3.3V 逻辑，非 5V 容忍；40-pin 排针含 5V/3V3/GND；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588：GPIO 3.3V 逻辑（非 5V 容忍）；板载 40-pin 排针按板卡原理图；从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
 5. **DMA、缓存与内存**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero 内存/存储：512 MB–8 GB LPDDR；启动介质 microSD / USB / NVMe（Pi 5）；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588 内存/存储：2–16 GB LPDDR4/4X；eMMC / SPI NOR / microSD 启动；迁移动作/验收：核对 DMA 通道/请求映射、缓冲区对齐与可访问内存区域；有 Cache 的目标平台需 clean/invalidate；测量栈与堆余量。
-6. **存储与配置迁移** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero：512 MB–8 GB LPDDR；启动介质 microSD / USB / NVMe（Pi 5）；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588：2–16 GB LPDDR4/4X；eMMC / SPI NOR / microSD 启动；从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
+6. **存储与配置迁移** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero：512 MB–8 GB LPDDR；启动介质 microSD / USB / NVMe（Pi 5）；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588：2–16 GB LPDDR4/4X；eMMC / SPI NOR / microSD 启动；从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份。
 7. **时钟与主频**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero：BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5）；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588：RK3568 4×Cortex-A55 2.0GHz；RK3588 4×A76 + 4×A55；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
-8. **错误码与诊断** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero 示例：Permission denied: /dev/i2c-1 / /dev/gpiochip0 / /dev/spidev0.0；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588 示例：Permission denied: /dev/i2c-1 / /dev/gpiochip0 / /dev/spidev0.0；从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+8. **错误码与诊断** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero 示例：Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588 示例：Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0；从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 9. **低功耗与唤醒**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero：GPIO 3.3V 逻辑，非 5V 容忍；40-pin 排针含 5V/3V3/GND，按 SDK 低功耗模式配置；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588：GPIO 3.3V 逻辑（非 5V 容忍）；板载 40-pin 排针按板卡原理图，按 SDK 低功耗模式配置；迁移动作/验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
-10. **引脚复用表与原理图核对** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero 引脚示例：GPIO2 (pin 3)、GPIO3 (pin 5)、GPIO4 (pin 7)；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588 引脚示例：GPIO0_A0–GPIO0_D7、GPIO1_A0–GPIO1_D7、GPIO2_A0–GPIO2_D7；从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
+10. **引脚复用表与原理图核对** — 树莓派 3/4/5/Zero 侧：树莓派 3/4/5/Zero 引脚示例：GPIO2 (pin 3)、GPIO3 (pin 5)、GPIO4 (pin 7)；RK3568/RK3566/RK3588 侧：RK3568/RK3566/RK3588 引脚示例：GPIO0_A0–GPIO0_D7、GPIO1_A0–GPIO1_D7、GPIO2_A0–GPIO2_D7；从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
 11. **UART/I2C/SPI 外设参数**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero 外设示例：GPIO 字符设备（/dev/gpiochipN；libgpiod v2 API（gpiod_chip_open / line request）；/sys/class/gpio（旧））；pinctrl / pinmux（设备树 pinctrl 节点（rockchip,pins / sunxi-pins / brcm,pins）；config.txt/dtoverlay；config-pin（BBB））；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588 外设示例：GPIO 字符设备（/dev/gpiochipN；libgpiod v2 API（gpiod_chip_open / line request）；/sys/class/gpio（旧））；pinctrl / pinmux（设备树 pinctrl 节点（rockchip,pins / sunxi-pins / brcm,pins）；config.txt/dtoverlay；config-pin（BBB））；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
-12. **回归验证与验收** — 树莓派 3/4/5/Zero 侧：源平台基线：树莓派 3/4/5/Zero；RK3568/RK3566/RK3588 侧：目标平台：RK3568/RK3566/RK3588；从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
+12. **回归验证与验收** — 树莓派 3/4/5/Zero 侧：源平台基线：树莓派 3/4/5/Zero；RK3568/RK3566/RK3588 侧：目标平台：RK3568/RK3566/RK3588；从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 时执行并验收：按清单验收：点灯→串口→时钟→定时器→I2C/SPI/UART→ADC/PWM→DMA/低功耗→存储→OTA/恢复；每项给出可观测信号。
 
 ## 对照表
 
@@ -76,21 +74,21 @@ gpiofind GPIO17
 
 ## 使用与核验建议
 
-排查 树莓派 3/4/5/Zero 的「从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设」问题时，先对照本表确认 Raspberry Pi Zero W 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查树莓派 3/4/5/Zero 的「从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588：UART/I2C/SPI 外设」问题时，先对照本表确认 Raspberry Pi Zero W 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：**RTC/低功耗时钟**：源（树莓派 3/4/5/Zero）树莓派 3/4/5/Zero：BCM2837 (A53) / BCM2711 (A72) / BCM2712 (A76) + RP1（Pi 5）；目标（RK3568/RK3566/RK3588）RK3568/RK3566/RK3588：RK3568 4×Co。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以树莓派 3/4/5/Zero 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
-## 迁移步骤（从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588）
+## 迁移步骤（从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588）
 
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
-- 从 树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 1：冻结源工程与测试基线，备份源固件、配置、所有引脚/时钟/外设表与当前可复现构建命令。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 2：做目标平台最小系统 bring-up（供电、复位、时钟、调试/串口），先跑通点灯与串口日志。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 3：按迁移对照表逐项替换引脚复用、时钟树、GPIO/总线/中断/定时器/DMA 与存储驱动，每改一项立即上板验证。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 4：重跑外设与边界测试（满负载/低功耗/掉电/错误注入），对比源平台指标并记录差异。
+- 从树莓派 3/4/5/Zero 迁到 RK3568/RK3566/RK3588 的步骤 5：锁定工具链/固件版本与下载恢复路径，评审迁移清单后归档回归报告。
 
 ## 来源与口径
 
@@ -109,3 +107,7 @@ gpiofind GPIO17
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-rpi-porting-013](./r01-rpi-porting-013.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 移植/验证速查表：从全志 H3/H6/A64/D1 迁到 Bea](./r01-rpi-porting-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 工具链命令速查表：镜像写卡（Raspberry Pi 3B+](./r01-rpi-toolchain-001.md)

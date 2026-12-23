@@ -1,9 +1,8 @@
 ---
-title: "嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
-description: "嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "embedded", "ci"]
+title: "嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
+description: "嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "ci"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
+# 嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
 
-复核 lyqs94：阈值 94 %、样本 17 份、重试 6 次、偏移 0x89DB、掩码 0x8422。 示例 lyqs94：步长 49 KB；偏移 0xC138；电流 798 mA；频率 614 kHz；校验 0x53A1；电压 1.8 V；主题 嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁。 示例 lyqs94：重试 7 轮，掩码 0xFEE8，温度 48 °C，电流 69 mA。
+复核 lyqs94：阈值 94 %、样本 17 份、重试 6 次、偏移 0x89DB、掩码 0x8422。示例 lyqs94：步长 49 KB；偏移 0xC138；电流 798 mA；频率 614 kHz；校验 0x53A1；电压 1.8 V；主题嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门禁。示例 lyqs94：重试 7 轮，掩码 0xFEE8，温度 48 °C，电流 69 mA。
 
 ## 适用范围与核验口径（pwzsae）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 lyqs94：总线 ADC；阈值 60 %；掩码 0x57D9；时钟 189 MHz；样本 58 份。 示例 lyqs94：掩码 0x88C3、超时 414 ms、样本 108 组、电压 2.3 V、步长 4 KB、校验 0x7F50。 跟踪 lyqs94：样本 82 组；偏移 0xC138；接口 CAN；重试 6 轮。
+核对 lyqs94：总线 ADC；阈值 60 %；掩码 0x57D9；时钟 189 MHz；样本 58 份。示例 lyqs94：掩码 0x88C3、超时 414 ms、样本 108 组、电压 2.3 V、步长 4 KB、校验 0x7F50。跟踪 lyqs94：样本 82 组；偏移 0xC138；接口 CAN；重试 6 轮。
 
 ## 核心要点（8 条）（pwzsae）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ci_junit_gate` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-110） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-110） |
 
-复核 lyqs94：步长 23 KB，阈值 73 %，超时 171 ms，电流 385 mA，接口 CAN。 口径 lyqs94：偏移 0x5E1E；接口 GPIO；电流 324 mA；阈值 84 %。 归档 lyqs94：频率 35 kHz、温度 67 °C、偏移 0x9C24、校验 0x43CD、超时 500 ms、电压 2.6 V。
+复核 lyqs94：步长 23 KB，阈值 73 %，超时 171 ms，电流 385 mA，接口 CAN。口径 lyqs94：偏移 0x5E1E；接口 GPIO；电流 324 mA；阈值 84 %。归档 lyqs94：频率 35 kHz、温度 67 °C、偏移 0x9C24、校验 0x43CD、超时 500 ms、电压 2.6 V。
 
 ```c
 #include <stdint.h>
@@ -96,7 +95,7 @@ python3 scripts/ci_gate.py --min-tests 29 --diff-coverage 0.81 --report reports/
 
 ## 可核验事实清单（10 条）（pwzsae）
 
-- **事实 1：** 记录 D06-new-110：CI JUnit 与变更行覆盖率门禁 使用 Unity + CMock / pytest-embedded / Renode，主命令 `renode --execute tests/hil.resc`（0x08EA / 65 ms / 3.5 V / UART / E0171 / 核验日期：2026-12-17）（D06-new-110）
+- **事实 1：** 记录 D06-new-110：CI JUnit 与变更行覆盖率门禁使用 Unity + CMock / pytest-embedded / Renode，主命令 `renode --execute tests/hil.resc`（0x08EA / 65 ms / 3.5 V / UART / E0171 / 核验日期：2026-12-17）（D06-new-110）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「CI JUnit 与变更行覆盖率门禁」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0AA1 / 78 ms / 1.8 V / CAN / E0174 / 核验日期：2026-12-17）（D06-new-110）
 - **事实 3：** 失败模式：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x0E40 / 91 ms / 1.9 V / UART / E0177 / 核验日期：2026-12-17）（D06-new-110）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0A43 / 104 ms / 2.0 V / I2C / E0180 / 核验日期：2026-12-17）（D06-new-110）
@@ -144,27 +143,30 @@ python3 scripts/ci_gate.py --min-tests 29 --diff-coverage 0.81 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C06F / 112 MHz / 121 ms / 3.1 V / 93% / 175 KB / R06-D06 / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C06F / 112 MHz / 121 ms / 3.1 V / 93% / 175 KB / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pwzsae）
 
-归档 lyqs94：电压 2.1 V、偏移 0xC138、掩码 0x57D9、样本 92 组。 对照 lyqs94：样本 59 份、重试 8 轮、温度 38 °C、掩码 0x5CC7、电流 213 mA。 示例 lyqs94：校验 0xBBB5，功率 575 mW，重试 2 次，超时 90 ms；命令 renode --execute tests/hil.resc。
+归档 lyqs94：电压 2.1 V、偏移 0xC138、掩码 0x57D9、样本 92 组。对照 lyqs94：样本 59 份、重试 8 轮、温度 38 °C、掩码 0x5CC7、电流 213 mA。示例 lyqs94：校验 0xBBB5，功率 575 mW，重试 2 次，超时 90 ms；命令 renode --execute tests/hil.resc。
 
-对照 lyqs94：阈值 92 %；步长 57 B；偏移 0x9C24；电压 2.2 V；掩码 0x8422。 归档 lyqs94：功率 827 mW；步长 53 KB；超时 129 ms；温度 93 °C；电流 582 mA；掩码 0xDD3A。 样例 lyqs94：总线 GPIO；频率 738 kHz；样本 118 份；偏移 0x89DB；掩码 0x8422；温度 85 °C。
+对照 lyqs94：阈值 92 %；步长 57 B；偏移 0x9C24；电压 2.2 V；掩码 0x8422。归档 lyqs94：功率 827 mW；步长 53 KB；超时 129 ms；温度 93 °C；电流 582 mA；掩码 0xDD3A。样例 lyqs94：总线 GPIO；频率 738 kHz；样本 118 份；偏移 0x89DB；掩码 0x8422；温度 85 °C。
 
-归档 lyqs94：掩码 0x88C3，偏移 0xC138，步长 21 KB，样本 13 份，温度 39 °C，阈值 59 %。 复核 lyqs94：步长 21 B；功率 182 mW；温度 17 °C；电流 287 mA。 基线 lyqs94：样本 26 份，温度 22 °C，接口 CAN，掩码 0x5CC7，时钟 36 MHz，步长 38 B。 记录 lyqs94：电压 2.8 V，偏移 0xC138，接口 CAN，总线 I2C，时钟 193 MHz。 基线 lyqs94：时钟 142 MHz，电压 2.3 V，偏移 0x9C24，超时 305 ms，温度 59 °C。
+归档 lyqs94：掩码 0x88C3，偏移 0xC138，步长 21 KB，样本 13 份，温度 39 °C，阈值 59 %。复核 lyqs94：步长 21 B；功率 182 mW；温度 17 °C；电流 287 mA。基线 lyqs94：样本 26 份，温度 22 °C，接口 CAN，掩码 0x5CC7，时钟 36 MHz，步长 38 B。记录 lyqs94：电压 2.8 V，偏移 0xC138，接口 CAN，总线 I2C，时钟 193 MHz。基线 lyqs94：时钟 142 MHz，电压 2.3 V，偏移 0x9C24，超时 305 ms，温度 59 °C。
 
 ## 关联阅读（pwzsae）
 
-- R06 原位补强原页：[r01-deepen-003-testing-checklist-driver.md](r01-deepen-003-testing-checklist-driver.md)
-- 同模块 R06 关联页（D06-new-037）：[r06-037-d06-boundary-baud-extreme.md](r06-037-d06-boundary-baud-extreme.md)
+- 同模块关联页（D06-new-037）：[r06-037-d06-boundary-baud-extreme.md](r06-037-d06-boundary-baud-extreme.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pwzsae）
 
-口径 lyqs94：样本 64 份，频率 100 kHz，阈值 70 %，重试 8 轮，功率 264 mW，时钟 19 MHz。 复核 lyqs94：阈值 75 %，偏移 0xC138，功率 783 mW，样本 29 份，电流 586 mA。 配置 lyqs94：步长 42 KB；样本 64 组；频率 372 kHz；超时 325 ms；温度 43 °C；重试 3 次。 样例 lyqs94：阈值 58 %、步长 7 KB、时钟 163 MHz、温度 20 °C。 提醒 lyqs94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门」记录不符以官方最新页面为准。 核对 lyqs94：记录 D06-new-110 的主题为「嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
+口径 lyqs94：样本 64 份，频率 100 kHz，阈值 70 %，重试 8 轮，功率 264 mW，时钟 19 MHz。复核 lyqs94：阈值 75 %，偏移 0xC138，功率 783 mW，样本 29 份，电流 586 mA。配置 lyqs94：步长 42 KB；样本 64 组；频率 372 kHz；超时 325 ms；温度 43 °C；重试 3 次。样例 lyqs94：阈值 58 %、步长 7 KB、时钟 163 MHz、温度 20 °C。提醒 lyqs94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门」记录不符以官方最新页面为准。核对 lyqs94：记录 D06-new-110 的主题为「嵌入式 HAL mock、HIL 与协议测试：CI JUnit 与变更行覆盖率门」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试：优先级天花板的寄存器位域、DMA/定时器、RTO](./r06-109-d06-embedded-priority-ceiling.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·环形缓冲区的 AI 生成测试审查与失败修复——mock-过度](./r06-deepen-001-d06-unit-ring-buffer.md)

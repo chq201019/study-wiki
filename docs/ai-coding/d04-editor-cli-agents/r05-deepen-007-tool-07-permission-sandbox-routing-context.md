@@ -1,12 +1,10 @@
 ---
 title: "深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志"
-description: "模型路由、上下文窗口与长日志：围绕「权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知」补充 BLE GATT/GAP 连接与通知 失败回退、跨工具同任务差异与团队策略审计（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "深化", "r05-独立深化", "工具事实卡", "ble-gatt", "topic/ble"]
+description: "模型路由、上下文窗口与长日志：围绕「权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知」补充 BLE GATT/GAP 连接与通知失败回退、跨工具同任务差异与团队策略审计（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d04-editor-cli-agents/r05-007-tool-07-permission-sandbox.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF NimBLE GATT 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志
+# 权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志
 
-「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」不假设读者已记住手册细节，因此把对象「Cursor（BLE GATT/GAP 连接与通知 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-007）。 本页按 模型路由、上下文窗口与长日志 组织：验收命令为 `Ctrl+K 内联编辑`，通过标准为「核验 Cursor 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。
+「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」不假设读者已记住手册细节，因此把对象「Cursor（BLE GATT/GAP 连接与通知场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-007）。本页按模型路由、上下文窗口与长日志组织：验收命令为 `Ctrl+K 内联编辑`，通过标准为「核验 Cursor 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。
 
 ## 本页信息卡：深化：权限审批与网络沙箱手册…（D04-deepen-007）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Cursor（BLE GATT/GAP 连接与通知 场景） · 记录 D04-deepen-007 |
-| 主题焦点 | 模型路由、上下文窗口与长日志：围绕「权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知」补充 BLE GATT/GAP 连接与通知 失败回退、跨工具同任务差异与团队策略审计 · 记录 D04-deepen-007 |
+| 页面对象 | Cursor（BLE GATT/GAP 连接与通知场景） · 记录 D04-deepen-007 |
+| 主题焦点 | 模型路由、上下文窗口与长日志：围绕「权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知」补充 BLE GATT/GAP 连接与通知失败回退、跨工具同任务差异与团队策略审计 · 记录 D04-deepen-007 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D04-deepen-007 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D04-deepen-007 |
 | 主验证命令 | `Ctrl+K 内联编辑` · 记录 D04-deepen-007 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；内置模型含 OpenAI、Anthropic、Google 等系列及自定义 API key；支持 CLI（cursor-agent）与后台…（D04-deepen-007）
 - **事实 7：** 命令示例：`Ctrl+K 内联编辑；Ctrl+L 打开 Chat；Ctrl+I 打开 Composer/Agent；Cursor CLI 用 cursor-agent "任务" 或…`（D04-deepen-007）
 - **事实 8：** 权限与沙箱：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore 与 Rules 限制范围。（D04-deepen-007）
-- **事实 9：** 补充能力与网络调试映射：Rules 分 Project Rules（.cursor/rules/*.mdc）、User Rules 与 Team Rules；支持 MCP、预算上限与团队用量看板。；本页角度 模型路由、上下文窗口与长日志，场景 BLE GATT/GAP 连接与通知（D04-deepen-007）
+- **事实 9：** 补充能力与网络调试映射：Rules 分 Project Rules（.cursor/rules/*.mdc）、User Rules 与 Team Rules；支持 MCP、预算上限与团队用量看板。；本页角度模型路由、上下文窗口与长日志，场景 BLE GATT/GAP 连接与通知（D04-deepen-007）
 - **事实 10：** 官方来源：Cursor 文档 https://docs.cursor.com/；核验日期 2026-12-16（D04-deepen-007）
 
 ## 场景拆解与工程边界：深化：权限审批与网络沙箱手册…（D04-deepen-007）
 
-「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由…」是 D04-deepen-007 的核心记录：对象 Cursor（BLE GATT/GAP 连接与通知 场景），方法 模型路由、上下文窗口与长日志，所有数值均标注来源/测试条件，种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。（记录 S4728-7175/1） 若日志或抓包与预期不符，先复核 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 与版本信息，再调整假设（D04-deepen-007）。（记录 S4728-7175/2）
+「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由…」是 D04-deepen-007 的核心记录：对象 Cursor（BLE GATT/GAP 连接与通知场景），方法模型路由、上下文窗口与长日志，所有数值均标注来源/测试条件，种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。（记录 S4728-7175/1） 若日志或抓包与预期不符，先复核 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 与版本信息，再调整假设（D04-deepen-007）。（记录 S4728-7175/2）
 
-复核 D04-deepen-007 时逐字确认：典型故障现象：notify 不触发或丢包（S4728-7175）。 对 D04-deepen-007 的验收而言，日志样例：W (15320) bt: supervision timeout, reason=0x08；核对通过后登记 S4728-7175。 本页证据要求写明：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore 与…，并据此记录 S4728-7175。
+复核 D04-deepen-007 时逐字确认：典型故障现象：notify 不触发或丢包（S4728-7175）。对 D04-deepen-007 的验收而言，日志样例：W (15320) bt: supervision timeout, reason=0x08；核对通过后登记 S4728-7175。本页证据要求写明：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore 与…，并据此记录 S4728-7175。
 
-面向 BLE GATT/GAP 连接与通知 的交叉验证：Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…，与 S4728-7175 对应的日志/抓包时间窗一并归档（D04-deepen-007）。 另一条可核验信息：把工具默认权限当最小授权，未审查外发与记录；它决定 BLE GATT/GAP 连接与通知 的排错顺序与回退点（D04-deepen-007 / S4728-7175）。 本页 S4728-7175 复算样例：0x7CF8（CRC16）、56 B 载荷、-93 dBm、8 s、848/528 token、USD 0.000888，记录于 D04-deepen-007。
+面向 BLE GATT/GAP 连接与通知的交叉验证：Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…，与 S4728-7175 对应的日志/抓包时间窗一并归档（D04-deepen-007）。另一条可核验信息：把工具默认权限当最小授权，未审查外发与记录；它决定 BLE GATT/GAP 连接与通知的排错顺序与回退点（D04-deepen-007 / S4728-7175）。本页 S4728-7175 复算样例：0x7CF8（CRC16）、56 B 载荷、-93 dBm、8 s、848/528 token、USD 0.000888，记录于 D04-deepen-007。
 
 关键参数包括 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，寄存器/协议字段涉及 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…；任何示例值都写成可复算条件而非“实测”口吻（补充：见「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」）。（记录 S4728-7175/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S4728-7175/4）
 
-本页证据要求写明：规则文件/配置与当前版本字段一致，并据此记录 S4728-7175。 执行 模型路由、上下文窗口与长日志 时注意：抓包/日志输出脱敏且不含 token 或密码；最终由 D04-deepen-007 的清单核验（S4728-7175）。 围绕 D04-deepen-007，按最小权限配置规则/沙箱并测试越界；该条对应记录编号 S4728-7175。 编号 S4728-7175（D04-deepen-007）的算例条件：CRC16=0x7CF8，帧长 56 B，信号 -93 dBm，重试退避 8 s，预算 848+528 token（USD 0.000888）。
+本页证据要求写明：规则文件/配置与当前版本字段一致，并据此记录 S4728-7175。执行模型路由、上下文窗口与长日志时注意：抓包/日志输出脱敏且不含 token 或密码；最终由 D04-deepen-007 的清单核验（S4728-7175）。围绕 D04-deepen-007，按最小权限配置规则/沙箱并测试越界；该条对应记录编号 S4728-7175。编号 S4728-7175（D04-deepen-007）的算例条件：CRC16=0x7CF8，帧长 56 B，信号 -93 dBm，重试退避 8 s，预算 848+528 token（USD 0.000888）。
 
-本页 D04-deepen-007 的讨论边界限定在 Cursor（BLE GATT/GAP 连接与通知 场景）：不做无关 refactor，只围绕 模型路由、上下文窗口与长日志 收集可验证证据，种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。（记录 S4728-7175/5） 对 D04-deepen-007 的预算口径（S4728-7175）：输入 848 token、输出 528 token、折算 USD 0.000888；伴随 0x7CF8/56 B/-93 dBm/8 s 的复算参数。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」）。（记录 S4728-7175/6）
+本页 D04-deepen-007 的讨论边界限定在 Cursor（BLE GATT/GAP 连接与通知场景）：不做无关 refactor，只围绕模型路由、上下文窗口与长日志收集可验证证据，种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。（记录 S4728-7175/5） 对 D04-deepen-007 的预算口径（S4728-7175）：输入 848 token、输出 528 token、折算 USD 0.000888；伴随 0x7CF8/56 B/-93 dBm/8 s 的复算参数。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」）。（记录 S4728-7175/6）
 
-复核 D04-deepen-007 时逐字确认：工具身份：Cursor 属于AI 编辑器（VS Code 分支），厂商 Cursor / Anysphere，适用版本 2026-12 当前稳定版（D04-deepen-007）（S4728-7175）。 针对 模型路由、上下文窗口与长日志 的落地：许可事实：编辑器客户端为专有商业软件；基于 VS Code 开源生态并遵守其许可证与扩展市场条款。（D04-deepen-007）；把 D04-deepen-007 的判定结果写入 S4728-7175。 对 D04-deepen-007 的验收而言，上下文限制：上下文来自代码库索引、打开文件、@ 引用与 Rules；Agent 对话上下文受模型窗口限制，长任务触发自动摘要。（D04-deepen-007）；核对通过后登记 S4728-7175。
+复核 D04-deepen-007 时逐字确认：工具身份：Cursor 属于AI 编辑器（VS Code 分支），厂商 Cursor / Anysphere，适用版本 2026-12 当前稳定版（D04-deepen-007）（S4728-7175）。针对模型路由、上下文窗口与长日志的落地：许可事实：编辑器客户端为专有商业软件；基于 VS Code 开源生态并遵守其许可证与扩展市场条款。（D04-deepen-007）；把 D04-deepen-007 的判定结果写入 S4728-7175。对 D04-deepen-007 的验收而言，上下文限制：上下文来自代码库索引、打开文件、@ 引用与 Rules；Agent 对话上下文受模型窗口限制，长任务触发自动摘要。（D04-deepen-007）；核对通过后登记 S4728-7175。
 
 ## 落地步骤要点（8 条）（D04-deepen-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `Ctrl+K 内联编辑` 的退出码/摘要，再决定是否修改配置或代码。 记录 D04-deepen-007：对象 Cursor（BLE GATT/GAP 连接与通知 场景），方法 模型路由、上下文窗口与长日志，验收命令 `Ctrl+K 内联编辑`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Cursor 文档，噪声日志先裁剪并保留行号。 本页输入标识 tool-07-permission-sandbox-routing-context，来源锚点 Cursor 文档，算例/预算 种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。
-3. **事实参数与口径。** 参数与寄存器以 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 为准，写清单位、位宽与条件（如 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节）；涉及写 1 清除/只读位需回读确认。 核验口径 D04-deepen-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `Ctrl+K 内联编辑` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D04-deepen-007：先执行 `Ctrl+K 内联编辑` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D04-deepen-007）：核验 Cursor 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D04-deepen-007）：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore…；次级风险 Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888） 记录。 边界记录（D04-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `Ctrl+K 内联编辑` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D04-deepen-007）：下次重跑 `Ctrl+K 内联编辑`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `Ctrl+K 内联编辑` 的退出码/摘要，再决定是否修改配置或代码。记录 D04-deepen-007：对象 Cursor（BLE GATT/GAP 连接与通知场景），方法模型路由、上下文窗口与长日志，验收命令 `Ctrl+K 内联编辑`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Cursor 文档，噪声日志先裁剪并保留行号。本页输入标识 tool-07-permission-sandbox-routing-context，来源锚点 Cursor 文档，算例/预算种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888）。
+3. **事实参数与口径。** 参数与寄存器以 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 为准，写清单位、位宽与条件（如 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节）；涉及写 1 清除/只读位需回读确认。核验口径 D04-deepen-007：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `Ctrl+K 内联编辑` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D04-deepen-007：先执行 `Ctrl+K 内联编辑` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D04-deepen-007）：核验 Cursor 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D04-deepen-007）：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore…；次级风险 Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888） 记录。边界记录（D04-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `Ctrl+K 内联编辑` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D04-deepen-007）：下次重跑 `Ctrl+K 内联编辑`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D04-deepen-007）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 模型路由、上下文窗口与长日志 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-007）（补充：见「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」）。
+以下命令按 BLE GATT/GAP 连接与通知与模型路由、上下文窗口与长日志的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-007）（补充：见「深化：权限审批与网络沙箱手册：Cursor × BLE GATT/GAP 连接与通知——模型路由、上下文窗口与长日志」）。
 
 ```bash
 Ctrl+K 内联编辑
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D04-deepen-007）
 
-- **误区 1：** 把「Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-007）。 纠正：Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…（记录 D04-deepen-007）。
-- **误区 2：** 未核对版本与来源就引用参数：Cursor 文档 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D04-deepen-007）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D04-deepen-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队…，必须保留失败输出与 diff（D04-deepen-007）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888） 仅作口径说明，上板需仪器与环境记录（D04-deepen-007）。 纠正：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore 与…（记录 D04-deepen-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-007）。 纠正：Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…（记录 D04-deepen-007）。
+- **误区 1：** 把「Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-007）。纠正：Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…（记录 D04-deepen-007）。
+- **误区 2：** 未核对版本与来源就引用参数：Cursor 文档的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D04-deepen-007）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D04-deepen-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队…，必须保留失败输出与 diff（D04-deepen-007）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4728 示例：帧长 56 B、CRC16=0x7CF8、RSSI -93 dBm、退避 8 s、输入约 848 token/输出约 528 token（示例单价折算 USD 0.000888） 仅作口径说明，上板需仪器与环境记录（D04-deepen-007）。纠正：Agent 默认对命令与文件修改请求批准，可配置自动运行白名单/黑名单与受保护文件；支持 .cursorignore 与…（记录 D04-deepen-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-007）。纠正：Privacy Mode 开启时承诺代码不用于训练并短期留存后删除；团队/企业版有零数据保留与审计控制…（记录 D04-deepen-007）。
 
 ## 核对清单（D04-deepen-007）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-deepen-007）
 - [ ] 团队席位/预算/退出迁移有记录（D04-deepen-007）
 - [ ] 已保存 `Ctrl+K 内联编辑` 的原始输出、退出码与版本/日期（2026-12-16）（D04-deepen-007）
-- [ ] 已核对 Cursor 文档 的适用版本/章节并标注来源（D04-deepen-007）
+- [ ] 已核对 Cursor 文档的适用版本/章节并标注来源（D04-deepen-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-deepen-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-deepen-007）
 
 ## 相关条目（D04-deepen-007）
 
-- R05 基础页：[r05-007-tool-07-permission-sandbox.md](r05-007-tool-07-permission-sandbox.md)
+- 基础页：[r05-007-tool-07-permission-sandbox.md](r05-007-tool-07-permission-sandbox.md)
 - 同模块关联：[r05-deepen-013-tool-13-noninteractive-multifile-weaknet-stress.md](r05-deepen-013-tool-13-noninteractive-multifile-weaknet-stress.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D04-deepen-007）
 
-以下来源用于「深化：权限审批与网络沙箱手册：Cursor × BLE GATT…」R05 口径核对（记录 D04-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：权限审批与网络沙箱手册：Cursor × BLE GATT…」 口径核对（记录 D04-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-007）
 - Cursor 定价：[https://cursor.com/pricing](https://cursor.com/pricing)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-007）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-007）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-007）
+
+---
+
+**上一篇**：[GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外](./r05-deepen-006-tool-06-config-rule-mcp-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Windsurf 配置实录：非交互批量与多文件补丁（CoAP/Thread）——团队席位、](./r05-deepen-008-tool-08-noninteractive-multifile-team-seat.md)

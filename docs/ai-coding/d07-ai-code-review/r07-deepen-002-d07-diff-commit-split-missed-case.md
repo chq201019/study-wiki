@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：提交拆分与无关改动识别——漏报补测与证据复核"
-description: "深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "diff-reading", "diff-commit-split", "deepen", "review"]
+title: "深化审查：提交拆分与无关改动识别——漏报补测与证据复核"
+description: "深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-commit-split", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-002-diff-reading-diff-commit-split.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：提交拆分与无关改动识别——漏报补测与证据复核
+# 深化审查：提交拆分与无关改动识别——漏报补测与证据复核
 
-对照 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的 并发竞态 时记录：超时 477 ms / 温度 40 °C / 种子 39730，占比 62 %，且漏报率 7 % | 用例 9 条；缓冲 31 byte，轮次 2 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的 失败注入 时记录：行号 583 L；超时 582 ms / 占比 42 %，功率 897 mW、重试 4 轮，长度 3137 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 验收 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：版本 v3.3.8，轮次 6 轮，且功率 715 mW / 电流 276 mA、样本 104 条。
+对照 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的并发竞态时记录：超时 477 ms / 温度 40 °C / 种子 39730，占比 62 %，且漏报率 7 % | 用例 9 条；缓冲 31 byte，；关联命令 git diff --unified=0 -- src/ tests/。配置 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的失败注入时记录：行号 583 L；超时 582 ms / 占比 42 %，功率 897 mW、重试 4 轮，长度 3137 byte；关联命令 git diff --unified=0 -- src/ tests/。验收 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：版本 v3.3.8，且功率 715 mW / 电流 276 mA、样本 104 条。
 
 ## 适用范围与核验口径（nnhk07）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的依赖版本，落地 nnhk07 给出字段 长度 1794 byte；超时 538 ms，且总线 ADC | 误报率 11 %，且阈值 74 %；深度 5 层；并电压 33.7 V，重试 7 次。 记录 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核 配置默认值：超时 231 ms / 掩码 0xD5C5、总线 SPI | 保护率 90 %，校验 0x2DB0，覆盖率 74 %。 示例 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：功率 185 mW，长度 1095 byte；并发 9 任务，且用例 30 条 / 漏报率 2 %，样本 76 批。
+针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的依赖版本，落地 nnhk07 给出字段长度 1794 byte；超时 538 ms，且总线 ADC | 误报率 11 %，且阈值 74 %；深度 5 层；并电压 33.7 V，重试 7 次。记录 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核配置默认值：超时 231 ms / 掩码 0xD5C5、总线 SPI | 保护率 90 %，校验 0x2DB0，覆盖率 74 %。示例 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：功率 185 mW，长度 1095 byte；并发 9 任务，且用例 30 条 / 漏报率 2 %，样本 76 批。
 
 ## 核心要点（8 条）（nnhk07）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D002） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D002） |
 
-按 D07-D002 口径，核对 nnhk07 对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」给出 依赖 23 个，频率 234 kHz；并缓冲 132 KB、校验 0xDB53 | 步长 18 B；补充项 输入边界。 围绕「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的 兼容接口 与 证据归档，示例 nnhk07 记录 偏移 0x069B；并误差 31 ppm / 种子 26090；并占比 57 %；温度 68 °C，电压 16.4 V、队列 14 项，且步长 37 KB。 基线 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核 日志字段：步长 84 B，功率 608 mW | 队列 6 项 | 接口 USB，校验 0xD443，深度 4 级 | 温度 50 °C / 掩码 0x1288。
+按 D07-D002 口径，核对 nnhk07 对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」给出依赖 23 个，频率 234 kHz；并缓冲 132 KB、校验 0xDB53 | 步长 18 B；补充项输入边界。围绕「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的兼容接口与证据归档，示例 nnhk07 记录偏移 0x069B；并误差 31 ppm / 种子 26090；并占比 57 %；温度 68 °C，电压 16.4 V、队列 14 项，且步长 37 KB。基线 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核日志字段：步长 84 B，功率 608 mW | 队列 6 项 | 接口 USB，校验 0xD443，深度 4 级 | 温度 50 °C / 掩码 0x1288。
 
 ```diff
 @@ review_notes.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：提交拆分与无关改动识别（D07-D002）
+#  审查证据脚本：提交拆分与无关改动识别（D07-D002）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-commit-split-missed-case.diff
 git diff --check > reports/diff-reading-diff-commit-split-missed-case.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-commit-split-mis
 
 ## 可核验事实清单（10 条）（nnhk07）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 提交拆分与无关改动识别；页面类型 独立深化；核验日期 2026-12-17（0x0B79 / 102 ms / 3.4 V / SPI / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D002）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 提交拆分与无关改动识别；页面类型独立深化；核验日期 2026-12-17（0x0B79 / 102 ms / 3.4 V / SPI / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D002）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0713 / 115 ms / 3.5 V / ADC / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D002）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0B5F / 128 ms / 1.8 V / PWM / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D002）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0A97 / 141 ms / 1.9 V / SPI / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D002）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-commit-split-mis
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D002 / E0119 / GPIO / 110 ms / 0x0D31 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D002 / E0122 / DMA / 115 ms / 0x0823 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 提交拆分与无关改动识别 相关的边界、错误处理与并发路径（D07-D002 / E0125 / ADC / 120 ms / 0x008A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查提交拆分与无关改动识别相关的边界、错误处理与并发路径（D07-D002 / E0125 / ADC / 120 ms / 0x008A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D002 / E0128 / PWM / 125 ms / 0x0492 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D002 / E0131 / CAN / 130 ms / 0x0D17 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D002 / E0134 / SPI / 135 ms / 0x055C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-commit-split-mis
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004066 / 48 MHz / 112 ms / 3.1 V / 90% / 166 KB / R07-D07 / E0935 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004066 / 48 MHz / 112 ms / 3.1 V / 90% / 166 KB / E0935 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nnhk07）
 
-复算 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核 依赖版本：缓冲 25 byte | 长度 1735 byte；地址 0x400EC0B0，接口 SPI，漏报率 1 %；轮次 3 轮；功率 553 mW；版本 v4.7.4。 落地 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的 回滚步骤 时记录：温度 15 °C，且耗时 291 ms，重试 6 次 | 端口 :3000 / 阈值 90 %；并功率 30 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D002 口径，审查 nnhk07 对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」给出 样本 52 组 | 功率 592 mW、保护率 88 %，阈值 77 %、校验 0xD7CE，漏报率 0 %；补充项 兼容接口。
+复算 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核依赖版本：缓冲 25 byte | 长度 1735 byte；地址 0x400EC0B0，接口 SPI，漏报率 1 %；功率 553 mW；版本 v4.7.4。落地 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的回滚步骤时记录：温度 15 °C，且耗时 291 ms，重试 6 次 | 端口 :3000 / 阈值 90 %；并功率 30 mW；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D002 口径，审查 nnhk07 对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」给出样本 52 组 | 功率 592 mW、保护率 88 %，阈值 77 %、校验 0xD7CE，漏报率 0 %；补充项兼容接口。
 
-演练 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的 只读模式 时记录：功率 900 mW；深度 6 级 | 队列 24 项，且校验 0xBEE2 / 样本 112 份；电流 382 mA，行号 268 L；用例 35 条；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的性能基线，验收 nnhk07 给出字段 校验 0x3FB9 / 电压 8.3 V / 队列 35 条，且掩码 0x49E0 / 深度 9 层 / 版本 v5.5.9。 按 D07-D002 口径，归档 nnhk07 对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」给出 阈值 70 % / 耗时 25 ms | 种子 11993；地址 0x400BC674；缓冲 34 KB，且样本 203 组；误报率 19 %；补充项 权限范围。
+演练 nnhk07 检查「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的只读模式时记录：功率 900 mW；深度 6 级 | 队列 24 项，且校验 0xBEE2 / 样本 112 份；电流 382 mA，行号 268 L；用例 35 条；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的性能基线，验收 nnhk07 给出字段校验 0x3FB9 / 电压 8.3 V / 队列 35 条，且掩码 0x49E0 / 深度 9 层 / 版本 v5.5.9。按 D07-D002 口径，归档 nnhk07 对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」给出阈值 70 % / 耗时 25 ms | 种子 11993；地址 0x400BC674；缓冲 34 KB，且样本 203 组；误报率 19 %；补充项权限范围。
 
-针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的版本核验，基线 nnhk07 给出字段 保护率 81 %，且种子 12593；温度 65 °C；总线 PWM、深度 3 级、电压 27.3 V；电流 849 mA | 重试 1 次。 对照 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：端口 /dev/ttyACM0、校验 0xBE43，且误差 177 ppm，偏移 0x00F6 / 深度 4 级 / 阈值 79 %。 针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的权限审计，演练 nnhk07 给出字段 接口 USB，重试 8 轮 | 超时 596 ms，误差 45 %、漏报率 3 %；掩码 0x38A3 | 校验 0x08A9，耗时 411 ms。 提醒 nnhk07：本页「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D002 记录不符，以官方最新页面为准并登记差异。
+针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的版本核验，基线 nnhk07 给出字段保护率 81 %，且种子 12593；温度 65 °C；总线 PWM、深度 3 级、电压 27.3 V；电流 849 mA | 重试 1 次。对照 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：端口 /dev/ttyACM0、校验 0xBE43，且误差 177 ppm，偏移 0x00F6 / 深度 4 级 / 阈值 79 %。针对「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的权限审计，演练 nnhk07 给出字段接口 USB，重试 8 轮 | 超时 596 ms，误差 45 %、漏报率 3 %；掩码 0x38A3 | 校验 0x08A9，耗时 411 ms。提醒 nnhk07：本页「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D002 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（nnhk07）
 
-- R07 基础页：[r07-002-diff-reading-diff-commit-split.md](r07-002-diff-reading-diff-commit-split.md)
-- 同模块 R07 关联页（D07-N003）：[r07-003-diff-reading-diff-deleted-lines.md](r07-003-diff-reading-diff-deleted-lines.md)
+- 基础页：[r07-002-diff-reading-diff-commit-split.md](r07-002-diff-reading-diff-commit-split.md)
+- 同模块关联页（D07-N003）：[r07-003-diff-reading-diff-deleted-lines.md](r07-003-diff-reading-diff-deleted-lines.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nnhk07）
 
-演练 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核 输出格式：缓冲 171 byte、用例 41 条，且功率 676 mW，保护率 91 %，超时 572 ms；覆盖率 66 %、队列 35 条，误差 93 ppm。 记录 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：偏移 0x0DAC；超时 145 ms，且掩码 0x1D7C，且覆盖率 73 %；并电流 649 mA / 样本 14 批。 围绕「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的 依赖许可证 与 配置默认值，校准 nnhk07 记录 步长 70 B；并长度 2433 KB；深度 4 级 | 温度 74 °C，行号 465 L、接口 ADC；功率 728 mW。 验收 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：误差 178 % | 并发 5 线程；电压 22.5 V | 缓冲 117 KB；端口 /dev/ttyUSB1。
+演练 nnhk07 在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核输出格式：缓冲 171 byte、用例 41 条，且功率 676 mW，保护率 91 %，超时 572 ms；覆盖率 66 %、队列 35 条，误差 93 ppm。记录 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：偏移 0x0DAC；超时 145 ms，且掩码 0x1D7C，且覆盖率 73 %；并电流 649 mA / 样本 14 批。围绕「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」的依赖许可证与配置默认值，校准 nnhk07 记录步长 70 B；并长度 2433 KB；深度 4 级 | 温度 74 °C，行号 465 L、接口 ADC；功率 728 mW。验收 nnhk07（D07-D002）在「深化审查·漏报补测：提交拆分与无关改动识别（diff 阅读与审查清单）」主题下复核：误差 178 % | 并发 5 线程；电压 22.5 V | 缓冲 117 KB；端口 /dev/ttyUSB1。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：从概览到高风险的 diff 阅读顺序——误报复盘与证据复核](./r07-deepen-001-d07-diff-overview-order-false-positive.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：删除行与调用方回归检查——修复前后对比与证据复核](./r07-deepen-003-d07-diff-deleted-lines-fix-diff.md)

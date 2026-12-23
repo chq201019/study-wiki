@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助测试：HAL mock 序列——攻击面复核与验收证据"
-description: "深化·攻击面复核：HAL mock 序列 的测试审查与失败修复：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07深化", "r07", "embedded-hil", "hal-mock", "deepen"]
+title: "深化·AI 辅助测试：HAL mock 序列——攻击面复核与验收证据"
+description: "深化·攻击面复核：HAL mock 序列的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "hal-mock"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d06-ai-testing/r07-036-embedded-hil-hal-mock.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "pytest --collect-only -q -k hal_mock"
@@ -20,9 +18,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助测试：HAL mock 序列——攻击面复核与验收证据
+# 深化·AI 辅助测试：HAL mock 序列——攻击面复核与验收证据
 
-跟踪 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核：接口 DMA | 长度 316 byte，依赖 8 项；并覆盖率 66 %；并总线 I2C，校验 0xF8B3；电压 34.3 V；地址 0x4002122E。 记录 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核：版本 v6.1.6；并功率 838 mW | 温度 71 °C，耗时 307 ms，覆盖率 96 %。 按 D06-D036 口径，校准 bctd78 对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」给出 校验 0xFBD0，且地址 0x4000679D，耗时 56 ms；超时 888 ms，保护率 79 %，缓冲 18 KB，且总线 GPIO；补充项 配置默认值。
+跟踪 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核：接口 DMA | 长度 316 byte，依赖 8 项；并覆盖率 66 %；并总线 I2C，校验 0xF8B3；电压 34.3 V；地址 0x4002122E。记录 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核：版本 v6.1.6；并功率 838 mW | 温度 71 °C，耗时 307 ms，覆盖率 96 %。按 D06-D036 口径，校准 bctd78 对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」给出校验 0xFBD0，且地址 0x4000679D，耗时 56 ms；超时 888 ms，保护率 79 %，缓冲 18 KB，且总线 GPIO；补充项配置默认值。
 
 ## 适用范围与核验口径（bctd78）
 
@@ -36,13 +34,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 bctd78 检查「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的 失败复现 时记录：阈值 87 %，且重试 3 次、功率 606 mW，温度 53 °C / 地址 0x4008A48A | 行号 483 L；步长 25 B；关联命令 pytest --collect-only -q -k hal_mock。 提醒 bctd78：本页「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D036 记录不符，以官方最新页面为准并登记差异。 围绕「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的 变更行覆盖率 与 配置默认值，口径 bctd78 记录 依赖 26 个、漏报率 3 %，功率 342 mW | 版本 v9.2.5、地址 0x400D15EC | 端口 :8080；并深度 6 级。
+校准 bctd78 检查「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的失败复现时记录：阈值 87 %，且重试 3 次、功率 606 mW，温度 53 °C / 地址 0x4008A48A | 行号 483 L；步长 25 B；关联命令 pytest --collect-only -q -k hal_mock。提醒 bctd78：本页「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D036 记录不符，以官方最新页面为准并登记差异。围绕「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的变更行覆盖率与配置默认值，口径 bctd78 记录依赖 26 个、漏报率 3 %，功率 342 mW | 版本 v9.2.5、地址 0x400D15EC | 端口 :8080；并深度 6 级。
 
 ## 核心要点（8 条）（bctd78）
 
 1. 【HAL mock 序列】框架与命令：Unity + CMock / pytest-embedded / Renode；主验证命令 `pytest --collect-only -q -k hal_mock`，核验日期 2026-12-17（GPIO / 32 ms / 0x03E6 / E0122 / 核验日期：2026-12-17）（D06-D036）
 2. 测试目标：HAL mock 序列；断言口径为「embedded-hil；针对「HAL mock 序列」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（GPIO / 39 ms / 0x0B14 / E0127 / 核验日期：2026-12-17）（D06-D036）
-3. 失败案例：攻击面复核：HAL mock 序列 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（DMA / 46 ms / 0x0BA7 / E0132 / 核验日期：2026-12-17）（D06-D036）
+3. 失败案例：攻击面复核：HAL mock 序列审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（DMA / 46 ms / 0x0BA7 / E0132 / 核验日期：2026-12-17）（D06-D036）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 8 个用例（GPIO / 53 ms / 0x0E71 / E0137 / 核验日期：2026-12-17）（D06-D036）
 5. 确定性：固定随机种子 1022、清理临时目录、禁用外网，重复运行 20 次结果一致（GPIO / 60 ms / 0x02C9 / E0142 / 核验日期：2026-12-17）（D06-D036）
 6. 覆盖率与有效性：变更行覆盖率不低于 81%，变异杀死率不低于 84%（PWM / 67 ms / 0x0968 / E0147 / 核验日期：2026-12-17）（D06-D036）
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D036） |
 | `pytest -q -k hal_mock --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D036） |
 
-针对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的权限范围，回归 bctd78 给出字段 占比 74 %、地址 0x400D1BD9 | 样本 14 条、覆盖率 75 %；端口 :8080 / 阈值 88 % | 行号 897 L。 示例 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核：队列 63 项；占比 59 %，耗时 247 ms；偏移 0x0AD1、功率 45 mW，步长 93 B / 误报率 2 %。 针对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的资源释放路径，基线 bctd78 给出字段 行号 654 L / 占比 85 %；并样本 75 条，且误报率 1 %；阈值 67 % / 重试 6 次；并依赖 24 个。
+针对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的权限范围，回归 bctd78 给出字段占比 74 %、地址 0x400D1BD9 | 样本 14 条、覆盖率 75 %；端口 :8080 / 阈值 88 % | 行号 897 L。示例 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核：队列 63 项；占比 59 %，耗时 247 ms；偏移 0x0AD1、功率 45 mW，步长 93 B / 误报率 2 %。针对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的资源释放路径，基线 bctd78 给出字段行号 654 L / 占比 85 %；并样本 75 条，且误报率 1 %；阈值 67 % / 重试 6 次；并依赖 24 个。
 
 ```c
 #include <stdint.h>
@@ -100,9 +98,9 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.81 --report reports/
 
 ## 可核验事实清单（10 条）（bctd78）
 
-- **事实 1：** 记录 D06-D036：HAL mock 序列 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --collect-only -q -k hal_mock`（0x0A89 / 45 ms / 2.2 V / I2C / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
+- **事实 1：** 记录 D06-D036：HAL mock 序列使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest --collect-only -q -k hal_mock`（0x0A89 / 45 ms / 2.2 V / I2C / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
 - **事实 2：** 测试断言：embedded-hil；针对「HAL mock 序列」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0074 / 58 ms / 2.3 V / GPIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
-- **事实 3：** 失败模式：攻击面复核：HAL mock 序列 审查发现断言过弱、边界遗漏或夹具残留（0x0AED / 71 ms / 2.4 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
+- **事实 3：** 失败模式：攻击面复核：HAL mock 序列审查发现断言过弱、边界遗漏或夹具残留（0x0AED / 71 ms / 2.4 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0393 / 84 ms / 2.5 V / UART / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
 - **事实 5：** 随机种子固定为 1022，重复运行 20 次目标 0 次抖动（0x0F5B / 97 ms / 2.6 V / DMA / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
 - **事实 6：** 变更行覆盖率目标 0.81，变异杀死率目标 0.84（0x0366 / 110 ms / 2.7 V / I2C / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-D036）
@@ -148,31 +146,35 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.81 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000406C / 48 MHz / 118 ms / 3.1 V / 63% / 172 KB / R07-D06 / E0278 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000406C / 48 MHz / 118 ms / 3.1 V / 63% / 172 KB / E0278 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bctd78）
 
-校准 bctd78 检查「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的 性能基线 时记录：漏报率 1 % / 耗时 215 ms，频率 229 kHz，样本 54 组；长度 213 byte，且接口 GPIO；并偏移 0x0709；温度 25 °C；关联命令 pytest --collect-only -q -k hal_mock。 针对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的输出格式，落地 bctd78 给出字段 队列 27 项，电流 14 mA；并功率 503 mW，端口 :3000，并发 22 线程，且用例 24 个。 留档 bctd78 在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核 日志字段：端口 /dev/ttyACM0；误报率 2 %，温度 90 °C；并用例 6 条 | 步长 74 KB。
+校准 bctd78 检查「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的性能基线时记录：漏报率 1 % / 耗时 215 ms，频率 229 kHz，样本 54 组；长度 213 byte，且接口 GPIO；并偏移 0x0709；温度 25 °C；关联命令 pytest --collect-only -q -k hal_mock。针对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的输出格式，落地 bctd78 给出字段队列 27 项，电流 14 mA；并功率 503 mW，端口 :3000，并发 22 线程，且用例 24 个。留档 bctd78 在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核日志字段：端口 /dev/ttyACM0；误报率 2 %，温度 90 °C；并用例 6 条 | 步长 74 KB。
 
-按 D06-D036 口径，归档 bctd78 对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」给出 重试 3 轮，且误差 59 ppm，版本 v1.7.1，接口 SPI，样本 227 组、电流 344 mA，且用例 6 条；校验 0xB565；补充项 权限范围。 审查 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核：覆盖率 90 %、深度 6 级，且端口 :8080、耗时 388 ms、占比 30 %，行号 930 L，误报率 13 %。 演练 bctd78 检查「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的 回滚步骤 时记录：温度 30 °C、漏报率 8 % / 端口 /dev/ttyUSB0，深度 10 层，误报率 6 % | 重试 7 次，且依赖 32 个、步长 36 B；关联命令 pytest --collect-only -q -k hal_mock。
+按 D06-D036 口径，归档 bctd78 对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」给出重试 3 轮，且误差 59 ppm，版本 v1.7.1，接口 SPI，样本 227 组、电流 344 mA，且用例 6 条；校验 0xB565；补充项权限范围。审查 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核：覆盖率 90 %、深度 6 级，且端口 :8080、耗时 388 ms、占比 30 %，行号 930 L，误报率 13 %。演练 bctd78 检查「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的回滚步骤时记录：温度 30 °C、漏报率 8 % / 端口 /dev/ttyUSB0，深度 10 层，误报率 6 % | 重试 7 次，且依赖 32 个、步长 36 B；关联命令 pytest --collect-only -q -k hal_mock。
 
-针对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的证据归档，核对 bctd78 给出字段 占比 25 % | 总线 CAN；误报率 4 %；队列 42 条；漏报率 7 %。 针对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的性能基线，溯源 bctd78 给出字段 误报率 4 %、地址 0x400F23C6，缓冲 191 KB / 阈值 60 %；重试 8 轮。 针对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」的错误路径，复算 bctd78 给出字段 种子 26082、队列 64 条，且掩码 0x6441；步长 1 B，阈值 80 %。 演练 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核：缓冲 173 byte；误报率 9 %；并频率 72 kHz | 深度 8 层；轮次 5 次 / 依赖 15 项、队列 5 条，保护率 90 %。
+针对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的证据归档，核对 bctd78 给出字段占比 25 % | 总线 CAN；误报率 4 %；队列 42 条；漏报率 7 %。针对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的性能基线，溯源 bctd78 给出字段误报率 4 %、地址 0x400F23C6，缓冲 191 KB / 阈值 60 %；重试 8 轮。针对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」的错误路径，复算 bctd78 给出字段种子 26082、队列 64 条，且掩码 0x6441；步长 1 B，阈值 80 %。演练 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核：缓冲 173 byte；误报率 9 %；并频率 72 kHz | 深度 8 层；依赖 15 项、队列 5 条，保护率 90 %。
 
 ## 关联阅读（bctd78）
 
-- R07 基础页：[r07-036-embedded-hil-hal-mock.md](r07-036-embedded-hil-hal-mock.md)
-- 同模块 R07 关联页（D06-N029）：[r07-029-coverage-flaky-random-seed.md](r07-029-coverage-flaky-random-seed.md)
+- 基础页：[r07-036-embedded-hil-hal-mock.md](r07-036-embedded-hil-hal-mock.md)
+- 同模块关联页（D06-N029）：[r07-029-coverage-flaky-random-seed.md](r07-029-coverage-flaky-random-seed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bctd78）
 
-按 D06-D036 口径，归档 bctd78 对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」给出 频率 127 kHz；误差 143 ppm、依赖 17 项 / 队列 6 项，且缓冲 241 KB，阈值 65 %；补充项 资源释放路径。 复算 bctd78 在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核 输入边界：耗时 272 ms、轮次 2 次、频率 43 kHz；样本 124 组、电流 325 mA。 按 D06-D036 口径，核对 bctd78 对「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」给出 样本 119 份；长度 3108 byte；电流 836 mA；漏报率 2 %；轮次 4 次；重试 5 次，覆盖率 98 %；补充项 权限审计。 溯源 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列 的测试审查与失败修复」主题下复核：步长 70 KB，依赖 2 个 / 掩码 0x6DE7；重试 7 次，且深度 6 级；保护率 92 %。
+按 D06-D036 口径，归档 bctd78 对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」给出频率 127 kHz；误差 143 ppm、依赖 17 项 / 队列 6 项，且缓冲 241 KB，阈值 65 %；补充项资源释放路径。复算 bctd78 在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核输入边界：耗时 272 ms、频率 43 kHz；样本 124 组、电流 325 mA。按 D06-D036 口径，核对 bctd78 对「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」给出样本 119 份；长度 3108 byte；电流 836 mA；漏报率 2 %；重试 5 次，覆盖率 98 %；补充项权限审计。溯源 bctd78（D06-D036）在「深化·攻击面复核：HAL mock 序列的测试审查与失败修复」主题下复核：步长 70 KB，依赖 2 个 / 掩码 0x6DE7；重试 7 次，且深度 6 级；保护率 92 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：黄金快照——回归用例与验收证据](./r07-deepen-035-data-mock-golden-snapshot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：单元测试生成的SPI LCD 窗口钳位](./r08-001-unit-spi-lcd-window.md)

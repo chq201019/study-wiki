@@ -388,7 +388,7 @@ function buildR01ColumnSidebar(column) {
     if (!ids.length) continue;
     total += ids.length;
     let label = conf.labels[dirName];
-    if (!label) label = dirName.replace(/^r01-/, '').replace(/-deepen$/, '（独立深化页）');
+    if (!label) label = dirName.replace(/^r01-/, '').replace(/-deepen$/, '');
     children.push({
       type: 'category',
       label: `${label}（${ids.length} 篇）`,
@@ -400,7 +400,7 @@ function buildR01ColumnSidebar(column) {
   return [
     {
       type: 'category',
-      label: `R01 新增与深化 · ${conf.title}（${total} 篇）`,
+      label: `${conf.title}（${total} 篇）`,
       collapsed: true,
       items: children,
     },
@@ -518,7 +518,7 @@ function buildAiSidebar() {
   if (extraTop.length) {
     result.push({
       type: 'category',
-      label: `R01 新增总览与专题（${extraTop.length} 页）`,
+      label: `全部专题（${extraTop.length} 页）`,
       collapsed: true,
       items: extraTop,
     });

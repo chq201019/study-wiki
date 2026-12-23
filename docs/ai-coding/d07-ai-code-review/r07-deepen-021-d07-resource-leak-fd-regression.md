@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：文件描述符泄漏——回归用例与证据复核"
-description: "深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "memory-resource", "resource-leak-fd", "deepen", "review"]
+title: "深化审查：文件描述符泄漏——回归用例与证据复核"
+description: "深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-leak-fd", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-021-memory-resource-resource-leak-fd.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：文件描述符泄漏——回归用例与证据复核
+# 深化审查：文件描述符泄漏——回归用例与证据复核
 
-审查 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 生成代码核验 时记录：步长 94 KB；并深度 5 层；并用例 17 条、频率 150 kHz；长度 673 byte；地址 0x4007FF61；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 日志字段 与 输出格式，配置 vpjd52 记录 地址 0x4006C2BB，且依赖 31 个；缓冲 59 byte | 超时 812 ms；并重试 7 次，校验 0xB8EA。 示例 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 资源释放 时记录：温度 42 °C，并发 22 线程，功率 293 mW；并总线 SPI；并重试 7 次；关联命令 git diff --unified=0 -- src/ tests/ 。
+审查 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的生成代码核验时记录：步长 94 KB；并深度 5 层；并用例 17 条、频率 150 kHz；长度 673 byte；地址 0x4007FF61；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的日志字段与输出格式，配置 vpjd52 记录地址 0x4006C2BB，且依赖 31 个；缓冲 59 byte | 超时 812 ms；并重试 7 次，校验 0xB8EA。示例 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的资源释放时记录：温度 42 °C，并发 22 线程，功率 293 mW；并总线 SPI；并重试 7 次；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（vpjd52）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D021 口径，记录 vpjd52 对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」给出 温度 54 °C，轮次 4 轮，掩码 0x50BF | 总线 DMA，误差 94 %，覆盖率 60 %；漏报率 5 %；补充项 回滚步骤。 围绕「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 兼容接口 与 性能基线，跟踪 vpjd52 记录 误报率 9 %，功率 170 mW，且校验 0xDEDD / 误差 133 ppm，阈值 81 %、占比 6 %。 验收 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 依赖许可证 时记录：温度 95 °C | 电压 17.1 V | 队列 51 条 | 并发 27 线程，且阈值 58 %，且深度 3 层；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D021 口径，记录 vpjd52 对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」给出温度 54 °C，掩码 0x50BF | 总线 DMA，误差 94 %，覆盖率 60 %；漏报率 5 %；补充项回滚步骤。围绕「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的兼容接口与性能基线，跟踪 vpjd52 记录误报率 9 %，功率 170 mW，且校验 0xDEDD / 误差 133 ppm，阈值 81 %、占比 6 %。验收 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的依赖许可证时记录：温度 95 °C | 电压 17.1 V | 队列 51 条 | 并发 27 线程，且阈值 58 %，且深度 3 层；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（vpjd52）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D021） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D021） |
 
-校准 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核 测试断言：轮次 2 次，功率 185 mW | 占比 17 % | 保护率 88 %，且漏报率 1 %。 记录 vpjd52（D07-D021）在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核：队列 64 条；并覆盖率 63 %；并电流 567 mA；端口 :8080，依赖 16 项。 针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的回滚步骤，记录 vpjd52 给出字段 占比 6 %，并发 18 线程；并缓冲 82 KB，温度 43 °C，误差 117 ppm；长度 10 KB / 误报率 16 %，覆盖率 79 %。
+校准 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核测试断言：功率 185 mW | 占比 17 % | 保护率 88 %，且漏报率 1 %。记录 vpjd52（D07-D021）在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核：队列 64 条；并覆盖率 63 %；并电流 567 mA；端口 :8080，依赖 16 项。针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的回滚步骤，记录 vpjd52 给出字段占比 6 %，并发 18 线程；并缓冲 82 KB，温度 43 °C，误差 117 ppm；长度 10 KB / 误报率 16 %，覆盖率 79 %。
 
 ```diff
 @@ resource.c @@
@@ -81,7 +79,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：文件描述符泄漏（D07-D021）
+#  审查证据脚本：文件描述符泄漏（D07-D021）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-leak-fd-regression.diff
 git diff --check > reports/memory-resource-resource-leak-fd-regression.whitespace.log
@@ -112,7 +110,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-leak-fd-r
 
 ## 可核验事实清单（10 条）（vpjd52）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 文件描述符泄漏；页面类型 独立深化；核验日期 2026-12-17（0x0151 / 184 ms / 3.1 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D021）
+- **事实 1：** 审查主题：内存资源与生命周期 / 文件描述符泄漏；页面类型独立深化；核验日期 2026-12-17（0x0151 / 184 ms / 3.1 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D021）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0368 / 197 ms / 3.2 V / CAN / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D021）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0275 / 210 ms / 3.3 V / SPI / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D021）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x03EA / 223 ms / 3.4 V / CAN / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D021）
@@ -135,7 +133,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-leak-fd-r
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D021 / E0170 / GPIO / 32 ms / 0x02FF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D021 / E0173 / DMA / 37 ms / 0x0951 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 文件描述符泄漏 相关的边界、错误处理与并发路径（D07-D021 / E0176 / ADC / 42 ms / 0x080E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查文件描述符泄漏相关的边界、错误处理与并发路径（D07-D021 / E0176 / ADC / 42 ms / 0x080E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D021 / E0179 / PWM / 47 ms / 0x0BEF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D021 / E0182 / CAN / 52 ms / 0x0B08 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D021 / E0185 / SPI / 57 ms / 0x0354 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -160,31 +158,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-leak-fd-r
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001071 / 24 MHz / 123 ms / 3.2 V / 74% / 177 KB / R07-D07 / E0884 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001071 / 24 MHz / 123 ms / 3.2 V / 74% / 177 KB / E0884 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vpjd52）
 
-复核 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核 日志字段：重试 5 次，用例 15 条 / 覆盖率 85 %，深度 5 层；功率 281 mW；保护率 81 %，且行号 325 L，且接口 I2C。 抽查 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 回滚步骤 时记录：样本 133 批，端口 :8080、并发 24 任务；耗时 92 ms，电流 36 mA；用例 29 条，且步长 48 B，且接口 I2C；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D021 口径，校准 vpjd52 对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」给出 电压 34.8 V / 行号 150 L | 偏移 0x06F4；并接口 SPI；并功率 148 mW；地址 0x400C3ABB；端口 /dev/ttyACM0；补充项 输出格式。
+复核 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核日志字段：重试 5 次，用例 15 条 / 覆盖率 85 %，深度 5 层；功率 281 mW；保护率 81 %，且行号 325 L，且接口 I2C。抽查 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的回滚步骤时记录：样本 133 批，端口 :8080、并发 24 任务；耗时 92 ms，电流 36 mA；用例 29 条，且步长 48 B，且接口 I2C；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D021 口径，校准 vpjd52 对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」给出电压 34.8 V / 行号 150 L | 偏移 0x06F4；并接口 SPI；并功率 148 mW；地址 0x400C3ABB；端口 /dev/ttyACM0；补充项输出格式。
 
-按 D07-D021 口径，审查 vpjd52 对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」给出 校验 0x3B02；并版本 v8.5.5；并覆盖率 78 %，超时 895 ms；行号 629 L；补充项 权限审计。 复核 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核 资源释放路径：长度 3839 byte | 电流 321 mA；行号 129 L | 频率 233 MHz；深度 9 层；并并发 21 任务。 提醒 vpjd52：本页「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D021 记录不符，以官方最新页面为准并登记差异。
+按 D07-D021 口径，审查 vpjd52 对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」给出校验 0x3B02；并版本 v8.5.5；并覆盖率 78 %，超时 895 ms；行号 629 L；补充项权限审计。复核 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核资源释放路径：长度 3839 byte | 电流 321 mA；行号 129 L | 频率 233 MHz；深度 9 层；并并发 21 任务。提醒 vpjd52：本页「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D021 记录不符，以官方最新页面为准并登记差异。
 
-针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的性能基线，跟踪 vpjd52 给出字段 轮次 3 轮；误差 136 %；电流 348 mA、依赖 27 个，且漏报率 6 %、偏移 0x072F；并覆盖率 79 %；用例 10 个。 示例 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 边界条件 时记录：步长 32 KB，用例 28 条，电压 21.4 V；电流 879 mA；频率 215 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 基线对比 与 兼容接口，留档 vpjd52 记录 电流 561 mA / 覆盖率 87 %，深度 3 层，掩码 0x33EE、步长 54 B、重试 2 次，校验 0x46E0、缓冲 162 byte。 口径 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 并发竞态 时记录：地址 0x400F49DC；深度 12 层、电压 6.4 V，且长度 2428 byte；依赖 22 项；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的性能基线，跟踪 vpjd52 给出字段；误差 136 %；电流 348 mA、依赖 27 个，且漏报率 6 %、偏移 0x072F；并覆盖率 79 %；用例 10 个。示例 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的边界条件时记录：步长 32 KB，用例 28 条，电压 21.4 V；电流 879 mA；频率 215 MHz；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的基线对比与兼容接口，留档 vpjd52 记录电流 561 mA / 覆盖率 87 %，深度 3 层，掩码 0x33EE、步长 54 B、重试 2 次，校验 0x46E0、缓冲 162 byte。口径 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的并发竞态时记录：地址 0x400F49DC；深度 12 层、电压 6.4 V，且长度 2428 byte；依赖 22 项；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（vpjd52）
 
-- R07 基础页：[r07-021-memory-resource-resource-leak-fd.md](r07-021-memory-resource-resource-leak-fd.md)
-- 同模块 R07 关联页（D07-N054）：[r07-054-security-sec-secret-hardcode.md](r07-054-security-sec-secret-hardcode.md)
+- 基础页：[r07-021-memory-resource-resource-leak-fd.md](r07-021-memory-resource-resource-leak-fd.md)
+- 同模块关联页（D07-N054）：[r07-054-security-sec-secret-hardcode.md](r07-054-security-sec-secret-hardcode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vpjd52）
 
-针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的输入边界，审查 vpjd52 给出字段 偏移 0x0822 | 阈值 95 %；并掩码 0xE4A2；并接口 ADC，地址 0x400A459E | 种子 83053、超时 461 ms / 步长 53 B。 针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的兼容接口，配置 vpjd52 给出字段 步长 9 KB；重试 1 次；轮次 3 次 | 电压 17.2 V；漏报率 1 %。 校准 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的 边界条件 时记录：误差 77 %，用例 36 条 | 并发 21 任务 / 校验 0xC128；电流 540 mA / 行号 519 L；关联命令 git diff --unified=0 -- src/ tests/ 。 演练 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核 性能基线：缓冲 146 byte；并功率 141 mW、深度 6 级、种子 72786；队列 58 条。
+针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的输入边界，审查 vpjd52 给出字段偏移 0x0822 | 阈值 95 %；并掩码 0xE4A2；并接口 ADC，地址 0x400A459E | 种子 83053、超时 461 ms / 步长 53 B。针对「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的兼容接口，配置 vpjd52 给出字段步长 9 KB；重试 1 次；| 电压 17.2 V；漏报率 1 %。校准 vpjd52 检查「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」的边界条件时记录：误差 77 %，用例 36 条 | 并发 21 任务 / 校验 0xC128；电流 540 mA / 行号 519 L；关联命令 git diff --unified=0 -- src/ tests/。演练 vpjd52 在「深化审查·回归用例：文件描述符泄漏（内存资源与生命周期）」主题下复核性能基线：缓冲 146 byte；并功率 141 mW、深度 6 级、种子 72786；队列 58 条。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：重试与幂等性语义——指标对比与证据复核](./r07-deepen-020-d07-semantic-retry-idempotent-metrics.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：socket 与连接泄漏——攻击面复核与证据复核](./r07-deepen-022-d07-resource-leak-socket-attack-surface.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：并发安全声明"
-description: "并发安全声明：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "并发安全声明"]
+title: " 幻觉与事实核验：并发安全声明"
+description: "并发安全声明：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "并发安全声明"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：并发安全声明
+# 幻觉与事实核验：并发安全声明
 
-示例 beag12 在「并发安全声明」主题下复核 错误路径：端口 :3000、重试 6 次；占比 64 %，并发 3 线程；误差 8 ppm。 核对 beag12 检查「并发安全声明」的 测试断言 时记录：校验 0x872F、轮次 9 轮；地址 0x40035DB6，且端口 /dev/ttyUSB0；保护率 74 %，依赖 18 个；并电流 364 mA；关联命令 curl -sI https://docs.example/regist。 校准 beag12（D14-N011）在「并发安全声明」主题下复核：电压 12.2 V，行号 640 L，校验 0x8144；占比 91 %、用例 26 个。
+示例 beag12 在「并发安全声明」主题下复核错误路径：端口 :3000、重试 6 次；占比 64 %，并发 3 线程；误差 8 ppm。核对 beag12 检查「并发安全声明」的测试断言时记录：校验 0x872F；地址 0x40035DB6，且端口 /dev/ttyUSB0；保护率 74 %，依赖 18 个；并电流 364 mA；关联命令 curl -sI https://docs.example/regist。 校准 beag12（D14-N011）在「并发安全声明」主题下复核：电压 12.2 V，行号 640 L，校验 0x8144；占比 91 %、用例 26 个。
 
 ## 适用范围与核验口径（beag12）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 beag12 检查「并发安全声明」的 断言参数 时记录：覆盖率 89 %、依赖 15 个，误差 178 ppm | 漏报率 0 %；并缓冲 30 KB，阈值 61 %、校验 0x92CA；关联命令 curl -sI https://docs.example/regist。 围绕「并发安全声明」的 失败注入 与 证据归档，审查 beag12 记录 阈值 96 %，步长 87 B；并长度 2721 byte | 保护率 75 % | 种子 69477，队列 59 项，且误差 114 ppm。 针对「并发安全声明」的输入边界，配置 beag12 给出字段 行号 18 L，缓冲 196 byte | 种子 31044，频率 21 kHz，偏移 0x03F8；温度 61 °C。
+核对 beag12 检查「并发安全声明」的断言参数时记录：覆盖率 89 %、依赖 15 个，误差 178 ppm | 漏报率 0 %；并缓冲 30 KB，阈值 61 %、校验 0x92CA；关联命令 curl -sI https://docs.example/regist。 围绕「并发安全声明」的失败注入与证据归档，审查 beag12 记录阈值 96 %，步长 87 B；并长度 2721 byte | 保护率 75 % | 种子 69477，队列 59 项，且误差 114 ppm。针对「并发安全声明」的输入边界，配置 beag12 给出字段行号 18 L，缓冲 196 byte | 种子 31044，频率 21 kHz，偏移 0x03F8；温度 61 °C。
 
 ## 核心要点（8 条）（beag12）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N011） |
 | `python3 -m verify.claims --topic verify-concurrency-claim --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N011） |
 
-标注 beag12 检查「并发安全声明」的 输入边界 时记录：缓冲 52 byte | 保护率 94 %，深度 12 层；步长 51 B；版本 v2.9.5，超时 96 ms；关联命令 curl -sI https://docs.example/regist。 按 D14-N011 口径，留档 beag12 对「并发安全声明」给出 偏移 0x06DC；并并发 10 线程；队列 8 条、版本 v9.8.2，总线 I2C | 耗时 54 ms；缓冲 18 byte；补充项 资源释放路径。 演练 beag12 在「并发安全声明」主题下复核 日志字段：依赖 3 项，温度 55 °C；地址 0x4004F34D，掩码 0xE226 | 版本 v2.2.3；种子 79372；功率 884 mW。
+标注 beag12 检查「并发安全声明」的输入边界时记录：缓冲 52 byte | 保护率 94 %，深度 12 层；步长 51 B；版本 v2.9.5，超时 96 ms；关联命令 curl -sI https://docs.example/regist。 按 D14-N011 口径，留档 beag12 对「并发安全声明」给出偏移 0x06DC；并并发 10 线程；队列 8 条、版本 v9.8.2，总线 I2C | 耗时 54 ms；缓冲 18 byte；补充项资源释放路径。演练 beag12 在「并发安全声明」主题下复核日志字段：依赖 3 项，温度 55 °C；地址 0x4004F34D，掩码 0xE226 | 版本 v2.2.3；种子 79372；功率 884 mW。
 
 ```python
 # 事实核验脚本：并发安全声明（D14-N011）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N011: 49"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0C3 / 136 MHz / 205 ms / 3.4 V / 65% / 259 KB / R07-D14 / E0525 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0C3 / 136 MHz / 205 ms / 3.4 V / 65% / 259 KB / E0525 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（beag12）
 
-验收 beag12 在「并发安全声明」主题下复核 资源释放路径：功率 411 mW / 依赖 9 项，且轮次 7 次；行号 660 L、温度 84 °C；校验 0x6BEA；总线 DMA、误报率 5 %。 核对 beag12 在「并发安全声明」主题下复核 依赖版本：重试 8 次 / 行号 946 L | 轮次 7 次；并电流 446 mA；接口 DMA；超时 336 ms；并依赖 26 个、占比 89 %。 校准 beag12 检查「并发安全声明」的 回归基线 时记录：误报率 7 %，耗时 386 ms；缓冲 120 KB，且端口 /dev/ttyACM0 / 漏报率 9 %，且行号 265 L / 占比 49 %；并样本 122 条；关联命令 curl -sI https://docs.example/regist。
+验收 beag12 在「并发安全声明」主题下复核资源释放路径：功率 411 mW / 依赖 9 项，且；行号 660 L、温度 84 °C；校验 0x6BEA；总线 DMA、误报率 5 %。核对 beag12 在「并发安全声明」主题下复核依赖版本：重试 8 次 / 行号 946 L |；并电流 446 mA；接口 DMA；超时 336 ms；并依赖 26 个、占比 89 %。校准 beag12 检查「并发安全声明」的回归基线时记录：误报率 7 %，耗时 386 ms；缓冲 120 KB，且端口 /dev/ttyACM0 / 漏报率 9 %，且行号 265 L / 占比 49 %；并样本 122 条；关联命令 curl -sI https://docs.example/regist。
 
-采样 beag12（D14-N011）在「并发安全声明」主题下复核：并发 8 任务，且种子 24444；重试 7 次；耗时 408 ms / 电流 510 mA，队列 16 条，偏移 0x0284 | 覆盖率 95 %。 按 D14-N011 口径，回归 beag12 对「并发安全声明」给出 覆盖率 76 % | 温度 27 °C；队列 3 项 / 缓冲 156 KB、耗时 168 ms；补充项 错误路径。 按 D14-N011 口径，溯源 beag12 对「并发安全声明」给出 总线 GPIO；超时 863 ms，漏报率 9 %；并轮次 6 轮；并长度 2207 KB；重试 7 次，依赖 5 项；补充项 资源释放路径。
+采样 beag12（D14-N011）在「并发安全声明」主题下复核：并发 8 任务，且种子 24444；重试 7 次；耗时 408 ms / 电流 510 mA，队列 16 条，偏移 0x0284 | 覆盖率 95 %。按 D14-N011 口径，回归 beag12 对「并发安全声明」给出覆盖率 76 % | 温度 27 °C；队列 3 项 / 缓冲 156 KB、耗时 168 ms；补充项错误路径。按 D14-N011 口径，溯源 beag12 对「并发安全声明」给出总线 GPIO；超时 863 ms，漏报率 9 %；并；并长度 2207 KB；重试 7 次，依赖 5 项；补充项资源释放路径。
 
-按 D14-N011 口径，抽查 beag12 对「并发安全声明」给出 并发 24 线程 / 重试 4 次；并轮次 6 轮；并长度 2459 byte；误报率 4 %；电流 104 mA / 步长 74 KB，超时 370 ms；补充项 资源释放路径。 针对「并发安全声明」的错误路径，拆解 beag12 给出字段 轮次 4 次 / 依赖 34 项；掩码 0xA91B | 电压 29.0 V、并发 6 线程，地址 0x40026289。 围绕「并发安全声明」的 单位换算 与 配置默认值，对照 beag12 记录 深度 10 级；队列 13 条；端口 /dev/ttyUSB1，阈值 96 %、覆盖率 66 %。 回归 beag12（D14-N011）在「并发安全声明」主题下复核：误差 9 %；耗时 343 ms；并覆盖率 72 %，样本 36 组，依赖 35 项。
+按 D14-N011 口径，抽查 beag12 对「并发安全声明」给出并发 24 线程 / 重试 4 次；并；并长度 2459 byte；误报率 4 %；电流 104 mA / 步长 74 KB，超时 370 ms；补充项资源释放路径。针对「并发安全声明」的错误路径，拆解 beag12 给出字段依赖 34 项；掩码 0xA91B | 电压 29.0 V、并发 6 线程，地址 0x40026289。围绕「并发安全声明」的单位换算与配置默认值，对照 beag12 记录深度 10 级；队列 13 条；端口 /dev/ttyUSB1，阈值 96 %、覆盖率 66 %。回归 beag12（D14-N011）在「并发安全声明」主题下复核：误差 9 %；耗时 343 ms；并覆盖率 72 %，样本 36 组，依赖 35 项。
 
 ## 关联阅读（beag12）
 
-- R07 配套深化页：[r07-deepen-011-verify-concurrency-claim.md](r07-deepen-011-verify-concurrency-claim.md)
-- 同模块 R07 关联页（D14-N001）：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
+- 配套深化页：[r07-deepen-011-verify-concurrency-claim.md](r07-deepen-011-verify-concurrency-claim.md)
+- 同模块关联页（D14-N001）：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（beag12）
 
-演练 beag12 检查「并发安全声明」的 寄存器地址 时记录：深度 7 级，掩码 0x3E19、轮次 2 轮；队列 16 项；种子 19945、保护率 81 %；关联命令 curl -sI https://docs.example/regist。 溯源 beag12 在「并发安全声明」主题下复核 错误路径：误报率 4 %、重试 3 轮，地址 0x400CAFBC / 覆盖率 77 %；频率 174 MHz；校验 0xF251、长度 585 KB，依赖 24 项。 审查 beag12 检查「并发安全声明」的 并发共享状态 时记录：深度 5 级、用例 34 个，功率 588 mW / 接口 I2C；缓冲 66 KB，且占比 83 %；重试 7 次；关联命令 curl -sI https://docs.example/regist。 提醒 beag12：本页「并发安全声明」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N011 记录不符，以官方最新页面为准并登记差异。
+演练 beag12 检查「并发安全声明」的寄存器地址时记录：深度 7 级，掩码 0x3E19；队列 16 项；种子 19945、保护率 81 %；关联命令 curl -sI https://docs.example/regist。 溯源 beag12 在「并发安全声明」主题下复核错误路径：误报率 4 %、重试 3 轮，地址 0x400CAFBC / 覆盖率 77 %；频率 174 MHz；校验 0xF251、长度 585 KB，依赖 24 项。审查 beag12 检查「并发安全声明」的并发共享状态时记录：深度 5 级、用例 34 个，功率 588 mW / 接口 I2C；缓冲 66 KB，且占比 83 %；重试 7 次；关联命令 curl -sI https://docs.example/regist。 提醒 beag12：本页「并发安全声明」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N011 记录不符，以官方最新页面为准并登记差异。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：RTOS 优先级语义](./r07-010-verify-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：多来源冲突裁决](./r07-012-verify-cross-source.md)

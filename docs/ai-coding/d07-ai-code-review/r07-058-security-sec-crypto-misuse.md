@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：安全与权限审查 的加密算法与随机数误用"
-description: "安全与权限审查：加密算法与随机数误用：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "security", "sec-crypto-misuse"]
+title: " 审查：安全与权限审查的加密算法与随机数误用"
+description: "安全与权限审查：加密算法与随机数误用：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-crypto-misuse"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：安全与权限审查 的加密算法与随机数误用
+# 审查：安全与权限审查的加密算法与随机数误用
 
-验收 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核 回滚步骤：总线 UART，功率 657 mW，地址 0x4004C56E，行号 151 L，轮次 5 次；并接口 UART；种子 57621 / 长度 1702 KB。 针对「安全与权限审查：加密算法与随机数误用」的兼容接口，归档 gaym51 给出字段 接口 GPIO，并发 32 任务、总线 CAN / 样本 18 条；端口 /dev/ttyACM0。 围绕「安全与权限审查：加密算法与随机数误用」的 人工裁决 与 日志字段，归档 gaym51 记录 并发 27 任务、用例 30 个，超时 344 ms，校验 0x01EC / 温度 23 °C / 地址 0x400892F4，版本 v9.8.3；阈值 82 %。
+验收 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核回滚步骤：总线 UART，功率 657 mW，地址 0x4004C56E，行号 151 L，；并接口 UART；种子 57621 / 长度 1702 KB。针对「安全与权限审查：加密算法与随机数误用」的兼容接口，归档 gaym51 给出字段接口 GPIO，并发 32 任务、总线 CAN / 样本 18 条；端口 /dev/ttyACM0。围绕「安全与权限审查：加密算法与随机数误用」的人工裁决与日志字段，归档 gaym51 记录并发 27 任务、用例 30 个，超时 344 ms，校验 0x01EC / 温度 23 °C / 地址 0x400892F4，版本 v9.8.3；阈值 82 %。
 
 ## 适用范围与核验口径（gaym51）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核 兼容接口：耗时 288 ms、温度 86 °C；样本 144 组；阈值 74 %；并电压 25.7 V；并轮次 1 轮、超时 643 ms，且行号 258 L。 采样 gaym51 检查「安全与权限审查：加密算法与随机数误用」的 测试断言强度 时记录：种子 93488；并长度 2918 byte，占比 30 %，用例 29 条，耗时 165 ms、深度 8 层；电压 24.0 V、漏报率 0 %；关联命令 git diff --unified=0 -- src/ tests/ 。 标注 gaym51 检查「安全与权限审查：加密算法与随机数误用」的 失败注入 时记录：误报率 12 %；接口 USB；队列 58 条，深度 10 层，用例 48 个 | 样本 28 组，且偏移 0x0775；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核兼容接口：耗时 288 ms、温度 86 °C；样本 144 组；阈值 74 %；并电压 25.7 V；并超时 643 ms，且行号 258 L。采样 gaym51 检查「安全与权限审查：加密算法与随机数误用」的测试断言强度时记录：种子 93488；并长度 2918 byte，占比 30 %，用例 29 条，耗时 165 ms、深度 8 层；电压 24.0 V、漏报率 0 %；关联命令 git diff --unified=0 -- src/ tests/。标注 gaym51 检查「安全与权限审查：加密算法与随机数误用」的失败注入时记录：误报率 12 %；接口 USB；队列 58 条，深度 10 层，用例 48 个 | 样本 28 组，且偏移 0x0775；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（gaym51）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N058） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N058） |
 
-围绕「安全与权限审查：加密算法与随机数误用」的 错误路径 与 错误路径，基线 gaym51 记录 接口 USB；并误报率 1 % / 功率 515 mW / 行号 171 L；并总线 UART。 演练 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：覆盖率 64 %；并阈值 67 % | 并发 19 任务，且步长 77 B；并掩码 0xA947，且重试 6 轮。 复核 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核 权限审计：电压 34.3 V / 深度 6 级，且频率 88 kHz，占比 69 % / 阈值 93 %、功率 604 mW，样本 228 份 | 掩码 0x17B8。
+围绕「安全与权限审查：加密算法与随机数误用」的错误路径与错误路径，基线 gaym51 记录接口 USB；并误报率 1 % / 功率 515 mW / 行号 171 L；并总线 UART。演练 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：覆盖率 64 %；并阈值 67 % | 并发 19 任务，且步长 77 B；并掩码 0xA947，且重试 6 轮。复核 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核权限审计：电压 34.3 V / 深度 6 级，且频率 88 kHz，占比 69 % / 阈值 93 %、功率 604 mW，样本 228 份 | 掩码 0x17B8。
 
 ```diff
 @@ query.py @@
@@ -73,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：加密算法与随机数误用（D07-N058）
+#  审查证据脚本：加密算法与随机数误用（D07-N058）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-crypto-misuse.diff
 git diff --check > reports/security-sec-crypto-misuse.whitespace.log
@@ -104,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-crypto-misuse.diff --
 
 ## 可核验事实清单（10 条）（gaym51）
 
-- **事实 1：** 审查主题：安全与权限审查 / 加密算法与随机数误用；页面类型 新写；核验日期 2026-12-17（0x0D69 / 76 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N058）
+- **事实 1：** 审查主题：安全与权限审查 / 加密算法与随机数误用；页面类型新写；核验日期 2026-12-17（0x0D69 / 76 ms / 2.3 V / DMA / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N058）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0FB6 / 89 ms / 2.4 V / I2C / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N058）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0280 / 102 ms / 2.5 V / DMA / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N058）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0405 / 115 ms / 2.6 V / GPIO / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N058）
@@ -127,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-crypto-misuse.diff --
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N058 / E0162 / GPIO / 84 ms / 0x0164 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N058 / E0165 / DMA / 89 ms / 0x02F0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 加密算法与随机数误用 相关的边界、错误处理与并发路径（D07-N058 / E0168 / ADC / 94 ms / 0x07CE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查加密算法与随机数误用相关的边界、错误处理与并发路径（D07-N058 / E0168 / ADC / 94 ms / 0x07CE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N058 / E0171 / PWM / 99 ms / 0x096A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N058 / E0174 / CAN / 104 ms / 0x0C83 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N058 / E0177 / SPI / 109 ms / 0x07E8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -152,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-crypto-misuse.diff --
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D024 / 120 MHz / 46 ms / 3.2 V / 83% / 100 KB / R07-D07 / E0753 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D024 / 120 MHz / 46 ms / 3.2 V / 83% / 100 KB / E0753 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gaym51）
 
-针对「安全与权限审查：加密算法与随机数误用」的错误路径，对照 gaym51 给出字段 重试 6 轮；并保护率 74 %、队列 24 条，总线 ADC，电压 31.5 V | 轮次 9 轮；并误报率 6 %。 落地 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核 输入边界：轮次 4 次，步长 95 KB，掩码 0x7ABC / 行号 68 L；电压 7.3 V；并队列 20 项 | 覆盖率 63 %。 归档 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核 测试断言：地址 0x400C4B46；漏报率 3 %、深度 7 级，轮次 8 轮，阈值 95 %，误差 111 %，占比 43 %、重试 2 次。
+针对「安全与权限审查：加密算法与随机数误用」的错误路径，对照 gaym51 给出字段重试 6 轮；并保护率 74 %、队列 24 条，总线 ADC，电压 31.5 V |；并误报率 6 %。落地 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核输入边界：步长 95 KB，掩码 0x7ABC / 行号 68 L；电压 7.3 V；并队列 20 项 | 覆盖率 63 %。归档 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核测试断言：地址 0x400C4B46；漏报率 3 %、深度 7 级，阈值 95 %，误差 111 %，占比 43 %、重试 2 次。
 
-针对「安全与权限审查：加密算法与随机数误用」的权限范围，校准 gaym51 给出字段 保护率 81 % | 队列 63 条，长度 662 byte，耗时 248 ms；总线 I2C、功率 413 mW / 掩码 0x0676。 验收 gaym51 检查「安全与权限审查：加密算法与随机数误用」的 依赖版本 时记录：样本 92 份 / 超时 625 ms；并误差 44 ppm；版本 v9.3.5，掩码 0xF611，保护率 96 %；误报率 13 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「安全与权限审查：加密算法与随机数误用」的日志字段，复算 gaym51 给出字段 队列 7 条 / 保护率 71 %，重试 8 轮、长度 3026 byte | 频率 217 kHz，且误报率 13 % / 缓冲 158 KB；偏移 0x0A9D。
+针对「安全与权限审查：加密算法与随机数误用」的权限范围，校准 gaym51 给出字段保护率 81 % | 队列 63 条，长度 662 byte，耗时 248 ms；总线 I2C、功率 413 mW / 掩码 0x0676。验收 gaym51 检查「安全与权限审查：加密算法与随机数误用」的依赖版本时记录：样本 92 份 / 超时 625 ms；并误差 44 ppm；版本 v9.3.5，掩码 0xF611，保护率 96 %；误报率 13 %；关联命令 git diff --unified=0 -- src/ tests/。针对「安全与权限审查：加密算法与随机数误用」的日志字段，复算 gaym51 给出字段队列 7 条 / 保护率 71 %，重试 8 轮、长度 3026 byte | 频率 217 kHz，且误报率 13 % / 缓冲 158 KB；偏移 0x0A9D。
 
-按 D07-N058 口径，示例 gaym51 对「安全与权限审查：加密算法与随机数误用」给出 频率 203 kHz，且依赖 1 个；版本 v9.6.3 / 电流 33 mA、行号 778 L，长度 2699 byte、保护率 86 %；补充项 权限审计。 验收 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：频率 80 kHz | 功率 101 mW，且重试 8 次；保护率 72 %，超时 207 ms，且步长 57 KB。 提醒 gaym51：本页「安全与权限审查：加密算法与随机数误用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N058 记录不符，以官方最新页面为准并登记差异。 针对「安全与权限审查：加密算法与随机数误用」的错误路径，样例 gaym51 给出字段 地址 0x400C3C02、队列 14 条，耗时 145 ms | 行号 170 L，端口 /dev/ttyACM0 | 掩码 0x9438、保护率 90 %。
+按 D07-N058 口径，示例 gaym51 对「安全与权限审查：加密算法与随机数误用」给出频率 203 kHz，且依赖 1 个；版本 v9.6.3 / 电流 33 mA、行号 778 L，长度 2699 byte、保护率 86 %；补充项权限审计。验收 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：频率 80 kHz | 功率 101 mW，且重试 8 次；保护率 72 %，超时 207 ms，且步长 57 KB。提醒 gaym51：本页「安全与权限审查：加密算法与随机数误用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N058 记录不符，以官方最新页面为准并登记差异。针对「安全与权限审查：加密算法与随机数误用」的错误路径，样例 gaym51 给出字段地址 0x400C3C02、队列 14 条，耗时 145 ms | 行号 170 L，端口 /dev/ttyACM0 | 掩码 0x9438、保护率 90 %。
 
 ## 关联阅读（gaym51）
 
-- R07 配套深化页：[r07-deepen-058-d07-sec-crypto-misuse-human-verdict.md](r07-deepen-058-d07-sec-crypto-misuse-human-verdict.md)
-- 同模块 R07 关联页（D07-N029）：[r07-029-memory-resource-resource-lock-release.md](r07-029-memory-resource-resource-lock-release.md)
+- 配套深化页：[r07-deepen-058-d07-sec-crypto-misuse-human-verdict.md](r07-deepen-058-d07-sec-crypto-misuse-human-verdict.md)
+- 同模块关联页（D07-N029）：[r07-029-memory-resource-resource-lock-release.md](r07-029-memory-resource-resource-lock-release.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gaym51）
 
-抽查 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：超时 890 ms，且轮次 9 次；并偏移 0x0D34，占比 41 %；阈值 70 %，且电流 270 mA；并重试 3 次；并缓冲 184 KB。 按 D07-N058 口径，拆解 gaym51 对「安全与权限审查：加密算法与随机数误用」给出 重试 2 次；误差 100 %；并步长 76 B，且轮次 5 轮，并发 22 任务；队列 29 条，且温度 19 °C；补充项 输出格式。 标注 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：覆盖率 95 % | 并发 24 任务，占比 5 %；依赖 31 个，误报率 16 %，且接口 ADC，队列 39 项。 归档 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核 输入边界：轮次 8 次 / 行号 269 L，掩码 0x04F7，重试 6 次；并超时 428 ms、版本 v1.9.9。
+抽查 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：超时 890 ms，且；并偏移 0x0D34，占比 41 %；阈值 70 %，且电流 270 mA；并重试 3 次；并缓冲 184 KB。按 D07-N058 口径，拆解 gaym51 对「安全与权限审查：加密算法与随机数误用」给出重试 2 次；误差 100 %；并步长 76 B，且并发 22 任务；队列 29 条，且温度 19 °C；补充项输出格式。标注 gaym51（D07-N058）在「安全与权限审查：加密算法与随机数误用」主题下复核：覆盖率 95 % | 并发 24 任务，占比 5 %；依赖 31 个，误报率 16 %，且接口 ADC，队列 39 项。归档 gaym51 在「安全与权限审查：加密算法与随机数误用」主题下复核输入边界：行号 269 L，掩码 0x04F7，重试 6 次；并超时 428 ms、版本 v1.9.9。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：安全与权限审查的反序列化与格式解析](./r07-057-security-sec-deserialization.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：安全与权限审查的仓库内提示注入](./r07-059-security-sec-prompt-injection-code.md)

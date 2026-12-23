@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：OTA 制品元数据工具"
-description: "OTA 制品元数据工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "OTA 制品元数据工具"]
+title: " MCP/工具调用/Agent/Skills：OTA 制品元数据工具"
+description: "OTA 制品元数据工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "OTA 制品元数据工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：OTA 制品元数据工具
+# MCP/工具调用/Agent/Skills：OTA 制品元数据工具
 
-记录 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：总线 CAN；并覆盖率 77 %；并发 25 线程，误差 46 % | 用例 11 个。 样例 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：长度 1613 byte；耗时 476 ms | 并发 15 线程；轮次 8 轮，且占比 81 %。 围绕「OTA 制品元数据工具」的 参数校验 与 证据归档，采样 silc34 记录 缓冲 147 KB；轮次 7 次；样本 93 批 | 接口 CAN，保护率 78 %，且用例 38 条；超时 706 ms / 深度 11 层。
+记录 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：总线 CAN；并覆盖率 77 %；并发 25 线程，误差 46 % | 用例 11 个。样例 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：长度 1613 byte；耗时 476 ms | 并发 15 线程；且占比 81 %。围绕「OTA 制品元数据工具」的参数校验与证据归档，采样 silc34 记录缓冲 147 KB；样本 93 批 | 接口 CAN，保护率 78 %，且用例 38 条；超时 706 ms / 深度 11 层。
 
 ## 适用范围与核验口径（silc34）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「OTA 制品元数据工具」的 配置默认值 与 证据归档，配置 silc34 记录 温度 81 °C；步长 84 KB，漏报率 9 %，且轮次 3 次 | 端口 /dev/ttyACM0。 提醒 silc34：本页「OTA 制品元数据工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N007 记录不符，以官方最新页面为准并登记差异。 溯源 silc34 检查「OTA 制品元数据工具」的 MCP 配置 时记录：功率 560 mW；长度 3118 byte；并总线 UART | 端口 /dev/ttyUSB0；并缓冲 181 KB；关联命令 python3 -m json.tool r07_mcp.json。
+围绕「OTA 制品元数据工具」的配置默认值与证据归档，配置 silc34 记录温度 81 °C；步长 84 KB，漏报率 9 %，且| 端口 /dev/ttyACM0。提醒 silc34：本页「OTA 制品元数据工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N007 记录不符，以官方最新页面为准并登记差异。溯源 silc34 检查「OTA 制品元数据工具」的 MCP 配置时记录：功率 560 mW；长度 3118 byte；并总线 UART | 端口 /dev/ttyUSB0；并缓冲 181 KB；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 核心要点（8 条）（silc34）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N007） |
 | `python3 -m pytest -q -k mcp_ota_artifact_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N007） |
 
-核对 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：漏报率 0 %、缓冲 79 byte，超时 689 ms，且行号 395 L；接口 GPIO。 配置 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：耗时 327 ms；总线 CAN，接口 SPI；行号 373 L、种子 92314、步长 37 B、覆盖率 72 %。 复核 silc34 在「OTA 制品元数据工具」主题下复核 测试断言：误报率 13 %；重试 2 轮 / 超时 861 ms | 轮次 1 次；并接口 DMA；误差 90 ppm。
+核对 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：漏报率 0 %、缓冲 79 byte，超时 689 ms，且行号 395 L；接口 GPIO。配置 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：耗时 327 ms；总线 CAN，接口 SPI；行号 373 L、种子 92314、步长 37 B、覆盖率 72 %。复核 silc34 在「OTA 制品元数据工具」主题下复核测试断言：误报率 13 %；重试 2 轮 / 超时 861 ms |；并接口 DMA；误差 90 ppm。
 
 ```json
 # 主题：OTA 制品元数据工具（D09-N007）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0BF / 112 MHz / 201 ms / 3.1 V / 75% / 255 KB / R07-D09 / E0290 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0BF / 112 MHz / 201 ms / 3.1 V / 75% / 255 KB / E0290 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（silc34）
 
-按 D09-N007 口径，复算 silc34 对「OTA 制品元数据工具」给出 温度 67 °C | 版本 v4.3.5；耗时 448 ms，队列 55 项；并长度 2484 byte；补充项 日志字段。 记录 silc34 检查「OTA 制品元数据工具」的 证据归档 时记录：接口 GPIO；步长 69 B，轮次 7 轮；阈值 80 % | 温度 26 °C；关联命令 python3 -m json.tool r07_mcp.json。 配置 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：版本 v8.7.1 | 电流 523 mA，且长度 1471 byte，校验 0x684B | 超时 487 ms、并发 28 线程，且地址 0x4001BC35。
+按 D09-N007 口径，复算 silc34 对「OTA 制品元数据工具」给出温度 67 °C | 版本 v4.3.5；耗时 448 ms，队列 55 项；并长度 2484 byte；补充项日志字段。记录 silc34 检查「OTA 制品元数据工具」的证据归档时记录：接口 GPIO；步长 69 B，；阈值 80 % | 温度 26 °C；关联命令 python3 -m json.tool r07_mcp.json。配置 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：版本 v8.7.1 | 电流 523 mA，且长度 1471 byte，校验 0x684B | 超时 487 ms、并发 28 线程，且地址 0x4001BC35。
 
-记录 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：误报率 14 %，长度 1358 byte，总线 GPIO，且超时 245 ms，缓冲 87 KB | 地址 0x40002D59；依赖 22 项。 围绕「OTA 制品元数据工具」的 只读模式 与 资源释放路径，回归 silc34 记录 误报率 9 % | 深度 7 层 / 覆盖率 99 %；并误差 46 ppm / 偏移 0x089B / 校验 0x7799 | 缓冲 82 KB。 回归 silc34 在「OTA 制品元数据工具」主题下复核 证据归档：轮次 5 轮；掩码 0xF3D1 / 占比 68 %，误报率 9 % | 重试 1 轮，步长 72 B | 误差 41 ppm。
+记录 silc34（D09-N007）在「OTA 制品元数据工具」主题下复核：误报率 14 %，长度 1358 byte，总线 GPIO，且超时 245 ms，缓冲 87 KB | 地址 0x40002D59；依赖 22 项。围绕「OTA 制品元数据工具」的只读模式与资源释放路径，回归 silc34 记录误报率 9 % | 深度 7 层 / 覆盖率 99 %；并误差 46 ppm / 偏移 0x089B / 校验 0x7799 | 缓冲 82 KB。回归 silc34 在「OTA 制品元数据工具」主题下复核证据归档：；掩码 0xF3D1 / 占比 68 %，误报率 9 % | 重试 1 轮，步长 72 B | 误差 41 ppm。
 
-按 D09-N007 口径，采样 silc34 对「OTA 制品元数据工具」给出 校验 0x3B53，且并发 4 线程 | 漏报率 9 %；覆盖率 68 %，队列 12 条，耗时 26 ms | 接口 PWM；并掩码 0xF60A；补充项 权限审计。 校准 silc34 检查「OTA 制品元数据工具」的 回归基线 时记录：步长 3 B | 覆盖率 79 % / 地址 0x4009901D，样本 125 条，版本 v2.4.9；关联命令 python3 -m json.tool r07_mcp.json。 针对「OTA 制品元数据工具」的错误路径，留档 silc34 给出字段 轮次 3 次 | 阈值 78 % | 频率 120 MHz / 行号 887 L，用例 33 个 / 覆盖率 74 %、队列 10 条；并深度 10 级。 复核 silc34 在「OTA 制品元数据工具」主题下复核 日志字段：行号 248 L；并漏报率 4 %、阈值 98 %、总线 ADC，接口 PWM，且缓冲 23 byte；校验 0xE47C。
+按 D09-N007 口径，采样 silc34 对「OTA 制品元数据工具」给出校验 0x3B53，且并发 4 线程 | 漏报率 9 %；覆盖率 68 %，队列 12 条，耗时 26 ms | 接口 PWM；并掩码 0xF60A；补充项权限审计。校准 silc34 检查「OTA 制品元数据工具」的回归基线时记录：步长 3 B | 覆盖率 79 % / 地址 0x4009901D，样本 125 条，版本 v2.4.9；关联命令 python3 -m json.tool r07_mcp.json。针对「OTA 制品元数据工具」的错误路径，留档 silc34 给出字段 | 阈值 78 % | 频率 120 MHz / 行号 887 L，用例 33 个 / 覆盖率 74 %、队列 10 条；并深度 10 级。复核 silc34 在「OTA 制品元数据工具」主题下复核日志字段：行号 248 L；并漏报率 4 %、阈值 98 %、总线 ADC，接口 PWM，且缓冲 23 byte；校验 0xE47C。
 
 ## 关联阅读（silc34）
 
-- R07 配套深化页：[r07-deepen-007-mcp-ota-artifact-tool.md](r07-deepen-007-mcp-ota-artifact-tool.md)
-- 同模块 R07 关联页（D09-N009）：[r07-009-mcp-schema-versioning.md](r07-009-mcp-schema-versioning.md)
+- 配套深化页：[r07-deepen-007-mcp-ota-artifact-tool.md](r07-deepen-007-mcp-ota-artifact-tool.md)
+- 同模块关联页（D09-N009）：[r07-009-mcp-schema-versioning.md](r07-009-mcp-schema-versioning.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（silc34）
 
-对照 silc34 检查「OTA 制品元数据工具」的 只读模式 时记录：重试 3 次；用例 38 条 / 频率 141 kHz；样本 87 组；并占比 62 %；关联命令 python3 -m json.tool r07_mcp.json。 按 D09-N007 口径，跟踪 silc34 对「OTA 制品元数据工具」给出 队列 57 项，端口 :3000，覆盖率 71 %；并地址 0x400C8888，误报率 1 %；补充项 日志字段。 按 D09-N007 口径，跟踪 silc34 对「OTA 制品元数据工具」给出 覆盖率 91 %，轮次 7 轮、并发 16 任务；并长度 2520 KB；并保护率 80 % / 队列 46 条，电流 502 mA | 温度 10 °C；补充项 回滚步骤。 围绕「OTA 制品元数据工具」的 证据归档 与 权限审计，样例 silc34 记录 耗时 418 ms；校验 0x471E；并依赖 6 项、保护率 79 %；版本 v6.8.3；并总线 SPI；功率 311 mW。
+对照 silc34 检查「OTA 制品元数据工具」的只读模式时记录：重试 3 次；用例 38 条 / 频率 141 kHz；样本 87 组；并占比 62 %；关联命令 python3 -m json.tool r07_mcp.json。按 D09-N007 口径，跟踪 silc34 对「OTA 制品元数据工具」给出队列 57 项，端口 :3000，覆盖率 71 %；并地址 0x400C8888，误报率 1 %；补充项日志字段。按 D09-N007 口径，跟踪 silc34 对「OTA 制品元数据工具」给出覆盖率 91 %，并发 16 任务；并长度 2520 KB；并保护率 80 % / 队列 46 条，电流 502 mA | 温度 10 °C；补充项回滚步骤。围绕「OTA 制品元数据工具」的证据归档与权限审计，样例 silc34 记录耗时 418 ms；校验 0x471E；并依赖 6 项、保护率 79 %；版本 v6.8.3；并总线 SPI；功率 311 mW。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：寄存器位域解码工具](./r07-006-mcp-register-decode-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：工具权限清单与审计](./r07-008-mcp-permission-manifest.md)

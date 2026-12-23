@@ -1,15 +1,13 @@
 ---
-title: "STC15 工具链命令速查表：工程目录规范（STC15F2K60S2 · R01-002）"
-description: "STC15 工具链命令速查表：工程目录规范；适用 STC15F2K60S2 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC15 工具链命令速查表：工程目录规范（STC15F2K60S2）"
+description: "STC15 工具链命令速查表：工程目录规范；适用 STC15F2K60S2 与 Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15F2K60S2 / Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件"
@@ -20,9 +18,9 @@ sources:
   - "STC15 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STC15 工具链命令速查表：工程目录规范（STC15F2K60S2 · R01-002）
+# STC15 工具链命令速查表：工程目录规范（STC15F2K60S2）
 
-> **适用型号/版本**：STC15（代表型号：STC15F2K60S2）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC15（代表型号：STC15F2K60S2）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ grep -i "Program Size\|DATA\|XDATA\|CODE" build_log.txt
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stc15-toolchain-008](./r01-stc15-toolchain-008.md)
+
+---
+
+**上一篇**：[STC15 工具链命令速查表：查看代码/RAM 使用（STC15W408AS](./r01-stc15-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 工具链命令速查表：查看代码/RAM 使用（STC15W4K56S4](./r01-stc15-toolchain-003.md)

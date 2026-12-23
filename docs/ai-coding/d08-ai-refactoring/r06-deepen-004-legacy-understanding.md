@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：遗留代码依赖地图——R06 失败案例、复现验证与清单"
-description: "遗留代码依赖地图：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "legacy", "deepen"]
+title: "深化：AI 辅助重构与迁移：遗留代码依赖地图—— 失败案例、复现验证与清单"
+description: "遗留代码依赖地图：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "legacy"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-004-legacy-understanding.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：遗留代码依赖地图——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：遗留代码依赖地图—— 失败案例、复现验证与清单
 
-对照 dowh99：步长 3 KB，接口 ADC，时钟 47 MHz，电流 351 mA，阈值 61 %，超时 158 ms。 基线 dowh99：步长 13 KB、接口 SPI、功率 439 mW、总线 PWM；主题 遗留代码依赖地图。 核对 dowh99：偏移 0xF2F7、电流 750 mA、接口 UART、功率 433 mW。
+对照 dowh99：步长 3 KB，接口 ADC，时钟 47 MHz，电流 351 mA，阈值 61 %，超时 158 ms。基线 dowh99：步长 13 KB、接口 SPI、功率 439 mW、总线 PWM；主题遗留代码依赖地图。核对 dowh99：偏移 0xF2F7、电流 750 mA、接口 UART、功率 433 mW。
 
 ## 适用范围与核验口径（dqjfnt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 dowh99：掩码 0x64D5，电压 2.1 V，频率 450 kHz，阈值 70 %，时钟 171 MHz，偏移 0x6B82。 配置 dowh99：电压 2.6 V，温度 21 °C，频率 146 kHz，超时 209 ms，步长 63 B，时钟 34 MHz。 对照 dowh99：电流 885 mA；偏移 0xC7E6；频率 502 kHz；超时 321 ms；步长 43 B。
+跟踪 dowh99：掩码 0x64D5，电压 2.1 V，频率 450 kHz，阈值 70 %，时钟 171 MHz，偏移 0x6B82。配置 dowh99：电压 2.6 V，温度 21 °C，频率 146 kHz，超时 209 ms，步长 63 B，时钟 34 MHz。对照 dowh99：电流 885 mA；偏移 0xC7E6；频率 502 kHz；超时 321 ms；步长 43 B。
 
 ## 核心要点（8 条）（dqjfnt）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-004） |
 | `pytest -q tests/test_legacy_understanding.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-004） |
 
-样例 dowh99：重试 4 次，时钟 151 MHz，阈值 81 %，总线 DMA，电流 520 mA，电压 2.0 V。 核对 dowh99：步长 30 KB，重试 1 次，时钟 77 MHz，校验 0xD58F，电流 149 mA。 示例 dowh99：样本 55 条、超时 89 ms、电流 56 mA、接口 ADC、步长 49 B、掩码 0x956B。
+样例 dowh99：重试 4 次，时钟 151 MHz，阈值 81 %，总线 DMA，电流 520 mA，电压 2.0 V。核对 dowh99：步长 30 KB，重试 1 次，时钟 77 MHz，校验 0xD58F，电流 149 mA。示例 dowh99：样本 55 条、超时 89 ms、电流 56 mA、接口 ADC、步长 49 B、掩码 0x956B。
 
 ```bash
 # 主题：遗留代码依赖地图（D08-deepen-004）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A090 / 96 MHz / 154 ms / 3.3 V / 64% / 208 KB / R06-D08 / E0629 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A090 / 96 MHz / 154 ms / 3.3 V / 64% / 208 KB / E0629 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dqjfnt）
 
-复核 dowh99：阈值 74 %、时钟 220 MHz、校验 0xBAC2、超时 117 ms、样本 100 组。 样例 dowh99：频率 97 kHz、偏移 0xC7E6、接口 I2C、总线 SPI、样本 82 组。 核对 dowh99：步长 6 B；校验 0x050E；总线 ADC；接口 I2C；命令 pytest -q。
+复核 dowh99：阈值 74 %、时钟 220 MHz、校验 0xBAC2、超时 117 ms、样本 100 组。样例 dowh99：频率 97 kHz、偏移 0xC7E6、接口 I2C、总线 SPI、样本 82 组。核对 dowh99：步长 6 B；校验 0x050E；总线 ADC；接口 I2C；命令 pytest -q。
 
-口径 dowh99：重试 1 次，总线 UART，超时 465 ms，校验 0xD58F，接口 DMA。 核对 dowh99：校验 0x9665、样本 115 组、频率 263 kHz、超时 418 ms。 样例 dowh99：超时 552 ms，掩码 0x4777，样本 48 组，接口 PWM。
+口径 dowh99：重试 1 次，总线 UART，超时 465 ms，校验 0xD58F，接口 DMA。核对 dowh99：校验 0x9665、样本 115 组、频率 263 kHz、超时 418 ms。样例 dowh99：超时 552 ms，掩码 0x4777，样本 48 组，接口 PWM。
 
-样例 dowh99：步长 54 B；接口 GPIO；校验 0xBAC2；超时 67 ms；电压 2.1 V。 记录 dowh99：电流 226 mA、总线 UART、超时 211 ms、偏移 0x830B、样本 22 份、重试 1 次。 记录 dowh99：重试 4 轮，温度 56 °C，频率 357 kHz，掩码 0xFD18。 示例 dowh99：时钟 189 MHz；重试 8 次；电流 725 mA；超时 269 ms；样本 97 份。 基线 dowh99：掩码 0x64D5，电压 3.6 V，频率 318 kHz，阈值 65 %，校验 0xFA08。
+样例 dowh99：步长 54 B；接口 GPIO；校验 0xBAC2；超时 67 ms；电压 2.1 V。记录 dowh99：电流 226 mA、总线 UART、超时 211 ms、偏移 0x830B、样本 22 份、重试 1 次。记录 dowh99：重试 4 轮，温度 56 °C，频率 357 kHz，掩码 0xFD18。示例 dowh99：时钟 189 MHz；重试 8 次；电流 725 mA；超时 269 ms；样本 97 份。基线 dowh99：掩码 0x64D5，电压 3.6 V，频率 318 kHz，阈值 65 %，校验 0xFA08。
 
 ## 关联阅读（dqjfnt）
 
-- R06 基础页：[r06-004-legacy-understanding.md](r06-004-legacy-understanding.md)
-- 同模块 R06 关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
+- 基础页：[r06-004-legacy-understanding.md](r06-004-legacy-understanding.md)
+- 同模块关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dqjfnt）
 
-验收 dowh99：重试 1 次，电流 435 mA，超时 574 ms，样本 17 条，步长 45 KB。 基线 dowh99：掩码 0x64D5；重试 1 轮；温度 20 °C；功率 709 mW；步长 36 B。 配置 dowh99：偏移 0xF2F7、电压 3.1 V、步长 55 B、总线 DMA、温度 62 °C。 对照 dowh99：电压 3.2 V、电流 393 mA、功率 414 mW、校验 0xD58F。 提醒 dowh99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「遗留代码依赖地图」记录不符以官方最新页面为准。 核对 dowh99：记录 D08-deepen-004 的主题为「遗留代码依赖地图」，命令 pytest -q 的退出码与原始输出需一并归档。
+验收 dowh99：重试 1 次，电流 435 mA，超时 574 ms，样本 17 条，步长 45 KB。基线 dowh99：掩码 0x64D5；重试 1 轮；温度 20 °C；功率 709 mW；步长 36 B。配置 dowh99：偏移 0xF2F7、电压 3.1 V、步长 55 B、总线 DMA、温度 62 °C。对照 dowh99：电压 3.2 V、电流 393 mA、功率 414 mW、校验 0xD58F。提醒 dowh99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「遗留代码依赖地图」记录不符以官方最新页面为准。核对 dowh99：记录 D08-deepen-004 的主题为「遗留代码依赖地图」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：框架/SDK 迁移—— 失败案例、复现验证与清单](./r06-deepen-003-framework-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：C 到 Rust 迁移—— 失败案例、复现验证与清单](./r06-deepen-005-c-to-rust.md)

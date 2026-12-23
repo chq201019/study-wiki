@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：结构化输出稳定性——R06 失败案例、复现验证与清单"
-description: "结构化输出稳定性：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "structured", "deepen"]
+title: "深化：模型选型：结构化输出稳定性—— 失败案例、复现验证与清单"
+description: "结构化输出稳定性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "structured"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-005-structured-output.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GGUF 格式说明 · https://github.com/ggml-org/ggml/blob/master/docs/gguf.md · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：结构化输出稳定性——R06 失败案例、复现验证与清单
+# 模型选型：结构化输出稳定性—— 失败案例、复现验证与清单
 
-对照 dvqb12：接口 CAN；超时 120 ms；频率 100 kHz；功率 352 mW；校验 0xD939；偏移 0x242F。 核对 dvqb12：总线 PWM；阈值 73 %；样本 17 份；掩码 0xEACA；主题 结构化输出稳定性。 记录 dvqb12：接口 SPI；超时 242 ms；步长 43 B；电压 1.9 V。
+对照 dvqb12：接口 CAN；超时 120 ms；频率 100 kHz；功率 352 mW；校验 0xD939；偏移 0x242F。核对 dvqb12：总线 PWM；阈值 73 %；样本 17 份；掩码 0xEACA；主题结构化输出稳定性。记录 dvqb12：接口 SPI；超时 242 ms；步长 43 B；电压 1.9 V。
 
 ## 适用范围与核验口径（dmhdan）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 dvqb12：电压 2.7 V，接口 GPIO，重试 4 次，偏移 0x50FB，样本 33 组，时钟 56 MHz。 复核 dvqb12：阈值 63 %，重试 6 次，电压 2.0 V，样本 82 条，超时 288 ms，总线 I2C。 基线 dvqb12：时钟 210 MHz；温度 89 °C；重试 2 轮；电流 536 mA；功率 866 mW；步长 60 KB。
+基线 dvqb12：电压 2.7 V，接口 GPIO，重试 4 次，偏移 0x50FB，样本 33 组，时钟 56 MHz。复核 dvqb12：阈值 63 %，重试 6 次，电压 2.0 V，样本 82 条，超时 288 ms，总线 I2C。基线 dvqb12：时钟 210 MHz；温度 89 °C；重试 2 轮；电流 536 mA；功率 866 mW；步长 60 KB。
 
 ## 核心要点（8 条）（dmhdan）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-005） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-005） |
 
-跟踪 dvqb12：接口 UART，超时 96 ms，电压 3.1 V，总线 PWM，功率 423 mW。 跟踪 dvqb12：偏移 0xAB7C；掩码 0x6DDA；重试 2 次；温度 93 °C；电流 512 mA。 验收 dvqb12：电压 3.3 V；超时 481 ms；掩码 0x9556；总线 GPIO；电流 711 mA；步长 39 B。
+跟踪 dvqb12：接口 UART，超时 96 ms，电压 3.1 V，总线 PWM，功率 423 mW。跟踪 dvqb12：偏移 0xAB7C；掩码 0x6DDA；重试 2 次；温度 93 °C；电流 512 mA。验收 dvqb12：电压 3.3 V；超时 481 ms；掩码 0x9556；总线 GPIO；电流 711 mA；步长 39 B。
 
 ```bash
 # 主题：结构化输出稳定性（D11-deepen-005）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070E9 / 72 MHz / 243 ms / 3.4 V / 75% / 297 KB / R06-D11 / E0395 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070E9 / 72 MHz / 243 ms / 3.4 V / 75% / 297 KB / E0395 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dmhdan）
 
-基线 dvqb12：步长 57 B，时钟 209 MHz，功率 668 mW，掩码 0xEACA。 验收 dvqb12：接口 GPIO、电压 2.9 V、总线 SPI、样本 36 份、超时 46 ms、电流 850 mA。 跟踪 dvqb12：电压 2.4 V，电流 892 mA，步长 54 KB，样本 76 条；命令 ollama run qwen2.5:7b。
+基线 dvqb12：步长 57 B，时钟 209 MHz，功率 668 mW，掩码 0xEACA。验收 dvqb12：接口 GPIO、电压 2.9 V、总线 SPI、样本 36 份、超时 46 ms、电流 850 mA。跟踪 dvqb12：电压 2.4 V，电流 892 mA，步长 54 KB，样本 76 条；命令 ollama run qwen2.5:7b。
 
-核对 dvqb12：步长 42 KB；电压 3.3 V；温度 94 °C；掩码 0xEACA；偏移 0x2800；接口 PWM。 归档 dvqb12：接口 ADC；重试 8 次；时钟 142 MHz；电压 3.5 V。 样例 dvqb12：电流 567 mA，步长 55 KB，掩码 0x9556，总线 I2C，超时 411 ms。
+核对 dvqb12：步长 42 KB；电压 3.3 V；温度 94 °C；掩码 0xEACA；偏移 0x2800；接口 PWM。归档 dvqb12：接口 ADC；重试 8 次；时钟 142 MHz；电压 3.5 V。样例 dvqb12：电流 567 mA，步长 55 KB，掩码 0x9556，总线 I2C，超时 411 ms。
 
-配置 dvqb12：温度 83 °C，样本 46 份，阈值 66 %，电压 3.1 V，时钟 16 MHz。 样例 dvqb12：频率 285 kHz；电流 735 mA；样本 85 组；电压 2.6 V。 对照 dvqb12：阈值 74 %；功率 86 mW；重试 4 次；接口 ADC。 跟踪 dvqb12：阈值 62 %；偏移 0x634C；总线 PWM；超时 280 ms；电压 1.9 V；温度 93 °C。 跟踪 dvqb12：温度 75 °C，超时 223 ms，校验 0xECD8，频率 236 kHz，功率 726 mW。
+配置 dvqb12：温度 83 °C，样本 46 份，阈值 66 %，电压 3.1 V，时钟 16 MHz。样例 dvqb12：频率 285 kHz；电流 735 mA；样本 85 组；电压 2.6 V。对照 dvqb12：阈值 74 %；功率 86 mW；重试 4 次；接口 ADC。跟踪 dvqb12：阈值 62 %；偏移 0x634C；总线 PWM；超时 280 ms；电压 1.9 V；温度 93 °C。跟踪 dvqb12：温度 75 °C，超时 223 ms，校验 0xECD8，频率 236 kHz，功率 726 mW。
 
 ## 关联阅读（dmhdan）
 
-- R06 基础页：[r06-005-structured-output.md](r06-005-structured-output.md)
-- 同模块 R06 关联页（D11-new-002）：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
+- 基础页：[r06-005-structured-output.md](r06-005-structured-output.md)
+- 同模块关联页（D11-new-002）：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dmhdan）
 
-配置 dvqb12：步长 2 KB、超时 200 ms、校验 0xECD8、温度 78 °C、重试 8 次、时钟 63 MHz。 记录 dvqb12：温度 64 °C；功率 823 mW；超时 238 ms；接口 SPI；偏移 0x2800。 记录 dvqb12：超时 530 ms、功率 640 mW、重试 7 次、偏移 0x50FB、步长 8 KB、阈值 85 %。 对照 dvqb12：功率 885 mW，掩码 0x6DDA，校验 0xECD8，总线 PWM，接口 CAN，重试 7 轮。 提醒 dvqb12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「结构化输出稳定性」记录不符以官方最新页面为准。 核对 dvqb12：记录 D11-deepen-005 的主题为「结构化输出稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+配置 dvqb12：步长 2 KB、超时 200 ms、校验 0xECD8、温度 78 °C、重试 8 次、时钟 63 MHz。记录 dvqb12：温度 64 °C；功率 823 mW；超时 238 ms；接口 SPI；偏移 0x2800。记录 dvqb12：超时 530 ms、功率 640 mW、重试 7 次、偏移 0x50FB、步长 8 KB、阈值 85 %。对照 dvqb12：功率 885 mW，掩码 0x6DDA，校验 0xECD8，总线 PWM，接口 CAN，重试 7 轮。提醒 dvqb12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「结构化输出稳定性」记录不符以官方最新页面为准。核对 dvqb12：记录 D11-deepen-005 的主题为「结构化输出稳定性」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GGUF 格式说明：[https://github.com/ggml-org/ggml/blob/master/docs/gguf.md](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：工具调用稳定性—— 失败案例、复现验证与清单](./r06-deepen-004-tool-calling-reliability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：中文术语一致性—— 失败案例、复现验证与清单](./r06-deepen-006-chinese-terminology.md)

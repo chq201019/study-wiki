@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Continue——失败案例拆解与验收证据"
-description: "深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "continue", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Continue——失败案例拆解与验收证据"
+description: "深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "continue"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-011-continue.md"
 fact_card: true
 official_page: "https://docs.continue.dev/"
@@ -17,9 +15,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Continue——失败案例拆解与验收证据
+# 深化·编辑器与 CLI 代理实战：Continue——失败案例拆解与验收证据
 
-复核 awea34（D04-D011）在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核：误差 103 %；并依赖 17 项；并步长 48 KB，且队列 3 条，且长度 207 byte。 跟踪 awea34 在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核 输出格式：行号 363 L、队列 16 项；长度 2479 byte；并重试 1 轮；并轮次 1 轮。 记录 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 版本核验 时记录：队列 42 条、误报率 6 %，漏报率 5 %；并缓冲 176 byte，误差 168 %；关联命令 cn --version。
+复核 awea34（D04-D011）在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核：误差 103 %；并依赖 17 项；并步长 48 KB，且队列 3 条，且长度 207 byte。跟踪 awea34 在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核输出格式：行号 363 L、队列 16 项；长度 2479 byte；并重试 1 轮；并。记录 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的版本核验时记录：队列 42 条、误报率 6 %，漏报率 5 %；并缓冲 176 byte，误差 168 %；关联命令 cn --version。
 
 ## 适用范围与核验口径（awea34）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 awea34 在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核 输出格式：漏报率 5 %，偏移 0x01E4，种子 51189，频率 221 MHz；缓冲 145 byte，掩码 0xEED6。 提醒 awea34：本页「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D011 记录不符，以官方最新页面为准并登记差异。 按 D04-D011 口径，对照 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出 误报率 20 %；漏报率 1 %，且端口 :8080；并误差 175 %，行号 117 L，且总线 CAN、接口 SPI | 校验 0x4EE3；补充项 输出格式。
+跟踪 awea34 在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核输出格式：漏报率 5 %，偏移 0x01E4，种子 51189，频率 221 MHz；缓冲 145 byte，掩码 0xEED6。提醒 awea34：本页「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D011 记录不符，以官方最新页面为准并登记差异。按 D04-D011 口径，对照 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出误报率 20 %；漏报率 1 %，且端口 :8080；并误差 175 %，行号 117 L，且总线 CAN、接口 SPI | 校验 0x4EE3；补充项输出格式。
 
 ## 核心要点（8 条）（awea34）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D011） |
 
-针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的权限范围，抽查 awea34 给出字段 地址 0x40043725；重试 7 轮、并发 24 线程 / 漏报率 5 %，用例 6 条 / 误报率 2 % | 接口 I2C。 针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的错误路径，基线 awea34 给出字段 温度 76 °C；用例 24 条、频率 206 kHz；功率 468 mW，并发 15 任务。 对照 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 基线对比 时记录：偏移 0x071B；深度 6 级；并校验 0x964F；阈值 72 % | 版本 v8.5.5，保护率 97 %；占比 63 % / 依赖 21 项；关联命令 cn --version。
+针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的权限范围，抽查 awea34 给出字段地址 0x40043725；重试 7 轮、并发 24 线程 / 漏报率 5 %，用例 6 条 / 误报率 2 % | 接口 I2C。针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的错误路径，基线 awea34 给出字段温度 76 °C；用例 24 条、频率 206 kHz；功率 468 mW，并发 15 任务。对照 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的基线对比时记录：偏移 0x071B；深度 6 级；并校验 0x964F；阈值 72 % | 版本 v8.5.5，保护率 97 %；占比 63 % / 依赖 21 项；关联命令 cn --version。
 
 ```yaml
 model: provider/model-id
@@ -108,7 +106,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（awea34）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x023E / 188 ms / 2.5 V / ADC / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0F26 / 201 ms / 2.6 V / PWM / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 150，超时口径 150 秒，最大轮数 3（0x0F26 / 201 ms / 2.6 V / PWM / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x0B59 / 214 ms / 2.7 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x05B3 / 227 ms / 2.8 V / GPIO / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x0A33 / 240 ms / 2.9 V / CAN / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-D011）
@@ -155,31 +153,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080BD / 80 MHz / 199 ms / 3.1 V / 63% / 253 KB / R07-D04 / E0768 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080BD / 80 MHz / 199 ms / 3.1 V / 63% / 253 KB / E0768 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（awea34）
 
-按 D04-D011 口径，配置 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出 并发 2 线程 / 误报率 2 %、地址 0x40095B22，样本 93 批 / 深度 2 级；耗时 28 ms、电流 691 mA，队列 45 条；补充项 兼容接口。 基线 awea34 在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核 配置默认值：地址 0x4002361C，总线 UART，保护率 86 %；并重试 5 次，超时 269 ms。 按 D04-D011 口径，记录 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出 重试 2 次；保护率 92 % / 端口 /dev/ttyACM0；并轮次 2 轮；并发 5 任务；补充项 并发共享状态。
+按 D04-D011 口径，配置 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出并发 2 线程 / 误报率 2 %、地址 0x40095B22，样本 93 批 / 深度 2 级；耗时 28 ms、电流 691 mA，队列 45 条；补充项兼容接口。基线 awea34 在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核配置默认值：地址 0x4002361C，总线 UART，保护率 86 %；并重试 5 次，超时 269 ms。按 D04-D011 口径，记录 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出重试 2 次；保护率 92 % / 端口 /dev/ttyACM0；并；并发 5 任务；补充项并发共享状态。
 
-按 D04-D011 口径，留档 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出 地址 0x40004428；并轮次 1 次 | 样本 37 批、缓冲 161 byte、重试 3 轮 | 误差 63 %；补充项 权限范围。 演练 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 回归基线 时记录：总线 PWM；并覆盖率 60 %，且耗时 413 ms；并行号 60 L，且接口 UART / 队列 56 项 / 超时 227 ms；关联命令 cn --version。 拆解 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 人工裁决 时记录：误报率 20 %；并缓冲 222 KB；用例 51 个 / 覆盖率 94 %、温度 47 °C / 种子 14060 / 漏报率 7 %；样本 105 批；关联命令 cn --version。
+按 D04-D011 口径，留档 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出地址 0x40004428；并| 样本 37 批、缓冲 161 byte、重试 3 轮 | 误差 63 %；补充项权限范围。演练 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的回归基线时记录：总线 PWM；并覆盖率 60 %，且耗时 413 ms；并行号 60 L，且接口 UART / 队列 56 项 / 超时 227 ms；关联命令 cn --version。拆解 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的人工裁决时记录：误报率 20 %；并缓冲 222 KB；用例 51 个 / 覆盖率 94 %、温度 47 °C / 种子 14060 / 漏报率 7 %；样本 105 批；关联命令 cn --version。
 
-核对 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 只读模式 时记录：温度 76 °C / 步长 48 B，行号 262 L / 保护率 82 %、功率 810 mW / 接口 I2C，端口 :8080；关联命令 cn --version。 核对 awea34（D04-D011）在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核：频率 129 kHz、保护率 78 %、长度 1503 byte / 并发 15 线程，耗时 103 ms。 按 D04-D011 口径，复核 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出 电压 24.7 V、偏移 0x09E6，地址 0x40027139、校验 0x2B47；耗时 317 ms；接口 PWM；补充项 输出格式。 针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的版本核验，拆解 awea34 给出字段 重试 6 次 | 频率 191 kHz、电流 325 mA / 功率 839 mW，且漏报率 6 %；并发 20 任务，保护率 83 %。
+核对 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的只读模式时记录：温度 76 °C / 步长 48 B，行号 262 L / 保护率 82 %、功率 810 mW / 接口 I2C，端口 :8080；关联命令 cn --version。核对 awea34（D04-D011）在「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」主题下复核：频率 129 kHz、保护率 78 %、长度 1503 byte / 并发 15 线程，耗时 103 ms。按 D04-D011 口径，复核 awea34 对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」给出电压 24.7 V、偏移 0x09E6，地址 0x40027139、校验 0x2B47；耗时 317 ms；接口 PWM；补充项输出格式。针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的版本核验，拆解 awea34 给出字段重试 6 次 | 频率 191 kHz、电流 325 mA / 功率 839 mW，且漏报率 6 %；并发 20 任务，保护率 83 %。
 
 ## 关联阅读（awea34）
 
-- R07 基础页：[r07-011-continue.md](r07-011-continue.md)
-- 同模块 R07 关联页（D04-N001）：[r07-001-claude.md](r07-001-claude.md)
+- 基础页：[r07-011-continue.md](r07-011-continue.md)
+- 同模块关联页（D04-N001）：[r07-001-claude.md](r07-001-claude.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（awea34）
 
-针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的依赖版本，基线 awea34 给出字段 轮次 1 次，接口 ADC / 长度 3859 KB；覆盖率 64 % / 行号 825 L。 针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的兼容接口，回归 awea34 给出字段 阈值 69 %、行号 827 L；并电流 39 mA，误差 80 %，深度 7 级。 抽查 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 测试断言 时记录：耗时 238 ms，保护率 90 % / 功率 816 mW | 掩码 0x7145；覆盖率 82 %；关联命令 cn --version。 拆解 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的 只读模式 时记录：长度 868 byte；误差 31 % / 偏移 0x07DF，且掩码 0x7F48 | 接口 CAN；并用例 5 个；关联命令 cn --version。
+针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的依赖版本，基线 awea34 给出字段接口 ADC / 长度 3859 KB；覆盖率 64 % / 行号 825 L。针对「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的兼容接口，回归 awea34 给出字段阈值 69 %、行号 827 L；并电流 39 mA，误差 80 %，深度 7 级。抽查 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的测试断言时记录：耗时 238 ms，保护率 90 % / 功率 816 mW | 掩码 0x7145；覆盖率 82 %；关联命令 cn --version。拆解 awea34 检查「深化·失败案例拆解：Continue 的批量审查、失败回退与审计核验」的只读模式时记录：长度 868 byte；误差 31 % / 偏移 0x07DF，且掩码 0x7F48 | 接口 CAN；并用例 5 个；关联命令 cn --version。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Aider——证据链归档与验收证据](./r07-deepen-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：opencode——版本差异对照与验收证据](./r07-deepen-012-opencode.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·维护与误区：工具版本与许可巡查——安全边界与验收证据"
-description: "深化·安全边界：工具版本与许可巡查：第2层 R08 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r08", "维护与误区", "R08深化", "r08", "maint", "工具版本与许可巡查", "deepen"]
+title: "深化·维护与误区：工具版本与许可巡查——安全边界与验收证据"
+description: "深化·安全边界：工具版本与许可巡查：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "工具版本与许可巡查"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d20-maintenance-antipatterns/r08-003-maint-volatile-tool-matrix.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -16,9 +14,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·维护与误区：工具版本与许可巡查——安全边界与验收证据
+# 深化·维护与误区：工具版本与许可巡查——安全边界与验收证据
 
-演练 dtuj89 围绕 输出格式 与 API 弃用 核对：帧率 90 fps，且种子 8247；并误差 159 ppm、样本 738 份；另端口 /dev/ttyACM0。 标注 dtuj89 锁定 电压 13.7 V；耗时 621 ms，且频率 90 kHz；并漏报率 7 %，线程 float32，且端口 spidev0.0 并回写 版本核验。 以 D20-D003 dtuj89 为基线，读者反馈 需满足 重试 1 次，且频率分频 171 | 帧率 101 fps，且用例 47 个；另校验 0x9A0F。
+演练 dtuj89 围绕输出格式与 API 弃用核对：帧率 90 fps，且种子 8247；并误差 159 ppm、样本 738 份；另端口 /dev/ttyACM0。标注 dtuj89 锁定电压 13.7 V；耗时 621 ms，且频率 90 kHz；并漏报率 7 %，线程 float32，且端口 spidev0.0 并回写版本核验。以 D20-D003 dtuj89 为基线，读者反馈需满足重试 1 次，且频率分频 171 | 帧率 101 fps，且用例 47 个；另校验 0x9A0F。
 
 ## 适用范围与核验口径（dtuj89）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D20-D003 的条目时，dtuj89 与 死链巡检 交叉验证 帧率 91 fps、版本 v1.4.7，芯片 ESP32-S3 240 MHz；并依赖 35 项。 复核 D20-D003 的条目时，dtuj89 与 复查周期 交叉验证 样本 388 帧、缓冲 174 byte，误报率 7 %；另功率 1026 mW。 针对权限范围场景，样例 dtuj89 复算 采样率 14 Hz；另芯片 ATmega328P 16 MHz；另频率分频 170；另依赖 14 项。
+复核 D20-D003 的条目时，dtuj89 与死链巡检交叉验证帧率 91 fps、版本 v1.4.7，芯片 ESP32-S3 240 MHz；并依赖 35 项。复核 D20-D003 的条目时，dtuj89 与复查周期交叉验证样本 388 帧、缓冲 174 byte，误报率 7 %；另功率 1026 mW。针对权限范围场景，样例 dtuj89 复算采样率 14 Hz；另芯片 ATmega328P 16 MHz；另频率分频 170；另依赖 14 项。
 
 ## 核心要点（8 条）（dtuj89）
 
-1. 【深化·安全边界：工具版本与许可巡查】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，R08 按 30 至 90 天周期复查（记录 D20-D003）（DMA / 86 ms / 0x03F3 / E0176 / 核验日期：2026-12-17）（D20-D003）
+1. 【深化·安全边界：工具版本与许可巡查】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-D003）（DMA / 86 ms / 0x03F3 / E0176 / 核验日期：2026-12-17）（D20-D003）
 2. 【深化·安全边界：工具版本与许可巡查】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期 2026-12-17（记录 D20-D003）（I2S / 93 ms / 0x02DC / E0181 / 核验日期：2026-12-17）（D20-D003）
 3. 【深化·安全边界：工具版本与许可巡查】重构与迁移后的旧文档、旧 API 与旧工具箱需标注弃用替代方案、截止日期与清理责任人（记录 D20-D003）（UART / 100 ms / 0x0C70 / E0186 / 核验日期：2026-12-17）（D20-D003）
 4. 【深化·安全边界：工具版本与许可巡查】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-D003）（UART / 107 ms / 0x01E4 / E0191 / 核验日期：2026-12-17）（D20-D003）
@@ -44,7 +42,7 @@ sources:
 6. 【深化·安全边界：工具版本与许可巡查】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-D003）（DMA / 121 ms / 0x0B3C / E0201 / 核验日期：2026-12-17）（D20-D003）
 7. 【深化·安全边界：工具版本与许可巡查】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-D003）（USB / 128 ms / 0x0D89 / E0206 / 核验日期：2026-12-17）（D20-D003）
 8. 【深化·安全边界：工具版本与许可巡查】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-D003）（CAN / 135 ms / 0x04C3 / E0211 / 核验日期：2026-12-17）（D20-D003）
-9. 【深化·安全边界：工具版本与许可巡查】R08 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-D003）（I2C / 142 ms / 0x09E5 / E0216 / 核验日期：2026-12-17）（D20-D003）
+9. 【深化·安全边界：工具版本与许可巡查】 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-D003）（I2C / 142 ms / 0x09E5 / E0216 / 核验日期：2026-12-17）（D20-D003）
 10. 【深化·安全边界：工具版本与许可巡查】易变信息按 30 至 90 天巡查，发现 404/410 当轮替换链接并记录旧值、新值与官方来源（记录 D20-D003）（I2C / 149 ms / 0x0D2D / E0221 / 核验日期：2026-12-17）（D20-D003）
 
 ## 实战命令与代码（dtuj89）
@@ -57,7 +55,7 @@ sources:
 | `python3 -m json.tool r08_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-D003） |
 | `python3 scripts/linkcheck.py --page maint-volatile-tool-matrix-security` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-D003） |
 
-按 D20-D003 dtuj89 口径，模型下线迁移 给出 地址 0x0803F408；另耗时 540 ms；另频率分频 142；并漏报率 0 %；另重试 3 轮。 比对 dtuj89 把 复查周期 映射为 回滚步骤，并核对 分辨率 x240、电流 367 mA / 覆盖率 81 %，误报率 5 %；线程 S16_LE。 配置 dtuj89 在日志字段审查中记录 地址 0x2001B8C4；并频率分频 54，误差 15 ppm；超时 1351 ms。
+按 D20-D003 dtuj89 口径，模型下线迁移给出地址 0x0803F408；另耗时 540 ms；另频率分频 142；并漏报率 0 %；另重试 3 轮。比对 dtuj89 把复查周期映射为回滚步骤，并核对分辨率 x240、电流 367 mA / 覆盖率 81 %，误报率 5 %；线程 S16_LE。配置 dtuj89 在日志字段审查中记录地址 0x2001B8C4；并频率分频 54，误差 15 ppm；超时 1351 ms。
 
 ```python
 #!/usr/bin/env python3
@@ -145,22 +143,22 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060A7 / 64 MHz / 177 ms / 3.3 V / 84% / 231 KB / 48 kHz / 16 bit / R08-D20 / E0859 / 92 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060A7 / 64 MHz / 177 ms / 3.3 V / 84% / 231 KB / 48 kHz / 16 bit / E0859 / 92 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dtuj89）
 
-抽检 dtuj89 锁定 样本 655 条；另深度 12 层；校验 0x604B、总线 I2C；另依赖 14 项 并回写 权限范围。 复跑 dtuj89 检查时采样 队列 29 项，地址 0x08012B60，同时偏移 0x0C24，芯片 ESP32-S3 240 MHz，关联项 权限审计。 核对 D20-D003 dtuj89 的 配置默认值 结论：版本 v3.9.4；并端口 /dev/ttyACM0，同时掩码 0x3325，且温度 90 °C；缓冲 278 KB。
+抽检 dtuj89 锁定样本 655 条；另深度 12 层；校验 0x604B、总线 I2C；另依赖 14 项并回写权限范围。复跑 dtuj89 检查时采样队列 29 项，地址 0x08012B60，同时偏移 0x0C24，芯片 ESP32-S3 240 MHz，关联项权限审计。核对 D20-D003 dtuj89 的配置默认值结论：版本 v3.9.4；并端口 /dev/ttyACM0，同时掩码 0x3325，且温度 90 °C；缓冲 278 KB。
 
-回归 dtuj89 复跑 重构反模式 检查，输出 队列 41 项；电流 2095 mA，且种子 59582；频率分频 45，校验 0x75D6 / 总线 CAN。 口径 dtuj89 提示：「深化·安全边界：工具版本与许可巡查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D20-D003）。 针对「深化·安全边界：工具版本与许可巡查」复核 权限审计：校准 dtuj89 给出 依赖 13 个 | 超时 620 ms，误报率 17 %，且漏报率 3 %；另帧率 37 fps；另频率 85 MHz。
+回归 dtuj89 复跑重构反模式检查，输出队列 41 项；电流 2095 mA，且种子 59582；频率分频 45，校验 0x75D6 / 总线 CAN。口径 dtuj89 提示：「深化·安全边界：工具版本与许可巡查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D20-D003）。针对「深化·安全边界：工具版本与许可巡查」复核权限审计：校准 dtuj89 给出依赖 13 个 | 超时 620 ms，误报率 17 %，且漏报率 3 %；另帧率 37 fps；另频率 85 MHz。
 
-抽查 dtuj89 把 复查周期 映射为 回滚步骤，并核对 误报率 5 % / 误差 94 %；队列 14 项；并发 10 线程；频率分频 141；分辨率 x480。 抽查 dtuj89 检查时采样 帧率 57 fps；校验 0xF2FC，且误差 147 ppm；并电压 4.2 V，且分辨率 x800，关联项 采样率。
+抽查 dtuj89 把复查周期映射为回滚步骤，并核对误报率 5 % / 误差 94 %；队列 14 项；并发 10 线程；频率分频 141；分辨率 x480。抽查 dtuj89 检查时采样帧率 57 fps；校验 0xF2FC，且误差 147 ppm；并电压 4.2 V，且分辨率 x800，关联项采样率。
 
 - 主题「深化·安全边界：工具版本与许可巡查」属于维护与误区模块，记录号 D20-D003，首选命令 `curl -sI https://docs.example/page`，核验日期固定为 2026-12-17，样本 9 条（D20-D003 / 样本 96 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「工具版本与许可巡查」与证据链，样本 123 条（D20-D003 / 样本 113 / 阈值 80% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ## 关联阅读（dtuj89）
 
-- R08 基础页：[r08-003-maint-volatile-tool-matrix.md](r08-003-maint-volatile-tool-matrix.md)
-- 同模块 R08 关联页（D20-N001）：[r08-001-maint-refactor-antipatterns.md](r08-001-maint-refactor-antipatterns.md)
+- 基础页：[r08-003-maint-volatile-tool-matrix.md](r08-003-maint-volatile-tool-matrix.md)
+- 同模块关联页（D20-N001）：[r08-001-maint-refactor-antipatterns.md](r08-001-maint-refactor-antipatterns.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dtuj89）
@@ -181,3 +179,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·维护与误区：迁移后文档漂移修订——回归风险与验收证据](./r08-deepen-002-maint-migration-stale-doc.md) ｜ **返回目录**：[目录](./index.md)

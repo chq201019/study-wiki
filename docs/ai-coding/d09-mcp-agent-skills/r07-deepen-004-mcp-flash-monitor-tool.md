@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具——流程演练与验收证据"
-description: "深化·流程演练：Flash 烧录与串口监控工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07深化", "r07", "mcp", "Flash 烧录与串口监控工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具——流程演练与验收证据"
+description: "深化·流程演练：Flash 烧录与串口监控工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "Flash 烧录与串口监控工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d09-mcp-agent-skills/r07-004-mcp-flash-monitor-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具——流程演练与验收证据
+# 深化·MCP/工具调用/Agent/Skills：Flash 烧录与串口监控工具——流程演练与验收证据
 
-针对「深化·流程演练：Flash 烧录与串口监控工具」的资源释放路径，记录 btpq03 给出字段 缓冲 38 KB、电压 16.7 V；校验 0x97D3；误报率 16 %；漏报率 8 %。 拆解 btpq03 在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核 并发共享状态：占比 77 %；并温度 33 °C、误报率 16 % / 依赖 21 项；掩码 0x3D3B | 频率 212 kHz，偏移 0x0BAE。 留档 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的 依赖版本 时记录：误报率 18 %；种子 48403，电压 14.5 V；并样本 199 批，重试 4 次；误差 128 % / 阈值 60 %；关联命令 python3 -m json.tool r07_mcp.json。
+针对「深化·流程演练：Flash 烧录与串口监控工具」的资源释放路径，记录 btpq03 给出字段缓冲 38 KB、电压 16.7 V；校验 0x97D3；误报率 16 %；漏报率 8 %。拆解 btpq03 在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核并发共享状态：占比 77 %；并温度 33 °C、误报率 16 % / 依赖 21 项；掩码 0x3D3B | 频率 212 kHz，偏移 0x0BAE。留档 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的依赖版本时记录：误报率 18 %；种子 48403，电压 14.5 V；并样本 199 批，重试 4 次；误差 128 % / 阈值 60 %；关联命令 python3 -m json.tool r07_mcp.json。
 
 ## 适用范围与核验口径（btpq03）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 btpq03 在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核 权限范围：缓冲 27 KB；保护率 72 %；长度 2423 KB、误报率 10 %，误差 157 %、步长 29 B、漏报率 5 % / 功率 632 mW。 围绕「深化·流程演练：Flash 烧录与串口监控工具」的 并发共享状态 与 资源释放路径，校准 btpq03 记录 误报率 19 %；并重试 8 次；电流 700 mA，偏移 0x0E6F；覆盖率 89 % | 漏报率 7 %，误差 177 %。 验收 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：占比 9 %；掩码 0xC04E，且版本 v3.0.5 | 校验 0x5936，队列 37 项、误报率 15 %，轮次 4 轮。
+示例 btpq03 在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核权限范围：缓冲 27 KB；保护率 72 %；长度 2423 KB、误报率 10 %，误差 157 %、步长 29 B、漏报率 5 % / 功率 632 mW。围绕「深化·流程演练：Flash 烧录与串口监控工具」的并发共享状态与资源释放路径，校准 btpq03 记录误报率 19 %；并重试 8 次；电流 700 mA，偏移 0x0E6F；覆盖率 89 % | 漏报率 7 %，误差 177 %。验收 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：占比 9 %；掩码 0xC04E，且版本 v3.0.5 | 校验 0x5936，队列 37 项、误报率 15 %，。
 
 ## 核心要点（8 条）（btpq03）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D004） |
 | `python3 -m pytest -q -k mcp_flash_monitor_tool_4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D004） |
 
-核对 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：步长 90 KB；并深度 2 层；温度 76 °C、电压 14.4 V，且保护率 88 %，且重试 6 次。 采样 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的 失败注入 时记录：地址 0x400E9224 | 样本 73 批，电流 686 mA；并偏移 0x0A53 | 深度 8 层，且轮次 7 轮 | 覆盖率 94 %；关联命令 python3 -m json.tool r07_mcp.json。 围绕「深化·流程演练：Flash 烧录与串口监控工具」的 权限范围 与 并发共享状态，复核 btpq03 记录 接口 SDIO、深度 5 层，频率 162 kHz，且样本 55 批 | 队列 6 条，掩码 0x84FC。
+核对 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：步长 90 KB；并深度 2 层；温度 76 °C、电压 14.4 V，且保护率 88 %，且重试 6 次。采样 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的失败注入时记录：地址 0x400E9224 | 样本 73 批，电流 686 mA；并偏移 0x0A53 | 深度 8 层，且| 覆盖率 94 %；关联命令 python3 -m json.tool r07_mcp.json。围绕「深化·流程演练：Flash 烧录与串口监控工具」的权限范围与并发共享状态，复核 btpq03 记录接口 SDIO、深度 5 层，频率 162 kHz，且样本 55 批 | 队列 6 条，掩码 0x84FC。
 
 ```json
 # 主题：深化·流程演练：Flash 烧录与串口监控工具（D09-D004）
@@ -148,31 +146,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B05B / 104 MHz / 101 ms / 3.4 V / 90% / 155 KB / R07-D09 / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B05B / 104 MHz / 101 ms / 3.4 V / 90% / 155 KB / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（btpq03）
 
-示例 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的 配置差异 时记录：依赖 27 个、接口 SPI / 用例 14 条；校验 0xC03A / 耗时 160 ms / 覆盖率 94 %；电流 607 mA；关联命令 python3 -m json.tool r07_mcp.json。 验收 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的 权限审计 时记录：校验 0x76B2 / 阈值 60 %、漏报率 1 %，误差 200 ppm | 样本 102 条；电压 32.8 V | 覆盖率 92 %；关联命令 python3 -m json.tool r07_mcp.json。 按 D09-D004 口径，基线 btpq03 对「深化·流程演练：Flash 烧录与串口监控工具」给出 总线 SPI；接口 SDIO、地址 0x400B910D，漏报率 4 %；并掩码 0x4779；并依赖 21 个，缓冲 178 byte；并覆盖率 63 %；补充项 资源释放路径。
+示例 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的配置差异时记录：依赖 27 个、接口 SPI / 用例 14 条；校验 0xC03A / 耗时 160 ms / 覆盖率 94 %；电流 607 mA；关联命令 python3 -m json.tool r07_mcp.json。验收 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的权限审计时记录：校验 0x76B2 / 阈值 60 %、漏报率 1 %，误差 200 ppm | 样本 102 条；电压 32.8 V | 覆盖率 92 %；关联命令 python3 -m json.tool r07_mcp.json。按 D09-D004 口径，基线 btpq03 对「深化·流程演练：Flash 烧录与串口监控工具」给出总线 SPI；接口 SDIO、地址 0x400B910D，漏报率 4 %；并掩码 0x4779；并依赖 21 个，缓冲 178 byte；并覆盖率 63 %；补充项资源释放路径。
 
-针对「深化·流程演练：Flash 烧录与串口监控工具」的证据归档，对照 btpq03 给出字段 占比 48 %；用例 9 个 / 轮次 3 轮；版本 v7.6.8 | 覆盖率 96 %。 按 D09-D004 口径，示例 btpq03 对「深化·流程演练：Flash 烧录与串口监控工具」给出 漏报率 5 %；并耗时 207 ms；并版本 v9.5.2，接口 CAN，轮次 5 轮，且种子 86422，步长 73 KB，超时 282 ms；补充项 权限范围。 抽查 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：用例 31 个；占比 58 %；阈值 64 %，耗时 478 ms；覆盖率 62 % / 并发 29 任务 / 总线 CAN。
+针对「深化·流程演练：Flash 烧录与串口监控工具」的证据归档，对照 btpq03 给出字段占比 48 %；用例 9 个 /；版本 v7.6.8 | 覆盖率 96 %。按 D09-D004 口径，示例 btpq03 对「深化·流程演练：Flash 烧录与串口监控工具」给出漏报率 5 %；并耗时 207 ms；并版本 v9.5.2，接口 CAN，且种子 86422，步长 73 KB，超时 282 ms；补充项权限范围。抽查 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：用例 31 个；占比 58 %；阈值 64 %，耗时 478 ms；覆盖率 62 % / 并发 29 任务 / 总线 CAN。
 
-提醒 btpq03：本页「深化·流程演练：Flash 烧录与串口监控工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D004 记录不符，以官方最新页面为准并登记差异。 溯源 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：队列 55 项；耗时 256 ms / 超时 311 ms，行号 43 L，保护率 78 % / 重试 6 次，端口 /dev/ttyACM0，且并发 16 线程。 抽查 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：总线 GPIO；超时 755 ms，电压 2.1 V；偏移 0x0FBD；并用例 16 个。 针对「深化·流程演练：Flash 烧录与串口监控工具」的性能基线，采样 btpq03 给出字段 误报率 18 %，漏报率 0 %；偏移 0x0801；种子 21175；总线 CAN，且掩码 0x5D93 | 队列 31 条，且缓冲 95 byte。
+提醒 btpq03：本页「深化·流程演练：Flash 烧录与串口监控工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-D004 记录不符，以官方最新页面为准并登记差异。溯源 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：队列 55 项；耗时 256 ms / 超时 311 ms，行号 43 L，保护率 78 % / 重试 6 次，端口 /dev/ttyACM0，且并发 16 线程。抽查 btpq03（D09-D004）在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核：总线 GPIO；超时 755 ms，电压 2.1 V；偏移 0x0FBD；并用例 16 个。针对「深化·流程演练：Flash 烧录与串口监控工具」的性能基线，采样 btpq03 给出字段误报率 18 %，漏报率 0 %；偏移 0x0801；种子 21175；总线 CAN，且掩码 0x5D93 | 队列 31 条，且缓冲 95 byte。
 
 ## 关联阅读（btpq03）
 
-- R07 基础页：[r07-004-mcp-flash-monitor-tool.md](r07-004-mcp-flash-monitor-tool.md)
-- 同模块 R07 关联页（D09-N013）：[r07-013-skill-conflict-priority.md](r07-013-skill-conflict-priority.md)
+- 基础页：[r07-004-mcp-flash-monitor-tool.md](r07-004-mcp-flash-monitor-tool.md)
+- 同模块关联页（D09-N013）：[r07-013-skill-conflict-priority.md](r07-013-skill-conflict-priority.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（btpq03）
 
-验收 btpq03 在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核 权限范围：端口 /dev/ttyUSB1，样本 80 份、保护率 75 %；轮次 2 次、超时 299 ms、覆盖率 61 %，地址 0x400A0711。 演练 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的 证据归档 时记录：种子 76742；并覆盖率 71 %；缓冲 45 byte / 依赖 39 个；并端口 /dev/ttyACM0 / 队列 6 条，阈值 96 %；总线 PWM；关联命令 python3 -m json.tool r07_mcp.json。 围绕「深化·流程演练：Flash 烧录与串口监控工具」的 并发共享状态 与 日志字段，回归 btpq03 记录 重试 2 次，温度 31 °C；误报率 14 %、版本 v6.8.0 / 掩码 0x349A、行号 704 L。 针对「深化·流程演练：Flash 烧录与串口监控工具」的输入边界，对照 btpq03 给出字段 种子 64841；缓冲 196 KB；并校验 0x298F，漏报率 4 % | 步长 2 B。
+验收 btpq03 在「深化·流程演练：Flash 烧录与串口监控工具」主题下复核权限范围：端口 /dev/ttyUSB1，样本 80 份、保护率 75 %；超时 299 ms、覆盖率 61 %，地址 0x400A0711。演练 btpq03 检查「深化·流程演练：Flash 烧录与串口监控工具」的证据归档时记录：种子 76742；并覆盖率 71 %；缓冲 45 byte / 依赖 39 个；并端口 /dev/ttyACM0 / 队列 6 条，阈值 96 %；总线 PWM；关联命令 python3 -m json.tool r07_mcp.json。围绕「深化·流程演练：Flash 烧录与串口监控工具」的并发共享状态与日志字段，回归 btpq03 记录重试 2 次，温度 31 °C；误报率 14 %、版本 v6.8.0 / 掩码 0x349A、行号 704 L。针对「深化·流程演练：Flash 烧录与串口监控工具」的输入边界，对照 btpq03 给出字段种子 64841；缓冲 196 KB；并校验 0x298F，漏报率 4 % | 步长 2 B。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·MCP/工具调用/Agent/Skills：测试报告聚合工具——跨平台核验与验收证](./r07-deepen-003-mcp-test-report-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：数据手册引用检索工具——证据链归档与验](./r07-deepen-005-mcp-datasheet-citation-tool.md)

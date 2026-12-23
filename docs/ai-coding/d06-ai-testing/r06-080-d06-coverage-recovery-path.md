@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：故障恢复路径 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：故障恢复路径：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "recovery"]
+title: "覆盖率与盲区治理：故障恢复路径的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：故障恢复路径：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "recovery"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：故障恢复路径 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：故障恢复路径的分支、条件、状态迁移与异常路径覆盖
 
-记录 nxqg88：重试 1 轮；超时 318 ms；总线 SPI；阈值 82 %；步长 14 B。 基线 nxqg88：偏移 0xBC56，掩码 0x9813，校验 0x2BDB，接口 SPI，电压 2.5 V；主题 覆盖率与盲区治理：故障恢复路径。 跟踪 nxqg88：电流 347 mA；电压 2.0 V；超时 255 ms；校验 0x90EA；阈值 95 %；掩码 0x7B9E。
+记录 nxqg88：重试 1 轮；超时 318 ms；总线 SPI；阈值 82 %；步长 14 B。基线 nxqg88：偏移 0xBC56，掩码 0x9813，校验 0x2BDB，接口 SPI，电压 2.5 V；主题覆盖率与盲区治理：故障恢复路径。跟踪 nxqg88：电流 347 mA；电压 2.0 V；超时 255 ms；校验 0x90EA；阈值 95 %；掩码 0x7B9E。
 
 ## 适用范围与核验口径（zourvk）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 nxqg88：偏移 0xBC56、阈值 87 %、时钟 24 MHz、超时 536 ms、功率 874 mW。 跟踪 nxqg88：超时 62 ms，样本 64 组，时钟 73 MHz，功率 442 mW，阈值 75 %。 记录 nxqg88：接口 I2C；重试 4 次；频率 795 kHz；校验 0x90EA；电压 2.2 V；偏移 0xD987。
+对照 nxqg88：偏移 0xBC56、阈值 87 %、时钟 24 MHz、超时 536 ms、功率 874 mW。跟踪 nxqg88：超时 62 ms，样本 64 组，时钟 73 MHz，功率 442 mW，阈值 75 %。记录 nxqg88：接口 I2C；重试 4 次；频率 795 kHz；校验 0x90EA；电压 2.2 V；偏移 0xD987。
 
 ## 核心要点（8 条）（zourvk）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k recovery_path` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-080） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-080） |
 
-对照 nxqg88：电压 2.3 V，阈值 91 %，校验 0x2BDB，电流 326 mA。 验收 nxqg88：样本 49 组；掩码 0x9813；时钟 59 MHz；总线 DMA。 基线 nxqg88：样本 57 组、总线 PWM、超时 300 ms、接口 ADC、校验 0x9712、时钟 59 MHz。
+对照 nxqg88：电压 2.3 V，阈值 91 %，校验 0x2BDB，电流 326 mA。验收 nxqg88：样本 49 组；掩码 0x9813；时钟 59 MHz；总线 DMA。基线 nxqg88：样本 57 组、总线 PWM、超时 300 ms、接口 ADC、校验 0x9712、时钟 59 MHz。
 
 ```python
 # 故障恢复路径 分支覆盖（D06-new-080）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 83 --report reports/coverage-recovery-pat
 
 ## 可核验事实清单（10 条）（zourvk）
 
-- **事实 1：** 记录 D06-new-080：故障恢复路径 使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0FF2 / 242 ms / 3.0 V / DMA / E0184 / 核验日期：2026-12-17）（D06-new-080）
+- **事实 1：** 记录 D06-new-080：故障恢复路径使用 coverage.py / gcov / llvm-cov，主命令 `coverage run -m pytest && coverage report -m`（0x0FF2 / 242 ms / 3.0 V / DMA / E0184 / 核验日期：2026-12-17）（D06-new-080）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「故障恢复路径」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x00A4 / 15 ms / 3.1 V / GPIO / E0187 / 核验日期：2026-12-17）（D06-new-080）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x0B2B / 28 ms / 3.2 V / CAN / E0190 / 核验日期：2026-12-17）（D06-new-080）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0616 / 41 ms / 3.3 V / CAN / E0193 / 核验日期：2026-12-17）（D06-new-080）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 83 --report reports/coverage-recovery-pat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C045 / 112 MHz / 79 ms / 3.1 V / 85% / 133 KB / R06-D06 / E01035 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C045 / 112 MHz / 79 ms / 3.1 V / 85% / 133 KB / E01035 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zourvk）
 
-基线 nxqg88：掩码 0xD1B9；功率 583 mW；接口 GPIO；电流 836 mA。 验收 nxqg88：样本 45 份、掩码 0x9813、步长 50 B、频率 316 kHz、校验 0x9712、重试 6 次。 口径 nxqg88：接口 CAN、温度 48 °C、样本 117 组、重试 8 次、功率 828 mW；命令 coverage run -m pytest && coverage report -m。
+基线 nxqg88：掩码 0xD1B9；功率 583 mW；接口 GPIO；电流 836 mA。验收 nxqg88：样本 45 份、掩码 0x9813、步长 50 B、频率 316 kHz、校验 0x9712、重试 6 次。口径 nxqg88：接口 CAN、温度 48 °C、样本 117 组、重试 8 次、功率 828 mW；命令 coverage run -m pytest && coverage report -m。
 
-配置 nxqg88：电流 442 mA；电压 3.3 V；接口 UART；超时 456 ms；重试 3 轮。 跟踪 nxqg88：功率 323 mW，频率 652 kHz，时钟 240 MHz，校验 0x90EA。 验收 nxqg88：电压 1.8 V，频率 435 kHz，超时 582 ms，阈值 94 %，接口 CAN，功率 296 mW。
+配置 nxqg88：电流 442 mA；电压 3.3 V；接口 UART；超时 456 ms；重试 3 轮。跟踪 nxqg88：功率 323 mW，频率 652 kHz，时钟 240 MHz，校验 0x90EA。验收 nxqg88：电压 1.8 V，频率 435 kHz，超时 582 ms，阈值 94 %，接口 CAN，功率 296 mW。
 
-配置 nxqg88：步长 9 B、样本 91 条、电流 630 mA、频率 35 kHz、总线 SPI、重试 8 次。 示例 nxqg88：样本 70 份；温度 68 °C；校验 0x2BDB；接口 ADC；重试 7 次；步长 36 B。 复核 nxqg88：频率 585 kHz，时钟 231 MHz，电流 589 mA，超时 454 ms，电压 2.7 V。 归档 nxqg88：偏移 0xBC56；阈值 95 %；总线 SPI；温度 59 °C；校验 0x9712。 归档 nxqg88：时钟 219 MHz，校验 0x3699，步长 57 B，偏移 0x122B。
+配置 nxqg88：步长 9 B、样本 91 条、电流 630 mA、频率 35 kHz、总线 SPI、重试 8 次。示例 nxqg88：样本 70 份；温度 68 °C；校验 0x2BDB；接口 ADC；重试 7 次；步长 36 B。复核 nxqg88：频率 585 kHz，时钟 231 MHz，电流 589 mA，超时 454 ms，电压 2.7 V。归档 nxqg88：偏移 0xBC56；阈值 95 %；总线 SPI；温度 59 °C；校验 0x9712。归档 nxqg88：时钟 219 MHz，校验 0x3699，步长 57 B，偏移 0x122B。
 
 ## 关联阅读（zourvk）
 
-- R06 配套深化页：[r06-deepen-080-d06-coverage-recovery-path.md](r06-deepen-080-d06-coverage-recovery-path.md)
-- 同模块 R06 关联页（D06-new-077）：[r06-077-d06-coverage-concurrency-interleave.md](r06-077-d06-coverage-concurrency-interleave.md)
+- 配套深化页：[r06-deepen-080-d06-coverage-recovery-path.md](r06-deepen-080-d06-coverage-recovery-path.md)
+- 同模块关联页（D06-new-077）：[r06-077-d06-coverage-concurrency-interleave.md](r06-077-d06-coverage-concurrency-interleave.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mgs64：样本 45 条，阈值 75%，超时 428 ms，校验 0x0CC3，PWM 总线 73 MHz，主题 覆盖率与盲区治理：故障恢复路径，核验日期 2026-12-17。 记录 mgs64：样本 14 条，阈值 62%，超时 416 ms，校验 0x0DEB，UART 总线 22 MHz，主题 覆盖率与盲区治理：故障恢复路径，核验日期 2026-12-17。 记录 mgs64：样本 25 条，阈值 72%，超时 313 ms，校验 0x00DC，PWM 总线 138 MHz，主题 覆盖率与盲区治理：故障恢复路径，核验日期 2026-12-17。
+记录 mgs64：样本 45 条，阈值 75%，超时 428 ms，校验 0x0CC3，PWM 总线 73 MHz，主题覆盖率与盲区治理：故障恢复路径，核验日期 2026-12-17。记录 mgs64：样本 14 条，阈值 62%，超时 416 ms，校验 0x0DEB，UART 总线 22 MHz，主题覆盖率与盲区治理：故障恢复路径，核验日期 2026-12-17。记录 mgs64：样本 25 条，阈值 72%，超时 313 ms，校验 0x00DC，PWM 总线 138 MHz，主题覆盖率与盲区治理：故障恢复路径，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zourvk）
 
-复核 nxqg88：掩码 0xD1B9、温度 75 °C、功率 631 mW、校验 0x90EA、步长 19 B。 配置 nxqg88：校验 0x7CCF、电压 2.3 V、偏移 0xFF68、超时 66 ms。 口径 nxqg88：超时 296 ms、步长 50 B、频率 287 kHz、重试 7 次。 样例 nxqg88：偏移 0xBC56，阈值 64 %，掩码 0x9271，电压 3.6 V，电流 323 mA，步长 48 B。 提醒 nxqg88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：故障恢复路径」记录不符以官方最新页面为准。 核对 nxqg88：记录 D06-new-080 的主题为「覆盖率与盲区治理：故障恢复路径」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
+复核 nxqg88：掩码 0xD1B9、温度 75 °C、功率 631 mW、校验 0x90EA、步长 19 B。配置 nxqg88：校验 0x7CCF、电压 2.3 V、偏移 0xFF68、超时 66 ms。口径 nxqg88：超时 296 ms、步长 50 B、频率 287 kHz、重试 7 次。样例 nxqg88：偏移 0xBC56，阈值 64 %，掩码 0x9271，电压 3.6 V，电流 323 mA，步长 48 B。提醒 nxqg88：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：故障恢复路径」记录不符以官方最新页面为准。核对 nxqg88：记录 D06-new-080 的主题为「覆盖率与盲区治理：故障恢复路径」，命令 coverage run -m pytest && coverage report -m 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：平台条件编译的分支、条件、状态迁移与异常路径覆盖](./r06-079-d06-coverage-platform-ifdef.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理：随机种子的随机、时间、端口、顺序与资源隔离](./r06-081-d06-flaky-random-seed.md)

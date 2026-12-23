@@ -1,9 +1,8 @@
 ---
-title: "Kilo Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Kilo Code 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "kilo-code"]
+title: "Kilo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Kilo Code 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "kilo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Kilo Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Kilo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-归档 yung92：总线 ADC、电压 2.3 V、频率 103 kHz、步长 62 B、样本 108 组、功率 294 mW。 核对 yung92：总线 CAN，接口 GPIO，样本 96 份，超时 354 ms，阈值 55 %，电流 669 mA；主题 Kilo Code 的非交互配置、权限沙箱与测试门禁。 核对 yung92：超时 370 ms；步长 4 KB；掩码 0xE1CE；频率 770 kHz；接口 I2C。
+归档 yung92：总线 ADC、电压 2.3 V、频率 103 kHz、步长 62 B、样本 108 组、功率 294 mW。核对 yung92：总线 CAN，接口 GPIO，样本 96 份，超时 354 ms，阈值 55 %，电流 669 mA；主题 Kilo Code 的非交互配置、权限沙箱与测试门禁。核对 yung92：超时 370 ms；步长 4 KB；掩码 0xE1CE；频率 770 kHz；接口 I2C。
 
 ## 适用范围与核验口径（okigli）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://kilocode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 yung92：超时 264 ms，功率 292 mW，掩码 0xE1CE，步长 15 B，偏移 0x3496。 记录 yung92：接口 GPIO，校验 0x04B7，电流 255 mA，掩码 0x3A56。 复核 yung92：接口 I2C，功率 195 mW，温度 63 °C，总线 UART，频率 799 kHz，偏移 0xA4AA。
+对照 yung92：超时 264 ms，功率 292 mW，掩码 0xE1CE，步长 15 B，偏移 0x3496。记录 yung92：接口 GPIO，校验 0x04B7，电流 255 mA，掩码 0x3A56。复核 yung92：接口 I2C，功率 195 mW，温度 63 °C，总线 UART，频率 799 kHz，偏移 0xA4AA。
 
 ## 核心要点（8 条）（okigli）
 
@@ -39,7 +38,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`kilo run --non-interactive --timeout 143`，需设置最大轮数与超时避免失控（ADC / 35 ms / 核验日期：2026-12-17）（D04-new-009）
 3. 配置文件位置为 .kilocode/rules，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 42 ms / 核验日期：2026-12-17）（D04-new-009）
 4. 工具接入点为 .kilocode/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 49 ms / 核验日期：2026-12-17）（D04-new-009）
-5. 门禁能力为 模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（SPI / 56 ms / 核验日期：2026-12-17）（D04-new-009）
+5. 门禁能力为模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（SPI / 56 ms / 核验日期：2026-12-17）（D04-new-009）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 63 ms / 核验日期：2026-12-17）（D04-new-009）
 7. 自动化测试任务将输入上下文控制在 28000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 70 ms / 核验日期：2026-12-17）（D04-new-009）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（CAN / 77 ms / 核验日期：2026-12-17）（D04-new-009）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-009） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-009） |
 
-对照 yung92：样本 39 组，重试 2 轮，接口 I2C，偏移 0x10DA，电流 781 mA。 配置 yung92：样本 83 组；温度 78 °C；重试 8 轮；接口 DMA；时钟 51 MHz；步长 60 B。 复核 yung92：步长 55 B，校验 0x04B7，总线 UART，温度 22 °C，电压 2.4 V，功率 757 mW。
+对照 yung92：样本 39 组，重试 2 轮，接口 I2C，偏移 0x10DA，电流 781 mA。配置 yung92：样本 83 组；温度 78 °C；重试 8 轮；接口 DMA；时钟 51 MHz；步长 60 B。复核 yung92：步长 55 B，校验 0x04B7，总线 UART，温度 22 °C，电压 2.4 V，功率 757 mW。
 
 ```markdown
 # Kilo Code 规则文件（D04-new-009）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0B0 / 112 MHz / 186 ms / 3.1 V / 88% / 240 KB / R06-D04 / E0408 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0B0 / 112 MHz / 186 ms / 3.1 V / 88% / 240 KB / E0408 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（okigli）
 
-核对 yung92：接口 ADC，电流 406 mA，样本 102 组，重试 1 次，时钟 9 MHz。 验收 yung92：校验 0xB0B6，温度 34 °C，掩码 0xE1CE，电压 3.1 V，频率 202 kHz。 基线 yung92：掩码 0x7ED6，电流 312 mA，偏移 0x194D，功率 284 mW；命令 kilo --version。
+核对 yung92：接口 ADC，电流 406 mA，样本 102 组，重试 1 次，时钟 9 MHz。验收 yung92：校验 0xB0B6，温度 34 °C，掩码 0xE1CE，电压 3.1 V，频率 202 kHz。基线 yung92：掩码 0x7ED6，电流 312 mA，偏移 0x194D，功率 284 mW；命令 kilo --version。
 
-配置 yung92：频率 638 kHz、偏移 0x1256、温度 70 °C、阈值 86 %、时钟 152 MHz、样本 77 条。 跟踪 yung92：电流 725 mA、步长 30 KB、电压 2.2 V、功率 416 mW。 对照 yung92：频率 217 kHz、超时 202 ms、掩码 0xE1CE、时钟 85 MHz、步长 5 KB、偏移 0xA4AA。
+配置 yung92：频率 638 kHz、偏移 0x1256、温度 70 °C、阈值 86 %、时钟 152 MHz、样本 77 条。跟踪 yung92：电流 725 mA、步长 30 KB、电压 2.2 V、功率 416 mW。对照 yung92：频率 217 kHz、超时 202 ms、掩码 0xE1CE、时钟 85 MHz、步长 5 KB、偏移 0xA4AA。
 
-配置 yung92：电压 2.8 V，超时 274 ms，总线 SPI，温度 94 °C，样本 117 份，阈值 83 %。 口径 yung92：电流 490 mA、重试 5 次、电压 3.3 V、校验 0x2D7D、功率 602 mW。 样例 yung92：阈值 66 %；频率 459 kHz；时钟 34 MHz；超时 229 ms。 示例 yung92：掩码 0x7ED6，样本 50 份，时钟 40 MHz，功率 372 mW，总线 CAN。 复核 yung92：温度 32 °C、频率 414 kHz、偏移 0x194D、校验 0x2D7D。
+配置 yung92：电压 2.8 V，超时 274 ms，总线 SPI，温度 94 °C，样本 117 份，阈值 83 %。口径 yung92：电流 490 mA、重试 5 次、电压 3.3 V、校验 0x2D7D、功率 602 mW。样例 yung92：阈值 66 %；频率 459 kHz；时钟 34 MHz；超时 229 ms。示例 yung92：掩码 0x7ED6，样本 50 份，时钟 40 MHz，功率 372 mW，总线 CAN。复核 yung92：温度 32 °C、频率 414 kHz、偏移 0x194D、校验 0x2D7D。
 
 ## 关联阅读（okigli）
 
-- R06 配套深化页：[r06-deepen-009-kilo-code.md](r06-deepen-009-kilo-code.md)
-- 同模块 R06 关联页（D04-new-010）：[r06-010-aider.md](r06-010-aider.md)
+- 配套深化页：[r06-deepen-009-kilo-code.md](r06-deepen-009-kilo-code.md)
+- 同模块关联页（D04-new-010）：[r06-010-aider.md](r06-010-aider.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ogd87：样本 15 条，阈值 92%，超时 460 ms，校验 0x02BE，I2C 总线 232 MHz，主题 Kilo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ogd87：样本 51 条，阈值 63%，超时 276 ms，校验 0x009D，PWM 总线 86 MHz，主题 Kilo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ogd87：样本 87 条，阈值 70%，超时 298 ms，校验 0x03D9，CAN 总线 12 MHz，主题 Kilo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 ogd87：样本 15 条，阈值 92%，超时 460 ms，校验 0x02BE，I2C 总线 232 MHz，主题 Kilo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ogd87：样本 51 条，阈值 63%，超时 276 ms，校验 0x009D，PWM 总线 86 MHz，主题 Kilo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ogd87：样本 87 条，阈值 70%，超时 298 ms，校验 0x03D9，CAN 总线 12 MHz，主题 Kilo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（okigli）
 
-对照 yung92：频率 283 kHz，步长 10 B，电流 542 mA，样本 62 组。 记录 yung92：接口 PWM、电压 3.3 V、电流 382 mA、步长 13 KB、温度 16 °C、偏移 0xA4AA。 样例 yung92：样本 20 组；电流 155 mA；偏移 0x194D；温度 35 °C；阈值 83 %。 核对 yung92：步长 16 B，电压 3.1 V，掩码 0xE1CE，超时 432 ms，偏移 0x3496。 提醒 yung92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Kilo Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 yung92：记录 D04-new-009 的主题为「Kilo Code 的非交互配置、权限沙箱与测试门禁」，命令 kilo --version 的退出码与原始输出需一并归档。
+对照 yung92：频率 283 kHz，步长 10 B，电流 542 mA，样本 62 组。记录 yung92：接口 PWM、电压 3.3 V、电流 382 mA、步长 13 KB、温度 16 °C、偏移 0xA4AA。样例 yung92：样本 20 组；电流 155 mA；偏移 0x194D；温度 35 °C；阈值 83 %。核对 yung92：步长 16 B，电压 3.1 V，掩码 0xE1CE，超时 432 ms，偏移 0x3496。提醒 yung92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Kilo Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 yung92：记录 D04-new-009 的主题为「Kilo Code 的非交互配置、权限沙箱与测试门禁」，命令 kilo --version 的退出码与原始输出需一并归档。
 
 - Kilo Code 文档：[https://kilocode.ai/docs/](https://kilocode.ai/docs/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Kilo-Org/kilocode 仓库：[https://github.com/Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Roo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-008-roo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Aider：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-010-aider.md)

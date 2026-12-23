@@ -1,6 +1,6 @@
 ---
-title: "nRF52 工具链命令速查表：步进电机脉冲与方向（命令与验证）（nRF52840 Dongle · R04-002）"
-description: "nRF52 工具链命令速查表：步进电机脉冲与方向（命令与验证）；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：步进电机脉冲与方向（命令与验证）（nRF52840 Dongle）"
+description: "nRF52 工具链命令速查表：步进电机脉冲与方向（命令与验证）；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
@@ -8,12 +8,10 @@ tags:
   - "series/nrf52"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -24,9 +22,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：步进电机脉冲与方向（命令与验证）（nRF52840 Dongle · R04-002）
+# nRF52 工具链命令速查表：步进电机脉冲与方向（命令与验证）（nRF52840 Dongle）
 
-> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-002 ｜ **本页**：R04-002-nrf52-toolchain-motor
+> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,17 +32,17 @@ sources:
 - 芯片/内核：Cortex-M4F 64 MHz（nRF52840/52833/52832；nRF52810 为 M4 64 MHz）
 - 存储与 SDK：nRF52840 1 MB Flash/256 KB RAM；nRF52832 512 KB/64 KB；nRF52833 512 KB/128 KB；nRF52810 192 KB/24 KB；nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）
 - 文档版本：nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电机/执行器：nRF52 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电机/执行器：nRF52 电机/执行器驱动：PWM 外设 + GPIOTE/PPI（或 DPPIC）同步 + 外置 H 桥/舵机
 - 表型/平台组：工具链命令（nrf / nrf52）
 - 核验日期：2026-12-16
-- 本表编号：R04-002-nrf52-toolchain-motor
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜步进电机脉冲与方向（命令与复验）**：nRF52（适用 nRF52840 Dongle）以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为工具链，本篇聚焦「步进电机脉冲与方向（命令与复验）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-002-nrf52-toolchain-motor。
+1. **主题定位与适用范围｜步进电机脉冲与方向（命令与复验）**：nRF52（适用 nRF52840 Dongle）以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为工具链，本篇聚焦「步进电机脉冲与方向（命令与复验）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **步进电机脉冲与方向（命令与复验）｜工具链与版本基线**：nRF52 运用 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）；Cortex-M4F 64 MHz（nRF52840/52833/52832；nRF52810 为 M4 64 MHz），nRF52840 1 MB Flash/256 KB RAM；nRF52832 512 KB/64 KB；nRF52833 512 KB/128 KB；nRF52810 192 KB/24 KB。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **步进电机脉冲与方向（命令与复验）｜安装与版本查验**：arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'；west build -b &lt;board> -p always。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **步进电机脉冲与方向（命令与复验）｜目标/外设设定**：设定前查验 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 相应的 电机/执行器 外设启用、引脚与时钟设定；PWM_SEQ0_LEN、GPIOTE_CONFIG[0] 在菜单/设备树/初始化代码中校验。
+4. **步进电机脉冲与方向（命令与复验）｜目标/外设设定**：设定前查验 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 相应的电机/执行器外设启用、引脚与时钟设定；PWM_SEQ0_LEN、GPIOTE_CONFIG[0] 在菜单/设备树/初始化代码中校验。
 5. **步进电机脉冲与方向（命令与测试）｜构建与烧录命令**：west flash；west --version。构建目录保持独立，修改设定后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **步进电机脉冲与方向（命令与测试）｜调试与寄存器查看**：west build -b nrf52840dk/nrf52840 -p；用调试器 halt 后读 PWM_SEQ0_LEN 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **步进电机脉冲与方向（命令与复验）｜波形与日志复验**：电机 VM 与 VDD 分开供电并共地，感性负载续流，防止电机噪声干扰 2.4GHz 射频（天线与走线隔离）；用示波器/万用表/逻辑分析仪比对 P0.xx（GPIO 唤醒/SENSE 引脚） 与 VDD（1.7–3.6V 主电源） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
@@ -58,16 +56,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（步进电机脉冲与方向（命令与验证）） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R04-002 焦点: P0.xx（GPIO 唤醒/SENSE 引脚）；版本 2026-12-16 核验 |
-| 目标配置/编译（步进电机脉冲与方向（命令与验证）） | `west build -b <board> -p always` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R04-002 焦点: VDD（1.7–3.6V 主电源）；版本 2026-12-16 核验 |
-| 烧录/下载（步进电机脉冲与方向（命令与验证）） | `west flash` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R04-002 焦点: VDDH（nRF52840 高压模式最高 5.5V）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（步进电机脉冲与方向（命令与验证）） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R04-002 焦点: VSS/GND（地，去耦就近回流）；版本 2026-12-16 核验 |
-| 波形/日志验证（步进电机脉冲与方向（命令与验证）） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R04-002 焦点: DEC1–DEC6（稳压器去耦电容，按参考设计）；版本 2026-12-16 核验 |
+| 版本/环境检查（步进电机脉冲与方向（命令与验证）） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: P0.xx（GPIO 唤醒/SENSE 引脚）；版本 2026-12-16 核验 |
+| 目标配置/编译（步进电机脉冲与方向（命令与验证）） | `west build -b <board> -p always` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: VDD（1.7–3.6V 主电源）；版本 2026-12-16 核验 |
+| 烧录/下载（步进电机脉冲与方向（命令与验证）） | `west flash` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: VDDH（nRF52840 高压模式最高 5.5V）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（步进电机脉冲与方向（命令与验证）） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: VSS/GND（地，去耦就近回流）；版本 2026-12-16 核验 |
+| 波形/日志验证（步进电机脉冲与方向（命令与验证）） | `west build -b nrf52840dk/nrf52840 -p` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: DEC1–DEC6（稳压器去耦电容，按参考设计）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R04-002 · nRF52 · 电机/执行器 工具链 | 核验日期 2026-12-16
+#  · nRF52 · 电机/执行器 工具链 | 核验日期 2026-12-16
 # SDK/工具: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）
 # 主题: 步进电机脉冲与方向（命令与验证） | 适用: nRF52840 Dongle
 west --version
@@ -76,85 +74,85 @@ west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
-echo 'verify R04-002 motor nrf52 done'
+echo 'verify  motor nrf52 done'
 ```
 
 ## 使用与核验建议
 
-处理 nRF52（nRF52840 Dongle）的「步进电机脉冲与方向（命令与复验）」时，把 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 作为入口、arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-002-nrf52-toolchain-motor）。
+处理 nRF52（nRF52840 Dongle）的「步进电机脉冲与方向（命令与复验）」时，把 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 作为入口、arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- nRF 引脚超过 VDD 或驱动电流不足（GPIO 最大驱动有限）（本篇 R04-002-nrf52-toolchain-motor 观察项）。
-- 电机不转（H 桥使能/方向错或 PWM sequence 为 0）（本篇 R04-002-nrf52-toolchain-motor 观察项）。
-- H 桥发烫（无死区/续流或电机超流）（本篇 R04-002-nrf52-toolchain-motor 观察项）。
-- 电气边界：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD），焦点 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。（本篇 R04-002-nrf52-toolchain-motor）
-- 版本边界：R04-002-nrf52-toolchain-motor 以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- nRF 引脚超过 VDD 或驱动电流不足（GPIO 最大驱动有限）（本篇观察项）。
+- 电机不转（H 桥使能/方向错或 PWM sequence 为 0）（本篇观察项）。
+- H 桥发烫（无死区/续流或电机超流）（本篇观察项）。
+- 电气边界：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD），焦点 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。（本篇）
+- 版本边界：以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-002-nrf52-toolchain-motor 迁移前先查验「步进电机脉冲与方向（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 与 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「步进电机脉冲与方向（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 与 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-002）
+## 模拟/功率实作任务单
 
 - 任务 A（nRF52840 Dongle）：围绕「步进电机脉冲与方向（命令与复验）」在 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 上搭建最小复验，记录 `nrfutil device list` 的输出，并复核 `PWM_COUNTERTOP` 的读回值。
-- 任务 B：以 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 作交叉排查，对照 `PWM_SEQ0_PTR` 与 `SW/DCC（DC-DC 电感引脚，按参考设计）` 排查波形、电平与状态标志，记录 R04-002 实测数据。
+- 任务 B：以 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 作交叉排查，对照 `PWM_SEQ0_PTR` 与 `SW/DCC（DC-DC 电感引脚，按参考设计）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「nRF 引脚超过 VDD 或驱动电流不足（GPIO 最大驱动有限）」边界场景，按本篇定位步骤排查并用 `west build -b <board> -p always` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-002｜本篇 R04-002-nrf52-toolchain-motor｜核验人/日期：______。
+- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-002 复核命令单 | nRF52 | nRF52840 Dongle
+#  复核命令单 | nRF52 | nRF52840 Dongle
 # 主题: 步进电机脉冲与方向（命令与验证） | 域: 电机/执行器 | 焦点: nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
-echo 'verify R04-002 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SW/DCC（DC-DC 电感引脚，按参考设计）；VDD（1.7–3.6V 主电源） | nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset / arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 复用与电平/量程核对 | R04-002-P528 |
-| 寄存器与标志 | SAADC_ENABLE / PWM_MODE | 示例配置值 0x30；按 nRF52840 Product Specification v1.11 读回 | R04-002-R930 |
-| 时序/功率参数（示例） | PWM 示例 1650 Hz；占空比 34%；采样周期 46 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-002-T013 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2567 mV；电机不转（H 桥使能/方向错或 PWM sequence 为 0） | 断电检查接线与极性后重试并记录波形 | R04-002-E918 |
-| 复核命令与证据 | `nrfjprog --eraseall` | nRF52840 Dongle；保留日志/波形/寄存器读回 | R04-002-C247 |
+| 本页引脚组合 | SW/DCC（DC-DC 电感引脚，按参考设计）；VDD（1.7–3.6V 主电源） | nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset / arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 复用与电平/量程核对 | |
+| 寄存器与标志 | SAADC_ENABLE / PWM_MODE | 示例配置值 0x30；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1650 Hz；占空比 34%；采样周期 46 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2567 mV；电机不转（H 桥使能/方向错或 PWM sequence 为 0） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --eraseall` | nRF52840 Dongle；保留日志/波形/寄存器读回 | |
 
 - 本篇比对顺序：SW/DCC（DC-DC 电感引脚，按参考设计） → SAADC_ENABLE → 电机不转（H 桥使能/方向错或 PWM sequence 为 0） → `nrfjprog --eraseall`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-002-nrf52-motor-3061；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
-- 参数说明（R04-002-nrf52-toolchain-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | VDD（1.7–3.6V 主电源） | PWM_PRESCALER | nrf_drv_gpiote_out_set() | 电机不转（H 桥使能/方向错或 PWM sequence 为 0） | R04-002-nrf52-toolchain-motor-S1-7943 |
-| 快照 2（电机/执行器） | VDDH（nRF52840 高压模式最高 5.5V） | PWM_COUNTERTOP | nrf_gpio_cfg_output() | H 桥发烫（无死区/续流或电机超流） | R04-002-nrf52-toolchain-motor-S2-0658 |
-| 快照 3（电机/执行器） | VSS/GND（地，去耦就近回流） | PWM_SEQ0_PTR | nrf_saadc_...() (按 nrfx_saadc API) | 系统复位/Brownout（电机启动电流拉低 VDD） | R04-002-nrf52-toolchain-motor-S3-8454 |
-| 快照 4（电机/执行器） | DEC1–DEC6（稳压器去耦电容，按参考设计） | PWM_SEQ0_LEN | nrfx_ppi_channel_alloc() | 编码器丢步（无上拉/抖动或 QDEC 配置错） | R04-002-nrf52-toolchain-motor-S4-6941 |
-| 快照 5（电机/执行器） | SW/DCC（DC-DC 电感引脚，按参考设计） | GPIOTE_CONFIG[0] | nrfx_ppi_channel_enable() | PWM EasyDMA 序列缓冲被覆盖导致波形乱 | R04-002-nrf52-toolchain-motor-S5-1921 |
-| 快照 6（电机/执行器） | P0.xx（GPIO 唤醒/SENSE 引脚） | PPI_CHEN | nrfx_pwm_init() | nRF 引脚超过 VDD 或驱动电流不足（GPIO 最大驱动有限） | R04-002-nrf52-toolchain-motor-S6-4263 |
-| 快照 7（电机/执行器） | VDD（1.7–3.6V 主电源） | SAADC_ENABLE | nrfx_pwm_simple_playback() | 电机不转（H 桥使能/方向错或 PWM sequence 为 0） | R04-002-nrf52-toolchain-motor-S7-0675 |
-| 快照 8（电机/执行器） | VDDH（nRF52840 高压模式最高 5.5V） | PWM_ENABLE | nrfx_pwm_stop() | H 桥发烫（无死区/续流或电机超流） | R04-002-nrf52-toolchain-motor-S8-6033 |
-| 快照 9（电机/执行器） | VSS/GND（地，去耦就近回流） | PWM_MODE | nrfx_gpiote_out_config() | 系统复位/Brownout（电机启动电流拉低 VDD） | R04-002-nrf52-toolchain-motor-S9-5742 |
-| 快照 10（电机/执行器） | DEC1–DEC6（稳压器去耦电容，按参考设计） | PWM_PRESCALER | nrf_drv_gpiote_out_set() | 编码器丢步（无上拉/抖动或 QDEC 配置错） | R04-002-nrf52-toolchain-motor-S10-3302 |
+| 快照 1（电机/执行器） | VDD（1.7–3.6V 主电源） | PWM_PRESCALER | nrf_drv_gpiote_out_set | 电机不转（H 桥使能/方向错或 PWM sequence 为 0） | |
+| 快照 2（电机/执行器） | VDDH（nRF52840 高压模式最高 5.5V） | PWM_COUNTERTOP | nrf_gpio_cfg_output | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 3（电机/执行器） | VSS/GND（地，去耦就近回流） | PWM_SEQ0_PTR | nrf_saadc_... (按 nrfx_saadc API) | 系统复位/Brownout（电机启动电流拉低 VDD） | |
+| 快照 4（电机/执行器） | DEC1–DEC6（稳压器去耦电容，按参考设计） | PWM_SEQ0_LEN | nrfx_ppi_channel_alloc | 编码器丢步（无上拉/抖动或 QDEC 配置错） | |
+| 快照 5（电机/执行器） | SW/DCC（DC-DC 电感引脚，按参考设计） | GPIOTE_CONFIG[0] | nrfx_ppi_channel_enable | PWM EasyDMA 序列缓冲被覆盖导致波形乱 | |
+| 快照 6（电机/执行器） | P0.xx（GPIO 唤醒/SENSE 引脚） | PPI_CHEN | nrfx_pwm_init | nRF 引脚超过 VDD 或驱动电流不足（GPIO 最大驱动有限） | |
+| 快照 7（电机/执行器） | VDD（1.7–3.6V 主电源） | SAADC_ENABLE | nrfx_pwm_simple_playback | 电机不转（H 桥使能/方向错或 PWM sequence 为 0） | |
+| 快照 8（电机/执行器） | VDDH（nRF52840 高压模式最高 5.5V） | PWM_ENABLE | nrfx_pwm_stop | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 9（电机/执行器） | VSS/GND（地，去耦就近回流） | PWM_MODE | nrfx_gpiote_out_config | 系统复位/Brownout（电机启动电流拉低 VDD） | |
+| 快照 10（电机/执行器） | DEC1–DEC6（稳压器去耦电容，按参考设计） | PWM_PRESCALER | nrf_drv_gpiote_out_set | 编码器丢步（无上拉/抖动或 QDEC 配置错） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 19493Hz DUTY 26% I 2922mA 0x7E` | 电机 PWM/占空比/电流记录模板 | R04-002-V656 |
-| V2 | `PWM 19391Hz DUTY 57% I 2430mA 0x7D` | 电机 PWM/占空比/电流记录模板 | R04-002-V545 |
-| V3 | `PWM 14022Hz DUTY 45% I 1493mA 0xBB` | 电机 PWM/占空比/电流记录模板 | R04-002-V766 |
-| V4 | `PWM 15030Hz DUTY 68% I 2677mA 0x5A` | 电机 PWM/占空比/电流记录模板 | R04-002-V885 |
-| V5 | `PWM 11693Hz DUTY 62% I 1029mA 0xBC` | 电机 PWM/占空比/电流记录模板 | R04-002-V263 |
-| V6 | `PWM 19577Hz DUTY 34% I 2997mA 0xC2` | 电机 PWM/占空比/电流记录模板 | R04-002-V242 |
-| V7 | `PWM 19129Hz DUTY 82% I 691mA 0x5F` | 电机 PWM/占空比/电流记录模板 | R04-002-V106 |
-| V8 | `PWM 2497Hz DUTY 66% I 2694mA 0x7F` | 电机 PWM/占空比/电流记录模板 | R04-002-V340 |
-| V9 | `PWM 11091Hz DUTY 39% I 267mA 0x07` | 电机 PWM/占空比/电流记录模板 | R04-002-V258 |
-| V10 | `PWM 8694Hz DUTY 22% I 1527mA 0xF6` | 电机 PWM/占空比/电流记录模板 | R04-002-V161 |
+| V1 | `PWM 19493Hz DUTY 26% I 2922mA 0x7E` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 19391Hz DUTY 57% I 2430mA 0x7D` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 14022Hz DUTY 45% I 1493mA 0xBB` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 15030Hz DUTY 68% I 2677mA 0x5A` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 11693Hz DUTY 62% I 1029mA 0xBC` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 19577Hz DUTY 34% I 2997mA 0xC2` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 19129Hz DUTY 82% I 691mA 0x5F` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 2497Hz DUTY 66% I 2694mA 0x7F` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 11091Hz DUTY 39% I 267mA 0x07` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 8694Hz DUTY 22% I 1527mA 0xF6` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-002 done'
 - nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档
 - Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）
 
-- 口径说明（R04-002-nrf52-toolchain-motor）：适用 nRF52840 Dongle，主题「步进电机脉冲与方向（命令与测试）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 nRF52840 Dongle，主题「步进电机脉冲与方向（命令与测试）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-003（同系列同表型）](./r04-nrf52-toolchain-003.md)
-- [上一轮同类速查表 R03](./r03-nrf52-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r04-nrf52-toolchain-003.md)
+- [上一轮同类速查表](./r03-nrf52-toolchain-002.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：H 桥互补 PWM 与死区（命令与验证）（nRF52840-DK](./r04-nrf52-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：编码器 A/B 相输入（命令与验证）（nRF52832-DK](./r04-nrf52-toolchain-003.md)

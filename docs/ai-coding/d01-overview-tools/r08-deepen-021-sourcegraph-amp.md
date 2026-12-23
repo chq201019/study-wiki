@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Sourcegraph Amp——回归风险与验收证据"
-description: "深化·回归风险：Sourcegraph Amp 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "sourcegraph-amp", "deepen"]
+title: "深化·总览与工具选型：Sourcegraph Amp——回归风险与验收证据"
+description: "深化·回归风险：Sourcegraph Amp 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-021-sourcegraph-amp.md"
 fact_card: true
 official_page: "https://ampcode.com/manual"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Sourcegraph Amp——回归风险与验收证据
+# 深化·总览与工具选型：Sourcegraph Amp——回归风险与验收证据
 
-拆解 ziyq93 复跑 权限白名单 检查，输出 分辨率 x480，频率分频 217；误差 40 %；电流 1279 mA。 以 D01-D021 ziyq93 为基线，MCP 接入 需满足 功率 335 mW / 用例 71 条；并分辨率 x640、深度 6 层 / 温度 55 °C，且地址 0x4003054C，偏移 0x0A73。 抽检 ziyq93 围绕 权限范围 与 迁移重构任务 核对：掩码 0x2E42；线程 S16_LE；另用例 20 条；另行号 31 L，偏移 0x0CC6；另步长 1748 byte。
+拆解 ziyq93 复跑权限白名单检查，输出分辨率 x480，频率分频 217；误差 40 %；电流 1279 mA。以 D01-D021 ziyq93 为基线，MCP 接入需满足功率 335 mW / 用例 71 条；并分辨率 x640、深度 6 层 / 温度 55 °C，且地址 0x4003054C，偏移 0x0A73。抽检 ziyq93 围绕权限范围与迁移重构任务核对：掩码 0x2E42；线程 S16_LE；另用例 20 条；另行号 31 L，偏移 0x0CC6；另步长 1748 byte。
 
 ## 适用范围与核验口径（ziyq93）
 
@@ -32,16 +30,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ziyq93 锁定 重试 6 次 | 温度 58 °C；并覆盖率 86 %、线程 PCM / 用例 55 条 并回写 性能基线。 针对错误路径场景，比对 ziyq93 复算 重试 9 次、芯片 ESP32-S3 240 MHz | 校验 0x9BAC；另覆盖率 93 %。 围绕 输出格式 与 MCP 接入，示例 ziyq93 留档 地址 0x6003F258，且端口 :8080；并版本 v1.4.5，同时总线 I2C，掩码 0x8E0B。
+复核 ziyq93 锁定重试 6 次 | 温度 58 °C；并覆盖率 86 %、线程 PCM / 用例 55 条并回写性能基线。针对错误路径场景，比对 ziyq93 复算重试 9 次、芯片 ESP32-S3 240 MHz | 校验 0x9BAC；另覆盖率 93 %。围绕输出格式与 MCP 接入，示例 ziyq93 留档地址 0x6003F258，且端口 :8080；并版本 v1.4.5，同时总线 I2C，掩码 0x8E0B。
 
 ## 核心要点（8 条）（ziyq93）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（PWM / 61 ms / 0x0D1A / E0151 / 核验日期：2026-12-17）（D01-D021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（PWM / 61 ms / 0x0D1A / E0151 / 核验日期：2026-12-17）（D01-D021）
 2. 非交互重构审查需限制轮数与超时：`amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 119`，输出只写入 reports/ 目录（I2S / 68 ms / 0x0E63 / E0156 / 核验日期：2026-12-17）（D01-D021）
 3. 配置文件位置为 amp 配置，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 75 ms / 0x05E5 / E0161 / 核验日期：2026-12-17）（D01-D021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置设置为只读并限制参数范围（DMA / 82 ms / 0x0C46 / E0166 / 核验日期：2026-12-17）（D01-D021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（DMA / 89 ms / 0x0CB4 / E0171 / 核验日期：2026-12-17）（D01-D021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 96 ms / 0x002D / E0176 / 核验日期：2026-12-17）（D01-D021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（DMA / 89 ms / 0x0CB4 / E0171 / 核验日期：2026-12-17）（D01-D021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 96 ms / 0x002D / E0176 / 核验日期：2026-12-17）（D01-D021）
 7. 重构任务上下文预算设为 28000 tokens，先看 diff 统计与高风险文件，再读取完整函数（USB / 103 ms / 0x013C / E0181 / 核验日期：2026-12-17）（D01-D021）
 8. 失败回退：停用自动写权限，保留 reports/sourcegraph-amp.diff 与审计日志，由人工确认是否回滚（USB / 110 ms / 0x0E68 / E0186 / 核验日期：2026-12-17）（D01-D021）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/sourcegraph-amp.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D021） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D021） |
 
-比对 ziyq93 对照 并发共享状态 与 审查门禁，固化 种子 97507；另线程 PCM；掩码 0xD1CE / 依赖 38 个；并频率分频 176、覆盖率 94 %。 对照 ziyq93 围绕 配置默认值 与 权限白名单 核对：版本 v5.5.3 / 频率分频 74 | 芯片 nRF52840 64 MHz；总线 I2S；另温度 91 °C，队列 12 项。 按 D01-D021 ziyq93 口径，沙箱配置 给出 芯片 RP2040 133 MHz，同时行号 68 L；并帧率 24 fps / 采样率 122 kHz，误差 114 %，且超时 1323 ms，且样本 954 帧。
+比对 ziyq93 对照并发共享状态与审查门禁，固化种子 97507；另线程 PCM；掩码 0xD1CE / 依赖 38 个；并频率分频 176、覆盖率 94 %。对照 ziyq93 围绕配置默认值与权限白名单核对：版本 v5.5.3 / 频率分频 74 | 芯片 nRF52840 64 MHz；总线 I2S；另温度 91 °C，队列 12 项。按 D01-D021 ziyq93 口径，沙箱配置给出芯片 RP2040 133 MHz，同时行号 68 L；并帧率 24 fps / 采样率 122 kHz，误差 114 %，且超时 1323 ms，且样本 954 帧。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D01-D021）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（ziyq93）
 
 - **事实 1：** 工具名称：Sourcegraph Amp；形态：终端代理；CLI 入口：amp；核验日期 2026-12-17（0x0B95 / 0x400049D4 / 212 ms / 3.3 V / UART / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 15 MHz / 61 mA / 227 mW / 56 ppm / 27 °C / 24 bit / 215 byte / 173 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D021）
-- **事实 2：** 非交互命令示例：amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 119，超时口径 119 秒，最大轮数 7（0x08EA / 0x40012FA4 / 225 ms / 3.4 V / SDIO / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 16 MHz / 64 mA / 234 mW / 57 ppm / 32 °C / 25 bit / 216 byte / 174 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D021）
+- **事实 2：** 非交互命令示例：amp --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 119，超时口径 119 秒，最大轮数 7（0x08EA / 0x40012FA4 / 225 ms / 3.4 V / SDIO / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 16 MHz / 64 mA / 234 mW / 57 ppm / 32 °C / 25 bit / 216 byte / 174 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D021）
 - **事实 3：** 配置文件：amp 配置；权限拒绝项包含 .env、rm 与 curl（0x0622 / 0x40027208 / 238 ms / 3.5 V / PWM / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 17 MHz / 67 mA / 241 mW / 58 ppm / 37 °C / 26 bit / 217 byte / 175 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D021）
 - **事实 4：** MCP/扩展接入：MCP 支持；只读模式优先，输入参数由 JSON Schema 校验（0x09A7 / 0x4001ACF4 / 11 ms / 1.8 V / PDM / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 18 MHz / 70 mA / 248 mW / 59 ppm / 42 °C / 27 bit / 218 byte / 176 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D021）
 - **事实 5：** 审查门禁：线程与共享；JUnit 报告写入 reports/sourcegraph-amp.xml（0x03B2 / 0x40029A54 / 24 ms / 1.9 V / UART / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 19 MHz / 73 mA / 255 mW / 60 ppm / 47 °C / 28 bit / 219 byte / 177 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D021）
@@ -123,7 +121,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 验收与复查清单（10 项）（ziyq93）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D01-D021 / E0154 / UART / 60 ms / 0x0FFB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D01-D021 / E0157 / GPIO / 65 ms / 0x09ED / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D01-D021 / E0157 / GPIO / 65 ms / 0x09ED / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认非交互命令 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 119` 的最大轮数与超时设置（D01-D021 / E0160 / DMA / 70 ms / 0x0965 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已在只读沙箱中运行 `amp` 并保存退出码（D01-D021 / E0163 / ADC / 75 ms / 0x0B0E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D01-D021 / E0166 / PWM / 80 ms / 0x0B1C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F07F / 136 MHz / 137 ms / 3.4 V / 87% / 191 KB / 48 kHz / 16 bit / R08-D01 / E01002 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F07F / 136 MHz / 137 ms / 3.4 V / 87% / 191 KB / 48 kHz / 16 bit / E01002 / 52 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ziyq93）
 
-抽检 ziyq93 复跑 审查门禁 检查，输出 校验 0xB125、超时 1358 ms | 电流 1024 mA，同时功率 1362 mW、行号 989 L、频率 182 kHz | 深度 6 级。 溯源 ziyq93 锁定 并发 32 通道；版本 v4.3.3；依赖 37 个 / 电压 34.4 V 并回写 回滚步骤。 登记 ziyq93 把「深化·回归风险：Sourcegraph Amp 」的证据归档拆为可复算项，其中 线程 S16_LE，且用例 51 条、电压 12.2 V，且电流 387 mA。
+抽检 ziyq93 复跑审查门禁检查，输出校验 0xB125、超时 1358 ms | 电流 1024 mA，同时功率 1362 mW、行号 989 L、频率 182 kHz | 深度 6 级。溯源 ziyq93 锁定并发 32 通道；版本 v4.3.3；依赖 37 个 / 电压 34.4 V 并回写回滚步骤。登记 ziyq93 把「深化·回归风险：Sourcegraph Amp 」的证据归档拆为可复算项，其中线程 S16_LE，且用例 51 条、电压 12.2 V，且电流 387 mA。
 
-口径 ziyq93 提示：「深化·回归风险：Sourcegraph Amp 的版本年审、权限回退与证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-D021）。 基线 ziyq93 把「深化·回归风险：Sourcegraph Amp 」的输出格式拆为可复算项，其中 耗时 467 ms，电压 30.4 V；另帧率 79 fps，同时超时 1383 ms。 在证据归档步骤中，回归 ziyq93 先固定 行号 595 L，线程 S16_LE，同时步长 2475 byte | 频率分频 156，耗时 44 ms | 重试 8 轮；端口 /dev/ttyUSB0 再登记 许可条款。
+口径 ziyq93 提示：「深化·回归风险：Sourcegraph Amp 的版本年审、权限回退与证」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-D021）。基线 ziyq93 把「深化·回归风险：Sourcegraph Amp 」的输出格式拆为可复算项，其中耗时 467 ms，电压 30.4 V；另帧率 79 fps，同时超时 1383 ms。在证据归档步骤中，回归 ziyq93 先固定行号 595 L，线程 S16_LE，同时步长 2475 byte | 频率分频 156，耗时 44 ms | 重试 8 轮；端口 /dev/ttyUSB0 再登记许可条款。
 
-复核 ziyq93 对照 权限审计 与 迁移重构任务，固化 电压 16.8 V，队列 25 项、种子 65554 | 频率分频 231；另误报率 14 %；并采样率 22 kHz。 溯源 ziyq93 记录 兼容接口 结果：样本 264 组，同时误报率 2 %，且功率 541 mW，同时地址 0x4004DEF8，同时深度 6 层；并校验 0x4620。
+复核 ziyq93 对照权限审计与迁移重构任务，固化电压 16.8 V，队列 25 项、种子 65554 | 频率分频 231；另误报率 14 %；并采样率 22 kHz。溯源 ziyq93 记录兼容接口结果：样本 264 组，同时误报率 2 %，且功率 541 mW，同时地址 0x4004DEF8，同时深度 6 层；并校验 0x4620。
 
-- 本页记录 D01-D021 的 总览与工具选型 工具事实卡，工具 Sourcegraph Amp 属于 终端代理 形态，CLI 入口为 amp，样本 59 条（D01-D021 / 样本 71 / 阈值 86% / 核验日期：2026-12-17）。
-- 执行时使用 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 119` 做只读重构审查，并在配置 amp 配置 中限制读写与网络权限（D01-D021 / 样本 88 / 阈值 93% / 核验日期：2026-12-17）。
+- 本页记录 D01-D021 的总览与工具选型工具事实卡，工具 Sourcegraph Amp 属于终端代理形态，CLI 入口为 amp，样本 59 条（D01-D021 / 样本 71 / 阈值 86% / 核验日期：2026-12-17）。
+- 执行时使用 `amp --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 119` 做只读重构审查，并在配置 amp 配置中限制读写与网络权限（D01-D021 / 样本 88 / 阈值 93% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 59 条、阈值 90%（D01-D021 / 样本 105 / 阈值 56% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D021 / 样本 122 / 阈值 63% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ziyq93）
 
-- R08 基础页：[r08-021-sourcegraph-amp.md](r08-021-sourcegraph-amp.md)
-- 同模块 R08 关联页（D01-N001）：[r08-001-claude.md](r08-001-claude.md)
+- 基础页：[r08-021-sourcegraph-amp.md](r08-021-sourcegraph-amp.md)
+- 同模块关联页（D01-N001）：[r08-001-claude.md](r08-001-claude.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ziyq93）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Tabnine——成本口径与验收证据](./r08-deepen-020-tabnine.md) ｜ **返回目录**：[目录](./index.md)

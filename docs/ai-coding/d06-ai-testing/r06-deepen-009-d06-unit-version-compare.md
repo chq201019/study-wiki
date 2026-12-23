@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·版本号比较 的 AI 生成测试审查与失败修复——魔法常量"
-description: "单元测试生成·版本号比较 的测试审查与失败修复（魔法常量）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·版本号比较的 AI 生成测试审查与失败修复——魔法常量"
+description: "单元测试生成·版本号比较的测试审查与失败修复（魔法常量）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-009-d06-unit-version-compare.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "pytest --cov=src --cov-report=term-missing"
@@ -20,9 +18,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·版本号比较 的 AI 生成测试审查与失败修复——魔法常量
+# 单元测试生成·版本号比较的 AI 生成测试审查与失败修复——魔法常量
 
-口径 htdv18：重试 8 次，掩码 0x337E，校验 0x150B，功率 576 mW。 归档 htdv18：电压 2.4 V，频率 695 kHz，温度 16 °C，样本 50 组；主题 单元测试生成·版本号比较 的测试审查与失败修复魔法常量。 跟踪 htdv18：偏移 0xE93B，重试 3 次，校验 0x150B，温度 72 °C，总线 PWM，频率 330 kHz。
+口径 htdv18：重试 8 次，掩码 0x337E，校验 0x150B，功率 576 mW。归档 htdv18：电压 2.4 V，频率 695 kHz，温度 16 °C，样本 50 组；主题单元测试生成·版本号比较的测试审查与失败修复魔法常量。跟踪 htdv18：偏移 0xE93B，重试 3 次，校验 0x150B，温度 72 °C，总线 PWM，频率 330 kHz。
 
 ## 适用范围与核验口径（ptqsxr）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 htdv18：频率 301 kHz，接口 SPI，阈值 67 %，超时 189 ms。 核对 htdv18：电压 3.1 V；样本 103 份；阈值 77 %；接口 PWM；掩码 0x260A。 口径 htdv18：电压 2.7 V；电流 172 mA；校验 0x150B；偏移 0x1C0F。
+归档 htdv18：频率 301 kHz，接口 SPI，阈值 67 %，超时 189 ms。核对 htdv18：电压 3.1 V；样本 103 份；阈值 77 %；接口 PWM；掩码 0x260A。口径 htdv18：电压 2.7 V；电流 172 mA；校验 0x150B；偏移 0x1C0F。
 
 ## 核心要点（8 条）（ptqsxr）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-009） |
 | `pytest -q -k version_compare --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-009） |
 
-记录 htdv18：电压 3.5 V，重试 6 次，校验 0x150B，电流 610 mA。 示例 htdv18：频率 765 kHz、温度 20 °C、校验 0x150B、阈值 62 %。 配置 htdv18：时钟 92 MHz；接口 CAN；偏移 0x1F41；温度 23 °C；掩码 0x260A。
+记录 htdv18：电压 3.5 V，重试 6 次，校验 0x150B，电流 610 mA。示例 htdv18：频率 765 kHz、温度 20 °C、校验 0x150B、阈值 62 %。配置 htdv18：时钟 92 MHz；接口 CAN；偏移 0x1F41；温度 23 °C；掩码 0x260A。
 
 ```python
 # AI 生成测试审查与修复（版本号比较，问题：魔法常量）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-009"
 
 ## 可核验事实清单（10 条）（ptqsxr）
 
-- **事实 1：** 记录 D06-deepen-009：版本号比较 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x05F6 / 234 ms / 2.3 V / ADC / E0177 / 核验日期：2026-12-17）（D06-deepen-009）
+- **事实 1：** 记录 D06-deepen-009：版本号比较使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `pytest --cov=src --cov-report=term-missing`（0x05F6 / 234 ms / 2.3 V / ADC / E0177 / 核验日期：2026-12-17）（D06-deepen-009）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「版本号比较」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x065F / 7 ms / 2.4 V / GPIO / E0180 / 核验日期：2026-12-17）（D06-deepen-009）
 - **事实 3：** 失败模式：AI 生成测试出现「魔法常量」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x05B4 / 20 ms / 2.5 V / PWM / E0183 / 核验日期：2026-12-17）（D06-deepen-009）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0E51 / 33 ms / 2.6 V / DMA / E0186 / 核验日期：2026-12-17）（D06-deepen-009）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-009"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0B2 / 104 MHz / 188 ms / 3.4 V / 77% / 242 KB / R06-D06 / E0642 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0B2 / 104 MHz / 188 ms / 3.4 V / 77% / 242 KB / E0642 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ptqsxr）
 
-样例 htdv18：步长 54 B；掩码 0x337E；超时 132 ms；重试 8 次；接口 I2C；校验 0x764C。 口径 htdv18：温度 78 °C、偏移 0x4607、电压 2.6 V、功率 595 mW、步长 57 KB。 样例 htdv18：超时 419 ms，阈值 74 %，重试 4 轮，时钟 211 MHz，频率 596 kHz；命令 pytest --cov=src --cov-report=term-missing。
+样例 htdv18：步长 54 B；掩码 0x337E；超时 132 ms；重试 8 次；接口 I2C；校验 0x764C。口径 htdv18：温度 78 °C、偏移 0x4607、电压 2.6 V、功率 595 mW、步长 57 KB。样例 htdv18：超时 419 ms，阈值 74 %，重试 4 轮，时钟 211 MHz，频率 596 kHz；命令 pytest --cov=src --cov-report=term-missing。
 
-验收 htdv18：电压 2.8 V，掩码 0x337E，校验 0x150B，偏移 0x1C0F，重试 6 次。 记录 htdv18：接口 SPI；总线 GPIO；频率 743 kHz；功率 414 mW。 记录 htdv18：掩码 0x9542，接口 DMA，偏移 0x1F41，步长 63 B，重试 7 次。
+验收 htdv18：电压 2.8 V，掩码 0x337E，校验 0x150B，偏移 0x1C0F，重试 6 次。记录 htdv18：接口 SPI；总线 GPIO；频率 743 kHz；功率 414 mW。记录 htdv18：掩码 0x9542，接口 DMA，偏移 0x1F41，步长 63 B，重试 7 次。
 
-对照 htdv18：频率 677 kHz；功率 130 mW；电流 802 mA；偏移 0x1C0F；超时 514 ms；掩码 0x1A66。 跟踪 htdv18：偏移 0xE93B，步长 32 B，温度 33 °C，总线 ADC，阈值 57 %，校验 0x764C。 记录 htdv18：步长 19 B；阈值 63 %；校验 0x150B；偏移 0x1C0F；接口 UART；超时 579 ms。 对照 htdv18：时钟 170 MHz，偏移 0x4607，校验 0x150B，掩码 0x9983，步长 12 KB，接口 I2C。 样例 htdv18：偏移 0xE93B；超时 421 ms；阈值 80 %；频率 800 kHz；电压 2.0 V。
+对照 htdv18：频率 677 kHz；功率 130 mW；电流 802 mA；偏移 0x1C0F；超时 514 ms；掩码 0x1A66。跟踪 htdv18：偏移 0xE93B，步长 32 B，温度 33 °C，总线 ADC，阈值 57 %，校验 0x764C。记录 htdv18：步长 19 B；阈值 63 %；校验 0x150B；偏移 0x1C0F；接口 UART；超时 579 ms。对照 htdv18：时钟 170 MHz，偏移 0x4607，校验 0x150B，掩码 0x9983，步长 12 KB，接口 I2C。样例 htdv18：偏移 0xE93B；超时 421 ms；阈值 80 %；频率 800 kHz；电压 2.0 V。
 
 ## 关联阅读（ptqsxr）
 
-- R06 基础页：[r06-009-d06-unit-version-compare.md](r06-009-d06-unit-version-compare.md)
-- 同模块 R06 关联页（D06-new-034）：[r06-034-d06-boundary-array-empty.md](r06-034-d06-boundary-array-empty.md)
+- 基础页：[r06-009-d06-unit-version-compare.md](r06-009-d06-unit-version-compare.md)
+- 同模块关联页（D06-new-034）：[r06-034-d06-boundary-array-empty.md](r06-034-d06-boundary-array-empty.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ptqsxr）
 
-配置 htdv18：总线 SPI，重试 5 轮，功率 312 mW，阈值 63 %，接口 I2C，电流 780 mA。 样例 htdv18：阈值 72 %，校验 0x8E80，电流 837 mA，总线 PWM。 对照 htdv18：样本 64 条，接口 CAN，超时 560 ms，阈值 73 %，电流 346 mA。 对照 htdv18：电压 2.3 V；电流 444 mA；掩码 0x5857；时钟 214 MHz。 提醒 htdv18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·版本号比较 的测试审查与失败修复魔法常量」记录不符以官方最新页面为准。 核对 htdv18：记录 D06-deepen-009 的主题为「单元测试生成·版本号比较 的测试审查与失败修复魔法常量」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
+配置 htdv18：总线 SPI，重试 5 轮，功率 312 mW，阈值 63 %，接口 I2C，电流 780 mA。样例 htdv18：阈值 72 %，校验 0x8E80，电流 837 mA，总线 PWM。对照 htdv18：样本 64 条，接口 CAN，超时 560 ms，阈值 73 %，电流 346 mA。对照 htdv18：电压 2.3 V；电流 444 mA；掩码 0x5857；时钟 214 MHz。提醒 htdv18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·版本号比较的测试审查与失败修复魔法常量」记录不符以官方最新页面为准。核对 htdv18：记录 D06-deepen-009 的主题为「单元测试生成·版本号比较的测试审查与失败修复魔法常量」，命令 pytest --cov=src --cov-report=term-missing 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·8 位校验和的 AI 生成测试审查与失败修复——测试逻辑分支](./r06-deepen-008-d06-unit-checksum8.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·定点缩放运算的 AI 生成测试审查与失败修复——回归重复](./r06-deepen-010-d06-unit-fixed-point.md)

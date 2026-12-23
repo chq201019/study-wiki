@@ -1,15 +1,13 @@
 ---
-title: "8051 工具链与下载 工具链命令速查表：stcgal STC8 烧录（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-001）"
-description: "8051 工具链与下载 工具链命令速查表：stcgal STC8 烧录；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "8051 工具链与下载工具链命令速查表：stcgal STC8 烧录（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）"
+description: "8051 工具链与下载工具链命令速查表：stcgal STC8 烧录；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6"
@@ -20,9 +18,9 @@ sources:
   - "8051 工具链与下载 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 8051 工具链与下载 工具链命令速查表：stcgal STC8 烧录（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-001）
+# 8051 工具链与下载工具链命令速查表：stcgal STC8 烧录（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）
 
-> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ grep -i "Program Size\|DATA\|XDATA\|CODE" build_log.txt
 
 ## 使用与核验建议
 
-把本表当作 8051 工具链与下载 的「stcgal STC8 烧录」检查单：硬件上先查 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作 8051 工具链与下载的「stcgal STC8 烧录」检查单：硬件上先查 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：波特率/型号/选项；STC8H 等新协议支持需新版工具；失败可降波特率。
 - 边界条件：STC15 协议/波特率；冷启动上电时机；注意 P3.0/P3.1 接线。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「stcgal STC8 烧录」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「stcgal STC8 烧录」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「stcgal STC8 烧录」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -95,7 +93,7 @@ grep -i "Program Size\|DATA\|XDATA\|CODE" build_log.txt
 - Keil C51 User's Guide (v9.61)
 - SDCC 4.4.0 Compiler Manual & MCS51 Port
 - STC-ISP v6.92 用户手册与 stcgal 1.6 Documentation
-- 8051 工具链与下载 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 8051 工具链与下载官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ grep -i "Program Size\|DATA\|XDATA\|CODE" build_log.txt
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-mcs51-toolchain-toolchain-002](./r01-mcs51-toolchain-toolchain-002.md)
+
+---
+
+**上一篇**：[8051 工具链与下载移植/验证速查表：从经典 8051 迁到 STC89：UART/I2C](./r01-mcs51-toolchain-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载工具链命令速查表：编译错误排查（Keil C51 / SDCC / ST](./r01-mcs51-toolchain-toolchain-002.md)

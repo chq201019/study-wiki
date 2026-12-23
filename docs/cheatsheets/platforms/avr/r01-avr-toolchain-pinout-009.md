@@ -1,15 +1,13 @@
 ---
-title: "AVR 工具链/熔丝/ISP 引脚映射速查表：Bootloader 恢复（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-009）"
-description: "AVR 工具链/熔丝/ISP 引脚映射速查表：Bootloader 恢复；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "AVR 工具链/熔丝/ISP 引脚映射速查表：Bootloader 恢复（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）"
+description: "AVR 工具链/熔丝/ISP 引脚映射速查表：Bootloader 恢复；适用 ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 与 avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "AVR 工具链/熔丝/ISP / ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 / avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x"
@@ -20,9 +18,9 @@ sources:
   - "AVR 工具链/熔丝/ISP Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# AVR 工具链/熔丝/ISP 引脚映射速查表：Bootloader 恢复（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809 · R01-009）
+# AVR 工具链/熔丝/ISP 引脚映射速查表：Bootloader 恢复（ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）
 
-> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：AVR 工具链/熔丝/ISP（代表型号：ATmega328P / ATmega2560 / ATmega32U4 / ATtiny85 / ATmega4809）｜ **SDK/工具链**：avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Arduino CLI 1.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,13 +38,13 @@ sources:
 3. **USB 转串口** 支持 CH340 / FT232 / ATmega16U2；边界条件：CH340 需驱动；Linux 下设备名 /dev/ttyUSB0；权限 dialout；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PWM/定时器资源（AVR 工具链/熔丝/ISP）**：复用/功能为 AVR 8-bit RISC（统一 avr-gcc/avrdude 工具链） 的定时器/PWM 通道；电气与使用约束：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **VCC 供电**（编程器供电或目标板独立供电）：双电源同时供电可能倒灌；接目标板 VCC 检测线前确认电压；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **GND 共地** 支持 编程器与目标板必须共地；边界条件：仅接 TX/RX 不接 GND 是常见通信失败原因；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **GND 共地** 支持编程器与目标板必须共地；边界条件：仅接 TX/RX 不接 GND 是常见通信失败原因；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **下载与调试接口（AVR 工具链/熔丝/ISP）**：复用/功能为 RESET / ISP: MOSI/MISO/SCK；电气与使用约束：记录 AVR 工具链/熔丝/ISP 下载/调试引脚、电平与工具链（avr-gcc 7.3.0 (Arduino) / avr-gcc 12+ (Microchip) / avrdude 8.0 / Ardu）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **UPDI**（megaAVR 0 系列单线编程（ATmega4809 等））：不能与 ISP 混用；需支持 UPDI 的编程器（Atmel-ICE、SerialUPDI 等）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-9. **Fuse: LOW/HIGH/EXTENDED** 支持 配置时钟、复位、BOD、bootloader 大小与保护；边界条件：先读出备份；CKDIV8 默认 8 分频、RSTDISBL/DWEN 会锁 ISP；用 fuse 计算器核对；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+9. **Fuse: LOW/HIGH/EXTENDED** 支持配置时钟、复位、BOD、bootloader 大小与保护；边界条件：先读出备份；CKDIV8 默认 8 分频、RSTDISBL/DWEN 会锁 ISP；用 fuse 计算器核对；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **串口/总线默认引脚（AVR 工具链/熔丝/ISP）**：复用/功能为 UART TX=D1 (PD1/TXD)、RX=D0 (PD0/RXD)；I2C SDA=A4 (PC4)、SCL=A5 (PC5)；SPI MOSI=D11 (PB3)、SCK=D13 (PB5)；电气与使用约束：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **Lock bits**（读写保护与 bootloader 区保护）：误设 lock 位可能禁止读写；需解锁/擦除芯片（可能丢失内容）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **Flash/PSRAM/存储占用（AVR 工具链/熔丝/ISP）** 支持 按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；边界条件：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **Flash/PSRAM/存储占用（AVR 工具链/熔丝/ISP）** 支持按目标 MCU 型号（Flash/SRAM/EEPROM 与 fuse 位不同）；边界条件：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* AVR 工具链/熔丝/ISP 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-avr-toolchain-pinout-006](./r01-avr-toolchain-pinout-006.md)
+
+---
+
+**上一篇**：[AVR 工具链/熔丝/ISP 引脚映射速查表：ADC/模拟输入（AVR 工具链/熔丝/ISP）（](./r01-avr-toolchain-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AVR 工具链/熔丝/ISP 移植/验证速查表：从 ATmega328P 迁到 STM32F1](./r01-avr-toolchain-porting-001.md)

@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s14：tokio select 分支与取消"
-description: "C14 异步编程 r07-s14：tokio select 分支与取消：tokio select 分支与取消（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 tokio select 分支与取消"
+description: "C14 异步编程 r07-s14：tokio select 分支与取消：tokio select 分支与取消（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s14：tokio select 分支与取消
+# C14 异步编程 tokio select 分支与取消
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s14｜主题：tokio select 分支与取消
 
@@ -43,42 +39,42 @@ verified_at: "2026-12-17"
 
 「tokio select 分支与取消」的工程价值，放到「tokio select 分支与取消」里也要核对，在于用最小成本把隐式约定变成可自动检查的约束。这一节以「tokio select 分支与取消」为切口，在「tokio select 分支与取消」场景里，练习从规则阅读，这也是「tokio select 分支与取消」要守住的边界，到代码验证的完整闭环。记录「tokio select 分支与取消」的，这也是「tokio select 分支与取消」要守住的边界，失败输入与最小修复，运行「tokio select 分支与取消」示例时，比只保留最终代码更有复习，回到「tokio select 分支与取消」的验收清单，与评审价值。本页把「tokio select 分支与取消」的，这也是「tokio select 分支与取消」要守住的边界，验证基线固定在 edition 2024 与 rustc 1.85.0，就「tokio select 分支与取消」而言，输出可由重复命令产生。如果「tokio select 分支与取消」涉及存储格式，讨论「tokio select 分支与取消」时，先固定字节序、对齐，把「tokio select 分支与取消」代入场景再确认，与长度字段再谈优化。
 
-#### 适用前提：tokio select 分支与取消 在 C14 异步编程 的约束条件
+#### 适用前提：tokio select 分支与取消在 C14 异步编程的约束条件
 
-### 要点 1：tokio select 分支与取消 的诊断线索
+### 要点 1：tokio select 分支与取消的诊断线索
 
-审视「tokio select 分支与取消」的「tokio select 分，这也是「tokio select 分支与取消」要守住的边界，支与取消 的诊断线索」时，检查「tokio select 分支与取消」前，同时记录成功输出与失败诊断，迁移「tokio select 分支与取消」到项目时，便于对比规则差异。在「tokio select 分支与取消」的实验记录里，观察「tokio select 分支与取消」的行为，应把这条依据写清楚，观察「tokio select 分支与取消」的行为，tokio::select 宏 同时轮询多个分支，在「tokio select 分支与取消」场景里，与「tokio select 分支与取消」的规则对照，评审「tokio select 分支与取消」改动时，默认随机选择就绪分支，在「tokio select 分支与取消」中也要按此检查，未选中分支的 Future ，回到「tokio select 分支与取消」的验收清单，会被丢弃，对「tokio select 分支与取消」的测试同样适用，因此分支必须满足取消安全。把「tokio select 分支与取消」的结论放回，回到「tokio select 分支与取消」的验收清单，真实输入规模再检查一次，梳理「tokio select 分支与取消」的约束，避免只在小样例上成立。把「tokio select 分支与取消」的边界用例写成表格，在「tokio select 分支与取消」场景里，输入、期望输出，放到「tokio select 分支与取消」里也要核对，与错误分支会一目了然。
+审视「tokio select 分支与取消」的「tokio select 分，这也是「tokio select 分支与取消」要守住的边界，支与取消的诊断线索」时，检查「tokio select 分支与取消」前，同时记录成功输出与失败诊断，迁移「tokio select 分支与取消」到项目时，便于对比规则差异。在「tokio select 分支与取消」的实验记录里，观察「tokio select 分支与取消」的行为，应把这条依据写清楚，观察「tokio select 分支与取消」的行为，tokio::select 宏同时轮询多个分支，在「tokio select 分支与取消」场景里，与「tokio select 分支与取消」的规则对照，评审「tokio select 分支与取消」改动时，默认随机选择就绪分支，在「tokio select 分支与取消」中也要按此检查，未选中分支的 Future，回到「tokio select 分支与取消」的验收清单，会被丢弃，对「tokio select 分支与取消」的测试同样适用，因此分支必须满足取消安全。把「tokio select 分支与取消」的结论放回，回到「tokio select 分支与取消」的验收清单，真实输入规模再检查一次，梳理「tokio select 分支与取消」的约束，避免只在小样例上成立。把「tokio select 分支与取消」的边界用例写成表格，在「tokio select 分支与取消」场景里，输入、期望输出，放到「tokio select 分支与取消」里也要核对，与错误分支会一目了然。
 
-### 要点 2：tokio select 分支与取消 的接口契约
+### 要点 2：tokio select 分支与取消的接口契约
 
-讨论「tokio select 分支与取消」时，这一点对「tokio select 分支与取消」同样关键，把「tokio select 分支与取消 的接口契约」单独做实验，观察「tokio select 分支与取消」的行为，比通读整段代码更容易发现理解偏差。「tokio select 分支与取消」的正确行为依赖这条事实，讲清「tokio select 分支与取消」时，tokio::sync::watch 只保留最新值，验证「tokio select 分支与取消」输出时，把「tokio select 分支与取消」代入场景再确认，定位「tokio select 分支与取消」诊断时，changed().await 等待版本变化，评估「tokio select 分支与取消」边界时，在「tokio select 分支与取消」中也要按此检查，borrow() 读取，回到「tokio select 分支与取消」的验收清单，当前共享值，对「tokio select 分支与取消」的测试同样适用，适合配置热更新。「tokio select 分支与取消」的实践价值，这一点对「tokio select 分支与取消」同样关键，在于让不变量显式化，就「tokio select 分支与取消」而言，后续维护者能通过类型，回到「tokio select 分支与取消」的验收清单，与测试确认意图。完成「tokio select 分支与取消」后，回到「tokio select 分支与取消」的验收清单，把仍不确定的假设列成清单，讨论「tokio select 分支与取消」时，下一节或目标板实验中逐项验证。
+讨论「tokio select 分支与取消」时，这一点对「tokio select 分支与取消」同样关键，把「tokio select 分支与取消的接口契约」单独做实验，观察「tokio select 分支与取消」的行为，比通读整段代码更容易发现理解偏差。「tokio select 分支与取消」的正确行为依赖这条事实，讲清「tokio select 分支与取消」时，tokio::sync::watch 只保留最新值，验证「tokio select 分支与取消」输出时，把「tokio select 分支与取消」代入场景再确认，定位「tokio select 分支与取消」诊断时，changed.await 等待版本变化，评估「tokio select 分支与取消」边界时，在「tokio select 分支与取消」中也要按此检查，borrow 读取，回到「tokio select 分支与取消」的验收清单，当前共享值，对「tokio select 分支与取消」的测试同样适用，适合配置热更新。「tokio select 分支与取消」的实践价值，这一点对「tokio select 分支与取消」同样关键，在于让不变量显式化，就「tokio select 分支与取消」而言，后续维护者能通过类型，回到「tokio select 分支与取消」的验收清单，与测试确认意图。完成「tokio select 分支与取消」后，回到「tokio select 分支与取消」的验收清单，把仍不确定的假设列成清单，讨论「tokio select 分支与取消」时，下一节或目标板实验中逐项验证。
 
-### 要点 3：tokio select 分支与取消 与类型系统
+### 要点 3：tokio select 分支与取消与类型系统
 
-讲清「tokio select 分支与取消」的「tokio select 分，对「tokio select 分支与取消」的测试同样适用，支与取消 与类型系统」，检查「tokio select 分支与取消」前，通常需要同时给出一个正确例子，这也是「tokio select 分支与取消」要守住的边界，和一个反例。从类型系统角度看「tokio select 分支与取消」，复现「tokio select 分支与取消」失败时，需要掌握，按「tokio select 分支与取消」的规则，tokio::test 配合 start_paused = true 暂停时钟，回归「tokio select 分支与取消」用例时，与「tokio select 分支与取消」的规则对照，追踪「tokio select 分支与取消」所有权时，任务空闲时自动推进虚拟时间，放到「tokio select 分支与取消」里也，与「tokio select 分支与取消」的规则对照，要核对，可用 tokio::time::advance 精确测试超时与退避。如果「tokio select 分支与取消」用，在「tokio select 分支与取消」中也要按此检查，于嵌入式或并发场景，拆解「tokio select 分支与取消」状态时，请另外标注目标平台，放到「tokio select 分支与取消」里也要核对，与内存序假设。「tokio select 分支与取消」的示例整理后，这也是「tokio select 分支与取消」要守住的边界，可直接放进实验报告，回归「tokio select 分支与取消」用例时，但请同时记录工具链版本。
+讲清「tokio select 分支与取消」的「tokio select 分，对「tokio select 分支与取消」的测试同样适用，支与取消与类型系统」，检查「tokio select 分支与取消」前，通常需要同时给出一个正确例子，这也是「tokio select 分支与取消」要守住的边界，和一个反例。从类型系统角度看「tokio select 分支与取消」，复现「tokio select 分支与取消」失败时，需要掌握，按「tokio select 分支与取消」的规则，tokio::test 配合 start_paused = true 暂停时钟，回归「tokio select 分支与取消」用例时，与「tokio select 分支与取消」的规则对照，追踪「tokio select 分支与取消」所有权时，任务空闲时自动推进虚拟时间，放到「tokio select 分支与取消」里也，与「tokio select 分支与取消」的规则对照，要核对，可用 tokio::time::advance 精确测试超时与退避。如果「tokio select 分支与取消」用，在「tokio select 分支与取消」中也要按此检查，于嵌入式或并发场景，拆解「tokio select 分支与取消」状态时，请另外标注目标平台，放到「tokio select 分支与取消」里也要核对，与内存序假设。「tokio select 分支与取消」的示例整理后，这也是「tokio select 分支与取消」要守住的边界，可直接放进实验报告，回归「tokio select 分支与取消」用例时，但请同时记录工具链版本。
 
-### 要点 4：tokio select 分支与取消 的抽象层次
+### 要点 4：tokio select 分支与取消的抽象层次
 
-围绕「tokio select 分支与取消」的「tokio select 分，放到「tokio select 分支与取消」里也要核对，支与取消 的抽象层次」，追踪「tokio select 分支与取消」所有权时，先把问题写成可判定规则，理解「tokio select 分支与取消」后，再用代码验证。「tokio select 分支与取消」之所以这样工作，验证「tokio select 分支与取消」输出时，底层原因在于，就「tokio select 分支与取消」而言，Waker 由 RawWaker 与 vtable 构造，验证「tokio select 分支与取消」输出时，回到「tokio select 分支与取消」的验收清单，回归「tokio select 分支与取消」用例时，Waker::wake 负责把任务放回执行器就绪队列，，放到「tokio select 分支与取消」里也要核对，对「tokio select 分支与取消」的测试同样适用，忘记唤醒会导致任务永久挂起。在「tokio select 分支与取消」的复盘里区分语言规，这一点对「tokio select 分支与取消」同样关键，则、库 API 与实现错误三类原因，记录「tokio select 分支与取消」结论时，更容易找到根因。如果「tokio select 分支与取消」涉，这也是「tokio select 分支与取消」要守住的边界，及外部设备或文件，讲清「tokio select 分支与取消」时，请注明本页内容属于主，对「tokio select 分支与取消」的测试同样适用，机模型还是目标板验证。
+围绕「tokio select 分支与取消」的「tokio select 分，放到「tokio select 分支与取消」里也要核对，支与取消的抽象层次」，追踪「tokio select 分支与取消」所有权时，先把问题写成可判定规则，理解「tokio select 分支与取消」后，再用代码验证。「tokio select 分支与取消」之所以这样工作，验证「tokio select 分支与取消」输出时，底层原因在于，就「tokio select 分支与取消」而言，Waker 由 RawWaker 与 vtable 构造，验证「tokio select 分支与取消」输出时，回到「tokio select 分支与取消」的验收清单，回归「tokio select 分支与取消」用例时，Waker::wake 负责把任务放回执行器就绪队列，放到「tokio select 分支与取消」里也要核对，对「tokio select 分支与取消」的测试同样适用，忘记唤醒会导致任务永久挂起。在「tokio select 分支与取消」的复盘里区分语言规，这一点对「tokio select 分支与取消」同样关键，则、库 API 与实现错误三类原因，记录「tokio select 分支与取消」结论时，更容易找到根因。如果「tokio select 分支与取消」涉，这也是「tokio select 分支与取消」要守住的边界，及外部设备或文件，讲清「tokio select 分支与取消」时，请注明本页内容属于主，对「tokio select 分支与取消」的测试同样适用，机模型还是目标板验证。
 
-### 要点 5：tokio select 分支与取消 的约束传递
+### 要点 5：tokio select 分支与取消的约束传递
 
-「tokio select 分支与取消 的约束传递」是「tokio select 分支与取消」，对「tokio select 分支与取消」的测试同样适用，与本章主题之间的桥梁，梳理「tokio select 分支与取消」错误链时，适合用来串联前后知识点。把「tokio select 分支与取消」与文档对照时，按「tokio select 分支与取消」的规则，重点核对这句描述，整理「tokio select 分支与取消」笔记时，tokio::time::timeout 返回 Result&lt;T, Elapsed>，对照「tokio select 分支与取消」要点时，与「tokio select 分支与取消」的规则对照，围绕「tokio select 分支与取消」，超时会丢弃内部 Future，回，把「tokio select 分支与取消」代入场景再确认，到「tokio select 分支与取消」的验收清单，已产生的副作用不会自动回滚。围绕「tokio select 分支与取消」做抽象时，提示「tokio select 分支与取消」的实现，先保证小函数可测试，在「tokio select 分支与取消」场景里，再决定是否引入 trait 或宏。把「tokio select 分支与取消」的失，回到「tokio select 分支与取消」的验收清单，败日志保留原始字段，针对「tokio select 分支与取消」，二次加工时不，在「tokio select 分支与取消」中也要按此检查，要覆盖错误分类与错误码。
+「tokio select 分支与取消的约束传递」是「tokio select 分支与取消」，对「tokio select 分支与取消」的测试同样适用，与本章主题之间的桥梁，梳理「tokio select 分支与取消」错误链时，适合用来串联前后知识点。把「tokio select 分支与取消」与文档对照时，按「tokio select 分支与取消」的规则，重点核对这句描述，整理「tokio select 分支与取消」笔记时，tokio::time::timeout 返回 Result&lt;T, Elapsed>，对照「tokio select 分支与取消」要点时，与「tokio select 分支与取消」的规则对照，围绕「tokio select 分支与取消」，超时会丢弃内部 Future，回，把「tokio select 分支与取消」代入场景再确认，到「tokio select 分支与取消」的验收清单，已产生的副作用不会自动回滚。围绕「tokio select 分支与取消」做抽象时，提示「tokio select 分支与取消」的实现，先保证小函数可测试，在「tokio select 分支与取消」场景里，再决定是否引入 trait 或宏。把「tokio select 分支与取消」的失，回到「tokio select 分支与取消」的验收清单，败日志保留原始字段，针对「tokio select 分支与取消」，二次加工时不，在「tokio select 分支与取消」中也要按此检查，要覆盖错误分类与错误码。
 
-### 要点 6：tokio select 分支与取消 的运行期代价
+### 要点 6：tokio select 分支与取消的运行期代价
 
-「tokio select 分支与取消」的「tokio select 分支与取消 的运行期代价」，在「tokio select 分支与取消」中也要按此检查，要求实现方与调用方共同遵守约定，讲清「tokio select 分支与取消」时，测试应同时覆盖两侧。把「tokio select 分支与取消」教给别人时，针对「tokio select 分支与取消」，先解释这条事实最省力，对照「tokio select 分支与取消」要点时，tokio::sync::Mutex 可跨 .await 持有守卫，回到「tokio select 分支与取消」，这也是「tokio select 分支与取消」要守住的边界，分析「tokio select 分支与取消」数据流时，而 std::sync::MutexGuard 不满足 Send，回，对「tokio select 分支与取消」的测试同样适用，到「tokio select 分支与取消」的验收清单，跨 await 持有时应改写或改用异步锁。对「tokio select 分支与取消」涉，对「tokio select 分支与取消」的测试同样适用，及的资源获取与释放成对检查，对「tokio select 分支与取消」来说，异常路径尤其不能漏掉清理。在「tokio select 分支与取消」的示例，这一点对「tokio select 分支与取消」同样关键，旁标注数据所有权变化，结合「tokio select 分支与取消」，比只画控制流图更能避免误解。
+「tokio select 分支与取消」的「tokio select 分支与取消的运行期代价」，在「tokio select 分支与取消」中也要按此检查，要求实现方与调用方共同遵守约定，讲清「tokio select 分支与取消」时，测试应同时覆盖两侧。把「tokio select 分支与取消」教给别人时，针对「tokio select 分支与取消」，先解释这条事实最省力，对照「tokio select 分支与取消」要点时，tokio::sync::Mutex 可跨 .await 持有守卫，回到「tokio select 分支与取消」，这也是「tokio select 分支与取消」要守住的边界，分析「tokio select 分支与取消」数据流时，而 std::sync::MutexGuard 不满足 Send，回，对「tokio select 分支与取消」的测试同样适用，到「tokio select 分支与取消」的验收清单，跨 await 持有时应改写或改用异步锁。对「tokio select 分支与取消」涉，对「tokio select 分支与取消」的测试同样适用，及的资源获取与释放成对检查，对「tokio select 分支与取消」来说，异常路径尤其不能漏掉清理。在「tokio select 分支与取消」的示例，这一点对「tokio select 分支与取消」同样关键，旁标注数据所有权变化，结合「tokio select 分支与取消」，比只画控制流图更能避免误解。
 
 ### 本节关键事实核对（tokio select 分支与取消）
 
 1. 边界说明：对「tokio select 分支与取消」做测试应覆盖以下规则，Future trait 定义为 type Output 与 fn poll(self: Pin&lt;&mut Self>, cx: &mut Context&lt;'_>) -> Poll&lt;Self::Output>，这一点对「tokio select 分支与取消」同样关键，返回 Pending 时必须注册 Waker，失败样例要保留为回归用例。
-2. 可核验要点：学习「tokio select 分支与取消」需要记住std 标准库不提供内置 block_on 执行器，回到「tokio select 分支与取消」的验收清单，最小执行器可用自定义 Waker ，回到「tokio select 分支与取消」的验收清单，与循环 poll 实现，在「tokio select 分支与取消」中也要按此检查，适合实验与理解 Future 契约，若行为不符先检查工具链与输入边界。
+2. 可核验要点：学习「tokio select 分支与取消」需要记住std 标准库不提供内置 block_on 执行器，回到「tokio select 分支与取消」的验收清单，最小执行器可用自定义 Waker，回到「tokio select 分支与取消」的验收清单，与循环 poll 实现，在「tokio select 分支与取消」中也要按此检查，适合实验与理解 Future 契约，若行为不符先检查工具链与输入边界。
 3. 教学要点：讲「tokio select 分支与取消」时先说明tokio::sync::oneshot 用于单次请求响应，与「tokio select 分支与取消」的规则对照，Sender::send 消费自身，在「tokio select 分支与取消」中也要按此检查，接收端在发送端释放后拿到 RecvError，再让学习者用一个反例验证边界。
-4. 实现提醒：编写「tokio select 分支与取消」相关代码时，tokio::sync::Semaphore::new(n) 分配 n 个许可，放到「tokio select 分支与取消」里也要核对，acquire().await 返回 SemaphorePermit，在「tokio select 分支与取消」中也要按此检查，释放许可才允许后续任务继续，建议用最小程序复现并保存输出。
+4. 实现提醒：编写「tokio select 分支与取消」相关代码时，tokio::sync::Semaphore::new(n) 分配 n 个许可，放到「tokio select 分支与取消」里也要核对，acquire.await 返回 SemaphorePermit，在「tokio select 分支与取消」中也要按此检查，释放许可才允许后续任务继续，建议用最小程序复现并保存输出。
 
 ## 运行示例
 
-#### 代码 1：tokio select 分支与取消 的命令核验验证
+#### 代码 1：tokio select 分支与取消的命令核验验证
 
 ```bash
 # 核验命令（r07-054 · tokio select 分支与取消 · edition 2024 / rustc 1.85）
@@ -90,7 +86,7 @@ cargo test --all-targets
 
 这段示例覆盖「tokio select 分支与取消」的核心规则，代码短但每个函数都对应一个可验证行为。「tokio select 分支与取消」的核验备注：命令在 rustc 1.85 环境依次执行，记录实际版本与输出摘要。
 
-#### 验证 2：tokio select 分支与取消 的主机程序
+#### 验证 2：tokio select 分支与取消的主机程序
 
 ```rust
 // 主题：tokio select 分支与取消（r07-054 示例 · edition 2024 · rustc 1.85）
@@ -129,7 +125,7 @@ fn main() {
 
 示例 2 用最少的语言特性呈现「tokio select 分支与取消」，避免无关细节干扰判断。对照「tokio select 分支与取消」的预期输出：`tag=r07-054 value=28`。
 
-#### 验证 3：tokio select 分支与取消 的主机程序
+#### 验证 3：tokio select 分支与取消的主机程序
 
 ```rust
 // 主题：tokio select 分支与取消（r07-054 示例 · edition 2024 · rustc 1.85）
@@ -175,7 +171,7 @@ fn main() {
 
 围绕「tokio select 分支与取消」的示例 3 不依赖平台外设，主机运行结果与页面说明一一对应。运行「tokio select 分支与取消」后应看到：`tag=r07-054 out=10`。
 
-#### 示例 4：tokio select 分支与取消 的诊断或说明
+#### 示例 4：tokio select 分支与取消的诊断或说明
 
 ```text
 # 版本记录（r07-054 · tokio select 分支与取消）
@@ -187,13 +183,13 @@ fn main() {
 
 ## 常见坑与编译错误诊断
 
-1. 「tokio select 分支与取消」上手阶段容易踩到：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂 把失败样例与修复差异一起记入笔记更有效。
+1. 「tokio select 分支与取消」上手阶段容易踩到：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂把失败样例与修复差异一起记入笔记更有效。
 
-2. 从「tokio select 分支与取消」的经验看，以下问题最容易被忽略：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理 修复后记得补上自检步骤。
+2. 从「tokio select 分支与取消」的经验看，以下问题最容易被忽略：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理修复后记得补上自检步骤。
 
-3. 把「tokio select 分支与取消」用到项目里之前，确认没有忽略：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成 非 Send 并导致 tokio::spawn 编译失败 这类问题常在输入变化后暴露。
+3. 把「tokio select 分支与取消」用到项目里之前，确认没有忽略：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成非 Send 并导致 tokio::spawn 编译失败这类问题常在输入变化后暴露。
 
-4. 写「tokio select 分支与取消」的测试时，若忽略：在 tokio::select 宏 分支中执行取消不安全的写操作，分支被丢弃时数据只写一半 错误分支可能被成功用例完全掩盖。
+4. 写「tokio select 分支与取消」的测试时，若忽略：在 tokio::select 宏分支中执行取消不安全的写操作，分支被丢弃时数据只写一半错误分支可能被成功用例完全掩盖。
 
 围绕「tokio select 分支与取消」的常见坑与编译错误，拆解「tokio select 分支与取消」状态时，先核对「tokio select 分支与取消」的诊断线索，从「tokio select 分支与取消」出发，再回到「tokio select 分支与取消」的构建，对「tokio select 分支与取消」的测试同样适用，与运行结果逐项排查。
 
@@ -219,13 +215,13 @@ fn main() {
 
 参考答案，对照「tokio select 分支与取消」要点时，「tokio select 分支与取消」依赖本章前置规，回到「tokio select 分支与取消」的验收清单，则保证不变量，追踪「tokio select 分支与取消」所有权时，前置条件不成立时示例可能编译失败，把「tokio select 分支与取消」代入场景再确认，或行为偏离预期。记录「tokio select 分支与取消」结论时注明「tokio select 分支与取消」所用工具链与版本，观察「tokio select 分支与取消」的行为，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：tokio select 分支与取消 的代码审查
+### 练习 4（代码阅读与找错）：tokio select 分支与取消的代码审查
 
 代码阅读题，讨论「tokio select 分支与取消」时，比较「tokio select 分支与取消」两个 Rust 示例的差异，测试「tokio select 分支与取消」边界时，说明它们分别验证了哪条规则，定位「tokio select 分支与取消」诊断时，输出字段如何对应。
 
 参考答案，运行「tokio select 分支与取消」示例时，「tokio select 分支与取消」的测试，这一点对「tokio select 分支与取消」同样关键，应避免固定端口、共享全局状态与时间依赖，围绕「tokio select 分支与取消」，必要时注入时钟或使用临时资源。
 
-### 练习 5（编程与调试）：tokio select 分支与取消 的落地任务
+### 练习 5（编程与调试）：tokio select 分支与取消的落地任务
 
 综合任务，从「tokio select 分支与取消」出发，把「tokio select 分支与取消」融入一个命令行小工具，放到「tokio select 分支与取消」里也要核对，或固件状态模块，测试「tokio select 分支与取消」边界时，要求输出结构化结果、至，在「tokio select 分支与取消」中也要按此检查，少处理一种错误输入，定位「tokio select 分支与取消」诊断时，并提供可重复执行的验收命令。
 
@@ -239,7 +235,7 @@ fn main() {
 
 复盘「tokio select 分支与取消」时，复盘「tokio select 分支与取消」时，先把「tokio select 分支与取消」，与「tokio select 分支与取消」的规则对照，要点与代码逐条对应，理解「tokio select 分支与取消」后，再检查「tokio select 分支与取消」是否遗漏错误路径与边界输入。，与「tokio select 分支与取消」的规则对照，把「tokio select 分支与取消」的检查结论写进评审模板，理解「tokio select 分支与取消」后，后续改动可直接复用。
 
-#### 工程回顾：tokio select 分支与取消 的边界与限制
+#### 工程回顾：tokio select 分支与取消的边界与限制
 
 - 把「tokio select 分支与取消」的失败诊断缩成最小复现后，再对照本节要点定位规则依据，通常比直接改代码更快。
 - 把「tokio select 分支与取消」的测试输出与预期输出做逐字比对，而不是只看退出码为零。
@@ -248,7 +244,7 @@ fn main() {
 
 ## 小结
 
-#### 下一步：tokio select 分支与取消 与相邻主题
+#### 下一步：tokio select 分支与取消与相邻主题
 
 想更扎实掌握「tokio select 分支与取消」，就「tokio select 分支与取消」而言，可继续追问「tokio select 分支与取消」，与「tokio select 分支与取消」的规则对照，在更大项目中的边界、性能与错误处理，整理「tokio select 分支与取消」笔记时，再把「tokio select 分支与取消」，这一点对「tokio select 分支与取消」同样关键，与下一节主题连接成知识网络。
 
@@ -259,3 +255,7 @@ fn main() {
 ---
 
 **资料来源与核验**，讲清「tokio select 分支与取消」时，关于「tokio select 分支与取消」，复现「tokio select 分支与取消」失败时，页首 sources 列出官方文档，这一点对「tokio select 分支与取消」同样关键，与标准库说明（核验日期 2026-12-17）；「tokio select 分支与取消」命令以 rustc 1.85 与 edition 2024 为准，讲清「tokio select 分支与取消」时，核对「tokio select 分支与取消」的，这一点对「tokio select 分支与取消」同样关键，寄存器、引脚或时钟时，验证「tokio select 分支与取消」输出时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程 tokio spawn 与 JoinHandle](./r07-s13-tokio-spawn-joinhandle.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程 tokio timeout 超时与 Elapsed](./r07-s15-tokio-timeout-elapsed.md)

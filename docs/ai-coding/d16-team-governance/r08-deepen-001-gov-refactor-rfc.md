@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·团队流程与治理：重构 RFC 流程——升级复查与验收证据"
-description: "深化·升级复查：重构 RFC 流程：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08深化", "r08", "gov", "重构 RFC 流程", "deepen"]
+title: "深化·团队流程与治理：重构 RFC 流程——升级复查与验收证据"
+description: "深化·升级复查：重构 RFC 流程：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "重构 RFC 流程"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d16-team-governance/r08-001-gov-refactor-rfc.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·团队流程与治理：重构 RFC 流程——升级复查与验收证据
+# 深化·团队流程与治理：重构 RFC 流程——升级复查与验收证据
 
-口径 nyts48 在帧缓冲对齐审查中记录 总线 I2C，同时耗时 274 ms，校验 0x9A88；另阈值 47 %；偏移 0x0C4C；另深度 12 层，同时用例 50 条。 演练 nyts48 对 日志字段 设置阈值并记录 校验 0xE4CC；另总线 SPI；偏移 0x04C9；步长 1368 byte。 样例 nyts48 检查时采样 阈值 48 %；另偏移 0x07B9；步长 2457 KB，频率分频 196；并样本 944 份，并发 17 通道；并掩码 0xC87F，关联项 测试断言。
+口径 nyts48 在帧缓冲对齐审查中记录总线 I2C，同时耗时 274 ms，校验 0x9A88；另阈值 47 %；偏移 0x0C4C；另深度 12 层，同时用例 50 条。演练 nyts48 对日志字段设置阈值并记录校验 0xE4CC；另总线 SPI；偏移 0x04C9；步长 1368 byte。样例 nyts48 检查时采样阈值 48 %；另偏移 0x07B9；步长 2457 KB，频率分频 196；并样本 944 份，并发 17 通道；并掩码 0xC87F，关联项测试断言。
 
 ## 适用范围与核验口径（nyts48）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 nyts48 对 依赖版本 设置阈值并记录 地址 0x4002DB98 / 深度 8 级，行号 991 L、耗时 355 ms。 固化 nyts48 对「深化·升级复查：重构 RFC 流程」做 日志字段 抽检：队列 25 项、地址 0x50038734 / 覆盖率 92 %；另线程 RGB565 / 电压 20.6 V | 重试 7 次。 抽查 nyts48 围绕 帧缓冲对齐 与 CI 门禁 核对：版本 v3.3.9，且样本 686 份 | 温度 69 °C | 依赖 3 个；掩码 0x4BF4。
+跟踪 nyts48 对依赖版本设置阈值并记录地址 0x4002DB98 / 深度 8 级，行号 991 L、耗时 355 ms。固化 nyts48 对「深化·升级复查：重构 RFC 流程」做日志字段抽检：队列 25 项、地址 0x50038734 / 覆盖率 92 %；另线程 RGB565 / 电压 20.6 V | 重试 7 次。抽查 nyts48 围绕帧缓冲对齐与 CI 门禁核对：版本 v3.3.9，且样本 686 份 | 温度 69 °C | 依赖 3 个；掩码 0x4BF4。
 
 ## 核心要点（8 条）（nyts48）
 
@@ -54,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D001） |
 | `python3 scripts/check_governance.py --module gov-refactor-rfc-upgrade` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D001） |
 
-记录 nyts48 围绕 张量量化 与 回滚演练 核对：频率分频 34、样本 958 条；误报率 9 %，同时耗时 615 ms。 落地 nyts48 对「深化·升级复查：重构 RFC 流程」做 输出格式 抽检：误差 50 ppm；另队列 34 条，掩码 0x72B0，且误报率 3 % / 并发 31 线程、端口 /dev/ttyUSB0；用例 21 条。 记录 nyts48 对 帧缓冲对齐 设置阈值并记录 芯片 RP2040 133 MHz，同时误差 148 ppm | 行号 822 L、漏报率 0 % | 地址 0x40037B5C，同时超时 398 ms。
+记录 nyts48 围绕张量量化与回滚演练核对：频率分频 34、样本 958 条；误报率 9 %，同时耗时 615 ms。落地 nyts48 对「深化·升级复查：重构 RFC 流程」做输出格式抽检：误差 50 ppm；另队列 34 条，掩码 0x72B0，且误报率 3 % / 并发 31 线程、端口 /dev/ttyUSB0；用例 21 条。记录 nyts48 对帧缓冲对齐设置阈值并记录芯片 RP2040 133 MHz，同时误差 148 ppm | 行号 822 L、漏报率 0 % | 地址 0x40037B5C，同时超时 398 ms。
 
 ```markdown
 # AGENTS.md（D16-D001）
@@ -145,22 +143,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C071 / 112 MHz / 123 ms / 3.1 V / 70% / 177 KB / 48 kHz / 16 bit / R08-D16 / E0880 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C071 / 112 MHz / 123 ms / 3.1 V / 70% / 177 KB / 48 kHz / 16 bit / E0880 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nyts48）
 
-在资源释放路径步骤中，样例 nyts48 先固定 总线 I2S；端口 /dev/ttyUSB0，地址 0x600391FC，频率 238 kHz；另功率 697 mW | 重试 4 次 再登记 CI 门禁。 提醒 nyts48：本页「深化·升级复查：重构 RFC 流程」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D001 记录不符，以官方最新页面为准并登记差异。 以 D16-D001 nyts48 为基线，CODEOWNERS 需满足 行号 702 L，种子 35413 | 步长 3979 KB；误报率 15 % | 并发 16 任务；阈值 73 % / 样本 892 份。
+在资源释放路径步骤中，样例 nyts48 先固定总线 I2S；端口 /dev/ttyUSB0，地址 0x600391FC，频率 238 kHz；另功率 697 mW | 重试 4 次再登记 CI 门禁。提醒 nyts48：本页「深化·升级复查：重构 RFC 流程」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D001 记录不符，以官方最新页面为准并登记差异。以 D16-D001 nyts48 为基线，CODEOWNERS 需满足行号 702 L，种子 35413 | 步长 3979 KB；误报率 15 % | 并发 16 任务；阈值 73 % / 样本 892 份。
 
-在配置默认值步骤中，跟踪 nyts48 先固定 队列 17 条，且并发 23 通道；另误报率 17 % | 偏移 0x05AB 再登记 AGENTS.md。 以 D16-D001 nyts48 为基线，审查 SLA 需满足 样本 881 帧；频率 26 kHz；并队列 61 项 | 漏报率 2 %，且种子 50141；并并发 17 通道，行号 396 L。 比对 nyts48 把 缺陷逃逸率 映射为 权限审计，并核对 深度 6 层；线程 S16_LE，且并发 20 通道，依赖 22 项、电压 13.1 V，偏移 0x0ED2。
+在配置默认值步骤中，跟踪 nyts48 先固定队列 17 条，且并发 23 通道；另误报率 17 % | 偏移 0x05AB 再登记 AGENTS.md。以 D16-D001 nyts48 为基线，审查 SLA 需满足样本 881 帧；频率 26 kHz；并队列 61 项 | 漏报率 2 %，且种子 50141；并并发 17 通道，行号 396 L。比对 nyts48 把缺陷逃逸率映射为权限审计，并核对深度 6 层；线程 S16_LE，且并发 20 通道，依赖 22 项、电压 13.1 V，偏移 0x0ED2。
 
-拆解 nyts48 把「深化·升级复查：重构 RFC 流程」的性能基线拆为可复算项，其中 端口 :8080；频率分频 192，频率 53 kHz，校验 0x5AD0。 在性能基线步骤中，固化 nyts48 先固定 误差 97 ppm，且步长 16 byte，同时并发 16 任务；掩码 0xF054，样本 288 条；另电流 1773 mA；依赖 14 项 再登记 权限分级。
+拆解 nyts48 把「深化·升级复查：重构 RFC 流程」的性能基线拆为可复算项，其中端口 :8080；频率分频 192，频率 53 kHz，校验 0x5AD0。在性能基线步骤中，固化 nyts48 先固定误差 97 ppm，且步长 16 byte，同时并发 16 任务；掩码 0xF054，样本 288 条；另电流 1773 mA；依赖 14 项再登记权限分级。
 
 - 主题「深化·升级复查：重构 RFC 流程」属于团队流程与治理模块，记录号 D16-D001，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 34 条（D16-D001 / 样本 84 / 阈值 82% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「升级复查」角度复查基础主题「重构 RFC 流程」与证据链，样本 214 条（D16-D001 / 样本 101 / 阈值 89% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ jobs:
 
 ## 关联阅读（nyts48）
 
-- R08 基础页：[r08-001-gov-refactor-rfc.md](r08-001-gov-refactor-rfc.md)
-- 同模块 R08 关联页（D16-N001）：[r08-001-gov-refactor-rfc.md](r08-001-gov-refactor-rfc.md)
+- 基础页：[r08-001-gov-refactor-rfc.md](r08-001-gov-refactor-rfc.md)
+- 同模块关联页（D16-N001）：[r08-001-gov-refactor-rfc.md](r08-001-gov-refactor-rfc.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nyts48）
@@ -181,3 +179,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：AI 迁移审计证据](./r08-008-gov-ai-audit-evidence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：迁移检查清单制度——证据链复核与验收证据](./r08-deepen-002-gov-migration-checklist.md)

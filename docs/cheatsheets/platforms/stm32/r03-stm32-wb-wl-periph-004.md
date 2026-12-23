@@ -1,18 +1,16 @@
 ---
-title: "STM32WB/WL 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32WL55JCI6 · R03-004）"
-description: "STM32WB/WL 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32WL55JCI6 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32WB/WL 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32WL55JCI6）"
+description: "STM32WB/WL 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32WL55JCI6 与 STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-wb-wl"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-wb-wl"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32WB/WL / STM32WL55JCI6 / STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32WB/WL 系列 Datasheet Pin Definitions 与 Errata（2026-12 核验）"
 ---
 
-# STM32WB/WL 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32WL55JCI6 · R03-004）
+# STM32WB/WL 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32WL55JCI6）
 
-> **适用型号/版本**：STM32WB/WL（代表：STM32WL55JCI6）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：STM32WB/WL（代表：STM32WL55JCI6）｜ **SDK/工具链**：STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI DMA 发送/接收与中断标志｜控制与命令寄存器**：SPI_CR1、SPI_CR2；写代码前先锁定 SPI_SR 的启停位、模式位与时钟使能；NSS 软件管理时从机 CS 由 GPIO 控制，防止 MODF。
 4. **SPI DMA 发送/接收与中断标志｜状态与错误标志**：SPI_SR、SPI_DR；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **SPI DMA 发送/接收与中断标志｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；长线/高频加串联电阻并查信号完整性；PH3（BOOT0） 与 NRST 的复用编号要在初始化前锁定。
-6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：SPI_CR1、SPI_CR2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_ErrorCallback() 与 LL_SPI_TransmitData8() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：SPI_CR1、SPI_CR2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_ErrorCallback 与 LL_SPI_TransmitData8 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI DMA 发送/接收与中断标志｜四类总线寄存器交叉比对**：同页还需比对 I2C：I2C_ISR；UART：USART_ISR；CAN：RXB0CTRL；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI DMA 发送/接收与中断标志｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_SR 与 SPI_CR1 核实写入生效。
 9. **SPI DMA 发送/接收与中断标志｜寄存器读回与排错**：用调试器或 openocd -f interface/stlink.cfg -f target/stm32wbx.cfg 读回关键寄存器；HAL_SPI_ERROR_CRC（CRC 校验失败） 是「SPI DMA 发送/接收与中断标志」高发异常；对照 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32WB/WL HAL · STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） · R03-004
+/* STM32Cube STM32WB/WL HAL · STM32CubeWB v1.17.x / STM32CubeWL v1.3.x（HAL/LL + 无线协议栈） · 
  * 主题: SPI DMA 发送/接收与中断标志 | 适用: STM32WL55JCI6 | SPI 模式 0 */
 #include "stm32wbxx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32WB/WL（STM32WL55JCI6）的「SPI DMA 发送/接收与中断标志」场景，先锁定焦点资源 SPI_SR 与 SPI_CR1，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32WB/WL（STM32WL55JCI6）的「SPI DMA 发送/接收与中断标志」场景，先锁定焦点资源 SPI_SR 与 SPI_CR1，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI DMA 发送/接收与中断标志」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（STM32WL55JCI6）：围绕「SPI DMA 发送/接收与中断标志」在 SPI_SR 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 的输出，并比对 `SPI_DR` 的读回值。
-- 任务 B：以 SPI_CR1 作交叉排查，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 SPI_CR1 作交叉排查，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_CRC（CRC 校验失败）」边界场景，按本篇定位步骤排查并用 `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32WL55JCI6｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 STM32WL55JCI6｜SDK STM32CubeWB v1.17.x｜文档 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | STM32WB/WL | STM32WL55JCI6
+#  复核命令单 | STM32WB/WL | STM32WL55JCI6
 # 主题: SPI DMA 发送/接收与中断标志 | 总线: SPI | 焦点: SPI_SR
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32wbx.cfg
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）；SPI TFT（PA5/PA6/PA7） | SPI_SR / SPI_CR1 复用与电平核对 | R03-004-P293 |
-| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x3E；按 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 读回 | R03-004-R335 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T131 |
-| 错误注入与恢复 | HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 轮询超时 29 ms；清标志后重试并记录波形 | R03-004-E231 |
-| 复核命令与证据 | `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000` | STM32WL55JCI6；保留日志/抓包/寄存器读回 | R03-004-C919 |
+| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1）；SPI TFT（PA5/PA6/PA7） | SPI_SR / SPI_CR1 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x3E；按 ST STM32WB55xx Reference Manual 与 STM32WL55xx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 轮询超时 29 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000` | STM32WL55JCI6；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：PA5/PA6/PA7（SPI1/TIM1_CH1N/TIM16_CH1） → SPI_CR2 → HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） → `STM32CubeProgrammer -c port=SWD -w build/firmware.bin 0x08000000`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-stm32-wb-wl-spi-3186；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x9C 0x25 0x5B 0x6A` | SPI 命令/回读字节比对 | R03-004-V757 |
-| V2 | `0x9F 0x5E 0xE3 0x6B 0xB9` | SPI 命令/回读字节比对 | R03-004-V424 |
-| V3 | `0x9F 0x5D 0xA1 0x1D 0xD8` | SPI 命令/回读字节比对 | R03-004-V925 |
-| V4 | `0x9F 0x40 0xCA 0x60 0x53` | SPI 命令/回读字节比对 | R03-004-V945 |
-| V5 | `0x9F 0xA0 0x6F 0x89 0x49` | SPI 命令/回读字节比对 | R03-004-V916 |
-| V6 | `0x9F 0x2C 0x6D 0x4A 0x6D` | SPI 命令/回读字节比对 | R03-004-V227 |
-| V7 | `0x9F 0x03 0x27 0xB5 0x01` | SPI 命令/回读字节比对 | R03-004-V854 |
-| V8 | `0x9F 0x15 0x30 0x4A 0x3F` | SPI 命令/回读字节比对 | R03-004-V301 |
+| V1 | `0x9F 0x9C 0x25 0x5B 0x6A` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x5E 0xE3 0x6B 0xB9` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x5D 0xA1 0x1D 0xD8` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x40 0xCA 0x60 0x53` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA0 0x6F 0x89 0x49` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x2C 0x6D 0x4A 0x6D` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x03 0x27 0xB5 0x01` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x15 0x30 0x4A 0x3F` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3E; SPEED=200000; BITRATE=250k; SAMPLE=78; TIMEOUT_MS=29
-echo 'R03-004 spi stm32-wb-wl 441572'
+echo ' spi stm32-wb-wl 441572'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-004 spi stm32-wb-wl 441572'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-stm32-wb-wl-periph-005.md)
-- [上一轮同类速查表 R02](./r02-stm32-wb-wl-periph-004.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-wb-wl-periph-005.md)
+- [上一轮同类速查表](./r02-stm32-wb-wl-periph-004.md)
+
+---
+
+**上一篇**：[STM32WB/WL 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（Nucleo-W](./r03-stm32-wb-wl-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32WB/WL 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（STM32WL](./r03-stm32-wb-wl-periph-005.md)

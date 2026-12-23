@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：测试断言质量——R06 失败案例、复现验证与清单"
-description: "测试断言质量：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "test", "deepen"]
+title: "深化：AI 辅助代码审查：测试断言质量—— 失败案例、复现验证与清单"
+description: "测试断言质量：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-008-test-quality-review.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：测试断言质量——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：测试断言质量—— 失败案例、复现验证与清单
 
-归档 oess55：时钟 143 MHz，接口 DMA，掩码 0x8728，校验 0x598A，电压 2.7 V。 跟踪 oess55：温度 39 °C，超时 546 ms，时钟 220 MHz，偏移 0xCFFA，重试 7 次，接口 GPIO；主题 测试断言质量。 核对 oess55：偏移 0xBB44、接口 CAN、校验 0x235E、超时 227 ms。
+归档 oess55：时钟 143 MHz，接口 DMA，掩码 0x8728，校验 0x598A，电压 2.7 V。跟踪 oess55：温度 39 °C，超时 546 ms，时钟 220 MHz，偏移 0xCFFA，重试 7 次，接口 GPIO；主题测试断言质量。核对 oess55：偏移 0xBB44、接口 CAN、校验 0x235E、超时 227 ms。
 
 ## 适用范围与核验口径（rjarqy）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 oess55：接口 ADC；偏移 0xB97C；阈值 93 %；样本 56 条；步长 17 KB；频率 287 kHz。 核对 oess55：电流 465 mA，样本 75 份，偏移 0x2B8C，电压 3.3 V，时钟 178 MHz。 验收 oess55：功率 837 mW，电压 2.3 V，电流 873 mA，超时 46 ms。
+对照 oess55：接口 ADC；偏移 0xB97C；阈值 93 %；样本 56 条；步长 17 KB；频率 287 kHz。核对 oess55：电流 465 mA，样本 75 份，偏移 0x2B8C，电压 3.3 V，时钟 178 MHz。验收 oess55：功率 837 mW，电压 2.3 V，电流 873 mA，超时 46 ms。
 
 ## 核心要点（8 条）（rjarqy）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-008） |
 | `git diff --unified=0 -- src/ \| head -90` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-008） |
 
-核对 oess55：电压 2.8 V，重试 1 轮，温度 48 °C，频率 262 kHz，电流 67 mA。 基线 oess55：超时 271 ms，校验 0x041B，电压 2.5 V，总线 UART，时钟 193 MHz，温度 83 °C。 归档 oess55：温度 33 °C，频率 414 kHz，步长 40 KB，掩码 0xF8E8，接口 PWM。
+核对 oess55：电压 2.8 V，重试 1 轮，温度 48 °C，频率 262 kHz，电流 67 mA。基线 oess55：超时 271 ms，校验 0x041B，电压 2.5 V，总线 UART，时钟 193 MHz，温度 83 °C。归档 oess55：温度 33 °C，频率 414 kHz，步长 40 KB，掩码 0xF8E8，接口 PWM。
 
 ```python
 # 主题：测试断言质量（D07-deepen-008）
@@ -141,27 +139,31 @@ def test_review_test_quality_review(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000903A / 88 MHz / 68 ms / 3.2 V / 84% / 122 KB / R06-D07 / E0964 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000903A / 88 MHz / 68 ms / 3.2 V / 84% / 122 KB / E0964 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rjarqy）
 
-对照 oess55：频率 678 kHz；超时 142 ms；步长 23 KB；电流 791 mA。 对照 oess55：步长 48 KB，电流 345 mA，校验 0x235E，偏移 0xCFFA，样本 110 份。 归档 oess55：功率 370 mW，时钟 188 MHz，步长 12 B，偏移 0xCFFA，电压 2.5 V，总线 CAN；命令 git diff --unified=0。
+对照 oess55：频率 678 kHz；超时 142 ms；步长 23 KB；电流 791 mA。对照 oess55：步长 48 KB，电流 345 mA，校验 0x235E，偏移 0xCFFA，样本 110 份。归档 oess55：功率 370 mW，时钟 188 MHz，步长 12 B，偏移 0xCFFA，电压 2.5 V，总线 CAN；命令 git diff --unified=0。
 
-记录 oess55：样本 90 条，功率 286 mW，重试 4 次，电流 835 mA，接口 ADC，校验 0xB8C9。 记录 oess55：阈值 88 %，校验 0x041B，时钟 228 MHz，功率 788 mW，掩码 0x1D8D。 口径 oess55：偏移 0xBB44；阈值 56 %；样本 15 组；步长 18 B；电流 216 mA。
+记录 oess55：样本 90 条，功率 286 mW，重试 4 次，电流 835 mA，接口 ADC，校验 0xB8C9。记录 oess55：阈值 88 %，校验 0x041B，时钟 228 MHz，功率 788 mW，掩码 0x1D8D。口径 oess55：偏移 0xBB44；阈值 56 %；样本 15 组；步长 18 B；电流 216 mA。
 
-记录 oess55：电流 249 mA；步长 23 B；电压 2.5 V；频率 133 kHz；样本 51 份；阈值 89 %。 配置 oess55：功率 831 mW、温度 73 °C、掩码 0x8728、校验 0x598A、超时 399 ms。 配置 oess55：电压 3.2 V，功率 232 mW，校验 0x235E，步长 11 KB，掩码 0x1D8D，总线 I2C。 记录 oess55：电流 471 mA、重试 3 轮、功率 412 mW、校验 0x598A、接口 I2C。 跟踪 oess55：超时 559 ms，电流 52 mA，接口 I2C，时钟 53 MHz，频率 460 kHz，样本 43 份。
+记录 oess55：电流 249 mA；步长 23 B；电压 2.5 V；频率 133 kHz；样本 51 份；阈值 89 %。配置 oess55：功率 831 mW、温度 73 °C、掩码 0x8728、校验 0x598A、超时 399 ms。配置 oess55：电压 3.2 V，功率 232 mW，校验 0x235E，步长 11 KB，掩码 0x1D8D，总线 I2C。记录 oess55：电流 471 mA、重试 3 轮、功率 412 mW、校验 0x598A、接口 I2C。跟踪 oess55：超时 559 ms，电流 52 mA，接口 I2C，时钟 53 MHz，频率 460 kHz，样本 43 份。
 
 ## 关联阅读（rjarqy）
 
-- R06 基础页：[r06-008-test-quality-review.md](r06-008-test-quality-review.md)
-- 同模块 R06 关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
+- 基础页：[r06-008-test-quality-review.md](r06-008-test-quality-review.md)
+- 同模块关联页（D07-new-021）：[r06-021-ota-rollback.md](r06-021-ota-rollback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rjarqy）
 
-复核 oess55：接口 CAN、时钟 188 MHz、偏移 0x2B8C、频率 64 kHz。 口径 oess55：时钟 8 MHz、超时 547 ms、接口 CAN、电流 75 mA、掩码 0x1D8D、频率 404 kHz。 示例 oess55：频率 207 kHz；样本 41 份；掩码 0x8728；时钟 45 MHz；功率 772 mW；步长 18 B。 配置 oess55：步长 59 KB，超时 477 ms，温度 52 °C，时钟 189 MHz，接口 DMA，重试 2 次。 提醒 oess55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试断言质量」记录不符以官方最新页面为准。 核对 oess55：记录 D07-deepen-008 的主题为「测试断言质量」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+复核 oess55：接口 CAN、时钟 188 MHz、偏移 0x2B8C、频率 64 kHz。口径 oess55：时钟 8 MHz、超时 547 ms、接口 CAN、电流 75 mA、掩码 0x1D8D、频率 404 kHz。示例 oess55：频率 207 kHz；样本 41 份；掩码 0x8728；时钟 45 MHz；功率 772 mW；步长 18 B。配置 oess55：步长 59 KB，超时 477 ms，温度 52 °C，时钟 189 MHz，接口 DMA，重试 2 次。提醒 oess55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试断言质量」记录不符以官方最新页面为准。核对 oess55：记录 D07-deepen-008 的主题为「测试断言质量」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：许可证与 SBOM—— 失败案例、复现验证与清单](./r06-deepen-007-license-sbom.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：AI 生成测试审查—— 失败案例、复现验证与清单](./r06-deepen-009-ai-generated-test-review.md)

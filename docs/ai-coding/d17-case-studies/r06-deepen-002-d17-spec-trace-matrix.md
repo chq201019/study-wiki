@@ -1,12 +1,10 @@
 ---
 title: "深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵）"
-description: "深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "spec-trace-matrix"]
+description: "深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "spec-trace-matrix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-002-d17-baud-divisor.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵）
 
-记录 kbvi57：功率 427 mW；掩码 0x5AE2；阈值 63 %；校验 0xB4E9。 口径 kbvi57：偏移 0x58AB、接口 DMA、频率 632 kHz、超时 284 ms；主题 深化实测：需求-测试追踪矩阵的漏测识别规格驱动测试 / 追踪矩阵。 复核 kbvi57：偏移 0x58AB；超时 473 ms；时钟 34 MHz；总线 SPI；功率 294 mW；电压 2.0 V。
+记录 kbvi57：功率 427 mW；掩码 0x5AE2；阈值 63 %；校验 0xB4E9。口径 kbvi57：偏移 0x58AB、接口 DMA、频率 632 kHz、超时 284 ms；主题深化实测：需求-测试追踪矩阵的漏测识别规格驱动测试 / 追踪矩阵。复核 kbvi57：偏移 0x58AB；超时 473 ms；时钟 34 MHz；总线 SPI；功率 294 mW；电压 2.0 V。
 
 ## 适用范围与核验口径（zdexzz）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 kbvi57：步长 38 B；时钟 62 MHz；偏移 0xDBAB；电流 512 mA；重试 2 次；超时 555 ms。 示例 kbvi57：步长 64 KB；偏移 0xE038；样本 108 份；温度 78 °C；超时 122 ms；掩码 0x3A29。 核对 kbvi57：样本 107 组，时钟 96 MHz，电压 3.1 V，温度 30 °C，步长 38 B。
+对照 kbvi57：步长 38 B；时钟 62 MHz；偏移 0xDBAB；电流 512 mA；重试 2 次；超时 555 ms。示例 kbvi57：步长 64 KB；偏移 0xE038；样本 108 份；温度 78 °C；超时 122 ms；掩码 0x3A29。核对 kbvi57：样本 107 组，时钟 96 MHz，电压 3.1 V，温度 30 °C，步长 38 B。
 
 ## 核心要点（8 条）（zdexzz）
 
 1. 【spec-trace-matrix】进入目录 /tmp/opencode/ai_r06_cases/spec-trace-matrix，修复前运行 `python3 test_impl.py`：3/8 通过，rc=1，尾行 `PASS 3/8`（UART / 29 ms / 核验日期：2026-12-17）（D17-deepen-002）
-2. 缺陷与修复：首版只比对第一条需求且大小写敏感，8 条需求中漏掉 3 条未覆盖。 修复做法：规范 ID 去空白转大写后构建集合差，按字典序返回未覆盖需求，并拒绝重复测试 ID。（CAN / 36 ms / 核验日期：2026-12-17）（D17-deepen-002）
+2. 缺陷与修复：首版只比对第一条需求且大小写敏感，8 条需求中漏掉 3 条未覆盖。修复做法：规范 ID 去空白转大写后构建集合差，按字典序返回未覆盖需求，并拒绝重复测试 ID。（CAN / 36 ms / 核验日期：2026-12-17）（D17-deepen-002）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（GPIO / 43 ms / 核验日期：2026-12-17）（D17-deepen-002）
 4. diff 统计：+8/-4 行，hunks=1，源码 9 行、测试 21 行（SPI / 50 ms / 核验日期：2026-12-17）（D17-deepen-002）
 5. 耗时（本机墙钟）：修复前 44.88 ms、修复后 37.38 ms，合计 82.26 ms，复跑结果与记录一致（SPI / 57 ms / 核验日期：2026-12-17）（D17-deepen-002）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-002） |
 | `cd /tmp/opencode/ai_r06_cases/spec-trace-matrix && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-002） |
 
-基线 kbvi57：校验 0x424E；总线 SPI；样本 119 条；电压 3.0 V；时钟 189 MHz。 跟踪 kbvi57：样本 16 组；阈值 87 %；总线 PWM；偏移 0x9813。 配置 kbvi57：样本 36 组，重试 7 轮，频率 296 kHz，电流 282 mA，校验 0x9C32，电压 3.2 V。
+基线 kbvi57：校验 0x424E；总线 SPI；样本 119 条；电压 3.0 V；时钟 189 MHz。跟踪 kbvi57：样本 16 组；阈值 87 %；总线 PWM；偏移 0x9813。配置 kbvi57：样本 36 组，重试 7 轮，频率 296 kHz，电流 282 mA，校验 0x9C32，电压 3.2 V。
 
 ```bash
 #!/usr/bin/env bash
@@ -179,31 +177,35 @@ def t_multiple_tests_same_req(): assert impl.uncovered(["A","B"], T("A","A")) ==
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070C3 / 72 MHz / 205 ms / 3.4 V / 64% / 259 KB / R06-D17 / E0664 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070C3 / 72 MHz / 205 ms / 3.4 V / 64% / 259 KB / E0664 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zdexzz）
 
-复核 kbvi57：总线 I2C，阈值 62 %，校验 0x0B5B，温度 30 °C，电流 470 mA。 对照 kbvi57：时钟 82 MHz；掩码 0x5AE2；功率 705 mW；超时 580 ms；重试 8 轮。 配置 kbvi57：总线 DMA，偏移 0xE038，功率 643 mW，超时 74 ms，时钟 41 MHz；命令 python3 test_impl.py。
+复核 kbvi57：总线 I2C，阈值 62 %，校验 0x0B5B，温度 30 °C，电流 470 mA。对照 kbvi57：时钟 82 MHz；掩码 0x5AE2；功率 705 mW；超时 580 ms；重试 8 轮。配置 kbvi57：总线 DMA，偏移 0xE038，功率 643 mW，超时 74 ms，时钟 41 MHz；命令 python3 test_impl.py。
 
-跟踪 kbvi57：校验 0x424E、偏移 0xE038、掩码 0xC056、接口 PWM。 示例 kbvi57：电流 800 mA，样本 56 条，频率 382 kHz，偏移 0x9813，时钟 168 MHz。 基线 kbvi57：阈值 84 %；偏移 0xE038；接口 PWM；重试 1 轮；总线 PWM；电压 2.5 V。
+跟踪 kbvi57：校验 0x424E、偏移 0xE038、掩码 0xC056、接口 PWM。示例 kbvi57：电流 800 mA，样本 56 条，频率 382 kHz，偏移 0x9813，时钟 168 MHz。基线 kbvi57：阈值 84 %；偏移 0xE038；接口 PWM；重试 1 轮；总线 PWM；电压 2.5 V。
 
-基线 kbvi57：样本 106 条，步长 34 KB，掩码 0xC056，频率 338 kHz，校验 0x9C32，电流 497 mA。 配置 kbvi57：温度 75 °C；时钟 227 MHz；重试 2 轮；超时 225 ms；总线 UART；步长 32 KB。 核对 kbvi57：步长 40 KB；功率 211 mW；时钟 198 MHz；超时 416 ms。 样例 kbvi57：电压 2.0 V，校验 0xBA53，总线 GPIO，超时 507 ms。 复核 kbvi57：接口 CAN，温度 95 °C，阈值 78 %，掩码 0x9B81，电流 498 mA，偏移 0xCDE6。
+基线 kbvi57：样本 106 条，步长 34 KB，掩码 0xC056，频率 338 kHz，校验 0x9C32，电流 497 mA。配置 kbvi57：温度 75 °C；时钟 227 MHz；重试 2 轮；超时 225 ms；总线 UART；步长 32 KB。核对 kbvi57：步长 40 KB；功率 211 mW；时钟 198 MHz；超时 416 ms。样例 kbvi57：电压 2.0 V，校验 0xBA53，总线 GPIO，超时 507 ms。复核 kbvi57：接口 CAN，温度 95 °C，阈值 78 %，掩码 0x9B81，电流 498 mA，偏移 0xCDE6。
 
 ## 关联阅读（zdexzz）
 
-- R06 基础页：[r06-002-d17-baud-divisor.md](r06-002-d17-baud-divisor.md)
-- 同模块 R06 关联页（D17-new-013）：[r06-013-d17-hal-ring-buffer.md](r06-013-d17-hal-ring-buffer.md)
+- 基础页：[r06-002-d17-baud-divisor.md](r06-002-d17-baud-divisor.md)
+- 同模块关联页（D17-new-013）：[r06-013-d17-hal-ring-buffer.md](r06-013-d17-hal-ring-buffer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 rft73：样本 82 条，阈值 77%，超时 234 ms，校验 0x050F，PWM 总线 73 MHz，主题 深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。 记录 rft73：样本 12 条，阈值 60%，超时 185 ms，校验 0x0C36，I2C 总线 198 MHz，主题 深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。 记录 rft73：样本 22 条，阈值 84%，超时 448 ms，校验 0x0DFF，I2C 总线 18 MHz，主题 深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。 记录 rft73：样本 25 条，阈值 73%，超时 349 ms，校验 0x02F5，CAN 总线 23 MHz，主题 深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。 记录 rft73：样本 31 条，阈值 74%，超时 475 ms，校验 0x01FC，PWM 总线 22 MHz，主题 深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。
+记录 rft73：样本 82 条，阈值 77%，超时 234 ms，校验 0x050F，PWM 总线 73 MHz，主题深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。记录 rft73：样本 12 条，阈值 60%，超时 185 ms，校验 0x0C36，I2C 总线 198 MHz，主题深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。记录 rft73：样本 22 条，阈值 84%，超时 448 ms，校验 0x0DFF，I2C 总线 18 MHz，主题深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。记录 rft73：样本 25 条，阈值 73%，超时 349 ms，校验 0x02F5，CAN 总线 23 MHz，主题深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。记录 rft73：样本 31 条，阈值 74%，超时 475 ms，校验 0x01FC，PWM 总线 22 MHz，主题深化实测：需求-测试追踪矩阵的漏测识别（规格驱动测试 / 追踪矩阵），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zdexzz）
 
-样例 kbvi57：时钟 97 MHz、超时 348 ms、阈值 95 %、功率 763 mW、接口 PWM。 样例 kbvi57：频率 707 kHz；总线 UART；掩码 0xC056；样本 44 份。 跟踪 kbvi57：校验 0x424E、电流 783 mA、温度 31 °C、频率 578 kHz、步长 34 B、接口 I2C。 配置 kbvi57：重试 4 次，样本 87 组，功率 808 mW，频率 329 kHz，步长 20 KB。 提醒 kbvi57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：需求-测试追踪矩阵的漏测识别规格驱动测试 / 追踪矩阵」记录不符以官方最新页面为准。 核对 kbvi57：记录 D17-deepen-002 的主题为「深化实测：需求-测试追踪矩阵的漏测识别规格驱动测试 / 追踪矩阵」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+样例 kbvi57：时钟 97 MHz、超时 348 ms、阈值 95 %、功率 763 mW、接口 PWM。样例 kbvi57：频率 707 kHz；总线 UART；掩码 0xC056；样本 44 份。跟踪 kbvi57：校验 0x424E、电流 783 mA、温度 31 °C、频率 578 kHz、步长 34 B、接口 I2C。配置 kbvi57：重试 4 次，样本 87 组，功率 808 mW，频率 329 kHz，步长 20 KB。提醒 kbvi57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：需求-测试追踪矩阵的漏测识别规格驱动测试 / 追踪矩阵」记录不符以官方最新页面为准。核对 kbvi57：记录 D17-deepen-002 的主题为「深化实测：需求-测试追踪矩阵的漏测识别规格驱动测试 / 追踪矩阵」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-001-d17-ai-test-review-detect](./r06-deepen-001-d17-ai-test-review-detect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-003-d17-input-partition](./r06-deepen-003-d17-input-partition.md)

@@ -1,16 +1,12 @@
 ---
-title: "C04 借用与引用 r02-s32：与 C 指针和别名对比：restrict 与 &mut"
-description: "C04 借用与引用 r02-s32：与 C 指针和别名对比：restrict 与 &mut：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C04 借用与引用与 C 指针和别名对比：restrict 与 &mut"
+description: "C04 借用与引用 r02-s32：与 C 指针和别名对比：restrict 与 &mut：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c04"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C04 借用与引用 r02-s32：与 C 指针和别名对比：restrict 与 &mut
+# C04 借用与引用与 C 指针和别名对比：restrict 与 &mut
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C04 借用与引用｜类型：主章节｜节号：r02-s32
 
@@ -89,7 +85,7 @@ fn main() {
 }
 ```
 
-示例 1 围绕「与 C 指针和别名对比：restrict 与 &mut」给出可复现实验，建议先只看代码与注释，预测输出后再运行。 「与 C 指针和别名对比：restrict 与 &mut」预期输出：`a=r02-072 borrowed=true b=r02-072_raw_value borrowed=false`。 你可以尝试改动「与 C 指针和别名对比：restrict 与 &mut」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
+示例 1 围绕「与 C 指针和别名对比：restrict 与 &mut」给出可复现实验，建议先只看代码与注释，预测输出后再运行。「与 C 指针和别名对比：restrict 与 &mut」预期输出：`a=r02-072 borrowed=true b=r02-072_raw_value borrowed=false`。你可以尝试改动「与 C 指针和别名对比：restrict 与 &mut」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
 
 ### 示例 2：对比示例：验证「与 C 指针和别名对比：restrict 与 &mut」的边界与输出
 
@@ -107,7 +103,7 @@ fn main() {
 }
 ```
 
-为验证「与 C 指针和别名对比：restrict 与 &mut」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。 「与 C 指针和别名对比：restrict 与 &mut」预期输出：`tag=r02-072 bytes=4 sum=0xDB valid=true`。 若「与 C 指针和别名对比：restrict 与 &mut」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
+为验证「与 C 指针和别名对比：restrict 与 &mut」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。「与 C 指针和别名对比：restrict 与 &mut」预期输出：`tag=r02-072 bytes=4 sum=0xDB valid=true`。若「与 C 指针和别名对比：restrict 与 &mut」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
 
 ### 示例 3：命令行核验与复现：与 C 指针和别名对比：restrict 与 &mut
 
@@ -117,7 +113,7 @@ rustc --edition 2024 --crate-name check_r02_072 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 关注「与 C 指针和别名对比：restrict 与 &mut」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「与 C 指针和别名对比：restrict 与 &mut」执行提示：`「与 C 指针和别名对比：restrict 与 &mut」的 cargo check 退出码 0，edition 2024 下无错误`。 示例中的命名与注释都与「与 C 指针和别名对比：restrict 与 &mut」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 3 关注「与 C 指针和别名对比：restrict 与 &mut」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「与 C 指针和别名对比：restrict 与 &mut」执行提示：`「与 C 指针和别名对比：restrict 与 &mut」的 cargo check 退出码 0，edition 2024 下无错误`。示例中的命名与注释都与「与 C 指针和别名对比：restrict 与 &mut」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ## 三、常见坑与编译错误
 
@@ -153,7 +149,7 @@ rustc --edition 2024 --crate-name check_r02_072 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-实践任务：为「与 C 指针和别名对比：restrict 与 &mut」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。 参考答案与验收标准：先搭出「与 C 指针和别名对比：restrict 与 &mut」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。 可参考「与 C 指针和别名对比：restrict 与 &mut」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
+实践任务：为「与 C 指针和别名对比：restrict 与 &mut」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。参考答案与验收标准：先搭出「与 C 指针和别名对比：restrict 与 &mut」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。可参考「与 C 指针和别名对比：restrict 与 &mut」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
 
 **自检清单**：(1) 写清「与 C 指针和别名对比：restrict 与 &mut」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「与 C 指针和别名对比：restrict 与 &mut」示例对照预期输出并记录工具链版本与命令；(3) 检查「与 C 指针和别名对比：restrict 与 &mut」是否触发常见编译错误或运行时边界并补测试；(4) 确认「与 C 指针和别名对比：restrict 与 &mut」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「与 C 指针和别名对比：restrict 与 &mut」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -172,3 +168,7 @@ rustc --edition 2024 --crate-name check_r02_072 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「与 C 指针和别名对比：restrict 与 &mut」参考 The Rust Programming Language: References and Borrowing（doc.rust-lang.org/book/ch04-02-references-and-borrowing.html，核验日期 2026-12-16）、Rust Reference: References（doc.rust-lang.org/reference/types/pointer.html，核验日期 2026-12-16）、std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）。「与 C 指针和别名对比：restrict 与 &mut」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C04 借用与引用调试与重构练习：从 clone 泛滥到合理借用](./r02-s31-refactor-clone-to-borrow.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C04 借用与引用常见错误案例：返回值引用悬垂与迭代器失效](./r02-s33-return-ref-dangling-iterator.md)

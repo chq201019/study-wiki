@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（ESP32-DevKitC V4 · R03-003）"
-description: "ESP32 classic 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（ESP32-DevKitC V4）"
+description: "ESP32 classic 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚；适用 ESP32-DevKitC V4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-classic"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-classic"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-DevKitC V4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（ESP32-DevKitC V4 · R03-003）
+# ESP32 classic 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（ESP32-DevKitC V4）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：ESP32 classic（代表：ESP32-DevKitC V4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 开漏输出与 5V 电平转换引脚｜启动、调试与下载避让**：GPIO0（strapping/BOOT，上拉）、GPIO2（strapping，下载模式需注意） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py -p /dev/ttyUSB0 flash monitor。
 7. **I2C 开漏输出与 5V 电平转换引脚｜四类总线交叉比对**：同页还需比对 SPI：QSPI 按型号）；UART：UART0/UART1/UART2（部分型号精简为 2 路；CAN：TWAI（1 路 CAN 2.0B 控制器，经 CAN 收发器）；以免同一引脚被多总线/多外设占用。
 8. **I2C 开漏输出与 5V 电平转换引脚｜典型模块引脚选择**：光敏/LDR 模拟输入（GPIO34 ADC1）、按键（GPIO0 启动脚慎用，选 GPIO4） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 开漏输出与 5V 电平转换引脚｜中断/DMA 引脚限制**：i2c_master_bus_reset() 与 I2C_SDA_HIGH_PERIOD_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 开漏输出与 5V 电平转换引脚｜中断/DMA 引脚限制**：i2c_master_bus_reset 与 I2C_SDA_HIGH_PERIOD_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 开漏输出与 5V 电平转换引脚｜封装/板卡差异**：同系列不同封装或板卡（ESP32-WROVER-E 等）排针引出不同；以板级原理图和 ESP32 Technical Reference Manual v5.3 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **I2C 开漏输出与 5V 电平转换引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 开漏输出与 5V 电平转换引脚｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32 Errata List（2026-12 核验） 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -58,14 +56,14 @@ sources:
 | --- | --- | --- | --- |
 | 主信号/数据脚（I2C 开漏输出与 5V 电平转换引脚） | GPIO21/22（I2C 常用 SDA/SCL） | 开漏/推挽；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_FIFO_CONF_REG |
 | 时钟/控制脚（I2C 开漏输出与 5V 电平转换引脚） | GPIO21 SDA / GPIO22 SCL（I2C1 常用） | 上拉/下拉；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_SCL_LOW_PERIOD_REG |
-| 复用/备用引脚（I2C 开漏输出与 5V 电平转换引脚） | GPIO25/GPIO26 可重映射任意 GPIO | 串联电阻/电平转换；先 i2c_master_probe() 扫地址再传数据 | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_SDA_HIGH_PERIOD_REG |
+| 复用/备用引脚（I2C 开漏输出与 5V 电平转换引脚） | GPIO25/GPIO26 可重映射任意 GPIO | 串联电阻/电平转换；先 i2c_master_probe 扫地址再传数据 | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_SDA_HIGH_PERIOD_REG |
 | 电平/上拉约束（I2C 开漏输出与 5V 电平转换引脚） | GPIO21/22（I2C 常用 SDA/SCL） | 启动/调试避让；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_CTR_REG |
 | 调试与测试点（I2C 开漏输出与 5V 电平转换引脚） | GPIO21 SDA / GPIO22 SCL（I2C1 常用） | 总线终端/共地；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32 Technical Reference Manual v5.3 与 ESP32-DevKitC V4 核对；I2C_STATUS_REG |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · R03-003
+// ESP-IDF v5.5.x · ESP32 classic · 
 // 主题: I2C 开漏输出与 5V 电平转换引脚 | 适用: ESP32-DevKitC V4 | SDA=GPIO21 SCL=GPIO22
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,68 +94,68 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32 classic 的「I2C 开漏输出与 5V 电平转换引脚」，先在实板或仿真中测试 GPIO25/GPIO26 可重映射任意 GPIO，再对照 GPIO21 SDA / GPIO22 SCL（I2C1 常用） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32 classic 的「I2C 开漏输出与 5V 电平转换引脚」，先在实板或仿真中测试 GPIO25/GPIO26 可重映射任意 GPIO，再对照 GPIO21 SDA / GPIO22 SCL（I2C1 常用） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时）。
 - ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）。
 - ESP_FAIL（从机 NACK 设备地址或寄存器）。
-- 复现边界：R03-003 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「I2C 开漏输出与 5V 电平转换引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（ESP32-DevKitC V4）：围绕「I2C 开漏输出与 5V 电平转换引脚」在 GPIO25/GPIO26 可重映射任意 GPIO 上搭建最小测试，记录 `esptool.py --chip esp32 chip_id` 的输出，并比对 `I2C_SCL_LOW_PERIOD_REG` 的读回值。
-- 任务 B：以 GPIO21 SDA / GPIO22 SCL（I2C1 常用） 作交叉比对，对照 `I2C_SDA_HIGH_PERIOD_REG` 与 `GPIO25/GPIO26 可重映射任意 GPIO` 比对波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 GPIO21 SDA / GPIO22 SCL（I2C1 常用） 作交叉比对，对照 `I2C_SDA_HIGH_PERIOD_REG` 与 `GPIO25/GPIO26 可重映射任意 GPIO` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）」边界场景，按本篇定位步骤排查并用 `openocd -f board/esp32-wrover-kit-3.3v.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 ESP32-DevKitC V4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | ESP32 classic | ESP32-DevKitC V4
+#  复核命令单 | ESP32 classic | ESP32-DevKitC V4
 # 主题: I2C 开漏输出与 5V 电平转换引脚 | 总线: I2C | 焦点: GPIO25/GPIO26 可重映射任意 GPIO
 idf.py --version
 idf.py set-target esp32
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO25/GPIO26 可重映射任意 GPIO；GPIO21 SDA / GPIO22 SCL（I2C1 常用） | GPIO25/GPIO26 可重映射任意 GPIO / GPIO21 SDA / GPIO22 SCL（I2C1 常用） 复用与电平核对 | R03-003-P876 |
-| 寄存器与标志 | I2C_CTR_REG / I2C_CMD0_REG | 示例地址 0x4A；按 ESP32 Technical Reference Manual v5.3 读回 | R03-003-R087 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T845 |
-| 错误注入与恢复 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 轮询超时 35 ms；清标志后重试并记录波形 | R03-003-E507 |
-| 复核命令与证据 | `openocd -f board/esp32-wrover-kit-3.3v.cfg` | ESP32-DevKitC V4；保留日志/抓包/寄存器读回 | R03-003-C083 |
+| 本页引脚组合 | GPIO25/GPIO26 可重映射任意 GPIO；GPIO21 SDA / GPIO22 SCL（I2C1 常用） | GPIO25/GPIO26 可重映射任意 GPIO / GPIO21 SDA / GPIO22 SCL（I2C1 常用） 复用与电平核对 | |
+| 寄存器与标志 | I2C_CTR_REG / I2C_CMD0_REG | 示例地址 0x4A；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f board/esp32-wrover-kit-3.3v.cfg` | ESP32-DevKitC V4；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO25/GPIO26 可重映射任意 GPIO → I2C_CTR_REG → ESP_ERR_TIMEOUT（i2c_master_transmit 等待 ACK/总线释放超时） → `openocd -f board/esp32-wrover-kit-3.3v.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-esp32-classic-i2c-5508；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x19 0x71 0x2A 0xC9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V074 |
-| V2 | `[S] 0x6D 0x1A 0x45 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V197 |
-| V3 | `[S] 0x60 0xFB 0xB4 0x1D [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V298 |
-| V4 | `[S] 0x14 0xBE 0x77 0xE5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V876 |
-| V5 | `[S] 0x27 0xF8 0xB7 0x89 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V943 |
-| V6 | `[S] 0x3D 0x34 0x6C 0x04 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V112 |
-| V7 | `[S] 0x17 0xFB 0x39 0x52 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V335 |
-| V8 | `[S] 0x68 0x6F 0x76 0xD6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-003-V506 |
+| V1 | `[S] 0x19 0x71 0x2A 0xC9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x6D 0x1A 0x45 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x60 0xFB 0xB4 0x1D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x14 0xBE 0x77 0xE5 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x27 0xF8 0xB7 0x89 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x3D 0x34 0x6C 0x04 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x17 0xFB 0x39 0x52 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x68 0x6F 0x76 0xD6 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4A; SPEED=400000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=35
-echo 'R03-003 i2c esp32-classic 091274'
+echo ' i2c esp32-classic 091274'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-003 i2c esp32-classic 091274'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-esp32-classic-pinout-004.md)
-- [上一轮同类速查表 R02](./r02-esp32-classic-pinout-003.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-classic-pinout-004.md)
+- [上一轮同类速查表](./r02-esp32-classic-pinout-003.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：I2C 多实例引脚复用与重映射（ESP32-WROV](./r03-esp32-classic-pinout-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（ESP32-PICO](./r03-esp32-classic-pinout-004.md)

@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 外设/寄存器速查表：pwmchip sysfs 通道配置（Raspberry Pi 5 (8GB) · R02-021）"
-description: "树莓派 3/4/5/Zero 外设/寄存器速查表：pwmchip sysfs 通道配置；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 外设/寄存器速查表：pwmchip sysfs 通道配置（Raspberry Pi 5 (8GB)）"
+description: "树莓派 3/4/5/Zero 外设/寄存器速查表：pwmchip sysfs 通道配置；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/rpi"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 5 (8GB) / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 外设/寄存器速查表：pwmchip sysfs 通道配置（Raspberry Pi 5 (8GB) · R02-021）
+# 树莓派 3/4/5/Zero 外设/寄存器速查表：pwmchip sysfs 通道配置（Raspberry Pi 5 (8GB)）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-021
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,9 +44,9 @@ sources:
 6. **pwmchip sysfs 通道设定｜时钟使能、复位与访问前提**：评审与测试时重点看 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 的外设时钟/复位是否已使能；raspi-gpio get 18（旧 Pi） 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **pwmchip sysfs 通道设定 / 寄存器设定顺序（焦点 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与 dtparam / dtoverlay（config.txt） 查明写入生效。
 8. **中断优先级与并发 · pwmchip sysfs 通道设定**：RP1 IRQ（Pi 5） 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误（pwmchip sysfs 通道设置）**：禁止把其他系列寄存器/位域套用到 树莓派 3/4/5/Zero；写 duty_cycle 报 EINVAL（period 未设或 duty > period） 是「pwmchip sysfs 通道设置」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
-10. **pwmchip sysfs 通道设定｜调试观测与读回**：运用 dtc -I fs -O dts /proc/device-tree > board.dts、cat /sys/kernel/debug/gpio 或调试器读回 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与外设状态寄存器；结合 物理 11/13：GPIO17/GPIO27 的实测波形/电平判断是设定异常还是电气异常。
-11. **pwmchip sysfs 通道设置 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 sysfs /sys/class/gpio（已弃用） 等目标寄存器逐项复验。
+9. **高发寄存器误配与勘误（pwmchip sysfs 通道设置）**：禁止把其他系列寄存器/位域套用到树莓派 3/4/5/Zero；写 duty_cycle 报 EINVAL（period 未设或 duty > period） 是「pwmchip sysfs 通道设置」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
+10. **pwmchip sysfs 通道设定｜调试观测与读回**：运用 dtc -I fs -O dts /proc/device-tree > board.dts、cat /sys/kernel/debug/gpio 或调试器读回 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与外设状态寄存器；结合物理 11/13：GPIO17/GPIO27 的实测波形/电平判断是设定异常还是电气异常。
+11. **pwmchip sysfs 通道设置 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 sysfs /sys/class/gpio（已弃用） 等目标寄存器逐项复验。
 12. **来源与边界说明 · pwmchip sysfs 通道设定**：核验日期 2026-12-16；基于 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节） 与 Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -59,13 +57,13 @@ sources:
 | BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN） | 中断/复用设置（pwmchip sysfs 通道设置） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前查明时钟已使能；epoll 等待 GPIO fd 标志需按手册清除 |
 | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 定时器/PWM（pwmchip sysfs 通道设定） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前校验时钟已使能；RP1 IRQ（Pi 5） 标志需按手册清除 |
 | clock_gettime(CLOCK_MONOTONIC) | 低功耗/唤醒（pwmchip sysfs 通道设定） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前校验时钟已使能；gpio-keys 中断（设备树） 标志需按手册清除 |
-| /sys/class/pwm/pwmchip0/（export/pwm0/period/duty_cycle/enable） | 外设时钟/状态（pwmchip sysfs 通道设置） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
+| /sys/class/pwm/pwmchip0/（export/pwm0/period/duty_cycle/enable） | 外设时钟/状态（pwmchip sysfs 通道设置） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
 | /sys/class/gpio（已弃用，改用 libgpiod） | 看门狗/复位（pwmchip sysfs 通道设定） | Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 写前校验时钟已使能；pwm 中断（PWM0/PWM1） 标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · Raspberry Pi 5 (8GB) · R02-021 | 主题: pwmchip sysfs 通道配置
+# 树莓派 3/4/5/Zero · Raspberry Pi 5 (8GB) ·  | 主题: pwmchip sysfs 通道配置
 # 焦点: Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） | 工具版本: libgpiod 2.x / Linux 6.6+
 raspi-gpio get 18（旧 Pi）
 dtc -I fs -O dts /proc/device-tree > board.dts
@@ -75,7 +73,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-处理 树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）的「pwmchip sysfs 通道设定」时，把 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 作为入口、dtparam / dtoverlay（config.txt） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-021 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理树莓派 3/4/5/Zero（Raspberry Pi 5 (8GB)）的「pwmchip sysfs 通道设定」时，把 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 作为入口、dtparam / dtoverlay（config.txt） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「pwmchip sysfs 通道设定」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-021）
+## 实作任务单
 
 - 任务 A（Raspberry Pi 5 (8GB)）：围绕「pwmchip sysfs 通道设定」在 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 上搭建最小测试，记录 `gpioset -c gpiochip0 17=1` 的输出，并比对 `BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN）` 的读回值。
-- 任务 B：以 dtparam / dtoverlay（config.txt） 作交叉排查，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `pwm 中断（PWM0/PWM1）` 排查周期、触发沿与标志清除，记录 R02-021 实测波形。
+- 任务 B：以 dtparam / dtoverlay（config.txt） 作交叉排查，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `pwm 中断（PWM0/PWM1）` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect）」边界场景，按本篇定位步骤排查并用 `gpionotify -c gpiochip0 17` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-021｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-021 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 5 (8GB)
 # 主题: pwmchip sysfs 通道配置 | 焦点: Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl）
 raspi-gpio get 18（旧 Pi）
 dtc -I fs -O dts /proc/device-tree > board.dts
 cat /sys/kernel/debug/gpio
 ls /sys/class/pwm/pwmchip0/
-echo 'verify R02-021 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-021 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-022（同系列同表型）](./r02-rpi-periph-022.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-periph-022.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：Linux PWM 与 timerfd 定时配](./r02-rpi-periph-020.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 外设/寄存器速查表：PWM 禁用与安全极性（Raspberry P](./r02-rpi-periph-022.md)

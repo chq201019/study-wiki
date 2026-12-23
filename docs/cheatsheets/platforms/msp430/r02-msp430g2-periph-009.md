@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 外设/寄存器速查表：RTC_A/C 与 LPM 定时（MSP430G2231 · R02-009）"
-description: "MSP430G2 LaunchPad 外设/寄存器速查表：RTC_A/C 与 LPM 定时；适用 MSP430G2231 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 外设/寄存器速查表：RTC_A/C 与 LPM 定时（MSP430G2231）"
+description: "MSP430G2 LaunchPad 外设/寄存器速查表：RTC_A/C 与 LPM 定时；适用 MSP430G2231 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430g2"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430g2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2231 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 外设/寄存器速查表：RTC_A/C 与 LPM 定时（MSP430G2231 · R02-009）
+# MSP430G2 LaunchPad 外设/寄存器速查表：RTC_A/C 与 LPM 定时（MSP430G2231）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2231）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2231）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · RTC_A/C 与 LPM 定时**：USCIAB0RX_VECTOR 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（RTC_A/C 与 LPM 定时）**：禁止把其他系列寄存器/位域套用到 MSP430G2 LaunchPad；USCI 波特率不准（SMCLK/ACLK 时钟源与分频设置错） 是「RTC_A/C 与 LPM 定时」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **RTC_A/C 与 LPM 定时｜调试观测与读回**：使用 mspdebug rf2500 'prog firmware.elf'、mspdebug rf2500 'erase' 或调试器读回 CALDCO_xx/CALBC1_xx 与外设状态寄存器；结合 P1.4（按键 S1/UCA0RXD/UCA0SOMI/A4） 的实测波形/电平判断是设置故障还是电气故障。
-11. **RTC_A/C 与 LPM 定时 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 BCSCTL1/BCSCTL2/BCSCTL3 等目标寄存器逐项测试。
+11. **RTC_A/C 与 LPM 定时 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 BCSCTL1/BCSCTL2/BCSCTL3 等目标寄存器逐项测试。
 12. **来源与边界说明 · RTC_A/C 与 LPM 定时**：核验日期 2026-12-16；基于 TI MSP430x2xx Family User's Guide SLAU144 与 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware LPM · MSP430G2 LaunchPad · MSP430G2231 · R02-009
+/* TI MSP430 GCC 14.2 / MSP430Ware LPM · MSP430G2 LaunchPad · MSP430G2231 · 
  * 主题: RTC_A/C 与 LPM 定时 | 焦点: CALDCO_xx/CALBC1_xx */
 #include <msp430.h>
 void r02_lowpower(void) {
@@ -79,7 +77,7 @@ void r02_lowpower(void) {
 
 ## 使用与核验建议
 
-处理 MSP430G2 LaunchPad（MSP430G2231）的「RTC_A/C 与 LPM 定时」时，把 CALDCO_xx/CALBC1_xx 作为入口、P1IES/P1IE/P1IFG 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430G2 LaunchPad（MSP430G2231）的「RTC_A/C 与 LPM 定时」时，把 CALDCO_xx/CALBC1_xx 作为入口、P1IES/P1IE/P1IFG 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_lowpower(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「RTC_A/C 与 LPM 定时」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（MSP430G2231）：围绕「RTC_A/C 与 LPM 定时」在 CALDCO_xx/CALBC1_xx 上搭建最小复验，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并查验 `BCSCTL1/BCSCTL2/BCSCTL3` 的读回值。
-- 任务 B：以 P1IES/P1IE/P1IFG 作交叉排查，对照 `TA1CTL/TA1CCTLx/TA1R/TA1CCRx` 与 `WDT_VECTOR` 排查周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 P1IES/P1IE/P1IFG 作交叉排查，对照 `TA1CTL/TA1CCTLx/TA1R/TA1CCRx` 与 `WDT_VECTOR` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「DCO 频率偏差大（未使用 CALDCO/CALBC1 校准值）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430G2231｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 MSP430G2231｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | MSP430G2 LaunchPad | MSP430G2231
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2231
 # 主题: RTC_A/C 与 LPM 定时 | 焦点: CALDCO_xx/CALBC1_xx
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-010（同系列同表型）](./r02-msp430g2-periph-010.md)
+- [相关速查表：（同系列同表型）](./r02-msp430g2-periph-010.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：ADC/比较器触发与采样寄存器（MSP](./r02-msp430g2-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：DMA 与 Timer_A/B 触发联](./r02-msp430g2-periph-010.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 评测与持续改进：漏报率评测"
-description: "漏报率评测：第2层 R07 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r07", "评测与持续改进", "R07新写", "r07", "eval", "漏报率评测"]
+title: " 评测与持续改进：漏报率评测"
+description: "漏报率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "漏报率评测"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 评测与持续改进：漏报率评测
+# 评测与持续改进：漏报率评测
 
-围绕「漏报率评测」的 配置默认值 与 配置默认值，审查 hqld89 记录 种子 18167、电压 4.2 V、误差 139 %；并校验 0x73AE；版本 v2.3.2。 留档 hqld89（D19-N003）在「漏报率评测」主题下复核：种子 32450，且总线 I2C；掩码 0x7BF4 / 长度 805 byte、并发 26 线程；并缓冲 63 KB | 覆盖率 81 %。 按 D19-N003 口径，配置 hqld89 对「漏报率评测」给出 覆盖率 65 %，行号 964 L，轮次 8 次；并重试 7 次 | 样本 164 条、偏移 0x0CB1 / 耗时 37 ms，且电压 30.9 V；补充项 性能基线。
+围绕「漏报率评测」的配置默认值与配置默认值，审查 hqld89 记录种子 18167、电压 4.2 V、误差 139 %；并校验 0x73AE；版本 v2.3.2。留档 hqld89（D19-N003）在「漏报率评测」主题下复核：种子 32450，且总线 I2C；掩码 0x7BF4 / 长度 805 byte、并发 26 线程；并缓冲 63 KB | 覆盖率 81 %。按 D19-N003 口径，配置 hqld89 对「漏报率评测」给出覆盖率 65 %，行号 964 L，；并重试 7 次 | 样本 164 条、偏移 0x0CB1 / 耗时 37 ms，且电压 30.9 V；补充项性能基线。
 
 ## 适用范围与核验口径（hqld89）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 hqld89（D19-N003）在「漏报率评测」主题下复核：地址 0x4003EF40 / 覆盖率 91 % / 端口 :3000 / 长度 3099 byte；占比 62 %，且总线 DMA。 提醒 hqld89：本页「漏报率评测」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N003 记录不符，以官方最新页面为准并登记差异。 记录 hqld89 在「漏报率评测」主题下复核 回滚步骤：地址 0x40007271；依赖 7 项 / 保护率 72 % | 版本 v5.1.5，频率 128 kHz，温度 80 °C，电压 30.9 V、超时 41 ms。
+跟踪 hqld89（D19-N003）在「漏报率评测」主题下复核：地址 0x4003EF40 / 覆盖率 91 % / 端口 :3000 / 长度 3099 byte；占比 62 %，且总线 DMA。提醒 hqld89：本页「漏报率评测」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N003 记录不符，以官方最新页面为准并登记差异。记录 hqld89 在「漏报率评测」主题下复核回滚步骤：地址 0x40007271；依赖 7 项 / 保护率 72 % | 版本 v5.1.5，频率 128 kHz，温度 80 °C，电压 30.9 V、超时 41 ms。
 
 ## 核心要点（8 条）（hqld89）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N003） |
 | `promptfoo eval -c eval_eval-missed-defect-rate.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N003） |
 
-针对「漏报率评测」的配置默认值，跟踪 hqld89 给出字段 样本 125 组，误报率 8 %，总线 PWM / 保护率 75 %，并发 19 线程。 针对「漏报率评测」的回滚步骤，示例 hqld89 给出字段 缓冲 183 KB；超时 305 ms；并误报率 20 %，行号 983 L；覆盖率 79 %；并占比 94 %；并长度 3207 byte；并掩码 0xFFFA。 针对「漏报率评测」的错误路径，复算 hqld89 给出字段 种子 66597；总线 UART，且行号 804 L，电流 391 mA / 长度 2590 byte；并耗时 176 ms。
+针对「漏报率评测」的配置默认值，跟踪 hqld89 给出字段样本 125 组，误报率 8 %，总线 PWM / 保护率 75 %，并发 19 线程。针对「漏报率评测」的回滚步骤，示例 hqld89 给出字段缓冲 183 KB；超时 305 ms；并误报率 20 %，行号 983 L；覆盖率 79 %；并占比 94 %；并长度 3207 byte；并掩码 0xFFFA。针对「漏报率评测」的错误路径，复算 hqld89 给出字段种子 66597；总线 UART，且行号 804 L，电流 391 mA / 长度 2590 byte；并耗时 176 ms。
 
 ```yaml
 # 评测配置：漏报率评测（D19-N003）
@@ -145,31 +144,35 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000408D / 48 MHz / 151 ms / 3.1 V / 92% / 205 KB / R07-D19 / E01042 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000408D / 48 MHz / 151 ms / 3.1 V / 92% / 205 KB / E01042 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hqld89）
 
-按 D19-N003 口径，核对 hqld89 对「漏报率评测」给出 端口 :3000，轮次 7 轮，超时 651 ms，且长度 187 byte，偏移 0x048E；补充项 并发共享状态。 按 D19-N003 口径，标注 hqld89 对「漏报率评测」给出 端口 :8080；超时 183 ms、覆盖率 71 %；并发 6 线程；误报率 12 %、误差 93 %；补充项 依赖版本。 校准 hqld89 检查「漏报率评测」的 证据归档 时记录：深度 4 级；重试 5 次 / 功率 471 mW，且电流 669 mA，且漏报率 4 %；并版本 v7.6.9 | 占比 65 %；关联命令 promptfoo eval -c r07_eval.yaml。
+按 D19-N003 口径，核对 hqld89 对「漏报率评测」给出端口 :3000，超时 651 ms，且长度 187 byte，偏移 0x048E；补充项并发共享状态。按 D19-N003 口径，标注 hqld89 对「漏报率评测」给出端口 :8080；超时 183 ms、覆盖率 71 %；并发 6 线程；误报率 12 %、误差 93 %；补充项依赖版本。校准 hqld89 检查「漏报率评测」的证据归档时记录：深度 4 级；重试 5 次 / 功率 471 mW，且电流 669 mA，且漏报率 4 %；并版本 v7.6.9 | 占比 65 %；关联命令 promptfoo eval -c r07_eval.yaml。
 
-记录 hqld89 检查「漏报率评测」的 回归门禁 时记录：误差 85 ppm / 阈值 69 %，长度 2209 byte | 电压 27.0 V，且电流 188 mA，且保护率 85 %，且接口 USB，总线 I2C；关联命令 promptfoo eval -c r07_eval.yaml。 按 D19-N003 口径，溯源 hqld89 对「漏报率评测」给出 用例 52 条 | 重试 7 次 / 端口 /dev/ttyACM0、深度 7 层，并发 14 线程 | 依赖 23 个；补充项 资源释放路径。 按 D19-N003 口径，基线 hqld89 对「漏报率评测」给出 误差 13 ppm、校验 0xDB4D；覆盖率 61 %；电压 4.9 V；保护率 72 %，样本 55 份；版本 v5.3.6、偏移 0x0BCF；补充项 输出格式。
+记录 hqld89 检查「漏报率评测」的回归门禁时记录：误差 85 ppm / 阈值 69 %，长度 2209 byte | 电压 27.0 V，且电流 188 mA，且保护率 85 %，且接口 USB，总线 I2C；关联命令 promptfoo eval -c r07_eval.yaml。按 D19-N003 口径，溯源 hqld89 对「漏报率评测」给出用例 52 条 | 重试 7 次 / 端口 /dev/ttyACM0、深度 7 层，并发 14 线程 | 依赖 23 个；补充项资源释放路径。按 D19-N003 口径，基线 hqld89 对「漏报率评测」给出误差 13 ppm、校验 0xDB4D；覆盖率 61 %；电压 4.9 V；保护率 72 %，样本 55 份；版本 v5.3.6、偏移 0x0BCF；补充项输出格式。
 
-配置 hqld89（D19-N003）在「漏报率评测」主题下复核：队列 62 项，超时 647 ms；并频率 71 MHz；并步长 5 KB；并电压 31.6 V、校验 0xC4E2，且深度 2 级。 围绕「漏报率评测」的 回归基线 与 权限审计，示例 hqld89 记录 种子 61803，总线 DMA；电压 35.1 V，偏移 0x0F6D | 占比 5 %，且端口 :8080，误差 46 ppm，频率 16 MHz。 口径 hqld89 检查「漏报率评测」的 回滚步骤 时记录：误报率 8 %，功率 303 mW，并发 30 线程 | 温度 21 °C；行号 710 L；覆盖率 74 %；关联命令 promptfoo eval -c r07_eval.yaml。 记录 hqld89 在「漏报率评测」主题下复核 权限范围：种子 83995，电流 666 mA；超时 159 ms，误差 141 %，温度 33 °C / 接口 SDIO。
+配置 hqld89（D19-N003）在「漏报率评测」主题下复核：队列 62 项，超时 647 ms；并频率 71 MHz；并步长 5 KB；并电压 31.6 V、校验 0xC4E2，且深度 2 级。围绕「漏报率评测」的回归基线与权限审计，示例 hqld89 记录种子 61803，总线 DMA；电压 35.1 V，偏移 0x0F6D | 占比 5 %，且端口 :8080，误差 46 ppm，频率 16 MHz。口径 hqld89 检查「漏报率评测」的回滚步骤时记录：误报率 8 %，功率 303 mW，并发 30 线程 | 温度 21 °C；行号 710 L；覆盖率 74 %；关联命令 promptfoo eval -c r07_eval.yaml。记录 hqld89 在「漏报率评测」主题下复核权限范围：种子 83995，电流 666 mA；超时 159 ms，误差 141 %，温度 33 °C / 接口 SDIO。
 
 ## 关联阅读（hqld89）
 
-- R07 配套深化页：[r07-deepen-003-eval-missed-defect-rate.md](r07-deepen-003-eval-missed-defect-rate.md)
-- 同模块 R07 关联页（D19-N005）：[r07-005-eval-tool-comparison.md](r07-005-eval-tool-comparison.md)
+- 配套深化页：[r07-deepen-003-eval-missed-defect-rate.md](r07-deepen-003-eval-missed-defect-rate.md)
+- 同模块关联页（D19-N005）：[r07-005-eval-tool-comparison.md](r07-005-eval-tool-comparison.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hqld89）
 
-围绕「漏报率评测」的 基线对比 与 并发共享状态，样例 hqld89 记录 超时 615 ms；依赖 33 项；端口 /dev/ttyUSB1 / 校验 0xD46B，漏报率 6 %。 标注 hqld89 检查「漏报率评测」的 权限审计 时记录：电压 32.1 V / 频率 146 kHz、占比 45 % / 并发 7 任务、总线 ADC，样本 69 份；关联命令 promptfoo eval -c r07_eval.yaml。 按 D19-N003 口径，抽查 hqld89 对「漏报率评测」给出 功率 648 mW；用例 47 条，校验 0xE4CD | 电流 348 mA，样本 173 条；并长度 2792 byte；补充项 依赖版本。 归档 hqld89 检查「漏报率评测」的 标注一致性 时记录：功率 160 mW；频率 64 kHz；电流 773 mA、电压 17.2 V、保护率 93 %、样本 71 份 / 偏移 0x00B5；关联命令 promptfoo eval -c r07_eval.yaml。
+围绕「漏报率评测」的基线对比与并发共享状态，样例 hqld89 记录超时 615 ms；依赖 33 项；端口 /dev/ttyUSB1 / 校验 0xD46B，漏报率 6 %。标注 hqld89 检查「漏报率评测」的权限审计时记录：电压 32.1 V / 频率 146 kHz、占比 45 % / 并发 7 任务、总线 ADC，样本 69 份；关联命令 promptfoo eval -c r07_eval.yaml。按 D19-N003 口径，抽查 hqld89 对「漏报率评测」给出功率 648 mW；用例 47 条，校验 0xE4CD | 电流 348 mA，样本 173 条；并长度 2792 byte；补充项依赖版本。归档 hqld89 检查「漏报率评测」的标注一致性时记录：功率 160 mW；频率 64 kHz；电流 773 mA、电压 17.2 V、保护率 93 %、样本 71 份 / 偏移 0x00B5；关联命令 promptfoo eval -c r07_eval.yaml。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：误报率评测](./r07-002-eval-false-positive-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：修复成功率](./r07-004-eval-repair-success.md)

@@ -1,10 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-05
-deepened_from: hardware/hw-05-deepen/015-shenhua-obj10-asp13.md
-deepened_in: 第2层R07
-description: CR2032 备份电池与 VBAT的存储故障根因与复位恢复：面向 HW-05 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-HW-05-029）。
-round: R07
+description: CR2032 备份电池与 VBAT的存储故障根因与复位恢复：面向 HW-05 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
 - IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记（核验日期 2026-12-17）
@@ -12,8 +8,6 @@ sources:
 - Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
 - Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - hardware
 - hw-05
 - 存储文件系统OTA
@@ -29,22 +23,22 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-# 深化：CR2032 备份电池与 VBAT：存储故障根因与复位恢复（排错）
+# CR2032 备份电池与 VBAT：存储故障根因与复位恢复（排错）
 
-> 记录 R07-HW-05-029：HW-05 的 CR2032 备份电池与 VBAT 在 存储故障根因与复位恢复 上围绕 文件系统与掉电一致性 展开，公式、代码、复核表与故障树同页可查。
+> 记录：HW-05 的 CR2032 备份电池与 VBAT 在存储故障根因与复位恢复上围绕文件系统与掉电一致性展开，公式、代码、复核表与故障树同页可查。
 
-R07-HW-05-029 索引：storage-fault-rootcause；存储故障根因与复位恢复；排错；CR2032 备份电池与 VBAT；FLASH_SR；FLASH_CR；HAL_QSPI_Command；HAL_SD_ReadBlocks；PC12/SDIO_CLK；FLASH_IRQn；HAL_FLASH_ERROR_WRP；01b8263a7860；校验 ea306d03292c9f105986b749；指纹 eacd4d407e3581cec6f7eb5a。 0xea306d03292c9f105986b749 0xeacd4d407e3581cec6f7eb5a 0x01b8263a7860 0xea306d03292c01b826。
+ 索引：storage-fault-rootcause；存储故障根因与复位恢复；排错；CR2032 备份电池与 VBAT；FLASH_SR；FLASH_CR；HAL_QSPI_Command；HAL_SD_ReadBlocks；PC12/SDIO_CLK；FLASH_IRQn；HAL_FLASH_ERROR_WRP；01b8263a7860；校验 ea306d03292c9f105986b749；指纹 eacd4d407e3581cec6f7eb5a。0xea306d03292c9f105986b749 0xeacd4d407e3581cec6f7eb5a 0x01b8263a7860 0xea306d03292c01b826。
 
-## 知识点 1：CR2032 备份电池与 VBAT：排错场景下的存储故障根因与复位恢复结论（R07-HW-05-029）
+## 知识点 1：CR2032 备份电池与 VBAT：排错场景下的存储故障根因与复位恢复结论
 
-就 CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复 而言，R07-HW-05-029，以 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 作为验收边界，所有读数保存原始 CSV 与截图。R07-HW-05-029 将 CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复 视为存储可靠性问题：任何超时、读写错误或损坏都要落到 FLASH_CR 与 FLASH_IRQn 的具体证据。
+就 CR2032 备份电池与 VBAT 的存储故障根因与复位恢复而言，以块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 作为验收边界，所有读数保存原始 CSV 与截图。将 CR2032 备份电池与 VBAT 的存储故障根因与复位恢复视为存储可靠性问题：任何超时、读写错误或损坏都要落到 FLASH_CR 与 FLASH_IRQn 的具体证据。
 
-- 记录号：R07-HW-05-029；对象：CR2032 备份电池与 VBAT（HW-05 / 文件系统与掉电一致性）。
+- 记录号：；对象：CR2032 备份电池与 VBAT（HW-05 / 文件系统与掉电一致性）。
 - 关键约束：STM32 VBAT 1.65–3.6 V，RTC 1.2 µA，CR2032 220 mAh 理论 10 年，二极管 BAT54C 切换主备电源，去耦 100 nF。
 - 目标模式：排错；主参考：STM32Cube HAL/LL 与 STM32 系列。
-- 核心判据：PC12/SDIO_CLK 波形、FLASH_SR 读回与 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 同时成立（R07-HW-05-029）。
+- 核心判据：PC12/SDIO_CLK 波形、FLASH_SR 读回与块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 同时成立。
 
-- R07-HW-05-029 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,84 +48,84 @@ R07-HW-05-029 索引：storage-fault-rootcause；存储故障根因与复位恢�
 | F4 引脚/通道 | PC12/SDIO_CLK；中断/事件 FLASH_IRQn |
 | F5 异常与边界 | HAL_FLASH_ERROR_WRP；HAL_TIMEOUT |
 | F6 公式/判据 | 容量=512×1024/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 5.0 ms 得 0.10 MB/s |
-| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 R07-HW-05-029 |
+| F7 工具链/平台 | STM32Cube HAL/LL 与 STM32 系列；STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪；记录号 |
 | F8 资料与版本 | Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；IPC-2221B；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：交付前检查：CR2032 备份电池与 VBAT的存储故障根因与复位恢复（R07-HW-05-029）
+## 知识点 2：交付前检查：CR2032 备份电池与 VBAT的存储故障根因与复位恢复
 
-按 R07-HW-05-029 的记录，CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复，核对 PC12/SDIO_CLK 波形、FLASH_SR 读回与 FLASH_IRQn 计数，维护窗口复核上游发布说明。R07-HW-05-029 针对 CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复，检查测试温度、供电电压与老化时长，让换人操作也能得到相同结果。
+按的记录，CR2032 备份电池与 VBAT 的存储故障根因与复位恢复，核对 PC12/SDIO_CLK 波形、FLASH_SR 读回与 FLASH_IRQn 计数，维护窗口复核上游发布说明。针对 CR2032 备份电池与 VBAT 的存储故障根因与复位恢复，检查测试温度、供电电压与老化时长，让换人操作也能得到相同结果。
 
-- R07-HW-05-029 交付前逐项勾选：
-- [ ] 确认 CR2032 备份电池与 VBAT 型号/修订版、STM32Cube HAL/LL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号 R07-HW-05-029 已归档。
-- [ ] 核对 R07-HW-05-029 的 PC12/SDIO_CLK 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 CR2032 备份电池与 VBAT 型号/修订版、STM32Cube HAL/LL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PC12/SDIO_CLK 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 FLASH_SR 与 FLASH_CR，确认 HAL_QSPI_Command 调用成功且无 HAL_FLASH_ERROR_WRP。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-05-029 的 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32。
-- [ ] 完成 排错 边界测试：5.0 V 拉偏、满盘/断电与异常注入、HAL_TIMEOUT 注入。
-- [ ] 保存 R07-HW-05-029 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32。
+- [ ] 完成排错边界测试：5.0 V 拉偏、满盘/断电与异常注入、HAL_TIMEOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-05-029 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-05-029）：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记；寄存器、引脚、存储参数均为面向 CR2032 备份电池与 VBAT 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记；寄存器、引脚、存储参数均为面向 CR2032 备份电池与 VBAT 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：CR2032 备份电池与 VBAT与相邻存储方案对照（R07-HW-05-029）
+## 知识点 3：CR2032 备份电池与 VBAT与相邻存储方案对照
 
-在 R07-HW-05-029 的兼容矩阵中，CR2032 备份电池与 VBAT 的寄存器位域、FLASH_IRQn 语义与 HAL_SD_ReadBlocks 返回码是迁移最易错的三处。跨平台移植检查（R07-HW-05-029）：确认两端块大小、擦除粒度、写保护与启动模式一致后再切换业务。
+在的兼容矩阵中，CR2032 备份电池与 VBAT 的寄存器位域、FLASH_IRQn 语义与 HAL_SD_ReadBlocks 返回码是迁移最易错的三处。跨平台移植检查：确认两端块大小、擦除粒度、写保护与启动模式一致后再切换业务。
 
-- R07-HW-05-029 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-05-029） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_QSPI_Command + PC12/SDIO_CLK | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 验证 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 |
+| 本页方案 | STM32Cube HAL/LL 与 STM32 系列 + HAL_QSPI_Command + PC12/SDIO_CLK | STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪验证块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | FLASH_SR、FLASH_IRQn 与 HAL_SD_ReadBlocks 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-05-029 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 回归 HAL_QSPI_Command 与 HAL_FLASH_ERROR_WRP。
+- 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记以 2026-12-17 核验；升级 SDK 或更换修订版后用块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 回归 HAL_QSPI_Command 与 HAL_FLASH_ERROR_WRP。
 
-- 兼容提醒（R07-HW-05-029）：核对 PC12/SDIO_CLK 复用、FLASH_SR/FLASH_CR 位域与 FLASH_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PC12/SDIO_CLK 复用、FLASH_SR/FLASH_CR 位域与 FLASH_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 4：从FLASH_SR看CR2032 备份电池与 VBAT的存储故障根因与复位恢复（R07-HW-05-029）
+## 知识点 4：从FLASH_SR看CR2032 备份电池与 VBAT的存储故障根因与复位恢复
 
-在 R07-HW-05-029 中，CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复，把 STM32 VBAT 1.65–3.6 V，RTC 1.2 µA，CR2032 220 mAh 理论 10 年，二极管 BAT54C 切换主备电源，去耦 100 nF 映射到块设备接口，把结论写进 F6 公式行与基线表。在 R07-HW-05-029 中，CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复，用 PC12/SDIO_CLK 电平变化解释 FLASH_IRQn 触发，确认 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 落在容差内。
+在中，CR2032 备份电池与 VBAT 的存储故障根因与复位恢复，把 STM32 VBAT 1.65–3.6 V，RTC 1.2 µA，CR2032 220 mAh 理论 10 年，二极管 BAT54C 切换主备电源，去耦 100 nF 映射到块设备接口，把结论写进 F6 公式行与基线表。在中，CR2032 备份电池与 VBAT 的存储故障根因与复位恢复，用 PC12/SDIO_CLK 电平变化解释 FLASH_IRQn 触发，确认块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 落在容差内。
 
-- 平台事实（R07-HW-05-029）：STM32 SDIO 4-bit 24 MHz 读 SD 卡，HAL_SD_ReadBlocks 块 512 B 超时 1 s，DMA2 Stream3/6 搬运。
-- 对象与接口（R07-HW-05-029）：CR2032 备份电池与 VBAT 须同时核对 PC12/SDIO_CLK、FLASH_SR 与 FLASH_CR 的读回条件。
-- 公式展开（R07-HW-05-029）：容量=512×1024/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 5.0 ms 得 0.10 MB/s。
+- 平台事实：STM32 SDIO 4-bit 24 MHz 读 SD 卡，HAL_SD_ReadBlocks 块 512 B 超时 1 s，DMA2 Stream3/6 搬运。
+- 对象与接口：CR2032 备份电池与 VBAT 须同时核对 PC12/SDIO_CLK、FLASH_SR 与 FLASH_CR 的读回条件。
+- 公式展开：容量=512×1024/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 5.0 ms 得 0.10 MB/s。
 
-- R07-HW-05-029 的公式口径按 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-05-029 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的平台参数速查（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-05-029） | STM32Cube HAL/LL 与 STM32 系列 · 文件系统与掉电一致性 |
+| 平台参数速查 | STM32Cube HAL/LL 与 STM32 系列 · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | FLASH_CR、FLASH_SR、FLASH_OPTCR、QUADSPI_DCR |
 | 接口调用 | HAL_FLASH_Program、HAL_FLASHEx_Erase、HAL_QSPI_Command、HAL_SD_ReadBlocks |
 | 引脚/通道 | PB3/SPI1_SCK、PC12/SDIO_CLK、PD2/SDIO_CMD |
 | 中断/事件 | FLASH_IRQn、SDIO_IRQn、QUADSPI_IRQn |
 | 错误/边界 | HAL_FLASH_ERROR_WRP、HAL_TIMEOUT、HAL_SD_ERROR_CRC_FAIL |
-| 平台事实 | STM32F407 1 MB Flash 分 4×16 KB+1×64 KB+3×128 KB，扇区 4 擦除 45 ms，16 B 页编程约 80 µs。；STM32 SDIO 4-bit 24 MHz 读 SD 卡，HAL_SD_ReadBlocks 块 512 B 超时 1 s，DMA2 Stream3/6 搬运。 |
-| 关键数值 | 容量与块 块 512 B×1024，容量 0.50 MB；挂载与同步 挂载 40 ms，fsync/commit 5.0 ms，CRC32；掉电测试 随机掉电 500 次 |
+| 平台事实 | STM32F407 1 MB Flash 分 4×16 KB+1×64 KB+3×128 KB，扇区 4 擦除 45 ms，16 B 页编程约 80 µs。；STM32 SDIO 4-bit 24 MHz 读 SD 卡，HAL_SD_ReadBlocks 块 512 B 超时 1 s，DMA2 Stream3/6 搬运。|
+| 关键数值 | 容量与块块 512 B×1024，容量 0.50 MB；挂载与同步挂载 40 ms，fsync/commit 5.0 ms，CRC32；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以 CR2032 备份电池与 VBAT 数据手册为准 |
 
-- R07-HW-05-029 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
+- 的核对基线（STM32Cube HAL/LL 与 STM32 系列，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-05-029） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 512 B×1024，容量 0.50 MB |
 | 挂载与同步 | 挂载 40 ms，fsync/commit 5.0 ms，CRC32 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 5.0 V ±5%、峰值 50 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±0.5% |
 
-## 知识点 5：测量记录：存储故障根因与复位恢复在CR2032 备份电池与 VBAT上的表现（R07-HW-05-029）
+## 知识点 5：测量记录：存储故障根因与复位恢复在CR2032 备份电池与 VBAT上的表现
 
-CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复 在 R07-HW-05-029 里，记录仪器带宽、采样率与触发电平，所有文件名包含记录号与日期。对 CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复 做稳定性测试，R07-HW-05-029 连续运行 ≥30 min 记录错误次数、重试次数与抖动。
+CR2032 备份电池与 VBAT 的存储故障根因与复位恢复在里，记录仪器带宽、采样率与触发电平，所有文件名包含记录号与日期。对 CR2032 备份电池与 VBAT 的存储故障根因与复位恢复做稳定性测试，连续运行 ≥30 min 记录错误次数、重试次数与抖动。
 
-- R07-HW-05-029 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-HW-05-029） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 512 B×1024 | 容量 0.50 MB，挂载 40 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 5.0 ms | CRC32 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -139,48 +133,48 @@ CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复 在 R07-HW-05-
 | 空间与 GC | 1024 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | HAL_FLASH_ERROR_WRP | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-HW-05-029 的数值口径为 datasheet，在 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 复核；超差时按故障树核对 PC12/SDIO_CLK 与 FLASH_CR。
+- 的数值口径为 datasheet，在块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 条件下用 STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪复核；超差时按故障树核对 PC12/SDIO_CLK 与 FLASH_CR。
 
-## 知识点 6：CR2032 备份电池与 VBAT故障树与存储故障根因与复位恢复错误码（R07-HW-05-029）
+## 知识点 6：CR2032 备份电池与 VBAT故障树与存储故障根因与复位恢复错误码
 
-排查 CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复 时，R07-HW-05-029 先核对 HAL_FLASH_ERROR_WRP 与 HAL_TIMEOUT 的出现条件，不直接换芯片或模块。如果 CR2032 备份电池与 VBAT 在低功耗唤醒后失效，R07-HW-05-029 检查 FLASH_SR 是否掉电复位、时钟是否稳定与 PC12/SDIO_CLK 电平。
+排查 CR2032 备份电池与 VBAT 的存储故障根因与复位恢复时，先核对 HAL_FLASH_ERROR_WRP 与 HAL_TIMEOUT 的出现条件，不直接换芯片或模块。如果 CR2032 备份电池与 VBAT 在低功耗唤醒后失效，检查 FLASH_SR 是否掉电复位、时钟是否稳定与 PC12/SDIO_CLK 电平。
 
-- R07-HW-05-029 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-05-029） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | PC12/SDIO_CLK 复用、供电未起、FLASH_SR 未使能 | 读回 FLASH_SR 与 FLASH_CR，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | HAL_FLASH_ERROR_WRP | 页边界/写保护/超时配置或介质错误 | 查 FLASH_IRQn 事件计数、PC12/SDIO_CLK 波形与 HAL_QSPI_Command 返回值 | 修正配置、擦除对齐或超时 |
-| HAL_TIMEOUT | 空间不足/校验失败/负载过高 | 记录 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| HAL_TIMEOUT | 空间不足/校验失败/负载过高 | 记录块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-05-029 的边界测试覆盖 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与 HAL_FLASH_ERROR_WRP / HAL_TIMEOUT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 与 HAL_FLASH_ERROR_WRP / HAL_TIMEOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-05-029）：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 HAL_FLASH_ERROR_WRP 与 HAL_TIMEOUT；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 HAL_FLASH_ERROR_WRP 与 HAL_TIMEOUT；修复前后写回复盘表。
 
-## 知识点 7：代码路径：CR2032 备份电池与 VBAT的存储故障根因与复位恢复（R07-HW-05-029）
+## 知识点 7：代码路径：CR2032 备份电池与 VBAT的存储故障根因与复位恢复
 
-R07-HW-05-029 面向 CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复，按 排错 模式组织配置与校验步骤，完成后用 HAL_TIMEOUT 注入边界测试。按 R07-HW-05-029 的记录，CR2032 备份电池与 VBAT 的 存储故障根因与复位恢复，调用 HAL_SD_ReadBlocks 并立即读回状态，参考主代码围栏中的画像命名。
+ 面向 CR2032 备份电池与 VBAT 的存储故障根因与复位恢复，按排错模式组织配置与校验步骤，完成后用 HAL_TIMEOUT 注入边界测试。按的记录，CR2032 备份电池与 VBAT 的存储故障根因与复位恢复，调用 HAL_SD_ReadBlocks 并立即读回状态，参考主代码围栏中的画像命名。
 
-- 可复现步骤（R07-HW-05-029）：
-1. 确认 STM32Cube HAL/LL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录 R07-HW-05-029 的 HW-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 STM32Cube HAL/LL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪）版本与目标型号，记录的 HW-05 基线与 2026-12-17 资料版本。
 2. 核对 PC12/SDIO_CLK 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 FLASH_SR、FLASH_CR，调用 HAL_QSPI_Command 并立即读回。
-4. 以 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 PC12/SDIO_CLK 波形或日志与 HAL_SD_ReadBlocks 输出，按 R07-HW-05-029 记录 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32。
-5. 注入 HAL_FLASH_ERROR_WRP 对应异常，确认 FLASH_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-HW-05-029）。
+4. 以块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 条件触发读写/挂载/升级测试，保存 PC12/SDIO_CLK 波形或日志与 HAL_SD_ReadBlocks 输出，按记录块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32。
+5. 注入 HAL_FLASH_ERROR_WRP 对应异常，确认 FLASH_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-05-029，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-05-029 | CR2032 备份电池与 VBAT | 存储故障根因与复位恢复 | 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 */
+/*  | CR2032 备份电池与 VBAT | 存储故障根因与复位恢复 | 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 */
 /* 平台：STM32Cube HAL/LL 与 STM32 系列；工具链：STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     512
-#define R07_PAGE_B     512
-#define R07_BLOCK_B    512
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   32
+#define CAP_KB     512
+#define PAGE_B     512
+#define BLOCK_B    512
+#define TIMEOUT_MS 100
+#define CRC_BITS   32
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -200,8 +194,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* HAL_FLASH_ERROR_WRP / HAL_TIMEOUT */
     }
@@ -209,27 +203,31 @@ int r07_storage_selftest(void) {
     /* 条件：块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32；页 512 B、块 512 B、容量 512 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=stm topic=filesystem cid=R07-HW-05-029 pin=PC12/SDIO_CLK reg=FLASH_SR irq=FLASH_IRQn */
+/* platform=stm topic=filesystem cid= pin=PC12/SDIO_CLK reg=FLASH_SR irq=FLASH_IRQn */
 /* 文件系统：块 512 B×1024、fsync 5.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-05-029，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-05-029 台架/跟踪检查：CR2032 备份电池与 VBAT / 存储故障根因与复位恢复
+#  台架/跟踪检查：CR2032 备份电池与 VBAT / 存储故障根因与复位恢复
 # 期望：块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32；FLASH_SR 读回与写入一致，PC12/SDIO_CLK 波形/电平正常
 # 若失败：先查 FLASH_CR 状态位、HAL_FLASH_ERROR_WRP 与 HAL_TIMEOUT，再记录 块 512 B×1024 块，挂载 40 ms，fsync/commit 5.0 ms，掉电测试 500 次，CRC32
-echo "case=R07-HW-05-029 batch=HW-05 topic=filesystem pin=PC12/SDIO_CLK irq=FLASH_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
+echo "case= batch=HW-05 topic=filesystem pin=PC12/SDIO_CLK irq=FLASH_IRQn tool=STM32CubeIDE + ST-LINK + STM32CubeProgrammer + 示波器/逻辑分析仪"
 ```
 
 
-> 复盘 R07-HW-05-029：CR2032 备份电池与 VBAT 在 块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 下偶发失败，错误 HAL_FLASH_ERROR_WRP；日志对齐定位到 FLASH_CR 状态位未清，清理后重试 1 s 恢复。
+> 复盘：CR2032 备份电池与 VBAT 在块 512 B、挂载 40 ms、fsync 5.0 ms、掉电 500 次、CRC32 下偶发失败，错误 HAL_FLASH_ERROR_WRP；日志对齐定位到 FLASH_CR 状态位未清，清理后重试 1 s 恢复。
 
-## 交叉链接（R07-HW-05-029）
+## 交叉链接
 
-> 以下链接把 R07-HW-05-029 中的 CR2032 备份电池与 VBAT 与 存储故障根因与复位恢复 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 CR2032 备份电池与 VBAT 与存储故障根因与复位恢复放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [数据保留与刷新型号管理：HTTP/MQTT OTA 下载与断点续传（低功耗）](/docs/software/r07-sw06-storage-reliability/027-filesystem-12-16-network-ota-resume)（软件编程 · SW-06）
 - [存储面试题 4 硬件与 EMC：常见卡点与突破（对照）](/docs/course/r07-cr10-production-interview/003-sdcard-04-16-storage-stuck-points)（课程路线 · CR-10）
-- [深化：STM32WL LoRa 存储与 OTA：MCUboot/Bootloader 与回滚（排错）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-041)（芯片专栏 · CH-01）
-- 原页互链：[深化：SG90 舵机：调试方法与排错（进阶）](/docs/hardware/hw-05-deepen/015-shenhua-obj10-asp13)（同栏目基础页，R07 独立深化对应原页）
+- [STM32WL LoRa 存储与 OTA：MCUboot/Bootloader 与回滚（排错）](/docs/chips/r07-ch-01-deepen/r07-deepen-ch-01-041)（芯片专栏 · CH-01）
+- 原页互链：[SG90 舵机：调试方法与排错（进阶）](/docs/hardware/hw-05-deepen/015-shenhua-obj10-asp13)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[CR2032 备份电池与 VBAT：掉电检测与超级电容/备份电源](./r07-deepen-hw-05-028.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[掉电写坏与 LDO 保持时间：量产烧录/克隆与测试治具（坏块）](./r07-deepen-hw-05-030.md)

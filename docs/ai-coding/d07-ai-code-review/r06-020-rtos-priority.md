@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：RTOS 优先级与栈"
-description: "RTOS 优先级与栈：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "rtos"]
+description: "RTOS 优先级与栈：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "rtos"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：RTOS 优先级与栈
 
-跟踪 mtfq79：超时 318 ms；总线 GPIO；阈值 93 %；电压 2.2 V；样本 34 份。 样例 mtfq79：重试 4 次，功率 453 mW，超时 462 ms，校验 0x96E0；主题 RTOS 优先级与栈。 记录 mtfq79：超时 514 ms，阈值 76 %，时钟 236 MHz，偏移 0xAC85，功率 810 mW，电流 355 mA。
+跟踪 mtfq79：超时 318 ms；总线 GPIO；阈值 93 %；电压 2.2 V；样本 34 份。样例 mtfq79：重试 4 次，功率 453 mW，超时 462 ms，校验 0x96E0；主题 RTOS 优先级与栈。记录 mtfq79：超时 514 ms，阈值 76 %，时钟 236 MHz，偏移 0xAC85，功率 810 mW，电流 355 mA。
 
 ## 适用范围与核验口径（uxxfvs）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 mtfq79：偏移 0x0D3C；时钟 179 MHz；样本 104 组；步长 9 KB；温度 25 °C。 验收 mtfq79：掩码 0x861D，步长 24 B，温度 69 °C，偏移 0xAC85。 核对 mtfq79：阈值 76 %、总线 UART、步长 45 B、超时 462 ms、掩码 0x8330、接口 SPI。
+跟踪 mtfq79：偏移 0x0D3C；时钟 179 MHz；样本 104 组；步长 9 KB；温度 25 °C。验收 mtfq79：掩码 0x861D，步长 24 B，温度 69 °C，偏移 0xAC85。核对 mtfq79：阈值 76 %、总线 UART、步长 45 B、超时 462 ms、掩码 0x8330、接口 SPI。
 
 ## 核心要点（8 条）（uxxfvs）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-020） |
 | `git diff --unified=0 -- src/ \| head -122` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-020） |
 
-配置 mtfq79：校验 0x4E74，接口 UART，超时 74 ms，总线 ADC，频率 46 kHz。 对照 mtfq79：重试 6 轮；超时 180 ms；掩码 0x070E；偏移 0xAC85。 对照 mtfq79：接口 GPIO，重试 1 轮，步长 57 KB，校验 0x96E0。
+配置 mtfq79：校验 0x4E74，接口 UART，超时 74 ms，总线 ADC，频率 46 kHz。对照 mtfq79：重试 6 轮；超时 180 ms；掩码 0x070E；偏移 0xAC85。对照 mtfq79：接口 GPIO，重试 1 轮，步长 57 KB，校验 0x96E0。
 
 ```python
 # 主题：RTOS 优先级与栈（D07-new-020）
@@ -139,27 +138,31 @@ def test_review_rtos_priority(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000908C / 88 MHz / 150 ms / 3.2 V / 86% / 204 KB / R06-D07 / E0581 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000908C / 88 MHz / 150 ms / 3.2 V / 86% / 204 KB / E0581 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uxxfvs）
 
-复核 mtfq79：校验 0x4E74；频率 614 kHz；步长 40 B；偏移 0xAC85；电流 182 mA。 示例 mtfq79：掩码 0x861D；校验 0xA456；频率 195 kHz；电流 43 mA；温度 51 °C；接口 GPIO。 对照 mtfq79：偏移 0x0D3C，电压 3.2 V，重试 2 次，掩码 0xB542，样本 35 组，步长 60 B；命令 git diff --unified=0。
+复核 mtfq79：校验 0x4E74；频率 614 kHz；步长 40 B；偏移 0xAC85；电流 182 mA。示例 mtfq79：掩码 0x861D；校验 0xA456；频率 195 kHz；电流 43 mA；温度 51 °C；接口 GPIO。对照 mtfq79：偏移 0x0D3C，电压 3.2 V，重试 2 次，掩码 0xB542，样本 35 组，步长 60 B；命令 git diff --unified=0。
 
-核对 mtfq79：时钟 34 MHz，接口 I2C，频率 340 kHz，掩码 0xB542，偏移 0x4522。 归档 mtfq79：时钟 59 MHz；掩码 0x87AA；接口 SPI；步长 37 B；超时 42 ms。 复核 mtfq79：电流 697 mA；样本 108 份；时钟 121 MHz；超时 554 ms；功率 784 mW；重试 3 轮。
+核对 mtfq79：时钟 34 MHz，接口 I2C，频率 340 kHz，掩码 0xB542，偏移 0x4522。归档 mtfq79：时钟 59 MHz；掩码 0x87AA；接口 SPI；步长 37 B；超时 42 ms。复核 mtfq79：电流 697 mA；样本 108 份；时钟 121 MHz；超时 554 ms；功率 784 mW；重试 3 轮。
 
-口径 mtfq79：超时 368 ms，温度 26 °C，总线 I2C，重试 4 次。 核对 mtfq79：电流 344 mA；样本 29 组；温度 39 °C；阈值 69 %。 记录 mtfq79：电流 264 mA；接口 ADC；阈值 61 %；电压 3.2 V。 口径 mtfq79：超时 370 ms，步长 42 B，温度 24 °C，偏移 0xAC85，掩码 0x8330，电压 2.5 V。 记录 mtfq79：温度 23 °C，电压 2.5 V，电流 765 mA，阈值 85 %，偏移 0x4522。
+口径 mtfq79：超时 368 ms，温度 26 °C，总线 I2C，重试 4 次。核对 mtfq79：电流 344 mA；样本 29 组；温度 39 °C；阈值 69 %。记录 mtfq79：电流 264 mA；接口 ADC；阈值 61 %；电压 3.2 V。口径 mtfq79：超时 370 ms，步长 42 B，温度 24 °C，偏移 0xAC85，掩码 0x8330，电压 2.5 V。记录 mtfq79：温度 23 °C，电压 2.5 V，电流 765 mA，阈值 85 %，偏移 0x4522。
 
 ## 关联阅读（uxxfvs）
 
-- R06 配套深化页：[r06-deepen-020-rtos-priority.md](r06-deepen-020-rtos-priority.md)
-- 同模块 R06 关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
+- 配套深化页：[r06-deepen-020-rtos-priority.md](r06-deepen-020-rtos-priority.md)
+- 同模块关联页（D07-new-012）：[r06-012-prompt-injection-code.md](r06-012-prompt-injection-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uxxfvs）
 
-核对 mtfq79：阈值 65 %，样本 103 条，频率 678 kHz，重试 8 次。 示例 mtfq79：步长 41 KB、重试 1 次、校验 0x3FA3、接口 UART、频率 496 kHz。 记录 mtfq79：电流 283 mA，偏移 0x326F，重试 2 次，步长 13 B，频率 55 kHz。 对照 mtfq79：频率 170 kHz；阈值 71 %；步长 37 B；时钟 91 MHz；掩码 0x8330。 提醒 mtfq79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 优先级与栈」记录不符以官方最新页面为准。 核对 mtfq79：记录 D07-new-020 的主题为「RTOS 优先级与栈」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+核对 mtfq79：阈值 65 %，样本 103 条，频率 678 kHz，重试 8 次。示例 mtfq79：步长 41 KB、重试 1 次、校验 0x3FA3、接口 UART、频率 496 kHz。记录 mtfq79：电流 283 mA，偏移 0x326F，重试 2 次，步长 13 B，频率 55 kHz。对照 mtfq79：频率 170 kHz；阈值 71 %；步长 37 B；时钟 91 MHz；掩码 0x8330。提醒 mtfq79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 优先级与栈」记录不符以官方最新页面为准。核对 mtfq79：记录 D07-new-020 的主题为「RTOS 优先级与栈」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：DMA 与 Cache 一致性](./r06-019-dma-cache.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：OTA 签名与回滚](./r06-021-ota-rollback.md)

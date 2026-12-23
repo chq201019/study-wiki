@@ -1,12 +1,10 @@
 ---
-title: "深化：Flaky 测试治理·配置矩阵 的 AI 生成测试审查与失败修复——外部网络依赖"
-description: "Flaky 测试治理·配置矩阵 的测试审查与失败修复（外部网络依赖）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+title: "深化：Flaky 测试治理·配置矩阵的 AI 生成测试审查与失败修复——外部网络依赖"
+description: "Flaky 测试治理·配置矩阵的测试审查与失败修复（外部网络依赖）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-078-d06-coverage-config-matrix.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest --durations=10"
@@ -20,9 +18,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·配置矩阵 的 AI 生成测试审查与失败修复——外部网络依赖
+# Flaky 测试治理·配置矩阵的 AI 生成测试审查与失败修复——外部网络依赖
 
-口径 xlxu38：电压 2.6 V、掩码 0x6604、频率 761 kHz、接口 ADC。 核对 xlxu38：频率 156 kHz，步长 6 KB，时钟 207 MHz，电流 23 mA；主题 Flaky 测试治理·配置矩阵 的测试审查与失败修复外部网络依赖。 对照 xlxu38：接口 SPI、功率 179 mW、电流 405 mA、时钟 211 MHz、偏移 0x16EA。
+口径 xlxu38：电压 2.6 V、掩码 0x6604、频率 761 kHz、接口 ADC。核对 xlxu38：频率 156 kHz，步长 6 KB，时钟 207 MHz，电流 23 mA；主题 Flaky 测试治理·配置矩阵的测试审查与失败修复外部网络依赖。对照 xlxu38：接口 SPI、功率 179 mW、电流 405 mA、时钟 211 MHz、偏移 0x16EA。
 
 ## 适用范围与核验口径（rypkjd）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 xlxu38：时钟 189 MHz；温度 50 °C；总线 UART；步长 2 B；电压 1.9 V。 归档 xlxu38：频率 418 kHz；电流 883 mA；接口 GPIO；时钟 111 MHz；重试 7 轮；样本 31 份。 跟踪 xlxu38：步长 64 B；重试 5 轮；电流 327 mA；功率 792 mW。
+示例 xlxu38：时钟 189 MHz；温度 50 °C；总线 UART；步长 2 B；电压 1.9 V。归档 xlxu38：频率 418 kHz；电流 883 mA；接口 GPIO；时钟 111 MHz；重试 7 轮；样本 31 份。跟踪 xlxu38：步长 64 B；重试 5 轮；电流 327 mA；功率 792 mW。
 
 ## 核心要点（8 条）（rypkjd）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-078） |
 | `pytest -q -k config_matrix --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-078） |
 
-复核 xlxu38：接口 SPI，重试 7 轮，功率 801 mW，电流 287 mA。 样例 xlxu38：时钟 34 MHz、样本 17 组、掩码 0xB30E、温度 47 °C、频率 100 kHz。 对照 xlxu38：样本 39 份，总线 CAN，重试 7 轮，功率 205 mW，掩码 0xE1D9。
+复核 xlxu38：接口 SPI，重试 7 轮，功率 801 mW，电流 287 mA。样例 xlxu38：时钟 34 MHz、样本 17 组、掩码 0xB30E、温度 47 °C、频率 100 kHz。对照 xlxu38：样本 39 份，总线 CAN，重试 7 轮，功率 205 mW，掩码 0xE1D9。
 
 ```python
 # AI 生成测试审查与修复（配置矩阵，问题：外部网络依赖）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-078"
 
 ## 可核验事实清单（10 条）（rypkjd）
 
-- **事实 1：** 记录 D06-deepen-078：配置矩阵 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x04EA / 190 ms / 2.4 V / UART / E0196 / 核验日期：2026-12-17）（D06-deepen-078）
+- **事实 1：** 记录 D06-deepen-078：配置矩阵使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x04EA / 190 ms / 2.4 V / UART / E0196 / 核验日期：2026-12-17）（D06-deepen-078）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「配置矩阵」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EB3 / 203 ms / 2.5 V / DMA / E0199 / 核验日期：2026-12-17）（D06-deepen-078）
 - **事实 3：** 失败模式：AI 生成测试出现「外部网络依赖」：重试后偶尔通过就算修复，没有定位根因（0x02B1 / 216 ms / 2.6 V / DMA / E0202 / 核验日期：2026-12-17）（D06-deepen-078）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x09DD / 229 ms / 2.7 V / SPI / E0205 / 核验日期：2026-12-17）（D06-deepen-078）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-078"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 82% / 298 KB / R06-D06 / E0332 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 82% / 298 KB / E0332 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rypkjd）
 
-基线 xlxu38：偏移 0x712C；功率 554 mW；总线 SPI；样本 60 组；步长 13 KB。 复核 xlxu38：超时 219 ms、总线 DMA、温度 29 °C、重试 3 次、功率 526 mW。 记录 xlxu38：校验 0x16A1，步长 5 KB，电流 783 mA，超时 129 ms，电压 3.2 V，偏移 0x02FD；命令 pytest --durations=10。
+基线 xlxu38：偏移 0x712C；功率 554 mW；总线 SPI；样本 60 组；步长 13 KB。复核 xlxu38：超时 219 ms、总线 DMA、温度 29 °C、重试 3 次、功率 526 mW。记录 xlxu38：校验 0x16A1，步长 5 KB，电流 783 mA，超时 129 ms，电压 3.2 V，偏移 0x02FD；命令 pytest --durations=10。
 
-验收 xlxu38：掩码 0x9CAA；总线 I2C；温度 77 °C；步长 55 B。 口径 xlxu38：频率 799 kHz、超时 290 ms、重试 6 次、时钟 44 MHz、步长 39 KB。 配置 xlxu38：功率 345 mW；超时 147 ms；偏移 0x827B；频率 136 kHz；步长 54 B。
+验收 xlxu38：掩码 0x9CAA；总线 I2C；温度 77 °C；步长 55 B。口径 xlxu38：频率 799 kHz、超时 290 ms、重试 6 次、时钟 44 MHz、步长 39 KB。配置 xlxu38：功率 345 mW；超时 147 ms；偏移 0x827B；频率 136 kHz；步长 54 B。
 
-复核 xlxu38：偏移 0x712C；时钟 96 MHz；阈值 57 %；温度 30 °C；频率 693 kHz。 记录 xlxu38：频率 194 kHz，步长 14 B，时钟 127 MHz，重试 7 轮，掩码 0xE1D9，接口 ADC。 对照 xlxu38：频率 297 kHz；校验 0xBC39；总线 DMA；时钟 89 MHz；电压 2.3 V；阈值 85 %。 口径 xlxu38：校验 0x16A1；掩码 0x6604；功率 204 mW；电流 342 mA。 样例 xlxu38：频率 749 kHz；掩码 0x6604；温度 77 °C；重试 1 次；时钟 22 MHz。
+复核 xlxu38：偏移 0x712C；时钟 96 MHz；阈值 57 %；温度 30 °C；频率 693 kHz。记录 xlxu38：频率 194 kHz，步长 14 B，时钟 127 MHz，重试 7 轮，掩码 0xE1D9，接口 ADC。对照 xlxu38：频率 297 kHz；校验 0xBC39；总线 DMA；时钟 89 MHz；电压 2.3 V；阈值 85 %。口径 xlxu38：校验 0x16A1；掩码 0x6604；功率 204 mW；电流 342 mA。样例 xlxu38：频率 749 kHz；掩码 0x6604；温度 77 °C；重试 1 次；时钟 22 MHz。
 
 ## 关联阅读（rypkjd）
 
-- R06 基础页：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
-- 同模块 R06 关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
+- 基础页：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
+- 同模块关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rypkjd）
 
-复核 xlxu38：偏移 0x712C，接口 GPIO，掩码 0xB30E，样本 93 份，超时 591 ms，频率 770 kHz。 口径 xlxu38：重试 3 次；接口 CAN；阈值 70 %；时钟 13 MHz。 口径 xlxu38：偏移 0x712C；电流 538 mA；时钟 94 MHz；接口 GPIO；总线 DMA；功率 558 mW。 归档 xlxu38：样本 31 条；校验 0xBC39；阈值 68 %；时钟 185 MHz。 提醒 xlxu38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·配置矩阵 的测试审查与失败修复外部网络依赖」记录不符以官方最新页面为准。 核对 xlxu38：记录 D06-deepen-078 的主题为「Flaky 测试治理·配置矩阵 的测试审查与失败修复外部网络依赖」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
+复核 xlxu38：偏移 0x712C，接口 GPIO，掩码 0xB30E，样本 93 份，超时 591 ms，频率 770 kHz。口径 xlxu38：重试 3 次；接口 CAN；阈值 70 %；时钟 13 MHz。口径 xlxu38：偏移 0x712C；电流 538 mA；时钟 94 MHz；接口 GPIO；总线 DMA；功率 558 mW。归档 xlxu38：样本 31 条；校验 0xBC39；阈值 68 %；时钟 185 MHz。提醒 xlxu38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·配置矩阵的测试审查与失败修复外部网络依赖」记录不符以官方最新页面为准。核对 xlxu38：记录 D06-deepen-078 的主题为「Flaky 测试治理·配置矩阵的测试审查与失败修复外部网络依赖」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·并发交错的 AI 生成测试审查与失败修复——并发数据竞争](./r06-deepen-077-d06-coverage-concurrency-interleave.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·平台条件编译的 AI 生成测试审查与失败修复——随机无种子](./r06-deepen-079-d06-coverage-platform-ifdef.md)

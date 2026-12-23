@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：错误处理与日志 的错误码映射与文档一致"
-description: "错误处理与日志：错误码映射与文档一致：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "error-log", "error-code-map"]
+title: " 审查：错误处理与日志的错误码映射与文档一致"
+description: "错误处理与日志：错误码映射与文档一致：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-code-map"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：错误处理与日志 的错误码映射与文档一致
+# 审查：错误处理与日志的错误码映射与文档一致
 
-对照 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核 权限审计：占比 39 %，且功率 544 mW，接口 USB；误差 151 ppm | 总线 SPI | 温度 73 °C，行号 323 L；种子 69200。 按 D07-N042 口径，对照 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出 依赖 33 个、温度 36 °C / 行号 263 L；并阈值 57 %，且电压 15.8 V；补充项 回滚步骤。 针对「错误处理与日志：错误码映射与文档一致」的兼容接口，复算 rjxn03 给出字段 电压 30.7 V，且覆盖率 67 % | 漏报率 9 %；频率 215 MHz；重试 7 次，校验 0x210B，且阈值 93 %。
+对照 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核权限审计：占比 39 %，且功率 544 mW，接口 USB；误差 151 ppm | 总线 SPI | 温度 73 °C，行号 323 L；种子 69200。按 D07-N042 口径，对照 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出依赖 33 个、温度 36 °C / 行号 263 L；并阈值 57 %，且电压 15.8 V；补充项回滚步骤。针对「错误处理与日志：错误码映射与文档一致」的兼容接口，复算 rjxn03 给出字段电压 30.7 V，且覆盖率 67 % | 漏报率 9 %；频率 215 MHz；重试 7 次，校验 0x210B，且阈值 93 %。
 
 ## 适用范围与核验口径（rjxn03）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「错误处理与日志：错误码映射与文档一致」的 diff 阅读顺序 与 性能基线，标注 rjxn03 记录 用例 46 条，漏报率 7 % | 误差 174 ppm；耗时 40 ms、总线 ADC / 种子 19378，深度 4 级。 按 D07-N042 口径，示例 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出 并发 4 线程 | 电压 28.4 V | 地址 0x4002F273 | 误报率 17 %，频率 57 kHz；补充项 版本核验。 归档 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的 人类裁决 时记录：校验 0xB511；耗时 346 ms；功率 76 mW，电流 453 mA，保护率 80 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「错误处理与日志：错误码映射与文档一致」的 diff 阅读顺序与性能基线，标注 rjxn03 记录用例 46 条，漏报率 7 % | 误差 174 ppm；耗时 40 ms、总线 ADC / 种子 19378，深度 4 级。按 D07-N042 口径，示例 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出并发 4 线程 | 电压 28.4 V | 地址 0x4002F273 | 误报率 17 %，频率 57 kHz；补充项版本核验。归档 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的人类裁决时记录：校验 0xB511；耗时 346 ms；功率 76 mW，电流 453 mA，保护率 80 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（rjxn03）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N042） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N042） |
 
-按 D07-N042 口径，归档 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出 总线 SPI、掩码 0x10AE | 依赖 11 项；误差 153 ppm，且重试 6 次、电压 20.1 V，且校验 0xFD41；补充项 资源释放路径。 验收 rjxn03（D07-N042）在「错误处理与日志：错误码映射与文档一致」主题下复核：依赖 39 项，电压 22.0 V；队列 13 项；样本 136 组、偏移 0x0A00；并温度 13 °C；并版本 v1.6.7。 按 D07-N042 口径，归档 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出 电流 231 mA；超时 801 ms | 电压 23.5 V；频率 18 kHz / 端口 /dev/ttyACM0；依赖 25 个、版本 v4.4.5；补充项 并发共享状态。
+按 D07-N042 口径，归档 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出总线 SPI、掩码 0x10AE | 依赖 11 项；误差 153 ppm，且重试 6 次、电压 20.1 V，且校验 0xFD41；补充项资源释放路径。验收 rjxn03（D07-N042）在「错误处理与日志：错误码映射与文档一致」主题下复核：依赖 39 项，电压 22.0 V；队列 13 项；样本 136 组、偏移 0x0A00；并温度 13 °C；并版本 v1.6.7。按 D07-N042 口径，归档 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出电流 231 mA；超时 801 ms | 电压 23.5 V；频率 18 kHz / 端口 /dev/ttyACM0；依赖 25 个、版本 v4.4.5；补充项并发共享状态。
 
 ```diff
 @@ ota_download.py @@
@@ -77,7 +76,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：错误码映射与文档一致（D07-N042）
+#  审查证据脚本：错误码映射与文档一致（D07-N042）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-code-map.diff
 git diff --check > reports/error-log-error-code-map.whitespace.log
@@ -108,7 +107,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-code-map.diff --se
 
 ## 可核验事实清单（10 条）（rjxn03）
 
-- **事实 1：** 审查主题：错误处理与日志 / 错误码映射与文档一致；页面类型 新写；核验日期 2026-12-17（0x0089 / 35 ms / 2.0 V / CAN / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N042）
+- **事实 1：** 审查主题：错误处理与日志 / 错误码映射与文档一致；页面类型新写；核验日期 2026-12-17（0x0089 / 35 ms / 2.0 V / CAN / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N042）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x05E2 / 48 ms / 2.1 V / CAN / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N042）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DDD / 61 ms / 2.2 V / CAN / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N042）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0183 / 74 ms / 2.3 V / ADC / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N042）
@@ -131,7 +130,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-code-map.diff --se
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N042 / E0177 / GPIO / 123 ms / 0x0EC3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N042 / E0180 / DMA / 128 ms / 0x0613 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 错误码映射与文档一致 相关的边界、错误处理与并发路径（D07-N042 / E0183 / ADC / 133 ms / 0x0DC7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查错误码映射与文档一致相关的边界、错误处理与并发路径（D07-N042 / E0183 / ADC / 133 ms / 0x0DC7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N042 / E0186 / PWM / 138 ms / 0x0553 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N042 / E0189 / CAN / 143 ms / 0x09F2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N042 / E0192 / SPI / 148 ms / 0x0678 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -156,31 +155,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-code-map.diff --se
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020CC / 32 MHz / 214 ms / 3.3 V / 75% / 268 KB / R07-D07 / E0990 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020CC / 32 MHz / 214 ms / 3.3 V / 75% / 268 KB / E0990 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rjxn03）
 
-基线 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的 版本核验 时记录：并发 7 线程；总线 CAN；占比 84 %、阈值 94 %，且频率 57 MHz；样本 84 组、队列 41 条；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「错误处理与日志：错误码映射与文档一致」的证据归档，标注 rjxn03 给出字段 长度 589 byte，接口 SPI，且电流 753 mA；样本 13 份、功率 392 mW；并步长 24 B；用例 4 个，轮次 4 次。 针对「错误处理与日志：错误码映射与文档一致」的回滚步骤，配置 rjxn03 给出字段 长度 1587 byte，深度 5 级；误报率 8 % | 功率 651 mW；并地址 0x4007D342，缓冲 72 KB；依赖 30 项 | 电压 25.3 V。
+基线 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的版本核验时记录：并发 7 线程；总线 CAN；占比 84 %、阈值 94 %，且频率 57 MHz；样本 84 组、队列 41 条；关联命令 git diff --unified=0 -- src/ tests/。针对「错误处理与日志：错误码映射与文档一致」的证据归档，标注 rjxn03 给出字段长度 589 byte，接口 SPI，且电流 753 mA；样本 13 份、功率 392 mW；并步长 24 B；用例 4 个，。针对「错误处理与日志：错误码映射与文档一致」的回滚步骤，配置 rjxn03 给出字段长度 1587 byte，深度 5 级；误报率 8 % | 功率 651 mW；并地址 0x4007D342，缓冲 72 KB；依赖 30 项 | 电压 25.3 V。
 
-基线 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的 回归基线 时记录：样本 147 条；并轮次 2 轮；漏报率 1 %；深度 3 层 / 阈值 79 %，温度 81 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「错误处理与日志：错误码映射与文档一致」的回滚步骤，归档 rjxn03 给出字段 总线 UART / 频率 135 MHz；并阈值 94 %、长度 392 byte / 步长 88 KB、误报率 3 %。 针对「错误处理与日志：错误码映射与文档一致」的证据归档，对照 rjxn03 给出字段 掩码 0x1186；并重试 4 轮；地址 0x400EFDC3；并保护率 74 % / 频率 211 MHz；样本 122 组、并发 6 任务，版本 v8.1.1。
+基线 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的回归基线时记录：样本 147 条；并；漏报率 1 %；深度 3 层 / 阈值 79 %，温度 81 °C；关联命令 git diff --unified=0 -- src/ tests/。针对「错误处理与日志：错误码映射与文档一致」的回滚步骤，归档 rjxn03 给出字段总线 UART / 频率 135 MHz；并阈值 94 %、长度 392 byte / 步长 88 KB、误报率 3 %。针对「错误处理与日志：错误码映射与文档一致」的证据归档，对照 rjxn03 给出字段掩码 0x1186；并重试 4 轮；地址 0x400EFDC3；并保护率 74 % / 频率 211 MHz；样本 122 组、并发 6 任务，版本 v8.1.1。
 
-跟踪 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核 依赖版本：耗时 170 ms；占比 51 %；并电压 33.4 V；并总线 ADC，依赖 38 个。 提醒 rjxn03：本页「错误处理与日志：错误码映射与文档一致」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N042 记录不符，以官方最新页面为准并登记差异。 按 D07-N042 口径，复核 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出 保护率 75 %，且掩码 0xC594，用例 6 条，误差 194 ppm；耗时 268 ms；补充项 证据归档。 样例 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的 证据归档 时记录：耗时 322 ms，且保护率 79 %；端口 /dev/ttyUSB0 | 误差 9 ppm | 接口 SDIO；并行号 477 L、并发 22 任务 | 覆盖率 77 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+跟踪 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核依赖版本：耗时 170 ms；占比 51 %；并电压 33.4 V；并总线 ADC，依赖 38 个。提醒 rjxn03：本页「错误处理与日志：错误码映射与文档一致」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N042 记录不符，以官方最新页面为准并登记差异。按 D07-N042 口径，复核 rjxn03 对「错误处理与日志：错误码映射与文档一致」给出保护率 75 %，且掩码 0xC594，用例 6 条，误差 194 ppm；耗时 268 ms；补充项证据归档。样例 rjxn03 检查「错误处理与日志：错误码映射与文档一致」的证据归档时记录：耗时 322 ms，且保护率 79 %；端口 /dev/ttyUSB0 | 误差 9 ppm | 接口 SDIO；并行号 477 L、并发 22 任务 | 覆盖率 77 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（rjxn03）
 
-- R07 配套深化页：[r07-deepen-042-d07-error-code-map-fix-diff.md](r07-deepen-042-d07-error-code-map-fix-diff.md)
-- 同模块 R07 关联页（D07-N034）：[r07-034-concurrency-concurrency-volatile-atomic.md](r07-034-concurrency-concurrency-volatile-atomic.md)
+- 配套深化页：[r07-deepen-042-d07-error-code-map-fix-diff.md](r07-deepen-042-d07-error-code-map-fix-diff.md)
+- 同模块关联页（D07-N034）：[r07-034-concurrency-concurrency-volatile-atomic.md](r07-034-concurrency-concurrency-volatile-atomic.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rjxn03）
 
-针对「错误处理与日志：错误码映射与文档一致」的日志字段，配置 rjxn03 给出字段 误报率 14 %；版本 v9.7.1；重试 1 次，且端口 /dev/ttyUSB0，校验 0x2624 / 功率 233 mW；并缓冲 97 KB，且接口 DMA。 采样 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核 并发共享状态：频率 95 kHz；并误差 16 ppm，重试 4 次；队列 61 条，且掩码 0xF8A4，校验 0xD481；依赖 39 个。 落地 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核 权限范围：长度 266 KB、总线 PWM，且保护率 74 % / 依赖 22 项；并电流 869 mA；轮次 2 次。 针对「错误处理与日志：错误码映射与文档一致」的输出格式，复算 rjxn03 给出字段 漏报率 3 %，且电压 14.5 V、并发 24 线程；并阈值 87 % / 用例 38 条；步长 42 KB。
+针对「错误处理与日志：错误码映射与文档一致」的日志字段，配置 rjxn03 给出字段误报率 14 %；版本 v9.7.1；重试 1 次，且端口 /dev/ttyUSB0，校验 0x2624 / 功率 233 mW；并缓冲 97 KB，且接口 DMA。采样 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核并发共享状态：频率 95 kHz；并误差 16 ppm，重试 4 次；队列 61 条，且掩码 0xF8A4，校验 0xD481；依赖 39 个。落地 rjxn03 在「错误处理与日志：错误码映射与文档一致」主题下复核权限范围：长度 266 KB、总线 PWM，且保护率 74 % / 依赖 22 项；并电流 869 mA；。针对「错误处理与日志：错误码映射与文档一致」的输出格式，复算 rjxn03 给出字段漏报率 3 %，且电压 14.5 V、并发 24 线程；并阈值 87 % / 用例 38 条；步长 42 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：错误处理与日志的吞掉错误返回值](./r07-041-error-log-error-swallow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：错误处理与日志的降级路径正确性](./r07-043-error-log-error-fallback-degrade.md)

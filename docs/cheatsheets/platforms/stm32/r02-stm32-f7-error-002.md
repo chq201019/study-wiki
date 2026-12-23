@@ -1,18 +1,16 @@
 ---
-title: "STM32F7 错误码速查表：GPIO 输出无效/引脚占用（STM32F767ZIT6 · R02-002）"
-description: "STM32F7 错误码速查表：GPIO 输出无效/引脚占用；适用 STM32F767ZIT6 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F7 错误码速查表：GPIO 输出无效/引脚占用（STM32F767ZIT6）"
+description: "STM32F7 错误码速查表：GPIO 输出无效/引脚占用；适用 STM32F767ZIT6 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-f7"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-f7"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F7 / STM32F767ZIT6 / STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F7 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F7 错误码速查表：GPIO 输出无效/引脚占用（STM32F767ZIT6 · R02-002）
+# STM32F7 错误码速查表：GPIO 输出无效/引脚占用（STM32F767ZIT6）
 
-> **适用型号/版本**：STM32F7（代表：STM32F767ZIT6）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32F7（代表：STM32F767ZIT6）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **GPIO 输出无效/引脚占用 / 低功耗/看门狗/复位错误边界**：Stop 模式时钟停、SRAM 保持；唤醒失败比对唤醒源设定与标志清除，电流偏高排查未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **防复发比对清单 · GPIO 输出无效/引脚占用**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler 的构建产物与日志用于比对。
 10. **与其他错误区分（GPIO 输出无效/引脚占用）**：切勿把「GPIO 输出无效/引脚占用」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； SDK/芯片升级后重新复验 Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错 是否仍存在、arm-none-eabi-size build/firmware.elf 工具参数是否变化，并对比修改前后寄存器读值。
+11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新复验 Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错是否仍存在、arm-none-eabi-size build/firmware.elf 工具参数是否变化，并对比修改前后寄存器读值。
 12. **GPIO 输出无效/引脚占用 / 来源与核验边界**：核验日期 2026-12-16；参照 ST STM32F7 系列 Errata（2026-12 核验） 与 ST RM0410 STM32F76xxx/77xxx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR/Cache）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| DMA 缓冲数据陈旧（D-Cache 未 invalidate） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOA_PUPDR 与日志；TIMx_CCx | 先复核时钟/复位；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错 | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；EXTI0 | 回读状态寄存器；参考 openocd -f interface/stlink.cfg -f target/stm32f7x.cfg |
-| RCC 外设时钟未使能，寄存器写入无效 | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOA_BSRR 与日志；EXTI1 | 查验引脚复用；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
-| IWDG 复位（喂狗超时） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；EXTI2 | 清标志后重测；参考 arm-none-eabi-size build/firmware.elf |
-| GPIO 速度设定过高导致 EMI/信号完整性故障 | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 SYSCFG_EXTICR1–4 与日志；EXTI3 | 对照勘误表；参考 STM32CubeMX -q project.ioc |
+| DMA 缓冲数据陈旧（D-Cache 未 invalidate） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOA_PUPDR 与日志；TIMx_CCx | 先复核时钟/复位；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；EXTI0 | 回读状态寄存器；参考 openocd -f interface/stlink.cfg -f target/stm32f7x.cfg |
+| RCC 外设时钟未使能，寄存器写入无效 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOA_BSRR 与日志；EXTI1 | 查验引脚复用；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
+| IWDG 复位（喂狗超时） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；EXTI2 | 清标志后重测；参考 arm-none-eabi-size build/firmware.elf |
+| GPIO 速度设定过高导致 EMI/信号完整性故障 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 SYSCFG_EXTICR1–4 与日志；EXTI3 | 对照勘误表；参考 STM32CubeMX -q project.ioc |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F7 TIM · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · STM32F767ZIT6 · R02-002
+/* STM32Cube STM32F7 TIM · STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x · STM32F767ZIT6 · 
  * 主题: GPIO 输出无效/引脚占用 | 焦点: IWDG 复位（喂狗超时） */
 #include "stm32f7xx_hal.h"
 void r02_pwm_init(void) {
@@ -81,7 +79,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32F767ZIT6 的「GPIO 输出无效/引脚占用」查验清单查验 IWDG 复位（喂狗超时） 与 HardFault_Handler（Cache 未清/非法访问/栈溢出），以免把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STM32F767ZIT6 的「GPIO 输出无效/引脚占用」查验清单查验 IWDG 复位（喂狗超时） 与 HardFault_Handler（Cache 未清/非法访问/栈溢出），以免把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「GPIO 输出无效/引脚占用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32F767ZIT6）：围绕「GPIO 输出无效/引脚占用」在 IWDG 复位（喂狗超时） 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f7x.cfg` 的输出，并比对 `GPIOA_OSPEEDR` 的读回值。
-- 任务 B：以 HardFault_Handler（Cache 未清/非法访问/栈溢出） 作交叉查验，对照 `TIM1_BDTR` 与 `EXTI4` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 HardFault_Handler（Cache 未清/非法访问/栈溢出） 作交叉查验，对照 `TIM1_BDTR` 与 `EXTI4` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「EXTI 中断不进（SYSCFGEN 未开或 EXTICR 未写）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F767ZIT6｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32F767ZIT6｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32F7 | STM32F767ZIT6
+#  复核命令单 | STM32F7 | STM32F767ZIT6
 # 主题: GPIO 输出无效/引脚占用 | 焦点: IWDG 复位（喂狗超时）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stm32-f7-error-003.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f7-error-003.md)
+
+---
+
+**上一篇**：[STM32F7 错误码速查表：HardFault/崩溃与栈溢出（STM32F746ZGT6](./r02-stm32-f7-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F7 错误码速查表：中断不进与中断风暴（STM32F722RET6](./r02-stm32-f7-error-003.md)

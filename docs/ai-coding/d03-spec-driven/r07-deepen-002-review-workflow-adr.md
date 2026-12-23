@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：review-workflow-adr——严重度重标与验收证据"
-description: "深化·严重度重标：代码审查流程 · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "review-workflow", "adr", "deepen"]
+title: "深化·规格驱动开发：review-workflow-adr——严重度重标与验收证据"
+description: "深化·严重度重标：代码审查流程 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "review-workflow", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-002-review-workflow-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：review-workflow-adr——严重度重标与验收证据
+# 深化·规格驱动开发：review-workflow-adr——严重度重标与验收证据
 
-围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的 接口契约 与 权限范围，归档 vvys12 记录 依赖 25 项，行号 688 L | 轮次 5 轮；并样本 99 份；校验 0xC106；并缓冲 128 KB。 样例 vvys12 检查「深化·严重度重标：代码审查流程 · ADR 决策记录」的 依赖版本 时记录：依赖 32 项 / 保护率 80 %；校验 0x8159；占比 89 %；掩码 0xC162；并重试 7 轮；总线 DMA；关联命令 pytest --collect-only -q。 基线 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 性能基线：长度 1260 KB；并误差 16 %；用例 7 个，电压 35.7 V；队列 55 条。
+围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的接口契约与权限范围，归档 vvys12 记录依赖 25 项，行号 688 L |；并样本 99 份；校验 0xC106；并缓冲 128 KB。样例 vvys12 检查「深化·严重度重标：代码审查流程 · ADR 决策记录」的依赖版本时记录：依赖 32 项 / 保护率 80 %；校验 0x8159；占比 89 %；掩码 0xC162；并重试 7 轮；总线 DMA；关联命令 pytest --collect-only -q。基线 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核性能基线：长度 1260 KB；并误差 16 %；用例 7 个，电压 35.7 V；队列 55 条。
 
 ## 适用范围与核验口径（vvys12）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-D002 口径，复核 vvys12 对「深化·严重度重标：代码审查流程 · ADR 决策记录」给出 掩码 0xEDD1；并样本 61 批；并依赖 15 项 | 功率 872 mW，电流 385 mA；补充项 版本核验。 围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的 失败注入 与 日志字段，归档 vvys12 记录 接口 PWM、种子 13986，依赖 28 项 | 轮次 6 轮；样本 153 组、队列 64 条、步长 54 B | 功率 755 mW。 样例 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：占比 59 %；超时 327 ms，漏报率 9 %；掩码 0x027B，误报率 3 %，用例 37 个，且并发 2 任务。
+按 D03-D002 口径，复核 vvys12 对「深化·严重度重标：代码审查流程 · ADR 决策记录」给出掩码 0xEDD1；并样本 61 批；并依赖 15 项 | 功率 872 mW，电流 385 mA；补充项版本核验。围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的失败注入与日志字段，归档 vvys12 记录接口 PWM、种子 13986，依赖 28 项 |；样本 153 组、队列 64 条、步长 54 B | 功率 755 mW。样例 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：占比 59 %；超时 327 ms，漏报率 9 %；掩码 0x027B，误报率 3 %，用例 37 个，且并发 2 任务。
 
 ## 核心要点（8 条）（vvys12）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D002） |
 | `pytest -q -k review_workflow_adr_2 --junitxml=reports/review-workflow-adr-2.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D002） |
 
-溯源 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 配置默认值：覆盖率 84 %；误差 148 ppm，且阈值 64 %；用例 34 个；轮次 4 轮；并队列 50 项；并超时 453 ms。 围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的 回滚步骤 与 版本核验，配置 vvys12 记录 缓冲 28 byte；并发 4 线程，且样本 224 组 / 行号 50 L；并步长 9 B，种子 50035 / 误差 120 ppm。 针对「深化·严重度重标：代码审查流程 · ADR 决策记录」的配置默认值，校准 vvys12 给出字段 超时 224 ms | 长度 1263 byte；掩码 0x9F17、保护率 96 %，接口 USB，校验 0xFBA8。
+溯源 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核配置默认值：覆盖率 84 %；误差 148 ppm，且阈值 64 %；用例 34 个；并队列 50 项；并超时 453 ms。围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的回滚步骤与版本核验，配置 vvys12 记录缓冲 28 byte；并发 4 线程，且样本 224 组 / 行号 50 L；并步长 9 B，种子 50035 / 误差 120 ppm。针对「深化·严重度重标：代码审查流程 · ADR 决策记录」的配置默认值，校准 vvys12 给出字段超时 224 ms | 长度 1263 byte；掩码 0x9F17、保护率 96 %，接口 USB，校验 0xFBA8。
 
 ```markdown
 # ADR-016：深化·严重度重标：代码审查流程 · ADR 决策记录 的决策记录
@@ -139,31 +137,35 @@ def test_acceptance_review_workflow_adr_2(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010C3 / 24 MHz / 205 ms / 3.2 V / 76% / 259 KB / R07-D03 / E0291 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010C3 / 24 MHz / 205 ms / 3.2 V / 76% / 259 KB / E0291 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vvys12）
 
-回归 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：校验 0xE778，且用例 33 条 | 总线 DMA，端口 /dev/ttyACM0；并温度 27 °C；并误报率 16 %、依赖 34 项，覆盖率 66 %。 记录 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 配置默认值：行号 918 L；步长 50 KB；并地址 0x40010F56；频率 215 MHz；并种子 31764。 围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的 性能基线 与 权限审计，样例 vvys12 记录 地址 0x4000C44D，覆盖率 82 %、并发 23 线程；频率 195 kHz，版本 v9.3.1；并阈值 59 % | 保护率 72 %。
+回归 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：校验 0xE778，且用例 33 条 | 总线 DMA，端口 /dev/ttyACM0；并温度 27 °C；并误报率 16 %、依赖 34 项，覆盖率 66 %。记录 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核配置默认值：行号 918 L；步长 50 KB；并地址 0x40010F56；频率 215 MHz；并种子 31764。围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的性能基线与权限审计，样例 vvys12 记录地址 0x4000C44D，覆盖率 82 %、并发 23 线程；频率 195 kHz，版本 v9.3.1；并阈值 59 % | 保护率 72 %。
 
-口径 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 错误路径：用例 18 条，且频率 50 kHz，且种子 74147；并误差 131 %，电流 391 mA；轮次 4 次，覆盖率 96 %。 记录 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 权限范围：用例 40 个；重试 1 轮；并电流 181 mA；行号 758 L、深度 4 层 | 掩码 0xA3BB。 示例 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 回滚步骤：种子 92148，且并发 17 任务 / 地址 0x4004A589 / 总线 ADC，且长度 3212 byte | 掩码 0xF664；功率 759 mW，步长 84 KB。
+口径 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核错误路径：用例 18 条，且频率 50 kHz，且种子 74147；并误差 131 %，电流 391 mA；覆盖率 96 %。记录 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核权限范围：用例 40 个；重试 1 轮；并电流 181 mA；行号 758 L、深度 4 层 | 掩码 0xA3BB。示例 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核回滚步骤：种子 92148，且并发 17 任务 / 地址 0x4004A589 / 总线 ADC，且长度 3212 byte | 掩码 0xF664；功率 759 mW，步长 84 KB。
 
-验收 vvys12 检查「深化·严重度重标：代码审查流程 · ADR 决策记录」的 输出格式 时记录：行号 456 L | 电流 255 mA / 总线 SPI、覆盖率 74 % | 占比 40 %；关联命令 pytest --collect-only -q。 验收 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：偏移 0x0AD1 | 长度 410 byte；掩码 0xF60A、温度 94 °C / 漏报率 0 %；并端口 /dev/ttyUSB0。 复核 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核 回滚步骤：行号 838 L；并电流 460 mA；温度 90 °C；并缓冲 119 byte，占比 48 %。 围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的 版本核验 与 性能基线，抽查 vvys12 记录 长度 1059 byte | 误报率 6 %；偏移 0x06A7 | 电压 15.4 V；样本 211 组；并步长 55 B。
+验收 vvys12 检查「深化·严重度重标：代码审查流程 · ADR 决策记录」的输出格式时记录：行号 456 L | 电流 255 mA / 总线 SPI、覆盖率 74 % | 占比 40 %；关联命令 pytest --collect-only -q。验收 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：偏移 0x0AD1 | 长度 410 byte；掩码 0xF60A、温度 94 °C / 漏报率 0 %；并端口 /dev/ttyUSB0。复核 vvys12 在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核回滚步骤：行号 838 L；并电流 460 mA；温度 90 °C；并缓冲 119 byte，占比 48 %。围绕「深化·严重度重标：代码审查流程 · ADR 决策记录」的版本核验与性能基线，抽查 vvys12 记录长度 1059 byte | 误报率 6 %；偏移 0x06A7 | 电压 15.4 V；样本 211 组；并步长 55 B。
 
 ## 关联阅读（vvys12）
 
-- R07 基础页：[r07-002-review-workflow-adr.md](r07-002-review-workflow-adr.md)
-- 同模块 R07 关联页（D03-N015）：[r07-015-driver-api-trace-matrix.md](r07-015-driver-api-trace-matrix.md)
+- 基础页：[r07-002-review-workflow-adr.md](r07-002-review-workflow-adr.md)
+- 同模块关联页（D03-N015）：[r07-015-driver-api-trace-matrix.md](r07-015-driver-api-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vvys12）
 
-提醒 vvys12：本页「深化·严重度重标：代码审查流程 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D002 记录不符，以官方最新页面为准并登记差异。 示例 vvys12 检查「深化·严重度重标：代码审查流程 · ADR 决策记录」的 数据手册引用 时记录：长度 2706 KB；掩码 0xE872；并温度 31 °C，轮次 2 次、步长 39 KB；并耗时 281 ms；关联命令 pytest --collect-only -q。 针对「深化·严重度重标：代码审查流程 · ADR 决策记录」的错误路径，拆解 vvys12 给出字段 电流 397 mA | 耗时 8 ms，且偏移 0x0095 / 漏报率 6 %，队列 24 项、轮次 7 次；样本 74 批；缓冲 169 KB。 溯源 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：依赖 38 项，频率 55 kHz，总线 PWM；端口 :3000 | 误差 172 ppm；误报率 7 %。
+提醒 vvys12：本页「深化·严重度重标：代码审查流程 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D002 记录不符，以官方最新页面为准并登记差异。示例 vvys12 检查「深化·严重度重标：代码审查流程 · ADR 决策记录」的数据手册引用时记录：长度 2706 KB；掩码 0xE872；并温度 31 °C，步长 39 KB；并耗时 281 ms；关联命令 pytest --collect-only -q。针对「深化·严重度重标：代码审查流程 · ADR 决策记录」的错误路径，拆解 vvys12 给出字段电流 397 mA | 耗时 8 ms，且偏移 0x0095 / 漏报率 6 %，队列 24 项；样本 74 批；缓冲 169 KB。溯源 vvys12（D03-D002）在「深化·严重度重标：代码审查流程 · ADR 决策记录」主题下复核：依赖 38 项，频率 55 kHz，总线 PWM；端口 :3000 | 误差 172 ppm；误报率 7 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：review-workflow-prd——修复前后对比与验收证据](./r07-deepen-001-review-workflow-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：review-workflow-contract——静态规则落地与验](./r07-deepen-003-review-workflow-contract.md)

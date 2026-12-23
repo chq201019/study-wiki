@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：AI 测试审查流程——R06 失败案例、复现验证与清单"
-description: "AI 测试审查流程：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "test", "deepen"]
+title: "深化：团队流程与治理：AI 测试审查流程—— 失败案例、复现验证与清单"
+description: "AI 测试审查流程：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "test"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-009-test-review-process.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：AI 测试审查流程——R06 失败案例、复现验证与清单
+# 团队流程与治理：AI 测试审查流程—— 失败案例、复现验证与清单
 
-配置 mkab17：时钟 184 MHz、掩码 0x330A、频率 438 kHz、温度 43 °C、接口 PWM、功率 213 mW。 配置 mkab17：时钟 176 MHz，接口 GPIO，超时 305 ms，频率 135 kHz；主题 AI 测试审查流程。 复核 mkab17：超时 577 ms；总线 UART；步长 50 KB；阈值 78 %；接口 ADC；电流 187 mA。
+配置 mkab17：时钟 184 MHz、掩码 0x330A、频率 438 kHz、温度 43 °C、接口 PWM、功率 213 mW。配置 mkab17：时钟 176 MHz，接口 GPIO，超时 305 ms，频率 135 kHz；主题 AI 测试审查流程。复核 mkab17：超时 577 ms；总线 UART；步长 50 KB；阈值 78 %；接口 ADC；电流 187 mA。
 
 ## 适用范围与核验口径（vbcfwt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 mkab17：电压 2.9 V；功率 516 mW；样本 95 条；步长 47 KB；温度 21 °C。 配置 mkab17：样本 100 组、温度 73 °C、步长 54 KB、频率 560 kHz、超时 441 ms、电压 3.5 V。 样例 mkab17：样本 34 份，步长 23 B，接口 DMA，频率 788 kHz，功率 780 mW，电压 2.9 V。
+口径 mkab17：电压 2.9 V；功率 516 mW；样本 95 条；步长 47 KB；温度 21 °C。配置 mkab17：样本 100 组、温度 73 °C、步长 54 KB、频率 560 kHz、超时 441 ms、电压 3.5 V。样例 mkab17：样本 34 份，步长 23 B，接口 DMA，频率 788 kHz，功率 780 mW，电压 2.9 V。
 
 ## 核心要点（8 条）（vbcfwt）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-009） |
 | `python3 scripts/check_governance.py --module test-review-process` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-009） |
 
-样例 mkab17：偏移 0xF56C，总线 CAN，阈值 91 %，接口 I2C，电流 201 mA。 基线 mkab17：功率 840 mW、样本 106 条、温度 66 °C、校验 0xCCDC、步长 60 B。 复核 mkab17：偏移 0xF56C，时钟 16 MHz，频率 790 kHz，步长 55 KB。
+样例 mkab17：偏移 0xF56C，总线 CAN，阈值 91 %，接口 I2C，电流 201 mA。基线 mkab17：功率 840 mW、样本 106 条、温度 66 °C、校验 0xCCDC、步长 60 B。复核 mkab17：偏移 0xF56C，时钟 16 MHz，频率 790 kHz，步长 55 KB。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B03D / 104 MHz / 71 ms / 3.4 V / 76% / 125 KB / R06-D16 / E0221 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B03D / 104 MHz / 71 ms / 3.4 V / 76% / 125 KB / E0221 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vbcfwt）
 
-示例 mkab17：校验 0x3D50；样本 78 份；超时 66 ms；偏移 0x646A。 跟踪 mkab17：样本 29 条，校验 0x31C7，超时 163 ms，偏移 0x646A，温度 82 °C，频率 284 kHz。 样例 mkab17：总线 GPIO、样本 34 条、电流 733 mA、超时 554 ms、校验 0xF5F4、步长 13 KB；命令 pytest -q。
+示例 mkab17：校验 0x3D50；样本 78 份；超时 66 ms；偏移 0x646A。跟踪 mkab17：样本 29 条，校验 0x31C7，超时 163 ms，偏移 0x646A，温度 82 °C，频率 284 kHz。样例 mkab17：总线 GPIO、样本 34 条、电流 733 mA、超时 554 ms、校验 0xF5F4、步长 13 KB；命令 pytest -q。
 
-示例 mkab17：偏移 0xF56C；接口 PWM；总线 CAN；步长 17 B。 配置 mkab17：步长 59 B，功率 449 mW，电流 40 mA，频率 511 kHz，阈值 72 %，总线 SPI。 基线 mkab17：样本 21 条；功率 309 mW；总线 UART；频率 735 kHz；步长 9 KB；接口 UART。
+示例 mkab17：偏移 0xF56C；接口 PWM；总线 CAN；步长 17 B。配置 mkab17：步长 59 B，功率 449 mW，电流 40 mA，频率 511 kHz，阈值 72 %，总线 SPI。基线 mkab17：样本 21 条；功率 309 mW；总线 UART；频率 735 kHz；步长 9 KB；接口 UART。
 
-配置 mkab17：重试 8 次；掩码 0x330A；时钟 142 MHz；温度 67 °C。 对照 mkab17：时钟 162 MHz；电流 430 mA；样本 21 条；温度 61 °C。 样例 mkab17：总线 DMA，校验 0x31C7，阈值 75 %，电压 2.1 V，超时 511 ms。 口径 mkab17：校验 0x3D50；步长 27 KB；掩码 0x35A0；频率 306 kHz；时钟 158 MHz；温度 74 °C。 基线 mkab17：电流 860 mA，超时 550 ms，校验 0x567C，步长 47 KB，总线 I2C。
+配置 mkab17：重试 8 次；掩码 0x330A；时钟 142 MHz；温度 67 °C。对照 mkab17：时钟 162 MHz；电流 430 mA；样本 21 条；温度 61 °C。样例 mkab17：总线 DMA，校验 0x31C7，阈值 75 %，电压 2.1 V，超时 511 ms。口径 mkab17：校验 0x3D50；步长 27 KB；掩码 0x35A0；频率 306 kHz；时钟 158 MHz；温度 74 °C。基线 mkab17：电流 860 mA，超时 550 ms，校验 0x567C，步长 47 KB，总线 I2C。
 
 ## 关联阅读（vbcfwt）
 
-- R06 基础页：[r06-009-test-review-process.md](r06-009-test-review-process.md)
-- 同模块 R06 关联页（D16-new-008）：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
+- 基础页：[r06-009-test-review-process.md](r06-009-test-review-process.md)
+- 同模块关联页（D16-new-008）：[r06-008-definition-of-done.md](r06-008-definition-of-done.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vbcfwt）
 
-口径 mkab17：样本 102 份；掩码 0x330A；重试 2 轮；时钟 24 MHz；电流 662 mA；偏移 0x5D73。 样例 mkab17：电流 359 mA，总线 ADC，温度 95 °C，电压 2.1 V，样本 90 条。 对照 mkab17：频率 36 kHz，总线 I2C，重试 7 轮，接口 ADC。 样例 mkab17：样本 54 条；重试 6 次；电压 3.6 V；功率 344 mW；偏移 0x47FA；时钟 150 MHz。 提醒 mkab17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 测试审查流程」记录不符以官方最新页面为准。 核对 mkab17：记录 D16-deepen-009 的主题为「AI 测试审查流程」，命令 pytest -q 的退出码与原始输出需一并归档。
+口径 mkab17：样本 102 份；掩码 0x330A；重试 2 轮；时钟 24 MHz；电流 662 mA；偏移 0x5D73。样例 mkab17：电流 359 mA，总线 ADC，温度 95 °C，电压 2.1 V，样本 90 条。对照 mkab17：频率 36 kHz，总线 I2C，重试 7 轮，接口 ADC。样例 mkab17：样本 54 条；重试 6 次；电压 3.6 V；功率 344 mW；偏移 0x47FA；时钟 150 MHz。提醒 mkab17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「AI 测试审查流程」记录不符以官方最新页面为准。核对 mkab17：记录 D16-deepen-009 的主题为「AI 测试审查流程」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：Definition of Done—— 失败案例、复现验证与清单](./r06-deepen-008-definition-of-done.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：AGENTS.md 规范](./r07-001-gov-agents-md-rules.md)
